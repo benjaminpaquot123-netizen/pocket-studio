@@ -402,7 +402,8 @@ internal fun Project.scenesInUse(): Set<Int> =
 
 /**
  * Copies the current scene into [index] (to start a variation from it), its per-scene automation
- * too, and the effects that play in some scenes only play in the copy as in the scene copied.
+ * too, the passage of the song it plays (C18-live-20), and the effects that play in some scenes only play in the
+ * copy as in the scene copied.
  */
 fun Project.copySceneTo(index: Int): Project {
     if (index !in 0 until Scene.MAX) return this
@@ -418,12 +419,13 @@ fun Project.copySceneTo(index: Int): Project {
     val mixer = synced.mixer.mapInserts { ins ->
         ins.scenes?.let { set -> ins.copy(scenes = (if (synced.scene in set) set + index else set - index).sorted().toSet()) } ?: ins
     }
-    return synced.copy(scenes = list, automation = automation, mixer = mixer).syncScenes()
+    val remix = synced.remix.withCell(index, synced.remix.cell(synced.scene))
+    return synced.copy(scenes = list, automation = automation, mixer = mixer, remix = remix).syncScenes()
 }
 
 /**
- * Empties the scene shown (its drum hits, its acid line, the notes of every instrument track and
- * its own automation values); sounds, loop lengths and the other scenes stay. A pad's own loop
+ * Empties the scene shown (its drum hits, its acid line, the notes of every instrument track, its chords
+ * and its own automation values); sounds, loop lengths and the other scenes stay. A pad's own loop
  * (a polyrhythm, [DrumLane.length]) goes back to the pattern's: an empty scene starts square.
  */
 fun Project.clearCurrentScene(): Project = copy(
@@ -432,6 +434,8 @@ fun Project.clearCurrentScene(): Project = copy(
     synthNotes = synthNotes.cleared(),
     tracks = tracks.map { it.copy(notes = it.notes.cleared()) },
     automation = automation.map { it.copy(sceneValues = it.sceneValues - scene) },
+    // C18-live-101: with its chords left, the brick emptied still counted as filled.
+    scenes = scenes.mapIndexed { i, s -> if (i == scene) s.copy(chords = emptyList(), chordStarts = emptyMap()) else s },
 ).syncScenes()
 
 /**
@@ -447,14 +451,14 @@ fun Project.copyOf(index: Int): Int? {
 
 /**
  * The first empty scene slot other than the one shown (a new scene to fill), or null when all 24
- * are taken. A scene holding an audio take, or already played by the song, is not empty (relecture
- * tour 1, M5: a new part of the song took one, the song then played the same scene twice).
+ * are taken. A scene holding an audio take or a passage of the song (C18-live-19), or already played by the
+ * song, even by one track of a part (C18-live-102), is not empty (relecture tour 1, M5: a new part of the song
+ * took one, the song then played the same scene twice).
  */
 fun Project.firstEmptyScene(): Int? {
     val all = allScenes
-    val takes = scenesWithTakes()
-    val inSong = song.mapTo(HashSet()) { it.scene }
-    return all.indices.firstOrNull { it != scene && all[it].isEmpty && it !in takes && it !in inSong } ?: all.size.takeIf { it < Scene.MAX }
+    val held = scenesWithTakes() + song.flatMap { it.play.values + it.scene } + remix.cells.map { it.scene }
+    return all.indices.firstOrNull { it != scene && all[it].isEmpty && it !in held } ?: (all.size until Scene.MAX).firstOrNull { it !in held }
 }
 
 /** Scenes an audio take belongs to (its clip, or the previous take kept to bring back). */
@@ -596,16 +600,18 @@ fun Project.withBeatsPerBar(beats: Int): Project {
         val bars = ((a.length + from - 1) / from).coerceAtLeast(1)
         return a.copy(length = (bars * to).coerceAtMost(AcidPattern.MAX_STEPS / to * to))
     }
+    fun convert(s: Scene): Scene =
+        s.copy(drums = convert(s.drums), acid = convert(s.acid), synthNotes = convert(s.synthNotes), trackNotes = s.trackNotes.mapValues { (_, c) -> convert(c) })
     return copy(
         beatsPerBar = to / 4,
         drums = convert(drums),
         acid = convert(acid),
         synthNotes = convert(synthNotes),
         tracks = tracks.map { t -> t.copy(notes = convert(t.notes)) },
-        scenes = scenes.map { s ->
-            s.copy(drums = convert(s.drums), acid = convert(s.acid), synthNotes = convert(s.synthNotes), trackNotes = s.trackNotes.mapValues { (_, c) -> convert(c) })
-        },
+        scenes = scenes.map { convert(it) },
         audioTracks = audioTracks.map { t -> t.mapTakes(::convert) },
+        // C18-remix-116: the versions kept aside keep their count of bars too.
+        songVersions = songVersions.map { v -> v.copy(scenes = v.scenes.map { convert(it) }) },
     ).sanitized()
 }
 

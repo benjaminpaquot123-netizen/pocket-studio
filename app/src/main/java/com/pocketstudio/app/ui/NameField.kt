@@ -45,7 +45,13 @@ fun NameField(
 ) {
     val focus = remember { FocusRequester() }
     val typeAgain = keyboardBack(focus)
-    if (autoFocus) LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
+    // The keyboard too: the focus alone does not bring it up on every phone.
+    if (autoFocus) LaunchedEffect(Unit) {
+        runCatching { focus.requestFocus() }
+        // Asked before the field has begun to take the typing, the keyboard's coming is forgotten.
+        repeat(2) { androidx.compose.runtime.withFrameNanos { } }
+        runCatching { typeAgain() }
+    }
     var field by remember { mutableStateOf(TextFieldValue(name, TextRange(0, name.length))) }
     if (field.text != name) field = TextFieldValue(name, TextRange(name.length))
     // The focus just came (a touch on the field): the touch's own cursor does not undo the selection.

@@ -124,9 +124,9 @@ object DefaultNames {
 
     /**
      * The name of a sound of the app's (the kit's, a pack's: [fr], as its tile says it) as the library puts it on a pad;
-     * a name translated wherever it stands ([isDefault]) needs no mark.
+     * a name translated wherever it stands ([isDefault], the assistant's cymbal) needs no mark.
      */
-    fun ofLibrary(fr: String): String = if (isDefault(fr)) fr else fr + FROM_LIBRARY
+    fun ofLibrary(fr: String): String = if (isDefault(fr) || fr == StarterWizard.RIDE_NAME) fr else fr + FROM_LIBRARY
 
     /** [text] in at most [max] characters: whole, or its first words and « … » (one word too long: its first letters). */
     private fun wholeWords(text: String, max: Int): String {

@@ -251,7 +251,9 @@ data class PadSheetUi(
     /** The sound of [sounds] on the pad now, -1 for none of them. */
     val current: Int
         get() = if (!hasSample) -1 else sounds.indexOfFirst { it == sampleName }.takeIf { it >= 0 }
-            ?: sounds.indexOfFirst { it == name || it.substringBefore(" · ") == name }
+            ?: sounds.indexOfFirst { it == name || it.substringBefore(" · ") == name }.takeIf { it >= 0 }
+            // C18T-N9, V1-150: a sound of the app's put from the library says its name in the interface's language.
+            ?: sounds.indexOfFirst { com.pocketstudio.app.library.soundShown(it.substringBefore(" · ")) == sampleName }
 }
 
 fun padSheetUi(p: Project, lane: Int, sounds: List<String>, alone: Boolean = false, pro: Boolean = false): PadSheetUi {

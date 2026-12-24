@@ -1,0 +1,9 @@
+lang=fr
+device=phone
+font=100
+mode=pro
+theme=daltonien
+gestes.max=120
+mission=exports
+timeout.minutes=30
+niveau=4

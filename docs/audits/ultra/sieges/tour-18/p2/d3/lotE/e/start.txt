@@ -1,0 +1,10 @@
+lang=ar
+device=phone
+font=130
+mode=pro
+amenee=remix
+main=une
+gestes.max=140
+mission=remix-voix
+timeout.minutes=30
+niveau=4

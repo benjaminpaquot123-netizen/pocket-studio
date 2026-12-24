@@ -1,0 +1,9 @@
+lang=ar
+device=tablet8
+font=200
+mode=pro
+amenee=remix
+gestes.max=140
+mission=remix-voix
+timeout.minutes=30
+niveau=4

@@ -29,13 +29,16 @@ internal fun RhythmViewModel.pushTracks(p: Project = project.value) {
     for (id in 1 until InstrumentTrack.MAX) {
         if (p.tracks.none { it.id == id }) NativeEngine.setTrackOn(id, false)
     }
+    // C18-rythme-149: in the song, the notes as the part on now plays them (a frozen or muted track stays silent).
+    val part = if (p === project.value && !NativeEngine.isCapturing) playingPart() else null
+    val heard = part?.let { viewOf(p, it.scene, it) } ?: p
     p.instrumentTracks.forEach { t ->
         if (t.id > 0) NativeEngine.setTrackOn(t.id, true)
         pushSynth(t.synth, t.id)
         pushSampled(p, t.id)
         pushMulti(p, t.id)
         pushPlaits(p, t.id)
-        pushNotes(t.notes, t.id)
+        pushNotes(heard.track(t.id).notes, t.id)
     }
     pushInstrument(p)
     for (id in 0 until InstrumentTrack.MAX) pushLayers(p, id)

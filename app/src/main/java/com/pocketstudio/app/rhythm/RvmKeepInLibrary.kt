@@ -1,10 +1,13 @@
 package com.pocketstudio.app.rhythm
 
 import androidx.lifecycle.viewModelScope
+import com.pocketstudio.app.audio.AudioEdits
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.model.i18n.tr
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 // Keep a sound in the library. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
@@ -60,7 +63,7 @@ internal fun RhythmViewModel.keepAudioClipInLibraryBody(trackId: Int): Boolean {
 /** Step 7e: the same from live pad [pad] (Live › Pads): a loop keeps its tempo, a hit none. */
 internal fun RhythmViewModel.keepLivePadInLibraryBody(pad: Int): Boolean {
     val clip = project.value.live.clips.getOrNull(pad) ?: return false
-    keepFileInLibrary(clip.file, clip.name, null, if (clip.follows) clip.bpm else 0.0)
+    keepFileInLibrary(clip.file, clip.name, null, if (clip.follows) clip.bpm else 0.0, reverse = clip.reverse)
     return true
 }
 
@@ -77,8 +80,8 @@ internal fun RhythmViewModel.sayKept(kept: com.pocketstudio.model.MySound) {
     }
 }
 
-/** Keeps sound file [file] of the project in « Ma bibliothèque » under [name], said when it is there (or why not). */
-internal fun RhythmViewModel.keepFileInLibrary(file: String, name: String, padKind: String?, bpm: Double) {
+/** Keeps sound file [file] of the project in « Ma bibliothèque » under [name], said when it is there (or why not). [reverse]: as a pad playing it backwards sounds (AIL-17). */
+internal fun RhythmViewModel.keepFileInLibrary(file: String, name: String, padKind: String?, bpm: Double, reverse: Boolean = false) {
     viewModelScope.launch {
         val pcm = readOrNull { padSamples.read(file) }
         if (pcm == null || pcm.frames == 0) {
@@ -86,8 +89,9 @@ internal fun RhythmViewModel.keepFileInLibrary(file: String, name: String, padKi
             return@launch
         }
         try {
+            val heard = if (reverse) withContext(Dispatchers.Default) { AudioEdits.reverse(pcm) } else pcm
             val kept = com.pocketstudio.app.library.MySoundLibrary.keep(
-                getApplication(), pcm, name, com.pocketstudio.model.MySounds.kindOfPad(padKind, pcm.seconds, name),
+                getApplication(), heard, name, com.pocketstudio.model.MySounds.kindOfPad(padKind, pcm.seconds, name),
                 bpm = bpm, origin = project.value.name,
             )
             sayKept(kept)

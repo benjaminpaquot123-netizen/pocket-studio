@@ -1,6 +1,6 @@
 # Relecture C18T-31
 
-relu : 3382773d97b933bd3ab8ad2aef1f7d0e0b588a9e
+relu : ebc59e9cbbcd428ca91b6a5f2a0ed0fa090c118b
 
 ## Méthode
 
@@ -71,5 +71,7 @@ Non vérifié :
 - les captures d'écran ;
 - un vrai téléphone : toucher à deux doigts, TalkBack réel, arabe réel ;
 - l'arrêt réel du son de « Montée » par le moteur à ■ (seule la jauge a été lue).
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de 3382773d97 à ebc59e9cbb. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-31-rapport.md`).
 
 Verdict : 0 bloquant, 0 grave

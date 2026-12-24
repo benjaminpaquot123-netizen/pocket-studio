@@ -13,6 +13,12 @@ import com.pocketstudio.model.i18n.tr
  * locks let go; written into a take as it is heard.
  */
 internal fun RhythmViewModel.liveResetAllBody() {
+    liveEffectsToRest()
+    if (tracksSetApart()) _notice.value = tr("Les effets du Live sont remis. Les réglages des pistes (Égaliseur, Brillant, Espace) restent : ils sont dans Mix.")
+}
+
+/** The reset itself, without a word: « Tout remettre » and « Tout couper ». */
+internal fun RhythmViewModel.liveEffectsToRest() {
     settleDropIfPassed()
     // A Drop still waiting is cancelled (the engine's reset drops it too): nothing more happens
     // on its bar line, and a take has everything at rest from now rather than from there.
@@ -29,7 +35,6 @@ internal fun RhythmViewModel.liveResetAllBody() {
     _liveChops.value.toList().forEach { liveTrackChop(it, false) }
     _liveAcid.value.keys.toList().forEach { resetLiveAcid(it) }
     publishLiveFx(dropArmed = false)
-    if (tracksSetApart()) _notice.value = tr("Les effets du Live sont remis. Les réglages des pistes (Égaliseur, Brillant, Espace) restent : ils sont dans Mix.")
 }
 
 /** A track has an equaliser, a knob or a send of its own: « Tout remettre » leaves them (V1-113). */

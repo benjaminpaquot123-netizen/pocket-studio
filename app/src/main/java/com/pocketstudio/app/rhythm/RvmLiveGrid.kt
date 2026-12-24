@@ -20,6 +20,8 @@ internal fun RhythmViewModel.cutEverythingBody() {
     padLive.played.endForCut()
     if (_transport.value.playing) togglePlay()
     stopLive()
+    // C18-live-72: the Montée, the risers and the effects held sound on their own, transport stopped or not.
+    liveEffectsToRest()
 }
 
 /**

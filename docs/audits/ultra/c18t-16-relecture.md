@@ -1,6 +1,21 @@
-# C18T-16 : relecture neuve
+# Relecture neuve : lot C18T-16
 
-relu : 5c392daabf4c729060c4775eb2861790919f0ab8
+relu : bb66d35e21bab41dc54413b7644a619cb13835c0
+
+## Relecture à la porte du paquet 50
+
+- Fusion : le second parent est bien la tête de l'intégration (78bd264476), rien n'est ajouté après. Refaite à blanc : seuls des fichiers de textes étaient en conflit ; aucune clé perdue, aucun texte vidé ; les 91 zones sont là une fois chacune dans les 14 langues.
+- Code relu contre la tête actuelle : l'intégration n'a touché aucun fichier d'appli du lot depuis sa base. Rien de défait, rien en double.
+- Depuis l'ancienne relecture (5c392daabf), hors fusion : seul le fichier de relecture a changé. La liste des fichiers correspond au diff pour le code et les tests (I18n.kt y figure mais est déjà identique dans l'intégration).
+- Les huit textes neufs existent dans les 14 langues.
+- Chaîne pro : les effets sont échangés de place par l'action du Mix, réglages gardés ; rien n'est effacé quand le master est plein, un message le dit.
+- Export sans limiteur : un fichier 16 ou 24 bits dont les crêtes dépassent garde son avertissement ; le vert ne vaut que pour le 32 bits, qui les garde.
+- Gêne : si les bits ont été choisis à la main, le bilan suit la pastille « Sans limiteur », qui peut avoir été touchée après l'export (écrit dans les décisions).
+- Détail : les premières secondes, « fort / pas fort » du Mix simple est une estimation tirée des crêtes.
+- Aucun secret, aucun audio, aucun lien symbolique dans le diff. Aucun test joué par cette relecture : tout est jugé à la lecture.
+
+## Relecture d'avant l'absorption
+relu alors sur 5c392daabf4c729060c4775eb2861790919f0ab8
 
 Méthode : lecture du diff depuis `ddcdae61`, du code autour, du rapport et de la décision. Aucun test joué, aucun rouge constaté, rien compilé ni essayé sur un téléphone : « tenu » veut dire tenu d'après le code. Les nombres de tests du rapport ne sont pas rejoués ici.
 
@@ -25,5 +40,7 @@ Bien « bloqué » dans le rapport, et classé « ne corrige pas ». C'est exact
 ## Rapport et périmètre
 
 États, limites et liste de fichiers conformes au diff ; les dix-neuf tests des lignes « chemin » existent. Textes : les mêmes huit clés dans les 14 langues, sans doublon avec les autres zones. Aucun code du moteur touché.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

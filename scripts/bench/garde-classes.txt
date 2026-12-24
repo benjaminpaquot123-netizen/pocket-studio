@@ -28,3 +28,4 @@ com.pocketstudio.app.acid.Tour11SAcidHeaderTest
 *.CaptureMatrixBigFontTest
 *.CaptureMatrixTablet11LandTest
 *.RepPadliveCoucheTest
+*.Oracles1215Test

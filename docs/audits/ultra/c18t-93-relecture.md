@@ -1,6 +1,6 @@
 # Relecture neuve du lot C18T-93
 
-relu : a1555575918812f1544ecc29a2429bb92bd82b14
+relu : 52fab9109fea72dc10c38c36323badf348dd8a25
 
 `MySounds.kt` = `project-model/src/main/kotlin/com/pocketstudio/model/MySounds.kt`. Essais joués avec un test temporaire, effacé ensuite.
 
@@ -49,5 +49,7 @@ L'arrêt définitif du nettoyage quand une entrée saine a perdu son fichier est
 - `C18t93LibraryCleanUpTest` et les autres tests de l'appli : lus ou non, pas rejoués.
 - Les chiffres du rapport (1734 tests de `:project-model:test`, 38 tests de l'appli, self-test 391 verts) : pas vérifiés.
 - Les rouges d'avant correction, une vraie coupure pendant l'écriture, un téléphone.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de a155557591 à 52fab9109f. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-93-rapport.md`).
 
 Verdict : 0 bloquant, 0 grave

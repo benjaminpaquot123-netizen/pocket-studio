@@ -1,7 +1,7 @@
 # Tour 18, paquet 3, discussion 4 : état
 
 - Commit testé (figé) : `308c62f7447d11ffa23755ca7d52f796996da0ff` (intégration, CI complète verte). Les commits suivants de la branche n'ajoutent que ce dossier (les rapports nomment `4e7f6d868`, même code) ; aucune fusion jusqu'au « fini ».
-- Sièges finis : 11 / 12 (Ga, Gb, Gc, Ge, Gf, Ha, Hb, Hc, Hd, He, Hf). Coupé par le banc avant 100 gestes : 1 (Gd, à 5 gestes), à rejouer une fois dans un petit lot à part (`lotG-rejeu/`, avec son propre self-test). À jouer : ce rejeu.
+- Sièges finis : 12 / 12 (Ga à Gf, Ha à Hf). Gd, coupé par le banc à 5 gestes, a été rejoué une fois (`lotG-rejeu/`) et fini. Coupés restants : 0. À jouer : rien.
 - Fonction mal jugée en vague 1 présente dans les briefs : LIV-077 (siège Gd), à noter en premier.
 
 ## Lot G : 5 sièges finis, 1 coupé, à rejouer
@@ -39,3 +39,13 @@ Self-test : 369 verts, 0 rouge, 0 en quarantaine, 136 sautés. a, b, c puis e, f
 - À peser au tri : Hb dit avoir choisi, réglé et gardé un son sur Acid 303, le banc ne voit aucune piste de synthé avec des notes. Hc a tapé des coups tombés à côté des temps, calage du banc possible (`banc?: rythme`).
 - Écarts de méthode dits par les testeurs : appels groupés dans un même message, 2 fois chez Ha (geste 100 joué sans avoir lu l'écran 100), 1 chez Hb, 2 chez Hc, 1 chez Hd (refusé par le banc), 1 chez He, 2 chez Hf (geste 68 joué sans avoir lu l'écran 68). He a perdu une partie de ses notes vers l'écran 82 et revérifié les gestes d'avant dans son journal. Hb a aussi relu sa propre transcription après `fin`.
 - Coût estimé des deux lots : environ 46 $ (1 029 gestes), même calcul que plus haut.
+
+## Rejeu de Gd : fini (2026-12-24)
+- Pourquoi : coupé par le banc avant 100 gestes, donc rejoué une fois, par un testeur neuf, avec le même brief (seul le dossier change). **Les deux passages comptent pour un seul siège.** Le coordinateur avait prévenu le testeur de changer d'écran entre deux effets tenus.
+- Self-test : 339 verts, 0 rouge, 0 en quarantaine, 106 sautés (un seul profil de siège ici, six dans les lots G et H).
+- Résultat : 72 gestes, fini par le siège lui-même, padlive réussie, création finie, 6 fonctions sur 6. 0 gel, 0 plantage, 0 fichier hors du siège.
+- LIV-077 (mal jugée en vague 1) : jugée cette fois, « marche: oui », les six effets tenus ; leur effet sur le son n'est pas jugé.
+- Écarts dits par le testeur : gestes 16 et 17, puis 60 et 61, envoyés par paires (le 61 sans avoir lu l'écran 60).
+
+## Total de la discussion
+12 sièges finis sur 12, 72 lignes de fonction sur 72 (sans compter le double de Gd) : 60 « oui », 10 « en partie » (SYN-072, SYN-075, SYN-137, REM-021, REM-022, MOR-101, TUT-094, TUT-109, RYT-004, ACC-021), 2 « pas jugé » (MOR-098, TUT-082). 1 101 gestes, passage coupé de Gd compris. Coût estimé (pas mesuré) : environ 48 $.

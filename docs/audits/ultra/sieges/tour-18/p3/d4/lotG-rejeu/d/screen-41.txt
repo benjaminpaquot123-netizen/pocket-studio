@@ -1,0 +1,37 @@
+Écran 41 (588x1278)
+texte « Choisir un son » @ 138,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « Pour le pad D7 » @ 91,69
+titre « NOUVEAUX SONS » @ 267,144
+texte « 84 » @ 519,144
+texte « Nouveaux packs : 31 · mises à jour : 53 (337,9 Mo). » @ 294,204
+bouton « Tout compléter » @ 294,282
+onglet ◎ « Kicks » @ 82,387
+onglet ○ « Caisses claires » @ 268,387
+onglet (main) « Claps » @ 454,387
+onglet « Charleys fermés » (points en rond) [coupé] @ 549,387
+titre « SONS » @ 94,474
+icône ← @ 78,540
+texte « Fête » @ 330,540
+bouton (étincelles) « Klaxon de DJ » @ 294,636
+icône ☆ @ 365,636
+bouton « Poser » @ 467,636
+bouton (étincelles) « Klaxon dancehall » @ 294,744
+icône ☆ @ 365,744
+bouton « Poser » @ 467,744
+bouton (étincelles) « Klaxon long » @ 294,852
+icône ☆ @ 365,852
+bouton « Poser » @ 467,852
+bouton (étincelles) « Sifflet » @ 294,960
+icône ☆ @ 365,960
+bouton « Poser » @ 467,960
+bouton (étincelles) « Sirène dub » @ 294,1068
+icône ☆ @ 365,1068
+bouton « Poser » @ 467,1068
+bouton (étincelles) « Sirène d'alarme » @ 294,1176
+icône ☆ @ 365,1176
+bouton « Poser » @ 467,1176
+bouton (étincelles) « Sirène de police » [coupé] @ 294,1257
+icône ☆ [coupé] @ 365,1266
+bouton « Poser » [coupé] @ 467,1266

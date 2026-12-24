@@ -1,0 +1,28 @@
+Écran 66 (588x1278)
+dessin @ 294,36
+bouton « Tenir : il joue tant que j'appuie » [coupé] @ 203,74
+bouton « ? » @ 208,128
+texte « Un seul à la fois » @ 105,129
+texte « Les pads d'un même groupe se coupent entre eux (charley ouvert et fermé). » @ 294,198
+bouton « Aucun » [sélectionné] @ 82,282
+bouton « Groupe 1 » @ 221,282
+bouton « Groupe 2 » @ 374,282
+bouton « Groupe 3 » @ 95,366
+bouton « Groupe 4 » @ 251,366
+texte « Volume » @ 63,435
+curseur [état « 80 % », à 40 %, poignée @ 241,504] @ 294,504
+bouton « − » @ 312,594
+bouton « + » @ 520,594
+texte « Hauteur » @ 140,594
+texte « normale » @ 416,594
+bouton « À l'envers » @ 100,684
+texte « Attaque : nette » @ 99,760
+bouton « ? » @ 195,759
+curseur [état « nette », à 0 %, poignée @ 30,835] @ 294,835
+texte « Fin : nette » @ 75,904
+curseur [état « nette », à 0 %, poignée @ 30,973] @ 294,973
+bouton « Changer le son » @ 156,1063
+bouton « Vider » @ 432,1063
+champ « Nom 6/24 » contenu « Klaxon » @ 272,1182
+icône ✕ @ 485,1173
+bouton « ? » @ 542,1182

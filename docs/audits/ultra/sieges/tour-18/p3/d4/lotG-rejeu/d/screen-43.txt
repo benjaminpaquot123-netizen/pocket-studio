@@ -1,0 +1,121 @@
+Écran 43 (588x1278)
+icône ← @ 51,45
+texte « Pad Live » @ 121,45
+bouton ▶ @ 237,45
+icône − @ 315,45
+texte « 124 Tempo » @ 381,45
+icône + @ 447,45
+texte « REC » @ 528,45
+bouton « ? » @ 179,45
+onglet « A » @ 51,135
+onglet « B » @ 108,135
+onglet « C » @ 165,135
+onglet « D » [sélectionné] @ 222,135
+bouton (notes sur une pile) « Techno » @ 321,135
+bouton ★ « Défi » @ 534,135
+bouton « ? » @ 471,135
+bouton @ 77,260
+dessin « Réglages du pad, pad D1 » @ 37,210
+image (curseurs) @ 37,210
+texte « boucle » @ 95,204
+texte « Batterie » @ 69,310
+bouton @ 205,260
+dessin « Réglages du pad, pad D2 » @ 165,210
+image (curseurs) @ 165,210
+texte « boucle » @ 223,204
+texte « Basse » @ 187,310
+bouton @ 333,260
+dessin « Réglages du pad, pad D3 » @ 293,210
+image (curseurs) @ 293,210
+texte « boucle » @ 351,204
+texte « Stabs » @ 314,310
+bouton @ 461,260
+dessin « Réglages du pad, pad D4 » @ 421,210
+image (curseurs) @ 421,210
+texte « coup » @ 479,207
+texte « Impact » @ 447,310
+bouton ▶ @ 550,260
+bouton @ 77,414
+dessin « Réglages du pad, pad D5 » @ 37,364
+image (curseurs) @ 37,364
+texte « boucle » @ 95,358
+texte « Sub drop » @ 74,464
+bouton @ 205,414
+dessin « Réglages du pad, pad D6 » @ 165,364
+image (curseurs) @ 165,364
+texte « boucle » @ 223,358
+texte « Morceau 4 mesures » @ 205,434
+bouton @ 333,414
+dessin « Réglages du pad, pad D7 » @ 293,364
+image (curseurs) @ 293,364
+texte « coup » @ 351,361
+texte « Sifflet » @ 315,464
+bouton @ 461,414
+texte « + » @ 461,414
+bouton ▶ @ 550,414
+bouton @ 77,568
+dessin « Réglages du pad, pad D9 » @ 37,518
+image (curseurs) @ 37,518
+texte « coup » @ 95,515
+texte « Laser » @ 57,618
+bouton @ 205,568
+dessin « Réglages du pad, pad D10 » @ 165,518
+image (curseurs) @ 165,518
+texte « coup » @ 223,515
+texte « Montée » @ 196,618
+bouton @ 333,568
+dessin « Réglages du pad, pad D11 » @ 293,518
+image (curseurs) @ 293,518
+texte « coup » @ 351,515
+texte « Impact » @ 319,618
+bouton @ 461,568
+dessin « Réglages du pad, pad D12 » @ 421,518
+image (curseurs) @ 421,518
+texte « coup » @ 479,515
+texte « Triple laser » @ 461,603
+bouton ▶ @ 550,568
+bouton @ 77,722
+dessin « Réglages du pad, pad D13 » @ 37,672
+image (curseurs) @ 37,672
+texte « coup » @ 95,669
+texte « Zap électrique » @ 77,759
+bouton @ 205,722
+dessin « Réglages du pad, pad D14 » @ 165,672
+image (curseurs) @ 165,672
+texte « coup » @ 223,669
+texte « Chute » @ 187,772
+bouton @ 333,722
+dessin « Réglages du pad, pad D15 » @ 293,672
+image (curseurs) @ 293,672
+texte « coup » @ 351,669
+texte « « Level up! » » @ 333,757
+bouton @ 461,722
+dessin « Réglages du pad, pad D16 » @ 421,672
+image (curseurs) @ 421,672
+texte « tenir » @ 480,669
+texte « Sirène » @ 446,772
+bouton ▶ @ 550,722
+icône − @ 172,839
+icône + @ 417,839
+texte « 124 Tempo » @ 294,839
+texte « EFFETS LIVE » @ 79,911
+bouton « ? » @ 161,911
+texte « Appuie et maintiens » @ 474,911
+bouton @ 106,990
+texte « Filtre » @ 106,978
+texte « grave ↔ aigu » @ 106,1005
+bouton @ 294,990
+texte « Écho » @ 294,978
+texte « en sortie » @ 294,1005
+bouton @ 482,990
+texte « Roulement » @ 482,978
+texte « 1/16 » @ 482,1005
+texte « ● REC : ta perf, dans Morceau · En dessous : ta boucle, sur un pad ou dans une brique » @ 294,1077
+bouton ■ « Tout couper » @ 66,1159
+bouton « Enregistrer ce que je joue » @ 242,1152
+bouton ⋯ « Plus » @ 497,1152
+bouton « ? » @ 391,1159
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

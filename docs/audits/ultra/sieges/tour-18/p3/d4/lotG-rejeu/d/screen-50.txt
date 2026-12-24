@@ -1,0 +1,15 @@
+Écran 50 (588x1278)
+texte « Changer le son » @ 124,422
+texte « Fermer » @ 497,435
+texte « le pad live 7 » @ 92,453
+onglet (éclair) « Stabs et hoovers » [sélectionné] @ 157,510
+onglet ◎ « Kicks » @ 351,510
+onglet ○ « Caisses claires » [coupé] @ 488,510
+icône ← @ 72,585
+texte « Récents » @ 330,585
+bouton (éclair) « Sifflet » @ 294,681
+icône ▶ @ 299,681
+icône ☆ @ 371,681
+bouton « Poser » @ 473,681
+texte « Touche un son pour l'écouter, « Poser » pour le mettre sur le pad live 7. » @ 294,768
+bouton « Bibliothèque de sons » @ 294,843

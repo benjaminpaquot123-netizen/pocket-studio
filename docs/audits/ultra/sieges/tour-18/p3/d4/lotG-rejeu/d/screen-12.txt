@@ -1,0 +1,4 @@
+Écran 12 (588x1278)
+texte « Jouer les effets live » @ 203,483
+texte « Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le doigt pour régler le son ou la vitesse des coups. Avec « Plus » : Montée (un souffle qui monte), Chute (la musique freine), Bégaie (le son se hache). » @ 294,621
+texte « Compris » @ 489,783

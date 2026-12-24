@@ -1,0 +1,6 @@
+Écran 17 (588x1278)
+texte « Fête » @ 345,222
+texte « Techno » @ 345,294
+texte « Trap » @ 345,366
+texte « House » @ 345,438
+texte « Drum & bass » @ 345,510

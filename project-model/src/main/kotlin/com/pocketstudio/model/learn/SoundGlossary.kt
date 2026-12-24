@@ -248,8 +248,8 @@ object SoundGlossary {
 
     private val PROGRESSION = listOf(0, 5)  // i–VI over the two bars
 
-    private fun bassLine(pattern: String = "X..x..X.X..x..x.") = NoteClip().withBassLine(PROGRESSION, MINOR, pattern, octaveRoot = 33)
-    private fun chordClip() = NoteClip().withChords(PROGRESSION, MINOR, octaveRoot = 57, velocity = 0.7f)
+    private fun bassLine(pattern: String = "X..x..X.X..x..x.") = NoteClip().withBassLine(PROGRESSION, MINOR, pattern, octaveRoot = 24)
+    private fun chordClip() = NoteClip().withChords(PROGRESSION, MINOR, octaveRoot = 48, velocity = 0.7f)
 
     /** A short hook in A minor, two bars. */
     private fun hook(): NoteClip {

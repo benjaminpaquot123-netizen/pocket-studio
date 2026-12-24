@@ -1,1 +1,6 @@
-{}
+{
+  "Rien n'a changé : le fondu est déjà là.": "Tidak ada yang berubah: fade sudah ada.",
+  "Rien n'a changé : le fondu est déjà là, ou les 16 courbes sont prises.": "Tidak ada yang berubah: fade sudah ada, atau 16 kurva sudah terpakai.",
+  "Énergie %1$d sur tout « %2$s »": "Energi %1$d di seluruh “%2$s”",
+  "Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau.": "Tidak ada yang berubah: fade hanya bisa di %d birama pertama lagu."
+}

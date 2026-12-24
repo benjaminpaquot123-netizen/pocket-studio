@@ -16,6 +16,7 @@ import com.pocketstudio.app.ui.liveActionsOf
 import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.AutoTarget
+import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.LiveState
 import com.pocketstudio.model.Macros
 import com.pocketstudio.model.i18n.I18n
@@ -120,6 +121,27 @@ class C18t47bLiveWordsTest {
         assertTrue("said: ${vm.notice.value}", "Live" in vm.notice.value.orEmpty())
     }
 
+    /** A track cut with M plays again once the page is left: said too. */
+    @Test
+    fun leavingWithATrackCutSaysItPlaysAgain() {
+        val vm = vm()
+        vm.toggleLiveMute(LiveSlots.key(LiveSlots.DRUMS))
+        assertEquals("cut", 1, vm.liveMuted.value.size)
+        vm.leaveLive()
+        assertEquals("plays again", emptySet<String>(), vm.liveMuted.value)
+        assertTrue("said: ${vm.notice.value}", "pistes coupées" in vm.notice.value.orEmpty())
+    }
+
+    /** The 303's sliders moved in the page go back to the saved sound: said too. */
+    @Test
+    fun leavingWithThe303MovedSaysIt() {
+        val vm = vm()
+        val saved = vm.project.value.acid.sound.values()[AutoTarget.ACID_PARAMS[0]]
+        vm.setLiveAcid(AutoTarget.ACID_PARAMS[0], if (saved > 0.5f) 0.1f else 0.9f)
+        vm.leaveLive()
+        assertTrue("said: ${vm.notice.value}", "303" in vm.notice.value.orEmpty())
+    }
+
     /** Control: nothing on, nothing said; a word already there is not written over. */
     @Test
     fun controlLeavingWithNothingOnSaysNothing() {
@@ -140,7 +162,7 @@ class C18t47bLiveWordsTest {
     private fun lockedAcrossTheDrop(act: () -> Unit): Set<Int> {
         val vm = vm()
         vm.togglePlay()
-                compose.setContent {
+        compose.setContent {
             val p by vm.project.collectAsState()
             val fx by vm.liveFx.collectAsState()
             PocketStudioTheme {

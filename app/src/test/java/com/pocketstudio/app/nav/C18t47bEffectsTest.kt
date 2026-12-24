@@ -40,4 +40,25 @@ class C18t47bEffectsTest {
         compose.waitForIdle()
         assertEquals("touches on Annuler for one button", 1, undoStepsBackTo(before))
     }
+
+    /** « Montre-moi » on screen (its picture has a name of its own), then one button: Annuler gives the project back, never the picture. */
+    private fun undoneDuringADemo(button: () -> Unit) {
+        h.start(simple = false)
+        val before = h.vm.project.value
+        h.vm.tutoDemo(before.copy(name = "démonstration"))
+        compose.waitForIdle()
+        button()
+        compose.waitForIdle()
+        assertEquals("the button works on the project", before.name, h.vm.project.value.name)
+        h.vm.undo()
+        compose.waitForIdle()
+        assertEquals("the demonstration came back", before.name, h.vm.project.value.name)
+        assertEquals(before.mixer, h.vm.project.value.mixer)
+    }
+
+    @Test
+    fun undoingTheProChainNeverBringsADemonstrationBack() = undoneDuringADemo { h.vm.masterPro.putChain() }
+
+    @Test
+    fun undoingAFilterSweepNeverBringsADemonstrationBack() = undoneDuringADemo { h.vm.addFilterAutomation(5) }
 }

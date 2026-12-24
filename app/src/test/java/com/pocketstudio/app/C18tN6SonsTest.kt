@@ -54,6 +54,21 @@ class C18tN6SonsTest {
         assertNotNull("taken as read", MySoundLibrary.trouble.value)
     }
 
+    /** A change that could not be written, said just as the library closes: nothing on the disk would say it again. */
+    @Test
+    fun aChangeNotKeptIsStillSaidAtTheNextOpening() {
+        val kept = runBlocking { MySoundLibrary.keep(app, Pcm(FloatArray(960), 2, 48_000), "Voix", "vocal") }
+        // A folder that is not empty where the list is written: the write fails.
+        File(dir, MySoundStore.INDEX + ".tmp/x").mkdirs()
+        runBlocking { MySoundLibrary.rename(app, kept.id, "Refrain") }
+        assertEquals(MySoundLibrary.Trouble.NOT_WRITTEN, MySoundLibrary.trouble.value)
+        MySoundLibrary.troubleRead()  // never shown
+        assertEquals("lost", MySoundLibrary.Trouble.NOT_WRITTEN, MySoundLibrary.trouble.value)
+        MySoundLibrary.trouble.value!!.let(::troubleNotice)
+        MySoundLibrary.troubleRead()
+        assertNull("said again", MySoundLibrary.trouble.value)
+    }
+
     @Test
     fun controlTheWordsShownAreSaidOnce() {
         lose()

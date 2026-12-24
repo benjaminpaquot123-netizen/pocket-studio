@@ -3,6 +3,6 @@
   "À sa place dans la chanson": "Na swoim miejscu w piosence",
   "À leur place dans la chanson": "Na swoich miejscach w piosence",
   "Là où joue le morceau": "Tam, gdzie teraz gra muzyka",
-  "%1$d bouts sur la nouvelle piste audio « %2$s », à partir de la mesure %3$d.": "Kawałki: %1$d, na nowej ścieżce audio \"%2$s\", od taktu %3$d.",
+  "%1$s sur la nouvelle piste audio « %2$s », à partir de la mesure %3$d.": "%1$s na nowej ścieżce audio \"%2$s\", od taktu %3$d.",
   "Champ pour chercher un style": "Pole wyszukiwania stylu"
 }

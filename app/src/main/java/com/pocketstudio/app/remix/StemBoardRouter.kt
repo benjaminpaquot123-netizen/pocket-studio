@@ -1133,7 +1133,10 @@ object StemRouting {
 
     /** As [trackSaid], for [count] pieces joined on one new track: where the first one is; [own]: at their place in the song. */
     fun piecesSaid(p: Project, count: Int, name: String, step: Int, own: Boolean = true): String {
-        if (!own) return tr("%1\$d bouts sur la nouvelle piste audio « %2\$s », à partir de la mesure %3\$d.", count, name, step / p.stepsPerBar.coerceAtLeast(1) + 1)
+        if (!own) {
+            val bar = step / p.stepsPerBar.coerceAtLeast(1) + 1
+            return tr("%1\$s sur la nouvelle piste audio « %2\$s », à partir de la mesure %3\$d.", trCount(count, "1 bout", "%d bouts"), name, bar)
+        }
         val part = com.pocketstudio.model.RemixVoice.partAt(p, step)
         if (part < 0) return tr("%1\$d bouts sur la nouvelle piste audio « %2\$s », à leur place dans la chanson.", count, name)
         val bar = step / p.stepsPerBar.coerceAtLeast(1) + 1

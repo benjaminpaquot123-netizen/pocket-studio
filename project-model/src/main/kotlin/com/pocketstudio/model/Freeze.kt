@@ -62,13 +62,13 @@ object Freeze {
      */
     fun frozen(p: Project, id: Int, file: String, seconds: Double, name: String): Project? {
         if (p.song.isEmpty() || isFrozen(p, id) || p.instrumentTracks.none { it.id == id }) return null
-        val grown = p.addAudioTrack(name.take(InstrumentTrack.MAX_NAME)) ?: return null
+        val grown = p.addAudioTrack(name.takeWhole(InstrumentTrack.MAX_NAME)) ?: return null
         val audio = grown.audioTracks.first { t -> p.audioTracks.none { it.id == t.id } }
         val track = p.track(id)
         return grown.withAudioTrack(
             audio.copy(
                 color = track.color,
-                clip = AudioClip(file, name.take(40), seconds, start = 0, song = true, bpm = p.tempoBpm),
+                clip = AudioClip(file, name.takeWhole(40), seconds, start = 0, song = true, bpm = p.tempoBpm),
                 frozenFrom = id,
                 frozenSignature = signature(p, id),
             ),

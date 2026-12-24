@@ -48,7 +48,7 @@ data class AudioTrack(
             .take(MAX_TAKES - 1)
             .map { it.sanitized() }
         return copy(
-            name = name.take(InstrumentTrack.MAX_NAME).ifBlank { "Audio ${id + 1}" },
+            name = name.takeWhole(InstrumentTrack.MAX_NAME).ifBlank { "Audio ${id + 1}" },
             color = color.coerceIn(0, InstrumentTrack.COLORS - 1),
             clip = c,
             previous = others.firstOrNull(),
@@ -155,7 +155,7 @@ data class AudioClip(
     fun manualOffsetFrames(sampleRate: Int): Int = Math.round(manualOffsetMs / 1000.0 * sampleRate).toInt()
 
     fun sanitized(): AudioClip = copy(
-        name = name.take(40),
+        name = name.takeWhole(40),
         seconds = seconds.takeIf { it.isFinite() }?.coerceIn(0.0, 600.0) ?: 0.0,
         start = start.coerceIn(0, if (song) MAX_SONG_START else MAX_START),
         loopSteps = ((loopSteps.coerceIn(8, MAX_LOOP) + 3) / 4) * 4,

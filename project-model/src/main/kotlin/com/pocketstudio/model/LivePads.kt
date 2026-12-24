@@ -53,7 +53,7 @@ data class LiveClip(
     )
 
     fun sanitized() = copy(
-        name = name.take(40),
+        name = name.takeWhole(40),
         beats = beats.coerceIn(1, LivePads.MAX_BEATS),
         gain = gain.takeIf { it.isFinite() }?.coerceIn(0f, 2f) ?: 1f,
         bpm = bpm.takeIf { it.isFinite() && it in AutoTempo.MIN_BPM..AutoTempo.MAX_BPM } ?: 0.0,

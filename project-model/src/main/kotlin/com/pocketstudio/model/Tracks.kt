@@ -57,7 +57,7 @@ data class InstrumentTrack(
 ) {
     fun sanitized(): InstrumentTrack = copy(
         layers = Layers.sanitize(layers),
-        name = name.take(MAX_NAME).ifBlank { "Piste ${id + 1}" },
+        name = name.takeWhole(MAX_NAME).ifBlank { "Piste ${id + 1}" },
         color = color.coerceIn(0, COLORS - 1),
         engine = engine.coerceIn(0, ENGINE_808),
         synth = synth.sanitized(),
@@ -135,9 +135,9 @@ fun Project.viewOfTrack(id: Int): Project {
  */
 fun Project.freeTrackName(base: String, numbered: Boolean = false): String {
     val taken = instrumentTracks.map { it.name }.toSet()
-    val whole = base.take(InstrumentTrack.MAX_NAME)
+    val whole = base.takeWhole(InstrumentTrack.MAX_NAME)
     if (!numbered && whole !in taken) return whole
-    return generateSequence(2) { it + 1 }.map { n -> "${base.take(InstrumentTrack.MAX_NAME - " $n".length).trimEnd()} $n" }.first { it !in taken }
+    return generateSequence(2) { it + 1 }.map { n -> "${base.takeWhole(InstrumentTrack.MAX_NAME - " $n".length).trimEnd()} $n" }.first { it !in taken }
 }
 
 /** A new track (or null when all eight exist), with a free id, a fresh mixer channel, the next colour and a name no other track has. */
@@ -335,7 +335,7 @@ data class SampledPatch(
 
     fun sanitized(): SampledPatch = copy(
         file = file?.takeIf { PadSample(it, "").isSafe },
-        name = name.take(40),
+        name = name.takeWhole(40),
         root = root.finiteOr(60f).coerceIn(0f, 127f),
         start = start.finiteOr(0f).coerceIn(0f, 0.999f),
         end = end.finiteOr(1f).coerceIn(0.001f, 1f),

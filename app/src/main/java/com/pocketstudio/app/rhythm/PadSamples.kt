@@ -8,6 +8,7 @@ import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.engine.NativeSample
 import com.pocketstudio.model.PadSample
+import com.pocketstudio.model.takeWhole
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -41,7 +42,7 @@ class PadSamples(private val dir: File, private val clock: () -> Long = { System
         dir.mkdirs()
         val file = "${UUID.randomUUID().toString().take(12)}.wav"
         FloatWav.write(File(dir, file), pcm)
-        return PadSample(file, name.take(40)) to prepare(file, pcm, fresh = true)
+        return PadSample(file, name.takeWhole(40)) to prepare(file, pcm, fresh = true)
     }
 
     /**
@@ -263,7 +264,7 @@ class PadSamples(private val dir: File, private val clock: () -> Long = { System
 
         /** C18-rythme-93: a file's name without its ending; « v1.2 kick » has none and stays whole. */
         fun nameFrom(displayName: String?): String =
-            displayName?.let { n -> if (n.substringAfterLast('.', "").trim().lowercase(java.util.Locale.ROOT) in SOUND_ENDINGS) n.substringBeforeLast('.') else n }?.takeIf { it.isNotBlank() }?.take(40) ?: "Son importé"  // shown translated (DefaultNames)
+            displayName?.let { n -> if (n.substringAfterLast('.', "").trim().lowercase(java.util.Locale.ROOT) in SOUND_ENDINGS) n.substringBeforeLast('.') else n }?.takeIf { it.isNotBlank() }?.takeWhole(40) ?: "Son importé"  // shown translated (DefaultNames)
 
         fun isSilent(pcm: Pcm) = pcm.data.all { abs(it) < 1e-4f }
     }

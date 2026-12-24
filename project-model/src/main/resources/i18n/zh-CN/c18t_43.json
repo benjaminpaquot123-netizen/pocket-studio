@@ -1,1 +1,13 @@
-{}
+{
+  "Écouté seul : %s": "正在单独播放%s",
+  "Arrêter et garder ma prise": "停止并保留我的录音",
+  "Cette piste enregistre": "此音轨正在录音",
+  "Choisir où elle joue (mode Pro)": "选择它在哪里播放（专业模式）",
+  "Elles sont dans le Remix": "它们在混音里",
+  "L'Acid 303 est déjà là : voici sa page.": "Acid 303 已经在了：这就是它的页面。",
+  "La batterie est la base du morceau : elle garde son nom et ne se supprime pas. Tu peux la couper ou changer ses sons.": "鼓是歌曲的基础：名称不能改，也不能删除。你可以把它静音，或更换它的声音。",
+  "La voix et les pistes de la chanson": "歌曲的人声和音轨",
+  "Supprimer la piste": "删除音轨",
+  "Ta prise est en cours. Tu peux l'arrêter et la garder, ou supprimer la piste avec elle.": "正在录音。你可以停止并保留录音，或连同音轨一起删除。",
+  "En haut, ● enregistre tout de suite avec le micro.": "点上方的 ●，立即用麦克风录音。"
+}

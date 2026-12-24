@@ -36,10 +36,10 @@ object MixTips {
         if (solos.isNotEmpty()) tips += MixTip("solo", tr("Un solo est resté allumé : on n'entend plus que %s.", names(p, solos)), tr("Tout réentendre"))
         // The acid line is the bass of an acid song.
         val bassRoles = setOf(GuideRoles.BASS, GuideRoles.SUB, GuideRoles.BASS2, GuideRoles.ACID)
-        val kickPlays = facts.playing(GuideRoles.KICK).isNotEmpty()
+        val kickPlays = facts.playing(GuideRoles.KICK).any { audible(p, it) }
         // Measured by the Guide: the track furthest from its place, the bass first when it covers the kick.
         facts.fresh?.let { m ->
-            val off = GuideLevels.offsets(facts, m).filter { abs(it.value) > GuideLevels.TOLERANCE_DB }
+            val off = GuideLevels.offsets(facts, m).filter { (key, by) -> abs(by) > GuideLevels.TOLERANCE_DB && facts.trackOf(key)?.let { audible(p, it) } != false }
             off.entries.sortedWith(compareByDescending<Map.Entry<String, Float>> { e -> facts.trackOf(e.key)?.role in bassRoles && e.value > 0f }.thenByDescending { abs(it.value) })
                 .firstOrNull()?.let { (key, offset) ->
                     val t = facts.trackOf(key) ?: return@let
@@ -48,7 +48,7 @@ object MixTips {
                 }
         }
         // Not measured: what the faders say.
-        val heard = facts.tracks.filter { it.channel != Mixer.MASTER && it.channel in 0 until Mixer.CHANNELS && !it.key.startsWith("bus:") }
+        val heard = facts.tracks.filter { it.channel != Mixer.MASTER && it.channel in 0 until Mixer.CHANNELS && !it.key.startsWith("bus:") && audible(p, it) }
             .distinctBy { it.channel }
         if (kickPlays) {
             heard.filter { it.role in bassRoles }.firstOrNull { t -> overStart(p, t.channel) >= BASS_OVER_DB }?.let { t ->
@@ -82,6 +82,10 @@ object MixTips {
             else -> MixTip(id, tr("« %s » se perd dans le mix.", name), tr("Le monter un peu"), t.channel, db)
         }
     }
+
+    /** [t] is not muted, nor (a pad) the drums it goes through: a silent track covers nothing (C18-rythme-430). */
+    private fun audible(p: Project, t: GuideTrack): Boolean =
+        p.mixer.channels.getOrNull(t.channel)?.mute != true && !(t.key.startsWith("pad:") && p.mixer.channels.getOrNull(0)?.mute == true)
 
     private fun overStart(p: Project, ch: Int): Float = db(p.mixer.channels[ch].volume) - db(p.mixer.startVolume(ch))
 

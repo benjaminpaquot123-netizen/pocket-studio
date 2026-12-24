@@ -21,7 +21,8 @@ internal fun RhythmViewModel.midiControlBody(channel: Int, controller: Int, valu
     if (controller == com.pocketstudio.app.midi.MidiViewModel.CC_MOD_WHEEL || controller == com.pocketstudio.app.midi.MidiViewModel.CC_SUSTAIN) {
         // The pedal holds the notes of a take too (the engine already holds the sound).
         if (controller == com.pocketstudio.app.midi.MidiViewModel.CC_SUSTAIN && channel != 9) recordSustain(value >= 64)
-        if (_learning.value == null) return true  // played by the engine already
+        // Played by the engine already; C18-notes-16: and, learnt, it moves its setting too.
+        if (_learning.value == null && project.value.midiMap.none { it.controller == controller }) return true
     }
     _learning.value?.let { target ->
         _learning.value = null

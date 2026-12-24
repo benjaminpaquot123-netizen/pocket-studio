@@ -8,6 +8,7 @@ import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.sceneView
 import com.pocketstudio.model.switchScene
 import com.pocketstudio.model.track
@@ -49,6 +50,7 @@ internal fun RhythmViewModel.recordNoteOnBody(pitch: Int, velocity: Float) {
     if (_recording.value) heldKeys[pitch] = (heldKeys[pitch] ?: 0) + 1
     val at = recordAt(LiveSlots.INST + id) { clipTicks(id, it) }
     if (at == null) {
+        sayTooEarly()
         takeDropped { "key $pitch: ${whyNotRecorded()}" }
         return
     }
@@ -65,6 +67,7 @@ internal fun RhythmViewModel.recordNoteOnBody(pitch: Int, velocity: Float) {
 internal fun RhythmViewModel.recordSustainBody(down: Boolean) {
     sustainDown = down
     if (down) return
+    pedalUp()
     val released = sustained.toList()
     sustained.clear()
     released.forEach { writeNoteOff(it) }
@@ -76,6 +79,12 @@ internal fun RhythmViewModel.whyNotRecorded(): String = when {
     !_transport.value.playing -> "transport stopped"
     else -> recordPosition()?.let { String.format(java.util.Locale.ROOT, "position %.2f (before the take's first step)", it) }
         ?: "no position (engine ${if (NativeEngine.isAvailable) "on" else "off"})"
+}
+
+/** V1-027: played during the count-in, it is not in the take: said once a take (a short line, never a window over the keys). */
+internal fun RhythmViewModel.sayTooEarly() {
+    if (_noteTake.value == null || takeDrops.isNotEmpty() || (recordPosition() ?: return) >= 0) return
+    android.widget.Toast.makeText(getApplication(), tr("La prise commence après le décompte."), android.widget.Toast.LENGTH_SHORT).show()
 }
 
 internal fun RhythmViewModel.takeDropped(why: () -> String) {

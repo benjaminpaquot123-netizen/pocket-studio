@@ -2,9 +2,12 @@
 
 Branche `eq/c18t-74`, partie des têtes finies de C18T-31, 51, 55, 64, 66, 68, 70 et 80 fusionnées (`8172048379`). Rouge : `2abd53c652`, `dd011b089e`, `59cb85e4ac`, `f8f268d2fe`. Vert : `112b7a6589`, `04a3effbeb`, `a87a7d54de`, `ad4214e2d9`, `843a54ca12`, `e26865130a`. État des 11 défauts de la fiche et des 4 points en plus : « tenté », sauf la moitié Remix du reste de C18T-68, « non prise ». Aucun « déjà fait ».
 
-Retour du chef (2026-12-24, relecture neuve de PORTE-50 : 1 grave), depuis `694c056bd7`. Rouge : `b102e5447f`, `8aa18534f0`. Vert : `310d8d6cc3`, `39d9537e79`. État : « tenté » ; **un grave reste ouvert, hors de mes fichiers** (premier point des limites).
+Retour du chef (2026-12-24, relecture neuve de PORTE-50 : 1 grave), depuis `694c056bd7`. Rouge : `b102e5447f`, `8aa18534f0`. Vert : `310d8d6cc3`, `39d9537e79`. État : « tenté ».
+
+Suite du retour (2026-12-24, le chef me donne `punch` et `passage` dans `AudioEdits.kt`) : « Refaire » jusqu'à la dernière mesure n'allonge plus la boucle. Rouge : `8490bd96f4`, `e328de331c`, `70d74f4804`, `e194309454`. Vert : `96a72019d1`, `57369aaeb7`, `cee928a537`. Puis têtes neuves de C18T-55, 66, 68 et 80 fusionnées (`5167c1afba`), sans la branche de C18T-85. État : « tenté ».
 
 ## Ce qui change
+- « Refaire » jusqu'à la dernière mesure garde la boucle à ses 32 pas à 100, 110 et 120 BPM : une boucle « une fois par partie » s'entend à chaque passe, et aucune mesure fantôme n'est proposée. Vrai aussi pour une voix décalée plus tôt ou plus tard, qui commence au milieu du passage, enregistrée à 44,1 kHz, ou arrêtée avant la barre. L'ancienne voix hors du passage reste entière (à 2 échantillons près). Un passage qui dépasse vraiment la fin allonge la prise comme avant (`passage`, `AudioEdits.kt` ; `punch` n'a pas changé).
 - Sur une boucle étirée au tempo du morceau, « Recaler sur le tempo » se montre dès que « Refaire » le demande ; une fois touché, la boucle est au tempo du morceau, avec le même décalage et le même nombre de pas, et « Refaire » s'allume (retour du chef ; `offTempo`, une seule condition pour le bouton, « Refaire » et `realignTake`).
 - Une boucle qui suit le tempo n'est plus dite « pas au tempo » et compte pour les mesures qu'elle joue ; trop loin du tempo pour être étirée, elle est encore dite « pas au tempo » (22).
 - En 5 temps, un son très long mis en boucle revient sur un premier temps (23).
@@ -21,7 +24,11 @@ Retour du chef (2026-12-24, relecture neuve de PORTE-50 : 1 grave), depuis `694c
 - Un passage rechanté porte le nom de la nouvelle prise (reste de V1-231).
 
 ## Limites et restes, non pris
-- **grave, déjà là, non pris (hors liste), et ce lot l'ouvre aux boucles étirées une fois recalées** : « Refaire » jusqu'à la dernière mesure d'une boucle l'allonge de 10 ms, donc d'un pas (33 au lieu de 32). Une boucle « une fois par partie » se tait alors une passe sur deux dans une partie de sa longueur, et « Refaire » propose une mesure qui n'existe pas. Mesuré par un test temporaire sur `AudioEdits.passage`, à 100, 110 et 120 BPM : 32 → 33 pas, `engineLoopSteps` 32 → 64. Cause : `AudioEdits.punch`, `val end = maxOf(…)`, garde la place du fondu après la fin du passage. Proposition : dans `AudioEdits.kt`, ne pas dépasser la fin de la boucle quand le passage finit sur elle, avec un test à décalage 0 qui contrôle `steps`.
+- gêne, déjà là, non pris (hors liste) : « Refaire » peut encore doubler la boucle, donc la taire une passe sur deux, quand la voix commence dans le passage et sur un pas impair (ou, plus rare, avec un grand décalage). Calculé, pas testé : 120 BPM, premier pas 9, 23 pas, refaire les deux mesures, 32 → 64. Cause : `startedEarlier` (`Takes.kt`) arrondit le premier pas au plus proche. Proposition : l'arrondir vers le bas, avec un test rouge ; 2,9 % de tirages au hasard touchés, 0,3 % après.
+- gêne, vient de ce lot : quand le début d'une voix « une fois par partie » a été coupé et la laisse un peu en avance, les derniers instants rechantés avant la barre sont coupés (calculé : 245 ms au plus ; 100 ms à 120 BPM pour 100 ms d'avance). Le choix : perdre ce bout plutôt que rendre la boucle muette une passe sur deux.
+- détail, déjà là : une voix de la chanson en avance de 40 ms compte 33 pas après « Refaire », donc une mesure de trop est proposée ; elle ne se tait pas.
+- détail, déjà là : une boucle déjà allongée par l'ancien défaut n'est pas réparée par la mise à jour.
+- à la fusion avec C18T-85, qui touche aussi `passage` : aucun conflit, vérifié à blanc sur `fa6458892b`.
 - gêne, vient de ce lot : recaler une boucle étirée pendant la lecture la coupe jusqu'à sa prochaine passe (comme « Normaliser »).
 - détail, vient de ce lot : une boucle recalée suit encore le tempo ; s'il change ensuite, c'est le son déjà étiré qui l'est de nouveau. Annuler rend l'original.
 - détail, vient de ce lot : pour une boucle étirée, le bouton « Recaler » n'a pas de phrase au-dessus de lui ; la raison est dite sous « Refaire ».
@@ -42,11 +49,19 @@ Retour du chef (2026-12-24, relecture neuve de PORTE-50 : 1 grave), depuis `694c
 - détail : le reste de coupe plus court qu'une demi-croche, gardé en millisecondes, n'est pas étiré à un autre tempo (379).
 - détail : une piste gelée avant ce lot ne se dit périmée ni pour la longueur d'une partie ni pour le kick ; la geler de nouveau suffit.
 - Clés orphelines de ce lot : aucune. Aucun texte neuf, pas de catalogue `c18t_74.json`.
+## Tests de la suite (code `5167c1afba`)
+- `C18t74PassageTest` : 12 tests. 9 rouges sur l'ancien code ou sur une étape de la réparation, 3 témoins verts ; tous verts après. Témoins : le nouveau son tombe dans sa mesure, un passage qui dépasse la fin allonge comme avant, une voix de la chanson garde son dernier mot.
+- Balayage par le calcul (pas l'appli), par un relecteur neuf, 600 000 cas au hasard : aucune ancienne voix perdue, aucun passage refusé à tort.
+- `:project-model:test` entier et l'appli (classes du premier passage, plus `*Realign*` et `*C18t02MoteurTest`) : 2902 tests, 1 rouge hérité, `I18nCatalogTest#noTranslationIsLeftUnused` (14 traductions sans emploi, venues des bases ; ce lot ne change aucun texte).
+- `garde-transverse.sh` : 48 classes, 757 tests de l'appli verts ; côté langues, le même rouge hérité.
+- Self-test du banc : vert, 401 verts, 0 rouge, 168 sautés.
+- Pas écouté : la preuve porte sur les longueurs et les niveaux du son écrit, pas sur une écoute.
+
 ## Tests du retour (code `39d9537e79`)
 - `C18t74RealignTest` : 6 tests par le vrai écran et le vrai modèle, 4 rouges sur l'ancien code, 2 témoins verts ; tous verts après. L'étirement du son y est imité (il rend la longueur demandée) : le son natif n'est pas prouvé ici.
 - `:project-model:test` entier et les mêmes classes de l'appli : 2873 tests, 2 rouges. `I18nCatalogTest#noTranslationIsLeftUnused` : 10 traductions sans emploi, héritées (ce retour ne change aucun texte). `C18t13RemixSonSurPisteTest#aTakeSungAfterTheTempoChangedInTheCountInIsNotSaidOutOfTempo` : rouge une fois à la charge, vert rejoué.
 - `garde-transverse.sh` : 48 classes, 757 tests de l'appli verts ; côté langues, le même rouge hérité.
-- Self-test du banc : **pas rejoué en entier sur ce code**, à refaire une fois le grave tranché.
+- Self-test du banc : pas rejoué sur ce code ; fait sur le code de la suite, ci-dessus.
 - Écran regardé en capture (bouton « Recaler » et « Refaire ») ; aucune capture commitée.
 
 ## Tests du premier passage (code `ff0f8e90e`, intégration avec le paquet 49 fusionnée ; les fichiers du lot n'ont pas changé depuis `e26865130a`)
@@ -57,8 +72,8 @@ Retour du chef (2026-12-24, relecture neuve de PORTE-50 : 1 grave), depuis `694c
 - 76 classes voisines de l'appli sur `112b7a6589` : `C18t04LiveKeysTest#theNamesShowUnderTheBlackKeysInBigLetters`, rouge aussi sur la base, et `C18t13RemixSonSurPisteTest`, instable à la charge, vert seul.
 - Frise et menu regardés en capture ; aucune capture commitée. Le bouton « Refaire » gris est vu par son test, pas en capture.
 
-tests: *C18t74RhythmTest, *C18t74TimelineTest, *C18t74PunchTest, *C18t74RealignTest
-fichiers: app/src/main/java/com/pocketstudio/app/audiotracks/AudioTracksScreen.kt, app/src/main/java/com/pocketstudio/app/instruments/SampledPanel.kt, app/src/main/java/com/pocketstudio/app/rhythm/PadSamples.kt, app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt, app/src/main/java/com/pocketstudio/app/rhythm/Slicer.kt, app/src/main/java/com/pocketstudio/app/session/TimelineScreen.kt, app/src/test/java/com/pocketstudio/app/audiotracks/C18t74PunchTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/C18t74RealignTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/C18t74RhythmTest.kt, app/src/test/java/com/pocketstudio/app/session/C18t74TimelineTest.kt, docs/decisions/c18t-74.md, project-model/src/main/kotlin/com/pocketstudio/model/AudioTracks.kt, project-model/src/main/kotlin/com/pocketstudio/model/Freeze.kt, project-model/src/main/kotlin/com/pocketstudio/model/Project.kt, project-model/src/main/kotlin/com/pocketstudio/model/StemEdits.kt, project-model/src/main/kotlin/com/pocketstudio/model/Takes.kt, project-model/src/main/kotlin/com/pocketstudio/model/Tracks.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t74AudioTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t74FreezeTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t74OctaveTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t74PartsTest.kt, docs/audits/ultra/c18t-74-rapport.md, docs/audits/ultra/c18t-74-relecture.md
+tests: *C18t74RhythmTest, *C18t74TimelineTest, *C18t74PunchTest, *C18t74RealignTest, *C18t74PassageTest
+fichiers: app/src/main/java/com/pocketstudio/app/audio/AudioEdits.kt, app/src/main/java/com/pocketstudio/app/audiotracks/AudioTracksScreen.kt, app/src/main/java/com/pocketstudio/app/instruments/SampledPanel.kt, app/src/main/java/com/pocketstudio/app/rhythm/PadSamples.kt, app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt, app/src/main/java/com/pocketstudio/app/rhythm/Slicer.kt, app/src/main/java/com/pocketstudio/app/session/TimelineScreen.kt, app/src/test/java/com/pocketstudio/app/audio/C18t74PassageTest.kt, app/src/test/java/com/pocketstudio/app/audiotracks/C18t74PunchTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/C18t74RealignTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/C18t74RhythmTest.kt, app/src/test/java/com/pocketstudio/app/session/C18t74TimelineTest.kt, docs/decisions/c18t-74.md, project-model/src/main/kotlin/com/pocketstudio/model/AudioTracks.kt, project-model/src/main/kotlin/com/pocketstudio/model/Freeze.kt, project-model/src/main/kotlin/com/pocketstudio/model/Project.kt, project-model/src/main/kotlin/com/pocketstudio/model/StemEdits.kt, project-model/src/main/kotlin/com/pocketstudio/model/Takes.kt, project-model/src/main/kotlin/com/pocketstudio/model/Tracks.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t74AudioTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t74FreezeTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t74OctaveTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t74PartsTest.kt, docs/audits/ultra/c18t-74-rapport.md, docs/audits/ultra/c18t-74-relecture.md
 chemin: Pistes audio, « Garder la sélection » sur une boucle qui suit le tempo | test: C18t74RhythmTest#theHalfKeptOfALoopThatFollowsTheTempoStaysOnItsBar
 chemin: Morceau, bout de piste déplacé d'une mesure | test: C18t74RhythmTest#aPieceNeverMovesByAFractionOfABar
 chemin: Morceau, menu d'un bout de piste, « plus tôt » gris | test: C18t74TimelineTest#aPieceWithoutABarBeforeItCannotGoEarlier
@@ -66,6 +81,7 @@ chemin: Pads, nom d'un son long avec emoji | test: C18t74RhythmTest#aLongNameIsN
 chemin: Découpe, nom d'une tranche | test: C18t74RhythmTest#aSliceNameIsNeverCutInTheMiddleOfAnEmoji
 chemin: Pads, son ajouté, nom de 60 lettres | test: C18t74RhythmTest#aSoundAddedKeepsSixtyLetters
 chemin: Pistes audio, « Refaire un passage » sur une boucle étirée | test: C18t74PunchTest#noPassageIsPromisedInAStretchedLoop
+chemin: Pistes audio, « Refaire » jusqu'à la dernière mesure d'une boucle | test: C18t74PassageTest#aTakeCompletedToTheBarLineIsStillHeardAtEachPass
 chemin: Pistes audio, « Recaler sur le tempo » puis « Refaire » sur une boucle étirée | test: C18t74RealignTest#aStretchedLoopIsRealignedThenTakesAPassage
 corrige: C18-rythme-139 | gravité: grave | rejeu impossible : trouvé par un test de recherche, aucun siège à rejouer ; preuve rouge puis vert par C18t74PartsTest#aTrackAddedInThreeFourLengthensNoPart et #aTrackDuplicatedInThreeFourLengthensNoPart
 corrige: C18-rythme-22 | gravité: moyen

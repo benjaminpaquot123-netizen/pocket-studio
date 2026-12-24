@@ -32,9 +32,19 @@ Rouge : 40f977fe, puis 38c8a068 (après la première relecture). Vert : b5da5df7
 
 La chanson est protégée et la version qui la tient est nommée : « Nuit (Copie d'avant la dernière séance) ». Reste un effet de cette protection, dans `app/src/main/java/com/pocketstudio/app/remix/RemixScreen.kt` (`songInUse`), hors de la liste du lot. Trouvé par la relecture neuve, lu dans le code, pas joué dans l'écran :
 - Un remix déjà sauvegardé est rouvert, sa chanson est retirée par « Retirer du morceau », puis la poubelle est touchée. La version d'avant tient encore la chanson : la fenêtre refuse et répète « Retire-le d'abord de ce morceau », ce qui est déjà fait. Cela dure jusqu'à la première sauvegarde d'une séance suivante de ce morceau. C'est le cas de C18-remix-89 qui revient ; `C18t33PoubelleTest` reste vert, car il part d'un morceau sans version d'avant.
-- Lignes voulues, au début de `songInUse`, avant `val binned` :
-  `val before = tr("Copie d'avant la dernière séance")`
-  `if (!open && users.isNotEmpty() && users.all { before in it }) return tr("« %s » joue encore dans %s. Elle se libère quand tu modifies ce morceau à la prochaine séance, ou quand tu le supprimes pour de bon.", song, users.joinToString(", ") { tr("« %s »", it) })`
+- Lignes voulues dans `songInUse` (écrites avec la relecture, jamais compilées ni testées) :
+  ```kotlin
+  val before = tr("Copie d'avant la dernière séance")
+  val held = users.count { before in it }
+  val binned = users.count { before !in it && it.endsWith(tr(" (corbeille)")) }
+  val alive = users.size - held - binned + if (open) 1 else 0
+  // names: unchanged
+  if (alive == 1 && binned == 0 && held == 0) { /* the return of today, unchanged */ }
+  // one more line in the last listOfNotNull:
+  tr("Une copie d'avant la dernière séance la garde encore : elle se libère quand tu modifies ce morceau à une prochaine séance, ou quand tu le supprimes et vides la corbeille.").takeIf { held > 0 },
+  ```
+- À tester avec : version d'avant seule, la même dans la corbeille, deux morceaux, version d'avant plus morceau ouvert.
+- Voisin, passager, même fichier (`usedBy - openName`) : chanson retirée, morceau sauvegardé, chanson remise par ↶, poubelle touchée avant la sauvegarde suivante ; le morceau ouvert est alors nommé deux fois.
 - La phrase neuve est à traduire dans les 14 langues. Je ne l'ai pas mise dans `c18t_24.json` : sans emploi, elle rougirait `noTranslationIsLeftUnused`.
 
 ## Tests changés

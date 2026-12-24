@@ -1,0 +1,60 @@
+Écran 11 (616x1371)
+icône (dossier ouvert) ✓ « Boom bap Zapisano » @ 185,42
+bouton « Prosty » @ 412,42
+icône ● @ 499,42
+bouton ▶ « ta część » @ 571,42
+bouton « 92  Tempo » @ 75,114
+icône « Refren takt 5/64 » ▾ @ 223,114
+bouton « ? » @ 571,114
+icône ▶ [coupé] @ 78,150
+texte « A · Intro 4 takty » [coupé] @ 206,150
+icône ▶ @ 78,210
+texte « C · Refren 8 taktów  ·  Pokaż kawałki (3)  ·  gra » @ 272,210
+icône ⌄ @ 466,210
+icône ⋮ @ 538,210
+icône ▶ @ 78,306
+texte « B · Zwrotka 16 taktów  ·  Pokaż kawałki (3) » @ 272,306
+icône ⌄ @ 466,306
+icône ⋮ @ 538,306
+icône ▶ @ 78,402
+texte « C · Refren 8 taktów  ·  Pokaż kawałki (3) » @ 272,402
+icône ⌄ @ 466,402
+icône ⋮ @ 538,402
+icône ▶ @ 78,498
+texte « B · Zwrotka 16 taktów  ·  Pokaż kawałki (3) » @ 272,498
+icône ⌄ @ 466,498
+icône ⋮ @ 538,498
+icône ▶ @ 78,594
+texte « C · Refren 8 taktów  ·  Pokaż kawałki (3) » @ 272,594
+icône ⌄ @ 466,594
+icône ⋮ @ 538,594
+icône ▶ @ 78,690
+texte « H · Koniec 4 takty » @ 206,690
+icône − [désactivé] @ 334,690
+icône + @ 466,690
+icône ⋮ @ 538,690
+texte « × 1 » @ 400,690
+texte « Dodaj: » @ 74,759
+bouton « + A · Intro » @ 128,822
+bouton « + B · Zwrotka » @ 328,822
+bouton « + C · Refren » @ 138,903
+bouton « + D · Bridge » @ 339,903
+bouton « + E · Zwrotka 2 » @ 155,984
+bouton « + F · Zwrotka 3 » @ 389,984
+bouton « + G · Refren 2 » [coupé] @ 148,1041
+bouton « + H · Koniec » [coupé] @ 361,1041
+bouton (boussole) « Przewodnik  · Zmień dźwięk 29 % » ⌃ [état « zwinięte »] @ 308,1083
+icône ↶ « Cofnij » [désactivé] @ 77,1155
+image ↷ @ 189,1145
+bouton ■ « utwór » @ 302,1155
+texte « 92 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

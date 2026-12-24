@@ -1,0 +1,9 @@
+Écran 103 (1200x540)
+texte « Gotowe » @ 283,108
+texte « Techno-z-Detroit-utwór-20261224-051639.m4a, kopia jest też w Muzyka › BenStudio. » @ 600,186
+texte « −11,2 LUFS zintegrowane · szczyt −2,2 dBTP » @ 419,235
+texte « M4A, 48 kHz, 256 kb/s · 5 min 35 s » @ 375,268
+texte « Cel: Auto (styl) · −8 LUFS » @ 331,301
+texte « Różnica względem celu: −3,2 LU. » @ 369,334
+texte « Zobacz moje pliki » @ 775,420
+texte « OK » @ 940,420

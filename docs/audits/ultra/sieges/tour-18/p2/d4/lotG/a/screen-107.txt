@@ -1,0 +1,19 @@
+Écran 107 (1200x540)
+dessin @ 600,36
+texte « Dźwięk: Bas » @ 241,108
+texte « Zamknij » @ 996,108
+texte « Dotknij dźwięku: zastąpi dźwięk tej ścieżki w całym utworze. » @ 423,172
+icône ← @ 180,237
+texte « Basy » @ 636,237
+bouton (vagues) (dents de scie) « Okrągły bas Piła · trzymany » @ 369,333
+icône ☆ @ 546,333
+bouton (vagues) (zigzag) « Sub bas Trójkąt · trzymany » @ 831,333
+icône ☆ @ 1008,333
+bouton (vagues) (dents de scie) « Bas reese Piła · trzymany » @ 369,441
+icône ☆ @ 546,441
+bouton (vagues) (dents de scie) « Nowoczesny reese Piła · 5 głosów · trzymany » @ 831,441
+icône ☆ @ 1008,441
+bouton (vagues) (dents de scie) « Bas wobble Piła · trzymany » [coupé] @ 369,520
+icône ☆ [coupé] @ 546,529
+bouton (vagues) (dents de scie) « Mówiący bas Piła · trzymany » [coupé] @ 831,520
+icône ☆ [coupé] @ 1008,529

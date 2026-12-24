@@ -1,0 +1,76 @@
+Écran 42 (1035x1243)
+dessin @ 518,36
+texte « Lead » @ 483,108
+texte « 关闭 » @ 930,108
+texte « 播放于： » [coupé] @ 101,159
+bouton « 全部 » [coupé, sélectionné] @ 195,164
+bouton « A · 前奏 » [coupé] @ 312,164
+bouton « B · 律动 » [coupé] @ 444,164
+bouton « C · 高潮 » [coupé] @ 577,164
+bouton « D · 间奏 » [coupé] @ 710,164
+bouton « E · 前奏 2 » [coupé] @ 851,164
+bouton « F · 渐强段 » [coupé] @ 952,164
+bouton « 3. 失真 » [sélectionné] @ 374,229
+icône ⏻ @ 722,229
+icône ⌃ @ 794,229
+icône ⌄ @ 866,229
+icône ✕ @ 938,229
+bouton « 全部 » @ 195,307
+bouton « A · 前奏 » @ 312,307
+bouton « B · 律动 » @ 444,307
+bouton « C · 高潮 » [sélectionné] @ 577,307
+bouton « D · 间奏 » @ 710,307
+bouton « E · 前奏 2 » @ 851,307
+bouton « F · 渐强段 » [coupé] @ 952,307
+texte « 播放于： » @ 101,307
+texte « 把声音推进红区：温暖（过载）、毛糙（Fuzz）、尖锐（削波）或金属感（折叠）。 » @ 419,363
+texte « 驱动 » @ 493,392
+texte « 45% » @ 949,392
+curseur [état « 45% », à 45 %, poignée @ 473,444] @ 518,444
+texte « 音调 » @ 478,495
+texte « 5.2 kHz » @ 934,495
+curseur [état « 5.2 kHz », à 60 %, poignée @ 608,547] @ 518,547
+texte « 类型 » @ 497,598
+texte « 过载 » @ 953,598
+curseur [état « 过载 », à 0 %, poignée @ 68,650] @ 518,650
+texte « 混合 » @ 486,701
+texte « 100% » @ 942,701
+curseur [état « 100% », à 100 %, poignée @ 968,753] @ 518,753
+bouton « 4. 合唱效果 » @ 374,831
+icône ⏻ @ 722,831
+icône ⌃ @ 794,831
+icône ⌄ @ 866,831
+icône ✕ @ 938,831
+texte « 播放于： » @ 101,909
+bouton « 全部 » @ 195,909
+bouton « A · 前奏 » @ 312,909
+bouton « B · 律动 » @ 444,909
+bouton « C · 高潮 » [sélectionné] @ 577,909
+bouton « D · 间奏 » @ 710,909
+bouton « E · 前奏 2 » @ 851,909
+bouton « F · 渐强段 » [coupé] @ 952,909
+bouton « 5. 参量均衡器 » @ 374,987
+icône ⏻ @ 722,987
+icône ⌃ @ 794,987
+icône ⌄ @ 866,987
+icône ✕ @ 938,987
+bouton « D · 间奏 » [coupé] @ 98,1065
+bouton « E · 前奏 2 » @ 213,1065
+bouton « F · 渐强段 » @ 364,1065
+bouton « G · 渐强段 2 » @ 526,1065
+bouton « H · 高潮 2 » @ 690,1065
+bouton « I · 高潮 3 » @ 838,1065
+bouton « J · 结束 » [coupé] @ 944,1065
+icône ⏻ @ 722,1143
+icône ⌃ @ 794,1143
+icône ⌄ @ 866,1143
+icône ✕ @ 938,1143
+bouton « 6. 乒乓回声 » @ 374,1143
+bouton « 全部 » @ 195,1220
+bouton « A · 前奏 » @ 312,1220
+bouton « B · 律动 » @ 444,1220
+bouton « C · 高潮 » [sélectionné] @ 577,1220
+bouton « D · 间奏 » @ 710,1220
+bouton « E · 前奏 2 » @ 851,1220
+bouton « F · 渐强段 » [coupé] @ 952,1220
+texte « 播放于： » @ 101,1221

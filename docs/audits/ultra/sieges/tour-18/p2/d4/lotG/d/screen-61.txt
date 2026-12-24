@@ -1,0 +1,4 @@
+Écran 61 (540x1170)
+texte « Parte da modificare » @ 236,395
+texte « A » @ 236,464
+texte « + Nuova parte (copia di A) » @ 236,558

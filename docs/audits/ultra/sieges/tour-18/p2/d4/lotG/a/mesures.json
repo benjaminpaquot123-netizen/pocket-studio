@@ -1,0 +1,48 @@
+{
+  "siege": "a",
+  "niveau": "2",
+  "options": {
+    "lang": "pl",
+    "device": "phoneLand",
+    "font": "100",
+    "mode": "pro",
+    "theme": "night",
+    "gestes.max": "120",
+    "mission": "premier-morceau",
+    "timeout.minutes": "30",
+    "niveau": "2"
+  },
+  "mesures": {
+    "gestes": 106,
+    "images": 2,
+    "gestes_premier_son": 8,
+    "gestes_premier_partage": 97,
+    "touchers_a_vide": 26,
+    "touchers_desactives": 0,
+    "retours": 2,
+    "retours_immediats": 0,
+    "ecrans": 111,
+    "ecrans_revisites": 14,
+    "defilements_sans_toucher": 24,
+    "appels_aide": 4,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 194,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 9.3,
+      "simule": 2.4,
+      "jvm": 19.4,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "premier-morceau",
+  "resultat": "reussie",
+  "pourquoi": "« Techno de Detroit » : 36 parties, 335 s ; partagé : Techno-z-Detroit-utwór-20261224-051639.m4a"
+}

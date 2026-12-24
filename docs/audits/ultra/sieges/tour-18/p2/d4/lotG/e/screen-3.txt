@@ -1,0 +1,77 @@
+Écran 3 (1035x1243)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 » @ 403,42
+bouton « 간단 » @ 840,42
+icône ● @ 918,42
+bouton ▶ « 이 파트 » @ 990,42
+bouton « 120  템포 » @ 78,123
+bouton « ? » @ 990,123
+icône « 파트: A » ▾ @ 78,198
+bouton « 킥 » @ 75,300
+bouton « 킥 2 » @ 200,300
+bouton « 스네어 » @ 325,300
+bouton « 스네어 2 » @ 450,300
+bouton « 클랩 » @ 75,406
+bouton « 하이햇 » @ 200,406
+bouton « 오픈 하이햇 » @ 325,406
+bouton « 로우 탐 » @ 450,406
+bouton « 미드 탐 » @ 75,512
+bouton « 하이 탐 » @ 200,512
+bouton « 림 » @ 325,512
+bouton « 카우벨 » @ 450,512
+bouton « 심벌 » @ 75,618
+bouton « 셰이커 » @ 200,618
+bouton « 콩가 » @ 325,618
+bouton « 잽 » @ 450,618
+texte « 패드는 소리를 내고, 칸은 히트를 저장해요. 길게 누르기: 사운드 바꾸기. » @ 367,731
+bouton « 킷: 클래식 » ▾ @ 116,732
+bouton ● «  내 패드 녹음 » @ 156,835
+icône (chronomètre) «  1 » @ 349,835
+icône (horloge et flèche) [désactivé] @ 456,835
+titre « 스텝: 킥 » @ 638,311
+bouton « ? » @ 704,311
+bouton « 모든 패드 » @ 912,312
+bouton « 1 » [état « 비어 있음 »] @ 575,392
+bouton [état « 비어 있음 »] @ 632,391
+bouton [état « 비어 있음 »] @ 688,391
+bouton [état « 비어 있음 »] @ 744,391
+bouton « 2 » [état « 비어 있음 »] @ 800,391
+bouton [état « 비어 있음 »] @ 856,391
+bouton [état « 비어 있음 »] @ 912,391
+bouton [état « 비어 있음 »] @ 968,391
+bouton « 3 » [état « 비어 있음 »] @ 575,462
+bouton [état « 비어 있음 »] @ 632,461
+bouton [état « 비어 있음 »] @ 688,461
+bouton [état « 비어 있음 »] @ 744,461
+bouton « 4 » [état « 비어 있음 »] @ 800,461
+bouton [état « 비어 있음 »] @ 856,461
+bouton [état « 비어 있음 »] @ 912,461
+bouton [état « 비어 있음 »] @ 968,461
+texte « 전체 » @ 663,542
+texte « 1/2 » @ 741,542
+texte « 1/4 » @ 816,542
+texte « 채우기 » @ 585,542
+texte « ⇠ » [désactivé] @ 669,614
+texte « ⇢ » [désactivé] @ 744,614
+texte « 지우기 » [désactivé] @ 835,614
+texte « 시프트 » @ 594,614
+texte « 칸을 탭하면 히트가 들어가고, 손가락을 밀면 여러 개를 그려요. 히트를 길게 누르면: 세기와 롤 (×2~×8). » @ 771,716
+texte « 길이 » @ 576,819
+bouton « 1마디 » [sélectionné] @ 668,819
+bouton « 2 » @ 770,819
+bouton « 3 » @ 851,819
+bouton « 4 » @ 932,819
+bouton (boussole) « 가이드  · 비트 넣기 5 % » ⌃ [état « 접힘 »] @ 517,947
+icône ↶ « 실행 취소 » [désactivé] @ 148,1023
+image ↷ @ 337,1007
+bouton ▶ « 곡 » @ 521,1023
+texte « 120 템포 » @ 707,1023
+icône ⋮ « 더보기 » @ 892,1023
+onglet (lignes et note) « 내 곡 » @ 99,1123
+onglet (quatre carrés) « 리듬 » [sélectionné] @ 309,1123
+onglet (touches de piano) « 건반 » @ 518,1123
+onglet (curseurs) « 믹스 » @ 727,1123
+onglet (trois points reliés) « 공유 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

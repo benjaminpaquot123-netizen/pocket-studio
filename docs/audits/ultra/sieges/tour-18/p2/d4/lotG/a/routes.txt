@@ -1,0 +1,17 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+dialogue:wizard
+tab_Structure
+tab_Sons
+dialogue:library
+dialogue:kit_sheet
+dialogue:sound_chooser
+tab_Plus
+dialogue:library_all_metered
+dialogue:library_delete_confirm
+help_labels
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« Udostępnij mój utwór · Techno- »
+dialogue:share_bilan

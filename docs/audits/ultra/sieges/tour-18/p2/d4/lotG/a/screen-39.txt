@@ -1,0 +1,52 @@
+Écran 39 (1200x540)
+icône (dossier ouvert) ✓ « Techno z Detroit Zapisano » @ 243,42
+texte « Pro » @ 513,42
+bouton « K · Build-up 2 » ▾ @ 648,42
+icône ↶ [désactivé] @ 783,42
+icône ↷ @ 855,42
+icône ● @ 927,42
+bouton ▶ « ta część » @ 999,42
+bouton ▶ « utwór » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 126  BPM » @ 73,114
+icône « Build-up 2 takt 61/176 » ▾ @ 230,114
+bouton (flèches en boucle) « Pętla » [état « wył. »] @ 1051,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Struktura » @ 60,180
+onglet (touches de piano) « Dźwięki » [sélectionné] @ 60,240
+onglet (curseurs) « Miks » @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « Więcej » ⋮ [coupé] @ 60,396
+onglet « Perkusja 16 padów » [sélectionné] @ 206,180
+onglet « Wokal Mikrofon » @ 360,180
+onglet « Remix Rozdziel » @ 509,180
+bouton « Bas Sub 1 · Wybór Techno » @ 707,180
+bouton « Staby Stab 1 · Wybór Techno » @ 956,180
+bouton « Lead Dzwon FM » [coupé] @ 1132,180
+image → @ 1189,181
+bouton « Kick 1 » @ 198,270
+bouton « Kick 2 » @ 328,270
+bouton « Werbel 1 FX » @ 459,270
+bouton « Werbel 2 » @ 590,270
+bouton « Clap » @ 198,351
+bouton « Hi-hat 2 L 30 » @ 328,351
+bouton « Otwarty hi-hat 5 P 30 » @ 459,351
+bouton « Niski tom » @ 590,351
+bouton « Średni tom P 45 » [coupé] @ 198,402
+bouton « Wysoki tom » [coupé] @ 328,402
+bouton « Percu 1 FX P 50 » [coupé] @ 459,402
+bouton « Cowbell » [coupé] @ 590,402
+titre « KROKI: CLAP · BUILD-UP 2 » @ 813,294
+bouton « ? » @ 912,294
+bouton « Wszystkie pady » @ 1052,294
+bouton « ? » @ 758,378
+texte « ◀ » [désactivé] @ 825,378
+bouton « 1 » [sélectionné] @ 906,378
+bouton « 2 » @ 987,378
+bouton « 3 » @ 1068,378
+texte « Takt » @ 715,379
+bouton (boussole) « Przewodnik  · Kick: dźwięk, wzór, gdzie gra 28 % » ⌃ [état « zwinięte »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  Zanotuj » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Tryb uwag » @ 468,510

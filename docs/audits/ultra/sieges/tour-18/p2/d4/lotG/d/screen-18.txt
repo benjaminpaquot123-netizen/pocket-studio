@@ -1,0 +1,33 @@
+Écran 18 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+bouton ● @ 404,42
+bouton ■ « questa parte » @ 485,42
+bouton « 120 Tempo » @ 83,144
+icône (flèches en boucle) « A in loop battuta 4/5 » [désactivé] @ 303,144
+bouton « ? » @ 495,144
+bouton ▶ « Ascolta da sola » [coupé] @ 236,223
+icône (curseurs) [coupé] @ 462,220
+bouton « Acid 303 Cambia il suono » › @ 270,331
+bouton ▶ « Ascolta da sola » @ 236,436
+icône (curseurs) @ 462,436
+bouton « Synth Cambia il suono » › @ 270,561
+bouton ▶ « Ascolta da sola » @ 236,666
+icône (curseurs) @ 462,666
+bouton « Voce Apri la traccia » › @ 270,791
+bouton ▶ « Ascolta da sola » [coupé] @ 236,875
+icône (curseurs) [coupé] @ 462,878
+bouton ■ « il brano » @ 277,941
+texte « 120 Tempo » @ 382,940
+icône ↶ « Annulla » [désactivé] @ 60,941
+image ↷ @ 167,923
+icône ⋮ « Altro » @ 482,941
+onglet (lignes et note) « Il mio brano » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « ●  REC » @ 242,1140
+texte « ✎  Annota » @ 377,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 99,1140

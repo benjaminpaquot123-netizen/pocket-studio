@@ -1,0 +1,22 @@
+Écran 33 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 5 (Clap) » @ 165,69
+image ✓ @ 91,117
+texte « Gotowe: paczka „Acid house” jest w twoim telefonie. » @ 375,117
+onglet ◎ « Kicki » @ 139,177
+onglet ○ « Werble » @ 280,177
+onglet (main) « Clapy » [sélectionné] @ 425,177
+onglet (points en rond) « Zamknięte hi-haty » @ 628,177
+onglet (points en rond) « Otwarte hi-haty » @ 882,177
+onglet (disque) « Perkusjonalia » [coupé] @ 1064,177
+titre « DŹWIĘKI » @ 169,264
+champ (loupe) contenu « 808 » @ 600,336
+icône ✕ @ 1062,336
+bouton ○ « Caisse claire 1 Roland TR-808 » @ 600,438
+icône ☆ @ 931,438
+bouton « Użyj » @ 1026,438
+bouton (enceinte) « 808 1 Wybór Boom bap » [coupé] @ 600,519
+icône ☆ [coupé] @ 931,528
+bouton « Użyj » [coupé] @ 1026,528

@@ -1,0 +1,6 @@
+Écran 4 (1200x540)
+icône ← @ 114,48
+texte « Prosty czy Pro? » @ 636,48
+texte « Jak chcesz widzieć ten utwór? Zmienisz to w każdej chwili plakietką na górze. » @ 529,120
+bouton « Prosty Na początek: 5 zakładek, duże przyciski i zwykłe słowa. » @ 334,399
+bouton « Pro Żeby pójść dalej: wszystkie narzędzia, struktura, dźwięki, miks i live. » @ 865,399

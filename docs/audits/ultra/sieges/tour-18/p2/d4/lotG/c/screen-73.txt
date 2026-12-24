@@ -1,0 +1,44 @@
+Écran 73 (616x1371)
+icône (dossier ouvert) ✓ « Boom bap Zapisano » @ 185,42
+bouton « Prosty » @ 412,42
+icône ● @ 499,42
+bouton ▶ « ta część » @ 571,42
+bouton « 92  Tempo » @ 75,114
+icône « Refren 2 takt 53/64 » ▾ @ 228,114
+bouton « ? » @ 571,114
+icône ← «  Więcej » @ 75,180
+texte « Mój głos » @ 195,180
+icône « Część: G · Refren 2 » ▾ @ 133,252
+texte « Nagraj na » @ 90,345
+bouton « Część G · Refren 2 » @ 160,408
+bouton « Cały utwór » [sélectionné] @ 368,408
+texte « Od części » @ 88,469
+bouton « 1. A · Intro » @ 117,531
+bouton « 2. C · Refren » @ 289,531
+bouton « 3. C · Refren » @ 473,531
+bouton « 4. C · Refren » [coupé] @ 571,531
+texte « Utwór rusza po odliczaniu; twoje nagranie trafia na swoje miejsce w utworze i gra tylko raz. » @ 308,606
+texte « Załóż słuchawki (najlepiej przewodowe): inaczej muzyka nagra się razem z twoim głosem. » @ 308,672
+icône ⋮ @ 538,798
+texte « Głos refren » @ 253,798
+bouton « ? » @ 468,798
+bouton ● «  Nowe nagranie » @ 172,882
+bouton « Plik dźwiękowy » @ 444,882
+icône (chronomètre) «   Odliczanie: 1 takt » @ 166,966
+texte « Efekty tej ścieżki » @ 402,966
+texte « Nagranie 1 · 25,5 s » @ 125,1027
+bouton (boussole) « Przewodnik  · Zmień dźwięk 29 % » ⌃ [état « zwinięte »] @ 308,1083
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 92 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

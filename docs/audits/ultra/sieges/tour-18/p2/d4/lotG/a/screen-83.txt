@@ -1,0 +1,23 @@
+Écran 83 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 15 (Conga) » @ 177,69
+image ✓ @ 0,0
+texte « Akai MPC60 » [coupé] @ 172,87
+bouton « Aktualizuj » [coupé] @ 1009,106
+texte « 104 dźwięki · 7 kB na urządzeniu » @ 251,104
+texte « Nowa wersja: więcej dźwięków » @ 254,130
+texte « Amapiano » @ 158,177
+texte « Usuń » @ 1052,190
+texte « 104 dźwięki · 1,6 MB na urządzeniu » @ 262,208
+bouton (notes sur une pile) « Pokaż jej dźwięki » › @ 600,280
+texte « Wolne basy » @ 168,357
+bouton « Pobierz » @ 1022,370
+texte « 19 dźwięków · 3 MB » @ 192,388
+texte « Dęte drewniane » @ 191,441
+bouton « Pobierz » @ 1022,454
+texte « 1 dźwięk · 7 MB » @ 173,472
+texte « Boom bap » @ 160,520
+bouton « Aktualizuj » [coupé] @ 1009,528
+texte « 120 dźwięków · 31 kB na urządzeniu » [coupé] @ 266,539

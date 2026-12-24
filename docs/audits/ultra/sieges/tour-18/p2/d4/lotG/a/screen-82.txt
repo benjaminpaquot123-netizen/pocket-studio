@@ -1,0 +1,20 @@
+Écran 82 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 15 (Conga) » @ 177,69
+image ✓ @ 0,0
+texte « Acid techno » [coupé] @ 170,94
+texte « Usuń » [coupé] @ 1052,107
+texte « 128 dźwięków · 2,5 MB na urządzeniu » @ 274,118
+bouton (notes sur une pile) « Pokaż jej dźwięki » › @ 600,190
+texte « Afro house » @ 164,267
+texte « Usuń » @ 1052,280
+texte « 100 dźwięków · 1,5 MB na urządzeniu » @ 272,298
+bouton (notes sur une pile) « Pokaż jej dźwięki » › @ 600,370
+texte « Afrobeats » @ 158,442
+bouton « Aktualizuj » @ 1009,468
+texte « 108 dźwięków · 27 kB na urządzeniu » @ 268,473
+texte « Nowa wersja: więcej dźwięków » @ 254,499
+texte « Akai MPC60 » [coupé] @ 172,531
+bouton « Aktualizuj » [coupé] @ 1009,538

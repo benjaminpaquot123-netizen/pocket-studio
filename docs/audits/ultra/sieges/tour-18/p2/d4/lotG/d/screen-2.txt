@@ -1,0 +1,9 @@
+Écran 2 (540x1170)
+bouton (étincelles) « Fammi un brano L'app compone, tu ascolti e cambi. » @ 270,196
+bouton (chapeau de diplômé) « Imparo Fai tutto il brano da solo, passo dopo passo: io ti spiego e controllo. » @ 270,598
+bouton (casque) « Ascolta una demo Un brano già pronto, per scoprire cosa si può fare. » [coupé] @ 270,918
+bouton « ↓ 6 altri » @ 414,1056
+texte « ●  REC » @ 242,1140
+texte « ✎  Annota » @ 377,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 99,1140

@@ -1,0 +1,43 @@
+Écran 45 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 120 Tempo » @ 83,144
+bouton « ? » @ 495,144
+icône ← «  Home » @ 99,244
+texte « La mia voce » @ 314,244
+icône « Parte: A » ▾ @ 110,320
+bouton « 1 » [coupé, sélectionné] @ 78,370
+bouton « 2 » [coupé] @ 159,370
+bouton « 3 » [coupé] @ 242,370
+bouton « 4 » [coupé] @ 325,370
+bouton « 5 » [coupé] @ 408,370
+bouton « 6 » [coupé] @ 476,370
+texte « Risuona » @ 115,432
+bouton « una volta per parte » [sélectionné] @ 246,508
+bouton « a ogni battuta » [coupé] @ 479,508
+texte « Rifai un passaggio » @ 210,584
+texte « dalla battuta » @ 133,676
+bouton « − » [désactivé] @ 283,676
+bouton « + » @ 448,676
+texte « 1 » @ 366,676
+texte « alla battuta » [coupé] @ 133,779
+bouton « − » [coupé] @ 283,785
+bouton « + » [désactivé, coupé] @ 448,785
+texte « 4 » @ 366,792
+bouton (boussole) « Guida  · Fai una seconda parte 26 % » ⌃ [état « chiuso »] @ 270,855
+bouton ▶ « il brano » @ 277,941
+texte « 120 Tempo » @ 382,940
+icône ↶ « Annulla » @ 60,941
+icône ↷ « Ripristina » @ 167,941
+icône ⋮ « Altro » @ 482,941
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « ●  REC » @ 242,1140
+texte « ✎  Annota » @ 377,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 99,1140

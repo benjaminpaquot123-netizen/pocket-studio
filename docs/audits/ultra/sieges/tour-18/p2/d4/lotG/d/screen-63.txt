@@ -1,0 +1,17 @@
+Écran 63 (540x1170)
+texte « Registra » @ 276,98
+texte « I miei progetti » @ 246,189
+texte « Suona questa parte » @ 462,263
+texte « Tempo » @ 84,232
+texte « La Guida: a che punto è il tuo brano » @ 96,459
+texte « File o video » @ 480,537
+bouton « Nascondi le etichette » @ 150,665
+bouton « 🐞 Segnala un bug » @ 426,665
+texte « Parti e tracce » @ 68,933
+texte « Ritmo » @ 208,910
+texte « Suona, registra » @ 406,933
+texte « Volumi » @ 253,974
+texte « ●  REC » @ 242,1140
+texte « ✎  Annota » @ 377,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 99,1140

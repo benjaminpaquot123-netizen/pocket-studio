@@ -1,0 +1,545 @@
+#0 SIEGE lang=pl device=phone411 font=100 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.4 simule_s=2.4 jvm_s=19.2 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 422de101cc | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 308 426
+#1 DOIGT welcome_guided « Zrób mi utwór »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 06a8242416 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 308 690
+#2 DOIGT mode_card_simple « Prosty »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE 3e41f85b91 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#3 LAYOUT CONTRAST « Usuń » 4.24:1 (needs 4.5:1, 14 sp)
+#3 LAYOUT CONTRAST « Usuń » 4.44:1 (needs 4.5:1, 14 sp)
+#3 > touche 308 744
+#3 DOIGT wizard_family_Hip-hop « Hip-hop »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE 1393bf250f | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « Dzisiejszy rap, narodzony w Atlancie: 808, które trzęsie, hi-haty toczące się bardzo szybko, ciężki clap i zapętlona melodia. » ellipsized (« … »)
+#4 LAYOUT CUT « Mroczna strona trapu, od Londynu po Paryż: ślizgające się 808, werbel poza ćwierćnutą i podskakujące hi-haty. » ellipsized (« … »)
+#4 LAYOUT CUT « Brzmienie filmików z driftem: zapętlona melodia cowbella, przesterowane 808, które warczy, i mocno uderzająca perkusja. » ellipsized (« … »)
+#4 LAYOUT CUT « Oldschoolowy rap z Nowego Jorku: jazzowa pętla pianina, okrągły kick, strzelający werbel i rozkołysany groove. » ellipsized (« … »)
+#4 > touche 308 1310
+#4 DOIGT wizard_style_boom_bap « Boom bap »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE 51696164f9 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 308 1100 308 500
+#5 DOIGT wizard_style_drill « Drill »
+#6 ROUTE dialogue:wizard | MODE simple | EMPREINTE d4aa01e23a | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CUT « Londyński rap elektroniczny, szybki i surowy: sucha perkusja pełna przerw, warczący kwadratowy bas i lodowate małe akordy. » ellipsized (« … »)
+#6 > touche 336 882
+#6 DOIGT wizard_style_play_boom_bap «  Utwórz i posłuchaj »
+#7 ROUTE dialogue:wizard | MODE simple | EMPREINTE 9ab1f301bb | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT ? IllegalArgumentException: Failed to capture a node to bitmap.
+#7 > attends 6
+#8 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 96446aa2bd | project=p-8c092e5a no tuto
+#8 SON Son : le morceau joue (partie « A »).
+#8 LAYOUT CONTRAST « NA POCZĄTEK » 4.30:1 (needs 4.5:1, 12 sp)
+#8 LAYOUT CONTRAST « ↗ » 3.42:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « Inna perkusja » 3.95:1 (needs 4.5:1, 14 sp)
+#8 > touche 308 547
+#8 DOIGT guide_bar « Przewodnik »
+#9 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE cff7859e82 | project=p-8c092e5a no tuto
+#9 SON Son : le morceau joue (partie « A »).
+#9 > glisse 250 950 250 350
+#9 DOIGT rien (texte « Dotknij części, żeby ustawić jej długość »)
+#10 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d94ea7e8b2 | project=p-8c092e5a no tuto
+#10 SON Son : le morceau joue (partie « C »).
+#10 > glisse 250 1000 250 250
+#10 DOIGT rien
+#11 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE faccf2dcba | project=p-8c092e5a no tuto
+#11 SON Son : le morceau joue (partie « C »).
+#11 > glisse 250 1000 250 250
+#11 DOIGT add_part_4 « + E · Zwrotka 2 »
+#12 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 29770f948a | project=p-8c092e5a no tuto
+#12 SON Son : le morceau joue (partie « C »).
+#12 > touche 539 1155
+#12 DOIGT thumb_more « Więcej opcji »
+#13 ROUTE plus | MODE simple | EMPREINTE f5edb06b4d | project=p-8c092e5a no tuto
+#13 SON Son : le morceau joue (partie « C »).
+#13 > touche 504 354
+#13 DOIGT plus_voice « Nagraj mój głos »
+#14 ROUTE audio_tracks | MODE simple | EMPREINTE 97e4e25988 | project=p-8c092e5a no tuto
+#14 SON Son : le morceau joue (partie « C »).
+#14 > touche 109 673
+#14 DOIGT audio_record_new «  Nagraj »
+#15 ROUTE audio_track_0 | MODE simple | EMPREINTE 554eea5a7f | project=p-8c092e5a no tuto
+#15 SON Son : le morceau joue (partie « C »).
+#15 > attends 20
+#16 ROUTE audio_track_0 | MODE simple | EMPREINTE b8b6700699 | project=p-8c092e5a no tuto
+#16 SON Son : le morceau joue (partie « B »).
+#16 > touche 308 792
+#16 DOIGT audio_stop « Zatrzymaj i zachowaj »
+#17 ROUTE audio_tracks | MODE simple | EMPREINTE 236816a95f | project=p-8c092e5a no tuto
+#17 SON Son : rien ne joue.
+#17 > glisse 250 1000 250 400
+#17 DOIGT record_count_in « Odliczanie: 1 takt »
+#18 ROUTE audio_track_0 | MODE simple | EMPREINTE 8e8f3b9e2a | project=p-8c092e5a no tuto
+#18 SON Son : rien ne joue.
+#18 > glisse 250 1000 250 400
+#18 DOIGT rien (texte « Twoje nagranie zaczyna się w części 2. C »)
+#19 ROUTE audio_track_0 | MODE simple | EMPREINTE 20687e11c6 | project=p-8c092e5a no tuto
+#19 SON Son : rien ne joue.
+#19 > glisse 480 642 150 642
+#19 DOIGT audio_part_0_2 « 3. C · Refren »
+#20 ROUTE audio_track_0 | MODE simple | EMPREINTE e072630f6c | project=p-8c092e5a no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 131 252
+#20 DOIGT part_header_pick « Część: B · Zwrotka »
+#21 ROUTE dialogue:part_header_menu | MODE simple | EMPREINTE 5778e38a2a | project=p-8c092e5a no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 208 306
+#21 DOIGT part_pick_2 « C »
+#22 ROUTE audio_track_0 | MODE simple | EMPREINTE 1adea0b2be | project=p-8c092e5a no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 320 363
+#22 DOIGT audio_scene_0 « Część C · Refren »
+#23 ROUTE audio_track_0 | MODE simple | EMPREINTE bc448b4589 | project=p-8c092e5a no tuto
+#23 SON Son : rien ne joue.
+#23 > glisse 480 615 150 615
+#23 DOIGT dans:audio_track_0 « co 2 takty »
+#24 ROUTE audio_track_0 | MODE simple | EMPREINTE 977bf1ba63 | project=p-8c092e5a no tuto
+#24 SON Son : rien ne joue.
+#24 > glisse 480 615 150 615
+#24 DOIGT dans:audio_track_0 « co 8 taktów »
+#25 ROUTE audio_track_0 | MODE simple | EMPREINTE 9f16cd0ca3 | project=p-8c092e5a no tuto
+#25 SON Son : rien ne joue.
+#25 > glisse 100 615 590 615
+#25 DOIGT dans:audio_track_0 « co 4 takty »
+#26 ROUTE audio_track_0 | MODE simple | EMPREINTE bc448b4589 | project=p-8c092e5a no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 130 615
+#26 DOIGT audio_once_0 « raz na część »
+#27 ROUTE audio_track_0 | MODE simple | EMPREINTE 95339bfc96 | project=p-8c092e5a no tuto
+#27 SON Son : rien ne joue.
+#27 > glisse 250 1000 250 350
+#27 DOIGT audio_punch_0 «  Popraw takty 5-8 »
+#28 ROUTE audio_track_0 | MODE simple | EMPREINTE ba40778517 | project=p-8c092e5a no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT TARGET « 0 ms » 34 x 17 dp (touch 48 x 48)
+#28 > glisse 48 700 210 700
+#28 DOIGT dans:audio_track_0 « Fade-in »
+#29 ROUTE audio_track_0 | MODE simple | EMPREINTE 1e7db62f0a | project=p-8c092e5a no tuto
+#29 SON Son : rien ne joue.
+#29 > glisse 191 700 420 700
+#29 DOIGT dans:audio_track_0 « Fade-in »
+#30 ROUTE audio_track_0 | MODE simple | EMPREINTE 1fc81a2033 | project=p-8c092e5a no tuto
+#30 SON Son : rien ne joue.
+#30 > glisse 50 826 300 826
+#30 DOIGT dans:audio_track_0 « Fade-out »
+#31 ROUTE audio_track_0 | MODE simple | EMPREINTE 43358c1d10 | project=p-8c092e5a no tuto
+#31 SON Son : rien ne joue.
+#31 > glisse 326 574 230 574
+#31 DOIGT dans:audio_track_0 « Głośność »
+#32 ROUTE audio_track_0 | MODE simple | EMPREINTE 0449ccc295 | project=p-8c092e5a no tuto
+#32 SON Son : rien ne joue.
+#32 > glisse 100 420 100 780
+#32 DOIGT rien (texte « Muzyka rusza znowu od początku części; z »)
+#33 ROUTE audio_track_0 | MODE simple | EMPREINTE 7f4e0030d5 | project=p-8c092e5a no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 194 409
+#33 DOIGT audio_play_from_0 « ▶ Od mojego nagrania »
+#34 ROUTE audio_tracks | MODE simple | EMPREINTE 916ceec4c9 | project=p-8c092e5a no tuto
+#34 SON Son : le morceau joue (partie « C »).
+#34 > glisse 100 420 100 980
+#34 DOIGT rien
+#35 ROUTE audio_tracks | MODE simple | EMPREINTE f8d7c73230 | project=p-8c092e5a no tuto
+#35 SON Son : le morceau joue (partie « C »).
+#35 > glisse 30 560 30 980
+#35 DOIGT rien
+#36 ROUTE audio_tracks | MODE simple | EMPREINTE f2c3317254 | project=p-8c092e5a no tuto
+#36 SON Son : le morceau joue (partie « C »).
+#36 > touche 402 510
+#36 DOIGT audio_effects_0 « Efekty tej ścieżki »
+#37 ROUTE dialogue:effects_box_12 | MODE simple | EMPREINTE 2a31c97c8f | project=p-8c092e5a no tuto
+#37 SON Son : le morceau joue (partie « C »).
+#37 LAYOUT CONTRAST « Aktywne efekty: 2 z 8 » 3.63:1 (needs 4.5:1, 14 sp)
+#37 LAYOUT CONTRAST « Gotowe klimaty » 3.63:1 (needs 4.5:1, 14 sp)
+#37 LAYOUT CONTRAST « ? » 3.84:1 (needs 4.5:1, 12 sp)
+#37 LAYOUT CONTRAST « Zamknij » 3.63:1 (needs 4.5:1, 14 sp)
+#37 > touche 151 1150
+#37 DOIGT fx_preset_cathedral « Wielka katedra »
+#38 ROUTE dialogue:effects_box_12 | MODE simple | EMPREINTE ae1c88227b | project=p-8c092e5a no tuto
+#38 SON Son : le morceau joue (partie « C »).
+#38 LAYOUT CONTRAST « Aktywne efekty: 1 z 8 » 3.63:1 (needs 4.5:1, 14 sp)
+#38 LAYOUT CONTRAST « „Wielka katedra” ustawia też: » 3.63:1 (needs 4.5:1, 14 sp)
+#38 LAYOUT CONTRAST « 15% » 3.63:1 (needs 4.5:1, 14 sp)
+#38 LAYOUT CONTRAST « 95% » 3.63:1 (needs 4.5:1, 14 sp)
+#38 > glisse 520 657 370 657
+#38 DOIGT fx_also_macro_12_3 « Przestrzeń »
+#39 ROUTE dialogue:effects_box_12 | MODE simple | EMPREINTE 68afda8e07 | project=p-8c092e5a no tuto
+#39 SON Son : le morceau joue (partie « C »).
+#39 LAYOUT CONTRAST « Ustawione też na tym dźwięku: » 3.63:1 (needs 4.5:1, 14 sp)
+#39 LAYOUT CONTRAST « 66% » 3.63:1 (needs 4.5:1, 14 sp)
+#39 > touche 505 1299
+#39 DOIGT fx_close « Zamknij »
+#40 ROUTE audio_tracks | MODE simple | EMPREINTE 930202bfae | project=p-8c092e5a no tuto
+#40 SON Son : le morceau joue (partie « C »).
+#40 > glisse 30 500 30 680
+#40 DOIGT rien
+#41 ROUTE audio_tracks | MODE simple | EMPREINTE 51f47444cb | project=p-8c092e5a no tuto
+#41 SON Son : le morceau joue (partie « C »).
+#41 > touche 538 510
+#41 DOIGT dans:audio_track_0
+#42 ROUTE dialogue:« Zmień nazwę » | MODE simple | EMPREINTE b000072d8c | project=p-8c092e5a no tuto
+#42 SON Son : le morceau joue (partie « C »).
+#42 > touche 403 594
+#42 DOIGT #3152 « Zmień nazwę »
+#42 DIALOGUE 0.4 s
+#43 ROUTE dialogue:audio_name_field | MODE simple | EMPREINTE cb51281ece | project=p-8c092e5a no tuto
+#43 SON Son : le morceau joue (partie « C »).
+#43 LAYOUT CONTRAST « 5/24 » 1.34:1 (needs 4.5:1, 13 sp)
+#43 > touche 482 658
+#43 DOIGT name_clear
+#43 DIALOGUE 0.3 s
+#44 ROUTE dialogue:audio_name_field | MODE simple | EMPREINTE ddf78ad0c3 | project=p-8c092e5a no tuto
+#44 SON Son : le morceau joue (partie « C »).
+#44 LAYOUT CONTRAST « 0/24 » 1.34:1 (needs 4.5:1, 13 sp)
+#44 > ecris Głos refren
+#44 DIALOGUE 0.2 s
+#45 ROUTE dialogue:audio_name_field | MODE simple | EMPREINTE ff9936e071 | project=p-8c092e5a no tuto
+#45 SON Son : le morceau joue (partie « C »).
+#45 LAYOUT CONTRAST « 11/24 » 1.34:1 (needs 4.5:1, 13 sp)
+#45 > touche 474 805
+#45 DOIGT #3199 « OK »
+#45 DIALOGUE 0.3 s
+#46 ROUTE audio_tracks | MODE simple | EMPREINTE 13f3367415 | project=p-8c092e5a no tuto
+#46 SON Son : le morceau joue (partie « B »).
+#46 > glisse 30 1000 30 450
+#46 DOIGT rien
+#47 ROUTE audio_tracks | MODE simple | EMPREINTE e855c5384d | project=p-8c092e5a no tuto
+#47 SON Son : le morceau joue (partie « B »).
+#47 > retour
+#47 RETOUR
+#48 ROUTE plus | MODE simple | EMPREINTE c2fe6f7e45 | project=p-8c092e5a no tuto
+#48 SON Son : le morceau joue (partie « B »).
+#48 > touche 504 502
+#48 DOIGT plus_bug « Zgłoś błąd »
+#48 DIALOGUE 0.5 s
+#49 ROUTE dialogue:bug_sheet | MODE simple | EMPREINTE 672c528da3 | project=p-8c092e5a no tuto
+#49 SON Son : le morceau joue (partie « B »).
+#49 LAYOUT OVERLAP « Zgłoś błąd » over the touchable « Zamknij panel » (110 x 28 dp)
+#49 LAYOUT OVERLAP « Co się stało? » over the touchable « Zamknij panel » (97 x 24 dp)
+#49 LAYOUT OVERLAP « Zrzuty ekranu » over the touchable « Zamknij panel » (97 x 20 dp)
+#49 LAYOUT OVERLAP « Dołącz zrzut ekranu » over the touchable « Zamknij panel » (150 x 24 dp)
+#49 LAYOUT OVERLAP « Ekran pod tym panelem, zrobiony przy jego otwarciu » over the touchable « Zamknij panel » (265 x 36 dp)
+#49 LAYOUT OVERLAP « auto » over the touchable « Zamknij panel » (28 x 16 dp)
+#49 LAYOUT OVERLAP «   Zrób zrzut ekranu » over the touchable « Zamknij panel » (128 x 20 dp)
+#49 LAYOUT OVERLAP «   Dodaj zrzut ekranu » over the touchable « Zamknij panel » (136 x 20 dp)
+#49 LAYOUT OVERLAP « Dodane obrazy: 0 / 5. „Zrób zrzut ekranu”: przejdź do ekranu, który chcesz pokazać, i dotknij 📸. » over the touchable « Zamknij panel » (324 x 36 dp)
+#49 LAYOUT OVERLAP « Dołącz utwór » over the touchable « Zamknij panel » (99 x 24 dp)
+#49 LAYOUT OVERLAP « „Boom bap”: plik utworu, bez jego dźwięków » over the touchable « Zamknij panel » (270 x 18 dp)
+#49 LAYOUT OVERLAP « Co zostanie wysłane » over the touchable « Zamknij panel » (145 x 20 dp)
+#49 LAYOUT OVERLAP « • Twój tekst: jeszcze pusty (opisz, co się działo i co poszło nie tak). » over the touchable « Zamknij panel » (313 x 36 dp)
+#49 LAYOUT OVERLAP « • Wersja aplikacji, model telefonu, jego wersja Androida i wyjście dźwięku » over the touchable « Zamknij panel » (347 x 36 dp)
+#49 LAYOUT OVERLAP « • Dźwięk z ostatniej minuty: poziom, przerwy (0), ponowne otwarcia dźwięku (0) » over the touchable « Zamknij panel » (301 x 36 dp)
+#49 LAYOUT OVERLAP « • Ostatnie ekrany i gesty (38), bez błędów » over the touchable « Zamknij panel » (258 x 18 dp)
+#49 LAYOUT OVERLAP « • Nazwa i ustawienia otwartego utworu (styl, tempo, pozycja) » over the touchable « Zamknij panel » (319 x 9 dp)
+#49 > touche 550 108
+#49 DOIGT bug_close
+#49 DIALOGUE 0.2 s
+#50 ROUTE plus | MODE simple | EMPREINTE 604a17f0d0 | project=p-8c092e5a no tuto
+#50 SON Son : le morceau joue (partie « B »).
+#50 > touche 56 1251
+#50 DOIGT tab_simple_Morceau « Mój utwór »
+#51 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 029a7e2178 | project=p-8c092e5a no tuto
+#51 SON Son : le morceau joue (partie « B »).
+#51 LAYOUT OVERLAP « H · Koniec » over the touchable « Tempo: 92 uderzeń na minutę Zmień tempo » (11 x 4 dp)
+#51 LAYOUT OVERLAP « H · Koniec » over the touchable « Graj od części » (66 x 4 dp)
+#51 > glisse 30 230 30 1000
+#51 DOIGT rien
+#52 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 4dcb53cadd | project=p-8c092e5a no tuto
+#52 SON Son : le morceau joue (partie « B »).
+#52 LAYOUT OVERLAP « Dm  B♭  Am  Am » over the touchable « Tempo: 92 uderzeń na minutę Zmień tempo » (57 x 4 dp)
+#52 LAYOUT OVERLAP « Dm  B♭  Am  Am » over the touchable « Graj od części » (40 x 4 dp)
+#52 > touche 466 811
+#52 DOIGT song_section_arrow_13
+#53 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 52d5e3dc8a | project=p-8c092e5a no tuto
+#53 SON Son : le morceau joue (partie « B »).
+#53 > touche 102 907
+#53 DOIGT part_play_13
+#54 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE b1f6917979 | project=p-8c092e5a no tuto
+#54 SON Son : le morceau joue (partie « B »).
+#54 > attends 12
+#55 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 3ad19acb73 | project=p-8c092e5a no tuto
+#55 SON Son : le morceau joue (partie « G »).
+#55 > glisse 30 1030 30 170
+#55 DOIGT rien
+#56 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE f966785881 | project=p-8c092e5a no tuto
+#56 SON Son : le morceau joue (partie « G »).
+#56 > glisse 30 1030 30 400
+#56 DOIGT rien
+#57 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d35cb95b66 | project=p-8c092e5a no tuto
+#57 SON Son : le morceau joue (partie « G »).
+#57 > touche 308 969
+#57 DOIGT song_what_plays «   Co gra w G · Refren 2 »
+#58 ROUTE dialogue:what_plays | MODE simple | EMPREINTE 80a3e13fa4 | project=p-8c092e5a no tuto
+#58 SON Son : le morceau joue (partie « G »).
+#58 > touche 505 1299
+#58 DOIGT what_plays_close « Zamknij »
+#59 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7d2a129663 | project=p-8c092e5a no tuto
+#59 SON Son : le morceau joue (partie « G »).
+#59 > touche 539 1155
+#59 DOIGT thumb_more « Więcej opcji »
+#60 ROUTE plus | MODE simple | EMPREINTE 4e1e04dd27 | project=p-8c092e5a no tuto
+#60 SON Son : le morceau joue (partie « G »).
+#60 > touche 504 354
+#60 DOIGT plus_voice « Nagraj mój głos »
+#61 ROUTE audio_tracks | MODE simple | EMPREINTE 9b05270b5c | project=p-8c092e5a no tuto
+#61 SON Son : le morceau joue (partie « G »).
+#61 > glisse 480 713 150 713
+#61 DOIGT audio_every_0 « Wszystkie części »
+#62 ROUTE audio_tracks | MODE simple | EMPREINTE 153acf0d39 | project=p-8c092e5a no tuto
+#62 SON Son : le morceau joue (partie « H »).
+#62 > touche 56 1251
+#62 DOIGT tab_simple_Morceau « Mój utwór »
+#63 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 81bab41d4c | project=p-8c092e5a no tuto
+#63 SON Son : le morceau joue (partie « H »).
+#63 > glisse 30 200 30 1030
+#63 DOIGT rien
+#64 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d5f27be4c5 | project=p-8c092e5a no tuto
+#64 SON Son : le morceau joue (partie « H »).
+#64 LAYOUT OVERLAP « B · Zwrotka » over the touchable « Tempo: 92 uderzeń na minutę Zmień tempo » (11 x 4 dp)
+#64 LAYOUT OVERLAP « B · Zwrotka » over the touchable « Graj od części » (75 x 4 dp)
+#64 > touche 538 257
+#64 DOIGT song_section_arrow_13
+#65 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 244745b86d | project=p-8c092e5a no tuto
+#65 SON Son : le morceau joue (partie « H »).
+#65 > touche 538 257
+#65 DOIGT part_menu_13
+#65 DIALOGUE 0.3 s
+#66 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 898234b042 | project=p-8c092e5a no tuto
+#66 SON Son : le morceau joue (partie « H »).
+#66 LAYOUT OVERLAP « Część 14 · G · Refren 2 » over the touchable « Zamknij panel » (235 x 28 dp)
+#66 LAYOUT OVERLAP « 1 takt » over the touchable « Zamknij panel » (39 x 17 dp)
+#66 LAYOUT OVERLAP « Zamknij » over the touchable « Zamknij panel » (55 x 20 dp)
+#66 LAYOUT OVERLAP « Wraca w kilku miejscach utworu (3). Zmień: » over the touchable « Zamknij panel » (288 x 20 dp)
+#66 LAYOUT OVERLAP « Tylko ta » over the touchable « Zamknij panel » (54 x 20 dp)
+#66 LAYOUT OVERLAP « Wszystkie (3) » over the touchable « Zamknij panel » (94 x 20 dp)
+#66 LAYOUT OVERLAP « Przejście na końcu » over the touchable « Zamknij panel » (129 x 20 dp)
+#66 LAYOUT OVERLAP « Przerwa po · 4 takty » over the touchable « Zamknij panel » (136 x 20 dp)
+#66 LAYOUT OVERLAP « Przerwa po · 8 taktów » over the touchable « Zamknij panel » (98 x 40 dp)
+#66 LAYOUT OVERLAP « Build-up przed · 4 takty » over the touchable « Zamknij panel » (123 x 40 dp)
+#66 LAYOUT OVERLAP « Build-up przed · 8 taktów » over the touchable « Zamknij panel » (122 x 40 dp)
+#66 LAYOUT OVERLAP « Fade in » over the touchable « Zamknij panel » (49 x 20 dp)
+#66 LAYOUT OVERLAP « Fade out » over the touchable « Zamknij panel » (58 x 20 dp)
+#66 LAYOUT OVERLAP « Dodaj zakończenie » over the touchable « Zamknij panel » (129 x 20 dp)
+#66 LAYOUT OVERLAP « Energia: 3 » over the touchable « Zamknij panel » (68 x 20 dp)
+#66 LAYOUT OVERLAP « 1 · pady » over the touchable « Zamknij panel » (52 x 20 dp)
+#66 LAYOUT OVERLAP « 2 · + bas » over the touchable « Zamknij panel » (58 x 20 dp)
+#66 LAYOUT OVERLAP « 3 · + perkusja » over the touchable « Zamknij panel » (93 x 20 dp)
+#66 LAYOUT OVERLAP « 4 · na całego » over the touchable « Zamknij panel » (87 x 20 dp)
+#66 LAYOUT OVERLAP « Długość » over the touchable « Zamknij panel » (56 x 20 dp)
+#66 LAYOUT OVERLAP « ×2 » over the touchable « Zamknij panel » (18 x 20 dp)
+#66 LAYOUT OVERLAP « takty » over the touchable « Zamknij panel » (30 x 18 dp)
+#66 LAYOUT OVERLAP « OK » over the touchable « Zamknij panel » (21 x 20 dp)
+#66 LAYOUT OVERLAP « Część » over the touchable « Zamknij panel » (42 x 20 dp)
+#66 LAYOUT OVERLAP « Zmień nazwę » over the touchable « Zamknij panel » (91 x 20 dp)
+#66 LAYOUT OVERLAP « Przesuń w górę » over the touchable « Zamknij panel » (106 x 20 dp)
+#66 LAYOUT OVERLAP « Przesuń w dół » over the touchable « Zamknij panel » (97 x 20 dp)
+#66 LAYOUT OVERLAP « Duplikuj » over the touchable « Zamknij panel » (57 x 20 dp)
+#66 LAYOUT OVERLAP « Wstaw po » over the touchable « Zamknij panel » (68 x 20 dp)
+#66 LAYOUT OVERLAP « Usuń » over the touchable « Zamknij panel » (36 x 20 dp)
+#66 > touche 532 108
+#66 DOIGT part_sheet_close « Zamknij »
+#66 DIALOGUE 0.2 s
+#67 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 4ffb96cf0c | project=p-8c092e5a no tuto
+#67 SON Son : rien ne joue.
+#67 LAYOUT OVERLAP « 16 taktów  ·  Pokaż kawałki (3) » over the touchable « Tempo: 92 uderzeń na minutę Zmień tempo » (11 x 4 dp)
+#67 LAYOUT OVERLAP « 16 taktów  ·  Pokaż kawałki (3) » over the touchable « Graj od części » (129 x 4 dp)
+#67 > touche 539 1155
+#67 DOIGT thumb_more « Więcej opcji »
+#68 ROUTE plus | MODE simple | EMPREINTE fbb629bf68 | project=p-8c092e5a no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 504 354
+#68 DOIGT plus_voice « Nagraj mój głos »
+#69 ROUTE audio_track_0 | MODE simple | EMPREINTE 92adf93d8e | project=p-8c092e5a no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 125 252
+#69 DOIGT part_header_pick « Część: H · Koniec »
+#70 ROUTE dialogue:part_header_menu | MODE simple | EMPREINTE be736c9812 | project=p-8c092e5a no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 202 594
+#70 DOIGT part_pick_6 « G »
+#71 ROUTE audio_track_0 | MODE simple | EMPREINTE 62ce1421b1 | project=p-8c092e5a no tuto
+#71 SON Son : rien ne joue.
+#71 > glisse 30 320 30 1030
+#71 DOIGT rien
+#72 ROUTE audio_tracks | MODE simple | EMPREINTE f8bdadd0e2 | project=p-8c092e5a no tuto
+#72 SON Son : rien ne joue.
+#72 > glisse 30 450 30 750
+#72 DOIGT rien
+#73 ROUTE audio_tracks | MODE simple | EMPREINTE 3009223221 | project=p-8c092e5a no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 160 408
+#73 DOIGT audio_target_scene « Część G · Refren 2 »
+#74 ROUTE audio_tracks | MODE simple | EMPREINTE 36adfcf5ec | project=p-8c092e5a no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 172 759
+#74 DOIGT audio_record_0 «  Nowe nagranie »
+#75 ROUTE audio_track_0 | MODE simple | EMPREINTE 6582885b60 | project=p-8c092e5a no tuto
+#75 SON Son : la musique du projet joue en boucle.
+#75 > retour
+#75 RETOUR
+#76 ROUTE plus | MODE simple | EMPREINTE bdb2349431 | project=p-8c092e5a no tuto
+#76 SON Son : la musique du projet joue en boucle.
+#76 > touche 504 426
+#76 DOIGT plus_voice « Nagraj mój głos »
+#77 ROUTE audio_track_0 | MODE simple | EMPREINTE 405cb43ee4 | project=p-8c092e5a no tuto
+#77 SON Son : la musique du projet joue en boucle.
+#77 > attends 12
+#78 ROUTE audio_track_0 | MODE simple | EMPREINTE 95587d13da | project=p-8c092e5a no tuto
+#78 SON Son : la musique du projet joue en boucle.
+#78 > touche 308 738
+#78 DOIGT audio_stop « Zatrzymaj i zachowaj »
+#79 ROUTE audio_tracks | MODE simple | EMPREINTE 591f00740c | project=p-8c092e5a no tuto
+#79 SON Son : rien ne joue.
+#79 > glisse 30 1000 30 400
+#79 DOIGT rien
+#80 ROUTE audio_track_0 | MODE simple | EMPREINTE 373060e5c8 | project=p-8c092e5a no tuto
+#80 SON Son : rien ne joue.
+#80 > glisse 30 1030 30 230
+#80 DOIGT rien
+#81 ROUTE audio_track_0 | MODE simple | EMPREINTE 54b25a68f1 | project=p-8c092e5a no tuto
+#81 SON Son : rien ne joue.
+#81 LAYOUT CONTRAST « Cały utwór » 3.89:1 (needs 4.5:1, 14 sp)
+#81 > glisse 30 1030 30 230
+#81 DOIGT rien
+#82 ROUTE audio_tracks | MODE simple | EMPREINTE 57914845a1 | project=p-8c092e5a no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 56 1251
+#82 DOIGT tab_simple_Morceau « Mój utwór »
+#83 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 0778eab6c4 | project=p-8c092e5a no tuto
+#83 SON Son : rien ne joue.
+#83 LAYOUT OVERLAP « 16 taktów  ·  Pokaż kawałki (3) » over the touchable « Graj od części » (103 x 4 dp)
+#83 > touche 538 249
+#83 DOIGT part_menu_13
+#83 DIALOGUE 0.3 s
+#84 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 117a14d8b4 | project=p-8c092e5a no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 308 1356
+#84 DOIGT part_what_plays_13 « Co gra »
+#84 DIALOGUE 0.3 s
+#85 ROUTE dialogue:what_plays | MODE simple | EMPREINTE 2e9f5ec792 | project=p-8c092e5a no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 505 1299
+#85 DOIGT what_plays_close « Zamknij »
+#85 DIALOGUE 0.2 s
+#86 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 0778eab6c4 | project=p-8c092e5a no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 539 1155
+#86 DOIGT thumb_more « Więcej opcji »
+#87 ROUTE plus | MODE simple | EMPREINTE be0fd4ae80 | project=p-8c092e5a no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 504 354
+#87 DOIGT plus_voice « Nagraj mój głos »
+#88 ROUTE audio_tracks | MODE simple | EMPREINTE 57914845a1 | project=p-8c092e5a no tuto
+#88 SON Son : rien ne joue.
+#88 > glisse 30 230 30 1050
+#88 DOIGT part_header_pick « Część: G · Refren 2 »
+#89 ROUTE audio_tracks | MODE simple | EMPREINTE 57914845a1 | project=p-8c092e5a no tuto
+#89 SON Son : rien ne joue.
+#89 > glisse 30 320 30 1050
+#89 DOIGT rien
+#90 ROUTE audio_track_0 | MODE simple | EMPREINTE c0b700c736 | project=p-8c092e5a no tuto
+#90 SON Son : rien ne joue.
+#90 > glisse 30 320 30 1000
+#90 DOIGT rien
+#91 ROUTE audio_track_0 | MODE simple | EMPREINTE 6a2362477f | project=p-8c092e5a no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 160 300
+#91 DOIGT audio_take_0_1 « Nagranie 1 · 25,5 s »
+#92 ROUTE audio_track_0 | MODE simple | EMPREINTE 67632d1a7e | project=p-8c092e5a no tuto
+#92 SON Son : rien ne joue.
+#92 > glisse 30 1030 30 230
+#92 DOIGT rien
+#93 ROUTE audio_track_0 | MODE simple | EMPREINTE 2117767f93 | project=p-8c092e5a no tuto
+#93 SON Son : rien ne joue.
+#93 > glisse 30 1000 30 300
+#93 DOIGT dans:audio_track_0 « Głośność »
+#94 ROUTE audio_tracks | MODE simple | EMPREINTE 57914845a1 | project=p-8c092e5a no tuto
+#94 SON Son : rien ne joue.
+#94 > touche 308 924
+#94 DOIGT audio_add «   Ścieżka audio »
+#95 ROUTE audio_tracks | MODE simple | EMPREINTE e539f6edae | project=p-8c092e5a no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 172 1022
+#95 DOIGT audio_record_1 «  Nagraj »
+#96 ROUTE audio_tracks | MODE simple | EMPREINTE b82642ead1 | project=p-8c092e5a no tuto
+#96 SON Son : la musique du projet joue en boucle.
+#96 > attends 14
+#97 ROUTE audio_tracks | MODE simple | EMPREINTE 02f8ddd37b | project=p-8c092e5a no tuto
+#97 SON Son : la musique du projet joue en boucle.
+#97 > touche 308 927
+#97 DOIGT audio_stop « Zatrzymaj i zachowaj »
+#98 ROUTE audio_tracks | MODE simple | EMPREINTE bbee61794f | project=p-8c092e5a no tuto
+#98 SON Son : rien ne joue.
+#98 > glisse 30 1040 30 230
+#98 DOIGT rien
+#99 ROUTE audio_track_1 | MODE simple | EMPREINTE 329f56c995 | project=p-8c092e5a no tuto
+#99 SON Son : rien ne joue.
+#99 > touche 402 318
+#99 DOIGT audio_effects_1 « Efekty tej ścieżki »
+#100 ROUTE dialogue:effects_box_13 | MODE simple | EMPREINTE 7580d9064e | project=p-8c092e5a no tuto
+#100 SON Son : rien ne joue.
+#100 > touche 151 1150
+#100 DOIGT fx_preset_cathedral « Wielka katedra »
+#101 ROUTE dialogue:effects_box_13 | MODE simple | EMPREINTE d0c9489d0c | project=p-8c092e5a no tuto
+#101 SON Son : rien ne joue.
+#101 > touche 505 1299
+#101 DOIGT fx_close « Zamknij »
+#102 ROUTE audio_track_1 | MODE simple | EMPREINTE 329f56c995 | project=p-8c092e5a no tuto
+#102 SON Son : rien ne joue.
+#102 > glisse 30 1040 30 200
+#102 DOIGT rien
+#103 ROUTE audio_track_1 | MODE simple | EMPREINTE 84fcaeb197 | project=p-8c092e5a no tuto
+#103 SON Son : rien ne joue.
+#103 > glisse 326 912 237 912
+#103 DOIGT dans:audio_track_1 « Głośność »
+#104 ROUTE audio_track_1 | MODE simple | EMPREINTE 7093d98562 | project=p-8c092e5a no tuto
+#104 SON Son : rien ne joue.
+#104 > glisse 48 1032 410 1032
+#104 DOIGT dans:audio_track_1 « Fade-in »
+#105 ROUTE audio_track_1 | MODE simple | EMPREINTE 4d1cd2782d | project=p-8c092e5a no tuto
+#105 SON Son : rien ne joue.
+#105 > touche 56 1251
+#105 DOIGT tab_simple_Morceau « Mój utwór »
+#106 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 662fb48667 | project=p-8c092e5a no tuto
+#106 SON Son : rien ne joue.
+#106 LAYOUT OVERLAP « C · Refren » over the touchable « Tempo: 92 uderzeń na minutę Zmień tempo » (11 x 4 dp)
+#106 LAYOUT OVERLAP « C · Refren » over the touchable « Graj od części » (65 x 4 dp)
+#106 > touche 538 359
+#106 DOIGT part_menu_13
+#106 DIALOGUE 0.3 s
+#107 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 117a14d8b4 | project=p-8c092e5a no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 308 1356
+#107 DOIGT part_what_plays_13 « Co gra »
+#107 DIALOGUE 0.3 s
+#108 ROUTE dialogue:what_plays | MODE simple | EMPREINTE aaee7ac777 | project=p-8c092e5a no tuto
+#108 SON Son : rien ne joue.
+#108 > touche 505 1299
+#108 DOIGT what_plays_close « Zamknij »
+#108 DIALOGUE 0.2 s
+#109 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 662fb48667 | project=p-8c092e5a no tuto
+#109 SON Son : rien ne joue.
+#109 > touche 78 359
+#109 DOIGT song_section_play_13
+#110 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d281b0d2cc | project=p-8c092e5a no tuto
+#110 SON Son : le morceau joue (partie « G »).
+#110 > touche 539 1155
+#110 DOIGT thumb_more « Więcej opcji »
+#111 ROUTE plus | MODE simple | EMPREINTE 632afa0c0b | project=p-8c092e5a no tuto
+#111 SON Son : le morceau joue (partie « G »).
+#111 > touche 308 658
+#111 DOIGT tool_Reglages « Ustawienia »
+#112 ROUTE settings | MODE simple | EMPREINTE 984b79f08e | project=p-8c092e5a no tuto
+#112 SON Son : le morceau joue (partie « G »).
+#112 > fin
+#112 BENCH-VERDICT ok where=seat.fin
+#112 FIN : fin

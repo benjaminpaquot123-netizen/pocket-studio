@@ -1,0 +1,8 @@
+Écran 4 (540x1170)
+bouton (tête qui parle) « Estrai la voce da una canzone Scegli un brano dal dispositivo: l'app lo divide in batteria, basso, voce e il resto. » @ 270,285
+bouton (grille de pads) « Pad Live NUOVO Pad pronti da suonare, i tuoi suoni, effetti live. Suona subito. » → [coupé] @ 270,795
+bouton « ↓ 3 altri » @ 414,1056
+texte « ●  REC » @ 242,1140
+texte « ✎  Annota » @ 377,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 99,1140

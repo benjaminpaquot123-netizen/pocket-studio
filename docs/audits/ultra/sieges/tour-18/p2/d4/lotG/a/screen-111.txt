@@ -1,0 +1,18 @@
+Écran 111 (1200x540)
+dessin @ 600,36
+bouton (touches de piano) « Fortepian Do pobrania: 11 MB » [coupé] @ 369,92
+icône ▶ [coupé] @ 546,83
+bouton (touches de piano) « Fortepian koncertowy Do pobrania: 16 MB » [coupé] @ 831,92
+icône ▶ [coupé] @ 1008,83
+bouton (vagues) « Smyczki Długie dźwięki skrzypiec, altówek i wiolonczel » @ 369,173
+icône ▶ @ 546,173
+bouton (vagues) « Smyczki pizzicato Szarpane smyczki, krótkie » @ 831,172
+icône ▶ @ 1008,172
+bouton (mégaphone) « Blacha Do pobrania: 6 MB » @ 369,282
+icône ▶ @ 546,282
+bouton (souffle) « Dęte drewniane Fagot, klarnet i flet » @ 831,282
+icône ▶ @ 1008,282
+bouton ♪ « Harfa Do pobrania: 4 MB » @ 369,390
+icône ▶ @ 546,390
+bouton (barres de son) « Bas 808 Ślizga się z nuty na nutę, nic do pobrania » @ 831,385
+texte « Nagrania: Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, domena publiczna), VS Chamber Orchestra (Versilian Studios, CC0). » @ 600,477

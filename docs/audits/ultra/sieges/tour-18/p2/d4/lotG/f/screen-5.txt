@@ -1,0 +1,17 @@
+Écran 5 (1035x1243)
+texte « 帮我做一首 » @ 106,37
+icône ✕ @ 993,51
+texte « 第 1 步：选一个风格 » @ 110,76
+bouton « 更换 » @ 300,126
+texte « 这首歌将使用简单模式。 » @ 130,126
+texte « 选一个风格：我先准备好鼓，再准备歌曲的各个段落。之后什么都能改。 点卡片看介绍，点 ▶ 试听。 » @ 488,186
+texte « • BPM：歌曲的速度，即每分钟的拍数。 » @ 191,234
+bouton (lune) « 安静（Chill、Lo-fi） 6 种风格 » ⌄ [état « 已关闭 »] @ 517,308
+bouton (éclair) « Techno 10 种风格 » ⌄ [état « 已关闭 »] @ 517,404
+bouton (disque) « House 9 种风格 » ⌃ [état « 已打开 »] @ 517,500
+bouton « House 122 BPM 经典 house，诞生于芝加哥：欢快的钢琴、每拍一下的底鼓，以及打击之间的“嚓”。 参考： • MK & Dom Dolla – Rhyme Dust (2023) • Fred again.. – Delilah (pull me out of this) (2022) • Purple Disco Machine & Sophie and the Giants – Hypnotized (2020) • Robin S – Show Me Love (1992) • Marshall Jefferson – Move Your Body (1986) • Joe Smooth – Promised Land (1987) • Frankie Knuckles & Jamie Principle – Your Love (1987) • Farley "Jackmaster" Funk – Love Can't Turn Around (1986) • Jesse Saunders – On and On (1984) » @ 517,840
+icône ▶ @ 57,599
+bouton ▶ «  创建并试听 » @ 546,687
+bouton « 选这个风格并继续 » @ 546,771
+bouton « Deep house House · 120 BPM 柔和温暖的 house：柔和的电钢琴、圆润的贝斯、日落般的氛围。 参考： Ben Böhmer – Beyond Beliefs (2019) » [coupé] @ 517,1190
+icône ▶ @ 57,1183

@@ -1,0 +1,36 @@
+Écran 76 (616x1371)
+icône (dossier ouvert) ✓ « Boom bap Zapisano » @ 185,42
+bouton « Prosty » @ 412,42
+bouton ● @ 499,42
+bouton ■ « ta część » @ 571,42
+bouton « 92  Tempo » @ 75,114
+icône (flèches en boucle) « Refren 2 w pętli takt 1/8 » ▾ @ 250,114
+bouton « ? » @ 571,114
+icône ← « Wstecz  · Więcej » @ 308,198
+bouton (maison) « Start » @ 112,426
+bouton (dossier) « Moje pliki » @ 308,426
+bouton (micro) « Nagraj mój głos » @ 504,426
+bouton (notes sur une pile) « Biblioteka dźwięków » @ 112,574
+bouton ★ « Moja biblioteka » @ 308,574
+bouton (insecte) « Zgłoś błąd » @ 504,574
+bouton (? dans un rond) « Pomoc » @ 112,730
+bouton (roue dentée) « Ustawienia » @ 308,730
+bouton (interrupteur) « Przełącz na tryb Pro » @ 504,730
+bouton (dossier ouvert) « Moje projekty » @ 112,886
+bouton (disque) « Remix » @ 308,886
+bouton (neuf points) « Live: graj na żywo » @ 504,886
+bouton (liste cochée) « Lista testów » @ 112,1035
+icône ↶ « Cofnij » [désactivé] @ 77,1155
+image ↷ @ 189,1145
+bouton ■ « utwór » @ 302,1155
+texte « 92 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

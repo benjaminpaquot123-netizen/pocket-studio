@@ -1,0 +1,16 @@
+Écran 70 (616x1371)
+texte « Część do edycji » @ 120,105
+texte « A Intro » @ 202,162
+texte « B Zwrotka » @ 202,234
+texte « C Refren » @ 202,306
+texte « D Bridge » @ 202,378
+texte « E Zwrotka 2 » @ 202,450
+texte « F Zwrotka 3 » @ 202,522
+texte « G Refren 2 » @ 202,594
+texte « H Koniec » @ 202,666
+texte « I Crash » @ 202,738
+texte « J Crash » @ 202,810
+texte « K Przejście » @ 202,882
+texte « L Przejście » @ 202,954
+texte « M Przejście » @ 202,1026
+texte « + Nowa część (kopia H · Koniec) » @ 202,1100

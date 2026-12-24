@@ -1,0 +1,83 @@
+Écran 52 (1035x1243)
+icône (dossier ouvert) ✓ « House 已保存 » @ 336,42
+bouton « 专业 » @ 701,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « 这个段落 » @ 990,42
+bouton « 122  BPM » @ 73,114
+icône « 前奏 2 开始 小节 1/104 » ▾ @ 247,114
+interrupteur (flèches en boucle) « 循环 » [non coché, état « 关 »] @ 891,114
+bouton « ? » @ 990,114
+onglet « 时间线 » @ 77,186
+onglet « 段落 » [sélectionné] @ 174,186
+icône ▶ [coupé] @ 78,225
+texte « D · 间奏 8 小节 » [coupé] @ 299,225
+icône − [désactivé] @ 244,270
+texte « × 1 » @ 310,246
+icône + @ 376,270
+icône ⋮ @ 448,270
+texte « F · 渐强段 8 小节  ·  显示各段 (2) » @ 227,366
+icône ▶ @ 78,366
+icône ⌄ @ 376,366
+icône ⋮ @ 448,366
+texte « C · 高潮 16 小节  ·  显示各段 (4) » @ 227,474
+icône ▶ @ 78,474
+icône ⌄ @ 376,474
+icône ⋮ @ 448,474
+icône ▶ @ 78,576
+texte « A · 前奏 8 小节 » @ 299,576
+icône − [désactivé] @ 244,654
+texte « × 1 » @ 310,630
+icône + @ 376,654
+icône ⋮ @ 448,654
+icône ▶ @ 78,744
+texte « J · 结束 8 小节 » @ 299,744
+texte « × 1 » @ 310,798
+icône − [désactivé] @ 244,822
+icône + @ 376,822
+icône ⋮ @ 448,822
+texte « 添加： » @ 73,885
+titre « 积木 » @ 614,279
+bouton « ? » @ 657,279
+texte « 一块积木 = 一个段落的鼓、Acid 和音符。歌曲的段落就是由它们组成的。点一块来编辑，按住拖动可以移动它。 » @ 771,354
+texte « 显示： » @ 581,443
+bouton « 8 » [désactivé] @ 658,443
+bouton « 16 » [sélectionné] @ 739,443
+bouton « 24 » @ 822,443
+bouton « A 前奏 8 小节 » @ 600,533
+bouton « B 律动 8 小节 » @ 714,533
+bouton « C 高潮 8 小节 » @ 828,533
+bouton « D 间奏 8 小节 » @ 942,533
+bouton « E 前奏 2 8 小节 » @ 600,630
+bouton « F 渐强段 4 小节 » @ 714,630
+bouton « G 渐强段 2 4 小节 » @ 828,630
+bouton « H 高潮 2 8 小节 » @ 942,630
+bouton « I 高潮 3 8 小节 » @ 600,727
+bouton « J 结束 8 小节 » @ 714,727
+bouton « K 加花 1 小节 » @ 828,727
+bouton « L 加花 1 小节 » @ 942,727
+bouton « M 加花 1 小节 » @ 600,824
+bouton « N 加花 1 小节 » @ 714,824
+bouton « O 加花 1 小节 » @ 828,824
+bouton « P 空 » @ 942,824
+bouton « 重命名 » (crayon) [coupé] @ 600,899
+bouton « 新建 » + [coupé] @ 714,899
+bouton « 复制 » (deux feuilles) [coupé] @ 828,899
+bouton « 清空 » (poubelle et traits) [coupé] @ 942,899
+bouton (boussole) « 向导  · 录一段旋律 33 % » ⌃ [état « 已收起 »] @ 517,955
+icône (dossier ouvert) « 歌曲 » @ 48,1027
+icône ↶ « 撤销 » @ 222,1027
+icône ↷ « 重做 » [désactivé] @ 389,1027
+bouton ▶ « 歌曲 » @ 557,1027
+texte « 122 速度 » @ 730,1027
+icône (trois points reliés) « 分享 » @ 904,1027
+onglet (ligne brisée et points) « 结构 » [sélectionné] @ 99,1123
+onglet (touches de piano) « 音色 » @ 309,1123
+onglet (curseurs) « 混音 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 更多 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  记一笔 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 反馈模式 » @ 385,1213

@@ -1,0 +1,48 @@
+Écran 9 (1035x1243)
+icône (dossier ouvert) ✓ « House 已保存 » @ 408,42
+bouton « 简单 » @ 845,42
+icône ● @ 918,42
+bouton ▶ « 这个段落 » @ 990,42
+bouton « 122  速度 » @ 70,114
+icône « 前奏 2 开始 第 1/96 小节 » ▾ @ 247,114
+bouton « ? » @ 990,114
+titre « 歌曲 » @ 106,207
+bouton « ? » @ 149,207
+titre « 我的音轨 » @ 612,204
+texte « 点轨道名称可更换声音；点 ▶ 可单独听。 » [coupé] @ 727,234
+bouton (boussole) « 向导  · 你的歌准备好了！ 24 % » ⌄ [état « 已打开 »] @ 517,271
+texte « 开始 » @ 517,351
+texte « 你的歌准备好了！ » @ 173,402
+texte « 听一听，然后把它变成你的：换个音色、改改结构，再分享出去。 » @ 346,454
+texte « • » @ 52,497
+texte « House · 3:09 · 19 个段落 · 10 个不同部分 » @ 256,497
+texte « → » @ 61,549
+texte « 轮到你了：点“试听”。 » @ 201,546
+bouton « 试听 » @ 517,621
+texte « 就在第一个高潮之前：最精彩的部分，马上就来。 » @ 259,677
+bouton « 从头开始 » @ 517,739
+texte « 整首歌，从第一小节开始。 » @ 163,792
+texte « 打开该设置的界面 » @ 119,838
+texte « ↓ 下面还有 » @ 258,886
+texte « ↓ 选项 » @ 776,886
+texte « 稍后 » @ 58,952
+texte « 跳过 » @ 147,952
+bouton « 了解更多 » @ 257,952
+bouton « 不再提示 » @ 388,952
+icône ↶ « 撤销 » @ 147,1027
+image ↷ @ 329,1015
+bouton ▶ « 歌曲 » @ 512,1027
+texte « 122 速度 » @ 700,1027
+icône ⋮ « 更多 » @ 889,1027
+onglet (lignes et note) « 我的歌曲 » [sélectionné] @ 99,1123
+onglet (quatre carrés) « 节奏 » @ 309,1123
+onglet (touches de piano) « 键盘 » @ 518,1123
+onglet (curseurs) « 混音 » @ 727,1123
+onglet (trois points reliés) « 分享 » @ 936,1123
+bouton ✓ @ 268,42
+texte « 撤销 » @ 468,42
+texte « 新音色：Future Pluck » @ 247,42
+texte « ●  REC » @ 807,1213
+texte « ✎  记一笔 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 反馈模式 » @ 385,1213

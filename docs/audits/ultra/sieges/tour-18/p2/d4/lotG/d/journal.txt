@@ -1,0 +1,435 @@
+#0 SIEGE lang=it device=phone360 font=200 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=396.6 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE c86f3f0405 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CUT « Modalità feedback » ellipsized (« … »)
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 414 1056
+#1 DOIGT scroll_hint « ↓ 8 altri »
+#2 ROUTE welcome | MODE simple | EMPREINTE c1451781cd | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 414 1056
+#2 DOIGT scroll_hint « ↓ 6 altri »
+#3 ROUTE welcome | MODE simple | EMPREINTE 7a555e4a94 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 414 1056
+#3 DOIGT scroll_hint « ↓ 4 altri »
+#4 ROUTE welcome | MODE simple | EMPREINTE eee779b2bb | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « NUOVO » a word split over two lines
+#4 > touche 414 1056
+#4 DOIGT scroll_hint « ↓ 3 altri »
+#5 ROUTE welcome | MODE simple | EMPREINTE c938da16ba | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 270 809
+#5 DOIGT welcome_voice « Registra la mia voce o la chitarra »
+#6 ROUTE ? | MODE simple | EMPREINTE 7635636e2f | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CUT « Semplice » ellipsized (« … »)
+#6 LAYOUT CUT « ? » drawn past its parent's edge (down, 32 dp shown of 42)
+#6 LAYOUT CUT «  · Aggiungi una melodia » ellipsized (« … »)
+#6 > glisse 270 760 270 420
+#6 DOIGT rien (texte « Registra la tua voce, una chitarra, batt »)
+#7 ROUTE ? | MODE simple | EMPREINTE 3dfca52851 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > glisse 270 780 270 380
+#7 DOIGT rien (texte « Metti le cuffie (meglio con il filo): al »)
+#8 ROUTE ? | MODE simple | EMPREINTE 19b49590f1 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CUT «   Traccia audio » drawn past its parent's edge (down, 32 dp shown of 37)
+#8 > touche 155 650
+#8 DOIGT audio_record_new «  Registra »
+#9 ROUTE ? | MODE simple | EMPREINTE 0e8355dc0d | project=projet-1 no tuto
+#9 SON Son : la musique du projet joue en boucle.
+#9 LAYOUT CUT « Livello del microfono » a word split over two lines
+#9 > attends 8
+#10 ROUTE ? | MODE simple | EMPREINTE 8598d92661 | project=projet-1 no tuto
+#10 SON Son : la musique du projet joue en boucle.
+#10 > touche 270 587
+#10 DOIGT audio_stop « Ferma e tieni »
+#11 ROUTE ? | MODE simple | EMPREINTE 7970b021ff | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT CONTRAST « ? » 4.38:1 (needs 4.5:1, 12 sp)
+#11 > touche 270 532
+#11 DOIGT audio_record_0 «  Nuova take »
+#12 ROUTE ? | MODE simple | EMPREINTE 7f24270a79 | project=projet-1 no tuto
+#12 SON Son : la musique du projet joue en boucle.
+#12 > attends 6
+#13 ROUTE ? | MODE simple | EMPREINTE 3a697933eb | project=projet-1 no tuto
+#13 SON Son : la musique du projet joue en boucle.
+#13 > touche 270 587
+#13 DOIGT audio_stop « Ferma e tieni »
+#14 ROUTE ? | MODE simple | EMPREINTE e2babc9fa8 | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT CUT « Take (2) » a word split over two lines
+#14 LAYOUT CUT «  · Fai una seconda parte » ellipsized (« … »)
+#14 > touche 270 532
+#14 DOIGT audio_record_0 «  Nuova take »
+#15 ROUTE ? | MODE simple | EMPREINTE 8b996bcf80 | project=projet-1 no tuto
+#15 SON Son : la musique du projet joue en boucle.
+#15 > touche 160 1050
+#15 DOIGT tab_simple_Rythme « Ritmo »
+#16 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 55fe781de1 | project=projet-1 no tuto
+#16 SON Son : la musique du projet joue en boucle.
+#16 > touche 49 1050
+#16 DOIGT tab_simple_Morceau « Il mio brano »
+#17 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE e5efdb0bc0 | project=projet-1 no tuto
+#17 SON Son : la musique du projet joue en boucle.
+#17 > glisse 270 800 270 300
+#17 DOIGT simple_track_acid « Acid 303 »
+#18 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 3e220d1b77 | project=projet-1 no tuto
+#18 SON Son : la musique du projet joue en boucle.
+#18 > touche 270 791
+#18 DOIGT simple_track_audio:0 « Voce »
+#19 ROUTE ? | MODE simple | EMPREINTE 7472fbf1c5 | project=projet-1 no tuto
+#19 SON Son : la musique du projet joue en boucle.
+#19 > touche 270 735
+#19 DOIGT audio_stop « Ferma e tieni »
+#20 ROUTE ? | MODE simple | EMPREINTE 923963fa12 | project=projet-1 no tuto
+#20 SON Son : rien ne joue.
+#20 > glisse 270 790 270 390
+#20 DOIGT audio_import_0 « File audio »
+#21 ROUTE ? | MODE simple | EMPREINTE 92cfd70116 | project=projet-1 no tuto
+#21 SON Son : rien ne joue.
+#21 LAYOUT CUT « Take (3) » a word split over two lines
+#21 > glisse 270 790 270 540
+#21 DOIGT rien
+#22 ROUTE ? | MODE simple | EMPREINTE 8a4df7dac2 | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 196 506
+#22 DOIGT audio_take_0_1 « Take 1 · 10,6 s »
+#23 ROUTE ? | MODE simple | EMPREINTE 9f1d9dda93 | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 314 383
+#23 DOIGT audio_alone_0 « Ascolta “Voce” da solo, in loop »
+#24 ROUTE ? | MODE simple | EMPREINTE eedde7b298 | project=projet-1 no tuto
+#24 SON Son : la musique du projet joue en boucle.
+#24 > touche 192 488
+#24 DOIGT audio_take_0_2 « Take 2 · 8,2 s »
+#25 ROUTE ? | MODE simple | EMPREINTE 9fa6ab4891 | project=projet-1 no tuto
+#25 SON Son : la musique du projet joue en boucle.
+#25 > touche 376 566
+#25 DOIGT audio_take_forget_0_3
+#26 ROUTE ? | MODE simple | EMPREINTE 824deb9327 | project=projet-1 no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 > touche 60 941
+#26 DOIGT thumb_undo « Annulla l'ultima azione »
+#27 ROUTE ? | MODE simple | EMPREINTE 9c8cf7b88b | project=projet-1 no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 > touche 376 566
+#27 DOIGT audio_take_forget_0_3
+#28 ROUTE ? | MODE simple | EMPREINTE 7e3f66ef0c | project=projet-1 no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 > touche 402 364
+#28 DOIGT rien
+#29 ROUTE ? | MODE simple | EMPREINTE 7942548420 | project=projet-1 no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 > touche 485 42
+#29 DOIGT top_play « Ferma »
+#30 ROUTE ? | MODE simple | EMPREINTE 02e7523996 | project=projet-1 no tuto
+#30 SON Son : rien ne joue.
+#30 > glisse 270 780 270 430
+#30 DOIGT rien
+#31 ROUTE ? | MODE simple | EMPREINTE 02e7523996 | project=projet-1 no tuto
+#31 SON Son : rien ne joue.
+#31 > glisse 440 660 440 400
+#31 DOIGT rien
+#32 ROUTE ? | MODE simple | EMPREINTE 21fb0e8f5e | project=projet-1 no tuto
+#32 SON Son : rien ne joue.
+#32 LAYOUT CONTRAST « Volume al massimo » 1.25:1 (needs 4.5:1, 14 sp)
+#32 > glisse 45 673 130 673
+#32 DOIGT rien
+#33 ROUTE ? | MODE simple | EMPREINTE 21fb0e8f5e | project=projet-1 no tuto
+#33 SON Son : rien ne joue.
+#33 > glisse 48 640 180 640
+#33 DOIGT dans:audio_trim_0 « Inizio intervallo »
+#34 ROUTE ? | MODE simple | EMPREINTE 6c404e3431 | project=projet-1 no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 243 728
+#34 DOIGT dans:audio_track_0 « Tieni la selezione »
+#35 ROUTE ? | MODE simple | EMPREINTE 0b5cfe4706 | project=projet-1 no tuto
+#35 SON Son : rien ne joue.
+#35 > glisse 430 728 100 728
+#35 DOIGT désactivé dans:audio_track_0 « Tieni la selezione »
+#36 ROUTE ? | MODE simple | EMPREINTE f664d047dd | project=projet-1 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 317 728
+#36 DOIGT audio_normalize_0 « Volume al massimo »
+#37 ROUTE ? | MODE simple | EMPREINTE f664d047dd | project=projet-1 no tuto
+#37 SON Son : rien ne joue.
+#37 > glisse 440 728 80 728
+#37 DOIGT audio_normalize_0 « Volume al massimo »
+#38 ROUTE ? | MODE simple | EMPREINTE f8b9d3661e | project=projet-1 no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 367 728
+#38 DOIGT dans:audio_track_0 « Al contrario »
+#39 ROUTE ? | MODE simple | EMPREINTE f8b9d3661e | project=projet-1 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 60 941
+#39 DOIGT thumb_undo « Annulla l'ultima azione »
+#40 ROUTE ? | MODE simple | EMPREINTE 25148fbabc | project=projet-1 no tuto
+#40 SON Son : rien ne joue.
+#40 > glisse 460 728 60 728
+#40 DOIGT dans:audio_track_0 « Al contrario »
+#41 ROUTE ? | MODE simple | EMPREINTE 4a2ff85b29 | project=projet-1 no tuto
+#41 SON Son : rien ne joue.
+#41 > glisse 270 800 270 450
+#41 DOIGT audio_keep_library_0 «  Tieni nella mia libreria »
+#42 ROUTE ? | MODE simple | EMPREINTE b5fde86136 | project=projet-1 no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 270 510
+#42 DOIGT audio_keep_library_0 «  Tieni nella mia libreria »
+#43 ROUTE ? | MODE simple | EMPREINTE 46c0d059d4 | project=projet-1 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 429 761
+#43 DOIGT notice_close « Capito »
+#44 ROUTE ? | MODE simple | EMPREINTE b5fde86136 | project=projet-1 no tuto
+#44 SON Son : rien ne joue.
+#44 > glisse 270 770 270 420
+#44 DOIGT rien
+#45 ROUTE ? | MODE simple | EMPREINTE 4c4f761002 | project=projet-1 no tuto
+#45 SON Son : rien ne joue.
+#45 > glisse 200 790 200 440
+#45 DOIGT rien (texte « alla battuta »)
+#46 ROUTE ? | MODE simple | EMPREINTE c4c38259d5 | project=projet-1 no tuto
+#46 SON Son : rien ne joue.
+#46 > glisse 200 790 200 400
+#46 DOIGT rien (texte « La musica riparte dall'inizio della part »)
+#47 ROUTE ? | MODE simple | EMPREINTE b049bd69fe | project=projet-1 no tuto
+#47 SON Son : rien ne joue.
+#47 > glisse 330 690 330 380
+#47 DOIGT rien (texte « Fade in »)
+#48 ROUTE ? | MODE simple | EMPREINTE 781170ac0e | project=projet-1 no tuto
+#48 SON Son : rien ne joue.
+#48 > glisse 330 690 330 380
+#48 DOIGT rien (texte « Sposta la take »)
+#49 ROUTE ? | MODE simple | EMPREINTE ee1cbc8fe3 | project=projet-1 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 96 472
+#49 DOIGT audio_much_earlier_0 « −50 »
+#50 ROUTE ? | MODE simple | EMPREINTE 02ff821059 | project=projet-1 no tuto
+#50 SON Son : rien ne joue.
+#50 > glisse 505 400 505 830
+#50 DOIGT rien
+#51 ROUTE ? | MODE simple | EMPREINTE c7fbe218cd | project=projet-1 no tuto
+#51 SON Son : rien ne joue.
+#51 > glisse 510 380 510 1100
+#51 DOIGT rien
+#52 ROUTE ? | MODE simple | EMPREINTE 0b834f1242 | project=projet-1 no tuto
+#52 SON Son : rien ne joue.
+#52 > glisse 510 380 510 1100
+#52 DOIGT rien
+#53 ROUTE ? | MODE simple | EMPREINTE 5a2426e2c8 | project=projet-1 no tuto
+#53 SON Son : rien ne joue.
+#53 > glisse 510 380 510 1100
+#53 DOIGT rien
+#54 ROUTE ? | MODE simple | EMPREINTE 34d58b0e42 | project=projet-1 no tuto
+#54 SON Son : rien ne joue.
+#54 > glisse 510 380 510 700
+#54 DOIGT rien
+#55 ROUTE ? | MODE simple | EMPREINTE c4964fbc6f | project=projet-1 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 462 580
+#55 DOIGT dans:audio_track_0
+#56 ROUTE dialogue:« Rinomina » | MODE simple | EMPREINTE 38a25f9e17 | project=projet-1 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 288 808
+#56 DOIGT #14914 « Svuota la traccia »
+#57 ROUTE ? | MODE simple | EMPREINTE 4a95d48597 | project=projet-1 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 60 941
+#57 DOIGT thumb_undo « Annulla l'ultima azione »
+#58 ROUTE ? | MODE simple | EMPREINTE 1a46f955cf | project=projet-1 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 383 580
+#58 DOIGT help_Traccia audio « Cos'è “Traccia audio”? »
+#58 AIDE help_Traccia
+#59 ROUTE dialogue:« Traccia audio » | MODE simple | EMPREINTE fbe5546b55 | project=projet-1 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 423 959
+#59 DOIGT #15109 « Capito »
+#60 ROUTE ? | MODE simple | EMPREINTE c72f7d33fc | project=projet-1 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 110 320
+#60 DOIGT part_header_pick « Parte: A »
+#61 ROUTE dialogue:part_header_menu | MODE simple | EMPREINTE 8534b50de3 | project=projet-1 no tuto
+#61 SON Son : rien ne joue.
+#61 LAYOUT CUT « A » lines cut (taller than its box) + drawn past its parent's edge (down, 26 dp shown of 37)
+#61 > retour
+#61 RETOUR
+#62 ROUTE ? | MODE simple | EMPREINTE c72f7d33fc | project=projet-1 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 495 144
+#62 DOIGT help_labels_button « Etichetta la schermata »
+#62 AIDE help_labels_button
+#63 ROUTE help_labels | MODE simple | EMPREINTE c15925414b | project=projet-1 no tuto
+#63 SON Son : rien ne joue.
+#63 LAYOUT OVERLAP « Tempo » over « Suona, registra » (47 x 15 dp)
+#63 LAYOUT OVERLAP « Registra » over the touchable « Modalità Semplice. Tocca per cambiare mo » (53 x 5 dp)
+#63 LAYOUT OVERLAP « La Guida: a che punto è il tuo brano » over the touchable « Cambia parte » (107 x 14 dp)
+#63 LAYOUT OVERLAP « Parti e tracce » over the touchable « Apri la Guida chiuso » (71 x 7 dp)
+#63 LAYOUT OVERLAP « Parti e tracce » over the touchable « Annulla l'ultima azione » (59 x 47 dp)
+#63 LAYOUT OVERLAP « Parti e tracce » over the touchable « Ripristina » (5 x 47 dp)
+#63 LAYOUT OVERLAP « Ritmo » over the touchable « Apri la Guida chiuso » (63 x 5 dp)
+#63 LAYOUT OVERLAP « Ritmo » over the touchable « Ripristina » (45 x 15 dp)
+#63 LAYOUT OVERLAP « Ritmo » over the touchable « Suona il brano Suona il brano » (12 x 19 dp)
+#63 LAYOUT OVERLAP « Suona, registra » over the touchable « Apri la Guida chiuso » (87 x 7 dp)
+#63 LAYOUT OVERLAP « Suona, registra » over the touchable « Tempo: 120 battiti al minuto Cambia il t » (59 x 57 dp)
+#63 LAYOUT OVERLAP « Suona, registra » over the touchable « Più scelte » (21 x 47 dp)
+#63 LAYOUT OVERLAP « Volumi » over the touchable « Ripristina » (22 x 19 dp)
+#63 LAYOUT OVERLAP « Volumi » over the touchable « Suona il brano Suona il brano » (49 x 23 dp)
+#63 LAYOUT OVERLAP « 🐞 Segnala un bug » floats over the touchable « Cos'è “Traccia audio”? ? » (41 x 11 dp)
+#63 LAYOUT OVERLAP « 🐞 Segnala un bug » floats over the touchable « Opzioni di Voce » (40 x 11 dp)
+#63 LAYOUT OVERLAP « Nascondi le etichette » floats over the touchable « Nuova take » (172 x 53 dp)
+#63 LAYOUT OVERLAP « 🐞 Segnala un bug » floats over the touchable « Nuova take » (124 x 53 dp)
+#63 LAYOUT OVERLAP « Nascondi le etichette » floats over the touchable « File audio » (172 x 11 dp)
+#63 LAYOUT OVERLAP « 🐞 Segnala un bug » floats over the touchable « File audio » (124 x 11 dp)
+#63 > touche 150 665
+#63 DOIGT help_labels_hide « Nascondi le etichette »
+#63 AIDE help_labels_hide
+#64 ROUTE ? | MODE simple | EMPREINTE c72f7d33fc | project=projet-1 no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 482 941
+#64 DOIGT thumb_more « Più scelte »
+#65 ROUTE plus | MODE simple | EMPREINTE a5477639a7 | project=projet-1 no tuto
+#65 SON Son : rien ne joue.
+#65 > glisse 270 780 270 330
+#65 DOIGT rien
+#66 ROUTE plus | MODE simple | EMPREINTE 7b5a5b7b7d | project=projet-1 no tuto
+#66 SON Son : rien ne joue.
+#66 > glisse 270 780 270 330
+#66 DOIGT plus_voice « Registra la mia voce »
+#67 ROUTE plus | MODE simple | EMPREINTE 65e3a7100e | project=projet-1 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 270 642
+#67 DOIGT plus_mine « La mia libreria »
+#68 ROUTE dialogue:library | MODE simple | EMPREINTE dfd30e3f66 | project=projet-1 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 498 98
+#68 DOIGT library_close
+#69 ROUTE plus | MODE simple | EMPREINTE 65e3a7100e | project=projet-1 no tuto
+#69 SON Son : rien ne joue.
+#69 > glisse 270 780 270 330
+#69 DOIGT plus_bug « Segnala un bug »
+#70 ROUTE plus | MODE simple | EMPREINTE d7c7d2a7b7 | project=projet-1 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 270 736
+#70 DOIGT tool_Aide « Aiuto »
+#71 ROUTE plus | MODE simple | EMPREINTE 41c86e5058 | project=projet-1 no tuto
+#71 SON Son : rien ne joue.
+#71 > glisse 270 780 270 330
+#71 DOIGT help_missions « Il mio primo brano, con la Guida »
+#71 AIDE help_missions
+#72 ROUTE plus | MODE simple | EMPREINTE fe5fee5cf8 | project=projet-1 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 314 42
+#72 DOIGT top_mode « Modalità Semplice. Tocca per cambiare mo »
+#73 ROUTE dialogue:mode_switch | MODE simple | EMPREINTE 75e1eddd37 | project=projet-1 no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT CONTRAST « Adesso » 3.61:1 (needs 4.5:1, 13 sp)
+#73 > touche 270 1010
+#73 DOIGT mode_card_pro « Pro »
+#74 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 95d8669159 | project=projet-1 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 270 240
+#74 DOIGT plus_back « Altro »
+#75 ROUTE plus/tab_Plus | MODE pro | EMPREINTE fa1eaa7743 | project=projet-1 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 49 1050
+#75 DOIGT tab_Structure « Struttura »
+#76 ROUTE tab_Structure | MODE pro | EMPREINTE 881f28503a | project=projet-1 no tuto
+#76 SON Son : rien ne joue.
+#76 LAYOUT CONTRAST « Linea del tempo » 2.73:1 (needs 4.5:1, 8 sp)
+#76 > touche 134 316
+#76 DOIGT rien (texte « Tracce audio »)
+#77 ROUTE tab_Structure | MODE pro | EMPREINTE 881f28503a | project=projet-1 no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 330 316
+#77 DOIGT laid_audio_0 « Voce »
+#78 ROUTE tab_Sons | MODE pro | EMPREINTE 35d21eedb6 | project=projet-1 no tuto
+#78 SON Son : rien ne joue.
+#78 > glisse 515 800 515 120
+#78 DOIGT rien
+#79 ROUTE tab_Sons | MODE pro | EMPREINTE 0550ed2af4 | project=projet-1 no tuto
+#79 SON Son : rien ne joue.
+#79 > glisse 440 760 440 500
+#79 DOIGT rien
+#80 ROUTE tab_Sons | MODE pro | EMPREINTE aa745e92e9 | project=projet-1 no tuto
+#80 SON Son : rien ne joue.
+#80 > glisse 460 805 40 805
+#80 DOIGT audio_normalize_0 « Normalizza »
+#81 ROUTE tab_Sons | MODE pro | EMPREINTE b7dd9deed0 | project=projet-1 no tuto
+#81 SON Son : rien ne joue.
+#81 > glisse 460 805 40 805
+#81 DOIGT dans:audio_track_0 « Inverti »
+#82 ROUTE tab_Sons | MODE pro | EMPREINTE 85bc2b0c38 | project=projet-1 no tuto
+#82 SON Son : rien ne joue.
+#82 > glisse 515 815 515 600
+#82 DOIGT rien
+#83 ROUTE tab_Sons | MODE pro | EMPREINTE 3d80105dc2 | project=projet-1 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 489 54
+#83 DOIGT top_mode « Modalità Pro. Tocca per cambiare modalit »
+#84 ROUTE dialogue:mode_switch | MODE pro | EMPREINTE 7d559f668b | project=projet-1 no tuto
+#84 SON Son : rien ne joue.
+#84 LAYOUT CONTRAST « Adesso » 3.51:1 (needs 4.5:1, 13 sp)
+#84 > touche 270 732
+#84 DOIGT mode_card_simple « Semplice »
+#85 ROUTE ? | MODE simple | EMPREINTE b89642f1c3 | project=projet-1 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 277 941
+#85 DOIGT thumb_play « Suona il brano »
+#86 ROUTE ? | MODE simple | EMPREINTE 031f3c4530 | project=projet-1 no tuto
+#86 SON Son : la musique du projet joue en boucle.
+#86 > attends 5
+#87 ROUTE ? | MODE simple | EMPREINTE b89642f1c3 | project=projet-1 no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 270 855
+#87 DOIGT guide_bar « Guida »
+#88 ROUTE ? | MODE simple | EMPREINTE 875029d29d | project=projet-1 no tuto
+#88 SON Son : rien ne joue.
+#88 LAYOUT CUT « → » wider than its box (by 7.3 dp) + drawn past its parent's edge (across, 26 dp shown of 33)
+#88 LAYOUT CUT « ↓ Più in basso » ellipsized (« … »)
+#88 > touche 405 861
+#88 DOIGT guide_card_below « ↓ La scheda »
+#89 ROUTE ? | MODE simple | EMPREINTE 4403cc220a | project=projet-1 no tuto
+#89 SON Son : rien ne joue.
+#89 > glisse 270 800 270 560
+#89 DOIGT rien (texte « Te lo riproporrò alla fine. »)
+#90 ROUTE ? | MODE simple | EMPREINTE c55c502be9 | project=projet-1 no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 270 519
+#90 DOIGT guide_bar « Guida »
+#91 ROUTE ? | MODE simple | EMPREINTE b89642f1c3 | project=projet-1 no tuto
+#91 SON Son : rien ne joue.
+#91 > retour
+#91 RETOUR
+#92 ROUTE launch | MODE simple | EMPREINTE 6b76b95be0 | project=projet-1 no tuto
+#92 SON Son : rien ne joue.
+#92 > touche 270 502
+#92 DOIGT launch_continue « Continua »
+#93 ROUTE ? | MODE simple | EMPREINTE b89642f1c3 | project=projet-1 no tuto
+#93 SON Son : rien ne joue.
+#93 > glisse 515 800 515 100
+#93 DOIGT rien
+#94 ROUTE ? | MODE simple | EMPREINTE 143f79bfeb | project=projet-1 no tuto
+#94 SON Son : rien ne joue.
+#94 > glisse 515 800 515 230
+#94 DOIGT rien
+#95 ROUTE ? | MODE simple | EMPREINTE e12133b5ac | project=projet-1 no tuto
+#95 SON Son : rien ne joue.
+#95 > glisse 48 773 115 773
+#95 DOIGT dans:audio_trim_0 « Inizio intervallo »
+#96 ROUTE ? | MODE simple | EMPREINTE ec692732d5 | project=projet-1 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 49 1050
+#96 DOIGT tab_simple_Morceau « Il mio brano »
+#97 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7633e2d9aa | project=projet-1 no tuto
+#97 SON Son : rien ne joue.
+#97 > glisse 270 800 270 200
+#97 DOIGT simple_track_audio:0 « Voce »
+#98 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 93fc983372 | project=projet-1 no tuto
+#98 SON Son : rien ne joue.
+#98 > fin
+#98 BENCH-VERDICT ok where=seat.fin
+#98 FIN : fin

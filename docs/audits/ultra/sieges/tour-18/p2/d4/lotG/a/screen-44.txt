@@ -1,0 +1,14 @@
+Écran 44 (1200x540)
+dessin @ 600,36
+bouton « Afrobeats » [coupé] @ 369,86
+bouton « Amapiano » [coupé] @ 831,86
+bouton « Disco / funk » @ 369,154
+bouton « Drill » @ 831,154
+bouton « Drum & bass » @ 369,250
+bouton « Dubstep » @ 831,250
+bouton « Gabber » @ 369,346
+bouton « Grime » @ 831,346
+bouton « Hard techno » @ 369,442
+bouton « Jersey club » @ 831,442
+bouton « Jungle » [coupé] @ 369,518
+bouton « LinnDrum » [coupé] @ 831,518

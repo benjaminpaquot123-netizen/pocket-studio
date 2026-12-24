@@ -1,0 +1,40 @@
+Écran 82 (540x1170)
+icône ✓ « Il mio primo ritmo Salvato » @ 274,54
+bouton « Pro » @ 489,54
+icône (dossier ouvert) @ 149,150
+bouton « A » ▾ @ 329,150
+icône ● @ 404,150
+bouton ▶ « questa parte » @ 485,150
+bouton « 120 BPM » @ 61,252
+bouton « ? » @ 495,252
+onglet « Batteria 16 pad » @ 112,370
+onglet « Acid 303 Loop acido » @ 357,370
+onglet « Voce 1 traccia » [coupé, sélectionné] @ 510,370
+image → @ 529,371
+icône ← «  Il mio brano » @ 148,468
+onglet « Tracce audio » [sélectionné] @ 158,561
+onglet « Remix » @ 385,561
+onglet « Accordatore » [coupé] @ 503,561
+image › @ 525,562
+texte « Parte: A » @ 95,649
+dessin @ 270,749
+curseur [état « 0.0 », à 0 %, poignée @ 45,782] @ 45,749
+curseur [état « 1.0 », à 100 %, poignée @ 495,716] @ 495,749
+bouton « Normalizza » [coupé] @ 168,808
+bouton « Inverti » [coupé] @ 400,808
+bouton (boussole) « Guida  · Fai una seconda parte 26 % » ⌃ [état « chiuso »] @ 270,855
+bouton ▶ « il brano » @ 313,941
+texte « 120 Tempo » @ 403,940
+icône ↶ « Annulla » @ 146,941
+icône ↷ « Ripristina » @ 229,941
+icône (trois points reliés) « Condividi » @ 492,941
+icône (dossier ouvert) « Brani » @ 52,940
+onglet (ligne brisée et points) « Struttura » @ 49,1050
+onglet (touches de piano) « Suoni » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Altro » @ 491,1050
+texte « ●  REC » @ 242,1140
+texte « ✎  Annota » @ 377,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 99,1140

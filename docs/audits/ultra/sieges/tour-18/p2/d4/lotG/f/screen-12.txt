@@ -1,0 +1,53 @@
+Écran 12 (1035x1243)
+icône (dossier ouvert) ✓ « House 已保存 » @ 408,42
+bouton « 简单 » @ 845,42
+icône ● @ 918,42
+bouton ▶ « 这个段落 » @ 990,42
+bouton « 122  速度 » @ 70,114
+icône « 前奏 2 开始 第 1/96 小节 » ▾ @ 247,114
+bouton « ? » @ 990,114
+titre « 歌曲 » @ 106,207
+bouton « ? » @ 149,207
+texte « 点一个段落设置长度；▶ 从那里开始播放歌曲。 » @ 245,255
+texte « 结构：前奏 → 律动 → 渐强段 → 高潮 → 间奏 → 渐强段 → 高潮 → 前奏 → 结束 » @ 263,311
+texte « 96 小节 · 3:09 » @ 263,369
+bouton « 歌曲和弦 E · 前奏 2, A · 前奏, J · 结束 A  A  A  A  A  A  A  A B · 律动, C · 高潮, H · 高潮 2, I · 高潮 3 A  D  F♯m  E  A  D  F♯m  E F · 渐强段 A  D  F♯m  E G · 渐强段 2 C♯m  F♯m  A  E D · 间奏 C♯m  D  A  E  C♯m  F♯m  A  E 点击更换整首歌的和弦。 » @ 263,645
+icône ▶ [coupé] @ 78,898
+texte « A · 前奏 16 小节  ·  显示各段 (3) » [coupé] @ 227,895
+icône ⌄ [coupé] @ 376,904
+icône ⋮ [coupé] @ 448,904
+titre « 我的音轨 » @ 612,204
+texte « 点轨道名称可更换声音；点 ▶ 可单独听。 » @ 727,248
+bouton « 鼓 更换音色 » › @ 696,316
+bouton ▶ @ 882,316
+icône (curseurs) @ 957,316
+bouton « 贝斯 更换音色 » › @ 696,426
+bouton ▶ @ 882,426
+icône (curseurs) @ 957,426
+bouton « Stab 更换音色 » › @ 696,536
+bouton ▶ @ 882,536
+icône (curseurs) @ 957,536
+bouton « Lead 更换音色 » › @ 696,646
+bouton ▶ @ 882,646
+icône (curseurs) @ 957,646
+bouton « 叠加 更换音色 » › @ 696,756
+bouton ▶ @ 882,756
+icône (curseurs) @ 957,756
+bouton « 上升音效 更换音色 » › @ 696,866
+bouton ▶ @ 882,866
+icône (curseurs) @ 957,866
+bouton (boussole) « 向导  · 录一段旋律 24 % » ⌃ [état « 已收起 »] @ 517,955
+icône ↶ « 撤销 » @ 147,1027
+image ↷ @ 329,1015
+bouton ▶ « 歌曲 » @ 512,1027
+texte « 122 速度 » @ 700,1027
+icône ⋮ « 更多 » @ 889,1027
+onglet (lignes et note) « 我的歌曲 » [sélectionné] @ 99,1123
+onglet (quatre carrés) « 节奏 » @ 309,1123
+onglet (touches de piano) « 键盘 » @ 518,1123
+onglet (curseurs) « 混音 » @ 727,1123
+onglet (trois points reliés) « 分享 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  记一笔 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 反馈模式 » @ 385,1213

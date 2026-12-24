@@ -1,0 +1,43 @@
+Écran 39 (616x1371)
+texte « Efekty · Wokal » @ 175,60
+texte « Aktywne efekty: 1 z 8 » @ 160,123
+bouton « 1. Korektor » @ 164,180
+icône ⏻ @ 313,180
+icône ⌃ [désactivé] @ 385,180
+icône ⌄ [désactivé] @ 457,180
+icône ✕ @ 529,180
+texte « Gra w: » @ 81,258
+bouton « Wszystko » [sélectionné] @ 195,258
+bouton « A · Intro » @ 343,258
+bouton « B · Zwrotka » [coupé] @ 491,258
+texte « Efekt może grać tylko w niektórych częściach: dotknij ich liter. » @ 308,327
+bouton + «   Dodaj efekt » @ 308,396
+texte « Ustawione też na tym dźwięku: » @ 211,462
+texte « Ruch » @ 283,495
+texte « 15% » @ 540,495
+curseur [état « 15% », à 15 %, poignée @ 142,549] @ 308,549
+texte « Przestrzeń » @ 283,603
+texte « 66% » @ 540,603
+curseur [état « 66% », à 65 %, poignée @ 382,657] @ 308,657
+texte « Gotowe klimaty » @ 131,730
+bouton « ? » @ 233,729
+bouton « Dla: Audio » [sélectionné] @ 129,799
+bouton ★ « Ulubione » @ 299,799
+bouton « Atmosfera » @ 468,799
+bouton « Kolor » [coupé] @ 560,799
+bouton « Acid » @ 150,883
+bouton « Techno » @ 270,883
+bouton « DnB » @ 388,883
+bouton « Dubstep » @ 504,883
+texte « Styl: » @ 72,883
+bouton « Wokal rap » @ 126,967
+bouton « Czysty głos » @ 296,967
+bouton « Mały pokój » @ 471,967
+bouton « Głęboki dub » @ 137,1039
+bouton « Stare radio » @ 313,1039
+bouton « Telefon » @ 465,1039
+bouton « Wielka katedra » @ 151,1111
+bouton « Bez efektu » @ 339,1111
+texte « Dotknij klimatu, żeby go wypróbować: zawsze możesz wrócić przez Cofnij. » @ 308,1186
+texte « Przytrzymaj palec na klimacie, żeby go usłyszeć; puść, a twój dźwięk wróci. » [coupé] @ 308,1226
+texte « Zamknij » @ 505,1299

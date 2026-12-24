@@ -1,0 +1,63 @@
+Écran 6 (1035x1243)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 » @ 403,42
+bouton « 간단 » @ 840,42
+icône ● @ 918,42
+bouton ▶ « 이 파트 » @ 990,42
+bouton « 120  템포 » @ 78,123
+bouton « ? » @ 990,123
+bouton « 신스 » @ 61,205
+bouton « 베이스 라운드 » ⋮ @ 200,205
+icône ♪ « 사운드 » @ 360,206
+bouton + «  트랙 » @ 519,206
+icône « 파트: A » ▾ @ 78,285
+bouton « 건반 » [sélectionné] @ 69,375
+bouton « 노트 » @ 180,375
+icône (poubelle et traits) «  비우기 » [désactivé] @ 942,375
+bouton ● «  내 멜로디 녹음 » @ 225,468
+icône (chronomètre) «  1 » @ 488,468
+bouton (horloge et flèche) «  방금 연주한 것 저장 » [désactivé] @ 752,468
+bouton « ? » @ 994,468
+icône − @ 781,585
+icône + @ 957,585
+texte « 옥타브 4 » @ 869,585
+titre « 건반 » @ 111,585
+bouton « ? » @ 157,585
+bouton « C » @ 76,772
+bouton @ 109,720
+bouton @ 144,772
+bouton @ 177,720
+bouton @ 212,772
+bouton @ 280,772
+bouton @ 313,720
+bouton @ 348,772
+bouton @ 381,720
+bouton @ 416,772
+bouton @ 449,720
+bouton @ 484,772
+bouton « C » @ 552,772
+bouton @ 585,720
+bouton @ 620,772
+bouton @ 653,720
+bouton @ 688,772
+bouton @ 756,772
+bouton @ 788,720
+bouton @ 824,772
+bouton @ 856,720
+bouton @ 892,772
+bouton @ 924,720
+bouton @ 959,772
+bouton (boussole) « 가이드  · 비트 넣기 5 % » ⌃ [état « 접힘 »] @ 517,947
+icône ↶ « 실행 취소 » @ 148,1023
+image ↷ @ 337,1007
+bouton ▶ « 곡 » @ 521,1023
+texte « 120 템포 » @ 707,1023
+icône ⋮ « 더보기 » @ 892,1023
+onglet (lignes et note) « 내 곡 » @ 99,1123
+onglet (quatre carrés) « 리듬 » @ 309,1123
+onglet (touches de piano) « 건반 » [sélectionné] @ 518,1123
+onglet (curseurs) « 믹스 » @ 727,1123
+onglet (trois points reliés) « 공유 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

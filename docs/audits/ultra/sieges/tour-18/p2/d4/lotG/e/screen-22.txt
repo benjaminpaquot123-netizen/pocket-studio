@@ -1,0 +1,63 @@
+Écran 22 (1035x1243)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 » @ 289,42
+bouton « 간단 » @ 612,42
+icône ↶ @ 690,42
+icône ● @ 762,42
+bouton ▶ « 이 파트 » @ 834,42
+bouton ▶ « 곡 » @ 918,42
+icône ⋮ @ 990,42
+bouton « 120  템포 » @ 78,123
+bouton « ? » @ 990,123
+bouton « 신스 » @ 61,205
+bouton « 베이스 라운드 » @ 182,205
+bouton « 코드 패드 » ⋮ @ 321,205
+icône ♪ « 사운드 » @ 468,206
+bouton + «  트랙 » @ 627,206
+icône « 파트: A » ▾ @ 78,285
+bouton « 건반 » @ 69,375
+bouton « 노트 » [sélectionné] @ 180,375
+icône (poubelle et traits) «  비우기 » @ 942,375
+texte « 트랙 사운드 설정 ↓ » @ 151,462
+bouton ● «  내 멜로디 녹음 » @ 225,555
+icône (chronomètre) «  1 » @ 488,555
+bouton (horloge et flèche) «  방금 연주한 것 저장 » @ 752,555
+bouton « ? » @ 994,555
+texte « − » @ 629,672
+texte « + » @ 793,672
+bouton « ✏ 그리기 » [sélectionné] @ 124,672
+bouton « ⬚ 선택 » @ 280,672
+bouton « 모두 보기 » @ 434,672
+texte «   확대 » @ 555,672
+texte « 120% » @ 711,672
+texte « 루프 » @ 66,753
+texte « − » [désactivé] @ 142,753
+icône « 1마디 » ▾ @ 238,753
+texte « + » @ 334,753
+texte «   노트 » @ 418,753
+bouton « 1/16 » @ 509,753
+bouton « 1/8 » [sélectionné] @ 615,753
+bouton « 1/4 » @ 716,753
+bouton « 1/2 » @ 816,753
+bouton « 1/8 » @ 181,828
+bouton « 1/16 » [sélectionné] @ 287,828
+bouton « 1/16 t » @ 408,828
+bouton « 1/32 » @ 531,828
+texte «   그리드 » @ 84,828
+texte « 박자 맞춤 50% » @ 474,909
+texte « 100% » @ 644,909
+texte « 지우기 » @ 810,909
+bouton « 코드 » [sélectionné] @ 93,909
+bouton « 고스트 베이스 » [sélectionné] @ 254,909
+bouton « ? » @ 726,909
+texte « 마디 » @ 84,971
+bouton « 1 » [coupé] @ 559,972
+bouton (boussole) « 가이드  · 비트 넣기 17 % » ⌃ [état « 접힘 »] @ 517,1027
+onglet (lignes et note) « 내 곡 » @ 99,1123
+onglet (quatre carrés) « 리듬 » @ 309,1123
+onglet (touches de piano) « 건반 » [sélectionné] @ 518,1123
+onglet (curseurs) « 믹스 » @ 727,1123
+onglet (trois points reliés) « 공유 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

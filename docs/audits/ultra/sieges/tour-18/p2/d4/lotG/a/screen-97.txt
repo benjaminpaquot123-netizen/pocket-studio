@@ -1,0 +1,47 @@
+Écran 97 (1200x540)
+icône (dossier ouvert) ✓ « Techno z Detroit Zapisano » @ 342,42
+texte « Pro » @ 711,42
+icône ↶ @ 783,42
+icône ↷ [désactivé] @ 855,42
+icône ● @ 927,42
+bouton ▶ « ta część » @ 999,42
+bouton ▶ « utwór » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 126  BPM » @ 73,114
+icône « Build-up 2 takt 61/176 » ▾ @ 230,114
+bouton (flèches en boucle) « Pętla » [état « wył. »] @ 1051,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Struktura » [sélectionné] @ 60,182
+onglet (touches de piano) « Dźwięki » @ 60,247
+onglet (curseurs) « Miks » @ 60,312
+onglet (neuf points) « Live » @ 60,377
+onglet ⋮ « Więcej » @ 60,442
+onglet « Oś czasu » [sélectionné] @ 201,183
+onglet « Części » @ 327,183
+bouton » [sélectionné] @ 430,183
+bouton (flèches en boucle) @ 502,183
+icône (courbe) [sélectionné] @ 577,183
+icône ⇕ [coupé] @ 648,183
+icône (quatre coins) @ 708,183
+texte « Części » @ 171,245
+texte « Takty » @ 165,285
+dessin @ 519,262
+icône (loupe +) @ 690,279
+icône (loupe −) @ 690,351
+icône (flèches vers les coins) @ 690,423
+texte « Perkusja » @ 192,327
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 176,370
+bouton (casque) [état « wył. »] @ 245,370
+bouton (courbe) « Głośność » @ 207,432
+texte « Bas » [coupé] @ 166,478
+dessin « Oś czasu: 36 fragmentów · 14 różnych części, 5 ścieżek » [coupé] @ 519,391
+bouton (boussole) « Przewodnik  · Kick: dźwięk, wzór, gdzie gra 28 % » ⌄ [état « otwarte »] @ 972,180
+texte « ↗ Gdzie gra » [coupé] @ 972,240
+texte « ↗ Zachowaj ten dźwięk w ulubionych » @ 972,313
+texte « Słowo: Kick Stopa: niskie „bum”, które wyznacza ćwierćnuty. W house i techno uderza na każdą. » [coupé] @ 1008,390
+icône ▶ [coupé] @ 822,411
+texte « ↓ Niżej » @ 972,450
+texte « ●  REC » @ 972,510
+texte « ✎  Zanotuj » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Tryb uwag » @ 468,510

@@ -1,0 +1,61 @@
+Écran 18 (1035x1243)
+dessin @ 518,36
+texte « Lead » @ 483,108
+texte « 关闭 » @ 930,108
+bouton « 静音 » @ 108,189
+bouton « 独奏 » @ 212,189
+texte « 音量 » @ 477,258
+texte « +0.0 dB » @ 933,258
+curseur [état « +0.0 dB », à 80 %, poignée @ 788,327] @ 518,327
+texte « 声像 » @ 86,400
+bouton « ? » @ 131,399
+texte « 右 12% » @ 936,399
+curseur [état « 右 12% », à 56 %, poignée @ 570,472] @ 518,472
+bouton (barres de son) «  变化（3） » @ 287,559
+bouton (courbe) «  曲线 » @ 749,559
+texte « 效果 » @ 83,625
+texte « 已放置的效果：7 / 8 » @ 158,671
+icône ⏻ @ 722,729
+icône ⌃ [désactivé] @ 794,729
+icône ⌄ @ 866,729
+icône ✕ @ 938,729
+bouton « 1. 饱和 » @ 374,729
+bouton « 全部 » [sélectionné] @ 195,807
+bouton « A · 前奏 » @ 312,807
+bouton « B · 律动 » @ 444,807
+bouton « C · 高潮 » @ 577,807
+bouton « D · 间奏 » @ 710,807
+bouton « E · 前奏 2 » @ 851,807
+bouton « F · 渐强段 » [coupé] @ 952,807
+texte « 播放于： » @ 101,807
+bouton « 2. 相位器 » @ 374,885
+icône ⏻ @ 722,885
+icône ⌃ @ 794,885
+icône ⌄ @ 866,885
+icône ✕ @ 938,885
+texte « 播放于： » @ 101,963
+bouton « 全部 » [sélectionné] @ 195,963
+bouton « A · 前奏 » @ 312,963
+bouton « B · 律动 » @ 444,963
+bouton « C · 高潮 » @ 577,963
+bouton « D · 间奏 » @ 710,963
+bouton « E · 前奏 2 » @ 851,963
+bouton « F · 渐强段 » [coupé] @ 952,963
+bouton « 3. 软削波器 » @ 374,1041
+icône ⏻ @ 722,1041
+icône ⌃ @ 794,1041
+icône ⌄ @ 866,1041
+icône ✕ @ 938,1041
+bouton « 全部 » [sélectionné] @ 195,1119
+bouton « A · 前奏 » @ 312,1119
+bouton « B · 律动 » @ 444,1119
+bouton « C · 高潮 » @ 577,1119
+bouton « D · 间奏 » @ 710,1119
+bouton « E · 前奏 2 » @ 851,1119
+bouton « F · 渐强段 » [coupé] @ 952,1119
+texte « 播放于： » @ 101,1119
+icône ⏻ @ 722,1197
+icône ⌃ @ 794,1197
+icône ⌄ @ 866,1197
+icône ✕ @ 938,1197
+bouton « 4. 合唱效果 » @ 374,1197

@@ -1,0 +1,36 @@
+Écran 112 (616x1371)
+icône (dossier ouvert) ✓ « Boom bap Zapisano » @ 185,42
+bouton « Prosty » @ 412,42
+icône ● @ 499,42
+bouton ▶ « ta część » @ 571,42
+bouton « 92  Tempo » @ 75,114
+icône « Refren 2 takt 54/64 » ▾ @ 228,114
+bouton « ? » @ 571,114
+bouton ← « Więcej  · Ustawienia » @ 308,180
+titre « WYGLĄD » @ 110,276
+texte « Tryb tego utworu » @ 128,321
+bouton « Prosty: 5 zakładek » [sélectionné] @ 161,384
+bouton « Pro: wszystkie narzędzia » @ 195,465
+texte « Zmiana sposobu pracy nic nie zmienia w twoich utworach. » @ 308,540
+texte « Język » @ 72,594
+bouton « 🇵🇱   Polski » ⌄ @ 129,657
+texte « Motyw » @ 76,720
+bouton « Studio (szary i pomarańczowy) » [sélectionné] @ 226,783
+bouton « Noc (ciemniej) » @ 141,867
+bouton « Kolory dla daltonistów » @ 182,951
+texte « Rozmiar interfejsu » @ 131,1014
+bouton (boussole) « Przewodnik  · Zmień dźwięk 29 % » ⌃ [état « zwinięte »] @ 308,1083
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ■ « utwór » @ 302,1155
+texte « 92 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

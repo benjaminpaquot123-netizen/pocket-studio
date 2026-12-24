@@ -1,0 +1,17 @@
+Écran 65 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 15 (Conga) » @ 177,69
+titre « NOWE DŹWIĘKI » @ 576,144
+texte « 81 » @ 1074,144
+texte « Nowe paczki: 28 · aktualizacje: 53 (325,1 MB). » @ 331,189
+bouton « Uzupełnij wszystko » @ 600,252
+onglet ◎ « Kicki » @ 139,357
+onglet ○ « Werble » @ 280,357
+onglet (main) « Clapy » @ 425,357
+onglet (points en rond) « Zamknięte hi-haty » @ 628,357
+onglet (points en rond) « Otwarte hi-haty » @ 882,357
+onglet (disque) « Perkusjonalia » [coupé, sélectionné] @ 1064,357
+titre « DŹWIĘKI » @ 169,444
+champ (loupe) « Szukaj dźwięku (werbel, conga, syrena…) » contenu «  » [coupé] @ 600,507

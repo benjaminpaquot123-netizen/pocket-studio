@@ -1,0 +1,5 @@
+Écran 44 (616x1371)
+texte « Zmień nazwę ścieżki » @ 278,554
+champ « Nazwa 0/24 » contenu «  » @ 308,667
+texte « Anuluj » @ 367,805
+texte « OK » [désactivé] @ 474,805

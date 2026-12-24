@@ -1,0 +1,32 @@
+Écran 62 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 120 Tempo » @ 83,144
+bouton « ? » @ 495,144
+icône ← «  Home » @ 99,244
+texte « La mia voce » @ 314,244
+icône « Parte: A » ▾ @ 110,320
+texte « Metti le cuffie (meglio con il filo): altrimenti la musica viene registrata con la tua voce. » [coupé] @ 270,418
+texte « Voce » @ 206,580
+bouton « ? » @ 383,580
+icône ⋮ @ 462,580
+bouton ● «  Nuova take » @ 270,668
+bouton « File audio » @ 270,760
+icône (chronomètre) «   Conteggio: 1 battuta » [coupé] @ 270,815
+bouton (boussole) « Guida  · Fai una seconda parte 26 % » ⌃ [état « chiuso »] @ 270,855
+bouton ▶ « il brano » @ 277,941
+texte « 120 Tempo » @ 382,940
+icône ↶ « Annulla » @ 60,941
+icône ↷ « Ripristina » @ 167,941
+icône ⋮ « Altro » @ 482,941
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « ●  REC » @ 242,1140
+texte « ✎  Annota » @ 377,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 99,1140

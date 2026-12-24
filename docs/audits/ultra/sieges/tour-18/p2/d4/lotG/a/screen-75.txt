@@ -1,0 +1,12 @@
+Écran 75 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 15 (Conga) » @ 177,69
+titre « DŹWIĘKI » @ 169,116
+champ (loupe) « Szukaj dźwięku (werbel, conga, syrena…) » contenu «  » @ 600,188
+bouton ★ « Do tego stylu 1 dźwięk » › @ 600,285
+bouton (neuf points) « Wbudowane dźwięki 8 dźwięków » › @ 600,384
+bouton (neuf points) « Inne dźwięki zestawu 8 dźwięków » › @ 600,483
+bouton « Impreza 22 dźwięki » (cotillons) › [coupé] @ 600,539
+texte « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » @ 600,492

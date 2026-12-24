@@ -1,0 +1,18 @@
+Écran 78 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 15 (Conga) » @ 177,69
+bouton (nuage et flèche) «  Pobierz wszystko (paczki: 67, 309,8 MB) » [coupé] @ 600,103
+texte « Nowoczesne 808 » @ 201,163
+texte « Usuń » @ 1052,176
+texte « 72 dźwięki · 1,8 MB na urządzeniu » @ 257,194
+bouton (notes sur une pile) « Pokaż jej dźwięki » › @ 600,266
+texte « Acid house » @ 166,343
+texte « Usuń » @ 1052,356
+texte « 116 dźwięków · 1,9 MB na urządzeniu » @ 270,374
+bouton (notes sur une pile) « Pokaż jej dźwięki » › @ 600,446
+texte « Acid techno » @ 170,518
+bouton « Aktualizuj » [coupé] @ 1009,527
+texte « 128 dźwięków · 30 kB na urządzeniu » [coupé] @ 268,538
+texte « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » @ 600,492

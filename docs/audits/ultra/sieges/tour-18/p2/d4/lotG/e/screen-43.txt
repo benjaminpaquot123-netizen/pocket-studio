@@ -1,0 +1,35 @@
+Écran 43 (1035x1243)
+dessin @ 518,36
+texte « 코드의 사운드 » @ 168,108
+texte « 닫기 » @ 929,108
+texte « 사운드를 탭하세요. 곡 전체에서 이 트랙의 사운드를 바꿔요. » @ 373,177
+icône ← @ 98,247
+texte « 패드 » @ 554,247
+bouton (nuage) (dents de scie) « 패드 밝게 · 천천히 올라감 » [sélectionné] @ 287,344
+icône ☆ @ 464,345
+bouton (nuage) (zigzag) « 웜 패드 부드럽게 · 천천히 올라감 » @ 749,344
+icône ☆ @ 926,345
+bouton (nuage) (dents de scie) « 퓨처 베이스 코드 밝게 · 두꺼운 » @ 287,455
+icône ☆ @ 464,456
+bouton (nuage) (dents de scie) « 스트링 밝게 · 천천히 올라감 » @ 749,455
+icône ☆ @ 926,456
+bouton (dé) « 랜덤 » @ 287,553
+bouton ★ « 이 사운드 저장 » @ 749,553
+texte « “이 사운드 저장”을 누르면 즐겨찾기에 넣어 모든 프로젝트에서 써요. » @ 419,619
+titre « 리얼 악기 » @ 129,670
+texte « 노트 하나하나 녹음했어요. 한 번만 받으면 돼요 (Wi-Fi 권장). 그동안 트랙은 신스 사운드로 재생돼요. » @ 518,735
+bouton (touches de piano) « 그랜드 피아노 다운로드 필요: 11 MB » @ 287,833
+icône ▶ @ 464,834
+bouton (touches de piano) « 콘서트 피아노 다운로드 필요: 16 MB » @ 749,833
+icône ▶ @ 926,834
+bouton (vagues) « 스트링 다운로드 필요: 9 MB » @ 287,944
+icône ▶ @ 464,945
+bouton (vagues) « 피치카토 현악 다운로드 필요: 2 MB » @ 749,944
+icône ▶ @ 926,945
+bouton (mégaphone) « 브라스 다운로드 필요: 6 MB » @ 287,1055
+icône ▶ @ 464,1056
+bouton (souffle) « 목관악기 다운로드 필요: 7 MB » @ 749,1055
+icône ▶ @ 926,1056
+bouton ♪ « 하프 다운로드 필요: 4 MB » @ 287,1166
+icône ▶ @ 464,1167
+bouton (barres de son) « 808 베이스 노트 사이를 미끄러져요, 다운로드 필요 없음 » @ 749,1180

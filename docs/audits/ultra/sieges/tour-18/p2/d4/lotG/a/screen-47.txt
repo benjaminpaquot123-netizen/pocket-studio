@@ -1,0 +1,19 @@
+Écran 47 (1200x540)
+dessin @ 600,36
+texte « Dźwięk: Lead » @ 252,108
+texte « Zamknij » @ 996,108
+texte « Dotknij dźwięku: zastąpi dźwięk tej ścieżki w całym utworze. » @ 423,172
+icône ← @ 180,237
+texte « Pluck » @ 636,237
+bouton (points épars) « Pianino FM Dźwięki DX7, seria 2 » @ 369,333
+icône ☆ @ 546,333
+bouton (points épars) « Rhodes FM Dźwięki DX7, seria 2 » @ 831,333
+icône ☆ @ 1008,333
+bouton (points épars) « Wibrafon FM Dźwięki DX7, seria 2 » @ 369,441
+icône ☆ @ 546,441
+bouton (points épars) « Dzwon FM Dźwięki DX7, seria 2 » [sélectionné] @ 831,441
+icône ☆ @ 1008,441
+bouton (points épars) « Marimba Dzwonki, drewno » [coupé] @ 369,520
+icône ☆ [coupé] @ 546,529
+bouton (points épars) « Dzwonek Marimba, dzwonki, drewno » [coupé] @ 831,520
+icône ☆ [coupé] @ 1008,529

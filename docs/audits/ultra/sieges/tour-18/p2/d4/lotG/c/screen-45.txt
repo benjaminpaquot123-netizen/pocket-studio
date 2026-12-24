@@ -1,0 +1,6 @@
+Écran 45 (616x1371)
+texte « Zmień nazwę ścieżki » @ 278,554
+champ « Nazwa 11/24 » contenu « Głos refren » @ 308,667
+icône ✕ @ 482,658
+texte « Anuluj » @ 367,805
+texte « OK » @ 474,805

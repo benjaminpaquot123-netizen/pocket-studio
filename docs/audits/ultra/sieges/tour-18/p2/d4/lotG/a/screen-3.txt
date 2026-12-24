@@ -1,0 +1,8 @@
+Écran 3 (1200x540)
+icône ← @ 114,48
+texte « Nowy utwór » @ 636,48
+image ♪ @ 0,0
+bouton (éclair) « Zrób mi utwór Wybierz styl: aplikacja zrobi utwór, Przewodnik pomoże ci go skończyć. » → @ 600,186
+texte « Nazwa utworu: nazwa stylu albo „Mój projekt 1”  ✎ » @ 600,306
+bouton (chapeau de diplômé) « Uczę się Cały utwór robisz sam, krok po kroku: ja tłumaczę i sprawdzam. » → [coupé] @ 600,393
+bouton « ↓ jeszcze 4 » @ 1012,474

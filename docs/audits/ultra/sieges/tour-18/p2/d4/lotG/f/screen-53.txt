@@ -1,0 +1,36 @@
+Écran 53 (1035x1243)
+dessin @ 518,36
+texte « 段落 19 · J · 结束 » @ 185,97
+texte « 关闭 » @ 930,113
+texte « 8 小节 » @ 93,137
+bouton (étincelles) « 变奏 » @ 287,210
+bouton (crayon) « 所有段落 » [désactivé] @ 749,210
+bouton (barres de son) « 结尾加花 » @ 287,309
+bouton ❚❚ « 之后间奏 · 4 小节 » @ 749,309
+bouton ❚❚ « 之后间奏 · 8 小节 » @ 287,408
+bouton (courbe qui monte) « 之前渐强段 · 4 小节 » @ 749,408
+bouton (courbe qui monte) « 之前渐强段 · 8 小节 » @ 287,507
+bouton (haut-parleur et ondes) « 淡入 » @ 749,507
+bouton (haut-parleur et une onde) « 淡出 » @ 287,606
+bouton (drapeau) « 加一个结尾 » @ 749,606
+bouton + « 添加主歌 » @ 287,705
+texte « 能量：3 » @ 100,777
+bouton « 1 · Pad » @ 119,844
+bouton « 2 · + 贝斯 » @ 257,844
+bouton « 3 · + 鼓 » [sélectionné] @ 397,844
+bouton « 4 · 全开 » @ 527,844
+texte « 长度 » @ 83,910
+champ « 小节 » contenu « 8 » @ 402,990
+icône ✕ @ 449,997
+icône − @ 98,990
+icône + @ 179,990
+texte « ×2 » @ 267,990
+texte « 好 » [désactivé] @ 537,990
+texte « 段落 » @ 83,1069
+icône (crayon) « 重命名 » @ 129,1136
+icône ↑ « 上移 » @ 258,1136
+icône ↓ « 下移 » [désactivé] @ 377,1136
+icône (deux feuilles) « 复制 » @ 496,1136
+icône + « 在后面插入 » @ 647,1136
+icône (poubelle) « 移除 » @ 797,1136
+bouton (curseurs) « 正在播放的内容 » › [coupé] @ 518,1215

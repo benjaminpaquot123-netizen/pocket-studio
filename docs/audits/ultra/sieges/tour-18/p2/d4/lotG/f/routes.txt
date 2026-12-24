@@ -1,0 +1,17 @@
+welcome
+mode_step
+dialogue:wizard
+session/tab_simple_Morceau
+dialogue:sound_chooser
+guide_panel/tab_simple_Morceau
+dialogue:simple_track_sheet
+simple_mix/tab_simple_Mix
+dialogue:mode_switch
+mixer/tab_Mix
+dialogue:strip_sheet
+timeline_screen/tab_Structure
+session/tab_Structure
+dialogue:part_sheet
+rhythm/tab_Sons
+synth/tab_Sons
+dialogue:scene_menu

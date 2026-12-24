@@ -1,0 +1,625 @@
+#0 SIEGE lang=zh-CN device=foldable font=100 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=386.7 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 6920e7d560 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 518 391
+#1 DOIGT welcome_guided « 帮我做一首 »
+#2 ROUTE mode_step | MODE simple | EMPREINTE f6e37f5f3c | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 517 859
+#2 DOIGT mode_card_simple « 简单 »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE 0011c665f1 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 517 904
+#3 DOIGT wizard_family_House « House »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE 7be1215985 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 517 618
+#4 DOIGT wizard_style_house « House »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE d4b3a0403a | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 546 771
+#5 DOIGT wizard_style_choose_house « 选这个风格并继续 »
+#6 ROUTE dialogue:wizard | MODE simple | EMPREINTE e80c9e18b7 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CONTRAST « 欢快 / 有活力 » 4.30:1 (needs 4.5:1, 16 sp)
+#6 > touche 517 234
+#6 DOIGT wizard_create_now « 用推荐选项立即创建 »
+#7 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1e4a927b26 | project=p-4d4b0e82 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 696 646
+#7 DOIGT simple_track_inst:2 « Lead »
+#8 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 55dda70228 | project=p-4d4b0e82 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT OVERLAP « 音色：Lead » over the touchable « 关闭面板 » (118 x 33 dp)
+#8 LAYOUT OVERLAP « 关闭 » over the touchable « 关闭面板 » (28 x 21 dp)
+#8 LAYOUT OVERLAP « 点一个音色：它会替换整首歌里这条音轨的音色。 » over the touchable « 关闭面板 » (281 x 19 dp)
+#8 LAYOUT OVERLAP « 短音色 » over the touchable « 关闭面板 » (48 x 24 dp)
+#8 LAYOUT OVERLAP « 短音色 » over the touchable « 关闭面板 » (42 x 21 dp)
+#8 LAYOUT OVERLAP « 空洞 · 短 » over the touchable « 关闭面板 » (46 x 19 dp)
+#8 LAYOUT OVERLAP « 未来感短音色 » over the touchable « 关闭面板 » (84 x 21 dp)
+#8 LAYOUT OVERLAP « 明亮 · 厚实 » over the touchable « 关闭面板 » (59 x 19 dp)
+#8 LAYOUT OVERLAP « 琶音 » over the touchable « 关闭面板 » (28 x 21 dp)
+#8 LAYOUT OVERLAP « 铃 » over the touchable « 关闭面板 » (14 x 21 dp)
+#8 LAYOUT OVERLAP « 柔和 · 短 » over the touchable « 关闭面板 » (46 x 19 dp)
+#8 LAYOUT OVERLAP « 随机 » over the touchable « 关闭面板 » (29 x 21 dp)
+#8 LAYOUT OVERLAP « 保留这个声音 » over the touchable « 关闭面板 » (85 x 21 dp)
+#8 LAYOUT OVERLAP « “保留这个声音”会把它存进你的收藏，所有项目都能用。 » over the touchable « 关闭面板 » (317 x 19 dp)
+#8 LAYOUT OVERLAP « 真实乐器 » over the touchable « 关闭面板 » (51 x 19 dp)
+#8 LAYOUT OVERLAP « 逐个音符录制。只需下载一次（建议用 Wi-Fi）；下载前，音轨先用合成器音色演奏。 » over the touchable « 关闭面板 » (483 x 19 dp)
+#8 LAYOUT OVERLAP « 三角钢琴 » over the touchable « 关闭面板 » (56 x 21 dp)
+#8 LAYOUT OVERLAP « 待下载：11 MB » over the touchable « 关闭面板 » (82 x 19 dp)
+#8 LAYOUT OVERLAP « 音乐会钢琴 » over the touchable « 关闭面板 » (70 x 21 dp)
+#8 LAYOUT OVERLAP « 待下载：16 MB » over the touchable « 关闭面板 » (85 x 19 dp)
+#8 LAYOUT OVERLAP « 弦乐 » over the touchable « 关闭面板 » (28 x 21 dp)
+#8 LAYOUT OVERLAP « 待下载：9 MB » over the touchable « 关闭面板 » (79 x 19 dp)
+#8 LAYOUT OVERLAP « 拨弦弦乐 » over the touchable « 关闭面板 » (56 x 21 dp)
+#8 LAYOUT OVERLAP « 待下载：2 MB » over the touchable « 关闭面板 » (79 x 19 dp)
+#8 LAYOUT OVERLAP « 铜管 » over the touchable « 关闭面板 » (28 x 21 dp)
+#8 LAYOUT OVERLAP « 待下载：6 MB » over the touchable « 关闭面板 » (79 x 19 dp)
+#8 LAYOUT OVERLAP « 木管 » over the touchable « 关闭面板 » (28 x 21 dp)
+#8 LAYOUT OVERLAP « 待下载：7 MB » over the touchable « 关闭面板 » (78 x 19 dp)
+#8 LAYOUT OVERLAP « 竖琴 » over the touchable « 关闭面板 » (28 x 21 dp)
+#8 LAYOUT OVERLAP « 待下载：4 MB » over the touchable « 关闭面板 » (79 x 19 dp)
+#8 LAYOUT OVERLAP « 808 贝斯 » over the touchable « 关闭面板 » (58 x 21 dp)
+#8 LAYOUT OVERLAP « 音与音之间滑音，无需下载 » over the touchable « 关闭面板 » (146 x 19 dp)
+#8 LAYOUT OVERLAP « 录音来源：Salamander Grand Piano V3（Alexander Holm，CC BY 3.0）、Splendid Grand Piano（Akai，公有领域）、VS Chamber Orchestra（Versilian Studios，CC0）。 » over the touchable « 关闭面板 » (576 x 37 dp)
+#8 LAYOUT CONTRAST « 空洞 · 短 » 4.06:1 (needs 4.5:1, 12 sp)
+#8 > touche 749 345
+#8 DOIGT synth_sounds_27 « 未来感短音色 »
+#9 ROUTE guide_panel/tab_simple_Morceau | MODE simple | EMPREINTE 1d3f13672d | project=p-4d4b0e82 no tuto
+#9 SON Son : 1 note du synthé.
+#9 LAYOUT OVERLAP « House » over « 新音色：Future Pluck » (48 x 11 dp)
+#9 LAYOUT OVERLAP « 已保存 » over « 新音色：Future Pluck » (38 x 10 dp)
+#9 LAYOUT OVERLAP « House » over the touchable « 关闭 » (50 x 19 dp)
+#9 LAYOUT OVERLAP « 已保存 » over the touchable « 关闭 » (38 x 19 dp)
+#9 LAYOUT CONTRAST « 开始 » 4.24:1 (needs 4.5:1, 12 sp)
+#9 LAYOUT CONTRAST « 撤销 » 3.63:1 (needs 4.5:1, 14 sp)
+#9 LAYOUT LABEL « done_bar » touchable without text nor description
+#9 > touche 517 271
+#9 DOIGT guide_bar « 向导 »
+#10 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 38a7b60f79 | project=p-4d4b0e82 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CONTRAST « 16 小节  ·  显示各段 (3) » 1.43:1 (needs 4.5:1, 14 sp)
+#10 > touche 957 646
+#10 DOIGT simple_volume_inst:2
+#11 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 855d1c5a6c | project=p-4d4b0e82 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT OVERLAP « Lead » over the touchable « 关闭面板 » (52 x 28 dp)
+#11 LAYOUT OVERLAP « 音量 » over the touchable « 关闭面板 » (32 x 24 dp)
+#11 LAYOUT OVERLAP « 正常 » over the touchable « 关闭面板 » (28 x 21 dp)
+#11 LAYOUT OVERLAP « 单独试听 » over the touchable « 关闭面板 » (56 x 21 dp)
+#11 LAYOUT OVERLAP «   更换音色 » over the touchable « 关闭面板 » (63 x 21 dp)
+#11 LAYOUT OVERLAP «   重命名 » over the touchable « 关闭面板 » (49 x 21 dp)
+#11 LAYOUT OVERLAP «   删除音轨（可撤销） » over the touchable « 关闭面板 » (134 x 21 dp)
+#11 > touche 930 643
+#11 DOIGT dans:simple_track_sheet « 关闭 »
+#12 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE e342d328f8 | project=p-4d4b0e82 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 727 1123
+#12 DOIGT tab_simple_Mix « 混音 »
+#13 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE a6f090188f | project=p-4d4b0e82 no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT CONTRAST « Acid 303 » 4.36:1 (needs 4.5:1, 13 sp)
+#13 LAYOUT CONTRAST « 上升音效 » 4.42:1 (needs 4.5:1, 13 sp)
+#13 LAYOUT CONTRAST « 人声 » 1.86:1 (needs 4.5:1, 13 sp)
+#13 > touche 932 865
+#13 DOIGT scroll_hint « ↓ 下面还有 »
+#14 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 303b624937 | project=p-4d4b0e82 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « 混音 » over the touchable « 速度：每分钟 122 拍 修改速度 » (44 x 4 dp)
+#14 LAYOUT CONTRAST « Acid 303 » 4.34:1 (needs 4.5:1, 13 sp)
+#14 LAYOUT CONTRAST « 人声 » 1.83:1 (needs 4.5:1, 13 sp)
+#14 > touche 585 285
+#14 DOIGT rien (texte « Lead »)
+#15 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 303b624937 | project=p-4d4b0e82 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 845 42
+#15 DOIGT top_mode « 简单模式。轻触切换模式。 »
+#16 ROUTE dialogue:mode_switch | MODE simple | EMPREINTE 8cb1e9da59 | project=p-4d4b0e82 no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT CONTRAST « 专业 » 1.33:1 (needs 3.0:1, 24 sp)
+#16 LAYOUT CONTRAST « 想走得更远：所有工具，结构、声音、混音和现场。 » 1.64:1 (needs 4.5:1, 16 sp)
+#16 LAYOUT CONTRAST « 关闭 » 1.31:1 (needs 4.5:1, 14 sp)
+#16 > touche 517 747
+#16 DOIGT mode_card_pro « 专业 »
+#17 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 94892c5d0f | project=p-4d4b0e82 no tuto
+#17 SON Son : rien ne joue.
+#17 LAYOUT CONTRAST « ? » 3.92:1 (needs 4.5:1, 12 sp)
+#17 LAYOUT CONTRAST « +0.0 » 2.97:1 (needs 4.5:1, 12 sp)
+#17 LAYOUT CONTRAST « 7 » 3.54:1 (needs 4.5:1, 12 sp)
+#17 LAYOUT CONTRAST « ? » 4.29:1 (needs 4.5:1, 12 sp)
+#17 LAYOUT CONTRAST « 清空 » 4.37:1 (needs 4.5:1, 14 sp)
+#17 > touche 426 309
+#17 DOIGT strip_more_6 « Lead »
+#18 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 85037f4502 | project=p-4d4b0e82 no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT OVERLAP « 静音 » over the touchable « 关闭面板 » (28 x 21 dp)
+#18 LAYOUT OVERLAP « 独奏 » over the touchable « 关闭面板 » (28 x 21 dp)
+#18 LAYOUT OVERLAP « +0.0 dB » over the touchable « 关闭面板 » (54 x 17 dp)
+#18 LAYOUT OVERLAP « 声像 » over the touchable « 关闭面板 » (32 x 24 dp)
+#18 LAYOUT OVERLAP « ? » over the touchable « 关闭面板 » (7 x 15 dp)
+#18 LAYOUT OVERLAP « 右 12% » over the touchable « 关闭面板 » (51 x 21 dp)
+#18 LAYOUT OVERLAP «  变化（3） » over the touchable « 关闭面板 » (69 x 21 dp)
+#18 LAYOUT OVERLAP «  曲线 » over the touchable « 关闭面板 » (32 x 21 dp)
+#18 LAYOUT OVERLAP « 效果 » over the touchable « 关闭面板 » (28 x 21 dp)
+#18 LAYOUT OVERLAP « 已放置的效果：7 / 8 » over the touchable « 关闭面板 » (128 x 21 dp)
+#18 LAYOUT OVERLAP « 1. 饱和 » over the touchable « 关闭面板 » (42 x 21 dp)
+#18 LAYOUT OVERLAP « 播放于： » over the touchable « 关闭面板 » (51 x 19 dp)
+#18 LAYOUT OVERLAP « 全部 » over the touchable « 关闭面板 » (28 x 21 dp)
+#18 LAYOUT OVERLAP « A · 前奏 » over the touchable « 关闭面板 » (50 x 21 dp)
+#18 LAYOUT OVERLAP « B · 律动 » over the touchable « 关闭面板 » (49 x 21 dp)
+#18 LAYOUT OVERLAP « C · 高潮 » over the touchable « 关闭面板 » (50 x 21 dp)
+#18 LAYOUT OVERLAP « D · 间奏 » over the touchable « 关闭面板 » (50 x 21 dp)
+#18 LAYOUT OVERLAP « E · 前奏 2 » over the touchable « 关闭面板 » (61 x 21 dp)
+#18 LAYOUT OVERLAP « F · 渐强段 » over the touchable « 关闭面板 » (13 x 21 dp)
+#18 LAYOUT OVERLAP « 2. 相位器 » over the touchable « 关闭面板 » (59 x 21 dp)
+#18 LAYOUT OVERLAP « 3. 软削波器 » over the touchable « 关闭面板 » (73 x 21 dp)
+#18 LAYOUT OVERLAP « 4. 合唱效果 » over the touchable « 关闭面板 » (73 x 21 dp)
+#18 > glisse 560 1160 560 560
+#18 DOIGT rien
+#19 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 1027d8c968 | project=p-4d4b0e82 no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT OVERLAP « 5. 乒乓回声 » over the touchable « 关闭面板 » (73 x 21 dp)
+#19 LAYOUT OVERLAP « 6. 参量均衡器 » over the touchable « 关闭面板 » (87 x 21 dp)
+#19 LAYOUT OVERLAP « 7. 扩展器 » over the touchable « 关闭面板 » (57 x 21 dp)
+#19 LAYOUT OVERLAP « 效果可以只在某些段落播放：点它们的字母。 » over the touchable « 关闭面板 » (255 x 19 dp)
+#19 > touche 577 843
+#19 DOIGT fx_scene_6_4_2 « C · 高潮 »
+#20 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE ff90e23aa4 | project=p-4d4b0e82 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 577 843
+#20 DOIGT fx_scene_6_4_2 « C · 高潮 »
+#21 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 1027d8c968 | project=p-4d4b0e82 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 577 843
+#21 DOIGT fx_scene_6_4_2 « C · 高潮 »
+#22 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE ff90e23aa4 | project=p-4d4b0e82 no tuto
+#22 SON Son : rien ne joue.
+#22 > glisse 900 843 250 843
+#22 DOIGT fx_scene_6_4_4 « E · 前奏 2 »
+#23 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE b8825bf238 | project=p-4d4b0e82 no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT OVERLAP « D · 间奏 » over the touchable « 关闭面板 » (31 x 21 dp)
+#23 LAYOUT OVERLAP « F · 渐强段 » over the touchable « 关闭面板 » (62 x 21 dp)
+#23 LAYOUT OVERLAP « G · 渐强段 2 » over the touchable « 关闭面板 » (77 x 21 dp)
+#23 LAYOUT OVERLAP « H · 高潮 2 » over the touchable « 关闭面板 » (63 x 21 dp)
+#23 LAYOUT OVERLAP « I · 高潮 3 » over the touchable « 关闭面板 » (56 x 21 dp)
+#23 LAYOUT OVERLAP « J · 结束 » over the touchable « 关闭面板 » (24 x 21 dp)
+#23 > touche 690 843
+#23 DOIGT fx_scene_6_4_7 « H · 高潮 2 »
+#24 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE b1b0a7c24b | project=p-4d4b0e82 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 838 843
+#24 DOIGT fx_scene_6_4_8 « I · 高潮 3 »
+#25 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE b3d74ce600 | project=p-4d4b0e82 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 722 297
+#25 DOIGT fx_bypass_6_1
+#26 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 75942e4e13 | project=p-4d4b0e82 no tuto
+#26 SON Son : rien ne joue.
+#26 LAYOUT OVERLAP « 2. 相位器 · 关 » over the touchable « 关闭面板 » (85 x 21 dp)
+#26 > touche 938 453
+#26 DOIGT fx_remove_6_2
+#27 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 5e51ab0a9b | project=p-4d4b0e82 no tuto
+#27 SON Son : rien ne joue.
+#27 LAYOUT OVERLAP « 3. 合唱效果 » over the touchable « 关闭面板 » (73 x 21 dp)
+#27 LAYOUT OVERLAP « 4. 乒乓回声 » over the touchable « 关闭面板 » (73 x 21 dp)
+#27 LAYOUT OVERLAP « 5. 参量均衡器 » over the touchable « 关闭面板 » (87 x 21 dp)
+#27 LAYOUT OVERLAP « 6. 扩展器 » over the touchable « 关闭面板 » (59 x 21 dp)
+#27 LAYOUT OVERLAP «   添加效果 » over the touchable « 关闭面板 » (63 x 21 dp)
+#27 LAYOUT OVERLAP « 这个音色上也设置了： » over the touchable « 关闭面板 » (141 x 21 dp)
+#27 LAYOUT OVERLAP « 公共混响 » over the touchable « 关闭面板 » (56 x 21 dp)
+#27 LAYOUT OVERLAP « 20% » over the touchable « 关闭面板 » (33 x 17 dp)
+#27 > touche 866 609
+#27 DOIGT fx_down_6_4
+#28 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE ce8ea020f0 | project=p-4d4b0e82 no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT OVERLAP « 4. 参量均衡器 » over the touchable « 关闭面板 » (88 x 21 dp)
+#28 > touche 518 1111
+#28 DOIGT fx_add_6 «   添加效果 »
+#29 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE be01d5c960 | project=p-4d4b0e82 no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT OVERLAP «   关闭效果列表 » over the touchable « 关闭面板 » (91 x 21 dp)
+#29 LAYOUT OVERLAP « 点你想要的效果：它们会按顺序依次添加。 » over the touchable « 关闭面板 » (242 x 19 dp)
+#29 LAYOUT OVERLAP « 失真与音色 » over the touchable « 关闭面板 » (70 x 21 dp)
+#29 > glisse 560 1060 560 300
+#29 DOIGT rien
+#30 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 92691047d3 | project=p-4d4b0e82 no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT OVERLAP « 均衡器 » over the touchable « 关闭面板 » (42 x 21 dp)
+#30 LAYOUT OVERLAP « 饱和 » over the touchable « 关闭面板 » (28 x 21 dp)
+#30 LAYOUT OVERLAP « 比特破碎 » over the touchable « 关闭面板 » (56 x 21 dp)
+#30 LAYOUT OVERLAP « 参量均衡器 » over the touchable « 关闭面板 » (70 x 21 dp)
+#30 LAYOUT OVERLAP « 老黑胶 » over the touchable « 关闭面板 » (42 x 21 dp)
+#30 LAYOUT OVERLAP « 对讲机 » over the touchable « 关闭面板 » (42 x 21 dp)
+#30 LAYOUT OVERLAP « 失真 » over the touchable « 关闭面板 » (28 x 21 dp)
+#30 LAYOUT OVERLAP « 可闻低音 » over the touchable « 关闭面板 » (56 x 21 dp)
+#30 LAYOUT OVERLAP « 滤波器与运动 » over the touchable « 关闭面板 » (85 x 21 dp)
+#30 LAYOUT OVERLAP « 合唱效果 » over the touchable « 关闭面板 » (56 x 21 dp)
+#30 LAYOUT OVERLAP « 滤波器 » over the touchable « 关闭面板 » (42 x 21 dp)
+#30 LAYOUT OVERLAP « 镶边 » over the touchable « 关闭面板 » (28 x 21 dp)
+#30 LAYOUT OVERLAP « 相位器 » over the touchable « 关闭面板 » (42 x 21 dp)
+#30 LAYOUT OVERLAP « 震音 » over the touchable « 关闭面板 » (28 x 21 dp)
+#30 LAYOUT OVERLAP « 哇音 » over the touchable « 关闭面板 » (28 x 21 dp)
+#30 LAYOUT OVERLAP « 自动声像 » over the touchable « 关闭面板 » (56 x 21 dp)
+#30 LAYOUT OVERLAP « 摇摆 » over the touchable « 关闭面板 » (28 x 21 dp)
+#30 LAYOUT OVERLAP « 空间 » over the touchable « 关闭面板 » (28 x 21 dp)
+#30 LAYOUT OVERLAP « 扩展器 » over the touchable « 关闭面板 » (42 x 21 dp)
+#30 LAYOUT OVERLAP « 回声 » over the touchable « 关闭面板 » (28 x 21 dp)
+#30 LAYOUT OVERLAP « 乒乓回声 » over the touchable « 关闭面板 » (56 x 21 dp)
+#30 LAYOUT OVERLAP « 混响 » over the touchable « 关闭面板 » (28 x 21 dp)
+#30 LAYOUT OVERLAP « 动态 » over the touchable « 关闭面板 » (28 x 21 dp)
+#30 LAYOUT OVERLAP « 压缩器 » over the touchable « 关闭面板 » (42 x 21 dp)
+#30 LAYOUT OVERLAP « 抽吸 » over the touchable « 关闭面板 » (28 x 21 dp)
+#30 LAYOUT OVERLAP « 噪声门 » over the touchable « 关闭面板 » (42 x 21 dp)
+#30 LAYOUT OVERLAP « 多段 OTT » over the touchable « 关闭面板 » (61 x 21 dp)
+#30 LAYOUT OVERLAP « 软削波器 » over the touchable « 关闭面板 » (56 x 21 dp)
+#30 LAYOUT OVERLAP « 创意 » over the touchable « 关闭面板 » (28 x 21 dp)
+#30 LAYOUT OVERLAP « 机器人 » over the touchable « 关闭面板 » (42 x 21 dp)
+#30 LAYOUT OVERLAP « 切碎 » over the touchable « 关闭面板 » (28 x 21 dp)
+#30 LAYOUT OVERLAP « 移频器 » over the touchable « 关闭面板 » (42 x 21 dp)
+#30 LAYOUT OVERLAP « 磁带停止 » over the touchable « 关闭面板 » (56 x 21 dp)
+#30 LAYOUT OVERLAP « 公共混响 » over the touchable « 关闭面板 » (56 x 4 dp)
+#30 > touche 558 910
+#30 DOIGT fx_pick_6_REVERB « 混响 »
+#31 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 9b3b57186c | project=p-4d4b0e82 no tuto
+#31 SON Son : rien ne joue.
+#31 LAYOUT OVERLAP « 7. 混响 » over the touchable « 关闭面板 » (43 x 21 dp)
+#31 LAYOUT OVERLAP « 专属于这个声音的房间、大厅或大教堂。 » over the touchable « 关闭面板 » (230 x 19 dp)
+#31 LAYOUT OVERLAP « 大小 » over the touchable « 关闭面板 » (28 x 21 dp)
+#31 LAYOUT OVERLAP « 60% » over the touchable « 关闭面板 » (33 x 17 dp)
+#31 LAYOUT OVERLAP « 阻尼 » over the touchable « 关闭面板 » (28 x 21 dp)
+#31 LAYOUT OVERLAP « 50% » over the touchable « 关闭面板 » (33 x 17 dp)
+#31 LAYOUT OVERLAP « 预延迟 » over the touchable « 关闭面板 » (42 x 21 dp)
+#31 LAYOUT OVERLAP « 20 ms » over the touchable « 关闭面板 » (43 x 17 dp)
+#31 LAYOUT OVERLAP « 混合 » over the touchable « 关闭面板 » (28 x 21 dp)
+#31 LAYOUT OVERLAP « 30% » over the touchable « 关闭面板 » (33 x 17 dp)
+#31 > glisse 608 544 830 544
+#31 DOIGT fxp_6_7_0 « 大小 »
+#32 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE cb90e81d0d | project=p-4d4b0e82 no tuto
+#32 SON Son : rien ne joue.
+#32 LAYOUT OVERLAP « 84% » over the touchable « 关闭面板 » (33 x 17 dp)
+#32 > touche 577 407
+#32 DOIGT fx_scene_6_7_2 « C · 高潮 »
+#33 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 84882828e2 | project=p-4d4b0e82 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 120 1195
+#33 DOIGT fx_pick_6_DISTORTION « 失真 »
+#34 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 6fc3958c6e | project=p-4d4b0e82 no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT OVERLAP « 3. 失真 » over the touchable « 关闭面板 » (45 x 21 dp)
+#34 LAYOUT OVERLAP « 把声音推进红区：温暖（过载）、毛糙（Fuzz）、尖锐（削波）或金属感（折叠）。 » over the touchable « 关闭面板 » (476 x 19 dp)
+#34 LAYOUT OVERLAP « 驱动 » over the touchable « 关闭面板 » (28 x 21 dp)
+#34 LAYOUT OVERLAP « 45% » over the touchable « 关闭面板 » (33 x 17 dp)
+#34 LAYOUT OVERLAP « 音调 » over the touchable « 关闭面板 » (28 x 21 dp)
+#34 LAYOUT OVERLAP « 5.2 kHz » over the touchable « 关闭面板 » (53 x 17 dp)
+#34 LAYOUT OVERLAP « 类型 » over the touchable « 关闭面板 » (28 x 21 dp)
+#34 LAYOUT OVERLAP « 过载 » over the touchable « 关闭面板 » (28 x 21 dp)
+#34 LAYOUT OVERLAP « 100% » over the touchable « 关闭面板 » (42 x 17 dp)
+#34 LAYOUT OVERLAP « 6. 乒乓回声 » over the touchable « 关闭面板 » (73 x 21 dp)
+#34 > touche 577 267
+#34 DOIGT fx_scene_6_2_2 « C · 高潮 »
+#35 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 7ded2b54d3 | project=p-4d4b0e82 no tuto
+#35 SON Son : rien ne joue.
+#35 > glisse 560 1060 560 200
+#35 DOIGT rien
+#36 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE ff1cd92964 | project=p-4d4b0e82 no tuto
+#36 SON Son : rien ne joue.
+#36 LAYOUT OVERLAP « 8. 混响 » over the touchable « 关闭面板 » (45 x 21 dp)
+#36 LAYOUT OVERLAP « 这个音色最多 8 个效果：删掉一个才能添加新的。 » over the touchable « 关闭面板 » (283 x 19 dp)
+#36 LAYOUT OVERLAP « 空间 » over the touchable « 关闭面板 » (28 x 10 dp)
+#36 > touche 577 489
+#36 DOIGT fx_scene_6_6_2 « C · 高潮 »
+#37 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 4f1571d5a1 | project=p-4d4b0e82 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 518 757
+#37 DOIGT fx_add_6 «   关闭效果列表 »
+#38 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE e413fd6520 | project=p-4d4b0e82 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT OVERLAP « 公共回声 » over the touchable « 关闭面板 » (56 x 21 dp)
+#38 LAYOUT OVERLAP « 15% » over the touchable « 关闭面板 » (33 x 17 dp)
+#38 LAYOUT OVERLAP « 现成的氛围 » over the touchable « 关闭面板 » (70 x 21 dp)
+#38 LAYOUT OVERLAP « 用于：Lead » over the touchable « 关闭面板 » (75 x 21 dp)
+#38 LAYOUT OVERLAP « 收藏 » over the touchable « 关闭面板 » (28 x 21 dp)
+#38 LAYOUT OVERLAP « 氛围 » over the touchable « 关闭面板 » (28 x 21 dp)
+#38 LAYOUT OVERLAP « 色彩 » over the touchable « 关闭面板 » (28 x 21 dp)
+#38 LAYOUT OVERLAP « 脏度 » over the touchable « 关闭面板 » (28 x 21 dp)
+#38 LAYOUT OVERLAP « 动感 » over the touchable « 关闭面板 » (28 x 21 dp)
+#38 LAYOUT OVERLAP « 节奏 » over the touchable « 关闭面板 » (28 x 21 dp)
+#38 LAYOUT OVERLAP « 风格： » over the touchable « 关闭面板 » (38 x 7 dp)
+#38 LAYOUT OVERLAP « Acid » over the touchable « 关闭面板 » (31 x 7 dp)
+#38 LAYOUT OVERLAP « Techno » over the touchable « 关闭面板 » (51 x 7 dp)
+#38 LAYOUT OVERLAP « DnB » over the touchable « 关闭面板 » (28 x 7 dp)
+#38 LAYOUT OVERLAP « Dubstep » over the touchable « 关闭面板 » (57 x 7 dp)
+#38 LAYOUT OVERLAP « House » over the touchable « 关闭面板 » (44 x 7 dp)
+#38 LAYOUT OVERLAP « Lo-fi » over the touchable « 关闭面板 » (33 x 7 dp)
+#38 > glisse 248 912 430 912
+#38 DOIGT fx_also_send_6_0 « 公共混响 »
+#39 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE c14f9b75bf | project=p-4d4b0e82 no tuto
+#39 SON Son : rien ne joue.
+#39 LAYOUT OVERLAP « 39% » over the touchable « 关闭面板 » (33 x 17 dp)
+#39 > glisse 414 912 60 912
+#39 DOIGT fx_also_send_6_0 « 公共混响 »
+#40 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 23a5e66fbb | project=p-4d4b0e82 no tuto
+#40 SON Son : rien ne joue.
+#40 LAYOUT OVERLAP « 0% » over the touchable « 关闭面板 » (23 x 17 dp)
+#40 > glisse 560 200 560 1100
+#40 DOIGT fx_scene_6_4_6 « G · 渐强段 2 »
+#41 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE f774310bf7 | project=p-4d4b0e82 no tuto
+#41 SON Son : rien ne joue.
+#41 LAYOUT OVERLAP « 播放于： » over the touchable « 关闭面板 » (51 x 8 dp)
+#41 LAYOUT OVERLAP « 全部 » over the touchable « 关闭面板 » (28 x 9 dp)
+#41 LAYOUT OVERLAP « A · 前奏 » over the touchable « 关闭面板 » (50 x 9 dp)
+#41 LAYOUT OVERLAP « B · 律动 » over the touchable « 关闭面板 » (49 x 9 dp)
+#41 LAYOUT OVERLAP « C · 高潮 » over the touchable « 关闭面板 » (50 x 9 dp)
+#41 LAYOUT OVERLAP « D · 间奏 » over the touchable « 关闭面板 » (50 x 9 dp)
+#41 LAYOUT OVERLAP « E · 前奏 2 » over the touchable « 关闭面板 » (61 x 9 dp)
+#41 LAYOUT OVERLAP « F · 渐强段 » over the touchable « 关闭面板 » (13 x 9 dp)
+#41 > touche 577 909
+#41 DOIGT fx_scene_6_3_2 « C · 高潮 »
+#42 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 12755e32d1 | project=p-4d4b0e82 no tuto
+#42 SON Son : rien ne joue.
+#42 > glisse 380 450 380 800
+#42 DOIGT fxp_6_2_0 « 驱动 »
+#43 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE e05ac24702 | project=p-4d4b0e82 no tuto
+#43 SON Son : rien ne joue.
+#43 LAYOUT OVERLAP « 效果 » over the touchable « 关闭面板 » (28 x 9 dp)
+#43 LAYOUT OVERLAP « 已放置的效果：8 / 8 » over the touchable « 关闭面板 » (128 x 21 dp)
+#43 LAYOUT OVERLAP « 播放于： » over the touchable « 关闭面板 » (51 x 7 dp)
+#43 LAYOUT OVERLAP « 全部 » over the touchable « 关闭面板 » (28 x 7 dp)
+#43 LAYOUT OVERLAP « A · 前奏 » over the touchable « 关闭面板 » (50 x 7 dp)
+#43 LAYOUT OVERLAP « B · 律动 » over the touchable « 关闭面板 » (49 x 7 dp)
+#43 LAYOUT OVERLAP « C · 高潮 » over the touchable « 关闭面板 » (50 x 7 dp)
+#43 LAYOUT OVERLAP « D · 间奏 » over the touchable « 关闭面板 » (50 x 7 dp)
+#43 LAYOUT OVERLAP « E · 前奏 2 » over the touchable « 关闭面板 » (61 x 7 dp)
+#43 LAYOUT OVERLAP « F · 渐强段 » over the touchable « 关闭面板 » (13 x 7 dp)
+#43 > touche 722 411
+#43 DOIGT fx_bypass_6_1
+#44 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 52895ac720 | project=p-4d4b0e82 no tuto
+#44 SON Son : rien ne joue.
+#44 > glisse 900 489 200 489
+#44 DOIGT fx_scene_6_1_4 « E · 前奏 2 »
+#45 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 858e67998b | project=p-4d4b0e82 no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT OVERLAP « J · 结束 » over the touchable « 关闭面板 » (48 x 21 dp)
+#45 > touche 919 489
+#45 DOIGT fx_scene_6_1_9 « J · 结束 »
+#46 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 37d8b48946 | project=p-4d4b0e82 no tuto
+#46 SON Son : rien ne joue.
+#46 > retour
+#46 RETOUR
+#47 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE fbb9925b31 | project=p-4d4b0e82 no tuto
+#47 SON Son : rien ne joue.
+#47 LAYOUT CONTRAST « 8 » 3.64:1 (needs 4.5:1, 12 sp)
+#47 > touche 99 1123
+#47 DOIGT tab_Structure « 结构 »
+#48 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 8152ed09f4 | project=p-4d4b0e82 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 162 183
+#48 DOIGT structure_parts « 段落 »
+#49 ROUTE session/tab_Structure | MODE pro | EMPREINTE 1aa32dd650 | project=p-4d4b0e82 no tuto
+#49 SON Son : rien ne joue.
+#49 > glisse 200 880 200 250
+#49 DOIGT song_chords « 歌曲和弦 »
+#50 ROUTE session/tab_Structure | MODE pro | EMPREINTE 3980d5f952 | project=p-4d4b0e82 no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 376 554
+#50 DOIGT dans:part_3
+#51 ROUTE session/tab_Structure | MODE pro | EMPREINTE fbb03d2e4f | project=p-4d4b0e82 no tuto
+#51 SON Son : rien ne joue.
+#51 > glisse 200 880 200 200
+#51 DOIGT part_open_10 « D · 间奏 »
+#52 ROUTE session/tab_Structure | MODE pro | EMPREINTE 2bf3a69be3 | project=p-4d4b0e82 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 448 822
+#52 DOIGT part_menu_18
+#52 DIALOGUE 0.3 s
+#53 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE f869af58bb | project=p-4d4b0e82 no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT OVERLAP « 段落 19 · J · 结束 » over the touchable « 关闭面板 » (163 x 33 dp)
+#53 LAYOUT OVERLAP « 8 小节 » over the touchable « 关闭面板 » (41 x 21 dp)
+#53 LAYOUT OVERLAP « 变奏 » over the touchable « 关闭面板 » (28 x 21 dp)
+#53 LAYOUT OVERLAP « 所有段落 » over the touchable « 关闭面板 » (56 x 21 dp)
+#53 LAYOUT OVERLAP « 结尾加花 » over the touchable « 关闭面板 » (56 x 21 dp)
+#53 LAYOUT OVERLAP « 之后间奏 · 4 小节 » over the touchable « 关闭面板 » (109 x 21 dp)
+#53 LAYOUT OVERLAP « 之后间奏 · 8 小节 » over the touchable « 关闭面板 » (108 x 21 dp)
+#53 LAYOUT OVERLAP « 之前渐强段 · 4 小节 » over the touchable « 关闭面板 » (123 x 21 dp)
+#53 LAYOUT OVERLAP « 之前渐强段 · 8 小节 » over the touchable « 关闭面板 » (122 x 21 dp)
+#53 LAYOUT OVERLAP « 淡入 » over the touchable « 关闭面板 » (28 x 21 dp)
+#53 LAYOUT OVERLAP « 淡出 » over the touchable « 关闭面板 » (28 x 21 dp)
+#53 LAYOUT OVERLAP « 加一个结尾 » over the touchable « 关闭面板 » (70 x 21 dp)
+#53 LAYOUT OVERLAP « 添加主歌 » over the touchable « 关闭面板 » (56 x 21 dp)
+#53 LAYOUT OVERLAP « 能量：3 » over the touchable « 关闭面板 » (51 x 21 dp)
+#53 LAYOUT OVERLAP « 1 · Pad » over the touchable « 关闭面板 » (44 x 20 dp)
+#53 LAYOUT OVERLAP « 2 · + 贝斯 » over the touchable « 关闭面板 » (61 x 21 dp)
+#53 LAYOUT OVERLAP « 3 · + 鼓 » over the touchable « 关闭面板 » (47 x 21 dp)
+#53 LAYOUT OVERLAP « 4 · 全开 » over the touchable « 关闭面板 » (49 x 21 dp)
+#53 LAYOUT OVERLAP « 长度 » over the touchable « 关闭面板 » (28 x 21 dp)
+#53 LAYOUT OVERLAP « ×2 » over the touchable « 关闭面板 » (18 x 20 dp)
+#53 LAYOUT OVERLAP « 小节 » over the touchable « 关闭面板 » (25 x 19 dp)
+#53 LAYOUT OVERLAP « 好 » over the touchable « 关闭面板 » (14 x 21 dp)
+#53 LAYOUT OVERLAP « 段落 » over the touchable « 关闭面板 » (28 x 21 dp)
+#53 LAYOUT OVERLAP « 重命名 » over the touchable « 关闭面板 » (42 x 21 dp)
+#53 LAYOUT OVERLAP « 上移 » over the touchable « 关闭面板 » (28 x 21 dp)
+#53 LAYOUT OVERLAP « 下移 » over the touchable « 关闭面板 » (28 x 21 dp)
+#53 LAYOUT OVERLAP « 复制 » over the touchable « 关闭面板 » (28 x 21 dp)
+#53 LAYOUT OVERLAP « 在后面插入 » over the touchable « 关闭面板 » (70 x 21 dp)
+#53 LAYOUT OVERLAP « 移除 » over the touchable « 关闭面板 » (28 x 21 dp)
+#53 LAYOUT OVERLAP « 正在播放的内容 » over the touchable « 关闭面板 » (98 x 19 dp)
+#53 > touche 797 1136
+#53 DOIGT part_remove_18 « 移除 »
+#53 DIALOGUE 0.2 s
+#54 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 34c0295474 | project=p-4d4b0e82 no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT OVERLAP « 从歌曲中移除这个段落 » over the touchable « 关闭面板 » (141 x 21 dp)
+#54 > touche 518 1215
+#54 DOIGT part_remove_confirm_18 « 从歌曲中移除这个段落 »
+#54 DIALOGUE 0.2 s
+#55 ROUTE session/tab_Structure | MODE pro | EMPREINTE 1e3a41ba70 | project=p-4d4b0e82 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 518 1123
+#55 DOIGT tab_Mix « 混音 »
+#56 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE fbb9925b31 | project=p-4d4b0e82 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 426 309
+#56 DOIGT strip_more_6 « Lead »
+#57 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 729ce5859e | project=p-4d4b0e82 no tuto
+#57 SON Son : rien ne joue.
+#57 LAYOUT OVERLAP « 不在任何段落中播放：点一个字母或“全部”。 » over the touchable « 关闭面板 » (253 x 19 dp)
+#57 LAYOUT OVERLAP « 4. 合唱效果 » over the touchable « 关闭面板 » (73 x 18 dp)
+#57 > touche 577 997
+#57 DOIGT fx_scene_6_1_2 « C · 高潮 »
+#58 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE f38e546ed0 | project=p-4d4b0e82 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 930 108
+#58 DOIGT strip_sheet_close « 关闭 »
+#59 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE fbb9925b31 | project=p-4d4b0e82 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 309 1123
+#59 DOIGT tab_Sons « 音色 »
+#60 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE a454146c2c | project=p-4d4b0e82 no tuto
+#60 SON Son : rien ne joue.
+#60 LAYOUT CONTRAST « ⇠ » 4.34:1 (needs 4.5:1, 14 sp)
+#60 > touche 767 183
+#60 DOIGT track_2 « Lead »
+#61 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9505af9296 | project=p-4d4b0e82 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 671 42
+#61 DOIGT top_scene « 当前段落：A · 前奏。点击切换段落。 »
+#62 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE 8f4e85a168 | project=p-4d4b0e82 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 708 238
+#62 DOIGT scene_pick_2 « C · 高潮 »
+#63 ROUTE synth/tab_Sons | MODE pro | EMPREINTE bc85ba08b9 | project=p-4d4b0e82 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 165 325
+#63 DOIGT mode_notes « 音符 »
+#64 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b079b37141 | project=p-4d4b0e82 no tuto
+#64 SON Son : rien ne joue.
+#64 LAYOUT CONTRAST « − » 4.37:1 (needs 4.5:1, 14 sp)
+#64 LAYOUT CONTRAST « + » 4.37:1 (needs 4.5:1, 14 sp)
+#64 LAYOUT TARGET « F6 F 播放 » 56 x 17 dp (touch 56 x 48)
+#64 > glisse 850 850 850 300
+#64 DOIGT rien
+#65 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b46ef83f96 | project=p-4d4b0e82 no tuto
+#65 SON Son : rien ne joue.
+#65 LAYOUT TARGET « E6 E 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « D♯6 D♯ 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « D6 D 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « C♯6 C♯ 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « C6 C6 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « B5 B 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « A♯5 A♯ 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « A5 A 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « G♯5 G♯ 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « G5 G 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « F♯5 F♯ 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « F5 F 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « E5 E 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « D♯5 D♯ 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « D5 D 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « C♯5 C♯ 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « C5 C5 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « B4 B 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « A♯4 A♯ 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « A4 A 播放 » 56 x 17 dp (touch 56 x 48)
+#65 LAYOUT TARGET « G♯4 G♯ 播放 » 56 x 17 dp (touch 56 x 48)
+#65 > touche 736 760
+#65 DOIGT rien
+#66 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ea178ac525 | project=p-4d4b0e82 no tuto
+#66 SON Son : 1 note du synthé.
+#66 > touche 598 321
+#66 DOIGT dans:synth « 清除 »
+#67 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e03f4c738e | project=p-4d4b0e82 no tuto
+#67 SON Son : rien ne joue.
+#67 LAYOUT OVERLAP « House » over « 已删除音符：49 » (48 x 11 dp)
+#67 LAYOUT OVERLAP « 已保存 » over « 已删除音符：49 » (38 x 10 dp)
+#67 LAYOUT OVERLAP « C · 高潮 » over « 撤销 » (15 x 21 dp)
+#67 LAYOUT OVERLAP « 专业 » over the touchable « 关闭 » (28 x 21 dp)
+#67 LAYOUT OVERLAP « C · 高潮 » over the touchable « 关闭 » (35 x 21 dp)
+#67 LAYOUT OVERLAP « 撤销 » over the touchable « 当前段落：C · 高潮。点击切换段落。 切换段落 » (25 x 21 dp)
+#67 > touche 468 42
+#67 DOIGT done_undo « 撤销 »
+#68 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 84d36fddc1 | project=p-4d4b0e82 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 518 1123
+#68 DOIGT tab_Mix « 混音 »
+#69 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE eb8b1c0f23 | project=p-4d4b0e82 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 424 752
+#69 DOIGT strip_fx_6 « 8 »
+#70 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE f38e546ed0 | project=p-4d4b0e82 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 577 963
+#70 DOIGT fx_scene_6_1_2 « C · 高潮 »
+#71 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 5642858ab1 | project=p-4d4b0e82 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 938 885
+#71 DOIGT fx_remove_6_1
+#72 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 0267b8c23d | project=p-4d4b0e82 no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT OVERLAP « 2. 失真 » over the touchable « 关闭面板 » (45 x 21 dp)
+#72 > glisse 900 1119 300 1119
+#72 DOIGT fx_scene_6_3_4 « E · 前奏 2 »
+#73 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 55495766f3 | project=p-4d4b0e82 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 759 1119
+#73 DOIGT fx_scene_6_3_7 « H · 高潮 2 »
+#74 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 905008af1b | project=p-4d4b0e82 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 907 1119
+#74 DOIGT fx_scene_6_3_8 « I · 高潮 3 »
+#75 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 1ebaa6e5f5 | project=p-4d4b0e82 no tuto
+#75 SON Son : rien ne joue.
+#75 > glisse 480 1040 480 400
+#75 DOIGT fx_chip_6_3 « 3. 合唱效果 »
+#76 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE c897f50146 | project=p-4d4b0e82 no tuto
+#76 SON Son : rien ne joue.
+#76 > glisse 900 1115 300 1115
+#76 DOIGT fx_scene_6_7_4 « E · 前奏 2 »
+#77 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 562bc7eb12 | project=p-4d4b0e82 no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 759 1115
+#77 DOIGT fx_scene_6_7_7 « H · 高潮 2 »
+#78 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 85b65cbcc6 | project=p-4d4b0e82 no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 907 1115
+#78 DOIGT fx_scene_6_7_8 « I · 高潮 3 »
+#79 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE e0bdd40bfa | project=p-4d4b0e82 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 518 1217
+#79 DOIGT fx_add_6 «   添加效果 »
+#80 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 2592252b56 | project=p-4d4b0e82 no tuto
+#80 SON Son : rien ne joue.
+#80 > glisse 480 1040 480 300
+#80 DOIGT fx_chip_6_7 « 7. 混响 »
+#81 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 04b2a88394 | project=p-4d4b0e82 no tuto
+#81 SON Son : rien ne joue.
+#81 LAYOUT OVERLAP « 6. 扩展器 » over the touchable « 关闭面板 » (59 x 11 dp)
+#81 > touche 568 850
+#81 DOIGT fx_pick_6_PHASER « 相位器 »
+#82 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE ba64406939 | project=p-4d4b0e82 no tuto
+#82 SON Son : rien ne joue.
+#82 LAYOUT OVERLAP « 速度 » over the touchable « 关闭面板 » (28 x 21 dp)
+#82 LAYOUT OVERLAP « 0.13 Hz » over the touchable « 关闭面板 » (55 x 17 dp)
+#82 LAYOUT OVERLAP « 深度 » over the touchable « 关闭面板 » (28 x 21 dp)
+#82 LAYOUT OVERLAP « 70% » over the touchable « 关闭面板 » (33 x 17 dp)
+#82 LAYOUT OVERLAP « 反馈 » over the touchable « 关闭面板 » (28 x 21 dp)
+#82 LAYOUT OVERLAP « 6. 乒乓回声 » over the touchable « 关闭面板 » (73 x 18 dp)
+#82 > touche 577 267
+#82 DOIGT fx_scene_6_1_2 « C · 高潮 »
+#83 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE d099f23e96 | project=p-4d4b0e82 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 930 108
+#83 DOIGT strip_sheet_close « 关闭 »
+#84 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e27f05d518 | project=p-4d4b0e82 no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 557 1027
+#84 DOIGT thumb_play « 播放歌曲 »
+#85 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e223469d04 | project=p-4d4b0e82 no tuto
+#85 SON Son : le morceau joue (partie « E »).
+#85 > fin
+#85 BENCH-VERDICT ok where=seat.fin
+#85 FIN : fin

@@ -1,0 +1,78 @@
+Écran 90 (1035x1243)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 » @ 214,42
+bouton « 프로 » @ 461,42
+bouton « A » ▾ @ 542,42
+icône ↶ @ 618,42
+icône ↷ [désactivé] @ 690,42
+icône ● @ 762,42
+bouton ■ « 이 파트 » @ 834,42
+bouton ▶ « 곡 » @ 918,42
+icône (trois points reliés) @ 990,42
+bouton « 120  BPM » @ 83,123
+icône (flèches en boucle) « A 루프 중 1/2 » ▾ @ 253,123
+bouton (flèches en boucle) « 루프 » [allumé, état « 켜짐 »] @ 886,123
+bouton « ? » @ 990,123
+onglet « 드럼 16패드 » [coupé] @ 67,205
+onglet « 보컬 마이크 » @ 184,205
+onglet « 리믹스 분리 » @ 321,205
+bouton « 신스 » @ 446,205
+bouton « 베이스 라운드 » @ 567,205
+bouton « 코드 기차 패드 » ⋮ @ 728,205
+icône ♪ « 사운드 » @ 896,206
+bouton « 이펙트 » [coupé] @ 994,206
+image ← @ 10,206
+image → @ 1024,206
+image (flèches en boucle) @ 30,276
+texte « 파트: A » @ 93,275
+texte « 루프 중 (⟳ 루프). ▶를 누르면 이 파트만 재생해요. » @ 285,314
+bouton « 건반 » [sélectionné] @ 69,393
+bouton « 노트 » @ 180,393
+icône (poubelle et traits) «  비우기 » @ 942,393
+bouton ● «  내 멜로디 녹음 » @ 225,486
+icône (chronomètre) «  1 » @ 488,486
+bouton (horloge et flèche) «  방금 연주한 것 저장 » @ 752,486
+bouton « ? » @ 994,486
+icône − @ 781,603
+icône + @ 957,603
+texte « 옥타브 4 » @ 869,603
+titre « 건반 » @ 111,603
+bouton « ? » @ 157,603
+bouton « 코드 » @ 93,687
+bouton « 코드 패드 » @ 233,687
+bouton « 2옥타브 » [sélectionné] @ 114,771
+bouton « 1옥타브 » @ 266,771
+bouton « 스케일 » @ 409,771
+bouton « C » [coupé] @ 76,905
+bouton @ 109,905
+bouton [coupé] @ 144,905
+bouton @ 177,905
+bouton [coupé] @ 212,905
+bouton [coupé] @ 280,905
+bouton @ 313,905
+bouton [coupé] @ 348,905
+bouton @ 381,905
+bouton [coupé] @ 416,905
+bouton @ 449,905
+bouton [coupé] @ 484,905
+bouton « C » [coupé] @ 552,905
+bouton @ 585,905
+bouton [coupé] @ 620,905
+bouton @ 653,905
+bouton [coupé] @ 688,905
+bouton [coupé] @ 756,905
+bouton @ 788,905
+bouton [coupé] @ 824,905
+bouton @ 856,905
+bouton [coupé] @ 892,905
+bouton @ 924,905
+bouton [coupé] @ 959,905
+bouton (boussole) « 가이드  · 비트 넣기 17 % » ⌃ [état « 접힘 »] @ 517,1027
+onglet (ligne brisée et points) « 구성 » @ 99,1123
+onglet (touches de piano) « 사운드 » [sélectionné] @ 309,1123
+onglet (curseurs) « 믹스 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 더보기 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

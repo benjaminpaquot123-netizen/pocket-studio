@@ -1,0 +1,21 @@
+Écran 19 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 5 (Clap) » @ 165,69
+titre « PACZKI DŹWIĘKÓW » [coupé] @ 246,100
+bouton « ? » [coupé] @ 368,100
+texte « Pobieraj tylko, jeśli chcesz; każdą paczkę możesz usunąć, żeby zwolnić miejsce. » @ 472,141
+bouton (nuage et flèche) «  Pobierz wszystko (paczki: 84, 337,9 MB) » @ 600,203
+texte « Nowoczesne 808 » @ 201,274
+bouton « Pobierz » @ 1022,287
+texte « 72 dźwięki · 2 MB » @ 183,305
+texte « Acid house » @ 166,355
+texte « Anuluj » @ 1046,371
+texte « 116 dźwięków · 2 MB » @ 196,386
+texte « Acid techno » @ 170,437
+bouton « Aktualizuj » @ 1009,463
+texte « 128 dźwięków · 30 kB na urządzeniu » @ 268,468
+texte « Nowa wersja: więcej dźwięków » @ 254,494
+texte « Afro house » [coupé] @ 164,529
+bouton « Aktualizuj » [coupé] @ 1009,536

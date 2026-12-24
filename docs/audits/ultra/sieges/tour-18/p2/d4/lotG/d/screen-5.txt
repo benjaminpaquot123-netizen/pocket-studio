@@ -1,0 +1,8 @@
+Écran 5 (540x1170)
+bouton (grille de pads) « Pad Live NUOVO Pad pronti da suonare, i tuoi suoni, effetti live. Suona subito. » → @ 270,299
+bouton (micro) « Registra la mia voce o la chitarra Il microfono registra sopra la tua musica, perfettamente a tempo. Una strofa intera in una volta, senza costruire prima il brano. » [coupé] @ 270,809
+bouton « ↓ 2 altri » @ 415,1056
+texte « ●  REC » @ 242,1140
+texte « ✎  Annota » @ 377,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 99,1140

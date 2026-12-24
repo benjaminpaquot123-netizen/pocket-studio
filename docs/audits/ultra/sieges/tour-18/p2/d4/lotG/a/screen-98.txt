@@ -1,0 +1,14 @@
+Écran 98 (1200x540)
+dessin @ 600,80
+icône ✕ @ 1014,152
+texte « Gotowe do udostępnienia? » @ 306,152
+bouton « ↓ Niżej » @ 921,152
+champ « Nazwa » contenu « Techno z Detroit » @ 600,255
+icône ✕ @ 1014,262
+texte « 5:35 » @ 186,342
+texte « 36 fragmentów · 14 różnych części » @ 411,347
+bouton ▶ «  Słuchaj » @ 958,377
+texte « Głośność: −8,0, zwykła głośność twojego stylu » @ 502,375
+texte « szczegóły » @ 753,411
+bouton « ? » @ 833,410
+interrupteur « Zmień też nazwę utworu » [non coché] @ 600,486

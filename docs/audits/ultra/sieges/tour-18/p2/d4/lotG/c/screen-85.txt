@@ -1,0 +1,42 @@
+Écran 85 (616x1371)
+texte « Co gra » @ 109,60
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (curseurs) @ 0,0
+texte « Wszystko, co działa na dźwięk: efekty, wysyłki, ruchome krzywe. „Edytuj” prowadzi tam, gdzie się to ustawia. » @ 308,148
+texte « Kto gra gdzie » @ 118,219
+texte « 1. A · Intro : Perkusja, Pad, Lead » @ 208,264
+texte « 2. C · Refren : Perkusja, Bas, Pad, Lead, Dublowanie » @ 308,324
+texte « 3. C · Refren : Perkusja, Bas, Pad, Lead, Dublowanie » @ 308,384
+texte « 4. C · Refren : Perkusja, Bas, Pad, Lead, Dublowanie » @ 308,444
+texte « 5. B · Zwrotka : Perkusja, Bas, Pad, Lead » @ 251,504
+texte « 6. E · Zwrotka 2 : Perkusja, Bas, Pad, Lead » @ 261,549
+texte « 7. F · Zwrotka 3 : Perkusja, Bas, Pad, Lead » @ 259,594
+texte « 8. C · Refren : Perkusja, Bas, Lead » @ 219,639
+texte « 9. C · Refren : Perkusja, Bas, Lead » @ 219,684
+texte « 10. C · Refren : Perkusja, Bas, Lead » @ 224,729
+texte « 11. B · Zwrotka : Perkusja, Bas, Pad, Lead » @ 255,774
+texte « 12. E · Zwrotka 2 : Perkusja, Bas, Pad, Lead » @ 266,819
+texte « 13. F · Zwrotka 3 : Perkusja, Bas, Pad, Lead » @ 265,864
+texte « 14. G · Refren 2 : Perkusja, Bas, Pad, Lead, Dublowanie, Głos refren » @ 308,924
+texte « 15. G · Refren 2 : Perkusja, Bas, Pad, Lead, Dublowanie, Głos refren » @ 308,999
+texte « 16. G · Refren 2 : Perkusja, Bas, Pad, Lead, Dublowanie, Głos refren » @ 308,1074
+texte « 17. H · Koniec : Perkusja, Pad, Lead » @ 224,1134
+bouton « Cały utwór » @ 131,1200
+bouton « A · Intro » @ 284,1200
+bouton « B · Zwrotka » @ 441,1200
+texte « Zamknij » @ 505,1299

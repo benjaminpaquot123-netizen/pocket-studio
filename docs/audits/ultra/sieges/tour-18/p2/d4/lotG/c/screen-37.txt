@@ -1,0 +1,45 @@
+Écran 37 (616x1371)
+texte « Efekty · Wokal » @ 175,60
+texte « Aktywne efekty: 2 z 8 » @ 162,123
+bouton « 1. EQ parametryczny » @ 308,180
+icône ⏻ @ 313,252
+icône ⌃ [désactivé] @ 385,252
+icône ⌄ @ 457,252
+icône ✕ @ 529,252
+texte « Gra w: » @ 81,330
+bouton « Wszystko » [sélectionné] @ 195,330
+bouton « A · Intro » @ 343,330
+bouton « B · Zwrotka » [coupé] @ 491,330
+bouton « 2. Kompresor » @ 308,408
+icône ⏻ @ 313,480
+icône ⌃ @ 385,480
+icône ⌄ [désactivé] @ 457,480
+icône ✕ @ 529,480
+bouton « Wszystko » [sélectionné] @ 195,558
+bouton « A · Intro » @ 343,558
+bouton « B · Zwrotka » [coupé] @ 491,558
+texte « Gra w: » @ 81,558
+texte « Efekt może grać tylko w niektórych częściach: dotknij ich liter. » @ 308,627
+bouton + «   Dodaj efekt » @ 308,696
+texte « Gotowe klimaty » @ 131,769
+bouton « ? » @ 233,768
+bouton « Dla: Audio » [sélectionné] @ 129,838
+bouton ★ « Ulubione » @ 299,838
+bouton « Atmosfera » @ 468,838
+bouton « Kolor » [coupé] @ 560,838
+bouton « Acid » @ 150,922
+bouton « Techno » @ 270,922
+bouton « DnB » @ 388,922
+bouton « Dubstep » @ 504,922
+texte « Styl: » @ 72,922
+bouton « Wokal rap » @ 126,1006
+bouton « Czysty głos » [sélectionné] @ 296,1006
+bouton « Mały pokój » @ 471,1006
+bouton « Głęboki dub » @ 137,1078
+bouton « Stare radio » @ 313,1078
+bouton « Telefon » @ 465,1078
+bouton « Wielka katedra » @ 151,1150
+bouton « Bez efektu » @ 339,1150
+icône ☆ [coupé] @ 529,1215
+texte « Low cut na 120 Hz i łagodny kompresor: głos zostaje czysty i nigdy nie tonie. » [coupé] @ 272,1217
+texte « Zamknij » @ 505,1299

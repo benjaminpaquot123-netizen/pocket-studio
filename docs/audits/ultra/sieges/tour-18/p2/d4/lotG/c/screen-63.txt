@@ -1,0 +1,40 @@
+Écran 63 (616x1371)
+icône (dossier ouvert) ✓ « Boom bap Zapisano » @ 185,42
+bouton « Prosty » @ 412,42
+icône ● @ 499,42
+bouton ▶ « ta część » @ 571,42
+bouton « 92  Tempo » @ 75,114
+icône « Koniec takt 62/64 » ▾ @ 228,114
+bouton « ? » @ 571,114
+bouton « + A · Intro » @ 128,172
+bouton « + B · Zwrotka » @ 328,172
+bouton « + C · Refren » @ 138,252
+bouton « + D · Bridge » @ 339,252
+bouton « + E · Zwrotka 2 » @ 155,333
+bouton « + F · Zwrotka 3 » @ 389,333
+bouton « + G · Refren 2 » @ 148,414
+bouton « + H · Koniec » @ 361,414
+bouton « + I · Crash » @ 130,495
+bouton « + J · Crash » @ 319,495
+bouton « + K · Przejście » @ 152,576
+bouton « + L · Przejście » @ 379,576
+bouton « + M · Przejście » @ 154,657
+bouton « + Nowa część (kopia H · Koniec) » @ 244,738
+bouton « + Nowa pusta część » @ 182,819
+texte « − / + : powtórzenia. Szare: stała długość (zalecana lub Live) lub 1 raz. » @ 308,894
+bouton (barres de son) «   Co gra w H · Koniec » @ 308,969
+bouton (boussole) « Przewodnik  · Zmień dźwięk 29 % » ⌃ [état « zwinięte »] @ 308,1083
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ■ « utwór » @ 302,1155
+texte « 92 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

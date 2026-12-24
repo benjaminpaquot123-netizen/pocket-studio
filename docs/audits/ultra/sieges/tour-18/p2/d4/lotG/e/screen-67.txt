@@ -1,0 +1,62 @@
+Écran 67 (1035x1243)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 » @ 331,42
+bouton « 프로 » @ 696,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ■ « 이 파트 » @ 990,42
+bouton « 120  BPM » @ 83,123
+icône (flèches en boucle) « A 루프 중 2/2 » ▾ @ 253,123
+bouton (flèches en boucle) « 루프 » [allumé, état « 켜짐 »] @ 886,123
+bouton « ? » @ 990,123
+onglet « 타임라인 » @ 98,204
+onglet « 파트 » [sélectionné] @ 220,204
+bouton « 곡 코드 A C  C 탭해서 곡 전체 코드를 바꿔요. » [coupé] @ 263,252
+icône ▶ @ 78,326
+texte « A · 파트 1 2마디 » @ 299,326
+icône − [désactivé] @ 244,406
+texte « × 1 » @ 310,387
+icône + @ 376,406
+icône ⋮ @ 448,406
+texte « 추가: » @ 72,474
+bouton « + A » @ 102,548
+bouton « + 새 파트 (A 복사) » @ 317,543
+bouton « + 빈 새 파트 » @ 151,635
+texte « − / + : 반복 횟수. 회색: 길이 고정(추천 또는 Live) 또는 1회뿐. » @ 263,719
+bouton (barres de son) «   곡에서 재생 중인 것 » @ 263,804
+titre « 곡 설정 » @ 263,870
+titre « 블록 » @ 619,298
+bouton « ? » @ 665,298
+texte « 블록을 탭하세요. 다음 마디부터 이어받아요. » @ 771,369
+bouton « 8 » [sélectionné] @ 655,454
+bouton « 16 » @ 740,454
+bouton « 24 » @ 831,454
+texte « 보기: » @ 580,454
+bouton « A 2마디 » @ 600,544
+bouton « B 비어 있음 » @ 714,544
+bouton « C 비어 있음 » @ 828,544
+bouton « D 비어 있음 » @ 942,544
+bouton « E 비어 있음 » @ 600,641
+bouton « F 비어 있음 » @ 714,641
+bouton « G 비어 있음 » @ 828,641
+bouton « H 비어 있음 » @ 942,641
+bouton (crayon) « 이름 짓기 » @ 600,738
+bouton + « 새로 » @ 714,738
+bouton (deux feuilles) « 복제 » @ 828,738
+bouton (poubelle et traits) « 비우기 » @ 942,738
+bouton (boussole) « 가이드  · 비트 넣기 17 % » ⌃ [état « 접힘 »] @ 517,947
+icône (dossier ouvert) « 곡 » @ 48,1023
+icône ↶ « 실행 취소 » @ 223,1023
+icône ↷ « 다시 실행 » [désactivé] @ 397,1023
+bouton ▶ « 곡 » @ 566,1023
+texte « 120 템포 » @ 737,1023
+icône (trois points reliés) « 공유 » @ 907,1023
+onglet (ligne brisée et points) « 구성 » [sélectionné] @ 99,1123
+onglet (touches de piano) « 사운드 » @ 309,1123
+onglet (curseurs) « 믹스 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 더보기 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

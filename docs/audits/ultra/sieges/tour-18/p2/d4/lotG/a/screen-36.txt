@@ -1,0 +1,17 @@
+Écran 36 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 5 (Clap) » @ 165,69
+bouton (enceinte) « 808 1 Wybór Lo-fi » @ 600,144
+icône ☆ @ 931,144
+bouton « Użyj » @ 1026,144
+bouton (enceinte) « 808 1 Wybór Pop » @ 600,252
+icône ☆ @ 931,252
+bouton « Użyj » @ 1026,252
+texte « Do pobrania dla „808”: » @ 215,327
+texte « Nowoczesne 808 » @ 201,372
+texte « 72 dźwięki · 2 MB » @ 183,403
+texte « Dotknij dźwięku, żeby go usłyszeć, „Użyj”, żeby stał się dźwiękiem pada 5 (Clap). » @ 475,448
+titre « NOWE DŹWIĘKI » [coupé] @ 574,534
+texte « 82 » [coupé] @ 1072,535

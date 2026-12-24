@@ -1,0 +1,11 @@
+launch
+rhythm/tab_Sons
+dialogue:tempo_sheet
+dialogue:library
+dialogue:effects_box_31
+pad_sound/tab_Sons
+dialogue:pad_sheet
+dialogue:« Couches »
+synth/tab_Sons
+dialogue:track_add_sheet
+mixer/tab_Mix

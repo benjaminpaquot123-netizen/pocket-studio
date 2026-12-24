@@ -1,0 +1,41 @@
+Écran 16 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+bouton ● @ 404,42
+bouton ■ « questa parte » @ 485,42
+bouton « 120 Tempo » @ 83,144
+icône (flèches en boucle) « A in loop battuta 1/5 » [désactivé] @ 303,144
+bouton « ? » @ 495,144
+icône « Parte: A » ▾ @ 110,240
+bouton « Kick » @ 78,336
+bouton « Kick 2 » @ 206,336
+bouton « Rullante » @ 334,336
+bouton « Rullante 2 » @ 462,336
+bouton « Clap » @ 78,426
+bouton « Hi-hat » @ 206,426
+bouton « Hi-hat aperto » @ 334,426
+bouton « Tom grave » @ 462,426
+bouton « Tom medio » @ 78,516
+bouton « Tom acuto » @ 206,516
+bouton « Rim » @ 334,516
+bouton « Cowbell » @ 462,516
+bouton « Piatto » @ 78,606
+bouton « Shaker » @ 206,606
+bouton « Conga » @ 334,606
+bouton « Zap » @ 462,606
+texte « I pad suonano, le caselle tengono i colpi. Pressione lunga: cambia il suono. » @ 432,772
+bouton « Kit: Classico » ▾ @ 174,780
+bouton ■ « il brano » @ 277,941
+texte « 120 Tempo » @ 382,940
+icône ↶ « Annulla » [désactivé] @ 60,941
+image ↷ @ 167,923
+icône ⋮ « Altro » @ 482,941
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « ●  REC » @ 242,1140
+texte « ✎  Annota » @ 377,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 99,1140

@@ -1,0 +1,21 @@
+Écran 34 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 5 (Clap) » @ 165,69
+image ✓ @ 0,0
+bouton ○ « Caisse claire 1 Roland TR-808 » [coupé] @ 600,101
+icône ☆ [coupé] @ 931,92
+bouton « Użyj » [coupé] @ 1026,92
+bouton (enceinte) « 808 1 Wybór Boom bap » @ 600,178
+icône ☆ @ 931,178
+bouton « Użyj » @ 1026,178
+bouton (enceinte) « 808 1 Wybór Drill » @ 600,286
+icône ☆ @ 931,286
+bouton « Użyj » @ 1026,286
+bouton (enceinte) « 808 1 Wybór Drum & bass » @ 600,394
+icône ☆ @ 931,394
+bouton « Użyj » @ 1026,394
+bouton (enceinte) « 808 1 Wybór House » [coupé] @ 600,497
+icône ☆ @ 931,502
+bouton « Użyj » @ 1026,502

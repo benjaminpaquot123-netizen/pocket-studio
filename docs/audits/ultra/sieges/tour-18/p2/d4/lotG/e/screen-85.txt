@@ -1,0 +1,55 @@
+Écran 85 (1035x1243)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 » @ 214,42
+bouton « 프로 » @ 461,42
+bouton « A » ▾ @ 542,42
+icône ↶ @ 618,42
+icône ↷ [désactivé] @ 690,42
+icône ● @ 762,42
+bouton ■ « 이 파트 » @ 834,42
+bouton ▶ « 곡 » @ 918,42
+icône (trois points reliés) @ 990,42
+bouton « 120  BPM » @ 83,123
+icône (flèches en boucle) « A 루프 중 2/2 » ▾ @ 253,123
+bouton (flèches en boucle) « 루프 » [allumé, état « 켜짐 »] @ 886,123
+bouton « ? » @ 990,123
+onglet « 드럼 16패드 » [coupé] @ 67,205
+onglet « 보컬 마이크 » @ 184,205
+onglet « 리믹스 분리 » @ 321,205
+bouton « 신스 » @ 446,205
+bouton « 베이스 라운드 » @ 567,205
+bouton « 코드 기차 패드 » ⋮ @ 728,205
+icône ♪ « 사운드 » @ 896,206
+bouton « 이펙트 » [coupé] @ 994,206
+image ← @ 10,206
+image → @ 1024,206
+image (flèches en boucle) @ 30,276
+texte « 파트: A » @ 93,275
+texte « 루프 중 (⟳ 루프). ▶를 누르면 이 파트만 재생해요. » @ 285,314
+bouton « 기차 패드 삼각파 · 길게 » ★ (zigzag) [coupé, sélectionné] @ 276,340
+bouton (dé) « 랜덤 » @ 276,390
+bouton ★ « 이미 즐겨찾기에 있음 » @ 758,390
+texte « “기차 패드” 이름 바꾸기 » @ 517,474
+titre « 사운드 설정 » @ 127,591
+texte « 파형 » @ 68,641
+bouton (dents de scie) « 톱니파 » @ 119,710
+bouton (créneaux) « 사각파 » @ 283,710
+bouton (zigzag) « 삼각파 » [sélectionné] @ 447,710
+dessin @ 273,778
+texte « 컷오프 » @ 81,778
+texte « 2.0 kHz » @ 452,779
+dessin @ 761,778
+texte « 레조넌스 » @ 581,778
+texte « 30% » @ 961,779
+curseur [état « 2.0 kHz », à 68 %, poignée @ 354,847] @ 273,847
+curseur [état « 30% », à 30 %, poignée @ 670,847] @ 761,847
+bouton (touches de piano) « 건반 » @ 948,937
+bouton (boussole) « 가이드  · 비트 넣기 17 % » ⌃ [état « 접힘 »] @ 517,1027
+onglet (ligne brisée et points) « 구성 » @ 99,1123
+onglet (touches de piano) « 사운드 » [sélectionné] @ 309,1123
+onglet (curseurs) « 믹스 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 더보기 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

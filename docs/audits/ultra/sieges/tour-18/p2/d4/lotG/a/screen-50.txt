@@ -1,0 +1,17 @@
+Écran 50 (1200x540)
+dessin @ 600,36
+bouton (étincelles) « Efekty 2 dźwięki » › [coupé] @ 600,87
+texte « Dotknij ☆ przy dźwięku, aby znaleźć go w „Ulubionych”. » @ 402,128
+bouton (dé) « Losowo » @ 369,190
+bouton ★ « Zachowaj ten dźwięk » @ 831,190
+texte « „Zachowaj ten dźwięk” zapisuje go w ulubionych, dla wszystkich twoich projektów. » @ 523,251
+titre « PRAWDZIWE INSTRUMENTY » @ 304,292
+texte « Nagrany nuta po nucie. Pobierz raz (najlepiej przez Wi-Fi); do tego czasu ścieżka gra dźwiękiem syntezatora. » @ 600,343
+bouton (touches de piano) « Fortepian Do pobrania: 11 MB » @ 369,430
+icône ▶ @ 546,430
+bouton (touches de piano) « Fortepian koncertowy Do pobrania: 16 MB » @ 831,430
+icône ▶ @ 1008,430
+bouton (vagues) « Smyczki Do pobrania: 9 MB » [coupé] @ 369,515
+icône ▶ [coupé] @ 546,524
+bouton (vagues) « Smyczki pizzicato Do pobrania: 2 MB » [coupé] @ 831,515
+icône ▶ [coupé] @ 1008,524

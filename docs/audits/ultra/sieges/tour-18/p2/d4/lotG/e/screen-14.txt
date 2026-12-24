@@ -1,0 +1,48 @@
+Écran 14 (1035x1243)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 » @ 289,42
+bouton « 간단 » @ 612,42
+icône ↶ @ 690,42
+icône ● @ 762,42
+bouton ▶ « 이 파트 » @ 834,42
+bouton ▶ « 곡 » @ 918,42
+icône ⋮ @ 990,42
+bouton « 120  템포 » @ 78,123
+bouton « ? » @ 990,123
+bouton « 신스 » @ 61,205
+bouton « 베이스 라운드 » @ 182,205
+bouton « 코드 패드 » ⋮ @ 321,205
+icône ♪ « 사운드 » @ 468,206
+bouton + «  트랙 » @ 627,206
+icône « 파트: A » ▾ @ 78,285
+texte « 박자 맞춤 50% » @ 474,371
+texte « 100% » @ 644,371
+texte « 지우기 » [désactivé] @ 810,371
+bouton « 코드 » @ 93,371
+bouton « 고스트 베이스 » @ 254,371
+bouton « ? » @ 726,371
+texte « 마디 » @ 84,433
+bouton « 1 » @ 559,440
+texte « E » @ 84,494
+texte « D♯ » @ 84,536
+texte « D » @ 84,578
+texte « C♯ » @ 84,620
+texte « C5 » @ 84,662
+texte « B » @ 84,704
+texte « A♯ » @ 84,746
+texte « A » @ 84,788
+texte « G♯ » @ 84,830
+texte « G » @ 84,872
+texte « F♯ » @ 84,914
+texte « F » @ 84,956
+texte « E » [coupé] @ 84,984
+dessin « 노트 그리드: 노트 0개 » [coupé] @ 559,732
+bouton (boussole) « 가이드  · 비트 넣기 14 % » ⌃ [état « 접힘 »] @ 517,1027
+onglet (lignes et note) « 내 곡 » @ 99,1123
+onglet (quatre carrés) « 리듬 » @ 309,1123
+onglet (touches de piano) « 건반 » [sélectionné] @ 518,1123
+onglet (curseurs) « 믹스 » @ 727,1123
+onglet (trois points reliés) « 공유 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

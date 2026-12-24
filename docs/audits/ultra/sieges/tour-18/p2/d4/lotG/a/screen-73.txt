@@ -1,0 +1,19 @@
+Écran 73 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 15 (Conga) » @ 177,69
+titre « NOWE DŹWIĘKI » @ 574,144
+texte « 67 » @ 1072,144
+texte « Nowe paczki: 24 · aktualizacje: 43 (309,8 MB). » @ 335,189
+bouton « Uzupełnij wszystko » @ 600,252
+onglet ◎ « Kicki » @ 139,357
+onglet ○ « Werble » @ 280,357
+onglet (main) « Clapy » @ 425,357
+onglet (points en rond) « Zamknięte hi-haty » @ 628,357
+onglet (points en rond) « Otwarte hi-haty » @ 882,357
+onglet (disque) « Perkusjonalia » [coupé, sélectionné] @ 1064,357
+titre « DŹWIĘKI » @ 169,444
+champ (loupe) contenu « 808 modernes » [coupé] @ 600,507
+icône ✕ @ 1062,513
+texte « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » @ 600,492

@@ -1,0 +1,27 @@
+Écran 49 (588x1278)
+dessin @ 294,36
+texte « Pad 16 · Micro 05:13:03 » @ 212,108
+bouton « Fermer » @ 491,108
+bouton ▶ « Écouter seul » @ 134,195
+texte « Son » @ 44,261
+bouton « Son d'origine » @ 156,333
+bouton « Rim » @ 432,333
+bouton « Cowbell » @ 156,429
+bouton « Conga » @ 432,429
+bouton « Shaker » @ 156,525
+bouton « Tom grave » @ 432,525
+bouton « Tom médium » @ 156,621
+bouton « Tom aigu » @ 432,621
+bouton « Zap » @ 156,717
+bouton « Percu 1 · Dubstep » @ 432,717
+bouton « Percu 1 · Hard techno » @ 156,813
+bouton « Percu 1 · Minimal » @ 432,813
+bouton « Percu 1 · Riddim » @ 156,909
+bouton (notes sur une pile) « Tous les sons… » @ 432,909
+texte « Volume du pad » @ 266,981
+texte « 80 % » @ 536,981
+curseur [état « 80 % », à 80 %, poignée @ 452,1047] @ 294,1047
+texte « Place du pad » @ 260,1113
+texte « Centre » @ 530,1113
+curseur [état « Centre », à 50 %, poignée @ 294,1179] @ 294,1179
+bouton « Couper ce pad » [coupé] @ 123,1254

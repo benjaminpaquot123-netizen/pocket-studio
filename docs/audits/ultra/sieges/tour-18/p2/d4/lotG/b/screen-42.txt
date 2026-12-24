@@ -1,0 +1,27 @@
+Écran 42 (588x1278)
+dessin @ 294,36
+bouton « Percu 1 · Riddim » [coupé] @ 156,85
+bouton (notes sur une pile) « Tous les sons… » [coupé] @ 432,85
+texte « Volume du pad » @ 266,128
+texte « 80 % » @ 536,128
+curseur [état « 80 % », à 80 %, poignée @ 452,194] @ 294,194
+texte « Place du pad » @ 260,260
+texte « Centre » @ 530,260
+curseur [état « Centre », à 50 %, poignée @ 294,326] @ 294,326
+bouton « Couper ce pad » @ 123,413
+bouton « ? » @ 135,485
+texte « Couches » @ 69,486
+texte « Frappe forte : un autre son. Le son du pad garde les coups doux. » @ 294,549
+bouton « Fermer » @ 96,627
+bouton « Rim » @ 156,720
+bouton « Cowbell » @ 432,720
+bouton « Conga » @ 156,816
+bouton « Shaker » @ 432,816
+bouton « Tom grave » @ 156,912
+bouton « Tom médium » @ 432,912
+bouton « Tom aigu » @ 156,1008
+bouton « Zap » @ 432,1008
+bouton « Percu 1 · Dubstep » @ 156,1104
+bouton « Percu 1 · Hard techno » @ 432,1104
+bouton « Percu 1 · Minimal » @ 156,1200
+bouton « Percu 1 · Riddim » @ 432,1200

@@ -1,0 +1,13 @@
+Écran 17 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 5 (Clap) » @ 165,69
+titre « NOWE DŹWIĘKI » @ 573,151
+texte « 84 » @ 1071,151
+texte « Nowe paczki: 31 · aktualizacje: 53 (337,9 MB). » @ 331,196
+bouton « Uzupełnij wszystko » @ 600,259
+titre « PACZKI DŹWIĘKÓW » @ 246,382
+bouton « ? » @ 368,382
+texte « Pobieraj tylko, jeśli chcesz; każdą paczkę możesz usunąć, żeby zwolnić miejsce. » @ 472,429
+bouton (nuage et flèche) «  Pobierz wszystko (paczki: 84, 337,9 MB) » @ 600,491

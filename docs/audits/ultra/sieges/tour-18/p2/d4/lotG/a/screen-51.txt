@@ -1,0 +1,18 @@
+Écran 51 (1200x540)
+dessin @ 600,36
+texte « Nagrany nuta po nucie. Pobierz raz (najlepiej przez Wi-Fi); do tego czasu ścieżka gra dźwiękiem syntezatora. » @ 600,105
+bouton (touches de piano) « Fortepian Do pobrania: 11 MB » @ 369,192
+icône ▶ @ 546,192
+bouton (touches de piano) « Fortepian koncertowy Do pobrania: 16 MB » @ 831,192
+icône ▶ @ 1008,192
+bouton (vagues) « Smyczki Do pobrania: 9 MB » @ 369,300
+icône ▶ @ 546,300
+bouton (vagues) « Smyczki pizzicato Do pobrania: 2 MB » @ 831,300
+icône ▶ @ 1008,300
+bouton (mégaphone) « Blacha Do pobrania: 6 MB » @ 369,408
+icône ▶ @ 546,408
+bouton (souffle) « Dęte drewniane Do pobrania: 7 MB » @ 831,408
+icône ▶ @ 1008,408
+bouton ♪ « Harfa Do pobrania: 4 MB » [coupé] @ 369,504
+icône ▶ @ 546,513
+bouton (barres de son) « Bas 808 Ślizga się z nuty na nutę, nic do pobrania » [coupé] @ 831,504

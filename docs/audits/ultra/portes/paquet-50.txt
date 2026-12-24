@@ -79,3 +79,11 @@ filtre: c18t 06 *CountWordsTest
 filtre: c18t 06 *SoundSearchWordsTest
 filtre: c18t 06 *RepT17Sons*
 filtre: c18t 06 *V26Library*
+zone: c18t 25 0af5d75c83b5920c1383adb2d8d75dd741e0c86e
+filtre: c18t 25 *C18t25EarlyVoiceTest
+filtre: c18t 25 *C18t25OtherTakesTest
+filtre: c18t 25 *C18t25PartLengthOkTest
+filtre: c18t 25 *C18t25PartSheetTest
+filtre: c18t 25 *C18t25RemixPlaceTest
+filtre: c18t 25 *C18t25RemoveConfirmTest
+filtre: c18t 25 *C18t25WholeEnergyTest

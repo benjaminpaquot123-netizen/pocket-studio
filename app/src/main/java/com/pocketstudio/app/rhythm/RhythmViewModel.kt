@@ -1215,8 +1215,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun selectTrack(id: Int) {
         if (id == track) return
-        heldNotes.clear()
+        // C18T-80: a key still down keeps sounding on its track: its note goes on in the take, up to its release.
+        // The pedal lets go of that track: what it held ends here.
+        val pedal = sustained.toList()
         sustained.clear()
+        pedal.forEach { writeNoteOff(it) }
         val from = track
         _selectedTrack.value = id
         NativeEngine.liveTrack = id
@@ -1299,6 +1302,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (id == 0) return
         val name = project.value.track(id).name
         if (track == id) selectTrack(0)
+        forgetPlayedOn(id)
         session.edit { it.removeTrack(id) }
         pushTracks()
         pushMixer()
@@ -1315,6 +1319,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun removeFirstTrack() {
         val name = project.value.track(0).name
+        forgetPlayedOn(0)
         session.edit { it.removeFirstTrack() }
         // Another track to show the synth screen with, when there is one.
         project.value.tracks.firstOrNull()?.let { if (track == 0) selectTrack(it.id) }
@@ -3885,7 +3890,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (!canRemoveScene(index)) return
         val liveTake = _take.value.let { it.running || it is com.pocketstudio.app.live.TakeUi.Writing }
         if (_recording.value || _audioRecording.value != null || _takeSaving.value || liveTake) {
-            _notice.value = tr("Arrête d'abord l'enregistrement pour déplacer une partie.")
+            _notice.value = tr("Arrête d'abord l'enregistrement pour supprimer une partie.")
             return
         }
         val map = { s: Int -> if (s > index) s - 1 else s }
@@ -5849,7 +5854,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     // « Notes » on the Live page: an instrument track played live, written into a take on the sixteenth.
 
-    private class LiveHeld(val at: Double, val velocity: Float)
+    /** [early]: pressed while the take was still armed, a hair before its first step. */
+    private class LiveHeld(val at: Double, val velocity: Float, val early: Boolean = false)
     private val liveKeysHeld = HashMap<Long, LiveHeld>()
     private fun liveKey(id: Int, pitch: Int): Long = id.toLong() shl 8 or pitch.toLong()
 
@@ -5881,13 +5887,30 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     private fun liveNoteTaken(id: Int, pitch: Int, velocity: Float) {
         if (_cellRecording.value?.key == com.pocketstudio.model.SongPart.inst(id)) cellHeld[liveKey(id, pitch)] = LiveHeld(playedClock(), velocity)
-        if (performance != null && _take.value is com.pocketstudio.app.live.TakeUi.Recording) liveKeysHeld[liveKey(id, pitch)] = LiveHeld(takePosition(), velocity)
+        // C18T-80: the take's first beat may be there before the 100 ms watch saw it.
+        if (_take.value is com.pocketstudio.app.live.TakeUi.Armed) tickPerformance()
+        val t = performance ?: return
+        val at = takePosition()
+        when (_take.value) {
+            is com.pocketstudio.app.live.TakeUi.Recording -> liveKeysHeld[liveKey(id, pitch)] = LiveHeld(at, velocity)
+            is com.pocketstudio.app.live.TakeUi.Armed -> if (at >= t.start - LIVE_EARLY_STEPS) liveKeysHeld[liveKey(id, pitch)] = LiveHeld(at, velocity, early = true)
+            else -> Unit
+        }
     }
 
     private fun liveNoteReleased(id: Int, pitch: Int) {
         cellHeld.remove(liveKey(id, pitch))?.let { h -> cellNoteEnded(id, pitch, h, playedClock()) }
         val held = liveKeysHeld.remove(liveKey(id, pitch)) ?: return
-        writeLiveNote(id, pitch, held.at, takePosition(), held.velocity)
+        endLiveNote(id, pitch, held, takePosition())
+    }
+
+    /** A key of the take let go at [to]: written; one pressed a hair before the take starts with it, or is left out when the take did not start. */
+    private fun endLiveNote(id: Int, pitch: Int, held: LiveHeld, to: Double) {
+        if (!held.early) return writeLiveNote(id, pitch, held.at, to, held.velocity)
+        if (_take.value is com.pocketstudio.app.live.TakeUi.Armed) tickPerformance()
+        val start = performance?.start ?: return
+        if (_take.value !is com.pocketstudio.app.live.TakeUi.Recording || held.at < start - LIVE_EARLY_STEPS) return
+        writeLiveNote(id, pitch, maxOf(held.at, start.toDouble()), to, held.velocity)
     }
 
     /** Step 7b: the keys held on the 303 while its cell records, the last one sounding. */
@@ -6382,6 +6405,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         releaseTakeHolds()
         performance = null
         performanceBefore = null
+        liveKeysHeld.clear()
         _take.value = com.pocketstudio.app.live.TakeUi.Ready
     }
 
@@ -6411,7 +6435,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         settleDropIfPassed()
         val t = performance ?: return
         // Keys of « Notes » still held: written up to the take's end.
-        liveKeysHeld.keys.toList().forEach { k -> liveKeysHeld.remove(k)?.let { h -> writeLiveNote((k shr 8).toInt(), (k and 0xFF).toInt(), h.at, end.toDouble(), h.velocity) } }
+        liveKeysHeld.keys.toList().forEach { k -> liveKeysHeld.remove(k)?.let { h -> endLiveNote((k shr 8).toInt(), (k and 0xFF).toInt(), h, end.toDouble()) } }
         performance = null
         performanceJob?.cancel()
         // Its writes still waiting are dropped; the journal itself goes once the song is saved.
@@ -6430,6 +6454,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             if (w.parts > 0) (if (performanceAppend) w.project else w.project.withPadsSetAside()).copy(liveTake = t.id) else w.project
         }
         if (written.parts == 0) {
+            // C18T-80: the notes played meanwhile are in the scenes: one undo step of their own.
+            session.commitQuietEdits(project.value.takeUndoTarget(before, t.gestureTargets), performanceDepth)
             dropTakeJournal(t)
             _take.value = com.pocketstudio.app.live.TakeUi.Ready
             _notice.value = if (written.cut) tr("Le morceau est plein : choisis « Nouvelle version » pour enregistrer.") else tr("Prise trop courte : rien n'a été écrit.")
@@ -6627,7 +6653,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (index !in project.value.songVersions.indices) return
         if (_transport.value.playing) toggleTransport()
         if (_take.value is com.pocketstudio.app.live.TakeUi.Done) _take.value = com.pocketstudio.app.live.TakeUi.Ready
+        dropTakeCard()
+        val before = project.value
         session.edit { it.restoreVersion(index, System.currentTimeMillis()) }
+        forgetGoneTracks(before)
         _playFrom.value = 0
         playFromChosen = -1
         syncEngine()
@@ -9909,6 +9938,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** Undo steps when the take started: an edit made during it folds into the take's step. */
     private var recordDepth = 0
     private val heldNotes = HashMap<Int, HeldNote>()  // by pitch
+    /** The keys down on each pitch during the take: two keys of a scale may play the same one (it sounds until the last goes up). */
+    private val heldKeys = HashMap<Int, Int>()
 
     /** A key held while recording: where it started, on which track and in which scene. */
     private data class HeldNote(val tick: Int, val velocity: Float, val track: Int, val scene: Int)
@@ -9929,18 +9960,21 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         _takeLoopSong.value = false
         if (notes) {
             // Its own undo step, before the take's: « Annuler » after the take gives the bar back.
-            com.pocketstudio.app.synth.TakeLoop.grown(currentTrack.notes, project.value.stepsPerBar)?.let { grown ->
-                val before = project.value
-                editNotes { grown }
-                _takeLoopGrown.value = true
+            // C18T-80: in the part heard, where the take goes, not the one shown.
+            val before = project.value
+            val into = sceneOfSlot(before, LiveSlots.INST + track) ?: engineScene(before)
+            com.pocketstudio.app.synth.TakeLoop.grown(before.sceneView(into).track(track).notes, before.stepsPerBar)?.let { grown ->
+                if (into == before.scene) editNotes { grown } else growHeard(into, grown)
+                _takeLoopGrown.value = project.value != before  // a frozen track stays as it is
                 // A longer scene makes its song parts longer too: said, never silently.
-                _takeLoopSong.value = before.song.any { it.scene == before.scene } &&
-                    project.value.sceneSteps(before.scene) != before.sceneSteps(before.scene)
+                _takeLoopSong.value = before.song.any { it.scene == into } &&
+                    project.value.sceneSteps(into) != before.sceneSteps(into)
             }
         }
         recordBefore = project.value
         recordDepth = session.undoDepth
         heldNotes.clear()
+        heldKeys.clear()
         if (!_transport.value.playing) beforeSwap = null
         val countIn = com.pocketstudio.app.settings.SettingsStore.state.value.recordCountIn
         val countsIn = !_transport.value.playing && countIn > 0 && (NativeEngine.isAvailable || liveCountInForTest)
@@ -9958,6 +9992,22 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             }
             if (countsIn) watchLiveCountIn()
             PlaybackService.start(getApplication())
+        }
+    }
+
+    /** The shown track's notes in scene [scene], heard but not shown, become [grown] (as [editNotes] does in the scene shown). */
+    private fun growHeard(scene: Int, grown: NoteClip) {
+        val id = track
+        if (com.pocketstudio.model.Freeze.isFrozen(project.value, id)) {
+            _notice.value = tr("Piste gelée : « Dégeler » pour modifier ses notes.")
+            return
+        }
+        session.edit { p ->
+            inScene(p, scene) { q -> com.pocketstudio.model.LinkedNotes.sync(q, q.withTrack(q.track(id).copy(notes = grown).sanitized()), id) }
+        }
+        val now = project.value.sceneView(scene)
+        (listOf(id) + com.pocketstudio.model.LinkedNotes.followers(now, id).map { it.id }).forEach {
+            if (playsNow(LiveSlots.INST + it, scene)) pushNotesNow(now.track(it).notes, it)
         }
     }
 
@@ -10023,18 +10073,34 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     internal var recordPositionForTest: Double? = null
 
     /**
-     * The scene each grid slot played before the engine's last scene swap, and that part's length
-     * in steps: a gesture heard before the swap but read after it goes there. Null: no swap since play.
+     * What each grid slot plays: its scene (-1: stopped), the steps its loop had already played when the
+     * part began ([SongPart.fromBars]), and how long the part or scene playing lasts, in steps.
      */
-    private var beforeSwap: Pair<IntArray, Int>? = null
+    private class SlotScenes(val scenes: IntArray, val from: IntArray, val steps: Int)
 
-    /** What each grid slot plays now (-1: stopped), and how long the part or scene playing lasts. */
-    private fun slotScenesNow(): Pair<IntArray, Int> {
-        val p = project.value
+    /**
+     * What the grid slots played before the engine's last scene swap: a gesture heard before the
+     * swap but read after it goes there. Null: no swap since play.
+     */
+    private var beforeSwap: SlotScenes? = null
+
+    /** The song part the engine plays (null: a scene on its own). */
+    private fun partHeard(): SongPart? {
         val ui = _sessionUi.value
-        val part = (ui.removed ?: p.song.getOrNull(ui.songIndex))?.takeIf { ui.songIndex >= 0 }
-        val heard = engineScene(p)
-        return IntArray(LiveSlots.COUNT) { s -> sceneOfSlot(p, s) ?: -1 } to (part?.let(p::partSteps) ?: p.sceneSteps(heard))
+        return (ui.removed ?: project.value.song.getOrNull(ui.songIndex))?.takeIf { ui.songIndex >= 0 }
+    }
+
+    /** The steps of its loop grid slot [slot] had already played when the part heard began on [scene] (« Fill à la fin »: 3 bars). */
+    private fun slotFrom(p: Project, slot: Int, scene: Int): Int {
+        val part = partHeard() ?: return 0
+        val key = LiveSlots.key(slot)
+        return if (part.sceneFor(key) == scene) part.fromBars(key) * p.stepsPerBar else 0
+    }
+
+    private fun slotScenesNow(): SlotScenes {
+        val p = project.value
+        val scenes = IntArray(LiveSlots.COUNT) { s -> sceneOfSlot(p, s) ?: -1 }
+        return SlotScenes(scenes, IntArray(LiveSlots.COUNT) { s -> slotFrom(p, s, scenes[s]) }, partHeard()?.let(p::partSteps) ?: p.sceneSteps(engineScene(p)))
     }
 
     /** The place a gesture is heard at, in sixteenths of the playing scene, or null when nothing is recorded (not armed, stopped). */
@@ -10059,17 +10125,19 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val pos = recordPosition() ?: return null
         val step = NoteClip.TICKS_PER_STEP
         val before = beforeSwap
-        val old = before?.first?.getOrNull(slot)?.takeIf { it >= 0 }
+        val old = before?.scenes?.getOrNull(slot)?.takeIf { it >= 0 }
         if (pos < -0.5 && before != null && old != null) {
             val ticks = loopTicks(old).coerceAtLeast(1).toLong()
-            return old to Math.floorMod(((before.second + pos) * step).toLong(), ticks).toInt()
+            return old to Math.floorMod(((before.from[slot] + before.steps + pos) * step).toLong(), ticks).toInt()
         }
         val p = project.value
         val scene = sceneOfSlot(p, slot) ?: engineScene(p)
         // Before the first step (end of the count-in, or the latency pulling a note played on the
         // "1" just before it): up to a sixteenth early lands on the "1", earlier is not recorded.
-        if (pos < 0) return if (pos >= -EARLY_STEPS) scene to 0 else null
-        return scene to Math.floorMod((pos * step).toLong(), loopTicks(scene).coerceAtLeast(1).toLong()).toInt()
+        if (pos < -EARLY_STEPS) return null
+        // C18T-80: a part that carries on inside its loop (« Fill à la fin ») is heard from there.
+        val heard = slotFrom(p, slot, scene) + pos.coerceAtLeast(0.0)
+        return scene to Math.floorMod((heard * step).toLong(), loopTicks(scene).coerceAtLeast(1).toLong()).toInt()
     }
 
     /** [p] with [edit] made in scene [scene] (shown or not), the scene shown kept. */
@@ -10086,13 +10154,15 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun recordNoteOn(pitch: Int, velocity: Float) {
         val id = track
         if (_noteTake.value != null && _recording.value) takeKeys++
+        if (_recording.value) heldKeys[pitch] = (heldKeys[pitch] ?: 0) + 1
         val at = recordAt(LiveSlots.INST + id) { clipTicks(id, it) }
         if (at == null) {
             takeDropped { "key $pitch: ${whyNotRecorded()}" }
             return
         }
-        // The same key again while the pedal held the one before: that one ends here.
-        if (sustained.remove(pitch)) writeNoteOff(pitch)
+        // The same note again while the pedal or another key held the one before: that one ends here.
+        sustained.remove(pitch)
+        writeNoteOff(pitch)
         heldNotes[pitch] = HeldNote(at.second, velocity, id, at.first)
     }
 
@@ -10127,6 +10197,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun recordNoteOff(pitch: Int) {
+        val down = (heldKeys.remove(pitch) ?: 0) - 1
+        if (down > 0) {
+            heldKeys[pitch] = down
+            return
+        }
         if (sustainDown && pitch in heldNotes) {
             sustained += pitch
             return
@@ -10150,7 +10225,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // again on a later pass of the loop (within half a sixteenth) replaces the one before.
         val at = Math.floorMod(start, ticks)
         val length = maxOf(step / 2, Math.floorMod(end - start, ticks).let { if (it == 0 && end != start) ticks else it })
-        val note = Note(at, minOf(length, NoteClip.MAX_TICKS), pitch, velocity)
+        // As the clean-up of the clip leaves it: « Refaire » finds it again by what it is.
+        val note = Note(at, minOf(length, NoteClip.MAX_TICKS), pitch, velocity.coerceIn(0.05f, 1f))
         val near = { n: Note -> n.pitch == pitch && kotlin.math.abs(n.playedStart - at).let { d -> minOf(d, ticks - d) } < step / 2 }
         // Notes there before the take that this one replaces: kept aside for « Refaire » (not the take's own).
         if (_noteTake.value != null) {
@@ -10173,10 +10249,16 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** A pad hit while recording becomes a step of the drum loop (nearest sixteenth) of the scene heard. */
     private fun recordPad(lane: Int, velocity: Float) {
-        fun steps(scene: Int) = project.value.sceneView(scene).drums.steps
+        // C18T-80: a pad with its own loop is written in that loop, where it is heard.
+        fun steps(scene: Int) = project.value.sceneView(scene).drums.let { it.lanes[lane].loopSteps(it.steps) }.coerceAtLeast(1)
         val (scene, tick) = recordAt(LiveSlots.DRUMS) { steps(it) * NoteClip.TICKS_PER_STEP } ?: return
         val steps = steps(scene)
         val step = Math.floorMod(Math.round(tick.toDouble() / NoteClip.TICKS_PER_STEP).toInt(), steps)
+        // Inside a triplet the grid has no hit of its own there: the triplet stays, nothing is written nor counted.
+        if (project.value.sceneView(scene).drums.lanes[lane].covering(step) != null) {
+            takeCovered = true
+            return
+        }
         val old = project.value.sceneView(scene).drums.lanes[lane].hits[step]
         val fresh = old == null
         // A hit there before the take: its strength kept aside for « Refaire » (not one the take added).
@@ -10225,7 +10307,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             liveNoteTaken(track, pitch, velocity)
         } else {
             if (acidKeyOff(pitch)) return
-            playedNoteOff(track, pitch)
+            playedNoteOff(midiKeyTrack[pitch] ?: track, pitch)
             recordNoteOff(pitch)
             liveNoteReleased(midiKeyTrack.remove(pitch) ?: track, pitch)
         }
@@ -10234,6 +10316,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** Safety net: releases every synth voice (leaving the synth tab or the app). */
     fun synthAllOff() {
         keysDown.clear()
+        // C18T-80: silent from here, so ended in the take too; no key stays counted as down.
+        heldKeys.clear()
+        sustained.clear()
+        heldNotes.keys.toList().forEach(::writeNoteOff)
         if (NativeEngine.isAvailable) NativeEngine.synthAllOff()
     }
 
@@ -10300,6 +10386,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private var takeAcidRecord = false
     /** Keys pressed during the take, and those it could not keep with why (the first few): its journal line. */
     private var takeKeys = 0
+    /** The take played a hit inside a triplet already there, which plays it. */
+    private var takeCovered = false
     private val takeDrops = ArrayList<String>()
 
     /**
@@ -10334,6 +10422,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         takeGestures.clear()
         _takeCanUndo.value = false
         takeKeys = 0
+        takeCovered = false
         takeDrops.clear()
         takeStartProject = project.value
         // The metronome during the take (Réglages › Son), given back as it was at its end.
@@ -10394,6 +10483,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (notes == 0 && takeHits.isEmpty() && !moves) {
             // Nothing played: no card to answer, a short line where the take was (not a window).
             _noteTake.value = null
+            if (takeReplacedHits.isNotEmpty() || takeCovered) {
+                // C18T-80: hits were played, all on hits already there: said so, not « Rien n'a été joué ».
+                _notice.value = tr("Ta prise n'a ajouté aucun coup : la grille avait déjà ceux que tu as joués.")
+                com.pocketstudio.app.report.Journal.action("Prise sans coup neuf")
+                return
+            }
             _takeEmpty.value = true
             // Audit ultra round 1 (n° 31, seat C c): said a moment, then gone (it stayed on every screen).
             takeEmptyJob?.cancel()
@@ -10412,7 +10507,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * staying on a part). Notes spread over several parts (the take crossed a part change): the screen stays.
      */
     private fun showTheTakesPart() {
-        val scenes = takeNotes.filterValues { it.isNotEmpty() }.keys.map { it.first }.toSet()
+        val scenes = takeNotes.filterValues { it.isNotEmpty() }.keys.map { it.first }.toSet() + takeHits.map { it.first }
         val only = scenes.singleOrNull() ?: return
         if (only != project.value.scene && only in project.value.allScenes.indices) showSceneToEdit(only)
     }
@@ -10420,6 +10515,37 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** « Garder »: the take stays as it is (it already is in the project); the card goes. */
     fun keepNoteTake() {
         if (_noteTake.value?.phase == com.pocketstudio.app.record.TakePhase.DONE) _noteTake.value = null
+    }
+
+    /** The song shown is another one (a version put back): the take before it has nothing to redo or take out there. */
+    private fun dropTakeCard() {
+        keepNoteTake()
+        takeNotes = HashMap()
+        takeHits = ArrayList()
+        takeReplaced = HashMap()
+        takeReplacedHits = HashMap()
+    }
+
+    /** The tracks of [before] that are no longer there (↶, ↷, a version put back). */
+    private fun forgetGoneTracks(before: Project) {
+        val left = project.value.instrumentTracks.map { it.id }
+        before.instrumentTracks.forEach { if (it.id !in left) forgetPlayedOn(it.id) }
+    }
+
+    /**
+     * Track [id] goes: its number may come back on a new track, so nothing played on it is kept for later
+     * (« Garder », and the take's « Refaire » or « Enlever »). The take keeps what it wrote elsewhere.
+     */
+    private fun forgetPlayedOn(id: Int) {
+        nowToKeep(keys = played.forgetTrack(id) && _canKeepKeys.value, pads = _canKeepPads.value)
+        heldNotes.values.removeAll { it.track == id }
+        takeReplaced.keys.removeAll { it.second == id }
+        takeGestures.removeAll { it is TakeGesture.Key && it.id == id }
+        if (!takeNotes.keys.removeAll { it.second == id }) return
+        val ui = _noteTake.value ?: return
+        if (ui.running) return takeCounted()
+        if (takeNotes.values.all { it.isEmpty() } && takeHits.isEmpty() && !ui.moves) return dropTakeCard()
+        _noteTake.value = ui.copy(notes = takeNotes.values.sumOf { it.size })
     }
 
     /** The take's notes [transform]ed where they are (one undo step, [key] gathers the strengths). */
@@ -10644,7 +10770,25 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Tests: the clock the memory reads, in sixteenths (null: the transport's or the wall's). */
     internal var playedClockForTest: Double? = null
-    private val wallOrigin = android.os.SystemClock.uptimeMillis()
+    private var wallAt = android.os.SystemClock.uptimeMillis()
+    private var wallSteps = 0.0
+    private var wallTempo = 0.0
+
+    /**
+     * The wall's clock while nothing plays, in sixteenths. C18T-80: a tempo change only counts from
+     * where it comes (what was played before stays where it was); [wallTempo] is the tempo since [wallAt].
+     */
+    @Synchronized  // the cell's microphone reads it from its own thread
+    private fun wallClock(): Double {
+        val now = android.os.SystemClock.uptimeMillis()
+        val tempo = project.value.tempoBpm
+        if (wallTempo != tempo) {
+            if (wallTempo > 0) wallSteps += (now - wallAt) / 1000.0 * wallTempo / 15.0
+            wallAt = now
+            wallTempo = tempo
+        }
+        return wallSteps + (now - wallAt) / 1000.0 * tempo / 15.0
+    }
 
     /** Where a key or pad is played on the memory's clock: the music's while it plays, else the wall's at the tempo. */
     private fun playedClock(): Double {
@@ -10653,7 +10797,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             val latencyMs = Metrics.streamInfo.value.outputLatencyMs.takeIf { it > 0 } ?: 0.0
             return NativeEngine.transportPosition() - latencyMs / 1000.0 * project.value.tempoBpm / 15.0
         }
-        return (android.os.SystemClock.uptimeMillis() - wallOrigin) / 1000.0 * project.value.tempoBpm / 15.0
+        return wallClock()
     }
 
     /**
@@ -10733,6 +10877,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         played.clear(keys, pads)
         nowToKeep(keys = _canKeepKeys.value && !keys, pads = _canKeepPads.value && !pads)
+        if (capture.hits.isNotEmpty() && hits.isEmpty() && added.values.all { it.isEmpty() }) {
+            // C18T-80: every hit was there already: said, no card to answer.
+            keepNoteTake()
+            _notice.value = tr("Ta prise n'a ajouté aucun coup : la grille avait déjà ceux que tu as joués.")
+            return
+        }
         // The track shown is the one whose loop the user sees; else the longest that grew.
         _keptLoop.value = grown[track] ?: grown.values.maxByOrNull { it.second }
         takeNotes = added
@@ -11368,7 +11518,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     val keepsRunningInBackground: Boolean get() = _transport.value.playing || _padsAlone.value
 
     init {
-        viewModelScope.launch { project.collect { restageIfEditingUpcoming(); loopOnEdit(it) } }
+        viewModelScope.launch { project.collect { wallClock(); restageIfEditingUpcoming(); loopOnEdit(it) } }
         // A project with more long effects than the engine holds (made elsewhere, or by hand): said at once.
         if (_notice.value == null) warnLongFxOverLimit()
         loadPadSamples()
@@ -11802,6 +11952,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         val move = tag as? SceneMove
         move?.let { followSceneMove(it::back) }
+        forgetGoneTracks(before)
         keepListenChoice()
         keepLiveSettings(before)
         followPlaybackAfterHistory(if (move != null) heard?.let(move::back) else heard, before.song)
@@ -11827,6 +11978,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val before = project.value
         val move = stepForward() as? SceneMove
         move?.let { followSceneMove(it::forward) }
+        forgetGoneTracks(before)
         keepListenChoice()
         keepLiveSettings(before)
         followPlaybackAfterHistory(if (move != null) heard?.let(move::forward) else heard, before.song)
@@ -13542,6 +13694,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         const val BUSY_TRACK_SOUND = "Préparation du son…"
         /** How early (sixteenths) a note played ahead of the first step still lands on it. */
         private const val EARLY_STEPS = 1.0
+        /** A key pressed up to this much before a Live take's first step starts with the take (it rounds there). */
+        private const val LIVE_EARLY_STEPS = 0.5
 
         /** The longest export whose M4A is decoded again to check its peak (an hour). */
         private const val MAX_CHECK_SECONDS = 3600.0

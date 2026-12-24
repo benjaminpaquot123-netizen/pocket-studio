@@ -68,7 +68,17 @@ mesure avant: base `5b1bf5b190`, 515 classes de l'appli (toutes celles dont le f
 
 mesure après: `a2810aa33c`, les mêmes 515 classes : 2 846 tests, 9 rouges, 565 sautés ; les 2 de plus sont corrigés par `0de589df89` et rejoués verts. `:project-model:test` entier sur `0de589df89` : 1 rouge, le même, message identique au caractère près.
 
-Aucune ligne « chemin » ni « corrige » : ce lot ne répare aucun défaut.
+Écrans dont le code a été déplacé, avec un test déjà là qui les traverse, vert avant et après (liste d'exemples ; la preuve large est le passage des 515 classes) :
+
+chemin: Morceau, partie qui joue coupée en deux | test: C18t79CouperEnLectureTest#cuttingThePartBehindThePlayheadDoesNotSendTheSongBack
+chemin: Accords, essais pendant que le morceau joue | test: C18t79AccordsEssayesTest#theSongMovesOnAfterASecondTry
+chemin: Pads, son remplacé puis ↶ | test: F43PadSoundChangeTest#aPadsNewSoundIsWornAndOneUndoStep
+chemin: Pad Live, son refusé dit sur la page (cassé par le découpage, puis réparé) | test: C18t77LeftoversTest#aRefusedSoundIsSaidOnThePageOnceTheSheetIsClosed
+chemin: Remix, retour de l'accueil au tableau | test: C18t77RemixHomeTest#backFromHomeTheBoardIsTheProjectsSong
+chemin: Remix joué en direct, passage posé sur une variation | test: C18tN6LiveRemixTest#theCellPutOnAVariationIsTheOnePlayed
+chemin: Batterie, 808 posée avec des pas | test: C18t21DrumKitTest#theBassOf808IsNotSilencedWithoutAWord
+
+Aucune ligne « corrige » : ce lot ne répare aucun défaut.
 
 ## Code déplacé identique : la preuve
 Un script découpe l'ancien `RhythmViewModel.kt` et les nouveaux fichiers en fonctions, retire ce que le déplacement impose (`private` devenu `internal`, récepteur `RhythmViewModel.`, suffixe `Body`, retrait, `::x` devenu `this::x`, `this@RhythmViewModel` devenu `this@makeStemBoardHost`) et compare chaque corps.

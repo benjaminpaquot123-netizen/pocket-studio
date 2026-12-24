@@ -582,7 +582,37 @@ class StemBoardRouter(
     override fun savedCuts(setId: String, frames: Long): com.pocketstudio.model.SongCuts =
         host.project().songCuts.sanitized(setId, frames)
 
-    override fun saveCuts(cuts: com.pocketstudio.model.SongCuts) = host.saveCuts(cuts)
+    override fun saveCuts(cuts: com.pocketstudio.model.SongCuts) {
+        val store = host.cutShelf()
+        if (store != null && !hearsUnsaved) {
+            hearsUnsaved = true
+            // The shelf outlives this router: it never holds it back.
+            val me = java.lang.ref.WeakReference(this)
+            store.onUnsaved = { why -> me.get()?.sayUnsaved(why) }
+            // The gesture that found out came just before: said now.
+            store.unsaved.value?.let { sayUnsaved(it.why) }
+        }
+        host.saveCuts(cuts)
+    }
+
+    private var hearsUnsaved = false
+
+    /** C18-remix-25: the pieces just cut are not kept: said on the cut screen at once, after what it was saying. */
+    private fun sayUnsaved(why: com.pocketstudio.model.SaveRefusal) {
+        _state.update { it.copy(message = listOfNotNull(keptAside(it.message), unsavedSaid(why)).joinToString("\n")) }
+    }
+
+    /** What a finished send says, and that the pieces are not kept while they are not: its news never covers that. */
+    private fun withUnsaved(message: String?): String? {
+        val why = host.cutShelf()?.unsaved?.value?.why ?: return message
+        return listOfNotNull(keptAside(message), unsavedSaid(why)).joinToString("\n")
+    }
+
+    /** [message] without what [sayUnsaved] put in it; null when nothing else is said. */
+    private fun keptAside(message: String?): String? {
+        val told = com.pocketstudio.model.SaveRefusal.entries.map { unsavedSaid(it) }
+        return message?.lines()?.filter { it !in told }?.joinToString("\n")?.ifEmpty { null }
+    }
 
     override fun cutShelf(): CutShelfStore? = host.cutShelf()
 
@@ -709,14 +739,14 @@ class StemBoardRouter(
                             _state.update { it.copy(message = null, placed = null) }
                             route(sel, dest)
                             work?.join()
-                            _state.value.message?.let { if (it !in said) said += it }
+                            keptAside(_state.value.message)?.let { if (it !in said) said += it }
                         }
                         if (left.isNotEmpty()) ask(left)
                     } finally {
                         // Tour 7 lot 2 D6: a silent piece among placed ones is not said as « rien n'a été posé ».
                         val silent = tr("Ce bout de la piste est muet : rien n'a été posé.")
                         val shown = if (said.any { it != silent }) said - silent else said
-                        _state.update { it.copy(busy = null, message = shown.joinToString("\n").ifEmpty { null }, placed = null) }
+                        _state.update { it.copy(busy = null, message = withUnsaved(shown.joinToString("\n").ifEmpty { null }), placed = null) }
                         batch = null
                     }
                 }
@@ -869,7 +899,7 @@ class StemBoardRouter(
                 com.pocketstudio.app.report.AppLog.add("Tableau des pistes : échec (${e.message})")
                 tr("Ça n'a pas marché : %s", e.message ?: e.javaClass.simpleName)
             }
-            _state.update { it.copy(busy = null, message = said ?: it.message) }
+            _state.update { it.copy(busy = null, message = withUnsaved(said ?: it.message)) }
             work = null
         }
     }

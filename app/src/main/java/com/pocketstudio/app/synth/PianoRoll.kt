@@ -91,6 +91,7 @@ import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.pillColors
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collectLatest
 
 data class PianoRollActions(
@@ -316,6 +317,24 @@ private const val MIN_STEP = 1.2f
 private const val MAX_ROW = 40f
 private const val MIN_ROW = 5f
 /** Tour 9, D06: fewer rows than this in sight above the tutorial's panel, the page brings the grid up. */
+/** A note's length until one is chosen, in steps: 1/8. */
+private const val SHORT_LENGTH = 2
+
+/**
+ * Lot T18-10 (V2-143): the rows' height (dp) that shows every one of [pitches], a row free above and under them, in the
+ * part of the grid in sight ([from] to [to], dp from its top, the grid [tall] high); null when there is none: the rows
+ * would be too thin, or the grid cannot scroll them there.
+ */
+internal fun rowToFrame(pitches: List<Int>, from: Float, to: Float, tall: Float): Float? {
+    val top = pitches.maxOrNull() ?: 84
+    val bottom = pitches.minOrNull() ?: 63
+    val row = ((to - from) / (top - bottom + 3)).coerceAtMost(MAX_ROW)
+    if (row < MIN_ROW) return null
+    val high = maxOf(HIGH, top)
+    val rows = high - minOf(LOW, bottom) + 1
+    val scroll = ((high - top - 1) * row - from).coerceIn(0f, (rows * row - tall).coerceAtLeast(0f))
+    return row.takeIf { (high - top) * row - scroll >= from - 0.5f && (high - bottom + 1) * row - scroll <= to + 0.5f }
+}
 private const val FEW_ROWS = 4
 /** Below this row height the keys are not named (their text would not fit): the C's lines stay. */
 private const val NAMED_ROW = 12f
@@ -546,6 +565,10 @@ fun PianoRoll(
         // a short loop filling a tablet's width.
         // Lot « tuto-flèches » (seat H a): down to [FIT_STEP] so that the bar really fits a 360 dp phone (18 dp a sixteenth
         // left its last one cut at the edge: the bar's last dotted note half out of the frame, a wrong note put beside it).
+    // The line, the bar numbers and the grid together, for the page to bring them up.
+    val rollBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    var rollBoxTall by remember { mutableIntStateOf(0) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
         val defaultStep = (viewWidth / barSteps).coerceIn(FIT_STEP, ZOOMS[1].value)
         val stepWidth = maxOf(if (stepDp > 0f) stepDp else defaultStep, viewWidth / clip.steps).coerceAtMost(MAX_STEP).dp
         // A whole number of pixels a row: the keys (one box a row) and the grid's rows (drawn) stay in line at any zoom.
@@ -600,19 +623,28 @@ fun PianoRoll(
                     val pitches = (clip.notes + hints).map { it.pitch }
                     stepDp = (viewWidth / clip.steps).coerceAtMost(MAX_STEP)
                     val span = if (pitches.isEmpty()) 24 else pitches.max() - pitches.min() + 3
-                    rowDp = (gridHeight.value / span).coerceIn(MIN_ROW, MAX_ROW)
+                    // Lot T18-10 (V2-143: « Je touche « Tout voir » : toutes mes notes tiennent à l'écran. »): in the rows the page
+                    // shows now, not in the whole grid's height (its bottom under the page's edge). Too few of them, the page
+                    // brings the whole grid up instead, and the notes are framed again once it stands still.
+                    val row = rollSight.value?.let { with(density) { rowToFrame(pitches, it.start.toDp().value, it.endInclusive.toDp().value, gridHeight.value)
+                        // A whole number of pixels, never rounded up: many rows would pass the edge.
+                        ?.let { dp -> maxOf(MIN_ROW, kotlin.math.floor(dp.dp.toPx() + 0.01f).toDp().value) } } }
+                    rowDp = row ?: (gridHeight.value / span).coerceIn(MIN_ROW, MAX_ROW)
+                    if (row == null && !tutoOn) scope.launch { rollBring.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, rollBoxTall.toFloat())) }
                     zoomAnchor.value = null
                     fitAll++
                 }
                 // P1: « Notes » asked for every note played: framed when some are past the first bar (one bar is the default).
                 LaunchedEffect(frameAllAsked) {
                     if (!frameAllAsked) return@LaunchedEffect
-                    if (clip.notes.any { it.start + it.length > barTicks }) frameAll()
+                    if (clip.notes.any { it.start + it.length > barTicks }) { frameAll(); openedFit = fitAll }
+                val density = LocalDensity.current
+                var openedFit by remember { mutableIntStateOf(-1) }
                     framed()
                 }
                 FilterChip(
                     selected = false,
-                    onClick = frameAll,
+                    onClick = { frameAll(); openedFit = fitAll },
                     label = { Text(tr("Tout voir"), maxLines = 1, softWrap = false) }, colors = chipColors,
                     modifier = Modifier.testTag("roll_fit"),
                 )
@@ -622,6 +654,23 @@ fun PianoRoll(
                     TextButton(onClick = { zoomTime(1 / 1.5f) }, enabled = stepWidth.value > minOf(MIN_STEP, viewWidth / clip.steps) + 0.01f, modifier = Modifier.testTag("zoom_out").named(tr("Dézoomer"))) { Text("−") }
                     // The level between − and +, so the gap between them means something.
                     if (tablet) Text(com.pocketstudio.model.i18n.percent((stepWidth.value / ZOOMS[1].value * 100).roundToInt()), style = MaterialTheme.typography.labelLarge,
+                // Lot T18-10 (V2-131, V2-143): framed before the page came to rest (the notes just opened, the grid brought
+                // up): once more when it has, only if notes are left out and nothing was zoomed since.
+                LaunchedEffect(openedFit) {
+                    if (openedFit < 0) return@LaunchedEffect
+                    val put = rowDp
+                    var seen: ClosedFloatingPointRange<Float>? = null
+                    for (look in 0 until 8) {
+                        seen = rollSight.value
+                        kotlinx.coroutines.delay(250)
+                        if (seen != null && seen == rollSight.value) break
+                    }
+                    val now = seen ?: return@LaunchedEffect
+                    if (rowDp != put || fitAll != openedFit) return@LaunchedEffect
+                    val pitches = clipNow.notes.map { it.pitch }
+                    val needed = if (pitches.isEmpty()) 0f else (pitches.max() - pitches.min() + 2) * with(density) { put.dp.toPx() }
+                    if (needed > now.endInclusive - now.start + 1f) frameAll()
+                }
                         color = Neon.TextSecondary, modifier = Modifier.testTag("zoom_level"))
                     TextButton(onClick = { zoomTime(1.5f) }, enabled = stepWidth.value < MAX_STEP - 0.01f, modifier = Modifier.testTag("zoom_in").named(tr("Zoomer"))) { Text("+") }
                 }
@@ -779,8 +828,6 @@ fun PianoRoll(
             // touch on the line did nothing (it waits for rows in sight). Each step, and each touch on the line while
             // fewer than [FEW_ROWS] rows are in sight, the line, the bar numbers and the grid come up above the panel.
             val spotsHere = com.pocketstudio.app.learn.LocalSpots.current
-            val rollBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
-            var rollBoxTall by remember { mutableIntStateOf(0) }
             val lineAsks = com.pocketstudio.app.tuto.TutoHints.focus
             // Tour 11, G1: the panel opened again (or its room changed) is a new look: the rows come up above it too.
             val panelAt = com.pocketstudio.app.tuto.TutoHints.panelTop.let { if (it == Float.MAX_VALUE) -1 else (it / 16f).toInt() }
@@ -1349,7 +1396,7 @@ private fun Grid(
         androidx.compose.runtime.withFrameNanos { }
         hScroll.scrollTo(0)
         val top = (clip.notes + hints).maxOfOrNull { it.pitch }
-        vScroll.scrollTo(if (top == null) ((high - 76) * rowPx).roundToInt() else ((high - top - 1).coerceAtLeast(0) * rowPx).roundToInt())
+        vScroll.scrollTo(if (top == null) ((high - 76) * rowPx).roundToInt() else ((high - top - 1) * rowPx - (sight?.value?.start ?: 0f)).roundToInt().coerceAtLeast(0))
     }
     LaunchedEffect(lit) { if (lit != null) { kotlinx.coroutines.delay(2600); lit = null } }
     // ANIM-8: the lit note's ring beats from a loop of its own, drawn on a layer of its own (below).

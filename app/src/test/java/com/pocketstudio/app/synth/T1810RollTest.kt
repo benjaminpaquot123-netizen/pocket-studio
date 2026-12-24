@@ -88,7 +88,7 @@ class T1810RollTest {
         setHarmony = { harmony = it },
     )
 
-    private fun idle() = repeat(8) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(60)); compose.waitForIdle() }
+    private fun idle() = repeat(8) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(60)); compose.mainClock.advanceTimeBy(120); compose.waitForIdle() }
     private fun count(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().size
     private fun has(words: String) = compose.onAllNodes(hasText(words), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun said(words: String) = compose.onAllNodes(hasText(words, substring = true), useUnmergedTree = true).fetchSemanticsNodes().size
@@ -255,15 +255,27 @@ class T1810RollTest {
     @Config(qualifiers = "w600dp-h800dp-port-hdpi")
     fun toutVoirFramesInThePartOfTheGridInSight() = toutVoir(chords)
 
+    /** The rows' height for the part of the grid in sight: every note in it, or none said. */
+    @Test
+    fun theRowsAreFramedOnlyWhereTheGridCanScrollThem() {
+        // 13 rows (57 to 67, one free above and under) in 260 dp.
+        assertEquals(20f, rowToFrame(listOf(57, 67), 0f, 260f, 400f)!!, 0.01f)
+        assertEquals("too thin", null, rowToFrame(listOf(30, 90), 0f, 100f, 400f))
+        assertEquals("the whole grid fits: no scrolling to the notes", null, rowToFrame(listOf(57, 67), 0f, 82f, 560f))
+        assertEquals("never taller than the tallest rows", 40f, rowToFrame(listOf(72), 0f, 400f, 400f)!!, 0.01f)
+    }
+
     /** V2-072: a bar filled only on its first half, chosen by its number, is a bar all the same. */
     @Test
     fun aHalfFilledBarChosenByItsNumberStartsAgainOnBarTwo() {
-        clips = mapOf(0 to NoteClip(32, listOf(Note(0, 2 * t, 72), Note(4 * t, 2 * t, 74))))
+        clips = mapOf(0 to NoteClip(64, listOf(Note(0, 2 * t, 72), Note(4 * t, 2 * t, 74))))
         roll()
         compose.onNodeWithTag("roll_bar_0", useUnmergedTree = true).performClick()
         idle()
         click("sel_duplicate")
         assertEquals(listOf(0, 4, 16, 20), clip.notes.map { it.start / t }.sorted())
+        click("sel_duplicate")
+        assertEquals("the copy copied: bar 3", listOf(0, 4, 16, 20, 32, 36), clip.notes.map { it.start / t }.sorted())
     }
 
     /** V2-072 by the button: the bar chosen by its number, « Dupliquer ». */

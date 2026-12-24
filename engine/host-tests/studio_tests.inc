@@ -626,12 +626,15 @@ void testKitV3() {
 
 }  // namespace studio_tests
 
+#include "c18t_62_tests.inc"
+
 namespace studio_tests {
 
 // Sampled kits: velocity layers and round robin on a pad, the replaced sounds kept alive while
 // they ring (ASan), a base sound clearing the layers, and the round robin from the transport's
 // start (an export plays the take's layers).
 void testPadLayers() {
+    testLayersOfATrimmedPad();
     auto tone = [](float level) {
         std::vector<float> x(4800);
         for (size_t i = 0; i < x.size(); ++i) x[i] = level;

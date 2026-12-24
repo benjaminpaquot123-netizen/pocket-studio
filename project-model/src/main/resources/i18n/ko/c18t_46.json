@@ -1,1 +1,8 @@
-{}
+{
+  "Où le poser ?": "어디에 놓을까요?",
+  "À sa place dans la chanson": "곡 속 원래 자리에",
+  "À leur place dans la chanson": "곡 속 각자의 원래 자리에",
+  "Là où joue le morceau": "지금 재생 중인 위치에",
+  "%1$d bouts sur la nouvelle piste audio « %2$s », à partir de la mesure %3$d.": "%1$d개를 새 오디오 트랙 \"%2$s\"에 %3$d마디부터 놓았어요.",
+  "Champ pour chercher un style": "스타일 검색란"
+}

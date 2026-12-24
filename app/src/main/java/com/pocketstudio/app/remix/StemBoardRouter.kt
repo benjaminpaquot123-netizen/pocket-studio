@@ -483,6 +483,15 @@ class StemBoardRouter(
     private fun sameBounds(a: StemSelection, b: StemSelection) =
         a.setId == b.setId && a.stem == b.stem && a.startFrame == b.startFrame && a.endFrame == b.endFrame
 
+    /** V1-147: the step [sel] is heard at when the project plays its own song; null when it plays another one, or none. */
+    internal fun placeOf(sel: StemSelection): Int? {
+        val p = host.project()
+        return if (p.remix.setId != sel.setId || p.tempoBpm <= 0) null else StemRouting.stepOf(p, sel)
+    }
+
+    /** V1-147: the step the song plays now, null when it does not. */
+    internal fun songStep(): Int? = host.songStepNow().takeIf { it >= 0 }
+
     /**
      * The live pad [sel] already sits on (C18-remix-20: still holding that very sound) and its name, or null. What the
      * shelf kept of the piece's pads counts too (C18-remix-172: the app started again), but not a sound known here to
@@ -818,7 +827,7 @@ class StemBoardRouter(
                 if (p.addAudioTrack() == null) return say(tr("Les huit pistes audio sont prises : vide-en une ou pose le son sur un pad."))
                 val tracks = p.audioTracks.map { it.name }
                 val name = pieceName(pieces.first(), tracks, InstrumentTrack.MAX_NAME) ?: StemRouting.nextName(tracks, french).take(InstrumentTrack.MAX_NAME)
-                val step = StemRouting.stepOf(p, pieces.first())
+                val step = (dest.atStep ?: StemRouting.stepOf(p, pieces.first())).coerceAtLeast(0)
                 launchWork(tr("%s vers une piste audio…", label)) {
                     var bpm = 0.0
                     var ratio = 1.0
@@ -840,7 +849,7 @@ class StemBoardRouter(
                             com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.TRACK, part = partAt(p, step + Math.round(after * p.tempoBpm / 15.0).toInt())),
                         )
                     }
-                    StemRouting.piecesSaid(p, pieces.size, DefaultNames.shown(name), step)
+                    StemRouting.piecesSaid(p, pieces.size, DefaultNames.shown(name), step, own = step == StemRouting.stepOf(p, pieces.first()))
                 }
             }
             is StemDestination.Mine -> {
@@ -1122,8 +1131,9 @@ object StemRouting {
         else tr("« %1\$s » est sur une nouvelle piste audio, à la mesure %2\$d, dans « %3\$s ».", name, bar, label)
     }
 
-    /** As [trackSaid], for [count] pieces joined at their place on one new track: where the first one is. */
-    fun piecesSaid(p: Project, count: Int, name: String, step: Int): String {
+    /** As [trackSaid], for [count] pieces joined on one new track: where the first one is; [own]: at their place in the song. */
+    fun piecesSaid(p: Project, count: Int, name: String, step: Int, own: Boolean = true): String {
+        if (!own) return tr("%1\$d bouts sur la nouvelle piste audio « %2\$s », à partir de la mesure %3\$d.", count, name, step / p.stepsPerBar.coerceAtLeast(1) + 1)
         val part = com.pocketstudio.model.RemixVoice.partAt(p, step)
         if (part < 0) return tr("%1\$d bouts sur la nouvelle piste audio « %2\$s », à leur place dans la chanson.", count, name)
         val bar = step / p.stepsPerBar.coerceAtLeast(1) + 1

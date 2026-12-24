@@ -1202,6 +1202,7 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
     val sels = model.toSend()
     val busy = work.value.busy
     var again by remember { mutableStateOf<List<StemSelection>?>(null) }
+    var placing by remember { mutableStateOf<List<StemSelection>?>(null) }
     // A2: whatever is sent is in the workshop, and « Un bout » sent makes room for another.
     fun send(those: List<StemSelection>, dest: StemDestination) {
         CutVisits.sending(actions)
@@ -1215,6 +1216,7 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
             onDismiss = { again = null },
         )
     }
+    placing?.let { those -> SongPlaceDialog(actions, those, onPick = { placing = null; send(those, it) }, onDismiss = { placing = null }) }
     Column(
         Modifier.fillMaxWidth().then(outer).clip(RoundedCornerShape(18.dp)).background(Neon.Surface)
             .padding(horizontal = 12.dp, vertical = 10.dp).testTag("cut_send"),
@@ -1252,7 +1254,10 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
                 if (CutVisits.onPads(actions, sels)) again = sels
                 else { CutVisits.sentToPads(actions, sels); send(sels, StemDestination.Pad()) }
             }
-            Send(Icons.Filled.ViewDay, tr("Dans le morceau"), "cut_to_track", enabled) { send(sels, StemDestination.Track()) }
+            Send(Icons.Filled.ViewDay, tr("Dans le morceau"), "cut_to_track", enabled) {
+                // V1-147: where, asked first.
+                if (CutVisits.asksPlace(actions)) placing = sels else send(sels, StemDestination.Track())
+            }
             Send(Icons.Filled.ViewStream, tr("Dans le Live"), "cut_to_live", enabled) { send(sels, StemDestination.Live) }
         }
     }

@@ -47,6 +47,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material.icons.filled.PlayArrow
@@ -251,7 +252,7 @@ private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions
                         onClick = { searching = !searching },
                         modifier = Modifier.testTag("wizard_style_search_open").semantics { stateDescription = if (searching) tr("ouvert") else tr("fermé") },
                     ) {
-                        Icon(Icons.Filled.Search, contentDescription = tr("Chercher un style"), tint = if (searching) Neon.Cyan else Neon.TextPrimary)
+                        Icon(Icons.Filled.Search, contentDescription = tr("Champ pour chercher un style"), tint = if (searching) Neon.Cyan else Neon.TextPrimary)
                     }
                 }
                 IconButton(
@@ -288,7 +289,7 @@ private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions
             }
             // Lot « tuto 5 » (Lucas): what went wrong is said at the top, never under the step's
             // long content, with the way out next to it.
-            ui.error?.let { message -> WizardError(message, retry = if (style != null && ui.step > 0) actions.create else null, busy = ui.creating) }
+            WizardError(ui.error, retry = if (style != null && ui.step > 0) actions.create else null, busy = ui.creating)
             // Audit ultra round 2 (n° 13, seat B a): each step opens at its top (its title, « Créer tout de suite »), never
             // scrolled as far as the step before was.
             val stepScroll = rememberScrollState()
@@ -346,7 +347,7 @@ private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions
             }
             }
             // V1-163: a download or a ▶ that failed, said at once on the page where it was touched, wherever it is scrolled.
-            packs.message?.let { WizardMessage(it, ui.current) }
+            WizardMessage(packs.message, ui.current)
             if (style != null && ui.step > 0) {
                 Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 12.dp, top = 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     OutlinedButton(onClick = actions.back, modifier = Modifier.weight(1f).testTag("wizard_back")) { Text(tr("Retour")) }
@@ -363,20 +364,28 @@ private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions
     }
 }
 
-/** Above « Retour » and « Suivant », out of the page that scrolls: nothing moves under the finger (V1-033, V1-163). */
+/**
+ * C18T-N6: a live region speaks when its words change, not when it appears: the assistant's two are always there, and while
+ * they have nothing to say they take no room and show nothing (one pixel high all the same: Android tells TalkBack nothing of
+ * a node without a size).
+ */
+private fun Modifier.silentRegion(): Modifier = layout { measurable, constraints ->
+    val p = measurable.measure(constraints.copy(minHeight = 1, maxHeight = 1))
+    layout(p.width, 0) { p.place(0, 0) }
+}
+
+/** Above « Retour » and « Suivant », out of the page that scrolls: nothing moves under the finger (V1-033, V1-163). Null: nothing to say. */
 @Composable
-private fun WizardMessage(message: String, step: StarterWizard.Step) {
+private fun WizardMessage(message: String?, step: StarterWizard.Step) {
     val tag = when (step) {
         StarterWizard.Step.Style -> "wizard_style_message"
         StarterWizard.Step.Mood -> "wizard_mood_message"
         else -> "wizard_message"
     }
-    Text(
-        message, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).clip(RoundedCornerShape(10.dp))
-            .background(Neon.Amber.copy(alpha = 0.15f)).heightIn(max = 140.dp).verticalScroll(rememberScrollState())
-            .padding(horizontal = 12.dp, vertical = 8.dp).testTag(tag).semantics { liveRegion = LiveRegionMode.Polite },
-    )
+    val box = if (message == null) Modifier.fillMaxWidth().silentRegion() else Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).clip(RoundedCornerShape(10.dp))
+        .background(Neon.Amber.copy(alpha = 0.15f)).heightIn(max = 140.dp).verticalScroll(rememberScrollState())
+        .padding(horizontal = 12.dp, vertical = 8.dp).testTag(tag)
+    Text(message.orEmpty(), color = Neon.Amber, style = MaterialTheme.typography.bodyMedium, modifier = box.semantics { liveRegion = LiveRegionMode.Polite })
 }
 
 /** What the first words and the space under them take together, when the page has it to spare. */
@@ -392,16 +401,15 @@ internal fun stylesFor(query: String): List<StarterWizard.Style> {
         .sortedBy { s -> if (starts(tr(s.name)) || starts(s.name)) 0 else if (has(tr(s.name)) || has(s.name)) 1 else 2 }
 }
 
-/** The assistant's error, at its top: the words, and « Réessayer » when the song can be made again. */
+/** The assistant's error, at its top: the words, and « Réessayer » when the song can be made again. Null: nothing to say ([silentRegion]). */
 @Composable
-private fun WizardError(message: String, retry: (() -> Unit)?, busy: Boolean) {
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
-            .background(Neon.Amber.copy(alpha = 0.15f)).padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(message, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).testTag("wizard_error").semantics { liveRegion = LiveRegionMode.Polite })
-        if (retry != null) {
+private fun WizardError(message: String?, retry: (() -> Unit)?, busy: Boolean) {
+    val box = if (message == null) Modifier.fillMaxWidth().silentRegion() else Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).clip(RoundedCornerShape(10.dp))
+        .background(Neon.Amber.copy(alpha = 0.15f)).padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp)
+    Row(box, verticalAlignment = Alignment.CenterVertically) {
+        val words = if (message == null) Modifier.weight(1f) else Modifier.weight(1f).testTag("wizard_error")
+        Text(message.orEmpty(), color = Neon.Amber, style = MaterialTheme.typography.bodyMedium, modifier = words.semantics { liveRegion = LiveRegionMode.Polite })
+        if (message != null && retry != null) {
             androidx.compose.material3.TextButton(onClick = retry, enabled = !busy, modifier = Modifier.testTag("wizard_retry")) { Text(tr("Réessayer")) }
         }
     }

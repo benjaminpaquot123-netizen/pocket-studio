@@ -1,1 +1,8 @@
-{}
+{
+  "Où le poser ?": "¿Dónde ponerlo?",
+  "À sa place dans la chanson": "En su lugar en la canción",
+  "À leur place dans la chanson": "En sus lugares en la canción",
+  "Là où joue le morceau": "Donde suena ahora la música",
+  "%1$d bouts sur la nouvelle piste audio « %2$s », à partir de la mesure %3$d.": "%1$d trozos en la nueva pista de audio \"%2$s\", desde el compás %3$d.",
+  "Champ pour chercher un style": "Campo para buscar un estilo"
+}

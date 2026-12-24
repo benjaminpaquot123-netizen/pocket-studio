@@ -1,6 +1,21 @@
-# Relecture neuve du lot C18T-05
+# Relecture neuve : lot C18T-05
 
-relu : 54cec2b4b255c80b500994ef4cc749a8aa31727d
+relu : a52ec4a0da09e96022df556e22905d40f14aed40
+
+## Relecture à la porte du paquet 50
+
+Lecture seule du code, aucun test joué par le relecteur.
+
+- Fusion : la tête du paquet (78bd264476) est bien absorbée. Seuls conflits : I18n.kt et des catalogues, résolus en gardant le côté rempli. Les 91 catalogues sont valides et ont les mêmes clés dans les 14 langues ; aucune phrase perdue.
+- Depuis l'ancienne relecture, hors fusion : des textes seulement, aucun code.
+- Code : les appels de la feuille de prise et du bouton de jeu suivent leurs nouvelles signatures ; rien d'ajouté dans le thread audio ; les sons des prises gardées restent protégés du ménage. La liste « fichiers: » est exacte.
+- Gêne : une prise peut se perdre si une autre est armée pendant un échec d'écriture.
+- Gêne ancienne : la longueur d'une brique ne passe que par 1, 2, 4, 8 et 16 mesures.
+- Détail : le manque de place est reconnu d'après le texte de l'erreur, ce qui est fragile ; l'annonce de limite n'est dite qu'une fois ; une clé orpheline reste dans padlive.json.
+- Dépôt public : aucun secret, audio, fichier binaire, nom de chanson, de pack ou de vendeur, ni lien symbolique trouvé.
+
+## Relecture d'avant l'absorption
+relu alors sur 54cec2b4b255c80b500994ef4cc749a8aa31727d
 
 Lecture du code seulement : aucun test lancé. A/ = `app/src/main/java/com/pocketstudio/app/`.
 
@@ -33,5 +48,7 @@ Lecture du code seulement : aucun test lancé. A/ = `app/src/main/java/com/pocke
 12. C18-live-121 : tenu, même loi que `Mixer.cpp:513-516`.
 13. C18-live-83 : tenu, avec les trouvailles 3 et 4.
 14. C18-live-82 : tenu, avec la trouvaille 5.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

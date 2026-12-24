@@ -55,8 +55,7 @@ Trois rouges hérités. Rejoués avec les six fichiers d'avant mes corrections (
 - `CountWordsTest#aCountedWordGoesThroughThePluralRule` : `StemBoardRouter.kt` et `CutScreen.kt`.
 
 tests: *C18tN2TunerTest *C18tN2MutedPadTest *C18tN2BricksFullTest *C18tN2PieceNameTest
-fichiers: project-model/src/main/kotlin/com/pocketstudio/model/WhatActs.kt project-model/src/main/kotlin/com/pocketstudio/model/FxPresets.kt app/src/main/java/com/pocketstudio/app/remix/SongImportSheet.kt app/src/main/java/com/pocketstudio/app/remix/WorkshopPieceSheet.kt app/src/main/java/com/pocketstudio/app/analysis/Spectrum.kt app/src/main/java/com/pocketstudio/app/mixer/SimpleMix.kt
-
+fichiers: project-model/src/main/kotlin/com/pocketstudio/model/WhatActs.kt project-model/src/main/kotlin/com/pocketstudio/model/FxPresets.kt app/src/main/java/com/pocketstudio/app/remix/SongImportSheet.kt app/src/main/java/com/pocketstudio/app/remix/WorkshopPieceSheet.kt app/src/main/java/com/pocketstudio/app/analysis/Spectrum.kt app/src/main/java/com/pocketstudio/app/mixer/SimpleMix.kt app/src/test/java/com/pocketstudio/app/analysis/C18tN2TunerTest.kt app/src/test/java/com/pocketstudio/app/mixer/C18tN2MutedPadTest.kt app/src/test/java/com/pocketstudio/app/remix/C18tN2BricksFullTest.kt app/src/test/java/com/pocketstudio/app/remix/C18tN2PieceNameTest.kt project-model/src/test/kotlin/com/pocketstudio/model/C18tN2ModelTest.kt
 ## Chemins
 
 chemin: Feuille d'import d'une chanson, plus aucune brique libre | test: C18tN2BricksFullTest#withoutRoomForThePartsTheSheetSaysSo

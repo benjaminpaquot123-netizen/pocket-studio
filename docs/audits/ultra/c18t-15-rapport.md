@@ -44,7 +44,7 @@ Mesuré sur `2c1bca83`, avant l'ajout de `C18t15ResultTest` (vert, joué seul ; 
 
 Captures regardées en entier (non commitées) : défi réussi à 360 dp, consigne sans pad « coup » à 130 % debout et couché, « Gros pads » à 320 et 360 dp.
 
-tests: --tests '*C18t15*' --tests 'com.pocketstudio.app.padlive.*' --tests '*Challenge*' --tests '*PartyMode*'
+tests: --tests '*C18t15*' --tests 'com.pocketstudio.app.padlive.*' --tests '*Challenge*' --tests '*LightsFramePaceTest' --tests '*StillPadsEverywhereTest'
 
 fichiers: app/src/main/java/com/pocketstudio/app/padlive/Challenge.kt, app/src/main/java/com/pocketstudio/app/padlive/PartyMode.kt, project-model/src/main/kotlin/com/pocketstudio/model/PadChallenge.kt, app/src/test/java/com/pocketstudio/app/padlive/C18t15ColourTest.kt, app/src/test/java/com/pocketstudio/app/padlive/C18t15ExampleTest.kt, app/src/test/java/com/pocketstudio/app/padlive/C18t15PartyTest.kt, app/src/test/java/com/pocketstudio/app/padlive/C18t15ResultTest.kt, app/src/test/java/com/pocketstudio/app/padlive/C18t15WordsTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t15ForgottenHitTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t15PaceTest.kt, docs/decisions/c18t-15.md, docs/audits/ultra/c18t-15-rapport.md, docs/audits/ultra/c18t-15-relecture.md
 

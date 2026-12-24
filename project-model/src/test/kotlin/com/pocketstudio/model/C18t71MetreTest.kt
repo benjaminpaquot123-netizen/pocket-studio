@@ -220,6 +220,7 @@ class C18t71MetreTest {
 
     // --- found by the fresh review: a beat worked on in the metre tried
 
+    private fun heard(p: Project) = p.drums.steps to p.drums.lanes.map { l -> l.hits.filterKeys { it < p.drums.steps } }
     private fun Project.drums(change: (DrumPattern) -> DrumPattern) = copy(drums = change(drums)).sanitized().saved()
 
     /** Kick on 1 and 3 taken to 5/4, a hit added on the fifth beat: trying another metre takes nothing from it. */
@@ -238,10 +239,9 @@ class C18t71MetreTest {
         repeat(1500) {
             val home = 2 + r.nextInt(6)
             var p = of(drums(0, 4, steps = home * 4)).metre(2 + r.nextInt(6))
-            repeat(1 + r.nextInt(5)) { p = p.drums { d -> d.toggle(r.nextInt(3), r.nextInt(d.steps)) } }
+            repeat(1 + r.nextInt(5)) { p = p.copy(drums = p.drums.toggle(r.nextInt(3), r.nextInt(p.drums.steps))).sanitized() }
             val here = p.beatsPerBar
             val back = List(1 + r.nextInt(3)) { 2 + r.nextInt(6) }.fold(p) { q, b -> q.metre(b) }.metre(here)
-            fun heard(q: Project) = q.drums.steps to q.drums.lanes.map { l -> l.hits.filterKeys { it < q.drums.steps } }
             assertEquals("from $home/4, worked on in $here/4", heard(p), heard(back))
         }
     }
@@ -272,5 +272,14 @@ class C18t71MetreTest {
     fun aHitWrittenInTheBarsAddedStays() {
         val p = of(drums(0, 8, 12)).metre(3).drums { it.withSteps(24) }.drums { it.toggle(1, 14) }
         assertEquals(hits(p), hits(p.drums { it.withSteps(12) }.drums { it.withSteps(24) }))
+    }
+
+    /** A damaged memory of the bars left out is dropped, the loop itself is read. */
+    @Test
+    fun aDamagedMemoryIsDropped() {
+        val d = of(drums(0, 8, 12)).metre(3).drums.withSteps(24)
+        val m = d.metreBefore!!
+        assertEquals(null, d.copy(metreBefore = m.copy(under = m.under.drop(1))).sanitized().metreBefore)
+        assertEquals(d.lanes, d.copy(metreBefore = m.copy(under = listOf(mapOf(9999 to Hit())))).sanitized().lanes)
     }
 }

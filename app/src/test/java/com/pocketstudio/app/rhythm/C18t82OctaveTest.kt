@@ -9,12 +9,7 @@ import com.pocketstudio.app.projects.CurrentProject
 import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
 import com.pocketstudio.engine.NativeEngine
-import com.pocketstudio.model.Note
-import com.pocketstudio.model.NoteClip
-import com.pocketstudio.model.Project
-import com.pocketstudio.model.ProjectStore
-import com.pocketstudio.model.SampledPatch
-import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.*
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -34,7 +29,13 @@ class C18t82OctaveTest {
     private class Sink : CommandSink {
         private var next = 1L
         @Volatile var root = Float.NaN
-        override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) { if (type == SAMPLE_PARAM && a == 0) root = value }
+        /** The same for every sound of the engine, by its number with the parameter (the layers' too). */
+        val roots = java.util.concurrent.ConcurrentHashMap<Int, Float>()
+        override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) {
+            if (type != SAMPLE_PARAM) return
+            if (a == 0) root = value
+            roots[a] = value
+        }
         override fun scheduleFrom(target: Long, frame: Long) = Unit
         override fun install(target: Long, kind: CommandSink.Install, index: Int, sample: Long) = Unit
         @Synchronized override fun sampleCreate(data: FloatArray, channels: Int, sampleRate: Int): Long = next++
@@ -102,6 +103,23 @@ class C18t82OctaveTest {
         val (kept, heard) = rootsAfter(60)
         assertEquals(57f, kept, 0.001f)
         assertEquals(kept, heard, 0.001f)
+    }
+
+    /** A sampled layer moved by the notes written: the engine follows too. */
+    @Test
+    fun aLayersOctaveIsHeardAsTheProjectKeepsIt() {
+        val sound = LayerSound(engine = InstrumentTrack.ENGINE_SAMPLED, sampled = SampledPatch(file = "basse.wav", name = "Basse", root = 57f))
+        val base = Project().addTrack("Deux")!!
+        val vm = open(base.withTrack(base.track(1).copy(layers = listOf(TrackLayer(sound)))), "basse.wav")
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1000))
+        assertTrue("the layer's root was never sent: ${sink.roots.filterKeys { it and 0xFFFF == 0 }} ${vm.project.value.track(1).layers.map { it.sound.engine to it.sound.sampled }}", 57f in sink.roots.values)
+        val number = sink.roots.entries.filter { it.value == 57f }.map { it.key }
+        vm.selectTrack(1)
+        vm.addNote(Note(0, 4 * NoteClip.TICKS_PER_STEP, 36))
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(500))
+        val moved: Float = vm.project.value.track(1).layers[0].sound.sampled.root
+        assertTrue("the project moved it: $moved", moved < 57f)
+        assertTrue("the engine plays with ${number.map { sink.roots[it] }}", number.any { sink.roots[it] == moved })
     }
 
     private val chords = NoteClip(16, listOf(60, 64, 67).map { Note(0, 96, it) })

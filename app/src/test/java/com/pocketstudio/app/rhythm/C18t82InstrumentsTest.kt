@@ -132,6 +132,14 @@ class C18t82InstrumentsTest {
         vm.dismissNotice()
         waitUntil("never read") { "pack-c" in read && vm.multiLoading.value.isEmpty() }
         idle(500)
-        assertTrue("nothing said", vm.notice.value != null)
+        assertTrue("nothing said: ${vm.notice.value}", "« pack-c »" in vm.notice.value.orEmpty())
+        // Said once: neither writing nor « Annuler » repeats it; chosen again, it is said again.
+        vm.dismissNotice()
+        vm.addNote(Note(0, 96, 60))
+        vm.undo()
+        idle(500)
+        assertEquals(null, vm.notice.value)
+        vm.useMultiInstrument("pack-c", "C", "Piano", id = 0)
+        waitUntil("not said again") { "« pack-c »" in vm.notice.value.orEmpty() }
     }
 }

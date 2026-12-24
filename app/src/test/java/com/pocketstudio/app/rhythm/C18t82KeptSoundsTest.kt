@@ -102,6 +102,47 @@ class C18t82KeptSoundsTest {
         assertEquals("Piano", vm.project.value.track(0).name)
     }
 
+    private val piano = InstrumentChoice(0, 0, "Piano à queue", "generaluser")
+    private fun name() = vm.project.value.track(0).name
+
+    /** A name typed by hand is never replaced, whatever sound comes. */
+    @Test
+    fun control_aNameTypedStays() {
+        vm.renameTrack(0, "Zorglub à moi")
+        vm.use808(0)
+        vm.selectInstrument(piano)
+        vm.applySynthPreset(SoundLibrary.SYNTH[0].sound, name = SoundLibrary.SYNTH[0].name)
+        vm.applyPlaits(SoundLibrary.PLAITS[0].sound, SoundLibrary.PLAITS[0].name)
+        assertEquals("Zorglub à moi", name())
+    }
+
+    /** The instrument left, the track still has the name the app gave it: the next sound's replaces it. */
+    @Test
+    fun aTrackNamedByAPianoSinceLeftTakesTheNextSoundsName() {
+        vm.selectInstrument(piano)
+        assertEquals("Piano à queue", name())
+        vm.selectInstrument(null)
+        assertEquals("nothing chosen: the name stays", "Piano à queue", name())
+        vm.applySynthPreset(SoundLibrary.SYNTH[0].sound, name = SoundLibrary.SYNTH[0].name)
+        assertEquals(SoundLibrary.SYNTH[0].name, name())
+    }
+
+    /** The kept sound deleted, the app opened again: the track it named still follows its next sound. */
+    @Test
+    fun aDeletedKeptSoundsNameIsStillTheAppsAfterReopening() {
+        vm.savePlaitsFavorite("Zorglub")
+        vm.applyPlaitsFavorite(0, confirmed = true)
+        assertEquals("Zorglub", name())
+        vm.deletePlaitsFavorite(0)
+        vm.flush()
+        idle(500)
+        val again = RhythmViewModel(app)
+        repeat(40) { if (again.project.value.track(0).name != "Zorglub") idle(100) }
+        assertEquals("the project came back", "Zorglub", again.project.value.track(0).name)
+        again.use808(0)
+        assertEquals(TrackKind.Bass808.trackName, again.project.value.track(0).name)
+    }
+
     private companion object {
         const val SYNTH_NOTE_ON = 16
     }

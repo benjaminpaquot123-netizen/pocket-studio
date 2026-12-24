@@ -3,7 +3,6 @@ package com.pocketstudio.app.rhythm
 import android.app.ActivityManager
 import android.app.Application
 import android.os.Looper
-import android.os.SystemClock
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.audio.FloatWav
 import com.pocketstudio.app.audio.Pcm
@@ -21,38 +20,19 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
-import org.robolectric.shadows.ShadowMediaCodec
 import java.io.File
 import java.io.RandomAccessFile
 import java.time.Duration
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.TimeUnit
 
 /** Lot C18T-82: what the search found, played again on the repaired screen model. */
 @RunWith(RobolectricTestRunner::class)
 class C18t82BanksTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
 
-    /** A phone's engine as far as a microphone take reads it; the first opening can be held by [gate]. */
+    /** A phone's engine that makes no sound. */
     private class Sink : CommandSink {
         private var next = 100L
-        @Volatile private var since = -1L
-        @Volatile var gate: CountDownLatch? = null
-        val opened = java.util.concurrent.CopyOnWriteArrayList<Long>()
-        val finished = java.util.concurrent.CopyOnWriteArrayList<Long>()
-
-        override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) {
-            if (target == 0L && type == 5) since = if (value > 0f) SystemClock.uptimeMillis() else -1L
-        }
-        override fun micStart(onStart: Boolean, seconds: Int, prerollFrames: Int): Long {
-            val handle = synchronized(this) { 7L + opened.size.also { opened += 7L + it } }
-            if (handle == 7L) gate?.await(20, TimeUnit.SECONDS)
-            return handle
-        }
-        override fun micStatus(handle: Long): FloatArray = floatArrayOf(0f, 0f, 0f)
-        override fun micFinish(handle: Long): FloatArray { finished += handle; return FloatArray(0) }
-        override fun sceneSwaps(): Int = 0
-        override fun playPosition(): Double = if (since < 0) -1.0 else (SystemClock.uptimeMillis() - since) * 8.0 / 1000
+        override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) = Unit
         override fun scheduleFrom(target: Long, frame: Long) = Unit
         override fun install(target: Long, kind: CommandSink.Install, index: Int, sample: Long) = Unit
         @Synchronized override fun sampleCreate(data: FloatArray, channels: Int, sampleRate: Int): Long = next++
@@ -69,12 +49,8 @@ class C18t82BanksTest {
 
     @After
     fun tearDown() {
-        sink.gate?.countDown()
-        // A microphone a defect left open (aTakeCancelledWhileTheMicrophoneOpensClosesIt) must not hold the tests after it.
-        sink.opened.forEach { TakeVault.app.discard(it) }
         repeat(10) { pass(50); Thread.sleep(5) }
         NativeEngine.sink = null
-        ShadowMediaCodec.clearCodecs()
         CurrentProject.set(app, RhythmViewModel.PROJECT_ID)
     }
 

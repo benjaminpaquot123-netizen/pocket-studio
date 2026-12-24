@@ -567,11 +567,33 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * the user typed stays.
      */
     // Round 3 (n° 26, seat C c): a role's name (« Mélodie », « Basse ») stays: the melody is still found as the melody.
-    private fun followingName(current: String, sound: String): String =
-        if (sound.isNotBlank() && !com.pocketstudio.model.DefaultNames.isRole(current) &&
-            (com.pocketstudio.model.DefaultNames.isDefault(current) || current in keptSoundNames())) sound.take(40) else current
+    private fun followingName(t: InstrumentTrack, sound: String): String {
+        val given = com.pocketstudio.model.DefaultNames.isDefault(t.name) || t.name in keptSoundNames() || t.name in givenNames() ||
+            t.name in listOfNotNull(t.sampled.name, t.instrument?.name, t.multi.name).map { it.take(NAME_MAX) }
+        if (sound.isBlank() || !given || com.pocketstudio.model.DefaultNames.isRole(t.name)) return t.name
+        return sound.take(NAME_MAX).also { rememberGiven(listOf(it)) }
+    }
 
-    private fun keptSoundNames(): Set<String> = _favorites.value.let { f -> (f.synth.map { it.name } + f.plaits.map { it.name }).toSet() }
+    private fun keptSoundNames(): Set<String> = keptNames(_favorites.value)
+
+    private fun keptNames(f: Favorites): Set<String> = (f.synth.map { it.name } + f.plaits.map { it.name }).toSet()
+
+    /**
+     * C18-rythme-133, 169: the names the app gave to tracks (a General MIDI instrument since left, a kept sound since
+     * deleted), the latest last: such a track still takes its next sound's name, the app closed and opened again included.
+     */
+    private fun givenNames(): List<String> = givenPrefs.getString(GIVEN_NAMES, null)?.split('\n').orEmpty()
+
+    private val givenPrefs get() = getApplication<Application>().getSharedPreferences("given_names", android.content.Context.MODE_PRIVATE)
+
+    private fun rememberGiven(names: Collection<String>) {
+        val fresh = names.map { it.replace('\n', ' ') }.filter { it.isNotBlank() && !com.pocketstudio.model.DefaultNames.isDefault(it) }
+        if (fresh.isEmpty()) return
+        val had = givenNames()
+        if (had.containsAll(fresh)) return
+        givenPrefs.edit().putString(GIVEN_NAMES, (had - fresh.toSet() + fresh).takeLast(GIVEN_MAX).joinToString("\n")).apply()
+    }
+
     fun dismissNotice() {
         _notice.value = null
         _noticeLengthen.value = null
@@ -1234,6 +1256,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         _selectedTrack.value = id
         NativeEngine.liveTrack = id
         movePlay(from, id)
+        if (followTrackBank()) showBank()
     }
 
     /**
@@ -1330,6 +1353,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         pushMixer()
         pushAutomation()
         releaseUnusedFonts()
+        freeMulti()
         AppLog.add("Piste supprimée : $name")
         saidDone(tr("Piste « %s » supprimée.", com.pocketstudio.model.DefaultNames.shown(name)))
     }
@@ -1351,6 +1375,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         pushMixer()
         pushAutomation()
         releaseUnusedFonts()
+        freeMulti()
         AppLog.add("Première piste supprimée : $name")
         saidDone(tr("Piste « %s » supprimée.", com.pocketstudio.model.DefaultNames.shown(name)))
     }
@@ -1400,7 +1425,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         pushInstrument(p)
         for (id in 0 until InstrumentTrack.MAX) pushLayers(p, id)
-        if (p === project.value) loadMultiBanks()
+        if (p === project.value) {
+            // The memory first: an instrument no track plays any more leaves its room to the one refused (C18-rythme-104).
+            releaseUnusedMulti()
+            loadMultiBanks()
+        }
     }
 
     // --- G1b: a track's layers (Track.layers), more sounds playing its notes ---------------------
@@ -1799,8 +1828,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (!confirmed && tunedUnkept(track, plaits = true)) { _keptAsk.value = KeptAsk("plaits", i, k.name); return }
         if (keptFxRefused(track, k.fx)) return
         val key = "kept:" + System.nanoTime()
-        editTrack(key) { it.copy(plaits = k.sound.sanitized(), name = followingName(it.name, k.name)) }
-        pushPlaits()
+        playPlaits(k.sound, k.name, key)
         putKeptFx(track, k.fx, key)
         saidDone(tr("Nouveau son : %s", k.name))
     }
@@ -2345,7 +2373,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private fun afterRender() {
         exportHold = null
         pruneSounds()
+        // An instrument chosen meanwhile, refused for want of room, has it now.
         releaseUnusedMulti()
+        loadMultiBanks()
     }
 
     /** After Annuler / Rétablir: sounds freed by [PadSamples.prune] come back from their files. */
@@ -2370,7 +2400,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             pushPads()
             pushLive()
             pushAudio()
-            project.value.instrumentTracks.forEach { pushSampled(id = it.id) }
+            pushEverySampled()
         }
     }
 
@@ -3225,11 +3255,37 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun pushSampled(p: Project = project.value, id: Int = track) = pushSampledSound(p.track(id))
 
+    /** Once files are read: every track's sampled sound, its sampled layers too (else silent until the next whole push). */
+    private fun pushEverySampled() = project.value.instrumentTracks.forEach { t ->
+        pushSampledSound(t)
+        t.layers.forEachIndexed { k, l -> if (l.sound.sampled.file != null) pushSampledSound(l.sound.asTrack(NativeEngine.layerSound(t.id, k))) }
+    }
+
     /** [t]'s sampled sound to engine sound [t.id] (a track's own, or a layer's: [Layers.soundIndex]). */
     private fun pushSampledSound(t: InstrumentTrack) {
         if (!NativeEngine.isAvailable) return
         t.sampled.engineValues().forEachIndexed { i, v -> NativeEngine.setTrackSampleParam(i, v, t.id) }
         NativeEngine.setTrackSample(t.id, t.sampled.file?.let { padSamples.native(it) })
+        if (!NativeEngine.isCapturing) liveRoots[t.id] = t.sampled.root
+    }
+
+    /** The original note the live engine has of each sampled sound (a track's, a layer's). */
+    private val liveRoots = HashMap<Int, Float>()
+
+    /**
+     * C18-rythme-355: the project moves a sample's original note by octaves to suit the notes it plays
+     * (withFittedSampleRoots): once track [id]'s notes changed, the engine follows, its layers too, so
+     * what is heard while writing is what comes back after ■, at the next opening and in the export.
+     */
+    private fun followRoots(id: Int) {
+        if (!NativeEngine.isAvailable || NativeEngine.isCapturing) return
+        val t = project.value.track(id)
+        (listOf(t) + t.layers.mapIndexed { k, l -> l.sound.asTrack(NativeEngine.layerSound(id, k)) }).forEach {
+            val had = liveRoots[it.id] ?: return@forEach
+            if (it.engine != InstrumentTrack.ENGINE_SAMPLED || it.sampled.file == null || had == it.sampled.root) return@forEach
+            NativeEngine.setTrackSampleParam(0, it.sampled.root, it.id)  // 0: the root (SampledPatch.engineValues)
+            liveRoots[it.id] = it.sampled.root
+        }
     }
 
     private val _trackSoundBusy = MutableStateFlow<String?>(null)
@@ -3269,9 +3325,13 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 // A 808 glides, unless the track plays chords (one gliding voice would drop them).
                 val notes = project.value.track(id).notes.notes
-                val slide = kind == "808" && SampledPatch.isMonophonic(notes)
+                // Every part counts, not only the one shown (C18-rythme-356).
+                val slide = kind == "808" && project.value.allScenes.all { s ->
+                    SampledPatch.isMonophonic(if (id == 0) s.synthNotes.notes else s.trackNotes[id]?.notes.orEmpty())
+                }
                 editTrack(id = id) {
                     it.copy(
+                        name = followingName(it, name),
                         engine = 2, instrument = null,
                         sampled = SampledPatch(
                             file = sample.file, name = name, root = SampledPatch.fitRoot(root, notes),
@@ -3285,6 +3345,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 pushSampled(id = id)
                 pushPlaits(id = id)
                 releaseUnusedFonts()
+                freeMulti()
                 pruneSounds()
                 _trackSoundBusy.value = if (root == null) tr("Note d'origine introuvable : règle-la à l'oreille avec − et +.") else null
                 if (NativeEngine.isAvailable && !_transport.value.playing) previewNote(root?.let { Math.round(it) }?.coerceIn(24, 96) ?: 60)
@@ -3469,7 +3530,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         pushMulti()
         pushPlaits()
         releaseUnusedFonts()
-        releaseUnusedMulti()
+        freeMulti()
     }
 
     // --- Multizone instruments (phase 38: pianos, strings, brass, woodwinds, harp) and the 808 track ----
@@ -3544,6 +3605,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             loadingMulti += pack
             _multiLoading.value = loadingMulti.toSet()
             viewModelScope.launch {
+                var waits = false
                 try {
                     val manifest = withContext(Dispatchers.IO) { multiManifest(app, pack) }
                     val bytes = manifest?.instrument?.memoryBytes ?: 0L
@@ -3551,6 +3613,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                     val used = multiBanks.values.sumOf { it.instrument.memoryBytes } + reservedMulti.values.sum()
                     val bank = when {
                         manifest?.instrument == null -> null  // not downloaded here: the track plays its synth sound
+                        // C18-rythme-309: one being read that nothing plays any more is about to leave its room: wait for it.
+                        used + bytes > com.pocketstudio.app.instruments.MultiBank.BUDGET_BYTES &&
+                            used + bytes - reservedMulti.filterKeys { it !in neededMulti() }.values.sum() <= com.pocketstudio.app.instruments.MultiBank.BUDGET_BYTES -> {
+                            waits = true
+                            null
+                        }
                         used + bytes > com.pocketstudio.app.instruments.MultiBank.BUDGET_BYTES -> {
                             _notice.value = tr("Trop d'instruments à la fois : « %s » joue son son de synthé. Retire un instrument d'une autre piste.", manifest?.name ?: pack)
                             null
@@ -3561,7 +3629,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                                 // Read to the end even when the screen closes meanwhile, then freed (never left in the engine's memory).
                                 finishOrRelease(Dispatchers.IO, com.pocketstudio.app.instruments.MultiBank::close) {
                                     runCatching { multiLoader(app, pack) }.onFailure { AppLog.add("Instrument $pack : échec (${it.message})") }.getOrNull()
-                                }
+                                }.also { if (it == null && pack in project.value.multiPacks) sayUnreadMulti(pack, manifest.name) }
                             } finally {
                                 reservedMulti.remove(pack)
                             }
@@ -3569,11 +3637,13 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                     }
                     if (bank == null) return@launch
                     // Not needed any more (the track changed meanwhile), or already there.
-                    if (pack !in project.value.multiPacks || multiBanks.containsKey(pack)) {
+                    // (An export asked with it still waits for it: C18-rythme-465.)
+                    if (pack !in neededMulti() || multiBanks.containsKey(pack)) {
                         bank.close()
                         return@launch
                     }
                     multiBanks[pack] = bank
+                    unreadMulti -= pack
                     AppLog.add("Instrument « ${manifest?.name} » : ${bank.zones.size} zones, ${bank.instrument.memoryBytes / 1_000_000} Mo")
                     project.value.instrumentTracks.filter { it.engine == InstrumentTrack.ENGINE_MULTI && it.multi.pack == pack }.forEach { pushMulti(id = it.id) }
                     // G1b: and the layers playing it (until now on their synth stand-in, live).
@@ -3587,22 +3657,50 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 } finally {
                     loadingMulti -= pack
                     _multiLoading.value = loadingMulti.toSet()
+                    if (waits) multiWaits = true
+                    else if (multiWaits) {
+                        multiWaits = false
+                        loadMultiBanks()
+                    }
                 }
             }
         }
     }
 
+    /** An instrument waits for the room of one being read for nobody any more (main thread). */
+    private var multiWaits = false
+
+    /** The instruments said unreadable, so that each is said once, not at every ↶ (main thread). */
+    private val unreadMulti = HashSet<String>()
+
+    /** C18-rythme-134: [pack] is on the phone but could not be read. */
+    private fun sayUnreadMulti(pack: String, name: String) {
+        if (unreadMulti.add(pack)) _notice.value =
+            tr("« %s » n'a pas pu être lu : sa piste joue un son de synthé. Choisis-le à nouveau, ou supprime son pack dans la bibliothèque et retélécharge-le.", com.pocketstudio.model.DefaultNames.shown(name))
+    }
+
+    /** The instruments the tracks play, and those an export under way was asked with (C18-rythme-465). */
+    private fun neededMulti(): Set<String> = project.value.multiPacks + exportHold?.project?.multiPacks.orEmpty()
+
+    /** A track left its instrument: when that made room, the instrument refused until now gets it (C18-rythme-104). */
+    private fun freeMulti() {
+        if (releaseUnusedMulti()) loadMultiBanks()
+    }
+
     /** Instruments were downloaded or deleted: the tracks waiting for theirs get them. */
     fun instrumentsChanged() {
+        unreadMulti.clear()
         releaseUnusedMulti()
         loadMultiBanks()
     }
 
-    /** Lets go of the instruments no track plays any more (the engine keeps its own references while they ring). */
-    private fun releaseUnusedMulti() {
-        // C18-rythme-465: an export under way still plays the instruments it was asked with.
-        val used = project.value.multiPacks + exportHold?.project?.multiPacks.orEmpty()
-        multiBanks.keys.filter { it !in used }.forEach { multiBanks.remove(it)?.close() }
+    /** Lets go of the instruments no track plays any more (the engine keeps its own references while they ring); true when one left. */
+    private fun releaseUnusedMulti(): Boolean {
+        val used = neededMulti()
+        unreadMulti.retainAll(used)
+        val gone = multiBanks.keys.filter { it !in used }
+        gone.forEach { multiBanks.remove(it)?.close() }
+        return gone.isNotEmpty()
     }
 
     /**
@@ -3613,7 +3711,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (!hasTrack(id) || refusedFrozen(id)) return
         editTrack(id = id) {
             it.copy(
-                name = followingName(it.name, name),
+                name = followingName(it, name),
                 engine = InstrumentTrack.ENGINE_MULTI, instrument = null,
                 multi = com.pocketstudio.model.MultiPatch(pack, name),
                 synth = com.pocketstudio.model.MultiInstruments.fallbackSynth(fallback),
@@ -3625,6 +3723,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         pushPlaits(id = id)
         releaseUnusedFonts()
         releaseUnusedMulti()
+        unreadMulti -= pack  // asked for again: said again when it still cannot be read
         loadMultiBanks()
         AppLog.add("Piste ${id + 1} : instrument « $name »")
         saidDone(tr("Nouveau son : %s", com.pocketstudio.model.DefaultNames.shown(name)))
@@ -3635,6 +3734,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (!hasTrack(id) || refusedFrozen(id)) return
         editTrack(id = id) {
             it.copy(
+                name = followingName(it, com.pocketstudio.model.TrackKind.Bass808.trackName),
                 engine = InstrumentTrack.ENGINE_808, instrument = null,
                 voice808 = it.voice808.with(com.pocketstudio.model.PadVoice.GLIDE, it.voice808.param(com.pocketstudio.model.PadVoice.GLIDE) ?: com.pocketstudio.model.NewTracks.GLIDE_808),
             )
@@ -3643,12 +3743,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         pushMulti(id = id)
         pushPlaits(id = id)
         releaseUnusedFonts()
-        releaseUnusedMulti()
+        freeMulti()
     }
 
     fun setPlaitsModel(model: Int) {
         if (refusedFrozen(track)) return
-        editTrack { it.copy(plaits = it.plaits.copy(model = model)) }
+        editTrack { it.copy(plaits = it.plaits.copy(model = model, gain = PlaitsPatch().gain)) }  // the gain levelled the sound left (C18-rythme-354)
         if (hasTrack(track)) tunedPlaits.tuned(track, project.value.track(track).plaits, "plaits-model")
         pushPlaits()
         if (NativeEngine.isAvailable && !_transport.value.playing) {
@@ -8354,7 +8454,15 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private val loadingBanks = HashSet<String>()
     /** The bank shown in the browser, once open. */
     private val soundFont: SoundFont? get() = fonts[_bankId.value]
-    @Volatile private var downloadCancelled = false
+    /** Each bank's own state (C18-rythme-51); the one shown is [library]. Its lock: a download says how far it is from its own thread. */
+    private val bankStates = HashMap<String, LibraryState>()
+    /** The banks being downloaded, and whether the user cancelled. */
+    private val bankDownloads = HashMap<String, java.util.concurrent.atomic.AtomicBoolean>()
+
+    private fun bankState(id: String, state: LibraryState) = synchronized(bankStates) {
+        bankStates[id] = state
+        if (_bankId.value == id) _library.value = state
+    }
 
     /** What each track's General MIDI instrument is in the live engine (bank, preset index). */
     private val liveInstruments = HashMap<Int, Pair<SoundFont?, Int>>()
@@ -8395,17 +8503,37 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 _notice.value = bankMemoryMessage(needed)
                 return@forEach
             }
-            loadingBanks += id
-            viewModelScope.launch {
-                val font = withContext(Dispatchers.IO) {
-                    if (InstrumentLibrary.verify(app, bank)) SoundFont.load(InstrumentLibrary.file(app, bank)) else null
-                }
-                loadingBanks -= id
-                if (font == null) return@launch
-                if (fonts.containsKey(id)) font.close() else fonts[id] = font
-                pushInstrument()
-                if (_bankId.value == id) _library.value = LibraryState.Ready(fonts[id]!!.presets)
+            readBank(bank)
+        }
+    }
+
+    /** Opens [bank], on the phone (checked first; a damaged file is deleted and said, C18-rythme-170). */
+    private fun readBank(bank: com.pocketstudio.app.instruments.Bank) {
+        val app = getApplication<Application>()
+        val id = bank.id
+        loadingBanks += id
+        bankState(id, LibraryState.Loading)
+        viewModelScope.launch {
+            var damaged = false
+            val font = withContext(Dispatchers.IO) {
+                if (InstrumentLibrary.verify(app, bank)) SoundFont.load(InstrumentLibrary.file(app, bank))
+                else null.also { damaged = true; InstrumentLibrary.file(app, bank).delete() }
             }
+            loadingBanks -= id
+            if (font == null) {
+                // The file is sound but would not open: the memory went short meanwhile, downloading it again changes nothing.
+                val why = if (damaged) tr("La bibliothèque était abîmée : télécharge-la à nouveau.")
+                else bankMemoryMessage(com.pocketstudio.app.instruments.BankMemory.needed(bank.sizeBytes))
+                AppLog.add("Banque ${bank.name} non ouverte : ${if (damaged) "fichier abîmé" else "ouverture refusée"}")
+                bankState(id, LibraryState.Failed(why))
+                if (project.value.allTrackSounds.any { it.instrument?.bankId == id }) _notice.value = why
+                return@launch
+            }
+            if (fonts.containsKey(id)) font.close() else fonts[id] = font
+            bankState(id, LibraryState.Ready(fonts[id]!!.presets))
+            AppLog.add("Bibliothèque ${bank.name} : ${fonts[id]!!.presets.size} sons")
+            pushInstrument()
+            releaseUnusedFonts()
         }
     }
 
@@ -8417,85 +8545,101 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // An export may be copying a font on its worker (TinySoundFont's count is not atomic).
         if (running != null || exportJobLive) return
         val used = project.value.allTrackSounds.mapNotNull { it.instrument?.bankId }.toSet() + _bankId.value
-        fonts.keys.filter { it !in used }.forEach { fonts.remove(it)?.close() }
+        fonts.keys.filter { it !in used }.forEach {
+            bankState(it, LibraryState.Missing)  // looked at again when it is shown
+            fonts.remove(it)?.close()
+        }
     }
 
     /** Shows another bank in the browser, opening it if it is on the phone. */
     fun selectBank(id: String) {
-        if (_library.value is LibraryState.Downloading) return
+        browseBank(id)
+        showBank()
+    }
+
+    private fun browseBank(id: String) = synchronized(bankStates) {
         _bankId.value = id
-        openLibrary()
+        _library.value = bankStates[id] ?: LibraryState.Missing
+    }
+
+    /** The bank browsed becomes the one the track shown plays, if it plays one (C18-rythme-52); true when it changed. */
+    private fun followTrackBank(): Boolean {
+        val id = currentTrack.instrument?.let { InstrumentLibrary.bank(it.bankId).id } ?: return false
+        if (id == _bankId.value) return false
+        browseBank(id)
+        return true
+    }
+
+    /** The panel opens: on the bank the track shown plays, or the one browsed last. */
+    fun openLibrary() {
+        followTrackBank()
+        showBank()
     }
 
     /** Opens the shown bank if it is on the phone (checked first), else says it must be downloaded. */
-    fun openLibrary() {
+    private fun showBank() {
         val bank = InstrumentLibrary.bank(_bankId.value)
-        if (_library.value is LibraryState.Downloading || _library.value == LibraryState.Loading) return
+        if (bank.id in bankDownloads || bank.id in loadingBanks) return
         fonts[bank.id]?.let {
-            _library.value = LibraryState.Ready(it.presets)
+            bankState(bank.id, LibraryState.Ready(it.presets))
             releaseUnusedFonts()
             return
         }
         val app = getApplication<Application>()
         if (!InstrumentLibrary.isInstalled(app, bank)) {
-            _library.value = LibraryState.Missing
+            // Why it is not there (a download that failed, a damaged file) stays said.
+            if (_library.value !is LibraryState.Failed) bankState(bank.id, LibraryState.Missing)
             return
         }
         InstrumentLibrary.memoryShortfall(app, bank)?.let { needed ->
             AppLog.add("Banque ${bank.name} non ouverte : mémoire libre insuffisante")
-            _library.value = LibraryState.Failed(bankMemoryMessage(needed))
+            bankState(bank.id, LibraryState.Failed(bankMemoryMessage(needed)))
             return
         }
-        _library.value = LibraryState.Loading
-        viewModelScope.launch {
-            val font = withContext(Dispatchers.IO) {
-                if (InstrumentLibrary.verify(app, bank)) SoundFont.load(InstrumentLibrary.file(app, bank))
-                else null.also { InstrumentLibrary.file(app, bank).delete() }
-            }
-            if (font == null) {
-                _library.value = LibraryState.Failed(tr("La bibliothèque était abîmée : télécharge-la à nouveau."))
-                return@launch
-            }
-            if (fonts.containsKey(bank.id)) font.close() else fonts[bank.id] = font
-            pushInstrument()
-            releaseUnusedFonts()
-            if (_bankId.value == bank.id) _library.value = LibraryState.Ready(fonts[bank.id]!!.presets)
-            AppLog.add("Bibliothèque ${bank.name} : ${font.presets.size} sons")
-        }
+        readBank(bank)
     }
 
+    /** « Télécharger », « Réessayer »: a bank already on the phone is only opened again (C18-rythme-50). */
     fun downloadLibrary() {
-        if (_library.value is LibraryState.Downloading) return
         val app = getApplication<Application>()
         val bank = InstrumentLibrary.bank(_bankId.value)
-        downloadCancelled = false
-        _library.value = LibraryState.Downloading(0f)
+        if (bank.id in bankDownloads || bank.id in loadingBanks) return
+        if (InstrumentLibrary.isInstalled(app, bank)) return showBank()
+        val cancelled = java.util.concurrent.atomic.AtomicBoolean(false)
+        bankDownloads[bank.id] = cancelled
+        bankState(bank.id, LibraryState.Downloading(0f))
         viewModelScope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    InstrumentLibrary.download(app, bank, { p -> _library.value = LibraryState.Downloading(p) }) { downloadCancelled }
+                    InstrumentLibrary.download(app, bank, { p -> bankState(bank.id, LibraryState.Downloading(p)) }) { cancelled.get() }
                 }
                 AppLog.add("Bibliothèque ${bank.name} téléchargée")
-                _library.value = LibraryState.Missing
-                openLibrary()
+                bankDownloads -= bank.id
+                bankState(bank.id, LibraryState.Missing)
+                if (_bankId.value == bank.id) showBank() else loadTrackFonts()
             } catch (e: Exception) {
                 AppLog.add("Téléchargement de ${bank.name} : ${e.message}")
-                _library.value = if (downloadCancelled) LibraryState.Missing
-                else LibraryState.Failed(tr("Le téléchargement a échoué (%s). Vérifie la connexion et réessaie.", e.forUser()))
+                bankDownloads -= bank.id
+                bankState(
+                    bank.id,
+                    if (cancelled.get()) LibraryState.Missing
+                    else LibraryState.Failed(tr("Le téléchargement a échoué (%s). Vérifie la connexion et réessaie.", e.forUser())),
+                )
             }
         }
     }
 
     fun cancelLibraryDownload() {
-        downloadCancelled = true
+        bankDownloads[_bankId.value]?.set(true)
     }
 
     /** null: back to the subtractive synth. */
     fun selectInstrument(choice: InstrumentChoice?) {
         if (refusedFrozen(track)) return
-        editTrack { it.copy(instrument = choice) }
+        editTrack { it.copy(instrument = choice, name = choice?.let { c -> followingName(it, c.name) } ?: it.name) }
         pushInstrument()
         releaseUnusedFonts()
+        freeMulti()
         if (choice != null && NativeEngine.isAvailable && !_transport.value.playing) {
             viewModelScope.launch {
                 kotlinx.coroutines.delay(30)  // let the new instrument arrive first
@@ -8839,6 +8983,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         NativeEngine.setSynthSteps(clip.steps, id)
         played.forEachIndexed { i, n -> NativeEngine.setSynthNote(i, n.start, n.length, n.pitch, n.velocity, id) }
         NativeEngine.setSynthNoteCount(played.size, id)
+        followRoots(id)
     }
 
     // --- Harmony (scale lock, chords, progressions, arpeggio, strum) -------------------------
@@ -9018,8 +9163,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             if (p.instrumentTracks.none { it.id == id }) p
             else com.pocketstudio.model.LinkedNotes.sync(p, p.withTrack(p.track(id).let { it.copy(notes = transform(it.notes)) }.sanitized()), id)
         }
-        pushNotes(project.value.track(id).notes, id)
-        com.pocketstudio.model.LinkedNotes.followers(project.value, id).forEach { pushNotes(project.value.track(it.id).notes, it.id) }
+        // followRoots here too: notes of a part not heard now are not sent, yet they may move the root every part plays.
+        (listOf(id) + com.pocketstudio.model.LinkedNotes.followers(project.value, id).map { it.id }).forEach {
+            pushNotes(project.value.track(it).notes, it)
+            followRoots(it)
+        }
     }
 
     /**
@@ -9146,7 +9294,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             pushPads()
             pushLive()
             pushAudio()
-            project.value.instrumentTracks.forEach { pushSampled(id = it.id) }
+            pushEverySampled()
             // A song the assistant just made: its live pads are prepared now that its sounds are in.
             if (project.value.livePadsPending) fillLivePads()
         }
@@ -10636,7 +10784,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun applySynthPreset(patch: SynthPatch, key: String? = null, name: String? = null, say: Boolean = name != null, hear: Boolean = false) {
         if (refusedFrozen(track)) return
         val other = currentTrack.engine != InstrumentTrack.ENGINE_SYNTH || currentTrack.instrument != null
-        editTrack(key) { it.copy(synth = patch, engine = InstrumentTrack.ENGINE_SYNTH, instrument = null, name = name?.let { n -> followingName(it.name, n) } ?: it.name) }
+        editTrack(key) { it.copy(synth = patch, engine = InstrumentTrack.ENGINE_SYNTH, instrument = null, name = name?.let { n -> followingName(it, n) } ?: it.name) }
         pushSynth(currentTrack.synth)
         if (other) {
             pushInstrument()
@@ -10644,7 +10792,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             pushMulti()
             pushPlaits()
             releaseUnusedFonts()
-            releaseUnusedMulti()
+            freeMulti()
         }
         // SEA-38: a sound picked by the user (named, or « au hasard ») is heard at once, as a Plaits one is.
         if ((say || hear) && NativeEngine.isAvailable && !_transport.value.playing) {
@@ -11232,6 +11380,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun editFavorites(transform: (Favorites) -> Favorites) {
         val next = transform(_favorites.value).sanitized()
+        // C18-rythme-169: a sound deleted or renamed still counts as the name the app gave its tracks.
+        rememberGiven(keptNames(_favorites.value) - keptNames(next))
         _favorites.value = next
         viewModelScope.launch(Dispatchers.IO) {
             // One write at a time, always of the latest list: an older one can never land last.
@@ -11309,15 +11459,30 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun applyPlaits(patch: PlaitsPatch, name: String? = null) {
         if (refusedFrozen(track)) return
-        editTrack { it.copy(plaits = patch.sanitized(), name = name?.let { n -> followingName(it.name, n) } ?: it.name) }
+        playPlaits(patch, name)
+        if (name != null) saidDone(tr("Nouveau son : %s", com.pocketstudio.model.DefaultNames.shown(name)))
+    }
+
+    /** The track shown plays the Plaits sound [patch], whatever it played (C18-rythme-152), heard at once when stopped (131). */
+    private fun playPlaits(patch: PlaitsPatch, name: String?, key: String? = null) {
+        val other = currentTrack.engine != InstrumentTrack.ENGINE_PLAITS || currentTrack.instrument != null
+        editTrack(key) {
+            it.copy(plaits = patch.sanitized(), engine = InstrumentTrack.ENGINE_PLAITS, instrument = null, name = name?.let { n -> followingName(it, n) } ?: it.name)
+        }
         pushPlaits()
+        if (other) {
+            pushInstrument()
+            pushSampled()
+            pushMulti()
+            releaseUnusedFonts()
+            freeMulti()
+        }
         if (NativeEngine.isAvailable && !_transport.value.playing) {
             viewModelScope.launch {
                 kotlinx.coroutines.delay(30)
-                previewNote(60)  // hear it right away
+                if (NativeEngine.isAvailable) previewNote(60)  // hear it right away
             }
         }
-        if (name != null) saidDone(tr("Nouveau son : %s", com.pocketstudio.model.DefaultNames.shown(name)))
     }
 
     fun randomPlaits() = applyPlaits(SoundLibrary.randomPlaits().copy(level = currentTrack.plaits.level))
@@ -14025,7 +14190,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             TakeVault.app.finish(takeRequest(handle, _audioRecording.value?.waiting ?: false))
         }
         recordHandle = 0L
-        downloadCancelled = true
+        bankDownloads.values.forEach { it.set(true) }
         fonts.values.forEach { it.close() }
         fonts.clear()
         multiBanks.values.forEach { it.close() }
@@ -14044,6 +14209,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     companion object {
         /** Hand-tuned sounds remembered per track for the kept sounds' ask (COQUILLE-7). */
         private const val TUNED_KEPT = 32
+        /** The length of a name the app gives a track, and how many of them are remembered ([givenNames]). */
+        private const val NAME_MAX = 40
+        private const val GIVEN_MAX = 300
+        private const val GIVEN_NAMES = "names"
         /** [com.pocketstudio.app.export.SharePrefs]' key for the format chosen in « Partager » (its only one). */
         private const val SHARE_FORMAT_KEY = "format"
 

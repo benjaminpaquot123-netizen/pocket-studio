@@ -98,7 +98,7 @@ internal suspend fun RhythmViewModel.placeTake(r: TakeVault.Outcome.Saved, laten
     val prepared = withContext(Dispatchers.Default) { padSamples.prepared(r.take.file, r.pcm) }
     padSamples.register(prepared)
     pushAudio()
-    // Its « Voix claire », put on the strip with a first take, is heard from the first ▶ (C18-remix-369).
+    // Its « Voix claire », put on the strip with a first take, is heard from the first ▶ (C18-rythme-369).
     if (first) pushMixer()
     followThawed(heard, before)
     // Long clips weigh tens of MB each: older takes and edits leave memory (Annuler reloads them).

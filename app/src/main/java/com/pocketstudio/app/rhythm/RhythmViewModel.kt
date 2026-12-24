@@ -584,7 +584,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     internal val trackLives = TrackLives()
     /** Takes on their track, but not yet in a project saved on disk (a full phone): their waiting note goes at the next save (C18-rythme-223). */
     internal val unsavedTakes = LinkedHashSet<String>()
-    /** How much louder « Normaliser » made each voice file than what the microphone gave (C18-remix-378). */
+    /** How much louder « Normaliser » made each voice file than what the microphone gave (C18-rythme-378). */
     internal val takeLevels = HashMap<String, Float>()
     /** The last failure an audio job said, with its busy line: tried again, it goes (C18-rythme-310). */
     internal var audioFailure: Pair<String, SampleTask.Failed>? = null

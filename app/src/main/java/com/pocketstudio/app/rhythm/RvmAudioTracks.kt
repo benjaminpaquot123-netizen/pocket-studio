@@ -125,8 +125,8 @@ internal fun RhythmViewModel.followThawed(heard: Int?, before: Project) {
 
 /**
  * « Normaliser »: the loudest point of track [id]'s clip at -1 dBFS in its file, lower when its volume would bring
- * it past +3 dBFS (C18-remix-374); the volume is not touched. How much louder the voice became is
- * noted, so that a passage sung again into it comes at its level (C18-remix-378).
+ * it past +3 dBFS (C18-rythme-374); the volume is not touched. How much louder the voice became is
+ * noted, so that a passage sung again into it comes at its level (C18-rythme-378).
  */
 internal fun RhythmViewModel.normalizeTakeBody(id: Int) {
     val track = project.value.audioTracks.firstOrNull { it.id == id } ?: return

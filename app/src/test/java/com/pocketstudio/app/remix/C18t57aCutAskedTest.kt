@@ -110,4 +110,33 @@ class C18t57aCutAskedTest {
         assertTrue("« Retour » of the workshop gives a cut nobody left for it", !there("cut_screen"))
         assertTrue("the Remix page is back", there("remix_project"))
     }
+
+    /** The cut of a library song is open; the project's own song is asked for: the board goes back to it, as AppRoot does. */
+    @Test
+    fun theProjectsSongAskedOverAnotherSongsCutOpens() {
+        val sets = listOf("a" to "Chanson A", "b" to "Chanson B").map { (id, name) -> WorkshopTestKit.song(tmp.newFolder("stems-$id"), id, name) }
+        val apart = mutableStateOf<String?>(null)
+        val board = shelf()
+        compose.setContent {
+            PocketStudioTheme {
+                val id = apart.value ?: "a"
+                RemixScreen(
+                    RemixUi(
+                        true, SeparationState.Idle, sets, remix = Remix("a", "Chanson A", 120.0, 0.0),
+                        board = StemBoardUi(id, sets.first { it.id == id }.name, FRAMES, 120.0, 0.0, peaks, peaksContext = EmptyCoroutineContext),
+                    ),
+                    RemixActions(board = board, cutSong = { if (it.id != "a") apart.value = it.id }, cutClosed = { apart.value = null }),
+                    cutAsked = asked.value, cutAskHandled = { handled++; asked.value = null },
+                )
+            }
+        }
+        compose.waitForIdle()
+        asked.value = "b"
+        compose.waitForIdle()
+        assertTrue("the library song's cut is open first", there("cut_screen") && apart.value == "b")
+        asked.value = "a"
+        compose.waitForIdle()
+        assertEquals("the board is the project's song again", null, apart.value)
+        assertTrue("the cut asked for never opened", there("cut_screen"))
+    }
 }

@@ -416,6 +416,8 @@ object MidiFile {
         // The melodies and the drums, all on the same loop; drums alone may have three bars, five…
         val steps = if (melodic.isEmpty()) drumSteps.coerceIn(DrumPattern.MIN_STEPS, maxSteps) else lengths.firstOrNull(::holds) ?: maxSteps
         var p = project
+        var cut = 0  // notes past the loop or the clip's room
+        var trackless = 0  // channels with no track left
         // One channel per instrument track: the first channel on the first track, the others on
         // new tracks (as long as there is room).
         melodic.entries.forEachIndexed { i, (channel, group) ->
@@ -424,20 +426,25 @@ object MidiFile {
                 val early = (first - it.start).coerceAtLeast(0)
                 Note(it.start - first + early, (it.length - early).coerceAtLeast(1), it.pitch, it.velocity / 127f)
             }
+            // Two notes on one start and pitch are one: only the others missing are left out.
+            fun cutFrom(clip: NoteClip) = group.count { it.start - first >= steps * step } + notes.distinctBy { it.start to it.pitch }.size - clip.notes.size
             if (i == 0) {
                 // The old track's arpeggio or strum is not the file's: its notes play as written.
                 p = p.copy(synthNotes = p.synthNotes.copy(steps = steps, notes = notes, hidden = emptyList(), performance = Performance()).sanitized())
+                cut += cutFrom(p.synthNotes)
             } else {
-                val next = p.addTrack("Canal ${channel + 1}") ?: return@forEachIndexed
+                val next = p.addTrack("Canal ${channel + 1}") ?: run { trackless++; return@forEachIndexed }
                 val t = next.tracks.first { n -> p.tracks.none { it.id == n.id } }
-                p = next.withTrack(t.copy(notes = NoteClip(steps = steps, notes = notes).sanitized()))
+                val clip = NoteClip(steps = steps, notes = notes).sanitized()
+                p = next.withTrack(t.copy(notes = clip))
+                cut += cutFrom(clip)
             }
         }
         if (drumHits.isNotEmpty()) {
             // Each pad over the whole pattern: a loop of its own, kept, would cut the file's hits.
             val lanes = p.drums.lanes.map { it.copy(hits = emptyMap(), length = 0) }.toMutableList()
             stepsOfHits(drumHits, drumFirst).forEach { (n, s) ->
-                if (n.start - drumFirst >= steps * step) return@forEach
+                if (n.start - drumFirst >= steps * step) { cut++; return@forEach }
                 val lane = padFor(n.pitch) ?: return@forEach
                 val hits = lanes[lane].hits
                 // A hit only rounded past the loop's end stays on its last step; several on one step: the loudest is heard.
@@ -448,7 +455,8 @@ object MidiFile {
             p = p.copy(drums = p.drums.copy(steps = steps, lanes = lanes))
         }
         content.tempoBpm?.let { p = p.copy(tempoBpm = it) }
-        return Imported(p.sanitized(), LeftOut())
+        val padless = content.notes.count { it.channel == DRUM_CHANNEL && padFor(it.pitch) == null }
+        return Imported(p.sanitized(), LeftOut(cut, trackless, padless))
     }
 
     /**

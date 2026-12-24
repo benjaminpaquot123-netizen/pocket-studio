@@ -1,0 +1,3 @@
+# Seat screenshots (about 170 MB) and raw Gradle logs (they show the machine's network settings) stay local.
+*.png
+*.log

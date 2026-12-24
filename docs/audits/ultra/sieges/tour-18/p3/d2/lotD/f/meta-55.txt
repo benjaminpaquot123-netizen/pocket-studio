@@ -1,0 +1,2 @@
+route=dialogue:project_opening_p-d4589564
+nouvelle=1

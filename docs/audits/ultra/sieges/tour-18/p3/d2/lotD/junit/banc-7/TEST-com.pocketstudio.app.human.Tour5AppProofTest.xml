@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.human.Tour5AppProofTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-24T05:48:56.043Z" hostname="vm" time="1.87">
+  <properties/>
+  <testcase name="myFilesListsAProjectZipSavedFromMyProjects" classname="com.pocketstudio.app.human.Tour5AppProofTest" time="0.971"/>
+  <testcase name="aCancelledShareDoesNotTickShareReady" classname="com.pocketstudio.app.human.Tour5AppProofTest" time="0.296"/>
+  <testcase name="shareFollowsTheLengthChosenInMix" classname="com.pocketstudio.app.human.Tour5AppProofTest" time="0.078"/>
+  <testcase name="aScreenComposedAndClosedLeavesComposesDispatcherFree" classname="com.pocketstudio.app.human.Tour5AppProofTest" time="0.058"/>
+  <testcase name="noChangedWarningRightAfterAMixExport" classname="com.pocketstudio.app.human.Tour5AppProofTest" time="0.15"/>
+  <testcase name="noChangedWarningRightAfterSharing" classname="com.pocketstudio.app.human.Tour5AppProofTest" time="0.166"/>
+  <testcase name="myExportsListsTheProjectZipJustSent" classname="com.pocketstudio.app.human.Tour5AppProofTest" time="0.141"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -45,4 +45,4 @@
   - D/d a choisi un son, changé un réglage et gardé le son (écrans 55, 74, 83, 106), alors que le banc dit « partielle ».
   - D/f : les deux fichiers sont faits, c'est leur niveau qui manque la cible. Le testeur soupçonne aussi que le « morceau de l'ami » est son propre export resservi par le banc (écran 27).
 - **Écarts de méthode déclarés par les testeurs**, malgré la consigne « un seul appel par message ». Gestes partis ensemble : D/a 6-7 ; D/b 9-10 et 89-90 ; D/d 104-105 (le second a raté le curseur, refait) ; D/e 10-11 (le second, à l'aveugle, a touché un pad). Image ou notes demandées avec un geste : D/c, D/d, D/e, D/f. `incidents-lot.tsv` est vide : il ne voit pas ces appels envoyés ensemble.
-- Gardés dans git : comme au lot C. Les images (617 PNG, 82 Mo) restent hors de git.
+- Gardés dans git : comme au lot C. Les images (617 PNG, 82 Mo) restent hors de git. Pour les deux lots, les commandes, `meta`, self-tests et `junit` sont gardés aussi ; images et journaux bruts de Gradle sont écartés par le `.gitignore` de ce dossier.

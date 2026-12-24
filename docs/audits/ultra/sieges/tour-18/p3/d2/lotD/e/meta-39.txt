@@ -1,0 +1,2 @@
+route=dialogue:loop_bars_1
+nouvelle=0

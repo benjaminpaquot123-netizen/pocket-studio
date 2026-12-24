@@ -1,0 +1,2 @@
+route=dialogue:« 名前 »
+nouvelle=1

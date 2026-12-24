@@ -1,1 +1,7 @@
-{}
+{
+  "La prise s'arrête bientôt (mesures au plus : %d).": "まもなく録音が止まります（最大小節数: %d）。",
+  "Ta prise est gardée, mais pas encore écrite : libère de la place sur l'appareil, puis réessaie.": "テイクは残っていますが、まだ保存されていません。端末の空きを増やして、もう一度試してください。",
+  "Touche un pad, ça part à la mesure": "パッドを押すと小節頭でスタート",
+  "Pads sans leur son : %s. Les autres pistes sont prêtes.": "音が見つからないパッド: %s。ほかのトラックは準備できました。",
+  "L'appareil est plein : libère de la place, puis réessaie.": "端末がいっぱいです。空きを増やして、もう一度試してください。"
+}

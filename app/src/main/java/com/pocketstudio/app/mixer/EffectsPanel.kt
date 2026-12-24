@@ -40,6 +40,7 @@ import com.pocketstudio.ui.pillColors
 import com.pocketstudio.ui.NeonCard
 import com.pocketstudio.ui.SectionLabel
 import com.pocketstudio.model.i18n.tr
+import kotlin.math.roundToInt
 
 /** Short names for the slot chips (read when drawn, in the interface's language). */
 private fun shortName(type: EffectType): String = when (type) {
@@ -94,7 +95,7 @@ fun SendSliders(ch: Int, sends: List<Float>, actions: MixerActions) {
         val bring = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
         if (wanted) androidx.compose.runtime.LaunchedEffect(ch, bus) { kotlinx.coroutines.delay(300); runCatching { bring.bringIntoView() } }
         val slider: @Composable () -> Unit = {
-            LabeledSlider(tr("Envoi %s", tr(Buses.NAMES[bus]).inSentence()), com.pocketstudio.model.i18n.percent((level * 100).toInt()), level, "send_${ch}_$bus") {
+            LabeledSlider(tr("Envoi %s", tr(Buses.NAMES[bus]).inSentence()), com.pocketstudio.model.i18n.percent((level * 100).roundToInt()), level, "send_${ch}_$bus") {
                 actions.setSend(ch, bus, it)
             }
         }

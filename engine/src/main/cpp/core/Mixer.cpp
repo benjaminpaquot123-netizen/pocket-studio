@@ -8,6 +8,29 @@
 
 namespace ps {
 
+namespace {
+
+// C18T-12: the returns' equalisers and « Grave en mono » switched on or off while they are heard:
+// their filters fade in and out over kShareMs instead of coming and going at once. Each filter's
+// share (0 passed by .. 1 heard) is kept in the master's strip, in the settings that strip never
+// uses: every setter of a fader, a pan, a layer's gain or a send refuses kMaster, and nothing but
+// computeTargets (for gains the master's strip does not apply) reads them.
+constexpr float kShareMs = 20.0f;
+template <class Strip>
+float& lowCutShare(Strip& master, int bus) { return master.send[static_cast<size_t>(bus)]; }
+template <class Strip>
+float& highCutShare(Strip& master, int bus) { return bus == 0 ? master.volume : master.linear; }
+template <class Strip>
+float& monoBassShare(Strip& master) { return master.pan; }
+
+// One frame of a share's way to on or off.
+float stepShare(float& share, bool on, float step) {
+    share = on ? std::min(1.0f, share + step) : std::max(0.0f, share - step);
+    return share;
+}
+
+}  // namespace
+
 void Mixer::prepare(int sampleRate) {
     const auto rate = static_cast<float>(sampleRate);
     quietFrames_ = 2 * sampleRate;  // 2 s at any rate
@@ -36,6 +59,7 @@ void Mixer::prepare(int sampleRate) {
     reverb_.prepare(rate);
     reverb_.attachPlate(plate_.get());
     delay_.prepare(rate);
+    stripLevel_.fill(0.0f);  // nothing heard: the shares go straight to their settings
     for (int b = 0; b < kBuses; ++b) updateReturnEq(b);
     setMonoBass(monoBassHz_);
     groupDuck_.prepare(rate);
@@ -438,20 +462,45 @@ void Mixer::updateReturnEq(int bus) {
     auto& eq = returnEq_[static_cast<size_t>(bus)];
     const float low = 40.0f * std::pow(25.0f, eq.lowCut);
     const float high = 1000.0f * std::pow(20.0f, eq.highCut);
-    eq.hpL.highPass(rate_, low);
-    eq.hpR.highPass(rate_, low);
-    eq.lpL.lowPass(rate_, std::min(high, 0.45f * rate_));
-    eq.lpR.lowPass(rate_, std::min(high, 0.45f * rate_));
+    // Switched off while heard: the filter fades out as it was. From off, it starts from silence.
+    auto& master = strips_[kMaster];
+    float& lowShare = lowCutShare(master, bus);
+    float& highShare = highCutShare(master, bus);
+    const bool lowOn = eq.lowCut > 0.0f, highOn = eq.highCut < 1.0f;
+    if (lowShare <= 0.0f) {
+        eq.hpL.reset();
+        eq.hpR.reset();
+    }
+    if (highShare <= 0.0f) {
+        eq.lpL.reset();
+        eq.lpR.reset();
+    }
+    if (stripLevel_[kMaster] < kSilentLevel) {
+        lowShare = lowOn ? 1.0f : 0.0f;
+        highShare = highOn ? 1.0f : 0.0f;
+    }
+    if (lowOn) {
+        eq.hpL.highPass(rate_, low);
+        eq.hpR.highPass(rate_, low);
+    }
+    if (highOn) {
+        eq.lpL.lowPass(rate_, std::min(high, 0.45f * rate_));
+        eq.lpR.lowPass(rate_, std::min(high, 0.45f * rate_));
+    }
 }
 
 void Mixer::setMonoBass(float hz) {
     if (std::isnan(hz)) return;
     monoBassHz_ = std::clamp(hz, 0.0f, 400.0f);
-    if (monoBassHz_ < 20.0f) {
-        monoBassHz_ = 0.0f;
+    if (monoBassHz_ < 20.0f) monoBassHz_ = 0.0f;
+    const bool on = monoBassHz_ > 0.0f;
+    float& share = monoBassShare(strips_[kMaster]);
+    // Off while heard: the filters run on as they were until their share is gone (processChunk).
+    if (share <= 0.0f) {
         for (auto& f : monoBass_) f.reset();
-        return;
     }
+    if (stripLevel_[kMaster] < kSilentLevel) share = on ? 1.0f : 0.0f;
+    if (!on) return;
     for (auto& f : monoBass_) f.highPass(rate_, monoBassHz_);
 }
 
@@ -494,6 +543,11 @@ void Mixer::computeTargets() {
     const float drumsFader = (drums.volume / 0.8f) * (drums.volume / 0.8f);
     for (size_t ch = 0; ch < strips_.size(); ++ch) {
         auto& s = strips_[ch];
+        if (ch == kMaster) {
+            // No fader nor sends of its own; a whole-mix echo throw still counts for echoInUse.
+            s.sendGain[1].setTarget(throws_[ch][1].on ? 1.0f : 0.0f);
+            continue;
+        }
         // A pad's strip goes through the drums' one: heard when the drums are (its reverb too).
         const bool pad = isPad(static_cast<int>(ch));
         const bool padAudible = anyPadSolo ? (s.solo || drums.solo) : (!anySolo || drums.solo);
@@ -572,22 +626,17 @@ void Mixer::process(const float* const* channels, const float* const* rights, co
         for (int e = 0; e < events_; ++e) {
             if (eventOffset_[static_cast<size_t>(e)] == offset) liveLine(eventStep_[static_cast<size_t>(e)], eventBar_[static_cast<size_t>(e)]);
         }
-        const int n = end - offset;
-        // Without a transport, a throw lasts a beat of frames.
-        if (anyThrow_ && !clock_) {
-            for (int ch = 0; ch < kChannels; ++ch) {
-                for (int b = 0; b < kBuses; ++b) {
-                    auto& t = throws_[static_cast<size_t>(ch)][static_cast<size_t>(b)];
-                    if (!t.on || t.endStep >= 0) continue;
-                    t.framesLeft -= n;
-                    if (t.framesLeft <= 0.0) {
-                        t.on = false;
-                        updateTargets();
-                        updateMasterSends();
-                    }
+        // A throw pressed with no step known (stopped, or just before ▶) lasts a beat of frames, with
+        // the clock running or not (C18T-12). The chunk ends with it: the same whatever the blocks.
+        auto framedThrow = [](const Throw& t) { return t.on && t.endStep < 0; };
+        if (anyThrow_) {
+            for (const auto& strip : throws_) {
+                for (const auto& t : strip) {
+                    if (framedThrow(t) && t.framesLeft < end - offset) end = offset + std::max(1, static_cast<int>(std::ceil(t.framesLeft)));
                 }
             }
         }
+        const int n = end - offset;
         updateMasterSends();
         // Hand this chunk's sidechain events to the pumps (every insert slot, master included).
         int beatAt = -1;
@@ -611,6 +660,19 @@ void Mixer::process(const float* const* channels, const float* const* rights, co
         framesSinceBeat_ = beatAt >= 0 ? offset + n - beatAt : framesSinceBeat_ + n;
         flushTargets();
         processChunk(channels, rights, direct, out + static_cast<size_t>(offset) * outChannels, n, outChannels, offset);
+        if (anyThrow_) {
+            for (auto& strip : throws_) {
+                for (auto& t : strip) {
+                    if (!framedThrow(t)) continue;
+                    t.framesLeft -= n;
+                    if (t.framesLeft <= 0.0) {
+                        t.on = false;
+                        updateTargets();
+                        updateMasterSends();
+                    }
+                }
+            }
+        }
         offset = end;
     }
     // A switch past this call's frames (never scheduled so): at once rather than lost.
@@ -897,10 +959,15 @@ void Mixer::processChunk(const float* const* channels, const float* const* right
     }
     // Send returns, then the master inserts and the Live effects; the metronome / test tone after
     // them (a tape stop or the DJ filter must not take the click along), before the limiter.
+    const float shareStep = 1.0f / (0.001f * kShareMs * rate_);
     for (size_t b = 0; b < kBuses; ++b) {
         auto& ret = busReturn_[b];
         // Turned by the live grid, or equalised (S4): into its own buffer first.
-        const bool plain = ret.target() == 1.0f && ret.current() == 1.0f && !returnEq_[b].active();
+        auto& eq = returnEq_[b];
+        float& lowShare = lowCutShare(strips_[kMaster], static_cast<int>(b));
+        float& highShare = highCutShare(strips_[kMaster], static_cast<int>(b));
+        const bool equalised = eq.active() || lowShare > 0.0f || highShare > 0.0f;
+        const bool plain = ret.target() == 1.0f && ret.current() == 1.0f && !equalised;
         // Turned by the live grid: the effect plays into its own buffer, then into the mix scaled
         // (S5: or into the Musique bus).
         const bool retGroup = grouped && groupReturn_[b];
@@ -925,17 +992,29 @@ void Mixer::processChunk(const float* const* channels, const float* const* right
         else delay_.process(busL_[b].data(), busR_[b].data(), outL, outR, n);
         if (!heard) continue;
         if (plain) continue;
-        auto& eq = returnEq_[b];
-        if (eq.active()) {
+        if (equalised) {
+            const bool lowOn = eq.lowCut > 0.0f, highOn = eq.highCut < 1.0f;
             for (int i = 0; i < n; ++i) {
                 float l = retL_[static_cast<size_t>(i)], r = retR_[static_cast<size_t>(i)];
-                if (eq.lowCut > 0.0f) {
-                    l = eq.hpL.process(l);
-                    r = eq.hpR.process(r);
+                if (lowOn || lowShare > 0.0f) {
+                    const float fl = eq.hpL.process(l), fr = eq.hpR.process(r);
+                    const float k = stepShare(lowShare, lowOn, shareStep);
+                    l = k >= 1.0f ? fl : l + k * (fl - l);
+                    r = k >= 1.0f ? fr : r + k * (fr - r);
+                    if (k <= 0.0f) {
+                        eq.hpL.reset();
+                        eq.hpR.reset();
+                    }
                 }
-                if (eq.highCut < 1.0f) {
-                    l = eq.lpL.process(l);
-                    r = eq.lpR.process(r);
+                if (highOn || highShare > 0.0f) {
+                    const float fl = eq.lpL.process(l), fr = eq.lpR.process(r);
+                    const float k = stepShare(highShare, highOn, shareStep);
+                    l = k >= 1.0f ? fl : l + k * (fl - l);
+                    r = k >= 1.0f ? fr : r + k * (fr - r);
+                    if (k <= 0.0f) {
+                        eq.lpL.reset();
+                        eq.lpR.reset();
+                    }
                 }
                 retL_[static_cast<size_t>(i)] = l;
                 retR_[static_cast<size_t>(i)] = r;
@@ -994,13 +1073,19 @@ void Mixer::processChunk(const float* const* channels, const float* const* right
     }
 
     // S4: the lows in mono (the side high-passed), before the master's gain and chain.
-    if (monoBassHz_ > 0.0f) {
+    float& monoShare = monoBassShare(strips_[kMaster]);
+    if (monoBassHz_ > 0.0f || monoShare > 0.0f) {
         for (int i = 0; i < n; ++i) {
             const float l = mL_[static_cast<size_t>(i)], r = mR_[static_cast<size_t>(i)];
-            const float mid = 0.5f * (l + r);
-            const float side = monoBass_[1].process(monoBass_[0].process(0.5f * (l - r)));
+            const float mid = 0.5f * (l + r), wide = 0.5f * (l - r);
+            const float high = monoBass_[1].process(monoBass_[0].process(wide));
+            const float k = stepShare(monoShare, monoBassHz_ > 0.0f, shareStep);
+            const float side = k >= 1.0f ? high : wide + k * (high - wide);
             mL_[static_cast<size_t>(i)] = mid + side;
             mR_[static_cast<size_t>(i)] = mid - side;
+        }
+        if (monoShare <= 0.0f) {
+            for (auto& f : monoBass_) f.reset();
         }
     }
     // The master's gain, then the master chain (drive, clipper, true-peak limiter, meter), the
@@ -1125,6 +1210,7 @@ void Mixer::setClockRunning(bool on) {
     if (on == clock_) return;
     clock_ = on;
     perf_.setClock(on);
+    if (on) lastStep_ = -1;  // C18T-12: the last play's step says nothing of this one's beats
     // ▶: the integrated loudness and the true peak count from here.
     if (on) chain_->meter().reset();
     if (on) return;

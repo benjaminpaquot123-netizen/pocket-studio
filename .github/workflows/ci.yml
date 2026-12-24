@@ -83,10 +83,16 @@ jobs:
   # the marble guard (docs/AIDE-FUSIONS-TESTS.md, « À décider » 5): minutes, no Gradle. In EVERY scope, beside the
   # long jobs. One script, which scripts/bench/entree-paquet.sh plays too before it launches a packet's CI. Only the
   # publish job waits for this one: red here, nothing is published.
+  # In parts, one machine each (lot « rep-banc-marge »): under 8 minutes a part, the limit only stops a hung run. The
+  # script holds the split; scripts/ci/test_controles_parts.py checks that every part is here and no check is lost.
   outils:
-    name: Bench tests and pre-flight
+    name: Bench tests and pre-flight (part ${{ matrix.part }}/2)
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -95,7 +101,7 @@ jobs:
         env:
           # Réglage 2, « garde du marbre » (docs/REGLES-CHEF.md): where the push started from.
           GARDE_MARBRE_BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
-        run: scripts/ci/controles-rapides.sh
+        run: scripts/ci/controles-rapides.sh --part ${{ matrix.part }}/2
 
   engine:
     name: Engine tests (Linux)

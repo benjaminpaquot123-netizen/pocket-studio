@@ -1,5 +1,22 @@
-# C18T-69 : relecture neuve
-relu : 18e38506
+# Relecture neuve : lot C18T-69
+
+relu : 6e04196eba9c2d236fde592f20aa09ee29707afe
+
+## Relecture à la porte du paquet 50
+
+Tête lue : 6e04196eba (posée sur 68), contre 47eb06370f. Lecture seule : aucun test joué.
+
+- Fusion : refaite avec `git merge-tree`. 28 conflits, tous des catalogues ; hors conflits, la tête est exactement la fusion propre des deux parents, le code de 68 compris.
+- Textes : 271 catalogues comparés clé par clé (base, lot, P) : rien de perdu ni changé. 3184 JSON valides. `I18n.kt` identique à P, 91 zones une fois chacune. Les 2 phrases neuves sont remplies dans les 14 langues. Aucun marqueur de conflit.
+- Code : tout ce qui est appelé existe dans P ; rien de P n'est défait. La limite des fondus (4096 temps, 1024 mesures en 4/4) est celle du moteur, qui n'est pas touché.
+- Rouge attendu en CI : `C18t25PartSheetTest#aFadeTooFarInTheSongIsNotSaidToLackACurve` est toujours dans la tête et contredit la phrase de 428. À remplacer avant la CI du paquet, comme prévu dans PAQUET-50.md, 5.2.
+- Rouge attendu en CI : une phrase de `c18t_25.json` devient orpheline (`noTranslationIsLeftUnused`), prévue pour la purge de fin (5.3).
+- Gêne, déjà écrite : « Montée avant » après la mesure 255 est refusée en accusant à tort les 16 courbes ; ancien.
+- Depuis « relu » (18e38506) : seul le fichier de relecture a été ajouté. « fichiers: » correspond au diff, avec 68 en dessous.
+- Dépôt public : ni secret, ni audio, ni nom à cacher, ni lien symbolique.
+
+## Relecture d'avant l'absorption
+relu alors sur 18e38506
 
 Relecteur neuf, en lecture seule, sans lancer de test : les scénarios sont lus dans le code, aucun n'est rejoué. Deux relectures neuves avant celle-ci : la première, sur `d90d4566`, avait trouvé 1 grave (la batterie d'une partie coupée, à l'énergie 4, se décalait d'une mesure à la variation), corrigé par `1934baf9`, preuve `C18t69MadeItsOwnTest#aPartAtEnergyFourThatStartsOnItsSecondBarStillDoes` ; la deuxième, sur `1934baf9`, 0 bloquant et 0 grave, deux gênes corrigées par `b5c98f5d`. Aucun code changé depuis `b5c98f5d`.
 
@@ -22,5 +39,7 @@ Relecteur neuf, en lecture seule, sans lancer de test : les scénarios sont lus 
 6. Détail, ancien. La fin qui commence après la mesure 255 : son fondu est bon, mais le filtre du coup de la montée n'est pas écrit.
 
 Rapport : aucune affirmation fausse trouvée. Non vérifié par le relecteur : les résultats de tests annoncés, le rendu audio, la qualité fine des traductions.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

@@ -263,7 +263,8 @@ object GuideActions {
         if (p.song.any { it.scene == i || i in it.play.values }) return null
         val all = p.allScenes
         if (i !in all.indices || i == p.scene) return null
-        return p.copy(scenes = all.mapIndexed { k, s -> if (k == i) Scene() else s }, automation = p.automation.map { it.copy(sceneValues = it.sceneValues - i) }).syncScenes()
+        return p.copy(scenes = all.mapIndexed { k, s -> if (k == i) Scene() else s }, automation = p.automation.map { it.copy(sceneValues = it.sceneValues - i) },
+            metreBefore = p.metreBefore.movedBy { k -> k.takeIf { it != i } }).syncScenes()
     }
 
     /** A free note on the song (or on track [track]). */

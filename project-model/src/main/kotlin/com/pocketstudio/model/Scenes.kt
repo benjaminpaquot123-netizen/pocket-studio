@@ -373,6 +373,7 @@ fun Project.moveScene(from: Int, to: Int, replace: Boolean = false): Project {
         mixer = synced.mixer.mapInserts { ins ->
             ins.scenes?.let { set -> ins.copy(scenes = set.filter { !(replace && it == to) }.map(map).sorted().toSet()) } ?: ins
         },
+        metreBefore = synced.metreBefore.movedBy { i -> map(i).takeIf { !(replace && i == to) } },
     ).showing(list, map(synced.scene))
 }
 
@@ -418,7 +419,7 @@ fun Project.copySceneTo(index: Int): Project {
     val mixer = synced.mixer.mapInserts { ins ->
         ins.scenes?.let { set -> ins.copy(scenes = (if (synced.scene in set) set + index else set - index).sorted().toSet()) } ?: ins
     }
-    return synced.copy(scenes = list, automation = automation, mixer = mixer).syncScenes()
+    return synced.copy(scenes = list, automation = automation, mixer = mixer, metreBefore = synced.metreBefore.copied(synced.scene, index)).syncScenes()
 }
 
 /**
@@ -427,7 +428,7 @@ fun Project.copySceneTo(index: Int): Project {
  * (a polyrhythm, [DrumLane.length]) goes back to the pattern's: an empty scene starts square.
  */
 fun Project.clearCurrentScene(): Project = copy(
-    drums = drums.copy(lanes = drums.lanes.map { it.copy(hits = emptyMap(), length = 0) }),
+    drums = drums.copy(lanes = drums.lanes.map { it.copy(hits = emptyMap(), length = 0) }, metreBefore = null),
     acid = acid.copy(steps = acid.steps.map { it.copy(gate = false) }),
     synthNotes = synthNotes.cleared(),
     tracks = tracks.map { it.copy(notes = it.notes.cleared()) },
@@ -441,7 +442,7 @@ fun Project.clearCurrentScene(): Project = copy(
 fun Project.copyOf(index: Int): Int? {
     val all = allScenes
     val s = all.getOrNull(index)?.takeUnless { it.isEmpty } ?: return null
-    fun content(scene: Scene) = scene.copy(name = "", label = "", chordStarts = emptyMap())
+    fun content(scene: Scene) = scene.copy(name = "", label = "", chordStarts = emptyMap(), drums = scene.drums.copy(metreBefore = null))
     return (0 until index).firstOrNull { content(all[it]) == content(s) }
 }
 
@@ -558,55 +559,146 @@ fun Project.togglePartTrack(index: Int, key: String): Project = copy(
 
 /**
  * Time signature [beats]/4 for the whole project: every scene's drum loop keeps its number of
- * bars (64 steps at most), so its grid stays whole bars. Only the loop's length changes: hits
+ * bars, so its grid stays whole bars ([DrumPattern.inMetre]). Only the loop's length changes: hits
  * past its new end stay (unheard), so trying 3/4 and going back to 4/4 gives the beat back. An
- * audio clip keeps its bar and its number of bars.
+ * audio clip keeps its bar and its number of bars, a curve over the whole part its number of bars.
  */
 fun Project.withBeatsPerBar(beats: Int): Project {
     val from = stepsPerBar
     val to = beats.coerceIn(Project.MIN_BEATS, Project.MAX_BEATS) * 4
-    fun convert(d: DrumPattern): DrumPattern {
-        val bars = (d.steps / from).coerceAtLeast(1)
-        val n = (bars * to).coerceIn(DrumPattern.MIN_STEPS, DrumPattern.MAX_STEPS / to * to)
-        // Hits kept past the end come back as they were; with none, a longer bar repeats the
-        // groove instead of leaving silent beats.
-        val restoring = d.lanes.any { lane -> lane.hits.keys.any { it >= d.steps } }
-        if (n <= d.steps || restoring) return d.copy(steps = n)
-        return d.copy(
-            steps = n,
-            lanes = d.lanes.map { lane ->
-                lane.copy(hits = lane.hits + (d.steps until n).mapNotNull { st -> lane.hits[st % d.steps]?.let { st to it } })
-            },
-        )
-    }
-    fun convert(c: AudioClip): AudioClip {
-        val bars = ((c.loopSteps + from - 1) / from).coerceAtLeast(1)
-        return c.copy(
-            start = (c.start / from * to + (c.start % from).coerceAtMost(to - 1)).coerceAtMost((if (c.song) AudioClip.MAX_SONG_START else AudioClip.MAX_START) / to * to),
-            loopSteps = (bars * to).coerceAtMost(AudioClip.MAX_LOOP / to * to),
-        )
+    // Each length, curve and take is converted from what it was before the first signature tried, as long as it is still
+    // what that signature made of it: back there, everything is as it was (C18-rythme-143, 337, 111).
+    val memory = metreBefore
+    val lengths = mutableListOf<MetreBefore.Loop>()
+    fun length(scene: Int, track: Int, now: Int, max: Int): Int {
+        val m = memory.lengths.firstOrNull { it.scene == scene && it.track == track && it.now == now && it.beats * 4 != from }
+        val bar = m?.let { it.beats * 4 } ?: from
+        val before = m?.before ?: now
+        if (bar == to) return before
+        val n = barsInMetre(before, bar, to, max)
+        if (barsInMetre(n, to, bar, max) != before) lengths += MetreBefore.Loop(scene, track, bar / 4, before, n)
+        return n
     }
     // Notes and the 303 keep their number of bars too (REV-98: a one-bar loop in 3/4 stayed 16
     // steps, so the scene lasted two bars). Notes past a shorter end stay hidden and come back.
-    fun convert(c: NoteClip): NoteClip {
-        val bars = ((c.steps + from - 1) / from).coerceAtLeast(1)
-        return c.copy(steps = (bars * to).coerceIn(NoteClip.MIN_STEPS, NoteClip.MAX_STEPS / to * to))
+    fun convert(c: NoteClip, scene: Int, track: Int): NoteClip = c.copy(steps = length(scene, track, c.steps, NoteClip.MAX_STEPS))
+    fun convert(a: AcidPattern, scene: Int): AcidPattern = a.copy(length = length(scene, MetreBefore.ACID, a.length, AcidPattern.MAX_STEPS))
+    // A curve over the whole part lasts as long as it does; one on the drums' loop (0) follows them by itself.
+    val curves = mutableListOf<MetreBefore.Curve>()
+    fun convert(lane: AutomationLane): AutomationLane {
+        if (lane.loopSteps == 0) return lane
+        val m = memory.curves.firstOrNull { it.target == lane.target && it.now == lane.loopSteps && it.beats * 4 != from }
+        val bar = m?.let { it.beats * 4 } ?: from
+        val before = m?.before ?: lane.loopSteps
+        if (bar == to) return lane.copy(loopSteps = before)
+        val n = barsInMetre(before, bar, to, AutomationLane.STEPS)
+        if (barsInMetre(n, to, bar, AutomationLane.STEPS) != before) curves += MetreBefore.Curve(lane.target, bar / 4, before, n)
+        return lane.copy(loopSteps = n)
     }
-    fun convert(a: AcidPattern): AcidPattern {
-        val bars = ((a.length + from - 1) / from).coerceAtLeast(1)
-        return a.copy(length = (bars * to).coerceAtMost(AcidPattern.MAX_STEPS / to * to))
+    // Two takes alike have each their own entry: one read is taken out.
+    val waiting = memory.clips.toMutableList()
+    val clips = mutableListOf<MetreBefore.Clip>()
+    fun convert(c: AudioClip, track: Int): AudioClip {
+        val m = waiting.firstOrNull { it.isOf(c, track) && it.nowStart == c.start && it.nowLoop == c.loopSteps && it.beats * 4 != from }?.also { waiting.remove(it) }
+        val bar = m?.let { it.beats * 4 } ?: from
+        val home = if (m == null) c else c.copy(start = m.start, loopSteps = m.loop)
+        if (bar == to) return home
+        val n = home.inMetre(bar, to)
+        if (n.inMetre(to, bar) != home) clips += MetreBefore.Clip(track, c.file, c.scene, c.song, bar / 4, home.start, home.loopSteps, n.start, n.loopSteps)
+        return n
     }
-    return copy(
+    if (from == to) return sanitized()
+    val shown = if (scenes.isEmpty()) 0 else scene.coerceIn(scenes.indices)
+    val converted = copy(
         beatsPerBar = to / 4,
-        drums = convert(drums),
-        acid = convert(acid),
-        synthNotes = convert(synthNotes),
-        tracks = tracks.map { t -> t.copy(notes = convert(t.notes)) },
-        scenes = scenes.map { s ->
-            s.copy(drums = convert(s.drums), acid = convert(s.acid), synthNotes = convert(s.synthNotes), trackNotes = s.trackNotes.mapValues { (_, c) -> convert(c) })
+        drums = drums.inMetre(from, to),
+        acid = convert(acid, shown),
+        synthNotes = convert(synthNotes, shown, 0),
+        tracks = tracks.map { t -> t.copy(notes = convert(t.notes, shown, t.id)) },
+        // The scene shown is mirrored above ([syncScenes]): its lengths are kept once.
+        scenes = scenes.mapIndexed { i, s ->
+            val d = s.drums.inMetre(from, to)
+            if (i == shown) s.copy(drums = d)
+            else s.copy(drums = d, acid = convert(s.acid, i), synthNotes = convert(s.synthNotes, i, 0), trackNotes = s.trackNotes.mapValues { (id, c) -> convert(c, i, id) })
         },
-        audioTracks = audioTracks.map { t -> t.mapTakes(::convert) },
-    ).sanitized()
+        automation = automation.map(::convert),
+        audioTracks = audioTracks.map { t -> t.mapTakes { convert(it, t.id) } },
+    )
+    return converted.copy(metreBefore = MetreBefore(lengths, curves, clips)).sanitized()
+}
+
+/** A loop of [steps] with bars of [to] sixteenths instead of [from]: as many bars, up to the whole bars [max] holds. */
+private fun barsInMetre(steps: Int, from: Int, to: Int, max: Int): Int =
+    (((steps + from - 1) / from).coerceAtLeast(1) * to).coerceAtMost(max / to * to)
+
+/** This take on the same bar with bars of [to] sixteenths instead of [from]; later in it than the new bar lasts, on its last step. */
+private fun AudioClip.inMetre(from: Int, to: Int): AudioClip = copy(
+    start = (start / from * to + (start % from).coerceAtMost(to - 1)).coerceAtMost((if (song) AudioClip.MAX_SONG_START else AudioClip.MAX_START) / to * to),
+    loopSteps = barsInMetre(loopSteps, from, to, AudioClip.MAX_LOOP),
+)
+
+/**
+ * What a time signature tried could not keep ([withBeatsPerBar]): the lengths, curves and takes that would not come back by
+ * the count of their bars alone, as they were ([Loop.before]…) in [Loop.beats]/4 and as they are now. One changed since by
+ * hand is no longer what the signature made of it: its entry counts for nothing. The drums keep their own ([DrumPattern.metreBefore]).
+ */
+@OptIn(ExperimentalSerializationApi::class)
+@Serializable
+data class MetreBefore(
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val lengths: List<Loop> = emptyList(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val curves: List<Curve> = emptyList(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val clips: List<Clip> = emptyList(),
+) {
+    /** The loop of [track] (an instrument track's id, or [ACID]) in scene [scene]. */
+    @Serializable
+    data class Loop(val scene: Int, val track: Int, val beats: Int, val before: Int, val now: Int)
+
+    /** The [AutomationLane.loopSteps] of the curve on [target]. */
+    @Serializable
+    data class Curve(val target: AutoTarget, val beats: Int, val before: Int, val now: Int)
+
+    /** The place and the loop of a take of audio track [track]. */
+    @Serializable
+    data class Clip(
+        val track: Int, val file: String, val scene: Int? = null, val song: Boolean = false,
+        val beats: Int, val start: Int, val loop: Int, val nowStart: Int, val nowLoop: Int,
+    ) {
+        internal fun isOf(c: AudioClip, id: Int) = track == id && file == c.file && scene == c.scene && song == c.song
+    }
+
+    internal val isEmpty: Boolean get() = lengths.isEmpty() && curves.isEmpty() && clips.isEmpty()
+
+    /** The scenes changed places: [to] gives where each one is now, null for one that is gone. */
+    internal fun movedBy(to: (Int) -> Int?): MetreBefore = if (isEmpty) this else copy(
+        lengths = lengths.mapNotNull { l -> to(l.scene)?.let { l.copy(scene = it) } },
+        clips = clips.mapNotNull { c -> if (c.scene == null) c else to(c.scene)?.let { c.copy(scene = it) } },
+    )
+
+    /** Scene [from] copied onto [to] (its takes are not). */
+    internal fun copied(from: Int, to: Int): MetreBefore = if (from == to || lengths.isEmpty()) this else copy(
+        lengths = lengths.filter { it.scene != to }.let { kept -> kept + kept.filter { it.scene == from }.map { it.copy(scene = to) } },
+    )
+
+    companion object {
+        const val ACID = -1
+    }
+}
+
+/** [Project.metreBefore] without what names a scene, a track or a curve that is gone, nor a value no signature gives (a damaged file). */
+internal fun Project.withMetreMemoryFitted(): Project {
+    val m = metreBefore
+    if (m.isEmpty) return this
+    val scenes = allScenes.indices
+    val ids = tracks.mapTo(hashSetOf(MetreBefore.ACID, 0)) { it.id }
+    val targets = automation.mapTo(HashSet()) { it.target }
+    val audio = audioTracks.mapTo(HashSet()) { it.id }
+    val metres = Project.MIN_BEATS..Project.MAX_BEATS
+    val fitted = MetreBefore(
+        m.lengths.filter { it.scene in scenes && it.track in ids && it.beats in metres && it.before in 1..(if (it.track == MetreBefore.ACID) AcidPattern.MAX_STEPS else NoteClip.MAX_STEPS) },
+        m.curves.filter { it.target in targets && it.beats in metres && it.before in 1..AutomationLane.STEPS },
+        m.clips.filter { it.track in audio && it.beats in metres && it.start in 0..(if (it.song) AudioClip.MAX_SONG_START else AudioClip.MAX_START) && it.loop in 1..AudioClip.MAX_LOOP },
+    )
+    return if (fitted == m) this else copy(metreBefore = fitted)
 }
 
 /**

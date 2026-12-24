@@ -166,6 +166,8 @@ data class Project(
      * it stays hidden while it is still blank ([firstTrackDeleted]). Left out of the file when false.
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val firstTrackHidden: Boolean = false,
+    /** What the time signature tried did not keep, to give it back ([withBeatsPerBar], [MetreBefore]). Left out of the file when empty. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val metreBefore: MetreBefore = MetreBefore(),
 ) {
     /** Sixteenths in a bar. */
     val stepsPerBar: Int get() = beatsPerBar * 4
@@ -214,7 +216,7 @@ data class Project(
         voice808 = voice808.copy(kind = PadVoice.BASS_808).sanitized(),
         guide = guide.sanitized(),
         synthLayers = Layers.sanitize(synthLayers),
-    ).syncScenes().withFittedSampleRoots().withStemPadNames()
+    ).syncScenes().withMetreMemoryFitted().withFittedSampleRoots().withStemPadNames()
 
     /** REV-98: pads cut from the remixed song by an older version (« Batterie Da Funk ») named as today (« Batterie · Da Funk »). */
     private fun withStemPadNames(): Project {
@@ -270,15 +272,28 @@ data class Project(
     }
 }
 
+/**
+ * A drum loop before the time signature changed: [steps] long in [beats]/4, [now] in the one tried. [repeated]: its groove
+ * was repeated into the longer bar, from [steps] to [now] (those hits go when the signature is undone).
+ */
+@Serializable
+data class DrumMetre(val beats: Int, val steps: Int, val now: Int, val repeated: Boolean = false) {
+    internal val isClean: Boolean get() = beats in Project.MIN_BEATS..Project.MAX_BEATS &&
+        listOf(steps, now).all { it in DrumPattern.MIN_STEPS..DrumPattern.MAX_STEPS && it % 4 == 0 }
+}
+
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class DrumPattern(
     val steps: Int = 16,
     val lanes: List<DrumLane> = List(PAD_COUNT) { DrumLane() },
+    /** The loop before the time signature tried ([inMetre]); it counts only while the loop still lasts [DrumMetre.now]. Left out of the file when none. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val metreBefore: DrumMetre? = null,
 ) {
     fun sanitized(): DrumPattern {
         val s = steps.coerceIn(MIN_STEPS, MAX_STEPS) / 4 * 4
         // Already clean: the pattern itself (an edit on a big project rebuilds only what changed).
-        if (s == steps && lanes.size == PAD_COUNT && lanes.all { it.isClean() }) return this
+        if (s == steps && lanes.size == PAD_COUNT && lanes.all { it.isClean() } && metreBefore?.isClean != false) return this
         val fixedLanes = (lanes + List((PAD_COUNT - lanes.size).coerceAtLeast(0)) { DrumLane() }).take(PAD_COUNT)
         return copy(
             steps = s,
@@ -291,28 +306,67 @@ data class DrumPattern(
                     length = lane.length.coerceIn(0, MAX_STEPS),
                 )
             },
+            metreBefore = metreBefore?.takeIf { it.isClean },
         )
     }
+
+    /**
+     * This loop with bars of [to] sixteenths instead of [from]: as many bars. A longer bar repeats the groove instead of
+     * leaving silent beats, unless hits wait past the end: those come back as they were. The loop it starts from is kept
+     * in [metreBefore], and every other signature tried starts from there again: back in the first one, the loop is as it
+     * was, its silences too (C18-rythme-384); what was written meanwhile stays.
+     */
+    internal fun inMetre(from: Int, to: Int): DrumPattern {
+        if (from == to) return this
+        val m = metreBefore?.takeIf { it.now == steps && it.beats * 4 != from && stepsInMetre(it.steps, it.beats * 4, from) == steps }
+        val home = when {
+            m == null -> copy(metreBefore = null)
+            !m.repeated -> copy(steps = m.steps, metreBefore = null)
+            else -> copy(steps = m.steps, metreBefore = null, lanes = lanes.map { l ->
+                l.copy(hits = l.hits.filter { (st, hit) -> st !in m.steps until m.now || hit != l.hits[st % m.steps] })
+            })
+        }
+        val bar = m?.let { it.beats * 4 } ?: from
+        if (to == bar) return home
+        val n = stepsInMetre(home.steps, bar, to)
+        val written = home.lanes.any { it.hits.isNotEmpty() }
+        val repeats = n > home.steps && written && home.lanes.none { lane -> lane.hits.keys.any { it >= home.steps } }
+        return home.copy(
+            steps = n,
+            lanes = if (!repeats) home.lanes else home.lanes.map { lane ->
+                lane.copy(hits = lane.hits + (home.steps until n).mapNotNull { st -> lane.hits[st % home.steps]?.let { st to it } })
+            },
+            // An empty loop has nothing to give back but its length.
+            metreBefore = DrumMetre(bar / 4, home.steps, n, repeats).takeIf { written || stepsInMetre(n, to, bar) != home.steps },
+        )
+    }
+
+    private fun stepsInMetre(steps: Int, from: Int, to: Int): Int =
+        ((steps / from).coerceAtLeast(1) * to).coerceIn(MIN_STEPS, MAX_STEPS / to * to)
 
     /**
      * The loop at [newSteps] (whole beats, [MIN_STEPS] to [MAX_STEPS]: 16 bars since step 7a). A shorter one keeps the hits past its end, unheard
      * (as [sanitized] does): grown again, they are back. A longer one repeats the current loop, so the
      * groove keeps going, only over stretches of it (each the old loop's length) that hold no hit yet
-     * on any pad: what was kept there comes back as it was, never overwritten nor doubled.
+     * on any pad: what was kept there comes back as it was, never overwritten nor doubled. The end of the bar a shorter
+     * time signature left out ([metreBefore]) is no bar kept: grown past it, the loop repeats over it (C18-rythme-120).
      */
     fun withSteps(newSteps: Int): DrumPattern {
         val n = (newSteps.coerceIn(MIN_STEPS, MAX_STEPS) / 4) * 4
         if (n == steps) return this
-        if (n < steps) return copy(steps = n)
+        val metre = metreBefore?.takeIf { it.now >= steps }
+        if (n < steps) return copy(steps = n, metreBefore = metre)
         val old = steps.coerceAtLeast(1)
+        val leftOut = if (metre != null && metre.now < n) metre.now until metre.steps else IntRange.EMPTY
         // The stretches past the old end with a hit kept there: left as they are.
-        val kept = lanes.flatMapTo(HashSet()) { lane -> lane.hits.keys.filter { it in old until n }.map { it / old } }
+        val kept = lanes.flatMapTo(HashSet()) { lane -> lane.hits.keys.filter { it in old until n && it !in leftOut }.map { it / old } }
         return copy(
             steps = n,
             lanes = lanes.map { lane ->
                 val repeated = (old until n).filter { it / old !in kept }.mapNotNull { st -> lane.hits[st % old]?.let { st to it } }
-                lane.copy(hits = lane.hits + repeated)
+                lane.copy(hits = lane.hits.filterKeys { it !in leftOut || it / old in kept } + repeated)
             },
+            metreBefore = metre?.takeIf { n <= it.now },
         )
     }
 

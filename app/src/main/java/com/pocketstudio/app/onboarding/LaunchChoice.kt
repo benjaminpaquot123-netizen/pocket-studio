@@ -496,6 +496,8 @@ private fun OtherChoices(actions: LaunchActions, hint: com.pocketstudio.ui.Scrol
     // SEA-18: a separation running shows how far it is, right over the Remix's card; a touch opens its page.
     com.pocketstudio.app.remix.SeparationJob.state.collectAsState().value.let { job ->
         if (com.pocketstudio.app.remix.SeparationProgressLink.line(job) != null) Counted { com.pocketstudio.app.remix.SeparationProgressLink.Show() }
+        // V1-105: once done, it says the song is ready, at the same place, until it is opened.
+        com.pocketstudio.app.remix.SeparationProgressLink.ready(job)?.let { done -> Counted { com.pocketstudio.app.remix.SeparationProgressLink.Ready(done) } }
     }
     Counted { RemixCard(actions.remix) }
     // Benjamin (n° 25, 2026-11-01): « Pad Live » right under the Remix, like an app of its own.

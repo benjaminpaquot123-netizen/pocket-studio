@@ -107,6 +107,12 @@ class PadLiveController(private val vm: RhythmViewModel) {
         vm.toggleLive(pad, velocity)
     }
 
+    /** A pad silenced by another of its group (C18-live-47): a hit still sounding stops, it is not struck again. */
+    private fun cut(pad: Int) {
+        toggleForTest?.let { it(pad); return }
+        vm.cutLive(pad)
+    }
+
     /**
      * A finger [down] on pad [pad] (any page), or up from it: what its mode says (see
      * [PadLive.touch]); starting, it first stops the others of its group. [velocity]: a
@@ -120,7 +126,7 @@ class PadLiveController(private val vm: RhythmViewModel) {
         // Lot F15, LP-36: an armed take starts on a bar line that sounds; a « coup » alone, nothing playing, never makes one.
         if (down && sounding.isEmpty() && PadLive.modeOf(clip) == PadMode.SHOT && !vm.transport.value.playing) played.hitWithoutBars()
         if (PadLive.touch(clip, down, pad in sounding) != PadTouch.TOGGLE) return
-        PadLive.choked(pads, pad, sounding).forEach { toggle(it) }
+        PadLive.choked(pads, pad, sounding).forEach { cut(it) }
         toggle(pad, velocity)
     }
 
@@ -166,7 +172,7 @@ class PadLiveController(private val vm: RhythmViewModel) {
         val sounding = playing + waiting
         val plan = PadLive.rowLaunch(pads, first, playing, waiting)
         if (plan.starting.isEmpty() && plan.stopping.isEmpty()) return
-        plan.starting.flatMap { PadLive.choked(pads, it, sounding) }.filter { it !in plan.starting }.distinct().forEach { toggle(it) }
+        plan.starting.flatMap { PadLive.choked(pads, it, sounding) }.filter { it !in plan.starting }.distinct().forEach { cut(it) }
         rowForTest?.let { it(first, plan.starting, plan.stopping); return }
         vm.launchLiveRow(first, PadLive.ROW_SIZE, plan.starting, plan.stopping)
     }
@@ -239,10 +245,15 @@ class PadLiveController(private val vm: RhythmViewModel) {
                     vm.padSamples.register(prepared)
                     clips[s.slot] = s.clip(sample.file)
                 }
+                // C18-live-134: a sound put on the page while the pack was made is the user's: it stays.
+                fun mine(q: com.pocketstudio.model.Project, slot: Int): LiveClip? =
+                    q.live.at(PadLive.pad(page, slot))?.takeIf { it.file != p.live.at(PadLive.pad(page, slot))?.file }
                 // The page's pads that sound stop: their sounds are being replaced.
                 val sounding = vm.padsSoundingNow()
-                (0 until PadLive.PAGE_SIZE).map { PadLive.pad(page, it) }.filter { it in sounding }.forEach(::toggle)
-                val put = { q: com.pocketstudio.model.Project -> q.copy(live = PadLive.placed(q.live, page, clips.toList()), padLive = q.padLive.withPack(page, id)) }
+                (0 until PadLive.PAGE_SIZE).filter { mine(vm.project.value, it) == null }.map { PadLive.pad(page, it) }.filter { it in sounding }.forEach(::toggle)
+                val put = { q: com.pocketstudio.model.Project ->
+                    q.copy(live = PadLive.placed(q.live, page, clips.mapIndexed { slot, c -> mine(q, slot) ?: c }), padLive = q.padLive.withPack(page, id))
+                }
                 // A page filled on its own ([fillShownPage]) is not an undo step: it is put in every
                 // step (relecture tour 1, M3: « Annuler » of an older step took it away), wherever the
                 // page is still empty and never had a pack.

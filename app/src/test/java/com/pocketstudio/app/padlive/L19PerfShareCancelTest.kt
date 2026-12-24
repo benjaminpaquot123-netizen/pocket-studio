@@ -51,7 +51,8 @@ class L19PerfShareCancelTest {
         assertFalse("still ending", ending.isCompleted)
         // A new « Pistes séparées » now: refused while the old one ends (no take either, which would say so).
         perf.shareStems(app)
-        assertEquals("nothing new starts while the cancelled one ends", PerfStemsUi.Idle, perf.stems.value)
+        // C18T-21: refused out loud (it used to do nothing, without a word).
+        assertEquals("nothing new starts while the cancelled one ends", PerfStemsUi.Failed("Un export est déjà en cours : attends qu'il finisse."), perf.stems.value)
         gate.complete(Unit)
         runBlocking { ending.join() }
         // Once it has ended, a new one is taken again (here: no take, so it says how to make one).

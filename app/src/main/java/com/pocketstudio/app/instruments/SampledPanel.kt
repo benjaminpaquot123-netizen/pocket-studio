@@ -45,7 +45,7 @@ internal fun SampledPanel(ui: InstrumentUi) {
         Text(
             if (s.file == null) tr("N'importe quel son, même une seconde de ta voix : chaque touche le rejoue plus grave ou plus aigu.") + " " +
                 tr("Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Rythme.")
-            else tr("« %s » sur tout le clavier.", s.name),
+            else tr("« %s » sur tout le clavier.", s.shownName),
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.weight(1f, fill = false),
         )

@@ -70,7 +70,7 @@ object AudioEdits {
         return Pcm(out, ch, pcm.sampleRate)
     }
 
-    /** Keeps [from]..[to] (fractions 0..1 of the length), with 2 ms ramps so the cuts never click. */
+    /** Keeps [from]..[to] (fractions 0..1 of the length), with a 2 ms ramp where a cut is made, so it never clicks (an edge left alone keeps its attack). */
     fun trim(pcm: Pcm, from: Float, to: Float): Pcm {
         val ch = pcm.channels
         val frames = pcm.frames
@@ -82,8 +82,8 @@ object AudioEdits {
         for (i in 0 until ramp) {
             val g = i.toFloat() / ramp
             for (c in 0 until ch) {
-                out[i * ch + c] *= g
-                out[(n - 1 - i) * ch + c] *= g
+                if (a > 0) out[i * ch + c] *= g
+                if (b < frames) out[(n - 1 - i) * ch + c] *= g
             }
         }
         return Pcm(out, ch, pcm.sampleRate)

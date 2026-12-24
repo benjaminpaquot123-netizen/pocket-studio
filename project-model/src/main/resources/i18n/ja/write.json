@@ -16,7 +16,6 @@
   "Ce pad boucle sur": "このパッドのループ長",
   "%d pas": "%d ステップ",
   "Comme la boucle": "ループと同じ",
-  "Polyrythme : ce pad repart tous les %d pas, les autres tous les %d.": "ポリリズム：このパッドは %d ステップごと、ほかは %d ステップごとに戻ります。",
   "Chance de jouer": "鳴る確率",
   "Accords du morceau": "曲のコード",
   "Tonalité : %s. Les pistes qui suivent changent avec les accords, dans toutes les parties.": "キー：%s。追従するトラックは、全パートでコードに合わせて変わります。",

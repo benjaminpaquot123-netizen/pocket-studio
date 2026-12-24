@@ -95,7 +95,9 @@ class GuideNavTest {
         assertEquals(GuideGo.Sound(lead.id), GuideNav.go(GuideOpen("sounds.main", "song"), song, simple = true))
         assertEquals(null, GuideNav.mainTrackOf(Project()))
         val bass = Project(synthNotes = com.pocketstudio.model.NoteClip(notes = listOf(com.pocketstudio.model.Note(0, 4, 36), com.pocketstudio.model.Note(4, 4, 38), com.pocketstudio.model.Note(8, 4, 41))))
-        assertEquals(0, GuideNav.mainTrackOf(bass))
+        // Was 0 (the bass opened as « the melody »). Replaced by V1-068: « Je touche « Son de la mélodie » : le son de la
+        // mélodie s'ouvre ; sans mélodie, le bouton n'est pas proposé. »
+        assertEquals(null, GuideNav.mainTrackOf(bass))
         val withLead = bass.addTrack("Mélodie")!!.let { p ->
             p.withTrack(p.track(1).copy(notes = com.pocketstudio.model.NoteClip(notes = listOf(com.pocketstudio.model.Note(0, 2, 72), com.pocketstudio.model.Note(2, 2, 74)))))
         }

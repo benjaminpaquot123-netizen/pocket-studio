@@ -168,26 +168,33 @@ fun PartyScreen(
             .testTag("padlive_party"),
     ) {
         Column(Modifier.fillMaxSize().padding(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                RoundButton(Icons.Filled.Close, tr("Quitter les gros pads"), "padlive_party_leave", Neon.SurfaceHigh, Neon.TextPrimary, leave)
-                Spacer(Modifier.weight(1f))
-                PadLive.PAGE_NAMES.forEachIndexed { i, letter ->
-                    val chosen = i == page
-                    Box(
-                        Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(if (chosen) Neon.SurfaceHigh else Color.Transparent)
-                            .clickable(role = Role.Tab) { actions.setPage(i) }
-                            .semantics { selected = chosen; contentDescription = tr("Page %s", letter) }
-                            .testTag("padlive_party_page_$letter"),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(letter, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = if (chosen) Neon.TextPrimary else Neon.TextSecondary)
+            // C18-live-103: on a narrow phone the gaps give way first, then the pages, never ✕ nor ▶/■ (the last of the row,
+            // it was squeezed to a sliver).
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val pages = PadLive.PAGE_NAMES.size
+                val gap = ((maxWidth - ROUND * 2 - PAGE * pages) / (pages + 3)).coerceIn(0.dp, 8.dp)
+                val pageWidth = ((maxWidth - ROUND * 2) / pages).coerceAtMost(PAGE)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    RoundButton(Icons.Filled.Close, tr("Quitter les gros pads"), "padlive_party_leave", Neon.SurfaceHigh, Neon.TextPrimary, leave)
+                    Spacer(Modifier.weight(1f))
+                    PadLive.PAGE_NAMES.forEachIndexed { i, letter ->
+                        val chosen = i == page
+                        Box(
+                            Modifier.size(width = pageWidth, height = PAGE).clip(RoundedCornerShape(12.dp)).background(if (chosen) Neon.SurfaceHigh else Color.Transparent)
+                                .clickable(role = Role.Tab) { actions.setPage(i) }
+                                .semantics { selected = chosen; contentDescription = tr("Page %s", letter) }
+                                .testTag("padlive_party_page_$letter"),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(letter, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = if (chosen) Neon.TextPrimary else Neon.TextSecondary)
+                        }
                     }
+                    Spacer(Modifier.weight(1f))
+                    RoundButton(
+                        if (ui.soundsNow) Icons.Filled.Stop else Icons.Filled.PlayArrow, if (ui.soundsNow) tr("Arrêter") else tr("Jouer"), "padlive_party_play",
+                        if (ui.soundsNow) Neon.Acid else Neon.SurfaceHigh, if (ui.soundsNow) Color.Black else Neon.TextPrimary, actions.playOrStop(ui),
+                    )
                 }
-                Spacer(Modifier.weight(1f))
-                RoundButton(
-                    if (ui.soundsNow) Icons.Filled.Stop else Icons.Filled.PlayArrow, if (ui.soundsNow) tr("Arrêter") else tr("Jouer"), "padlive_party_play",
-                    if (ui.soundsNow) Neon.Acid else Neon.SurfaceHigh, if (ui.soundsNow) Color.Black else Neon.TextPrimary, actions.playOrStop(ui),
-                )
             }
             BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
                 val gap = 10.dp
@@ -221,10 +228,14 @@ fun PartyScreen(
     }
 }
 
+/** « Gros pads »: how wide ✕ and ▶/■ are, and a page's letter. */
+private val ROUND = 52.dp
+private val PAGE = 44.dp
+
 @Composable
 private fun RoundButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, tag: String, bg: Color, tint: Color, onClick: () -> Unit) {
     Box(
-        Modifier.size(52.dp).clip(CircleShape).background(bg).clickable(role = Role.Button, onClick = onClick)
+        Modifier.size(ROUND).clip(CircleShape).background(bg).clickable(role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label }.testTag(tag),
         contentAlignment = Alignment.Center,
     ) { Icon(icon, contentDescription = null, tint = tint) }

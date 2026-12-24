@@ -46,6 +46,7 @@ import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.export.ExportRun
 import com.pocketstudio.app.export.WavExporter
 import com.pocketstudio.app.report.AppLog
+import com.pocketstudio.app.report.isStorageFull
 import com.pocketstudio.app.rhythm.ExportFormat
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.model.AudioTrack
@@ -57,6 +58,7 @@ import com.pocketstudio.model.PadSpanRecord
 import com.pocketstudio.model.PadTakeRecord
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.takeWhole
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.ScaledBottomSheet
 import com.pocketstudio.ui.pillColors
@@ -66,10 +68,15 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
+import kotlin.math.sqrt
 
 /**
  * The export of a performance (lot B3): the pads a Live take kept, one file per pad. The take's
@@ -86,8 +93,30 @@ object PerfExport {
         return PadTakeRecord(track, start, end, bpm, kept.map(PadSpanRecord::of), used)
     }
 
-    /** The take of [p] that can be split into pads (its track still there), or null. */
-    fun takeOf(p: Project): PadTakeRecord? = p.padLive.take?.takeIf { r -> r.spans.isNotEmpty() && p.audioTracks.any { it.id == r.track && it.clip != null } }
+    /** The take of [p] that can be split into pads (its track still there, still playing the pads: C18-live-84), or null. */
+    fun takeOf(p: Project): PadTakeRecord? =
+        p.padLive.take?.takeIf { r -> r.spans.isNotEmpty() && p.audioTracks.any { it.id == r.track && it.clip?.name == DefaultNames.PADS_LIVE } }
+
+    /**
+     * [pcm] at [gain] and placed at [pan] (-1 left, 1 right), as the mixer's strip plays it
+     * (Mixer.cpp: equal power, unity in the middle). A mono sound off the middle becomes stereo.
+     */
+    fun placed(pcm: Pcm, gain: Float, pan: Float): Pcm {
+        val side = pan.coerceIn(-1f, 1f)
+        if (side == 0f) {
+            if (gain != 1f) for (k in pcm.data.indices) pcm.data[k] *= gain
+            return pcm
+        }
+        val angle = (side + 1) * PI / 4
+        val left = (cos(angle) * sqrt(2.0)).toFloat() * gain
+        val right = (sin(angle) * sqrt(2.0)).toFloat() * gain
+        val out = if (pcm.channels == 2) pcm.data else FloatArray(pcm.frames * 2) { pcm.data[it / 2] }
+        for (f in 0 until pcm.frames) {
+            out[f * 2] *= left
+            out[f * 2 + 1] *= right
+        }
+        return Pcm(out, 2, pcm.sampleRate)
+    }
 
     /** Pad [pad] of [r] alone, as on the take's track ([sounds]: each pad's sound as the engine plays it). */
     fun padSound(r: PadTakeRecord, pad: Int, sounds: Map<Int, Pcm>, rate: Int = ResampleSource.RATE): Pcm? =
@@ -96,7 +125,8 @@ object PerfExport {
     /** A pad's file name: « a1-kick » (its page and place, then its sound). */
     fun label(pad: Int, clip: LiveClip?): String {
         val name = clip?.let { DefaultNames.shownSample(it.name) }.orEmpty().lowercase()
-            .replace(Regex("[^\\p{L}\\p{N}]+"), "-").trim('-').take(20)
+            // \p{M}: Hindi's or Arabic's vowel signs are part of their letter (C18-live-86).
+            .replace(Regex("[^\\p{L}\\p{M}\\p{N}]+"), "-").trim('-').takeWhole(20).trim('-')
         val where = padName(pad).lowercase()
         return if (name.isEmpty()) "pad-$where" else "$where-$name"
     }
@@ -122,52 +152,88 @@ class PerfShare(private val vm: RhythmViewModel) {
     val stems: StateFlow<PerfStemsUi> = _stems.asStateFlow()
 
     private var job: Job? = null
+    /** Watches for the take [stems] speaks of to go. */
+    private var watch: Job? = null
+
+    /**
+     * What the sheet says at the end, about the take [record] of [p]. C18-live-83: as soon as the
+     * project holds another performance (or none), it goes: the new one's sheet starts from nothing.
+     */
+    private fun say(end: PerfStemsUi, p: Project, record: PadTakeRecord?) {
+        _stems.value = end
+        watch?.cancel()
+        watch = vm.viewModelScope.launch {
+            vm.project.first { PerfExport.takeOf(it) != record || it.song != p.song }
+            _stems.compareAndSet(end, PerfStemsUi.Idle)
+        }
+    }
+
+    /** C18-live-82: what went wrong, in plain words; the system's own go to the log only. */
+    private fun words(e: Exception): String = when {
+        e is NoPadSound -> tr("Les sons des pads de la prise sont introuvables.")
+        e.isStorageFull() -> tr("L'appareil est plein : libère de la place, puis réessaie.")
+        else -> tr("Le fichier n'a pas pu être créé.")
+    }
+
+    private class NoPadSound : Exception("no pad sound")
 
     /** Tests: where the files go instead of Android's share menu. */
     internal var shareForTest: ((List<File>) -> Unit)? = null
 
+    /** The pads' files are being written, or a cancelled writing still ends (its cleanup runs). */
+    val busy: Boolean get() = job?.isCompleted == false
+
     /** « Partager le son »: the song the take wrote, in [format], through the app's own share. */
-    fun shareSound(format: ExportFormat) {
-        // A cancelled share still ending (its cleanup runs) counts too: a new one would see its notice closed.
-        if (job?.isCompleted == false) return
-        vm.shareSong(format)
-    }
+    fun shareSound(format: ExportFormat) = vm.shareSong(format)  // says so itself while [busy]
 
     /** « Partager les pistes »: one WAV per pad of the last take, then Android's share menu. */
     fun shareStems(context: Context) {
         // A cancelled share still ending (its cleanup runs) counts too: a new one would see its notice closed.
-        if (job?.isCompleted == false) return
-        if (vm.export.value.running) {
-            _stems.value = PerfStemsUi.Failed(tr("Un export est déjà en cours : attends qu'il finisse."))
+        val other = when {
+            busy -> if (job?.isCancelled == true) tr("Un export est déjà en cours : attends qu'il finisse.") else return
+            vm.videoBusy -> tr("Une vidéo est en cours : attends qu'elle finisse.")
+            vm.export.value.running || vm.exportBusy -> tr("Un export est déjà en cours : attends qu'il finisse.")
+            else -> null
+        }
+        if (other != null) {
+            watch?.cancel()
+            _stems.value = PerfStemsUi.Failed(other)
             return
         }
         val p = vm.project.value
         val record = PerfExport.takeOf(p)
         if (record == null) {
-            _stems.value = PerfStemsUi.Failed(noPerfYet())
+            say(PerfStemsUi.Failed(noPerfYet()), p, null)
             return
         }
         val app = context.applicationContext
         val pads = record.pads
+        watch?.cancel()
         _stems.value = PerfStemsUi.Running(0, pads.size)
         ExportRun.begin(app, tr("Pistes de « %s »", DefaultNames.shown(p.name)), ::cancel)
         job = vm.viewModelScope.launch {
             val made = ArrayList<File>()
+            // C18-live-81: the pads whose sound is gone, said by their names.
+            val missing = ArrayList<Int>()
             var ending: String? = null
             try {
                 var music = true
                 val track = p.audioTracks.firstOrNull { it.id == record.track }
                 // The clip's gain and the « Pads live » strip's fader (0.8 = unity, squared law), as heard.
                 val fader = track?.let { p.mixer.channels.getOrNull(AudioTrack.mixerChannel(it.id))?.volume } ?: 0.8f
+                val pan = track?.let { p.mixer.channels.getOrNull(AudioTrack.mixerChannel(it.id))?.pan } ?: 0f
                 val gain = (track?.clip?.gain ?: 1f) * (fader / 0.8f) * (fader / 0.8f)
                 for ((i, pad) in pads.withIndex()) {
                     _stems.value = PerfStemsUi.Running(i, pads.size)
                     ExportRun.progress(i.toFloat() / pads.size, tr("Pad %1\$d sur %2\$d", i + 1, pads.size))
-                    val clip = record.clips[pad] ?: continue
+                    val clip = record.clips[pad]
+                    val src = clip?.let { withContext(Dispatchers.IO) { runCatching { PadSound.shaped(vm.padSamples.read(it.file), it) }.getOrNull() } }
+                    if (clip == null || src == null) {
+                        missing += pad
+                        continue
+                    }
                     val file = withContext(Dispatchers.IO) {
-                        val src = runCatching { PadSound.shaped(vm.padSamples.read(clip.file), clip) }.getOrNull() ?: return@withContext null
-                        val pcm = PerfExport.padSound(record, pad, mapOf(pad to src)) ?: return@withContext null
-                        if (gain != 1f) for (k in pcm.data.indices) pcm.data[k] *= gain
+                        val pcm = PerfExport.padSound(record, pad, mapOf(pad to src))?.let { PerfExport.placed(it, gain, pan) } ?: return@withContext null
                         if (!isActive) return@withContext null
                         val out = WavExporter.newFile(app, "${DefaultNames.shown(p.name).take(24)}-${PerfExport.label(pad, clip)}")
                         FloatWav.write(out, pcm)
@@ -176,24 +242,32 @@ class PerfShare(private val vm: RhythmViewModel) {
                     made += file
                     music = withContext(Dispatchers.IO) { WavExporter.copyToMusic(app, file) } && music
                 }
-                if (made.isEmpty()) throw IllegalStateException(tr("Les sons des pads de la prise sont introuvables."))
-                _stems.value = PerfStemsUi.Done(made.toList(), music)
-                ending = tr("Pistes prêtes (fichiers : %d)", made.size)
-                AppLog.add("Perf : ${made.size} pistes de pads")
+                if (made.isEmpty()) throw NoPadSound()
+                if (missing.isEmpty()) {
+                    say(PerfStemsUi.Done(made.toList(), music), p, record)
+                    ending = tr("Pistes prêtes (fichiers : %d)", made.size)
+                } else {
+                    val said = tr("Pads sans leur son : %s. Les autres pistes sont prêtes.", missing.joinToString(", ") { padName(it) })
+                    say(PerfStemsUi.Failed(said), p, record)
+                    ending = said
+                }
+                AppLog.add("Perf : ${made.size} pistes de pads, ${missing.size} sans leur son")
                 shareForTest?.let { it(made.toList()) } ?: WavExporter.share(app, made, tr("Partager mes pistes"))
             } catch (e: CancellationException) {
                 made.forEach { it.delete() }
-                _stems.value = PerfStemsUi.Idle
+                if (_stems.value is PerfStemsUi.Running) _stems.value = PerfStemsUi.Idle
                 throw e
             } catch (e: Exception) {
                 made.forEach { it.delete() }
                 AppLog.add("Perf : pistes impossibles (${e.message ?: e.javaClass.simpleName})")
-                _stems.value = PerfStemsUi.Failed(e.message ?: tr("Le fichier n'a pas pu être créé."))
-                ending = (_stems.value as PerfStemsUi.Failed).message
+                val said = words(e)
+                say(PerfStemsUi.Failed(said), p, record)
+                ending = said
             } catch (e: OutOfMemoryError) {
                 made.forEach { it.delete() }
-                _stems.value = PerfStemsUi.Failed(tr("Pas assez de mémoire pour ces pistes : essaie une prise plus courte."))
-                ending = (_stems.value as PerfStemsUi.Failed).message
+                val said = tr("Pas assez de mémoire pour ces pistes : essaie une prise plus courte.")
+                say(PerfStemsUi.Failed(said), p, record)
+                ending = said
             } finally {
                 ExportRun.end(ending)
             }
@@ -207,7 +281,9 @@ class PerfShare(private val vm: RhythmViewModel) {
 
     /** The sheet closed: what it said goes. */
     fun reset() {
-        if (job?.isCompleted != false) _stems.value = PerfStemsUi.Idle
+        if (job?.isCompleted == false) return
+        watch?.cancel()
+        _stems.value = PerfStemsUi.Idle
     }
 }
 

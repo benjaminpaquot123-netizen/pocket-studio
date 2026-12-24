@@ -1,1 +1,8 @@
-{}
+{
+  "Stockage plein : libère %d Mo pour le modèle, puis relance.": "Storage full: free %d MB for the model, then try again.",
+  "le serveur ne répond pas comme prévu": "the server is not answering as expected",
+  "Échec du téléchargement : %s. Vérifie ta connexion internet, puis relance.": "Download failed: %s. Check your internet connection, then try again.",
+  "Tes morceaux sont abîmés et ne s'ouvrent plus : la chanson ne peut pas y aller.": "Your songs are damaged and no longer open: this song cannot go into them.",
+  "Ce morceau est abîmé et ne s'ouvre plus : la chanson ne peut pas y aller.": "This song is damaged and no longer opens: yours cannot go into it.",
+  "« %s » est prête : touche pour l'ouvrir.": "“%s” is ready: tap to open it."
+}

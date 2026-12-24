@@ -6194,9 +6194,6 @@ private fun SimpleMixTab(vm: RhythmViewModel) {
     com.pocketstudio.app.mixer.SimpleMixScreen(ui, { meters.value }, { loudness.value }, actions, words = { outWords.value })
 }
 
-/** The Guide's own change of page is over by then: any later one is the user's. */
-private const val GUIDE_SETTLE_MS = 600L
-
 /** How long « Voir le réglage » keeps a control lit. */
 private const val GUIDE_LIT_MS = 8000L
 /** At most this long a plain background stands in for the project while another one opens. */

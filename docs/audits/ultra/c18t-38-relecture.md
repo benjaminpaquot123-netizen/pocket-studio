@@ -1,6 +1,22 @@
-relu : e5ec6229c0ff71f0a72396b47c5a0e43f5110734
+# Relecture neuve : lot C18T-38
 
-# Relecture neuve : C18T-38, écran du Live
+relu : 7b89925f85bb534c705fc060ab3d92a6631268e8
+
+## Relecture à la porte du paquet 50
+
+Lecture seule, tête 7b89925f85, contre la tête du paquet 78bd264476. Aucun test ni compilation joué, aucune capture regardée.
+
+- Fusion : refaite à blanc ; seule différence, le retrait des marqueurs de conflit. Les 14 langues ont les mêmes 2 clés du lot, JSON valides, aucune clé perdue ni en double.
+- Code : le paquet n'a touché ni `LiveScreen.kt` ni `LiveAcid.kt` ; les fonctions et imports appelés existent. Rien dans le thread audio.
+- Depuis l'ancienne relecture (e5ec6229), hors fusion : seul son texte a été ajouté. « fichiers » est exact pour le code et les tests ; les docs n'y sont pas citées.
+- Dépôt public : ni secret, ni audio, ni nom interdit, ni lien symbolique.
+- À corriger au paquet : la clé « Basse arrêtée : relance-la depuis la colonne Acide. » reste dans `song.json` (14 langues) sans plus servir, à cause de ce lot ; elle compte dans le rouge connu `I18nCatalogTest#noTranslationIsLeftUnused`.
+- Gêne : panneau ouvert, « Cases » et « Lancer à » se cachent quand la hauteur manque, et « Cases » à tort sur un écran large et bas ; replier les rend.
+- Gêne : changer de mode depuis le Live ne vide pas le fil du Retour (limite déclarée au rapport).
+- Détail : Retour pendant l'enregistrement d'une case quitte le Live (ancien, prise gardée) ; fondu de défilement plus discret.
+
+## Relecture d'avant l'absorption
+relu alors sur e5ec6229c0ff71f0a72396b47c5a0e43f5110734
 
 Lecture seule : je n'ai lancé ni test ni Gradle. Les hauteurs citées sont calculées à partir du code, sauf mention « mesuré par l'équipe ».
 
@@ -47,5 +63,7 @@ Aucun fichier hors sujet dans le lot. Le seul test ancien changé, `fullScreenFo
 - La liste des quatre langues où « La prise » prend deux lignes, établie par le test de l'équipe.
 - L'effet des barres du téléphone sur un vrai appareil (constat 4).
 - Retour pendant l'édition d'un pad.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

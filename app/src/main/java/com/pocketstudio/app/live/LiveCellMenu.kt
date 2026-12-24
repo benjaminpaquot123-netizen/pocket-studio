@@ -6,14 +6,20 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -71,40 +77,76 @@ internal fun EmptyCellMenu(
     cancel: () -> Unit,
 ) {
     val canRecord = LiveCells.canRecord(cell.key)
-    Box(
+    val recordHint = when {
+        !canRecord -> tr("Pas pour cette piste : mets-y un son ou copie une case.")
+        LiveCells.kindOf(cell.key) == LiveCells.Kind.AUDIO -> tr("Chante ou joue au micro. Retouche la case pour arrêter : la boucle se cale sur la mesure.")
+        LiveCells.kindOf(cell.key) == LiveCells.Kind.ACID -> tr("Joue aux notes : elles sonnent sur l'Acid 303. Retouche la case pour arrêter : la boucle se cale sur la mesure.")
+        else -> tr("Joue aux pads ou aux notes. Retouche la case pour arrêter : la boucle se cale sur la mesure.")
+    }
+    val title: @Composable () -> Unit = {
+        Text(
+            tr("%1\$s · brique %2\$s", track, Scene.NAMES.getOrElse(cell.scene) { "?" }),
+            style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
+        )
+    }
+    val recordChoice: @Composable (Modifier) -> Unit = { m ->
+        MenuChoice(
+            Icons.Filled.FiberManualRecord, Neon.Red, tr("Jouer et enregistrer ici"), recordHint,
+            enabled = canRecord, accent = true, tag = "live_cell_record", modifier = m, choose = record,
+        )
+    }
+    val libraryChoice: @Composable (Modifier) -> Unit = { m ->
+        MenuChoice(Icons.Filled.MusicNote, Neon.Acid, tr("Un son de ma bibliothèque"), tr("Tes sons gardés, tes prises, tes boucles."), tag = "live_cell_library", modifier = m, choose = library)
+    }
+    val copyChoice: @Composable (Modifier) -> Unit = { m ->
+        MenuChoice(Icons.Filled.ContentCopy, Neon.Cyan, tr("Copier une autre case"), tr("Touche ensuite la case à copier."), tag = "live_cell_copy", modifier = m, choose = copy)
+    }
+    BoxWithConstraints(
         Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f))
             .clickable(remember { MutableInteractionSource() }, indication = null, onClick = cancel)
             // Round 3, n° 37: the scrim closes the menu; TalkBack says so.
             .semantics { contentDescription = tr("Fermer") }.testTag("live_cell_scrim"),
         contentAlignment = Alignment.BottomCenter,
     ) {
+        // C18-live-43: a phone lying down has the width, not the height: the choices go two by two.
+        val lying = maxHeight < LYING_BELOW && maxWidth >= TWO_BY_TWO_FROM
         Column(
-            Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(10.dp).clip(RoundedCornerShape(24.dp)).background(Neon.SurfaceHigh)
+            Modifier.widthIn(max = if (lying) 760.dp else 560.dp).fillMaxWidth().padding(if (lying) 6.dp else 10.dp).clip(RoundedCornerShape(24.dp)).background(Neon.SurfaceHigh)
                 .clickable(remember { MutableInteractionSource() }, indication = null) {}
-                .padding(16.dp).testTag("live_cell_menu"),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+                // The net (big text, a small window): the menu then scrolls.
+                .verticalScroll(rememberScrollState())
+                .padding(if (lying) 12.dp else 16.dp).testTag("live_cell_menu"),
+            verticalArrangement = Arrangement.spacedBy(if (lying) 8.dp else 10.dp),
         ) {
-            Text(
-                tr("%1\$s · brique %2\$s", track, Scene.NAMES.getOrElse(cell.scene) { "?" }),
-                style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
-            )
+            title()
             Text(tr("Cette case est vide. Qu'est-ce que tu y mets ?"), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
-            MenuChoice(
-                Icons.Filled.FiberManualRecord, Neon.Red, tr("Jouer et enregistrer ici"),
-                when {
-                    !canRecord -> tr("Pas pour cette piste : mets-y un son ou copie une case.")
-                    LiveCells.kindOf(cell.key) == LiveCells.Kind.AUDIO -> tr("Chante ou joue au micro. Retouche la case pour arrêter : la boucle se cale sur la mesure.")
-                    LiveCells.kindOf(cell.key) == LiveCells.Kind.ACID -> tr("Joue aux notes : elles sonnent sur l'Acid 303. Retouche la case pour arrêter : la boucle se cale sur la mesure.")
-                    else -> tr("Joue aux pads ou aux notes. Retouche la case pour arrêter : la boucle se cale sur la mesure.")
-                },
-                enabled = canRecord, accent = true, tag = "live_cell_record", choose = record,
-            )
-            MenuChoice(Icons.Filled.MusicNote, Neon.Acid, tr("Un son de ma bibliothèque"), tr("Tes sons gardés, tes prises, tes boucles."), tag = "live_cell_library", choose = library)
-            MenuChoice(Icons.Filled.ContentCopy, Neon.Cyan, tr("Copier une autre case"), tr("Touche ensuite la case à copier."), tag = "live_cell_copy", choose = copy)
-            TextButton(onClick = cancel, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("live_cell_cancel")) {
-                Text(tr("Annuler"), style = MaterialTheme.typography.titleMedium, color = Neon.Amber)
+            if (lying) {
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    recordChoice(Modifier.weight(1f).fillMaxHeight())
+                    libraryChoice(Modifier.weight(1f).fillMaxHeight())
+                }
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    copyChoice(Modifier.weight(1f).fillMaxHeight())
+                    CancelChoice("live_cell_cancel", Modifier.weight(1f).fillMaxHeight(), cancel)
+                }
+            } else {
+                recordChoice(Modifier.fillMaxWidth())
+                libraryChoice(Modifier.fillMaxWidth())
+                copyChoice(Modifier.fillMaxWidth())
+                CancelChoice("live_cell_cancel", Modifier.fillMaxWidth(), cancel)
             }
         }
+    }
+}
+
+/** Under this height a menu of the Live page has a phone lying down; from this width its choices go two by two. */
+private val LYING_BELOW = 440.dp
+private val TWO_BY_TWO_FROM = 560.dp
+
+@Composable
+private fun CancelChoice(tag: String, modifier: Modifier, cancel: () -> Unit) {
+    TextButton(onClick = cancel, modifier = modifier.heightIn(min = 48.dp).testTag(tag)) {
+        Text(tr("Annuler"), style = MaterialTheme.typography.titleMedium, color = Neon.Amber)
     }
 }
 
@@ -116,7 +158,9 @@ internal fun EmptyCellMenu(
 internal fun FullCellMenu(track: String, cell: LiveCell, clear: () -> Unit, cancel: () -> Unit) {
     Box(
         Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f))
-            .clickable(remember { MutableInteractionSource() }, indication = null, onClick = cancel).testTag("live_full_cell_scrim"),
+            .clickable(remember { MutableInteractionSource() }, indication = null, onClick = cancel)
+            // C18-live-115: said like the empty cell's.
+            .semantics { contentDescription = tr("Fermer") }.testTag("live_full_cell_scrim"),
         contentAlignment = Alignment.BottomCenter,
     ) {
         Column(
@@ -130,9 +174,7 @@ internal fun FullCellMenu(track: String, cell: LiveCell, clear: () -> Unit, canc
                 style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
             )
             MenuChoice(Icons.Filled.DeleteSweep, Neon.Red, tr("Vider la case"), tr("Annuler possible"), tag = "live_cell_clear", choose = clear)
-            TextButton(onClick = cancel, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("live_full_cell_cancel")) {
-                Text(tr("Annuler"), style = MaterialTheme.typography.titleMedium, color = Neon.Amber)
-            }
+            CancelChoice("live_full_cell_cancel", Modifier.fillMaxWidth(), cancel)
         }
     }
 }
@@ -140,11 +182,11 @@ internal fun FullCellMenu(track: String, cell: LiveCell, clear: () -> Unit, canc
 @Composable
 private fun MenuChoice(
     icon: ImageVector, tint: Color, title: String, text: String, tag: String,
-    enabled: Boolean = true, accent: Boolean = false, choose: () -> Unit,
+    modifier: Modifier = Modifier.fillMaxWidth(), enabled: Boolean = true, accent: Boolean = false, choose: () -> Unit,
 ) {
     val shape = RoundedCornerShape(18.dp)
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 64.dp).clip(shape)
+        modifier.heightIn(min = 64.dp).clip(shape)
             .background(if (accent && enabled) Neon.Red.copy(alpha = 0.16f) else Neon.Surface)
             .let { if (accent && enabled) it.border(1.5.dp, Neon.Red.copy(alpha = 0.6f), shape) else it }
             .clickable(enabled = enabled, onClick = choose).padding(12.dp).testTag(tag),
@@ -161,7 +203,7 @@ private fun MenuChoice(
     }
 }
 
-/** While « Copier une autre case » waits for the cell to copy: what to do, and « Annuler ». */
+/** While « Copier une autre case » waits for the cell to copy: what to do, whole on as many lines as it needs, and « Annuler ». */
 @Composable
 internal fun CopyCellBar(track: String, cell: LiveCell, cancel: () -> Unit, modifier: Modifier = Modifier) {
     Row(
@@ -171,13 +213,13 @@ internal fun CopyCellBar(track: String, cell: LiveCell, cancel: () -> Unit, modi
     ) {
         Text(
             tr("Touche la case à copier dans %1\$s · brique %2\$s.", track, Scene.NAMES.getOrElse(cell.scene) { "?" }),
-            Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, maxLines = 2,
+            Modifier.weight(1f).padding(vertical = 6.dp), style = MaterialTheme.typography.bodyMedium,
         )
         TextButton(onClick = cancel, modifier = Modifier.heightIn(min = 48.dp).testTag("live_cell_copy_cancel")) { Text(tr("Annuler"), maxLines = 1) }
     }
 }
 
-/** While a cell records: where, and that a touch on it again stops (no maximum length). */
+/** While a cell records: where, and that a touch on it again stops (no maximum length), whole on as many lines as it needs. */
 @Composable
 internal fun CellRecordingBar(track: String, rec: CellRecording, stop: () -> Unit, modifier: Modifier = Modifier) {
     Row(
@@ -188,7 +230,7 @@ internal fun CellRecordingBar(track: String, rec: CellRecording, stop: () -> Uni
         Box(Modifier.size(12.dp).clip(CircleShape).background(Neon.Red))
         Text(
             tr("%1\$s · brique %2\$s : joue, puis retouche la case pour arrêter.", track, Scene.NAMES.getOrElse(rec.scene) { "?" }),
-            Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, maxLines = 2,
+            Modifier.weight(1f).padding(vertical = 6.dp), style = MaterialTheme.typography.bodyMedium,
         )
         TextButton(onClick = stop, modifier = Modifier.heightIn(min = 48.dp).testTag("live_cell_rec_stop")) { Text(tr("■ Fin"), maxLines = 1) }
     }

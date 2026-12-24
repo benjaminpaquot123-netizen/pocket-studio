@@ -1,0 +1,71 @@
+package com.pocketstudio.app.rhythm
+
+import androidx.lifecycle.viewModelScope
+import com.pocketstudio.app.report.AppLog
+import com.pocketstudio.model.DrumPattern
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+// Slicer. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
+
+internal fun RhythmViewModel.openSlicerBody() {
+    val sample = project.value.drums.lanes[_transport.value.selectedPad].sample ?: return
+    _slicer.value = SlicerUi(sample.file)
+    detectSlices()
+}
+
+internal fun RhythmViewModel.closeSlicerBody() {
+    sliceJob?.cancel()
+    _slicer.value = null
+}
+
+internal fun RhythmViewModel.setSliceModeBody(mode: SliceMode) {
+    val s = _slicer.value ?: return
+    _slicer.value = s.copy(mode = mode)
+    if (mode == SliceMode.Attacks) detectSlices() else _slicer.value = s.copy(mode = mode, markers = Slicer.grid(s.grid))
+}
+
+internal fun RhythmViewModel.setSliceSensitivityBody(v: Float) {
+    val s = _slicer.value ?: return
+    _slicer.value = s.copy(sensitivity = v)
+    detectSlices()
+}
+
+internal fun RhythmViewModel.setSliceGridBody(n: Int) {
+    val s = _slicer.value ?: return
+    _slicer.value = s.copy(grid = n, markers = Slicer.grid(n))
+}
+
+internal fun RhythmViewModel.toggleSliceMarkerBody(at: Float) {
+    val s = _slicer.value ?: return
+    _slicer.value = s.copy(markers = Slicer.toggle(s.markers, at))
+}
+
+/** Puts one slice per pad, from the selected pad on (one undo step). */
+internal fun RhythmViewModel.applySlicesBody() {
+    val s = _slicer.value ?: return
+    val lane = _transport.value.selectedPad
+    val source = project.value.drums.lanes[lane].sample?.takeIf { it.file == s.file } ?: return closeSlicer()
+    val slices = Slicer.toPads(source, s.markers, lane)
+    session.edit { p -> p.copy(drums = Slicer.apply(p.drums, slices)) }
+    AppLog.add("Découpe : ${slices.size} tranches sur les pads ${lane + 1} à ${lane + slices.size}")
+    pushPads()
+    closeSlicer()
+}
+
+internal fun RhythmViewModel.detectSlices() {
+    val s = _slicer.value ?: return
+    val native = padSamples.native(s.file) ?: return
+    sliceJob?.cancel()
+    _slicer.value = s.copy(busy = true)
+    val maxSlices = DrumPattern.PAD_COUNT - _transport.value.selectedPad
+    sliceJob = viewModelScope.launch {
+        kotlinx.coroutines.delay(150)  // a slider drag computes once, at the end
+        val onsets = withContext(Dispatchers.Default) { native.onsets(s.sensitivity, maxSlices) }
+        val now = _slicer.value
+        if (now != null && now.file == s.file && now.mode == SliceMode.Attacks) {
+            _slicer.value = now.copy(markers = onsets.toList(), busy = false)
+        }
+    }
+}

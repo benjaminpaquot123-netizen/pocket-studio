@@ -1,4 +1,4 @@
-relu : 21f4e249f91573485542a6c3b013c15c51ae8021
+relu : 712e6ec9aeaca7291e43b923301e28edf15caa0a
 
 # Relecture neuve : lot C18T-27 (Export et partage)
 
@@ -22,5 +22,7 @@ Second partage, fichier effacé, rotation, message de fin, verrou de la vidéo, 
 ## Self-test et garde transverse (joués par l'équipe, journaux lus par le relecteur)
 - `scripts/bench/selftest.sh` sur 841687dc : 401 verts, 0 rouge, 168 sautés. Depuis, seuls des textes ont changé.
 - `scripts/bench/garde-transverse.sh`, mêmes sources : 48 classes, 757 tests, verts ; sa partie « langues » est rouge (code 1) à cause du seul `I18nCatalogTest.noTranslationIsLeftUnused` : 18 clés, dont 17 héritées et 1 née de ce lot, dans un fichier hors de sa liste (`tour10mots.json`). À régler avant l'entrée.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de 21f4e249f9 à 712e6ec9ae. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-27-rapport.md`).
 
 Verdict : 0 bloquant, 0 grave

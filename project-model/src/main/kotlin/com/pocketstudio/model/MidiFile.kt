@@ -496,24 +496,42 @@ object MidiFile {
         val step = NoteClip.TICKS_PER_STEP
         fun at(n: MidiNote) = (n.start - first).coerceAtLeast(0)
         if (swing == null) return hits.map { it to (at(it).toDouble() / step).roundToInt() }
-        val last = HashMap<Int, Pair<MidiNote, Int>>()  // by drum: its hit before, and the step it is on
-        return hits.sortedBy { it.start }.map { n ->
-            val t = at(n)
-            // In a roll: the same drum just before, in the same step.
-            val roll = last[n.pitch]?.takeIf { (it, _) -> t - at(it) <= ROLL_GAP_TICKS && t / step == at(it) / step }
-            // As near to two steps: the one the swing does not move.
-            val s = roll?.second ?: (t / step..t / step + 1).minWith(compareBy({ abs(t - it * step - if (it % 2 == 1) swing else 0) }, { it % 2 }))
-            last[n.pitch] = n to s
-            n to s
+        val steps = HashMap<Pair<Int, Int>, Int>()  // by drum and tick
+        for ((pitch, ofDrum) in hits.groupBy { it.pitch }) {
+            val ticks = ofDrum.map(::at).toSortedSet()
+            for (t in ticks) if (pitch to t !in steps) {
+                // As near to two steps: the one the swing does not move.
+                val s = (t / step..t / step + 1).minWith(compareBy({ abs(t - it * step - if (it % 2 == 1) swing else 0) }, { it % 2 }))
+                for (hit in rollFrom(t, step - if (s % 2 == 1) swing else 0, exact = swing == 0, ticks) + t) steps.putIfAbsent(pitch to hit, s)
+            }
         }
+        return hits.map { it to steps.getValue(it.pitch to at(it)) }
+    }
+
+    /**
+     * The other hits, among one drum's [ticks], of the roll [export] writes from [t] on: evenly over
+     * the [length] of its step, all of them there, so that a hit played early after it is not one of
+     * them. None for a hit alone. At the start of the file, which cuts a roll played early, it may
+     * have begun before. Not [exact]: a tick aside, the swing's length being rounded.
+     */
+    private fun rollFrom(t: Int, length: Int, exact: Boolean, ticks: Set<Int>): Set<Int> {
+        var best = emptySet<Int>()
+        for (begin in t downTo if (t == 0) -NoteClip.TICKS_PER_STEP / 2 else t) for (n in DrumPattern.MAX_REPEATS downTo 2) {
+            val due = (1 until n).map { begin + it * length / n }.filter { it > t }.distinct()
+            // One hit each: two of the roll are never the same one.
+            val found = due.mapNotNull { d -> (if (exact) listOf(d) else listOf(d, d - 1, d + 1)).firstOrNull { it > t && it in ticks } }.toSet()
+            if (found.size == due.size && found.size > best.size) best = found
+        }
+        return best
     }
 
     /** How many bars of [perBar] steps from [first] on hold the [hits]. */
     private fun barsOfHits(hits: List<MidiNote>, first: Int, perBar: Int, swing: Int?): Int {
         val step = NoteClip.TICKS_PER_STEP
         // A hit a hair before a bar line is on it, and the loop holds that bar too. The end of a roll
-        // or a swung hit, further from the line, belongs to the bar it is in and adds none.
+        // belongs to the bar it is in and adds none. In a file of this app the steps are known.
         return stepsOfHits(hits, first, swing).maxOf { (n, s) ->
+            if (swing != null) return@maxOf s / perBar
             val at = (n.start - first).coerceAtLeast(0)
             val line = s * step
             if (line - at !in 1..HAIR_TICKS || s % perBar != 0) return@maxOf at / step / perBar

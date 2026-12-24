@@ -2824,7 +2824,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // A target chosen after the export (the file aims at another) is a plain step: Annuler takes it back to the
         // export's own target, never further than that step.
         val e = _export.value
-        val fresh = e.files.isNotEmpty() && !e.staleFor(before)
+        val fresh = e.files.isNotEmpty() && !e.staleFor(before) && e.files.none { it.extension == "mid" }  // a MIDI file aims at no loudness (C18-rythme-321)
         val choice = com.pocketstudio.model.LoudnessTargets.choiceOf(before.mixer)
         val sameTarget = choice == e.targetChoice &&
             (choice != com.pocketstudio.model.TargetChoice.FREE || before.mixer.pro?.targetLufs?.toDouble() == e.targetLufs)

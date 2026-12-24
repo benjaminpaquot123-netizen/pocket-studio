@@ -450,7 +450,7 @@ internal fun Project.scenesInUse(): Set<Int> =
 /**
  * Copies the current scene into [index] (to start a variation from it), its per-scene automation
  * too, the passage of the song it plays (C18-live-20), and the effects that play in some scenes only play in the
- * copy as in the scene copied.
+ * copy as in the scene copied. AIL-13: the voice recorded in it too, each on a track of its own.
  */
 fun Project.copySceneTo(index: Int): Project {
     if (index !in 0 until Scene.MAX) return this
@@ -468,6 +468,23 @@ fun Project.copySceneTo(index: Int): Project {
     }
     val remix = synced.remix.withCell(index, synced.remix.cell(synced.scene))
     return synced.copy(scenes = list, automation = automation, mixer = mixer, remix = remix, metreBefore = synced.metreBefore.copied(synced.scene, index)).syncScenes()
+        .copySceneVoices(synced.scene, index)
+}
+
+/** The audio clips of scene [from] in scene [to] too: a track holds one clip, so each copy has its own (none left: no copy). */
+private fun Project.copySceneVoices(from: Int, to: Int): Project {
+    if (from == to) return this
+    val here = audioTracks.mapNotNull { t -> t.clip?.takeIf { !it.song && it.scene == to }?.file }.toSet()
+    val voices = audioTracks.filter { t -> t.frozenFrom == null && t.clip?.let { !it.song && it.scene == from && it.file !in here } == true }
+    return voices.fold(this) { p, t ->
+        val names = p.audioTracks.map { it.name }.toSet()
+        val base = t.name.replace(Regex(" \\d+$"), "")
+        val more = p.addAudioTrack(generateSequence(2) { it + 1 }.map { "$base $it" }.first { it !in names }) ?: return p
+        val id = more.audioTracks.first { n -> p.audioTracks.none { it.id == n.id } }.id
+        val strip = p.mixer.channels[AudioTrack.mixerChannel(t.id)]
+        more.withAudioTrack(more.audioTracks.first { it.id == id }.copy(clip = t.clip!!.copy(scene = to)))
+            .let { q -> q.copy(mixer = q.mixer.copy(channels = q.mixer.channels.mapIndexed { i, c -> if (i == AudioTrack.mixerChannel(id)) strip else c })) }
+    }
 }
 
 /**

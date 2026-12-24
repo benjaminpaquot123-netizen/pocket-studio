@@ -4,6 +4,7 @@ import com.pocketstudio.app.rhythm.RhythmViewModel.Companion.ROW_PRESS
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.LiveCells
 import com.pocketstudio.model.LiveSlots
+import com.pocketstudio.model.LiveState
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.liveRowsShown
 
@@ -73,6 +74,11 @@ internal fun RhythmViewModel.launchRowBody(scene: Int) {
     armSlots(LiveSlots.ALL, scene)
 }
 
+/** What waited before a press on the Live grid ([grid]), and whether « ■ Tout » was armed ([stopAll]). */
+internal class BeforePress(val grid: LiveState, val stopAll: Boolean)
+
+private const val PRESSES_KEPT = 16
+
 /**
  * A finger down on the Live grid while it plays on its own: a pad ([key], [scene]), a row
  * ([key] null) or a ■ ([scene] -1) launches at once, so it lands on the line after the press
@@ -82,8 +88,11 @@ internal fun RhythmViewModel.launchRowBody(scene: Int) {
 internal fun RhythmViewModel.pressLiveBody(key: String?, scene: Int): Boolean {
     val ui = _sessionUi.value
     if (!_transport.value.playing || ui.songIndex >= 0 || ui.pending != null || ui.ending) return false
-    val grid = _liveGrid.value
-    if (grid != null) beforePress[key ?: ROW_PRESS] = grid else beforePress.remove(key ?: ROW_PRESS)
+    beforePress.getOrPut(key ?: ROW_PRESS) { ArrayDeque() }.let {
+        it.addLast(BeforePress(liveNow(), stopAllArmed))
+        // Only the fingers still down matter, and nothing says here when one is lifted.
+        if (it.size > PRESSES_KEPT) it.removeFirst()
+    }
     when {
         key == null && scene >= 0 -> launchRow(scene)
         key == null -> stopLiveAll()
@@ -95,21 +104,22 @@ internal fun RhythmViewModel.pressLiveBody(key: String?, scene: Int): Boolean {
 
 /** The finger that pressed [key] (null: a row, « ■ Tout ») slid on: the grid scrolls, the launch is taken back. */
 internal fun RhythmViewModel.retractLiveBody(key: String?) {
-    val before = beforePress.remove(key ?: ROW_PRESS) ?: return
+    val before = beforePress[key ?: ROW_PRESS]?.removeLastOrNull() ?: return
     if (!_transport.value.playing) return
     val mask = if (key == null) LiveSlots.ALL else LiveSlots.of(key)?.let(LiveSlots::mask) ?: return
     // Already launched (the line passed meanwhile): it stays, as heard.
     val waiting = (0 until LiveSlots.COUNT).filter { mask and (1 shl it) != 0 && liveNow().slot(it).pending != null }
     if (waiting.isEmpty()) return
-    stopAllArmed = false  // « ■ Tout » taken back: the transport goes on
     val m = waiting.fold(0) { acc, k -> acc or (1 shl k) }
     if (NativeEngine.isAvailable) NativeEngine.cancelLaunch(m)
     waiting.forEach { stagedFrom[it] = null }
     _liveGrid.value = liveNow().cancelled(m)
     // What waited before the press waits again.
-    waiting.groupBy { before.slot(it).pending }.forEach { (scene, slots) ->
+    waiting.groupBy { before.grid.slot(it).pending }.forEach { (scene, slots) ->
         if (scene != null) armSlots(slots.fold(0) { acc, k -> acc or (1 shl k) }, scene)
     }
+    // C18-live-18: a « ■ Tout » armed before this press still stops the transport; one taken back does not.
+    stopAllArmed = before.stopAll && liveNow().hasPending
 }
 
 /** ■ under a column: that track stops on the next launch line. */

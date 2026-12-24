@@ -64,7 +64,7 @@ internal fun RhythmViewModel.leaveSongForLive() {
 
 /** [mask]'s slots take [scene]'s part (staged now) or stop (-1) on the next launch line. */
 internal fun RhythmViewModel.armSlots(mask: Int, scene: Int) {
-    stopAllArmed = false
+    if (scene >= 0) stopAllArmed = false  // C18-live-17: a stop more leaves « ■ Tout » as it is
     val p = project.value
     if (NativeEngine.isAvailable) {
         if (scene >= 0) {

@@ -1429,10 +1429,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * The grid as it was before each finger's press that launched ([pressLive]), by what it
-     * pressed (a column's key, [ROW_PRESS] for a row or « ■ Tout »): a retract puts back what
-     * waited before that press, whatever another finger pressed since.
+     * pressed (a column's key, [ROW_PRESS] for a row or « ■ Tout »), the last press on top: a
+     * retract puts back what waited before that press, whatever another finger pressed since.
      */
-    internal val beforePress = HashMap<String, com.pocketstudio.model.LiveState>()
+    internal val beforePress = HashMap<String, ArrayDeque<BeforePress>>()
 
     fun pressLive(key: String?, scene: Int): Boolean = pressLiveBody(key, scene)
 

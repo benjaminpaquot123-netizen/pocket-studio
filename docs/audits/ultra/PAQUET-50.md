@@ -321,3 +321,12 @@ Aucun rapport n'a été refusé pour une ligne « chemin: ».
 - Remarques à trier après le train : 22, un effet relâché, retouché puis relâché dans le tout dernier temps d'une prise peut rester allumé si le morceau continue (`writeTake`, `Performance.kt`, lu, pas rejoué) ; 44, l'annonce de mise à jour dit encore « Nouvelle version 0.… » (`AppRoot.kt`).
 - 48 : siège b recalé, 3 graves dans le tuto Acid house, siège témoin en cours chez PRÉPA-50 pour savoir s'ils existaient avant lui.
 - ROUGES-50 : réparations finies sur `eq/c18t-r50` (171ceefef2), à prendre une fois les lots entrés.
+
+### Suite du journal (portes 23 à 26)
+- Porte 23 : 61, 21 et 67 entrés (86159dcad0). Porte 24 : 46, 32 et 65 entrés (eff2db58a8). Porte 25 : 72 et 70 entrés (a521e8e0d1). Porte 26 : 60 et 62 entrés.
+- 60 et 62 semblaient bloqués par `eq/c18t-91a` (hors du train). Fausse piste : il suffisait que 80 prenne la tête du paquet (e7dc1e0d69, fusion propre).
+- Porte 27 (48 75 37) refusée : 37 est posé sur 51 et 55, qui passent donc avant lui. Ma faute d'ordre ; relancée 48 75 51, puis 55 37 34.
+- 48 prêt (b42d528770) : ses 3 graves du tuto Acid house existaient avant lui, prouvé par le siège témoin de PRÉPA-50.
+- **Wagon décroché : 53** (siège c53/b : chapitre 2 d'Acid house bloqué, défaut neuf du lot, V1-256), avec **22 et 81** posés dessus.
+- 78 et 50 ont pris a521e8e0d1 (conflit : deux déclarations interverties dans `PadLiveScreen.kt`), relus à neuf : 0 bloquant, 0 grave.
+- Voisins hors du train, mesurés paire par paire ; remplace la liste d'avant. 33 : 57a. 68, 69, 78 et 74 : 76a et n3. 74 : aussi n4, n8 et n10. n2 et 11 : n4, n8 et n10. Demandé au chef ; branches pas touchées sans son accord.

@@ -646,7 +646,7 @@ fun Project.withBeatsPerBar(beats: Int): Project {
     val grown = mutableListOf<MetreBefore.Grown>()
     fun convert(d: DrumPattern, scene: Int): DrumPattern {
         val g = memory.grown.firstOrNull { it.scene == scene && it.beats * 4 != from && it.tried(from).hits == d.playedHits() && it.tried(from).steps == d.steps }
-            ?: d.metreBefore?.takeIf { it.under.isNotEmpty() && it.now < d.steps && it.steps > it.now && it.beats * 4 != from }?.let { MetreBefore.Grown(scene, from / 4, d.steps, d.playedHits(), it) }
+            ?: d.metreBefore?.takeIf { it.under.isNotEmpty() && it.now <= d.steps && it.steps > it.now && it.beats * 4 != from }?.let { MetreBefore.Grown(scene, from / 4, d.steps, d.playedHits(), it) }
             ?: return d.inMetre(from, to)
         if (g.beats * 4 == to) return d.copy(steps = g.steps, lanes = d.withPlayed(g.hits), metreBefore = g.metre)
         // The scene shown is met twice: kept once.
@@ -753,7 +753,7 @@ data class MetreBefore(
         private fun DrumPattern.tried() = Tried(steps, playedHits(), metreBefore)
 
         internal val isClean: Boolean get() = beats in Project.MIN_BEATS..Project.MAX_BEATS && metre.isClean && metre.beats != beats &&
-            metre.under.isNotEmpty() && metre.now < steps && metre.steps > metre.now && steps % 4 == 0 && steps <= DrumPattern.MAX_STEPS &&
+            metre.under.isNotEmpty() && metre.now <= steps && metre.steps > metre.now && steps % 4 == 0 && steps <= DrumPattern.MAX_STEPS &&
             hits.size == DrumPattern.PAD_COUNT && hits.all { pad -> pad.all { (at, hit) -> at in 0 until DrumPattern.MAX_STEPS && hit == hit.sanitized() } }
     }
 

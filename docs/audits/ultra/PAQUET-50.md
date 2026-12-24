@@ -305,3 +305,10 @@ Chaque lot joué par `scripts/bench/pre-vol.sh c18t NN` sur la tête qui l'accue
 | Zone du tuto sans ligne « controle: » | 36 (`RhythmScreen.kt`), 48 (`PianoRoll.kt`), 53 (`PianoRoll.kt` et le tuto) | siège de contrôle du tuto sur la branche |
 
 Aucun rapport n'a été refusé pour une ligne « chemin: ».
+
+### Suite du journal (portes 18 à 20)
+- Porte 18 : 36, 73 et 39 entrés (tête 9fdf8f0a85). La file fait maintenant absorber la tête du paquet à chaque lot juste avant sa porte.
+- Porte 19 : 11, 92 et 20 refusés à cause de 11 seul (`SongImportSheet.kt` partagé avec n2, encore ouvert). Remède : n2 est posé sur 11 (479b21335d), relu à neuf : 0 bloquant, 0 grave. Le bouton « Mettre dans mon projet » attend les parties (11) et ne fait de briques que si chaque partie a sa place (n2).
+- Remarque du relecteur de n2, à trier après le train (gêne, cas rare) : import validé pendant « Je cherche les parties… » avec trop peu de briques libres : la chanson entre sans briques et sans le dire, et au-delà de 256 mesures sa fin est coupée.
+- 33 attend 57a (`RemixScreen.kt`) ; signalé au chef.
+- 48 est le verrou de la fin : 75 26 66 51 34 55 27 37 n1 attendent son entrée (PRÉPA-50).

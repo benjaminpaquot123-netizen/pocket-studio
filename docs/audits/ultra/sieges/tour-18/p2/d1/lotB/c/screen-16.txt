@@ -1,0 +1,5 @@
+Écran 16 (540x1170)
+texte « Nom du morceau » @ 207,453
+champ « Nom du morceau 0/40 » contenu «  » @ 270,566
+texte « Annuler » @ 322,704
+texte « OK » [désactivé] @ 436,704

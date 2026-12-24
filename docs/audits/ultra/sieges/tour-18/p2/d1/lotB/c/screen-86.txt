@@ -1,0 +1,8 @@
+Écran 86 (540x1170)
+texte « C'est prêt » @ 121,439
+texte « Onyx-noir-morceau-20261224-061540.m4a, une copie est aussi dans Musique › BenStudio. » @ 270,517
+texte « −17,2 LUFS intégrés · crête −2,2 dBTP » @ 207,566
+texte « M4A, 48 kHz, 256 kb/s · 14 s » @ 166,599
+texte « Cible : aucune (Volume visé désactivé) » @ 213,632
+texte « Voir mes fichiers » @ 299,718
+texte « OK » @ 460,718

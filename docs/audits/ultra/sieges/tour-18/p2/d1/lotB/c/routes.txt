@@ -1,0 +1,23 @@
+launch
+dialogue:new_project
+dialogue:new_project_name_field
+dialogue:mode_step
+tab_Sons
+dialogue:projects
+dialogue:start_empty_style_none
+dialogue:start_empty_style_house
+dialogue:track_add_sheet
+dialogue:scene_menu
+session/tab_Structure
+dialogue:part_sheet
+dialogue:play_from_menu
+timeline_screen/tab_Structure
+live_grid/tab_Live
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« Partager mon morceau · Onyx-no »
+dialogue:share_bilan
+dialogue:my_exports
+help_labels
+plus/tab_Plus
+help_page/tab_Plus

@@ -1,0 +1,61 @@
+Écran 54 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ■ « cette partie » @ 535,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A en boucle mesure 1/1 » [désactivé] @ 286,114
+bouton « ? » @ 543,114
+onglet « Acid 303 Boucle acide » [sélectionné] @ 103,183
+bouton « Synthé » @ 260,183
+bouton + «  Piste » @ 405,183
+icône « Partie : A » ▾ @ 82,258
+bouton « Do » @ 78,363
+bouton « Do# » @ 113,334
+bouton « Ré » @ 150,363
+bouton « Ré# » @ 185,334
+bouton « Mi » @ 222,363
+bouton « Fa » @ 294,363
+bouton « Fa# » @ 329,334
+bouton « Sol » @ 366,363
+bouton « Sol# » @ 401,334
+bouton « La » @ 438,363
+bouton « La# » @ 473,334
+bouton « Si » @ 510,363
+bouton « Note » [sélectionné] @ 91,483
+bouton « Plus fort » [sélectionné] @ 217,483
+bouton « Glisse » [sélectionné] @ 352,483
+icône − @ 410,567
+icône + @ 510,567
+texte « Octave » @ 208,567
+texte « +1 » @ 460,567
+icône − @ 412,651
+icône + @ 510,651
+texte « Note de base » @ 209,651
+texte « Ré » @ 461,651
+bouton ● «  Enregistrer les mouvements de réglage » @ 202,768
+icône (chronomètre) «  1 » @ 441,768
+icône (horloge et flèche) [désactivé] @ 533,768
+bouton « Panneau » [sélectionné] @ 323,885
+bouton « Curseurs » @ 474,885
+titre « SON » @ 143,885
+bouton « ? » @ 155,885
+icône ← [coupé] @ 78,946
+texte « Favoris » [coupé] @ 330,952
+bouton (boussole) « Guide  · Pose un rythme 9 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ■ « le morceau » @ 288,1062
+texte « 120 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « Son gardé dans tes favoris : « Acide club ». » @ 257,849
+texte « Compris » @ 495,900
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

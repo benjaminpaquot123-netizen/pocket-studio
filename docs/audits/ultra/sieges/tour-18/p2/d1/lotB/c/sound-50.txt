@@ -1,0 +1,2 @@
+Son : la musique du projet joue en boucle.
+Rien ne change à l'écran depuis 3 gestes.

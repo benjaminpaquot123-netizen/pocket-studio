@@ -1,0 +1,9 @@
+Écran 87 (540x1170)
+texte « È pronto » @ 114,355
+texte « Il-mio-brano-20261224-061552.m4a, una copia è anche in Music › BenStudio. » @ 270,467
+texte « Durata: 4 s » @ 102,553
+texte « Livello: abbastanza piano » @ 188,595
+texte « Nessuna saturazione. » @ 166,637
+texte « File M4A: leggero, si ascolta su tutti i dispositivi. » @ 270,697
+texte « Vedi i miei file » @ 292,805
+texte « OK » @ 460,805

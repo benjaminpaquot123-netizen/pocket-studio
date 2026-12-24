@@ -1,0 +1,73 @@
+Écran 21 (540x1170)
+icône ← @ 42,42
+bouton ■ @ 164,42
+texte « 124 템포 » @ 280,42
+texte « 11.1 마디 » @ 402,42
+texte « REC » @ 492,42
+titre « 블록 » @ 103,42
+icône (flèches en boucle) « A 루프 중 1/1마디 » [désactivé] @ 88,114
+bouton « ? » @ 495,114
+texte « ●를 눌러 테이크를 녹음하세요. » @ 270,194
+texte « 취소 » @ 478,280
+texte « Acid 303 · 블록 E에 복사할 칸을 탭하세요. » @ 220,280
+bouton « 실행 시점 1마디 » @ 97,361
+bouton « ? » @ 204,361
+icône − @ 404,361
+icône + @ 492,361
+texte « 칸 » @ 358,361
+texte « 8 » @ 448,361
+texte « 드럼 » @ 147,425
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 147,461
+texte « Acid 303 » @ 256,425
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 256,461
+texte « 신스 » @ 365,425
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 365,461
+texte « 오디오 1 » @ 474,425
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 474,461
+bouton « ? » @ 51,445
+bouton « A » @ 51,523
+dessin @ 147,523
+dessin « Acid 303 · A · 비어 있음 » @ 256,523
+dessin @ 365,523
+dessin « 오디오 1 · A · 비어 있음 » @ 474,523
+bouton « B » @ 51,589
+dessin @ 147,589
+dessin « Acid 303 · B · 비어 있음 » @ 256,589
+dessin @ 365,589
+dessin « 오디오 1 · B · 비어 있음 » @ 474,589
+bouton « C » @ 51,655
+dessin @ 147,655
+dessin « Acid 303 · C · 비어 있음 » @ 256,655
+dessin @ 365,655
+dessin « 오디오 1 · C · 비어 있음 » @ 474,655
+bouton « D » @ 51,721
+dessin @ 147,721
+dessin « Acid 303 · D · 재생 중 » [allumé] @ 256,721
+dessin @ 365,721
+dessin « 오디오 1 · D · 재생 중 » [allumé] @ 474,721
+bouton « E » [coupé] @ 51,779
+dessin [coupé] @ 147,779
+bouton « 여기 » [coupé] @ 256,779
+dessin [coupé] @ 365,779
+dessin « 오디오 1 · E · 비어 있음 » [coupé] @ 474,779
+bouton « ■ 전체 » @ 51,840
+bouton « ■ » @ 147,840
+bouton « ■ » @ 256,840
+bouton « ■ » @ 365,840
+bouton « ■ » @ 474,840
+icône (quatre carrés) « 블록 » [sélectionné] @ 56,936
+icône (neuf points) « 패드 » @ 126,936
+icône (étincelles) « 이펙트 » @ 197,936
+icône ♪ « 노트 » @ 268,936
+icône (barres de son) « Acid 303 » @ 339,936
+icône (quatre coins) @ 411,936
+icône ⌃ @ 483,936
+onglet (lignes et note) « 내 곡 » @ 49,1050
+onglet (quatre carrés) « 리듬 » @ 160,1050
+onglet (touches de piano) « 건반 » @ 271,1050
+onglet (curseurs) « 믹스 » @ 381,1050
+onglet (trois points reliés) « 공유 » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  메모 » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « 피드백 모드 » @ 138,1140

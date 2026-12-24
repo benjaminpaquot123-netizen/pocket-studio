@@ -1,0 +1,4 @@
+Écran 14 (540x1170)
+texte « Regolare il tempo » @ 197,395
+texte « Il tempo è la velocità del brano. Scrivilo, o tocca “Batti a tempo” a ogni battito. Collegata a un'altra macchina via MIDI, l'app può seguirne il tempo: pagina MIDI, “Segui il clock MIDI”. » @ 270,569
+texte « Capito » @ 441,764

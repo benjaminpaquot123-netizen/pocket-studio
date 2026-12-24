@@ -1,0 +1,65 @@
+Écran 29 (588x1278)
+icône (dossier ouvert) ✓ « İlk ritmim Kaydedildi » @ 147,42
+texte « Pro » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « bu bölüm » @ 543,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+bouton « Bas Yuvarlak » [coupé] @ 59,186
+bouton « Akorlar Pad » ⋮ @ 186,186
+icône ♪ « Ses » @ 325,186
+bouton « Efektler » @ 460,186
+bouton + «  Kanal » [coupé] @ 556,186
+image ← @ 10,187
+image → @ 577,187
+texte « Bölüm: A » @ 66,249
+bouton « ✏ Çiz » [sélectionné] @ 97,306
+bouton « ⬚ Seç » @ 215,306
+bouton « Tümünü gör » @ 366,306
+texte «   Yakınlaştır » [coupé] @ 504,306
+texte « − » [désactivé] @ 155,387
+icône « 1 ölçü » ▾ @ 248,387
+texte « + » @ 341,387
+texte « Döngü » @ 72,387
+texte «   Nota » @ 421,387
+bouton « 1/16 » @ 501,387
+bouton « Akorlar » @ 104,468
+bouton « Hayalet bas » @ 254,468
+texte « Ritimde %50 » @ 426,468
+texte « %100 » [coupé] @ 530,468
+texte « ölçü » @ 69,525
+bouton « 1 » @ 321,537
+dessin « Mi4 » @ 69,585
+dessin « Re#4 » @ 69,615
+dessin « Re4 » @ 69,645
+dessin « Do#4 » @ 69,675
+texte « Do4 » @ 69,705
+dessin « Si3 » @ 69,735
+dessin « La#3 » @ 69,765
+dessin « La3 » @ 69,795
+dessin « Sol#3 » @ 69,825
+dessin « Sol3 » @ 69,855
+dessin « Fa#3 » @ 69,885
+dessin « Fa3 » @ 69,915
+dessin « Mi3 » @ 69,945
+dessin « Re#3 » @ 69,975
+dessin « Re3 » @ 69,1005
+dessin « Do#3 » [coupé] @ 69,1023
+dessin « Nota ızgarası: 0 nota » [coupé] @ 321,798
+icône (dossier ouvert) « Parçalar » @ 48,1062
+icône ↶ « Geri al » @ 127,1062
+icône ↷ « Yinele » [désactivé] @ 191,1062
+bouton ▶ « şarkı » @ 265,1062
+texte « 100 Tempo » @ 355,1062
+icône (trois points reliés) « Paylaş » @ 435,1062
+icône (boussole) « Rehber 24 % » [état « daraltıldı »] @ 524,1062
+onglet (ligne brisée et points) « Yapı » @ 54,1158
+onglet (touches de piano) « Sesler » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Diğer » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

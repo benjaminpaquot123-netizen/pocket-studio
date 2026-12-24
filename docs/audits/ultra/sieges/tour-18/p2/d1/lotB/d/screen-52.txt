@@ -1,0 +1,6 @@
+Écran 52 (588x1278)
+texte « Garder ce son » @ 156,524
+champ « Nom du son » contenu « Acide club » @ 294,621
+icône ✕ @ 516,628
+texte « Annuler » @ 374,742
+texte « Garder » @ 498,742

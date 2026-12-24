@@ -1,0 +1,8 @@
+Écran 87 (540x1170)
+texte « Mes fichiers » @ 143,409
+texte « Les sons sont dans Musique › BenStudio, les vidéos dans Films › BenStudio, les .zip dans Documents › BenStudio, sur cet appareil. Les plus récents d'abord. » @ 270,511
+texte « Onyx-noir-morceau- 20261224-061540.m4a » @ 153,613
+icône ▶ @ 343,626
+texte « Partager » @ 441,626
+texte « 24 déc. 2026 06:15 · 2,5 Mo » @ 163,656
+texte « Fermer » @ 449,748

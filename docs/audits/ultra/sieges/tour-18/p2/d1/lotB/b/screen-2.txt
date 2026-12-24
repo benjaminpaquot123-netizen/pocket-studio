@@ -1,0 +1,10 @@
+Écran 2 (540x1170)
+bouton (casque) « Ascolta una demo Un brano già pronto, per scoprire cosa si può fare. » @ 270,130
+bouton + « Parti da zero Ancora nessuna nota: una batteria e un synth aspettano le tue. » @ 270,379
+bouton (tête qui parle) « Estrai la voce da una canzone Scegli un brano dal dispositivo: l'app lo divide in batteria, basso, voce e il resto. » @ 270,673
+bouton (grille de pads) « Pad Live NUOVO Pad pronti da suonare, i tuoi suoni, effetti live. Suona subito. » → [coupé] @ 270,934
+bouton « ↓ 3 altri » @ 436,1056
+texte « ●  REC » @ 304,1140
+texte « ✎  Annota » @ 404,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 134,1140

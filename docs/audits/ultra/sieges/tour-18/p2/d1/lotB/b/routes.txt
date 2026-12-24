@@ -1,0 +1,26 @@
+welcome
+mode_step
+dialogue:tuto_chooser
+tuto_panel/tab_simple_Rythme
+dialogue:tempo_sheet
+dialogue:« Regolare il tempo »
+tab_simple_Rythme
+help_labels
+dialogue:tuto_key_sheet
+?
+tuto_panel
+tab_simple_Morceau
+dialogue:« Brano »
+tab_simple_Clavier
+tab_simple_Mix
+dialogue:« Parte in loop »
+tab_simple_Envoyer
+dialogue:tuto_chapter_list
+share_sheet/tab_simple_Envoyer
+plus
+dialogue:glossary
+session/tab_simple_Morceau
+dialogue:share_progress
+dialogue:« Condividi il mio brano · Il-mi »
+dialogue:share_bilan
+dialogue:« Condividi il brano (.zip) »

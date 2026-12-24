@@ -1,0 +1,778 @@
+#0 SIEGE lang=ko device=phone360 font=100 mode=simple theme=Colorblind fresh=non gestes.max=120 lit=oui main=right amenee=-
+#0 PREMIER ECRAN reel_s=12.0 simule_s=2.4 jvm_s=24.1 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 7004efe01b | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 4.07:1 (needs 4.5:1, 13 sp)
+#1 LAYOUT CONTRAST « ✎ » 4.17:1 (needs 4.5:1, 13 sp)
+#1 > touche 451 1056
+#1 DOIGT scroll_hint « ↓ 5개 더 »
+#2 ROUTE welcome | MODE simple | EMPREINTE a2da0d7a84 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 270 482
+#2 DOIGT launch_padlive « Pad Live »
+#3 ROUTE padlive | MODE simple | EMPREINTE 7a8a7bb06d | project=p-7292e165 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT OVERLAP « 킥 » over « 킥 루프 » (12 x 7 dp)
+#3 LAYOUT OVERLAP « 스네어 » over « Acid 303 루프 » (25 x 19 dp)
+#3 LAYOUT OVERLAP « 클랩 » over « 원샷 » (15 x 7 dp)
+#3 LAYOUT OVERLAP « 하이햇 » over « 원샷 » (23 x 7 dp)
+#3 LAYOUT OVERLAP « 오픈 하이햇 » over « 원샷 » (23 x 7 dp)
+#3 LAYOUT OVERLAP « 124 » over « A » (12 x 8 dp)
+#3 LAYOUT OVERLAP « 킥 » over the touchable « 킥 루프, 루프, 준비됨, 패드 A1 » (12 x 19 dp)
+#3 LAYOUT OVERLAP « 스네어 » over the touchable « Acid 303 루프, 루프, 준비됨, 패드 A3 » (31 x 19 dp)
+#3 LAYOUT OVERLAP « 클랩 » over the touchable « 에어혼, 원샷, 준비됨, 패드 A5 » (24 x 19 dp)
+#3 LAYOUT OVERLAP « 하이햇 » over the touchable « 레이저, 원샷, 준비됨, 패드 A6 » (35 x 19 dp)
+#3 LAYOUT OVERLAP « 오픈 하이햇 » over the touchable « 사이렌, 원샷, 준비됨, 패드 A7 » (44 x 19 dp)
+#3 LAYOUT OVERLAP « 오픈 하이햇 » over the touchable « 외침 “Go go go!”, 원샷, 준비됨, 패드 A8 » (9 x 19 dp)
+#3 LAYOUT OVERLAP « 오픈 하이햇 » over the touchable « 패드 설정, 패드 A8 패드 설정 » (9 x 10 dp)
+#3 LAYOUT OVERLAP « 124 » over the touchable « 페이지 A » (32 x 18 dp)
+#3 LAYOUT OVERLAP « ? » over the touchable « 도전: 이 리듬을 따라 해요 » (9 x 24 dp)
+#3 LAYOUT OVERLAP « 124 » over the touchable « 에코 · 나갈 때 » (27 x 24 dp)
+#3 LAYOUT OVERLAP « 템포 » over the touchable « 에코 · 나갈 때 » (20 x 6 dp)
+#3 LAYOUT OVERLAP « 더보기 » over the touchable « 롤 · 1/16 » (21 x 7 dp)
+#3 LAYOUT OVERLAP « 124 » over the touchable « 간단 모드. 눌러서 모드를 바꾸세요. 모드 바꾸기 » (34 x 24 dp)
+#3 LAYOUT OVERLAP « 템포 » over the touchable « 간단 모드. 눌러서 모드를 바꾸세요. 모드 바꾸기 » (23 x 19 dp)
+#3 LAYOUT OVERLAP « REC » over the touchable « 이 파트 재생 이 파트 재생 » (26 x 16 dp)
+#3 LAYOUT OVERLAP « A » over the touchable « 템포: 분당 124박 템포 바꾸기 » (12 x 22 dp)
+#3 LAYOUT OVERLAP « B » over the touchable « 템포: 분당 124박 템포 바꾸기 » (11 x 22 dp)
+#3 LAYOUT OVERLAP « 도전 » over the touchable « 화면 이름표 » (23 x 8 dp)
+#3 LAYOUT OVERLAP « 루프 » over the touchable « 파트 바꾸기 » (23 x 10 dp)
+#3 LAYOUT OVERLAP « 드롭 » over the touchable « 카운트인: 1마디 » (25 x 21 dp)
+#3 LAYOUT OVERLAP « 라이브 이펙트 » over the touchable « 접기 » (57 x 16 dp)
+#3 LAYOUT OVERLAP « ? » over the touchable « 접기 » (7 x 14 dp)
+#3 LAYOUT OVERLAP « 필터 » over the touchable « 킥, 스텝 1 넣기 또는 빼기 비어 있음 » (19 x 15 dp)
+#3 LAYOUT OVERLAP « 필터 » over the touchable « 실행 취소 » (25 x 5 dp)
+#3 LAYOUT OVERLAP « 저음 ↔ 고음 » over the touchable « 실행 취소 » (39 x 19 dp)
+#3 LAYOUT OVERLAP « 저음 ↔ 고음 » over the touchable « 다시 실행 » (33 x 19 dp)
+#3 LAYOUT OVERLAP « 에코 » over the touchable « 킥, 스텝 4 넣기 또는 빼기 비어 있음 » (19 x 15 dp)
+#3 LAYOUT OVERLAP « 에코 » over the touchable « 곡 재생 곡 재생 » (25 x 5 dp)
+#3 LAYOUT OVERLAP « 나갈 때 » over the touchable « 곡 재생 곡 재생 » (37 x 19 dp)
+#3 LAYOUT OVERLAP « 롤 » over the touchable « 킥, 스텝 6 넣기 또는 빼기 비어 있음 » (3 x 14 dp)
+#3 LAYOUT OVERLAP « 롤 » over the touchable « 킥, 스텝 7 넣기 또는 빼기 비어 있음 » (5 x 14 dp)
+#3 LAYOUT OVERLAP « 롤 » over the touchable « 더 많은 선택 » (13 x 7 dp)
+#3 LAYOUT OVERLAP « 1/16 » over the touchable « 더 많은 선택 » (26 x 16 dp)
+#3 LAYOUT OVERLAP « ● REC: 내 공연, 곡에 저장 · 아래: 내 루프, 패드나 블록에 저장 » over the touchable « 실행 취소 » (26 x 4 dp)
+#3 LAYOUT OVERLAP « ● REC: 내 공연, 곡에 저장 · 아래: 내 루프, 패드나 블록에 저장 » over the touchable « 다시 실행 » (56 x 4 dp)
+#3 LAYOUT OVERLAP « ● REC: 내 공연, 곡에 저장 · 아래: 내 루프, 패드나 블록에 저장 » over the touchable « 곡 재생 곡 재생 » (56 x 4 dp)
+#3 LAYOUT OVERLAP « ● REC: 내 공연, 곡에 저장 · 아래: 내 루프, 패드나 블록에 저장 » over the touchable « 템포: 분당 124박 템포 바꾸기 » (64 x 4 dp)
+#3 LAYOUT OVERLAP « ● REC: 내 공연, 곡에 저장 · 아래: 내 루프, 패드나 블록에 저장 » over the touchable « 더 많은 선택 » (56 x 4 dp)
+#3 LAYOUT OVERLAP « ● REC: 내 공연, 곡에 저장 · 아래: 내 루프, 패드나 블록에 저장 » over the touchable « 가이드 · 비트 넣기 가이드 열기 접힘 » (31 x 4 dp)
+#3 LAYOUT CONTRAST « 하이햇 » 4.38:1 (needs 4.5:1, 13 sp)
+#3 LAYOUT CONTRAST « 124 » 2.13:1 (needs 3.0:1, 16 sp)
+#3 LAYOUT CONTRAST « 템포 » 2.04:1 (needs 4.5:1, 11 sp)
+#3 LAYOUT CONTRAST « 더보기 » 2.04:1 (needs 4.5:1, 11 sp)
+#3 > touche 71 260
+#3 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=3 target="padlive_pad_0 « 킥 루프, 루프, 준비됨, 패드 A1 »" found=oui covered_by=- bounds=- why=hors-de-portee at=71,260 more="main d'une main, la droite, écran 540x1170"
+#4 ROUTE padlive | MODE simple | EMPREINTE b0a2503a74 | project=p-7292e165 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 419 260
+#4 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=4 target="padlive_pad_3 « 베이스 루프, 루프, 준비됨, 패드 A4 »" found=oui covered_by=- bounds=- why=hors-de-portee at=419,260 more="main d'une main, la droite, écran 540x1170"
+#5 ROUTE padlive | MODE simple | EMPREINTE b0a2503a74 | project=p-7292e165 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 303 535
+#5 DOIGT padlive_pad_10 « 하이햇, 원샷, 준비됨, 패드 A11 »
+#6 ROUTE padlive | MODE simple | EMPREINTE a67a7114ad | project=p-7292e165 no tuto
+#6 SON Son : le pad live 11 (« Charley ») a joué une fois.
+#6 > touche 480 1059
+#6 DOIGT padlive_more « 더보기 »
+#7 ROUTE padlive | MODE simple | EMPREINTE aadfb6e5b1 | project=p-7292e165 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT OVERLAP « 킥 » over « 킥 루프 » (12 x 8 dp)
+#7 LAYOUT OVERLAP « 스네어 » over « Acid 303 루프 » (24 x 8 dp)
+#7 LAYOUT OVERLAP « 클랩 » over « 에어혼 » (17 x 15 dp)
+#7 LAYOUT OVERLAP « 하이햇 » over « 레이저 » (14 x 15 dp)
+#7 LAYOUT OVERLAP « 오픈 하이햇 » over « 사이렌 » (19 x 15 dp)
+#7 LAYOUT OVERLAP « 오픈 하이햇 » over « 외침 “Go go go!” » (3 x 15 dp)
+#7 LAYOUT OVERLAP « 공유 » over « 접기 » (16 x 17 dp)
+#7 LAYOUT OVERLAP « 킥 » over the touchable « 킥 루프, 루프, 준비됨, 패드 A1 » (12 x 12 dp)
+#7 LAYOUT OVERLAP « 스네어 » over the touchable « Acid 303 루프, 루프, 준비됨, 패드 A3 » (31 x 12 dp)
+#7 LAYOUT OVERLAP « 에코 » over the touchable « 카운트인: 1마디 » (11 x 5 dp)
+#7 LAYOUT OVERLAP « 나갈 때 » over the touchable « 카운트인: 1마디 » (25 x 19 dp)
+#7 LAYOUT OVERLAP « 4마디 » over the touchable « 접기 » (26 x 6 dp)
+#7 LAYOUT OVERLAP « 실행 취소 » over the touchable « 킥, 스텝 1 넣기 또는 빼기 비어 있음 » (9 x 13 dp)
+#7 LAYOUT OVERLAP « 실행 취소 » over the touchable « 킥, 스텝 2 넣기 또는 빼기 비어 있음 » (34 x 13 dp)
+#7 LAYOUT OVERLAP « 블록 » over the touchable « 킥, 스텝 5 넣기 또는 빼기 비어 있음 » (22 x 13 dp)
+#7 LAYOUT OVERLAP « 이펙트 » over the touchable « 킥, 스텝 7 넣기 또는 빼기 비어 있음 » (5 x 13 dp)
+#7 LAYOUT OVERLAP « 이펙트 » over the touchable « 킥, 스텝 8 넣기 또는 빼기 비어 있음 » (26 x 13 dp)
+#7 LAYOUT OVERLAP « 큰 패드 » over the touchable « 다시 실행 » (38 x 19 dp)
+#7 LAYOUT OVERLAP « 공유 » over the touchable « 더 많은 선택 » (23 x 19 dp)
+#7 LAYOUT OVERLAP « ? » over the touchable « 가이드 · 비트 넣기 가이드 열기 접힘 » (7 x 15 dp)
+#7 LAYOUT OVERLAP « 이펙트 » floats over the touchable « 모든 패드 » (87 x 5 dp)
+#7 LAYOUT CONTRAST « 스네어 » 3.40:1 (needs 4.5:1, 13 sp)
+#7 LAYOUT CONTRAST « 124 » 2.02:1 (needs 3.0:1, 16 sp)
+#7 > touche 270 888
+#7 DOIGT padlive_live « 블록 »
+#8 ROUTE live_grid | MODE simple | EMPREINTE 2fa3a6d73f | project=p-7292e165 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CONTRAST « 블록 » 4.22:1 (needs 4.5:1, 13 sp)
+#8 LAYOUT CONTRAST « Acid 303 » 3.23:1 (needs 4.5:1, 13 sp)
+#8 > touche 312 649
+#8 DOIGT live_pad_acid_3 « Acid 303 · D · 비어 있음 »
+#9 ROUTE live_cell_menu | MODE simple | EMPREINTE c1986c41ef | project=p-7292e165 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CONTRAST « 노트를 연주해요: Acid 303으로 소리 나요. 멈추려면 칸을 다시 탭하세요: 루프가 마디에 맞춰져요. » 3.88:1 (needs 4.5:1, 13 sp)
+#9 > touche 270 553
+#9 DOIGT live_cell_record « 여기서 연주하고 녹음 »
+#10 ROUTE live_screen | MODE simple | EMPREINTE 6daaad3035 | project=p-7292e165 no tuto
+#10 SON Son : la musique du projet joue en boucle.
+#10 LAYOUT CONTRAST « Acid 303 » 4.27:1 (needs 4.5:1, 14 sp)
+#10 LAYOUT CONTRAST « C4 » 4.22:1 (needs 4.5:1, 14 sp)
+#10 LAYOUT CONTRAST « 노트가 칸에 들어가요. 멈추려면 다시 탭하세요: 루프가 마디에 맞춰져요. » 4.07:1 (needs 4.5:1, 13 sp)
+#10 LAYOUT CONTRAST « 1 » 2.96:1 (needs 4.5:1, 12 sp)
+#10 LAYOUT CONTRAST « 2 » 3.17:1 (needs 4.5:1, 12 sp)
+#10 LAYOUT CONTRAST « 3 » 3.17:1 (needs 4.5:1, 12 sp)
+#10 LAYOUT CONTRAST « 4 » 3.17:1 (needs 4.5:1, 12 sp)
+#10 LAYOUT CONTRAST « 5 » 3.22:1 (needs 4.5:1, 12 sp)
+#10 LAYOUT CONTRAST « 6 » 3.17:1 (needs 4.5:1, 12 sp)
+#10 LAYOUT CONTRAST « 7 » 3.22:1 (needs 4.5:1, 12 sp)
+#10 LAYOUT CONTRAST « 8 » 2.91:1 (needs 4.5:1, 12 sp)
+#10 > tape 300 923 4 480
+#10 DOIGT live_note_67 « G 4 »
+#11 ROUTE live_screen | MODE simple | EMPREINTE e7adc18f44 | project=p-7292e165 no tuto
+#11 SON Son : la musique du projet joue en boucle.
+#11 > touche 478 180
+#11 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=11 target="live_cell_rec_stop « ■ 끝 »" found=oui covered_by=- bounds=- why=hors-de-portee at=478,180 more="main d'une main, la droite, écran 540x1170"
+#12 ROUTE live_screen | MODE simple | EMPREINTE 66309c3af0 | project=p-7292e165 no tuto
+#12 SON Son : la musique du projet joue en boucle.
+#12 > touche 492 585
+#12 DOIGT live_panel_fold
+#13 ROUTE live_screen | MODE simple | EMPREINTE c6beb27e8a | project=p-7292e165 no tuto
+#13 SON Son : la musique du projet joue en boucle.
+#13 > touche 312 721
+#13 DOIGT live_pad_acid_3 « Acid 303 · D · 비어 있음 »
+#14 ROUTE live_grid | MODE simple | EMPREINTE 68c6783422 | project=p-7292e165 no tuto
+#14 SON Son : la musique du projet joue en boucle.
+#14 LAYOUT OVERLAP « + » over « 첫 루프가 돌고 있어요. 점을 탭해서 거기에 소리를 추가하세요. » (16 x 11 dp)
+#14 LAYOUT OVERLAP « 첫 루프가 돌고 있어요. 점을 탭해서 거기에 소리를 추가하세요. » over the touchable « 드럼 · C · 비어 있음 » (67 x 21 dp)
+#14 LAYOUT OVERLAP « 첫 루프가 돌고 있어요. 점을 탭해서 거기에 소리를 추가하세요. » over the touchable « Acid 303 · C · 비어 있음 » (93 x 21 dp)
+#14 LAYOUT OVERLAP « 첫 루프가 돌고 있어요. 점을 탭해서 거기에 소리를 추가하세요. » over the touchable « 신스 · C · 비어 있음 » (63 x 21 dp)
+#14 LAYOUT OVERLAP « 첫 루프가 돌고 있어요. 점을 탭해서 거기에 소리를 추가하세요. » over the touchable « 드럼 · D · 비어 있음 » (67 x 15 dp)
+#14 LAYOUT OVERLAP « 첫 루프가 돌고 있어요. 점을 탭해서 거기에 소리를 추가하세요. » over the touchable « Acid 303 · D · 재생 중 » (93 x 15 dp)
+#14 LAYOUT OVERLAP « 첫 루프가 돌고 있어요. 점을 탭해서 거기에 소리를 추가하세요. » over the touchable « 신스 · D · 비어 있음 » (63 x 15 dp)
+#14 > touche 458 649
+#14 DOIGT live_pad_inst:0_3 « 신스 · D · 비어 있음 »
+#15 ROUTE live_screen | MODE simple | EMPREINTE 15ec31121d | project=p-7292e165 no tuto
+#15 SON Son : la musique du projet joue en boucle.
+#15 LAYOUT CONTRAST « 패드나 노트를 연주해요. 멈추려면 칸을 다시 탭하세요: 루프가 마디에 맞춰져요. » 3.88:1 (needs 4.5:1, 13 sp)
+#15 > touche 270 696
+#15 DOIGT live_cell_library « 내 라이브러리의 사운드 »
+#15 DIALOGUE 0.9 s
+#16 ROUTE dialogue:library | MODE simple | EMPREINTE 551ca083ec | project=p-7292e165 no tuto
+#16 SON Son : la musique du projet joue en boucle.
+#16 > touche 270 528
+#16 DOIGT library_folder_Autres « 기타 »
+#16 DIALOGUE 0.5 s
+#17 ROUTE dialogue:library | MODE simple | EMPREINTE e5029c18d9 | project=p-7292e165 no tuto
+#17 SON Son : la musique du projet joue en boucle.
+#17 > touche 430 930
+#17 DOIGT library_sound_use_5 « 넣기 »
+#17 DIALOGUE 0.4 s
+#18 ROUTE live_grid | MODE simple | EMPREINTE c4fb109c6e | project=p-7292e165 no tuto
+#18 SON Son : la musique du projet joue en boucle.
+#18 > touche 474 649
+#18 DOIGT live_pad_audio:0_3 « 오디오 1 · D · 준비됨 »
+#19 ROUTE live_grid | MODE simple | EMPREINTE 34fafa6802 | project=p-7292e165 no tuto
+#19 SON Son : la musique du projet joue en boucle.
+#19 > touche 256 715
+#19 DOIGT live_pad_acid_4 « Acid 303 · E · 비어 있음 »
+#20 ROUTE live_cell_menu | MODE simple | EMPREINTE f9f3057a77 | project=p-7292e165 no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 > touche 270 813
+#20 DOIGT live_cell_copy « 다른 칸 복사 »
+#21 ROUTE live_screen | MODE simple | EMPREINTE 3f2b3fd81e | project=p-7292e165 no tuto
+#21 SON Son : la musique du projet joue en boucle.
+#21 > touche 365 721
+#21 DOIGT live_pad_inst:0_3 « 신스 · D · 비어 있음 »
+#22 ROUTE live_grid | MODE simple | EMPREINTE dbd9885434 | project=p-7292e165 no tuto
+#22 SON Son : la musique du projet joue en boucle.
+#22 > touche 256 715
+#22 DOIGT live_pad_acid_4 « Acid 303 · E · 비어 있음 »
+#23 ROUTE live_cell_menu | MODE simple | EMPREINTE f9f3057a77 | project=p-7292e165 no tuto
+#23 SON Son : la musique du projet joue en boucle.
+#23 > touche 270 813
+#23 DOIGT live_cell_copy « 다른 칸 복사 »
+#24 ROUTE live_screen | MODE simple | EMPREINTE 2b2373653d | project=p-7292e165 no tuto
+#24 SON Son : la musique du projet joue en boucle.
+#24 > touche 256 721
+#24 DOIGT live_pad_acid_3 « Acid 303 · D · 재생 중 »
+#25 ROUTE live_grid | MODE simple | EMPREINTE 1a63789854 | project=p-7292e165 no tuto
+#25 SON Son : la musique du projet joue en boucle.
+#25 > appui-long 256 715
+#25 DOIGT live_pad_acid_4 « Acid 303 · E · 준비됨 »
+#26 ROUTE live_screen | MODE simple | EMPREINTE 705690e6d0 | project=p-7292e165 no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 LAYOUT LABEL « live_full_cell_scrim » touchable without text nor description
+#26 > touche 270 813
+#26 DOIGT live_cell_clear « 칸 비우기 »
+#27 ROUTE live_grid | MODE simple | EMPREINTE 979d68a951 | project=p-7292e165 no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 > touche 483 936
+#27 DOIGT live_panel_fold
+#28 ROUTE live_screen | MODE simple | EMPREINTE 98a2543448 | project=p-7292e165 no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 LAYOUT CONTRAST « 1 » 2.99:1 (needs 4.5:1, 12 sp)
+#28 LAYOUT CONTRAST « 2 » 3.20:1 (needs 4.5:1, 12 sp)
+#28 LAYOUT CONTRAST « 3 » 3.20:1 (needs 4.5:1, 12 sp)
+#28 LAYOUT CONTRAST « 4 » 3.20:1 (needs 4.5:1, 12 sp)
+#28 LAYOUT CONTRAST « 5 » 3.20:1 (needs 4.5:1, 12 sp)
+#28 LAYOUT CONTRAST « 6 » 3.20:1 (needs 4.5:1, 12 sp)
+#28 LAYOUT CONTRAST « 8 » 2.99:1 (needs 4.5:1, 12 sp)
+#28 > touche 43 585
+#28 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=28 target="live_tab_Briques « 블록 »" found=oui covered_by=- bounds=- why=hors-de-portee at=43,585 more="main d'une main, la droite, écran 540x1170"
+#29 ROUTE live_screen | MODE simple | EMPREINTE 9ffd1db62e | project=p-7292e165 no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 > touche 492 585
+#29 DOIGT live_panel_fold
+#30 ROUTE live_grid | MODE simple | EMPREINTE a150bc87c3 | project=p-7292e165 no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 > touche 492 42
+#30 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=30 target="live_record « 퍼포먼스 녹음 »" found=oui covered_by=- bounds=- why=hors-de-portee at=492,42 more="main d'une main, la droite, écran 540x1170"
+#31 ROUTE live_grid | MODE simple | EMPREINTE a83a518574 | project=p-7292e165 no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 > touche 411 936
+#31 DOIGT live_fullscreen
+#32 ROUTE live_grid | MODE simple | EMPREINTE 976feb7565 | project=p-7292e165 no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 > touche 126 1056
+#32 DOIGT live_tab_Pads « 패드 »
+#33 ROUTE live_pads_full | MODE simple | EMPREINTE 2db18d403c | project=p-7292e165 no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 LAYOUT CUT « 1마디 » lines cut (taller than its box) + drawn past its parent's edge (down, 9 dp shown of 19)
+#33 LAYOUT CUT « 한 번 » lines cut (taller than its box) + drawn past its parent's edge (down, 9 dp shown of 19)
+#33 LAYOUT CUT « Acid 303 루프 » ellipsized (« … »)
+#33 LAYOUT CUT « 1마디 » drawn past its parent's edge (down, 15 dp shown of 19)
+#33 LAYOUT CUT « 베이스 루프 » ellipsized (« … »)
+#33 LAYOUT CUT « 2마디 » drawn past its parent's edge (down, 15 dp shown of 19)
+#33 LAYOUT CUT « 외침 “Go go go!” » ellipsized (« … »)
+#33 LAYOUT CUT « 한 번 » drawn past its parent's edge (down, 15 dp shown of 19)
+#33 LAYOUT CUT « 오픈 하이햇 » ellipsized (« … »)
+#33 LAYOUT CUT « 한 번 » drawn past its parent's edge (down, 14 dp shown of 19)
+#33 LAYOUT OVERLAP « REC » over « 모두 정지 » (12 x 15 dp)
+#33 LAYOUT OVERLAP « REC » over the touchable « 퍼포먼스 녹음 » (15 x 16 dp)
+#33 LAYOUT OVERLAP « REC » over the touchable « 모두 정지 모두 정지 » (16 x 16 dp)
+#33 LAYOUT OVERLAP « 124 » over the touchable « 정지 » (15 x 24 dp)
+#33 LAYOUT OVERLAP « 템포 » over the touchable « 정지 » (9 x 13 dp)
+#33 LAYOUT OVERLAP « REC » over the touchable « 퍼포먼스 녹음 » (14 x 11 dp)
+#33 LAYOUT OVERLAP « 모두 정지 » over the touchable « 퍼포먼스 녹음 » (22 x 18 dp)
+#33 LAYOUT OVERLAP « 킥 루프 » over the touchable « 드럼 · C · 비어 있음 » (8 x 25 dp)
+#33 LAYOUT OVERLAP « 클랩 » over the touchable « 드럼 · C · 비어 있음 » (10 x 25 dp)
+#33 LAYOUT OVERLAP « 클랩 » over the touchable « Acid 303 · C · 비어 있음 » (13 x 25 dp)
+#33 LAYOUT OVERLAP « 한 번 » over the touchable « 드럼 · C · 비어 있음 » (9 x 3 dp)
+#33 LAYOUT OVERLAP « 한 번 » over the touchable « Acid 303 · C · 비어 있음 » (12 x 3 dp)
+#33 LAYOUT OVERLAP « Acid 303 루프 » over the touchable « Acid 303 · C · 비어 있음 » (9 x 18 dp)
+#33 LAYOUT OVERLAP « Acid 303 루프 » over the touchable « 신스 · C · 비어 있음 » (41 x 18 dp)
+#33 LAYOUT OVERLAP « 1마디 » over the touchable « 신스 · C · 비어 있음 » (27 x 10 dp)
+#33 LAYOUT OVERLAP « 베이스 루프 » over the touchable « 오디오 1 · C · 비어 있음 » (46 x 18 dp)
+#33 LAYOUT OVERLAP « 2마디 » over the touchable « 오디오 1 · C · 비어 있음 » (31 x 10 dp)
+#33 LAYOUT OVERLAP « 에어혼 » over the touchable « 드럼 · E · 비어 있음 » (6 x 25 dp)
+#33 LAYOUT OVERLAP « 레이저 » over the touchable « 드럼 · E · 비어 있음 » (17 x 25 dp)
+#33 LAYOUT OVERLAP « 레이저 » over the touchable « Acid 303 · E · 비어 있음 » (21 x 25 dp)
+#33 LAYOUT OVERLAP « 한 번 » over the touchable « 드럼 · E · 비어 있음 » (9 x 8 dp)
+#33 LAYOUT OVERLAP « 한 번 » over the touchable « Acid 303 · E · 비어 있음 » (12 x 8 dp)
+#33 LAYOUT OVERLAP « 사이렌 » over the touchable « 신스 · E · 비어 있음 » (35 x 25 dp)
+#33 LAYOUT OVERLAP « 한 번 » over the touchable « 신스 · E · 비어 있음 » (26 x 8 dp)
+#33 LAYOUT OVERLAP « 외침 “Go go go!” » over the touchable « 오디오 1 · E · 비어 있음 » (50 x 18 dp)
+#33 LAYOUT OVERLAP « 한 번 » over the touchable « 오디오 1 · E · 비어 있음 » (26 x 15 dp)
+#33 LAYOUT OVERLAP « 스네어 » over the touchable « 드럼 · G · 비어 있음 » (17 x 25 dp)
+#33 LAYOUT OVERLAP « 스네어 » over the touchable « Acid 303 · G · 비어 있음 » (21 x 25 dp)
+#33 LAYOUT OVERLAP « 한 번 » over the touchable « 드럼 · G · 비어 있음 » (9 x 9 dp)
+#33 LAYOUT OVERLAP « 한 번 » over the touchable « Acid 303 · G · 비어 있음 » (12 x 9 dp)
+#33 LAYOUT OVERLAP « 하이햇 » over the touchable « 신스 · G · 비어 있음 » (35 x 25 dp)
+#33 LAYOUT OVERLAP « 한 번 » over the touchable « 신스 · G · 비어 있음 » (26 x 9 dp)
+#33 LAYOUT OVERLAP « 오픈 하이햇 » over the touchable « 오디오 1 · G · 비어 있음 » (46 x 18 dp)
+#33 LAYOUT OVERLAP « 한 번 » over the touchable « 오디오 1 · G · 비어 있음 » (26 x 15 dp)
+#33 LAYOUT OVERLAP « 빌드업 » over the touchable « 트랙 정지 » (6 x 25 dp)
+#33 LAYOUT OVERLAP « 임팩트 » over the touchable « 트랙 정지 » (17 x 25 dp)
+#33 LAYOUT OVERLAP « 임팩트 » over the touchable « 트랙 정지 » (21 x 25 dp)
+#33 LAYOUT OVERLAP « 한 번 » over the touchable « 트랙 정지 » (9 x 9 dp)
+#33 LAYOUT OVERLAP « 한 번 » over the touchable « 트랙 정지 » (12 x 9 dp)
+#33 LAYOUT OVERLAP « 드롭 » over the touchable « 트랙 정지 » (28 x 25 dp)
+#33 LAYOUT OVERLAP « 한 번 » over the touchable « 트랙 정지 » (26 x 9 dp)
+#33 LAYOUT OVERLAP « “Go!” » over the touchable « 트랙 정지 » (45 x 19 dp)
+#33 LAYOUT OVERLAP « 한 번 » over the touchable « 트랙 정지 » (26 x 14 dp)
+#33 LAYOUT CONTRAST « 124 » 1.80:1 (needs 3.0:1, 18 sp)
+#33 LAYOUT CONTRAST « 1마디 » 4.01:1 (needs 4.5:1, 13 sp)
+#33 LAYOUT CONTRAST « 한 번 » 4.11:1 (needs 4.5:1, 13 sp)
+#33 LAYOUT CONTRAST « 1마디 » 3.87:1 (needs 4.5:1, 13 sp)
+#33 LAYOUT CONTRAST « 2마디 » 4.43:1 (needs 4.5:1, 13 sp)
+#33 LAYOUT CONTRAST « 한 번 » 3.75:1 (needs 4.5:1, 13 sp)
+#33 LAYOUT CONTRAST « 한 번 » 4.17:1 (needs 4.5:1, 13 sp)
+#33 LAYOUT CONTRAST « 한 번 » 4.43:1 (needs 4.5:1, 13 sp)
+#33 LAYOUT CONTRAST « 한 번 » 4.01:1 (needs 4.5:1, 13 sp)
+#33 LAYOUT CONTRAST « 한 번 » 4.08:1 (needs 4.5:1, 13 sp)
+#33 LAYOUT CONTRAST « 한 번 » 4.37:1 (needs 4.5:1, 13 sp)
+#33 LAYOUT CONTRAST « 한 번 » 3.70:1 (needs 4.5:1, 13 sp)
+#33 > touche 466 565
+#33 DOIGT live_full_pad_3 « 베이스 루프 · 준비됨 »
+#34 ROUTE live_pads_full | MODE simple | EMPREINTE ef0b05a6b4 | project=p-7292e165 no tuto
+#34 SON Son : la musique du projet joue en boucle ; le pad live 4 joue en boucle.
+#34 LAYOUT CONTRAST « 2마디 » 4.25:1 (needs 4.5:1, 13 sp)
+#34 > touche 95 580
+#34 DOIGT live_full_pad_0 « 킥 루프 · 준비됨 »
+#35 ROUTE live_pads_full | MODE simple | EMPREINTE a7bf0e314a | project=p-7292e165 no tuto
+#35 SON Son : la musique du projet joue en boucle ; les pads live 1, 4 jouent en boucle.
+#35 LAYOUT CONTRAST « 1마디 » 3.82:1 (needs 4.5:1, 13 sp)
+#35 > touche 453 48
+#35 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=35 target="live_record « 퍼포먼스 녹음 »" found=oui covered_by=- bounds=- why=hors-de-portee at=453,48 more="main d'une main, la droite, écran 540x1170"
+#36 ROUTE live_pads_full | MODE simple | EMPREINTE 09b6e50074 | project=p-7292e165 no tuto
+#36 SON Son : la musique du projet joue en boucle ; les pads live 1, 4 jouent en boucle.
+#36 > touche 270 1059
+#36 DOIGT live_pads_fx_toggle « 라이브 이펙트 »
+#37 ROUTE live_pads_full | MODE simple | EMPREINTE f7475e17c2 | project=p-7292e165 no tuto
+#37 SON Son : la musique du projet joue en boucle ; les pads live 1, 4 jouent en boucle.
+#37 LAYOUT CUT « 킥 루프 » lines cut (taller than its box) + drawn past its parent's edge (down, 7 dp shown of 18)
+#37 LAYOUT CUT « 클랩 » lines cut (taller than its box) + drawn past its parent's edge (down, 7 dp shown of 18)
+#37 LAYOUT CUT « Acid 303 루프 » ellipsized (« … ») + drawn past its parent's edge (down, 7 dp shown of 18)
+#37 LAYOUT CUT « 베이스 루프 » ellipsized (« … ») + drawn past its parent's edge (down, 7 dp shown of 18)
+#37 LAYOUT CUT « 에어혼 » lines cut (taller than its box) + drawn past its parent's edge (down, 7 dp shown of 18)
+#37 LAYOUT CUT « 레이저 » lines cut (taller than its box) + drawn past its parent's edge (down, 7 dp shown of 18)
+#37 LAYOUT CUT « 사이렌 » lines cut (taller than its box) + drawn past its parent's edge (down, 7 dp shown of 18)
+#37 LAYOUT CUT « 외침 “Go go go!” » ellipsized (« … ») + drawn past its parent's edge (down, 7 dp shown of 18)
+#37 LAYOUT CUT « 킥 » lines cut (taller than its box) + drawn past its parent's edge (down, 7 dp shown of 18)
+#37 LAYOUT CUT « 스네어 » lines cut (taller than its box) + drawn past its parent's edge (down, 7 dp shown of 18)
+#37 LAYOUT CUT « 하이햇 » lines cut (taller than its box) + drawn past its parent's edge (down, 7 dp shown of 18)
+#37 LAYOUT CUT « 오픈 하이햇 » ellipsized (« … ») + drawn past its parent's edge (down, 7 dp shown of 18)
+#37 LAYOUT CUT « 빌드업 » lines cut (taller than its box) + drawn past its parent's edge (down, 6 dp shown of 18)
+#37 LAYOUT CUT « 임팩트 » lines cut (taller than its box) + drawn past its parent's edge (down, 6 dp shown of 18)
+#37 LAYOUT CUT « 드롭 » lines cut (taller than its box) + drawn past its parent's edge (down, 6 dp shown of 18)
+#37 LAYOUT CUT « “Go!” » lines cut (taller than its box) + drawn past its parent's edge (down, 6 dp shown of 18)
+#37 LAYOUT OVERLAP « 드럼 » over the touchable « 에어혼 · 준비됨 » (9 x 11 dp)
+#37 LAYOUT OVERLAP « 드럼 » over the touchable « 레이저 · 준비됨 » (3 x 11 dp)
+#37 LAYOUT OVERLAP « 에어혼 » over the touchable « 드럼 소리 드럼 소리 끄기 켜짐 » (9 x 7 dp)
+#37 LAYOUT OVERLAP « 레이저 » over the touchable « 드럼 소리 드럼 소리 끄기 켜짐 » (3 x 7 dp)
+#37 LAYOUT OVERLAP « 레이저 » over the touchable « Acid 303 소리 Acid 303 소리 끄기 켜짐 » (15 x 7 dp)
+#37 LAYOUT OVERLAP « 사이렌 » over the touchable « 신스 소리 신스 소리 끄기 켜짐 » (20 x 7 dp)
+#37 LAYOUT OVERLAP « 외침 “Go go go!” » over the touchable « 오디오 1 소리 오디오 1 소리 끄기 켜짐 » (29 x 7 dp)
+#37 LAYOUT OVERLAP « 스네어 » over the touchable « 드럼 · A · 비어 있음 » (7 x 7 dp)
+#37 LAYOUT OVERLAP « 스네어 » over the touchable « Acid 303 · A · 비어 있음 » (19 x 7 dp)
+#37 LAYOUT OVERLAP « 하이햇 » over the touchable « 신스 · A · 비어 있음 » (24 x 7 dp)
+#37 LAYOUT OVERLAP « 오픈 하이햇 » over the touchable « 신스 · A · 비어 있음 » (4 x 7 dp)
+#37 LAYOUT OVERLAP « 오픈 하이햇 » over the touchable « 오디오 1 · A · 비어 있음 » (36 x 7 dp)
+#37 LAYOUT OVERLAP « 라이브 이펙트 » over the touchable « 드럼 · C · 비어 있음 » (41 x 5 dp)
+#37 LAYOUT OVERLAP « 라이브 이펙트 » over the touchable « 드럼 · D · 비어 있음 » (41 x 10 dp)
+#37 LAYOUT OVERLAP « 모두 초기화 » over the touchable « 드럼 · E · 비어 있음 » (46 x 12 dp)
+#37 LAYOUT OVERLAP « 모두 초기화 » over the touchable « Acid 303 · E · 비어 있음 » (15 x 12 dp)
+#37 LAYOUT OVERLAP « 잠금 » over the touchable « 신스 · E · 비어 있음 » (25 x 12 dp)
+#37 LAYOUT OVERLAP « DJ 필터 » over the touchable « 드럼 · F · 비어 있음 » (3 x 16 dp)
+#37 LAYOUT OVERLAP « 애시드 » over the touchable « 드럼 · F · 비어 있음 » (33 x 16 dp)
+#37 LAYOUT OVERLAP « 스페이스 » over the touchable « Acid 303 · F · 비어 있음 » (36 x 16 dp)
+#37 LAYOUT OVERLAP « 스페이스 » over the touchable « 신스 · F · 비어 있음 » (9 x 16 dp)
+#37 LAYOUT OVERLAP « 트랙: » over the touchable « 신스 · F · 비어 있음 » (26 x 15 dp)
+#37 LAYOUT OVERLAP « 드럼 » over the touchable « 오디오 1 · F · 비어 있음 » (25 x 16 dp)
+#37 LAYOUT OVERLAP « 연주 방식 » over the touchable « 드럼 · G · 비어 있음 » (8 x 19 dp)
+#37 LAYOUT OVERLAP « 홀드 » over the touchable « 드럼 · H · 비어 있음 » (25 x 17 dp)
+#37 LAYOUT OVERLAP « 리피트 » over the touchable « Acid 303 · H · 비어 있음 » (38 x 17 dp)
+#37 LAYOUT OVERLAP « 덥 » over the touchable « 신스 · H · 비어 있음 » (13 x 17 dp)
+#37 LAYOUT OVERLAP « 빌드업 » over the touchable « 오디오 1 · H · 비어 있음 » (38 x 17 dp)
+#37 LAYOUT OVERLAP « ↑ 레조넌스 » over the touchable « 트랙 정지 » (11 x 19 dp)
+#37 LAYOUT OVERLAP « 떼면: 모두 돌아와요 » over the touchable « 트랙 정지 » (39 x 19 dp)
+#37 LAYOUT OVERLAP « 떼면: 모두 돌아와요 » over the touchable « 트랙 정지 » (62 x 19 dp)
+#37 LAYOUT OVERLAP « 모두 초기화 » floats over the touchable « D » (50 x 17 dp)
+#37 LAYOUT OVERLAP « 모두 초기화 » floats over the touchable « 드럼 · D · 비어 있음 » (67 x 17 dp)
+#37 LAYOUT OVERLAP « 모두 초기화 » floats over the touchable « Acid 303 · D · 재생 중 » (67 x 17 dp)
+#37 LAYOUT OVERLAP « 모두 초기화 » floats over the touchable « E » (50 x 25 dp)
+#37 LAYOUT OVERLAP « 모두 초기화 » floats over the touchable « 드럼 · E · 비어 있음 » (67 x 25 dp)
+#37 LAYOUT OVERLAP « 모두 초기화 » floats over the touchable « Acid 303 · E · 비어 있음 » (67 x 25 dp)
+#37 LAYOUT OVERLAP « DJ 필터 » floats over the touchable « F » (50 x 30 dp)
+#37 LAYOUT OVERLAP « DJ 필터 » floats over the touchable « 드럼 · F · 비어 있음 » (16 x 30 dp)
+#37 LAYOUT OVERLAP « 애시드 » floats over the touchable « 드럼 · F · 비어 있음 » (45 x 30 dp)
+#37 LAYOUT OVERLAP « 애시드 » floats over the touchable « Acid 303 · F · 비어 있음 » (13 x 30 dp)
+#37 LAYOUT OVERLAP « 스페이스 » floats over the touchable « Acid 303 · F · 비어 있음 » (48 x 30 dp)
+#37 LAYOUT OVERLAP « 스페이스 » floats over the touchable « 신스 · F · 비어 있음 » (22 x 30 dp)
+#37 LAYOUT OVERLAP « 드럼 » floats over the touchable « 오디오 1 · F · 비어 있음 » (59 x 30 dp)
+#37 LAYOUT OVERLAP « DJ 필터 » floats over the touchable « G » (50 x 12 dp)
+#37 LAYOUT OVERLAP « DJ 필터 » floats over the touchable « 드럼 · G · 비어 있음 » (16 x 12 dp)
+#37 LAYOUT OVERLAP « 애시드 » floats over the touchable « 드럼 · G · 비어 있음 » (45 x 12 dp)
+#37 LAYOUT OVERLAP « 애시드 » floats over the touchable « Acid 303 · G · 비어 있음 » (13 x 12 dp)
+#37 LAYOUT OVERLAP « 스페이스 » floats over the touchable « Acid 303 · G · 비어 있음 » (48 x 12 dp)
+#37 LAYOUT OVERLAP « 스페이스 » floats over the touchable « 신스 · G · 비어 있음 » (22 x 12 dp)
+#37 LAYOUT OVERLAP « 드럼 » floats over the touchable « 오디오 1 · G · 비어 있음 » (59 x 12 dp)
+#37 LAYOUT OVERLAP « 누르기 » floats over the touchable « 트랙 정지 ■ » (20 x 6 dp)
+#37 LAYOUT OVERLAP « 홀드 » floats over the touchable « 트랙 정지 ■ » (45 x 6 dp)
+#37 LAYOUT OVERLAP « 홀드 » floats over the touchable « 트랙 정지 ■ » (10 x 6 dp)
+#37 LAYOUT OVERLAP « 리피트 » floats over the touchable « 트랙 정지 ■ » (55 x 6 dp)
+#37 LAYOUT OVERLAP « 리피트 » floats over the touchable « 트랙 정지 ■ » (11 x 6 dp)
+#37 LAYOUT OVERLAP « 덥 » floats over the touchable « 트랙 정지 ■ » (48 x 6 dp)
+#37 LAYOUT OVERLAP « 빌드업 » floats over the touchable « 트랙 정지 ■ » (3 x 6 dp)
+#37 LAYOUT OVERLAP « 빌드업 » floats over the touchable « 트랙 정지 ■ » (63 x 6 dp)
+#37 LAYOUT CONTRAST « 패드 » 1.23:1 (needs 4.5:1, 13 sp)
+#37 LAYOUT CONTRAST « 이펙트 » 1.23:1 (needs 4.5:1, 13 sp)
+#37 > touche 498 597
+#37 DOIGT live_pads_fx_close
+#38 ROUTE live_pads_full | MODE simple | EMPREINTE 61ac9be846 | project=p-7292e165 no tuto
+#38 SON Son : la musique du projet joue en boucle ; les pads live 1, 4 jouent en boucle.
+#38 LAYOUT OVERLAP « 클랩 » over the touchable « 드럼 · C · 비어 있음 » (7 x 18 dp)
+#38 LAYOUT OVERLAP « 클랩 » over the touchable « Acid 303 · C · 비어 있음 » (10 x 18 dp)
+#38 LAYOUT OVERLAP « 한 번 » over the touchable « 드럼 · C · 비어 있음 » (9 x 10 dp)
+#38 LAYOUT OVERLAP « 한 번 » over the touchable « Acid 303 · C · 비어 있음 » (11 x 10 dp)
+#38 LAYOUT OVERLAP « 레이저 » over the touchable « 드럼 · E · 비어 있음 » (13 x 18 dp)
+#38 LAYOUT OVERLAP « 레이저 » over the touchable « Acid 303 · E · 비어 있음 » (15 x 18 dp)
+#38 LAYOUT OVERLAP « 한 번 » over the touchable « 드럼 · E · 비어 있음 » (9 x 15 dp)
+#38 LAYOUT OVERLAP « 한 번 » over the touchable « Acid 303 · E · 비어 있음 » (11 x 15 dp)
+#38 LAYOUT OVERLAP « 사이렌 » over the touchable « 신스 · E · 비어 있음 » (30 x 18 dp)
+#38 LAYOUT OVERLAP « 한 번 » over the touchable « 신스 · E · 비어 있음 » (26 x 15 dp)
+#38 LAYOUT OVERLAP « 스네어 » over the touchable « 드럼 · G · 비어 있음 » (13 x 18 dp)
+#38 LAYOUT OVERLAP « 스네어 » over the touchable « Acid 303 · G · 비어 있음 » (15 x 18 dp)
+#38 LAYOUT OVERLAP « 한 번 » over the touchable « 드럼 · G · 비어 있음 » (9 x 15 dp)
+#38 LAYOUT OVERLAP « 한 번 » over the touchable « Acid 303 · G · 비어 있음 » (11 x 15 dp)
+#38 LAYOUT OVERLAP « 하이햇 » over the touchable « 신스 · G · 비어 있음 » (30 x 18 dp)
+#38 LAYOUT OVERLAP « 한 번 » over the touchable « 신스 · G · 비어 있음 » (26 x 15 dp)
+#38 LAYOUT OVERLAP « 임팩트 » over the touchable « 트랙 정지 » (11 x 18 dp)
+#38 LAYOUT OVERLAP « 임팩트 » over the touchable « 트랙 정지 » (15 x 18 dp)
+#38 LAYOUT OVERLAP « 한 번 » over the touchable « 트랙 정지 » (9 x 15 dp)
+#38 LAYOUT OVERLAP « 한 번 » over the touchable « 트랙 정지 » (12 x 15 dp)
+#38 LAYOUT OVERLAP « 드롭 » over the touchable « 트랙 정지 » (21 x 18 dp)
+#38 LAYOUT OVERLAP « 한 번 » over the touchable « 트랙 정지 » (26 x 15 dp)
+#38 LAYOUT OVERLAP « “Go!” » over the touchable « 트랙 정지 » (31 x 18 dp)
+#38 LAYOUT CONTRAST « 한 번 » 3.97:1 (needs 4.5:1, 13 sp)
+#38 LAYOUT CONTRAST « 한 번 » 4.09:1 (needs 4.5:1, 13 sp)
+#38 LAYOUT CONTRAST « 한 번 » 4.23:1 (needs 4.5:1, 13 sp)
+#38 LAYOUT CONTRAST « 한 번 » 3.82:1 (needs 4.5:1, 13 sp)
+#38 LAYOUT CONTRAST « 한 번 » 4.25:1 (needs 4.5:1, 13 sp)
+#38 LAYOUT CONTRAST « 한 번 » 3.96:1 (needs 4.5:1, 13 sp)
+#38 > retour
+#38 RETOUR
+#39 ROUTE live_grid | MODE simple | EMPREINTE 4e6b927a82 | project=p-7292e165 no tuto
+#39 SON Son : la musique du projet joue en boucle ; les pads live 1, 4 jouent en boucle.
+#39 > touche 483 1056
+#39 DOIGT live_panel_fold
+#40 ROUTE live_screen | MODE simple | EMPREINTE 39a6e87a1c | project=p-7292e165 no tuto
+#40 SON Son : la musique du projet joue en boucle ; les pads live 1, 4 jouent en boucle.
+#40 LAYOUT CONTRAST « G » 2.15:1 (needs 3.0:1, 16 sp)
+#40 LAYOUT CONTRAST « 이펙트 » 4.09:1 (needs 4.5:1, 14 sp)
+#40 LAYOUT CONTRAST «  모두 정지 » 4.09:1 (needs 4.5:1, 14 sp)
+#40 > retour
+#40 RETOUR
+#41 ROUTE padlive | MODE simple | EMPREINTE 2f32e0c6c4 | project=p-7292e165 no tuto
+#41 SON Son : la musique du projet joue en boucle ; les pads live 1, 4 jouent en boucle.
+#41 LAYOUT OVERLAP « 킥 » over the touchable « 킥 루프, 루프, 재생 중, 패드 A1 » (12 x 19 dp)
+#41 LAYOUT OVERLAP « A » over the touchable « 페이지 C » (11 x 6 dp)
+#41 LAYOUT OVERLAP « REC » over the touchable « 정지 정지 » (26 x 16 dp)
+#41 LAYOUT OVERLAP « C » over the touchable « 파트부터 재생 » (12 x 22 dp)
+#41 LAYOUT OVERLAP « D » over the touchable « 파트부터 재생 » (11 x 22 dp)
+#41 LAYOUT OVERLAP « 저음 ↔ 고음 » over the touchable « 실행 취소 » (37 x 19 dp)
+#41 LAYOUT OVERLAP « 저음 ↔ 고음 » over the touchable « 다시 실행 » (34 x 19 dp)
+#41 LAYOUT OVERLAP « 에코 » over the touchable « 정지 정지 » (25 x 5 dp)
+#41 LAYOUT OVERLAP « 나갈 때 » over the touchable « 정지 정지 » (34 x 19 dp)
+#41 LAYOUT OVERLAP « 나갈 때 » over the touchable « 템포: 분당 124박 템포 바꾸기 » (5 x 19 dp)
+#41 LAYOUT OVERLAP « ● REC: 내 공연, 곡에 저장 · 아래: 내 루프, 패드나 블록에 저장 » over the touchable « 실행 취소 » (25 x 4 dp)
+#41 LAYOUT OVERLAP « ● REC: 내 공연, 곡에 저장 · 아래: 내 루프, 패드나 블록에 저장 » over the touchable « 다시 실행 » (55 x 4 dp)
+#41 LAYOUT OVERLAP « ● REC: 내 공연, 곡에 저장 · 아래: 내 루프, 패드나 블록에 저장 » over the touchable « 정지 정지 » (56 x 4 dp)
+#41 LAYOUT OVERLAP « ● REC: 내 공연, 곡에 저장 · 아래: 내 루프, 패드나 블록에 저장 » over the touchable « 더 많은 선택 » (55 x 4 dp)
+#41 LAYOUT OVERLAP « ● REC: 내 공연, 곡에 저장 · 아래: 내 루프, 패드나 블록에 저장 » over the touchable « 가이드 · 비트 넣기 가이드 열기 접힘 » (35 x 4 dp)
+#41 LAYOUT CONTRAST « 킥 » 3.56:1 (needs 4.5:1, 13 sp)
+#41 > touche 250 1059
+#41 DOIGT padlive_played « 내가 연주하는 걸 녹음 »
+#42 ROUTE padlive | MODE simple | EMPREINTE 530c5ae3f8 | project=p-7292e165 no tuto
+#42 SON Son : la musique du projet joue en boucle ; les pads live 1, 4 jouent en boucle.
+#42 > tape 303 535 8 242
+#42 DOIGT padlive_pad_10 « 하이햇, 원샷, 준비됨, 패드 A11 »
+#43 ROUTE padlive | MODE simple | EMPREINTE 9eed0b6bef | project=p-7292e165 no tuto
+#43 SON Son : la musique du projet joue en boucle ; le pad live 11 (« Charley ») a joué 2 fois ; les pads live 1, 4 jouent en boucle.
+#43 > retour
+#43 RETOUR
+#44 ROUTE launch | MODE simple | EMPREINTE 0a2469e99e | project=p-7292e165 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 270 302
+#44 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=44 target="launch_continue « 계속 »" found=oui covered_by=- bounds=- why=hors-de-portee at=270,302 more="main d'une main, la droite, écran 540x1170"
+#45 ROUTE launch | MODE simple | EMPREINTE c23c75bd80 | project=p-7292e165 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 270 975
+#45 DOIGT launch_padlive « Pad Live »
+#46 ROUTE padlive | MODE simple | EMPREINTE 5a35906d9e | project=p-7292e165 no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT OVERLAP « 나갈 때 » over the touchable « 곡 재생 곡 재생 » (34 x 19 dp)
+#46 > touche 250 1059
+#46 DOIGT padlive_played « 5마디 · 탭해서 끝내기 »
+#47 ROUTE dialogue:padlive_take_sheet | MODE simple | EMPREINTE 38efed34b4 | project=p-7292e165 no tuto
+#47 SON Son : rien ne joue.
+#47 LAYOUT OVERLAP « 테이크: 5마디 » over the touchable « 패널 닫기 » (124 x 33 dp)
+#47 LAYOUT OVERLAP « 어디에 둘까요? 곡 템포로 반복돼요. » over the touchable « 패널 닫기 » (204 x 21 dp)
+#47 LAYOUT OVERLAP « 빈 패드 B1에 » over the touchable « 패널 닫기 » (73 x 21 dp)
+#47 LAYOUT OVERLAP « Live 블록에 » over the touchable « 패널 닫기 » (70 x 21 dp)
+#47 LAYOUT OVERLAP « 버리기 » over the touchable « 패널 닫기 » (38 x 21 dp)
+#47 > touche 270 924
+#47 DOIGT padlive_take_pad « 빈 패드 B1에 »
+#48 ROUTE padlive | MODE simple | EMPREINTE 26294869f8 | project=p-7292e165 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 480 45
+#48 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=48 target="live_record « 퍼포먼스 녹음 »" found=oui covered_by=- bounds=- why=hors-de-portee at=480,45 more="main d'une main, la droite, écran 540x1170"
+#49 ROUTE padlive | MODE simple | EMPREINTE 1558ebe04a | project=p-7292e165 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 407 1059
+#49 DOIGT help_내가 연주하는 걸 녹음 « “내가 연주하는 걸 녹음”이란 뭘까요? »
+#49 AIDE help_
+#50 ROUTE dialogue:« 내가 연주하는 걸 녹음 » | MODE simple | EMPREINTE bf0d98d0c9 | project=p-7292e165 no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 447 687
+#50 DOIGT #6048 « 알겠어요 »
+#51 ROUTE padlive | MODE simple | EMPREINTE 7a8a7bb06d | project=p-7292e165 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 480 1059
+#51 DOIGT padlive_more « 더보기 »
+#52 ROUTE padlive | MODE simple | EMPREINTE 62b846c8ac | project=p-7292e165 no tuto
+#52 SON Son : rien ne joue.
+#52 LAYOUT OVERLAP « ? » over the touchable « 드롭 · 브레이크 » (7 x 9 dp)
+#52 LAYOUT OVERLAP « 브레이크 » over the touchable « 접기 » (21 x 6 dp)
+#52 LAYOUT OVERLAP « 브레이크 » over the touchable « “스텝”이란 뭘까요? » (21 x 6 dp)
+#52 LAYOUT OVERLAP « 큰 패드 » over the touchable « 다시 실행 » (36 x 19 dp)
+#52 LAYOUT CONTRAST « ? » 2.01:1 (needs 4.5:1, 12 sp)
+#52 > touche 99 888
+#52 DOIGT padlive_undo « 실행 취소 »
+#53 ROUTE dialogue:padlive_undo_confirm | MODE simple | EMPREINTE 2d9636457e | project=p-7292e165 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 231 657
+#53 DOIGT padlive_undo_keep « 저장 »
+#54 ROUTE padlive | MODE simple | EMPREINTE 62b846c8ac | project=p-7292e165 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 276 1059
+#54 DOIGT padlive_played « 내가 연주하는 걸 녹음 »
+#55 ROUTE padlive | MODE simple | EMPREINTE 7c2a95c838 | project=p-7292e165 no tuto
+#55 SON Son : rien ne joue.
+#55 > tape 303 433 6 300
+#55 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:tape n=55 target="padlive_pad_10 « 하이햇, 원샷, 준비됨, 패드 A11 »" found=oui covered_by=- bounds=- why=hors-de-portee at=303,433 more="main d'une main, la droite, écran 540x1170"
+#56 ROUTE padlive | MODE simple | EMPREINTE 673701a40f | project=p-7292e165 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 303 542
+#56 DOIGT padlive_pad_14 « 드롭, 원샷, 준비됨, 패드 A15 »
+#57 ROUTE padlive | MODE simple | EMPREINTE ffb17305d7 | project=p-7292e165 no tuto
+#57 SON Son : le pad live 15 (« Chute ») a joué une fois.
+#57 > retour
+#57 RETOUR
+#58 ROUTE padlive | MODE simple | EMPREINTE 16c3d2afd1 | project=p-7292e165 no tuto
+#58 SON Son : rien ne joue.
+#58 LAYOUT OVERLAP « 스네어 » over « Acid 303 루프 » (24 x 17 dp)
+#58 > retour
+#58 RETOUR
+#59 ROUTE launch | MODE simple | EMPREINTE a230304a53 | project=p-7292e165 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 451 1056
+#59 DOIGT scroll_hint « ↓ 5개 더 »
+#60 ROUTE launch | MODE simple | EMPREINTE 3be8a08314 | project=p-7292e165 no tuto
+#60 SON Son : rien ne joue.
+#60 > glisse 270 560 270 1050
+#60 DOIGT rien
+#61 ROUTE launch | MODE simple | EMPREINTE ec2e283859 | project=p-7292e165 no tuto
+#61 SON Son : rien ne joue.
+#61 > glisse 270 560 270 1050
+#61 DOIGT launch_remix « 리믹스 »
+#62 ROUTE launch | MODE simple | EMPREINTE a230304a53 | project=p-7292e165 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 270 687
+#62 DOIGT launch_projects « 내 프로젝트 »
+#63 ROUTE dialogue:projects | MODE simple | EMPREINTE 6f117e4d1e | project=p-7292e165 no tuto
+#63 SON Son : rien ne joue.
+#63 LAYOUT CONTRAST « 내 곡 공유 » 4.22:1 (needs 4.5:1, 14 sp)
+#63 LAYOUT TARGET « 한 번도 건드리지 않은 앱의 첫 리듬은 휴지통에 있어요 (30일). » 324 x 19 dp (touch 324 x 48)
+#63 > touche 300 610
+#63 DOIGT project_p-7292e165 « Live »
+#64 ROUTE padlive | MODE simple | EMPREINTE 8665322747 | project=p-7292e165 no tuto
+#64 SON Son : rien ne joue.
+#64 LAYOUT OVERLAP « 124 » over « 롤 » (9 x 3 dp)
+#64 LAYOUT OVERLAP « 124 » over « 1/16 » (9 x 16 dp)
+#64 LAYOUT OVERLAP « 124 » over the touchable « 롤 · 1/16 » (19 x 24 dp)
+#64 LAYOUT OVERLAP « 템포 » over the touchable « 롤 · 1/16 » (15 x 6 dp)
+#64 LAYOUT OVERLAP « 더보기 » over the touchable « 롤 · 1/16 » (11 x 7 dp)
+#64 LAYOUT OVERLAP « 루프 » over the touchable « 접기 » (23 x 18 dp)
+#64 LAYOUT OVERLAP « 킥 루프 » over the touchable « 드럼 사운드 바꾸기 » (32 x 21 dp)
+#64 LAYOUT OVERLAP « 클랩 » over the touchable « 드럼 사운드 바꾸기 » (25 x 21 dp)
+#64 LAYOUT OVERLAP « Acid 303 루프 » over the touchable « 드럼 사운드 바꾸기 » (57 x 23 dp)
+#64 LAYOUT OVERLAP « 베이스 루프 » over the touchable « “드럼” 따로 반복해서 듣기 이것만 듣기 » (29 x 19 dp)
+#64 LAYOUT OVERLAP « 원샷 » over the touchable « 드럼 사운드 바꾸기 » (23 x 17 dp)
+#64 LAYOUT OVERLAP « 에어혼 » over the touchable « Acid 303 사운드 바꾸기 » (29 x 21 dp)
+#64 LAYOUT OVERLAP « 레이저 » over the touchable « Acid 303 사운드 바꾸기 » (38 x 21 dp)
+#64 LAYOUT OVERLAP « 사이렌 » over the touchable « Acid 303 사운드 바꾸기 » (38 x 21 dp)
+#64 LAYOUT OVERLAP « 외침 “Go go go!” » over the touchable « “Acid 303” 따로 반복해서 듣기 이것만 듣기 » (29 x 37 dp)
+#64 LAYOUT OVERLAP « 킥 » over the touchable « 신스 사운드 바꾸기 » (3 x 18 dp)
+#64 LAYOUT OVERLAP « 스네어 » over the touchable « 신스 사운드 바꾸기 » (38 x 18 dp)
+#64 LAYOUT OVERLAP « 하이햇 » over the touchable « 신스 사운드 바꾸기 » (38 x 18 dp)
+#64 LAYOUT OVERLAP « 오픈 하이햇 » over the touchable « “신스” 따로 반복해서 듣기 이것만 듣기 » (29 x 34 dp)
+#64 LAYOUT OVERLAP « 원샷 » over the touchable « 오디오 1 열기 » (23 x 19 dp)
+#64 LAYOUT OVERLAP « 라이브 이펙트 » over the touchable « 가이드 열기 접힘 » (73 x 9 dp)
+#64 LAYOUT OVERLAP « ? » over the touchable « 가이드 열기 접힘 » (7 x 7 dp)
+#64 LAYOUT OVERLAP « 길게 누르기 » over the touchable « 가이드 열기 접힘 » (61 x 9 dp)
+#64 LAYOUT OVERLAP « 필터 » over the touchable « 가이드 열기 접힘 » (25 x 15 dp)
+#64 LAYOUT OVERLAP « 저음 ↔ 고음 » over the touchable « 실행 취소 » (49 x 19 dp)
+#64 LAYOUT OVERLAP « 저음 ↔ 고음 » over the touchable « 다시 실행 » (12 x 19 dp)
+#64 LAYOUT OVERLAP « 에코 » over the touchable « 가이드 열기 접힘 » (25 x 15 dp)
+#64 LAYOUT OVERLAP « 에코 » over the touchable « 곡 재생 곡 재생 » (14 x 5 dp)
+#64 LAYOUT OVERLAP « 나갈 때 » over the touchable « 곡 재생 곡 재생 » (28 x 19 dp)
+#64 LAYOUT OVERLAP « 롤 » over the touchable « 가이드 열기 접힘 » (13 x 14 dp)
+#64 LAYOUT OVERLAP « 롤 » over the touchable « 템포: 분당 124박 템포 바꾸기 » (13 x 7 dp)
+#64 LAYOUT OVERLAP « 1/16 » over the touchable « 템포: 분당 124박 템포 바꾸기 » (26 x 16 dp)
+#64 LAYOUT OVERLAP « ● REC: 내 공연, 곡에 저장 · 아래: 내 루프, 패드나 블록에 저장 » over the touchable « 실행 취소 » (36 x 4 dp)
+#64 LAYOUT OVERLAP « ● REC: 내 공연, 곡에 저장 · 아래: 내 루프, 패드나 블록에 저장 » over the touchable « 더 많은 선택 » (36 x 4 dp)
+#64 LAYOUT CONTRAST « 템포 » 2.39:1 (needs 4.5:1, 11 sp)
+#64 > touche 250 1059
+#64 DOIGT padlive_played « 8마디 · 탭해서 끝내기 »
+#65 ROUTE padlive | MODE simple | EMPREINTE c3c9f1d68d | project=p-7292e165 no tuto
+#65 SON Son : rien ne joue.
+#65 > attends 2
+#66 ROUTE dialogue:padlive_take_sheet | MODE simple | EMPREINTE d187a2401b | project=p-7292e165 no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT OVERLAP « 테이크: 8마디 » over the touchable « 패널 닫기 » (124 x 33 dp)
+#66 LAYOUT OVERLAP « 빈 패드 B2에 » over the touchable « 패널 닫기 » (76 x 21 dp)
+#66 > touche 270 1014
+#66 DOIGT padlive_take_brick « Live 블록에 »
+#67 ROUTE padlive | MODE simple | EMPREINTE 6917715496 | project=p-7292e165 no tuto
+#67 SON Son : rien ne joue.
+#67 LAYOUT OVERLAP « 빌드업 » over the touchable « 오디오 2 열기 » (29 x 3 dp)
+#67 LAYOUT OVERLAP « 임팩트 » over the touchable « 오디오 2 열기 » (38 x 3 dp)
+#67 LAYOUT OVERLAP « 드롭 » over the touchable « 오디오 2 열기 » (25 x 3 dp)
+#67 LAYOUT OVERLAP « 테이크가 Live 블록에 있어요 (더보기 › 블록). » over the touchable « 오디오 2 열기 » (204 x 13 dp)
+#67 LAYOUT OVERLAP « 테이크가 Live 블록에 있어요 (더보기 › 블록). » over the touchable « “오디오 2” 따로 반복해서 듣기 이것만 듣기 » (37 x 9 dp)
+#67 > touche 480 1059
+#67 DOIGT padlive_more « 더보기 »
+#68 ROUTE padlive | MODE simple | EMPREINTE c1ff7550ab | project=p-7292e165 no tuto
+#68 SON Son : rien ne joue.
+#68 LAYOUT OVERLAP « 124 » over « 공유 » (21 x 3 dp)
+#68 LAYOUT OVERLAP « 템포 » over « 공유 » (17 x 15 dp)
+#68 LAYOUT OVERLAP « 루프 » over the touchable « 접기 » (15 x 12 dp)
+#68 LAYOUT OVERLAP « 원샷 » over the touchable « 드럼 사운드 바꾸기 » (15 x 12 dp)
+#68 LAYOUT OVERLAP « 에어혼 » over the touchable « 드럼 사운드 바꾸기 » (32 x 17 dp)
+#68 LAYOUT OVERLAP « 레이저 » over the touchable « 드럼 사운드 바꾸기 » (32 x 17 dp)
+#68 LAYOUT OVERLAP « 사이렌 » over the touchable « 드럼 사운드 바꾸기 » (32 x 17 dp)
+#68 LAYOUT OVERLAP « 원샷 » over the touchable « “드럼” 따로 반복해서 듣기 이것만 듣기 » (10 x 8 dp)
+#68 LAYOUT OVERLAP « 외침 “Go go go!” » over the touchable « “드럼” 따로 반복해서 듣기 이것만 듣기 » (39 x 12 dp)
+#68 LAYOUT OVERLAP « 원샷 » over the touchable « 드럼 사운드 바꾸기 » (15 x 3 dp)
+#68 LAYOUT OVERLAP « 킥 » over the touchable « Acid 303 사운드 바꾸기 » (11 x 16 dp)
+#68 LAYOUT OVERLAP « 스네어 » over the touchable « Acid 303 사운드 바꾸기 » (32 x 16 dp)
+#68 LAYOUT OVERLAP « 하이햇 » over the touchable « Acid 303 사운드 바꾸기 » (32 x 16 dp)
+#68 LAYOUT OVERLAP « 오픈 하이햇 » over the touchable « “Acid 303” 따로 반복해서 듣기 이것만 듣기 » (39 x 12 dp)
+#68 LAYOUT OVERLAP « 원샷 » over the touchable « Acid 303 사운드 바꾸기 » (15 x 12 dp)
+#68 LAYOUT OVERLAP « 빌드업 » over the touchable « Acid 303 사운드 바꾸기 » (32 x 4 dp)
+#68 LAYOUT OVERLAP « 임팩트 » over the touchable « Acid 303 사운드 바꾸기 » (32 x 4 dp)
+#68 LAYOUT OVERLAP « 드롭 » over the touchable « Acid 303 사운드 바꾸기 » (21 x 4 dp)
+#68 LAYOUT OVERLAP « 원샷 » over the touchable « “Acid 303” 따로 반복해서 듣기 이것만 듣기 » (10 x 12 dp)
+#68 LAYOUT OVERLAP « 테이크가 Live 블록에 있어요 (더보기 › 블록). » over the touchable « 신스 사운드 바꾸기 » (204 x 21 dp)
+#68 LAYOUT OVERLAP « 테이크가 Live 블록에 있어요 (더보기 › 블록). » over the touchable « “신스” 따로 반복해서 듣기 이것만 듣기 » (37 x 19 dp)
+#68 LAYOUT OVERLAP « 라이브 이펙트 » over the touchable « 오디오 1 열기 » (57 x 15 dp)
+#68 LAYOUT OVERLAP « ? » over the touchable « 오디오 1 열기 » (7 x 13 dp)
+#68 LAYOUT OVERLAP « 필터 » over the touchable « 오디오 1 열기 » (19 x 18 dp)
+#68 LAYOUT OVERLAP « 저음 ↔ 고음 » over the touchable « 오디오 2 열기 » (65 x 4 dp)
+#68 LAYOUT OVERLAP « 에코 » over the touchable « 오디오 1 열기 » (25 x 18 dp)
+#68 LAYOUT OVERLAP « 나갈 때 » over the touchable « 오디오 2 열기 » (39 x 4 dp)
+#68 LAYOUT OVERLAP « 롤 » over the touchable « “오디오 1” 따로 반복해서 듣기 이것만 듣기 » (13 x 13 dp)
+#68 LAYOUT OVERLAP « 빌드업 » over the touchable « 오디오 2 열기 » (32 x 21 dp)
+#68 LAYOUT OVERLAP « 드롭 » over the touchable « 오디오 2 열기 » (25 x 21 dp)
+#68 LAYOUT OVERLAP « 스터터 » over the touchable « “오디오 2” 따로 반복해서 듣기 이것만 듣기 » (29 x 18 dp)
+#68 LAYOUT OVERLAP « 실행 취소 » over the touchable « 가이드 열기 접힘 » (49 x 19 dp)
+#68 LAYOUT OVERLAP « 블록 » over the touchable « 가이드 열기 접힘 » (23 x 19 dp)
+#68 LAYOUT OVERLAP « 이펙트 » over the touchable « 가이드 열기 접힘 » (34 x 19 dp)
+#68 LAYOUT OVERLAP « 큰 패드 » over the touchable « 다시 실행 » (35 x 19 dp)
+#68 LAYOUT OVERLAP « 공유 » over the touchable « 템포: 분당 124박 템포 바꾸기 » (23 x 19 dp)
+#68 LAYOUT OVERLAP « ? » over the touchable « 더 많은 선택 » (7 x 15 dp)
+#68 LAYOUT TARGET « 패드 설정, 패드 A1 패드 설정 » 24 x 23 dp (touch 48 x 48)
+#68 LAYOUT TARGET « 패드 설정, 패드 A2 패드 설정 » 24 x 23 dp (touch 48 x 48)
+#68 LAYOUT TARGET « 패드 설정, 패드 A3 패드 설정 » 24 x 23 dp (touch 48 x 48)
+#68 LAYOUT TARGET « 패드 설정, 패드 A4 패드 설정 » 24 x 23 dp (touch 48 x 48)
+#68 LAYOUT TARGET « 패드 설정, 패드 A5 패드 설정 » 24 x 23 dp (touch 48 x 48)
+#68 LAYOUT TARGET « 패드 설정, 패드 A6 패드 설정 » 24 x 23 dp (touch 48 x 48)
+#68 LAYOUT TARGET « 패드 설정, 패드 A7 패드 설정 » 24 x 23 dp (touch 48 x 48)
+#68 LAYOUT TARGET « 패드 설정, 패드 A8 패드 설정 » 24 x 23 dp (touch 48 x 48)
+#68 LAYOUT TARGET « 패드 설정, 패드 A9 패드 설정 » 24 x 23 dp (touch 48 x 48)
+#68 LAYOUT TARGET « 패드 설정, 패드 A10 패드 설정 » 24 x 23 dp (touch 48 x 48)
+#68 LAYOUT TARGET « 패드 설정, 패드 A11 패드 설정 » 24 x 23 dp (touch 48 x 48)
+#68 LAYOUT TARGET « 패드 설정, 패드 A12 패드 설정 » 24 x 23 dp (touch 48 x 48)
+#68 LAYOUT TARGET « 패드 설정, 패드 A13 패드 설정 » 24 x 23 dp (touch 48 x 48)
+#68 LAYOUT TARGET « 패드 설정, 패드 A14 패드 설정 » 24 x 23 dp (touch 48 x 48)
+#68 LAYOUT TARGET « 패드 설정, 패드 A15 패드 설정 » 24 x 23 dp (touch 48 x 48)
+#68 LAYOUT TARGET « 패드 설정, 패드 A16 패드 설정 » 24 x 23 dp (touch 48 x 48)
+#68 > touche 270 888
+#68 DOIGT padlive_live « 블록 »
+#69 ROUTE live_grid | MODE simple | EMPREINTE d50ce1e5e6 | project=p-7292e165 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 45 649
+#69 DOIGT live_row_3 « D »
+#70 ROUTE live_grid | MODE simple | EMPREINTE fc85e44c2e | project=p-7292e165 no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 > touche 45 840
+#70 DOIGT live_stop_all « ■ 전체 »
+#71 ROUTE live_grid | MODE simple | EMPREINTE d50ce1e5e6 | project=p-7292e165 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 49 1050
+#71 DOIGT tab_simple_Morceau « 내 곡 »
+#72 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 68786a8c0d | project=p-7292e165 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 476 954
+#72 DOIGT thumb_more « 더 많은 선택 »
+#73 ROUTE plus | MODE simple | EMPREINTE 9959dbedc4 | project=p-7292e165 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 270 545
+#73 DOIGT tool_Reglages « 설정 »
+#74 ROUTE settings | MODE simple | EMPREINTE 274c39c753 | project=p-7292e165 no tuto
+#74 SON Son : rien ne joue.
+#74 LAYOUT CONTRAST « 더보기 » 4.22:1 (needs 4.5:1, 14 sp)
+#74 > glisse 440 800 440 540
+#74 DOIGT rien
+#75 ROUTE settings | MODE simple | EMPREINTE 87aeae30d1 | project=p-7292e165 no tuto
+#75 SON Son : rien ne joue.
+#75 LAYOUT CONTRAST « 도레미 » 3.27:1 (needs 4.5:1, 14 sp)
+#75 > glisse 440 800 440 520
+#75 DOIGT rien
+#76 ROUTE settings | MODE simple | EMPREINTE 63d7e0d96a | project=p-7292e165 no tuto
+#76 SON Son : rien ne joue.
+#76 > glisse 300 820 300 520
+#76 DOIGT rien
+#77 ROUTE settings | MODE simple | EMPREINTE 8569f3d97d | project=p-7292e165 no tuto
+#77 SON Son : rien ne joue.
+#77 > retour
+#77 RETOUR
+#78 ROUTE plus | MODE simple | EMPREINTE 9959dbedc4 | project=p-7292e165 no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 441 667
+#78 DOIGT plus_live « Live: 실시간 연주 »
+#79 ROUTE live_grid | MODE simple | EMPREINTE d50ce1e5e6 | project=p-7292e165 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 216 715
+#79 DOIGT live_pad_acid_4 « Acid 303 · E · 비어 있음 »
+#80 ROUTE live_cell_menu | MODE simple | EMPREINTE 135be974ac | project=p-7292e165 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 270 565
+#80 DOIGT live_cell_record « 여기서 연주하고 녹음 »
+#81 ROUTE live_screen | MODE simple | EMPREINTE 9bc21b3b25 | project=p-7292e165 no tuto
+#81 SON Son : la musique du projet joue en boucle.
+#81 > tape 365 923 4 480
+#81 DOIGT live_note_69 « A 4 »
+#82 ROUTE live_screen | MODE simple | EMPREINTE c7cc1c3357 | project=p-7292e165 no tuto
+#82 SON Son : la musique du projet joue en boucle.
+#82 > retour
+#82 RETOUR
+#83 ROUTE plus | MODE simple | EMPREINTE 729d248837 | project=p-7292e165 no tuto
+#83 SON Son : la musique du projet joue en boucle.
+#83 > touche 441 667
+#83 DOIGT plus_live « Live: 실시간 연주 »
+#84 ROUTE live_grid | MODE simple | EMPREINTE d8a088ac31 | project=p-7292e165 no tuto
+#84 SON Son : la musique du projet joue en boucle.
+#84 > appui-long 216 715
+#84 DOIGT live_pad_acid_4 « Acid 303 · E · 재생 중 »
+#85 ROUTE live_screen | MODE simple | EMPREINTE 705690e6d0 | project=p-7292e165 no tuto
+#85 SON Son : la musique du projet joue en boucle.
+#85 > touche 270 813
+#85 DOIGT live_cell_clear « 칸 비우기 »
+#86 ROUTE live_grid | MODE simple | EMPREINTE 5830d1da0f | project=p-7292e165 no tuto
+#86 SON Son : la musique du projet joue en boucle.
+#86 > touche 49 1050
+#86 DOIGT tab_simple_Morceau « 내 곡 »
+#87 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE ebc4ec0501 | project=p-7292e165 no tuto
+#87 SON Son : la musique du projet joue en boucle.
+#87 > touche 64 954
+#87 DOIGT thumb_undo « 실행 취소 »
+#88 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 28b0d12fdd | project=p-7292e165 no tuto
+#88 SON Son : la musique du projet joue en boucle.
+#88 > touche 264 954
+#88 DOIGT thumb_play « 정지 »
+#89 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 7f1bca9877 | project=p-7292e165 no tuto
+#89 SON Son : rien ne joue.
+#89 > fin
+#89 BENCH-VERDICT ok where=seat.fin
+#89 FIN : fin

@@ -1,0 +1,50 @@
+Écran 106 (540x1170)
+icône (dossier ouvert) ✓ « Onyx noir Sauvegardé » @ 154,42
+texte « Pro » @ 336,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 140  BPM » @ 73,114
+icône (flèches en boucle) « I en boucle 1/1 » ▾ @ 221,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 377,114
+bouton « ? » @ 495,114
+onglet « Ligne du temps » @ 109,186
+onglet « Parties » [sélectionné] @ 240,186
+icône ▶ [coupé] @ 78,241
+texte « H · Partie 8 1 mes. » [coupé] @ 306,241
+texte « × 1 » @ 324,279
+icône − [désactivé] @ 258,303
+icône + @ 390,303
+icône ⋮ @ 462,303
+icône ▶ @ 78,393
+texte « I · Partie 9 1 mes. » @ 306,393
+icône − [désactivé] @ 258,471
+texte « × 1 » @ 324,447
+icône + @ 390,471
+icône ⋮ @ 462,471
+texte « Ajouter : » @ 83,534
+bouton « + A » @ 96,597
+bouton « + B » @ 212,597
+bouton « + C » @ 329,597
+bouton « + D » @ 96,678
+bouton « + E » @ 212,678
+bouton « + F » @ 326,678
+bouton « + G » @ 442,678
+bouton « + H » @ 96,759
+bouton « + I » @ 209,759
+bouton « + Nouvelle partie (copie de I) » [coupé] @ 226,825
+bouton (boussole) « Guide  · Pour où : téléphone, streaming ou club ? 12 % » ⌃ [état « replié »] @ 270,882
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 138,954
+icône ↷ « Rétablir » [désactivé] @ 218,954
+bouton ▶ « le morceau » @ 308,954
+texte « 140 Tempo » @ 406,954
+icône (trois points reliés) « Partager » @ 494,954
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 49,1050
+onglet (touches de piano) « Sons » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

@@ -1,0 +1,36 @@
+Écran 17 (540x1170)
+texte « 사운드 라이브러리 » @ 147,37
+icône ■ @ 426,51
+icône ✕ @ 498,51
+texte « 블록 D용 » @ 60,76
+onglet ◎ « 킥 » @ 62,135
+onglet ○ « 스네어 » @ 180,135
+onglet (main) « 클랩 » @ 307,135
+onglet (points en rond) « 클로즈드 하이햇 » [coupé] @ 446,135
+titre « 사운드 » @ 93,222
+icône ← @ 78,288
+texte « 기타 » @ 306,288
+bouton (éclair) « Stab 1 셀렉션 Reggaeton & afro » @ 270,387
+icône ☆ @ 338,387
+bouton « 넣기 » @ 430,387
+bouton (éclair) « Stab 1 셀렉션 Synthwave » @ 270,498
+icône ☆ @ 338,498
+bouton « 넣기 » @ 430,498
+bouton (éclair) « Stab 6 Acid techno » @ 270,606
+icône ☆ @ 338,606
+bouton « 넣기 » @ 430,606
+bouton (éclair) « Stab 4 Gabber » @ 270,714
+icône ☆ @ 338,714
+bouton « 넣기 » @ 430,714
+bouton (éclair) « Stab 10 Retro techno » @ 270,822
+icône ☆ @ 338,822
+bouton « 넣기 » @ 430,822
+bouton (éclair) « Stab 1 셀렉션 Techno » @ 270,930
+icône ☆ @ 338,930
+bouton « 넣기 » @ 430,930
+bouton (éclair) « Stab 1 셀렉션 Drill » @ 270,1038
+icône ☆ @ 338,1038
+bouton « 넣기 » @ 430,1038
+bouton (éclair) « Stab 1 셀렉션 Trap » [coupé] @ 270,1134
+icône ☆ @ 338,1143
+bouton « 넣기 » @ 430,1143

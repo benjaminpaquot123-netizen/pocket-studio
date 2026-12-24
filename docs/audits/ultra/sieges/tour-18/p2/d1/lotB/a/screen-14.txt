@@ -1,0 +1,68 @@
+Écran 14 (540x1170)
+icône ← @ 42,42
+bouton ■ @ 164,42
+texte « 124 템포 » @ 280,42
+texte « 5.1 마디 » @ 402,42
+texte « REC » @ 492,42
+titre « 블록 » @ 103,42
+icône (flèches en boucle) « A 루프 중 1/1마디 » [désactivé] @ 88,114
+bouton « ? » @ 495,114
+texte « ●를 눌러 테이크를 녹음하세요. » @ 270,194
+bouton « 실행 시점 1마디 » @ 97,289
+bouton « ? » @ 204,289
+icône − @ 404,289
+icône + @ 492,289
+texte « 칸 » @ 358,289
+texte « 8 » @ 448,289
+texte « 드럼 » @ 166,353
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 166,389
+texte « Acid 303 » @ 312,353
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 312,389
+texte « 신스 » @ 458,353
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 458,389
+bouton « ? » @ 51,373
+bouton « A » @ 51,451
+dessin @ 166,451
+dessin « Acid 303 · A · 비어 있음 » @ 312,451
+dessin @ 458,451
+bouton « B » @ 51,517
+dessin @ 166,517
+dessin « Acid 303 · B · 비어 있음 » @ 312,517
+dessin @ 458,517
+bouton « C » @ 51,583
+dessin @ 166,583
+dessin « Acid 303 · C · 비어 있음 » @ 312,583
+dessin @ 458,583
+bouton « D » @ 51,649
+dessin @ 166,649
+dessin « Acid 303 · D · 재생 중 » [allumé] @ 312,649
+bouton « + » @ 458,649
+bouton « E » @ 51,715
+dessin @ 166,715
+dessin « Acid 303 · E · 비어 있음 » @ 312,715
+dessin @ 458,715
+bouton « F » [coupé] @ 51,776
+dessin [coupé] @ 166,776
+dessin « Acid 303 · F · 비어 있음 » [coupé] @ 312,776
+dessin [coupé] @ 458,776
+texte « 첫 루프가 돌고 있어요. 점을 탭해서 거기에 소리를 추가하세요. » @ 309,611
+bouton « ■ 전체 » @ 51,840
+bouton « ■ » @ 166,840
+bouton « ■ » @ 312,840
+bouton « ■ » @ 458,840
+icône (quatre carrés) « 블록 » [sélectionné] @ 56,936
+icône (neuf points) « 패드 » @ 126,936
+icône (étincelles) « 이펙트 » @ 197,936
+icône ♪ « 노트 » @ 268,936
+icône (barres de son) « Acid 303 » @ 339,936
+icône (quatre coins) @ 411,936
+icône ⌃ @ 483,936
+onglet (lignes et note) « 내 곡 » @ 49,1050
+onglet (quatre carrés) « 리듬 » @ 160,1050
+onglet (touches de piano) « 건반 » @ 271,1050
+onglet (curseurs) « 믹스 » @ 381,1050
+onglet (trois points reliés) « 공유 » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  메모 » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « 피드백 모드 » @ 138,1140

@@ -1,0 +1,39 @@
+Écran 16 (588x1278)
+texte « Sesi değiştir » @ 123,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « 5. pad (Clap) için » @ 103,69
+onglet ◎ « Kick'ler » @ 93,129
+onglet ○ « Trampetler » @ 268,129
+onglet (main) « Clap'ler » [sélectionné] @ 443,129
+onglet « Kapalı hi-hat'ler » (points en rond) [coupé] @ 548,129
+titre « SESLER » @ 104,216
+icône ← @ 78,282
+texte « Kitin diğer sesleri » @ 330,282
+bouton (main) « Kick » @ 294,378
+icône ☆ @ 359,378
+bouton « Kullan » @ 464,378
+bouton (main) « Kick 2 » @ 294,486
+icône ☆ @ 359,486
+bouton « Kullan » @ 464,486
+bouton (main) « Trampet » @ 294,594
+icône ☆ @ 359,594
+bouton « Kullan » @ 464,594
+bouton (main) « Trampet 2 » @ 294,702
+icône ☆ @ 359,702
+bouton « Kullan » @ 464,702
+bouton (main) « Hi-hat » @ 294,810
+icône ☆ @ 359,810
+bouton « Kullan » @ 464,810
+bouton (main) « Açık hi-hat » @ 294,918
+icône ☆ @ 359,918
+bouton « Kullan » @ 464,918
+bouton (main) « Pes tom » @ 294,1026
+icône ☆ @ 359,1026
+bouton « Kullan » @ 464,1026
+bouton (main) « Orta tom » @ 294,1134
+icône ☆ @ 359,1134
+bouton « Kullan » @ 464,1134
+bouton (main) « Tiz tom » [coupé] @ 294,1236
+icône ☆ @ 359,1242
+bouton « Kullan » @ 464,1242

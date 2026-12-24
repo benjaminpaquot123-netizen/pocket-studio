@@ -1,0 +1,38 @@
+Écran 58 (540x1170)
+icône (dossier ouvert) ✓ « Onyx noir Sauvegardé » @ 154,42
+texte « Pro » @ 336,42
+icône ● @ 408,42
+bouton ■ « cette partie » @ 487,42
+bouton « 140  BPM » @ 73,114
+icône (flèches en boucle) « B en boucle mes. 1/1 » [désactivé] @ 252,114
+bouton « ? » @ 495,114
+onglet « Ligne du temps » @ 109,186
+onglet « Parties » [sélectionné] @ 240,186
+titre « LE MORCEAU » @ 154,279
+bouton « ? » @ 245,279
+texte « La ligne du temps met tes parties dans l'ordre, chacune avec sa durée en mesures. Ajoute-les dans l'ordre. » @ 270,353
+texte « Ajouter : » @ 83,421
+bouton « + A » @ 96,484
+bouton « + B » @ 212,484
+bouton « + Nouvelle partie (copie de B) » @ 230,565
+bouton « + Nouvelle partie vide » @ 190,646
+bouton (barres de son) «   Ce qui joue dans le morceau » @ 270,730
+titre « RÉGLAGES DU MORCEAU » @ 270,796
+bouton « s'arrêter » [coupé, sélectionné] @ 202,842
+bouton « recommencer » [coupé] @ 374,842
+bouton (boussole) « Guide  · La durée et la grille de 8 mesures 6 % » ⌃ [état « replié »] @ 270,882
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 138,954
+icône ↷ « Rétablir » [désactivé] @ 218,954
+bouton ■ « le morceau » @ 308,954
+texte « 140 Tempo » @ 406,954
+icône (trois points reliés) « Partager » @ 494,954
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 49,1050
+onglet (touches de piano) « Sons » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

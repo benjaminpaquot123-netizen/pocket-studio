@@ -1,0 +1,66 @@
+Écran 33 (540x1170)
+icône ✓ « Onyx noir Sauvegardé » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 151,114
+bouton « A » ▾ @ 333,114
+icône ● @ 408,114
+bouton ■ « cette partie » @ 487,114
+bouton « 140  BPM » @ 73,186
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 252,186
+bouton « ? » @ 495,186
+onglet « Batterie 16 pads » [sélectionné] @ 81,255
+onglet « Voix Micro » @ 215,255
+onglet « Remix Séparer » @ 345,255
+bouton « Synthé » [coupé] @ 469,255
+image → @ 529,256
+texte « Partie : A » @ 67,315
+bouton ● «  Enregistrer mes pads » [coupé] @ 178,350
+icône (chronomètre) «  1 » [coupé] @ 393,350
+icône (horloge et flèche) [coupé] @ 485,350
+bouton « Tous les pads » @ 402,436
+titre « PAS : SHAKER » @ 159,435
+bouton « ? » @ 255,435
+bouton « 1 » [état « coup, force 100 % »] @ 67,516
+bouton [état « vide »] @ 124,516
+bouton [état « coup, force 100 % »] @ 182,516
+bouton [état « vide »] @ 240,516
+bouton « 2 » [état « coup, force 100 % »] @ 298,516
+bouton [état « vide »] @ 356,516
+bouton [état « coup, force 100 % »] @ 414,516
+bouton [état « vide »] @ 472,516
+bouton « 3 » [état « coup, force 100 % »] @ 67,587
+bouton [état « vide »] @ 124,587
+bouton [allumé, état « coup, force 100 % »] @ 182,587
+bouton [état « vide »] @ 240,587
+bouton « 4 » [état « coup, force 100 % »] @ 298,587
+bouton [état « vide »] @ 356,587
+bouton [état « coup, force 100 % »] @ 414,587
+bouton [état « vide »] @ 472,587
+bouton « Coups » [sélectionné] @ 100,668
+bouton « Roulements » @ 249,668
+bouton « Place » @ 394,668
+bouton « Hauteur » [coupé] @ 475,668
+texte « tout » @ 152,752
+texte « 1/2 » @ 227,752
+texte « 1/4 » @ 302,752
+texte « Remplir » @ 77,752
+texte « ⇠ » [coupé] @ 179,820
+texte « ⇢ » [coupé] @ 254,820
+texte « Effacer » [coupé] @ 342,820
+texte « Décalage » @ 95,824
+bouton (boussole) « Guide  · La durée et la grille de 8 mesures 6 % » ⌃ [état « replié »] @ 270,882
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 138,954
+icône ↷ « Rétablir » [désactivé] @ 218,954
+bouton ■ « le morceau » @ 308,954
+texte « 140 Tempo » @ 406,954
+icône (trois points reliés) « Partager » @ 494,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

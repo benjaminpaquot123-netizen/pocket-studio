@@ -1,0 +1,25 @@
+Écran 80 (540x1170)
+dessin @ 270,89
+texte « Prêt à partager ? » @ 161,146
+icône ✕ @ 474,167
+bouton « ↓ La suite » @ 101,191
+champ « Nom » contenu « Onyx noir » @ 270,276
+icône ✕ @ 474,283
+texte « 0:14 » @ 66,363
+texte « 8 parties » @ 161,368
+texte « Volume : −13,3, comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube) » @ 176,437
+bouton ■ «  Arrêter » @ 422,466
+texte « Entendu jusqu'ici : le fichier peut avoir un autre volume. » @ 176,518
+texte « détails » @ 236,567
+bouton « ? » @ 300,566
+bouton « Streaming » @ 235,642
+bouton « Club » @ 369,642
+texte « Volume visé » @ 89,642
+bouton « Auto (style) » @ 114,723
+bouton « Désactivée » [sélectionné] @ 289,723
+bouton « ? » @ 400,723
+bouton « M4A · pour partager » [sélectionné] @ 157,831
+bouton « WAV · qualité max » @ 147,912
+bouton (trois points reliés) «   Partager » @ 270,1008
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 248,1119
+bouton « ? » @ 488,1119

@@ -1,0 +1,72 @@
+Écran 80 (588x1278)
+icône (dossier ouvert) ✓ « İlk ritmim Kaydedildi » @ 147,42
+texte « Pro » @ 321,42
+bouton « B » ▾ @ 396,42
+icône ● @ 471,42
+bouton ■ « bu bölüm » @ 543,42
+bouton « 100  BPM » @ 73,114
+icône (flèches en boucle) « B döngüde ölçü 1/1 » [désactivé] @ 244,114
+bouton « ? » @ 543,114
+onglet « Davul 16 pad » [sélectionné] @ 71,183
+onglet « Acid 303 Asit döngü » @ 219,183
+onglet « Vokal Mikrofon » @ 379,183
+onglet « Remix Ayrıştır » [coupé] @ 513,183
+image → @ 577,184
+texte « Bölüm: B » @ 65,243
+bouton « Stüdyo kick FX » @ 84,324
+bouton « Kick 2 » @ 224,324
+bouton « Trampet FX » @ 364,324
+bouton « Trampet 2 » @ 504,324
+bouton « Caisse 2 (pad 5) » @ 84,414
+bouton « Hi-hat » @ 224,414
+bouton « Açık hi-hat » @ 364,414
+bouton « Şarkı 1 ölçü 1 » @ 504,414
+bouton « Şarkı 1 ölçü 2 » @ 84,504
+bouton « Şarkı 1 ölçü 3 » @ 224,504
+bouton « Şarkı 1 ölçü 4 » @ 364,504
+bouton « Şarkı 1 ölçü 5 » @ 504,504
+bouton « Şarkı 1 ölçü 6 » @ 84,594
+bouton « Şarkı 1 ölçü 7 » @ 224,594
+bouton « Şarkı 1 ölçü 8 » @ 364,594
+bouton « Zap » @ 504,594
+texte « Pad'ler ses çıkarır, kutular vuruşları saklar. Uzun bas: sesi değiştir. FX: pedin kendi efektleri var. » @ 382,684
+bouton « Kit: Özel » ▾ @ 100,684
+bouton ● «  Pad'lerimi kaydet » @ 128,780
+icône (chronomètre) «  1 » @ 293,780
+bouton (horloge et flèche) «  Az önce çaldığımı sakla » @ 459,780
+titre « ADIMLAR: TÜM PAD'LER · B » @ 202,894
+bouton « ? » @ 340,894
+bouton « Tüm pad'ler » [sélectionné] @ 460,894
+texte « Kick » [coupé] @ 96,950
+bouton [coupé, état « boş »] @ 163,948
+bouton [coupé, état « boş »] @ 187,948
+bouton [coupé, état « boş »] @ 211,948
+bouton [coupé, état « boş »] @ 235,948
+bouton [coupé, état « boş »] @ 260,948
+bouton [coupé, état « boş »] @ 285,948
+bouton [coupé, état « boş »] @ 310,948
+bouton [coupé, état « boş »] @ 335,948
+bouton [coupé, état « boş »] @ 360,948
+bouton [coupé, état « boş »] @ 385,948
+bouton [coupé, état « boş »] @ 410,948
+bouton [coupé, état « boş »] @ 435,948
+bouton [coupé, état « boş »] @ 460,948
+bouton [coupé, état « boş »] @ 485,948
+bouton [coupé, état « boş »] @ 510,948
+bouton [coupé, état « boş »] @ 535,948
+bouton (boussole) « Rehber  · Bölümlerini art arda bağla 33 % » ⌃ [état « daraltıldı »] @ 294,990
+icône (dossier ouvert) « Parçalar » @ 48,1062
+icône ↶ « Geri al » @ 147,1062
+icône ↷ « Yinele » [désactivé] @ 240,1062
+bouton ■ « şarkı » @ 333,1062
+texte « 100 Tempo » @ 432,1062
+icône (trois points reliés) « Paylaş » @ 531,1062
+onglet (ligne brisée et points) « Yapı » @ 54,1158
+onglet (touches de piano) « Sesler » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Diğer » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

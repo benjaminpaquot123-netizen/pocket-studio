@@ -1,0 +1,31 @@
+Écran 91 (540x1170)
+icône (dossier ouvert) ✓ « Onyx noir Sauvegardé » @ 154,42
+texte « Pro » @ 336,42
+icône ● @ 408,42
+bouton ■ « cette partie » @ 487,42
+bouton « 140  BPM » @ 73,114
+icône (flèches en boucle) « H en boucle 1/1 » ▾ @ 221,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 377,114
+bouton « ? » @ 495,114
+bouton (maison) « Accueil Continuer, nouveau morceau, Remix… » › @ 270,216
+bouton (dossier ouvert) « Mes projets Ouvrir, créer, dupliquer, partager un morceau » › @ 270,333
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 270,450
+bouton (? dans un rond) « Aide La visite rapide, le Guide, le lexique » › @ 270,561
+bouton (drapeau) « Mon premier morceau, avec le Guide Ses premières cartes, du style au partage » › @ 270,687
+bouton (livre ouvert) « Les mots de la musique, à écouter Chaque mot avec un exemple sonore » › [coupé] @ 270,805
+bouton (boussole) « Guide  · Pour où : téléphone, streaming ou club ? 12 % » ⌃ [état « replié »] @ 270,882
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 138,954
+icône ↷ « Rétablir » [désactivé] @ 218,954
+bouton ▶ « le morceau » @ 308,954
+texte « 140 Tempo » @ 406,954
+icône (trois points reliés) « Partager » @ 494,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » [sélectionné] @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

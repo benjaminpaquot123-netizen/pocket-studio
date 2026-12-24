@@ -1,0 +1,5 @@
+Écran 51 (588x1278)
+texte « Tüm şarkı yakalansın mı? » @ 254,498
+texte « “Pes tom” pad'inin sesi, bir ölçü boyunca çalan her şeyin kaydıyla değiştirilecek: davul, Acid 303, synth'ler. Bir döngüye çevirmek için pratik. Sesini korumak için “Hayır”ı seç; üstteki Geri al oku da onu geri getirir. » @ 294,621
+texte « Hayır » @ 389,768
+texte « Yakala » @ 499,768

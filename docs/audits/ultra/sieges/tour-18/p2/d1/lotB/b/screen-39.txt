@@ -1,0 +1,34 @@
+Écran 39 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 116 Tempo » @ 60,123
+bouton « ? » @ 495,123
+icône ← « Indietro  · Altro » @ 270,216
+bouton (maison) « Home » @ 141,306
+bouton (dossier) « I miei file » @ 398,306
+texte « La cassa Capitolo 2/15 · Fatto · Facile » @ 182,429
+icône (liste) « Capitoli » @ 395,430
+icône ⌄ @ 483,430
+image (coupe) @ 57,600
+texte « Bravo, capitolo finito! » @ 236,545
+texte « Ascolta il tuo brano così com'è ora, poi passa al capitolo successivo: “Rullante e clap”. » @ 295,620
+bouton ▶ «  Ascolta il mio brano » @ 142,745
+bouton ▶ «  Ascolta l'esempio » @ 397,745
+bouton → « Capitolo successivo  » @ 364,854
+icône ← «  Indietro » @ 109,854
+icône ↶ « Annulla » @ 60,953
+image ↷ @ 165,940
+bouton ▶ « il brano » @ 274,953
+texte « 116 Tempo » @ 379,953
+icône ⋮ « Altro » @ 480,953
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « ●  REC » @ 304,1140
+texte « ✎  Annota » @ 404,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 134,1140

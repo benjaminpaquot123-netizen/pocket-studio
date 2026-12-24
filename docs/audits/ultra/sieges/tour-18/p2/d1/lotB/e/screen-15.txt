@@ -1,0 +1,19 @@
+Écran 15 (588x1278)
+texte « Sesi değiştir » @ 123,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « 5. pad (Clap) için » @ 103,69
+onglet ◎ « Kick'ler » @ 93,129
+onglet ○ « Trampetler » @ 268,129
+onglet (main) « Clap'ler » [sélectionné] @ 443,129
+onglet « Kapalı hi-hat'ler » (points en rond) [coupé] @ 548,129
+titre « SESLER » @ 104,216
+champ (loupe) « Ses ara (trampet, conga, siren…) » contenu «  » @ 294,306
+bouton (neuf points) « Dahili sesler 1 ses » › @ 294,421
+bouton (neuf points) « Kitin diğer sesleri 15 ses » › @ 294,520
+bouton (cotillons) « Parti 22 ses » › @ 294,619
+texte « Bir sesi “Favoriler”de bulmak için ☆'a dokun. » @ 246,688
+texte « Dinlemek için bir sese dokun, 5. pad (Clap) üzerine koymak için “Kullan”. » @ 294,741
+titre « SES PAKETLERİ » @ 166,855
+bouton « ? » @ 269,855
+texte « Liste yükleniyor… » @ 140,907

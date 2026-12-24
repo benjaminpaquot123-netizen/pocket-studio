@@ -1,0 +1,29 @@
+Écran 88 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 116 Tempo » @ 60,123
+texte « A partenza battuta 1/2 » @ 265,123
+bouton « ? » @ 495,123
+bouton (clap de cinéma) «   Video per i social · 30 s » @ 270,208
+bouton (notes sur une pile) « Altri file Traccia per traccia, MIDI, FLAC… (passa alla modalità Pro) » › @ 247,345
+bouton « ? » @ 487,345
+bouton (boîte, flèche vers le bas) « Condividi il brano (.zip) Per un altro dispositivo o una copia di sicurezza » › @ 247,506
+bouton « ? » @ 487,512
+texte « Riprendi il tutorial » @ 135,863
+texte « Ricomincia il tutorial » @ 405,863
+icône ↶ « Annulla » @ 60,953
+image ↷ @ 165,940
+bouton ▶ « il brano » @ 274,953
+texte « 116 Tempo » @ 379,953
+icône ⋮ « Altro » @ 480,953
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » [sélectionné] @ 491,1050
+texte « ●  REC » @ 304,1140
+texte « ✎  Annota » @ 404,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 134,1140

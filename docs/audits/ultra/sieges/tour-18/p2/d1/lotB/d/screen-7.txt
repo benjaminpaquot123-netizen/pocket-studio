@@ -1,0 +1,25 @@
+Écran 7 (588x1278)
+dessin @ 294,36
+bouton (vagues) (zigzag) « 808 synthé Doux · tenu » [coupé] @ 294,104
+icône ☆ [coupé] @ 516,95
+bouton (vagues) (zigzag) « Donk Doux · court » @ 294,196
+icône ☆ @ 516,196
+bouton (vagues) (zigzag) « Sub chaud Doux · tenu » @ 294,304
+icône ☆ @ 516,304
+bouton (dé) « Au hasard » @ 156,400
+bouton ★ « Garder ce son » @ 432,400
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 294,475
+titre « INSTRUMENTS RÉELS » @ 152,529
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 294,593
+bouton (touches de piano) « Piano à queue À télécharger : 11 Mo » @ 294,694
+icône ▶ @ 516,694
+bouton (touches de piano) « Piano de concert À télécharger : 16 Mo » @ 294,802
+icône ▶ @ 516,802
+bouton (vagues) « Cordes À télécharger : 9 Mo » @ 294,910
+icône ▶ @ 516,910
+bouton (vagues) « Cordes pizzicato À télécharger : 2 Mo » @ 294,1018
+icône ▶ @ 516,1018
+bouton (mégaphone) « Cuivres À télécharger : 6 Mo » @ 294,1126
+icône ▶ @ 516,1126
+bouton (souffle) « Bois À télécharger : 7 Mo » @ 294,1232
+icône ▶ @ 516,1234

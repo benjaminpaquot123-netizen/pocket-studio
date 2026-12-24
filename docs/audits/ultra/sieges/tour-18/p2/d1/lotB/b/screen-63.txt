@@ -1,0 +1,9 @@
+Écran 63 (540x1170)
+texte « Le parole della musica » @ 275,30
+icône ← @ 42,48
+texte « Tocca ▶ per sentire ogni parola. » @ 271,72
+champ (loupe) contenu « loop » @ 270,146
+icône ✕ @ 486,146
+texte « Parte » @ 80,258
+bouton ▶ @ 459,274
+texte « Un pezzo di brano che gira in loop (spesso 4 o 8 battute). Il brano concatena le parti: una parte, poi un'altra. » @ 222,389

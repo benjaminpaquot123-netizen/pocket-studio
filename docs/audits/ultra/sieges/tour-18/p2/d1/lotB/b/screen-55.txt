@@ -1,0 +1,13 @@
+Écran 55 (540x1170)
+texte « Tutorial dalla A alla Z » @ 234,60
+icône ✕ @ 480,60
+bouton « 1 La velocità e il colore del brano » (rond coché) @ 270,172
+bouton « 2 La cassa » (rond coché) @ 270,286
+bouton « 3 Rullante e clap In corso · manca il passo 2 1/2 » @ 270,395
+bouton « 4 Gli hi-hat 0/2 » @ 270,504
+bouton « 5 I 4 accordi 0/3 » @ 270,595
+bouton « 6 Il basso 0/3 » @ 270,686
+bouton « 7 La melodia 0/4 » [coupé] @ 270,764
+bouton « Continua in Pro (tutti gli strumenti) » @ 270,857
+bouton ↺ «  Ricomincia il tutorial (nuovo brano vuoto) » @ 270,975
+texte « Esci dal tutorial (potrai riprenderlo) » @ 270,1093

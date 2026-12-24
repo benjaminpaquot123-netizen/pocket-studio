@@ -1,0 +1,55 @@
+Écran 49 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 116 Tempo » @ 60,123
+bouton « ? » @ 495,123
+bouton + «  Traccia » @ 115,204
+icône « Parte: A » ▾ @ 89,282
+bouton ● «  Registra la mia melodia » @ 146,389
+icône (chronomètre) «  1 » @ 329,389
+icône (horloge et flèche) [désactivé] @ 425,389
+bouton « ? » @ 499,389
+texte « Do » [désactivé, état « Fuori dalla scala del brano »] @ 36,553
+bouton @ 53,515
+dessin « Re 3 » [désactivé, état « Fuori dalla scala del brano »] @ 72,553
+bouton @ 89,515
+bouton @ 108,553
+dessin « Fa 3 » [désactivé, état « Fuori dalla scala del brano »] @ 144,553
+bouton @ 161,515
+dessin « Sol 3 » [désactivé, état « Fuori dalla scala del brano »] @ 180,553
+bouton @ 197,515
+bouton @ 216,553
+dessin « La♯ 3 » [désactivé, état « Fuori dalla scala del brano »] @ 233,515
+bouton @ 252,553
+texte « Do » [désactivé, état « Fuori dalla scala del brano »] @ 288,553
+bouton @ 305,515
+dessin « Re 4 » [désactivé, état « Fuori dalla scala del brano »] @ 324,553
+bouton @ 341,515
+bouton @ 360,553
+dessin « Fa 4 » [désactivé, état « Fuori dalla scala del brano »] @ 396,553
+bouton @ 413,515
+dessin « Sol 4 » [désactivé, état « Fuori dalla scala del brano »] @ 432,553
+bouton @ 449,515
+bouton @ 468,553
+dessin « La♯ 4 » [désactivé, état « Fuori dalla scala del brano »] @ 485,515
+bouton @ 504,553
+texte « Rullante e clap Capitolo 3/15 · Passo 1/2 · Facile » @ 182,726
+icône (liste) « Capitoli » @ 395,727
+icône ⌃ @ 483,727
+icône (rond coché) « Riuscito Passo successivo » → @ 270,857
+icône ↶ « Annulla » @ 60,953
+image ↷ @ 165,940
+bouton ▶ « il brano » @ 274,953
+texte « 116 Tempo » @ 379,953
+icône ⋮ « Altro » @ 480,953
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « ●  REC » @ 304,1140
+texte « ✎  Annota » @ 404,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 134,1140

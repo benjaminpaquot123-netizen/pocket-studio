@@ -1,0 +1,10 @@
+Écran 6 (540x1170)
+icône ← @ 54,48
+texte « Semplice o Pro? » @ 306,48
+texte « La modalità sceglie anche il livello del tutorial. Puoi cambiare modalità quando vuoi con l'etichetta in alto. » @ 270,194
+bouton « Semplice Per iniziare: 5 schede, pulsanti grandi e parole di tutti i giorni. Con il tutorial Semplice » @ 270,618
+bouton « Pro Per andare oltre: tutti gli strumenti, struttura, suoni, mix e live. Con il tutorial Pro » @ 270,928
+texte « ●  REC » @ 304,1140
+texte « ✎  Annota » @ 404,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 134,1140

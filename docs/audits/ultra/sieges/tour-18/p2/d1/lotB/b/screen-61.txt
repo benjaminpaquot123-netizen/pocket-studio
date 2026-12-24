@@ -1,0 +1,17 @@
+Écran 61 (540x1170)
+texte « Le parole della musica » @ 275,30
+icône ← @ 42,48
+texte « Tocca ▶ per sentire ogni parola. » @ 271,72
+champ (loupe) « Cerca una parola (reverb, drop…) » contenu «  » @ 270,169
+titre « LA BATTERIA » @ 120,285
+texte « Kick » @ 74,360
+bouton ▶ @ 459,376
+texte « La cassa: il “bum” grave che segna i battiti. Nella house e nella techno colpisce su ogni battito. » @ 222,471
+texte « Rullante » @ 101,636
+bouton ■ @ 459,652
+texte « Lo “ciak” secco sui battiti 2 e 4. Con la cassa, è lo scheletro del ritmo. » @ 222,726
+texte « Hi-hat » @ 87,871
+bouton ▶ @ 459,887
+texte « Il piccolo “tss” acuto che tiene il ritmo tra i colpi. Chiuso è corto, aperto suona più a lungo. » @ 222,982
+texte « Clap » @ 75,1147
+bouton ▶ [coupé] @ 459,1147

@@ -1,0 +1,59 @@
+Écran 57 (540x1170)
+icône ✓ « Onyx noir Sauvegardé » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 151,114
+bouton « B » ▾ @ 333,114
+icône ● @ 408,114
+bouton ■ « cette partie » @ 487,114
+bouton « 140  BPM » @ 73,186
+icône (flèches en boucle) « B en boucle mes. 1/1 » [désactivé] @ 252,186
+bouton « ? » @ 495,186
+bouton « Mélodie Lead » [coupé] @ 44,258
+bouton « Accords Nappe » ⋮ @ 161,258
+icône ♪ « Son » @ 306,258
+bouton « Effets » @ 432,258
+bouton + «  Piste » [coupé] @ 513,258
+image ← @ 10,259
+image → @ 529,259
+texte « Partie : B » @ 66,321
+bouton « ✏ Dessiner » [sélectionné] @ 126,378
+bouton « ⬚ Sélectionner » @ 319,378
+bouton « Tout voir » [coupé] @ 463,378
+texte « − » [désactivé] @ 157,459
+icône « 1 mes. » ▾ @ 253,459
+texte « + » @ 349,459
+texte « Boucle » @ 73,459
+texte «   Note » @ 429,459
+bouton « 1/16 » [coupé] @ 481,459
+bouton « Accords » @ 109,540
+bouton « Basse en fantôme » @ 296,540
+texte « En rythme 50 % » [coupé] @ 456,540
+texte « mes. » @ 69,597
+bouton « 1 » @ 297,609
+dessin « Mi4 » @ 69,657
+dessin « Ré#4 » @ 69,687
+dessin « Ré4 » @ 69,717
+dessin « Do#4 » @ 69,747
+texte « Do4 » @ 69,777
+dessin « Si3 » @ 69,807
+dessin « La#3 » @ 69,837
+dessin « La3 » @ 69,867
+dessin « Sol#3 » @ 69,897
+dessin « Sol3 » [coupé] @ 69,915
+dessin « Grille des notes : 1 note » [coupé] @ 297,780
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 126,954
+icône ↷ « Rétablir » [désactivé] @ 181,954
+bouton ■ « le morceau » @ 250,954
+texte « 140 Tempo » @ 340,954
+icône (trois points reliés) « Partager » @ 415,954
+icône (boussole) « Guide 6 % » [état « replié »] @ 488,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

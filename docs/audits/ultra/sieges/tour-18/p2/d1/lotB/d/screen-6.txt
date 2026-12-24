@@ -1,0 +1,26 @@
+Écran 6 (588x1278)
+dessin @ 294,36
+bouton (vagues) (dents de scie) « Basse qui parle Brillant · tenu » @ 294,116
+icône ☆ @ 516,112
+bouton (vagues) (dents de scie) « Basse growl Brillant · épais » @ 294,220
+icône ☆ @ 516,220
+bouton (vagues) (dents de scie) « Reese DnB Brillant · épais » @ 294,328
+icône ☆ @ 516,328
+bouton (vagues) (créneaux) « Basse riddim Creux · tenu » @ 294,436
+icône ☆ @ 516,436
+bouton (vagues) (dents de scie) « Basse neuro Brillant · épais » @ 294,544
+icône ☆ @ 516,544
+bouton (vagues) (zigzag) « Sub pur Doux · tenu » @ 294,652
+icône ☆ @ 516,652
+bouton (vagues) (dents de scie) « Basse roulante Brillant · tenu » @ 294,760
+icône ☆ @ 516,760
+bouton (vagues) (dents de scie) « Basse pluck Brillant · court » @ 294,868
+icône ☆ @ 516,868
+bouton (vagues) (zigzag) « 808 synthé Doux · tenu » @ 294,976
+icône ☆ @ 516,976
+bouton (vagues) (zigzag) « Donk Doux · court » @ 294,1084
+icône ☆ @ 516,1084
+bouton (vagues) (zigzag) « Sub chaud Doux · tenu » @ 294,1192
+icône ☆ @ 516,1192
+bouton (dé) « Au hasard » [coupé] @ 156,1265
+bouton ★ « Garder ce son » [coupé] @ 432,1265

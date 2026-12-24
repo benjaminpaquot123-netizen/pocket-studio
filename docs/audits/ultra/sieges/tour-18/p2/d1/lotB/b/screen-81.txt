@@ -1,0 +1,34 @@
+Écran 81 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 116 Tempo » @ 60,123
+texte « B battuta 2/2 » @ 206,123
+bouton « ? » @ 495,123
+texte « Pronto a condividere? » @ 189,203
+bouton « ↓ Più in basso » @ 146,255
+champ « Nome » contenu « Il mio brano » @ 270,352
+icône ✕ @ 474,360
+texte « 0:04 » @ 71,447
+texte « 2 parti » @ 170,449
+texte « Volume: −14,2, come la musica in streaming (−14 LUFS, il livello di Spotify e YouTube) » @ 167,542
+bouton ■ «  Ferma » @ 413,574
+texte « Ascoltato finora: il file può avere un altro volume. » @ 167,668
+interrupteur « Il brano mantiene il suo nome “Il mio progetto 1”. » [non coché] @ 270,775
+texte « Riprendi il tutorial » @ 135,863
+texte « Ricomincia il tutorial » @ 405,863
+icône ↶ « Annulla » @ 60,953
+image ↷ @ 165,940
+bouton ■ « il brano » @ 274,953
+texte « 116 Tempo » @ 379,953
+icône ⋮ « Altro » @ 480,953
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » [sélectionné] @ 491,1050
+texte « ●  REC » @ 304,1140
+texte « ✎  Annota » @ 404,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 134,1140

@@ -1,0 +1,16 @@
+Écran 8 (540x1170)
+icône ← @ 60,48
+texte « Imparo » @ 162,48
+texte « Fai tutto il brano da solo, passo dopo passo: io ti spiego e controllo. » @ 270,168
+texte « Scegli il tuo stile » @ 143,275
+texte « Tocca una famiglia per vedere solo i suoi stili. » @ 270,349
+bouton « Tutti » @ 79,436
+bouton « Techno » @ 221,436
+bouton « House » @ 376,436
+bouton « Bass music » @ 125,508
+bouton « Hip-hop » @ 318,508
+bouton « Altri » [sélectionné] @ 463,508
+bouton « Reggaeton 96 BPM » → @ 270,615
+bouton « Afrobeats 105 BPM » → @ 270,748
+bouton « Synthwave 105 BPM » → @ 270,881
+bouton « Pop 116 BPM » → @ 270,1014

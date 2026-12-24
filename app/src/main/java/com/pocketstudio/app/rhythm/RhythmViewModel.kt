@@ -19,6 +19,7 @@ import com.pocketstudio.app.audio.AudioEdits
 import com.pocketstudio.app.Metrics
 import com.pocketstudio.app.audio.MicRecorder
 import com.pocketstudio.app.audio.Pcm
+import com.pocketstudio.app.audiotracks.offTempo
 import com.pocketstudio.app.export.WavExporter
 import com.pocketstudio.app.export.ExportSpan
 import com.pocketstudio.app.instruments.InstrumentLibrary
@@ -3002,21 +3003,24 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /**
      * « Recaler sur le tempo »: a take recorded at another tempo stretched to the project's, its
      * pitch kept (Signalsmith Stretch, as the pads fitted to the tempo); its start stays on its bar.
-     * A new sound file: Annuler brings the old one back.
+     * A new sound file: Annuler brings the old one back. A loop that already plays stretched to the
+     * tempo gets a file at that speed, heard the same (a passage can then be sung into it).
      */
     fun realignTake(id: Int) {
         val track = project.value.audioTracks.firstOrNull { it.id == id } ?: return
         val clip = track.clip ?: return
         val bpm = project.value.tempoBpm
         // The stretch is the native library's (a test's command sink has none).
-        if (!clip.tempoDiffers(bpm) || !NativeEngine.isNative || _audioRecording.value != null) return
+        if (!clip.offTempo(bpm) || !NativeEngine.isNative || _audioRecording.value != null) return
         val ratio = clip.bpm / bpm
+        // The offset of a stretched loop is already in the time heard ([AudioClip.afterCutStart]).
+        val offsetRatio = if (clip.stretchedTo(bpm)) 1.0 else ratio
         audioJob(tr("Recalage sur le tempo…")) {
             val pcm = withContext(Dispatchers.Default) { padSamples.read(clip.file) }
             val out = withContext(Dispatchers.Default) { NativeEngine.stretchPcm(pcm.data, pcm.channels, Math.round(pcm.frames * ratio), pcm.sampleRate) }
                 ?: throw UserMessage(tr("Cette prise n'a pas pu être recalée (trop courte ou trop longue)."))
             AppLog.add("Piste audio ${id + 1} : recalée de ${clip.bpm.toInt()} à ${bpm.toInt()} BPM")
-            putEdited(track, clip, Pcm(out, pcm.channels, pcm.sampleRate)) { it.copy(bpm = bpm, offsetMs = (it.offsetMs * ratio).toFloat()) }
+            putEdited(track, clip, Pcm(out, pcm.channels, pcm.sampleRate)) { it.copy(bpm = bpm, offsetMs = (it.offsetMs * offsetRatio).toFloat()) }
         }
     }
 

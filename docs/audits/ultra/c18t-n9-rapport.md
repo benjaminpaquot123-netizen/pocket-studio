@@ -58,6 +58,8 @@ Ces lignes n'ont été ni compilées ni testées.
 
 ## Tests
 tests: *C18tN9*, *C18t65*, *C18t66*, *C18t36*, *C18tN5*, *T14KitNameFollowsStyleTest, *RepAssistantKitVoicesTest, *L35FloatChordPadsTagsTest, *C18t04*, *SimpleMixWholeWordsTest, *Tour8KeyboardBigFontTest, *VersionUniqueTest, *LivePads*, *PadSheet*, *Guide*, com.pocketstudio.app.library.*
+Fusion du relais, après la première relecture : `eq/c18t-n2` 9b5d195f, qui apporte aussi le lot 11 et le paquet 50 (fusion 96689667, sans rebase). Deux conflits, gardés de notre côté : les imports et un commentaire de `LiveFx.kt` ; `SongTimeline.kt`, où la version du lot 70 (`isUnderWay`) couvre aussi le passage du morceau que gardait l'autre côté. Aucun fichier de ce lot n'a changé. Rejoués après la fusion : `:project-model:test` entier (2082 tests), la garde transverse, 798 tests ciblés de l'appli : les mêmes rouges hérités, aucun neuf.
+
 fichiers: .github/workflows/ci.yml, app/src/main/java/com/pocketstudio/app/guide/GuideNav.kt, app/src/main/java/com/pocketstudio/app/library/LibraryScreen.kt, app/src/main/java/com/pocketstudio/app/rhythm/KitAndPadSheets.kt, app/src/main/java/com/pocketstudio/app/synth/FloatingKeyboard.kt, app/src/test/java/com/pocketstudio/app/C18tN9NamesTest.kt, app/src/test/java/com/pocketstudio/app/synth/C18tN9FloatTitleTest.kt, project-model/src/main/kotlin/com/pocketstudio/model/DefaultNames.kt, project-model/src/main/kotlin/com/pocketstudio/model/guide/GuideStart.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18tN9ModelTest.kt
 chemin: Guide, mélodie du morceau, basson grave | test: C18tN9NamesTest#aLowBassoonIsTheMelody
 chemin: Notes de la version publiée, numéro | test: C18tN9NamesTest#theReleaseHasTheAppsVersionName

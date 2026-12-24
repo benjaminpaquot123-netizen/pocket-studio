@@ -183,4 +183,26 @@ class C18t91aMidiImportTest {
     /** A flam played well ahead of its beat keeps its main hit on the beat. */
     @Test fun aFlamPlayedEarlyKeepsItsMainHitOnTheBeat() =
         assertEquals(listOf(3, 4), import(*eighths, hit(80, 38), hit(89, 38)).snare())
+
+    /** A hit played a little early right after a roll is a hit of its own, on its step. */
+    @Test fun aHitEarlyAfterARollIsKept() {
+        for (swing in listOf(0.0, 0.42)) for (roll in 1..4) for (early in listOf(-5f, -10f, -15f)) {
+            val p = one(3, Hit(1f, repeats = roll)).let { it.copy(swing = swing, drums = it.drums.copy(lanes = it.drums.lanes.mapIndexed { i, l -> if (i == 0) l.copy(hits = l.hits + (4 to Hit(1f, offset = early))) else l })) }
+            assertEquals("roll of $roll, $early ms, swing $swing", listOf(3, 4), back(p).kick())
+        }
+    }
+
+    /** A roll played late, its end over the next step, is still one hit, and adds no bar. */
+    @Test fun aRollPlayedLateOverTheNextStepIsOneHit() {
+        for (at in listOf(4, 15)) for (roll in 2..DrumPattern.MAX_REPEATS) {
+            val p = back(one(at, Hit(1f, repeats = roll, offset = 25f)))
+            assertEquals("roll of $roll on $at", listOf(at), p.kick())
+            assertEquals("roll of $roll on $at", 16, p.drums.steps)
+        }
+    }
+
+    /** Played early on the very first step, a roll the start of the file cuts is still one hit. */
+    @Test fun aRollCutByTheStartOfTheFileIsOneHit() {
+        for (roll in 2..DrumPattern.MAX_REPEATS) assertEquals("roll of $roll", listOf(0), back(one(0, Hit(1f, repeats = roll, offset = -15f))).kick())
+    }
 }

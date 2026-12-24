@@ -56,6 +56,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.i18n.percent
+import com.pocketstudio.app.rhythm.keepTakeAndSay
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.ui.MonoStyle
@@ -610,6 +611,6 @@ fun recordBarActions(
     /** The Mode simple's « Enregistrer ma mélodie »: on « Ma mélodie » (see [com.pocketstudio.app.rhythm.RhythmViewModel.recordMelodyTake]). */
     melody: Boolean = false,
 ) = RecordBarActions(
-    record = { if (melody) vm.recordMelodyTake() else vm.recordTake(source) }, keep = vm::keepNoteTake, inTime = vm::takeInTime, asPlayed = vm::takeAsPlayed,
+    record = { if (melody) vm.recordMelodyTake() else vm.recordTake(source) }, keep = vm::keepTakeAndSay, inTime = vm::takeInTime, asPlayed = vm::takeAsPlayed,
     redo = vm::redoTake, keepPlayed = { vm.keepPlayed(source) }, undoLast = vm::undoLastTakeGesture,
 )

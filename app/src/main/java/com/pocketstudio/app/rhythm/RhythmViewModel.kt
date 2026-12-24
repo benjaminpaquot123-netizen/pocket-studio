@@ -2160,6 +2160,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * Pro) and, for a drum pad, a word over the screen too (Audit ultra round 2, zone 1, n° 1: the Mode simple's pad
      * shows no such line, « Poser » looked like it did nothing).
      */
+    @JvmName("failedPlacing") // internal would rename it on the JVM: C18t77LeftoversTest calls it by its name
     internal fun failedPlacing(words: String, live: Int?) {
         _sampleTask.value = SampleTask.Failed(words)
         if (live == null) _notice.value = tr("Le son n'a pas pu être posé sur le pad : %s", words)

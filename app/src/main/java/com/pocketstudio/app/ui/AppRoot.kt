@@ -2200,7 +2200,7 @@ fun AppRoot() {
     LaunchedEffect(controllerScreen) { midiVm.padsToDrums = !controllerScreen.isLive }
     // Lot D: a physical keyboard's shortcuts on every screen (space = ▶/■, Ctrl+Z, Ctrl+Maj+Z), as the top bar's buttons.
     KeyShortcuts.Handler(
-        play = rhythmVm::togglePlay,
+        play = rhythmVm.padLive::space,
         undo = { undoAndSay(rhythmVm, context, "↶ Annuler (clavier)") },
         redo = { com.pocketstudio.app.report.Journal.action("↷ Rétablir (clavier)"); rhythmVm.redo() },
     )

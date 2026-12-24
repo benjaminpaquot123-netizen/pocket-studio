@@ -32,19 +32,19 @@ chemin: Assistant, un téléchargement qui finit | test: C18t32AssistantTest#aDo
 chemin: Assistant, longueur du morceau | test: C18t32AssistantTest#oneLengthSaysOneDuration
 chemin: Assistant, nom d'un son | test: C18t32AssistantTest#aSoundsNameHasOnePairOfQuotes
 
-corrige: C18-parcours-11 | gravité: gêne
-corrige: C18-fichiers-18 | gravité: gêne
-corrige: C18-fichiers-17 | gravité: gêne
-corrige: V1-106 | gravité: gêne
-corrige: V1-033 | gravité: gêne
-corrige: C18-moteur-35 | gravité: gêne
-corrige: C18-fichiers-16 | gravité: détail
-corrige: V1-163 | gravité: détail
-corrige: V1-142 | gravité: détail
-corrige: V1-141 | gravité: détail
-corrige: V1-139 | gravité: détail
-corrige: V1-162 | gravité: détail
-corrige: V1-181 | gravité: détail
+corrige: C18-parcours-11 | gravité: moyen
+corrige: C18-fichiers-18 | gravité: moyen
+corrige: C18-fichiers-17 | gravité: moyen
+corrige: V1-106 | gravité: moyen
+corrige: V1-033 | gravité: moyen
+corrige: C18-moteur-35 | gravité: moyen
+corrige: C18-fichiers-16 | gravité: mineur
+corrige: V1-163 | gravité: mineur
+corrige: V1-142 | gravité: mineur
+corrige: V1-141 | gravité: mineur
+corrige: V1-139 | gravité: mineur
+corrige: V1-162 | gravité: mineur
+corrige: V1-181 | gravité: mineur
 
 Déjà faits : aucun. Non pris : V1-181 hors de `WizardScreen.kt` (PartySounds.kt, LiveStarter.kt, PadLive.kt, LibraryScreen.kt vers 323 et 461, MySoundLibrary.kt vers 122).
 

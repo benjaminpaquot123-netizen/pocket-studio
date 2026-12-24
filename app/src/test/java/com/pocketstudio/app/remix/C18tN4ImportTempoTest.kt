@@ -4,8 +4,12 @@ import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import com.pocketstudio.model.Project
+import com.pocketstudio.model.Remix
 import com.pocketstudio.model.SongImport
 import com.pocketstudio.model.SongPart
+import com.pocketstudio.model.SongSection
+import com.pocketstudio.model.withRemixPlaced
+import com.pocketstudio.model.withSongSections
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -61,6 +65,18 @@ class C18tN4ImportTempoTest {
         val fast = StemSet(File("fast"), "Fast", 120.0, 0L, SongInfo(bpm = 170.0, firstBeat = 0.0, root = 9, minor = true))
         val said = importNotes(fast, p, SongImport.defaults(p).copy(takeTempo = false))
         assertEquals("$said", listOf(tooFar), said)
+    }
+
+    /** Its parts made bricks hold more than one part can: 292 bars (7:18) of the 16:40 heard, and the cut is counted from them. */
+    @Test
+    fun aLongSongInBricksIsCountedAsTheBricksMade() {
+        val long = StemSet(File("long"), "Long", 1000.0, 0L, SongInfo(bpm = 70.0, firstBeat = 0.0, root = 9, minor = true))
+        val p = Project(tempoBpm = 160.0)
+        val remix = Remix(long.id, long.name, 70.0, 0.0, seconds = 1000.0, followTempo = true)
+        val made = p.copy(remix = remix).withRemixPlaced().withSongSections(listOf(SongSection("Intro", 0, 100, 0), SongSection("Fin", 100, 191, 1)))!!
+        assertEquals(292, made.song.sumOf { it.bars ?: 0 })
+        val said = importNotes(long, p, SongImport.defaults(p).copy(takeTempo = false, bricks = true))
+        assertTrue("$said", said.any { "La fin de Long sera coupée" in it && "9:23" in it })
     }
 
     @Test

@@ -3,6 +3,7 @@ package com.pocketstudio.app.rhythm
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.PadSample
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -14,7 +15,7 @@ class C18tN8PadNamesTest {
     @get:Rule
     val tmp = TemporaryFolder()
 
-    private val letters = "a".repeat(39)
+    private val letters = "a".repeat(PadSample.MAX_NAME - 1)
     private val long = letters + "\uD83C\uDFB9 piano"
 
     @After

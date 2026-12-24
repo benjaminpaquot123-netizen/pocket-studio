@@ -13,12 +13,14 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.lifecycle.ViewModelProvider
 import com.pocketstudio.app.audio.Pcm
+import com.pocketstudio.app.generate.GenerateViewModel
 import com.pocketstudio.app.library.SoundLibraryViewModel
 import com.pocketstudio.app.library.SoundRef
 import com.pocketstudio.app.nav.AppHarness
 import com.pocketstudio.app.nav.appViewModelsOfThisTest
 import com.pocketstudio.model.PadMode
 import com.pocketstudio.app.playback.PlaybackService
+import com.pocketstudio.app.projects.AppViewModels
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.rhythm.chosenKitId
 import com.pocketstudio.model.LiveClip
@@ -28,6 +30,7 @@ import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.model.i18n.tr
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -172,6 +175,22 @@ class C18t57aAppRootTest {
         assertEquals(null, library.packs.value.message)
     }
 
+    /** One that failed earlier, elsewhere: « Mes projets » does not speak of it on opening. */
+    @Test
+    fun anOldFailedPreviewIsNotSaidOnOpeningMyProjects() {
+        h.appViewModelsOfThisTest()
+        val library = ViewModelProvider(compose.activity)[SoundLibraryViewModel::class.java]
+        library.demoSync = {}
+        library.playForTest = { _, _ -> false }
+        library.kitCache[0] = Pcm(FloatArray(2 * 48_000) { 0.3f }, 2, 48_000)
+        h.start(simple = true)
+        compose.runOnUiThread { library.preview(SoundRef.Kit(0)) }
+        compose.waitUntil(15_000) { library.packs.value.message == trouble }
+        tap("top_projects")
+        compose.waitForIdle()
+        assertFalse("an old failure is said over « Mes projets »", trouble in texts())
+    }
+
     @Test
     fun controlAPreviewThatPlaysSaysNothing() {
         val library = demoIn(plays = true)
@@ -209,5 +228,30 @@ class C18t57aAppRootTest {
         h.start(simple = true)
         stop("casque débranché")
         assertFalse(taken in texts())
+    }
+
+    /** The app's own players take the sound too: no call is to blame. */
+    @Test
+    fun aFileHeardInMyExportsIsNotACall() {
+        h.start(simple = true)
+        tap("tab_simple_Envoyer")
+        tap("share_my_exports")
+        h.awaitTag("my_exports_close")
+        stop(call())
+        tap("my_exports_close")
+        assertFalse("the window is closed", there("my_exports_close"))
+        assertFalse("a call is blamed for the file heard", taken in texts())
+    }
+
+    @Test
+    fun aGeneratedSoundHeardIsNotACall() {
+        h.start(simple = true)
+        val generate = GenerateViewModel::class.java
+        val vm = ViewModelProvider(AppViewModels.of(compose.activity))[generate]
+        @Suppress("UNCHECKED_CAST")
+        val playing = generate.getDeclaredField("_playing").apply { isAccessible = true }.get(vm) as MutableStateFlow<Boolean>
+        compose.runOnUiThread { playing.value = true }
+        stop(call())
+        assertFalse("a call is blamed for the sound made here", taken in texts())
     }
 }

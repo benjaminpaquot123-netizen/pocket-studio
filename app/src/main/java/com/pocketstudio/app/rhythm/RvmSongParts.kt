@@ -86,6 +86,7 @@ internal fun RhythmViewModel.newSongPartBody(copy: Boolean, at: Int?) {
     session.edit { q -> made(q).let { if (showNow) it.switchScene(target) else it } }
     followExportPart(p.song, map = newPart)
     if (following) followSongEdit { i, explicit -> songIndexAfterInsert(i, place, explicit) }
+    if (copy) { pushMixer(); pushAudio() }  // AIL-13: the copy's own voice track is there before its bar
     selectScene(target)
 }
 

@@ -53,7 +53,13 @@ class C18tN3DecompteTest {
         }
     }
 
-    private fun named() = compose.onAllNodes(hasText(tr("Décompte"), substring = true), useUnmergedTree = true).fetchSemanticsNodes().size
+    /** As a title of its own, on one line: the sentence under it holds the word too. */
+    private fun named() = compose.onAllNodes(hasText(tr("Décompte")) or hasText(tr("Décompte") + " · " + tr("Prêt ?")), useUnmergedTree = true)
+        .fetchSemanticsNodes().count { node ->
+            val lines = ArrayList<androidx.compose.ui.text.TextLayoutResult>()
+            node.config[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action!!(lines)
+            lines.single().lineCount == 1
+        }
 
     private fun check(size: Float) {
         show()
@@ -79,6 +85,9 @@ class C18tN3DecompteTest {
 
     @Test
     fun theCountInIsNamedBesideItsFigure() = check(1f)
+
+    @Test
+    fun theCountInIsNamedBesideItsFigureInBigText() = check(1.3f)
 
     @Test
     fun theCountInIsNamedUnderItsFigureInHugeText() = check(2f)

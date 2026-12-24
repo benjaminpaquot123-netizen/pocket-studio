@@ -185,17 +185,7 @@ data class TutoUi(
     val left: List<TutoStep> get() = chapters.flatMap { it.steps }.filterNot(::settled)
 
     /** Tour 6 (T9): step [s] holds nothing back (done, or in Pro an example): one rule for the end, the « Bravo » and the chapters' list. */
-    fun settled(s: TutoStep): Boolean = s.id in progress.done || (progress.level == TutoLevel.Pro && s.listening) || readBeforeShare(s)
-
-    /**
-     * Lot F06, DIALOG-65: a step ticked by hand before its chapter's share step, that one done (the song shared): its
-     * words (Pro « formats ») are said again by the share step, so sharing ends the chapter, not « il reste l'étape 1 ».
-     */
-    private fun readBeforeShare(s: TutoStep): Boolean {
-        if (!s.manual) return false
-        val steps = chapters.firstOrNull { s in it.steps }?.steps ?: return false
-        return steps.drop(steps.indexOf(s) + 1).any { it.check == "shared" && it.id in progress.done }
-    }
+    fun settled(s: TutoStep): Boolean = progress.settled(s, chapters.firstOrNull { s in it.steps })
 
     /** C18T-53, V1-255: what is said is « Suivant » touched too soon: its warning comes before the cells to touch. */
     val tooSoon: Boolean get() = made?.endsWith(com.pocketstudio.model.i18n.tr(TutoController.NEXT_AGAIN)) == true
@@ -413,10 +403,15 @@ class TutoController(
         if (lane in TutoChecks.lanesOf(role, target)) tick(setOf(step.id), advance = false, bravo = false)
     }
 
-    /** « Passer en Pro » (or back to Facile): the steps done stay done. */
+    /**
+     * « Passer en Pro » (or back to Facile): the steps done stay done, but a line the other level asks for whole and the
+     * song holds in part (C18-tuto-03); the chapter shown stays shown, a step the other level lacks or not (C18-tuto-02).
+     */
     fun setLevel(level: TutoLevel) {
         val u = _ui.value ?: return
-        show(u.progress.copy(level = level, current = u.current.id))
+        val at = TutoCourse.of(u.progress.style)?.placeAt(u.current.id, u.progress.level, level) ?: u.current.id
+        val progress = target?.let { TutoPlay.atLevel(u.progress, level, project.value, it) } ?: u.progress.copy(level = level)
+        show(progress.copy(current = at))
     }
 
     /**

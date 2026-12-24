@@ -844,8 +844,7 @@ fun restartTutoLabel(): String = tr("Recommencer le tuto")
 
 /** Tour 9 F019: every step of [p]'s course settled (done, or in Pro an example): nothing left to resume, only to restart. */
 fun tutoCourseFinished(p: com.pocketstudio.model.tuto.TutoProgress?): Boolean =
-    p != null && TutoCourse.of(p.style)?.chaptersFor(p.level)?.flatMap { it.steps }
-        ?.all { it.id in p.done || (p.level == TutoLevel.Pro && it.listening) } == true
+    p != null && TutoCourse.of(p.style) != null && TutoResume.finished(p)
 
 /** The words of a need's button, as the step's text names it. */
 fun needLabel(need: TutoNeed, style: String? = null): String = when (need) {

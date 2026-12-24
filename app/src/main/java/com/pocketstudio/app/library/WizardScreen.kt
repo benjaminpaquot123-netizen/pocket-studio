@@ -572,7 +572,7 @@ private fun StyleCard(s: StarterWizard.Style, chosen: Boolean, expanded: Boolean
     }
 }
 
-/** « Supprimer » of the pack [id], asked first in the library's own words (V2-151: one touch deleted it). */
+/** « Supprimer » of the pack [id], asked first as in the library, « morceaux » here (V2-151: one touch deleted it). */
 @Composable
 private fun DeletePack(id: String, name: String, tag: String, actions: WizardActions) {
     var asking by rememberSaveable(id) { mutableStateOf(false) }
@@ -581,7 +581,7 @@ private fun DeletePack(id: String, name: String, tag: String, actions: WizardAct
         onDismissRequest = { asking = false },
         title = { Text(tr("Supprimer le pack ?")) },
         text = {
-            Text(tr("Les sons de « %s » quittent l'appareil. Tes projets gardent ceux qu'ils utilisent ; pour les autres, il faudra retélécharger le pack.", name),
+            Text(tr("Les sons de « %s » quittent l'appareil. Tes morceaux gardent ceux qu'ils utilisent ; pour les autres, il faudra retélécharger le pack.", name),
                 modifier = Modifier.testTag("wizard_delete_ask"))
         },
         confirmButton = {

@@ -77,8 +77,10 @@ class C18t43GuideTest {
         openCard("arr.yours")
         shell.tap("guide_open_voice")
         assertTrue("the bubble shows", shell.reached(5_000) { shell.has("guide_spot") })
+        assertTrue("the control is lit at first", shell.has("guide_veil"))
         shell.idle(12_000)
         assertTrue("the bubble left by itself, the page moved", shell.has("guide_spot"))
+        assertTrue("the screen stays in the dark while I work", !shell.has("guide_veil"))
         shell.tap("tab_simple_Clavier")
         assertTrue("the bubble stays over another page", shell.reached(3_000) { !shell.has("guide_spot") })
     }

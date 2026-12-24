@@ -1,16 +1,16 @@
 # Tour 18, vague 2 (paquets 2 et 3) : rapport du lecteur-trieur
 
-1. **Bloquants neufs : 0. Graves neufs : 3** (paquet 2 : **3**, paquet 3 : **0**). C'est le nombre que lit la règle d'arrêt.
-2. Autres neufs : 156 gênes et 281 détails ; 25 défauts neufs sont vus dans les deux paquets.
+1. **Bloquants neufs : 0. Graves neufs : 3** (paquet 2 : **3**, paquet 3 : **0**). C'est le nombre que lit la règle d'arrêt. Leurs rejeux : section 3.
+2. Autres neufs : 154 gênes et 281 détails ; 26 défauts neufs sont vus dans les deux paquets.
 3. Connus retrouvés : 138 défauts, à part, jamais comptés neufs.
 4. Missions réussies / en partie / non : curieux 3/6/0, débutant motivé 11/13/1, moyen 16/17/1, confirmé 9/19/3, pro 7/13/1. Total : **46 / 68 / 6** sur 120. Créations finies : 87, en partie : 33.
-5. Fonctions touchées : 521, avec 689 notes qui comptent. 73 bonnes, 71 à améliorer, 0 cassée, **377 pas jugées**.
+5. Fonctions touchées : 521, avec 689 notes qui comptent. 73 bonnes, 71 à améliorer, 0 cassée, **377 pas jugées** (dont REM-078 : une seule note, « ne marche pas », c'est V2-001).
 6. Vagues 1 et 2 ensemble : 594 fonctions, 122 bonnes, 126 à améliorer, 0 cassée, **346 pas jugées**.
 7. Banc : aucun arrêt général, aucune discussion au banc cassé, 0 gel, 0 plantage. Il s'est souvent trompé sur les missions de synthé, de voix et d'export (section 11).
 8. Coût : environ 527 $, estimation (section 13).
-9. **Règle d'arrêt : je propose de ne pas lancer la vague suivante** (section 1).
+9. **Règle d'arrêt : je propose de ne pas lancer la vague suivante** ; le paquet 2 est juste au seuil (3), je lis la moyenne, 1,5 (section 1).
 
-Tout vient des 120 sièges des paquets 2 et 3, joués sur `308c62f7447d11ffa23755ca7d52f796996da0ff`. Ec (paquet 2) et Gd (paquet 3) ont été rejoués ; seul leur rejeu compte dans les notes. Les dix branches de sièges sont parties du code joué et n'ont touché que leur dossier. Les testeurs ont noté 845 défauts ; il en reste 440 neufs et 138 connus une fois les doublons, les goûts et les erreurs du banc retirés.
+Tout vient des 120 sièges des paquets 2 et 3, joués sur `308c62f7447d11ffa23755ca7d52f796996da0ff`. Ec (paquet 2) et Gd (paquet 3) ont été rejoués ; seul leur rejeu compte dans les notes. Les dix branches de sièges sont parties du code joué et n'ont touché que leur dossier. Les testeurs ont noté 845 défauts ; il en reste 438 neufs et 138 connus une fois les doublons, les goûts et les erreurs du banc retirés.
 
 ## 1. Ce que dit la règle d'arrêt
 
@@ -30,10 +30,11 @@ La règle ne dit pas quoi faire quand un paquet est au seuil et l'autre dessous.
 
 À peser contre cette proposition : 346 fonctions n'ont toujours pas de verdict, le plus souvent parce qu'un seul siège les a notées. Le chef propose, Benjamin tranche.
 
-Trois gênes sont à la limite du grave. Si elles étaient reclassées, le paquet 3 monterait à 2, toujours sous le seuil, et le paquet 2 à 4 :
+**Ce qui ferait tomber cette proposition** : quatre gênes sont à la limite du grave. Si toutes étaient reclassées, le paquet 2 monterait à 5 et le paquet 3 à 2, donc 3,5 en moyenne : au-dessus du seuil. Trois reclassées suffisent à atteindre le seuil. Je les laisse en gênes, parce que l'utilisateur voit ce qui se passe ou peut contourner, mais le choix se discute :
 - V2-151 : un pack de sons s'efface sans question (p3/d5 Ia, `library/WizardScreen.kt:451`) ;
 - V2-138 : « réutiliser un motif » (TUT-115) ouvre la mauvaise page ; contourné en 16 gestes (p3/d3 Fc, `ui/AppRoot.kt:2224`) ;
-- V2-016 : le message « Nouveau pattern » pose son « Annuler » sur « ▶ cette partie », et la ligne neuve part (p2/d1 Bd).
+- V2-016 : le message « Nouveau pattern » pose son « Annuler » sur « ▶ cette partie », et la ligne neuve part (p2/d1 Bd) ;
+- V2-081 : « Jeter » efface la prise de pads sans question (p2/d4 Hb) ; le bouton dit ce qu'il fait, et le code le veut ainsi.
 
 ## 2. Graves neufs
 
@@ -71,7 +72,7 @@ En cours.
 
 ## 4. Gênes neuves
 
-Dans les tables, `A/` veut dire `app/src/main/java/com/pocketstudio/app/`. Un « ? » devant un fichier : cause supposée, pas lue. Les preuves disent paquet/discussion, siège, numéro de geste. « Parent » : défaut connu qui ressemble, sans être le même.
+Les numéros V2-089 et V2-125 n'existent plus : doublons, fondus dans V2-009 et V2-008. Dans les tables, `A/` veut dire `app/src/main/java/com/pocketstudio/app/`. Un « ? » devant un fichier : cause supposée, pas lue. Les preuves disent paquet/discussion, siège, numéro de geste. « Parent » : défaut connu qui ressemble, sans être le même.
 
 | N° | Paquet | Défaut | Preuve | Phrase d'acceptation | Fichiers probables |
 |---|---|---|---|---|---|
@@ -79,8 +80,8 @@ Dans les tables, `A/` veut dire `app/src/main/java/com/pocketstudio/app/`. Un «
 | V2-005 | 2 et 3 | « Vider la case · Annuler possible » : aucun « Annuler » sur les briques, et ailleurs il ne dit pas quelle case revient. | p2/d1 Ba #86-88, écran 86 ; p2/d1 Aa #77, écrans 78-80 ; parent C18-rythme-109 ; p3/d4 Hc #64, écran 65 ; proche de C18-rythme-109 | Je vide une case : un « Annuler » est là, sur le même écran, et nomme la case. | A/live/LiveCellMenu.kt:132 ; A/rhythm/RhythmViewModel.kt:13211 ; A/rhythm/RhythmViewModel.kt:13216 ; A/rhythm/RhythmViewModel.kt:11351 |
 | V2-006 | 2 | Dans « Partager », glisser depuis le bas ne fait rien : le bloc M4A/WAV est fixe et rien ne le dit. | p2/d1 Ab #51-56, #64, écrans 50, 51, 56 ; p2/d1 Ab écran 95 ; p2/d1 Ae #110-111 | Je glisse depuis le bas de « Partager » : la page descend jusqu'à la vidéo. | A/export/ShareSheet.kt:745 ; A/export/ShareSheet.kt:679 |
 | V2-007 | 2 | J'ajoute le refrain : la page saute, la partie ajoutée est hors de vue et rien ne le dit. | p2/d1 Ab #48, écrans 43, 48 | J'ajoute une partie : je la vois dans le morceau, ou un message la nomme. | A/session/SessionScreen.kt:788 |
-| V2-008 | 2 | « Sur quel pad ? » s'ouvre sous le bord : seul un filet des boutons dépasse. | p2/d1 Ad #26, écrans 26, 43, 108 ; « le panneau ne défile pas » = banc (glissés refusés) ; p2/d1 Ad #37, #47, #114, écrans 36-38 | Je touche « Sur un pad » : les pads à choisir sont visibles en entier. | A/remix/WorkshopScreen.kt:200 ; A/remix/WorkshopScreen.kt:238 ; A/remix/WorkshopDock.kt:115 |
-| V2-009 | 2 | Mettre un solo fait descendre toute la liste : mon toucher suivant tombe à côté. | p2/d1 Ae #68-69, écrans 68-69 (y 737 → 815) | Je mets un solo : les boutons des pistes restent en place. | A/ui/PlayStrip.kt:560 |
+| V2-008 | 2 et 3 | « Sur quel pad ? » s'ouvre sous le bord : seul un filet des boutons dépasse. | p2/d1 Ad #26, écrans 26, 43, 108 ; « le panneau ne défile pas » = banc (glissés refusés) ; p2/d1 Ad #37, #47, #114 (voir aussi V2-090) ; p3/d2 Cf C/f #64, écran 64 ; p3/d5 Id #21, écran 21 | Je touche « Sur un pad » : les pads à choisir sont visibles en entier. | A/remix/WorkshopScreen.kt:200 ; A/remix/WorkshopScreen.kt:238 ; A/remix/WorkshopDock.kt:115 ; A/remix/WorkshopDock.kt:120 |
+| V2-009 | 2 | Mettre un solo fait descendre toute la liste : mon toucher suivant tombe à côté. | p2/d1 Ae #68-69, écrans 68-69 (y 737 → 815) ; p2/d4 Hf #39, écran 40 | Je mets un solo : les boutons des pistes restent en place. | A/ui/PlayStrip.kt:560 ; A/ui/UnderTopBar.kt:77 ; A/ui/PlayStrip.kt:546 |
 | V2-010 | 2 et 3 | « Tout remettre à la normale » laisse la « Sortie » à +5 et annonce que les volumes sont remis. | p2/d1 Af #63-64, écran 64 ; Project.kt:805 exclut la Sortie ; p3/d5 Ie #34, écrans 34 et 46 ; atStartVolumes saute la Sortie (MASTER) | Je touche « Tout remettre à la normale » : la « Sortie » revient aussi, ou l'appli dit qu'elle n'est pas touchée. | A/rhythm/RhythmViewModel.kt:9036 ; A/rhythm/RhythmViewModel.kt:9041 ; project-model/src/main/…/Project.kt:805 ; A/mixer/SimpleMix.kt:241 |
 | V2-011 | 2 | Je choisis un son pour une case du Live : il part dans une nouvelle colonne « Audio 1 », ma case reste vide. | p2/d1 Ba #15-18, écran 18 | Je pose un son dans une case : il est dans cette case, ou l'appli me dit où il va. | A/rhythm/RhythmViewModel.kt:5928 |
 | V2-012 | 2 | Pendant la prise dans une case du Live, la grille cache la case qu'il faut retoucher pour finir. | p2/d1 Ba #81, écran 82 | Pendant ma prise, la case que j'enregistre reste visible. | A/live/LiveCellMenu.kt:190 ; ? A/live/LiveScreen.kt:994 |
@@ -160,7 +161,6 @@ Dans les tables, `A/` veut dire `app/src/main/java/com/pocketstudio/app/`. Un «
 | V2-086 | 2 | ▶ « Morceau » ne joue que la boucle A, sans expliquer pourquoi. | p2/d4 He #13, écran 14 | Je touche ▶ « Morceau » et je sais ce qui joue. | ? A/ui/PlayStrip.kt |
 | V2-087 | 2 | Après l'envoi, le choix du volume visé n'est plus visible. | p2/d4 He #44, écrans 45, 47 et 48 | Je retrouve le choix du volume avant un second envoi. | A/mixer/MasterLoudness.kt:267 ; ? A/export/ShareSheet.kt |
 | V2-088 | 2 | Après « Descendre », la fiche montre l'autre partie : un second appui annule le premier. | p2/d4 Hf #34, écrans 35 et 36 | Je touche deux fois « Descendre » et ma partie descend de deux places. | A/session/SessionScreen.kt:594 ; A/session/PartSheet.kt:383 |
-| V2-089 | 2 | Le bandeau « solo » pousse les pistes : un second toucher au même endroit met une autre piste en solo. | p2/d4 Hf #39, écran 40 | Je touche deux fois le casque et le solo s'enlève. | A/ui/UnderTopBar.kt:77 ; A/ui/PlayStrip.kt:546 |
 | V2-090 | 2 et 3 | Dans « Découper la chanson », les boutons qui envoient le bout choisi sont cachés sous le bas de l'écran | p2/d5 Ia #41, écran 42 ; p2/d5 Ic #12, écrans 13 et 14 ; p3/d2 Cf C/f #57, écran 57 ; p3/d2 Dc D/c #8, écrans 8 et 56 | Je vois « Sur un pad », « Dans le morceau » et « Dans le Live » sans faire défiler dès qu'un bout est choisi | A/remix/CutScreen.kt:1059 ; A/remix/CutScreen.kt:1063 ; A/remix/CutScreen.kt:1064 ; A/remix/CutScreen.kt:1072 |
 | V2-091 | 2 et 3 | Le retour depuis « Changer le son » ferme aussi les réglages du pad | p2/d5 Ib #31, écran 32 ; p3/d2 Da D/a #9, écran 9 ; parent de V1-104 | Je reviens de « Changer le son » et je retrouve les réglages du même pad | A/padlive/PadModes.kt:111 ; ? A/ui/AppRoot.kt ; ? A/padlive/PadLiveScreen.kt |
 | V2-092 | 2 | « Mettre dans mon projet » ne propose pas de créer un nouveau morceau pour la chanson | p2/d5 Ic #26, écrans 27 et 65 | Je choisis entre le morceau ouvert et un nouveau morceau quand j'envoie une chanson | A/remix/SongImportSheet.kt:47 ; A/ui/AppRoot.kt:1729 |
@@ -176,7 +176,7 @@ Dans les tables, `A/` veut dire `app/src/main/java/com/pocketstudio/app/`. Un «
 | V2-102 | 2 et 3 | En paysage, le panneau replié du tuto cache une grande partie de la grille à remplir | p2/d5 Jf #28, écrans 28 et 171 ; p3/d5 Jc #9, écrans 9 et 122 | Je vois en paysage les cases à remplir au-dessus du panneau replié | ? A/tuto/TutoPanel.kt:890 ; A/tuto/TutoPanel.kt:933 ; A/tuto/TutoPanel.kt:1695 |
 | V2-103 | 2 | « Réussi » s'affiche avant que tous les coups demandés soient décalés | p2/d5 Jf #119, écrans 119 et 121 | Je lis « Réussi » seulement quand chaque coup demandé est décalé | project-model/src/main/…/tuto/TutoChecks.kt:1055 |
 | V2-104 | 2 | La consigne demande Ré2, mais les pointillés sont sur Ré1 | p2/d5 Jf #172, écran 172 | Je vois les pointillés sur la note que la consigne nomme | A/tuto/TutoController.kt:542 ; A/ui/AppRoot.kt:2562 ; ? project-model/src/main/…/tuto/TutoChecks.kt |
-| V2-105 | 3 | Pendant la boucle de « cette partie », toucher ▶ « le morceau » arrête tout quand le morceau est encore vide, sans le dire | p3/d1 Aa #39, écran 39 | Je touche « le morceau » alors qu’il est vide : un message me dit d’y poser une partie, et la boucle continue. | ? A/ui/PlayStrip.kt ; ? A/ui/TopBar.kt |
+| V2-105 | 3 | Pendant la boucle de « cette partie », toucher « le morceau » (il montre ■) arrête tout quand le morceau est encore vide, sans le dire | p3/d1 Aa #39, écrans 39 et 40 | Je touche « le morceau » alors qu’il est vide : un message me dit d’y poser une partie, et la boucle continue. | ? A/ui/PlayStrip.kt ; ? A/ui/TopBar.kt |
 | V2-106 | 3 | « Nouvelle partie vide » crée une partie qui n’entre pas dans le morceau, sans un mot | p3/d1 Aa #55, écran 61 | Je touche « Nouvelle partie vide » : la partie est posée dans le morceau, ou un message me dit comment l’y ajouter. | A/ui/TopBar.kt:758 ; A/ui/AppRoot.kt:5365 ; A/session/SessionScreen.kt:803 |
 | V2-107 | 3 | Le ⋮ d’un groupe replié ouvre les réglages du premier bout seulement : 16 mesures demandées, la partie en fait 17 | p3/d1 Aa #66, écran 68 | J’ouvre le ⋮ d’un groupe replié : la fiche dit quel bout elle règle, ou règle tout le groupe. | A/session/SessionScreen.kt:1127 ; A/session/PartSheet.kt:362 |
 | V2-108 | 3 | Je cherche « neuro » pour la caisse claire : le seul son proposé est un kick | p3/d1 Aa #18, écran 19 | Je cherche un son pour la caisse claire : les caisses claires viennent d’abord, ou l’appli dit que le résultat est d’une autre famille. | A/library/SoundShelfBrowser.kt:314 ; A/library/SoundShelfBrowser.kt:430 |
@@ -196,7 +196,6 @@ Dans les tables, `A/` veut dire `app/src/main/java/com/pocketstudio/app/`. Un «
 | V2-122 | 3 | Quand je ferme une famille de styles, son extrait continue sans bouton d'arrêt visible. | p3/d2 Cc C/c #8-9, écran 8 | Je ferme la famille et l'extrait s'arrête, ou un bouton ■ reste à l'écran. | ? A/library/WizardScreen.kt:392 |
 | V2-123 | 3 | Après l'import d'un fichier MIDI, rien ne dit où les notes sont allées. | p3/d2 Cd C/d #63-64, écrans 64, 78 et 79 | J'importe un fichier MIDI et je lis combien de notes sont entrées et sur quelle piste. | A/rhythm/RhythmViewModel.kt:12893-12924 ; project-model/src/main/…/MidiFile.kt:335 |
 | V2-124 | 3 | Un bout est marqué « A » ou « Pad 5 » alors qu'il sert dans un autre morceau. | p3/d2 Cf C/f #84, écrans 35, 61, 71 et 84 ; p3/d5 Id #84, écran 84 | Je lis où sert le bout dans le morceau ouvert, ou le nom de l'autre morceau. | A/remix/WorkshopPieceSheet.kt:135 ; 237-243 ; A/remix/WorkshopScreen.kt:283 |
-| V2-125 | 3 | Après « Sur un pad », je vois la question « Sur quel pad ? » mais pas les pads, cachés dessous. | p3/d2 Cf C/f #64, écran 64 ; p3/d5 Id #21, écran 21 | Je touche « Sur un pad » et les pads à choisir sont sous mes yeux. | A/remix/WorkshopDock.kt:120 ; 195-200 ; A/remix/WorkshopDock.kt:198 |
 | V2-126 | 3 | Quand les effets sont ouverts, les 16 pads perdent leur nom : juste une note ♪. | p3/d2 Da D/a #69, écrans 69 et 74 à 76 | J'ouvre les effets et je lis encore le nom de chaque pad. | ? A/padlive/PadLiveScreen.kt:419 ; 462 |
 | V2-127 | 3 | Le double toucher sur un point de la courbe efface le point d'à côté. | p3/d2 Dd D/d #30 et #37, écran 38 | Je touche deux fois un point et c'est ce point qui disparaît. | A/mixer/AutomationCard.kt:924 ; 938-945 |
 | V2-128 | 3 | Pendant la lecture, la courbe revient seule à l'endroit joué. | p3/d2 Dd D/d #91, écran 92 | Je déplace la courbe pendant la lecture et elle reste où je l'ai mise. | A/mixer/AutomationCard.kt:634-639 |
@@ -223,7 +222,7 @@ Dans les tables, `A/` veut dire `app/src/main/java/com/pocketstudio/app/`. Un «
 | V2-149 | 3 | Téléphone couché, la barre de partie pousse la grille des pas hors de l’écran. | p3/d4 Ha #53, écran 54 | Couché, j’ouvre la batterie : je vois la grille des pas sans défiler. | ? A/rhythm/RhythmScreen.kt |
 | V2-150 | 3 | « 1/4 » touché sur la mesure 4 change aussi la mesure 3, alors que « Vider » ne vise que la mesure affichée. | p3/d4 Hc #36, écrans 38 et 41 ; code relu ; ↶ le rend | Je remplis la mesure affichée : les autres ne changent pas, ou le bouton dit qu’il remplit tout. | A/rhythm/RhythmViewModel.kt:11514-11517 ; project-model/src/main/…/Project.kt:323 ; A/rhythm/RhythmScreen.kt:1262-1277 |
 | V2-151 | 3 | Dans l'assistant, « Supprimer » efface un pack de sons d'un coup, sans question ni « Annuler » | p3/d5 Ia #22, écrans 22-23 et 60 ; un pack se retélécharge, donc pas grave | Je touche « Supprimer » sur un pack dans l'assistant : l'appli me demande de confirmer, comme dans la Bibliothèque. | A/library/WizardScreen.kt:451 ; A/library/WizardScreen.kt:609 ; A/library/LibraryScreen.kt:544 |
-| V2-152 | 3 | Après « ▲ octave », mes notes sortent de la grille visible et rien ne me dit où elles sont | p3/d5 Ib #42, écran 45 | Je touche « ▲ octave » : la grille se déplace et mes notes restent sous mes yeux. | A/synth/PianoRoll.kt:742 ; A/synth/PianoRoll.kt:743 |
+| V2-152 | 3 | Après « ▲ octave », mes notes sortent de la grille visible et rien ne me dit où elles sont | p3/d5 Ib #42, écran 45 (vu à l'image), non revu | Je touche « ▲ octave » : la grille se déplace et mes notes restent sous mes yeux. | A/synth/PianoRoll.kt:742 ; A/synth/PianoRoll.kt:743 |
 | V2-153 | 3 | Guide ouvert, la ligne du temps montre une seule piste, les boutons de zoom posés dessus | p3/d5 If #43, écrans 43 et 76 | J'ouvre la ligne du temps avec le Guide : je vois au moins trois pistes, sans bouton posé dessus. | A/session/TimelineScreen.kt:856 |
 | V2-154 | 3 | « Montre-moi » pose le doigt à côté, le vrai bouton est caché sous le panneau | p3/d5 Jc #114, écrans 6, 23 et 114 | Je touche « Montre-moi » : le doigt fait le geste sur le bon bouton, et je le vois. | A/ui/AppRoot.kt:2513 ; A/ui/AppRoot.kt:4652 |
 | V2-155 | 3 | « Montre-moi : l'appli l'écrit pour toi », mais la ligne s'efface et l'étape reste à faire | p3/d5 Jd #70, écrans 71, 72 et 77 | Je touche « Montre-moi » sur la ligne acide : elle reste écrite, ou le texte dit que c'est à moi de l'écrire. | project-model/src/main/resources/tutos/acid_techno.json:132 ; A/tuto/TutoController.kt:105 |
@@ -343,7 +342,7 @@ Mêmes conventions qu'à la section 4.
 | V2-262 | 2 | Le conseil du Live couvre la grille. | p2/d4 Hc #35, écran 35 | Je lis le conseil sans qu'il cache mes cases. | ? A/live/LiveScreen.kt |
 | V2-263 | 2 | « Arrêter » et « Tout arrêter » se chevauchent. | p2/d4 Hc #16, écran 16 | Les deux boutons sont séparés. | ? A/live/LiveScreen.kt:1769 |
 | V2-264 | 2 | La lettre « A » d'une scène est rognée. | p2/d4 Hc #35, écrans 35 et 65 ; p2/d4 Hf #14, écrans 15 et 37 | Je lis la lettre en entier. | ? A/live/LiveScreen.kt ; ? A/session/SessionScreen.kt |
-| V2-265 | 2 | Le message « Nouveau son » couvre le dossier et le titre. | p2/d4 He #21, écrans 21 et 58 | Le message ne cache pas ce que je lis. | A/ui/AppRoot.kt:5691 |
+| V2-265 | 2 | Le message « Nouveau son » couvre le dossier et le titre. | p2/d4 He #21, écrans 21 et 57 | Le message ne cache pas ce que je lis. | A/ui/AppRoot.kt:5691 |
 | V2-266 | 2 | « ne joue plus dans D · Break » : je ne sais pas si je l'ai voulu ni comment revenir. | p2/d4 Hf #20, écrans 21 et 22 | Le message dit ce qui a changé et comment revenir. | A/rhythm/RhythmViewModel.kt:3875 |
 | V2-267 | 2 | Le bouton « Annuler » de la séparation descend juste au moment où je veux le toucher | p2/d5 Ia #18, écrans 19 et 22 | Je touche « Annuler » pendant la séparation, au même endroit du début à la fin, et elle s'arrête du premier coup | ? A/remix/RemixScreen.kt:800 |
 | V2-268 | 2 et 3 | Le titre des briques du Live est coupé | p2/d5 Ia #52, écran 53 ; p2/d5 Ib #38, écran 39 ; p3/d2 De D/e #85, écran 85 (image) ; p3/d3 Fb #8, écran 8 (voisin T17-67 : titre absent) | Je lis le titre des briques en entier, dans toutes les langues | A/live/LiveScreen.kt:718 ; A/live/LiveScreen.kt:1059-1062 ; ? A/live/LiveScreen.kt:705 |
@@ -828,21 +827,21 @@ Poids : A essentielle, B courante, C rare. « Ce que dit la note la plus basse �
 
 ### À redonner à une vague suivante
 
-Ces fonctions ont été rencontrées en vague 2 sans pouvoir être jugées. **Aucune n'est comptée bonne sur ces passages.** La colonne « Notes ailleurs » dit combien de notes valables les vagues 1 et 2 lui donnent par d'autres sièges.
+Ces fonctions ont été rencontrées en vague 2 sans pouvoir être jugées. **Aucune n'est comptée bonne sur ces passages.** La colonne « Notes comptées » donne le nombre de notes que le cumul des vagues 1 et 2 retient pour la fonction, et son verdict s'il existe.
 
-| Fonction | Siège | Pourquoi elle n'est pas jugée | Notes ailleurs | Pour la juger |
+| Fonction | Siège | Pourquoi elle n'est pas jugée | Notes comptées | Pour la juger |
 |---|---|---|---|---|
-| LIV-088, LIV-090 | p2/d1 Ac, p3/d1 Ad | banc : REC hors du pouce, donc aucune performance gardée | 0 | siège à deux mains, ou performance déjà gardée |
-| LIV-089 | p2/d1 Ac, p3/d1 Ad | même cause, jamais cherchée vraiment | 2, à améliorer | idem |
+| LIV-088, LIV-090 | p2/d1 Ac, p3/d1 Ad | banc : REC hors du pouce, donc aucune performance gardée | 1 | siège à deux mains, ou performance déjà gardée |
+| LIV-089 | p2/d1 Ac, p3/d1 Ad | même cause, jamais cherchée vraiment | 3, à améliorer | idem |
 | ACC-064 | p2/d1 Ae | banc : « tout couper » vu, hors du pouce | 0 | siège à deux mains |
-| LIV-011 | p2/d1 Ba | banc : REC hors du pouce | 2, à améliorer | siège à deux mains |
+| LIV-011 | p2/d1 Ba | banc : REC hors du pouce | 3, bonne | siège à deux mains |
 | LIV-016 | p2/d1 Ba | prise REC jamais lancée, donc question de sortie jamais vue | 1 | siège à deux mains |
-| LIV-069 | p2/d5 Ib | banc : ▶ du haut hors du pouce | 0 | siège à deux mains |
-| LIV-073 | p2/d5 Ib, p3/d3 Ef | banc : choix du pack hors du pouce | 2, à améliorer | siège à deux mains |
-| RYT-087, RYT-091 | p3/d3 Ea | banc : tuiles et onglets hors du pouce | 1 chacune | siège à deux mains |
-| SYN-040, SYN-041 | p3/d1 Ba | banc : « ♪ Son » hors du pouce, refusé deux fois | 1 chacune | siège à deux mains |
-| TUT-082 | p3/d4 He | banc : « Moyen » hors du pouce, un seul essai | 2, bonne | rien d'urgent |
-| LIV-053 | p3/d3 Ef | micro introuvable sur un pad vide (appli, connu V1-019) et catégories hors du pouce | 2, à améliorer | après la réparation de V1-019 |
+| LIV-069 | p2/d5 Ib | banc : ▶ du haut hors du pouce | 1 | siège à deux mains |
+| LIV-073 | p2/d5 Ib, p3/d3 Ef | banc : choix du pack hors du pouce | 4, à améliorer | siège à deux mains |
+| RYT-087, RYT-091 | p3/d3 Ea | banc : tuiles et onglets hors du pouce | 2, à améliorer | siège à deux mains |
+| SYN-040, SYN-041 | p3/d1 Ba | banc : « ♪ Son » hors du pouce, refusé deux fois | 1 | siège à deux mains |
+| TUT-082 | p3/d4 He | banc : « Moyen » hors du pouce, un seul essai | 4, bonne | rien d'urgent |
+| LIV-053 | p3/d3 Ef | micro introuvable sur un pad vide (appli, connu V1-019) et catégories hors du pouce | 4, à améliorer | après la réparation de V1-019 |
 | RYT-042 | p2/d1 Be, p2/d4 Gb | banc : le sélecteur ne propose aucun fichier son | 0 | fichier son posé d'avance dans le sélecteur |
 | RYT-045 | p2/d1 Be | banc : aucun pack .zip proposé | 0 | pack .zip posé d'avance |
 | SYN-106 | p3/d3 Eb | banc : aucun fichier son proposé | 0 | fichier son posé d'avance |
@@ -851,20 +850,20 @@ Ces fonctions ont été rencontrées en vague 2 sans pouvoir être jugées. **Au
 | RYT-094 | p2/d4 Ga | banc : téléchargement fini avant de pouvoir annuler | 0 | téléchargement ralenti au banc |
 | RYT-095 | p2/d4 Ga | prérequis probable : le pack du style était déjà installé | 1 | projet dont le style n'a pas son pack |
 | REM-118 | p3/d5 Ic | banc : le début de la plage choisie se perd (`exportFinish` pas transmis) | 2, à améliorer, dont celle d'Ic à ne pas croire | banc réparé, ou téléphone |
-| MOR-019, MOR-058, MOR-069 | p3/d2 De, p3/d5 If, p2/d4 Hf | banc : pas d'« appui long puis glisser » d'un seul trait | MOR-058 : 2 ; les autres : 0 | geste à ajouter au banc |
+| MOR-019, MOR-058, MOR-069 | p3/d2 De, p3/d5 If, p2/d4 Hf | banc : pas d'« appui long puis glisser » d'un seul trait | MOR-019 : 0 ; MOR-058 : 2, à améliorer ; MOR-069 : 0 | geste à ajouter au banc |
 | REM-084 | p2/d3 Ee | appui long seul, jamais suivi du glissé | 1 | idem |
 | SYN-128 | p3/d2 Cd | appareil sans MIDI | 0 | téléphone et clavier MIDI |
 | ACC-059 | p2/d2 Ca | tempo tapé : le banc ne tient pas le temps entre deux touchers | 0 | téléphone |
 | MOR-129 | p2/d2 Cf | spectre vide, son factice du banc | 0 | téléphone |
 | MOR-098 | p2/d2 Da, p3/d4 Gc | écoute pendant l'appui : ne se voit pas | 0 | à l'oreille |
-| LIV-029, LIV-033, LIV-037 | p3/d3 Fa | se jugent à l'oreille | 0 | à l'oreille |
+| LIV-029, LIV-033, LIV-037 | p3/d3 Fa | se jugent à l'oreille | 1 | à l'oreille |
 | ACC-098 | p2/d4 Hd | la vibration ne se sent pas au banc | 0 | téléphone |
-| MOR-096 | p3/d3 Ed | cherchée dans sept endroits, jamais vue ; mode Pro pas essayé | 3, à améliorer | rien d'urgent |
+| MOR-096 | p3/d3 Ed | cherchée dans sept endroits, jamais vue ; mode Pro pas essayé | 5, à améliorer | rien d'urgent |
 | REM-072 | p2/d1 Bf | bouton de coupe pas trouvé en 25 gestes | 1 | un siège neuf |
-| REM-015 | p3/d5 Id | suppression refusée (chanson utilisée ailleurs), aboutie jamais vue | 1 | chanson qui ne sert à aucun morceau |
-| SYN-089, SYN-090 | p2/d3 Ec, p2/d3 Ga | pas trouvées, alors qu'elles existent tout en bas de la page Notes | 1 chacune | un siège neuf |
-| SYN-095, SYN-097 | p2/d3 Ec | siège clos avant ; Ga le remplace | SYN-097 : 2, bonne ; SYN-095 : 1 | rien d'urgent |
-| ACC-021 | p3/d5 Ia | un projet existait déjà | 4, à améliorer | rien d'urgent |
+| REM-015 | p3/d5 Id | suppression refusée (chanson utilisée ailleurs), aboutie jamais vue | 2, à améliorer | chanson qui ne sert à aucun morceau |
+| SYN-089, SYN-090 | p2/d3 Ec, p2/d3 Ga | pas trouvées, alors qu'elles existent tout en bas de la page Notes | 1 | un siège neuf |
+| SYN-095, SYN-097 | p2/d3 Ec | siège clos avant ; Ga le remplace | SYN-095 : 1 ; SYN-097 : 4, bonne | rien d'urgent |
+| ACC-021 | p3/d5 Ia | un projet existait déjà | 7, à améliorer | rien d'urgent |
 
 Quatre familles de causes suffisent à expliquer presque tout : le pouce, le sélecteur vide, l'appui long suivi d'un glissé, et l'oreille. Les trois premières sont des limites du banc : les lever vaut mieux qu'ouvrir de nouveaux sièges sur ces fonctions.
 
@@ -1161,7 +1160,7 @@ Le synthé a la moins bonne note de mission : 0 réussie sur 17. Une partie vien
 
 | Doute | Verdict | Preuve |
 |---|---|---|
-| d1 Ab, Bd : sélecteur de fichiers vide | **banc**, mais chez un autre siège | Le sélecteur vide se voit chez Be #39-40, ni chez Ab ni chez Bd. |
+| d1 Ab, Bd : sélecteur de fichiers vide | **banc**, mais chez un autre siège | Le sélecteur vide se voit chez Be #39-40, pas chez Ab ni chez Bd. |
 | d1 Ab : « Spotify et club manquent » | juge, probable | Il ne lit que les fichiers partagés. |
 | d1 Bd : mission de synthé | juge | `seat-metrics.py:325-340`. |
 | d1 Bd #59-60 : « Compris » sans effet | banc | Il vise le plus petit élément (`ScreenText.kt:538-606`). |
@@ -1255,7 +1254,7 @@ Le synthé a la moins bonne note de mission : 0 réussie sur 17. Une partie vien
 
 ## 14. Ce qui n'est pas vert
 
-- Les 3 graves neufs, 156 gênes et 281 détails : rien n'est réparé, ce tri ne corrige pas.
+- Les 3 graves neufs, 154 gênes et 281 détails : rien n'est réparé, ce tri ne corrige pas.
 - 377 fonctions pas jugées sur 521 touchées en vague 2 ; 346 sur 594 avec la vague 1.
 - Les gênes et les détails n'ont pas été rejoués : ils tiennent sur l'écran du siège.
 - Un « ? » devant un fichier veut dire que la cause est supposée, pas lue.

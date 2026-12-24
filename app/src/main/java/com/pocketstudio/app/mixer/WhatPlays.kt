@@ -273,7 +273,9 @@ private fun describe(a: Acting, channels: List<com.pocketstudio.model.Channel>, 
         val l = a.layer
         val notes = listOfNotNull(
             tr("Joue les notes de la piste avec un autre son : %s.", l.sound.label),
-            tr("Transposée de %s demi-tons.", com.pocketstudio.model.Layers.signedSemitones(l.transpose)).takeIf { l.transpose != 0 },
+            trCount(
+                kotlin.math.abs(l.transpose), "Transposée de %s demi-ton.", "Transposée de %s demi-tons.", com.pocketstudio.model.Layers.signedSemitones(l.transpose),
+            ).takeIf { l.transpose != 0 },
             tr("Ses effets : %s.", l.inserts.joinToString(", ") { ins -> val e = ins.effect; tr(e.label) }).takeIf { l.inserts.isNotEmpty() },
             tr("Coupée pour l'instant.").takeIf { l.mute },
         )

@@ -50,6 +50,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -67,6 +68,8 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.zIndex
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -373,7 +376,8 @@ fun CutScreen(
             return
         }
         if (mode == AutoCut.Bars && !model.hasGrid) return autoCut(mode)
-        val back = model.single && model.cutYet && model.auto == mode
+        // C18-remix-152: no piece at all (the last one was taken back for « Un bout ») is nothing to come back to.
+        val back = model.single && model.cutYet && model.auto == mode && model.pieces.isNotEmpty()
         model.mode = mode
         if (!back) autoCut(mode) else note = stopText(mode, model.pieces.map { it.start until it.end }, ui.frames)
     }
@@ -407,6 +411,7 @@ fun CutScreen(
             // fixed rows left the curve 61 dp and no piece at all under a « rangés dans l'atelier » banner, with no chip to
             // say so. Up to 800 dp the column scrolls as on a short phone: a 140 dp curve, the tools, « ↓ N autres ».
             val tight = !wide && !model.single && maxHeight < 800.dp
+            val beside = maxWidth >= 440.dp
             // Tour 6, seat E c #17 (the round's blocker, pt-BR at 200 %) and B a #A5 (es, 100 %, phone): « Un bout » squeezed
             // « Inicio aquí », « Fin aquí » and « Escuchar el trozo » to their tops. The column always scrolls behind a fixed
             // curve, so the tools keep their full height; at a normal font they stay in view without a scroll.
@@ -438,10 +443,11 @@ fun CutScreen(
                   val scrolls = tight || scrollsAll
                   // Tour 9, R6 (audit remix 1215): with 8 pieces on a 640 dp phone, no piece was wholly in view and only a
                   // fade said more waited below. Where the column scrolls over its pieces, « ↓ N autres » counts them.
-                  // The chip floats over the column's bottom-end corner (no strip of its own, as ScrollHintBox's): a strip would
-                  // take the curve's bottom, where a left thumb chooses a piece (seat Ba-2, RemixLeftThumbSeatTest a7).
+                  // V1-044, V1-233: the chip sits right above the curve, at its end, over « Pince pour zoomer », which is only
+                  // read (beside it where the width allows): nothing to tick, to pull or to choose is ever under it (it was over the curve, then the ticks).
+                  // Where the curve starts under the column's bottom (a small phone in very large text), the chip stays in the column.
                   val hint = if (tight) remember(scroll) { PiecesBelow(scroll) } else null
-                  hint?.band = with(androidx.compose.ui.platform.LocalDensity.current) { 56.dp.toPx() }
+                  var pinch by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
                   @Composable
                   fun column() = Column(if (scrolls) Modifier.fillMaxSize().verticalScroll(scroll) else Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     // The stem chips stay on top in « Phrases » (over the pieces' list that scrolls below) and in « Un bout »
@@ -461,7 +467,8 @@ fun CutScreen(
                         // « Un bout » numbers its bars on the curve's ruler: no « Mes. 3 à 8 » above it.
                         if (model.single) Spacer(Modifier.weight(1f))
                         else SectionLabel(shownPart(model, view), modifier = Modifier.weight(1f).testTag("cut_part"))
-                        Text(tr("Pince pour zoomer"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary, maxLines = 1, softWrap = false)
+                        Text(tr("Pince pour zoomer"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary, maxLines = 1, softWrap = false,
+                            modifier = Modifier.onGloballyPositioned { pinch = said.at(it) }.then(if (hint?.shown == true && !beside) Modifier.unseen() else Modifier))
                     }
                     // « Un bout »: no list of pieces, the curve takes the room (taller bars to grab).
                     val zoom = when {
@@ -479,10 +486,7 @@ fun CutScreen(
                         // the curve and its three buttons are in view together.
                         if (model.single && !bigText) AutoRow(model, finding, onUndo = ::takeBack, onAuto = { pick(it) })
                         if (model.single) { SpanRow(model, actions, work, heardLine, onSet = ::letGo); SpanUses(model, shelfNow, actions) } else {
-                            // Lot CODE-REMIX (v36), D1: the chip « ↓ N autres » knows where the tools are, to never sit on « Boucle ».
-                            androidx.compose.foundation.layout.Box(if (hint != null) Modifier.onGloballyPositioned { hint.tools = it; hint.recount() } else Modifier) {
-                                ToolRow(model, actions, heardLine) { note = it }
-                            }
+                            ToolRow(model, actions, heardLine) { note = it }
                             PieceList(model, actions, work, if (tight) Modifier.heightIn(max = 240.dp) else Modifier.weight(1f), hint)
                         }
                         // Tour 6, seat B a #A2 (a left thumb): in « Un bout » that fits without scrolling, « Voz / Batería /
@@ -499,7 +503,15 @@ fun CutScreen(
                   }
                   // Tour 6, R3 (seat B a, screen 28: « plus aucun outil listé »): something waits below, the bottom fades.
                   if (scrolls && scroll.canScrollForward) ScrollMore(Modifier.align(Alignment.BottomCenter))
-                  if (hint != null && hint.hidden > 0 && scroll.value == 0) PiecesBelowChip(hint, scope, Modifier.align(Alignment.BottomEnd).offset { androidx.compose.ui.unit.IntOffset(0, -hint.lift) }.padding(end = 12.dp, bottom = 8.dp))
+                  // No room for its 48 dp under the parts: no chip over them, the bottom's fade says more waits.
+                  val chipHeight = with(androidx.compose.ui.platform.LocalDensity.current) { 48.dp.toPx() }
+                  val room by remember(chipHeight) { derivedStateOf { said.chips.bottom + chipHeight <= minOf(said.curve.top, said.view.bottom) } }
+                  if (hint != null && hint.shown && (room || !bigText)) PiecesBelowChip(hint, scope, Modifier.layout { m, c ->
+                      val p = m.measure(c.copy(minWidth = 0, minHeight = 0))
+                      val x = (if (beside) (pinch.left - said.view.left).toInt() - 8.dp.roundToPx() else c.maxWidth) - p.width
+                      val y = minOf((said.curve.top - said.view.top).toInt() - 2.dp.roundToPx(), c.maxHeight) - p.height
+                      layout(c.maxWidth, c.maxHeight) { p.place(x, y) }
+                  })
                 }
                 if (wide) {
                     Row(Modifier.weight(1f).padding(start = 12.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -662,45 +674,54 @@ private class PiecesBelow(val scroll: androidx.compose.foundation.ScrollState) {
         private set
     var viewport: androidx.compose.ui.layout.LayoutCoordinates? = null
     val items = LinkedHashMap<Int, androidx.compose.ui.layout.LayoutCoordinates>()
-    /** The tools' row (« Couper ici » … « Boucle »), and how far the chip goes up so it never sits on it (lot CODE-REMIX, D1). */
-    var tools: androidx.compose.ui.layout.LayoutCoordinates? = null
-    var lift by mutableIntStateOf(0)
-        private set
-    /** The chip's band at the column's bottom (its 48 dp and 8 dp under it), in pixels. */
-    var band = 0f
+    /** The pieces' own list, which scrolls inside the column: its place and its scroll. */
+    var list: androidx.compose.ui.layout.LayoutCoordinates? = null
+    var inner: androidx.compose.foundation.ScrollState? = null
     private var first: Float? = null
 
+    /** The chip is on screen: pieces wait below, and the column is at its top. */
+    val shown by derivedStateOf { hidden > 0 && scroll.value == 0 }
+
+    /** V1-232: hidden is a piece less than half in sight, under the column's bottom or its own list's. */
     fun recount() {
         val v = viewport?.takeIf { it.isAttached } ?: return
+        fun top(c: androidx.compose.ui.layout.LayoutCoordinates) = v.localPositionOf(c, androidx.compose.ui.geometry.Offset.Zero).y
+        val bottom = minOf(v.size.height.toFloat(), list?.takeIf { it.isAttached }?.let { top(it) + it.size.height } ?: Float.MAX_VALUE)
         var n = 0
-        var top: Float? = null
+        var up: Float? = null
         for (c in items.values) {
             if (!c.isAttached) continue
-            val y = v.localPositionOf(c, androidx.compose.ui.geometry.Offset.Zero).y
-            if (y + c.size.height > v.size.height + 1f) {
-                n++
+            val y = top(c)
+            if (y + c.size.height > bottom + 1f) {
+                if (bottom - y < c.size.height / 2f) n++
                 val inList = y + scroll.value
-                if (top == null || inList < top) top = inList
+                if (up == null || inList < up) up = inList
             }
         }
-        first = top
+        first = up
         if (hidden != n) hidden = n
-        // Lot CODE-REMIX (v36), D1: on a 360 dp phone the tools came at the column's bottom, under the chip, which hid
-        // « Boucle ». Where the tools cross the chip's band, the chip goes up above them (onto the curve's corner).
-        val t = tools?.takeIf { it.isAttached }
-        val up = if (t == null) 0 else {
-            val y = v.localPositionOf(t, androidx.compose.ui.geometry.Offset.Zero).y
-            val h = v.size.height.toFloat()
-            if (y < h && y + t.size.height > h - band) (h - y).coerceAtMost(h - band).coerceAtLeast(0f).toInt() else 0
-        }
-        if (lift != up) lift = up
     }
 
     suspend fun next(margin: Float) {
+        val list = inner
+        if (scroll.maxValue == 0 && list != null) {
+            list.animateScrollTo((list.value + (this.list?.size?.height ?: 0) * 0.8f).toInt().coerceAtMost(list.maxValue))
+            return
+        }
         val target = (first?.minus(margin) ?: (scroll.value + (viewport?.size?.height ?: 0) * 0.8f)).toInt().coerceIn(0, scroll.maxValue)
         scroll.animateScrollTo(target)
     }
 }
+
+/** A 36 dp button that counts for its line of text: 8 dp of it lie over the margin above, 8 under. */
+private fun Modifier.overMargins() = layout { m, c ->
+    val p = m.measure(c.copy(minHeight = 0))
+    val over = 8.dp.roundToPx()
+    layout(p.width, p.height - 2 * over) { p.place(0, -over) }
+}.heightIn(min = 36.dp)
+
+/** Keeps its room, shows and says nothing. */
+private fun Modifier.unseen() = alpha(0f).clearAndSetSemantics {}
 
 /**
  * « ↓ 6 autres », as the lists' chip (rule 17 of docs/DESIGN.md), floating over the column's corner: a touch brings them up.
@@ -912,9 +933,13 @@ private fun ToolRow(model: CutModel, actions: StemBoardActions, line: HeardLine,
         Tool(Icons.Filled.Delete, tr("Enlever"), "cut_remove", modifier = Modifier.weight(1f)) { line.take(); actions.stop(); model.remove(); say() }
         Tool(Icons.Filled.Loop, tr("Boucle"), "cut_loop", modifier = Modifier.weight(1f)) {
             line.take()
+            val before = model.pieces.indices.map { model.selection(it) }
             val i = model.loop()
             val p = model.pieces.getOrNull(i)
-            if (p != null && p.loop) model.selection(i)?.let { actions.play(it, loop = true) } else actions.stop()
+            // C18-remix-131: what is heard goes on and turns round, even when the loop moved its ends; it was stopped.
+            if (p != null && p.loop) model.selection(i)?.let {
+                if (!CutVisits.loopHeard(actions, before.getOrNull(i) ?: it, it)) actions.play(it, loop = true)
+            } else actions.stop()
             say()
         }
     }
@@ -1109,7 +1134,8 @@ private fun PieceList(model: CutModel, actions: StemBoardActions, work: State<St
         // Tour 10, mo28: tiles 4 to 6 went on under « Phrases / Au temps » with nothing saying so; the list fades out
         // at its bottom edge while more pieces wait below (rule 17 of docs/DESIGN.md).
         val list = rememberScrollState()
-        Box(Modifier.fillMaxWidth()) {
+        hint?.inner = list
+        Box(Modifier.fillMaxWidth().then(if (hint != null) Modifier.onGloballyPositioned { hint.list = it; hint.recount() } else Modifier)) {
         Column(Modifier.fillMaxWidth().fadingVerticalEdges(list).verticalScroll(list), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             pieces.indices.chunked(3).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1195,19 +1221,27 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (model.single && hint) SpanHint()
-        else if (!model.single) Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                if (sels.isEmpty()) tr("Coche des bouts pour les mettre sur un pad ou une piste.")
-                else trCount(sels.size, "1 bout choisi · %2\$s au total", "%1\$d bouts choisis · %2\$s au total", sels.size, boardClock(model.chosenFrames).substringBefore('.')),
-                style = MaterialTheme.typography.titleSmall, color = if (sels.isEmpty()) Neon.TextSecondary else Neon.Cyan,
-                modifier = Modifier.weight(1f).testTag("cut_chosen"),
-            )
-            // CMA-10 (tour 6, Ba-3): with pieces chosen, nothing told how to take one back; « Retirer » unticks them
-            // (a tile's own tick still takes one back alone).
-            if (sels.isNotEmpty()) TextButton(
-                onClick = { model.chosen.toList().forEach(model::toggleChosen) },
-                modifier = Modifier.testTag("cut_unchoose"),
-            ) { Text(tr("Retirer"), color = Neon.Cyan) }
+        else if (!model.single) Box(contentAlignment = Alignment.CenterStart) {
+            // V1-073: the bar is as tall with nothing ticked as with every piece ticked: a tile stays where it was ticked.
+            // « Retirer » spreads over the bar's own margins, a line of text high for the bar: the curve keeps its room (a left
+            // thumb chooses a piece there, RemixLeftThumbSeatTest a7) and the touch still gets 48 dp (Compose widens it).
+            CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 36.dp) {
+                Column(Modifier.unseen()) { NothingChosen(Modifier) }
+                Row(Modifier.unseen(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(chosenText(maxOf(model.pieces.size, 2), model.pieces.sumOf { it.frames }), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                    TextButton(onClick = {}, enabled = false, modifier = Modifier.overMargins()) { Text(tr("Retirer")) }
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (sels.isEmpty()) NothingChosen(Modifier.weight(1f).testTag("cut_chosen"))
+                    else Text(chosenText(sels.size, model.chosenFrames), style = MaterialTheme.typography.titleSmall, color = Neon.Cyan, modifier = Modifier.weight(1f).testTag("cut_chosen"))
+                    // CMA-10 (tour 6, Ba-3): with pieces chosen, nothing told how to take one back; « Retirer » unticks them
+                    // (a tile's own tick still takes one back alone).
+                    if (sels.isNotEmpty()) TextButton(
+                        onClick = { model.chosen.toList().forEach(model::toggleChosen) },
+                        modifier = Modifier.overMargins().testTag("cut_unchoose"),
+                    ) { Text(tr("Retirer"), color = Neon.Cyan) }
+                }
+            }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val enabled = sels.isNotEmpty() && busy == null
@@ -1223,6 +1257,15 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
         }
     }
 }
+
+/** « 3 bouts choisis · 0:12 au total »; C18-remix-151: under a second, to the tenth (« 0:00 » said nothing was chosen). */
+private fun chosenText(count: Int, frames: Long): String =
+    trCount(count, "1 bout choisi · %2\$s au total", "%1\$d bouts choisis · %2\$s au total", count,
+        if (frames < BOARD_RATE) boardClock(frames.coerceAtLeast(BOARD_RATE / 10L)) else boardClock(frames).substringBefore('.'))
+
+@Composable
+private fun NothingChosen(modifier: Modifier) =
+    Text(tr("Coche des bouts pour les mettre sur un pad ou une piste."), style = MaterialTheme.typography.titleSmall, color = Neon.TextSecondary, modifier = modifier)
 
 /** « Un bout »'s instruction: on top of the curve at a normal font (tour 7, lot 2 D3), in the send bar otherwise. */
 @Composable

@@ -1,6 +1,8 @@
 # C18T-N9 : relecture neuve
 
-relu : 5f7c64593326215577141aad32cf4b18e2f0f5b0
+relu : 966896672bc2b9ef75a3cbfad6e7d6477860c183
+
+(Première relecture sur 5f7c6459, ci-dessous ; la fusion du relais a été relue ensuite par un second relecteur neuf, à la fin.)
 
 Je n'ai lancé aucun test ni Gradle. J'ai lu le code et, à la fin, les journaux de tests que l'équipe avait déjà produits (constat 1).
 
@@ -26,5 +28,13 @@ Je n'ai lancé aucun test ni Gradle. J'ai lu le code et, à la fin, les journaux
 6. **mineur** : `SoundLibraryViewModel.kt:1393`. Les sons choisis dans l'assistant ne sont pas marqués : en anglais, leur nom reste français sur le pad. Le brouillon ne cite que `AppRoot.kt`.
 7. **mineur** : le brouillon cite `docs/decisions/c18t-n9.md`, absent du commit relu, et `@VERIF@` reste à remplir.
 8. **mineur** : aucun test ne passe par `AppRoot` (`C18tN9NamesTest` refait lui-même la coupe à « · »), ni ne pose un nom marqué dans une case, une piste ou un pad live. Une régression là ne se verrait pas.
+
+## Seconde relecture neuve : la fusion 96689667 (520899ff + 9b5d195f)
+
+- Conflits (`LiveFx.kt:36-51`, `SongTimeline.kt:197-200`) : fusion automatique refaite et comparée, rien de perdu. Les quatre imports arrivés sont présents ; `isUnderWay` a, pour le passage du remix, la même condition que le côté arrivé, et y ajoute batterie, 303, voix et instruments. Les tests de `splitSongPart` des deux côtés sont là.
+- Fusions automatiques : les 10 fichiers du lot sont identiques avant et après ; les 14 `c18t_44.json` gardent leurs textes ; aucune clé en double dans un même catalogue (non cherché d'un fichier à l'autre).
+- Aucun marqueur de conflit, aucun lien symbolique.
+- Résultats lus sur le disque : modèle 2082 tests, 1 rouge ; appli 798 tests, 3 rouges, tous nommés au rapport. Leur caractère hérité repose sur le rapport, non rejoué.
+- Mineur, `c18t-n9-rapport.md:61` : les rouges n'étaient pas renommés à cet endroit. Fait depuis.
 
 Verdict : 0 bloquant, 0 grave

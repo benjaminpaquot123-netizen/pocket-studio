@@ -94,6 +94,20 @@ class C18tN3SonsHorsListeTest {
         assertTrue(old.exists())
     }
 
+    /** Deleted by the user beside a list read in part, its file stays: they know, nothing is « lost ». */
+    @Test
+    fun controlASoundIDeletedIsNotToldAsLost() {
+        val old = keep("Voix")
+        keep("Boucle")
+        index.writeText(index.readText().replace("\"id\":\"${old.nameWithoutExtension}\"", "\"id\":\"../x\""))
+        assertNotNull(open())
+        MySoundLibrary.troubleRead()
+        val mine = MySoundLibrary.sounds.value.single()
+        runBlocking { MySoundLibrary.delete(app, mine.id) }
+        assertTrue("control: its file stays", File(dir, mine.file).exists())
+        assertNull(open())
+    }
+
     @Test
     fun controlAWholeListSaysNothing() {
         keep("Voix")

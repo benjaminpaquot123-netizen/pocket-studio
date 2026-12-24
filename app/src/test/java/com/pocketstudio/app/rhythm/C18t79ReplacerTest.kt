@@ -127,7 +127,8 @@ class C18t79ReplacerTest {
         vm.removeSongPart(0); idle(50)
         val was = vm.sessionUi.value
         assertEquals("the part removed finishes", 0, was.removed?.scene)
-        vm.toggleHit(0, 9); idle(50)
+        vm.renameProject("Autre nom"); idle(50)
+        assertEquals(was, vm.sessionUi.value)
         vm.undo(); idle(50)
         assertEquals(was, vm.sessionUi.value)
     }
@@ -239,7 +240,9 @@ class C18t79ReplacerTest {
         val two = song(2, listOf(0, 1))
         val vm = open(two.withVersionKept(SongVersion.BEFORE_TAKE, 1L).copy(song = List(4) { SongPart(it % 2) }))
         vm.setRecordTarget(RecordTarget(true, 1))
-        vm.restoreSongVersion(0)
+        idle()
+        assertEquals(1, vm.recordTarget.value.fromPart)
+        vm.restoreSongVersion(0); idle()
         assertEquals("from the start, as ▶", 0, vm.recordTarget.value.fromPart)
     }
 

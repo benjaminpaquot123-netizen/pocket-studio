@@ -40,6 +40,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.library.IndexState
 import com.pocketstudio.model.MultiInstruments
+import com.pocketstudio.model.i18n.percent
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.SectionLabel
@@ -140,9 +141,9 @@ fun RealInstruments(ui: RealInstrumentsUi, modifier: Modifier = Modifier) {
             val e = item.entry
             val subtitle = when (val st = item.state) {
                 is RealState.Missing -> tr("À télécharger : %s", st.sizeLabel)
-                is RealState.Downloading -> (st.progress * 100).roundToInt().let { percent ->
+                is RealState.Downloading -> (st.progress * 100).roundToInt().let { done ->
                     // In big letters the word has no room beside the stop button: the ring and the number say it.
-                    if (LocalDensity.current.fontScale > 1.5f) "$percent %" else tr("Téléchargement… %d %%", percent)
+                    if (LocalDensity.current.fontScale > 1.5f) percent(done) else tr("Téléchargement… %d %%", done)
                 }
                 is RealState.Ready -> if (st.loading) tr("Préparation…") else tr(e.description)
                 RealState.Unavailable -> tr("Bientôt disponible")
@@ -153,12 +154,14 @@ fun RealInstruments(ui: RealInstrumentsUi, modifier: Modifier = Modifier) {
                 title = tr(e.name), icon = iconOf(e.category), accent = Neon.Cyan, selected = item.selected,
                 onClick = {
                     when (item.state) {
-                        // C18-rythme-180: a second touch lets it come; its own button stops it.
-                        is RealState.Downloading, RealState.Unavailable, RealState.Checking, RealState.Offline -> Unit
-                        is RealState.Missing, is RealState.Ready -> {
+                        // C18-rythme-180: a second touch lets it come (its own button stops it), and gives it to a track without it.
+                        is RealState.Downloading -> if (!item.selected) ui.pick(e)
+                        RealState.Unavailable, RealState.Checking, RealState.Offline -> Unit
+                        is RealState.Missing -> {
                             asked = true
                             ui.pick(e)
                         }
+                        is RealState.Ready -> ui.pick(e)
                     }
                 },
                 subtitle = subtitle,

@@ -1,0 +1,15 @@
+Écran 52 (588x1278)
+texte « Añadir una pista » @ 160,51
+bouton (étincelles) «   Escríbeme una melodía » @ 294,126
+texte « Una pista Melodía con 4 compases ya escritos en la tonalidad de la canción. “Deshacer” la quita. » @ 294,207
+bouton (vagues) « Acid 303 El bajo chillón del acid house » @ 294,295
+texte « O una pista para que la rellenes tú, con el sonido adecuado: » @ 294,387
+bouton (éclair) « Melodía (lead) Un sonido agudo para una pequeña melodía » @ 294,478
+bouton (nuage) « Acordes (pad) Acordes sostenidos para el ambiente » @ 294,577
+bouton (vagues) « Bajo Las notas graves bajo la batería » @ 294,676
+bouton (vagues) « Bajo 808 El bajo del trap que se desliza de una nota a otra » @ 294,775
+bouton (points épars) « Arpegio Mantén un acorde: sus notas una a una » @ 294,874
+bouton (points épars) « Pluck / percusivo Un sonido corto que restalla » @ 294,973
+bouton (micro) «   Voz (micro): cantar o rapear sobre la canción » @ 294,1077
+texte « Pista vacía (sonido básico) » @ 294,1173
+texte « Cancelar » [coupé] @ 294,1255

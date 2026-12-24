@@ -1,0 +1,15 @@
+Écran 66 (900x1509)
+texte « Dodaj ścieżkę » @ 200,160
+bouton (étincelles) «   Napisz mi melodię » @ 450,235
+texte « Ścieżka Melodia z 4 taktami już napisanymi w tonacji utworu. Cofnij ją usuwa. » @ 445,302
+bouton (vagues) « Acid 303 Piszczący bas z acid house » @ 450,377
+texte « Albo ścieżka do samodzielnego wypełnienia, z odpowiednim dźwiękiem: » @ 450,469
+bouton (éclair) « Melodia (lead) Wysoki dźwięk do małej melodii » @ 450,560
+bouton (nuage) « Akordy (pad) Trzymane akordy dla klimatu » @ 450,659
+bouton (vagues) « Bas Niskie nuty pod perkusją » @ 450,758
+bouton (vagues) « Bas 808 Trapowy bas, który ślizga się z nuty na nutę » @ 450,857
+bouton (points épars) « Arpeggio Trzymaj akord: jego nuty jedna po drugiej » @ 450,956
+bouton (points épars) « Pluck / perkusyjny Krótki, strzelający dźwięk » @ 450,1055
+bouton (micro) «   Wokal (mikrofon): śpiewaj albo rapuj na utworze » @ 450,1153
+texte « Pusta ścieżka (podstawowy dźwięk) » @ 450,1243
+texte « Anuluj » @ 450,1333

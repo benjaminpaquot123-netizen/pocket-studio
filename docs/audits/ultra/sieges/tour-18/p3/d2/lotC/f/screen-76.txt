@@ -1,0 +1,6 @@
+Écran 76 (588x1278)
+texte « Rinomina » @ 371,807
+texte « Duplica » @ 371,879
+texte « Condividi il brano (.zip) » @ 371,951
+texte « Copia di prima dell'ultima sessione » @ 371,1023
+texte « Elimina » @ 371,1095

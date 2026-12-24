@@ -1,0 +1,76 @@
+Écran 110 (616x1371)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 150,42
+bouton « 专业 » @ 333,42
+bouton « A » ▾ @ 413,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+bouton « 96  BPM » @ 74,123
+bouton « ? » @ 571,123
+bouton « 温暖 Pad 夜色慢开 » [coupé] @ 82,205
+bouton « 音轨 2 808 » ⋮ @ 235,205
+icône ♪ « 音色 » @ 385,206
+bouton « 效果 » @ 518,206
+bouton + «  音轨 » [coupé] @ 593,206
+image ← @ 10,206
+image → @ 605,206
+texte « 段落：A » @ 71,275
+texte « 音轨的音色（所有音符都一样） » @ 201,342
+titre « 乐器 » @ 113,422
+bouton « ? » @ 161,422
+onglet (curseurs) « 合成器 » @ 119,486
+onglet (rond relié à des points) « Plaits » @ 278,486
+onglet (barres de son) « 采样 » @ 422,486
+onglet (touches de piano) « 真实乐器 » [coupé, sélectionné] @ 534,486
+titre « 真实乐器 » @ 109,545
+texte « 逐个音符录制。只需下载一次（建议用 Wi-Fi）；下载前，音轨先用合成器音色演奏。 » @ 308,610
+bouton (touches de piano) « 三角钢琴 待下载：11 MB » [coupé] @ 308,699
+icône ▶ @ 526,709
+image (touches de piano) @ 22,799
+dessin @ 308,760
+icône − @ 330,799
+icône + @ 484,799
+texte « 八度 4 » @ 407,799
+icône ⌄ @ 556,799
+texte «   键盘 » @ 87,799
+bouton « C » @ 44,925
+bouton @ 65,890
+bouton @ 85,925
+bouton @ 105,890
+bouton @ 126,925
+bouton @ 167,925
+bouton @ 186,890
+bouton @ 208,925
+bouton @ 227,890
+bouton @ 249,925
+bouton @ 267,890
+bouton @ 290,925
+bouton « C » @ 331,925
+bouton @ 349,890
+bouton @ 372,925
+bouton @ 389,890
+bouton @ 413,925
+bouton @ 454,925
+bouton @ 470,890
+bouton @ 495,925
+bouton @ 511,890
+bouton @ 536,925
+bouton @ 551,890
+bouton @ 574,925
+bouton (boussole) « 向导  · 时长和 8 小节网格 6 % » ⌃ [état « 已收起 »] @ 308,1075
+icône (dossier ouvert) « 歌曲 » @ 48,1151
+icône ↶ « 撤销 » @ 152,1151
+icône ↷ « 重做 » [désactivé] @ 249,1151
+bouton ▶ « 歌曲 » @ 347,1151
+texte « 96 速度 » @ 451,1151
+icône (trois points reliés) « 分享 » @ 554,1151
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » [sélectionné] @ 181,1251
+onglet (curseurs) « 混音 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « 音色已存入你的收藏：“我的声音 1”。 » @ 273,928
+texte « 知道了 » @ 525,985
+texte « ●  REC » @ 387,1341
+texte « ✎  记一笔 » @ 483,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 175,1341

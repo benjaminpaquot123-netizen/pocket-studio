@@ -1,0 +1,5 @@
+Écran 87 (588x1278)
+texte « Eliminare “Ma chanson préférée” e i suoi pezzi? » @ 294,528
+texte « I suoi pezzi lasciano il laboratorio; le sue tracce separate restano, un progetto le usa. Nulla sarà tolto dai tuoi progetti. » @ 294,645
+texte « Annulla » @ 369,762
+texte « Elimina » @ 495,762

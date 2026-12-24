@@ -1,0 +1,57 @@
+Écran 39 (540x1170)
+icône ✓ « Mon premier rythme Sauvegardé » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 151,114
+bouton « A » ▾ @ 333,114
+icône ● @ 408,114
+bouton ■ « cette partie » @ 487,114
+bouton « 120  BPM » @ 73,186
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 252,186
+bouton « ? » @ 495,186
+onglet « Voix Micro » [coupé] @ 61,258
+onglet « Remix Séparer » @ 176,258
+bouton « Synthé » ⋮ @ 329,258
+icône ♪ « Son » @ 468,258
+image ← @ 10,259
+image → @ 529,259
+texte « Partie : A » @ 67,321
+bouton « Clavier » @ 78,396
+bouton « Notes » [sélectionné] @ 203,396
+icône (poubelle et traits) «  Vider » @ 460,396
+texte « Régler le son de la piste ↓ » @ 170,483
+bouton ● «  Enregistrer ma mélodie » @ 150,576
+icône (chronomètre) «  1 » @ 338,576
+icône (horloge et flèche) [désactivé] @ 430,576
+bouton « ? » @ 500,576
+texte « − » @ 367,693
+texte « + » @ 454,693
+bouton « ⬚ Sélectionner » [coupé] @ 72,693
+bouton « Tout voir » @ 182,693
+texte «   Zoom » @ 292,693
+texte « − » [désactivé] @ 157,774
+icône « 1 mes. » ▾ @ 253,774
+texte « + » @ 349,774
+bouton « 1/16 » [coupé] @ 481,774
+texte « Boucle » @ 73,774
+texte «   Note » @ 429,774
+texte « En rythme 50 % » [coupé] @ 456,855
+bouton « Accords » @ 109,855
+bouton « Basse en fantôme » @ 296,855
+texte « mes. » [coupé] @ 69,909
+bouton « 1 » [coupé] @ 297,909
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 124,954
+icône ↷ « Rétablir » @ 175,954
+bouton ■ « le morceau » @ 243,954
+texte « 120 Tempo » @ 333,954
+icône (trois points reliés) « Partager » @ 406,954
+icône (boussole) « Guide 26 % » [état « replié »] @ 483,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

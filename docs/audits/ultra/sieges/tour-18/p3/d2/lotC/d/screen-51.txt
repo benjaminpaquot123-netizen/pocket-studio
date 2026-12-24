@@ -1,0 +1,82 @@
+Écran 51 (540x1170)
+icône ✓ « Mon premier rythme Sauvegardé » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 151,114
+bouton « A » ▾ @ 333,114
+icône ● @ 408,114
+bouton ■ « cette partie » @ 487,114
+bouton « 120  BPM » @ 73,186
+icône (flèches en boucle) « A en boucle mes. 3/4 » [désactivé] @ 252,186
+bouton « ? » @ 495,186
+onglet « Voix Micro » [coupé] @ 34,258
+onglet « Remix Séparer » @ 121,258
+bouton « Basse ronde » ⋮ @ 302,258
+icône ♪ « Son » @ 468,258
+image ← @ 10,259
+image → @ 529,259
+texte « Partie : A » @ 67,321
+bouton « ✏ Dessiner » [sélectionné] @ 126,378
+bouton « ⬚ Sélectionner » @ 319,378
+bouton « Tout voir » [coupé] @ 463,378
+texte « − » @ 157,459
+icône « 4 mes. » ▾ @ 256,459
+texte « + » @ 354,459
+texte « Boucle » @ 73,459
+texte «   Note » @ 434,459
+bouton « 1/16 » [coupé] @ 484,459
+bouton « Accords » @ 109,540
+bouton « Basse en fantôme » @ 296,540
+texte « En rythme 50 % » [coupé] @ 456,540
+texte « mes. » @ 69,597
+bouton « 1 » @ 146,609
+bouton « 2 » @ 247,609
+bouton « 3 » @ 348,609
+bouton « 4 » @ 449,609
+dessin « Sol#4 » @ 69,646
+dessin « Sol4 » @ 69,655
+dessin « Fa#4 » @ 69,664
+dessin « Fa4 » @ 69,673
+dessin « Mi4 » @ 69,682
+dessin « Ré#4 » @ 69,691
+dessin « Ré4 » @ 69,700
+dessin « Do#4 » @ 69,709
+dessin « Do4 » @ 69,718
+dessin « Si3 » @ 69,727
+dessin « La#3 » @ 69,736
+dessin « La3 » @ 69,745
+dessin « Sol#3 » @ 69,754
+dessin « Sol3 » @ 69,763
+dessin « Fa#3 » @ 69,772
+dessin « Fa3 » @ 69,781
+dessin « Mi3 » @ 69,790
+dessin « Ré#3 » @ 69,799
+dessin « Ré3 » @ 69,808
+dessin « Do#3 » @ 69,817
+dessin « Do3 » @ 69,826
+dessin « Si2 » @ 69,835
+dessin « La#2 » @ 69,844
+dessin « La2 » @ 69,853
+dessin « Sol#2 » @ 69,862
+dessin « Sol2 » @ 69,871
+dessin « Fa#2 » @ 69,880
+dessin « Fa2 » @ 69,889
+dessin « Mi2 » @ 69,898
+dessin « Ré#2 » @ 69,907
+dessin « Ré2 » [coupé] @ 69,915
+dessin « Grille des notes : 23 notes » [coupé] @ 297,780
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 124,954
+icône ↷ « Rétablir » [désactivé] @ 175,954
+bouton ■ « le morceau » @ 243,954
+texte « 120 Tempo » @ 333,954
+icône (trois points reliés) « Partager » @ 406,954
+icône (boussole) « Guide 26 % » [état « replié »] @ 483,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

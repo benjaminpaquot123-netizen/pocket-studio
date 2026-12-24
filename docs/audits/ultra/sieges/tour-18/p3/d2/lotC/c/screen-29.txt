@@ -1,0 +1,21 @@
+Écran 29 (1035x1243)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 993,48
+texte « Étape 2 sur 11 · Grime » @ 122,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+texte « Pour que ça sonne vraiment Grime : Sélection Drill, Grime (5,8 Mo). « Fais-moi un morceau » prendra ses sons dedans. » [coupé] @ 517,198
+bouton « Télécharger les sons du style » @ 517,262
+texte « Touche une ambiance pour l'entendre : ses quatre accords, joués sur le rythme du style. » @ 418,353
+choix « Sombre / épique Des accords mineurs : mystérieux, intenses ou un peu tristes. » @ 517,445
+icône ▶ @ 78,445
+choix « Joyeux / énergique Des accords lumineux qui donnent la pêche. Gamme Mi dorienne · accords i – IV – i – IV (Mi m – La – Mi m – La) » [sélectionné] @ 517,592
+icône ▶ @ 78,592
+choix « Futuriste / électro Une couleur mineure froide et hypnotique, taillée pour l'électro. » @ 517,739
+icône ▶ @ 78,739
+choix « Rêveur / planant Des accords doux qui flottent : on se laisse porter. » @ 517,877
+icône ▶ @ 78,877
+choix « Pas de mélodie pour l'instant Juste la batterie : tu ajouteras les notes plus tard. » @ 517,1010
+texte « Cacher la gamme et les accords » @ 199,1118
+bouton « Retour » @ 263,1189
+bouton « Suivant » @ 771,1189

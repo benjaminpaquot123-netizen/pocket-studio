@@ -1,0 +1,55 @@
+Écran 18 (588x1278)
+texte « Taglia il brano » @ 188,37
+bouton « ? » @ 320,36
+bouton ▶ @ 528,51
+icône ← @ 42,51
+texte « Ma chanson préférée · 0:40 » @ 215,73
+bouton ✂ « Taglia qui » @ 88,225
+bouton |‹ « Inizio » @ 214,225
+bouton ›| « Fine » @ 317,225
+bouton (poubelle) « Togli » @ 420,225
+bouton (flèches en rond) « Loop » @ 523,225
+bouton « ? » @ 221,321
+texte « Scegli tutto » @ 493,321
+titre « I TUOI PEZZI · 6 » @ 109,321
+bouton ■ « Voce 1 0:03.0 » @ 106,423
+icône ☑ [allumé] @ 158,402
+bouton ▶ « Voce 2 0:02.0 » @ 294,423
+icône ☐ @ 346,402
+bouton ▶ « Voce 3 0:04.0 » @ 482,423
+icône ☐ @ 534,402
+bouton ▶ « Voce 4 0:03.0 » @ 106,549
+icône ☐ @ 158,528
+bouton ▶ « Voce 5 0:02.0 » @ 294,549
+icône ☐ @ 346,528
+bouton ▶ « Voce 6 0:04.0 » @ 482,549
+icône ☐ @ 534,528
+bouton ✂ « Frasi » ▾ @ 117,672
+bouton (aimant) « Al battito » ▾ @ 326,672
+icône ↶ [désactivé] @ 534,672
+bouton « ? » @ 456,672
+bouton « Voce » [sélectionné] @ 75,750
+bouton « Batteria » @ 214,750
+bouton « Basso » @ 360,750
+bouton « Resto » @ 495,750
+texte « Togli » @ 508,855
+texte « 1 pezzo scelto · 0:03 in tutto » @ 250,855
+bouton (quatre carrés) « Su un pad » @ 118,948
+bouton (bandes empilées) « Nel brano » @ 294,948
+bouton (bandes) « Nel Live » @ 470,948
+icône (dossier ouvert) « Brani » @ 48,1062
+icône ↶ « Annulla » @ 131,1062
+icône ↷ « Ripristina » [désactivé] @ 203,1062
+bouton ▶ « il brano » @ 281,1062
+texte « 120 Tempo » @ 371,1062
+icône (trois points reliés) « Condividi » @ 455,1062
+icône (boussole) « Guida 5 % » [état « chiuso »] @ 536,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

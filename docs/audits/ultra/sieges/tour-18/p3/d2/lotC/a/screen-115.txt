@@ -1,0 +1,39 @@
+Écran 115 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 855,114
+bouton ← « Więcej  · Pomoc » @ 450,180
+titre « POMOC » @ 104,276
+bouton « Uczę się Cały utwór robisz sam, krok po kroku: ja tłumaczę i sprawdzam. » @ 450,346
+bouton « Mój pierwszy utwór, z Przewodnikiem » @ 450,435
+bouton « Zobacz ponownie szybkie wprowadzenie » @ 450,519
+bouton « Otwórz Przewodnik mojego utworu » @ 450,603
+bouton (notes sur une pile) «   Słowa muzyki do posłuchania » @ 450,687
+texte « „?” na końcu paska pod górnym paskiem podpisuje ekran: jedno dotknięcie pokazuje, drugie ukrywa. » @ 450,762
+texte « W całej aplikacji małe „?” obok słowa też je wyjaśnia. » @ 285,814
+texte « Kontynuowanie utworu na innym urządzeniu: „Udostępnij” › „Zapisz utwór jako .zip” (.zip ze wszystkimi dźwiękami), potem na drugim urządzeniu Moje projekty › „Importuj utwór (.zip)”. » @ 450,880
+titre « TRYB UWAG » @ 127,1005
+texte « Bąbelek do nagrywania ekranu z dźwiękiem i pisania notatek, do wysłania później. » @ 411,1071
+bouton [allumé] @ 819,1071
+bouton « Wyślij moje uwagi » @ 450,1155
+bouton (boussole) « Przewodnik  · Zrób drugą część 31 % » ⌃ [état « zwinięte »] @ 450,1221
+icône (dossier ouvert) « Utwory » @ 48,1293
+icône ↶ « Cofnij » @ 198,1293
+icône ↷ « Ponów » @ 341,1293
+bouton ▶ « utwór » @ 485,1293
+texte « 100 Tempo » @ 634,1293
+icône (trois points reliés) « Udostępnij » @ 788,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » @ 268,1389
+onglet (curseurs) « Miks » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » [sélectionné] @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

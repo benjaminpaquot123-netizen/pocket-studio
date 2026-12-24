@@ -1,0 +1,43 @@
+Écran 100 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Perkusja 16 padów » @ 85,183
+onglet « Acid 303 Pętla acid » @ 243,183
+onglet « Wokal Mikrofon » @ 399,183
+onglet « Remix Rozdziel » [sélectionné] @ 548,183
+bouton « Syntezator » @ 703,183
+bouton « Bas Okrągły » [coupé] @ 834,183
+image → @ 889,184
+onglet « Ścieżki audio » @ 104,258
+onglet « Remix » [sélectionné] @ 263,258
+onglet « Stroik » @ 398,258
+onglet « Generuj » @ 533,258
+titre « ROZDZIEL PIOSENKĘ » @ 194,357
+bouton « ? » @ 324,357
+texte « Wybierz piosenkę z urządzenia: aplikacja rozdzieli ją na perkusję, bas, wokal i resztę. To trwa kilka minut; możesz wyłączyć ekran. » @ 450,421
+texte « Najpierw potrzebny jest model rozdzielania (174 MB, tylko raz, najlepiej przez Wi-Fi). » @ 430,476
+bouton « Wybierz piosenkę » @ 450,538
+texte « Maks. 7 min. Zachowywane są ostatnie rozdzielone utwory (3) oraz te, których używa któryś z twoich utworów. » @ 450,613
+bouton « Pobierz model (174 MB) » @ 450,1134
+bouton (boussole) « Przewodnik  · Zrób drugą część 31 % » ⌃ [état « zwinięte »] @ 450,1221
+icône (dossier ouvert) « Utwory » @ 48,1293
+icône ↶ « Cofnij » @ 198,1293
+icône ↷ « Ponów » @ 341,1293
+bouton ▶ « utwór » @ 485,1293
+texte « 100 Tempo » @ 634,1293
+icône (trois points reliés) « Udostępnij » @ 788,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » [sélectionné] @ 268,1389
+onglet (curseurs) « Miks » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

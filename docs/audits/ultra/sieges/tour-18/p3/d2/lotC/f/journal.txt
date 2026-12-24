@@ -1,0 +1,780 @@
+#0 SIEGE lang=it device=phone font=100 mode=pro theme=- fresh=non gestes.max=140 lit=oui main=both amenee=remix
+#0 PREMIER ECRAN reel_s=0.4 simule_s=2.4 jvm_s=288.6 travail=non vide=non attente_s=0.0
+#0 AMENEE remix
+#0 AMENEE > touche 294 829 (launch_remix)
+#0 AMENEE prête (dialogue:remix_home)
+#1 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 74cf41dafc | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 351 135
+#1 DOIGT help_Remix « Cos'è “Remix”? »
+#1 AIDE help_Remix
+#2 ROUTE dialogue:« Remix » | MODE pro | EMPREINTE 35faa2aa87 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 500 798
+#2 DOIGT #10733 « Capito »
+#3 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 74cf41dafc | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 1227
+#3 DOIGT remix_download_thumb « Scarica il modello (174 MB) »
+#4 ROUTE dialogue:remix_model_ask | MODE pro | EMPREINTE 0858be23bc | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 476 819
+#4 DOIGT remix_model_ask_ok « Scarica »
+#5 ROUTE dialogue:remix_home | MODE pro | EMPREINTE d1ee1ebe76 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > attends 30
+#6 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE e4cb2eca29 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CONTRAST « Un brano vuoto; la canzone importata ti aspetta nel Remix per prenderne dei passaggi. » 4.14:1 (needs 4.5:1, 13 sp)
+#6 LAYOUT CONTRAST « Annulla » 3.30:1 (needs 4.5:1, 14 sp)
+#6 > touche 294 457
+#6 DOIGT remix_dest_new « In un nuovo brano »
+#7 ROUTE tab_Sons | MODE pro | EMPREINTE e8b1503859 | project=p-32d71ae8 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CUT « Ma chanson préférée » ellipsized (« … »)
+#7 LAYOUT CUT « Canzone: Ma chanson préférée » ellipsized (« … »)
+#7 LAYOUT CONTRAST « Canzone: Ma chanson préférée » 3.41:1 (needs 4.5:1, 14 sp)
+#7 LAYOUT CONTRAST « Effetti » 4.30:1 (needs 4.5:1, 14 sp)
+#7 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#7 > touche 294 903
+#7 DOIGT remix_cut_thumb «  Taglia il brano »
+#8 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 9e1250e97c | project=p-32d71ae8 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 131 564
+#8 DOIGT cut_auto « Tagli: Un pezzo »
+#9 ROUTE dialogue:cut_auto_0 | MODE pro | EMPREINTE 98c2b0f024 | project=p-32d71ae8 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 102 720
+#9 DOIGT cut_auto_1 « Frasi »
+#10 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE af638c787d | project=p-32d71ae8 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CONTRAST « Voce 1 » 1.56:1 (needs 3.0:1, 14 sp)
+#10 LAYOUT CONTRAST « Voce 2 » 1.88:1 (needs 3.0:1, 14 sp)
+#10 > touche 221 558
+#10 DOIGT help_Metti i pezzi su… « Cos'è “Metti i pezzi su…”? »
+#10 AIDE help_Metti
+#11 ROUTE dialogue:« Metti i pezzi su… » | MODE pro | EMPREINTE a55fc07619 | project=p-32d71ae8 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 500 738
+#11 DOIGT #11674 « Capito »
+#12 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE af638c787d | project=p-32d71ae8 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 158 619
+#12 DOIGT cut_piece_0 « Pezzo 1 »
+#13 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE bc684ac7c4 | project=p-32d71ae8 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 118 948
+#13 DOIGT cut_to_pads « Su un pad »
+#14 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 24e20bc107 | project=p-32d71ae8 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 294 948
+#14 DOIGT cut_to_track « Nel brano »
+#15 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 5b1602c133 | project=p-32d71ae8 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 508 762
+#15 DOIGT cut_message_ok « OK »
+#16 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 6645aa89c5 | project=p-32d71ae8 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 486 576
+#16 DOIGT cut_all « Scegli tutto »
+#17 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE c8bbcb99dc | project=p-32d71ae8 no tuto
+#17 SON Son : rien ne joue.
+#17 LAYOUT CUT « 0:03.0 » lines dropped (more lines than room)
+#17 LAYOUT CUT « 0:02.0 » lines dropped (more lines than room)
+#17 LAYOUT CUT « 0:04.0 » lines dropped (more lines than room)
+#17 LAYOUT CONTRAST « 0:03.0 » 3.27:1 (needs 4.5:1, 14 sp)
+#17 LAYOUT CONTRAST « 0:03.0 » 3.42:1 (needs 4.5:1, 14 sp)
+#17 LAYOUT CONTRAST « 0:04.0 » 4.16:1 (needs 4.5:1, 14 sp)
+#17 > appui-long 95 440
+#17 DOIGT cut_piece_play_0 « Voce 1 »
+#18 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE b4712496df | project=p-32d71ae8 no tuto
+#18 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#18 > touche 534 1158
+#18 DOIGT tab_Plus « Altro »
+#19 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 4d0da97233 | project=p-32d71ae8 no tuto
+#19 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#19 > touche 294 210
+#19 DOIGT plus_home « Home »
+#20 ROUTE launch | MODE pro | EMPREINTE fe3e759aef | project=p-32d71ae8 no tuto
+#20 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#20 > touche 294 829
+#20 DOIGT launch_remix « Remix »
+#21 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 7de361e0ca | project=p-32d71ae8 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 294 409
+#21 DOIGT use_3a02635f77d71cd9a979f25b « Altre scelte… »
+#22 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 8441845906 | project=p-32d71ae8 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 294 805
+#22 DOIGT remix_dest_build « Consigliato »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE 0fd05fdf40 | project=p-1b5cf39f no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 54 1158
+#23 DOIGT tab_Structure « Struttura »
+#24 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 96b0351332 | project=p-1b5cf39f no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT CUT « ▾ Ma chanson préférée » ellipsized (« … »)
+#24 LAYOUT CUT « canzone · 4 tracce » ellipsized (« … »)
+#24 LAYOUT TARGET « Suono di Batteria Muta Batteria attivo » 40 x 22 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Ascolta solo la traccia Batteria disattivo » 40 x 22 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Suono di Synth Muta Synth attivo » 40 x 22 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Ascolta solo la traccia Synth disattivo » 40 x 22 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Suono di Ma chanson préférée Muta Ma chanson préférée attivo » 40 x 18 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Ascolta solo la traccia Ma chanson préférée disattivo » 40 x 18 dp (touch 48 x 48)
+#24 > touche 468 900
+#24 DOIGT my_pieces « I miei pezzi »
+#25 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE cc89834f6b | project=p-1b5cf39f no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT OVERLAP « I miei pezzi » over the touchable « Ascolta solo la traccia Batteria disatti » (39 x 16 dp)
+#25 LAYOUT OVERLAP «  Ma chanson préférée » over the touchable « Chiudi Ma chanson préférée » (60 x 20 dp)
+#25 LAYOUT OVERLAP « Voce · Frase 1 » over the touchable « Suono di Voce Muta Voce attivo » (9 x 27 dp)
+#25 LAYOUT OVERLAP « Voce · Frase 1 » over the touchable « Ascolta solo la traccia Voce disattivo » (39 x 27 dp)
+#25 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Suono di Voce Muta Voce attivo » (25 x 5 dp)
+#25 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Ascolta solo la traccia Voce disattivo » (38 x 5 dp)
+#25 LAYOUT OVERLAP « A · Pad 1 » over the touchable « Suono di Batteria Muta Batteria attivo » (25 x 7 dp)
+#25 LAYOUT OVERLAP « A · Pad 1 » over the touchable « Ascolta solo la traccia Batteria disatti » (20 x 7 dp)
+#25 LAYOUT OVERLAP « Voce · Frase 2 » over the touchable « Suono di Batteria Muta Batteria attivo » (9 x 5 dp)
+#25 LAYOUT OVERLAP « Voce · Frase 2 » over the touchable « Ascolta solo la traccia Batteria disatti » (39 x 5 dp)
+#25 LAYOUT OVERLAP « Voce · Frase 2 » over the touchable « Suono di Basso Muta Basso attivo » (9 x 7 dp)
+#25 LAYOUT OVERLAP « Voce · Frase 2 » over the touchable « Ascolta solo la traccia Basso disattivo » (39 x 7 dp)
+#25 LAYOUT OVERLAP « Tocca un pezzo per ascoltarlo, poi scegli dove metterlo. » over the touchable « Suono di Basso Muta Basso attivo » (40 x 17 dp)
+#25 LAYOUT OVERLAP « Tocca un pezzo per ascoltarlo, poi scegli dove metterlo. » over the touchable « Ascolta solo la traccia Basso disattivo » (39 x 17 dp)
+#25 LAYOUT CONTRAST « A · Pad 1 » 4.05:1 (needs 4.5:1, 13 sp)
+#25 LAYOUT LABEL « my_pieces_scrim » touchable without text nor description
+#25 > touche 252 628
+#25 DOIGT workshop_more_103484abfcf1
+#26 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE c463112202 | project=p-1b5cf39f no tuto
+#26 SON Son : rien ne joue.
+#26 LAYOUT OVERLAP « 3,0 s · Voce » over « Nome del pezzo » (66 x 9 dp)
+#26 LAYOUT OVERLAP « A · Pad 1 » over « Nome del pezzo » (47 x 9 dp)
+#26 LAYOUT OVERLAP « Voce · Frase 2 » over « 3,0 s · Voce » (28 x 10 dp)
+#26 LAYOUT OVERLAP « 2,0 s · Voce » over « 3,0 s · Voce » (44 x 8 dp)
+#26 LAYOUT OVERLAP « Nel brano » over «  Ascolta » (43 x 3 dp)
+#26 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Voce · Frase 1 » (70 x 9 dp)
+#26 LAYOUT OVERLAP « A · Pad 1 » over the touchable « Voce · Frase 1 » (51 x 18 dp)
+#26 LAYOUT OVERLAP « Voce · Frase 2 » over the touchable « Suono di Basso Muta Basso attivo » (9 x 11 dp)
+#26 LAYOUT OVERLAP « Voce · Frase 2 » over the touchable « Ascolta solo la traccia Basso disattivo » (39 x 11 dp)
+#26 LAYOUT OVERLAP « Voce · Frase 2 » over the touchable « Voce · Frase 1 » (82 x 18 dp)
+#26 LAYOUT OVERLAP « 2,0 s · Voce » over the touchable « Suono di Basso Muta Basso attivo » (25 x 15 dp)
+#26 LAYOUT OVERLAP « 2,0 s · Voce » over the touchable « Ascolta solo la traccia Basso disattivo » (39 x 15 dp)
+#26 LAYOUT OVERLAP « Voce · Frase 3 » over the touchable « Voce · Frase 1 » (80 x 18 dp)
+#26 LAYOUT OVERLAP « Dove metto “Voce · Frase 1”? » over the touchable « Colore 1 » (48 x 20 dp)
+#26 LAYOUT OVERLAP « Dove metto “Voce · Frase 1”? » over the touchable « Colore 2 » (48 x 20 dp)
+#26 LAYOUT OVERLAP « Dove metto “Voce · Frase 1”? » over the touchable « Colore 3 » (48 x 20 dp)
+#26 LAYOUT OVERLAP « Dove metto “Voce · Frase 1”? » over the touchable « Colore 4 » (19 x 20 dp)
+#26 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Suono di Basso Muta Basso attivo » (40 x 18 dp)
+#26 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Ascolta solo la traccia Basso disattivo » (12 x 18 dp)
+#26 LAYOUT OVERLAP « OK » floats over the touchable « Voce · Pezzo 1 3,0 s · Voce A · Pad 1 » (46 x 25 dp)
+#26 LAYOUT CONTRAST « I miei pezzi » 3.73:1 (needs 4.5:1, 16 sp)
+#26 LAYOUT CONTRAST « 7 pezzi · 1 brano » 2.74:1 (needs 4.5:1, 13 sp)
+#26 LAYOUT CONTRAST «  Ma chanson préférée » 3.64:1 (needs 4.5:1, 14 sp)
+#26 LAYOUT CONTRAST «  · 7 pezzi » 2.68:1 (needs 4.5:1, 13 sp)
+#26 LAYOUT CONTRAST « Voce · Frase 1 » 2.25:1 (needs 4.5:1, 14 sp)
+#26 LAYOUT CONTRAST « Voce · Pezzo 1 » 2.22:1 (needs 4.5:1, 14 sp)
+#26 LAYOUT CONTRAST « A · Pad 1 » 3.10:1 (needs 4.5:1, 13 sp)
+#26 LAYOUT CONTRAST « Voce · Frase 2 » 3.10:1 (needs 4.5:1, 14 sp)
+#26 LAYOUT CONTRAST « Voce · Frase 3 » 3.10:1 (needs 4.5:1, 14 sp)
+#26 > touche 255 693
+#26 COUVERT « Nome del pezzo » couvre « Voce · Frase 1 »
+#26 REFUS doigt couvert : « Nome del pezzo » couvre « Voce · Frase 1 »
+BENCH-FLAG where=gesture:touche n=26 target="workshop_tile_103484abfcf1 « Voce · Frase 1 »" found=oui covered_by="Nome del pezzo" bounds=42,562,288,694 why=doigt-couvert at=255,693
+#27 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE d18d895764 | project=p-1b5cf39f no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 228 841
+#27 DOIGT piece_sheet_color_3 « Colore 3 »
+#28 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 0c4e517330 | project=p-1b5cf39f no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 300 702
+#28 DOIGT piece_sheet_name « Nome del pezzo »
+#28 DIALOGUE 0.3 s
+#29 ROUTE dialogue:? | MODE pro | EMPREINTE 651cb6ce2a | project=p-1b5cf39f no tuto
+#29 SON Son : rien ne joue.
+#29 > ecris Ritornello
+#29 DIALOGUE 0.2 s
+#30 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE d35eb11f67 | project=p-1b5cf39f no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Voce · Frase 1Ritornello » (70 x 9 dp)
+#30 LAYOUT OVERLAP « A · Pad 1 » over the touchable « Voce · Frase 1Ritornello » (51 x 18 dp)
+#30 LAYOUT OVERLAP « Voce · Frase 2 » over the touchable « Voce · Frase 1Ritornello » (82 x 18 dp)
+#30 LAYOUT OVERLAP « Voce · Frase 3 » over the touchable « Voce · Frase 1Ritornello » (80 x 18 dp)
+#30 > touche 520 693
+#30 DOIGT piece_sheet_name_ok « OK »
+#30 DIALOGUE 0.2 s
+#31 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 81b1a65950 | project=p-1b5cf39f no tuto
+#31 SON Son : rien ne joue.
+#31 LAYOUT OVERLAP « Voce · Frase 1Ritornello » over the touchable « Suono di Voce Muta Voce attivo » (9 x 27 dp)
+#31 LAYOUT OVERLAP « Voce · Frase 1Ritornello » over the touchable « Ascolta solo la traccia Voce disattivo » (39 x 27 dp)
+#31 LAYOUT OVERLAP « Dove metto “Voce · Frase 1Ritornello”? » over the touchable « Colore 1 » (48 x 20 dp)
+#31 LAYOUT OVERLAP « Dove metto “Voce · Frase 1Ritornello”? » over the touchable « Colore 2 » (48 x 20 dp)
+#31 LAYOUT OVERLAP « Dove metto “Voce · Frase 1Ritornello”? » over the touchable « Colore 3 » (48 x 20 dp)
+#31 LAYOUT OVERLAP « Dove metto “Voce · Frase 1Ritornello”? » over the touchable « Colore 4 » (48 x 20 dp)
+#31 LAYOUT OVERLAP « Dove metto “Voce · Frase 1Ritornello”? » over the touchable « Colore 5 » (25 x 20 dp)
+#31 LAYOUT CONTRAST « Voce · Frase 1Ritornello » 2.25:1 (needs 4.5:1, 14 sp)
+#31 > glisse 200 775 200 620
+#31 COUVERT « Nome del pezzo » couvre « Voce · Frase 2 »
+#31 REFUS doigt couvert : « Nome del pezzo » couvre « Voce · Frase 2 »
+BENCH-FLAG where=gesture:glisse n=31 target="workshop_tile_3249504a2e0f « Voce · Frase 2 »" found=oui covered_by="Nome del pezzo" bounds=42,706,288,798 why=doigt-couvert at=200,775
+#32 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 40fe42bd1a | project=p-1b5cf39f no tuto
+#32 SON Son : rien ne joue.
+#32 > glisse 294 623 294 250
+#32 COUVERT « I miei pezzi » couvre « my_pieces_scrim »
+#32 REFUS doigt couvert : « I miei pezzi » couvre « my_pieces_scrim »
+BENCH-FLAG where=gesture:glisse n=32 target="my_pieces_scrim" found=oui covered_by="I miei pezzi" bounds=0,144,588,954 why=doigt-couvert at=294,623
+#33 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 40fe42bd1a | project=p-1b5cf39f no tuto
+#33 SON Son : rien ne joue.
+#33 > glisse 540 930 540 620
+#33 COUVERT « Nome del pezzo » couvre « Nel Live »
+#33 REFUS doigt couvert : « Nome del pezzo » couvre « Nel Live »
+BENCH-FLAG where=gesture:glisse n=33 target="workshop_to_live « Nel Live »" found=oui covered_by="Nome del pezzo" bounds=392,852,570,936 why=doigt-couvert at=540,930
+#34 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 40fe42bd1a | project=p-1b5cf39f no tuto
+#34 SON Son : rien ne joue.
+#34 RIEN NE CHANGE (3 écrans identiques)
+#34 > glisse 396 845 396 640
+#34 DOIGT piece_sheet_color_5 « Colore 5 »
+#35 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 95725d14fb | project=p-1b5cf39f no tuto
+#35 SON Son : rien ne joue.
+#35 LAYOUT OVERLAP « Voce · Frase 3 » over «  Ascolta » (9 x 24 dp)
+#35 LAYOUT OVERLAP « Dove metto “Voce · Frase 1Ritornello”? » over « È usato qui: A · Pad 1. Eliminarlo dal laboratorio non lo tocca. Nulla sarà tolto dai tuoi progetti. » (249 x 20 dp)
+#35 LAYOUT OVERLAP « Su un pad » over «  Duplica » (16 x 13 dp)
+#35 LAYOUT OVERLAP « Nel Live » over «  Elimina » (5 x 13 dp)
+#35 LAYOUT OVERLAP « Voce · Frase 1Ritornello » over the touchable « Colore 1 » (6 x 13 dp)
+#35 LAYOUT OVERLAP « Voce · Frase 1Ritornello » over the touchable « Colore 2 » (48 x 13 dp)
+#35 LAYOUT OVERLAP « Voce · Frase 1Ritornello » over the touchable « Colore 3 » (12 x 13 dp)
+#35 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Colore 1 » (22 x 18 dp)
+#35 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Colore 2 » (40 x 18 dp)
+#35 LAYOUT OVERLAP « A · Pad 1 » over the touchable « Colore 1 » (22 x 17 dp)
+#35 LAYOUT OVERLAP « A · Pad 1 » over the touchable « Colore 2 » (21 x 17 dp)
+#35 LAYOUT OVERLAP « Voce · Pezzo 1 » over the touchable « Colore 5 » (41 x 13 dp)
+#35 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Colore 4 » (18 x 18 dp)
+#35 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Colore 5 » (44 x 18 dp)
+#35 LAYOUT OVERLAP « A · Pad 1 » over the touchable « Colore 4 » (18 x 17 dp)
+#35 LAYOUT OVERLAP « A · Pad 1 » over the touchable « Colore 5 » (25 x 17 dp)
+#35 LAYOUT CONTRAST « 3,0 s · Voce » 2.25:1 (needs 4.5:1, 13 sp)
+#35 LAYOUT CONTRAST « A · Pad 1 » 2.25:1 (needs 4.5:1, 13 sp)
+#35 LAYOUT CONTRAST « Voce · Pezzo 1 » 3.47:1 (needs 4.5:1, 14 sp)
+#35 LAYOUT CONTRAST « 3,0 s · Voce » 3.47:1 (needs 4.5:1, 13 sp)
+#35 LAYOUT CONTRAST « A · Pad 1 » 3.47:1 (needs 4.5:1, 13 sp)
+#35 LAYOUT CONTRAST « Nel brano » 1.71:1 (needs 4.5:1, 13 sp)
+#35 > touche 156 925
+#35 COUVERT « Nome del pezzo » couvre « Su un pad »
+#35 REFUS doigt couvert : « Nome del pezzo » couvre « Su un pad »
+BENCH-FLAG where=gesture:touche n=35 target="workshop_to_pads « Su un pad »" found=oui covered_by="Nome del pezzo" bounds=18,852,196,936 why=doigt-couvert at=156,925
+#36 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE e446122ccb | project=p-1b5cf39f no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 200 942
+#36 DOIGT piece_sheet_duplicate «  Duplica »
+#37 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 460d79a7ff | project=p-1b5cf39f no tuto
+#37 SON Son : rien ne joue.
+#37 LAYOUT OVERLAP « Voce · Frase 2 » over «  Ascolta » (9 x 24 dp)
+#37 LAYOUT OVERLAP « Voce · Frase 1Ritornello 2 » over the touchable « Suono di Batteria Muta Batteria attivo » (9 x 5 dp)
+#37 LAYOUT OVERLAP « Voce · Frase 1Ritornello 2 » over the touchable « Ascolta solo la traccia Batteria disatti » (39 x 5 dp)
+#37 LAYOUT OVERLAP « Voce · Frase 1Ritornello 2 » over the touchable « Suono di Basso Muta Basso attivo » (9 x 11 dp)
+#37 LAYOUT OVERLAP « Voce · Frase 1Ritornello 2 » over the touchable « Ascolta solo la traccia Basso disattivo » (39 x 11 dp)
+#37 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Suono di Basso Muta Basso attivo » (25 x 15 dp)
+#37 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Ascolta solo la traccia Basso disattivo » (38 x 15 dp)
+#37 LAYOUT CONTRAST « 8 pezzi · 1 brano » 2.74:1 (needs 4.5:1, 13 sp)
+#37 LAYOUT CONTRAST «  · 8 pezzi » 2.68:1 (needs 4.5:1, 13 sp)
+#37 > retour
+#37 RETOUR
+#38 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE d9cc26d267 | project=p-1b5cf39f no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 510 628
+#38 DOIGT workshop_more_c6fb2fe0c0a7
+#39 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE f4022c3320 | project=p-1b5cf39f no tuto
+#39 SON Son : rien ne joue.
+#39 LAYOUT OVERLAP « Voce · Frase 1Ritornello 2 » over « 3,0 s · Voce » (28 x 10 dp)
+#39 LAYOUT OVERLAP « 3,0 s · Voce » over « 3,0 s · Voce » (44 x 8 dp)
+#39 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Voce · Pezzo 1 » (70 x 9 dp)
+#39 LAYOUT OVERLAP « A · Pad 1 » over the touchable « Voce · Pezzo 1 » (51 x 18 dp)
+#39 LAYOUT OVERLAP « Voce · Frase 1Ritornello 2 » over the touchable « Voce · Pezzo 1 » (82 x 18 dp)
+#39 LAYOUT OVERLAP « Voce · Frase 2 » over the touchable « Voce · Pezzo 1 » (80 x 18 dp)
+#39 LAYOUT OVERLAP « Dove metto “Voce · Pezzo 1”? » over the touchable « Colore 1 » (48 x 20 dp)
+#39 LAYOUT OVERLAP « Dove metto “Voce · Pezzo 1”? » over the touchable « Colore 2 » (48 x 20 dp)
+#39 LAYOUT OVERLAP « Dove metto “Voce · Pezzo 1”? » over the touchable « Colore 3 » (48 x 20 dp)
+#39 LAYOUT OVERLAP « Dove metto “Voce · Pezzo 1”? » over the touchable « Colore 4 » (23 x 20 dp)
+#39 LAYOUT CONTRAST « Voce · Frase 1Ritornello 2 » 3.10:1 (needs 4.5:1, 14 sp)
+#39 > glisse 396 845 396 400
+#39 DOIGT piece_sheet_color_5 « Colore 5 »
+#40 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 895b534620 | project=p-1b5cf39f no tuto
+#40 SON Son : rien ne joue.
+#40 LAYOUT OVERLAP « Voce · Pezzo 1 » over «  Ascolta » (9 x 13 dp)
+#40 LAYOUT OVERLAP « 3,0 s · Voce » over «  Ascolta » (25 x 11 dp)
+#40 LAYOUT OVERLAP « Voce · Frase 1Ritornello 2 » over « È usato qui: A · Pad 1. Eliminarlo dal laboratorio non lo tocca. Nulla sarà tolto dai tuoi progetti. » (82 x 23 dp)
+#40 LAYOUT OVERLAP « 3,0 s · Voce » over «  Duplica » (24 x 6 dp)
+#40 LAYOUT OVERLAP « Voce · Frase 2 » over « È usato qui: A · Pad 1. Eliminarlo dal laboratorio non lo tocca. Nulla sarà tolto dai tuoi progetti. » (82 x 23 dp)
+#40 LAYOUT OVERLAP « 2,0 s · Voce » over «  Elimina » (11 x 6 dp)
+#40 LAYOUT OVERLAP « Dove metto “Voce · Pezzo 1”? » over «  Duplica » (56 x 6 dp)
+#40 LAYOUT OVERLAP « Nel Live » over « Chiudi » (25 x 9 dp)
+#40 LAYOUT OVERLAP « È usato qui: A · Pad 1. Eliminarlo dal laboratorio non lo tocca. Nulla sarà tolto dai tuoi progetti. » over the touchable « Suono di Batteria Muta Batteria attivo » (40 x 21 dp)
+#40 LAYOUT OVERLAP « È usato qui: A · Pad 1. Eliminarlo dal laboratorio non lo tocca. Nulla sarà tolto dai tuoi progetti. » over the touchable « Ascolta solo la traccia Batteria disatti » (39 x 21 dp)
+#40 LAYOUT OVERLAP «  Duplica » over the touchable « Ascolta solo la traccia Basso disattivo » (24 x 11 dp)
+#40 LAYOUT OVERLAP « Chiudi » floats over the touchable « Suono di Batteria Muta Batteria attivo » (39 x 15 dp)
+#40 LAYOUT OVERLAP « Chiudi » floats over the touchable « Synth Cambia il suono di Synth » (39 x 25 dp)
+#40 LAYOUT OVERLAP « Chiudi » floats over the touchable « Nel Live » (69 x 48 dp)
+#40 LAYOUT CONTRAST « Voce · Frase 2 » 4.42:1 (needs 4.5:1, 14 sp)
+#40 LAYOUT CONTRAST « Dove metto “Voce · Pezzo 1”? » 2.74:1 (needs 4.5:1, 14 sp)
+#40 > touche 432 804
+#40 DOIGT piece_sheet_delete «  Elimina »
+#41 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE dd5d615b66 | project=p-1b5cf39f no tuto
+#41 SON Son : rien ne joue.
+#41 LAYOUT OVERLAP « Pezzo eliminato · Voce · Pezzo 1 » over the touchable « Suono di Synth Muta Synth attivo » (33 x 11 dp)
+#41 LAYOUT OVERLAP « Pezzo eliminato · Voce · Pezzo 1 » over the touchable « Ascolta solo la traccia Synth disattivo » (40 x 11 dp)
+#41 LAYOUT OVERLAP « Pezzo eliminato · Voce · Pezzo 1 » over the touchable « Chiudi Ma chanson préférée » (88 x 9 dp)
+#41 LAYOUT OVERLAP « Annulla » over the touchable « Chiudi Ma chanson préférée » (36 x 8 dp)
+#41 LAYOUT OVERLAP «  Ma chanson préférée » over the touchable « Suono di Voce Muta Voce attivo » (15 x 13 dp)
+#41 LAYOUT OVERLAP «  Ma chanson préférée » over the touchable « Ascolta solo la traccia Voce disattivo » (39 x 13 dp)
+#41 LAYOUT OVERLAP « Voce · Frase 1Ritornello » over the touchable « Suono di Batteria Muta Batteria attivo » (9 x 13 dp)
+#41 LAYOUT OVERLAP « Voce · Frase 1Ritornello » over the touchable « Ascolta solo la traccia Batteria disatti » (39 x 13 dp)
+#41 LAYOUT OVERLAP « Voce · Frase 1Ritornello » over the touchable « Suono di Basso Muta Basso attivo » (9 x 3 dp)
+#41 LAYOUT OVERLAP « Voce · Frase 1Ritornello » over the touchable « Ascolta solo la traccia Basso disattivo » (39 x 3 dp)
+#41 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Suono di Basso Muta Basso attivo » (25 x 3 dp)
+#41 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Ascolta solo la traccia Basso disattivo » (38 x 3 dp)
+#41 LAYOUT OVERLAP « Annulla » floats over the touchable « ▾ Ma chanson préférée canzone · 4 tracce » (77 x 27 dp)
+#41 LAYOUT OVERLAP « Annulla » floats over the touchable « Suono di Ma chanson préférée Muta Ma cha » (33 x 18 dp)
+#41 LAYOUT OVERLAP « Annulla » floats over the touchable « Ascolta solo la traccia Ma chanson préfé » (38 x 18 dp)
+#41 LAYOUT CONTRAST « Annulla » 3.73:1 (needs 4.5:1, 14 sp)
+#41 > touche 94 520
+#41 DOIGT workshop_removed_undo « Annulla »
+#42 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 1bfc534aea | project=p-1b5cf39f no tuto
+#42 SON Son : rien ne joue.
+#42 LAYOUT OVERLAP « Voce · Pezzo 1 » over the touchable « Suono di Batteria Muta Batteria attivo » (9 x 5 dp)
+#42 LAYOUT OVERLAP « Voce · Pezzo 1 » over the touchable « Ascolta solo la traccia Batteria disatti » (36 x 5 dp)
+#42 LAYOUT OVERLAP « Voce · Pezzo 1 » over the touchable « Suono di Basso Muta Basso attivo » (9 x 11 dp)
+#42 LAYOUT OVERLAP « Voce · Pezzo 1 » over the touchable « Ascolta solo la traccia Basso disattivo » (36 x 11 dp)
+#42 > glisse 294 760 294 480
+#42 COUVERT « I miei pezzi » couvre « my_pieces_scrim »
+#42 REFUS doigt couvert : « I miei pezzi » couvre « my_pieces_scrim »
+BENCH-FLAG where=gesture:glisse n=42 target="my_pieces_scrim" found=oui covered_by="I miei pezzi" bounds=0,144,588,954 why=doigt-couvert at=294,760
+#43 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 968bfa76dc | project=p-1b5cf39f no tuto
+#43 SON Son : rien ne joue.
+#43 > glisse 150 750 150 470
+#43 DOIGT workshop_tile_c6fb2fe0c0a7 « Voce · Pezzo 1 »
+#44 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE c0cea9c4a0 | project=p-1b5cf39f no tuto
+#44 SON Son : rien ne joue.
+#44 LAYOUT OVERLAP « Voce · Pezzo 1 » over the touchable « Ascolta solo la traccia Synth disattivo » (40 x 16 dp)
+#44 LAYOUT OVERLAP « Voce · Pezzo 1 » over the touchable « Chiudi Ma chanson préférée » (51 x 24 dp)
+#44 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Chiudi Ma chanson préférée » (70 x 12 dp)
+#44 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Suono di Ma chanson préférée Muta Ma cha » (15 x 4 dp)
+#44 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Ascolta solo la traccia Ma chanson préfé » (40 x 4 dp)
+#44 LAYOUT OVERLAP « A · Pad 1 » over the touchable « Suono di Ma chanson préférée Muta Ma cha » (15 x 14 dp)
+#44 LAYOUT OVERLAP « A · Pad 1 » over the touchable « Ascolta solo la traccia Ma chanson préfé » (30 x 14 dp)
+#44 LAYOUT OVERLAP « Voce · Frase 3 » over the touchable « Suono di Voce Muta Voce attivo » (9 x 31 dp)
+#44 LAYOUT OVERLAP « Voce · Frase 3 » over the touchable « Ascolta solo la traccia Voce disattivo » (39 x 31 dp)
+#44 LAYOUT OVERLAP « Voce · Frase 5 » over the touchable « Suono di Batteria Muta Batteria attivo » (9 x 9 dp)
+#44 LAYOUT OVERLAP « Voce · Frase 5 » over the touchable « Ascolta solo la traccia Batteria disatti » (39 x 9 dp)
+#44 LAYOUT OVERLAP « Voce · Frase 5 » over the touchable « Suono di Basso Muta Basso attivo » (9 x 7 dp)
+#44 LAYOUT OVERLAP « Voce · Frase 5 » over the touchable « Ascolta solo la traccia Basso disattivo » (39 x 7 dp)
+#44 LAYOUT OVERLAP « 2,0 s · Voce » over the touchable « Suono di Basso Muta Basso attivo » (25 x 18 dp)
+#44 LAYOUT OVERLAP « 2,0 s · Voce » over the touchable « Ascolta solo la traccia Basso disattivo » (39 x 18 dp)
+#44 LAYOUT CONTRAST « A · Pad 1 » 4.12:1 (needs 4.5:1, 13 sp)
+#44 > appui-long 140 640
+#44 DOIGT workshop_tile_28a780955c8f « Voce · Frase 3 »
+#45 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 84e5f70990 | project=p-1b5cf39f no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 294 894
+#45 DOIGT workshop_to_track « Nel brano »
+#46 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 52a4a78765 | project=p-1b5cf39f no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT OVERLAP « Dove metto “Voce · Frase 3”? » over the touchable « Suono di Batteria Muta Batteria attivo » (40 x 4 dp)
+#46 LAYOUT OVERLAP « Dove metto “Voce · Frase 3”? » over the touchable « Ascolta solo la traccia Batteria disatti » (39 x 4 dp)
+#46 LAYOUT OVERLAP « Su un pad » floats over the touchable « Suono di Basso Muta Basso attivo » (40 x 32 dp)
+#46 LAYOUT OVERLAP « Su un pad » floats over the touchable « Ascolta solo la traccia Basso disattivo » (39 x 32 dp)
+#46 > touche 62 923
+#46 DOIGT workshop_part_0 « A »
+#47 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE a11485ec21 | project=p-1b5cf39f no tuto
+#47 SON Son : rien ne joue.
+#47 LAYOUT CUT « Voce · Frase 3 » ellipsized (« … »)
+#47 LAYOUT OVERLAP « Voce · Frase 3 » over « Voce · Pezzo 1 » (48 x 13 dp)
+#47 LAYOUT OVERLAP « Voce · Pezzo 1 » over the touchable « Voce · Frase 3 Cambia il suono di Voce · » (51 x 24 dp)
+#47 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Voce · Frase 3 Cambia il suono di Voce · » (70 x 8 dp)
+#47 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Suono di Voce · Frase 3 Muta Voce · Fras » (15 x 8 dp)
+#47 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Ascolta solo la traccia Voce · Frase 3 d » (40 x 8 dp)
+#47 LAYOUT OVERLAP « A · Pad 1 » over the touchable « Suono di Voce · Frase 3 Muta Voce · Fras » (15 x 14 dp)
+#47 LAYOUT OVERLAP « A · Pad 1 » over the touchable « Ascolta solo la traccia Voce · Frase 3 d » (30 x 14 dp)
+#47 LAYOUT OVERLAP « A · Pad 1 » over the touchable « Chiudi Ma chanson préférée » (51 x 4 dp)
+#47 LAYOUT OVERLAP « Voce · Frase 3 » over the touchable « Chiudi Ma chanson préférée » (54 x 12 dp)
+#47 LAYOUT OVERLAP « Voce · Frase 3 » over the touchable « Ascolta solo la traccia Ma chanson préfé » (40 x 18 dp)
+#47 LAYOUT OVERLAP « A » over the touchable « Suono di Voce Muta Voce attivo » (9 x 17 dp)
+#47 LAYOUT OVERLAP « “Voce · Frase 3” è su una nuova traccia audio, alla battuta 1, all'inizio di “A”. » over the touchable « Suono di Batteria Muta Batteria attivo » (40 x 20 dp)
+#47 LAYOUT OVERLAP « “Voce · Frase 3” è su una nuova traccia audio, alla battuta 1, all'inizio di “A”. » over the touchable « Ascolta solo la traccia Batteria disatti » (39 x 20 dp)
+#47 LAYOUT OVERLAP « Annulla » floats over the touchable « Suono di Batteria Muta Batteria attivo » (40 x 12 dp)
+#47 LAYOUT OVERLAP « Annulla » floats over the touchable « Ascolta solo la traccia Batteria disatti » (28 x 12 dp)
+#47 LAYOUT OVERLAP « Vai al brano » floats over the touchable « Ascolta solo la traccia Batteria disatti » (7 x 12 dp)
+#47 LAYOUT CONTRAST « A » 4.12:1 (needs 4.5:1, 13 sp)
+#47 LAYOUT CONTRAST « Vai al brano » 3.73:1 (needs 4.5:1, 14 sp)
+#47 LAYOUT TARGET « Suono di Voce · Frase 3 Muta Voce · Frase 3 attivo » 40 x 22 dp (touch 48 x 48)
+#47 LAYOUT TARGET « Ascolta solo la traccia Voce · Frase 3 disattivo » 40 x 22 dp (touch 48 x 48)
+#47 > touche 237 824
+#47 DOIGT workshop_banner_go « Vai al brano »
+#48 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE de5ef06639 | project=p-1b5cf39f no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 205 525
+#48 DOIGT rien
+#49 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 68051aac8d | project=p-1b5cf39f no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT OVERLAP « Ma chanson préférée » over « “Voce · Frase 3” non suona più in “A”. » (164 x 19 dp)
+#49 LAYOUT OVERLAP « Salvato » over « “Voce · Frase 3” non suona più in “A”. » (46 x 18 dp)
+#49 LAYOUT OVERLAP « Pro » over « “Voce · Frase 3” non suona più in “A”. » (24 x 20 dp)
+#49 LAYOUT OVERLAP « Ma chanson préférée » over the touchable « Chiudi » (166 x 19 dp)
+#49 LAYOUT OVERLAP « Salvato » over the touchable « Chiudi » (46 x 18 dp)
+#49 LAYOUT OVERLAP « Pro » over the touchable « Chiudi » (24 x 20 dp)
+#49 LAYOUT OVERLAP « questa parte » over the touchable « Chiudi » (53 x 11 dp)
+#49 LAYOUT OVERLAP « “Voce · Frase 3” non suona più in “A”. » over the touchable « Modalità Pro. Tocca per cambiare modalit » (45 x 40 dp)
+#49 LAYOUT OVERLAP « Annulla » over the touchable « Suona questa parte Suona questa parte » (38 x 20 dp)
+#49 LAYOUT CONTRAST « questa parte » 3.61:1 (needs 4.5:1, 10 sp)
+#49 LAYOUT CONTRAST « Annulla » 3.63:1 (needs 4.5:1, 14 sp)
+#49 LAYOUT LABEL « done_bar » touchable without text nor description
+#49 > touche 506 42
+#49 DOIGT top_play « Suona questa parte »
+#50 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 18e0b82bfb | project=p-1b5cf39f no tuto
+#50 SON Son : rien ne joue.
+#50 > appui-long 205 525
+#50 DOIGT rien
+#51 ROUTE dialogue:tl_open | MODE pro | EMPREINTE bb93964fd6 | project=p-1b5cf39f no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 199 132
+#51 DOIGT tl_open « Apri in Tracce audio »
+#52 ROUTE tab_Sons | MODE pro | EMPREINTE a8ee576539 | project=p-1b5cf39f no tuto
+#52 SON Son : rien ne joue.
+#52 > glisse 294 800 294 400
+#52 DOIGT rien
+#53 ROUTE tab_Sons | MODE pro | EMPREINTE 5146160382 | project=p-1b5cf39f no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT CONTRAST « Inverti » 1.21:1 (needs 4.5:1, 14 sp)
+#53 > touche 258 330
+#53 DOIGT audio_page_1 « Remix »
+#54 ROUTE tab_Sons | MODE pro | EMPREINTE 3226bcddd9 | project=p-1b5cf39f no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT CONTRAST « Canzone: Ma chanson préférée » 3.36:1 (needs 4.5:1, 14 sp)
+#54 LAYOUT CONTRAST « Effetti » 4.24:1 (needs 4.5:1, 14 sp)
+#54 > glisse 294 740 294 400
+#54 DOIGT rien
+#55 ROUTE tab_Sons | MODE pro | EMPREINTE b32796675e | project=p-1b5cf39f no tuto
+#55 SON Son : rien ne joue.
+#55 > glisse 294 710 294 380
+#55 DOIGT rien (texte « Trascina la canzone sul tuo brano, o met »)
+#56 ROUTE tab_Sons | MODE pro | EMPREINTE 680e70cad7 | project=p-1b5cf39f no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 294 903
+#56 DOIGT remix_cut_thumb «  Taglia il brano »
+#57 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE c3ce15769e | project=p-1b5cf39f no tuto
+#57 SON Son : rien ne joue.
+#57 > glisse 391 466 482 466
+#57 DOIGT rien
+#58 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 22d450fc44 | project=p-1b5cf39f no tuto
+#58 SON Son : un bout de la chanson joue : la voix seule, 2,0 s.
+#58 LAYOUT CONTRAST « Aggiorna anche questi » 3.63:1 (needs 4.5:1, 14 sp)
+#58 LAYOUT CONTRAST « Voce » 3.81:1 (needs 4.5:1, 14 sp)
+#58 LAYOUT CONTRAST « Batteria » 3.60:1 (needs 4.5:1, 14 sp)
+#58 LAYOUT CONTRAST « Basso » 3.60:1 (needs 4.5:1, 14 sp)
+#58 LAYOUT CONTRAST « Resto » 3.66:1 (needs 4.5:1, 14 sp)
+#58 > touche 418 909
+#58 DOIGT cut_span_update « Aggiorna anche questi »
+#59 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 6f52bf3335 | project=p-1b5cf39f no tuto
+#59 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#59 > touche 54 1158
+#59 DOIGT tab_Structure « Struttura »
+#60 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE de5ef06639 | project=p-1b5cf39f no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 468 900
+#60 DOIGT my_pieces « I miei pezzi »
+#61 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 18d5216d71 | project=p-1b5cf39f no tuto
+#61 SON Son : rien ne joue.
+#61 LAYOUT OVERLAP «  Ma chanson préférée » over the touchable « Voce · Frase 3 Cambia il suono di Voce · » (60 x 20 dp)
+#61 LAYOUT OVERLAP « Voce · Frase 1Ritornello » over the touchable « Chiudi Ma chanson préférée » (54 x 25 dp)
+#61 LAYOUT OVERLAP « Voce · Frase 1Ritornello » over the touchable « Ascolta solo la traccia Ma chanson préfé » (40 x 13 dp)
+#61 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Suono di Ma chanson préférée Muta Ma cha » (15 x 5 dp)
+#61 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Ascolta solo la traccia Ma chanson préfé » (40 x 5 dp)
+#61 LAYOUT OVERLAP « A · Pad 1 » over the touchable « Suono di Voce Muta Voce attivo » (25 x 7 dp)
+#61 LAYOUT OVERLAP « A · Pad 1 » over the touchable « Ascolta solo la traccia Voce disattivo » (20 x 7 dp)
+#61 LAYOUT OVERLAP « Tocca un pezzo per ascoltarlo, poi scegli dove metterlo. » over the touchable « Suono di Batteria Muta Batteria attivo » (40 x 16 dp)
+#61 LAYOUT OVERLAP « Tocca un pezzo per ascoltarlo, poi scegli dove metterlo. » over the touchable « Ascolta solo la traccia Batteria disatti » (39 x 16 dp)
+#61 > glisse 150 660 150 420
+#61 DOIGT workshop_tile_103484abfcf1 « Voce · Frase 1Ritornello »
+#62 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 1b30af71e8 | project=p-1b5cf39f no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT OVERLAP « Voce · Frase 3 » over « Voce · Pezzo 1 » (48 x 8 dp)
+#62 LAYOUT OVERLAP « A · Pad 1 » over the touchable « Suono di Synth Muta Synth attivo » (15 x 10 dp)
+#62 LAYOUT OVERLAP « A · Pad 1 » over the touchable « Ascolta solo la traccia Synth disattivo » (30 x 10 dp)
+#62 LAYOUT OVERLAP « Voce · Pezzo 1 » over the touchable « Voce · Frase 3 Cambia il suono di Voce · » (51 x 21 dp)
+#62 LAYOUT OVERLAP « Voce · Pezzo 1 » over the touchable « Ascolta solo la traccia Voce · Frase 3 d » (40 x 17 dp)
+#62 LAYOUT OVERLAP « 4,0 s · Voce » over the touchable « Suono di Voce · Frase 3 Muta Voce · Fras » (15 x 5 dp)
+#62 LAYOUT OVERLAP « 4,0 s · Voce » over the touchable « Ascolta solo la traccia Voce · Frase 3 d » (40 x 5 dp)
+#62 LAYOUT OVERLAP « 4,0 s · Voce » over the touchable « Chiudi Ma chanson préférée » (70 x 13 dp)
+#62 LAYOUT OVERLAP « Pad 1 · A » over the touchable « Chiudi Ma chanson préférée » (51 x 18 dp)
+#62 LAYOUT OVERLAP « Voce · Frase 3 » over the touchable « Ascolta solo la traccia Ma chanson préfé » (40 x 5 dp)
+#62 LAYOUT OVERLAP « Voce · Frase 3 » over the touchable « Suono di Voce Muta Voce attivo » (9 x 11 dp)
+#62 LAYOUT OVERLAP « Voce · Frase 3 » over the touchable « Ascolta solo la traccia Voce disattivo » (39 x 11 dp)
+#62 LAYOUT OVERLAP « 4,0 s · Voce » over the touchable « Suono di Voce Muta Voce attivo » (25 x 9 dp)
+#62 LAYOUT OVERLAP « 4,0 s · Voce » over the touchable « Ascolta solo la traccia Voce disattivo » (38 x 9 dp)
+#62 LAYOUT CONTRAST « Pad 1 · A » 4.12:1 (needs 4.5:1, 13 sp)
+#62 > touche 410 535
+#62 DOIGT workshop_tile_3249504a2e0f « Voce · Frase 2 »
+#63 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 617eecf640 | project=p-1b5cf39f no tuto
+#63 SON Son : un bout de la chanson joue : la voix seule, 2,0 s.
+#63 LAYOUT OVERLAP « 4,0 s · Voce » over the touchable « Suono di Voce Muta Voce attivo » (25 x 18 dp)
+#63 LAYOUT OVERLAP « 4,0 s · Voce » over the touchable « Ascolta solo la traccia Voce disattivo » (38 x 18 dp)
+#63 LAYOUT OVERLAP « Il pad live 1 è aggiornato. » over the touchable « Suono di Batteria Muta Batteria attivo » (40 x 19 dp)
+#63 LAYOUT OVERLAP « Il pad live 1 è aggiornato. » over the touchable « Ascolta solo la traccia Batteria disatti » (39 x 19 dp)
+#63 LAYOUT CONTRAST « 2,0 s · Voce » 3.69:1 (needs 4.5:1, 13 sp)
+#63 > touche 107 894
+#63 DOIGT workshop_to_pads « Su un pad »
+#64 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 4a9040feef | project=p-1b5cf39f no tuto
+#64 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#64 LAYOUT OVERLAP « Dove metto “Voce · Frase 2”? » over the touchable « Suono di Batteria Muta Batteria attivo » (40 x 16 dp)
+#64 LAYOUT OVERLAP « Dove metto “Voce · Frase 2”? » over the touchable « Ascolta solo la traccia Batteria disatti » (39 x 16 dp)
+#64 LAYOUT CONTRAST « Su un pad » 3.88:1 (needs 4.5:1, 13 sp)
+#64 > glisse 300 935 300 650
+#64 COUVERT « I miei pezzi » couvre « my_pieces_scrim »
+#64 REFUS doigt couvert : « I miei pezzi » couvre « my_pieces_scrim »
+BENCH-FLAG where=gesture:glisse n=64 target="my_pieces_scrim" found=oui covered_by="I miei pezzi" bounds=0,144,588,954 why=doigt-couvert at=300,935
+#65 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 47a376931f | project=p-1b5cf39f no tuto
+#65 SON Son : rien ne joue.
+#65 > glisse 294 866 294 600
+#65 DOIGT workshop_to_track « Nel brano »
+#66 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 1b9194e52b | project=p-1b5cf39f no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT OVERLAP « 5 » over the touchable « Suono di Batteria Muta Batteria attivo » (9 x 9 dp)
+#66 LAYOUT OVERLAP « 5 » floats over the touchable « Suono di Batteria Muta Batteria attivo » (40 x 23 dp)
+#66 LAYOUT OVERLAP « 9 » floats over the touchable « Suono di Batteria Muta Batteria attivo » (40 x 3 dp)
+#66 LAYOUT OVERLAP « 5 » floats over the touchable « Ascolta solo la traccia Batteria disatti » (27 x 23 dp)
+#66 LAYOUT OVERLAP « 6 » floats over the touchable « Ascolta solo la traccia Batteria disatti » (6 x 23 dp)
+#66 LAYOUT OVERLAP « 9 » floats over the touchable « Ascolta solo la traccia Batteria disatti » (27 x 3 dp)
+#66 LAYOUT OVERLAP « 10 » floats over the touchable « Ascolta solo la traccia Batteria disatti » (6 x 3 dp)
+#66 > touche 84 756
+#66 DOIGT workshop_pad_4 « 5 »
+#67 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE e91abaa92c | project=p-1b5cf39f no tuto
+#67 SON Son : rien ne joue.
+#67 LAYOUT OVERLAP « Annulla » over the touchable « Suono di Batteria Muta Batteria attivo » (31 x 8 dp)
+#67 LAYOUT OVERLAP « Annulla » floats over the touchable « Suono di Batteria Muta Batteria attivo » (40 x 32 dp)
+#67 LAYOUT OVERLAP « Annulla » floats over the touchable « Ascolta solo la traccia Batteria disatti » (28 x 32 dp)
+#67 LAYOUT OVERLAP « Vai ai pad » floats over the touchable « Ascolta solo la traccia Batteria disatti » (7 x 32 dp)
+#67 LAYOUT CONTRAST « Pad 5 » 4.12:1 (needs 4.5:1, 13 sp)
+#67 LAYOUT CONTRAST « Vai ai pad » 3.73:1 (needs 4.5:1, 14 sp)
+#67 > touche 510 544
+#67 DOIGT workshop_more_3249504a2e0f
+#68 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE eabf0a1442 | project=p-1b5cf39f no tuto
+#68 SON Son : rien ne joue.
+#68 LAYOUT OVERLAP « Voce · Frase 3 » over « Nome del pezzo » (82 x 18 dp)
+#68 LAYOUT OVERLAP « Annulla » over « 2,0 s · Voce » (36 x 5 dp)
+#68 LAYOUT OVERLAP « Nel brano » over «  Ascolta » (43 x 9 dp)
+#68 LAYOUT OVERLAP « Voce · Frase 3 » over the touchable « Voce · Frase 2 » (82 x 31 dp)
+#68 LAYOUT OVERLAP « 4,0 s · Voce » over the touchable « Voce · Frase 2 » (70 x 9 dp)
+#68 LAYOUT OVERLAP « Voce · Frase 4 » over the touchable « Voce · Frase 2 » (80 x 31 dp)
+#68 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Voce · Frase 2 » (70 x 9 dp)
+#68 LAYOUT OVERLAP « “Voce · Frase 2” è sul pad live 5. » over the touchable « Voce · Frase 2 » (206 x 9 dp)
+#68 LAYOUT OVERLAP « Dove metto “Voce · Frase 2”? » over the touchable « Colore 1 » (48 x 15 dp)
+#68 LAYOUT OVERLAP « Dove metto “Voce · Frase 2”? » over the touchable « Colore 2 » (48 x 15 dp)
+#68 LAYOUT OVERLAP « Dove metto “Voce · Frase 2”? » over the touchable « Colore 3 » (48 x 15 dp)
+#68 LAYOUT OVERLAP « Dove metto “Voce · Frase 2”? » over the touchable « Colore 4 » (22 x 15 dp)
+#68 LAYOUT OVERLAP « 2,0 s · Voce » over the touchable « Suono di Batteria Muta Batteria attivo » (40 x 18 dp)
+#68 LAYOUT OVERLAP « 2,0 s · Voce » over the touchable « Ascolta solo la traccia Batteria disatti » (13 x 18 dp)
+#68 LAYOUT OVERLAP « 2,0 s · Voce » over the touchable « Annulla » (62 x 18 dp)
+#68 LAYOUT OVERLAP « OK » floats over the touchable « Opzioni del pezzo » (40 x 31 dp)
+#68 LAYOUT CONTRAST « A · Pad 1 » 2.17:1 (needs 4.5:1, 13 sp)
+#68 LAYOUT CONTRAST « Voce · Pezzo 1 » 3.55:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « 4,0 s · Voce » 2.61:1 (needs 4.5:1, 13 sp)
+#68 LAYOUT CONTRAST « Pad 1 · A » 2.17:1 (needs 4.5:1, 13 sp)
+#68 LAYOUT CONTRAST « Voce · Frase 2 » 3.55:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « 2,0 s · Voce » 2.61:1 (needs 4.5:1, 13 sp)
+#68 LAYOUT CONTRAST « Pad 5 » 2.17:1 (needs 4.5:1, 13 sp)
+#68 LAYOUT CONTRAST « Voce · Frase 4 » 3.10:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « “Voce · Frase 2” è sul pad live 5. » 3.10:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « Annulla » 3.32:1 (needs 4.5:1, 14 sp)
+#68 > retour
+#68 RETOUR
+#69 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 01f9ca0981 | project=p-1b5cf39f no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 226 794
+#69 DOIGT workshop_banner_go « Vai ai pad »
+#70 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 11e898dc7d | project=p-1b5cf39f no tuto
+#70 SON Son : rien ne joue.
+#70 LAYOUT CONTRAST « Nuova versione » 3.34:1 (needs 4.5:1, 13 sp)
+#70 LAYOUT CONTRAST « Acid 303 » 3.23:1 (needs 4.5:1, 13 sp)
+#70 > touche 142 1044
+#70 DOIGT live_tab_Pads « Pad »
+#71 ROUTE live_pads_grid | MODE pro | EMPREINTE fe99e8c570 | project=p-1b5cf39f no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT OVERLAP « REC » over « Ferma tutto » (26 x 15 dp)
+#71 LAYOUT OVERLAP « REC » over the touchable « Ferma tutto Ferma tutto » (26 x 15 dp)
+#71 LAYOUT OVERLAP « 8 » over the touchable « Pad 2 · vuoto » (11 x 19 dp)
+#71 LAYOUT OVERLAP « Ferma tutto » over the touchable « Registra la performance » (41 x 32 dp)
+#71 LAYOUT OVERLAP « Tocca: suona · tieni premuto: cambia » over the touchable « Suona da una parte » (86 x 39 dp)
+#71 LAYOUT OVERLAP « Voce · Pezzo 1 » over the touchable « Cos'è “Lancia a e Caselle”? » (25 x 13 dp)
+#71 LAYOUT OVERLAP « + » over the touchable « Batteria · A · vuoto » (24 x 13 dp)
+#71 LAYOUT OVERLAP « + » over the touchable « Batteria · B · vuoto » (24 x 27 dp)
+#71 LAYOUT OVERLAP « + » over the touchable « Voce · Frase 3 · A · pronto » (24 x 13 dp)
+#71 LAYOUT OVERLAP « + » over the touchable « Voce · Frase 3 · B · vuoto » (24 x 27 dp)
+#71 LAYOUT OVERLAP « Voce · Frase 2 » over the touchable « Batteria · E · vuoto » (62 x 27 dp)
+#71 LAYOUT OVERLAP « Voce · Frase 2 » over the touchable « Acid 303 · E · vuoto » (55 x 27 dp)
+#71 LAYOUT OVERLAP « 1 batt. » over the touchable « Batteria · F · vuoto » (36 x 11 dp)
+#71 LAYOUT OVERLAP « + » over the touchable « Voce · Frase 3 · E · vuoto » (24 x 41 dp)
+#71 LAYOUT OVERLAP « + » over the touchable « Batteria · H · vuoto » (24 x 32 dp)
+#71 LAYOUT OVERLAP « + » over the touchable « Ferma la traccia » (24 x 8 dp)
+#71 LAYOUT OVERLAP « + » over the touchable « Voce · Frase 3 · H · vuoto » (24 x 32 dp)
+#71 LAYOUT CONTRAST « BPM » 1.82:1 (needs 4.5:1, 12 sp)
+#71 LAYOUT CONTRAST « 2 batt. » 4.42:1 (needs 4.5:1, 13 sp)
+#71 LAYOUT CONTRAST « 1 batt. » 4.42:1 (needs 4.5:1, 13 sp)
+#71 > touche 45 48
+#71 DOIGT live_pads_full_close
+#72 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 11e898dc7d | project=p-1b5cf39f no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 534 1158
+#72 DOIGT tab_Plus « Altro »
+#73 ROUTE plus/tab_Plus | MODE pro | EMPREINTE ef7cd300da | project=p-1b5cf39f no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 294 210
+#73 DOIGT plus_home « Home »
+#74 ROUTE launch | MODE pro | EMPREINTE 272dad534e | project=p-1b5cf39f no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 294 664
+#74 DOIGT launch_projects « I miei progetti »
+#75 ROUTE dialogue:projects | MODE pro | EMPREINTE b46e832588 | project=p-1b5cf39f no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 534 723
+#75 DOIGT project_menu_p-32d71ae8
+#76 ROUTE dialogue:project_opening_p-32d71ae8 | MODE pro | EMPREINTE d678e07576 | project=p-1b5cf39f no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 371 879
+#76 DOIGT #15162 « Duplica »
+#77 ROUTE dialogue:projects | MODE pro | EMPREINTE 15e88ba366 | project=p-1b5cf39f no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 534 555
+#77 DOIGT project_menu_p-0a44a448
+#78 ROUTE dialogue:project_delete_p-0a44a448 | MODE pro | EMPREINTE 37f68aec26 | project=p-1b5cf39f no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 431 639
+#78 DOIGT #15192 « Rinomina »
+#78 DIALOGUE 0.3 s
+#79 ROUTE dialogue:project_name_field | MODE pro | EMPREINTE e0b0d333dd | project=p-1b5cf39f no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 468 611
+#79 DOIGT name_clear
+#79 DIALOGUE 0.2 s
+#80 ROUTE dialogue:project_name_field | MODE pro | EMPREINTE dc7a31e126 | project=p-1b5cf39f no tuto
+#80 SON Son : rien ne joue.
+#80 > ecris Prova banca
+#80 DIALOGUE 0.2 s
+#81 ROUTE dialogue:project_name_field | MODE pro | EMPREINTE 05e64e2e0b | project=p-1b5cf39f no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 460 758
+#81 DOIGT project_rename_ok « OK »
+#81 DIALOGUE 0.2 s
+#82 ROUTE dialogue:projects | MODE pro | EMPREINTE fa6aa17eaa | project=p-1b5cf39f no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 250 837
+#82 DOIGT project_p-32d71ae8 « Remix »
+#82 DIALOGUE 0.3 s
+#83 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE adf73fa303 | project=p-32d71ae8 no tuto
+#83 SON Son : rien ne joue.
+#83 LAYOUT TARGET « Suono di Voce · Frase 1 Muta Voce · Frase 1 attivo » 40 x 22 dp (touch 48 x 48)
+#83 LAYOUT TARGET « Ascolta solo la traccia Voce · Frase 1 disattivo » 40 x 22 dp (touch 48 x 48)
+#83 > touche 468 900
+#83 DOIGT my_pieces « I miei pezzi »
+#84 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE d991e982e4 | project=p-32d71ae8 no tuto
+#84 SON Son : rien ne joue.
+#84 LAYOUT OVERLAP « Voce · Pezzo 1 » over the touchable « Voce · Frase 1 Cambia il suono di Voce · » (51 x 21 dp)
+#84 LAYOUT OVERLAP « Voce · Pezzo 1 » over the touchable « Ascolta solo la traccia Voce · Frase 1 d » (40 x 17 dp)
+#84 LAYOUT OVERLAP « 4,0 s · Voce » over the touchable « Suono di Voce · Frase 1 Muta Voce · Fras » (15 x 5 dp)
+#84 LAYOUT OVERLAP « 4,0 s · Voce » over the touchable « Ascolta solo la traccia Voce · Frase 1 d » (40 x 5 dp)
+#84 LAYOUT OVERLAP « Voce · Frase 3 » over the touchable « Suono di Voce Riattiva Voce disattivo » (9 x 11 dp)
+#84 LAYOUT OVERLAP « 4,0 s · Voce » over the touchable « Suono di Voce Riattiva Voce disattivo » (25 x 18 dp)
+#84 LAYOUT OVERLAP « Voce · Frase 5 » over the touchable « Suono di Batteria Riattiva Batteria disa » (9 x 15 dp)
+#84 LAYOUT OVERLAP « Voce · Frase 5 » over the touchable « Ascolta solo la traccia Batteria disatti » (39 x 15 dp)
+#84 > touche 510 502
+#84 DOIGT workshop_tile_3249504a2e0f « Voce · Frase 2 »
+#85 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 9c4a88ca9b | project=p-32d71ae8 no tuto
+#85 SON Son : un bout de la chanson joue : la voix seule, 2,0 s.
+#85 LAYOUT CONTRAST « Pad 5 » 2.89:1 (needs 4.5:1, 13 sp)
+#85 > glisse 150 560 150 790
+#85 DOIGT workshop_tile_c6fb2fe0c0a7 « Voce · Pezzo 1 »
+#86 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 3790cf0e99 | project=p-32d71ae8 no tuto
+#86 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#86 LAYOUT OVERLAP «  Ma chanson préférée » over the touchable « Voce · Frase 1 Cambia il suono di Voce · » (59 x 20 dp)
+#86 LAYOUT OVERLAP « Voce · Frase 1Ritornello » over the touchable « Chiudi Ma chanson préférée » (54 x 32 dp)
+#86 LAYOUT OVERLAP « Voce · Frase 1Ritornello » over the touchable « Ascolta solo la traccia Ma chanson préfé » (40 x 6 dp)
+#86 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Suono di Ma chanson préférée Muta Ma cha » (15 x 12 dp)
+#86 LAYOUT OVERLAP « 3,0 s · Voce » over the touchable « Ascolta solo la traccia Ma chanson préfé » (40 x 12 dp)
+#86 LAYOUT OVERLAP « Voce · Pezzo 1 » over the touchable « Suono di Voce Riattiva Voce disattivo » (9 x 11 dp)
+#86 LAYOUT OVERLAP « Voce · Pezzo 1 » over the touchable « Ascolta solo la traccia Voce disattivo » (36 x 11 dp)
+#86 LAYOUT OVERLAP « Voce · Pezzo 1 » over the touchable « Suono di Batteria Riattiva Batteria disa » (9 x 5 dp)
+#86 LAYOUT OVERLAP « 4,0 s · Voce » over the touchable « Suono di Batteria Riattiva Batteria disa » (25 x 18 dp)
+#86 LAYOUT OVERLAP « 4,0 s · Voce » over the touchable « Ascolta solo la traccia Batteria disatti » (38 x 18 dp)
+#86 LAYOUT OVERLAP « Pad 1 · A » over the touchable « Suono di Batteria Riattiva Batteria disa » (25 x 4 dp)
+#86 LAYOUT OVERLAP « Pad 1 · A » over the touchable « Ascolta solo la traccia Batteria disatti » (20 x 4 dp)
+#86 LAYOUT CONTRAST « Pad 1 · A » 1.27:1 (needs 4.5:1, 13 sp)
+#86 LAYOUT CONTRAST « Pad 5 » 1.38:1 (needs 4.5:1, 13 sp)
+#86 > touche 510 492
+#86 DOIGT workshop_song_delete_3a02635f77d71cd9a979f25b
+#87 ROUTE dialogue:workshop_delete_dialog | MODE pro | EMPREINTE eea15445cc | project=p-32d71ae8 no tuto
+#87 SON Son : rien ne joue.
+#87 LAYOUT CONTRAST « I suoi pezzi lasciano il laboratorio; le sue tracce separate restano, un progetto le usa. Nulla sarà tolto dai tuoi progetti. » 3.53:1 (needs 4.5:1, 14 sp)
+#87 LAYOUT CONTRAST « Annulla » 2.65:1 (needs 4.5:1, 14 sp)
+#87 LAYOUT CONTRAST « Elimina » 2.65:1 (needs 4.5:1, 14 sp)
+#87 > retour
+#87 RETOUR
+#88 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE d64651833c | project=p-32d71ae8 no tuto
+#88 SON Son : rien ne joue.
+#88 > touche 510 492
+#88 DOIGT workshop_song_delete_3a02635f77d71cd9a979f25b
+#89 ROUTE dialogue:workshop_delete_dialog | MODE pro | EMPREINTE eea15445cc | project=p-32d71ae8 no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 495 762
+#89 DOIGT workshop_delete_confirm « Elimina »
+#90 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 7a780e642e | project=p-32d71ae8 no tuto
+#90 SON Son : rien ne joue.
+#90 LAYOUT OVERLAP « I miei pezzi » over the touchable « Ascolta solo la traccia Batteria disatti » (39 x 7 dp)
+#90 LAYOUT OVERLAP « Ancora nessun pezzo. Taglia un brano: ogni pezzo finisce qui da solo. » over the touchable « Voce · Frase 1 Cambia il suono di Voce · » (94 x 27 dp)
+#90 LAYOUT OVERLAP « Ancora nessun pezzo. Taglia un brano: ogni pezzo finisce qui da solo. » over the touchable « Suono di Voce · Frase 1 Muta Voce · Fras » (40 x 19 dp)
+#90 LAYOUT OVERLAP « Ancora nessun pezzo. Taglia un brano: ogni pezzo finisce qui da solo. » over the touchable « Ascolta solo la traccia Voce · Frase 1 d » (40 x 19 dp)
+#90 > touche 48 1062
+#90 DOIGT thumb_projects « I miei progetti »
+#91 ROUTE dialogue:projects | MODE pro | EMPREINTE 11bdedb548 | project=p-32d71ae8 no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 250 660
+#91 DOIGT project_p-1b5cf39f « Ma chanson préférée »
+#92 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 662257686d | project=p-1b5cf39f no tuto
+#92 SON Son : rien ne joue.
+#92 LAYOUT OVERLAP « Ancora nessun pezzo. Taglia un brano: ogni pezzo finisce qui da solo. » over the touchable « Voce · Frase 3 Cambia il suono di Voce · » (95 x 27 dp)
+#92 LAYOUT OVERLAP « Ancora nessun pezzo. Taglia un brano: ogni pezzo finisce qui da solo. » over the touchable « Suono di Voce · Frase 3 Muta Voce · Fras » (40 x 19 dp)
+#92 LAYOUT OVERLAP « Ancora nessun pezzo. Taglia un brano: ogni pezzo finisce qui da solo. » over the touchable « Ascolta solo la traccia Voce · Frase 3 d » (40 x 19 dp)
+#92 > touche 54 394
+#92 DOIGT workshop_back
+#93 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 3f8c6af480 | project=p-1b5cf39f no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 333 1062
+#93 DOIGT thumb_play « Suona il brano »
+#94 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE ee299f997f | project=p-1b5cf39f no tuto
+#94 SON Son : le morceau joue (partie « A ») ; avec la chanson « Ma chanson préférée » entière.
+#94 > touche 192 520
+#94 DOIGT rien
+#95 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE c79afc01aa | project=p-1b5cf39f no tuto
+#95 SON Son : le morceau joue (partie « A ») ; avec la chanson « Ma chanson préférée » entière.
+#95 > touche 506 42
+#95 DOIGT top_play « Suona questa parte »
+#96 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 9f9b2e6f1e | project=p-1b5cf39f no tuto
+#96 SON Son : le morceau joue (partie « A ») ; avec la chanson « Ma chanson préférée » entière.
+#96 > touche 534 1158
+#96 DOIGT tab_Plus « Altro »
+#97 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 7d3db64710 | project=p-1b5cf39f no tuto
+#97 SON Son : le morceau joue (partie « A ») ; avec la chanson « Ma chanson préférée » entière.
+#97 > touche 294 210
+#97 DOIGT plus_home « Home »
+#98 ROUTE launch | MODE pro | EMPREINTE fb61b2b0b2 | project=p-1b5cf39f no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 294 829
+#98 DOIGT launch_remix « Remix »
+#99 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 7de361e0ca | project=p-1b5cf39f no tuto
+#99 SON Son : rien ne joue.
+#99 > touche 510 325
+#99 DOIGT delete_3a02635f77d71cd9a979f25b
+#100 ROUTE dialogue:delete_stems_dialog | MODE pro | EMPREINTE 3dbc701a1f | project=p-1b5cf39f no tuto
+#100 SON Son : rien ne joue.
+#100 LAYOUT CONTRAST « OK » 3.10:1 (needs 4.5:1, 14 sp)
+#100 > touche 508 738
+#100 DOIGT delete_stems_ok « OK »
+#101 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 7de361e0ca | project=p-1b5cf39f no tuto
+#101 SON Son : rien ne joue.
+#101 > fin
+#101 BENCH-VERDICT ok where=seat.fin
+#101 FIN : fin

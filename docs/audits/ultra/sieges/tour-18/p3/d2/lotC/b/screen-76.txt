@@ -1,0 +1,26 @@
+Écran 76 (588x1278)
+dessin @ 294,36
+texte « Sonido de: Acordes » @ 180,108
+texte « Cerrar » @ 513,108
+texte « Toca un sonido: sustituye al de esta pista en toda la canción. » @ 294,186
+icône ← @ 60,264
+texte « Pads » @ 330,264
+bouton (nuage) (dents de scie) « Pad Sierra · sube despacio » [sélectionné] @ 294,360
+icône ☆ @ 516,360
+bouton (nuage) (zigzag) « Pad cálido Triángulo · sube despacio » @ 294,468
+icône ☆ @ 516,468
+bouton (nuage) (dents de scie) « Acordes future bass Sierra · 7 voces · sostenido » @ 294,576
+icône ☆ @ 516,576
+bouton (nuage) (dents de scie) « Cuerdas Sierra · sube despacio » @ 294,684
+icône ☆ @ 516,684
+bouton (dé) « Al azar » @ 156,786
+bouton ★ « Guardar este sonido » @ 432,786
+texte « “Guardar este sonido” lo guarda en tus favoritos, para todos tus proyectos. » @ 294,867
+titre « INSTRUMENTOS REALES » @ 167,921
+texte « Grabados nota a nota. Se descargan una sola vez (mejor con Wi-Fi); mientras tanto, la pista toca un sonido de sintetizador. » @ 294,985
+bouton (touches de piano) « Piano de cola Para descargar: 11 MB » @ 294,1086
+icône ▶ @ 516,1086
+bouton (touches de piano) « Piano de concierto Para descargar: 16 MB » @ 294,1194
+icône ▶ @ 516,1194
+bouton (vagues) « Cuerdas Para descargar: 9 MB » [coupé] @ 294,1266
+icône ▶ [coupé] @ 516,1275

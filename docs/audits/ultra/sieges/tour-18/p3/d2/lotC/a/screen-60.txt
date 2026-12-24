@@ -1,0 +1,77 @@
+Écran 60 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Perkusja 16 padów » [coupé] @ 44,186
+onglet « Acid 303 Pętla acid » @ 152,186
+onglet « Wokal Mikrofon » @ 308,186
+onglet « Remix Rozdziel » @ 457,186
+bouton « Syntezator » ⋮ @ 634,186
+icône ♪ « Dźwięk » @ 810,186
+image ← @ 10,187
+image → @ 889,187
+texte « Część: A » @ 65,249
+bouton « Klawiatura » @ 98,324
+bouton « Nuty » [sélectionné] @ 236,324
+icône (poubelle et traits) «  Wyczyść » [désactivé] @ 800,324
+texte « Ustaw dźwięk ścieżki ↓ » @ 159,411
+bouton ● «  Nagraj moją melodię » @ 192,504
+icône (chronomètre) «  1 » @ 422,504
+bouton (horloge et flèche) «  Zachowaj to, co właśnie zagrane » [désactivé] @ 652,504
+bouton « ? » @ 860,504
+bouton « ✏ Rysuj » [sélectionné] @ 109,621
+bouton « ⬚ Zaznacz » @ 264,621
+bouton « Zobacz wszystko » @ 467,621
+texte «   Zoom » @ 73,696
+texte « − » @ 148,696
+texte « 102% » @ 221,696
+texte « + » @ 294,696
+texte « − » [désactivé] @ 141,777
+icône « 1 takt » ▾ @ 231,777
+texte « + » @ 321,777
+bouton « 1/16 » @ 481,777
+bouton « 1/8 » @ 575,777
+bouton « 1/4 » @ 664,777
+bouton « 1/2 » [sélectionné] @ 754,777
+texte « Pętla » @ 65,777
+texte «   Nuta » @ 401,777
+texte «   Siatka » @ 76,852
+bouton « 1/8 » @ 159,852
+bouton « 1/16 » [sélectionné] @ 252,852
+bouton « 1/16 t » @ 356,852
+bouton « 1/32 » @ 462,852
+bouton « Akordy » [sélectionné] @ 103,933
+bouton « Bas-duch » @ 242,933
+texte « Do rytmu 50% » @ 412,933
+texte « 100% » @ 556,933
+bouton « ? » @ 628,933
+texte « Wyczyść » [désactivé] @ 718,933
+texte « takt » @ 84,990
+bouton « 1 » @ 492,1002
+texte « E » @ 84,1056
+texte « D♯ » @ 84,1098
+texte « D » @ 84,1140
+texte « C♯ » [coupé] @ 84,1173
+dessin « Siatka nut: 0 nut » [coupé] @ 492,1110
+bouton (boussole) « Przewodnik  · Dodaj melodię 23 % » ⌃ [état « zwinięte »] @ 450,1221
+icône (dossier ouvert) « Utwory » @ 48,1293
+icône ↶ « Cofnij » @ 198,1293
+icône ↷ « Ponów » [désactivé] @ 341,1293
+bouton ▶ « utwór » @ 485,1293
+texte « 100 Tempo » @ 634,1293
+icône (trois points reliés) « Udostępnij » @ 788,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » [sélectionné] @ 268,1389
+onglet (curseurs) « Miks » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

@@ -1,0 +1,16 @@
+launch
+rhythm/tab_Sons
+dialogue:tempo_sheet
+dialogue:roll_menu
+pad_sound/tab_Sons
+dialogue:track_add_sheet
+synth/tab_Sons
+dialogue:roll_note_menu
+help_labels
+mixer/tab_Mix
+dialogue:pad_sheet
+plus/tab_Plus
+help_page/tab_Plus
+dialogue:guide
+dialogue:sound_chooser
+acid/tab_Sons

@@ -1,0 +1,48 @@
+Écran 11 (900x1509)
+texte « Zmień dźwięk » @ 136,35
+icône ▶ @ 786,48
+icône ✕ @ 858,48
+texte « Dla pada 16 (Zap) » @ 106,69
+bouton « Impreza 22 dźwięki » (cotillons) › [coupé] @ 450,86
+bouton ♪ « Inne 9 dźwięków » › @ 450,144
+texte « Dotknij ☆ przy dźwięku, aby znaleźć go w „Ulubionych”. » @ 300,213
+texte « Dotknij dźwięku, żeby go usłyszeć, „Użyj”, żeby stał się dźwiękiem pada 16 (Zap). » @ 416,252
+titre « NOWE DŹWIĘKI » @ 423,350
+texte « 84 » @ 831,350
+texte « Nowe paczki: 31 · aktualizacje: 53 (337,9 MB). » @ 271,395
+bouton « Uzupełnij wszystko » @ 450,458
+titre « PACZKI DŹWIĘKÓW » @ 186,581
+bouton « ? » @ 308,581
+texte « Pobieraj tylko, jeśli chcesz; każdą paczkę możesz usunąć, żeby zwolnić miejsce. » @ 412,628
+bouton (nuage et flèche) «  Pobierz wszystko (paczki: 84, 337,9 MB) » @ 450,690
+texte « Nowoczesne 808 » @ 141,761
+bouton « Pobierz » @ 782,774
+texte « 72 dźwięki · 2 MB » @ 123,792
+texte « Acid house » @ 106,845
+bouton « Pobierz » @ 782,858
+texte « 116 dźwięków · 2 MB » @ 136,876
+texte « Acid techno » @ 110,924
+bouton « Aktualizuj » @ 769,950
+texte « 128 dźwięków · 30 kB na urządzeniu » @ 208,955
+texte « Nowa wersja: więcej dźwięków » @ 194,981
+texte « Afro house » @ 104,1023
+bouton « Aktualizuj » @ 769,1049
+texte « 100 dźwięków · 53 kB na urządzeniu » @ 208,1054
+texte « Nowa wersja: więcej dźwięków » @ 194,1080
+texte « Afrobeats » @ 98,1122
+bouton « Aktualizuj » @ 769,1148
+texte « 108 dźwięków · 27 kB na urządzeniu » @ 208,1153
+texte « Nowa wersja: więcej dźwięków » @ 194,1179
+texte « Akai MPC60 » @ 112,1221
+bouton « Aktualizuj » @ 769,1247
+texte « 104 dźwięki · 7 kB na urządzeniu » @ 191,1252
+texte « Nowa wersja: więcej dźwięków » @ 194,1278
+texte « Amapiano » @ 98,1320
+bouton « Aktualizuj » @ 769,1346
+texte « 104 dźwięki · 24 kB na urządzeniu » @ 198,1351
+texte « Nowa wersja: więcej dźwięków » @ 194,1377
+texte « Wolne basy » @ 108,1424
+bouton « Pobierz » @ 782,1437
+texte « 19 dźwięków · 3 MB » @ 132,1455
+texte « Dęte drewniane » [coupé] @ 131,1499
+bouton « Pobierz » [coupé] @ 782,1500

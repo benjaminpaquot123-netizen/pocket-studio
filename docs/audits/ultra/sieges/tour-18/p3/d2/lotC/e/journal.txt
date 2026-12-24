@@ -1,0 +1,670 @@
+#0 SIEGE lang=zh-CN device=phone411 font=130 mode=pro theme=Night fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=301.5 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE eacde87adc | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « 专业 » 4.26:1 (needs 4.5:1, 13 sp)
+#1 > touche 308 580
+#1 DOIGT launch_new « 新歌曲 »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE 4fa946e4d0 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 189 1176
+#2 DOIGT start_empty_style « 空歌曲风格：无风格 ▾ »
+#3 ROUTE dialogue:start_empty_style_none | MODE pro | EMPREINTE a1c25a6b75 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 150 1200 150 200
+#3 DOIGT start_empty_style_dubstep « Dubstep »
+#4 ROUTE dialogue:start_empty_style_uk_garage | MODE pro | EMPREINTE d45b4e651f | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > glisse 150 1200 150 200
+#4 DOIGT start_empty_style_boom_bap « Boom bap »
+#5 ROUTE dialogue:start_empty_style_afro_house | MODE pro | EMPREINTE a526d41354 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 150 1107
+#5 DOIGT start_empty_style_reggaeton « Reggaeton »
+#6 ROUTE dialogue:new_project | MODE pro | EMPREINTE 8136b68368 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 308 1035
+#6 DOIGT start_empty « 我从零开始 »
+#7 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 5d2b3dd12e | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 308 944
+#7 DOIGT mode_card_pro « 专业 »
+#8 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE f02bf0f95d | project=p-53cbdbbf no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 543 205
+#8 DOIGT track_0 « 合成器 »
+#9 ROUTE synth/tab_Sons | MODE pro | EMPREINTE cc8297ef9a | project=p-53cbdbbf no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT TARGET « C 4 C 播放 » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « D 4 播放 » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « E 4 播放 » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « F 4 播放 » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « G 4 播放 » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « A 4 播放 » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « B 4 播放 » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « C 5 C 播放 » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « D 5 播放 » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « E 5 播放 » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « F 5 播放 » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « G 5 播放 » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « A 5 播放 » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « B 5 播放 » 23 x 150 dp (touch 48 x 150)
+#9 LAYOUT TARGET « C# 4 播放 » 16 x 91 dp (touch 48 x 91)
+#9 LAYOUT TARGET « D# 4 播放 » 16 x 91 dp (touch 48 x 91)
+#9 LAYOUT TARGET « F# 4 播放 » 16 x 91 dp (touch 48 x 91)
+#9 LAYOUT TARGET « G# 4 播放 » 16 x 91 dp (touch 48 x 91)
+#9 LAYOUT TARGET « A# 4 播放 » 16 x 91 dp (touch 48 x 91)
+#9 LAYOUT TARGET « C# 5 播放 » 16 x 91 dp (touch 48 x 91)
+#9 LAYOUT TARGET « D# 5 播放 » 16 x 91 dp (touch 48 x 91)
+#9 LAYOUT TARGET « F# 5 播放 » 16 x 91 dp (touch 48 x 91)
+#9 LAYOUT TARGET « G# 5 播放 » 16 x 91 dp (touch 48 x 91)
+#9 LAYOUT TARGET « A# 5 播放 » 16 x 91 dp (touch 48 x 91)
+#9 > touche 536 206
+#9 DOIGT track_sound_0 « 更换 合成器 的音色 »
+#10 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 2316c32335 | project=p-53cbdbbf no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « 音色：合成器 » over the touchable « 关闭面板 » (147 x 37 dp)
+#10 LAYOUT OVERLAP « 关闭 » over the touchable « 关闭面板 » (37 x 27 dp)
+#10 LAYOUT OVERLAP « 点一个音色：它会替换整首歌里这条音轨的音色。 » over the touchable « 关闭面板 » (369 x 25 dp)
+#10 LAYOUT OVERLAP « 贝斯 » over the touchable « 关闭面板 » (40 x 31 dp)
+#10 LAYOUT OVERLAP « 圆润贝斯 » over the touchable « 关闭面板 » (75 x 27 dp)
+#10 LAYOUT OVERLAP « 锯齿波 · 持续 » over the touchable « 关闭面板 » (90 x 23 dp)
+#10 LAYOUT OVERLAP « Sub 贝斯 » over the touchable « 关闭面板 » (77 x 27 dp)
+#10 LAYOUT OVERLAP « 三角波 · 持续 » over the touchable « 关闭面板 » (90 x 23 dp)
+#10 LAYOUT OVERLAP « Reese 贝斯 » over the touchable « 关闭面板 » (98 x 27 dp)
+#10 LAYOUT OVERLAP « 现代 Reese » over the touchable « 关闭面板 » (98 x 27 dp)
+#10 LAYOUT OVERLAP « 锯齿波 · 5 个声部 · 持续 » over the touchable « 关闭面板 » (163 x 23 dp)
+#10 LAYOUT OVERLAP « Wobble 贝斯 » over the touchable « 关闭面板 » (110 x 27 dp)
+#10 LAYOUT OVERLAP « 会说话的贝斯 » over the touchable « 关闭面板 » (112 x 27 dp)
+#10 LAYOUT OVERLAP « Growl 贝斯 » over the touchable « 关闭面板 » (95 x 27 dp)
+#10 LAYOUT OVERLAP « 锯齿波 · 3 个声部 · 持续 » over the touchable « 关闭面板 » (164 x 23 dp)
+#10 LAYOUT OVERLAP « DnB Reese » over the touchable « 关闭面板 » (97 x 23 dp)
+#10 LAYOUT OVERLAP « Riddim 贝斯 » over the touchable « 关闭面板 » (103 x 27 dp)
+#10 LAYOUT OVERLAP « 方波 · 持续 » over the touchable « 关闭面板 » (75 x 23 dp)
+#10 LAYOUT OVERLAP « Neuro 贝斯 » over the touchable « 关闭面板 » (97 x 27 dp)
+#10 LAYOUT OVERLAP « 锯齿波 · 3 个声部 · 持续 » over the touchable « 关闭面板 » (164 x 18 dp)
+#10 > touche 60 247
+#10 DOIGT synth_sounds_back
+#10 DIALOGUE 0.4 s
+#11 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 4683087db4 | project=p-53cbdbbf no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT OVERLAP « 搜索音色（警笛…） » over the touchable « 关闭面板 » (177 x 31 dp)
+#11 LAYOUT OVERLAP « 16 个声音 » over the touchable « 关闭面板 » (73 x 25 dp)
+#11 LAYOUT OVERLAP « Lead » over the touchable « 关闭面板 » (48 x 31 dp)
+#11 LAYOUT OVERLAP « 6 个声音 » over the touchable « 关闭面板 » (66 x 25 dp)
+#11 LAYOUT OVERLAP « Pad » over the touchable « 关闭面板 » (36 x 31 dp)
+#11 LAYOUT OVERLAP « 4 个声音 » over the touchable « 关闭面板 » (66 x 25 dp)
+#11 LAYOUT OVERLAP « Pluck » over the touchable « 关闭面板 » (53 x 31 dp)
+#11 LAYOUT OVERLAP « 键盘 » over the touchable « 关闭面板 » (40 x 31 dp)
+#11 LAYOUT OVERLAP « 2 个声音 » over the touchable « 关闭面板 » (65 x 25 dp)
+#11 LAYOUT OVERLAP « 效果 » over the touchable « 关闭面板 » (40 x 31 dp)
+#11 LAYOUT OVERLAP « 点声音上的 ☆，就能在“收藏”里找到它。 » over the touchable « 关闭面板 » (306 x 25 dp)
+#11 LAYOUT OVERLAP « 随机 » over the touchable « 关闭面板 » (39 x 27 dp)
+#11 LAYOUT OVERLAP « 保留这个声音 » over the touchable « 关闭面板 » (113 x 27 dp)
+#11 LAYOUT OVERLAP « “保留这个声音”会把它存进你的收藏，所有项目都能用。 » over the touchable « 关闭面板 » (367 x 49 dp)
+#11 LAYOUT OVERLAP « 真实乐器 » over the touchable « 关闭面板 » (66 x 23 dp)
+#11 LAYOUT OVERLAP « 逐个音符录制。只需下载一次（建议用 Wi-Fi）；下载前，音轨先用合成器音色演奏。 » over the touchable « 关闭面板 » (367 x 49 dp)
+#11 > touche 308 608
+#11 DOIGT synth_sounds_folder_Nappes « Pad »
+#11 DIALOGUE 0.2 s
+#12 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE e4bd1ba361 | project=p-53cbdbbf no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT OVERLAP « Pad » over the touchable « 关闭面板 » (34 x 23 dp)
+#12 LAYOUT OVERLAP « 锯齿波 · 缓缓上升 » over the touchable « 关闭面板 » (122 x 23 dp)
+#12 LAYOUT OVERLAP « 温暖 Pad » over the touchable « 关闭面板 » (76 x 27 dp)
+#12 LAYOUT OVERLAP « 三角波 · 缓缓上升 » over the touchable « 关闭面板 » (122 x 23 dp)
+#12 LAYOUT OVERLAP « Future Bass 和弦 » over the touchable « 关闭面板 » (147 x 27 dp)
+#12 LAYOUT OVERLAP « 锯齿波 · 7 个声部 · 持续 » over the touchable « 关闭面板 » (163 x 23 dp)
+#12 LAYOUT OVERLAP « 弦乐 » over the touchable « 关闭面板 » (37 x 27 dp)
+#12 LAYOUT OVERLAP « 三角钢琴 » over the touchable « 关闭面板 » (75 x 27 dp)
+#12 LAYOUT OVERLAP « 待下载：11 MB » over the touchable « 关闭面板 » (104 x 23 dp)
+#12 LAYOUT OVERLAP « 音乐会钢琴 » over the touchable « 关闭面板 » (93 x 27 dp)
+#12 LAYOUT OVERLAP « 待下载：16 MB » over the touchable « 关闭面板 » (107 x 23 dp)
+#12 LAYOUT OVERLAP « 待下载：9 MB » over the touchable « 关闭面板 » (100 x 23 dp)
+#12 > touche 270 452
+#12 DOIGT synth_sounds_23 « 温暖 Pad »
+#12 DIALOGUE 0.3 s
+#13 ROUTE synth/tab_Sons | MODE pro | EMPREINTE dd76041cc5 | project=p-53cbdbbf no tuto
+#13 SON Son : 1 note du synthé.
+#13 LAYOUT OVERLAP « 我的项目 1 » over « 新音色：温暖 Pad » (91 x 21 dp)
+#13 LAYOUT OVERLAP « 专业 » over « 新音色：温暖 Pad » (3 x 27 dp)
+#13 LAYOUT OVERLAP « 这个段落 » over « 撤销 » (30 x 6 dp)
+#13 LAYOUT OVERLAP « 我的项目 1 » over the touchable « 关闭 » (93 x 30 dp)
+#13 LAYOUT OVERLAP « 专业 » over the touchable « 关闭 » (33 x 27 dp)
+#13 LAYOUT OVERLAP « A » over the touchable « 关闭 » (14 x 23 dp)
+#13 LAYOUT OVERLAP « 这个段落 » over the touchable « 关闭 » (47 x 20 dp)
+#13 LAYOUT OVERLAP « 新音色：温暖 Pad » over the touchable « 专业模式。轻触切换模式。 切换模式 » (13 x 27 dp)
+#13 LAYOUT OVERLAP « 撤销 » over the touchable « 播放这个段落 播放这个段落 » (32 x 27 dp)
+#13 LAYOUT LABEL « done_bar » touchable without text nor description
+#13 > glisse 590 1000 590 400
+#13 DOIGT rien
+#14 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 55b5915dd9 | project=p-53cbdbbf no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 440 205
+#14 DOIGT track_0 « 温暖 Pad »
+#15 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE fc2b756673 | project=p-53cbdbbf no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 258 434
+#15 DOIGT track_menu_settings « 调整声音（滤波器、包络…） »
+#16 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 98925a07e7 | project=p-53cbdbbf no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT CONTRAST « “保留这个声音”会把它存进你的收藏，所有项目都能用。 » 3.46:1 (needs 4.5:1, 13 sp)
+#16 LAYOUT LABEL « knob_8 » long press without text nor description
+#16 LAYOUT LABEL « knob_9 » long press without text nor description
+#16 LAYOUT LABEL « knob_10 » long press without text nor description
+#16 > touche 122 511
+#16 DOIGT dans:synth « 锯齿波 »
+#17 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 676c8aefc2 | project=p-53cbdbbf no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 527 985
+#17 DOIGT float_keyboard_open « 键盘 »
+#18 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 55b7b62ec1 | project=p-53cbdbbf no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT TARGET « 拖动条：向下滑动即可关闭 收起键盘 » 379 x 4 dp (touch 379 x 48)
+#18 LAYOUT TARGET « B 5 播放 » 21 x 120 dp (touch 48 x 120)
+#18 LAYOUT TARGET « C# 4 播放 » 17 x 73 dp (touch 48 x 73)
+#18 LAYOUT TARGET « D# 4 播放 » 17 x 73 dp (touch 48 x 73)
+#18 LAYOUT TARGET « F# 4 播放 » 17 x 73 dp (touch 48 x 73)
+#18 LAYOUT TARGET « G# 4 播放 » 17 x 73 dp (touch 48 x 73)
+#18 LAYOUT TARGET « A# 4 播放 » 17 x 73 dp (touch 48 x 73)
+#18 LAYOUT TARGET « C# 5 播放 » 17 x 73 dp (touch 48 x 73)
+#18 LAYOUT TARGET « D# 5 播放 » 17 x 73 dp (touch 48 x 73)
+#18 LAYOUT TARGET « F# 5 播放 » 17 x 73 dp (touch 48 x 73)
+#18 LAYOUT TARGET « G# 5 播放 » 17 x 73 dp (touch 48 x 73)
+#18 LAYOUT TARGET « A# 5 播放 » 17 x 73 dp (touch 48 x 73)
+#18 > appui-long 208 945
+#18 DOIGT float_key_67 « G 4 »
+#19 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e7125ff5ef | project=p-53cbdbbf no tuto
+#19 SON Son : 1 note du synthé.
+#19 > glisse 401 648 280 648
+#19 DOIGT dans:synth « 截止 »
+#20 ROUTE synth/tab_Sons | MODE pro | EMPREINTE df18d8267f | project=p-53cbdbbf no tuto
+#20 SON Son : rien ne joue.
+#20 > appui-long 208 945
+#20 DOIGT float_key_67 « G 4 »
+#21 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 5a206aae9b | project=p-53cbdbbf no tuto
+#21 SON Son : 1 note du synthé.
+#21 > touche 556 799
+#21 DOIGT float_keyboard_fold
+#22 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6a495def21 | project=p-53cbdbbf no tuto
+#22 SON Son : rien ne joue.
+#22 > glisse 590 950 590 380
+#22 DOIGT float_keyboard_open « 键盘 »
+#23 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6a495def21 | project=p-53cbdbbf no tuto
+#23 SON Son : rien ne joue.
+#23 > glisse 300 850 300 380
+#23 DOIGT knob_10 « 滤波器包络 »
+#24 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d139a24480 | project=p-53cbdbbf no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « 超低音贝斯 » 1.85:1 (needs 4.5:1, 14 sp)
+#24 LAYOUT LABEL « knob_15 » long press without text nor description
+#24 LAYOUT LABEL « knob_18 » long press without text nor description
+#24 LAYOUT LABEL « knob_2 » long press without text nor description
+#24 LAYOUT LABEL « knob_5 » long press without text nor description
+#24 > glisse 100 464 300 464
+#24 DOIGT dans:synth « 滤波器包络 »
+#25 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a4ba846a36 | project=p-53cbdbbf no tuto
+#25 SON Son : rien ne joue.
+#25 > glisse 464 601 510 601
+#25 DOIGT dans:synth « 起音 »
+#26 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7521b190a3 | project=p-53cbdbbf no tuto
+#26 SON Son : rien ne joue.
+#26 > glisse 204 327 140 327
+#26 DOIGT dans:synth « 共振 »
+#27 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7234675dd1 | project=p-53cbdbbf no tuto
+#27 SON Son : rien ne joue.
+#27 > glisse 300 910 300 400
+#27 DOIGT rien
+#28 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 41cc934e68 | project=p-53cbdbbf no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT LABEL « knob_24 » long press without text nor description
+#28 LAYOUT LABEL « knob_25 » long press without text nor description
+#28 LAYOUT LABEL « knob_23 » long press without text nor description
+#28 > glisse 360 920 410 920
+#28 DOIGT dans:synth « 音量 »
+#29 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b37b0c457e | project=p-53cbdbbf no tuto
+#29 SON Son : rien ne joue.
+#29 > glisse 300 690 300 200
+#29 DOIGT rien
+#30 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6c4c78056a | project=p-53cbdbbf no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 135 535
+#30 DOIGT dans:synth « 高级设置 »
+#31 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c1a20fc9c0 | project=p-53cbdbbf no tuto
+#31 SON Son : rien ne joue.
+#31 LAYOUT LABEL « knob_4 » long press without text nor description
+#31 > touche 114 744
+#31 DOIGT dans:synth « 八度 −1 »
+#32 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1afe7ddbaf | project=p-53cbdbbf no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 114 869
+#32 DOIGT dans:synth « Ladder »
+#33 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7cff8841ae | project=p-53cbdbbf no tuto
+#33 SON Son : rien ne joue.
+#33 > glisse 300 910 300 330
+#33 DOIGT rien
+#34 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 34749950f9 | project=p-53cbdbbf no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT LABEL « knob_6 » long press without text nor description
+#34 LAYOUT LABEL « knob_11 » long press without text nor description
+#34 LAYOUT LABEL « knob_12 » long press without text nor description
+#34 LAYOUT LABEL « knob_13 » long press without text nor description
+#34 > glisse 48 676 490 676
+#34 DOIGT dans:synth « 滤波器：起音 »
+#35 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7b57b98098 | project=p-53cbdbbf no tuto
+#35 SON Son : rien ne joue.
+#35 > glisse 204 918 410 918
+#35 DOIGT dans:synth « 滤波器：延音 »
+#36 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 81142d0f00 | project=p-53cbdbbf no tuto
+#36 SON Son : rien ne joue.
+#36 > glisse 300 850 300 330
+#36 DOIGT knob_13 « 滤波器：延音 »
+#37 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6847068898 | project=p-53cbdbbf no tuto
+#37 SON Son : rien ne joue.
+#37 LAYOUT LABEL « knob_14 » long press without text nor description
+#37 LAYOUT LABEL « knob_16 » long press without text nor description
+#37 LAYOUT LABEL « knob_17 » long press without text nor description
+#37 LAYOUT LABEL « knob_19 » long press without text nor description
+#37 > glisse 300 850 300 330
+#37 DOIGT knob_19 « 颤音：速率 »
+#38 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 5a6afdd3dc | project=p-53cbdbbf no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT LABEL « knob_20 » long press without text nor description
+#38 LAYOUT LABEL « knob_21 » long press without text nor description
+#38 LAYOUT LABEL « knob_22 » long press without text nor description
+#38 LAYOUT LABEL « knob_26 » long press without text nor description
+#38 > glisse 48 785 170 785
+#38 DOIGT dans:synth « 滤波器扫频 »
+#39 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3bd34b075e | project=p-53cbdbbf no tuto
+#39 SON Son : rien ne joue.
+#39 > glisse 48 910 260 910
+#39 DOIGT dans:synth « 扫频同步速度 »
+#40 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 2dec7be2dc | project=p-53cbdbbf no tuto
+#40 SON Son : rien ne joue.
+#40 > glisse 300 850 300 330
+#40 DOIGT knob_26 « 扫频同步速度 »
+#41 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e2d74557dc | project=p-53cbdbbf no tuto
+#41 SON Son : rien ne joue.
+#41 LAYOUT LABEL « knob_27 » long press without text nor description
+#41 > glisse 48 527 220 527
+#41 DOIGT dans:synth « 音符间滑音 »
+#42 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 17e6ac69bc | project=p-53cbdbbf no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 527 985
+#42 DOIGT float_keyboard_open « 键盘 »
+#43 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e085efd37b | project=p-53cbdbbf no tuto
+#43 SON Son : rien ne joue.
+#43 > appui-long 208 960
+#43 DOIGT float_key_67 « G 4 »
+#44 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 21c0b0b3eb | project=p-53cbdbbf no tuto
+#44 SON Son : 1 note du synthé.
+#44 > touche 536 206
+#44 DOIGT track_sound_0 « 更换 温暖 Pad 的音色 »
+#45 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 5756835614 | project=p-53cbdbbf no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT OVERLAP « 音色：温暖 Pad » over the touchable « 关闭面板 » (172 x 37 dp)
+#45 > touche 60 247
+#45 DOIGT synth_sounds_back
+#45 DIALOGUE 0.2 s
+#46 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE dc697190d9 | project=p-53cbdbbf no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 453 1116
+#46 DOIGT synth_sounds_save « 保留这个声音 »
+#46 DIALOGUE 0.2 s
+#47 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 437935e18d | project=p-53cbdbbf no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 544 680
+#47 DOIGT name_clear
+#47 DIALOGUE 0.3 s
+#48 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE d032a4ac6a | project=p-53cbdbbf no tuto
+#48 SON Son : rien ne joue.
+#48 > ecris 夜色慢开
+#48 DIALOGUE 0.2 s
+#49 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 800ad4de4b | project=p-53cbdbbf no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 533 796
+#49 DOIGT synth_sounds_name_ok « 保留 »
+#49 DIALOGUE 0.3 s
+#50 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE cb7541b031 | project=p-53cbdbbf no tuto
+#50 SON Son : rien ne joue.
+#50 LAYOUT OVERLAP « 收藏 » over the touchable « 关闭面板 » (40 x 31 dp)
+#50 LAYOUT OVERLAP « 夜色慢开 » over the touchable « 关闭面板 » (75 x 27 dp)
+#50 LAYOUT OVERLAP « 已在收藏中 » over the touchable « 关闭面板 » (95 x 27 dp)
+#50 LAYOUT OVERLAP « 重命名“夜色慢开” » over the touchable « 关闭面板 » (49 x 27 dp)
+#50 LAYOUT OVERLAP « 拨弦弦乐 » over the touchable « 关闭面板 » (75 x 27 dp)
+#50 LAYOUT OVERLAP « 待下载：2 MB » over the touchable « 关闭面板 » (100 x 23 dp)
+#50 LAYOUT OVERLAP « 铜管 » over the touchable « 关闭面板 » (37 x 27 dp)
+#50 LAYOUT OVERLAP « 待下载：6 MB » over the touchable « 关闭面板 » (100 x 23 dp)
+#50 LAYOUT OVERLAP « 木管 » over the touchable « 关闭面板 » (37 x 27 dp)
+#50 LAYOUT OVERLAP « 待下载：7 MB » over the touchable « 关闭面板 » (99 x 23 dp)
+#50 > glisse 250 1250 250 350
+#50 DOIGT real_instrument_cuivres « 铜管 »
+#50 DIALOGUE 0.2 s
+#51 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 6df8e904f0 | project=p-53cbdbbf no tuto
+#51 SON Son : rien ne joue.
+#51 LAYOUT OVERLAP « 808 贝斯 » over the touchable « 关闭面板 » (78 x 27 dp)
+#51 LAYOUT OVERLAP « 音与音之间滑音，无需下载 » over the touchable « 关闭面板 » (187 x 23 dp)
+#51 LAYOUT OVERLAP « 录音来源：Salamander Grand Piano V3（Alexander Holm，CC BY 3.0）、Splendid Grand Piano（Akai，公有领域）、VS Chamber Orchestra（Versilian Studios，CC0）。 » over the touchable « 关闭面板 » (367 x 97 dp)
+#51 > retour
+#51 RETOUR
+#51 DIALOGUE 0.2 s
+#52 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 154f82b571 | project=p-53cbdbbf no tuto
+#52 SON Son : rien ne joue.
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « C 4 播放 » (14 x 27 dp)
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « D 4 播放 » (25 x 27 dp)
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « E 4 播放 » (25 x 27 dp)
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « F 4 播放 » (25 x 27 dp)
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « G 4 播放 » (25 x 27 dp)
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « A 4 播放 » (25 x 27 dp)
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « B 4 播放 » (25 x 27 dp)
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « C 5 播放 » (25 x 27 dp)
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « D 5 播放 » (25 x 27 dp)
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « E 5 播放 » (25 x 27 dp)
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « F 5 播放 » (25 x 27 dp)
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « G 5 播放 » (6 x 27 dp)
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « C# 4 播放 » (17 x 25 dp)
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « D# 4 播放 » (17 x 25 dp)
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « F# 4 播放 » (17 x 25 dp)
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « G# 4 播放 » (17 x 25 dp)
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « A# 4 播放 » (17 x 25 dp)
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « C# 5 播放 » (17 x 25 dp)
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « D# 5 播放 » (17 x 25 dp)
+#52 LAYOUT OVERLAP « 音色已存入你的收藏：“夜色慢开”。 » over the touchable « F# 5 播放 » (17 x 25 dp)
+#52 LAYOUT OVERLAP « 知道了 » over the touchable « G 5 播放 » (21 x 27 dp)
+#52 LAYOUT OVERLAP « 知道了 » over the touchable « A 5 播放 » (25 x 27 dp)
+#52 LAYOUT OVERLAP « 知道了 » over the touchable « B 5 播放 » (5 x 27 dp)
+#52 > glisse 560 205 150 205
+#52 DOIGT track_sound_0 « 更换 温暖 Pad 的音色 »
+#53 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c607254533 | project=p-53cbdbbf no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 522 206
+#53 DOIGT track_add «  音轨 »
+#54 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 86c96e59a2 | project=p-53cbdbbf no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 308 1328
+#54 DOIGT track_add_empty « 空音轨（基础音色） »
+#55 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7a18aefea6 | project=p-53cbdbbf no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 208 960
+#55 COUVERT « 音色已存入你的收藏：“夜色慢开”。 » couvre « G 4 »
+#55 REFUS doigt couvert : « 音色已存入你的收藏：“夜色慢开”。 » couvre « G 4 »
+BENCH-FLAG where=gesture:touche n=55 target="float_key_67 « G 4 »" found=oui covered_by="音色已存入你的收藏：“夜色慢开”。" bounds=190,835,227,1015 why=doigt-couvert at=208,960
+#56 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 007583ff8e | project=p-53cbdbbf no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 525 985
+#56 COUVERT « 音色已存入你的收藏：“夜色慢开”。 » couvre « A 5 »
+#56 REFUS doigt couvert : « 音色已存入你的收藏：“夜色慢开”。 » couvre « A 5 »
+BENCH-FLAG where=gesture:touche n=56 target="float_key_81 « A 5 »" found=oui covered_by="音色已存入你的收藏：“夜色慢开”。" bounds=518,835,555,1015 why=doigt-couvert at=525,985
+#57 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 007583ff8e | project=p-53cbdbbf no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 540 990
+#57 COUVERT « 音色已存入你的收藏：“夜色慢开”。 » couvre « A 5 »
+#57 REFUS doigt couvert : « 音色已存入你的收藏：“夜色慢开”。 » couvre « A 5 »
+BENCH-FLAG where=gesture:touche n=57 target="float_key_81 « A 5 »" found=oui covered_by="音色已存入你的收藏：“夜色慢开”。" bounds=518,835,555,1015 why=doigt-couvert at=540,990
+#58 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 007583ff8e | project=p-53cbdbbf no tuto
+#58 SON Son : rien ne joue.
+#58 RIEN NE CHANGE (3 écrans identiques)
+#58 > touche 556 799
+#58 DOIGT float_keyboard_fold
+#59 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 30a0af86b1 | project=p-53cbdbbf no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 525 985
+#59 DOIGT notice_close « 知道了 »
+#60 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b8cddf05f7 | project=p-53cbdbbf no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 370 206
+#60 DOIGT track_sound_1 « 更换 音轨 2 的音色 »
+#61 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE b19ca79edf | project=p-53cbdbbf no tuto
+#61 SON Son : rien ne joue.
+#61 LAYOUT OVERLAP « 音色：音轨 2 » over the touchable « 关闭面板 » (143 x 37 dp)
+#61 LAYOUT OVERLAP « Lead » over the touchable « 关闭面板 » (44 x 23 dp)
+#61 LAYOUT OVERLAP « 方波 Lead » over the touchable « 关闭面板 » (86 x 27 dp)
+#61 LAYOUT OVERLAP « Acid Lead » over the touchable « 关闭面板 » (89 x 23 dp)
+#61 LAYOUT OVERLAP « Supersaw » over the touchable « 关闭面板 » (90 x 23 dp)
+#61 LAYOUT OVERLAP « Trance Lead » over the touchable « 关闭面板 » (111 x 23 dp)
+#61 LAYOUT OVERLAP « 锯齿波 · 4 个声部 · 持续 » over the touchable « 关闭面板 » (165 x 23 dp)
+#61 LAYOUT OVERLAP « Hoover » over the touchable « 关闭面板 » (65 x 23 dp)
+#61 > glisse 250 1250 250 150
+#61 DOIGT real_instrument_piano_salamander « 三角钢琴 »
+#62 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 55443b4913 | project=p-53cbdbbf no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT OVERLAP « 竖琴 » over the touchable « 关闭面板 » (37 x 27 dp)
+#62 LAYOUT OVERLAP « 待下载：4 MB » over the touchable « 关闭面板 » (101 x 23 dp)
+#62 > touche 308 1128
+#62 DOIGT real_808 « 808 贝斯 »
+#63 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d03c2dc1a3 | project=p-53cbdbbf no tuto
+#63 SON Son : rien ne joue.
+#63 > glisse 590 330 590 920
+#63 DOIGT rien
+#64 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 21f1f57ac7 | project=p-53cbdbbf no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 163 358
+#64 DOIGT dans:synth « 隐藏高级设置 »
+#65 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 68f04a7b03 | project=p-53cbdbbf no tuto
+#65 SON Son : rien ne joue.
+#65 > glisse 595 330 595 1040
+#65 DOIGT rien
+#66 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ba5561e738 | project=p-53cbdbbf no tuto
+#66 SON Son : rien ne joue.
+#66 > glisse 600 310 600 1050
+#66 DOIGT rien
+#67 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1432f014c6 | project=p-53cbdbbf no tuto
+#67 SON Son : rien ne joue.
+#67 > glisse 600 310 600 1050
+#67 DOIGT rien
+#68 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 708ae2d281 | project=p-53cbdbbf no tuto
+#68 SON Son : rien ne joue.
+#68 > glisse 600 310 600 1050
+#68 DOIGT rien
+#69 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c6fb00d1a8 | project=p-53cbdbbf no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 527 985
+#69 DOIGT float_keyboard_open « 键盘 »
+#70 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 75334b3b62 | project=p-53cbdbbf no tuto
+#70 SON Son : rien ne joue.
+#70 > glisse 44 985 208 985
+#70 DOIGT float_key_60 « C 4 »
+#71 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4b48c33561 | project=p-53cbdbbf no tuto
+#71 SON Son : 1 note du synthé.
+#71 > touche 586 206
+#71 DOIGT track_add «  音轨 »
+#72 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 86c96e59a2 | project=p-53cbdbbf no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 308 1221
+#72 DOIGT track_add_voice «   人声（麦克风）：在歌曲上唱歌或说唱 »
+#73 ROUTE tab_Sons | MODE pro | EMPREINTE c135727373 | project=p-53cbdbbf no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 172 934
+#73 DOIGT audio_record_0 «  录音 »
+#74 ROUTE tab_Sons | MODE pro | EMPREINTE df63a20134 | project=p-53cbdbbf no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 > attends 6
+#75 ROUTE tab_Sons | MODE pro | EMPREINTE 300f615657 | project=p-53cbdbbf no tuto
+#75 SON Son : la musique du projet joue en boucle.
+#75 > touche 308 914
+#75 DOIGT audio_stop « 停止并保留 »
+#76 ROUTE tab_Sons | MODE pro | EMPREINTE d80b03b64d | project=p-53cbdbbf no tuto
+#76 SON Son : rien ne joue.
+#76 > glisse 300 900 300 450
+#76 DOIGT rien
+#77 ROUTE tab_Sons | MODE pro | EMPREINTE a43f473a8e | project=p-53cbdbbf no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 213 205
+#77 DOIGT track_0 « 温暖 Pad »
+#78 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 508a03f171 | project=p-53cbdbbf no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 340 205
+#78 DOIGT track_sound_0 « 更换 温暖 Pad 的音色 »
+#79 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE cb7541b031 | project=p-53cbdbbf no tuto
+#79 SON Son : rien ne joue.
+#79 > retour
+#79 RETOUR
+#80 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 508a03f171 | project=p-53cbdbbf no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 315 205
+#80 DOIGT track_0 « 温暖 Pad »
+#81 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE ba2d29b3bc | project=p-53cbdbbf no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 342 363
+#81 DOIGT track_menu_sound « 更换音色 »
+#82 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE cb7541b031 | project=p-53cbdbbf no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 545 108
+#82 DOIGT sound_chooser_close « 关闭 »
+#83 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 508a03f171 | project=p-53cbdbbf no tuto
+#83 SON Son : rien ne joue.
+#83 > glisse 600 310 600 1050
+#83 DOIGT rien
+#84 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 58261258e5 | project=p-53cbdbbf no tuto
+#84 SON Son : rien ne joue.
+#84 > glisse 600 310 600 1050
+#84 DOIGT rien
+#85 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3e71df3135 | project=p-53cbdbbf no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 161 814
+#85 DOIGT help_乐器 « “乐器”是什么？ »
+#85 AIDE help_
+#86 ROUTE dialogue:« 乐器 » | MODE pro | EMPREINTE 99eb04764b | project=p-53cbdbbf no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 519 846
+#86 DOIGT #14809 « 知道了 »
+#87 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3e71df3135 | project=p-53cbdbbf no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 488 42
+#87 DOIGT top_record
+#88 ROUTE dialogue:record_choice | MODE pro | EMPREINTE 8e7e6673e3 | project=p-53cbdbbf no tuto
+#88 SON Son : rien ne joue.
+#88 > touche 308 630
+#88 DOIGT record_choice_keys «   用键盘弹旋律 »
+#89 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 359fc7f77e | project=p-53cbdbbf no tuto
+#89 SON Son : la musique du projet joue en boucle.
+#89 LAYOUT OVERLAP « Remix » over « 你有 4 小节来弹你的旋律，然后它会重新开始。 » (54 x 27 dp)
+#89 LAYOUT OVERLAP « 分离 » over « 你有 4 小节来弹你的旋律，然后它会重新开始。 » (32 x 21 dp)
+#89 LAYOUT OVERLAP « 温暖 Pad » over « 你有 4 小节来弹你的旋律，然后它会重新开始。 » (77 x 27 dp)
+#89 LAYOUT OVERLAP « 夜色慢开 » over « 你有 4 小节来弹你的旋律，然后它会重新开始。 » (64 x 21 dp)
+#89 LAYOUT OVERLAP « 音色 » over « 你有 4 小节来弹你的旋律，然后它会重新开始。 » (37 x 27 dp)
+#89 LAYOUT OVERLAP « 音轨 2 » over « 知道了 » (54 x 5 dp)
+#89 LAYOUT OVERLAP « 808 » over « 知道了 » (32 x 21 dp)
+#89 LAYOUT OVERLAP « 段落：A » over « 你的旋律现在是 4 小节。 » (70 x 15 dp)
+#89 LAYOUT OVERLAP « 你有 4 小节来弹你的旋律，然后它会重新开始。 » over the touchable « 更换 温暖 Pad 的音色 » (79 x 47 dp)
+#89 LAYOUT OVERLAP « 知道了 » floats over the touchable « 音轨 2 808 » (71 x 34 dp)
+#89 > appui-long 99 395
+#89 DOIGT key_62 « D 4 »
+#90 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f09a4f595d | project=p-53cbdbbf no tuto
+#90 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#90 > appui-long 175 398
+#90 DOIGT key_65 « F 4 »
+#91 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 84ec2ca6f2 | project=p-53cbdbbf no tuto
+#91 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#91 > touche 307 1251
+#91 DOIGT tab_Mix « 混音 »
+#92 ROUTE console/tab_Mix | MODE pro | EMPREINTE 69d2174b5d | project=p-53cbdbbf no tuto
+#92 SON Son : la musique du projet joue en boucle.
+#92 LAYOUT OVERLAP « 音量 » over « 你有 4 小节来弹你的旋律，然后它会重新开始。 » (37 x 27 dp)
+#92 LAYOUT OVERLAP « ? » over « 你有 4 小节来弹你的旋律，然后它会重新开始。 » (9 x 19 dp)
+#92 LAYOUT OVERLAP «  打击垫效果 » over « 你有 4 小节来弹你的旋律，然后它会重新开始。 » (37 x 27 dp)
+#92 LAYOUT OVERLAP «  打击垫效果 » over « 知道了 » (41 x 24 dp)
+#92 LAYOUT OVERLAP « 滑动推子调音量；点音轨名称查看它的效果和曲线。 » over « 你的旋律现在是 4 小节。 » (176 x 18 dp)
+#92 LAYOUT OVERLAP « 你有 4 小节来弹你的旋律，然后它会重新开始。 » over the touchable « “静音和独奏”是什么？ » (30 x 30 dp)
+#92 LAYOUT OVERLAP « 知道了 » floats over the touchable « 打击垫效果 » (61 x 35 dp)
+#92 > touche 522 236
+#92 DOIGT record_stop «  停止 »
+#93 ROUTE console/tab_Mix | MODE pro | EMPREINTE 7f8858b4ea | project=p-53cbdbbf no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 108 272
+#93 DOIGT take_keep « 保留 »
+#94 ROUTE console/tab_Mix | MODE pro | EMPREINTE 387af89301 | project=p-53cbdbbf no tuto
+#94 SON Son : rien ne joue.
+#94 > touche 565 42
+#94 DOIGT top_play « 播放这个段落 »
+#95 ROUTE console/tab_Mix | MODE pro | EMPREINTE 3085f18793 | project=p-53cbdbbf no tuto
+#95 SON Son : la musique du projet joue en boucle.
+#95 > touche 48 1151
+#95 DOIGT thumb_projects « 我的项目 »
+#96 ROUTE dialogue:projects | MODE pro | EMPREINTE da92295b3f | project=p-53cbdbbf no tuto
+#96 SON Son : la musique du projet joue en boucle.
+#96 > retour
+#96 RETOUR
+#97 ROUTE launch | MODE pro | EMPREINTE 7205cb7760 | project=p-53cbdbbf no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 308 337
+#97 DOIGT launch_continue « 继续 »
+#98 ROUTE console/tab_Mix | MODE pro | EMPREINTE 387af89301 | project=p-53cbdbbf no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 181 1251
+#98 DOIGT tab_Sons « 音色 »
+#99 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7abdcda4ae | project=p-53cbdbbf no tuto
+#99 SON Son : rien ne joue.
+#99 > glisse 450 206 150 206
+#99 DOIGT track_0 « 温暖 Pad »
+#100 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 836bddedc2 | project=p-53cbdbbf no tuto
+#100 SON Son : rien ne joue.
+#100 > touche 380 205
+#100 DOIGT track_1 « 音轨 2 »
+#101 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4cd9ad3014 | project=p-53cbdbbf no tuto
+#101 SON Son : rien ne joue.
+#101 > glisse 600 1040 600 300
+#101 DOIGT guide_bar « 向导 »
+#102 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4cd9ad3014 | project=p-53cbdbbf no tuto
+#102 SON Son : rien ne joue.
+#102 > glisse 600 780 600 290
+#102 DOIGT rien
+#103 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 5e79ad9f65 | project=p-53cbdbbf no tuto
+#103 SON Son : rien ne joue.
+#103 > glisse 600 780 600 290
+#103 DOIGT rien
+#104 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 855484b8ed | project=p-53cbdbbf no tuto
+#104 SON Son : rien ne joue.
+#104 > touche 527 985
+#104 DOIGT float_keyboard_open « 键盘 »
+#105 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 804ce28279 | project=p-53cbdbbf no tuto
+#105 SON Son : rien ne joue.
+#105 > touche 385 206
+#105 DOIGT track_sound_1 « 更换 音轨 2 的音色 »
+#106 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE b19ca79edf | project=p-53cbdbbf no tuto
+#106 SON Son : rien ne joue.
+#106 > touche 453 982
+#106 DOIGT synth_sounds_save « 保留这个声音 »
+#106 DIALOGUE 0.2 s
+#107 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 437935e18d | project=p-53cbdbbf no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 533 796
+#107 DOIGT synth_sounds_name_ok « 保留 »
+#107 DIALOGUE 0.2 s
+#108 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 492fecfad3 | project=p-53cbdbbf no tuto
+#108 SON Son : rien ne joue.
+#108 > retour
+#108 RETOUR
+#108 DIALOGUE 0.2 s
+#109 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e68ca04ea1 | project=p-53cbdbbf no tuto
+#109 SON Son : rien ne joue.
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « C 4 播放 » (14 x 27 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « D 4 播放 » (25 x 27 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « E 4 播放 » (25 x 27 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « F 4 播放 » (25 x 27 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « G 4 播放 » (25 x 27 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « A 4 播放 » (25 x 27 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « B 4 播放 » (25 x 27 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « C 5 播放 » (25 x 27 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « D 5 播放 » (25 x 27 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « E 5 播放 » (25 x 27 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « F 5 播放 » (25 x 27 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « G 5 播放 » (19 x 27 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « C# 4 播放 » (17 x 25 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « D# 4 播放 » (17 x 25 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « F# 4 播放 » (17 x 25 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « G# 4 播放 » (17 x 25 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « A# 4 播放 » (17 x 25 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « C# 5 播放 » (17 x 25 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « D# 5 播放 » (17 x 25 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « F# 5 播放 » (17 x 25 dp)
+#109 LAYOUT OVERLAP « 音色已存入你的收藏：“我的声音 1”。 » over the touchable « G# 5 播放 » (5 x 25 dp)
+#109 > touche 525 985
+#109 COUVERT « 音色已存入你的收藏：“我的声音 1”。 » couvre « A 5 »
+#109 REFUS doigt couvert : « 音色已存入你的收藏：“我的声音 1”。 » couvre « A 5 »
+BENCH-FLAG where=gesture:touche n=109 target="float_key_81 « A 5 »" found=oui covered_by="音色已存入你的收藏：“我的声音 1”。" bounds=518,835,555,1015 why=doigt-couvert at=525,985
+#110 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 2c16b201e9 | project=p-53cbdbbf no tuto
+#110 SON Son : rien ne joue.
+#110 > fin
+#110 BENCH-VERDICT ok where=seat.fin
+#110 FIN : fin

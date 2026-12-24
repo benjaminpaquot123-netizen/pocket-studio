@@ -1,0 +1,2 @@
+Son : rien ne joue.
+Un petit message s'affiche quelques secondes en bas de l'écran : « ■ 已停止 · 你的歌曲已保存。 ».

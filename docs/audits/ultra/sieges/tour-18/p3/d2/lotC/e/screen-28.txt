@@ -1,0 +1,53 @@
+Écran 28 (616x1371)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 150,42
+bouton « 专业 » @ 333,42
+bouton « A » ▾ @ 413,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+bouton « 96  BPM » @ 74,123
+bouton « ? » @ 571,123
+onglet « 人声 麦克风 » [coupé] @ 68,205
+onglet « Remix 分离 » @ 192,205
+bouton « 温暖 Pad 合成器 » ⋮ @ 369,205
+icône ♪ « 音色 » @ 536,206
+image ← @ 10,206
+image → @ 605,206
+texte « 段落：A » @ 71,275
+dessin [coupé] @ 308,315
+texte « 厚度（失谐） » [coupé] @ 126,315
+texte « 70% » [coupé] @ 542,314
+curseur [état « 70% », à 70 %, poignée @ 412,377] @ 308,377
+dessin @ 308,445
+texte « 超低音贝斯 » @ 112,445
+texte « 0% » @ 551,446
+curseur [état « 0% », à 0 %, poignée @ 48,514] @ 308,514
+dessin @ 308,584
+texte « 齐奏（Supersaw） » @ 164,584
+bouton « ? » @ 309,584
+texte « 1 个声部 » @ 519,584
+curseur [état « 1 个声部 », à 0 %, poignée @ 48,655] @ 308,655
+dessin @ 308,723
+texte « 齐奏扩展 » @ 98,723
+texte « 30% » @ 542,724
+curseur [état « 30% », à 30 %, poignée @ 204,792] @ 308,792
+dessin @ 308,860
+texte « 音量 » @ 70,860
+texte « 60% » @ 542,861
+curseur [coupé, état « 60% », à 60 %, poignée @ 360,920] @ 308,920
+bouton (touches de piano) « 键盘 » @ 527,985
+bouton (boussole) « 向导  · 时长和 8 小节网格 6 % » ⌃ [état « 已收起 »] @ 308,1075
+icône (dossier ouvert) « 歌曲 » @ 48,1151
+icône ↶ « 撤销 » @ 152,1151
+icône ↷ « 重做 » [désactivé] @ 249,1151
+bouton ▶ « 歌曲 » @ 347,1151
+texte « 96 速度 » @ 451,1151
+icône (trois points reliés) « 分享 » @ 554,1151
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » [sélectionné] @ 181,1251
+onglet (curseurs) « 混音 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 387,1341
+texte « ✎  记一笔 » @ 483,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 175,1341

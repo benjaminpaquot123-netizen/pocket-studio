@@ -1,0 +1,63 @@
+Écran 78 (588x1278)
+icône (dossier ouvert) ✓ « Mi primer ritmo Guardado » @ 144,42
+texte « Pro » @ 316,42
+bouton « A » ▾ @ 391,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Acid 303 Bucle ácido » [coupé] @ 52,186
+onglet « Voz Micro » @ 147,186
+onglet « Remix Separar » @ 277,186
+bouton « Sinte » @ 400,186
+bouton « Bajo redondo » [coupé] @ 512,186
+image ← @ 10,187
+image → @ 577,187
+texte « Parte: A » @ 61,249
+texte « Bucle » [coupé] @ 68,275
+texte « − » [désactivé, coupé] @ 146,283
+icône « 1 comp. » ▾ [coupé] @ 249,283
+texte « + » [coupé] @ 352,283
+texte «   Nota » [coupé] @ 432,275
+bouton « 1/16 » [coupé] @ 507,280
+texte « A tiempo 50 % » [coupé] @ 462,348
+bouton « Acordes » [sélectionné] @ 109,348
+bouton « Bajo fantasma » @ 278,348
+texte « comp. » @ 69,405
+bouton « 1 » @ 321,417
+dessin « Fa4 » @ 69,465
+dessin « Mi4 » @ 69,495
+dessin « Re#4 » @ 69,525
+dessin « Re4 » @ 69,555
+dessin « Do#4 » @ 69,585
+texte « Do4 » @ 69,615
+dessin « Si3 » @ 69,645
+dessin « La#3 » @ 69,675
+dessin « La3 » @ 69,705
+dessin « Sol#3 » @ 69,735
+dessin « Sol3 » @ 69,765
+dessin « Fa#3 » @ 69,795
+dessin « Fa3 » @ 69,825
+dessin « Mi3 » @ 69,855
+dessin « Re#3 » @ 69,885
+dessin « Re3 » @ 69,915
+dessin « Do#3 » @ 69,945
+texte « Do3 » @ 69,975
+dessin « Si2 » @ 69,1005
+dessin « Cuadrícula de notas: 6 notas » [coupé] @ 321,735
+icône (dossier ouvert) « Canciones » @ 51,1062
+icône ↶ « Deshacer » @ 138,1062
+icône ↷ « Rehacer » [désactivé] @ 209,1062
+bouton ▶ « la canción » @ 286,1062
+texte « 100 Tempo » @ 376,1062
+icône (trois points reliés) « Compartir » @ 459,1062
+icône (boussole) « Guía 31 % » [état « plegado »] @ 538,1062
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

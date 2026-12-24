@@ -1,0 +1,5 @@
+Écran 80 (588x1278)
+texte « Rinomina » @ 165,507
+champ « Nome del brano 0/40 » contenu «  » @ 294,620
+texte « Annulla » @ 347,758
+texte « OK » [désactivé] @ 460,758

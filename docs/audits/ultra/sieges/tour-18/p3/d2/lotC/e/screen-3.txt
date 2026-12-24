@@ -1,0 +1,20 @@
+Écran 3 (616x1371)
+texte « 无风格 » @ 150,48
+texte « Techno » @ 150,120
+texte « 底特律 techno » @ 150,192
+texte « Acid techno » @ 150,264
+texte « Hard techno » @ 150,336
+texte « 工业 techno » @ 150,408
+texte « 复古 techno » @ 150,480
+texte « Acidcore » @ 150,552
+texte « Trance » @ 150,624
+texte « House » @ 150,696
+texte « Deep house » @ 150,768
+texte « Tech house » @ 150,840
+texte « Acid house » @ 150,912
+texte « UK Garage » @ 150,984
+texte « Drum & bass » @ 150,1056
+texte « Jump up DnB » @ 150,1128
+texte « Dubstep » @ 150,1200
+texte « Minimal » @ 150,1272
+texte « Gabber » [coupé] @ 150,1333

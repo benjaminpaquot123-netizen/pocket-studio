@@ -1,0 +1,18 @@
+launch
+rhythm/tab_Sons
+dialogue:tempo_sheet
+dialogue:library
+dialogue:pad_sheet
+pad_sound/tab_Sons
+dialogue:« Sampel pada »
+synth/tab_Sons
+dialogue:track_add_sheet
+dialogue:sound_chooser
+plus/tab_Plus
+remix_page/tab_Sons
+tab_Sons
+dialogue:« Wygeneruj dźwięk »
+help_labels
+dialogue:« Krok »
+help_page/tab_Plus
+dialogue:guide

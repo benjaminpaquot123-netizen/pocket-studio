@@ -1,0 +1,58 @@
+Écran 92 (616x1371)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 189,42
+bouton « 专业 » @ 411,42
+bouton ● @ 488,42
+bouton ■ « 这个段落 » @ 565,42
+bouton « 96  BPM » @ 74,123
+icône (flèches en boucle) « A 循环中 3/4 » [désactivé] @ 220,123
+bouton « ? » @ 571,123
+texte « 录音 » @ 99,197
+icône ↶ @ 407,236
+bouton ■ «  停止 » @ 522,236
+texte « A · 第 3/4 小节 » @ 165,240
+texte « 你的录音：1 个音符 » @ 179,279
+icône (étincelles) «  打击垫效果 » @ 481,366
+texte « 音量 » @ 64,366
+bouton « ? » @ 114,366
+texte « 滑动推子调音量；点音轨名称查看它的效果和曲线。 » @ 308,435
+texte « 鼓 » @ 84,530
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 57,613
+bouton (casque) [état « 关 »] @ 111,613
+curseur [état « +0.0 dB », à 80 %, poignée @ 84,704] @ 84,784
+texte « +0.0 » @ 84,939
+texte « 温暖 Pad » @ 204,530
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 177,613
+bouton (casque) [état « 关 »] @ 231,613
+curseur [état « +0.0 dB », à 80 %, poignée @ 204,704] @ 204,784
+texte « +0.0 » @ 204,939
+texte « 音轨 2 » @ 324,530
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 297,613
+bouton (casque) [état « 关 »] @ 351,613
+curseur [état « +0.0 dB », à 80 %, poignée @ 324,704] @ 324,784
+texte « +0.0 » @ 324,939
+texte « 音频 1 » @ 444,530
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 417,613
+bouton (casque) [état « 关 »] @ 471,613
+curseur [état « +0.0 dB », à 80 %, poignée @ 444,704] @ 444,784
+texte « +0.0 » @ 444,939
+icône (étincelles) « 2 » @ 444,981
+bouton › « 显示它的声音 » @ 84,1025
+image (courbe) @ 0,0
+icône (dossier ouvert) « 歌曲 » @ 48,1151
+icône ↶ « 撤销 » [désactivé] @ 152,1151
+icône ↷ « 重做 » [désactivé] @ 249,1151
+bouton ■ « 歌曲 » @ 347,1151
+texte « 96 速度 » @ 451,1151
+icône (trois points reliés) « 分享 » @ 554,1151
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » @ 181,1251
+onglet (curseurs) « 混音 » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « 你有 4 小节来弹你的旋律，然后它会重新开始。 » @ 253,352
+texte « 知道了 » @ 549,371
+texte « 你的旋律现在是 4 小节。 » @ 160,407
+texte « ●  REC » @ 387,1341
+texte « ✎  记一笔 » @ 483,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 175,1341

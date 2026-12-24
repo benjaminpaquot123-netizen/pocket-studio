@@ -1,0 +1,20 @@
+Écran 5 (616x1371)
+texte « Afro house » [coupé] @ 150,37
+texte « Speed garage » @ 150,99
+texte « Amapiano » @ 150,171
+texte « Disco / Funk » @ 150,243
+texte « Liquid DnB » @ 150,315
+texte « Neurofunk » @ 150,387
+texte « Jungle » @ 150,459
+texte « Riddim » @ 150,531
+texte « Trap » @ 150,603
+texte « Drill » @ 150,675
+texte « Phonk » @ 150,747
+texte « Boom bap » @ 150,819
+texte « Grime » @ 150,891
+texte « Jersey club » @ 150,963
+texte « Lo-fi hip-hop » @ 150,1035
+texte « Reggaeton » @ 150,1107
+texte « Afrobeats » @ 150,1179
+texte « Synthwave » @ 150,1251
+texte « Pop » @ 150,1323

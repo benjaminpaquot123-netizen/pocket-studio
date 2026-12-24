@@ -1,0 +1,21 @@
+Écran 69 (1035x1243)
+icône ← @ 60,48
+texte « J'apprends » @ 195,48
+texte « Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 458,117
+texte « Choisis ton style » @ 122,168
+texte « Touche une famille pour ne voir que ses styles. » @ 238,214
+bouton « Tous » [sélectionné] @ 74,279
+bouton « Techno » @ 199,279
+bouton « House » @ 332,279
+bouton « Bass music » @ 486,279
+bouton « Hip-hop » @ 649,279
+bouton « Autres » @ 786,279
+bouton « Techno 132 BPM » → @ 517,376
+bouton « Techno de Detroit 126 BPM » → @ 517,490
+bouton « Acid techno 138 BPM » → @ 517,604
+bouton « Hard techno 150 BPM » → @ 517,718
+bouton « Techno industrielle 136 BPM » → @ 517,832
+bouton « Rétro techno 128 BPM » → @ 517,946
+bouton « Acidcore 185 BPM » → @ 517,1060
+bouton « Trance 138 BPM » → [coupé] @ 517,1128
+bouton « ↓ 30 autres » @ 901,1177

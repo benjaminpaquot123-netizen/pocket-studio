@@ -1,0 +1,1 @@
+Son : le morceau joue (partie « A ») ; un son de la bibliothèque a joué depuis l'écran d'avant (fini).

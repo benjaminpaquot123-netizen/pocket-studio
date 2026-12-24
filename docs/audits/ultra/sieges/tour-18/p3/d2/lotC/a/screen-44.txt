@@ -1,0 +1,88 @@
+Écran 44 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Perkusja 16 padów » [sélectionné] @ 86,183
+onglet « Acid 303 Pętla acid » @ 245,183
+onglet « Wokal Mikrofon » @ 401,183
+onglet « Remix Rozdziel » @ 550,183
+bouton « Syntezator » @ 705,183
+bouton «  Ścieżka » + [coupé] @ 835,183
+image → @ 889,184
+texte « Część: A » @ 65,243
+bouton « Clap » [coupé] @ 123,281
+bouton « Hi-hat » [coupé] @ 341,281
+bouton « Otwarty hi-hat » [coupé] @ 559,281
+bouton « Niski tom » [coupé] @ 777,281
+bouton « Średni tom » @ 123,361
+bouton « Wysoki tom » @ 341,361
+bouton « Rim » @ 559,361
+bouton « Cowbell » @ 777,361
+bouton « Talerz » @ 123,479
+bouton « Shaker » @ 341,479
+bouton « Conga » @ 559,479
+bouton « Mikrofon 05:12:03 » @ 777,479
+bouton « Zestaw: Własny » ▾ @ 138,583
+bouton ● «  Nagraj moje pady » @ 396,583
+icône (chronomètre) «  1 » @ 576,583
+bouton (horloge et flèche) «  Zachowaj to, co właśnie zagrane » @ 757,583
+titre « KROKI: CONGA » @ 164,696
+bouton « ? » @ 264,696
+bouton « Wszystkie pady » @ 752,697
+bouton « 1 » [état « pusty »] @ 90,782
+bouton [état « pusty »] @ 192,782
+bouton [état « pusty »] @ 294,782
+bouton [état « pusty »] @ 397,782
+bouton « 2 » [état « pusty »] @ 500,782
+bouton [état « pusty »] @ 603,782
+bouton [état « pusty »] @ 706,782
+bouton [état « uderzenie, siła 100 % »] @ 809,782
+bouton « 3 » [état « pusty »] @ 90,863
+bouton [état « pusty »] @ 192,863
+bouton [état « pusty »] @ 294,863
+bouton [état « pusty »] @ 397,863
+bouton « 4 » [état « pusty »] @ 500,863
+bouton [état « pusty »] @ 603,863
+bouton [état « pusty »] @ 706,863
+bouton [état « pusty »] @ 809,863
+bouton « Uderzenia » [sélectionné] @ 118,949
+bouton « Rolki » @ 251,949
+bouton « Pan » @ 352,949
+bouton « Wysokość » @ 481,949
+bouton « Siła » @ 610,949
+texte « wszystko » @ 189,1033
+texte « 1/2 » @ 290,1033
+texte « 1/4 » @ 365,1033
+texte « ⇠ » @ 571,1033
+texte « ⇢ » @ 646,1033
+texte « Wyczyść » @ 744,1033
+texte « Wypełnij » @ 83,1033
+texte « Przesunięcie » @ 472,1033
+texte « Dotknij komórki, żeby dodać uderzenie, przesuń palec, żeby namalować kilka. Przytrzymaj uderzenie: siła i rolki (×2 do ×8). » @ 450,1108
+texte « Długość » [coupé] @ 82,1176
+bouton « 1 takt » [coupé, sélectionné] @ 183,1172
+bouton « 2 » [coupé] @ 279,1172
+bouton « 3 » [coupé] @ 360,1172
+bouton « 4 » [coupé] @ 441,1172
+bouton (boussole) « Przewodnik  · Dodaj melodię 23 % » ⌃ [état « zwinięte »] @ 450,1221
+icône (dossier ouvert) « Utwory » @ 48,1293
+icône ↶ « Cofnij » @ 198,1293
+icône ↷ « Ponów » [désactivé] @ 341,1293
+bouton ▶ « utwór » @ 485,1293
+texte « 100 Tempo » @ 634,1293
+icône (trois points reliés) « Udostępnij » @ 788,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » [sélectionné] @ 268,1389
+onglet (curseurs) « Miks » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

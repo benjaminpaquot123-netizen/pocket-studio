@@ -1,0 +1,48 @@
+{
+  "siege": "f",
+  "niveau": "3",
+  "options": {
+    "lang": "it",
+    "device": "phone",
+    "font": "100",
+    "mode": "pro",
+    "amenee": "remix",
+    "gestes.max": "140",
+    "mission": "remix-voix",
+    "timeout.minutes": "30",
+    "niveau": "3"
+  },
+  "mesures": {
+    "gestes": 99,
+    "images": 11,
+    "gestes_premier_son": 16,
+    "gestes_premier_partage": null,
+    "touchers_a_vide": 7,
+    "touchers_desactives": 0,
+    "retours": 3,
+    "retours_immediats": 1,
+    "ecrans": 101,
+    "ecrans_revisites": 30,
+    "defilements_sans_toucher": 6,
+    "appels_aide": 2,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 7,
+    "constats_layout": 348,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 0.4,
+      "simule": 2.4,
+      "jvm": 288.6,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "remix-voix",
+  "resultat": "partielle",
+  "pourquoi": "séparée : oui ; pad « Voix » : non"
+}

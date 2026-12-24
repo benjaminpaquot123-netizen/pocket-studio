@@ -1,0 +1,4 @@
+Écran 11 (588x1278)
+texte « Metti i pezzi su… » @ 183,528
+texte « Spunta i pezzi che vuoi, poi mettili: “Su un pad” (uno per pad), “Nel brano” o “Nel Live”. Ogni pezzo tagliato è già riposto nel laboratorio. » @ 294,621
+texte « Capito » @ 500,738

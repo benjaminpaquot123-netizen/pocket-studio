@@ -1,0 +1,82 @@
+Écran 15 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Perkusja 16 padów » [sélectionné] @ 86,183
+onglet « Acid 303 Pętla acid » @ 245,183
+onglet « Wokal Mikrofon » @ 401,183
+onglet « Remix Rozdziel » @ 550,183
+bouton « Syntezator » @ 705,183
+bouton «  Ścieżka » + [coupé] @ 835,183
+image → @ 889,184
+texte « Część: A » @ 65,243
+bouton « 1 » [coupé, état « pusty »] @ 90,272
+bouton [coupé, état « pusty »] @ 192,272
+bouton [coupé, état « pusty »] @ 294,272
+bouton [coupé, état « pusty »] @ 397,272
+bouton « 2 » [coupé, état « pusty »] @ 500,272
+bouton [coupé, état « pusty »] @ 603,272
+bouton [coupé, état « uderzenie, siła 100 % »] @ 706,272
+bouton [coupé, état « pusty »] @ 809,272
+bouton « 3 » [état « pusty »] @ 90,323
+bouton [état « pusty »] @ 192,323
+bouton [état « pusty »] @ 294,323
+bouton [état « pusty »] @ 397,323
+bouton « 4 » [état « pusty »] @ 500,323
+bouton [état « pusty »] @ 603,323
+bouton [état « pusty »] @ 706,323
+bouton [état « pusty »] @ 809,323
+bouton « Uderzenia » [sélectionné] @ 118,409
+bouton « Rolki » @ 251,409
+bouton « Pan » @ 352,409
+bouton « Wysokość » @ 481,409
+bouton « Siła » @ 610,409
+texte « wszystko » @ 189,493
+texte « 1/2 » @ 290,493
+texte « 1/4 » @ 365,493
+texte « ⇠ » @ 571,493
+texte « ⇢ » @ 646,493
+texte « Wyczyść » @ 744,493
+texte « Wypełnij » @ 83,493
+texte « Przesunięcie » @ 472,493
+texte « Dotknij komórki, żeby dodać uderzenie, przesuń palec, żeby namalować kilka. Przytrzymaj uderzenie: siła i rolki (×2 do ×8). » @ 450,568
+texte « Długość » @ 82,643
+bouton « 1 takt » [sélectionné] @ 183,643
+bouton « 2 » @ 279,643
+bouton « 3 » @ 360,643
+bouton « 4 » @ 441,643
+texte « − » @ 337,727
+texte « + » [désactivé] @ 533,727
+texte « Długość pętli tego pada: » @ 163,727
+texte « 16 kroków » @ 435,727
+titre « DŹWIĘK PADA » @ 159,844
+bouton « ? » @ 254,844
+texte « Zap (syntezowany) » @ 450,893
+bouton (notes sur une pile) «  Zmień dźwięk » @ 450,956
+bouton (curseurs) «  Ustawienia pada » @ 450,1040
+bouton (curseurs) « Efekty pada » @ 243,1124
+bouton « Cała perkusja » @ 657,1124
+texte « Głośność pada » [coupé] @ 425,1178
+texte « 80% » [coupé] @ 833,1180
+bouton (boussole) « Przewodnik  · Dodaj melodię 23 % » ⌃ [état « zwinięte »] @ 450,1221
+icône (dossier ouvert) « Utwory » @ 48,1293
+icône ↶ « Cofnij » @ 198,1293
+icône ↷ « Ponów » [désactivé] @ 341,1293
+bouton ▶ « utwór » @ 485,1293
+texte « 100 Tempo » @ 634,1293
+icône (trois points reliés) « Udostępnij » @ 788,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » [sélectionné] @ 268,1389
+onglet (curseurs) « Miks » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

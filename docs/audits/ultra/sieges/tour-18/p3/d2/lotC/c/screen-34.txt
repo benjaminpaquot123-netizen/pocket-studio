@@ -1,0 +1,39 @@
+Écran 34 (1035x1243)
+dessin @ 518,36
+texte « Son de : Lead » @ 170,108
+texte « Fermer » @ 919,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 376,172
+icône ← @ 98,237
+texte « Mélodies » @ 554,237
+bouton (éclair) (dents de scie) « Mélodie Brillant · tenu » @ 287,333
+icône ☆ @ 464,333
+bouton (éclair) (créneaux) « Mélodie carrée Creux · tenu » @ 749,333
+icône ☆ @ 926,333
+bouton (éclair) (dents de scie) « Mélodie acide Brillant · tenu » @ 287,441
+icône ☆ @ 464,441
+bouton (éclair) (dents de scie) « Supersaw Brillant · épais » [sélectionné] @ 749,441
+icône ☆ @ 926,441
+bouton (éclair) (dents de scie) « Mélodie trance Brillant · épais » @ 287,549
+icône ☆ @ 464,549
+bouton (éclair) (dents de scie) « Hoover Brillant · épais » @ 749,549
+icône ☆ @ 926,549
+bouton (dé) « Au hasard » @ 287,645
+bouton ★ « Garder ce son » @ 749,645
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 357,706
+titre « INSTRUMENTS RÉELS » @ 190,747
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 518,798
+bouton (touches de piano) « Piano à queue À télécharger : 11 Mo » @ 287,885
+icône ▶ @ 464,885
+bouton (touches de piano) « Piano de concert À télécharger : 16 Mo » @ 749,885
+icône ▶ @ 926,885
+bouton (vagues) « Cordes À télécharger : 9 Mo » @ 287,993
+icône ▶ @ 464,993
+bouton (vagues) « Cordes pizzicato À télécharger : 2 Mo » @ 749,993
+icône ▶ @ 926,993
+bouton (mégaphone) « Cuivres À télécharger : 6 Mo » @ 287,1101
+icône ▶ @ 464,1101
+bouton (souffle) « Bois À télécharger : 7 Mo » @ 749,1101
+icône ▶ @ 926,1101
+bouton ♪ « Harpe À télécharger : 4 Mo » [coupé] @ 287,1202
+icône ▶ @ 464,1209
+bouton (barres de son) « Basse 808 Elle glisse d'une note à l'autre, rien à télécharger » [coupé] @ 749,1202

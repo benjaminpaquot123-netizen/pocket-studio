@@ -1,0 +1,14 @@
+Écran 13 (1035x1243)
+icône (maison) «  Accueil » @ 95,54
+texte « Mes projets » @ 595,54
+bouton (étincelles) «   Fais-moi un morceau » @ 517,147
+bouton + «   Nouveau morceau : style, démo ou vide » @ 517,243
+bouton (boîte, flèche vers le haut) « Importer un morceau (.zip) » › @ 517,339
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 496,438
+bouton « ? » @ 995,438
+texte « Le premier rythme de l'appli, jamais touché, est dans la corbeille (30 jours). » @ 362,508
+bouton « Grime OUVERT à l'instant · 140 BPM · 104 mes. · 2:58 » @ 517,619
+icône ⋮ @ 981,620
+icône (trois points reliés) « Partager mon morceau » @ 196,651
+texte « ▸ Corbeille (1) gardés 30 jours » @ 390,754
+icône (poubelle et traits) « Vider la corbeille » @ 889,755

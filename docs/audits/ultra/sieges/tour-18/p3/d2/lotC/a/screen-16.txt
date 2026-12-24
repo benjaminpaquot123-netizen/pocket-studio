@@ -1,0 +1,26 @@
+Écran 16 (900x1509)
+dessin @ 450,207
+bouton « Zamknij » @ 798,279
+texte « Pad 16 · Zap » @ 363,279
+bouton ▶ « Słuchaj osobno » @ 148,366
+texte « Dźwięk » @ 61,432
+bouton « Rim » @ 234,504
+bouton « Cowbell » @ 666,504
+bouton « Conga » @ 234,600
+bouton « Shaker » @ 666,600
+bouton « Niski tom » @ 234,696
+bouton « Średni tom » @ 666,696
+bouton « Wysoki tom » @ 234,792
+bouton ✓ « Zap » [sélectionné] @ 666,792
+bouton « Percu 1 · Dubstep » @ 234,888
+bouton « Percu 1 · Hard techno » @ 666,888
+bouton « Percu 1 · Minimal » @ 234,984
+bouton « Percu 1 · Riddim » @ 666,984
+bouton (notes sur une pile) « Wszystkie dźwięki… » @ 450,1080
+texte « Głośność pada » @ 425,1152
+texte « 80% » @ 851,1152
+curseur [état « 80% », à 80 %, poignée @ 702,1218] @ 450,1218
+texte « Pan pada » @ 414,1284
+texte « Środek » @ 840,1284
+curseur [état « Środek », à 50 %, poignée @ 450,1350] @ 450,1350
+bouton « Wycisz ten pad » @ 127,1437

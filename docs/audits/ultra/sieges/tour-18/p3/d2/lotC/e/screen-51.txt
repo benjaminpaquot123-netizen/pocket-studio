@@ -1,0 +1,21 @@
+Écran 51 (616x1371)
+dessin @ 308,36
+texte « 重命名“夜色慢开” » @ 308,120
+titre « 真实乐器 » @ 91,188
+texte « 逐个音符录制。只需下载一次（建议用 Wi-Fi）；下载前，音轨先用合成器音色演奏。 » @ 308,253
+bouton (touches de piano) « 三角钢琴 待下载：11 MB » @ 308,351
+icône ▶ @ 544,352
+bouton (touches de piano) « 音乐会钢琴 待下载：16 MB » @ 308,462
+icône ▶ @ 544,463
+bouton (vagues) « 弦乐 待下载：9 MB » @ 308,573
+icône ▶ @ 544,574
+bouton (vagues) « 拨弦弦乐 待下载：2 MB » @ 308,684
+icône ▶ @ 544,685
+bouton (mégaphone) « 铜管 待下载：6 MB » @ 308,795
+icône ▶ @ 544,796
+bouton (souffle) « 木管 待下载：7 MB » @ 308,906
+icône ▶ @ 544,907
+bouton ♪ « 竖琴 待下载：4 MB » @ 308,1017
+icône ▶ @ 544,1018
+bouton (barres de son) « 808 贝斯 音与音之间滑音，无需下载 » @ 308,1128
+texte « 录音来源：Salamander Grand Piano V3（Alexander Holm，CC BY 3.0）、Splendid Grand Piano（Akai，公有领域）、VS Chamber Orchestra（Versilian Studios，CC0）。 » @ 308,1262

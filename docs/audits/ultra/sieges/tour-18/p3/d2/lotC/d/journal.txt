@@ -1,0 +1,524 @@
+#0 SIEGE lang=fr device=phone360 font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=408.9 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 0bda545865 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 438 1056
+#1 DOIGT scroll_hint « ↓ 6 autres »
+#2 ROUTE launch | MODE pro | EMPREINTE 522236a10c | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 438 1056
+#2 DOIGT scroll_hint « ↓ 2 autres »
+#3 ROUTE launch | MODE pro | EMPREINTE cbd7376de3 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 270 300 270 1000
+#3 DOIGT launch_challenges « Défis : écoute un rythme, refais-le sur  »
+#4 ROUTE launch | MODE pro | EMPREINTE d771e94b3f | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « Mon premier rythme » 1.87:1 (needs 3.0:1, 24 sp)
+#4 > touche 270 63
+#4 DOIGT launch_continue « Continuer »
+#5 ROUTE tab_Sons | MODE pro | EMPREINTE fbf29fa477 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 450 255 60 255
+#5 DOIGT sons_Audio « Voix »
+#6 ROUTE tab_Sons | MODE pro | EMPREINTE 6a05556840 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 299 255
+#6 DOIGT track_0 « Synthé »
+#7 ROUTE tab_Sons | MODE pro | EMPREINTE 517854a551 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 203 396
+#7 DOIGT mode_notes « Notes »
+#8 ROUTE tab_Sons | MODE pro | EMPREINTE 61650e4d31 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CONTRAST « 1/16 » 2.73:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT TARGET « Mi4 Jouer » 36 x 20 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Ré#4 Jouer » 36 x 20 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Ré4 Jouer » 36 x 20 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Do#4 Jouer » 36 x 20 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Do4 Do4 Jouer » 36 x 20 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Si3 Jouer » 36 x 20 dp (touch 48 x 48)
+#8 LAYOUT TARGET « La#3 Jouer » 36 x 20 dp (touch 48 x 48)
+#8 LAYOUT TARGET « La3 Jouer » 36 x 20 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Sol#3 Jouer » 36 x 20 dp (touch 48 x 48)
+#8 > touche 374 258
+#8 DOIGT track_0 « Synthé »
+#9 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE 0782ec0b61 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 > retour
+#9 RETOUR
+#10 ROUTE tab_Sons | MODE pro | EMPREINTE 61650e4d31 | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 > glisse 450 378 80 378
+#10 DOIGT roll_fit « Tout voir »
+#11 ROUTE tab_Sons | MODE pro | EMPREINTE b548eb66be | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT CONTRAST « ⬚ Sélectionner » 3.73:1 (needs 4.5:1, 14 sp)
+#11 LAYOUT CONTRAST « − » 4.37:1 (needs 4.5:1, 14 sp)
+#11 LAYOUT CONTRAST « + » 4.37:1 (needs 4.5:1, 14 sp)
+#11 > touche 491 1050
+#11 DOIGT tab_Plus « Plus »
+#12 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 465deb3b0e | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 > glisse 270 800 270 200
+#12 DOIGT plus_glossary « Les mots de la musique, à écouter »
+#13 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 09796e0261 | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « Ses premières cartes, du style au partage » over the touchable « Tempo : 120 BPM Changer le tempo » (15 x 4 dp)
+#13 > touche 270 585
+#13 DOIGT tool_Midi « Clavier MIDI »
+#14 ROUTE midi/tab_Plus | MODE pro | EMPREINTE c46fa04e9b | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 250 279
+#14 DOIGT help_MIDI « Qu'est-ce que « MIDI » ? »
+#14 AIDE help_MIDI
+#15 ROUTE dialogue:« MIDI » | MODE pro | EMPREINTE 070268d898 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 441 684
+#15 DOIGT #12555 « Compris »
+#16 ROUTE midi/tab_Plus | MODE pro | EMPREINTE c46fa04e9b | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 270 499
+#16 DOIGT midi_import « Importer des notes »
+#17 ROUTE midi/tab_Plus | MODE pro | EMPREINTE a7ef21b690 | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 > glisse 270 760 270 250
+#17 DOIGT rien (texte « Ce que fait chaque commande »)
+#18 ROUTE midi_greyed_controller/tab_Plus | MODE pro | EMPREINTE 0063804fb9 | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 > attends 2
+#19 ROUTE midi_greyed_controller/tab_Plus | MODE pro | EMPREINTE 0063804fb9 | project=projet-1 no tuto
+#19 SON Son : rien ne joue.
+#19 > glisse 270 760 270 250
+#19 DOIGT rien (texte « Volume · Gauche / droite · Couleur · Sal »)
+#20 ROUTE midi/tab_Plus | MODE pro | EMPREINTE 29ae19e780 | project=projet-1 no tuto
+#20 SON Son : rien ne joue.
+#20 > glisse 270 760 270 250
+#20 DOIGT rien (texte « Envoyer l'horloge MIDI »)
+#21 ROUTE midi/tab_Plus | MODE pro | EMPREINTE e6f17ce740 | project=projet-1 no tuto
+#21 SON Son : rien ne joue.
+#21 > glisse 270 400 270 700
+#21 DOIGT rien
+#22 ROUTE midi/tab_Plus | MODE pro | EMPREINTE 93a0ebc414 | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 > glisse 270 400 270 750
+#22 DOIGT rien
+#23 ROUTE midi/tab_Plus | MODE pro | EMPREINTE 134b233d67 | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 > glisse 270 780 270 250
+#23 DOIGT rien
+#24 ROUTE midi/tab_Plus | MODE pro | EMPREINTE d33e1ead9a | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 > glisse 270 780 270 250
+#24 DOIGT midi_auto_knobs_open « Voir et changer les potards »
+#25 ROUTE midi/tab_Plus | MODE pro | EMPREINTE ce0a557c80 | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 270 768
+#25 DOIGT désactivé midi_learn_add « Associer un bouton »
+#26 ROUTE midi/tab_Plus | MODE pro | EMPREINTE ce0a557c80 | project=projet-1 no tuto
+#26 SON Son : rien ne joue.
+#26 > glisse 270 400 270 560
+#26 DOIGT rien (texte « Les 8 premiers potards de ton contrôleur »)
+#27 ROUTE midi/tab_Plus | MODE pro | EMPREINTE a05d5c25a9 | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 LAYOUT CONTRAST « Tempo, départ et arrêt viennent de l'autre machine (boîte à rythmes, ordinateur…). » 1.64:1 (needs 4.5:1, 13 sp)
+#27 > touche 270 637
+#27 DOIGT midi_auto_knobs_open « Voir et changer les potards »
+#28 ROUTE midi/tab_Plus | MODE pro | EMPREINTE a05d5c25a9 | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 459 514
+#28 DOIGT midi_auto_knobs_switch « Potards automatiques »
+#29 ROUTE midi/tab_Plus | MODE pro | EMPREINTE a05d5c25a9 | project=projet-1 no tuto
+#29 SON Son : rien ne joue.
+#29 RIEN NE CHANGE (3 écrans identiques)
+#29 > touche 160 1050
+#29 DOIGT tab_Sons « Sons »
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE fb669947b9 | project=projet-1 no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT TARGET « Sol1 Jouer » 36 x 20 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Fa#1 Jouer » 36 x 20 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Fa1 Jouer » 36 x 20 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Mi1 Jouer » 36 x 20 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Ré#1 Jouer » 36 x 20 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Ré1 Jouer » 36 x 20 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Do#1 Jouer » 36 x 20 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Do1 Do1 Jouer » 36 x 20 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Si0 Jouer » 36 x 20 dp (touch 48 x 48)
+#30 > touche 182 378
+#30 DOIGT roll_fit « Tout voir »
+#31 ROUTE tab_Sons | MODE pro | EMPREINTE 94b00e7839 | project=projet-1 no tuto
+#31 SON Son : rien ne joue.
+#31 LAYOUT TARGET « Ré#2 Jouer » 36 x 20 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Ré2 Jouer » 36 x 20 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Do#2 Jouer » 36 x 20 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Do2 Do2 Jouer » 36 x 20 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Si1 Jouer » 36 x 20 dp (touch 48 x 48)
+#31 LAYOUT TARGET « La#1 Jouer » 36 x 20 dp (touch 48 x 48)
+#31 LAYOUT TARGET « La1 Jouer » 36 x 20 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Sol#1 Jouer » 36 x 20 dp (touch 48 x 48)
+#31 > touche 487 114
+#31 DOIGT top_play « Jouer cette partie »
+#32 ROUTE tab_Sons | MODE pro | EMPREINTE 723f05d75b | project=projet-1 no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 > glisse 27 800 27 450
+#32 DOIGT rien
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE b4c48ba57f | project=projet-1 no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 LAYOUT CONTRAST « Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force. » 1.78:1 (needs 4.5:1, 13 sp)
+#33 > glisse 402 409 402 499
+#33 DOIGT rien
+#34 ROUTE tab_Sons | MODE pro | EMPREINTE b4c48ba57f | project=projet-1 no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 > touche 303 353
+#34 DOIGT rien
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE aeee6f2d81 | project=projet-1 no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 > touche 337 619
+#35 DOIGT rien
+#36 ROUTE tab_Sons | MODE pro | EMPREINTE b4c48ba57f | project=projet-1 no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 > touche 124 954
+#36 DOIGT thumb_undo « Annuler la dernière action »
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE b30efaa913 | project=projet-1 no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 > glisse 27 400 27 850
+#37 DOIGT rien
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE e8944be1f7 | project=projet-1 no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 > glisse 27 450 27 850
+#38 DOIGT rien
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE 9d7b577aeb | project=projet-1 no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 LAYOUT CONTRAST « ⬚ Sélectionner » 3.77:1 (needs 4.5:1, 14 sp)
+#39 > touche 78 396
+#39 DOIGT mode_keyboard « Clavier »
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE dba5f47a4a | project=projet-1 no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 > touche 468 258
+#40 DOIGT track_sound_0 « Changer le son de Synthé »
+#41 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE e37018b3aa | project=projet-1 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 LAYOUT OVERLAP « Son de : Synthé » over the touchable « Fermer le panneau » (167 x 28 dp)
+#41 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (48 x 20 dp)
+#41 LAYOUT OVERLAP « Touche un son : il remplace celui de cette piste dans tout le morceau. » over the touchable « Fermer le panneau » (317 x 36 dp)
+#41 LAYOUT OVERLAP « Basses » over the touchable « Fermer le panneau » (55 x 24 dp)
+#41 LAYOUT OVERLAP « Basse ronde » over the touchable « Fermer le panneau » (84 x 17 dp)
+#41 LAYOUT OVERLAP « Scie · tenu » over the touchable « Fermer le panneau » (64 x 16 dp)
+#41 LAYOUT OVERLAP « Basse sub » over the touchable « Fermer le panneau » (70 x 17 dp)
+#41 LAYOUT OVERLAP « Triangle · tenu » over the touchable « Fermer le panneau » (86 x 16 dp)
+#41 LAYOUT OVERLAP « Basse reese » over the touchable « Fermer le panneau » (82 x 17 dp)
+#41 LAYOUT OVERLAP « Reese moderne » over the touchable « Fermer le panneau » (105 x 17 dp)
+#41 LAYOUT OVERLAP « Scie · 5 voix · tenu » over the touchable « Fermer le panneau » (109 x 16 dp)
+#41 LAYOUT OVERLAP « Basse wobble » over the touchable « Fermer le panneau » (94 x 17 dp)
+#41 LAYOUT OVERLAP « Basse qui parle » over the touchable « Fermer le panneau » (104 x 17 dp)
+#41 LAYOUT OVERLAP « Basse growl » over the touchable « Fermer le panneau » (83 x 17 dp)
+#41 LAYOUT OVERLAP « Scie · 3 voix · tenu » over the touchable « Fermer le panneau » (110 x 16 dp)
+#41 LAYOUT OVERLAP « Reese DnB » over the touchable « Fermer le panneau » (72 x 17 dp)
+#41 > touche 230 360
+#41 DOIGT synth_sounds_0 « Basse ronde »
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE fa719e4790 | project=projet-1 no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 LAYOUT OVERLAP « A » over « Nouveau son : Basse ronde » (11 x 17 dp)
+#42 LAYOUT OVERLAP « A » over the touchable « Fermer » (11 x 17 dp)
+#42 LAYOUT OVERLAP « cette partie » over the touchable « Fermer » (50 x 13 dp)
+#42 LAYOUT OVERLAP « Nouveau son : Basse ronde » over the touchable « Partie en cours : A. Toucher pour change » (40 x 20 dp)
+#42 LAYOUT OVERLAP « Annuler » over the touchable « Arrêter Arrêter » (35 x 20 dp)
+#42 LAYOUT CONTRAST « cette partie » 2.50:1 (needs 4.5:1, 11 sp)
+#42 LAYOUT CONTRAST « Annuler » 3.63:1 (needs 4.5:1, 14 sp)
+#42 LAYOUT LABEL « done_bar » touchable without text nor description
+#42 > touche 150 489
+#42 DOIGT record_start «  Enregistrer ma mélodie »
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE 658b0b040e | project=projet-1 no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 LAYOUT OVERLAP « Micro » over « Tu as 4 mesures pour jouer ta mélodie, puis elle recommence. » (6 x 10 dp)
+#43 LAYOUT OVERLAP « Micro » over « Ta mélodie dure maintenant 4 mesures. » (6 x 6 dp)
+#43 LAYOUT OVERLAP « Remix » over « Tu as 4 mesures pour jouer ta mélodie, puis elle recommence. » (40 x 20 dp)
+#43 LAYOUT OVERLAP « Séparer » over « Tu as 4 mesures pour jouer ta mélodie, puis elle recommence. » (51 x 10 dp)
+#43 LAYOUT OVERLAP « Séparer » over « Ta mélodie dure maintenant 4 mesures. » (51 x 6 dp)
+#43 LAYOUT OVERLAP « Basse ronde » over « Tu as 4 mesures pour jouer ta mélodie, puis elle recommence. » (87 x 20 dp)
+#43 LAYOUT OVERLAP « Son » over « Compris » (27 x 17 dp)
+#43 LAYOUT OVERLAP « Compris » over the touchable « Changer le son de Basse ronde » (58 x 20 dp)
+#43 LAYOUT OVERLAP « Compris » floats over the touchable « Changer le son de Basse ronde Son » (68 x 40 dp)
+#43 > touche 289 890
+#43 DOIGT key_72 « Do 4 »
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE 2082342c50 | project=projet-1 no tuto
+#44 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#44 > touche 355 890
+#44 DOIGT key_76 « Mi 4 »
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE 7d82143a1e | project=projet-1 no tuto
+#45 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#45 > touche 421 890
+#45 DOIGT key_79 « Sol 4 »
+#46 ROUTE tab_Sons | MODE pro | EMPREINTE b18c1b9641 | project=projet-1 no tuto
+#46 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#46 > touche 271 1050
+#46 DOIGT tab_Mix « Mix »
+#47 ROUTE console/tab_Mix | MODE pro | EMPREINTE 0144e2fbf4 | project=projet-1 no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 LAYOUT OVERLAP « Volumes » over « Tu as 4 mesures pour jouer ta mélodie, puis elle recommence. » (60 x 20 dp)
+#47 LAYOUT OVERLAP « ? » over « Tu as 4 mesures pour jouer ta mélodie, puis elle recommence. » (7 x 15 dp)
+#47 LAYOUT OVERLAP «  Effets du pad » over « Tu as 4 mesures pour jouer ta mélodie, puis elle recommence. » (12 x 20 dp)
+#47 LAYOUT OVERLAP «  Effets du pad » over « Compris » (43 x 11 dp)
+#47 LAYOUT OVERLAP « Glisse un fader pour le volume ; touche le nom d'une piste pour ses effets et ses courbes. » over « Ta mélodie dure maintenant 4 mesures. » (227 x 17 dp)
+#47 LAYOUT OVERLAP « Tu as 4 mesures pour jouer ta mélodie, puis elle recommence. » over the touchable « Qu'est-ce que « Muet et solo » ? » (29 x 29 dp)
+#47 LAYOUT OVERLAP « Compris » floats over the touchable « Effets du pad » (63 x 25 dp)
+#47 > touche 440 200
+#47 DOIGT record_stop «  Arrêter »
+#48 ROUTE console/tab_Mix | MODE pro | EMPREINTE e08a38bd13 | project=projet-1 no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 LAYOUT CONTRAST « ? » 3.92:1 (needs 4.5:1, 12 sp)
+#48 LAYOUT CONTRAST « Remettre en rythme » 3.63:1 (needs 4.5:1, 14 sp)
+#48 > touche 97 249
+#48 DOIGT take_keep « Garder »
+#49 ROUTE console/tab_Mix | MODE pro | EMPREINTE 83eee0f696 | project=projet-1 no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 LAYOUT OVERLAP « Volumes » over the touchable « Tempo : 120 BPM Changer le tempo » (60 x 4 dp)
+#49 LAYOUT OVERLAP « ? » over the touchable « Jouer depuis une partie » (5 x 4 dp)
+#49 LAYOUT OVERLAP «  Effets du pad » over the touchable « Jouer depuis une partie » (4 x 4 dp)
+#49 LAYOUT OVERLAP «  Effets du pad » over the touchable « Étiqueter l'écran » (22 x 4 dp)
+#49 > touche 160 1050
+#49 DOIGT tab_Sons « Sons »
+#50 ROUTE tab_Sons | MODE pro | EMPREINTE 931cce3d11 | project=projet-1 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 > touche 203 396
+#50 DOIGT mode_notes « Notes »
+#51 ROUTE tab_Sons | MODE pro | EMPREINTE 44bba0402c | project=projet-1 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 LAYOUT TARGET « Sol#4 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Sol4 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Fa#4 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Fa4 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Mi4 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Ré#4 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Ré4 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Do#4 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Do4 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Si3 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « La#3 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « La3 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Sol#3 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Sol3 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Fa#3 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Fa3 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Mi3 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Ré#3 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Ré3 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Do#3 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Do3 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Si2 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « La#2 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « La2 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Sol#2 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Sol2 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Fa#2 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Fa2 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Mi2 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 LAYOUT TARGET « Ré#2 Jouer » 36 x 6 dp (touch 48 x 48)
+#51 > touche 388 258
+#51 DOIGT track_0 « Basse ronde »
+#52 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE c49a4902e5 | project=projet-1 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 > touche 330 483
+#52 DOIGT track_menu_settings « Régler le son (filtre, enveloppe…) »
+#53 ROUTE tab_Sons | MODE pro | EMPREINTE cdbcccd1dd | project=projet-1 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 LAYOUT CONTRAST « RÉGLAGES DU SON » 3.61:1 (needs 4.5:1, 12 sp)
+#53 LAYOUT CONTRAST « Carré » 3.64:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « Triangle » 3.64:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « 265 Hz » 3.28:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « 35 % » 3.33:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT LABEL « knob_8 » long press without text nor description
+#53 LAYOUT LABEL « knob_9 » long press without text nor description
+#53 > glisse 216 666 350 666
+#53 DOIGT dans:synth « Coupure »
+#54 ROUTE tab_Sons | MODE pro | EMPREINTE f3c55edcf6 | project=projet-1 no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > glisse 27 450 27 700
+#54 DOIGT rien
+#55 ROUTE tab_Sons | MODE pro | EMPREINTE 2368065f5d | project=projet-1 no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 > touche 387 487
+#55 DOIGT synth_sounds_save « Garder ce son »
+#55 DIALOGUE 0.3 s
+#56 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 7af4dfc936 | project=projet-1 no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 LAYOUT CONTRAST « Nom du son » 3.64:1 (needs 4.5:1, 13 sp)
+#56 > touche 468 574
+#56 DOIGT name_clear
+#56 DIALOGUE 0.3 s
+#57 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 94c676f6a4 | project=projet-1 no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 > ecris Basse service
+#57 DIALOGUE 0.2 s
+#58 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE f6df6a37dd | project=projet-1 no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 > touche 450 688
+#58 DOIGT synth_sounds_name_ok « Garder »
+#58 DIALOGUE 0.3 s
+#59 ROUTE tab_Sons | MODE pro | EMPREINTE 12c8300539 | project=projet-1 no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 LAYOUT LABEL « knob_23 » long press without text nor description
+#59 > touche 491 1050
+#59 DOIGT tab_Plus « Plus »
+#60 ROUTE midi/tab_Plus | MODE pro | EMPREINTE 3eead869b0 | project=projet-1 no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 > glisse 270 250 270 840
+#60 DOIGT rien (texte « Envoyer l'horloge MIDI »)
+#61 ROUTE midi/tab_Plus | MODE pro | EMPREINTE 240e424da7 | project=projet-1 no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 > glisse 270 250 270 840
+#61 DOIGT rien (texte « Volume · Gauche / droite · Couleur · Sal »)
+#62 ROUTE midi/tab_Plus | MODE pro | EMPREINTE edf7ea013d | project=projet-1 no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 > glisse 270 250 270 840
+#62 DOIGT rien
+#63 ROUTE midi/tab_Plus | MODE pro | EMPREINTE ed7fafc17a | project=projet-1 no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 > touche 270 499
+#63 DOIGT midi_import « Importer des notes »
+#64 ROUTE midi/tab_Plus | MODE pro | EMPREINTE 67e12d8f4d | project=projet-1 no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 > touche 160 1050
+#64 DOIGT tab_Sons « Sons »
+#65 ROUTE tab_Sons | MODE pro | EMPREINTE ac1782cc94 | project=projet-1 no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 > touche 443 870
+#65 DOIGT float_keyboard_open « Clavier »
+#66 ROUTE tab_Sons | MODE pro | EMPREINTE aa468d9f1c | project=projet-1 no tuto
+#66 SON Son : la musique du projet joue en boucle.
+#66 LAYOUT TARGET « Poignée : glisse vers le bas pour fermer Ranger le clavier » 328 x 4 dp (touch 328 x 48)
+#66 LAYOUT TARGET « Do 3 Do Jouer » 21 x 120 dp (touch 48 x 120)
+#66 LAYOUT TARGET « Ré 3 Jouer » 21 x 120 dp (touch 48 x 120)
+#66 LAYOUT TARGET « Mi 3 Jouer » 21 x 120 dp (touch 48 x 120)
+#66 LAYOUT TARGET « Fa 3 Jouer » 21 x 120 dp (touch 48 x 120)
+#66 LAYOUT TARGET « Sol 3 Jouer » 21 x 120 dp (touch 48 x 120)
+#66 LAYOUT TARGET « La 3 Jouer » 21 x 120 dp (touch 48 x 120)
+#66 LAYOUT TARGET « Si 3 Jouer » 21 x 120 dp (touch 48 x 120)
+#66 LAYOUT TARGET « Do 4 Do Jouer » 21 x 120 dp (touch 48 x 120)
+#66 LAYOUT TARGET « Ré 4 Jouer » 21 x 120 dp (touch 48 x 120)
+#66 LAYOUT TARGET « Mi 4 Jouer » 21 x 120 dp (touch 48 x 120)
+#66 LAYOUT TARGET « Fa 4 Jouer » 21 x 120 dp (touch 48 x 120)
+#66 LAYOUT TARGET « Sol 4 Jouer » 21 x 120 dp (touch 48 x 120)
+#66 LAYOUT TARGET « La 4 Jouer » 21 x 120 dp (touch 48 x 120)
+#66 LAYOUT TARGET « Si 4 Jouer » 21 x 120 dp (touch 48 x 120)
+#66 LAYOUT TARGET « Do# 3 Jouer » 15 x 73 dp (touch 48 x 73)
+#66 LAYOUT TARGET « Ré# 3 Jouer » 15 x 73 dp (touch 48 x 73)
+#66 LAYOUT TARGET « Fa# 3 Jouer » 15 x 73 dp (touch 48 x 73)
+#66 LAYOUT TARGET « Sol# 3 Jouer » 15 x 73 dp (touch 48 x 73)
+#66 LAYOUT TARGET « La# 3 Jouer » 15 x 73 dp (touch 48 x 73)
+#66 LAYOUT TARGET « Do# 4 Jouer » 15 x 73 dp (touch 48 x 73)
+#66 LAYOUT TARGET « Ré# 4 Jouer » 15 x 73 dp (touch 48 x 73)
+#66 LAYOUT TARGET « Fa# 4 Jouer » 15 x 73 dp (touch 48 x 73)
+#66 LAYOUT TARGET « Sol# 4 Jouer » 15 x 73 dp (touch 48 x 73)
+#66 LAYOUT TARGET « La# 4 Jouer » 15 x 73 dp (touch 48 x 73)
+#66 > touche 480 678
+#66 DOIGT float_keyboard_fold
+#67 ROUTE tab_Sons | MODE pro | EMPREINTE d2c4533faa | project=projet-1 no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 > glisse 27 380 27 900
+#67 DOIGT rien
+#68 ROUTE tab_Sons | MODE pro | EMPREINTE 6b82e7b993 | project=projet-1 no tuto
+#68 SON Son : la musique du projet joue en boucle.
+#68 LAYOUT LABEL « knob_2 » long press without text nor description
+#68 LAYOUT LABEL « knob_5 » long press without text nor description
+#68 LAYOUT LABEL « knob_24 » long press without text nor description
+#68 LAYOUT LABEL « knob_25 » long press without text nor description
+#68 > touche 260 258
+#68 DOIGT track_0 « Basse ronde »
+#69 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE c49a4902e5 | project=projet-1 no tuto
+#69 SON Son : la musique du projet joue en boucle.
+#69 > touche 330 339
+#69 DOIGT track_menu_sheet « Fiche de la piste (couches, historique) »
+#70 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE a0f544b29f | project=projet-1 no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 LAYOUT OVERLAP « Fiche : Basse ronde » over the touchable « Fermer le panneau » (206 x 28 dp)
+#70 LAYOUT OVERLAP « Son, quand, quels effets, combien de fois, ailleurs : tout sur cette piste. » over the touchable « Fermer le panneau » (253 x 36 dp)
+#70 LAYOUT OVERLAP « SON » over the touchable « Fermer le panneau » (29 x 16 dp)
+#70 LAYOUT OVERLAP « Basse ronde » over the touchable « Fermer le panneau » (96 x 24 dp)
+#70 LAYOUT OVERLAP « Écouter seule » over the touchable « Fermer le panneau » (96 x 20 dp)
+#70 LAYOUT OVERLAP « Changer le son » over the touchable « Fermer le panneau » (103 x 20 dp)
+#70 LAYOUT OVERLAP « Couches (1/4 sons) » over the touchable « Fermer le panneau » (133 x 20 dp)
+#70 LAYOUT OVERLAP « QUAND » over the touchable « Fermer le panneau » (49 x 16 dp)
+#70 LAYOUT OVERLAP « Pas encore de morceau : la piste joue dans la boucle. » over the touchable « Fermer le panneau » (284 x 40 dp)
+#70 LAYOUT OVERLAP « Le style conseille : Elle joue la note de chaque accord dans le grave : le lien entre la batterie et l'harmonie. » over the touchable « Fermer le panneau » (288 x 54 dp)
+#70 LAYOUT OVERLAP « QUEL EFFET ET COMBIEN » over the touchable « Fermer le panneau » (174 x 16 dp)
+#70 LAYOUT OVERLAP « Aucun effet : le son passe tel quel. » over the touchable « Fermer le panneau » (226 x 20 dp)
+#70 LAYOUT OVERLAP « Envois : réverbe 0 %, écho 0 % » over the touchable « Fermer le panneau » (208 x 20 dp)
+#70 LAYOUT OVERLAP « Régler les effets » over the touchable « Fermer le panneau » (110 x 20 dp)
+#70 LAYOUT OVERLAP « COMBIEN DE FOIS » over the touchable « Fermer le panneau » (123 x 16 dp)
+#70 LAYOUT OVERLAP « Une seule chaîne pour tout le morceau. » over the touchable « Fermer le panneau » (258 x 16 dp)
+#70 > touche 461 120
+#70 DOIGT track_sheet_close « Fermer »
+#71 ROUTE tab_Sons | MODE pro | EMPREINTE 6b690ba2ed | project=projet-1 no tuto
+#71 SON Son : la musique du projet joue en boucle.
+#71 > glisse 12 350 12 910
+#71 DOIGT rien
+#72 ROUTE tab_Sons | MODE pro | EMPREINTE 33fe47d8d2 | project=projet-1 no tuto
+#72 SON Son : la musique du projet joue en boucle.
+#72 LAYOUT LABEL « knob_10 » long press without text nor description
+#72 LAYOUT LABEL « knob_15 » long press without text nor description
+#72 LAYOUT LABEL « knob_18 » long press without text nor description
+#72 > glisse 12 350 12 910
+#72 DOIGT rien
+#73 ROUTE tab_Sons | MODE pro | EMPREINTE fd1c9c1265 | project=projet-1 no tuto
+#73 SON Son : la musique du projet joue en boucle.
+#73 LAYOUT CONTRAST « Scie · tenu » 3.83:1 (needs 4.5:1, 12 sp)
+#73 > glisse 12 350 12 910
+#73 DOIGT rien
+#74 ROUTE tab_Sons | MODE pro | EMPREINTE adb8498073 | project=projet-1 no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 > glisse 12 350 12 910
+#74 DOIGT rien
+#75 ROUTE tab_Sons | MODE pro | EMPREINTE aee9e44087 | project=projet-1 no tuto
+#75 SON Son : la musique du projet joue en boucle.
+#75 > glisse 12 350 12 910
+#75 DOIGT rien
+#76 ROUTE tab_Sons | MODE pro | EMPREINTE 1f9ecae070 | project=projet-1 no tuto
+#76 SON Son : la musique du projet joue en boucle.
+#76 > glisse 12 350 12 800
+#76 DOIGT rien
+#77 ROUTE tab_Sons | MODE pro | EMPREINTE afd3c46538 | project=projet-1 no tuto
+#77 SON Son : la musique du projet joue en boucle.
+#77 LAYOUT TARGET « Si0 Jouer » 36 x 6 dp (touch 48 x 48)
+#77 LAYOUT TARGET « La#0 Jouer » 36 x 6 dp (touch 48 x 48)
+#77 LAYOUT TARGET « La0 Jouer » 36 x 6 dp (touch 48 x 48)
+#77 LAYOUT TARGET « Sol#0 Jouer » 36 x 6 dp (touch 48 x 48)
+#77 LAYOUT TARGET « Sol0 Jouer » 36 x 6 dp (touch 48 x 48)
+#77 LAYOUT TARGET « Fa#0 Jouer » 36 x 6 dp (touch 48 x 48)
+#77 LAYOUT TARGET « Fa0 Jouer » 36 x 6 dp (touch 48 x 48)
+#77 LAYOUT TARGET « Mi0 Jouer » 36 x 6 dp (touch 48 x 48)
+#77 LAYOUT TARGET « Ré#0 Jouer » 36 x 6 dp (touch 48 x 48)
+#77 LAYOUT TARGET « Ré0 Jouer » 36 x 6 dp (touch 48 x 48)
+#77 LAYOUT TARGET « Do#0 Jouer » 36 x 6 dp (touch 48 x 48)
+#77 LAYOUT TARGET « Do0 Jouer » 36 x 6 dp (touch 48 x 48)
+#77 > glisse 240 235 60 235
+#77 DOIGT track_0 « Basse ronde »
+#78 ROUTE tab_Sons | MODE pro | EMPREINTE 18b16f9e79 | project=projet-1 no tuto
+#78 SON Son : la musique du projet joue en boucle.
+#78 > touche 421 258
+#78 DOIGT track_1 « Canal 2 »
+#79 ROUTE tab_Sons | MODE pro | EMPREINTE 7b08b9354e | project=projet-1 no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 > glisse 27 400 27 850
+#79 DOIGT rien
+#80 ROUTE tab_Sons | MODE pro | EMPREINTE 320b67b321 | project=projet-1 no tuto
+#80 SON Son : la musique du projet joue en boucle.
+#80 LAYOUT TARGET « Ré2 Jouer » 36 x 6 dp (touch 48 x 48)
+#80 LAYOUT TARGET « Do#2 Jouer » 36 x 6 dp (touch 48 x 48)
+#80 LAYOUT TARGET « Do2 Jouer » 36 x 6 dp (touch 48 x 48)
+#80 LAYOUT TARGET « Si1 Jouer » 36 x 6 dp (touch 48 x 48)
+#80 LAYOUT TARGET « La#1 Jouer » 36 x 6 dp (touch 48 x 48)
+#80 LAYOUT TARGET « La1 Jouer » 36 x 6 dp (touch 48 x 48)
+#80 LAYOUT TARGET « Sol#1 Jouer » 36 x 6 dp (touch 48 x 48)
+#80 LAYOUT TARGET « Sol1 Jouer » 36 x 6 dp (touch 48 x 48)
+#80 LAYOUT TARGET « Fa#1 Jouer » 36 x 6 dp (touch 48 x 48)
+#80 LAYOUT TARGET « Fa1 Jouer » 36 x 6 dp (touch 48 x 48)
+#80 LAYOUT TARGET « Mi1 Jouer » 36 x 6 dp (touch 48 x 48)
+#80 LAYOUT TARGET « Ré#1 Jouer » 36 x 6 dp (touch 48 x 48)
+#80 LAYOUT TARGET « Ré1 Jouer » 36 x 6 dp (touch 48 x 48)
+#80 LAYOUT TARGET « Do#1 Jouer » 36 x 6 dp (touch 48 x 48)
+#80 LAYOUT TARGET « Do1 Jouer » 36 x 6 dp (touch 48 x 48)
+#80 > fin
+#80 BENCH-VERDICT ok where=seat.fin
+#80 FIN : fin

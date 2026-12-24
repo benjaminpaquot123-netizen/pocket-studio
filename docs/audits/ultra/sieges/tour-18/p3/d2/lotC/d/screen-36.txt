@@ -1,0 +1,52 @@
+Écran 36 (540x1170)
+icône ✓ « Mon premier rythme Sauvegardé » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 151,114
+bouton « A » ▾ @ 333,114
+icône ● @ 408,114
+bouton ■ « cette partie » @ 487,114
+bouton « 120  BPM » @ 73,186
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 252,186
+bouton « ? » @ 495,186
+onglet « Voix Micro » [coupé] @ 61,258
+onglet « Remix Séparer » @ 176,258
+bouton « Synthé » ⋮ @ 329,258
+icône ♪ « Son » @ 468,258
+image ← @ 10,259
+image → @ 529,259
+texte « Partie : A » @ 67,321
+dessin « Ré2 » [coupé] @ 69,353
+dessin « Do#2 » @ 69,379
+texte « Do2 » @ 69,409
+dessin « Si1 » @ 69,439
+dessin « La#1 » @ 69,469
+dessin « La1 » @ 69,499
+dessin « Sol#1 » @ 69,529
+dessin « Sol1 » @ 69,559
+dessin « Fa#1 » @ 69,589
+dessin « Fa1 » @ 69,619
+dessin « Mi1 » @ 69,649
+dessin « Ré#1 » @ 69,679
+dessin « Ré1 » @ 69,709
+dessin « Do#1 » @ 69,739
+texte « Do1 » @ 69,769
+dessin « Si0 » [coupé] @ 69,796
+dessin « Grille des notes : 6 notes » [coupé] @ 297,575
+texte « Force » @ 69,829
+texte « Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force. » [coupé] @ 270,914
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 124,954
+icône ↷ « Rétablir » [désactivé] @ 175,954
+bouton ■ « le morceau » @ 243,954
+texte « 120 Tempo » @ 333,954
+icône (trois points reliés) « Partager » @ 406,954
+icône (boussole) « Guide 26 % » [état « replié »] @ 483,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

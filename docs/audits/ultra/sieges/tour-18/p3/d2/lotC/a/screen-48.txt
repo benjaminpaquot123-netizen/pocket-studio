@@ -1,0 +1,36 @@
+Écran 48 (900x1509)
+texte « Zmień dźwięk » @ 136,35
+icône ▶ @ 786,48
+icône ✕ @ 858,48
+texte « Dla pada 15 (Conga) » @ 117,69
+titre « NOWE DŹWIĘKI » @ 423,144
+texte « 84 » @ 831,144
+texte « Nowe paczki: 31 · aktualizacje: 53 (337,9 MB). » @ 271,189
+bouton « Uzupełnij wszystko » @ 450,252
+onglet ◎ « Kicki » @ 79,357
+onglet ○ « Werble » @ 220,357
+onglet (main) « Clapy » @ 365,357
+onglet (points en rond) « Zamknięte hi-haty » @ 568,357
+onglet (points en rond) « Otwarte hi-haty » [coupé] @ 794,357
+titre « DŹWIĘKI » @ 109,444
+champ (loupe) « Szukaj dźwięku (werbel, conga, syrena…) » contenu «  » @ 450,516
+bouton (neuf points) « Wbudowane dźwięki 8 dźwięków » › @ 450,613
+bouton (neuf points) « Inne dźwięki zestawu 8 dźwięków » › @ 450,712
+bouton (cotillons) « Impreza 22 dźwięki » › @ 450,811
+bouton ♪ « Inne 9 dźwięków » › @ 450,910
+texte « Dotknij ☆ przy dźwięku, aby znaleźć go w „Ulubionych”. » @ 300,979
+texte « Dotknij dźwięku, żeby go usłyszeć, „Użyj”, żeby stał się dźwiękiem pada 15 (Conga). » @ 428,1018
+titre « PACZKI DŹWIĘKÓW » @ 186,1119
+bouton « ? » @ 308,1119
+texte « Pobieraj tylko, jeśli chcesz; każdą paczkę możesz usunąć, żeby zwolnić miejsce. » @ 412,1166
+bouton (nuage et flèche) «  Pobierz wszystko (paczki: 84, 337,9 MB) » @ 450,1228
+texte « Nowoczesne 808 » @ 141,1299
+bouton « Pobierz » @ 782,1312
+texte « 72 dźwięki · 2 MB » @ 123,1330
+texte « Acid house » @ 106,1383
+bouton « Pobierz » @ 782,1396
+texte « 116 dźwięków · 2 MB » @ 136,1414
+texte « Acid techno » @ 110,1462
+bouton « Aktualizuj » [coupé] @ 769,1483
+texte « 128 dźwięków · 30 kB na urządzeniu » @ 208,1493
+texte « Nowa wersja: więcej dźwięków » [coupé] @ 194,1508

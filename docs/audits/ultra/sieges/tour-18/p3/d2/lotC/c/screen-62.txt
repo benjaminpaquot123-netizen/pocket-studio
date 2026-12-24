@@ -1,0 +1,17 @@
+Écran 62 (1035x1243)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 993,48
+texte « Étape 1 : choisis un style » @ 135,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+texte « Choisis un style : je prépare la batterie, puis les parties du morceau. Tu pourras tout changer. Touche une carte pour lire sa description, ▶ pour l'écouter. » @ 517,195
+texte « • BPM : la vitesse du morceau, en battements par minute. » @ 279,256
+bouton (lune) « Calme (Chill, Lo-fi) 6 styles » ⌄ [état « fermé »] @ 517,330
+bouton (éclair) « Techno 10 styles » ⌄ [état « fermé »] @ 517,426
+bouton (disque) « House 9 styles » ⌄ [état « fermé »] @ 517,522
+bouton (enceinte) « Bass music 7 styles » ⌄ [état « fermé »] @ 517,618
+bouton (micro) « Hip-hop 7 styles » ⌃ [état « ouvert »] @ 517,714
+bouton ✓ « Trap Hip-hop · 140 BPM Le rap d'aujourd'hui, né à Atlanta : une 808 qui fait trembler, des hi-hats qui roulent très vite, un clap lourd et une mélodie qui tourne. Pour l'idée : • Travis Scott – FE!N (2023) • Future – Mask Off (2017) • Migos – Bad and Boujee (2016) • Kaaris – Zoo (2013) • Waka Flocka Flame – Hard in da Paint (2010) » @ 517,1005
+icône ▶ @ 57,813
+bouton ▶ «  Créer et écouter » @ 546,927
+bouton « Choisir ce style et continuer » @ 546,1011

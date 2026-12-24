@@ -1,0 +1,18 @@
+Écran 78 (1035x1243)
+icône ← @ 42,42
+texte « Les mots de la musique » @ 264,29
+texte « Touche ▶ pour entendre chaque mot. » @ 248,63
+champ (loupe) contenu « Mélodie » @ 517,129
+icône ✕ @ 981,129
+texte « Mélodie » @ 88,231
+bouton ▶ @ 954,252
+texte « La mélodie principale, celle qu'on retient et qu'on chante. Elle passe devant tout le reste. » @ 469,285
+texte « Note tonique » @ 116,393
+bouton ▶ @ 954,414
+texte « La note « maison » de la gamme : une mélodie qui finit dessus sonne terminée. Écoute : la première phrase reste en l'air, la deuxième rentre à la maison. » @ 469,447
+texte « Refrain » @ 84,555
+bouton ▶ @ 954,576
+texte « La partie qu'on retient et qui revient : tout le monde joue, avec la mélodie principale. » @ 457,594
+texte « Place (panoramique) » @ 163,693
+bouton ▶ @ 954,714
+texte « Où un son se trouve entre la gauche et la droite (on dit aussi « pan »). D'abord tout au centre, puis le clap à gauche et la mélodie à droite. » @ 469,747

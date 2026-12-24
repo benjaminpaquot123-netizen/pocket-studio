@@ -1,0 +1,21 @@
+Écran 10 (900x1509)
+texte « Zmień dźwięk » @ 136,35
+icône ▶ @ 786,48
+icône ✕ @ 858,48
+texte « Dla pada 16 (Zap) » @ 106,69
+onglet ◎ « Kicki » @ 79,129
+onglet ○ « Werble » @ 220,129
+onglet (main) « Clapy » @ 365,129
+onglet (points en rond) « Zamknięte hi-haty » @ 568,129
+onglet (points en rond) « Otwarte hi-haty » [coupé] @ 794,129
+titre « DŹWIĘKI » @ 109,216
+champ (loupe) « Szukaj dźwięku (werbel, conga, syrena…) » contenu «  » @ 450,288
+bouton (neuf points) « Wbudowane dźwięki 8 dźwięków » › @ 450,385
+bouton (neuf points) « Inne dźwięki zestawu 8 dźwięków » › @ 450,484
+bouton (cotillons) « Impreza 22 dźwięki » › @ 450,583
+bouton ♪ « Inne 9 dźwięków » › @ 450,682
+texte « Dotknij ☆ przy dźwięku, aby znaleźć go w „Ulubionych”. » @ 300,751
+texte « Dotknij dźwięku, żeby go usłyszeć, „Użyj”, żeby stał się dźwiękiem pada 16 (Zap). » @ 416,790
+titre « PACZKI DŹWIĘKÓW » @ 186,891
+bouton « ? » @ 308,891
+texte « Wczytuję listę… » @ 132,943

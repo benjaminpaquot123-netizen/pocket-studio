@@ -1,0 +1,22 @@
+Écran 24 (1035x1243)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 993,48
+texte « Étape 2 sur 11 · Grime » @ 122,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+titre « LES VRAIS SONS DU STYLE » [coupé] @ 206,195
+texte « Pour que ça sonne vraiment Grime : Sélection Drill, Grime (5,8 Mo). « Fais-moi un morceau » prendra ses sons dedans. » @ 517,250
+bouton « Télécharger les sons du style » @ 517,328
+texte « Touche une ambiance pour l'entendre : ses quatre accords, joués sur le rythme du style. » @ 418,419
+choix « Sombre / épique Des accords mineurs : mystérieux, intenses ou un peu tristes. » [sélectionné] @ 517,511
+icône ■ @ 78,511
+choix « Joyeux / énergique Des accords lumineux qui donnent la pêche. » @ 517,649
+icône ▶ @ 78,649
+choix « Futuriste / électro Une couleur mineure froide et hypnotique, taillée pour l'électro. » @ 517,787
+icône ▶ @ 78,787
+choix « Rêveur / planant Des accords doux qui flottent : on se laisse porter. » @ 517,925
+icône ▶ @ 78,925
+choix « Pas de mélodie pour l'instant Juste la batterie : tu ajouteras les notes plus tard. » @ 517,1058
+texte « C'est l'ambiance conseillée pour Grime. » [coupé] @ 200,1139
+bouton « Retour » @ 263,1189
+bouton « Suivant » @ 771,1189

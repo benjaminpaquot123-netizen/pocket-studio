@@ -1,0 +1,4 @@
+Écran 96 (900x1509)
+texte « Krok » @ 107,628
+texte « Jedna kratka siatki: szesnastka taktu. Włączony krok gra dźwięk w tym momencie. Uderzenia: wł. lub wył. Rolki: kilka szybkich uderzeń w kratce. Pan: lewo lub prawo. Wysokość (dźwięki zaimportowane): wyżej lub niżej. Siła: głośniej lub ciszej. » @ 450,736
+texte « Jasne » @ 784,868

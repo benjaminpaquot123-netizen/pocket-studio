@@ -1,0 +1,53 @@
+Écran 6 (540x1170)
+icône ✓ « Mon premier rythme Sauvegardé » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 151,114
+bouton « A » ▾ @ 333,114
+icône ● @ 408,114
+bouton ▶ « cette partie » @ 487,114
+bouton « 120  BPM » @ 73,186
+bouton « ? » @ 495,186
+onglet « Voix Micro » [coupé] @ 57,255
+onglet « Remix Séparer » @ 167,255
+bouton « Synthé » @ 299,255
+bouton + «  Piste » @ 442,255
+image ← @ 10,256
+image → @ 529,256
+texte « Partie : A » @ 67,315
+bouton « Kick » @ 78,396
+bouton « Kick 2 » @ 206,396
+bouton « Caisse » @ 334,396
+bouton « Caisse 2 » @ 462,396
+bouton « Clap » @ 78,486
+bouton « Charley » @ 206,486
+bouton « Charley ouvert » @ 334,486
+bouton « Tom grave » @ 462,486
+bouton « Tom médium » @ 78,576
+bouton « Tom aigu » @ 206,576
+bouton « Rim » @ 334,576
+bouton « Cowbell » @ 462,576
+bouton « Cymbale » @ 78,666
+bouton « Shaker » @ 206,666
+bouton « Conga » @ 334,666
+bouton « Zap » @ 462,666
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. » @ 388,756
+bouton « Kit : Classique » ▾ @ 130,756
+bouton ● «  Enregistrer mes pads » [coupé] @ 178,828
+icône (chronomètre) «  1 » [coupé] @ 393,828
+icône (horloge et flèche) [désactivé, coupé] @ 485,828
+bouton (boussole) « Guide  · Ajoute une mélodie 23 % » ⌃ [état « replié »] @ 270,882
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » [désactivé] @ 138,954
+icône ↷ « Rétablir » [désactivé] @ 218,954
+bouton ▶ « le morceau » @ 308,954
+texte « 120 Tempo » @ 406,954
+icône (trois points reliés) « Partager » @ 494,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

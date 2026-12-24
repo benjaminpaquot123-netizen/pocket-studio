@@ -1,0 +1,17 @@
+launch
+dialogue:new_project
+dialogue:start_empty_style_none
+dialogue:start_empty_style_uk_garage
+dialogue:start_empty_style_afro_house
+dialogue:mode_step
+rhythm/tab_Sons
+synth/tab_Sons
+dialogue:sound_chooser
+dialogue:track_menu_sheet
+dialogue:synth_sounds_name_dialog
+dialogue:track_add_sheet
+tab_Sons
+dialogue:« 乐器 »
+dialogue:record_choice
+console/tab_Mix
+dialogue:projects

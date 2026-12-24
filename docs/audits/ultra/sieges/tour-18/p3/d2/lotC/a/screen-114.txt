@@ -1,0 +1,7 @@
+Écran 114 (900x1509)
+texte « Co dalej? » @ 103,592
+texte « Na start: dotknij ▶, potem padów w Dźwięki › Perkusja. » @ 344,649
+texte « Żeby udostępnić: ⤴ tuż nad kartami; ekran w poziomie lub tablet: na samej górze. » @ 450,721
+texte « To wprowadzenie znajdziesz znowu w Więcej › Pomoc. » @ 345,793
+texte « Wstecz » @ 671,901
+bouton « Jazda! » @ 799,901

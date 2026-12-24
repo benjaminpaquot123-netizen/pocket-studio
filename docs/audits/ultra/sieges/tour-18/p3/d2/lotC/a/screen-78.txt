@@ -1,0 +1,51 @@
+Écran 78 (900x1509)
+dessin @ 450,36
+bouton (vagues) (dents de scie) « Bas reese Piła · trzymany » [coupé] @ 234,83
+icône ☆ [coupé] @ 396,74
+bouton (vagues) (dents de scie) « Nowoczesny reese Piła · 5 głosów · trzymany » [coupé] @ 666,84
+icône ☆ [coupé] @ 828,75
+bouton (vagues) (dents de scie) « Bas wobble Piła · trzymany » @ 234,157
+icône ☆ @ 396,157
+bouton (vagues) (dents de scie) « Mówiący bas Piła · trzymany » @ 666,157
+icône ☆ @ 828,157
+bouton (vagues) (dents de scie) « Bas growl Piła · 3 głosy · trzymany » @ 234,265
+icône ☆ @ 396,265
+bouton (vagues) (dents de scie) « Reese DnB Piła · 3 głosy · trzymany » @ 666,265
+icône ☆ @ 828,265
+bouton (vagues) (créneaux) « Bas riddim Kwadrat · trzymany » @ 234,373
+icône ☆ @ 396,373
+bouton (vagues) (dents de scie) « Bas neuro Piła · 3 głosy · trzymany » @ 666,373
+icône ☆ @ 828,373
+bouton (vagues) (zigzag) « Czysty sub Trójkąt · trzymany » @ 234,481
+icône ☆ @ 396,481
+bouton (vagues) (dents de scie) « Toczący się bas Piła · trzymany » @ 666,481
+icône ☆ @ 828,481
+bouton (vagues) (dents de scie) « Bas pluck Piła · krótko » @ 234,589
+icône ☆ @ 396,589
+bouton (vagues) (zigzag) « Syntezatorowe 808 Trójkąt · trzymany » @ 666,589
+icône ☆ @ 828,589
+bouton (vagues) (zigzag) « Donk Trójkąt · krótko » @ 234,697
+icône ☆ @ 396,697
+bouton (vagues) (zigzag) « Ciepły sub Trójkąt · trzymany » @ 666,697
+icône ☆ @ 828,697
+bouton (dé) « Losowo » @ 234,793
+bouton ★ « Zachowaj ten dźwięk » @ 666,793
+texte « „Zachowaj ten dźwięk” zapisuje go w ulubionych, dla wszystkich twoich projektów. » @ 403,854
+titre « PRAWDZIWE INSTRUMENTY » @ 184,895
+texte « Nagrany nuta po nucie. Pobierz raz (najlepiej przez Wi-Fi); do tego czasu ścieżka gra dźwiękiem syntezatora. » @ 450,946
+bouton (touches de piano) « Fortepian Do pobrania: 11 MB » @ 234,1033
+icône ▶ @ 396,1033
+bouton (touches de piano) « Fortepian koncertowy Do pobrania: 16 MB » @ 666,1033
+icône ▶ @ 828,1033
+bouton (vagues) « Smyczki Do pobrania: 9 MB » @ 234,1141
+icône ▶ @ 396,1141
+bouton (vagues) « Smyczki pizzicato Do pobrania: 2 MB » @ 666,1141
+icône ▶ @ 828,1141
+bouton (mégaphone) « Blacha Do pobrania: 6 MB » @ 234,1249
+icône ▶ @ 396,1249
+bouton (souffle) « Dęte drewniane Do pobrania: 7 MB » @ 666,1249
+icône ▶ @ 828,1249
+bouton ♪ « Harfa Do pobrania: 4 MB » @ 234,1357
+icône ▶ @ 396,1357
+bouton (barres de son) « Bas 808 Ślizga się z nuty na nutę, nic do pobrania » @ 666,1358
+texte « Nagrania: Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, domena publiczna), VS Chamber Orchestra (Versilian Studios, CC0). » @ 450,1446

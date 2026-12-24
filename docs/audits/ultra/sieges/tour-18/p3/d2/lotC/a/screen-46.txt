@@ -1,0 +1,4 @@
+Écran 46 (900x1509)
+texte « Sampel pada » @ 179,643
+texte « Dźwięk, który gra pad, gdy go dotkniesz. „Sampel” to nagrany dźwięk, który się odtwarza: kick, głos, kawałek piosenki. Weź go z biblioteki, zaimportuj albo nagraj mikrofonem; bez sampla pad gra dźwięk automatu perkusyjnego. » @ 450,736
+texte « Jasne » @ 784,853

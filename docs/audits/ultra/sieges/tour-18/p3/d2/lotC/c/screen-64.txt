@@ -1,0 +1,38 @@
+Écran 64 (1035x1243)
+icône (dossier ouvert) ✓ « Grime 2 Sauvegardé » @ 350,42
+bouton « Simple » @ 743,42
+icône ↷ @ 831,42
+icône ● @ 903,42
+bouton ▶ « cette partie » @ 982,42
+bouton « 140  Tempo » @ 83,114
+icône « Refrain mesure 12/30 » ▾ @ 262,114
+bouton « ? » @ 990,114
+icône ← « Retour  · Plus » @ 518,198
+bouton (maison) « Accueil » @ 207,379
+bouton (dossier) « Mes fichiers » @ 518,379
+bouton (micro) « Enregistrer ma voix » @ 829,379
+bouton (notes sur une pile) « Bibliothèque de sons » @ 207,496
+bouton ★ « Ma bibliothèque » @ 518,496
+bouton (insecte) « Signaler un bug » @ 829,496
+bouton (? dans un rond) « Aide » @ 207,613
+bouton (roue dentée) « Réglages » @ 518,613
+bouton (interrupteur) « Passer en mode Pro » @ 829,613
+bouton (dossier ouvert) « Mes projets » @ 207,730
+bouton (disque) « Remix » @ 518,730
+bouton (neuf points) « Live : jouer en direct » @ 829,730
+bouton (liste cochée) « Recette » @ 207,847
+bouton (boussole) « Guide  · Le kick (le « boum ») 28 % » ⌃ [état « replié »] @ 517,955
+icône ↶ « Annuler » @ 144,1027
+icône ↷ « Rétablir » @ 324,1027
+bouton ▶ « le morceau » @ 512,1027
+texte « 140 Tempo » @ 705,1027
+icône ⋮ « Plus » @ 891,1027
+onglet (lignes et note) « Mon morceau » @ 99,1123
+onglet (quatre carrés) « Rythme » @ 309,1123
+onglet (touches de piano) « Clavier » @ 518,1123
+onglet (curseurs) « Mix » @ 727,1123
+onglet (trois points reliés) « Partager » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Noter » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Mode retours » @ 385,1213

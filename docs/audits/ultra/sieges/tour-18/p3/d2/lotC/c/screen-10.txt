@@ -1,0 +1,19 @@
+Écran 10 (1035x1243)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 993,48
+texte « Étape 1 : choisis un style » @ 135,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Hip-hop 7 styles » (micro) ⌃ [coupé, état « ouvert »] @ 517,162
+bouton ✓ « Trap Hip-hop · 140 BPM Le rap d'aujourd'hui, né à Atlanta : une 808 qui fait trembler, des hi-hats qui roulent très vite, un clap lourd et une mélodie qui tourne. Pour l'idée : Travis Scott – FE!N (2023) » @ 517,255
+icône ▶ @ 57,225
+bouton ✓ « Drill Hip-hop · 142 BPM La trap version sombre, de Londres à Paris : une 808 qui glisse, une caisse claire décalée et des hi-hats qui sautillent. Pour l'idée : Central Cee – Doja (2022) » @ 517,417
+icône ■ @ 57,387
+bouton ✓ « Phonk Hip-hop · 130 BPM Le son des vidéos de drift : une mélodie de cowbell qui tourne en boucle, une 808 saturée qui gronde et une batterie qui cogne fort. Pour l'idée : Kordhell – Murder in My Mind (2022) » @ 517,579
+icône ▶ @ 57,549
+bouton ✓ « Boom bap Hip-hop · 92 BPM Le rap à l'ancienne de New York : une boucle de piano jazz, un kick rond, une caisse claire qui claque et un groove qui balance. Pour l'idée : Nekfeu – On verra (2015) » @ 517,741
+icône ▶ @ 57,711
+bouton ✓ « Grime Hip-hop · 140 BPM Le rap électronique de Londres, rapide et brut : une batterie sèche pleine de trous, une basse carrée qui grogne et de petits accords glacés. Pour l'idée : • Stormzy – Shut Up (2015) • Skepta feat. JME – That's Not Me (2014) • Dizzee Rascal – I Luv U (2003) • Wiley – Eskimo (2002) » @ 517,1035
+icône ▶ @ 57,873
+bouton ▶ «  Créer et écouter » @ 546,987
+bouton « Choisir ce style et continuer » @ 546,1071

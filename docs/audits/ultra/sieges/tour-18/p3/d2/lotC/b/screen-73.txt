@@ -1,0 +1,8 @@
+Écran 73 (588x1278)
+texte « Tres gestos que conocer » @ 226,441
+texte « Mantén pulsado un paso o una nota: más fuerte o más suave. » @ 294,516
+texte « En una perilla: desliza hacia arriba o abajo; dos toques la ponen a cero. » @ 294,606
+texte « ¿Un error? ↶ lo arregla todo, tantas veces como quieras. » @ 294,696
+texte « Saltar » @ 79,822
+texte « Atrás » @ 342,822
+bouton « Siguiente » @ 473,822

@@ -1,0 +1,5 @@
+Écran 78 (588x1278)
+texte « Rinomina » @ 431,639
+texte « Duplica » @ 431,711
+texte « Condividi il brano (.zip) » @ 431,783
+texte « Elimina » @ 431,855

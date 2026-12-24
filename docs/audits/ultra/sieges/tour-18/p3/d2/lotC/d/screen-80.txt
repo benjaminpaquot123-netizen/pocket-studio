@@ -1,0 +1,96 @@
+Écran 80 (540x1170)
+icône ✓ « Mon premier rythme Sauvegardé » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 151,114
+bouton « A » ▾ @ 333,114
+icône ● @ 408,114
+bouton ■ « cette partie » @ 487,114
+bouton « 120  BPM » @ 73,186
+icône (flèches en boucle) « A en boucle mes. 4/4 » [désactivé] @ 252,186
+bouton « ? » @ 495,186
+bouton « Basse ronde Basse service » @ 112,258
+bouton « Canal 2 Synthé » ⋮ @ 293,258
+icône ♪ « Son » @ 433,258
+bouton « Effets » [coupé] @ 506,258
+image ← @ 10,259
+image → @ 529,259
+texte « Partie : A » @ 67,321
+texte « mes. » [coupé] @ 69,348
+bouton « 1 » [coupé] @ 146,360
+bouton « 2 » [coupé] @ 247,360
+bouton « 3 » [coupé] @ 348,360
+bouton « 4 » [coupé] @ 449,360
+dessin « Sol4 » @ 69,392
+dessin « Fa#4 » @ 69,401
+dessin « Fa4 » @ 69,410
+dessin « Mi4 » @ 69,419
+dessin « Ré#4 » @ 69,428
+dessin « Ré4 » @ 69,437
+dessin « Do#4 » @ 69,446
+dessin « Do4 » @ 69,455
+dessin « Si3 » @ 69,464
+dessin « La#3 » @ 69,473
+dessin « La3 » @ 69,482
+dessin « Sol#3 » @ 69,491
+dessin « Sol3 » @ 69,500
+dessin « Fa#3 » @ 69,509
+dessin « Fa3 » @ 69,518
+dessin « Mi3 » @ 69,527
+dessin « Ré#3 » @ 69,536
+dessin « Ré3 » @ 69,545
+dessin « Do#3 » @ 69,554
+dessin « Do3 » @ 69,563
+dessin « Si2 » @ 69,572
+dessin « La#2 » @ 69,581
+dessin « La2 » @ 69,590
+dessin « Sol#2 » @ 69,599
+dessin « Sol2 » @ 69,608
+dessin « Fa#2 » @ 69,617
+dessin « Fa2 » @ 69,626
+dessin « Mi2 » @ 69,635
+dessin « Ré#2 » @ 69,644
+dessin « Ré2 » @ 69,653
+dessin « Do#2 » @ 69,662
+dessin « Do2 » @ 69,671
+dessin « Si1 » @ 69,680
+dessin « La#1 » @ 69,689
+dessin « La1 » @ 69,698
+dessin « Sol#1 » @ 69,707
+dessin « Sol1 » @ 69,716
+dessin « Fa#1 » @ 69,725
+dessin « Fa1 » @ 69,734
+dessin « Mi1 » @ 69,743
+dessin « Ré#1 » @ 69,752
+dessin « Ré1 » @ 69,761
+dessin « Do#1 » @ 69,770
+dessin « Do1 » @ 69,779
+dessin « Si0 » @ 69,788
+dessin « La#0 » @ 69,797
+dessin « La0 » @ 69,806
+dessin « Sol#0 » @ 69,815
+dessin « Sol0 » @ 69,824
+dessin « Fa#0 » @ 69,833
+dessin « Fa0 » @ 69,842
+dessin « Mi0 » @ 69,851
+dessin « Ré#0 » @ 69,860
+dessin « Ré0 » @ 69,869
+dessin « Do#0 » @ 69,878
+dessin « Do0 » @ 69,887
+dessin « Grille des notes : 24 notes » [coupé] @ 297,640
+texte « Force » [coupé] @ 69,909
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 124,954
+icône ↷ « Rétablir » [désactivé] @ 175,954
+bouton ■ « le morceau » @ 243,954
+texte « 120 Tempo » @ 333,954
+icône (trois points reliés) « Partager » @ 406,954
+icône (boussole) « Guide 28 % » [état « replié »] @ 483,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

@@ -1,0 +1,45 @@
+Écran 48 (540x1170)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 154,42
+texte « Pro » @ 336,42
+icône ● @ 408,42
+bouton ■ « cette partie » @ 487,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 4/4 » [désactivé] @ 252,114
+bouton « ? » @ 495,114
+texte « Ta prise : 3 notes » @ 113,180
+bouton « Garder » @ 97,249
+bouton « Remettre en rythme » @ 270,249
+bouton « Refaire » @ 443,249
+image (courbe) @ 0,0
+texte « Volumes » [coupé] @ 81,321
+bouton « ? » [coupé] @ 148,324
+icône (étincelles) «  Effets du pad » [coupé] @ 408,324
+texte « Glisse un fader pour le volume ; touche le nom d'une piste pour ses effets et ses courbes. » @ 270,370
+texte « Batterie » @ 84,455
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 57,538
+bouton (casque) [état « désactivé »] @ 111,538
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,629] @ 84,709
+texte « Acid 303 » @ 204,455
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 177,538
+bouton (casque) [état « désactivé »] @ 231,538
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,629] @ 204,709
+texte « Basse ronde » @ 324,455
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 297,538
+bouton (casque) [état « désactivé »] @ 351,538
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,629] @ 324,709
+bouton (boussole) « Guide  · Ajoute une mélodie 26 % » ⌃ [état « replié »] @ 270,882
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 138,954
+icône ↷ « Rétablir » [désactivé] @ 218,954
+bouton ■ « le morceau » @ 308,954
+texte « 120 Tempo » @ 406,954
+icône (trois points reliés) « Partager » @ 494,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » @ 160,1050
+onglet (curseurs) « Mix » [sélectionné] @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

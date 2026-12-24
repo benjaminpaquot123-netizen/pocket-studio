@@ -1,0 +1,74 @@
+Écran 44 (1035x1243)
+icône (dossier ouvert) ✓ « Grime 2 Sauvegardé » @ 266,42
+bouton « Simple » @ 574,42
+icône ↶ @ 662,42
+icône ● @ 734,42
+bouton ▶ « cette partie » @ 813,42
+bouton ■ « le morceau » @ 911,42
+icône ⋮ @ 990,42
+bouton « 140  Tempo » @ 83,114
+icône « Couplet mesure 18/30 » ▾ @ 262,114
+bouton « ? » @ 990,114
+bouton « Basse 808 1 · Sélection Drill » @ 132,186
+bouton « Stabs Stab 1 · Sélection Drill » @ 381,186
+bouton « Lead Mélodie carrée » ⋮ @ 625,186
+icône ♪ « Son » @ 800,186
+bouton « Sub pur » @ 902,186
+bouton « Contre-chant Stab métallique » [coupé] @ 984,186
+image → @ 1024,187
+icône « Partie : B · Couplet » ▾ @ 131,264
+texte « Le morceau joue : touche la grille et cette partie reste sous tes doigts, en boucle. » @ 383,307
+bouton « Clavier » @ 78,381
+bouton « Notes » [sélectionné] @ 203,381
+icône (poubelle et traits) «  Vider » @ 955,381
+texte « Régler le son de la piste ↓ » @ 170,468
+bouton ● «  Enregistrer ma mélodie » @ 226,561
+icône (chronomètre) «  1 » @ 489,561
+bouton (horloge et flèche) «  Garder ce que je viens de jouer » [désactivé] @ 753,561
+bouton « ? » @ 995,561
+bouton « ✏ Dessiner » [sélectionné] @ 126,678
+bouton « ⬚ Sélectionner » @ 319,678
+bouton « Tout voir » @ 498,678
+texte «   Zoom » @ 608,678
+texte « − » @ 683,678
+texte « 15 % » @ 752,678
+texte « + » @ 820,678
+texte « − » @ 157,759
+icône « 8 mes. » ▾ @ 255,759
+texte « + » @ 353,759
+bouton « 1/16 » @ 513,759
+bouton « 1/8 » [sélectionné] @ 607,759
+bouton « 1/4 » @ 696,759
+bouton « 1/2 » @ 786,759
+texte « Boucle » @ 73,759
+texte «   Note » @ 433,759
+texte «   Grille » @ 72,834
+bouton « 1/8 » @ 151,834
+bouton « 1/16 » [sélectionné] @ 244,834
+bouton « 1/16 t » @ 348,834
+bouton « 1/32 » @ 454,834
+bouton « Accords » @ 109,915
+bouton « Basse en fantôme » @ 296,915
+texte « En rythme 50 % » @ 515,915
+texte « 100 % » @ 668,915
+bouton « ? » @ 743,915
+texte « Effacer » @ 823,915
+texte « mes. » @ 84,972
+bouton « 1 » [coupé] @ 180,975
+bouton « 2 » [coupé] @ 288,975
+bouton « 3 » [coupé] @ 396,975
+bouton « 4 » [coupé] @ 504,975
+bouton « 5 » [coupé] @ 612,975
+bouton « 6 » [coupé] @ 720,975
+bouton « 7 » [coupé] @ 828,975
+bouton « 8 » [coupé] @ 936,975
+bouton (boussole) « Guide  · Le kick (le « boum ») 28 % » ⌃ [état « replié »] @ 517,1027
+onglet (lignes et note) « Mon morceau » @ 99,1123
+onglet (quatre carrés) « Rythme » @ 309,1123
+onglet (touches de piano) « Clavier » [sélectionné] @ 518,1123
+onglet (curseurs) « Mix » @ 727,1123
+onglet (trois points reliés) « Partager » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Noter » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Mode retours » @ 385,1213

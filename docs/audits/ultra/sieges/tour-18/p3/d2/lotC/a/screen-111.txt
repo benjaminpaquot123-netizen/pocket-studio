@@ -1,0 +1,10 @@
+Écran 111 (900x1509)
+texte « Górny pasek » @ 131,502
+texte « 📁 Nazwa utworu: dotknij jej, żeby otwierać, tworzyć lub udostępniać swoje utwory. » @ 450,577
+texte « ↶ ↷ Cofnij i ponów: zawsze można wrócić. » @ 279,649
+texte « ● Nagrywanie: to, co grasz (klawiatura, pady, klawiatura MIDI), zapisuje się w rytmie. » @ 450,721
+texte « ▶ Graj i zatrzymuj, na każdym ekranie. » @ 249,793
+texte « ▶ gra cały utwór; „⟳ Pętla” tuż pod nim zapętla część na ekranie. Dotknij tempa, żeby je zmienić, przytrzymaj nazwę utworu, żeby ją zmienić. » @ 450,865
+texte « Pomiń » @ 81,991
+texte « Wstecz » @ 688,991
+bouton « Dalej » @ 807,991

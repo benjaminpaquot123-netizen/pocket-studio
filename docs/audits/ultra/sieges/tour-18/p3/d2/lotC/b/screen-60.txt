@@ -1,0 +1,55 @@
+Écran 60 (588x1278)
+icône (dossier ouvert) ✓ « Mi primer ritmo Guardado » @ 183,42
+texte « Pro » @ 394,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+bouton « ? » @ 174,195
+icône (étincelles) «  Efectos del pad » @ 444,196
+texte « Volúmenes » @ 94,196
+texte « Batería » @ 84,275
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 57,358
+bouton (casque) [état « desactivado »] @ 111,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,428] @ 84,476
+texte « +0,0 » @ 84,575
+texte « Acid 303 » @ 204,275
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 177,358
+bouton (casque) [état « desactivado »] @ 231,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,428] @ 204,476
+texte « +0,0 » @ 204,575
+texte « Sinte » @ 324,275
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 297,358
+bouton (casque) [état « desactivado »] @ 351,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,428] @ 324,476
+texte « +0,0 » @ 324,575
+texte « Bajo » @ 444,275
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 417,358
+bouton (casque) [état « desactivado »] @ 471,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,428] @ 444,476
+texte « +0,0 » @ 444,575
+texte « Acordes » [coupé] @ 517,275
+bouton (haut-parleur et ondes) [coupé, allumé, état « activado »] @ 517,358
+bouton › « Ver sus sonidos » @ 84,648
+bouton › @ 546,455
+image (courbe) @ 60,783
+texte « Curvas y efectos » @ 191,756
+texte « Aún no se mueve nada: haz que se abra un filtro, que suba un volumen… » @ 319,801
+bouton « Automatizar » @ 165,876
+bouton « Lo que suena » @ 423,876
+bouton (boussole) « Guía  · Haz una segunda parte 31 % » ⌃ [état « plegado »] @ 294,990
+icône (dossier ouvert) « Canciones » @ 51,1062
+icône ↶ « Deshacer » @ 151,1062
+icône ↷ « Rehacer » [désactivé] @ 241,1062
+bouton ▶ « la canción » @ 334,1062
+texte « 100 Tempo » @ 433,1062
+icône (trois points reliés) « Compartir » @ 531,1062
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

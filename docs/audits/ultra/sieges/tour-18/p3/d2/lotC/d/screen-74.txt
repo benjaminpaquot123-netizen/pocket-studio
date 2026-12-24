@@ -1,0 +1,54 @@
+Écran 74 (540x1170)
+icône ✓ « Mon premier rythme Sauvegardé » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 151,114
+bouton « A » ▾ @ 333,114
+icône ● @ 408,114
+bouton ■ « cette partie » @ 487,114
+bouton « 120  BPM » @ 73,186
+icône (flèches en boucle) « A en boucle mes. 2/4 » [désactivé] @ 252,186
+bouton « ? » @ 495,186
+onglet « Voix Micro » [coupé] @ 30,258
+onglet « Remix Séparer » @ 113,258
+bouton « Basse ronde Basse service » ⋮ @ 298,258
+icône ♪ « Son » @ 468,258
+image ← @ 10,259
+image → @ 529,259
+texte « Partie : A » @ 67,321
+texte « Arpège » [coupé] @ 76,348
+bouton « ? » [coupé] @ 132,352
+bouton « Non » [coupé, sélectionné] @ 214,353
+bouton « ↑ » [coupé] @ 305,353
+bouton « ↓ » [coupé] @ 386,353
+bouton « ↑↓ » [coupé] @ 464,353
+bouton « Non » [sélectionné] @ 214,424
+bouton « Léger » @ 322,424
+bouton « Moyen » @ 441,424
+texte « Strum » @ 69,424
+texte « Le son de la piste (le même pour toutes ses notes) » @ 252,518
+titre « INSTRUMENT » @ 156,592
+bouton « ? » @ 248,592
+onglet (curseurs) « Synthé » [sélectionné] @ 113,653
+onglet (rond relié à des points) « Plaits » @ 257,653
+onglet (barres de son) « Sample » @ 403,653
+onglet « Instruments réels » (touches de piano) [coupé] @ 492,653
+titre « SONS PRÊTS À JOUER » @ 179,761
+icône ← [coupé] @ 78,809
+texte « Favoris » [coupé] @ 306,815
+bouton (touches de piano) « Clavier » @ 443,870
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 124,954
+icône ↷ « Rétablir » [désactivé] @ 175,954
+bouton ■ « le morceau » @ 243,954
+texte « 120 Tempo » @ 333,954
+icône (trois points reliés) « Partager » @ 406,954
+icône (boussole) « Guide 28 % » [état « replié »] @ 483,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

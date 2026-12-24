@@ -1,0 +1,68 @@
+Écran 85 (588x1278)
+icône (dossier ouvert) ✓ « Mi primer ritmo Guardado » @ 144,42
+texte « Pro » @ 316,42
+bouton « A » ▾ @ 391,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Acid 303 Bucle ácido » [coupé, sélectionné] @ 52,183
+onglet « Voz Micro » @ 147,183
+onglet « Remix Separar » @ 277,183
+bouton « Sinte » @ 400,183
+bouton « Bajo redondo » [coupé] @ 512,183
+image ← @ 10,184
+image → @ 577,184
+texte « Parte: A » @ 61,243
+bouton « Squelchy Sierra · punzante » (vagues) (dents de scie) [coupé] @ 294,268
+bouton (vagues) (créneaux) « Da Funk Cuadrado » @ 294,333
+icône ☆ @ 498,333
+bouton (dé) « Al azar » @ 165,435
+bouton ★ « Guardar este sonido » @ 423,435
+texte « “Guardar este sonido” lo guarda en tus favoritos, para todos tus proyectos. » @ 294,516
+bouton ● « Grabar » @ 119,591
+texte « Graba tus movimientos de perilla durante la reproducción. » @ 377,591
+curseur [état « 35 », à 35 %, poignée @ 88,672] @ 92,672
+texte « Corte » @ 92,723
+texte « 35 » @ 92,751
+curseur [état « 70 », à 70 %, poignée @ 197,672] @ 193,672
+texte « Reso. » @ 192,723
+texte « 70 » @ 193,751
+curseur [état « 50 », à 50 %, poignée @ 294,672] @ 294,672
+texte « Env. » @ 294,723
+texte « 50 » @ 294,751
+curseur [état « 30 », à 30 %, poignée @ 390,672] @ 395,672
+texte « Decay » @ 395,723
+texte « 30 » @ 395,751
+curseur [état « 60 », à 60 %, poignée @ 498,672] @ 496,672
+texte « Acento » @ 496,723
+texte « 60 » @ 496,751
+curseur [état « +0,0 », à 50 %, poignée @ 92,804] @ 92,804
+texte « Afinación » @ 92,855
+texte « +0,0 » @ 92,883
+curseur [état « sierra », à 0 %, poignée @ 181,804] @ 193,804
+texte « Onda » @ 193,855
+texte « sierra » @ 192,883
+curseur [état « 30 », à 30 %, poignée @ 289,804] @ 294,804
+texte « Satur. » @ 294,855
+texte « 30 » @ 294,883
+curseur [état « 48 », à 48 %, poignée @ 394,804] @ 395,804
+texte « Volumen » @ 395,855
+texte « 48 » @ 395,883
+texte « Desliza hacia arriba o abajo para girar; dos toques: ajuste inicial. » @ 294,928
+bouton (boussole) « Guía  · Haz una segunda parte 31 % » ⌃ [état « plegado »] @ 294,990
+icône (dossier ouvert) « Canciones » @ 51,1062
+icône ↶ « Deshacer » @ 151,1062
+icône ↷ « Rehacer » [désactivé] @ 241,1062
+bouton ▶ « la canción » @ 334,1062
+texte « 100 Tempo » @ 433,1062
+icône (trois points reliés) « Compartir » @ 531,1062
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

@@ -1,0 +1,11 @@
+launch
+tab_Sons
+dialogue:track_menu_sheet
+plus/tab_Plus
+midi/tab_Plus
+dialogue:« MIDI »
+midi_greyed_controller/tab_Plus
+dialogue:sound_chooser
+console/tab_Mix
+dialogue:synth_sounds_name_dialog
+dialogue:track_sheet

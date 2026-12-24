@@ -1,0 +1,17 @@
+Écran 91 (588x1278)
+icône (maison) «  Home » @ 87,54
+texte « I miei progetti » @ 363,54
+bouton (étincelles) «   Fammi un brano » @ 294,147
+bouton + «   Nuovo brano: stile, demo o vuoto » @ 294,243
+bouton (boîte, flèche vers le haut) « Importa un brano (.zip) » › @ 294,339
+bouton (dossier) « I miei file Ritrova e condividi: M4A, WAV, video, .zip » › @ 272,438
+bouton « ? » @ 548,438
+bouton « Prova banca proprio ora · 120 BPM · 20 batt. · 0:40 · remix » @ 294,546
+icône ⋮ @ 534,546
+bouton « Ma chanson préférée 1 min fa · 120 BPM · 20 batt. · 0:40 · remix » @ 294,660
+icône ⋮ @ 534,660
+bouton « Remix APERTO 3 min fa · 120 BPM · 20 batt. · 0:40 · remix » @ 294,805
+icône ⋮ @ 534,806
+icône (trois points reliés) « Condividi il mio brano » @ 192,837
+bouton « Il mio primo ritmo 5 min fa · 120 BPM · Loop di 1 batt. » @ 294,951
+icône ⋮ @ 534,951

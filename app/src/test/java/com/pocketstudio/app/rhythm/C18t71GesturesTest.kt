@@ -79,7 +79,7 @@ class C18t71GesturesTest {
         try {
             for (lang in Lang.entries) {
                 I18n.lang = lang
-                assertEquals("$lang", Scene.shownLabel("Drop") + " 808", Scene.shownLabel("Drop 808"))
+                for (part in listOf("Drop", "Drop 2", "Crash")) assertEquals("$lang", Scene.shownLabel(part) + " 808", Scene.shownLabel("$part 808"))
                 assertEquals("$lang", "Ma TR 808", Scene.shownLabel("Ma TR 808"))
             }
         } finally {

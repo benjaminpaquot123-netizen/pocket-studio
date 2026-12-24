@@ -274,6 +274,13 @@ class C18t71MetreTest {
         assertEquals(hits(p), hits(p.drums { it.withSteps(12) }.drums { it.withSteps(24) }))
     }
 
+    /** The cell emptied while the loop is grown: nothing of the old bars comes back. */
+    @Test
+    fun aCellEmptiedStaysEmpty() {
+        val p = of(drums(16, 32, 52, 56, steps = 64)).metre(3).drums { it.withSteps(60) }.withClearedCell(SongPart.DRUMS, 0)!!.sanitized()
+        assertEquals(emptySet<Int>(), p.drums { it.withSteps(48) }.metre(4).drums.lanes[0].hits.keys)
+    }
+
     /** A damaged memory of the bars left out is dropped, the loop itself is read. */
     @Test
     fun aDamagedMemoryIsDropped() {

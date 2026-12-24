@@ -72,11 +72,12 @@ mesure après: `a2810aa33c`, les mêmes 515 classes : 2 846 tests, 9 rouges, 565
 
 chemin: Morceau, partie qui joue coupée en deux | test: C18t79CouperEnLectureTest#cuttingThePartBehindThePlayheadDoesNotSendTheSongBack
 chemin: Accords, essais pendant que le morceau joue | test: C18t79AccordsEssayesTest#theSongMovesOnAfterASecondTry
-chemin: Pads, son remplacé puis ↶ | test: F43PadSoundChangeTest#aPadsNewSoundIsWornAndOneUndoStep
-chemin: Pad Live, son refusé dit sur la page (cassé par le découpage, puis réparé) | test: C18t77LeftoversTest#aRefusedSoundIsSaidOnThePageOnceTheSheetIsClosed
+chemin: Pad Live, son d'un pad remplacé puis ↶ | test: F43PadSoundChangeTest#aPadsNewSoundIsWornAndOneUndoStep
 chemin: Remix, retour de l'accueil au tableau | test: C18t77RemixHomeTest#backFromHomeTheBoardIsTheProjectsSong
 chemin: Remix joué en direct, passage posé sur une variation | test: C18tN6LiveRemixTest#theCellPutOnAVariationIsTheOnePlayed
-chemin: Batterie, 808 posée avec des pas | test: C18t21DrumKitTest#theBassOf808IsNotSilencedWithoutAWord
+chemin: Remix, batterie de la chanson posée sur un kit qui a déjà une 808 | test: C18t21DrumKitTest#theBassOf808IsNotSilencedWithoutAWord
+
+À part : `C18t77LeftoversTest#aRefusedSoundIsSaidOnThePageOnceTheSheetIsClosed`, vert à la base, rouge sur `a2810aa33c`, vert depuis `0de589df89`. Il appelle par réflexion `failedPlacing`, resté dans `RhythmViewModel.kt` : il prouve que le nom compilé est gardé, pas le chemin déplacé qui mène au refus (`RvmSampleJob.kt`).
 
 Aucune ligne « corrige » : ce lot ne répare aucun défaut.
 

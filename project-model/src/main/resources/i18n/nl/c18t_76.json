@@ -2,5 +2,10 @@
   "Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.": "Je favorieten zijn vol (%d): haal een ☆ weg om er een toe te voegen.",
   "Il faut une connexion internet pour télécharger un instrument réel.": "Je hebt een internetverbinding nodig om een echt instrument te downloaden.",
   "Arrêter le téléchargement": "Download stoppen",
-  "Connexion internet nécessaire": "Internetverbinding nodig"
+  "Connexion internet nécessaire": "Internetverbinding nodig",
+  "Il manque un pad dans ta prise : son fichier est illisible.": "Er ontbreekt een pad in je opname: het bestand is onleesbaar.",
+  "Il manque %d pads dans ta prise : leurs fichiers sont illisibles.": "Er ontbreken %d pads in je opname: de bestanden zijn onleesbaar.",
+  "Une ancienne prise manque : son fichier n'est plus sur le téléphone.": "Er ontbreekt een oudere opname: het bestand staat niet meer op de telefoon.",
+  "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.": "Er ontbreken %d oudere opnamen: de bestanden staan niet meer op de telefoon.",
+  "La prise qui attendait est annulée : retouche « Enregistrer ce que je joue » pour la relancer.": "De wachtende opname is geannuleerd: tik opnieuw op ‘Opnemen wat ik speel’ om hem opnieuw te starten."
 }

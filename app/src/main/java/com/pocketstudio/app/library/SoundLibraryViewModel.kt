@@ -40,6 +40,7 @@ import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.StarterWizard.Role
 import com.pocketstudio.model.StudioDrums
 import com.pocketstudio.model.Harmony
+import com.pocketstudio.model.takeWhole
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -99,7 +100,8 @@ data class SoundCategory(val id: String, val title: String, val options: List<So
 sealed interface IndexState {
     data object Loading : IndexState
     data object Unavailable : IndexState
-    data class Ready(val index: PackIndex) : IndexState
+    /** [offline]: the list kept on the phone, the network not having answered: it still serves, only a connection is missing. */
+    data class Ready(val index: PackIndex, val offline: Boolean = false) : IndexState
     data class Failed(val message: String) : IndexState
 }
 
@@ -395,14 +397,18 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             restoreSounds(last = true)
             // The assistant opened on a style before the packs were known: its lines move to them.
             refreshWizardDefaults()
-            if (_packs.value.index is IndexState.Ready) return@launch
-            _packs.update { it.copy(index = IndexState.Loading) }
+            val known = _packs.value.index as? IndexState.Ready
+            if (known != null && !known.offline) return@launch
+            // The copy read offline stays in sight while the list is asked for again.
+            if (known == null) _packs.update { it.copy(index = IndexState.Loading) }
             val index = withContext(Dispatchers.IO) {
-                runCatching { PackStore.fetchIndex(app) }.fold(
-                    { it?.let { i -> IndexState.Ready(i) } ?: IndexState.Unavailable },
+                var offline = false
+                runCatching { PackStore.fetchIndex(app) { offline = true } }.fold(
+                    { it?.let { i -> IndexState.Ready(i, offline) } ?: IndexState.Unavailable },
                     { IndexState.Failed(tr("La liste des packs n'a pas pu être chargée (réseau ?).")) },
                 )
             }
+            if (known != null && index !is IndexState.Ready) return@launch
             // The first time: what is installed counts as seen; with nothing installed, the whole
             // list does (« Tout télécharger » is there for it): only later packs are « new ».
             if (index is IndexState.Ready && seenPacks() == null) {
@@ -476,7 +482,7 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
                 saidBefore += "\n" + tr("Pas téléchargé : %s.", next.values.joinToString(com.pocketstudio.model.i18n.listComma()))
             }
             // News, even in the words of another time.
-            readInWizard -= saidBefore.orEmpty().lines().toSet()
+            readInWizard.keys -= saidBefore.orEmpty().lines().toSet()
             _packs.update { it.copy(installed = installed, queue = null, message = said()) }
             if (result.installed.isNotEmpty()) {
                 AppLog.add("Packs installés : ${result.installed.joinToString()}")
@@ -527,13 +533,15 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             else if (error !is VerifiedDownload.CancelledException) {
                 failedTogether[id] = tr("Le pack « %s » n'a pas pu être téléchargé : %s.", packShown(entry.name), error.forUser()).also { m ->
                     AppLog.add(m)
-                    readInWizard -= m.lines().toSet()
+                    readInWizard.keys -= m.lines().toSet()
                 }
             }
             val ready = readyWords(arrivedTogether)
             _packs.update {
                 it.copy(
                     installed = installed,
+                    // A pack that came: the network is back.
+                    index = (it.index as? IndexState.Ready)?.takeIf { r -> r.offline && error == null }?.copy(offline = false) ?: it.index,
                     downloading = it.downloading - id,
                     message = said(),
                     readyNote = if (error == null) ready else it.readyNote,
@@ -565,20 +573,29 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
     private fun said(): String? {
         val turn = waiting.values.takeIf { it.isNotEmpty() }
             ?.let { tr("Tout se télécharge en ce moment. Dans la file d'attente : %s.", it.joinToString(com.pocketstudio.model.i18n.listComma())) }
-        val packs = packLines().filterNot { _wizard.value.open && it in readInWizard }
+        val packs = packLines().filterNot { elsewhere(it) }
         return (listOfNotNull(trouble, turn) + packs).joinToString("\n").ifEmpty { null }
     }
 
     /** What is said of the packs that ended, line by line. */
     private fun packLines(): List<String> = saidBefore?.lines().orEmpty() + failedTogether.values.flatMap { it.lines() }
 
-    /** C18T-N3: the [packLines] already shown on a page of the assistant that was left: not said on its other pages; the library still says them (main thread). */
-    private val readInWizard = HashSet<String>()
+    /**
+     * C18T-N3: the [packLines] already shown on a page of the assistant that was left, and that page (null: none of this
+     * style's pages): said there only, again when it comes back (C18T-N10); the library still says them (main thread).
+     */
+    private val readInWizard = HashMap<String, StarterWizard.Step?>()
 
-    /** Another page of the assistant: what was said stays on the page it was said on. */
-    private fun turnPage() {
+    /** [line] belongs to another page of the assistant than the one shown. */
+    private fun elsewhere(line: String): Boolean =
+        _wizard.value.let { it.open && line in readInWizard && readInWizard[line] != it.current }
+
+    /** [turn] to another page of the assistant: what was said stays on the page it was said on. */
+    private fun turnPage(turn: () -> Unit) {
         trouble = null
-        readInWizard += packLines()
+        val left = _wizard.value.current
+        packLines().forEach { if (it !in readInWizard) readInWizard[it] = left }
+        turn()
         _packs.update { it.copy(message = said()) }
     }
 
@@ -865,7 +882,7 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
     /** The sounds last put somewhere (keys, newest first), for every project. */
     val recents: StateFlow<List<String>> = _recents.asStateFlow()
 
-    private val _favorites = MutableStateFlow(runCatching { com.pocketstudio.model.SoundMarks.read(marksPrefs().getString("favorites", null), com.pocketstudio.model.SoundMarks.MAX_FAVORITES) }.getOrDefault(emptyList()))
+    private val _favorites = MutableStateFlow(runCatching { com.pocketstudio.model.SoundMarks.read(marksPrefs().getString("favorites", null), com.pocketstudio.model.SoundMarks.MAX_KEPT) }.getOrDefault(emptyList()))
     /** The sounds starred ☆ (keys, last starred first), for every project. */
     val favorites: StateFlow<List<String>> = _favorites.asStateFlow()
 
@@ -879,12 +896,17 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
     /** [ref] starred, or no longer. A full list keeps its stars and says so over whichever screen the ☆ was touched on (C18-rythme-433). */
     fun toggleFavorite(ref: SoundRef) {
         val key = keyOf(ref) ?: return
-        if (key !in _favorites.value && com.pocketstudio.model.SoundMarks.isFull(_favorites.value)) {
+        // The stars of a deleted pack wait for it without taking the room of the others.
+        val packs = HashMap<String, Boolean>()
+        val here = { k: String ->
+            !k.startsWith("pack:") || k.removePrefix("pack:").substringBefore('/').let { id -> packs.getOrPut(id) { PackStore.isInstalled(getApplication(), id) } }
+        }
+        if (key !in _favorites.value && com.pocketstudio.model.SoundMarks.isFull(_favorites.value, here)) {
             val full = tr("Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.", com.pocketstudio.model.SoundMarks.MAX_FAVORITES)
             android.widget.Toast.makeText(getApplication(), full, android.widget.Toast.LENGTH_LONG).show()
             return
         }
-        _favorites.value = com.pocketstudio.model.SoundMarks.toggled(_favorites.value, key)
+        _favorites.value = com.pocketstudio.model.SoundMarks.toggled(_favorites.value, key, here)
         runCatching { marksPrefs().edit().putString("favorites", com.pocketstudio.model.SoundMarks.write(_favorites.value)).apply() }
     }
 
@@ -1237,8 +1259,9 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
     /** [styleId]: opened on that style's first step (« Personnaliser pas à pas »), else on the styles. */
     fun openWizard(styleId: String? = null) {
         restoring = null
-        _wizard.value = WizardUi(open = true)
-        turnPage()
+        // What was said before it opened is on none of its pages.
+        packLines().forEach { readInWizard[it] = null }
+        turnPage { _wizard.value = WizardUi(open = true) }
         refreshPacks()
         styleId?.let(::chooseStyle)
     }
@@ -1273,8 +1296,9 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         restoring = null
         // An excerpt of the styles' page still being prepared goes with its page: neither heard nor said on the next one.
         if (_preparing.value != null) stopPreview()
-        turnPage()
-        _wizard.update { withStyle(it, style, installed) }
+        // Another set of pages: only what was said on the styles' page keeps its own.
+        packLines().forEach { if (it in readInWizard && readInWizard[it] != StarterWizard.Step.Style) readInWizard[it] = null }
+        turnPage { _wizard.update { withStyle(it, style, installed) } }
     }
 
     /** n° 33: the song's length, chosen at the start (« Court » under a minute, « Complet » the whole song). */
@@ -1381,14 +1405,12 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
 
     fun next() {
         stopPreview()
-        turnPage()
-        _wizard.update { it.copy(step = (it.step + 1).coerceAtMost(it.lastStep)) }
+        turnPage { _wizard.update { it.copy(step = (it.step + 1).coerceAtMost(it.lastStep)) } }
     }
 
     fun back() {
         stopPreview()
-        turnPage()
-        _wizard.update { it.copy(step = (it.step - 1).coerceAtLeast(0), error = null) }
+        turnPage { _wizard.update { it.copy(step = (it.step - 1).coerceAtLeast(0), error = null) } }
     }
 
     fun setRowEnabled(role: Role, enabled: Boolean) {
@@ -1678,7 +1700,7 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             if (pcm == null) throw IllegalStateException(tr("un son n'a pas pu être lu, réessaie"))
             val file = "${UUID.randomUUID().toString().take(12)}.wav"
             files[file] = pcm
-            val sample = PadSample(file, option.name.substringBefore(" · ").take(40))
+            val sample = PadSample(file, option.name.substringBefore(" · ").takeWhole(40))
             sounds[line.role] = if (ref is SoundRef.Kit) StarterWizard.kitShaped(line.role, sample) else sample
         }
         if (sounds.isEmpty() && (w.mood == null || w.parts.values.none { it.enabled })) return null
@@ -1730,13 +1752,13 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         fun keep(pcm: Pcm, name: String): PadSample {
             val file = "${UUID.randomUUID().toString().take(12)}.wav"
             files[file] = pcm
-            return PadSample(file, name.take(40))
+            return PadSample(file, name.takeWhole(40))
         }
         val layers = HashMap<Int, PadSample>()
         for ((role, spec, lane) in StarterWizard.layerLanes(style)) {
             if (role !in sounds) continue
             val pcm = read(com.pocketstudio.model.PackRefs.layer(spec, role, installed)) ?: continue
-            layers[lane] = keep(pcm, "${soundShown(role.title).take(38)} +")
+            layers[lane] = keep(pcm, "${soundShown(role.title).takeWhole(38)} +")
         }
         val loop = style.loop?.let { spec ->
             val found = com.pocketstudio.model.PackRefs.resolve("${spec.pack}:${spec.sound}", installed) ?: return@let null
@@ -1744,11 +1766,11 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             val file = "${UUID.randomUUID().toString().take(12)}.wav"
             files[file] = pcm
             val bpm = installed.firstOrNull { it.id == found.packId }?.bpm ?: 0.0
-            StarterWizard.LoopSound(file, found.sound.name.take(40), pcm.data.size.toDouble() / pcm.channels / pcm.sampleRate, bpm)
+            StarterWizard.LoopSound(file, found.sound.name.takeWhole(40), pcm.data.size.toDouble() / pcm.channels / pcm.sampleRate, bpm)
         }
         val vocal = style.vocalSample?.let { ref ->
             val found = com.pocketstudio.model.PackRefs.resolve(ref, installed) ?: return@let null
-            val chop = StarterWizard.PartSound(found.sound.name.take(40), sampled = com.pocketstudio.model.SampledPatch(file = StarterWizard.PACK_FILE + found.packId + "/" + found.sound.file))
+            val chop = StarterWizard.PartSound(found.sound.name.takeWhole(40), sampled = com.pocketstudio.model.SampledPatch(file = StarterWizard.PACK_FILE + found.packId + "/" + found.sound.file))
             val (pcm, root) = packPartSound(chop) ?: return@let null
             val file = "${UUID.randomUUID().toString().take(12)}.wav"
             files[file] = pcm

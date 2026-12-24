@@ -178,7 +178,7 @@ class C18t76aTelechargeTest {
     fun theDownloadHasItsOwnNamedStop() {
         assertTrue(onItsWay(1))
         val stop = compose.onNodeWithTag("real_stop_${piano.pack}").performScrollTo()
-        assertEquals("Arrêter le téléchargement", stop.fetchSemanticsNode().config[SemanticsProperties.ContentDescription].joinToString(" "))
+        assertEquals("Arrêter le téléchargement : ${piano.name}", stop.fetchSemanticsNode().config[SemanticsProperties.ContentDescription].joinToString(" "))
         stop.performClick()
         idle(1500)
         assertTrue("still coming", piano.pack !in shown.packs.value.downloading)

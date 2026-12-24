@@ -2,5 +2,10 @@
   "Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.": "Ulubione są pełne (%d): usuń jedną ☆, żeby dodać kolejną.",
   "Il faut une connexion internet pour télécharger un instrument réel.": "Aby pobrać prawdziwy instrument, potrzebujesz połączenia z internetem.",
   "Arrêter le téléchargement": "Zatrzymaj pobieranie",
-  "Connexion internet nécessaire": "Potrzebny internet"
+  "Connexion internet nécessaire": "Potrzebny internet",
+  "Il manque un pad dans ta prise : son fichier est illisible.": "W twoim nagraniu brakuje pada: jego pliku nie da się odczytać.",
+  "Il manque %d pads dans ta prise : leurs fichiers sont illisibles.": "Brakujące pady w twoim nagraniu: %d. Ich plików nie da się odczytać.",
+  "Une ancienne prise manque : son fichier n'est plus sur le téléphone.": "Brakuje starszego nagrania: jego pliku nie ma już w telefonie.",
+  "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.": "Brakujące starsze nagrania: %d. Ich plików nie ma już w telefonie.",
+  "La prise qui attendait est annulée : retouche « Enregistrer ce que je joue » pour la relancer.": "Czekające nagranie zostało anulowane: dotknij ponownie „Nagraj to, co gram”, aby je wznowić."
 }

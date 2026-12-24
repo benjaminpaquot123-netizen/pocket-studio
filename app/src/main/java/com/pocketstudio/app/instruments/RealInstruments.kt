@@ -50,7 +50,8 @@ import kotlin.math.roundToInt
 
 /** Where one instrument of the chooser is: to download (its size), coming, on the phone, or not published yet. */
 sealed interface RealState {
-    data class Missing(val sizeLabel: String) : RealState
+    /** [offline]: the catalogue is the copy kept on the phone, the network did not answer. */
+    data class Missing(val sizeLabel: String, val offline: Boolean = false) : RealState
     data class Downloading(val progress: Float) : RealState
     /** Downloaded; [loading] while it is read into memory for a track. */
     data class Ready(val loading: Boolean = false) : RealState
@@ -85,7 +86,7 @@ class RealInstrumentsUi(
     val is808: Boolean = false,
     /** What the downloads have to say (one that failed, and why), or none. */
     val message: String? = null,
-    /** Reads the catalogue again, offered when it could not be read ([RealState.Offline]). */
+    /** Reads the catalogue again, offered when it could not be read ([RealState.Offline]) or is the copy of another time. */
     val retry: (() -> Unit)? = null,
 )
 
@@ -106,7 +107,7 @@ fun RealInstruments(ui: RealInstrumentsUi, modifier: Modifier = Modifier) {
             tr("Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
-        if (ui.items.any { it.state == RealState.Offline }) {
+        if (ui.items.any { it.state == RealState.Offline || (it.state as? RealState.Missing)?.offline == true }) {
             // The button goes under the sentence when both do not fit side by side (a small phone, big letters).
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -170,7 +171,7 @@ fun RealInstruments(ui: RealInstrumentsUi, modifier: Modifier = Modifier) {
                     when (val st = item.state) {
                         is RealState.Downloading -> IconButton(
                             onClick = { ui.cancel(e) },
-                            modifier = Modifier.testTag("real_stop_${e.pack}").semantics { contentDescription = tr("Arrêter le téléchargement") },
+                            modifier = Modifier.testTag("real_stop_${e.pack}").semantics { contentDescription = tr("Arrêter le téléchargement") + " : " + tr(e.name) },
                         ) {
                             CircularProgressIndicator(progress = { st.progress }, modifier = Modifier.size(32.dp), strokeWidth = 3.dp, color = Neon.Cyan)
                             Icon(Icons.Filled.Stop, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(18.dp))
@@ -211,7 +212,7 @@ fun realItems(
     val state = when {
         e.pack in downloading -> RealState.Downloading(downloading.getValue(e.pack))
         have != null -> RealState.Ready(loading = e.pack in loading)
-        published[e.pack] != null -> RealState.Missing(published.getValue(e.pack).sizeLabel)
+        published[e.pack] != null -> RealState.Missing(published.getValue(e.pack).sizeLabel, offline = (list as? IndexState.Ready)?.offline == true)
         list is IndexState.Failed -> RealState.Offline
         list == IndexState.Loading -> RealState.Checking
         else -> RealState.Unavailable

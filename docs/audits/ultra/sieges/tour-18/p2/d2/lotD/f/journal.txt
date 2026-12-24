@@ -1,0 +1,435 @@
+#0 SIEGE lang=fr device=phone360 font=100 mode=simple theme=Colorblind fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.6 simule_s=2.4 jvm_s=413.1 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE f39a21d1c4 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 4.07:1 (needs 4.5:1, 13 sp)
+#1 LAYOUT CONTRAST « ✎ » 4.17:1 (needs 4.5:1, 13 sp)
+#1 > touche 270 477
+#1 DOIGT welcome_guided « Fais-moi un morceau »
+#2 ROUTE mode_step | MODE simple | EMPREINTE bdea4cf465 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 270 686
+#2 DOIGT mode_card_simple « Simple »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE c41e8529e9 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 270 927
+#3 DOIGT wizard_family_Bass music « Bass music »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE b2f172c9e9 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « Une batterie très rapide qui roule, sur une basse énorme qui gronde : la musique des clubs londoniens, à 174 BPM. » ellipsized (« … »)
+#4 LAYOUT CUT « Pour l'idée : Chase & Status x Bou – Baddadan (2023) » ellipsized (« … »)
+#4 LAYOUT CUT « La drum & bass des gros dancefloors : une basse grasse qui grogne comme en dubstep, sur une batterie rapide à 174 BPM. » ellipsized (« … »)
+#4 LAYOUT CUT « Une basse qui fait « wob wob » sur un rythme lourd qui semble joué au ralenti : le dubstep d'origine, né à Londres vers 2005, plus sombre et plus lent que celui de Skrillex. » ellipsized (« … »)
+#4 > glisse 300 1050 300 450
+#4 DOIGT wizard_style_jump_up « Jump up DnB »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE eaa8c2f038 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CUT « Pour l'idée : Skrillex – Scary Monsters and Nice Sprites (2010) » ellipsized (« … »)
+#5 LAYOUT CUT « La drum & bass douce et chaleureuse : le même rythme rapide, mais avec des accords jazzy au piano électrique et une basse ronde. » ellipsized (« … »)
+#5 LAYOUT CUT « La drum & bass la plus sombre, façon science-fiction : une batterie sèche comme une machine et une basse qui rugit et se tord sans arrêt. » ellipsized (« … »)
+#5 LAYOUT CUT « L'ancêtre de la drum & bass, au milieu des années 90 : une batterie découpée dans de vieux disques funk, très rapide, sur une basse profonde venue du reggae. » ellipsized (« … »)
+#5 LAYOUT CUT « Pour l'idée : M-Beat feat. General Levy – Incredible (1994) » ellipsized (« … »)
+#5 LAYOUT CONTRAST « Riddim » 4.18:1 (needs 4.5:1, 16 sp)
+#5 > touche 57 864
+#5 DOIGT wizard_style_listen_neurofunk
+#6 ROUTE dialogue:wizard | MODE simple | EMPREINTE e3a75d2f42 | project=projet-1 no tuto
+#6 SON Son : l'assistant fait écouter un extrait du style « Neurofunk ».
+#6 > touche 300 894
+#6 DOIGT wizard_style_neurofunk « Neurofunk »
+#7 ROUTE dialogue:wizard | MODE simple | EMPREINTE 910f31777e | project=projet-1 no tuto
+#7 SON Son : l'assistant fait écouter un extrait du style « Neurofunk ».
+#7 LAYOUT CONTRAST « Neurofunk » 4.22:1 (needs 4.5:1, 16 sp)
+#7 > touche 298 1116
+#7 DOIGT wizard_style_choose_neurofunk « Choisir ce style et continuer »
+#8 ROUTE dialogue:wizard | MODE simple | EMPREINTE 7312b56b7e | project=projet-1 no tuto
+#8 SON Son : l'assistant fait écouter un extrait du style « Neurofunk ».
+#8 LAYOUT CONTRAST « Créer tout de suite avec les choix conseillés » 4.19:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « Complet » 3.84:1 (needs 4.5:1, 16 sp)
+#8 > touche 114 441
+#8 DOIGT wizard_length_short « Court »
+#9 ROUTE dialogue:wizard | MODE simple | EMPREINTE 5b76b1ac76 | project=projet-1 no tuto
+#9 SON Son : l'assistant fait écouter un extrait du style « Neurofunk ».
+#9 LAYOUT CONTRAST « Court » 3.84:1 (needs 4.5:1, 16 sp)
+#9 > touche 400 1116
+#9 DOIGT wizard_next « Suivant »
+#10 ROUTE dialogue:wizard | MODE simple | EMPREINTE cbd25e9164 | project=projet-1 no tuto
+#10 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#10 > touche 270 234
+#10 DOIGT wizard_create_now « Créer tout de suite avec les choix conse »
+#11 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE bd85a4e7af | project=p-75b81848 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 264 954
+#11 DOIGT thumb_play « Jouer le morceau »
+#12 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 22ad17d380 | project=p-75b81848 no tuto
+#12 SON Son : le morceau joue (partie « A »).
+#12 LAYOUT CONTRAST « Changer le son » 2.76:1 (needs 4.5:1, 13 sp)
+#12 LAYOUT CONTRAST « POUR COMMENCER » 1.89:1 (needs 4.5:1, 12 sp)
+#12 > attends 40
+#13 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b934d40c6d | project=p-75b81848 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 270 819
+#13 DOIGT guide_open_melody « Ouvrir l'écran : Le son de la mélodie »
+#14 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 3fdf21c97f | project=p-75b81848 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « Son de : Lead » over the touchable « Fermer le panneau » (143 x 28 dp)
+#14 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (48 x 20 dp)
+#14 LAYOUT OVERLAP « Touche un son : il remplace celui de cette piste dans tout le morceau. » over the touchable « Fermer le panneau » (317 x 36 dp)
+#14 LAYOUT OVERLAP « Mélodies » over the touchable « Fermer le panneau » (71 x 24 dp)
+#14 LAYOUT OVERLAP « Mélodie filtrée » over the touchable « Fermer le panneau » (97 x 17 dp)
+#14 LAYOUT OVERLAP « Deux oscillateurs et un filtre » over the touchable « Fermer le panneau » (170 x 16 dp)
+#14 LAYOUT OVERLAP « Mélodie chiptune » over the touchable « Fermer le panneau » (117 x 17 dp)
+#14 LAYOUT OVERLAP « Les jeux vidéo 8 bits » over the touchable « Fermer le panneau » (123 x 16 dp)
+#14 LAYOUT OVERLAP « Voix robot » over the touchable « Fermer le panneau » (69 x 17 dp)
+#14 LAYOUT OVERLAP « Des voyelles qui chantent » over the touchable « Fermer le panneau » (155 x 16 dp)
+#14 LAYOUT OVERLAP « Stab métallique » over the touchable « Fermer le panneau » (105 x 17 dp)
+#14 LAYOUT OVERLAP « Sons numériques des années 80 » over the touchable « Fermer le panneau » (195 x 16 dp)
+#14 LAYOUT OVERLAP « Au hasard » over the touchable « Fermer le panneau » (70 x 20 dp)
+#14 LAYOUT OVERLAP « Garder ce son » over the touchable « Fermer le panneau » (96 x 20 dp)
+#14 LAYOUT OVERLAP « « Garder ce son » le range dans tes favoris, pour tous tes projets. » over the touchable « Fermer le panneau » (323 x 36 dp)
+#14 LAYOUT OVERLAP « INSTRUMENTS RÉELS » over the touchable « Fermer le panneau » (147 x 16 dp)
+#14 LAYOUT OVERLAP « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » over the touchable « Fermer le panneau » (327 x 54 dp)
+#14 LAYOUT OVERLAP « Piano à queue » over the touchable « Fermer le panneau » (95 x 17 dp)
+#14 LAYOUT OVERLAP « À télécharger : 11 Mo » over the touchable « Fermer le panneau » (124 x 16 dp)
+#14 LAYOUT OVERLAP « Piano de concert » over the touchable « Fermer le panneau » (114 x 9 dp)
+#14 LAYOUT CONTRAST « Fermer » 4.22:1 (needs 4.5:1, 14 sp)
+#14 LAYOUT CONTRAST « Sons numériques des années 80 » 4.42:1 (needs 4.5:1, 12 sp)
+#14 > touche 270 576
+#14 DOIGT plaits_sounds_6 « Voix robot »
+#15 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 7e1944ffec | project=p-75b81848 no tuto
+#15 SON Son : 1 note du synthé.
+#15 LAYOUT OVERLAP « Neurofunk » over « Nouveau son : Voix robot » (82 x 11 dp)
+#15 LAYOUT OVERLAP « Sauvegardé » over « Nouveau son : Voix robot » (73 x 9 dp)
+#15 LAYOUT OVERLAP « Simple » over « Nouveau son : Voix robot » (34 x 20 dp)
+#15 LAYOUT OVERLAP « Neurofunk » over the touchable « Fermer » (84 x 19 dp)
+#15 LAYOUT OVERLAP « Sauvegardé » over the touchable « Fermer » (73 x 18 dp)
+#15 LAYOUT OVERLAP « Simple » over the touchable « Fermer » (48 x 20 dp)
+#15 LAYOUT OVERLAP « cette partie » over the touchable « Fermer » (50 x 13 dp)
+#15 LAYOUT OVERLAP « Nouveau son : Voix robot » over the touchable « Mode Simple. Toucher pour changer de mod » (44 x 20 dp)
+#15 LAYOUT OVERLAP « Annuler » over the touchable « Jouer cette partie Jouer cette partie » (35 x 20 dp)
+#15 LAYOUT CONTRAST « cette partie » 3.76:1 (needs 4.5:1, 11 sp)
+#15 LAYOUT CONTRAST « Annuler » 3.29:1 (needs 4.5:1, 14 sp)
+#15 LAYOUT LABEL « done_bar » touchable without text nor description
+#15 > touche 491 1050
+#15 DOIGT tab_simple_Envoyer « Partager »
+#16 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 6837affc78 | project=p-75b81848 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 418 379
+#16 DOIGT share_listen «  Écouter »
+#17 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE ec57adccb8 | project=p-75b81848 no tuto
+#17 SON Son : le morceau joue (partie « A »).
+#17 > touche 422 379
+#17 DOIGT share_listen «  Arrêter »
+#18 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE f53d203dff | project=p-75b81848 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 474 272
+#18 DOIGT name_clear
+#18 DIALOGUE 0.2 s
+#19 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 6792e48740 | project=p-75b81848 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 270 265
+#19 DOIGT share_name « Nom du morceau »
+#19 DIALOGUE 0.2 s
+#20 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 6792e48740 | project=p-75b81848 no tuto
+#20 SON Son : rien ne joue.
+#20 > ecris Nuit de garde pour Sophie
+#20 DIALOGUE 0.2 s
+#21 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 17aae49a6b | project=p-75b81848 no tuto
+#21 SON Son : rien ne joue.
+#21 > glisse 200 440 200 220
+#21 DOIGT rien
+#21 DIALOGUE 0.2 s
+#22 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 116f8ed2df | project=p-75b81848 no tuto
+#22 SON Son : rien ne joue.
+#22 LAYOUT OVERLAP « 0:39 » over the touchable « Tempo : 174 battements par minute Change » (48 x 4 dp)
+#22 LAYOUT OVERLAP « 4 parties » over the touchable « Tempo : 174 battements par minute Change » (27 x 4 dp)
+#22 LAYOUT OVERLAP « 4 parties » over the touchable « Jouer depuis une partie » (26 x 4 dp)
+#22 LAYOUT CONTRAST « 0:39 » 1.66:1 (needs 3.0:1, 22 sp)
+#22 LAYOUT CONTRAST « 4 parties » 1.97:1 (needs 4.5:1, 14 sp)
+#22 > touche 147 606
+#22 DOIGT share_format_Wav « WAV · qualité max »
+#22 DIALOGUE 0.2 s
+#23 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 0ac47a78b2 | project=p-75b81848 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 157 525
+#23 DOIGT share_format_M4a « M4A · pour partager »
+#23 DIALOGUE 0.2 s
+#24 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 116f8ed2df | project=p-75b81848 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 488 804
+#24 DOIGT help_Mes fichiers « Qu'est-ce que « Mes fichiers » ? »
+#24 AIDE help_Mes
+#24 DIALOGUE 0.2 s
+#25 ROUTE dialogue:« Mes fichiers » | MODE simple | EMPREINTE 85a3566035 | project=p-75b81848 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 441 789
+#25 DOIGT #20900 « Compris »
+#25 DIALOGUE 0.2 s
+#26 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 116f8ed2df | project=p-75b81848 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 270 702
+#26 DOIGT share_go «   Partager »
+#26 DIALOGUE 0.3 s
+#27 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 7b652dcfc3 | project=p-75b81848 no tuto
+#27 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#27 > touche 427 694
+#27 DOIGT share_cancel « Annuler »
+#27 DIALOGUE 0.2 s
+#28 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 919d6ac1c1 | project=p-75b81848 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 270 675
+#28 DOIGT share_go «   Partager »
+#28 DIALOGUE 0.2 s
+#29 ROUTE dialogue:share_progress | MODE simple | EMPREINTE f582c7fbc9 | project=p-75b81848 no tuto
+#29 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#29 > attends 15
+#29 PARTAGE Nuit-de-garde-pour-Sophie-morceau-20261224-055918.m4a
+#29 DIALOGUE 7.9 s
+#30 ROUTE dialogue:« Partager mon morceau · Nuit-de » | MODE simple | EMPREINTE e2468462c1 | project=p-75b81848 no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 270 489
+#30 DOIGT vue « WhatsApp »
+#30 DIALOGUE 0.3 s
+#31 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 82b515be96 | project=p-75b81848 no tuto
+#31 SON Son : rien ne joue.
+#31 LAYOUT CUT « Nuit-de-garde-pour-Sophie-morceau-20261224-055918.m4a, une copie est aussi dans Musique › BenStudio. » a word split over two lines
+#31 LAYOUT CONTRAST « Fichier M4A : léger, lu par tous les appareils. » 2.33:1 (needs 4.5:1, 13 sp)
+#31 > touche 299 766
+#31 DOIGT share_bilan_files « Voir mes fichiers »
+#31 DIALOGUE 0.3 s
+#32 ROUTE dialogue:my_exports | MODE simple | EMPREINTE d4c0713de0 | project=p-75b81848 no tuto
+#32 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#32 > touche 343 626
+#32 DOIGT my_export_listen
+#32 DIALOGUE 0.2 s
+#33 ROUTE dialogue:my_exports | MODE simple | EMPREINTE dc271330e6 | project=p-75b81848 no tuto
+#33 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#33 LAYOUT CONTRAST « 24 déc. 2026 05:59 · 7,1 Mo » 2.33:1 (needs 4.5:1, 13 sp)
+#33 LAYOUT CONTRAST « Partager » 2.00:1 (needs 4.5:1, 14 sp)
+#33 > touche 343 647
+#33 DOIGT my_export_listen
+#33 DIALOGUE 0.2 s
+#34 ROUTE dialogue:my_exports | MODE simple | EMPREINTE dc271330e6 | project=p-75b81848 no tuto
+#34 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#34 > touche 449 769
+#34 DOIGT my_exports_close « Fermer »
+#34 DIALOGUE 0.2 s
+#35 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE b7a661423b | project=p-75b81848 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 495 114
+#35 DOIGT help_labels_button « Étiqueter l'écran »
+#35 AIDE help_labels_button
+#35 DIALOGUE 0.3 s
+#36 ROUTE help_labels | MODE simple | EMPREINTE eef7e74dfa | project=p-75b81848 no tuto
+#36 SON Son : rien ne joue.
+#36 LAYOUT OVERLAP « Tempo » over « Volumes » (35 x 6 dp)
+#36 LAYOUT OVERLAP « Enregistrer » over the touchable « Jouer depuis une partie » (4 x 13 dp)
+#36 LAYOUT OVERLAP « Jouer cette partie » over the touchable « Nuit de garde pour Sophie » (31 x 43 dp)
+#36 LAYOUT OVERLAP « Mes projets » over the touchable « Mode Simple. Toucher pour changer de mod » (37 x 30 dp)
+#36 LAYOUT OVERLAP « Tempo » over the touchable « Nuit de garde pour Sophie » (35 x 13 dp)
+#36 LAYOUT OVERLAP « Jouer d'une partie » over the touchable « Nuit de garde pour Sophie » (109 x 13 dp)
+#36 LAYOUT OVERLAP « Parties et pistes » over the touchable « Annuler la dernière action » (48 x 30 dp)
+#36 LAYOUT OVERLAP « Rythme » over the touchable « Rétablir » (37 x 13 dp)
+#36 LAYOUT OVERLAP « Jouer, enregistrer » over the touchable « Jouer le morceau Jouer le morceau » (61 x 30 dp)
+#36 LAYOUT OVERLAP « Volumes » over the touchable « Tempo : 174 battements par minute Change » (47 x 13 dp)
+#36 LAYOUT OVERLAP « Fichier ou vidéo » over the touchable « Plus de choix » (48 x 30 dp)
+#36 LAYOUT OVERLAP « Masquer les étiquettes » over the touchable « Ouvrir le Guide replié » (139 x 9 dp)
+#36 LAYOUT OVERLAP « 🐞 Signaler un bug » over the touchable « Ouvrir le Guide replié » (108 x 9 dp)
+#36 LAYOUT CONTRAST « Partager » 3.33:1 (needs 4.5:1, 13 sp)
+#36 > touche 145 860
+#36 DOIGT help_labels_hide « Masquer les étiquettes »
+#36 AIDE help_labels_hide
+#36 DIALOGUE 0.2 s
+#37 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE b7a661423b | project=p-75b81848 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 139 42
+#37 DOIGT top_projects « Nuit de garde pour Sophie »
+#37 DIALOGUE 0.3 s
+#38 ROUTE dialogue:projects | MODE simple | EMPREINTE 16615b7b2b | project=p-75b81848 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT CONTRAST « Partager mon morceau » 4.22:1 (needs 4.5:1, 14 sp)
+#38 > touche 196 702
+#38 DOIGT project_share_song « Partager mon morceau »
+#38 DIALOGUE 0.3 s
+#39 ROUTE dialogue:share_sheet | MODE simple | EMPREINTE c3f7ac00c5 | project=p-75b81848 no tuto
+#39 SON Son : rien ne joue.
+#39 LAYOUT CUT « Sauvegardé dans Musique › BenStudio :
+⁨Nuit-de-garde-pour-Sophie-morceau-20261224-055918.m4a⁩ » a word split over two lines
+#39 LAYOUT OVERLAP « Prêt à partager ? » over the touchable « Fermer le panneau » (174 x 28 dp)
+#39 LAYOUT OVERLAP « ↓ La suite » over the touchable « Fermer le panneau » (52 x 17 dp)
+#39 LAYOUT OVERLAP « Sauvegardé dans Musique › BenStudio :
+⁨Nuit-de-garde-pour-Sophie-morceau-20261224-055918.m4a⁩ » over the touchable « Fermer le panneau » (312 x 60 dp)
+#39 LAYOUT OVERLAP « Nom » over the touchable « Fermer le panneau » (28 x 18 dp)
+#39 LAYOUT OVERLAP « Volume : −7,5, le volume habituel de ton style » over the touchable « Fermer le panneau » (146 x 36 dp)
+#39 LAYOUT OVERLAP «  Écouter » over the touchable « Fermer le panneau » (56 x 20 dp)
+#39 LAYOUT OVERLAP « Volume visé » over the touchable « Fermer le panneau » (79 x 20 dp)
+#39 LAYOUT OVERLAP « Streaming » over the touchable « Fermer le panneau » (70 x 20 dp)
+#39 LAYOUT OVERLAP « Club » over the touchable « Fermer le panneau » (32 x 20 dp)
+#39 LAYOUT OVERLAP « Auto (style) » over the touchable « Fermer le panneau » (80 x 20 dp)
+#39 LAYOUT OVERLAP « Désactivée » over the touchable « Fermer le panneau » (75 x 20 dp)
+#39 LAYOUT OVERLAP « ? » over the touchable « Fermer le panneau » (7 x 15 dp)
+#39 LAYOUT OVERLAP « M4A · pour partager » over the touchable « Fermer le panneau » (137 x 20 dp)
+#39 LAYOUT OVERLAP « WAV · qualité max » over the touchable « Fermer le panneau » (123 x 20 dp)
+#39 LAYOUT OVERLAP «   Partager » over the touchable « Fermer le panneau » (76 x 24 dp)
+#39 LAYOUT OVERLAP « Mes fichiers » over the touchable « Fermer le panneau » (83 x 20 dp)
+#39 LAYOUT OVERLAP « Retrouver et partager : M4A, WAV, vidéo, .zip » over the touchable « Fermer le panneau » (205 x 36 dp)
+#39 > touche 101 156
+#39 DOIGT share_more_below « La suite »
+#39 DIALOGUE 0.2 s
+#40 ROUTE dialogue:share_sheet | MODE simple | EMPREINTE e7961768a8 | project=p-75b81848 no tuto
+#40 SON Son : rien ne joue.
+#40 LAYOUT OVERLAP « 0:39 » over the touchable « Fermer le panneau » (48 x 8 dp)
+#40 LAYOUT OVERLAP « 4 parties » over the touchable « Fermer le panneau » (59 x 8 dp)
+#40 LAYOUT OVERLAP «   Vidéo pour les réseaux · 30 s » over the touchable « Fermer le panneau » (182 x 20 dp)
+#40 LAYOUT OVERLAP « Enregistrer autrement » over the touchable « Fermer le panneau » (146 x 20 dp)
+#40 LAYOUT OVERLAP « Piste par piste, MIDI, FLAC… (passe en mode Pro) » over the touchable « Fermer le panneau » (171 x 36 dp)
+#40 LAYOUT OVERLAP « Partager le morceau (.zip) » over the touchable « Fermer le panneau » (175 x 20 dp)
+#40 LAYOUT OVERLAP « Pour un autre appareil ou une copie de sécurité » over the touchable « Fermer le panneau » (178 x 36 dp)
+#40 LAYOUT CONTRAST « 4 parties » 1.22:1 (needs 4.5:1, 14 sp)
+#40 LAYOUT CONTRAST «  Écouter » 3.69:1 (needs 4.5:1, 14 sp)
+#40 > touche 488 684
+#40 DOIGT help_Partager le morceau (.zip) « Qu'est-ce que « Partager le morceau (.zi »
+#40 AIDE help_Partager
+#40 DIALOGUE 0.2 s
+#41 ROUTE dialogue:« Partager le morceau (.zip) » | MODE simple | EMPREINTE fed748c710 | project=p-75b81848 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 441 684
+#41 DOIGT #21385 « Compris »
+#41 DIALOGUE 0.2 s
+#42 ROUTE dialogue:share_sheet | MODE simple | EMPREINTE e7961768a8 | project=p-75b81848 no tuto
+#42 SON Son : rien ne joue.
+#42 > retour
+#42 RETOUR
+#42 DIALOGUE 0.2 s
+#43 ROUTE dialogue:projects | MODE simple | EMPREINTE 16615b7b2b | project=p-75b81848 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 486 671
+#43 DOIGT project_menu_p-75b81848
+#43 DIALOGUE 0.3 s
+#44 ROUTE dialogue:project_opening_p-75b81848 | MODE simple | EMPREINTE ef8bba5183 | project=p-75b81848 no tuto
+#44 SON Son : rien ne joue.
+#44 > retour
+#44 RETOUR
+#44 DIALOGUE 0.2 s
+#45 ROUTE dialogue:projects | MODE simple | EMPREINTE 16615b7b2b | project=p-75b81848 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 270 670
+#45 DOIGT project_p-75b81848 « Nuit de garde pour Sophie »
+#45 DIALOGUE 0.2 s
+#46 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE ae7c4c41e2 | project=p-75b81848 no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 495 114
+#46 DOIGT help_labels_button « Étiqueter l'écran »
+#46 AIDE help_labels_button
+#47 ROUTE help_labels | MODE simple | EMPREINTE 87b3872313 | project=p-75b81848 no tuto
+#47 SON Son : rien ne joue.
+#47 LAYOUT OVERLAP « Tempo » over « Volumes » (35 x 9 dp)
+#47 LAYOUT OVERLAP « Le Guide : où en est ton morceau » over the touchable « Écouter « Sub » seul, en boucle Écouter  » (44 x 19 dp)
+#47 LAYOUT OVERLAP « Le Guide : où en est ton morceau » over the touchable « Écouter « Basse 2 » seul, en boucle Écou » (44 x 23 dp)
+#47 LAYOUT OVERLAP « Rythme » over the touchable « Rétablir » (40 x 13 dp)
+#47 LAYOUT OVERLAP « Jouer, enregistrer » over the touchable « Jouer le morceau Jouer le morceau » (58 x 30 dp)
+#47 LAYOUT CONTRAST « Changer le son » 3.26:1 (needs 4.5:1, 13 sp)
+#47 LAYOUT CONTRAST « Changer le son » 3.30:1 (needs 4.5:1, 13 sp)
+#47 LAYOUT CONTRAST « Changer le son » 3.34:1 (needs 4.5:1, 13 sp)
+#47 > touche 419 860
+#47 DOIGT help_labels_bug « 🐞 Signaler un bug »
+#47 AIDE help_labels_bug
+#47 DIALOGUE 0.3 s
+#48 ROUTE dialogue:bug_sheet | MODE simple | EMPREINTE a98222ae92 | project=p-75b81848 no tuto
+#48 SON Son : rien ne joue.
+#48 LAYOUT OVERLAP « Signaler un bug » over the touchable « Fermer le panneau » (167 x 28 dp)
+#48 LAYOUT OVERLAP « Qu'est-ce qui s'est passé ? » over the touchable « Fermer le panneau » (207 x 24 dp)
+#48 LAYOUT OVERLAP « Captures d'écran » over the touchable « Fermer le panneau » (119 x 20 dp)
+#48 LAYOUT OVERLAP « Joindre la capture de l'écran » over the touchable « Fermer le panneau » (217 x 24 dp)
+#48 LAYOUT OVERLAP « L'écran derrière cette fiche, pris quand tu l'as ouverte » over the touchable « Fermer le panneau » (251 x 36 dp)
+#48 LAYOUT OVERLAP « auto » over the touchable « Fermer le panneau » (28 x 16 dp)
+#48 LAYOUT OVERLAP «   Prendre une capture » over the touchable « Fermer le panneau » (145 x 20 dp)
+#48 LAYOUT OVERLAP «   Ajouter une capture » over the touchable « Fermer le panneau » (141 x 20 dp)
+#48 LAYOUT OVERLAP « 0 / 5 images ajoutées. « Prendre une capture » : va sur l'écran à montrer, puis touche 📸. » over the touchable « Fermer le panneau » (307 x 36 dp)
+#48 LAYOUT OVERLAP « Joindre le morceau » over the touchable « Fermer le panneau » (146 x 24 dp)
+#48 LAYOUT OVERLAP « « Nuit de garde pour Sophie » : le fichier du morceau, sans ses sons » over the touchable « Fermer le panneau » (244 x 36 dp)
+#48 LAYOUT OVERLAP « Ce qui sera envoyé » over the touchable « Fermer le panneau » (134 x 20 dp)
+#48 LAYOUT OVERLAP « • Ton texte : rien d'écrit pour l'instant (dis ce que tu faisais et ce qui a cloché). » over the touchable « Fermer le panneau » (296 x 5 dp)
+#48 LAYOUT CONTRAST « • Ton texte : rien d'écrit pour l'instant (dis ce que tu faisais et ce qui a cloché). » 2.10:1 (needs 4.5:1, 13 sp)
+#48 > glisse 270 1050 270 250
+#48 DOIGT bug_attach_project « Joindre le morceau »
+#48 DIALOGUE 0.2 s
+#49 ROUTE dialogue:bug_sheet | MODE simple | EMPREINTE 99847c0a35 | project=p-75b81848 no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT OVERLAP « • Ton texte : rien d'écrit pour l'instant (dis ce que tu faisais et ce qui a cloché). » over the touchable « Fermer le panneau » (296 x 36 dp)
+#49 LAYOUT OVERLAP « • La version de l'appli, le modèle du téléphone, sa version d'Android et la sortie du son » over the touchable « Fermer le panneau » (286 x 36 dp)
+#49 LAYOUT OVERLAP « • Le son de la dernière minute : niveau, décrochages (0), son rouvert (0) » over the touchable « Fermer le panneau » (237 x 36 dp)
+#49 LAYOUT OVERLAP « • Les 94 derniers écrans et gestes, et 2 erreurs » over the touchable « Fermer le panneau » (286 x 18 dp)
+#49 LAYOUT OVERLAP « • Le nom et les réglages du morceau ouvert (style, tempo, position) » over the touchable « Fermer le panneau » (266 x 36 dp)
+#49 LAYOUT OVERLAP « • Captures d'écran : 1 » over the touchable « Fermer le panneau » (132 x 18 dp)
+#49 LAYOUT OVERLAP «   Voir le rapport tel qu'il partira » over the touchable « Fermer le panneau » (206 x 20 dp)
+#49 LAYOUT OVERLAP « Rien ne part tout seul : « Partager » ouvre le menu d'Android et tu choisis à qui l'envoyer. » over the touchable « Fermer le panneau » (267 x 36 dp)
+#49 LAYOUT OVERLAP «   Copier le texte » over the touchable « Fermer le panneau » (105 x 20 dp)
+#49 LAYOUT CONTRAST «   Voir le rapport tel qu'il partira » 3.61:1 (needs 4.5:1, 14 sp)
+#49 LAYOUT CONTRAST «   Copier le texte » 4.22:1 (needs 4.5:1, 14 sp)
+#49 > touche 270 1020
+#49 DOIGT bug_share «   Partager »
+#49 PARTAGE rapport-pocket-studio-20261224-060025.zip
+#49 DIALOGUE 0.3 s
+#50 ROUTE dialogue:« Envoyer le rapport · rapport-p » | MODE simple | EMPREINTE 423d556cb1 | project=p-75b81848 no tuto
+#50 SON Son : rien ne joue.
+#50 > retour
+#50 RETOUR
+#51 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 67c53001f0 | project=p-75b81848 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 264 954
+#51 DOIGT thumb_play « Jouer le morceau »
+#52 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE e292fb61dc | project=p-75b81848 no tuto
+#52 SON Son : le morceau joue (partie « A »).
+#52 > touche 264 954
+#52 DOIGT thumb_play « Arrêter »
+#53 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE ae7c4c41e2 | project=p-75b81848 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 491 1050
+#53 DOIGT tab_simple_Envoyer « Partager »
+#54 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE f035ee6d44 | project=p-75b81848 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 474 380
+#54 DOIGT name_clear
+#54 DIALOGUE 0.2 s
+#55 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 01cbf20d57 | project=p-75b81848 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 270 362
+#55 DOIGT share_name « Nom »
+#55 DIALOGUE 0.2 s
+#56 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 01cbf20d57 | project=p-75b81848 no tuto
+#56 SON Son : rien ne joue.
+#56 > ecris Version pour Sophie
+#56 DIALOGUE 0.2 s
+#57 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 1f3ca530eb | project=p-75b81848 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 147 606
+#57 DOIGT share_format_Wav « WAV · qualité max »
+#57 DIALOGUE 0.2 s
+#58 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 680b5f534d | project=p-75b81848 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 270 702
+#58 DOIGT share_go «   Partager »
+#58 DIALOGUE 0.2 s
+#59 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 2e0c2cc7ea | project=p-75b81848 no tuto
+#59 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#59 > attends 15
+#59 PARTAGE Version-pour-Sophie-morceau-20261224-060053.wav
+#59 DIALOGUE 5.6 s
+#60 ROUTE dialogue:« Partager mon morceau · Version » | MODE simple | EMPREINTE 7c49b4077e | project=p-75b81848 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 270 633
+#60 DOIGT vue « Gmail »
+#60 DIALOGUE 0.2 s
+#61 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 6b350807f3 | project=p-75b81848 no tuto
+#61 SON Son : rien ne joue.
+#61 LAYOUT CUT « Version-pour-Sophie-morceau-20261224-060053.wav, une copie est aussi dans Musique › BenStudio. » a word split over two lines
+#61 > touche 460 766
+#61 DOIGT share_bilan_ok « OK »
+#61 DIALOGUE 0.2 s
+#62 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 29a639db5a | project=p-75b81848 no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT CUT « Sauvegardé dans Musique › BenStudio :
+⁨Version-pour-Sophie-morceau-20261224-060053.wav⁩ » a word split over two lines
+#62 > fin
+#62 BENCH-VERDICT ok where=seat.fin
+#62 FIN : fin

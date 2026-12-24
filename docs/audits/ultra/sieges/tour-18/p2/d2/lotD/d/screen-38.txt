@@ -1,0 +1,22 @@
+Écran 38 (1200x540)
+texte « Wróć » @ 238,36
+texte « Graj część » @ 416,36
+texte « Nagrywaj » @ 1050,36
+texte « Graj od części » @ 346,93
+texte « Tempo » @ 685,96
+texte « Kolejność części » @ 208,138
+texte « Kiedy rusza » @ 423,152
+texte « Gdzie trafia twoje nagranie » @ 942,177
+texte « Twoje ścieżki » @ 168,236
+texte « Głośności » @ 182,291
+texte « Wycisz » @ 344,321
+texte « Graj na żywo » @ 196,331
+texte « Projekty, pomoc » @ 178,383
+texte « Zatrzymaj wszystko » @ 317,384
+texte « Zatrzymaj tę ścieżkę » @ 507,380
+bouton « Ukryj podpisy » @ 898,438
+bouton « 🐞 Zgłoś błąd » @ 1096,438
+texte « ●  REC » @ 972,510
+texte « ✎  Zanotuj » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Tryb uwag » @ 468,510

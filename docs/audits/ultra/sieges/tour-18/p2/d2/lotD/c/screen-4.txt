@@ -1,0 +1,24 @@
+Écran 4 (1920x1200)
+texte « Faça uma música pra mim » @ 649,35
+icône ✕ @ 1458,48
+texte « Etapa 1: escolha um estilo » @ 561,69
+bouton « Trocar » @ 814,120
+texte « Esta música ficará no modo Pro. » @ 591,120
+texte « Escolha um estilo: eu preparo a bateria e depois as partes da música. Você pode mudar tudo depois. Toque num card para ler a descrição, ▶ para ouvir. » @ 960,195
+bouton (éclair) « Techno 10 estilos » ⌄ [état « fechado »] @ 960,285
+bouton (disque) « House 9 estilos » ⌄ [état « fechado »] @ 960,381
+bouton (enceinte) « Bass music 7 estilos » ⌄ [état « fechado »] @ 960,477
+bouton (micro) « Hip-hop 7 estilos » ⌄ [état « fechado »] @ 960,573
+bouton ♪ « Outros 4 estilos » ⌄ [état « fechado »] @ 960,669
+titre « PACKS BAIXADOS » @ 599,774
+bouton « ? » @ 714,774
+texte « Acid techno · 2 sons » @ 906,844
+texte « Excluir » @ 1404,844
+texte « Excluir » @ 1404,928
+texte « Afro house · 3 sons » @ 906,928
+texte « Excluir » @ 1404,1012
+texte « Afrobeats · 2 sons » @ 906,1012
+texte « Akai MPC60 · 1 som » @ 906,1096
+texte « Excluir » @ 1404,1096
+texte « Excluir » [coupé] @ 1404,1175
+texte « Amapiano · 2 sons » @ 906,1180

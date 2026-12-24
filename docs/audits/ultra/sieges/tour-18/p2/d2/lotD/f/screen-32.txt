@@ -1,0 +1,8 @@
+Écran 32 (540x1170)
+texte « Mes fichiers » @ 143,409
+texte « Les sons sont dans Musique › BenStudio, les vidéos dans Films › BenStudio, les .zip dans Documents › BenStudio, sur cet appareil. Les plus récents d'abord. » @ 270,511
+texte « Nuit-de-garde-pour- Sophie-morceau….m4a » @ 152,613
+icône ▶ @ 343,626
+texte « Partager » @ 441,626
+texte « 24 déc. 2026 05:59 · 7,1 Mo » @ 161,656
+texte « Fermer » @ 449,748

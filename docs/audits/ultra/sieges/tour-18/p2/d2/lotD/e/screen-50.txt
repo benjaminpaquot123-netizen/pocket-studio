@@ -1,0 +1,18 @@
+Écran 50 (588x1278)
+dessin @ 294,36
+texte « Song-Akkorde » @ 152,96
+texte « Tonart: C Dur. Die folgenden Spuren ändern sich mit den Akkorden, in allen Teilen. » @ 294,196
+bouton « Auf den ganzen Song anwenden » [désactivé] @ 183,326
+bouton « Schließen » @ 459,309
+texte « Tippe auf eine Akkordfolge: Du hörst sie sofort, im ganzen Song, bevor du sie anwendest. » @ 294,448
+texte « Akkordfolge für den ganzen Song » @ 251,537
+bouton « I–V–vi–IV  ·  C G Am F » @ 192,609
+bouton « vi–IV–I–V  ·  Am F C G » @ 192,690
+bouton « ii–V–I–I  ·  Dm G C C » @ 179,771
+bouton « I–vi–iii–V  ·  C Am Em G » @ 201,852
+bouton « I–IV–V–I  ·  C F G C » @ 172,933
+texte « Teil für Teil (ein Kästchen = ein Takt) » @ 268,1004
+texte « E · Intro 2  ·  in deinen Noten gefunden » @ 285,1060
+bouton « C » @ 66,1123
+texte « A · Intro  ·  in deinen Noten gefunden » @ 274,1194
+bouton « C » [coupé] @ 66,1249

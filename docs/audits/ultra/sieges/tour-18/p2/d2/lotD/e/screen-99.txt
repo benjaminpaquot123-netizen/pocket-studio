@@ -1,0 +1,5 @@
+Écran 99 (588x1278)
+texte « Weiterführend » @ 159,481
+texte « Deine Stimme: Nimm sie über den Song auf (setz Kopfhörer auf, sonst hört das Mikro die Musik). » @ 294,592
+bouton « ▶ Meinen Song anhören » @ 360,768
+texte « Zurück » @ 96,768

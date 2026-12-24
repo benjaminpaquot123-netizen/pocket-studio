@@ -1,0 +1,17 @@
+Écran 48 (540x1170)
+dessin @ 270,36
+image (insecte) @ 18,108
+texte « Signaler un bug » @ 258,108
+icône ✕ @ 474,108
+champ « Qu'est-ce qui s'est passé ? » contenu «  » @ 270,247
+texte « Captures d'écran » @ 119,365
+interrupteur « Joindre la capture de l'écran L'écran derrière cette fiche, pris quand tu l'as ouverte » [coché] @ 270,449
+bouton ✕ @ 114,539
+image (image) @ 78,626
+texte « auto » @ 64,707
+bouton (appareil photo) «   Prendre une capture » @ 188,779
+bouton (image et +) «   Ajouter une capture » @ 186,863
+texte « 0 / 5 images ajoutées. « Prendre une capture » : va sur l'écran à montrer, puis touche 📸. » @ 270,944
+interrupteur « Joindre le morceau « Nuit de garde pour Sophie » : le fichier du morceau, sans ses sons » [non coché] @ 270,1040
+texte « Ce qui sera envoyé » @ 149,1142
+texte « • Ton texte : rien d'écrit pour l'instant (dis ce que tu faisais et ce qui a cloché). » [coupé] @ 270,1166

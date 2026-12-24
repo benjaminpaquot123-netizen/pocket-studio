@@ -1,0 +1,38 @@
+Écran 88 (588x1278)
+texte « Mach mir einen Track » @ 215,36
+icône ✕ @ 546,54
+texte « Schritt 12 von 12 · Acid Techno » @ 207,78
+texte « Dieser Song wird im Modus Pro sein. » @ 204,132
+bouton « Ändern » @ 477,132
+texte « D » [coupé] @ 63,206
+texte « Break · eine Pause ohne Kick und Bass » [coupé] @ 322,226
+texte « Geschlossene Hi-Hat, Acid-Linie, Rausch-Riser » @ 322,293
+texte « Der Song: Intro → Build-up → Drop → Ende: etwa 30 s. » @ 294,382
+titre « DEIN ACID TECHNO-SONG » @ 236,507
+texte « Tempo 138 BPM. » @ 152,557
+texte « Kick (Bassdrum) » @ 275,613
+texte « Kick » @ 519,613
+texte « 1 » @ 105,706
+texte « 2 » @ 231,706
+texte « 3 » @ 357,706
+texte « 4 » @ 483,706
+texte « Offene Hi-Hat » @ 217,757
+texte « Offene Hi-Hat » @ 461,757
+texte « 1 » @ 105,850
+texte « 2 » @ 231,850
+texte « 3 » @ 357,850
+texte « 4 » @ 483,850
+texte « Clap » @ 274,901
+texte « Clap » @ 518,901
+texte « 1 » @ 105,994
+texte « 2 » @ 231,994
+texte « 3 » @ 357,994
+texte « 4 » @ 483,994
+texte « Geschlossene Hi-Hat » @ 261,1045
+texte « Hi-Hat » @ 506,1045
+texte « 1 » [coupé] @ 105,1135
+texte « 2 » [coupé] @ 231,1135
+texte « 3 » [coupé] @ 357,1135
+texte « 4 » [coupé] @ 483,1135
+bouton « Zurück » @ 151,1190
+bouton « Song erstellen » @ 436,1207

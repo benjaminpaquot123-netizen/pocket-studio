@@ -1,0 +1,106 @@
+Écran 20 (1920x1200)
+icône (dossier ouvert) ✓ « Techno Salvo » @ 628,42
+texte « Pro » @ 1284,42
+bouton « C · Drop » ▾ @ 1391,42
+icône ↶ @ 1498,42
+icône ↷ [désactivé] @ 1570,42
+icône ● @ 1642,42
+bouton ■ « esta parte » @ 1716,42
+bouton ▶ « a música » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 132  BPM » @ 73,114
+icône (flèches en boucle) « Drop em loop comp. 3/8 » ▾ @ 263,114
+bouton (flèches en boucle) « Loop » [allumé, état « ligado »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Estrutura » @ 60,193
+onglet (touches de piano) « Sons » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mais » @ 60,541
+onglet « Bateria 16 pads » @ 196,183
+onglet « Voz Microfone » @ 347,183
+onglet « Remix Separar » @ 499,183
+bouton « Baixo Sub 1 · Seleção Techno » @ 694,183
+bouton « Stabs Stab 1 · Seleção Techno » ⋮ @ 943,183
+icône ♪ « Som » @ 1126,183
+bouton « Lead filtrado » @ 1248,183
+bouton « Riser Synth » @ 1367,183
+bouton « Sub drop puro » @ 1497,183
+bouton « Efeitos » @ 1647,183
+bouton + «  Faixa » @ 1809,183
+image (flèches en boucle) @ 150,243
+texte « Parte: C · Drop » @ 245,243
+texte « Ela fica em loop enquanto você edita. ⟳ Loop, lá em cima, para voltar à música. » @ 502,271
+icône − @ 1715,339
+icône + @ 1872,339
+texte « Oitava 3 » @ 1793,339
+bouton « Teclado » [sélectionné] @ 197,339
+bouton « Notas » @ 327,339
+icône (poubelle et traits) «  Limpar » @ 461,339
+bouton « 3 oitavas » [sélectionné] @ 612,339
+bouton « 1 oitava » @ 755,339
+bouton « Escala » @ 885,339
+bouton « Acordes » @ 1374,339
+bouton « Pads de acordes » @ 1560,339
+texte « Bend » @ 171,420
+curseur [état « 0,0 semitom », à 50 %, poignée @ 551,420] @ 551,420
+texte « Mod. » @ 932,420
+curseur [état « 0% », à 0 %, poignée @ 986,420] @ 1312,420
+bouton « Sustain » @ 1718,420
+bouton « Arpejo » @ 1849,420
+texte « O som da faixa (o mesmo para todas as notas) » @ 350,490
+titre « INSTRUMENTO » @ 277,564
+bouton « ? » @ 377,564
+onglet (curseurs) « Synth » @ 221,625
+onglet (rond relié à des points) « Plaits » @ 359,625
+onglet (barres de son) « Sample » [sélectionné] @ 505,625
+onglet (touches de piano) « Instrumentos reais » @ 719,625
+onglet (notes sur une pile) « Instrumentos » @ 963,625
+bouton « ? » @ 628,685
+texte « “Stab 1 · Sélection Techno” no teclado inteiro. » @ 381,686
+bouton (notes sur une pile) «   Biblioteca » [coupé] @ 585,731
+bouton (dossier ouvert) «   Um arquivo » [coupé] @ 1455,731
+bouton « Dó » @ 162,937
+bouton @ 192,862
+dessin « Ré 3 » [désactivé, état « Fora da escala da música »] @ 222,937
+bouton @ 251,862
+dessin « Mi 3 » [désactivé, état « Fora da escala da música »] @ 282,937
+bouton @ 342,937
+bouton @ 371,862
+dessin « Sol 3 » [désactivé, état « Fora da escala da música »] @ 402,937
+bouton @ 430,862
+dessin « Lá 3 » [désactivé, état « Fora da escala da música »] @ 462,937
+bouton @ 490,862
+dessin « Si 3 » [désactivé, état « Fora da escala da música »] @ 522,937
+bouton « Dó » @ 582,937
+bouton @ 610,862
+dessin « Ré 4 » [désactivé, état « Fora da escala da música »] @ 642,937
+bouton @ 669,862
+dessin « Mi 4 » [désactivé, état « Fora da escala da música »] @ 702,937
+bouton @ 762,937
+bouton @ 789,862
+dessin « Sol 4 » [désactivé, état « Fora da escala da música »] @ 822,937
+bouton @ 848,862
+dessin « Lá 4 » [désactivé, état « Fora da escala da música »] @ 882,937
+bouton @ 908,862
+dessin « Si 4 » [désactivé, état « Fora da escala da música »] @ 942,937
+bouton « Dó » @ 1002,937
+bouton @ 1028,862
+dessin « Ré 5 » [désactivé, état « Fora da escala da música »] @ 1062,937
+bouton @ 1087,862
+dessin « Mi 5 » [désactivé, état « Fora da escala da música »] @ 1122,937
+bouton @ 1182,937
+bouton @ 1207,862
+dessin « Sol 5 » [désactivé, état « Fora da escala da música »] @ 1242,937
+bouton @ 1266,862
+dessin « Lá 5 » [désactivé, état « Fora da escala da música »] @ 1302,937
+bouton @ 1326,862
+dessin « Si 5 » [désactivé, état « Fora da escala da música »] @ 1359,937
+bouton ● «  Gravar minha melodia » @ 1528,937
+icône (chronomètre) «  1 » @ 1713,937
+icône (horloge et flèche) [désactivé] @ 1811,937
+bouton « ? » @ 1886,937
+texte « ●  REC » @ 1692,1170
+texte « ✎  Anotar » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Modo comentários » @ 828,1170

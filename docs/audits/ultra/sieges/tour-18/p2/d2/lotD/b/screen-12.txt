@@ -1,0 +1,13 @@
+Écran 12 (1200x540)
+texte « Mach mir einen Track » @ 255,35
+icône ✕ @ 1098,48
+texte « Schritt 1: Wähl einen Stil » @ 193,69
+bouton « Ändern » @ 499,120
+texte « Dieser Song wird im Modus Pro sein. » @ 251,120
+bouton ✓ « Riddim Bass Music · 140 BPM Dubstep aufs Wesentliche reduziert: Ein Bass, der wie ein Roboter knurrt, wiederholt dieselbe kleine Phrase zwischen Pausen. Die Drums schlagen im halben Tempo: Sie fühlen sich doppelt so langsam an wie ihr Tempo. Zur Orientierung: Marshmello & Svdden Death – Sell Out (2019) » [coupé] @ 600,203
+icône ▶ [coupé] @ 117,166
+bouton (micro) « Hip-Hop 7 Stile » ⌃ [état « offen »] @ 600,305
+bouton ✓ « Trap Hip-Hop · 140 BPM Der Rap von heute, geboren in Atlanta: eine 808, die bebt, sehr schnell rollende Hi-Hats, ein schwerer Clap und eine Melodie im Loop. Zur Orientierung: Travis Scott – FE!N (2023) » @ 600,434
+icône ▶ @ 117,404
+bouton ✓ « Drill Hip-Hop · 142 BPM Die dunkle Seite von Trap, von London bis Paris: eine gleitende 808, eine versetzte Snare und hüpfende Hi-Hats. Zur Orientierung: Central Cee – Doja (2022) » [coupé] @ 600,530
+icône ▶ [coupé] @ 117,538

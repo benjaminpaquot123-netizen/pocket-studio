@@ -1,0 +1,34 @@
+Écran 30 (1200x540)
+icône ← @ 42,42
+bouton ■ @ 114,42
+texte « 0:47 / 2:58 » @ 220,31
+texte « Takt 28.3 / 104 » @ 220,56
+bouton » @ 330,42
+bouton (flèches en boucle) [sélectionné] @ 402,42
+icône (courbe) [sélectionné] @ 477,42
+icône ⇕ @ 555,42
+icône (loupe +) @ 726,42
+icône (loupe −) @ 798,42
+icône (flèches vers les coins) [sélectionné] @ 870,42
+icône (? dans un rond) @ 942,42
+icône ↶ [désactivé] @ 1014,42
+icône ↷ [désactivé] @ 1086,42
+icône (quatre coins rentrés) @ 1158,42
+texte « Teile » @ 42,107
+texte « Takte » @ 45,147
+dessin @ 741,124
+texte « Drums » @ 82,207
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 174,207
+bouton (casque) [état « aus »] @ 243,207
+texte « Lead » @ 82,291
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 174,291
+bouton (casque) [état « aus »] @ 243,291
+bouton (courbe) « Reverb-Send » @ 141,378
+texte « Gegenstimme » [coupé] @ 82,460
+bouton (haut-parleur et ondes) [coupé, allumé, état « an »] @ 174,460
+bouton (casque) [coupé, état « aus »] @ 243,460
+dessin « Timeline: 26 Durchgänge · 9 verschiedene Teile, 6 Spuren » [coupé] @ 741,322
+texte « ●  REC » @ 972,510
+texte « ✎  Notieren » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback-Modus » @ 468,510

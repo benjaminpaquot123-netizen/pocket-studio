@@ -1,0 +1,55 @@
+Écran 64 (1920x1200)
+icône (dossier ouvert) ✓ « Techno Salvo » @ 699,42
+texte « Pro » @ 1426,42
+icône ↶ @ 1498,42
+icône ↷ [désactivé] @ 1570,42
+icône ● @ 1642,42
+bouton ▶ « esta parte » @ 1716,42
+bouton ■ « a música » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 132  BPM » @ 73,114
+icône « Drop 4 comp. 131/158 » ▾ @ 249,114
+bouton (flèches en boucle) « Loop » [état « desligado »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Estrutura » [sélectionné] @ 60,193
+onglet (touches de piano) « Sons » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mais » @ 60,541
+onglet « Linha do tempo » [sélectionné] @ 233,183
+onglet « Partes » @ 391,183
+bouton » « Seguir » [sélectionné] @ 526,183
+bouton (flèches en boucle) « Loop » @ 658,183
+icône (courbe) [sélectionné] @ 760,183
+icône ⇕ @ 838,183
+icône (loupe +) @ 1596,183
+icône (loupe −) @ 1668,183
+icône (flèches vers les coins) [sélectionné] @ 1740,183
+icône (? dans un rond) @ 1812,183
+icône (quatre coins) @ 1884,183
+texte « Partes » @ 170,245
+texte « Compassos » @ 194,285
+dessin @ 1161,262
+texte « Bateria » @ 202,345
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 294,345
+bouton (casque) [état « desligado »] @ 363,345
+bouton (courbe) « Volume » @ 261,432
+texte « Baixo » @ 202,519
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 294,519
+bouton (casque) [état « desligado »] @ 363,519
+bouton (courbe) « Volume » @ 261,606
+bouton (courbe) « Filtro Corte » @ 261,696
+texte « Hoover » @ 202,783
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 294,783
+bouton (casque) [état « desligado »] @ 363,783
+bouton (courbe) « Filtro Corte » @ 261,870
+texte « Lead » @ 202,957
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 294,957
+bouton (casque) [état « desligado »] @ 363,957
+bouton (courbe) « Volume » [coupé] @ 261,1033
+dessin « Linha do tempo: 32 trechos · 13 partes diferentes, 6 faixas » [coupé] @ 1161,685
+bouton (boussole) « Guia  · A duração e a grade de 8 compassos 31 % » ⌃ [état « recolhido »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Anotar » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Modo comentários » @ 828,1170

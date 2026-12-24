@@ -1,0 +1,14 @@
+Écran 3 (540x1170)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 498,48
+texte « Étape 1 : choisis un style » @ 135,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+texte « Choisis un style : je prépare la batterie, puis les parties du morceau. Tu pourras tout changer. Touche une carte pour lire sa description, ▶ pour l'écouter. » @ 270,447
+texte « • BPM : la vitesse du morceau, en battements par minute. » @ 270,552
+bouton (lune) « Calme (Chill, Lo-fi) 6 styles » ⌄ [état « fermé »] @ 270,639
+bouton (éclair) « Techno 10 styles » ⌄ [état « fermé »] @ 270,735
+bouton (disque) « House 9 styles » ⌄ [état « fermé »] @ 270,831
+bouton (enceinte) « Bass music 7 styles » ⌄ [état « fermé »] @ 270,927
+bouton (micro) « Hip-hop 7 styles » ⌄ [état « fermé »] @ 270,1023
+bouton ♪ « Autres 4 styles » ⌄ [état « fermé »] @ 270,1119

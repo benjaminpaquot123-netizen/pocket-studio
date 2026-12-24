@@ -1,0 +1,50 @@
+Écran 108 (588x1278)
+icône (dossier ouvert) ✓ « Acid Techno 2 » @ 176,42
+bouton « Pro » @ 382,42
+icône ● @ 457,42
+bouton ▶ « dieser Teil » @ 536,42
+bouton « 138 BPM » @ 46,123
+icône « Drop Takt 15/20 » ▾ @ 190,123
+bouton (flèches en boucle) [état « aus »] @ 462,123
+bouton « ? » @ 543,123
+onglet « Timeline » @ 106,204
+onglet « Teile » [sélectionné] @ 244,204
+icône − [coupé] @ 306,237
+icône + [coupé] @ 438,237
+icône ⋮ [coupé] @ 510,237
+texte « Stück 2 · C · Drop 1 Takt  ·  Mix aus Spuren anderer Teile  ·  danach » @ 342,312
+icône ▶ @ 102,312
+icône − [désactivé] @ 270,401
+texte « 1 Takt » @ 354,382
+icône + @ 438,401
+icône ⋮ @ 510,401
+texte « F · Ende 4 Takte  ·  × 4 » @ 192,502
+icône ▶ @ 78,502
+icône − @ 306,502
+texte « × 4 » @ 372,502
+icône + @ 438,502
+icône ⋮ @ 510,502
+texte « Hinzufügen: » @ 123,587
+bouton « + A · Intro » @ 145,661
+bouton « + B · Groove » @ 378,661
+bouton « + C · Drop » @ 147,753
+bouton « + D · Break » @ 372,753
+bouton « + E · Build-up » @ 169,845
+bouton « + F · Ende » @ 410,845
+bouton « + G · Fill » [coupé] @ 133,928
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 24 % » ⌃ [état « eingeklappt »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » [désactivé] @ 147,1062
+icône ↷ « Wiederholen » [désactivé] @ 246,1062
+bouton ■ « der Song » @ 342,1062
+texte « 138 Tempo » @ 438,1062
+icône (trois points reliés) « Teilen » @ 534,1062
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 340,1248
+texte « ✎  Notieren » @ 446,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 152,1248

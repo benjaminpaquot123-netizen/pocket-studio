@@ -1,0 +1,98 @@
+Écran 19 (1920x1200)
+icône (dossier ouvert) ✓ « Techno Salvo » @ 628,42
+texte « Pro » @ 1284,42
+bouton « C · Drop » ▾ @ 1391,42
+icône ↶ @ 1498,42
+icône ↷ [désactivé] @ 1570,42
+icône ● @ 1642,42
+bouton ■ « esta parte » @ 1716,42
+bouton ▶ « a música » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 132  BPM » @ 73,114
+icône (flèches en boucle) « Drop em loop comp. 2/8 » ▾ @ 263,114
+bouton (flèches en boucle) « Loop » [allumé, état « ligado »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Estrutura » @ 60,193
+onglet (touches de piano) « Sons » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mais » @ 60,541
+onglet « Bateria 16 pads » [sélectionné] @ 197,180
+onglet « Voz Microfone » @ 348,180
+onglet « Remix Separar » @ 500,180
+bouton « Baixo Sub 1 · Seleção Techno » @ 695,180
+bouton « Stabs Stab 1 · Seleção Techno » @ 944,180
+bouton « Lead filtrado » @ 1132,180
+bouton « Riser Synth » @ 1251,180
+bouton « Sub drop puro » @ 1381,180
+bouton + «  Faixa » @ 1539,180
+image (flèches en boucle) @ 150,237
+texte « Parte: C · Drop » @ 245,237
+texte « Ela fica em loop enquanto você edita. ⟳ Loop, lá em cima, para voltar à música. » @ 502,265
+bouton « Kick de estúdio FX » @ 243,381
+bouton « Kick 2 » @ 463,381
+bouton « Caixa » @ 684,381
+bouton « Kick 3 FX » @ 905,381
+bouton « Clap 1 FX » @ 243,547
+bouton « Hi-hat 2 E 30 » @ 463,547
+bouton « Hi-hat aberto 2 D 30 » @ 684,547
+bouton « Tom grave » @ 905,547
+bouton « Tom médio D 45 » @ 243,713
+bouton « Tom agudo » @ 463,713
+bouton « Percu 1 FX D 50 » @ 684,713
+bouton « Cowbell » @ 905,713
+bouton « Prato D 40 » @ 243,879
+bouton « Shaker E 50 » @ 463,879
+bouton « Conga » @ 684,879
+bouton « Zap » @ 905,879
+texte « Os pads soam, os quadrados guardam as batidas. Toque e segure: trocar o som. E 30, D 45: o som do pad fica à esquerda ou à direita. FX: o pad tem efeitos próprios. » @ 713,1009
+bouton « Kit: Personalizado » ▾ @ 270,1009
+bouton (horloge et flèche) «  Guardar o que acabei de tocar » [désactivé, coupé] @ 820,1065
+titre « PASSOS: KICK DE ESTÚDIO · DROP » @ 1277,362
+bouton « ? » @ 1480,362
+bouton « Todos os pads » @ 1778,363
+bouton « ? » @ 1181,447
+texte « ◀ » @ 1248,447
+bouton « 1 » @ 1329,447
+bouton « 2 » [sélectionné] @ 1410,447
+bouton « 3 » @ 1491,447
+bouton « 4 » @ 1572,447
+texte « ▶ » @ 1653,447
+bouton « Seguir » [sélectionné] @ 1756,447
+texte « Compasso » @ 1106,448
+bouton « 1 » [état « batida, intensidade 100% »] @ 1101,555
+bouton [état « vazio »] @ 1205,556
+bouton [état « vazio »] @ 1309,556
+bouton [état « vazio »] @ 1413,556
+bouton « 2 » [allumé, état « batida, intensidade 98% »] @ 1517,556
+bouton [état « vazio »] @ 1621,556
+bouton [état « vazio »] @ 1725,556
+bouton [état « vazio »] @ 1829,556
+bouton « 3 » [état « batida, intensidade 98% »] @ 1101,684
+bouton [état « vazio »] @ 1205,685
+bouton [état « vazio »] @ 1309,685
+bouton [état « vazio »] @ 1413,685
+bouton « 4 » [état « batida, intensidade 100% »] @ 1517,685
+bouton [état « vazio »] @ 1621,685
+bouton [état « vazio »] @ 1725,685
+bouton [état « vazio »] @ 1829,685
+bouton « Batidas » [sélectionné] @ 1116,795
+bouton « Rufos » @ 1240,795
+bouton « Pan » @ 1345,795
+bouton « Altura » @ 1451,795
+bouton « Intensidade » @ 1598,795
+texte « tudo » @ 1186,879
+texte « 1/2 » @ 1261,879
+texte « 1/4 » @ 1336,879
+texte « ⇠ » @ 1555,879
+texte « ⇢ » @ 1630,879
+texte « Limpar » @ 1717,879
+texte « Preencher » @ 1100,879
+texte « Deslocamento » @ 1450,879
+texte « Limpar · Compasso 2 » @ 1174,951
+texte « Toque num quadrado para adicionar uma batida, deslize o dedo para pintar várias. Toque e segure uma batida: intensidade e rufos (×2 a ×8). » @ 1465,1026
+bouton (boussole) « Guia  · O kick: som, padrão, onde ele toca 29 % » ⌃ [état « recolhido »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Anotar » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Modo comentários » @ 828,1170

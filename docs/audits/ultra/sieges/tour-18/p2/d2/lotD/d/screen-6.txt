@@ -1,0 +1,10 @@
+Écran 6 (1200x540)
+texte « Zrób mi utwór » @ 195,35
+icône ✕ @ 1098,48
+texte « Krok 1: wybierz styl » @ 173,69
+bouton « Zmień » @ 465,120
+texte « Ten utwór będzie w trybie Prosty. » @ 237,120
+bouton (disque) « House style: 9 » ⌄ [état « zamknięte »] @ 600,204
+bouton (enceinte) « Bass music style: 7 » ⌄ [état « zamknięte »] @ 600,300
+bouton (micro) « Hip-hop style: 7 » ⌄ [état « zamknięte »] @ 600,396
+bouton ♪ « Inne style: 4 » ⌃ [état « otwarte »] @ 600,492

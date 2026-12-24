@@ -1,0 +1,44 @@
+Écran 101 (1200x540)
+icône (dossier ouvert) ✓ « Jersey Club Gespeichert » @ 339,42
+texte « Pro » @ 705,42
+icône ↶ @ 777,42
+icône ↷ @ 849,42
+icône ● @ 921,42
+bouton ▶ « dieser Teil » @ 996,42
+bouton ▶ « der Song » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 140  BPM » @ 73,114
+icône « Refrain 3 Takt 42/104 » ▾ @ 232,114
+bouton (flèches en boucle) « Loop » [état « aus »] @ 1052,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 60,180
+onglet (touches de piano) « Sounds » @ 60,240
+onglet (curseurs) « Mix » @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « Mehr » ⋮ [coupé] @ 60,396
+onglet « Timeline » [sélectionné] @ 199,183
+onglet « Teile » @ 314,183
+bouton » [sélectionné] @ 406,183
+bouton (flèches en boucle) @ 478,183
+icône (courbe) [sélectionné] @ 553,183
+icône ⇕ @ 631,183
+icône (loupe +) @ 876,183
+icône (loupe −) @ 948,183
+icône (flèches vers les coins) @ 1020,183
+icône (? dans un rond) @ 1092,183
+icône (quatre coins) @ 1164,183
+texte « Teile » @ 162,245
+texte « Takte » @ 165,285
+dessin @ 801,262
+texte « Drums » @ 202,345
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 294,345
+bouton (casque) [état « aus »] @ 363,345
+texte « Lead » [coupé] @ 202,406
+bouton (haut-parleur et ondes) [coupé, allumé, état « an »] @ 294,406
+bouton (casque) [coupé, état « aus »] @ 363,406
+dessin « Timeline: 27 Durchgänge · 9 verschiedene Teile, 6 Spuren » [coupé] @ 801,355
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 33 % » ⌃ [état « eingeklappt »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  Notieren » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback-Modus » @ 468,510

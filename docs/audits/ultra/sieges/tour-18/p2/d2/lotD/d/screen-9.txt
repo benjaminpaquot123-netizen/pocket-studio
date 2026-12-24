@@ -1,0 +1,11 @@
+Écran 9 (1200x540)
+texte « Zrób mi utwór » @ 195,35
+icône ✕ @ 1098,48
+texte « Krok 1: wybierz styl » @ 173,69
+bouton « Zmień » @ 465,120
+texte « Ten utwór będzie w trybie Prosty. » @ 237,120
+bouton « Afrobeats 105 BPM Pop z Nigerii i Ghany: gładki, taneczny groove, perkusjonalia, które sobie odpowiadają, i słoneczne melodie. Dla porównania: Rema & Selena Gomez – Calm Down (2022) » [coupé] @ 600,189
+bouton « Synthwave 105 BPM Brzmienie lat 80. znowu w modzie (Stranger Things, Blinding Lights): ogromny werbel z echem, bas pulsujący bez przerwy i nuty syntezatora krążące w pętli. Dla porównania: • The Weeknd – Blinding Lights (2019) • Kavinsky – Nightcall (2010) • Kyle Dixon & Michael Stein – Stranger Things (générique) (2016) • The Midnight – Shadows (2017) • FM-84 – Running in the Night (2016) • College & Electric Youth – A Real Hero (2010) » [coupé] @ 600,387
+icône ▶ @ 117,279
+bouton ▶ «  Utwórz i posłuchaj » @ 628,393
+bouton « Wybierz ten styl i dalej » @ 628,477

@@ -1,0 +1,99 @@
+Écran 52 (1920x1200)
+icône (dossier ouvert) ✓ « Techno Salvo » @ 699,42
+texte « Pro » @ 1426,42
+icône ↶ @ 1498,42
+icône ↷ [désactivé] @ 1570,42
+icône ● @ 1642,42
+bouton ▶ « esta parte » @ 1716,42
+bouton ■ « a música » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 132  BPM » @ 73,114
+icône « Drop 4 comp. 118/165 » ▾ @ 249,114
+bouton (flèches en boucle) « Loop » [état « desligado »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Estrutura » [sélectionné] @ 60,193
+onglet (touches de piano) « Sons » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mais » @ 60,541
+onglet « Linha do tempo » @ 245,186
+onglet « Partes » [sélectionné] @ 403,186
+icône ▶ @ 222,255
+texte « Trecho 6 · K · Drop 3 1 comp.  ·  mistura de faixas de outras partes » @ 466,255
+icône − [désactivé] @ 711,253
+icône + @ 879,253
+icône ⋮ @ 951,253
+texte « 1 comp. » @ 795,253
+icône ▶ @ 222,349
+texte « Trecho 7 · J · Drop 2 1 comp.  ·  mistura de faixas de outras partes » @ 466,349
+icône − [désactivé] @ 711,349
+icône + @ 879,349
+icône ⋮ @ 951,349
+texte « 1 comp. » @ 795,349
+icône ▶ @ 198,445
+texte « D · Break 16 comp.  ·  Ver os pedaços (3) » @ 538,445
+icône ⌄ @ 879,445
+icône ⋮ @ 951,445
+icône ▶ @ 198,541
+texte « H · Subida 8 comp.  ·  Ver os pedaços (2) » @ 538,541
+icône ⌄ @ 879,541
+icône ⋮ @ 951,541
+icône ▶ @ 198,637
+texte « C · Drop 32 comp.  ·  Esconder os pedaços (8)  ·  tocando » @ 574,637
+icône ⌃ @ 951,637
+icône ▶ @ 222,733
+texte « Trecho 1 · C · Drop 7 comp. » @ 466,733
+icône − @ 711,733
+icône + @ 879,733
+icône ⋮ @ 951,733
+texte « 7 comp. » @ 795,733
+icône ▶ @ 222,829
+texte « Trecho 2 · C · Drop 1 comp.  ·  mistura de faixas de outras partes » @ 466,829
+icône − [désactivé] @ 711,829
+icône + @ 879,829
+icône ⋮ @ 951,829
+texte « 1 comp. » @ 795,829
+icône ▶ @ 222,925
+texte « Trecho 3 · L · Drop 4 7 comp.  ·  tocando » @ 466,925
+icône − @ 711,925
+icône + @ 879,925
+icône ⋮ @ 951,925
+texte « 7 comp. » @ 795,925
+icône ▶ @ 222,1021
+texte « Trecho 4 · L · Drop 4 1 comp.  ·  mistura de faixas de outras partes  ·  em seguida » @ 466,1021
+icône − [désactivé] @ 711,1021
+icône + @ 879,1021
+icône ⋮ @ 951,1021
+texte « 1 comp. » @ 795,1021
+titre « BLOCOS » @ 1140,279
+bouton « ? » @ 1205,279
+texte « Toque num bloco: ele assume no próximo compasso. » @ 1294,326
+texte « Mostrar: » @ 1095,388
+bouton « 8 » [désactivé] @ 1182,388
+bouton « 16 » [désactivé] @ 1263,388
+bouton « 24 » [sélectionné] @ 1346,388
+bouton « A Intro 8 comp. » @ 1152,499
+bouton « B Groove 8 comp. » @ 1361,499
+bouton « C Drop 8 comp. » @ 1570,499
+bouton « D Break 8 comp. » @ 1779,499
+bouton « E Intro 2 8 comp. » @ 1152,637
+bouton « F Intro 3 8 comp. » @ 1361,637
+bouton « G Groove 2 8 comp. » @ 1570,637
+bouton « H Subida 4 comp. » @ 1779,637
+bouton « I Subida 2 4 comp. » @ 1152,775
+bouton « J Drop 2 8 comp. » @ 1361,775
+bouton « K Drop 3 8 comp. » @ 1570,775
+bouton « L Drop 4 em seguida » @ 1779,775
+bouton « M Fim 8 comp. » @ 1152,913
+bouton « N Virada 1 comp. » @ 1361,913
+bouton « O Virada 1 comp. » @ 1570,913
+bouton « P Virada 1 comp. » @ 1779,913
+bouton « Q Virada 1 comp. » [coupé] @ 1152,1028
+bouton « R Virada 1 comp. » [coupé] @ 1361,1028
+bouton « S Virada 1 comp. » [coupé] @ 1570,1028
+bouton « T Virada 1 comp. » [coupé] @ 1779,1028
+bouton (boussole) « Guia  · A duração e a grade de 8 compassos 29 % » ⌃ [état « recolhido »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Anotar » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Modo comentários » @ 828,1170

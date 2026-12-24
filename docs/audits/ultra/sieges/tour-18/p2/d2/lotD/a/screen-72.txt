@@ -1,0 +1,4 @@
+Écran 72 (588x1278)
+texte « XY-pad » @ 103,543
+texte « Een vlak waarop je je vinger laat glijden: het regelt twee macro's tegelijk, één per richting. » @ 294,621
+texte « Begrepen » @ 484,723

@@ -1,0 +1,14 @@
+Écran 78 (1200x540)
+dessin @ 600,80
+icône ✕ @ 1014,152
+texte « Bereit zum Teilen? » @ 258,152
+bouton « ↓ Weiter unten » @ 882,152
+champ « Name » contenu « Jersey Club » @ 600,255
+icône ✕ @ 1014,262
+texte « 2:58 » @ 186,342
+texte « 27 Durchgänge · 9 verschiedene Teile » @ 424,347
+bouton ■ «  Stoppen » @ 954,377
+texte « Lautstärke: −8,5, die übliche Lautstärke deines Stils » @ 498,375
+texte « Details » @ 760,411
+bouton « ? » @ 825,410
+interrupteur « Song auch umbenennen » [non coché] @ 600,486

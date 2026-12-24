@@ -1,0 +1,23 @@
+Écran 24 (1200x540)
+dessin @ 600,36
+bouton (haut-parleur et une onde) « Fade-out » [coupé] @ 369,75
+bouton (drapeau) « Ende hinzufügen » [coupé] @ 831,75
+texte « Energie: 3 » @ 195,108
+bouton « 1 · Pads » @ 207,174
+bouton « 2 · + Bass » @ 355,174
+bouton « 3 · + Drums » [sélectionné] @ 522,174
+bouton « 4 · Vollgas » @ 694,174
+texte « Länge » @ 175,240
+champ « Takte » contenu « 7 » @ 484,319
+icône ✕ @ 531,326
+icône − @ 180,319
+icône + @ 261,319
+texte « ×2 » @ 349,319
+texte « OK » [désactivé] @ 619,319
+texte « Teil » @ 162,398
+icône (crayon) « Umbenennen » @ 247,464
+icône ↑ « Nach oben » @ 447,464
+icône ↓ « Nach unten » @ 638,464
+icône (deux feuilles) « Duplizieren » @ 832,464
+icône + « Danach einfügen » [coupé] @ 266,520
+icône (poubelle) « Entfernen » [coupé] @ 480,520

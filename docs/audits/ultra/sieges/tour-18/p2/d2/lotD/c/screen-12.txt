@@ -1,0 +1,109 @@
+Écran 12 (1920x1200)
+icône (dossier ouvert) ✓ « Techno Salvo » @ 699,42
+texte « Pro » @ 1426,42
+icône ↶ @ 1498,42
+icône ↷ [désactivé] @ 1570,42
+icône ● @ 1642,42
+bouton ▶ « esta parte » @ 1716,42
+bouton ■ « a música » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 132  BPM » @ 73,114
+icône « Drop comp. 66/175 » ▾ @ 242,114
+bouton (flèches en boucle) « Loop » [état « desligado »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Estrutura » [sélectionné] @ 60,193
+onglet (touches de piano) « Sons » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mais » @ 60,541
+onglet « Linha do tempo » @ 245,186
+onglet « Partes » [sélectionné] @ 403,186
+bouton « Acordes da música E · Intro 2, F · Intro 3, A · Intro, M · Fim Fá m  Fá m  Fá m  Fá m  Fá m  Fá m  Fá m  Fá m G · Groove 2, B · Groove, C · Drop, J · Drop 2, K · Drop 3, L · Drop 4 Fá m  Fá m  Fá m  Sol♭  Fá m  Fá m  Fá m  Sol♭ H · Subida, I · Subida 2 Fá m  Fá m  Fá m  Sol♭ D · Break Fá m  Fá m  Fá m  Sol♭  Mi♭ m  Mi♭ m  Fá m  Sol♭ Toque para mudar os acordes da música inteira. » [coupé] @ 409,282
+icône ▶ @ 198,402
+texte « A · Intro 32 comp.  ·  Ver os pedaços (4) » @ 373,402
+icône ⌄ @ 549,402
+icône ⋮ @ 621,402
+icône ▶ @ 198,498
+texte « B · Groove 24 comp.  ·  Ver os pedaços (5) » @ 373,498
+icône ⌄ @ 549,498
+icône ⋮ @ 621,498
+icône ▶ @ 198,594
+texte « H · Subida 8 comp.  ·  Ver os pedaços (2) » @ 373,594
+icône ⌄ @ 549,594
+icône ⋮ @ 621,594
+icône ▶ @ 198,690
+texte « C · Drop 31 comp.  ·  Esconder os pedaços (8)  ·  tocando » @ 409,690
+icône ⌃ @ 621,690
+icône ▶ @ 222,786
+texte « Trecho 1 · C · Drop 6 comp.  ·  tocando » @ 457,786
+icône − @ 381,864
+texte « 6 comp. » @ 465,840
+icône + @ 549,864
+icône ⋮ @ 621,864
+icône ▶ @ 222,954
+texte « Trecho 2 · C · Drop 1 comp.  ·  mistura de faixas de outras partes  ·  em seguida » @ 457,954
+icône − [désactivé] @ 381,1032
+texte « 1 comp. » @ 465,1008
+icône + @ 549,1032
+icône ⋮ @ 621,1032
+icône ▶ [coupé] @ 222,1110
+texte « Trecho 3 · J · Drop 2 7 comp. » [coupé] @ 457,1110
+titre « BLOCOS » @ 810,279
+bouton « ? » @ 875,279
+texte « Toque num bloco: ele assume no próximo compasso. » @ 964,326
+texte « Mostrar: » @ 765,388
+bouton « 8 » [désactivé] @ 852,388
+bouton « 16 » [désactivé] @ 933,388
+bouton « 24 » [sélectionné] @ 1016,388
+bouton « A Intro 8 comp. » @ 780,483
+bouton « B Groove 8 comp. » @ 906,484
+bouton « C Drop em seguida » @ 1033,484
+bouton « D Break 8 comp. » @ 1160,484
+bouton « E Intro 2 8 comp. » @ 780,591
+bouton « F Intro 3 8 comp. » @ 906,592
+bouton « G Groove 2 8 comp. » @ 1033,592
+bouton « H Subida 4 comp. » @ 1160,592
+bouton « I Subida 2 4 comp. » @ 780,699
+bouton « J Drop 2 8 comp. » @ 906,700
+bouton « K Drop 3 8 comp. » @ 1033,700
+bouton « L Drop 4 8 comp. » @ 1160,700
+bouton « M Fim 8 comp. » @ 780,807
+bouton « N Virada 1 comp. » @ 906,808
+bouton « O Virada 1 comp. » @ 1033,808
+bouton « P Virada 1 comp. » @ 1160,808
+bouton « Q Virada 1 comp. » @ 780,915
+bouton « R Virada 1 comp. » @ 906,916
+bouton « S Virada 1 comp. » @ 1033,916
+bouton « T Virada 1 comp. » @ 1160,916
+bouton « U Virada 1 comp. » @ 780,1023
+bouton « V vazio » @ 906,1024
+bouton « W vazio » @ 1033,1024
+bouton « X vazio » @ 1160,1024
+bouton (crayon) « Renomear » [coupé] @ 780,1112
+bouton + « Nova » [coupé] @ 906,1112
+bouton (deux feuilles) « Duplicar » [coupé] @ 1033,1112
+bouton (poubelle et traits) « Limpar » [coupé] @ 1160,1112
+bouton (boussole) « Guia  · A duração e a grade de 8 compassos 26 % » ⌄ [état « aberto »] @ 1590,180
+texte « CAPÍTULO 0 · A MOLDURA » @ 1590,258
+texte « A duração e a grade de 8 compassos » @ 1590,324
+texte « Tudo muda de 8 em 8 compassos (4, 8, 16, 32): o ouvido sente cada nova parte chegando. Sair da grade tem que ser de propósito. » @ 1590,423
+texte « → » @ 1321,504
+texte « Sua vez: toque em “Guardar”. » @ 1514,501
+bouton « Guardar » @ 1590,576
+texte « O que está lá já soa certo: não mexemos. » @ 1495,631
+texte « ABRIR A TELA DO AJUSTE » @ 1429,675
+texte « ↗ Ver as partes » @ 1590,735
+texte « A palavra: Compasso Um grupo de 4 tempos: “1, 2, 3, 4”. O prato marca o começo de cada compasso. » @ 1626,834
+icône ▶ @ 1338,834
+bouton « Mais tarde » @ 1374,939
+bouton « Pular » @ 1500,939
+bouton « Saiba mais » @ 1630,939
+bouton « Não sugerir mais » @ 1408,1014
+texte « ↓ Mais abaixo » @ 1590,1110
+bouton ✓ @ 489,42
+texte « Desfazer » @ 889,42
+texte « Feito: nova duração para C · Drop » @ 447,42
+texte « ●  REC » @ 1692,1170
+texte « ✎  Anotar » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Modo comentários » @ 828,1170

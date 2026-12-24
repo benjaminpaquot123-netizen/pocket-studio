@@ -1,0 +1,98 @@
+Écran 79 (1920x1200)
+icône (dossier ouvert) ✓ « Techno Salvo » @ 699,42
+texte « Pro » @ 1426,42
+icône ↶ @ 1498,42
+icône ↷ [désactivé] @ 1570,42
+icône ● @ 1642,42
+bouton ■ « esta parte » @ 1716,42
+bouton ▶ « a música » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 132  BPM » @ 73,114
+icône (flèches en boucle) « Groove em loop comp. 1/8 » ▾ @ 263,114
+bouton (flèches en boucle) « Loop » [allumé, état « ligado »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Estrutura » [sélectionné] @ 60,193
+onglet (touches de piano) « Sons » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mais » @ 60,541
+onglet « Linha do tempo » @ 245,186
+onglet « Partes » [sélectionné] @ 403,186
+bouton « Acordes da música E · Intro 2, F · Intro 3, A · Intro, M · Fim Fá m  Fá m  Fá m  Fá m  Fá m  Fá m  Fá m  Fá m G · Groove 2, B · Groove, V · Groove 3, C · Drop, J · Drop 2, K · Drop 3, L · Drop 4 Fá m  Fá m  Fá m  Sol♭  Fá m  Fá m  Fá m  Sol♭ H · Subida, I · Subida 2 Fá m  Fá m  Fá m  Sol♭ D · Break Fá m  Fá m  Fá m  Fá m  Mi♭ m  Mi♭ m  Fá m  Fá m Toque para mudar os acordes da música inteira. » [coupé] @ 574,243
+icône ▶ @ 198,325
+texte « A · Intro 32 comp.  ·  Ver os pedaços (4) » @ 538,325
+icône ⌄ @ 879,325
+icône ⋮ @ 951,325
+icône ▶ @ 198,421
+texte « B · Groove 24 comp.  ·  Esconder os pedaços (5) » @ 574,421
+icône ⌃ @ 951,421
+icône ▶ @ 222,517
+texte « Trecho 1 · G · Groove 2 7 comp. » @ 466,517
+icône − @ 711,517
+icône + @ 879,517
+icône ⋮ @ 951,517
+texte « 7 comp. » @ 795,517
+icône ▶ @ 222,613
+texte « Trecho 2 · G · Groove 2 1 comp.  ·  mistura de faixas de outras partes » @ 466,613
+icône − [désactivé] @ 711,613
+icône + @ 879,613
+icône ⋮ @ 951,613
+texte « 1 comp. » @ 795,613
+icône ▶ @ 222,709
+texte « Trecho 3 · B · Groove 7 comp. » @ 466,709
+icône − @ 711,709
+icône + @ 879,709
+icône ⋮ @ 951,709
+texte « 7 comp. » @ 795,709
+icône ▶ @ 222,805
+texte « Trecho 4 · B · Groove 1 comp.  ·  mistura de faixas de outras partes » @ 466,805
+icône − [désactivé] @ 711,805
+icône + @ 879,805
+icône ⋮ @ 951,805
+texte « 1 comp. » @ 795,805
+icône ▶ @ 222,901
+texte « Trecho 5 · V · Groove 3 8 comp.  ·  mistura de faixas de outras partes » @ 466,901
+icône − @ 711,901
+icône + @ 879,901
+icône ⋮ @ 951,901
+texte « 8 comp. » @ 795,901
+icône ▶ @ 198,997
+texte « H · Subida 8 comp.  ·  Ver os pedaços (2) » @ 538,997
+icône ⌄ @ 879,997
+icône ⋮ @ 951,997
+icône ▶ [coupé] @ 198,1059
+texte « C · Drop 21 comp.  ·  Ver os pedaços (7) » [coupé] @ 538,1059
+icône ⌄ [coupé] @ 879,1065
+icône ⋮ [coupé] @ 951,1065
+titre « BLOCOS » @ 1140,279
+bouton « ? » @ 1205,279
+texte « Toque num bloco: ele assume no próximo compasso. » @ 1294,326
+texte « Mostrar: » @ 1095,388
+bouton « 8 » [désactivé] @ 1182,388
+bouton « 16 » [désactivé] @ 1263,388
+bouton « 24 » [sélectionné] @ 1346,388
+bouton « A Intro 8 comp. » @ 1152,499
+bouton « B Groove 8 comp. » @ 1361,499
+bouton « C Drop 8 comp. » @ 1570,499
+bouton « D Break 8 comp. » @ 1779,499
+bouton « E Intro 2 8 comp. » @ 1152,637
+bouton « F Intro 3 8 comp. » @ 1361,637
+bouton « G Groove 2 8 comp. » @ 1570,637
+bouton « H Subida 4 comp. » @ 1779,637
+bouton « I Subida 2 4 comp. » @ 1152,775
+bouton « J Drop 2 8 comp. » @ 1361,775
+bouton « K Drop 3 8 comp. » @ 1570,775
+bouton « L Drop 4 8 comp. » @ 1779,775
+bouton « M Fim 8 comp. » @ 1152,913
+bouton « N Virada 1 comp. » @ 1361,913
+bouton « O Virada 1 comp. » @ 1570,913
+bouton « P Virada 1 comp. » @ 1779,913
+bouton « Q Virada 1 comp. » [coupé] @ 1152,1028
+bouton « R Virada 1 comp. » [coupé] @ 1361,1028
+bouton « S Virada 1 comp. » [coupé] @ 1570,1028
+bouton « T Virada 1 comp. » [coupé] @ 1779,1028
+bouton (boussole) « Guia  · A duração e a grade de 8 compassos 31 % » ⌃ [état « recolhido »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Anotar » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Modo comentários » @ 828,1170

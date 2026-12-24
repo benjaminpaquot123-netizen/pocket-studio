@@ -1,0 +1,28 @@
+Écran 10 (540x1170)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 498,48
+texte « Étape 3 sur 10 · Neurofunk » @ 143,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Créer tout de suite avec les choix conseillés » @ 270,234
+titre « KICK (GROSSE CAISSE) » @ 136,354
+texte « Utiliser cette ligne » @ 325,354
+bouton [allumé] @ 459,354
+texte « La fondation du morceau : le battement de cœur grave que tout le monde suit en tapant du pied. » @ 270,456
+texte « En Neurofunk : « Two-step » serré (un coup sur le 1, un juste après le 3) ; dans la deuxième mesure, un coup arrive plus tôt, juste avant le 3, pour surprendre. » @ 270,582
+texte « • Two-step : le nom de ce rythme de batterie, deux coups par mesure. » @ 270,681
+texte « • Mesure : un tour du rythme, quatre temps ; on compte « 1, 2, 3, 4 ». » @ 270,738
+texte « 1 » @ 69,809
+texte « 2 » @ 124,809
+texte « 3 » @ 180,809
+texte « 4 » @ 236,809
+texte « 1 » @ 303,809
+texte « 2 » @ 358,809
+texte « 3 » @ 414,809
+texte « 4 » @ 470,809
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 270,860
+texte « Joue dans Intro et Drop » @ 165,914
+titre « CHOISIS LE SON » @ 134,1031
+bouton ▶ «   Avec le rythme » @ 362,1031
+bouton « Retour » @ 139,1116
+bouton « Suivant » @ 400,1116

@@ -1,0 +1,68 @@
+Écran 39 (1200x540)
+onglet (ligne brisée et points) « Struktura » @ 60,49
+onglet (touches de piano) « Dźwięki » @ 60,136
+onglet (curseurs) « Miks » @ 60,223
+onglet (neuf points) « Live » [sélectionné] @ 60,310
+onglet ⋮ « Więcej » @ 60,397
+icône ← @ 162,36
+bouton ▶ @ 316,36
+icône − @ 613,36
+texte « 105 BPM » @ 685,36
+icône + @ 757,36
+texte « ■ Zatrzymany » @ 1059,36
+texte « REC » @ 1152,36
+titre « Klocki » @ 239,36
+texte « Zwrotka takt 5/84 » [désactivé] @ 201,102
+bouton « ? » @ 1155,102
+bouton « Nowa wersja » @ 648,177
+bouton « Dodaj za nią » [coupé] @ 796,177
+texte « Nagranie: » @ 512,177
+icône − @ 980,177
+icône + @ 1068,177
+texte « Pola » @ 920,177
+texte « 8 » @ 1024,177
+bouton « Start w rytmie: 2 takty » @ 264,177
+bouton « ? » @ 418,177
+texte « Perkusja » @ 326,241
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 326,277
+texte « Acid 303 » @ 468,241
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 468,277
+texte « Bas » @ 610,241
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 610,277
+texte « Akordy » @ 752,241
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 752,277
+texte « Lead » @ 894,241
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 894,277
+texte « Riser » @ 1036,241
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 1036,277
+bouton « ? » @ 192,261
+bouton « A Intro » @ 192,339
+dessin @ 326,339
+dessin « Acid 303 · A · Intro · pusty » @ 468,339
+dessin @ 610,339
+dessin @ 752,339
+dessin @ 894,339
+dessin @ 1036,339
+bouton « B Zwrotka » [coupé] @ 192,387
+dessin [coupé] @ 326,387
+dessin « Acid 303 · B · Zwrotka · pusty » [coupé] @ 468,387
+dessin [coupé] @ 610,387
+dessin [coupé] @ 752,387
+dessin [coupé] @ 894,387
+dessin [coupé] @ 1036,387
+bouton « ■ Wszystko » @ 192,438
+bouton « ■ » @ 326,438
+bouton « ■ » @ 468,438
+bouton « ■ » @ 610,438
+bouton « ■ » @ 752,438
+bouton « ■ » @ 894,438
+bouton « ■ » @ 1036,438
+icône (quatre coins) @ 1158,174
+texte « Pady » @ 1158,247
+texte « Efekty » @ 1158,313
+texte « Nuty » @ 1158,379
+texte « Acid 303 » @ 1158,445
+texte « ●  REC » @ 972,510
+texte « ✎  Zanotuj » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Tryb uwag » @ 468,510

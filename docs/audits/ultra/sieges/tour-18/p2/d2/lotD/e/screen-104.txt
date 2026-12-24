@@ -1,0 +1,51 @@
+Écran 104 (588x1278)
+icône (dossier ouvert) ✓ « Acid Techno 2 Gespeichert » @ 137,42
+bouton « Pro » @ 304,42
+bouton « E » ▾ @ 382,42
+icône ● @ 457,42
+bouton ▶ « dieser Teil » @ 536,42
+bouton « 138 BPM » @ 46,123
+icône « Build-up Takt 6/20 » ▾ @ 181,123
+bouton (flèches en boucle) [état « aus »] @ 462,123
+bouton « ? » @ 543,123
+onglet « Drums 16 Pads » @ 87,204
+onglet « Acid 303 Acid-Loop » [sélectionné] @ 264,204
+onglet « Vocals Mikrofon » @ 448,204
+onglet « Remix Trennen » [coupé] @ 553,204
+image → @ 577,205
+texte « Teil: E · Build-up » @ 132,273
+texte « Der Song läuft: Tippe auf das Raster und dieser Teil bleibt im Loop unter deinen Fingern. » @ 294,348
+bouton « Squelchy Säge · spitz » (vagues) (dents de scie) [coupé, sélectionné] @ 294,411
+bouton (vagues) (créneaux) « Da Funk Rechteck » @ 294,474
+icône ☆ @ 498,474
+bouton (dé) « Zufällig » @ 165,587
+bouton ★ « Diesen Sound behalten » @ 423,587
+texte « „Diesen Sound behalten“ legt ihn in deine Favoriten, für alle deine Projekte. » @ 294,688
+texte « Nimm deine Reglerbewegungen beim Abspielen auf. » @ 422,790
+bouton ● « Aufnehmen » @ 164,790
+curseur [état « 25 », à 25 %, poignée @ 86,889] @ 92,889
+texte « Cutoff » [coupé] @ 92,938
+curseur [état « 85 », à 85 %, poignée @ 201,889] @ 193,889
+texte « Reso. » [coupé] @ 193,938
+curseur [état « 75 », à 75 %, poignée @ 300,889] @ 294,889
+texte « Hüllk. » [coupé] @ 293,938
+curseur [état « 25 », à 25 %, poignée @ 389,889] @ 395,889
+texte « Decay » [coupé] @ 395,938
+curseur [état « 80 », à 80 %, poignée @ 503,889] @ 496,889
+texte « Akzent » [coupé] @ 496,938
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 24 % » ⌃ [état « eingeklappt »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » [désactivé] @ 147,1062
+icône ↷ « Wiederholen » [désactivé] @ 246,1062
+bouton ■ « der Song » @ 342,1062
+texte « 138 Tempo » @ 438,1062
+icône (trois points reliés) « Teilen » @ 534,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 340,1248
+texte « ✎  Notieren » @ 446,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 152,1248

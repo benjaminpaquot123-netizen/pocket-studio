@@ -1,0 +1,106 @@
+Écran 18 (1920x1200)
+icône (dossier ouvert) ✓ « Techno Salvo » @ 699,42
+texte « Pro » @ 1426,42
+icône ↶ @ 1498,42
+icône ↷ [désactivé] @ 1570,42
+icône ● @ 1642,42
+bouton ■ « esta parte » @ 1716,42
+bouton ▶ « a música » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 132  BPM » @ 73,114
+icône (flèches en boucle) « Drop em loop comp. 1/8 » ▾ @ 263,114
+bouton (flèches en boucle) « Loop » [allumé, état « ligado »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Estrutura » [sélectionné] @ 60,193
+onglet (touches de piano) « Sons » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mais » @ 60,541
+onglet « Linha do tempo » @ 245,186
+onglet « Partes » [sélectionné] @ 403,186
+bouton « Acordes da música E · Intro 2, F · Intro 3, A · Intro, M · Fim Fá m  Fá m  Fá m  Fá m  Fá m  Fá m  Fá m  Fá m G · Groove 2, B · Groove, C · Drop, J · Drop 2, K · Drop 3, L · Drop 4 Fá m  Fá m  Fá m  Sol♭  Fá m  Fá m  Fá m  Sol♭ H · Subida, I · Subida 2 Fá m  Fá m  Fá m  Sol♭ D · Break Fá m  Fá m  Fá m  Sol♭  Mi♭ m  Mi♭ m  Fá m  Sol♭ Toque para mudar os acordes da música inteira. » [coupé] @ 409,278
+icône ▶ @ 198,394
+texte « A · Intro 32 comp.  ·  Ver os pedaços (4) » @ 373,394
+icône ⌄ @ 549,394
+icône ⋮ @ 621,394
+icône ▶ @ 198,490
+texte « B · Groove 24 comp.  ·  Ver os pedaços (5) » @ 373,490
+icône ⌄ @ 549,490
+icône ⋮ @ 621,490
+icône ▶ @ 198,586
+texte « H · Subida 8 comp.  ·  Ver os pedaços (2) » @ 373,586
+icône ⌄ @ 549,586
+icône ⋮ @ 621,586
+icône ▶ @ 198,682
+texte « C · Drop 28 comp.  ·  Esconder os pedaços (8) » @ 409,682
+icône ⌃ @ 621,682
+icône ▶ @ 222,778
+texte « Trecho 1 · C · Drop 3 comp. » @ 457,778
+icône − @ 381,856
+texte « 3 comp. » @ 465,832
+icône + @ 549,856
+icône ⋮ @ 621,856
+icône ▶ @ 222,946
+texte « Trecho 2 · C · Drop 1 comp.  ·  mistura de faixas de outras partes » @ 457,946
+texte « 1 comp. » @ 465,1000
+icône − [désactivé] @ 381,1024
+icône + @ 549,1024
+icône ⋮ @ 621,1024
+icône ▶ [coupé] @ 222,1106
+texte « Trecho 3 · J · Drop 2 7 comp. » [coupé] @ 457,1106
+titre « BLOCOS » @ 810,279
+bouton « ? » @ 875,279
+texte « Toque num bloco: ele assume no próximo compasso. » @ 964,326
+texte « Mostrar: » @ 765,388
+bouton « 8 » [désactivé] @ 852,388
+bouton « 16 » [désactivé] @ 933,388
+bouton « 24 » [sélectionné] @ 1016,388
+bouton « A Intro 8 comp. » @ 780,483
+bouton « B Groove 8 comp. » @ 906,484
+bouton « C Drop 8 comp. » @ 1033,484
+bouton « D Break 8 comp. » @ 1160,484
+bouton « E Intro 2 8 comp. » @ 780,591
+bouton « F Intro 3 8 comp. » @ 906,592
+bouton « G Groove 2 8 comp. » @ 1033,592
+bouton « H Subida 4 comp. » @ 1160,592
+bouton « I Subida 2 4 comp. » @ 780,699
+bouton « J Drop 2 8 comp. » @ 906,700
+bouton « K Drop 3 8 comp. » @ 1033,700
+bouton « L Drop 4 8 comp. » @ 1160,700
+bouton « M Fim 8 comp. » @ 780,807
+bouton « N Virada 1 comp. » @ 906,808
+bouton « O Virada 1 comp. » @ 1033,808
+bouton « P Virada 1 comp. » @ 1160,808
+bouton « Q Virada 1 comp. » @ 780,915
+bouton « R Virada 1 comp. » @ 906,916
+bouton « S Virada 1 comp. » @ 1033,916
+bouton « T Virada 1 comp. » @ 1160,916
+bouton « U Virada 1 comp. » @ 780,1023
+bouton « V vazio » @ 906,1024
+bouton « W vazio » @ 1033,1024
+bouton « X vazio » @ 1160,1024
+bouton (crayon) « Renomear » [coupé] @ 780,1112
+bouton + « Nova » [coupé] @ 906,1112
+bouton (deux feuilles) « Duplicar » [coupé] @ 1033,1112
+bouton (poubelle et traits) « Limpar » [coupé] @ 1160,1112
+bouton (boussole) « Guia  · O kick: som, padrão, onde ele toca 29 % » ⌄ [état « aberto »] @ 1590,180
+texte « CAPÍTULO 1 · OS SONS E OS PADRÕES » @ 1590,258
+texte « O kick: som, padrão, onde ele toca » @ 1574,303
+texte « O kick bate em cada tempo sem nunca parar: é o motor da música. » @ 1590,366
+texte « → » @ 1321,432
+texte « Sua vez: ouça este som sozinho e depois decida. » @ 1486,447
+bouton ▶ « Ouvir sozinho » @ 1761,447
+bouton « Guardar este som » @ 1590,534
+texte « Ele cumpre seu papel: vamos para o próximo. » @ 1516,589
+texte « ABRIR A TELA DO AJUSTE » @ 1429,633
+texte « ↗ A ficha da faixa “Kick” » @ 1590,693
+texte « ↗ Outra ideia de som » @ 1590,777
+texte « ↗ Onde ele toca » @ 1590,861
+texte « ↗ Guardar este som nos meus favoritos » @ 1590,945
+texte « A palavra: Kick O bumbo: o “bum” grave que marca os tempos. No house e no techno, ele bate em cada tempo. » [coupé] @ 1626,1036
+icône ▶ @ 1338,1044
+texte « ↓ Mais abaixo » @ 1590,1110
+texte « ●  REC » @ 1692,1170
+texte « ✎  Anotar » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Modo comentários » @ 828,1170

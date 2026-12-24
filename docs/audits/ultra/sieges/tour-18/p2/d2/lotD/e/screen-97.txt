@@ -1,0 +1,8 @@
+Écran 97 (588x1278)
+texte « Sounds ändern » @ 165,250
+texte « Die Drums: Tippe auf die Kästchen, um Schläge hinzuzufügen oder zu entfernen. » @ 294,361
+texte « Die Tastatur: Spiel, sie bleibt in der Tonleiter des Songs: Falsche Töne sind unmöglich. » @ 294,517
+texte « Acid: Deine 303-Linie spielt in Intro, Groove, Drop und Break. Tippe auf ihrer Spur auf einen Step, um sie zu ändern. Der Cutoff öffnet sich im Lauf des Songs von selbst: Um ihn selbst zu drehen, halte den Finger auf „Cutoff“. » @ 294,765
+texte « Überspringen » @ 142,1016
+texte « Zurück » @ 327,1016
+bouton « Weiter » @ 476,1016

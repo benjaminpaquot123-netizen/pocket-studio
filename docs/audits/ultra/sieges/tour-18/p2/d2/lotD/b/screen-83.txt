@@ -1,0 +1,9 @@
+Écran 83 (1200x540)
+texte « Fertig » @ 267,108
+texte « Jersey-Club-song-20261224-055618.m4a, eine Kopie liegt auch in Musik › BenStudio. » @ 600,186
+texte « −10,1 LUFS integriert · Spitze −2,1 dBTP » @ 393,235
+texte « M4A, 48 kHz, 256 kbit/s · 2 min 58 s » @ 381,268
+texte « Ziel: Auto (Stil) · −8,5 LUFS » @ 338,301
+texte « Abstand zum Ziel: −1,6 LU. » @ 338,334
+texte « Meine Dateien ansehen » @ 747,420
+texte « OK » @ 940,420

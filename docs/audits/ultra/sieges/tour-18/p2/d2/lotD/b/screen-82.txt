@@ -1,0 +1,7 @@
+Écran 82 (1200x540)
+texte « Meinen Song teilen · Jersey-Club-song-20261224-055618.m4a » @ 600,91
+bouton « WhatsApp » @ 600,158
+bouton « Messages » @ 600,230
+bouton « Gmail » @ 600,302
+bouton « Drive » @ 600,374
+bouton « Files » @ 600,446

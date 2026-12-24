@@ -1,0 +1,35 @@
+Écran 62 (540x1170)
+icône (dossier ouvert) ✓ « Nuit de garde pour Sophie » @ 139,42
+bouton « Simple » @ 320,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 174  Tempo » @ 83,114
+icône « Intro mesure 1/28 » ▾ @ 255,114
+bouton « ? » @ 495,114
+texte « Prêt à partager ? » @ 128,169
+bouton « ↓ La suite » @ 439,169
+texte « Sauvegardé dans Musique › BenStudio : ⁨Version-pour-Sophie-morceau-20261224-060053.wav⁩ » @ 270,250
+champ « Nom » contenu « Nuit de garde pour Sophie » @ 270,362
+icône ✕ @ 474,369
+texte « 0:39 » [coupé] @ 66,434
+texte « 4 parties » [coupé] @ 161,439
+bouton « M4A · pour partager » @ 157,494
+bouton « WAV · qualité max » [sélectionné] @ 147,575
+bouton (trois points reliés) «   Partager » @ 270,671
+bouton (dossier) « Mes fichiers » › @ 248,773
+bouton « ? » @ 488,773
+bouton (boussole) « Guide  · Enregistre une mélodie 37 % » ⌃ [état « replié »] @ 270,882
+icône ↶ « Annuler » @ 61,954
+image ↷ @ 159,944
+bouton ▶ « le morceau » @ 264,954
+texte « 174 Tempo » @ 375,954
+icône ⋮ « Plus » @ 479,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » [sélectionné] @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

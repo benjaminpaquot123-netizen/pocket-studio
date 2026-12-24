@@ -1,0 +1,52 @@
+Écran 10 (588x1278)
+dessin @ 294,36
+texte « Orgel » @ 248,108
+texte « Sluiten » @ 509,108
+bouton « Stil » @ 65,189
+bouton « Solo » @ 167,189
+texte « Volume » @ 253,258
+texte « +0,0 dB » @ 523,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,327] @ 294,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Midden » @ 526,399
+curseur [état « Midden », à 50 %, poignée @ 294,472] @ 294,472
+bouton (barres de son) «  Wat beweegt (2) » @ 156,565
+bouton (courbe) «  Curven » @ 432,559
+texte « Effecten » @ 66,637
+texte « Effecten actief: 7 van 8 » @ 141,682
+bouton « 1. Auto-pan » @ 150,739
+icône ⏻ @ 312,739
+icône ⌃ [désactivé] @ 384,739
+icône ⌄ @ 456,739
+icône ✕ @ 528,739
+texte « Speelt in: » @ 67,817
+bouton « Alles » [sélectionné] @ 169,817
+bouton « A · Intro » @ 293,817
+bouton « B · Couplet » @ 447,817
+bouton « C · Refrein » [coupé] @ 550,817
+bouton « 2. Chorus » @ 150,895
+icône ⏻ @ 312,895
+icône ⌃ @ 384,895
+icône ⌄ @ 456,895
+icône ✕ @ 528,895
+bouton « Alles » [sélectionné] @ 169,973
+bouton « A · Intro » @ 293,973
+bouton « B · Couplet » @ 447,973
+bouton « C · Refrein » [coupé] @ 550,973
+texte « Speelt in: » @ 67,973
+icône ⏻ @ 312,1051
+icône ⌃ @ 384,1051
+icône ⌄ @ 456,1051
+icône ✕ @ 528,1051
+bouton « 3. Filter » @ 150,1051
+bouton « Alles » [sélectionné] @ 169,1129
+bouton « A · Intro » @ 293,1129
+bouton « B · Couplet » @ 447,1129
+bouton « C · Refrein » [coupé] @ 550,1129
+texte « Speelt in: » @ 67,1129
+bouton « 4. Zachte clipper » @ 294,1207
+icône ⏻ [coupé] @ 312,1263
+icône ⌃ [coupé] @ 384,1263
+icône ⌄ [coupé] @ 456,1263
+icône ✕ [coupé] @ 528,1263

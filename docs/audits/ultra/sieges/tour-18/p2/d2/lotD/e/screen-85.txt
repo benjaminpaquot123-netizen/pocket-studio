@@ -1,0 +1,15 @@
+Écran 85 (588x1278)
+texte « Mach mir einen Track » @ 215,36
+icône ✕ @ 546,54
+texte « Schritt 10 von 12 · Acid Techno » @ 207,78
+texte « Dieser Song wird im Modus Pro sein. » @ 204,132
+bouton « Ändern » @ 477,132
+bouton « Sofort mit den empfohlenen Optionen erstellen » @ 294,257
+titre « PAD / AKKORDE » @ 169,370
+texte « Akkorde, die die Stimmung setzen: gehalten oder in kurzen Stabs, je nach Stil. » @ 294,469
+texte « In Acid Techno: Ab und zu ein angeschlagener Akkord als Akzent: Die Acid-Linie macht den Rest. » @ 294,611
+texte « Diese Spur erstellen » @ 255,721
+bouton @ 507,721
+texte « Gehört anfangs nicht zum Stil: Schalt sie ein, wenn du sie ausprobieren willst. » @ 294,805
+bouton « Zurück » @ 151,1224
+bouton « Weiter » @ 436,1224

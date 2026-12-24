@@ -1,0 +1,24 @@
+Écran 87 (588x1278)
+texte « Mach mir einen Track » @ 215,36
+icône ✕ @ 546,54
+texte « Schritt 12 von 12 · Acid Techno » @ 207,78
+texte « Dieser Song wird im Modus Pro sein. » @ 204,132
+bouton « Ändern » @ 477,132
+titre « VIER BAUSTEINE » @ 196,250
+bouton « ? » @ 327,250
+texte « Wie ein echter Club-Track: Die Sounds stapeln sich, dann macht der Break eine Pause ohne Kick und Bass vor dem letzten Drop. » @ 294,367
+texte « A » @ 63,482
+texte « Intro · die Drums zum Start » @ 279,481
+texte « Kick, Geschlossene Hi-Hat, Acid-Linie » @ 322,538
+texte « B » @ 63,607
+texte « Groove · der Groove, mit dem Bass » @ 322,627
+texte « Kick, Clap, Geschlossene Hi-Hat, Acid-Linie, Rausch-Riser » @ 322,704
+texte « C » @ 63,773
+texte « Drop · alle spielen » @ 218,772
+texte « Kick, Clap, Geschlossene Hi-Hat, Offene Hi-Hat, Becken, Acid-Linie, Impact » @ 322,847
+texte « D » @ 63,934
+texte « Break · eine Pause ohne Kick und Bass » @ 322,954
+texte « Geschlossene Hi-Hat, Acid-Linie, Rausch-Riser » @ 322,1031
+texte « Der Song: Intro → Build-up → Drop → Ende: etwa 30 s. » [coupé] @ 294,1113
+bouton « Zurück » @ 151,1190
+bouton « Song erstellen » @ 436,1207

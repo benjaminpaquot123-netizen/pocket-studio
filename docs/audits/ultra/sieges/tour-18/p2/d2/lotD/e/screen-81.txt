@@ -1,0 +1,40 @@
+Écran 81 (588x1278)
+texte « Mach mir einen Track » @ 215,36
+icône ✕ @ 546,54
+texte « Schritt 8 von 12 · Acid Techno » @ 202,78
+texte « Dieser Song wird im Modus Pro sein. » @ 204,132
+bouton « Ändern » @ 477,132
+titre « DIE NOTEN » [coupé] @ 136,211
+bouton ▶ «   Mit dem Beat » [coupé] @ 394,210
+texte « Länge » @ 79,276
+bouton « 1 Takt » [sélectionné] @ 189,276
+bouton « 2 Takte » @ 336,276
+bouton « A » @ 70,364
+bouton « A ⌒ » @ 133,364
+bouton « A ↑ » @ 197,365
+bouton « – » @ 261,365
+bouton « A » @ 325,365
+bouton « A ↑ » @ 389,365
+bouton « – » @ 453,365
+bouton « C » @ 517,365
+bouton « A » @ 70,459
+bouton « – » @ 133,459
+bouton « A ↑ » @ 197,460
+bouton « A ⌒ » @ 261,460
+bouton « A ↑ » @ 325,460
+bouton « – » @ 389,460
+bouton « A ↑⌒ » @ 453,460
+bouton « E » @ 517,460
+texte « Tippe auf einen Step: der nächste Ton der Tonleiter (nach dem höchsten eine Pause –). Lang drücken: Akzent (volle Farbe), dann Slide ⌒, dann beides. » @ 294,586
+bouton (étincelles) «   Erzeug mir eine Linie » @ 294,706
+texte « Dichte » @ 258,774
+texte « 80 % » @ 510,775
+curseur [état « 80 % », à 80 %, poignée @ 441,843] @ 294,843
+bouton « Die des Stils » @ 294,927
+titre « DER SOUND DER 303 » @ 202,1047
+onglet (barres de son) « Klassisch » @ 142,1106
+onglet (barres de son) « Gesättigt » @ 349,1106
+onglet (barres de son) « Rund » [coupé] @ 112,1163
+onglet (barres de son) « Schrill » [coupé] @ 268,1163
+bouton « Zurück » @ 151,1224
+bouton « Weiter » @ 436,1224

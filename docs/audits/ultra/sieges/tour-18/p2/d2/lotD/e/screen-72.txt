@@ -1,0 +1,25 @@
+Écran 72 (588x1278)
+texte « Mach mir einen Track » @ 215,36
+icône ✕ @ 546,54
+texte « Schritt 4 von 12 · Acid Techno » @ 202,78
+texte « Dieser Song wird im Modus Pro sein. » @ 204,132
+bouton « Ändern » @ 477,132
+bouton « Sofort mit den empfohlenen Optionen erstellen » @ 294,257
+titre « OFFENE HI-HAT » @ 255,388
+bouton [allumé] @ 507,388
+texte « Diese Linie nutzen » @ 294,456
+texte « Ein längeres „Tsss“: zwischen den Schlägen gesetzt, lässt es den Rhythmus atmen. » @ 294,558
+texte « In Acid Techno: Die offene Hi-Hat zwischen den Kicks gibt den typischen Galopp. » @ 294,700
+texte « 1 » @ 105,832
+texte « 2 » @ 231,832
+texte « 3 » @ 357,832
+texte « 4 » @ 483,832
+texte « Vorschau: Du kannst diese Felder später im Raster ändern. » @ 294,896
+texte « C » @ 63,965
+texte « Spielt hier: Drop » @ 206,965
+titre « WÄHL DEN SOUND » @ 136,1088
+bouton ▶ «   Mit dem Beat » @ 394,1088
+icône ← [coupé] @ 78,1162
+texte « Eingebaute Sounds » [coupé] @ 330,1165
+bouton « Zurück » @ 151,1224
+bouton « Weiter » @ 436,1224

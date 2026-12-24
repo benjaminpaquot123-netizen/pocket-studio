@@ -1,0 +1,32 @@
+Écran 56 (1200x540)
+icône (dossier ouvert) ✓ « Jersey Club Gespeichert » @ 339,42
+texte « Pro » @ 705,42
+icône ↶ @ 777,42
+icône ↷ [désactivé] @ 849,42
+icône ● @ 921,42
+bouton ▶ « dieser Teil » @ 996,42
+bouton ■ « der Song » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 140  BPM » @ 73,114
+icône « Strophe Takt 66/104 » ▾ @ 232,114
+bouton (flèches en boucle) « Loop » [état « aus »] @ 1052,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 60,182
+onglet (touches de piano) « Sounds » @ 60,247
+onglet (curseurs) « Mix » @ 60,312
+onglet (neuf points) « Live » @ 60,377
+onglet ⋮ « Mehr » @ 60,442
+onglet « Timeline » @ 211,186
+onglet « Teile » [sélectionné] @ 326,186
+texte « 1:52 / 2:58 » [coupé] @ 333,226
+texte « Takt 66.4 / 104 » [coupé] @ 603,226
+bouton « Song-Akkorde A · Intro, C · Refrain, E · Refrain 2, B · Strophe, H · Refrain 3, D · Bridge, I · Ende Fm  Fm  Fm  Fm  Fm  Fm  Fm  Fm F · Strophe 2, G · Strophe 3 Fm  Fm  Fm  Fm Tippe, um die Akkorde des ganzen Songs zu ändern. » [coupé] @ 432,380
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 28 % » ⌄ [état « offen »] @ 972,180
+texte « KAPITEL 1 · SOUNDS UND PATTERNS » @ 972,258
+texte « Die Kick: Sound, Pattern, wo sie spielt » @ 972,324
+texte « Die fünf Schläge „bumm, bumm, bumm-bumm-bumm“: das Markenzeichen des Stils. » [coupé] @ 972,399
+texte « ↓ Weiter unten » @ 972,450
+texte « ●  REC » @ 972,510
+texte « ✎  Notieren » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback-Modus » @ 468,510

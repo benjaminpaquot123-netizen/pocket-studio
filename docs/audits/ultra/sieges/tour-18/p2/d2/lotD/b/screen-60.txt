@@ -1,0 +1,17 @@
+Écran 60 (1200x540)
+dessin @ 600,36
+texte « Länge » @ 175,86
+champ « Takte » contenu « 8 » @ 484,164
+icône ✕ @ 531,171
+icône − @ 180,164
+icône + @ 261,164
+texte « ×2 » @ 349,164
+texte « OK » [désactivé] @ 619,164
+texte « Teil » @ 162,243
+icône (crayon) « Umbenennen » @ 247,309
+icône ↑ « Nach oben » [désactivé] @ 447,309
+icône ↓ « Nach unten » @ 638,309
+icône (deux feuilles) « Duplizieren » @ 832,309
+icône + « Danach einfügen » @ 266,381
+icône (poubelle) « Entfernen » @ 480,381
+bouton (curseurs) « Was spielt » › @ 600,474

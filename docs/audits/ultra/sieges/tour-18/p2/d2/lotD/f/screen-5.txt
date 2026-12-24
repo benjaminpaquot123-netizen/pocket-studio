@@ -1,0 +1,21 @@
+Écran 5 (540x1170)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 498,48
+texte « Étape 1 : choisis un style » @ 135,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Bass music 7 styles » (enceinte) ⌃ [coupé, état « ouvert »] @ 270,157
+bouton « Drum & bass Bass music · 174 BPM Une batterie très rapide qui roule, sur une basse énorme qui gronde : la musique des clubs londoniens, à 174 BPM. Pour l'idée : Chase & Status x Bou – Baddadan (2023) » @ 270,246
+icône ▶ @ 57,216
+bouton « Jump up DnB Bass music · 174 BPM La drum & bass des gros dancefloors : une basse grasse qui grogne comme en dubstep, sur une batterie rapide à 174 BPM. Pour l'idée : Chase & Status x Bou – Baddadan (2023) » @ 270,408
+icône ▶ @ 57,378
+bouton « Dubstep Bass music · 140 BPM Une basse qui fait « wob wob » sur un rythme lourd qui semble joué au ralenti : le dubstep d'origine, né à Londres vers 2005, plus sombre et plus lent que celui de Skrillex. Pour l'idée : Skrillex – Scary Monsters and Nice Sprites (2010) » @ 270,570
+icône ▶ @ 57,540
+bouton « Liquid DnB Bass music · 174 BPM La drum & bass douce et chaleureuse : le même rythme rapide, mais avec des accords jazzy au piano électrique et une basse ronde. Pour l'idée : Netsky – Memory Lane (2010) » @ 270,732
+icône ▶ @ 57,702
+bouton « Neurofunk Bass music · 174 BPM La drum & bass la plus sombre, façon science-fiction : une batterie sèche comme une machine et une basse qui rugit et se tord sans arrêt. Pour l'idée : Noisia – Stigma (2010) » @ 270,894
+icône ▶ @ 57,864
+bouton « Jungle Bass music · 165 BPM L'ancêtre de la drum & bass, au milieu des années 90 : une batterie découpée dans de vieux disques funk, très rapide, sur une basse profonde venue du reggae. Pour l'idée : M-Beat feat. General Levy – Incredible (1994) » @ 270,1056
+icône ▶ @ 57,1026
+bouton « Riddim Bass music · 140 BPM Le dubstep réduit à l'essentiel : une basse qui grogne comme un robot répète la même petite formule, entre des silences. La batterie tape à mi-vitesse : on la sent deux fois plus lente que son tempo. Pour l'idée : Marshmello & Svdden Death – Sell Out (2019) » [coupé] @ 270,1156
+icône ▶ [coupé] @ 57,1164

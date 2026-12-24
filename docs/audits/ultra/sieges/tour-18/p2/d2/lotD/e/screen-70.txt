@@ -1,0 +1,18 @@
+Écran 70 (588x1278)
+texte « Mach mir einen Track » @ 215,36
+icône ✕ @ 546,54
+texte « Schritt 2 von 12 · Acid Techno » @ 202,78
+texte « Dieser Song wird im Modus Pro sein. » @ 204,132
+bouton « Ändern » @ 477,132
+bouton « Sofort mit den empfohlenen Optionen erstellen » @ 294,257
+titre « LÄNGE DES SONGS » @ 190,370
+texte « Kurz etwa 30 s » [sélectionné] @ 122,489
+texte « Mittel etwa 2 Min. 50 » @ 294,489
+texte « Komplett etwa 5 Min. 10 » @ 466,490
+texte « Ein Intro, der Aufbau und der große Moment: genug für ein Video oder einen schnellen Versuch. » @ 294,646
+texte « Der Song: Intro → Build-up → Drop → Ende: etwa 30 s. » @ 294,748
+texte « Welche Stimmung für die Melodie? Ich wähle die passende Tonleiter und Akkorde und sperre die Tastatur auf diese Tonleiter: Falsche Töne sind unmöglich, keine Musiktheorie nötig. » @ 294,928
+titre « DIE ECHTEN SOUNDS DES STILS » @ 275,1091
+texte « Damit es wirklich nach Acid Techno klingt: Roland TR-909, Auswahl Techno, Acid Techno (6,4 MB). „Mach mir einen Track“ nimmt seine Sounds daraus. » [coupé] @ 294,1151
+bouton « Zurück » @ 151,1224
+bouton « Weiter » @ 436,1224

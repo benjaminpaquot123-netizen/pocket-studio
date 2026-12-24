@@ -1,0 +1,11 @@
+Écran 7 (1200x540)
+texte « Zrób mi utwór » @ 195,35
+icône ✕ @ 1098,48
+texte « Krok 1: wybierz styl » @ 173,69
+bouton « Zmień » @ 465,120
+texte « Ten utwór będzie w trybie Prosty. » @ 237,120
+bouton ♪ « Inne style: 4 » ⌃ [coupé, état « otwarte »] @ 600,186
+bouton « Reggaeton 96 BPM Latynoski rytm, który porywa wszystkich do tańca: „bum-czi-bum-czi” dembow, okrągły bas i kołyszące się akordy. Dla porównania: Bad Bunny – Tití Me Preguntó (2022) » @ 600,303
+icône ▶ @ 117,273
+bouton « Afrobeats 105 BPM Pop z Nigerii i Ghany: gładki, taneczny groove, perkusjonalia, które sobie odpowiadają, i słoneczne melodie. Dla porównania: Rema & Selena Gomez – Calm Down (2022) » @ 600,465
+icône ▶ @ 117,435

@@ -1,0 +1,53 @@
+Écran 14 (588x1278)
+dessin @ 294,36
+texte « Orgel » @ 248,108
+texte « Sluiten » @ 509,108
+icône ⏻ [coupé] @ 312,171
+icône ⌃ [coupé] @ 384,171
+icône ⌄ [coupé] @ 456,171
+icône ✕ [coupé] @ 528,171
+bouton « Alles » [sélectionné] @ 169,237
+bouton « A · Intro » @ 293,237
+bouton « B · Couplet » @ 447,237
+bouton « C · Refrein » [coupé] @ 550,237
+texte « Speelt in: » @ 67,237
+icône ⏻ @ 312,315
+icône ⌃ @ 384,315
+icône ⌄ [désactivé] @ 456,315
+icône ✕ @ 528,315
+bouton « 7. Verbreder » @ 150,315
+bouton « Alles » [sélectionné] @ 169,393
+bouton « A · Intro » @ 293,393
+bouton « B · Couplet » @ 447,393
+bouton « C · Refrein » [coupé] @ 550,393
+texte « Speelt in: » @ 67,393
+texte « Een effect kan in maar een paar delen spelen: tik op hun letters. » @ 294,462
+bouton + «   Effect toevoegen » @ 294,531
+texte « Ook ingesteld op dit geluid: » @ 165,597
+texte « Gedeelde galm » @ 269,630
+texte « 10% » @ 539,630
+curseur [état « 10% », à 10 %, poignée @ 82,684] @ 294,684
+bouton « ? » @ 260,756
+texte « Kant-en-klare sferen » @ 131,757
+bouton « Voor: Orgel » @ 106,826
+bouton ★ « Favorieten » @ 288,826
+bouton « Sfeer » [sélectionné] @ 440,826
+bouton « Kleur » [coupé] @ 532,826
+texte « Stijl: » @ 44,910
+bouton « Acid » @ 121,910
+bouton « Techno » @ 241,910
+bouton « DnB » @ 359,910
+bouton « Dubstep » @ 481,910
+bouton « House » [coupé] @ 561,910
+bouton « Onder water » @ 111,994
+bouton « Grote kathedraal » @ 317,994
+bouton « Kleine kamer » @ 115,1066
+bouton « Ver weg » @ 282,1066
+bouton « Ruimte » @ 417,1066
+bouton « Dub-echo » @ 100,1138
+bouton « Diepe dub » @ 261,1138
+bouton « Pingpong-pluck » @ 454,1138
+bouton « Heldere stem » @ 116,1210
+bouton « Rapstem » @ 286,1210
+bouton « Geen effect » @ 448,1210
+texte « Tik op een sfeer om hem te proberen: je kunt altijd terug met Ongedaan maken. » [coupé] @ 294,1268

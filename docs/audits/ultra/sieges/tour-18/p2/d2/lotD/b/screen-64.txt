@@ -1,0 +1,7 @@
+Écran 64 (1200x540)
+texte « Was möchtest du aufnehmen? » @ 476,60
+bouton (micro) «   Das Mikrofon: deine Stimme, eine Gitarre, ein Instrument » @ 600,147
+bouton (touches de piano) «   Eine Melodie auf der Tastatur » @ 600,237
+bouton (quatre carrés) «   Die Pads (das Schlagzeug) » @ 600,327
+icône (chronomètre) «   Einzähler: 1 Takt » [coupé] @ 337,387
+texte « Abbrechen » @ 909,468

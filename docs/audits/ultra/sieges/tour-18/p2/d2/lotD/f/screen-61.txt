@@ -1,0 +1,10 @@
+Écran 61 (540x1170)
+texte « C'est prêt » @ 121,391
+texte « Version-pour-Sophie-morceau-20261224-060053.wav, une copie est aussi dans Musique › BenStudio. » @ 270,484
+texte « Durée : 39 s » @ 91,548
+texte « Niveau : moins fort que la cible · Auto (style) » @ 237,581
+texte « Volume · −10,5 » @ 103,614
+texte « Trop fort par endroits : ça risque de grésiller. » @ 238,647
+texte « Fichier WAV : qualité studio. » @ 163,680
+texte « Voir mes fichiers » @ 299,766
+texte « OK » @ 460,766

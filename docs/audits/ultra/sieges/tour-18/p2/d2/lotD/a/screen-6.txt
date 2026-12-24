@@ -1,0 +1,19 @@
+Écran 6 (588x1278)
+texte « Maak een nummer voor me » @ 240,35
+icône ✕ @ 546,48
+texte « Stap 1: kies een stijl » @ 113,69
+bouton « Wijzigen » @ 425,120
+texte « Dit nummer komt in de modus Pro. » @ 180,120
+texte « Kies een stijl: ik maak de drums klaar, daarna de delen van het nummer. Je kunt alles nog veranderen. Tik op een kaart om erover te lezen, ▶ om ernaar te luisteren. » @ 294,210
+bouton (éclair) « Techno 10 stijlen » ⌄ [état « gesloten »] @ 294,315
+bouton (disque) « House 9 stijlen » ⌄ [état « gesloten »] @ 294,411
+bouton (enceinte) « Bass music 7 stijlen » ⌄ [état « gesloten »] @ 294,507
+bouton (micro) « Hiphop 7 stijlen » ⌃ [état « open »] @ 294,603
+bouton ✓ « Trap Hiphop · 140 BPM De rap van nu, ontstaan in Atlanta: een 808 die alles laat trillen, razendsnel rollende hi-hats, een zware clap en een melodie die rondgaat. Ter inspiratie: Travis Scott – FE!N (2023) » @ 294,732
+icône ▶ @ 57,702
+bouton ✓ « Drill Hiphop · 142 BPM De donkere kant van trap, van Londen tot Parijs: een glijdende 808, een verschoven snare en huppelende hi-hats. Ter inspiratie: Central Cee – Doja (2022) » @ 294,894
+icône ▶ @ 57,864
+bouton ✓ « Phonk Hiphop · 130 BPM Het geluid van driftvideo's: een cowbellmelodie die rondgaat, een vervormde 808 die gromt en drums die hard knallen. Ter inspiratie: • Kordhell – Murder in My Mind (2022) • DVRST – Close Eyes (2021) • Three 6 Mafia – Tear da Club Up '97 (1997) » [coupé] @ 294,1129
+icône ▶ @ 57,1026
+bouton ▶ «  Maken en luisteren » @ 322,1167
+bouton « Deze stijl kiezen en verder » @ 322,1249

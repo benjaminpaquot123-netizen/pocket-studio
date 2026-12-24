@@ -1,0 +1,38 @@
+Écran 35 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 248,108
+texte « Sluiten » @ 509,108
+curseur [état « 25% », à 25 %, poignée @ 162,180] @ 294,180
+texte « Vuil » @ 269,234
+texte « 40% » @ 539,234
+curseur [état « 40% », à 40 %, poignée @ 241,288] @ 294,288
+bouton « ? » @ 260,360
+texte « Kant-en-klare sferen » @ 131,361
+bouton « Sfeer » [coupé] @ 49,430
+bouton « Kleur » @ 136,430
+bouton « Vuil » [sélectionné] @ 242,430
+bouton « Beweging » @ 371,430
+bouton « Ritme » @ 510,430
+texte « Stijl: » @ 44,514
+bouton « Acid » @ 121,514
+bouton « Techno » @ 241,514
+bouton « DnB » @ 359,514
+bouton « Dubstep » @ 481,514
+bouton « House » [coupé] @ 561,514
+bouton « Vervorming » @ 108,598
+bouton « Krokant » @ 267,598
+bouton « Robot » @ 396,598
+bouton « 8-bit-game » @ 106,670
+bouton « Schreeuwende lead » @ 323,670
+bouton « Vette bas » @ 96,742
+bouton « Gedreun » @ 245,742
+bouton « Growl » @ 378,742
+bouton « Geen effect » @ 107,814
+texte « Tik op een sfeer om hem te proberen: je kunt altijd terug met Ongedaan maken. » @ 294,889
+texte « Houd je vinger op een sfeer om hem te horen; laat los en je geluid komt terug. » @ 294,955
+texte « XY-pad, op-neer: » @ 103,1015
+bouton « ? » @ 213,1015
+bouton « Ruimte » [sélectionné] @ 84,1085
+bouton « Vuil » @ 199,1085
+bouton « Beweging » @ 328,1085
+texte « ↑ Ver weg » @ 294,1145

@@ -1,0 +1,17 @@
+Écran 49 (540x1170)
+dessin @ 270,36
+bouton (appareil photo) «   Prendre une capture » @ 188,114
+bouton (image et +) «   Ajouter une capture » @ 186,198
+texte « 0 / 5 images ajoutées. « Prendre une capture » : va sur l'écran à montrer, puis touche 📸. » @ 270,279
+interrupteur « Joindre le morceau « Nuit de garde pour Sophie » : le fichier du morceau, sans ses sons » [non coché] @ 270,375
+texte « Ce qui sera envoyé » @ 149,477
+texte « • Ton texte : rien d'écrit pour l'instant (dis ce que tu faisais et ce qui a cloché). » @ 270,525
+texte « • La version de l'appli, le modèle du téléphone, sa version d'Android et la sortie du son » @ 270,585
+texte « • Le son de la dernière minute : niveau, décrochages (0), son rouvert (0) » @ 270,645
+texte « • Les 94 derniers écrans et gestes, et 2 erreurs » @ 263,691
+texte « • Le nom et les réglages du morceau ouvert (style, tempo, position) » @ 270,738
+texte « • Captures d'écran : 1 » @ 147,784
+icône ⌄ «   Voir le rapport tel qu'il partira » @ 235,840
+texte « Rien ne part tout seul : « Partager » ouvre le menu d'Android et tu choisis à qui l'envoyer. » @ 270,915
+bouton (trois points reliés) «   Partager » @ 270,1020
+icône (deux feuilles) «   Copier le texte » @ 270,1116

@@ -1,0 +1,12 @@
+Écran 9 (1200x540)
+texte « Mach mir einen Track » @ 255,35
+icône ✕ @ 1098,48
+texte « Schritt 1: Wähl einen Stil » @ 193,69
+bouton « Ändern » @ 499,120
+texte « Dieser Song wird im Modus Pro sein. » @ 251,120
+bouton « Jump-up DnB Bass Music · 174 BPM Drum & Bass für volle Dancefloors: ein fetter, knurrender Bass wie im Dubstep, über schnellen Drums mit 174 BPM. Zur Orientierung: Chase & Status x Bou – Baddadan (2023) » [coupé] @ 600,206
+icône ▶ [coupé] @ 117,169
+bouton ✓ « Dubstep Bass Music · 140 BPM Ein Bass, der „wob wob“ macht, über einem schweren Beat wie in Zeitlupe: der Original-Dubstep, um 2005 in London entstanden, dunkler und langsamer als der von Skrillex. Zur Orientierung: Skrillex – Scary Monsters and Nice Sprites (2010) » @ 600,344
+icône ▶ @ 117,314
+bouton ✓ « Liquid DnB Bass Music · 174 BPM Sanfter, warmer Drum & Bass: derselbe schnelle Rhythmus, aber mit jazzigen E-Piano-Akkorden und einem runden Bass. Zur Orientierung: Netsky – Memory Lane (2010) » [coupé] @ 600,485
+icône ▶ @ 117,476

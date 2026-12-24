@@ -1,0 +1,42 @@
+Écran 64 (588x1278)
+dessin @ 294,36
+texte « Riser » @ 248,108
+texte « Sluiten » @ 509,108
+bouton « Acid » @ 121,178
+bouton « Techno » @ 241,178
+bouton « DnB » @ 359,178
+bouton « Dubstep » @ 481,178
+bouton « House » [coupé] @ 561,178
+texte « Stijl: » @ 44,178
+bouton « Schreeuwende lead » @ 149,262
+bouton « Breed en levendig » @ 400,262
+bouton « Diepe dub » @ 100,334
+bouton « Droom » @ 245,334
+bouton « Vervorming » @ 397,334
+bouton « ★ Ver weg » @ 103,406
+bouton « Geen effect » [sélectionné] @ 275,406
+texte « Het geluid zoals het is: geen effecten meer, macro's in rust. » @ 294,481
+texte « Houd je vinger op een sfeer om hem te horen; laat los en je geluid komt terug. » @ 294,547
+bouton « ? » @ 213,607
+texte « XY-pad, op-neer: » @ 103,607
+bouton « Ruimte » [sélectionné] @ 84,677
+bouton « Vuil » @ 199,677
+bouton « Beweging » @ 328,677
+texte « ↑ Ver weg » @ 294,737
+texte « ← Donker » @ 137,1022
+texte « ↓ Droog » @ 293,1022
+texte « Helder → » @ 450,1022
+texte « Schuif met je vinger om het geluid live te vervormen. Twee keer tikken: terug naar het begingeluid. » @ 294,1073
+curseur [état « Neutraal », à 50 %, poignée @ 92,1151] @ 92,1151
+texte « Kleur » @ 92,1208
+texte « Neutraal » @ 91,1236
+curseur [état « 0 », à 0 %, poignée @ 209,1151] @ 227,1151
+texte « Vuil » @ 227,1208
+texte « 0 » @ 227,1236
+curseur [état « 0 », à 0 %, poignée @ 344,1151] @ 362,1151
+texte « Beweging » @ 361,1208
+texte « 0 » @ 362,1236
+curseur [état « 0 », à 0 %, poignée @ 479,1151] @ 497,1151
+texte « Ruimte » @ 496,1208
+texte « 0 » @ 497,1236
+texte « Gedeelde galm en echo » [coupé] @ 144,1270

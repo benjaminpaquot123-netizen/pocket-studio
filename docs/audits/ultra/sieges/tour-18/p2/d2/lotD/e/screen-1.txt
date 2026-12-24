@@ -1,0 +1,12 @@
+Écran 1 (588x1278)
+texte « BenStudio » @ 169,78
+texte « Was willst du machen? » @ 263,146
+bouton ✓ « Weiter Pro Mein erster Beat Loop von 1 Takt Gespeichert gerade eben » → @ 294,347
+bouton (étincelles) « Neuer Song Ein Stil mit einem Tippen oder „Mach mir einen Track“. » → @ 294,626
+bouton (dossier ouvert) « Meine Projekte Einen anderen Song öffnen, kopieren oder umbenennen. » → @ 294,860
+bouton (quatre vagues) « Remix Spurtrennung: Schlagzeug, Bass, Gesang und der Rest. » → [coupé] @ 294,1055
+bouton « ↓ 6 weitere » @ 459,1164
+texte « ●  REC » @ 340,1248
+texte « ✎  Notieren » @ 446,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 152,1248

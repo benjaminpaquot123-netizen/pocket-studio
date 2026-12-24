@@ -1,0 +1,12 @@
+Écran 13 (1200x540)
+texte « Mach mir einen Track » @ 255,35
+icône ✕ @ 1098,48
+texte « Schritt 1: Wähl einen Stil » @ 193,69
+bouton « Ändern » @ 499,120
+texte « Dieser Song wird im Modus Pro sein. » @ 251,120
+bouton ✓ « Drill Hip-Hop · 142 BPM Die dunkle Seite von Trap, von London bis Paris: eine gleitende 808, eine versetzte Snare und hüpfende Hi-Hats. Zur Orientierung: Central Cee – Doja (2022) » [coupé] @ 600,209
+icône ▶ [coupé] @ 117,172
+bouton ✓ « Phonk Hip-Hop · 130 BPM Der Sound der Drift-Videos: eine Cowbell-Melodie im Loop, eine verzerrte, grollende 808 und hart hämmernde Drums. Zur Orientierung: Kordhell – Murder in My Mind (2022) » @ 600,350
+icône ▶ @ 117,320
+bouton ✓ « Boom Bap Hip-Hop · 92 BPM Old-School-Rap aus New York: ein Jazz-Piano-Loop, eine runde Kick, eine knallende Snare und ein swingender Groove. Zur Orientierung: Nekfeu – On verra (2015) » [coupé] @ 600,488
+icône ▶ @ 117,482

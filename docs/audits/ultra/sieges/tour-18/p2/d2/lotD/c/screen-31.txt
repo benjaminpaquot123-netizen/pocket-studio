@@ -1,0 +1,35 @@
+Écran 31 (1920x1200)
+dessin @ 960,36
+texte « Parte 18 · J · Drop 2 » @ 655,96
+texte « Fechar » @ 1362,108
+texte « 7 comp. » @ 545,129
+texte « Volta em vários pontos da música (4). Modificar: » @ 746,174
+bouton (étincelles) « Só esta » @ 729,246
+bouton (crayon) « Todas as 4 » @ 1191,246
+bouton (barres de son) « Virada no fim » @ 729,345
+bouton ❚❚ « Break depois · 4 comp. » @ 1191,345
+bouton ❚❚ « Break depois · 8 comp. » @ 729,444
+bouton (courbe qui monte) « Subida antes · 4 comp. » @ 1191,444
+bouton (courbe qui monte) « Subida antes · 8 comp. » @ 729,543
+bouton (haut-parleur et ondes) « Fade-in » @ 1191,543
+bouton (haut-parleur et une onde) « Fade-out » @ 729,642
+bouton (drapeau) « Adicionar um final » @ 1191,642
+bouton + « Adicionar uma estrofe » @ 729,741
+texte « Energia: 3 » @ 555,813
+bouton « 1 · pads » @ 567,879
+bouton « 2 · + baixo » @ 718,879
+bouton « 3 · + bateria » [sélectionné] @ 890,879
+bouton « 4 · no máximo » @ 1081,879
+texte « Duração » @ 547,945
+champ « compassos » contenu « 7 » @ 844,1024
+icône ✕ @ 891,1031
+icône − @ 540,1024
+icône + @ 621,1024
+texte « ×2 » @ 709,1024
+texte « OK » [désactivé] @ 979,1024
+texte « Parte » @ 530,1103
+icône (crayon) « Renomear » @ 591,1166
+icône ↑ « Subir » @ 746,1166
+icône ↓ « Descer » @ 886,1166
+icône (deux feuilles) « Duplicar » @ 1041,1166
+icône + « Inserir depois » @ 1232,1166

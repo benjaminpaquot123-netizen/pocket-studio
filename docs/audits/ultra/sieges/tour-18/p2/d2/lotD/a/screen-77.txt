@@ -1,0 +1,38 @@
+Écran 77 (588x1278)
+dessin @ 294,36
+texte « Riser » @ 248,108
+texte « Sluiten » @ 509,108
+bouton « Stil » @ 65,189
+bouton « Solo » @ 167,189
+texte « Volume » @ 253,258
+texte « +0,0 dB » @ 523,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,327] @ 294,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Midden » @ 526,399
+curseur [état « Midden », à 50 %, poignée @ 294,472] @ 294,472
+bouton (barres de son) «  Wat speelt » @ 156,559
+bouton (courbe) «  Curven » @ 432,559
+texte « Effecten » @ 66,625
+texte « Effecten actief: 0 van 8 » @ 142,670
+texte « Nog geen: voeg een effect toe, of tik op een kant-en-klare sfeer. » @ 294,718
+bouton + «   Effect toevoegen » @ 294,787
+texte « Kant-en-klare sferen » @ 131,860
+bouton « ? » @ 260,859
+bouton « Voor: Riser » [sélectionné] @ 105,929
+bouton ★ « Favorieten » @ 286,929
+bouton « Sfeer » @ 438,929
+bouton « Kleur » [coupé] @ 531,929
+bouton « Acid » @ 121,1013
+bouton « Techno » @ 241,1013
+bouton « DnB » @ 359,1013
+bouton « Dubstep » @ 481,1013
+bouton « House » [coupé] @ 561,1013
+texte « Stijl: » @ 44,1013
+bouton « Schreeuwende lead » @ 149,1097
+bouton « Breed en levendig » @ 400,1097
+bouton « Diepe dub » @ 100,1169
+bouton « Droom » @ 245,1169
+bouton « Vervorming » @ 397,1169
+bouton « Ver weg » @ 90,1241
+bouton « Geen effect » [sélectionné] @ 248,1241

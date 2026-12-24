@@ -1,0 +1,47 @@
+Écran 29 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 248,108
+texte « Sluiten » @ 509,108
+bouton « Alles » [sélectionné] @ 169,185
+bouton « A · Intro » @ 293,185
+bouton « B · Couplet » @ 447,185
+bouton « C · Refrein » [coupé] @ 550,185
+texte « Speelt in: » @ 67,185
+bouton « 4. Parametrische EQ » @ 294,263
+icône ⏻ @ 312,335
+icône ⌃ @ 384,335
+icône ⌄ @ 456,335
+icône ✕ @ 528,335
+bouton « Alles » [sélectionné] @ 169,413
+bouton « A · Intro » @ 293,413
+bouton « B · Couplet » @ 447,413
+bouton « C · Refrein » [coupé] @ 550,413
+texte « Speelt in: » @ 67,413
+bouton « 5. Verbreder » @ 150,491
+icône ⏻ @ 312,491
+icône ⌃ @ 384,491
+icône ⌄ [désactivé] @ 456,491
+icône ✕ @ 528,491
+texte « Speelt in: » @ 67,569
+bouton « Alles » [sélectionné] @ 169,569
+bouton « A · Intro » @ 293,569
+bouton « B · Couplet » @ 447,569
+bouton « C · Refrein » [coupé] @ 550,569
+texte « Een effect kan in maar een paar delen spelen: tik op hun letters. » @ 294,638
+bouton + «   Effect toevoegen » @ 294,707
+texte « Ook ingesteld op dit geluid: » @ 165,773
+texte « Gedeelde galm » @ 269,806
+texte « 30% » @ 539,806
+curseur [état « 30% », à 30 %, poignée @ 188,860] @ 294,860
+texte « Gedeelde echo » @ 269,914
+texte « 25% » @ 539,914
+curseur [état « 25% », à 25 %, poignée @ 162,968] @ 294,968
+texte « Vuil » @ 269,1022
+texte « 40% » @ 539,1022
+curseur [état « 40% », à 40 %, poignée @ 241,1076] @ 294,1076
+bouton « ? » @ 260,1148
+texte « Kant-en-klare sferen » @ 131,1149
+bouton « Voor: Lead » [sélectionné] @ 104,1218
+bouton ★ « Favorieten » @ 283,1218
+bouton « Sfeer » @ 435,1218
+bouton « Kleur » [coupé] @ 530,1218

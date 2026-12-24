@@ -1,0 +1,24 @@
+Écran 39 (540x1170)
+dessin @ 270,54
+texte « Prêt à partager ? » @ 161,111
+icône ✕ @ 474,132
+bouton « ↓ La suite » @ 101,156
+texte « Sauvegardé dans Musique › BenStudio : ⁨Nuit-de-garde-pour-Sophie-morceau-20261224-055918.m4a⁩ » @ 270,237
+champ « Nom » contenu « Nuit de garde pour Sophie » @ 270,349
+icône ✕ @ 474,356
+texte « 0:39 » @ 66,436
+texte « 4 parties » @ 161,441
+bouton ▶ «  Écouter » @ 418,463
+texte « Volume : −7,5, le volume habituel de ton style » @ 172,483
+bouton « Streaming » @ 235,564
+bouton « Club » @ 369,564
+texte « Volume visé » @ 89,564
+bouton « Auto (style) » [sélectionné] @ 114,645
+bouton « Désactivée » @ 289,645
+bouton « ? » @ 400,645
+texte (rond coché) « Tout est prêt : aucun solo oublié, aucune piste coupée. » @ 270,729
+bouton « M4A · pour partager » [sélectionné] @ 157,831
+bouton « WAV · qualité max » @ 147,912
+bouton (trois points reliés) «   Partager » @ 270,1008
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 248,1119
+bouton « ? » @ 488,1119

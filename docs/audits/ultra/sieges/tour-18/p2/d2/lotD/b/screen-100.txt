@@ -1,0 +1,32 @@
+Écran 100 (1200x540)
+icône (dossier ouvert) ✓ « Jersey Club Gespeichert » @ 339,42
+texte « Pro » @ 705,42
+icône ↶ @ 777,42
+icône ↷ @ 849,42
+icône ● @ 921,42
+bouton ▶ « dieser Teil » @ 996,42
+bouton ▶ « der Song » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 140  BPM » @ 73,114
+icône « Refrain 3 Takt 42/104 » ▾ @ 232,114
+bouton (flèches en boucle) « Loop » [état « aus »] @ 1052,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 60,180
+onglet (touches de piano) « Sounds » @ 60,240
+onglet (curseurs) « Mix » @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « Mehr » ⋮ [coupé] @ 60,396
+onglet « Timeline » @ 211,186
+onglet « Teile » [sélectionné] @ 326,186
+titre « DER SONG » @ 260,279
+bouton « ? » @ 337,279
+texte « Tippe auf einen Teil, um seine Länge einzustellen; ▶ spielt den Song ab dort. » @ 394,340
+texte « Plan: Intro → Refrain → Strophe → Refrain 3 → Strophe → Bridge → Refrain → Ende » [coupé] @ 394,393
+titre « BAUSTEINE » @ 796,279
+bouton « ? » @ 878,279
+texte « Ein Baustein = die Drums, Acid und Noten eines Teils. Die Teile des Songs bestehen daraus. Tippe auf einen, um ihn zu bearbeiten, halte und zieh, um ihn zu verschieben. » [coupé] @ 925,360
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 33 % » ⌃ [état « eingeklappt »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  Notieren » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback-Modus » @ 468,510

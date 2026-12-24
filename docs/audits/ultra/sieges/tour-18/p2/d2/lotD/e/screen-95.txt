@@ -1,0 +1,10 @@
+Écran 95 (588x1278)
+texte « Dein Acid Techno-Song ist fertig » @ 294,131
+texte « Er besteht aus vier Bausteinen, wie ein echter Club-Track: Die Sounds stapeln sich, dann macht der Break eine Pause vor dem letzten Drop: » @ 294,289
+texte « A · Intro, die Drums zum Start: Kick, Geschlossene Hi-Hat, Acid-Linie. » @ 294,445
+texte « B · Groove, der Groove, mit dem Bass: Kick, Clap, Geschlossene Hi-Hat, Acid-Linie, Rausch-Riser. » @ 294,578
+texte « C · Drop, alle spielen: Kick, Clap, Geschlossene Hi-Hat, Offene Hi-Hat, Becken, Acid-Linie, Impact. » @ 294,734
+texte « D · Break, eine Pause ohne Kick und Bass: Geschlossene Hi-Hat, Acid-Linie, Rausch-Riser. » @ 294,890
+texte « Speichern unnötig: Alles wird automatisch behalten. » @ 294,1023
+texte « Überspringen » @ 142,1159
+bouton « Weiter » @ 476,1159

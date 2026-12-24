@@ -1,0 +1,11 @@
+Écran 6 (1200x540)
+texte « Mach mir einen Track » @ 255,35
+icône ✕ @ 1098,48
+texte « Schritt 1: Wähl einen Stil » @ 193,69
+bouton « Ändern » @ 499,120
+texte « Dieser Song wird im Modus Pro sein. » @ 251,120
+texte « Wähl einen Stil: Ich baue die Drums und dann die Teile des Songs. Du kannst alles ändern. Tippe auf eine Karte, um ihre Beschreibung zu lesen, ▶ zum Anhören. » @ 600,195
+bouton (éclair) « Techno 10 Stile » ⌄ [état « geschlossen »] @ 600,285
+bouton (disque) « House 9 Stile » ⌄ [état « geschlossen »] @ 600,381
+bouton (enceinte) « Bass Music 7 Stile » ⌄ [état « geschlossen »] @ 600,477
+bouton « Hip-Hop 7 Stile » (micro) ⌄ [coupé, état « geschlossen »] @ 600,535

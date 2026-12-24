@@ -1,0 +1,47 @@
+Écran 23 (588x1278)
+icône (dossier ouvert) ✓ « Acid Techno » @ 137,42
+bouton « Pro » @ 304,42
+bouton « E » ▾ @ 382,42
+icône ● @ 457,42
+bouton ▶ « dieser Teil » @ 536,42
+bouton « 138 BPM » @ 46,123
+icône « Intro 2 Takt 6/96 » ▾ @ 181,123
+bouton (flèches en boucle) [état « aus »] @ 462,123
+bouton « ? » @ 543,123
+onglet « Acid 303 Acid-Loop » [coupé, sélectionné] @ 72,204
+onglet « Vocals Mikrofon » @ 215,204
+onglet « Remix Trennen » @ 385,204
+bouton « Riser Synth » [coupé] @ 520,204
+image ← @ 10,205
+image → @ 577,205
+texte « Teil: E · Intro 2 » @ 117,273
+texte « Der Song läuft: Tippe auf das Raster und dieser Teil bleibt im Loop unter deinen Fingern. » @ 294,348
+texte « Acid 303 » @ 105,450
+bouton (étincelles) « Erzeug mir ein Pattern » @ 294,555
+texte « Dichte » @ 258,632
+texte « 80 % » @ 510,632
+curseur [état « 80 % », à 80 %, poignée @ 441,703] @ 294,703
+titre « BASSLINE · GRUNDTON C » @ 252,824
+bouton « ? » @ 440,824
+bouton « C D E » [sélectionné] @ 485,883
+texte « Länge » [coupé] @ 79,951
+bouton « 1 Takt » [coupé, sélectionné] @ 189,948
+bouton « 2 » [coupé] @ 298,948
+bouton « 3 » [coupé] @ 379,948
+bouton « 4 » [coupé] @ 460,948
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 29 % » ⌃ [état « eingeklappt »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » [désactivé] @ 147,1062
+icône ↷ « Wiederholen » [désactivé] @ 246,1062
+bouton ■ « der Song » @ 342,1062
+texte « 138 Tempo » @ 438,1062
+icône (trois points reliés) « Teilen » @ 534,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 340,1248
+texte « ✎  Notieren » @ 446,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 152,1248

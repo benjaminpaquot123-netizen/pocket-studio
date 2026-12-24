@@ -2,5 +2,10 @@
   "Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.": "즐겨찾기가 꽉 찼어요(%d). ☆ 하나를 빼면 새로 추가할 수 있어요.",
   "Il faut une connexion internet pour télécharger un instrument réel.": "리얼 악기를 다운로드하려면 인터넷 연결이 필요해요.",
   "Arrêter le téléchargement": "다운로드 정지",
-  "Connexion internet nécessaire": "인터넷 연결 필요"
+  "Connexion internet nécessaire": "인터넷 연결 필요",
+  "Il manque un pad dans ta prise : son fichier est illisible.": "테이크에 패드 하나가 빠졌어요: 파일을 읽을 수 없어요.",
+  "Il manque %d pads dans ta prise : leurs fichiers sont illisibles.": "테이크에 패드 %d개가 빠졌어요: 파일을 읽을 수 없어요.",
+  "Une ancienne prise manque : son fichier n'est plus sur le téléphone.": "이전 테이크 하나가 없어요: 파일이 더 이상 휴대폰에 없어요.",
+  "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.": "이전 테이크 %d개가 없어요: 파일이 더 이상 휴대폰에 없어요.",
+  "La prise qui attendait est annulée : retouche « Enregistrer ce que je joue » pour la relancer.": "기다리던 테이크가 취소됐어요: 다시 시작하려면 “내가 연주하는 걸 녹음”을 다시 누르세요."
 }

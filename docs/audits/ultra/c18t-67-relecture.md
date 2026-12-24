@@ -1,6 +1,6 @@
 # Relecture C18T-67
 
-relu : ddf822e8b2ca3f7bdc5d43f40aa61e009ade946a
+relu : 07ebe0c02584b6529db9d53613ef2a0977eb757a
 
 ## Méthode
 
@@ -36,5 +36,7 @@ Relecteur neuf, lecture seule de `b6317ebaa..ddf822e8b` (880d59e92, 956ba0342, a
 - Chaque test vise sa phrase au niveau du modèle ; 394 a aussi un test de bout en bout dans l'appli. Manque le bout en bout pour 25, 190 et 320.
 - `LiveCellsTest` : un témoin que la fiche disait « à garder vert » a été modifié ; son ancienne attente contredisait la phrase 394, c'est justifié.
 - Non vérifié : la comparaison du son de la première piste après sauvegarde et rechargement (414).
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de ddf822e8b2 à 07ebe0c025. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-67-rapport.md`).
 
 Verdict : 0 bloquant, 0 grave

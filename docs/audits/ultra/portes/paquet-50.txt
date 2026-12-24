@@ -39,3 +39,15 @@ filtre: c18t 08 *Coquille7GuideOnMixTest
 filtre: c18t 08 *GuideJourneyTest
 filtre: c18t 08 *RepTuto4GuidePanelTest
 filtre: c18t 08 *Zone3Round2Test
+zone: c18t 03 3093ea8897f52763ccd2f992ac42ac797cefcdb3
+filtre: c18t 03 *C18t03*
+filtre: c18t 03 *StemBoard*
+filtre: c18t 03 *RepT17Remix*
+filtre: c18t 03 *Cut*
+filtre: c18t 03 *Shelf*
+filtre: c18t 03 *Workshop*
+filtre: c18t 03 *LiveRemixCell*
+filtre: c18t 03 *LiveCell*
+filtre: c18t 03 *RepV1WholeSongCellTest
+filtre: c18t 03 *PadLiveTakeTest
+filtre: c18t 03 *AcidRemix1*

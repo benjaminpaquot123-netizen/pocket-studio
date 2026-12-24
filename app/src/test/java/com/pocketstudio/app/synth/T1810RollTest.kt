@@ -241,6 +241,28 @@ class T1810RollTest {
         assertRowsInSight(notes.map { it.pitch }.distinct())
     }
 
+    /** V2-072: a bar filled only on its first half, chosen by its number, is a bar all the same. */
+    @Test
+    fun aHalfFilledBarChosenByItsNumberStartsAgainOnBarTwo() {
+        clips = mapOf(0 to NoteClip(32, listOf(Note(0, 2 * t, 72), Note(4 * t, 2 * t, 74))))
+        roll()
+        compose.onNodeWithTag("roll_bar_0", useUnmergedTree = true).performClick()
+        idle()
+        click("sel_duplicate")
+        assertEquals(listOf(0, 4, 16, 20), clip.notes.map { it.start / t }.sorted())
+    }
+
+    /** V2-072 by the button: the bar chosen by its number, « Dupliquer ». */
+    @Test
+    fun aBarDuplicatedStartsAgainOnBarTwo() {
+        clips = mapOf(0 to NoteClip(32, listOf(Note(0, 2 * t, 72), Note(8 * t, 2 * t, 74))))
+        roll()
+        compose.onNodeWithTag("roll_bar_0", useUnmergedTree = true).performClick()
+        idle()
+        click("sel_duplicate")
+        assertEquals(listOf(0, 8, 16, 24), clip.notes.map { it.start / t }.sorted())
+    }
+
     private fun translated(words: String) {
         val missing = Lang.entries.filter { it != Lang.FR && I18n.table(it)[words].isNullOrBlank() }
         assertTrue("not translated in $missing", missing.isEmpty())

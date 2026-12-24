@@ -102,7 +102,7 @@ object NoteEdits {
     }
 
     /** A copy of the selection right after it (aligned on the bar when it spans whole bars). */
-    fun duplicate(clip: NoteClip, selection: Set<Note>): Result {
+    fun duplicate(clip: NoteClip, selection: Set<Note>, barTicks: Int = 16 * NoteClip.TICKS_PER_STEP): Result {
         if (selection.isEmpty()) return Result(clip, selection)
         val first = selection.minOf { it.start }
         val end = selection.maxOf { it.end }

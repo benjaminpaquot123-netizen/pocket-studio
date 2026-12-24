@@ -1,6 +1,6 @@
 # C18T-87 : kits, packs, pads et leurs boucles (rapport)
 
-Base : 60fdc714900e6cd67753c3f2aad045548f0ac0f0. Branche : `eq/c18t-87`. Code testé : be57cc609. Tout est « tenté » (pas encore constaté par un testeur neuf). Choix : `docs/decisions/c18t-87.md`.
+Base : 60fdc714900e6cd67753c3f2aad045548f0ac0f0. Branche : `eq/c18t-87`. Base commune fusionnée ensuite : `eq/c18t-base2` à 9edabfe11, sans conflit. Code testé : f0ff96f95. Tout est « tenté » (pas encore constaté par un testeur neuf). Choix : `docs/decisions/c18t-87.md`.
 
 tests: *C18t87SonsTest *C18t87PadsTest *C18t87KitPendantTest *C18t87ConseilTest *C18t87Pack808Test *C18t87ChokeTest *C18t87DeuxDoigtsTest *C18t87KitLangueTest
 fichiers: app/src/main/java/com/pocketstudio/app/rhythm/KitAndPadSheets.kt app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmChooseKit.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmLoadKit.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmLoadPackKit.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmPackImport.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmPadSamples.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmPutKit.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmSampleJob.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmUndoDone.kt app/src/main/java/com/pocketstudio/app/rhythm/ZipPack.kt project-model/src/main/resources/i18n/ app/src/test/java/com/pocketstudio/app/rhythm/
@@ -39,6 +39,7 @@ Phrases d'acceptation :
 - C18-rythme-364 : « Choisir un pack comme kit garde la basse 808 du morceau, ou l'appli dit qu'elle est remplacée. » (C18t87Pack808Test#aPackKitKeepsThe808BassOrSaysSo). Elle est gardée, et c'est dit.
 - C18-rythme-399 : « Un autre son mis sur le charley fermé du kit coupe encore le charley ouvert. » (C18t87ChokeTest#anotherClosedHatStillCutsTheOpenOne)
 - « Kit ▾ » dans une autre langue : la tuile du kit chargé est cochée comme en français (C18t87KitLangueTest, anglais et japonais).
+- Point 6 : « J'essaie une autre mesure, je vide un pad, puis je change la longueur et reviens à l'ancienne mesure : le pad vidé reste vide. » (C18t87PadsTest#aPadEmptiedStaysEmptyWhenTheOldMetreComesBack, avec et sans changement de longueur ; les autres pads gardent leurs coups). Défaut noté dans les limites de `c18t-n12-rapport.md`, sans numéro.
 
 ## Chemins
 
@@ -57,6 +58,7 @@ chemin: Rythme, « Kit ▾ », pack et basse 808 | test: C18t87Pack808Test#aPack
 chemin: Feuille du pad, autre son sur le charley fermé | test: C18t87ChokeTest#anotherClosedHatStillCutsTheOpenOne
 chemin: Rythme, carte du son du pad, deux doigts | test: C18t87DeuxDoigtsTest#aSliderHeldKeepsToItsPadWhenAnotherIsPlayed
 chemin: Rythme, « Kit ▾ » en anglais | test: C18t87KitLangueTest#thePackOnThePadsIsTickedInEnglish
+chemin: Rythme, autre mesure, deux mesures de long, vider un pad, retour | test: C18t87PadsTest#aPadEmptiedStaysEmptyWhenTheOldMetreComesBack
 chemin: Rythme, « Kit ▾ » en japonais | test: C18t87KitLangueTest#thePackOnThePadsIsTickedInJapanese
 
 ## En partie
@@ -71,24 +73,23 @@ chemin: Rythme, « Kit ▾ » en japonais | test: C18t87KitLangueTest#thePackOnT
 ## Non pris
 
 - 231, 386, 408, 436 et S09 : non pris (détail, consigne du 24/12).
-- Point 6 (« J'essaie une autre mesure, je vide un pad, puis je change la longueur et reviens à l'ancienne mesure : le pad vidé reste vide. ») : non pris. Le 2026-12-24, `docs/audits/ultra/c18t-base2-relecture.md` n'est pas sur `eq/c18t-base2` (tête 46dfa0d08) : pas de fusion, donc pas de point 6. À la fusion, `RhythmScreen.kt` et `Project.kt` sont changés des deux côtés.
 - Aucun point « déjà fait » : chaque défaut avait son test rouge.
 
 ## Tests joués
 
 - Avant les corrections : 24 tests `C18t87*` de l'appli, 15 rouges ; 4 du modèle, 2 rouges. Les autres sont des témoins. Des tests ont été ajoutés ou refaits en cours de route (`C18t87ConseilTest`, `C18t87KitLangueTest`) : remis sur l'ancien `RvmPackImport.kt`, `RvmChooseKit.kt` et `KitAndPadSheets.kt`, 6 de leurs 9 tests sont rouges, les 3 autres sont les témoins.
-- Après, sur be57cc609 : 25 tests `C18t87*` de l'appli, et `ZipPackTest`, `C18t62NotAZipTest`, `TrappedSoundFilesTest` : 37 tests, tous verts.
-- Les trois lignes suivantes ont été jouées sur 79e79522f. Depuis : `Project.kt` rendu tel qu'à la base, un cas d'erreur de plus dans `RvmPackImport.kt`, un test durci.
-- `:project-model:test` entier : 2399 tests, 1 rouge, `I18nCatalogTest#noTranslationIsLeftUnused` (hérité : 17 clés orphelines, aucune de ce lot).
-- 73 classes qui touchent ces fichiers (67 anciennes, 6 du lot) : 772 tests, 114 sautés, 2 rouges, les deux de `GestureBudgetTest` annoncés hérités (`changingATracksSoundFromItsNameIsTwoGestures`, `changingASoundFromTheReadyCardIsTwoTouches`).
-- `scripts/bench/garde-transverse.sh` : 48 classes, 757 tests, verts ; sa partie « langues » est rouge pour le seul `I18nCatalogTest#noTranslationIsLeftUnused`, hérité.
-- `scripts/bench/selftest.sh` : joué sur le commit de ce rapport ; son résultat est dans la relecture.
+- Point 6 : rouge après la fusion (le coup du quatrième temps revenait), vert ensuite. Son refusé par le moteur : le test est rouge sur le `RvmPackImport.kt` de fbf400e75, vert ensuite.
+- Après, sur f0ff96f95, base commune fusionnée :
+  - `:project-model:test` entier : 2415 tests, 1 sauté, 1 rouge, `I18nCatalogTest#noTranslationIsLeftUnused` (hérité : 17 clés orphelines, aucune de ce lot).
+  - 85 classes qui touchent ces fichiers ou la mesure, dont les 8 du lot (27 tests) : 817 tests, 114 sautés, 0 rouge.
+  - `scripts/bench/garde-transverse.sh` : 48 classes, 757 tests, verts ; seule sa partie « langues » est rouge, pour le même `I18nCatalogTest#noTranslationIsLeftUnused`, hérité.
+  - `scripts/bench/selftest.sh` : joué sur le commit de ce rapport ; son résultat est dans la relecture.
 
 ## Limites
 
 - Un kit abandonné faute de mémoire laisse les sons déjà préparés dans `PadSamples.waiting` jusqu'à dix minutes (`PadSamples.kt` n'est pas permis) : un nouvel essai immédiat a donc un peu moins de mémoire.
 - La mémoire pleine, le téléphone plein et la banque illisible sont simulés dans les tests : rien n'a été essayé sur un vrai téléphone.
-- Un son de pack décodé mais refusé par le moteur est laissé de côté seul (constat de relecture) : pas de test, le moteur n'est pas là sous Robolectric.
+- Le même kit intégré choisi deux fois de suite, le message encore affiché : son « Annuler » ne défait plus le premier choix ; l'annulation générale le défait.
 - « Kit ▾ » n'ouvre que la banque choisie ; après un échec d'ouverture, rouvrir la feuille ne réessaie pas.
 - Pendant un enregistrement au micro, le refus dit « un son est en cours de préparation ».
 - Import arrêté faute de place ou de mémoire : la raison est dite, pas le nombre de sons non posés.

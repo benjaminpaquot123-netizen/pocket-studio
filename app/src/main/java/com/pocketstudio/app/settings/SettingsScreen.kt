@@ -45,7 +45,12 @@ class SettingsActions(
     val update: ((AppSettings) -> AppSettings) -> Unit = {},
     val reset: () -> Unit = {},
     val openGuide: () -> Unit = {},
+    /** T17-72: the pages that set the sound and the keyboard, found here too (they stay in Plus). */
+    val pages: List<SettingsPage> = emptyList(),
 )
+
+/** A page Réglages leads to: its name, what it does, its way. */
+class SettingsPage(val tag: String, val label: String, val hint: String, val open: () -> Unit)
 
 /** Réglages: look, notes, feel, sound; the same for every project. */
 @Composable
@@ -127,6 +132,10 @@ fun SettingsScreen(s: AppSettings, version: String, actions: SettingsActions) {
                 tr("« Rapide » répond au doigt sans délai. Si le son craque, passe à « Sûr » : un tout petit peu plus de retard, mais fini les craquements."),
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
             )
+            actions.pages.forEach { p ->
+                OutlinedButton(onClick = p.open, modifier = Modifier.fillMaxWidth().testTag("settings_page_${p.tag}")) { Text(p.label) }
+                Text(p.hint, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+            }
         }
         NeonCard {
             SectionLabel(tr("Aide"))

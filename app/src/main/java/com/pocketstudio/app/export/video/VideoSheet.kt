@@ -33,6 +33,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -40,6 +41,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -108,8 +110,12 @@ fun previewFrame(plan: VideoPlan, renderer: (VideoPlan, VideoLevels.Levels) -> V
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VideoSheet(ui: VideoSheetUi, actions: VideoSheetActions) {
-    val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    // While the video is being made the sheet stays: a swipe would hide the progress, not stop it.
+    // While the video is being made the sheet stays: a swipe would hide the progress, not stop it. REP-V1-GRAVES
+    // (V1-002): the refusal is the sheet's own. Material hides a sheet before it asks to close it: refused only in
+    // onDismissRequest, the sheet stayed there unseen and took every touch.
+    val running by rememberUpdatedState(ui.run.running)
+    val mayMove = remember { { to: SheetValue -> to != SheetValue.Hidden || !running } }
+    val state = rememberModalBottomSheetState(skipPartiallyExpanded = true, confirmValueChange = mayMove)
     ScaledBottomSheet(onDismissRequest = { if (!ui.run.running) actions.close() }, sheetState = state, containerColor = Neon.Surface) {
         VideoSheetContent(ui, actions)
     }

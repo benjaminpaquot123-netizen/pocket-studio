@@ -79,10 +79,10 @@ internal fun PageRow(ui: PadLiveUi, actions: PadLiveActions, onPack: (String) ->
         // T17-84: also when the name, one word under the icon at its smallest, is wider than that (Japanese « Drum & bass »).
         val name = PadLive.pack(ui.pack)?.let { packName(it) }.orEmpty()
         val measurer = androidx.compose.ui.text.rememberTextMeasurer()
-        val packStyle = MaterialTheme.typography.labelMedium.copy(fontSize = PACK_NAME_SP)
+        val packStyle = MaterialTheme.typography.labelMedium.copy(fontSize = PACK_NAME_SP, letterSpacing = 0.sp)
         val packMin = with(androidx.compose.ui.platform.LocalDensity.current) {
             val words = if (' ' in name) 0 else measurer.measure(name, packStyle, maxLines = 1, softWrap = false).size.width
-            maxOf(PACK_NAME_MIN.roundToPx(), words + 5.dp.roundToPx())
+            maxOf(PACK_NAME_MIN.roundToPx(), words + 1.dp.roundToPx())
         }
         val pages: @Composable () -> Unit = {
             Row(Modifier.clip(RoundedCornerShape(14.dp)).background(Neon.Surface).padding(4.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -126,7 +126,7 @@ internal fun PageRow(ui: PadLiveUi, actions: PadLiveActions, onPack: (String) ->
                 }
             }
         } else {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (compact) 5.dp else 8.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 8.dp)) {
                 pages()
                 Box(Modifier.weight(1f).onGloballyPositioned { if (it.size.width < packMin) squeezed = true }) { PackPicker(ui, actions, compact, onPack) }
                 help()
@@ -150,7 +150,7 @@ private fun ChallengeButton(ui: PadLiveUi, actions: PadLiveActions, compact: Boo
             .border(1.dp, gold.copy(alpha = if (on) 0.9f else 0.45f), RoundedCornerShape(14.dp))
             .clickable(role = Role.Button, onClick = actions.challenge)
             .semantics { contentDescription = tr("Défi : refais ce rythme") }
-            .padding(horizontal = if (compact) 10.dp else 14.dp).testTag("padlive_challenge_open"),
+            .padding(horizontal = if (starOnly) 8.dp else if (compact) 10.dp else 14.dp).testTag("padlive_challenge_open"),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (starOnly) {
@@ -174,8 +174,8 @@ private val PACK_WORDS_MIN = 140.dp
 /** LP-25: from this width to [PACK_WORDS_MIN], the pack's name goes whole under its icon (as « Défi » under its star). */
 private val PACK_NAME_MIN = 44.dp
 
-/** The smallest the pack's name gets under its icon. */
-private val PACK_NAME_SP = 8.sp
+/** The smallest the pack's name gets under its icon (LP-PETITS: no text of the pages under 10 sp). */
+private val PACK_NAME_SP = 10.sp
 
 @Composable
 private fun PackPicker(ui: PadLiveUi, actions: PadLiveActions, compact: Boolean = false, onPack: (String) -> Unit = {}) {
@@ -190,7 +190,7 @@ private fun PackPicker(ui: PadLiveUi, actions: PadLiveActions, compact: Boolean 
                 .clickable(enabled = ui.busy == null, role = Role.Button) { open = true }
                 // Lot F43, LP-47: the button says its pack (TalkBack, the bench) and wears the packs' icon, even squeezed.
                 .semantics { contentDescription = current?.let { tr("Pack : %s", packName(it)) } ?: tr("Pack…") }
-                .padding(start = if (iconOnly || under) 2.dp else 10.dp, end = if (iconOnly || under) 2.dp else 14.dp).testTag("padlive_pack"),
+                .padding(start = if (iconOnly || under) 0.dp else 10.dp, end = if (iconOnly || under) 0.dp else 14.dp).testTag("padlive_pack"),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = if (iconOnly || under) Arrangement.Center else Arrangement.spacedBy(6.dp),
         ) {
@@ -206,7 +206,7 @@ private fun PackPicker(ui: PadLiveUi, actions: PadLiveActions, compact: Boolean 
                     // One word stays on one line (in Japanese, its last letter went alone under it).
                     val name = current?.let { packName(it) } ?: tr("Pack…")
                     com.pocketstudio.ui.FitText(
-                        name, style = MaterialTheme.typography.labelMedium, color = Neon.TextPrimary, maxLines = if (' ' in name) 2 else 1,
+                        name, style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.sp), color = Neon.TextPrimary, maxLines = if (' ' in name) 2 else 1,
                         min = PACK_NAME_SP,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                     )

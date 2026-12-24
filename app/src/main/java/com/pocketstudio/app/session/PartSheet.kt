@@ -66,6 +66,9 @@ import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
+import com.pocketstudio.model.songBars
+import com.pocketstudio.model.curveBars
+import com.pocketstudio.model.fadeReaches
 import com.pocketstudio.model.buildUpBefore
 import com.pocketstudio.model.breakAfter
 import com.pocketstudio.model.fadeIn
@@ -190,17 +193,28 @@ fun PartIntent.doneText(title: String): String = when (this) {
  */
 fun PartIntent.refusal(project: Project? = null, index: Int = 0): String = when (this) {
     PartIntent.FadeIn, PartIntent.FadeOut -> when {
-        project == null -> tr("Rien n'a changé : le fondu est déjà là, ou les 16 courbes sont prises.")
-        project.partBar(index) >= AutomationLane.MAX_SONG_BARS - 1 ->
-            tr("Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau.", AutomationLane.MAX_SONG_BARS - 1)
-        // The volume has its curve: only the same fade changes nothing (a curve holds MAX_SONG_BARS bars).
-        project.automation.any { it.target == AutoTarget.masterVolume() } && project.partBar(index) + project.partBars(index) <= AutomationLane.MAX_SONG_BARS ->
+        // C18T-69 (C18-rythme-428): the notice knows no project; the sheet's own line names the one reason.
+        project == null -> tr("Rien n'a changé : le fondu est déjà là, les courbes sont toutes prises, ou le morceau est trop long.")
+        !project.fadeReaches(index) -> tr("Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau.", project.curveBars)
+        // The volume has its curve: only the same fade changes nothing.
+        project.automation.any { it.target == AutoTarget.masterVolume() } ->
             tr("Rien n'a changé : le fondu est déjà là.")
         else -> tr("Rien n'a changé : les 16 courbes sont prises. Retires-en une dans Mix.")
     }
+    // C18T-69 (C18-rythme-197): an ending is refused when its fade has no curve.
+    PartIntent.Ending -> when {
+        project == null -> tr("Rien n'a changé : les 16 courbes sont prises, il n'y a plus de place, ou le morceau est trop long.")
+        project.songBars + PartIntents.BARS > project.curveBars ->
+            tr("Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau.", project.curveBars)
+        project.automation.size >= AutomationLane.MAX_LANES && project.automation.none { it.target == AutoTarget.masterVolume() } ->
+            tr("Rien n'a changé : les 16 courbes sont prises. Retires-en une dans Mix.")
+        else -> noRoom()
+    }
     is PartIntent.BuildUp -> tr("Rien n'a changé : les 16 courbes sont prises. Retires-en une dans Mix.")
-    else -> tr("Rien n'a changé : il n'y a plus de place pour une partie (24 au plus, 128 dans le morceau). Vide-en une pour continuer.")
+    else -> noRoom()
 }
+
+private fun noRoom() = tr("Rien n'a changé : il n'y a plus de place pour une partie (24 au plus, 128 dans le morceau). Vide-en une pour continuer.")
 
 /** What the part sheet shows about song part [index]. */
 data class PartSheetUi(
@@ -289,6 +303,8 @@ class PartMoreActions(
 fun PartIntent.saidIn(before: Project?, index: Int, ui: PartSheetUi): String? = when {
     this == PartIntent.EditAll -> tr("Fait : %s.", ui.title + " · " + com.pocketstudio.model.i18n.trCount(ui.played, "1 partie", "%d parties")) + " " +
         tr("Les écrans restent sur la partie choisie : tu la modifies pendant que le morceau continue.")
+    // C18T-69 (C18-rythme-282): the level already lit does nothing, whatever a finer detail would change.
+    this is PartIntent.Energy && before?.partEnergy(index) == level -> null
     // C1: at energy 2 a part that would go silent keeps a sound, and the sheet says so.
     this is PartIntent.Energy && before != null && applyTo(before, index) != before && before.energyKeepsASound(index, level) ->
         doneText(ui.title) + " " + tr("Un son reste pour qu'elle ne soit pas muette.")
@@ -420,7 +436,7 @@ fun PartSheetContent(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () 
                 typed, { typed = it.filter(Char::isDigit).take(3) },
                 label = { Text(tr("mesures")) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                keyboardActions = KeyboardActions(onDone = { n?.let { onIntent(PartIntent.Bars(it)) } }),
+                keyboardActions = KeyboardActions(onDone = { n?.takeIf { it != ui.bars }?.let { onIntent(PartIntent.Bars(it)) } }),
                 // The field gives way, never « OK »: the button stays on one line at any width.
                 modifier = Modifier.weight(1f, fill = false).widthIn(max = 110.dp).testTag("part_bars_field"),
             )

@@ -52,7 +52,7 @@ Notes seulement, jamais fusionnées. « PRÊT » = `pre-vol.sh c18t NN` sur la t
 - 36 : self-test vert (343 verts, 0 rouge), balayage 0 grave, sièges a (ch. 1 à 13) et b (ch. 6 à 13) finis, 0 bloqué, 0 grave. Écart : plusieurs gestes enchaînés dans un même appel, 27 fois pour a, 16 fois pour b. Origine des défauts (lot ou déjà là) non cherchée :
   - moyen, vu par les deux : chapitre 12, « Accords » baissé, la consigne redemande « Accords » et « Mélodie » reste hors de l'écran ; « Lire » puis « Y aller » débloquent ;
   - finitions : « réverbe », « caisse claire » et « LUFS » jamais expliqués ; chapitre 3 « les 3 notes » quand une seule reste ; pas de « Bravo, chapitre fini » aux chapitres 2, 7 et 11 ; revoir un chapitre après la fin ne montre rien ; « Écouter mon morceau » joue seulement la boucle au chapitre 8. Le reste est dans les deux rapports.
-- 48 (code 68c6c55380) : self-test vert (343 verts, 0 rouge). Siège a (Boom bap, ch. 2 à 13) fini, 0 bloqué, 0 grave. Siège b (Acid house, ch. 1 à 9) fini, mais **3 graves**, tous revus sans le lot :
+- 48 (code 68c6c55380) : self-test vert (343 verts, 0 rouge). Siège a (Boom bap, ch. 2 à 13) fini, 0 bloqué, 0 grave. Siège b (Acid house, ch. 1 à 9) fini, mais **3 graves**, tous revus :
   1. chapitre 1 : la consigne demande 120 BPM et refuse 120 ; 130 est accepté. Cause lue : `tutos/acid_house.json:26` dit 120, `StyleRecipes.kt` donne 130 à « acid_house ». Les deux fichiers sont identiques dans le paquet 50 sans le lot 48 ;
   2. chapitre 2 : « Montre-moi » pose les 13 notes de la 303 puis les efface, 4 fois sur 4 ;
   3. chapitre 2 : « Écris-moi une ligne », entouré par le tuto, écrit une ligne aussitôt refusée.

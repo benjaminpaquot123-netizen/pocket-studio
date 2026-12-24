@@ -21,6 +21,7 @@ internal fun RhythmViewModel.followPlaybackAfterHistory(sceneHeard: Int?, before
     if (songBefore != null) followSongPlaces(songBefore)
     if (sceneHeard == null) {
         syncEngine()
+        rearmMoved()
         return
     }
     val ui = _sessionUi.value
@@ -65,6 +66,7 @@ internal fun RhythmViewModel.followPlaybackAfterHistory(sceneHeard: Int?, before
         if (NativeEngine.isAvailable) stageSongPart()
     } else {
         syncEngine()
+        rearmMoved()
         // A waiting scene that undo took away (a duplicate) is dropped, not played empty.
         // C18-rythme-402: one that was there and empty before it was filled comes back empty: dropped too.
         ui.pending?.let {

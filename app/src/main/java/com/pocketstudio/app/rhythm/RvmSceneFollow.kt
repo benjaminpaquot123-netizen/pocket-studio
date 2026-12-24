@@ -1,5 +1,8 @@
 package com.pocketstudio.app.rhythm
 
+import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.LiveSlots
+import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.removeEmptyScene
 import kotlinx.coroutines.flow.map
@@ -38,4 +41,27 @@ internal fun RhythmViewModel.followSceneMove(map: (Int) -> Int) {
     heardScene = heardScene?.let(map)
     val ui = _sessionUi.value
     _sessionUi.value = ui.copy(pending = ui.pending?.let(map), removed = ui.removed?.let { it.copy(scene = map(it.scene)) })
+    // C18-live-21: the grid too; a cell waiting has its launch sent again under its new number ([rearmMoved]).
+    val grid = _liveGrid.value ?: return
+    fun moved(scene: Int) = if (scene >= 0) map(scene) else scene
+    _liveGrid.value = grid.copy(
+        row = moved(grid.row), pendingRow = grid.pendingRow?.let(::moved),
+        slots = grid.slots.mapIndexed { k, s ->
+            val pending = s.pending?.let(::moved)
+            if (pending != s.pending) stagedFrom[k] = null
+            s.copy(playing = moved(s.playing), pending = pending)
+        },
+    )
+}
+
+/** C18-live-21: the cells waiting whose scene moved ([followSceneMove]) wait for the same line under its new number. */
+internal fun RhythmViewModel.rearmMoved() {
+    val grid = _liveGrid.value ?: return
+    if (!_transport.value.playing) return
+    (0 until LiveSlots.COUNT).filter { (grid.slot(it).pending ?: -1) >= 0 && stagedFrom[it] == null }.groupBy { grid.slot(it).pending!! }.forEach { (scene, slots) ->
+        val mask = slots.fold(0) { acc, k -> acc or (1 shl k) }
+        if (scene in project.value.allScenes.indices) return@forEach armSlots(mask, scene)
+        if (NativeEngine.isAvailable) NativeEngine.cancelLaunch(mask)
+        _liveGrid.value = liveNow().cancelled(mask)
+    }
 }

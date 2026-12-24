@@ -44,6 +44,28 @@ class C18t74PassageTest {
         assertEquals(tempos.map { 2 }, tempos.map { ceil(after(it, 16).steps(it) / 16.0).toInt() })
     }
 
+    /** Heard 40 ms early (« Décaler la prise ») or stopped just before its last bar line: the same loop, the same fault. */
+    @Test
+    fun aLoopHeardEarlyOrAShortOneKeepsItsStepsToo() {
+        fun steps(bpm: Double, frames: Int, offsetMs: Float): Int {
+            val clip = loop(bpm).copy(seconds = frames / rate.toDouble()).withOffset(offsetMs)
+            assertEquals("before at $bpm", 32, clip.steps(bpm))
+            val out = AudioEdits.passage(flat(frames, 0.1f), PunchIn(clip, 16, 32), flat(framesOf(32, bpm) + rate / 2, 0.2f), 0, bpm)!!.pcm
+            assertEquals("sung again to its end at $bpm", 0.2f, out.data[out.frames - rate / 50], 0f)
+            return clip.copy(seconds = out.seconds).engineLoopSteps(32, bpm)
+        }
+        assertEquals("40 ms early", tempos.map { 32 }, tempos.map { steps(it, framesOf(32, it), -40f) })
+        assertEquals("30 ms short", tempos.map { 32 }, tempos.map { steps(it, framesOf(32, it) - 1440, 0f) })
+    }
+
+    /** In the song nothing waits for a loop: a voice heard early still gets its last word whole. */
+    @Test
+    fun control_aVoiceOfTheSongHeardEarlyKeepsItsLastWord() {
+        val clip = loop(120.0).copy(once = false, fit = false, song = true).withOffset(-40f)
+        val out = AudioEdits.passage(flat(192_000, 0.1f), PunchIn(clip, 16, 32), flat(216_000, 0.2f), 0, 120.0)!!.pcm
+        assertEquals("up to its bar line", 0.2f, out.data[192_000 + 1920 - 480], 0f)
+    }
+
     @Test
     fun control_theNewSoundIsInItsBarAndTheOldOneBefore() {
         for (bpm in tempos) {

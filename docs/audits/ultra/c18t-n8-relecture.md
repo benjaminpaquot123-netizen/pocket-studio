@@ -1,6 +1,8 @@
 # C18T-N8 : relecture neuve
 
-relu : df8188b661fee6b90b8ab2a450cfae95b5dffbee
+relu : 6db9bfa78ab01c0f4fe77f12d1265f706f179ca0
+
+Ce commit est le lot (relu à df8188b66) plus deux fusions, relues à part : voir « Les deux fusions ».
 
 Un relecteur neuf, en lecture seule, sans test lancé, en deux temps : tout le lot à 9166f0844, puis la retouche 9166f0844..df8188b66 (code final ; depuis, seuls des textes ont changé). Son point 1 du premier temps, l'ancienne référence entendue pendant la lecture de la suivante, a été réparé (rouge 9e0ecf779, vert df8188b66).
 
@@ -24,5 +26,17 @@ Non joué : la fermeture réelle de l'écran (`onCleared`) avec une sauvegarde q
 ## Self-test du banc
 
 `scripts/bench/selftest.sh` sur 91cfa0cd8 (même code que df8188b66) : vert, 401 verts, 0 rouge, 168 sautés.
+
+## Les deux fusions
+
+7abfaf825 (tête de C18T-74, fad99140e) et 6db9bfa78 (tête de C18T-N2, 9b5d195f2), relues par un second relecteur neuf, en lecture seule, sans test lancé. Aucun code, aucune traduction ni aucun test perdu ; aucune clé en double ; la longueur annoncée à l'import suit ce que l'appli construit.
+
+Conflits : `PadLiveScreen.kt` (ordre de deux déclarations, notre côté), `PadSamples.kt` (côté 74, 60 lettres), `SongImportSheet.kt` (les deux côtés ; tempo trop loin et briques à la fois : la longueur est comptée sur les briques faites, avec un test neuf). `C18tN8PadNamesTest` suit la limite de 60 lettres.
+
+13. gêne, née de la fusion (`SongImportSheet.kt`, commentaire au-dessus d'`importNotes`) : il dit que les briques gardent la chanson entière ; c'est faux quand le tempo est trop loin. Commentaire seul, laissé.
+14. mineur, déjà dans N2 (`AppRoot.kt:6012`) : `padMutes` n'est pas passé à `SimpleMixUi` ; un pad coupé n'est pas dit « coupée » dans le Mix simple. AIL-51 reste à brancher : ligne dans `c18t-n2-rapport.md:16-20`.
+15. mineur, déjà dans les parents, lu mais non exécuté (`RhythmViewModel.useSong`) : tempo trop loin, l'avis peut dire « aussi long que la chanson » après l'annonce d'une coupe. Déjà noté dans `c18t-n4-rapport.md:55`.
+
+Tests ciblés : premier passage, 334 tests dont 137 sautés (captures de `PadLiveScreenshotTest`), 5 rouges. Trois venaient de tests à ajuster (limite de 60 lettres, arrondi du test neuf) et sont verts au second passage : 282 tests, 0 rouge, 0 sauté. Restent les 2 rouges de `CountWordsTest`, hérités : les phrases citées sont déjà dans les têtes d'origine. Self-test du banc, garde transverse et `:project-model:test` non rejoués après les fusions.
 
 Verdict : 0 bloquant, 0 grave

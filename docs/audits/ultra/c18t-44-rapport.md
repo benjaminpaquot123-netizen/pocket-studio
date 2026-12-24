@@ -22,14 +22,14 @@ Branche `eq/c18t-44`, posée sur la tête finie de `eq/c18t-34` (3d5611fe4), ave
 - Un seuil a changé après ce commit rouge : `C18t44ModeChipTest` demande 9 sp quand la police du téléphone est agrandie, soit 11,7 dp vus. Il jugeait la taille écrite, pas la taille vue.
 - `C18t44BarTutoTest` était vert d'emblée : c'est un contrôle de la barre du tuto, pas une preuve.
 - `9418fd656` : la purge des traductions inutiles ne lit pas `changelog.txt` et aurait effacé les cinq lignes traduites. Elles sont aussi écrites dans `RecetteModel.kt`, avec un test.
-- `0f6f1c829` rouge, `4129de49e` vert : manques trouvés par la relecture neuve. Police du téléphone à 115 % et plus : « Mon morceau », « Compartilhar » et d'autres étaient coupés dans le rail. Et un recul de mon lot : police à 200 % sur un écran de 393 dp, mode complet, le nom du morceau disparaissait de la barre du haut dans 12 langues.
+- `0f6f1c829` rouge, `4129de49e` vert : manques trouvés par la relecture neuve. Police du téléphone à 115 % et plus : « Mon morceau », « Compartilhar » et d'autres étaient coupés dans le rail. Et un recul de mon lot : police à 200 % sur un écran de 393 dp, mode complet, le nom du morceau disparaissait de la barre du haut dans 12 langues avec une partie affichée, 13 sans partie.
 
 ## Choix
 Les choix et retours arrière sont dans `docs/decisions/c18t-44.md`.
 
 ## À savoir
 - Règle à proposer au chef : « À chaque version, `changelog.txt`, la liste TRANSLATED_NEWS de `RecetteModel.kt` et les 14 catalogues changent ensemble. » Sinon la nouveauté s'affiche en français, et `C18t44NewsTest#theNewsIsInEveryLanguage` est rouge.
-- Un très long nom de morceau, dans la rangée du haut, peut perdre jusqu'à une vingtaine de dp au profit du mot du mode ; il finit alors par « … ».
+- Un très long nom de morceau, dans la rangée du haut, peut perdre jusqu'à une vingtaine de dp au profit du mot du mode : il rapetisse, passe sur deux ou trois lignes, puis disparaît et laisse le dossier seul. Il faut un seul mot d'une vingtaine de lettres ou plus. Trouvé par calcul, aucun test ne le couvre.
 - Entre 504 et 519 dp de rangée utile (appareil pliable, petite tablette debout), une fenêtre d'environ 2 dp peut faire passer la puce « A · Couplet » à « A ». Trouvé par calcul, pas vu à l'écran ; aucun bouton ne se perd.
 - Avec un cours commencé, sur un écran de 360x780, le choix Remix passe en partie sous le bord bas : la carte du cours est passée devant.
 - Police à 200 % : dans le rail, « Mix » est écrit plus gros que « Mon morceau », chaque nom prenant la taille qui tient.
@@ -47,7 +47,7 @@ Les choix et retours arrière sont dans `docs/decisions/c18t-44.md`.
 ## Vérifications sur `4129de49e`
 - `*C18t44*` (9 classes) et les anciens tests des fichiers touchés : 488 tests, 0 rouge.
 - `scripts/bench/garde-transverse.sh` entière : 48 classes, 757 tests de l'appli verts. Sa partie langues sort en rouge, sur le seul `I18nCatalogTest#noTranslationIsLeftUnused`, hérité.
-- `:project-model:test` en entier, joué sur `5ffd23972` : 2029 tests, 1 sauté, 1 rouge, le même hérité (neuf clés orphelines d'autres zones). La partie langues a été rejouée sur `9418fd656` ; rien n'a changé dans ce module depuis.
+- `:project-model:test` en entier, joué sur `5ffd23972` : 2029 tests, 1 sauté, 1 rouge, le même test, sur 14 clés : cinq venaient de ce lot, neuf sont héritées d'autres zones. `9418fd656` a réglé les cinq ; la partie langues, rejouée dessus, n'est plus rouge que sur les neuf. Rien n'a changé dans ce module depuis.
 - `scripts/bench/selftest.sh` : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés (sièges hors d'un tour).
 
 ## Tests

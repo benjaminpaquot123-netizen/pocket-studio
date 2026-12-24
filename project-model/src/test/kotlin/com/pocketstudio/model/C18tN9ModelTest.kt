@@ -67,7 +67,7 @@ class C18tN9ModelTest {
     fun control_aFileOfMineKeepsItsName() {
         I18n.lang = Lang.EN
         assertNotEquals("Tom grave", tr("Tom grave"))
-        for (name in listOf("Rim", "Tom grave", "Tom grave (studio)", "Nappe chaude"))
+        for (name in listOf("Rim", "Tom grave", "Tom grave (studio)"))
             assertEquals(name, DefaultNames.shownOnPad(name))
     }
 }

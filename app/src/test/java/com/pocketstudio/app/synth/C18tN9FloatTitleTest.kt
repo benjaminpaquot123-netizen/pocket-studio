@@ -71,7 +71,8 @@ class C18tN9FloatTitleTest {
             val layouts = ArrayList<TextLayoutResult>()
             node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(layouts)
             val l = layouts.first()
-            if (l.lineCount > 1 || l.hasVisualOverflow) out += "$lang « $title »: ${l.lineCount} lines"
+            // Not hasVisualOverflow: a paragraph laid out in a wider room says it overflows though its letters all fit.
+            if (l.lineCount > 1 || l.getLineRight(0) - l.getLineLeft(0) > l.size.width || l.didOverflowHeight) out += "$lang « $title »: ${l.lineCount} lines"
         }
         return out
     }

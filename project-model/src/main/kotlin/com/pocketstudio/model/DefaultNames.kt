@@ -116,8 +116,17 @@ object DefaultNames {
      */
     fun kitPad(kit: String, pad: Int): String = "${wholeWords(kit, KIT_ROOM)}$JOIN${KIT_PADS[pad]}"
 
-    /** The name of a sound of the app's (the kit's, a pack's: [fr]) as the library puts it on a pad. */
-    fun ofLibrary(fr: String): String = fr
+    /**
+     * C18T-N9, V1-150: ends the saved name of a sound of the app's put somewhere from the library. It shows nothing (a
+     * « word joiner ») and no keyboard types it, so a file the user called « Rim » is never taken for the kit's.
+     */
+    private const val FROM_LIBRARY = "\u2060"
+
+    /**
+     * The name of a sound of the app's (the kit's, a pack's: [fr], as its tile says it) as the library puts it on a pad;
+     * a name translated wherever it stands ([isDefault]) needs no mark.
+     */
+    fun ofLibrary(fr: String): String = if (isDefault(fr)) fr else fr + FROM_LIBRARY
 
     /** [text] in at most [max] characters: whole, or its first words and « … » (one word too long: its first letters). */
     private fun wholeWords(text: String, max: Int): String {
@@ -174,6 +183,8 @@ object DefaultNames {
 
     /** [name] in the interface's language when the app gave it, else as it is; the same in both modes (DIALOG-24). */
     fun shown(name: String): String {
+        // Said as the library's tile says it.
+        if (name.endsWith(FROM_LIBRARY)) return name.removeSuffix(FROM_LIBRARY).let { fr -> tr(fr) }
         if (name in EXACT) return I18n.named(name)
         RENAMED[name]?.let { return I18n.named(it) }
         fromTranslation[name]?.let { return I18n.named(it) }

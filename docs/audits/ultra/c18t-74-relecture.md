@@ -1,5 +1,22 @@
-# C18T-74 : relecture neuve
-relu : 86f738b6ba
+# Relecture neuve : lot C18T-74
+
+relu : 4aadff94834365f540ae067aacecb3e09910bf70
+
+## Relecture à la porte du paquet 50
+
+Tête lue : 4aadff9483, contre a63c85360b. Lecture seule : aucun test joué.
+
+- Fusions : les cinq récentes (tête du paquet, puis lots 60, 62, 68, 69) refaites avec `git merge-tree` : aucun conflit, chaque résultat est exactement la fusion propre des deux parents. Les absorptions propres aux lots 60, 62, 68 et 69 aussi, hors catalogues en conflit (68 et 69), où aucune phrase n'est perdue. Aucune fusion n'a touché un fichier du lot 74.
+- `PadLiveScreen.kt` : identique à la tête du paquet ; `padWithRoom` et `SOUNDS_LAND_MS` y sont une seule fois.
+- Textes : 3184 JSON valides, sans clé en double. `I18n.kt` identique à la tête du paquet, 91 zones une fois chacune. Aucun marqueur de conflit. Le lot n'ajoute aucun texte.
+- Code du lot : fonctions appelées présentes, moteur et thread audio non touchés. Les champs neufs du projet sont facultatifs : un ancien projet s'ouvre comme avant. Le lot 69 lit la frise corrigée ici (`audioSpans`) ; à la lecture, les deux vont ensemble.
+- Depuis « relu » (86f738b6ba) : seul le fichier de relecture a été ajouté, hors fusions. « fichiers: » correspond aux commits du lot.
+- Gêne, vient du lot, déjà écrite au rapport : sur une boucle étirée au tempo, « Refaire » est gris et dit de recaler d'abord la prise, mais le bouton « Recaler sur le tempo » n'est plus affiché. La phrase renvoie donc à un bouton absent. Cas étroit (boucles découpées ou importées, pas une prise chantée depuis ce lot), rien n'est perdu ; remettre le morceau au tempo de la boucle rend « Refaire ». À corriger dans un prochain lot.
+- Gênes déjà écrites, relues : un changement fait pendant le gel n'est pas vu ; une piste « Seule » gelée se tait quand on joue une partie seule.
+- Dépôt public : ni secret, ni audio, ni nom à cacher (noms inventés dans les tests), ni lien symbolique.
+
+## Relecture d'avant l'absorption
+relu alors sur 86f738b6ba
 
 Relecteur neuf, en lecture seule, sans lancer de test. Code lu : `8172048379..e26865130a`. Ensuite, le rapport à `81aea6cd49`, la fusion du paquet 49 à `ff0f8e90e`, puis le rapport final à `86f738b6ba`. Les fichiers du lot n'ont pas changé depuis `e26865130a`.
 
@@ -45,5 +62,7 @@ Lu dans les journaux, sans rejouer : 2786 tests avec 1 rouge après la fusion ; 
 - Les captures, et à l'oreille l'étirement, le gel et le dégel.
 - Le pré-vol complet et la CI.
 - Sans test repéré : les constats 1 et 5.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

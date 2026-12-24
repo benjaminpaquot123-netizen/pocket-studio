@@ -18,9 +18,8 @@ Sauf mention contraire, les fichiers de code sont dans `app/src/main/java/com/po
 
 Trouvés au premier passage (1 à 7), sur e9a502be, puis au second (8 à 11), sur cd8705bc.
 
-1. **Grave**, sûr, régression du lot : deux doigts sur un pad « Coup » pendant la lecture peuvent donner un silence. `PadLiveScreen.kt:999`, `PartyMode.kt:324`, avec `ClipLauncher.cpp:124-155`.
+1. **Grave**, sûr, régression du lot : deux doigts sur un pad « Coup » pendant la lecture peuvent donner un silence. `PadLiveScreen.kt:999`, `PartyMode.kt:324`, avec `ClipLauncher.cpp:124-155`. Depuis : **corrigé** par cd8705bc (rouge e9349d44).
    - Scénario : ▶ tourne. Le premier doigt tape un pad Coup, qui attend son temps. Le second se pose avant ce temps, le premier encore appuyé : le coup en attente est annulé. Avant le lot, ce second doigt était ignoré et le coup sortait.
-   - Suite : **réglé** par cd8705bc (rouge e9349d44).
 2. **Moyen**, calcul sûr, cadre supposé (la prise reste finie quand on sort de l'écran) : la durée du morceau entier est dite au lieu de celle de la perf. `PadLivePages.kt:503`.
    - Scénario : une seconde perf est gardée, on quitte Pad Live, on y revient : « Annuler » annonce la durée totale.
    - Suite : **réglé** par cd8705bc.

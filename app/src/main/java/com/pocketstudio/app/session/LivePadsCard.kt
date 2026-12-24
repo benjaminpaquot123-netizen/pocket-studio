@@ -293,8 +293,13 @@ private fun PadEditor(pad: Int, clip: LiveClip?, drumSounds: List<Pair<Int, Stri
                     }
                 }
             }
-            Text(tr("Volume"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
-            ProSlider(value = clip.gain / 2f, onValueChange = { actions.setGain(pad, it * 2f) }, label = tr("Volume"), valueText = com.pocketstudio.model.i18n.percent(kotlin.math.round(clip.gain * 100).toInt()))
+            // C18T-36, V1-132: the number beside the name, as the pads of the beat write theirs.
+            val volume = com.pocketstudio.model.i18n.percent(kotlin.math.round(clip.gain * 100).toInt())
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(tr("Volume"), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                Text(volume, Modifier.testTag("live_pad_volume_value"), style = com.pocketstudio.ui.MonoStyle, color = Neon.Cyan)
+            }
+            ProSlider(value = clip.gain / 2f, onValueChange = { actions.setGain(pad, it * 2f) }, label = tr("Volume"), valueText = volume)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (clip != null) {

@@ -936,6 +936,9 @@ private const val NEW_DUCK_DEPTH = 0.3f
 private const val NEW_DUCK_LOW = 1.0f
 private const val NEW_DUCK_RELEASE = 0.7f
 
+/** Effects of its own, those « FX » on a pad stands for: its volume and its place are no effect (C18T-36, V1-144). */
+fun Channel.showsFx(): Boolean = inserts.any { it.type != 0 } || macros != Macros.DEFAULTS || sends.any { it > 0f }
+
 /** Something on the strip changes the sound (a pad's strip is only used then). */
 fun Channel.hasOwnFx(): Boolean =
     inserts.any { it.type != 0 } || macros != Macros.DEFAULTS || sends.any { it > 0f } || volume != 0.8f || pan != 0f

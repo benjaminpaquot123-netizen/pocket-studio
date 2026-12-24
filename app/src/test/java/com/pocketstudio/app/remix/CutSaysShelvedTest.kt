@@ -34,10 +34,12 @@ class CutSaysShelvedTest {
         // Nothing said on arrival: the pieces already there are not news.
         compose.onNodeWithTag("cut_shelved").assertDoesNotExist()
         compose.runOnIdle { model.cutHere(WorkshopTestKit.BAR) }
-        // The banner counts what the workshop now holds for the song: the 3 pieces, the new half and « Un bout ».
+        // V1-204 (C18T-39) replaces the count of the whole workshop: « Je range des bouts : le message et le titre
+        // annoncent le même nombre. » The title counts the pieces of the stem shown.
         val held = compose.runOnIdle { board.store.shelf.value.song("song")!!.pieces.size }
         assertTrue("a cut adds to the shelf ($held)", held > 3)
-        compose.onNodeWithTag("cut_shelved").assertTextContains("$held bouts rangés dans l'atelier", substring = true)
+        val titled = compose.runOnIdle { model.pieces.size }
+        compose.onNodeWithTag("cut_shelved").assertTextContains("$titled bouts rangés dans l'atelier", substring = true)
         compose.onNodeWithTag("cut_shelved_see").performClick()
         assertEquals(1, opened)
     }

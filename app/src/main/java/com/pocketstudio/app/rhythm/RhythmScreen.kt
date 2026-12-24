@@ -77,6 +77,8 @@ import androidx.compose.foundation.relocation.bringIntoViewRequester
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.automirrored.filled.Redo
 import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material.icons.automirrored.filled.VolumeOff
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Remove
@@ -119,7 +121,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.Project
-import com.pocketstudio.model.hasOwnFx
+import com.pocketstudio.model.showsFx
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.sceneLabel
 import com.pocketstudio.ui.MonoStyle
@@ -293,7 +295,7 @@ fun RhythmScreen(
             // A pad only sounds: what stays in the beat is in the cells (beginners tap pads and wait).
             // SEA-87: the pads' badges (« G 30 », « D 45 », « FX ») are said in words once one shows.
             val panned = project.drums.lanes.take(16).any { kotlin.math.abs(it.pan) > 0.05f }
-            val fx = (0 until minOf(16, project.drums.lanes.size)).any { project.mixer.channels.getOrNull(com.pocketstudio.model.Mixer.padChannel(it))?.hasOwnFx() == true }
+            val fx = (0 until minOf(16, project.drums.lanes.size)).any { project.mixer.channels.getOrNull(com.pocketstudio.model.Mixer.padChannel(it))?.showsFx() == true }
             val badges = (if (panned) " " + tr("G\u00A030, D\u00A045 : le son du pad est placé à gauche ou à droite.") else "") +
                 (if (fx) " " + tr("FX : le pad a ses propres effets.") else "")
             Text(
@@ -311,20 +313,27 @@ fun RhythmScreen(
         }
     }
     padSheet?.let { lane ->
+        // C18T-64, C18-rythme-185: derived, so the sounds read while the sheet is open appear in it (the app's action reads their state).
+        val sounds by remember(lane, project.drums.lanes[lane].sample, actions.padSounds) {
+            androidx.compose.runtime.derivedStateOf { actions.padSounds(lane) }
+        }
         PadSheet(
-            padSheetUi(project, lane, remember(lane, project.drums.lanes[lane].sample) { actions.padSounds(lane) }, alone = lane in alonePads, pro = !simple),
+            padSheetUi(project, lane, sounds, alone = lane in alonePads, pro = !simple),
             PadSheetActions(
-                pickSound = { actions.pickPadSound(lane, it) }, origin = { actions.removeSampleOf(lane) }, more = actions.openLibrary,
+                // C18T-64, C18-rythme-232: both put a sound on the selected pad, which starts again at the first when Android
+                // closed the app behind the open sheet: the sheet's own pad is selected again.
+                pickSound = { actions.selectPad(lane); actions.pickPadSound(lane, it) }, origin = { actions.removeSampleOf(lane) },
+                more = { actions.selectPad(lane); actions.openLibrary() },
                 setVolume = { actions.setPadVolume(lane, it) }, setPan = { actions.setPadPanOf(lane, it) }, toggleMute = { actions.togglePadMute(lane) },
                 panDone = { actions.padPanDone(lane) },
                 listenAlone = actions.listenPadAlone?.let { f -> { f(lane) } }, holdAlone = actions.holdAlone,
                 addLayer = { actions.addPadLayer(lane, it) }, removeLayer = { actions.removePadLayer(lane, it) },
-                setLayerFrom = { i, from -> actions.setPadLayerFrom(lane, i, from) },
+                setLayerFrom = { i, from -> actions.setPadLayerFrom(lane, i, from) }, clearError = actions.dismissSampleError,
             ),
             close = { padSheet = null },
         )
     }
-    if (kitSheet) KitSheet(kit, kits, actions.chooseKit, close = { kitSheet = false })
+    if (kitSheet) KitSheet(kit, kits, actions.chooseKit, close = { kitSheet = false }, chosenId = remember(project) { chosenKitId(project) })
     // The steps' card brought into view on demand (the next-step card's "Voir la grille").
     val gridRequester = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
@@ -476,7 +485,7 @@ private fun PadGrid(
                     val color = DrumKitInfo.colors[lane]
                     val hasHits = project.drums.lanes[lane].isHeard(project.drums.steps)
                     val strip = project.mixer.channels.getOrNull(com.pocketstudio.model.Mixer.padChannel(lane))
-                    val hasFx = strip?.hasOwnFx() == true
+                    val hasFx = strip?.showsFx() == true
                     DrumPad(
                         name = shared?.texts?.get(lane) ?: names[lane], said = names[lane], nameSize = shared?.size ?: androidx.compose.ui.unit.TextUnit.Unspecified, color = color, selected = lane == selected, lit = { lane in live().litPads }, hasHits = hasHits, hasFx = hasFx,
                         muted = strip?.mute == true, pan = project.drums.lanes[lane].pan,
@@ -585,6 +594,9 @@ private fun padNameSide(ratio: Boolean) = if (ratio) 4.dp else 8.dp
 /** The smallest a pad's shared name size goes, against the usual (beyond: a long word breaks with a hyphen). */
 private const val PAD_NAME_SHARED_FLOOR = 0.7f
 
+/** A row of « Tous les pads »: its cells are touched on their whole height. */
+private val ALL_PADS_ROW = 28.dp
+
 /** The room a pad's name leaves above it for its « FX » and pan badges. */
 private val BADGE_TOP = 3.dp
 
@@ -597,7 +609,11 @@ private val TABLET_COLUMN_PAD_HEIGHT = 80.dp
 /** The pad's name: the sound placed on it (a sample, a library sound), else its studio voice's (the 808), else the kit voice's name. */
 internal fun padName(project: Project, lane: Int): String =
     project.drums.lanes.getOrNull(lane)?.sample?.name?.takeIf { it.isNotBlank() }?.let { com.pocketstudio.model.DefaultNames.shownOnPad(it) }
-        ?: project.padVoices[lane]?.let { padVoiceName(it.kind) }?.takeIf { it.isNotEmpty() } ?: DrumKitInfo.names[lane]
+        ?: padOriginName(project, lane)
+
+/** The kit's own sound of pad [lane], whatever sound was put on it since. */
+internal fun padOriginName(project: Project, lane: Int): String =
+    project.padVoices[lane]?.let { padVoiceName(it.kind) }?.takeIf { it.isNotEmpty() } ?: DrumKitInfo.names[lane]
 
 /** A studio voice's name on its pad ([com.pocketstudio.model.PadVoice.NAMES], translated). */
 internal fun padVoiceName(kind: Int): String = when (kind) {
@@ -640,7 +656,12 @@ private fun DrumPad(name: String, color: Color, said: String = name, nameSize: a
                 else Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.14f), color.copy(alpha = 0.25f))),
                 shape,
             )
-            .combinedClickable(interactionSource = interaction, indication = null, onLongClickLabel = tr("Changer le son"), onLongClick = onHold, onClick = onHit),
+            .combinedClickable(interactionSource = interaction, indication = null, onLongClickLabel = tr("Changer le son"), onLongClick = onHold, onClick = onHit)
+            // C18T-65, C18-rythme-258: the pad chosen and the pad cut are said, not only drawn.
+            .semantics {
+                this.selected = selected
+                if (muted) stateDescription = tr("coupé")
+            },
         contentAlignment = Alignment.Center,
     ) {
         // The pad's fill and light, in a scope of their own: composed again only when the pad lights, goes out or is
@@ -673,7 +694,7 @@ private fun DrumPad(name: String, color: Color, said: String = name, nameSize: a
         // Tour 9, F047: the badges grow with the text size (200 %: 22 dp high): the name sits under their real height,
         // centred in the room left (a fixed room let « Kick » start under « G 100 »).
         val badgeStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, lineHeight = 11.sp)
-        val nameTop = if (badged) BADGE_TOP + with(androidx.compose.ui.platform.LocalDensity.current) { badgeStyle.lineHeight.toDp() } else 0.dp
+        val nameTop = if (badged || muted) BADGE_TOP + with(androidx.compose.ui.platform.LocalDensity.current) { badgeStyle.lineHeight.toDp() } else 0.dp
         Box(Modifier.matchParentSize().padding(top = nameTop), contentAlignment = Alignment.Center) {
             com.pocketstudio.ui.WholeWordsText(
                 name,
@@ -696,8 +717,8 @@ private fun DrumPad(name: String, color: Color, said: String = name, nameSize: a
                     .then(if (name != said) Modifier.semantics { contentDescription = said } else Modifier),
             )
         }
-        // A small LED when the pad has hits in the loop.
-        if (hasHits) {
+        // A small LED when the pad has hits in the loop (a pad cut: its barred speaker there, below).
+        if (hasHits && !muted) {
             Box(
                 Modifier.align(Alignment.TopEnd).padding(7.dp).size(7.dp)
                     .padHalo(4.dp, 3.5.dp, color)
@@ -726,6 +747,13 @@ private fun DrumPad(name: String, color: Color, said: String = name, nameSize: a
         // The pad's colour as a strip along its bottom edge.
         Box(Modifier.align(Alignment.BottomCenter).padding(bottom = if (ratio) 6.dp else 4.dp).fillMaxWidth(0.4f).height(3.dp).clip(RoundedCornerShape(2.dp))
             .drawBehind { drawRect(color.copy(alpha = 0.6f + 0.4f * glowValue())) })
+        }
+        // C18T-36, V1-214: a pad cut says so, not only by its paler name: a barred speaker in the LED's corner, undimmed.
+        if (muted) {
+            Icon(
+                Icons.AutoMirrored.Filled.VolumeOff, contentDescription = tr("coupé"), tint = Neon.TextPrimary,
+                modifier = Modifier.align(Alignment.TopEnd).padding(top = BADGE_TOP, end = 5.dp).size(12.dp).testTag("pad_cut_badge"),
+            )
         }
     }
 }
@@ -820,7 +848,8 @@ private fun StepGrid(
         if (keepSheetUntil > 0L && android.os.SystemClock.uptimeMillis() <= keepSheetUntil) keepSheetUntil = 0L
         else { keepSheetUntil = 0L; rollStep = -1 }
     }
-    val ownSound = project.drums.lanes[lane].sample != null
+    // C18T-64, C18-rythme-363: the 808 plays the note of each hit too (the kits' own bass lines are written so).
+    val ownSound = project.drums.lanes[lane].sample != null || project.padVoices[lane]?.kind == com.pocketstudio.model.PadVoice.BASS_808
     var allPads by rememberSaveable { mutableStateOf(false) }
     // « Tuto de A à Z »: its dotted cells on this pad still to touch. Testers (lot « tuto 3 »): the bar holding
     // them is the one shown (the second bar was out of sight), and the page does not turn with the music meanwhile.
@@ -867,13 +896,29 @@ private fun StepGrid(
         val currentStep = liveNow().currentStep
         if (playingNow && follow && currentStep >= 0 && tutoFreeNow) currentStep / perNow else -1
     }
-    val bar = (if (followedBar >= 0) followedBar else chosenBar).coerceIn(0, bars - 1)
+    // The bar under a finger resting on the cells, -1 without one: the music never turns the page under it (C18T-36). A bar chosen
+    // by hand meanwhile (« Suivre » goes off) still shows.
+    var heldBar by remember { mutableIntStateOf(-1) }
+    val bar = (if (follow && heldBar >= 0) heldBar else if (followedBar >= 0) followedBar else chosenBar).coerceIn(0, bars - 1)
     val barNow by rememberUpdatedState(bar)
     // A touch on the cells keeps the bar it was made on in sight (« Suivre » off), whatever the tool (C18T-63).
     fun holdBar() {
-        if (followedBar >= 0) {
+        // … or held under the finger after the music stopped.
+        if (followedBar >= 0 || barNow != chosenBar) {
             chosenBar = barNow
             follow = false
+        }
+    }
+    val pageHeld = Modifier.pointerInput(Unit) {
+        awaitEachGesture {
+            // Seen before the cells, let go after them: a cell's tap or long press still finds its own bar.
+            awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+            heldBar = barNow
+            try {
+                do { val event = awaitPointerEvent(PointerEventPass.Final) } while (event.changes.any { it.pressed })
+            } finally {
+                heldBar = -1
+            }
         }
     }
     LaunchedEffect(bar) { if (pickedBar != bar) picked = -1 }
@@ -912,7 +957,20 @@ private fun StepGrid(
         }
     }
     val chipColors = pillColors()
-    NeonCard {
+    // C18T-36, V1-253: « Tous les pads » touched, its card goes to the top of the screen, so most of the 16 rows show. Not under
+    // the tutorial's panel, which places the screen itself.
+    val cardTop = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    var toTop by remember { mutableStateOf(false) }
+    val window = androidx.compose.ui.platform.LocalWindowInfo.current.containerSize
+    LaunchedEffect(toTop) {
+        if (toTop) {
+            androidx.compose.runtime.withFrameNanos {}
+            // Taller than what shows: its top is what comes into view.
+            cardTop.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, window.width.toFloat(), window.height.toFloat()))
+            toTop = false
+        }
+    }
+    NeonCard(Modifier.bringIntoViewRequester(cardTop)) {
         // The sound on the pad now (« Kick de ma voix ») and the section being edited (the top bar
         // only has room for its letter on a narrow phone); a long name wraps.
         val section = if (project.allScenes.size > 1) " · " + com.pocketstudio.model.Scene.shownLabel(project.sceneLabel(project.scene)).ifBlank { com.pocketstudio.model.Scene.NAMES.getOrElse(project.scene) { "?" } } else ""
@@ -928,7 +986,7 @@ private fun StepGrid(
                 )
             } },
             chip = {
-                FilterChip(selected = allPads, onClick = { allPads = !allPads }, label = { Text(tr("Tous les pads"), maxLines = 1, softWrap = false) }, colors = chipColors,
+                FilterChip(selected = allPads, onClick = { allPads = !allPads; toTop = allPads && !tutoActive }, label = { Text(tr("Tous les pads"), maxLines = 1, softWrap = false) }, colors = chipColors,
                     modifier = Modifier.testTag("all_pads"))
             },
         )
@@ -937,13 +995,15 @@ private fun StepGrid(
         val lengths: @Composable () -> Unit = {
             FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(tr("Longueur"), style = MaterialTheme.typography.bodyMedium)
-                (1..4).filter { it * per <= 64 }.forEach { b ->
-                    FilterChip(selected = bars == b, onClick = { actions.setBars(b) }, label = { Text(if (b == 1) tr("1 mesure") else "$b") },
+                // C18T-65, C18-rythme-263: a longer loop (a MIDI file, one taken in the Live) has its own chip, lit; touched, it changes nothing.
+                ((1..4).filter { it * per <= 64 } + bars).distinct().forEach { b ->
+                    FilterChip(selected = bars == b, onClick = { if (b * per != project.drums.steps) actions.setBars(b) }, label = { Text(if (b == 1) tr("1 mesure") else "$b") },
                         colors = chipColors, modifier = Modifier.testTag("drum_bars_$b"))
                 }
             }
             if (!allPads && (!simple || ownLoop)) PadLoopRow(padLoop, project.drums.steps, ownLoop, actions.setPadLength)
-            if (project.drums.lanes.any { l -> l.hits.values.any { it.chance < 100 } }) {
+            // C18T-65, C18-rythme-256: only for the hits that play, not those kept past the loop.
+            if (project.drums.lanes.any { l -> l.hits.any { (s, h) -> h.chance < 100 && s < l.loopSteps(project.drums.steps) } }) {
                 TextButton(onClick = actions.rerollChances, modifier = Modifier.heightIn(min = 48.dp).testTag("chance_reroll")) {
                     Text(tr("Autre tirage des coups au hasard"))
                 }
@@ -996,7 +1056,7 @@ private fun StepGrid(
             // Its own scope: the step read here composes this grid alone again.
             ReadsAlone {
                 val l = liveNow()
-                AllPadsGrid(project, bar, l.currentStep, actions, absoluteStep = if (playingNow) l.absoluteStep else -1, hold = ::holdBar)
+                AllPadsGrid(project, bar, l.currentStep, actions, absoluteStep = if (playingNow) l.absoluteStep else -1, hold = ::holdBar, modifier = pageHeld)
             }
             lengths()
             return@NeonCard
@@ -1019,7 +1079,7 @@ private fun StepGrid(
         Box { Column(
             verticalArrangement = Arrangement.spacedBy(4.dp),
             // Revealed with the bar pages and the tuto's line over it (where the cells left are, a touch away).
-            modifier = Modifier.spot("step_cells", tr("Glisse pour poser"), revealFrom = STEP_CELLS_HEAD).testTag("step_cells").then(
+            modifier = Modifier.spot("step_cells", tr("Glisse pour poser"), revealFrom = STEP_CELLS_HEAD).testTag("step_cells").then(pageHeld).then(
                 if (tool != 0) Modifier
                 else Modifier.pointerInput(bar, per, loopSteps) {
                     val cols = (per / 2).coerceAtLeast(1)
@@ -1316,21 +1376,24 @@ private fun StepGrid(
                     filled = true
                 }, contentPadding = tight, modifier = small.testTag("fill_$every").wholeInTuto(tutoActive)) { Text(label) }
             }
+            // C18T-65, C18-rythme-256: a grid that looks empty has nothing to shift nor to erase (hits kept past a loop made shorter).
+            val anyShown = hits.keys.any { it < project.drums.steps }
             // Tour 9, F053: the pad's rotate says what it does and is not drawn like the bar arrows (◀ ▶ turn the page).
             // The word and its two arrows wrap together (an arrow alone on the next line read as another tool).
             Row(Modifier.wholeInTuto(tutoActive), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(tr("Décalage"), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(start = 6.dp))
-                TextButton(onClick = { actions.rotate(-1) }, enabled = hits.isNotEmpty(), contentPadding = tight,
+                TextButton(onClick = { actions.rotate(-1) }, enabled = anyShown, contentPadding = tight,
                     modifier = small.semantics { contentDescription = tr("Décalage") + " −1" }.testTag("rotate_left")) { Text("⇠") }
-                TextButton(onClick = { actions.rotate(1) }, enabled = hits.isNotEmpty(), contentPadding = tight,
+                TextButton(onClick = { actions.rotate(1) }, enabled = anyShown, contentPadding = tight,
                     modifier = small.semantics { contentDescription = tr("Décalage") + " +1" }.testTag("rotate_right")) { Text("⇢") }
             }
-            TextButton(onClick = actions.clearPad, enabled = hits.isNotEmpty(), contentPadding = tight, modifier = small.testTag("clear_pad").wholeInTuto(tutoActive)) { Text(tr("Effacer"), maxLines = 1, softWrap = false) }
+            TextButton(onClick = actions.clearPad, enabled = anyShown, contentPadding = tight, modifier = small.testTag("clear_pad").wholeInTuto(tutoActive)) { Text(tr("Effacer"), maxLines = 1, softWrap = false) }
             // Tour 9, S76: the bar shown emptied in one touch (this pad; the other bars keep theirs; one undo step).
             if (bars > 1) {
                 val inBar = hits.keys.filter { it / per == bar }
+                // C18T-65, S15: the bar read under the finger stays there until it is let go, though the music goes on.
                 TextButton(onClick = { inBar.forEach { actions.paintStep(it, false) }; actions.paintEnd() }, enabled = inBar.isNotEmpty(), contentPadding = tight,
-                    modifier = small.testTag("clear_bar").wholeInTuto(tutoActive)) { Text(tr("Vider") + " · " + tr("Mesure %d", bar + 1), maxLines = 1, softWrap = false) }
+                    modifier = small.then(pageHeld).testTag("clear_bar").wholeInTuto(tutoActive)) { Text(tr("Vider") + " · " + tr("Mesure %d", bar + 1), maxLines = 1, softWrap = false) }
             }
         }
         if (filled && padMuted) {
@@ -1401,14 +1464,17 @@ private fun PadLoopRow(padLoop: Int, patternSteps: Int, ownLoop: Boolean, set: (
         modifier = Modifier.testTag("pad_loop")) {
         Text(tr("Ce pad boucle sur"), style = MaterialTheme.typography.bodyMedium)
         Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = { set((padLoop - 1).coerceAtLeast(1)) }, enabled = padLoop > 1, modifier = Modifier.testTag("pad_len_minus")) { Text("−") }
+            TextButton(onClick = { set((padLoop - 1).coerceAtLeast(1)) }, enabled = padLoop > 1, modifier = Modifier.semantics { contentDescription = tr("Raccourcir la boucle de ce pad") }.testTag("pad_len_minus")) { Text("−") }
             Text(trCount(padLoop, "1 pas", "%d pas"), style = MonoStyle, color = if (ownLoop) Neon.Cyan else Neon.TextSecondary, modifier = Modifier.testTag("pad_len_value"))
-            TextButton(onClick = { set((padLoop + 1).coerceAtMost(patternSteps)) }, enabled = padLoop < patternSteps, modifier = Modifier.testTag("pad_len_plus")) { Text("+") }
+            TextButton(onClick = { set((padLoop + 1).coerceAtMost(patternSteps)) }, enabled = padLoop < patternSteps, modifier = Modifier.semantics { contentDescription = tr("Allonger la boucle de ce pad") }.testTag("pad_len_plus")) { Text("+") }
         }
         if (ownLoop) TextButton(onClick = { set(0) }, modifier = Modifier.testTag("pad_len_reset")) { Text(tr("Comme la boucle")) }
     }
     if (ownLoop) {
-        Text(tr("Polyrythme : ce pad repart tous les %d pas, les autres tous les %d.", padLoop, patternSteps),
+        Text(
+            // C18T-64, C18-rythme-463: a loop of one step has its own sentence.
+            if (padLoop == 1) tr("Polyrythme : ce pad repart à chaque pas, les autres tous les %d.", patternSteps)
+            else tr("Polyrythme : ce pad repart tous les %s, les autres tous les %d.", trCount(padLoop, "1 pas", "%d pas"), patternSteps),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
     }
 }
@@ -1503,7 +1569,8 @@ private fun RollMenu(
     ScaledDropdownMenu(expanded = true, onDismissRequest = close, modifier = Modifier.testTag("roll_menu")) {
         Column(Modifier.padding(horizontal = 12.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(tr("Coup %d", beatStep), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                // C18T-36, V1-156: a cell numbered by its beat opens under that number, not another one (« Coup 5 » on the « 2 »).
+                Text(if ((beatStep - 1) % 4 == 0) tr("Temps %d", (beatStep - 1) / 4 + 1) else tr("Coup %d", beatStep), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                 // A way out in sight (testers: no « Fermer », the next touch went to closing the menu).
                 IconButton(onClick = close, modifier = Modifier.testTag("roll_close")) { Icon(Icons.Filled.Close, contentDescription = tr("Fermer")) }
             }
@@ -1583,6 +1650,27 @@ private fun KeepInLibraryButton(actions: RhythmActions) {
     }
 }
 
+/** The microphone's take running on the pad's card: its time, its level, « Arrêter ». */
+@Composable
+private fun TakeRunning(task: SampleTask.Recording, actions: RhythmActions) {
+    Text(tr("Enregistrement… %.1f s / 30 s", task.seconds), color = Neon.RedText)
+    // n° 20 (round 2): the microphone's level named, with its word, as on the voice's take.
+    com.pocketstudio.app.record.InputLevel(task.level)
+    Button(
+        onClick = actions.stopRecording,
+        modifier = Modifier.fillMaxWidth().testTag("record_stop"),
+        colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.Black),
+    ) { Icon(Icons.Filled.Stop, contentDescription = null); Text(tr(" Arrêter")) }
+}
+
+/** C18T-64, C18-rythme-71 and 315: « Revenir au son … » says the sound that comes back, and takes the last file's refusal away. */
+@Composable
+private fun BackToKitSound(project: Project, lane: Int, actions: RhythmActions) {
+    TextButton(onClick = { actions.dismissSampleError(); actions.removeSample() }, modifier = Modifier.testTag("remove_sample")) {
+        Text(tr("Revenir au son %s", padOriginName(project, lane)))
+    }
+}
+
 @Composable
 internal fun PadSoundCard(project: Project, lane: Int, ui: PadSoundUi, actions: RhythmActions, simple: Boolean = false, settings: (() -> Unit)? = null) {
     val color = DrumKitInfo.colors[lane]
@@ -1596,7 +1684,8 @@ internal fun PadSoundCard(project: Project, lane: Int, ui: PadSoundUi, actions: 
         // (beside the title it had half the room left and was cut).
         Text(
             // Round 3, n° 29 (seat E b: pad « Studiobasdrum », its sound « Basdrum 1 (gesynthetiseerd) »): the pad's own name.
-            sample?.name?.let { com.pocketstudio.model.DefaultNames.shownSample(it) } ?: tr("%s (synthétisé)", padName(project, lane)),
+            // C18T-36, V1-244: exactly the name the grid and the pad's sheet give it.
+            padName(project, lane),
             style = MaterialTheme.typography.bodyMedium, maxLines = 2,
             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             modifier = Modifier.fillMaxWidth().testTag("pad_sound_name"),
@@ -1624,7 +1713,15 @@ internal fun PadSoundCard(project: Project, lane: Int, ui: PadSoundUi, actions: 
             LabeledSlider(tr("Volume du pad"), padVolumeWords(volume), volume, 0f..1f) { actions.setPadVolume(lane, it) }
             if (sample != null && !busy) {
                 KeepInLibraryButton(actions)
-                TextButton(onClick = actions.removeSample, modifier = Modifier.testTag("remove_sample")) { Text(tr("Revenir au son %s", DrumKitInfo.names[lane])) }
+                BackToKitSound(project, lane, actions)
+            }
+            // C18T-64, C18-rythme-230: the mode changed during a take.
+            when (val task = ui.task) {
+                is SampleTask.Recording -> TakeRunning(task, actions)
+                // C18T-65, C18-rythme-173: a kit on its way, or one that could not be read.
+                is SampleTask.Busy -> TaskBusy(task, color, actions)
+                is SampleTask.Failed -> TaskFailed(task)
+                else -> {}
             }
             return@NeonCard
         }
@@ -1650,6 +1747,8 @@ internal fun PadSoundCard(project: Project, lane: Int, ui: PadSoundUi, actions: 
         val info = sample?.let { ui.info[it.file] }
         val slicer = ui.slicer?.takeIf { sample != null && it.file == sample.file }
         if (sample != null && info != null && slicer != null) {
+            // C18T-64, C18-rythme-230: a take can be stopped with the slicer open too.
+            (ui.task as? SampleTask.Recording)?.let { TakeRunning(it, actions) }
             SlicerPanel(slicer, info, lane, color, actions)
             return@NeonCard
         }
@@ -1682,27 +1781,10 @@ internal fun PadSoundCard(project: Project, lane: Int, ui: PadSoundUi, actions: 
             }
         }
         when (val task = ui.task) {
-            is SampleTask.Busy -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = color)
-                Text(task.message, modifier = Modifier.weight(1f))
-                if (task.cancellable) {
-                    TextButton(onClick = actions.cancelResample, modifier = Modifier.testTag("resample_cancel")) { Text(tr("Annuler")) }
-                }
-            }
-            is SampleTask.Recording -> {
-                Text(tr("Enregistrement… %.1f s / 30 s", task.seconds), color = Neon.RedText)
-                // n° 20 (round 2): the microphone's level named, with its word, as on the voice's take.
-                com.pocketstudio.app.record.InputLevel(task.level)
-                Button(
-                    onClick = actions.stopRecording,
-                    modifier = Modifier.fillMaxWidth().testTag("record_stop"),
-                    colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.Black),
-                ) { Icon(Icons.Filled.Stop, contentDescription = null); Text(tr(" Arrêter")) }
-            }
+            is SampleTask.Busy -> TaskBusy(task, color, actions)
+            is SampleTask.Recording -> TakeRunning(task, actions)
             else -> {
-                if (task is SampleTask.Failed) {
-                    Text(task.message, color = Neon.RedText, style = MaterialTheme.typography.bodySmall)
-                }
+                if (task is SampleTask.Failed) TaskFailed(task)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = { actions.dismissSampleError(); actions.importSample() }, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp), modifier = Modifier.weight(1f).testTag("import_sample")) {
                         Icon(Icons.Filled.FolderOpen, contentDescription = null); com.pocketstudio.ui.WholeWordsText(tr(" Importer"), maxLines = 1)
@@ -1744,8 +1826,8 @@ internal fun PadSoundCard(project: Project, lane: Int, ui: PadSoundUi, actions: 
                         text = {
                             Text(
                                 (
-                                    if (bars == 1) tr("Le son du pad « %s » sera remplacé par l'enregistrement de tout ce qui joue sur une mesure : la batterie, l'Acid 303, les synthés.", DrumKitInfo.names[lane])
-                                    else tr("Le son du pad « %s » sera remplacé par l'enregistrement de tout ce qui joue sur %d mesures : la batterie, l'Acid 303, les synthés.", DrumKitInfo.names[lane], bars)
+                                    if (bars == 1) tr("Le son du pad « %s » sera remplacé par l'enregistrement de tout ce qui joue sur une mesure : la batterie, l'Acid 303, les synthés.", padName(project, lane))
+                                    else tr("Le son du pad « %s » sera remplacé par l'enregistrement de tout ce qui joue sur %d mesures : la batterie, l'Acid 303, les synthés.", padName(project, lane), bars)
                                 ) + " " + tr("Pratique pour en faire une boucle. Pour garder ton son, choisis « Non » ; la flèche Annuler en haut le remet aussi."),
                             )
                         },
@@ -1758,9 +1840,7 @@ internal fun PadSoundCard(project: Project, lane: Int, ui: PadSoundUi, actions: 
                     )
                 }
                 if (sample != null) {
-                    TextButton(onClick = actions.removeSample, modifier = Modifier.testTag("remove_sample")) {
-                        Text(tr("Revenir au son %s", DrumKitInfo.names[lane]))
-                    }
+                    BackToKitSound(project, lane, actions)
                 } else {
                     Text(
                         tr("Mets ton propre son sur ce pad : un fichier de l'appareil (MP3, WAV, FLAC, M4A…) ou le micro."),
@@ -1784,7 +1864,7 @@ private fun PadSampleControls(s: PadSample, seconds: Double, bpm: Double, edit: 
         edit("end") { it.copy(end = maxOf(v, it.start + 0.001f)) }
     }
     val semis = s.pitch.roundToInt()
-    LabeledSlider(tr("Hauteur"), if (semis == 0) tr("normale") else tr("%s demi-tons", "${if (semis > 0) "+" else ""}$semis"), s.pitch, -24f..24f) { v ->
+    LabeledSlider(tr("Hauteur"), if (semis == 0) tr("normale") else semitones(semis), s.pitch, -24f..24f) { v ->
         edit("pitch") { it.copy(pitch = v.roundToInt().toFloat()) }
     }
     val regionSeconds = seconds * (s.end - s.start)
@@ -1823,7 +1903,8 @@ private fun PadSampleControls(s: PadSample, seconds: Double, bpm: Double, edit: 
         LabeledSlider(tr("Attaque"), ms(s.attack), s.attack, 0f..1f) { v -> edit("attack") { it.copy(attack = v) } }
         LabeledSlider(tr("Décroissance"), ms(s.decay), s.decay, 0f..2f) { v -> edit("decay") { it.copy(decay = v) } }
         LabeledSlider(tr("Maintien"), percent((s.sustain * 100).roundToInt()), s.sustain, 0f..1f) { v -> edit("sustain") { it.copy(sustain = v) } }
-        LabeledSlider(tr("Relâche"), ms(s.release), s.release, 0f..2f) { v -> edit("release") { it.copy(release = v) } }
+        // C18T-64, C18-rythme-346: the engine has no release for a looping sound (it never ends by itself).
+        if (!s.loop) LabeledSlider(tr("Relâche"), ms(s.release), s.release, 0f..2f) { v -> edit("release") { it.copy(release = v) } }
         Text(tr("Groupe d'étouffement : un coup coupe les autres pads du même groupe (charleston ouvert/fermé)."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -1930,6 +2011,21 @@ internal fun stepState(hit: com.pocketstudio.model.Hit?): String {
 
 private fun panShort(pan: Float) = if (pan < 0f) tr("G") else tr("D")
 
+/** A pad's sound being worked on: what is done, and « Annuler » when it can stop. */
+@Composable
+private fun TaskBusy(task: SampleTask.Busy, color: Color, actions: RhythmActions) =
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = color)
+        Text(task.message, modifier = Modifier.weight(1f))
+        if (task.cancellable) {
+            TextButton(onClick = actions.cancelResample, modifier = Modifier.testTag("resample_cancel")) { Text(tr("Annuler")) }
+        }
+    }
+
+/** A pad's sound that could not be read or recorded: why. */
+@Composable
+private fun TaskFailed(task: SampleTask.Failed) = Text(task.message, color = Neon.RedText, style = MaterialTheme.typography.bodySmall)
+
 private fun semitones(n: Int) = when {
     n == 0 -> "0"
     n > 0 -> trCount(n, "+%d demi-ton", "+%d demi-tons")
@@ -1999,7 +2095,12 @@ private fun SlicerPanel(s: SlicerUi, info: SampleInfo, lane: Int, color: Color, 
     }
     val count = minOf(s.markers.size, DrumKitInfo.names.size - lane)
     Text(
-        if (count <= 1) tr("Une seule tranche : ajoute des coupes.") else tr("%d tranches → pads %d à %d (Annuler possible)", count, lane + 1, lane + count),
+        when {
+            count > 1 -> tr("%d tranches → pads %d à %d (Annuler possible)", count, lane + 1, lane + count)
+            // C18T-64, C18-rythme-70: the last pad has its cuts, not the pads for them.
+            s.markers.size > 1 -> tr("C'est le dernier pad : il n'y en a plus après lui pour les autres tranches. Mets ce son sur un autre pad pour le découper.")
+            else -> tr("Une seule tranche : ajoute des coupes.")
+        },
         style = MaterialTheme.typography.bodyMedium,
     )
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -2019,13 +2120,15 @@ private fun SlicerPanel(s: SlicerUi, info: SampleInfo, lane: Int, color: Color, 
 @Composable
 internal fun AllPadsGrid(
     project: Project, bar: Int, currentStep: Int, actions: RhythmActions, absoluteStep: Int = -1, hold: () -> Unit = {},
+    modifier: Modifier = Modifier,
 ) = com.pocketstudio.ui.LeftToRight {
     val latestActions by rememberUpdatedState(actions)
     val latestHold by rememberUpdatedState(hold)
     // Fingers painting now, all rows together: their strokes end as one undo step, when the last one lifts.
     val strokes = remember { IntArray(1) }
     val latestLanes by rememberUpdatedState(project.drums.lanes)
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.testTag("all_pads_grid")) {
+    // C18T-36, V1-253: the rows touch, each cell taking its share of the gaps: no spot between two cells does nothing.
+    Column(modifier = modifier.testTag("all_pads_grid")) {
         // Tour 11, lot R, N3: the tutorial's crosses on this bar said over all the pads (the pad's own line is not here).
         val crosses = com.pocketstudio.app.tuto.TutoHints.erase.orEmpty().entries.sumOf { (lane, steps) ->
             steps.count { it / project.stepsPerBar == bar && project.drums.lanes.getOrNull(lane)?.hits?.get(it) != null }
@@ -2040,17 +2143,19 @@ internal fun AllPadsGrid(
                     cells, cells.filter { l.hits[it] != null || l.covering(it) != null }.toSet(), bar * project.stepsPerBar, (bar + 1) * project.stepsPerBar,
                 )
             }
-            val rowName = DrumKitInfo.names[lane]
+            val rowName = padName(project, lane)
             val laneLoop = l.loopSteps(project.drums.steps)
             // The step this pad plays now, on its own loop when it has one (as on the pad's own grid).
             val laneStep = if (laneLoop == project.drums.steps) currentStep else if (absoluteStep >= 0) absoluteStep % laneLoop else -1
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(rowName, style = MaterialTheme.typography.labelSmall, maxLines = 1,
-                    color = if (l.isHeard(project.drums.steps)) Neon.TextPrimary else Neon.TextSecondary, modifier = Modifier.width(72.dp),
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                // C18-langues-20: whole, on two close lines when it must (« Charley ouvert »).
+                Box(Modifier.width(72.dp).height(ALL_PADS_ROW), contentAlignment = Alignment.CenterStart) {
+                    com.pocketstudio.ui.WholeWordsText(rowName, style = MaterialTheme.typography.labelSmall.copy(lineHeight = 1.1.em), maxLines = 2,
+                        color = if (l.isHeard(project.drums.steps)) Neon.TextPrimary else Neon.TextSecondary)
+                }
                 // AC-7 (tour 14 acidcore, gêne 7): a finger drawn along a row paints its pad's cells (or erases them,
                 // when the first cell had a hit), as on the pad's own grid; one undo step per stroke.
-                Row(horizontalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.weight(1f).testTag("all_pads_cells_$lane")
+                Row(Modifier.weight(1f).testTag("all_pads_cells_$lane")
                     .pointerInput(lane, bar, project.stepsPerBar, project.drums.steps) {
                         val per = project.stepsPerBar
                         val loopSteps = project.drums.steps
@@ -2102,11 +2207,9 @@ internal fun AllPadsGrid(
                     val sounds = step == laneStep && (hit != null || owner != null)
                     val light = com.pocketstudio.ui.rememberPadLight()
                     Box(
-                        Modifier.weight(1f).height(22.dp).clip(RoundedCornerShape(3.dp))
-                            .background(if (hit != null) color.copy(alpha = 0.35f + 0.65f * hit.velocity) else if (col % 4 == 0) Neon.SurfaceHigh else Neon.Surface)
-                            .padLight(light, color, playing = sounds, corner = 3.dp)
-                            .border(if (sounds) 2.dp else 0.5.dp, if (sounds) Neon.TextPrimary else Neon.Outline, RoundedCornerShape(3.dp))
-                            .clickable {
+                        Modifier.weight(1f).height(ALL_PADS_ROW)
+                            // C18T-65, S08: past the loop, a hit would be put where nothing plays.
+                            .clickable(enabled = step < project.drums.steps) {
                                 hold()
                                 actions.toggleHit(lane, step)
                             }
@@ -2119,7 +2222,11 @@ internal fun AllPadsGrid(
                                 stateDescription = (if (owner != null) tr("dans le triolet") else stepState(hit)) +
                                     if ((hit != null || owner != null) && (owner ?: step) >= laneLoop) ", " + tr("hors de la boucle, ne joue pas") else ""
                             }
-                            .testTag("cell_${lane}_$step"),
+                            .testTag("cell_${lane}_$step")
+                            .padding(1.dp).clip(RoundedCornerShape(3.dp))
+                            .background(if (hit != null) color.copy(alpha = 0.35f + 0.65f * hit.velocity) else if (col % 4 == 0) Neon.SurfaceHigh else Neon.Surface)
+                            .padLight(light, color, playing = sounds, corner = 3.dp)
+                            .border(if (sounds) 2.dp else 0.5.dp, if (sounds) Neon.TextPrimary else Neon.Outline, RoundedCornerShape(3.dp)),
                     ) {
                         // Tour 8 (seat c in ko, ch.12): the tutorial's marks here too, as on the pad's own grid.
                         // F140: a cell a roll covers is played already, no mark on it (as on the pad's own grid).

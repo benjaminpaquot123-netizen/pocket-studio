@@ -229,7 +229,7 @@ object AudioDecoder {
         fun sample(channels: Int, v: Float)
     }
 
-    /** Receives decoded samples; folds more than two channels into stereo (odd ones left, even ones right). */
+    /** Receives decoded samples; folds more than two channels into stereo ([sideOf]). */
     internal abstract class FoldingSink {
         /** Samples received (all channels). */
         var size = 0L
@@ -246,6 +246,14 @@ object AudioDecoder {
             if (channels < 1) throw IOException(tr("format audio illisible"))
             outChannels = minOf(channels, 2)
             val frame = FloatArray(channels)
+            // Every channel at full scale stays at full scale: the wider side sets the gain of both.
+            var left = 0f; var right = 0f
+            if (channels > 2) for (c in 0 until channels) when (sideOf(c, channels)) {
+                LEFT -> left += 1f
+                RIGHT -> right += 1f
+                else -> { left += MIDDLE_GAIN; right += MIDDLE_GAIN }
+            }
+            val k = 1f / maxOf(left, right, 1f)
             while (true) {
                 for (c in 0 until channels) {
                     frame[c] = when (encoding) {
@@ -263,14 +271,37 @@ object AudioDecoder {
                     channels <= 2 -> frame.forEach(::add)
                     else -> {
                         var l = 0f; var r = 0f
-                        for (c in 0 until channels) if (c % 2 == 0) l += frame[c] else r += frame[c]
-                        val k = 2f / channels
+                        for (c in 0 until channels) when (sideOf(c, channels)) {
+                            LEFT -> l += frame[c]
+                            RIGHT -> r += frame[c]
+                            else -> { l += frame[c] * MIDDLE_GAIN; r += frame[c] * MIDDLE_GAIN }
+                        }
                         add(l * k); add(r * k)
                     }
                 }
             }
         }
 
+        private companion object {
+            const val LEFT = 0
+            const val RIGHT = 1
+            const val MIDDLE = 2
+
+            /** What the centre and the low channel give each side: as loud as they were, shared by two speakers. */
+            const val MIDDLE_GAIN = 0.70710678f
+
+            /**
+             * Where channel [c] of [channels] goes, in Android's order: left, right, centre, low, back left, back right,
+             * then back centre (7 channels) or side left, side right (8). Four are the four corners, with no centre.
+             */
+            fun sideOf(c: Int, channels: Int): Int = when {
+                c < 2 || channels == 4 -> c % 2
+                c == 2 || (c == 3 && channels >= 6) || (c == 6 && channels == 7) -> MIDDLE
+                // Five channels have no low one: the back pair comes one place earlier.
+                channels == 5 -> if (c == 3) LEFT else RIGHT
+                else -> c % 2
+            }
+        }
     }
 
     private class FloatBuilder : FoldingSink() {

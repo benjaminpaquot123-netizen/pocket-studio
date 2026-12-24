@@ -180,20 +180,24 @@ class PerfShare(private val vm: RhythmViewModel) {
     /** Tests: where the files go instead of Android's share menu. */
     internal var shareForTest: ((List<File>) -> Unit)? = null
 
+    /** The pads' files are being written, or a cancelled writing still ends (its cleanup runs). */
+    val busy: Boolean get() = job?.isCompleted == false
+
     /** « Partager le son »: the song the take wrote, in [format], through the app's own share. */
-    fun shareSound(format: ExportFormat) {
-        // A cancelled share still ending (its cleanup runs) counts too: a new one would see its notice closed.
-        if (job?.isCompleted == false) return
-        vm.shareSong(format)
-    }
+    fun shareSound(format: ExportFormat) = vm.shareSong(format)  // says so itself while [busy]
 
     /** « Partager les pistes »: one WAV per pad of the last take, then Android's share menu. */
     fun shareStems(context: Context) {
         // A cancelled share still ending (its cleanup runs) counts too: a new one would see its notice closed.
-        if (job?.isCompleted == false) return
-        if (vm.export.value.running) {
+        val other = when {
+            busy -> if (job?.isCancelled == true) tr("Un export est déjà en cours : attends qu'il finisse.") else return
+            vm.videoBusy -> tr("Une vidéo est en cours : attends qu'elle finisse.")
+            vm.export.value.running || vm.exportBusy -> tr("Un export est déjà en cours : attends qu'il finisse.")
+            else -> null
+        }
+        if (other != null) {
             watch?.cancel()
-            _stems.value = PerfStemsUi.Failed(tr("Un export est déjà en cours : attends qu'il finisse."))
+            _stems.value = PerfStemsUi.Failed(other)
             return
         }
         val p = vm.project.value
@@ -251,7 +255,7 @@ class PerfShare(private val vm: RhythmViewModel) {
                 shareForTest?.let { it(made.toList()) } ?: WavExporter.share(app, made, tr("Partager mes pistes"))
             } catch (e: CancellationException) {
                 made.forEach { it.delete() }
-                _stems.value = PerfStemsUi.Idle
+                if (_stems.value is PerfStemsUi.Running) _stems.value = PerfStemsUi.Idle
                 throw e
             } catch (e: Exception) {
                 made.forEach { it.delete() }

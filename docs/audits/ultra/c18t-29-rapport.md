@@ -35,7 +35,7 @@ Phrases d'acceptation :
 - V1-024 : « Au chapitre « Les stabs de piano », la piste créée porte un son de piano et je l'entends. » (modèle : C18t29ModeleTest#laPisteDesStabsDePianoEstUnPiano)
 - C18-tuto-09 : « la copie d'un morceau en tuto reprend au même chapitre que l'original ; « La version d'avant la séance » garde le mode et le tuto, sans cocher une étape qui n'est pas dans ce morceau-là. » (C18t29CopieTest#laCopieDunMorceauEnTutoGardeSonTuto, #laVersionDAvantLaSeanceGardeSonModeEtSonTuto, #laVersionDAvantLaSeanceNeCochePasCeQuElleNaPas)
 
-Déjà fait : dans V1-117, « Y aller » ouvrait déjà le pad des pointillés (C18t29NiveauTest#yAllerOuvreLePadDesPointilles, vert d'emblée, gardé en couverture). Tout le reste était rouge.
+Déjà fait : dans V1-117, « Y aller » ouvrait déjà le pad des pointillés (C18t29NiveauTest#yAllerOuvreLePadDesPointilles, vert d'emblée, gardé en couverture). C18t29NiveauTest#unTutoCommenceNaRienDeFait est entré avec la correction, sans rouge montré : c'est une couverture, la preuve de V1-008 est C18t29ListeTest#unTutoNeufNaAucunChapitreCoche. Les tests `control_…` sont verts par nature. Le reste était rouge.
 
 ## Chemins
 
@@ -73,7 +73,8 @@ Tous deux partagent un morceau VIDE et attendent l'étape cochée. V1-115 (C18t2
 - Rouge puis vert : c15bbe7c5 puis dc40eb7a8 ; fc04b5bc4 puis 290f7d5cb et 3bfa1207b ; c8180520b puis 28a8bfdb6 ; 440f9dcf1 et 44ef435a9 puis 71b8e7e96 ; eccb18073 puis 2261e3625 ; 1d850463e puis 602ab5ac7 ; 081dab34a puis e0e512ec5.
 - Six relectures neuves ou de suite : 477cb32f9 (2 graves), 28a8bfdb6 (1 grave), a5657deae (0 grave, 3 moyens), 2261e3625 (1 grave), 602ab5ac7 (1 grave), e0e512ec5 (0 bloquant, 0 grave, 3 mineurs, écrits dans les restes). Tous les graves sont corrigés avec leur test rouge d'abord ; plusieurs venaient de V1-117, où deux lignes de batterie partagent des cases.
 - V1-024 : une première correction dans `StyleRecipes.kt` cassait d'autres tests ; le fichier est rendu tel quel, le piano n'est posé que dans le tuto.
-- Tout ce qui suit est joué sur e0e512ec5 ; après lui, seuls des documents ont changé (fusions de 27, 34 et 37).
+- Tout ce qui suit est joué sur e0e512ec5 ; après lui, les fusions de 27, 34 et 37 n'ont changé que des documents.
+- Puis 134fa6a96 prend la tête de 26 (paquet 50) : de neuf ici, le seul code du lot 15 (Pad Live) ; un conflit dans `PadLiveScreen.kt`, deux déclarations identiques dans un autre ordre. Rejoués sur 134fa6a96 : `:project-model:test` entier, le paquet `tuto`, C18t15*, C18t29*, C18t53* : 2950 tests, 3 rouges, les mêmes (TutoLot4Test, Tour9TutoFinishedOpensTest, I18nCatalogTest). Garde-transverse, balayage du tuto et self-test n'ont pas été rejoués après cette fusion.
 - `:project-model:test` entier : 2059 tests, 2 rouges (TutoLot4Test et I18nCatalogTest, dits plus haut et plus bas), 1 sauté.
 - Paquets `tuto`, `acid`, `rhythm` et `projects` de l'appli : 1583 tests, 91 sautés, 9 rouges : Tour9TutoFinishedOpensTest (dit plus haut) et 8 hérités.
 - Balayage complet du tuto (`scripts/bench/tuto-sweep.sh`) : **0 chapitre bloqué, 0 grave**. Finitions : 8 deja-fait-faux, 5 nom-cite-absent, 18 texte-coupe, comme à la fin de C18T-53.
@@ -102,3 +103,5 @@ Tous deux partagent un morceau VIDE et attendent l'étape cochée. V1-115 (C18t2
 - V1-117, shaker à demi effacé sur 13 : l'étape de percussion suivante barre ce qui en reste.
 - V1-117, une ligne incomplète dont chaque case est aussi une case de la suivante compte comme son début.
 - V1-115 : morceau vide partagé une fois, puis un seul coup posé : le partage se coche.
+- V1-021, étape Pro `velocity:hat` (deep_house, jump_up, synthwave) : si un contretemps est déjà sur « Doux », « Tous doux » ne valide pas l'étape et reste affiché sans effet ; il faut remettre ce contretemps en « Fort » (`TutoChecks.kt`, vers 1007 et 1242). Lu dans le code par la relecture.
+- V1-118 et V1-119 : « Charley visible » et le trajet entier du bouton « Y aller » de la 303 ne sont pas testés de bout en bout.

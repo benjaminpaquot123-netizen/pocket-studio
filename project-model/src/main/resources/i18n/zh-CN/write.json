@@ -16,7 +16,6 @@
   "Ce pad boucle sur": "这个打击垫循环长度",
   "%d pas": "%d 步",
   "Comme la boucle": "和循环一样",
-  "Polyrythme : ce pad repart tous les %d pas, les autres tous les %d.": "复合节奏：这个打击垫每 %d 步重新开始，其他的每 %d 步。",
   "Chance de jouer": "触发概率",
   "Accords du morceau": "歌曲和弦",
   "Tonalité : %s. Les pistes qui suivent changent avec les accords, dans toutes les parties.": "调：%s。跟随和弦的音轨会随和弦变化，在所有段落中都是。",

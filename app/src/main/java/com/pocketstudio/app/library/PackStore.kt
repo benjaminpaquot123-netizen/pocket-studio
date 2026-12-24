@@ -114,14 +114,18 @@ object PackStore {
     fun bytesOnDisk(context: Context, packId: String): Long =
         File(dir(context), packId).listFiles()?.sumOf { it.length() } ?: 0L
 
-    /** Half-installed packs left by a killed app (never while a download runs). */
-    fun cleanLeftovers(context: Context) {
+    /** The packs [install] is putting in place right now: what they have on the disk is no leftover (C18-fichiers-16). */
+    private val installing = HashSet<String>()
+
+    /** Half-installed packs left by a killed app (never the folders of a pack being installed). */
+    fun cleanLeftovers(context: Context) = synchronized(installing) {
         dir(context).listFiles()?.filter { it.isDirectory && (it.name.endsWith(".part") || it.name.endsWith(DEFAULTS_PART) || it.name.endsWith(".old")) }?.forEach { f ->
             // An old copy whose new pack never arrived is put back.
             val id = f.name.substringBeforeLast('.')
+            if (id in installing) return@forEach
             if (f.name.endsWith(".old") && PackManifest.safeName(id) && !File(dir(context), id).exists()) f.renameTo(File(dir(context), id))
             else f.deleteRecursively()
-        }
+        } ?: Unit
     }
 
     fun delete(context: Context, packId: String) {
@@ -198,6 +202,7 @@ object PackStore {
         if (context.filesDir.usableSpace < needed) {
             throw IOException(tr("Stockage plein : il faut %d Mo libres.", needed / 1_000_000))
         }
+        synchronized(installing) { installing += entry.id }
         try {
             VerifiedDownload.fetch(spec, zip, onProgress, isCancelled, resume = true)
             val root = dir(context).apply { mkdirs() }
@@ -228,6 +233,7 @@ object PackStore {
                 part.deleteRecursively()
             }
         } finally {
+            synchronized(installing) { installing -= entry.id }
             zip.delete()
         }
     }

@@ -23,10 +23,16 @@ class SampleInfo(val seconds: Double, val peaks: FloatArray)
  * rate) and their native copies, resampled to 48 kHz, that the engine plays.
  * Load and save run on a background dispatcher; [native] and the map are read on the main thread.
  */
-class PadSamples(private val dir: File) {
+class PadSamples(private val dir: File, private val clock: () -> Long = { System.nanoTime() / 1_000_000 }) {
     private val loaded = HashMap<String, NativeSample>()
     private val _info = MutableStateFlow<Map<String, SampleInfo>>(emptyMap())
     val info: StateFlow<Map<String, SampleInfo>> = _info.asStateFlow()
+
+    /**
+     * C18-rythme-94: the new sounds in memory the project does not name yet (a kit's first ones while the others are
+     * being made), by when they came: another sound placed meanwhile frees the unused ones ([prune]), not these.
+     */
+    private val waiting = HashMap<String, Long>()
 
     fun native(file: String): NativeSample? = loaded[file]
 
@@ -35,7 +41,7 @@ class PadSamples(private val dir: File) {
         dir.mkdirs()
         val file = "${UUID.randomUUID().toString().take(12)}.wav"
         FloatWav.write(File(dir, file), pcm)
-        return PadSample(file, name.take(40)) to prepare(file, pcm)
+        return PadSample(file, name.take(40)) to prepare(file, pcm, fresh = true)
     }
 
     /**
@@ -86,10 +92,13 @@ class PadSamples(private val dir: File) {
     /**
      * Main thread: frees the sounds the project no longer uses (an older take, a replaced clip).
      * The engine keeps its own reference to what still plays; Annuler reloads with [missing].
+     * A new sound not placed yet ([waiting]) stays, for [WAITING_MS] at most: past it, nothing placed it.
      */
     fun prune(keep: Set<String>) {
-        loaded.keys.filter { it !in keep }.forEach { loaded.remove(it)?.close() }
-        _info.value = _info.value.filterKeys { it in keep }
+        val now = clock()
+        waiting.entries.removeAll { (file, since) -> file in keep || now - since > WAITING_MS }
+        loaded.keys.filter { it !in keep && it !in waiting }.forEach { loaded.remove(it)?.close() }
+        _info.value = _info.value.filterKeys { it in keep || it in waiting }
     }
 
     /** Files of [files] not in memory (after [prune] and an undo). */
@@ -104,19 +113,22 @@ class PadSamples(private val dir: File) {
     /** Blocking (background): the sound of [file] as stored. */
     fun read(file: String): Pcm = FloatWav.read(File(dir, file))
 
-    class Prepared(val file: String, val native: NativeSample, val info: SampleInfo)
+    /** [fresh]: a sound just made ([add]), that no project names yet. */
+    class Prepared(val file: String, val native: NativeSample, val info: SampleInfo, val fresh: Boolean = false)
 
     /** Blocking (background): [pcm], already stored as [file] (a microphone take), ready for the engine. */
     fun prepared(file: String, pcm: Pcm): Prepared = prepare(file, pcm)
 
-    private fun prepare(file: String, pcm: Pcm): Prepared {
+    private fun prepare(file: String, pcm: Pcm, fresh: Boolean = false): Prepared {
         val native = NativeSample.create(pcm.data, pcm.channels, pcm.sampleRate) ?: error(tr("son inutilisable"))
-        return Prepared(file, native, SampleInfo(pcm.seconds, peaks(pcm)))
+        return Prepared(file, native, SampleInfo(pcm.seconds, peaks(pcm)), fresh)
     }
 
     /** Main thread: makes a prepared sample available to the pads. */
     fun register(p: Prepared) {
         loaded.put(p.file, p.native)?.close()
+        // A long one is a whole clip or a take, never a kit's pad: too heavy to keep for nothing.
+        if (p.fresh && p.info.seconds <= WAITING_MAX_SECONDS) waiting[p.file] = clock()
         _info.value = _info.value + (p.file to p.info)
     }
 
@@ -150,12 +162,21 @@ class PadSamples(private val dir: File) {
 
     /** Main thread: gives every pad its sample (or its drum sound); fitted pads get their copy once ready. */
     fun pushPads(samples: List<PadSample?>, bpm: Double) {
+        // An export or a demo described to its own engine: the open project's pads keep what they had (C18-rythme-462).
+        val aside = NativeEngine.isCapturing
+        // On the pads: placed. Removed later, such a sound is freed like any other.
+        if (!aside) samples.forEach { s -> s?.files?.forEach { waiting.remove(it) } }
         if (!NativeEngine.isAvailable) return
         samples.forEachIndexed { pad, s ->
             val fresh = s?.takeIf { it.fitBeats > 0 }?.let { stretchKey(it, bpm) }?.let { k -> stretched[k]?.let { k to it } }
-            if (fresh != null) lastFitted[pad] = fresh
-            if (s == null || s.fitBeats == 0) lastFitted.remove(pad)
-            val fitted = fresh?.second ?: s?.takeIf { it.fitBeats > 0 }?.let { lastFitted[pad]?.second }
+            if (!aside) {
+                if (fresh != null) lastFitted[pad] = fresh
+                if (s == null || s.fitBeats == 0) lastFitted.remove(pad)
+            }
+            val fitted = fresh?.second ?: s?.takeIf { it.fitBeats > 0 }?.let {
+                // A demo's pad never gets the copy of another sound: the open project's, on the same pad.
+                lastFitted[pad]?.takeIf { (key, _) -> !aside || key.startsWith("${s.file}|") }?.second
+            }
             if (s != null) NativeEngine.setPadParams(pad, s.engineParams(stretched = fitted != null))
             NativeEngine.setPadSample(pad, fitted ?: s?.let { loaded[it.file] })
             // « Couches »: the base sound again as layer 0 (a pad with layers plays only them), then
@@ -164,6 +185,7 @@ class PadSamples(private val dir: File) {
                 NativeEngine.setPadLayer(pad, layer, range.first, range.last, loaded[file])
             }
         }
+        if (aside) return
         // The engine holds its own references: copies no pad uses any more can go.
         val inUse = lastFitted.values.map { it.first }.toSet() + held
         stretched.keys.filter { it !in inUse }.forEach { stretched.remove(it)?.close() }
@@ -193,6 +215,7 @@ class PadSamples(private val dir: File) {
         loaded.clear()
         stretched.values.forEach { it.close() }
         stretched.clear()
+        waiting.clear()
     }
 
     companion object {
@@ -203,6 +226,11 @@ class PadSamples(private val dir: File) {
         const val RETIRED_DIR = "samples-retired"
         /** How long a sound no longer used is kept: a week. */
         const val RETIRED_MS = 7L * 24 * 3_600_000L
+
+        /** How long a new sound waits in memory to be placed: a kit downloaded sound by sound on a slow network. */
+        const val WAITING_MS = 10L * 60_000L
+        /** The longest new sound that waits: a pad's, not a whole clip (23 MB at most in stereo). */
+        const val WAITING_MAX_SECONDS = 60.0
 
         /** Min and max of each bucket, interleaved; channels mixed. */
         fun peaks(pcm: Pcm, buckets: Int = PEAK_BUCKETS): FloatArray {
@@ -227,8 +255,15 @@ class PadSamples(private val dir: File) {
             return out
         }
 
+        /** The endings of a sound's (or a video's) file, that leave its name; any other dot is part of it. */
+        private val SOUND_ENDINGS = setOf(
+            "wav", "wave", "mp3", "mp2", "flac", "m4a", "m4b", "m4r", "ac3", "au", "aac", "ogg", "oga", "opus", "aif", "aiff", "aifc", "caf", "wma", "amr", "awb",
+            "mid", "midi", "mp4", "m4v", "3gp", "3gpp", "3g2", "webm", "weba", "mov", "mkv", "mka", "avi", "ts",
+        )
+
+        /** C18-rythme-93: a file's name without its ending; « v1.2 kick » has none and stays whole. */
         fun nameFrom(displayName: String?): String =
-            displayName?.substringBeforeLast('.')?.takeIf { it.isNotBlank() }?.take(40) ?: "Son importé"  // shown translated (DefaultNames)
+            displayName?.let { n -> if (n.substringAfterLast('.', "").trim().lowercase(java.util.Locale.ROOT) in SOUND_ENDINGS) n.substringBeforeLast('.') else n }?.takeIf { it.isNotBlank() }?.take(40) ?: "Son importé"  // shown translated (DefaultNames)
 
         fun isSilent(pcm: Pcm) = pcm.data.all { abs(it) < 1e-4f }
     }

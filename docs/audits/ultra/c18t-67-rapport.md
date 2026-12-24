@@ -4,6 +4,9 @@ Base : `eq/c18t-20` 17e78667a, `eq/c18t-08` b4cab0817 et `eq/c18t-58` da768d0f2 
 
 tests: *C18t67ShortLoopTest *C18t67LateCellTest
 fichiers: app/src/main/java/com/pocketstudio/app/synth/TakeLoop.kt app/src/test/java/com/pocketstudio/app/rhythm/C18t67LateCellTest.kt app/src/test/java/com/pocketstudio/app/synth/C18t67ShortLoopTest.kt project-model/src/main/kotlin/com/pocketstudio/model/LiveCells.kt project-model/src/main/kotlin/com/pocketstudio/model/Performance.kt project-model/src/main/kotlin/com/pocketstudio/model/PlayedMemory.kt project-model/src/main/kotlin/com/pocketstudio/model/guide/GuideStart.kt project-model/src/test/kotlin/com/pocketstudio/model/C18t67GuideSoundTest.kt project-model/src/test/kotlin/com/pocketstudio/model/C18t67LiveTakeTest.kt project-model/src/test/kotlin/com/pocketstudio/model/LiveCellsTest.kt docs/decisions/c18t-67.md docs/audits/ultra/c18t-67-rapport.md docs/audits/ultra/c18t-67-relecture.md
+fichiers: project-model/src/main/kotlin/com/pocketstudio/model/i18n/I18n.kt project-model/src/main/resources/i18n/*/c18t_01.json project-model/src/main/resources/i18n/*/c18t_05.json project-model/src/main/resources/i18n/*/c18t_08.json project-model/src/main/resources/i18n/*/c18t_13.json project-model/src/main/resources/i18n/*/c18t_20.json
+
+Ligne ajoutée le 2026-12-24 par PRÉPA-50 à la demande du chef : ces fichiers sont dans la branche par ses fusions (textes et écrans d'autres lots, intégration), aucun commit du lot ne les écrit.
 
 ## Défauts
 

@@ -44,7 +44,7 @@ class SeaRPadBadgesHelpTest {
     fun aPadWithItsOwnEffectsIsExplained() {
         val p = base()
         val ch = Mixer.padChannel(2)
-        screen(p.copy(mixer = p.mixer.copy(channels = p.mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(volume = 0.5f) else c })))
+        screen(p.copy(mixer = p.mixer.copy(channels = p.mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(sends = c.sends.map { 0.5f }) else c })))
         compose.onNodeWithTag("pads_hint").assertTextContains("ses propres effets", substring = true)
     }
 
@@ -64,7 +64,7 @@ class SeaRPadBadgesHelpTest {
         val ch = Mixer.padChannel(2)
         screen(p.copy(
             drums = p.drums.copy(lanes = p.drums.lanes.mapIndexed { i, l -> if (i == 1) l.copy(pan = -0.3f) else l }),
-            mixer = p.mixer.copy(channels = p.mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(volume = 0.5f) else c }),
+            mixer = p.mixer.copy(channels = p.mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(sends = c.sends.map { 0.5f }) else c }),
         ))
         compose.onRoot().captureRoboImage("screenshots/sea-r/rhythm_pad_badges_help.png")
     }

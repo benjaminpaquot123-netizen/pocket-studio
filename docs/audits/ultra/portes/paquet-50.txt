@@ -60,3 +60,7 @@ filtre: c18t 09 com.pocketstudio.app.remix.C18t09CutModelTest
 filtre: c18t 09 com.pocketstudio.app.remix.C18t09CutToolsTest
 filtre: c18t 09 com.pocketstudio.app.remix.CutZoomGestureTest
 filtre: c18t 09 com.pocketstudio.app.ArchitectureRulesTest
+zone: c18t 17 5dfaac765b35f6cd5acd4732124b29afbca58ba7
+filtre: c18t 17 C18t17LiveTest
+filtre: c18t 17 C18t17SensTest
+filtre: c18t 17 C18t17CoupesTest

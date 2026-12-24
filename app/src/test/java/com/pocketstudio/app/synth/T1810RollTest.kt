@@ -241,6 +241,20 @@ class T1810RollTest {
         assertRowsInSight(notes.map { it.pitch }.distinct())
     }
 
+    /** V2-143: « Je touche « Tout voir » : toutes mes notes tiennent à l'écran. » */
+    @Test
+    @Config(qualifiers = "w600dp-h1006dp-port-hdpi")
+    fun toutVoirShowsEveryNoteOnTheSeatsTablet() = toutVoir(chords)
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-port-hdpi")
+    fun toutVoirShowsEveryNoteOnAPhone() = toutVoir(melody, 64)
+
+    /** The page shows only a part of the grid: the notes are framed in that part. */
+    @Test
+    @Config(qualifiers = "w600dp-h800dp-port-hdpi")
+    fun toutVoirFramesInThePartOfTheGridInSight() = toutVoir(chords)
+
     /** V2-072: a bar filled only on its first half, chosen by its number, is a bar all the same. */
     @Test
     fun aHalfFilledBarChosenByItsNumberStartsAgainOnBarTwo() {

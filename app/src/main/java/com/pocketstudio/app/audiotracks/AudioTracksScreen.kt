@@ -15,6 +15,10 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
@@ -517,7 +521,9 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
                         Box(
                             Modifier.size(30.dp).clip(CircleShape).background(c)
                                 .border(BorderStroke(if (i == t.color) 3.dp else 0.dp, Neon.TextPrimary), CircleShape)
-                                .clickable { actions.setColor(t.id, i); colouring = false },
+                                .clickable(role = Role.RadioButton) { actions.setColor(t.id, i); colouring = false }
+                                // C18-morceau-35: a disc has no words: TalkBack says its colour, and which one the track has.
+                                .semantics { contentDescription = colorName(i); selected = i == t.color },
                         )
                     }
                 }
@@ -575,6 +581,7 @@ private fun TakePicker(t: AudioTrack, busy: Boolean, alone: Boolean, actions: Au
         horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp),
         itemVerticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().testTag("audio_takes_${t.id}"),
     ) {
+        val newest = takes.maxOfOrNull { it.second }
         takes.forEach { (take, number) ->
             val playing = take.file == t.clip?.file
             // Its place among the takes not playing (what « choose » and « delete » are given).
@@ -588,7 +595,15 @@ private fun TakePicker(t: AudioTrack, busy: Boolean, alone: Boolean, actions: Au
                         // Lot C02, CMA-85: a take touched is chosen, it does not start playing (« Écouter seule » does).
                         if (!busy && !playing && other >= 0) actions.chooseTake(t.id, other)
                     },
-                    label = { Text(label) }, colors = chip, modifier = Modifier.testTag("audio_take_${t.id}_$number"),
+                    // V1-231: two takes of the same length read the same: the time each was sung, and which is the latest.
+                    label = {
+                        val since = takeSince(take, newest = takes.size > 1 && number == newest)
+                        Column {
+                            Text(label)
+                            if (since.isNotEmpty()) Text(since, style = MaterialTheme.typography.bodySmall)
+                        }
+                    },
+                    colors = chip, modifier = Modifier.testTag("audio_take_${t.id}_$number"),
                 )
                 if (!playing && other >= 0) {
                     // Owner (2026-11-04): an unwanted take can go (Annuler brings it back).
@@ -618,6 +633,28 @@ private fun takeLabel(c: AudioClip, number: Int, decimals: Int = 0): String {
     else com.pocketstudio.model.DefaultNames.shownSample(c.name)
     return "$name · ${secondsText(c.seconds, decimals)}"
 }
+
+/** « 21:14 · la plus récente »: when the take was sung (the app names a take by its time) and whether it is the [newest]. */
+private fun takeSince(c: AudioClip, newest: Boolean): String =
+    listOfNotNull(TAKE_TIME.find(c.name)?.value?.takeIf { c.take > 0 }, if (newest) tr("la plus récente") else null).joinToString(" · ")
+
+private val TAKE_TIME = Regex("""\b\d{1,2}:\d{2}(:\d{2})?\b""")
+
+/** The name of the track colour [i] of [TrackColors], in its order. */
+private fun colorName(i: Int): String = when (i) {
+    0 -> tr("Bleu ciel")
+    1 -> tr("Orange")
+    2 -> tr("Vert")
+    3 -> tr("Violet")
+    4 -> tr("Jaune")
+    5 -> tr("Turquoise")
+    6 -> tr("Rose")
+    else -> tr("Lavande")
+}
+
+/** C18-morceau-22: a tempo as it is, « 120 » or « 119,5 »: two different ones never read the same. */
+private fun bpmText(bpm: Number): String =
+    String.format(I18n.lang.locale, "%.1f", bpm.toDouble()).let { it.removeSuffix("${it[it.length - 2]}0") }
 
 /**
  * Where each bar line falls in [clip]'s sound, as (fraction of the sound, bar number from 1): of
@@ -656,12 +693,12 @@ private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: andro
     }
     if (clip.tempoDiffers(ui.tempoBpm)) {
         Text(
-            tr("Enregistrée à %1\$d BPM, le morceau est à %2\$d BPM : elle ne tombe plus pile sur le temps.", clip.bpm.roundToInt(), ui.tempoBpm.roundToInt()),
+            tr("Enregistrée à %1\$s BPM, le morceau est à %2\$s BPM : elle ne tombe plus pile sur le temps.", bpmText(clip.bpm), bpmText(ui.tempoBpm)),
             style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("audio_tempo_$id"),
         )
         // Stretched to the song's tempo, its pitch kept (Annuler brings it back as it was).
         OutlinedButton(onClick = { actions.realign(id) }, enabled = ui.recording == null && !ui.saving, modifier = Modifier.testTag("audio_realign_$id")) {
-            Text(tr("Recaler sur le tempo (%d BPM)", ui.tempoBpm.roundToInt()))
+            Text(tr("Recaler sur le tempo (%s BPM)", bpmText(ui.tempoBpm)))
         }
     }
     // The bar lines over the sound: where each bar of the song (or the part) falls in the take.
@@ -709,7 +746,7 @@ private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: andro
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(tr("Commence à la mesure du morceau"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.weight(1f))
             OutlinedButton(onClick = { actions.setStart(id, bar - 1) }, enabled = bar > 1) { Text("−") }
-            Text("$bar", style = MonoStyle, color = Neon.Cyan, modifier = Modifier.testTag("audio_song_bar_$id"))
+            BarNumber(bar, 1..last, "audio_song_bar_$id") { actions.setStart(id, it) }
             OutlinedButton(onClick = { actions.setStart(id, bar + 1) }, enabled = bar < last) { Text("+") }
         }
         if (ui.partStarts.isNotEmpty()) {
@@ -803,13 +840,14 @@ private fun PunchRow(id: Int, clip: AudioClip, ui: AudioTracksUi, actions: Audio
     val per = ui.stepsPerBar
     val firstBar = clip.startBar(per)
     val lastBar = (firstBar + kotlin.math.ceil(clip.steps(ui.tempoBpm) / per.toDouble()).toInt() - 1).coerceAtLeast(firstBar)
-    var from by rememberSaveable(clip.file) { mutableStateOf(firstBar) }
-    var to by rememberSaveable(clip.file) { mutableStateOf(minOf(firstBar + 3, lastBar)) }
+    // C18-morceau-19: the take moved, its own bars again (the ones it left are not in it any more).
+    var from by rememberSaveable(clip.file, firstBar, lastBar) { mutableStateOf(firstBar) }
+    var to by rememberSaveable(clip.file, firstBar, lastBar) { mutableStateOf(minOf(firstBar + 3, lastBar)) }
     val busy = ui.recording != null || ui.saving
     Text(tr("Refaire un passage"), style = MaterialTheme.typography.bodyMedium)
     // One line per end, so the numbers keep their room at any text size.
-    BarStepper(tr("de la mesure"), from, down = { from-- }, up = { from++; if (to < from) to = from }, canDown = from > firstBar, canUp = from < lastBar, tag = "audio_punch_from_$id")
-    BarStepper(tr("à la mesure"), to, down = { to-- }, up = { to++ }, canDown = to > from, canUp = to < lastBar, tag = "audio_punch_to_$id")
+    BarStepper(tr("de la mesure"), from, down = { from-- }, up = { from++; if (to < from) to = from }, canDown = from > firstBar, canUp = from < lastBar, tag = "audio_punch_from_$id", bars = firstBar..lastBar) { from = it; if (to < it) to = it }
+    BarStepper(tr("à la mesure"), to, down = { to-- }, up = { to++ }, canDown = to > from, canUp = to < lastBar, tag = "audio_punch_to_$id", bars = from..lastBar) { to = it }
     val canPunch = !busy && !clip.tempoDiffers(ui.tempoBpm)
     Button(
         onClick = { actions.punch(id, from, to) }, enabled = canPunch,
@@ -826,15 +864,48 @@ private fun PunchRow(id: Int, clip: AudioClip, ui: AudioTracksUi, actions: Audio
     )
 }
 
-/** « de la mesure  − 17 + »: a bar chosen one up or down. */
+/** « de la mesure  − 17 + »: a bar chosen one up or down, or written ([set]) among [bars]. */
 @Composable
-private fun BarStepper(label: String, value: Int, down: () -> Unit, up: () -> Unit, canDown: Boolean, canUp: Boolean, tag: String) {
+private fun BarStepper(label: String, value: Int, down: () -> Unit, up: () -> Unit, canDown: Boolean, canUp: Boolean, tag: String, bars: IntRange, set: (Int) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(label, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.weight(1f))
         OutlinedButton(onClick = down, enabled = canDown, modifier = Modifier.testTag("${tag}_less")) { Text("−") }
-        Text("$value", style = MonoStyle, color = Neon.Cyan, modifier = Modifier.widthIn(min = 32.dp).testTag(tag), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        BarNumber(value, bars, tag, set)
         OutlinedButton(onClick = up, enabled = canUp, modifier = Modifier.testTag("${tag}_more")) { Text("+") }
     }
+}
+
+/** V1-205: the bar between « − » and « + »: touched, it is written on the keyboard, one of [bars]. */
+@Composable
+private fun BarNumber(value: Int, bars: IntRange, tag: String, set: (Int) -> Unit) {
+    var writing by rememberSaveable { mutableStateOf(false) }
+    Text(
+        "$value", style = MonoStyle, color = Neon.Cyan, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline,
+        modifier = Modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(8.dp))
+            .clickable(role = Role.Button, onClickLabel = tr("Écrire la mesure")) { writing = true }
+            .widthIn(min = 48.dp).heightIn(min = 48.dp).wrapContentHeight().testTag(tag),
+    )
+    if (!writing) return
+    var typed by rememberSaveable { mutableStateOf("$value") }
+    val bar = typed.toIntOrNull()?.takeIf { it in bars }
+    val done = { if (bar != null) { set(bar); writing = false } }
+    ScaledAlertDialog(
+        onDismissRequest = { writing = false },
+        title = { Text(tr("Écrire la mesure")) },
+        text = {
+            com.pocketstudio.app.ui.SelectAllTextField(
+                typed, { typed = it.filter(Char::isDigit).take(3) }, modifier = Modifier.fillMaxWidth().testTag("audio_bar_field"),
+                supportingText = { Text(tr("De %1\$d à %2\$d", bars.first, bars.last)) },
+                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                    keyboardType = androidx.compose.ui.text.input.KeyboardType.Number, imeAction = androidx.compose.ui.text.input.ImeAction.Done,
+                ),
+                keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { done() }),
+            )
+        },
+        confirmButton = { TextButton(onClick = done, enabled = bar != null, modifier = Modifier.testTag("audio_bar_ok")) { Text(tr("OK")) } },
+        dismissButton = { TextButton(onClick = { writing = false }) { Text(tr("Annuler")) } },
+    )
 }
 
 @Composable

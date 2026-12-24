@@ -75,7 +75,7 @@ class T1801DoneBarPlaceTest {
         val undo = shell.bounds("done_undo")!!
         assertTrue("« Annuler » at $undo over ▶ at $play", !undo.overlaps(play!!))
         touch(play.center)
-        assertEquals("the line just written was taken off", written, h.vm.project.value)
+        assertEquals("the line just written was taken off", written, h.vm.project.value.copy(loopPart = written.loopPart)) // ▶ « cette partie » sets the loop
         assertTrue("▶ did not play", h.vm.transport.value.playing)
     }
 

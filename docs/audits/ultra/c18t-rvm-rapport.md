@@ -11,7 +11,7 @@ Choix : `docs/decisions/c18t-rvm.md`.
 - Gardes : `Tour11NoTechWordTest` et `verifie-fiches.py` lisent aussi tous les `rhythm/Rvm*.kt` ; `I18nCatalogTest` nomme les fichiers où ses textes sont partis. `ArchitectureRulesTest` et `test_verifie_fiches.py` ne changent pas : ce qu'ils lisent est resté dans la classe.
 
 ## Première étape : les fusions
-Fusionnées dans l'ordre de la fiche : n7, 71, n6, 77, n9, n8, 29, 76a, 91a. Trois têtes avaient avancé depuis la fiche et ont été prises telles quelles : n9 (`6ea050c9`), n8 (`b9226922`) et 79 (`ab803810`). Ensuite, `d4a53cff73` reprend la dernière tête de 79 (`ccb8e315f0`), deux fichiers de textes seulement : les mesures faites avant restent valables.
+Fusionnées dans l'ordre de la fiche : n7, 71, n6, 77, n9, n8, 29, 76a, 91a. Trois têtes avaient avancé depuis la fiche et ont été prises telles quelles : n9 (`6ea050c9`), n8 (`b9226922`) et 79 (`ab803810`). Ensuite, `d4a53cff73` reprend la dernière tête de 79 (`ccb8e315f0`), deux fichiers de textes seulement : les mesures faites avant restent valables. Dernière fusion : la tête `c77df5b2cb` de 76a, dont tout le contenu était déjà là (arbre identique).
 
 ## Tableau : lot → fichiers neufs
 « RhythmViewModel » : le lot touche une fonction restée dans la classe. Établi d'après les fonctions que chaque fiche ou défaut nomme ; un lot peut en découvrir d'autres.

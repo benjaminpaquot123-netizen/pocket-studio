@@ -1,0 +1,10 @@
+lang=fr
+device=phone360
+font=100
+mode=simple
+amenee=remix
+main=gauche
+gestes.max=140
+mission=remix-voix
+timeout.minutes=30
+niveau=2

@@ -1,0 +1,8 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p2/d1/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p2/d1/lotB/d (seat d, lot B; lang fr, device phone, font 100, mode simple, options theme=daltonien, mission synthe, budget 120 gestures).
+Profile (id t182-Bd): 32 ans, anime un club de danse ; niveau moyen, fait de la musique de temps en temps sur un téléphone ; s'énerve après deux essais ratés. Création : Écris toi-même une ligne acide note par note, protège les meilleures et laisse l'appli remplir le reste. Fonctions : RYT-058 = Faire écrire une ligne 303 par l'appli ; RYT-064 = Choisir la note d'une case ; RYT-065 = Allumer ou taire la note d'une case ; RYT-066 = Accentuer une case + lier une case à la suivante ; RYT-068 = Protéger une case de l'écriture automatique ; RYT-069 = Monter ou descendre la note de base de la ligne. Act as this person (habits, patience, vocabulary).
+Mission synthe; its 3 goals (ids, the bench checks them): son (un son de synthé choisi), regle (un réglage changé et entendu), garde (le son gardé sous un nom).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P053 | « Écris-moi une ligne » / « Génère-moi un pattern » / « Génère-moi une ligne » / « Écrire une mélodie pour moi » (boutons magiques)
+Your report docs/audits/ultra/sieges/tour-18/p2/d1/lotB/d/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

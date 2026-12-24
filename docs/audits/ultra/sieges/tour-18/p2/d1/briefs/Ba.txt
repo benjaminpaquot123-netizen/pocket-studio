@@ -1,0 +1,8 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p2/d1/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p2/d1/lotB/a (seat a, lot B; lang ko, device phone360, font 100, mode simple, options theme=daltonien;main=une, mission padlive, budget 120 gestures).
+Profile (id t182-Ba): 22 ans, tient un bar ; niveau moyen, fait de la musique de temps en temps sur un téléphone ; tape deux fois quand ça ne répond pas. Création : Il te manque une boucle en plein concert : fabrique-la sans arrêter la musique. Fonctions : LIV-011 = Enregistrer ce que je joue en direct pour en faire un morceau ; LIV-016 = Quitter le Live pendant une prise : la finir ou rester ; LIV-017 = Remplir une case vide en jouant ou en chantant ; LIV-018 = Mettre un son de ma bibliothèque dans une case vide ; LIV-019 = Copier une autre case dans une case vide ; LIV-020 = Vider une case pleine. Act as this person (habits, patience, vocabulary).
+Mission padlive; its 3 goals (ids, the bench checks them): son (un pad sonne au 1er toucher), stop (tout s'arrête quand tu le demandes), prise (une performance est enregistrée).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P079 | « Ta première boucle tourne. Touche un point pour y ajouter un son. »
+Your report docs/audits/ultra/sieges/tour-18/p2/d1/lotB/a/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

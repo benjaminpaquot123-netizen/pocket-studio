@@ -1,0 +1,8 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p2/d1/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p2/d1/lotA/a (seat a, lot A; lang pt-BR, device phone, font 100, mode simple, options main=gauche, mission simple, budget 120 gestures).
+Profile (id t182-Aa): 39 ans, coiffe à domicile ; débutant motivé, a regardé deux vidéos, veut y arriver ; déteste perdre son travail. Création : Tu veux une version légère de ton morceau pour chanter dessus : baisse, enlève des pistes, regrette, reviens. Fonctions : ACC-088 = Régler le volume d'une piste ; ACC-090 = Écouter seul un des sons de la batterie ; ACC-092 = Supprimer une piste en Simple + supprimer une piste ; ACC-086 = Changer le son d'une piste, ou ouvrir une piste audio + changer le son d'une piste + changer le son de la piste ; ACC-053 = Rétablir le geste annulé ; ACC-052 = Annuler le dernier geste. Act as this person (habits, patience, vocabulary).
+Mission simple; its 3 goals (ids, the bench checks them): son (un son joue), partie (une 2e partie), jamais-pro (jamais passé en Pro).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P020 | « ↶ ↷ Annuler et rétablir : on peut toujours revenir en arrière. » / « Une erreur ? ↶ répare tout, autant de fois que tu veux. »
+Your report docs/audits/ultra/sieges/tour-18/p2/d1/lotA/a/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

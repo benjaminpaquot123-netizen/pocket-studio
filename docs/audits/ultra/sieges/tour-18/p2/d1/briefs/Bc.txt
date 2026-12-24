@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p2/d1/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p2/d1/lotB/c (seat c, lot B; lang fr, device phone360, font 100, mode pro, options -, mission projet-vide, budget 120 gestures).
+Profile (id t182-Bc): 18 ans, dessine des bijoux ; confirmé, connaît les pistes, les effets et le mixage ; veut entendre tout de suite. Création : Pars d'une page blanche pour un morceau dubstep : un nom, un style, un rythme à toi, puis une deuxième partie. Fonctions : ACC-002 = Commencer un nouveau morceau ; ACC-022 = Créer un morceau vide ; ACC-024 = Donner son nom au morceau avant de le créer ; ACC-023 = Choisir le style du morceau vide ; MOR-003 = Ajouter une nouvelle partie copiée de celle en cours + ajouter une nouvelle partie vide ; RYT-004 = Poser ou retirer un coup. Act as this person (habits, patience, vocabulary).
+Mission projet-vide; its 3 goals (ids, the bench checks them): pistes (6 pistes qui jouent), parties (8 parties remplies), export (un fichier exporté).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P004 | « Partir de zéro : aucune note : une batterie, une Acid 303 et un synthé attendent les tiennes. »
+  - id=P019 | « Tout est sauvegardé tout seul, à chaque geste. » / « Pas besoin de sauvegarder : tout est gardé tout seul. »
+Your report docs/audits/ultra/sieges/tour-18/p2/d1/lotB/c/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

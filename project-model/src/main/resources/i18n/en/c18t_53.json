@@ -1,1 +1,9 @@
-{}
+{
+  "case à vider : %s": "box to clear: %s",
+  "cases à vider : %s": "boxes to clear: %s",
+  "%1$d piste sur %2$d": "%1$d track out of %2$d",
+  "%1$d pistes sur %2$d": "%1$d tracks out of %2$d",
+  "« %1$s » est en trop au début du morceau : touche son ⋮, puis « %2$s ».": "“%1$s” is one part too many at the start of the song: tap its ⋮, then “%2$s”.",
+  "À toi : règle-le maintenant.": "Your turn: set it now.",
+  "« %s » en trop au début": "“%s” is extra at the start"
+}

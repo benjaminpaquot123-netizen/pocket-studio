@@ -848,8 +848,8 @@ object TutoChecks {
     internal fun wordsOf(step: TutoStep): List<String> =
         step.shownAt?.let { listOf(step.textFor(it)) } ?: listOfNotNull(step.text, step.textPro)
 
-    /** Words asking for softer or harder hits (« un coup doux », « fantômes », « plus forts sur les temps », « à deux forces »: L28 SONS-16). */
-    private val SOFT_WORDS = Regex("""vélocité|\bdoux\b|\bdouces?\b|fantômes?|plus forts?\b|accent|nuance|deux forces""", RegexOption.IGNORE_CASE)
+    /** Words asking for softer or harder hits (« un coup doux », « fantômes », « plus forts sur les temps », « à deux forces »: L28 SONS-16; « discret »: C18T-53, V1-260). */
+    private val SOFT_WORDS = Regex("""vélocité|\bdoux\b|\bdouces?\b|fantômes?|plus forts?\b|accent|nuance|deux forces|\bdiscr(?:et|ète)s?\b""", RegexOption.IGNORE_CASE)
 
     /**
      * Lot 5 (T14 everywhere): a drum step whose words, at the level shown, ask for softer hits, or name « Doux »
@@ -1179,8 +1179,15 @@ object TutoChecks {
     /** Under this tempo the silence before a part is half a beat. */
     internal const val SLOW_BPM = 100.0
 
-    /** What a written 303 line still gets wrong: asked steps with another note (or none), accent or slide (SONS-05). */
-    data class AcidFix(val notes: Int, val accents: Int, val slides: Int)
+    /**
+     * What a written 303 line still gets wrong: asked steps with another note (or none), accent or slide (SONS-05);
+     * [extra]: the steps (by index) played where the line asked is silent (lot C18T-53, V1-256).
+     */
+    data class AcidFix(val notes: Int, val accents: Int, val slides: Int, val extra: List<Int> = emptyList())
+
+    /** The steps [mine] plays where [wanted] is silent, over [wanted]'s length (the user's own bars after it are theirs). */
+    private fun acidExtra(mine: AcidPattern, wanted: AcidPattern): List<Int> =
+        (0 until minOf(mine.length, wanted.length)).filter { mine.steps.getOrNull(it)?.gate == true && wanted.steps.getOrNull(it)?.gate != true }
 
     /**
      * Lot L01, SONS-05: a 303 line written (a step on) that is not [target]'s: what to fix in the closest one; null
@@ -1199,15 +1206,16 @@ object TutoChecks {
                 if ((m?.accent ?: false) != w.accent) accents++
                 if ((m?.slide ?: false) != w.slide) slides++
             }
-            AcidFix(notes, accents, slides)
-        }.minBy { it.notes * 4 + it.accents + it.slides }
+            AcidFix(notes, accents, slides, acidExtra(mine, wanted))
+        }.minBy { (it.notes + it.extra.size) * 4 + it.accents + it.slides }
     }
 
-    /** The 303 line [mine] plays every step of [wanted] (its note, its accent, its slide), as long or longer. */
+    /** The 303 line [mine] plays every step of [wanted] (its note, its accent, its slide) and its silences, as long or longer. */
     internal fun acidMatches(mine: AcidPattern, wanted: AcidPattern): Boolean {
         if (mine.length < wanted.length) return false
         val steps = wanted.steps.take(wanted.length).withIndex().filter { it.value.gate }.ifEmpty { return false }
-        return steps.all { (i, w) ->
+        // Lot C18T-53, V1-256: the last step of the line, empty in it, was played and « Bravo » came all the same.
+        return acidExtra(mine, wanted).isEmpty() && steps.all { (i, w) ->
             val m = mine.steps.getOrNull(i) ?: return@all false
             m.gate && TutoTarget.acidPitch(mine.root, m) == TutoTarget.acidPitch(wanted.root, w) && m.accent == w.accent && m.slide == w.slide
         }
@@ -1419,6 +1427,16 @@ object TutoChecks {
         return have == wanted
     }
 
+    /**
+     * Lot C18T-53, V1-263: the parts played before the first one [step]'s order names (a Groove left at the song's
+     * start): allowed, but nobody asked for them. Their labels, in order; none while the song holds no part it names.
+     */
+    fun extraFirstParts(step: TutoStep, p: Project): List<String> {
+        val named = specFor(p, step.song)
+        val first = named.indexOfFirst { it != null }
+        return if (first <= 0) emptyList() else runs(p).take(first).map { p.allScenes.getOrNull(it.scene)?.label.orEmpty().trim() }.filter { it.isNotEmpty() }
+    }
+
     /** The parts [step]'s order asks for, and the user's song's parts it names, in order (the others left out): (wanted, have). */
     fun orderOf(step: TutoStep, p: Project): Pair<List<String>, List<String>> {
         val wanted = barsOfList(step.song).map { it.first }
@@ -1443,7 +1461,11 @@ object TutoChecks {
         val kind = TutoKind.of(c)
         // TUTOA-51: the answer of a line on a longer loop shows every bar of it (the dots on both bars).
         val base = if (kind is Lane) withSteps(p, loopBefore(step, p, target) * p.stepsPerBar) else p
-        val shown: Project = kind.shown(step, base, target, level) ?: return null
+        val shown: Project = (kind.shown(step, base, target, level) ?: base.takeIf { kind === AcidNotes } ?: return null).let { q ->
+            // Lot C18T-53, V1-256: the 303's steps the line leaves silent are emptied too, else its step never ticks.
+            val extra = target.acid?.takeIf { kind === AcidNotes }?.let { acidExtra(q.acid, it) }.orEmpty().toSet()
+            if (extra.isEmpty()) q else q.copy(acid = q.acid.copy(steps = q.acid.steps.mapIndexed { i, st -> if (i in extra) st.copy(gate = false) else st }))
+        }
         return clean(p).let { mine -> clean(shown).takeIf { it != mine } }
     }
 

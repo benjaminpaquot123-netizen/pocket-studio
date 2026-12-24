@@ -1,7 +1,7 @@
 # Rapport du lot C18T-78 (correcteur, 2026-12-23)
 
 État : « tenté », jamais « corrigé » (un testeur neuf doit le constater). Branche `eq/c18t-78`, commits du lot après `62b233a6e` (fusions de 31, 51, 55, 66, 70 et 68 sur la tête finie de 80).
-Rouges `a03199e3c`, `5cc7319e2`, vert `116a7f721`. Après une première relecture et le passage des anciens tests : rouges `129cd1a2e`, `6e5789007`, `3a2e046e7`, verts `a4edfaea0`, `96fa40c8a`, `adbf076f1`.
+Rouges `a03199e3c`, `5cc7319e2`, vert `116a7f721`. Après une première relecture et le passage des anciens tests : rouges `129cd1a2e`, `6e5789007`, `3a2e046e7`, verts `a4edfaea0`, `96fa40c8a`, `adbf076f1`. Tests ajoutés `1a17cecc2`, `6d8d10d7c`. Intégration `245d32ff8` (paquet 49) fusionnée en `7edd26084` : aucun code de l'appli, du modèle ni du moteur n'y change pour ce lot.
 Choix : `docs/decisions/c18t-78.md`.
 
 | Défaut | Gravité | État | Preuve |
@@ -100,7 +100,9 @@ Aucun : les quinze points sont tentés, sans attendre 57 ni 71.
 ## Restes mineurs
 - Hors morceau, changer la mesure dans les 40 ms après une bascule de scène peut faire repartir la scène à la barre suivante (`setBeatsPerBar`). Vu à la lecture.
 - Un point de courbe posé dans les 40 ms après un changement de partie peut laisser l'écran sur l'ancienne partie. Vu à la lecture.
-- Une remise en place du moteur qui arriverait en retard s'appliquerait en retard ; file de commandes pleine : places incomplètes jusqu'au prochain envoi. Très improbable, vu à la lecture.
+- Une remise en place du moteur qui manquerait son pas tomberait au double de ce pas, avec l'ancienne place : la position serait fausse jusqu'à la partie suivante ou au prochain envoi. Très improbable, vu à la lecture.
+- File de commandes pleine : places ou partie suivante incomplètes jusqu'au prochain envoi. Vu à la lecture.
+- « Annuler » sur une courbe « Par partie » allume aussi « ⟳ Partie », comme pour les notes.
 - Pendant une prise au micro, les voix et la place du moteur attendent la partie suivante (choix noté).
 - « Annuler » et un changement de mesure renvoient les voix avant que la place du moteur soit remise : un saut de deux pas au plus. Vu à la lecture.
 - Une retouche dans les deux derniers pas d'une partie : les voix partent tout de suite, la place du moteur à la partie suivante. Vu à la lecture.
@@ -112,14 +114,16 @@ Aucune créée : pas de texte neuf, pas de `c18t_78.json`.
 
 ## Tests joués
 - `:app:testDebugUnitTest` sur `adbf076f1`, familles Song, Scene, Take, Live, Automation, Insert, Freeze, Loop, Undo, Acid, Follow, Export, C18t et voisines : 3 488 tests, 2 rouges, 642 sautés (voir plus bas).
-- `*C18t78*` et `*C18t07CreationsTest*` avec les trois tests ajoutés : tout vert.
+- `*C18t78*` avec les trois tests ajoutés : tout vert.
 - `:project-model:test` en entier : 2 045 tests, 1 rouge hérité.
 - `scripts/bench/garde-transverse.sh` : 48 classes, 757 tests de l'appli, verts ; sa part « langues » est rouge à cause du même test hérité, donc le script sort en erreur.
 
+- Après la fusion de l'intégration : `*C18t78*`, `*C18t80*`, `*PadLive*` et les anciens tests nommés par la fiche côté appli, tout vert ; `:project-model:test` en entier, le même rouge hérité seul.
+
 ## Ce qui n'est pas vert
-- `I18nCatalogTest#noTranslationIsLeftUnused` : hérité (15 clés d'autres lots, ce lot n'a aucun texte).
+- `I18nCatalogTest#noTranslationIsLeftUnused` : hérité (15 clés d'autres lots, 7 après la fusion ; ce lot n'a aucun texte).
 - `C18t04LiveKeysTest#theNamesShowUnderTheBlackKeysInBigLetters` : hérité, rouge aussi sur le code d'avant les réparations.
-- `C18t07CreationsTest#myVoiceAfterPadLiveNeverGoesOverLive` : rouge une fois dans le grand passage (« home: not in time », délai de 40 s), vert rejoué juste après avec la classe entière. Cause non établie ; la charge de la machine est probable.
+- `C18t07CreationsTest#myVoiceAfterPadLiveNeverGoesOverLive` : rouge une fois dans le grand passage (« home: not in time », délai de 40 s), vert rejoué deux fois ensuite, dont une avec la classe entière (9 tests). Cause non établie ; la charge de la machine est probable.
 - `RepT17PadliveStillPadsTest#thePadsOnlyGrowWhilePlusFolds` : hérité de 31, remplacé par le lot 26.
 - Rien entendu sur un téléphone : le moteur est simulé dans les tests de ce lot.
 - Pré-vol et self-test : lancés après ce rapport ; leur résultat est dans le message de fin.

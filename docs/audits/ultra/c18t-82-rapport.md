@@ -98,7 +98,7 @@ Aucun.
 ## Trouvé en route
 - Le sample d'une couche ne partait au moteur qu'au prochain envoi complet : à l'ouverture, la couche restait muette. Réparé avec 355.
 - Première relecture (0 bloquant, 0 grave) : sept constats réparés (tests rouges d'abord dans `12f4ee693`, sauf ceux nommés plus bas) ; le huitième, accepté, est dans les décisions.
-- Deuxième relecture (0 bloquant, 0 grave) : un instrument refusé pendant la lecture d'un autre restait muet (reste de 104 et 309), et l'avis « Trop d'instruments » revenait après chaque export ; le modèle Plaits déjà choisi changeait de volume si on le retouchait. Prouvés rouges, puis réparés.
+- Deuxième relecture (0 bloquant, 0 grave) : un instrument refusé pendant la lecture d'un autre restait muet (reste de 104 et 309), et l'avis « Trop d'instruments » revenait après chaque export ; le modèle Plaits déjà choisi changeait de volume si on le retouchait. Réparés, tests rouges d'abord : `a39acbed0` pour les deux premiers ; pour le modèle Plaits, rouge vu sur la machine en remettant l'ancienne ligne, sans commit rouge.
 - Sans test à eux, vus à la lecture : la banque gardée ouverte pendant la lecture d'un kit (`kitBank`), une banque saine refusée qui n'est pas redite à chaque ↶ (`refusedBanks`), les instruments de l'utilisateur gardés pendant une démonstration du tuto (`tutoDemoBefore`).
 
 ## Restes mineurs
@@ -127,5 +127,6 @@ Aucune créée. Une clé neuve, dans les 14 `c18t_82.json` : « « %s » n'a pas
 - `C18t20LivePriseTest#aShorterSoundPutOnALoopPlayingIsInTheTakeAtOnce` : instable, d'avant ce lot. Rouge dans des passes à plusieurs classes, vert seul et dans la dernière passe ; sur `34fc6bc42`, une attente ajoutée avant l'échange du son le fait rougir aussi.
 - `C18t13RemixSonSurPisteTest#aTakeSungAfterTheTempoChangedInTheCountInIsNotSaidOutOfTempo` : instable, d'avant ce lot. Rouge dans la dernière passe large (le décompte était déjà fini quand le test l'a regardé), vert seul ; sur `34fc6bc42`, une attente de 3 s ajoutée au même endroit le fait échouer à la même vérification.
 - `C18t82KeptSoundsTest#aTrackNamedByAPianoSinceLeftTakesTheNextSoundsName` et `#aDeletedKeptSoundsNameIsStillTheAppsAfterReopening` ont été écrits après la réparation : jamais vus rouges.
+- `C18t82OctaveTest#aLayersOctaveIsHeardAsTheProjectKeepsIt` (355) est entré avec la réparation, dans `18d457e57` : aucun commit ne le montre rouge.
 - Deux tests disent moins que leur phrase : celui de 52 rouvre la bibliothèque après le changement de piste ; celui de 133 vérifie que l'ancien nom est parti, pas que le nouveau est celui de la 808.
 - Rien n'a été écouté ni essayé sur un téléphone : le moteur de ces tests est simulé.

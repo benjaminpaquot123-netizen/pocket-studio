@@ -51,3 +51,12 @@ filtre: c18t 03 *LiveCell*
 filtre: c18t 03 *RepV1WholeSongCellTest
 filtre: c18t 03 *PadLiveTakeTest
 filtre: c18t 03 *AcidRemix1*
+zone: c18t 38 8e7b6d5b947ffc4735fb6e9d5aaf7e444a7dbbe5
+filtre: c18t 38 *C18t38*
+filtre: c18t 38 *LiveScreenTest
+filtre: c18t 38 *LiveGridStyleTest
+zone: c18t 09 86014b22ee4591b7fb207cea5549a17a783eadc7
+filtre: c18t 09 com.pocketstudio.app.remix.C18t09CutModelTest
+filtre: c18t 09 com.pocketstudio.app.remix.C18t09CutToolsTest
+filtre: c18t 09 com.pocketstudio.app.remix.CutZoomGestureTest
+filtre: c18t 09 com.pocketstudio.app.ArchitectureRulesTest

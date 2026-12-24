@@ -1,1 +1,4 @@
-{}
+{
+  "Touche des notes ou trace un cadre pour les choisir (cadre : tiens d'abord le doigt sur une case vide, puis glisse) ; glisse une note choisie pour tout déplacer. Couloir du bas : la force de chaque note.": "اضغط على النوتات أو ارسم مربعًا لتحديدها (المربع: أبقِ إصبعك أولًا على خانة فارغة ثم اسحب)؛ اسحب نوتة محددة لتحريكها كلها. الشريط السفلي: Velocity كل نوتة.",
+  "Touche une case : ajoute une note. Touche une note : l'enlève ; si elle est choisie, il faut deux touches : « Aucune », puis la note. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "اضغط خانة: تضيف نوتة. اضغط نوتة: تحذفها؛ وإن كانت محددة فبضغطتين: «لا شيء» ثم النوتة. ضغطة مطوّلة: قائمتها (قوة الضربة، نسخ، حذف…). اسحب: تحرّكها، ومن طرفها: تطيلها. الأرقام في الأعلى: مازورة كاملة. الشريط السفلي: اسحب لضبط القوة (velocity)."
+}

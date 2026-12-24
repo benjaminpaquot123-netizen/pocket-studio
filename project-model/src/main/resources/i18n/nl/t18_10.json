@@ -1,1 +1,4 @@
-{}
+{
+  "Touche des notes ou trace un cadre pour les choisir (cadre : tiens d'abord le doigt sur une case vide, puis glisse) ; glisse une note choisie pour tout déplacer. Couloir du bas : la force de chaque note.": "Tik op noten of trek een kader om ze te kiezen (kader: houd eerst je vinger op een leeg vak, sleep dan); sleep een gekozen noot om alles te verplaatsen. Onderste baan: de aanslagsterkte van elke noot.",
+  "Touche une case : ajoute une note. Touche une note : l'enlève ; si elle est choisie, il faut deux touches : « Aucune », puis la note. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "Tik op een vak: voegt een noot toe. Tik op een noot: haalt die weg; is hij gekozen, dan zijn er twee tikken nodig: ‘Geen’, daarna de noot. Lang drukken: het menu ervan (kracht, kopiëren, verwijderen…). Slepen: verplaatst, het eind: verlengt. Nummers bovenaan: een hele maat. Onderste baan: sleep om de kracht te zetten."
+}

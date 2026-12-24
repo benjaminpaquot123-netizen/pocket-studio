@@ -1,1 +1,4 @@
-{}
+{
+  "Touche des notes ou trace un cadre pour les choisir (cadre : tiens d'abord le doigt sur une case vide, puis glisse) ; glisse une note choisie pour tout déplacer. Couloir du bas : la force de chaque note.": "노트를 탭하거나 박스를 그려 선택하세요(박스: 먼저 빈 칸을 손가락으로 누르고 있다가 드래그). 선택한 노트를 드래그하면 모두 옮겨져요. 아래 레인: 노트별 벨로시티.",
+  "Touche une case : ajoute une note. Touche une note : l'enlève ; si elle est choisie, il faut deux touches : « Aucune », puis la note. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "칸 탭: 노트 추가. 노트 탭: 삭제. 선택된 노트는 두 번 탭: “없음”, 그다음 노트. 길게 누르기: 메뉴(벨로시티, 복사, 삭제…). 드래그: 이동, 끝부분: 길이 늘리기. 위쪽 숫자: 마디 전체. 아래 레인: 드래그해서 벨로시티 조절."
+}

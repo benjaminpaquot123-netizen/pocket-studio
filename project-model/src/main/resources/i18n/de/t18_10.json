@@ -1,1 +1,4 @@
-{}
+{
+  "Touche des notes ou trace un cadre pour les choisir (cadre : tiens d'abord le doigt sur une case vide, puis glisse) ; glisse une note choisie pour tout déplacer. Couloir du bas : la force de chaque note.": "Tippe auf Noten oder zieh einen Rahmen, um sie zu wählen (Rahmen: Finger erst auf einem leeren Kästchen halten, dann ziehen); zieh eine gewählte Note, um alle zu verschieben. Untere Leiste: die Velocity jeder Note.",
+  "Touche une case : ajoute une note. Touche une note : l'enlève ; si elle est choisie, il faut deux touches : « Aucune », puis la note. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "Kästchen antippen: Note hinzufügen. Note antippen: entfernen; ist sie gewählt, braucht es zwei Tipper: „Keine“, dann die Note. Lang drücken: ihr Menü (Velocity, kopieren, löschen…). Ziehen: verschieben, am Ende: verlängern. Zahlen oben: ein ganzer Takt. Untere Leiste: ziehen, um die Velocity einzustellen."
+}

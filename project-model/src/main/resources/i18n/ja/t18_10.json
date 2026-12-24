@@ -1,1 +1,4 @@
-{}
+{
+  "Touche des notes ou trace un cadre pour les choisir (cadre : tiens d'abord le doigt sur une case vide, puis glisse) ; glisse une note choisie pour tout déplacer. Couloir du bas : la force de chaque note.": "ノートをタップするか枠で囲んで選択（枠：先に空のマスを指で押さえたまま、ドラッグ）。選んだノートをドラッグでまとめて移動。下のレーン：各ノートのベロシティ。",
+  "Touche une case : ajoute une note. Touche une note : l'enlève ; si elle est choisie, il faut deux touches : « Aucune », puis la note. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "マスをタップ：ノートを追加。ノートをタップ：削除。選択中のノートは2回のタップ：「なし」、次にそのノート。長押し：メニュー（ベロシティ、コピー、削除…）。ドラッグ：移動、端をドラッグ：長さ。上の数字：1小節まるごと。下のレーン：ドラッグでベロシティ。"
+}

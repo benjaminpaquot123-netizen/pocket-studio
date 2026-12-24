@@ -1,1 +1,4 @@
-{}
+{
+  "Touche des notes ou trace un cadre pour les choisir (cadre : tiens d'abord le doigt sur une case vide, puis glisse) ; glisse une note choisie pour tout déplacer. Couloir du bas : la force de chaque note.": "नोट्स पर टैप करो या उन्हें चुनने के लिए बॉक्स बनाओ (बॉक्स: पहले खाली खाने पर उँगली रोके रखो, फिर ड्रैग करो); सबको खिसकाने के लिए एक चुना हुआ नोट ड्रैग करो। नीचे की लेन: हर नोट की वेलोसिटी।",
+  "Touche une case : ajoute une note. Touche une note : l'enlève ; si elle est choisie, il faut deux touches : « Aucune », puis la note. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "खाने पर टैप: नोट जोड़ता है। नोट पर टैप: उसे हटाता है; अगर वह चुना हुआ है तो दो टैप लगते हैं: “कोई नहीं”, फिर नोट। लॉन्ग प्रेस: उसका मेन्यू (वेलोसिटी, कॉपी, हटाओ…)। ड्रैग: खिसकाता है, सिरा: लंबा करता है। ऊपर के नंबर: पूरा बार। नीचे की लेन: वेलोसिटी के लिए ड्रैग करो।"
+}

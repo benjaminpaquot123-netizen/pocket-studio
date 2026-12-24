@@ -70,6 +70,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.CutShelf
+import com.pocketstudio.model.LivePads
 import com.pocketstudio.model.PieceUse
 import com.pocketstudio.model.SaveRefusal
 import com.pocketstudio.model.ShelfEdit
@@ -312,10 +313,10 @@ private fun WorkshopFilter.label(): String = when (this) {
     else -> StemStore.label(Demucs.STEMS[stem!!])
 }
 
-/** W9: where a piece serves, in a word: « Pad 5 du Live » (a piece only goes on the Live's pads), the song's part (« Morceau » without one), « Live ». */
+/** W9: where a piece serves, in a word: « Pad 5 du Live » (« Pad B2 » past page A: the name Pad Live gives it, AIL-20), the song's part (« Morceau » without one), « Live ». */
 @Composable
 internal fun PieceUse.label(): String = when (kind) {
-    PieceUse.PAD -> tr("Pad %d du Live", pad + 1)
+    PieceUse.PAD -> if (pad < LivePads.MAX) tr("Pad %d du Live", pad + 1) else tr("Pad %s", com.pocketstudio.app.padlive.padName(pad))
     PieceUse.TRACK -> part.ifBlank { tr("Morceau") }
     else -> tr("Live")
 }
@@ -435,7 +436,7 @@ private fun WorkshopSong(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (onFold != null) Icon(if (unfolded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, contentDescription = null, tint = Neon.TextSecondary)
-                Text(" $title", style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                Text(" $title", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f, fill = false))
                 if (compact) {
                     Text(
                         " · " + trCount(song.pieces.size, "1 bout", "%d bouts"), style = MaterialTheme.typography.bodySmall,

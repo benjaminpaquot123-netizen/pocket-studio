@@ -3,5 +3,7 @@
   "Chercher un style": "スタイルを検索",
   "Aucun style ne correspond.": "一致するスタイルがありません。",
   "Toutes les parties, sans les longues reprises.": "すべてのパート、長い繰り返しなし。",
-  "Pas téléchargé : %s.": "ダウンロードされていません：%s"
+  "Pas téléchargé : %s.": "ダウンロードされていません：%s",
+  "Fermer la recherche": "検索を閉じる",
+  "Des sons que tu as gardés ne s'affichent plus ici : la liste ne les nomme plus, mais ils restent sur le téléphone.": "保存した音の一部がここに表示されなくなりました。リストから名前が消えていますが、音はスマホに残っています。"
 }

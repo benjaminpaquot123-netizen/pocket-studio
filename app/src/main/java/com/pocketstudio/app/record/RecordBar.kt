@@ -337,7 +337,7 @@ private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActi
                         Text(take.copy(notes = 1).summary(), style = MaterialTheme.typography.bodySmall, maxLines = 2)
                     }
                     Column {
-                        Text(tr("Prêt ?"), style = MaterialTheme.typography.titleMedium)
+                        CountInTitle()
                         Text(tr("La prise commence après le décompte."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                     }
                 }
@@ -391,6 +391,15 @@ private fun StopTake(actions: RecordBarActions) {
         Icon(Icons.Filled.Stop, contentDescription = null, Modifier.size(18.dp))
         Text(" " + tr("Arrêter"), maxLines = 1)
     }
+}
+
+/** V1-126: the figure's own name, then « Prêt ? » where the line has room for both (the bar does not grow for it). */
+@Composable
+private fun CountInTitle() = androidx.compose.foundation.layout.BoxWithConstraints {
+    val style = MaterialTheme.typography.titleMedium
+    val both = tr("Décompte") + " · " + tr("Prêt ?")
+    val fits = androidx.compose.ui.text.rememberTextMeasurer().measure(both, style, softWrap = false).size.width <= constraints.maxWidth
+    Text(if (fits) both else tr("Décompte"), style = style)
 }
 
 /**
@@ -464,7 +473,7 @@ private fun StackedTake(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarAct
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                 Text(" ", style = STACKED_COUNTER, minLines = 2, modifier = unseen)
-                WholeWordsText(tr("Prêt ?"), if (counting) Modifier else unseen, style = type.titleMedium, maxLines = 1)
+                WholeWordsText(tr("Décompte"), if (counting) Modifier else unseen, style = type.titleMedium, maxLines = 1)
                 ui.counter()?.let { WholeWordsText(it, if (counting) unseen else Modifier.testTag("record_counter"), style = STACKED_COUNTER, color = Neon.TextPrimary) }
             }
             StopTake(actions)

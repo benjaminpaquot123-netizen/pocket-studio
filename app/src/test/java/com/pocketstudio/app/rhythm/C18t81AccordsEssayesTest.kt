@@ -108,4 +108,14 @@ class C18t81AccordsEssayesTest {
         waitUntil("the sound never ends") { vm.trackSoundBusy.value != RhythmViewModel.BUSY_TRACK_SOUND }
         assertNotNull(vm.project.value.track(1).sampled.file)
     }
+
+    /** The only track deleted (it is hidden), then a sound for the keys: the track comes back with it. */
+    @Test
+    fun control_aSoundForTheKeysBringsTheHiddenFirstTrackBack() {
+        val vm = open(Project())
+        vm.removeFirstTrack()
+        assertTrue(vm.useAsTrackSound(horn(), "Klaxon"))
+        waitUntil("the sound never ends") { vm.trackSoundBusy.value != RhythmViewModel.BUSY_TRACK_SOUND }
+        assertNotNull(vm.project.value.track(0).sampled.file)
+    }
 }

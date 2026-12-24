@@ -1782,9 +1782,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** Kept synth sound [i] on the track shown: its sound and its effects, one undo step. */
     fun applySynthFavorite(i: Int, confirmed: Boolean = false) {
         val k = _favorites.value.synth.getOrNull(i) ?: return
+        if (refusedFrozen(track)) return
         // COQUILLE-6, DIALOG-83: the track's hand-tuned sound, not kept, is not lost without a word.
         if (!confirmed && tunedUnkept(track, plaits = false)) { _keptAsk.value = KeptAsk("synth", i, k.name); return }
-        if (refusedFrozen(track) || keptFxRefused(track, k.fx)) return
+        if (keptFxRefused(track, k.fx)) return
         val key = "kept:" + System.nanoTime()
         applySynthPreset(k.sound, key, k.name, say = false, hear = true)
         putKeptFx(track, k.fx, key)
@@ -1794,8 +1795,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** Kept Plaits sound [i] on the track shown: its sound and its effects, one undo step. */
     fun applyPlaitsFavorite(i: Int, confirmed: Boolean = false) {
         val k = _favorites.value.plaits.getOrNull(i) ?: return
+        if (refusedFrozen(track)) return
         if (!confirmed && tunedUnkept(track, plaits = true)) { _keptAsk.value = KeptAsk("plaits", i, k.name); return }
-        if (refusedFrozen(track) || keptFxRefused(track, k.fx)) return
+        if (keptFxRefused(track, k.fx)) return
         val key = "kept:" + System.nanoTime()
         editTrack(key) { it.copy(plaits = k.sound.sanitized(), name = followingName(it.name, k.name)) }
         pushPlaits()
@@ -3238,9 +3240,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * [pcm] becomes the selected track's instrument, played across the keys from the note it was
      * recorded at (detected). An 808 glides between held notes from the start. One undo step.
      */
-    fun useAsTrackSound(pcm: Pcm, name: String, kind: String? = null): Boolean {
+    fun useAsTrackSound(pcm: Pcm, name: String, kind: String? = null): Boolean =
+        soundOnKeys(pcm, name, kind, track, trackLives.of(TrackLives.instrument(track)))
+
+    /** The same for track [id], when it was [life] (the sound may have taken a while to read: C18-rythme-226). */
+    private fun soundOnKeys(pcm: Pcm, name: String, kind: String?, id: Int, life: Long): Boolean {
         if (_trackSoundBusy.value == BUSY_TRACK_SOUND) return false
-        val id = track
         if (refusedFrozen(id)) return false
         _trackSoundBusy.value = BUSY_TRACK_SOUND
         viewModelScope.launch {
@@ -3252,8 +3257,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, name) }
                 padSamples.register(prepared)
-                // The track went away meanwhile (deleted, undone): never land on another one.
-                if (id != 0 && project.value.tracks.none { it.id == id }) {
+                // The track went away meanwhile (deleted, undone), its number perhaps on another: never land on that one.
+                // (The first track, deleted before the sound was asked for, is only hidden: a sound brings it back.)
+                if (trackLives.of(TrackLives.instrument(id)) != life || (id != 0 && project.value.tracks.none { it.id == id })) {
                     _trackSoundBusy.value = tr("La piste a été supprimée entre-temps : rien n'a changé.")
                     return@launch
                 }
@@ -3300,6 +3306,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val s = project.value.drums.lanes[_transport.value.selectedPad].sample ?: return false
         // Another sound is still being prepared for the keyboard: this touch waits for it.
         if (_trackSoundBusy.value == BUSY_TRACK_SOUND) return false
+        val id = track
+        val life = trackLives.of(TrackLives.instrument(id))
         viewModelScope.launch {
             val pcm = readOrNull { padSamples.read(s.file) }
             if (pcm == null || pcm.frames == 0) {
@@ -3314,7 +3322,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 val frames = data.size / ch
                 data = FloatArray(data.size) { i -> data[(frames - 1 - i / ch) * ch + i % ch] }
             }
-            useAsTrackSound(Pcm(data, ch, pcm.sampleRate), s.name)
+            soundOnKeys(Pcm(data, ch, pcm.sampleRate), s.name, null, id, life)
         }
         return true
     }
@@ -3414,7 +3422,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** A sound file of the phone on the keyboard of the selected track. */
     fun importTrackSound(uri: Uri) {
-        if (refusedFrozen(track)) return
+        val id = track
+        if (refusedFrozen(id)) return
+        val life = trackLives.of(TrackLives.instrument(id))
         viewModelScope.launch {
             val app = getApplication<Application>()
             val name = PadSamples.nameFrom(displayName(app, uri))
@@ -3424,7 +3434,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 return@launch
             }
             AppLog.add("Son au clavier importé « $name » : ${"%.1f".format(pcm.seconds)} s")
-            useAsTrackSound(pcm.withoutTail(), name)
+            soundOnKeys(pcm.withoutTail(), name, null, id, life)
         }
     }
 
@@ -13811,6 +13821,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                     targetLufs = targetLufsOf(p)?.toDouble(),
                     targetChoice = com.pocketstudio.model.LoudnessTargets.choiceOf(p.mixer),
                     targetWholeSong = com.pocketstudio.model.LoudnessTargets.wholeSong(p.mixer) || p.mixVersion < Project.MIX_V2)
+                copies.clear()  // finished: they are the user's now
                 ending = tr("Fichier prêt : %s", done.joinToString(", ") { it.name })
                 AppLog.add("Export ${settings.what} ${settings.format} : ${done.size} fichier(s), ${frames / OfflineExport.SAMPLE_RATE} s" +
                     if (share) " (partage)" else "")
@@ -13847,6 +13858,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             } finally {
                 // Whatever ended it (even an error that is not an Exception), the window never stays on a run that is over.
                 if (_export.value.running) _export.value = _export.value.copy(running = false, stage = null, sharing = _export.value.sharing && _export.value.error != null)
+                // C18-rythme-221: even after an error that is not an Exception (memory full), no copy of an unfinished export stays.
+                if (copies.isNotEmpty()) withContext(NonCancellable + Dispatchers.IO) { WavExporter.removeCopies(app, copies) }
                 exportHold?.end()
                 padSamples.hold(emptyList(), p.tempoBpm)
                 afterRender()

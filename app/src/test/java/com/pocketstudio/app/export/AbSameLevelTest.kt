@@ -135,7 +135,10 @@ class AbSameLevelTest {
             if (i == 0) ins.copy(type = EffectType.COMPRESSOR.ordinal) else ins
         }))
         controller().putChain()
-        assertEquals(listOf(Triple(Mixer.MASTER, 1, EffectType.PARAM_EQ), Triple(Mixer.MASTER, 2, EffectType.WIDENER), Triple(Mixer.MASTER, 3, EffectType.SATURATION)), inserts)
+        // C18-morceau-26, « L'ordre que je lis est l'ordre qui joue. »: the EQ goes before the compressor, not after it.
+        val slots = arrayOfNulls<EffectType>(4).also { it[0] = EffectType.COMPRESSOR }
+        inserts.forEach { (ch, slot, type) -> assertEquals(Mixer.MASTER, ch); slots[slot] = type }
+        assertEquals(listOf(EffectType.PARAM_EQ, EffectType.COMPRESSOR, EffectType.WIDENER, EffectType.SATURATION), slots.toList())
         assertEquals(MasterProController.DEFAULT_MONO_BASS, monoBass)
     }
 

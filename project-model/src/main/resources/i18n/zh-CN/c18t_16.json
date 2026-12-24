@@ -1,1 +1,10 @@
-{}
+{
+  "Toutes les parties de « Mon morceau », dans l'ordre.": "「我的歌曲」里的所有段落，按顺序排列。",
+  "Le morceau est vide : ajoute des parties dans « Mon morceau ».": "歌曲是空的：在「我的歌曲」里添加段落。",
+  "1 point par temps": "每拍 1 个点",
+  "Une valeur par temps sur tout le morceau ; elle glisse d'un point à l'autre.": "整首歌每拍一个值；它在点与点之间平滑过渡。",
+  "La chaîne pro est en place.": "专业处理链已放入。",
+  "Prêt pour le mastering : moins fort, c'est normal sans limiteur": "可以做母带处理了：声音较小，没有限制器时这很正常",
+  "Prêt pour le mastering : des crêtes dépassent la limite, c'est normal sans limiteur": "可以做母带处理了：有峰值超过上限，没有限制器时这很正常",
+  "Toutes les places sont prises : retire un effet dans « Effets » pour mettre la chaîne entière.": "位置已满：在「效果」里移除一个效果，才能放入完整的处理链。"
+}

@@ -1,1 +1,10 @@
-{}
+{
+  "Toutes les parties de « Mon morceau », dans l'ordre.": "Todas as partes de “Minha música”, em ordem.",
+  "Le morceau est vide : ajoute des parties dans « Mon morceau ».": "A música está vazia: adicione partes em “Minha música”.",
+  "1 point par temps": "1 ponto por tempo",
+  "Une valeur par temps sur tout le morceau ; elle glisse d'un point à l'autre.": "Um valor por tempo na música inteira; ele desliza de um ponto ao outro.",
+  "La chaîne pro est en place.": "A cadeia pro está no lugar.",
+  "Prêt pour le mastering : moins fort, c'est normal sans limiteur": "Pronto para a masterização: mais baixo, é normal sem limitador",
+  "Prêt pour le mastering : des crêtes dépassent la limite, c'est normal sans limiteur": "Pronto para a masterização: há picos acima do limite, é normal sem limitador",
+  "Toutes les places sont prises : retire un effet dans « Effets » pour mettre la chaîne entière.": "Todos os espaços estão ocupados: tire um efeito em “Efeitos” para pôr a cadeia inteira."
+}

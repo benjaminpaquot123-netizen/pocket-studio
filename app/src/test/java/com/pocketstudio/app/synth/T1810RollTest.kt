@@ -282,6 +282,30 @@ class T1810RollTest {
         assertTrue("not translated in $missing", missing.isEmpty())
     }
 
+    /** V2-145: « l'aide me dit de tenir le doigt d'abord. » */
+    @Test
+    fun theHelpSaysToHoldTheFingerBeforeTheBox() {
+        roll()
+        click("mode_select")
+        assertTrue("the help of « Sélectionner »", has(SELECT_HELP))
+        translated(SELECT_HELP)
+    }
+
+    /** V2-145: what the help says is what the grid does. */
+    @Test
+    fun aFingerHeldThenDraggedChoosesTheNotesInTheBox() {
+        roll()
+        click("mode_select")
+        val note = cell(1f, 72)
+        val row = bounds("roll_key_72").height
+        compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput {
+            down(note + Offset(width * 0.3f, row * 2)); advanceEventTime(400)
+            moveTo(note + Offset(width * 0.1f, 0f)); moveTo(note - Offset(width * 0.03f, row)); up()
+        }
+        idle()
+        assertTrue("one note chosen", has("1 note"))
+    }
+
     /** Only looked at (PS_SHOTS=a folder), never committed. */
     private fun shot(name: String) {
         val dir = System.getenv("PS_SHOTS") ?: return

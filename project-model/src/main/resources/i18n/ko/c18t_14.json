@@ -1,1 +1,9 @@
-{}
+{
+  "Aucun pad n'est libre : touche celui que tu veux remplacer.": "빈 패드가 없어요. 바꿀 패드를 누르세요.",
+  "« %1$s » existe, mais le tri « %2$s » le cache.": "“%1$s”은(는) 있지만 “%2$s” 필터에 가려져 있어요.",
+  "Supprimer les bouts de « %s » ?": "“%s”의 조각을 삭제할까요?",
+  "Ses bouts quittent l'atelier ; ses pistes séparées restent sur le téléphone. Rien ne sera retiré de tes morceaux.": "조각은 작업실에서 빠지고, 분리된 트랙은 휴대폰에 남아요. 프로젝트에서는 아무것도 빠지지 않아요.",
+  "Tes derniers bouts ne sont pas gardés : le téléphone est plein. Fais de la place.": "최근 조각이 저장되지 않았어요. 휴대폰이 가득 찼어요. 공간을 비우세요.",
+  "Tes derniers bouts ne sont pas gardés : le téléphone a refusé de les écrire.": "최근 조각이 저장되지 않았어요. 휴대폰에 쓰지 못했어요.",
+  "Toujours pas.": "아직 안 돼요."
+}

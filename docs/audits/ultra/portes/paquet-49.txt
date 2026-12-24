@@ -187,3 +187,47 @@ filtre: rep tuto-5 *TutoReadabilityBudgetTest
 filtre: rep tuto-5 *TutoLot4Test
 filtre: rep tuto-5 *Coquille2SeatTest
 filtre: rep tuto-5 *ScreenScanTest
+zone: rep t17-padlive-2 fff0f95a5f65b76bdd03e6df92f047d4b4d273a2
+filtre: rep t17-padlive-2 *CaptureMatrixPhone360Test
+filtre: rep t17-padlive-2 *CaptureMatrixPhone411Test
+filtre: rep t17-padlive-2 *CaptureMatrixPhoneLandTest
+filtre: rep t17-padlive-2 *CaptureMatrixTablet8Test
+filtre: rep t17-padlive-2 *CaptureMatrixTablet11LandTest
+filtre: rep t17-padlive-2 *CaptureMatrixBigFontTest
+filtre: rep t17-padlive-2 *Lot6PadKeptBandTest
+filtre: rep t17-padlive-2 *RepT17PadliveStillPadsTest
+filtre: rep t17-padlive-2 *RepT17PadliveWordsTest
+filtre: rep t17-padlive-2 *RepT17PadliveScreenTest
+filtre: rep t17-padlive-2 *StillPadsEverywhereTest
+zone: rep padlive-couche dca15d689b2c00f7410e406baeedb3333a3f4b7d
+filtre: rep padlive-couche *RepPadliveCoucheTest
+filtre: rep padlive-couche *RepT17PadliveWordsTest
+filtre: rep padlive-couche *CaptureMatrix*
+filtre: rep padlive-couche com.pocketstudio.app.padlive.*
+zone: rep banc-lots 5a1bfe287ff3b4578b75e1c35deceb2efd8b9013
+zone: c18t 01 701c9514a0fd53cc5c7b8a2fc75471d48b7a4833
+filtre: c18t 01 *C18t01*
+filtre: c18t 01 *CountWordsTest
+filtre: c18t 01 *WizardRide*
+filtre: c18t 01 *Tour9CymbalPathsTest
+filtre: c18t 01 *Tour9L15KitSoundNamesTest
+filtre: c18t 01 *Tour9RenameFromChipTest
+filtre: c18t 01 *L26KitKeepsOwnSoundsTest
+filtre: c18t 01 *Tour10MotsTest
+zone: c18t 10 c96356289c2bdeb2e9eaa755bbe127b21e57255e
+filtre: c18t 10 *C18t10*
+filtre: c18t 10 *Tour8KeyboardBigFontTest
+filtre: c18t 10 *RepT17MixBarHeightTest
+filtre: c18t 10 *RepT17MixSimpleTest
+filtre: c18t 10 *T11RRecordBarTest
+zone: rep t17-mix cf4aad0089010faf08c852a0edcbe8fdadd2aaa6
+filtre: rep t17-mix *Tour8KeyboardBigFontTest
+zone: rep barre-prise ac0dca865728d8acea9e44e4f104aaf2cd07e1eb
+filtre: rep barre-prise *RepBarrePriseTest
+filtre: rep barre-prise *Tour8KeyboardBigFontTest
+filtre: rep barre-prise *C18t10*
+filtre: rep barre-prise *RepT17MixBarHeightTest
+filtre: rep barre-prise *T11RRecordBarTest
+correction: eb672507e83c0f15dbd7fe062ea9bf464ebfc5e9 test seul : GuideViewModelTest lisait « mélodie », mot retiré exprès par C18T-01 ; il lit les deux formes du verdict (accord du chef)
+correction: 4662f976fca7e86d9360f2f08cfa743b096e41e7 purge des traductions orphelines laissées par les lots du paquet (purge-orphans.py, prévue par la fiche)
+correction: ff5301d702a2379820b8e112a5e8e90478f74ae6 banc seul : la moitié « Ligne du temps » d'un morceau vide répond au toucher depuis T17-49 (approot), le robot la jugeait rouge ; il lit le morceau sans partie (CI 1238, Oracles1215Test R5) ; la classe entre dans garde-classes.txt

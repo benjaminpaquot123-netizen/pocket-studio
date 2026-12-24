@@ -8300,6 +8300,8 @@ void testCommandBudgetPerCallback() {
 #include "kick3_tests.inc"
 #include "kickmeter_tests.inc"
 #include "modelenoms1_tests.inc"
+#include "c18t_12_tests.inc"
+#include "c18t_19_tests.inc"
 
 #if defined(PS_COUNTED_CLOCK)
 // counted_clock.cpp includes this file and runs the timed tests by name on its counted clock.
@@ -8553,6 +8555,8 @@ int main(int argc, char** argv) {
         PS_LIVEREMIX_TESTS
         PS_REMIXSON_TESTS
         PS_F12_TESTS
+        PS_C18T12_TESTS
+        PS_C18T19_TESTS
     };
     for (const auto& t : tests) {
         if (only && std::strcmp(only, t.name) != 0) continue;

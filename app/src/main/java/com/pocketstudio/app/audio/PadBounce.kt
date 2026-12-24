@@ -54,11 +54,20 @@ object PadBounce {
         }
         // A loop cut before its sound ends fades out over its last few milliseconds.
         fun cut(n: Int, src: Pcm) = if (n < src.frames) (n - fade).coerceAtLeast(0) else Int.MAX_VALUE
+        // C18-live-88: a « coup » tapped again starts over (one voice per pad, as the engine plays it):
+        // where each pad's hits begin, in order.
+        val hits = spans.filter { it.oneShot }.groupBy({ it.pad }, { it.from }).mapValues { (_, at) -> at.distinct().sorted() }
         for (s in spans) {
             val clip = clips.getOrNull(s.pad) ?: continue
             val src = sounds[s.pad] ?: continue
             if (s.oneShot) {
-                put(src, clip.gain * s.velocity, Math.round((s.from - start) * perStep), src.frames)
+                val at = Math.round((s.from - start) * perStep)
+                val next = hits.getValue(s.pad).let { it.getOrNull(it.binarySearch(s.from) + 1) }
+                // Cut by its group (C18-live-47) or by its own next hit, whichever comes first.
+                val stop = minOf(next ?: Double.POSITIVE_INFINITY, s.until)
+                val until = if (stop.isFinite()) (Math.round((stop - start) * perStep) - at).coerceAtLeast(0) else Long.MAX_VALUE
+                if (until < src.frames) put(src, clip.gain * s.velocity, at, until.toInt() + fade, fadeFrom = until.toInt(), fadeLen = fade)
+                else put(src, clip.gain * s.velocity, at, src.frames)
                 continue
             }
             // At least a beat: a clip of 0 beats (a damaged file) would never move on.
@@ -66,7 +75,8 @@ object PadBounce {
             // B3: the pad's « Fin » (release), as the engine plays it when the pad stops: the last
             // pass goes on past the stop, fading out from there (ClipLauncher::stopSlot).
             val release = Math.round(clip.release.coerceIn(0f, MAX_RELEASE) * rate).toInt()
-            var a = s.from
+            // C18-live-125: on since before the take, it is taken in the middle of its sound; the passes over by then are skipped.
+            var a = if (s.from < start) s.from + Math.floor((start - s.from) / pass) * pass else s.from
             while (a < s.until) {
                 val b = minOf(a + pass, s.until)
                 val n = Math.round((b - a) * perStep).toInt()

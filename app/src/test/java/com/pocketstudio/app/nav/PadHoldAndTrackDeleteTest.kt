@@ -141,7 +141,8 @@ class PadHoldAndTrackDeleteTest {
         val layouts = mutableListOf<TextLayoutResult>()
         node.fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!.invoke(layouts)
         val text = layouts.single()
-        assertTrue("« ${text.layoutInput.text} »", text.layoutInput.text.text.endsWith("(synthétisé)"))
+        // C18T-36 (V1-244) replaces « … (synthétisé) »: « Le son d'un pad porte le même nom dans la grille, dans sa fiche et dans la liste. »
+        assertEquals(com.pocketstudio.app.rhythm.padName(h.vm.project.value, 9), text.layoutInput.text.text)
         assertFalse("not cut", text.hasVisualOverflow || text.isLineEllipsized(text.lineCount - 1))
     }
 

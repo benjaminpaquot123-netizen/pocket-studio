@@ -616,9 +616,17 @@ void PerformanceFx::process(float* l, float* r, int n) {
             const double u = std::min(1.0, restartT_ / restartLen_);
             // Speed 3u - 2u³: from rest up past normal and back to it, so the head catches up
             // with the music exactly at the end (its position is then the live one).
-            brakePos_ = restartFrom_ + restartLen_ * (1.5 * u * u - 0.5 * u * u * u * u);
+            const double head = restartFrom_ + restartLen_ * (1.5 * u * u - 0.5 * u * u * u * u);
             const float level = static_cast<float>(std::min(1.0, 3.0 * u - 2.0 * u * u * u));
-            const float sl = readRing(ringL_, brakePos_) * level, sr = readRing(ringR_, brakePos_) * level;
+            float sl = readRing(ringL_, head) * level, sr = readRing(ringR_, head) * level;
+            // C18T-12: restarted before the halt, the braked head fades out in 10 ms at the speed it had.
+            const double speed = std::max(0.0, 1.0 - brakeT_ / brakeLen_);
+            const float left = static_cast<float>(speed * (1.0 - restartT_ * fade_));
+            if (left > 0.0f) {
+                sl += readRing(ringL_, brakePos_) * left;
+                sr += readRing(ringR_, brakePos_) * left;
+                brakePos_ += speed;
+            }
             xl += brakeMix_ * (sl - xl);
             xr += brakeMix_ * (sr - xr);
             restartT_ += 1.0;
@@ -630,13 +638,12 @@ void PerformanceFx::process(float* l, float* r, int n) {
         } else {
             brakeMix_ = std::clamp(brakeMix_ + (brakeRunning_ ? 4.0f * fade_ : -fade_), 0.0f, 1.0f);
             if (brakeMix_ > 0.0f) {
-                const double speed = brakeRunning_ ? std::max(0.0, 1.0 - brakeT_ / brakeLen_) : 0.0;
+                // Let go: the tape keeps the speed it had while it fades out (C18T-12: no click).
+                const double speed = std::max(0.0, 1.0 - brakeT_ / brakeLen_);
                 const float level = static_cast<float>(speed);
                 const float sl = readRing(ringL_, brakePos_) * level, sr = readRing(ringR_, brakePos_) * level;
-                if (brakeRunning_) {
-                    brakePos_ += speed;
-                    brakeT_ += 1.0;
-                }
+                brakePos_ += speed;
+                if (brakeRunning_) brakeT_ += 1.0;
                 xl += brakeMix_ * (sl - xl);
                 xr += brakeMix_ * (sr - xr);
             }

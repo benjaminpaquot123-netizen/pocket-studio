@@ -22,9 +22,44 @@ object ChordTrack {
         return (s.stepsFor(p.stepsPerBar) / p.stepsPerBar).coerceAtLeast(1)
     }
 
-    /** The scenes the song plays, in order of first appearance (the scene shown when there is no song). */
-    fun songScenes(p: Project): List<Int> =
-        if (p.song.isEmpty()) listOf(p.scene) else p.song.map { it.scene }.distinct().filter { it in p.allScenes.indices }
+    /**
+     * The scenes the song plays, in order of first appearance (the scene shown when there is no song):
+     * each part's own, then those only one track plays there (a Live take, [SongPart.play]) when that
+     * track follows the chords.
+     */
+    fun songScenes(p: Project): List<Int> {
+        if (p.song.isEmpty()) return listOf(p.scene)
+        val own = p.song.map { it.scene }
+        val played = p.song.flatMap { part -> part.play.filter { (key, s) -> plays(p, part, key, s, following = true) }.values }
+        return (own + played).distinct().filter { it in p.allScenes.indices }
+    }
+
+    /**
+     * Whether [part] lets notes of scene [scene] be heard on the line [key]: an instrument track, the
+     * 303 or the 808's pad, with something written there ([following]: and only when it follows the
+     * chords). The one-bar crashes and fills are no scene of their own: they go with their part's.
+     */
+    private fun plays(p: Project, part: SongPart, key: String, scene: Int, following: Boolean): Boolean {
+        val s = p.allScenes.getOrNull(scene) ?: return false
+        if (!part.plays(key)) return false
+        return when (key) {
+            SongPart.ACID -> (!following || acidFollows(p)) && s.acid.steps.take(s.acid.length.coerceAtLeast(0)).any { it.gate }
+            SongPart.DRUMS -> follows808(p) && !isBarCopy(s) && s.drums.lanes.getOrNull(StudioDrums.LANE_808)?.hits?.isNotEmpty() == true
+            else -> p.instrumentTracks.any { t ->
+                SongPart.inst(t.id) == key && (!following || follows(p, t)) && clipOf(s, t.id)?.notes?.isNotEmpty() == true
+            }
+        }
+    }
+
+    /** A crash's or a fill's scene ([DrumArrangement], [fillAtEnd]): one bar of the part's own drums. */
+    private fun isBarCopy(s: Scene): Boolean = s.label == DrumArrangement.CRASH_LABEL || s.label == PartIntents.FILL_LABEL
+
+    /**
+     * The bar of its scene [part]'s other tracks play while line [key] plays the first bar of the
+     * scene it has there (each may have started before the part, [SongPart.from]).
+     */
+    private fun hostBar(part: SongPart, key: String): Int =
+        (part.from.filterKeys { it !in part.play }.values.maxOrNull() ?: 0) - part.fromBars(key)
 
     /** True when scene [scene] has no chords written ([chordsOf] then guesses them from its notes). */
     fun isGuessed(p: Project, scene: Int): Boolean = p.allScenes.getOrNull(scene)?.chords.isNullOrEmpty()
@@ -61,12 +96,232 @@ object ChordTrack {
     fun followers(p: Project): Set<Int> =
         p.instrumentTracks.filter { follows(p, it) }.map { it.id }.toSet() + (if (acidFollows(p)) setOf(ACID) else emptySet())
 
-    /** Track [id] ([ACID]: the 303) follows the chords ([on]) or keeps its notes as written. */
-    fun withFollow(p: Project, id: Int, on: Boolean): Project =
-        if (id == ACID) p.copy(acidFollowChords = on) else p.withTrack(p.track(id).copy(followChords = on))
+    /**
+     * Track [id] ([ACID]: the 303) follows the chords ([on]) or keeps its notes as written. One that
+     * starts to follow where chords are already written joins them, from the chords it plays
+     * ([joined]): the next change then moves it from where it really is.
+     */
+    fun withFollow(p: Project, id: Int, on: Boolean): Project {
+        val was = if (id == ACID) acidFollows(p) else follows(p, p.track(id))
+        val q = if (id == ACID) p.copy(acidFollowChords = on) else p.withTrack(p.track(id).copy(followChords = on))
+        return if (on && !was && (id == ACID || !Freeze.isFrozen(p, id))) joined(p, q, id) else q
+    }
 
-    /** The 303 plays something in the song's scenes (the chords' sheet then offers it). */
-    fun acidPlays(p: Project): Boolean = songScenes(p).any { s ->
+    /**
+     * [after] ([before] with track [id] now following) with the track's notes on the chords written, in
+     * each scene where they are off them. A Sub or a second bass that doubles a bass ([LinkedNotes]) and
+     * follows the chords goes with it; asked before its bass, it goes where its bass would.
+     */
+    private fun joined(before: Project, after: Project, id: Int): Project {
+        val synced = after.syncScenes()
+        val scenes = synced.allScenes
+        val lead = synced.instrumentTracks.map { it.id }.firstOrNull { b -> LinkedNotes.followers(synced, b).any { it.id == id } } ?: id
+        if (onChords(before, synced, lead)) return doublingAgain(after, synced, scenes, id)
+        val ids = setOf(lead, id) + LinkedNotes.followers(synced, lead).map { it.id }.filter { follows(synced, synced.track(it)) }
+        val list = scenes.mapIndexed { i, s ->
+            if (s.chords.isEmpty()) return@mapIndexed s
+            val written = chordsOf(synced, i)
+            val own = ownChords(before, synced, i, lead, written) ?: return@mapIndexed s
+            moved(synced, s, ids, own, written)
+        }
+        if (list == scenes) return doublingAgain(after, synced, scenes, id)
+        val all = relinked(synced, list, ids)
+        val out = if (lead == id) all else scenes.mapIndexed { i, s -> clipOf(all[i], id)?.let { withClip(s, id, it) } ?: s }
+        return doublingAgain(synced.showing(out, synced.scene), synced, out, id)
+    }
+
+    /**
+     * [q] ([p] on [scenes]) with track [id] doubling its bass again: a Sub or a second bass left out of
+     * a change of chords still has the bass's rhythm, each bar moved as one from the bass's; with a note
+     * changed by hand, or put an octave away, it is its own line and keeps it. A bass that does not
+     * follow the chords is no model: the track went to them alone.
+     */
+    private fun doublingAgain(q: Project, p: Project, scenes: List<Scene>, id: Int): Project {
+        if (id == ACID) return q
+        val sub = when (p.track(id).name.let { DefaultNames.french(it) ?: it }) {
+            StarterWizard.SUB_TRACK -> true
+            StarterWizard.BASS_SWITCH_TRACK -> false
+            else -> return q
+        }
+        fun double(clip: NoteClip) = if (sub) clip.copy(notes = StarterWizard.subNotes(clip.notes), hidden = StarterWizard.subNotes(clip.hidden)) else clip
+        fun sorted(clip: NoteClip?) = clip?.notes.orEmpty().sortedWith(compareBy({ it.start }, { it.pitch }))
+        // By how many steps each bar of [own] is away from [bass]; null when it is not its double.
+        fun shifts(bass: NoteClip, own: NoteClip, chords: List<Int>): List<Int>? {
+            val pairs = sorted(double(bass)).zip(sorted(own))
+            if (bass.steps != own.steps || double(bass).notes.size != own.notes.size || pairs.any { (b, o) -> b.copy(pitch = 0) != o.copy(pitch = 0) }) return null
+            return pairs.groupBy { (b, _) -> b.start / barTicks(p) }.map { (at, bar) ->
+                STEPS_AWAY.firstOrNull { k ->
+                    // The Sub always plays in its own low octave, whatever the bass's.
+                    bar.all { (b, o) -> (p.harmony.shiftDiatonic(b.pitch, k, chords[at % chords.size]) - o.pitch).let { if (sub) it % 12 == 0 else it == 0 } }
+                } ?: return null
+            }
+        }
+        val bass = p.bassTrackIds().firstOrNull { b ->
+            if (b == id || !follows(p, p.track(b))) return@firstOrNull false
+            val away = scenes.indices.map { i -> shifts(clipOf(scenes[i], b) ?: NoteClip(), clipOf(scenes[i], id) ?: NoteClip(), chordsOf(p, i)) ?: return@firstOrNull false }.flatten()
+            // The same octave away all along was put there by hand; in some bars only, the changes of chords did it.
+            away.isNotEmpty() && away.distinct().singleOrNull().let { it == null || it == 0 || it % 7 != 0 }
+        } ?: return q
+        val out = scenes.map { s ->
+            val own = clipOf(s, id)
+            clipOf(s, bass)?.takeIf { own != null }?.let { withClip(s, id, double(it).copy(performance = own!!.performance).sanitized()) } ?: s
+        }
+        return if (out == scenes) q else p.showing(out, p.scene)
+    }
+
+    /** How far several changes of chords in a row can leave a bar from its bass's: the nearest first. */
+    private val STEPS_AWAY = (0..14).flatMap { listOf(it, -it) }.distinct()
+
+    private fun withClip(s: Scene, id: Int, clip: NoteClip): Scene =
+        if (id == 0) s.copy(synthNotes = clip) else s.copy(trackNotes = s.trackNotes + (id to clip))
+
+    /**
+     * Whether the assistant's track [id] is on the song's chords, taken over the whole song: a bar where
+     * its bass leaves the root out, or voicings with a ninth, can be misread, so one scene alone may
+     * look off. Measured on all its styles: a bass that follows has at most an eighth of its bars off
+     * and one left behind almost a quarter or more; the other tracks that follow keep three quarters
+     * of their time in the chords written, most of those left behind less. The 303 may play arpeggios
+     * (the retro techno), where no bar says its root clearly: it is on the chords when it spends on their
+     * roots more than half the time it spends on those of the chords it seems to play (0.56 or more when
+     * it follows, 0.48 or less when left behind, but for one change between two progressions much alike),
+     * and never when it holds one chord while the song changes.
+     */
+    private fun onChords(before: Project, p: Project, id: Int): Boolean {
+        if (p.style == null) return false
+        if (id == ACID) return acidOnChords(p)
+        val bass = id in p.bassTrackIds()
+        var off = 0.0
+        var total = 0.0
+        p.allScenes.forEachIndexed { i, s ->
+            val clip = clipOf(s, id)?.takeIf { s.chords.isNotEmpty() && it.notes.isNotEmpty() && it.ticks > 0 } ?: return@forEachIndexed
+            val written = chordsOf(p, i)
+            if (bass) {
+                val own = ownChords(before, p, i, id, written) ?: written
+                off += written.indices.count { own[it] != written[it] }
+                total += written.size
+            } else {
+                var played = 0.0
+                for (bar in written.indices) sounding(clip, bar * barTicks(p), (bar + 1) * barTicks(p)) { _, ticks -> played += ticks }
+                off += played - fit(p, clip, written)
+                total += played
+            }
+        }
+        return off <= total * (if (bass) BASS_OFF else OTHER_OFF)
+    }
+
+    private const val BASS_OFF = 0.17
+    private const val OTHER_OFF = 0.27
+    private const val ACID_ON = 0.52
+
+    private fun acidOnChords(p: Project): Boolean {
+        var asked = 0.0
+        var said = 0.0
+        val written = HashSet<Int>()
+        val played = HashSet<Int>()
+        p.allScenes.forEachIndexed { i, s ->
+            val clip = heardClip(s, ACID)?.takeIf { s.chords.isNotEmpty() && it.notes.isNotEmpty() && it.ticks > 0 } ?: return@forEachIndexed
+            val chords = chordsOf(p, i)
+            val own = read(p, bars(p, i), listOf(Heard(clip, 1.0, isBass = true)))
+            written += chords
+            played += own
+            asked += fitBars(p, clip, chords, root = true).sum()
+            said += fitBars(p, clip, own, root = true).sum()
+        }
+        return asked >= said * ACID_ON && (played.size > 1 || written.size < 2)
+    }
+
+    /** The notes of track [id] in scene [s], the 303's steps read as notes. */
+    private fun heardClip(s: Scene, id: Int): NoteClip? =
+        if (id == ACID) NoteClip.loopSteps(s.acid.length).let { NoteClip(steps = it, notes = NoteClip.ghostsOf(s.acid, it)) } else clipOf(s, id)
+
+    private fun barTicks(p: Project): Int = p.stepsPerBar * NoteClip.TICKS_PER_STEP
+
+    /**
+     * The chords track [id] plays in scene [scene], null when it is on the [written] ones already (or
+     * near enough to leave it be: turned off then on again, a track that followed must not move). A
+     * bass says them itself; another track is read with those that did not follow either, by how
+     * much of what it plays belongs to each chord.
+     */
+    private fun ownChords(before: Project, p: Project, scene: Int, id: Int, written: List<Int>): List<Int>? {
+        val s = p.allScenes[scene]
+        val clip = heardClip(s, id)
+        if (clip == null || clip.notes.isEmpty() || clip.ticks <= 0) return null
+        val bass = id == ACID || id in p.bassTrackIds()
+        // A note held over several bars (a wash, a drone) has no chord of its own.
+        if (!bass && clip.notes.any { it.length > barTicks(p) }) return null
+        val alone = listOf(Heard(clip, 1.0, bass))
+        val others = before.instrumentTracks.filter { it.id != id && !follows(before, it) }.map { it.id }.toSet()
+        val own = read(p, bars(p, scene), if (bass) alone else heard(p, s, others + id))
+        // A bass says its root in each bar: only the bars clearly on another one are off.
+        if (bass) {
+            val said = fitBars(p, clip, own, root = true)
+            val asked = fitBars(p, clip, written, root = true)
+            return own.indices.map { if (asked[it] < said[it] * 0.6 && (p.style != null || !inverted(p, clip, it, written[it]))) own[it] else written[it] }
+                .takeIf { it != written }
+        }
+        // A melody read alone gives the chords that suit it best, not the ones it was written on: it must be further off.
+        val said = id in p.padTrackIds() || others.any { it in p.bassTrackIds() || it in p.padTrackIds() }
+        return own.takeIf { it != written && fit(p, clip, written) < fit(p, clip, it) * (if (said) 0.85 else 0.6) }
+    }
+
+    /**
+     * Whether bar [bar] of a bass made by hand is an inversion of the chord [degree] (Do over Mi: Mi,
+     * Sol): two notes of its triad or more and nothing else. One note alone says no inversion.
+     */
+    private fun inverted(p: Project, clip: NoteClip, bar: Int, degree: Int): Boolean {
+        val heard = HashSet<Int>()
+        sounding(clip, bar * barTicks(p), (bar + 1) * barTicks(p)) { n, _ -> heard += Math.floorMod(n.pitch, 12) }
+        return heard.size >= 2 && chordTones(p)[degree].take(3).containsAll(heard)
+    }
+
+    /** How much of [clip] belongs to [chords] (one per bar): the time its notes spend in them. */
+    private fun fit(p: Project, clip: NoteClip, chords: List<Int>): Double = fitBars(p, clip, chords, root = false).sum()
+
+    /** [fit] bar by bar; [root]: the time spent on the chord's root only. */
+    private fun fitBars(p: Project, clip: NoteClip, chords: List<Int>, root: Boolean): List<Double> {
+        val barTicks = barTicks(p)
+        val tones = chordTones(p)
+        return chords.mapIndexed { bar, degree ->
+            var sum = 0.0
+            sounding(clip, bar * barTicks, (bar + 1) * barTicks) { n, ticks ->
+                val pc = Math.floorMod(n.pitch, 12)
+                if (if (root) pc == tones[degree][0] else pc in tones[degree]) sum += ticks
+            }
+            sum
+        }
+    }
+
+    /**
+     * Whether the bass on the pad ([StudioDrums.LANE_808]: the assistant's trap, drill, phonk…) follows
+     * the chords: in the assistant's songs, as its tracks do; the pads of a song made by hand stay.
+     */
+    fun follows808(p: Project): Boolean = p.style != null && has808(p)
+
+    private fun has808(p: Project): Boolean = p.padVoices[StudioDrums.LANE_808]?.kind == PadVoice.BASS_808
+
+    /** The note the 808's pad plays at pitch 0. */
+    private fun tune808(p: Project): Int =
+        p.padVoices[StudioDrums.LANE_808]?.param(PadVoice.TUNE)?.let { Math.round(it) } ?: StudioDrums.tune808(p.harmony.root)
+
+    /**
+     * The bass line scene [s] plays on the 808's pad, each hit held until the next; null without one,
+     * or when every hit is the same note (a drum: it says no chord).
+     */
+    private fun clip808(p: Project, s: Scene): NoteClip? {
+        if (!has808(p)) return null
+        val lane = s.drums.lanes.getOrNull(StudioDrums.LANE_808) ?: return null
+        val loop = lane.loopSteps(s.drums.steps)
+        val hits = lane.hits.filterKeys { it < loop }.toSortedMap().toList()
+        if (hits.map { it.second.pitch }.distinct().size < 2) return null
+        val tune = tune808(p)
+        val t = NoteClip.TICKS_PER_STEP
+        return NoteClip(steps = loop, notes = hits.mapIndexed { i, (step, h) ->
+            Note(step * t, ((hits.getOrNull(i + 1)?.first ?: loop) - step) * t, (tune + h.pitch).coerceIn(0, 127), h.velocity)
+        })
+    }
+
+    /** The 303 plays something in the song (the chords' sheet then offers it). */
+    fun acidPlays(p: Project): Boolean = (if (p.song.isEmpty()) listOf(p.scene) else p.song.flatMap { listOf(it.scene, it.sceneFor(SongPart.ACID)) }.distinct()).any { s ->
         p.allScenes.getOrNull(s)?.acid?.let { a -> a.steps.take(a.length.coerceAtLeast(0)).any { it.gate } } == true
     }
 
@@ -80,18 +335,49 @@ object ChordTrack {
      */
     fun guess(p: Project, scene: Int): List<Int> {
         val s = p.allScenes.getOrNull(scene) ?: return listOf(0)
-        val bars = bars(p, scene)
-        val barTicks = p.stepsPerBar * NoteClip.TICKS_PER_STEP
+        val clips = heard(p, s, p.instrumentTracks.map { it.id }.toSet())
+        // The 808's pad is the bass when no track is one (the assistant's trap, drill, phonk…).
+        val pad = if (clips.any { it.isBass }) null else clip808(p, s)
+        return read(p, bars(p, scene), if (pad == null) clips else clips + Heard(pad, 1.0, isBass = true))
+    }
+
+    /** A loop the chords are read from: how much it counts, and whether it says the root. */
+    private data class Heard(val clip: NoteClip, val weight: Double, val isBass: Boolean)
+
+    /** What tracks [ids] play in scene [s]. */
+    private fun heard(p: Project, s: Scene, ids: Set<Int>): List<Heard> {
         // The chords and pads say the chord most, the bass its root; a melody passes through other notes.
         val pads = p.padTrackIds().toSet()
         val basses = p.bassTrackIds().toSet()
-        val clips = p.instrumentTracks.filter { !TrackRoles.isRiserName(it.name) }.mapNotNull { t ->
-            clipOf(s, t.id)?.takeIf { it.notes.isNotEmpty() && it.ticks > 0 }?.let { Triple(it, if (t.id in pads) 2.0 else if (t.id in basses) 1.0 else 0.5, t.id in basses) }
+        return p.instrumentTracks.filter { it.id in ids && !TrackRoles.isRiserName(it.name) }.mapNotNull { t ->
+            clipOf(s, t.id)?.takeIf { it.notes.isNotEmpty() && it.ticks > 0 }?.let { Heard(it, if (t.id in pads) 2.0 else if (t.id in basses) 1.0 else 0.5, t.id in basses) }
         }
-        // The root is the bass's lowest note (any track's lowest when there is no bass).
-        val anyBass = clips.any { it.third }
+    }
+
+    /** The notes of each chord of the key (0..6), its root first. */
+    private fun chordTones(p: Project): List<List<Int>> =
         // Each chord with its seventh: the assistant's stabs leave the root to the bass (3-5-7 voicings).
-        val triads = (0..6).map { d -> p.harmony.chord(p.harmony.chordKey.degreeRoot(d, 48), size = 4).map { Math.floorMod(it, 12) } }
+        (0..6).map { d -> p.harmony.chord(p.harmony.chordKey.degreeRoot(d, 48), size = 4).map { Math.floorMod(it, 12) } }
+
+    /** Each note of [clip], looping, heard between ticks [from] and [to], and for how long; [pass] after each turn of the loop. */
+    private inline fun sounding(clip: NoteClip, from: Int, to: Int, pass: () -> Unit = {}, note: (Note, Int) -> Unit) {
+        var at = (from / clip.ticks) * clip.ticks
+        while (at < to) {
+            for (n in clip.notes) {
+                val ticks = minOf(to, at + n.end) - maxOf(from, at + n.start)
+                if (ticks > 0) note(n, ticks)
+            }
+            pass()
+            at += clip.ticks
+        }
+    }
+
+    /** The chord [clips] play in each of [bars] bars ([guess]). */
+    private fun read(p: Project, bars: Int, clips: List<Heard>): List<Int> {
+        val barTicks = barTicks(p)
+        // The root is the bass's lowest note (any track's lowest when there is no bass).
+        val anyBass = clips.any { it.isBass }
+        val triads = chordTones(p)
         // Only the key's major and minor chords (a diminished one is played as its neighbour, as the progressions do).
         val candidates = (0..6).filter { p.harmony.progressionDegree(it) == it }
         val out = ArrayList<Int>(bars)
@@ -102,19 +388,13 @@ object ChordTrack {
             val bass = DoubleArray(12)
             for ((clip, w, isBass) in clips) {
                 // The clip loops inside the scene: its notes at each pass that touches this bar.
-                var at = (from / clip.ticks) * clip.ticks
-                while (at < to) {
-                    val sounding = ArrayList<Pair<Note, Int>>()
-                    for (n in clip.notes) {
-                        val a = maxOf(from, at + n.start)
-                        val b = minOf(to, at + n.end)
-                        if (b > a) {
-                            weight[Math.floorMod(n.pitch, 12)] += w * (b - a)
-                            sounding += n to (b - a)
-                        }
-                    }
-                    if (isBass || !anyBass) sounding.minByOrNull { it.first.pitch }?.let { (n, len) -> bass[Math.floorMod(n.pitch, 12)] += 2.0 * len }
-                    at += clip.ticks
+                var lowest: Pair<Note, Int>? = null
+                sounding(clip, from, to, pass = {
+                    if (isBass || !anyBass) lowest?.let { (n, len) -> bass[Math.floorMod(n.pitch, 12)] += 2.0 * len }
+                    lowest = null
+                }) { n, len ->
+                    weight[Math.floorMod(n.pitch, 12)] += w * len
+                    if (lowest.let { it == null || n.pitch < it.first.pitch }) lowest = n to len
                 }
             }
             if (weight.all { it == 0.0 }) {
@@ -142,7 +422,8 @@ object ChordTrack {
 
     /**
      * Scene [scene] with [chords] (one per bar, repeated over its bars when shorter): written, and
-     * the notes of the tracks in [followers] moved to them from the chords it had ([chordsOf]).
+     * the notes of the tracks in [followers] moved to them from the chords it had ([chordsOf]); the
+     * 808 on its pad too when it is the assistant's ([follows808]).
      */
     fun withChords(p: Project, scene: Int, chords: List<Int>, followers: Set<Int> = followers(p)): Project =
         withChordsOf(p, mapOf(scene to chords), followers)
@@ -151,22 +432,60 @@ object ChordTrack {
     fun withChordsOf(p: Project, chords: Map<Int, List<Int>>, followers: Set<Int> = followers(p)): Project {
         val synced = p.syncScenes()
         val list = synced.allScenes.toMutableList()
+        val copies = HashSet<Int>()
         for ((scene, wanted) in chords) {
             if (scene !in list.indices || wanted.isEmpty()) continue
             val bars = bars(synced, scene)
             val old = chordsOf(synced, scene)
             val new = List(bars) { Math.floorMod(wanted[it % wanted.size], 7) }
-            val s = list[scene]
-            val sceneSteps = s.stepsFor(synced.stepsPerBar)
-            fun moved(clip: NoteClip?): NoteClip? = clip?.let { reharmonized(synced, it, sceneSteps, old, new) }
+            val s = moved(synced, list[scene], followers, old, new)
             list[scene] = s.copy(
                 chords = clean(compact(new)),
-                synthNotes = if (0 in followers) moved(s.synthNotes)!! else s.synthNotes,
-                trackNotes = s.trackNotes.mapValues { (id, clip) -> if (id in followers) moved(clip)!! else clip },
-                acid = if (ACID in followers) reharmonizedAcid(synced, s.acid, sceneSteps, old, new) else s.acid,
+                drums = if (follows808(synced)) reharmonized808(synced, s.drums, s.stepsFor(synced.stepsPerBar), old, new) else s.drums,
             )
+            if (follows808(synced)) barCopies(synced, scene).filter { (copy, _) -> copy !in chords && copies.add(copy) }.forEach { (copy, bar) ->
+                val at = listOf(Math.floorMod(bar, bars))
+                list[copy] = list[copy].let { c -> c.copy(drums = reharmonized808(synced, c.drums, synced.stepsPerBar, at.map { old[it] }, at.map { new[it] })) }
+            }
         }
-        return synced.showing(list, synced.scene)
+        return synced.showing(relinked(synced, list, followers), synced.scene)
+    }
+
+    /** The notes of the tracks [ids] of scene [s] moved from chords [old] to [new]. */
+    private fun moved(p: Project, s: Scene, ids: Set<Int>, old: List<Int>, new: List<Int>): Scene {
+        val sceneSteps = s.stepsFor(p.stepsPerBar)
+        return s.copy(
+            synthNotes = if (0 in ids) reharmonized(p, s.synthNotes, sceneSteps, old, new) else s.synthNotes,
+            trackNotes = s.trackNotes.mapValues { (id, clip) -> if (id in ids) reharmonized(p, clip, sceneSteps, old, new) else clip },
+            acid = if (ACID in ids) reharmonizedAcid(p, s.acid, sceneSteps, old, new) else s.acid,
+        )
+    }
+
+    /** The crashes and fills played for one bar of scene [scene]: their scene, and the bar of [scene] each stands for. */
+    private fun barCopies(p: Project, scene: Int): List<Pair<Int, Int>> = p.song.filter { it.scene == scene }.mapNotNull { part ->
+        part.play[SongPart.DRUMS]?.takeIf { p.allScenes.getOrNull(it)?.let(::isBarCopy) == true }?.let { it to hostBar(part, SongPart.DRUMS) }
+    }
+
+    /**
+     * [scenes] ([before]'s, moved to new chords) with the Sub and the second bass that doubled a bass
+     * in [before] ([LinkedNotes]) written again from it: moved on its own, a Sub went under Do1 or
+     * onto its bass, and no longer followed it. Only tracks of [moved]; the others keep their notes.
+     */
+    private fun relinked(before: Project, scenes: List<Scene>, moved: Set<Int>): List<Scene> {
+        var out = scenes
+        for (bass in moved.filter { it != ACID }) {
+            for (f in LinkedNotes.followers(before, bass).filter { it.id in moved }) {
+                out = out.mapIndexed { i, s ->
+                    val now = clipOf(s, bass)
+                    val own = clipOf(s, f.id)
+                    if (now == null || own == null || now == clipOf(before.allScenes[i], bass)) return@mapIndexed s
+                    val notes = if (f.sub) now.copy(notes = StarterWizard.subNotes(now.notes), hidden = StarterWizard.subNotes(now.hidden)) else now
+                    val clip = notes.copy(performance = own.performance).sanitized()
+                    withClip(s, f.id, clip)
+                }
+            }
+        }
+        return out
     }
 
     /** The whole song (every scene it plays) on [progression], one chord a bar, in the key. */
@@ -177,15 +496,18 @@ object ChordTrack {
      * The chords each song scene takes from a progression [degrees] (one per bar): a scene as long as
      * it starts it over; scenes shorter than it go on through it in the song's order (DIALOG-71: two
      * 1-bar parts on Do Sol La m Fa get Do then Sol, not Do twice), again from the start after a
-     * scene that holds it whole.
+     * scene that holds it whole. A scene only one track plays ([SongPart.play]) is heard together
+     * with its part's: it takes the same chords at the same moment.
      */
     fun progressionChords(p: Project, degrees: List<Int>): Map<Int, List<Int>> {
         if (degrees.isEmpty()) return emptyMap()
         val n = degrees.size
         var at = 0
         val out = LinkedHashMap<Int, List<Int>>()
-        for (scene in songScenes(p)) {
+        val starts = HashMap<Int, Int>()
+        for (scene in if (p.song.isEmpty()) listOf(p.scene) else p.song.map { it.scene }.distinct().filter { it in p.allScenes.indices }) {
             val bars = bars(p, scene).coerceAtLeast(1)
+            starts[scene] = if (bars >= n) 0 else at
             if (bars >= n) {
                 out[scene] = degrees
                 at = 0
@@ -193,6 +515,12 @@ object ChordTrack {
                 out[scene] = List(bars) { degrees[(at + it) % n] }
                 at = (at + bars) % n
             }
+        }
+        for (part in p.song) for ((key, scene) in part.play) {
+            if (scene in out || !plays(p, part, key, scene, following = false)) continue
+            val from = (starts[part.scene] ?: 0) + hostBar(part, key)
+            val bars = bars(p, scene)
+            out[scene] = List(bars) { degrees[Math.floorMod(from + it, n)] }
         }
         return out
     }
@@ -213,7 +541,7 @@ object ChordTrack {
      */
     fun reharmonized(p: Project, clip: NoteClip, sceneSteps: Int, old: List<Int>, new: List<Int>): NoteClip {
         if (clip.notes.isEmpty() || clip.ticks <= 0 || old.isEmpty() || new.isEmpty()) return clip
-        val barTicks = p.stepsPerBar * NoteClip.TICKS_PER_STEP
+        val barTicks = barTicks(p)
         val sceneTicks = sceneSteps * NoteClip.TICKS_PER_STEP
         fun stepsAt(tick: Int): Int {
             val bar = (tick / barTicks).coerceAtLeast(0)
@@ -222,7 +550,7 @@ object ChordTrack {
         val passes = ((sceneTicks + clip.ticks - 1) / clip.ticks).coerceAtLeast(1)
         val uniform = passes == 1 || clip.notes.all { n -> (1 until passes).all { r -> stepsAt(r * clip.ticks + n.start) == stepsAt(n.start) } }
         // Written out only when every copy fits (the notes past MAX_NOTES would be lost).
-        val canWriteOut = sceneSteps % 16 == 0 && sceneSteps <= NoteClip.MAX_STEPS && clip.ticks * passes <= NoteClip.MAX_STEPS * NoteClip.TICKS_PER_STEP &&
+        val canWriteOut = NoteClip.loopSteps(sceneSteps) == sceneSteps && clip.ticks * passes <= NoteClip.MAX_STEPS * NoteClip.TICKS_PER_STEP &&
             clip.notes.size * passes + clip.hidden.count { it.start >= sceneTicks } <= NoteClip.MAX_NOTES
         val base = if (uniform || !canWriteOut) clip else clip.copy(
             steps = sceneSteps,
@@ -242,6 +570,46 @@ object ChordTrack {
         // Hidden notes move too, so they come back in the new chords when the loop grows again.
         return base.copy(notes = base.notes.map(::move), hidden = base.hidden.map(::move)).sanitized()
     }
+
+    /**
+     * The 808's hits in [drums] (played over [sceneSteps]) moved from chords [old] to [new] (one per
+     * bar) as [reharmonized] moves a bass's notes: strength, slide, roll and timing stay, the pitch
+     * is kept in the pad's two octaves each way. A loop shorter than the scene that would need
+     * different moves on each of its passes is first written out over the scene.
+     */
+    private fun reharmonized808(p: Project, drums: DrumPattern, sceneSteps: Int, old: List<Int>, new: List<Int>): DrumPattern {
+        val index = StudioDrums.LANE_808
+        val lane = drums.lanes.getOrNull(index) ?: return drums
+        val loop = lane.loopSteps(drums.steps)
+        val heard = lane.hits.filterKeys { it < loop }
+        if (heard.isEmpty() || old.isEmpty() || new.isEmpty()) return drums
+        val spb = p.stepsPerBar.coerceAtLeast(1)
+        fun stepsAt(step: Int): Int = (step / spb).let { stepsBetween(old[it % old.size], new[it % new.size]) }
+        val passes = ((sceneSteps + loop - 1) / loop).coerceAtLeast(1)
+        val uniform = heard.keys.all { st -> (1 until passes).all { r -> r * loop + st >= sceneSteps || stepsAt(r * loop + st) == stepsAt(st) } }
+        var base = drums
+        if (!uniform && sceneSteps <= DrumPattern.MAX_STEPS) {
+            val written = (0 until sceneSteps).mapNotNull { st -> heard[st % loop]?.let { st to it } }.toMap() + lane.hits.filterKeys { it >= sceneSteps }
+            // The whole beat grows with it, so its bars show; on its own when that would play hits hidden past the beat's end.
+            val hidden = drums.lanes.withIndex().any { (i, l) -> i != index && l.hits.keys.any { it in drums.steps until sceneSteps } }
+            if (sceneSteps > drums.steps && !hidden) base = base.withLane808(lane.copy(hits = heard)).withSteps(sceneSteps)
+            base = base.withLane808(lane.copy(hits = written)).withLaneLength(index, sceneSteps)
+        }
+        val tune = tune808(p)
+        return base.withLane808(base.lanes[index].let { l ->
+            l.copy(hits = l.hits.mapValues { (st, hit) ->
+                val steps = stepsAt(st)
+                if (steps == 0) return@mapValues hit
+                var pitch = p.harmony.shiftDiatonic(tune + hit.pitch, steps, old[(st / spb) % old.size]) - tune
+                while (pitch > Hit.MAX_PITCH) pitch -= 12
+                while (pitch < -Hit.MAX_PITCH) pitch += 12
+                hit.copy(pitch = pitch)
+            })
+        })
+    }
+
+    private fun DrumPattern.withLane808(lane: DrumLane): DrumPattern =
+        copy(lanes = lanes.toMutableList().also { it[StudioDrums.LANE_808] = lane })
 }
 
 /**
@@ -268,10 +636,9 @@ fun ChordTrack.reharmonizedAcid(p: Project, acid: AcidPattern, sceneSteps: Int, 
         steps = List(AcidPattern.MAX_STEPS) { i -> if (i < sceneSteps) acid.steps[i % length] else AcidStep() },
         locked = (0 until sceneSteps).filter { (it % length) in acid.locked }.toSet(),
     )
-    val n = base.length.coerceIn(1, AcidPattern.MAX_STEPS)
     val h = p.harmony
     val steps = base.steps.mapIndexed { i, st ->
-        if (i >= n) return@mapIndexed st
+        // The steps hidden past the end move too, so they come back in the new chords when the line grows again.
         val moves = movesAt(i)
         if (moves == 0) return@mapIndexed st
         val b = (i / bar).coerceAtLeast(0)

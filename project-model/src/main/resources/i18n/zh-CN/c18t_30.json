@@ -1,1 +1,8 @@
-{}
+{
+  "Stockage plein : libère %d Mo pour le modèle, puis relance.": "存储空间已满：为模型腾出 %d MB，然后再试一次。",
+  "le serveur ne répond pas comme prévu": "服务器没有正常响应",
+  "Échec du téléchargement : %s. Vérifie ta connexion internet, puis relance.": "下载失败：%s。检查网络连接，然后再试一次。",
+  "Tes morceaux sont abîmés et ne s'ouvrent plus : la chanson ne peut pas y aller.": "你的歌曲已损坏，无法再打开：这首歌放不进去。",
+  "Ce morceau est abîmé et ne s'ouvre plus : la chanson ne peut pas y aller.": "这首歌曲已损坏，无法再打开：你的歌放不进去。",
+  "« %s » est prête : touche pour l'ouvrir.": "“%s”已准备好：点击打开。"
+}

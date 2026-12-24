@@ -188,13 +188,18 @@ fun Project.splitSongPart(index: Int, atBar: Int): Project {
     val bars = part.bars
     val (first, second) = if (bars != null) {
         if (atBar !in 1 until bars) return this
-        val carried = partKeys.associateWith { part.fromBars(it) + atBar }.mapValues { it.value.coerceAtMost(SongPart.MAX_FROM) }
+        val carried = (partKeys + passageKey(part)).associateWith { part.fromBars(it) + atBar }.mapValues { it.value.coerceAtMost(SongPart.MAX_FROM) }
         part.copy(bars = atBar) to part.copy(bars = bars - atBar, from = carried)
     } else {
         if (part.repeats < 2) return this
         val sceneBars = (sceneSteps(part.scene) / stepsPerBar).coerceAtLeast(1)
         val cut = Math.round(atBar.toDouble() / sceneBars).toInt().coerceIn(1, part.repeats - 1)
-        part.copy(repeats = cut) to part.copy(repeats = part.repeats - cut)
+        // The scene's tracks start over at each repeat; a passage of the song longer than the scene does not.
+        val passage = passageKey(part).filter { key ->
+            val loop = remix.cell(part.sceneFor(key))?.loopSteps(stepsPerBar) ?: 0
+            loop > 0 && cut * sceneSteps(part.scene) % loop != 0
+        }.associateWith { (part.fromBars(it) + cut * sceneBars).coerceAtMost(SongPart.MAX_FROM) }
+        part.copy(repeats = cut) to part.copy(repeats = part.repeats - cut, from = part.from + passage)
     }
     return copy(song = song.take(index) + first + second + song.drop(index + 1))
 }

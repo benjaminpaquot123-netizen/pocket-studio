@@ -86,8 +86,9 @@ object MidiFile {
             name(project.name)
             meta(0, 0x51, byteArrayOf((tempo shr 16).toByte(), (tempo shr 8).toByte(), tempo.toByte()))
             meta(0, 0x58, byteArrayOf(project.beatsPerBar.toByte(), 2, 24, 8))  // n/4
-            // The swing the notes are written with, for [read]: it cannot be told from hits played late.
-            if (late > 0) meta(0, 0x7F, SWING_MARK + late.toByte())
+            // The swing the notes are written with, even none, for [read]: neither it nor a roll can be
+            // told from the hits of a file played by hand.
+            meta(0, 0x7F, SWING_MARK + late.toByte())
         }
         val program = project.instrument?.takeIf { it.bank < 128 }?.program ?: programOf(project.synthEngine)
         val tracks = listOf(
@@ -305,10 +306,10 @@ object MidiFile {
     // --- Import -----------------------------------------------------------------------------
 
     /**
-     * What a MIDI file holds: its notes (ticks rescaled to ours), its first tempo, if any, and how
-     * late its odd sixteenths are, in ticks, when the file says it ([export]).
+     * What a MIDI file holds: its notes (ticks rescaled to ours), its first tempo, if any, and, in
+     * a file of this app ([export]), how late its odd sixteenths are, in ticks (null: another program's file).
      */
-    data class Content(val notes: List<MidiNote>, val tempoBpm: Double?, val swingTicks: Int = 0)
+    data class Content(val notes: List<MidiNote>, val tempoBpm: Double?, val swingTicks: Int? = null)
 
     /** What comes before the swing in the event only this app writes and reads (0x7D: no maker's number). */
     private val SWING_MARK = byteArrayOf(0x7D) + "PSswing".toByteArray(Charsets.US_ASCII)
@@ -325,7 +326,7 @@ object MidiFile {
         if (division <= 0 || division and 0x8000 != 0) throw IOException(tr("fichier MIDI en SMPTE non pris en charge"))
         val notes = ArrayList<MidiNote>()
         var tempo: Double? = null
-        var swing = 0
+        var swing: Int? = null
         repeat(tracks) {
             if (r.remaining < 8) return@repeat
             val id = r.text(4)
@@ -404,7 +405,8 @@ object MidiFile {
      * and none comes back sooner than in the file. A drum note no pad plays is as if it were not there.
      * The tempo follows the file when it has one.
      */
-    fun importCounted(project: Project, content: Content): Imported {
+    fun importCounted(project: Project, file: Content): Imported {
+        val content = file.swingTicks?.takeIf { it > 0 }?.let { late -> file.copy(notes = file.notes.map { if (it.channel == DRUM_CHANNEL) it else unswung(it, late) }) } ?: file
         val step = NoteClip.TICKS_PER_STEP
         val channels = content.notes.filter { it.channel != DRUM_CHANNEL }.groupBy { it.channel }.toSortedMap()
         // One channel per instrument track: the first channel on the first track, the others on new
@@ -425,10 +427,11 @@ object MidiFile {
         fun originOf(part: List<MidiNote>) = if (part.minOf { it.start } - origin < maxSteps * step) origin else barOf(part)
         val drumFirst = if (drumHits.isEmpty()) 0 else originOf(drumHits)
         val drumSteps = if (drumHits.isEmpty()) 0 else barsOfHits(drumHits, drumFirst, perBar, content.swingTicks) * perBar
-        // The loop holds the start of every note, and its end but for a tail of a beat at most (a slide into the loop's start, a last chord let ring).
+        // The loop holds the start of every note, and its end but for a tail, a beat or
+        // a quarter of the loop (a slide into the loop's start, a last chord let ring).
         fun holds(steps: Int) = steps >= drumSteps && melodic.values.all { part ->
             val first = originOf(part)
-            part.all { it.start - first < steps * step && it.start + it.length - first <= steps * step + PPQ }
+            part.all { it.start - first < steps * step && it.start + it.length - first <= steps * step + maxOf(PPQ, steps * step / 4) }
         }
         // The melodies and the drums, all on the same loop; drums alone may have three bars, five…
         val steps = if (melodic.isEmpty()) drumSteps.coerceIn(DrumPattern.MIN_STEPS, maxSteps) else lengths.firstOrNull(::holds) ?: maxSteps
@@ -473,33 +476,40 @@ object MidiFile {
         return Imported(p.sanitized(), LeftOut(cut, channels.size - melodic.size, padless))
     }
 
+    /** [n] of a file of this app back on the grid: [export] had put its odd sixteenths [late] and squeezed them. */
+    private fun unswung(n: MidiNote, late: Int): MidiNote {
+        val step = NoteClip.TICKS_PER_STEP
+        fun back(t: Int): Int {
+            val into = t % step
+            if (t / step % 2 == 0) return t
+            return t - into + ((into - late).coerceAtLeast(0) * step / (step - late).toDouble()).roundToInt()
+        }
+        val start = back(n.start)
+        return n.copy(start = start, length = (back(n.start + n.length) - start).coerceAtLeast(1))
+    }
+
     /**
-     * Each of the [hits] with its step from [first] on: the nearest, the odd sixteenths being late by
-     * the file's own [swing], but for a roll's hits after its first one, on the step of that one.
+     * Each of the [hits] with its step from [first] on: the nearest. In a file of this app, whose
+     * [swing] is known, the odd sixteenths are late by it, and a roll's hits are on the step of its first one.
      */
-    private fun stepsOfHits(hits: List<MidiNote>, first: Int, swing: Int): List<Pair<MidiNote, Int>> {
+    private fun stepsOfHits(hits: List<MidiNote>, first: Int, swing: Int?): List<Pair<MidiNote, Int>> {
         val step = NoteClip.TICKS_PER_STEP
         fun at(n: MidiNote) = (n.start - first).coerceAtLeast(0)
+        if (swing == null) return hits.map { it to (at(it).toDouble() / step).roundToInt() }
         val last = HashMap<Int, Pair<MidiNote, Int>>()  // by drum: its hit before, and the step it is on
         return hits.sortedBy { it.start }.map { n ->
             val t = at(n)
-            // In a roll: the same drum just before, in the same step. A hit played a hair before the next
-            // step is on that one, unless the swing squeezes the roll there.
-            val roll = last[n.pitch]?.takeIf { (it, _) ->
-                t - at(it) <= ROLL_GAP_TICKS && t / step == at(it) / step && (swing > 0 || step - t % step > HAIR_TICKS)
-            }
-            val s = when {
-                roll != null -> roll.second
-                swing == 0 -> (t.toDouble() / step).roundToInt()
-                else -> (t / step..t / step + 1).minBy { abs(t - it * step - if (it % 2 == 1) swing else 0) }
-            }
+            // In a roll: the same drum just before, in the same step.
+            val roll = last[n.pitch]?.takeIf { (it, _) -> t - at(it) <= ROLL_GAP_TICKS && t / step == at(it) / step }
+            // As near to two steps: the one the swing does not move.
+            val s = roll?.second ?: (t / step..t / step + 1).minWith(compareBy({ abs(t - it * step - if (it % 2 == 1) swing else 0) }, { it % 2 }))
             last[n.pitch] = n to s
             n to s
         }
     }
 
     /** How many bars of [perBar] steps from [first] on hold the [hits]. */
-    private fun barsOfHits(hits: List<MidiNote>, first: Int, perBar: Int, swing: Int): Int {
+    private fun barsOfHits(hits: List<MidiNote>, first: Int, perBar: Int, swing: Int?): Int {
         val step = NoteClip.TICKS_PER_STEP
         // A hit a hair before a bar line is on it, and the loop holds that bar too. The end of a roll
         // or a swung hit, further from the line, belongs to the bar it is in and adds none.

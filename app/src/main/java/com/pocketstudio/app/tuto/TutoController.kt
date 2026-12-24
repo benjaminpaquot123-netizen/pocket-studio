@@ -9,6 +9,8 @@ import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.currentSceneContent
+import com.pocketstudio.model.guide.GuideCardState
+import com.pocketstudio.model.guide.GuideStatus
 import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.sceneLabel
 import com.pocketstudio.model.switchScene
@@ -18,6 +20,7 @@ import com.pocketstudio.model.tuto.TutoChecks
 import com.pocketstudio.model.tuto.TutoCourse
 import com.pocketstudio.model.tuto.TutoExample
 import com.pocketstudio.model.tuto.TutoLevel
+import com.pocketstudio.model.tuto.TutoMemory
 import com.pocketstudio.model.tuto.TutoNeed
 import com.pocketstudio.model.tuto.TutoPlay
 import com.pocketstudio.model.tuto.TutoSound
@@ -284,6 +287,10 @@ class TutoController(
     val goes: SharedFlow<TutoGo> = _goes.asSharedFlow()
 
     private var target: TutoTarget? = null
+    /** C18T-N11, V1-117: whose hits lie on the pads two lines share (kept while the course is open: a restart forgets it). */
+    private var memory = TutoMemory()
+    /** C18T-N11, V1-115: the share made of a song that held nothing: it never ticks the share's step, a new one does. */
+    private var emptyShare: GuideCardState? = null
 
     /** What a listening step with [TutoStep.hearMine] has heard so far ("mine", "example"), by step id. */
     private var heard: Pair<String, Set<String>>? = null
@@ -1219,6 +1226,7 @@ class TutoController(
     private fun show(p: TutoProgress) {
         val course = TutoCourse.of(p.style) ?: return
         target = TutoTarget.of(p.style) ?: return
+        memory = TutoMemory()
         if (!p.active) return
         TutoPadEar.heard = padEar
         save(p, chapters = course.chaptersFor(p.level))
@@ -1240,7 +1248,8 @@ class TutoController(
         val saved = p.copy(current = step.id, done = if (stale) p.done - step.id else p.done)
         store.save(projectId, saved)
         // C18T-29, V1-117: what is ticked and what is being written tell apart two lines of the same cells.
-        target = target?.at(saved.done, step)
+        if (moved && before != null && before.current.id !in saved.done) target?.let { memory = TutoChecks.left(memory, before.current, project.value, it) }
+        target = target?.at(saved.done, step, memory)
         if (moved) {
             skipSaid = null
             arrived = project.value
@@ -1334,18 +1343,29 @@ class TutoController(
         }
     }
 
+    /** C18T-N11, V1-117: whose hits [p] holds, for the looks to come; the dotted cells drawn again when that moves them. */
+    private fun remember(p: Project, u: TutoUi) {
+        val t = target ?: return
+        memory = TutoChecks.looked(memory, p, u.progress.done, u.current, t)
+        target = t.at(u.progress.done, u.current, memory)
+        if (target !== t) showHint(p.drums.steps)
+    }
+
     /**
      * Every step whose detector holds now is ticked (a "changed:…" one only while it is shown); never during « Montre-moi ».
      * False: this look is to be made again ([looks]).
      */
     private suspend fun check(p: Project): Boolean {
+        val share = p.guide.cards[TutoChecks.SHARED_CARD]?.takeIf { it.status == GuideStatus.DONE }
+        if (share != null && TutoChecks.nothingToShare(p)) emptyShare = share
         val u = _ui.value ?: return true
+        if (target == null || u.demo != null || demoJob != null) return true
+        remember(p, u)
         val t = target ?: return true
-        if (u.demo != null || demoJob != null) return true
         val base = base()
         val (seen, need) = withContext(worker) {
             u.chapters.flatMap { it.steps }.filter { s ->
-                s.id !in u.progress.done && (!s.check.startsWith("changed:") || s.id == u.current.id) && TutoPlay.done(s, p, t, base)
+                s.id !in u.progress.done && (!s.check.startsWith("changed:") || s.id == u.current.id) && TutoPlay.done(s, p, t, base) && !(s.check == "shared" && share == emptyShare)
             }.map { it.id }.toSet() to TutoPlay.button(u.current, p, t, base, u.progress.level)
         }
         // The tutorial quit, or « Montre-moi » begun meanwhile (its end asks for a look): nothing to say.

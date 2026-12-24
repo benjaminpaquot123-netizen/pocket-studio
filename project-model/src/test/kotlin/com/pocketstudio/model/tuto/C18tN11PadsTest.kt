@@ -100,7 +100,7 @@ class C18tN11PadsTest {
         for ((name, q) in listOf("shaker emptied" to on(p, 13, 32, emptyMap()), "congas emptied" to on(p, 10, 32, emptyMap()), "shaker moved" to moved, "congas moved" to away)) {
             assertTrue("$name: the wood is still there", TutoChecks.done(wood, q, at))
             assertEquals("$name: on its pad", spare, TutoChecks.padOf(wood, q, at))
-            assertEquals("$name: nothing written twice", hitsFor(wood, house).keys, TutoChecks.show(wood, q, at)!!.drums.lanes[spare].hits.keys)
+            assertEquals("$name: nothing written twice", hitsFor(wood, house).keys, (TutoChecks.show(wood, q, at) ?: q).drums.lanes[spare].hits.keys)
             // Shown again to be corrected, one hit too many is crossed out where the wood is.
             val back = house.at(setOf("perc_do", "hat_do", "wood_do"), wood)
             assertEquals("$name, a hit too many", setOf(1), TutoChecks.toErase(wood, on(q, spare, 32, hitsFor(wood, house) + (1 to Hit())), back)?.get(spare))

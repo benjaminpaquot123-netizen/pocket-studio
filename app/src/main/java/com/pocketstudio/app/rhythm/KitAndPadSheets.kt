@@ -207,7 +207,16 @@ data class PadSheetUi(
     val layers: List<Pair<String, Int>> = emptyList(),
     /** The pad is fitted to the tempo (« calé au tempo »): it plays its fitted copy only, its layers wait. */
     val fitted: Boolean = false,
-)
+    /** The kit's own sound of this pad, as the grid names it (« Kick »). */
+    val origin: String = "",
+    /** The sound on the pad as the list may write it (its full name), beside [name] (C18T-36, V1-243). */
+    val sampleName: String = "",
+) {
+    /** The sound of [sounds] on the pad now, -1 for none of them. */
+    val current: Int
+        get() = if (!hasSample) -1 else sounds.indexOfFirst { it == sampleName }.takeIf { it >= 0 }
+            ?: sounds.indexOfFirst { it == name || it.substringBefore(" · ") == name }
+}
 
 fun padSheetUi(p: Project, lane: Int, sounds: List<String>, alone: Boolean = false, pro: Boolean = false): PadSheetUi {
     val strip = p.mixer.channels.getOrNull(Mixer.padChannel(lane))
@@ -216,6 +225,7 @@ fun padSheetUi(p: Project, lane: Int, sounds: List<String>, alone: Boolean = fal
         lane, padName(p, lane), strip?.volume ?: 0.8f, p.drums.lanes[lane].pan, strip?.mute == true, sample != null, sounds, alone,
         pro = pro, layers = sample?.layers.orEmpty().map { DefaultNames.shownSample(it.name) to it.from },
         fitted = (sample?.fitBeats ?: 0) > 0,
+        origin = padOriginName(p, lane), sampleName = sample?.let { DefaultNames.shownSample(it.name) }.orEmpty(),
     )
 }
 
@@ -282,8 +292,13 @@ fun PadSheetContent(ui: PadSheetUi, actions: PadSheetActions, close: () -> Unit)
         if (ui.alone) Text(tr("Joue en boucle, tout seul : change le son pour comparer."), style = MaterialTheme.typography.bodySmall, color = Neon.Acid)
         Text(tr("Son"), style = MaterialTheme.typography.titleSmall)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), maxItemsInEachRow = if (narrow) 1 else 2) {
-            if (ui.hasSample) SoundTile(tr("Son d'origine"), "pad_sound_origin", Modifier.weight(1f), onClick = actions.origin)
-            ui.sounds.forEachIndexed { i, name -> SoundTile(name, "pad_sound_$i", Modifier.weight(1f), current = name == ui.name || name.substringBefore(" · ") == ui.name) { actions.pickSound(i) } }
+            // C18T-36 (V1-243, V1-244): the sound on the pad is always there and ticked, the kit's own under the name the grid
+            // gives it. A sound that is neither the kit's nor one of the list comes first.
+            val current = ui.current
+            if (ui.hasSample && current < 0) SoundTile(ui.name, "pad_sound_current", Modifier.weight(1f), current = true) {}
+            SoundTile(ui.origin.ifEmpty { tr("Son d'origine") }, "pad_sound_origin", Modifier.weight(1f), current = !ui.hasSample,
+                note = tr("Son d'origine").takeIf { ui.origin.isNotEmpty() }) { if (ui.hasSample) actions.origin() }
+            ui.sounds.forEachIndexed { i, name -> SoundTile(name, "pad_sound_$i", Modifier.weight(1f), current = i == current) { actions.pickSound(i) } }
             OutlinedButton(onClick = actions.more, modifier = Modifier.weight(1f).heightIn(min = 56.dp).testTag("pad_sound_more")) {
                 Icon(Icons.Filled.LibraryMusic, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
@@ -353,7 +368,13 @@ private fun PadLayers(ui: PadSheetUi, actions: PadSheetActions) {
 }
 
 @Composable
-private fun SoundTile(name: String, tag: String, modifier: Modifier, current: Boolean = false, onClick: () -> Unit) {
+private fun SoundTile(name: String, tag: String, modifier: Modifier, current: Boolean = false, note: String? = null, onClick: () -> Unit) {
+    val words: @Composable () -> Unit = {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(name, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            if (note != null) Text(note, style = MaterialTheme.typography.labelSmall, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        }
+    }
     if (current) {
         // Audit ultra round 2, zone 1, n° 6: the sound on the pad now, marked (filled, ✓, said « sur le pad »).
         val said = tr("%s, sur le pad", name)
@@ -364,12 +385,12 @@ private fun SoundTile(name: String, tag: String, modifier: Modifier, current: Bo
         ) {
             Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(4.dp))
-            Text(name, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            words()
         }
         return
     }
     OutlinedButton(onClick = onClick, modifier = modifier.heightIn(min = 56.dp).testTag(tag)) {
-        Text(name, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        words()
     }
 }
 

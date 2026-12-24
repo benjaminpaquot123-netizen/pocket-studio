@@ -51,11 +51,12 @@ fun ShareSongProgress(rhythmVm: RhythmViewModel, wav: Boolean = false, simple: B
         lifecycle.addObserver(watch)
         onDispose { lifecycle.removeObserver(watch) }
     }
+    val again = rememberFileShare(tr("Partager mon morceau"), tr("Refaire l'export")) { rhythmVm.shareSong(rhythmVm.export.value.format) }
     LaunchedEffect(rhythmVm, lifecycle) {
         shareWhileShown(lifecycle, rhythmVm.shareRequests) { files ->
             com.pocketstudio.app.report.AppLog.add("Partage : ${files.size} fichier(s) reçus par la fenêtre de partage")
             // The song is exported: Android's share sheet opens (the Guide's card is ticked once an app is picked, below).
-            val opened = WavExporter.share(context, files, tr("Partager mon morceau"))
+            val opened = again(files)
             if (!opened) com.pocketstudio.app.report.AppLog.add("Partage : le menu de partage d'Android n'a pas pu s'ouvrir")
             if (opened) {
                 // Remix testers (Mehdi): the share ended with no word from the app; the file is said ready, and where its copy is,
@@ -81,6 +82,40 @@ fun ShareSongProgress(rhythmVm: RhythmViewModel, wav: Boolean = false, simple: B
         ShareBilanDialog(said, dismiss = { done = null }, seeFiles = { done = null; files = true }, title = title)
     }
     if (files) MyExportsDialog { files = false }
+}
+
+/** Android's share menu did not open on files that are there: said, never a button that does nothing. */
+internal fun shareMenuFailed(context: android.content.Context) =
+    android.widget.Toast.makeText(context, tr("Le menu de partage n'a pas pu s'ouvrir : réessaie."), android.widget.Toast.LENGTH_LONG).show()
+
+/**
+ * « Partager » on files already made (Mix, the video, the song): Android's share menu titled [title]; true once it is
+ * open. C18-fichiers-39: a file gone from the phone since is said on the screen, with [redoLabel] to make it again
+ * ([redo], given the files asked for); any other failure is said too.
+ */
+@Composable
+internal fun rememberFileShare(title: String, redoLabel: String, redo: (List<java.io.File>) -> Unit): (List<java.io.File>) -> Boolean {
+    val context = LocalContext.current
+    var gone by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<List<java.io.File>?>(null) }
+    gone?.let { files ->
+        ScaledAlertDialog(
+            onDismissRequest = { gone = null },
+            title = { Text(tr("Ce fichier n'est plus là")) },
+            text = {
+                Text(tr("« %s » a été effacé de l'appareil : il n'y a plus rien à envoyer.", (files.firstOrNull { !it.isFile } ?: files.first()).name),
+                    modifier = Modifier.testTag("file_gone"))
+            },
+            confirmButton = { TextButton(onClick = { gone = null; redo(files) }, modifier = Modifier.testTag("file_gone_again")) { Text(redoLabel) } },
+            dismissButton = { TextButton(onClick = { gone = null }) { Text(tr("Fermer")) } },
+        )
+    }
+    return { files ->
+        val opened = WavExporter.share(context, files, title)
+        if (!opened) {
+            if (files.any { !it.isFile }) gone = files else shareMenuFailed(context)
+        }
+        opened
+    }
 }
 
 /**

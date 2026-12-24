@@ -118,25 +118,13 @@ class CutZoomGestureTest {
     }
 
     /**
-     * Review of remix2 (grave): pieces chosen by placing the play head must not all go with « Enlever »: touching 3, 7,
-     * then 5, « Enlever » takes piece 5 (under the head) only, as before A7.
+     * C18-remix-107: « « Enlever » retire les bouts que je vois cochés, et aucun autre. » In place of the review of remix2 (after touches on
+     * 3, 7, then 5, all three shown ticked, only piece 5 went): the three go, and no other.
      */
     @Test
-    fun removeAfterTouchesTakesOnlyThePieceUnderTheHead() {
-        val (m, v, _) = setUp()
-        val count = m.pieces.size
-        val five = m.pieces[5]
-        listOf(3, 7, 5).forEach { piece ->
-            val x = v.x(piece * bar + bar / 2)
-            compose.onNodeWithTag("cut_wave").performTouchInput { click(Offset(x, centerY)) }
-            compose.waitForIdle()
-        }
-        compose.runOnIdle { m.remove() }
-        assertEquals(count - 1, m.pieces.size)
-        assertFalse(five in m.pieces)
-    }
+    fun removeAfterTouchesTakesThePiecesShownTicked() = removeAfterTouchesAnd("nothing")
 
-    /** Review of remix2 (grave, second pass): the same after « Couper ici », « Boucle » or « Couper ici » then « Annuler ». */
+    /** The same after « Couper ici », « Boucle » or « Couper ici » then « Annuler »: what is shown ticked goes, no more. */
     private fun removeAfterTouchesAnd(between: String) {
         val (m, v, _) = setUp()
         listOf(3, 7, 5).forEach { piece ->
@@ -148,22 +136,23 @@ class CutZoomGestureTest {
             when (between) {
                 "cut" -> m.cutHere(m.cursor)
                 "loop" -> m.loop()
-                else -> { m.cutHere(m.cursor); m.undo() }
+                "cut+undo" -> { m.cutHere(m.cursor); m.undo() }
             }
         }
-        val count = m.pieces.size
+        assertTrue("after $between, pieces 3, 5 and 7 are shown ticked: ${m.chosen}", m.chosen.size >= 3)
+        val left = m.pieces.filterIndexed { i, _ -> i !in m.chosen }.map { it.start to it.end }
         compose.runOnIdle { m.remove() }
-        assertEquals("after $between", count - 1, m.pieces.size)
+        assertEquals("after $between", left, m.pieces.map { it.start to it.end })
     }
 
     @Test
-    fun removeAfterTouchesAndACutTakesOnlyThePieceUnderTheHead() = removeAfterTouchesAnd("cut")
+    fun removeAfterTouchesAndACutTakesThePiecesShownTicked() = removeAfterTouchesAnd("cut")
 
     @Test
-    fun removeAfterTouchesAndALoopTakesOnlyThePieceUnderTheHead() = removeAfterTouchesAnd("loop")
+    fun removeAfterTouchesAndALoopTakesThePiecesShownTicked() = removeAfterTouchesAnd("loop")
 
     @Test
-    fun removeAfterTouchesACutAndUndoTakesOnlyThePieceUnderTheHead() = removeAfterTouchesAnd("cut+undo")
+    fun removeAfterTouchesACutAndUndoTakesThePiecesShownTicked() = removeAfterTouchesAnd("cut+undo")
 
     /**
      * Review of remix2 (grave, third pass): touch 3 and 7, leave the cut screen and come back (a new model on what was

@@ -337,14 +337,14 @@ fun Mixer.insertAt(ch: Int, slot: Int): Insert? =
 /**
  * An insert parameter lane only means something for the effect it was drawn on: lanes whose slot
  * holds another effect type than in [before] are dropped (else they would drive the new effect's
- * knobs with the old curve).
+ * knobs with the old curve), and the MIDI knobs learned on that effect with them.
  */
 fun Project.withoutStaleInsertLanes(before: Project): Project {
-    val kept = automation.filter { l ->
-        val t = l.target
+    fun holds(t: AutoTarget) =
         t.kind != AutoTarget.INSERT_PARAM || mixer.insertAt(t.ch, t.slot)?.type == before.mixer.insertAt(t.ch, t.slot)?.type
-    }
-    return if (kept.size == automation.size) this else copy(automation = kept)
+    val kept = automation.filter { holds(it.target) }
+    val knobs = midiMap.filter { holds(it.target) }
+    return if (kept.size == automation.size && knobs.size == midiMap.size) this else copy(automation = kept, midiMap = knobs)
 }
 
 /**

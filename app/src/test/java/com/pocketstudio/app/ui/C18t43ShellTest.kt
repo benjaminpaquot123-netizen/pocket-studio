@@ -166,7 +166,7 @@ class C18t43ShellTest {
         shell.idle(600)
         assertNotNull("a pad is heard alone", h.vm.alone.value)
         val said = shell.textOf("simple_track_drums")
-        assertTrue("the drums' line: $said", "seul" in said && pad.name in said)
+        assertTrue("the drums' line: $said", "Écouté seul : ${pad.name}" in said)
     }
 
     /** V1-160: « J'ouvre la fiche de la batterie : une ligne explique pourquoi on ne peut ni la renommer ni la supprimer. » */
@@ -212,6 +212,22 @@ class C18t43ShellTest {
         tap("delete_take_delete")
         // The take is written first, so that « Annuler » gives it back (C18-morceau-18): the track goes just after.
         assertTrue("then the track goes", shell.reached(10_000) { h.vm.project.value.audioTracks.isEmpty() })
+    }
+
+    /** A take that ends while the question shows takes the question away: nothing records any more. */
+    @Test
+    fun theQuestionGoesWithItsTake() {
+        NativeEngine.sink = BenchEngine()
+        h.start(simple = true, build = edit { session.edit { it.copy(audioTracks = listOf(AudioTrack(0, "Voix"))) } })
+        compose.runOnIdle { h.vm.recordAudio(0) }
+        assertTrue("a take runs", shell.reached(5_000) { h.vm.audioRecording.value != null })
+        sheetOf("audio:0")
+        tap("simple_track_delete")
+        assertTrue("the question", shell.has("delete_take"))
+        compose.runOnIdle { h.vm.stopAudioRecording() }
+        assertTrue("the take ends", shell.reached(10_000) { h.vm.audioRecording.value == null })
+        assertTrue("the question stays, and is false", shell.reached(3_000) { !shell.has("delete_take") })
+        assertEquals(1, h.vm.project.value.audioTracks.size)
     }
 
     @Test

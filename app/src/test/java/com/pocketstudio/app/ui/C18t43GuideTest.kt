@@ -52,6 +52,9 @@ class C18t43GuideTest {
         assertTrue("the card $card", shell.reached(5_000) { shell.has("guide_card_$card") })
     }
 
+    /** Whole on the screen, big enough for a finger (a button scrolled away is still in the tree, with no size left). */
+    private fun inView(tag: String): Boolean = shell.bounds(tag)?.let { it.width > 0f && it.height >= 40f * compose.activity.resources.displayMetrics.density } == true
+
     /** V1-063. */
     @Test
     fun theBubbleLeavesTheMicrophonesButtonsFree() {
@@ -63,8 +66,21 @@ class C18t43GuideTest {
         val bubble = shell.bounds("guide_spot")!!.deflate(1f)
         val under = shell.touchables().filter { it.boundsInRoot.width > 0f && it.boundsInRoot.height > 0f && !inside(it, "guide_spot") && it.boundsInRoot.overlaps(bubble) }
         assertEquals("under the bubble $bubble", emptyList<String>(), under.map(Tour6Shell::name))
-        assertTrue("« Enregistrer » is there", shell.has("audio_record_0"))
-        assertTrue("« Fichier son » is there", shell.has("audio_import_0"))
+        assertTrue("« Enregistrer » is on the screen: ${shell.bounds("audio_record_0")}", inView("audio_record_0"))
+        assertTrue("« Fichier son » is on the screen: ${shell.bounds("audio_import_0")}", inView("audio_import_0"))
+    }
+
+    /** The bubble has its place in the page: gone by the clock, it moved the keys under the finger. It goes with the page. */
+    @Test
+    fun theBubbleWaitsForMeAndGoesWithThePage() {
+        startOn("uk_garage", "arr.yours")
+        openCard("arr.yours")
+        shell.tap("guide_open_voice")
+        assertTrue("the bubble shows", shell.reached(5_000) { shell.has("guide_spot") })
+        shell.idle(12_000)
+        assertTrue("the bubble left by itself, the page moved", shell.has("guide_spot"))
+        shell.tap("tab_simple_Clavier")
+        assertTrue("the bubble stays over another page", shell.reached(3_000) { !shell.has("guide_spot") })
     }
 
     /** V1-169. */

@@ -108,4 +108,24 @@ class C18t43LearnPadsTest {
         send(0x90, 62, 100)
         assertTrue("the MIDI keyboard is mute in Sons, nothing says why", 62 in sink.on)
     }
+
+    /** Sixteen pads learnt yesterday; one touch of a new learning, then the page is left: the sixteen are still there. */
+    @Test
+    fun leavingThePageKeepsThePadsLearntBefore() {
+        midiPage()
+        val knobs = ViewModelProvider(compose.activity)[KnobsViewModel::class.java]
+        val name = midi.state.value.controller!!.name
+        compose.runOnIdle { knobs.setPads(name, (36..51).toList()) }
+        val before = knobs.settings.value.pads[name]
+        org.junit.Assert.assertEquals(16, before?.size)
+        compose.onNodeWithTag("controller_learn_pads").performScrollTo().performClick()
+        compose.waitForIdle()
+        send(0x90, 70, 100)
+        send(0x80, 70, 0)
+        org.junit.Assert.assertEquals("witness: the pad is heard", 1, midi.state.value.learningPads)
+        compose.onNodeWithTag("tab_Sons").performClick()
+        compose.waitForIdle()
+        org.junit.Assert.assertNull("the learning ends", midi.state.value.learningPads)
+        org.junit.Assert.assertEquals("the pads learnt before", before, knobs.settings.value.pads[name])
+    }
 }

@@ -10,6 +10,8 @@ import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
 import com.pocketstudio.model.addAudioTrack
+import com.pocketstudio.model.addTrack
+import com.pocketstudio.model.track
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -82,5 +84,28 @@ class C18t81AccordsEssayesTest {
         vm.placeOnAudioTrack(horn(), "Klaxon")
         waitUntil("the sound never ends") { vm.sampleTask.value !is SampleTask.Busy }
         assertNotNull(vm.project.value.audioTracks.single().clip)
+    }
+
+    /** The same for a sound on its way to the keys of an instrument track. */
+    @Test
+    fun aSoundForTheKeysWhoseTrackIsGoneIsNotPutOnAnotherTrack() {
+        val vm = open(Project().addTrack()!!)
+        vm.selectTrack(1)
+        assertTrue(vm.useAsTrackSound(horn(), "Klaxon"))
+        vm.removeTrack(1)
+        vm.addTrack()
+        assertNotNull("the new track bears the same number", vm.project.value.tracks.firstOrNull { it.id == 1 })
+        waitUntil("the sound never ends") { vm.trackSoundBusy.value != RhythmViewModel.BUSY_TRACK_SOUND }
+        idle(100)
+        assertEquals("the new track keeps its own sound", null, vm.project.value.track(1).sampled.file)
+    }
+
+    @Test
+    fun control_aSoundForTheKeysGoesToItsTrack() {
+        val vm = open(Project().addTrack()!!)
+        vm.selectTrack(1)
+        assertTrue(vm.useAsTrackSound(horn(), "Klaxon"))
+        waitUntil("the sound never ends") { vm.trackSoundBusy.value != RhythmViewModel.BUSY_TRACK_SOUND }
+        assertNotNull(vm.project.value.track(1).sampled.file)
     }
 }

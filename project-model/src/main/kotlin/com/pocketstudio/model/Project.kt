@@ -188,14 +188,14 @@ data class Project(
         plaits = plaits.sanitized(),
         sampled = sampled.sanitized(),
         live = live.sanitized(),
-        synthTrackName = synthTrackName.take(InstrumentTrack.MAX_NAME).ifBlank { "Synthé" },
+        synthTrackName = synthTrackName.takeWhole(InstrumentTrack.MAX_NAME).ifBlank { "Synthé" },
         synthTrackColor = synthTrackColor.coerceIn(0, InstrumentTrack.COLORS - 1),
         tracks = tracks.filter { it.id in 1 until InstrumentTrack.MAX }.distinctBy { it.id }.sortedBy { it.id }.map { it.sanitized() },
         beatsPerBar = beatsPerBar.coerceIn(MIN_BEATS, MAX_BEATS),
         midiMap = MidiMapping.sanitize(midiMap),
         audioTracks = audioTracks.filter { it.id in 0 until AudioTrack.MAX }.distinctBy { it.id }.sortedBy { it.id }.map { a ->
             // The frozen sound of a track that is not there any more is an ordinary audio track.
-            a.sanitized().let { s -> if (s.frozenFrom != null && s.frozenFrom != 0 && tracks.none { it.id == s.frozenFrom }) s.copy(frozenFrom = null, frozenSignature = 0) else s }
+            a.sanitized().let { s -> if (s.frozenFrom != null && s.frozenFrom != 0 && tracks.none { it.id == s.frozenFrom }) s.copy(frozenFrom = null, frozenSignature = 0, frozenContext = null) else s }
         },
         liveQuantum = liveQuantum.takeIf { it in LiveSlots.QUANTA } ?: 1,
         liveFx = liveFx.sanitized(),
@@ -580,7 +580,7 @@ data class PadSample(
         val s = start.finite(0f).coerceIn(0f, 0.999f)
         val e = end.finite(1f).coerceIn(0.001f, 1f)
         return copy(
-            name = name.take(40),
+            name = name.takeWhole(MAX_NAME),
             start = minOf(s, e - 0.001f).coerceAtLeast(0f),
             end = maxOf(e, s + 0.001f).coerceAtMost(1f),
             pitch = pitch.finite(0f).coerceIn(-24f, 24f),
@@ -609,6 +609,8 @@ data class PadSample(
     fun fittedFrames(bpm: Double): Long = Math.round(fitBeats * 60.0 / bpm * 48_000)
 
     companion object {
+        /** A sound's name, at most (C18-rythme-13: long enough for « Son enregistré » and its room, [DefaultNames.KIT_ROOM]). */
+        const val MAX_NAME = 60
         private val SAFE_NAME = Regex("[A-Za-z0-9._-]+")
         const val CHOKE_GROUPS = 4
         val FIT_BEATS = listOf(0, 1, 2, 4, 8, 16, 32)
@@ -649,7 +651,7 @@ data class PadLayer(
          */
         fun cleaned(layers: List<PadLayer>): List<PadLayer> {
             val out = ArrayList<PadLayer>()
-            for (l in layers.filter { it.isSafe }.map { it.copy(name = it.name.take(40), from = it.from.coerceIn(FROM_RANGE)) }.sortedBy { it.from }) {
+            for (l in layers.filter { it.isSafe }.map { it.copy(name = it.name.takeWhole(40), from = it.from.coerceIn(FROM_RANGE)) }.sortedBy { it.from }) {
                 if (out.size >= MAX) break
                 val from = maxOf(l.from, (out.lastOrNull()?.from ?: FROM_RANGE.first - 1) + 1)
                 if (from <= FROM_RANGE.last) out += l.copy(from = from)

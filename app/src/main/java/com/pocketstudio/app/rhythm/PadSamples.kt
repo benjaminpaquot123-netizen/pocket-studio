@@ -42,7 +42,7 @@ class PadSamples(private val dir: File, private val clock: () -> Long = { System
         dir.mkdirs()
         val file = "${UUID.randomUUID().toString().take(12)}.wav"
         FloatWav.write(File(dir, file), pcm)
-        return PadSample(file, name.takeWhole(40)) to prepare(file, pcm, fresh = true)
+        return PadSample(file, name.takeWhole(PadSample.MAX_NAME)) to prepare(file, pcm, fresh = true)
     }
 
     /**
@@ -264,7 +264,7 @@ class PadSamples(private val dir: File, private val clock: () -> Long = { System
 
         /** C18-rythme-93: a file's name without its ending; « v1.2 kick » has none and stays whole. */
         fun nameFrom(displayName: String?): String =
-            displayName?.let { n -> if (n.substringAfterLast('.', "").trim().lowercase(java.util.Locale.ROOT) in SOUND_ENDINGS) n.substringBeforeLast('.') else n }?.takeIf { it.isNotBlank() }?.takeWhole(40) ?: "Son importé"  // shown translated (DefaultNames)
+            displayName?.let { n -> if (n.substringAfterLast('.', "").trim().lowercase(java.util.Locale.ROOT) in SOUND_ENDINGS) n.substringBeforeLast('.') else n }?.takeIf { it.isNotBlank() }?.takeWhole(PadSample.MAX_NAME) ?: "Son importé"  // shown translated (DefaultNames)
 
         fun isSilent(pcm: Pcm) = pcm.data.all { abs(it) < 1e-4f }
     }

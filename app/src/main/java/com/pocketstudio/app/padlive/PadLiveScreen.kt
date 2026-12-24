@@ -1,5 +1,8 @@
 package com.pocketstudio.app.padlive
 
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.relocation.BringIntoViewRequester
 import kotlin.math.abs
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -436,6 +439,14 @@ fun PadLiveScreen(
             )
         } else {
             val helpInBar = side < SIDE_WITH_HELP
+            // V1-094: the red row pinned, what « Plus » opens could be under the fold: the column scrolls to it. The effects
+            // are there at once; under a challenge, its buttons once unfolded.
+            val opened = remember { BringIntoViewRequester() }
+            LaunchedEffect(more) {
+                if (!more) return@LaunchedEffect
+                if (challenged) kotlinx.coroutines.delay(MORE_UNFOLDS_MS) else withFrameNanos {}
+                opened.bringIntoView()
+            }
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 PadLiveBar(ui, actions, record, onPlay, playedHelp = helpInBar)
                 Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -453,8 +464,8 @@ fun PadLiveScreen(
                             // T17-34: lying down, an open challenge comes first (under the pages, its buttons were below the fold).
                             if (challenged) PadLiveTop(ui, actions, more, held)
                             PageRow(ui, actions, onPack)
-                            if (!challenged) PadLiveTop(ui, actions, more, held)
-                            AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, perfSaid = perfLine, undo = askUndo) }
+                            if (!challenged) Box(Modifier.bringIntoViewRequester(opened)) { PadLiveTop(ui, actions, more, held) }
+                            AnimatedVisibility(more, if (challenged) Modifier.bringIntoViewRequester(opened) else Modifier) { MoreRow(ui, actions, party = { party = true }, perfSaid = perfLine, undo = askUndo) }
                             // T17-55: here the line scrolls with the effects (pinned over the red buttons, it hid them).
                             // PADC-01: a third line here (« … » in German from 130 %, in French at 200 %): the column scrolls, no pad moves.
                             if (saysTwoTakes(ui, more)) TwoTakesLine(lines = TWO_TAKES_LINES + 1)
@@ -481,6 +492,9 @@ internal fun padLiveLying(width: androidx.compose.ui.unit.Dp, height: androidx.c
 
 /** Lying down, the controls' column: about a third of the screen. */
 private fun padLiveSidePanel(width: androidx.compose.ui.unit.Dp): androidx.compose.ui.unit.Dp = (width * 0.36f).coerceIn(250.dp, 480.dp)
+
+/** The buttons of « Plus » have unfolded after this. */
+private const val MORE_UNFOLDS_MS = 400L
 
 /** Under it (phones under about 800 dp wide lying down), the red button takes the room of its « ? », whose words go in the bar's « ? ». */
 private val SIDE_WITH_HELP = 280.dp

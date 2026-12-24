@@ -1,5 +1,10 @@
 package com.pocketstudio.app.rhythm
 
+import com.pocketstudio.model.MultiPatch
+import com.pocketstudio.model.LayerSound
+import com.pocketstudio.model.PlaitsPatch
+import com.pocketstudio.model.InstrumentTrack
+import org.junit.Assert.assertEquals
 import android.app.Application
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
@@ -78,5 +83,33 @@ class C18t81ModesTest {
     fun aNewSoundOnAFrozenTrackIsRefusedAndSaid() = saidOfANewSound(true).let {
         assertTrue("said: « $it »", it.contains("Dégeler"))
         assertFalse("a new sound announced: « $it »", it.contains("Essai"))
+    }
+
+    /** Every other way to change a track's sound: refused in the same words, the project left as it was. */
+    @Test
+    fun everyWayToANewSoundIsRefusedOnAFrozenTrack() {
+        val base = Project(song = listOf(SongPart(0))).addTrack("Lead")!!
+        val id = base.tracks.last().id
+        val p = base.withTrack(base.track(id).copy(notes = NoteClip(notes = listOf(Note(0, 24, 60)))))
+        val vm = open(Freeze.frozen(p, id, "a.wav", 4.0, "❄ Lead")!!)
+        vm.selectTrack(id)
+        val doors = mapOf<String, (RhythmViewModel) -> Unit>(
+            "engine" to { it.selectSynthEngine(InstrumentTrack.ENGINE_PLAITS) },
+            "synth knob" to { it.setSynthParam(0, 0.9f) },
+            "model" to { it.setPlaitsModel(5) },
+            "model knob" to { it.setPlaitsParam(0, 0.9f) },
+            "model preset" to { it.applyPlaits(PlaitsPatch(model = 5), "Essai") },
+            "808" to { it.use808(id) },
+            "multi" to { it.useMultiInstrument("pack-x", "Piano", "Piano", id) },
+            "layer" to { it.addLayer(id, LayerSound.multi(MultiPatch("pack-l", "Piano"))) },
+        )
+        for ((name, door) in doors) {
+            pass(100)
+            vm.dismissNotice()
+            val before = vm.project.value
+            door(vm)
+            assertTrue("$name said: « ${vm.notice.value} »", vm.notice.value.orEmpty().contains("Dégeler"))
+            assertEquals(name, before, vm.project.value)
+        }
     }
 }

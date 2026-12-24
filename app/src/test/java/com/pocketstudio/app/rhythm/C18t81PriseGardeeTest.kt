@@ -122,7 +122,7 @@ class C18t81PriseGardeeTest {
         val vm = open(MicEngine(silent), Project())
         val track = vm.micTakeTrack()!!
         vm.recordAudio(track)
-        until("the take never ended by itself: ${vm.sampleTask.value}") { vm.notice.value != null }
+        until("the take never ended by itself: ${vm.sampleTask.value}") { vm.audioRecording.value == null }
         until("what became of the take is never known") {
             !vm.takeSaving.value && (vm.sampleTask.value is SampleTask.Failed || vm.project.value.audioTracks.any { it.clip != null })
         }

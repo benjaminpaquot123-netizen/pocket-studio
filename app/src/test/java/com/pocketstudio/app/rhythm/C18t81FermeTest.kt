@@ -95,7 +95,11 @@ class C18t81FermeTest {
         vm.undo()
         assertEquals("undone", null, vm.project.value.audioTracks.first { it.id == track }.clip)
         vm.flush()
-        pass(500)
+        // The main thread lives on while the project is written, as on the phone: the save ends before the screen closes.
+        repeat(50) {
+            pass(10)
+            Thread.sleep(10)
+        }
         return reopened(track)
     }
 

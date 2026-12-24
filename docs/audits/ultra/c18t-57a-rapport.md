@@ -57,7 +57,7 @@ Dans `docs/decisions/c18t-57a.md`.
 - `anotherPadsSheetDoesNotShowThisPadsRecording` s'arrête avant sa dernière vérification depuis la correction (le micro est déjà arrêté) ; c'est `anotherPadsSheetDoesNotShowATakeStillEnding` qui tient le point.
 
 ## Non pris (hors de mes fichiers)
-- V1-150 : `KitAndPadSheets.kt` 271 et 276, `Console.kt` 551 à 565, `DefaultNames.kt`.
+- V1-150 reste ouvert pour : `KitAndPadSheets.kt` 271 et 276, `Console.kt` 551 à 565, `DefaultNames.kt`.
 - `PlaybackService.SOUND_TAKEN` à rendre `internal`, pour retirer la copie de `AppRoot.kt`.
 - Clés orphelines : aucune de ce lot. Une clé neuve, dans `c18t_57.json` (14 langues), utilisée par `AppRoot.kt`.
 
@@ -89,9 +89,9 @@ chemin: Studio, lecture arrêtée par un appel | test: C18t57aAppRootTest#aCallT
 chemin: Partager, « Mes exports », écoute d'un fichier | test: C18t57aAppRootTest#aFileHeardInMyExportsIsNotACall
 chemin: « Générer », écoute d'un son (précaution) | test: C18t57aAppRootTest#aGeneratedSoundHeardIsNotACall
 chemin: « Mes projets », ouverts après une écoute ratée ailleurs | test: C18t57aAppRootTest#anOldFailedPreviewIsNotSaidOnOpeningMyProjects
-corrige: V1-053 | gravité: gêne
-corrige: C18-morceau-28 | gravité: gêne
-corrige: C18-morceau-29 | gravité: gêne
-corrige: C18-remix-132 | gravité: gêne
-corrige: C18-live-119 | gravité: gêne
-corrige: V1-150 | gravité: détail
+corrige: V1-053 | gravité: moyen
+corrige: C18-morceau-28 | gravité: moyen
+corrige: C18-morceau-29 | gravité: moyen
+corrige: C18-remix-132 | gravité: moyen
+corrige: C18-live-119 | gravité: moyen
+corrige: V1-150 | gravité: moyen

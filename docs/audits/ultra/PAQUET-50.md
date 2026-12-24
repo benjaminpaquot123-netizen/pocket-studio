@@ -337,3 +337,11 @@ Aucun rapport n'a été refusé pour une ligne « chemin: ».
 - Voisins hors du train libérés : 57a (0b83f7992c) a pris 33 et n2 ; n4, n8 et n10 ont pris 74 et n2. 76a (c77df5b2cb) et n3 (4786426570) ont reçu 68 et 69 de ma main, avec l'accord du chef, sans conflit ; 74 n'y entrait pas proprement (`PadLiveScreen.kt`), il n'y est donc pas.
 - Décrochés : 53, avec 22, 45 et 81 qui le contiennent.
 - Essai à blanc de la réunion (presque tous les lots, les sept corrections de ROUGES-50, la purge) : tout compile, les 248 filtres de tests, les classes de garde et la partie 1 des contrôles rapides sont verts. Ce n'est qu'un essai : les morceaux restent à jouer.
+
+### Suite du journal (portes 31 et 32)
+- Porte 31 : 55, 34 et 66 entrés (3c8048a610), en 1 h 35 environ. Cause : pour chaque fichier arrivé après la relecture, le contrôle recalcule les bases communes du lot et du paquet (jusqu'à 14 bases, 3 000 fichiers). Remède sans rien enlever au contrôle : le lot prend la tête du paquet, puis une vraie relecture neuve.
+- Relus ainsi à neuf, 0 bloquant et 0 grave chacun : 26, 50, n2, 78, 44, 43, 37, 27, 80, n1 et 33. Aucun test joué par ces relectures.
+- Porte 32 : 37, 27 et 80 entrés (34e84b6731), en 3 minutes environ. 55, 34 et 66 étaient entrés entre la tête relue et la tête présentée de 37, 27 et 80 : seule la fusion, propre, a été vérifiée.
+- **74 sort de la file : 1 grave.** « Recaler » ne fait rien sur une boucle étirée alors que l'écran demande d'y toucher (`AudioTracksScreen.kt`, `offTempo`, contre `realignTake`). Le chef confirme ; son auteur répare. 43 et 44 ne contiennent pas 74.
+- Voisins hors du train, remesurés avec les têtes neuves de 43, 44, 78, n2, 50 et 26 : aucun refus, 74, 22 et 81 restés ouverts compris.
+- Remarques à trier après le train : 27, un nom finissant par un nombre allume le renommage et « Refaire l'export » perd le nom tapé ; 80, après ↶ puis ↷ d'une piste ajoutée, « Garder » n'a plus ce qui y avait été joué ; 33, un téléchargement relancé qui échoue à l'identique reste armé ; n1, une prise décalée au départ doux sort plus faible pendant 5 ms.

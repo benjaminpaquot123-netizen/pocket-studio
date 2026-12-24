@@ -1,1 +1,5 @@
-{}
+{
+  "▶ joue la musique du projet et la première ligne de la page qui a une boucle.": "▶ 播放项目的音乐和本页第一个有循环的行。",
+  "▶ : lance la musique du projet et, s'il n'y a pas de pads allumés, la première ligne qui a une boucle. ■ arrête tout.": "▶：播放项目的音乐；如果没有打击垫在响，还会启动第一个有循环的行。■ 停止全部。",
+  "Le pack %s ne s'est pas chargé. Choisis-le encore pour réessayer.": "%s 音色包没有加载成功。请再选一次重试。"
+}

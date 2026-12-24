@@ -150,7 +150,6 @@ class AutoKnobs(private val host: KnobHost, settings: KnobSettings = KnobSetting
     fun control(cc: Int, value: Int, device: String, channel: Int = 0): Boolean {
         this.device = device
         flash = null
-        if (!settings.enabled) return false
         learning?.let { slot ->
             learning = null
             settings = settings.withKnob(device, slot, cc)
@@ -168,6 +167,8 @@ class AutoKnobs(private val host: KnobHost, settings: KnobSettings = KnobSetting
             flash = tr("Appris : CC %d", cc)
             return true
         }
+        // C18-notes-19: « Apprendre » hears a control even with the automatic knobs off.
+        if (!settings.enabled) return false
         val (control, next) = Controllers.controlOf(cc, channel, device, active, settings) ?: return false
         settings = next
         return when (control) {
@@ -322,12 +323,18 @@ fun rhythmKnobHost(vm: RhythmViewModel): KnobHost = object : KnobHost {
         val playing = vm.transport.value.playing
         return when (a) {
             is ControllerAction.TogglePlay -> {
+                // C18-live-33: on Pad Live, what its own ▶ / ■ does.
+                if (vm.padLive.shown) return if (vm.padLive.playOrStop()) tr("Arrêt") else tr("Lecture")
                 // ▶ on the Live page plays what the grid shows (the scene), as its own ▶.
                 if (a.live && !playing) vm.launchRow(p.scene) else vm.togglePlay()
                 if (playing) tr("Arrêt") else tr("Lecture")
             }
-            ControllerAction.Stop -> if (playing) { vm.togglePlay(); tr("Arrêt") } else null
-            ControllerAction.Record -> { vm.togglePerformance(); tr("Enregistrer") }
+            ControllerAction.Stop -> if (vm.padLive.shown) { if (vm.padLive.stop()) tr("Arrêt") else null } else if (playing) { vm.togglePlay(); tr("Arrêt") } else null
+            ControllerAction.Record -> {
+                // C18-live-32: on Pad Live, what its own ● does.
+                if (vm.padLive.shown) vm.padLive.record { vm.togglePerformance() } else vm.togglePerformance()
+                tr("Enregistrer")
+            }
             is ControllerAction.Tempo -> {
                 vm.nudgeTempo(a.delta)
                 tr("Tempo %d", Math.round(vm.project.value.tempoBpm).toInt())

@@ -30,12 +30,12 @@ Notes seulement, jamais fusionnées. « PRÊT » = `pre-vol.sh c18t NN` sur la t
 | 59 | 28ea5cbb21b0b5e9a042985709a7a6513b60f3cf | PRÊT |
 | 61 | 57f587ceefad2e2d25a6ddbcb02127f5e560d053 | PRÊT |
 | 36 | 787eb2bc9cbf6eaa231d8b3f4b699ee00b37518b | PRÊT |
+| 48 | b42d52877081e4f3c9e0757cd952cd048aee42f7 | PRÊT (contre eff2db58a8) |
+| 60 | 716f4107a6cb5d0432f99a4043f13a807f2d6dcb | PRÊT (contre eff2db58a8, 21 entré) |
+| 62 | 5307cea831a858377ea6962beaaa094a5406712c | PRÊT (contre eff2db58a8, 21 entré) |
 | 58 | 565eba5ea9bcbfc9fa10895c25489b776adc8d35 | entré dans le paquet 50 (cf10aa58b5) |
-| 60 | 716f4107a6cb5d0432f99a4043f13a807f2d6dcb | RECALÉ, ordre : après 21 (`c18t_10.json`), puis 26 (`c18t_06.json`) |
-| 62 | 5307cea831a858377ea6962beaaa094a5406712c | RECALÉ, ordre : après 21, puis 26 |
-| 33 | 169683afecab0f0658cc795c4b4ad0b884a92fe4 | RECALÉ : `RemixScreen.kt` partagé avec 57a, lot en vol |
-| 48 | a3018bc78c2e72df39337d7c108e255500d4cd53 | RECALÉ : siège b, 3 graves, origine en cours de preuve ; pas de ligne « controle: » |
-| 53 | af000d4551fa0cbb99f325d8fe51dc77c1116bc0 | RECALÉ : ligne « controle: » ; self-test en file, sièges ensuite ; contient le lot 48 |
+| 33 | 169683afecab0f0658cc795c4b4ad0b884a92fe4 | RECALÉ : `RemixScreen.kt` partagé avec 57a, lot en vol ; empilé sur 48, 51, 55, 72, 75, 80, à faire entrer avant |
+| 53 | 6b6473f69e47a569b76d42666c4cc3f01d29397a | RECALÉ : siège c53/b, chapitre 2 bloqué, 1 bloquant neuf apporté par V1-256. Aussi : conflit `PadLiveScreen.kt`, fichier partagé avec 11, lots empilés pas encore entrés |
 
 ## Notes
 
@@ -55,4 +55,15 @@ Notes seulement, jamais fusionnées. « PRÊT » = `pre-vol.sh c18t NN` sur la t
   1. chapitre 1 : la consigne demande 120 BPM et refuse 120 ; 130 est accepté. Cause lue : `tutos/acid_house.json:26` dit 120, `StyleRecipes.kt` donne 130 à « acid_house ». Les deux fichiers sont identiques dans le paquet 50 sans le lot 48 ;
   2. chapitre 2 : « Montre-moi » pose les 13 notes de la 303 puis les efface, 4 fois sur 4 ;
   3. chapitre 2 : « Écris-moi une ligne », entouré par le tuto, écrit une ligne aussitôt refusée.
-  Le lot 48 déplace ce bouton (`AcidScreen.kt`) : pour 2 et 3, un siège témoin rejoue le même tuto sur 2d6182eeff, sans le lot 48. Tant qu'il n'a pas parlé, l'origine n'est pas prouvée.
+  Origine : les trois existaient sans le lot. Un siège témoin, débutant neuf sans indice, a rejoué le même tuto sur 2d6182eeff (sans le lot 48, self-test 341 verts, 0 rouge) : il retrouve 1 et 2 ; pour 3, son écran 45 montre le même refus après le même bouton, sans que son rapport le compte comme défaut. Lignes « controle: » : 0 bloqué, 0 grave neuf. Balayage du robot : 0 grave.
+- 53 (code af000d4551) : self-test vert (343 verts, 0 rouge), balayage 0 grave. Siège a (Boom bap) : « Bravo », 0 bloqué, 0 grave. Siège b (Acid house) : **chapitre 2 bloqué, tuto non fini**.
+  - **Neuf (V1-256, `TutoChecks.acidMatches`)** : une note de trop sur une case à laisser vide retient l'étape (« cases à vider : 5 10 »), et le débutant ne trouve pas comment vider une case (13 touches, jamais « – »). Le siège 48/b, sans ce lot, finit l'étape avec une note sur la case 5. Le balayage du robot ne voit pas ce blocage.
+  - Antérieurs : le tempo, « Montre-moi » qui s'efface, « Écris-moi une ligne » refusée.
+
+## À réparer (pour ROUGES-50 ou un lot neuf)
+
+1. Bloquant, lot 53 : dire ou permettre de vider une case de la 303 pendant le tuto (par exemple, toucher une case en trop la vide), puis rejouer le siège c53/b.
+2. Grave, déjà dans l'appli : tempo d'Acid house, 120 dans `tutos/acid_house.json:26`, 130 dans `StyleRecipes.kt:448`.
+3. Grave, déjà dans l'appli : « Montre-moi » dit « y écrit la ligne » et l'efface.
+4. Grave, déjà dans l'appli : « Je le fais » entoure « Écris-moi une ligne », dont la ligne est refusée.
+5. Moyen, vu par c36/a, c36/b et c53/a : chapitre 12 du Boom bap, « Accords » redemandé après avoir été baissé.

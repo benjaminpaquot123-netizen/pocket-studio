@@ -262,10 +262,14 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         val users = LinkedHashMap<String, MutableList<String>>()
         fun scan(from: ProjectStore, trashed: Boolean) = from.list().forEach { id ->
             val p = runCatching { from.load(id) }.getOrNull()
-            val now = if (p != null) listOfNotNull(p.remix.setId) else rawSetIds(from.folder(id), ProjectStore.MAIN, ProjectStore.BACKUP)
-            val sets = now.toSet() + rawSetIds(from.folder(id), ProjectStore.OPENING)
-            val name = (p?.name ?: tr("Projet illisible")) + if (trashed) tr(" (corbeille)") else ""
-            sets.forEach { users.getOrPut(it) { mutableListOf() } += name }
+            val now = if (p != null) setOfNotNull(p.remix.setId) else rawSetIds(from.folder(id), ProjectStore.MAIN, ProjectStore.BACKUP)
+            val bin = if (trashed) tr(" (corbeille)") else ""
+            val name = p?.name ?: tr("Projet illisible")
+            now.forEach { users.getOrPut(it) { mutableListOf() } += name + bin }
+            // Named as its line of « Mes projets »: the song as it is has nothing left to take out.
+            (rawSetIds(from.folder(id), ProjectStore.OPENING) - now).forEach {
+                users.getOrPut(it) { mutableListOf() } += "${DefaultNames.shown(name)} (${tr("Copie d'avant la dernière séance")})$bin"
+            }
         }
         scan(store, trashed = false)
         scan(ProjectStore(trash), trashed = true)

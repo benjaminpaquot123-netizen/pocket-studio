@@ -39,6 +39,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -85,10 +86,11 @@ class WelcomeActions(
 /**
  * The first launch: one welcome line and three big choices (the guided song, a demo to listen
  * to, an empty project) instead of pages of text. Shown while [show]; once a demo is chosen and
- * opened (the activity rebuilds), a short dialog offers to play it ([playDemo]).
+ * opened (the activity rebuilds), a short dialog offers to play it ([playDemo]). [refused] goes up each
+ * time the project asked for could not be made (a full phone): the cards answer again (C18-tuto-10).
  */
 @Composable
-fun FirstLaunch(show: Boolean, actions: WelcomeActions, playDemo: () -> Unit, simple: Boolean = false, inline: Boolean = false) {
+fun FirstLaunch(show: Boolean, actions: WelcomeActions, playDemo: () -> Unit, simple: Boolean = false, inline: Boolean = false, refused: Int = 0) {
     // Kept through the rebuild that opening the demo does.
     var demoReady by rememberSaveable(key = "demo_ready") { mutableStateOf(false) }
     // A project is being opened (the activity rebuilds then): the choices stay until it is.
@@ -96,6 +98,7 @@ fun FirstLaunch(show: Boolean, actions: WelcomeActions, playDemo: () -> Unit, si
     // Owner (2026-10-29): each way to start (but « Plus tard ») asks « Simple ou Pro ? » first; its
     // Retour comes back to the choices. The way touched waits here (kept through a rotation).
     var asking by rememberSaveable(key = "welcome_asking") { mutableStateOf<String?>(null) }
+    LaunchedEffect(refused) { if (refused > 0) { leaving = false; demoReady = false } }
     if (show || leaving) {
         val dismiss = { if (asking != null) asking = null else { leaving = false; demoReady = false; actions.later() } }
         // [inline]: drawn in the app's own window, over the studio, as « Que veux-tu faire ? » is (Benjamin's video,

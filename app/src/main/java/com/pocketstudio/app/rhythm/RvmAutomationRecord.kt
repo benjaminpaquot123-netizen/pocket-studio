@@ -54,6 +54,7 @@ internal fun RhythmViewModel.toggleAutomationRecordBody() {
 /** [target] moved to [value] by hand, [was] the project just before the move. */
 internal fun RhythmViewModel.recordAutomation(target: AutoTarget, value: Float, was: Project? = curveMemory.before) {
     if (!_automationRecord.value || !_transport.value.playing || !NativeEngine.isAvailable || !target.isValid) return
+    if (curvesHidden(target)) return
     gestureOn = true
     curveMemory.was = was
     try {
@@ -64,10 +65,13 @@ internal fun RhythmViewModel.recordAutomation(target: AutoTarget, value: Float, 
     }
 }
 
+/** The Mode simple shows neither the curves nor their « Enregistrer », left on in the Mode Pro: only the 303's own take writes some (C18-rythme-297). */
+private fun RhythmViewModel.curvesHidden(target: AutoTarget): Boolean =
+    simpleMode() && !(target.kind == AutoTarget.ACID && _noteTake.value?.source == com.pocketstudio.app.record.TakeSource.ACID)
 
 /** A setting that takes no curve (Plaits' model) moved while « Enregistrer » is on: said, not left unwritten in silence. */
 internal fun RhythmViewModel.sayNotRecorded() {
-    if (_automationRecord.value && _transport.value.playing) sayOnce(tr("Ce réglage ne s'enregistre pas sur une courbe."))
+    if (_automationRecord.value && _transport.value.playing && !simpleMode()) sayOnce(tr("Ce réglage ne s'enregistre pas sur une courbe."))
 }
 
 /** Said at a gesture's first move, not again at each of them. */

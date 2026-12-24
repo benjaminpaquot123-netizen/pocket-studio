@@ -10,6 +10,7 @@ import com.pocketstudio.app.projects.CurrentProject
 import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.DrumPattern
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
 import org.junit.After
@@ -134,6 +135,25 @@ class C18t87PadsTest {
         val said = (vm.sampleTask.value as? SampleTask.Failed)?.message.orEmpty()
         assertFalse("65 Mo said: $said", said.contains("256 Mo"))
         assertTrue("the sound and the 64 Mo said: $said", said.contains("Ambiance") && said.contains("64 Mo"))
+    }
+
+    /** A signature tried, the loop grown, the pad emptied: neither the length nor the signature brings its hits back; the other pads keep theirs. */
+    @Test
+    fun aPadEmptiedStaysEmptyWhenTheOldMetreComesBack() {
+        fun hits(vm: RhythmViewModel, lane: Int) = vm.project.value.drums.lanes[lane].hits.keys
+        for (shortened in listOf(true, false)) {
+            val drums = DrumPattern(steps = 16).toggle(0, 0).toggle(0, 13).toggle(1, 4).toggle(1, 14)
+            val vm = open(Project(name = MARK, drums = drums))
+            vm.setBeatsPerBar(3)
+            vm.setDrumBars(2)
+            vm.selectPad(0)
+            vm.clearPad()
+            assertEquals("control: the pad is empty", emptySet<Int>(), hits(vm, 0))
+            if (shortened) vm.setDrumBars(1)
+            vm.setBeatsPerBar(4)
+            assertEquals("the pad emptied plays again (shortened: $shortened)", emptySet<Int>(), hits(vm, 0))
+            assertTrue("the other pad lost its hits (shortened: $shortened): ${hits(vm, 1)}", hits(vm, 1).containsAll(setOf(4, 14)))
+        }
     }
 
     private companion object {

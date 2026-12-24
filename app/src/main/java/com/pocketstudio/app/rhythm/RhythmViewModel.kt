@@ -618,6 +618,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** True when the app opened on no project because the last one crashed it twice as it opened. */
     val rescued: Boolean get() = opened.rescued
 
+    internal val curveMemory = CurveMemory()
     val session: ProjectSession = ProjectSession(
         id = projectId,
         initial = opened.project,
@@ -627,7 +628,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // Lot 1: no project open (the last one deleted): a blank one in memory, never written.
         // REV-L680: nor over a project that could be neither read nor moved aside.
         persist = opened.writable && !com.pocketstudio.app.projects.CurrentProject.isNone(projectId),
-    ).apply { beforeChange = { endTutoDemoShown() } }
+    ).apply { beforeChange = { endTutoDemoShown(); curveMemory.seen(session.project.value) } }
     val project: StateFlow<Project> = session.project
 
     /**

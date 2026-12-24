@@ -21,6 +21,7 @@ internal fun RhythmViewModel.setMacros(ch: Int, values: Map<Int, Float>, key: St
     project.value.mixer.channels.getOrNull(ch)?.let { c ->
         values.forEach { (m, v) -> takeGesture(AutoTarget.macro(ch, m), v.coerceIn(0f, 1f), c.macros.getOrElse(m) { 0f }) }
     }
+    val was = project.value
     session.edit(key) { p ->
         val channels = p.mixer.channels.toMutableList()
         channels[ch] = channels[ch].let { c -> c.copy(macros = Macros.sanitized(c.macros.mapIndexed { m, old -> values[m] ?: old })) }
@@ -28,5 +29,5 @@ internal fun RhythmViewModel.setMacros(ch: Int, values: Map<Int, Float>, key: St
     }
     if (NativeEngine.isAvailable) values.keys.forEach { m -> NativeEngine.setMacro(ch, m, project.value.mixer.channels[ch].macros[m]) }
     routePad(ch)
-    values.forEach { (m, v) -> recordAutomation(AutoTarget.macro(ch, m), v.coerceIn(0f, 1f)) }
+    values.forEach { (m, v) -> recordAutomation(AutoTarget.macro(ch, m), v.coerceIn(0f, 1f), was) }
 }

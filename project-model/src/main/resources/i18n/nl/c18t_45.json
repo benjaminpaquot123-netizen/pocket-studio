@@ -1,1 +1,8 @@
-{}
+{
+  "Une partie en plusieurs bouts s'ouvre d'abord : touche ensuite un bout.": "Een deel in meerdere stukken klapt eerst open: tik daarna op een stuk.",
+  "− et + : la partie joue plus ou moins de fois, ou de mesures. Un bouton gris ne peut pas aller plus loin : par exemple, la partie joue déjà une seule fois.": "− en + : het deel speelt vaker of minder vaak, of meer of minder maten. Een grijze knop kan niet verder: het deel speelt bijvoorbeeld al maar één keer.",
+  "Toucher un drapeau de partie : sa feuille s'ouvre.": "Tik op de vlag van een deel: zijn blad gaat open.",
+  "%s seulement": "Alleen %s",
+  "Elle ne dure qu'une mesure : rallonge-la d'abord.": "Het duurt maar één maat: maak het eerst langer.",
+  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "Het speelt maar één keer. Voeg een keer toe en splits het dan."
+}

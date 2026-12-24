@@ -1,1 +1,8 @@
-{}
+{
+  "Une partie en plusieurs bouts s'ouvre d'abord : touche ensuite un bout.": "Bagian dengan beberapa potongan terbuka dulu: lalu sentuh satu potongan.",
+  "− et + : la partie joue plus ou moins de fois, ou de mesures. Un bouton gris ne peut pas aller plus loin : par exemple, la partie joue déjà une seule fois.": "− dan + : bagian dimainkan lebih atau kurang banyak kali, atau birama. Tombol abu-abu tidak bisa lebih jauh: misalnya, bagian itu memang hanya dimainkan sekali.",
+  "Toucher un drapeau de partie : sa feuille s'ouvre.": "Sentuh bendera bagian: lembarnya terbuka.",
+  "%s seulement": "Hanya %s",
+  "Elle ne dure qu'une mesure : rallonge-la d'abord.": "Panjangnya cuma satu birama: panjangkan dulu.",
+  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "Bagian ini hanya dimainkan sekali. Tambah satu kali, lalu belah."
+}

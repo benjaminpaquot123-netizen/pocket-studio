@@ -1,1 +1,8 @@
-{}
+{
+  "Une partie en plusieurs bouts s'ouvre d'abord : touche ensuite un bout.": "由多个片段组成的段落会先展开：再点一个片段。",
+  "− et + : la partie joue plus ou moins de fois, ou de mesures. Un bouton gris ne peut pas aller plus loin : par exemple, la partie joue déjà une seule fois.": "− 和 + ：增减段落的播放次数或小节数。灰色按钮不能再调了：例如，段落已经只播放一次。",
+  "Toucher un drapeau de partie : sa feuille s'ouvre.": "点段落的旗标：打开它的面板。",
+  "%s seulement": "仅 %s",
+  "Elle ne dure qu'une mesure : rallonge-la d'abord.": "它只有一个小节：先把它加长。",
+  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "它只播放一次。先加一次，再切开。"
+}

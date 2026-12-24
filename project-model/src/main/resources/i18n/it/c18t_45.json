@@ -1,1 +1,8 @@
-{}
+{
+  "Une partie en plusieurs bouts s'ouvre d'abord : touche ensuite un bout.": "Una parte in più pezzi prima si apre: poi tocca un pezzo.",
+  "− et + : la partie joue plus ou moins de fois, ou de mesures. Un bouton gris ne peut pas aller plus loin : par exemple, la partie joue déjà une seule fois.": "− e + : la parte suona più o meno volte, o battute. Un pulsante grigio non può andare oltre: per esempio, la parte suona già una sola volta.",
+  "Toucher un drapeau de partie : sa feuille s'ouvre.": "Tocca la bandierina di una parte: si apre la sua scheda.",
+  "%s seulement": "Solo %s",
+  "Elle ne dure qu'une mesure : rallonge-la d'abord.": "Dura solo una battuta: prima allungala.",
+  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "Suona una sola volta. Aggiungi una volta, poi dividila."
+}

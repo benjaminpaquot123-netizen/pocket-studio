@@ -1,1 +1,8 @@
-{}
+{
+  "Une partie en plusieurs bouts s'ouvre d'abord : touche ensuite un bout.": "Uma parte em vários trechos abre primeiro: depois toque num trecho.",
+  "− et + : la partie joue plus ou moins de fois, ou de mesures. Un bouton gris ne peut pas aller plus loin : par exemple, la partie joue déjà une seule fois.": "− e + : a parte toca mais ou menos vezes, ou compassos. Um botão cinza não pode ir além: por exemplo, a parte já toca uma vez só.",
+  "Toucher un drapeau de partie : sa feuille s'ouvre.": "Toque na bandeira de uma parte: a ficha dela abre.",
+  "%s seulement": "Só %s",
+  "Elle ne dure qu'une mesure : rallonge-la d'abord.": "Ela dura só um compasso: aumente a duração primeiro.",
+  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "Ela toca uma vez só. Adicione uma vez, depois divida."
+}

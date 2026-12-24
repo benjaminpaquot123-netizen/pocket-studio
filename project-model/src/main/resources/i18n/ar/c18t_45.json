@@ -1,1 +1,8 @@
-{}
+{
+  "Une partie en plusieurs bouts s'ouvre d'abord : touche ensuite un bout.": "الجزء المكوّن من عدة قطع يُفتح أولًا: ثم اضغط على قطعة.",
+  "− et + : la partie joue plus ou moins de fois, ou de mesures. Un bouton gris ne peut pas aller plus loin : par exemple, la partie joue déjà une seule fois.": "− و + : يُعزف الجزء مرات أو موازير أكثر أو أقل. الزر الرمادي لا يستطيع المتابعة: مثلًا، الجزء يُعزف مرة واحدة فقط بالفعل.",
+  "Toucher un drapeau de partie : sa feuille s'ouvre.": "اضغط على علَم جزء: تُفتح بطاقته.",
+  "%s seulement": "%s فقط",
+  "Elle ne dure qu'une mesure : rallonge-la d'abord.": "مدته مازورة واحدة فقط: أطِله أولًا.",
+  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "يُعزف مرة واحدة فقط. أضف مرة، ثم قسّمه."
+}

@@ -150,6 +150,7 @@ import com.pocketstudio.model.Remix
 import com.pocketstudio.model.piecesOf
 import com.pocketstudio.model.pieceAt
 import com.pocketstudio.model.remixSecondsPerStep
+import com.pocketstudio.model.remixStepAtTime
 import com.pocketstudio.model.remixTimeAtStep
 import com.pocketstudio.model.clipPreviewInSteps
 import com.pocketstudio.model.i18n.tr
@@ -777,7 +778,8 @@ private fun TimelineClock(ui: TimelineUi, modifier: Modifier) {
     val totalSteps = p.partSpans.lastOrNull()?.end ?: 0
     val total = (totalSteps / 4 * beatSeconds).toInt()
     val songStep by rememberUpdatedState(ui.songStep)
-    val beat by remember { derivedStateOf { songStep().let { if (it < 0) -1 else it / 4 } } }
+    // V1-228: a part looping past the song's end is heard at its place again: the time never passes the length.
+    val beat by remember(totalSteps) { derivedStateOf { stepInSong(songStep(), totalSteps).let { if (it < 0) -1 else it / 4 } } }
     val beatsPerBar = p.beatsPerBar.coerceAtLeast(1)
     Column(modifier.testTag("timeline_clock"), verticalArrangement = Arrangement.Center) {
         Text(
@@ -911,11 +913,12 @@ private fun TimelineHelp(close: () -> Unit) {
         onDismissRequest = close,
         title = { Text(tr("Ligne du temps")) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.testTag("timeline_help_text")) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.verticalScroll(rememberScrollState()).testTag("timeline_help_text")) {
                 listOf(
                     tr("Toucher une case : couper ou remettre la piste dans cette partie."),
                     tr("Deux touches sur une case : l'ouvrir dans son éditeur, sur cette partie."),
                     tr("Toucher le nom d'une piste : changer son son (le kit pour la batterie)."),
+                    tr("Toucher un drapeau de partie : sa feuille s'ouvre."),
                     tr("Appui long sur un drapeau de partie : sa feuille (Fill, Break, Montée…)."),
                     tr("Appui long sur une case : l'ouvrir, changer de partie, répéter, couper, dupliquer."),
                     tr("Toucher la règle : jouer depuis cette partie."),
@@ -1077,6 +1080,20 @@ private fun RulerLabel(text: String, band: Dp) {
     Text(text, style = fitted, color = Neon.TextSecondary, maxLines = 1)
 }
 
+/** V1-047, V1-157: a line under a menu's words, read as well when the item is greyed. */
+@Composable
+private fun MenuNote(text: String, tag: String) {
+    Text(text, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.widthIn(max = 220.dp).padding(bottom = 6.dp).testTag(tag))
+}
+
+/** V1-157: why [part] can't be cut, and what to do ([full]: the song has all its parts); null: nothing to say. */
+private fun whyNoCut(part: SongPart, full: Boolean): String? = when {
+    full -> tr("Le morceau a déjà %d parties : retires-en une pour en ajouter une autre.", SongPart.MAX_PARTS)
+    part.bars != null -> tr("Elle ne dure qu'une mesure : rallonge-la d'abord.").takeIf { part.bars == 1 }
+    part.repeats < 2 -> tr("Elle joue une seule fois. Ajoute une fois, puis coupe.")
+    else -> null
+}
+
 /** A track's header: its colour, its name, M and S (its mixer channel); on one line when [wide] and low. */
 @Composable
 private fun TrackHeader(
@@ -1090,6 +1107,8 @@ private fun TrackHeader(
     val channel = ch?.let { p.mixer.channels.getOrNull(it) }
     val name = if (folder) row.name else DefaultNames.shown(row.name)
     val compact = height < 72.dp && wide
+    // V1-182: a low line of a narrow header: its M and S keep a height that reads, its name takes what is left.
+    val low = height < 72.dp && !wide
     Row(
         Modifier.fillMaxWidth().height(height)
             .background(lerp(colors.header, color, 0.07f))
@@ -1113,7 +1132,7 @@ private fun TrackHeader(
                     (if (folded) "▸ " else "▾ ") + name, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, color = color,
                 )
-                Text(tr("chanson · 4 pistes"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (!low) Text(tr("chanson · 4 pistes"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }) else ({ m ->
             Text(
@@ -1131,13 +1150,13 @@ private fun TrackHeader(
             val stemMix = stem?.let { p.remix.stems.getOrNull(it) }
             if (stem != null && stemMix != null) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    MuteSolo(true, stemMix.mute, Neon.Red, name, "timeline_mute_${row.key}") { actions.toggleStemMute(stem) }
-                    MuteSolo(false, stemMix.solo, Neon.Cyan, name, "timeline_solo_${row.key}") { actions.toggleStemSolo(stem) }
+                    MuteSolo(true, stemMix.mute, Neon.Red, name, "timeline_mute_${row.key}", low) { actions.toggleStemMute(stem) }
+                    MuteSolo(false, stemMix.solo, Neon.Cyan, name, "timeline_solo_${row.key}", low) { actions.toggleStemSolo(stem) }
                 }
             } else if (ch != null && channel != null) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    MuteSolo(true, channel.mute, Neon.Red, name, "timeline_mute_${row.key}") { actions.toggleMute(ch) }
-                    MuteSolo(false, channel.solo, Neon.Cyan, name, "timeline_solo_${row.key}") { actions.toggleSolo(ch) }
+                    MuteSolo(true, channel.mute, Neon.Red, name, "timeline_mute_${row.key}", low) { actions.toggleMute(ch) }
+                    MuteSolo(false, channel.solo, Neon.Cyan, name, "timeline_solo_${row.key}", low) { actions.toggleSolo(ch) }
                 }
             }
         }
@@ -1148,7 +1167,7 @@ private fun TrackHeader(
             }
         } else {
             Column(Modifier.weight(1f).padding(start = 8.dp, end = 4.dp), verticalArrangement = Arrangement.spacedBy(if (height < 72.dp) 2.dp else 6.dp)) {
-                title(Modifier)
+                title(if (low) Modifier.weight(1f, fill = false) else Modifier)
                 buttons()
             }
         }
@@ -1156,9 +1175,9 @@ private fun TrackHeader(
 }
 
 @Composable
-private fun MuteSolo(mute: Boolean, on: Boolean, color: Color, name: String, tag: String, toggle: () -> Unit) {
+private fun MuteSolo(mute: Boolean, on: Boolean, color: Color, name: String, tag: String, low: Boolean, toggle: () -> Unit) {
     // Audit final (20 M5, 22): Compose widens the touch to 48 dp around it; n° 21: icons, never M / S.
-    val size = androidx.compose.ui.unit.DpSize(40.dp, 32.dp)
+    val size = androidx.compose.ui.unit.DpSize(40.dp, if (low) 28.dp else 32.dp)
     if (mute) com.pocketstudio.app.ui.MuteToggle(on, name, tag, color = color, size = size, caption = false, toggle = toggle)
     else com.pocketstudio.app.ui.SoloToggle(on, name, tag, color = color, size = size, caption = false, toggle = toggle)
 }
@@ -1417,6 +1436,21 @@ private fun TimelineRuler(
     }
 }
 
+/** A fade of a stem's piece, in song steps; [rises]: at its start, else at its end. */
+private class StemFade(val from: Float, val to: Float, val rises: Boolean)
+
+/** V1-173: the fades of the track [key]'s pieces, when it is one of the song's stems. */
+private fun stemFades(p: Project, key: String): List<StemFade> {
+    val stem = Remix.stemOfKey(key) ?: return emptyList()
+    fun step(t: Double) = p.remixStepAtTime(t).toFloat()
+    return p.remix.stems.getOrNull(stem)?.clips.orEmpty().flatMap { c ->
+        listOfNotNull(
+            StemFade(step(c.at), step(c.at + c.fadeIn), true).takeIf { c.fadeIn > 0 },
+            StemFade(step(c.end - c.fadeOut), step(c.end), false).takeIf { c.fadeOut > 0 },
+        )
+    }
+}
+
 /**
  * The grid: lines of bars and beats, a clip per part and track (a darker body in its colour, a
  * strip with its name, what it plays drawn small, a divider at each repeat; a muted one dashed),
@@ -1434,6 +1468,7 @@ private fun TimelineGrid(
     val clipLabels = remember(measurer) { LabelCache { measurer.measure(it, clipStyle, maxLines = 1) } }
     // What each track plays in each scene, worked out once per version of the project.
     val previews = remember(p) { HashMap<Pair<Int, String>, ClipPreview>() }
+    val fades = remember(p, ui.rows) { ui.rows.associate { it.key to stemFades(p, it.key) } }
     // The song curves as the engine plays them, a value per point.
     val curves = remember(p.automation, p.songBars, p.beatsPerBar, ui.lanes) {
         ui.lanes.associate { l ->
@@ -1459,19 +1494,28 @@ private fun TimelineGrid(
                 // Its own layer: the playhead moving over it never redraws the clips.
                 .graphicsLayer {}
                 .pointerInput(Unit) {
+                    fun touch(h: TimelineHit) {
+                        when {
+                            // A stem's line: the song in that part (its four stems go together).
+                            h.key != null -> latestActions.togglePartTrack(h.part, if (Remix.stemOfKey(h.key) != null) SongPart.REMIX else h.key)
+                            h.lane != null -> latestActions.openLane(h.lane)
+                        }
+                    }
+                    // C18-morceau-30: where the last two touches began.
+                    var before: Offset? = null
+                    var last: Offset? = null
                     detectTapGestures(
-                        onTap = { at ->
-                            val h = hit(at) ?: return@detectTapGestures
-                            when {
-                                // A stem's line: the song in that part (its four stems go together).
-                                h.key != null -> latestActions.togglePartTrack(h.part, if (Remix.stemOfKey(h.key) != null) SongPart.REMIX else h.key)
-                                h.lane != null -> latestActions.openLane(h.lane)
-                            }
-                        },
+                        onPress = { at -> before = last; last = at },
+                        onTap = { at -> hit(at)?.let(::touch) },
                         // Phase 36 (FL Studio Mobile's gesture): two touches on a clip open it in its editor, on that part.
                         onDoubleTap = { at ->
-                            val h = hit(at) ?: return@detectTapGestures
-                            if (h.key != null) latestActions.openEditor(h.part, h.key)
+                            val h = hit(at)
+                            // C18-morceau-30: two clips touched fast are two touches, each on its own clip.
+                            val first = before?.let(::hit)
+                            if (first?.part != h?.part || first?.key != h?.key || first?.lane != h?.lane) {
+                                first?.let(::touch)
+                                h?.let(::touch)
+                            } else if (h?.key != null) latestActions.openEditor(h.part, h.key)
                         },
                         onLongPress = { at ->
                             val h = hit(at) ?: return@detectTapGestures
@@ -1571,6 +1615,17 @@ private fun TimelineGrid(
                                 drawWave(peaks, row.takeSteps, from, a, bw, stepPx, bodyTop, bodyH, w, ink)
                             } else {
                                 drawRect(ink.copy(alpha = 0.35f), Offset(maxOf(a, 0f), bodyTop + bodyH * 0.42f), Size((minOf(b, w) - maxOf(a, 0f)).coerceAtLeast(0f), bodyH * 0.16f))
+                            }
+                            // V1-173: a fade cut out of the block's body: the sound rises from its start, falls to its end.
+                            fades[row.key]?.forEach { f ->
+                                val x0 = cl + (f.from - sp.start) * stepPx
+                                val x1 = cl + (f.to - sp.start) * stepPx
+                                if (x1 > a && x0 < b) clipRect(left = a, top = bodyTop, right = b, bottom = top + h) {
+                                    val low = Offset(if (f.rises) x0 else x1, top + h)
+                                    val high = Offset(if (f.rises) x1 else x0, bodyTop)
+                                    drawPath(Path().apply { moveTo(low.x, low.y); lineTo(low.x, bodyTop); lineTo(high.x, high.y); close() }, colors.rowA.copy(alpha = 0.75f))
+                                    drawLine(colors.text, low, high, 1.5.dp.toPx())
+                                }
                             }
                             drawRoundRect(lerp(color, Color.White, 0.2f).copy(alpha = 0.55f), Offset(a, top), Size(bw, h), radius, style = Stroke(1.dp.toPx()))
                         }
@@ -1836,7 +1891,13 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
                 )
                 if (!key.startsWith("audio:") && key != SongPart.REMIX) {
                     DropdownMenuItem(
-                        text = { Text(tr("Changer de partie…")) }, leadingIcon = { Icon(Icons.Filled.SwapVert, null) },
+                        // V1-047: only this track plays the part chosen: said before the choice.
+                        text = {
+                            Column {
+                                Text(tr("Changer de partie…"))
+                                if (trackName != null) MenuNote(tr("%s seulement", trackName), "tl_scene_only")
+                            }
+                        }, leadingIcon = { Icon(Icons.Filled.SwapVert, null) },
                         onClick = { picking = key }, modifier = Modifier.testTag("tl_scene"),
                     )
                 }
@@ -1855,7 +1916,12 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
                 )
             }
             DropdownMenuItem(
-                text = { Text(if (cutAt != null) tr("Couper la partie à la mesure %d", songBar + cutAt + 1) else tr("Couper la partie")) },
+                text = {
+                    Column {
+                        Text(if (cutAt != null) tr("Couper la partie à la mesure %d", songBar + cutAt + 1) else tr("Couper la partie"))
+                        if (cutAt == null) whyNoCut(part, full)?.let { MenuNote(it, "tl_split_why") }
+                    }
+                },
                 leadingIcon = { Icon(Icons.Filled.ContentCut, null) }, enabled = cutAt != null,
                 onClick = { close(); if (cutAt != null) actions.splitPart(m.part, cutAt) }, modifier = Modifier.testTag("tl_split"),
             )

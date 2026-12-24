@@ -1,5 +1,12 @@
 package com.pocketstudio.app.session
 
+import android.os.Looper
+import android.view.View
+import android.view.ViewGroup
+import androidx.compose.ui.node.RootForTest
+import androidx.compose.ui.semantics.SemanticsNode
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.shadows.ShadowDialog
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
@@ -94,6 +101,23 @@ class C18t45StructureTest {
         assertEquals(listOf(0 to 2), moves)
     }
 
+    /** The sheet of a folded row moves the whole part, its pieces still in order, and stays on it. */
+    @Test
+    fun aFoldedPartMovesWhole() {
+        val labels = listOf("Intro", "Groove", "Groove 2", "Refrain", "Refrain 2", "Refrain 3")
+        val song = List(6) { SongPart(it) }
+        fun after(i: Int, up: Boolean): Pair<List<Int>, Int> {
+            val m = songMoves(song, labels, i, whole = true, up = up)!!
+            val s = song.toMutableList()
+            m.moves.forEach { (from, to) -> s.add(to, s.removeAt(from)) }
+            return s.map { it.scene } to m.at
+        }
+        assertEquals(listOf(1, 2, 0, 3, 4, 5) to 0, after(1, up = true))
+        assertEquals(listOf(0, 3, 4, 5, 1, 2) to 4, after(1, up = false))
+        assertEquals(listOf(0, 3, 4, 5, 1, 2) to 1, after(3, up = true))
+        assertEquals(null, songMoves(song, labels, 3, whole = true, up = false))
+    }
+
     // ---- V1-004: « Je touche le menu de la carte « A · Intro » : la fiche porte ce nom et renomme cette partie. »
 
     @Test
@@ -103,13 +127,21 @@ class C18t45StructureTest {
         touch("part_menu_0")
         val title = text("part_sheet_title")
         assertTrue(title, title.endsWith("A · Intro"))
+        compose.onNodeWithTag("part_rename_0").performScrollTo()
+        compose.waitForIdle()
+        // The naming dialog's field never lets the screen rest here: from now on the clock goes by hand, and the
+        // dialog's words are read in its own window.
         compose.mainClock.autoAdvance = false
-        compose.onNodeWithTag("part_rename_0").performScrollTo().performClick()
-        compose.mainClock.advanceTimeBy(500)
-        val said = compose.onAllNodes(androidx.compose.ui.test.hasText("Nommer la partie", substring = true)).fetchSemanticsNodes()
-            .flatMap { it.config[SemanticsProperties.Text] }.map { it.text }
+        compose.onNodeWithTag("part_rename_0").performClick()
+        repeat(20) { shadowOf(Looper.getMainLooper()).idle(); compose.mainClock.advanceTimeByFrame() }
+        val said = ShadowDialog.getShownDialogs().filter { it.isShowing }.mapNotNull { root(it.window!!.decorView) }
+            .flatMap { words(it.semanticsOwner.unmergedRootSemanticsNode) }.filter { it.startsWith("Nommer la partie") }
         assertEquals(listOf("Nommer la partie A"), said)
     }
+
+    private fun root(v: View): RootForTest? = v as? RootForTest ?: (v as? ViewGroup)?.let { g -> (0 until g.childCount).firstNotNullOfOrNull { root(g.getChildAt(it)) } }
+
+    private fun words(n: SemanticsNode): List<String> = n.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } + n.children.flatMap(::words)
 
     // ---- V1-209: « Je touche la partie 18 dans la liste : son panneau affiche aussi « Partie 18 ». »
 

@@ -1,1 +1,8 @@
-{}
+{
+  "Une partie en plusieurs bouts s'ouvre d'abord : touche ensuite un bout.": "いくつかのパーツに分かれたパートは、まず開きます。次にパーツをタップしてね。",
+  "− et + : la partie joue plus ou moins de fois, ou de mesures. Un bouton gris ne peut pas aller plus loin : par exemple, la partie joue déjà une seule fois.": "− と + ：パートの回数や小節数を増減。灰色のボタンはそれ以上動かせません。例：パートがすでに1回だけのとき。",
+  "Toucher un drapeau de partie : sa feuille s'ouvre.": "パートのフラグをタップ：そのシートが開きます。",
+  "%s seulement": "%s だけ",
+  "Elle ne dure qu'une mesure : rallonge-la d'abord.": "1小節しかありません。先に長くしてね。",
+  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "1回だけ再生されます。1回増やしてから分割してね。"
+}

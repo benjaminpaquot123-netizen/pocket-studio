@@ -1,1 +1,8 @@
-{}
+{
+  "Une partie en plusieurs bouts s'ouvre d'abord : touche ensuite un bout.": "Ein Teil aus mehreren Stücken klappt zuerst auf: Tippe dann auf ein Stück.",
+  "− et + : la partie joue plus ou moins de fois, ou de mesures. Un bouton gris ne peut pas aller plus loin : par exemple, la partie joue déjà une seule fois.": "− und + : Der Teil spielt öfter oder seltener, oder mehr oder weniger Takte. Ein grauer Knopf kann nicht weiter: zum Beispiel spielt der Teil schon nur einmal.",
+  "Toucher un drapeau de partie : sa feuille s'ouvre.": "Auf die Fahne eines Teils tippen: Sein Blatt geht auf.",
+  "%s seulement": "Nur %s",
+  "Elle ne dure qu'une mesure : rallonge-la d'abord.": "Er dauert nur einen Takt: Mach ihn zuerst länger.",
+  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "Er spielt nur einmal. Füge ein Mal hinzu, dann teile ihn."
+}

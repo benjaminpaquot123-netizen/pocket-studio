@@ -1,1 +1,8 @@
-{}
+{
+  "Une partie en plusieurs bouts s'ouvre d'abord : touche ensuite un bout.": "Birkaç parçadan oluşan bölüm önce açılır: sonra bir parçaya dokun.",
+  "− et + : la partie joue plus ou moins de fois, ou de mesures. Un bouton gris ne peut pas aller plus loin : par exemple, la partie joue déjà une seule fois.": "− ve + : bölüm daha çok ya da daha az kez, ya da ölçü çalar. Gri düğme daha ileri gidemez: örneğin bölüm zaten yalnızca bir kez çalıyordur.",
+  "Toucher un drapeau de partie : sa feuille s'ouvre.": "Bir bölüm bayrağına dokun: sayfası açılır.",
+  "%s seulement": "Yalnızca %s",
+  "Elle ne dure qu'une mesure : rallonge-la d'abord.": "Yalnızca bir ölçü sürüyor: önce uzat.",
+  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "Yalnızca bir kez çalıyor. Bir kez ekle, sonra böl."
+}

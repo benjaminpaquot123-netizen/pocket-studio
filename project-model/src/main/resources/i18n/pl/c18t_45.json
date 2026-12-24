@@ -1,1 +1,8 @@
-{}
+{
+  "Une partie en plusieurs bouts s'ouvre d'abord : touche ensuite un bout.": "Część z kilku kawałków najpierw się rozwija: potem dotknij kawałka.",
+  "− et + : la partie joue plus ou moins de fois, ou de mesures. Un bouton gris ne peut pas aller plus loin : par exemple, la partie joue déjà une seule fois.": "− i + : część gra więcej lub mniej razy albo taktów. Szary przycisk nie może iść dalej: na przykład część gra już tylko raz.",
+  "Toucher un drapeau de partie : sa feuille s'ouvre.": "Dotknij flagi części: otworzy się jej karta.",
+  "%s seulement": "Tylko %s",
+  "Elle ne dure qu'une mesure : rallonge-la d'abord.": "Trwa tylko jeden takt: najpierw ją wydłuż.",
+  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "Gra tylko raz. Dodaj jeden raz, potem ją podziel."
+}

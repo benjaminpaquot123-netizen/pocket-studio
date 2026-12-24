@@ -2,7 +2,6 @@ package com.pocketstudio.app.midi
 
 import com.pocketstudio.app.ui.mixerStrips
 import com.pocketstudio.app.ui.learnTargets
-import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.MidiMapping
 import com.pocketstudio.model.PlaitsPatch
 import com.pocketstudio.model.Project
@@ -41,7 +40,7 @@ class C18t76bLearnTargetsTest {
     /** Nothing else leaves the list. */
     @Test
     fun control_theRestOfTheListIsTheSame() {
-        fun others(m: Int) = project(m).let { p -> learnTargets(p, mixerStrips(p), 0) }.filter { it.kind != AutoTarget.PLAITS }
+        fun others(m: Int) = project(m).let { p -> learnTargets(p, mixerStrips(p), 0) }.filter { it.kind != MidiMapping.PLAITS }
         assertEquals(others(8), others(21))
     }
 }

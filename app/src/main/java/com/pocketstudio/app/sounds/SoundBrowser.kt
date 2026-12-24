@@ -171,10 +171,29 @@ fun SoundBrowser(ui: SoundBrowserUi) {
     // sound chosen elsewhere): never the folder left open for the previous track.
     // T12-35: a starred sound touched in « Favoris » stays there, to try the next one (a kept one does too).
     var fromFavorites by androidx.compose.runtime.saveable.rememberSaveable(ui.tag) { mutableStateOf<String?>(null) }
-    val start = when (current) {
+    // C18-rythme-380: a result of the search tried leaves the search open: the folder it was opened from ([searchedAt])
+    // stays the start while that sound plays, and until it does (the one before still plays: [triedOver]).
+    var tried by androidx.compose.runtime.saveable.rememberSaveable(ui.tag) { mutableStateOf<String?>(null) }
+    var triedOver by androidx.compose.runtime.saveable.rememberSaveable(ui.tag) { mutableStateOf<String?>(null) }
+    var searchedAt by androidx.compose.runtime.saveable.rememberSaveable(ui.tag) { mutableStateOf<String?>(null) }
+    // How many times a sound changed elsewhere closed such a search: its family then opens, the folder searched from or not.
+    var left by androidx.compose.runtime.saveable.rememberSaveable(ui.tag) { mutableStateOf(0) }
+    androidx.compose.runtime.LaunchedEffect(ui.current, tried) {
+        if (ui.current == tried) triedOver = "" else if (tried != null && ui.current != triedOver) {
+            tried = null
+            left++
+        }
+    }
+    val searching = tried != null && (ui.current == tried || ui.current == triedOver)
+    val start = if (searching) searchedAt else when (current) {
         is SoundRef.Preset -> if (current.saved || (ui.current == fromFavorites && current.index in starred)) SAVED else ui.sounds[current.index].category
         // A sound of its own (not one of these): the track's family (n° 35), else the first one, its sounds one touch away.
         else -> ui.family?.takeIf { it in ui.categories } ?: ui.categories.firstOrNull()
+    }
+    fun choose(o: com.pocketstudio.app.library.SoundOption) {
+        val r = o.ref as? SoundRef.Preset ?: return
+        fromFavorites = if (!r.saved && mine.any { it === o }) ui.sounds[r.index].name else null
+        if (r.saved) ui.pickFavorite(r.index) else ui.pick(r.index)
     }
     var naming by androidx.compose.runtime.saveable.rememberSaveable(stateSaver = NameAsk.Saver) { mutableStateOf<NameAsk?>(null) }
     // Lot REP-ACCUEIL, T17-47: a name typed, then « Retour »: there again when the same window opens (the same sound and favorites).
@@ -185,18 +204,21 @@ fun SoundBrowser(ui: SoundBrowserUi) {
                 shelves = shelves, kind = ui.categories.firstOrNull().orEmpty(), chosen = current, tag = ui.tag, pickOnTap = true,
                 mine = mine.takeIf { it.isNotEmpty() }, mineTitle = tr("Favoris"),
                 search = { q -> shelfSearch(shelves + listOf(SoundShelves.Shelf(SAVED, SAVED, emptyList(), kept)), q) },
-                start = start, stateKey = "${ui.tag}:$start",
+                start = start, stateKey = "${ui.tag}:$start:$left",
                 kindOf = { o -> (o.ref as? SoundRef.Preset)?.let { r -> (if (r.saved) ui.favorites else ui.sounds).getOrNull(r.index)?.category } },
                 tileTag = { o -> (o.ref as? SoundRef.Preset)?.let { r -> if (r.saved) "${ui.tag}_fav_${r.index}" else "${ui.tag}_${r.index}" }.orEmpty() },
                 starred = stars?.let { { o -> (o.ref as? SoundRef.Preset)?.takeIf { !it.saved }?.let { it.index in starred } } },
             ),
             ShelfBrowserActions(
                 toggleFavorite = { o -> (o.ref as? SoundRef.Preset)?.takeIf { !it.saved }?.let { r -> stars?.toggle?.invoke(presetMark(ui.sounds[r.index])) } },
-                choose = { o ->
+                choose = ::choose,
+                chooseResult = { o ->
                     (o.ref as? SoundRef.Preset)?.let { r ->
-                        fromFavorites = if (!r.saved && mine.any { it === o }) ui.sounds[r.index].name else null
-                        if (r.saved) ui.pickFavorite(r.index) else ui.pick(r.index)
+                        searchedAt = start
+                        tried = (if (r.saved) ui.favorites else ui.sounds)[r.index].name
+                        triedOver = ui.current
                     }
+                    choose(o)
                 },
                 remove = { o -> (o.ref as? SoundRef.Preset)?.takeIf { it.saved }?.let { ui.deleteFavorite(it.index) } },
             ),

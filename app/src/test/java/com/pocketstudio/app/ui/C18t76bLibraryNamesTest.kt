@@ -55,7 +55,7 @@ class C18t76bLibraryNamesTest {
         f.writeBytes("fLaC".toByteArray() + ByteArray(14) + ByteArray(8) { (info ushr (56 - 8 * it)).toByte() })
     }
 
-    /** A pack of the app's with one kick, « Tom grave » (« Low tom » in English). */
+    /** A pack of the app's with one kick, « Kick analogique » (« Analog kick » in English). */
     private fun packOnPhone() {
         NativeEngine.sink = BenchEngine()
         pack.mkdirs()
@@ -90,7 +90,7 @@ class C18t76bLibraryNamesTest {
     @Test
     fun aSoundOfTheSheetWearsItsTranslatedName() {
         padSheet()
-        assertEquals("Low tom", DefaultNames.shownOnPad(sample()!!.name))
+        assertEquals("Analog kick", DefaultNames.shownOnPad(sample()!!.name))
     }
 
     @Test
@@ -102,7 +102,7 @@ class C18t76bLibraryNamesTest {
         assertTrue("my pack is offered", shell.reached(5_000) { tile("pad_layer_sound_") != null })
         shell.tap(tile("pad_layer_sound_")!!)
         assertTrue("the layer is there", shell.reached(20_000) { sample()!!.layers.isNotEmpty() })
-        assertEquals("Low tom", DefaultNames.shownSample(sample()!!.layers.single().name))
+        assertEquals("Analog kick", DefaultNames.shownSample(sample()!!.layers.single().name))
     }
 
     /** The same sheet, opened by the Guide over another page: a path of its own. */
@@ -128,7 +128,7 @@ class C18t76bLibraryNamesTest {
         shell.tap(tile("pad_sound_")!!)
         fun changed() = h.vm.project.value.drums.lanes.map { it.sample?.name }.filterIndexed { i, n -> n != before[i] }
         assertTrue("the sound on the pad", shell.reached(20_000) { changed().isNotEmpty() })
-        assertEquals("Low tom", DefaultNames.shownOnPad(changed().single()!!))
+        assertEquals("Analog kick", DefaultNames.shownOnPad(changed().single()!!))
     }
 
     // The sound chooser of a live pad.
@@ -157,13 +157,13 @@ class C18t76bLibraryNamesTest {
     private fun live() = h.vm.project.value.live.at(PAD)
 
     /** To the folder of my pack: whatever the chooser's folders are, the one that shows its sound. */
-    private fun toThePack(): String {
+    private fun toThePack(says: String = "Essai"): String {
         if (shell.has("padlive_pick_back")) shell.tap("padlive_pick_back")
         val folders = shell.nodes().mapNotNull { it.config.getOrNull(SemanticsProperties.TestTag) }.filter { it.startsWith("padlive_pick_folder_") }
         for (f in folders) {
             shell.tap(f)
             shell.idle(400)
-            (0 until 30).firstOrNull { i -> "Essai" in shell.textOf("padlive_pick_sound_$i") }?.let { return "padlive_pick_sound_use_$it" }
+            (0 until 30).firstOrNull { i -> says in shell.textOf("padlive_pick_sound_$i") }?.let { return "padlive_pick_sound_use_$it" }
             shell.tap("padlive_pick_back")
         }
         throw AssertionError("my pack is nowhere in $folders: ${shell.textOf("padlive_pick")}")
@@ -174,16 +174,17 @@ class C18t76bLibraryNamesTest {
         chooser()
         shell.tap(toThePack())
         assertTrue("on the pad", shell.reached(20_000) { live() != null && !shell.has("padlive_pick") })
-        assertEquals("Low tom", DefaultNames.shownOnPad(live()!!.name))
+        assertEquals("Analog kick", DefaultNames.shownOnPad(live()!!.name))
         shell.idle(600)
-        assertTrue("the pad says it: ${shell.textOf("padlive_name_$PAD")}", "Low tom" in shell.textOf("padlive_name_$PAD"))
+        assertTrue("the pad says it: ${shell.textOf("padlive_name_$PAD")}", "Analog kick" in shell.textOf("padlive_name_$PAD"))
         // Opened again: its own line is the one said to be on the pad, not my file of the same French name.
         shell.tap("padlive_mode_$PAD")
         assertTrue("the pad's settings", shell.reached(5_000) { shell.has("padlive_settings") })
         shell.tap("padlive_change_sound")
         kicks()
-        val row = toThePack().replace("sound_use_", "sound_")
-        assertTrue("not ticked: ${shell.textOf(row)}", "✓" in shell.textOf(row))
+        // Its line says « ✓ On the pad now » in place of its pack's name.
+        val row = toThePack("✓").replace("sound_use_", "sound_")
+        assertTrue("ticked: ${shell.textOf(row)}", "Analog kick" in shell.textOf(row))
     }
 
     /** Control: a file of mine keeps the name I gave it, in every language. */
@@ -200,7 +201,7 @@ class C18t76bLibraryNamesTest {
     }
 
     private companion object {
-        const val NAME = "Tom grave"
+        const val NAME = "Kick analogique"
         const val PAD = 15
         const val CARD = "sound.kick"
     }

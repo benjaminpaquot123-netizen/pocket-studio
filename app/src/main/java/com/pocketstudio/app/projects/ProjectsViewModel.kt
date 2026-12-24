@@ -506,14 +506,22 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
      */
     private fun repaired(listed: List<ProjectInfo>): List<ProjectInfo> {
         val open = CurrentProject.get(getApplication())
-        val back = listed.filter { it.unreadable && it.id != open }.mapNotNull { info -> catalog.repairFromCopy(info.id)?.let { info.id to it } }
+        // C18T-76B, point 6 of N10: the songs that only lack older takes, and how many.
+        val takesOnly = HashMap<String, Int>()
+        val back = listed.filter { it.unreadable && it.id != open }
+            .mapNotNull { info -> catalog.repairFromCopy(info.id) { n -> takesOnly[info.id] = n }?.let { info.id to it } }
         if (back.isEmpty()) return listed
         AppLog.add("Morceaux repris de leur copie : ${back.size}")
         val names = back.map { (_, song) ->
             tr("« %s » était abîmé : il est revenu, repris de sa dernière sauvegarde.", com.pocketstudio.model.DefaultNames.shown(song.first))
         }
-        val lost = back.count { (_, song) -> song.second > 0 }
-        RepairedSongs.keep(getApplication(), (names + listOfNotNull(if (lost > 0) com.pocketstudio.app.rhythm.ProjectOpening.restoredNotice(lost) else null)).joinToString(" "), back.first().first)
+        val lost = back.count { (id, song) -> song.second > 0 && id !in takesOnly }
+        val takes = takesOnly.values.sum()
+        val said = names + listOfNotNull(
+            if (lost > 0) com.pocketstudio.app.rhythm.ProjectOpening.restoredNotice(lost) else null,
+            if (takes > 0) com.pocketstudio.app.rhythm.ProjectOpening.takesGoneNotice(takes) else null,
+        )
+        RepairedSongs.keep(getApplication(), said.joinToString(" "), back.first().first)
         return catalog.list()
     }
 

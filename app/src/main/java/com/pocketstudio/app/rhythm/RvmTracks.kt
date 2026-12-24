@@ -111,7 +111,8 @@ internal fun RhythmViewModel.removeAcidLineBody() {
 }
 
 internal fun RhythmViewModel.renameTrackBody(id: Int, name: String) {
-    if (name.isBlank()) return
+    // C18-rythme-294: « Renommer » closed on the name as shown (« My melody ») changes nothing: the saved one stays.
+    if (name.isBlank() || name.trim() == com.pocketstudio.model.DefaultNames.shown(project.value.track(id).name)) return
     editTrack(id = id) { it.copy(name = name.trim()) }
 }
 

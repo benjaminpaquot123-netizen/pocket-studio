@@ -44,8 +44,8 @@ object RemixVoice {
         return p.drums.lanes.mapNotNull { l -> l.sample?.name?.let { re.matchEntire(it)?.groupValues?.get(1)?.toIntOrNull() } }
     }
 
-    /** The parts of a separated song a pad's sound can be cut from (their French labels). */
-    val STEMS = listOf("Batterie", "Basse", "Autres", "Voix")
+    /** The parts of a separated song a pad's sound can be cut from (their French labels; « Autres »: older versions' « Reste »). */
+    val STEMS = listOf("Batterie", "Basse", "Reste", "Autres", "Voix")
 
     /** A pad's sound cut from a separated song: « Voix 2 » (R2), or « Voix · <song> » as older versions named it. */
     fun isCut(name: String): Boolean =

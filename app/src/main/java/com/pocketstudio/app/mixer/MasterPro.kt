@@ -308,6 +308,8 @@ class MasterProController(
             return
         }
         if (installedFor == file.path && installedBy === token) return
+        // Out before the next one is read: a big file takes a moment, never heard with the one before under its name.
+        if (installedBy != null) NativeEngine.setReference(null, Float.NaN)
         installedFor = file.path
         installedBy = token
         scope.launch {

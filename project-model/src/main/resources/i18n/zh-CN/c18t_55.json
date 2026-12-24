@@ -1,1 +1,22 @@
-{}
+{
+  "Bleu ciel": "天蓝色",
+  "Orange": "橙色",
+  "Vert": "绿色",
+  "Violet": "紫色",
+  "Jaune": "黄色",
+  "Turquoise": "青绿色",
+  "Rose": "粉色",
+  "Lavande": "淡紫色",
+  "la plus récente": "最新",
+  "De %1$d à %2$d": "从 %1$d 到 %2$d",
+  "Écrire la mesure": "输入小节",
+  "Sans limiteur": "无限制器",
+  "Sans limiteur : dans Mix": "无限制器：在混音中",
+  "Réécouter avec le master": "带母带处理试听",
+  "Tu écoutes sans le master : le fichier, lui, passera par le master.": "你正在不带母带处理试听：但文件会经过母带处理。",
+  "Pad %d de Batterie": "鼓打击垫 %d",
+  "Pad %d du Live": "Live 打击垫 %d",
+  "Pad %d du Live : qu'est-ce que tu mets dessus ?": "Live 打击垫 %d：放什么上去？",
+  "Enregistrée à %1$s BPM, le morceau est à %2$s BPM : elle ne tombe plus pile sur le temps.": "录制时是 %1$s BPM，现在歌曲是 %2$s BPM：它不再正好卡在拍子上。",
+  "Recaler sur le tempo (%s BPM)": "对齐到速度（%s BPM）"
+}

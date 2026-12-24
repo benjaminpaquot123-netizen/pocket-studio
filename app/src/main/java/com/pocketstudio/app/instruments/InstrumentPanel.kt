@@ -106,7 +106,7 @@ private fun TrackInstrument(ui: InstrumentUi, trackKey: Any?, glides: MutableMap
                 onClick = { showLibrary = 0; ui.selectEngine(0) },
             )
             FamilyChip(
-                "Plaits", Icons.Filled.Hub, Neon.Cyan, selected = ui.current == null && showLibrary == 0 && ui.synthEngine == 1,
+                tr("Plaits"), Icons.Filled.Hub, Neon.Cyan, selected = ui.current == null && showLibrary == 0 && ui.synthEngine == 1,
                 onClick = { showLibrary = 0; ui.selectEngine(1) }, modifier = Modifier.testTag("source_plaits"),
             )
             FamilyChip(

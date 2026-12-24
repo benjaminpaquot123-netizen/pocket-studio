@@ -330,3 +330,10 @@ Aucun rapport n'a été refusé pour une ligne « chemin: ».
 - **Wagon décroché : 53** (siège c53/b : chapitre 2 d'Acid house bloqué, défaut neuf du lot, V1-256), avec **22 et 81** posés dessus.
 - 78 et 50 ont pris a521e8e0d1 (conflit : deux déclarations interverties dans `PadLiveScreen.kt`), relus à neuf : 0 bloquant, 0 grave.
 - Voisins hors du train, mesurés paire par paire ; remplace la liste d'avant. 33 : 57a. 68, 69, 78 et 74 : 76a et n3. 74 : aussi n4, n8 et n10. n2 et 11 : n4, n8 et n10. Demandé au chef ; branches pas touchées sans son accord.
+
+### Suite du journal (portes 28 à 30)
+- Porte 28 (48 75 51) refusée : les contrôles jugent chaque lot contre le paquet d'avant la porte ; un lot empilé passe donc dans une porte suivante, jamais avec sa base. File refaite par étages.
+- Porte 29 : 48 entré (3c6a167199). Porte 30 : 75 et 51 entrés (61c819afe5).
+- Voisins hors du train libérés : 57a (0b83f7992c) a pris 33 et n2 ; n4, n8 et n10 ont pris 74 et n2. 76a (c77df5b2cb) et n3 (4786426570) ont reçu 68 et 69 de ma main, avec l'accord du chef, sans conflit ; 74 n'y entrait pas proprement (`PadLiveScreen.kt`), il n'y est donc pas.
+- Décrochés : 53, avec 22, 45 et 81 qui le contiennent.
+- Essai à blanc de la réunion (presque tous les lots, les sept corrections de ROUGES-50, la purge) : tout compile, les 248 filtres de tests, les classes de garde et la partie 1 des contrôles rapides sont verts. Ce n'est qu'un essai : les morceaux restent à jouer.

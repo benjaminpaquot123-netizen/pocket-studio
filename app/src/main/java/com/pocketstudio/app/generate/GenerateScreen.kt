@@ -260,7 +260,7 @@ private fun ResultCard(ui: GenerateUi, actions: GenerateActions) {
         }
         Text(tr("Le poser :"), style = MaterialTheme.typography.bodyMedium)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = actions.toPad, modifier = Modifier.testTag("generate_to_pad")) { Text(tr("Pad %d", ui.selectedPad + 1)) }
+            OutlinedButton(onClick = actions.toPad, modifier = Modifier.testTag("generate_to_pad")) { Text(tr("Pad %d de Batterie", ui.selectedPad + 1)) }
             OutlinedButton(onClick = actions.toLive, modifier = Modifier.testTag("generate_to_live")) { Text(tr("Pad live")) }
             OutlinedButton(onClick = actions.toAudioTrack, modifier = Modifier.testTag("generate_to_track")) { Text(tr("Piste audio")) }
         }

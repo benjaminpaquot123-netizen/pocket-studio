@@ -1,1 +1,6 @@
-{}
+{
+  "Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.": "Your favourites are full (%d): remove a ☆ to add another.",
+  "Il faut une connexion internet pour télécharger un instrument réel.": "You need an internet connection to download a real instrument.",
+  "Arrêter le téléchargement": "Stop the download",
+  "Connexion internet nécessaire": "Internet connection needed"
+}

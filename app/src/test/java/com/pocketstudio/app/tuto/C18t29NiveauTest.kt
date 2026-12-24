@@ -135,4 +135,18 @@ class C18t29NiveauTest {
         println("C18 MORCEAU ${wrong.size}: $wrong")
         assertTrue("ticked in Pro on a piece only: $wrong", wrong.isEmpty())
     }
+
+    /** V1-008, with the real course: begun on an empty song, nothing is ticked. */
+    @Test
+    fun unTutoCommenceNaRienDeFait() {
+        val ticked = ArrayList<String>()
+        for (style in TutoCourse.STYLES) for (level in TutoLevel.entries) {
+            val c = controller(MutableStateFlow(TutoTarget.of(style)!!.blank()))
+            c.start(style, level); settle()
+            val u = c.ui.value!!
+            if (u.progress.done.isNotEmpty() || u.finished) ticked += "$style/$level ${u.progress.done}"
+            c.close()
+        }
+        assertEquals(emptyList<String>(), ticked)
+    }
 }

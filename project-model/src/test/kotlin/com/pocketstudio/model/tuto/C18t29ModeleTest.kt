@@ -133,7 +133,7 @@ class C18t29ModeleTest {
         assertTrue(TutoChecks.done(late, on(p, 14, 32, hits.mapValues { (_, h) -> h.copy(offset = 8f) }), target))
         assertTrue("« Montre-moi » too", TutoChecks.done(late, TutoChecks.show(late, p, target)!!, target))
         // The rim of the snare, late on the pad 10, is not the congas.
-        assertFalse(TutoChecks.done(late, on(p, 10, 32, hitsFor(step("afrobeats", "snare_do", TutoLevel.Pro), target, 32).mapValues { (_, h) -> h.copy(offset = 8f) }), target))
+        assertFalse(TutoChecks.done(late, on(p, 10, 32, hitsFor(step("afrobeats", "rim_do", TutoLevel.Pro), target, 32).mapValues { (_, h) -> h.copy(offset = 8f) }), target))
     }
 
     // V1-117, the pads crossed: the shaker on the pad its words name is the wood's own; nothing of it is crossed out or erased.

@@ -122,17 +122,22 @@ object TutoPlay {
 
     /**
      * C18-tuto-03: [progress] taken to [level]: every tick kept but those of a step that asks more of the line there (one
-     * piece of it in Facile, the whole of it, length 0, in Pro) and that [p] does not hold as that level asks it. The
-     * other way, what the greater demand ticked stays ticked.
+     * piece of it in Facile, the whole of it, length 0, in Pro; a soft hit only Pro's words ask for) and that [p] does
+     * not hold as that level asks it. The other way, what the greater demand ticked stays ticked.
      */
     fun atLevel(progress: TutoProgress, level: TutoLevel, p: Project, target: TutoTarget): TutoProgress {
         val course = TutoCourse.of(progress.style) ?: return progress.copy(level = level)
         val before = course.chaptersFor(progress.level).flatMap { it.steps }.associateBy { it.id }
         val short = course.chaptersFor(level).flatMap { it.steps }.filter { s ->
-            s.id in progress.done && before[s.id]?.let { it.length > 0 && (s.length == 0 || s.length > it.length) } == true && !done(s, p, target, null)
+            s.id in progress.done && before[s.id]?.let { asksMore(s, it, target) } == true && !done(s, p, target, null)
         }.map { it.id }.toSet()
         return progress.copy(level = level, done = progress.done - short)
     }
+
+    /** Whether [step] asks more of its line than [other], the same step at the other level: more notes, or drum hits soft. */
+    private fun asksMore(step: TutoStep, other: TutoStep, target: TutoTarget): Boolean =
+        other.length > 0 && (step.length == 0 || step.length > other.length) ||
+            step.check.startsWith("lane:") && TutoChecks.softChecked(step, target) && !TutoChecks.softChecked(other, target)
 
     /**
      * C18-tuto-09: [progress], made on [now], carried to [older] (« La version d'avant la séance »): a step read or
@@ -184,7 +189,8 @@ object TutoPlay {
         // R-D: nothing of the step out of its part, the panel's button ([need]) read again or not.
         if (!inItsPart(step, p) || TutoChecks.heldElsewhere(step, p, target)) return null
         if (step.check == "crash" && need == null && !ticked) return TutoChecks.CRASH_LANE to setOf(0)
-        return TutoChecks.hint(step, target, steps)
+        val dots = TutoChecks.hint(step, target, steps) ?: return null
+        return (TutoChecks.padOf(step, p, target) ?: dots.first) to dots.second
     }
 
     /**

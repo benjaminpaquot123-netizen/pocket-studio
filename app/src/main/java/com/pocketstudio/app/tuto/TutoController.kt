@@ -550,7 +550,7 @@ class TutoController(
     /** Where « Je le fais » goes for [s] (null: nowhere): the very control the step asks for, on the track it is about. */
     private fun goFor(s: TutoStep, p: Project, spot: Boolean): TutoGo? {
         if (s.spot.isEmpty()) return null
-        val pad = _ui.value?.pad
+        val pad = target?.let { TutoChecks.padOf(s, p, it) } ?: _ui.value?.pad
         val c = s.check
         val arg = c.substringAfter(':', "")
         val plain = TutoGo(GuideOpen(s.spot, s.target), pad, spot = spot)
@@ -936,7 +936,7 @@ class TutoController(
                 // n° 20: the screen scrolls to the place (its card opened) before the first gesture.
                 delay(each.coerceAtMost(LEAD_MS * frameMs / FRAME_MS))
                 demo.frames.forEachIndexed { i, frame ->
-                    val pad = _ui.value?.pad
+                    val pad = target?.let { TutoChecks.padOf(step, frame, it) } ?: _ui.value?.pad
                     val cell = pad?.let { lane ->
                         val now = frame.drums.lanes.getOrNull(lane)?.hits?.keys.orEmpty()
                         val was = (if (i == 0) before else demo.frames[i - 1]).drums.lanes.getOrNull(lane)?.hits?.keys.orEmpty()
@@ -950,7 +950,7 @@ class TutoController(
                 }
                 _ui.value = _ui.value?.copy(demo = TutoDemoPhase.HOLDING, gesture = 0, gestureCell = null, gestureDrag = null)
                 delay(holdMs)
-                val pad = _ui.value?.pad
+                val pad = target?.let { TutoChecks.padOf(step, demo.frames.last(), it) } ?: _ui.value?.pad
                 val cells = pad?.let { lane ->
                     val shown = demo.frames.last().drums
                     (lane to (shown.lanes[lane].hits.keys - before.drums.lanes[lane].hits.keys)).takeIf { it.second.isNotEmpty() && shown.steps == before.drums.steps }

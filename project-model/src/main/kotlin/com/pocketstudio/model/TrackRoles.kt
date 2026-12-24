@@ -17,18 +17,26 @@ object TrackRoles {
 
     private fun french(name: String) = DefaultNames.french(name) ?: name
 
-    /** True when [name] says bass (a default name, or a typed one with the word in it). */
+    /** « Basson » (and « bassoon »): the word holds « bass », the instrument is a melody's (C18-rythme-296). */
+    private val BASSOON = Regex("basso?ons?(?![a-z])")
+
+    /** The number a copy takes (« Piano 2 »: the copy is what the original is, C18-rythme-292). */
+    private val COPY_NUMBER = Regex(""" \d+$""")
+
+    /** True when [name] names a bassoon. */
+    fun isBassoonName(name: String): Boolean = BASSOON.containsMatchIn(name.lowercase())
+
+    /** True when [name] says bass (a default name, or a typed one with the word in it); a bassoon is not one. */
     fun isBassName(name: String): Boolean {
         val fr = french(name)
         if (fr in BASS_NAMES) return true
-        val low = name.lowercase()
+        val low = name.lowercase().replace(BASSOON, "")
         return low.contains("bass") || low.contains("basse") || low.contains("808") || low == "sub"
     }
 
-    /** True when [name] says chords or a pad. */
+    /** True when [name] says chords or a pad (a copy's too: « Piano 2 »). */
     fun isPadName(name: String): Boolean {
-        val fr = french(name)
-        if (fr in PAD_NAMES) return true
+        if (french(name) in PAD_NAMES || french(name.replace(COPY_NUMBER, "")) in PAD_NAMES) return true
         val low = name.lowercase()
         return low.contains("pad") || low.contains("nappe") || low.contains("chord") || low.contains("accord")
     }

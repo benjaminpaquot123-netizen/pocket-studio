@@ -131,8 +131,9 @@ fun RealInstruments(ui: RealInstrumentsUi, modifier: Modifier = Modifier) {
             )
             ui.items.firstOrNull { it.entry.pack == heard }?.let { tried ->
                 (tried.state as? RealState.Missing)?.let { missing ->
-                    TextButton(onClick = { ui.pick(tried.entry) }, modifier = Modifier.testTag("real_message_get")) {
-                        Text(tr("Télécharger %s (%s)", tr(tried.entry.name), missing.sizeLabel))
+                    val e = tried.entry
+                    TextButton(onClick = { ui.pick(e) }, modifier = Modifier.testTag("real_message_get")) {
+                        Text(tr("Télécharger %s (%s)", tr(e.name), missing.sizeLabel))
                     }
                 }
             }

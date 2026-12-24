@@ -1,8 +1,11 @@
 package com.pocketstudio.model
 
+import com.pocketstudio.model.guide.GuideActions
+import com.pocketstudio.model.guide.GuideChange
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.model.i18n.tr
+import kotlinx.serialization.json.Json
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -119,6 +122,31 @@ class C18t71ScenesTest {
         val off = p.tap(2, 12)
         assertEquals(off, off.saved())
         assertEquals(ProjectJson.encode(off), ProjectJson.encode(off.saved()))
+    }
+
+    // --- C18-rythme-174, the other ways to a new part
+
+    /** The Live grid: a cell copied below the last brick makes the bricks up to it. */
+    @Test
+    fun aBrickAddedByTheLiveGridIsOneBarInEveryMetre() {
+        for (beats in Project.MIN_BEATS..Project.MAX_BEATS) {
+            val p = oneBar(beats).withCopiedCell(SongPart.DRUMS, 0, SongPart.DRUMS, 2)!!
+            assertEquals("the brick filled in $beats/4", beats * 4, p.sceneSteps(2))
+            assertEquals("the one skipped in $beats/4", beats * 4, p.sceneSteps(1))
+        }
+    }
+
+    /** The Guide: a part it made, taken back, is an empty one of a bar. */
+    @Test
+    fun aPartTheGuideTakesBackIsOneBarInEveryMetre() {
+        for (beats in Project.MIN_BEATS..Project.MAX_BEATS) {
+            val made = oneBar(beats).switchScene(1).let { it.copy(drums = it.drums.toggle(3, 0)) }
+                .switchScene(2).let { it.copy(drums = it.drums.toggle(4, 0)) }.switchScene(0).syncScenes()
+            val change = GuideChange("master", GuideChange.PART, "scene:1", null, Json.encodeToJsonElement(Scene.serializer(), made.allScenes[1]), id = "c1")
+            val back = GuideActions.revert(made.copy(guide = made.guide.copy(history = listOf(change))), "c1", 2L)
+            assertTrue("control: taken back in $beats/4", back.allScenes[1].isEmpty)
+            assertEquals("the part taken back in $beats/4", beats * 4, back.sceneSteps(1))
+        }
     }
 
     // --- C18-rythme-325

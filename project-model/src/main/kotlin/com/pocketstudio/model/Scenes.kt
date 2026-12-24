@@ -32,6 +32,12 @@ data class Scene(
      * memory: one that no longer gives the notes of its track (written over since) counts for nothing. Left out when empty.
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val chordStarts: Map<Int, ChordStart> = emptyMap(),
+    /**
+     * In a one-bar « Fill » or « Crash » copy: the steps, by pad, where the part it was made from has just come to what the
+     * copy holds of its own (the snare a fill leaves out, then removed from the part too). They agree without the copy
+     * following: the part's next edit there leaves it alone (C18-rythme-409, [withEditsInBarCopies]). Left out when empty.
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val ownHits: Map<Int, List<Int>> = emptyMap(),
 ) {
     /** Steps the scene lasts before it loops in 4/4: its longest part, rounded up to whole bars. */
     val steps: Int get() = stepsFor(16)
@@ -73,6 +79,9 @@ data class Scene(
         fun shownLabel(label: String): String {
             if (label in SECTIONS || label in DRUM_LABELS) return sectionName(label)
             if (label.endsWith(ENERGY_SUFFIX)) return shownLabel(label.removeSuffix(ENERGY_SUFFIX)) + ENERGY_SUFFIX
+            // « Énergie » 2's « Drop 808 », « Drop 2 808 », « Crash 808 »: the part's name in the language, 808 as it is.
+            val under808 = label.removeSuffix(PartIntents.BASS_808_SUFFIX)
+            if (under808 != label && !under808.endsWith(PartIntents.BASS_808_SUFFIX)) return shownLabel(under808) + PartIntents.BASS_808_SUFFIX
             // « Refrain 2 », and a course's « Drop B » (tour 9, F074: the Korean consigne says « 드롭 B »).
             val numbered = Regex("""^(.+) (\d+|[A-Z])$""").matchEntire(label) ?: return label
             val (section, n) = numbered.destructured
@@ -176,7 +185,23 @@ data class SongPart(
 /** The scene being edited and played is mirrored in the project's own drums / acid / notes. */
 fun Project.currentSceneContent(): Scene =
     Scene(Scene.NAMES.getOrElse(scene) { "?" }, drums, acid, synthNotes, tracks.associate { it.id to it.notes }, chords = ChordTrack.clean(scenes.getOrNull(scene)?.chords.orEmpty()),
-        chordStarts = ChordTrack.startsOf(scenes.getOrNull(scene)?.chordStarts.orEmpty(), tracks.mapTo(HashSet()) { it.id }))
+        chordStarts = ChordTrack.startsOf(scenes.getOrNull(scene)?.chordStarts.orEmpty(), tracks.mapTo(HashSet()) { it.id }),
+        ownHits = cleanOwnHits(scenes.getOrNull(scene)?.ownHits.orEmpty()))
+
+/** [Scene.ownHits] with only pads and steps that exist; itself when nothing needed it. */
+private fun cleanOwnHits(own: Map<Int, List<Int>>): Map<Int, List<Int>> {
+    val steps = 0 until DrumPattern.MAX_STEPS
+    if (own.all { (pad, at) -> pad in 0 until DrumPattern.PAD_COUNT && at.isNotEmpty() && at.all { it in steps } }) return own
+    return own.filterKeys { it in 0 until DrumPattern.PAD_COUNT }.mapValues { (_, at) -> at.filter { it in steps } }.filterValues { it.isNotEmpty() }
+}
+
+/**
+ * An empty scene added to this project: one bar of its time signature in every loop. Every scene made from nothing is this
+ * one: a plain [Scene] is 16 steps long, two bars in 3/4 (C18-rythme-174).
+ */
+internal fun Project.newScene(): Scene = stepsPerBar.let { bar ->
+    Scene(drums = DrumPattern(steps = bar), acid = AcidPattern(length = bar), synthNotes = NoteClip(steps = bar))
+}
 
 /** All scenes, the current one included (a project that never used scenes has just one). */
 val Project.allScenes: List<Scene> get() = scenes.ifEmpty { listOf(currentSceneContent()) }
@@ -196,15 +221,16 @@ internal fun Project.syncScenes(): Project {
     // the MIDI export, an acid length of -1 crash the live grid). The current one is mirrored below.
     val trackIds = tracks.mapTo(HashSet()) { it.id }
     val all = base.take(Scene.MAX).mapIndexed { i, s -> if (i == index) s else s.cleaned(trackIds) } +
-        List((held - base.size).coerceAtLeast(0)) { Scene() }
+        List((held - base.size).coerceAtLeast(0)) { newScene() }
     // Empty scenes at the end go when nothing uses them (a tap on a far slot leaves no trail of them).
     val used = scenesInUse()
     var size = all.size
     // A slot only tapped has the lengths a fresh one gets (switchScene); one whose length the user changed stays.
-    val fresh = Scene()
-    fun tapped(s: Scene) = s.drums.steps == fresh.drums.steps && s.acid.length == fresh.acid.length &&
+    fun tappedAs(fresh: Scene, s: Scene) = s.drums.steps == fresh.drums.steps && s.acid.length == fresh.acid.length &&
         s.synthNotes.steps == fresh.synthNotes.steps &&
         s.trackNotes.all { (id, clip) -> clip.steps == fresh.synthNotes.steps || clip.steps == tracks.firstOrNull { it.id == id }?.notes?.steps }
+    // An older version made it 16 steps in every time signature.
+    fun tapped(s: Scene) = tappedAs(newScene(), s) || (16 % stepsPerBar != 0 && tappedAs(Scene(), s))
     while (size - 1 > index && all[size - 1].isEmpty && all[size - 1].label.isBlank() && size - 1 !in used && tapped(all[size - 1])) size--
     val list = if (index == scene) withEditsInBarCopies(all.take(size), index, base[index].drums, drums) else all.take(size)
     return copy(
@@ -223,7 +249,8 @@ internal fun Project.syncScenes(): Project {
  * those are copies of that bar made when the song was built, and a pad put in the Drop afterwards
  * (a phrase of a song's voice) was heard in the Drop looped but not on the Drop's first and last
  * bars of the song, nor in its export (remix lot 1, Mehdi). A step changes in a copy only where
- * the copy still agrees with what the scene had there: its crash and its fill stay theirs.
+ * the copy still agrees with what the scene had there: its crash and its fill stay theirs. Agreeing
+ * because the scene came to what the copy holds of its own is not that ([Scene.ownHits]).
  * [scenes] itself when nothing changes.
  */
 private fun Project.withEditsInBarCopies(scenes: List<Scene>, index: Int, before: DrumPattern, after: DrumPattern): List<Scene> {
@@ -250,20 +277,27 @@ private fun Project.withEditsInBarCopies(scenes: List<Scene>, index: Int, before
     for ((copy, bar) in copies) {
         val drums = out[copy].drums
         val first = bar * spb
+        val own = out[copy].ownHits.toMutableMap()
         val lanes = drums.lanes.mapIndexed { i, lane ->
             if (i !in changed) return@mapIndexed lane
+            val mine = own[i].orEmpty().toSortedSet()
             val was = before.lanes[i].hits
             val now = after.lanes[i].hits
             var hits = lane.hits
             for (step in first until first + spb) {
                 val old = was[step]
                 val new = now[step]
-                if (old == new || lane.hits[step - first] != old) continue
-                hits = if (new == null) hits - (step - first) else hits + ((step - first) to new)
+                val at = step - first
+                if (old == new) continue
+                val held = lane.hits[at]
+                if (held == old && at !in mine) hits = if (new == null) hits - at else hits + (at to new)
+                else if (held == new) mine += at
+                else mine -= at
             }
+            if (mine.isEmpty()) own -= i else own[i] = mine.toList()
             if (hits == lane.hits) lane else lane.copy(hits = hits)
         }
-        if (lanes != drums.lanes) out[copy] = out[copy].copy(drums = drums.copy(lanes = lanes))
+        if (lanes != drums.lanes || own != out[copy].ownHits) out[copy] = out[copy].copy(drums = drums.copy(lanes = lanes), ownHits = own)
     }
     return out
 }
@@ -285,8 +319,9 @@ internal fun Scene.cleanedFor(trackIds: Set<Int>): Scene {
     else trackNotes.filterKeys { it in trackIds }.mapValues { it.value.sanitized() }
     val c = ChordTrack.clean(chords)
     val m = ChordTrack.startsOf(chordStarts, trackIds)
-    return if (d === drums && a === acid && n === synthNotes && t === trackNotes && c === chords && m === chordStarts) this
-    else copy(drums = d, acid = a, synthNotes = n, trackNotes = t, chords = c, chordStarts = m)
+    val o = cleanOwnHits(ownHits)
+    return if (d === drums && a === acid && n === synthNotes && t === trackNotes && c === chords && m === chordStarts && o === ownHits) this
+    else copy(drums = d, acid = a, synthNotes = n, trackNotes = t, chords = c, chordStarts = m, ownHits = o)
 }
 
 /** Makes [index] the current scene (adding empty scenes up to it if needed). */
@@ -294,7 +329,7 @@ fun Project.switchScene(index: Int): Project {
     val synced = syncScenes()
     if (index !in 0 until Scene.MAX) return synced
     val existing = synced.allScenes
-    return synced.showing(existing + List((index + 1 - existing.size).coerceAtLeast(0)) { Scene() }, index)
+    return synced.showing(existing + List((index + 1 - existing.size).coerceAtLeast(0)) { newScene() }, index)
 }
 
 /**
@@ -354,9 +389,9 @@ fun Project.moveScene(from: Int, to: Int, replace: Boolean = false): Project {
     val synced = syncScenes()
     val existing = synced.allScenes
     if (from !in existing.indices) return synced
-    val list = (existing + List((to + 1 - existing.size).coerceAtLeast(0)) { Scene() }).toMutableList()
+    val list = (existing + List((to + 1 - existing.size).coerceAtLeast(0)) { newScene() }).toMutableList()
     val moving = list[from]
-    list[from] = if (replace) Scene() else list[to]
+    list[from] = if (replace) newScene() else list[to]
     list[to] = moving
     val map = { i: Int -> sceneIndexAfterMove(i, from, to, replace) }
     fun AudioClip.moved() = copy(scene = scene?.let(map))
@@ -409,7 +444,7 @@ fun Project.copySceneTo(index: Int): Project {
     if (index !in 0 until Scene.MAX) return this
     val synced = syncScenes()
     val existing = synced.allScenes
-    val list = (existing + List((index + 1 - existing.size).coerceAtLeast(0)) { Scene() }).toMutableList()
+    val list = (existing + List((index + 1 - existing.size).coerceAtLeast(0)) { newScene() }).toMutableList()
     // A named slot keeps its name (copying the Couplet onto « Couplet 2 »).
     list[index] = synced.currentSceneContent().copy(label = list[index].label)
     val automation = synced.automation.map { lane ->
@@ -442,7 +477,7 @@ fun Project.clearCurrentScene(): Project = copy(
 fun Project.copyOf(index: Int): Int? {
     val all = allScenes
     val s = all.getOrNull(index)?.takeUnless { it.isEmpty } ?: return null
-    fun content(scene: Scene) = scene.copy(name = "", label = "", chordStarts = emptyMap(), drums = scene.drums.copy(metreBefore = null))
+    fun content(scene: Scene) = scene.copy(name = "", label = "", chordStarts = emptyMap(), ownHits = emptyMap(), drums = scene.drums.copy(metreBefore = null))
     return (0 until index).firstOrNull { content(all[it]) == content(s) }
 }
 
@@ -851,11 +886,11 @@ private fun partCurveDrawn(before: Project, after: Project): Boolean {
 
 /**
  * What the editors write into the scene shown, and nothing shared by every scene (pad sounds and
- * pans, the 303's sound and root, a part's name): the drum hits and their rolls, the loop length,
+ * pans, the 303's sound and root, a part's name): the drum hits and their rolls, the loop length, a pad's own,
  * the acid steps, the notes of every instrument track.
  */
 private fun Project.patternShown(): List<Any> = listOf(
-    drums.steps, drums.lanes.map { it.hits },
+    drums.steps, drums.lanes.map { it.hits to it.length },
     acid.length, acid.steps, acid.locked,
     synthNotes, tracks.map { it.id to it.notes },
 )

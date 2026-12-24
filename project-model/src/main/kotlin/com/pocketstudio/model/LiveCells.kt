@@ -152,7 +152,7 @@ private fun Project.grownTo(scene: Int): Project {
     if (scene < allScenes.size) return this
     val synced = syncScenes()
     val all = synced.allScenes
-    return synced.copy(scenes = all + List(scene + 1 - all.size) { Scene() })
+    return synced.copy(scenes = all + List(scene + 1 - all.size) { newScene() })
 }
 
 /** [editScene] that also reaches a new brick past the last one ([grownTo]). */

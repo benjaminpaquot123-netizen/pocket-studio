@@ -58,7 +58,7 @@ corrige: V1-246 | gravité: mineur
 - `PadLiveScreen.kt` (attendu) : `SOUNDS_LAND_MS` et `padWithRoom` gardés tous les deux.
 - `engine/host-tests/engine_tests.cpp` (non annoncé par la fiche) : la fusion de `eq/c18t-44` y était aussi en conflit ; les lignes `c18t_37_tests.inc` et `PS_C18T37_TESTS` venues de `eq/c18t-81` sont gardées. Tests du moteur rejoués (voir « Résultats »).
 - Zones de `I18n.kt` : toutes, une fois chacune.
-- Avant la relecture, `eq/c18t-81` avait avancé (dafa43e7a, relue) : sa tête est fusionnée dans 006bdbcc2, sans conflit. Code neuf : `Challenge.kt`, `PartyMode.kt`, `PadChallenge.kt` seulement. `eq/c18t-44` avait avancé aussi (1fa9b2891), par des fusions seulement ; une fois relue (48fe07da8), sa tête est fusionnée dans 87255ea4. Un conflit, dans `engine/host-tests/engine_tests.cpp`, au même endroit qu'à l'ouverture : les deux lignes de `c18t_37` sont gardées. Cette fusion ne change aucun code, seulement `c18t-44-relecture.md`.
+- Avant la relecture, `eq/c18t-81` avait avancé (dafa43e7a, relue) : sa tête est fusionnée dans 006bdbcc2, sans conflit. Code neuf : `Challenge.kt`, `PartyMode.kt`, `PadChallenge.kt` seulement. `eq/c18t-44` avait avancé aussi (1fa9b289d), par des fusions seulement ; une fois relue (48fe07da8), sa tête est fusionnée dans 87255ea4. Un conflit, dans `engine/host-tests/engine_tests.cpp`, au même endroit qu'à l'ouverture : les deux lignes de `c18t_37` sont gardées. Cette fusion ne change aucun code, seulement `c18t-44-relecture.md`.
 
 ## Résultats
 

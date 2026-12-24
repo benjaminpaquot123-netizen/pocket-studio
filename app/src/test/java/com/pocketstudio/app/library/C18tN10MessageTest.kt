@@ -135,6 +135,29 @@ class C18tN10MessageTest {
         assertTrue("back on its page: $said", "Pack a" in said)
     }
 
+    /** Back to the styles and the same style chosen again: the same page, its message with it. */
+    @Test
+    fun theSameStyleChosenAgainKeepsItsMessage() {
+        failOn("a")
+        vm.back()
+        assertEquals("on the styles' page", "", said)
+        vm.chooseStyle("jump_up")
+        assertTrue("the page it failed on: $said", "Pack a" in said)
+    }
+
+    /** A list read offline, then « Tout télécharger » that works: the network is back, the list says so. */
+    @Test
+    fun aDownloadOfEverythingThatWorksIsNoLongerOffline() {
+        offer(publish("a"))
+        @Suppress("UNCHECKED_CAST")
+        val packs = SoundLibraryViewModel::class.java.getDeclaredField("_packs").apply { isAccessible = true }.get(vm) as MutableStateFlow<PacksUi>
+        packs.value = packs.value.copy(index = (packs.value.index as IndexState.Ready).copy(offline = true))
+        vm.downloadAll(complete = false)
+        waitFor("everything there") { vm.packs.value.queue == null }
+        assertTrue("control: it came", vm.packs.value.installed.any { it.id == "a" })
+        assertEquals(false, (vm.packs.value.index as IndexState.Ready).offline)
+    }
+
     /** Control: another style is another set of pages. */
     @Test
     fun control_anotherStyleDoesNotSayIt() {

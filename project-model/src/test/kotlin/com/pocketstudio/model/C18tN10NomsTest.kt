@@ -32,17 +32,32 @@ class C18tN10NomsTest {
         assertEquals("a".repeat(ProjectCatalog.MAX_NAME - 1), nameOf(id))
     }
 
+    /** Every length around each cut: « (copie) » and the numbers cut earlier than 40. */
     @Test
-    fun aProjectDuplicatedAnImportAndAFreeName() {
-        // Every length around each cut: the suffix « (copie) » and the numbers cut earlier than 40.
-        for (n in 10..ProjectCatalog.MAX_NAME) {
-            assertWhole("free name, $n", catalog.freeName(long(n)))
+    fun aFreeNameAndACopy() {
+        for (n in 28..ProjectCatalog.MAX_NAME) {
             assertWhole("before the evening, $n", ProjectCatalog.beforeSessionName(long(n)))
-        }
-        for (n in 20..ProjectCatalog.MAX_NAME step 1) {
-            val id = catalog.create(Project(name = long(n)))
+            // The name is taken as it is shown: the free one is cut to hold its number.
+            val taken = long(n).takeWhole(ProjectCatalog.MAX_NAME)
+            val id = catalog.create(Project(name = taken))
+            val free = catalog.freeName(taken)
+            assertTrue("control: a number was added to « $free »", free != taken && free.endsWith(" 2"))
+            assertWhole("free name, $n", free)
+            assertWhole("name of a copy, $n", catalog.copyName(taken))
             assertWhole("duplicated, $n", nameOf(catalog.duplicate(id, long(n))))
         }
+    }
+
+    /** A .zip whose song has a name longer than the app allows. */
+    @Test
+    fun aProjectImported() {
+        val zip = java.io.ByteArrayOutputStream()
+        java.util.zip.ZipOutputStream(zip).use { z ->
+            z.putNextEntry(java.util.zip.ZipEntry("project.json"))
+            z.write(ProjectJson.encode(Project(name = long(ProjectCatalog.MAX_NAME - 1))).toByteArray())
+        }
+        val got = nameOf(catalog.importZip(zip.toByteArray().inputStream()).id)
+        assertEquals("a".repeat(ProjectCatalog.MAX_NAME - 1), got)
     }
 
     /** Control: a name that fits keeps its emoji. */

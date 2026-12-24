@@ -125,6 +125,28 @@ class C18tN10InstrumentsTest {
         waitFor("online again") { shown("real_offline") == 0 }
     }
 
+    /** The same, the list read online by this very session: the plane mode comes after, the panel opens again. */
+    @Test
+    fun offlineIsSaidWhenTheNetworkWentAwaySinceTheList() {
+        listReadBefore()
+        val published = com.pocketstudio.model.SoundPacks.parseIndex(File(PackStore.dir(app), "catalogue.json").readText())
+        PackStore.catalogueForTest = { published }
+        val lib = SoundLibraryViewModel(app)
+        val picked = mutableListOf<String>()
+        panel(lib, picked)
+        lib.refreshPacks()
+        waitFor("the list") { lib.packs.value.index is IndexState.Ready }
+        assertEquals("control: online", 0, shown("real_offline"))
+        PackStore.catalogueForTest = null
+        lib.refreshPacks()
+        waitFor("offline, said before a touch") { shown("real_offline") == 1 }
+        compose.onNodeWithTag("real_${piano.pack}").performScrollTo().performClick()
+        assertEquals("control: the list still serves", listOf(piano.pack), picked)
+        PackStore.catalogueForTest = { published }
+        lib.refreshPacks()
+        waitFor("online again") { shown("real_offline") == 0 }
+    }
+
     /** Control: online, nothing is said. */
     @Test
     fun control_onlineNothingIsSaid() {

@@ -1,0 +1,212 @@
+package com.pocketstudio.app.session
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import com.pocketstudio.model.DrumPattern
+import com.pocketstudio.model.Scene
+import com.pocketstudio.model.SongPart
+import com.pocketstudio.ui.PocketStudioTheme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** Lot C18T-45: « Structure », its rows, a part's sheet and what the help says. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w360dp-h780dp")
+class C18t45StructureTest {
+    @get:Rule val compose = createComposeRule()
+
+    private fun show(
+        song: List<SongPart>, vararg labels: String, fontScale: Float = 1f, playing: Boolean = false, songIndex: Int = -1,
+        songStep: () -> Int = { -1 }, actions: SessionActions = SessionActions(),
+    ) = compose.setContent {
+        PocketStudioTheme {
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale)) {
+                SessionScreen(
+                    SessionScreenUi(
+                        scenes = List(Scene.MAX) { if (it < labels.size) Scene(name = Scene.NAMES[it], label = labels[it], drums = DrumPattern()) else null },
+                        current = 0, pending = null, song = song, songIndex = songIndex, playing = playing, tempoBpm = 120.0, songStep = songStep,
+                    ),
+                    actions, arrangeOnly = true,
+                )
+            }
+        }
+    }
+
+    private fun text(tag: String): String =
+        compose.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString("") { it.text }
+
+    private fun layout(node: SemanticsNodeInteraction): TextLayoutResult {
+        val out = mutableListOf<TextLayoutResult>()
+        node.fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!.invoke(out)
+        return out.single()
+    }
+
+    private fun touch(tag: String) {
+        compose.onNodeWithTag(tag).performScrollTo().performClick()
+        compose.waitForIdle()
+    }
+
+    // ---- V1-054: « Je touche « Monter » une fois : la partie passe devant sa voisine entière, sans la couper. »
+
+    private val cut = arrayOf("Intro", "Groove", "Groove 2", "Refrain")
+
+    @Test
+    fun upPassesBeforeTheWholeNeighbour() {
+        val moves = mutableListOf<Pair<Int, Int>>()
+        show(List(4) { SongPart(it) }, *cut, actions = SessionActions(movePart = { a, b -> moves += a to b }))
+        touch("part_menu_3")
+        touch("part_up_3")
+        assertEquals(listOf(3 to 1), moves)
+    }
+
+    @Test
+    fun downPassesAfterTheWholeNeighbour() {
+        val moves = mutableListOf<Pair<Int, Int>>()
+        show(List(4) { SongPart(it) }, *cut, actions = SessionActions(movePart = { a, b -> moves += a to b }))
+        touch("part_menu_0")
+        touch("part_down_0")
+        assertEquals(listOf(0 to 2), moves)
+    }
+
+    // ---- V1-004: « Je touche le menu de la carte « A · Intro » : la fiche porte ce nom et renomme cette partie. »
+
+    @Test
+    fun theSheetOfAFoldedPartBearsItsNameAndRenamesIt() {
+        // The song starts with the cut's second piece: the row still reads « A · Intro ».
+        show(listOf(SongPart(1), SongPart(0)), "Intro", "Intro 2")
+        touch("part_menu_0")
+        val title = text("part_sheet_title")
+        assertTrue(title, title.endsWith("A · Intro"))
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag("part_rename_0").performScrollTo().performClick()
+        compose.mainClock.advanceTimeBy(500)
+        val said = compose.onAllNodes(androidx.compose.ui.test.hasText("Nommer la partie", substring = true)).fetchSemanticsNodes()
+            .flatMap { it.config[SemanticsProperties.Text] }.map { it.text }
+        assertEquals(listOf("Nommer la partie A"), said)
+    }
+
+    // ---- V1-209: « Je touche la partie 18 dans la liste : son panneau affiche aussi « Partie 18 ». »
+
+    @Test
+    fun theSheetOfAnUnnamedPartSaysItsRowsNumber() {
+        show(listOf(SongPart(0), SongPart(17)), *Array(18) { if (it == 17) "" else "Couplet" })
+        touch("part_open_1")
+        val title = text("part_sheet_title")
+        assertTrue(title, title.startsWith("Partie 18"))
+    }
+
+    // ---- V1-172: « Sur chaque ligne de partie, B comprise, « × 1 » est aligné entre − et +. »
+
+    @Test
+    fun everyCountStandsOnOneLineDown() {
+        show(listOf(SongPart(0), SongPart(1, bars = 16), SongPart(2, repeats = 8), SongPart(3)), "Intro", "Couplet", "Refrain", "")
+        val at = listOf("part_repeats_0", "part_bars_1", "part_repeats_2", "part_repeats_3").map { tag ->
+            compose.onNodeWithTag(tag, useUnmergedTree = true).getUnclippedBoundsInRoot().let { (it.left.value + it.right.value) / 2 }
+        }
+        assertTrue("$at", at.all { kotlin.math.abs(it - at[0]) < 1f })
+    }
+
+    // ---- V1-194: « Dans Structure, « 16 mes. » se lit en entier. »
+
+    private fun barsWhole(scale: Float) {
+        show(listOf(SongPart(0, bars = 16), SongPart(1)), "Intro", "Couplet", fontScale = scale)
+        val l = layout(compose.onNodeWithTag("part_bars_0", useUnmergedTree = true))
+        assertTrue(l.layoutInput.text.text, l.layoutInput.text.text.endsWith("mes."))
+        assertTrue("${l.multiParagraph.intrinsics.maxIntrinsicWidth} > ${l.size.width}", l.multiParagraph.intrinsics.maxIntrinsicWidth <= l.size.width + 1f)
+        val box = compose.onNodeWithTag("part_menu_0").getUnclippedBoundsInRoot()
+        assertTrue("$box", box.right <= 360.dp)
+    }
+
+    @Test fun theBarsAreReadWhole() = barsWhole(1f)
+
+    @Test fun theBarsAreReadWholeAt130() = barsWhole(1.3f)
+
+    @Test fun theBarsAreReadWholeAt200() = barsWhole(2f)
+
+    // ---- V1-251: « Je touche une partie comme l'écran le dit : le réglage de sa longueur apparaît. »
+
+    @Test
+    fun touchingAPartAsTheScreenSaysShowsItsLength() {
+        show(List(4) { SongPart(it) }, *cut)
+        val help = text("song_help")
+        assertTrue(help, "bouts" in help)
+        touch("song_section_open_1")
+        touch("part_open_1")
+        compose.onNodeWithTag("part_sheet_length").assertExists()
+    }
+
+    @Test
+    fun withoutAPartInPiecesTheHelpStaysShort() {
+        show(listOf(SongPart(0), SongPart(1)), "Intro", "Refrain")
+        assertFalse("bouts" in text("song_help"))
+    }
+
+    // ---- V1-161: « L'aide des répétitions dit en mots simples pourquoi les boutons − et + sont gris. »
+
+    @Test
+    fun theRepeatsHelpSaysWhyInPlainWords() {
+        show(listOf(SongPart(0), SongPart(1, bars = 1)), "Intro", "Refrain")
+        val help = text("song_repeats_help")
+        assertTrue(help, "gris" in help && "une seule fois" in help)
+        assertFalse(help, "Gris : durée fixée" in help)
+    }
+
+    // ---- V1-228: « Une partie tourne en boucle : le temps affiché ne dépasse jamais la durée. »
+
+    @Test
+    fun theClockNeverPassesTheLength() {
+        // One bar at 120: two seconds; the loop's step goes on to forty.
+        val step = mutableIntStateOf(0)
+        show(listOf(SongPart(0, bars = 1)), "Intro", playing = true, songIndex = 0, songStep = { step.intValue })
+        listOf(0, 15, 16, 20, 320).forEach { s ->
+            step.intValue = s
+            compose.waitForIdle()
+            val (now, total) = clock("song_clock")
+            assertTrue("$now > $total at $s", now < total)
+        }
+    }
+
+    private fun clock(tag: String): Pair<Int, Int> {
+        val node = compose.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode()
+        fun all(n: androidx.compose.ui.semantics.SemanticsNode): List<String> =
+            n.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } + n.children.flatMap(::all)
+        val m = Regex("(\\d+):(\\d\\d) / (\\d+):(\\d\\d)").find(all(node).joinToString(" "))!!.groupValues.drop(1).map { it.toInt() }
+        return (m[0] * 60 + m[1]) to (m[2] * 60 + m[3])
+    }
+
+    // ---- V1-046: « Téléphone couché, le champ du nom a sa hauteur normale. »
+
+    @Test
+    @Config(sdk = [35], qualifiers = "w780dp-h360dp-land")
+    fun theNameFieldKeepsItsHeightLyingDown() {
+        compose.setContent { PocketStudioTheme { Box(Modifier.width(300.dp).height(130.dp)) { RenameSceneFields("Refrain") {} } } }
+        val b = compose.onAllNodesWithTag("scene_name_field")[0].getUnclippedBoundsInRoot()
+        assertTrue("${b.bottom - b.top}", b.bottom - b.top >= 48.dp)
+    }
+}

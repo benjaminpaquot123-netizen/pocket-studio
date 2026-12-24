@@ -1,0 +1,17 @@
+Écran 64 (540x1170)
+texte « Mettre Ma chanson préférée dans mon projet » @ 270,96
+texte « Tempo » @ 71,195
+choix « Mon projet prend le tempo de Ma chanson préférée (120 BPM) » @ 270,252
+choix « Ma chanson préférée se cale sur mon tempo (105 BPM) » [sélectionné] @ 270,330
+texte « La tonalité » @ 90,399
+texte « Ma chanson préférée est en La mineur. » @ 228,435
+case « Mes synthés et basses jouent en La mineur » [non coché] @ 270,492
+texte « Où la mettre » @ 99,561
+choix « Toute la chanson, à partir de la brique A » @ 270,618
+choix « Seulement un passage » @ 270,696
+choix « Juste la voix sur mon beat » [sélectionné] @ 270,774
+texte « Parties » @ 73,843
+interrupteur « Faire des briques avec ses parties Ton morceau a déjà ses parties » [désactivé, non coché] @ 270,900
+texte « Ma chanson préférée suivra ton tempo (105 BPM), sans changer de hauteur. » @ 270,984
+texte « Annuler » @ 123,1086
+bouton « Mettre dans mon projet » @ 349,1086

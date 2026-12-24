@@ -1,0 +1,16 @@
+welcome
+?
+rhythm/tab_simple_Rythme
+simple_tracks/tab_simple_Morceau
+dialogue:« Rinomina »
+dialogue:« Traccia audio »
+dialogue:part_header_menu
+help_labels
+plus
+dialogue:library
+dialogue:mode_switch
+plus/tab_Plus
+tab_Structure
+tab_Sons
+launch
+session/tab_simple_Morceau

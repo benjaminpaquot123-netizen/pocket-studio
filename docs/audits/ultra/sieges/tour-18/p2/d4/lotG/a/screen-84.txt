@@ -1,0 +1,20 @@
+Écran 84 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 15 (Conga) » @ 177,69
+texte « Nowa wersja: więcej dźwięków » [coupé] @ 254,89
+texte « Amapiano » @ 158,129
+texte « Usuń » @ 1052,142
+texte « 104 dźwięki · 1,6 MB na urządzeniu » @ 262,160
+bouton (notes sur une pile) « Pokaż jej dźwięki » › @ 600,232
+texte « Wolne basy » @ 168,309
+bouton « Pobierz » @ 1022,322
+texte « 19 dźwięków · 3 MB » @ 192,340
+texte « Dęte drewniane » @ 191,390
+texte « Anuluj » @ 1046,406
+texte « 1 dźwięk · 7 MB » @ 173,421
+texte « Boom bap » @ 160,472
+bouton « Aktualizuj » @ 1009,498
+texte « 120 dźwięków · 31 kB na urządzeniu » @ 266,503
+texte « Nowa wersja: więcej dźwięków » @ 254,528

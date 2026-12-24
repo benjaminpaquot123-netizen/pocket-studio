@@ -1,0 +1,31 @@
+Écran 71 (616x1371)
+icône (dossier ouvert) ✓ « Gabber » @ 189,42
+bouton « 专业 » @ 411,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+texte « 渐强段 2 37/216 » @ 314,144
+bouton « 175  BPM » @ 114,144
+bouton (flèches en boucle) [état « 关 »] @ 490,144
+bouton « ? » @ 571,144
+bouton ← « 更多  · 帮助 » @ 308,240
+bouton « 打开我这首歌的向导 » [coupé] @ 308,308
+bouton (notes sur une pile) «   音乐词汇，听着学 » @ 308,392
+texte « 顶部栏下方横条末尾的“?”会给界面加上标签：点一下显示，再点一下隐藏。 » @ 308,525
+texte « 在应用里，词语旁边的小“?”也会解释它。 » @ 308,671
+texte « 在另一台设备上继续你的歌曲：“分享” › “把歌曲保存为 .zip”（包含所有声音的 .zip），然后在另一台设备上：我的项目 › “导入歌曲（.zip）”。 » [coupé] @ 308,871
+bouton (boussole) « 向导  · 底鼓：音色、Pattern、在哪里播放 32 % » ⌃ [état « 已收起 »] @ 308,1042
+texte « 175 速度 » @ 451,1134
+icône ↶ « 撤销 » @ 152,1134
+icône ↷ « 重做 » [désactivé] @ 249,1134
+bouton ▶ « 歌曲 » @ 347,1135
+icône (trois points reliés) « 分享 » @ 554,1134
+icône (dossier ouvert) « 歌曲 » @ 48,1134
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » @ 181,1251
+onglet (curseurs) « 混音 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » [sélectionné] @ 559,1251
+texte « ●  REC » @ 331,1341
+texte « ✎  记一笔 » @ 459,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 144,1341

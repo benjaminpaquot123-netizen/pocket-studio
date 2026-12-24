@@ -1,0 +1,40 @@
+Écran 47 (540x1170)
+icône (dossier ouvert) ✓ « Acid Techno Gespeichert » @ 159,42
+texte « Pro » @ 345,42
+icône ● @ 417,42
+bouton ▶ « dieser Teil » @ 492,42
+bouton « 138  BPM » @ 73,114
+icône « Break Takt 105/176 » ▾ @ 239,114
+bouton (flèches en boucle) [état « aus »] @ 414,114
+bouton « ? » @ 495,114
+image (courbe) @ 0,0
+curseur [coupé, état « Nein », à 0 %, poignée @ 48,156] @ 270,156
+bouton « 4. Stereobreite » @ 270,225
+icône ⏻ @ 246,297
+icône ⌃ @ 318,297
+icône ⌄ [désactivé] @ 390,297
+icône ✕ @ 462,297
+bouton « Alles » [sélectionné] @ 181,375
+bouton « A · Intro » @ 305,375
+bouton « B · Groove » [coupé] @ 438,375
+texte « Spielt in: » @ 82,375
+texte « Ein Effekt kann nur in bestimmten Teilen spielen: Tippe auf ihre Buchstaben. » @ 270,444
+bouton + «   Effekt hinzufügen » @ 270,513
+bouton « Spektrumanalyse » [sélectionné] @ 156,597
+texte « Bässe  ·  Mitten  ·  Höhen » @ 270,834
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 30 % » ⌃ [état « eingeklappt »] @ 270,882
+icône (dossier ouvert) « Songs » @ 48,954
+icône ↶ « Rückgängig » @ 139,954
+icône ↷ « Wiederholen » @ 224,954
+bouton ■ « der Song » @ 310,954
+texte « 138 Tempo » @ 400,954
+icône (trois points reliés) « Teilen » @ 491,954
+onglet (ligne brisée et points) « Struktur » @ 49,1050
+onglet (touches de piano) « Sounds » @ 160,1050
+onglet (curseurs) « Mix » [sélectionné] @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Mehr » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Notieren » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 138,1140

@@ -1,0 +1,489 @@
+#0 SIEGE lang=pt-BR device=tablet11Land font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.2 simule_s=2.4 jvm_s=18.5 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 8e7a07dcf0 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 1334 229
+#1 DOIGT launch_new « Nova música »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE 8f55b43276 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 960 390
+#2 DOIGT starter_wizard « Faça uma música pra mim »
+#3 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 4a4eb94a79 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 960 1074
+#3 DOIGT mode_card_pro « Pro »
+#4 ROUTE dialogue:wizard | MODE pro | EMPREINTE fd599f447f | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#4 LAYOUT CONTRAST « Excluir » 4.30:1 (needs 4.5:1, 14 sp)
+#4 LAYOUT CONTRAST « Excluir » 4.44:1 (needs 4.5:1, 14 sp)
+#4 > touche 960 285
+#4 DOIGT wizard_family_Techno « Techno »
+#5 ROUTE dialogue:wizard | MODE pro | EMPREINTE 7d5c49f0da | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 960 414
+#5 DOIGT wizard_style_techno « Techno »
+#6 ROUTE dialogue:wizard | MODE pro | EMPREINTE 3c3070964e | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 988 498
+#6 DOIGT wizard_style_play_techno «  Criar e ouvir »
+#7 ROUTE tab_Structure | MODE pro | EMPREINTE 7cfedb44b9 | project=p-8efa942f no tuto
+#7 SON Son : le morceau joue (partie « H »).
+#7 > touche 391 183
+#7 DOIGT structure_parts « Partes »
+#8 ROUTE tab_Structure | MODE pro | EMPREINTE 5899bc8956 | project=p-8efa942f no tuto
+#8 SON Son : le morceau joue (partie « H »).
+#8 LAYOUT CONTRAST « CAPÍTULO 1 · OS SONS E OS PADRÕES » 4.30:1 (needs 4.5:1, 12 sp)
+#8 LAYOUT CONTRAST « ↗ » 3.38:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « A ficha da faixa “Kick” » 3.91:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « ↗ » 3.42:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « Outra ideia de som » 3.95:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « ↗ » 3.44:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « Onde ele toca » 4.02:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « ↗ » 3.50:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « Guardar este som nos meus favoritos » 4.08:1 (needs 4.5:1, 14 sp)
+#8 > glisse 400 1080 400 500
+#8 DOIGT song_section_open_4 « B · Groove »
+#9 ROUTE tab_Structure | MODE pro | EMPREINTE 002cac3495 | project=p-8efa942f no tuto
+#9 SON Son : le morceau joue (partie « H »).
+#9 > touche 549 690
+#9 DOIGT song_section_arrow_11
+#10 ROUTE tab_Structure | MODE pro | EMPREINTE dde9736533 | project=p-8efa942f no tuto
+#10 SON Son : le morceau joue (partie « H »).
+#10 > touche 198 690
+#10 DOIGT song_section_play_11
+#11 ROUTE tab_Structure | MODE pro | EMPREINTE daf646d734 | project=p-8efa942f no tuto
+#11 SON Son : le morceau joue (partie « C »).
+#11 > touche 381 864
+#11 DOIGT dans:part_11
+#12 ROUTE tab_Structure | MODE pro | EMPREINTE b72b0bb2ea | project=p-8efa942f no tuto
+#12 SON Son : le morceau joue (partie « C »).
+#12 LAYOUT OVERLAP « Techno » over « Feito: nova duração para C · Drop » (56 x 11 dp)
+#12 LAYOUT OVERLAP « Salvo » over « Feito: nova duração para C · Drop » (34 x 9 dp)
+#12 LAYOUT OVERLAP « Techno » over the touchable « Fechar » (58 x 19 dp)
+#12 LAYOUT OVERLAP « Salvo » over the touchable « Fechar » (34 x 18 dp)
+#12 LAYOUT CONTRAST « CAPÍTULO 0 · A MOLDURA » 4.30:1 (needs 4.5:1, 12 sp)
+#12 LAYOUT CONTRAST « ↗ » 3.47:1 (needs 4.5:1, 14 sp)
+#12 LAYOUT CONTRAST « Ver as partes » 4.02:1 (needs 4.5:1, 14 sp)
+#12 LAYOUT CONTRAST « Desfazer » 3.63:1 (needs 4.5:1, 14 sp)
+#12 LAYOUT LABEL « done_bar » touchable without text nor description
+#12 > touche 465 840
+#12 DOIGT rien (texte « 6 comp. »)
+#13 ROUTE tab_Structure | MODE pro | EMPREINTE cbd2df90f7 | project=p-8efa942f no tuto
+#13 SON Son : le morceau joue (partie « C »).
+#13 > touche 621 864
+#13 DOIGT part_menu_11
+#13 DIALOGUE 0.7 s
+#14 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 69a64f77d1 | project=p-8efa942f no tuto
+#14 SON Son : le morceau joue (partie « C »).
+#14 LAYOUT OVERLAP « Parte 12 · C · Drop » over the touchable « Fechar painel » (185 x 28 dp)
+#14 LAYOUT OVERLAP « 6 comp. » over the touchable « Fechar painel » (55 x 17 dp)
+#14 LAYOUT OVERLAP « Fechar » over the touchable « Fechar painel » (46 x 20 dp)
+#14 LAYOUT OVERLAP « Volta em vários pontos da música (4). Modificar: » over the touchable « Fechar painel » (323 x 20 dp)
+#14 LAYOUT OVERLAP « Só esta » over the touchable « Fechar painel » (51 x 20 dp)
+#14 LAYOUT OVERLAP « Todas as 4 » over the touchable « Fechar painel » (74 x 20 dp)
+#14 LAYOUT OVERLAP « Virada no fim » over the touchable « Fechar painel » (91 x 20 dp)
+#14 LAYOUT OVERLAP « Break depois · 4 comp. » over the touchable « Fechar painel » (157 x 20 dp)
+#14 LAYOUT OVERLAP « Break depois · 8 comp. » over the touchable « Fechar painel » (156 x 20 dp)
+#14 LAYOUT OVERLAP « Subida antes · 4 comp. » over the touchable « Fechar painel » (157 x 20 dp)
+#14 LAYOUT OVERLAP « Subida antes · 8 comp. » over the touchable « Fechar painel » (156 x 20 dp)
+#14 LAYOUT OVERLAP « Fade-in » over the touchable « Fechar painel » (52 x 20 dp)
+#14 LAYOUT OVERLAP « Fade-out » over the touchable « Fechar painel » (62 x 20 dp)
+#14 LAYOUT OVERLAP « Adicionar um final » over the touchable « Fechar painel » (125 x 20 dp)
+#14 LAYOUT OVERLAP « Adicionar uma estrofe » over the touchable « Fechar painel » (150 x 20 dp)
+#14 LAYOUT OVERLAP « Energia: 3 » over the touchable « Fechar painel » (68 x 20 dp)
+#14 LAYOUT OVERLAP « 1 · pads » over the touchable « Fechar painel » (52 x 20 dp)
+#14 LAYOUT OVERLAP « 2 · + baixo » over the touchable « Fechar painel » (71 x 20 dp)
+#14 LAYOUT OVERLAP « 3 · + bateria » over the touchable « Fechar painel » (81 x 20 dp)
+#14 LAYOUT OVERLAP « 4 · no máximo » over the touchable « Fechar painel » (97 x 20 dp)
+#14 LAYOUT OVERLAP « Duração » over the touchable « Fechar painel » (57 x 20 dp)
+#14 LAYOUT OVERLAP « ×2 » over the touchable « Fechar painel » (18 x 20 dp)
+#14 LAYOUT OVERLAP « compassos » over the touchable « Fechar painel » (70 x 18 dp)
+#14 LAYOUT OVERLAP « OK » over the touchable « Fechar painel » (21 x 20 dp)
+#14 LAYOUT OVERLAP « Parte » over the touchable « Fechar painel » (35 x 20 dp)
+#14 LAYOUT OVERLAP « Renomear » over the touchable « Fechar painel » (69 x 20 dp)
+#14 LAYOUT OVERLAP « Subir » over the touchable « Fechar painel » (36 x 20 dp)
+#14 LAYOUT OVERLAP « Descer » over the touchable « Fechar painel » (48 x 20 dp)
+#14 LAYOUT OVERLAP « Duplicar » over the touchable « Fechar painel » (58 x 20 dp)
+#14 LAYOUT OVERLAP « Inserir depois » over the touchable « Fechar painel » (94 x 20 dp)
+#14 > touche 891 1031
+#14 DOIGT name_clear
+#14 DIALOGUE 0.3 s
+#15 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 7aa3e19b91 | project=p-8efa942f no tuto
+#15 SON Son : le morceau joue (partie « C »).
+#15 > ecris 3
+#15 DIALOGUE 0.2 s
+#16 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 399ec85923 | project=p-8efa942f no tuto
+#16 SON Son : le morceau joue (partie « C »).
+#16 > touche 979 1024
+#16 DOIGT part_bars_ok « OK »
+#16 DIALOGUE 0.4 s
+#17 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 868a25644c | project=p-8efa942f no tuto
+#17 SON Son : le morceau joue (partie « C »).
+#17 LAYOUT OVERLAP « 3 comp. » over the touchable « Fechar painel » (55 x 17 dp)
+#17 LAYOUT OVERLAP « Feito: nova duração para C · Drop » over the touchable « Fechar painel » (224 x 20 dp)
+#17 > touche 1191 291
+#17 DOIGT part_edit_all « Todas as 4 »
+#17 DIALOGUE 0.4 s
+#18 ROUTE tab_Structure | MODE pro | EMPREINTE 8900a56083 | project=p-8efa942f no tuto
+#18 SON Son : la musique du projet joue en boucle.
+#18 > touche 60 280
+#18 DOIGT tab_Sons « Sons »
+#19 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 8186b7c4b4 | project=p-8efa942f no tuto
+#19 SON Son : la musique du projet joue en boucle.
+#19 LAYOUT CUT « Sub 1 · Seleção Techno » ellipsized (« … »)
+#19 LAYOUT CUT « Stab 1 · Seleção Techno » ellipsized (« … »)
+#19 LAYOUT CONTRAST « ⇠ » 4.34:1 (needs 4.5:1, 14 sp)
+#19 > touche 944 180
+#19 DOIGT track_1 « Stabs »
+#20 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 89273e6b43 | project=p-8efa942f no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 > touche 1126 183
+#20 DOIGT track_sound_1 « Trocar o som de Stabs »
+#21 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 88f9778fe9 | project=p-8efa942f no tuto
+#21 SON Son : la musique du projet joue en boucle.
+#21 LAYOUT OVERLAP « Som de Stabs » over the touchable « Fechar painel » (145 x 28 dp)
+#21 LAYOUT OVERLAP « Toque num som: ele substitui o desta faixa na música inteira. » over the touchable « Fechar painel » (368 x 18 dp)
+#21 LAYOUT OVERLAP « Leads » over the touchable « Fechar painel » (47 x 24 dp)
+#21 LAYOUT OVERLAP « Lead » over the touchable « Fechar painel » (33 x 17 dp)
+#21 LAYOUT OVERLAP « Serra · sustentado » over the touchable « Fechar painel » (110 x 16 dp)
+#21 LAYOUT OVERLAP « Lead quadrado » over the touchable « Fechar painel » (101 x 17 dp)
+#21 LAYOUT OVERLAP « Quadrada · sustentado » over the touchable « Fechar painel » (135 x 16 dp)
+#21 LAYOUT OVERLAP « Lead acid » over the touchable « Fechar painel » (65 x 17 dp)
+#21 LAYOUT OVERLAP « Supersaw » over the touchable « Fechar painel » (68 x 17 dp)
+#21 LAYOUT OVERLAP « Serra · 7 vozes · sustentado » over the touchable « Fechar painel » (165 x 16 dp)
+#21 LAYOUT OVERLAP « Lead trance » over the touchable « Fechar painel » (79 x 17 dp)
+#21 LAYOUT OVERLAP « Serra · 4 vozes · sustentado » over the touchable « Fechar painel » (167 x 16 dp)
+#21 LAYOUT OVERLAP « Hoover » over the touchable « Fechar painel » (49 x 17 dp)
+#21 LAYOUT OVERLAP « Aleatório » over the touchable « Fechar painel » (63 x 20 dp)
+#21 LAYOUT OVERLAP « Guardar este som » over the touchable « Fechar painel » (121 x 20 dp)
+#21 LAYOUT OVERLAP « “Guardar este som” o salva nos seus favoritos, para todos os seus projetos. » over the touchable « Fechar painel » (455 x 18 dp)
+#21 LAYOUT OVERLAP « INSTRUMENTOS REAIS » over the touchable « Fechar painel » (156 x 16 dp)
+#21 LAYOUT OVERLAP « Gravados nota por nota. Para baixar uma vez só (Wi-Fi recomendado); enquanto isso, a faixa toca um som de synth. » over the touchable « Fechar painel » (593 x 36 dp)
+#21 LAYOUT OVERLAP « Piano de cauda » over the touchable « Fechar painel » (103 x 17 dp)
+#21 LAYOUT OVERLAP « Para baixar: 11 MB » over the touchable « Fechar painel » (107 x 16 dp)
+#21 LAYOUT OVERLAP « Piano de concerto » over the touchable « Fechar painel » (122 x 17 dp)
+#21 LAYOUT OVERLAP « Para baixar: 16 MB » over the touchable « Fechar painel » (109 x 16 dp)
+#21 LAYOUT OVERLAP « Cordas » over the touchable « Fechar painel » (48 x 17 dp)
+#21 LAYOUT OVERLAP « Para baixar: 9 MB » over the touchable « Fechar painel » (104 x 16 dp)
+#21 LAYOUT OVERLAP « Cordas pizzicato » over the touchable « Fechar painel » (114 x 17 dp)
+#21 LAYOUT OVERLAP « Para baixar: 2 MB » over the touchable « Fechar painel » (103 x 16 dp)
+#21 LAYOUT OVERLAP « Metais » over the touchable « Fechar painel » (45 x 17 dp)
+#21 LAYOUT OVERLAP « Para baixar: 6 MB » over the touchable « Fechar painel » (104 x 16 dp)
+#21 LAYOUT OVERLAP « Madeiras » over the touchable « Fechar painel » (63 x 17 dp)
+#21 LAYOUT OVERLAP « Para baixar: 7 MB » over the touchable « Fechar painel » (102 x 16 dp)
+#21 LAYOUT OVERLAP « Harpa » over the touchable « Fechar painel » (41 x 11 dp)
+#21 LAYOUT OVERLAP « Baixo 808 » over the touchable « Fechar painel » (68 x 17 dp)
+#21 > touche 1191 549
+#21 DOIGT synth_sounds_21 « Hoover »
+#22 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7400a25725 | project=p-8efa942f no tuto
+#22 SON Son : la musique du projet joue en boucle.
+#22 LAYOUT OVERLAP « Techno » over « Som novo: Hoover » (56 x 11 dp)
+#22 LAYOUT OVERLAP « Salvo » over « Som novo: Hoover » (34 x 9 dp)
+#22 > touche 327 339
+#22 DOIGT mode_notes « Notas »
+#23 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e6a4fb84ab | project=p-8efa942f no tuto
+#23 SON Son : la musique du projet joue en boucle.
+#23 LAYOUT CONTRAST « − » 4.37:1 (needs 4.5:1, 14 sp)
+#23 LAYOUT CONTRAST « + » 4.37:1 (needs 4.5:1, 14 sp)
+#23 > touche 836 1050
+#23 DOIGT rien
+#24 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f6407f6cb3 | project=p-8efa942f no tuto
+#24 SON Son : la musique du projet joue en boucle.
+#24 > touche 60 193
+#24 DOIGT tab_Structure « Estrutura »
+#25 ROUTE session/tab_Structure | MODE pro | EMPREINTE ecc47d6447 | project=p-8efa942f no tuto
+#25 SON Son : la musique du projet joue en boucle.
+#25 LAYOUT CONTRAST « 7 comp. » 3.05:1 (needs 4.5:1, 14 sp)
+#25 > touche 1498 42
+#25 DOIGT top_undo
+#26 ROUTE session/tab_Structure | MODE pro | EMPREINTE 5fa12c5454 | project=p-8efa942f no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 > touche 1498 42
+#26 DOIGT top_undo
+#27 ROUTE session/tab_Structure | MODE pro | EMPREINTE 4b6b0449dd | project=p-8efa942f no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 > touche 1570 42
+#27 DOIGT top_redo
+#28 ROUTE session/tab_Structure | MODE pro | EMPREINTE 221bea0405 | project=p-8efa942f no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 > touche 1570 42
+#28 DOIGT top_redo
+#29 ROUTE session/tab_Structure | MODE pro | EMPREINTE 73ae80f699 | project=p-8efa942f no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 > glisse 500 1000 500 400
+#29 DOIGT part_open_14 « Trecho 4 · J · Drop 2 »
+#30 ROUTE session/tab_Structure | MODE pro | EMPREINTE 5d9da05517 | project=p-8efa942f no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 > touche 951 679
+#30 DOIGT part_menu_17
+#30 DIALOGUE 0.3 s
+#31 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 56b8f05d6d | project=p-8efa942f no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 LAYOUT OVERLAP « Parte 18 · J · Drop 2 » over the touchable « Fechar painel » (201 x 28 dp)
+#31 LAYOUT OVERLAP « 7 comp. » over the touchable « Fechar painel » (55 x 17 dp)
+#31 > glisse 1200 850 1200 300
+#31 DOIGT rien
+#31 DIALOGUE 0.2 s
+#32 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 5996652dc9 | project=p-8efa942f no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 LAYOUT OVERLAP « Tirar » over the touchable « Fechar painel » (32 x 20 dp)
+#32 LAYOUT OVERLAP « O que toca » over the touchable « Fechar painel » (72 x 20 dp)
+#32 > touche 563 1008
+#32 DOIGT part_remove_17 « Tirar »
+#32 DIALOGUE 0.2 s
+#33 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 35395999cc | project=p-8efa942f no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 LAYOUT OVERLAP « Tirar a parte da música » over the touchable « Fechar painel » (156 x 20 dp)
+#33 LAYOUT OVERLAP « O que toca » over the touchable « Fechar painel » (72 x 18 dp)
+#33 > touche 960 1095
+#33 DOIGT part_remove_confirm_17 « Tirar a parte da música »
+#33 DIALOGUE 0.3 s
+#34 ROUTE session/tab_Structure | MODE pro | EMPREINTE f17ff170c3 | project=p-8efa942f no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 > glisse 500 950 500 600
+#34 DOIGT song_section_open_23 « C · Drop »
+#35 ROUTE session/tab_Structure | MODE pro | EMPREINTE 0394a057ea | project=p-8efa942f no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 > touche 747 725
+#35 DOIGT dans:part_31
+#36 ROUTE session/tab_Structure | MODE pro | EMPREINTE 7efa438840 | project=p-8efa942f no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 > touche 879 725
+#36 DOIGT dans:part_31
+#37 ROUTE session/tab_Structure | MODE pro | EMPREINTE 255f13e784 | project=p-8efa942f no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 > touche 951 437
+#37 DOIGT part_menu_18
+#37 DIALOGUE 0.3 s
+#38 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 1230a2adcd | project=p-8efa942f no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 LAYOUT OVERLAP « Parte 19 · D · Break » over the touchable « Fechar painel » (195 x 28 dp)
+#38 LAYOUT OVERLAP « Volta em vários pontos da música (3). Modificar: » over the touchable « Fechar painel » (322 x 20 dp)
+#38 LAYOUT OVERLAP « Todas as 3 » over the touchable « Fechar painel » (74 x 20 dp)
+#38 > touche 1041 1166
+#38 DOIGT part_duplicate_18 « Duplicar »
+#38 DIALOGUE 0.2 s
+#39 ROUTE session/tab_Structure | MODE pro | EMPREINTE 401a4756ec | project=p-8efa942f no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 > touche 951 467
+#39 DOIGT part_menu_18
+#39 DIALOGUE 0.3 s
+#40 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE df1eb1ad74 | project=p-8efa942f no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 > glisse 1200 850 1200 300
+#40 DOIGT rien
+#40 DIALOGUE 0.2 s
+#41 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 5996652dc9 | project=p-8efa942f no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > touche 563 1008
+#41 DOIGT part_remove_18 « Tirar »
+#41 DIALOGUE 0.2 s
+#42 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 35395999cc | project=p-8efa942f no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 > touche 960 1095
+#42 DOIGT part_remove_confirm_18 « Tirar a parte da música »
+#42 DIALOGUE 0.3 s
+#43 ROUTE session/tab_Structure | MODE pro | EMPREINTE c15a7185cd | project=p-8efa942f no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 > touche 879 629
+#43 DOIGT song_section_arrow_23
+#44 ROUTE session/tab_Structure | MODE pro | EMPREINTE bd0d5b7fe5 | project=p-8efa942f no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 > touche 222 725
+#44 DOIGT part_play_23
+#45 ROUTE session/tab_Structure | MODE pro | EMPREINTE a99b30e76a | project=p-8efa942f no tuto
+#45 SON Son : le morceau joue (partie « C »).
+#45 > attends 3
+#46 ROUTE session/tab_Structure | MODE pro | EMPREINTE 86f8074667 | project=p-8efa942f no tuto
+#46 SON Son : le morceau joue (partie « C »).
+#46 > touche 60 280
+#46 DOIGT tab_Sons « Sons »
+#47 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 60229b51f8 | project=p-8efa942f no tuto
+#47 SON Son : le morceau joue (partie « C »).
+#47 > touche 60 193
+#47 DOIGT tab_Structure « Estrutura »
+#48 ROUTE session/tab_Structure | MODE pro | EMPREINTE 93986af918 | project=p-8efa942f no tuto
+#48 SON Son : le morceau joue (partie « C »).
+#48 > touche 951 349
+#48 DOIGT part_menu_17
+#48 DIALOGUE 0.3 s
+#49 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE e553fed0a1 | project=p-8efa942f no tuto
+#49 SON Son : le morceau joue (partie « C »).
+#49 LAYOUT OVERLAP « 1 comp. » over the touchable « Fechar painel » (55 x 17 dp)
+#49 > glisse 1200 850 1200 300
+#49 DOIGT rien
+#49 DIALOGUE 0.2 s
+#50 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 240b141df0 | project=p-8efa942f no tuto
+#50 SON Son : le morceau joue (partie « C »).
+#50 > touche 563 1008
+#50 DOIGT part_remove_17 « Tirar »
+#50 DIALOGUE 0.2 s
+#51 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 525c3f0c1a | project=p-8efa942f no tuto
+#51 SON Son : le morceau joue (partie « C »).
+#51 > retour
+#51 RETOUR
+#51 DIALOGUE 0.4 s
+#52 ROUTE session/tab_Structure | MODE pro | EMPREINTE 5e5b7a84bc | project=p-8efa942f no tuto
+#52 SON Son : le morceau joue (partie « L »).
+#52 > touche 951 925
+#52 DOIGT part_menu_25
+#52 DIALOGUE 0.3 s
+#53 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 8da15819b6 | project=p-8efa942f no tuto
+#53 SON Son : le morceau joue (partie « L »).
+#53 LAYOUT OVERLAP « Parte 26 · L · Drop 4 » over the touchable « Fechar painel » (206 x 28 dp)
+#53 > glisse 1200 850 1200 300
+#53 DOIGT rien
+#53 DIALOGUE 0.2 s
+#54 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE cbe140630d | project=p-8efa942f no tuto
+#54 SON Son : le morceau joue (partie « L »).
+#54 > touche 563 1008
+#54 DOIGT part_remove_25 « Tirar »
+#54 DIALOGUE 0.2 s
+#55 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE f2105b4eb3 | project=p-8efa942f no tuto
+#55 SON Son : le morceau joue (partie « L »).
+#55 > touche 960 1095
+#55 DOIGT part_remove_confirm_25 « Tirar a parte da música »
+#55 DIALOGUE 0.3 s
+#56 ROUTE session/tab_Structure | MODE pro | EMPREINTE 55c7868cfa | project=p-8efa942f no tuto
+#56 SON Son : le morceau joue (partie « C »).
+#56 > touche 245 186
+#56 DOIGT structure_timeline « Linha do tempo »
+#57 ROUTE timeline_grid/tab_Structure | MODE pro | EMPREINTE b925311df2 | project=p-8efa942f no tuto
+#57 SON Son : le morceau joue (partie « C »).
+#57 > tape 1078 795 2 150
+#57 DOIGT rien
+#58 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a69c8ce9e0 | project=p-8efa942f no tuto
+#58 SON Son : le morceau joue (partie « C »).
+#58 > attends 5
+#59 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 5c89808b3e | project=p-8efa942f no tuto
+#59 SON Son : le morceau joue (partie « K »).
+#59 > touche 60 193
+#59 DOIGT tab_Structure « Estrutura »
+#60 ROUTE timeline_grid/tab_Structure | MODE pro | EMPREINTE d38d6d988f | project=p-8efa942f no tuto
+#60 SON Son : le morceau joue (partie « K »).
+#60 > tape 813 795 2 150
+#60 DOIGT rien
+#61 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ebbc7125aa | project=p-8efa942f no tuto
+#61 SON Son : le morceau joue (partie « K »).
+#61 > attends 10
+#62 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 8cb9f428b4 | project=p-8efa942f no tuto
+#62 SON Son : le morceau joue (partie « L »).
+#62 > touche 60 367
+#62 DOIGT tab_Mix « Mix »
+#63 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 03a5ce6766 | project=p-8efa942f no tuto
+#63 SON Son : le morceau joue (partie « L »).
+#63 LAYOUT CONTRAST « ? » 3.92:1 (needs 4.5:1, 12 sp)
+#63 LAYOUT CONTRAST « Limpar » 4.37:1 (needs 4.5:1, 14 sp)
+#63 > touche 60 193
+#63 DOIGT tab_Structure « Estrutura »
+#64 ROUTE timeline_grid/tab_Structure | MODE pro | EMPREINTE 637fb85e52 | project=p-8efa942f no tuto
+#64 SON Son : le morceau joue (partie « L »).
+#64 > touche 391 183
+#64 DOIGT structure_parts « Partes »
+#65 ROUTE session/tab_Structure | MODE pro | EMPREINTE 2ad231d9e5 | project=p-8efa942f no tuto
+#65 SON Son : le morceau joue (partie « L »).
+#65 > touche 879 979
+#65 DOIGT song_section_arrow_4
+#66 ROUTE session/tab_Structure | MODE pro | EMPREINTE d85957f0fc | project=p-8efa942f no tuto
+#66 SON Son : le morceau joue (partie « L »).
+#66 LAYOUT CONTRAST « 7 comp. » 3.00:1 (needs 4.5:1, 14 sp)
+#66 > glisse 570 1000 570 400
+#66 DOIGT song_section_open_4 « B · Groove »
+#67 ROUTE session/tab_Structure | MODE pro | EMPREINTE 2327f49350 | project=p-8efa942f no tuto
+#67 SON Son : le morceau joue (partie « L »).
+#67 > touche 951 871
+#67 DOIGT part_menu_8
+#67 DIALOGUE 0.3 s
+#68 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 8e051e6d20 | project=p-8efa942f no tuto
+#68 SON Son : le morceau joue (partie « A »).
+#68 LAYOUT OVERLAP « Parte 9 · B · Groove » over the touchable « Fechar painel » (200 x 28 dp)
+#68 LAYOUT OVERLAP « 8 comp. » over the touchable « Fechar painel » (55 x 17 dp)
+#68 > touche 718 879
+#68 DOIGT part_energy_2 « 2 · + baixo »
+#68 DIALOGUE 0.3 s
+#69 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE dadccef8b3 | project=p-8efa942f no tuto
+#69 SON Son : le morceau joue (partie « A »).
+#69 LAYOUT OVERLAP « Feito: energia 2 em B · Groove » over the touchable « Fechar painel » (200 x 20 dp)
+#69 LAYOUT OVERLAP « Energia: 2 » over the touchable « Fechar painel » (68 x 20 dp)
+#69 > touche 1362 108
+#69 DOIGT part_sheet_close « Fechar »
+#69 DIALOGUE 0.2 s
+#70 ROUTE session/tab_Structure | MODE pro | EMPREINTE b4635821d3 | project=p-8efa942f no tuto
+#70 SON Son : le morceau joue (partie « A »).
+#70 > touche 951 679
+#70 DOIGT part_menu_6
+#70 DIALOGUE 0.3 s
+#71 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 2912b592d8 | project=p-8efa942f no tuto
+#71 SON Son : le morceau joue (partie « A »).
+#71 LAYOUT OVERLAP « Parte 7 · B · Groove » over the touchable « Fechar painel » (199 x 28 dp)
+#71 > touche 1362 108
+#71 DOIGT part_sheet_close « Fechar »
+#71 DIALOGUE 0.2 s
+#72 ROUTE session/tab_Structure | MODE pro | EMPREINTE 9819863a72 | project=p-8efa942f no tuto
+#72 SON Son : le morceau joue (partie « A »).
+#72 > touche 1498 42
+#72 DOIGT top_undo
+#73 ROUTE session/tab_Structure | MODE pro | EMPREINTE bdee1c9152 | project=p-8efa942f no tuto
+#73 SON Son : le morceau joue (partie « A »).
+#73 > touche 951 871
+#73 DOIGT part_menu_8
+#73 DIALOGUE 0.3 s
+#74 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 8e051e6d20 | project=p-8efa942f no tuto
+#74 SON Son : le morceau joue (partie « A »).
+#74 > touche 729 246
+#74 DOIGT part_variation « Só esta »
+#74 DIALOGUE 0.2 s
+#75 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 06bf209c95 | project=p-8efa942f no tuto
+#75 SON Son : le morceau joue (partie « A »).
+#75 LAYOUT OVERLAP « Parte 9 · V · Groove 3 » over the touchable « Fechar painel » (221 x 28 dp)
+#75 LAYOUT OVERLAP « Feito: variação de B · Groove, para editar separadamente » over the touchable « Fechar painel » (379 x 20 dp)
+#75 LAYOUT OVERLAP « Variação » over the touchable « Fechar painel » (60 x 20 dp)
+#75 LAYOUT OVERLAP « Todas as partes » over the touchable « Fechar painel » (109 x 20 dp)
+#75 > touche 718 879
+#75 DOIGT part_energy_2 « 2 · + baixo »
+#75 DIALOGUE 0.3 s
+#76 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 0da3fd4436 | project=p-8efa942f no tuto
+#76 SON Son : le morceau joue (partie « A »).
+#76 LAYOUT OVERLAP « Feito: energia 2 em V · Groove 3 » over the touchable « Fechar painel » (212 x 20 dp)
+#76 > touche 1362 108
+#76 DOIGT part_sheet_close « Fechar »
+#76 DIALOGUE 0.2 s
+#77 ROUTE session/tab_Structure | MODE pro | EMPREINTE 92091ada30 | project=p-8efa942f no tuto
+#77 SON Son : le morceau joue (partie « A »).
+#77 > touche 951 709
+#77 DOIGT part_menu_6
+#77 DIALOGUE 0.3 s
+#78 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE c4875df558 | project=p-8efa942f no tuto
+#78 SON Son : le morceau joue (partie « A »).
+#78 LAYOUT OVERLAP « Volta em vários pontos da música (2). Modificar: » over the touchable « Fechar painel » (322 x 20 dp)
+#78 LAYOUT OVERLAP « Todas as 2 » over the touchable « Fechar painel » (74 x 20 dp)
+#78 > touche 1191 246
+#78 DOIGT part_edit_all « Todas as 2 »
+#78 DIALOGUE 0.3 s
+#79 ROUTE session/tab_Structure | MODE pro | EMPREINTE 7045a11553 | project=p-8efa942f no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 > touche 951 997
+#79 DOIGT part_menu_9
+#79 DIALOGUE 0.3 s
+#80 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE de29813d1d | project=p-8efa942f no tuto
+#80 SON Son : la musique du projet joue en boucle.
+#80 LAYOUT OVERLAP « Parte 10 · H · Subida » over the touchable « Fechar painel » (210 x 28 dp)
+#80 LAYOUT OVERLAP « 4 comp. » over the touchable « Fechar painel » (55 x 17 dp)
+#80 > touche 1041 1166
+#80 DOIGT part_duplicate_9 « Duplicar »
+#80 DIALOGUE 0.2 s
+#81 ROUTE session/tab_Structure | MODE pro | EMPREINTE b2131fbff0 | project=p-8efa942f no tuto
+#81 SON Son : la musique du projet joue en boucle.
+#81 > touche 1498 42
+#81 DOIGT top_undo
+#82 ROUTE session/tab_Structure | MODE pro | EMPREINTE 18bee60902 | project=p-8efa942f no tuto
+#82 SON Son : la musique du projet joue en boucle.
+#82 > touche 951 413
+#82 DOIGT song_section_arrow_4
+#83 ROUTE session/tab_Structure | MODE pro | EMPREINTE e06dd11b08 | project=p-8efa942f no tuto
+#83 SON Son : la musique du projet joue en boucle.
+#83 > fin
+#83 BENCH-VERDICT ok where=seat.fin
+#83 FIN : fin

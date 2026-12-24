@@ -1,0 +1,13 @@
+Écran 79 (588x1278)
+texte « Ajouter une piste » @ 183,60
+bouton (étincelles) «   Écrire une mélodie pour moi » @ 294,138
+texte « Une piste Mélodie avec 4 mesures déjà écrites dans la tonalité du morceau. « Annuler » la retire. » @ 294,246
+bouton (vagues) « Acid 303 La basse qui couine de l'acid house » @ 294,363
+texte « Ou une piste à remplir toi-même, avec le bon son : » @ 294,468
+bouton (éclair) « Mélodie Un son aigu pour une petite mélodie » @ 294,572
+bouton (nuage) « Accords Des accords tenus pour l'ambiance » @ 294,675
+bouton (vagues) « Basse Les notes graves sous la batterie » @ 294,778
+bouton (vagues) « Basse 808 La basse du trap qui glisse d'une note à l'autre » @ 294,897
+bouton (points épars) « Arpège Tiens un accord : ses notes une à une » @ 294,1016
+texte « Piste vide (son de base) » @ 294,1116
+texte « Annuler » @ 294,1206

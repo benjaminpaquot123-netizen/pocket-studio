@@ -1,0 +1,5 @@
+Écran 46 (1200x540)
+texte « Anulować nagranie? » @ 403,189
+texte « Utwór zapisany przez nagranie i jego ścieżka „Pady live” zostaną usunięte. » @ 599,252
+texte « Zachowaj » @ 760,339
+texte « Wyczyść » @ 906,339

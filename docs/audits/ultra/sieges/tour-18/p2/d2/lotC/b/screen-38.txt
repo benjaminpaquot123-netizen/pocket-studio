@@ -1,0 +1,49 @@
+Écran 38 (616x1371)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 192,42
+texte « Pro » @ 412,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+image (courbe) @ 0,0
+texte « 303 Coupure » @ 108,167
+texte « Vider » [coupé] @ 444,163
+icône (poubelle) [coupé] @ 538,160
+texte « Ouvre et ferme le filtre de la 303 : le « wiou » de l'acide. » @ 416,225
+bouton (curseurs) «  Voir le potard » @ 163,303
+bouton « Boucle » [sélectionné] @ 102,384
+bouton « Par partie » @ 245,384
+bouton « Morceau » @ 397,384
+texte « La même courbe à chaque tour de boucle (16 pas). » @ 274,442
+texte « Lisser » @ 405,501
+bouton (pinceau) « Dessiner » [sélectionné] @ 124,501
+bouton (courbe) « Ligne » @ 281,501
+icône (loupe −) [désactivé] @ 78,579
+icône (loupe +) @ 178,579
+texte « ×1 » @ 128,579
+texte « Dessine au doigt ; deux touches rapides effacent un point. « Lisser » adoucit un trait tremblé, « Annuler » le défait. » @ 308,678
+texte « 100 % » @ 90,753
+texte « 50 % » @ 95,843
+texte « 0 % » @ 101,933
+texte « temps » @ 81,983
+texte « 1 » @ 133,981
+texte « 2 » @ 247,981
+texte « 3 » @ 359,981
+texte « 4 » @ 471,981
+bouton (boussole) « Guide  · Ajoute une mélodie 23 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 120 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

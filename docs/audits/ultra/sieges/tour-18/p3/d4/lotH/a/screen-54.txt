@@ -1,0 +1,44 @@
+Écran 54 (1200x540)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 230,42
+bouton « プロ » @ 488,42
+bouton « B · ビルドアップ » ▾ @ 633,42
+icône ↶ @ 777,42
+icône ↷ [désactivé] @ 849,42
+icône ● @ 921,42
+bouton ■ « このパート » @ 996,42
+bouton ▶ « 曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 185  BPM » @ 73,114
+icône (flèches en boucle) « ビルドアップ ループ中 小節 1/1 » ▾ @ 251,114
+bouton (flèches en boucle) « ループ » [allumé, état « オン »] @ 1046,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « 構成 » @ 60,180
+onglet (touches de piano) « サウンド » [sélectionné] @ 60,240
+onglet (curseurs) « ミックス » @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « その他 » ⋮ [coupé] @ 60,396
+onglet « ドラム 16パッド » [sélectionné] @ 199,180
+onglet « Acid 303 アシッドループ » @ 368,180
+onglet « ボーカル マイク » @ 541,180
+onglet « リミックス 分離 » @ 700,180
+bouton « シンセ » @ 844,180
+bouton + «  トラック » @ 1003,180
+image (flèches en boucle) @ 150,238
+texte « パート：B · ビルドアップ » @ 290,237
+texte « ループ中（⟳ ループ）。▶でこのパートだけ再生。 » @ 359,267
+bouton « キック » @ 198,341
+bouton « キック 2 » @ 328,341
+bouton « スネア » @ 459,341
+bouton « スネア 2 » @ 590,341
+bouton « クラップ » [coupé] @ 198,397
+bouton « ハイハット » [coupé] @ 328,397
+bouton « オープン- ハイハット » [coupé] @ 459,397
+bouton « ロータム » [coupé] @ 590,397
+titre « ステップ：全パッド · ビルドアップ » @ 852,365
+bouton « ? » @ 990,365
+bouton « 全パッド » [sélectionné] @ 1091,365
+bouton (boussole) « ガイド  · どこで聴く？ スマホ、ストリーミング、クラブ？ 11 % » ⌃ [état « 折りたたみ »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  メモ » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « フィードバックモード » @ 468,510

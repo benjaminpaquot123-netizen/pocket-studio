@@ -1,0 +1,7 @@
+Écran 62 (588x1278)
+texte « شارك أغنيتي · Reggaeton-الأغنية-20261224-053258.m4a » @ 294,460
+bouton « WhatsApp » @ 294,548
+bouton « Messages » @ 294,620
+bouton « Gmail » @ 294,692
+bouton « Drive » @ 294,764
+bouton « Files » @ 294,836

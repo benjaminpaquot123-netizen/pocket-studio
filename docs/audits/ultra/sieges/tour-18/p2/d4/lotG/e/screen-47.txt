@@ -1,0 +1,47 @@
+Écran 47 (1035x1243)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 » @ 289,42
+bouton « 간단 » @ 612,42
+icône ↶ @ 690,42
+icône ● @ 762,42
+bouton ■ « 이 파트 » @ 834,42
+bouton ■ « 곡 » @ 918,42
+icône ⋮ @ 990,42
+bouton « 120  템포 » @ 78,123
+icône (flèches en boucle) « A 루프 중 1/2마디 » [désactivé] @ 249,123
+bouton « ? » @ 990,123
+bouton « 신스 » @ 61,205
+bouton « 베이스 라운드 » @ 182,205
+bouton « 코드 웜 패드 » ⋮ @ 331,205
+icône ♪ « 사운드 » @ 488,206
+bouton + «  트랙 » @ 647,206
+icône « 파트: A » ▾ @ 78,285
+texte « 선택한 트랙의 노트를 바꿔요 (실행 취소로 되돌려요). 역할마다 트랙 하나: 베이스, 코드, 아르페지오. » @ 517,355
+texte « 코드 연주 방식 » @ 127,430
+texte « 코드에 적용돼요 (여러 음을 동시에). » @ 232,481
+texte « 아르페지오 » @ 100,548
+bouton « ? » @ 181,548
+bouton « 아니요 » [sélectionné] @ 277,548
+bouton « ↑ » @ 387,548
+bouton « ↓ » @ 470,548
+bouton « ↑↓ » @ 566,548
+bouton « 랜덤 » @ 676,548
+bouton « 패턴 » @ 787,548
+bouton « 아니요 » [sélectionné] @ 232,632
+bouton « 가볍게 » @ 369,632
+bouton « 중간 » @ 493,632
+bouton « 느리게 » @ 617,632
+texte « 스트럼 » @ 77,632
+texte « 트랙의 사운드 (모든 노트에 똑같이) » @ 210,731
+titre « 사운드 » @ 100,807
+texte « 웜 패드 » @ 88,860
+bouton « 사운드 바꾸기 » @ 517,931
+bouton (boussole) « 가이드  · 비트 넣기 17 % » ⌃ [état « 접힘 »] @ 517,1027
+onglet (lignes et note) « 내 곡 » @ 99,1123
+onglet (quatre carrés) « 리듬 » @ 309,1123
+onglet (touches de piano) « 건반 » [sélectionné] @ 518,1123
+onglet (curseurs) « 믹스 » @ 727,1123
+onglet (trois points reliés) « 공유 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

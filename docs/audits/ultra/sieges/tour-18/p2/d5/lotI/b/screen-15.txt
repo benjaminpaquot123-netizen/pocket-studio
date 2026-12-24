@@ -1,0 +1,37 @@
+Écran 15 (588x1278)
+bouton ✕ @ 54,54
+bouton ▶ @ 534,54
+onglet « A » [sélectionné] @ 177,54
+onglet « B » @ 255,54
+onglet « C » @ 333,54
+onglet « D » @ 411,54
+bouton « Boucle de kick » @ 79,226
+bouton « Clap » @ 222,226
+bouton « Boucle Acid 303 » @ 365,226
+bouton « Boucle de basse » @ 508,226
+bouton « Klaxon » @ 79,477
+bouton « Laser » @ 222,477
+bouton « Sirène » @ 365,477
+bouton « Cri « Go go go! » » @ 508,477
+bouton « Kick » @ 79,728
+bouton « Caisse » @ 222,728
+bouton « Charley » @ 365,728
+bouton « Charley ouvert » @ 508,728
+bouton « Montée » @ 79,978
+bouton « Impact » @ 222,978
+bouton « Chute » @ 365,978
+bouton « « Go! » » @ 508,978
+bouton ■ « Tout couper » @ 63,1156
+bouton @ 194,1157
+texte « Écho » @ 194,1145
+texte « en sortie » @ 194,1172
+bouton @ 348,1157
+texte « Chute » @ 348,1145
+texte « freinage » @ 348,1172
+bouton @ 502,1157
+texte « Bégaie » @ 502,1145
+texte « 1/16 » @ 502,1172
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

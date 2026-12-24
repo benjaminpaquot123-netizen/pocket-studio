@@ -1,0 +1,7 @@
+Écran 86 (540x1170)
+texte « Condividi il mio brano · Il-mio-brano-20261224-061552.m4a » @ 270,406
+bouton « WhatsApp » @ 270,495
+bouton « Messages » @ 270,567
+bouton « Gmail » @ 270,639
+bouton « Drive » @ 270,711
+bouton « Files » @ 270,783

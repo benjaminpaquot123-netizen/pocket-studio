@@ -1,0 +1,32 @@
+Écran 97 (1200x540)
+icône (dossier ouvert) ✓ « Jersey Club Gespeichert » @ 321,42
+bouton « Einfach » @ 687,42
+icône ↷ @ 777,42
+icône ↶ @ 849,42
+icône ● @ 921,42
+bouton ▶ « dieser Teil » @ 996,42
+bouton ▶ « der Song » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 140  Tempo » @ 83,114
+icône « Refrain 3 Start Takt 42/104 » ▾ @ 281,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Mein Song » @ 60,180
+onglet (quatre carrés) « Rhythmus » @ 60,240
+onglet (touches de piano) « Tastatur » @ 60,300
+onglet (curseurs) « Mix » @ 60,360
+onglet « Teilen » (trois points reliés) [coupé, sélectionné] @ 60,396
+texte « Song auch umbenennen » [coupé] @ 660,148
+bouton « Streaming » @ 420,206
+bouton « Club » @ 554,206
+bouton « Auto (Stil) » [sélectionné] @ 688,206
+bouton « Aus » @ 819,206
+texte « Ziel-Lautheit » @ 272,206
+bouton « ? » @ 894,206
+texte (rond coché) « Alles bereit: kein Solo vergessen, keine Spur stumm. » @ 660,276
+bouton (clap de cinéma) «   Video für Social Media · 30 s » @ 660,346
+bouton (notes sur une pile) › « Weitere Dateien Spur für Spur, MIDI, FLAC… (wechselt in den Pro-Modus) » [coupé] @ 638,404
+bouton (boussole) « Guide  · Die Kick (das „Bumm“) 28 % » ⌃ [état « eingeklappt »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  Notieren » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback-Modus » @ 468,510

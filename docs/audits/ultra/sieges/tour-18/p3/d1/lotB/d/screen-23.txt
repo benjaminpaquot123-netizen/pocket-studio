@@ -1,0 +1,97 @@
+Écran 23 (1035x1243)
+icône ← @ 42,42
+bouton ■ @ 240,43
+icône − @ 478,43
+texte « 124 BPM » @ 551,43
+icône + @ 625,43
+texte « ♪ Bucles » @ 881,42
+texte « REC » @ 987,43
+titre « Bloques » @ 141,42
+bouton « ? » @ 990,123
+bouton « Lanzar en 1 compás » @ 165,204
+bouton « ? » @ 340,204
+icône − @ 170,282
+icône + @ 261,282
+texte « Casillas » @ 80,282
+texte « 8 » @ 215,282
+texte « Batería » @ 160,353
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 160,408
+texte « Acid 303 » @ 291,353
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 291,408
+texte « Sinte » @ 422,353
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 422,408
+bouton « ? » @ 51,387
+bouton « A » @ 51,486
+dessin @ 160,486
+dessin « Acid 303 · A · vacío » @ 291,486
+dessin @ 422,486
+bouton « B » @ 51,555
+dessin @ 160,555
+dessin « Acid 303 · B · vacío » @ 291,555
+dessin @ 422,555
+bouton « C » @ 51,624
+dessin @ 160,624
+dessin « Acid 303 · C · vacío » @ 291,624
+dessin @ 422,624
+bouton « D » @ 51,693
+dessin @ 160,693
+dessin « Acid 303 · D · vacío » @ 291,693
+dessin @ 422,693
+bouton « E » @ 51,762
+dessin @ 160,762
+dessin « Acid 303 · E · vacío » @ 291,762
+dessin @ 422,762
+bouton « F » @ 51,831
+dessin @ 160,831
+dessin « Acid 303 · F · vacío » @ 291,831
+dessin @ 422,831
+bouton « G » @ 51,900
+dessin @ 160,900
+dessin « Acid 303 · G · vacío » @ 291,900
+dessin @ 422,900
+bouton « H » [coupé] @ 51,956
+dessin [coupé] @ 160,956
+dessin « Acid 303 · H · vacío » [coupé] @ 291,956
+dessin [coupé] @ 422,956
+bouton « ■ Todo » @ 51,1018
+bouton « ■ » @ 160,1018
+bouton « ■ » @ 291,1018
+bouton « ■ » @ 422,1018
+texte « Bloques » @ 566,207
+texte « Pads » @ 660,207
+bouton « Efectos » [sélectionné] @ 754,207
+texte « Notas » @ 854,207
+texte « Acid 303 » @ 959,207
+bouton (flèche en rond) @ 660,282
+bouton (cadenas ouvert) [état « los efectos se detienen al levantar el dedo »] @ 744,282
+bouton (roue dentée) @ 828,282
+icône (quatre coins) @ 909,282
+icône › @ 990,282
+texte « EL EFECTO » @ 572,282
+bouton « Filtro DJ » @ 585,357
+bouton « Espacio » @ 741,357
+bouton « Batería » [coupé] @ 970,357
+texte « Pistas: » @ 871,357
+texte « CÓMO SUENA » @ 623,420
+texte « Pulsar » @ 563,480
+texte « Sostenido » @ 677,480
+texte « Repetir » @ 797,480
+bouton « Dub » [sélectionné] @ 885,480
+texte « Subida » @ 967,480
+bouton @ 591,564
+texte « Reverb congelada » @ 591,564
+bouton « Lanzar a la reverb » @ 765,564
+bouton « Lanzar al eco » @ 939,564
+texte « Reverb: 100 % » @ 597,636
+texte « Eco: 100 % » @ 841,636
+curseur [état « 100 % », à 50 %, poignée @ 640,690] @ 640,690
+curseur [état « 100 % », à 50 %, poignée @ 889,690] @ 889,690
+onglet (ligne brisée et points) « Estructura » @ 99,1123
+onglet (touches de piano) « Sonidos » @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » [sélectionné] @ 727,1123
+onglet ⋮ « Más » @ 936,1123
+texte « ●  REC » @ 803,1213
+texte « ✎  Anotar » @ 901,1213
+texte « ⋯ » @ 987,1213
+texte « Modo comentarios » @ 383,1213

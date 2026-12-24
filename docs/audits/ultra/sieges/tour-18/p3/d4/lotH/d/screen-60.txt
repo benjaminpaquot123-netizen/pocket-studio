@@ -1,0 +1,33 @@
+Écran 60 (616x1371)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 179,42
+bouton « Einfach » @ 403,42
+icône ● @ 493,42
+bouton ■ « dieser Teil » @ 568,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A im Loop Takt 1/2 » [désactivé] @ 260,114
+bouton « ? » @ 571,114
+bouton ← « Mehr  · Hilfe » @ 308,180
+titre « HILFE » @ 94,276
+bouton « Ich lerne Du baust den ganzen Track selbst, Schritt für Schritt: Ich erkläre und prüfe. » @ 308,360
+bouton « Mein erster Song, mit dem Guide » @ 308,462
+bouton « Kurztour nochmal ansehen » @ 308,546
+bouton « Guide meines Songs öffnen » @ 308,630
+bouton (notes sur une pile) «   Musikbegriffe zum Anhören » @ 308,714
+texte « Das „?“ am Ende des Streifens unter der oberen Leiste beschriftet den Bildschirm: einmal tippen zum Zeigen, nochmal zum Ausblenden. » @ 308,802
+texte « Überall in der App erklärt das kleine „?“ neben einem Wort es auch. » @ 308,882
+texte « Deinen Song auf einem anderen Gerät weitermachen: „Teilen“ › „Song als .zip sichern“ (eine .zip mit allen Sounds), dann auf dem anderen Gerät Meine Projekte › „Song importieren (.zip)“. » @ 308,975
+bouton (boussole) « Guide  · Füg einen Bass hinzu 23 % » ⌃ [état « eingeklappt »] @ 308,1083
+icône ↶ « Rückgängig » @ 78,1155
+image ↷ @ 205,1145
+bouton ■ « der Song » @ 323,1155
+texte « 120 Tempo » @ 434,1155
+icône ⋮ « Mehr » @ 546,1155
+onglet (lignes et note) « Mein Song » @ 56,1251
+onglet (quatre carrés) « Rhythmus » @ 181,1251
+onglet (touches de piano) « Tastatur » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Teilen » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Notieren » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback-Modus » @ 176,1341

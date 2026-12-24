@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p2/d5/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p2/d5/lotJ/f (seat f, lot J; lang fr, device phoneLand, font 100, mode pro, options amenee=tuto:boom_bap:1, mission tuto-pro, budget 250 gestures).
+Profile (id t182-Jf): 34 ans, conduit un bus ; niveau moyen, fait de la musique de temps en temps sur un téléphone ; essaie tout, même ce qui ne sert à rien. Création : Apprends le rythme boom bap, et saute là où ça t'intéresse quand il te manque quelque chose. Fonctions : TUT-011 = Apprendre à poser la caisse claire + apprendre à poser caisse claire et clap, avec les coups légers ; TUT-013 = Apprendre à poser les charleys + apprendre à poser charleys et percussions, avec force et décalage ; TUT-047 = Aller droit à l'écran où se fait l'étape ; TUT-048 = Valider une étape de lecture ou d'écoute ; TUT-052 = Écouter ce qu'on vient de faire ; TUT-057 = Aller au chapitre où se fabrique ce qui manque. Act as this person (habits, patience, vocabulary).
+Mission tuto-pro; its 3 goals (ids, the bench checks them): chap1 (1er chapitre fini), chap3 (3e chapitre fini), bravo (« Bravo » du tuto).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P055 | « Avant de commencer : ton kit est déjà celui de [style]… Tu n'as rien à régler. » (dans les 36 tutos)
+  - id=P057 | « Les vrais sons de batterie du style… Sans eux, le tuto marche avec les sons intégrés. »
+Your report docs/audits/ultra/sieges/tour-18/p2/d5/lotJ/f/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

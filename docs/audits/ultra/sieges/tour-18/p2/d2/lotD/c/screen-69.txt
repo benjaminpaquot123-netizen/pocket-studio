@@ -1,0 +1,36 @@
+Écran 69 (1920x1200)
+dessin @ 960,36
+texte « Parte 9 · B · Groove » @ 655,96
+texte « Fechar » @ 1362,108
+texte « 8 comp. » @ 545,129
+texte « Feito: energia 2 em B · Groove » @ 654,174
+texte « Volta em vários pontos da música (3). Modificar: » @ 746,219
+bouton (étincelles) « Só esta » @ 729,291
+bouton (crayon) « Todas as 3 » @ 1191,291
+bouton (barres de son) « Virada no fim » @ 729,390
+bouton ❚❚ « Break depois · 4 comp. » @ 1191,390
+bouton ❚❚ « Break depois · 8 comp. » @ 729,489
+bouton (courbe qui monte) « Subida antes · 4 comp. » @ 1191,489
+bouton (courbe qui monte) « Subida antes · 8 comp. » @ 729,588
+bouton (haut-parleur et ondes) « Fade-in » @ 1191,588
+bouton (haut-parleur et une onde) « Fade-out » @ 729,687
+bouton (drapeau) « Adicionar um final » @ 1191,687
+bouton + « Adicionar uma estrofe » @ 729,786
+texte « Energia: 2 » @ 555,858
+bouton « 1 · pads » @ 567,924
+bouton « 2 · + baixo » [sélectionné] @ 718,924
+bouton « 3 · + bateria » @ 890,924
+bouton « 4 · no máximo » @ 1081,924
+texte « Duração » @ 547,990
+champ « compassos » contenu « 8 » @ 844,1069
+icône ✕ @ 891,1076
+icône − @ 540,1069
+icône + @ 621,1069
+texte « ×2 » @ 709,1069
+texte « OK » [désactivé] @ 979,1069
+texte « Parte » @ 530,1148
+icône (crayon) « Renomear » [coupé] @ 591,1189
+icône ↑ « Subir » [coupé] @ 746,1189
+icône ↓ « Descer » [coupé] @ 886,1189
+icône (deux feuilles) « Duplicar » [coupé] @ 1041,1189
+icône + « Inserir depois » [coupé] @ 1232,1189

@@ -1,0 +1,60 @@
+Écran 112 (616x1371)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 84  Tempo » @ 75,114
+icône « Intro départ mesure 1/68 » ▾ @ 275,114
+bouton « ? » @ 571,114
+texte « A · Intro 8 mes.  ·  × 2  ·  mélange de pistes d'autres parties » @ 206,203
+icône ▶ @ 78,204
+icône − @ 334,204
+icône + @ 466,204
+icône ⋮ @ 538,204
+texte « × 2 » @ 400,203
+icône ▶ @ 78,308
+texte « C · Refrain 8 mes.  ·  Voir les bouts (3) » @ 272,308
+icône ⌄ @ 466,308
+icône ⋮ @ 538,308
+icône ▶ @ 78,404
+texte « B · Couplet 16 mes.  ·  Voir les bouts (3) » @ 272,404
+icône ⌄ @ 466,404
+icône ⋮ @ 538,404
+icône ▶ @ 78,500
+texte « C · Refrain 8 mes.  ·  Voir les bouts (3) » @ 272,500
+icône ⌄ @ 466,500
+icône ⋮ @ 538,500
+icône ▶ @ 78,596
+texte « B · Couplet 16 mes.  ·  Voir les bouts (3) » @ 272,596
+icône ⌄ @ 466,596
+icône ⋮ @ 538,596
+icône ▶ @ 78,692
+texte « C · Refrain 8 mes.  ·  Voir les bouts (3) » @ 272,692
+icône ⌄ @ 466,692
+icône ⋮ @ 538,692
+icône ▶ @ 78,797
+texte « H · Fin 4 mes.  ·  mélange de pistes d'autres parties » @ 206,796
+icône − [désactivé] @ 334,797
+icône + @ 466,797
+icône ⋮ @ 538,797
+texte « × 1 » @ 400,796
+texte « Ajouter : » @ 83,874
+bouton « + A · Intro » @ 128,937
+bouton « + B · Couplet » @ 326,937
+bouton « + C · Refrain » @ 141,1017
+bouton « + D · Pont » @ 336,1017
+bouton (boussole) « Guide  · Écouter en mono 69 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » [désactivé] @ 74,1155
+image ↷ @ 184,1145
+bouton ▶ « le morceau » @ 302,1155
+texte « 84 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

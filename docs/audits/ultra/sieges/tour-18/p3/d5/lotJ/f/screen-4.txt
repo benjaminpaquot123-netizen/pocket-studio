@@ -1,0 +1,23 @@
+Écran 4 (900x1509)
+icône ← @ 60,48
+texte « Ik leer » @ 149,48
+texte « Je maakt het hele nummer zelf, stap voor stap: ik leg uit en ik controleer. » @ 436,117
+texte « Kies je stijl » @ 88,168
+texte « Tik op een familie om alleen die stijlen te zien. » @ 234,214
+bouton « Alle » [sélectionné] @ 68,279
+bouton « Techno » @ 188,279
+bouton « House » @ 321,279
+bouton « Bass music » @ 475,279
+bouton « Hiphop » @ 633,279
+bouton « Overig » @ 765,279
+bouton « Techno 132 BPM » → @ 450,376
+bouton « Detroit techno 126 BPM » → @ 450,490
+bouton « Acid techno 138 BPM » → @ 450,604
+bouton « Hard techno 150 BPM » → @ 450,718
+bouton « Industriële techno 136 BPM » → @ 450,832
+bouton « Retro techno 128 BPM » → @ 450,946
+bouton « Acidcore 185 BPM » → @ 450,1060
+bouton « Trance 138 BPM » → @ 450,1174
+bouton « House 122 BPM » → @ 450,1288
+bouton « Deep house 120 BPM » → [coupé] @ 450,1375
+bouton « ↓ nog 28 » @ 779,1443

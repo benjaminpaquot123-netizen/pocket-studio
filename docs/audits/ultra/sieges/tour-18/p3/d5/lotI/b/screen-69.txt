@@ -1,0 +1,54 @@
+Écran 69 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A en boucle mesure 1/1 » [désactivé] @ 286,114
+bouton « ? » @ 571,114
+bouton « Lead Mélodie » ⋮ @ 92,186
+icône ♪ « Son » @ 233,186
+bouton + «  Piste » @ 371,186
+icône « Partie : A » ▾ @ 82,264
+bouton (micro) «   Au micro » @ 172,340
+bouton (feuille et flèche) «   Un son » @ 444,340
+bouton (feuille et flèche) «   Un fichier MIDI (.mid) » @ 308,424
+titre « GAMME ET ACCORDS » @ 196,544
+bouton « ? » @ 329,544
+bouton « Accords du morceau (toutes les parties) » @ 308,614
+texte « Do majeure » @ 244,698
+texte « La mineure » @ 405,698
+texte « Ré mineure » [coupé] @ 531,698
+texte « Deviner » @ 78,698
+bouton « Libre » @ 218,782
+bouton « Majeure » @ 344,782
+bouton « Mineure » [sélectionné] @ 485,782
+bouton « Dorienne » [coupé] @ 567,782
+texte « Gamme » @ 78,782
+bouton « Do » @ 207,866
+bouton « Do♯ » @ 300,866
+bouton « Ré » @ 391,866
+bouton « Mi♭ » @ 479,866
+bouton « Mi » [coupé] @ 551,866
+texte « Tonique » @ 79,866
+bouton « ? » @ 266,935
+texte « Verrouiller la gamme » @ 143,936
+bouton @ 535,963
+texte « Le clavier, les pads d'accords et le MIDI ne jouent que les notes de la gamme : pas de fausse note. » @ 269,984
+texte « Changer de gamme ne déplace pas les notes déjà posées. » @ 308,1050
+texte « Mettre la note hors gamme dans la gamme » [coupé] @ 276,1107
+icône ↶ « Annuler » @ 57,1155
+icône ↷ « Rétablir » @ 150,1155
+bouton ■ « le morceau » @ 251,1155
+texte « 120 Tempo » @ 359,1155
+icône ⋮ « Plus » @ 458,1155
+icône (boussole) « Guide 9 % » [état « replié »] @ 555,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

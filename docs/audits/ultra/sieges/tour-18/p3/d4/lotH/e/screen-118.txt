@@ -1,0 +1,34 @@
+Écran 118 (588x1278)
+dessin @ 294,36
+texte « Fiche : Acid 303 » @ 152,93
+texte « Fermer » @ 509,120
+texte « Son, quand, quels effets, combien de fois, ailleurs : tout sur cette piste. » @ 239,141
+titre « SON » @ 94,228
+bouton ▶ « Écouter seule » @ 423,294
+texte « Acid 303 » @ 171,294
+texte « Synthé des basses qui grincent » @ 191,355
+titre « QUAND » @ 109,465
+texte « Joue dans 34 parties sur 34. » @ 191,510
+bouton « 1 Intro 2 » [allumé, sélectionné] @ 90,579
+bouton « 2 Intro 3 » [allumé, sélectionné] @ 180,579
+bouton « 3 Intro » [allumé, sélectionné] @ 270,579
+bouton « 4 Intro » [allumé, sélectionné] @ 360,579
+bouton « 5 Groove » [allumé, sélectionné] @ 450,579
+bouton « 6 Groove » [coupé, allumé, sélectionné] @ 519,579
+texte « → 29 autres » @ 482,646
+texte « Le style conseille : La basse qui couine quand son filtre s'ouvre : la signature du style, elle bouge tout le morceau. » @ 294,712
+titre « QUEL EFFET ET COMBIEN » @ 202,837
+texte « 1. » @ 66,885
+texte « Écho ping-pong » @ 224,885
+texte « Temps 1/8 pointée » @ 452,885
+texte « Chaque note rebondit à gauche et à droite. » @ 278,919
+texte « 2. » @ 66,963
+texte « EQ paramétrique » @ 224,963
+texte « Fréquence 632 Hz » @ 452,963
+texte « Une bande précise : creuser, monter, ou couper le bas. » @ 312,1011
+texte « 3. » @ 66,1068
+texte « Élargisseur » @ 241,1068
+texte « Largeur 100 % » @ 469,1068
+texte « Élargit le son dans la stéréo, le grave reste au centre. » @ 312,1116
+texte « Envois : réverbe 0 %, écho 20 % » @ 211,1170
+bouton « Régler les effets » @ 167,1233

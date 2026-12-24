@@ -1,0 +1,34 @@
+Écran 63 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 8 sur 12 · Acid techno » @ 150,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « – » @ 70,230
+bouton « – » @ 133,230
+bouton « – » @ 197,231
+bouton « – » @ 261,231
+bouton « – » @ 325,231
+bouton « La » @ 389,231
+bouton « La# ⌒ » @ 453,231
+bouton « La ↑⌒ » @ 517,231
+texte « Touche un pas : la note suivante de la gamme (après la plus haute, un silence –). Appui long : accent (couleur pleine), puis slide ⌒, puis les deux. » @ 294,325
+bouton (étincelles) «   Génère-moi une ligne » @ 294,414
+texte « Densité » @ 266,477
+texte « 47 % » @ 518,477
+curseur [état « 47 % », à 47 %, poignée @ 281,540] @ 294,540
+bouton « Celle du style » @ 294,624
+titre « LE SON DE LA 303 » @ 159,744
+onglet (barres de son) « Classique » @ 128,801
+onglet (barres de son) « Saturée » [sélectionné] @ 298,801
+onglet (barres de son) « Ronde » @ 450,801
+onglet (barres de son) « Criarde » @ 114,864
+curseur [état « 35 », à 35 %, poignée @ 185,951] @ 194,951
+texte « Coupure » @ 194,1017
+texte « 35 » @ 194,1045
+curseur [état « 70 », à 70 %, poignée @ 404,951] @ 394,951
+texte « Résonance » @ 393,1017
+texte « 70 » @ 394,1045
+texte « Tourne « Coupure » vers le haut pour la faire crier ; « Résonance » la fait siffler. Le reste se règle plus tard, sur sa piste. » @ 294,1108
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

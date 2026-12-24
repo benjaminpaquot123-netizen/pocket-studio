@@ -1,0 +1,43 @@
+Écran 82 (616x1371)
+icône ← @ 42,42
+bouton ▶ @ 114,42
+texte « 0:00 / 0:41 » @ 223,29
+texte « 32 battute » @ 211,56
+icône ↶ @ 430,42
+icône ↷ [désactivé] @ 502,42
+icône (quatre coins) @ 574,42
+bouton » « Segui » [sélectionné] @ 69,123
+bouton (flèches en boucle) « Loop » @ 197,123
+icône ⇕ @ 299,123
+icône (? dans un rond) @ 377,123
+bouton « 140  BPM » @ 73,192
+texte « C batt. 5/32 » [désactivé] @ 218,192
+texte « Parti » @ 41,245
+texte « Battute » @ 54,285
+dessin @ 395,262
+texte « Batteria » @ 66,359
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 56,416
+bouton (casque) [état « disattivo »] @ 125,416
+texte « Acid 303 » @ 72,527
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 56,584
+bouton (casque) [état « disattivo »] @ 125,584
+texte « Synth » @ 56,695
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 56,752
+bouton (casque) [état « disattivo »] @ 125,752
+texte « Melodia » @ 67,863
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 56,920
+bouton (casque) [état « disattivo »] @ 125,920
+texte « Melodia 2 » @ 77,1031
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 56,1088
+bouton (casque) [état « disattivo »] @ 125,1088
+texte « Basso » @ 58,1199
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 56,1256
+bouton (casque) [état « disattivo »] @ 125,1256
+dessin « Linea del tempo: 8 parti, 6 tracce » @ 395,805
+icône (loupe +) @ 562,1110
+icône (loupe −) @ 562,1182
+icône (flèches vers les coins) @ 562,1254
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

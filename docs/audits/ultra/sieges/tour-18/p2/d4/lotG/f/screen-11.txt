@@ -1,0 +1,12 @@
+Écran 11 (1035x1243)
+dessin @ 518,571
+texte « Lead » @ 474,643
+texte « 关闭 » @ 930,643
+texte « 音量 » @ 497,712
+texte « 正常 » @ 953,712
+curseur [état « 正常 », à 80 %, poignée @ 788,781] @ 518,781
+bouton ▶ « 单独试听 » @ 148,875
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 283,874
+icône (barres de son) «   更换音色 » @ 518,968
+icône (crayon) «   重命名 » @ 518,1055
+icône (poubelle) «   删除音轨（可撤销） » @ 518,1171

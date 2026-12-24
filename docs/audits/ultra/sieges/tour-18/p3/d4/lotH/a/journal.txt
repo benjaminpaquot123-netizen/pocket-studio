@@ -1,0 +1,604 @@
+#0 SIEGE lang=ja device=phoneLand font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=12.5 simule_s=2.4 jvm_s=24.8 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE a98726b00f | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 910 242
+#1 DOIGT launch_new « 新しい曲 »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE e0f2489ad9 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 600 420 600 120
+#2 DOIGT starter_wizard « 曲を作って »
+#3 ROUTE dialogue:new_project | MODE pro | EMPREINTE 6f73e5bd50 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT CONTRAST « 曲を作って » 1.68:1 (needs 3.0:1, 22 sp)
+#3 > touche 500 425
+#3 DOIGT rien
+#4 ROUTE dialogue:new_project | MODE pro | EMPREINTE 6f73e5bd50 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > glisse 600 400 600 200
+#4 DOIGT start_learn « 学ぶ »
+#5 ROUTE dialogue:new_project | MODE pro | EMPREINTE 23530dd1b6 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 278 412
+#5 DOIGT start_empty_style « 空の曲のスタイル：スタイルなし ▾ »
+#6 ROUTE dialogue:start_empty_style_none | MODE pro | EMPREINTE 71c9c42a41 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 241 522
+#6 DOIGT start_empty_style_acidcore « アシッドコア »
+#7 ROUTE dialogue:new_project | MODE pro | EMPREINTE 41ab42320d | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 600 313
+#7 DOIGT start_empty « ゼロから始める »
+#8 ROUTE dialogue:mode_step | MODE pro | EMPREINTE f9178a5cc6 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 865 414
+#8 DOIGT mode_card_pro « プロ »
+#9 ROUTE tab_Sons | MODE pro | EMPREINTE 5c4493efde | project=p-faee8927 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CUT « 構成 » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#9 LAYOUT CUT « サウンド » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#9 LAYOUT CUT « ミックス » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#9 LAYOUT CUT « Live » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#9 LAYOUT CONTRAST « 構成 » 4.10:1 (needs 4.5:1, 16 sp)
+#9 LAYOUT CONTRAST « サウンド » 1.85:1 (needs 4.5:1, 16 sp)
+#9 LAYOUT CONTRAST « ミックス » 2.08:1 (needs 4.5:1, 16 sp)
+#9 LAYOUT CONTRAST « Live » 2.63:1 (needs 4.5:1, 16 sp)
+#9 > touche 1091 294
+#9 DOIGT all_pads « 全パッド »
+#10 ROUTE tab_Sons | MODE pro | EMPREINTE 6de4d372a8 | project=p-faee8927 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT TARGET « キック, ステップ 1 空 » 13 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « キック, ステップ 2 空 » 13 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « キック, ステップ 3 空 » 13 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « キック, ステップ 4 空 » 13 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « キック, ステップ 5 空 » 13 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « キック, ステップ 6 空 » 13 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « キック, ステップ 7 空 » 13 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « キック, ステップ 8 空 » 13 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « キック, ステップ 9 空 » 13 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « キック, ステップ 10 空 » 13 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « キック, ステップ 11 空 » 13 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « キック, ステップ 12 空 » 13 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « キック, ステップ 13 空 » 13 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « キック, ステップ 14 空 » 13 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « キック, ステップ 15 空 » 13 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « キック, ステップ 16 空 » 13 x 22 dp (touch 48 x 48)
+#10 > touche 814 358
+#10 DOIGT cell_0_0 « キック, ステップ 1 »
+#11 ROUTE tab_Sons | MODE pro | EMPREINTE bf194a1b72 | project=p-faee8927 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT TARGET « キック, ステップ 1 ヒット、強さ 100 % » 13 x 22 dp (touch 48 x 48)
+#11 > touche 906 358
+#11 DOIGT cell_0_4 « キック, ステップ 5 »
+#12 ROUTE tab_Sons | MODE pro | EMPREINTE d69cc90329 | project=p-faee8927 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT TARGET « キック, ステップ 5 ヒット、強さ 100 % » 13 x 22 dp (touch 48 x 48)
+#12 > touche 994 358
+#12 DOIGT cell_0_8 « キック, ステップ 9 »
+#13 ROUTE tab_Sons | MODE pro | EMPREINTE 15736fba88 | project=p-faee8927 no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT TARGET « キック, ステップ 9 ヒット、強さ 100 % » 13 x 22 dp (touch 48 x 48)
+#13 > touche 1082 358
+#13 DOIGT cell_0_12 « キック, ステップ 13 »
+#14 ROUTE tab_Sons | MODE pro | EMPREINTE 7fe50b26e6 | project=p-faee8927 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT TARGET « キック, ステップ 13 ヒット、強さ 100 % » 13 x 22 dp (touch 48 x 48)
+#14 > touche 996 42
+#14 DOIGT top_play « このパートを再生 »
+#15 ROUTE tab_Sons | MODE pro | EMPREINTE 5638d7d2d8 | project=p-faee8927 no tuto
+#15 SON Son : la musique du projet joue en boucle.
+#15 > touche 702 42
+#15 DOIGT top_scene « 再生中のパート：A。タップでパートを切り替え。 »
+#16 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE b9d0af5b2b | project=p-faee8927 no tuto
+#16 SON Son : la musique du projet joue en boucle.
+#16 > touche 793 318
+#16 DOIGT scene_rename « 名前を変更 »
+#16 DIALOGUE 0.5 s
+#17 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE 204b5e36ad | project=p-faee8927 no tuto
+#17 SON Son : la musique du projet joue en boucle.
+#17 LAYOUT CONTRAST « イントロ » 4.40:1 (needs 4.5:1, 14 sp)
+#17 LAYOUT CONTRAST « キャンセル » 3.21:1 (needs 4.5:1, 14 sp)
+#17 LAYOUT CONTRAST « OK » 3.21:1 (needs 4.5:1, 14 sp)
+#17 LAYOUT TARGET « またはほかの名前 0/20 » 512 x 7 dp (touch 512 x 48)
+#17 > touche 283 193
+#17 DOIGT section_Intro « イントロ »
+#17 DIALOGUE 0.3 s
+#18 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE d9ab0685ce | project=p-faee8927 no tuto
+#18 SON Son : la musique du projet joue en boucle.
+#18 LAYOUT TARGET « またはほかの名前 4/20 イントロ » 512 x 7 dp (touch 512 x 48)
+#18 > touche 940 468
+#18 DOIGT scene_name_ok « OK »
+#18 DIALOGUE 0.3 s
+#19 ROUTE tab_Sons | MODE pro | EMPREINTE 0755413fd2 | project=p-faee8927 no tuto
+#19 SON Son : la musique du projet joue en boucle.
+#19 > touche 648 180
+#19 DOIGT track_0 « シンセ »
+#20 ROUTE tab_Sons | MODE pro | EMPREINTE 65c5c694e4 | project=p-faee8927 no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 LAYOUT CUT « 構成 » drawn past its parent's edge (down, 19 dp shown of 24)
+#20 LAYOUT CUT « サウンド » drawn past its parent's edge (down, 19 dp shown of 24)
+#20 LAYOUT CUT « ミックス » drawn past its parent's edge (down, 19 dp shown of 24)
+#20 LAYOUT CUT « Live » drawn past its parent's edge (down, 19 dp shown of 24)
+#20 LAYOUT CONTRAST « 構成 » 3.93:1 (needs 4.5:1, 16 sp)
+#20 LAYOUT CONTRAST « サウンド » 1.82:1 (needs 4.5:1, 16 sp)
+#20 LAYOUT CONTRAST « Live » 1.93:1 (needs 4.5:1, 16 sp)
+#20 LAYOUT CONTRAST « その他 » 2.92:1 (needs 4.5:1, 16 sp)
+#20 LAYOUT TARGET « C# 4 再生 » 21 x 67 dp (touch 48 x 67)
+#20 LAYOUT TARGET « D# 4 再生 » 21 x 67 dp (touch 48 x 67)
+#20 LAYOUT TARGET « F# 4 再生 » 21 x 67 dp (touch 48 x 67)
+#20 LAYOUT TARGET « G# 4 再生 » 21 x 67 dp (touch 48 x 67)
+#20 LAYOUT TARGET « A# 4 再生 » 21 x 67 dp (touch 48 x 67)
+#20 LAYOUT TARGET « C# 5 再生 » 21 x 67 dp (touch 48 x 67)
+#20 LAYOUT TARGET « D# 5 再生 » 21 x 67 dp (touch 48 x 67)
+#20 LAYOUT TARGET « F# 5 再生 » 21 x 67 dp (touch 48 x 67)
+#20 LAYOUT TARGET « G# 5 再生 » 21 x 67 dp (touch 48 x 67)
+#20 LAYOUT TARGET « A# 5 再生 » 21 x 67 dp (touch 48 x 67)
+#20 > touche 1100 183
+#20 DOIGT track_add «  トラック »
+#21 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 38d62d39aa | project=p-faee8927 no tuto
+#21 SON Son : la musique du projet joue en boucle.
+#21 LAYOUT CONTRAST « 雰囲気のためのロングトーンのコード » 2.04:1 (needs 4.5:1, 12 sp)
+#21 > touche 600 277
+#21 DOIGT track_add_acid « Acid 303 »
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE 2f2bc3f6b0 | project=p-faee8927 no tuto
+#22 SON Son : la musique du projet joue en boucle.
+#22 > touche 394 357
+#22 DOIGT acid_generate « パターンを作って »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE a10b4a3d2b | project=p-faee8927 no tuto
+#23 SON Son : la musique du projet joue en boucle.
+#23 > touche 199 180
+#23 DOIGT sons_Rythme « ドラム »
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE d40a5798d0 | project=p-faee8927 no tuto
+#24 SON Son : la musique du projet joue en boucle.
+#24 > touche 541 180
+#24 DOIGT sons_Audio « ボーカル »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE 40fe1b8788 | project=p-faee8927 no tuto
+#25 SON Son : la musique du projet joue en boucle.
+#25 > touche 700 180
+#25 DOIGT sons_Remix « リミックス »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE 64e3b09880 | project=p-faee8927 no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 > touche 60 180
+#26 DOIGT tab_Structure « 構成 »
+#27 ROUTE tab_Structure | MODE pro | EMPREINTE 1ab49e9f29 | project=p-faee8927 no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 LAYOUT CONTRAST « 構成 » 2.70:1 (needs 4.5:1, 16 sp)
+#27 LAYOUT CONTRAST « サウンド » 2.33:1 (needs 4.5:1, 16 sp)
+#27 LAYOUT CONTRAST « タイムライン » 2.77:1 (needs 3.0:1, 14 sp)
+#27 > touche 228 186
+#27 DOIGT structure_timeline « タイムライン »
+#28 ROUTE tab_Structure | MODE pro | EMPREINTE da4c8ed542 | project=p-faee8927 no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 LAYOUT CONTRAST « 構成 » 3.10:1 (needs 4.5:1, 16 sp)
+#28 LAYOUT CONTRAST « タイムライン » 2.95:1 (needs 3.0:1, 14 sp)
+#28 > glisse 400 385 400 230
+#28 DOIGT rien
+#29 ROUTE tab_Structure | MODE pro | EMPREINTE 26806cf9fc | project=p-faee8927 no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 > touche 267 316
+#29 DOIGT add_part_0 « + A · イントロ »
+#30 ROUTE tab_Structure | MODE pro | EMPREINTE 6afc0f1255 | project=p-faee8927 no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 > touche 394 383
+#30 DOIGT add_part_new_copy « + 新しいパート（A · イントロのコピー） »
+#31 ROUTE tab_Structure | MODE pro | EMPREINTE a88e1781b5 | project=p-faee8927 no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 > touche 342 378
+#31 DOIGT add_part_new_copy « + 新しいパート（Bのコピー） »
+#32 ROUTE tab_Structure | MODE pro | EMPREINTE d45aa69d04 | project=p-faee8927 no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 > touche 591 336
+#32 DOIGT part_menu_2
+#32 DIALOGUE 0.4 s
+#33 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 6d97629ac2 | project=p-faee8927 no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 LAYOUT OVERLAP « パート 3 · C » over the touchable « パネルを閉じる » (118 x 33 dp)
+#33 LAYOUT OVERLAP « 1小節 » over the touchable « パネルを閉じる » (37 x 21 dp)
+#33 LAYOUT OVERLAP « 閉じる » over the touchable « パネルを閉じる » (42 x 21 dp)
+#33 LAYOUT OVERLAP « バリエーション » over the touchable « パネルを閉じる » (98 x 21 dp)
+#33 LAYOUT OVERLAP « 全パート » over the touchable « パネルを閉じる » (56 x 21 dp)
+#33 LAYOUT OVERLAP « 最後にフィル » over the touchable « パネルを閉じる » (84 x 21 dp)
+#33 LAYOUT OVERLAP « 後にブレイク · 4小節 » over the touchable « パネルを閉じる » (133 x 21 dp)
+#33 LAYOUT OVERLAP « 後にブレイク · 8小節 » over the touchable « パネルを閉じる » (133 x 21 dp)
+#33 LAYOUT OVERLAP « 前にビルドアップ · 4小節 » over the touchable « パネルを閉じる » (162 x 21 dp)
+#33 LAYOUT OVERLAP « 前にビルドアップ · 8小節 » over the touchable « パネルを閉じる » (161 x 21 dp)
+#33 LAYOUT OVERLAP « フェードイン » over the touchable « パネルを閉じる » (85 x 21 dp)
+#33 > glisse 600 480 600 150
+#33 DOIGT rien
+#33 DIALOGUE 0.2 s
+#34 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 7d5ef92b24 | project=p-faee8927 no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 LAYOUT OVERLAP « フェードアウト » over the touchable « パネルを閉じる » (99 x 21 dp)
+#34 LAYOUT OVERLAP « エンディングを追加 » over the touchable « パネルを閉じる » (126 x 21 dp)
+#34 LAYOUT OVERLAP « Aメロを追加 » over the touchable « パネルを閉じる » (81 x 21 dp)
+#34 LAYOUT OVERLAP « エネルギー：3 » over the touchable « パネルを閉じる » (93 x 21 dp)
+#34 LAYOUT OVERLAP « 1 · パッド » over the touchable « パネルを閉じる » (60 x 19 dp)
+#34 LAYOUT OVERLAP « 2 · ＋ベース » over the touchable « パネルを閉じる » (76 x 19 dp)
+#34 LAYOUT OVERLAP « 3 · ＋ドラム » over the touchable « パネルを閉じる » (76 x 19 dp)
+#34 LAYOUT OVERLAP « 4 · 全開 » over the touchable « パネルを閉じる » (49 x 19 dp)
+#34 > retour
+#34 RETOUR
+#34 DIALOGUE 0.3 s
+#35 ROUTE tab_Structure | MODE pro | EMPREINTE d45aa69d04 | project=p-faee8927 no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 > touche 228 186
+#35 DOIGT structure_timeline « タイムライン »
+#36 ROUTE tab_Structure | MODE pro | EMPREINTE 06315c7bb9 | project=p-faee8927 no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 > touche 354 183
+#36 DOIGT structure_parts « パート »
+#37 ROUTE tab_Structure | MODE pro | EMPREINTE 7a59f037fa | project=p-faee8927 no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 > touche 60 240
+#37 DOIGT tab_Sons « サウンド »
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE bde8aa422d | project=p-faee8927 no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 > touche 368 180
+#38 DOIGT sons_Acide « Acid 303 »
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE 70f87c6259 | project=p-faee8927 no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 > touche 702 42
+#39 DOIGT top_scene « 再生中のパート：C。タップでパートを切り替え。 »
+#40 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE 2ccf5dc701 | project=p-faee8927 no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 > touche 793 438
+#40 DOIGT scene_rename « 名前を変更 »
+#40 DIALOGUE 0.3 s
+#41 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE fbaf6e2f87 | project=p-faee8927 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 LAYOUT CONTRAST « サビ » 3.18:1 (needs 4.5:1, 14 sp)
+#41 LAYOUT CONTRAST « ポストサビ » 3.10:1 (needs 4.5:1, 14 sp)
+#41 > touche 589 337
+#41 DOIGT section_Fin « エンディング »
+#41 DIALOGUE 0.4 s
+#42 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE e1f5d54f03 | project=p-faee8927 no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 LAYOUT TARGET « またはほかの名前 6/20 エンディング » 512 x 7 dp (touch 512 x 48)
+#42 > touche 813 468
+#42 DOIGT #5351 « キャンセル »
+#42 DIALOGUE 0.3 s
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE 70f87c6259 | project=p-faee8927 no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 > touche 702 42
+#43 DOIGT top_scene « 再生中のパート：C。タップでパートを切り替え。 »
+#44 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE 2ccf5dc701 | project=p-faee8927 no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 > touche 793 438
+#44 DOIGT scene_rename « 名前を変更 »
+#44 DIALOGUE 0.4 s
+#45 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE fbaf6e2f87 | project=p-faee8927 no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 > touche 426 337
+#45 DOIGT section_Drop « ドロップ »
+#45 DIALOGUE 0.3 s
+#46 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE 31af194c6e | project=p-faee8927 no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 LAYOUT TARGET « またはほかの名前 4/20 ドロップ » 512 x 7 dp (touch 512 x 48)
+#46 > touche 940 468
+#46 DOIGT scene_name_ok « OK »
+#46 DIALOGUE 0.3 s
+#47 ROUTE tab_Sons | MODE pro | EMPREINTE 898ffa4780 | project=p-faee8927 no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 652 42
+#47 DOIGT top_scene « 再生中のパート：C · ドロップ。タップでパートを切り替え。 »
+#48 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE 1b1159ac4f | project=p-faee8927 no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 > touche 694 220
+#48 DOIGT scene_pick_1 « B »
+#49 ROUTE tab_Sons | MODE pro | EMPREINTE d56c134732 | project=p-faee8927 no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 > touche 702 42
+#49 DOIGT top_scene « 再生中のパート：B。タップでパートを切り替え。 »
+#50 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE 9ed2e49312 | project=p-faee8927 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 > touche 793 438
+#50 DOIGT scene_rename « 名前を変更 »
+#50 DIALOGUE 0.4 s
+#51 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE 890a2b8ba1 | project=p-faee8927 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > touche 590 265
+#51 DOIGT section_Montée « ビルドアップ »
+#51 DIALOGUE 0.3 s
+#52 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE a4d1944281 | project=p-faee8927 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 LAYOUT TARGET « またはほかの名前 6/20 ビルドアップ » 512 x 7 dp (touch 512 x 48)
+#52 > touche 940 468
+#52 DOIGT scene_name_ok « OK »
+#52 DIALOGUE 0.3 s
+#53 ROUTE tab_Sons | MODE pro | EMPREINTE 4ae61e82bd | project=p-faee8927 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > touche 199 180
+#53 DOIGT sons_Rythme « ドラム »
+#54 ROUTE tab_Sons | MODE pro | EMPREINTE 80fe6f5927 | project=p-faee8927 no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > glisse 900 390 900 250
+#54 DOIGT fold_Pas « ステップ：全パッド · ビルドアップ »
+#55 ROUTE tab_Sons | MODE pro | EMPREINTE db72aa89ee | project=p-faee8927 no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 LAYOUT CONTRAST « キック » 3.44:1 (needs 4.5:1, 12 sp)
+#55 LAYOUT TARGET « キック 2, ステップ 1 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « キック 2, ステップ 2 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « キック 2, ステップ 3 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « キック 2, ステップ 4 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « キック 2, ステップ 5 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « キック 2, ステップ 6 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « キック 2, ステップ 7 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « キック 2, ステップ 8 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « キック 2, ステップ 9 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « キック 2, ステップ 10 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « キック 2, ステップ 11 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « キック 2, ステップ 12 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « キック 2, ステップ 13 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « キック 2, ステップ 14 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « キック 2, ステップ 15 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « キック 2, ステップ 16 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « スネア, ステップ 1 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « スネア, ステップ 2 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « スネア, ステップ 3 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « スネア, ステップ 4 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « スネア, ステップ 5 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « スネア, ステップ 6 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « スネア, ステップ 7 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « スネア, ステップ 8 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « スネア, ステップ 9 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « スネア, ステップ 10 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « スネア, ステップ 11 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « スネア, ステップ 12 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « スネア, ステップ 13 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « スネア, ステップ 14 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « スネア, ステップ 15 空 » 13 x 22 dp (touch 48 x 48)
+#55 LAYOUT TARGET « スネア, ステップ 16 空 » 13 x 22 dp (touch 48 x 48)
+#55 > touche 906 373
+#55 DOIGT cell_2_4 « スネア, ステップ 5 »
+#56 ROUTE tab_Sons | MODE pro | EMPREINTE 4634125f50 | project=p-faee8927 no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 LAYOUT TARGET « スネア, ステップ 5 ヒット、強さ 100 % » 13 x 22 dp (touch 48 x 48)
+#56 > touche 1082 373
+#56 DOIGT cell_2_12 « スネア, ステップ 13 »
+#57 ROUTE tab_Sons | MODE pro | EMPREINTE 12526045c8 | project=p-faee8927 no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 LAYOUT TARGET « スネア, ステップ 13 ヒット、強さ 100 % » 13 x 22 dp (touch 48 x 48)
+#57 > touche 633 42
+#57 DOIGT top_scene « 再生中のパート：B · ビルドアップ。タップでパートを切り替え。 »
+#58 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE b37eefc1f1 | project=p-faee8927 no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 > touche 655 292
+#58 DOIGT scene_pick_2 « C · ドロップ »
+#59 ROUTE tab_Sons | MODE pro | EMPREINTE dcc8259caf | project=p-faee8927 no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 > touche 860 337
+#59 DOIGT cell_1_2 « キック 2, ステップ 3 »
+#60 ROUTE tab_Sons | MODE pro | EMPREINTE dd2ab1a22f | project=p-faee8927 no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 LAYOUT TARGET « キック 2, ステップ 3 ヒット、強さ 100 % » 13 x 22 dp (touch 48 x 48)
+#60 > touche 1126 337
+#60 DOIGT cell_1_14 « キック 2, ステップ 15 »
+#61 ROUTE tab_Sons | MODE pro | EMPREINTE e3930f1944 | project=p-faee8927 no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 LAYOUT TARGET « キック 2, ステップ 15 ヒット、強さ 100 % » 13 x 22 dp (touch 48 x 48)
+#61 > touche 368 180
+#61 DOIGT sons_Acide « Acid 303 »
+#62 ROUTE tab_Sons | MODE pro | EMPREINTE 898ffa4780 | project=p-faee8927 no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 LAYOUT CONTRAST « アシッドループ » 4.16:1 (needs 4.5:1, 12 sp)
+#62 > glisse 380 400 380 200
+#62 DOIGT rien
+#63 ROUTE tab_Sons | MODE pro | EMPREINTE ff7914cbd6 | project=p-faee8927 no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 LAYOUT CONTRAST « C » 4.30:1 (needs 4.5:1, 12 sp)
+#63 > glisse 380 400 380 200
+#63 DOIGT acid_step_3 « – »
+#64 ROUTE tab_Sons | MODE pro | EMPREINTE 4f4fc94cea | project=p-faee8927 no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 LAYOUT CONTRAST « ↑⌒ » 4.02:1 (needs 4.5:1, 11 sp)
+#64 LAYOUT CONTRAST « C » 4.34:1 (needs 4.5:1, 12 sp)
+#64 LAYOUT CONTRAST « ↑ » 2.48:1 (needs 4.5:1, 11 sp)
+#64 LAYOUT CONTRAST « C » 4.36:1 (needs 4.5:1, 12 sp)
+#64 > glisse 380 400 380 200
+#64 DOIGT rien (texte « ステップをタップで編集。塗りつぶし＝アクセント、⌒＝スライド、↑＝1オクターブ上 »)
+#65 ROUTE tab_Sons | MODE pro | EMPREINTE c67a55d8ea | project=p-faee8927 no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 > touche 652 42
+#65 DOIGT top_scene « 再生中のパート：C · ドロップ。タップでパートを切り替え。 »
+#66 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE 2b54f38373 | project=p-faee8927 no tuto
+#66 SON Son : la musique du projet joue en boucle.
+#66 > touche 694 366
+#66 DOIGT scene_new « 空の新しいパート »
+#67 ROUTE tab_Sons | MODE pro | EMPREINTE 2f7642f1e3 | project=p-faee8927 no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 > touche 702 42
+#67 DOIGT top_scene « 再生中のパート：D。タップでパートを切り替え。 »
+#68 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE c8cf1867be | project=p-faee8927 no tuto
+#68 SON Son : la musique du projet joue en boucle.
+#68 > touche 793 510
+#68 DOIGT scene_remove « 削除 »
+#69 ROUTE tab_Sons | MODE pro | EMPREINTE c67a55d8ea | project=p-faee8927 no tuto
+#69 SON Son : la musique du projet joue en boucle.
+#69 > touche 60 300
+#69 DOIGT tab_Mix « ミックス »
+#70 ROUTE tab_Mix | MODE pro | EMPREINTE 69b6c7eb36 | project=p-faee8927 no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 LAYOUT CONTRAST « ミックス » 1.69:1 (needs 4.5:1, 16 sp)
+#70 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#70 > touche 60 360
+#70 DOIGT tab_Live « Live »
+#71 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE cb928bfa77 | project=p-faee8927 no tuto
+#71 SON Son : la musique du projet joue en boucle.
+#71 LAYOUT CONTRAST « 新しいバージョン » 3.38:1 (needs 4.5:1, 13 sp)
+#71 LAYOUT CONTRAST « ドラム » 3.64:1 (needs 4.5:1, 13 sp)
+#71 > touche 60 401
+#71 DOIGT tab_Plus « その他 »
+#72 ROUTE tab_Plus | MODE pro | EMPREINTE 4320c89ba0 | project=p-faee8927 no tuto
+#72 SON Son : la musique du projet joue en boucle.
+#72 > touche 704 42
+#72 DOIGT top_mode « プロモード。タップでモードを変更。 »
+#73 ROUTE dialogue:mode_switch | MODE pro | EMPREINTE 0ddc03ab79 | project=p-faee8927 no tuto
+#73 SON Son : la musique du projet joue en boucle.
+#73 LAYOUT CONTRAST « 曲は変わりません。変わるのは画面と言葉だけ。選んだモードを覚えます。 » 3.10:1 (needs 4.5:1, 16 sp)
+#73 LAYOUT CONTRAST « 閉じる » 3.21:1 (needs 4.5:1, 14 sp)
+#73 > touche 600 300
+#73 DOIGT mode_card_simple « シンプル »
+#74 ROUTE ? | MODE simple | EMPREINTE 957968aa26 | project=p-faee8927 no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 LAYOUT CUT « マイソング » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#74 LAYOUT CUT « リズム » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#74 LAYOUT CUT « 鍵盤 » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#74 LAYOUT CONTRAST « マイソング » 2.26:1 (needs 4.5:1, 16 sp)
+#74 LAYOUT CONTRAST « リズム » 2.02:1 (needs 4.5:1, 16 sp)
+#74 > touche 60 180
+#74 DOIGT tab_simple_Morceau « マイソング »
+#75 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b50635bbca | project=p-faee8927 no tuto
+#75 SON Son : la musique du projet joue en boucle.
+#75 LAYOUT CONTRAST « マイソング » 1.82:1 (needs 4.5:1, 16 sp)
+#75 > touche 60 240
+#75 DOIGT tab_simple_Rythme « リズム »
+#76 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2ca05680c2 | project=p-faee8927 no tuto
+#76 SON Son : la musique du projet joue en boucle.
+#76 LAYOUT CONTRAST « リズム » 1.39:1 (needs 4.5:1, 16 sp)
+#76 > touche 724 42
+#76 DOIGT top_scene « 再生中のパート：C · ドロップ。タップでパートを切り替え。 »
+#77 ROUTE dialogue:scene_menu | MODE simple | EMPREINTE 759fc360bb | project=p-faee8927 no tuto
+#77 SON Son : la musique du projet joue en boucle.
+#77 > touche 766 148
+#77 DOIGT scene_pick_0 « A · イントロ »
+#78 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 672c4a122b | project=p-faee8927 no tuto
+#78 SON Son : la musique du projet joue en boucle.
+#78 LAYOUT CONTRAST « リズム » 1.63:1 (needs 4.5:1, 16 sp)
+#78 > touche 60 300
+#78 DOIGT tab_simple_Clavier « 鍵盤 »
+#79 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a58746680f | project=p-faee8927 no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 LAYOUT CUT « マイソング » drawn past its parent's edge (down, 19 dp shown of 24)
+#79 LAYOUT CUT « リズム » drawn past its parent's edge (down, 19 dp shown of 24)
+#79 LAYOUT CUT « 鍵盤 » drawn past its parent's edge (down, 19 dp shown of 24)
+#79 LAYOUT CONTRAST « 鍵盤 » 1.93:1 (needs 4.5:1, 16 sp)
+#79 LAYOUT CONTRAST « シェア » 1.78:1 (needs 4.5:1, 16 sp)
+#79 LAYOUT TARGET « C# 4 再生 » 21 x 55 dp (touch 48 x 55)
+#79 LAYOUT TARGET « D# 4 再生 » 21 x 55 dp (touch 48 x 55)
+#79 LAYOUT TARGET « F# 4 再生 » 21 x 55 dp (touch 48 x 55)
+#79 LAYOUT TARGET « G# 4 再生 » 21 x 55 dp (touch 48 x 55)
+#79 LAYOUT TARGET « A# 4 再生 » 21 x 55 dp (touch 48 x 55)
+#79 LAYOUT TARGET « C# 5 再生 » 21 x 55 dp (touch 48 x 55)
+#79 LAYOUT TARGET « D# 5 再生 » 21 x 55 dp (touch 48 x 55)
+#79 LAYOUT TARGET « F# 5 再生 » 21 x 55 dp (touch 48 x 55)
+#79 LAYOUT TARGET « G# 5 再生 » 21 x 55 dp (touch 48 x 55)
+#79 LAYOUT TARGET « A# 5 再生 » 21 x 55 dp (touch 48 x 55)
+#79 > touche 582 42
+#79 DOIGT top_mode « シンプルモード。タップでモードを変更。 »
+#80 ROUTE dialogue:mode_switch | MODE simple | EMPREINTE af27699a4b | project=p-faee8927 no tuto
+#80 SON Son : la musique du projet joue en boucle.
+#80 LAYOUT CONTRAST « はじめての人に：5つのタブ、大きなボタン、ふだんの言葉。 » 2.48:1 (needs 4.5:1, 16 sp)
+#80 > touche 600 415
+#80 DOIGT mode_card_pro « プロ »
+#81 ROUTE tab_Sons | MODE pro | EMPREINTE dcd95fed64 | project=p-faee8927 no tuto
+#81 SON Son : la musique du projet joue en boucle.
+#81 > touche 1046 114
+#81 DOIGT top_loop_part « 曲を再生せずパートをループ »
+#82 ROUTE tab_Sons | MODE pro | EMPREINTE e87b743bfb | project=p-faee8927 no tuto
+#82 SON Son : le morceau joue (partie « A »).
+#82 > touche 1046 114
+#82 DOIGT top_loop_part « 曲を再生せずパートをループ »
+#83 ROUTE tab_Sons | MODE pro | EMPREINTE dcd95fed64 | project=p-faee8927 no tuto
+#83 SON Son : la musique du projet joue en boucle.
+#83 > touche 60 182
+#83 DOIGT tab_Structure « 構成 »
+#84 ROUTE tab_Structure | MODE pro | EMPREINTE 3a002a2338 | project=p-faee8927 no tuto
+#84 SON Son : la musique du projet joue en boucle.
+#84 > glisse 400 390 400 230
+#84 DOIGT rien (texte « 構成: イントロ → ビルドアップ → ドロップ »)
+#85 ROUTE tab_Structure | MODE pro | EMPREINTE a6d3439c1a | project=p-faee8927 no tuto
+#85 SON Son : la musique du projet joue en boucle.
+#85 > glisse 400 390 400 215
+#85 DOIGT song_chords « 曲のコード »
+#86 ROUTE tab_Structure | MODE pro | EMPREINTE dcbd55f84b | project=p-faee8927 no tuto
+#86 SON Son : la musique du projet joue en boucle.
+#86 > glisse 400 390 400 270
+#86 DOIGT part_open_0 « A · イントロ »
+#87 ROUTE tab_Structure | MODE pro | EMPREINTE 1a201991d6 | project=p-faee8927 no tuto
+#87 SON Son : la musique du projet joue en boucle.
+#87 > touche 1083 42
+#87 DOIGT top_song « 曲を再生 »
+#88 ROUTE tab_Structure | MODE pro | EMPREINTE 831f66fcde | project=p-faee8927 no tuto
+#88 SON Son : le morceau joue (partie « B »).
+#88 LAYOUT CONTRAST « A · イントロ » 2.94:1 (needs 3.0:1, 18 sp)
+#88 > touche 519 380
+#88 DOIGT dans:part_0
+#89 ROUTE tab_Structure | MODE pro | EMPREINTE f0e10f00ca | project=p-faee8927 no tuto
+#89 SON Son : le morceau joue (partie « C »).
+#89 > touche 1155 42
+#89 DOIGT top_share
+#89 DIALOGUE 0.3 s
+#90 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 6b4c9acc05 | project=p-faee8927 no tuto
+#90 SON Son : rien ne joue.
+#90 LAYOUT OVERLAP « シェアの準備はいい？ » over the touchable « パネルを閉じる » (160 x 24 dp)
+#90 LAYOUT OVERLAP « ↓ 下に続きがあります » over the touchable « パネルを閉じる » (123 x 17 dp)
+#90 LAYOUT OVERLAP « 名前 » over the touchable « パネルを閉じる » (25 x 19 dp)
+#90 LAYOUT OVERLAP « 0:05 » over the touchable « パネルを閉じる » (48 x 27 dp)
+#90 LAYOUT OVERLAP « 3 パート » over the touchable « パネルを閉じる » (55 x 21 dp)
+#90 LAYOUT OVERLAP « 音量：−13.3、ストリーミング音楽並み（−14 LUFS、Spotify や YouTube の音量） » over the touchable « パネルを閉じる » (478 x 19 dp)
+#90 LAYOUT OVERLAP « ここまで聞いた音量です。ファイルの音量は異なる場合があります。 » over the touchable « パネルを閉じる » (393 x 19 dp)
+#90 LAYOUT OVERLAP « 詳細 » over the touchable « パネルを閉じる » (17 x 11 dp)
+#90 LAYOUT OVERLAP « ? » over the touchable « パネルを閉じる » (7 x 15 dp)
+#90 LAYOUT OVERLAP «  試聴 » over the touchable « パネルを閉じる » (32 x 21 dp)
+#90 LAYOUT OVERLAP « 曲の名前は「マイプロジェクト 1」のままです。 » over the touchable « パネルを閉じる » (276 x 19 dp)
+#90 > touche 852 120
+#90 DOIGT share_more_below « 下に続きがあります »
+#90 DIALOGUE 0.2 s
+#91 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 41bcea8af2 | project=p-faee8927 no tuto
+#91 SON Son : rien ne joue.
+#91 LAYOUT OVERLAP « 曲をシェア（.zip） » over the touchable « パネルを閉じる » (123 x 21 dp)
+#91 LAYOUT OVERLAP « 別の端末用、またはバックアップ用 » over the touchable « パネルを閉じる » (204 x 19 dp)
+#91 LAYOUT OVERLAP « M4A · シェア向け » over the touchable « パネルを閉じる » (114 x 21 dp)
+#91 LAYOUT OVERLAP « WAV · 最高品質 » over the touchable « パネルを閉じる » (100 x 21 dp)
+#91 LAYOUT OVERLAP «   シェア » over the touchable « パネルを閉じる » (56 x 24 dp)
+#91 LAYOUT OVERLAP « マイファイル » over the touchable « パネルを閉じる » (84 x 21 dp)
+#91 > touche 600 396
+#91 DOIGT share_go «   シェア »
+#91 DIALOGUE 0.3 s
+#92 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 88b401e6e7 | project=p-faee8927 no tuto
+#92 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#92 LAYOUT CONTRAST « キャンセル » 3.30:1 (needs 4.5:1, 14 sp)
+#92 > attends 10
+#92 PARTAGE マイソング-曲-20261224-061515.m4a
+#92 DIALOGUE 1.6 s
+#93 ROUTE dialogue:« 曲をシェア · マイソング-曲-20261224-06151 » | MODE pro | EMPREINTE e1144e6fbb | project=p-faee8927 no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 600 448
+#93 DOIGT vue « Files »
+#93 DIALOGUE 0.3 s
+#94 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE 5222b452d4 | project=p-faee8927 no tuto
+#94 SON Son : rien ne joue.
+#94 LAYOUT CONTRAST « 目標：なし（目標ラウドネスはオフ） » 1.74:1 (needs 4.5:1, 13 sp)
+#94 LAYOUT CONTRAST « マイファイルを見る » 1.71:1 (needs 4.5:1, 14 sp)
+#94 > touche 940 408
+#94 DOIGT share_bilan_ok « OK »
+#94 DIALOGUE 0.2 s
+#95 ROUTE tab_Structure | MODE pro | EMPREINTE a94db396d6 | project=p-faee8927 no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 228 186
+#95 DOIGT structure_timeline « タイムライン »
+#96 ROUTE tab_Structure | MODE pro | EMPREINTE 275b26dbe7 | project=p-faee8927 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 601 183
+#96 DOIGT timeline_loop « ループ »
+#97 ROUTE tab_Structure | MODE pro | EMPREINTE c40b6ad4df | project=p-faee8927 no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 1083 42
+#97 DOIGT top_song « 曲を再生 »
+#98 ROUTE tab_Structure | MODE pro | EMPREINTE 2c07c55d6d | project=p-faee8927 no tuto
+#98 SON Son : le morceau joue (partie « A »).
+#98 > attends 4
+#99 ROUTE tab_Structure | MODE pro | EMPREINTE fe26538ef5 | project=p-faee8927 no tuto
+#99 SON Son : le morceau joue (partie « A »).
+#99 > touche 608 183
+#99 DOIGT timeline_loop « ループ 1 »
+#100 ROUTE tab_Structure | MODE pro | EMPREINTE 2a36ce71a4 | project=p-faee8927 no tuto
+#100 SON Son : le morceau joue (partie « C »).
+#100 > touche 354 183
+#100 DOIGT structure_parts « パート »
+#101 ROUTE tab_Structure | MODE pro | EMPREINTE 70a0a49791 | project=p-faee8927 no tuto
+#101 SON Son : rien ne joue.
+#101 > fin
+#101 BENCH-VERDICT ok where=seat.fin
+#101 FIN : fin

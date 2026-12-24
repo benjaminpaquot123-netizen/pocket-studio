@@ -1,0 +1,18 @@
+Écran 87 (616x1371)
+dessin @ 308,553
+texte « Vídeo para redes sociales » @ 272,625
+icône ✕ @ 550,625
+image (image) @ 114,828
+texte « 15 segundos alrededor de “Estribillo” » @ 402,709
+texte « En vertical (9:16) para stories, TikTok o Reels: la forma de onda, el nombre de las partes, tu título. » @ 402,793
+texte « Una copia va a Películas › BenStudio. » @ 389,860
+texte « ¿Qué parte? » @ 90,1011
+bouton « 3. Pre-estribillo » [coupé] @ 52,1080
+bouton « 4. Pre-estribillo 2 » @ 198,1080
+bouton « 5. Estribillo » [sélectionné] @ 404,1080
+bouton « 6. Estribillo » [coupé] @ 541,1080
+bouton « 15 s » [sélectionné] @ 74,1170
+bouton « 30 s » @ 175,1170
+bouton « 60 s » @ 278,1170
+bouton (clap de cinéma) «   Crear el vídeo » @ 308,1266
+texte « Menos de un minuto, en general. » @ 178,1339

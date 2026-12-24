@@ -1,0 +1,43 @@
+Écran 70 (616x1371)
+dessin @ 308,36
+texte « Akor lagu » @ 100,93
+texte « Kunci nada: F mayor. Trek yang mengikuti berubah bersama akornya, di semua bagian. » @ 308,159
+bouton « Terapkan ke seluruh lagu » [désactivé] @ 235,240
+bouton « Tutup » @ 525,240
+texte « Sentuh progresi: langsung terdengar, di seluruh lagu, sebelum diterapkan. » @ 308,318
+texte « Progresi untuk seluruh lagu » @ 164,375
+bouton « I–V–vi–IV  ·  F C Dm B♭ » @ 159,441
+bouton « vi–IV–I–V  ·  Dm B♭ F C » @ 438,441
+bouton « ii–V–I–I  ·  Gm C F F » @ 144,522
+bouton « I–vi–iii–V  ·  F Dm Am C » @ 413,522
+bouton « I–IV–V–I  ·  F B♭ C F » @ 141,603
+texte « Bagian demi bagian (satu kotak = satu birama) » @ 258,669
+texte « A · Intro  ·  ditemukan di notmu » @ 180,714
+bouton « F » @ 66,771
+bouton « F » @ 156,771
+bouton « Dm » @ 246,771
+bouton « F » @ 336,771
+texte « C · Reff  ·  ditemukan di notmu » @ 177,837
+bouton « B♭ » @ 66,894
+bouton « F » @ 156,894
+bouton « Dm » @ 246,894
+bouton « Gm » @ 336,894
+bouton « B♭ » @ 426,894
+bouton « F » @ 516,894
+bouton « Dm » @ 66,972
+bouton « Gm » @ 156,972
+texte « B · Verse  ·  ditemukan di notmu » @ 185,1038
+bouton « B♭ » @ 66,1095
+bouton « F » @ 156,1095
+bouton « Dm » @ 246,1095
+bouton « Gm » @ 336,1095
+bouton « B♭ » @ 426,1095
+bouton « F » @ 516,1095
+bouton « Dm » @ 66,1173
+bouton « Gm » @ 156,1173
+texte « E · Verse 2  ·  ditemukan di notmu » @ 194,1239
+bouton « B♭ » @ 66,1296
+bouton « F » @ 156,1296
+bouton « Dm » @ 246,1296
+bouton « Gm » @ 336,1296
+texte « F · Verse 3  ·  ditemukan di notmu » [coupé] @ 193,1359

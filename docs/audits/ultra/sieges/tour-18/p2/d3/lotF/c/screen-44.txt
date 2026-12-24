@@ -1,0 +1,120 @@
+Écran 44 (588x1278)
+icône ← @ 51,45
+texte « Pad Live » @ 125,45
+bouton ■ @ 246,45
+icône − @ 324,45
+texte « 174 BPM » @ 385,45
+icône + @ 447,45
+texte « REC » @ 528,45
+bouton « ? » @ 188,45
+onglet « A » [sélectionné] @ 51,135
+onglet « B » @ 108,135
+onglet « C » @ 165,135
+onglet « D » @ 222,135
+bouton (notes sur une pile) « Drum & bass » @ 321,135
+bouton ★ « Reto » @ 532,135
+bouton « ? » @ 466,135
+bouton @ 77,260
+dessin « Ajustes del pad, pad A1 » @ 37,210
+image (curseurs) @ 37,210
+texte « bucle · 1 » @ 95,203
+texte « Batería » @ 65,310
+bouton @ 205,260
+dessin « Ajustes del pad, pad A2 » @ 165,210
+image (curseurs) @ 165,210
+texte « bucle » @ 223,206
+texte « Bajo » @ 178,310
+bouton @ 333,260
+dessin « Ajustes del pad, pad A3 » @ 293,210
+image (curseurs) @ 293,210
+texte « bucle » @ 351,206
+texte « Pad » @ 303,310
+bouton @ 461,260
+dessin « Ajustes del pad, pad A4 » @ 421,210
+image (curseurs) @ 421,210
+texte « bucle » @ 479,206
+texte « Sub » @ 432,310
+bouton ▶ @ 550,260
+bouton @ 77,414
+dessin « Ajustes del pad, pad A5 » @ 37,364
+image (curseurs) @ 37,364
+texte « golpe » @ 95,360
+texte « Impacto » @ 70,464
+bouton @ 205,414
+dessin « Ajustes del pad, pad A6 » @ 165,364
+image (curseurs) @ 165,364
+texte « mantener » @ 223,357
+texte « Voz » @ 176,464
+bouton @ 333,414
+dessin « Ajustes del pad, pad A7 » @ 293,364
+image (curseurs) @ 293,364
+texte « bucle » @ 351,360
+texte « Sub drop » @ 330,464
+bouton [allumé] @ 461,414
+dessin « Ajustes del pad, pad A8 » @ 421,364
+image (curseurs) @ 421,364
+texte « bucle · 1 » @ 479,357
+texte « Canción 4 compases » @ 461,451
+bouton ▶ @ 550,414
+bouton @ 77,568
+dessin « Ajustes del pad, pad A9 » @ 37,518
+image (curseurs) @ 37,518
+texte « golpe » @ 95,514
+texte « Descarga eléctrica » @ 77,603
+bouton @ 205,568
+dessin « Ajustes del pad, pad A10 » @ 165,518
+image (curseurs) @ 165,518
+texte « golpe » @ 223,514
+texte « Subida » @ 191,618
+bouton @ 333,568
+texte « + » @ 333,568
+bouton @ 461,568
+dessin « Ajustes del pad, pad A12 » @ 421,518
+image (curseurs) @ 421,518
+texte « golpe » @ 479,514
+texte « Caja 2 » @ 444,618
+bouton ▶ @ 550,568
+bouton @ 77,722
+dessin « Ajustes del pad, pad A13 » @ 37,672
+image (curseurs) @ 37,672
+texte « golpe » @ 95,668
+texte « Impacto » @ 70,772
+bouton @ 205,722
+dessin « Ajustes del pad, pad A14 » @ 165,672
+image (curseurs) @ 165,672
+texte « golpe » @ 223,668
+texte « Caída » @ 185,772
+bouton @ 333,722
+dessin « Ajustes del pad, pad A15 » @ 293,672
+image (curseurs) @ 293,672
+texte « golpe » @ 351,668
+texte « “Hurry up!” » @ 333,757
+bouton @ 461,722
+dessin « Ajustes del pad, pad A16 » @ 421,672
+image (curseurs) @ 421,672
+texte « mantener » @ 479,665
+texte « Sirena » @ 445,772
+bouton ▶ @ 550,722
+icône ↶ «  Cancelar » @ 488,839
+texte « Pad A11 vaciado » @ 218,839
+texte « EFECTOS LIVE » @ 88,911
+bouton « ? » @ 179,911
+texte « Pulsa y mantén » @ 497,911
+bouton @ 106,990
+texte « Filtro » @ 106,979
+texte « grave ↔ agudo » @ 106,1005
+bouton @ 294,990
+texte « Eco » @ 294,978
+texte « a la salida » @ 294,1005
+bouton @ 482,990
+texte « Redoble » @ 482,978
+texte « 1/16 » @ 482,1005
+texte « ● REC: tu actuación, en Canción · Abajo: tu bucle, en un pad o en un bloque » @ 294,1077
+bouton ■ « Detener todo » @ 66,1159
+bouton « Grabar lo que toco » @ 242,1152
+bouton ⋯ « Más » @ 497,1152
+bouton « ? » @ 391,1159
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

@@ -1,0 +1,14 @@
+Écran 77 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 15 (Conga) » @ 177,69
+bouton (disque) « House 41 dźwięków » › [coupé] @ 600,100
+bouton ♪ « Inne 44 dźwięki » › @ 600,172
+texte « Dotknij ☆ przy dźwięku, aby znaleźć go w „Ulubionych”. » @ 360,241
+texte « Dotknij dźwięku, żeby go usłyszeć, „Użyj”, żeby stał się dźwiękiem pada 15 (Conga). » @ 488,280
+titre « PACZKI DŹWIĘKÓW » @ 246,381
+bouton « ? » @ 368,381
+texte « Pobieraj tylko, jeśli chcesz; każdą paczkę możesz usunąć, żeby zwolnić miejsce. » @ 472,428
+bouton (nuage et flèche) «  Pobierz wszystko (paczki: 67, 309,8 MB) » @ 600,490
+texte « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » @ 600,492

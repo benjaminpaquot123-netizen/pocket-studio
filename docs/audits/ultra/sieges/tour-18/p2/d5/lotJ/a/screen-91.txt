@@ -1,0 +1,68 @@
+Écran 91 (588x1278)
+icône (dossier ouvert) ✓ « Proyekku 1 Tersimpan » @ 146,42
+texte « Pro » @ 319,42
+bouton « A » ▾ @ 394,42
+icône ● @ 469,42
+bouton ▶ « bagian ini » @ 542,42
+bouton « 138  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Drum 16 pad » [sélectionné] @ 71,183
+onglet « Acid 303 Loop acid » @ 213,183
+onglet « Vokal Mikrofon » @ 368,183
+onglet « Remix Pisahkan » [coupé] @ 507,183
+image → @ 577,184
+texte « Bagian: A » @ 68,243
+bouton « Kit: Acid techno » ▾ [coupé] @ 137,288
+texte « Pad bunyi, kotak menyimpan pukulan. Tekan lama: ganti suara. L 30, R 45: suara pad ditempatkan di kiri atau kanan. FX: pad punya efeknya sendiri. » [coupé] @ 419,305
+bouton ● «  Rekam pad-ku » @ 198,394
+icône (chronomètre) «  1 » @ 434,394
+icône (horloge et flèche) @ 530,394
+titre « STEP: KICK » @ 146,501
+bouton « ? » @ 228,501
+bouton « Semua pad » @ 464,502
+bouton « 1 » [état « pukulan, kekuatan 100 % »] @ 70,585
+bouton [état « kosong »] @ 133,585
+bouton [état « kosong »] @ 197,586
+bouton [état « kosong »] @ 261,586
+bouton « 2 » [état « pukulan, kekuatan 100 % »] @ 325,586
+bouton [état « kosong »] @ 389,586
+bouton [état « kosong »] @ 453,586
+bouton [état « kosong »] @ 517,586
+bouton « 3 » [état « pukulan, kekuatan 100 % »] @ 70,664
+bouton [état « kosong »] @ 133,664
+bouton [état « kosong »] @ 197,665
+bouton [état « kosong »] @ 261,665
+bouton « 4 » [état « pukulan, kekuatan 50 % »] @ 325,665
+bouton [état « kosong »] @ 389,665
+bouton [état « kosong »] @ 453,665
+bouton [état « kosong »] @ 517,665
+bouton « Pukulan » [sélectionné] @ 108,750
+bouton « Roll » @ 225,750
+bouton « Pan » @ 320,750
+bouton « Pitch » @ 422,750
+bouton « Velocity » [coupé] @ 512,750
+texte « semua » @ 114,834
+texte « 1/2 » @ 200,834
+texte « 1/4 » @ 275,834
+texte « ⇠ » @ 417,834
+texte « ⇢ » @ 492,834
+texte « Isi » @ 53,834
+texte « Geser » @ 350,834
+texte « Hapus » @ 88,906
+texte « Lanjutkan tutorial » @ 147,990
+texte « Ulangi tutorial » @ 441,990
+icône (dossier ouvert) « Lagu » @ 48,1062
+icône ↶ « Urungkan » @ 147,1062
+icône ↷ « Ulangi » [désactivé] @ 241,1062
+bouton ▶ « lagu » @ 334,1062
+texte « 138 Tempo » @ 432,1062
+icône (trois points reliés) « Bagikan » @ 531,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Suara » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Lainnya » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Catat » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode masukan » @ 162,1248

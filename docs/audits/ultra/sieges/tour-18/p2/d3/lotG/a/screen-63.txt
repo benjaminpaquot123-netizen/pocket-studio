@@ -1,0 +1,64 @@
+Écran 63 (616x1371)
+icône (dossier ouvert) ✓ « Gabber » @ 150,42
+bouton « 专业 » @ 333,42
+bouton « F » ▾ @ 413,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+texte « 渐强段 2 37/216 » @ 314,144
+bouton « 175  BPM » @ 114,144
+bouton (flèches en boucle) [état « 关 »] @ 490,144
+bouton « ? » @ 571,144
+bouton « Sub Drop 纯 » @ 134,266
+bouton « 效果 » @ 330,265
+bouton + «  音轨 » @ 509,265
+image ← @ 10,266
+texte « 段落：F · 渐强段 2 » @ 181,361
+bouton « ⬚ 选择 » [coupé] @ 61,436
+bouton « 查看全部 » @ 192,436
+texte «   缩放 » @ 352,436
+texte « − » @ 443,436
+texte « + » @ 530,436
+texte « − » @ 170,525
+texte « + » @ 412,525
+texte « 循环 » @ 80,525
+icône « 4 小节 » ▾ @ 291,525
+texte «   音符 » @ 513,525
+bouton « 1/16 » [coupé] @ 572,525
+texte « 对齐 50% » [coupé] @ 478,614
+bouton « 和弦 » @ 106,615
+bouton « 幽灵贝斯 » @ 276,615
+texte « 小节 » @ 69,688
+bouton « 1 » @ 156,688
+bouton « 2 » @ 276,688
+bouton « 3 » @ 396,688
+bouton « 4 » @ 516,688
+texte « C5 » @ 69,732
+dessin « B4 » @ 69,754
+dessin « A♯4 » @ 69,776
+dessin « A4 » @ 69,798
+dessin « G♯4 » @ 69,820
+dessin « G4 » @ 69,842
+dessin « F♯4 » @ 69,864
+dessin « F4 » @ 69,886
+dessin « E4 » @ 69,908
+dessin « D♯4 » @ 69,930
+dessin « D4 » @ 69,952
+dessin « C♯4 » @ 69,974
+texte « C4 » @ 69,995
+dessin « 音符网格：9 个音符 » [coupé] @ 335,863
+bouton (boussole) « 向导  · 底鼓：音色、Pattern、在哪里播放 32 % » ⌃ [état « 已收起 »] @ 308,1042
+texte « 175 速度 » @ 451,1134
+icône ↶ « 撤销 » @ 152,1134
+icône ↷ « 重做 » [désactivé] @ 249,1134
+bouton ▶ « 歌曲 » @ 347,1135
+icône (trois points reliés) « 分享 » @ 554,1134
+icône (dossier ouvert) « 歌曲 » @ 48,1134
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » [sélectionné] @ 181,1251
+onglet (curseurs) « 混音 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 331,1341
+texte « ✎  记一笔 » @ 459,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 144,1341

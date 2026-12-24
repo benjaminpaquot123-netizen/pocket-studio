@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.human.BenchPadLiveTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-24T05:35:25.549Z" hostname="vm" time="4.831">
+  <properties/>
+  <testcase name="aLaunchArmedWaitsForItsLineAndIsReported" classname="com.pocketstudio.app.human.BenchPadLiveTest" time="4.055"/>
+  <testcase name="aLaunchArmedWhileStoppedComesOnTheOne" classname="com.pocketstudio.app.human.BenchPadLiveTest" time="0.038"/>
+  <testcase name="aLoopWaitsForItsGridAndATouchWhileItWaitsCancelsIt" classname="com.pocketstudio.app.human.BenchPadLiveTest" time="0.026"/>
+  <testcase name="aPadTouchedDuringTheCountInStartsOnTheClocksBar" classname="com.pocketstudio.app.human.BenchPadLiveTest" time="0.022"/>
+  <testcase name="aRowAloneStartsAtOnce" classname="com.pocketstudio.app.human.BenchPadLiveTest" time="0.025"/>
+  <testcase name="leavingTheSongKeepsALaunchWaitingAndTheDrumsCountFromTheirLaunch" classname="com.pocketstudio.app.human.BenchPadLiveTest" time="0.022"/>
+  <testcase name="aHitRetouchedSoundsAtOnce" classname="com.pocketstudio.app.human.BenchPadLiveTest" time="0.019"/>
+  <testcase name="aRowWaitsForTheBarLineAndAgainStopsItsLoops" classname="com.pocketstudio.app.human.BenchPadLiveTest" time="0.017"/>
+  <testcase name="theTransportsStartPutsThePadsOnItsBeat" classname="com.pocketstudio.app.human.BenchPadLiveTest" time="0.016"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,70 @@
+Écran 33 (616x1371)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 179,42
+bouton « Einfach » @ 403,42
+icône ● @ 493,42
+bouton ■ « dieser Teil » @ 568,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A im Loop Takt 1/2 » [désactivé] @ 260,114
+bouton « ? » @ 571,114
+icône « Teil: A » ▾ @ 67,180
+bouton ● «  Meine Pads aufnehmen » [coupé] @ 205,239
+icône (chronomètre) «  2 » [coupé] @ 448,239
+icône (horloge et flèche) [coupé] @ 551,239
+titre « STEPS: HI-HAT » @ 164,333
+bouton « ? » @ 264,333
+bouton « Alle Pads » @ 501,334
+texte « ◀ » @ 174,418
+bouton « 1 » @ 255,418
+bouton « 2 » [sélectionné] @ 336,418
+texte « ▶ » [désactivé] @ 417,418
+texte « Takt » @ 64,419
+bouton « ? » @ 107,418
+bouton « Folgen » @ 101,499
+bouton « 1 » [état « leer »] @ 73,586
+bouton [état « leer »] @ 141,586
+bouton [état « Schlag, Stärke 100 % »] @ 208,585
+bouton [état « leer »] @ 275,585
+bouton « 2 » [état « leer »] @ 342,585
+bouton [état « leer »] @ 409,585
+bouton [état « Schlag, Stärke 100 % »] @ 476,585
+bouton [état « leer »] @ 543,585
+bouton « 3 » [état « leer »] @ 73,670
+bouton [état « leer »] @ 141,670
+bouton [état « Schlag, Stärke 100 % »] @ 208,669
+bouton [état « leer »] @ 275,669
+bouton « 4 » [état « leer »] @ 342,669
+bouton [état « leer »] @ 409,669
+bouton [état « Schlag, Stärke 100 % »] @ 476,669
+bouton [état « leer »] @ 543,669
+texte « alles » @ 138,757
+texte « 1/2 » @ 214,757
+texte « 1/4 » @ 289,757
+texte « ⇠ » @ 446,757
+texte « ⇢ » @ 521,757
+texte « Füllen » @ 70,757
+texte « Versatz » @ 372,757
+texte « Löschen » @ 98,829
+texte « Leeren · Takt 2 » @ 245,829
+texte « Tippe auf ein Kästchen, um einen Schlag hinzuzufügen, wisch mit dem Finger, um mehrere zu malen. Lang auf einen Schlag drücken: Stärke und Rolls (×2 bis ×8). » @ 308,917
+bouton « 1 Takt » @ 166,1006
+bouton « 2 » [sélectionné] @ 265,1006
+bouton « 3 » @ 346,1006
+bouton « 4 » @ 427,1006
+texte « Länge » @ 72,1006
+titre « PAD-SOUND » [coupé] @ 149,1110
+bouton « ? » [coupé] @ 235,1110
+icône ↶ « Rückgängig » @ 59,1155
+icône ↷ « Wiederholen » @ 164,1155
+bouton ■ « der Song » @ 264,1155
+texte « 120 Tempo » @ 360,1155
+icône ⋮ « Mehr » @ 455,1155
+icône (boussole) « Guide 20 % » [état « eingeklappt »] @ 553,1155
+onglet (lignes et note) « Mein Song » @ 56,1251
+onglet (quatre carrés) « Rhythmus » [sélectionné] @ 181,1251
+onglet (touches de piano) « Tastatur » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Teilen » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Notieren » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback-Modus » @ 176,1341

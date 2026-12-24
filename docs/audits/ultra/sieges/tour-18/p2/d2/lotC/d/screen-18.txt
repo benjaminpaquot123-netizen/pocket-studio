@@ -1,0 +1,44 @@
+Écran 18 (900x1509)
+texte « Faça uma música pra mim » @ 229,35
+icône ✕ @ 858,48
+texte « Etapa 4 de 11 · Afrobeats » @ 136,69
+bouton « Trocar » @ 394,120
+texte « Esta música ficará no modo Pro. » @ 171,120
+bouton « Criar agora com as escolhas recomendadas » @ 450,228
+titre « CAIXA (CAIXA CLARA) » @ 226,342
+bouton [allumé] @ 622,342
+texte « Usar esta linha » @ 497,342
+texte « Ela responde ao kick, geralmente nos tempos 2 e 4: é ela que dá o impulso. » @ 450,426
+texte « Em Afrobeats: uma batidinha seca no 2 e no 4, no aro da caixa (o “rim”): nunca uma caixa estalando forte. » @ 450,504
+texte « 1 » @ 144,628
+texte « 2 » @ 348,628
+texte « 3 » @ 552,628
+texte « 4 » @ 756,628
+texte « Prévia: você poderá mudar estas casas depois, na grade. » @ 304,665
+texte « B » @ 63,712
+texte « C » @ 114,712
+texte « Toca em Verso e Refrão » @ 270,712
+bouton ▶ «   Com a batida » @ 731,835
+titre « ESCOLHA O SOM » @ 323,835
+icône ← @ 78,919
+texte « Outros » @ 486,919
+bouton ○ « Caisse claire 3 Afrobeats » @ 243,1015
+icône ☆ @ 396,1015
+bouton ○ « Caisse claire 1 Seleção Boom bap » @ 657,1015
+icône ☆ @ 810,1015
+bouton ○ « Caisse claire 7 Afrobeats » @ 243,1123
+icône ☆ @ 396,1123
+bouton ○ « Caisse claire 2 Seleção Boom bap » @ 657,1123
+icône ☆ @ 810,1123
+bouton ○ « Caisse claire 4 Afrobeats » @ 243,1231
+icône ☆ @ 396,1231
+bouton ○ « Caisse claire 9 Afrobeats » @ 657,1231
+icône ☆ @ 810,1231
+bouton ○ « Caisse claire 6 Afrobeats » @ 243,1339
+icône ☆ @ 396,1339
+bouton ○ « Caisse claire 10 Afrobeats » @ 657,1339
+icône ☆ @ 810,1339
+bouton ○ « Caisse claire 5 Afrobeats » [coupé] @ 243,1406
+bouton ○ « Caisse claire 2 Afrobeats » [coupé] @ 657,1406
+bouton « Voltar » @ 229,1455
+bouton « Próximo » @ 670,1455

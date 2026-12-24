@@ -1,0 +1,35 @@
+Écran 20 (588x1278)
+texte « Effets · pad 16 (Zap) » @ 223,60
+texte « Effets en place : 0 sur 8 » @ 171,123
+bouton + «   Ajouter un effet » @ 294,180
+texte « « Petite pièce » règle aussi : » @ 194,246
+texte « Espace » @ 266,279
+texte « 25 % » @ 509,279
+curseur [état « 25 % », à 25 %, poignée @ 183,333] @ 294,333
+texte « Ambiances toutes prêtes » @ 179,406
+bouton « ? » @ 328,405
+bouton « Pour : Batterie » [sélectionné] @ 148,475
+bouton ★ « Favoris » @ 328,475
+bouton « Ambiance » [coupé] @ 474,475
+bouton « Acide » @ 172,559
+bouton « Techno » @ 298,559
+bouton « DnB » @ 416,559
+bouton « Dubstep » [coupé] @ 504,559
+texte « Style : » @ 80,559
+bouton « Punch » @ 108,643
+bouton « Pompe EDM » @ 262,643
+bouton « Croustillant » @ 442,643
+bouton « Lo-Fi Tape » @ 130,715
+bouton « Petite pièce » [sélectionné] @ 302,715
+bouton « Grondement » @ 139,787
+bouton « Sans effet » @ 312,787
+texte « Juste un peu d'air autour du son, comme dans une chambre. » @ 258,871
+icône ☆ @ 501,871
+texte « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » @ 294,946
+bouton « ? » @ 251,1006
+texte « Pad XY, haut-bas : » @ 136,1006
+bouton « Espace » [sélectionné] @ 113,1076
+bouton « Saleté » @ 240,1076
+bouton « Mouvement » @ 391,1076
+texte « ↑ Lointain » [coupé] @ 294,1129
+texte « Fermer » @ 482,1206

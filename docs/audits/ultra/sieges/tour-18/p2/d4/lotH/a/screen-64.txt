@@ -1,0 +1,18 @@
+Écran 64 (1920x1200)
+texte « Partie à modifier » @ 1444,33
+texte « A · Intro » @ 1486,90
+icône ✓ « B · Couplet » @ 1486,162
+texte « C · Refrain » @ 1486,234
+texte « D · Pont » @ 1486,306
+texte « E · Pré-refrain » @ 1486,378
+texte « F · Refrain 2 » @ 1486,450
+texte « G · Post-refrain » @ 1486,522
+texte « H · Refrain 3 » @ 1486,594
+texte « I · Fin » @ 1486,666
+texte « J · Cymbale 1 » @ 1486,738
+texte « K · Cymbale 2 » @ 1486,810
+texte « L · Fill 1 » @ 1486,882
+texte « M · Fill 2 » @ 1486,954
+texte « N · Fill 3 » @ 1486,1026
+texte « O · Fill 4 » @ 1486,1098
+texte « P · Fill 5 » [coupé] @ 1486,1161

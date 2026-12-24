@@ -1,0 +1,45 @@
+Écran 60 (616x1371)
+dessin @ 308,36
+texte « Remix » @ 268,108
+texte « Tutup » @ 543,108
+bouton « Senyap » @ 87,189
+bouton « Solo » @ 210,189
+texte « Volume » @ 267,258
+texte « +0,0 dB » @ 551,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 474,327] @ 308,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Tengah » @ 554,399
+curseur [état « Tengah », à 50 %, poignée @ 308,472] @ 308,472
+bouton (barres de son) «  Yang sedang main » @ 163,565
+bouton (courbe) «  Kurva » @ 453,559
+texte « Efek » @ 46,637
+texte « Efek terpasang: 1 dari 8 » @ 144,682
+bouton « 1. Equalizer » @ 164,739
+icône ⏻ @ 340,739
+icône ⌃ [désactivé] @ 412,739
+icône ⌄ [désactivé] @ 484,739
+icône ✕ @ 556,739
+bouton + «   Tambah efek » @ 308,817
+texte « “Katedral besar” juga mengatur: » @ 190,883
+texte « Gerak » @ 283,916
+texte « 15% » @ 567,916
+curseur [état « 15% », à 15 %, poignée @ 113,970] @ 308,970
+texte « Ruang » @ 283,1024
+texte « 95% » @ 567,1024
+curseur [état « 95% », à 95 %, poignée @ 558,1078] @ 308,1078
+bouton « ? » @ 235,1150
+texte « Nuansa siap pakai » @ 119,1151
+bouton « Untuk: Remix » [sélectionné] @ 117,1220
+bouton ★ « Favorit » @ 290,1220
+bouton « Ambience » @ 447,1220
+bouton « Warna » [coupé] @ 562,1220
+texte « Gaya: » @ 51,1304
+bouton « Acid » @ 135,1304
+bouton « Techno » @ 255,1304
+bouton « DnB » @ 373,1304
+bouton « Dubstep » @ 495,1304
+bouton « House » [coupé] @ 582,1304
+bouton « Vokal rap » [coupé] @ 96,1367
+bouton « Vokal jernih » [coupé] @ 263,1367
+bouton « Ruangan kecil » [coupé] @ 455,1367

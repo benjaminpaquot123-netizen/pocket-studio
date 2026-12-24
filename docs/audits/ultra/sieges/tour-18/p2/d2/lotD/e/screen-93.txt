@@ -1,0 +1,48 @@
+Écran 93 (588x1278)
+icône (dossier ouvert) ✓ « Acid Techno 2 » @ 176,42
+bouton « Pro » @ 382,42
+icône ● @ 457,42
+bouton ▶ « dieser Teil » @ 536,42
+bouton « 138 BPM » @ 46,123
+icône « Intro Takt 1/20 » ▾ @ 181,123
+bouton (flèches en boucle) [état « aus »] @ 462,123
+bouton « ? » @ 543,123
+onglet « Timeline » @ 106,204
+onglet « Teile » [sélectionné] @ 244,204
+icône ▶ @ 102,273
+texte « Stück 2 · C · Drop 1 Takt  ·  Mix aus Spuren anderer Teile » [coupé] @ 342,279
+icône − [désactivé] @ 270,360
+texte « 1 Takt » @ 354,341
+icône + @ 438,360
+icône ⋮ @ 510,360
+texte « F · Ende 4 Takte  ·  × 4 » [coupé] @ 192,432
+icône ▶ [coupé] @ 78,437
+icône − [coupé] @ 306,443
+icône + [coupé] @ 438,443
+icône ⋮ [coupé] @ 510,443
+texte « × 4 » [coupé] @ 372,450
+bouton (boussole) « Guide  · Dein Song ist fertig! 21 % » ⌄ [état « offen »] @ 294,492
+texte « EINSTIEG » @ 294,574
+texte « Dein Song ist fertig! » @ 218,626
+texte « Hör ihn dir an und mach ihn zu deinem: ein Sound, die Struktur, und dann teilen. » @ 294,723
+texte « • » @ 52,817
+texte « Acid Techno 2 · 0:35 · 5 Durchgänge · 4 verschiedene Teile » @ 304,838
+texte « → » @ 61,918
+texte « Du bist dran: Tippe auf „Anhören“. » [coupé] @ 313,930
+texte « ↓ Weiter unten » @ 146,996
+texte « ↓ Zur Auswahl » @ 441,996
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » [désactivé] @ 147,1062
+icône ↷ « Wiederholen » [désactivé] @ 246,1062
+bouton ▶ « der Song » @ 342,1062
+texte « 138 Tempo » @ 438,1062
+icône (trois points reliés) « Teilen » @ 534,1062
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 340,1248
+texte « ✎  Notieren » @ 446,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 152,1248

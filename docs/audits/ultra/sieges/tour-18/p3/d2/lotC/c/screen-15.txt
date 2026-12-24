@@ -1,0 +1,20 @@
+Écran 15 (1035x1243)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 993,48
+texte « Étape 1 : choisis un style » @ 135,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+texte « Choisis un style : je prépare la batterie, puis les parties du morceau. Tu pourras tout changer. Touche une carte pour lire sa description, ▶ pour l'écouter. » @ 517,195
+texte « • BPM : la vitesse du morceau, en battements par minute. » @ 279,256
+bouton (lune) « Calme (Chill, Lo-fi) 6 styles » ⌄ [état « fermé »] @ 517,330
+bouton (éclair) « Techno 10 styles » ⌄ [état « fermé »] @ 517,426
+bouton (disque) « House 9 styles » ⌄ [état « fermé »] @ 517,522
+bouton (enceinte) « Bass music 7 styles » ⌃ [état « ouvert »] @ 517,618
+bouton ✓ « Drum & bass Bass music · 174 BPM Une batterie très rapide qui roule, sur une basse énorme qui gronde : la musique des clubs londoniens, à 174 BPM. Pour l'idée : Chase & Status x Bou – Baddadan (2023) » @ 517,747
+icône ▶ @ 57,717
+bouton « Jump up DnB Bass music · 174 BPM La drum & bass des gros dancefloors : une basse grasse qui grogne comme en dubstep, sur une batterie rapide à 174 BPM. Pour l'idée : Chase & Status x Bou – Baddadan (2023) » @ 517,909
+icône ▶ @ 57,879
+bouton ✓ « Dubstep Bass music · 140 BPM Une basse qui fait « wob wob » sur un rythme lourd qui semble joué au ralenti : le dubstep d'origine, né à Londres vers 2005, plus sombre et plus lent que celui de Skrillex. Pour l'idée : Skrillex – Scary Monsters and Nice Sprites (2010) » @ 517,1071
+icône ▶ @ 57,1041
+bouton ✓ « Liquid DnB Bass music · 174 BPM La drum & bass douce et chaleureuse : le même rythme rapide, mais avec des accords jazzy au piano électrique et une basse ronde. Pour l'idée : Netsky – Memory Lane (2010) » [coupé] @ 517,1200
+icône ▶ @ 57,1203

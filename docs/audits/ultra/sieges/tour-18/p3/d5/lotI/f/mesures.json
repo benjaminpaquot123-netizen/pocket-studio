@@ -1,0 +1,48 @@
+{
+  "siege": "f",
+  "niveau": "2",
+  "options": {
+    "lang": "ar",
+    "device": "phone",
+    "font": "100",
+    "mode": "pro",
+    "theme": "daltonien",
+    "gestes.max": "120",
+    "mission": "projet-vide",
+    "timeout.minutes": "30",
+    "niveau": "2"
+  },
+  "mesures": {
+    "gestes": 71,
+    "images": 8,
+    "gestes_premier_son": 6,
+    "gestes_premier_partage": 56,
+    "touchers_a_vide": 15,
+    "touchers_desactives": 0,
+    "retours": 0,
+    "retours_immediats": 0,
+    "ecrans": 77,
+    "ecrans_revisites": 17,
+    "defilements_sans_toucher": 1,
+    "appels_aide": 5,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 158,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 0.7,
+      "simule": 2.4,
+      "jvm": 394.2,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "projet-vide",
+  "resultat": "partielle",
+  "pourquoi": "manque : 6 pistes (il y en a 2), 8 parties (il y en a 0) (fait : export)"
+}

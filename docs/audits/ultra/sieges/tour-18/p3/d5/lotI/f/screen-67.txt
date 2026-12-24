@@ -1,0 +1,53 @@
+Écran 67 (588x1278)
+icône (dossier ouvert) ✓ « Reggaeton تم الحفظ » @ 408,42
+bouton « محترف » @ 195,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône « النهاية المازورة 77/78 » ▾ @ 369,126
+bouton « 96  BPM » @ 523,126
+bouton (flèches en boucle) [état « متوقف »] @ 126,126
+bouton « ? » @ 45,126
+onglet « الخط الزمني » [sélectionné] @ 505,207
+onglet « الأجزاء » @ 385,207
+bouton » [sélectionné] @ 291,207
+bouton (flèches en boucle) @ 219,207
+icône (courbe) [sélectionné] @ 144,207
+icône ⇕ [coupé] @ 84,207
+icône (quatre coins) @ 36,207
+dessin @ 381,286
+texte « الأجزاء » @ 42,269
+texte « المازورات » @ 50,309
+dessin « الخط الزمني: 21 مقطعًا · 9 أجزاء مختلفة، 7 مسارات » [coupé] @ 381,638
+texte « الطبول » @ 54,351
+bouton (casque) [état « متوقف »] @ 125,394
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,394
+texte « أورغ » @ 45,435
+bouton (casque) [état « متوقف »] @ 125,478
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,478
+bouton « فلتر Cutoff » (courbe) @ 87,540
+bouton « Cutoff » (courbe) @ 87,630
+texte « اللحن » @ 48,699
+bouton (casque) [état « متوقف »] @ 125,742
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,742
+bouton « إرسال صدى المكان » (courbe) @ 87,804
+bouton « Cutoff » (courbe) @ 87,894
+texte « لحن مضاد » [coupé] @ 67,944
+icône (loupe +) @ 534,749
+icône (loupe −) @ 534,821
+icône (flèches vers les coins) @ 534,893
+bouton (boussole) « المرشد  · الطول وشبكة الـ8 مازورات 33 % » ⌃ [état « مطويّ »] @ 294,986
+icône (dossier ouvert) « الأغاني » @ 540,1060
+icône ↶ « تراجع » @ 441,1060
+icône ↷ « إعادة » [désactivé] @ 348,1060
+bouton ■ « الأغنية » @ 255,1060
+texte « 96 السرعة » @ 156,1060
+icône (trois points reliés) « مشاركة » @ 57,1060
+onglet (ligne brisée et points) « البنية » [sélectionné] @ 534,1158
+onglet (touches de piano) « الأصوات » @ 414,1158
+onglet (curseurs) « المكس » @ 294,1158
+onglet (neuf points) « المباشر » @ 174,1158
+onglet ⋮ « المزيد » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

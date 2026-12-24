@@ -1,0 +1,28 @@
+welcome
+mode_step
+dialogue:wizard
+tab_simple_Morceau
+dialogue:play_from_menu
+simple_tracks/tab_simple_Morceau
+dialogue:sound_chooser
+dialogue:simple_track_sheet
+simple_mix/tab_simple_Mix
+dialogue:« 간단 믹스 »
+tab_simple_Clavier
+dialogue:track_menu_sound
+dialogue:mode_switch
+tab_Sons
+dialogue:track_menu_sheet
+dialogue:track_sheet
+dialogue:layers_editor
+session/tab_Structure
+dialogue:part_sheet
+dialogue:what_plays
+timeline_screen/tab_Structure
+dialogue:tl_open
+synth/tab_Sons
+dialogue:scene_menu
+dialogue:track_sheet_copy_inst:0
+console/tab_Mix
+dialogue:strip_sheet
+dialogue:« 뮤트와 솔로 »

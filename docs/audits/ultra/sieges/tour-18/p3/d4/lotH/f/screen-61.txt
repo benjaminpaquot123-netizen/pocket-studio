@@ -1,0 +1,45 @@
+Écran 61 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 13 sur 13 · Afro house » @ 190,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+texte « 1 » @ 105,209
+texte « 2 » @ 231,209
+texte « 3 » @ 357,209
+texte « 4 » @ 483,209
+texte « Clap » @ 263,259
+texte « Clap 7 » @ 508,259
+texte « 1 » @ 105,352
+texte « 2 » @ 231,352
+texte « 3 » @ 357,352
+texte « 4 » @ 483,352
+texte « Charley ouvert » @ 233,403
+texte « pas utilisée » @ 477,403
+texte « Percussion 2 » @ 253,461
+texte « Cowbell » @ 497,461
+texte « 1 » @ 105,554
+texte « 2 » @ 231,554
+texte « 3 » @ 357,554
+texte « 4 » @ 483,554
+texte « Toms » @ 223,605
+texte « Tom médium » @ 468,605
+texte « 1 » @ 72,678
+texte « 2 » @ 133,678
+texte « 3 » @ 195,678
+texte « 4 » @ 257,678
+texte « 1 » @ 330,678
+texte « 2 » @ 391,678
+texte « 3 » @ 453,678
+texte « 4 » @ 515,678
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 294,742
+texte « Ambiance : Joyeux / énergique. Le clavier ne joue que des notes qui vont ensemble. » @ 294,851
+texte « Basse » @ 219,948
+texte « Basse ronde » @ 471,948
+texte « Nappe » @ 205,1006
+texte « Nappe chaude » @ 457,1006
+texte « Mélodie » @ 241,1064
+texte « Marimba » @ 493,1064
+texte « « Créer le morceau » le crée : chaque son est sur son pad et le rythme est dans la grille. Une petite visite te montre ensuite comment jouer tout le morceau et écouter chaque partie. » [coupé] @ 294,1138
+bouton « Retour » @ 151,1190
+bouton « Créer le morceau » @ 436,1207

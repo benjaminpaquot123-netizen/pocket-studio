@@ -1,0 +1,58 @@
+Écran 40 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Perkusja 16 padów » [sélectionné] @ 86,183
+onglet « Acid 303 Pętla acid » @ 245,183
+onglet « Wokal Mikrofon » @ 401,183
+onglet « Remix Rozdziel » @ 550,183
+bouton « Syntezator » @ 705,183
+bouton «  Ścieżka » + [coupé] @ 835,183
+image → @ 889,184
+texte « Część: A » @ 65,243
+bouton « 1 takt » [sélectionné] @ 183,286
+bouton « 2 » @ 279,286
+bouton « 3 » @ 360,286
+bouton « 4 » @ 441,286
+texte « Długość » @ 82,285
+texte « − » @ 337,369
+texte « + » [désactivé] @ 533,369
+texte « Długość pętli tego pada: » @ 163,369
+texte « 16 kroków » @ 435,369
+titre « DŹWIĘK PADA » @ 159,486
+bouton « ? » @ 254,486
+texte « Mikrofon 05:12:03 » @ 450,535
+bouton (notes sur une pile) «  Zmień dźwięk » @ 450,598
+bouton (curseurs) «  Ustawienia pada » @ 450,682
+bouton (curseurs) « Efekty pada » @ 243,766
+bouton « Cała perkusja » @ 657,766
+texte « Głośność pada » @ 425,829
+texte « 80% » @ 833,829
+curseur [état « 80% », à 80 %, poignée @ 691,892] @ 450,892
+texte « Pan pada » @ 414,955
+texte « Środek » @ 822,955
+curseur [état « Środek », à 50 %, poignée @ 450,1018] @ 450,1018
+bouton (touches de piano) «   Graj ten sampel na klawiaturze » @ 450,1102
+bouton (marque-page et +) «  Zachowaj w mojej bibliotece » [coupé] @ 450,1170
+bouton (boussole) « Przewodnik  · Dodaj melodię 23 % » ⌃ [état « zwinięte »] @ 450,1221
+icône (dossier ouvert) « Utwory » @ 48,1293
+icône ↶ « Cofnij » @ 198,1293
+icône ↷ « Ponów » [désactivé] @ 341,1293
+bouton ▶ « utwór » @ 485,1293
+texte « 100 Tempo » @ 634,1293
+icône (trois points reliés) « Udostępnij » @ 788,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » [sélectionné] @ 268,1389
+onglet (curseurs) « Miks » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

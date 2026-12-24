@@ -1,0 +1,15 @@
+Écran 32 (616x1371)
+icône (maison) «  Inicio » @ 85,54
+texte « Mis proyectos » @ 375,54
+bouton (étincelles) «   Hazme un tema » @ 308,147
+bouton + «   Nueva canción: estilo, demo o vacío » @ 308,243
+bouton (boîte, flèche vers le haut) « Importar una canción (.zip) » › @ 308,339
+bouton (dossier) « Mis archivos Encontrar y compartir: M4A, WAV, vídeo, .zip » › @ 286,438
+bouton « ? » @ 576,438
+bouton « Pop ABIERTO ahora mismo · 116 BPM · 100 comp. · 3:27 » @ 308,577
+icône ⋮ @ 562,578
+icône (trois points reliés) « Compartir mi canción » @ 190,609
+bouton « Demo · Acid house ahora mismo · 126 BPM · 7 comp. · 0:13 » @ 308,723
+icône ⋮ @ 562,723
+texte « ▸ Papelera (1) se guardan 30 días » @ 175,826
+icône (poubelle et traits) « Vaciar la papelera » @ 465,827

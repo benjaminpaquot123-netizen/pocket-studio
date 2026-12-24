@@ -1,0 +1,17 @@
+Écran 67 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 10 sur 12 · Acid techno » @ 155,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « NAPPE / ACCORDS » @ 162,324
+texte « Des accords qui posent l'ambiance : tenus ou joués en petits coups, selon le style. » @ 294,390
+texte « En Acid techno : un accord frappé de temps en temps pour ponctuer : la ligne acide fait le reste. » @ 294,468
+texte « • Temps : chaque « 1, 2, 3, 4 » d'une mesure, là où on tape du pied. » @ 294,537
+texte « • Accord : plusieurs notes jouées ensemble. » @ 242,580
+texte « Créer cette piste » @ 255,642
+bouton @ 507,642
+texte « Ne fait pas partie du style au départ : active-la si tu veux l'essayer. » @ 294,717
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

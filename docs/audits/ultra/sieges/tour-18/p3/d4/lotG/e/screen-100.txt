@@ -1,0 +1,10 @@
+Écran 100 (616x1371)
+texte « Ton morceau Techno de Detroit est prêt » @ 308,298
+texte « Il est fait de quatre briques, comme un vrai morceau de club : les sons s'empilent, puis le Break fait une pause avant le dernier Drop : » @ 308,412
+texte « A · Intro, la batterie pour démarrer : Kick, Charley fermé, Percussion, Nappe. » @ 308,520
+texte « B · Groove, le groove, avec la basse : Kick, Caisse claire, Charley fermé, Charley ouvert, Percussion, Basse, Nappe. » @ 308,628
+texte « C · Drop, tout le monde joue : Kick, Caisse claire, Charley fermé, Charley ouvert, Percussion, Cymbale, Basse, Nappe, Mélodie, Contre-chant. » @ 308,754
+texte « D · Break, une pause sans kick ni basse : Charley fermé, Percussion, Nappe, Mélodie. » @ 308,862
+texte « Pas besoin de sauvegarder : tout est gardé tout seul. » @ 308,952
+texte « Passer » @ 84,1078
+bouton « Suivant » @ 510,1078

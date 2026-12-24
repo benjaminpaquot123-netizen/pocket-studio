@@ -1,0 +1,30 @@
+Écran 45 (588x1278)
+dessin @ 294,36
+texte « Nappe » @ 217,112
+texte « Fermer » @ 478,112
+curseur [état « 15 % », à 15 %, poignée @ 109,181] @ 294,181
+texte « Espace » @ 244,248
+texte « 95 % » @ 514,248
+curseur [état « 95 % », à 95 %, poignée @ 531,315] @ 294,315
+texte « Ambiances toutes prêtes » @ 262,397
+bouton « ? » @ 530,396
+bouton ★ « Favoris » [coupé] @ 113,475
+bouton « Ambiance » [sélectionné] @ 331,475
+bouton « Couleur » [coupé] @ 512,475
+texte « Style : » @ 80,559
+bouton « Acide » @ 225,559
+bouton « Techno » @ 409,559
+bouton « DnB » [coupé] @ 539,559
+bouton « Sous l'eau » @ 148,643
+bouton « ★ Grande cathédrale » [sélectionné] @ 250,715
+bouton « Petite pièce » @ 161,787
+bouton « Lointain » @ 408,787
+bouton « Espace » @ 118,859
+bouton « Écho dub » @ 335,859
+bouton « Dub profond » @ 167,931
+bouton « Pluck ping-pong » @ 206,1003
+bouton « Voix claire » @ 147,1075
+bouton « Voix rap » @ 381,1075
+bouton « Sans effet » @ 145,1147
+texte « Une immense réverbe : chaque note résonne longtemps. » [coupé] @ 258,1236
+icône ★ [coupé] @ 528,1260

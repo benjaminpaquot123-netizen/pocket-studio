@@ -1,0 +1,44 @@
+Écran 21 (540x1170)
+icône (dossier ouvert) ✓ « Jungle Salvato » @ 136,42
+bouton « Semplice » @ 315,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 165  Tempo » @ 83,114
+icône (flèches en boucle) « Drop in loop battuta 8/8 » ▾ @ 283,114
+bouton « ? » @ 495,114
+texte « Tocca a te: alza ciò che deve sentirsi, abbassa ciò che disturba. Tocca ▶ per ascoltare una traccia da sola. » [coupé] @ 273,163
+bouton « Batteria ▾ » [coupé, état « aperto »] @ 249,245
+curseur [état « Normale », à 80 %, poignée @ 82,339] @ 82,422
+texte « Kick » @ 208,309
+curseur [état « −1 », à 77 %, poignée @ 208,375] @ 208,425
+texte « −1 » @ 208,531
+bouton ▶ @ 208,577
+texte « Rullante » @ 340,309
+curseur [état « +1 », à 84 %, poignée @ 340,362] @ 340,425
+texte « +1 » @ 340,531
+bouton ▶ @ 340,577
+texte « Hi-hat » [coupé] @ 457,309
+curseur [coupé, état « Normale », à 80 %, poignée @ 456,371] @ 456,425
+texte « Normale » [coupé] @ 457,531
+bouton ▶ [coupé] @ 460,577
+texte « Normale » @ 82,579
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 53,637
+bouton ▶ @ 107,629
+bouton › « Chiudi » [état « aperto »] @ 82,717
+bouton › @ 498,483
+texte « Nessun consiglio per ora: fidati delle orecchie. » @ 263,804
+bouton (boussole) « Guida  · Cambia un suono 26 % » ⌃ [état « chiuso »] @ 270,882
+icône ↶ « Annulla » @ 64,954
+image ↷ @ 164,944
+bouton ■ « il brano » @ 264,954
+texte « 165 Tempo » @ 370,954
+icône ⋮ « Altro » @ 476,954
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » [sélectionné] @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « … » @ 312,1140
+texte « ✎  Annota » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 138,1140

@@ -1,0 +1,13 @@
+Écran 9 (1200x540)
+texte « Zrób mi utwór » @ 195,35
+icône ✕ @ 1098,48
+texte « Krok 2 z 12 · Techno z Detroit » @ 217,69
+bouton « Zmień » @ 438,120
+texte « Ten utwór będzie w trybie Pro. » @ 223,120
+bouton « Przygotowanie… » [désactivé] @ 600,228
+titre « DŁUGOŚĆ UTWORU » @ 225,324
+texte « Krótko około 50 s » [coupé] @ 264,399
+texte « Średni około 3 min » [coupé] @ 600,399
+texte « Pełny około 5 min 40 » [coupé, sélectionné] @ 936,399
+bouton « Wstecz » @ 334,486
+bouton « Dalej » @ 865,486

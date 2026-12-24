@@ -1,0 +1,11 @@
+Écran 78 (588x1278)
+dessin @ 294,639
+dessin @ 294,873
+texte « パッド 16：何をのせる？ » @ 209,934
+texte « いま：「Go!」 » @ 94,992
+bouton (notes sur une pile) « マイライブラリ » @ 110,1092
+bouton (barres de son) « アプリの音 » @ 294,1092
+bouton (micro) « 録音 » @ 478,1092
+bouton (curseurs) «  設定 » @ 110,1212
+bouton (marque-page et +) «  残す » @ 294,1212
+bouton (poubelle) «  空にする » @ 478,1212

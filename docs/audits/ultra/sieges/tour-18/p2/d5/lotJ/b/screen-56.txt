@@ -1,0 +1,27 @@
+Écran 56 (616x1371)
+dessin @ 308,62
+texte « 准备好分享了吗？ » @ 177,126
+icône ✕ @ 550,153
+bouton « ↓ 下面还有 » @ 121,183
+champ « 名称 » contenu « 我的歌曲 » @ 308,280
+icône ✕ @ 550,288
+texte « 9 个段落 · 4 个不同部分 » @ 268,394
+texte « 3:26 » @ 71,412
+bouton ■ «  停止 » @ 504,457
+texte « 音量：−8.5，你的风格的常用音量 » @ 220,471
+texte « 详情 » @ 331,534
+bouton « ? » @ 387,534
+interrupteur « 歌曲保留名称“我的项目 1”。 » [non coché] @ 308,614
+bouton « 流媒体 » @ 218,704
+bouton « 俱乐部 » @ 361,704
+texte « 目标响度 » @ 86,704
+bouton « 自动（按风格） » [sélectionné] @ 153,785
+bouton « 关闭 » @ 339,785
+bouton « ? » @ 423,785
+texte (rond coché) « 一切就绪：没有忘关的独奏，没有被静音的音轨。 » @ 308,880
+bouton (clap de cinéma) «   社交媒体视频 · 30 秒 » @ 308,975
+bouton « M4A · 适合分享 » [sélectionné] @ 155,1083
+bouton « WAV · 最高品质 » @ 418,1083
+bouton (trois points reliés) «   分享 » @ 308,1179
+bouton (dossier) « 我的文件 找到并分享：M4A、WAV、视频、.zip » › @ 285,1305
+bouton « ? » @ 563,1305

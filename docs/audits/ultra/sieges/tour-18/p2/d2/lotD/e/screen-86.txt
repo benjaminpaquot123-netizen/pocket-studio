@@ -1,0 +1,15 @@
+Écran 86 (588x1278)
+texte « Mach mir einen Track » @ 215,36
+icône ✕ @ 546,54
+texte « Schritt 11 von 12 · Acid Techno » @ 204,78
+texte « Dieser Song wird im Modus Pro sein. » @ 204,132
+bouton « Ändern » @ 477,132
+bouton « Sofort mit den empfohlenen Optionen erstellen » @ 294,257
+titre « LEAD / MELODIE » @ 172,370
+texte « Ein höherer Sound, der eine kleine Melodie über den Akkorden spielt: der Teil, der hängen bleibt. » @ 294,469
+texte « In Acid Techno: Eine zweite quietschende Linie, höher und versetzt: erst hinzufügen, wenn die erste gut läuft. » @ 294,632
+texte « Diese Spur erstellen » @ 255,762
+bouton @ 507,762
+texte « Gehört anfangs nicht zum Stil: Schalt sie ein, wenn du sie ausprobieren willst. » @ 294,846
+bouton « Zurück » @ 151,1224
+bouton « Weiter » @ 436,1224

@@ -1,0 +1,37 @@
+Écran 11 (616x1371)
+icône (dossier ouvert) ✓ « Demo · Acid house Guardado » @ 182,42
+bouton « Simple » @ 406,42
+icône ● @ 494,42
+bouton ▶ « esta parte » @ 568,42
+bouton « 126  Tempo » @ 83,114
+icône « A compás 2/7 » ▾ @ 251,114
+bouton « ? » @ 571,114
+icône ← « Atrás  · Más » @ 308,198
+bouton (maison) « Inicio » @ 112,354
+bouton (dossier) « Mis archivos » @ 308,354
+bouton (micro) « Grabar mi voz » @ 504,354
+bouton (notes sur une pile) « Biblioteca de sonidos » @ 112,502
+bouton ★ « Mi biblioteca » @ 308,502
+bouton (insecte) « Informar de un error » @ 504,502
+bouton (? dans un rond) « Ayuda » @ 112,658
+bouton (roue dentée) « Ajustes » @ 308,658
+bouton (interrupteur) « Cambiar al modo Pro » @ 504,658
+bouton (dossier ouvert) « Mis proyectos » @ 112,814
+bouton (disque) « Remix » @ 308,814
+bouton (neuf points) « Live: tocar en directo » @ 504,814
+bouton (liste cochée) « Lista de pruebas » @ 112,963
+bouton (boussole) « Guía  · Añade una melodía 31 % » ⌃ [état « plegado »] @ 308,1083
+icône ↶ « Deshacer » [désactivé] @ 76,1155
+image ↷ @ 187,1145
+bouton ■ « la canción » @ 302,1155
+texte « 126 Tempo » @ 423,1155
+icône ⋮ « Más » @ 541,1155
+onglet (lignes et note) « Mi canción » @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

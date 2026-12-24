@@ -1,0 +1,47 @@
+{
+  "siege": "f",
+  "niveau": "1",
+  "options": {
+    "lang": "fr",
+    "device": "phone",
+    "font": "130",
+    "mode": "simple",
+    "gestes.max": "120",
+    "mission": "mon-morceau",
+    "timeout.minutes": "30",
+    "niveau": "1"
+  },
+  "mesures": {
+    "gestes": 85,
+    "images": 2,
+    "gestes_premier_son": 9,
+    "gestes_premier_partage": null,
+    "touchers_a_vide": 14,
+    "touchers_desactives": 0,
+    "retours": 1,
+    "retours_immediats": 1,
+    "ecrans": 88,
+    "ecrans_revisites": 7,
+    "defilements_sans_toucher": 5,
+    "appels_aide": 0,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 138,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 0.5,
+      "simule": 2.4,
+      "jvm": 325.7,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "mon-morceau",
+  "resultat": "reussie",
+  "pourquoi": "« Afro house » : son, mélodie et structure changés"
+}

@@ -1,0 +1,8 @@
+Écran 49 (1200x540)
+dessin @ 600,36
+bouton (éclair) › « Leady 4 dźwięki » [coupé] @ 600,83
+bouton (nuage) « Pady 3 dźwięki » › @ 600,150
+bouton (points épars) « Pluck 6 dźwięków » › @ 600,249
+bouton ◎ « Perkusja 3 dźwięki » › @ 600,348
+bouton (étincelles) « Efekty 2 dźwięki » › @ 600,447
+texte « Dotknij ☆ przy dźwięku, aby znaleźć go w „Ulubionych”. » @ 402,516

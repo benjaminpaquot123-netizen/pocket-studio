@@ -1,0 +1,19 @@
+Écran 42 (1200x540)
+dessin @ 600,36
+texte « Som de Synth » @ 255,108
+texte « Fechar » @ 1002,108
+texte « Toque num som: ele substitui o desta faixa na música inteira. » @ 421,172
+icône ← @ 180,237
+texte « Baixos » @ 636,237
+bouton (vagues) (dents de scie) « Baixo redondo Brilhante · sustentado » @ 369,333
+icône ☆ @ 546,333
+bouton (vagues) (zigzag) « Baixo sub Suave · sustentado » @ 831,333
+icône ☆ @ 1008,333
+bouton (vagues) (dents de scie) « Baixo reese Brilhante · sustentado » @ 369,441
+icône ☆ @ 546,441
+bouton (vagues) (dents de scie) « Reese moderno Brilhante · encorpado » @ 831,441
+icône ☆ @ 1008,441
+bouton (vagues) (dents de scie) « Baixo wobble Brilhante · sustentado » [coupé] @ 369,520
+icône ☆ [coupé] @ 546,529
+bouton (vagues) (dents de scie) « Baixo que fala Brilhante · sustentado » [coupé] @ 831,520
+icône ☆ [coupé] @ 1008,529

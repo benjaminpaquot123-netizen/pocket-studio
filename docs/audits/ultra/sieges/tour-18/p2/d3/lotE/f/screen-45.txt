@@ -1,0 +1,27 @@
+Écran 45 (900x1509)
+bouton @ 450,663
+bouton « Ma chanson préférée · الكتلة B مقطع من الأغنية في هذه الخانة: يبدأ مع المازورة ويتبع الإيقاع. البداية: المازورة 3 الطول (مازورات) » @ 450,888
+bouton « ? » @ 99,656
+bouton « الكل » @ 776,769
+bouton « الغناء » [sélectionné] @ 649,769
+bouton « الطبول » @ 503,769
+bouton « باص » @ 361,769
+bouton « الباقي » @ 228,769
+bouton « − » @ 189,857
+bouton « + » @ 105,857
+bouton « 1 » @ 795,1027
+bouton « 2 » [sélectionné] @ 713,1027
+bouton « 4 » @ 630,1027
+bouton « 8 » @ 547,1027
+bouton « 16 » @ 455,1027
+bouton « ضع في الخانة » @ 450,1126
+texte « إلغاء » @ 450,1238
+onglet (ligne brisée et points) « البنية » @ 814,1387
+onglet (touches de piano) « الأصوات » @ 631,1387
+onglet (curseurs) « المكس » @ 449,1387
+onglet (neuf points) « المباشر » [sélectionné] @ 267,1387
+onglet ⋮ « المزيد » @ 85,1387
+texte « وضع الملاحظات » @ 591,1479
+texte « ●  REC » @ 238,1479
+texte « ✎  دوّن » @ 133,1479
+texte « ⋯ » @ 48,1479

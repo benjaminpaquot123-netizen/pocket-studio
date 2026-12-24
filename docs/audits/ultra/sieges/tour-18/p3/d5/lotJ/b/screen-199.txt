@@ -1,0 +1,48 @@
+Écran 199 (540x1170)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+bouton « Simple » @ 320,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 116  Tempo » @ 83,114
+icône « Intro départ mesure 1/100 » ▾ @ 269,114
+bouton « ? » @ 495,114
+bouton « Accords du morceau B · Intro, F · Pont Mi  Si  Do♯ m  Fa♯ m  Mi  Si  Do♯ m  Fa♯ m C · Couplet, A · Refrain, E · Post-refrain Mi  Si  Do♯ m  La  Mi  Si  Do♯ m  La D · Pré-refrain Mi  Si  Do♯ m  La Touche pour changer les accords de tout le morceau. » [coupé] @ 270,162
+icône ▶ @ 78,234
+texte « B · Intro 4 mes. » @ 306,234
+icône − @ 222,312
+texte « 4 mes. » @ 306,288
+icône + @ 390,312
+icône ⋮ @ 462,312
+icône ▶ @ 78,402
+texte « C · Couplet 8 mes. » @ 306,402
+texte « 8 mes. » @ 306,456
+icône − @ 222,480
+icône + @ 390,480
+icône ⋮ @ 462,480
+icône ▶ @ 78,570
+texte « D · Pré-refrain 8 mes. » @ 306,570
+icône − @ 222,648
+texte « 8 mes. » @ 306,624
+icône + @ 390,648
+icône ⋮ @ 462,648
+icône ▶ @ 78,738
+texte « A · Refrain 16 mes. » @ 306,738
+icône − @ 222,816
+texte « 16 mes. » @ 306,792
+icône + @ 390,816
+icône ⋮ @ 462,816
+bouton (boussole) « Guide  · Le 2e refrain un peu différent 49 % » ⌃ [état « replié »] @ 270,882
+icône ↶ « Annuler » [désactivé] @ 61,954
+image ↷ @ 159,944
+bouton ▶ « le morceau » @ 264,954
+texte « 116 Tempo » @ 375,954
+icône ⋮ « Plus » @ 479,954
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

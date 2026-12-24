@@ -1,0 +1,45 @@
+Écran 112 (900x1509)
+texte « Trocar o som » @ 127,35
+icône ■ @ 786,48
+icône ✕ @ 858,48
+texte « Para o pad 5 (Clap 11) » @ 124,69
+bouton (main) « Clap 6 LinnDrum » [coupé] @ 450,123
+icône ☆ @ 689,114
+bouton « Usar » @ 785,114
+bouton (main) « Clap 2 LinnDrum » @ 450,222
+icône ☆ @ 689,222
+bouton « Usar » @ 785,222
+bouton (main) « Clap 3 LinnDrum » @ 450,330
+icône ☆ @ 689,330
+bouton « Usar » @ 785,330
+bouton (main) « Clap 4 LinnDrum » @ 450,438
+icône ☆ @ 689,438
+bouton « Usar » @ 785,438
+bouton (main) « Clap 5 LinnDrum » @ 450,546
+icône ☆ @ 689,546
+bouton « Usar » @ 785,546
+bouton (main) « Clap 9 LinnDrum » @ 450,654
+icône ☆ @ 689,654
+bouton « Usar » @ 785,654
+bouton (main) « Clap 10 LinnDrum » @ 450,762
+icône ☆ @ 689,762
+bouton « Usar » @ 785,762
+bouton (main) « Clap 11 ✓ No pad agora » [sélectionné] @ 450,870
+icône ★ @ 689,870
+bouton « Usar » @ 785,870
+bouton (main) « Clap 12 LinnDrum » @ 450,978
+icône ☆ @ 689,978
+bouton « Usar » @ 785,978
+bouton (main) « Clap 13 LinnDrum » @ 450,1086
+icône ☆ @ 689,1086
+bouton « Usar » @ 785,1086
+bouton (main) « Clap 14 LinnDrum » @ 450,1194
+icône ★ @ 689,1194
+bouton « Usar » @ 785,1194
+bouton (main) « Clap 15 LinnDrum » @ 450,1302
+icône ☆ @ 689,1302
+bouton « Usar » @ 785,1302
+bouton (main) « Clap 16 LinnDrum » @ 450,1410
+icône ☆ @ 689,1410
+bouton « Usar » @ 785,1410
+texte « Toque num som para ouvir, “Usar” para colocá-lo no pad 5 (Clap 11). » @ 354,1483

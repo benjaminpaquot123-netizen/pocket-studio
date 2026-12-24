@@ -1,0 +1,30 @@
+Écran 50 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 217,112
+texte « Fermer » @ 478,112
+bouton « Muet » @ 97,197
+bouton « Solo » @ 249,197
+texte « Volume » @ 221,279
+texte « +0,0 dB » @ 491,279
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,362] @ 294,362
+texte « Place » @ 78,444
+bouton « ? » @ 163,444
+texte « Droite 12 % » @ 453,444
+curseur [état « Droite 12 % », à 56 %, poignée @ 323,527] @ 294,527
+bouton (barres de son) «  Ce qui bouge (3) » @ 156,674
+bouton (courbe) «  Courbes » @ 432,618
+texte « Effets » @ 79,813
+texte « Effets en place : 6 sur 8 » @ 248,884
+bouton « 1. Bitcrusher » @ 294,954
+icône ⏻ @ 312,1026
+icône ⌃ [désactivé] @ 384,1026
+icône ⌄ @ 456,1026
+icône ✕ @ 528,1026
+texte « Joue dans : » @ 128,1104
+bouton « Tout » [sélectionné] @ 308,1104
+bouton « A · Intro » [coupé] @ 474,1104
+bouton « 2. Flanger » @ 294,1182
+icône ⏻ @ 312,1251
+icône ⌃ @ 384,1251
+icône ⌄ @ 456,1251
+icône ✕ @ 528,1251

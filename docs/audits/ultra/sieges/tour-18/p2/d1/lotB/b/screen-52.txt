@@ -1,0 +1,33 @@
+Écran 52 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 116 Tempo » @ 60,123
+bouton « ? » @ 495,123
+texte « Mix » @ 51,198
+texte «  · Il mio progetto 1 » @ 202,198
+bouton « ? » @ 342,198
+bouton « ▶ Parte in loop » @ 143,267
+bouton « ? » @ 291,267
+bouton « ↺ Riporta tutto alla normalità » @ 240,348
+texte « Tocca a te: alza ciò che deve sentirsi, abbassa ciò che disturba. Tocca ▶ per ascoltare una traccia da sola. » @ 273,485
+bouton « ↓ Più in basso » @ 394,604
+texte « Rullante e clap Capitolo 3/15 · Passo 1/2 · Facile » @ 182,726
+icône (liste) « Capitoli » @ 395,727
+icône ⌃ @ 483,727
+icône (rond coché) « Riuscito Passo successivo » → @ 270,857
+icône ↶ « Annulla » @ 60,953
+image ↷ @ 165,940
+bouton ▶ « il brano » @ 274,953
+texte « 116 Tempo » @ 379,953
+icône ⋮ « Altro » @ 480,953
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » [sélectionné] @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « ●  REC » @ 304,1140
+texte « ✎  Annota » @ 404,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 134,1140

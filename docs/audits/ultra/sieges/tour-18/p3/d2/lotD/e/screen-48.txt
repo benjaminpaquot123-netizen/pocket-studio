@@ -1,0 +1,43 @@
+Écran 48 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 190,42
+texte « Pro » @ 408,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Linea del tempo » @ 129,186
+onglet « Parti » [sélectionné] @ 280,186
+titre « IL BRANO » @ 136,279
+bouton « ? » @ 208,279
+texte « La timeline mette le tue parti in ordine, ognuna con la sua durata in battute. Aggiungili in ordine. » @ 308,340
+texte « Aggiungi: » @ 88,394
+bouton « + A » @ 96,457
+bouton « + Nuova parte (copia di A) » @ 329,457
+bouton « + Nuova parte vuota » @ 182,538
+bouton (barres de son) «   Cosa suona nel brano » @ 308,622
+titre « IMPOSTAZIONI DEL BRANO » @ 308,688
+bouton « fermati » @ 200,754
+bouton « ricomincia » [sélectionné] @ 349,754
+texte « Alla fine: » @ 84,754
+texte « Durante la riproduzione: » @ 161,838
+bouton « segui il brano » [sélectionné] @ 387,838
+bouton « resta sulla mia parte » @ 170,910
+texte « Le schermate mostrano la parte che suona. » @ 239,971
+texte « Battiti per battuta: » @ 131,1019
+bouton « ? » @ 242,1018
+bouton (boussole) « Guida  · Fai una seconda parte 29 % » ⌃ [état « chiuso »] @ 308,1083
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » @ 152,1155
+icône ↷ « Ripristina » [désactivé] @ 249,1155
+bouton ▶ « il brano » @ 347,1155
+texte « 140 Tempo » @ 451,1155
+icône (trois points reliés) « Condividi » @ 554,1155
+onglet (ligne brisée et points) « Struttura » [sélectionné] @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

@@ -1,0 +1,107 @@
+Écran 17 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 151,42
+texte « Pro » @ 330,42
+bouton « A » ▾ @ 405,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Batteria 16 pad » [sélectionné] @ 81,183
+onglet « Voce Microfono » @ 236,183
+onglet « Remix Separa » @ 384,183
+bouton « Synth » @ 505,183
+bouton + «  Traccia » [coupé] @ 580,183
+image → @ 605,184
+texte « Parte: A » @ 61,243
+bouton « Kick » @ 87,324
+bouton « Kick 2 » @ 235,324
+bouton « Rullante » @ 382,324
+bouton « Rullante 2 » @ 529,324
+bouton « Clap » @ 87,414
+bouton « Hi-hat » @ 235,414
+bouton « Hi-hat aperto » @ 382,414
+bouton « Tom grave » @ 529,414
+bouton « Tom medio » @ 87,504
+bouton « Tom acuto » @ 235,504
+bouton « Rim » @ 382,504
+bouton « Cowbell » @ 529,504
+bouton « Piatto » @ 87,594
+bouton « Shaker » @ 235,594
+bouton « Conga » @ 382,594
+bouton « Zap » @ 529,594
+bouton « Kit: Classico » ▾ @ 121,678
+texte « I pad suonano, le caselle tengono i colpi. Pressione lunga: cambia il suono. » @ 417,678
+bouton ● «  Registra i miei pad » @ 216,762
+icône (chronomètre) «  1 » @ 470,762
+icône (horloge et flèche) @ 562,762
+titre « PASSI: TUTTI I PAD » @ 186,869
+bouton « ? » @ 308,869
+bouton « Tutti i pad » [sélectionné] @ 498,870
+texte « Kick » @ 96,935
+bouton [sélectionné, état « colpo, forza 100 % »] @ 169,934
+bouton [état « vuoto »] @ 205,934
+bouton [état « vuoto »] @ 241,934
+bouton [état « vuoto »] @ 277,934
+bouton [état « vuoto »] @ 313,934
+bouton [état « vuoto »] @ 348,934
+bouton [état « vuoto »] @ 383,934
+bouton [état « vuoto »] @ 418,934
+bouton [état « vuoto »] @ 453,934
+bouton [état « vuoto »] @ 488,934
+bouton [état « vuoto »] @ 523,934
+bouton [état « vuoto »] @ 558,934
+texte « Kick 2 » @ 96,971
+bouton [état « vuoto »] @ 169,970
+bouton [état « vuoto »] @ 205,970
+bouton [état « vuoto »] @ 241,970
+bouton [état « vuoto »] @ 277,970
+bouton [état « vuoto »] @ 313,970
+bouton [état « vuoto »] @ 348,970
+bouton [état « vuoto »] @ 383,970
+bouton [état « vuoto »] @ 418,970
+bouton [état « vuoto »] @ 453,970
+bouton [état « vuoto »] @ 488,970
+bouton [état « vuoto »] @ 523,970
+bouton [état « vuoto »] @ 558,970
+texte « Rullante » @ 96,1007
+bouton [état « vuoto »] @ 169,1006
+bouton [état « vuoto »] @ 205,1006
+bouton [état « vuoto »] @ 241,1006
+bouton [état « vuoto »] @ 277,1006
+bouton [état « vuoto »] @ 313,1006
+bouton [état « vuoto »] @ 348,1006
+bouton [état « vuoto »] @ 383,1006
+bouton [état « vuoto »] @ 418,1006
+bouton [état « vuoto »] @ 453,1006
+bouton [état « vuoto »] @ 488,1006
+bouton [état « vuoto »] @ 523,1006
+bouton [état « vuoto »] @ 558,1006
+texte « Rullante 2 » [coupé] @ 96,1039
+bouton [coupé, état « vuoto »] @ 169,1036
+bouton [coupé, état « vuoto »] @ 205,1036
+bouton [coupé, état « vuoto »] @ 241,1036
+bouton [coupé, état « vuoto »] @ 277,1036
+bouton [coupé, état « vuoto »] @ 313,1036
+bouton [coupé, état « vuoto »] @ 348,1036
+bouton [coupé, état « vuoto »] @ 383,1036
+bouton [coupé, état « vuoto »] @ 418,1036
+bouton [coupé, état « vuoto »] @ 453,1036
+bouton [coupé, état « vuoto »] @ 488,1036
+bouton [coupé, état « vuoto »] @ 523,1036
+bouton [coupé, état « vuoto »] @ 558,1036
+bouton (boussole) « Guida  · Aggiungi un basso 14 % » ⌃ [état « chiuso »] @ 308,1083
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » @ 152,1155
+icône ↷ « Ripristina » [désactivé] @ 249,1155
+bouton ▶ « il brano » @ 347,1155
+texte « 140 Tempo » @ 451,1155
+icône (trois points reliés) « Condividi » @ 554,1155
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

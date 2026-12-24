@@ -1,0 +1,32 @@
+Écran 33 (1920x1200)
+dessin @ 960,36
+bouton (barres de son) « Virada no fim » @ 729,113
+bouton ❚❚ « Break depois · 4 comp. » @ 1191,113
+bouton ❚❚ « Break depois · 8 comp. » @ 729,211
+bouton (courbe qui monte) « Subida antes · 4 comp. » @ 1191,211
+bouton (courbe qui monte) « Subida antes · 8 comp. » @ 729,310
+bouton (haut-parleur et ondes) « Fade-in » @ 1191,310
+bouton (haut-parleur et une onde) « Fade-out » @ 729,409
+bouton (drapeau) « Adicionar um final » @ 1191,409
+bouton + « Adicionar uma estrofe » @ 729,508
+texte « Energia: 3 » @ 555,580
+bouton « 1 · pads » @ 567,646
+bouton « 2 · + baixo » @ 718,646
+bouton « 3 · + bateria » [sélectionné] @ 890,646
+bouton « 4 · no máximo » @ 1081,646
+texte « Duração » @ 547,712
+champ « compassos » contenu « 7 » @ 844,791
+icône ✕ @ 891,798
+icône − @ 540,791
+icône + @ 621,791
+texte « ×2 » @ 709,791
+texte « OK » [désactivé] @ 979,791
+texte « Parte » @ 530,870
+icône (crayon) « Renomear » @ 591,936
+icône ↑ « Subir » @ 746,936
+icône ↓ « Descer » @ 886,936
+icône (deux feuilles) « Duplicar » @ 1041,936
+icône + « Inserir depois » @ 1232,936
+icône (poubelle) « Tirar » @ 563,1008
+bouton (poubelle) « Tirar a parte da música » @ 960,1095
+bouton (curseurs) « O que toca » › [coupé] @ 960,1173

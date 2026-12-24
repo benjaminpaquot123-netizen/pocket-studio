@@ -1,0 +1,12 @@
+Écran 112 (900x1509)
+texte « Przestrzenie » @ 131,448
+texte « Na dole ekranu albo po lewej, gdy ekran jest poziomo: » @ 337,505
+texte « Struktura: części utworu na osi czasu; dwa dotknięcia na komórce ją otwierają. » @ 450,577
+texte « Dźwięki: perkusja, Acid 303, wokal i każda ścieżka instrumentu, jako przyciski u góry. » @ 450,667
+texte « Miks: głośności obok siebie, efekty, krzywe i udostępnianie. » @ 371,739
+texte « Live: graj części na żywo, z padami i efektami. » @ 293,793
+texte « Więcej: twoje utwory, pomoc, ustawienia, klawiatura MIDI. » @ 360,847
+texte « Tryb prosty (Ustawienia) zostawia tylko pięć: Mój utwór, Rytm, Klawiatura, Miks, Udostępnij. » @ 450,919
+texte « Pomiń » @ 81,1045
+texte « Wstecz » @ 688,1045
+bouton « Dalej » @ 807,1045

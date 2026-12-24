@@ -1,0 +1,62 @@
+Écran 47 (616x1371)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 179,42
+bouton « Einfach » @ 403,42
+icône ● @ 493,42
+bouton ■ « dieser Teil » @ 568,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A im Loop Takt 1/2 » [désactivé] @ 260,114
+bouton « ? » @ 571,114
+bouton « Synth » ⋮ @ 84,186
+icône ♪ « Sound » @ 229,186
+bouton + «  Spur » @ 379,186
+icône « Teil: A » ▾ @ 67,264
+bouton « ✏ Zeichnen » [sélectionné] @ 128,336
+bouton « ⬚ Auswählen » @ 317,336
+bouton « Alle zeigen » @ 496,336
+texte « − » [désactivé] @ 141,417
+icône « 1 Takt » ▾ @ 234,417
+texte « + » @ 327,417
+bouton « 1/16 » @ 487,417
+bouton « 1/8 » [coupé, sélectionné] @ 557,417
+texte « Loop » @ 65,417
+texte «   Note » @ 407,417
+bouton « Akkorde » @ 109,498
+bouton « Ghost-Bass » @ 264,498
+texte « Im Takt 50 % » @ 438,498
+texte « 100 % » [coupé] @ 550,498
+texte « Takt » @ 69,555
+bouton « 1 » @ 335,567
+dessin « E5 » @ 69,615
+dessin « D#5 » @ 69,645
+dessin « D5 » @ 69,675
+dessin « C#5 » @ 69,705
+texte « C5 » @ 69,735
+dessin « H4 » @ 69,765
+dessin « A#4 » @ 69,795
+dessin « A4 » @ 69,825
+dessin « G#4 » @ 69,855
+dessin « G4 » @ 69,885
+dessin « F#4 » @ 69,915
+dessin « F4 » @ 69,945
+dessin « E4 » @ 69,975
+dessin « D#4 » @ 69,1005
+dessin « D4 » @ 69,1035
+dessin « C#4 » @ 69,1065
+texte « C4 » @ 69,1095
+dessin « H3 » [coupé] @ 69,1114
+dessin « Notenraster: 0 Noten » [coupé] @ 335,859
+icône ↶ « Rückgängig » @ 59,1155
+image ↷ @ 164,1145
+bouton ■ « der Song » @ 264,1155
+texte « 120 Tempo » @ 360,1155
+icône ⋮ « Mehr » @ 455,1155
+icône (boussole) « Guide 20 % » [état « eingeklappt »] @ 553,1155
+onglet (lignes et note) « Mein Song » @ 56,1251
+onglet (quatre carrés) « Rhythmus » @ 181,1251
+onglet (touches de piano) « Tastatur » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Teilen » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Notieren » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback-Modus » @ 176,1341

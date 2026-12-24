@@ -1,0 +1,42 @@
+Écran 37 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 200,42
+texte « 간단 » @ 427,42
+icône ● @ 499,42
+bouton ▶ « 이 파트 » @ 571,42
+bouton « 120  템포 » @ 69,114
+bouton « ? » @ 571,114
+bouton ← « 더보기  · 설정 » @ 308,180
+bouton « 🇰🇷   한국어 » ⌄ [coupé] @ 126,243
+texte « 테마 » @ 61,297
+bouton « 스튜디오 (회색과 주황) » @ 166,361
+bouton « 밤 (더 어둡게) » [sélectionné] @ 128,445
+bouton « 색각 이상 배려 색상 » @ 151,529
+texte « 인터페이스 크기 » @ 111,592
+bouton « 85% » @ 90,656
+bouton « 100% » [sélectionné] @ 202,656
+bouton « 115% » @ 316,656
+bouton « 130% » @ 429,656
+texte « 음 이름 » @ 73,719
+bouton « 도레미 » @ 95,783
+bouton « C D E » [sélectionné] @ 209,783
+titre « 터치 » @ 84,903
+texte « 진동 » @ 64,955
+bouton [allumé] @ 535,969
+texte « 패드와 길게 누르기에 가벼운 진동. » @ 175,987
+texte « Live에서 박 느끼기 » [coupé] @ 138,1034
+bouton [coupé] @ 535,1038
+bouton (boussole) « 가이드  · 베이스 더하기 14 % » ⌃ [état « 접힘 »] @ 308,1083
+icône ↶ « 실행 취소 » @ 77,1155
+image ↷ @ 189,1143
+bouton ▶ « 곡 » @ 302,1155
+texte « 120 템포 » @ 421,1155
+icône ⋮ « 더보기 » @ 539,1155
+onglet (lignes et note) « 내 곡 » @ 56,1251
+onglet (quatre carrés) « 리듬 » @ 181,1251
+onglet (touches de piano) « 건반 » @ 307,1251
+onglet (curseurs) « 믹스 » @ 433,1251
+onglet (trois points reliés) « 공유 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

@@ -1,0 +1,9 @@
+Écran 33 (1200x540)
+texte « Timeline » @ 290,60
+texte « • Auf ein Feld tippen: Spur in diesem Teil stumm- oder wieder einschalten. » @ 582,123
+texte « • Zweimal auf ein Feld tippen: im Editor öffnen, auf diesem Teil. » @ 529,168
+texte « • Auf einen Spurnamen tippen: ihren Sound ändern (das Kit bei den Drums). » @ 590,213
+texte « • Halte die Fahne eines Teils gedrückt: sein Blatt (Fill, Break, Build-up…). » @ 575,258
+texte « • Lang auf ein Feld drücken: öffnen, Teil wechseln, wiederholen, schneiden, duplizieren. » @ 600,318
+texte « • Aufs Lineal tippen: ab diesem Teil spielen. » @ 432,378
+texte « Verstanden » @ 906,468

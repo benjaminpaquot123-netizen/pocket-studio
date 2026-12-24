@@ -1,0 +1,7 @@
+Écran 164 (900x1509)
+texte « Mijn nummer delen · Mijn-nummer-20261224-062824.m4a » @ 450,575
+bouton « WhatsApp » @ 450,642
+bouton « Messages » @ 450,714
+bouton « Gmail » @ 450,786
+bouton « Drive » @ 450,858
+bouton « Files » @ 450,930

@@ -1,0 +1,15 @@
+Écran 82 (540x1170)
+texte « Partie 1 · A · Intro · Voix · Bout 10 » @ 270,80
+icône (crayon) « Ouvrir dans Pistes audio » @ 270,204
+icône − « Couper la piste dans cette partie » @ 270,316
+icône + « Une fois de plus (× 2) » @ 270,410
+icône − « Une fois de moins (× 1) » [désactivé] @ 270,482
+icône ✂ « Couper la partie » [désactivé] @ 270,554
+icône (deux feuilles) « Dupliquer la partie » @ 270,626
+icône + « Insérer une partie après… » @ 270,718
+texte « Transformer la partie » @ 224,816
+icône (étincelles) « Variation » @ 270,892
+icône (barres de son) « Fill à la fin » @ 270,964
+icône ❚❚ « Break après · 4 mes. » @ 270,1036
+icône (courbe qui monte) « Montée avant · 4 mes. » [désactivé] @ 270,1108
+icône (haut-parleur et ondes) « Fondu d'entrée » [coupé] @ 270,1151

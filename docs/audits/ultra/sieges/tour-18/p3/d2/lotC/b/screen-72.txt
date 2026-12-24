@@ -1,0 +1,12 @@
+Écran 72 (588x1278)
+texte « Los espacios » @ 134,261
+texte « Abajo en la pantalla, o a la izquierda con la pantalla en horizontal: » @ 294,336
+texte « Estructura: las partes de la canción en la línea de tiempo; dos toques en un bloque lo abren. » @ 294,426
+texte « Sonidos: la batería, el Acid 303, la voz y cada pista de instrumento, en chips arriba. » @ 294,516
+texte « Mix: los volúmenes uno al lado del otro, los efectos, las curvas y el compartir. » @ 294,606
+texte « Live: tocar las partes en directo, con los pads y los efectos. » @ 294,696
+texte « Más: tus canciones, la ayuda, los ajustes, el teclado MIDI. » @ 294,786
+texte « El modo simple (Ajustes) solo deja cinco: Mi canción, Ritmo, Teclado, Mix, Compartir. » @ 294,876
+texte « Saltar » @ 79,1002
+texte « Atrás » @ 342,1002
+bouton « Siguiente » @ 473,1002

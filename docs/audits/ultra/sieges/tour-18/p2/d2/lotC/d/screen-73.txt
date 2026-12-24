@@ -1,0 +1,5 @@
+Écran 73 (900x1509)
+texte « Sair sem criar a música? » @ 277,658
+texte « Suas escolhas serão perdidas. Você pode recomeçar em Meus projetos › “Faça uma música pra mim”. » @ 450,736
+bouton « Continuar » @ 620,838
+bouton « Sair » @ 777,838

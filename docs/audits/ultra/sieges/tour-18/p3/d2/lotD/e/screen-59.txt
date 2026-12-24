@@ -1,0 +1,21 @@
+Écran 59 (616x1371)
+texte « Parte 2 · B · Batteria » @ 124,39
+icône (crayon) « Apri in Ritmo » @ 199,102
+icône − « Muta la traccia in questa parte » @ 199,174
+icône ⇅ « Cambia parte… » @ 199,246
+icône + « Una volta in più (× 2) » @ 199,320
+icône − « Una volta in meno (× 1) » [désactivé] @ 199,392
+icône ✂ « Dividi la parte » [désactivé] @ 199,464
+icône (deux feuilles) « Duplica la parte » @ 199,536
+icône + « Inserisci una parte dopo… » @ 199,608
+texte « Trasforma la parte » @ 118,673
+icône (étincelles) « Variazione » @ 199,736
+icône (barres de son) « Fill alla fine » @ 199,808
+icône ❚❚ « Break dopo · 4 batt. » @ 199,880
+icône (courbe qui monte) « Build-up prima · 4 batt. » @ 199,952
+icône (haut-parleur et ondes) « Fade in » @ 199,1024
+icône (haut-parleur et une onde) « Fade out » @ 199,1096
+icône (drapeau) « Aggiungi un finale » @ 199,1168
+icône (curseurs) « Energia, lunghezza, altro… » @ 199,1240
+icône (flèches en boucle) « Loop su questa parte » @ 199,1314
+icône (poubelle) « Togli la parte dal brano » [coupé] @ 199,1354

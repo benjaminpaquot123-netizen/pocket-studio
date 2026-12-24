@@ -1,0 +1,45 @@
+Écran 92 (588x1278)
+icône (dossier ouvert) ✓ « Acid techno 2 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 138  Tempo » @ 83,114
+icône « Intro mesure 18/172 » ▾ @ 269,114
+bouton « ? » @ 543,114
+icône « Partie : A · Intro » ▾ @ 115,180
+texte « Le morceau joue : touche la grille et cette partie reste sous tes doigts, en boucle. » @ 294,237
+bouton « Kick 2 (pad 1) FX » @ 84,330
+bouton « Kick 2 » @ 224,330
+bouton « Caisse » @ 364,330
+bouton « Caisse 2 » @ 504,330
+bouton « Clap FX » @ 84,417
+bouton « Charley G 30 » @ 224,417
+bouton « Charley ouvert D 30 » @ 364,417
+bouton « Tom grave » @ 504,417
+bouton (boussole) « Guide  · Le kick (le « boum ») 27 % » ⌄ [état « ouvert »] @ 294,492
+bouton « Garder ce son » @ 294,575
+texte « Il tient son rôle : on passe au suivant. » @ 215,630
+texte « OUVRIR L'ÉCRAN DU RÉGLAGE » @ 191,674
+texte « ↗ La fiche de la piste « Kick » » @ 294,734
+texte « ↗ Autre idée de son » @ 294,818
+texte « ↗ Où il joue » @ 294,902
+texte « ↗ Garder ce son dans mes favoris » [coupé] @ 294,958
+texte « ↓ La suite » @ 146,996
+texte « ↓ La carte » @ 441,996
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ■ « le morceau » @ 288,1062
+texte « 138 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+bouton ✓ @ 294,42
+texte « « Kick 2 (pad 1) » est sur le pad 1, à la place de « Kick studio ». » @ 257,42
+texte « Annuler » @ 505,42
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

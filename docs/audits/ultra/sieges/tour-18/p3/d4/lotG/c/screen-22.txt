@@ -1,0 +1,12 @@
+Écran 22 (588x1278)
+dessin @ 294,490
+texte « Nappe » @ 208,566
+texte « Fermer » @ 478,566
+texte « Volume » @ 225,652
+texte « Normal » @ 495,652
+curseur [état « Normal », à 80 %, poignée @ 452,735] @ 294,735
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 424,829
+bouton ▶ « Écouter seule » @ 200,829
+icône (barres de son) «   Changer le son » @ 294,927
+icône (crayon) «   Renommer » @ 294,1022
+icône (poubelle) «   Supprimer la piste (Annuler possible) » @ 294,1174

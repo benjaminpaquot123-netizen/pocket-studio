@@ -1,0 +1,12 @@
+Écran 42 (588x1278)
+dessin @ 294,561
+texte « Souffle montant » @ 226,633
+texte « Fermer » @ 496,633
+texte « Volume » @ 267,707
+texte « −15 » @ 537,707
+curseur [état « −15 », à 33 %, poignée @ 207,781] @ 294,781
+bouton ▶ « Écouter seule » @ 163,875
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 350,875
+icône (barres de son) «   Changer le son » @ 294,969
+icône (crayon) «   Renommer » @ 294,1056
+icône (poubelle) «   Supprimer la piste (Annuler possible) » @ 294,1189

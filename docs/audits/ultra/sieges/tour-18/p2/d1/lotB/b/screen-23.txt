@@ -1,0 +1,29 @@
+Écran 23 (540x1170)
+dessin @ 270,36
+texte « Tonalità del brano » @ 208,108
+texte « Chiudi » @ 454,108
+texte « Tonalità del brano: nessuna » @ 208,200
+texte « Il tutorial chiede: Mi · Maggiore. » @ 233,276
+texte « Scala » @ 61,332
+bouton « Maggiore » @ 120,404
+bouton « Minore » @ 304,404
+bouton « Dorica » @ 99,485
+bouton « Penta minore » @ 306,485
+bouton « Penta maggiore » @ 165,566
+bouton « Blues » @ 384,566
+bouton « Frigia » @ 92,647
+bouton « Minore armonica » @ 319,647
+texte « Tonica » @ 69,718
+bouton « Do » @ 71,790
+bouton « Do♯ » @ 182,790
+bouton « Re » @ 293,790
+bouton « Mi♭ » @ 398,790
+bouton « Mi » @ 69,871
+bouton « Fa » @ 167,871
+bouton « Fa♯ » @ 274,871
+bouton « Sol » @ 386,871
+bouton « La♭ » @ 73,952
+bouton « La » @ 175,952
+bouton « Si♭ » @ 274,952
+bouton « Si » @ 370,952
+image (rond coché) @ 58,1061

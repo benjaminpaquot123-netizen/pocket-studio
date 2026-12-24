@@ -1,0 +1,308 @@
+Écran 9 (588x1278)
+icône (dossier ouvert) ✓ « İlk ritmim Kaydedildi » @ 147,42
+texte « Pro » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « bu bölüm » @ 543,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Davul 16 pad » [sélectionné] @ 71,183
+onglet « Acid 303 Asit döngü » @ 219,183
+onglet « Vokal Mikrofon » @ 379,183
+onglet « Remix Ayrıştır » [coupé] @ 513,183
+image → @ 577,184
+texte « Bölüm: A » @ 66,243
+bouton ● «  Pad'lerimi kaydet » [coupé] @ 128,268
+icône (chronomètre) «  1 » [coupé] @ 293,265
+bouton (horloge et flèche) «  Az önce çaldığımı sakla » [désactivé, coupé] @ 459,268
+titre « ADIMLAR: TÜM PAD'LER » @ 202,344
+bouton « ? » @ 340,344
+bouton « Tüm pad'ler » [sélectionné] @ 460,344
+bouton [sélectionné, état « vuruş, güç %100 »] @ 163,408
+bouton [état « boş »] @ 187,408
+bouton [état « boş »] @ 211,408
+bouton [état « boş »] @ 235,408
+bouton [sélectionné, état « vuruş, güç %100 »] @ 260,408
+bouton [état « boş »] @ 285,408
+bouton [état « boş »] @ 310,408
+bouton [état « boş »] @ 335,408
+bouton [sélectionné, état « vuruş, güç %100 »] @ 360,408
+bouton [état « boş »] @ 385,408
+bouton [état « boş »] @ 410,408
+bouton [état « boş »] @ 435,408
+bouton [sélectionné, état « vuruş, güç %100 »] @ 460,408
+bouton [état « boş »] @ 485,408
+bouton [état « boş »] @ 510,408
+bouton [état « boş »] @ 535,408
+texte « Kick » @ 96,409
+bouton [état « boş »] @ 163,444
+bouton [état « boş »] @ 187,444
+bouton [état « boş »] @ 211,444
+bouton [état « boş »] @ 235,444
+bouton [état « boş »] @ 260,444
+bouton [état « boş »] @ 285,444
+bouton [état « boş »] @ 310,444
+bouton [état « boş »] @ 335,444
+bouton [état « boş »] @ 360,444
+bouton [état « boş »] @ 385,444
+bouton [état « boş »] @ 410,444
+bouton [état « boş »] @ 435,444
+bouton [état « boş »] @ 460,444
+bouton [état « boş »] @ 485,444
+bouton [état « boş »] @ 510,444
+bouton [état « boş »] @ 535,444
+texte « Kick 2 » @ 96,445
+bouton [état « boş »] @ 163,480
+bouton [état « boş »] @ 187,480
+bouton [état « boş »] @ 211,480
+bouton [état « boş »] @ 235,480
+bouton [sélectionné, état « vuruş, güç %100 »] @ 260,480
+bouton [état « boş »] @ 285,480
+bouton [état « boş »] @ 310,480
+bouton [état « boş »] @ 335,480
+bouton [état « boş »] @ 360,480
+bouton [état « boş »] @ 385,480
+bouton [état « boş »] @ 410,480
+bouton [état « boş »] @ 435,480
+bouton [sélectionné, état « vuruş, güç %100 »] @ 460,480
+bouton [état « boş »] @ 485,480
+bouton [état « boş »] @ 510,480
+bouton [état « boş »] @ 535,480
+texte « Trampet » @ 96,481
+bouton [état « boş »] @ 163,516
+bouton [état « boş »] @ 187,516
+bouton [état « boş »] @ 211,516
+bouton [état « boş »] @ 235,516
+bouton [état « boş »] @ 260,516
+bouton [état « boş »] @ 285,516
+bouton [état « boş »] @ 310,516
+bouton [état « boş »] @ 335,516
+bouton [état « boş »] @ 360,516
+bouton [état « boş »] @ 385,516
+bouton [état « boş »] @ 410,516
+bouton [état « boş »] @ 435,516
+bouton [état « boş »] @ 460,516
+bouton [état « boş »] @ 485,516
+bouton [état « boş »] @ 510,516
+bouton [état « boş »] @ 535,516
+texte « Trampet 2 » @ 96,517
+bouton [état « boş »] @ 163,552
+bouton [état « boş »] @ 187,552
+bouton [état « boş »] @ 211,552
+bouton [état « boş »] @ 235,552
+bouton [état « boş »] @ 260,552
+bouton [état « boş »] @ 285,552
+bouton [état « boş »] @ 310,552
+bouton [état « boş »] @ 335,552
+bouton [état « boş »] @ 360,552
+bouton [état « boş »] @ 385,552
+bouton [état « boş »] @ 410,552
+bouton [état « boş »] @ 435,552
+bouton [état « boş »] @ 460,552
+bouton [état « boş »] @ 485,552
+bouton [état « boş »] @ 510,552
+bouton [état « boş »] @ 535,552
+texte « Clap » @ 96,553
+bouton [sélectionné, état « vuruş, güç %100 »] @ 163,588
+bouton [état « boş »] @ 187,588
+bouton [sélectionné, état « vuruş, güç %100 »] @ 211,588
+bouton [état « boş »] @ 235,588
+bouton [sélectionné, état « vuruş, güç %100 »] @ 260,588
+bouton [état « boş »] @ 285,588
+bouton [sélectionné, état « vuruş, güç %100 »] @ 310,588
+bouton [état « boş »] @ 335,588
+bouton [sélectionné, état « vuruş, güç %100 »] @ 360,588
+bouton [état « boş »] @ 385,588
+bouton [sélectionné, état « vuruş, güç %100 »] @ 410,588
+bouton [état « boş »] @ 435,588
+bouton [sélectionné, état « vuruş, güç %100 »] @ 460,588
+bouton [état « boş »] @ 485,588
+bouton [sélectionné, état « vuruş, güç %100 »] @ 510,588
+bouton [état « boş »] @ 535,588
+texte « Hi-hat » @ 96,589
+bouton [état « boş »] @ 163,624
+bouton [état « boş »] @ 187,624
+bouton [état « boş »] @ 211,624
+bouton [état « boş »] @ 235,624
+bouton [état « boş »] @ 260,624
+bouton [état « boş »] @ 285,624
+bouton [état « boş »] @ 310,624
+bouton [état « boş »] @ 335,624
+bouton [état « boş »] @ 360,624
+bouton [état « boş »] @ 385,624
+bouton [état « boş »] @ 410,624
+bouton [état « boş »] @ 435,624
+bouton [état « boş »] @ 460,624
+bouton [état « boş »] @ 485,624
+bouton [sélectionné, état « vuruş, güç %100 »] @ 510,624
+bouton [état « boş »] @ 535,624
+texte « Açık hi-hat » @ 96,625
+bouton [état « boş »] @ 163,660
+bouton [état « boş »] @ 187,660
+bouton [état « boş »] @ 211,660
+bouton [état « boş »] @ 235,660
+bouton [état « boş »] @ 260,660
+bouton [état « boş »] @ 285,660
+bouton [état « boş »] @ 310,660
+bouton [état « boş »] @ 335,660
+bouton [état « boş »] @ 360,660
+bouton [état « boş »] @ 385,660
+bouton [état « boş »] @ 410,660
+bouton [état « boş »] @ 435,660
+bouton [état « boş »] @ 460,660
+bouton [état « boş »] @ 485,660
+bouton [état « boş »] @ 510,660
+bouton [état « boş »] @ 535,660
+texte « Pes tom » @ 96,661
+bouton [état « boş »] @ 163,696
+bouton [état « boş »] @ 187,696
+bouton [état « boş »] @ 211,696
+bouton [état « boş »] @ 235,696
+bouton [état « boş »] @ 260,696
+bouton [état « boş »] @ 285,696
+bouton [état « boş »] @ 310,696
+bouton [état « boş »] @ 335,696
+bouton [état « boş »] @ 360,696
+bouton [état « boş »] @ 385,696
+bouton [état « boş »] @ 410,696
+bouton [état « boş »] @ 435,696
+bouton [état « boş »] @ 460,696
+bouton [état « boş »] @ 485,696
+bouton [état « boş »] @ 510,696
+bouton [état « boş »] @ 535,696
+texte « Orta tom » @ 96,697
+bouton [état « boş »] @ 163,732
+bouton [état « boş »] @ 187,732
+bouton [état « boş »] @ 211,732
+bouton [état « boş »] @ 235,732
+bouton [état « boş »] @ 260,732
+bouton [état « boş »] @ 285,732
+bouton [état « boş »] @ 310,732
+bouton [état « boş »] @ 335,732
+bouton [état « boş »] @ 360,732
+bouton [état « boş »] @ 385,732
+bouton [état « boş »] @ 410,732
+bouton [état « boş »] @ 435,732
+bouton [état « boş »] @ 460,732
+bouton [état « boş »] @ 485,732
+bouton [état « boş »] @ 510,732
+bouton [état « boş »] @ 535,732
+texte « Tiz tom » @ 96,733
+bouton [état « boş »] @ 163,768
+bouton [état « boş »] @ 187,768
+bouton [état « boş »] @ 211,768
+bouton [état « boş »] @ 235,768
+bouton [état « boş »] @ 260,768
+bouton [état « boş »] @ 285,768
+bouton [état « boş »] @ 310,768
+bouton [état « boş »] @ 335,768
+bouton [état « boş »] @ 360,768
+bouton [état « boş »] @ 385,768
+bouton [état « boş »] @ 410,768
+bouton [état « boş »] @ 435,768
+bouton [état « boş »] @ 460,768
+bouton [état « boş »] @ 485,768
+bouton [état « boş »] @ 510,768
+bouton [état « boş »] @ 535,768
+texte « Rim » @ 96,769
+bouton [état « boş »] @ 163,804
+bouton [état « boş »] @ 187,804
+bouton [état « boş »] @ 211,804
+bouton [état « boş »] @ 235,804
+bouton [état « boş »] @ 260,804
+bouton [état « boş »] @ 285,804
+bouton [état « boş »] @ 310,804
+bouton [état « boş »] @ 335,804
+bouton [état « boş »] @ 360,804
+bouton [état « boş »] @ 385,804
+bouton [état « boş »] @ 410,804
+bouton [état « boş »] @ 435,804
+bouton [état « boş »] @ 460,804
+bouton [état « boş »] @ 485,804
+bouton [état « boş »] @ 510,804
+bouton [état « boş »] @ 535,804
+texte « Cowbell » @ 96,805
+bouton [état « boş »] @ 163,840
+bouton [état « boş »] @ 187,840
+bouton [état « boş »] @ 211,840
+bouton [état « boş »] @ 235,840
+bouton [état « boş »] @ 260,840
+bouton [état « boş »] @ 285,840
+bouton [état « boş »] @ 310,840
+bouton [état « boş »] @ 335,840
+bouton [état « boş »] @ 360,840
+bouton [état « boş »] @ 385,840
+bouton [état « boş »] @ 410,840
+bouton [état « boş »] @ 435,840
+bouton [état « boş »] @ 460,840
+bouton [état « boş »] @ 485,840
+bouton [état « boş »] @ 510,840
+bouton [état « boş »] @ 535,840
+texte « Zil » @ 96,841
+bouton [état « boş »] @ 163,876
+bouton [état « boş »] @ 187,876
+bouton [état « boş »] @ 211,876
+bouton [état « boş »] @ 235,876
+bouton [état « boş »] @ 260,876
+bouton [état « boş »] @ 285,876
+bouton [état « boş »] @ 310,876
+bouton [état « boş »] @ 335,876
+bouton [état « boş »] @ 360,876
+bouton [état « boş »] @ 385,876
+bouton [état « boş »] @ 410,876
+bouton [état « boş »] @ 435,876
+bouton [état « boş »] @ 460,876
+bouton [état « boş »] @ 485,876
+bouton [état « boş »] @ 510,876
+bouton [état « boş »] @ 535,876
+texte « Shaker » @ 96,877
+bouton [état « boş »] @ 163,912
+bouton [état « boş »] @ 187,912
+bouton [état « boş »] @ 211,912
+bouton [état « boş »] @ 235,912
+bouton [état « boş »] @ 260,912
+bouton [état « boş »] @ 285,912
+bouton [état « boş »] @ 310,912
+bouton [état « boş »] @ 335,912
+bouton [état « boş »] @ 360,912
+bouton [état « boş »] @ 385,912
+bouton [état « boş »] @ 410,912
+bouton [état « boş »] @ 435,912
+bouton [état « boş »] @ 460,912
+bouton [état « boş »] @ 485,912
+bouton [état « boş »] @ 510,912
+bouton [état « boş »] @ 535,912
+texte « Conga » @ 96,913
+bouton [coupé, état « boş »] @ 163,943
+bouton [coupé, état « boş »] @ 187,943
+bouton [coupé, état « boş »] @ 211,943
+bouton [coupé, état « boş »] @ 235,943
+bouton [coupé, état « boş »] @ 260,943
+bouton [coupé, état « boş »] @ 285,943
+bouton [coupé, état « boş »] @ 310,943
+bouton [coupé, état « boş »] @ 335,943
+bouton [coupé, état « boş »] @ 360,943
+bouton [coupé, état « boş »] @ 385,943
+bouton [coupé, état « boş »] @ 410,943
+bouton [coupé, état « boş »] @ 435,943
+bouton [coupé, état « boş »] @ 460,943
+bouton [coupé, état « boş »] @ 485,943
+bouton [coupé, état « boş »] @ 510,943
+bouton [coupé, état « boş »] @ 535,943
+texte « Zap » [coupé] @ 96,945
+bouton (boussole) « Rehber  · Bir melodi ekle 23 % » ⌃ [état « daraltıldı »] @ 294,990
+icône (dossier ouvert) « Parçalar » @ 48,1062
+icône ↶ « Geri al » @ 147,1062
+icône ↷ « Yinele » [désactivé] @ 240,1062
+bouton ▶ « şarkı » @ 333,1062
+texte « 100 Tempo » @ 432,1062
+icône (trois points reliés) « Paylaş » @ 531,1062
+onglet (ligne brisée et points) « Yapı » @ 54,1158
+onglet (touches de piano) « Sesler » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Diğer » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

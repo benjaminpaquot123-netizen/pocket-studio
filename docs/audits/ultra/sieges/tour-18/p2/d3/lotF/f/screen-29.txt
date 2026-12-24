@@ -1,0 +1,44 @@
+Écran 29 (540x1170)
+icône (dossier ouvert) ✓ @ 148,42
+bouton « Pro » @ 330,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 92 BPM » @ 61,144
+texte « Intro mes. 1/64 » @ 226,144
+bouton (flèches en boucle) [état « désactivé »] @ 414,144
+bouton « ? » @ 495,144
+onglet « Batterie 16 pads » @ 114,262
+onglet « Voix Micro » @ 309,262
+onglet « Ma chanson préférée Chanson » [coupé, sélectionné] @ 460,262
+image → @ 529,263
+icône ← «  Plus » @ 78,360
+onglet « Pistes audio » [coupé] @ 94,453
+onglet « Remix » [sélectionné] @ 270,453
+onglet « Accordeur » [coupé] @ 446,453
+image › @ 15,454
+image › @ 525,454
+texte « Tonalité : ton morceau en La mineur, la chanson en La mineur » [coupé] @ 270,534
+texte « Voix » @ 217,604
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 405,605
+bouton (casque) [état « désactivé »] @ 471,605
+texte « Batterie » [coupé] @ 217,645
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 405,648
+bouton (casque) [coupé, état « désactivé »] @ 471,648
+bouton + «  Choisir une chanson » @ 141,734
+bouton ✂ «  Découper la chanson » @ 399,734
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 31 % » ⌃ [état « replié »] @ 270,855
+bouton ▶ « le morceau » @ 338,941
+texte « 92 Tempo » @ 428,940
+icône ↶ « Annuler » @ 209,941
+icône ↷ « Rétablir » [désactivé] @ 267,941
+icône (trois points reliés) « Partager » @ 505,941
+icône (dossier ouvert) « Morceaux » @ 90,940
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

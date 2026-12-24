@@ -1,0 +1,5 @@
+Écran 79 (1200x540)
+texte « Usunąć paczkę? » @ 357,174
+texte « Dźwięki „Acid house” znikną z urządzenia. Twoje projekty zachowają te, których używają; dla pozostałych trzeba będzie znowu pobrać paczkę. » @ 600,252
+texte « Anuluj » @ 829,354
+texte « Usuń » @ 938,354

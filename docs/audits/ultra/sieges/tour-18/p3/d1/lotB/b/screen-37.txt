@@ -1,0 +1,95 @@
+Écran 37 (900x1509)
+icône (dossier ouvert) ✓ « Ma chanson préférée تم الحفظ » @ 675,42
+bouton « محترف » @ 417,42
+bouton « A » ▾ @ 336,42
+icône ↶ @ 261,42
+icône ↷ @ 189,42
+icône ● @ 117,42
+bouton ■ « هذا الجزء » @ 45,42
+bouton « 120  BPM » @ 827,126
+icône « A المازورة 7/20 » ▾ @ 672,126
+bouton (flèches en boucle) « تكرار » [allumé, état « يعمل »] @ 141,126
+bouton « ? » @ 45,126
+onglet « الغناء الميكروفون » [coupé] @ 836,210
+onglet « Ma chanson préférée أغنية » @ 665,210
+bouton « سينث » @ 490,210
+bouton « Reste 1 » @ 377,210
+bouton « Basse · Ma chanson préfé باص مستدير » @ 189,210
+bouton « Voix · Ma chanson préfér سينث » ⋮ [coupé] @ 40,210
+image ← @ 889,211
+image → @ 10,211
+image (flèches en boucle) @ 870,276
+texte « الجزء: A » @ 816,276
+texte « يتكرر أثناء تعديله. ⟳ تكرار في الأعلى لاستعادة الأغنية. » @ 690,310
+icône (poubelle et traits) «  مسح » @ 73,387
+bouton « لوحة المفاتيح » @ 802,387
+bouton « النوتات » [sélectionné] @ 660,387
+texte « ضبط صوت المسار ↓ » @ 779,474
+bouton ● «  سجّل لحني » @ 707,567
+icône (chronomètre) «  1 » @ 477,567
+bouton (horloge et flèche) «  احفظ ما عزفته للتو » @ 247,567
+bouton « ? » @ 39,567
+texte « + » @ 644,684
+texte « − » @ 521,684
+bouton « عرض الكل » @ 357,684
+bouton « ⬚ تحديد » @ 222,684
+bouton « ✏ رسم » [sélectionné] @ 98,684
+texte « 6% » @ 583,684
+texte «   تكبير » @ 455,684
+texte « + » [désactivé] @ 335,765
+icône ▾ « 16 مازورة » @ 232,765
+texte « − » @ 128,765
+bouton « 1/2 » @ 754,765
+bouton « 1/4 » @ 664,765
+bouton « 1/8 » [sélectionné] @ 575,765
+bouton « 1/16 » @ 481,765
+texte «   نوتة » @ 408,765
+texte « تكرار » @ 59,765
+bouton « 1/32 » @ 452,840
+bouton « 1/16 t » @ 346,840
+bouton « 1/16 » [sélectionné] @ 242,840
+bouton « 1/8 » @ 149,840
+texte «   الشبكة » @ 71,840
+texte « مسح » @ 632,921
+texte « 100% » @ 492,921
+texte « ضبط 50% » @ 375,921
+bouton « باص شبحي » @ 235,921
+bouton « الكوردات » @ 102,921
+bouton « ? » @ 564,921
+bouton « 16 » @ 838,990
+bouton « 15 » @ 793,990
+bouton « 14 » @ 747,990
+bouton « 13 » @ 701,990
+bouton « 12 » @ 655,990
+bouton « 11 » @ 609,990
+bouton « 10 » @ 563,990
+bouton « 9 » @ 517,990
+bouton « 8 » @ 471,990
+bouton « 7 » @ 425,990
+bouton « 6 » @ 379,990
+bouton « 5 » @ 333,990
+bouton « 4 » @ 287,990
+bouton « 3 » @ 241,990
+bouton « 2 » @ 195,990
+bouton « 1 » @ 149,990
+texte « مازورة » @ 84,981
+dessin « شبكة النوتات: 35 نوتة » [coupé] @ 492,1102
+texte « مي♭ » @ 84,1052
+texte « ري » @ 84,1110
+texte « ري♭ » [coupé] @ 84,1160
+bouton (boussole) « المرشد  · ضع إيقاعًا 21 % » ⌃ [état « مطويّ »] @ 450,1217
+icône (dossier ouvert) « الأغاني » @ 852,1291
+icône ↶ « تراجع » @ 701,1291
+icône ↷ « إعادة » @ 556,1291
+bouton ▶ « الأغنية » @ 411,1291
+texte « 120 السرعة » @ 260,1291
+icône (trois points reliés) « مشاركة » @ 109,1291
+onglet (ligne brisée et points) « البنية » @ 814,1389
+onglet (touches de piano) « الأصوات » [sélectionné] @ 631,1389
+onglet (curseurs) « المكس » @ 449,1389
+onglet (neuf points) « المباشر » @ 267,1389
+onglet ⋮ « المزيد » @ 85,1389
+texte « ●  REC » @ 228,1479
+texte « ✎  دوّن » @ 132,1479
+texte « ⋯ » @ 48,1479
+texte « وضع الملاحظات » @ 582,1479

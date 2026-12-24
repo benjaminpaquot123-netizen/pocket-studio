@@ -1,0 +1,4 @@
+welcome
+padlive_pads_side
+launch
+dialogue:« チャレンジ »

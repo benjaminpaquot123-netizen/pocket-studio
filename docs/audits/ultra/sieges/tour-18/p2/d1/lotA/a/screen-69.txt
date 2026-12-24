@@ -1,0 +1,47 @@
+Écran 69 (588x1278)
+icône (dossier ouvert) ✓ « Demo · Acid house Salvo » @ 165,42
+bouton « Simples » @ 376,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 126  Andamento » @ 106,114
+icône (flèches en boucle) « B em loop compasso 1/1 » ▾ @ 352,114
+bouton « ? » @ 543,114
+icône « Parte: B » ▾ @ 75,180
+bouton « Kick » @ 84,276
+bouton « Kick 2 » @ 224,276
+bouton « Caixa » @ 364,276
+bouton « Caixa 2 » @ 504,276
+bouton « Clap » @ 84,366
+bouton « Hi-hat » @ 224,366
+bouton « Hi-hat aberto » @ 364,366
+bouton « Tom grave » @ 504,366
+bouton « Tom médio » [coupé] @ 84,435
+bouton « Tom agudo » [coupé] @ 224,435
+bouton « Rim » [coupé] @ 364,435
+bouton « Cowbell » [coupé] @ 504,435
+bouton (boussole) « Guia  · Adicione uma melodia 35 % » ⌄ [état « aberto »] @ 294,492
+bouton « ↗ Abrir o teclado » [coupé] @ 294,546
+texte « ABRIR A TELA DO AJUSTE » @ 169,594
+texte « ↗ Escrever as notas » @ 294,654
+icône ▶ @ 78,753
+texte « A palavra: Melodia A melodia principal, a que você lembra e canta. Ela fica na frente de todo o resto. » @ 330,753
+bouton « Mais tarde » @ 114,858
+bouton « Pular » @ 240,858
+bouton « Saiba mais » @ 370,858
+bouton « Não sugerir mais » @ 148,931
+texte « ↓ Mais abaixo » @ 146,996
+texte « ↓ O card » @ 441,996
+icône ↶ « Desfazer » @ 71,1062
+image ↷ @ 177,1052
+bouton ■ « a música » @ 284,1062
+texte « 126 Andamento » @ 401,1062
+icône ⋮ « Mais » @ 517,1062
+onglet (lignes et note) « Minha música » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartilhar » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

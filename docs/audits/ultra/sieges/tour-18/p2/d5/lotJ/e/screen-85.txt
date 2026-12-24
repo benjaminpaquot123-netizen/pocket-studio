@@ -1,0 +1,56 @@
+Écran 85 (900x1509)
+texte « Change the sound » @ 170,35
+icône ▶ @ 786,48
+icône ✕ @ 858,48
+texte « For pad 1 (Studio kick) » @ 125,69
+texte « Afrobeats » @ 98,120
+bouton « Download » @ 769,133
+texte « 108 sounds · 2 MB » @ 125,151
+texte « Akai MPC60 » @ 112,204
+bouton « Download » @ 769,217
+texte « 104 sounds · 2 MB » @ 125,235
+texte « Amapiano » @ 98,288
+bouton « Download » @ 769,301
+texte « 104 sounds · 2 MB » @ 125,319
+texte « Free basses » @ 111,372
+bouton « Download » @ 769,385
+texte « 19 sounds · 3 MB » @ 119,403
+texte « Woodwinds » @ 109,456
+bouton « Download » @ 769,469
+texte « 1 sound · 7 MB » @ 107,487
+texte « Boom bap » @ 100,540
+bouton « Download » @ 769,553
+texte « 120 sounds · 3 MB » @ 125,571
+texte « Foley: hits, wood and metal » @ 197,624
+bouton « Download » @ 769,637
+texte « 150 sounds · 3 MB » @ 125,655
+texte « Foley: body, voice and steps » @ 203,708
+bouton « Download » @ 769,721
+texte « 123 sounds · 5 MB » @ 125,739
+texte « Foley: fingers, balls and mouth » @ 216,792
+bouton « Download » @ 769,805
+texte « 240 sounds · 4 MB » @ 127,823
+texte « Foley: water, fire and ambiences » @ 226,876
+bouton « Download » @ 769,889
+texte « 89 sounds · 10 MB » @ 125,907
+texte « Foley: home and objects » @ 180,960
+bouton « Download » @ 769,973
+texte « 203 sounds · 9 MB » @ 127,991
+texte « Clicks, beeps and video games » @ 220,1044
+bouton « Download » @ 769,1057
+texte « 186 sounds · 9 MB » @ 125,1075
+texte « Strings » @ 82,1128
+bouton « Download » @ 769,1141
+texte « 1 sound · 9 MB » @ 108,1159
+texte « Pizzicato strings » @ 136,1212
+bouton « Download » @ 769,1225
+texte « 1 sound · 2 MB » @ 108,1243
+texte « Brass » @ 74,1296
+bouton « Download » @ 769,1309
+texte « 1 sound · 6 MB » @ 108,1327
+texte « Deep house » @ 110,1380
+bouton « Download » @ 769,1393
+texte « 116 sounds · 2 MB » @ 123,1411
+texte « Disco / funk » @ 110,1464
+bouton « Download » @ 769,1477
+texte « 136 sounds · 2 MB » @ 125,1495

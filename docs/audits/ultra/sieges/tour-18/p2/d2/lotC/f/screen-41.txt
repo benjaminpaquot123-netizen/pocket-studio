@@ -1,0 +1,52 @@
+Écran 41 (540x1170)
+icône (dossier ouvert) ✓ « Acid Techno Gespeichert » @ 159,42
+texte « Pro » @ 345,42
+icône ● @ 417,42
+bouton ▶ « dieser Teil » @ 492,42
+bouton « 138  BPM » @ 73,114
+icône « Break Takt 98/176 » ▾ @ 232,114
+bouton (flèches en boucle) [état « aus »] @ 414,114
+bouton « ? » @ 495,114
+image (courbe) @ 0,0
+bouton « Referenz importieren » [coupé] @ 270,152
+bouton « Effekte Comp · Sat · EQ+ · Breit » ⌃ @ 270,210
+texte « Aktive Effekte: 4 von 8 » @ 157,275
+bouton « 1. Kompressor » @ 270,332
+icône ⏻ @ 246,404
+icône ⌃ [désactivé] @ 318,404
+icône ⌄ @ 390,404
+icône ✕ @ 462,404
+bouton « Alles » [sélectionné] @ 181,482
+bouton « A · Intro » @ 305,482
+bouton « B · Groove » [coupé] @ 438,482
+texte « Spielt in: » @ 82,482
+bouton « 2. Sättigung » @ 270,560
+icône ⏻ @ 246,632
+icône ⌃ @ 318,632
+icône ⌄ @ 390,632
+icône ✕ @ 462,632
+texte « Spielt in: » @ 82,710
+bouton « Alles » [sélectionné] @ 181,710
+bouton « A · Intro » @ 305,710
+bouton « B · Groove » [coupé] @ 438,710
+bouton « 3. Parametrischer EQ » [sélectionné] @ 270,788
+icône ⏻ [coupé] @ 246,838
+icône ⌃ [coupé] @ 318,838
+icône ⌄ [coupé] @ 390,838
+icône ✕ [coupé] @ 462,838
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 30 % » ⌃ [état « eingeklappt »] @ 270,882
+icône (dossier ouvert) « Songs » @ 48,954
+icône ↶ « Rückgängig » @ 139,954
+icône ↷ « Wiederholen » [désactivé] @ 224,954
+bouton ■ « der Song » @ 310,954
+texte « 138 Tempo » @ 400,954
+icône (trois points reliés) « Teilen » @ 491,954
+onglet (ligne brisée et points) « Struktur » @ 49,1050
+onglet (touches de piano) « Sounds » @ 160,1050
+onglet (curseurs) « Mix » [sélectionné] @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Mehr » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Notieren » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 138,1140

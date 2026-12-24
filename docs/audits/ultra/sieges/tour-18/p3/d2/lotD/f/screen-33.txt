@@ -1,0 +1,43 @@
+Écran 33 (616x1371)
+icône (dossier ouvert) ✓ « Notte in hotel Salvato » @ 174,42
+bouton « Semplice » @ 391,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 150  Tempo » @ 83,114
+icône « Intro 2 partenza battuta 1/224 » ▾ @ 300,114
+bouton « ? » @ 571,114
+texte « Pronto a condividere? » @ 203,183
+bouton « ↓ Più in basso » @ 492,183
+champ « Nome » contenu «  di Sam » @ 308,271
+icône ✕ @ 550,278
+texte « Il brano mantiene il suo nome “Notte in hotel”. » @ 308,351
+texte « 45 passaggi · 13 parti diverse » @ 253,413
+texte « 5:58 » @ 66,423
+bouton ▶ «  Ascolta » @ 494,440
+texte « Volume: −6,0, forte, come la musica da club » @ 210,470
+bouton « Streaming » @ 282,551
+bouton « Club » [sélectionné] @ 416,551
+texte « Volume obiettivo » @ 113,551
+bouton « Auto (stile) » @ 111,632
+bouton « Disattivato » @ 281,632
+bouton « ? » @ 391,632
+bouton « M4A · per condividere » [sélectionné] @ 167,726
+bouton « WAV · qualità massima » @ 172,807
+bouton (trois points reliés) «   Condividi » @ 308,903
+bouton (dossier) « I miei file Ritrova e condividi: M4A, WAV, video, .zip » › @ 286,1005
+bouton « ? » @ 564,1005
+bouton (boussole) « Guida  · Cambia un suono 35 % » ⌃ [état « chiuso »] @ 308,1083
+icône ↶ « Annulla » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « il brano » @ 302,1155
+texte « 150 Tempo » @ 421,1155
+icône ⋮ « Altro » @ 539,1155
+onglet (lignes et note) « Il mio brano » @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Tastiera » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Condividi » [sélectionné] @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

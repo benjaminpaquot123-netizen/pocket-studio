@@ -1,0 +1,67 @@
+Écran 58 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 138  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Acid 303 Boucle acide » [sélectionné] @ 246,183
+onglet « Voix Micro » @ 401,183
+onglet « Remix Séparer » [coupé] @ 516,183
+image → @ 577,184
+texte « Partie : A » @ 67,243
+bouton « La » [coupé] @ 70,284
+bouton « La⌒ » [coupé] @ 133,284
+bouton « La!↑ » [coupé] @ 197,285
+bouton « – » [coupé] @ 261,285
+bouton « La » [coupé] @ 325,285
+bouton « La↑ » [coupé] @ 389,285
+bouton « – » [coupé] @ 453,285
+bouton « Do! » [coupé] @ 517,285
+bouton « La » @ 70,359
+bouton « – » @ 133,359
+bouton « La!↑ » @ 197,360
+bouton « La⌒ » @ 261,360
+bouton « La# ↑ » @ 325,360
+bouton « – » @ 389,360
+bouton « La!⌒↑ » @ 453,360
+bouton « – » @ 517,360
+texte « Touche un pas pour le modifier. Couleur pleine = accent, ⌒ = slide, ↑ = octave au-dessus (Up), ↓ = en dessous (Down), – = silence, 🔒 = gardé par le générateur. » @ 294,468
+titre « PAS 29 » @ 123,621
+bouton « ? » @ 183,621
+bouton (cadenas) « Verrou » @ 469,621
+texte « La# ↑ » @ 91,689
+bouton « Do » [coupé] @ 78,777
+bouton « Do# » @ 113,763
+bouton « Ré » [coupé] @ 150,777
+bouton « Ré# » @ 185,763
+bouton « Mi » [coupé] @ 222,777
+bouton « Fa » [coupé] @ 294,777
+bouton « Fa# » @ 329,763
+bouton « Sol » [coupé] @ 366,777
+bouton « Sol# » @ 401,763
+bouton « La » [coupé] @ 438,777
+bouton « La# » @ 473,763
+bouton « Si » [coupé] @ 510,777
+icône (liste) « Chapitres » @ 444,879
+texte « La 303 Chapitre 3/12 · Étape 2/2 · Pro » @ 207,879
+icône ⌃ @ 531,879
+texte « Ta ligne 303 n'est pas encore celle demandée. À revoir : notes : 22, accents : 8, slides : 6. » @ 294,978
+icône (doigt qui touche) «  Je le fais » @ 485,978
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ▶ « le morceau » @ 335,1062
+texte « 138 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

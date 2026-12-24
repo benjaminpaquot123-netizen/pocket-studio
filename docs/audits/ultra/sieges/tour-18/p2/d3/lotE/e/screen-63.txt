@@ -1,0 +1,56 @@
+Écran 63 (588x1278)
+icône (dossier ouvert) ✓ « Ma chanson préférée تم الحفظ » @ 409,42
+bouton « محترف » @ 197,42
+icône ● @ 119,42
+bouton ▶ « هذا الجزء » @ 46,42
+icône « A 1/20 » ▾ @ 423,126
+bouton « 120 BPM » @ 541,126
+bouton (flèches en boucle) [état « متوقف »] @ 126,126
+bouton « ? » @ 45,126
+onglet « الخط الزمني » [sélectionné] @ 490,207
+onglet « الأجزاء » @ 346,207
+bouton » [sélectionné] @ 243,207
+bouton (flèches en boucle) @ 171,207
+icône ⇕ @ 99,207
+icône (quatre coins) @ 36,207
+dessin @ 381,286
+texte « الأجزاء » @ 49,269
+texte « المازورات » @ 54,309
+dessin « الخط الزمني: جزء واحد، 9 مسارات » [coupé] @ 381,580
+texte « الطبول » @ 63,351
+bouton (casque) [état « متوقف »] @ 125,395
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,395
+texte « سينث » @ 57,435
+bouton (casque) [état « متوقف »] @ 125,479
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,479
+texte « الغناء · القطعة 3 » @ 97,519
+bouton (casque) [état « متوقف »] @ 125,563
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,563
+texte « الغناء · القطعة 10 » @ 97,603
+bouton (casque) [état « متوقف »] @ 125,647
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,647
+texte « ▾ Ma chanson préférée أغنية · 4 مسارات » @ 97,703
+texte « الغناء » @ 69,771
+bouton (casque) [état « متوقف »] @ 139,815
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 71,815
+texte « الطبول » [coupé] @ 78,832
+icône (loupe +) @ 534,633
+icône (loupe −) @ 534,705
+icône (flèches vers les coins) @ 534,777
+bouton ✂ « قطعي » @ 94,888
+bouton (boussole) « المرشد  · ضع إيقاعًا 5 % » ⌃ [état « مطويّ »] @ 294,978
+icône (dossier ouvert) « الأغاني » @ 540,1056
+icône ↶ « تراجع » @ 441,1056
+icône ↷ « إعادة » [désactivé] @ 348,1056
+bouton ▶ « الأغنية » @ 255,1056
+texte « 120 السرعة » @ 156,1056
+icône (trois points reliés) « مشاركة » @ 57,1056
+onglet (ligne brisée et points) « البنية » [sélectionné] @ 534,1158
+onglet (touches de piano) « الأصوات » @ 414,1158
+onglet (curseurs) « المكس » @ 294,1158
+onglet (neuf points) « المباشر » @ 174,1158
+onglet ⋮ « المزيد » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

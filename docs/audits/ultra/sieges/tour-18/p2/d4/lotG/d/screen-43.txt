@@ -1,0 +1,40 @@
+Écran 43 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 120 Tempo » @ 83,144
+bouton « ? » @ 495,144
+icône ← «  Home » @ 99,244
+texte « La mia voce » @ 314,244
+icône « Parte: A » ▾ @ 110,320
+bouton « Volume al massimo » [coupé] @ 117,393
+bouton « Al contrario » @ 350,393
+bouton (marque-page et +) «  Tieni nella mia libreria » @ 270,510
+texte « Inizia alla battuta » @ 197,618
+bouton « 1 » [sélectionné] @ 78,694
+bouton « 2 » @ 159,694
+bouton « 3 » @ 242,694
+bouton « 4 » @ 325,694
+bouton « 5 » @ 408,694
+bouton « 6 » [coupé] @ 476,694
+texte « Risuona » @ 115,770
+bouton « una volta per parte » [coupé, sélectionné] @ 246,818
+bouton « a ogni battuta » [coupé] @ 479,818
+bouton (boussole) « Guida  · Fai una seconda parte 26 % » ⌃ [état « chiuso »] @ 270,855
+bouton ▶ « il brano » @ 277,941
+texte « 120 Tempo » @ 382,940
+icône ↶ « Annulla » @ 60,941
+icône ↷ « Ripristina » @ 167,941
+icône ⋮ « Altro » @ 482,941
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « “Take 05:18” è nella tua libreria (Loop): lo ritrovi in “Cambia il suono”, per tutti i tuoi progetti. » @ 270,609
+texte « Capito » @ 429,761
+texte « ●  REC » @ 242,1140
+texte « ✎  Annota » @ 377,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 99,1140

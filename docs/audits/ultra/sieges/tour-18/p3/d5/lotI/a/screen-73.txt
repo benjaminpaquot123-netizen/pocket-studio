@@ -1,0 +1,14 @@
+Écran 73 (616x1371)
+texte « BenStudio » @ 156,72
+texte « Mau bikin apa? » @ 179,132
+bouton ✓ « Lanjut Pro Lo-fi hip-hop 2 68 birama · 3:14 Tersimpan baru saja » → @ 308,294
+bouton (étincelles) « Lagu baru Satu gaya dengan satu sentuhan, atau “Buatkan aku lagu”. » → @ 308,499
+bouton (dossier ouvert) « Proyekku Buka lagu lain, salin, atau ganti namanya. » → @ 308,664
+bouton (quatre vagues) « Remix Pemisahan trek: drum, bass, vokal, dan sisanya. » → @ 308,829
+bouton (grille de pads) « Pad Live BARU Pad siap dimainkan, suaramu, efek live. Langsung berbunyi. » → @ 308,994
+bouton ★ ★ ★ « Tantangan Dengarkan ritme, mainkan lagi di pad: kumpulkan bintang. » → [coupé] @ 308,1152
+bouton « ↓ 4 lagi » @ 526,1257
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

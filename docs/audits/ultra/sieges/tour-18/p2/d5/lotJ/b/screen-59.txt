@@ -1,0 +1,43 @@
+Écran 59 (616x1371)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 189,42
+bouton « 专业 » @ 411,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+bouton « 140  BPM » @ 83,123
+icône « 主歌 小节 70/120 » ▾ @ 252,123
+bouton (flèches en boucle) [état « 关 »] @ 490,123
+bouton « ? » @ 571,123
+image (courbe) @ 0,0
+bouton « 自动（Trap） · −8.5 LUFS » [sélectionné] @ 236,203
+bouton « 关闭 » @ 492,203
+texte « 这种风格歌曲的响度（−8.5 LUFS），在最响的段落测量。输出会慢慢升高或降低去接近它；导出会在不压扁声音的前提下尽量接近。 » @ 308,299
+texte « 结尾淡出 » @ 98,386
+bouton « 无 » @ 80,455
+bouton « 短 (3 秒) » [sélectionné] @ 207,455
+bouton « 长 (8 秒) » @ 375,455
+bouton « 高级 逐条音轨 · WAV · 48 kHz · 24 位 » ⌄ @ 308,551
+bouton « 生成整首曲子的文件 » @ 308,647
+bouton (dossier) › « 我的文件 找到并分享：M4A、WAV、视频、.zip » [coupé] @ 285,706
+texte « 导出你的曲子 第 16/16 章 · 第 2/2 步 · 专业 » @ 236,769
+icône (liste) « 章节 » @ 487,769
+icône ⌄ @ 559,769
+texte « 轮到你：导出你的曲子，然后分享。 » @ 261,858
+texte « ▸ 为什么？ » @ 308,910
+bouton (doigt qui touche) «   我来做 » @ 308,979
+icône ← «  上一步 » @ 99,1063
+icône « 下一步  » → @ 517,1063
+icône (dossier ouvert) « 歌曲 » @ 48,1151
+icône ↶ « 撤销 » @ 152,1151
+icône ↷ « 重做 » [désactivé] @ 249,1151
+bouton ■ « 歌曲 » @ 347,1151
+texte « 140 速度 » @ 451,1151
+icône (trois points reliés) « 分享 » @ 554,1151
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » @ 181,1251
+onglet (curseurs) « 混音 » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 387,1341
+texte « ✎  记一笔 » @ 483,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 175,1341

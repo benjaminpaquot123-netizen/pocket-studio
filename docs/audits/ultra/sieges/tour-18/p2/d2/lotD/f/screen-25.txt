@@ -1,0 +1,4 @@
+Écran 25 (540x1170)
+texte « Mes fichiers » @ 143,369
+texte « Retrouver et partager : M4A, WAV, vidéo, .zip Les sons sont dans Musique › BenStudio, les vidéos dans Films › BenStudio, les .zip dans Documents › BenStudio, sur cet appareil. Les plus récents d'abord. Partager de nouveau un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans son dossier, appuie longtemps sur le fichier, puis « Supprimer ». » @ 270,567
+texte « Compris » @ 441,789

@@ -1,0 +1,54 @@
+Écran 45 (588x1278)
+icône (dossier ouvert) ✓ « Afro House Gespeichert » @ 144,42
+texte « Pro » @ 315,42
+bouton « C » ▾ @ 390,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 122  BPM » @ 73,114
+icône « Drop Takt 34/96 » ▾ @ 225,114
+bouton (flèches en boucle) [état « aus »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Drums 16 Pads » [sélectionné] @ 76,183
+onglet « Vocals Mikrofon » @ 221,183
+onglet « Remix Trennen » @ 368,183
+bouton « Bass Pluck-Bass » [coupé] @ 506,183
+image → @ 577,184
+texte « Teil: C · Drop » @ 85,243
+bouton « Clap FX » [coupé] @ 84,293
+bouton « Shaker L 30 » [coupé] @ 224,293
+bouton « Offene Hi-Hat R 30 » [coupé] @ 364,293
+bouton « Tiefes Tom » [coupé] @ 504,293
+bouton « Hohes Tom R 45 » @ 84,370
+bouton « Hohes Tom » @ 224,370
+bouton « Conga R 50 » @ 364,370
+bouton « Cowbell » @ 504,370
+bouton « Becken FX R 40 » [coupé] @ 84,437
+bouton « Rim FX L 50 » [coupé] @ 224,437
+bouton « Conga » [coupé] @ 364,437
+bouton « Zap » [coupé] @ 504,437
+bouton (boussole) « Guide  · Die Snare und der Clap 34 % » ⌄ [état « offen »] @ 294,492
+texte « ↗ Wo sie spielt » [coupé] @ 294,544
+texte « ↗ Diesen Sound in meinen Favoriten behalten » @ 294,609
+texte « Das Wort: Snare Das trockene „Tschak“ auf den Schlägen 2 und 4. Mit der Kick ist es das Gerüst des Rhythmus. » @ 330,721
+icône ▶ @ 78,722
+bouton « Später » @ 94,840
+bouton « Überspringen » @ 243,840
+bouton « Mehr erfahren » @ 432,840
+bouton « Nicht mehr vorschlagen » @ 183,915
+texte « ↓ Weiter unten » @ 146,996
+texte « ↓ Die Karte » @ 441,996
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » @ 147,1062
+icône ↷ « Wiederholen » [désactivé] @ 246,1062
+bouton ▶ « der Song » @ 342,1062
+texte « 122 Tempo » @ 438,1062
+icône (trois points reliés) « Teilen » @ 534,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

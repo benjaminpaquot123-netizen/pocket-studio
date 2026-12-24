@@ -1,0 +1,37 @@
+Écran 108 (616x1371)
+icône (dossier ouvert) ✓ « Gabber » @ 176,42
+bouton « 简单 » @ 398,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+texte « 渐强段 2 第 37/216 小节 » @ 357,144
+bouton « 175  速度 » @ 108,144
+bouton « ? » @ 571,144
+titre « 我的音轨 » @ 143,273
+texte « 点轨道名称可更换声音；点 ▶ 可单独听。 » @ 308,366
+bouton « 鼓 更换音色 » › @ 233,497
+bouton ▶ @ 463,498
+icône (curseurs) @ 538,498
+bouton « Stab 更换音色 » › @ 233,654
+bouton ▶ @ 463,654
+icône (curseurs) @ 538,654
+bouton « Lead 更换音色 » › @ 233,810
+bouton ▶ @ 463,810
+icône (curseurs) @ 538,810
+bouton « 上升音效 更换音色 » › [coupé] @ 233,935
+bouton ▶ [coupé] @ 463,950
+icône (curseurs) [coupé] @ 538,953
+bouton (boussole) « 向导  · 底鼓（那声“咚”） 32 % » ⌃ [état « 已收起 »] @ 308,1006
+texte « 175 速度 » @ 421,1098
+icône ↶ « 撤销 » @ 77,1098
+image ↷ @ 189,1073
+bouton ▶ « 歌曲 » @ 302,1099
+icône ⋮ « 更多 » @ 539,1098
+onglet (lignes et note) « 我的歌曲 » [sélectionné] @ 56,1233
+onglet (quatre carrés) « 节奏 » @ 181,1233
+onglet (touches de piano) « 键盘 » @ 307,1233
+onglet (curseurs) « 混音 » @ 433,1233
+onglet (trois points reliés) « 分享 » @ 559,1233
+texte « ●  REC » @ 331,1341
+texte « ✎  记一笔 » @ 459,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 144,1341

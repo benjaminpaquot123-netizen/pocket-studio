@@ -1,0 +1,51 @@
+Écran 62 (588x1278)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 165,42
+bouton « Einfach » @ 375,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+onglet « Acid 303 Acid-Loop » @ 90,186
+bouton « Synth » ⋮ @ 249,186
+icône ♪ « Sound » @ 394,186
+bouton «  Spur » + [coupé] @ 517,186
+image → @ 577,187
+icône « Teil: A » ▾ @ 67,264
+bouton « Tastatur » [sélectionné] @ 85,354
+bouton « Noten » @ 216,354
+icône (poubelle et traits) «  Leeren » [désactivé] @ 500,354
+bouton ● «  Meine Melodie aufnehmen » @ 164,447
+icône (chronomètre) «  1 » @ 365,447
+icône (horloge et flèche) @ 468,447
+bouton « ? » @ 548,447
+icône − @ 347,564
+icône + @ 510,564
+texte « Oktave 4 » @ 428,564
+titre « TASTATUR » @ 140,564
+bouton « ? » @ 217,564
+bouton « A 1 » @ 81,724
+bouton « C 2 » @ 166,724
+bouton « D 3 » @ 251,724
+bouton « E 4 » @ 336,724
+bouton « G 5 » @ 421,724
+bouton « A 6 » @ 506,724
+bouton « Akkorde » @ 109,885
+bouton « Akkord-Pads » @ 277,885
+bouton « 2 Oktaven » [coupé] @ 118,949
+bouton « 1 Oktave » [coupé] @ 270,949
+bouton « Tonleiter » [coupé, sélectionné] @ 417,949
+bouton (boussole) « Guide  · Füg eine Melodie hinzu 23 % » ⌃ [état « eingeklappt »] @ 294,990
+icône ↶ « Rückgängig » @ 73,1062
+image ↷ @ 195,1052
+bouton ▶ « der Song » @ 309,1062
+texte « 120 Tempo » @ 416,1062
+icône ⋮ « Mehr » @ 523,1062
+onglet (lignes et note) « Mein Song » @ 54,1158
+onglet (quatre carrés) « Rhythmus » @ 174,1158
+onglet (touches de piano) « Tastatur » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Teilen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

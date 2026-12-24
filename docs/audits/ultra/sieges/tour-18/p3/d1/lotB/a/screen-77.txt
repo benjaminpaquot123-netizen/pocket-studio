@@ -1,0 +1,24 @@
+Écran 77 (588x1278)
+texte « Sound ändern » @ 137,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « Für das Pad 16 (Zap) » @ 119,69
+titre « NEUE SOUNDS » @ 267,144
+texte « 84 » @ 519,144
+texte « Neue Packs: 31 · Updates: 53 (337,9 MB). » @ 248,189
+bouton « Alles vervollständigen » @ 294,252
+onglet ◎ « Kicks » @ 82,357
+onglet ○ « Snares » @ 226,357
+onglet (main) « Claps » @ 370,357
+onglet (points en rond) « Geschlossene Hi-Hats » [coupé] @ 507,357
+titre « SOUNDS » @ 109,444
+champ (loupe) « Sound suchen (Snare, Conga, Sirene…) » contenu «  » @ 294,534
+bouton (neuf points) « Eingebaute Sounds 8 Sounds » › @ 294,649
+bouton (neuf points) « Weitere Kit-Sounds 8 Sounds » › @ 294,748
+bouton (cotillons) « Party 22 Sounds » › @ 294,847
+bouton ♪ « Andere 9 Sounds » › @ 294,946
+texte « Tippe bei einem Sound auf ☆, um ihn unter „Favoriten“ wiederzufinden. » @ 294,1029
+texte « Tippe auf einen Sound, um ihn zu hören, „Setzen“, um ihn auf das Pad 16 (Zap) zu legen. » @ 294,1095
+titre « SOUND-PACKS » @ 163,1209
+bouton « ? » @ 263,1209
+texte « Nur herunterladen, wenn du willst; jedes Pack lässt sich löschen, um Platz zu schaffen. » [coupé] @ 294,1260

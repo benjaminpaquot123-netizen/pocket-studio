@@ -1,0 +1,33 @@
+Écran 30 (1035x1243)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 993,48
+texte « Étape 3 sur 11 · Grime » @ 122,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Créer tout de suite avec les choix conseillés » @ 517,228
+titre « KICK (GROSSE CAISSE) » @ 260,342
+bouton [allumé] @ 719,342
+texte « Utiliser cette ligne » @ 579,342
+texte « La fondation du morceau : le battement de cœur grave que tout le monde suit en tapant du pied. » @ 517,426
+texte « En Grime : kick sec et décalé, qui joue avec la basse plutôt que sur chaque temps. » @ 449,489
+texte « • Kick : la grosse caisse, le « boum » grave de la batterie. » @ 304,529
+texte « • Temps : chaque « 1, 2, 3, 4 » d'une mesure, là où on tape du pied. » @ 347,559
+texte « 1 » @ 101,639
+texte « 2 » @ 218,639
+texte « 3 » @ 335,639
+texte « 4 » @ 452,639
+texte « 1 » @ 581,639
+texte « 2 » @ 698,639
+texte « 3 » @ 816,639
+texte « 4 » @ 934,639
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 324,676
+texte « Joue dans Refrain et Couplet » @ 192,717
+bouton ▶ «   Avec le rythme » @ 857,834
+titre « CHOISIS LE SON » @ 382,834
+icône ← @ 78,918
+texte « Pour ce style » @ 553,918
+bouton ◎ « Kick 4 Grime » [sélectionné] @ 276,1014
+icône ☆ @ 463,1014
+texte « Touche un son pour l'écouter et le choisir ; « Avec le rythme » le fait entendre avec les lignes déjà choisies. » @ 517,1101
+bouton « Retour » @ 263,1189
+bouton « Suivant » @ 771,1189

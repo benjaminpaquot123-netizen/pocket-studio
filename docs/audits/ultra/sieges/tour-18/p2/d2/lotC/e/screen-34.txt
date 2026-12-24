@@ -1,0 +1,11 @@
+Écran 34 (540x1170)
+texte « Warna “Bass utama” » @ 227,496
+bouton @ 70,566
+bouton @ 127,566
+bouton @ 184,566
+bouton @ 241,566
+bouton @ 298,566
+bouton @ 355,566
+bouton @ 412,566
+bouton @ 469,566
+texte « Tutup » @ 443,661

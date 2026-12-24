@@ -1,0 +1,18 @@
+Écran 27 (1035x1243)
+texte « Changer le son » @ 210,45
+icône ▶ @ 921,72
+icône ✕ @ 993,72
+texte « Pour le pad 6 (Charley) » @ 231,105
+texte « 84 » @ 954,204
+titre « NOUVEAUX SONS » @ 479,204
+texte « Nouveaux packs : 31 · mises à jour : 53 (337,9 Mo). » @ 509,275
+bouton « Tout compléter » @ 517,355
+onglet ◎ « Kicks » @ 105,474
+onglet ○ « Caisses claires » @ 379,474
+onglet (main) « Claps » @ 655,474
+onglet (points en rond) « Charleys fermés » [coupé, sélectionné] @ 885,474
+titre « SONS » @ 121,577
+champ (loupe) « Chercher un son (caisse, conga, sirène…) » contenu «  » @ 517,700
+bouton (horloge et flèche) « Récents 1 son » › @ 517,868
+bouton (neuf points) « Sons intégrés 2 sons » › @ 517,1019
+bouton (neuf points) « Autres sons du kit 14 sons » › @ 517,1170

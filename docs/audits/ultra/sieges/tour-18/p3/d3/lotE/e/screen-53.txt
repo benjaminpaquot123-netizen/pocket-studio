@@ -1,0 +1,11 @@
+Écran 53 (1035x1243)
+texte « Colour of “Van bass” » @ 477,533
+bouton @ 317,603
+bouton @ 374,603
+bouton @ 431,603
+bouton @ 488,603
+bouton @ 545,603
+bouton @ 602,603
+bouton @ 659,603
+bouton @ 716,603
+texte « Close » @ 691,698

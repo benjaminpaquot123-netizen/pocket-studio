@@ -1,0 +1,61 @@
+Écran 37 (588x1278)
+icône (dossier ouvert) ✓ « Afro house » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ■ « cette partie » @ 535,42
+bouton « 122 Tempo » @ 60,123
+icône (flèches en boucle) « Drop 2 en boucle mesure 2/8 » ▾ @ 267,123
+bouton (flèches en boucle) [allumé, état « activé »] @ 462,123
+bouton « ? » @ 543,123
+bouton « Souffle montant Synthé » [coupé] @ 83,204
+bouton « Sub drop pur » @ 239,204
+bouton « Mélodie Marimba » ⋮ @ 430,204
+icône « Son » ♪ [coupé] @ 552,205
+image ← @ 10,205
+image → @ 577,205
+icône (flèches en boucle) « Partie : H · Drop 2 » ▾ @ 169,283
+texte « Elle tourne en boucle pendant que tu la modifies. ⟳ Boucler, en haut, pour reprendre le morceau. » @ 294,367
+icône (poubelle et traits) «  Vider » [désactivé] @ 498,481
+bouton « Clavier » @ 90,481
+bouton « Notes » [sélectionné] @ 237,481
+texte « Régler le son de la piste ↓ » @ 214,568
+bouton ● «  Enregistrer ma mélodie » @ 164,672
+icône (chronomètre) «  1 » @ 365,672
+icône (horloge et flèche) @ 467,672
+bouton « ? » @ 547,672
+bouton « ✏ Dessiner » [sélectionné] @ 145,800
+bouton « ⬚ Sélectionner » @ 382,800
+bouton « Tout voir » [coupé] @ 531,800
+texte « Boucle » @ 83,881
+texte « − » @ 177,881
+icône « 8 mes. » ▾ @ 287,881
+texte « + » @ 396,881
+texte «   Note » @ 485,881
+bouton « 1/16 » [coupé] @ 538,881
+texte « En rythme 50 % » [coupé] @ 525,962
+bouton « Accords » @ 123,962
+bouton « Basse en fantôme » @ 354,962
+texte « mes. » [coupé] @ 69,1016
+bouton « 1 » [coupé] @ 124,1016
+bouton « 2 » [coupé] @ 180,1016
+bouton « 3 » [coupé] @ 236,1016
+bouton « 4 » [coupé] @ 292,1016
+bouton « 5 » [coupé] @ 348,1016
+bouton « 6 » [coupé] @ 404,1016
+bouton « 7 » [coupé] @ 460,1016
+bouton « 8 » [coupé] @ 516,1016
+icône ↶ « Annuler » @ 46,1062
+image ↷ @ 126,1050
+bouton ▶ « le morceau » @ 220,1062
+texte « 122 Tempo » @ 323,1062
+icône ⋮ « Plus » @ 411,1062
+icône (boussole) « Guide 29 % » [état « replié »] @ 516,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

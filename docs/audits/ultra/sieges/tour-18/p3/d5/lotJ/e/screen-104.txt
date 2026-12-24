@@ -1,0 +1,15 @@
+Écran 104 (1200x540)
+dessin @ 600,36
+bouton ❚❚ « Break after · 8 bars » [coupé] @ 369,72
+bouton (courbe qui monte) « Build-up before · 8 bars » [désactivé] @ 369,130
+bouton (courbe qui monte) « Build-up before · 4 bars » [désactivé, coupé] @ 831,72
+bouton (haut-parleur et ondes) « Fade in » @ 831,130
+bouton (haut-parleur et une onde) « Fade out » @ 369,229
+bouton (drapeau) « Add an ending » @ 831,229
+bouton + « Add a Verse » @ 369,328
+texte « Energy: 3 » @ 192,400
+bouton « 1 · pads » @ 207,466
+bouton « 2 · + bass » @ 354,466
+bouton « 3 · + drums » [sélectionné] @ 520,466
+bouton « 4 · all out » @ 684,466
+texte « Length » [coupé] @ 179,528

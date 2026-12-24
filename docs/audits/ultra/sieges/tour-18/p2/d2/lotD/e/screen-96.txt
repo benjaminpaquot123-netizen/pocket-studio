@@ -1,0 +1,8 @@
+Écran 96 (588x1278)
+texte « Anhören und ändern » @ 212,273
+texte « ▶ spielt den ganzen Song, vom Intro bis zum Ende, auf jedem Bildschirm. Um den angezeigten Teil im Loop zu hören, tippe auf „⟳ Loop“ direkt unter ▶. » @ 294,430
+texte « Intro → Build-up → Drop → Ende: etwa 30 s. » @ 294,609
+texte « Der Song: Tippe auf einen Teil (Intro, Strophe oder Refrain), um ihn anzuzeigen, umzubenennen oder zu duplizieren, damit daraus eine Bridge oder ein Ende wird. » @ 294,788
+texte « Überspringen » @ 142,993
+texte « Zurück » @ 327,993
+bouton « Weiter » @ 476,993

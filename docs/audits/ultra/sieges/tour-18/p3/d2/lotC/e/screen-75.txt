@@ -1,0 +1,47 @@
+Écran 75 (616x1371)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 150,42
+bouton « 专业 » @ 333,42
+bouton « A » ▾ @ 413,42
+bouton ● @ 488,42
+bouton ■ « 这个段落 » @ 565,42
+bouton « 96  BPM » @ 74,123
+icône (flèches en boucle) « A 循环中 1/1 » [désactivé] @ 220,123
+bouton « ? » @ 571,123
+onglet « Remix 分离 » [coupé] @ 72,205
+bouton « 温暖 Pad 夜色慢开 » @ 213,205
+bouton « 音轨 2 808 » @ 367,205
+bouton + «  音轨 » @ 522,206
+image ← @ 10,206
+icône ← «  返回项目 » @ 92,285
+onglet « 音频轨 » [sélectionné] @ 79,359
+onglet « Remix » @ 214,359
+onglet « 调音器 » @ 349,359
+onglet « 生成 » @ 484,359
+texte « 段落：A » @ 71,423
+icône ⋮ @ 538,528
+texte « 音频 1 » @ 252,528
+bouton « ? » @ 467,528
+image ● @ 84,623
+texte « 录音中：7.1 秒 » @ 210,623
+texte « 音频 1 · 在 段落 A 上 » @ 181,676
+texte (micro) « 麦克风电平 不错 » [état « 不错 »] @ 308,744
+texte « 戴上耳机（最好是有线的）：不然音乐会和你的声音一起被录进去。 » @ 308,829
+bouton « 停止并保留 » @ 308,914
+bouton « 取消 » @ 308,998
+bouton ● «  录音 » [désactivé, coupé] @ 172,1092
+bouton « 声音文件 » [désactivé, coupé] @ 444,1092
+icône (dossier ouvert) « 歌曲 » @ 48,1151
+icône ↶ « 撤销 » [désactivé] @ 152,1151
+icône ↷ « 重做 » [désactivé] @ 249,1151
+bouton ■ « 歌曲 » @ 347,1151
+texte « 96 速度 » @ 451,1151
+icône (trois points reliés) « 分享 » @ 554,1151
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » [sélectionné] @ 181,1251
+onglet (curseurs) « 混音 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 387,1341
+texte « ✎  记一笔 » @ 483,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 175,1341

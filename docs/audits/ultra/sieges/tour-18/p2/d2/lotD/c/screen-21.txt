@@ -1,0 +1,39 @@
+Écran 21 (1920x1200)
+dessin @ 960,36
+texte « Som de Stabs » @ 613,108
+texte « Fechar » @ 1362,108
+texte « Toque num som: ele substitui o desta faixa na música inteira. » @ 781,172
+icône ← @ 540,237
+texte « Leads » @ 996,237
+bouton (éclair) (dents de scie) « Lead Serra · sustentado » @ 729,333
+icône ☆ @ 906,333
+bouton (éclair) (créneaux) « Lead quadrado Quadrada · sustentado » @ 1191,333
+icône ☆ @ 1368,333
+bouton (éclair) (dents de scie) « Lead acid Serra · sustentado » @ 729,441
+icône ☆ @ 906,441
+bouton (éclair) (dents de scie) « Supersaw Serra · 7 vozes · sustentado » @ 1191,441
+icône ☆ @ 1368,441
+bouton (éclair) (dents de scie) « Lead trance Serra · 4 vozes · sustentado » @ 729,549
+icône ☆ @ 906,549
+bouton (éclair) (dents de scie) « Hoover Serra · 7 vozes · sustentado » @ 1191,549
+icône ☆ @ 1368,549
+bouton (dé) « Aleatório » @ 729,645
+bouton ★ « Guardar este som » @ 1191,645
+texte « “Guardar este som” o salva nos seus favoritos, para todos os seus projetos. » @ 846,706
+titre « INSTRUMENTOS REAIS » @ 638,747
+texte « Gravados nota por nota. Para baixar uma vez só (Wi-Fi recomendado); enquanto isso, a faixa toca um som de synth. » @ 960,798
+bouton (touches de piano) « Piano de cauda Para baixar: 11 MB » @ 729,885
+icône ▶ @ 906,885
+bouton (touches de piano) « Piano de concerto Para baixar: 16 MB » @ 1191,885
+icône ▶ @ 1368,885
+bouton (vagues) « Cordas Para baixar: 9 MB » @ 729,993
+icône ▶ @ 906,993
+bouton (vagues) « Cordas pizzicato Para baixar: 2 MB » @ 1191,993
+icône ▶ @ 1368,993
+bouton (mégaphone) « Metais Para baixar: 6 MB » @ 729,1101
+icône ▶ @ 906,1101
+bouton (souffle) « Madeiras Para baixar: 7 MB » @ 1191,1101
+icône ▶ @ 1368,1101
+bouton ♪ « Harpa Para baixar: 4 MB » [coupé] @ 729,1180
+icône ▶ [coupé] @ 906,1189
+bouton (barres de son) « Baixo 808 Desliza de uma nota para outra, nada para baixar » [coupé] @ 1191,1180

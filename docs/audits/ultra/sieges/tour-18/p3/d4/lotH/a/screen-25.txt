@@ -1,0 +1,36 @@
+Écran 25 (1200x540)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 249,42
+bouton « プロ » @ 527,42
+bouton « A · イントロ » ▾ @ 652,42
+icône ↶ @ 777,42
+icône ↷ [désactivé] @ 849,42
+icône ● @ 921,42
+bouton ■ « このパート » @ 996,42
+bouton ■ « 曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 185  BPM » @ 73,114
+icône (flèches en boucle) « イントロ ループ中 小節 1/1 » [désactivé] @ 238,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « 構成 » @ 60,180
+onglet (touches de piano) « サウンド » [sélectionné] @ 60,240
+onglet (curseurs) « ミックス » @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « その他 » ⋮ [coupé] @ 60,396
+onglet « ドラム 16パッド » @ 199,180
+onglet « Acid 303 アシッドループ » @ 368,180
+onglet « ボーカル マイク » [sélectionné] @ 541,180
+onglet « リミックス 分離 » @ 700,180
+bouton « シンセ » @ 844,180
+bouton + «  トラック » @ 1003,180
+onglet « オーディオトラック » [sélectionné] @ 250,252
+onglet « リミックス » @ 444,252
+onglet « チューナー » @ 597,252
+onglet « 生成 » @ 741,252
+titre « オーディオトラック » @ 294,351
+bouton « ? » @ 405,351
+texte « 声やギター、ハンドクラップ…を音楽に重ねて録音。サウンドファイルの追加もできます。 パートに録ったテイクはそのパートが来るたびに1回再生、曲全体に録ったテイクは最初から最後まで再生されます。 » [coupé] @ 660,396
+bouton (boussole) « ガイド  · 長さと8小節のグリッド 6 % » ⌃ [état « 折りたたみ »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  メモ » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « フィードバックモード » @ 468,510

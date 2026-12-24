@@ -1,0 +1,45 @@
+Écran 16 (616x1371)
+icône (dossier ouvert) ✓ « Jersey club تم الحفظ » @ 419,42
+bouton « بسيط » @ 192,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône (flèches en boucle) « مقدمة تكرار المازورة 2/8 » ▾ @ 372,126
+bouton « 140  السرعة » @ 541,126
+bouton « ? » @ 45,126
+titre « مساراتي » @ 521,228
+texte « المس اسم مسار لتغيير صوته؛ ▶ للاستماع إليه منفردًا. » @ 388,274
+bouton « الطبول تغيير الصوت » › @ 408,345
+bouton ■ « إيقاف » [sélectionné] @ 178,345
+icône (curseurs) @ 78,345
+bouton « اللحن تغيير الصوت » › @ 434,455
+bouton ▶ « اسمعه وحده » @ 204,455
+icône (curseurs) @ 78,455
+bouton « لحن مضاد تغيير الصوت » › @ 434,565
+bouton ▶ « اسمعه وحده » @ 204,565
+icône (curseurs) @ 78,565
+bouton « نسيج تغيير الصوت » › @ 434,675
+bouton ▶ « اسمعه وحده » @ 204,675
+icône (curseurs) @ 78,675
+bouton « Riser تغيير الصوت » › @ 434,785
+bouton ▶ « اسمعه وحده » @ 204,785
+icône (curseurs) @ 78,785
+bouton « الغناء تغيير الصوت » › @ 434,895
+bouton ▶ « اسمعه وحده » @ 204,895
+icône (curseurs) @ 78,895
+titre « الأغنية » @ 506,1023
+bouton « ? » @ 460,1023
+bouton (boussole) « المرشد  · تغيير صوت 26 % » ⌃ [état « مطويّ »] @ 308,1079
+bouton ■ « الأغنية » @ 314,1153
+icône ↶ « تراجع » [désactivé] @ 539,1153
+image ↷ @ 427,1139
+texte « 140 السرعة » @ 195,1153
+icône ⋮ « المزيد » @ 77,1153
+onglet (lignes et note) « أغنيتي » [sélectionné] @ 559,1251
+onglet (quatre carrés) « الإيقاع » @ 434,1251
+onglet (touches de piano) « لوحة المفاتيح » @ 309,1251
+onglet (curseurs) « المكس » @ 183,1251
+onglet (trois points reliés) « مشاركة » @ 57,1251
+texte « ●  REC » @ 228,1341
+texte « ✎  دوّن » @ 132,1341
+texte « ⋯ » @ 48,1341
+texte « وضع الملاحظات » @ 440,1341

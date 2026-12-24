@@ -1,0 +1,41 @@
+Écran 83 (540x1170)
+icône ✓ « Boom bap Sauvegardé » @ 274,54
+bouton « Pro » @ 489,54
+icône (dossier ouvert) @ 151,150
+bouton « A » ▾ @ 333,150
+icône ● @ 408,150
+bouton ▶ « cette partie » @ 487,150
+bouton « 92 BPM » @ 61,252
+texte « Intro mes. 1/64 » @ 226,252
+bouton (flèches en boucle) [état « désactivé »] @ 414,252
+bouton « ? » @ 495,252
+onglet « Batterie 16 pads » @ 114,370
+onglet « Voix 1 piste » [sélectionné] @ 317,370
+onglet « Ma chanson préférée Chanson » [coupé] @ 468,370
+image → @ 529,371
+icône ← «  Mon morceau » @ 168,468
+onglet « Pistes audio » [sélectionné] @ 150,561
+onglet « Remix » @ 369,561
+onglet « Accordeur » [coupé] @ 495,561
+image › @ 525,562
+texte « Partie : A · Intro » @ 167,649
+texte « Voix · Bout 10 » @ 206,743
+bouton « ? » @ 383,743
+icône ⋮ @ 462,743
+bouton ● «  Nouvelle prise » [coupé] @ 270,805
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 31 % » ⌃ [état « replié »] @ 270,855
+bouton ▶ « le morceau » @ 338,941
+texte « 92 Tempo » @ 428,940
+icône ↶ « Annuler » @ 209,941
+icône ↷ « Rétablir » [désactivé] @ 267,941
+icône (trois points reliés) « Partager » @ 505,941
+icône (dossier ouvert) « Morceaux » @ 90,940
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

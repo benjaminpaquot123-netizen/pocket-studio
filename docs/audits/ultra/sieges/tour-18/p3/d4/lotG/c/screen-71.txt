@@ -1,0 +1,25 @@
+Écran 71 (588x1278)
+dessin @ 294,36
+texte « Souffle montant » @ 217,139
+texte « Fermer » @ 478,139
+bouton « Pour : Souffle montant » [coupé, sélectionné] @ 262,221
+bouton ★ « Favoris » [coupé] @ 537,221
+texte « Style : » @ 80,283
+bouton « Acide » @ 225,283
+bouton « Techno » @ 409,283
+bouton « DnB » [coupé] @ 539,283
+bouton « Lead qui crie » @ 171,367
+bouton « Large et vivant » @ 190,439
+bouton « Dub profond » @ 167,511
+bouton « Rêve » @ 391,511
+bouton « Distorsion » @ 145,583
+bouton « Lointain » @ 377,583
+bouton « Sans effet » @ 145,655
+texte « Touche une ambiance pour l'essayer : tu peux toujours revenir avec Annuler. » @ 294,781
+texte « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » @ 294,949
+bouton « ? » @ 396,1069
+texte « Pad XY, haut-bas : » @ 190,1070
+bouton « Espace » [sélectionné] @ 118,1148
+bouton « Saleté » @ 305,1148
+bouton « Mouvement » [coupé] @ 481,1148
+texte « ↑ Lointain » @ 294,1220

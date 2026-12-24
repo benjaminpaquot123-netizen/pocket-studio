@@ -1,0 +1,50 @@
+Écran 51 (588x1278)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop » @ 413,42
+bouton « بسيط » @ 201,42
+icône ● @ 119,42
+bouton ■ « هذا الجزء » @ 46,42
+bouton « 84 السرعة » @ 539,126
+icône (flèches en boucle) « مقطع تكرار المازورة 6/8 » ▾ @ 401,126
+bouton (flèches en boucle) [allumé, état « يعمل »] @ 126,126
+bouton « ? » @ 45,126
+icône ▶ [coupé] @ 510,175
+texte « C · لازمة 8 مازورات  ·  عرض القطع (2) » [coupé] @ 330,192
+icône ⌄ [coupé] @ 150,169
+icône ⋮ [coupé] @ 78,169
+texte « B · مقطع 8 مازورات  ·  عرض القطع (2) » @ 330,303
+icône ▶ @ 510,303
+icône ⌄ @ 150,303
+icône ⋮ @ 78,303
+texte « C · لازمة 8 مازورات  ·  عرض القطع (3) » @ 330,465
+icône ▶ @ 510,465
+icône ⌄ @ 150,465
+icône ⋮ @ 78,465
+texte « B · مقطع 16 مازورة  ·  عرض القطع (3) » @ 330,627
+icône ▶ @ 510,627
+icône ⌄ @ 150,627
+icône ⋮ @ 78,627
+texte « C · لازمة 8 مازورات  ·  عرض القطع (3) » @ 330,789
+icône ▶ @ 510,789
+icône ⌄ @ 150,789
+icône ⋮ @ 78,789
+texte « H · النهاية 4 مازورات » [coupé] @ 396,903
+icône ▶ [coupé] @ 510,907
+icône − [désactivé, coupé] @ 282,913
+icône + [coupé] @ 150,913
+icône ⋮ [coupé] @ 78,913
+texte « × 1 » [coupé] @ 216,920
+bouton (boussole) « المرشد  · الطبل الكبير («البوم») 38 % » ⌃ [état « مطويّ »] @ 294,966
+bouton ▶ « الأغنية » @ 300,1044
+texte « 84 السرعة » @ 186,1044
+icône ↶ « تراجع » @ 516,1044
+icône ↷ « إعادة » @ 408,1044
+icône ⋮ « المزيد » @ 72,1044
+onglet (lignes et note) « أغنيتي » [sélectionné] @ 534,1152
+onglet (quatre carrés) « الإيقاع » @ 414,1152
+onglet (touches de piano) « لوحة المفاتيح » @ 294,1152
+onglet (curseurs) « المكس » @ 174,1152
+onglet (trois points reliés) « مشاركة » @ 54,1152
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

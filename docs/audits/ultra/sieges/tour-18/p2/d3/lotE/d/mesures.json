@@ -1,0 +1,48 @@
+{
+  "siege": "d",
+  "niveau": "4",
+  "options": {
+    "lang": "fr",
+    "device": "phone",
+    "font": "100",
+    "mode": "pro",
+    "theme": "daltonien",
+    "gestes.max": "120",
+    "mission": "exports",
+    "timeout.minutes": "30",
+    "niveau": "4"
+  },
+  "mesures": {
+    "gestes": 90,
+    "images": 3,
+    "gestes_premier_son": 7,
+    "gestes_premier_partage": 36,
+    "touchers_a_vide": 19,
+    "touchers_desactives": 0,
+    "retours": 0,
+    "retours_immediats": 0,
+    "ecrans": 97,
+    "ecrans_revisites": 15,
+    "defilements_sans_toucher": 3,
+    "appels_aide": 2,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 86,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 0.5,
+      "simule": 2.4,
+      "jvm": 293.0,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "exports",
+  "resultat": "partielle",
+  "pourquoi": "manque : Spotify (−14,0 LUFS ±1, crête ≤ −1 dBTP) — Jump-up-DnB-boucle-club-20261224-052046.wav −8,7 LUFS, crête −1,2 dBTP; Jump-up-DnB-boucle-club-20261224-052151.wav −8,7 LUFS, crête −1,2 dBTP; Jump-up-DnB-boucle-club-20261224-052227.wav −8,8 LUFS, crête −1,2 dBTP; Jump-up-DnB-boucle-club-20261224-052257.wav −8,8 LUFS, crête −1,2 dBTP; Jump-up-DnB-morceau-streaming-20261224-051849.m4a −14,1 LUFS, crête −0,4 dBTP"
+}

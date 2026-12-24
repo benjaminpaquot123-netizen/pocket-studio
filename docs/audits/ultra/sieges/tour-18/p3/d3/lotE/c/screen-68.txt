@@ -1,0 +1,39 @@
+Écran 68 (540x1170)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+bouton « Simple » @ 320,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 495,114
+titre « MES PISTES » @ 128,204
+texte « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » @ 270,261
+bouton « Batterie Changer le son » › @ 195,342
+bouton ▶ @ 387,342
+icône (curseurs) @ 462,342
+bouton « Synthé Changer le son » › @ 195,452
+bouton ▶ @ 387,452
+icône (curseurs) @ 462,452
+bouton « Ma mélodie Changer le son » › @ 195,562
+bouton ▶ @ 387,562
+icône (curseurs) @ 462,562
+bouton « Voix Ouvrir la piste » › @ 195,672
+bouton ▶ @ 387,672
+icône (curseurs) @ 462,672
+titre « LE MORCEAU » @ 154,801
+bouton « ? » @ 245,801
+texte « La ligne du temps met tes parties dans l'ordre, chacune avec sa durée en mesures. Ajoute-les dans l'ordre. » [coupé] @ 270,840
+bouton (boussole) « Guide  · Fais une deuxième partie 23 % » ⌃ [état « replié »] @ 270,882
+icône ↶ « Annuler » @ 61,954
+image ↷ @ 159,944
+bouton ▶ « le morceau » @ 264,954
+texte « 120 Tempo » @ 375,954
+icône ⋮ « Plus » @ 479,954
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

@@ -1,0 +1,28 @@
+Écran 52 (1920x1200)
+texte « Yang bergerak di Synth » @ 732,232
+texte « Semua yang memengaruhi suara: efek, send, kurva yang bergerak. “Edit” membawamu ke tempat pengaturannya. » @ 960,307
+bouton « Seluruh lagu » [sélectionné] @ 620,385
+bouton « A » @ 755,385
+bouton « B » @ 836,385
+bouton « C » @ 917,385
+bouton « D » @ 998,385
+bouton « E » @ 1079,385
+bouton « F » @ 1160,385
+bouton « G » @ 1241,385
+bouton « H » @ 1322,385
+texte « Lihat semua trek » @ 634,472
+texte « Synth » @ 932,541
+texte « 2 kurva » @ 1352,541
+image (courbe) @ 561,619
+texte « Bergerak: Filter Cutoff » @ 714,592
+bouton « Edit » @ 1326,619
+texte « Membuka (cerah) atau menutup (redam) suara: sweep filter. Di tiap putaran loop. Naik dari 16 % ke 97 %. » @ 923,637
+image (courbe) @ 561,733
+texte « Bergerak: Filter Resonance » @ 741,706
+bouton « Edit » @ 1326,733
+texte « Satu pengaturan efek. Di tiap putaran loop. Naik sampai 90 % lalu turun lagi. » @ 923,751
+image (étincelles) @ 561,838
+texte « Filter » @ 617,825
+bouton « Edit » @ 1326,838
+texte « Efek pada suara, sesuai urutan rantai. » @ 759,856
+texte « Tutup » @ 1340,955

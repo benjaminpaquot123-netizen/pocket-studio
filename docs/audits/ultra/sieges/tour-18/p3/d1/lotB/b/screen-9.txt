@@ -1,0 +1,61 @@
+Écran 9 (900x1509)
+icône (dossier ouvert) ✓ « Ma chanson préférée تم الحفظ » @ 636,42
+bouton « محترف » @ 339,42
+icône ↶ [désactivé] @ 261,42
+icône ↷ [désactivé] @ 189,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+bouton « 120  BPM » @ 827,126
+icône « A المازورة 1/20 » ▾ @ 672,126
+bouton (flèches en boucle) « تكرار » [état « متوقف »] @ 141,126
+bouton « ? » @ 45,126
+onglet « الطبول 16 باد » @ 835,207
+onglet « الغناء الميكروفون » @ 708,207
+onglet « Ma chanson préférée أغنية » [sélectionné] @ 515,207
+bouton « سينث » @ 340,207
+bouton + «  المسار » @ 208,207
+onglet « المسارات الصوتية » @ 793,282
+onglet « ريمكس » [sélectionné] @ 630,282
+onglet « الموالِف » @ 495,282
+onglet « توليد » @ 360,282
+texte « لوحة المسارات » @ 738,359
+icône ← @ 846,372
+texte « عرض الكل » [désactivé] @ 209,372
+bouton « مغناطيس » [sélectionné] @ 80,372
+texte « Ma chanson préférée · 120 BPM » @ 660,393
+dessin [coupé] @ 450,452
+texte « الطبول » [coupé] @ 115,436
+dessin @ 450,534
+texte « باص » @ 105,524
+dessin @ 450,624
+texte « الباقي » @ 111,614
+dessin @ 450,714
+texte « الغناء » @ 108,704
+bouton ▶ «  استمع » @ 123,851
+texte « الباقي · 0:08.0 → 0:10.0 » @ 537,851
+texte « تلاشٍ » @ 838,935
+bouton « قصير » [sélectionné] @ 763,935
+bouton « متوسط » @ 653,935
+bouton « لا شيء » @ 536,935
+bouton « على باد » @ 813,1019
+bouton « في الأغنية » @ 703,1019
+bouton « إلى المباشر » @ 578,1019
+bouton « اختر الباد » @ 457,1019
+bouton « آلة » @ 352,1019
+bouton ✂ «  قطّع الأغنية » @ 450,1103
+bouton (boussole) « المرشد  · ضع إيقاعًا 5 % » ⌃ [état « مطويّ »] @ 450,1217
+icône (dossier ouvert) « الأغاني » @ 852,1291
+icône ↶ « تراجع » [désactivé] @ 701,1291
+icône ↷ « إعادة » [désactivé] @ 556,1291
+bouton ▶ « الأغنية » @ 411,1291
+texte « 120 السرعة » @ 260,1291
+icône (trois points reliés) « مشاركة » @ 109,1291
+onglet (ligne brisée et points) « البنية » @ 814,1389
+onglet (touches de piano) « الأصوات » [sélectionné] @ 631,1389
+onglet (curseurs) « المكس » @ 449,1389
+onglet (neuf points) « المباشر » @ 267,1389
+onglet ⋮ « المزيد » @ 85,1389
+texte « ●  REC » @ 228,1479
+texte « ✎  دوّن » @ 132,1479
+texte « ⋯ » @ 48,1479
+texte « وضع الملاحظات » @ 582,1479

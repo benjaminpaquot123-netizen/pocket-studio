@@ -1,0 +1,41 @@
+Écran 9 (540x1170)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+bouton « Simple » @ 320,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 116  Tempo » @ 83,114
+bouton « ? » @ 495,114
+texte « Mix » @ 48,178
+bouton « ? » @ 239,177
+texte «  · Mon projet 1 » @ 148,178
+bouton « ▶ Partie en boucle » @ 137,244
+bouton « ? » @ 278,244
+bouton « ↺ Tout remettre à normal » @ 172,325
+texte « À toi : monte ce qui doit s'entendre, baisse ce qui gêne. Touche ▶ pour écouter une piste seule. » @ 273,430
+bouton « Batterie ▸ » [état « fermé »] @ 84,538
+curseur [coupé, état « Normal », à 80 %, poignée @ 100,596] @ 84,596
+texte « Acid 303 » @ 216,538
+curseur [coupé, état « Normal », à 80 %, poignée @ 232,596] @ 216,596
+texte « Accords » @ 339,538
+curseur [coupé, état « Normal », à 80 %, poignée @ 355,596] @ 339,596
+texte « Basse » [coupé] @ 453,538
+curseur [coupé, état « Normal », à 80 %, poignée @ 449,596] @ 444,596
+bouton « ↓ La suite » @ 439,657
+texte « La mélodie Chapitre 7/15 · Étape 2/4 · 2/2 · Facile » @ 183,765
+icône (liste) « Chapitres » @ 396,765
+icône ⌃ @ 483,765
+icône « À toi : touche les 5 notes en pointillé de la mesure 1. Lire » ⌃ @ 270,870
+icône ↶ « Annuler » @ 61,954
+image ↷ @ 159,944
+bouton ▶ « le morceau » @ 264,954
+texte « 116 Tempo » @ 375,954
+icône ⋮ « Plus » @ 479,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » [sélectionné] @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

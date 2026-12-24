@@ -1,0 +1,14 @@
+Écran 18 (616x1371)
+bouton (étincelles) → « Nueva canción Un estilo con un toque, o “Hazme un tema”. » [coupé] @ 308,19
+bouton (dossier ouvert) « Mis proyectos Abrir otra canción, copiarla o renombrarla. » → @ 308,133
+bouton (quatre vagues) « Remix Separación de pistas: batería, bajo, voz y el resto. » → @ 308,298
+bouton (grille de pads) « Pad Live NUEVO Pads listos para tocar, tus sonidos, efectos live. Suena enseguida. » → @ 308,463
+bouton ★ ★ ★ « Retos Escucha un ritmo, repítelo en los pads: gana estrellas. » → @ 308,628
+bouton (micro) « Grabar mi voz o mi guitarra El micro graba sobre tu música, justo a ritmo. » → @ 308,814
+bouton (chapeau de diplômé) « Aprender Haces todo el tema tú mismo, paso a paso: yo te explico y lo compruebo. » → @ 308,1015
+icône (drapeau) « Mi primera canción, con la Guía » @ 308,1161
+icône (casque) « Escuchar una demo » @ 308,1233
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

@@ -1,0 +1,54 @@
+Écran 32 (1035x1243)
+icône (dossier ouvert) ✓ « Mon projet 1 » @ 280,42
+bouton « Pro » @ 594,42
+bouton « A » ▾ @ 679,42
+icône ↶ @ 759,42
+icône ↷ [désactivé] @ 831,42
+icône ● @ 903,42
+bouton ▶ « cette partie » @ 982,42
+bouton « 174  BPM » @ 114,144
+bouton « ? » @ 990,144
+onglet « Batterie 16 pads » [coupé] @ 84,262
+onglet « Voix Micro » @ 239,262
+onglet « Remix Séparer » @ 435,262
+bouton « Basse neuro » ⋮ @ 709,262
+icône ♪ « Son » @ 946,262
+image ← @ 10,263
+image → @ 1024,263
+texte « Partie : A » @ 106,354
+icône (poubelle et traits) «  Vider » [désactivé] @ 929,446
+bouton « Clavier » [sélectionné] @ 109,446
+bouton « Notes » @ 291,446
+bouton ● «  Enregistrer ma mélodie » @ 221,569
+bouton (horloge et flèche) «  Garder ce que je viens de jouer » [désactivé] @ 740,569
+icône (chronomètre) «  1 » @ 480,569
+bouton « ? » @ 986,569
+titre « CLAVIER » @ 182,712
+bouton « ? » @ 292,712
+icône − @ 716,712
+icône + @ 957,712
+texte « Octave 3 » @ 836,712
+bouton « Accords » @ 146,796
+bouton « Pads d'accords » @ 430,796
+bouton « 2 octaves » [coupé, sélectionné] @ 159,870
+bouton « 1 octave » [coupé] @ 388,870
+bouton « Gamme » [coupé] @ 597,870
+bouton (boussole) « Guide  · La durée et la grille de 8 mesures 6 % » ⌃ [état « replié »] @ 517,924
+icône ▶ « le morceau » @ 601,1012
+texte « 174 Tempo » @ 779,1011
+icône ↶ « Annuler » @ 268,1011
+icône ↷ « Rétablir » [désactivé] @ 421,1011
+icône (trois points reliés) « Partager » @ 936,1011
+icône (dossier ouvert) « Morceaux » @ 90,1011
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sons » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Plus » @ 936,1123
+bouton ✓ @ 268,62
+texte « Nouveau son : Basse neuro » @ 197,62
+texte « Annuler » @ 418,62
+texte « ●  REC » @ 761,1213
+texte « ✎  Noter » @ 884,1213
+texte « ⋯ » @ 987,1213
+texte « Mode retours » @ 359,1213

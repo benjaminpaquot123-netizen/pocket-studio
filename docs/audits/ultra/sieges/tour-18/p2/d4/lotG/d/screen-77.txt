@@ -1,0 +1,32 @@
+Écran 77 (540x1170)
+icône (dossier ouvert) ✓ @ 146,42
+bouton « Pro » @ 326,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 120 BPM » @ 61,144
+bouton « ? » @ 495,144
+onglet « Linea del tempo » @ 124,246
+onglet « Parti » [sélectionné] @ 262,246
+texte « Voce » @ 330,316
+texte « Tracce audio » @ 134,316
+titre « IL BRANO » @ 192,428
+bouton « ? » @ 311,428
+texte « La timeline mette le tue parti in ordine, ognuna con la sua durata in battute. Aggiungili in ordine. » @ 270,601
+texte « Aggiungi: » @ 129,771
+bouton « + A » [coupé] @ 111,818
+bouton (boussole) « Guida  · Fai una seconda parte 26 % » ⌃ [état « chiuso »] @ 270,855
+bouton ▶ « il brano » @ 313,941
+texte « 120 Tempo » @ 403,940
+icône ↶ « Annulla » @ 146,941
+icône ↷ « Ripristina » @ 229,941
+icône (trois points reliés) « Condividi » @ 492,941
+icône (dossier ouvert) « Brani » @ 52,940
+onglet (ligne brisée et points) « Struttura » [sélectionné] @ 49,1050
+onglet (touches de piano) « Suoni » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Altro » @ 491,1050
+texte « ●  REC » @ 242,1140
+texte « ✎  Annota » @ 377,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 99,1140

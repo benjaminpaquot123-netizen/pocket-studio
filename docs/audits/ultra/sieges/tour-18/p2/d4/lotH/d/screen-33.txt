@@ -1,0 +1,39 @@
+Écran 33 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 243,55
+bouton « Simple » @ 540,55
+icône ↷ @ 653,55
+icône ● @ 747,55
+bouton ■ « this part » @ 841,55
+bouton « 120  Tempo » @ 107,148
+icône (flèches en boucle) « A looping bar 1/1 » [désactivé] @ 326,148
+bouton « ? » @ 841,148
+titre « MY TRACKS » @ 162,264
+texte « Tap a track's name to change its sound; ▶ to hear it alone. » @ 405,322
+bouton « Drums Change the sound » › @ 276,410
+bouton ▶ « Hear alone » @ 625,411
+icône (curseurs) @ 799,411
+bouton « Synth Change the sound » › @ 276,553
+bouton ▶ « Hear alone » @ 625,554
+icône (curseurs) @ 799,554
+titre « THE SONG » @ 179,720
+bouton « ? » @ 277,720
+texte « The timeline puts your parts in order, each with its length in bars. Add them in order. » @ 450,800
+texte « Add: » @ 84,871
+bouton « + A » @ 124,954
+bouton « + New part (copy of A) » @ 406,954
+bouton « + New empty part » [coupé] @ 221,1050
+bouton (boussole) « Guide  · Add a bass 23 % » ⌃ [état « folded »] @ 450,1134
+icône ↶ « Undo » @ 116,1228
+icône ↷ « Redo » @ 279,1228
+bouton ■ « the song » @ 442,1228
+texte « 120 Tempo » @ 612,1228
+icône ⋮ « More » @ 783,1228
+onglet (lignes et note) « My song » [sélectionné] @ 84,1353
+onglet (quatre carrés) « Rhythm » @ 267,1353
+onglet (touches de piano) « Keyboard » @ 450,1353
+onglet (curseurs) « Mix » @ 633,1353
+onglet (trois points reliés) « Share » @ 816,1353
+texte « ●  REC » @ 602,1470
+texte « ✎  Note » @ 727,1470
+texte « ⋯ » @ 837,1470
+texte « Feedback mode » @ 278,1470

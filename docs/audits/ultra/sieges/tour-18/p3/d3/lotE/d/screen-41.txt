@@ -1,0 +1,7 @@
+Écran 41 (1200x540)
+texte « Trocar o som » @ 282,90
+texte « Renomear » @ 282,162
+texte « Cor » @ 282,234
+texte « Duplicar » @ 282,306
+texte « Limpar na parte A » @ 282,378
+texte « Excluir (dá para desfazer) » @ 282,450

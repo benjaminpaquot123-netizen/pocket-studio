@@ -1,0 +1,9 @@
+Écran 108 (1200x540)
+dessin @ 600,36
+texte « Dźwięk: Bas » @ 241,108
+texte « Zamknij » @ 996,108
+texte « Dotknij dźwięku: zastąpi dźwięk tej ścieżki w całym utworze. » @ 423,172
+champ (loupe) « Szukaj dźwięku (syrena…) » contenu «  » @ 600,243
+bouton (vagues) « Basy 16 dźwięków » › @ 600,340
+bouton (éclair) « Leady 6 dźwięków » › @ 600,439
+bouton (nuage) « Pady 4 dźwięki » › [coupé] @ 600,517

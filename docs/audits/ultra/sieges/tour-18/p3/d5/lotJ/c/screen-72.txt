@@ -1,0 +1,17 @@
+Écran 72 (1200x540)
+dessin @ 600,36
+bouton (haut-parleur et une onde) « 淡出 » [coupé] @ 369,93
+bouton (drapeau) « 加一个结尾 » [coupé] @ 831,93
+bouton + « 添加主歌 » @ 369,171
+texte « 能量：3 » @ 195,248
+bouton « 1 · Pad » @ 212,320
+bouton « 2 · + 贝斯 » @ 375,320
+bouton « 3 · + 鼓 » [sélectionné] @ 544,320
+bouton « 4 · 全开 » @ 700,320
+texte « 长度 » @ 172,391
+champ « 小节 » contenu « 48 » @ 484,482
+icône ✕ @ 531,490
+icône − @ 180,482
+icône + @ 261,482
+texte « ×2 » @ 349,482
+texte « 好 » [désactivé] @ 619,482

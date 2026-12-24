@@ -1,0 +1,24 @@
+Écran 23 (588x1278)
+dessin @ 294,36
+texte « Son de : Voix » @ 139,108
+texte « Fermer » @ 496,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 294,195
+icône ← @ 60,282
+texte « Mélodies » @ 330,282
+bouton (éclair) (dents de scie) « Mélodie Brillant · tenu » @ 294,378
+icône ☆ @ 516,378
+bouton (éclair) (créneaux) « Mélodie carrée Creux · tenu » @ 294,486
+icône ☆ @ 516,486
+bouton (éclair) (dents de scie) « Mélodie acide Brillant · tenu » @ 294,594
+icône ☆ @ 516,594
+bouton (éclair) (dents de scie) « Supersaw Brillant · épais » @ 294,702
+icône ☆ @ 516,702
+bouton (éclair) (dents de scie) « Mélodie trance Brillant · épais » @ 294,810
+icône ☆ @ 516,810
+bouton (éclair) (dents de scie) « Hoover Brillant · épais » @ 294,918
+icône ☆ @ 516,918
+bouton (dé) « Au hasard » @ 156,1031
+bouton ★ « Garder ce son » @ 432,1031
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 294,1132
+titre « INSTRUMENTS RÉELS » @ 180,1199
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » [coupé] @ 294,1252

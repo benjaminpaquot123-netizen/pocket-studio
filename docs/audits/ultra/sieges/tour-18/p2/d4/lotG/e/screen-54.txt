@@ -1,0 +1,59 @@
+Écran 54 (1035x1243)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 » @ 403,42
+bouton « 간단 » @ 840,42
+icône ● @ 918,42
+bouton ■ « 이 파트 » @ 990,42
+bouton « 120  템포 » @ 78,123
+icône (flèches en boucle) « A 루프 중 2/2마디 » [désactivé] @ 249,123
+bouton « ? » @ 990,123
+bouton « ■ 정지 » [sélectionné] @ 430,210
+bouton « ↺ 모두 보통으로 되돌리기 » @ 759,210
+texte « 믹스 » @ 52,210
+texte «  · 내 프로젝트 1 » @ 176,210
+bouton « ? » @ 288,210
+bouton « ? » @ 547,210
+texte « 직접 해 보세요: 들려야 할 소리는 올리고, 방해되는 소리는 내리세요. ▶를 누르면 트랙 하나만 들을 수 있어요. » @ 520,311
+texte « 드럼 » @ 75,421
+curseur [état « 보통 », à 80 %, poignée @ 75,521] @ 75,604
+texte « 보통 » @ 75,768
+bouton (haut-parleur et ondes) [coupé, allumé, état « 켜짐 »] @ 49,804
+bouton ▶ [coupé] @ 100,804
+texte « Acid 303 » @ 198,421
+curseur [état « 보통 », à 80 %, poignée @ 198,521] @ 198,604
+texte « 보통 » @ 198,768
+bouton (haut-parleur et ondes) [coupé, allumé, état « 켜짐 »] @ 172,804
+bouton ▶ [coupé] @ 223,804
+texte « 신스 » @ 321,421
+curseur [état « 보통 », à 80 %, poignée @ 321,521] @ 321,604
+texte « 보통 » @ 321,768
+bouton (haut-parleur et ondes) [coupé, allumé, état « 켜짐 »] @ 295,804
+bouton ▶ [coupé] @ 346,804
+texte « 베이스 » @ 444,421
+curseur [état « 보통 », à 80 %, poignée @ 444,521] @ 444,604
+texte « 보통 » @ 444,768
+bouton (haut-parleur et ondes) [coupé, allumé, état « 켜짐 »] @ 418,804
+bouton ▶ [coupé] @ 469,804
+texte « 코드 » @ 567,421
+curseur [état « 보통 », à 80 %, poignée @ 567,521] @ 567,604
+texte « 보통 » @ 567,768
+bouton (haut-parleur et ondes) [coupé, allumé, état « 켜짐 »] @ 541,804
+bouton ▶ [coupé] @ 592,804
+texte « 출력 » @ 702,421
+curseur [état « −6 », à 60 %, poignée @ 702,576] @ 702,604
+texte « 좋음 » @ 702,781
+bouton « ↓ 아래에 더 있어요 » @ 871,857
+bouton (boussole) « 가이드  · 비트 넣기 17 % » ⌃ [état « 접힘 »] @ 517,947
+icône ↶ « 실행 취소 » @ 148,1023
+image ↷ @ 337,1007
+bouton ■ « 곡 » @ 521,1023
+texte « 120 템포 » @ 707,1023
+icône ⋮ « 더보기 » @ 892,1023
+onglet (lignes et note) « 내 곡 » @ 99,1123
+onglet (quatre carrés) « 리듬 » @ 309,1123
+onglet (touches de piano) « 건반 » @ 518,1123
+onglet (curseurs) « 믹스 » [sélectionné] @ 727,1123
+onglet (trois points reliés) « 공유 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

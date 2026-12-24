@@ -1,0 +1,114 @@
+Écran 63 (1920x1200)
+icône (dossier ouvert) ✓ « Techno Salvo » @ 699,42
+texte « Pro » @ 1426,42
+icône ↶ @ 1498,42
+icône ↷ [désactivé] @ 1570,42
+icône ● @ 1642,42
+bouton ▶ « esta parte » @ 1716,42
+bouton ■ « a música » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 132  BPM » @ 73,114
+icône « Drop 4 comp. 130/158 » ▾ @ 249,114
+bouton (flèches en boucle) « Loop » [état « desligado »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Estrutura » @ 60,193
+onglet (touches de piano) « Sons » @ 60,280
+onglet (curseurs) « Mix » [sélectionné] @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mais » @ 60,541
+bouton « ? » @ 268,195
+icône (étincelles) «  Efeitos do pad » @ 891,196
+texte « Volumes » @ 201,196
+texte « Deslize um fader para o volume; toque no nome de uma faixa para ver os efeitos e as curvas dela. » @ 574,250
+texte « Bateria » @ 204,335
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 177,418
+bouton (casque) [état « desligado »] @ 231,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,509] @ 204,589
+texte « +0,0 » @ 204,740
+icône (étincelles) « 3 » @ 186,778
+image (courbe) @ 219,778
+texte « 1 » @ 237,778
+texte « Baixo » @ 324,335
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 297,418
+bouton (casque) [état « desligado »] @ 351,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,509] @ 324,589
+texte « +0,0 » @ 324,740
+icône (étincelles) « 4 » @ 305,778
+image (courbe) @ 338,778
+texte « 2 » @ 358,778
+texte « Hoover » @ 444,335
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 417,418
+bouton (casque) [état « desligado »] @ 471,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,509] @ 444,589
+texte « +0,0 » @ 444,740
+icône (étincelles) « 7 » @ 426,778
+image (courbe) @ 458,778
+texte « 1 » @ 476,778
+texte « Lead » @ 564,335
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 537,418
+bouton (casque) [état « desligado »] @ 591,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 564,509] @ 564,589
+texte « +0,0 » @ 564,740
+icône (étincelles) « 5 » @ 544,778
+image (courbe) @ 577,778
+texte « 2 » @ 597,778
+texte « Riser » @ 684,335
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 657,418
+bouton (casque) [état « desligado »] @ 711,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 684,509] @ 684,589
+texte « +0,0 » @ 684,740
+icône (étincelles) « 3 » @ 665,778
+image (courbe) @ 698,778
+texte « 2 » @ 718,778
+texte « Sub drop » @ 804,335
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 777,418
+bouton (casque) [état « desligado »] @ 831,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 804,509] @ 804,589
+texte « +0,0 » @ 804,740
+icône (étincelles) « 2 » @ 804,778
+texte « Remix » [coupé] @ 918,335
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 897,418
+bouton (casque) [coupé, état « desligado »] @ 945,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 922,509] @ 922,589
+texte « +0,0 » @ 924,740
+bouton › « Ver seus sons » @ 204,849
+bouton › @ 987,586
+image (courbe) @ 180,971
+texte « Curvas e efeitos » @ 307,957
+texte « 9 ajustes se mexem sozinhos. » @ 349,988
+bouton « Ver as curvas » [coupé] @ 365,1041
+bouton « O que toca » [coupé] @ 783,1041
+titre « CURVAS » @ 1388,222
+bouton « ? » @ 1205,222
+bouton ● « Gravar » @ 1801,222
+texte « Faça um ajuste se mexer sozinho: escolha-o e desenhe a curva dele (com o dedo, ou uma linha em dois toques). » @ 1465,297
+bouton + «  Automatizar um ajuste » @ 1225,372
+bouton (vagues) «  O que toca » @ 1517,372
+texte « Limpar » @ 1740,462
+texte « Riser » @ 1110,445
+icône (poubelle) @ 1842,462
+texte « Filtro Corte » @ 1109,482
+texte « Abre (brilhante) ou fecha (abafado) o som: a varredura do filtro. » @ 1573,540
+bouton (curseurs) «  Ver o ajuste » @ 1166,618
+bouton « Loop » @ 1103,699
+bouton « Por parte » @ 1234,699
+bouton « Música » [sélectionné] @ 1377,699
+bouton « 1 ponto por compasso » @ 1190,780
+bouton « 1 ponto por tempo (¼ de compasso) » [sélectionné] @ 1544,780
+texte « Um valor por tempo (¼ de compasso) na música inteira (158 compassos); ele desliza de um ponto ao outro. » @ 1465,852
+texte « Suavizar » @ 1571,924
+icône (loupe −) @ 1680,924
+icône (loupe +) @ 1780,924
+bouton (pinceau) « Desenhar » [sélectionné] @ 1139,924
+bouton (courbe) « Linha » @ 1299,924
+bouton (carré en pointillé) « Zona » @ 1436,924
+texte « ×2 » @ 1730,924
+icône ← @ 1089,1002
+icône → [désactivé] @ 1324,1002
+texte « comp. 80 a 158 » @ 1206,1002
+texte « Desenhe com o dedo; dois toques rápidos apagam um ponto. “Suavizar” acerta um traço tremido, “Desfazer” o desfaz. » [coupé] @ 1465,1057
+bouton (boussole) « Guia  · A duração e a grade de 8 compassos 31 % » ⌃ [état « recolhido »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Anotar » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Modo comentários » @ 828,1170

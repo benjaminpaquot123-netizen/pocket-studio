@@ -1,0 +1,40 @@
+Écran 77 (540x1170)
+icône (dossier ouvert) ✓ « Live 저장됨 » @ 162,42
+texte « 간단 » @ 351,42
+icône ● @ 423,42
+bouton ▶ « 이 파트 » @ 495,42
+bouton « 124  템포 » @ 69,114
+bouton « ? » @ 495,114
+bouton ← « 더보기  · 설정 » @ 270,180
+texte « 음 이름 » @ 73,233
+bouton « 도레미 » @ 95,297
+bouton « C D E » [sélectionné] @ 209,297
+titre « 터치 » @ 84,417
+texte « 진동 » @ 64,469
+bouton [allumé] @ 459,483
+texte « 패드와 길게 누르기에 가벼운 진동. » @ 175,501
+texte « Live에서 박 느끼기 » @ 138,553
+bouton @ 459,567
+texte « Live 페이지가 재생될 때 박마다 가벼운 진동. » @ 217,585
+texte « 재생 중 화면 항상 켜기 » @ 155,637
+bouton [allumé] @ 459,651
+texte « 음악이 재생되는 동안 화면이 꺼지지 않아요. » @ 212,669
+titre « 사운드 » @ 93,771
+texte « 시작할 때 심장 박동 » @ 140,819
+bouton [coupé, allumé] @ 459,834
+texte « 앱을 열 때 진동으로 두 번의 심장 박동. 휴대폰이 무음이면 아무것도 하지 않아요. » [coupé] @ 231,841
+bouton (boussole) « 가이드  · 비트 넣기 14 % » ⌃ [état « 접힘 »] @ 270,882
+icône ↶ « 실행 취소 » @ 64,954
+image ↷ @ 164,942
+bouton ▶ « 곡 » @ 264,954
+texte « 124 템포 » @ 370,954
+icône ⋮ « 더보기 » @ 476,954
+onglet (lignes et note) « 내 곡 » @ 49,1050
+onglet (quatre carrés) « 리듬 » @ 160,1050
+onglet (touches de piano) « 건반 » @ 271,1050
+onglet (curseurs) « 믹스 » @ 381,1050
+onglet (trois points reliés) « 공유 » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  메모 » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « 피드백 모드 » @ 138,1140

@@ -1,0 +1,5 @@
+Écran 62 (616x1371)
+texte « Filtre » @ 80,574
+texte « Rend le son plus sourd (fermé) ou plus brillant (ouvert). La résonance le fait siffler autour de sa fréquence. » @ 308,667
+texte « ▶ Écouter un exemple » @ 311,784
+texte « Compris » @ 517,784

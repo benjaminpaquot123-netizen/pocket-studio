@@ -1,0 +1,47 @@
+Écran 50 (616x1371)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop 2 Tersimpan » @ 199,42
+texte « Pro » @ 425,42
+icône ● @ 497,42
+bouton ■ « bagian ini » @ 570,42
+bouton « 84  BPM » @ 65,114
+icône (flèches en boucle) « Reff loop birama 4/8 » ▾ @ 233,114
+bouton (flèches en boucle) « Loop » [allumé, état « aktif »] @ 468,114
+bouton « ? » @ 571,114
+onglet « Timeline » @ 91,186
+onglet « Bagian » [sélectionné] @ 216,186
+titre « LAGUNYA » @ 136,279
+bouton « ? » @ 208,279
+texte « Sentuh bagian untuk mengatur panjangnya; ▶ memutar lagu mulai dari situ. » @ 308,340
+texte « Rencana: Intro → Reff → Verse → Reff → Verse → Reff 2 → Akhir » @ 308,409
+texte « 64 birama · 3:03 » @ 308,463
+bouton « Akor lagu A · Intro, H · Akhir F  F  Dm  F C · Reff, B · Verse, G · Reff 2 B♭  F  Dm  Gm  B♭  F  Dm  Gm E · Verse 2, F · Verse 3 B♭  F  Dm  Gm Sentuh untuk mengganti akor seluruh lagu. » @ 308,666
+icône ▶ @ 78,866
+texte « A · Intro 4 birama » @ 206,866
+icône − [désactivé] @ 334,866
+icône + @ 466,866
+icône ⋮ @ 538,866
+texte « × 1 » @ 400,866
+icône ▶ @ 78,962
+texte « C · Reff 8 birama  ·  Lihat bagian (3) » @ 272,962
+icône ⌄ @ 466,962
+icône ⋮ @ 538,962
+icône ▶ [coupé] @ 78,1031
+texte « B · Verse 16 birama  ·  Lihat bagian (3) » [coupé] @ 272,1031
+icône ⌄ [coupé] @ 466,1037
+icône ⋮ [coupé] @ 538,1037
+bouton (boussole) « Panduan  · Kick: suara, pola, di mana ia dimainkan 33 % » ⌃ [état « diciutkan »] @ 308,1083
+icône (dossier ouvert) « Lagu » @ 48,1155
+icône ↶ « Urungkan » @ 152,1155
+icône ↷ « Ulangi » @ 250,1155
+bouton ▶ « lagu » @ 348,1155
+texte « 84 Tempo » @ 451,1155
+icône (trois points reliés) « Bagikan » @ 555,1155
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 56,1251
+onglet (touches de piano) « Suara » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Lainnya » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

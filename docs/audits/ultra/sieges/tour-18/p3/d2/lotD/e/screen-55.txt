@@ -1,0 +1,56 @@
+Écran 55 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 190,42
+texte « Pro » @ 408,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+icône « G batt. 25/28 » ▾ @ 226,114
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 468,114
+bouton « ? » @ 571,114
+onglet « Linea del tempo » @ 129,186
+onglet « Parti » [sélectionné] @ 280,186
+icône ▶ [coupé] @ 78,243
+texte « F · Parte 6 4 batt. » [coupé] @ 206,243
+icône − [désactivé, coupé] @ 334,237
+texte « × 1 » @ 400,229
+icône + [coupé] @ 466,237
+icône ⋮ [coupé] @ 538,237
+icône ▶ @ 78,325
+texte « G · Parte 7 4 batt. » @ 206,325
+icône − [désactivé] @ 334,325
+icône + @ 466,325
+icône ⋮ @ 538,325
+texte « × 1 » @ 400,325
+texte « Aggiungi: » @ 88,394
+bouton « + A » @ 96,457
+bouton « + B » @ 212,457
+bouton « + C » @ 329,457
+bouton « + D » @ 446,457
+bouton « + E » @ 95,538
+bouton « + F » @ 209,538
+bouton « + G » @ 325,538
+bouton « + Nuova parte (copia di G) » @ 212,619
+bouton « + Nuova parte vuota » @ 182,700
+texte « − / + : ripetizioni. Grigi: durata fissa (consigliata o Live) o 1 sola volta. » @ 308,775
+bouton (barres de son) «   Cosa suona nel brano » @ 308,850
+titre « IMPOSTAZIONI DEL BRANO » @ 308,916
+texte « Alla fine: » @ 84,982
+bouton « fermati » @ 200,982
+bouton « ricomincia » [sélectionné] @ 349,982
+bouton « segui il brano » [coupé, sélectionné] @ 387,1044
+bouton (boussole) « Guida  · Lo stile, il tempo e la tonalità 39 % » ⌃ [état « chiuso »] @ 308,1083
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » @ 152,1155
+icône ↷ « Ripristina » [désactivé] @ 249,1155
+bouton ▶ « il brano » @ 347,1155
+texte « 140 Tempo » @ 451,1155
+icône (trois points reliés) « Condividi » @ 554,1155
+onglet (ligne brisée et points) « Struttura » [sélectionné] @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

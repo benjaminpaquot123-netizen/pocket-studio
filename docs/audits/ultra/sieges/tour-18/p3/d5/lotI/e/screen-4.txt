@@ -1,0 +1,22 @@
+Écran 4 (900x1509)
+texte « Make me a song » @ 153,35
+icône ✕ @ 858,48
+texte « Step 1: choose a style » @ 123,69
+bouton « Change » @ 412,120
+texte « This song will be in Simple mode. » @ 177,120
+texte « Choose a style: I'll set up the drums, then the song's parts. You can change everything later. Tap a card to read about it, ▶ to hear it. » @ 450,195
+texte « • BPM: the song's speed, in beats per minute. » @ 226,256
+bouton (lune) « Calm (Chill, Lo-fi) 6 styles » ⌄ [état « closed »] @ 450,330
+bouton (éclair) « Techno 10 styles » ⌄ [état « closed »] @ 450,426
+bouton (disque) « House 9 styles » ⌄ [état « closed »] @ 450,522
+bouton (enceinte) « Bass music 7 styles » ⌄ [état « closed »] @ 450,618
+bouton (micro) « Hip-hop 7 styles » ⌄ [état « closed »] @ 450,714
+bouton ♪ « Other 4 styles » ⌃ [état « open »] @ 450,810
+bouton « Reggaeton 96 BPM The Latin rhythm that gets everyone dancing: the "boom-chi-boom-chi" of dembow, a round bass and swaying chords. For reference: Bad Bunny – Tití Me Preguntó (2022) » @ 450,939
+icône ▶ @ 57,909
+bouton « Afrobeats 105 BPM Pop from Nigeria and Ghana: a smooth, danceable groove, percussion answering each other and sunny melodies. For reference: Rema & Selena Gomez – Calm Down (2022) » @ 450,1101
+icône ▶ @ 57,1071
+bouton « Synthwave 105 BPM The 80s sound back in fashion (Stranger Things, Blinding Lights): a huge echoing snare, a bass that pulses non-stop and synth notes going round in a loop. For reference: The Weeknd – Blinding Lights (2019) » @ 450,1263
+icône ▶ @ 57,1233
+bouton « Pop 116 BPM Today's radio pop: a simple beat that makes you want to move, the four chords you hear everywhere and a melody that sticks. All it needs now is your voice! For reference: Sabrina Carpenter – Espresso (2024) » @ 450,1425
+icône ▶ @ 57,1395

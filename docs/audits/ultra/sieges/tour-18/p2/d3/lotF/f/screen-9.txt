@@ -1,0 +1,13 @@
+Écran 9 (540x1170)
+texte « Fais-moi un morceau » @ 243,79
+icône ✕ @ 498,105
+texte « Étape 1 : choisis un style » @ 242,172
+texte « Ce morceau sera en mode Pro. » @ 149,276
+bouton « Changer » @ 398,276
+bouton « Phonk Hip-hop · 130 BPM Le son des vidéos de drift : une mélodie de cowbell qui tourne en boucle, une 808 saturée qui gronde et une batterie qui cogne fort. Pour l'idée : Kordhell – Murder in My Mind (2022) » [coupé] @ 270,418
+bouton « Boom bap Hip-hop · 92 BPM Le rap à l'ancienne de New York : une boucle de piano jazz, un kick rond, une caisse claire qui claque et un groove qui balance. Pour l'idée : Nekfeu – On verra (2015) » @ 270,620
+icône ▶ @ 57,540
+bouton « Grime Hip-hop · 140 BPM Le rap électronique de Londres, rapide et brut : une batterie sèche pleine de trous, une basse carrée qui grogne et de petits accords glacés. Pour l'idée : Stormzy – Shut Up (2015) » @ 270,883
+icône ▶ @ 57,803
+bouton « Jersey club Hip-hop · 140 BPM La musique de danse du New Jersey, star de TikTok : cinq coups de kick qui rebondissent, des petits bouts de voix répétés et plein d'énergie. Pour l'idée : Lil Uzi Vert – Just Wanna Rock (2022) » [coupé] @ 270,1095
+icône ▶ @ 57,1066

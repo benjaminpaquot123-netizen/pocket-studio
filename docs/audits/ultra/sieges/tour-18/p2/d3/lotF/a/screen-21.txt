@@ -1,0 +1,49 @@
+Écran 21 (588x1278)
+icône − @ 135,48
+texte « 120 BPM » @ 205,48
+icône + @ 276,48
+bouton ■ [sélectionné] @ 366,48
+texte « REC » @ 453,48
+icône (carré dans un rond) « Stop all » @ 535,48
+icône ← @ 45,48
+icône − [désactivé] @ 431,135
+icône + @ 537,135
+texte « Pads » @ 368,135
+texte « 12 » @ 484,135
+texte « Tap: play · long press: change » @ 174,135
+icône (tête qui parle) [allumé] @ 104,454
+texte « Vocals 1 » @ 104,460
+texte « 2 bars » @ 104,488
+icône (tête qui parle) @ 294,454
+texte « Vocals · Phrase 2 » @ 294,460
+texte « 1 bar » @ 294,501
+icône (tête qui parle) @ 484,454
+texte « Vocals · Phrase 3 » @ 484,460
+texte « 2 bars » @ 484,501
+icône (tête qui parle) @ 104,644
+texte « Vocals · Phrase 4 » @ 104,650
+texte « 2 bars » @ 104,691
+icône (tête qui parle) @ 294,644
+texte « Vocals · Phrase 5 » @ 294,650
+texte « 1 bar » @ 294,691
+icône (tête qui parle) @ 484,644
+texte « Vocals · Phrase 6 » @ 484,650
+texte « 2 bars » @ 484,691
+dessin « Pad 7 · empty » @ 104,834
+texte « + » @ 104,834
+dessin « Pad 8 · empty » @ 294,834
+texte « + » @ 294,834
+icône ◎ @ 484,834
+texte « Drums · Piece 21 » @ 484,840
+texte « 1 bar » @ 484,881
+dessin « Pad 10 · empty » @ 104,1024
+texte « + » @ 104,1024
+dessin « Pad 11 · empty » @ 294,1024
+texte « + » @ 294,1024
+dessin « Pad 12 · empty » @ 484,1024
+texte « + » @ 484,1024
+bouton (curseurs) « Live effects » ⌃ @ 294,1167
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

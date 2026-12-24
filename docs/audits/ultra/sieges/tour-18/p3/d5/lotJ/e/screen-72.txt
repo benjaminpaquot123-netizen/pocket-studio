@@ -1,0 +1,27 @@
+Écran 72 (1200x540)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 362,42
+bouton « Simple » @ 767,42
+icône ↶ @ 855,42
+icône ● @ 927,42
+bouton ▶ « this part » @ 999,42
+bouton ▶ « the song » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 122  Tempo » @ 83,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « My song » [sélectionné] @ 60,180
+onglet (quatre carrés) « Rhythm » @ 60,240
+onglet « Keyboard » (touches de piano) [coupé] @ 60,274
+texte « The timeline puts your parts in order, each with its length in bars. Add them in order. » [coupé] @ 394,148
+texte « Add: » @ 185,179
+bouton « + A · Nap time » @ 270,242
+bouton « + B · Intro » @ 473,242
+titre « MY TRACKS » @ 778,204
+texte « Tap a track's name to change its sound; ▶ to hear it alone. » @ 925,259
+texte « Arrange your parts Chapter 11/15 · Step 1/2 · Easy » @ 516,333
+icône (liste) « Chapters » @ 1059,333
+icône ⌃ @ 1143,333
+icône « Your turn: in “My song”, under “Add”, tap in order Intro, Build-up, Drop, Break, Build-up, Drop 2 and End. Each part's length comes next. Read » ⌃ @ 600,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

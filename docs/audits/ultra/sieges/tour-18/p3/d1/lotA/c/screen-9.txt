@@ -1,0 +1,14 @@
+Écran 9 (588x1278)
+texte « Fais-moi un morceau » @ 267,79
+icône ✕ @ 546,105
+texte « Étape 1 : choisis un style » @ 242,172
+texte « Ce morceau sera en mode Simple. » @ 173,276
+bouton « Changer » @ 446,276
+bouton ✓ « Deep house House · 120 BPM La house douce et chaude : piano électrique feutré, basse ronde, ambiance coucher de soleil. Pour l'idée : Ben Böhmer – Beyond Beliefs (2019) » @ 294,475
+icône ▶ @ 57,391
+bouton ✓ « Tech house House · 126 BPM La house des gros clubs d'aujourd'hui : un rythme sec qui roule, une basse accrocheuse, presque pas d'accords. Pour l'idée : John Summit & Hayla – Where You Are (2023) » @ 294,734
+icône ▶ @ 57,654
+bouton « Acid house House · 130 BPM L'acid d'aujourd'hui, née à Chicago en 1987 : la petite machine magique, la TB-303, fait « couiner » une ligne de basse qui tourne et s'ouvre, sur un kick de 909 qui frappe. Pour l'idée : Charlotte de Witte – Doppler (2020) » @ 294,997
+icône ▶ @ 57,917
+bouton ✓ « UK Garage House · 132 BPM Le « 2-step » anglais de la fin des années 90 : une grosse caisse qui saute des temps, des charleys qui balancent, un orgue jazzy et des bouts de voix. Son nom vient d'un club de New York. Pour l'idée : • Jorja Smith – Little Things (2023) • Interplanetary Criminal & Eliza Rose – B.O.T.A. (Baddest of Them All) (2022) • Artful Dodger feat. Craig David – Re-Rewind (1999) • Sweet Female Attitude – Flowers (Sunship Edit) (2000) • Shanks & Bigfoot – Sweet Like Chocolate (1999) • MJ Cole – Sincere (1998) » [coupé] @ 294,1206
+icône ▶ @ 57,1180

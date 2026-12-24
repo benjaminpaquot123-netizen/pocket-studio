@@ -1,0 +1,28 @@
+Écran 27 (588x1278)
+dessin @ 294,36
+bouton « Mantener: suena mientras pulso » [coupé] @ 213,74
+bouton « ? » @ 169,128
+texte « Uno a la vez » @ 86,129
+texte « Los pads de un mismo grupo se cortan entre sí (charles abierto y cerrado). » @ 294,198
+bouton « Ninguno » [sélectionné] @ 92,282
+bouton « Grupo 1 » @ 236,282
+bouton « Grupo 2 » @ 377,282
+bouton « Grupo 3 » @ 89,366
+bouton « Grupo 4 » @ 233,366
+texte « Volumen » @ 70,435
+curseur [état « 80 % », à 40 %, poignée @ 241,504] @ 294,504
+bouton « − » @ 326,594
+bouton « + » @ 520,594
+texte « Tono » @ 147,594
+texte « normal » @ 423,594
+bouton « Al revés » @ 89,684
+texte « Ataque: seco » @ 92,760
+bouton « ? » @ 181,759
+curseur [état « seco », à 0 %, poignée @ 30,835] @ 294,835
+texte « Final: seco » @ 80,904
+curseur [état « seco », à 0 %, poignée @ 30,973] @ 294,973
+bouton « Cambiar el sonido » @ 156,1063
+bouton « Vaciar » @ 432,1063
+champ « Nombre 12/24 » contenu « Láser triple » @ 272,1182
+icône ✕ @ 485,1173
+bouton « ? » @ 542,1182

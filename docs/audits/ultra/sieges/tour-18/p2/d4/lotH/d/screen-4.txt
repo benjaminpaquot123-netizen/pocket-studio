@@ -1,0 +1,15 @@
+Écran 4 (900x1509)
+bouton (étincelles) « Make me a song The app composes, you listen and tweak. » [coupé] @ 450,49
+bouton (chapeau de diplômé) « I'm learning You make the whole song yourself, step by step: I explain and I check. » @ 450,201
+bouton (casque) « Listen to a demo A ready-made song, to discover what you can do. » @ 450,366
+bouton + « Start from scratch No notes yet: a drum kit and a synth are waiting for yours. » @ 450,516
+bouton (tête qui parle) « Extract the vocals from a song Pick a song from your device: the app splits it into drums, bass, vocals and the rest. » @ 450,681
+bouton (grille de pads) « Pad Live NEW Pads ready to play, your sounds, live effects. It sounds right away. » → @ 450,853
+bouton (micro) « Record my voice or guitar The mic records over your music, right on the beat. A whole verse in one go, without building the song first. » @ 450,1026
+bouton ★ ★ ★ « Challenges Listen to a rhythm, play it back on the pads: win stars. » → @ 450,1194
+texte « Later: see the starter beat » @ 450,1320
+texte « In the app, the quick tour stays in ⋮ › Help. » @ 450,1393
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

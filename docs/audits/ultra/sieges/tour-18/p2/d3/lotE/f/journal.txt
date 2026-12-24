@@ -1,0 +1,672 @@
+#0 SIEGE lang=ar device=tablet8 font=200 mode=pro theme=- fresh=non gestes.max=140 lit=oui main=both amenee=remix
+#0 PREMIER ECRAN reel_s=1.0 simule_s=2.4 jvm_s=134.9 travail=non vide=non attente_s=0.0
+#0 AMENEE remix
+#0 AMENEE > touche 450 1233 (launch_remix)
+#0 AMENEE prête (dialogue:remix_home)
+#1 ROUTE dialogue:remix_home | MODE pro | EMPREINTE d2df26da80 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CUT « ? » drawn past its parent's edge (down, 32 dp shown of 42)
+#1 > touche 450 518
+#1 DOIGT remix_pick « اختر أغنية »
+#2 ROUTE dialogue:remix_model_ask | MODE pro | EMPREINTE c7685e1ecc | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 LAYOUT CONTRAST « اختر الأغنية ثم نزّل النموذج » 3.12:1 (needs 4.5:1, 14 sp)
+#2 > touche 301 1028
+#2 DOIGT remix_model_ask_ok « اختر الأغنية ثم نزّل النموذج »
+#3 ROUTE dialogue:remix_home | MODE pro | EMPREINTE d0d5e7341e | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > attends 60
+#4 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE cdb6ecdb0c | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « أغنية فارغة؛ تنتظرك الأغنية المستوردة في ريمكس لتأخذ منها مقاطع. » 3.51:1 (needs 4.5:1, 13 sp)
+#4 LAYOUT CONTRAST « منصوح به » 1.93:1 (needs 4.5:1, 12 sp)
+#4 > touche 450 1005
+#4 DOIGT remix_dest_build « منصوح به »
+#5 ROUTE tab_Sons | MODE pro | EMPREINTE f7b3601230 | project=p-4ec3e1af no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CUT « Ma chanson préférée » ellipsized (« … »)
+#5 LAYOUT CUT « الأغنية: Ma chanson préférée » ellipsized (« … »)
+#5 LAYOUT CONTRAST « الأغنية: Ma chanson préférée » 3.41:1 (needs 4.5:1, 14 sp)
+#5 LAYOUT CONTRAST « المؤثرات » 4.24:1 (needs 4.5:1, 14 sp)
+#5 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#5 > glisse 550 1050 550 550
+#5 DOIGT remix_pick_thumb «  اختر أغنية »
+#6 ROUTE tab_Sons | MODE pro | EMPREINTE 827f23cb14 | project=p-4ec3e1af no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 231 1077
+#6 DOIGT remix_cut_thumb «  قطّع الأغنية »
+#7 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 03f2c6bbbd | project=p-4ec3e1af no tuto
+#7 SON Son : rien ne joue.
+#7 > glisse 597 546 750 546
+#7 DOIGT rien
+#8 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 4eda338fae | project=p-4ec3e1af no tuto
+#8 SON Son : un bout de la chanson joue : la voix seule, 2,0 s.
+#8 LAYOUT CONTRAST « عرض » 3.20:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « حسنًا » 3.49:1 (needs 4.5:1, 14 sp)
+#8 > touche 91 1096
+#8 DOIGT cut_shelved_ok « حسنًا »
+#9 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 37b3019c7a | project=p-4ec3e1af no tuto
+#9 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#9 > touche 229 770
+#9 DOIGT cut_span_play « استمع إلى القطعة »
+#10 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 92db9782c0 | project=p-4ec3e1af no tuto
+#10 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#10 > touche 490 977
+#10 DOIGT cut_magnet « المغناطيس: على النبضة »
+#11 ROUTE dialogue:cut_magnet_0 | MODE pro | EMPREINTE 6ae196aced | project=p-4ec3e1af no tuto
+#11 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#11 > touche 772 1205
+#11 DOIGT cut_magnet_2 « حر »
+#12 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE be35ca6d3f | project=p-4ec3e1af no tuto
+#12 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#12 > glisse 741 546 600 546
+#12 DOIGT rien
+#13 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 13af611608 | project=p-4ec3e1af no tuto
+#13 SON Son : un bout de la chanson joue : la voix seule, 2,0 s.
+#13 > touche 490 959
+#13 DOIGT cut_magnet « المغناطيس: حر »
+#14 ROUTE dialogue:cut_magnet_0 | MODE pro | EMPREINTE 892631f859 | project=p-4ec3e1af no tuto
+#14 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#14 > touche 772 1115
+#14 DOIGT cut_magnet_1 « على المازورة »
+#15 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 601336464e | project=p-4ec3e1af no tuto
+#15 SON Son : rien ne joue.
+#15 > glisse 618 546 730 546
+#15 DOIGT rien
+#16 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 248d6dba51 | project=p-4ec3e1af no tuto
+#16 SON Son : un bout de la chanson joue : la voix seule, 2,0 s.
+#16 > glisse 450 1096 450 600
+#16 DOIGT rien (texte « ضع البداية والنهاية، ثم ضع هذه القطعة عل »)
+#17 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 3268707482 | project=p-4ec3e1af no tuto
+#17 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#17 > touche 730 1044
+#17 DOIGT cut_to_pads « على باد »
+#18 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 62a0f62e68 | project=p-4ec3e1af no tuto
+#18 SON Son : rien ne joue.
+#18 > appui-long 730 1044
+#18 DOIGT cut_to_pads « على باد »
+#19 ROUTE dialogue:cut_pads_again | MODE pro | EMPREINTE 7078b2c870 | project=p-4ec3e1af no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT CONTRAST « إلغاء » 2.31:1 (needs 4.5:1, 14 sp)
+#19 > touche 197 892
+#19 DOIGT cut_pads_again_yes « أرسل مرة أخرى »
+#20 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 69c9726954 | project=p-4ec3e1af no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 730 1044
+#20 DOIGT cut_to_pads « على باد »
+#21 ROUTE dialogue:cut_pads_again | MODE pro | EMPREINTE 7078b2c870 | project=p-4ec3e1af no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 197 892
+#21 DOIGT cut_pads_again_yes « أرسل مرة أخرى »
+#22 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 69c9726954 | project=p-4ec3e1af no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 450 1044
+#22 DOIGT cut_to_track « في الأغنية »
+#23 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 815807a794 | project=p-4ec3e1af no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 205 913
+#23 DOIGT cut_message_see « عرض »
+#24 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 0901a90331 | project=p-4ec3e1af no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT CUT « الغناء · القطعة 1 » ellipsized (« … »)
+#24 LAYOUT CUT « ▾ Ma chanson préférée » ellipsized (« … »)
+#24 LAYOUT CUT « أغنية · 4 مسارات » ellipsized (« … ») + drawn past its parent's edge (down, 19 dp shown of 41)
+#24 LAYOUT CUT « الطبول » ellipsized (« … ») + drawn past its parent's edge (across, 65 dp shown of 77)
+#24 > touche 106 1081
+#24 DOIGT my_pieces « قطعي »
+#25 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE e3c4b98516 | project=p-4ec3e1af no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT CUT «  Ma chanson préférée » ellipsized (« … »)
+#25 LAYOUT CUT « الغناء · الجملة 1 » ellipsized (« … »)
+#25 LAYOUT CUT « 3.0 ث · الغناء » ellipsized (« … »)
+#25 LAYOUT CUT « 4.0 ث · الغناء » ellipsized (« … »)
+#25 LAYOUT CUT « الغناء · الجملة 2 » ellipsized (« … »)
+#25 LAYOUT CUT « الغناء · الجملة 3 » ellipsized (« … »)
+#25 LAYOUT OVERLAP « المس قطعة لتسمعها، ثم اختر أين تضعها. » over the touchable « طيّ Ma chanson préférée » (48 x 22 dp)
+#25 LAYOUT OVERLAP « المس قطعة لتسمعها، ثم اختر أين تضعها. » over the touchable « صوت Ma chanson préférée كتم Ma chanson p » (40 x 10 dp)
+#25 LAYOUT OVERLAP « المس قطعة لتسمعها، ثم اختر أين تضعها. » over the touchable « عزف منفرد المسار Ma chanson préférée متو » (40 x 10 dp)
+#25 LAYOUT OVERLAP « المس قطعة لتسمعها، ثم اختر أين تضعها. » over the touchable « صوت الغناء كتم الغناء يعمل » (40 x 32 dp)
+#25 LAYOUT OVERLAP « المس قطعة لتسمعها، ثم اختر أين تضعها. » over the touchable « عزف منفرد المسار الغناء متوقف » (40 x 32 dp)
+#25 LAYOUT OVERLAP « على باد » over the touchable « صوت الطبول كتم الطبول يعمل » (24 x 25 dp)
+#25 LAYOUT OVERLAP « على باد » over the touchable « عزف منفرد المسار الطبول متوقف » (40 x 25 dp)
+#25 LAYOUT OVERLAP « في الأغنية » over the touchable « صوت باص كتم باص يعمل » (39 x 18 dp)
+#25 LAYOUT OVERLAP « في الأغنية » over the touchable « عزف منفرد المسار باص متوقف » (40 x 18 dp)
+#25 LAYOUT OVERLAP « في الأغنية » over the touchable « صوت الباقي كتم الباقي يعمل » (39 x 3 dp)
+#25 LAYOUT OVERLAP « في الأغنية » over the touchable « عزف منفرد المسار الباقي متوقف » (40 x 3 dp)
+#25 LAYOUT OVERLAP « إلى المباشر » over the touchable « صوت الباقي كتم الباقي يعمل » (40 x 11 dp)
+#25 LAYOUT OVERLAP « إلى المباشر » over the touchable « عزف منفرد المسار الباقي متوقف » (40 x 11 dp)
+#25 LAYOUT OVERLAP « على باد » floats over the touchable « صوت الطبول كتم الطبول يعمل » (40 x 31 dp)
+#25 LAYOUT OVERLAP « على باد » floats over the touchable « عزف منفرد المسار الطبول متوقف » (40 x 31 dp)
+#25 LAYOUT OVERLAP « في الأغنية » floats over the touchable « صوت باص كتم باص يعمل » (40 x 24 dp)
+#25 LAYOUT OVERLAP « في الأغنية » floats over the touchable « عزف منفرد المسار باص متوقف » (40 x 24 dp)
+#25 LAYOUT OVERLAP « في الأغنية » floats over the touchable « صوت الباقي كتم الباقي يعمل » (40 x 9 dp)
+#25 LAYOUT OVERLAP « إلى المباشر » floats over the touchable « صوت الباقي كتم الباقي يعمل » (40 x 17 dp)
+#25 LAYOUT OVERLAP « في الأغنية » floats over the touchable « عزف منفرد المسار الباقي متوقف » (40 x 9 dp)
+#25 LAYOUT OVERLAP « إلى المباشر » floats over the touchable « عزف منفرد المسار الباقي متوقف » (40 x 17 dp)
+#25 LAYOUT CONTRAST « A · باد 1 » 4.05:1 (needs 4.5:1, 13 sp)
+#25 LAYOUT LABEL « my_pieces_scrim » touchable without text nor description
+#25 > touche 594 934
+#25 DOIGT workshop_tile_b0854df47620 « الغناء · القطعة 1 »
+#26 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 374234d937 | project=p-4ec3e1af no tuto
+#26 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#26 LAYOUT OVERLAP « أين أضع «الغناء · القطعة 1»؟ » over the touchable « طيّ Ma chanson préférée » (28 x 22 dp)
+#26 LAYOUT OVERLAP « أين أضع «الغناء · القطعة 1»؟ » over the touchable « صوت Ma chanson préférée كتم Ma chanson p » (40 x 10 dp)
+#26 LAYOUT OVERLAP « أين أضع «الغناء · القطعة 1»؟ » over the touchable « عزف منفرد المسار Ma chanson préférée متو » (40 x 10 dp)
+#26 LAYOUT OVERLAP « أين أضع «الغناء · القطعة 1»؟ » over the touchable « صوت الغناء كتم الغناء يعمل » (40 x 11 dp)
+#26 LAYOUT OVERLAP « أين أضع «الغناء · القطعة 1»؟ » over the touchable « عزف منفرد المسار الغناء متوقف » (40 x 11 dp)
+#26 LAYOUT OVERLAP « على باد » over the touchable « صوت الغناء كتم الغناء يعمل » (24 x 7 dp)
+#26 LAYOUT OVERLAP « على باد » over the touchable « عزف منفرد المسار الغناء متوقف » (40 x 7 dp)
+#26 LAYOUT OVERLAP « على باد » over the touchable « صوت الطبول كتم الطبول يعمل » (24 x 15 dp)
+#26 LAYOUT OVERLAP « على باد » over the touchable « عزف منفرد المسار الطبول متوقف » (40 x 15 dp)
+#26 LAYOUT OVERLAP « في الأغنية » over the touchable « صوت باص كتم باص يعمل » (39 x 22 dp)
+#26 LAYOUT OVERLAP « في الأغنية » over the touchable « عزف منفرد المسار باص متوقف » (40 x 22 dp)
+#26 LAYOUT OVERLAP « إلى المباشر » over the touchable « صوت الباقي كتم الباقي يعمل » (40 x 29 dp)
+#26 LAYOUT OVERLAP « إلى المباشر » over the touchable « عزف منفرد المسار الباقي متوقف » (40 x 29 dp)
+#26 LAYOUT OVERLAP « على باد » floats over the touchable « صوت الغناء كتم الغناء يعمل » (40 x 13 dp)
+#26 LAYOUT OVERLAP « على باد » floats over the touchable « عزف منفرد المسار الغناء متوقف » (40 x 13 dp)
+#26 LAYOUT OVERLAP « على باد » floats over the touchable « صوت الطبول كتم الطبول يعمل » (40 x 21 dp)
+#26 LAYOUT OVERLAP « في الأغنية » floats over the touchable « صوت الطبول كتم الطبول يعمل » (40 x 5 dp)
+#26 LAYOUT OVERLAP « على باد » floats over the touchable « عزف منفرد المسار الطبول متوقف » (40 x 21 dp)
+#26 LAYOUT OVERLAP « في الأغنية » floats over the touchable « عزف منفرد المسار الطبول متوقف » (40 x 5 dp)
+#26 LAYOUT OVERLAP « في الأغنية » floats over the touchable « صوت باص كتم باص يعمل » (40 x 28 dp)
+#26 LAYOUT OVERLAP « في الأغنية » floats over the touchable « عزف منفرد المسار باص متوقف » (40 x 28 dp)
+#26 LAYOUT OVERLAP « إلى المباشر » floats over the touchable « صوت الباقي كتم الباقي يعمل » (40 x 32 dp)
+#26 LAYOUT OVERLAP « إلى المباشر » floats over the touchable « عزف منفرد المسار الباقي متوقف » (40 x 32 dp)
+#26 LAYOUT CONTRAST « 4.0 ث · الغناء » 3.07:1 (needs 4.5:1, 13 sp)
+#26 LAYOUT CONTRAST « A · باد 1 » 2.86:1 (needs 4.5:1, 13 sp)
+#26 > touche 243 884
+#26 DOIGT workshop_to_track « في الأغنية »
+#27 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE f22c3cc7ab | project=p-4ec3e1af no tuto
+#27 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#27 LAYOUT CONTRAST « 4.0 ث · الغناء » 3.59:1 (needs 4.5:1, 13 sp)
+#27 LAYOUT CONTRAST « A · باد 1 » 2.84:1 (needs 4.5:1, 13 sp)
+#27 LAYOUT CONTRAST « في الأغنية » 3.87:1 (needs 4.5:1, 14 sp)
+#27 > touche 417 1118
+#27 DOIGT workshop_part_0 « A »
+#28 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 1555339a63 | project=p-4ec3e1af no tuto
+#28 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#28 LAYOUT OVERLAP « «الغناء · القطعة 1 2» على مسار صوتي جديد، من المازورة 1، في بداية «A». » over the touchable « الغناء · القطعة 1 2 تغيير صوت الغناء · ا » (40 x 9 dp)
+#28 LAYOUT OVERLAP « «الغناء · القطعة 1 2» على مسار صوتي جديد، من المازورة 1، في بداية «A». » over the touchable « طيّ Ma chanson préférée » (40 x 56 dp)
+#28 LAYOUT OVERLAP « «الغناء · القطعة 1 2» على مسار صوتي جديد، من المازورة 1، في بداية «A». » over the touchable « صوت Ma chanson préférée كتم Ma chanson p » (40 x 32 dp)
+#28 LAYOUT OVERLAP « «الغناء · القطعة 1 2» على مسار صوتي جديد، من المازورة 1، في بداية «A». » over the touchable « عزف منفرد المسار Ma chanson préférée متو » (40 x 32 dp)
+#28 LAYOUT OVERLAP « «الغناء · القطعة 1 2» على مسار صوتي جديد، من المازورة 1، في بداية «A». » over the touchable « صوت الغناء كتم الغناء يعمل » (40 x 32 dp)
+#28 LAYOUT OVERLAP « «الغناء · القطعة 1 2» على مسار صوتي جديد، من المازورة 1، في بداية «A». » over the touchable « عزف منفرد المسار الغناء متوقف » (40 x 32 dp)
+#28 LAYOUT OVERLAP « إلى الأغنية » over the touchable « صوت الطبول كتم الطبول يعمل » (23 x 26 dp)
+#28 LAYOUT OVERLAP « إلى الأغنية » over the touchable « عزف منفرد المسار الطبول متوقف » (40 x 26 dp)
+#28 LAYOUT OVERLAP « أين أضع «الغناء · القطعة 1»؟ » over the touchable « صوت باص كتم باص يعمل » (40 x 32 dp)
+#28 LAYOUT OVERLAP « أين أضع «الغناء · القطعة 1»؟ » over the touchable « عزف منفرد المسار باص متوقف » (40 x 32 dp)
+#28 LAYOUT OVERLAP « إلى الأغنية » floats over the touchable « صوت الطبول كتم الطبول يعمل » (35 x 30 dp)
+#28 LAYOUT OVERLAP « إلى الأغنية » floats over the touchable « عزف منفرد المسار الطبول متوقف » (40 x 30 dp)
+#28 LAYOUT CONTRAST « إلغاء » 3.73:1 (needs 4.5:1, 14 sp)
+#28 LAYOUT CONTRAST « إلى الأغنية » 3.73:1 (needs 4.5:1, 14 sp)
+#28 > touche 246 894
+#28 DOIGT workshop_banner_go « إلى الأغنية »
+#29 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 632922f08f | project=p-4ec3e1af no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT CUT « الغناء · القطعة 1 2 » ellipsized (« … »)
+#29 > touche 312 660
+#29 DOIGT rien
+#30 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE cde3222598 | project=p-4ec3e1af no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT CUT « «الغناء · القطعة 1 2» لم يعد يعزف في «A». » ellipsized (« … »)
+#30 LAYOUT OVERLAP « Ma chanson préférée » over « «الغناء · القطعة 1 2» لم يعد يعزف في «A». » (145 x 33 dp)
+#30 LAYOUT OVERLAP « Ma chanson préférée » over « تراجع » (55 x 23 dp)
+#30 LAYOUT OVERLAP « 120 » over « «الغناء · القطعة 1 2» لم يعد يعزف في «A». » (14 x 7 dp)
+#30 LAYOUT OVERLAP «  BPM » over « «الغناء · القطعة 1 2» لم يعد يعزف في «A». » (66 x 5 dp)
+#30 LAYOUT OVERLAP « A » over « «الغناء · القطعة 1 2» لم يعد يعزف في «A». » (19 x 29 dp)
+#30 LAYOUT OVERLAP « Ma chanson préférée » over the touchable « إغلاق » (246 x 33 dp)
+#30 LAYOUT OVERLAP « 120 » over the touchable « إغلاق » (54 x 11 dp)
+#30 LAYOUT OVERLAP «  BPM » over the touchable « إغلاق » (66 x 9 dp)
+#30 LAYOUT OVERLAP « A » over the touchable « إغلاق » (19 x 31 dp)
+#30 LAYOUT OVERLAP « «الغناء · القطعة 1 2» لم يعد يعزف في «A». » over the touchable « السرعة: 120 BPM تغيير السرعة » (90 x 15 dp)
+#30 LAYOUT OVERLAP « «الغناء · القطعة 1 2» لم يعد يعزف في «A». » over the touchable « التشغيل من جزء » (49 x 31 dp)
+#30 LAYOUT OVERLAP « تراجع » over the touchable « التشغيل من جزء » (55 x 12 dp)
+#30 LAYOUT CONTRAST « تراجع » 3.63:1 (needs 4.5:1, 14 sp)
+#30 LAYOUT LABEL « done_bar » touchable without text nor description
+#30 > touche 515 68
+#30 DOIGT done_undo « تراجع »
+#31 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE cdaaa7f45b | project=p-4ec3e1af no tuto
+#31 SON Son : rien ne joue.
+#31 > appui-long 312 660
+#31 DOIGT rien
+#32 ROUTE dialogue:tl_open | MODE pro | EMPREINTE 8bd69e1b2d | project=p-4ec3e1af no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 571 212
+#32 DOIGT tl_open « فتح في المسارات الصوتية »
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE f7576785a1 | project=p-4ec3e1af no tuto
+#33 SON Son : rien ne joue.
+#33 LAYOUT CONTRAST « ? » 4.38:1 (needs 4.5:1, 12 sp)
+#33 > glisse 500 1000 500 520
+#33 DOIGT rien
+#34 ROUTE tab_Sons | MODE pro | EMPREINTE f7576785a1 | project=p-4ec3e1af no tuto
+#34 SON Son : rien ne joue.
+#34 > glisse 420 940 420 480
+#34 DOIGT rien
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE f7576785a1 | project=p-4ec3e1af no tuto
+#35 SON Son : rien ne joue.
+#35 RIEN NE CHANGE (3 écrans identiques)
+#35 > touche 78 606
+#35 DOIGT dans:audio_track_1
+#36 ROUTE dialogue:« إعادة تسمية » | MODE pro | EMPREINTE 1f5042f355 | project=p-4ec3e1af no tuto
+#36 SON Son : rien ne joue.
+#36 > retour
+#36 RETOUR
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE f7576785a1 | project=p-4ec3e1af no tuto
+#37 SON Son : rien ne joue.
+#37 > glisse 750 850 750 500
+#37 DOIGT rien
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE 534f1be485 | project=p-4ec3e1af no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT CONTRAST « الأغنية كلها » 1.43:1 (needs 4.5:1, 14 sp)
+#38 LAYOUT CONTRAST « الجزء A » 1.61:1 (needs 4.5:1, 14 sp)
+#38 LAYOUT CONTRAST « كل جزء » 1.61:1 (needs 4.5:1, 14 sp)
+#38 > glisse 830 1040 830 560
+#38 DOIGT rien
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE d634cedc8e | project=p-4ec3e1af no tuto
+#39 SON Son : rien ne joue.
+#39 > tape 91 920 8 400
+#39 DOIGT dans:audio_track_1 « + »
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE dd8fadf194 | project=p-4ec3e1af no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 267 1387
+#40 DOIGT tab_Live « المباشر »
+#41 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE d96405d61f | project=p-4ec3e1af no tuto
+#41 SON Son : rien ne joue.
+#41 LAYOUT CONTRAST « نسخة جديدة » 3.34:1 (needs 4.5:1, 13 sp)
+#41 > appui-long 70 653
+#41 DOIGT live_pad_remix_1 « Ma chanson préférée · B · فارغ »
+#42 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE 7b8a2bbc6f | project=p-4ec3e1af no tuto
+#42 SON Son : rien ne joue.
+#42 LAYOUT CONTRAST « ? » 3.84:1 (needs 4.5:1, 12 sp)
+#42 > touche 649 769
+#42 DOIGT remix_cell_stem_3 « الغناء »
+#43 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE eb3166d80d | project=p-4ec3e1af no tuto
+#43 SON Son : rien ne joue.
+#43 > tape 105 857 2 400
+#43 DOIGT remix_cell_later « لاحقًا »
+#44 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE 096d4b25bb | project=p-4ec3e1af no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 713 1027
+#44 DOIGT remix_cell_bars_2 « 2 »
+#45 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE ce8b519a26 | project=p-4ec3e1af no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 450 1126
+#45 DOIGT remix_cell_put « ضع في الخانة »
+#46 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 128dded2a3 | project=p-4ec3e1af no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT OVERLAP « فهمت » over the touchable « صوت Ma chanson préférée كتم Ma chanson p » (50 x 23 dp)
+#46 LAYOUT OVERLAP « فهمت » floats over the touchable « صوت Ma chanson préférée كتم Ma chanson p » (62 x 31 dp)
+#46 > touche 70 653
+#46 DOIGT live_pad_remix_1 « Ma chanson préférée · B · Voix · جاهز »
+#47 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 199ab12113 | project=p-4ec3e1af no tuto
+#47 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#47 > attends 3
+#48 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE e36335ceda | project=p-4ec3e1af no tuto
+#48 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière — la voix chante en ce moment.
+#48 > touche 693 62
+#48 DOIGT live_play « إيقاف »
+#49 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 7eb20cccfc | project=p-4ec3e1af no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 612 1272
+#49 DOIGT live_tab_Pads « بادات »
+#50 ROUTE live_pads_grid | MODE pro | EMPREINTE bf88d0c215 | project=p-4ec3e1af no tuto
+#50 SON Son : rien ne joue.
+#50 LAYOUT CUT « BPM » lines cut (taller than its box) + drawn past its parent's edge (down, 23 dp shown of 32)
+#50 LAYOUT OVERLAP « 120 » over « 120 » (58 x 33 dp)
+#50 LAYOUT OVERLAP « 120 » over « BPM » (56 x 4 dp)
+#50 LAYOUT OVERLAP « BPM » over « BPM » (56 x 19 dp)
+#50 LAYOUT OVERLAP « BPM » over « لمسة: تشغيل · ضغط مطوّل: تغيير » (58 x 7 dp)
+#50 LAYOUT OVERLAP « REC » over « REC » (48 x 23 dp)
+#50 LAYOUT OVERLAP « 120 » over the touchable « السرعة: 120 BPM تغيير السرعة » (58 x 37 dp)
+#50 LAYOUT OVERLAP « BPM » over the touchable « السرعة: 120 BPM تغيير السرعة » (58 x 19 dp)
+#50 LAYOUT OVERLAP « REC » over the touchable « التشغيل التشغيل » (9 x 18 dp)
+#50 LAYOUT OVERLAP « REC » over the touchable « تسجيل الأداء » (49 x 23 dp)
+#50 LAYOUT OVERLAP « البادات الحية » over the touchable « تشغيل » (48 x 39 dp)
+#50 LAYOUT OVERLAP « 120 » over the touchable « السرعة: 120 BPM تغيير السرعة » (64 x 33 dp)
+#50 LAYOUT OVERLAP « BPM » over the touchable « السرعة: 120 BPM تغيير السرعة » (58 x 23 dp)
+#50 LAYOUT OVERLAP « REC » over the touchable « تسجيل الأداء » (48 x 31 dp)
+#50 LAYOUT OVERLAP « REC » over the touchable « التشغيل التشغيل » (6 x 26 dp)
+#50 LAYOUT OVERLAP « لمسة: تشغيل · ضغط مطوّل: تغيير » over the touchable « السرعة: 120 BPM تغيير السرعة » (66 x 7 dp)
+#50 LAYOUT OVERLAP « لمسة: تشغيل · ضغط مطوّل: تغيير » over the touchable « التشغيل من جزء » (207 x 31 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « الطبول · A · فارغ » (16 x 33 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « Acid 303 · A · فارغ » (6 x 33 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « الطبول · B · Voix · فارغ » (16 x 15 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « Acid 303 · B · Voix · فارغ » (6 x 15 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « الغناء · القطعة 1 · A · جاهز » (9 x 33 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « الغناء · القطعة 1 2 · A · جاهز » (13 x 33 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « الغناء · القطعة 1 · B · Voix · فارغ » (9 x 15 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « الغناء · القطعة 1 2 · B · Voix · فارغ » (13 x 15 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « الطبول · D · فارغ » (16 x 13 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « Acid 303 · D · فارغ » (6 x 13 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « الطبول · E · فارغ » (16 x 34 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « Acid 303 · E · فارغ » (6 x 34 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « الغناء · القطعة 1 · D · فارغ » (9 x 13 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « الغناء · القطعة 1 2 · D · فارغ » (13 x 13 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « الغناء · القطعة 1 · E · فارغ » (9 x 34 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « الغناء · القطعة 1 2 · E · فارغ » (13 x 34 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « الطبول · H · فارغ » (16 x 53 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « Acid 303 · H · فارغ » (6 x 53 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « الغناء · القطعة 1 · H · فارغ » (9 x 53 dp)
+#50 LAYOUT OVERLAP « + » over the touchable « الغناء · القطعة 1 2 · H · فارغ » (13 x 53 dp)
+#50 LAYOUT OVERLAP « الغناء في خانة الريمكس للقطعة B. » over the touchable « الغناء · القطعة 1 · جاهز » (79 x 45 dp)
+#50 LAYOUT OVERLAP « فهمت » over the touchable « باد 2 · فارغ » (40 x 19 dp)
+#50 LAYOUT OVERLAP « فهمت » over the touchable « باد 4 · فارغ » (40 x 14 dp)
+#50 > touche 255 912
+#50 DOIGT live_full_pad_5 « باد 6 · فارغ »
+#51 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 75eaa770e4 | project=p-4ec3e1af no tuto
+#51 SON Son : rien ne joue.
+#51 LAYOUT OVERLAP « باد 6: ماذا تضع عليه؟ » over the touchable « إغلاق اللوحة » (278 x 59 dp)
+#51 LAYOUT OVERLAP « مكتبتي » over the touchable « إغلاق اللوحة » (69 x 45 dp)
+#51 LAYOUT OVERLAP « أصوات التطبيق » over the touchable « إغلاق اللوحة » (150 x 45 dp)
+#51 LAYOUT OVERLAP « تسجيل » over the touchable « إغلاق اللوحة » (69 x 45 dp)
+#51 > touche 738 1401
+#51 DOIGT live_chooser_mine « مكتبتي »
+#51 DIALOGUE 0.6 s
+#52 ROUTE dialogue:library | MODE pro | EMPREINTE b61f036fd5 | project=p-4ec3e1af no tuto
+#52 SON Son : rien ne joue.
+#52 LAYOUT CONTRAST « ? » 1.84:1 (needs 3.0:1, 16 sp)
+#52 LAYOUT CONTRAST « أغانيك المفصولة » 3.63:1 (needs 4.5:1, 12 sp)
+#52 > touche 450 958
+#52 DOIGT library_shelf_pieces « قطعي »
+#52 DIALOGUE 0.3 s
+#53 ROUTE dialogue:library | MODE pro | EMPREINTE 3abb250897 | project=p-4ec3e1af no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT CONTRAST « استخدام » 3.99:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « استخدام » 4.05:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « استخدام » 4.12:1 (needs 4.5:1, 14 sp)
+#53 > touche 130 1167
+#53 DOIGT library_piece_put_b0854df47620 « استخدام »
+#53 DIALOGUE 0.3 s
+#54 ROUTE live_pads_grid | MODE pro | EMPREINTE cd588d37c5 | project=p-4ec3e1af no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « سينث · D · فارغ » (14 x 21 dp)
+#54 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « الغناء · القطعة 1 · D · فارغ » (78 x 21 dp)
+#54 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « الغناء · القطعة 1 2 · D · فارغ » (78 x 21 dp)
+#54 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « Ma chanson préférée · D · فارغ » (19 x 21 dp)
+#54 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « سينث · E · فارغ » (14 x 33 dp)
+#54 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « الغناء · القطعة 1 · E · فارغ » (78 x 33 dp)
+#54 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « الغناء · القطعة 1 2 · E · فارغ » (78 x 33 dp)
+#54 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « Ma chanson préférée · E · فارغ » (19 x 33 dp)
+#54 LAYOUT OVERLAP « مازورتان » over the touchable « الغناء · القطعة 1 · E · فارغ » (35 x 20 dp)
+#54 LAYOUT OVERLAP « مازورتان » over the touchable « الغناء · القطعة 1 2 · E · فارغ » (39 x 20 dp)
+#54 LAYOUT OVERLAP « مازورتان » over the touchable « الغناء · القطعة 1 · F · فارغ » (35 x 17 dp)
+#54 LAYOUT OVERLAP « مازورتان » over the touchable « الغناء · القطعة 1 2 · F · فارغ » (39 x 17 dp)
+#54 LAYOUT CONTRAST « مازورتان » 4.36:1 (needs 4.5:1, 13 sp)
+#54 > touche 255 940
+#54 DOIGT live_full_pad_5 « الغناء · القطعة 1 · جاهز »
+#55 ROUTE live_pads_grid | MODE pro | EMPREINTE e112222ff3 | project=p-4ec3e1af no tuto
+#55 SON Son : le pad live 6 joue en boucle.
+#55 LAYOUT OVERLAP « 120 » over « 120 » (58 x 31 dp)
+#55 LAYOUT OVERLAP « 120 » over « BPM » (56 x 6 dp)
+#55 LAYOUT OVERLAP « BPM » over « BPM » (56 x 17 dp)
+#55 LAYOUT OVERLAP « BPM » over « لمسة: تشغيل · ضغط مطوّل: تغيير » (58 x 9 dp)
+#55 LAYOUT OVERLAP « REC » over « REC » (36 x 17 dp)
+#55 LAYOUT OVERLAP « BPM » over the touchable « السرعة: 120 BPM تغيير السرعة » (58 x 17 dp)
+#55 LAYOUT OVERLAP « REC » over the touchable « إيقاف إيقاف » (20 x 16 dp)
+#55 LAYOUT OVERLAP « REC » over the touchable « تسجيل الأداء » (38 x 17 dp)
+#55 LAYOUT OVERLAP « البادات الحية » over the touchable « إيقاف » (48 x 37 dp)
+#55 LAYOUT OVERLAP « 120 » over the touchable « السرعة: 120 BPM تغيير السرعة » (64 x 31 dp)
+#55 LAYOUT OVERLAP « REC » over the touchable « تسجيل الأداء » (36 x 23 dp)
+#55 LAYOUT OVERLAP « REC » over the touchable « إيقاف إيقاف » (5 x 22 dp)
+#55 LAYOUT OVERLAP « لمسة: تشغيل · ضغط مطوّل: تغيير » over the touchable « السرعة: 120 BPM تغيير السرعة » (66 x 9 dp)
+#55 LAYOUT OVERLAP « لمسة: تشغيل · ضغط مطوّل: تغيير » over the touchable « التشغيل من جزء » (207 x 27 dp)
+#55 LAYOUT OVERLAP « + » over the touchable « الطبول · A · فارغ » (16 x 36 dp)
+#55 LAYOUT OVERLAP « + » over the touchable « Acid 303 · A · فارغ » (6 x 36 dp)
+#55 LAYOUT OVERLAP « + » over the touchable « الطبول · B · Voix · فارغ » (16 x 11 dp)
+#55 LAYOUT OVERLAP « + » over the touchable « Acid 303 · B · Voix · فارغ » (6 x 11 dp)
+#55 LAYOUT OVERLAP « + » over the touchable « الغناء · القطعة 1 · A · جاهز » (9 x 36 dp)
+#55 LAYOUT OVERLAP « + » over the touchable « الغناء · القطعة 1 2 · A · جاهز » (13 x 36 dp)
+#55 LAYOUT OVERLAP « + » over the touchable « الغناء · القطعة 1 · B · Voix · فارغ » (9 x 11 dp)
+#55 LAYOUT OVERLAP « + » over the touchable « الغناء · القطعة 1 2 · B · Voix · فارغ » (13 x 11 dp)
+#55 LAYOUT OVERLAP « + » over the touchable « الطبول · D · فارغ » (16 x 15 dp)
+#55 LAYOUT OVERLAP « + » over the touchable « Acid 303 · D · فارغ » (6 x 15 dp)
+#55 LAYOUT OVERLAP « + » over the touchable « الطبول · E · فارغ » (16 x 33 dp)
+#55 LAYOUT OVERLAP « + » over the touchable « Acid 303 · E · فارغ » (6 x 33 dp)
+#55 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « سينث · D · فارغ » (14 x 23 dp)
+#55 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « الغناء · القطعة 1 · D · فارغ » (78 x 23 dp)
+#55 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « الغناء · القطعة 1 2 · D · فارغ » (78 x 23 dp)
+#55 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « Ma chanson préférée · D · فارغ » (19 x 23 dp)
+#55 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « سينث · E · فارغ » (14 x 31 dp)
+#55 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « الغناء · القطعة 1 · E · فارغ » (78 x 31 dp)
+#55 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « الغناء · القطعة 1 2 · E · فارغ » (78 x 31 dp)
+#55 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « Ma chanson préférée · E · فارغ » (19 x 31 dp)
+#55 LAYOUT OVERLAP « مازورتان » over the touchable « الغناء · القطعة 1 · E · فارغ » (35 x 21 dp)
+#55 LAYOUT OVERLAP « مازورتان » over the touchable « الغناء · القطعة 1 2 · E · فارغ » (39 x 21 dp)
+#55 LAYOUT OVERLAP « مازورتان » over the touchable « الغناء · القطعة 1 · F · فارغ » (35 x 16 dp)
+#55 LAYOUT OVERLAP « مازورتان » over the touchable « الغناء · القطعة 1 2 · F · فارغ » (39 x 16 dp)
+#55 LAYOUT OVERLAP « + » over the touchable « الطبول · H · فارغ » (16 x 52 dp)
+#55 LAYOUT OVERLAP « + » over the touchable « Acid 303 · H · فارغ » (6 x 52 dp)
+#55 LAYOUT OVERLAP « + » over the touchable « الغناء · القطعة 1 · H · فارغ » (9 x 52 dp)
+#55 LAYOUT OVERLAP « + » over the touchable « الغناء · القطعة 1 2 · H · فارغ » (13 x 52 dp)
+#55 LAYOUT OVERLAP « فهمت » over the touchable « صوت Ma chanson préférée كتم Ma chanson p » (50 x 19 dp)
+#55 LAYOUT OVERLAP « فهمت » floats over the touchable « صوت Ma chanson préférée كتم Ma chanson p » (62 x 27 dp)
+#55 LAYOUT CONTRAST « مازورتان » 3.57:1 (needs 4.5:1, 13 sp)
+#55 > touche 855 48
+#55 DOIGT live_pads_full_close
+#56 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE eb06834730 | project=p-4ec3e1af no tuto
+#56 SON Son : le pad live 6 joue en boucle.
+#56 > touche 693 65
+#56 DOIGT live_play « إيقاف »
+#57 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 7eb20cccfc | project=p-4ec3e1af no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 631 1387
+#57 DOIGT tab_Sons « الأصوات »
+#58 ROUTE tab_Sons | MODE pro | EMPREINTE 389bc0c52a | project=p-4ec3e1af no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 507 405
+#58 DOIGT audio_page_1 « ريمكس »
+#59 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 1df31115da | project=p-4ec3e1af no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 170 1056
+#59 DOIGT cut_to_live « إلى المباشر »
+#60 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE c1a5642822 | project=p-4ec3e1af no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 490 721
+#60 DOIGT cut_auto « القص: قطعة واحدة »
+#61 ROUTE dialogue:cut_auto_0 | MODE pro | EMPREINTE be4ba5d4a5 | project=p-4ec3e1af no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 763 877
+#61 DOIGT cut_auto_1 « الجُمل »
+#62 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 307b75fee5 | project=p-4ec3e1af no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT CONTRAST « اقطع هنا » 4.43:1 (needs 4.5:1, 14 sp)
+#62 LAYOUT CONTRAST « البداية » 2.47:1 (needs 4.5:1, 14 sp)
+#62 LAYOUT CONTRAST « النهاية » 2.47:1 (needs 4.5:1, 14 sp)
+#62 LAYOUT CONTRAST « حذف » 1.82:1 (needs 4.5:1, 14 sp)
+#62 LAYOUT CONTRAST « تكرار » 2.62:1 (needs 4.5:1, 14 sp)
+#62 > touche 309 435
+#62 DOIGT cut_wave_piece_0 « القطعة 1 »
+#63 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE c06e974f46 | project=p-4ec3e1af no tuto
+#63 SON Son : rien ne joue.
+#63 LAYOUT CONTRAST « اقطع هنا » 1.91:1 (needs 4.5:1, 14 sp)
+#63 LAYOUT CONTRAST « حذف » 1.21:1 (needs 4.5:1, 14 sp)
+#63 LAYOUT CONTRAST « تكرار » 1.24:1 (needs 4.5:1, 14 sp)
+#63 > glisse 450 620 450 380
+#63 DOIGT rien
+#64 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 46864933ae | project=p-4ec3e1af no tuto
+#64 SON Son : rien ne joue.
+#64 LAYOUT CONTRAST « الغناء 1 » 2.50:1 (needs 3.0:1, 14 sp)
+#64 LAYOUT CONTRAST « الغناء 3 » 2.69:1 (needs 3.0:1, 14 sp)
+#64 > glisse 150 455 750 455
+#64 DOIGT cut_loop « تكرار »
+#65 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 46864933ae | project=p-4ec3e1af no tuto
+#65 SON Son : rien ne joue.
+#65 > glisse 400 580 400 270
+#65 DOIGT rien
+#66 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE a9176eedcb | project=p-4ec3e1af no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT CONTRAST « 0:03.0 » 3.27:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « 0:03.0 » 1.82:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « 0:02.0 » 2.12:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « 0:04.0 » 1.94:1 (needs 4.5:1, 14 sp)
+#66 > glisse 400 560 400 260
+#66 DOIGT cut_piece_play_1 « الغناء 2 »
+#67 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE eb61faf9b8 | project=p-4ec3e1af no tuto
+#67 SON Son : rien ne joue.
+#67 LAYOUT CONTRAST « الغناء 1 » 1.75:1 (needs 3.0:1, 14 sp)
+#67 LAYOUT CONTRAST « الغناء 2 » 1.47:1 (needs 3.0:1, 14 sp)
+#67 LAYOUT CONTRAST « الغناء 3 » 1.46:1 (needs 3.0:1, 14 sp)
+#67 LAYOUT CONTRAST « 0:03.0 » 3.42:1 (needs 4.5:1, 14 sp)
+#67 LAYOUT CONTRAST « 0:04.0 » 4.16:1 (needs 4.5:1, 14 sp)
+#67 > appui-long 742 597
+#67 DOIGT cut_piece_play_3 « الغناء 4 »
+#68 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE c25509ba3b | project=p-4ec3e1af no tuto
+#68 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#68 LAYOUT CONTRAST « 0:03.0 » 3.44:1 (needs 4.5:1, 14 sp)
+#68 > touche 564 53
+#68 DOIGT help_أدوات القطع « ما معنى «أدوات القطع»؟ »
+#68 AIDE help_
+#69 ROUTE dialogue:« أدوات القطع » | MODE pro | EMPREINTE b64ce32278 | project=p-4ec3e1af no tuto
+#69 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#69 LAYOUT CONTRAST « فهمت » 2.02:1 (needs 4.5:1, 14 sp)
+#69 > touche 125 976
+#69 DOIGT #7598 « فهمت »
+#70 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE b71d9f00ee | project=p-4ec3e1af no tuto
+#70 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#70 > touche 129 773
+#70 DOIGT help_القطع والمغناطيس « ما معنى «القطع والمغناطيس»؟ »
+#70 AIDE help_
+#71 ROUTE dialogue:« القطع والمغناطيس » | MODE pro | EMPREINTE 31adc975fc | project=p-4ec3e1af no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 125 976
+#71 DOIGT #7612 « فهمت »
+#72 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE eb61faf9b8 | project=p-4ec3e1af no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 267 1387
+#72 DOIGT tab_Live « المباشر »
+#73 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 1280c4f84e | project=p-4ec3e1af no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 70 581
+#73 DOIGT live_pad_remix_0 « Ma chanson préférée · A · الغناء · القطع »
+#74 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE f4523cc588 | project=p-4ec3e1af no tuto
+#74 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#74 LAYOUT CUT « تكرار » drawn past its parent's edge (down, 31 dp shown of 41)
+#74 > attends 3
+#75 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE c07bbe64ae | project=p-4ec3e1af no tuto
+#75 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière — la voix chante en ce moment.
+#75 > touche 693 62
+#75 DOIGT live_play « إيقاف »
+#76 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE f15f296be3 | project=p-4ec3e1af no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 85 1387
+#76 DOIGT tab_Plus « المزيد »
+#77 ROUTE plus/tab_Plus | MODE pro | EMPREINTE f2bcfdd342 | project=p-4ec3e1af no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 450 795
+#77 DOIGT tool_Aide « المساعدة »
+#78 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 8daf3c87d9 | project=p-4ec3e1af no tuto
+#78 SON Son : rien ne joue.
+#78 > glisse 450 1060 450 350
+#78 DOIGT rien (texte « علامة «?» في نهاية الشريط تحت الشريط الع »)
+#79 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 8f29fee24b | project=p-4ec3e1af no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 267 1387
+#79 DOIGT tab_Live « المباشر »
+#80 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE f15f296be3 | project=p-4ec3e1af no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 612 1272
+#80 DOIGT live_tab_Pads « بادات »
+#81 ROUTE live_pads_grid | MODE pro | EMPREINTE 1d5f7b7911 | project=p-4ec3e1af no tuto
+#81 SON Son : rien ne joue.
+#81 LAYOUT OVERLAP « الغناء · القطعة 1 » over « لمسة: تشغيل · ضغط مطوّل: تغيير » (152 x 29 dp)
+#81 LAYOUT OVERLAP « 8 » over the touchable « باد 2 · فارغ » (18 x 34 dp)
+#81 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « باد 2 · فارغ » (50 x 15 dp)
+#81 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « باد 3 · فارغ » (17 x 9 dp)
+#81 LAYOUT OVERLAP « لمسة: تشغيل · ضغط مطوّل: تغيير » over the touchable « التشغيل من جزء » (159 x 31 dp)
+#81 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « نسخة جديدة ✓ » (145 x 33 dp)
+#81 LAYOUT OVERLAP « + » over the touchable « الطبول · A · الغناء · القطعة 1 · فارغ » (16 x 33 dp)
+#81 LAYOUT OVERLAP « + » over the touchable « Acid 303 · A · الغناء · القطعة 1 · فارغ » (6 x 33 dp)
+#81 LAYOUT OVERLAP « + » over the touchable « الغناء · القطعة 1 · A · الغناء · القطعة  » (9 x 33 dp)
+#81 LAYOUT OVERLAP « + » over the touchable « الغناء · القطعة 1 2 · A · الغناء · القطع » (13 x 33 dp)
+#81 > appui-long 255 912
+#81 DOIGT live_full_pad_5 « الغناء · القطعة 1 · جاهز »
+#82 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE c320d5640f | project=p-4ec3e1af no tuto
+#82 SON Son : rien ne joue.
+#82 LAYOUT OVERLAP « الآن: الغناء · القطعة 1 » over the touchable « إغلاق اللوحة » (195 x 45 dp)
+#82 LAYOUT OVERLAP «  ضبط » over the touchable « إغلاق اللوحة » (4 x 45 dp)
+#82 LAYOUT OVERLAP «  مسح » over the touchable « إغلاق اللوحة » (55 x 45 dp)
+#82 > touche 738 1433
+#82 DOIGT live_chooser_settings «  ضبط »
+#83 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 90de290ba3 | project=p-4ec3e1af no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 241 1247
+#83 DOIGT live_done « تم »
+#84 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 2c94094cb5 | project=p-4ec3e1af no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 631 1387
+#84 DOIGT tab_Sons « الأصوات »
+#85 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE c35253e4ae | project=p-4ec3e1af no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 525 733
+#85 DOIGT cut_auto « القص: الجُمل »
+#86 ROUTE dialogue:cut_auto_0 | MODE pro | EMPREINTE 20ca3a0e17 | project=p-4ec3e1af no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 763 817
+#86 DOIGT cut_auto_0 « قطعة واحدة »
+#87 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 9706ed1222 | project=p-4ec3e1af no tuto
+#87 SON Son : rien ne joue.
+#87 > glisse 700 1090 700 300
+#87 DOIGT rien (texte « ضع البداية والنهاية، ثم ضع هذه القطعة عل »)
+#88 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE aa499523be | project=p-4ec3e1af no tuto
+#88 SON Son : rien ne joue.
+#88 > touche 814 1387
+#88 DOIGT tab_Structure « البنية »
+#89 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE bbf4345344 | project=p-4ec3e1af no tuto
+#89 SON Son : rien ne joue.
+#89 > appui-long 372 575
+#89 DOIGT rien
+#90 ROUTE dialogue:tl_open | MODE pro | EMPREINTE c542ce0118 | project=p-4ec3e1af no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 376 956
+#90 DOIGT tl_part_fade_in « ظهور تدريجي »
+#91 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 7fb325d1a7 | project=p-4ec3e1af no tuto
+#91 SON Son : rien ne joue.
+#91 LAYOUT CUT « تم: ظهور تدريجي على A · الغناء · القطعة 1 » ellipsized (« … »)
+#91 LAYOUT OVERLAP « Ma chanson préférée » over « تم: ظهور تدريجي على A · الغناء · القطعة 1 » (149 x 33 dp)
+#91 LAYOUT OVERLAP « 120 » over « تم: ظهور تدريجي على A · الغناء · القطعة 1 » (14 x 7 dp)
+#91 LAYOUT OVERLAP «  BPM » over « تم: ظهور تدريجي على A · الغناء · القطعة 1 » (66 x 5 dp)
+#91 LAYOUT OVERLAP « الغناء · القطعة 1 » over « تم: ظهور تدريجي على A · الغناء · القطعة 1 » (47 x 29 dp)
+#91 LAYOUT OVERLAP « الغناء · القطعة 1 » over « تراجع » (55 x 10 dp)
+#91 LAYOUT OVERLAP « الغناء · القطعة 1 » over the touchable « إغلاق » (142 x 33 dp)
+#91 LAYOUT OVERLAP « تم: ظهور تدريجي على A · الغناء · القطعة 1 » over the touchable « السرعة: 120 BPM تغيير السرعة » (90 x 15 dp)
+#91 LAYOUT OVERLAP « تم: ظهور تدريجي على A · الغناء · القطعة 1 » over the touchable « التشغيل من جزء » (53 x 31 dp)
+#91 > touche 515 68
+#91 DOIGT done_undo « تراجع »
+#92 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 2d3c7f7d69 | project=p-4ec3e1af no tuto
+#92 SON Son : rien ne joue.
+#92 > appui-long 372 575
+#92 DOIGT rien
+#93 ROUTE dialogue:tl_open | MODE pro | EMPREINTE c542ce0118 | project=p-4ec3e1af no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 376 212
+#93 DOIGT tl_open « فتح في المسارات الصوتية »
+#94 ROUTE tab_Sons | MODE pro | EMPREINTE a21ee54f30 | project=p-4ec3e1af no tuto
+#94 SON Son : rien ne joue.
+#94 LAYOUT CUT « A · الغناء · القطعة 1 » ellipsized (« … ») + drawn past its parent's edge (down, 36 dp shown of 45)
+#94 > glisse 750 890 750 600
+#94 DOIGT record_count_in « العدّ التنازلي: مازورة واحدة »
+#95 ROUTE tab_Sons | MODE pro | EMPREINTE 00a515bd17 | project=p-4ec3e1af no tuto
+#95 SON Son : rien ne joue.
+#95 > glisse 855 944 660 944
+#95 DOIGT dans:audio_trim_0 « بداية النطاق »
+#96 ROUTE tab_Sons | MODE pro | EMPREINTE 83e7309c7b | project=p-4ec3e1af no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 683 1038
+#96 DOIGT dans:audio_track_0 « الإبقاء على التحديد »
+#97 ROUTE tab_Sons | MODE pro | EMPREINTE a0abdcd4b1 | project=p-4ec3e1af no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 698 1266
+#97 DOIGT thumb_undo « تراجع »
+#98 ROUTE tab_Sons | MODE pro | EMPREINTE 4ccf9f6ceb | project=p-4ec3e1af no tuto
+#98 SON Son : rien ne joue.
+#98 > glisse 45 944 240 944
+#98 DOIGT dans:audio_trim_0 « نهاية النطاق »
+#99 ROUTE tab_Sons | MODE pro | EMPREINTE f530f91b6a | project=p-4ec3e1af no tuto
+#99 SON Son : rien ne joue.
+#99 > touche 415 1267
+#99 DOIGT thumb_play « تشغيل الأغنية »
+#100 ROUTE tab_Sons | MODE pro | EMPREINTE 67d77818c6 | project=p-4ec3e1af no tuto
+#100 SON Son : le morceau joue (partie « A ») ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#100 > fin
+#100 BENCH-VERDICT ok where=seat.fin
+#100 FIN : fin

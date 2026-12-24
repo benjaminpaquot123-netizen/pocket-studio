@@ -1,0 +1,33 @@
+Écran 75 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 116 Tempo » @ 60,123
+bouton « ? » @ 495,123
+titre « LE MIE TRACCE » @ 166,222
+texte « Tocca il nome di una traccia per cambiarne il suono; ▶ per ascoltarla da sola. » @ 270,306
+bouton « Batteria Cambia il suono » › @ 195,416
+bouton ▶ @ 387,420
+icône (curseurs) @ 462,420
+bouton (boussole) « Guida  · Aggiungi un basso 15 % » ⌄ [état « aperto »] @ 270,496
+texte « Una linea grave: genera una linea Acid 303, o suona note gravi sulla tastiera di una traccia. » @ 270,590
+texte « → » @ 61,687
+texte « Tocca a te: tocca “Genera una linea Acid 303”. » @ 289,709
+bouton « ↗ Genera una linea Acid 303 » @ 270,810
+texte « ↓ Più in basso » @ 134,886
+texte « ↓ La scheda » @ 405,886
+icône ↶ « Annulla » @ 60,953
+image ↷ @ 165,940
+bouton ▶ « il brano » @ 274,953
+texte « 116 Tempo » @ 379,953
+icône ⋮ « Altro » @ 480,953
+onglet (lignes et note) « Il mio brano » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « ●  REC » @ 304,1140
+texte « ✎  Annota » @ 404,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 134,1140

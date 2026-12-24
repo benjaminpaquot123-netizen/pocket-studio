@@ -1,0 +1,38 @@
+Écran 30 (1035x1243)
+dessin @ 518,36
+texte « Mélodie » @ 472,108
+texte « Fermer » @ 919,108
+bouton « Muet » @ 112,189
+bouton « Solo » @ 223,189
+texte « Volume » @ 477,258
+texte « -2,9 dB » @ 933,258
+curseur [état « -2,9 dB », à 67 %, poignée @ 678,327] @ 518,327
+texte « Place » @ 93,400
+bouton « ? » @ 145,399
+texte « Droite 25 % » @ 913,399
+curseur [état « Droite 25 % », à 62 %, poignée @ 626,472] @ 518,472
+bouton (barres de son) «  Ce qui joue » @ 287,559
+bouton (courbe) «  Courbes » @ 749,559
+texte « Effets » @ 91,625
+texte « Effets en place : 1 sur 8 » @ 180,670
+icône ⏻ @ 722,727
+icône ⌃ [désactivé] @ 794,727
+icône ⌄ [désactivé] @ 866,727
+icône ✕ @ 938,727
+bouton « 1. Égaliseur » [sélectionné] @ 374,727
+bouton « Tout » [sélectionné] @ 224,805
+bouton « B · Intro » @ 345,805
+bouton « C · Montée » @ 497,805
+bouton « D · Drop » @ 651,805
+bouton « E · Break » @ 795,805
+bouton « F · Drop 2 » [coupé] @ 923,805
+texte « Joue dans : » @ 115,805
+texte « Graves » @ 484,1006
+texte « 0,0 dB » @ 940,1006
+curseur [état « 0,0 dB », à 50 %, poignée @ 518,1057] @ 518,1057
+texte « Médiums » @ 484,1108
+texte « 0,0 dB » @ 940,1108
+curseur [état « 0,0 dB », à 50 %, poignée @ 518,1159] @ 518,1159
+texte « Aigus » @ 484,1210
+texte « 0,0 dB » @ 940,1210
+curseur [coupé, état « 0,0 dB », à 50 %, poignée @ 518,1241] @ 518,1241

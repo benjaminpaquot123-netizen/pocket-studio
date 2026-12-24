@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p3/d5/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p3/d5/lotJ/a (seat a, lot J; lang fr, device phone, font 100, mode simple, options -, mission tuto-facile, budget 250 gestures).
+Profile (id t183-Ja): 50 ans, répond au téléphone toute la journée ; niveau moyen, fait de la musique de temps en temps sur un téléphone ; veut épater ses amis. Création : Commence le cours amapiano, arrête-toi en plein milieu pour faire autre chose, reviens, puis décide de tout recommencer. Fonctions : TUT-002 = Choisir le niveau du tuto : Facile ou Pro ; TUT-003 = Reprendre plus tard le tuto là où on l'avait laissé + reprendre le tuto commencé, à son chapitre ; TUT-004 = Reprendre un tuto en cours ; TUT-065 = Recommencer le tuto dans un nouveau morceau vide ; TUT-066 = Quitter le tuto en gardant sa place ; TUT-007 = Apprendre à poser son premier kick, case par case + apprendre à poser le kick et ses variantes de force. Act as this person (habits, patience, vocabulary).
+Mission tuto-facile; its 3 goals (ids, the bench checks them): chap1 (1er chapitre fini), chap3 (3e chapitre fini), bravo (« Bravo » du tuto).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P002 | « Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. »
+  - id=P059 | « Bravo, c'est réussi ! » / « Réussi » / « Fait » (le tuto dit que l'étape est bonne)
+Your report docs/audits/ultra/sieges/tour-18/p3/d5/lotJ/a/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

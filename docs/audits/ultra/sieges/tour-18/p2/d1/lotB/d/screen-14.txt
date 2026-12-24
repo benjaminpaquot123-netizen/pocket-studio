@@ -1,0 +1,62 @@
+Écran 14 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+onglet « Acid 303 Boucle acide » [sélectionné] @ 103,183
+bouton « Synthé » @ 260,183
+bouton + «  Piste » @ 405,183
+icône « Partie : A » ▾ @ 82,258
+bouton « Do » @ 70,343
+bouton « – » @ 133,343
+bouton « – » @ 197,344
+bouton « – » @ 261,344
+bouton « – » @ 325,344
+bouton « – » @ 389,344
+bouton « – » @ 453,344
+bouton « – » @ 517,344
+bouton « – » @ 70,438
+bouton « – » @ 133,438
+bouton « – » @ 197,439
+bouton « – » @ 261,439
+bouton « – » @ 325,439
+bouton « – » @ 389,439
+bouton « – » @ 453,439
+bouton « – » @ 517,439
+texte « Touche une case pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence. » @ 294,533
+titre « CASE 1 » @ 122,673
+bouton « ? » @ 181,673
+bouton (cadenas) « Garder » @ 468,673
+texte « Do » @ 64,741
+bouton « Do# » @ 113,815
+bouton « Ré# » @ 185,815
+bouton « Fa# » @ 329,815
+bouton « Sol# » @ 401,815
+bouton « La# » @ 473,815
+bouton « Do » @ 78,845
+bouton « Ré » @ 150,845
+bouton « Mi » @ 222,845
+bouton « Fa » @ 294,845
+bouton « Sol » @ 366,845
+bouton « La » @ 438,845
+bouton « Si » @ 510,845
+bouton « Note » [coupé, sélectionné] @ 91,947
+bouton « Plus fort » [coupé, sélectionné] @ 217,947
+bouton « Glisse » [coupé] @ 352,947
+bouton (boussole) « Guide  · Pose un rythme 9 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 120 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

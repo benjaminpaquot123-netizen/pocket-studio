@@ -1,0 +1,43 @@
+Écran 57 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 290,55
+bouton « Simple » @ 634,55
+icône ● @ 747,55
+bouton ■ « this part » @ 841,55
+bouton « 120  Tempo » @ 107,148
+icône (flèches en boucle) « A looping bar 1/1 » ▾ @ 344,148
+bouton (flèches en boucle) « Loop » [allumé, état « on »] @ 707,148
+bouton « ? » @ 841,148
+bouton ← « More  · Settings » @ 450,234
+bouton « 85% » [coupé] @ 117,301
+bouton « 100% » [coupé] @ 263,301
+bouton « 115% » [coupé] @ 411,301
+bouton « 130% » [coupé, sélectionné] @ 558,301
+texte « Note names » @ 131,373
+bouton « Do Re Mi » [sélectionné] @ 145,456
+bouton « C D E » @ 317,456
+titre « TOUCH » @ 131,611
+texte « Vibrations » @ 128,680
+bouton [allumé] @ 795,698
+texte « A light vibration on pads and long presses. » @ 308,722
+texte « Feel the beat in Live » @ 201,790
+bouton [allumé] @ 795,808
+texte « A light vibration on every beat while the Live page plays. » @ 392,832
+texte « Keep the screen on during playback » @ 318,900
+bouton [allumé] @ 795,918
+texte « The screen doesn't turn off while the music plays. » @ 354,942
+titre « SOUND » [coupé] @ 131,1068
+bouton (boussole) « Guide  · Add a bass 35 % » ⌃ [état « folded »] @ 450,1134
+icône ↶ « Undo » @ 116,1228
+image ↷ @ 279,1215
+bouton ▶ « the song » @ 442,1228
+texte « 120 Tempo » @ 612,1228
+icône ⋮ « More » @ 783,1228
+onglet (lignes et note) « My song » @ 84,1353
+onglet (quatre carrés) « Rhythm » @ 267,1353
+onglet (touches de piano) « Keyboard » @ 450,1353
+onglet (curseurs) « Mix » @ 633,1353
+onglet (trois points reliés) « Share » @ 816,1353
+texte « ●  REC » @ 602,1470
+texte « ✎  Note » @ 727,1470
+texte « ⋯ » @ 837,1470
+texte « Feedback mode » @ 278,1470

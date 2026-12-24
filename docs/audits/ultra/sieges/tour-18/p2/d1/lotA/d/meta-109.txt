@@ -1,0 +1,2 @@
+route=dialogue:workshop_pad_busy
+nouvelle=0

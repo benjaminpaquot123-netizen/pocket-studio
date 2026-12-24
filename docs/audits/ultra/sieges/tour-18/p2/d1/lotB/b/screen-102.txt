@@ -1,0 +1,34 @@
+Écran 102 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 116 Tempo » @ 60,123
+texte « A partenza battuta 1/2 » @ 265,123
+bouton « ? » @ 495,123
+bouton (micro) « Registra la mia voce » @ 141,387
+bouton (notes sur une pile) « Libreria suoni » @ 398,387
+bouton « La mia libreria » ★ [coupé] @ 141,491
+bouton « Segnala un bug » (insecte) [coupé] @ 398,491
+texte « Tocca a te: sul pad “Hi-hat”, tocca le caselle tratteggiate. » [coupé] @ 270,547
+icône « Continua a leggere » ⌄ @ 270,603
+bouton (doigt qui touche) «   Lo faccio io » @ 270,675
+bouton ▶ «  Ascolta l'esempio » @ 142,773
+bouton (œil) «  Mostrami » @ 397,773
+icône ← «  Indietro » @ 109,868
+icône (liste) « Capitoli » @ 280,868
+icône « Avanti  » → @ 440,868
+icône ↶ « Annulla » @ 60,953
+image ↷ @ 165,940
+bouton ▶ « il brano » @ 274,953
+texte « 116 Tempo » @ 379,953
+icône ⋮ « Altro » @ 480,953
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « ●  REC » @ 304,1140
+texte « ✎  Annota » @ 404,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 134,1140

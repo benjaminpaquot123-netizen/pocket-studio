@@ -1,0 +1,78 @@
+Écran 66 (616x1371)
+icône ← @ 42,49
+titre « Briques » @ 126,13
+icône − @ 225,49
+texte « 138 Tempo » @ 300,49
+icône + @ 375,49
+texte « ■ Arrêté » @ 475,49
+texte « REC » @ 568,49
+bouton ▶ @ 123,62
+texte « Drop mesure 1/8 » [désactivé] @ 81,128
+bouton « ? » @ 571,128
+bouton « Nouvelle version » @ 210,200
+bouton « Ajouter à la suite » @ 416,200
+texte « Versions (1) » @ 191,278
+texte « La prise : » @ 57,239
+bouton « Lancer à 2 mesures » @ 131,365
+icône − @ 480,365
+icône + @ 568,365
+texte « Cases » @ 411,365
+texte « 8 » @ 524,365
+bouton « ? » @ 272,365
+texte « Batterie » @ 178,429
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 178,465
+texte « Acid 303 » @ 349,429
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 349,465
+texte « Souffle montant » @ 520,429
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 520,465
+bouton « ? » @ 51,449
+bouton « A » @ 51,519
+dessin @ 178,519
+dessin « Acid 303 · A · Intro · prêt » @ 349,519
+dessin @ 520,519
+bouton « B » @ 51,570
+dessin @ 178,570
+dessin « Acid 303 · B · Groove · prêt » @ 349,570
+dessin @ 520,570
+bouton « C » @ 51,621
+dessin @ 178,621
+dessin « Acid 303 · C · Drop · prêt » @ 349,621
+dessin @ 520,621
+bouton « D » [coupé] @ 51,655
+dessin [coupé] @ 178,655
+dessin « Acid 303 · D · Break · prêt » [coupé] @ 349,655
+dessin [coupé] @ 520,655
+bouton « ■ Tout » @ 51,699
+bouton « ■ » @ 178,699
+bouton « ■ » @ 349,699
+bouton « ■ » @ 520,699
+texte « Briques » @ 63,786
+texte « Pads » @ 144,786
+bouton « Effets » [sélectionné] @ 220,786
+texte « Notes » @ 302,786
+texte « Acid 303 » @ 392,786
+icône (quatre coins) @ 490,786
+icône ⌄ @ 568,786
+bouton (flèche en rond) @ 51,867
+bouton (cadenas ouvert) [état « les effets s'arrêtent quand le doigt part »] @ 135,867
+bouton (roue dentée) @ 219,867
+bouton « Filtre DJ » [sélectionné] @ 328,867
+bouton « Acide » @ 446,867
+bouton « Espace » [coupé] @ 552,867
+bouton « Appui » [sélectionné] @ 76,945
+texte « Tenu » @ 184,945
+texte « Répéter » @ 307,945
+texte « Dub » @ 423,945
+texte « Montée » @ 532,945
+texte « ↑ Résonance » @ 86,999
+texte « Lâche : tout revient » @ 382,999
+dessin [coupé] @ 308,1098
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

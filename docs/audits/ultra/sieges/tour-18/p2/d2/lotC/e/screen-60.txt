@@ -1,0 +1,18 @@
+Écran 60 (540x1170)
+texte « Proyekku » @ 194,90
+texte « Rekam » @ 323,90
+texte « Putar bagian ini » @ 407,123
+texte « Tempo » @ 184,132
+texte « Ganti tampilan » @ 148,240
+texte « Panduan: sampai mana lagumu » @ 56,770
+bouton « Sembunyikan label » @ 156,860
+bouton « 🐞 Laporkan bug » @ 397,860
+texte « Urutan bagian » @ 44,958
+texte « Main live » @ 324,959
+texte « Trekmu » @ 133,969
+texte « Volume » @ 234,969
+texte « Proyek, bantuan » @ 453,965
+texte « ●  REC » @ 312,1140
+texte « ✎  Catat » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode masukan » @ 138,1140

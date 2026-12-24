@@ -1,0 +1,6 @@
+Écran 3 (540x1170)
+icône ← @ 54,48
+texte « Einfach oder Pro? » @ 306,48
+texte « Wie willst du diesen Song sehen? Du kannst es jederzeit oben mit dem Umschalter ändern. » @ 270,156
+bouton « Einfach Zum Einstieg: 5 Tabs, große Knöpfe und Alltagswörter. » @ 270,671
+bouton « Pro Für mehr: alle Werkzeuge, Struktur, Sounds, Mix und Live. » @ 270,884

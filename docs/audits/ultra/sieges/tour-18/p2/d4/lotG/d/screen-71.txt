@@ -1,0 +1,26 @@
+Écran 71 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 120 Tempo » @ 83,144
+bouton « ? » @ 495,144
+bouton ← « Altro  · Aiuto » @ 270,240
+titre « AIUTO » @ 129,342
+bouton « Imparo Fai tutto il brano da solo, passo dopo passo: io ti spiego e controllo. » @ 270,522
+bouton « Il mio primo brano, con la Guida » @ 270,746
+bouton (boussole) « Guida  · Fai una seconda parte 26 % » ⌃ [état « chiuso »] @ 270,855
+bouton ▶ « il brano » @ 277,941
+texte « 120 Tempo » @ 382,940
+icône ↶ « Annulla » @ 60,941
+icône ↷ « Ripristina » @ 167,941
+icône ⋮ « Altro » @ 482,941
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « ●  REC » @ 242,1140
+texte « ✎  Annota » @ 377,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 99,1140

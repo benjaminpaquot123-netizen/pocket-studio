@@ -1,0 +1,50 @@
+Écran 101 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 190,42
+texte « Pro » @ 408,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+icône « F batt. 24/32 » ▾ @ 226,114
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 468,114
+bouton « ? » @ 571,114
+onglet « Linea del tempo » @ 129,186
+onglet « Parti » [sélectionné] @ 280,186
+bouton « + E » [coupé] @ 95,233
+bouton « + F » [coupé] @ 209,233
+bouton « + G » [coupé] @ 325,233
+bouton « + H » [coupé] @ 443,233
+bouton « + Nuova parte (copia di F) » @ 210,302
+bouton « + Nuova parte vuota » @ 182,383
+texte « − / + : ripetizioni. Grigi: durata fissa (consigliata o Live) o 1 sola volta. » @ 308,458
+bouton (barres de son) «   Cosa suona in F » @ 308,533
+titre « IMPOSTAZIONI DEL BRANO » @ 308,599
+bouton « fermati » @ 200,665
+bouton « ricomincia » [sélectionné] @ 349,665
+texte « Alla fine: » @ 84,665
+texte « Durante la riproduzione: » @ 161,749
+bouton « segui il brano » @ 387,749
+bouton « resta sulla mia parte » [sélectionné] @ 170,821
+texte « Le schermate restano sulla parte scelta: la modifichi mentre il brano continua. » @ 308,896
+bouton « ? » @ 242,956
+texte « Battiti per battuta: » @ 131,957
+bouton « 2/4 » @ 84,1024
+bouton « 3/4 » [sélectionné] @ 178,1024
+bouton « 4/4 » @ 273,1024
+bouton « 5/4 » @ 367,1024
+bouton « 6/4 » @ 461,1024
+bouton (boussole) « Guida  · Lo stile, il tempo e la tonalità 39 % » ⌃ [état « chiuso »] @ 308,1083
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » @ 152,1155
+icône ↷ « Ripristina » [désactivé] @ 249,1155
+bouton ■ « il brano » @ 347,1155
+texte « 140 Tempo » @ 451,1155
+icône (trois points reliés) « Condividi » @ 554,1155
+onglet (ligne brisée et points) « Struttura » [sélectionné] @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

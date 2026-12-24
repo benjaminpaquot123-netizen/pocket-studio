@@ -1,0 +1,14 @@
+Écran 96 (900x1509)
+dessin @ 450,754
+dessin @ 450,885
+texte « Drum kit » @ 91,944
+bouton « Close » @ 810,957
+texte « Tap a kit: it replaces the sounds of the 16 pads. Undo brings them back. » @ 349,978
+texte « In the app » @ 74,1023
+bouton « Studio » @ 234,1095
+bouton « Classic » @ 666,1095
+bouton « Trap (808) » @ 234,1191
+bouton « Drill (808) » @ 666,1191
+bouton « Drum & bass » @ 234,1287
+texte « Downloaded packs » @ 121,1359
+bouton « Reggaeton » @ 234,1431

@@ -1,0 +1,13 @@
+Écran 61 (900x1509)
+dessin @ 450,754
+dessin @ 450,960
+texte « Drum kit » @ 91,1019
+bouton « Close » @ 810,1032
+texte « Tap a kit: it replaces the sounds of the 16 pads. Undo brings them back. » @ 349,1053
+texte « In the app » @ 74,1098
+bouton « Studio » @ 234,1170
+bouton « Classic » @ 666,1170
+bouton « Trap (808) » @ 234,1266
+bouton « Drill (808) » @ 666,1266
+bouton « Drum & bass » @ 234,1362
+texte « More kits: download packs in the sound library, or the instrument bank in Sounds › a track › Instruments. » @ 450,1446

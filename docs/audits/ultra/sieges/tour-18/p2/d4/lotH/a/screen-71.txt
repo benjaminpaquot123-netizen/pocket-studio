@@ -1,0 +1,96 @@
+Écran 71 (1920x1200)
+icône (dossier ouvert) ✓ « Reggaeton Sauvegardé » @ 625,42
+bouton « Simple » @ 1292,42
+bouton « C · Refrain » ▾ @ 1427,42
+icône ↶ @ 1547,42
+icône ● @ 1619,42
+bouton ■ « cette partie » @ 1698,42
+bouton ▶ « le morceau » @ 1796,42
+icône ⋮ @ 1875,42
+bouton « 96  Tempo » @ 75,114
+icône (flèches en boucle) « Refrain en boucle mesure 5/8 » ▾ @ 284,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 1757,114
+bouton « ? » @ 1875,114
+onglet (lignes et note) « Mon morceau » @ 66,193
+onglet (quatre carrés) « Rythme » @ 60,280
+onglet (touches de piano) « Clavier » [sélectionné] @ 60,367
+onglet (curseurs) « Mix » @ 60,454
+onglet (trois points reliés) « Partager » @ 60,541
+bouton « Stabs Stab 1 · Sélection Reggaeton et afro » @ 265,183
+bouton « Lead Cloche » ⋮ @ 469,183
+icône ♪ « Son » @ 605,183
+bouton « Contre-chant Son court » @ 755,183
+bouton « Doublure Sample » @ 922,183
+bouton « Texture Souffle » @ 1060,183
+bouton « Souffle montant Synthé » @ 1233,183
+bouton + «  Piste » @ 1423,183
+image (flèches en boucle) @ 163,243
+texte « Partie : C · Refrain » @ 276,243
+texte « Elle tourne en boucle pendant que tu la modifies. ⟳ Boucler, en haut, pour reprendre le morceau. » @ 589,271
+texte « Remplace les notes de la piste choisie (Annuler les rend). Une piste par rôle : basse, accords, arpège. » [coupé] @ 630,303
+texte « Jeu des accords » @ 252,351
+texte « Agit sur les accords (plusieurs notes en même temps). » @ 416,391
+bouton « Non » [sélectionné] @ 341,453
+bouton « ↑ » @ 432,453
+bouton « ↓ » @ 513,453
+bouton « ↑↓ » @ 602,453
+bouton « Hasard » @ 716,453
+bouton « Motif » @ 838,453
+texte « Arpège » @ 203,453
+bouton « ? » @ 259,453
+bouton « Non » [sélectionné] @ 341,537
+bouton « Léger » @ 449,537
+bouton « Moyen » @ 571,537
+bouton « Lent » @ 686,537
+texte « Strum » @ 196,537
+texte « Le son de la piste (le même pour toutes ses notes) » @ 379,631
+titre « LE SON » @ 230,702
+texte « Cloche » @ 209,750
+bouton « Changer le son » @ 1026,816
+image (touches de piano) @ 155,936
+dessin @ 1026,897
+icône − @ 1625,936
+icône + @ 1788,936
+texte « Octave 3 » @ 1706,936
+icône ⌄ @ 1860,936
+texte «   Clavier » @ 886,936
+texte « Do » [désactivé, état « Hors de la gamme du morceau »] @ 198,1044
+bouton @ 239,1016
+bouton @ 281,1044
+dessin « Ré♯ 3 » [désactivé, état « Hors de la gamme du morceau »] @ 322,1016
+bouton @ 364,1044
+dessin « Fa 3 » [désactivé, état « Hors de la gamme du morceau »] @ 447,1044
+bouton @ 488,1016
+bouton @ 530,1044
+dessin « Sol♯ 3 » [désactivé, état « Hors de la gamme du morceau »] @ 571,1016
+bouton @ 613,1044
+dessin « La♯ 3 » [désactivé, état « Hors de la gamme du morceau »] @ 653,1016
+bouton @ 696,1044
+texte « Do » [désactivé, état « Hors de la gamme du morceau »] @ 779,1044
+bouton @ 819,1016
+bouton @ 862,1044
+dessin « Ré♯ 4 » [désactivé, état « Hors de la gamme du morceau »] @ 902,1016
+bouton @ 945,1044
+dessin « Fa 4 » [désactivé, état « Hors de la gamme du morceau »] @ 1028,1044
+bouton @ 1067,1016
+bouton @ 1111,1044
+dessin « Sol♯ 4 » [désactivé, état « Hors de la gamme du morceau »] @ 1150,1016
+bouton @ 1194,1044
+dessin « La♯ 4 » [désactivé, état « Hors de la gamme du morceau »] @ 1233,1016
+bouton @ 1277,1044
+texte « Do » [désactivé, état « Hors de la gamme du morceau »] @ 1360,1044
+bouton @ 1399,1016
+bouton @ 1443,1044
+dessin « Ré♯ 5 » [désactivé, état « Hors de la gamme du morceau »] @ 1481,1016
+bouton @ 1526,1044
+dessin « Fa 5 » [désactivé, état « Hors de la gamme du morceau »] @ 1609,1044
+bouton @ 1647,1016
+bouton @ 1692,1044
+dessin « Sol♯ 5 » [désactivé, état « Hors de la gamme du morceau »] @ 1730,1016
+bouton @ 1775,1044
+dessin « La♯ 5 » [désactivé, état « Hors de la gamme du morceau »] @ 1813,1016
+bouton @ 1856,1044
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

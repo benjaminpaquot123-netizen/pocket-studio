@@ -1,0 +1,10 @@
+Écran 61 (616x1371)
+texte « Está listo » @ 114,507
+texte « Pop-canción-20261224-051448.m4a, también hay una copia en Música › BenStudio. » @ 308,585
+texte « Duración: 3 min 43 s » @ 130,634
+texte « Nivel: más suave que el objetivo · Auto (estilo) » @ 245,667
+texte « Volumen · −10,4 » @ 109,700
+texte « Sin saturación. » @ 104,733
+texte « Archivo M4A: ligero, se reproduce en cualquier dispositivo. » @ 305,766
+texte « Ver mis archivos » @ 377,852
+texte « OK » @ 536,852

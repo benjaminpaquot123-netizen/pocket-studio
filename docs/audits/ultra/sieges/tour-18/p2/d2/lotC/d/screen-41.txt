@@ -1,0 +1,53 @@
+Écran 41 (900x1509)
+texte « Faça uma música pra mim » @ 229,35
+icône ✕ @ 858,48
+texte « Etapa 10 de 11 · Afrobeats » @ 140,69
+bouton « Trocar » @ 394,120
+texte « Esta música ficará no modo Pro. » @ 171,120
+bouton (éclair) (dents de scie) « Pluck future Serra · 4 vozes · curto » [coupé] @ 243,199
+icône ☆ [coupé] @ 396,190
+bouton (éclair) (créneaux) « Arpejo Quadrada · curto » [coupé] @ 657,199
+icône ☆ [coupé] @ 810,190
+bouton (éclair) (zigzag) « Sino Triângulo · curto » @ 243,276
+icône ☆ @ 396,276
+bouton (éclair) (créneaux) « Órgão Quadrada · sustentado » @ 657,276
+icône ☆ @ 810,276
+bouton (éclair) (zigzag) « Piano elétrico Triângulo · sustentado » @ 243,384
+icône ☆ @ 396,384
+bouton (éclair) « Lead filtrado Dois osciladores e um filtro » @ 657,385
+icône ☆ @ 810,385
+bouton (éclair) « Lead chiptune Os videogames 8 bits » @ 243,494
+icône ☆ @ 396,494
+bouton (éclair) « Voz de robô Vogais que cantam » @ 657,494
+icône ☆ @ 810,494
+bouton (éclair) « Piano FM Os sons do DX7, série 2 » @ 243,602
+icône ☆ @ 396,602
+bouton (éclair) « Rhodes FM Os sons do DX7, série 2 » @ 657,602
+icône ☆ @ 810,602
+bouton (barres de son) « Vibrafone FM Tocando… » [sélectionné] @ 243,710
+icône ☆ @ 396,710
+bouton (éclair) « Sino FM Os sons do DX7, série 2 » @ 657,710
+icône ☆ @ 810,710
+bouton (éclair) « Stab metálico Sinos e metais » @ 243,818
+icône ☆ @ 396,818
+bouton (éclair) « Sino (Plaits) Marimba, sinos, madeira » @ 657,818
+icône ☆ @ 810,818
+bouton (éclair) « Pluck 1 · Seleção Boom bap Sample de um pack » @ 243,928
+icône ☆ @ 396,928
+bouton (éclair) « Pluck 2 · Seleção Boom bap Sample de um pack » @ 657,928
+icône ☆ @ 810,928
+bouton (éclair) « Pluck 3 · Seleção Boom bap Sample de um pack » @ 243,1040
+icône ☆ @ 396,1040
+bouton (éclair) « Pluck 4 · Seleção Boom bap Sample de um pack » @ 657,1040
+icône ☆ @ 810,1040
+bouton (éclair) « Stab 1 · Seleção Reggaeton e afro Sample de um pack » @ 243,1152
+icône ☆ @ 396,1152
+bouton (éclair) « Stab 2 · Seleção Reggaeton e afro Sample de um pack » @ 657,1152
+icône ☆ @ 810,1152
+bouton (éclair) « Stab 3 · Seleção Reggaeton e afro Sample de um pack » @ 243,1264
+icône ☆ @ 396,1264
+bouton (éclair) « Stab 4 · Seleção Reggaeton e afro Sample de um pack » @ 657,1264
+icône ☆ @ 810,1264
+texte « Toque num som para ouvi-lo com a bateria e as faixas já escolhidas. Os sons dos packs baixados ficam no fim da lista. » @ 450,1353
+bouton « Voltar » @ 229,1455
+bouton « Próximo » @ 670,1455

@@ -1,0 +1,19 @@
+Écran 5 (1035x1243)
+texte « Trance » [coupé] @ 237,42
+texte « House » @ 237,108
+texte « Deep house » @ 237,180
+texte « Tech house » @ 237,252
+texte « Acid house » @ 237,324
+texte « UK Garage » @ 237,396
+texte « Drum & bass » @ 237,468
+texte « Jump up DnB » @ 237,540
+texte « Dubstep » @ 237,612
+texte « Minimal » @ 237,684
+texte « Gabber » @ 237,756
+texte « Afro house » @ 237,828
+texte « Speed garage » @ 237,900
+texte « Amapiano » @ 237,972
+texte « Disco / funk » @ 237,1044
+texte « Liquid DnB » @ 237,1116
+texte « Neurofunk » @ 237,1188
+texte « Jungle » [coupé] @ 237,1227

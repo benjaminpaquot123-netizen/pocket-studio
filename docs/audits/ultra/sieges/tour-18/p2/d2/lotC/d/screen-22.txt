@@ -1,0 +1,37 @@
+Écran 22 (900x1509)
+texte « Faça uma música pra mim » @ 229,35
+icône ✕ @ 858,48
+texte « Etapa 5 de 11 · Afrobeats » @ 136,69
+bouton « Trocar » @ 394,120
+texte « Esta música ficará no modo Pro. » @ 171,120
+image ✓ @ 13,1246
+bouton « Criar agora com as escolhas recomendadas » @ 450,228
+titre « HI-HAT FECHADO » @ 226,342
+bouton [allumé] @ 622,342
+texte « Usar esta linha » @ 497,342
+texte « O “tic-tic” regular e leve: ele dá velocidade e groove. » @ 342,408
+texte « Em Afrobeats: um shaker (um pequeno chocalho) sem parar, mais forte nos tempos: é o motor do groove. » @ 450,468
+texte « 1 » @ 144,592
+texte « 2 » @ 348,592
+texte « 3 » @ 552,592
+texte « 4 » @ 756,592
+texte « Prévia: você poderá mudar estas casas depois, na grade. » @ 304,629
+texte « A » @ 63,676
+texte « B » @ 114,676
+texte « C » @ 165,676
+texte « D » @ 216,676
+texte « Toca em todas as partes » @ 375,676
+bouton ▶ «   Com a batida » @ 731,799
+titre « ESCOLHA O SOM » @ 323,799
+icône ← @ 78,883
+texte « Sons embutidos » @ 486,883
+bouton (points en rond) « Shaker » [sélectionné] @ 243,979
+icône ☆ @ 396,979
+bouton (points en rond) « Hi-hat » @ 657,979
+icône ☆ @ 810,979
+texte « Toque num som para ouvir e escolher; “Com a batida” toca ele com as linhas já escolhidas. » @ 450,1066
+texte « Excluir » @ 828,1171
+texte « Pack Afrobeats: 108 sons no aparelho. » @ 396,1171
+texte « Pronto: estes packs estão no seu celular: Afrobeats, Seleção Reggaeton e afro, Seleção Boom bap. » @ 468,1255
+bouton « Voltar » @ 229,1455
+bouton « Próximo » @ 670,1455

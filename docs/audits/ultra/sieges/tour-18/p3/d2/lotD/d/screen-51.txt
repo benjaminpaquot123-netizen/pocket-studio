@@ -1,0 +1,45 @@
+Écran 51 (540x1170)
+icône ✓ « ポップ 保存しました » @ 274,56
+bouton « プロ » @ 490,56
+icône (dossier ouvert) @ 151,155
+icône ● @ 407,155
+bouton ▶ « このパート » @ 487,155
+bouton « H » ▾ @ 332,155
+bouton « 116 BPM » @ 61,257
+texte « ポストサビ 37/100 » @ 231,257
+bouton (flèches en boucle) [état « オフ »] @ 414,257
+bouton « ? » @ 495,257
+onglet « ボーカル マイク » [coupé] @ 43,378
+onglet « リミックス 分離 » @ 200,378
+bouton « ベース 丸いベース » [coupé] @ 427,378
+image ← @ 10,379
+image → @ 529,379
+texte « パート：H · ポストサビ » @ 226,474
+bouton « キック FX » @ 78,569
+bouton « キック 2 » @ 206,569
+bouton « スネア FX » @ 334,569
+bouton « スネア 2 » @ 462,569
+bouton « クラップ FX » @ 78,659
+bouton « ハイハット L 30 » @ 206,659
+bouton « オープン- ハイハット R 30 » @ 334,659
+bouton « ロータム » @ 462,659
+bouton « ミッドタム R 45 » @ 78,745
+bouton « ハイタム » @ 206,745
+bouton « シェイカー R 50 » @ 334,745
+bouton « カウベル » @ 462,745
+bouton (boussole) « ガイド  · キック：音、パターン、鳴る場所 31 % » ⌃ [état « 折りたたみ »] @ 270,819
+icône (dossier ouvert) « 曲 » @ 48,904
+bouton ▶ « 曲 » @ 309,905
+texte « 116 テンポ » @ 400,904
+icône ↶ « 元に戻す » @ 139,905
+icône ↷ « やり直す » @ 224,905
+icône (trois points reliés) « シェア » @ 491,905
+onglet (touches de piano) « サウンド » [sélectionné] @ 160,1032
+onglet (curseurs) « ミックス » @ 271,1032
+onglet ⋮ « その他 » @ 491,1032
+onglet (ligne brisée et points) « 構成 » @ 49,1032
+onglet (neuf points) « Live » @ 381,1032
+texte « フィードバックモード » @ 121,1140
+texte « ●  REC » @ 285,1140
+texte « ✎  メモ » @ 398,1140
+texte « ⋯ » @ 492,1140

@@ -1,0 +1,63 @@
+Écran 74 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Wokal Mikrofon » [coupé] @ 33,186
+onglet « Remix Rozdziel » @ 124,186
+bouton « Syntezator » @ 279,186
+bouton « Bas Okrągły » ⋮ @ 445,186
+icône ♪ « Dźwięk » @ 601,186
+bouton « Efekty » @ 748,186
+bouton «  Ścieżka » + [coupé] @ 852,186
+image ← @ 10,187
+image → @ 889,187
+texte « Część: A » @ 65,249
+texte « Do rytmu 50% » [coupé] @ 412,272
+texte « 100% » [coupé] @ 556,272
+texte « Wyczyść » [coupé] @ 718,272
+texte « takt » @ 84,302
+bouton « 1 » @ 492,314
+texte « A » @ 84,368
+texte « G♯ » @ 84,410
+texte « G » @ 84,452
+texte « F♯ » @ 84,494
+texte « F » @ 84,536
+texte « E » @ 84,578
+texte « D♯ » @ 84,620
+texte « D » @ 84,662
+texte « C♯ » @ 84,704
+texte « C3 » @ 84,746
+texte « B » @ 84,788
+texte « A♯ » @ 84,830
+texte « A » @ 84,872
+texte « G♯ » @ 84,914
+texte « G » @ 84,956
+texte « F♯ » @ 84,998
+texte « F » @ 84,1040
+texte « E » @ 84,1082
+texte « D♯ » @ 84,1124
+texte « D » [coupé] @ 84,1155
+dessin « Siatka nut: 2 nuty » [coupé] @ 492,756
+texte « Siła » [coupé] @ 84,1180
+bouton (boussole) « Przewodnik  · Zrób drugą część 31 % » ⌃ [état « zwinięte »] @ 450,1221
+icône (dossier ouvert) « Utwory » @ 48,1293
+icône ↶ « Cofnij » @ 198,1293
+icône ↷ « Ponów » [désactivé] @ 341,1293
+bouton ▶ « utwór » @ 485,1293
+texte « 100 Tempo » @ 634,1293
+icône (trois points reliés) « Udostępnij » @ 788,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » [sélectionné] @ 268,1389
+onglet (curseurs) « Miks » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

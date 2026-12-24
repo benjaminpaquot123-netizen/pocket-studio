@@ -1,0 +1,60 @@
+Écran 75 (1035x1243)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 337,42
+texte « Pro » @ 702,42
+icône ↶ @ 774,42
+icône ↷ @ 846,42
+icône ● @ 918,42
+bouton ▶ « dit deel » @ 990,42
+bouton « 108  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Tijdlijn » @ 81,186
+onglet « Onderdelen » [sélectionné] @ 222,186
+titre « HET NUMMER » @ 157,279
+bouton « ? » @ 251,279
+texte « De tijdlijn zet je delen op volgorde, elk met zijn lengte in maten. Voeg ze op volgorde toe. » @ 263,340
+texte « Toevoegen: » @ 100,394
+bouton « + A » @ 96,457
+bouton « + Nieuw deel (kopie van A) » @ 216,538
+bouton « + Nieuw leeg deel » @ 170,619
+bouton (barres de son) «   Wat speelt in het nummer » @ 263,703
+titre « INSTELLINGEN VAN HET NUMMER » @ 263,769
+texte « Aan het einde: » @ 112,835
+bouton « stoppen » [sélectionné] @ 261,835
+bouton « herhalen » @ 407,835
+bouton « nummer volgen » [coupé, sélectionné] @ 364,907
+texte « Tijdens het afspelen: » [coupé] @ 145,911
+titre « BLOKKEN » @ 644,279
+bouton « ? » @ 716,279
+texte « Een blok = de drums, de acid en de noten van een deel. De delen van het nummer zijn ermee gemaakt. Tik erop om het aan te passen, houd vast en sleep om het te verplaatsen. » @ 771,367
+bouton « 8 » [sélectionné] @ 663,469
+bouton « 16 » @ 744,469
+bouton « 24 » @ 827,469
+texte « Tonen: » @ 584,469
+bouton « A 4 maten » @ 600,559
+bouton « B leeg » @ 714,559
+bouton « C leeg » @ 828,559
+bouton « D leeg » @ 942,559
+bouton « E leeg » @ 600,656
+bouton « F leeg » @ 714,656
+bouton « G leeg » @ 828,656
+bouton « H leeg » @ 942,656
+bouton (crayon) « Naam geven » @ 600,750
+bouton + « Nieuw » @ 714,750
+bouton (deux feuilles) « Dupliceren » @ 828,750
+bouton (poubelle et traits) « Wissen » @ 942,750
+bouton (boussole) « Gids  · Zet een ritme neer 9 % » ⌃ [état « ingeklapt »] @ 517,955
+icône (dossier ouvert) « Nummers » @ 48,1027
+icône ↶ « Ongedaan » @ 219,1027
+icône ↷ « Opnieuw » @ 384,1027
+bouton ▶ « het nummer » @ 559,1027
+texte « 108 Tempo » @ 740,1027
+icône (trois points reliés) « Delen » @ 909,1027
+onglet (ligne brisée et points) « Structuur » [sélectionné] @ 99,1123
+onglet (touches de piano) « Klanken » @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Meer » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Noteren » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedbackmodus » @ 385,1213

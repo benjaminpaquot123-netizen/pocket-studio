@@ -1,0 +1,4 @@
+Écran 18 (1200x540)
+texte « Klocki i pola » @ 321,174
+texte « Każdy wiersz to klocek (A, B, C…), każda kolumna to ścieżka. Dotknij pola, by je odpalić, litery, by odpalić cały wiersz, ■, by zatrzymać. » @ 600,252
+texte « Jasne » @ 934,354

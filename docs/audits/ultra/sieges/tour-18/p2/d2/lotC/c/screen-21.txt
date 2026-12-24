@@ -1,0 +1,7 @@
+Écran 21 (588x1278)
+texte « 무엇을 녹음할까요? » @ 179,402
+bouton (micro) «   마이크: 목소리, 기타, 악기 » @ 294,492
+bouton (touches de piano) «   건반으로 멜로디 » @ 294,582
+bouton (quatre carrés) «   패드 (드럼) » @ 294,672
+icône (chronomètre) «   카운트인: 1마디 » @ 141,759
+texte « 취소 » @ 508,867

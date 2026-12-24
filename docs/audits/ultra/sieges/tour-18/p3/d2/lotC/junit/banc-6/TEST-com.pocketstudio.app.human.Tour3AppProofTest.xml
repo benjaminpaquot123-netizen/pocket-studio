@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.human.Tour3AppProofTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-24T05:04:20.315Z" hostname="vm" time="0.479">
+  <properties/>
+  <testcase name="theSongPlaysFromAPartOrATakeWithAnEngine" classname="com.pocketstudio.app.human.Tour3AppProofTest" time="0.368"/>
+  <testcase name="padLiveRowsAndStopAllGoToTheEngine" classname="com.pocketstudio.app.human.Tour3AppProofTest" time="0.049"/>
+  <testcase name="withoutAnEngineNothingPlays" classname="com.pocketstudio.app.human.Tour3AppProofTest" time="0.032"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before Tour3AppProofTest.theSongPlaysFromAPartOrATakeWithAnEngine
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

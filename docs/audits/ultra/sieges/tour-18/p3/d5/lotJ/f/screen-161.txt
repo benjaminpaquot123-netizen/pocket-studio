@@ -1,0 +1,66 @@
+Écran 161 (900x1509)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 324,42
+bouton « Eenvoudig » @ 693,42
+icône ● @ 783,42
+bouton ▶ « dit deel » @ 855,42
+bouton « 140  Tempo » @ 83,114
+icône « Opbouw maat 17/112 » ▾ @ 256,114
+bouton « ? » @ 855,114
+bouton « ▶ Deel in een lus » @ 407,192
+bouton « ↺ Alles weer normaal » @ 708,192
+texte « Mix » @ 48,193
+texte «  · Mijn project 1 » @ 153,193
+bouton « ? » @ 250,192
+bouton « ? » @ 539,192
+texte « Jouw beurt: zet harder wat je moet horen, zachter wat stoort. Tik op ▶ om een spoor alleen te horen. » @ 453,282
+bouton « Drums ▸ » [état « gesloten »] @ 84,375
+curseur [état « Normaal », à 80 %, poignée @ 84,469] @ 84,552
+texte « Normaal » @ 84,709
+bouton (haut-parleur et ondes) [coupé, allumé, état « aan »] @ 55,744
+bouton ▶ [coupé] @ 109,744
+texte « Acid 303 » @ 216,375
+curseur [état « Normaal », à 80 %, poignée @ 216,469] @ 216,552
+texte « Normaal » @ 216,709
+bouton (haut-parleur et ondes) [coupé, allumé, état « aan »] @ 190,744
+bouton ▶ [coupé] @ 241,744
+texte « Bas » @ 339,375
+curseur [état « Normaal », à 80 %, poignée @ 339,469] @ 339,552
+texte « Normaal » @ 339,709
+bouton (haut-parleur et ondes) [coupé, allumé, état « aan »] @ 313,744
+bouton ▶ [coupé] @ 364,744
+texte « Akkoorden » @ 462,375
+curseur [état « −3 », à 67 %, poignée @ 462,504] @ 462,552
+texte « −3 » @ 462,709
+bouton (haut-parleur et ondes) [coupé, allumé, état « aan »] @ 436,744
+bouton ▶ [coupé] @ 487,744
+texte « Melodie » @ 585,375
+curseur [état « −3 », à 67 %, poignée @ 585,504] @ 585,552
+texte « −3 » @ 585,709
+bouton (haut-parleur et ondes) [coupé, allumé, état « aan »] @ 559,744
+bouton ▶ [coupé] @ 610,744
+texte « Uitgang » @ 720,375
+curseur [état « −6 », à 60 %, poignée @ 720,524] @ 720,552
+texte « Druk op ▶ » @ 720,729
+bouton « ↓ Verder omlaag » @ 765,801
+texte « Exporteer je nummer Hoofdstuk 15/15 · Stap 1/1 · Makkelijk » @ 358,903
+icône (liste) « Hoofdstukken » @ 751,903
+icône ⌄ @ 843,903
+texte « Nu jij: deel je nummer, de app maakt er een geluidsbestand van. ‘M4A’ maakt een licht bestand voor je vrienden, ‘WAV’ houdt de studiokwaliteit. » @ 450,1002
+texte « ▸ Waarom? » @ 450,1062
+bouton (doigt qui touche) «   Ik doe het » @ 450,1125
+icône ← «  Vorige » @ 89,1209
+icône « Volgende  » → @ 796,1209
+icône ↶ « Ongedaan » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « het nummer » @ 446,1293
+texte « 140 Tempo » @ 620,1293
+icône ⋮ « Meer » @ 781,1293
+onglet (lignes et note) « Mijn nummer » @ 85,1389
+onglet (quatre carrés) « Ritme » @ 268,1389
+onglet (touches de piano) « Klavier » @ 451,1389
+onglet (curseurs) « Mix » [sélectionné] @ 633,1389
+onglet (trois points reliés) « Delen » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noteren » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedbackmodus » @ 318,1479

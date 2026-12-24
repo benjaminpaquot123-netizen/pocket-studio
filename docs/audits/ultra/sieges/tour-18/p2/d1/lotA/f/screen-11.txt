@@ -1,0 +1,47 @@
+Écran 11 (540x1170)
+icône (dossier ouvert) ✓ « Jungle Salvato » @ 136,42
+bouton « Semplice » @ 315,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 165  Tempo » @ 83,114
+icône « Build-up 2 battuta 62/224 » ▾ @ 267,114
+bouton « ? » @ 495,114
+texte « Tocca a te: alza ciò che deve sentirsi, abbassa ciò che disturba. Tocca ▶ per ascoltare una traccia da sola. » [coupé] @ 273,157
+bouton « Batteria ▸ » [état « chiuso »] @ 82,234
+curseur [état « Normale », à 80 %, poignée @ 82,328] @ 82,411
+texte « Normale » @ 82,568
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 53,626
+bouton ▶ @ 107,618
+bouton › « Mostra i suoi suoni » [état « chiuso »] @ 82,711
+texte « Acid 303 » @ 214,234
+curseur [état « Normale », à 80 %, poignée @ 214,328] @ 214,411
+texte « Normale » @ 214,568
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 188,626
+bouton ▶ @ 239,618
+texte « Basso » @ 337,234
+curseur [état « Normale », à 80 %, poignée @ 337,328] @ 337,411
+texte « Normale » @ 337,568
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 311,626
+bouton ▶ @ 362,618
+texte « Pad » [coupé] @ 458,234
+curseur [coupé, état « Normale », à 80 %, poignée @ 443,328] @ 443,411
+texte « Normale » [coupé] @ 448,568
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 434,626
+bouton ▶ [coupé] @ 468,618
+bouton › @ 498,477
+texte « Nessun consiglio per ora: fidati delle orecchie. » @ 263,804
+bouton (boussole) « Guida  · Cambia un suono 26 % » ⌃ [état « chiuso »] @ 270,882
+icône ↶ « Annulla » [désactivé] @ 64,954
+image ↷ @ 164,944
+bouton ■ « il brano » @ 264,954
+texte « 165 Tempo » @ 370,954
+icône ⋮ « Altro » @ 476,954
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » [sélectionné] @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « … » @ 312,1140
+texte « ✎  Annota » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 138,1140

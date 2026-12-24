@@ -1,0 +1,32 @@
+Écran 75 (1200x540)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 357,42
+bouton « シンプル » @ 759,42
+icône ↶ @ 849,42
+icône ● @ 921,42
+bouton ■ « このパート » @ 996,42
+bouton ▶ « 曲 » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 185  テンポ » @ 79,114
+icône (flèches en boucle) « ドロップ ループ中 小節 1/1 » ▾ @ 264,114
+bouton (flèches en boucle) « ループ » [allumé, état « オン »] @ 1046,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « マイソング » [sélectionné] @ 60,180
+onglet (quatre carrés) « リズム » @ 60,240
+onglet (touches de piano) « 鍵盤 » @ 60,300
+onglet (curseurs) « ミックス » @ 60,360
+onglet « シェア » (trois points reliés) [coupé] @ 60,396
+titre « 曲 » @ 216,207
+bouton « ? » @ 249,207
+texte « パートをタップして長さを設定。▶でそこから曲を再生。 » @ 394,268
+texte « 構成: イントロ → ビルドアップ → ドロップ » @ 365,323
+texte « 3 小節 · 0:04 » @ 394,366
+titre « マイトラック » @ 775,204
+texte « トラック名をタップして音を変更、▶で単独で聴けます。 » @ 925,261
+bouton « ドラム 音を変更 » › @ 850,343
+bouton ▶ @ 1047,343
+icône (curseurs) @ 1122,343
+bouton (boussole) « ガイド  · キック（「ドン」） 11 % » ⌃ [état « 折りたたみ »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  メモ » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « フィードバックモード » @ 468,510

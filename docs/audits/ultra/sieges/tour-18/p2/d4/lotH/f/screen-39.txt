@@ -1,0 +1,64 @@
+Écran 39 (1035x1243)
+icône (dossier ouvert) ✓ « Liquid DnB » @ 330,42
+bouton « Pro » @ 689,42
+icône ↶ @ 764,42
+icône ↷ [désactivé] @ 836,42
+icône ● @ 908,42
+bouton ▶ « this part » @ 985,42
+bouton « 174  BPM » @ 83,123
+icône « Break bar 75/216 » ▾ @ 266,123
+bouton (flèches en boucle) « Loop » [état « off »] @ 878,123
+bouton « ? » @ 990,123
+bouton (casque) « Solo on Sub Turn all off » @ 517,194
+bouton » @ 337,266
+bouton (flèches en boucle) @ 409,266
+icône (courbe) @ 484,266
+icône ⇕ @ 562,266
+onglet « Timeline » [sélectionné] @ 94,266
+onglet « Parts » @ 234,266
+icône (loupe +) @ 711,266
+icône (loupe −) @ 783,266
+icône (flèches vers les coins) @ 855,266
+icône (? dans un rond) @ 927,266
+icône (quatre coins) @ 999,266
+texte « Parts » @ 51,328
+texte « Bars » @ 46,368
+dessin @ 658,345
+texte « Drums » @ 82,428
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 174,428
+bouton (casque) [état « off »] @ 243,428
+texte « Bass » @ 82,512
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 174,512
+bouton (casque) [état « off »] @ 243,512
+texte « FM vibraphone » @ 82,596
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 174,596
+bouton (casque) [état « off »] @ 243,596
+texte « Lead » @ 82,680
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 174,680
+bouton (casque) [état « off »] @ 243,680
+texte « Sub » @ 82,764
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 174,764
+bouton (casque) [allumé, état « on »] @ 243,764
+texte « Pad » @ 82,848
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 174,848
+bouton (casque) [état « off »] @ 243,848
+texte « Counter-melody » [coupé] @ 82,912
+bouton (haut-parleur et ondes) [coupé, allumé, état « on »] @ 174,912
+bouton (casque) [coupé, état « off »] @ 243,912
+dessin « Timeline: 44 passages · 11 different parts, 9 tracks » [coupé] @ 658,651
+bouton (boussole) « Guide  · The kick: sound, pattern, where it plays 31 % » ⌃ [état « folded »] @ 517,953
+bouton ■ « the song » @ 556,1026
+icône ↶ « Undo » @ 218,1026
+icône ↷ « Redo » [désactivé] @ 383,1026
+texte « 174 Tempo » @ 736,1026
+icône (trois points reliés) « Share » @ 907,1026
+icône (dossier ouvert) « Songs » @ 48,1026
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 99,1123
+onglet (touches de piano) « Sounds » @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « More » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

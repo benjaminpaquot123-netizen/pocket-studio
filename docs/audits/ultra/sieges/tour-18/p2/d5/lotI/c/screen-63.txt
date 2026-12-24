@@ -1,0 +1,41 @@
+Écran 63 (616x1371)
+icône (dossier ouvert) ✓ « House Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 122  Tempo » @ 83,114
+icône « Montée 2 mesure 30/96 » ▾ @ 262,114
+bouton « ? » @ 571,114
+bouton (barres de son) « Remix · Ma chanson préférée » › @ 308,198
+titre « MES PISTES » @ 128,294
+texte « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » @ 308,351
+bouton › « Batterie Changer le son » [coupé] @ 190,396
+bouton ▶ « Écouter seule » [coupé] @ 420,399
+icône (curseurs) [coupé] @ 538,402
+bouton ✂ « Mes bouts » @ 500,457
+bouton (boussole) « Guide  · Le kick (le « boum ») 26 % » ⌄ [état « ouvert »] @ 308,547
+texte « CHAPITRE 1 · LES SONS ET LES MOTIFS » @ 308,625
+texte « Le kick (le « boum ») » @ 207,670
+texte « Le battement grave que tout le monde suit en tapant du pied. » @ 308,733
+texte « → » @ 61,799
+texte « À toi : écoute ce son tout seul, puis décide. » @ 211,814
+bouton ▶ « Écouter seul » @ 464,814
+bouton « Garder ce son » @ 308,901
+texte « Il tient son rôle : on passe au suivant. » @ 215,956
+texte « OUVRIR L'ÉCRAN DU RÉGLAGE » @ 191,1000
+texte « ↗ La fiche de la piste « Kick » » [coupé] @ 308,1041
+texte « ↓ La suite » @ 308,1089
+icône ↶ « Annuler » [désactivé] @ 74,1155
+image ↷ @ 184,1145
+bouton ■ « le morceau » @ 302,1155
+texte « 122 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

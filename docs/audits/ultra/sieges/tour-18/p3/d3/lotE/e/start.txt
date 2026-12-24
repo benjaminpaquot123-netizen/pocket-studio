@@ -1,0 +1,9 @@
+lang=en
+device=foldable
+font=100
+mode=simple
+theme=night
+gestes.max=120
+mission=synthe
+timeout.minutes=30
+niveau=1

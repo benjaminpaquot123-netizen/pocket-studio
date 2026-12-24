@@ -1,0 +1,27 @@
+Écran 69 (588x1278)
+dessin @ 294,36
+bouton « Original sound » [coupé] @ 156,86
+bouton « Rim » [coupé] @ 432,86
+bouton « Cowbell » @ 156,155
+bouton « Conga » @ 432,155
+bouton « Shaker » @ 156,251
+bouton « Low tom » @ 432,251
+bouton « Mid tom » @ 156,347
+bouton « High tom » @ 432,347
+bouton « Zap » @ 156,443
+bouton « Percu 1 · Dubstep » @ 432,443
+bouton « Percu 1 · Hard techno » @ 156,539
+bouton « Percu 1 · Minimal » @ 432,539
+bouton « Percu 1 · Riddim » @ 156,635
+bouton (notes sur une pile) « All sounds… » @ 432,635
+texte « Pad volume » @ 269,707
+texte « 80% » @ 539,707
+curseur [état « 80% », à 80 %, poignée @ 452,773] @ 294,773
+texte « Pad pan » @ 260,839
+texte « Centre » @ 530,839
+curseur [état « Centre », à 50 %, poignée @ 294,905] @ 294,905
+bouton « Mute this pad » @ 118,992
+bouton « ? » @ 113,1064
+texte « Layers » @ 58,1065
+texte « Hard hits: another sound. The pad's own sound keeps the soft hits. » @ 294,1128
+bouton « Add a layer » @ 117,1206

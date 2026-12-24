@@ -1,0 +1,57 @@
+Écran 55 (616x1371)
+icône (dossier ouvert) ✓ « Boom bap Zapisano » @ 185,42
+bouton « Prosty » @ 412,42
+icône ● @ 499,42
+bouton ▶ « ta część » @ 571,42
+bouton « 92  Tempo » @ 75,114
+icône « Refren 2 takt 56/64 » ▾ @ 228,114
+bouton « ? » @ 571,114
+bouton « Akordy utworu A · Intro, E · Zwrotka 2, F · Zwrotka 3, H · Koniec Dm  B♭  Am  Am C · Refren, B · Zwrotka, G · Refren 2 Dm  B♭  Am  Am  Dm  B♭  Am  Am Dotknij, żeby zmienić akordy całego utworu. » [coupé] @ 308,210
+icône ▶ @ 78,331
+texte « A · Intro 4 takty » @ 206,331
+icône − [désactivé] @ 334,331
+icône + @ 466,331
+icône ⋮ @ 538,331
+texte « × 1 » @ 400,331
+icône ▶ @ 78,427
+texte « C · Refren 8 taktów  ·  Pokaż kawałki (3) » @ 272,427
+icône ⌄ @ 466,427
+icône ⋮ @ 538,427
+icône ▶ @ 78,523
+texte « B · Zwrotka 16 taktów  ·  Pokaż kawałki (3) » @ 272,523
+icône ⌄ @ 466,523
+icône ⋮ @ 538,523
+icône ▶ @ 78,619
+texte « C · Refren 8 taktów  ·  Pokaż kawałki (3) » @ 272,619
+icône ⌄ @ 466,619
+icône ⋮ @ 538,619
+icône ▶ @ 78,715
+texte « B · Zwrotka 16 taktów  ·  Pokaż kawałki (3) » @ 272,715
+icône ⌄ @ 466,715
+icône ⋮ @ 538,715
+icône ▶ @ 78,811
+texte « C · Refren 8 taktów  ·  Ukryj kawałki (3)  ·  gra » @ 308,811
+icône ⌃ @ 538,811
+icône ▶ @ 102,907
+texte « Kawałek 1 · G · Refren 2 1 takt  ·  mieszanka ścieżek z innych części » @ 356,907
+texte « 1 takt » @ 382,961
+icône − [désactivé] @ 298,985
+icône + @ 466,985
+icône ⋮ @ 538,985
+icône ▶ [coupé] @ 102,1040
+texte « Kawałek 2 · G · Refren 2 6 taktów  ·  mieszanka ścieżek z innych części  ·  gra » [coupé] @ 356,1040
+bouton (boussole) « Przewodnik  · Zmień dźwięk 29 % » ⌃ [état « zwinięte »] @ 308,1083
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ■ « utwór » @ 302,1155
+texte « 92 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

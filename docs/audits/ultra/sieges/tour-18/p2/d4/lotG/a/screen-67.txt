@@ -1,0 +1,17 @@
+Écran 67 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 15 (Conga) » @ 177,69
+titre « POBIERANIE BIBLIOTEKI » @ 249,144
+texte « Paczka 1 z 81: Wybór Hard » @ 236,189
+texte « Stop » @ 1054,270
+texte « W międzyczasie możesz dalej grać. » @ 556,270
+onglet ◎ « Kicki » @ 139,375
+onglet ○ « Werble » @ 280,375
+onglet (main) « Clapy » @ 425,375
+onglet (points en rond) « Zamknięte hi-haty » @ 628,375
+onglet (points en rond) « Otwarte hi-haty » @ 882,375
+onglet (disque) « Perkusjonalia » [coupé, sélectionné] @ 1064,375
+titre « DŹWIĘKI » @ 169,462
+champ (loupe) « Szukaj dźwięku (werbel, conga, syrena…) » contenu «  » [coupé] @ 600,516

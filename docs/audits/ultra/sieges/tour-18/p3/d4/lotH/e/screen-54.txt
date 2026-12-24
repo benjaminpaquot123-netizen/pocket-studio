@@ -1,0 +1,45 @@
+Écran 54 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 8 sur 12 · Acid techno » @ 150,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « LIGNE ACIDE (ACID 303) » @ 190,324
+texte « La ligne qui couine et qui gronde, jouée par l'Acid 303 : c'est la star du style. Elle est déjà écrite pour toi : change-la comme tu veux. » @ 294,426
+texte « Utiliser la ligne acide » @ 255,546
+bouton [allumé] @ 507,546
+texte « Joue dans toutes les parties » @ 188,609
+bouton ▶ «   Avec le rythme » @ 410,726
+titre « LES NOTES » @ 158,726
+bouton « 1 mesure » @ 209,810
+bouton « 2 mesures » [sélectionné] @ 366,810
+texte « Longueur » @ 86,810
+texte « Mesure 1 » @ 85,871
+bouton « La » @ 70,937
+bouton « La ⌒ » @ 133,937
+bouton « La ↑ » @ 197,938
+bouton « – » @ 261,938
+bouton « La » @ 325,938
+bouton « La ↑ » @ 389,938
+bouton « – » @ 453,938
+bouton « Do » @ 517,938
+bouton « La » @ 70,1032
+bouton « – » @ 133,1032
+bouton « La ↑ » @ 197,1033
+bouton « La ⌒ » @ 261,1033
+bouton « Sol » @ 325,1033
+bouton « – » @ 389,1033
+bouton « La ↑⌒ » @ 453,1033
+bouton « Mi » @ 517,1033
+texte « Mesure 2 » @ 87,1100
+bouton « La » [coupé] @ 70,1154
+bouton « La ⌒ » [coupé] @ 133,1154
+bouton « La ↑ » [coupé] @ 197,1154
+bouton « – » [coupé] @ 261,1154
+bouton « La » [coupé] @ 325,1154
+bouton « La ↑ » [coupé] @ 389,1154
+bouton « – » [coupé] @ 453,1154
+bouton « Do » [coupé] @ 517,1154
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

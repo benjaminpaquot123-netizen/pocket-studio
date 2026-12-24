@@ -1,0 +1,67 @@
+Écran 40 (588x1278)
+icône (dossier ouvert) ✓ « Phonk Opgeslagen » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « dit deel » @ 543,42
+bouton « 130  BPM » @ 73,114
+icône « Couplet 3 maat 37/104 » ▾ @ 235,114
+bouton (flèches en boucle) [état « uit »] @ 462,114
+bouton « ? » @ 543,114
+bouton « ? » @ 148,195
+icône (étincelles) «  Pad-effecten » @ 456,196
+texte « Volumes » @ 81,196
+texte « Drums » @ 84,275
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 57,358
+bouton (casque) [état « uit »] @ 111,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,427] @ 84,472
+texte « +0,0 » @ 84,566
+icône (étincelles) « 3 » @ 84,604
+texte « Orgel » @ 204,275
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 177,358
+bouton (casque) [état « uit »] @ 231,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,427] @ 204,472
+texte « +0,0 » @ 204,566
+icône (étincelles) « 3 » @ 186,604
+texte « 1 » @ 237,604
+image (courbe) @ 219,604
+texte « Lead » @ 324,275
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 297,358
+bouton (casque) [état « uit »] @ 351,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,427] @ 324,472
+texte « +0,0 » @ 324,566
+icône (étincelles) « 6 » @ 306,604
+texte « 1 » @ 357,604
+image (courbe) @ 339,604
+texte « Tegenmelodie » @ 444,275
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 417,358
+bouton (casque) [état « uit »] @ 471,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,427] @ 444,472
+texte « +0,0 » @ 444,566
+icône (étincelles) « 4 » @ 426,604
+texte « 1 » @ 477,604
+image (courbe) @ 459,604
+texte « Verdubbeling » [coupé] @ 517,275
+bouton (haut-parleur et ondes) [coupé, allumé, état « aan »] @ 517,358
+bouton › « Toon zijn klanken » @ 84,675
+bouton › @ 546,469
+image (courbe) @ 60,797
+texte « Curven en effecten » @ 204,783
+texte « 5 instellingen bewegen vanzelf. » @ 237,814
+bouton « Bekijk de curves » @ 165,876
+bouton « Wat speelt » @ 423,876
+bouton (boussole) « Gids  · De kick: klank, patroon, waar hij speelt 38 % » ⌃ [état « ingeklapt »] @ 294,990
+icône (dossier ouvert) « Nummers » @ 48,1062
+icône ↶ « Ongedaan » @ 144,1062
+icône ↷ « Opnieuw » @ 235,1062
+bouton ■ « het nummer » @ 335,1062
+texte « 130 Tempo » @ 442,1062
+icône (trois points reliés) « Delen » @ 536,1062
+onglet (ligne brisée et points) « Structuur » @ 54,1158
+onglet (touches de piano) « Klanken » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Meer » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

@@ -1,0 +1,4 @@
+Écran 15 (616x1371)
+texte « Au temps » @ 117,790
+texte « À la mesure » @ 117,862
+texte « Libre » @ 117,934

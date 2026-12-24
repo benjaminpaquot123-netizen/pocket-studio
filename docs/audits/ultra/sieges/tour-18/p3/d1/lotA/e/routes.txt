@@ -1,0 +1,14 @@
+launch
+rhythm/tab_Sons
+synth/tab_Sons
+acid/tab_Sons
+mixer/tab_Mix
+dialogue:strip_sheet
+dialogue:share_sheet
+dialogue:« Trek demi trek »
+dialogue:« Dengan atau tanpa send »
+dialogue:my_exports
+dialogue:« Bagikan file · Beat-pertamaku- »
+dialogue:« Bagikan lagu · Beat-pertamaku- »
+dialogue:« Loudness yang dirasakan (LUFS) »
+live_grid/tab_Live

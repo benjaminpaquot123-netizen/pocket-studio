@@ -1,0 +1,41 @@
+Écran 92 (1200x540)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 252,42
+bouton « 专业 » @ 537,42
+bouton « D · 高潮 » ▾ @ 657,42
+icône ↶ @ 772,42
+icône ↷ [désactivé] @ 844,42
+icône ● @ 916,42
+bouton ▶ « 这个段落 » @ 993,42
+bouton ▶ « 歌曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 83,123
+icône « 高潮 小节 33/160 » ▾ @ 252,123
+bouton (flèches en boucle) « 循环 » [état « 关 »] @ 1049,123
+bouton « ? » @ 1155,123
+onglet (ligne brisée et points) « 结构 » @ 60,198
+onglet « 音色 » (touches de piano) [coupé, sélectionné] @ 60,239
+onglet « 鼓 16 个打击垫 » [sélectionné] @ 225,202
+onglet « 人声 麦克风 » @ 392,202
+onglet « Remix 分离 » @ 533,202
+bouton « 贝斯 Plaits » @ 668,202
+bouton « 和弦 Pluck » @ 792,202
+bouton « 旋律 滤波 Lead » @ 940,202
+bouton + «  音轨 » @ 1104,203
+image → @ 1189,203
+image ▾ @ 0,0
+bouton « 1 1 » [coupé, état « 空，虚线：点一下 »] @ 719,250
+bouton « 2 » [coupé, état « 空 »] @ 777,250
+bouton « 3 » [coupé, état « 打击，力度 35% »] @ 836,250
+bouton « 4 » [coupé, état « 空 »] @ 895,250
+bouton « 2 5 » [coupé, état « 打击，力度 60% »] @ 954,250
+bouton « 6 » [coupé, état « 空 »] @ 1013,250
+bouton « 7 » [coupé, état « 打击，力度 35% »] @ 1072,250
+bouton « 8 » [coupé, état « 空 »] @ 1131,250
+texte « 过渡：从一段到下一段 第 12/16 章 · 第 3/3 步 · 2/2 · 专业 » @ 528,308
+icône (liste) « 章节 » @ 1071,308
+icône ⌃ @ 1143,308
+icône « 轮到你：在“高潮”段落里，在“镲片”打击垫上点最前面那一格，它现在还空着：一切进来的那一刻打一下。 阅读 » ⌃ @ 600,421
+texte « ●  REC » @ 971,510
+texte « ✎  记一笔 » @ 1067,510
+texte « ⋯ » @ 1152,510
+texte « 反馈模式 » @ 467,510

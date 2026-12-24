@@ -1,0 +1,11 @@
+Écran 82 (900x1509)
+dessin @ 450,754
+dessin @ 450,985
+texte « باد 6: ماذا تضع عليه؟ » @ 667,1065
+texte « الآن: الغناء · القطعة 1 » @ 729,1162
+bouton (notes sur une pile) « مكتبتي » @ 738,1291
+bouton (barres de son) « أصوات التطبيق » @ 450,1291
+bouton (micro) « تسجيل » @ 162,1291
+bouton (curseurs) «  ضبط » @ 738,1433
+bouton (marque-page et +) «  حفظ » @ 450,1433
+bouton (poubelle) «  مسح » @ 162,1433

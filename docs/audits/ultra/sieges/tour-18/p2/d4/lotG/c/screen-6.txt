@@ -1,0 +1,19 @@
+Écran 6 (616x1371)
+texte « Zrób mi utwór » @ 135,35
+icône ✕ @ 574,48
+texte « Krok 1: wybierz styl » @ 113,69
+bouton « Zmień » @ 405,120
+texte « Ten utwór będzie w trybie Prosty. » @ 177,120
+bouton (micro) « Hip-hop style: 7 » ⌃ [coupé, état « otwarte »] @ 308,177
+bouton ✓ « Trap Hip-hop · 140 BPM Dzisiejszy rap, narodzony w Atlancie: 808, które trzęsie, hi-haty toczące się bardzo szybko, ciężki clap i zapętlona melodia. Dla porównania: Travis Scott – FE!N (2023) » @ 308,285
+icône ▶ @ 57,255
+bouton ✓ « Drill Hip-hop · 142 BPM Mroczna strona trapu, od Londynu po Paryż: ślizgające się 808, werbel poza ćwierćnutą i podskakujące hi-haty. Dla porównania: Central Cee – Doja (2022) » @ 308,447
+icône ▶ @ 57,417
+bouton ✓ « Phonk Hip-hop · 130 BPM Brzmienie filmików z driftem: zapętlona melodia cowbella, przesterowane 808, które warczy, i mocno uderzająca perkusja. Dla porównania: Kordhell – Murder in My Mind (2022) » @ 308,609
+icône ▶ @ 57,579
+bouton ✓ « Boom bap Hip-hop · 92 BPM Oldschoolowy rap z Nowego Jorku: jazzowa pętla pianina, okrągły kick, strzelający werbel i rozkołysany groove. Dla porównania: • Nekfeu – On verra (2015) • IAM – Petit frère (1997) • Mobb Deep – Shook Ones, Pt. II (1995) • Nas – N.Y. State of Mind (1994) • Gang Starr – Mass Appeal (1994) • Pete Rock & CL Smooth – They Reminisce Over You (T.R.O.Y.) (1992) » @ 308,976
+icône ▶ @ 57,741
+bouton ▶ «  Utwórz i posłuchaj » @ 336,882
+bouton « Wybierz ten styl i dalej » @ 336,966
+bouton ✓ « Grime Hip-hop · 140 BPM Londyński rap elektroniczny, szybki i surowy: sucha perkusja pełna przerw, warczący kwadratowy bas i lodowate małe akordy. Dla porównania: Stormzy – Shut Up (2015) » [coupé] @ 308,1320
+icône ▶ @ 57,1314

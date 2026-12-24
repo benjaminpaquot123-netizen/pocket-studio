@@ -1,0 +1,34 @@
+Écran 105 (588x1278)
+texte « Ce qui joue » @ 147,60
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (curseurs) @ 0,0
+image (courbe) @ 0,0
+texte « Plus fort ou moins fort : fondus, entrées, coupures. Sur tout le morceau. Entendue seulement quand tout le morceau joue. Reste à 80 %. Sur 32 mesures. » [coupé] @ 313,127
+image (étincelles) @ 81,215
+texte « Effets et envois » @ 195,188
+bouton « Modifier » @ 451,215
+texte « Compresseur · Saturation · Écrêteur doux » @ 233,233
+texte « Acid 303 » @ 303,302
+image (étincelles) @ 81,394
+texte « Effets et envois » @ 195,353
+bouton « Modifier » @ 451,394
+texte « Écho ping-pong · EQ paramétrique · Élargisseur · saleté 40 % · écho 20 % » @ 233,411
+texte « Souffle montant » @ 254,494
+texte « 2 courbes » @ 488,494
+image (courbe) @ 81,599
+texte « Bouge : Filtre Coupure » @ 236,545
+texte « Ouvre (brillant) ou ferme (sourd) le son : le balayage de filtre. Sur tout le morceau. Entendue seulement quand tout le morceau joue. Reste à 0 %. Sur 32 mesures. » @ 313,617
+image (courbe) @ 81,767
+texte « Bouge : Volume » @ 197,713
+texte « Plus fort ou moins fort : fondus, entrées, coupures. Sur tout le morceau. Entendue seulement quand tout le morceau joue. Reste à 80 %. Sur 32 mesures. » @ 313,785
+image (étincelles) @ 81,922
+texte « Effets et envois » @ 195,881
+texte « Filtre · Écrêteur doux · EQ paramétrique · réverbe 25 % » @ 233,939
+bouton « Modifier » @ 451,922
+texte « Kick 2 (pad 1) » @ 303,1022
+image (étincelles) @ 81,1100
+texte « Saleté » @ 143,1073
+bouton « Modifier » @ 451,1099
+texte « Réglage rapide : sale à 40 %. » [coupé] @ 233,1112
+texte « Fermer » @ 482,1206

@@ -1,0 +1,58 @@
+Écran 37 (900x1509)
+texte « Trocar o som » @ 127,35
+icône ■ @ 786,48
+icône ✕ @ 858,48
+texte « Para o pad 5 (Clap) » @ 113,69
+image ✓ @ 0,0
+bouton (notes sur une pile) › « Ver seus sons » [coupé] @ 450,86
+texte « Acid house » @ 106,124
+bouton « Baixar » @ 789,137
+texte « 116 sons · 2 MB » @ 112,155
+texte « Acid techno » @ 110,208
+bouton « Baixar » @ 789,221
+texte « 128 sons · 3 MB » @ 114,239
+texte « Afro house » @ 104,292
+bouton « Baixar » @ 789,305
+texte « 100 sons · 2 MB » @ 114,323
+texte « Afrobeats » @ 98,376
+bouton « Baixar » @ 789,389
+texte « 108 sons · 2 MB » @ 114,407
+texte « Akai MPC60 » @ 112,460
+bouton « Baixar » @ 789,473
+texte « 104 sons · 2 MB » @ 114,491
+texte « Amapiano » @ 98,544
+bouton « Baixar » @ 789,557
+texte « 104 sons · 2 MB » @ 114,575
+texte « Baixos livres » @ 113,628
+bouton « Baixar » @ 789,641
+texte « 19 sons · 3 MB » @ 107,659
+texte « Madeiras » @ 94,712
+bouton « Baixar » @ 789,725
+texte « 1 som · 7 MB » @ 99,743
+texte « Boom bap » @ 100,796
+bouton « Baixar » @ 789,809
+texte « 120 sons · 3 MB » @ 114,827
+texte « Foley: impactos, madeira e metal » @ 228,880
+bouton « Baixar » @ 789,893
+texte « 150 sons · 3 MB » @ 113,911
+texte « Foley: corpo, voz e passos » @ 193,964
+bouton « Baixar » @ 789,977
+texte « 123 sons · 5 MB » @ 113,995
+texte « Foley: dedos, bolas e boca » @ 194,1048
+bouton « Baixar » @ 789,1061
+texte « 240 sons · 4 MB » @ 115,1079
+texte « Foley: água, fogo e ambientes » @ 212,1132
+bouton « Baixar » @ 789,1145
+texte « 89 sons · 10 MB » @ 114,1163
+texte « Foley: casa e objetos » @ 161,1216
+bouton « Baixar » @ 789,1229
+texte « 203 sons · 9 MB » @ 116,1247
+texte « Cliques, bipes e videogames » @ 206,1300
+bouton « Baixar » @ 789,1313
+texte « 186 sons · 9 MB » @ 114,1331
+texte « Cordas » @ 83,1384
+bouton « Baixar » @ 789,1397
+texte « 1 som · 9 MB » @ 99,1415
+texte « Cordas pizzicato » @ 137,1468
+bouton « Baixar » @ 789,1480
+texte « 1 som · 2 MB » [coupé] @ 99,1497

@@ -1,0 +1,25 @@
+Écran 37 (1200x540)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 357,42
+bouton « Simples » @ 760,42
+icône ↶ @ 850,42
+icône ● @ 922,42
+bouton ■ « esta parte » @ 996,42
+bouton ■ « a música » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 120  Andamento » @ 106,114
+icône (flèches en boucle) « A em loop compasso 1/4 » [désactivé] @ 338,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Minha música » @ 60,180
+onglet (quatre carrés) « Ritmo » @ 60,240
+onglet (touches de piano) « Teclado » @ 60,300
+onglet (curseurs) « Mix » [sélectionné] @ 60,360
+onglet « Compartilhar » (trois points reliés) [coupé] @ 60,396
+curseur [coupé, état « Normal », à 80 %, poignée @ 195,217] @ 195,289
+curseur [coupé, état « Normal », à 80 %, poignée @ 318,217] @ 318,289
+curseur [coupé, état « Normal », à 80 %, poignée @ 441,217] @ 441,289
+curseur [coupé, état « −6 », à 60 %, poignée @ 576,265] @ 576,289
+bouton (boussole) « Guia  · Crie a base 9 % » ⌃ [état « recolhido »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

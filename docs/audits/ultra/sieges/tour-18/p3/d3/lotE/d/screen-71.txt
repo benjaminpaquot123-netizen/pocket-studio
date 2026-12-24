@@ -1,0 +1,19 @@
+Écran 71 (1200x540)
+dessin @ 600,36
+bouton (éclair) (dents de scie) « Melodia Brilhante · sustentado » [coupé, sélectionné] @ 369,107
+icône ☆ [coupé] @ 546,98
+bouton (éclair) (créneaux) « Melodia quadrada Oco · sustentado » [coupé] @ 831,107
+icône ☆ [coupé] @ 1008,98
+bouton (éclair) (dents de scie) « Melodia acid Brilhante · sustentado » @ 369,203
+icône ☆ @ 546,203
+bouton (éclair) (dents de scie) « Supersaw Brilhante · encorpado » @ 831,203
+icône ☆ @ 1008,203
+bouton (éclair) (dents de scie) « Melodia trance Brilhante · encorpado » @ 369,311
+icône ☆ @ 546,311
+bouton (éclair) (dents de scie) « Hoover Brilhante · encorpado » @ 831,311
+icône ☆ @ 1008,311
+bouton (dé) « Aleatório » @ 369,407
+bouton ★ « Guardar este som » @ 831,407
+texte « “Guardar este som” o salva nos seus favoritos, para todos os seus projetos. » @ 486,468
+titre « INSTRUMENTOS REAIS » @ 278,509
+texte « Gravados nota por nota. Para baixar uma vez só (Wi-Fi recomendado); enquanto isso, a faixa toca um som de synth. » [coupé] @ 600,536

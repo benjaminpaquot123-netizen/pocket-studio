@@ -1,0 +1,21 @@
+Écran 37 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 5 (Clap) » @ 165,69
+image ✓ @ 0,0
+bouton (enceinte) « 808 5 Nowoczesne 808 » [coupé] @ 600,108
+icône ☆ [coupé] @ 931,99
+bouton « Użyj » [coupé] @ 1026,99
+bouton (enceinte) « 808 6 Nowoczesne 808 » @ 600,192
+icône ☆ @ 931,192
+bouton « Użyj » @ 1026,192
+bouton (enceinte) « 808 7 Nowoczesne 808 » @ 600,300
+icône ☆ @ 931,300
+bouton « Użyj » @ 1026,300
+bouton (enceinte) « 808 8 Nowoczesne 808 » @ 600,408
+icône ☆ @ 931,408
+bouton « Użyj » @ 1026,408
+bouton (enceinte) « 808 9 Nowoczesne 808 » [coupé] @ 600,504
+icône ☆ @ 931,513
+bouton « Użyj » @ 1026,513

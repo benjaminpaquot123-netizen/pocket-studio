@@ -1,0 +1,47 @@
+Écran 85 (588x1278)
+icône (dossier ouvert) ✓ « İlk ritmim Kaydedildi » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « bu bölüm » @ 543,42
+bouton « 100  BPM » @ 73,114
+icône (flèches en boucle) « B döngüde 1/1 » ▾ @ 232,114
+bouton (flèches en boucle) « Döngü » [allumé, état « açık »] @ 432,114
+bouton « ? » @ 543,114
+onglet « Zaman çizelgesi » @ 108,186
+onglet « Bölümler » [sélectionné] @ 245,186
+icône ▶ @ 78,255
+texte « A · Bölüm 1 1 ölçü » @ 330,255
+icône − [désactivé] @ 306,331
+texte « × 1 » @ 372,307
+icône + @ 438,331
+icône ⋮ @ 510,331
+texte « Ekle: » @ 66,394
+bouton « + A » @ 96,457
+bouton « + B » @ 212,457
+bouton « + Yeni bölüm (B kopyası) » @ 206,538
+bouton « + Yeni boş bölüm » @ 167,619
+texte « − / + : tekrar. Gri: sabit süre (önerilen ya da Live) ya da 1 kez. » @ 294,694
+bouton (barres de son) «   Şarkıda çalanlar » @ 294,769
+titre « ŞARKI AYARLARI » @ 294,835
+bouton « dur » [sélectionné] @ 165,901
+bouton « baştan başla » @ 306,901
+texte « Sonda: » @ 76,901
+bouton (boussole) « Rehber  · Bölümlerini art arda bağla 33 % » ⌃ [état « daraltıldı »] @ 294,990
+icône (dossier ouvert) « Parçalar » @ 48,1062
+icône ↶ « Geri al » @ 147,1062
+icône ↷ « Yinele » [désactivé] @ 240,1062
+bouton ▶ « şarkı » @ 333,1062
+texte « 100 Tempo » @ 432,1062
+icône (trois points reliés) « Paylaş » @ 531,1062
+onglet (ligne brisée et points) « Yapı » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sesler » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Diğer » @ 534,1158
+image (boussole) @ 63,786
+texte « Burası. Rehber seni aşağıdaki çubukta bekliyor. » @ 315,786
+bouton « Anladım » @ 469,870
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

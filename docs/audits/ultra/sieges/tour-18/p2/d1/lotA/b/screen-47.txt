@@ -1,0 +1,59 @@
+Écran 47 (616x1371)
+icône (dossier ouvert) ✓ « Pop Guardado » @ 182,42
+bouton « Simple » @ 406,42
+icône ● @ 494,42
+bouton ▶ « esta parte » @ 568,42
+bouton « 116  Tempo » @ 83,114
+icône « Pre-estribillo 2 compás 17/100 » ▾ @ 272,114
+bouton « ? » @ 571,114
+icône ▶ [coupé] @ 78,174
+texte « B · Estrofa 8 comp. » [coupé] @ 206,174
+icône − [désactivé, coupé] @ 334,168
+texte « × 1 » @ 400,162
+icône + [coupé] @ 466,168
+icône ⋮ [coupé] @ 538,168
+icône ▶ @ 78,258
+texte « E · Pre-estribillo 8 comp.  ·  Ver los trozos (2) » @ 272,258
+icône ⌄ @ 466,258
+icône ⋮ @ 538,258
+icône ▶ @ 78,354
+texte « C · Estribillo 16 comp.  ·  Ver los trozos (5) » @ 272,354
+icône ⌄ @ 466,354
+icône ⋮ @ 538,354
+icône ▶ @ 78,450
+texte « D · Puente 8 comp.  ·  Ver los trozos (2) » @ 272,450
+icône ⌄ @ 466,450
+icône ⋮ @ 538,450
+icône ▶ @ 78,546
+texte « C · Estribillo 16 comp.  ·  Ver los trozos (5) » @ 272,546
+icône ⌄ @ 466,546
+icône ⋮ @ 538,546
+icône ▶ @ 78,642
+texte « J · Fin 4 comp. » @ 206,642
+icône − [désactivé] @ 334,642
+icône + @ 466,642
+icône ⋮ @ 538,642
+texte « × 1 » @ 400,642
+texte « Añadir: » @ 77,711
+bouton « + A · Intro » @ 128,774
+bouton « + B · Estrofa » @ 322,774
+bouton « + C · Estribillo » @ 150,855
+bouton « + D · Puente » @ 366,855
+bouton « + E · Pre-estribillo » @ 171,936
+bouton « + F · Pre-estribillo 2 » @ 179,1017
+bouton « + G · Estribillo 2 » @ 444,1017
+bouton (boussole) « Guía  · Cambia un sonido 26 % » ⌃ [état « plegado »] @ 308,1083
+icône ↶ « Deshacer » [désactivé] @ 76,1155
+icône ↷ « Rehacer » @ 187,1155
+bouton ▶ « la canción » @ 302,1155
+texte « 116 Tempo » @ 423,1155
+icône ⋮ « Más » @ 541,1155
+onglet (lignes et note) « Mi canción » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

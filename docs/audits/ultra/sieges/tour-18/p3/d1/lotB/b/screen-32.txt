@@ -1,0 +1,78 @@
+Écran 32 (900x1509)
+icône (dossier ouvert) ✓ « Ma chanson préférée تم الحفظ » @ 675,42
+bouton « محترف » @ 417,42
+bouton « A » ▾ @ 336,42
+icône ↶ @ 261,42
+icône ↷ [désactivé] @ 189,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+bouton « 120  BPM » @ 827,126
+icône « A المازورة 2/20 » ▾ @ 672,126
+bouton (flèches en boucle) « تكرار » [état « متوقف »] @ 141,126
+bouton « ? » @ 45,126
+onglet « الطبول 16 باد » @ 835,207
+onglet « Acid 303 حلقة أسيد » [sélectionné] @ 698,207
+onglet « الغناء الميكروفون » @ 549,207
+onglet « Ma chanson préférée أغنية » @ 356,207
+bouton « سينث » @ 181,207
+bouton « Reste 1 » [coupé] @ 74,207
+image → @ 10,208
+texte « الجزء: A » @ 846,270
+texte « الأغنية تعمل: انقر على الشبكة ويبقى هذا الجزء تحت أصابعك، في تكرار. » @ 637,304
+texte « Acid 303 » @ 803,366
+bouton (étincelles) « اصنع لي نمطًا إيقاعيًا » @ 450,468
+texte « الكثافة » @ 474,543
+texte « 80% » @ 66,543
+curseur [état « 80% », à 80 %, poignée @ 208,612] @ 450,612
+bouton « دو ري مي » @ 795,747
+titre « خط الباص · الجذر دو » @ 387,747
+bouton « ? » @ 267,747
+bouton « 8 » [sélectionné] @ 538,831
+bouton « 4 » @ 457,831
+bouton « 3 » @ 376,831
+bouton « 2 » @ 295,831
+bouton « مازورة واحدة » @ 171,831
+texte « الطول » @ 63,831
+bouton « تتبّع » [sélectionné] @ 785,915
+bouton « 8 » @ 700,915
+bouton « 7 » @ 619,915
+bouton « 6 » @ 538,915
+bouton « 5 » @ 457,915
+bouton « 4 » @ 376,915
+bouton « 3 » @ 295,915
+bouton « 2 » [sélectionné] @ 214,915
+bouton « 1 » @ 133,915
+texte « مازورة » @ 65,915
+texte « نسخ ← 3 » @ 100,987
+bouton « فا ↓ » @ 809,1092
+bouton « فا ↓⌒ » @ 706,1092
+bouton « فا ↓ » @ 603,1092
+bouton « فا ↓⌒ » @ 500,1092
+bouton « فا ↓ » @ 397,1092
+bouton « فا ↓⌒ » @ 294,1092
+bouton « فا ↓ » @ 192,1092
+bouton « فا ↓⌒ » @ 90,1092
+bouton « فا ↓ » [coupé] @ 809,1171
+bouton « فا ↓⌒ » [coupé] @ 706,1171
+bouton « فا ↓ » [coupé] @ 603,1171
+bouton « فا ↓⌒ » [coupé] @ 500,1171
+bouton « فا ↓ » [coupé] @ 397,1171
+bouton « فا ↓⌒ » [coupé] @ 294,1171
+bouton « فا ↓ » [coupé] @ 192,1171
+bouton « فا ↓⌒ » [coupé] @ 90,1171
+bouton (boussole) « المرشد  · ضع إيقاعًا 21 % » ⌃ [état « مطويّ »] @ 450,1217
+icône (dossier ouvert) « الأغاني » @ 852,1291
+icône ↶ « تراجع » @ 701,1291
+icône ↷ « إعادة » [désactivé] @ 556,1291
+bouton ■ « الأغنية » @ 411,1291
+texte « 120 السرعة » @ 260,1291
+icône (trois points reliés) « مشاركة » @ 109,1291
+onglet (ligne brisée et points) « البنية » @ 814,1389
+onglet (touches de piano) « الأصوات » [sélectionné] @ 631,1389
+onglet (curseurs) « المكس » @ 449,1389
+onglet (neuf points) « المباشر » @ 267,1389
+onglet ⋮ « المزيد » @ 85,1389
+texte « ●  REC » @ 228,1479
+texte « ✎  دوّن » @ 132,1479
+texte « ⋯ » @ 48,1479
+texte « وضع الملاحظات » @ 582,1479

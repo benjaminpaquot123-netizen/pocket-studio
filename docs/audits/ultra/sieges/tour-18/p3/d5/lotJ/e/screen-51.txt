@@ -1,0 +1,9 @@
+Écran 51 (1200x540)
+icône ✕ @ 1140,60
+texte « A to Z tutorial » @ 564,60
+bouton « 3 The clap » (rond coché) [coupé] @ 600,113
+bouton « 4 The hi-hats and the drum rim » (rond coché) @ 600,164
+bouton « 5 The bass » (rond coché) [coupé] @ 600,236
+bouton « Continue in Pro (every tool) » @ 600,312
+bouton ↺ «  Restart the tutorial (new empty song) » @ 600,396
+texte « Quit the tutorial (you can resume it) » @ 600,480

@@ -1,0 +1,533 @@
+#0 SIEGE lang=ko device=foldable font=130 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.6 simule_s=2.4 jvm_s=296.3 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 82f79b4892 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 518 996
+#1 DOIGT welcome_empty « 처음부터 시작 »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 0d0ef0a710 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 517 859
+#2 DOIGT mode_card_simple « 간단 »
+#3 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE de41375d0a | project=p-3126bd8c no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 518 1123
+#3 DOIGT tab_simple_Clavier « 건반 »
+#4 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 3c3c12fc88 | project=p-3126bd8c no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 385 205
+#4 DOIGT track_add «  트랙 »
+#5 ROUTE dialogue:track_add_sheet | MODE simple | EMPREINTE 8b5d18944a | project=p-3126bd8c no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CONTRAST « Acid 303 » 1.56:1 (needs 4.5:1, 14 sp)
+#5 LAYOUT CONTRAST « 코드 » 2.66:1 (needs 4.5:1, 14 sp)
+#5 LAYOUT CONTRAST « 분위기용 긴 코드 » 2.90:1 (needs 4.5:1, 12 sp)
+#5 > touche 517 725
+#5 DOIGT track_add_bass « 베이스 »
+#6 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 83dc6fc9b5 | project=p-3126bd8c no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 180 375
+#6 DOIGT mode_notes « 노트 »
+#7 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE acd1e36aed | project=p-3126bd8c no tuto
+#7 SON Son : rien ne joue.
+#7 > glisse 950 850 950 300
+#7 DOIGT rien
+#8 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 7f54bb51ee | project=p-3126bd8c no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 155 872
+#8 DOIGT rien
+#9 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 84d6cbd5f2 | project=p-3126bd8c no tuto
+#9 SON Son : 1 note du synthé.
+#9 > touche 480 872
+#9 DOIGT rien
+#10 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 72e8d6e2af | project=p-3126bd8c no tuto
+#10 SON Son : 1 note du synthé.
+#10 > touche 750 578
+#10 DOIGT rien
+#11 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 3702a19ee6 | project=p-3126bd8c no tuto
+#11 SON Son : 1 note du synthé.
+#11 > touche 84 704
+#11 DOIGT roll_key_52 « E3 »
+#12 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 3702a19ee6 | project=p-3126bd8c no tuto
+#12 SON Son : 1 note du synthé.
+#12 > touche 519 206
+#12 DOIGT track_add «  트랙 »
+#13 ROUTE dialogue:track_add_sheet | MODE simple | EMPREINTE 8b5d18944a | project=p-3126bd8c no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT CONTRAST « 애시드 하우스의 끽끽대는 베이스 » 1.38:1 (needs 4.5:1, 12 sp)
+#13 LAYOUT CONTRAST « 멜로디 » 4.06:1 (needs 4.5:1, 14 sp)
+#13 > touche 517 614
+#13 DOIGT track_add_chords « 코드 »
+#14 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE b57bf59fbd | project=p-3126bd8c no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 254 371
+#14 DOIGT dans:synth « 고스트 베이스 »
+#15 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE d0138dfaef | project=p-3126bd8c no tuto
+#15 SON Son : rien ne joue.
+#15 > glisse 600 950 600 500
+#15 DOIGT rien
+#16 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 0c07d5fbb3 | project=p-3126bd8c no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 93 371
+#16 DOIGT chord_mode « 코드 »
+#17 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE c4527134a4 | project=p-3126bd8c no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 155 728
+#17 DOIGT rien
+#18 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE dedac67fd5 | project=p-3126bd8c no tuto
+#18 SON Son : 3 notes du synthé.
+#18 > touche 750 938
+#18 DOIGT rien
+#19 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 99827cb869 | project=p-3126bd8c no tuto
+#19 SON Son : 3 notes du synthé.
+#19 > glisse 950 371 950 950
+#19 DOIGT rien
+#20 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 133a58d02a | project=p-3126bd8c no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 726 909
+#20 DOIGT help_박자 맞추기 « “박자 맞추기”란 뭘까요? »
+#20 AIDE help_
+#21 ROUTE dialogue:help_listen | MODE simple | EMPREINTE 7464b669d6 | project=p-3126bd8c no tuto
+#21 SON Son : rien ne joue.
+#21 LAYOUT CONTRAST « 알겠어요 » 2.21:1 (needs 4.5:1, 14 sp)
+#21 > touche 760 700
+#21 DOIGT #10435 « 알겠어요 »
+#22 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 133a58d02a | project=p-3126bd8c no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 334 753
+#22 DOIGT loop_plus « + »
+#23 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE aae8cc6865 | project=p-3126bd8c no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT CONTRAST « + » 3.78:1 (needs 4.5:1, 14 sp)
+#23 > touche 486 975
+#23 DOIGT roll_bar_0 « 1 »
+#24 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 3d904d24ad | project=p-3126bd8c no tuto
+#24 SON Son : rien ne joue.
+#24 > glisse 950 850 950 550
+#24 DOIGT rien
+#25 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 835a2af6f5 | project=p-3126bd8c no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « 삭제 » 3.48:1 (needs 4.5:1, 14 sp)
+#25 LAYOUT CONTRAST « 1 » 3.62:1 (needs 4.5:1, 14 sp)
+#25 > touche 87 771
+#25 DOIGT sel_duplicate « 복제 »
+#26 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 73abbcf0b0 | project=p-3126bd8c no tuto
+#26 SON Son : rien ne joue.
+#26 LAYOUT CONTRAST « 복제 » 3.90:1 (needs 4.5:1, 14 sp)
+#26 > touche 184 621
+#26 DOIGT select_all « 전체 »
+#27 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 634282b3c0 | project=p-3126bd8c no tuto
+#27 SON Son : rien ne joue.
+#27 LAYOUT CONTRAST « 전체 » 3.84:1 (needs 4.5:1, 14 sp)
+#27 > touche 205 846
+#27 DOIGT dans:synth « 휴머나이즈(타이밍 풀기) »
+#28 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 634282b3c0 | project=p-3126bd8c no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « 휴머나이즈(타이밍 풀기) » 3.95:1 (needs 4.5:1, 14 sp)
+#28 > touche 286 621
+#28 DOIGT dans:synth « 없음 »
+#29 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 8853f35dd9 | project=p-3126bd8c no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 690 42
+#29 DOIGT top_undo
+#30 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE fb9f315063 | project=p-3126bd8c no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 690 42
+#30 DOIGT top_undo
+#31 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE bae4ce1830 | project=p-3126bd8c no tuto
+#31 SON Son : rien ne joue.
+#31 > appui-long 486 690
+#31 DOIGT roll_bar_0 « 1 »
+#32 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 3de6218488 | project=p-3126bd8c no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 180 771
+#32 DOIGT sel_copy « 복사 »
+#33 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE b7690390e1 | project=p-3126bd8c no tuto
+#33 SON Son : rien ne joue.
+#33 LAYOUT CONTRAST « 복사 » 3.90:1 (needs 4.5:1, 14 sp)
+#33 LAYOUT CONTRAST « 2 » 3.62:1 (needs 4.5:1, 14 sp)
+#33 > touche 350 771
+#33 DOIGT sel_paste « 2마디에 붙여넣기 »
+#34 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE ec62038470 | project=p-3126bd8c no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « 3마디에 붙여넣기 » 3.90:1 (needs 4.5:1, 14 sp)
+#34 > touche 184 621
+#34 DOIGT select_all « 전체 »
+#35 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a3ae86c492 | project=p-3126bd8c no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 205 846
+#35 DOIGT dans:synth « 휴머나이즈(타이밍 풀기) »
+#36 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a3ae86c492 | project=p-3126bd8c no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 286 621
+#36 DOIGT dans:synth « 없음 »
+#37 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 75d552fba5 | project=p-3126bd8c no tuto
+#37 SON Son : rien ne joue.
+#37 > glisse 950 540 950 200
+#37 DOIGT rien
+#38 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 8b2547b9b3 | project=p-3126bd8c no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 474 374
+#38 DOIGT quantize_50 « 박자 맞춤 50% »
+#39 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE b3b7e2ae47 | project=p-3126bd8c no tuto
+#39 SON Son : rien ne joue.
+#39 LAYOUT CONTRAST « 박자 맞춤 50% » 3.84:1 (needs 4.5:1, 14 sp)
+#39 > touche 644 374
+#39 DOIGT quantize_100 « 100% »
+#40 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE b3b7e2ae47 | project=p-3126bd8c no tuto
+#40 SON Son : rien ne joue.
+#40 LAYOUT CONTRAST « 100% » 3.89:1 (needs 4.5:1, 14 sp)
+#40 > touche 853 374
+#40 DOIGT notes_as_played « 연주한 그대로 »
+#41 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 8b2547b9b3 | project=p-3126bd8c no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 644 374
+#41 DOIGT quantize_100 « 100% »
+#42 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE b3b7e2ae47 | project=p-3126bd8c no tuto
+#42 SON Son : rien ne joue.
+#42 LAYOUT CONTRAST « 100% » 3.84:1 (needs 4.5:1, 14 sp)
+#42 > touche 468 206
+#42 DOIGT track_sound_2 « 코드 사운드 바꾸기 »
+#43 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE c58161141f | project=p-3126bd8c no tuto
+#43 SON Son : rien ne joue.
+#43 LAYOUT OVERLAP « 코드의 사운드 » over the touchable « 패널 닫기 » (140 x 37 dp)
+#43 LAYOUT OVERLAP « 닫기 » over the touchable « 패널 닫기 » (35 x 27 dp)
+#43 LAYOUT OVERLAP « 사운드를 탭하세요. 곡 전체에서 이 트랙의 사운드를 바꿔요. » over the touchable « 패널 닫기 » (414 x 25 dp)
+#43 LAYOUT OVERLAP « 패드 » over the touchable « 패널 닫기 » (37 x 31 dp)
+#43 LAYOUT OVERLAP « 패드 » over the touchable « 패널 닫기 » (35 x 27 dp)
+#43 LAYOUT OVERLAP « 밝게 · 천천히 올라감 » over the touchable « 패널 닫기 » (130 x 23 dp)
+#43 LAYOUT OVERLAP « 웜 패드 » over the touchable « 패널 닫기 » (57 x 27 dp)
+#43 LAYOUT OVERLAP « 부드럽게 · 천천히 올라감 » over the touchable « 패널 닫기 » (159 x 23 dp)
+#43 LAYOUT OVERLAP « 퓨처 베이스 코드 » over the touchable « 패널 닫기 » (131 x 27 dp)
+#43 LAYOUT OVERLAP « 밝게 · 두꺼운 » over the touchable « 패널 닫기 » (84 x 23 dp)
+#43 LAYOUT OVERLAP « 스트링 » over the touchable « 패널 닫기 » (52 x 27 dp)
+#43 LAYOUT OVERLAP « 랜덤 » over the touchable « 패널 닫기 » (36 x 27 dp)
+#43 LAYOUT OVERLAP « 이 사운드 저장 » over the touchable « 패널 닫기 » (115 x 27 dp)
+#43 LAYOUT OVERLAP « “이 사운드 저장”을 누르면 즐겨찾기에 넣어 모든 프로젝트에서 써요. » over the touchable « 패널 닫기 » (475 x 25 dp)
+#43 LAYOUT OVERLAP « 리얼 악기 » over the touchable « 패널 닫기 » (66 x 23 dp)
+#43 LAYOUT OVERLAP « 노트 하나하나 녹음했어요. 한 번만 받으면 돼요 (Wi-Fi 권장). 그동안 트랙은 신스 사운드로 재생돼요. » over the touchable « 패널 닫기 » (602 x 49 dp)
+#43 LAYOUT OVERLAP « 그랜드 피아노 » over the touchable « 패널 닫기 » (109 x 27 dp)
+#43 LAYOUT OVERLAP « 다운로드 필요: 11 MB » over the touchable « 패널 닫기 » (139 x 23 dp)
+#43 LAYOUT OVERLAP « 콘서트 피아노 » over the touchable « 패널 닫기 » (109 x 27 dp)
+#43 LAYOUT OVERLAP « 다운로드 필요: 16 MB » over the touchable « 패널 닫기 » (142 x 23 dp)
+#43 LAYOUT OVERLAP « 다운로드 필요: 9 MB » over the touchable « 패널 닫기 » (135 x 23 dp)
+#43 LAYOUT OVERLAP « 피치카토 현악 » over the touchable « 패널 닫기 » (109 x 27 dp)
+#43 LAYOUT OVERLAP « 다운로드 필요: 2 MB » over the touchable « 패널 닫기 » (134 x 23 dp)
+#43 LAYOUT OVERLAP « 브라스 » over the touchable « 패널 닫기 » (52 x 27 dp)
+#43 LAYOUT OVERLAP « 다운로드 필요: 6 MB » over the touchable « 패널 닫기 » (135 x 23 dp)
+#43 LAYOUT OVERLAP « 목관악기 » over the touchable « 패널 닫기 » (69 x 27 dp)
+#43 LAYOUT OVERLAP « 다운로드 필요: 7 MB » over the touchable « 패널 닫기 » (134 x 23 dp)
+#43 LAYOUT OVERLAP « 하프 » over the touchable « 패널 닫기 » (35 x 27 dp)
+#43 LAYOUT OVERLAP « 다운로드 필요: 4 MB » over the touchable « 패널 닫기 » (136 x 23 dp)
+#43 LAYOUT OVERLAP « 808 베이스 » over the touchable « 패널 닫기 » (93 x 27 dp)
+#43 LAYOUT OVERLAP « 노트 사이를 미끄러져요, 다운로드 필요 없음 » over the touchable « 패널 닫기 » (232 x 44 dp)
+#43 > touche 730 344
+#43 DOIGT synth_sounds_23 « 웜 패드 »
+#44 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 32a7ce9a42 | project=p-3126bd8c no tuto
+#44 SON Son : 1 note du synthé.
+#44 LAYOUT OVERLAP « 내 프로젝트 1 » over « 새 사운드: 웜 패드 » (109 x 21 dp)
+#44 LAYOUT OVERLAP « 내 프로젝트 1 » over the touchable « 닫기 » (111 x 30 dp)
+#44 LAYOUT CONTRAST « 실행 취소 » 3.63:1 (needs 4.5:1, 14 sp)
+#44 LAYOUT LABEL « done_bar » touchable without text nor description
+#44 > touche 834 42
+#44 DOIGT top_play « 이 파트 재생 »
+#45 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 0434e17158 | project=p-3126bd8c no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 > glisse 950 449 950 980
+#45 DOIGT rien
+#46 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 5a4a405e8b | project=p-3126bd8c no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 > touche 151 365
+#46 DOIGT synth_to_sound « 트랙 사운드 설정 ↓ »
+#47 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 98d2f216c7 | project=p-3126bd8c no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 > glisse 950 850 950 350
+#47 DOIGT rien
+#48 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 166929d573 | project=p-3126bd8c no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 LAYOUT CONTRAST « 선택한 트랙의 노트를 바꿔요 (실행 취소로 되돌려요). 역할마다 트랙 하나: 베이스, 코드, 아르페지오. » 2.34:1 (needs 4.5:1, 13 sp)
+#48 > touche 369 599
+#48 DOIGT strum_3 « 가볍게 »
+#49 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 238768e2e4 | project=p-3126bd8c no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 > glisse 950 420 950 850
+#49 DOIGT rien
+#50 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 95cae419b9 | project=p-3126bd8c no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 > touche 380 205
+#50 DOIGT track_2 « 코드 »
+#51 ROUTE dialogue:track_menu_sound | MODE simple | EMPREINTE 3e0da6279f | project=p-3126bd8c no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > retour
+#51 RETOUR
+#52 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 95cae419b9 | project=p-3126bd8c no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 > touche 990 42
+#52 DOIGT top_more
+#53 ROUTE plus_tiles_compact | MODE simple | EMPREINTE 36f8805ca7 | project=p-3126bd8c no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > touche 727 1123
+#53 DOIGT tab_simple_Mix « 믹스 »
+#54 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 63c1e6a72b | project=p-3126bd8c no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 LAYOUT CONTRAST « 출력 » 4.32:1 (needs 4.5:1, 13 sp)
+#54 > touche 871 857
+#54 DOIGT scroll_hint « ↓ 아래에 더 있어요 »
+#55 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 5d7c98b11a | project=p-3126bd8c no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 LAYOUT CONTRAST « 출력 » 4.28:1 (needs 4.5:1, 13 sp)
+#55 > touche 892 1023
+#55 DOIGT thumb_more « 더 많은 선택 »
+#56 ROUTE plus_tiles_compact | MODE simple | EMPREINTE 24ada71522 | project=p-3126bd8c no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 > touche 207 605
+#56 DOIGT tool_Aide « 도움말 »
+#57 ROUTE help_page | MODE simple | EMPREINTE f942250435 | project=p-3126bd8c no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 > glisse 950 850 950 300
+#57 DOIGT rien
+#58 ROUTE help_page | MODE simple | EMPREINTE 2e4bc8c0aa | project=p-3126bd8c no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 LAYOUT CONTRAST « 파트 » 4.10:1 (needs 4.5:1, 14 sp)
+#58 > glisse 950 880 950 270
+#58 DOIGT rien (texte « 곡의 한 순간 (인트로, 벌스, 드롭…): 몇 마디 동안 블록 하나를 연 »)
+#59 ROUTE help_page | MODE simple | EMPREINTE af803be414 | project=p-3126bd8c no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 LAYOUT CONTRAST « 파트 » 4.17:1 (needs 4.5:1, 14 sp)
+#59 LAYOUT CONTRAST « 블록 » 4.24:1 (needs 4.5:1, 14 sp)
+#59 LAYOUT CONTRAST « 곡 » 4.44:1 (needs 4.5:1, 14 sp)
+#59 > touche 517 198
+#59 DOIGT plus_back « 더보기 »
+#60 ROUTE plus_tiles_compact | MODE simple | EMPREINTE 36f8805ca7 | project=p-3126bd8c no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 > touche 518 605
+#60 DOIGT tool_Reglages « 설정 »
+#61 ROUTE settings | MODE simple | EMPREINTE 40b9a75e05 | project=p-3126bd8c no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 > touche 359 413
+#61 DOIGT mode_full « 프로: 모든 도구 »
+#62 ROUTE settings/tab_Plus | MODE pro | EMPREINTE 55aa21b5e5 | project=p-3126bd8c no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 > touche 309 1123
+#62 DOIGT tab_Sons « 사운드 »
+#63 ROUTE tab_Sons | MODE pro | EMPREINTE e24610a61b | project=p-3126bd8c no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 > touche 741 205
+#63 DOIGT track_2 « 코드 »
+#64 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE b0e24f5d27 | project=p-3126bd8c no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 > touche 609 800
+#64 DOIGT track_freeze « 트랙 프리즈 (오디오 렌더, CPU 절약) »
+#65 ROUTE tab_Sons | MODE pro | EMPREINTE b432dda67a | project=p-3126bd8c no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « C 4 재생 » (43 x 26 dp)
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « D 4 재생 » (43 x 26 dp)
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « E 4 재생 » (43 x 26 dp)
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « F 4 재생 » (43 x 26 dp)
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « G 4 재생 » (43 x 26 dp)
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « A 4 재생 » (43 x 26 dp)
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « B 4 재생 » (43 x 26 dp)
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « C 5 재생 » (43 x 26 dp)
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « D 5 재생 » (43 x 26 dp)
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « E 5 재생 » (43 x 26 dp)
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « F 5 재생 » (43 x 26 dp)
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « G 5 재생 » (11 x 26 dp)
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « C# 4 재생 » (29 x 26 dp)
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « D# 4 재생 » (29 x 26 dp)
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « F# 4 재생 » (29 x 26 dp)
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « G# 4 재생 » (29 x 26 dp)
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « A# 4 재생 » (29 x 26 dp)
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « C# 5 재생 » (29 x 26 dp)
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « D# 5 재생 » (29 x 26 dp)
+#65 LAYOUT OVERLAP « 트랙을 프리즈하려면 곡이 필요해요. 구성에서 파트를 추가하세요. » over the touchable « F# 5 재생 » (27 x 26 dp)
+#65 LAYOUT OVERLAP « 알겠어요 » over the touchable « A 5 재생 » (29 x 27 dp)
+#65 LAYOUT OVERLAP « 알겠어요 » over the touchable « B 5 재생 » (38 x 27 dp)
+#65 LAYOUT OVERLAP « 알겠어요 » over the touchable « A# 5 재생 » (29 x 27 dp)
+#65 > touche 99 1123
+#65 DOIGT tab_Structure « 구성 »
+#66 ROUTE session/tab_Structure | MODE pro | EMPREINTE 3a40b116df | project=p-3126bd8c no tuto
+#66 SON Son : la musique du projet joue en boucle.
+#66 LAYOUT CONTRAST « 타임라인 » 2.73:1 (needs 3.0:1, 14 sp)
+#66 > touche 102 548
+#66 DOIGT add_part_0 « + A »
+#67 ROUTE session/tab_Structure | MODE pro | EMPREINTE cb226b3a5a | project=p-3126bd8c no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 > touche 309 1123
+#67 DOIGT tab_Sons « 사운드 »
+#68 ROUTE tab_Sons | MODE pro | EMPREINTE 6678465042 | project=p-3126bd8c no tuto
+#68 SON Son : la musique du projet joue en boucle.
+#68 > touche 741 205
+#68 DOIGT track_2 « 코드 »
+#69 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE b0e24f5d27 | project=p-3126bd8c no tuto
+#69 SON Son : la musique du projet joue en boucle.
+#69 > touche 609 800
+#69 DOIGT track_freeze « 트랙 프리즈 (오디오 렌더, CPU 절약) »
+#70 ROUTE tab_Sons | MODE pro | EMPREINTE bbf441a3a2 | project=p-3126bd8c no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 LAYOUT OVERLAP « 내 프로젝트 1 » over « 완료: 트랙 프리즈됨 (❄ 코드) » (109 x 30 dp)
+#70 LAYOUT OVERLAP « A » over the touchable « 닫기 » (14 x 3 dp)
+#70 > touche 761 205
+#70 DOIGT track_2 « 코드 »
+#71 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE 348b3db653 | project=p-3126bd8c no tuto
+#71 SON Son : la musique du projet joue en boucle.
+#71 > touche 841 795
+#71 DOIGT track_unfreeze « 프리즈 해제 »
+#72 ROUTE tab_Sons | MODE pro | EMPREINTE 611cdf4eeb | project=p-3126bd8c no tuto
+#72 SON Son : la musique du projet joue en boucle.
+#72 LAYOUT OVERLAP « 내 프로젝트 1 » over « 완료: 트랙 프리즈 해제됨 (코드) » (109 x 30 dp)
+#72 > touche 873 206
+#72 DOIGT track_sound_2 « 코드 사운드 바꾸기 »
+#73 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 908e7ac520 | project=p-3126bd8c no tuto
+#73 SON Son : la musique du projet joue en boucle.
+#73 LAYOUT OVERLAP « 톱니파 · 천천히 올라감 » over the touchable « 패널 닫기 » (144 x 23 dp)
+#73 LAYOUT OVERLAP « 삼각파 · 천천히 올라감 » over the touchable « 패널 닫기 » (144 x 23 dp)
+#73 LAYOUT OVERLAP « 톱니파 · 7보이스 · 길게 » over the touchable « 패널 닫기 » (148 x 23 dp)
+#73 > touche 929 108
+#73 DOIGT sound_chooser_close « 닫기 »
+#74 ROUTE tab_Sons | MODE pro | EMPREINTE 86140f7703 | project=p-3126bd8c no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 > touche 716 205
+#74 DOIGT track_2 « 코드 »
+#75 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE 92dc0ed580 | project=p-3126bd8c no tuto
+#75 SON Son : la musique du projet joue en boucle.
+#75 > touche 584 435
+#75 DOIGT track_menu_settings « 소리 조절(필터, 엔벨로프…) »
+#76 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 8e039c4ff9 | project=p-3126bd8c no tuto
+#76 SON Son : la musique du projet joue en boucle.
+#76 LAYOUT CONTRAST « 사운드 설정 » 3.56:1 (needs 4.5:1, 12 sp)
+#76 LAYOUT CONTRAST « 톱니파 » 3.66:1 (needs 4.5:1, 14 sp)
+#76 LAYOUT CONTRAST « 사각파 » 3.66:1 (needs 4.5:1, 14 sp)
+#76 LAYOUT CONTRAST « 2.0 kHz » 3.33:1 (needs 4.5:1, 14 sp)
+#76 LAYOUT CONTRAST « 30% » 3.33:1 (needs 4.5:1, 14 sp)
+#76 LAYOUT CONTRAST « 10% » 3.38:1 (needs 4.5:1, 14 sp)
+#76 LAYOUT CONTRAST « 910 ms » 3.38:1 (needs 4.5:1, 14 sp)
+#76 LAYOUT CONTRAST « 1.4초 » 3.47:1 (needs 4.5:1, 14 sp)
+#76 LAYOUT CONTRAST « 70% » 3.43:1 (needs 4.5:1, 14 sp)
+#76 LAYOUT LABEL « knob_8 » long press without text nor description
+#76 LAYOUT LABEL « knob_9 » long press without text nor description
+#76 LAYOUT LABEL « knob_10 » long press without text nor description
+#76 LAYOUT LABEL « knob_15 » long press without text nor description
+#76 LAYOUT LABEL « knob_18 » long press without text nor description
+#76 LAYOUT LABEL « knob_2 » long press without text nor description
+#76 > glisse 896 822 640 822
+#76 DOIGT dans:synth « 어택 »
+#77 ROUTE synth/tab_Sons | MODE pro | EMPREINTE df33622e2f | project=p-3126bd8c no tuto
+#77 SON Son : la musique du projet joue en boucle.
+#77 > glisse 780 430 780 680
+#77 DOIGT rien
+#78 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 70819e520a | project=p-3126bd8c no tuto
+#78 SON Son : la musique du projet joue en boucle.
+#78 > touche 758 501
+#78 DOIGT synth_sounds_save « 이 사운드 저장 »
+#78 DIALOGUE 0.3 s
+#79 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 58f17de021 | project=p-3126bd8c no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 > retour
+#79 RETOUR
+#79 DIALOGUE 0.2 s
+#80 ROUTE synth/tab_Sons | MODE pro | EMPREINTE bb5a2b4527 | project=p-3126bd8c no tuto
+#80 SON Son : la musique du projet joue en boucle.
+#80 > touche 758 501
+#80 DOIGT synth_sounds_save « 이 사운드 저장 »
+#80 DIALOGUE 0.2 s
+#81 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 58f17de021 | project=p-3126bd8c no tuto
+#81 SON Son : la musique du projet joue en boucle.
+#81 > touche 865 616
+#81 DOIGT name_clear
+#81 DIALOGUE 0.3 s
+#82 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE d589e46863 | project=p-3126bd8c no tuto
+#82 SON Son : la musique du projet joue en boucle.
+#82 > ecris 기차 패드
+#82 DIALOGUE 0.2 s
+#83 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 6c2f8e3abc | project=p-3126bd8c no tuto
+#83 SON Son : la musique du projet joue en boucle.
+#83 > touche 856 732
+#83 DOIGT synth_sounds_name_ok « 저장 »
+#83 DIALOGUE 0.3 s
+#84 ROUTE synth/tab_Sons | MODE pro | EMPREINTE de6478994e | project=p-3126bd8c no tuto
+#84 SON Son : la musique du projet joue en boucle.
+#84 LAYOUT CONTRAST « 이펙트 » 3.99:1 (needs 4.5:1, 14 sp)
+#84 > touche 948 937
+#84 DOIGT notice_close « 알겠어요 »
+#85 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0e7005ea01 | project=p-3126bd8c no tuto
+#85 SON Son : la musique du projet joue en boucle.
+#85 > touche 948 937
+#85 DOIGT float_keyboard_open « 건반 »
+#86 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9fc3b683a4 | project=p-3126bd8c no tuto
+#86 SON Son : la musique du projet joue en boucle.
+#86 LAYOUT TARGET « 손잡이: 아래로 밀어서 닫기 건반 닫기 » 658 x 4 dp (touch 658 x 48)
+#86 > touche 975 751
+#86 DOIGT float_keyboard_fold
+#87 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0e7005ea01 | project=p-3126bd8c no tuto
+#87 SON Son : la musique du projet joue en boucle.
+#87 > glisse 780 400 780 930
+#87 DOIGT synth_sounds_save « 이미 즐겨찾기에 있음 »
+#88 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e9d6d89948 | project=p-3126bd8c no tuto
+#88 SON Son : la musique du projet joue en boucle.
+#88 LAYOUT CONTRAST « 삼각파 · 길게 » 3.89:1 (needs 4.5:1, 12 sp)
+#88 > glisse 850 390 850 930
+#88 DOIGT rien
+#89 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 5d9472922d | project=p-3126bd8c no tuto
+#89 SON Son : la musique du projet joue en boucle.
+#89 LAYOUT CONTRAST « 악기 » 1.46:1 (needs 4.5:1, 12 sp)
+#89 > glisse 30 380 30 900
+#89 DOIGT rien
+#90 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0d0ec92314 | project=p-3126bd8c no tuto
+#90 SON Son : la musique du projet joue en boucle.
+#90 > touche 180 393
+#90 DOIGT mode_notes « 노트 »
+#91 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 45f0e51cd0 | project=p-3126bd8c no tuto
+#91 SON Son : la musique du projet joue en boucle.
+#91 > glisse 1000 900 1000 380
+#91 DOIGT rien
+#92 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 536b22bf65 | project=p-3126bd8c no tuto
+#92 SON Son : la musique du projet joue en boucle.
+#92 > touche 343 644
+#92 DOIGT roll_bar_0 « 1 »
+#93 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d3553fd31d | project=p-3126bd8c no tuto
+#93 SON Son : la musique du projet joue en boucle.
+#93 > touche 87 569
+#93 DOIGT sel_duplicate « 복제 »
+#94 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ff528b346a | project=p-3126bd8c no tuto
+#94 SON Son : la musique du projet joue en boucle.
+#94 > glisse 30 900 30 600
+#94 DOIGT rien
+#95 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0702f765d0 | project=p-3126bd8c no tuto
+#95 SON Son : la musique du projet joue en boucle.
+#95 > touche 618 42
+#95 DOIGT top_undo
+#96 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e88a9bda83 | project=p-3126bd8c no tuto
+#96 SON Son : la musique du projet joue en boucle.
+#96 > glisse 30 380 30 800
+#96 DOIGT rien
+#97 ROUTE synth/tab_Sons | MODE pro | EMPREINTE dcca2b2ce3 | project=p-3126bd8c no tuto
+#97 SON Son : la musique du projet joue en boucle.
+#97 > touche 241 383
+#97 DOIGT dans:synth « 2마디 »
+#98 ROUTE dialogue:loop_bars_1 | MODE pro | EMPREINTE 7a8bd8d684 | project=p-3126bd8c no tuto
+#98 SON Son : la musique du projet joue en boucle.
+#98 LAYOUT CONTRAST « 2마디 » 3.78:1 (needs 4.5:1, 14 sp)
+#98 > retour
+#98 RETOUR
+#99 ROUTE synth/tab_Sons | MODE pro | EMPREINTE dcca2b2ce3 | project=p-3126bd8c no tuto
+#99 SON Son : la musique du projet joue en boucle.
+#99 > touche 517 1027
+#99 DOIGT guide_bar « 가이드 »
+#100 ROUTE guide_panel/tab_Sons | MODE pro | EMPREINTE d56b65b4e5 | project=p-3126bd8c no tuto
+#100 SON Son : la musique du projet joue en boucle.
+#100 LAYOUT CUT « 루프 중 (⟳ 루프). ▶를 누르면 이 파트만 재생해요. » lines cut (taller than its box) + drawn past its parent's edge (down, 3 dp shown of 25)
+#100 LAYOUT CONTRAST « 시작하기 » 4.37:1 (needs 4.5:1, 12 sp)
+#100 LAYOUT CONTRAST « ↗ » 3.50:1 (needs 4.5:1, 14 sp)
+#100 LAYOUT CONTRAST « 드럼 킷 고르기 » 4.06:1 (needs 4.5:1, 14 sp)
+#100 LAYOUT CONTRAST « 베이스 드럼: 박을 찍는 낮은 “쿵”. 하우스와 테크노에서는 매 박마다 쳐요. » 1.34:1 (needs 4.5:1, 13 sp)
+#100 > touche 517 343
+#100 DOIGT guide_bar « 가이드 »
+#101 ROUTE synth/tab_Sons | MODE pro | EMPREINTE dcca2b2ce3 | project=p-3126bd8c no tuto
+#101 SON Son : la musique du projet joue en boucle.
+#101 > touche 67 205
+#101 DOIGT sons_Rythme « 드럼 »
+#102 ROUTE tab_Sons | MODE pro | EMPREINTE 92d6cde5ec | project=p-3126bd8c no tuto
+#102 SON Son : la musique du projet joue en boucle.
+#102 > fin
+#102 BENCH-VERDICT ok where=seat.fin
+#102 FIN : fin

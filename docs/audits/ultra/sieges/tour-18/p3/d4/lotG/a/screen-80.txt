@@ -1,0 +1,46 @@
+Écran 80 (1920x1200)
+icône (dossier ouvert) ✓ « İlk ritmim » @ 651,42
+bouton « Pro » @ 1331,42
+bouton « A » ▾ @ 1409,42
+icône ↶ @ 1485,42
+icône ↷ [désactivé] @ 1557,42
+icône ● @ 1629,42
+bouton ▶ « bu bölüm » @ 1710,42
+bouton ▶ « şarkı » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 83,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Yapı » @ 60,216
+onglet (touches de piano) « Sesler » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,408
+onglet (neuf points) « Live » @ 60,504
+onglet ⋮ « Diğer » @ 60,600
+onglet « Davul 16 pad » @ 200,201
+onglet « Acid 303 Asit döngü » @ 372,201
+onglet « Vokal Mikrofon » @ 558,201
+onglet « Remix Ayrıştır » @ 723,201
+bouton « Kare lead Yumuşak kare » @ 916,201
+bouton « Bas Yuvarlak » ⋮ @ 1131,201
+icône ♪ « Ses » @ 1292,202
+bouton « Efektler » @ 1447,202
+bouton + «  Kanal » @ 1638,202
+texte « La♭ » @ 198,270
+texte « Sol » @ 198,330
+texte « Sol♭ » @ 198,390
+texte « Fa » @ 198,450
+texte « Mi » @ 198,510
+texte « Mi♭ » @ 198,570
+texte « Re » @ 198,630
+texte « Re♭ » @ 198,690
+texte « Do2 » @ 198,750
+texte « Si » @ 198,810
+texte « Si♭ » @ 198,870
+texte « La » @ 198,930
+texte « La♭ » [coupé] @ 198,971
+dessin « Nota ızgarası: 0 nota » [coupé] @ 1062,612
+texte « Güç » @ 198,1008
+texte « Seçmek için notalara dokun ya da bir çerçeve çiz; hepsini taşımak için seçili bir notayı sürükle. Alt şerit: her notanın gücü. » @ 881,1103
+texte « ●  REC » @ 1692,1170
+texte « ✎  Not al » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Geri bildirim modu » @ 828,1170

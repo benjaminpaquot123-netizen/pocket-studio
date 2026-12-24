@@ -1,0 +1,8 @@
+lang=id
+device=phone411
+font=100
+mode=pro
+gestes.max=120
+mission=mon-morceau
+timeout.minutes=30
+niveau=2

@@ -1,0 +1,8 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p2/d3/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p2/d3/lotE/a (seat a, lot E; lang id, device phone411, font 100, mode pro, options amenee=remix, mission remix-voix, budget 140 gestures).
+Profile (id t182-Ea): 37 ans, accueille les gens à l'hôtel ; niveau moyen, fait de la musique de temps en temps sur un téléphone ; demande de l'aide dès que ça coince. Création : Joue avec les volumes d'une chanson posée dans ton morceau, ajoute un effet, puis décide de tout retirer. Fonctions : REM-010 = Écouter une chanson séparée ; REM-023 = Jouer le morceau avec la chanson ; REM-024 = Ouvrir les effets de la chanson ; REM-030 = Couper une piste de la chanson dans le morceau + n'entendre qu'une piste de la chanson ; REM-032 = Régler le volume de chaque piste de la chanson ; REM-045 = Retirer la chanson du morceau. Act as this person (habits, patience, vocabulary).
+Mission remix-voix; its 3 goals (ids, the bench checks them): separe (la chanson est séparée), decoupe (la voix est découpée), pose (un bout sur un pad ou une piste).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P040 | « Remixer un morceau : l'appli sépare une chanson… » / « Il t'attend dans Sons › Remix, quand tu veux. »
+Your report docs/audits/ultra/sieges/tour-18/p2/d3/lotE/a/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

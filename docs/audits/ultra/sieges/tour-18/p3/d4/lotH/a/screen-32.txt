@@ -1,0 +1,39 @@
+Écran 32 (1200x540)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 338,42
+bouton « プロ » @ 704,42
+icône ↶ @ 777,42
+icône ↷ [désactivé] @ 849,42
+icône ● @ 921,42
+bouton ■ « このパート » @ 996,42
+bouton ▶ « 曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 185  BPM » @ 73,114
+icône (flèches en boucle) « C ループ中 小節 1/1 » ▾ @ 251,114
+bouton (flèches en boucle) « ループ » [allumé, état « オン »] @ 1046,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « 構成 » [sélectionné] @ 60,180
+onglet (touches de piano) « サウンド » @ 60,240
+onglet (curseurs) « ミックス » @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « その他 » ⋮ [coupé] @ 60,396
+onglet « タイムライン » @ 228,186
+onglet « パート » [sélectionné] @ 366,186
+icône ▶ @ 198,258
+texte « C · パート 3 1小節 » @ 430,258
+texte « × 1 » @ 453,312
+icône − [désactivé] @ 387,336
+icône + @ 519,336
+icône ⋮ @ 591,336
+texte « 追加： » [coupé] @ 193,396
+titre « ブロック » @ 777,279
+bouton « ? » @ 839,279
+texte « ブロックをタップ：次の小節から切り替わります。 » @ 913,327
+texte « 表示： » @ 724,389
+bouton « 8 » [coupé, sélectionné] @ 801,386
+bouton « 16 » [coupé] @ 882,386
+bouton « 24 » [coupé] @ 965,386
+bouton (boussole) « ガイド  · どこで聴く？ スマホ、ストリーミング、クラブ？ 11 % » ⌃ [état « 折りたたみ »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  メモ » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « フィードバックモード » @ 468,510

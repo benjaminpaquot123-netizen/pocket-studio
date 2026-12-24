@@ -1,0 +1,14 @@
+Écran 78 (540x1170)
+dessin @ 270,36
+bouton « 矩形波リード 矩形波 · ロングトーン » (éclair) (créneaux) [coupé] @ 270,77
+bouton (éclair) (dents de scie) « アシッドリード ノコギリ波 · ロングトーン » @ 270,186
+icône ☆ @ 468,186
+bouton (éclair) (dents de scie) « スーパーソウ ノコギリ波 · 7 ボイス · ロングトーン » @ 270,382
+icône ☆ @ 468,382
+bouton (éclair) (dents de scie) « トランスリード ノコギリ波 · 4 ボイス · ロングトーン » @ 270,578
+icône ☆ @ 468,578
+bouton (éclair) (dents de scie) « フーバー ノコギリ波 · 7 ボイス · ロングトーン » @ 270,774
+icône ☆ @ 468,774
+bouton (dé) « ランダム » @ 144,946
+bouton ★ « この音を残す » @ 396,946
+texte « 「この音を残す」でお気に入りに保存。どのプロジェクトでも使えます。 » [coupé] @ 270,1098

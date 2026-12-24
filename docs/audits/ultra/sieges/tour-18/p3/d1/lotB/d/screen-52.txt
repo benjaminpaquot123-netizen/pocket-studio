@@ -1,0 +1,92 @@
+Écran 52 (1035x1243)
+icône ← @ 42,42
+bouton ■ @ 240,42
+icône − @ 478,42
+texte « 120 BPM » @ 551,42
+icône + @ 625,42
+texte « 16.3 compás » @ 881,42
+bouton « Detener » @ 987,42
+titre « Bloques » @ 141,42
+icône (flèches en boucle) « A en bucle comp. 1/1 » [désactivé] @ 144,123
+bouton « ? » @ 990,123
+texte « REC 0:17 · compás 9 » @ 187,185
+texte « ■ Detener » @ 929,217
+texte « Se graba sin el botón M (mudo). Break: ■. » @ 308,218
+bouton « Lanzar en 1 compás » @ 165,314
+bouton « ? » @ 340,314
+icône − @ 170,392
+icône + @ 261,392
+texte « Casillas » @ 80,392
+texte « 8 » @ 215,392
+texte « Batería » @ 160,463
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 160,518
+texte « Acid 303 » @ 291,463
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 291,518
+texte « Sinte » @ 422,463
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 422,518
+bouton « ? » @ 51,497
+bouton « A » @ 51,596
+dessin [allumé] @ 160,596
+dessin « Acid 303 · A · suena » [allumé] @ 291,596
+dessin @ 422,596
+bouton « B » @ 51,665
+dessin @ 160,665
+dessin « Acid 303 · B · vacío » @ 291,665
+dessin @ 422,665
+bouton « C » @ 51,734
+dessin @ 160,734
+dessin « Acid 303 · C · vacío » @ 291,734
+dessin @ 422,734
+bouton « D » @ 51,803
+dessin @ 160,803
+dessin « Acid 303 · D · vacío » @ 291,803
+dessin @ 422,803
+bouton « E » @ 51,872
+dessin @ 160,872
+dessin « Acid 303 · E · vacío » @ 291,872
+dessin @ 422,872
+bouton « F » @ 51,941
+dessin @ 160,941
+dessin « Acid 303 · F · vacío » @ 291,941
+dessin @ 422,941
+bouton « ■ Todo » @ 51,1018
+bouton « ■ » @ 160,1018
+bouton « ■ » @ 291,1018
+bouton « ■ » @ 422,1018
+texte « Bloques » @ 566,317
+texte « Pads » @ 660,317
+bouton « Efectos » [sélectionné] @ 754,317
+texte « Notas » @ 854,317
+texte « Acid 303 » @ 959,317
+bouton (flèche en rond) @ 660,392
+bouton (cadenas ouvert) [état « los efectos se detienen al levantar el dedo »] @ 744,392
+bouton (roue dentée) @ 828,392
+icône (quatre coins) @ 909,392
+icône › @ 990,392
+texte « EL EFECTO » @ 572,392
+bouton « Espacio » [coupé] @ 519,467
+bouton « Batería » @ 713,467
+bouton « Acid 303 » @ 890,467
+bouton « Sinte » [coupé] @ 1004,467
+texte « Pistas: » @ 587,467
+texte « CÓMO SUENA » @ 623,530
+texte « Pulsar » @ 563,590
+texte « Sostenido » @ 677,590
+texte « Repetir » @ 797,590
+texte « Dub » @ 885,590
+bouton « Subida » [sélectionné] @ 967,590
+curseur [à 0 %, poignée @ 531,674] @ 765,674
+texte « Subida » @ 737,674
+texte « 0 % » @ 971,674
+bouton « Drop » @ 765,776
+bouton « ↗ Ruido que sube » @ 634,878
+bouton « ↘ Ruido que baja » @ 895,878
+onglet (ligne brisée et points) « Estructura » @ 99,1123
+onglet (touches de piano) « Sonidos » @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » [sélectionné] @ 727,1123
+onglet ⋮ « Más » @ 936,1123
+texte « ●  REC » @ 803,1213
+texte « ✎  Anotar » @ 901,1213
+texte « ⋯ » @ 987,1213
+texte « Modo comentarios » @ 383,1213

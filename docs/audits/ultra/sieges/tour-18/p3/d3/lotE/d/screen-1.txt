@@ -1,0 +1,11 @@
+Écran 1 (1200x540)
+bouton « 🇧🇷   Português (Brasil) » ⌄ @ 869,78
+texte « BenStudio » @ 392,168
+texte « Crie sua música no celular ou no tablet. » @ 483,213
+texte « Bem-vindo! Faça sua música no seu aparelho. Por onde vamos começar? » @ 600,270
+bouton (étincelles) « Faça uma música pra mim O app compõe, você escuta e muda. » [coupé] @ 600,348
+bouton « ↓ mais 8 » @ 955,426
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

@@ -1,0 +1,22 @@
+dialogue:remix_home
+dialogue:« Remix »
+dialogue:remix_model_ask
+dialogue:remix_dest
+tab_Sons
+cut_screen/tab_Sons
+dialogue:cut_auto_0
+dialogue:« Metti i pezzi su… »
+plus/tab_Plus
+launch
+timeline_screen/tab_Structure
+my_pieces_scrim/tab_Structure
+dialogue:?
+dialogue:tl_open
+live_grid/tab_Live
+live_pads_grid
+dialogue:projects
+dialogue:project_opening_p-32d71ae8
+dialogue:project_delete_p-0a44a448
+dialogue:project_name_field
+dialogue:workshop_delete_dialog
+dialogue:delete_stems_dialog

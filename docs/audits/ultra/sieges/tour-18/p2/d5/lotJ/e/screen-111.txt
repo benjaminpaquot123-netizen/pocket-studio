@@ -1,0 +1,52 @@
+Écran 111 (900x1509)
+dessin @ 450,36
+texte « 808 » @ 411,108
+texte « Close » @ 828,108
+bouton « Muted » @ 81,189
+bouton « Solo » @ 198,189
+texte « Volume » @ 409,258
+texte « +0.0 dB » @ 835,258
+curseur [état « +0.0 dB », à 80 %, poignée @ 702,327] @ 450,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Centre » @ 842,399
+curseur [état « Centre », à 50 %, poignée @ 450,472] @ 450,472
+bouton (barres de son) «  What's playing » @ 234,559
+bouton (courbe) «  Curves » @ 666,559
+texte « Effects » @ 59,625
+texte « Effects in place: 0 of 8 » @ 138,670
+texte « None yet: add an effect, or tap a ready-made vibe. » @ 254,704
+bouton + «   Add an effect » @ 450,760
+texte « Ready-made vibes » @ 120,833
+bouton « ? » @ 237,832
+bouton « For: 808 » [sélectionné] @ 91,902
+bouton ★ « Favourites » @ 258,902
+bouton « Ambience » @ 434,902
+bouton « Colour » @ 579,902
+bouton « Dirt » @ 690,902
+bouton « Motion » @ 802,902
+bouton « Rhythm » [coupé] @ 874,902
+bouton « Acid » @ 134,986
+bouton « Techno » @ 254,986
+bouton « DnB » @ 372,986
+bouton « Dubstep » @ 494,986
+bouton « House » @ 629,986
+bouton « Lo-fi » @ 745,986
+texte « Style: » @ 50,986
+bouton « Fat bass » @ 91,1070
+bouton « Growl » @ 223,1070
+bouton « Dubstep wob » @ 379,1070
+bouton « DnB reese » @ 556,1070
+bouton « EDM pump » @ 722,1070
+bouton « Pump » @ 78,1142
+bouton « Crunchy » @ 210,1142
+bouton « Distortion » @ 362,1142
+bouton « No effect » [sélectionné] @ 518,1142
+texte « The sound as it is: no more effects, macros at rest. » @ 450,1217
+texte « Keep your finger on a vibe to hear it; let go and your sound comes back. » @ 351,1269
+bouton « ? » @ 221,1316
+texte « XY pad, up-down: » @ 107,1316
+bouton « Space » [sélectionné] @ 80,1386
+bouton « Dirt » @ 189,1386
+bouton « Motion » @ 301,1386
+texte « ↑ Distant » @ 450,1446

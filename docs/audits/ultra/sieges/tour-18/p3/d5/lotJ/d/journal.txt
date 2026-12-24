@@ -1,0 +1,1021 @@
+#0 SIEGE lang=tr device=phone font=130 mode=simple theme=- fresh=non gestes.max=250 lit=oui main=both amenee=tuto:acid_techno:1
+#0 PREMIER ECRAN reel_s=0.6 simule_s=2.4 jvm_s=360.8 travail=non vide=non attente_s=0.0
+#0 AMENEE tuto:acid_techno:1
+#0 AMENEE > touche 294 742 (welcome_learn)
+#0 AMENEE > touche 294 726 (mode_card_simple)
+#0 AMENEE > touche 294 881 (tuto_style_acid_techno)
+#0 AMENEE prête (tuto_panel/tab_simple_Rythme)
+#1 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 871f22b62f | project=p-f449cd88 tuto=acid_techno/Facile active=true step=ref done=0 chapters=- playing=false
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 780
+#1 DOIGT tuto_text_more « Devamını oku »
+#2 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE bd039aa735 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=ref done=0 chapters=- playing=false
+#2 SON Son : rien ne joue.
+#2 LAYOUT OVERLAP « Tempo » over « Parçanın hızı ve rengi » (54 x 8 dp)
+#2 LAYOUT OVERLAP « Parçanın hızı ve rengi » over the touchable « Tempo: dakikada 120 vuruş Tempoyu değişt » (61 x 10 dp)
+#2 LAYOUT CONTRAST « Tempo » 3.64:1 (needs 4.5:1, 12 sp)
+#2 > touche 294 766
+#2 DOIGT tuto_why « ▸ Neden? »
+#3 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE f4ac5b548b | project=p-f449cd88 tuto=acid_techno/Facile active=true step=ref done=0 chapters=- playing=false
+#3 SON Son : rien ne joue.
+#3 LAYOUT OVERLAP « 120 » over « Aşama 1/11 · Adım 1/3 · Kolay » (38 x 3 dp)
+#3 LAYOUT OVERLAP « 120 » over « Bir acid techno parçasından bir kesit dinle: ciyaklayan ve kıvrılan bir çizgi (303), sert vuran bir 909 kick'in üzerinde döngüde döner. Filtresi açılıp kapanır: parçanın bütün hikâyesi bu.
+909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » (38 x 3 dp)
+#3 LAYOUT OVERLAP « Tempo » over « Bir acid techno parçasından bir kesit dinle: ciyaklayan ve kıvrılan bir çizgi (303), sert vuran bir 909 kick'in üzerinde döngüde döner. Filtresi açılıp kapanır: parçanın bütün hikâyesi bu.
+909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » (54 x 20 dp)
+#3 LAYOUT OVERLAP « Aşama 1/11 · Adım 1/3 · Kolay » over the touchable « Basit modu. Mod değiştirmek için dokun.  » (29 x 13 dp)
+#3 LAYOUT OVERLAP « Aşama 1/11 · Adım 1/3 · Kolay » over the touchable « Tempo: dakikada 120 vuruş Tempoyu değişt » (61 x 5 dp)
+#3 LAYOUT OVERLAP « Aşamalar » over the touchable « Basit modu. Mod değiştirmek için dokun.  » (23 x 13 dp)
+#3 LAYOUT OVERLAP « Bir acid techno parçasından bir kesit dinle: ciyaklayan ve kıvrılan bir çizgi (303), sert vuran bir 909 kick'in üzerinde döngüde döner. Filtresi açılıp kapanır: parçanın bütün hikâyesi bu.
+909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » over the touchable « Tempo: dakikada 120 vuruş Tempoyu değişt » (61 x 25 dp)
+#3 LAYOUT OVERLAP « Bir acid techno parçasından bir kesit dinle: ciyaklayan ve kıvrılan bir çizgi (303), sert vuran bir 909 kick'in üzerinde döngüde döner. Filtresi açılıp kapanır: parçanın bütün hikâyesi bu.
+909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » over the touchable « Ekranı etiketle » (34 x 25 dp)
+#3 LAYOUT CONTRAST « 120 » 1.60:1 (needs 3.0:1, 16 sp)
+#3 > touche 294 820
+#3 DOIGT tuto_text_less « Küçült »
+#4 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE c8e1254d83 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=ref done=0 chapters=- playing=false
+#4 SON Son : rien ne joue.
+#4 > touche 241 558
+#4 DOIGT tuto_kit_download « Acid techno kitini indir (6 MB) »
+#5 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 6e69aed497 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=ref done=0 chapters=- playing=false
+#5 SON Son : rien ne joue.
+#5 > touche 294 892
+#5 DOIGT tuto_listen «  Örneği dinle »
+#6 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE f294df3afe | project=p-f449cd88 tuto=acid_techno/Facile active=true step=ref done=0 chapters=- playing=false
+#6 SON Son : l'exemple du tuto joue (encore 7 s).
+#6 > attends 9
+#7 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 1770733113 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=ref done=1 chapters=- playing=false
+#7 SON Son : rien ne joue.
+#7 > touche 505 976
+#7 DOIGT tuto_next « İleri  »
+#8 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 0d197daf52 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#8 SON Son : rien ne joue.
+#8 > touche 433 895
+#8 DOIGT tuto_show «  Göster »
+#9 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 96df7d406e | project=p-f449cd88 tuto=acid_techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#9 SON Son : rien ne joue.
+#9 LAYOUT OVERLAP « Tempo » over the touchable « Paneli kapat » (82 x 32 dp)
+#9 LAYOUT OVERLAP « ? » over the touchable « Paneli kapat » (9 x 19 dp)
+#9 LAYOUT OVERLAP « Kapat » over the touchable « Paneli kapat » (53 x 27 dp)
+#9 LAYOUT OVERLAP « 138 » over the touchable « Paneli kapat » (86 x 53 dp)
+#9 LAYOUT OVERLAP «  BPM » over the touchable « Paneli kapat » (50 x 31 dp)
+#9 LAYOUT OVERLAP « 40 ile 300 arası » over the touchable « Paneli kapat » (139 x 27 dp)
+#9 LAYOUT OVERLAP « 70 » over the touchable « Paneli kapat » (25 x 24 dp)
+#9 LAYOUT OVERLAP « 90 » over the touchable « Paneli kapat » (25 x 24 dp)
+#9 LAYOUT OVERLAP « 120 » over the touchable « Paneli kapat » (38 x 24 dp)
+#9 LAYOUT OVERLAP « 140 » over the touchable « Paneli kapat » (38 x 24 dp)
+#9 LAYOUT OVERLAP « 174 » over the touchable « Paneli kapat » (38 x 24 dp)
+#9 LAYOUT OVERLAP « ½ » over the touchable « Paneli kapat » (17 x 31 dp)
+#9 LAYOUT OVERLAP « ×2 » over the touchable « Paneli kapat » (26 x 31 dp)
+#9 LAYOUT OVERLAP « 1 » over the touchable « Paneli kapat » (16 x 30 dp)
+#9 LAYOUT OVERLAP « 2 » over the touchable « Paneli kapat » (16 x 30 dp)
+#9 LAYOUT OVERLAP « 3 » over the touchable « Paneli kapat » (16 x 30 dp)
+#9 LAYOUT OVERLAP « 4 » over the touchable « Paneli kapat » (16 x 30 dp)
+#9 LAYOUT OVERLAP « 5 » over the touchable « Paneli kapat » (16 x 30 dp)
+#9 LAYOUT OVERLAP « 6 » over the touchable « Paneli kapat » (16 x 30 dp)
+#9 LAYOUT OVERLAP « 7 » over the touchable « Paneli kapat » (16 x 30 dp)
+#9 LAYOUT OVERLAP « 8 » over the touchable « Paneli kapat » (16 x 30 dp)
+#9 LAYOUT OVERLAP « 9 » over the touchable « Paneli kapat » (16 x 30 dp)
+#9 LAYOUT OVERLAP « 0 » over the touchable « Paneli kapat » (16 x 30 dp)
+#9 LAYOUT OVERLAP « Tamam » over the touchable « Paneli kapat » (89 x 30 dp)
+#9 LAYOUT OVERLAP « Ritimde dokun » over the touchable « Paneli kapat » (139 x 31 dp)
+#9 LAYOUT OVERLAP « Her vuruşta buraya dokun: tempo seni takip eder. » over the touchable « Paneli kapat » (267 x 48 dp)
+#9 > attends 3
+#10 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 96df7d406e | project=p-f449cd88 tuto=acid_techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « 120 » over the touchable « Paneli kapat » (86 x 53 dp)
+#10 > touche 505 397
+#10 DOIGT tempo_close « Kapat »
+#11 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3e2d43623a | project=p-f449cd88 tuto=acid_techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 LAYOUT CUT « Sıra sende: tempoyu (parçanın hızını) 138 BPM'ye, yani dakikada 138 vuruşa ayarla. “Ben yaparım” Tempo kartını açar. » ellipsized (« … »)
+#11 > touche 444 965
+#11 DOIGT tuto_demo_do «  Ben yaparım »
+#12 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 2ffc36be69 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 > touche 111 818
+#12 DOIGT tempo_key_1 « 1 »
+#13 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 6bb6accc7f | project=p-f449cd88 tuto=acid_techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « 1 » over the touchable « Paneli kapat » (29 x 53 dp)
+#13 > touche 477 818
+#13 DOIGT tempo_key_3 « 3 »
+#14 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 786c9ae069 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « 13 » over the touchable « Paneli kapat » (57 x 53 dp)
+#14 > touche 294 992
+#14 DOIGT tempo_key_8 « 8 »
+#15 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 4fb38e2c29 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#15 SON Son : rien ne joue.
+#15 > touche 477 1079
+#15 DOIGT tempo_key_ok « Tamam »
+#16 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a3ddbe2529 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=tempo done=2 chapters=- playing=false
+#16 SON Son : rien ne joue.
+#16 > touche 294 965
+#16 DOIGT tuto_next_folded « Başarıldı »
+#17 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE a0dfbf7762 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=key done=2 chapters=- playing=false
+#17 SON Son : rien ne joue.
+#17 > touche 505 976
+#17 DOIGT tuto_next « İleri  »
+#18 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE bd74c14069 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=key done=2 chapters=- playing=false
+#18 SON Son : rien ne joue.
+#18 > touche 505 976
+#18 DOIGT tuto_next « İleri  »
+#19 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE ad3ec23eee | project=p-f449cd88 tuto=acid_techno/Facile active=true step=ready done=2 chapters=- playing=false
+#19 SON Son : rien ne joue.
+#19 > touche 294 796
+#19 DOIGT tuto_text_more « Devamını oku »
+#20 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 7f67f7ee32 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=ready done=2 chapters=- playing=false
+#20 SON Son : rien ne joue.
+#20 LAYOUT OVERLAP « 138 » over « Adım yapılmadan geçildi: hâlâ yapılacak, eğitimin sonu sana hatırlatacak. » (38 x 3 dp)
+#20 LAYOUT OVERLAP « 138 » over « Başlamadan önce: kitin zaten acid techno kiti, “Stüdyo kick” pad'i tona göre akort edilmiş ve “Acid 303” kanalı zaten stilin sesine sahip. Çizgisi henüz boş: ızgarada gördüğün notalar rehber, onları sonra yazacaksın. Ayarlayacak bir şey yok.
+909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » (38 x 15 dp)
+#20 LAYOUT OVERLAP « Tempo » over « Başlamadan önce: kitin zaten acid techno kiti, “Stüdyo kick” pad'i tona göre akort edilmiş ve “Acid 303” kanalı zaten stilin sesine sahip. Çizgisi henüz boş: ızgarada gördüğün notalar rehber, onları sonra yazacaksın. Ayarlayacak bir şey yok.
+909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » (54 x 20 dp)
+#20 LAYOUT OVERLAP « Adım yapılmadan geçildi: hâlâ yapılacak, eğitimin sonu sana hatırlatacak. » over the touchable « Basit modu. Mod değiştirmek için dokun.  » (67 x 44 dp)
+#20 LAYOUT OVERLAP « Adım yapılmadan geçildi: hâlâ yapılacak, eğitimin sonu sana hatırlatacak. » over the touchable « Bu bölümü çal Bu bölümü çal » (47 x 46 dp)
+#20 LAYOUT OVERLAP « Adım yapılmadan geçildi: hâlâ yapılacak, eğitimin sonu sana hatırlatacak. » over the touchable « Tempo: dakikada 138 vuruş Tempoyu değişt » (61 x 5 dp)
+#20 LAYOUT OVERLAP « Adım yapılmadan geçildi: hâlâ yapılacak, eğitimin sonu sana hatırlatacak. » over the touchable « Ekranı etiketle » (35 x 5 dp)
+#20 LAYOUT OVERLAP « Başlamadan önce: kitin zaten acid techno kiti, “Stüdyo kick” pad'i tona göre akort edilmiş ve “Acid 303” kanalı zaten stilin sesine sahip. Çizgisi henüz boş: ızgarada gördüğün notalar rehber, onları sonra yazacaksın. Ayarlayacak bir şey yok.
+909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » over the touchable « Tempo: dakikada 138 vuruş Tempoyu değişt » (61 x 37 dp)
+#20 LAYOUT OVERLAP « Başlamadan önce: kitin zaten acid techno kiti, “Stüdyo kick” pad'i tona göre akort edilmiş ve “Acid 303” kanalı zaten stilin sesine sahip. Çizgisi henüz boş: ızgarada gördüğün notalar rehber, onları sonra yazacaksın. Ayarlayacak bir şey yok.
+909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » over the touchable « Ekranı etiketle » (37 x 37 dp)
+#20 > touche 294 763
+#20 DOIGT tuto_text_more « Devamını oku »
+#21 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 59af877818 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=ready done=2 chapters=- playing=false
+#21 SON Son : rien ne joue.
+#21 LAYOUT OVERLAP « 138 » over « Başlamadan önce: kitin zaten acid techno kiti, “Stüdyo kick” pad'i tona göre akort edilmiş ve “Acid 303” kanalı zaten stilin sesine sahip. Çizgisi henüz boş: ızgarada gördüğün notalar rehber, onları sonra yazacaksın. Ayarlayacak bir şey yok.
+909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » (38 x 24 dp)
+#21 LAYOUT OVERLAP « Başlamadan önce: kitin zaten acid techno kiti, “Stüdyo kick” pad'i tona göre akort edilmiş ve “Acid 303” kanalı zaten stilin sesine sahip. Çizgisi henüz boş: ızgarada gördüğün notalar rehber, onları sonra yazacaksın. Ayarlayacak bir şey yok.
+909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » over the touchable « Basit modu. Mod değiştirmek için dokun.  » (67 x 44 dp)
+#21 LAYOUT OVERLAP « Başlamadan önce: kitin zaten acid techno kiti, “Stüdyo kick” pad'i tona göre akort edilmiş ve “Acid 303” kanalı zaten stilin sesine sahip. Çizgisi henüz boş: ızgarada gördüğün notalar rehber, onları sonra yazacaksın. Ayarlayacak bir şey yok.
+909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » over the touchable « Bu bölümü çal Bu bölümü çal » (49 x 46 dp)
+#21 LAYOUT OVERLAP « Başlamadan önce: kitin zaten acid techno kiti, “Stüdyo kick” pad'i tona göre akort edilmiş ve “Acid 303” kanalı zaten stilin sesine sahip. Çizgisi henüz boş: ızgarada gördüğün notalar rehber, onları sonra yazacaksın. Ayarlayacak bir şey yok.
+909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » over the touchable « Tempo: dakikada 138 vuruş Tempoyu değişt » (61 x 48 dp)
+#21 LAYOUT OVERLAP « Başlamadan önce: kitin zaten acid techno kiti, “Stüdyo kick” pad'i tona göre akort edilmiş ve “Acid 303” kanalı zaten stilin sesine sahip. Çizgisi henüz boş: ızgarada gördüğün notalar rehber, onları sonra yazacaksın. Ayarlayacak bir şey yok.
+909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » over the touchable « Ekranı etiketle » (37 x 48 dp)
+#21 > touche 294 820
+#21 DOIGT tuto_text_less « Küçült »
+#22 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f239a260c5 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=ready done=2 chapters=- playing=false
+#22 SON Son : rien ne joue.
+#22 LAYOUT CONTRAST « Clap » 4.01:1 (needs 4.5:1, 13 sp)
+#22 > touche 294 892
+#22 DOIGT tuto_mark «   Anladım »
+#23 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d250507250 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=kick_do done=3 chapters=- playing=false
+#23 SON Son : rien ne joue.
+#23 LAYOUT CONTRAST « Kick · Burada 4 noktalı kutu daha var » 1.68:1 (needs 3.0:1, 14 sp)
+#23 > touche 433 895
+#23 DOIGT tuto_show «  Göster »
+#24 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 009bee5111 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=kick_do done=3 chapters=- playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « Tüm pad'ler » 1.46:1 (needs 4.5:1, 14 sp)
+#24 LAYOUT CONTRAST « Durdur » 3.91:1 (needs 4.5:1, 14 sp)
+#24 > attends 2
+#25 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f8f6bcab8f | project=p-f449cd88 tuto=acid_techno/Facile active=true step=kick_do done=3 chapters=- playing=false
+#25 SON Son : le pad « Kick » sonne (3 coups).
+#25 > attends 3
+#26 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3241256212 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=kick_do done=3 chapters=- playing=false
+#26 SON Son : le pad « Kick » sonne.
+#26 LAYOUT CUT « Tamam. Eski haline getiriyorum… » ellipsized (« … »)
+#26 > attends 3
+#27 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ca08331003 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=kick_do done=3 chapters=- playing=false
+#27 SON Son : rien ne joue.
+#27 LAYOUT CUT « Sıra sende: “Kick” pad'inde noktalı kutulara dokun: her vuruşta bir tane. » ellipsized (« … »)
+#27 > touche 70 423
+#27 DOIGT step_0 « Kick, Adım 1 »
+#28 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 82b90da2e5 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=kick_do done=3 chapters=- playing=false
+#28 SON Son : rien ne joue.
+#28 > touche 389 424
+#28 DOIGT step_5 « Kick, Adım 6 »
+#29 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d8e90acc23 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=kick_do done=3 chapters=- playing=false
+#29 SON Son : rien ne joue.
+#29 > touche 389 524
+#29 DOIGT step_5 « Kick, Adım 6 »
+#30 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 82b90da2e5 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=kick_do done=3 chapters=- playing=false
+#30 SON Son : rien ne joue.
+#30 > touche 325 424
+#30 DOIGT step_4 « Kick, Adım 5 »
+#31 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 9f8b784d89 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=kick_do done=3 chapters=- playing=false
+#31 SON Son : rien ne joue.
+#31 > touche 70 502
+#31 DOIGT step_8 « Kick, Adım 9 »
+#32 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 10da32ccfa | project=p-f449cd88 tuto=acid_techno/Facile active=true step=kick_do done=3 chapters=- playing=false
+#32 SON Son : rien ne joue.
+#32 > touche 325 503
+#32 DOIGT step_12 « Kick, Adım 13 »
+#33 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b57c4f0c93 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=kick_do done=4 chapters=- playing=false
+#33 SON Son : rien ne joue.
+#33 > touche 294 965
+#33 DOIGT tuto_next_folded « Başarıldı »
+#34 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 522a4c99da | project=p-f449cd88 tuto=acid_techno/Facile active=true step=clap_do done=4 chapters=- playing=false
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « Clap · Burada 2 noktalı kutu daha var » 1.68:1 (needs 3.0:1, 14 sp)
+#34 > touche 325 351
+#34 DOIGT step_4 « Clap, Adım 5 »
+#35 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e1b0dde725 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=clap_do done=4 chapters=- playing=false
+#35 SON Son : rien ne joue.
+#35 LAYOUT CONTRAST « Clap · Burada 1 noktalı kutu daha var » 1.68:1 (needs 3.0:1, 14 sp)
+#35 > touche 325 430
+#35 DOIGT step_12 « Clap, Adım 13 »
+#36 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5db12760e9 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=clap_do done=5 chapters=- playing=false
+#36 SON Son : rien ne joue.
+#36 LAYOUT CONTRAST « Clap » 2.36:1 (needs 3.0:1, 14 sp)
+#36 > touche 154 881
+#36 DOIGT tuto_play_mine «  Sonucunu dinle »
+#37 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e489726857 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=clap_do done=5 chapters=- playing=true
+#37 SON Son : la musique du projet joue en boucle.
+#37 > touche 493 962
+#37 DOIGT tuto_next_big « Sonraki adım  »
+#38 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5a5930e09d | project=p-f449cd88 tuto=acid_techno/Facile active=true step=open_hat_do done=5 chapters=- playing=true
+#38 SON Son : la musique du projet joue en boucle.
+#38 > touche 197 351
+#38 DOIGT step_2 « Açık hi-hat, Adım 3 »
+#39 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 7682af6988 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=open_hat_do done=5 chapters=- playing=true
+#39 SON Son : la musique du projet joue en boucle.
+#39 > touche 453 351
+#39 DOIGT step_6 « Açık hi-hat, Adım 7 »
+#40 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4730e9fa48 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=open_hat_do done=5 chapters=- playing=true
+#40 SON Son : la musique du projet joue en boucle.
+#40 > touche 197 430
+#40 DOIGT step_10 « Açık hi-hat, Adım 11 »
+#41 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 28c92e5896 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=open_hat_do done=5 chapters=- playing=true
+#41 SON Son : la musique du projet joue en boucle.
+#41 > touche 453 430
+#41 DOIGT step_14 « Açık hi-hat, Adım 15 »
+#42 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 601d5ac9d7 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=open_hat_do done=6 chapters=- playing=true
+#42 SON Son : la musique du projet joue en boucle.
+#42 LAYOUT CONTRAST « Açık hi-hat » 2.94:1 (needs 3.0:1, 14 sp)
+#42 > touche 493 962
+#42 DOIGT tuto_next_big « Sonraki adım  »
+#43 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE df3e3db204 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=ride_do done=6 chapters=- playing=true
+#43 SON Son : la musique du projet joue en boucle.
+#43 > touche 294 704
+#43 DOIGT tuto_why « ▸ Neden? »
+#44 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b5b26741df | project=p-f449cd88 tuto=acid_techno/Facile active=true step=ride_do done=6 chapters=- playing=true
+#44 SON Son : la musique du projet joue en boucle.
+#44 > touche 325 351
+#44 DOIGT step_4 « Zil, Adım 5 »
+#45 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d599d6f74c | project=p-f449cd88 tuto=acid_techno/Facile active=true step=ride_do done=6 chapters=- playing=true
+#45 SON Son : la musique du projet joue en boucle.
+#45 > touche 70 429
+#45 DOIGT step_8 « Zil, Adım 9 »
+#46 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 7ddb96a9da | project=p-f449cd88 tuto=acid_techno/Facile active=true step=ride_do done=6 chapters=- playing=true
+#46 SON Son : la musique du projet joue en boucle.
+#46 > touche 325 430
+#46 DOIGT step_12 « Zil, Adım 13 »
+#47 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3c97ce05ac | project=p-f449cd88 tuto=acid_techno/Facile active=true step=ride_do done=7 chapters=- playing=true
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 444 976
+#47 DOIGT tuto_next_big « Sonraki adım  »
+#48 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 3d3bda8c43 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=drums_hear done=7 chapters=- playing=true
+#48 SON Son : la musique du projet joue en boucle.
+#48 > touche 294 895
+#48 DOIGT tuto_listen «  Örneği dinle »
+#49 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 1445d03b1a | project=p-f449cd88 tuto=acid_techno/Facile active=true step=drums_hear done=7 chapters=- playing=false
+#49 SON Son : l'exemple du tuto joue (encore 3 s).
+#49 > attends 5
+#50 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 9c2a558678 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=drums_hear done=8 chapters=2 playing=false
+#50 SON Son : rien ne joue.
+#50 > touche 437 408
+#50 DOIGT tuto_chapters « Aşamalar »
+#51 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 75a7fa335b | project=p-f449cd88 tuto=acid_techno/Facile active=true step=drums_hear done=8 chapters=2 playing=false
+#51 SON Son : rien ne joue.
+#51 LAYOUT CONTRAST « 1 » 3.63:1 (needs 4.5:1, 16 sp)
+#51 LAYOUT CONTRAST « 3 » 3.63:1 (needs 4.5:1, 16 sp)
+#51 LAYOUT CONTRAST « 4 » 3.63:1 (needs 4.5:1, 16 sp)
+#51 LAYOUT CONTRAST « 5 » 3.63:1 (needs 4.5:1, 16 sp)
+#51 LAYOUT CONTRAST « 6 » 3.63:1 (needs 4.5:1, 16 sp)
+#51 LAYOUT CONTRAST « 7 » 3.63:1 (needs 4.5:1, 16 sp)
+#51 LAYOUT CONTRAST « 8 » 3.63:1 (needs 4.5:1, 16 sp)
+#51 LAYOUT CONTRAST « 9 » 3.63:1 (needs 4.5:1, 16 sp)
+#51 > touche 294 149
+#51 DOIGT tuto_chapter_0 « 1 »
+#52 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 72c566f28b | project=p-f449cd88 tuto=acid_techno/Facile active=true step=ref done=8 chapters=2 playing=false
+#52 SON Son : rien ne joue.
+#52 > touche 454 962
+#52 DOIGT tuto_next_big « Sonraki adım  »
+#53 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 138f395f69 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=tempo done=8 chapters=2 playing=false
+#53 SON Son : rien ne joue.
+#53 > touche 444 976
+#53 DOIGT tuto_next_big « Sonraki adım  »
+#54 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE a837503cbc | project=p-f449cd88 tuto=acid_techno/Facile active=true step=key done=8 chapters=2 playing=false
+#54 SON Son : rien ne joue.
+#54 > touche 433 895
+#54 DOIGT tuto_show «  Göster »
+#55 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 98d16dbb9f | project=p-f449cd88 tuto=acid_techno/Facile active=true step=key done=8 chapters=2 playing=false
+#55 SON Son : rien ne joue.
+#55 LAYOUT OVERLAP « Parçanın tonu » over the touchable « Paneli kapat » (163 x 32 dp)
+#55 LAYOUT OVERLAP « Parçanın tonu: hiçbiri » over the touchable « Paneli kapat » (189 x 27 dp)
+#55 LAYOUT OVERLAP « Gam » over the touchable « Paneli kapat » (41 x 27 dp)
+#55 LAYOUT OVERLAP « Majör » over the touchable « Paneli kapat » (53 x 31 dp)
+#55 LAYOUT OVERLAP « Minör » over the touchable « Paneli kapat » (54 x 31 dp)
+#55 LAYOUT OVERLAP « Dorian » over the touchable « Paneli kapat » (62 x 31 dp)
+#55 LAYOUT OVERLAP « Minör penta » over the touchable « Paneli kapat » (113 x 31 dp)
+#55 LAYOUT OVERLAP « Majör penta » over the touchable « Paneli kapat » (112 x 31 dp)
+#55 LAYOUT OVERLAP « Blues » over the touchable « Paneli kapat » (52 x 31 dp)
+#55 LAYOUT OVERLAP « Frigyen » over the touchable « Paneli kapat » (70 x 31 dp)
+#55 LAYOUT OVERLAP « Harmonik minör » over the touchable « Paneli kapat » (149 x 31 dp)
+#55 LAYOUT OVERLAP « Ton » over the touchable « Paneli kapat » (33 x 27 dp)
+#55 LAYOUT OVERLAP « Do » over the touchable « Paneli kapat » (27 x 31 dp)
+#55 LAYOUT OVERLAP « Do♯ » over the touchable « Paneli kapat » (38 x 31 dp)
+#55 LAYOUT OVERLAP « Re » over the touchable « Paneli kapat » (24 x 31 dp)
+#55 LAYOUT OVERLAP « Mi♭ » over the touchable « Paneli kapat » (29 x 31 dp)
+#55 LAYOUT OVERLAP « Mi » over the touchable « Paneli kapat » (23 x 31 dp)
+#55 LAYOUT OVERLAP « Fa » over the touchable « Paneli kapat » (23 x 31 dp)
+#55 LAYOUT OVERLAP « Fa♯ » over the touchable « Paneli kapat » (34 x 31 dp)
+#55 LAYOUT OVERLAP « Sol » over the touchable « Paneli kapat » (29 x 31 dp)
+#55 LAYOUT OVERLAP « La♭ » over the touchable « Paneli kapat » (29 x 31 dp)
+#55 LAYOUT OVERLAP « La » over the touchable « Paneli kapat » (23 x 31 dp)
+#55 LAYOUT OVERLAP « Si♭ » over the touchable « Paneli kapat » (24 x 31 dp)
+#55 LAYOUT OVERLAP « Si » over the touchable « Paneli kapat » (17 x 31 dp)
+#55 LAYOUT OVERLAP « Başardın! Parçanın rengi seçildi. » over the touchable « Paneli kapat » (237 x 61 dp)
+#55 LAYOUT OVERLAP « Eğitime dön » over the touchable « Paneli kapat » (110 x 27 dp)
+#55 > attends 2
+#56 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 9f4d304889 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=key done=8 chapters=2 playing=false
+#56 SON Son : rien ne joue.
+#56 LAYOUT OVERLAP « Frigyen » over the touchable « Paneli kapat » (74 x 31 dp)
+#56 > attends 3
+#57 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 528a6ac052 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=key done=8 chapters=2 playing=false
+#57 SON Son : rien ne joue.
+#57 LAYOUT OVERLAP « Parçanın tonu: La · Frigyen » over the touchable « Paneli kapat » (238 x 27 dp)
+#57 > attends 4
+#58 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 528a6ac052 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=key done=8 chapters=2 playing=false
+#58 SON Son : rien ne joue.
+#58 > touche 505 138
+#58 DOIGT tuto_key_close « Kapat »
+#59 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d400ae425b | project=p-f449cd88 tuto=acid_techno/Facile active=true step=key done=8 chapters=2 playing=false
+#59 SON Son : rien ne joue.
+#59 LAYOUT CUT « Sıra sende: parçanın rengini seç, karanlık: La Frigyen. “Ben yaparım” “Parçanın tonu” kartını açar, doğru düğmeler orada işaretli. » ellipsized (« … »)
+#59 > touche 444 965
+#59 DOIGT tuto_demo_do «  Ben yaparım »
+#60 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 6403fda485 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=key done=8 chapters=2 playing=false
+#60 SON Son : rien ne joue.
+#60 LAYOUT OVERLAP « Eğitim şunu istiyor: La · Frigyen. » over the touchable « Paneli kapat » (284 x 27 dp)
+#60 > touche 252 596
+#60 DOIGT tuto_scale_Phrygian « Frigyen »
+#61 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE f3ced4ddce | project=p-f449cd88 tuto=acid_techno/Facile active=true step=key done=8 chapters=2 playing=false
+#61 SON Son : rien ne joue.
+#61 LAYOUT OVERLAP « Parçanın tonu: ? · Frigyen » over the touchable « Paneli kapat » (226 x 27 dp)
+#61 > touche 497 901
+#61 DOIGT tuto_root_9 « La »
+#62 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 19f9a11e47 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=key done=9 chapters=1,2 playing=false
+#62 SON Son : rien ne joue.
+#62 > touche 294 1203
+#62 DOIGT tuto_key_continue « Eğitime dön »
+#63 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4fca9c4b5d | project=p-f449cd88 tuto=acid_techno/Facile active=true step=key done=9 chapters=1,2 playing=false
+#63 SON Son : rien ne joue.
+#63 > touche 445 965
+#63 DOIGT tuto_chapter_next_folded « Sonraki aşama »
+#64 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 438e5e480a | project=p-f449cd88 tuto=acid_techno/Facile active=true step=ready done=9 chapters=1,2 playing=false
+#64 SON Son : rien ne joue.
+#64 > touche 437 711
+#64 DOIGT tuto_chapters « Aşamalar »
+#65 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE f565e89954 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=ready done=9 chapters=1,2 playing=false
+#65 SON Son : rien ne joue.
+#65 > touche 294 331
+#65 DOIGT tuto_chapter_2 « 3 »
+#66 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 9ed235b844 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_hear done=9 chapters=1,2 playing=false
+#66 SON Son : rien ne joue.
+#66 > touche 294 892
+#66 DOIGT tuto_listen «  Örneği dinle »
+#67 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE fa9b5bd5a9 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_hear done=9 chapters=1,2 playing=false
+#67 SON Son : l'exemple du tuto joue (encore 3 s).
+#67 > attends 5
+#68 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 887980fe46 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_hear done=10 chapters=1,2 playing=false
+#68 SON Son : rien ne joue.
+#68 > touche 505 976
+#68 DOIGT tuto_next « İleri  »
+#69 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 7e74b87e53 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#69 SON Son : rien ne joue.
+#69 > touche 433 895
+#69 DOIGT tuto_show «  Göster »
+#70 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 1ec9d35321 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#70 SON Son : rien ne joue.
+#70 LAYOUT CONTRAST « Acid house'un ciyaklayan bası. “Bana bir çizgi yaz”a dokun, sonra notasını değiştirmek için bir kutuya dokun. » 2.36:1 (needs 4.5:1, 13 sp)
+#70 > attends 4
+#71 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 2420b6769f | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#71 SON Son : rien ne joue.
+#71 LAYOUT CUT « İşte! Şimdi sıra sende. » ellipsized (« … »)
+#71 > touche 531 853
+#71 DOIGT tuto_fold
+#72 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 1a6f10417a | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#72 SON Son : rien ne joue.
+#72 LAYOUT CUT « Asit çizgisi bir prodüktör ekranında, kutu kutu yazılır. “Göster”e dokun: uygulama onu senin için “Acid 303” kanalına yazar. Sonra “Sonucunu dinle” ile dinle. » ellipsized (« … »)
+#72 > touche 531 853
+#72 DOIGT tuto_fold
+#73 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 5ff07623ad | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#73 SON Son : rien ne joue.
+#73 LAYOUT CUT « Bölüm: A » lines cut (taller than its box) + drawn past its parent's edge (down, 19 dp shown of 27)
+#73 LAYOUT TARGET « Bölüm: A Bölüm değiştir » 105 x 19 dp (touch 105 x 48)
+#73 > touche 294 716
+#73 DOIGT tuto_text_more « Devamını oku »
+#74 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 3780bdab7e | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#74 SON Son : rien ne joue.
+#74 LAYOUT OVERLAP « 138 » over « Asit çizgisi (303) » (38 x 15 dp)
+#74 LAYOUT OVERLAP « Tempo » over « Asit çizgisi (303) » (54 x 12 dp)
+#74 LAYOUT OVERLAP « Tempo » over « Aşama 3/11 · Adım 2/2 · Kolay » (54 x 8 dp)
+#74 LAYOUT OVERLAP « Asit çizgisi (303) » over the touchable « Tempo: dakikada 138 vuruş Tempoyu değişt » (61 x 27 dp)
+#74 LAYOUT OVERLAP « Aşama 3/11 · Adım 2/2 · Kolay » over the touchable « Tempo: dakikada 138 vuruş Tempoyu değişt » (61 x 10 dp)
+#74 > touche 433 895
+#74 DOIGT tuto_show «  Göster »
+#75 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 1ec9d35321 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#75 SON Son : rien ne joue.
+#75 > attends 2
+#76 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a5a3eec434 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#76 SON Son : rien ne joue.
+#76 > attends 2
+#77 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 1a6f10417a | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#77 SON Son : rien ne joue.
+#77 > touche 444 965
+#77 DOIGT tuto_demo_do «  Ben yaparım »
+#78 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a16427a2b8 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#78 SON Son : rien ne joue.
+#78 > touche 294 409
+#78 DOIGT acid_generate « Bana bir çizgi yaz »
+#79 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 86d565c361 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#79 SON Son : rien ne joue.
+#79 LAYOUT CUT « 303 çizgin henüz istenen değil. Düzeltilecek: notalar: 20, aksanlar: 10, slide'lar: 6. » ellipsized (« … »)
+#79 LAYOUT CONTRAST « La » 4.40:1 (needs 4.5:1, 12 sp)
+#79 > touche 444 965
+#79 DOIGT tuto_demo_do «  Ben yaparım »
+#80 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 86d565c361 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#80 SON Son : rien ne joue.
+#80 > touche 531 853
+#80 DOIGT tuto_fold
+#81 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 577d135f1c | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#81 SON Son : rien ne joue.
+#81 > touche 433 895
+#81 DOIGT tuto_show «  Göster »
+#82 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 1ec9d35321 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#82 SON Son : rien ne joue.
+#82 > touche 501 965
+#82 DOIGT tuto_show « Durdur »
+#83 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 1cee0ffec4 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#83 SON Son : rien ne joue.
+#83 > glisse 294 740 294 430
+#83 DOIGT rien (texte «  »)
+#84 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 7d78b28732 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#84 SON Son : rien ne joue.
+#84 > touche 323 523
+#84 DOIGT acid_bars_2 « 2 »
+#85 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b0b434cb02 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#85 SON Son : rien ne joue.
+#85 > glisse 40 420 40 780
+#85 DOIGT rien
+#86 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE c275d622e7 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#86 SON Son : rien ne joue.
+#86 > touche 294 459
+#86 DOIGT acid_generate « Bana bir çizgi yaz »
+#87 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 1ae910f519 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#87 SON Son : rien ne joue.
+#87 LAYOUT CUT « 303 çizgin henüz istenen değil. Düzeltilecek: notalar: 22, aksanlar: 10, slide'lar: 5. » ellipsized (« … »)
+#87 LAYOUT OVERLAP « Projem 1 » over « Yeni pattern: eskisinin yerine geçti. » (79 x 25 dp)
+#87 LAYOUT OVERLAP « Basit » over « Yeni pattern: eskisinin yerine geçti. » (30 x 27 dp)
+#87 LAYOUT OVERLAP « bu bölüm » over « Geri al » (35 x 7 dp)
+#87 LAYOUT OVERLAP « Projem 1 » over the touchable « Kapat » (81 x 25 dp)
+#87 LAYOUT OVERLAP « Basit » over the touchable « Kapat » (47 x 27 dp)
+#87 LAYOUT OVERLAP « bu bölüm » over the touchable « Kapat » (52 x 16 dp)
+#87 LAYOUT OVERLAP « Yeni pattern: eskisinin yerine geçti. » over the touchable « Basit modu. Mod değiştirmek için dokun.  » (40 x 48 dp)
+#87 LAYOUT OVERLAP « Geri al » over the touchable « Bu bölümü çal Bu bölümü çal » (37 x 27 dp)
+#87 LAYOUT CONTRAST « bu bölüm » 2.12:1 (needs 4.5:1, 10 sp)
+#87 LAYOUT CONTRAST « Geri al » 3.63:1 (needs 4.5:1, 14 sp)
+#87 LAYOUT LABEL « done_bar » touchable without text nor description
+#87 > glisse 20 780 20 380
+#87 DOIGT rien
+#88 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b7d65afc2c | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#88 SON Son : rien ne joue.
+#88 LAYOUT CUT « ↑↑ » lines cut (taller than its box) + drawn past its parent's edge (down, 23 dp shown of 31)
+#88 LAYOUT CUT « ↑↑ » drawn past its parent's edge (down, 24 dp shown of 31)
+#88 LAYOUT CUT « ↑ » drawn past its parent's edge (down, 24 dp shown of 31)
+#88 LAYOUT CONTRAST « Do » 4.40:1 (needs 4.5:1, 12 sp)
+#88 LAYOUT CONTRAST « ↑↑ » 2.88:1 (needs 4.5:1, 11 sp)
+#88 LAYOUT CONTRAST « ↑↑ » 3.27:1 (needs 4.5:1, 11 sp)
+#88 > touche 133 436
+#88 DOIGT acid_step_1 « La⌒ »
+#89 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a1bd85615d | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#89 SON Son : rien ne joue.
+#89 LAYOUT CUT « ⌒ » lines cut (taller than its box) + drawn past its parent's edge (down, 23 dp shown of 31)
+#89 LAYOUT CUT « 303 çizgin henüz istenen değil. Düzeltilecek: notalar: 21, aksanlar: 10, slide'lar: 4. » ellipsized (« … »)
+#89 LAYOUT CONTRAST « La » 4.31:1 (needs 4.5:1, 12 sp)
+#89 LAYOUT CONTRAST « ⌒ » 2.83:1 (needs 4.5:1, 11 sp)
+#89 > touche 197 437
+#89 DOIGT acid_step_2 « La!↑ »
+#90 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 7166eef770 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#90 SON Son : rien ne joue.
+#90 LAYOUT CUT « 303 çizgin henüz istenen değil. Düzeltilecek: notalar: 20, aksanlar: 9, slide'lar: 4. » ellipsized (« … »)
+#90 LAYOUT CONTRAST « La » 4.34:1 (needs 4.5:1, 12 sp)
+#90 LAYOUT CONTRAST « ⌒ » 2.80:1 (needs 4.5:1, 11 sp)
+#90 > touche 325 437
+#90 DOIGT acid_step_4 « La »
+#91 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b0ae623074 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#91 SON Son : rien ne joue.
+#91 LAYOUT CUT « 303 çizgin henüz istenen değil. Düzeltilecek: notalar: 19, aksanlar: 9, slide'lar: 4. » ellipsized (« … »)
+#91 > touche 389 437
+#91 DOIGT acid_step_5 « La↑ »
+#92 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b74ff1684f | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#92 SON Son : rien ne joue.
+#92 LAYOUT CUT « 303 çizgin henüz istenen değil. Düzeltilecek: notalar: 18, aksanlar: 9, slide'lar: 4. » ellipsized (« … »)
+#92 LAYOUT CONTRAST « ↑ » 2.85:1 (needs 4.5:1, 11 sp)
+#92 > touche 517 437
+#92 DOIGT acid_step_7 « Do! »
+#93 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE ee5c7a2162 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#93 SON Son : rien ne joue.
+#93 LAYOUT CUT « 303 çizgin henüz istenen değil. Düzeltilecek: notalar: 17, aksanlar: 8, slide'lar: 4. » ellipsized (« … »)
+#93 > touche 70 531
+#93 DOIGT acid_step_8 « La »
+#94 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a699dc91b4 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#94 SON Son : rien ne joue.
+#94 LAYOUT CUT « 303 çizgin henüz istenen değil. Düzeltilecek: notalar: 16, aksanlar: 8, slide'lar: 4. » ellipsized (« … »)
+#94 LAYOUT CONTRAST « La » 4.37:1 (needs 4.5:1, 12 sp)
+#94 > touche 133 531
+#94 DOIGT acid_step_9 « Do »
+#95 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 57876c2ebf | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#95 SON Son : rien ne joue.
+#95 LAYOUT CONTRAST « Do# » 4.40:1 (needs 4.5:1, 12 sp)
+#95 > glisse 20 780 20 560
+#95 DOIGT rien
+#96 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 6b2076f353 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#96 SON Son : rien ne joue.
+#96 LAYOUT CONTRAST « Do# » 1.67:1 (needs 4.5:1, 10 sp)
+#96 > glisse 20 780 20 560
+#96 DOIGT rien
+#97 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a6e91b16c1 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#97 SON Son : rien ne joue.
+#97 > touche 99 674
+#97 DOIGT dans:acid_step_marks « Nota »
+#98 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE d1ae6dec47 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#98 SON Son : rien ne joue.
+#98 > glisse 20 400 20 720
+#98 DOIGT rien
+#99 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e1f0fa20c6 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#99 SON Son : rien ne joue.
+#99 > touche 197 424
+#99 DOIGT acid_step_10 « La!↑ »
+#100 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 9227d19ba7 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#100 SON Son : rien ne joue.
+#100 LAYOUT CUT « 303 çizgin henüz istenen değil. Düzeltilecek: notalar: 15, aksanlar: 7, slide'lar: 4. » ellipsized (« … »)
+#100 > touche 325 424
+#100 DOIGT acid_step_12 « Sol »
+#101 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b6f3a91fc7 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#101 SON Son : rien ne joue.
+#101 LAYOUT CUT « 303 çizgin henüz istenen değil. Düzeltilecek: notalar: 14, aksanlar: 7, slide'lar: 4. » ellipsized (« … »)
+#101 LAYOUT CONTRAST « Sol » 4.40:1 (needs 4.5:1, 12 sp)
+#101 > touche 453 424
+#101 DOIGT acid_step_14 « La!⌒↑ »
+#102 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 8d9c10a884 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#102 SON Son : rien ne joue.
+#102 LAYOUT CUT « ↑⌒ » drawn past its parent's edge (down, 24 dp shown of 31)
+#102 LAYOUT CUT « 303 çizgin henüz istenen değil. Düzeltilecek: notalar: 13, aksanlar: 6, slide'lar: 3. » ellipsized (« … »)
+#102 > glisse 20 400 20 610
+#102 DOIGT rien
+#103 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE d652c0027f | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#103 SON Son : rien ne joue.
+#103 > touche 144 438
+#103 DOIGT acid_copy_page « Kopyala → 2 »
+#104 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 5d42a4d8b0 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#104 SON Son : rien ne joue.
+#104 LAYOUT CUT « 303 çizgin henüz istenen değil. Düzeltilecek: notalar: 4, aksanlar: 3, slide'lar: 2. » ellipsized (« … »)
+#104 > touche 224 366
+#104 DOIGT acid_page_1 « 2 »
+#105 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 0a370676b3 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#105 SON Son : rien ne joue.
+#105 > touche 261 622
+#105 DOIGT acid_step_27 « Do »
+#106 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e17e82969a | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#106 SON Son : rien ne joue.
+#106 LAYOUT CUT « ⌒ » drawn past its parent's edge (down, 24 dp shown of 31)
+#106 LAYOUT CUT « 303 çizgin henüz istenen değil. Düzeltilecek: notalar: 3, aksanlar: 3, slide'lar: 1. » ellipsized (« … »)
+#106 > touche 325 622
+#106 DOIGT acid_step_28 « Sol »
+#107 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE c8c9fde4e5 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#107 SON Son : rien ne joue.
+#107 LAYOUT CUT « 303 çizgin henüz istenen değil. Düzeltilecek: notalar: 2, aksanlar: 3, slide'lar: 1. » ellipsized (« … »)
+#107 LAYOUT CONTRAST « ⌒ » 2.82:1 (needs 4.5:1, 11 sp)
+#107 LAYOUT CONTRAST « La# » 4.40:1 (needs 4.5:1, 12 sp)
+#107 LAYOUT CONTRAST « ↑ » 2.88:1 (needs 4.5:1, 11 sp)
+#107 > touche 70 526
+#107 DOIGT acid_step_16 « La »
+#108 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a05ed5c1bb | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#108 SON Son : rien ne joue.
+#108 LAYOUT CUT « 303 çizgin henüz istenen değil. Düzeltilecek: notalar: 2, aksanlar: 2, slide'lar: 1. » ellipsized (« … »)
+#108 > touche 143 366
+#108 DOIGT acid_page_0 « 1 »
+#109 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 194a888b9b | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#109 SON Son : rien ne joue.
+#109 > touche 70 526
+#109 DOIGT acid_step_0 « La »
+#110 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b152849cf0 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#110 SON Son : rien ne joue.
+#110 LAYOUT CUT « 303 çizgin henüz istenen değil. Düzeltilecek: notalar: 2, aksanlar: 1, slide'lar: 1. » ellipsized (« … »)
+#110 > touche 261 622
+#110 DOIGT acid_step_11 « Do »
+#111 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE fb4682cbf1 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=10 chapters=1,2 playing=false
+#111 SON Son : rien ne joue.
+#111 LAYOUT CUT « 303 çizgin henüz istenen değil. Düzeltilecek: notalar: 1, aksanlar: 1. » ellipsized (« … »)
+#111 > touche 517 622
+#111 DOIGT acid_step_15 « La »
+#112 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 859d7a6611 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=11 chapters=1,2,3 playing=false
+#112 SON Son : rien ne joue.
+#112 LAYOUT CONTRAST « Mi » 4.40:1 (needs 4.5:1, 12 sp)
+#112 > touche 445 965
+#112 DOIGT tuto_chapter_next_folded « Sonraki aşama »
+#113 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE f13d004f92 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=groove_hear done=11 chapters=1,2,3 playing=false
+#113 SON Son : rien ne joue.
+#113 > touche 105 976
+#113 DOIGT tuto_prev «  Önceki »
+#114 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE d58cb10e8b | project=p-f449cd88 tuto=acid_techno/Facile active=true step=acid_show done=11 chapters=1,2,3 playing=false
+#114 SON Son : rien ne joue.
+#114 > touche 433 976
+#114 DOIGT tuto_next_big « Sonraki aşama  »
+#115 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE f13d004f92 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=groove_hear done=11 chapters=1,2,3 playing=false
+#115 SON Son : rien ne joue.
+#115 > touche 534 42
+#115 DOIGT top_play « Bu bölümü çal »
+#116 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 3545e5026c | project=p-f449cd88 tuto=acid_techno/Facile active=true step=groove_hear done=11 chapters=1,2,3 playing=true
+#116 SON Son : la musique du projet joue en boucle.
+#116 > attends 5
+#117 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 3545e5026c | project=p-f449cd88 tuto=acid_techno/Facile active=true step=groove_hear done=11 chapters=1,2,3 playing=true
+#117 SON Son : la musique du projet joue en boucle.
+#117 > touche 294 892
+#117 DOIGT tuto_listen «  Örneği dinle »
+#118 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE afcb70ce42 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=groove_hear done=11 chapters=1,2,3 playing=false
+#118 SON Son : l'exemple du tuto joue (encore 3 s).
+#118 > attends 4
+#119 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE a1b51e19f3 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=groove_hear done=12 chapters=1,2,3 playing=false
+#119 SON Son : rien ne joue.
+#119 > touche 505 976
+#119 DOIGT tuto_next « İleri  »
+#120 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 3a3fc5986d | project=p-f449cd88 tuto=acid_techno/Facile active=true step=groove_name done=12 chapters=1,2,3 playing=false
+#120 SON Son : rien ne joue.
+#120 > touche 294 811
+#120 DOIGT tuto_need «   Bölüme “Groove” adını ver »
+#121 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE d41dca2078 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=groove_name done=13 chapters=1,2,3,4 playing=false
+#121 SON Son : rien ne joue.
+#121 > touche 433 976
+#121 DOIGT tuto_next_big « Sonraki aşama  »
+#122 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE b1afada088 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=brick done=13 chapters=1,2,3,4 playing=false
+#122 SON Son : rien ne joue.
+#122 LAYOUT OVERLAP « 138 » over « Bölümleri anlamak » (38 x 15 dp)
+#122 LAYOUT OVERLAP « 138 » over « Aşama 5/11 · Adım 1/9 · Kolay » (38 x 9 dp)
+#122 LAYOUT OVERLAP « Tempo » over « Aşama 5/11 · Adım 1/9 · Kolay » (54 x 15 dp)
+#122 LAYOUT OVERLAP « Bölümleri anlamak » over the touchable « Tempo: dakikada 138 vuruş Tempoyu değişt » (61 x 17 dp)
+#122 LAYOUT OVERLAP « Aşama 5/11 · Adım 1/9 · Kolay » over the touchable « Tempo: dakikada 138 vuruş Tempoyu değişt » (61 x 24 dp)
+#122 LAYOUT CONTRAST « bu bölüm » 3.64:1 (needs 4.5:1, 10 sp)
+#122 LAYOUT CONTRAST « 16 » 3.85:1 (needs 4.5:1, 12 sp)
+#122 LAYOUT CONTRAST « 12 » 4.28:1 (needs 4.5:1, 12 sp)
+#122 LAYOUT CONTRAST « 4 » 3.56:1 (needs 4.5:1, 12 sp)
+#122 LAYOUT CONTRAST « 16 » 4.08:1 (needs 4.5:1, 12 sp)
+#122 > touche 294 892
+#122 DOIGT tuto_mark «   Anladım »
+#123 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 0586240fd9 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=map_intro done=14 chapters=1,2,3,4 playing=false
+#123 SON Son : rien ne joue.
+#123 LAYOUT OVERLAP « 138 » over « Bölümleri anlamak » (38 x 22 dp)
+#123 LAYOUT OVERLAP « 138 » over « Aşama 5/11 · Adım 2/9 · Kolay » (38 x 2 dp)
+#123 LAYOUT OVERLAP « Tempo » over « Aşama 5/11 · Adım 2/9 · Kolay » (54 x 20 dp)
+#123 LAYOUT OVERLAP « Bölümleri anlamak » over the touchable « Tempo: dakikada 138 vuruş Tempoyu değişt » (61 x 24 dp)
+#123 LAYOUT OVERLAP « Aşama 5/11 · Adım 2/9 · Kolay » over the touchable « Tempo: dakikada 138 vuruş Tempoyu değişt » (61 x 24 dp)
+#123 > touche 294 811
+#123 DOIGT tuto_play_mine «   Sonucunu dinle »
+#124 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 3c9e2d5a4e | project=p-f449cd88 tuto=acid_techno/Facile active=true step=map_intro done=15 chapters=1,2,3,4 playing=true
+#124 SON Son : la musique du projet joue en boucle.
+#124 LAYOUT OVERLAP « Bölümleri anlamak » over the touchable « Bir bölümden çal » (102 x 25 dp)
+#124 LAYOUT OVERLAP « Aşama 5/11 · Adım 2/9 · Kolay » over the touchable « Bir bölümden çal » (165 x 24 dp)
+#124 > touche 505 976
+#124 DOIGT tuto_next « İleri  »
+#125 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 50436b86b0 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=map_intro2 done=15 chapters=1,2,3,4 playing=true
+#125 SON Son : la musique du projet joue en boucle.
+#125 LAYOUT OVERLAP « 138 » over « Aşama 5/11 · Adım 3/9 · Kolay » (38 x 4 dp)
+#125 LAYOUT OVERLAP « 138 » over « Giriş 2'yi dinle: clap, açık hi-hat ve 303 gelir.
+909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » (38 x 2 dp)
+#125 LAYOUT OVERLAP « Tempo » over « Giriş 2'yi dinle: clap, açık hi-hat ve 303 gelir.
+909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » (54 x 20 dp)
+#125 LAYOUT OVERLAP « Aşama 5/11 · Adım 3/9 · Kolay » over the touchable « Basit modu. Mod değiştirmek için dokun.  » (37 x 12 dp)
+#125 LAYOUT OVERLAP « Aşama 5/11 · Adım 3/9 · Kolay » over the touchable « Tempo: dakikada 138 vuruş Tempoyu değişt » (61 x 6 dp)
+#125 LAYOUT OVERLAP « Aşama 5/11 · Adım 3/9 · Kolay » over the touchable « Bir bölümden çal » (165 x 7 dp)
+#125 LAYOUT OVERLAP « Giriş 2'yi dinle: clap, açık hi-hat ve 303 gelir.
+909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » over the touchable « Tempo: dakikada 138 vuruş Tempoyu değişt » (61 x 24 dp)
+#125 LAYOUT OVERLAP « Giriş 2'yi dinle: clap, açık hi-hat ve 303 gelir.
+909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » over the touchable « Bir bölümden çal » (165 x 25 dp)
+#125 LAYOUT OVERLAP « Giriş 2'yi dinle: clap, açık hi-hat ve 303 gelir.
+909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » over the touchable « Ekranı etiketle » (40 x 24 dp)
+#125 > touche 437 58
+#125 DOIGT tuto_chapters « Aşamalar »
+#126 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE ffa3d386c1 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=map_intro2 done=15 chapters=1,2,3,4 playing=true
+#126 SON Son : la musique du projet joue en boucle.
+#126 LAYOUT CONTRAST « 2 » 3.63:1 (needs 4.5:1, 16 sp)
+#126 > touche 294 640
+#126 DOIGT tuto_chapter_5 « 6 »
+#127 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 398385d412 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=make_intro done=15 chapters=1,2,3,4 playing=true
+#127 SON Son : la musique du projet joue en boucle.
+#127 > touche 294 811
+#127 DOIGT tuto_need «   “Giriş” bölümünü oluştur »
+#128 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE de67db0edd | project=p-f449cd88 tuto=acid_techno/Facile active=true step=make_intro done=16 chapters=1,2,3,4 playing=true
+#128 SON Son : la musique du projet joue en boucle.
+#128 > touche 493 962
+#128 DOIGT tuto_next_big « Sonraki adım  »
+#129 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 0047b1767d | project=p-f449cd88 tuto=acid_techno/Facile active=true step=make_intro2 done=16 chapters=1,2,3,4 playing=true
+#129 SON Son : la musique du projet joue en boucle.
+#129 > touche 294 811
+#129 DOIGT tuto_need «   “Giriş 2” bölümünü oluştur »
+#130 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE e5f2bd4003 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=make_intro2 done=17 chapters=1,2,3,4 playing=true
+#130 SON Son : la musique du projet joue en boucle.
+#130 > touche 493 962
+#130 DOIGT tuto_next_big « Sonraki adım  »
+#131 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ca1c07b535 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=make_drop done=17 chapters=1,2,3,4 playing=true
+#131 SON Son : la musique du projet joue en boucle.
+#131 > touche 433 895
+#131 DOIGT tuto_show «  Göster »
+#132 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE aa437f8155 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=make_drop done=17 chapters=1,2,3,4 playing=false
+#132 SON Son : rien ne joue.
+#132 > attends 5
+#133 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 35c195ad07 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=make_drop done=17 chapters=1,2,3,4 playing=false
+#133 SON Son : rien ne joue.
+#133 > touche 294 811
+#133 DOIGT tuto_need «   “Drop” bölümünü oluştur »
+#134 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 32e4db9520 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=make_drop done=18 chapters=1,2,3,4 playing=false
+#134 SON Son : rien ne joue.
+#134 > touche 444 976
+#134 DOIGT tuto_next_big « Sonraki adım  »
+#135 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 393a9edc9d | project=p-f449cd88 tuto=acid_techno/Facile active=true step=make_break done=18 chapters=1,2,3,4 playing=false
+#135 SON Son : rien ne joue.
+#135 > touche 294 811
+#135 DOIGT tuto_need «   “Break” bölümünü oluştur »
+#136 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE dc5610384f | project=p-f449cd88 tuto=acid_techno/Facile active=true step=make_break done=19 chapters=1,2,3,4 playing=false
+#136 SON Son : rien ne joue.
+#136 > touche 454 962
+#136 DOIGT tuto_next_big « Sonraki adım  »
+#137 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 157e653305 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=make_montee done=19 chapters=1,2,3,4 playing=false
+#137 SON Son : rien ne joue.
+#137 > touche 294 811
+#137 DOIGT tuto_need «   “Yükseliş” bölümünü oluştur »
+#138 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE bf6231c293 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=make_montee done=20 chapters=1,2,3,4 playing=false
+#138 SON Son : rien ne joue.
+#138 > touche 444 976
+#138 DOIGT tuto_next_big « Sonraki adım  »
+#139 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a5bce23995 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=make_drop2 done=20 chapters=1,2,3,4 playing=false
+#139 SON Son : rien ne joue.
+#139 > touche 294 811
+#139 DOIGT tuto_need «   “Drop 2” bölümünü oluştur »
+#140 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE ff62f8e982 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=make_drop2 done=21 chapters=1,2,3,4 playing=false
+#140 SON Son : rien ne joue.
+#140 > touche 444 976
+#140 DOIGT tuto_next_big « Sonraki adım  »
+#141 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 3a84c0bd12 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=make_fin done=21 chapters=1,2,3,4 playing=false
+#141 SON Son : rien ne joue.
+#141 > touche 294 811
+#141 DOIGT tuto_need «   “Bitiş” bölümünü oluştur »
+#142 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 17769a6717 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=make_fin done=22 chapters=1,2,3,4,6 playing=false
+#142 SON Son : rien ne joue.
+#142 > touche 433 976
+#142 DOIGT tuto_next_big « Sonraki aşama  »
+#143 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 1561bc5374 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=song_order done=22 chapters=1,2,3,4,6 playing=false
+#143 SON Son : rien ne joue.
+#143 > touche 294 811
+#143 DOIGT tuto_do «   Ben yaparım »
+#144 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6ec1c3eed9 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=song_order done=22 chapters=1,2,3,4,6 playing=false
+#144 SON Son : rien ne joue.
+#144 LAYOUT CUT « Sıra sende: “Şarkım” ekranında, “Ekle” altında sırayla Giriş, Giriş 2, Drop, Break, Yükseliş, Drop 2 ve Bitiş'e dokun. » ellipsized (« … »)
+#144 > touche 395 430
+#144 DOIGT add_part_1 « + B · Giriş »
+#145 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 8fe83d947c | project=p-f449cd88 tuto=acid_techno/Facile active=true step=song_order done=22 chapters=1,2,3,4,6 playing=false
+#145 SON Son : rien ne joue.
+#145 > touche 157 522
+#145 DOIGT add_part_2 « + C · Giriş 2 »
+#146 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE e0304dcf50 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=song_order done=22 chapters=1,2,3,4,6 playing=false
+#146 SON Son : rien ne joue.
+#146 > touche 386 522
+#146 DOIGT add_part_3 « + D · Drop »
+#147 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 72765f1724 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=song_order done=22 chapters=1,2,3,4,6 playing=false
+#147 SON Son : rien ne joue.
+#147 > touche 151 614
+#147 DOIGT add_part_4 « + E · Break »
+#148 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 18b6a34a16 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=song_order done=22 chapters=1,2,3,4,6 playing=false
+#148 SON Son : rien ne joue.
+#148 > touche 397 614
+#148 DOIGT add_part_5 « + F · Yükseliş »
+#149 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 36b9df7f6b | project=p-f449cd88 tuto=acid_techno/Facile active=true step=song_order done=22 chapters=1,2,3,4,6 playing=false
+#149 SON Son : rien ne joue.
+#149 > touche 159 706
+#149 DOIGT add_part_6 « + G · Drop 2 »
+#150 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 81ebeef106 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=song_order done=22 chapters=1,2,3,4,6 playing=false
+#150 SON Son : rien ne joue.
+#150 > touche 386 706
+#150 DOIGT add_part_7 « + H · Bitiş »
+#151 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a6c0113b58 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=song_order done=23 chapters=1,2,3,4,6 playing=false
+#151 SON Son : rien ne joue.
+#151 > touche 294 965
+#151 DOIGT tuto_next_folded « Başarıldı »
+#152 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 040e91ba5c | project=p-f449cd88 tuto=acid_techno/Facile active=true step=song_phrases done=23 chapters=1,2,3,4,6 playing=false
+#152 SON Son : rien ne joue.
+#152 > touche 294 811
+#152 DOIGT tuto_need «   Önerilen süreleri ver »
+#153 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 6133718b48 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=song_phrases done=24 chapters=1,2,3,4,6,7 playing=false
+#153 SON Son : rien ne joue.
+#153 LAYOUT CUT « 32 ölçü » lines dropped (more lines than room)
+#153 LAYOUT CUT « 12 ölçü » lines dropped (more lines than room)
+#153 > touche 454 962
+#153 DOIGT tuto_next_big « Sonraki aşama  »
+#154 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 700fe9bd03 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=gap done=24 chapters=1,2,3,4,6,7 playing=false
+#154 SON Son : rien ne joue.
+#154 > touche 294 811
+#154 DOIGT tuto_need «   “Yükseliş” bölümüne git »
+#155 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 9b8c8c378d | project=p-f449cd88 tuto=acid_techno/Facile active=true step=gap done=24 chapters=1,2,3,4,6,7 playing=false
+#155 SON Son : rien ne joue.
+#155 LAYOUT CUT « Sıra sende: “Yükseliş” bölümünde, son ölçüde, son vuruştaki vuruşları sil (her kırmızı çarpıya dokun): Drop 2'den hemen önce bir vuruşluk sessizlik. » ellipsized (« … »)
+#155 > touche 437 835
+#155 DOIGT tuto_chapters « Aşamalar »
+#156 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 4cfc2a41c7 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=gap done=24 chapters=1,2,3,4,6,7 playing=false
+#156 SON Son : rien ne joue.
+#156 > touche 294 804
+#156 DOIGT tuto_chapter_7 « 8 »
+#157 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 9b8c8c378d | project=p-f449cd88 tuto=acid_techno/Facile active=true step=gap done=24 chapters=1,2,3,4,6,7 playing=false
+#157 SON Son : rien ne joue.
+#157 > touche 325 729
+#157 DOIGT step_60 « Clap, Adım 13 »
+#158 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5fcf6bb85a | project=p-f449cd88 tuto=acid_techno/Facile active=true step=gap done=24 chapters=1,2,3,4,6,7 playing=false
+#158 SON Son : rien ne joue.
+#158 > touche 389 729
+#158 DOIGT step_61 « Clap, Adım 14 »
+#159 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f882130fb2 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=gap done=24 chapters=1,2,3,4,6,7 playing=false
+#159 SON Son : rien ne joue.
+#159 > touche 453 729
+#159 DOIGT step_62 « Clap, Adım 15 »
+#160 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE cdcde66c9d | project=p-f449cd88 tuto=acid_techno/Facile active=true step=gap done=24 chapters=1,2,3,4,6,7 playing=false
+#160 SON Son : rien ne joue.
+#160 > touche 517 729
+#160 DOIGT step_63 « Clap, Adım 16 »
+#161 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 88283d5b31 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=gap done=25 chapters=1,2,3,4,6,7 playing=false
+#161 SON Son : rien ne joue.
+#161 > touche 294 965
+#161 DOIGT tuto_next_folded « Başarıldı »
+#162 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a27733ad8f | project=p-f449cd88 tuto=acid_techno/Facile active=true step=crash done=25 chapters=1,2,3,4,6,7 playing=false
+#162 SON Son : rien ne joue.
+#162 LAYOUT CONTRAST « 1 » 2.87:1 (needs 4.5:1, 10 sp)
+#162 > touche 437 538
+#162 DOIGT tuto_chapters « Aşamalar »
+#163 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE c614ba7349 | project=p-f449cd88 tuto=acid_techno/Facile active=true step=crash done=25 chapters=1,2,3,4,6,7 playing=false
+#163 SON Son : rien ne joue.
+#163 > touche 294 1201
+#163 DOIGT tuto_quit « Eğitimden çık (sonra devam edebilirsin) »
+#164 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 384a916874 | project=p-f449cd88 tuto=acid_techno/Facile active=false step=crash done=25 chapters=1,2,3,4,6,7 playing=false
+#164 SON Son : rien ne joue.
+#164 > touche 162 42
+#164 DOIGT top_projects « Projem 1 »
+#165 ROUTE dialogue:projects | MODE simple | EMPREINTE f2a845bb36 | project=p-f449cd88 tuto=acid_techno/Facile active=false step=crash done=25 chapters=1,2,3,4,6,7 playing=false
+#165 SON Son : rien ne joue.
+#165 LAYOUT CUT « ▸ Çöp kutusu (1) » lines dropped (more lines than room)
+#165 LAYOUT CUT « 30 gün saklanır » lines dropped (more lines than room)
+#165 > touche 126 54
+#165 DOIGT projects_back «  Ana sayfa »
+#166 ROUTE launch | MODE simple | EMPREINTE 663daddfd5 | project=p-f449cd88 tuto=acid_techno/Facile active=false step=crash done=25 chapters=1,2,3,4,6,7 playing=false
+#166 SON Son : rien ne joue.
+#166 > touche 443 1164
+#166 DOIGT scroll_hint « ↓ 6 tane daha »
+#167 ROUTE launch | MODE simple | EMPREINTE 4870641c40 | project=p-f449cd88 tuto=acid_techno/Facile active=false step=crash done=25 chapters=1,2,3,4,6,7 playing=false
+#167 SON Son : rien ne joue.
+#167 > touche 294 1041
+#167 DOIGT launch_learn « Öğreniyorum »
+#168 ROUTE dialogue:mode_step | MODE simple | EMPREINTE d14a4c03a6 | project=p-f449cd88 tuto=acid_techno/Facile active=false step=crash done=25 chapters=1,2,3,4,6,7 playing=false
+#168 SON Son : rien ne joue.
+#168 LAYOUT CONTRAST « Son seçimin » 3.65:1 (needs 4.5:1, 13 sp)
+#168 > touche 294 786
+#168 DOIGT mode_card_simple « Basit »
+#169 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE 6c664fe228 | project=p-f449cd88 tuto=acid_techno/Facile active=false step=crash done=25 chapters=1,2,3,4,6,7 playing=false
+#169 SON Son : rien ne joue.
+#169 > touche 318 755
+#169 DOIGT tuto_family_Hip-hop « Hip-hop »
+#170 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE cf4177c46a | project=p-f449cd88 tuto=acid_techno/Facile active=false step=crash done=25 chapters=1,2,3,4,6,7 playing=false
+#170 SON Son : rien ne joue.
+#170 > touche 294 805
+#170 DOIGT tuto_style_boom_bap « Boom bap »
+#171 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 712995c028 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=ref done=0 chapters=- playing=false
+#171 SON Son : rien ne joue.
+#171 LAYOUT CONTRAST « Pes tom » 4.23:1 (needs 4.5:1, 13 sp)
+#171 > touche 437 425
+#171 DOIGT tuto_chapters « Aşamalar »
+#172 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 9f77be28c3 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=ref done=0 chapters=- playing=false
+#172 SON Son : rien ne joue.
+#172 > touche 294 276
+#172 DOIGT tuto_chapter_1 « 2 »
+#173 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ad5bfbd154 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=ready done=0 chapters=- playing=false
+#173 SON Son : rien ne joue.
+#173 > touche 294 892
+#173 DOIGT tuto_mark «   Anladım »
+#174 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 792802ad13 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=kick_do done=1 chapters=- playing=false
+#174 SON Son : rien ne joue.
+#174 LAYOUT CONTRAST « Kick · Burada 3 noktalı kutu daha var » 1.68:1 (needs 3.0:1, 14 sp)
+#174 > touche 294 811
+#174 DOIGT tuto_need «   2 ölçüye geç »
+#175 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f1c8b03839 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=kick_do done=1 chapters=- playing=false
+#175 SON Son : rien ne joue.
+#175 > touche 70 649
+#175 DOIGT step_0 « Kick, Adım 1 »
+#176 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 1ebe2cbf6d | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=kick_do done=1 chapters=- playing=false
+#176 SON Son : rien ne joue.
+#176 > touche 531 835
+#176 DOIGT tuto_fold
+#177 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5c12b0ba46 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=kick_do done=1 chapters=- playing=false
+#177 SON Son : rien ne joue.
+#177 > touche 505 976
+#177 DOIGT tuto_next « İleri  »
+#178 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b7c7368ba5 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=kick_do done=1 chapters=- playing=false
+#178 SON Son : rien ne joue.
+#178 > touche 505 976
+#178 DOIGT tuto_next « İleri  »
+#179 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 8c3e730c59 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=snare_do done=1 chapters=- playing=false
+#179 SON Son : rien ne joue.
+#179 LAYOUT CONTRAST « Trampet · Burada 2 noktalı kutu daha var » 1.54:1 (needs 3.0:1, 14 sp)
+#179 > touche 505 976
+#179 DOIGT tuto_next « İleri  »
+#180 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4113a8975c | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=snare_do done=1 chapters=- playing=false
+#180 SON Son : rien ne joue.
+#180 > touche 505 976
+#180 DOIGT tuto_next « İleri  »
+#181 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b8182436b1 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=hat_do done=1 chapters=- playing=false
+#181 SON Son : rien ne joue.
+#181 > touche 505 976
+#181 DOIGT tuto_next « İleri  »
+#182 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6a17ebf7d1 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=hat_do done=1 chapters=- playing=false
+#182 SON Son : rien ne joue.
+#182 > touche 505 976
+#182 DOIGT tuto_next « İleri  »
+#183 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 24ebb9709c | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=swing done=1 chapters=- playing=false
+#183 SON Son : rien ne joue.
+#183 > touche 505 976
+#183 DOIGT tuto_next « İleri  »
+#184 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 02e0eb92b1 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=swing done=1 chapters=- playing=false
+#184 SON Son : rien ne joue.
+#184 > touche 505 976
+#184 DOIGT tuto_next « İleri  »
+#185 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 57b914aab3 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=ohat_do done=1 chapters=- playing=false
+#185 SON Son : rien ne joue.
+#185 > touche 453 429
+#185 DOIGT step_30 « Açık hi-hat, Adım 15 »
+#186 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 1a39f17715 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=ohat_do done=2 chapters=- playing=false
+#186 SON Son : rien ne joue.
+#186 LAYOUT CONTRAST « Açık hi-hat » 1.49:1 (needs 3.0:1, 14 sp)
+#186 > touche 444 976
+#186 DOIGT tuto_next_big « Sonraki adım  »
+#187 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 61d9077b3c | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=drums_hear done=2 chapters=- playing=false
+#187 SON Son : rien ne joue.
+#187 > touche 105 976
+#187 DOIGT tuto_prev «  Önceki »
+#188 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f25c392dab | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=ohat_do done=2 chapters=- playing=false
+#188 SON Son : rien ne joue.
+#188 > touche 105 976
+#188 DOIGT tuto_prev «  Önceki »
+#189 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE bcb7f44616 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=swing done=2 chapters=- playing=false
+#189 SON Son : rien ne joue.
+#189 LAYOUT CONTRAST « Hedef: %27 » 2.88:1 (needs 4.5:1, 13 sp)
+#189 > touche 105 976
+#189 DOIGT tuto_prev «  Önceki »
+#190 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a1584c4c96 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=hat_do done=2 chapters=- playing=false
+#190 SON Son : rien ne joue.
+#190 LAYOUT CONTRAST « Hi-hat · Burada 10 noktalı kutu daha var » 1.22:1 (needs 3.0:1, 14 sp)
+#190 > touche 505 976
+#190 DOIGT tuto_next « İleri  »
+#191 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3e8f1a2250 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=hat_do done=2 chapters=- playing=false
+#191 SON Son : rien ne joue.
+#191 > touche 505 976
+#191 DOIGT tuto_next « İleri  »
+#192 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 24ebb9709c | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=swing done=2 chapters=- playing=false
+#192 SON Son : rien ne joue.
+#192 > touche 294 811
+#192 DOIGT tuto_do «   Ben yaparım »
+#193 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2ec5bacacb | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=swing done=2 chapters=- playing=false
+#193 SON Son : rien ne joue.
+#193 LAYOUT CUT « Adım yapılmadan geçildi: hâlâ yapılacak, eğitimin sonu sana hatırlatacak. » ellipsized (« … »)
+#193 LAYOUT CONTRAST « Hedef: %27 » 3.49:1 (needs 4.5:1, 13 sp)
+#193 LAYOUT CONTRAST « + » 3.53:1 (needs 4.5:1, 16 sp)
+#193 > glisse 135 724 221 724
+#193 DOIGT dans:rhythm_swing « Swing »
+#194 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE bba7c05507 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=swing done=2 chapters=- playing=false
+#194 SON Son : rien ne joue.
+#194 > glisse 200 724 243 724
+#194 DOIGT dans:rhythm_swing « Swing »
+#195 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3d730575f7 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=swing done=2 chapters=- playing=false
+#195 SON Son : rien ne joue.
+#195 > touche 85 724
+#195 DOIGT swing_minus « Swing −1 »
+#196 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 7f1a20762e | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=swing done=3 chapters=- playing=false
+#196 SON Son : rien ne joue.
+#196 > touche 531 853
+#196 DOIGT tuto_fold
+#197 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2049e3af25 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=swing done=3 chapters=- playing=false
+#197 SON Son : rien ne joue.
+#197 > touche 162 42
+#197 DOIGT top_projects « Projem 2 »
+#198 ROUTE dialogue:projects | MODE simple | EMPREINTE 8a5f130741 | project=p-c0f4c6f7 tuto=boom_bap/Facile active=true step=swing done=3 chapters=- playing=false
+#198 SON Son : rien ne joue.
+#198 > touche 294 848
+#198 DOIGT project_p-f449cd88 « Projem 1 »
+#199 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2adf6fa172 | project=p-f449cd88 tuto=acid_techno/Facile active=false step=crash done=25 chapters=1,2,3,4,6,7 playing=false
+#199 SON Son : rien ne joue.
+#199 > touche 147 971
+#199 DOIGT tuto_resume « Eğitime devam et »
+#200 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b8e06270ed | project=p-f449cd88 tuto=acid_techno/Facile active=true step=crash done=25 chapters=1,2,3,4,6,7 playing=false
+#200 SON Son : rien ne joue.
+#200 > fin
+#200 BENCH-VERDICT ok where=seat.fin
+#200 FIN : fin

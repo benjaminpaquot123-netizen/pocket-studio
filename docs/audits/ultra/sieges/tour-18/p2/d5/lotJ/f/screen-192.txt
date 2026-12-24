@@ -1,0 +1,30 @@
+Écran 192 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 328,42
+texte « Pro » @ 683,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ■ « cette partie » @ 978,42
+bouton ■ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 92  BPM » @ 65,114
+icône (flèches en boucle) « Couplet en boucle mes. 1/8 » [désactivé] @ 236,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 60,180
+onglet (touches de piano) « Sons » @ 60,240
+onglet « Mix » (curseurs) [coupé] @ 60,274
+onglet « Ligne du temps » @ 245,186
+onglet « Parties » [sélectionné] @ 406,186
+texte « Ajouter : » @ 203,237
+bouton « + A » [coupé] @ 216,277
+bouton « + B · Intro » [coupé] @ 365,277
+titre « BRIQUES » [coupé] @ 783,271
+bouton « ? » [coupé] @ 851,271
+texte « Range tes parties Chapitre 9/14 · Étape 1/2 · 1/2 · Pro » @ 513,333
+icône (liste) « Chapitres » @ 1056,333
+icône ⌃ @ 1143,333
+bouton « Nommer la partie « Refrain » » → @ 600,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

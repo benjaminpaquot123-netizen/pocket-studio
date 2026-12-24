@@ -1,0 +1,18 @@
+Écran 13 (540x1170)
+texte « House » [coupé] @ 153,28
+texte « Deep house » @ 153,80
+texte « Tech house » @ 153,152
+texte « Acid house » @ 153,224
+texte « UK Garage » @ 153,296
+texte « Drum & bass » @ 153,368
+texte « Jump up DnB » @ 153,440
+texte « Dubstep » @ 153,512
+texte « Minimal » @ 153,584
+texte « Gabber » @ 153,656
+texte « Afro house » @ 153,728
+texte « Speed garage » @ 153,800
+texte « Amapiano » @ 153,872
+texte « Disco / funk » @ 153,944
+texte « Liquid DnB » @ 153,1016
+texte « Neurofunk » @ 153,1088
+texte « Jungle » [coupé] @ 153,1141

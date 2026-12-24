@@ -1,0 +1,18 @@
+welcome
+mode_step
+dialogue:wizard
+tab_simple_Morceau
+session/tab_simple_Morceau
+plus
+audio_tracks
+audio_track_0
+dialogue:part_header_menu
+dialogue:effects_box_12
+dialogue:« Zmień nazwę »
+dialogue:audio_name_field
+dialogue:bug_sheet
+dialogue:what_plays
+dialogue:part_sheet
+audio_track_1
+dialogue:effects_box_13
+settings

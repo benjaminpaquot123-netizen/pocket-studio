@@ -1,0 +1,12 @@
+Écran 105 (588x1278)
+dessin @ 294,36
+bouton (clap de cinéma) «   Vidéo pour les réseaux · 30 s » [coupé] @ 294,82
+bouton (notes sur une pile) « Enregistrer autrement Piste par piste, MIDI, FLAC… (passe en mode Pro) » › @ 263,253
+bouton « ? » @ 527,253
+bouton (boîte, flèche vers le bas) « Partager le morceau (.zip) Pour un autre appareil ou une copie de sécurité » › @ 263,557
+bouton « ? » @ 527,557
+bouton « M4A · pour partager » [sélectionné] @ 247,808
+bouton « WAV · qualité max » @ 226,889
+bouton (trois points reliés) «   Partager » @ 294,986
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 263,1163
+bouton « ? » @ 527,1163

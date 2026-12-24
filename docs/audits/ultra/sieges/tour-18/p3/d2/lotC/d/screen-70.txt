@@ -1,0 +1,19 @@
+Écran 70 (540x1170)
+dessin @ 270,36
+texte « Fiche : Basse ronde » @ 179,93
+texte « Fermer » @ 461,120
+texte « Son, quand, quels effets, combien de fois, ailleurs : tout sur cette piste. » @ 215,141
+titre « SON » @ 94,228
+bouton ▶ « Écouter seule » @ 375,294
+texte « Basse ronde » @ 147,294
+bouton « Changer le son » @ 161,378
+bouton « Couches (1/4 sons) » @ 184,459
+titre « QUAND » @ 109,579
+texte « Pas encore de morceau : la piste joue dans la boucle. » @ 270,639
+texte « Le style conseille : Elle joue la note de chaque accord dans le grave : le lien entre la batterie et l'harmonie. » @ 270,721
+titre « QUEL EFFET ET COMBIEN » @ 202,846
+texte « Aucun effet : le son passe tel quel. » @ 218,891
+texte « Envois : réverbe 0 %, écho 0 % » @ 204,933
+bouton « Régler les effets » @ 167,996
+titre « COMBIEN DE FOIS » @ 165,1116
+texte « Une seule chaîne pour tout le morceau. » [coupé] @ 242,1158

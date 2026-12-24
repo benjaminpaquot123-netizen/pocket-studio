@@ -1,0 +1,46 @@
+Écran 62 (588x1278)
+dessin @ 294,36
+texte « Riser » @ 248,108
+texte « Sluiten » @ 509,108
+bouton « 3. Parametrische EQ » [coupé] @ 294,156
+icône ⏻ @ 312,207
+icône ⌃ @ 384,207
+icône ⌄ [désactivé] @ 456,207
+icône ✕ @ 528,207
+bouton « Alles » [sélectionné] @ 169,285
+bouton « A · Intro » @ 293,285
+bouton « B · Couplet » @ 447,285
+bouton « C · Refrein » [coupé] @ 550,285
+texte « Speelt in: » @ 67,285
+texte « Een effect kan in maar een paar delen spelen: tik op hun letters. » @ 294,354
+bouton + «   Effect toevoegen » @ 294,423
+texte « Ook ingesteld op dit geluid: » @ 165,489
+texte « Gedeelde galm » @ 269,522
+texte « 25% » @ 539,522
+curseur [état « 25% », à 25 %, poignée @ 162,576] @ 294,576
+bouton « ? » @ 260,648
+texte « Kant-en-klare sferen » @ 131,649
+bouton « Voor: Riser » [sélectionné] @ 105,718
+bouton ★ « Favorieten » @ 286,718
+bouton « Sfeer » @ 438,718
+bouton « Kleur » [coupé] @ 531,718
+texte « Stijl: » @ 44,802
+bouton « Acid » @ 121,802
+bouton « Techno » @ 241,802
+bouton « DnB » @ 359,802
+bouton « Dubstep » @ 481,802
+bouton « House » [coupé] @ 561,802
+bouton « Schreeuwende lead » @ 149,886
+bouton « Breed en levendig » @ 400,886
+bouton « Diepe dub » @ 100,958
+bouton « Droom » @ 245,958
+bouton « Vervorming » @ 397,958
+bouton « ★ Ver weg » @ 103,1030
+bouton « Geen effect » @ 275,1030
+texte « Tik op een sfeer om hem te proberen: je kunt altijd terug met Ongedaan maken. » @ 294,1105
+texte « Houd je vinger op een sfeer om hem te horen; laat los en je geluid komt terug. » @ 294,1171
+texte « XY-pad, op-neer: » @ 103,1231
+bouton « ? » @ 213,1231
+bouton « Ruimte » [coupé, sélectionné] @ 84,1277
+bouton « Vuil » [coupé] @ 199,1277
+bouton « Beweging » [coupé] @ 328,1277

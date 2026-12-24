@@ -1,0 +1,84 @@
+Écran 41 (616x1371)
+icône ← @ 42,49
+titre « Briques » @ 126,13
+icône − @ 225,49
+texte « 138 Tempo » @ 300,49
+icône + @ 375,49
+texte « 10.4 mesure » @ 475,49
+texte « REC » @ 568,49
+bouton ■ @ 123,62
+icône (flèches en boucle) « Drop en boucle mesure 1/1 » [désactivé] @ 128,128
+bouton « ? » @ 571,128
+bouton « Nouvelle version » @ 210,200
+bouton « Ajouter à la suite » @ 416,200
+texte « La prise : » @ 57,200
+icône − @ 480,287
+icône + @ 568,287
+texte « Cases » @ 411,287
+texte « 8 » @ 524,287
+bouton « Lancer à 1 mesure » @ 123,287
+bouton « ? » @ 256,287
+texte « Batterie » @ 178,351
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 178,387
+texte « Acid 303 » @ 349,351
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 349,387
+texte « Souffle montant » @ 520,351
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 520,387
+bouton « ? » @ 51,371
+bouton « A » @ 51,441
+dessin @ 178,441
+dessin « Acid 303 · A · Intro · prêt » @ 349,441
+dessin @ 520,441
+bouton « B » @ 51,492
+dessin @ 178,492
+dessin « Acid 303 · B · Groove · prêt » @ 349,492
+dessin @ 520,492
+bouton « C » @ 51,543
+dessin [allumé] @ 178,543
+dessin « Acid 303 · C · Drop · joue » [allumé] @ 349,543
+dessin [allumé] @ 520,543
+bouton « D » @ 51,594
+dessin @ 178,594
+dessin « Acid 303 · D · Break · prêt » @ 349,594
+dessin @ 520,594
+bouton « E » [coupé] @ 51,641
+dessin « Batterie · E · Intro 2 · prêt » [coupé] @ 178,641
+dessin « Acid 303 · E · Intro 2 · vide » [coupé] @ 349,641
+dessin « Souffle montant · E · Intro 2 · vide » [coupé] @ 520,641
+bouton « ■ Tout » @ 51,699
+bouton « ■ » @ 178,699
+bouton « ■ » @ 349,699
+bouton « ■ » @ 520,699
+texte « Briques » @ 63,786
+bouton « Pads » [sélectionné] @ 144,786
+texte « Effets » @ 220,786
+texte « Notes » @ 302,786
+texte « Acid 303 » @ 392,786
+icône (quatre coins) @ 490,786
+icône ⌄ @ 568,786
+bouton (étincelles) «  Générer » [coupé] @ 170,837
+bouton (feuille et flèche) «  De l'appareil » [coupé] @ 445,837
+texte « « Générer » fabrique une boucle à partir d'une phrase (Sons › Voix › Générer), puis la pose sur un pad live libre. » @ 308,886
+texte « Ou le son d'un pad de batterie : » @ 182,935
+bouton « 1. Kick 1 » @ 116,994
+bouton « 5. Clap 1 » @ 282,994
+bouton « 6. Charley 2 » @ 468,994
+bouton « 7. Charley ouvert » [coupé] @ 576,994
+bouton « En boucle » [sélectionné] @ 114,1075
+bouton « Une fois » @ 266,1075
+bouton « ? » @ 363,1075
+texte « Repart tous les : » @ 112,1133
+bouton « 1 temps » [coupé] @ 102,1175
+bouton « 2 temps » [coupé] @ 240,1175
+bouton « 1 mes. » [coupé, sélectionné] @ 372,1175
+bouton « 2 mes. » [coupé] @ 497,1175
+bouton « 4 mes. » [coupé] @ 571,1175
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

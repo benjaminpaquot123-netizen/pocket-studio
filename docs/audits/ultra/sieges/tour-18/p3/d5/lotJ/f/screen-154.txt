@@ -1,0 +1,74 @@
+Écran 154 (900x1509)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 324,42
+bouton « Eenvoudig » @ 693,42
+icône ● @ 783,42
+bouton ▶ « dit deel » @ 855,42
+bouton « 140  Tempo » @ 83,114
+icône « Opbouw maat 17/112 » ▾ @ 256,114
+bouton « ? » @ 855,114
+icône « Deel: C · Opbouw » ▾ @ 124,180
+image ▾ @ 0,0
+image ● @ 0,0
+image (chronomètre) @ 0,0
+image (horloge et flèche) @ 0,0
+bouton « Alle pads » [coupé] @ 785,228
+texte « Maat » @ 67,301
+bouton « ? » @ 113,300
+texte « ◀ » @ 180,300
+bouton « 1 » @ 261,300
+bouton « 2 » @ 342,300
+bouton « 3 » @ 423,300
+bouton « 4 » [sélectionné] @ 504,300
+texte « ▶ » [désactivé] @ 585,300
+bouton « Volgen » @ 690,300
+texte « Maat 4/4 » @ 101,368
+texte « Hi-hat » @ 90,397
+bouton « 1 1 » [état « slag, kracht 62 % »] @ 90,469
+bouton « 2 » [état « leeg »] @ 192,469
+bouton « 3 » [état « slag, kracht 49 % »] @ 294,469
+bouton « 4 » [état « leeg »] @ 397,469
+bouton « 2 5 » [état « slag, kracht 53 % »] @ 500,469
+bouton « 6 » [état « leeg »] @ 603,469
+bouton « 7 » [état « slag, kracht 49 % »] @ 706,469
+bouton « 8 » [état « leeg »] @ 809,469
+bouton « 3 9 » [état « leeg »] @ 90,550
+bouton « 10 » [état « leeg »] @ 192,550
+bouton « 11 » [état « slag, kracht 62 % »] @ 294,550
+bouton « 12 » [état « leeg »] @ 397,550
+bouton « 4 13 » [état « leeg »] @ 500,550
+bouton « 14 » [état « leeg »] @ 603,550
+bouton « 15 » [état « leeg »] @ 706,550
+bouton « 16 » [état « leeg »] @ 809,550
+texte « alles » @ 140,636
+texte « 1/2 » @ 216,636
+texte « 1/4 » @ 291,636
+texte « ⇠ » @ 498,636
+texte « ⇢ » @ 573,636
+texte « Wissen » @ 663,636
+texte « Vullen » @ 71,636
+texte « Verschuiving » @ 399,636
+texte « Wissen · Maat 4 » @ 137,708
+texte « Tik op een vakje voor een slag, schuif je vinger om er meerdere te tekenen. Lang drukken op een slag: kracht en rolls (×2 tot ×8). » [coupé] @ 450,769
+texte « De effecten Hoofdstuk 13/15 · Stap 2/2 · Makkelijk » @ 358,831
+icône (liste) « Hoofdstukken » @ 751,831
+icône ⌄ @ 843,831
+texte « Luister naar de Opbouw: de pad gaat beetje bij beetje open, alsof je een deken weghaalt. Het is een filter dat opengaat: de spanning stijgt tot de Drop. » @ 450,948
+texte « • Drop: het hoogtepunt van het nummer, als alles in één keer terugkomt. » @ 346,1024
+texte « ▸ Waarom? » @ 450,1062
+bouton ▶ «  Luister naar het voorbeeld » @ 450,1125
+icône ← «  Vorige » @ 89,1209
+icône « Volgende  » → @ 796,1209
+icône ↶ « Ongedaan » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « het nummer » @ 446,1293
+texte « 140 Tempo » @ 620,1293
+icône ⋮ « Meer » @ 781,1293
+onglet (lignes et note) « Mijn nummer » @ 85,1389
+onglet (quatre carrés) « Ritme » [sélectionné] @ 268,1389
+onglet (touches de piano) « Klavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Delen » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noteren » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedbackmodus » @ 318,1479

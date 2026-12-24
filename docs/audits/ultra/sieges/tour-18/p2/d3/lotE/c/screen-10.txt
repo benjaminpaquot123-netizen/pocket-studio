@@ -1,0 +1,10 @@
+Écran 10 (616x1371)
+texte « 新歌曲 » @ 344,52
+icône ← @ 54,52
+image ♪ @ 0,0
+bouton (étincelles) « Acidcore 185 BPM · 4 分 40 秒 Acid hardcore：303 在 185 BPM 的失真 gabber 底鼓上狂飙。它几乎每一步都在弹，跳八度，滤波器在整首歌里不停开合。  创建歌曲 » [coupé] @ 308,338
+icône (curseurs) « 创建前先调整 » @ 195,529
+bouton (étincelles) « Trance 138 BPM · 5 分 10 秒 欢腾的电子音乐：明亮的和弦以快速短音演奏，再加一段让人起鸡皮疙瘩的旋律。  创建歌曲 » @ 308,809
+icône (curseurs) « 创建前先调整 » @ 195,989
+bouton (étincelles) « Minimal 128 BPM · 5 分 30 秒 精致催眠的 techno：精准的小咔嗒声、低调的贝斯，以及一点点变化的循环。  创建歌曲 » [coupé] @ 308,1154
+bouton « ↓ 下面还有 » @ 448,1305

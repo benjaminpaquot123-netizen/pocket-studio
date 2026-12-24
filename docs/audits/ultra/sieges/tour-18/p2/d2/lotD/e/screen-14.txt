@@ -1,0 +1,26 @@
+Écran 14 (588x1278)
+texte « Mach mir einen Track » @ 215,36
+icône ✕ @ 546,54
+texte « Schritt 5 von 8 · Acid Techno » @ 197,78
+texte « Dieser Song wird im Modus Pro sein. » @ 204,132
+bouton « Ändern » @ 477,132
+bouton « Sofort mit den empfohlenen Optionen erstellen » @ 294,257
+titre « CLAP » @ 255,388
+bouton [allumé] @ 507,388
+texte « Diese Linie nutzen » @ 294,456
+texte « Ein Händeklatschen: Es verstärkt oder ersetzt die Snare, sehr verbreitet in House und Trap. » @ 294,558
+texte « In Acid Techno: Der Clap auf den Schlägen 2 und 4, sonst nichts: Der ganze Platz bleibt für die Acid-Linie. » @ 294,700
+texte « 1 » @ 105,832
+texte « 2 » @ 231,832
+texte « 3 » @ 357,832
+texte « 4 » @ 483,832
+texte « Vorschau: Du kannst diese Felder später im Raster ändern. » @ 294,896
+texte « B » @ 63,965
+texte « C » @ 114,965
+texte « Spielt hier: Groove und Drop » @ 339,965
+titre « WÄHL DEN SOUND » @ 136,1088
+bouton ▶ «   Mit dem Beat » @ 394,1088
+icône ← [coupé] @ 78,1162
+texte « Eingebaute Sounds » [coupé] @ 330,1165
+bouton « Zurück » @ 151,1224
+bouton « Weiter » @ 436,1224

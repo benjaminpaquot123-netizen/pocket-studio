@@ -1,0 +1,2 @@
+route=dialogue:« ショット、ループ、ホールド »
+nouvelle=1

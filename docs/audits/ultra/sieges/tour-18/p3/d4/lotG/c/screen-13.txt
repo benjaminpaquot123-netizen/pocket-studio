@@ -1,0 +1,19 @@
+Écran 13 (588x1278)
+dessin @ 294,36
+texte « Son de : Lead » @ 190,112
+texte « Fermer » @ 478,112
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 294,245
+icône ← @ 60,374
+texte « Son court » @ 330,374
+bouton (points épars) (créneaux) « Son court Creux · court » @ 294,482
+icône ☆ @ 516,482
+bouton (points épars) (dents de scie) « Son court futur Brillant · épais » @ 294,614
+icône ☆ @ 516,614
+bouton (points épars) (créneaux) « Arpège Creux · court » @ 294,746
+icône ☆ @ 516,746
+bouton (points épars) (zigzag) « Cloche Doux · court » [sélectionné] @ 294,878
+icône ☆ @ 516,878
+bouton (dé) « Au hasard » @ 156,1018
+bouton ★ « Garder ce son » @ 432,1018
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 294,1176
+titre « INSTRUMENTS RÉELS » [coupé] @ 258,1273

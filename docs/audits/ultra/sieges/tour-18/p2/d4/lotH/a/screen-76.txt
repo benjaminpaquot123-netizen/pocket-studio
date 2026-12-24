@@ -1,0 +1,30 @@
+Écran 76 (1920x1200)
+dessin @ 960,36
+texte « Fiche : Kick studio » @ 649,95
+texte « Fermer » @ 1361,108
+texte « Son, quand, quels effets, combien de fois, ailleurs : tout sur cette piste. » @ 825,129
+titre « SON » @ 574,204
+bouton ▶ « Écouter seule » @ 1275,270
+texte « Kick » @ 837,270
+titre « QUAND » @ 589,402
+texte « Joue dans 23 parties sur 23. » @ 670,447
+bouton « 1 Intro » [allumé, sélectionné] @ 570,516
+bouton « 2 Couplet » [allumé, sélectionné] @ 660,516
+bouton « 3 Pré-refrain » [allumé, sélectionné] @ 750,516
+bouton « 4 Refrain » [allumé, sélectionné] @ 840,516
+bouton « 5 Refrain 5 » [allumé, sélectionné] @ 930,516
+bouton « 6 Refrain à fond » [allumé, sélectionné] @ 1020,516
+bouton « 7 Refrain » [allumé, sélectionné] @ 1110,516
+bouton « 8 Refrain 2 » [allumé, sélectionné] @ 1200,516
+bouton « 9 Refrain 2 » [allumé, sélectionné] @ 1290,516
+bouton « 10 Post-refrain » [coupé, allumé, sélectionné] @ 1365,516
+texte « → 14 autres » @ 1336,583
+texte « Le style conseille : Kick sur chaque temps : le socle régulier qui fait danser. » @ 870,622
+titre « QUEL EFFET ET COMBIEN » @ 682,720
+texte « Aucun effet : le son passe tel quel. » @ 698,765
+texte « Envois : réverbe 0 %, écho 0 % » @ 684,807
+bouton « Régler les effets » @ 647,870
+titre « COMBIEN DE FOIS » @ 645,990
+texte « Une seule chaîne pour tout le morceau. » @ 722,1035
+texte « Aucune courbe ne la fait bouger. » @ 676,1075
+titre « AILLEURS ? » @ 610,1173

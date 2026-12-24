@@ -1,0 +1,55 @@
+Écran 6 (900x1509)
+icône (dossier ouvert) ✓ « Ma chanson préférée » @ 636,42
+bouton « محترف » @ 340,42
+icône ↶ [désactivé] @ 263,42
+icône ↷ [désactivé] @ 191,42
+icône ● @ 119,42
+bouton ▶ « هذا الجزء » @ 46,42
+icône « A المازورة 1/20 » ▾ @ 542,144
+bouton « 120  BPM » @ 786,144
+bouton (flèches en boucle) [état « متوقف »] @ 126,144
+bouton « ? » @ 45,144
+onglet « الطبول 16 باد » @ 813,275
+onglet « الغناء الميكروفون » @ 627,275
+onglet « Ma chanson préférée أغنية » [sélectionné] @ 336,275
+bouton « سينث » @ 84,275
+image → @ 10,276
+onglet « المسارات الصوتية » @ 735,405
+onglet « ريمكس » [sélectionné] @ 507,405
+onglet « الموالِف » @ 354,405
+onglet « توليد » @ 210,405
+titre « الأغنية: Ma chanson préférée » @ 628,541
+bouton ▶ «  تشغيل » @ 295,575
+texte « المؤثرات » @ 116,575
+texte « 0:00 / 0:40 · البداية » @ 692,608
+texte « المقام: أغنيتك في لا الصغير، والأغنية المستوردة في لا الصغير » @ 454,686
+texte « الغناء » @ 502,766
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 135,767
+bouton (casque) [état « متوقف »] @ 69,767
+texte « الطبول » @ 502,845
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 135,846
+bouton (casque) [état « متوقف »] @ 69,846
+texte « باص » @ 502,924
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 135,925
+bouton (casque) [état « متوقف »] @ 69,925
+texte « الباقي » [coupé] @ 502,993
+bouton (haut-parleur et ondes) [coupé, allumé, état « يعمل »] @ 135,998
+bouton (casque) [coupé, état « متوقف »] @ 69,998
+bouton + «  اختر أغنية » @ 669,1077
+bouton ✂ «  قطّع الأغنية » @ 231,1077
+bouton (boussole) « المرشد  · ضع إيقاعًا 5 % » ⌃ [état « مطويّ »] @ 450,1171
+icône (dossier ouvert) « الأغاني » @ 847,1266
+icône ↶ « تراجع » [désactivé] @ 698,1266
+icône ↷ « إعادة » [désactivé] @ 559,1266
+bouton ▶ « الأغنية » @ 415,1267
+texte « 120 السرعة » @ 263,1266
+icône (trois points reliés) « مشاركة » @ 110,1266
+onglet (ligne brisée et points) « البنية » @ 814,1387
+onglet (touches de piano) « الأصوات » [sélectionné] @ 631,1387
+onglet (curseurs) « المكس » @ 449,1387
+onglet (neuf points) « المباشر » @ 267,1387
+onglet ⋮ « المزيد » @ 85,1387
+texte « وضع الملاحظات » @ 591,1479
+texte « ●  REC » @ 238,1479
+texte « ✎  دوّن » @ 133,1479
+texte « ⋯ » @ 48,1479

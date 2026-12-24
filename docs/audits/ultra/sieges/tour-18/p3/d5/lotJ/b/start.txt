@@ -1,0 +1,9 @@
+lang=fr
+device=phone360
+font=100
+mode=simple
+amenee=tuto:pop:7
+gestes.max=250
+mission=tuto-facile
+timeout.minutes=30
+niveau=2

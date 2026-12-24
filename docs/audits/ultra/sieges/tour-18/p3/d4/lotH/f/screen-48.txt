@@ -1,0 +1,25 @@
+Écran 48 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 10 sur 13 · Afro house » @ 190,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton (vagues) (dents de scie) « Basse pluck Brillant · court » @ 294,255
+icône ☆ @ 498,255
+bouton (vagues) (zigzag) « 808 synthé Doux · tenu » @ 294,363
+icône ☆ @ 498,363
+bouton (vagues) (zigzag) « Donk Doux · court » @ 294,471
+icône ☆ @ 498,471
+bouton (vagues) (zigzag) « Sub chaud Doux · tenu » @ 294,579
+icône ☆ @ 498,579
+bouton (vagues) « Basse analogique Le synthé classique » @ 294,687
+icône ☆ @ 498,687
+bouton (vagues) « Basse FM Cloches et métal » @ 294,795
+icône ☆ @ 498,795
+bouton (vagues) « Basse pincée Guitare, harpe, cordes pincées » @ 294,916
+icône ☆ @ 498,917
+bouton (vagues) « Log drum Kick analogique » @ 294,1038
+icône ☆ @ 498,1038
+texte « Touche un son pour l'entendre avec la batterie et les pistes déjà choisies. Les sons des packs téléchargés sont en bas de la liste. » [coupé] @ 294,1140
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

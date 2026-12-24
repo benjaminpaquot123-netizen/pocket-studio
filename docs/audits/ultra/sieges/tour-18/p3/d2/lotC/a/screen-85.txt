@@ -1,0 +1,4 @@
+Écran 85 (900x1509)
+texte « Wygeneruj dźwięk » @ 284,673
+texte « AI robi dźwięk z opisu („dark techno kick”), prosto na urządzeniu. » @ 450,736
+texte « Jasne » @ 727,823

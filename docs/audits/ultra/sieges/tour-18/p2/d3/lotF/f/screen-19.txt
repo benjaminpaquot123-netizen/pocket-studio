@@ -1,0 +1,5 @@
+Écran 19 (540x1170)
+texte « Dans quel morceau ? » @ 270,296
+icône (dossier ouvert) « Boom bap morceau ouvert · 92 BPM » @ 270,497
+icône (dossier ouvert) « Mon premier rythme 120 BPM » @ 270,722
+icône ← «  Retour » @ 404,906

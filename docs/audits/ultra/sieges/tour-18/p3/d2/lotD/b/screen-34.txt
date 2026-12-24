@@ -1,0 +1,22 @@
+Écran 34 (540x1170)
+dessin @ 270,36
+texte « Pad 6 · Charley 4 » @ 175,108
+bouton « Fermer » @ 430,108
+bouton ▶ « Écouter seul » @ 154,195
+texte « Son » @ 50,266
+bouton « Son d'origine » @ 144,355
+bouton « Charley » @ 396,344
+bouton « Shaker » @ 144,462
+bouton « Charley 2 · Akai MPC60 » @ 396,473
+bouton « Charley 2 · Deep house » @ 144,591
+bouton ✓ « Charley 4 · Disco / funk » [sélectionné] @ 396,591
+bouton « Charley 2 · Dubstep » @ 144,709
+bouton ✓ « Charley 4 · Hard techno » [sélectionné] @ 396,709
+bouton « Charley 2 · Jersey club » @ 144,827
+bouton « Charley 6 · LinnDrum » @ 396,827
+bouton « Charley 10 · Lo-fi hip-hop » @ 144,945
+bouton « Charley 2 · Minimal » @ 396,945
+bouton « Charley 2 · Phonk » @ 144,1063
+bouton (notes sur une pile) « Tous les sons… » @ 396,1063
+texte « Volume du pad » @ 234,1150
+texte « 80 % » @ 480,1152

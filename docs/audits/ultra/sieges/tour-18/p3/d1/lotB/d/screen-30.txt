@@ -1,0 +1,121 @@
+Écran 30 (1035x1243)
+icône ← @ 51,47
+bouton ■ @ 681,47
+icône − @ 759,47
+texte « 124 BPM » @ 826,46
+icône + @ 894,47
+texte « REC » @ 975,47
+texte « Pad Live » @ 342,47
+bouton « ? » @ 622,46
+onglet « A » [sélectionné] @ 57,138
+onglet « B » @ 126,138
+onglet « C » @ 195,138
+onglet « D » @ 264,138
+bouton (notes sur une pile) « Pack: Fiesta » ▾ @ 464,138
+bouton ★ «  Reto » @ 937,138
+bouton « ? » @ 823,138
+bouton [allumé] @ 162,269
+dessin « Ajustes del pad, pad A1 » @ 79,213
+image (curseurs) @ 79,213
+texte « bucle » @ 215,214
+texte « Bucle de kick » @ 158,319
+bouton @ 382,269
+dessin « Ajustes del pad, pad A2 » @ 299,213
+image (curseurs) @ 299,213
+texte « golpe » @ 435,214
+texte « Clap » @ 318,319
+bouton @ 602,269
+dessin « Ajustes del pad, pad A3 » @ 519,213
+image (curseurs) @ 519,213
+texte « bucle » @ 655,214
+texte « Bucle Acid 303 » @ 602,299
+bouton @ 822,269
+dessin « Ajustes del pad, pad A4 » @ 739,213
+image (curseurs) @ 739,213
+texte « bucle » @ 875,214
+texte « Bucle de bajo » @ 820,319
+bouton ▶ @ 957,269
+bouton @ 162,435
+dessin « Ajustes del pad, pad A5 » @ 79,379
+image (curseurs) @ 79,379
+texte « golpe » @ 215,380
+texte « Bocina » @ 113,485
+bouton @ 382,435
+dessin « Ajustes del pad, pad A6 » @ 299,379
+image (curseurs) @ 299,379
+texte « golpe » @ 435,380
+texte « Láser » @ 325,485
+bouton @ 602,435
+dessin « Ajustes del pad, pad A7 » @ 519,379
+image (curseurs) @ 519,379
+texte « golpe » @ 655,380
+texte « Sirena » @ 550,485
+bouton @ 822,435
+dessin « Ajustes del pad, pad A8 » @ 739,379
+image (curseurs) @ 739,379
+texte « golpe » @ 875,380
+texte « Grito “Go go go!” » @ 822,465
+bouton ▶ @ 957,435
+bouton @ 162,601
+dessin « Ajustes del pad, pad A9 » @ 79,545
+image (curseurs) @ 79,545
+texte « golpe » @ 215,546
+texte « Kick » @ 97,651
+bouton @ 382,601
+dessin « Ajustes del pad, pad A10 » @ 299,545
+image (curseurs) @ 299,545
+texte « golpe » @ 435,546
+texte « Caja » @ 317,651
+bouton @ 602,601
+dessin « Ajustes del pad, pad A11 » @ 519,545
+image (curseurs) @ 519,545
+texte « golpe » @ 655,546
+texte « Hi-hat » @ 549,651
+bouton @ 822,601
+dessin « Ajustes del pad, pad A12 » @ 739,545
+image (curseurs) @ 739,545
+texte « golpe » @ 875,546
+texte « Hi-hat abierto » @ 822,651
+bouton ▶ @ 957,601
+bouton @ 162,767
+dessin « Ajustes del pad, pad A13 » @ 79,711
+image (curseurs) @ 79,711
+texte « golpe » @ 215,712
+texte « Subida » @ 114,817
+bouton @ 382,767
+dessin « Ajustes del pad, pad A14 » @ 299,711
+image (curseurs) @ 299,711
+texte « golpe » @ 435,712
+texte « Impacto » @ 342,817
+bouton @ 602,767
+dessin « Ajustes del pad, pad A15 » @ 519,711
+image (curseurs) @ 519,711
+texte « golpe » @ 655,712
+texte « Caída » @ 546,817
+bouton @ 822,767
+dessin « Ajustes del pad, pad A16 » @ 739,711
+image (curseurs) @ 739,711
+texte « golpe » @ 875,712
+texte « “Go!” » @ 765,817
+bouton ▶ @ 957,767
+bouton « ? » @ 220,882
+texte « EFECTOS LIVE » @ 108,883
+texte « Pulsa y mantén » @ 922,883
+bouton @ 180,965
+texte « Filtro » @ 180,949
+texte « grave ↔ agudo » @ 180,986
+bouton @ 517,965
+texte « Eco » @ 517,949
+texte « a la salida » @ 517,986
+bouton @ 854,965
+texte « Redoble » @ 854,949
+texte « 1/16 » @ 854,986
+texte « ● REC: tu actuación, en Canción · Abajo: tu bucle, en un pad o en un bloque » @ 517,1047
+bouton ■ « Detener todo » @ 66,1122
+bouton « Grabar lo que toco » @ 458,1113
+bouton ⋯ « Más » @ 938,1113
+bouton « ? » @ 825,1122
+texte « ●  REC » @ 803,1213
+texte « ✎  Anotar » @ 901,1213
+texte « ⋯ » @ 987,1213
+texte « Modo comentarios » @ 383,1213

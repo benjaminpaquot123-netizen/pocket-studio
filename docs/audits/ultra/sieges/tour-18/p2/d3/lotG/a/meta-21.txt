@@ -1,0 +1,2 @@
+route=dialogue:« 重命名 »
+nouvelle=1

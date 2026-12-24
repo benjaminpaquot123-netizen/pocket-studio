@@ -1,0 +1,13 @@
+welcome
+mode_step
+dialogue:wizard
+dialogue:wizard_close_stay
+session/tab_simple_Morceau
+tab_simple_Morceau
+dialogue:sound_chooser
+mission_overlay/tab_simple_Clavier
+tab_simple_Clavier
+rhythm/tab_simple_Rythme
+dialogue:play_from_menu
+simple_tracks/tab_simple_Morceau
+dialogue:projects

@@ -1,0 +1,17 @@
+Écran 28 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 5 (Clap) » @ 165,69
+image ✓ @ 0,0
+champ (loupe) contenu « conga » [coupé] @ 600,87
+bouton (main) « Conga » @ 600,150
+icône ☆ @ 931,150
+bouton « Użyj » @ 1026,150
+texte « Dotknij dźwięku, żeby go usłyszeć, „Użyj”, żeby stał się dźwiękiem pada 5 (Clap). » @ 475,223
+titre « NOWE DŹWIĘKI » @ 574,321
+texte « 83 » @ 1072,321
+texte « Nowe paczki: 30 · aktualizacje: 53 (335,9 MB). » @ 334,366
+bouton « Uzupełnij wszystko » @ 600,429
+titre « PACZKI DŹWIĘKÓW » [coupé] @ 246,535
+bouton « ? » [coupé] @ 368,535

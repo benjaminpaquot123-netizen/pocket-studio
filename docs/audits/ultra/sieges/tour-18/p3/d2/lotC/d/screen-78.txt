@@ -1,0 +1,51 @@
+Écran 78 (540x1170)
+icône ✓ « Mon premier rythme Sauvegardé » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 151,114
+bouton « A » ▾ @ 333,114
+icône ● @ 408,114
+bouton ■ « cette partie » @ 487,114
+bouton « 120  BPM » @ 73,186
+icône (flèches en boucle) « A en boucle mes. 2/4 » [désactivé] @ 252,186
+bouton « ? » @ 495,186
+bouton « Basse ronde Basse service » ⋮ @ 130,258
+icône ♪ « Son » @ 300,258
+bouton « Canal 2 Synthé » @ 421,258
+bouton « Effets » [coupé] @ 505,258
+image ← @ 10,259
+image → @ 529,259
+texte « Partie : A » @ 67,321
+dessin « Do1 » [coupé] @ 69,344
+dessin « Si0 » @ 69,350
+dessin « La#0 » @ 69,359
+dessin « La0 » @ 69,368
+dessin « Sol#0 » @ 69,377
+dessin « Sol0 » @ 69,386
+dessin « Fa#0 » @ 69,395
+dessin « Fa0 » @ 69,404
+dessin « Mi0 » @ 69,413
+dessin « Ré#0 » @ 69,422
+dessin « Ré0 » @ 69,431
+dessin « Do#0 » @ 69,440
+dessin « Do0 » @ 69,449
+dessin « Grille des notes : 23 notes » [coupé] @ 297,398
+texte « Force » @ 69,475
+texte « Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force. » @ 270,623
+titre « IMPORTER DES NOTES » @ 182,772
+texte « Chante, siffle ou joue une mélodie (ou choisis un enregistrement, ou un fichier MIDI) : ses notes remplacent celles du piano roll. Annuler les ramène. » @ 270,856
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 124,954
+icône ↷ « Rétablir » [désactivé] @ 175,954
+bouton ■ « le morceau » @ 243,954
+texte « 120 Tempo » @ 333,954
+icône (trois points reliés) « Partager » @ 406,954
+icône (boussole) « Guide 28 % » [état « replié »] @ 483,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

@@ -1,0 +1,5 @@
+launch
+rhythm/tab_Sons
+acid/tab_Sons
+dialogue:« Krok basu »
+dialogue:acid_sounds_name_dialog

@@ -1,0 +1,68 @@
+Écran 18 (588x1278)
+icône (dossier ouvert) ✓ « Mi primer ritmo Guardado » @ 144,42
+texte « Pro » @ 316,42
+bouton « A » ▾ @ 391,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batería 16 pads » [sélectionné] @ 77,183
+onglet « Acid 303 Bucle ácido » @ 235,183
+onglet « Voz Micro » @ 384,183
+onglet « Remix Separar » @ 508,183
+image → @ 577,184
+texte « Parte: A » @ 61,243
+titre « PASOS: SHAKER » @ 171,325
+bouton « ? » @ 278,325
+bouton « Todos los pads » @ 443,326
+bouton « 1 » [état « vacío »] @ 70,409
+bouton [état « golpe, fuerza 100 % »] @ 133,409
+bouton [état « vacío »] @ 197,410
+bouton [état « vacío »] @ 261,410
+bouton « 2 » [état « vacío »] @ 325,410
+bouton [état « golpe, fuerza 100 % »] @ 389,410
+bouton [état « vacío »] @ 453,410
+bouton [état « vacío »] @ 517,410
+bouton « 3 » [état « vacío »] @ 70,488
+bouton [état « golpe, fuerza 100 % »] @ 133,488
+bouton [état « vacío »] @ 197,489
+bouton [état « vacío »] @ 261,489
+bouton « 4 » [état « vacío »] @ 325,489
+bouton [état « golpe, fuerza 100 % »] @ 389,489
+bouton [état « vacío »] @ 453,489
+bouton [état « vacío »] @ 517,489
+bouton « Golpes » [sélectionné] @ 103,574
+bouton « Redobles » @ 242,574
+bouton « Pan » @ 365,574
+bouton « Tono » @ 466,574
+bouton « Fuerza » [coupé] @ 534,574
+texte « todo » @ 156,658
+texte « 1/2 » @ 231,658
+texte « 1/4 » @ 306,658
+texte « Rellenar » @ 79,658
+texte « ⇠ » @ 239,730
+texte « ⇢ » @ 314,730
+texte « Borrar » @ 397,730
+texte « Desplazamiento » @ 125,730
+texte « Toca una casilla para añadir un golpe, desliza el dedo para pintar varios. Mantén pulsado un golpe: fuerza y redobles (×2 a ×8). » @ 294,818
+texte « Duración » @ 86,907
+bouton « 1 compás » [sélectionné] @ 213,907
+bouton « 2 » @ 331,907
+bouton « 3 » @ 412,907
+bouton « 4 » @ 493,907
+bouton (boussole) « Guía  · Añade una melodía 23 % » ⌃ [état « plegado »] @ 294,990
+icône (dossier ouvert) « Canciones » @ 51,1062
+icône ↶ « Deshacer » @ 151,1062
+icône ↷ « Rehacer » [désactivé] @ 241,1062
+bouton ▶ « la canción » @ 334,1062
+texte « 100 Tempo » @ 433,1062
+icône (trois points reliés) « Compartir » @ 531,1062
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

@@ -1,0 +1,13 @@
+Écran 82 (540x1170)
+dessin @ 270,36
+texte « 「マイサウンド 1」の名前を変更 » [coupé] @ 270,128
+titre « リアル楽器 » @ 138,226
+texte « 1音ずつ収録。ダウンロードは1回だけ（Wi-Fi 推奨）。それまではシンセの音で鳴ります。 » @ 270,371
+bouton (touches de piano) « グランドピアノ ダウンロード：11 MB » @ 270,581
+icône ▶ @ 468,581
+bouton (touches de piano) « コンサートピアノ ダウンロード：16 MB » @ 270,777
+icône ▶ @ 468,777
+bouton (vagues) « ストリングス ダウンロード：9 MB » @ 270,973
+icône ▶ @ 468,973
+bouton (vagues) « ピチカート・ストリングス ダウンロード：2 MB » [coupé] @ 270,1123
+icône ▶ [coupé] @ 468,1150

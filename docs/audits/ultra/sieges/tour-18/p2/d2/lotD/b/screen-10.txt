@@ -1,0 +1,13 @@
+Écran 10 (1200x540)
+texte « Mach mir einen Track » @ 255,35
+icône ✕ @ 1098,48
+texte « Schritt 1: Wähl einen Stil » @ 193,69
+bouton « Ändern » @ 499,120
+texte « Dieser Song wird im Modus Pro sein. » @ 251,120
+bouton ✓ « Liquid DnB Bass Music · 174 BPM Sanfter, warmer Drum & Bass: derselbe schnelle Rhythmus, aber mit jazzigen E-Piano-Akkorden und einem runden Bass. Zur Orientierung: Netsky – Memory Lane (2010) » [coupé] @ 600,164
+bouton ✓ « Neurofunk Bass Music · 174 BPM Der dunkelste Drum & Bass, im Sci-Fi-Stil: Drums so trocken wie eine Maschine und ein Bass, der ohne Pause brüllt und sich windet. Zur Orientierung: Noisia – Stigma (2010) » @ 600,260
+icône ▶ @ 117,230
+bouton ✓ « Jungle Bass Music · 165 BPM Der Vorfahr von Drum & Bass, Mitte der 90er: sehr schnelle Drums, aus alten Funk-Platten geschnitten, über einem tiefen Bass aus dem Reggae. Zur Orientierung: M-Beat feat. General Levy – Incredible (1994) » @ 600,422
+icône ▶ @ 117,392
+bouton ✓ « Riddim Bass Music · 140 BPM Dubstep aufs Wesentliche reduziert: Ein Bass, der wie ein Roboter knurrt, wiederholt dieselbe kleine Phrase zwischen Pausen. Die Drums schlagen im halben Tempo: Sie fühlen sich doppelt so langsam an wie ihr Tempo. Zur Orientierung: Marshmello & Svdden Death – Sell Out (2019) » [coupé] @ 600,524
+icône ▶ [coupé] @ 117,532

@@ -1,0 +1,42 @@
+Écran 50 (616x1371)
+icône (dossier ouvert) ✓ « Jersey club تم الحفظ » @ 422,42
+bouton « محترف » @ 195,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône (flèches en boucle) « مقدمة تكرار المازورة 3/8 » ▾ @ 375,126
+bouton « 140  BPM » @ 543,126
+bouton (flèches en boucle) « تكرار » [état « متوقف »] @ 141,126
+bouton « ? » @ 45,126
+bouton ← « المزيد  · الإعدادات » @ 308,204
+titre « العرض » @ 528,300
+texte « وضع هذه الأغنية » @ 509,348
+bouton « بسيط: 5 تبويبات » @ 481,414
+bouton « محترف: كل الأدوات » [sélectionné] @ 277,414
+texte « تغيير طريقة العمل لا يغيّر شيئًا في أغانيك. » @ 428,478
+texte « اللغة » @ 557,525
+bouton « 🇸🇦   العربية » ⌄ @ 492,591
+texte « المظهر » @ 550,657
+bouton « استوديو (رمادي وبرتقالي) » [sélectionné] @ 447,723
+bouton « ليلي (أغمق) » @ 502,807
+bouton « مناسب لعمى الألوان » @ 472,891
+texte « حجم الواجهة » @ 524,957
+bouton « 85% » @ 525,1021
+bouton « 100% » [sélectionné] @ 414,1021
+bouton « 115% » @ 300,1021
+bouton « 130% » @ 186,1021
+bouton (boussole) « المرشد  · تغيير صوت 26 % » ⌃ [état « مطويّ »] @ 308,1079
+bouton ■ « الأغنية » @ 269,1153
+icône ↶ « تراجع » @ 464,1153
+icône ↷ « إعادة » [désactivé] @ 367,1153
+texte « 140 السرعة » @ 165,1153
+icône (trois points reliés) « مشاركة » @ 62,1153
+icône (dossier ouvert) « الأغاني » @ 568,1153
+onglet (ligne brisée et points) « البنية » @ 559,1251
+onglet (touches de piano) « الأصوات » @ 434,1251
+onglet (curseurs) « المكس » @ 309,1251
+onglet (neuf points) « المباشر » @ 183,1251
+onglet ⋮ « المزيد » [sélectionné] @ 57,1251
+texte « ●  REC » @ 228,1341
+texte « ✎  دوّن » @ 132,1341
+texte « ⋯ » @ 48,1341
+texte « وضع الملاحظات » @ 440,1341

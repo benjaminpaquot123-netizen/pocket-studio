@@ -1,0 +1,11 @@
+Écran 96 (616x1371)
+texte « Suona da… » @ 224,177
+icône ▶ « Tutto il brano, dall'inizio » @ 317,234
+texte « 1 · A » @ 317,306
+texte « 2 · C » @ 317,378
+texte « 3 · B » @ 317,450
+texte « 4 · D » @ 317,522
+texte « 5 · E » @ 317,594
+texte « 6 · F » @ 317,666
+texte « 7 · G » @ 317,738
+texte « 8 · H » @ 317,810

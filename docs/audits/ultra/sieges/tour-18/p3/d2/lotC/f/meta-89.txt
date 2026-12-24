@@ -1,0 +1,2 @@
+route=dialogue:workshop_delete_dialog
+nouvelle=0

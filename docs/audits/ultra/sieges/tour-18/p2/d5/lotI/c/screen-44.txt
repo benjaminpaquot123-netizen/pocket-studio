@@ -1,0 +1,98 @@
+Écran 44 (616x1371)
+icône ← @ 42,49
+titre « Briques » @ 126,13
+icône − @ 225,49
+texte « 120 Tempo » @ 300,49
+icône + @ 375,49
+texte « ■ Arrêté » @ 475,49
+texte « REC » @ 568,49
+bouton ▶ @ 123,62
+bouton « ? » @ 571,128
+texte « Touche ● pour enregistrer ta prise. » @ 308,206
+bouton « Lancer à 1 mesure » @ 123,299
+icône − @ 480,299
+icône + @ 568,299
+texte « Cases » @ 411,299
+texte « 8 » @ 524,299
+bouton « ? » @ 256,299
+texte « Batterie » @ 133,367
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 133,422
+texte « Acid 303 » @ 238,367
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 238,422
+texte « Synthé » @ 343,367
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 343,422
+texte « Voix · Bout 1 » @ 448,367
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 448,422
+texte « Batterie 1 » @ 553,367
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 553,422
+bouton « ? » @ 45,401
+bouton « A » @ 45,497
+dessin @ 133,497
+dessin « Acid 303 · A · vide » @ 238,497
+dessin @ 343,497
+dessin « Voix · Bout 1 · A · prêt » @ 448,497
+dessin « Batterie 1 · A · prêt » @ 553,497
+bouton « B » @ 45,563
+dessin @ 133,563
+dessin « Acid 303 · B · vide » @ 238,563
+dessin @ 343,563
+dessin « Voix · Bout 1 · B · vide » @ 448,563
+dessin « Batterie 1 · B · vide » @ 553,563
+bouton « C » @ 45,629
+dessin @ 133,629
+dessin « Acid 303 · C · vide » @ 238,629
+dessin @ 343,629
+dessin « Voix · Bout 1 · C · vide » @ 448,629
+dessin « Batterie 1 · C · vide » @ 553,629
+bouton « D » @ 45,695
+dessin @ 133,695
+dessin « Acid 303 · D · vide » @ 238,695
+dessin @ 343,695
+dessin « Voix · Bout 1 · D · vide » @ 448,695
+dessin « Batterie 1 · D · vide » @ 553,695
+bouton « E » @ 45,761
+dessin @ 133,761
+dessin « Acid 303 · E · vide » @ 238,761
+dessin @ 343,761
+dessin « Voix · Bout 1 · E · vide » @ 448,761
+dessin « Batterie 1 · E · vide » @ 553,761
+bouton « F » @ 45,827
+dessin @ 133,827
+dessin « Acid 303 · F · vide » @ 238,827
+dessin @ 343,827
+dessin « Voix · Bout 1 · F · vide » @ 448,827
+dessin « Batterie 1 · F · vide » @ 553,827
+bouton « G » @ 45,893
+dessin @ 133,893
+dessin « Acid 303 · G · vide » @ 238,893
+dessin @ 343,893
+dessin « Voix · Bout 1 · G · vide » @ 448,893
+dessin « Batterie 1 · G · vide » @ 553,893
+bouton « H » @ 45,959
+dessin @ 133,959
+dessin « Acid 303 · H · vide » @ 238,959
+dessin @ 343,959
+dessin « Voix · Bout 1 · H · vide » @ 448,959
+dessin « Batterie 1 · H · vide » @ 553,959
+bouton « ■ Tout » @ 45,1031
+bouton « ■ » @ 133,1031
+bouton « ■ » @ 238,1031
+bouton « ■ » @ 343,1031
+bouton « ■ » @ 448,1031
+bouton « ■ » @ 553,1031
+icône (quatre carrés) « Briques » [sélectionné] @ 64,1137
+icône (neuf points) « Pads » @ 150,1137
+icône (étincelles) « Effets » @ 236,1137
+icône ♪ « Notes » @ 322,1137
+icône (barres de son) « Acid 303 » @ 408,1137
+icône (quatre coins) @ 487,1137
+icône ⌃ @ 559,1137
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

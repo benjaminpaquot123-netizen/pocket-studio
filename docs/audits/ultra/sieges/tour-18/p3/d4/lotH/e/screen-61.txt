@@ -1,0 +1,53 @@
+Écran 61 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 8 sur 12 · Acid techno » @ 150,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+titre « LES NOTES » [coupé] @ 158,184
+bouton ▶ «   Avec le rythme » [coupé] @ 410,190
+bouton « 1 mesure » @ 209,252
+bouton « 2 mesures » [sélectionné] @ 366,252
+texte « Longueur » @ 86,252
+texte « Mesure 1 » @ 85,313
+bouton « La ⌒ » @ 70,379
+bouton « – » @ 133,379
+bouton « – » @ 197,380
+bouton « La » @ 261,380
+bouton « – » @ 325,380
+bouton « – » @ 389,380
+bouton « La » @ 453,380
+bouton « – » @ 517,380
+bouton « – » @ 70,474
+bouton « – » @ 133,474
+bouton « – » @ 197,475
+bouton « – » @ 261,475
+bouton « – » @ 325,475
+bouton « – » @ 389,475
+bouton « La » @ 453,475
+bouton « – » @ 517,475
+texte « Mesure 2 » @ 87,542
+bouton « La ⌒ » @ 70,608
+bouton « – » @ 133,608
+bouton « – » @ 197,609
+bouton « La » @ 261,609
+bouton « – » @ 325,609
+bouton « – » @ 389,609
+bouton « La » @ 453,609
+bouton « – » @ 517,609
+bouton « – » @ 70,703
+bouton « – » @ 133,703
+bouton « – » @ 197,704
+bouton « – » @ 261,704
+bouton « – » @ 325,704
+bouton « La » @ 389,704
+bouton « La# ⌒ » @ 453,704
+bouton « La ↑⌒ » @ 517,704
+texte « Touche un pas : la note suivante de la gamme (après la plus haute, un silence –). Appui long : accent (couleur pleine), puis slide ⌒, puis les deux. » @ 294,798
+bouton (étincelles) «   Génère-moi une ligne » @ 294,887
+texte « Densité » @ 266,950
+texte « 47 % » @ 518,950
+curseur [état « 47 % », à 47 %, poignée @ 281,1013] @ 294,1013
+bouton « Celle du style » @ 294,1097
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

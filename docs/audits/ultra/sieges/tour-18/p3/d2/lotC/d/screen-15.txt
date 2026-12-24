@@ -1,0 +1,4 @@
+Écran 15 (540x1170)
+texte « MIDI » @ 76,474
+texte « La langue des claviers et des contrôleurs : branche un clavier pour jouer les instruments de l'appli. » @ 270,567
+texte « Compris » @ 441,684

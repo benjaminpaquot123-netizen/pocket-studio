@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p2/d4/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p2/d4/lotH/e (seat e, lot H; lang hi, device phone, font 100, mode simple, options -, mission premier-morceau, budget 120 gestures).
+Profile (id t182-He): 29 ans, monte des vidéos ; curieux, jamais fait de musique, abandonne vite ; ne lit presque rien et touche ce qui brille. Création : Trouve une démo qui te plaît, fais-en ton morceau, change deux choses dedans et donne-lui un nom à toi. Fonctions : ACC-011 = Aller aux démos + écouter une démo sans l'ouvrir ; ACC-030 = Ouvrir une démo comme un nouveau morceau à soi ; ACC-048 = Écouter tout le morceau, ou l'arrêter ; ACC-036 = Renommer un morceau + renommer le morceau ouvert, sans quitter l'écran ; ACC-034 = Ouvrir un autre morceau + ouvrir la liste de mes projets ; ACC-052 = Annuler le dernier geste. Act as this person (habits, patience, vocabulary).
+Mission premier-morceau; its 3 goals (ids, the bench checks them): son (un son joue), partie (une 2e partie existe), partage (un fichier est partagé).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P003 | « Écouter une démo : un morceau déjà prêt, pour découvrir ce qu'on peut faire. » puis « Ta démo est prête. Écoute-la en entier, puis va voir dans Mon morceau comment elle est construite : tu peux tout changer. »
+  - id=P011 | « Continuer » + « Sauvegardé il y a … »
+Your report docs/audits/ultra/sieges/tour-18/p2/d4/lotH/e/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

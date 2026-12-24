@@ -1,0 +1,560 @@
+#0 SIEGE lang=nl device=phone font=100 mode=pro theme=Colorblind fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.2 simule_s=2.4 jvm_s=18.8 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 4c0f1a785b | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 4.07:1 (needs 4.5:1, 13 sp)
+#1 LAYOUT CONTRAST « ✎ » 4.17:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 499
+#1 DOIGT launch_new « Nieuw nummer »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE 0d823460f3 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 537
+#2 DOIGT starter_wizard « Maak een nummer voor me »
+#3 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 152833d2c4 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 912
+#3 DOIGT mode_card_pro « Pro »
+#4 ROUTE dialogue:wizard | MODE pro | EMPREINTE bb9a548d35 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#4 LAYOUT CONTRAST « Verwijderen » 3.84:1 (needs 4.5:1, 14 sp)
+#4 LAYOUT CONTRAST « Verwijderen » 4.02:1 (needs 4.5:1, 14 sp)
+#4 LAYOUT CONTRAST « Verwijderen » 4.09:1 (needs 4.5:1, 14 sp)
+#4 > touche 294 603
+#4 DOIGT wizard_family_Hip-hop « Hiphop »
+#5 ROUTE dialogue:wizard | MODE pro | EMPREINTE cb1bdb0ad7 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CUT « De rap van nu, ontstaan in Atlanta: een 808 die alles laat trillen, razendsnel rollende hi-hats, een zware clap en een melodie die rondgaat. » ellipsized (« … »)
+#5 LAYOUT CUT « De donkere kant van trap, van Londen tot Parijs: een glijdende 808, een verschoven snare en huppelende hi-hats. » ellipsized (« … »)
+#5 LAYOUT CUT « Het geluid van driftvideo's: een cowbellmelodie die rondgaat, een vervormde 808 die gromt en drums die hard knallen. » ellipsized (« … »)
+#5 LAYOUT CUT « Old-school rap uit New York: een jazzpianoloop, een ronde kick, een knallende snare en een swingende groove. » ellipsized (« … »)
+#5 > touche 294 1056
+#5 DOIGT wizard_style_phonk « Phonk »
+#6 ROUTE dialogue:wizard | MODE pro | EMPREINTE 62fa1c5235 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CONTRAST « Phonk » 4.22:1 (needs 4.5:1, 16 sp)
+#6 > touche 322 1167
+#6 DOIGT wizard_style_play_phonk «  Maken en luisteren »
+#7 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 723b308fce | project=p-a4588f90 no tuto
+#7 SON Son : le morceau joue (partie « A »).
+#7 LAYOUT TARGET « Geluid van Drums Geluid van Drums uit aan » 40 x 22 dp (touch 48 x 48)
+#7 LAYOUT TARGET « Spoor Drums solo uit » 40 x 22 dp (touch 48 x 48)
+#7 LAYOUT TARGET « Geluid van Orgel Geluid van Orgel uit aan » 40 x 22 dp (touch 48 x 48)
+#7 LAYOUT TARGET « Spoor Orgel solo uit » 40 x 22 dp (touch 48 x 48)
+#7 LAYOUT TARGET « Geluid van Lead Geluid van Lead uit aan » 40 x 22 dp (touch 48 x 48)
+#7 LAYOUT TARGET « Spoor Lead solo uit » 40 x 22 dp (touch 48 x 48)
+#7 > touche 174 1158
+#7 DOIGT tab_Sons « Klanken »
+#8 ROUTE tab_Sons | MODE pro | EMPREINTE 984a77aa30 | project=p-a4588f90 no tuto
+#8 SON Son : le morceau joue (partie « A »).
+#8 LAYOUT CUT «  · De kick: klank, patroon, waar hij speelt » ellipsized (« … »)
+#8 > touche 294 1158
+#8 DOIGT tab_Mix « Mix »
+#9 ROUTE console/tab_Mix | MODE pro | EMPREINTE c5162f44fc | project=p-a4588f90 no tuto
+#9 SON Son : le morceau joue (partie « A »).
+#9 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#9 LAYOUT CONTRAST « +0,0 » 4.09:1 (needs 4.5:1, 12 sp)
+#9 LAYOUT CONTRAST « 3 » 4.05:1 (needs 4.5:1, 12 sp)
+#9 LAYOUT CONTRAST « 7 » 4.05:1 (needs 4.5:1, 12 sp)
+#9 LAYOUT CONTRAST « 6 » 4.05:1 (needs 4.5:1, 12 sp)
+#9 LAYOUT CONTRAST « 4 » 4.05:1 (needs 4.5:1, 12 sp)
+#9 LAYOUT CONTRAST « Verdubbeling » 1.31:1 (needs 4.5:1, 13 sp)
+#9 > touche 185 604
+#9 DOIGT strip_fx_2 « 7 »
+#10 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 81837961b6 | project=p-a4588f90 no tuto
+#10 SON Son : le morceau joue (partie « A »).
+#10 LAYOUT OVERLAP « Orgel » over the touchable « Paneel sluiten » (57 x 28 dp)
+#10 LAYOUT OVERLAP « Sluiten » over the touchable « Paneel sluiten » (48 x 20 dp)
+#10 LAYOUT OVERLAP « Stil » over the touchable « Paneel sluiten » (22 x 20 dp)
+#10 LAYOUT OVERLAP « Solo » over the touchable « Paneel sluiten » (31 x 20 dp)
+#10 LAYOUT OVERLAP « Volume » over the touchable « Paneel sluiten » (57 x 24 dp)
+#10 LAYOUT OVERLAP « +0,0 dB » over the touchable « Paneel sluiten » (54 x 17 dp)
+#10 LAYOUT OVERLAP « Pan » over the touchable « Paneel sluiten » (28 x 24 dp)
+#10 LAYOUT OVERLAP « ? » over the touchable « Paneel sluiten » (7 x 15 dp)
+#10 LAYOUT OVERLAP « Midden » over the touchable « Paneel sluiten » (51 x 17 dp)
+#10 LAYOUT OVERLAP «  Wat beweegt (2) » over the touchable « Paneel sluiten » (91 x 40 dp)
+#10 LAYOUT OVERLAP «  Curven » over the touchable « Paneel sluiten » (53 x 20 dp)
+#10 LAYOUT OVERLAP « Effecten » over the touchable « Paneel sluiten » (56 x 20 dp)
+#10 LAYOUT OVERLAP « Effecten actief: 7 van 8 » over the touchable « Paneel sluiten » (155 x 20 dp)
+#10 LAYOUT OVERLAP « 1. Auto-pan » over the touchable « Paneel sluiten » (79 x 20 dp)
+#10 LAYOUT OVERLAP « Speelt in: » over the touchable « Paneel sluiten » (56 x 18 dp)
+#10 LAYOUT OVERLAP « Alles » over the touchable « Paneel sluiten » (34 x 20 dp)
+#10 LAYOUT OVERLAP « A · Intro » over the touchable « Paneel sluiten » (53 x 20 dp)
+#10 LAYOUT OVERLAP « B · Couplet » over the touchable « Paneel sluiten » (74 x 20 dp)
+#10 LAYOUT OVERLAP « 2. Chorus » over the touchable « Paneel sluiten » (67 x 20 dp)
+#10 LAYOUT OVERLAP « 3. Filter » over the touchable « Paneel sluiten » (51 x 20 dp)
+#10 LAYOUT OVERLAP « 4. Zachte clipper » over the touchable « Paneel sluiten » (115 x 20 dp)
+#10 LAYOUT CONTRAST « Sluiten » 4.22:1 (needs 4.5:1, 14 sp)
+#10 LAYOUT CONTRAST « +0,0 dB » 4.22:1 (needs 4.5:1, 14 sp)
+#10 LAYOUT CONTRAST « Midden » 4.22:1 (needs 4.5:1, 14 sp)
+#10 LAYOUT CONTRAST « Effecten actief: 7 van 8 » 4.22:1 (needs 4.5:1, 14 sp)
+#10 > glisse 30 1100 30 300
+#10 DOIGT rien
+#11 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 5faf09ffe7 | project=p-a4588f90 no tuto
+#11 SON Son : le morceau joue (partie « A »).
+#11 LAYOUT OVERLAP « 5. Pingpong-echo » over the touchable « Paneel sluiten » (123 x 20 dp)
+#11 LAYOUT OVERLAP « 6. Parametrische EQ » over the touchable « Paneel sluiten » (139 x 20 dp)
+#11 LAYOUT OVERLAP « 7. Verbreder » over the touchable « Paneel sluiten » (82 x 20 dp)
+#11 LAYOUT OVERLAP « Een effect kan in maar een paar delen spelen: tik op hun letters. » over the touchable « Paneel sluiten » (339 x 36 dp)
+#11 > glisse 30 1100 30 300
+#11 DOIGT fx_chip_2_6 « 7. Verbreder »
+#12 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 9da02faa03 | project=p-a4588f90 no tuto
+#12 SON Son : le morceau joue (partie « A »).
+#12 LAYOUT OVERLAP «   Effect toevoegen » over the touchable « Paneel sluiten » (121 x 20 dp)
+#12 LAYOUT OVERLAP « Ook ingesteld op dit geluid: » over the touchable « Paneel sluiten » (187 x 20 dp)
+#12 LAYOUT OVERLAP « Gedeelde galm » over the touchable « Paneel sluiten » (99 x 20 dp)
+#12 LAYOUT OVERLAP « 10% » over the touchable « Paneel sluiten » (33 x 17 dp)
+#12 LAYOUT OVERLAP « Kant-en-klare sferen » over the touchable « Paneel sluiten » (142 x 20 dp)
+#12 LAYOUT OVERLAP « Voor: Orgel » over the touchable « Paneel sluiten » (77 x 20 dp)
+#12 LAYOUT OVERLAP « Favorieten » over the touchable « Paneel sluiten » (71 x 20 dp)
+#12 LAYOUT OVERLAP « Sfeer » over the touchable « Paneel sluiten » (36 x 20 dp)
+#12 LAYOUT OVERLAP « Kleur » over the touchable « Paneel sluiten » (26 x 20 dp)
+#12 LAYOUT OVERLAP « Stijl: » over the touchable « Paneel sluiten » (26 x 18 dp)
+#12 LAYOUT OVERLAP « Acid » over the touchable « Paneel sluiten » (31 x 20 dp)
+#12 LAYOUT OVERLAP « Techno » over the touchable « Paneel sluiten » (51 x 20 dp)
+#12 LAYOUT OVERLAP « DnB » over the touchable « Paneel sluiten » (28 x 20 dp)
+#12 LAYOUT OVERLAP « Dubstep » over the touchable « Paneel sluiten » (57 x 20 dp)
+#12 LAYOUT OVERLAP « Kleine kamer » over the touchable « Paneel sluiten » (89 x 20 dp)
+#12 LAYOUT OVERLAP « Warm vinyl » over the touchable « Paneel sluiten » (76 x 20 dp)
+#12 LAYOUT OVERLAP « Lo-Fi Tape » over the touchable « Paneel sluiten » (73 x 20 dp)
+#12 LAYOUT OVERLAP « Breed en levendig » over the touchable « Paneel sluiten » (121 x 20 dp)
+#12 LAYOUT OVERLAP « Diepe dub » over the touchable « Paneel sluiten » (69 x 20 dp)
+#12 LAYOUT OVERLAP « Geen effect » over the touchable « Paneel sluiten » (78 x 20 dp)
+#12 LAYOUT OVERLAP « Tik op een sfeer om hem te proberen: je kunt altijd terug met Ongedaan maken. » over the touchable « Paneel sluiten » (338 x 36 dp)
+#12 LAYOUT OVERLAP « Houd je vinger op een sfeer om hem te horen; laat los en je geluid komt terug. » over the touchable « Paneel sluiten » (356 x 17 dp)
+#12 LAYOUT CONTRAST « Ook ingesteld op dit geluid: » 4.22:1 (needs 4.5:1, 14 sp)
+#12 LAYOUT CONTRAST « 10% » 4.22:1 (needs 4.5:1, 14 sp)
+#12 LAYOUT CONTRAST « Kant-en-klare sferen » 4.22:1 (needs 4.5:1, 14 sp)
+#12 > appui-long 341 1066
+#12 DOIGT fx_preset_dub_deep « Diepe dub »
+#13 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 9da02faa03 | project=p-a4588f90 no tuto
+#13 SON Son : le morceau joue (partie « A »).
+#13 > touche 440 826
+#13 DOIGT fx_category_Ambiance « Sfeer »
+#14 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 8e607266bf | project=p-a4588f90 no tuto
+#14 SON Son : le morceau joue (partie « C »).
+#14 LAYOUT OVERLAP « Onder water » over the touchable « Paneel sluiten » (84 x 20 dp)
+#14 LAYOUT OVERLAP « Grote kathedraal » over the touchable « Paneel sluiten » (113 x 20 dp)
+#14 LAYOUT OVERLAP « Ver weg » over the touchable « Paneel sluiten » (55 x 20 dp)
+#14 LAYOUT OVERLAP « Ruimte » over the touchable « Paneel sluiten » (48 x 20 dp)
+#14 LAYOUT OVERLAP « Dub-echo » over the touchable « Paneel sluiten » (68 x 20 dp)
+#14 LAYOUT OVERLAP « Pingpong-pluck » over the touchable « Paneel sluiten » (111 x 20 dp)
+#14 LAYOUT OVERLAP « Heldere stem » over the touchable « Paneel sluiten » (90 x 20 dp)
+#14 LAYOUT OVERLAP « Rapstem » over the touchable « Paneel sluiten » (60 x 20 dp)
+#14 LAYOUT OVERLAP « Tik op een sfeer om hem te proberen: je kunt altijd terug met Ongedaan maken. » over the touchable « Paneel sluiten » (338 x 13 dp)
+#14 > touche 282 1066
+#14 DOIGT fx_preset_far_away « Ver weg »
+#15 ROUTE dialogue:fx_overwrite | MODE pro | EMPREINTE 939f2e175f | project=p-a4588f90 no tuto
+#15 SON Son : le morceau joue (partie « C »).
+#15 LAYOUT CONTRAST « Annuleren » 3.36:1 (needs 4.5:1, 14 sp)
+#15 LAYOUT CONTRAST « Vervangen » 3.86:1 (needs 4.5:1, 14 sp)
+#15 > touche 478 723
+#15 DOIGT fx_overwrite_ok « Vervangen »
+#16 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 5edb86b925 | project=p-a4588f90 no tuto
+#16 SON Son : le morceau joue (partie « C »).
+#16 LAYOUT OVERLAP « Het geluid gaat ver weg: minder lage en hoge tonen, veel echo. » over the touchable « Paneel sluiten » (276 x 36 dp)
+#16 LAYOUT OVERLAP « Houd je vinger op een sfeer om hem te horen; laat los en je geluid komt terug. » over the touchable « Paneel sluiten » (356 x 36 dp)
+#16 LAYOUT OVERLAP « XY-pad, op-neer: » over the touchable « Paneel sluiten » (105 x 18 dp)
+#16 LAYOUT OVERLAP « Vuil » over the touchable « Paneel sluiten » (27 x 20 dp)
+#16 LAYOUT OVERLAP « Beweging » over the touchable « Paneel sluiten » (68 x 20 dp)
+#16 LAYOUT OVERLAP « ↑ Ver weg » over the touchable « Paneel sluiten » (68 x 16 dp)
+#16 LAYOUT OVERLAP « ← Donker » over the touchable « Paneel sluiten » (61 x 16 dp)
+#16 LAYOUT OVERLAP « ↓ Droog » over the touchable « Paneel sluiten » (53 x 16 dp)
+#16 LAYOUT OVERLAP « Helder → » over the touchable « Paneel sluiten » (58 x 16 dp)
+#16 LAYOUT OVERLAP « Schuif met je vinger om het geluid live te vervormen. Twee keer tikken: terug naar het begingeluid. » over the touchable « Paneel sluiten » (355 x 36 dp)
+#16 LAYOUT OVERLAP « Kleur » over the touchable « Paneel sluiten » (31 x 24 dp)
+#16 LAYOUT OVERLAP « Donker 16% » over the touchable « Paneel sluiten » (49 x 14 dp)
+#16 LAYOUT OVERLAP « Vuil » over the touchable « Paneel sluiten » (23 x 24 dp)
+#16 LAYOUT OVERLAP « 0 » over the touchable « Paneel sluiten » (7 x 14 dp)
+#16 LAYOUT OVERLAP « Beweging » over the touchable « Paneel sluiten » (58 x 24 dp)
+#16 LAYOUT OVERLAP « Ruimte » over the touchable « Paneel sluiten » (41 x 24 dp)
+#16 LAYOUT OVERLAP « 75% » over the touchable « Paneel sluiten » (22 x 14 dp)
+#16 LAYOUT OVERLAP « Gedeelde galm en echo » over the touchable « Paneel sluiten » (159 x 20 dp)
+#16 LAYOUT OVERLAP « galm-send » over the touchable « Paneel sluiten » (71 x 20 dp)
+#16 LAYOUT OVERLAP « 0% » over the touchable « Paneel sluiten » (23 x 17 dp)
+#16 LAYOUT OVERLAP « echo-send » over the touchable « Paneel sluiten » (71 x 20 dp)
+#16 LAYOUT CONTRAST « Donker 16% » 4.22:1 (needs 4.5:1, 12 sp)
+#16 LAYOUT CONTRAST « 0 » 4.22:1 (needs 4.5:1, 12 sp)
+#16 LAYOUT CONTRAST « 75% » 4.22:1 (needs 4.5:1, 12 sp)
+#16 LAYOUT CONTRAST « Gedeelde galm en echo » 4.22:1 (needs 4.5:1, 14 sp)
+#16 LAYOUT CONTRAST « 0% » 4.22:1 (needs 4.5:1, 14 sp)
+#16 > touche 528 266
+#16 DOIGT fx_favourite
+#17 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 147e3b5a75 | project=p-a4588f90 no tuto
+#17 SON Son : le morceau joue (partie « C »).
+#17 > touche 328 471
+#17 DOIGT xy_axis_2 « Beweging »
+#18 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 17e66fed53 | project=p-a4588f90 no tuto
+#18 SON Son : le morceau joue (partie « C »).
+#18 LAYOUT OVERLAP « ↑ Golvend » over the touchable « Paneel sluiten » (69 x 16 dp)
+#18 LAYOUT OVERLAP « ↓ Statisch » over the touchable « Paneel sluiten » (69 x 16 dp)
+#18 > glisse 250 780 400 600
+#18 DOIGT rien
+#19 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE aa7de385fc | project=p-a4588f90 no tuto
+#19 SON Son : le morceau joue (partie « C »).
+#19 LAYOUT OVERLAP « Helder 39% » over the touchable « Paneel sluiten » (45 x 14 dp)
+#19 LAYOUT OVERLAP « 76% » over the touchable « Paneel sluiten » (22 x 14 dp)
+#19 LAYOUT CONTRAST « Helder 39% » 4.22:1 (needs 4.5:1, 12 sp)
+#19 LAYOUT CONTRAST « 76% » 4.22:1 (needs 4.5:1, 12 sp)
+#19 > tape 294 660 2 150
+#19 DOIGT rien
+#20 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE c7d7cbab43 | project=p-a4588f90 no tuto
+#20 SON Son : le morceau joue (partie « C »).
+#20 LAYOUT OVERLAP « Neutraal » over the touchable « Paneel sluiten » (24 x 14 dp)
+#20 LAYOUT CONTRAST « Neutraal » 4.22:1 (needs 4.5:1, 12 sp)
+#20 > glisse 227 927 227 847
+#20 DOIGT dans:macro_2_1 « Vuil »
+#21 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 47154423fb | project=p-a4588f90 no tuto
+#21 SON Son : le morceau joue (partie « C »).
+#21 LAYOUT OVERLAP « 23% » over the touchable « Paneel sluiten » (22 x 14 dp)
+#21 LAYOUT CONTRAST « 23% » 4.22:1 (needs 4.5:1, 12 sp)
+#21 > tape 227 927 2 150
+#21 DOIGT dans:macro_2_1 « Vuil »
+#22 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE e03a4af19b | project=p-a4588f90 no tuto
+#22 SON Son : le morceau joue (partie « E »).
+#22 > glisse 92 927 92 997
+#22 DOIGT dans:macro_2_0 « Kleur »
+#23 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 2f69155505 | project=p-a4588f90 no tuto
+#23 SON Son : le morceau joue (partie « E »).
+#23 LAYOUT OVERLAP « Donker 39% » over the touchable « Paneel sluiten » (49 x 14 dp)
+#23 LAYOUT CONTRAST « Donker 39% » 4.22:1 (needs 4.5:1, 12 sp)
+#23 > glisse 15 400 15 900
+#23 DOIGT rien
+#24 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE d142700a11 | project=p-a4588f90 no tuto
+#24 SON Son : le morceau joue (partie « E »).
+#24 LAYOUT OVERLAP « ★ Ver weg » over the touchable « Paneel sluiten » (73 x 20 dp)
+#24 > touche 288 286
+#24 DOIGT fx_category_favourites « Favorieten »
+#25 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 73add04428 | project=p-a4588f90 no tuto
+#25 SON Son : le morceau joue (partie « E »).
+#25 > glisse 540 370 60 370
+#25 DOIGT fx_genre_dubstep « Dubstep »
+#26 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 4dbfb548c7 | project=p-a4588f90 no tuto
+#26 SON Son : le morceau joue (partie « E »).
+#26 LAYOUT OVERLAP « Techno » over the touchable « Paneel sluiten » (24 x 20 dp)
+#26 LAYOUT OVERLAP « House » over the touchable « Paneel sluiten » (44 x 20 dp)
+#26 LAYOUT OVERLAP « Lo-fi » over the touchable « Paneel sluiten » (33 x 20 dp)
+#26 LAYOUT CONTRAST « Techno » 3.85:1 (needs 4.5:1, 14 sp)
+#26 > touche 509 108
+#26 DOIGT strip_sheet_close « Sluiten »
+#27 ROUTE console/tab_Mix | MODE pro | EMPREINTE c59785139c | project=p-a4588f90 no tuto
+#27 SON Son : le morceau joue (partie « E »).
+#27 > touche 306 604
+#27 DOIGT strip_fx_5 « 6 »
+#28 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 6a1b6bad27 | project=p-a4588f90 no tuto
+#28 SON Son : le morceau joue (partie « E »).
+#28 LAYOUT OVERLAP « Lead » over the touchable « Paneel sluiten » (52 x 28 dp)
+#28 LAYOUT OVERLAP « Rechts 12% » over the touchable « Paneel sluiten » (83 x 17 dp)
+#28 LAYOUT OVERLAP «  Wat beweegt (1) » over the touchable « Paneel sluiten » (91 x 40 dp)
+#28 LAYOUT OVERLAP « Effecten actief: 5 van 8 » over the touchable « Paneel sluiten » (156 x 20 dp)
+#28 LAYOUT OVERLAP « 1. Chorus » over the touchable « Paneel sluiten » (64 x 20 dp)
+#28 LAYOUT OVERLAP « 2. Zachte clipper » over the touchable « Paneel sluiten » (115 x 20 dp)
+#28 LAYOUT OVERLAP « 3. Pingpong-echo » over the touchable « Paneel sluiten » (123 x 20 dp)
+#28 LAYOUT OVERLAP « Speelt in: » over the touchable « Paneel sluiten » (56 x 12 dp)
+#28 LAYOUT OVERLAP « Alles » over the touchable « Paneel sluiten » (34 x 13 dp)
+#28 LAYOUT OVERLAP « A · Intro » over the touchable « Paneel sluiten » (53 x 13 dp)
+#28 LAYOUT OVERLAP « B · Couplet » over the touchable « Paneel sluiten » (74 x 13 dp)
+#28 LAYOUT CONTRAST « Rechts 12% » 4.22:1 (needs 4.5:1, 14 sp)
+#28 LAYOUT CONTRAST « Effecten actief: 5 van 8 » 4.22:1 (needs 4.5:1, 14 sp)
+#28 > glisse 15 1200 15 100
+#28 DOIGT rien
+#29 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 4ac2010e20 | project=p-a4588f90 no tuto
+#29 SON Son : le morceau joue (partie « B »).
+#29 LAYOUT OVERLAP « 4. Parametrische EQ » over the touchable « Paneel sluiten » (139 x 20 dp)
+#29 LAYOUT OVERLAP « 5. Verbreder » over the touchable « Paneel sluiten » (84 x 20 dp)
+#29 LAYOUT OVERLAP « 30% » over the touchable « Paneel sluiten » (33 x 17 dp)
+#29 LAYOUT OVERLAP « Gedeelde echo » over the touchable « Paneel sluiten » (100 x 20 dp)
+#29 LAYOUT OVERLAP « 25% » over the touchable « Paneel sluiten » (33 x 17 dp)
+#29 LAYOUT OVERLAP « Vuil » over the touchable « Paneel sluiten » (24 x 20 dp)
+#29 LAYOUT OVERLAP « 40% » over the touchable « Paneel sluiten » (33 x 17 dp)
+#29 LAYOUT OVERLAP « Voor: Lead » over the touchable « Paneel sluiten » (74 x 20 dp)
+#29 LAYOUT OVERLAP « Kleur » over the touchable « Paneel sluiten » (29 x 20 dp)
+#29 LAYOUT CONTRAST « 30% » 4.22:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST « 25% » 4.22:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST « 40% » 4.22:1 (needs 4.5:1, 14 sp)
+#29 > glisse 540 1218 60 1218
+#29 DOIGT fx_category_Couleur « Kleur »
+#30 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE d46913d728 | project=p-a4588f90 no tuto
+#30 SON Son : le morceau joue (partie « B »).
+#30 LAYOUT OVERLAP « Sfeer » over the touchable « Paneel sluiten » (17 x 20 dp)
+#30 LAYOUT OVERLAP « Kleur » over the touchable « Paneel sluiten » (36 x 20 dp)
+#30 LAYOUT OVERLAP « Ritme » over the touchable « Paneel sluiten » (39 x 20 dp)
+#30 LAYOUT CONTRAST « Sfeer » 2.57:1 (needs 4.5:1, 14 sp)
+#30 > touche 242 1218
+#30 DOIGT fx_category_Saleté « Vuil »
+#31 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 79184002e7 | project=p-a4588f90 no tuto
+#31 SON Son : le morceau joue (partie « B »).
+#31 > glisse 15 1100 15 300
+#31 DOIGT rien
+#32 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE a093d6beca | project=p-a4588f90 no tuto
+#32 SON Son : le morceau joue (partie « B »).
+#32 LAYOUT OVERLAP « Vervorming » over the touchable « Paneel sluiten » (80 x 20 dp)
+#32 LAYOUT OVERLAP « Krokant » over the touchable « Paneel sluiten » (54 x 20 dp)
+#32 LAYOUT OVERLAP « Robot » over the touchable « Paneel sluiten » (40 x 20 dp)
+#32 LAYOUT OVERLAP « 8-bit-game » over the touchable « Paneel sluiten » (77 x 20 dp)
+#32 LAYOUT OVERLAP « Schreeuwende lead » over the touchable « Paneel sluiten » (135 x 20 dp)
+#32 LAYOUT OVERLAP « Vette bas » over the touchable « Paneel sluiten » (63 x 20 dp)
+#32 LAYOUT OVERLAP « Gedreun » over the touchable « Paneel sluiten » (58 x 20 dp)
+#32 LAYOUT OVERLAP « Growl » over the touchable « Paneel sluiten » (41 x 20 dp)
+#32 > appui-long 323 670
+#32 DOIGT fx_preset_scream_lead « Schreeuwende lead »
+#33 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE a093d6beca | project=p-a4588f90 no tuto
+#33 SON Son : le morceau joue (partie « B »).
+#33 > touche 323 670
+#33 DOIGT fx_preset_scream_lead « Schreeuwende lead »
+#34 ROUTE dialogue:fx_overwrite | MODE pro | EMPREINTE 4ad86819ad | project=p-a4588f90 no tuto
+#34 SON Son : le morceau joue (partie « B »).
+#34 > touche 320 723
+#34 DOIGT fx_overwrite_cancel « Annuleren »
+#35 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE a093d6beca | project=p-a4588f90 no tuto
+#35 SON Son : le morceau joue (partie « B »).
+#35 > touche 241 514
+#35 DOIGT fx_genre_techno « Techno »
+#36 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 2d2e028134 | project=p-a4588f90 no tuto
+#36 SON Son : le morceau joue (partie « F »).
+#36 LAYOUT OVERLAP « Hakker » over the touchable « Paneel sluiten » (48 x 20 dp)
+#36 LAYOUT OVERLAP « Pomp » over the touchable « Paneel sluiten » (40 x 20 dp)
+#36 LAYOUT OVERLAP « Punch » over the touchable « Paneel sluiten » (44 x 20 dp)
+#36 > touche 92 742
+#36 DOIGT fx_preset_rumble « Gedreun »
+#37 ROUTE dialogue:fx_overwrite | MODE pro | EMPREINTE e686cf760d | project=p-a4588f90 no tuto
+#37 SON Son : le morceau joue (partie « F »).
+#37 > touche 478 723
+#37 DOIGT fx_overwrite_ok « Vervangen »
+#38 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 71ce1f96b1 | project=p-a4588f90 no tuto
+#38 SON Son : le morceau joue (partie « F »).
+#38 LAYOUT OVERLAP « Gedreun » over the touchable « Paneel sluiten » (58 x 13 dp)
+#38 LAYOUT OVERLAP « Geen effect » over the touchable « Paneel sluiten » (78 x 13 dp)
+#38 LAYOUT OVERLAP « Voor een tweede kick: alleen de lange galm, vervormd, in het laag gehouden en weggedrukt door de kick. Hij dreunt tussen de slagen. » over the touchable « Paneel sluiten » (287 x 54 dp)
+#38 > touche 509 108
+#38 DOIGT strip_sheet_close « Sluiten »
+#39 ROUTE console/tab_Mix | MODE pro | EMPREINTE f45ff3bf53 | project=p-a4588f90 no tuto
+#39 SON Son : le morceau joue (partie « F »).
+#39 LAYOUT CONTRAST « 5 » 4.05:1 (needs 4.5:1, 12 sp)
+#39 > touche 144 1062
+#39 DOIGT thumb_undo « Ongedaan maken »
+#40 ROUTE console/tab_Mix | MODE pro | EMPREINTE 968adc3d54 | project=p-a4588f90 no tuto
+#40 SON Son : le morceau joue (partie « G »).
+#40 > touche 306 604
+#40 DOIGT strip_fx_5 « 6 »
+#41 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 1854a9f7fc | project=p-a4588f90 no tuto
+#41 SON Son : le morceau joue (partie « G »).
+#41 > glisse 15 1200 15 100
+#41 DOIGT rien
+#42 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 15303dda6d | project=p-a4588f90 no tuto
+#42 SON Son : le morceau joue (partie « G »).
+#42 > glisse 15 1100 15 300
+#42 DOIGT rien
+#43 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 596e5fa7e4 | project=p-a4588f90 no tuto
+#43 SON Son : le morceau joue (partie « H »).
+#43 LAYOUT OVERLAP « Droom » over the touchable « Paneel sluiten » (45 x 20 dp)
+#43 > touche 149 598
+#43 DOIGT fx_preset_scream_lead « Schreeuwende lead »
+#44 ROUTE dialogue:fx_overwrite | MODE pro | EMPREINTE c27c2d81a2 | project=p-a4588f90 no tuto
+#44 SON Son : le morceau joue (partie « H »).
+#44 > touche 478 723
+#44 DOIGT fx_overwrite_ok « Vervangen »
+#45 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE f498cced05 | project=p-a4588f90 no tuto
+#45 SON Son : le morceau joue (partie « H »).
+#45 LAYOUT OVERLAP « Verzadigd snijdt hij door de mix; een echo op de gepunteerde achtste volgt hem. » over the touchable « Paneel sluiten » (293 x 21 dp)
+#45 > touche 199 363
+#45 DOIGT xy_axis_1 « Vuil »
+#46 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE f6ada28236 | project=p-a4588f90 no tuto
+#46 SON Son : le morceau joue (partie « H »).
+#46 LAYOUT OVERLAP « ↑ Vies » over the touchable « Paneel sluiten » (44 x 16 dp)
+#46 LAYOUT OVERLAP « ↓ Schoon » over the touchable « Paneel sluiten » (64 x 16 dp)
+#46 > glisse 294 670 270 520
+#46 DOIGT rien
+#47 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 0495ffe0da | project=p-a4588f90 no tuto
+#47 SON Son : le morceau joue (partie « H »).
+#47 LAYOUT OVERLAP « Tik op een sfeer om hem te proberen: je kunt altijd terug met Ongedaan maken. » over the touchable « Paneel sluiten » (338 x 27 dp)
+#47 LAYOUT OVERLAP « Donker 9% » over the touchable « Paneel sluiten » (39 x 14 dp)
+#47 LAYOUT OVERLAP « 71% » over the touchable « Paneel sluiten » (22 x 14 dp)
+#47 LAYOUT CONTRAST « Donker 9% » 4.13:1 (needs 4.5:1, 12 sp)
+#47 LAYOUT CONTRAST « 71% » 4.22:1 (needs 4.5:1, 12 sp)
+#47 > touche 509 108
+#47 DOIGT strip_sheet_close « Sluiten »
+#48 ROUTE console/tab_Mix | MODE pro | EMPREINTE 6160d7e3f9 | project=p-a4588f90 no tuto
+#48 SON Son : le morceau joue (partie « H »).
+#48 > touche 426 604
+#48 DOIGT strip_fx_6 « 4 »
+#49 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE e447e3cbdb | project=p-a4588f90 no tuto
+#49 SON Son : le morceau joue (partie « H »).
+#49 LAYOUT OVERLAP « Tegenmelodie » over the touchable « Paneel sluiten » (151 x 28 dp)
+#49 LAYOUT OVERLAP « Links 15% » over the touchable « Paneel sluiten » (73 x 17 dp)
+#49 LAYOUT OVERLAP « Effecten actief: 4 van 8 » over the touchable « Paneel sluiten » (156 x 20 dp)
+#49 LAYOUT OVERLAP « 2. Pingpong-echo » over the touchable « Paneel sluiten » (124 x 20 dp)
+#49 LAYOUT OVERLAP « 3. Parametrische EQ » over the touchable « Paneel sluiten » (139 x 20 dp)
+#49 LAYOUT CONTRAST « Links 15% » 4.22:1 (needs 4.5:1, 14 sp)
+#49 LAYOUT CONTRAST « Effecten actief: 4 van 8 » 4.22:1 (needs 4.5:1, 14 sp)
+#49 > glisse 15 1250 15 50
+#49 DOIGT rien
+#50 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE c6e6323872 | project=p-a4588f90 no tuto
+#50 SON Son : le morceau joue (partie « H »).
+#50 LAYOUT OVERLAP « 4. Verbreder » over the touchable « Paneel sluiten » (84 x 17 dp)
+#50 LAYOUT OVERLAP « 20% » over the touchable « Paneel sluiten » (33 x 17 dp)
+#50 LAYOUT OVERLAP « Voor: Tegenmelodie » over the touchable « Paneel sluiten » (137 x 20 dp)
+#50 LAYOUT CONTRAST « 20% » 4.22:1 (needs 4.5:1, 14 sp)
+#50 > glisse 540 782 60 782
+#50 DOIGT fx_category_Ambiance « Sfeer »
+#51 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE f1ec9b4a25 | project=p-a4588f90 no tuto
+#51 SON Son : le morceau joue (partie « E »).
+#51 LAYOUT OVERLAP « Ritme » over the touchable « Paneel sluiten » (30 x 20 dp)
+#51 > touche 410 782
+#51 DOIGT fx_category_Mouvement « Beweging »
+#52 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 2f7c18aa08 | project=p-a4588f90 no tuto
+#52 SON Son : le morceau joue (partie « E »).
+#52 LAYOUT OVERLAP « Straaljager » over the touchable « Paneel sluiten » (74 x 20 dp)
+#52 LAYOUT OVERLAP « Golving » over the touchable « Paneel sluiten » (53 x 20 dp)
+#52 LAYOUT OVERLAP « Dubstep-wob » over the touchable « Paneel sluiten » (93 x 20 dp)
+#52 LAYOUT OVERLAP « DnB-reese » over the touchable « Paneel sluiten » (72 x 20 dp)
+#52 > touche 386 950
+#52 DOIGT fx_preset_wobble « Golving »
+#53 ROUTE dialogue:fx_overwrite | MODE pro | EMPREINTE 868fbdfd24 | project=p-a4588f90 no tuto
+#53 SON Son : le morceau joue (partie « E »).
+#53 > touche 478 723
+#53 DOIGT fx_overwrite_ok « Vervangen »
+#54 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE d1fed2416e | project=p-a4588f90 no tuto
+#54 SON Son : le morceau joue (partie « E »).
+#54 LAYOUT OVERLAP « Breed en levendig » over the touchable « Paneel sluiten » (121 x 7 dp)
+#54 LAYOUT OVERLAP « Dubstep-wob » over the touchable « Paneel sluiten » (93 x 7 dp)
+#54 LAYOUT OVERLAP « Het volume dat langzaam van links naar rechts ademt. » over the touchable « Paneel sluiten » (284 x 36 dp)
+#54 LAYOUT OVERLAP « echo-send » over the touchable « Paneel sluiten » (71 x 4 dp)
+#54 > touche 328 510
+#54 DOIGT xy_axis_2 « Beweging »
+#55 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 339a58bc4b | project=p-a4588f90 no tuto
+#55 SON Son : le morceau joue (partie « E »).
+#55 > glisse 200 800 380 660
+#55 DOIGT rien
+#56 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 7d38bde545 | project=p-a4588f90 no tuto
+#56 SON Son : le morceau joue (partie « E »).
+#56 LAYOUT OVERLAP « Het volume dat langzaam van links naar rechts ademt. » over the touchable « Paneel sluiten » (284 x 34 dp)
+#56 > glisse 200 672 380 532
+#56 DOIGT rien
+#57 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 0967a2a1ea | project=p-a4588f90 no tuto
+#57 SON Son : le morceau joue (partie « E »).
+#57 LAYOUT OVERLAP « Het volume dat langzaam van links naar rechts ademt. » over the touchable « Paneel sluiten » (284 x 21 dp)
+#57 LAYOUT CONTRAST « Het volume dat langzaam van links naar rechts ademt. » 2.85:1 (needs 4.5:1, 13 sp)
+#57 > glisse 294 672 380 532
+#57 DOIGT rien
+#58 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 889a67b70d | project=p-a4588f90 no tuto
+#58 SON Son : le morceau joue (partie « B »).
+#58 LAYOUT OVERLAP « Helder 32% » over the touchable « Paneel sluiten » (45 x 14 dp)
+#58 LAYOUT OVERLAP « 66% » over the touchable « Paneel sluiten » (22 x 14 dp)
+#58 LAYOUT CONTRAST « Helder 32% » 4.22:1 (needs 4.5:1, 12 sp)
+#58 LAYOUT CONTRAST « 66% » 4.22:1 (needs 4.5:1, 12 sp)
+#58 > touche 509 108
+#58 DOIGT strip_sheet_close « Sluiten »
+#59 ROUTE console/tab_Mix | MODE pro | EMPREINTE a8ede0fdc3 | project=p-a4588f90 no tuto
+#59 SON Son : le morceau joue (partie « B »).
+#59 > touche 546 469
+#59 DOIGT console_more_right « Andere sporen tonen »
+#60 ROUTE console/tab_Mix | MODE pro | EMPREINTE d09e13418b | project=p-a4588f90 no tuto
+#60 SON Son : le morceau joue (partie « B »).
+#60 LAYOUT CONTRAST « +0,0 » 3.20:1 (needs 4.5:1, 12 sp)
+#60 LAYOUT CONTRAST « 3 » 1.95:1 (needs 4.5:1, 12 sp)
+#60 LAYOUT CONTRAST « 1 » 4.05:1 (needs 4.5:1, 12 sp)
+#60 LAYOUT CONTRAST « 2 » 4.05:1 (needs 4.5:1, 12 sp)
+#60 > touche 246 604
+#60 DOIGT strip_fx_9 « 3 »
+#61 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 74a9efe399 | project=p-a4588f90 no tuto
+#61 SON Son : le morceau joue (partie « B »).
+#61 LAYOUT OVERLAP « Riser » over the touchable « Paneel sluiten » (54 x 28 dp)
+#61 LAYOUT OVERLAP « Effecten actief: 3 van 8 » over the touchable « Paneel sluiten » (156 x 20 dp)
+#61 LAYOUT OVERLAP « 1. Filter » over the touchable « Paneel sluiten » (49 x 20 dp)
+#61 LAYOUT CONTRAST « Effecten actief: 3 van 8 » 4.22:1 (needs 4.5:1, 14 sp)
+#61 > glisse 15 1250 15 250
+#61 DOIGT rien
+#62 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 04d8f4da85 | project=p-a4588f90 no tuto
+#62 SON Son : le morceau joue (partie « B »).
+#62 LAYOUT OVERLAP « Voor: Riser » over the touchable « Paneel sluiten » (76 x 20 dp)
+#62 LAYOUT OVERLAP « Kleur » over the touchable « Paneel sluiten » (27 x 20 dp)
+#62 > touche 275 1030
+#62 DOIGT fx_preset_none « Geen effect »
+#63 ROUTE dialogue:fx_overwrite | MODE pro | EMPREINTE 4ad86819ad | project=p-a4588f90 no tuto
+#63 SON Son : le morceau joue (partie « B »).
+#63 LAYOUT CONTRAST « Annuleren » 3.18:1 (needs 4.5:1, 14 sp)
+#63 LAYOUT CONTRAST « Vervangen » 3.45:1 (needs 4.5:1, 14 sp)
+#63 > touche 478 723
+#63 DOIGT fx_overwrite_ok « Vervangen »
+#64 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 2476651f98 | project=p-a4588f90 no tuto
+#64 SON Son : le morceau joue (partie « B »).
+#64 LAYOUT OVERLAP « Het geluid zoals het is: geen effecten meer, macro's in rust. » over the touchable « Paneel sluiten » (358 x 18 dp)
+#64 LAYOUT OVERLAP « Gedeelde galm en echo » over the touchable « Paneel sluiten » (159 x 11 dp)
+#64 > touche 103 406
+#64 DOIGT fx_preset_far_away « ★ Ver weg »
+#65 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE c66cc489f1 | project=p-a4588f90 no tuto
+#65 SON Son : le morceau joue (partie « B »).
+#65 LAYOUT OVERLAP « Ruimte » over the touchable « Paneel sluiten » (45 x 16 dp)
+#65 LAYOUT OVERLAP « 75% » over the touchable « Paneel sluiten » (33 x 15 dp)
+#65 LAYOUT CONTRAST « 75% » 4.22:1 (needs 4.5:1, 14 sp)
+#65 > touche 528 754
+#65 DOIGT fx_favourite
+#66 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 5e0e9f2620 | project=p-a4588f90 no tuto
+#66 SON Son : le morceau joue (partie « B »).
+#66 > touche 286 358
+#66 DOIGT fx_category_favourites « Favorieten »
+#67 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 4b7a82e1fd | project=p-a4588f90 no tuto
+#67 SON Son : le morceau joue (partie « B »).
+#67 LAYOUT OVERLAP « Nog geen favorieten: kies een sfeer en tik dan op ☆ om hem hier te bewaren. » over the touchable « Paneel sluiten » (335 x 36 dp)
+#67 LAYOUT OVERLAP « Schuif met je vinger om het geluid live te vervormen. Twee keer tikken: terug naar het begingeluid. » over the touchable « Paneel sluiten » (355 x 19 dp)
+#67 > touche 260 288
+#67 DOIGT help_Effectsfeer « Wat is ‘Effectsfeer’? »
+#67 AIDE help_Effectsfeer
+#68 ROUTE dialogue:« Effectsfeer » | MODE pro | EMPREINTE 491efe84fa | project=p-a4588f90 no tuto
+#68 SON Son : le morceau joue (partie « B »).
+#68 > touche 484 753
+#68 DOIGT #7912 « Begrepen »
+#69 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 4b7a82e1fd | project=p-a4588f90 no tuto
+#69 SON Son : le morceau joue (partie « B »).
+#69 > glisse 420 1150 500 1100
+#69 DOIGT rien
+#70 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 3333f7945b | project=p-a4588f90 no tuto
+#70 SON Son : le morceau joue (partie « B »).
+#70 > touche 420 1080
+#70 DOIGT rien
+#71 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 3333f7945b | project=p-a4588f90 no tuto
+#71 SON Son : le morceau joue (partie « B »).
+#71 > touche 213 773
+#71 DOIGT help_XY-pad « Wat is ‘XY-pad’? »
+#71 AIDE help_XY
+#72 ROUTE dialogue:« XY-pad » | MODE pro | EMPREINTE 34e49d48e5 | project=p-a4588f90 no tuto
+#72 SON Son : le morceau joue (partie « B »).
+#72 LAYOUT CONTRAST « Begrepen » 3.45:1 (needs 4.5:1, 14 sp)
+#72 > touche 484 723
+#72 DOIGT #7955 « Begrepen »
+#73 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 6ceb02752a | project=p-a4588f90 no tuto
+#73 SON Son : le morceau joue (partie « D »).
+#73 > touche 107 554
+#73 DOIGT fx_preset_none « Geen effect »
+#74 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 193aad15a5 | project=p-a4588f90 no tuto
+#74 SON Son : le morceau joue (partie « D »).
+#74 LAYOUT OVERLAP « Voor: Riser » over the touchable « Paneel sluiten » (76 x 17 dp)
+#74 LAYOUT OVERLAP « Favorieten » over the touchable « Paneel sluiten » (71 x 17 dp)
+#74 LAYOUT OVERLAP « Sfeer » over the touchable « Paneel sluiten » (36 x 17 dp)
+#74 LAYOUT OVERLAP « Kleur » over the touchable « Paneel sluiten » (27 x 17 dp)
+#74 LAYOUT OVERLAP « Gedeelde galm en echo » over the touchable « Paneel sluiten » (159 x 16 dp)
+#74 > glisse 15 1100 15 400
+#74 DOIGT rien
+#75 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 0acf1e36f1 | project=p-a4588f90 no tuto
+#75 SON Son : le morceau joue (partie « D »).
+#75 LAYOUT OVERLAP « Het geluid zoals het is: geen effecten meer, macro's in rust. » over the touchable « Paneel sluiten » (358 x 9 dp)
+#75 > touche 509 108
+#75 DOIGT strip_sheet_close « Sluiten »
+#76 ROUTE console/tab_Mix | MODE pro | EMPREINTE d0e107d5d2 | project=p-a4588f90 no tuto
+#76 SON Son : le morceau joue (partie « D »).
+#76 > touche 264 275
+#76 DOIGT strip_more_9 « Riser »
+#77 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE ae7fb15856 | project=p-a4588f90 no tuto
+#77 SON Son : le morceau joue (partie « D »).
+#77 LAYOUT OVERLAP «  Wat speelt » over the touchable « Paneel sluiten » (59 x 20 dp)
+#77 LAYOUT OVERLAP « Effecten actief: 0 van 8 » over the touchable « Paneel sluiten » (156 x 20 dp)
+#77 LAYOUT OVERLAP « Nog geen: voeg een effect toe, of tik op een kant-en-klare sfeer. » over the touchable « Paneel sluiten » (349 x 36 dp)
+#77 LAYOUT CONTRAST « Effecten actief: 0 van 8 » 4.22:1 (needs 4.5:1, 14 sp)
+#77 > retour
+#77 RETOUR
+#78 ROUTE console/tab_Mix | MODE pro | EMPREINTE e07a771f35 | project=p-a4588f90 no tuto
+#78 SON Son : le morceau joue (partie « D »).
+#78 > fin
+#78 BENCH-VERDICT ok where=seat.fin
+#78 FIN : fin

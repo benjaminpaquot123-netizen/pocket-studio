@@ -1,0 +1,19 @@
+Écran 4 (588x1278)
+texte « Zrób mi utwór » @ 135,35
+icône ✕ @ 546,48
+texte « Krok 1: wybierz styl » @ 113,69
+bouton « Zmień » @ 405,120
+texte « Ten utwór będzie w trybie Prosty. » @ 177,120
+texte « Wybierz styl: ustawię perkusję, a potem części utworu. Wszystko możesz później zmienić. Dotknij karty, żeby przeczytać opis, ▶, żeby posłuchać. » @ 294,210
+texte « • BPM: szybkość utworu, w uderzeniach na minutę. » @ 252,286
+bouton (lune) « Spokojnie (Chill, Lo-fi) style: 6 » ⌄ [état « zamknięte »] @ 294,360
+bouton (éclair) « Techno style: 10 » ⌄ [état « zamknięte »] @ 294,456
+bouton (disque) « House style: 9 » ⌄ [état « zamknięte »] @ 294,552
+bouton (enceinte) « Bass music style: 7 » ⌄ [état « zamknięte »] @ 294,648
+bouton (micro) « Hip-hop style: 7 » ⌃ [état « otwarte »] @ 294,744
+bouton ✓ « Trap Hip-hop · 140 BPM Dzisiejszy rap, narodzony w Atlancie: 808, które trzęsie, hi-haty toczące się bardzo szybko, ciężki clap i zapętlona melodia. Dla porównania: Travis Scott – FE!N (2023) » @ 294,873
+icône ▶ @ 57,843
+bouton ✓ « Drill Hip-hop · 142 BPM Mroczna strona trapu, od Londynu po Paryż: ślizgające się 808, werbel poza ćwierćnutą i podskakujące hi-haty. Dla porównania: Central Cee – Doja (2022) » @ 294,1035
+icône ▶ @ 57,1005
+bouton ✓ « Phonk Hip-hop · 130 BPM Brzmienie filmików z driftem: zapętlona melodia cowbella, przesterowane 808, które warczy, i mocno uderzająca perkusja. Dla porównania: Kordhell – Murder in My Mind (2022) » @ 294,1197
+icône ▶ @ 57,1167

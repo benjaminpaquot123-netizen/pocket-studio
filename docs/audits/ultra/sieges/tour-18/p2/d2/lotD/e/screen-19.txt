@@ -1,0 +1,49 @@
+Écran 19 (588x1278)
+icône (dossier ouvert) ✓ « Acid Techno » @ 176,42
+bouton « Pro » @ 382,42
+icône ● @ 457,42
+bouton ▶ « dieser Teil » @ 536,42
+bouton « 138 BPM » @ 46,123
+icône « Intro 2 Takt 1/96 » ▾ @ 181,123
+bouton (flèches en boucle) [état « aus »] @ 462,123
+bouton « ? » @ 543,123
+onglet « Timeline » [sélectionné] @ 94,201
+onglet « Teile » @ 232,201
+bouton » [sélectionné] @ 333,201
+bouton (flèches en boucle) @ 405,201
+icône (courbe) [sélectionné] @ 480,201
+icône (quatre coins) @ 552,201
+texte « Teile » @ 48,263
+texte « Takte » @ 52,303
+dessin @ 381,280
+icône (loupe +) @ 534,297
+icône (loupe −) @ 534,369
+icône (flèches vers les coins) @ 534,420
+texte « Drums » @ 71,345
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 56,388
+bouton (casque) [état « aus »] @ 125,388
+bouton (courbe) « Lautstärke » [coupé] @ 87,430
+dessin « Timeline: 19 Durchgänge · 10 verschiedene Teile, 2 Spuren » [coupé] @ 381,388
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 29 % » ⌄ [état « offen »] @ 294,497
+texte « KAPITEL 1 · SOUNDS UND PATTERNS » @ 294,584
+texte « Die Kick: Sound, Pattern, wo sie spielt » @ 294,660
+texte « Eine leicht verzerrte 909-Kick auf jedem Schlag, die ohne Pause hämmert. » @ 294,781
+texte « → » @ 61,882
+texte « Du bist dran: Hör dir diesen Klang allein an, dann entscheide. » [coupé] @ 163,912
+texte « ↓ Weiter unten » @ 146,996
+texte « ↓ Zur Auswahl » @ 441,996
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » [désactivé] @ 147,1062
+icône ↷ « Wiederholen » [désactivé] @ 246,1062
+bouton ■ « der Song » @ 342,1062
+texte « 138 Tempo » @ 438,1062
+icône (trois points reliés) « Teilen » @ 534,1062
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 340,1248
+texte « ✎  Notieren » @ 446,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 152,1248

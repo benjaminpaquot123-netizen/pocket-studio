@@ -1,0 +1,52 @@
+Écran 44 (588x1278)
+icône (dossier ouvert) ✓ « Trap Zapisano » @ 171,42
+bouton « Prosty » @ 384,42
+icône ● @ 471,42
+bouton ▶ « ta część » @ 543,42
+bouton « 140  Tempo » @ 83,114
+icône (flèches en boucle) « Refren w pętli takt 5/8 » ▾ @ 266,114
+bouton « ? » @ 543,114
+bouton « ▶ Część w pętli » @ 330,192
+texte « Miks » @ 57,193
+texte «  · Trap » @ 127,193
+bouton « ? » @ 180,192
+bouton « ? » @ 456,192
+bouton « ↺ Przywróć wszystko do normy » @ 207,273
+texte « Twoja kolej: podgłośnij to, co ma być słychać, przycisz to, co przeszkadza. Dotknij ▶, by posłuchać ścieżki osobno. » @ 297,378
+bouton « Perkusja ▸ » [état « zamknięte »] @ 84,486
+curseur [état « Normalnie », à 80 %, poignée @ 84,580] @ 84,663
+texte « Normalnie » @ 84,820
+bouton (haut-parleur et ondes) [coupé, allumé, état « wł. »] @ 55,849
+bouton ▶ [coupé] @ 109,849
+texte « Acid 303 » @ 216,486
+curseur [état « Normalnie », à 80 %, poignée @ 216,580] @ 216,663
+texte « Normalnie » @ 216,820
+bouton (haut-parleur et ondes) [coupé, allumé, état « wł. »] @ 190,849
+bouton ▶ [coupé] @ 241,849
+texte « Staby » @ 339,486
+curseur [état « Normalnie », à 80 %, poignée @ 339,580] @ 339,663
+texte « Normalnie » @ 339,820
+bouton (haut-parleur et ondes) [coupé, allumé, état « wł. »] @ 313,849
+bouton ▶ [coupé] @ 364,849
+texte « Lead » @ 462,486
+curseur [état « Normalnie », à 80 %, poignée @ 462,580] @ 462,663
+texte « Normalnie » @ 462,820
+bouton (haut-parleur et ondes) [coupé, allumé, état « wł. »] @ 436,849
+bouton ▶ [coupé] @ 487,849
+bouton › @ 546,732
+bouton « ↓ Niżej » @ 501,900
+bouton (boussole) « Przewodnik  · Zmień dźwięk 24 % » ⌃ [état « zwinięte »] @ 294,990
+icône ↶ « Cofnij » @ 72,1062
+image ↷ @ 180,1052
+bouton ■ « utwór » @ 288,1062
+texte « 140 Tempo » @ 402,1062
+icône ⋮ « Więcej » @ 516,1062
+onglet (lignes et note) « Mój utwór » @ 54,1158
+onglet (quatre carrés) « Rytm » @ 174,1158
+onglet (touches de piano) « Klawiatura » @ 294,1158
+onglet (curseurs) « Miks » [sélectionné] @ 414,1158
+onglet (trois points reliés) « Udostępnij » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Zanotuj » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Tryb uwag » @ 162,1248

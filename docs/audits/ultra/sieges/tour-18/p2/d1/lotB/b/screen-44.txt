@@ -1,0 +1,50 @@
+Écran 44 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 116 Tempo » @ 60,123
+bouton « ? » @ 495,123
+icône « Parte: A » ▾ @ 89,198
+image ▾ @ 0,0
+bouton « Tutti i pad » [coupé] @ 407,240
+texte « Rullante · Ancora 1 casella tratteggiata qui » @ 274,317
+bouton « 1 1 » [état « vuoto »] @ 67,408
+bouton « 2 » [état « vuoto »] @ 124,408
+bouton « 3 » [état « vuoto »] @ 182,408
+bouton « 4 » [état « vuoto »] @ 240,408
+bouton « 2 5 » [état « colpo, forza 100 % »] @ 298,408
+bouton « 6 » [état « vuoto »] @ 356,408
+bouton « 7 » [état « vuoto »] @ 414,408
+bouton « 8 » [état « vuoto »] @ 472,408
+bouton « 3 9 » [état « vuoto »] @ 67,479
+bouton « 10 » [état « vuoto »] @ 124,479
+bouton « 11 » [état « vuoto »] @ 182,479
+bouton « 12 » [état « vuoto »] @ 240,479
+bouton « 4 13 » [état « vuota, tratteggiata: toccala »] @ 298,479
+bouton « 14 » [état « vuoto »] @ 356,479
+bouton « 15 » [état « vuoto »] @ 414,479
+bouton « 16 » [état « vuoto »] @ 472,479
+texte « tutto » @ 172,560
+texte « 1/2 » @ 256,560
+texte « 1/4 » @ 331,560
+texte « Riempi » @ 83,560
+texte « Rullante e clap Capitolo 3/15 · Passo 1/2 · Facile » @ 182,726
+icône (liste) « Capitoli » @ 395,727
+icône ⌃ @ 483,727
+icône « Tocca a te: sul pad “Rullante”, tocca le caselle tratteggiate. Leggi » ⌃ @ 270,857
+icône ↶ « Annulla » @ 60,953
+image ↷ @ 165,940
+bouton ▶ « il brano » @ 274,953
+texte « 116 Tempo » @ 379,953
+icône ⋮ « Altro » @ 480,953
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+dessin @ 43,377
+texte « ●  REC » @ 304,1140
+texte « ✎  Annota » @ 404,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 134,1140

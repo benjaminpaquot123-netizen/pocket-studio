@@ -1,0 +1,47 @@
+Écran 20 (616x1371)
+icône (dossier ouvert) ✓ « Ma chanson préférée Tersimpan » @ 199,42
+texte « Pro » @ 425,42
+icône ● @ 497,42
+bouton ▶ « bagian ini » @ 570,42
+bouton « 120  BPM » @ 73,114
+icône « A birama 14/20 » ▾ @ 238,114
+bouton (flèches en boucle) « Loop » [état « mati »] @ 468,114
+bouton « ? » @ 571,114
+titre « 4 TREK DARI MA CHANSON PRÉFÉRÉE » [coupé] @ 261,153
+texte « Seluruh lagu lewat kanal mixer “Ma chanson préférée”, dengan efeknya. Di sini tiap trek punya volume, headphone (dengar sendiri) dan speaker (bisukan). » @ 308,215
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 484,295
+bouton (casque) [état « mati »] @ 547,295
+texte « Vokal » @ 257,295
+curseur [état « 97% », à 96 %, poignée @ 552,370] @ 308,370
+texte « Drum » @ 257,445
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 484,445
+bouton (casque) [état « mati »] @ 547,445
+curseur [état « 39% », à 38 %, poignée @ 248,520] @ 308,520
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 484,595
+bouton (casque) [état « mati »] @ 547,595
+texte « Bass » @ 257,595
+curseur [état « 80% », à 80 %, poignée @ 464,670] @ 308,670
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 484,745
+bouton (casque) [état « mati »] @ 547,745
+texte « Sisanya » @ 257,745
+curseur [état « 80% », à 80 %, poignée @ 464,820] @ 308,820
+image (courbe) @ 60,964
+texte « Kurva dan efek » @ 181,937
+texte « Belum ada yang bergerak: buka filter, naikkan volume… » @ 333,982
+bouton « Otomasi » [coupé] @ 308,1034
+bouton (boussole) « Panduan  · Taruh beat 5 % » ⌃ [état « diciutkan »] @ 308,1083
+icône (dossier ouvert) « Lagu » @ 48,1155
+icône ↶ « Urungkan » @ 152,1155
+icône ↷ « Ulangi » [désactivé] @ 250,1155
+bouton ■ « lagu » @ 348,1155
+texte « 120 Tempo » @ 451,1155
+icône (trois points reliés) « Bagikan » @ 555,1155
+onglet (ligne brisée et points) « Struktur » @ 56,1251
+onglet (touches de piano) « Suara » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Lainnya » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

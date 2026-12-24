@@ -1,0 +1,20 @@
+Écran 27 (540x1170)
+dessin @ 270,36
+texte « Ficha: Bajo » @ 121,96
+texte « Sonido, cuándo, qué efectos, cuántas veces, en otro sitio: todo sobre esta pista. » @ 207,174
+texte « Cerrar » @ 453,150
+titre « SONIDO » @ 123,288
+texte « Reese moderno » @ 123,364
+bouton ▶ « Escuchar sola » @ 351,364
+bouton « Cambiar el sonido » @ 207,458
+bouton « Capas (1/4 sonidos) » @ 219,539
+titre « CUÁNDO » @ 129,659
+texte « Suena en 49 partes de 50. » @ 224,709
+bouton « 14 Drop 2 » [coupé, allumé, sélectionné] @ 68,785
+bouton « 15 Drop 2 » [allumé, sélectionné] @ 136,785
+bouton « 16 Break » @ 226,785
+bouton « 17 Break » [allumé, sélectionné] @ 316,785
+bouton « 18 Break » [allumé, sélectionné] @ 406,785
+bouton « 19 Break » [coupé, allumé, sélectionné] @ 473,785
+texte « → 32 más » @ 430,858
+texte « El estilo recomienda: La estrella: un bajo gordo que gruñe, como en el dubstep. Golpea con el kick, se calla antes de la caja para dejar responder al hoover y luego se desliza hacia el agudo. Una pista “Sub” lo dobla una octava más abajo: el grave que se siente en el estómago. » @ 270,1029

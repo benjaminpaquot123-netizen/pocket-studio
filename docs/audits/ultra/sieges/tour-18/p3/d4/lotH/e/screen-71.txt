@@ -1,0 +1,47 @@
+Écran 71 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 12 sur 12 · Acid techno » @ 155,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+texte « Le morceau : Intro → Groove → Montée → Drop → Break → Montée → Drop → Fin : environ 5 min 10. » [coupé] @ 294,184
+titre « TON MORCEAU ACID TECHNO » @ 218,269
+texte « Tempo 138 BPM. » @ 126,314
+texte « Kick (grosse caisse) » @ 281,359
+texte « Kick » @ 525,359
+texte « 1 » @ 105,443
+texte « 2 » @ 231,443
+texte « 3 » @ 357,443
+texte « 4 » @ 483,443
+texte « Charley ouvert » @ 234,485
+texte « Charley ouvert » @ 478,485
+texte « 1 » @ 105,569
+texte « 2 » @ 231,569
+texte « 3 » @ 357,569
+texte « 4 » @ 483,569
+texte « Clap » @ 279,611
+texte « Clap » @ 524,611
+texte « 1 » @ 105,695
+texte « 2 » @ 231,695
+texte « 3 » @ 357,695
+texte « 4 » @ 483,695
+texte « Charley fermé (hi-hat) » @ 265,737
+texte « Charley » @ 510,737
+texte « 1 » @ 105,821
+texte « 2 » @ 231,821
+texte « 3 » @ 357,821
+texte « 4 » @ 483,821
+texte « Cymbale » @ 259,863
+texte « Cymbale » @ 504,863
+texte « 1 » @ 105,947
+texte « 2 » @ 231,947
+texte « 3 » @ 357,947
+texte « 4 » @ 483,947
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 294,998
+texte « Ambiance : Sombre / épique. Le clavier ne joue que des notes qui vont ensemble. » @ 294,1067
+texte « Ligne acide » @ 112,1127
+texte « Acid 303 · Saturée · 2 mesures · ta ligne » @ 364,1127
+texte « Basse » [coupé] @ 241,1169
+texte « pas utilisée » [coupé] @ 493,1172
+bouton « Retour » @ 151,1224
+bouton « Créer le morceau » @ 436,1224

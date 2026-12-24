@@ -1,0 +1,56 @@
+Écran 38 (616x1371)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop 2 Tersimpan » @ 199,42
+texte « Pro » @ 425,42
+icône ● @ 497,42
+bouton ▶ « bagian ini » @ 570,42
+bouton « 84  BPM » @ 65,114
+icône « Intro birama 1/64 » ▾ @ 215,114
+bouton (flèches en boucle) « Loop » [état « mati »] @ 468,114
+bouton « ? » @ 571,114
+onglet « Timeline » [sélectionné] @ 79,183
+onglet « Bagian » @ 204,183
+bouton » [sélectionné] @ 306,183
+bouton (flèches en boucle) @ 378,183
+icône (courbe) [sélectionné] @ 453,183
+icône ⇕ [coupé] @ 522,183
+icône (quatre coins) @ 580,183
+texte « Bagian » @ 51,245
+texte « Birama » @ 51,285
+dessin @ 395,262
+icône (loupe +) @ 562,310
+icône (loupe −) @ 562,382
+icône (flèches vers les coins) @ 562,454
+texte « Drum » @ 54,327
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 56,370
+bouton (casque) [état « mati »] @ 125,370
+texte « Bass » @ 52,411
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 56,454
+bouton (casque) [état « mati »] @ 125,454
+bouton (courbe) « Volume » [coupé] @ 87,491
+dessin « Timeline: 17 bagian lagu · 7 bagian berbeda, 7 trek » [coupé] @ 395,407
+bouton (boussole) « Panduan  · Kick: suara, pola, di mana ia dimainkan 31 % » ⌄ [état « terbuka »] @ 308,547
+texte « BAB 1 · SUARA DAN POLA » @ 308,625
+texte « Kick: suara, pola, di mana ia dimainkan » @ 308,691
+texte « Kick lembut dan jarang, yang sedikit berubah dari satu birama ke birama berikutnya. » @ 308,775
+texte « → » @ 61,841
+texte « Giliranmu: dengarkan suara ini sendiri, lalu putuskan. » @ 200,892
+bouton ▶ « Dengar sendiri » @ 452,892
+bouton « Simpan suara ini » @ 308,1015
+texte « Sudah menjalankan perannya: lanjut ke berikutnya. » [coupé] @ 280,1058
+texte « ↓ Lanjut di bawah » @ 153,1089
+texte « ↓ Pilihannya » @ 462,1089
+icône (dossier ouvert) « Lagu » @ 48,1155
+icône ↶ « Urungkan » [désactivé] @ 152,1155
+icône ↷ « Ulangi » [désactivé] @ 250,1155
+bouton ■ « lagu » @ 348,1155
+texte « 84 Tempo » @ 451,1155
+icône (trois points reliés) « Bagikan » @ 555,1155
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 56,1251
+onglet (touches de piano) « Suara » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Lainnya » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

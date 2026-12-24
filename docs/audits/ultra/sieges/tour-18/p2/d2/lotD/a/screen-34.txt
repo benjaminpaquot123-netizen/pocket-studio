@@ -1,0 +1,5 @@
+Écran 34 (588x1278)
+texte « Je effecten vervangen? » @ 238,543
+texte « Deze sfeer vervangt de effecten die je op dit spoor hebt ingesteld. » @ 294,621
+texte « Annuleren » @ 320,723
+texte « Vervangen » @ 478,723

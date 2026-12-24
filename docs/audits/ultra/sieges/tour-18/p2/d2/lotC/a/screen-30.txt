@@ -1,0 +1,72 @@
+Écran 30 (1035x1243)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 211,42
+texte « Pro » @ 449,42
+bouton « A » ▾ @ 524,42
+icône ↶ @ 599,42
+icône ↷ [désactivé] @ 671,42
+icône ● @ 743,42
+bouton ▶ « dit deel » @ 815,42
+bouton ▶ « het nummer » @ 908,42
+icône (trois points reliés) @ 990,42
+bouton « 108  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Drums 16 pads » @ 76,186
+onglet « Zang Microfoon » @ 227,186
+onglet « Remix Splitsen » @ 382,186
+bouton « Synth » ⋮ @ 531,186
+icône ♪ « Geluid » @ 676,186
+bouton « Effecten » @ 828,186
+bouton «  Spoor » + [coupé] @ 965,186
+image → @ 1024,187
+texte « Deel: A » @ 56,249
+bouton « Klavier » @ 78,324
+bouton « Noten » [sélectionné] @ 203,324
+icône (poubelle et traits) «  Wissen » @ 944,324
+texte « Geluid van het spoor instellen ↓ » @ 201,411
+bouton ● «  Mijn melodie opnemen » @ 226,504
+icône (chronomètre) «  1 » @ 489,504
+bouton (horloge et flèche) «  Bewaar wat ik net speelde » [désactivé] @ 753,504
+bouton « ? » @ 995,504
+texte « − » @ 668,621
+texte « + » @ 805,621
+bouton « ✏ Tekenen » [sélectionné] @ 124,621
+bouton « ⬚ Selecteren » @ 304,621
+bouton « Alles zien » @ 478,621
+texte «   Zoom » @ 593,621
+texte « 30% » @ 737,621
+texte « − » @ 141,702
+icône « 4 maten » ▾ @ 246,702
+texte « + » @ 351,702
+bouton « 1/16 » @ 511,702
+bouton « 1/8 » [sélectionné] @ 605,702
+bouton « 1/4 » @ 694,702
+bouton « 1/2 » @ 784,702
+texte « Loop » @ 65,702
+texte «   Noot » @ 431,702
+bouton « 1/8 » @ 160,777
+bouton « 1/16 » [sélectionné] @ 253,777
+bouton « 1/16 t » @ 357,777
+bouton « 1/32 » @ 463,777
+texte «   Raster » @ 76,777
+bouton « Akkoorden » @ 122,858
+bouton « Bas als schaduw » @ 317,858
+texte « In de maat 50% » @ 530,858
+texte « 100% » @ 679,858
+bouton « ? » @ 751,858
+texte « Zoals gespeeld » @ 873,858
+texte « Wissen » @ 99,933
+texte « mt » [coupé] @ 84,984
+bouton « 1 » [coupé] @ 234,984
+bouton « 2 » [coupé] @ 451,984
+bouton « 3 » [coupé] @ 668,984
+bouton « 4 » [coupé] @ 885,984
+bouton (boussole) « Gids  · Zet een ritme neer 9 % » ⌃ [état « ingeklapt »] @ 517,1027
+onglet (ligne brisée et points) « Structuur » @ 99,1123
+onglet (touches de piano) « Klanken » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Meer » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Noteren » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedbackmodus » @ 385,1213

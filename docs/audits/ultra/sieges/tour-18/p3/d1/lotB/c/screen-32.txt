@@ -1,0 +1,44 @@
+Écran 32 (1920x1200)
+icône (dossier ouvert) ✓ « Beat pertamaku Tersimpan » @ 701,42
+texte « Pro » @ 1429,42
+icône ↶ @ 1501,42
+icône ↷ [désactivé] @ 1573,42
+icône ● @ 1645,42
+bouton ▶ « bagian ini » @ 1718,42
+bouton ▶ « lagu » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+icône « H birama 57/64 » ▾ @ 238,114
+bouton (flèches en boucle) « Loop » [état « mati »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Suara » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Lainnya » [sélectionné] @ 60,541
+bouton (maison) « Beranda Lanjut, lagu baru, Remix… » › @ 375,210
+bouton (dossier ouvert) « Proyekku Buka, buat, duplikat, bagikan lagu » › @ 375,321
+bouton (dossier) « File-ku Temukan dan bagikan: M4A, WAV, video, .zip » › @ 375,438
+bouton (? dans un rond) « Bantuan Tur singkat, Panduan, kamus istilah » › @ 375,555
+bouton (drapeau) « Lagu pertamaku, bersama Panduan Kartu-kartu pertamanya, dari gaya sampai berbagi » › @ 375,687
+bouton (livre ouvert) « Istilah musik dan contoh suaranya Tiap kata dengan contoh suara » › @ 375,820
+bouton (roue dentée) « Pengaturan Bahasa, tema, ukuran, suara, mode simpel » › [coupé] @ 375,928
+titre « BANTUAN » @ 851,204
+bouton « Aku belajar Kamu membuat seluruh lagu sendiri, langkah demi langkah: aku menjelaskan dan memeriksa. » @ 1275,274
+bouton « Lagu pertamaku, bersama Panduan » @ 1275,363
+bouton « Lihat lagi tur singkat » @ 1275,447
+bouton « Buka Panduan laguku » @ 1275,531
+bouton (notes sur une pile) «   Istilah musik dan contoh suaranya » @ 1275,615
+texte « “?” di ujung strip di bawah bilah atas memberi label pada layar: sentuh sekali untuk lihat, sekali lagi untuk sembunyikan. » @ 1275,690
+texte « Di mana pun di aplikasi, tanda “?” kecil di samping kata juga menjelaskannya. » @ 1131,742
+texte « Melanjutkan lagumu di perangkat lain: “Bagikan” › “Simpan lagu sebagai .zip” (.zip berisi semua suaranya), lalu di perangkat lain, Proyekku › “Impor lagu (.zip)”. » @ 1275,795
+titre « MODE MASUKAN » @ 887,906
+bouton [allumé] @ 1734,972
+texte « Gelembung untuk merekam layar dengan suara dan menulis catatan, lalu dikirim. » @ 1236,972
+bouton « Kirim masukanku » [coupé] @ 1275,1047
+bouton « ↓ 8 lagi » @ 541,1014
+bouton (boussole) « Panduan  · Gaya, tempo, dan kunci nada 43 % » ⌃ [état « diciutkan »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Catat » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode masukan » @ 828,1170

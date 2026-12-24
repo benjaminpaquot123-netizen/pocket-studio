@@ -1,0 +1,50 @@
+Écran 52 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Perkusja 16 padów » [sélectionné] @ 86,183
+onglet « Acid 303 Pętla acid » @ 245,183
+onglet « Wokal Mikrofon » @ 401,183
+onglet « Remix Rozdziel » @ 550,183
+bouton « Syntezator » @ 705,183
+bouton «  Ścieżka » + [coupé] @ 835,183
+image → @ 889,184
+texte « Część: A » @ 65,243
+curseur [coupé, état « Środek », à 50 %, poignée @ 450,295] @ 450,295
+bouton (touches de piano) «   Graj ten sampel na klawiaturze » @ 450,374
+bouton (marque-page et +) «  Zachowaj w mojej bibliotece » @ 450,458
+texte « Ukryj ustawienia dźwięku » @ 192,542
+texte « 0,50 s · rozsuń palce, żeby powiększyć » @ 221,759
+texte « Początek » @ 417,800
+texte « 0,00 s » @ 825,800
+curseur [état « 0,00 s », à 0 %, poignée @ 48,863] @ 450,863
+texte « Koniec » @ 417,926
+texte « 0,50 s » @ 825,926
+curseur [état « 0,50 s », à 100 %, poignée @ 852,989] @ 450,989
+texte « Wysokość » @ 398,1052
+texte « normalnie » @ 806,1052
+curseur [état « normalnie », à 50 %, poignée @ 450,1115] @ 450,1115
+bouton « ? » [coupé] @ 665,1174
+texte « Dopasuj do tempa: wył. (dźwięk zachowuje swoją prędkość) » [coupé] @ 343,1177
+bouton (boussole) « Przewodnik  · Dodaj melodię 23 % » ⌃ [état « zwinięte »] @ 450,1221
+icône (dossier ouvert) « Utwory » @ 48,1293
+icône ↶ « Cofnij » @ 198,1293
+icône ↷ « Ponów » [désactivé] @ 341,1293
+bouton ▶ « utwór » @ 485,1293
+texte « 100 Tempo » @ 634,1293
+icône (trois points reliés) « Udostępnij » @ 788,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » [sélectionné] @ 268,1389
+onglet (curseurs) « Miks » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

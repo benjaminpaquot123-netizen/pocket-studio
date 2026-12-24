@@ -1,0 +1,30 @@
+Écran 25 (588x1278)
+icône ✕ @ 534,126
+texte « Golpe 6 » @ 258,126
+texte « Fuerza » @ 53,204
+bouton « Fuerte » @ 158,204
+bouton « Medio » [sélectionné] @ 277,204
+bouton « Suave » @ 396,204
+texte « Desfase del golpe 6 » @ 261,261
+texte « +0 ms » @ 537,261
+curseur [état « +0 ms », à 50 %, poignée @ 294,318] @ 294,318
+bouton « ×1 » @ 151,396
+bouton « ×2 » @ 232,396
+bouton « ×3 » @ 315,396
+bouton « ×4 » @ 399,396
+bouton « ×6 » @ 482,396
+texte « Redoble » @ 60,396
+bouton « ×8 » @ 56,468
+texte « Tresillo » @ 57,525
+bouton « 3 en 2 casillas » [sélectionné] @ 116,582
+bouton « 6 en el tiempo » @ 316,582
+bouton « ↗ Subiendo » @ 102,660
+bouton « Igual » [sélectionné] @ 243,660
+bouton « ↘ Bajando » @ 376,660
+texte « Tresillo: 3 golpes regulares en 2 casillas (la casilla siguiente forma parte) » @ 294,729
+texte « Todo el tiempo en ×2 (ráfaga de 1/32) » @ 227,798
+texte « Probabilidad de sonar » @ 131,876
+bouton « 100 % » [sélectionné] @ 312,876
+bouton « 75 % » @ 425,876
+bouton « 50 % » @ 69,948
+bouton « 25 % » @ 178,948

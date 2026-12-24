@@ -1,0 +1,16 @@
+dialogue:remix_home
+dialogue:remix_model_ask
+dialogue:remix_dest
+tab_Sons
+cut_screen/tab_Sons
+dialogue:cut_auto_0
+workshop/tab_Sons
+dialogue:cut_pads_again
+timeline_screen/tab_Structure
+live_grid/tab_Live
+live_pads_grid
+dialogue:« Parçaları şuraya koy… »
+dialogue:« Kesme araçları »
+dialogue:pad_pick
+rhythm/tab_Sons
+my_pieces_scrim/tab_Structure

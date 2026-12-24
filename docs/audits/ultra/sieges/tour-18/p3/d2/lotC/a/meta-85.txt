@@ -1,0 +1,2 @@
+route=dialogue:« Wygeneruj dźwięk »
+nouvelle=1

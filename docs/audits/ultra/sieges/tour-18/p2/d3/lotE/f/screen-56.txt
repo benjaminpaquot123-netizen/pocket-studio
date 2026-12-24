@@ -1,0 +1,113 @@
+Écran 56 (900x1509)
+texte « 120 BPM » @ 462,64
+icône − @ 548,65
+icône + @ 377,65
+texte « ♪ تكرارات » @ 183,64
+icône ← @ 858,65
+titre « الكتل » @ 775,64
+bouton ■ @ 693,65
+texte « REC » @ 48,64
+texte « A البداية المازورة 1/20 » [désactivé] @ 728,189
+bouton « ? » @ 45,189
+texte « التسجيل: » @ 823,293
+bouton « نسخة جديدة » @ 640,293
+bouton « إضافة بعده » @ 424,293
+bouton « الإطلاق على مازورة واحدة » @ 679,382
+bouton « ? » @ 439,382
+texte « الخانات » @ 238,382
+icône − @ 147,382
+texte « 8 » @ 97,382
+icône + @ 48,382
+texte « الطبول » @ 700,453
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 700,508
+texte « Acid 303 » @ 574,453
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 574,508
+texte « سينث » @ 448,453
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 448,508
+texte « الغناء · القطعة 1 » @ 322,453
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 322,508
+texte « الغناء · القطعة 1 2 » @ 196,453
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 196,508
+texte « Ma chanson préférée » @ 70,453
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 70,508
+bouton « ? » @ 828,487
+bouton « A » @ 828,587
+dessin @ 700,587
+dessin « Acid 303 · A · فارغ » @ 574,587
+dessin @ 448,587
+dessin « الغناء · القطعة 1 · A · جاهز » @ 322,587
+dessin « الغناء · القطعة 1 2 · A · جاهز » @ 196,587
+dessin @ 70,587
+bouton « B » @ 828,658
+dessin @ 700,658
+dessin « Acid 303 · B · Voix · فارغ » @ 574,658
+dessin @ 448,658
+dessin « الغناء · القطعة 1 · B · Voix · فارغ » @ 322,658
+dessin « الغناء · القطعة 1 2 · B · Voix · فارغ » @ 196,658
+bouton « الغناء · 2 » @ 70,658
+bouton « C » @ 828,729
+dessin @ 700,729
+dessin « Acid 303 · C · فارغ » @ 574,729
+dessin @ 448,729
+dessin « الغناء · القطعة 1 · C · فارغ » @ 322,729
+dessin « الغناء · القطعة 1 2 · C · فارغ » @ 196,729
+dessin @ 70,729
+bouton « D » @ 828,800
+dessin @ 700,800
+dessin « Acid 303 · D · فارغ » @ 574,800
+dessin @ 448,800
+dessin « الغناء · القطعة 1 · D · فارغ » @ 322,800
+dessin « الغناء · القطعة 1 2 · D · فارغ » @ 196,800
+dessin @ 70,800
+bouton « E » @ 828,871
+dessin @ 700,871
+dessin « Acid 303 · E · فارغ » @ 574,871
+dessin @ 448,871
+dessin « الغناء · القطعة 1 · E · فارغ » @ 322,871
+dessin « الغناء · القطعة 1 2 · E · فارغ » @ 196,871
+dessin @ 70,871
+bouton « F » @ 828,942
+dessin @ 700,942
+dessin « Acid 303 · F · فارغ » @ 574,942
+dessin @ 448,942
+dessin « الغناء · القطعة 1 · F · فارغ » @ 322,942
+dessin « الغناء · القطعة 1 2 · F · فارغ » @ 196,942
+dessin @ 70,942
+bouton « G » @ 828,1013
+dessin @ 700,1013
+dessin « Acid 303 · G · فارغ » @ 574,1013
+dessin @ 448,1013
+dessin « الغناء · القطعة 1 · G · فارغ » @ 322,1013
+dessin « الغناء · القطعة 1 2 · G · فارغ » @ 196,1013
+dessin @ 70,1013
+bouton « H » @ 828,1084
+dessin @ 700,1084
+dessin « Acid 303 · H · فارغ » @ 574,1084
+dessin @ 448,1084
+dessin « الغناء · القطعة 1 · H · فارغ » @ 322,1084
+dessin « الغناء · القطعة 1 2 · H · فارغ » @ 196,1084
+dessin @ 70,1084
+bouton « ■ الكل » @ 828,1160
+bouton « ■ » @ 700,1160
+bouton « ■ » @ 574,1160
+bouton « ■ » @ 448,1160
+bouton « ■ » @ 322,1160
+bouton « ■ » @ 196,1160
+bouton « ■ » @ 70,1160
+icône (quatre carrés) « الكتل » [sélectionné] @ 790,1272
+icône (neuf points) « بادات » @ 612,1272
+icône (étincelles) « المؤثرات و303 » @ 433,1272
+icône ♪ « النوتات » @ 254,1272
+icône (quatre coins) @ 129,1272
+icône ⌃ @ 57,1272
+onglet (ligne brisée et points) « البنية » @ 814,1387
+onglet (touches de piano) « الأصوات » @ 631,1387
+onglet (curseurs) « المكس » @ 449,1387
+onglet (neuf points) « المباشر » [sélectionné] @ 267,1387
+onglet ⋮ « المزيد » @ 85,1387
+texte « الغناء في خانة الريمكس للقطعة B. » @ 617,389
+texte « فهمت » @ 89,469
+texte « وضع الملاحظات » @ 591,1479
+texte « ●  REC » @ 238,1479
+texte « ✎  دوّن » @ 133,1479
+texte « ⋯ » @ 48,1479

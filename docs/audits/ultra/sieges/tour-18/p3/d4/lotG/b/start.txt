@@ -1,0 +1,10 @@
+lang=hi
+device=tablet11Land
+font=100
+mode=pro
+amenee=remix
+theme=night
+gestes.max=140
+mission=remix-voix
+timeout.minutes=30
+niveau=3

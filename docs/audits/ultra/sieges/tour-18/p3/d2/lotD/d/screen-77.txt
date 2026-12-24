@@ -1,0 +1,15 @@
+Écran 77 (540x1170)
+dessin @ 270,36
+texte « 音の元：リード » @ 192,144
+texte « 閉じる » @ 438,144
+texte « 音をタップ：曲全体でこのトラックの音と入れ替わります。 » @ 270,311
+icône ← @ 60,442
+texte « リード » @ 306,442
+bouton (éclair) (dents de scie) « リード ノコギリ波 · ロングトーン » @ 270,582
+icône ☆ @ 468,582
+bouton (éclair) (créneaux) « 矩形波リード 矩形波 · ロングトーン » @ 270,778
+icône ☆ @ 468,778
+bouton (éclair) (dents de scie) « アシッドリード ノコギリ波 · ロングトーン » @ 270,974
+icône ☆ @ 468,974
+bouton (éclair) (dents de scie) « スーパーソウ ノコギリ波 · 7 ボイス · ロングトーン » [coupé] @ 270,1124
+icône ☆ [coupé] @ 468,1155

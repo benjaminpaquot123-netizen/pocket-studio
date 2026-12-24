@@ -1,0 +1,349 @@
+#0 SIEGE lang=it device=phone411 font=100 mode=simple theme=Colorblind fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.6 simule_s=2.4 jvm_s=270.2 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE ca2df5d7b5 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 4.07:1 (needs 4.5:1, 13 sp)
+#1 LAYOUT CONTRAST « ✎ » 4.17:1 (needs 4.5:1, 13 sp)
+#1 > touche 308 426
+#1 DOIGT welcome_guided « Fammi un brano »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 5b1e58e3cb | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 308 690
+#2 DOIGT mode_card_simple « Semplice »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE 96b7df7fe1 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 308 936
+#3 DOIGT wizard_family_Techno « Techno »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE 6d4646bba4 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « La techno dei club di Berlino: una cassa potente su ogni battito, un basso che rulla tra i colpi, loop ipnotici. » ellipsized (« … »)
+#4 LAYOUT CUT « Per farti un'idea: Rhythim Is Rhythim – Strings of Life (1987) » ellipsized (« … »)
+#4 LAYOUT CUT « La techno acid: una linea che squittisce e si contorce (la famosa TB-303 di Roland) gira in loop su una cassa 909 che picchia. » ellipsized (« … »)
+#4 LAYOUT CUT « Per farti un'idea: Josh Wink – Higher State of Consciousness (1995) » ellipsized (« … »)
+#4 LAYOUT CUT « La techno delle serate di oggi, più veloce e più dura: una cassa distorta seguita da un rumble, e sirene da rave. » ellipsized (« … »)
+#4 LAYOUT CUT « La techno più nera: rumori di metallo e di macchine, come una fabbrica, su una cassa distorta che rimbomba. » ellipsized (« … »)
+#4 > touche 330 1071
+#4 DOIGT wizard_style_hard_techno « Hard techno »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE c245a826bd | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CONTRAST « Hard techno » 4.22:1 (needs 4.5:1, 16 sp)
+#5 > touche 336 1182
+#5 DOIGT wizard_style_play_hard_techno «  Crea e ascolta »
+#6 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7978d721d0 | project=p-2dbd5561 no tuto
+#6 SON Son : le morceau joue (partie « H »).
+#6 > touche 559 1251
+#6 DOIGT tab_simple_Envoyer « Condividi »
+#7 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE c708bf664f | project=p-2dbd5561 no tuto
+#7 SON Son : le morceau joue (partie « H »).
+#7 > touche 550 278
+#7 DOIGT name_clear
+#7 DIALOGUE 0.3 s
+#8 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE e78bbbfeea | project=p-2dbd5561 no tuto
+#8 SON Son : le morceau joue (partie « H »).
+#8 > touche 250 271
+#8 DOIGT share_name « Nome del brano »
+#8 DIALOGUE 0.2 s
+#9 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE a1aca3c69a | project=p-2dbd5561 no tuto
+#9 SON Son : le morceau joue (partie « H »).
+#9 > ecris Notte in hotel
+#9 DIALOGUE 0.2 s
+#10 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE f15ef9bdd6 | project=p-2dbd5561 no tuto
+#10 SON Son : le morceau joue (partie « H »).
+#10 > touche 282 596
+#10 DOIGT share_target_STREAMING « Streaming »
+#10 DIALOGUE 0.4 s
+#11 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 4c46e19323 | project=p-2dbd5561 no tuto
+#11 SON Son : le morceau joue (partie « I »).
+#11 > touche 308 899
+#11 DOIGT share_go «   Condividi »
+#11 DIALOGUE 2.1 s
+#12 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 621a32f645 | project=p-2dbd5561 no tuto
+#12 SON Son : le morceau joue (partie « I ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#12 LAYOUT CONTRAST «   90% » 3.68:1 (needs 4.5:1, 14 sp)
+#12 > attends 10
+#12 DIALOGUE 10.3 s
+#13 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 72bbcfa5ea | project=p-2dbd5561 no tuto
+#13 SON Son : le morceau joue (partie « C ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#13 LAYOUT CONTRAST «   95% » 3.53:1 (needs 4.5:1, 14 sp)
+#13 > attends 20
+#13 DIALOGUE 20.3 s
+#14 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 533be10e75 | project=p-2dbd5561 no tuto
+#14 SON Son : le morceau joue (partie « K ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#14 LAYOUT CONTRAST «   97% » 3.53:1 (needs 4.5:1, 14 sp)
+#14 > attends 60
+#14 PARTAGE Notte-in-hotel-brano-streaming-20261224-055906.m4a
+#14 DIALOGUE 30.3 s
+#14 BANC dialogue lent (30 s > 30 s)
+#15 ROUTE dialogue:« Condividi il mio brano · Notte » | MODE simple | EMPREINTE 40c61b82ed | project=p-2dbd5561 no tuto
+#15 SON Son : le morceau joue (partie « D »).
+#15 > touche 308 589
+#15 DOIGT vue « WhatsApp »
+#15 DIALOGUE 0.3 s
+#16 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE c7699d1a96 | project=p-2dbd5561 no tuto
+#16 SON Son : le morceau joue (partie « D »).
+#16 LAYOUT CUT « Notte-in-hotel-brano-streaming-20261224-055906.m4a, una copia è anche in Music › BenStudio. » a word split over two lines
+#16 LAYOUT CONTRAST « Nessuna saturazione. » 3.52:1 (needs 4.5:1, 13 sp)
+#16 LAYOUT CONTRAST « OK » 3.93:1 (needs 4.5:1, 14 sp)
+#16 > touche 390 852
+#16 DOIGT share_bilan_files « Vedi i miei file »
+#16 DIALOGUE 0.3 s
+#17 ROUTE dialogue:my_exports | MODE simple | EMPREINTE dfb515d679 | project=p-2dbd5561 no tuto
+#17 SON Son : le morceau joue (partie « D ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#17 > touche 512 713
+#17 DOIGT my_export_send « Condividi »
+#17 PARTAGE 1
+#17 DIALOGUE 0.3 s
+#18 ROUTE dialogue:« Condividi il file · Notte-in-h » | MODE simple | EMPREINTE 187622f6da | project=p-2dbd5561 no tuto
+#18 SON Son : le morceau joue (partie « D ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#18 > touche 308 733
+#18 DOIGT vue « Gmail »
+#18 DIALOGUE 0.2 s
+#19 ROUTE dialogue:my_exports | MODE simple | EMPREINTE f5a9985361 | project=p-2dbd5561 no tuto
+#19 SON Son : le morceau joue (partie « D ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#19 > touche 528 835
+#19 DOIGT my_exports_close « Chiudi »
+#19 DIALOGUE 0.2 s
+#20 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 86c504623e | project=p-2dbd5561 no tuto
+#20 SON Son : le morceau joue (partie « D »).
+#20 LAYOUT CUT « Salvato in Music › BenStudio:
+⁨Notte-in-hotel-brano-streaming-20261224-055906.m4a⁩ » a word split over two lines
+#20 > touche 492 183
+#20 DOIGT share_more_below « Più in basso »
+#20 DIALOGUE 0.2 s
+#21 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 3fd4a67fda | project=p-2dbd5561 no tuto
+#21 SON Son : le morceau joue (partie « D »).
+#21 > touche 286 500
+#21 DOIGT share_project « Condividi il brano (.zip) »
+#21 PARTAGE Notte-in-hotel-20261224-060034.pocketstudio.zip
+#21 DIALOGUE 0.8 s
+#22 ROUTE dialogue:« Condividi il brano (.zip) · No » | MODE simple | EMPREINTE 9f58a22e08 | project=p-2dbd5561 no tuto
+#22 SON Son : le morceau joue (partie « H »).
+#22 > touche 308 589
+#22 DOIGT vue « WhatsApp »
+#22 DIALOGUE 0.2 s
+#23 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE bb4654e321 | project=p-2dbd5561 no tuto
+#23 SON Son : le morceau joue (partie « H »).
+#23 LAYOUT CONTRAST « Vedi i miei file » 1.97:1 (needs 4.5:1, 14 sp)
+#23 LAYOUT CONTRAST « OK » 1.97:1 (needs 4.5:1, 14 sp)
+#23 > touche 536 799
+#23 DOIGT share_bilan_ok « OK »
+#23 DIALOGUE 0.2 s
+#24 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE a1d7101de9 | project=p-2dbd5561 no tuto
+#24 SON Son : le morceau joue (partie « H »).
+#24 > touche 564 500
+#24 DOIGT help_Condividi il brano (.zip) « Cos'è “Condividi il brano (.zip)”? »
+#24 AIDE help_Condividi
+#24 DIALOGUE 0.2 s
+#25 ROUTE dialogue:« Condividi il brano (.zip) » | MODE simple | EMPREINTE 7cb113e8e2 | project=p-2dbd5561 no tuto
+#25 SON Son : le morceau joue (partie « H »).
+#25 LAYOUT CONTRAST « Capito » 1.96:1 (needs 4.5:1, 14 sp)
+#25 > touche 528 769
+#25 DOIGT #8799 « Capito »
+#25 DIALOGUE 0.2 s
+#26 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE e7b949651a | project=p-2dbd5561 no tuto
+#26 SON Son : le morceau joue (partie « H »).
+#26 > touche 174 42
+#26 DOIGT top_projects « Notte in hotel »
+#26 DIALOGUE 0.3 s
+#27 ROUTE dialogue:projects | MODE simple | EMPREINTE 49621464ae | project=p-2dbd5561 no tuto
+#27 SON Son : le morceau joue (partie « I »).
+#27 LAYOUT CONTRAST « Condividi il mio brano » 4.22:1 (needs 4.5:1, 14 sp)
+#27 LAYOUT TARGET « Il primo ritmo dell'app, mai toccato, è nel cestino (30 giorni). » 367 x 18 dp (touch 367 x 48)
+#27 > touche 308 339
+#27 DOIGT project_import « Importa un brano (.zip) »
+#28 ROUTE dialogue:projects | MODE simple | EMPREINTE 61b4ddab19 | project=p-2dbd5561 no tuto
+#28 SON Son : le morceau joue (partie « I »).
+#28 LAYOUT TARGET « Brano importato: “Notte in hotel”. Toccalo per aprirlo. » 319 x 18 dp (touch 319 x 48)
+#28 > touche 250 588
+#28 DOIGT project_p-d4589564 « Notte in hotel »
+#29 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a08d80ce65 | project=p-d4589564 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 559 1251
+#29 DOIGT tab_simple_Envoyer « Condividi »
+#30 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE f88dbbab05 | project=p-d4589564 no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 416 533
+#30 DOIGT share_target_CLUB « Club »
+#31 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 6771f42443 | project=p-d4589564 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 250 278
+#31 DOIGT share_name « Nome »
+#31 DIALOGUE 1.3 s
+#32 ROUTE dialogue:? | MODE simple | EMPREINTE a52777ab0a | project=p-d4589564 no tuto
+#32 SON Son : rien ne joue.
+#32 > ecris  di Sam
+#32 DIALOGUE 0.2 s
+#33 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 99371953d4 | project=p-d4589564 no tuto
+#33 SON Son : rien ne joue.
+#33 > ecris Notte di Sam
+#33 DIALOGUE 0.2 s
+#34 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 3d8841282e | project=p-d4589564 no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 550 278
+#34 DOIGT name_clear
+#34 DIALOGUE 0.2 s
+#35 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 529a9c6f5d | project=p-d4589564 no tuto
+#35 SON Son : rien ne joue.
+#35 > ecris Notte di Sam
+#35 DIALOGUE 0.2 s
+#36 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE d0b9f22fa7 | project=p-d4589564 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 308 903
+#36 DOIGT share_go «   Condividi »
+#36 DIALOGUE 0.4 s
+#37 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 3b483ba734 | project=p-d4589564 no tuto
+#37 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#37 > touche 504 795
+#37 DOIGT share_cancel « Annulla »
+#37 DIALOGUE 0.2 s
+#38 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 6771f42443 | project=p-d4589564 no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 550 278
+#38 DOIGT name_clear
+#38 DIALOGUE 0.2 s
+#39 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 529a9c6f5d | project=p-d4589564 no tuto
+#39 SON Son : rien ne joue.
+#39 > ecris Notte di Sam
+#39 DIALOGUE 0.2 s
+#40 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE d0b9f22fa7 | project=p-d4589564 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 308 903
+#40 DOIGT share_go «   Condividi »
+#40 DIALOGUE 0.3 s
+#41 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 3b483ba734 | project=p-d4589564 no tuto
+#41 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#41 > touche 504 795
+#41 DOIGT share_cancel « Annulla »
+#41 DIALOGUE 0.2 s
+#42 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 6771f42443 | project=p-d4589564 no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 550 278
+#42 DOIGT name_clear
+#42 DIALOGUE 0.2 s
+#43 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 529a9c6f5d | project=p-d4589564 no tuto
+#43 SON Son : rien ne joue.
+#43 > ecris Notte di Sam
+#43 DIALOGUE 0.2 s
+#44 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE d0b9f22fa7 | project=p-d4589564 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 308 903
+#44 DOIGT share_go «   Condividi »
+#44 DIALOGUE 0.3 s
+#45 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 3b483ba734 | project=p-d4589564 no tuto
+#45 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#45 > attends 90
+#45 DIALOGUE 30.2 s
+#45 BANC dialogue lent (30 s > 30 s)
+#46 ROUTE dialogue:share_progress | MODE simple | EMPREINTE ab74c656a9 | project=p-d4589564 no tuto
+#46 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#46 LAYOUT CONTRAST «   96% » 3.53:1 (needs 4.5:1, 14 sp)
+#46 > attends 90
+#46 DIALOGUE 30.2 s
+#46 BANC dialogue lent (30 s > 30 s)
+#47 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 35ffb97c99 | project=p-d4589564 no tuto
+#47 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#47 > attends 90
+#47 PARTAGE Notte-di-Sam-brano-club-20261224-060145.m4a
+#47 DIALOGUE 40.1 s
+#47 BANC dialogue lent (40 s > 30 s)
+#48 ROUTE dialogue:« Condividi il mio brano · Notte » | MODE simple | EMPREINTE 00fb960c0b | project=p-d4589564 no tuto
+#48 SON Son : rien ne joue.
+#48 > retour
+#48 RETOUR
+#48 DIALOGUE 0.2 s
+#49 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 07cd574957 | project=p-d4589564 no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT CONTRAST « Nessuna saturazione. » 2.37:1 (needs 4.5:1, 13 sp)
+#49 > touche 390 852
+#49 DOIGT share_bilan_files « Vedi i miei file »
+#49 DIALOGUE 0.2 s
+#50 ROUTE dialogue:my_exports | MODE simple | EMPREINTE d33fc9b013 | project=p-d4589564 no tuto
+#50 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#50 LAYOUT CONTRAST « Condividi » 1.97:1 (needs 4.5:1, 14 sp)
+#50 > touche 408 614
+#50 DOIGT my_export_listen
+#50 DIALOGUE 0.3 s
+#51 ROUTE dialogue:my_exports | MODE simple | EMPREINTE a8fb08391f | project=p-d4589564 no tuto
+#51 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#51 LAYOUT CONTRAST « 24 dic 2026, 05:59 · 65,6 MB » 3.77:1 (needs 4.5:1, 13 sp)
+#51 > touche 408 833
+#51 DOIGT my_export_listen
+#51 DIALOGUE 0.2 s
+#52 ROUTE dialogue:my_exports | MODE simple | EMPREINTE a8fb08391f | project=p-d4589564 no tuto
+#52 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#52 > touche 528 955
+#52 DOIGT my_exports_close « Chiudi »
+#52 DIALOGUE 0.2 s
+#53 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 2147e858f8 | project=p-d4589564 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 174 42
+#53 DOIGT top_projects « Notte in hotel »
+#53 DIALOGUE 0.3 s
+#54 ROUTE dialogue:projects | MODE simple | EMPREINTE 81dc217801 | project=p-d4589564 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 562 578
+#54 DOIGT project_menu_p-d4589564
+#55 ROUTE dialogue:project_opening_p-d4589564 | MODE simple | EMPREINTE 3009412e9c | project=p-d4589564 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 406 662
+#55 DOIGT #9816 « Rinomina »
+#55 DIALOGUE 0.2 s
+#56 ROUTE dialogue:project_name_field | MODE simple | EMPREINTE 6f10bb3ead | project=p-d4589564 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 482 658
+#56 DOIGT name_clear
+#56 DIALOGUE 0.2 s
+#57 ROUTE dialogue:project_name_field | MODE simple | EMPREINTE 39d65761df | project=p-d4589564 no tuto
+#57 SON Son : rien ne joue.
+#57 > ecris Brano di Sam
+#57 DIALOGUE 0.2 s
+#58 ROUTE dialogue:project_name_field | MODE simple | EMPREINTE 4ed52923ed | project=p-d4589564 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 474 805
+#58 DOIGT project_rename_ok « OK »
+#58 DIALOGUE 0.3 s
+#59 ROUTE dialogue:projects | MODE simple | EMPREINTE 3e0e659b57 | project=p-d4589564 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 250 723
+#59 DOIGT project_p-2dbd5561 « Notte in hotel »
+#59 DIALOGUE 0.4 s
+#60 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a08d80ce65 | project=p-2dbd5561 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 174 42
+#60 DOIGT top_projects « Notte in hotel »
+#61 ROUTE dialogue:projects | MODE simple | EMPREINTE 450da498f9 | project=p-2dbd5561 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 192 723
+#61 DOIGT project_share_song « Condividi il mio brano »
+#61 DIALOGUE 0.4 s
+#62 ROUTE dialogue:share_sheet | MODE simple | EMPREINTE b3744acd89 | project=p-2dbd5561 no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT OVERLAP « Pronto a condividere? » over the touchable « Chiudi pannello » (230 x 28 dp)
+#62 LAYOUT OVERLAP « ↓ Più in basso » over the touchable « Chiudi pannello » (81 x 17 dp)
+#62 LAYOUT OVERLAP « Nome » over the touchable « Chiudi pannello » (36 x 18 dp)
+#62 LAYOUT OVERLAP « 5:58 » over the touchable « Chiudi pannello » (48 x 27 dp)
+#62 LAYOUT OVERLAP « 45 passaggi · 13 parti diverse » over the touchable « Chiudi pannello » (142 x 40 dp)
+#62 LAYOUT OVERLAP « Volume: −14,0, come la musica in streaming (−14 LUFS, il livello di Spotify e YouTube) » over the touchable « Chiudi pannello » (201 x 54 dp)
+#62 LAYOUT OVERLAP «  Ascolta » over the touchable « Chiudi pannello » (56 x 20 dp)
+#62 LAYOUT OVERLAP « Volume obiettivo » over the touchable « Chiudi pannello » (110 x 20 dp)
+#62 LAYOUT OVERLAP « Streaming » over the touchable « Chiudi pannello » (70 x 20 dp)
+#62 LAYOUT OVERLAP « Club » over the touchable « Chiudi pannello » (32 x 20 dp)
+#62 LAYOUT OVERLAP « Auto (stile) » over the touchable « Chiudi pannello » (75 x 20 dp)
+#62 LAYOUT OVERLAP « Disattivato » over the touchable « Chiudi pannello » (73 x 20 dp)
+#62 LAYOUT OVERLAP « ? » over the touchable « Chiudi pannello » (7 x 15 dp)
+#62 LAYOUT OVERLAP « Tutto pronto: nessun solo dimenticato, nessuna traccia muta. » over the touchable « Chiudi pannello » (312 x 40 dp)
+#62 LAYOUT OVERLAP «   Video per i social · 30 s » over the touchable « Chiudi pannello » (97 x 20 dp)
+#62 LAYOUT OVERLAP « Altri file » over the touchable « Chiudi pannello » (53 x 20 dp)
+#62 LAYOUT OVERLAP « M4A · per condividere » over the touchable « Chiudi pannello » (150 x 20 dp)
+#62 LAYOUT OVERLAP « WAV · qualità massima » over the touchable « Chiudi pannello » (156 x 20 dp)
+#62 LAYOUT OVERLAP «   Condividi » over the touchable « Chiudi pannello » (83 x 24 dp)
+#62 LAYOUT OVERLAP « I miei file » over the touchable « Chiudi pannello » (61 x 20 dp)
+#62 LAYOUT OVERLAP « Ritrova e condividi: M4A, WAV, video, .zip » over the touchable « Chiudi pannello » (252 x 18 dp)
+#62 > touche 550 202
+#62 DOIGT share_close
+#62 DIALOGUE 0.2 s
+#63 ROUTE dialogue:projects | MODE simple | EMPREINTE 450da498f9 | project=p-2dbd5561 no tuto
+#63 SON Son : rien ne joue.
+#63 > fin
+#63 BENCH-VERDICT ok where=seat.fin
+#63 FIN : fin

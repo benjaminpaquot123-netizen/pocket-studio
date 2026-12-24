@@ -1,0 +1,22 @@
+Écran 41 (588x1278)
+texte « Coup 13 » @ 258,554
+icône ✕ @ 534,554
+bouton « Fort » [sélectionné] @ 133,632
+bouton « Moyen » @ 243,632
+bouton « Doux » @ 359,632
+texte « Force » @ 47,632
+texte « Décalage du coup 13 » @ 261,689
+texte « +0 ms » @ 537,689
+curseur [état « +0 ms », à 50 %, poignée @ 294,746] @ 294,746
+texte « Roulement » @ 73,824
+bouton « ×1 » [sélectionné] @ 177,824
+bouton « ×2 » @ 258,824
+bouton « ×3 » @ 341,824
+bouton « ×4 » @ 425,824
+bouton « ×6 » @ 508,824
+bouton « ×8 » @ 56,896
+texte « Triolet » @ 51,953
+bouton « 3 sur 2 cases » @ 111,1010
+bouton « ↗ Montant » [désactivé] @ 96,1088
+bouton « Égal » [désactivé, sélectionné] @ 227,1088
+bouton « ↘ Descendant » [désactivé] @ 376,1088

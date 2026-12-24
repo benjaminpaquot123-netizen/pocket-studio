@@ -1,0 +1,17 @@
+Écran 59 (540x1170)
+dessin @ 270,36
+texte « Son de : Accords » @ 158,108
+texte « Fermer » @ 461,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 270,186
+champ (loupe) « Chercher un son (sirène…) » contenu «  » @ 270,270
+bouton (vagues) « Basses 16 sons » › @ 270,367
+bouton (éclair) « Leads 6 sons » › @ 270,466
+bouton (nuage) « Nappes 4 sons » › @ 270,565
+bouton (points épars) « Pluck 4 sons » › @ 270,664
+bouton (touches de piano) « Claviers 2 sons » › @ 270,763
+bouton (étincelles) « Effets 2 sons » › @ 270,862
+texte « Touche ☆ sur un son pour le retrouver dans « Favoris ». » @ 270,945
+bouton (dé) « Au hasard » @ 144,1020
+bouton ★ « Garder ce son » @ 396,1020
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 270,1095
+titre « INSTRUMENTS RÉELS » @ 152,1149

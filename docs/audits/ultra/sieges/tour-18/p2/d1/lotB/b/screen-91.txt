@@ -1,0 +1,51 @@
+Écran 91 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 116 Tempo » @ 60,123
+texte « A partenza battuta 1/2 » @ 265,123
+bouton « ? » @ 495,123
+icône « Parte: B » ▾ @ 88,198
+bouton « Tutti i pad » @ 133,267
+bouton « 1 » [état « vuoto »] @ 67,347
+bouton [état « vuoto »] @ 124,347
+bouton [état « vuoto »] @ 182,347
+bouton [état « vuoto »] @ 240,347
+bouton « 2 » [état « colpo, forza 100 % »] @ 298,347
+bouton [état « vuoto »] @ 356,347
+bouton [état « vuoto »] @ 414,347
+bouton [état « vuoto »] @ 472,347
+bouton « 3 » [état « vuoto »] @ 67,418
+bouton [état « vuoto »] @ 124,418
+bouton [état « vuoto »] @ 182,418
+bouton [état « vuoto »] @ 240,418
+bouton « 4 » [état « colpo, forza 100 % »] @ 298,418
+bouton [état « vuoto »] @ 356,418
+bouton [état « vuoto »] @ 414,418
+bouton [état « vuoto »] @ 472,418
+texte « Riempi » @ 83,499
+texte « tutto » @ 172,499
+texte « 1/2 » @ 256,499
+texte « 1/4 » @ 331,499
+texte « Spostamento » @ 130,571
+texte « ⇠ » @ 249,571
+texte « ⇢ » @ 324,571
+texte « Cancella » @ 114,643
+texte « Tocca una casella per aggiungere un colpo, fai scorrere il dito per dipingerne diversi. Pressione lunga su un colpo: forza e rullate (×2 a ×8). » [coupé] @ 270,750
+texte « Riprendi il tutorial » @ 135,863
+texte « Ricomincia il tutorial » @ 405,863
+icône ↶ « Annulla » @ 60,953
+image ↷ @ 165,940
+bouton ▶ « il brano » @ 274,953
+texte « 116 Tempo » @ 379,953
+icône ⋮ « Altro » @ 480,953
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « ●  REC » @ 304,1140
+texte « ✎  Annota » @ 404,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 134,1140

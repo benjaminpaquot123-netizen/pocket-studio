@@ -1,0 +1,13 @@
+welcome
+mode_step
+dialogue:wizard
+tab_simple_Morceau
+simple_mix/tab_simple_Mix
+dialogue:play_from_menu
+dialogue:« Il Mix semplice »
+dialogue:« Parte in loop »
+simple_tracks/tab_simple_Morceau
+session/tab_simple_Morceau
+tab_simple_Clavier
+dialogue:track_add_sheet
+dialogue:simple_track_sheet

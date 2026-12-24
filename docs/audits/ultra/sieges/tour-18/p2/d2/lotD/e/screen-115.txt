@@ -1,0 +1,15 @@
+Écran 115 (588x1278)
+icône (maison) «  Start » @ 91,54
+texte « Meine Projekte » @ 367,54
+bouton (étincelles) «   Mach mir einen Track » @ 294,147
+bouton + «   Neuer Song: Stil, Demo oder leer » @ 294,257
+bouton (boîte, flèche vers le haut) « Song importieren (.zip) » › @ 294,367
+bouton (dossier) « Meine Dateien Finden und teilen: M4A, WAV, Video, .zip » › @ 271,489
+bouton « ? » @ 547,489
+bouton « Acid Techno 2 OFFEN gerade eben · 138 BPM · 20 Takte · 0:35 » @ 294,680
+icône ⋮ @ 534,680
+icône (trois points reliés) « Meinen Song teilen » @ 212,739
+bouton « Acid Techno vor 2 Min. · 138 BPM · 100 Takte · 2:54 » @ 294,858
+icône ⋮ @ 534,858
+bouton « Mein erster Beat vor 5 Min. · 120 BPM · Loop von 1 Takt » @ 294,982
+icône ⋮ @ 534,982

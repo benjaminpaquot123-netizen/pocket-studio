@@ -1,0 +1,8 @@
+welcome
+mode_step
+rhythm/tab_simple_Rythme
+synth/tab_simple_Clavier
+dialogue:sound_chooser
+dialogue:track_add_sheet
+acid/tab_simple_Clavier
+dialogue:acid_sounds_name_dialog

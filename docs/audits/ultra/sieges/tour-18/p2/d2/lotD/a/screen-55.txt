@@ -1,0 +1,39 @@
+Écran 55 (588x1278)
+dessin @ 294,36
+texte « Tegenmelodie » @ 248,108
+texte « Sluiten » @ 509,108
+bouton « Breed en levendig » [coupé] @ 140,163
+bouton « Dubstep-wob » [coupé] @ 359,163
+bouton « DnB-reese » @ 103,221
+bouton « Geen effect » @ 274,221
+texte « Het volume dat langzaam van links naar rechts ademt. » @ 258,305
+icône ☆ @ 528,305
+texte « Houd je vinger op een sfeer om hem te horen; laat los en je geluid komt terug. » @ 294,380
+texte « XY-pad, op-neer: » @ 103,440
+bouton « ? » @ 213,440
+bouton « Ruimte » @ 84,510
+bouton « Vuil » @ 199,510
+bouton « Beweging » [sélectionné] @ 328,510
+texte « ↑ Golvend » @ 294,570
+texte « ← Donker » @ 131,855
+texte « ↓ Statisch » @ 293,855
+texte « Helder → » @ 456,855
+texte « Schuif met je vinger om het geluid live te vervormen. Twee keer tikken: terug naar het begingeluid. » @ 294,906
+curseur [état « Neutraal », à 50 %, poignée @ 92,984] @ 92,984
+texte « Kleur » @ 92,1041
+texte « Neutraal » @ 91,1069
+curseur [état « 0 », à 0 %, poignée @ 209,984] @ 227,984
+texte « Vuil » @ 227,1041
+texte « 0 » @ 227,1069
+curseur [état « 0 », à 0 %, poignée @ 344,984] @ 362,984
+texte « Beweging » @ 361,1041
+texte « 0 » @ 362,1069
+curseur [état « 0 », à 0 %, poignée @ 479,984] @ 497,984
+texte « Ruimte » @ 496,1041
+texte « 0 » @ 497,1069
+texte « Gedeelde galm en echo » @ 144,1110
+texte « galm-send » @ 276,1155
+texte « 0% » @ 546,1155
+curseur [état « 0% », à 0 %, poignée @ 30,1221] @ 294,1221
+texte « echo-send » [coupé] @ 276,1275
+texte « 0% » [coupé] @ 546,1276

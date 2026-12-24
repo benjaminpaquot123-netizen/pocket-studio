@@ -1,0 +1,6 @@
+Écran 15 (540x1170)
+texte « Nom du morceau » @ 207,453
+champ « Nom du morceau 12/40 » contenu « Mon projet 1 » @ 270,566
+icône ✕ @ 444,557
+texte « Annuler » @ 322,704
+texte « OK » @ 436,704

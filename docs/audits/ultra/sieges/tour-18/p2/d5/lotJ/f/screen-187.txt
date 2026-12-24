@@ -1,0 +1,9 @@
+Écran 187 (1200x540)
+icône ✕ @ 1140,60
+texte « Tuto de A à Z » @ 564,60
+bouton « 2 La batterie » (rond coché) [coupé] @ 600,125
+bouton « 3 La basse » (rond coché) @ 600,188
+bouton « 4 La boucle 1/3 » [coupé] @ 600,248
+bouton « Revenir en Simple » @ 600,312
+bouton ↺ «  Recommencer le tuto (nouveau morceau vide) » @ 600,396
+texte « Quitter le tuto (tu pourras le reprendre) » @ 600,480

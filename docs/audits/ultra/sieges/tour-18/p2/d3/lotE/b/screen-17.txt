@@ -1,0 +1,36 @@
+Écran 17 (1920x1200)
+dessin @ 960,36
+texte « Partie 1 · A · Intro » @ 636,96
+texte « Fermer » @ 1361,108
+texte « 7 mes. » @ 538,129
+texte « Fait : fondu d'entrée sur A · Intro » @ 663,174
+texte « Revient à plusieurs endroits du morceau (2). Modifier : » @ 773,219
+bouton (étincelles) « Celle-ci seulement » @ 729,291
+bouton (crayon) « Toutes les 2 » @ 1191,291
+bouton (barres de son) « Fill à la fin » @ 729,390
+bouton ❚❚ « Break après · 4 mes. » @ 1191,390
+bouton ❚❚ « Break après · 8 mes. » @ 729,489
+bouton (courbe qui monte) « Montée avant · 4 mes. » [désactivé] @ 1191,489
+bouton (courbe qui monte) « Montée avant · 8 mes. » [désactivé] @ 729,588
+bouton (haut-parleur et ondes) « Fondu d'entrée » @ 1191,588
+bouton (haut-parleur et une onde) « Fondu de sortie » @ 729,687
+bouton (drapeau) « Ajouter une fin » @ 1191,687
+texte « Énergie : 3 » @ 557,759
+bouton « 1 · nappes » @ 580,825
+bouton « 2 · + basse » @ 745,825
+bouton « 3 · + batterie » [sélectionné] @ 923,825
+bouton « 4 · à fond » @ 1093,825
+texte « Longueur » @ 552,891
+champ « mesures » contenu « 7 » @ 844,970
+icône ✕ @ 891,977
+icône − @ 540,970
+icône + @ 621,970
+texte « ×2 » @ 709,970
+texte « OK » [désactivé] @ 979,970
+texte « Partie » @ 534,1049
+icône (crayon) « Renommer » @ 594,1115
+icône ↑ « Monter » [désactivé] @ 762,1115
+icône ↓ « Descendre » @ 930,1115
+icône (deux feuilles) « Dupliquer » @ 1111,1115
+icône + « Insérer après » @ 1305,1115
+icône (poubelle) « Retirer » [coupé] @ 573,1175

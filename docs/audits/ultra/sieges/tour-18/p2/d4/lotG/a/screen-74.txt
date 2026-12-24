@@ -1,0 +1,18 @@
+Écran 74 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 15 (Conga) » @ 177,69
+titre « DŹWIĘKI » @ 169,116
+champ (loupe) contenu « 808 modernes » @ 600,188
+icône ✕ @ 1062,188
+bouton (enceinte) « 808 1 Nowoczesne 808 » @ 600,290
+icône ☆ @ 931,290
+bouton « Użyj » @ 1026,290
+bouton (enceinte) « 808 2 Nowoczesne 808 » @ 600,398
+icône ☆ @ 931,398
+bouton « Użyj » @ 1026,398
+bouton (enceinte) « 808 3 Nowoczesne 808 » [coupé] @ 600,499
+icône ☆ @ 931,506
+bouton « Użyj » @ 1026,506
+texte « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » @ 600,492

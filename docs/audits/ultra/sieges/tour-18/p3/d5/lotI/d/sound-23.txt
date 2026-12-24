@@ -1,0 +1,2 @@
+Son : une écoute a joué depuis l'écran d'avant (fini).
+Le pad live 3 reçoit « Voix · Phrase 1 » (2 mesures) : il jouera quand tu le lanceras (Live › Pads).

@@ -1,0 +1,94 @@
+Écran 44 (588x1278)
+icône ← @ 42,49
+titre « Briques » @ 126,13
+bouton ▶ @ 123,62
+icône − @ 210,62
+texte « 124 BPM » @ 282,62
+icône + @ 354,62
+texte « ■ Arrêté » @ 447,62
+texte « REC » @ 540,62
+icône − @ 452,143
+icône + @ 540,143
+texte « Cases » @ 383,143
+texte « 8 » @ 496,143
+bouton « Lancer à 1 mesure » @ 123,143
+bouton « ? » @ 256,143
+texte « Batterie » @ 153,207
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 153,243
+texte « Acid 303 » @ 274,207
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 274,243
+texte « Synthé » @ 395,207
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 395,243
+texte « Audio 1 » @ 516,207
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 516,243
+bouton « ? » @ 51,227
+bouton « A » @ 51,297
+dessin @ 153,297
+dessin « Acid 303 · A · vide » @ 274,297
+dessin @ 395,297
+dessin « Audio 1 · A · prêt » @ 516,297
+bouton « B » @ 51,348
+dessin @ 153,348
+dessin « Acid 303 · B · vide » @ 274,348
+dessin @ 395,348
+dessin « Audio 1 · B · vide » @ 516,348
+bouton « C » @ 51,399
+dessin @ 153,399
+dessin « Acid 303 · C · vide » @ 274,399
+dessin @ 395,399
+dessin « Audio 1 · C · vide » @ 516,399
+bouton « D » @ 51,450
+dessin @ 153,450
+dessin « Acid 303 · D · vide » @ 274,450
+dessin @ 395,450
+dessin « Audio 1 · D · vide » @ 516,450
+bouton « E » @ 51,501
+dessin @ 153,501
+dessin « Acid 303 · E · vide » @ 274,501
+dessin @ 395,501
+dessin « Audio 1 · E · vide » @ 516,501
+bouton « F » @ 51,552
+dessin @ 153,552
+dessin « Acid 303 · F · vide » @ 274,552
+dessin @ 395,552
+dessin « Audio 1 · F · vide » @ 516,552
+bouton « G » [coupé] @ 51,596
+dessin [coupé] @ 153,596
+dessin « Acid 303 · G · vide » [coupé] @ 274,596
+dessin [coupé] @ 395,596
+dessin « Audio 1 · G · vide » [coupé] @ 516,596
+bouton « ■ Tout » @ 51,650
+bouton « ■ » @ 153,650
+bouton « ■ » @ 274,650
+bouton « ■ » @ 395,650
+bouton « ■ » @ 516,650
+texte « Briques » @ 60,737
+bouton « Pads » [sélectionné] @ 136,737
+texte « Effets » @ 207,737
+texte « Notes » @ 283,737
+texte « Acid 303 » @ 368,737
+icône (quatre coins rentrés) @ 462,737
+icône ⌄ @ 540,737
+titre « PADS LIVE » @ 144,842
+bouton « ? » @ 214,842
+texte « Effets » @ 298,842
+icône ■ «  Tout couper » @ 448,842
+texte « Touche un pad pour lancer son son, retouche-le pour l'arrêter. Tout reste calé sur le temps. » @ 294,917
+bouton « 4 » [désactivé] @ 145,992
+bouton « 6 » [désactivé] @ 226,992
+bouton « 8 » [désactivé] @ 307,992
+bouton « 12 » [désactivé] @ 388,992
+bouton « 16 » [sélectionné] @ 469,992
+texte « Pads : » @ 69,992
+bouton « Boucle de kick 1 mes. » @ 98,1099
+bouton « Clap une fois » @ 228,1099
+bouton « Boucle Acid 303 2 mes. » @ 358,1099
+bouton « Boucle de basse 2 mes. » @ 489,1099
+bouton « Klaxon une fois » [coupé] @ 98,1190
+bouton « Laser une fois » [coupé] @ 228,1190
+bouton « Sirène une fois » [coupé] @ 358,1190
+bouton « Cri « Go go go! » une fois » [coupé] @ 489,1190
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

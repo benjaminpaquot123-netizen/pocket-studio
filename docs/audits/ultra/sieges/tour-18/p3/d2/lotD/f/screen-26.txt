@@ -1,0 +1,34 @@
+Écran 26 (616x1371)
+icône (dossier ouvert) ✓ « Notte in hotel Salvato » @ 174,42
+bouton « Semplice » @ 391,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 150  Tempo » @ 83,114
+icône « Build-up battuta 116/224 » ▾ @ 274,114
+bouton « ? » @ 571,114
+texte (rond coché) « Tutto pronto: nessun solo dimenticato, nessuna traccia muta. » @ 308,191
+bouton (clap de cinéma) «   Video per i social · 30 s » @ 308,275
+bouton (notes sur une pile) « Altri file Traccia per traccia, MIDI, FLAC… (passa alla modalità Pro) » › @ 286,380
+bouton « ? » @ 564,380
+bouton (boîte, flèche vers le bas) « Condividi il brano (.zip) Per un altro dispositivo o una copia di sicurezza » › @ 286,500
+bouton « ? » @ 564,500
+bouton « M4A · per condividere » [sélectionné] @ 167,659
+bouton « WAV · qualità massima » @ 172,740
+bouton (trois points reliés) «   Condividi » @ 308,836
+bouton (dossier) « I miei file Ritrova e condividi: M4A, WAV, video, .zip » › @ 286,938
+bouton « ? » @ 564,938
+bouton (boussole) « Guida  · Cambia un suono 35 % » ⌃ [état « chiuso »] @ 308,1083
+icône ↶ « Annulla » @ 77,1155
+image ↷ @ 189,1145
+bouton ■ « il brano » @ 302,1155
+texte « 150 Tempo » @ 421,1155
+icône ⋮ « Altro » @ 539,1155
+onglet (lignes et note) « Il mio brano » @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Tastiera » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Condividi » [sélectionné] @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

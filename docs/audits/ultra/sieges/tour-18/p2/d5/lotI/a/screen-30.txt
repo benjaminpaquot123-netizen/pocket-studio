@@ -1,0 +1,39 @@
+Écran 30 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 165,42
+bouton « シンプル » @ 375,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 120  テンポ » @ 79,114
+bouton « ? » @ 543,114
+icône ← «  マイソング » @ 93,180
+texte « リミックス » @ 241,180
+texte « 最大 7 分。分離した曲は直近 3 曲と、あなたの曲で使っている曲が残ります。 » [coupé] @ 294,216
+titre « Ma chanson préférée » @ 174,305
+icône (poubelle) @ 510,319
+texte « 0:40 · 120 BPM · A マイナー » @ 165,337
+texte « あなたの曲：120 BPM » @ 139,381
+texte « 各トラックから部分を選んで、パッド、Live、またはトラックに置こう。 » @ 294,434
+bouton « 自分の曲と一緒に鳴らす » @ 294,510
+bouton ▶ «  試聴 » @ 120,594
+texte « 各トラックをオン/オフ。再生中でもOK。 » @ 378,594
+bouton « ドラム » [état « 停止中 »] @ 102,684
+bouton « ベース » [état « 停止中 »] @ 230,684
+bouton « 残り » [état « 停止中 »] @ 358,684
+bouton « ボーカル » [état « 停止中 »] @ 486,684
+bouton + «  曲を選ぶ » @ 294,816
+bouton ✂ «  好きなところを切り出す » @ 294,903
+bouton (boussole) « ガイド  · ベースを足そう 14 % » ⌃ [état « 折りたたみ »] @ 294,990
+icône ↶ « 元に戻す » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 曲 » @ 288,1062
+texte « 120 テンポ » @ 402,1062
+icône ⋮ « その他 » @ 516,1062
+onglet (lignes et note) « マイソング » @ 54,1158
+onglet (quatre carrés) « リズム » @ 174,1158
+onglet (touches de piano) « 鍵盤 » @ 294,1158
+onglet (curseurs) « ミックス » @ 414,1158
+onglet (trois points reliés) « シェア » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

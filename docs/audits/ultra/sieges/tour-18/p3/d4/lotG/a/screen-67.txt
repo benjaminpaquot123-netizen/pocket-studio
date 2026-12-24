@@ -1,0 +1,5 @@
+Écran 67 (1920x1200)
+texte « Bu sesi sakla » @ 697,481
+champ « Ses adı » contenu «  » @ 960,584
+texte « İptal » @ 1173,709
+texte « Sakla » [désactivé] @ 1288,709

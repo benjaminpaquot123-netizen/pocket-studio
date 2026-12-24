@@ -1,0 +1,29 @@
+Écran 86 (588x1278)
+champ (crayon) « اسم القطعة » contenu « الغناء · القطعة 10 » @ 335,512
+texte « حسنًا » @ 69,512
+texte « 3.0 ث · الغناء » @ 498,610
+bouton @ 528,686
+bouton @ 444,686
+bouton @ 360,686
+bouton ✓ [sélectionné] @ 276,686
+bouton @ 192,686
+bouton @ 108,686
+bouton ▶ «  استمع » @ 294,782
+bouton ✂ «  عدّل في الأغنية › » @ 294,878
+texte « تُستخدم هنا: باد 2 · A. حذفها من الورشة لا يمسّ تلك الأماكن. لن يُزال شيء من مشاريعك. » @ 294,974
+icône (dossier ouvert) « الأغاني » @ 540,1057
+icône ↶ « تراجع » @ 459,1057
+icône ↷ « إعادة » [désactivé] @ 394,1057
+bouton ▶ « الأغنية » @ 319,1057
+texte « 120 السرعة » @ 229,1057
+icône (trois points reliés) « مشاركة » @ 148,1057
+icône (boussole) « المرشد 5 % » [état « مطويّ »] @ 60,1057
+onglet (ligne brisée et points) « البنية » @ 534,1158
+onglet (touches de piano) « الأصوات » [sélectionné] @ 414,1158
+onglet (curseurs) « المكس » @ 294,1158
+onglet (neuf points) « المباشر » @ 174,1158
+onglet ⋮ « المزيد » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

@@ -1,0 +1,12 @@
+Écran 82 (1035x1243)
+texte « BenStudio » @ 269,92
+texte « Que veux-tu faire ? » @ 347,182
+bouton ✓ « Continuer Pro Roue libre Neurofunk · 18 mes. · 0:25 Sauvegardé à l'instant » → @ 518,406
+bouton (étincelles) « Nouveau morceau Un style en une touche, ou « Fais-moi un morceau ». » → @ 518,702
+bouton (dossier ouvert) « Mes projets Ouvrir un autre morceau, le copier ou le renommer. » → @ 518,944
+bouton « Remix Séparation des pistes : batterie, basse, voix et le reste. » (quatre vagues) → [coupé] @ 518,1082
+bouton « ↓ 6 autres » @ 819,1129
+texte « ●  REC » @ 761,1213
+texte « ✎  Noter » @ 884,1213
+texte « ⋯ » @ 987,1213
+texte « Mode retours » @ 359,1213

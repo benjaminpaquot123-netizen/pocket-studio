@@ -1,0 +1,20 @@
+Écran 91 (900x1509)
+texte « Moje projekty » @ 327,94
+texte « Edytowana część » @ 498,104
+texte « Cofnij » @ 614,102
+texte « Nagraj » @ 699,102
+texte « Graj tę część » @ 779,116
+texte « Tempo » @ 184,114
+texte « Twoje ścieżki » @ 450,240
+texte « Przewodnik: na jakim etapie jest twój utwór » @ 130,1147
+bouton « Ukryj podpisy » @ 352,1199
+bouton « 🐞 Zgłoś błąd » @ 550,1199
+texte « Kolejność części » @ 89,1304
+texte « Twoje ścieżki » @ 269,1304
+texte « Głośności » @ 451,1304
+texte « Graj na żywo » @ 633,1304
+texte « Projekty, pomoc » @ 813,1304
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

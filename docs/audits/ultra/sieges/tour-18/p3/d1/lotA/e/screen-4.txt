@@ -1,0 +1,71 @@
+Écran 4 (1035x1243)
+icône (dossier ouvert) ✓ « Beat pertamaku Tersimpan » @ 219,42
+texte « Pro » @ 466,42
+bouton « A » ▾ @ 541,42
+icône ↶ [désactivé] @ 616,42
+icône ↷ [désactivé] @ 688,42
+icône ● @ 760,42
+bouton ▶ « bagian ini » @ 833,42
+bouton ▶ « lagu » @ 918,42
+icône (trois points reliés) @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Drum 16 pad » @ 71,186
+onglet « Acid 303 Loop acid » @ 213,186
+onglet « Vokal Mikrofon » @ 368,186
+onglet « Remix Pisahkan » @ 519,186
+bouton « Synth » ⋮ @ 672,186
+icône ♪ « Suara » @ 813,186
+bouton « Efek » @ 942,186
+bouton + «  Trek » [coupé] @ 1012,186
+image → @ 1024,187
+texte « Bagian: A » @ 68,249
+bouton « Keyboard » @ 91,324
+bouton « Not » [sélectionné] @ 217,324
+icône (poubelle et traits) «  Kosongkan » [désactivé] @ 924,324
+texte « Atur suara trek ↓ » @ 124,411
+bouton ● «  Rekam melodiku » @ 226,504
+icône (chronomètre) «  1 » @ 489,504
+bouton (horloge et flèche) «  Simpan yang barusan kumainkan » [désactivé] @ 753,504
+bouton « ? » @ 995,504
+texte « − » @ 623,621
+texte « + » @ 769,621
+bouton « ✏ Gambar » [sélectionné] @ 121,621
+bouton « ⬚ Pilih » @ 267,621
+bouton « Lihat semua » @ 421,621
+texte «   Zoom » @ 548,621
+texte « 120% » @ 696,621
+texte « − » [désactivé] @ 141,702
+icône « 1 birama » ▾ @ 247,702
+texte « + » @ 353,702
+bouton « 1/16 » @ 502,702
+bouton « 1/8 » [sélectionné] @ 596,702
+bouton « 1/4 » @ 685,702
+bouton « 1/2 » @ 775,702
+texte « Loop » @ 65,702
+texte «   Not » @ 427,702
+bouton « 1/8 » @ 141,777
+bouton « 1/16 » [sélectionné] @ 234,777
+bouton « 1/16 t » @ 338,777
+bouton « 1/32 » @ 444,777
+texte «   Grid » @ 67,777
+bouton « Akor » @ 90,858
+bouton « Ghost bass » @ 225,858
+texte « Sesuai irama 50% » @ 423,858
+texte « 100% » @ 586,858
+bouton « ? » @ 658,858
+texte « Hapus » [désactivé] @ 735,858
+texte « birama » @ 84,915
+bouton « 1 » @ 559,927
+texte « E » [coupé] @ 84,975
+dessin « Grid not: 0 not » [coupé] @ 559,975
+bouton (boussole) « Panduan  · Tambah melodi 23 % » ⌃ [état « diciutkan »] @ 517,1027
+onglet (ligne brisée et points) « Struktur » @ 99,1123
+onglet (touches de piano) « Suara » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Lainnya » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Catat » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Mode masukan » @ 385,1213

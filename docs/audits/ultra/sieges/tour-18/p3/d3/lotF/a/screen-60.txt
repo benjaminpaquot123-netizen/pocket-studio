@@ -1,0 +1,21 @@
+Écran 60 (1920x1200)
+texte « Terug » @ 246,36
+texte « Het deel spelen » @ 464,36
+texte « Je opname maken » @ 1729,36
+texte « Tempo » @ 1057,96
+texte « Ritme » @ 165,138
+texte « Vanaf een deel spelen » @ 402,173
+texte « Onderdelen en sporen » @ 201,236
+texte « Wanneer het start » @ 437,234
+texte « Spelen, opnemen » @ 173,305
+texte « Volumes » @ 176,362
+texte « Geluid uit » @ 327,360
+texte « Bestand of video » @ 90,465
+texte « Alles stoppen » @ 198,1034
+texte « Dit spoor stoppen » @ 487,1034
+bouton « De labels verbergen » @ 1526,1098
+bouton « 🐞 Een bug melden » @ 1787,1098
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noteren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 828,1170

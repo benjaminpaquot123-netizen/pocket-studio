@@ -1,0 +1,30 @@
+Écran 21 (1035x1243)
+dessin @ 518,93
+texte « 0:16 » [coupé] @ 104,140
+texte « satu bagian yang di-loop » [coupé] @ 279,140
+bouton ▶ «  Dengar » [coupé] @ 878,148
+texte « Panjang loop » @ 132,200
+bouton « 4 » @ 104,251
+bouton « 8 » [sélectionné] @ 188,251
+bouton « 16 » @ 272,251
+bouton « 32 » @ 358,251
+interrupteur « Ganti nama lagu juga » [non coché] @ 518,341
+bouton « Streaming » @ 314,431
+bouton « Klub » @ 448,431
+bouton « Otomatis (gaya) » @ 612,431
+bouton « Mati » [sélectionné] @ 775,431
+bouton « ? » @ 852,431
+texte « Target loudness » @ 148,431
+image (i dans un rond) @ 83,502
+texte « Belum ada lagu: bagianmu dikirim sebagai loop (8 birama). » @ 540,500
+bouton « Edit lagu » @ 194,565
+bouton (clap de cinéma) «   Video untuk medsos · 30 dtk » @ 518,655
+bouton (notes sur une pile) « File lain Trek demi trek, MIDI, FLAC… di Mix » › @ 496,751
+bouton « ? » @ 946,751
+bouton (boîte, flèche vers le bas) « Bagikan lagu (.zip) Untuk perangkat lain atau salinan cadangan » › @ 496,853
+bouton « ? » @ 946,853
+bouton « M4A · untuk berbagi » @ 197,1003
+bouton « WAV · kualitas maks » [sélectionné] @ 466,1003
+bouton (trois points reliés) «   Bagikan » @ 518,1099
+bouton (dossier) « File-ku Temukan dan bagikan: M4A, WAV, video, .zip » › @ 496,1201
+bouton « ? » @ 946,1201

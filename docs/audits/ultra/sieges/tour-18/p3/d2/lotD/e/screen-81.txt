@@ -1,0 +1,11 @@
+Écran 81 (616x1371)
+texte « Linea del tempo » @ 172,342
+texte « • Tocca una casella: muta o riattiva la traccia in questa parte. » @ 308,420
+texte « • Due tocchi su una casella: aprila nel suo editor, su quella parte. » @ 308,495
+texte « • Tocca il nome di una traccia: cambia il suo suono (il kit per la batteria). » @ 308,570
+texte « • Pressione lunga sulla bandierina di una parte: la sua scheda (Fill, Break, Build-up…). » @ 308,645
+texte « • Pressione lunga su una casella: aprila, cambia parte, ripeti, taglia, duplica. » @ 308,720
+texte « • Tocca il righello: suona da quella parte. » @ 240,780
+texte « • Pressione lunga poi trascina: su una bandierina, sposta la parte; sulle battute, crea un loop. » @ 308,840
+texte « • Due dita: zoom. Un dito che scorre ferma “Segui”, Play lo rimette. » @ 308,915
+texte « Capito » @ 528,1017

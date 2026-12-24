@@ -1,0 +1,8 @@
+Écran 78 (1035x1243)
+texte « C'est prêt » @ 259,380
+texte « Roue-libre-morceau-20261224-051933.m4a, une copie est aussi dans Musique › BenStudio. » @ 517,524
+texte « −20,7 LUFS intégrés · crête −8,1 dBTP » @ 469,640
+texte « M4A, 48 kHz, 256 kb/s · 25 s » @ 392,698
+texte « Cible : aucune (Volume visé désactivé) » @ 480,756
+texte « Voir mes fichiers » @ 615,858
+texte « OK » @ 853,858

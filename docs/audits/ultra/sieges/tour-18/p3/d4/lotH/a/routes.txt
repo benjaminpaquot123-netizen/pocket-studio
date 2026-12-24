@@ -1,0 +1,22 @@
+launch
+dialogue:new_project
+dialogue:start_empty_style_none
+dialogue:mode_step
+tab_Sons
+dialogue:scene_menu
+dialogue:section_Intro
+dialogue:track_add_sheet
+tab_Structure
+dialogue:part_sheet
+tab_Mix
+live_screen/tab_Live
+tab_Plus
+dialogue:mode_switch
+?
+tab_simple_Morceau
+tab_simple_Rythme
+tab_simple_Clavier
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« 曲をシェア · マイソング-曲-20261224-06151 »
+dialogue:share_bilan

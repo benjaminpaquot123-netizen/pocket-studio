@@ -1,0 +1,41 @@
+Écran 30 (540x1170)
+icône (dossier ouvert) ✓ @ 149,42
+bouton « プロ » @ 330,42
+icône ● @ 407,42
+bouton ▶ « このパート » @ 487,42
+texte « ポストサビ 38/100 » @ 231,144
+bouton « 116 BPM » @ 61,144
+bouton (flèches en boucle) [état « オフ »] @ 414,144
+bouton « ? » @ 495,144
+image (courbe) @ 0,0
+texte « 曲全体（100 小節）で1小節に1つの値。ポイント間はなめらかに変化します。 » [coupé] @ 270,206
+bouton (pinceau) « 描く » [sélectionné] @ 118,253
+bouton (courbe) « 直線 » @ 279,253
+texte « スムーズ » @ 299,335
+bouton (carré en pointillé) « 範囲 » @ 118,336
+icône (loupe −) @ 78,418
+texte « ×4 » @ 139,418
+icône (loupe +) @ 200,418
+icône ← @ 78,496
+icône → @ 377,496
+texte « 14〜38 小節 » @ 227,496
+texte « 100% » @ 81,558
+texte « 50% » @ 81,636
+texte « 0% » @ 87,721
+texte « 小節 » [coupé] @ 81,776
+bouton (boussole) « ガイド  · キック：音、パターン、鳴る場所 31 % » ⌃ [état « 折りたたみ »] @ 270,819
+icône (dossier ouvert) « 曲 » @ 48,904
+bouton ■ « 曲 » @ 309,905
+texte « 116 テンポ » @ 400,904
+icône ↶ « 元に戻す » @ 139,905
+icône ↷ « やり直す » [désactivé] @ 224,905
+icône (trois points reliés) « シェア » @ 491,905
+onglet (touches de piano) « サウンド » @ 160,1032
+onglet (curseurs) « ミックス » [sélectionné] @ 271,1032
+onglet ⋮ « その他 » @ 491,1032
+onglet (ligne brisée et points) « 構成 » @ 49,1032
+onglet (neuf points) « Live » @ 381,1032
+texte « フィードバックモード » @ 121,1140
+texte « ●  REC » @ 285,1140
+texte « ✎  メモ » @ 398,1140
+texte « ⋯ » @ 492,1140

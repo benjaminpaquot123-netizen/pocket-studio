@@ -1,0 +1,797 @@
+#0 SIEGE lang=ko device=phone360 font=100 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.4 simule_s=2.4 jvm_s=19.6 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 7004efe01b | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 270 390
+#1 DOIGT welcome_guided « 곡을 만들어 주세요 »
+#2 ROUTE mode_step | MODE simple | EMPREINTE b570b400d8 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 270 635
+#2 DOIGT mode_card_simple « 간단 »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE 6e39022743 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#3 LAYOUT CONTRAST « 삭제 » 4.30:1 (needs 4.5:1, 14 sp)
+#3 LAYOUT CONTRAST « 삭제 » 4.44:1 (needs 4.5:1, 14 sp)
+#3 > touche 270 560
+#3 DOIGT wizard_family_House « House »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE d4b0257dce | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « 참고용: John Summit & Hayla – Where You Are (2023) » ellipsized (« … »)
+#4 > touche 300 858
+#4 DOIGT wizard_style_deep_house « Deep house »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE 8db28daa01 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 298 941
+#5 DOIGT wizard_style_play_deep_house «  만들고 듣기 »
+#6 ROUTE dialogue:wizard | MODE simple | EMPREINTE afd295e838 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CONTRAST « 전체 » 4.24:1 (needs 4.5:1, 16 sp)
+#6 > touche 270 234
+#6 DOIGT rien (texte « 트랙 이름을 눌러 소리를 바꾸고, ▶로 따로 들어 보세요. »)
+#7 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE de4f658d32 | project=p-71531a13 no tuto
+#7 SON Son : le morceau joue (partie « F »).
+#7 LAYOUT CONTRAST « 시작하기 » 4.30:1 (needs 4.5:1, 12 sp)
+#7 > touche 211 114
+#7 DOIGT top_position « 빌드업 »
+#8 ROUTE dialogue:play_from_menu | MODE simple | EMPREINTE 52a473852a | project=p-71531a13 no tuto
+#8 SON Son : le morceau joue (partie « F »).
+#8 > touche 259 598
+#8 DOIGT play_from_6 « 7 · 드롭 »
+#9 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE be9a273241 | project=p-71531a13 no tuto
+#9 SON Son : le morceau joue (partie « F »).
+#9 > touche 270 498
+#9 DOIGT guide_bar « 가이드 »
+#10 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE dd8ba000b8 | project=p-71531a13 no tuto
+#10 SON Son : le morceau joue (partie « F »).
+#10 > touche 195 646
+#10 DOIGT simple_track_inst:2 « 리드 »
+#11 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE a5bc56ee1a | project=p-71531a13 no tuto
+#11 SON Son : le morceau joue (partie « C »).
+#11 LAYOUT OVERLAP « 리드의 사운드 » over the touchable « 패널 닫기 » (124 x 33 dp)
+#11 LAYOUT OVERLAP « 닫기 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#11 LAYOUT OVERLAP « 사운드를 탭하세요. 곡 전체에서 이 트랙의 사운드를 바꿔요. » over the touchable « 패널 닫기 » (305 x 19 dp)
+#11 LAYOUT OVERLAP « 멜로디 » over the touchable « 패널 닫기 » (44 x 24 dp)
+#11 LAYOUT OVERLAP « 멜로디 » over the touchable « 패널 닫기 » (38 x 21 dp)
+#11 LAYOUT OVERLAP « 밝게 · 길게 » over the touchable « 패널 닫기 » (56 x 19 dp)
+#11 LAYOUT OVERLAP « 사각파 멜로디 » over the touchable « 패널 닫기 » (79 x 21 dp)
+#11 LAYOUT OVERLAP « 텅 빈 · 길게 » over the touchable « 패널 닫기 » (59 x 19 dp)
+#11 LAYOUT OVERLAP « 애시드 멜로디 » over the touchable « 패널 닫기 » (79 x 21 dp)
+#11 LAYOUT OVERLAP « 슈퍼소우 » over the touchable « 패널 닫기 » (51 x 21 dp)
+#11 LAYOUT OVERLAP « 밝게 · 두꺼운 » over the touchable « 패널 닫기 » (67 x 19 dp)
+#11 LAYOUT OVERLAP « 트랜스 멜로디 » over the touchable « 패널 닫기 » (79 x 21 dp)
+#11 LAYOUT OVERLAP « 후버 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#11 LAYOUT OVERLAP « 랜덤 » over the touchable « 패널 닫기 » (27 x 21 dp)
+#11 LAYOUT OVERLAP « 이 사운드 저장 » over the touchable « 패널 닫기 » (85 x 21 dp)
+#11 LAYOUT OVERLAP « “이 사운드 저장”을 누르면 즐겨찾기에 넣어 모든 프로젝트에서 써요. » over the touchable « 패널 닫기 » (321 x 37 dp)
+#11 LAYOUT OVERLAP « 리얼 악기 » over the touchable « 패널 닫기 » (53 x 19 dp)
+#11 LAYOUT OVERLAP « 노트 하나하나 녹음했어요. 한 번만 받으면 돼요 (Wi-Fi 권장). 그동안 트랙은 신스 사운드로 재생돼요. » over the touchable « 패널 닫기 » (317 x 28 dp)
+#11 > touche 250 658
+#11 DOIGT synth_sounds_19 « 슈퍼소우 »
+#12 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 1b6889df98 | project=p-71531a13 no tuto
+#12 SON Son : le morceau joue (partie « C »).
+#12 LAYOUT OVERLAP « Deep house » over « 새 사운드: 슈퍼소우 » (90 x 11 dp)
+#12 LAYOUT OVERLAP « 저장됨 » over « 새 사운드: 슈퍼소우 » (34 x 10 dp)
+#12 LAYOUT OVERLAP « Deep house » over the touchable « 닫기 » (92 x 19 dp)
+#12 LAYOUT OVERLAP « 저장됨 » over the touchable « 닫기 » (34 x 19 dp)
+#12 LAYOUT OVERLAP « 간단 » over the touchable « 닫기 » (25 x 21 dp)
+#12 LAYOUT OVERLAP « 이 파트 » over the touchable « 닫기 » (22 x 15 dp)
+#12 LAYOUT OVERLAP « 실행 취소 » over the touchable « 이 파트 재생 이 파트 재생 » (25 x 21 dp)
+#12 LAYOUT CONTRAST « 실행 취소 » 3.63:1 (needs 4.5:1, 14 sp)
+#12 LAYOUT LABEL « done_bar » touchable without text nor description
+#12 > touche 462 646
+#12 DOIGT simple_volume_inst:2
+#13 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 8af9012c23 | project=p-71531a13 no tuto
+#13 SON Son : le morceau joue (partie « C »).
+#13 LAYOUT OVERLAP « 리드 » over the touchable « 패널 닫기 » (40 x 33 dp)
+#13 LAYOUT OVERLAP « 볼륨 » over the touchable « 패널 닫기 » (29 x 24 dp)
+#13 LAYOUT OVERLAP « 보통 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#13 LAYOUT OVERLAP « 이것만 듣기 » over the touchable « 패널 닫기 » (67 x 21 dp)
+#13 LAYOUT OVERLAP «   사운드 바꾸기 » over the touchable « 패널 닫기 » (87 x 21 dp)
+#13 LAYOUT OVERLAP «   이름 바꾸기 » over the touchable « 패널 닫기 » (74 x 21 dp)
+#13 LAYOUT OVERLAP «   트랙 삭제 (실행 취소 가능) » over the touchable « 패널 닫기 » (159 x 21 dp)
+#13 > touche 472 570
+#13 DOIGT dans:simple_track_sheet « 닫기 »
+#14 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 12b29df2a5 | project=p-71531a13 no tuto
+#14 SON Son : le morceau joue (partie « C »).
+#14 > touche 381 1050
+#14 DOIGT tab_simple_Mix « 믹스 »
+#15 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 626d27f97a | project=p-71531a13 no tuto
+#15 SON Son : le morceau joue (partie « C »).
+#15 LAYOUT CONTRAST « Acid 303 » 4.41:1 (needs 4.5:1, 13 sp)
+#15 > touche 237 192
+#15 DOIGT help_간단 믹스 « “간단 믹스”란 뭘까요? »
+#15 AIDE help_
+#16 ROUTE dialogue:« 간단 믹스 » | MODE simple | EMPREINTE 6e297abee8 | project=p-71531a13 no tuto
+#16 SON Son : le morceau joue (partie « C »).
+#16 > touche 447 717
+#16 DOIGT #2592 « 알겠어요 »
+#17 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 916fb32045 | project=p-71531a13 no tuto
+#17 SON Son : le morceau joue (partie « C »).
+#17 > touche 407 792
+#17 DOIGT scroll_hint « ↓ 아래에 더 있어요 »
+#18 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE f6154b8c8f | project=p-71531a13 no tuto
+#18 SON Son : le morceau joue (partie « C »).
+#18 LAYOUT OVERLAP « 직접 해 보세요: 들려야 할 소리는 올리고, 방해되는 소리는 내리세요. ▶를 누르면 트랙 하나만 들을 수 있어요. » over the touchable « 템포: 분당 120박 템포 바꾸기 » (62 x 4 dp)
+#18 LAYOUT OVERLAP « 직접 해 보세요: 들려야 할 소리는 올리고, 방해되는 소리는 내리세요. ▶를 누르면 트랙 하나만 들을 수 있어요. » over the touchable « 파트부터 재생 » (98 x 4 dp)
+#18 LAYOUT OVERLAP « 직접 해 보세요: 들려야 할 소리는 올리고, 방해되는 소리는 내리세요. ▶를 누르면 트랙 하나만 들을 수 있어요. » over the touchable « 화면 이름표 » (24 x 4 dp)
+#18 LAYOUT CONTRAST « Acid 303 » 4.34:1 (needs 4.5:1, 13 sp)
+#18 > touche 271 1050
+#18 DOIGT tab_simple_Clavier « 건반 »
+#19 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE d860d3f4b3 | project=p-71531a13 no tuto
+#19 SON Son : le morceau joue (partie « C »).
+#19 LAYOUT CUT « Stab 1 · 셀렉션 House » ellipsized (« … »)
+#19 LAYOUT TARGET « E♭ 4 재생 » 14 x 91 dp (touch 48 x 91)
+#19 LAYOUT TARGET « A♭ 4 재생 » 14 x 91 dp (touch 48 x 91)
+#19 LAYOUT TARGET « B♭ 4 재생 » 14 x 91 dp (touch 48 x 91)
+#19 LAYOUT TARGET « E♭ 5 재생 » 14 x 91 dp (touch 48 x 91)
+#19 LAYOUT TARGET « A♭ 5 재생 » 14 x 91 dp (touch 48 x 91)
+#19 LAYOUT TARGET « B♭ 5 재생 » 14 x 91 dp (touch 48 x 91)
+#19 > touche 505 186
+#19 DOIGT track_2 « 리드 »
+#20 ROUTE dialogue:track_menu_sound | MODE simple | EMPREINTE 3e2db6d1fd | project=p-71531a13 no tuto
+#20 SON Son : le morceau joue (partie « H »).
+#20 > retour
+#20 RETOUR
+#21 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE bb90cd3748 | project=p-71531a13 no tuto
+#21 SON Son : le morceau joue (partie « H »).
+#21 > touche 351 42
+#21 DOIGT top_mode « 간단 모드. 눌러서 모드를 바꾸세요. »
+#22 ROUTE dialogue:mode_switch | MODE simple | EMPREINTE cbf436a1ae | project=p-71531a13 no tuto
+#22 SON Son : le morceau joue (partie « H »).
+#22 > touche 270 729
+#22 DOIGT mode_card_pro « 프로 »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE e58a117226 | project=p-71531a13 no tuto
+#23 SON Son : le morceau joue (partie « H »).
+#23 > touche 459 186
+#23 DOIGT track_sound_2 « 리드 사운드 바꾸기 »
+#24 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE deb1b9bd16 | project=p-71531a13 no tuto
+#24 SON Son : le morceau joue (partie « H »).
+#24 LAYOUT OVERLAP « 리드 » over the touchable « 패널 닫기 » (29 x 24 dp)
+#24 LAYOUT OVERLAP « 리드 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#24 LAYOUT OVERLAP « 톱니파 · 길게 » over the touchable « 패널 닫기 » (67 x 19 dp)
+#24 LAYOUT OVERLAP « 사각파 리드 » over the touchable « 패널 닫기 » (67 x 21 dp)
+#24 LAYOUT OVERLAP « 사각파 · 길게 » over the touchable « 패널 닫기 » (67 x 19 dp)
+#24 LAYOUT OVERLAP « 애시드 리드 » over the touchable « 패널 닫기 » (67 x 21 dp)
+#24 LAYOUT OVERLAP « 톱니파 · 7보이스 · 길게 » over the touchable « 패널 닫기 » (119 x 19 dp)
+#24 LAYOUT OVERLAP « 트랜스 리드 » over the touchable « 패널 닫기 » (67 x 21 dp)
+#24 LAYOUT OVERLAP « 톱니파 · 4보이스 · 길게 » over the touchable « 패널 닫기 » (120 x 19 dp)
+#24 LAYOUT CONTRAST « 톱니파 · 7보이스 · 길게 » 4.08:1 (needs 4.5:1, 12 sp)
+#24 > touche 472 108
+#24 DOIGT sound_chooser_close « 닫기 »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE 87b9e5738f | project=p-71531a13 no tuto
+#25 SON Son : le morceau joue (partie « H »).
+#25 > touche 376 186
+#25 DOIGT track_2 « 리드 »
+#26 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE 79e1e0190f | project=p-71531a13 no tuto
+#26 SON Son : le morceau joue (partie « H »).
+#26 > touche 211 267
+#26 DOIGT track_menu_sheet « 트랙 시트 (레이어, 기록) »
+#27 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE 887c0dd9f1 | project=p-71531a13 no tuto
+#27 SON Son : le morceau joue (partie « H »).
+#27 LAYOUT OVERLAP « 시트: 리드 » over the touchable « 패널 닫기 » (90 x 33 dp)
+#27 LAYOUT OVERLAP « 사운드, 언제, 어떤 이펙트, 얼마나 자주, 다른 곳: 이 트랙의 모든 것. » over the touchable « 패널 닫기 » (262 x 37 dp)
+#27 LAYOUT OVERLAP « 사운드 » over the touchable « 패널 닫기 » (36 x 19 dp)
+#27 LAYOUT OVERLAP « 슈퍼소우 » over the touchable « 패널 닫기 » (59 x 24 dp)
+#27 LAYOUT OVERLAP « 사운드 바꾸기 » over the touchable « 패널 닫기 » (80 x 21 dp)
+#27 LAYOUT OVERLAP « 레이어 (1/4 사운드) » over the touchable « 패널 닫기 » (115 x 21 dp)
+#27 LAYOUT OVERLAP « 언제 » over the touchable « 패널 닫기 » (24 x 19 dp)
+#27 LAYOUT OVERLAP « 파트 22개 중 22개에서 재생돼요. » over the touchable « 패널 닫기 » (194 x 21 dp)
+#27 LAYOUT OVERLAP « 1 » over the touchable « 패널 닫기 » (5 x 18 dp)
+#27 LAYOUT OVERLAP « 인트로 2 » over the touchable « 패널 닫기 » (47 x 19 dp)
+#27 LAYOUT OVERLAP « 2 » over the touchable « 패널 닫기 » (8 x 18 dp)
+#27 LAYOUT OVERLAP « 인트로 » over the touchable « 패널 닫기 » (36 x 19 dp)
+#27 LAYOUT OVERLAP « 3 » over the touchable « 패널 닫기 » (8 x 18 dp)
+#27 LAYOUT OVERLAP « 4 » over the touchable « 패널 닫기 » (9 x 18 dp)
+#27 LAYOUT OVERLAP « 그루브 » over the touchable « 패널 닫기 » (36 x 19 dp)
+#27 LAYOUT OVERLAP « 5 » over the touchable « 패널 닫기 » (8 x 18 dp)
+#27 LAYOUT OVERLAP « 빌드업 » over the touchable « 패널 닫기 » (36 x 19 dp)
+#27 LAYOUT OVERLAP « → 17개 더 » over the touchable « 패널 닫기 » (55 x 19 dp)
+#27 LAYOUT OVERLAP « 스타일 추천: 가끔 떨어뜨리는 에코 걸린 보컬 조각 몇 개. » over the touchable « 패널 닫기 » (289 x 19 dp)
+#27 LAYOUT OVERLAP « 어떤 이펙트를 얼마나 » over the touchable « 패널 닫기 » (120 x 19 dp)
+#27 LAYOUT OVERLAP « 1. » over the touchable « 패널 닫기 » (11 x 20 dp)
+#27 LAYOUT OVERLAP « 소프트 클리퍼 » over the touchable « 패널 닫기 » (92 x 24 dp)
+#27 LAYOUT OVERLAP « 마진 8 dB » over the touchable « 패널 닫기 » (55 x 19 dp)
+#27 LAYOUT OVERLAP « 소리 레벨 위로 튀어나온 피크를 둥글게 다듬어요: 펌핑 없이 더 촘촘하게. 베이스에 OTT 앞에 걸기 딱이에요. » over the touchable « 패널 닫기 » (267 x 55 dp)
+#27 LAYOUT OVERLAP « 2. » over the touchable « 패널 닫기 » (13 x 20 dp)
+#27 LAYOUT OVERLAP « 코러스 » over the touchable « 패널 닫기 » (44 x 24 dp)
+#27 LAYOUT OVERLAP « 속도 0.20 Hz » over the touchable « 패널 닫기 » (77 x 19 dp)
+#27 LAYOUT OVERLAP « 소리를 두껍고 넓게 해요. » over the touchable « 패널 닫기 » (128 x 19 dp)
+#27 LAYOUT OVERLAP « 3. » over the touchable « 패널 닫기 » (13 x 11 dp)
+#27 LAYOUT OVERLAP « 핑퐁 에코 » over the touchable « 패널 닫기 » (63 x 13 dp)
+#27 LAYOUT OVERLAP « 타임 점 1/8 » over the touchable « 패널 닫기 » (60 x 10 dp)
+#27 > touche 171 468
+#27 DOIGT track_sheet_layers « 레이어 (1/4 사운드) »
+#28 ROUTE dialogue:layers_editor | MODE pro | EMPREINTE dc942be1e6 | project=p-71531a13 no tuto
+#28 SON Son : le morceau joue (partie « D »).
+#28 LAYOUT OVERLAP « 레이어: 리드 » over the touchable « 패널 닫기 » (110 x 33 dp)
+#28 LAYOUT OVERLAP « 최대 4개 사운드가 같은 노트를 각자 자리에서 연주해요. » over the touchable « 패널 닫기 » (211 x 37 dp)
+#28 LAYOUT OVERLAP « 트랙 사운드 » over the touchable « 패널 닫기 » (66 x 19 dp)
+#28 LAYOUT OVERLAP « 레이어 추가 » over the touchable « 패널 닫기 » (66 x 19 dp)
+#28 LAYOUT OVERLAP « 뭐가 빠졌을까요? » over the touchable « 패널 닫기 » (99 x 21 dp)
+#28 LAYOUT OVERLAP « + » over the touchable « 패널 닫기 » (11 x 24 dp)
+#28 LAYOUT OVERLAP « 서브 » over the touchable « 패널 닫기 » (29 x 24 dp)
+#28 LAYOUT OVERLAP « 나머지 아래에 깔끔하고 가운데 잡힌 저음 » over the touchable « 패널 닫기 » (211 x 19 dp)
+#28 LAYOUT OVERLAP « 바디 » over the touchable « 패널 닫기 » (29 x 24 dp)
+#28 LAYOUT OVERLAP « 중음에 더 많은 바디감 » over the touchable « 패널 닫기 » (113 x 19 dp)
+#28 LAYOUT OVERLAP « 어택 » over the touchable « 패널 닫기 » (29 x 24 dp)
+#28 LAYOUT OVERLAP « 노트 시작에 더 많은 스냅 » over the touchable « 패널 닫기 » (128 x 19 dp)
+#28 LAYOUT OVERLAP « 에어 » over the touchable « 패널 닫기 » (29 x 24 dp)
+#28 LAYOUT OVERLAP « 더 많은 공기감, 한 옥타브 위 » over the touchable « 패널 닫기 » (146 x 19 dp)
+#28 > touche 270 906
+#28 DOIGT layers_add_body « + »
+#29 ROUTE dialogue:layers_editor | MODE pro | EMPREINTE 0ccd4cca6f | project=p-71531a13 no tuto
+#29 SON Son : le morceau joue (partie « D »).
+#29 LAYOUT OVERLAP « ← 뒤로 » over the touchable « 패널 닫기 » (42 x 21 dp)
+#29 LAYOUT OVERLAP « “바디” 레이어의 사운드 » over the touchable « 패널 닫기 » (157 x 24 dp)
+#29 LAYOUT OVERLAP « 신스 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#29 LAYOUT OVERLAP « Plaits 신스 » over the touchable « 패널 닫기 » (67 x 21 dp)
+#29 LAYOUT OVERLAP « 베이스 » over the touchable « 패널 닫기 » (44 x 24 dp)
+#29 LAYOUT OVERLAP « 라운드 베이스 » over the touchable « 패널 닫기 » (79 x 21 dp)
+#29 LAYOUT OVERLAP « 서브 베이스 » over the touchable « 패널 닫기 » (67 x 21 dp)
+#29 LAYOUT OVERLAP « 삼각파 · 길게 » over the touchable « 패널 닫기 » (67 x 19 dp)
+#29 LAYOUT OVERLAP « 리스 베이스 » over the touchable « 패널 닫기 » (67 x 21 dp)
+#29 LAYOUT OVERLAP « 모던 리스 » over the touchable « 패널 닫기 » (54 x 21 dp)
+#29 LAYOUT OVERLAP « 톱니파 · 5보이스 · 길게 » over the touchable « 패널 닫기 » (119 x 19 dp)
+#29 LAYOUT OVERLAP « 워블 베이스 » over the touchable « 패널 닫기 » (67 x 21 dp)
+#29 LAYOUT OVERLAP « 토킹 베이스 » over the touchable « 패널 닫기 » (67 x 21 dp)
+#29 LAYOUT OVERLAP « 그로울 베이스 » over the touchable « 패널 닫기 » (79 x 21 dp)
+#29 LAYOUT CONTRAST « ← 뒤로 » 4.30:1 (needs 4.5:1, 14 sp)
+#29 > touche 84 423
+#29 DOIGT layer_synth_sounds_back
+#29 DIALOGUE 0.5 s
+#30 ROUTE dialogue:layers_editor | MODE pro | EMPREINTE e8e18c85b0 | project=p-71531a13 no tuto
+#30 SON Son : le morceau joue (partie « D »).
+#30 LAYOUT OVERLAP « 사운드 찾기 (사이렌…) » over the touchable « 패널 닫기 » (153 x 24 dp)
+#30 LAYOUT OVERLAP « 사운드 16개 » over the touchable « 패널 닫기 » (63 x 19 dp)
+#30 LAYOUT OVERLAP « 사운드 6개 » over the touchable « 패널 닫기 » (57 x 19 dp)
+#30 LAYOUT OVERLAP « 패드 » over the touchable « 패널 닫기 » (29 x 24 dp)
+#30 LAYOUT OVERLAP « 사운드 4개 » over the touchable « 패널 닫기 » (57 x 19 dp)
+#30 LAYOUT OVERLAP « 플럭 » over the touchable « 패널 닫기 » (29 x 24 dp)
+#30 LAYOUT OVERLAP « 건반 » over the touchable « 패널 닫기 » (29 x 24 dp)
+#30 LAYOUT OVERLAP « 사운드 2개 » over the touchable « 패널 닫기 » (57 x 19 dp)
+#30 LAYOUT OVERLAP « 이펙트 » over the touchable « 패널 닫기 » (44 x 24 dp)
+#30 LAYOUT OVERLAP « 사운드의 ☆를 누르면 “즐겨찾기”에서 다시 찾을 수 있어요. » over the touchable « 패널 닫기 » (288 x 37 dp)
+#30 LAYOUT CONTRAST « ← 뒤로 » 4.37:1 (needs 4.5:1, 14 sp)
+#30 > touche 270 827
+#30 DOIGT layer_synth_sounds_folder_Pluck « 플럭 »
+#30 DIALOGUE 0.3 s
+#31 ROUTE dialogue:layers_editor | MODE pro | EMPREINTE 221f75d810 | project=p-71531a13 no tuto
+#31 SON Son : le morceau joue (partie « D »).
+#31 LAYOUT OVERLAP « 플럭 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#31 LAYOUT OVERLAP « 사각파 · 짧게 » over the touchable « 패널 닫기 » (67 x 19 dp)
+#31 LAYOUT OVERLAP « 퓨처 플럭 » over the touchable « 패널 닫기 » (54 x 21 dp)
+#31 LAYOUT OVERLAP « 톱니파 · 4보이스 · 짧게 » over the touchable « 패널 닫기 » (120 x 19 dp)
+#31 LAYOUT OVERLAP « 아르페지오 » over the touchable « 패널 닫기 » (63 x 21 dp)
+#31 LAYOUT OVERLAP « 벨 » over the touchable « 패널 닫기 » (13 x 21 dp)
+#31 LAYOUT OVERLAP « 삼각파 · 짧게 » over the touchable « 패널 닫기 » (67 x 19 dp)
+#31 > touche 250 846
+#31 DOIGT layer_synth_sounds_27 « 퓨처 플럭 »
+#31 DIALOGUE 0.3 s
+#32 ROUTE dialogue:layers_editor | MODE pro | EMPREINTE f1346968b6 | project=p-71531a13 no tuto
+#32 SON Son : le morceau joue (partie « D »).
+#32 LAYOUT OVERLAP « 레이어 1 · 퓨처 플럭 » over the touchable « 패널 닫기 » (115 x 19 dp)
+#32 LAYOUT OVERLAP « 뮤트 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#32 LAYOUT OVERLAP « 빼기 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#32 LAYOUT OVERLAP « 볼륨 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#32 LAYOUT OVERLAP « 0.0 dB » over the touchable « 패널 닫기 » (44 x 20 dp)
+#32 LAYOUT OVERLAP « 팬 » over the touchable « 패널 닫기 » (13 x 21 dp)
+#32 LAYOUT OVERLAP « 가운데 » over the touchable « 패널 닫기 » (38 x 21 dp)
+#32 LAYOUT OVERLAP « 옥타브 » over the touchable « 패널 닫기 » (38 x 21 dp)
+#32 LAYOUT OVERLAP « − » over the touchable « 패널 닫기 » (9 x 20 dp)
+#32 LAYOUT OVERLAP « 0 » over the touchable « 패널 닫기 » (11 x 24 dp)
+#32 LAYOUT OVERLAP « + » over the touchable « 패널 닫기 » (9 x 20 dp)
+#32 LAYOUT OVERLAP « + » over the touchable « 패널 닫기 » (11 x 23 dp)
+#32 LAYOUT OVERLAP « 나머지 아래에 깔끔하고 가운데 잡힌 저음 » over the touchable « 패널 닫기 » (211 x 9 dp)
+#32 > touche 123 529
+#32 DOIGT layer_alone_0 « 이것만 듣기 »
+#32 DIALOGUE 2.3 s
+#33 ROUTE dialogue:layers_editor | MODE pro | EMPREINTE 65b941d0a2 | project=p-71531a13 no tuto
+#33 SON Son : le morceau joue (partie « D »).
+#33 LAYOUT OVERLAP « 솔로 ✓ » over the touchable « 패널 닫기 » (42 x 21 dp)
+#33 > touche 104 529
+#33 DOIGT layer_alone_0 « 솔로 ✓ »
+#33 DIALOGUE 0.2 s
+#34 ROUTE dialogue:layers_editor | MODE pro | EMPREINTE f1346968b6 | project=p-71531a13 no tuto
+#34 SON Son : le morceau joue (partie « D »).
+#34 > glisse 414 725 340 725
+#34 DOIGT layer_gain_slider_0 « 볼륨 »
+#34 DIALOGUE 0.7 s
+#35 ROUTE dialogue:layers_editor | MODE pro | EMPREINTE ac2dc12b4a | project=p-71531a13 no tuto
+#35 SON Son : le morceau joue (partie « D »).
+#35 LAYOUT OVERLAP « −4.5 dB » over the touchable « 패널 닫기 » (53 x 20 dp)
+#35 > glisse 270 840 340 840
+#35 DOIGT layer_pan_slider_0 « 팬 »
+#35 DIALOGUE 2.3 s
+#36 ROUTE dialogue:layers_editor | MODE pro | EMPREINTE 12b63806d3 | project=p-71531a13 no tuto
+#36 SON Son : le morceau joue (partie « D »).
+#36 LAYOUT OVERLAP « 오른쪽 29 » over the touchable « 패널 닫기 » (59 x 21 dp)
+#36 > touche 211 924
+#36 DOIGT layer_octave_down_0 « − »
+#36 DIALOGUE 0.3 s
+#37 ROUTE dialogue:layers_editor | MODE pro | EMPREINTE 3bfccd3408 | project=p-71531a13 no tuto
+#37 SON Son : le morceau joue (partie « D »).
+#37 LAYOUT OVERLAP « −1 » over the touchable « 패널 닫기 » (17 x 24 dp)
+#37 > touche 144 610
+#37 DOIGT layer_sound_0 « 사운드 바꾸기 »
+#37 DIALOGUE 2.3 s
+#38 ROUTE dialogue:layers_editor | MODE pro | EMPREINTE 08abab4608 | project=p-71531a13 no tuto
+#38 SON Son : le morceau joue (partie « F »).
+#38 > touche 84 423
+#38 DOIGT layer_synth_sounds_back
+#38 DIALOGUE 0.2 s
+#39 ROUTE dialogue:layers_editor | MODE pro | EMPREINTE 20bd858e60 | project=p-71531a13 no tuto
+#39 SON Son : le morceau joue (partie « F »).
+#39 > touche 270 727
+#39 DOIGT layer_synth_sounds_folder_Nappes « 패드 »
+#39 DIALOGUE 0.3 s
+#40 ROUTE dialogue:layers_editor | MODE pro | EMPREINTE 21dad20658 | project=p-71531a13 no tuto
+#40 SON Son : le morceau joue (partie « F »).
+#40 LAYOUT OVERLAP « 패드 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#40 LAYOUT OVERLAP « 톱니파 · 천천히 올라감 » over the touchable « 패널 닫기 » (116 x 19 dp)
+#40 LAYOUT OVERLAP « 웜 패드 » over the touchable « 패널 닫기 » (41 x 21 dp)
+#40 LAYOUT OVERLAP « 삼각파 · 천천히 올라감 » over the touchable « 패널 닫기 » (116 x 19 dp)
+#40 LAYOUT OVERLAP « 퓨처 베이스 코드 » over the touchable « 패널 닫기 » (95 x 21 dp)
+#40 LAYOUT OVERLAP « 스트링 » over the touchable « 패널 닫기 » (38 x 21 dp)
+#40 > touche 250 846
+#40 DOIGT layer_synth_sounds_23 « 웜 패드 »
+#40 DIALOGUE 0.3 s
+#41 ROUTE dialogue:layers_editor | MODE pro | EMPREINTE 98db27b9c5 | project=p-71531a13 no tuto
+#41 SON Son : le morceau joue (partie « F »).
+#41 LAYOUT OVERLAP « 레이어 1 · 웜 패드 » over the touchable « 패널 닫기 » (103 x 19 dp)
+#41 > touche 144 610
+#41 DOIGT layer_sound_0 « 사운드 바꾸기 »
+#41 DIALOGUE 2.7 s
+#42 ROUTE dialogue:layers_editor | MODE pro | EMPREINTE 08abab4608 | project=p-71531a13 no tuto
+#42 SON Son : le morceau joue (partie « F »).
+#42 > retour
+#42 RETOUR
+#42 DIALOGUE 0.3 s
+#43 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE 98629c30d0 | project=p-71531a13 no tuto
+#43 SON Son : le morceau joue (partie « G »).
+#43 LAYOUT OVERLAP « 레이어 포함: 웜 패드 » over the touchable « 패널 닫기 » (117 x 21 dp)
+#43 LAYOUT OVERLAP « 레이어 (2/4 사운드) » over the touchable « 패널 닫기 » (118 x 21 dp)
+#43 LAYOUT OVERLAP « 소리를 두껍고 넓게 해요. » over the touchable « 패널 닫기 » (128 x 11 dp)
+#43 > glisse 270 1050 270 350
+#43 DOIGT rien (texte « 소리 레벨 위로 튀어나온 피크를 둥글게 다듬어요: 펌핑 없이 더 촘촘하게 »)
+#43 DIALOGUE 0.2 s
+#44 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE 0ade19744f | project=p-71531a13 no tuto
+#44 SON Son : le morceau joue (partie « G »).
+#44 LAYOUT OVERLAP « 인트로 2 » over the touchable « 패널 닫기 » (47 x 9 dp)
+#44 LAYOUT OVERLAP « 인트로 » over the touchable « 패널 닫기 » (36 x 9 dp)
+#44 LAYOUT OVERLAP « 그루브 » over the touchable « 패널 닫기 » (36 x 9 dp)
+#44 LAYOUT OVERLAP « 빌드업 » over the touchable « 패널 닫기 » (36 x 9 dp)
+#44 LAYOUT OVERLAP « 3. » over the touchable « 패널 닫기 » (13 x 20 dp)
+#44 LAYOUT OVERLAP « 핑퐁 에코 » over the touchable « 패널 닫기 » (63 x 24 dp)
+#44 LAYOUT OVERLAP « 타임 점 1/8 » over the touchable « 패널 닫기 » (60 x 19 dp)
+#44 LAYOUT OVERLAP « 노트마다 왼쪽 오른쪽으로 튕겨요. » over the touchable « 패널 닫기 » (174 x 19 dp)
+#44 LAYOUT OVERLAP « 4. » over the touchable « 패널 닫기 » (14 x 20 dp)
+#44 LAYOUT OVERLAP « 파라메트릭 EQ » over the touchable « 패널 닫기 » (100 x 24 dp)
+#44 LAYOUT OVERLAP « 주파수 632 Hz » over the touchable « 패널 닫기 » (83 x 19 dp)
+#44 LAYOUT OVERLAP « 정확한 대역 하나: 깎기, 올리기, 저음 자르기. » over the touchable « 패널 닫기 » (229 x 19 dp)
+#44 LAYOUT OVERLAP « 5. » over the touchable « 패널 닫기 » (13 x 20 dp)
+#44 LAYOUT OVERLAP « 와이드너 » over the touchable « 패널 닫기 » (59 x 24 dp)
+#44 LAYOUT OVERLAP « 폭 100% » over the touchable « 패널 닫기 » (51 x 19 dp)
+#44 LAYOUT OVERLAP « 소리를 스테레오로 넓혀요, 저음은 가운데에 남아요. » over the touchable « 패널 닫기 » (264 x 19 dp)
+#44 LAYOUT OVERLAP « 센드: 리버브 30 %, 에코 35 % » over the touchable « 패널 닫기 » (183 x 21 dp)
+#44 LAYOUT OVERLAP « 이펙트 설정 » over the touchable « 패널 닫기 » (67 x 21 dp)
+#44 LAYOUT OVERLAP « 얼마나 자주 » over the touchable « 패널 닫기 » (66 x 19 dp)
+#44 LAYOUT OVERLAP « 곡 전체에 체인 하나. » over the touchable « 패널 닫기 » (117 x 21 dp)
+#44 LAYOUT OVERLAP « • 리버브 : 올라감 (Intro, Groove, 드롭, Break, Fin) » over the touchable « 패널 닫기 » (280 x 41 dp)
+#44 LAYOUT OVERLAP « 다른 곳에도? » over the touchable « 패널 닫기 » (73 x 16 dp)
+#44 > glisse 270 1050 270 300
+#44 DOIGT rien (texte « • 리버브 : 올라감 (Intro, Groove, 드롭, Break, F »)
+#44 DIALOGUE 0.2 s
+#45 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE f86f3f11f0 | project=p-71531a13 no tuto
+#45 SON Son : le morceau joue (partie « G »).
+#45 LAYOUT OVERLAP « 이펙트 설정 » over the touchable « 패널 닫기 » (67 x 19 dp)
+#45 LAYOUT OVERLAP « 다른 곳에도? » over the touchable « 패널 닫기 » (73 x 19 dp)
+#45 LAYOUT OVERLAP « ↗ » over the touchable « 패널 닫기 » (13 x 24 dp)
+#45 LAYOUT OVERLAP « 이 사운드를 즐겨찾기에 저장 » over the touchable « 패널 닫기 » (188 x 24 dp)
+#45 LAYOUT OVERLAP « 이 패턴을 다른 파트에서 다시 쓰기 » over the touchable « 패널 닫기 » (225 x 24 dp)
+#45 LAYOUT OVERLAP « 이 체인 복사할 곳… » over the touchable « 패널 닫기 » (130 x 24 dp)
+#45 LAYOUT OVERLAP « 기록 » over the touchable « 패널 닫기 » (24 x 19 dp)
+#45 LAYOUT OVERLAP « “웜 패드” 레이어 사운드 바뀜 » over the touchable « 패널 닫기 » (167 x 21 dp)
+#45 LAYOUT OVERLAP « 방금 · 직접 » over the touchable « 패널 닫기 » (57 x 19 dp)
+#45 LAYOUT OVERLAP « 되돌리기 » over the touchable « 패널 닫기 » (51 x 21 dp)
+#45 LAYOUT OVERLAP « 레이어 설정됨: 퓨처 플럭 » over the touchable « 패널 닫기 » (143 x 21 dp)
+#45 LAYOUT OVERLAP « 레이어 추가됨: 퓨처 플럭 » over the touchable « 패널 닫기 » (143 x 21 dp)
+#45 > touche 230 488
+#45 DOIGT track_sheet_favorite « ↗ »
+#45 DIALOGUE 0.2 s
+#46 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE 376bd109d6 | project=p-71531a13 no tuto
+#46 SON Son : le morceau joue (partie « G »).
+#46 LAYOUT OVERLAP « 소리를 스테레오로 넓혀요, 저음은 가운데에 남아요. » over the touchable « 패널 닫기 » (264 x 16 dp)
+#46 > glisse 270 300 270 1100
+#46 DOIGT rien
+#46 DIALOGUE 0.2 s
+#47 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE 0d94ac05b5 | project=p-71531a13 no tuto
+#47 SON Son : le morceau joue (partie « G »).
+#47 > glisse 270 300 270 1100
+#47 DOIGT rien
+#47 DIALOGUE 0.3 s
+#48 ROUTE tab_Sons | MODE pro | EMPREINTE 9b359372aa | project=p-71531a13 no tuto
+#48 SON Son : le morceau joue (partie « C »).
+#48 > touche 372 186
+#48 DOIGT track_2 « 리드 »
+#49 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE f8f9415c01 | project=p-71531a13 no tuto
+#49 SON Son : le morceau joue (partie « C »).
+#49 > touche 211 267
+#49 DOIGT track_menu_sheet « 트랙 시트 (레이어, 기록) »
+#50 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE a24d8fa7fd | project=p-71531a13 no tuto
+#50 SON Son : le morceau joue (partie « C »).
+#50 > glisse 270 1100 270 100
+#50 DOIGT rien (texte « 소리 레벨 위로 튀어나온 피크를 둥글게 다듬어요: 펌핑 없이 더 촘촘하게 »)
+#51 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE 10b19e4415 | project=p-71531a13 no tuto
+#51 SON Son : le morceau joue (partie « C »).
+#51 LAYOUT OVERLAP « 소리 레벨 위로 튀어나온 피크를 둥글게 다듬어요: 펌핑 없이 더 촘촘하게. 베이스에 OTT 앞에 걸기 딱이에요. » over the touchable « 패널 닫기 » (267 x 29 dp)
+#51 > touche 240 1010
+#51 DOIGT track_sheet_reuse « ↗ »
+#52 ROUTE session/tab_Structure | MODE pro | EMPREINTE ba1164badf | project=p-71531a13 no tuto
+#52 SON Son : le morceau joue (partie « C »).
+#52 > glisse 270 800 270 200
+#52 DOIGT song_chords « 곡 코드 »
+#53 ROUTE session/tab_Structure | MODE pro | EMPREINTE c663c16aa4 | project=p-71531a13 no tuto
+#53 SON Son : le morceau joue (partie « C »).
+#53 > touche 462 690
+#53 DOIGT part_menu_6
+#53 DIALOGUE 0.3 s
+#54 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE c3af5a31d7 | project=p-71531a13 no tuto
+#54 SON Son : le morceau joue (partie « C »).
+#54 LAYOUT OVERLAP « 파트 7 · C · 드롭 » over the touchable « 패널 닫기 » (148 x 33 dp)
+#54 LAYOUT OVERLAP « 1마디 » over the touchable « 패널 닫기 » (35 x 21 dp)
+#54 LAYOUT OVERLAP « 곡의 여러 곳에서 다시 나옵니다 (6). 수정: » over the touchable « 패널 닫기 » (241 x 21 dp)
+#54 LAYOUT OVERLAP « 이것만 » over the touchable « 패널 닫기 » (38 x 21 dp)
+#54 LAYOUT OVERLAP « 6마다 » over the touchable « 패널 닫기 » (34 x 21 dp)
+#54 LAYOUT OVERLAP « 끝에 필인 » over the touchable « 패널 닫기 » (54 x 21 dp)
+#54 LAYOUT OVERLAP « 뒤에 브레이크 · 4마디 » over the touchable « 패널 닫기 » (105 x 20 dp)
+#54 LAYOUT OVERLAP « 뒤에 브레이크 · 8마디 » over the touchable « 패널 닫기 » (105 x 20 dp)
+#54 LAYOUT OVERLAP « 앞에 빌드업 · 4마디 » over the touchable « 패널 닫기 » (108 x 20 dp)
+#54 LAYOUT OVERLAP « 앞에 빌드업 · 8마디 » over the touchable « 패널 닫기 » (108 x 20 dp)
+#54 LAYOUT OVERLAP « 페이드 인 » over the touchable « 패널 닫기 » (54 x 21 dp)
+#54 LAYOUT OVERLAP « 페이드 아웃 » over the touchable « 패널 닫기 » (67 x 21 dp)
+#54 LAYOUT OVERLAP « 끝 더하기 » over the touchable « 패널 닫기 » (54 x 21 dp)
+#54 LAYOUT OVERLAP « 벌스 추가 » over the touchable « 패널 닫기 » (54 x 21 dp)
+#54 LAYOUT OVERLAP « 에너지: 3 » over the touchable « 패널 닫기 » (54 x 21 dp)
+#54 LAYOUT OVERLAP « 1 · 패드 » over the touchable « 패널 닫기 » (43 x 21 dp)
+#54 LAYOUT OVERLAP « 2 · + 베이스 » over the touchable « 패널 닫기 » (71 x 21 dp)
+#54 LAYOUT OVERLAP « 3 · + 드럼 » over the touchable « 패널 닫기 » (59 x 21 dp)
+#54 LAYOUT OVERLAP « 4 · 풀파워 » over the touchable « 패널 닫기 » (59 x 21 dp)
+#54 LAYOUT OVERLAP « 길이 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#54 LAYOUT OVERLAP « ×2 » over the touchable « 패널 닫기 » (18 x 20 dp)
+#54 LAYOUT OVERLAP « 마디 » over the touchable « 패널 닫기 » (23 x 19 dp)
+#54 LAYOUT OVERLAP « 확인 » over the touchable « 패널 닫기 » (13 x 41 dp)
+#54 > glisse 270 1000 270 250
+#54 DOIGT rien
+#54 DIALOGUE 0.2 s
+#55 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 3e9742c9d0 | project=p-71531a13 no tuto
+#55 SON Son : le morceau joue (partie « C »).
+#55 LAYOUT OVERLAP « 파트 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#55 LAYOUT OVERLAP « 이름 바꾸기 » over the touchable « 패널 닫기 » (67 x 21 dp)
+#55 LAYOUT OVERLAP « 위로 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#55 LAYOUT OVERLAP « 아래로 » over the touchable « 패널 닫기 » (38 x 21 dp)
+#55 LAYOUT OVERLAP « 복제 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#55 LAYOUT OVERLAP « 뒤에 넣기 » over the touchable « 패널 닫기 » (54 x 21 dp)
+#55 LAYOUT OVERLAP « 재생 중인 것 » over the touchable « 패널 닫기 » (70 x 21 dp)
+#55 > touche 270 1071
+#55 DOIGT part_what_plays_6 « 재생 중인 것 »
+#55 DIALOGUE 0.4 s
+#56 ROUTE dialogue:what_plays | MODE pro | EMPREINTE 5a047e7c45 | project=p-71531a13 no tuto
+#56 SON Son : le morceau joue (partie « I »).
+#56 LAYOUT CONTRAST « 닫기 » 3.63:1 (needs 4.5:1, 14 sp)
+#56 > touche 445 1098
+#56 DOIGT what_plays_close « 닫기 »
+#56 DIALOGUE 0.2 s
+#57 ROUTE session/tab_Structure | MODE pro | EMPREINTE 4d8e3cc954 | project=p-71531a13 no tuto
+#57 SON Son : le morceau joue (partie « I »).
+#57 > touche 84 186
+#57 DOIGT structure_timeline « 타임라인 »
+#58 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 4db79f2bef | project=p-71531a13 no tuto
+#58 SON Son : le morceau joue (partie « I »).
+#58 LAYOUT TARGET « 드럼 소리 드럼 소리 끄기 켜짐 » 40 x 22 dp (touch 48 x 48)
+#58 LAYOUT TARGET « 드럼 트랙만 듣기 꺼짐 » 40 x 22 dp (touch 48 x 48)
+#58 LAYOUT TARGET « 베이스 소리 베이스 소리 끄기 켜짐 » 40 x 22 dp (touch 48 x 48)
+#58 LAYOUT TARGET « 베이스 트랙만 듣기 꺼짐 » 40 x 22 dp (touch 48 x 48)
+#58 LAYOUT TARGET « 스탭 소리 스탭 소리 끄기 켜짐 » 40 x 22 dp (touch 48 x 48)
+#58 LAYOUT TARGET « 스탭 트랙만 듣기 꺼짐 » 40 x 22 dp (touch 48 x 48)
+#58 > glisse 60 800 60 350
+#58 DOIGT timeline_mute_inst:1 « 스탭 소리 »
+#59 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 6827e70806 | project=p-71531a13 no tuto
+#59 SON Son : le morceau joue (partie « I »).
+#59 LAYOUT TARGET « 리드 소리 리드 소리 끄기 켜짐 » 40 x 22 dp (touch 48 x 48)
+#59 LAYOUT TARGET « 리드 트랙만 듣기 꺼짐 » 40 x 22 dp (touch 48 x 48)
+#59 LAYOUT TARGET « 카운터 멜로디 소리 카운터 멜로디 소리 끄기 켜짐 » 40 x 22 dp (touch 48 x 48)
+#59 LAYOUT TARGET « 카운터 멜로디 트랙만 듣기 꺼짐 » 40 x 22 dp (touch 48 x 48)
+#59 > appui-long 320 535
+#59 DOIGT rien
+#60 ROUTE dialogue:tl_open | MODE pro | EMPREINTE a633b0a6b5 | project=p-71531a13 no tuto
+#60 SON Son : le morceau joue (partie « I »).
+#60 > touche 172 103
+#60 DOIGT tl_open « 노트에서 열기 »
+#61 ROUTE synth/tab_Sons | MODE pro | EMPREINTE aa7b3f4d15 | project=p-71531a13 no tuto
+#61 SON Son : le morceau joue (partie « I »).
+#61 > touche 239 677
+#61 DOIGT mode_select « ⬚ 선택 »
+#62 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 484d514865 | project=p-71531a13 no tuto
+#62 SON Son : le morceau joue (partie « I »).
+#62 > touche 243 954
+#62 DOIGT thumb_play « 정지 »
+#63 ROUTE synth/tab_Sons | MODE pro | EMPREINTE cecad84b98 | project=p-71531a13 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 203 784
+#63 DOIGT select_all « 전체 »
+#64 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1bebe87f10 | project=p-71531a13 no tuto
+#64 SON Son : rien ne joue.
+#64 LAYOUT CONTRAST « 전체 » 3.82:1 (needs 4.5:1, 14 sp)
+#64 > touche 175 859
+#64 DOIGT sel_copy « 복사 »
+#65 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0709b03520 | project=p-71531a13 no tuto
+#65 SON Son : rien ne joue.
+#65 LAYOUT CONTRAST « 복사 » 3.88:1 (needs 4.5:1, 14 sp)
+#65 > touche 348 42
+#65 DOIGT top_scene « 현재 파트: I · 드롭 3. 탭해서 파트를 바꿔요. »
+#66 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE 39dc36d936 | project=p-71531a13 no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 257 526
+#66 DOIGT scene_pick_6 « G · 빌드업 2 »
+#67 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 55f3cc57b7 | project=p-71531a13 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 317 859
+#67 DOIGT sel_paste « 3마디에 붙여넣기 »
+#68 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c5e58484bf | project=p-71531a13 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 122 954
+#68 DOIGT thumb_undo « 실행 취소 »
+#69 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 5cbe8dd901 | project=p-71531a13 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 348 42
+#69 DOIGT top_scene « 현재 파트: G · 빌드업 2. 탭해서 파트를 바꿔요. »
+#70 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE 4c3ce599d6 | project=p-71531a13 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 257 166
+#70 DOIGT scene_pick_1 « B · 그루브 »
+#71 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3323cf5e42 | project=p-71531a13 no tuto
+#71 SON Son : rien ne joue.
+#71 > glisse 270 880 270 350
+#71 DOIGT sel_paste « 7마디에 붙여넣기 »
+#72 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 115697e5fa | project=p-71531a13 no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT TARGET « C6 C6 재생 » 36 x 20 dp (touch 48 x 48)
+#72 LAYOUT TARGET « B5 재생 » 36 x 20 dp (touch 48 x 48)
+#72 LAYOUT TARGET « B♭5 재생 » 36 x 20 dp (touch 48 x 48)
+#72 LAYOUT TARGET « A5 재생 » 36 x 20 dp (touch 48 x 48)
+#72 LAYOUT TARGET « A♭5 재생 » 36 x 20 dp (touch 48 x 48)
+#72 LAYOUT TARGET « G5 재생 » 36 x 20 dp (touch 48 x 48)
+#72 LAYOUT TARGET « G♭5 재생 » 36 x 20 dp (touch 48 x 48)
+#72 LAYOUT TARGET « F5 재생 » 36 x 20 dp (touch 48 x 48)
+#72 LAYOUT TARGET « E5 재생 » 36 x 20 dp (touch 48 x 48)
+#72 LAYOUT TARGET « E♭5 재생 » 36 x 20 dp (touch 48 x 48)
+#72 LAYOUT TARGET « D5 재생 » 36 x 20 dp (touch 48 x 48)
+#72 LAYOUT TARGET « D♭5 재생 » 36 x 20 dp (touch 48 x 48)
+#72 LAYOUT TARGET « C5 C5 재생 » 36 x 20 dp (touch 48 x 48)
+#72 LAYOUT TARGET « B4 재생 » 36 x 20 dp (touch 48 x 48)
+#72 LAYOUT TARGET « B♭4 재생 » 36 x 20 dp (touch 48 x 48)
+#72 > touche 316 341
+#72 DOIGT sel_paste « 7마디에 붙여넣기 »
+#73 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7f60ccde97 | project=p-71531a13 no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT CONTRAST « 8마디에 붙여넣기 » 3.88:1 (needs 4.5:1, 14 sp)
+#73 > touche 122 954
+#73 DOIGT thumb_undo « 실행 취소 »
+#74 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 62f4d71ccf | project=p-71531a13 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 297 410
+#74 DOIGT roll_bar_0 « 1 »
+#75 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 249ac07a50 | project=p-71531a13 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 372 186
+#75 DOIGT track_2 « 리드 »
+#76 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE b9014bfc3d | project=p-71531a13 no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 211 267
+#76 DOIGT track_menu_sheet « 트랙 시트 (레이어, 기록) »
+#77 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE 54a091eb53 | project=p-71531a13 no tuto
+#77 SON Son : rien ne joue.
+#77 > glisse 270 1100 270 100
+#77 DOIGT rien (texte « 소리 레벨 위로 튀어나온 피크를 둥글게 다듬어요: 펌핑 없이 더 촘촘하게 »)
+#78 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE 3a9a2a647a | project=p-71531a13 no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 190 1094
+#78 DOIGT track_sheet_copy « ↗ »
+#79 ROUTE dialogue:track_sheet_copy_inst:0 | MODE pro | EMPREINTE 7755a05283 | project=p-71531a13 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 132 938
+#79 DOIGT track_sheet_copy_inst:3 « 카운터 멜로디 »
+#80 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE 271bd556c6 | project=p-71531a13 no tuto
+#80 SON Son : rien ne joue.
+#80 LAYOUT OVERLAP « 어떤 이펙트를 얼마나 » over the touchable « 패널 닫기 » (120 x 6 dp)
+#80 > glisse 270 300 270 850
+#80 DOIGT rien
+#81 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE 9afd652c6a | project=p-71531a13 no tuto
+#81 SON Son : rien ne joue.
+#81 LAYOUT OVERLAP « 사운드 바꾸기 » over the touchable « 패널 닫기 » (80 x 18 dp)
+#81 LAYOUT OVERLAP « 이펙트 설정 » over the touchable « 패널 닫기 » (67 x 15 dp)
+#81 > glisse 270 1130 270 60
+#81 DOIGT rien
+#82 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE 01afe2ccd4 | project=p-71531a13 no tuto
+#82 SON Son : rien ne joue.
+#82 LAYOUT OVERLAP « 2분 전 · 직접 » over the touchable « 패널 닫기 » (69 x 19 dp)
+#82 > touche 435 863
+#82 DOIGT track_sheet_revert_c3 « 되돌리기 »
+#83 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE f8ab53cd90 | project=p-71531a13 no tuto
+#83 SON Son : rien ne joue.
+#83 LAYOUT OVERLAP « 2분 전 · 직접 · 되돌림 » over the touchable « 패널 닫기 » (115 x 19 dp)
+#83 LAYOUT OVERLAP « 3분 전 · 직접 » over the touchable « 패널 닫기 » (69 x 19 dp)
+#83 > glisse 270 200 270 1130
+#83 DOIGT rien
+#84 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE ebb7a4735f | project=p-71531a13 no tuto
+#84 SON Son : rien ne joue.
+#84 > glisse 270 300 270 640
+#84 DOIGT track_sheet_part_2 « 파트 3, 인트로: 재생 »
+#85 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE f741c55fac | project=p-71531a13 no tuto
+#85 SON Son : rien ne joue.
+#85 LAYOUT OVERLAP « 사운드 » over the touchable « 패널 닫기 » (36 x 13 dp)
+#85 LAYOUT OVERLAP « 레이어 포함: 퓨처 플럭 » over the touchable « 패널 닫기 » (130 x 21 dp)
+#85 LAYOUT OVERLAP « 정확한 대역 하나: 깎기, 올리기, 저음 자르기. » over the touchable « 패널 닫기 » (229 x 11 dp)
+#85 > touche 173 352
+#85 DOIGT track_sheet_layers « 레이어 (2/4 사운드) »
+#86 ROUTE dialogue:layers_editor | MODE pro | EMPREINTE acf15d0ca3 | project=p-71531a13 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 254 529
+#86 DOIGT layer_mute_0 « 뮤트 »
+#87 ROUTE dialogue:layers_editor | MODE pro | EMPREINTE 5f607e7a58 | project=p-71531a13 no tuto
+#87 SON Son : rien ne joue.
+#87 LAYOUT OVERLAP « 뮤트됨 » over the touchable « 패널 닫기 » (38 x 21 dp)
+#87 > touche 309 610
+#87 DOIGT layer_remove_0 « 빼기 »
+#88 ROUTE dialogue:layers_editor | MODE pro | EMPREINTE d2393d9f73 | project=p-71531a13 no tuto
+#88 SON Son : rien ne joue.
+#88 > touche 472 451
+#88 DOIGT layers_close « 닫기 »
+#89 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE 04ff7260cf | project=p-71531a13 no tuto
+#89 SON Son : rien ne joue.
+#89 LAYOUT OVERLAP « 5. » over the touchable « 패널 닫기 » (13 x 11 dp)
+#89 LAYOUT OVERLAP « 와이드너 » over the touchable « 패널 닫기 » (59 x 13 dp)
+#89 LAYOUT OVERLAP « 폭 100% » over the touchable « 패널 닫기 » (51 x 11 dp)
+#89 > glisse 270 1130 270 60
+#89 DOIGT rien (texte « 정확한 대역 하나: 깎기, 올리기, 저음 자르기. »)
+#90 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE 6b6a9af9c9 | project=p-71531a13 no tuto
+#90 SON Son : rien ne joue.
+#90 LAYOUT OVERLAP « 정확한 대역 하나: 깎기, 올리기, 저음 자르기. » over the touchable « 패널 닫기 » (229 x 5 dp)
+#90 LAYOUT OVERLAP « 레이어 빠짐: 퓨처 플럭 » over the touchable « 패널 닫기 » (130 x 21 dp)
+#90 LAYOUT OVERLAP « “웜 패드” 레이어 사운드 바뀜 » over the touchable « 패널 닫기 » (167 x 15 dp)
+#90 > touche 435 1008
+#90 DOIGT track_sheet_revert_c6 « 되돌리기 »
+#91 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE dd5c854de2 | project=p-71531a13 no tuto
+#91 SON Son : rien ne joue.
+#91 LAYOUT OVERLAP « 4. » over the touchable « 패널 닫기 » (14 x 11 dp)
+#91 LAYOUT OVERLAP « 파라메트릭 EQ » over the touchable « 패널 닫기 » (100 x 13 dp)
+#91 LAYOUT OVERLAP « 주파수 632 Hz » over the touchable « 패널 닫기 » (83 x 11 dp)
+#91 LAYOUT OVERLAP « 방금 · 직접 · 되돌림 » over the touchable « 패널 닫기 » (103 x 19 dp)
+#91 > touche 435 1130
+#91 DOIGT track_sheet_revert_c5 « 되돌리기 »
+#92 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE 2cc4a56b63 | project=p-71531a13 no tuto
+#92 SON Son : rien ne joue.
+#92 > retour
+#92 RETOUR
+#93 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c421880f91 | project=p-71531a13 no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 271 1050
+#93 DOIGT tab_Mix « 믹스 »
+#94 ROUTE console/tab_Mix | MODE pro | EMPREINTE 821c914e11 | project=p-71531a13 no tuto
+#94 SON Son : rien ne joue.
+#94 LAYOUT CONTRAST « ? » 3.92:1 (needs 4.5:1, 12 sp)
+#94 LAYOUT CONTRAST « +0.0 » 4.24:1 (needs 4.5:1, 12 sp)
+#94 > glisse 450 336 60 336
+#94 DOIGT strip_more_6 « 리드 »
+#95 ROUTE console/tab_Mix | MODE pro | EMPREINTE 1cf679f022 | project=p-71531a13 no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 186 336
+#95 DOIGT strip_more_7 « 카운터 멜로디 »
+#96 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE ed3218a586 | project=p-71531a13 no tuto
+#96 SON Son : rien ne joue.
+#96 LAYOUT OVERLAP « 카운터 멜로디 » over the touchable « 패널 닫기 » (124 x 33 dp)
+#96 LAYOUT OVERLAP « 솔로 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#96 LAYOUT OVERLAP « +0.0 dB » over the touchable « 패널 닫기 » (54 x 17 dp)
+#96 LAYOUT OVERLAP « 팬 » over the touchable « 패널 닫기 » (15 x 24 dp)
+#96 LAYOUT OVERLAP « ? » over the touchable « 패널 닫기 » (7 x 15 dp)
+#96 LAYOUT OVERLAP « 왼쪽 15% » over the touchable « 패널 닫기 » (62 x 21 dp)
+#96 LAYOUT OVERLAP «  움직이는 것 (2) » over the touchable « 패널 닫기 » (94 x 21 dp)
+#96 LAYOUT OVERLAP «  곡선 » over the touchable « 패널 닫기 » (29 x 21 dp)
+#96 LAYOUT OVERLAP « 이펙트 » over the touchable « 패널 닫기 » (38 x 21 dp)
+#96 LAYOUT OVERLAP « 적용된 이펙트: 8개 중 5개 » over the touchable « 패널 닫기 » (150 x 21 dp)
+#96 LAYOUT OVERLAP « 1. 소프트 클리퍼 » over the touchable « 패널 닫기 » (94 x 21 dp)
+#96 LAYOUT OVERLAP « 재생 위치: » over the touchable « 패널 닫기 » (52 x 19 dp)
+#96 LAYOUT OVERLAP « 전체 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#96 LAYOUT OVERLAP « A · 인트로 » over the touchable « 패널 닫기 » (60 x 21 dp)
+#96 LAYOUT OVERLAP « B · 그루브 » over the touchable « 패널 닫기 » (59 x 21 dp)
+#96 LAYOUT OVERLAP « 2. 코러스 » over the touchable « 패널 닫기 » (55 x 21 dp)
+#96 > touche 270 957
+#96 DOIGT fx_chip_7_1 « 2. 코러스 »
+#97 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 59050709b9 | project=p-71531a13 no tuto
+#97 SON Son : rien ne joue.
+#97 LAYOUT OVERLAP « 속도 » over the touchable « 패널 닫기 » (25 x 14 dp)
+#97 LAYOUT OVERLAP « 0.20 Hz » over the touchable « 패널 닫기 » (55 x 12 dp)
+#97 > glisse 520 1060 520 300
+#97 DOIGT rien
+#98 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE bdc5303753 | project=p-71531a13 no tuto
+#98 SON Son : rien ne joue.
+#98 LAYOUT OVERLAP « 속도 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#98 LAYOUT OVERLAP « 0.20 Hz » over the touchable « 패널 닫기 » (55 x 17 dp)
+#98 LAYOUT OVERLAP « 깊이 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#98 LAYOUT OVERLAP « 40% » over the touchable « 패널 닫기 » (33 x 17 dp)
+#98 LAYOUT OVERLAP « 딜레이 » over the touchable « 패널 닫기 » (38 x 21 dp)
+#98 LAYOUT OVERLAP « 믹스 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#98 LAYOUT OVERLAP « 입력 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#98 LAYOUT OVERLAP « 스테레오 » over the touchable « 패널 닫기 » (51 x 21 dp)
+#98 LAYOUT OVERLAP « 3. 핑퐁 에코 » over the touchable « 패널 닫기 » (71 x 21 dp)
+#98 > touche 480 1030
+#98 DOIGT fx_remove_7_2
+#99 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 381a143ced | project=p-71531a13 no tuto
+#99 SON Son : rien ne joue.
+#99 LAYOUT OVERLAP « 3. 파라메트릭 EQ » over the touchable « 패널 닫기 » (103 x 21 dp)
+#99 > touche 472 108
+#99 DOIGT strip_sheet_close « 닫기 »
+#100 ROUTE console/tab_Mix | MODE pro | EMPREINTE 71da09d664 | project=p-71531a13 no tuto
+#100 SON Son : rien ne joue.
+#100 > touche 139 954
+#100 DOIGT thumb_undo « 실행 취소 »
+#101 ROUTE console/tab_Mix | MODE pro | EMPREINTE b77fd63aa9 | project=p-71531a13 no tuto
+#101 SON Son : rien ne joue.
+#101 > touche 95 195
+#101 DOIGT help_뮤트와 솔로 « “뮤트와 솔로”란 뭘까요? »
+#101 AIDE help_
+#102 ROUTE dialogue:« 뮤트와 솔로 » | MODE pro | EMPREINTE 085f90b585 | project=p-71531a13 no tuto
+#102 SON Son : rien ne joue.
+#102 > touche 447 672
+#102 DOIGT #13523 « 알겠어요 »
+#103 ROUTE console/tab_Mix | MODE pro | EMPREINTE 9048f555b1 | project=p-71531a13 no tuto
+#103 SON Son : rien ne joue.
+#103 > touche 160 1050
+#103 DOIGT tab_Sons « 사운드 »
+#104 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 101c1a0221 | project=p-71531a13 no tuto
+#104 SON Son : rien ne joue.
+#104 LAYOUT TARGET « A4 재생 » 36 x 20 dp (touch 48 x 48)
+#104 LAYOUT TARGET « A♭4 재생 » 36 x 20 dp (touch 48 x 48)
+#104 LAYOUT TARGET « G4 재생 » 36 x 20 dp (touch 48 x 48)
+#104 LAYOUT TARGET « G♭4 재생 » 36 x 20 dp (touch 48 x 48)
+#104 LAYOUT TARGET « F4 재생 » 36 x 20 dp (touch 48 x 48)
+#104 LAYOUT TARGET « E4 재생 » 36 x 20 dp (touch 48 x 48)
+#104 LAYOUT TARGET « E♭4 재생 » 36 x 20 dp (touch 48 x 48)
+#104 LAYOUT TARGET « D4 재생 » 36 x 20 dp (touch 48 x 48)
+#104 > touche 372 186
+#104 DOIGT track_2 « 리드 »
+#105 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE b9014bfc3d | project=p-71531a13 no tuto
+#105 SON Son : rien ne joue.
+#105 > touche 211 267
+#105 DOIGT track_menu_sheet « 트랙 시트 (레이어, 기록) »
+#106 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE cdf1cf2ceb | project=p-71531a13 no tuto
+#106 SON Son : rien ne joue.
+#106 > glisse 270 1100 270 100
+#106 DOIGT rien (texte « 소리 레벨 위로 튀어나온 피크를 둥글게 다듬어요: 펌핑 없이 더 촘촘하게 »)
+#107 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE 3a9a2a647a | project=p-71531a13 no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 190 1094
+#107 DOIGT track_sheet_copy « ↗ »
+#108 ROUTE dialogue:track_sheet_copy_inst:0 | MODE pro | EMPREINTE 7755a05283 | project=p-71531a13 no tuto
+#108 SON Son : rien ne joue.
+#108 > touche 132 866
+#108 DOIGT track_sheet_copy_inst:4 « 더블 »
+#109 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE 271bd556c6 | project=p-71531a13 no tuto
+#109 SON Son : rien ne joue.
+#109 > retour
+#109 RETOUR
+#110 ROUTE synth/tab_Sons | MODE pro | EMPREINTE cc2afa53d3 | project=p-71531a13 no tuto
+#110 SON Son : rien ne joue.
+#110 > touche 122 954
+#110 DOIGT thumb_undo « 실행 취소 »
+#111 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6d85884553 | project=p-71531a13 no tuto
+#111 SON Son : rien ne joue.
+#111 > touche 243 954
+#111 DOIGT thumb_play « 곡 재생 »
+#112 ROUTE synth/tab_Sons | MODE pro | EMPREINTE af3e25a75d | project=p-71531a13 no tuto
+#112 SON Son : le morceau joue (partie « C »).
+#112 > fin
+#112 BENCH-VERDICT ok where=seat.fin
+#112 FIN : fin

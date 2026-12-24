@@ -1,0 +1,5 @@
+Écran 74 (1200x540)
+texte « Guardar este som » @ 369,155
+champ « Nome do som » contenu «  » @ 600,252
+texte « Cancelar » @ 787,373
+texte « Guardar » [désactivé] @ 924,373

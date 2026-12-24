@@ -1,0 +1,41 @@
+Écran 37 (616x1371)
+icône (dossier ouvert) ✓ « Pop Guardado » @ 182,42
+bouton « Simple » @ 406,42
+icône ● @ 494,42
+bouton ▶ « esta parte » @ 568,42
+bouton « 116  Tempo » @ 83,114
+icône « Pre-estribillo 2 compás 17/100 » ▾ @ 272,114
+bouton « ? » @ 571,114
+bouton › « Bajo Cambiar el sonido » [coupé] @ 233,155
+bouton ▶ [coupé] @ 463,152
+icône (curseurs) [coupé] @ 538,149
+bouton « Pad Cambiar el sonido » › @ 233,234
+bouton ▶ @ 463,234
+icône (curseurs) @ 538,234
+bouton « Lead Cambiar el sonido » › @ 233,344
+bouton ▶ @ 463,344
+icône (curseurs) @ 538,344
+bouton « Riser Cambiar el sonido » › @ 233,454
+bouton ▶ @ 463,454
+icône (curseurs) @ 538,454
+titre « LA CANCIÓN » @ 152,583
+bouton « ? » @ 240,583
+texte « Toca una parte para ajustar su duración; ▶ reproduce la canción desde ella. » @ 308,644
+texte « Plan: Intro → Estrofa → Pre-estribillo → Estribillo → Post-estribillo → Estrofa → Pre-estribillo → Estribillo 3 → Puente → Estribillo → Fin » @ 308,728
+texte « 100 compases · 3:27 » @ 308,797
+bouton « Acordes de la canción A · Intro, J · Fin Sol♯ m  Sol♯ m  Sol♯ m  Si B · Estrofa, C · Estribillo, G · Estribillo 2, I · Estribillo 3, D · Puente Do♯ m  La  Mi  Si  Do♯ m  La  Mi  Si E · Pre-estribillo, H · Post-estribillo Do♯ m  La  Mi  Si F · Pre-estribillo 2 Do♯ m  La  Mi  Mi Toca para cambiar los acordes de toda la canción. » [coupé] @ 308,951
+bouton (boussole) « Guía  · Cambia un sonido 26 % » ⌃ [état « plegado »] @ 308,1083
+icône ↶ « Deshacer » [désactivé] @ 76,1155
+image ↷ @ 187,1145
+bouton ▶ « la canción » @ 302,1155
+texte « 116 Tempo » @ 423,1155
+icône ⋮ « Más » @ 541,1155
+onglet (lignes et note) « Mi canción » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

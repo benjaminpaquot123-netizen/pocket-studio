@@ -1,0 +1,12 @@
+Écran 10 (588x1278)
+texte « Fais-moi un morceau » @ 267,79
+icône ✕ @ 546,105
+texte « Étape 1 : choisis un style » @ 242,172
+texte « Ce morceau sera en mode Simple. » @ 173,276
+bouton « Changer » @ 446,276
+bouton « Acid house House · 130 BPM L'acid d'aujourd'hui, née à Chicago en 1987 : la petite machine magique, la TB-303, fait « couiner » une ligne de basse qui tourne et s'ouvre, sur un kick de 909 qui frappe. Pour l'idée : Charlotte de Witte – Doppler (2020) » [coupé] @ 294,449
+icône ▶ [coupé] @ 57,361
+bouton ✓ « UK Garage House · 132 BPM Le « 2-step » anglais de la fin des années 90 : une grosse caisse qui saute des temps, des charleys qui balancent, un orgue jazzy et des bouts de voix. Son nom vient d'un club de New York. Pour l'idée : • Jorja Smith – Little Things (2023) • Interplanetary Criminal & Eliza Rose – B.O.T.A. (Baddest of Them All) (2022) • Artful Dodger feat. Craig David – Re-Rewind (1999) • Sweet Female Attitude – Flowers (Sunship Edit) (2000) • Shanks & Bigfoot – Sweet Like Chocolate (1999) • MJ Cole – Sincere (1998) » [coupé] @ 294,917
+icône ▶ @ 57,602
+bouton ▶ «  Créer et écouter » @ 322,1161
+bouton « Choisir ce style et continuer » [coupé] @ 322,1245

@@ -1,0 +1,18 @@
+Écran 43 (588x1278)
+texte « Moje projekty » @ 382,32
+texte « Nagraj » @ 389,87
+texte « Graj tę część » @ 470,117
+texte « Tempo » @ 84,174
+texte « Graj od części » @ 267,171
+texte « Przewodnik: na jakim etapie jest twój utwór » @ 81,888
+bouton « Ukryj podpisy » @ 196,968
+bouton « 🐞 Zgłoś błąd » @ 394,968
+texte « Części i ścieżki » @ 54,1060
+texte « Plik albo wideo » @ 425,1060
+texte « Rytm » @ 174,1073
+texte « Graj, nagrywaj » @ 294,1073
+texte « Głośności » @ 530,1073
+texte « ●  REC » @ 360,1248
+texte « ✎  Zanotuj » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Tryb uwag » @ 162,1248

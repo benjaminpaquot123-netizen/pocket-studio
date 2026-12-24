@@ -1,0 +1,16 @@
+Écran 6 (1920x1200)
+dessin @ 960,36
+texte « Sesi: Synth » @ 605,108
+texte « Kapat » @ 1357,108
+texte « Bir sese dokun: tüm şarkıda bu kanalın sesinin yerini alır. » @ 842,177
+champ (loupe) « Ses ara (siren…) » contenu «  » @ 960,257
+bouton (vagues) « Baslar 16 ses » › @ 960,369
+bouton (éclair) « Lead'ler 6 ses » › @ 960,487
+bouton (nuage) « Pad'ler 4 ses » › @ 960,605
+bouton (points épars) « Pluck 4 ses » › @ 960,723
+bouton (touches de piano) « Klavyeler 2 ses » › @ 960,841
+bouton (étincelles) « Efektler 2 ses » › @ 960,959
+texte « Bir sesi “Favoriler”de bulmak için ☆'a dokun. » @ 773,1042
+bouton (dé) « Rastgele » @ 729,1108
+bouton ★ « Bu sesi sakla » @ 1191,1108
+texte « “Bu sesi sakla” onu tüm projelerin için favorilerine ekler. » @ 837,1174

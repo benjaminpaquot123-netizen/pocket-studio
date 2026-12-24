@@ -1,0 +1,37 @@
+Écran 76 (588x1278)
+texte « Mach mir einen Track » @ 215,36
+icône ✕ @ 546,54
+texte « Schritt 8 von 12 · Acid Techno » @ 202,78
+texte « Dieser Song wird im Modus Pro sein. » @ 204,132
+bouton « Ändern » @ 477,132
+bouton « Sofort mit den empfohlenen Optionen erstellen » @ 294,257
+titre « ACID-LINIE (ACID 303) » @ 214,370
+texte « Die Linie, die quietscht und grollt, gespielt von der Acid 303: der Star des Stils. Sie ist schon für dich geschrieben: Ändere sie, wie du willst. » @ 294,515
+texte « Acid-Linie nutzen » @ 255,678
+bouton [allumé] @ 507,678
+texte « A » @ 63,747
+texte « C » @ 114,747
+texte « Spielt in allen Teilen » @ 282,747
+titre « DIE NOTEN » @ 136,870
+bouton ▶ «   Mit dem Beat » @ 394,870
+bouton « 1 Takt » [sélectionné] @ 189,954
+bouton « 2 Takte » @ 336,954
+texte « Länge » @ 79,954
+bouton « A » @ 70,1042
+bouton « A ⌒ » @ 133,1042
+bouton « A ↑ » @ 197,1043
+bouton « – » @ 261,1043
+bouton « A » @ 325,1043
+bouton « A ↑ » @ 389,1043
+bouton « – » @ 453,1043
+bouton « C » @ 517,1043
+bouton « A » @ 70,1137
+bouton « – » @ 133,1137
+bouton « A ↑ » @ 197,1138
+bouton « A ⌒ » @ 261,1138
+bouton « G » @ 325,1138
+bouton « – » @ 389,1138
+bouton « A ↑⌒ » @ 453,1138
+bouton « E » @ 517,1138
+bouton « Zurück » @ 151,1224
+bouton « Weiter » @ 436,1224

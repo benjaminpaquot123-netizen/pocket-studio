@@ -1,0 +1,56 @@
+Écran 71 (588x1278)
+icône − @ 135,48
+texte « 125 BPM » @ 205,48
+icône + @ 276,48
+bouton ■ [sélectionné] @ 366,48
+bouton « 停止 » @ 453,48
+icône (carré dans un rond) « 全部止める » @ 532,48
+icône ← @ 45,48
+texte « REC 0:05 · 3 小節 » @ 133,117
+texte « ■ 停止 » @ 521,144
+texte « M(ミュート)ボタンは録音されません。ブレイク: ■ » @ 251,159
+texte « パッド » @ 362,230
+icône − [désactivé] @ 431,230
+texte « 16 » @ 484,230
+icône + [désactivé] @ 537,230
+texte « タップ：再生 · 長押し：変更 » @ 168,230
+icône ♪ @ 139,316
+icône ♪ @ 242,316
+icône ♪ @ 345,316
+icône ♪ @ 448,316
+icône ♪ @ 139,397
+icône ♪ @ 242,397
+icône ♪ [allumé] @ 345,397
+icône ♪ @ 448,397
+icône ♪ @ 139,478
+icône ♪ @ 242,478
+icône ♪ @ 345,478
+icône ♪ @ 448,478
+icône ♪ @ 139,559
+icône ♪ @ 242,559
+icône ♪ @ 345,559
+icône ♪ @ 448,559
+icône ✕ @ 546,651
+texte « ライブエフェクト » @ 276,651
+bouton (flèche en rond) « 全部リセット » @ 152,723
+bouton (cadenas ouvert) « ロックする » [état « 指を離すとエフェクトが止まる »] @ 395,723
+bouton (roue dentée) @ 537,723
+texte « エフェクト » @ 83,782
+bouton « DJ フィルター » [sélectionné] @ 102,841
+bouton « スペース » @ 258,841
+bouton « ドラム » @ 502,841
+bouton « Acid 303 » [coupé] @ 572,841
+texte « トラック： » @ 384,841
+texte « 鳴らしかた » @ 83,900
+bouton « タッチ » [sélectionné] @ 67,956
+texte « ホールド » @ 173,956
+texte « リピート » @ 286,956
+texte « ダブ » @ 383,956
+texte « ビルドアップ » @ 497,956
+texte « ↑ レゾナンス » @ 80,1012
+texte « 離すと全部戻ります » @ 362,1012
+dessin [coupé] @ 294,1116
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

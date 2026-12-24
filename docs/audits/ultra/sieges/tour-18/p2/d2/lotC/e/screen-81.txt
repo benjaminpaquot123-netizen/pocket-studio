@@ -1,0 +1,17 @@
+Écran 81 (540x1170)
+dessin @ 270,36
+texte « Suara dari: Melodi » @ 168,108
+texte « Tutup » @ 467,108
+texte « Sentuh suara: ia menggantikan suara trek ini di seluruh lagu. » @ 270,186
+champ (loupe) « Cari suara (sirene…) » contenu «  » @ 270,270
+bouton (dossier) « Favorit 1 suara » › @ 270,367
+bouton (vagues) « Bass 16 suara » › @ 270,466
+bouton (éclair) « Lead 6 suara » › @ 270,565
+bouton (nuage) « Pad 4 suara » › @ 270,664
+bouton (points épars) « Pluck 4 suara » › @ 270,763
+bouton (touches de piano) « Keys 2 suara » › @ 270,862
+bouton (étincelles) « Efek 2 suara » › @ 270,961
+bouton (dé) « Acak » @ 144,1059
+bouton ★ « Simpan suara ini » @ 396,1059
+titre « INSTRUMEN ASLI » @ 130,1128
+texte « Direkam not demi not. Unduh sekali saja (disarankan Wi-Fi); sementara itu, trek memainkan suara synth. » [coupé] @ 270,1161

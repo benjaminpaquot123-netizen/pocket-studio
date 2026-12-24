@@ -1,0 +1,42 @@
+Écran 72 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 289,42
+texte « Pro » @ 605,42
+bouton « A » ▾ @ 680,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ■ « cette partie » @ 978,42
+bouton ■ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 92  BPM » @ 65,114
+icône (flèches en boucle) « A en boucle mes. 1/2 » [désactivé] @ 236,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » @ 60,180
+onglet (touches de piano) « Sons » [sélectionné] @ 60,240
+onglet « Mix » (curseurs) [coupé] @ 60,274
+onglet « Batterie 16 pads » [sélectionné] @ 201,180
+onglet « Voix Micro » @ 335,180
+onglet « Remix Séparer » @ 465,180
+bouton + «  Piste » @ 618,180
+image ▾ @ 0,0
+bouton « Kick FX » [coupé] @ 198,259
+bouton « Kick 2 » [coupé] @ 328,259
+bouton « Caisse FX » [coupé] @ 459,259
+bouton « Caisse 2 » [coupé] @ 590,259
+texte « Mesure 2 · 10 cases → » [coupé] @ 1017,234
+bouton « 1 1 » [coupé, état « coup, force 100 % »] @ 719,274
+bouton « 2 » [coupé, état « vide »] @ 777,274
+bouton « 3 » [coupé, allumé, état « coup, force 100 % »] @ 836,274
+bouton « 4 » [coupé, état « vide »] @ 895,274
+bouton « 2 5 » [coupé, état « coup, force 100 % »] @ 954,274
+bouton « 6 » [coupé, état « vide »] @ 1013,274
+bouton « 7 » [coupé, état « coup, force 100 % »] @ 1072,274
+bouton « 8 » [coupé, état « vide, en pointillé : à toucher »] @ 1131,274
+texte « La batterie Chapitre 2/14 · Étape 4/9 · Pro » @ 513,333
+icône (liste) « Chapitres » @ 1056,333
+icône ⌃ @ 1143,333
+icône « À toi : sur le pad « Charley », touche les cases en pointillé : des croches, et deux petites notes en plus. Lire » ⌃ @ 600,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

@@ -1,0 +1,23 @@
+Écran 108 (540x1170)
+dessin @ 270,36
+bouton « Cambiar el sonido » [coupé] @ 207,95
+bouton « Capas (1/4 sonidos) » @ 219,164
+titre « CUÁNDO » @ 129,284
+texte « Suena en 46 partes de 50. » @ 224,334
+bouton « 14 Drop 2 » [coupé, allumé, sélectionné] @ 58,410
+bouton « 15 Drop 2 » [allumé, sélectionné] @ 116,410
+bouton « 16 Break » @ 206,410
+bouton « 17 Break » @ 296,410
+bouton « 18 Break » @ 386,410
+bouton « 19 Break » [coupé] @ 463,410
+texte « → 32 más » @ 430,483
+texte « El estilo recomienda: La estrella: un bajo gordo que gruñe, como en el dubstep. Golpea con el kick, se calla antes de la caja para dejar responder al hoover y luego se desliza hacia el agudo. Una pista “Sub” lo dobla una octava más abajo: el grave que se siente en el estómago. » @ 270,657
+titre « QUÉ EFECTO Y CUÁNTO » @ 228,885
+texte « Distorsión » @ 219,938
+texte « 1. » @ 66,938
+texte « Drive 72 % » @ 423,938
+texte « El grano que gruñe y muerde. » @ 262,982
+texte « 2. » @ 66,1035
+texte « Bajo audible » @ 196,1035
+texte « Cantidad 25 % » @ 400,1035
+texte « Añade los armónicos del grave: el bajo se oye también en un teléfono, que no suena por debajo de 150 Hz. » [coupé] @ 288,1115

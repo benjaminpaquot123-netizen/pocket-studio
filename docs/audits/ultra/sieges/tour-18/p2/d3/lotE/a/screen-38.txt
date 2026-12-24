@@ -1,0 +1,44 @@
+Écran 38 (616x1371)
+icône (dossier ouvert) ✓ « Ma chanson préférée Tersimpan » @ 199,42
+texte « Pro » @ 425,42
+icône ● @ 497,42
+bouton ▶ « bagian ini » @ 570,42
+bouton « 120  BPM » @ 73,114
+icône « A birama 10/20 » ▾ @ 238,114
+bouton (flèches en boucle) « Loop » [état « mati »] @ 468,114
+bouton « ? » @ 571,114
+onglet « Drum 16 pad » @ 71,183
+onglet « Vokal Mikrofon » @ 210,183
+onglet « Ma chanson préférée Lagu » [sélectionné] @ 410,183
+bouton « Synth » [coupé] @ 567,183
+image → @ 605,184
+onglet « Trek audio » @ 89,258
+onglet « Remix » [sélectionné] @ 234,258
+onglet « Penyetem » @ 376,258
+onglet « Buat » @ 517,258
+bouton « Mainkan ulang bass jadi not » [coupé] @ 172,326
+bouton « Mainkan ulang bass di Acid 303 » [coupé] @ 444,326
+bouton « Mainkan ulang vokal jadi not » @ 308,406
+texte « Lagu mulai dari birama yang dipilih (garis hijau): sentuh bentuk gelombang untuk mulai dari situ. “→ Pad” menyalin birama yang dipilih ke pad kosong (tidak pernah ke suara yang dimainkan ritmemu), “→ Live” ke pad live kosong (Live › Pads) untuk memulai dan menghentikan setiap bagian tepat waktu. » @ 308,535
+texte « Hapus dari lagu » @ 141,664
+titre « PISAHKAN LAGU » @ 171,787
+bouton « ? » @ 279,787
+texte « Maksimal 7 menit. 3 lagu terakhir yang dipisahkan disimpan, ditambah yang dipakai salah satu lagumu. » [coupé] @ 308,841
+bouton + «  Pilih lagu » @ 308,909
+bouton ✂ «  Potong lagu » @ 308,996
+bouton (boussole) « Panduan  · Tambah bass 14 % » ⌃ [état « diciutkan »] @ 308,1083
+icône (dossier ouvert) « Lagu » @ 48,1155
+icône ↶ « Urungkan » @ 152,1155
+icône ↷ « Ulangi » [désactivé] @ 250,1155
+bouton ■ « lagu » @ 348,1155
+texte « 120 Tempo » @ 451,1155
+icône (trois points reliés) « Bagikan » @ 555,1155
+onglet (ligne brisée et points) « Struktur » @ 56,1251
+onglet (touches de piano) « Suara » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Lainnya » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

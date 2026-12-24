@@ -1,0 +1,4 @@
+Écran 59 (540x1170)
+texte « Traccia audio » @ 209,207
+texte « Una traccia che suona la tua registrazione (microfono o file audio). Scegli prima dove in “Registra su”: una parte (la registrazione torna a ogni passaggio) o tutto il brano. Poi tocca “Registra”: un conteggio, e canti o suoni. Mettiti le cuffie. » @ 270,575
+texte « Capito » @ 423,959

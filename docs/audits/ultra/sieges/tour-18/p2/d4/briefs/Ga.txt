@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p2/d4/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p2/d4/lotG/a (seat a, lot G; lang pl, device phoneLand, font 100, mode pro, options theme=night, mission premier-morceau, budget 120 gestures).
+Profile (id t182-Ga): 56 ans, conduit des trains ; niveau moyen, fait de la musique de temps en temps sur un téléphone ; s'énerve après deux essais ratés. Création : Tu trouves les sons trop pauvres pour ton morceau techno de Detroit : équipe-toi, puis fais le ménage pour garder de la place. Fonctions : RYT-094 = Télécharger un pack de sons, ou annuler ; RYT-095 = Télécharger les vrais sons du style du morceau ; RYT-096 = Tout télécharger, ou tout compléter quand il y a du neuf + arrêter le téléchargement de la bibliothèque ; RYT-098 = Mettre à jour un pack + voir les sons d'un pack installé + supprimer un pack installé ; RYT-101 = Télécharger un pack proposé par la recherche ; RYT-079 = Écouter un son avant de le poser. Act as this person (habits, patience, vocabulary).
+Mission premier-morceau; its 3 goals (ids, the bench checks them): son (un son joue), partie (une 2e partie existe), partage (un fichier est partagé).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P088 | « À télécharger seulement si tu veux ; chaque pack se supprime d'un geste pour libérer la place. »
+  - id=P089 | « C'est prêt : le pack « %s » est sur ton téléphone. »
+Your report docs/audits/ultra/sieges/tour-18/p2/d4/lotG/a/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

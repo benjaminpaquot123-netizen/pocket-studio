@@ -1,0 +1,33 @@
+Écran 16 (588x1278)
+icône (dossier ouvert) ✓ @ 161,42
+bouton « Simple » @ 367,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 132 Tempo » @ 83,144
+texte « Pré-refrain 2 mesure 21/108 » @ 315,144
+bouton « ? » @ 543,144
+bouton « Lead Changer le son » › @ 294,262
+bouton ▶ « Écouter seule » @ 301,363
+icône (curseurs) @ 510,363
+bouton « Sub Changer le son » › @ 294,488
+bouton ▶ « Écouter seule » @ 301,593
+icône (curseurs) @ 510,593
+bouton « Doublure Changer le son » › @ 294,718
+bouton ▶ « Écouter seule » @ 301,823
+icône (curseurs) @ 510,823
+bouton › « Souffle montant Changer le son » [coupé] @ 294,906
+bouton (boussole) « Guide  · Change un son 24 % » ⌃ [état « replié »] @ 294,963
+icône ■ « le morceau » @ 304,1049
+texte « 132 Tempo » @ 435,1048
+icône ↶ « Annuler » [désactivé] @ 64,1049
+image ↷ @ 173,1031
+icône ⋮ « Plus » @ 534,1049
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

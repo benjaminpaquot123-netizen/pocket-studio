@@ -1,0 +1,12 @@
+Écran 104 (540x1170)
+dessin @ 270,36
+bouton « Ajustar los efectos » @ 212,112
+titre « CUÁNTAS VECES » @ 182,232
+texte « Una sola cadena para toda la canción. » @ 270,303
+texte « • Volumen : baja (Subida, Caída, Break, Intro) » @ 270,397
+titre « ¿EN OTRO SITIO? » @ 184,522
+texte « ↗ Guardar este sonido en mis favoritos » @ 270,598
+texte « ↗ Reutilizar este patrón en otra parte » @ 270,702
+texte « ↗ Copiar esta cadena en… » @ 270,796
+titre « HISTORIAL » @ 141,916
+texte « Nada todavía: cada elección hecha aquí o por la Guía se anota aquí, y se recupera con un gesto. » @ 270,1028

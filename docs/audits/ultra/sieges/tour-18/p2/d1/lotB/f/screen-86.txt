@@ -1,0 +1,39 @@
+Écran 86 (616x1371)
+icône (dossier ouvert) ✓ « Ma chanson préférée Sauvegardé » @ 190,42
+bouton « Pro » @ 409,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 120  BPM » @ 83,123
+icône « A mes. 1/20 » ▾ @ 258,123
+bouton (flèches en boucle) [état « désactivé »] @ 490,123
+bouton « ? » @ 571,123
+bouton ← « Plus  · Aide » @ 308,198
+bouton « Mon premier morceau, avec le Guide » @ 308,294
+bouton « Revoir la visite rapide » @ 308,395
+bouton « Ouvrir le Guide de mon morceau » @ 308,479
+bouton (boussole) « Guide  · Pose un rythme 5 % » ⌄ [état « ouvert »] @ 308,547
+texte « POUR COMMENCER » @ 308,629
+texte « Pose un rythme » @ 182,681
+texte « Touche les cases de la grille : le kick sur chaque temps, pour commencer. » @ 308,758
+texte « → » @ 61,838
+texte « À toi : touche « Aller à la grille ». » @ 317,837
+bouton « ↗ Aller à la grille » @ 308,910
+texte « OUVRIR L'ÉCRAN DU RÉGLAGE » @ 232,983
+texte « ↗ Choisir une batterie » [coupé] @ 308,1035
+texte « ↓ La suite » @ 153,1089
+texte « ↓ Les choix » @ 462,1089
+icône (dossier ouvert) « Morceaux » @ 61,1155
+icône ↶ « Annuler » @ 168,1155
+icône ↷ « Rétablir » [désactivé] @ 255,1155
+bouton ▶ « le morceau » @ 357,1155
+texte « 120 Tempo » @ 466,1155
+icône (trois points reliés) « Partager » @ 562,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » [sélectionné] @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

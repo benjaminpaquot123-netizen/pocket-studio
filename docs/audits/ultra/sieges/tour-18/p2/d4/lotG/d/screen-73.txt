@@ -1,0 +1,6 @@
+Écran 73 (540x1170)
+texte « Modalità di questo brano » @ 270,120
+texte « Il tuo brano non cambia: cambiano solo le schermate e le parole. Tiene la modalità scelta. » @ 270,367
+bouton « Semplice Adesso Per iniziare: 5 schede, pulsanti grandi e parole di tutti i giorni. » @ 270,764
+bouton « Pro Per andare oltre: tutti gli strumenti, struttura, suoni, mix e live. » [coupé] @ 270,1028
+texte « Chiudi » @ 412,1094

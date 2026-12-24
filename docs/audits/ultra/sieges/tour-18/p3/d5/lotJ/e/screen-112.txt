@@ -1,0 +1,40 @@
+Écran 112 (1200x540)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 362,42
+bouton « Simple » @ 767,42
+icône ↶ @ 855,42
+icône ● @ 927,42
+bouton ▶ « this part » @ 999,42
+bouton ■ « the song » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 122  Tempo » @ 83,114
+icône « Build-up bar 19/96 » ▾ @ 241,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « My song » [sélectionné] @ 60,180
+onglet (quatre carrés) « Rhythm » @ 60,240
+onglet « Keyboard » (touches de piano) [coupé] @ 60,274
+icône ▶ [coupé] @ 198,148
+texte « B · Intro 16 bars » [coupé] @ 430,148
+icône − @ 351,188
+texte « 16 bars » @ 435,164
+icône + @ 519,188
+icône ⋮ @ 591,188
+icône ▶ [coupé] @ 198,260
+texte « C · Build-up 8 bars  ·  playing » [coupé] @ 430,260
+texte « Tap a track's name to change its sound; ▶ to hear it alone. » [coupé] @ 925,147
+bouton « Drums Change the sound » › @ 850,204
+bouton ▶ @ 1047,204
+icône (curseurs) @ 1122,204
+bouton › « Bass Change the sound » [coupé] @ 850,278
+bouton ▶ [coupé] @ 1047,281
+icône (curseurs) [coupé] @ 1122,284
+texte « Arrange your parts Chapter 11/15 · Done · Easy » @ 516,333
+icône (liste) « Chapters » @ 1059,333
+icône ⌃ @ 1143,333
+icône (coupe) « Well done, chapter finished! » @ 501,432
+icône « Next chapter » → @ 1080,432
+texte « Nothing changed: there is no room for another part (24 at most, 128 in the song). Empty one to go on. » @ 547,180
+texte « Got it » @ 1124,231
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

@@ -1,0 +1,15 @@
+Écran 67 (540x1170)
+icône ✕ @ 480,60
+texte « Tuto de A à Z » @ 234,60
+bouton « 1 La vitesse et la couleur du morceau » (rond coché) @ 270,162
+bouton « 2 Le kick » (rond coché) @ 270,261
+bouton « 3 Caisse claire et clap » (rond coché) @ 270,342
+bouton « 4 Les charleys » (rond coché) @ 270,423
+bouton « 5 Les 4 accords » (rond coché) @ 270,504
+bouton « 6 La basse » (rond coché) @ 270,585
+bouton « 7 La mélodie » (rond coché) @ 270,666
+bouton « 8 Ta première partie : le Refrain En cours · il reste l'étape 1 0/2 » @ 270,760
+bouton « 9 Comprendre les parties 0/8 » [coupé] @ 270,850
+bouton « Continuer en Pro (tous les outils) » @ 270,930
+bouton ↺ «  Recommencer le tuto (nouveau morceau vide) » @ 270,1020
+texte « Quitter le tuto (tu pourras le reprendre) » @ 270,1110

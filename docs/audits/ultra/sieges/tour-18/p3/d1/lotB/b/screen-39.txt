@@ -1,0 +1,85 @@
+Écran 39 (900x1509)
+icône (dossier ouvert) ✓ « Ma chanson préférée تم الحفظ » @ 675,42
+bouton « محترف » @ 417,42
+bouton « A » ▾ @ 336,42
+icône ↶ @ 261,42
+icône ↷ [désactivé] @ 189,42
+icône ● @ 117,42
+bouton ■ « هذا الجزء » @ 45,42
+bouton « 120  BPM » @ 827,126
+icône « A المازورة 9/20 » ▾ @ 672,126
+bouton (flèches en boucle) « تكرار » [allumé, état « يعمل »] @ 141,126
+bouton « ? » @ 45,126
+onglet « الغناء الميكروفون » [coupé] @ 836,210
+onglet « Ma chanson préférée أغنية » @ 665,210
+bouton « سينث » @ 490,210
+bouton « Reste 1 » @ 377,210
+bouton « Basse · Ma chanson préfé باص مستدير » @ 189,210
+bouton « Voix · Ma chanson préfér سينث » ⋮ [coupé] @ 40,210
+image ← @ 889,211
+image → @ 10,211
+image (flèches en boucle) @ 870,276
+texte « الجزء: A » @ 816,276
+texte « يتكرر أثناء تعديله. ⟳ تكرار في الأعلى لاستعادة الأغنية. » @ 690,310
+titre « إعدادات الصوت » @ 778,375
+texte « شكل الموجة » @ 811,423
+bouton (dents de scie) « Saw » [sélectionné] @ 797,489
+bouton (créneaux) « مربّع » @ 673,489
+bouton (zigzag) « مثلث » @ 551,489
+dessin @ 660,552
+texte « Cutoff » @ 827,552
+texte « 348 Hz » @ 500,552
+dessin @ 240,555
+texte « رنين » @ 421,555
+texte « 12% » @ 66,555
+curseur [état « 348 Hz », à 42 %, poignée @ 690,615] @ 660,615
+curseur [état « 12% », à 12 %, poignée @ 385,621] @ 240,621
+dessin @ 660,687
+texte « Envelope الفلتر » @ 790,687
+texte « 12% » @ 486,687
+dessin @ 240,686
+texte « Attack » @ 406,687
+texte « 7 م ث » @ 69,686
+curseur [état « 12% », à 12 %, poignée @ 805,753] @ 660,753
+curseur [état « 7 م ث », à 22 %, poignée @ 347,752] @ 240,752
+dessin @ 660,818
+texte « Release » @ 819,819
+texte « 36 م ث » @ 496,818
+dessin @ 240,819
+texte « السماكة (Detune) » @ 364,819
+texte « 56% » @ 66,819
+curseur [état « 36 م ث », à 42 %, poignée @ 690,884] @ 660,884
+curseur [état « 56% », à 56 %, poignée @ 216,885] @ 240,885
+dessin @ 660,951
+texte « باص عميق » @ 817,951
+texte « 20% » @ 486,951
+dessin @ 240,954
+bouton « ? » @ 227,954
+texte « Unison ‏(Supersaw) » @ 343,955
+texte « صوت واحد » @ 87,954
+curseur [état « 20% », à 20 %, poignée @ 775,1017] @ 660,1017
+curseur [état « صوت واحد », à 0 %, poignée @ 432,1024] @ 240,1024
+dessin @ 660,1090
+texte « انتشار الـUnison » @ 791,1090
+texte « 30% » @ 486,1090
+dessin @ 240,1090
+texte « المستوى » @ 406,1090
+texte « 60% » @ 66,1090
+curseur [état « 30% », à 30 %, poignée @ 736,1156] @ 660,1156
+curseur [état « 60% », à 60 %, poignée @ 201,1156] @ 240,1156
+bouton (boussole) « المرشد  · ضع إيقاعًا 21 % » ⌃ [état « مطويّ »] @ 450,1217
+icône (dossier ouvert) « الأغاني » @ 852,1291
+icône ↶ « تراجع » @ 701,1291
+icône ↷ « إعادة » [désactivé] @ 556,1291
+bouton ▶ « الأغنية » @ 411,1291
+texte « 120 السرعة » @ 260,1291
+icône (trois points reliés) « مشاركة » @ 109,1291
+onglet (ligne brisée et points) « البنية » @ 814,1389
+onglet (touches de piano) « الأصوات » [sélectionné] @ 631,1389
+onglet (curseurs) « المكس » @ 449,1389
+onglet (neuf points) « المباشر » @ 267,1389
+onglet ⋮ « المزيد » @ 85,1389
+texte « ●  REC » @ 228,1479
+texte « ✎  دوّن » @ 132,1479
+texte « ⋯ » @ 48,1479
+texte « وضع الملاحظات » @ 582,1479

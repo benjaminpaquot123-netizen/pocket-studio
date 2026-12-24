@@ -1,0 +1,10 @@
+padlive
+dialogue:padlive_take_sheet
+launch
+dialogue:padlive_undo_confirm
+live_grid
+live_screen
+session/tab_simple_Morceau
+dialogue:part_sheet
+dialogue:« 演奏を録音 »
+dialogue:versions_sheet

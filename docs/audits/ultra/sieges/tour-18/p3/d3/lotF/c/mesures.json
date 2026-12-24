@@ -1,0 +1,47 @@
+{
+  "siege": "c",
+  "niveau": "3",
+  "options": {
+    "lang": "ko",
+    "device": "phone360",
+    "font": "100",
+    "mode": "simple",
+    "gestes.max": "120",
+    "mission": "synthe",
+    "timeout.minutes": "30",
+    "niveau": "3"
+  },
+  "mesures": {
+    "gestes": 111,
+    "images": 7,
+    "gestes_premier_son": 6,
+    "gestes_premier_partage": null,
+    "touchers_a_vide": 15,
+    "touchers_desactives": 0,
+    "retours": 4,
+    "retours_immediats": 2,
+    "ecrans": 112,
+    "ecrans_revisites": 29,
+    "defilements_sans_toucher": 5,
+    "appels_aide": 2,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 321,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 9.4,
+      "simule": 2.4,
+      "jvm": 19.6,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "synthe",
+  "resultat": "partielle",
+  "pourquoi": "un son sur une seule piste avec des notes (2 piste(s) de synthé jouée(s))"
+}

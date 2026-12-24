@@ -1,0 +1,31 @@
+Écran 9 (1200x540)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 318,42
+bouton « Simples » @ 682,42
+bouton « A » ▾ @ 775,42
+icône ↶ [désactivé] @ 850,42
+icône ● @ 922,42
+bouton ▶ « esta parte » @ 996,42
+bouton ▶ « a música » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 120  Andamento » @ 106,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Minha música » @ 60,182
+onglet (quatre carrés) « Ritmo » @ 60,247
+onglet (touches de piano) « Teclado » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,377
+onglet (trois points reliés) « Compartilhar » @ 60,442
+bouton « Synth » ⋮ @ 204,183
+icône ♪ « Som » @ 339,183
+bouton + «  Faixa » @ 482,183
+bouton « Teclado » @ 197,270
+bouton « Notas » [sélectionné] @ 327,270
+icône (poubelle et traits) «  Limpar » [désactivé] @ 1117,270
+texte « Ajustar o som da faixa ↓ » @ 277,357
+bouton ● «  Gravar minha melodia » [coupé] @ 354,444
+icône (chronomètre) «  1 » [coupé] @ 632,444
+bouton (horloge et flèche) «  Guardar o que acabei de tocar » [coupé] @ 910,444
+bouton « ? » @ 1166,450
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

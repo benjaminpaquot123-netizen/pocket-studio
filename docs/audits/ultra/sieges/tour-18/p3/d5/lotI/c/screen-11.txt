@@ -1,0 +1,26 @@
+Écran 11 (540x1170)
+dessin @ 270,36
+texte « 5:35 » [coupé] @ 66,83
+texte « 36 个段落 · 14 个不同部分 » [coupé] @ 233,83
+bouton ■ «  停止 » @ 436,104
+texte « 音量：−8.0，你的风格的常用音量 » @ 190,108
+texte « 详情 » @ 278,145
+bouton « ? » @ 328,145
+interrupteur « 同时重命名歌曲 » [non coché] @ 270,222
+bouton « 流媒体 » @ 179,312
+bouton « 俱乐部 » @ 301,312
+texte « 目标响度 » @ 72,312
+bouton « 自动（按风格） » [sélectionné] @ 128,393
+bouton « 关闭 » @ 282,393
+bouton « ? » @ 358,393
+texte (rond coché) « 一切就绪：没有忘关的独奏，没有被静音的音轨。 » @ 270,477
+bouton (clap de cinéma) «   社交媒体视频 · 30 秒 » @ 270,562
+bouton (notes sur une pile) « 更多文件 逐条音轨、MIDI、FLAC…在 混音 里 » › @ 248,658
+bouton « ? » @ 488,658
+bouton (boîte, flèche vers le bas) « 分享歌曲（.zip） 用于另一台设备或备份 » › @ 248,760
+bouton « ? » @ 488,760
+bouton « M4A · 适合分享 » [sélectionné] @ 130,910
+bouton « WAV · 最高品质 » @ 342,910
+bouton (trois points reliés) «   分享 » @ 270,1006
+bouton (dossier) « 我的文件 找到并分享：M4A、WAV、视频、.zip » › @ 248,1118
+bouton « ? » @ 488,1118

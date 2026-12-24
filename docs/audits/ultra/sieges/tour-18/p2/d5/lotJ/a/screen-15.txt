@@ -1,0 +1,29 @@
+Écran 15 (588x1278)
+dessin @ 294,339
+texte « Kunci nada lagu » @ 245,411
+texte « Tutup » @ 515,411
+texte « Nada dasar lagu: ? · Frigia » @ 153,492
+texte « Tutorial meminta: A · Frigia. » @ 159,552
+texte « Tangga nada » @ 89,597
+bouton « Mayor » @ 88,663
+bouton « Minor » @ 223,663
+bouton « Dorian » @ 360,663
+bouton « Penta minor » @ 122,744
+bouton « Penta mayor » @ 331,744
+bouton « Blues » @ 501,744
+bouton ✓ « Frigia » [sélectionné] @ 84,825
+bouton « Minor harmonik » @ 275,825
+texte « Kunci nada » @ 81,891
+bouton « C » @ 63,957
+bouton « C♯ » @ 153,957
+bouton « D » @ 244,957
+bouton « E♭ » @ 331,957
+bouton « E » @ 418,957
+bouton « F » @ 505,957
+bouton « F♯ » @ 64,1038
+bouton « G » @ 153,1038
+bouton « A♭ » @ 241,1038
+bouton « A » @ 329,1038
+bouton « B♭ » @ 416,1038
+bouton « B » @ 503,1038
+image (rond coché) @ 58,1119

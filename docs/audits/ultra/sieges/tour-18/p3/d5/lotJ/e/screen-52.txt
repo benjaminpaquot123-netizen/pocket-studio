@@ -1,0 +1,9 @@
+Écran 52 (1200x540)
+icône ✕ @ 1140,60
+texte « A to Z tutorial » @ 564,60
+bouton « 6 The piano » (rond coché) [coupé] @ 600,123
+bouton « 7 The little loop » (rond coché) @ 600,184
+bouton « 8 Your first part: the Groove, your basic loop » (rond coché) [coupé] @ 600,246
+bouton « Continue in Pro (every tool) » @ 600,312
+bouton ↺ «  Restart the tutorial (new empty song) » @ 600,396
+texte « Quit the tutorial (you can resume it) » @ 600,480

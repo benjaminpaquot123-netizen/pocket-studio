@@ -1,0 +1,41 @@
+Écran 69 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 96  BPM » @ 65,114
+bouton « ? » @ 855,114
+bouton (drapeau) « My first song, with the Guide Its first cards, from the style to sharing » › [coupé] @ 450,167
+bouton (livre ouvert) « Music words, to listen to Each word with a sound example » › @ 450,247
+bouton (roue dentée) « Settings Language, theme, size, sound, simple mode » › @ 450,352
+bouton (interrupteur) « Switch to Simple mode Five tabs: My song, Rhythm, Keyboard, Mix, Share » › @ 450,457
+bouton (touches de piano) « MIDI keyboard Connect a keyboard, learn knobs » › @ 450,562
+bouton (chronomètre) « Latency Measure the microphone's delay for takes in time » › [coupé] @ 450,659
+texte « The 808 bass Chapter 5/16 · Step 2/3 · 1/2 · Pro » @ 366,747
+icône (liste) « Chapters » @ 759,747
+icône ⌄ @ 843,747
+texte « Example skipped without listening. » @ 192,825
+texte « Your turn: create the Bass track (an 808) and write bar 1: B on 1, on the dembow's “chh”, on 3 and on the last “chh”. Then “Copy”: the copy follows the G, D, A progression. » @ 450,903
+texte « ▸ Why? » @ 450,981
+bouton ⊕ «   Create the 808 track » @ 450,1044
+bouton ▶ «  Listen to the example » @ 232,1128
+bouton (œil) «  Show me » @ 667,1128
+icône ← «  Previous » @ 101,1209
+icône « Next  » → @ 820,1209
+icône (dossier ouvert) « Songs » @ 48,1293
+icône ↶ « Undo » @ 199,1293
+icône ↷ « Redo » [désactivé] @ 344,1293
+bouton ▶ « the song » @ 489,1293
+texte « 96 Tempo » @ 640,1293
+icône (trois points reliés) « Share » @ 791,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » [sélectionné] @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

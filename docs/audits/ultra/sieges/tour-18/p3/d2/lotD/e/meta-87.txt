@@ -1,0 +1,2 @@
+route=dialogue:« Blocchi e caselle »
+nouvelle=1

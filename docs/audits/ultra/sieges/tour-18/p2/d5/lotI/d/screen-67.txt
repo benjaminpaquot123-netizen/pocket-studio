@@ -1,0 +1,23 @@
+Écran 67 (588x1278)
+texte « Mes projets » @ 390,32
+texte « Tempo » @ 184,77
+texte « Jouer cette partie » @ 401,117
+texte « Boucler la partie » @ 539,182
+texte « Enregistrer » @ 370,186
+texte « Changer de vue » @ 84,231
+texte « Jouer d'une partie » @ 91,284
+texte « Jouer · appui long : Fill » @ 512,335
+texte « Changer le son » @ 81,413
+texte « Le Guide : où en est ton morceau » @ 56,878
+texte « 2 touches : ouvrir » @ 494,915
+bouton « Masquer les étiquettes » @ 169,968
+bouton « 🐞 Signaler un bug » @ 443,968
+texte « Tes pistes » @ 228,1067
+texte « Jouer en direct » @ 432,1060
+texte « Projets, aide » @ 540,1066
+texte « Ordre des parties » @ 92,1073
+texte « Volumes » @ 328,1077
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

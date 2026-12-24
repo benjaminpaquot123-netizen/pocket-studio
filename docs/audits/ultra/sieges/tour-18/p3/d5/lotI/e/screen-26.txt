@@ -1,0 +1,4 @@
+Écran 26 (900x1509)
+texte « The simple Mix » @ 197,628
+texte « Raise the slider of what must be heard, lower what gets in the way. Under “Output”, a word judges the final volume: “Good” or “Loud and clean” means ready to share; “Clipping” means lower the output. “Put all back to normal” brings back the starting volumes. » @ 450,736
+texte « Got it » @ 788,868

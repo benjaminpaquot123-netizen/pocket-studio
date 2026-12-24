@@ -1,0 +1,60 @@
+Écran 93 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 96  BPM » @ 65,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton « 808 » @ 499,183
+bouton + «  Track » @ 632,183
+image ▾ @ 0,0
+image ● @ 0,0
+image (chronomètre) @ 0,0
+image (horloge et flèche) @ 0,0
+texte « This pad loops over » [coupé] @ 141,233
+texte « − » [coupé] @ 292,241
+texte « 32 steps » [coupé] @ 381,232
+texte « + » [désactivé, coupé] @ 469,241
+titre « PAD SOUND » @ 148,347
+bouton « ? » @ 232,347
+texte « Studio kick (synthesised) » @ 450,396
+bouton (notes sur une pile) «  Change the sound » @ 450,459
+bouton (curseurs) «  Pad settings » @ 450,543
+bouton (curseurs) « Pad effects » @ 243,627
+bouton « Whole kit » @ 657,627
+texte « Pad volume » @ 425,690
+texte « 78% » @ 833,690
+curseur [état « 78% », à 77 %, poignée @ 672,753] @ 450,753
+texte « Pad pan » @ 416,816
+texte « Centre » @ 824,816
+curseur [état « Centre », à 50 %, poignée @ 450,879] @ 450,879
+bouton (dossier ouvert) «  Import » @ 243,963
+bouton (micro) «  Mic » @ 657,963
+texte « Pack onto the next pads: » @ 154,1024
+bouton (dossier ouvert) › « Folder » [coupé] @ 243,1056
+bouton (dossier ouvert) › « .zip » [coupé] @ 657,1056
+icône (liste) « Chapters » @ 759,1110
+texte « The 808 bass Chapter 5/16 · Step 3/3 · Pro » @ 366,1110
+icône ⌃ @ 843,1110
+icône « Your turn: in Mix, put the “Saturation” effect on the Bass track: a little grit, and the 808 can be heard even on a small speaker. Read » ⌃ @ 450,1209
+icône (dossier ouvert) « Songs » @ 48,1293
+icône ↶ « Undo » @ 199,1293
+icône ↷ « Redo » [désactivé] @ 344,1293
+bouton ▶ « the song » @ 489,1293
+texte « 96 Tempo » @ 640,1293
+icône (trois points reliés) « Share » @ 791,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

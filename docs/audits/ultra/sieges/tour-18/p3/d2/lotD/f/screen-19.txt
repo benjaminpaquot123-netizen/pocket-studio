@@ -1,0 +1,8 @@
+Écran 19 (616x1371)
+texte « I miei file » @ 113,523
+texte « I suoni sono in Musica › BenStudio, i video in Film › BenStudio, gli .zip in Documenti › BenStudio, su questo dispositivo. I più recenti per primi. » @ 308,611
+texte « Notte-in-hotel-brano-streaming- 20261224-055906.m4a » @ 199,700
+icône ▶ @ 408,713
+texte « Condividi » @ 512,713
+texte « 24 dic 2026, 05:59 · 65,6 MB » @ 168,743
+texte « Chiudi » @ 528,835

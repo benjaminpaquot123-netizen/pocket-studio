@@ -1,0 +1,55 @@
+Écran 56 (588x1278)
+icône (dossier ouvert) ✓ « Ma chanson préférée Kaydedildi » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « bu bölüm » @ 543,42
+bouton « 120  BPM » @ 73,114
+icône « A ölçü 1/20 » ▾ @ 218,114
+bouton (flèches en boucle) [état « kapalı »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Davul 16 pad » @ 71,183
+onglet « Vokal 1 kanal » @ 199,183
+onglet « Ma chanson préférée Şarkı » [sélectionné] @ 389,183
+bouton « Synth » [coupé] @ 542,183
+image → @ 577,184
+onglet « Ses kanalları » @ 101,258
+onglet « Remix » [sélectionné] @ 258,258
+onglet « Akort cihazı » @ 410,258
+onglet « Üret » [coupé] @ 541,258
+image › @ 573,258
+titre « Şarkı: Ma chanson préférée » @ 171,360
+bouton ▶ «  Çal » @ 371,372
+texte « Efektler » @ 494,372
+texte « 0:00 / 0:40 · başlangıç » @ 159,387
+texte « Ton: senin şarkın La minör, içe aktarılan şarkı La minör » @ 288,433
+bouton (haut-parleur et ondes) [allumé, état « açık »] @ 453,486
+bouton (casque) [état « kapalı »] @ 519,486
+texte « Vokal » @ 241,486
+bouton (haut-parleur et ondes) [allumé, état « açık »] @ 453,546
+bouton (casque) [état « kapalı »] @ 519,546
+texte « Davul » @ 241,546
+texte « Bas » @ 241,606
+bouton (haut-parleur et ondes) [allumé, état « açık »] @ 453,606
+bouton (casque) [état « kapalı »] @ 519,606
+bouton (haut-parleur et ondes) [allumé, état « açık »] @ 453,666
+bouton (casque) [état « kapalı »] @ 519,666
+texte « Kalan » @ 241,666
+bouton (barres de son) «  Kanal panosunu aç » @ 294,739
+bouton + «  Bir şarkı seç » @ 294,816
+bouton ✂ «  Şarkıyı kes » @ 294,903
+bouton (boussole) « Rehber  · Bir ritim koy 5 % » ⌃ [état « daraltıldı »] @ 294,990
+icône (dossier ouvert) « Parçalar » @ 48,1062
+icône ↶ « Geri al » @ 147,1062
+icône ↷ « Yinele » [désactivé] @ 240,1062
+bouton ▶ « şarkı » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Paylaş » @ 531,1062
+onglet (ligne brisée et points) « Yapı » @ 54,1158
+onglet (touches de piano) « Sesler » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Diğer » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

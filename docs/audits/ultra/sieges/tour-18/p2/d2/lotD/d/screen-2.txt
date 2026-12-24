@@ -1,0 +1,9 @@
+Écran 2 (1200x540)
+bouton (étincelles) « Zrób mi utwór Aplikacja komponuje, ty słuchasz i zmieniasz. » @ 600,96
+bouton (chapeau de diplômé) « Uczę się Cały utwór robisz sam, krok po kroku: ja tłumaczę i sprawdzam. » @ 600,261
+bouton (casque) « Posłuchaj demo Gotowy utwór, żeby odkryć, co możesz zrobić. » [coupé] @ 600,366
+bouton « ↓ jeszcze 6 » @ 941,426
+texte « ●  REC » @ 972,510
+texte « ✎  Zanotuj » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Tryb uwag » @ 468,510

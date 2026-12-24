@@ -1,0 +1,7 @@
+Écran 111 (588x1278)
+texte « What next? » @ 121,459
+texte « To start: tap ▶, then the pads in Sounds › Drums. » @ 294,534
+texte « To share: ⤴ right above the tabs; screen sideways or tablet: at the very top. » @ 294,624
+texte « You'll find this tour again in More › Help. » @ 258,696
+texte « Back » @ 351,804
+bouton « Let's go! » @ 476,804

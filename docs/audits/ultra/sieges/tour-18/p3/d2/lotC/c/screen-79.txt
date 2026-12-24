@@ -1,0 +1,43 @@
+Écran 79 (1035x1243)
+icône (dossier ouvert) « Techno » @ 386,42
+bouton « Simple » @ 815,42
+icône ● @ 903,42
+bouton ▶ « cette partie » @ 982,42
+bouton « 132  Tempo » @ 83,114
+icône « Montée 2 mesure 61/176 » ▾ @ 269,114
+bouton « ? » @ 990,114
+bouton « Accords du morceau E · Intro 2, F · Intro 3, A · Intro, M · Fin Fa m  Fa m  Fa m  Fa m  Fa m  Fa m  Fa m  Fa m G · Groove 2, B · Groove, C · Drop, J · Drop 2, K · Drop 3, L · Drop 4 Fa m  Fa m  Fa m  Sol♭  Fa m  Fa m  Fa m  Sol♭ H · Montée, I · Montée 2 Fa m  Fa m  Fa m  Sol♭ D · Break Fa m  Fa m  Fa m  Sol♭  Mi♭ m  Mi♭ m  Fa m  Sol♭ Touche pour changer les accords de tout le morceau. » [coupé] @ 263,189
+titre « MES PISTES » @ 636,204
+texte « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » [coupé] @ 771,234
+bouton (boussole) « Guide  · Change un son 24 % » ⌄ [état « ouvert »] @ 517,271
+texte « POUR COMMENCER » @ 517,349
+texte « Change un son » @ 162,394
+texte « Fais-le tien : un autre son pour la mélodie ou pour la batterie. » @ 343,442
+texte « → » @ 61,493
+texte « À toi : touche « Le son de la mélodie ». » @ 303,490
+bouton « ↗ Le son de la mélodie » @ 517,562
+texte « OUVRIR L'ÉCRAN DU RÉGLAGE » @ 191,631
+texte « ↗ Une autre batterie » @ 517,691
+icône ▶ @ 78,777
+texte « Le mot : Mélodie La mélodie principale, celle qu'on retient et qu'on chante. Elle passe devant tout le reste. » @ 553,776
+icône ⌄ « Où on en est 22 à décider » [coupé] @ 517,851
+texte « ↓ La suite » @ 258,886
+texte « ↓ Les choix » @ 776,886
+bouton « Plus tard » @ 82,952
+bouton « Sauter » @ 207,952
+bouton « En savoir plus » @ 359,952
+bouton « Ne plus proposer » @ 565,952
+icône ↶ « Annuler » [désactivé] @ 144,1027
+image ↷ @ 324,1017
+bouton ■ « le morceau » @ 512,1027
+texte « 132 Tempo » @ 705,1027
+icône ⋮ « Plus » @ 891,1027
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 99,1123
+onglet (quatre carrés) « Rythme » @ 309,1123
+onglet (touches de piano) « Clavier » @ 518,1123
+onglet (curseurs) « Mix » @ 727,1123
+onglet (trois points reliés) « Partager » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Noter » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Mode retours » @ 385,1213

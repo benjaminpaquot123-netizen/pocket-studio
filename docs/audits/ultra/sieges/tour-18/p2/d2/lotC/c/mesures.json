@@ -1,0 +1,47 @@
+{
+  "siege": "c",
+  "niveau": "2",
+  "options": {
+    "lang": "ko",
+    "device": "phone",
+    "font": "100",
+    "mode": "pro",
+    "gestes.max": "120",
+    "mission": "boucle-imposee",
+    "timeout.minutes": "30",
+    "niveau": "2"
+  },
+  "mesures": {
+    "gestes": 86,
+    "images": 8,
+    "gestes_premier_son": 17,
+    "gestes_premier_partage": null,
+    "touchers_a_vide": 14,
+    "touchers_desactives": 0,
+    "retours": 2,
+    "retours_immediats": 2,
+    "ecrans": 89,
+    "ecrans_revisites": 12,
+    "defilements_sans_toucher": 8,
+    "appels_aide": 3,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 340,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 9.1,
+      "simule": 2.4,
+      "jvm": 18.6,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "boucle-imposee",
+  "resultat": "partielle",
+  "pourquoi": "manque : rythme, basse (fait : accords)"
+}

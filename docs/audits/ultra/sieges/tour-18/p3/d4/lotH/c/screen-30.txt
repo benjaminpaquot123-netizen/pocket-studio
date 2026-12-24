@@ -1,0 +1,22 @@
+Écran 30 (588x1278)
+icône ✕ @ 532,278
+texte « Batida 3 » @ 257,278
+texte « Intensidade » @ 79,356
+bouton « Forte » [sélectionné] @ 203,356
+bouton « Médio » @ 316,356
+bouton « Suave » @ 435,356
+texte « Deslocamento da batida 3 » @ 260,413
+texte « +0 ms » @ 535,413
+curseur [état « +0 ms », à 50 %, poignée @ 293,470] @ 293,470
+texte « Rufo » @ 42,548
+bouton « ×1 » [sélectionné] @ 115,548
+bouton « ×2 » @ 196,548
+bouton « ×3 » @ 279,548
+bouton « ×4 » @ 363,548
+bouton « ×6 » @ 446,548
+bouton « ×8 » @ 529,548
+texte « Tercina » @ 56,605
+bouton « 3 em 2 casas » @ 109,662
+bouton « ↗ Subindo » [désactivé] @ 96,740
+bouton « Igual » [désactivé, sélectionné] @ 231,740
+bouton « ↘ Descendo » [désactivé] @ 374,740

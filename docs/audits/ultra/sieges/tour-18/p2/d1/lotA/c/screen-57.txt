@@ -1,0 +1,67 @@
+Écran 57 (588x1278)
+icône ← @ 42,39
+bouton ▶ @ 209,39
+texte « 124 टेम्पो » @ 312,39
+texte « ■ रुका हुआ » @ 434,39
+texte « REC » @ 540,39
+titre « ब्लॉक्स » @ 125,39
+icône − @ 449,123
+icône + @ 540,123
+texte « खाने » @ 387,123
+texte « 8 » @ 494,123
+bouton « यहाँ लॉन्च करो 1 बार » @ 140,123
+bouton « ? » @ 291,123
+texte « ड्रम्स » @ 175,194
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 175,249
+texte « Acid 303 » @ 337,194
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 337,249
+texte « सिंथ » @ 499,194
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 499,249
+bouton « ? » @ 51,228
+bouton « A » @ 51,337
+dessin @ 175,337
+dessin « Acid 303 · A · खाली » @ 337,337
+dessin @ 499,337
+bouton « B » @ 51,427
+dessin @ 175,427
+dessin « Acid 303 · B · खाली » @ 337,427
+dessin @ 499,427
+bouton « C » @ 51,517
+dessin @ 175,517
+dessin « Acid 303 · C · खाली » @ 337,517
+dessin @ 499,517
+bouton « D » @ 51,607
+dessin @ 175,607
+dessin « Acid 303 · D · खाली » @ 337,607
+dessin @ 499,607
+bouton « E » @ 51,697
+dessin @ 175,697
+dessin « Acid 303 · E · खाली » @ 337,697
+dessin @ 499,697
+bouton « F » @ 51,787
+dessin @ 175,787
+dessin « Acid 303 · F · खाली » @ 337,787
+dessin @ 499,787
+bouton « G » @ 51,877
+dessin @ 175,877
+dessin « Acid 303 · G · खाली » @ 337,877
+dessin @ 499,877
+bouton « H » @ 51,967
+dessin @ 175,967
+dessin « Acid 303 · H · खाली » @ 337,967
+dessin @ 499,967
+bouton « ■ सब » @ 51,1053
+bouton « ■ » @ 175,1053
+bouton « ■ » @ 337,1053
+bouton « ■ » @ 499,1053
+icône (quatre carrés) « ब्लॉक्स » [sélectionné] @ 61,1164
+icône (neuf points) « पैड्स » @ 142,1164
+icône (étincelles) « इफ़ेक्ट्स » @ 223,1164
+icône ♪ « नोट्स » @ 303,1164
+icône (barres de son) « Acid 303 » @ 383,1164
+icône (quatre coins rentrés) @ 459,1164
+icône ⌃ @ 531,1164
+texte « … » @ 358,1248
+texte « ✎  नोट करो » @ 455,1248
+texte « ⋯ » @ 540,1248
+texte « प्रतिक्रिया मोड » @ 161,1248

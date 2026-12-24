@@ -1,0 +1,24 @@
+Écran 19 (616x1371)
+dessin @ 308,36
+texte « Son de : Lead » @ 132,108
+texte « Fermer » @ 537,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 308,186
+icône ← @ 60,264
+texte « Mélodies » @ 344,264
+bouton (éclair) « Mélodie filtrée Deux oscillateurs et un filtre » [sélectionné] @ 308,360
+icône ☆ @ 544,360
+bouton (éclair) « Mélodie chiptune Les jeux vidéo 8 bits » @ 308,468
+icône ☆ @ 544,468
+bouton (éclair) « Voix robot Des voyelles qui chantent » @ 308,576
+icône ☆ @ 544,576
+bouton (éclair) « Stab métallique Sons numériques des années 80 » @ 308,684
+icône ☆ @ 544,684
+bouton (dé) « Au hasard » @ 163,780
+bouton ★ « Garder ce son » @ 453,780
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 308,855
+titre « INSTRUMENTS RÉELS » @ 152,909
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 308,960
+bouton (touches de piano) « Piano à queue Bientôt disponible » @ 308,1042
+bouton (touches de piano) « Piano de concert Bientôt disponible » @ 308,1141
+bouton (vagues) « Cordes Bientôt disponible » @ 308,1240
+bouton (vagues) « Cordes pizzicato Bientôt disponible » [coupé] @ 308,1333

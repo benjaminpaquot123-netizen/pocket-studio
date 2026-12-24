@@ -1,0 +1,13 @@
+Écran 11 (616x1371)
+texte « 新歌曲 » @ 344,52
+icône ← @ 54,52
+image ♪ @ 0,0
+bouton (étincelles) « Trance 138 BPM · 5 分 10 秒 欢腾的电子音乐：明亮的和弦以快速短音演奏，再加一段让人起鸡皮疙瘩的旋律。  创建歌曲 » [coupé] @ 308,105
+bouton (étincelles) « Minimal 128 BPM · 5 分 30 秒 精致催眠的 techno：精准的小咔嗒声、低调的贝斯，以及一点点变化的循环。  创建歌曲 » @ 308,342
+icône (curseurs) « 创建前先调整 » @ 195,522
+bouton (étincelles) « Gabber 175 BPM · 5 分钟 鹿特丹 hardcore，最快的一种：超级失真的底鼓同时充当贝斯，加上尖锐的警笛声。  创建歌曲 » @ 308,770
+icône (curseurs) « 创建前先调整 » @ 195,919
+bouton (disque) « House 9 种风格 » ⌄ [état « 已关闭 »] @ 308,1018
+bouton (enceinte) « Bass music 7 种风格 » ⌄ [état « 已关闭 »] @ 308,1117
+bouton (micro) « Hip-hop 7 种风格 » ⌄ [état « 已关闭 »] @ 308,1216
+bouton « ↓ 下面还有 » @ 448,1305

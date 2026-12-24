@@ -1,0 +1,20 @@
+Écran 52 (540x1170)
+dessin @ 270,36
+interrupteur « Song auch umbenennen » [non coché] @ 270,126
+bouton « Streaming » @ 240,216
+bouton « Club » [sélectionné] @ 374,216
+texte « Ziel-Lautheit » @ 92,216
+bouton « Auto (Stil) » @ 106,297
+bouton « Aus » @ 237,297
+bouton « ? » @ 312,297
+texte (rond coché) « Alles bereit: kein Solo vergessen, keine Spur stumm. » @ 270,381
+bouton (clap de cinéma) «   Video für Social Media · 30 s » @ 270,465
+bouton (notes sur une pile) « Weitere Dateien Spur für Spur, MIDI, FLAC… in Mix » › @ 248,561
+bouton « ? » @ 488,561
+bouton (boîte, flèche vers le bas) « Song teilen (.zip) Für ein anderes Gerät oder als Sicherungskopie » › @ 248,672
+bouton « ? » @ 488,672
+bouton « M4A · zum Teilen » [sélectionné] @ 143,831
+bouton « WAV · max. Qualität » @ 155,912
+bouton (trois points reliés) «   Teilen » @ 270,1008
+bouton (dossier) « Meine Dateien Finden und teilen: M4A, WAV, Video, .zip » › @ 248,1119
+bouton « ? » @ 488,1119

@@ -1,0 +1,4 @@
+Écran 33 (588x1278)
+texte « Ambiance d'effets » @ 271,345
+texte « Un réglage tout prêt (Sous l'eau, Lo-Fi Tape, Grande cathédrale…) : il règle d'un coup les boutons Couleur, Saleté, Mouvement et Espace, et certaines ajoutent aussi des effets à la liste. » @ 294,629
+texte « Compris » @ 453,929

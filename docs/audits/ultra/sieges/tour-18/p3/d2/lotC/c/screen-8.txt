@@ -1,0 +1,32 @@
+Écran 8 (1035x1243)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 993,48
+texte « Étape 1 : choisis un style » @ 135,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Hip-hop 7 styles » (micro) ⌄ [coupé, état « fermé »] @ 517,162
+bouton ♪ « Autres 4 styles » ⌄ [état « fermé »] @ 517,222
+titre « PACKS TÉLÉCHARGÉS » @ 199,327
+bouton « ? » @ 335,327
+texte « Supprimer » @ 920,397
+texte « Acid techno · 2 sons » @ 445,397
+texte « Afro house · 3 sons » @ 445,481
+texte « Supprimer » @ 920,481
+texte « Supprimer » @ 920,565
+texte « Afrobeats · 2 sons » @ 445,565
+texte « Supprimer » @ 920,649
+texte « Akai MPC60 · 1 son » @ 445,649
+texte « Amapiano · 2 sons » @ 445,733
+texte « Supprimer » @ 920,733
+texte « Supprimer » @ 920,817
+texte « Boom bap · 1 son » @ 445,817
+texte « Supprimer » @ 920,901
+texte « Deep house · 1 son » @ 445,901
+texte « Disco / funk · 4 sons » @ 445,985
+texte « Supprimer » @ 920,985
+texte « Supprimer » @ 920,1069
+texte « Drill · 1 son » @ 445,1069
+texte « Supprimer » @ 920,1153
+texte « Drum & bass · 1 son » @ 445,1153
+texte « Dubstep · 3 sons » [coupé] @ 445,1231
+texte « Supprimer » [coupé] @ 920,1225

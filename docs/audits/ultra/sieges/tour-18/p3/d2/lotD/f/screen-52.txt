@@ -1,0 +1,16 @@
+Écran 52 (616x1371)
+texte « I miei file » @ 113,403
+texte « I suoni sono in Musica › BenStudio, i video in Film › BenStudio, gli .zip in Documenti › BenStudio, su questo dispositivo. I più recenti per primi. » @ 308,491
+texte « L'ascolto non è partito. » @ 150,559
+texte « Notte-di-Sam-brano-club- 20261224-060145.m4a » @ 169,622
+icône ▶ @ 408,635
+texte « Condividi » @ 512,635
+texte « 24 dic 2026, 06:03 · 65,6 MB » @ 169,665
+texte « Notte-in-hotel-20261224-060034 .pocketstudio.zip » @ 206,721
+texte « Condividi » @ 512,734
+texte « brano · 24 dic 2026, 06:00 · 9,4 MB » @ 197,764
+texte « Notte-in-hotel-brano-streaming- 20261224-055906.m4a » @ 199,820
+icône ▶ @ 408,833
+texte « Condividi » @ 512,833
+texte « 24 dic 2026, 05:59 · 65,6 MB » @ 168,863
+texte « Chiudi » @ 528,955

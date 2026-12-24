@@ -1,0 +1,17 @@
+Écran 16 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 5 (Clap) » @ 165,69
+icône ← [coupé] @ 138,89
+bouton (main) « Clap 1 Roland TR-909 » @ 600,160
+icône ☆ @ 931,160
+bouton « Użyj » @ 1026,160
+bouton (main) « Clap 1 Wybór Techno » @ 600,268
+icône ☆ @ 931,268
+bouton « Użyj » @ 1026,268
+texte « Dotknij dźwięku, żeby go usłyszeć, „Użyj”, żeby stał się dźwiękiem pada 5 (Clap). » @ 475,341
+titre « NOWE DŹWIĘKI » @ 573,439
+texte « 84 » @ 1071,439
+texte « Nowe paczki: 31 · aktualizacje: 53 (337,9 MB). » @ 331,484
+bouton « Uzupełnij wszystko » [coupé] @ 600,528

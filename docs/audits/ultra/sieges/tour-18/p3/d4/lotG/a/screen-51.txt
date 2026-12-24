@@ -1,0 +1,5 @@
+Écran 51 (1920x1200)
+texte « Düzenlenecek bölüm » @ 1525,115
+icône ✓ « A » @ 1525,176
+icône + « Yeni boş bölüm » @ 1525,250
+icône (crayon) « Ad değiştir » @ 1525,322

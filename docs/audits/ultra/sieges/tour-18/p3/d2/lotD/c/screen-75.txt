@@ -1,0 +1,39 @@
+Écran 75 (588x1278)
+texte « Het nummer knippen » @ 246,37
+bouton « ? » @ 435,36
+bouton ▶ @ 528,51
+icône ← @ 42,51
+texte « Ma chanson préférée · 0:40 » @ 215,73
+texte « Zet Begin en Einde, en zet dan dit stuk op een pad of in het nummer. » @ 294,204
+dessin [état « 0:04.00 »] @ 82,381
+dessin [état « 0:07.00 »] @ 394,381
+bouton ✂ « Eén stuk » ▾ @ 131,564
+bouton (aimant) « Op de tel » ▾ @ 365,564
+icône ↶ [désactivé] @ 534,564
+bouton (barre, onglet à gauche) « Begin hier » @ 84,660
+bouton (barre, onglet à droite) « Einde hier » @ 227,660
+bouton (casque) « Stuk beluisteren 6 tellen · 0:03.0 » @ 436,660
+texte « Wordt op 1 plek gebruikt : Pad 1 » @ 294,747
+bouton « Zang » [sélectionné] @ 75,822
+bouton « Drums » @ 210,822
+bouton « Bas » @ 337,822
+bouton « Rest » @ 454,822
+bouton (quatre carrés) « Op een pad » @ 118,948
+bouton (bandes empilées) « In het nummer » @ 294,948
+bouton (bandes) « In de Live » @ 470,948
+icône (dossier ouvert) « Nummers » @ 48,1062
+icône ↶ « Ongedaan » @ 133,1062
+icône ↷ « Opnieuw » [désactivé] @ 208,1062
+bouton ▶ « het nummer » @ 288,1062
+texte « 120 Tempo » @ 378,1062
+icône (trois points reliés) « Delen » @ 463,1062
+icône (boussole) « Gids 5 % » [état « ingeklapt »] @ 541,1062
+onglet (ligne brisée et points) « Structuur » @ 54,1158
+onglet (touches de piano) « Klanken » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Meer » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

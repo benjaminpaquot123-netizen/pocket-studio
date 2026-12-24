@@ -1,0 +1,15 @@
+Écran 65 (1200x540)
+texte « Build your parts Chapter 10/15 · Step 5/6 · 2/2 · Easy » @ 516,78
+icône (liste) « Chapters » @ 1059,78
+icône ⌄ @ 1143,78
+image (coupe) @ 57,182
+texte « Well done, you did it! » @ 198,168
+texte « Part “Drop 2” made (a copy of “Nap time”). In it: Studio kick, Clap, Hi-hat, Open hi-hat, Rim, Bass, Chords, Melody. » @ 607,196
+icône ← « Previous » @ 60,432
+bouton ■ «  Stop » @ 283,432
+bouton ▶ «  Listen to the example » @ 643,432
+bouton « Next step  » → @ 910,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

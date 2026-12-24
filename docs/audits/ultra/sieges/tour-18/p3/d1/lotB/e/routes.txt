@@ -1,0 +1,17 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+dialogue:wizard
+timeline_screen/tab_Structure
+tab_Structure
+dialogue:pad_sheet
+tab_Sons
+console/tab_Mix
+plus/tab_Plus
+dialogue:sound_chooser
+mission_overlay/tab_Sons
+synth/tab_Sons
+session/tab_Structure
+dialogue:part_sheet
+dialogue:strip_sheet
+dialogue:what_plays

@@ -1,0 +1,68 @@
+Écran 82 (1200x540)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 249,42
+bouton « プロ » @ 527,42
+bouton « A · イントロ » ▾ @ 652,42
+icône ↶ @ 777,42
+icône ↷ [désactivé] @ 849,42
+icône ● @ 921,42
+bouton ▶ « このパート » @ 996,42
+bouton ■ « 曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 185  BPM » @ 73,114
+icône « イントロ 小節 1/3 » ▾ @ 218,114
+bouton (flèches en boucle) « ループ » [état « オフ »] @ 1046,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « 構成 » @ 60,182
+onglet (touches de piano) « サウンド » [sélectionné] @ 60,247
+onglet (curseurs) « ミックス » @ 60,312
+onglet (neuf points) « Live » @ 60,377
+onglet ⋮ « その他 » @ 60,442
+onglet « ドラム 16パッド » @ 199,183
+onglet « Acid 303 アシッドループ » @ 368,183
+onglet « ボーカル マイク » @ 541,183
+onglet « リミックス 分離 » @ 700,183
+bouton « シンセ » ⋮ @ 862,183
+icône ♪ « 音 » @ 987,183
+bouton « エフェクト » [coupé] @ 1109,183
+image → @ 1189,184
+texte « パート：A · イントロ » @ 240,243
+texte « 曲を再生中：グリッドをタップすると、このパートが手元でループします。 » @ 462,273
+icône − @ 957,341
+icône + @ 1152,341
+texte « オクターブ 4 » @ 1054,341
+bouton « 鍵盤 » [sélectionné] @ 178,341
+bouton « ノート » @ 289,341
+icône (poubelle et traits) «  空にする » [désactivé] @ 432,341
+bouton « コード » @ 670,341
+bouton « コードパッド » @ 824,341
+bouton « C » @ 156,427
+bouton @ 180,427
+bouton @ 205,427
+bouton @ 229,427
+bouton @ 254,427
+bouton @ 303,427
+bouton @ 327,427
+bouton @ 352,427
+bouton @ 376,427
+bouton @ 401,427
+bouton @ 425,427
+bouton @ 450,427
+bouton « C » @ 499,427
+bouton @ 522,427
+bouton @ 548,427
+bouton @ 571,427
+bouton @ 597,427
+bouton @ 646,427
+bouton @ 669,427
+bouton @ 695,427
+bouton @ 718,427
+bouton @ 744,427
+bouton @ 767,427
+bouton @ 792,427
+bouton ● «  メロディを録音 » @ 931,422
+icône (chronomètre) «  1 » @ 1089,422
+bouton « ? » @ 1166,422
+texte « ●  REC » @ 972,510
+texte « ✎  メモ » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « フィードバックモード » @ 468,510

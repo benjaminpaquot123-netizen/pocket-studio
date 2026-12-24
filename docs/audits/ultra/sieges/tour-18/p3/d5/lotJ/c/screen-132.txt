@@ -1,0 +1,32 @@
+Écran 132 (1200x540)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 331,42
+bouton « 专业 » @ 695,42
+icône ↶ @ 772,42
+icône ↷ [désactivé] @ 844,42
+icône ● @ 916,42
+bouton ▶ « 这个段落 » @ 993,42
+bouton ▶ « 歌曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 83,123
+icône « 高潮 小节 33/160 » ▾ @ 252,123
+bouton (flèches en boucle) « 循环 » [état « 关 »] @ 1049,123
+bouton « ? » @ 1155,123
+onglet (ligne brisée et points) « 结构 » @ 60,198
+onglet « 音色 » (touches de piano) [coupé] @ 60,239
+image (courbe) @ 0,0
+bouton « ? » @ 234,218
+icône (étincelles) «  打击垫效果 » @ 534,218
+texte « 音量 » @ 184,218
+texte « 段落 D 的步进（每个段落各有一套）。 » [coupé] @ 923,172
+texte « 平滑 » @ 1030,224
+bouton (pinceau) « 绘制 » [sélectionné] @ 770,227
+bouton (courbe) « 直线 » @ 909,227
+texte « 效果 第 13/16 章 · 第 2/2 步 · 专业 » @ 528,308
+icône (liste) « 章节 » @ 1071,308
+icône ⌃ @ 1143,308
+texte « 轮到你：在高潮上自动化“旋律”音轨的“截止”：“自动化一个参数”、“旋律”、“滤波器（扫频）”、“按段落”，然后在高潮的循环（1 小节）上画一条升到中间再降下来的曲线：滤波器每小节打开又关上。 » @ 600,421
+icône (doigt qui touche) «  我来做 » @ 1101,421
+texte « ●  REC » @ 971,510
+texte « ✎  记一笔 » @ 1067,510
+texte « ⋯ » @ 1152,510
+texte « 反馈模式 » @ 467,510

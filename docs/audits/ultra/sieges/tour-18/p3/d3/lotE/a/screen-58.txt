@@ -1,0 +1,47 @@
+Écran 58 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 200,42
+texte « 간단 » @ 427,42
+icône ● @ 499,42
+bouton ▶ « 이 파트 » @ 571,42
+bouton « 120  템포 » @ 69,114
+icône « B 2/2마디 » ▾ @ 210,114
+bouton « ? » @ 571,114
+titre « 곡 » [coupé] @ 96,153
+bouton « ? » [coupé] @ 128,153
+texte « 파트를 탭해 길이를 정하세요. ▶는 거기서부터 곡을 재생해요. » @ 280,189
+texte « 2마디 · 0:04 » @ 308,230
+bouton « 곡 코드 A, B C 탭해서 곡 전체 코드를 바꿔요. » @ 308,371
+icône ▶ @ 78,506
+texte « A · 파트 1 1마디 » @ 206,506
+icône − [désactivé] @ 334,506
+icône + @ 466,506
+icône ⋮ @ 538,506
+texte « × 1 » @ 400,506
+icône ▶ @ 78,602
+texte « B · 파트 2 1마디 » @ 206,602
+icône − [désactivé] @ 334,602
+icône + @ 466,602
+icône ⋮ @ 538,602
+texte « × 1 » @ 400,602
+texte « 추가: » @ 64,671
+bouton « + 새 파트 (B 복사) » @ 392,735
+bouton « + A » @ 96,735
+bouton « + B » @ 212,735
+bouton « + 빈 새 파트 » @ 132,816
+texte « − / + : 반복 횟수. 회색: 길이 고정(추천 또는 Live) 또는 1회뿐. » @ 285,878
+bouton (barres de son) «   곡에서 재생 중인 것 » @ 308,940
+bouton (boussole) « 가이드  · 베이스 더하기 18 % » ⌃ [état « 접힘 »] @ 308,1083
+icône ↶ « 실행 취소 » @ 77,1155
+image ↷ @ 189,1143
+bouton ▶ « 곡 » @ 302,1155
+texte « 120 템포 » @ 421,1155
+icône ⋮ « 더보기 » @ 539,1155
+onglet (lignes et note) « 내 곡 » [sélectionné] @ 56,1251
+onglet (quatre carrés) « 리듬 » @ 181,1251
+onglet (touches de piano) « 건반 » @ 307,1251
+onglet (curseurs) « 믹스 » @ 433,1251
+onglet (trois points reliés) « 공유 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

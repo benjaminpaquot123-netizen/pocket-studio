@@ -1,0 +1,38 @@
+Écran 81 (616x1371)
+icône (dossier ouvert) ✓ « House Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 122  Tempo » @ 83,114
+icône « Drop 2 mesure 41/96 » ▾ @ 262,114
+bouton « ? » @ 571,114
+texte « Prêt à partager ? » @ 161,183
+bouton « ↓ La suite » @ 515,183
+texte « Sauvegardé dans Musique › BenStudio : ⁨House-morceau-20261224-051439.m4a⁩ » @ 308,252
+image (i dans un rond) @ 45,317
+texte « Coupé dans Mes pistes, donc absent du fichier : Batterie (Ma chanson préférée), Basse (Ma chanson préférée), Reste (Ma chanson préférée). » @ 330,345
+bouton « Tout réentendre » @ 192,438
+champ « Nom » contenu « House » @ 308,541
+icône ✕ @ 550,548
+bouton « M4A · pour partager » [sélectionné] @ 157,662
+bouton « WAV · qualité max » @ 414,662
+image (i dans un rond) @ 42,749
+texte « « Ma chanson préférée » appartient à ses auteurs : garde ce remix pour un usage personnel. » @ 324,749
+bouton (trois points reliés) «   Partager » @ 308,842
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 286,953
+bouton « ? » @ 564,953
+bouton (boussole) « Guide  · Le kick (le « boum ») 31 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » @ 74,1155
+image ↷ @ 184,1145
+bouton ▶ « le morceau » @ 302,1155
+texte « 122 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » [sélectionné] @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

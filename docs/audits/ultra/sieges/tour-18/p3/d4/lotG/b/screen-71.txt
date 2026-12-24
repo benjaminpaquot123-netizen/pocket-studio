@@ -1,0 +1,31 @@
+Écran 71 (1920x1200)
+dessin @ 960,36
+bouton (barres de son) « आख़िर में फ़िल » @ 729,113
+bouton ❚❚ « बाद में ब्रेक · 4 बार » @ 1191,113
+bouton ❚❚ « बाद में ब्रेक · 8 बार » @ 729,211
+bouton (courbe qui monte) « पहले बिल्ड-अप · 4 बार » [désactivé] @ 1191,211
+bouton (courbe qui monte) « पहले बिल्ड-अप · 8 बार » [désactivé] @ 729,310
+bouton (haut-parleur et ondes) « फ़ेड-इन » @ 1191,310
+bouton (haut-parleur et une onde) « फ़ेड-आउट » @ 729,409
+bouton (drapeau) « अंत जोड़ो » @ 1191,409
+bouton + « एक अंतरा जोड़ें » @ 729,508
+texte « एनर्जी: 3 » @ 541,580
+bouton « 1 · Pads » @ 567,646
+bouton « 2 · + बेस » @ 704,646
+bouton « 3 · + ड्रम्स » [sélectionné] @ 845,646
+bouton « 4 · पूरा ज़ोर » @ 996,646
+texte « लंबाई » @ 527,712
+champ « बार » contenu « 4 » @ 844,791
+icône ✕ @ 891,798
+icône − @ 540,791
+icône + @ 621,791
+texte « ×2 » @ 709,791
+texte « OK » [désactivé] @ 979,791
+texte « पार्ट » @ 519,870
+icône (crayon) « नाम बदलो » @ 582,936
+icône ↑ « ऊपर ले जाओ » [désactivé] @ 757,936
+icône ↓ « नीचे ले जाओ » [désactivé] @ 944,936
+icône (deux feuilles) « डुप्लिकेट » @ 1109,936
+icône + « इसके बाद डालो » @ 1285,936
+icône (poubelle) « हटाओ » @ 565,1008
+bouton (curseurs) « क्या बज रहा है » › @ 960,1101

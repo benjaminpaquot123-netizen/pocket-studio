@@ -1,0 +1,7 @@
+Écran 65 (540x1170)
+texte « Le parole della musica » @ 275,30
+icône ← @ 42,48
+texte « Tocca ▶ per sentire ogni parola. » @ 271,72
+champ (loupe) contenu « tonalità » @ 270,146
+icône ✕ @ 486,146
+texte « Nessuna parola corrisponde. Prova “kick” o “eco”. » @ 270,275

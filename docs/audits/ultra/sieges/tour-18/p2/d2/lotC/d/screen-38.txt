@@ -1,0 +1,45 @@
+Écran 38 (900x1509)
+texte « Faça uma música pra mim » @ 229,35
+icône ✕ @ 858,48
+texte « Etapa 10 de 11 · Afrobeats » @ 140,69
+bouton « Trocar » @ 394,120
+texte « Esta música ficará no modo Pro. » @ 171,120
+bouton « Criar agora com as escolhas recomendadas » @ 450,228
+titre « LEAD / MELODIA » @ 150,324
+texte « Um som mais agudo que toca uma pequena melodia sobre os acordes: o pedaço que gruda. » @ 450,390
+texte « Em Afrobeats: A guitarra: uma frase de dois compassos em pergunta e resposta na pentatônica, desde a intro. O pluck responde nos silêncios dela. » @ 450,468
+texte « Este é o som que faz o estilo: ele toca em todas as partes. » @ 330,525
+texte « Criar esta faixa » @ 411,588
+bouton [allumé] @ 819,588
+texte « A » @ 63,657
+texte « B » @ 114,657
+texte « C » @ 165,657
+texte « D » @ 216,657
+texte « Toca em todas as partes » @ 375,657
+titre « ESCOLHA O SOM » @ 152,762
+bouton (éclair) « Marimba Recomendado » [sélectionné] @ 243,840
+icône ☆ @ 396,840
+bouton (éclair) (dents de scie) « Lead Serra · sustentado » @ 657,840
+icône ☆ @ 810,840
+bouton (éclair) (créneaux) « Lead quadrado Quadrada · sustentado » @ 243,948
+icône ☆ @ 396,948
+bouton (éclair) (dents de scie) « Lead acid Serra · sustentado » @ 657,948
+icône ☆ @ 810,948
+bouton (éclair) (dents de scie) « Supersaw Serra · 7 vozes · sustentado » @ 243,1057
+icône ☆ @ 396,1057
+bouton (éclair) (dents de scie) « Lead trance Serra · 4 vozes · sustentado » @ 657,1057
+icône ☆ @ 810,1057
+bouton (éclair) (dents de scie) « Hoover Serra · 7 vozes · sustentado » @ 243,1167
+icône ☆ @ 396,1167
+bouton (éclair) (créneaux) « Pluck Quadrada · curto » @ 657,1166
+icône ☆ @ 810,1166
+bouton (éclair) (dents de scie) « Pluck future Serra · 4 vozes · curto » @ 243,1276
+icône ☆ @ 396,1276
+bouton (éclair) (créneaux) « Arpejo Quadrada · curto » @ 657,1276
+icône ☆ @ 810,1276
+bouton (éclair) (zigzag) « Sino Triângulo · curto » [coupé] @ 243,1374
+icône ☆ @ 396,1383
+bouton (éclair) (créneaux) « Órgão Quadrada · sustentado » [coupé] @ 657,1374
+icône ☆ @ 810,1383
+bouton « Voltar » @ 229,1455
+bouton « Próximo » @ 670,1455

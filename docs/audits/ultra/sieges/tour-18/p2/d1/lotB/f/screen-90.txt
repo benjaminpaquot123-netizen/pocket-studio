@@ -1,0 +1,52 @@
+Écran 90 (616x1371)
+icône (dossier ouvert) ✓ « Ma chanson préférée Sauvegardé » @ 190,42
+bouton « Pro » @ 409,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 120  BPM » @ 83,123
+icône « A mes. 1/20 » ▾ @ 258,123
+bouton (flèches en boucle) [état « désactivé »] @ 490,123
+bouton « ? » @ 571,123
+onglet « Batterie 16 pads » @ 91,204
+onglet « Voix Micro » @ 242,204
+onglet « Ma chanson préférée Chanson » [sélectionné] @ 454,204
+image → @ 605,205
+onglet « Pistes audio » @ 117,285
+onglet « Remix » [sélectionné] @ 290,285
+onglet « Accordeur » @ 452,285
+onglet « Générer » [coupé] @ 581,285
+image › @ 601,285
+texte « Découper la chanson » @ 266,356
+bouton « ? » @ 477,356
+bouton ▶ @ 556,377
+icône ← @ 42,377
+texte « Ma chanson préférée · 0:40 » @ 263,400
+bouton « ↓ 10 autres » @ 477,433
+bouton ✂ ▾ « Attaques » @ 240,497
+bouton « ? » @ 494,537
+icône ↶ [désactivé] @ 562,538
+bouton (aimant) ▾ « Au temps » @ 240,578
+bouton « Voix » [sélectionné] @ 79,656
+bouton « Batterie » @ 236,656
+bouton « Basse » @ 405,656
+bouton « Reste » @ 88,728
+texte « Coche des bouts pour les mettre sur un pad ou une piste. » @ 308,838
+bouton (quatre carrés) « Sur un pad » [désactivé] @ 123,936
+bouton (bandes empilées) « Dans le morceau » [désactivé] @ 308,952
+bouton (bandes) « Dans le Live » [désactivé] @ 493,936
+bouton (boussole) « Guide  · Pose un rythme 5 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 61,1155
+icône ↶ « Annuler » @ 168,1155
+icône ↷ « Rétablir » [désactivé] @ 255,1155
+bouton ▶ « le morceau » @ 357,1155
+texte « 120 Tempo » @ 466,1155
+icône (trois points reliés) « Partager » @ 562,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

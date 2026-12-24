@@ -1,0 +1,6 @@
+Écran 64 (588x1278)
+texte « Welkom bij BenStudio » @ 204,468
+texte « Maak muziek met je apparaat: ritmes, een Acid 303, een synth en zelfs remixen van je favoriete nummers. » @ 294,561
+texte « Alles wordt vanzelf opgeslagen, bij elke handeling. » @ 294,669
+texte « Overslaan » @ 100,795
+bouton « Volgende » @ 473,795

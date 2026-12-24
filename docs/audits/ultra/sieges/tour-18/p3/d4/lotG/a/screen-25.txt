@@ -1,0 +1,75 @@
+Écran 25 (1920x1200)
+icône (dossier ouvert) ✓ « İlk ritmim » @ 651,42
+bouton « Pro » @ 1331,42
+bouton « A » ▾ @ 1409,42
+icône ↶ @ 1485,42
+icône ↷ [désactivé] @ 1557,42
+icône ● @ 1629,42
+bouton ▶ « bu bölüm » @ 1710,42
+bouton ▶ « şarkı » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 83,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Yapı » @ 60,216
+onglet (touches de piano) « Sesler » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,408
+onglet (neuf points) « Live » @ 60,504
+onglet ⋮ « Diğer » @ 60,600
+onglet « Davul 16 pad » @ 200,201
+onglet « Acid 303 Asit döngü » @ 372,201
+onglet « Vokal Mikrofon » @ 558,201
+onglet « Remix Ayrıştır » @ 723,201
+bouton « Kare lead » ⋮ @ 913,201
+icône ♪ « Ses » @ 1085,202
+bouton « Efektler » @ 1240,202
+bouton + «  Kanal » @ 1431,202
+bouton « Klavye » @ 202,289
+bouton « Notalar » [sélectionné] @ 356,289
+icône (poubelle et traits) «  Temizle » @ 1819,289
+texte « Kanalın sesini ayarla ↓ » @ 306,376
+bouton ● «  Melodimi kaydet » @ 534,469
+icône (chronomètre) «  1 » @ 991,469
+bouton (horloge et flèche) «  Az önce çaldığımı sakla » [désactivé] @ 1449,469
+bouton « ? » @ 1885,469
+texte « − » @ 837,586
+texte « + » @ 987,586
+bouton « ✏ Çiz » [sélectionné] @ 221,586
+bouton « ⬚ Seç » @ 359,586
+bouton « Tümünü gör » @ 540,586
+texte «   Yakınlaştır » @ 725,586
+texte « %57 » @ 912,586
+texte « − » @ 288,667
+icône « 8 ölçü » ▾ @ 393,667
+texte « + » @ 498,667
+bouton « 1/16 » @ 684,667
+bouton « 1/8 » @ 790,667
+bouton « 1/4 » [sélectionné] @ 891,667
+bouton « 1/2 » @ 991,667
+bouton « 1/8 » [sélectionné] @ 1188,667
+bouton « 1/16 » @ 1294,667
+bouton « 1/16 t » @ 1415,667
+bouton « 1/32 » @ 1538,667
+texte « Döngü » @ 196,667
+texte «   Nota » @ 587,667
+texte «   Izgara » @ 1089,667
+texte « Ritimde %50 » @ 624,748
+texte « %100 » @ 789,748
+texte « Temizle » @ 968,748
+bouton « Akorlar » @ 230,748
+bouton « Hayalet bas » @ 411,748
+bouton « ? » @ 871,748
+texte « ölçü » @ 198,809
+bouton « 1 » @ 445,817
+bouton « 2 » @ 856,817
+bouton « 3 » @ 1267,817
+bouton « 4 » @ 1678,817
+texte « Mi » @ 198,880
+texte « Mi♭ » @ 198,940
+texte « Re » @ 198,1000
+texte « Re♭ » @ 198,1060
+texte « Do3 » [coupé] @ 198,1115
+dessin « Nota ızgarası: 4 nota » [coupé] @ 1062,995
+texte « ●  REC » @ 1692,1170
+texte « ✎  Not al » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Geri bildirim modu » @ 828,1170

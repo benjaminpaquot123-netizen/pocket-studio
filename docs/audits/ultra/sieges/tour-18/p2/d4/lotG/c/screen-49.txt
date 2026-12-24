@@ -1,0 +1,21 @@
+Écran 49 (616x1371)
+dessin @ 308,36
+image (insecte) @ 18,108
+texte « Zgłoś błąd » @ 296,108
+icône ✕ @ 550,108
+champ « Co się stało? » contenu «  » @ 308,247
+texte « Zrzuty ekranu » @ 103,365
+interrupteur « Dołącz zrzut ekranu Ekran pod tym panelem, zrobiony przy jego otwarciu » [coché] @ 308,449
+bouton ✕ @ 114,539
+image (image) @ 78,626
+texte « auto » @ 64,707
+bouton (appareil photo) «   Zrób zrzut ekranu » @ 176,779
+bouton (image et +) «   Dodaj zrzut ekranu » @ 182,863
+texte « Dodane obrazy: 0 / 5. „Zrób zrzut ekranu”: przejdź do ekranu, który chcesz pokazać, i dotknij 📸. » @ 308,944
+interrupteur « Dołącz utwór „Boom bap”: plik utworu, bez jego dźwięków » [non coché] @ 308,1031
+texte « Co zostanie wysłane » @ 157,1124
+texte « • Twój tekst: jeszcze pusty (opisz, co się działo i co poszło nie tak). » @ 308,1172
+texte « • Wersja aplikacji, model telefonu, jego wersja Androida i wyjście dźwięku » @ 308,1232
+texte « • Dźwięk z ostatniej minuty: poziom, przerwy (0), ponowne otwarcia dźwięku (0) » @ 308,1292
+texte « • Ostatnie ekrany i gesty (38), bez błędów » @ 242,1338
+texte « • Nazwa i ustawienia otwartego utworu (styl, tempo, pozycja) » [coupé] @ 308,1364

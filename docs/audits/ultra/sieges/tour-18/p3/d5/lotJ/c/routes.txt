@@ -1,0 +1,18 @@
+tuto_panel
+tab_Structure
+tuto_panel/tab_Structure
+dialogue:part_sheet
+tab_Sons
+dialogue:roll_menu
+dialogue:tuto_chapter_list
+tuto_panel/tab_Sons
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« 分享我的歌 · 我的歌曲-歌曲-20261224-06164 »
+dialogue:share_bilan
+dialogue:effects_box_20
+dialogue:tuto_ticked_toast
+tuto_panel/tab_Mix
+tab_Mix
+dialogue:automation_picker
+dialogue:tl_open

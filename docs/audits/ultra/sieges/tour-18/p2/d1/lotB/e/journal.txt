@@ -1,0 +1,812 @@
+#0 SIEGE lang=tr device=phone font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.6 simule_s=2.4 jvm_s=413.7 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 7cda3990e1 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 488 294
+#1 DOIGT launch_continue « Devam et »
+#2 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 111258d16f | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 73 114
+#2 DOIGT top_tempo « Tempo: 120 BPM »
+#3 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 8a2102bd1a | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT OVERLAP « Tempo » over the touchable « Paneli kapat » (73 x 28 dp)
+#3 LAYOUT OVERLAP « ? » over the touchable « Paneli kapat » (7 x 15 dp)
+#3 LAYOUT OVERLAP « Kapat » over the touchable « Paneli kapat » (40 x 20 dp)
+#3 LAYOUT OVERLAP « 120 » over the touchable « Paneli kapat » (86 x 53 dp)
+#3 LAYOUT OVERLAP «  BPM » over the touchable « Paneli kapat » (39 x 24 dp)
+#3 LAYOUT OVERLAP « 40 ile 300 arası » over the touchable « Paneli kapat » (103 x 20 dp)
+#3 LAYOUT OVERLAP « 70 » over the touchable « Paneli kapat » (21 x 19 dp)
+#3 LAYOUT OVERLAP « 90 » over the touchable « Paneli kapat » (21 x 19 dp)
+#3 LAYOUT OVERLAP « 120 » over the touchable « Paneli kapat » (32 x 19 dp)
+#3 LAYOUT OVERLAP « 140 » over the touchable « Paneli kapat » (32 x 19 dp)
+#3 LAYOUT OVERLAP « 174 » over the touchable « Paneli kapat » (32 x 19 dp)
+#3 LAYOUT OVERLAP « ½ » over the touchable « Paneli kapat » (14 x 24 dp)
+#3 LAYOUT OVERLAP « ×2 » over the touchable « Paneli kapat » (21 x 24 dp)
+#3 LAYOUT OVERLAP « 1 » over the touchable « Paneli kapat » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 2 » over the touchable « Paneli kapat » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 3 » over the touchable « Paneli kapat » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 4 » over the touchable « Paneli kapat » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 5 » over the touchable « Paneli kapat » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 6 » over the touchable « Paneli kapat » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 7 » over the touchable « Paneli kapat » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 8 » over the touchable « Paneli kapat » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 9 » over the touchable « Paneli kapat » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 0 » over the touchable « Paneli kapat » (14 x 27 dp)
+#3 LAYOUT OVERLAP « Tamam » over the touchable « Paneli kapat » (79 x 27 dp)
+#3 LAYOUT OVERLAP « Ritimde dokun » over the touchable « Paneli kapat » (111 x 24 dp)
+#3 LAYOUT OVERLAP « Her vuruşta buraya dokun: tempo seni takip eder. » over the touchable « Paneli kapat » (264 x 36 dp)
+#3 > touche 111 846
+#3 DOIGT tempo_key_1 « 1 »
+#4 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 705a278ea3 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT OVERLAP « 1 » over the touchable « Paneli kapat » (29 x 53 dp)
+#4 > touche 294 1107
+#4 DOIGT tempo_key_0 « 0 »
+#5 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 16c124e5be | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT OVERLAP « 10 » over the touchable « Paneli kapat » (57 x 53 dp)
+#5 > touche 294 1107
+#5 DOIGT tempo_key_0 « 0 »
+#6 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 8eefd5dd08 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT OVERLAP « 100 » over the touchable « Paneli kapat » (86 x 53 dp)
+#6 > touche 477 1107
+#6 DOIGT tempo_key_ok « Tamam »
+#7 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE a017f3536c | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 460 882
+#7 DOIGT all_pads « Tüm pad'ler »
+#8 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 84e5936cbc | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > glisse 390 850 390 300
+#8 DOIGT rien
+#9 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 3e5f1442fa | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT TARGET « Kick, Adım 1 vuruş, güç %100 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick, Adım 2 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick, Adım 3 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick, Adım 4 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick, Adım 5 vuruş, güç %100 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick, Adım 6 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick, Adım 7 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick, Adım 8 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick, Adım 9 vuruş, güç %100 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick, Adım 10 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick, Adım 11 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick, Adım 12 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick, Adım 13 vuruş, güç %100 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick, Adım 14 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick, Adım 15 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick, Adım 16 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick 2, Adım 1 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick 2, Adım 2 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick 2, Adım 3 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick 2, Adım 4 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick 2, Adım 5 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick 2, Adım 6 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick 2, Adım 7 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick 2, Adım 8 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick 2, Adım 9 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick 2, Adım 10 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick 2, Adım 11 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick 2, Adım 12 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick 2, Adım 13 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick 2, Adım 14 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick 2, Adım 15 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Kick 2, Adım 16 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet, Adım 1 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet, Adım 2 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet, Adım 3 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet, Adım 4 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet, Adım 5 vuruş, güç %100 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet, Adım 6 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet, Adım 7 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet, Adım 8 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet, Adım 9 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet, Adım 10 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet, Adım 11 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet, Adım 12 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet, Adım 13 vuruş, güç %100 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet, Adım 14 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet, Adım 15 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet, Adım 16 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet 2, Adım 1 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet 2, Adım 2 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet 2, Adım 3 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet 2, Adım 4 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet 2, Adım 5 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet 2, Adım 6 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet 2, Adım 7 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet 2, Adım 8 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet 2, Adım 9 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet 2, Adım 10 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet 2, Adım 11 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet 2, Adım 12 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet 2, Adım 13 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet 2, Adım 14 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet 2, Adım 15 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Trampet 2, Adım 16 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Clap, Adım 1 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Clap, Adım 2 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Clap, Adım 3 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Clap, Adım 4 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Clap, Adım 5 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Clap, Adım 6 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Clap, Adım 7 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Clap, Adım 8 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Clap, Adım 9 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Clap, Adım 10 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Clap, Adım 11 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Clap, Adım 12 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Clap, Adım 13 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Clap, Adım 14 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Clap, Adım 15 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Clap, Adım 16 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Hi-hat, Adım 1 vuruş, güç %100 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Hi-hat, Adım 2 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Hi-hat, Adım 3 vuruş, güç %100 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Hi-hat, Adım 4 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Hi-hat, Adım 5 vuruş, güç %100 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Hi-hat, Adım 6 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Hi-hat, Adım 7 vuruş, güç %100 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Hi-hat, Adım 8 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Hi-hat, Adım 9 vuruş, güç %100 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Hi-hat, Adım 10 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Hi-hat, Adım 11 vuruş, güç %100 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Hi-hat, Adım 12 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Hi-hat, Adım 13 vuruş, güç %100 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Hi-hat, Adım 14 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Hi-hat, Adım 15 vuruş, güç %100 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Hi-hat, Adım 16 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Açık hi-hat, Adım 1 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Açık hi-hat, Adım 2 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Açık hi-hat, Adım 3 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Açık hi-hat, Adım 4 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Açık hi-hat, Adım 5 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Açık hi-hat, Adım 6 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Açık hi-hat, Adım 7 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Açık hi-hat, Adım 8 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Açık hi-hat, Adım 9 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Açık hi-hat, Adım 10 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Açık hi-hat, Adım 11 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Açık hi-hat, Adım 12 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Açık hi-hat, Adım 13 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Açık hi-hat, Adım 14 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Açık hi-hat, Adım 15 vuruş, güç %100 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Açık hi-hat, Adım 16 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pes tom, Adım 1 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pes tom, Adım 2 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pes tom, Adım 3 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pes tom, Adım 4 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pes tom, Adım 5 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pes tom, Adım 6 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pes tom, Adım 7 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pes tom, Adım 8 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pes tom, Adım 9 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pes tom, Adım 10 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pes tom, Adım 11 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pes tom, Adım 12 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pes tom, Adım 13 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pes tom, Adım 14 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pes tom, Adım 15 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pes tom, Adım 16 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Orta tom, Adım 1 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Orta tom, Adım 2 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Orta tom, Adım 3 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Orta tom, Adım 4 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Orta tom, Adım 5 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Orta tom, Adım 6 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Orta tom, Adım 7 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Orta tom, Adım 8 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Orta tom, Adım 9 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Orta tom, Adım 10 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Orta tom, Adım 11 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Orta tom, Adım 12 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Orta tom, Adım 13 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Orta tom, Adım 14 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Orta tom, Adım 15 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Orta tom, Adım 16 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Tiz tom, Adım 1 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Tiz tom, Adım 2 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Tiz tom, Adım 3 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Tiz tom, Adım 4 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Tiz tom, Adım 5 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Tiz tom, Adım 6 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Tiz tom, Adım 7 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Tiz tom, Adım 8 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Tiz tom, Adım 9 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Tiz tom, Adım 10 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Tiz tom, Adım 11 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Tiz tom, Adım 12 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Tiz tom, Adım 13 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Tiz tom, Adım 14 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Tiz tom, Adım 15 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Tiz tom, Adım 16 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Rim, Adım 1 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Rim, Adım 2 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Rim, Adım 3 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Rim, Adım 4 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Rim, Adım 5 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Rim, Adım 6 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Rim, Adım 7 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Rim, Adım 8 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Rim, Adım 9 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Rim, Adım 10 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Rim, Adım 11 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Rim, Adım 12 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Rim, Adım 13 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Rim, Adım 14 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Rim, Adım 15 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Rim, Adım 16 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Cowbell, Adım 1 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Cowbell, Adım 2 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Cowbell, Adım 3 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Cowbell, Adım 4 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Cowbell, Adım 5 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Cowbell, Adım 6 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Cowbell, Adım 7 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Cowbell, Adım 8 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Cowbell, Adım 9 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Cowbell, Adım 10 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Cowbell, Adım 11 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Cowbell, Adım 12 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Cowbell, Adım 13 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Cowbell, Adım 14 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Cowbell, Adım 15 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Cowbell, Adım 16 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Zil, Adım 1 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Zil, Adım 2 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Zil, Adım 3 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Zil, Adım 4 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Zil, Adım 5 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Zil, Adım 6 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Zil, Adım 7 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Zil, Adım 8 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Zil, Adım 9 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Zil, Adım 10 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Zil, Adım 11 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Zil, Adım 12 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Zil, Adım 13 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Zil, Adım 14 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Zil, Adım 15 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Zil, Adım 16 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Shaker, Adım 1 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Shaker, Adım 2 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Shaker, Adım 3 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Shaker, Adım 4 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Shaker, Adım 5 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Shaker, Adım 6 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Shaker, Adım 7 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Shaker, Adım 8 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Shaker, Adım 9 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Shaker, Adım 10 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Shaker, Adım 11 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Shaker, Adım 12 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Shaker, Adım 13 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Shaker, Adım 14 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Shaker, Adım 15 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Shaker, Adım 16 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Conga, Adım 1 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Conga, Adım 2 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Conga, Adım 3 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Conga, Adım 4 boş » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Conga, Adım 5 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Conga, Adım 6 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Conga, Adım 7 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Conga, Adım 8 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Conga, Adım 9 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Conga, Adım 10 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Conga, Adım 11 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Conga, Adım 12 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Conga, Adım 13 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Conga, Adım 14 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Conga, Adım 15 boş » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Conga, Adım 16 boş » 15 x 22 dp (touch 48 x 48)
+#9 > touche 510 624
+#9 DOIGT cell_6_14 « Açık hi-hat, Adım 15 »
+#10 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE e3ecba1844 | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT TARGET « Açık hi-hat, Adım 15 boş » 15 x 22 dp (touch 48 x 48)
+#10 > touche 460 344
+#10 DOIGT all_pads « Tüm pad'ler »
+#11 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 40c4799663 | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT CONTRAST « Tüm pad'ler » 4.14:1 (needs 4.5:1, 14 sp)
+#11 LAYOUT CONTRAST « ⇠ » 4.29:1 (needs 4.5:1, 14 sp)
+#11 LAYOUT CONTRAST « ⇢ » 4.44:1 (needs 4.5:1, 14 sp)
+#11 > glisse 400 340 400 900
+#11 DOIGT all_pads « Tüm pad'ler »
+#12 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE a017f3536c | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 108 678
+#12 DOIGT kit_chip « Kit: Klasik »
+#13 ROUTE dialogue:kit_sheet | MODE pro | EMPREINTE 0a6e169471 | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « Davul kiti » over the touchable « Paneli kapat » (98 x 28 dp)
+#13 LAYOUT OVERLAP « Bir kite dokun: 16 pad'in seslerini değiştirir. Geri al eskisini getirir. » over the touchable « Paneli kapat » (259 x 36 dp)
+#13 LAYOUT OVERLAP « Uygulamada » over the touchable « Paneli kapat » (84 x 20 dp)
+#13 LAYOUT OVERLAP « Stüdyo » over the touchable « Paneli kapat » (47 x 20 dp)
+#13 LAYOUT OVERLAP « Klasik » over the touchable « Paneli kapat » (43 x 20 dp)
+#13 LAYOUT OVERLAP « Trap (808) » over the touchable « Paneli kapat » (72 x 20 dp)
+#13 LAYOUT OVERLAP « Drill (808) » over the touchable « Paneli kapat » (67 x 20 dp)
+#13 LAYOUT OVERLAP « Drum & bass » over the touchable « Paneli kapat » (85 x 20 dp)
+#13 LAYOUT OVERLAP « Daha fazla kit: ses kütüphanesinden paket indir ya da Sesler › bir kanal › Enstrümanlar'dan enstrüman bankasını. » over the touchable « Paneli kapat » (353 x 36 dp)
+#13 > touche 156 1131
+#13 DOIGT kit_choice_kitdnb:jump_up « Drum & bass »
+#14 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE ac0ca8b11a | project=projet-1 no tuto
+#14 SON Son : le pad « Stüdyo kick » sonne.
+#14 LAYOUT OVERLAP « İlk ritmim » over « Tamam: 16 pad'de Drum & bass kiti » (72 x 11 dp)
+#14 LAYOUT OVERLAP « Kaydedildi » over « Tamam: 16 pad'de Drum & bass kiti » (65 x 9 dp)
+#14 LAYOUT OVERLAP « Pro » over « Tamam: 16 pad'de Drum & bass kiti » (24 x 20 dp)
+#14 LAYOUT OVERLAP « A » over « Tamam: 16 pad'de Drum & bass kiti » (11 x 17 dp)
+#14 LAYOUT OVERLAP « İlk ritmim » over the touchable « Kapat » (74 x 19 dp)
+#14 LAYOUT OVERLAP « Kaydedildi » over the touchable « Kapat » (65 x 18 dp)
+#14 LAYOUT OVERLAP « Pro » over the touchable « Kapat » (24 x 20 dp)
+#14 LAYOUT OVERLAP « A » over the touchable « Kapat » (11 x 17 dp)
+#14 LAYOUT OVERLAP « bu bölüm » over the touchable « Kapat » (39 x 13 dp)
+#14 LAYOUT OVERLAP « Tamam: 16 pad'de Drum & bass kiti » over the touchable « Pro modu. Mod değiştirmek için dokun. Mo » (48 x 20 dp)
+#14 LAYOUT OVERLAP « Tamam: 16 pad'de Drum & bass kiti » over the touchable « Geçerli bölüm: A. Bölüm değiştirmek için » (48 x 20 dp)
+#14 LAYOUT OVERLAP « Geri al » over the touchable « Bu bölümü çal Bu bölümü çal » (25 x 20 dp)
+#14 LAYOUT CONTRAST « Geri al » 3.63:1 (needs 4.5:1, 14 sp)
+#14 LAYOUT LABEL « done_bar » touchable without text nor description
+#14 > appui-long 84 414
+#14 DOIGT pad_4 « Clap »
+#14 DIALOGUE 0.6 s
+#15 ROUTE dialogue:library | MODE pro | EMPREINTE 288e3023b3 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 294 520
+#15 DOIGT library_folder_Autres sons du kit « Kitin diğer sesleri »
+#15 DIALOGUE 0.4 s
+#16 ROUTE dialogue:library | MODE pro | EMPREINTE 5a9a5e2547 | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 464 702
+#16 DOIGT library_sound_use_3 « Kullan »
+#16 DIALOGUE 0.3 s
+#17 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 024fff0e19 | project=projet-1 no tuto
+#17 SON Son : le pad « Caisse 2 (pad 5) » sonne.
+#17 LAYOUT OVERLAP « İlk ritmim » over « “Caisse 2 (pad 5)” artık 5. pad'de, “Clap” yerine. » (72 x 19 dp)
+#17 LAYOUT OVERLAP « Kaydedildi » over « “Caisse 2 (pad 5)” artık 5. pad'de, “Clap” yerine. » (65 x 18 dp)
+#17 LAYOUT OVERLAP « Pro » over « “Caisse 2 (pad 5)” artık 5. pad'de, “Clap” yerine. » (24 x 20 dp)
+#17 LAYOUT OVERLAP « A » over « “Caisse 2 (pad 5)” artık 5. pad'de, “Clap” yerine. » (11 x 17 dp)
+#17 LAYOUT OVERLAP « “Caisse 2 (pad 5)” artık 5. pad'de, “Clap” yerine. » over the touchable « Pro modu. Mod değiştirmek için dokun. Mo » (48 x 40 dp)
+#17 LAYOUT OVERLAP « “Caisse 2 (pad 5)” artık 5. pad'de, “Clap” yerine. » over the touchable « Geçerli bölüm: A. Bölüm değiştirmek için » (40 x 36 dp)
+#17 > touche 577 184
+#17 DOIGT rien
+#18 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 0d624a9f89 | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT CONTRAST « Caisse 2 (pad 5) » 4.09:1 (needs 4.5:1, 14 sp)
+#18 > glisse 500 184 60 184
+#18 DOIGT sons_Remix « Remix »
+#19 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 34844d67e8 | project=projet-1 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 494 183
+#19 DOIGT track_add «  Kanal »
+#20 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE daccd36c1a | project=projet-1 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 294 646
+#20 DOIGT track_add_bass « Bas »
+#21 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 43a18e1965 | project=projet-1 no tuto
+#21 SON Son : rien ne joue.
+#21 LAYOUT TARGET « Do# 3 Çal » 15 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « Re# 3 Çal » 15 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « Fa# 3 Çal » 15 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « Sol# 3 Çal » 15 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « La# 3 Çal » 15 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « Do# 4 Çal » 15 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « Re# 4 Çal » 15 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « Fa# 4 Çal » 15 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « Sol# 4 Çal » 15 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « La# 4 Çal » 15 x 91 dp (touch 48 x 91)
+#21 > touche 208 324
+#21 DOIGT mode_notes « Notalar »
+#22 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 76a541c14c | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 LAYOUT TARGET « La2 Çal » 36 x 20 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Sol#2 Çal » 36 x 20 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Sol2 Çal » 36 x 20 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Fa#2 Çal » 36 x 20 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Fa2 Çal » 36 x 20 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Mi2 Çal » 36 x 20 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Re#2 Çal » 36 x 20 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Re2 Çal » 36 x 20 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Do#2 Çal » 36 x 20 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Do2 Do2 Çal » 36 x 20 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Si1 Çal » 36 x 20 dp (touch 48 x 48)
+#22 LAYOUT TARGET « La#1 Çal » 36 x 20 dp (touch 48 x 48)
+#22 LAYOUT TARGET « La1 Çal » 36 x 20 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Sol#1 Çal » 36 x 20 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Sol1 Çal » 36 x 20 dp (touch 48 x 48)
+#22 > touche 111 855
+#22 DOIGT rien
+#23 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f0ddb45201 | project=projet-1 no tuto
+#23 SON Son : 1 note du synthé.
+#23 > touche 279 855
+#23 DOIGT rien
+#24 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7d95550e05 | project=projet-1 no tuto
+#24 SON Son : 1 note du synthé.
+#24 > touche 335 645
+#24 DOIGT rien
+#25 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1d7f2f0a92 | project=projet-1 no tuto
+#25 SON Son : 1 note du synthé.
+#25 > touche 447 705
+#25 DOIGT rien
+#26 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e34a94af47 | project=projet-1 no tuto
+#26 SON Son : 1 note du synthé.
+#26 > glisse 500 186 60 186
+#26 DOIGT track_sound_1 « Bas sesini değiştir »
+#27 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 80148a1d1d | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 494 186
+#27 DOIGT track_add «  Kanal »
+#28 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE daccd36c1a | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 294 547
+#28 DOIGT track_add_chords « Akorlar (pad) »
+#29 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1a5995462f | project=projet-1 no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT TARGET « Mi4 Çal » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Re#4 Çal » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Re4 Çal » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Do#4 Çal » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Do4 Do4 Çal » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Si3 Çal » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « La#3 Çal » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « La3 Çal » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Sol#3 Çal » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Sol3 Çal » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Fa#3 Çal » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Fa3 Çal » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Mi3 Çal » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Re#3 Çal » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Re3 Çal » 36 x 20 dp (touch 48 x 48)
+#29 > touche 104 468
+#29 DOIGT chord_mode « Akorlar »
+#30 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7e6fbbfe8b | project=projet-1 no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 111 705
+#30 DOIGT rien
+#31 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1a5469d6f6 | project=projet-1 no tuto
+#31 SON Son : 3 notes du synthé.
+#31 > touche 335 795
+#31 DOIGT rien
+#32 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 94b270e63e | project=projet-1 no tuto
+#32 SON Son : 3 notes du synthé.
+#32 > touche 366 306
+#32 DOIGT roll_fit « Tümünü gör »
+#33 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 8a12e4a628 | project=projet-1 no tuto
+#33 SON Son : rien ne joue.
+#33 LAYOUT CONTRAST « Tümünü gör » 4.19:1 (needs 4.5:1, 14 sp)
+#33 > glisse 80 186 570 186
+#33 DOIGT track_1 « Bas »
+#34 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f66f93a579 | project=projet-1 no tuto
+#34 SON Son : rien ne joue.
+#34 > glisse 80 186 570 186
+#34 DOIGT sons_Audio « Vokal »
+#35 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f11ccbb5a7 | project=projet-1 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 71 186
+#35 DOIGT sons_Rythme « Davul »
+#36 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 6bbdd671bd | project=projet-1 no tuto
+#36 SON Son : rien ne joue.
+#36 > glisse 390 850 390 100
+#36 DOIGT rien
+#37 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 3a2dc6fef3 | project=projet-1 no tuto
+#37 SON Son : rien ne joue.
+#37 LAYOUT CONTRAST « 2 » 1.20:1 (needs 4.5:1, 12 sp)
+#37 > glisse 420 900 420 280
+#37 DOIGT rien
+#38 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE ba4c44be9c | project=projet-1 no tuto
+#38 SON Son : rien ne joue.
+#38 > glisse 560 920 560 300
+#38 DOIGT rien
+#39 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 3f34331f25 | project=projet-1 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 165 623
+#39 DOIGT import_sample «  İçe aktar »
+#40 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 5e3de28da6 | project=projet-1 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 423 752
+#40 DOIGT import_zip « .zip »
+#41 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 5e3de28da6 | project=projet-1 no tuto
+#41 SON Son : rien ne joue.
+#41 > glisse 560 280 560 940
+#41 DOIGT rien
+#42 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 4152f58188 | project=projet-1 no tuto
+#42 SON Son : rien ne joue.
+#42 LAYOUT CONTRAST « − » 2.58:1 (needs 4.5:1, 14 sp)
+#42 LAYOUT CONTRAST « 16 adım » 4.35:1 (needs 4.5:1, 14 sp)
+#42 > glisse 560 280 560 1000
+#42 DOIGT rien
+#43 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 60caa74533 | project=projet-1 no tuto
+#43 SON Son : rien ne joue.
+#43 LAYOUT CONTRAST « ? » 4.08:1 (needs 4.5:1, 12 sp)
+#43 LAYOUT CONTRAST « Tüm pad'ler » 4.32:1 (needs 4.5:1, 14 sp)
+#43 > touche 202 296
+#43 DOIGT fold_Pas « ADIMLAR: CAİSSE 2 (PAD 5) »
+#44 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 3fa60c9fa0 | project=projet-1 no tuto
+#44 SON Son : rien ne joue.
+#44 LAYOUT CONTRAST « ? » 3.78:1 (needs 4.5:1, 12 sp)
+#44 LAYOUT CONTRAST « Tüm pad'ler » 4.40:1 (needs 4.5:1, 14 sp)
+#44 > glisse 560 280 560 1000
+#44 DOIGT rien
+#45 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE cfa86fee55 | project=projet-1 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 504 414
+#45 DOIGT pad_7 « Pes tom »
+#46 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 6318933326 | project=projet-1 no tuto
+#46 SON Son : le pad « Pes tom » sonne.
+#46 LAYOUT CONTRAST « Pes tom » 4.22:1 (needs 4.5:1, 14 sp)
+#46 > glisse 565 940 565 250
+#46 DOIGT rien
+#47 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 24a00bdfa4 | project=projet-1 no tuto
+#47 SON Son : rien ne joue.
+#47 > glisse 565 940 565 400
+#47 DOIGT rien
+#48 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE bb755fa885 | project=projet-1 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 275 625
+#48 DOIGT resample_1 « 1 ölçü »
+#49 ROUTE dialogue:resample_confirm | MODE pro | EMPREINTE 873a7772de | project=projet-1 no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT CONTRAST « Hayır » 1.35:1 (needs 4.5:1, 14 sp)
+#49 LAYOUT CONTRAST « Yakala » 1.35:1 (needs 4.5:1, 14 sp)
+#49 > retour
+#49 RETOUR
+#50 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE bb755fa885 | project=projet-1 no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 275 625
+#50 DOIGT resample_1 « 1 ölçü »
+#51 ROUTE dialogue:resample_confirm | MODE pro | EMPREINTE 873a7772de | project=projet-1 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 499 768
+#51 DOIGT resample_confirm « Yakala »
+#52 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 65ed609006 | project=projet-1 no tuto
+#52 SON Son : le pad « Şarkı 1 ölçü » sonne.
+#52 LAYOUT CONTRAST « Pad seviyesi » 1.37:1 (needs 4.5:1, 14 sp)
+#52 LAYOUT CONTRAST « %80 » 1.22:1 (needs 4.5:1, 14 sp)
+#52 > touche 247 704
+#52 DOIGT edit_sample « Sesi ayarla: başlangıç, bitiş, perde… »
+#53 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE c6c19a11f8 | project=projet-1 no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT CONTRAST « Pad seviyesi » 1.39:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « %80 » 1.24:1 (needs 4.5:1, 14 sp)
+#53 > glisse 572 940 572 260
+#53 DOIGT rien
+#54 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 78d7419ba1 | project=projet-1 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 362 748
+#54 DOIGT fit_4 « 4 ★ »
+#55 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 351999d33e | project=projet-1 no tuto
+#55 SON Son : rien ne joue.
+#55 > glisse 572 940 572 300
+#55 DOIGT rien
+#56 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 7aed029da7 | project=projet-1 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 294 389
+#56 DOIGT open_slicer «  Dilimlere ayır »
+#57 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE c4123ce185 | project=projet-1 no tuto
+#57 SON Son : rien ne joue.
+#57 LAYOUT CONTRAST « Transient'ler » 3.81:1 (needs 4.5:1, 14 sp)
+#57 LAYOUT CONTRAST « Izgara » 2.78:1 (needs 4.5:1, 14 sp)
+#57 > glisse 572 450 572 850
+#57 DOIGT rien
+#58 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE aa569ff141 | project=projet-1 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 294 480
+#58 DOIGT rien
+#59 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 28625af04f | project=projet-1 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 287 669
+#59 DOIGT dans:pad_sound « Izgara »
+#60 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 253fb3a3c7 | project=projet-1 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 140 480
+#60 DOIGT rien
+#61 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 5074786931 | project=projet-1 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 140 480
+#61 DOIGT rien
+#62 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 253fb3a3c7 | project=projet-1 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 423 879
+#62 DOIGT apply_slices « Pad'lere »
+#63 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 51ea0c3f52 | project=projet-1 no tuto
+#63 SON Son : rien ne joue.
+#63 > glisse 572 300 572 940
+#63 DOIGT rien
+#64 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 8f887c20c2 | project=projet-1 no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 396 42
+#64 DOIGT top_scene « Geçerli bölüm: A. Bölüm değiştirmek için »
+#65 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE da1f415463 | project=projet-1 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 308 242
+#65 DOIGT scene_new « Yeni boş bölüm »
+#66 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 02b0e1f375 | project=projet-1 no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 460 306
+#66 DOIGT all_pads « Tüm pad'ler »
+#67 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 0942badeac | project=projet-1 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 202 306
+#67 DOIGT fold_Pas « ADIMLAR: TÜM PAD'LER · B »
+#68 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 6805bcf09e | project=projet-1 no tuto
+#68 SON Son : rien ne joue.
+#68 LAYOUT CONTRAST « ? » 3.97:1 (needs 4.5:1, 12 sp)
+#68 LAYOUT TARGET « Kick, Adım 1 boş » 14 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Kick, Adım 5 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Kick, Adım 9 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Kick, Adım 13 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Trampet, Adım 5 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Trampet, Adım 13 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Hi-hat, Adım 1 boş » 14 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Hi-hat, Adım 3 boş » 14 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Hi-hat, Adım 5 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Hi-hat, Adım 7 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Hi-hat, Adım 9 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Hi-hat, Adım 11 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Hi-hat, Adım 13 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Hi-hat, Adım 15 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Zap, Adım 1 boş » 14 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Zap, Adım 2 boş » 14 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Zap, Adım 3 boş » 14 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Zap, Adım 4 boş » 14 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Zap, Adım 5 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Zap, Adım 6 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Zap, Adım 7 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Zap, Adım 8 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Zap, Adım 9 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Zap, Adım 10 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Zap, Adım 11 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Zap, Adım 12 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Zap, Adım 13 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Zap, Adım 14 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Zap, Adım 15 boş » 15 x 22 dp (touch 48 x 48)
+#68 LAYOUT TARGET « Zap, Adım 16 boş » 15 x 22 dp (touch 48 x 48)
+#68 > touche 163 622
+#68 DOIGT cell_7_0 « Pes tom, Adım 1 »
+#69 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE eebcbd9e45 | project=projet-1 no tuto
+#69 SON Son : rien ne joue.
+#69 LAYOUT TARGET « Pes tom, Adım 1 vuruş, güç %100 » 14 x 22 dp (touch 48 x 48)
+#69 > touche 211 730
+#69 DOIGT cell_10_2 « Rim, Adım 3 »
+#70 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE e52a818451 | project=projet-1 no tuto
+#70 SON Son : rien ne joue.
+#70 LAYOUT TARGET « Rim, Adım 3 vuruş, güç %100 » 14 x 22 dp (touch 48 x 48)
+#70 > touche 260 694
+#70 DOIGT cell_9_4 « Tiz tom, Adım 5 »
+#71 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 9b6169c809 | project=projet-1 no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT TARGET « Tiz tom, Adım 5 vuruş, güç %100 » 15 x 22 dp (touch 48 x 48)
+#71 > touche 310 658
+#71 DOIGT cell_8_6 « Orta tom, Adım 7 »
+#72 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 63e9d85ae0 | project=projet-1 no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT TARGET « Orta tom, Adım 7 vuruş, güç %100 » 15 x 22 dp (touch 48 x 48)
+#72 > touche 360 802
+#72 DOIGT cell_12_8 « Zil, Adım 9 »
+#73 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 3e8a0f400f | project=projet-1 no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT TARGET « Zil, Adım 9 vuruş, güç %100 » 15 x 22 dp (touch 48 x 48)
+#73 > touche 410 766
+#73 DOIGT cell_11_10 « Cowbell, Adım 11 »
+#74 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 51152c427d | project=projet-1 no tuto
+#74 SON Son : rien ne joue.
+#74 LAYOUT TARGET « Cowbell, Adım 11 vuruş, güç %100 » 15 x 22 dp (touch 48 x 48)
+#74 > touche 460 874
+#74 DOIGT cell_14_12 « Conga, Adım 13 »
+#75 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 48baef7659 | project=projet-1 no tuto
+#75 SON Son : rien ne joue.
+#75 LAYOUT TARGET « Conga, Adım 13 vuruş, güç %100 » 15 x 22 dp (touch 48 x 48)
+#75 > touche 510 838
+#75 DOIGT cell_13_14 « Shaker, Adım 15 »
+#76 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE e72174ed65 | project=projet-1 no tuto
+#76 SON Son : rien ne joue.
+#76 LAYOUT TARGET « Shaker, Adım 15 vuruş, güç %100 » 15 x 22 dp (touch 48 x 48)
+#76 > touche 543 42
+#76 DOIGT top_play « Bu bölümü çal »
+#77 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 78eaf25ef7 | project=projet-1 no tuto
+#77 SON Son : la musique du projet joue en boucle.
+#77 > touche 414 1158
+#77 DOIGT tab_Live « Live »
+#78 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE f2fc353daa | project=projet-1 no tuto
+#78 SON Son : la musique du projet joue en boucle.
+#78 LAYOUT CONTRAST « F » 2.88:1 (needs 3.0:1, 16 sp)
+#78 > retour
+#78 RETOUR
+#79 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE d456a636a5 | project=projet-1 no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 > touche 460 894
+#79 DOIGT all_pads « Tüm pad'ler »
+#80 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 89bad64d8e | project=projet-1 no tuto
+#80 SON Son : la musique du projet joue en boucle.
+#80 > glisse 572 860 572 480
+#80 DOIGT rien
+#81 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 6dc770f3f0 | project=projet-1 no tuto
+#81 SON Son : la musique du projet joue en boucle.
+#81 > touche 543 42
+#81 DOIGT top_play « Durdur »
+#82 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 9e29c35cf6 | project=projet-1 no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 294 990
+#82 DOIGT guide_bar « Rehber »
+#83 ROUTE tab_Sons | MODE pro | EMPREINTE df2269c2be | project=projet-1 no tuto
+#83 SON Son : rien ne joue.
+#83 LAYOUT CONTRAST « BAŞLARKEN » 4.30:1 (needs 4.5:1, 12 sp)
+#83 LAYOUT CONTRAST « Sonunda tekrar önereceğim. » 2.68:1 (needs 4.5:1, 13 sp)
+#83 > touche 294 813
+#83 DOIGT guide_open_parts « Ekranı aç: Bölümleri gör »
+#84 ROUTE session/tab_Structure | MODE pro | EMPREINTE d477f46338 | project=projet-1 no tuto
+#84 SON Son : rien ne joue.
+#84 LAYOUT OVERLAP « ŞARKI AYARLARI » over « Burası. Rehber seni aşağıdaki çubukta bekliyor. » (92 x 16 dp)
+#84 LAYOUT OVERLAP « Burası. Rehber seni aşağıdaki çubukta bekliyor. » over the touchable « Daralt » (288 x 24 dp)
+#84 LAYOUT CONTRAST « Zaman çizelgesi » 2.73:1 (needs 4.5:1, 13 sp)
+#84 LAYOUT CONTRAST « ŞARKI » 3.18:1 (needs 4.5:1, 12 sp)
+#84 LAYOUT CONTRAST « ? » 3.38:1 (needs 4.5:1, 12 sp)
+#84 LAYOUT CONTRAST « Zaman çizelgesi bölümlerini sıraya koyar, her birini ölçü cinsinden süresiyle. Onları sırayla ekle. » 3.02:1 (needs 4.5:1, 13 sp)
+#84 LAYOUT CONTRAST « Ekle: » 4.22:1 (needs 4.5:1, 14 sp)
+#84 LAYOUT CONTRAST « + A » 4.22:1 (needs 4.5:1, 14 sp)
+#84 LAYOUT CONTRAST « + B » 4.22:1 (needs 4.5:1, 14 sp)
+#84 LAYOUT CONTRAST « + Yeni bölüm (B kopyası) » 4.28:1 (needs 4.5:1, 14 sp)
+#84 LAYOUT CONTRAST « + Yeni boş bölüm » 4.28:1 (needs 4.5:1, 14 sp)
+#84 LAYOUT CONTRAST «   Şarkıda çalanlar » 4.39:1 (needs 4.5:1, 14 sp)
+#84 LAYOUT CONTRAST « Çalarken: » 3.38:1 (needs 4.5:1, 14 sp)
+#84 LAYOUT CONTRAST « şarkıyı takip et » 3.38:1 (needs 4.5:1, 14 sp)
+#84 LAYOUT CONTRAST « Kaydedildi » 3.62:1 (needs 4.5:1, 13 sp)
+#84 LAYOUT CONTRAST « Pro » 2.62:1 (needs 3.0:1, 14 sp)
+#84 LAYOUT CONTRAST «  BPM » 3.92:1 (needs 4.5:1, 12 sp)
+#84 LAYOUT CONTRAST « 33 % » 3.69:1 (needs 4.5:1, 13 sp)
+#84 LAYOUT CONTRAST « Parçalar » 3.62:1 (needs 4.5:1, 11 sp)
+#84 LAYOUT CONTRAST « Geri al » 3.62:1 (needs 4.5:1, 11 sp)
+#84 LAYOUT CONTRAST « Tempo » 3.62:1 (needs 4.5:1, 11 sp)
+#84 LAYOUT CONTRAST « Paylaş » 3.62:1 (needs 4.5:1, 11 sp)
+#84 LAYOUT CONTRAST « Yapı » 3.07:1 (needs 4.5:1, 13 sp)
+#84 LAYOUT CONTRAST « Sesler » 3.72:1 (needs 4.5:1, 13 sp)
+#84 LAYOUT CONTRAST « Mix » 3.72:1 (needs 4.5:1, 13 sp)
+#84 LAYOUT CONTRAST « Live » 3.72:1 (needs 4.5:1, 13 sp)
+#84 LAYOUT CONTRAST « Diğer » 3.72:1 (needs 4.5:1, 13 sp)
+#84 > touche 96 457
+#84 DOIGT add_part_0 « + A »
+#85 ROUTE session/tab_Structure | MODE pro | EMPREINTE d768df0cb4 | project=projet-1 no tuto
+#85 SON Son : rien ne joue.
+#85 LAYOUT OVERLAP «   Şarkıda çalanlar » over « Burası. Rehber seni aşağıdaki çubukta bekliyor. » (117 x 20 dp)
+#85 LAYOUT OVERLAP « Burası. Rehber seni aşağıdaki çubukta bekliyor. » over the touchable « Daralt » (288 x 3 dp)
+#85 LAYOUT OVERLAP « Anladım » floats over the touchable « ŞARKI AYARLARI Daralt » (94 x 13 dp)
+#85 LAYOUT CONTRAST « Zaman çizelgesi » 4.28:1 (needs 4.5:1, 13 sp)
+#85 LAYOUT CONTRAST « Bölümler » 3.18:1 (needs 4.5:1, 13 sp)
+#85 LAYOUT CONTRAST « 1 ölçü » 3.07:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST « × 1 » 4.28:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST « Ekle: » 4.28:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST « + A » 3.95:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST « + B » 4.32:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST « + Yeni bölüm (B kopyası) » 4.33:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST « + Yeni boş bölüm » 4.37:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST « − / + : tekrar. Gri: sabit süre (önerilen ya da Live) ya da 1 kez. » 3.14:1 (needs 4.5:1, 13 sp)
+#85 LAYOUT CONTRAST « döngüde » 3.05:1 (needs 4.5:1, 12 sp)
+#85 LAYOUT CONTRAST « 1/1 » 3.05:1 (needs 4.5:1, 14 sp)
+#85 > touche 212 457
+#85 DOIGT add_part_1 « + B »
+#86 ROUTE session/tab_Structure | MODE pro | EMPREINTE ca2cf3de1a | project=projet-1 no tuto
+#86 SON Son : rien ne joue.
+#86 LAYOUT CONTRAST « Ekle: » 4.33:1 (needs 4.5:1, 14 sp)
+#86 LAYOUT CONTRAST « + A » 4.33:1 (needs 4.5:1, 14 sp)
+#86 LAYOUT CONTRAST « + B » 3.95:1 (needs 4.5:1, 14 sp)
+#86 LAYOUT CONTRAST « + Yeni bölüm (B kopyası) » 4.37:1 (needs 4.5:1, 14 sp)
+#86 LAYOUT CONTRAST « + Yeni boş bölüm » 4.38:1 (needs 4.5:1, 14 sp)
+#86 > touche 333 1062
+#86 DOIGT thumb_play « Şarkıyı çal »
+#87 ROUTE session/tab_Structure | MODE pro | EMPREINTE 5ba5441ad0 | project=projet-1 no tuto
+#87 SON Son : le morceau joue (partie « A »).
+#87 LAYOUT OVERLAP «   A içinde çalanlar » over « Burası. Rehber seni aşağıdaki çubukta bekliyor. » (121 x 20 dp)
+#87 LAYOUT OVERLAP « Anladım » over the touchable « Daralt » (57 x 4 dp)
+#87 LAYOUT OVERLAP « Anladım » floats over the touchable « ŞARKI AYARLARI Daralt » (94 x 18 dp)
+#87 LAYOUT CONTRAST « 1 ölçü  ·  sırada » 3.35:1 (needs 4.5:1, 14 sp)
+#87 LAYOUT CONTRAST « + B » 4.33:1 (needs 4.5:1, 14 sp)
+#87 LAYOUT CONTRAST « + Yeni bölüm (A kopyası) » 4.37:1 (needs 4.5:1, 14 sp)
+#87 LAYOUT CONTRAST « ölçü 1/2 » 3.69:1 (needs 4.5:1, 14 sp)
+#87 LAYOUT CONTRAST « şarkı » 3.62:1 (needs 4.5:1, 11 sp)
+#87 > fin
+#87 BENCH-VERDICT ok where=seat.fin
+#87 FIN : fin

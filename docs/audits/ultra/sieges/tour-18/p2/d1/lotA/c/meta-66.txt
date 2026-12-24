@@ -1,0 +1,2 @@
+route=dialogue:« जो बजा रहा हूँ, रिकॉर्ड करो »
+nouvelle=1

@@ -1,0 +1,18 @@
+Écran 51 (588x1278)
+texte « Parte 1 · A · Voce · Frase 3 » @ 155,69
+icône (crayon) « Apri in Tracce audio » @ 199,132
+icône − « Muta la traccia in questa parte » @ 199,204
+icône ✂ « Dividi la parte alla battuta 2 » @ 199,278
+icône (deux feuilles) « Duplica la parte » @ 199,350
+icône + « Inserisci una parte dopo… » @ 199,422
+texte « Trasforma la parte » @ 118,487
+icône (étincelles) « Variazione » @ 199,550
+icône (barres de son) « Fill alla fine » @ 199,622
+icône ❚❚ « Break dopo · 4 batt. » @ 199,694
+icône (courbe qui monte) « Build-up prima · 4 batt. » [désactivé] @ 199,766
+icône (haut-parleur et ondes) « Fade in » @ 199,838
+icône (haut-parleur et une onde) « Fade out » @ 199,910
+icône (drapeau) « Aggiungi un finale » @ 199,982
+icône (curseurs) « Energia, lunghezza, altro… » @ 199,1054
+icône (flèches en boucle) « Loop su questa parte » @ 199,1128
+icône (poubelle) « Togli la parte dal brano » @ 199,1200

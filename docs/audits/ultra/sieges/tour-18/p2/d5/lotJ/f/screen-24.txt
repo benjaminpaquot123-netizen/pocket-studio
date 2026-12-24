@@ -1,0 +1,16 @@
+Écran 24 (1200x540)
+image ▾ @ 0,0
+texte « La batterie Chapitre 2/14 · Étape 2/9 · 1/2 · Pro » @ 513,63
+icône (liste) « Chapitres » @ 1056,63
+icône ⌄ @ 1143,63
+texte « À toi : « Passer à 2 mesures », puis sur le pad « Kick » : le 1, les rebonds juste après le 2 et le 3, et le petit kick fantôme de la mesure 2, juste avant un temps. » [coupé] @ 600,144
+icône « Lire la suite » ⌄ @ 600,195
+bouton ⊕ «   Passer à 2 mesures » @ 600,267
+bouton ▶ «  Écouter l'exemple » @ 307,351
+bouton (œil) «  Montre-moi » @ 892,351
+icône ← «  Précédent » @ 107,432
+icône « Suivant  » → @ 1105,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

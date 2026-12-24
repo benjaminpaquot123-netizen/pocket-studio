@@ -1,0 +1,56 @@
+Écran 5 (1200x540)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 318,42
+bouton « Simples » @ 682,42
+bouton « A » ▾ @ 775,42
+icône ↶ [désactivé] @ 850,42
+icône ● @ 922,42
+bouton ▶ « esta parte » @ 996,42
+bouton ▶ « a música » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 120  Andamento » @ 106,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Minha música » @ 60,180
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 60,240
+onglet (touches de piano) « Teclado » @ 60,300
+onglet (curseurs) « Mix » @ 60,360
+onglet « Compartilhar » (trois points reliés) [coupé] @ 60,396
+bouton « Kick » @ 198,198
+bouton « Kick 2 » @ 328,198
+bouton « Caixa » @ 459,198
+bouton « Caixa 2 » @ 590,198
+bouton « Clap » @ 198,279
+bouton « Hi-hat » @ 328,279
+bouton « Hi-hat aberto » @ 459,279
+bouton « Tom grave » @ 590,279
+bouton « Tom médio » @ 198,360
+bouton « Tom agudo » @ 328,360
+bouton « Rim » @ 459,360
+bouton « Cowbell » @ 590,360
+bouton « Prato » [coupé] @ 198,406
+bouton « Shaker » [coupé] @ 328,406
+bouton « Conga » [coupé] @ 459,406
+bouton « Zap » [coupé] @ 590,406
+titre « PASSOS: KICK » @ 812,221
+bouton « ? » @ 909,221
+bouton « Todos os pads » @ 1058,222
+bouton « 1 » [état « vazio »] @ 719,302
+bouton [état « vazio »] @ 777,303
+bouton [état « vazio »] @ 836,303
+bouton [état « vazio »] @ 895,303
+bouton « 2 » [état « vazio »] @ 954,303
+bouton [état « vazio »] @ 1013,303
+bouton [état « vazio »] @ 1072,303
+bouton [état « vazio »] @ 1131,303
+bouton « 3 » [état « vazio »] @ 719,374
+bouton [état « vazio »] @ 777,375
+bouton [état « vazio »] @ 836,375
+bouton [état « vazio »] @ 895,375
+bouton « 4 » [état « vazio »] @ 954,375
+bouton [état « vazio »] @ 1013,375
+bouton [état « vazio »] @ 1072,375
+bouton [état « vazio »] @ 1131,375
+bouton (boussole) « Guia  · Crie a base 5 % » ⌃ [état « recolhido »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

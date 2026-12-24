@@ -1,0 +1,48 @@
+{
+  "siege": "b",
+  "niveau": "4",
+  "options": {
+    "lang": "zh-CN",
+    "device": "phone411",
+    "font": "130",
+    "mode": "pro",
+    "amenee": "tuto:trap:13",
+    "gestes.max": "250",
+    "mission": "tuto-pro",
+    "timeout.minutes": "30",
+    "niveau": "4"
+  },
+  "mesures": {
+    "gestes": 88,
+    "images": 4,
+    "gestes_premier_son": 10,
+    "gestes_premier_partage": 59,
+    "touchers_a_vide": 14,
+    "touchers_desactives": 0,
+    "retours": 1,
+    "retours_immediats": 0,
+    "ecrans": 91,
+    "ecrans_revisites": 28,
+    "defilements_sans_toucher": 11,
+    "appels_aide": 1,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 195,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 9.2,
+      "simule": 2.4,
+      "jvm": 19.1,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "tuto-pro",
+  "resultat": "reussie",
+  "pourquoi": "« trap » en Pro : 41 étape(s), 16 chapitre(s) entier(s) sur 16, Bravo"
+}

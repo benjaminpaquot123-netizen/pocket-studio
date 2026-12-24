@@ -1,0 +1,21 @@
+Écran 61 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 217,112
+texte « Fermer » @ 478,112
+bouton « Écho dub » @ 138,207
+bouton « Croustillant » @ 396,207
+bouton « Hachoir » @ 123,279
+bouton « Pompe » @ 321,279
+bouton « Punch » @ 109,351
+bouton « Dub profond » @ 347,351
+bouton « Pluck ping-pong » @ 206,423
+bouton « Grondement » @ 167,495
+bouton « Sans effet » @ 440,495
+texte « Touche une ambiance pour l'essayer : tu peux toujours revenir avec Annuler. » @ 294,621
+texte « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » @ 294,789
+bouton « ? » @ 396,909
+texte « Pad XY, haut-bas : » @ 190,910
+bouton « Espace » [sélectionné] @ 118,988
+bouton « Saleté » @ 305,988
+bouton « Mouvement » [coupé] @ 481,988
+texte « ↑ Lointain » @ 294,1060

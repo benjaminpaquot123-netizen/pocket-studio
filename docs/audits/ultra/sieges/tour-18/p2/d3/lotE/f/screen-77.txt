@@ -1,0 +1,33 @@
+Écran 77 (900x1509)
+icône (dossier ouvert) ✓ « Ma chanson préférée » @ 636,42
+bouton « محترف » @ 340,42
+icône ↶ @ 263,42
+icône ↷ [désactivé] @ 191,42
+icône ● @ 119,42
+bouton ▶ « هذا الجزء » @ 46,42
+icône « الغناء · القطعة 1 1/20 » ▾ @ 531,144
+bouton « 120  BPM » @ 786,144
+bouton (flèches en boucle) [état « متوقف »] @ 126,144
+bouton « ? » @ 45,144
+bouton (maison) « الرئيسية متابعة، أغنية جديدة، ريمكس… » › @ 450,300
+bouton (dossier ouvert) « مشاريعي فتح أغنية أو إنشاؤها أو نسخها أو مشاركتها » › @ 450,465
+bouton (dossier) « ملفاتي اعثر عليها وشاركها: M4A، WAV، فيديو، ‎.zip » › @ 450,630
+bouton (? dans un rond) « المساعدة الجولة السريعة، المرشد، المسرد » › @ 450,795
+bouton (drapeau) « أغنيتي الأولى، مع المرشد بطاقاته الأولى، من النمط إلى المشاركة » › @ 450,960
+bouton (livre ouvert) « كلمات الموسيقى، للاستماع كل كلمة مع مثال صوتي » › [coupé] @ 450,1091
+bouton (boussole) « المرشد  · ضع إيقاعًا 5 % » ⌃ [état « مطويّ »] @ 450,1171
+icône (dossier ouvert) « الأغاني » @ 847,1266
+icône ↶ « تراجع » @ 698,1266
+icône ↷ « إعادة » [désactivé] @ 559,1266
+bouton ▶ « الأغنية » @ 415,1267
+texte « 120 السرعة » @ 263,1266
+icône (trois points reliés) « مشاركة » @ 110,1266
+onglet (ligne brisée et points) « البنية » @ 814,1387
+onglet (touches de piano) « الأصوات » @ 631,1387
+onglet (curseurs) « المكس » @ 449,1387
+onglet (neuf points) « المباشر » @ 267,1387
+onglet ⋮ « المزيد » [sélectionné] @ 85,1387
+texte « وضع الملاحظات » @ 591,1479
+texte « ●  REC » @ 238,1479
+texte « ✎  دوّن » @ 133,1479
+texte « ⋯ » @ 48,1479

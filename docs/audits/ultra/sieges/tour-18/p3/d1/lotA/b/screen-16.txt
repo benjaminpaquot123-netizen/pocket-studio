@@ -1,0 +1,46 @@
+Écran 16 (588x1278)
+icône (dossier ouvert) ✓ « Trap » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 140 Tempo » @ 60,123
+icône (flèches en boucle) « Couplet en boucle mesure 2/8 » ▾ @ 287,123
+bouton « ? » @ 543,123
+texte « À toi : monte ce qui doit s'entendre, baisse ce qui gêne. Touche ▶ pour écouter une piste seule. » [coupé] @ 297,188
+bouton « Batterie ▾ » [coupé, état « ouvert »] @ 274,279
+curseur [état « Normal », à 80 %, poignée @ 84,374] @ 84,457
+texte « Kick studio » @ 210,352
+curseur [état « −1 », à 77 %, poignée @ 210,425] @ 210,475
+texte « −1 » @ 210,584
+bouton ▶ @ 210,633
+texte « Caisse claire 1 » @ 342,352
+curseur [état « Normal », à 80 %, poignée @ 342,421] @ 342,475
+texte « Normal » @ 342,584
+bouton ▶ @ 342,633
+texte « Clap 3 » @ 474,344
+curseur [état « Normal », à 80 %, poignée @ 474,406] @ 474,460
+texte « Normal » @ 474,569
+bouton ▶ @ 474,618
+texte « Normal » @ 84,618
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 55,681
+bouton ▶ @ 109,672
+bouton › « Replier » [état « ouvert »] @ 84,762
+bouton › @ 546,526
+texte « Aucun conseil pour l'instant : règle à l'oreille. » @ 294,884
+bouton (boussole) « Guide  · Change un son 24 % » ⌃ [état « replié »] @ 294,988
+icône ↶ « Annuler » @ 65,1061
+image ↷ @ 168,1048
+bouton ■ « le morceau » @ 291,1061
+texte « 140 Tempo » @ 419,1061
+icône ⋮ « Plus » @ 524,1061
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » [sélectionné] @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « Ce son ne joue pas dans « A · Intro » : tu l'écoutes dans « B · Couplet ». » @ 294,800
+texte « Compris » @ 482,898
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

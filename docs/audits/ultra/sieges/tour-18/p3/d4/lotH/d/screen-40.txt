@@ -1,0 +1,16 @@
+Écran 40 (616x1371)
+dessin @ 308,549
+bouton « Schließen » @ 503,621
+texte « Pad 6 · Hi-Hat » @ 210,621
+bouton ▶ « Allein anhören » @ 144,708
+texte « Sound » @ 57,774
+bouton ✓ « Hi-Hat » [sélectionné] @ 163,846
+bouton « Shaker » @ 453,846
+bouton (notes sur une pile) « Alle Sounds… » @ 308,942
+texte « Pad-Lautstärke » @ 280,1014
+texte « 80 % » @ 564,1014
+curseur [état « 80 % », à 80 %, poignée @ 474,1080] @ 308,1080
+texte « Pad-Panorama » @ 282,1146
+texte « Mitte » @ 566,1146
+curseur [état « Mitte », à 50 %, poignée @ 308,1212] @ 308,1212
+bouton « Dieses Pad stumm » @ 144,1299

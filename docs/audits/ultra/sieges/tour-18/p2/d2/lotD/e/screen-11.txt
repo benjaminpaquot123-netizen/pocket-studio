@@ -1,0 +1,18 @@
+Écran 11 (588x1278)
+texte « Mach mir einen Track » @ 215,36
+icône ✕ @ 546,54
+texte « Schritt 2 von 8 · Acid Techno » @ 197,78
+texte « Dieser Song wird im Modus Pro sein. » @ 204,132
+bouton « Ändern » @ 477,132
+texte « Tippe auf eine Stimmung, um sie zu hören: ihre vier Akkorde, gespielt über dem Beat des Stils. » [coupé] @ 294,206
+choix « Dunkel / episch Moll-Akkorde: geheimnisvoll, intensiv oder etwas traurig. » @ 294,318
+icône ▶ @ 78,318
+choix « Fröhlich / energisch Strahlende Akkorde, die Energie geben. » @ 294,502
+icône ▶ @ 78,502
+choix « Futuristisch / Electro Eine kalte, hypnotische Moll-Farbe, wie gemacht für Electro. » @ 294,704
+icône ▶ @ 78,704
+choix « Verträumt / schwebend Sanfte Akkorde, die schweben: Lass dich treiben. » @ 294,906
+icône ▶ @ 78,906
+choix « Vorerst keine Melodie Nur die Drums: Die Noten fügst du später hinzu. » [sélectionné] @ 294,1090
+bouton « Zurück » @ 151,1224
+bouton « Weiter » @ 436,1224

@@ -1,0 +1,41 @@
+Écran 121 (900x1509)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 324,42
+bouton « Eenvoudig » @ 693,42
+icône ● @ 783,42
+bouton ▶ « dit deel » @ 855,42
+bouton « 140  Tempo » @ 83,114
+bouton « ? » @ 855,114
+bouton « Bas Klank wijzigen » › @ 276,196
+bouton ▶ « Alleen beluisteren » @ 648,196
+icône (curseurs) @ 822,196
+bouton « Akkoorden Klank wijzigen » › @ 276,306
+bouton ▶ « Alleen beluisteren » @ 648,306
+icône (curseurs) @ 822,306
+bouton « Melodie Klank wijzigen » › @ 276,416
+bouton ▶ « Alleen beluisteren » @ 648,416
+icône (curseurs) @ 822,416
+titre « HET NUMMER » [coupé] @ 157,527
+texte « ? » [coupé] @ 251,527
+texte « De delen begrijpen Hoofdstuk 9/15 · Klaar · Makkelijk » @ 358,579
+icône (liste) « Hoofdstukken » @ 751,579
+icône ⌄ @ 843,579
+image (coupe) @ 57,696
+texte « Goed gedaan, hoofdstuk klaar! » @ 248,669
+texte « Luister naar je nummer zoals het nu is en ga dan naar het volgende hoofdstuk: ‘Bouw je delen’. » @ 475,711
+icône ← « Vorige » @ 60,1209
+bouton ▶ «  Mijn nummer beluisteren » @ 298,1209
+bouton « Volgend hoofdstuk  » → @ 628,1209
+icône ↶ « Ongedaan » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « het nummer » @ 446,1293
+texte « 140 Tempo » @ 620,1293
+icône ⋮ « Meer » @ 781,1293
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 85,1389
+onglet (quatre carrés) « Ritme » @ 268,1389
+onglet (touches de piano) « Klavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Delen » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noteren » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedbackmodus » @ 318,1479

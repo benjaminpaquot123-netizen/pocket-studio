@@ -1,0 +1,58 @@
+Écran 7 (540x1170)
+icône (dossier ouvert) ✓ @ 149,42
+bouton « プロ » @ 330,42
+icône ● @ 407,42
+bouton ▶ « このパート » @ 487,42
+texte « プレサビ 15/100 » @ 211,144
+bouton « 116 BPM » @ 61,144
+bouton (flèches en boucle) [état « オフ »] @ 414,144
+bouton « ? » @ 495,144
+image (courbe) @ 0,0
+bouton (carré en pointillé) « 範囲 » @ 130,239
+texte « スムーズ » @ 311,241
+icône (loupe −) @ 90,321
+texte « ×2 » @ 151,321
+icône (loupe +) @ 212,321
+icône ← [désactivé] @ 90,399
+texte « 1〜50 小節 » @ 227,399
+icône → @ 364,399
+texte « 100% » @ 93,461
+texte « 50% » @ 93,539
+texte « 0% » @ 99,624
+texte « 小節 » @ 93,699
+texte « 1 » @ 149,699
+texte « 9 » @ 209,699
+texte « 17 » @ 272,699
+texte « 25 » @ 332,699
+texte « 33 » @ 389,699
+texte « 41 » @ 440,699
+texte « 49 » @ 498,699
+texte « パート » @ 93,756
+texte « A · イントロ » @ 155,756
+texte « B · Aメロ » @ 197,756
+texte « E · プレサビ » @ 239,756
+texte « F · プレサビ 2 » @ 266,756
+texte « C · サビ » @ 283,756
+texte « C · サビ » @ 308,756
+texte « C · サビ » @ 332,756
+texte « G · サビ 2 » @ 360,756
+texte « G · サビ 2 » @ 388,756
+texte « H · ポストサビ » @ 406,756
+texte « B · Aメロ » @ 447,756
+texte « E · プレサビ » @ 482,756
+bouton (boussole) « ガイド  · キック：音、パターン、鳴る場所 28 % » ⌃ [état « 折りたたみ »] @ 270,819
+icône (dossier ouvert) « 曲 » @ 48,904
+bouton ■ « 曲 » @ 309,905
+texte « 116 テンポ » @ 400,904
+icône ↶ « 元に戻す » [désactivé] @ 139,905
+icône ↷ « やり直す » [désactivé] @ 224,905
+icône (trois points reliés) « シェア » @ 491,905
+onglet (touches de piano) « サウンド » @ 160,1032
+onglet (curseurs) « ミックス » [sélectionné] @ 271,1032
+onglet ⋮ « その他 » @ 491,1032
+onglet (ligne brisée et points) « 構成 » @ 49,1032
+onglet (neuf points) « Live » @ 381,1032
+texte « フィードバックモード » @ 121,1140
+texte « ●  REC » @ 285,1140
+texte « ✎  メモ » @ 398,1140
+texte « ⋯ » @ 492,1140

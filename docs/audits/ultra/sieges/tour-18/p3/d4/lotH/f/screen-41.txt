@@ -1,0 +1,27 @@
+Écran 41 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 9 sur 13 · Afro house » @ 185,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton « Créer tout de suite avec les choix conseillés » @ 294,257
+titre « TOMS » @ 255,388
+bouton [allumé] @ 507,388
+texte « Utiliser cette ligne » @ 294,456
+texte « Des tambours graves ou aigus qui roulent entre les coups : ils font avancer le rythme. » @ 294,558
+texte « En Afro house : un tom aigu, comme un bongo, qui répond en fin de mesure. » @ 294,700
+texte « • Mesure : un tour du rythme, quatre temps ; on compte « 1, 2, 3, 4 ». » @ 294,810
+texte « 1 » @ 72,896
+texte « 2 » @ 133,896
+texte « 3 » @ 195,896
+texte « 4 » @ 257,896
+texte « 1 » @ 330,896
+texte « 2 » @ 391,896
+texte « 3 » @ 453,896
+texte « 4 » @ 515,896
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 294,960
+texte « Joue dans toutes les parties » @ 236,1028
+titre « CHOISIS LE SON » @ 124,1148
+bouton ▶ «   Avec le rythme » @ 382,1150
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

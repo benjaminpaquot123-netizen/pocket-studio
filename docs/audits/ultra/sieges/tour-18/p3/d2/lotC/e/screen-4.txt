@@ -1,0 +1,21 @@
+Écran 4 (616x1371)
+texte « UK Garage » [coupé] @ 150,22
+texte « Drum & bass » @ 150,68
+texte « Jump up DnB » @ 150,140
+texte « Dubstep » @ 150,212
+texte « Minimal » @ 150,284
+texte « Gabber » @ 150,356
+texte « Afro house » @ 150,428
+texte « Speed garage » @ 150,500
+texte « Amapiano » @ 150,572
+texte « Disco / Funk » @ 150,644
+texte « Liquid DnB » @ 150,716
+texte « Neurofunk » @ 150,788
+texte « Jungle » @ 150,860
+texte « Riddim » @ 150,932
+texte « Trap » @ 150,1004
+texte « Drill » @ 150,1076
+texte « Phonk » @ 150,1148
+texte « Boom bap » @ 150,1220
+texte « Grime » @ 150,1292
+texte « Jersey club » [coupé] @ 150,1343

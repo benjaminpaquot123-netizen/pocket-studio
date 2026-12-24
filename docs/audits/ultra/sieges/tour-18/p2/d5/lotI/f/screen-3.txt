@@ -1,0 +1,63 @@
+Écran 3 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 174,42
+bouton « Simple » @ 394,42
+icône ● @ 484,42
+bouton ▶ « esta parte » @ 563,42
+bouton « 120  Tempo » @ 98,123
+bouton « ? » @ 571,123
+icône « Parte: A » ▾ @ 89,198
+bouton « Bombo » @ 87,294
+bouton « Bombo 2 » @ 235,294
+bouton « Caja » @ 382,294
+bouton « Caja 2 » @ 529,294
+bouton « Palmada » @ 87,384
+bouton « Hi-hat » @ 235,384
+bouton « Hi-hat abierto » @ 382,384
+bouton « Tom grave » @ 529,384
+bouton « Tom medio » @ 87,474
+bouton « Tom agudo » @ 235,474
+bouton « Rim » @ 382,474
+bouton « Cowbell » @ 529,474
+bouton « Platillo » @ 87,564
+bouton « Shaker » @ 235,564
+bouton « Conga » @ 382,564
+bouton « Zap » @ 529,564
+texte « Los pads suenan, las casillas guardan los golpes. Mantén pulsado: cambiar el sonido. » @ 429,686
+bouton « Kit: Clásico » ▾ @ 133,686
+bouton ● «  Grabar mis pads » @ 199,808
+icône (chronomètre) «  1 » @ 436,808
+icône (horloge et flèche) [désactivé] @ 545,808
+titre « PASOS: BOMBO » @ 176,916
+bouton « ? » @ 287,916
+bouton « Todos los pads » @ 448,916
+bouton « 1 » [état « vacío »] @ 73,1003
+bouton [état « vacío »] @ 141,1003
+bouton [état « vacío »] @ 208,1002
+bouton [état « vacío »] @ 275,1002
+bouton « 2 » [état « vacío »] @ 342,1002
+bouton [état « vacío »] @ 409,1002
+bouton [état « vacío »] @ 476,1002
+bouton [état « vacío »] @ 543,1002
+bouton « 3 » [état « vacío »] @ 73,1083
+bouton [état « vacío »] @ 141,1083
+bouton [état « vacío »] @ 208,1083
+bouton [état « vacío »] @ 275,1083
+bouton « 4 » [état « vacío »] @ 342,1083
+bouton [état « vacío »] @ 409,1083
+bouton [état « vacío »] @ 476,1083
+bouton [état « vacío »] @ 543,1083
+icône ↶ « Deshacer » [désactivé] @ 59,1155
+image ↷ @ 155,1143
+bouton ▶ « la canción » @ 256,1155
+texte « 120 Tempo » @ 363,1155
+icône ⋮ « Más » @ 457,1155
+icône (boussole) « Guía 5 % » [état « plegado »] @ 554,1155
+onglet (lignes et note) « Mi canción » @ 56,1251
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 181,1251
+onglet (touches de piano) « Teclado » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 384,1341
+texte « ✎  Anotar » @ 482,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 174,1341

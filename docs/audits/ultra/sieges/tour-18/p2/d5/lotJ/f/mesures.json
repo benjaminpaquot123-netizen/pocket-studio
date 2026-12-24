@@ -1,0 +1,48 @@
+{
+  "siege": "f",
+  "niveau": "2",
+  "options": {
+    "lang": "fr",
+    "device": "phoneLand",
+    "font": "100",
+    "mode": "pro",
+    "amenee": "tuto:boom_bap:1",
+    "gestes.max": "250",
+    "mission": "tuto-pro",
+    "timeout.minutes": "30",
+    "niveau": "2"
+  },
+  "mesures": {
+    "gestes": 200,
+    "images": 9,
+    "gestes_premier_son": 1,
+    "gestes_premier_partage": null,
+    "touchers_a_vide": 43,
+    "touchers_desactives": 0,
+    "retours": 3,
+    "retours_immediats": 0,
+    "ecrans": 206,
+    "ecrans_revisites": 47,
+    "defilements_sans_toucher": 17,
+    "appels_aide": 0,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 194,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 0.5,
+      "simule": 2.4,
+      "jvm": 487.9,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "tuto-pro",
+  "resultat": "partielle",
+  "pourquoi": "« boom_bap » en Pro : 18 étape(s), 4 chapitre(s) entier(s) sur 14, sans Bravo"
+}

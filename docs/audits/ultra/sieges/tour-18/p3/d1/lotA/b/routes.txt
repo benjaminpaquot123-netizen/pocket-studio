@@ -1,0 +1,8 @@
+welcome
+mode_step
+dialogue:wizard
+session/tab_simple_Morceau
+simple_tracks/tab_simple_Morceau
+simple_mix/tab_simple_Mix
+dialogue:sound_chooser
+dialogue:simple_track_sheet

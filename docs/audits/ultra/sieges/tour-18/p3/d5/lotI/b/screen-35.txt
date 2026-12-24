@@ -1,0 +1,64 @@
+Écran 35 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A en boucle mesure 1/1 » [désactivé] @ 286,114
+bouton « ? » @ 571,114
+bouton « Lead Mélodie » ⋮ @ 92,186
+icône ♪ « Son » @ 233,186
+bouton + «  Piste » @ 371,186
+icône « Partie : A » ▾ @ 82,264
+texte « Régler le son de la piste ↓ » [coupé] @ 170,312
+bouton ● «  Enregistrer ma mélodie » @ 188,387
+icône (chronomètre) «  1 » @ 414,387
+icône (horloge et flèche) [désactivé] @ 506,387
+bouton « ? » @ 576,387
+bouton « ✏ Dessiner » @ 126,504
+bouton « ⬚ Sélectionner » [sélectionné] @ 319,504
+bouton « Tout voir » @ 498,504
+texte « − » [désactivé] @ 157,585
+icône « 1 mes. » ▾ @ 253,585
+texte « + » @ 349,585
+texte « Boucle » @ 73,585
+texte «   Note » @ 429,585
+bouton « 1/16 » @ 509,585
+bouton « 1/8 » [coupé, sélectionné] @ 568,585
+texte « Tout » @ 216,666
+texte « Aucune » [désactivé] @ 321,666
+texte « ▲ ½ ton » [désactivé] @ 442,666
+texte « ▼ ½ ton » [désactivé, coupé] @ 540,666
+texte « Rien de choisi » @ 106,666
+texte « Dupliquer » [désactivé] @ 111,741
+texte « Copier » [désactivé] @ 235,741
+texte « Coller mes. 1 » [désactivé] @ 375,741
+texte « Remettre en rythme » [désactivé, coupé] @ 518,741
+texte « mes. » @ 69,798
+bouton « 1 » @ 335,810
+dessin « Fa4 » @ 69,858
+dessin « Mi4 » @ 69,888
+dessin « Mi♭4 » @ 69,918
+dessin « Ré4 » @ 69,948
+dessin « Ré♭4 » @ 69,978
+texte « Do4 » @ 69,1008
+dessin « Si3 » @ 69,1038
+dessin « Si♭3 » @ 69,1068
+dessin « La3 » @ 69,1098
+dessin « La♭3 » [coupé] @ 69,1116
+dessin « Grille des notes : 7 notes » [coupé] @ 335,981
+icône ↶ « Annuler » @ 57,1155
+image ↷ @ 150,1145
+bouton ■ « le morceau » @ 251,1155
+texte « 120 Tempo » @ 359,1155
+icône ⋮ « Plus » @ 458,1155
+icône (boussole) « Guide 9 % » [état « replié »] @ 555,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

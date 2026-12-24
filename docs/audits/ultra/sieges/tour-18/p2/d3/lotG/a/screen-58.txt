@@ -1,0 +1,49 @@
+Écran 58 (616x1371)
+icône (dossier ouvert) ✓ « Gabber » @ 150,42
+bouton « 专业 » @ 333,42
+bouton « F » ▾ @ 413,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+texte « 渐强段 2 37/216 » @ 314,144
+bouton « 175  BPM » @ 114,144
+bouton (flèches en boucle) [état « 关 »] @ 490,144
+bouton « ? » @ 571,144
+onglet « Remix 分离 » [coupé] @ 85,266
+bouton « Stab 4 · Gabber » ⋮ @ 302,266
+icône ♪ « 音色 » @ 525,266
+image ← @ 10,266
+image → @ 605,266
+texte « 段落：F · 渐强段 2 » @ 181,361
+bouton « 键盘 » [sélectionné] @ 82,455
+bouton « 音符 » @ 219,455
+icône (poubelle et traits) «  清空 » @ 521,454
+texte « 你的录音：2 个音符 » @ 206,553
+bouton « 保留 » @ 113,636
+bouton « 对齐节奏 » @ 308,636
+bouton « 删除 » @ 503,636
+icône − @ 353,768
+icône + @ 538,768
+texte « 八度 4 » @ 445,768
+titre « 键盘 » @ 134,768
+bouton « ? » @ 196,768
+bouton « 和弦 » @ 106,852
+bouton « 和弦打击垫 » @ 302,852
+bouton « 2 个八度 » [sélectionné] @ 143,936
+bouton « 1 个八度 » @ 350,936
+bouton « 音阶 » [coupé] @ 106,997
+bouton (boussole) « 向导  · 底鼓：音色、Pattern、在哪里播放 32 % » ⌃ [état « 已收起 »] @ 308,1042
+texte « 175 速度 » @ 451,1134
+icône ↶ « 撤销 » @ 152,1134
+icône ↷ « 重做 » [désactivé] @ 249,1134
+bouton ▶ « 歌曲 » @ 347,1135
+icône (trois points reliés) « 分享 » @ 554,1134
+icône (dossier ouvert) « 歌曲 » @ 48,1134
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » [sélectionné] @ 181,1251
+onglet (curseurs) « 混音 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 331,1341
+texte « ✎  记一笔 » @ 459,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 144,1341

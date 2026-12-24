@@ -1,0 +1,15 @@
+Écran 84 (588x1278)
+texte « Mach mir einen Track » @ 215,36
+icône ✕ @ 546,54
+texte « Schritt 9 von 12 · Acid Techno » @ 202,78
+texte « Dieser Song wird im Modus Pro sein. » @ 204,132
+bouton « Ändern » @ 477,132
+bouton « Sofort mit den empfohlenen Optionen erstellen » @ 294,257
+titre « BASS » @ 100,370
+texte « Er spielt den Grundton jedes Akkords, ganz tief: Er verbindet Drums und Harmonie. » @ 294,469
+texte « In Acid Techno: Anfangs nicht nötig: Der echte Bass ist die Acid-Linie (die 303). Dieser fügt darunter einen runden Tiefton hinzu, wenn du willst. » @ 294,632
+texte « Diese Spur erstellen » @ 255,762
+bouton @ 507,762
+texte « Gehört anfangs nicht zum Stil: Schalt sie ein, wenn du sie ausprobieren willst. » @ 294,846
+bouton « Zurück » @ 151,1224
+bouton « Weiter » @ 436,1224

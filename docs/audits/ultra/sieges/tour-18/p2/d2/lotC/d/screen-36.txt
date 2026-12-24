@@ -1,0 +1,14 @@
+Écran 36 (900x1509)
+texte « Faça uma música pra mim » @ 229,35
+icône ✕ @ 858,48
+texte « Etapa 9 de 11 · Afrobeats » @ 136,69
+bouton « Trocar » @ 394,120
+texte « Esta música ficará no modo Pro. » @ 171,120
+bouton « Criar agora com as escolhas recomendadas » @ 450,228
+titre « PAD / ACORDES » @ 146,324
+texte « Acordes que criam o clima: sustentados ou em batidinhas, dependendo do estilo. » @ 450,390
+texte « Em Afrobeats: O piano elétrico toca batidinhas saltitantes (3-3-4-3-3): é ele que faz dançar. » @ 450,468
+texte « Criar esta faixa » @ 411,546
+bouton @ 819,546
+bouton « Voltar » @ 229,1455
+bouton « Próximo » @ 670,1455

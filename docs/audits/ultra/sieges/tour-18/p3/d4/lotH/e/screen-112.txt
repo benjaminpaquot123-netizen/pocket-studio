@@ -1,0 +1,48 @@
+Écran 112 (588x1278)
+icône (dossier ouvert) ✓ « Acid techno 2 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 138  Tempo » @ 83,114
+icône « Groove mesure 41/172 » ▾ @ 269,114
+bouton « ? » @ 543,114
+onglet « Acid 303 Boucle acide » @ 103,186
+bouton « Souffle montant Synthé » ⋮ @ 323,186
+icône ♪ « Son » @ 503,186
+bouton + «  Piste » [coupé] @ 565,186
+image → @ 577,187
+icône « Partie : B · Groove » ▾ @ 128,264
+texte « Le morceau joue : touche la grille et cette partie reste sous tes doigts, en boucle. » @ 294,321
+bouton « Clavier » [coupé, sélectionné] @ 78,362
+bouton « Notes » [coupé] @ 203,362
+icône (poubelle et traits) «  Vider » [coupé] @ 508,365
+bouton ● «  Enregistrer ma mélodie » [coupé] @ 174,427
+icône (chronomètre) «  1 » [coupé] @ 386,427
+icône (horloge et flèche) [désactivé, coupé] @ 478,430
+bouton « ? » [coupé] @ 548,437
+bouton (boussole) « Guide  · Le kick (le « boum ») 27 % » ⌄ [état « ouvert »] @ 294,492
+texte « ↗ Autre idée de son » [coupé] @ 294,538
+texte « ↗ Où il joue » @ 294,596
+texte « ↗ Garder ce son dans mes favoris » @ 294,680
+texte « Le mot : Kick La grosse caisse : le « boum » grave qui marque les temps. En house et en techno, il tape sur chaque temps. » @ 330,792
+icône ▶ @ 78,793
+bouton « Plus tard » @ 106,911
+bouton « Sauter » @ 231,911
+bouton « En savoir plus » @ 383,911
+texte « Ne plus proposer » [coupé] @ 148,958
+texte « ↓ La suite » @ 146,996
+texte « ↓ La carte » @ 441,996
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ■ « le morceau » @ 288,1062
+texte « 138 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

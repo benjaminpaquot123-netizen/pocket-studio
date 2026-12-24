@@ -1,0 +1,14 @@
+Écran 123 (588x1278)
+texte « Que veux-tu faire bouger ? » @ 280,175
+texte « 1. Choisis la piste : » @ 145,238
+bouton « Batterie » @ 122,307
+bouton « Acid 303 » [sélectionné] @ 281,307
+bouton « Réverbe et écho communs » @ 218,388
+texte « 2. Ce qui bouge sur « Acid 303 » : » @ 221,457
+texte « Acid 303 » @ 121,508
+bouton « Filtre (balayage) Ajoute un filtre à cette piste et fais-le s'ouvrir ou se fermer : l'effet qu'on entend le plus. » @ 294,589
+bouton « 303 Coupure Ouvre et ferme le filtre de la 303 : le « wiou » de l'acide. » @ 294,709
+bouton « Volume Plus fort ou moins fort : fondus, entrées, coupures. » @ 294,829
+bouton « Envoi réverbe Plus ou moins de réverbe : de l'espace, du lointain. » @ 294,949
+texte « Voir les 18 autres réglages » [coupé] @ 203,1015
+texte « Fermer » @ 482,1091

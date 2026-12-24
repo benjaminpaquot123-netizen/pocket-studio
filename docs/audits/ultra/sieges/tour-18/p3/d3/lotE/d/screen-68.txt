@@ -1,0 +1,8 @@
+Écran 68 (1200x540)
+texte « Adicionar uma faixa » @ 398,51
+bouton (étincelles) «   Escrever uma melodia para mim » @ 600,126
+texte « Uma faixa Melodia com 4 compassos já escritos no tom da música. “Desfazer” a remove. » @ 600,207
+bouton (vagues) « Acid 303 O baixo que guincha do acid house » @ 600,295
+texte « Ou uma faixa para você mesmo preencher, com o som certo: » @ 542,372
+bouton (éclair) « Melodia Um som agudo para uma pequena melodia » @ 600,448
+bouton (nuage) « Acordes Acordes sustentados para o clima » [coupé] @ 600,522

@@ -1,0 +1,27 @@
+Écran 29 (616x1371)
+dessin @ 308,66
+bouton « 닫기 » @ 536,138
+texte « 패드 1 · Kick 2 (pad 1) » @ 243,138
+bouton ▶ « 따로 듣기 » @ 109,225
+texte « 사운드 » @ 52,291
+bouton « 원래 사운드 » @ 163,364
+bouton « 킥 » @ 453,364
+bouton « 킥 2 » @ 163,460
+bouton « Kick 1 · Acid techno » @ 453,460
+bouton « Kick 2 · Afro house » @ 163,556
+bouton « Kick 2 · Afrobeats » @ 453,556
+bouton « Kick 3 · Amapiano » @ 163,652
+bouton « Kick 2 · Disco / funk » @ 453,652
+bouton « Kick 2 · Drill » @ 163,748
+bouton « Kick 2 · Drum & bass » @ 453,748
+bouton « Kick 2 · Gabber » @ 163,844
+bouton « Kick 4 · Grime » @ 453,844
+bouton « Kick 3 · Hard techno » @ 163,940
+bouton (notes sur une pile) « 모든 사운드… » @ 453,940
+texte « 패드 볼륨 » @ 283,1012
+texte « 80% » @ 567,1012
+curseur [état « 80% », à 80 %, poignée @ 474,1079] @ 308,1079
+texte « 패드 팬 » @ 289,1145
+texte « 센터 » @ 573,1145
+curseur [état « 센터 », à 50 %, poignée @ 308,1212] @ 308,1212
+bouton « 이 패드 뮤트 » @ 101,1299

@@ -1,0 +1,12 @@
+Écran 76 (616x1371)
+bouton (étincelles) → « 新歌曲 一键选风格，或者“帮我做一首”。 » [coupé] @ 308,22
+bouton (dossier ouvert) « 我的项目 打开另一首歌，复制或重命名它。 » → @ 308,183
+bouton (quatre vagues) « Remix 分轨：鼓、贝斯、人声和其余部分。 » → @ 308,431
+bouton (grille de pads) « Pad Live 新 即弹即用的打击垫、你的声音、Live 效果。马上就有声音。 » → @ 308,702
+bouton ★ ★ ★ « 挑战 听一段节奏，在打击垫上照着打：赢星星。 » → @ 308,1006
+bouton (micro) → « 录我的人声或吉他 麦克风在你的音乐上录音，正好踩在节拍上。 » [coupé] @ 308,1194
+bouton « ↓ 还有 3 个 » @ 463,1257
+texte « ●  REC » @ 331,1341
+texte « ✎  记一笔 » @ 459,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 144,1341

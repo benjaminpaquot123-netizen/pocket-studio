@@ -1,0 +1,28 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+rhythm/tab_Sons
+dialogue:tempo_sheet
+session/tab_Structure
+dialogue:track_add_sheet
+synth/tab_Sons
+tab_Sons
+acid/tab_Sons
+dialogue:loop_bars_1
+dialogue:scene_menu
+timeline_screen/tab_Structure
+dialogue:tl_open
+help_labels
+dialogue:« Brano »
+dialogue:part_sheet
+timeline_grid
+dialogue:timeline_help_text
+live_grid/tab_Live
+dialogue:« Blocchi e caselle »
+live_screen/tab_Live
+dialogue:play_from_menu
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« Condividi il mio brano · Il-mi »
+dialogue:share_bilan
+mixer/tab_Mix

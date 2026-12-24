@@ -1,0 +1,61 @@
+Écran 27 (1920x1200)
+dessin @ 960,36
+texte « E · Pré-refrain » [coupé] @ 575,79
+bouton « Si m » @ 546,129
+bouton « Sol » @ 636,129
+bouton « Ré » @ 726,129
+bouton « La » @ 816,129
+texte « C · Refrain » @ 558,195
+bouton « Sol » @ 546,252
+bouton « La » @ 636,252
+bouton « Ré » @ 726,252
+bouton « La » @ 816,252
+bouton « Si m » @ 906,252
+bouton « Sol » @ 996,252
+bouton « Ré » @ 1086,252
+bouton « La » @ 1176,252
+texte « F · Refrain 2 » @ 565,318
+bouton « Si m » @ 546,375
+bouton « Sol » @ 636,375
+bouton « Ré » @ 726,375
+bouton « La » @ 816,375
+bouton « Si m » @ 906,375
+bouton « Sol » @ 996,375
+bouton « Ré » @ 1086,375
+bouton « La » @ 1176,375
+texte « G · Post-refrain » @ 583,441
+bouton « Si m » @ 546,498
+bouton « Sol » @ 636,498
+bouton « Ré » @ 726,498
+bouton « La » @ 816,498
+texte « D · Pont » @ 544,564
+bouton « Si m » @ 546,621
+bouton « Sol » @ 636,621
+bouton « Ré » @ 726,621
+bouton « La » @ 816,621
+bouton « Si m » @ 906,621
+bouton « Sol » @ 996,621
+bouton « Ré » @ 1086,621
+bouton « La » @ 1176,621
+texte « H · Refrain 3 » @ 567,687
+bouton « Si m » @ 546,744
+bouton « Sol » @ 636,744
+bouton « Ré » @ 726,744
+bouton « La » @ 816,744
+bouton « Si m » @ 906,744
+bouton « Sol » @ 996,744
+bouton « Ré » @ 1086,744
+bouton « La » @ 1176,744
+texte « I · Fin » @ 532,810
+bouton « Si m » @ 546,867
+bouton « Sol » @ 636,867
+bouton « Ré » @ 726,867
+bouton « La » @ 816,867
+texte « Pistes qui suivent les accords » @ 654,933
+texte « Les pistes de « Fais-moi un morceau » suivent ; les notes que tu as écrites restent, sauf si tu le demandes ici. » @ 960,990
+bouton « Stabs » [sélectionné] @ 558,1068
+bouton « Lead » [sélectionné] @ 670,1068
+bouton « Contre-chant » [sélectionné] @ 822,1068
+bouton « Doublure » [sélectionné] @ 995,1068
+bouton « Texture » [sélectionné] @ 1139,1068
+bouton « Souffle montant » @ 611,1149

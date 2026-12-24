@@ -1,0 +1,47 @@
+Écran 100 (616x1371)
+icône (dossier ouvert) ✓ « Pop Guardado » @ 197,42
+texte « Pro » @ 422,42
+icône ● @ 494,42
+bouton ▶ « esta parte » @ 568,42
+bouton « 116  BPM » @ 73,114
+icône « Pre-estribillo 2 comp. 17/108 » ▾ @ 248,114
+bouton (flèches en boucle) « Bucle » [état « desactivado »] @ 464,114
+bouton « ? » @ 571,114
+image (courbe) @ 0,0
+bouton « Streaming · −14 LUFS » [sélectionné] @ 176,167
+bouton « Club · −8 LUFS » @ 419,167
+bouton « Auto (Pop) · −9 LUFS » @ 173,248
+bouton « Desactivado » @ 402,248
+texte « −14 LUFS en todo el tema: el volumen al que Spotify y YouTube llevan todas las canciones. » @ 308,317
+texte « Fundido final » @ 106,371
+bouton « Ninguno » @ 110,434
+bouton « Corto (3 s) » [sélectionné] @ 267,434
+bouton « Largo (8 s) » @ 435,434
+bouton « Avanzado Pista por pista · M4A · 48 kHz · 256 kb/s » ⌄ @ 308,519
+bouton « Crear el archivo del tema » @ 308,605
+texte « Guardado en Música › BenStudio: Pop-canción-streaming-20261224-052033.m4a » @ 308,680
+texte « ✓ Listo para compartir » @ 158,734
+texte « Duración: 3 min 43 s » @ 136,765
+texte « Nivel: en el objetivo (Streaming) » @ 188,795
+texte « Pico: bajo el límite, sin saturación » @ 194,825
+texte « M4A, 48 kHz, 256 kb/s » @ 146,855
+bouton « ? » @ 419,902
+texte « −14,0 LUFS integrados · pico −2,1 dBTP » @ 220,902
+texte « Objetivo: Streaming · −14 LUFS » @ 184,949
+bouton « Compartir » @ 308,1011
+bouton (boussole) « Guía  · Cambia un sonido 38 % » ⌃ [état « plegado »] @ 308,1083
+icône (dossier ouvert) « Canciones » @ 51,1155
+icône ↶ « Deshacer » @ 156,1155
+icône ↷ « Rehacer » [désactivé] @ 250,1155
+bouton ▶ « la canción » @ 348,1155
+texte « 116 Tempo » @ 452,1155
+icône (trois points reliés) « Compartir » @ 555,1155
+onglet (ligne brisée et points) « Estructura » @ 56,1251
+onglet (touches de piano) « Sonidos » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Más » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

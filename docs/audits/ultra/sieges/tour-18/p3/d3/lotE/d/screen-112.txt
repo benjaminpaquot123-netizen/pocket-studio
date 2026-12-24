@@ -1,0 +1,7 @@
+Écran 112 (1200x540)
+texte « O que você quer gravar? » @ 427,60
+bouton (micro) «   O microfone: sua voz, um violão, um instrumento » @ 600,147
+bouton (touches de piano) «   Uma melodia no teclado » @ 600,237
+bouton (quatre carrés) «   Os pads (a bateria) » @ 600,327
+icône (chronomètre) «   Contagem: 1 compasso » [coupé] @ 373,387
+texte « Cancelar » @ 919,468

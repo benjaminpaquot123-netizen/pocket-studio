@@ -1,0 +1,47 @@
+Écran 18 (588x1278)
+icône (dossier ouvert) ✓ @ 161,42
+bouton « Simple » @ 367,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 136 Tempo » @ 83,144
+texte « Drop mesure 67/176 » @ 315,144
+bouton « ? » @ 543,144
+texte « À toi : monte ce qui doit s'entendre, baisse ce qui gêne. Touche ▶ pour écouter une piste seule. » [coupé] @ 297,206
+bouton « Batterie ▸ » [état « fermé »] @ 84,271
+curseur [état « Normal », à 80 %, poignée @ 84,365] @ 84,448
+texte « Normal » @ 84,614
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 55,681
+bouton ▶ @ 109,673
+bouton › « Voir ses sons » [état « fermé »] @ 84,772
+texte « Acid 303 » @ 216,271
+curseur [état « Normal », à 80 %, poignée @ 216,365] @ 216,448
+texte « Normal » @ 216,611
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 190,675
+bouton ▶ @ 241,667
+texte « Nappe » @ 339,271
+curseur [état « Normal », à 80 %, poignée @ 339,365] @ 339,448
+texte « Normal » @ 339,611
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 313,675
+bouton ▶ @ 364,667
+texte « Lead » @ 462,271
+curseur [état « Normal », à 80 %, poignée @ 462,365] @ 462,448
+texte « Normal » @ 462,611
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 436,675
+bouton ▶ @ 487,667
+bouton › @ 546,557
+bouton « ↓ La suite » @ 443,873
+bouton (boussole) « Guide  · Enregistre une mélodie 30 % » ⌃ [état « replié »] @ 294,963
+icône ■ « le morceau » @ 304,1049
+texte « 136 Tempo » @ 435,1048
+icône ↶ « Annuler » @ 64,1049
+image ↷ @ 173,1031
+icône ⋮ « Plus » @ 534,1049
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » [sélectionné] @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

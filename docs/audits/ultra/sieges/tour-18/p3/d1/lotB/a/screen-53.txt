@@ -1,0 +1,72 @@
+Écran 53 (588x1278)
+icône ← @ 42,49
+titre « Bausteine » @ 137,13
+bouton ▶ @ 123,62
+icône − @ 210,62
+texte « 120 BPM » @ 282,62
+icône + @ 354,62
+texte « ■ Gestoppt » @ 447,62
+texte « REC » @ 540,62
+bouton « ? » @ 543,128
+texte « Tippe auf ●, um deinen Take aufzunehmen. » @ 294,206
+bouton « Starten bei 1 Takt » @ 118,299
+icône − @ 452,299
+icône + @ 540,299
+texte « Felder » @ 383,299
+texte « 8 » @ 496,299
+bouton « ? » @ 245,299
+texte « Drums » @ 175,370
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 175,425
+texte « Acid 303 » @ 337,370
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 337,425
+texte « Synth » @ 499,370
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 499,425
+bouton « ? » @ 51,404
+bouton « A » @ 51,503
+dessin @ 175,503
+dessin « Acid 303 · A · bereit » @ 337,503
+dessin @ 499,503
+bouton « B » @ 51,572
+dessin @ 175,572
+dessin « Acid 303 · B · leer » @ 337,572
+dessin @ 499,572
+bouton « C » @ 51,641
+dessin @ 175,641
+dessin « Acid 303 · C · leer » @ 337,641
+dessin @ 499,641
+bouton « D » @ 51,710
+dessin @ 175,710
+dessin « Acid 303 · D · leer » @ 337,710
+dessin @ 499,710
+bouton « E » @ 51,779
+dessin @ 175,779
+dessin « Acid 303 · E · leer » @ 337,779
+dessin @ 499,779
+bouton « F » @ 51,848
+dessin @ 175,848
+dessin « Acid 303 · F · leer » @ 337,848
+dessin @ 499,848
+bouton « G » [coupé] @ 51,893
+dessin [coupé] @ 175,893
+dessin « Acid 303 · G · leer » [coupé] @ 337,893
+dessin [coupé] @ 499,893
+bouton « ■ Alles » @ 51,945
+bouton « ■ » @ 175,945
+bouton « ■ » @ 337,945
+bouton « ■ » @ 499,945
+icône (quatre carrés) « Bausteine » [sélectionné] @ 61,1044
+icône (neuf points) « Pads » @ 142,1044
+icône (étincelles) « Effekte » @ 223,1044
+icône ♪ « Noten » @ 303,1044
+icône (barres de son) « Acid 303 » @ 383,1044
+icône (quatre coins) @ 459,1044
+icône ⌃ @ 531,1044
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

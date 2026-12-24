@@ -1,0 +1,33 @@
+Écran 73 (588x1278)
+dessin @ 294,36
+texte « Voir ses sons » @ 239,108
+texte « Fermer » @ 509,108
+texte « Effets » @ 515,189
+texte « Kick » @ 205,189
+texte « +0,0 dB » @ 426,189
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,261] @ 294,261
+texte « Effets » @ 515,348
+texte « Kick 2 » @ 205,348
+texte « +0,0 dB » @ 426,348
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,420] @ 294,420
+texte « Effets » @ 515,507
+texte « Caisse » @ 205,507
+texte « +0,0 dB » @ 426,507
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,579] @ 294,579
+texte « Effets » @ 515,666
+texte « Caisse 2 » @ 205,666
+texte « +0,0 dB » @ 426,666
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,738] @ 294,738
+texte « Effets » @ 515,825
+texte « Clap » @ 205,825
+texte « +0,0 dB » @ 426,825
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,897] @ 294,897
+texte « Charley » @ 205,984
+texte « Effets » @ 515,984
+texte « +0,0 dB » @ 426,984
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,1056] @ 294,1056
+texte « Effets » @ 515,1143
+texte « Charley ouvert » @ 205,1143
+texte « +0,0 dB » @ 426,1143
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,1215] @ 294,1215
+texte « Effets » [coupé] @ 515,1275

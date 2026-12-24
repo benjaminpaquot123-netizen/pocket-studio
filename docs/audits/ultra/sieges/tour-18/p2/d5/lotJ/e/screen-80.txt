@@ -1,0 +1,69 @@
+Écran 80 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 96  BPM » @ 65,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton « 808 » @ 499,183
+bouton + «  Track » @ 632,183
+bouton « Studio kick FX » @ 123,276
+bouton « 808 FX » @ 341,276
+bouton « Snare FX » @ 559,276
+bouton « Snare 2 » @ 777,276
+bouton « Clap » @ 123,354
+bouton « Hi-hat L 30 » @ 341,354
+bouton « Open hi-hat R 30 » @ 559,354
+bouton « Low tom » @ 777,354
+bouton « Mid tom R 45 » @ 123,432
+bouton « High tom » @ 341,432
+bouton « Rim FX R 50 » @ 559,432
+bouton « Cowbell » @ 777,432
+bouton « Cymbal FX R 40 » @ 123,510
+bouton « Shaker L 50 » @ 341,510
+bouton « Conga R 45 » @ 559,510
+bouton « Zap » @ 777,510
+bouton ● «  Record my pads » @ 402,594
+bouton (horloge et flèche) «  Keep what I just played » [désactivé] @ 759,594
+icône (chronomètre) «  1 » @ 580,594
+bouton « Kit: Studio + 808 » ▾ @ 142,594
+titre « STEPS: STUDIO KICK » @ 195,707
+bouton « ? » @ 327,707
+bouton « All pads » @ 791,708
+texte « ? » [coupé] @ 97,772
+texte « ◀ » [coupé] @ 164,768
+bouton « 1 » [coupé] @ 245,771
+bouton « 2 » [coupé, sélectionné] @ 326,771
+texte « ▶ » [désactivé, coupé] @ 407,768
+bouton « Follow » [coupé] @ 510,771
+icône (liste) « Chapters » @ 759,822
+texte « The 808 bass Chapter 5/16 · Step 3/3 · Pro » @ 366,822
+icône ⌄ @ 843,822
+texte « Your turn: in Mix, put the “Saturation” effect on the Bass track: a little grit, and the 808 can be heard even on a small speaker. » @ 450,921
+texte « ▸ Why? » @ 450,981
+bouton (doigt qui touche) «   Take me there » @ 450,1044
+bouton ▶ «  Listen to the example » @ 232,1128
+bouton (œil) «  Show me » @ 667,1128
+icône ← «  Previous » @ 101,1209
+icône « Next  » → @ 820,1209
+icône (dossier ouvert) « Songs » @ 48,1293
+icône ↶ « Undo » @ 199,1293
+icône ↷ « Redo » [désactivé] @ 344,1293
+bouton ▶ « the song » @ 489,1293
+texte « 96 Tempo » @ 640,1293
+icône (trois points reliés) « Share » @ 791,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

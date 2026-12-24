@@ -1,0 +1,29 @@
+Écran 12 (588x1278)
+icône ✕ @ 534,521
+texte « 히트 5 » @ 273,521
+bouton « 강하게 » [sélectionné] @ 192,599
+bouton « 중간 » @ 296,599
+bouton « 부드럽게 » @ 409,599
+texte « 벨로시티 » @ 88,599
+texte « 히트 5 타이밍 » @ 277,656
+texte « +0 ms » @ 537,656
+curseur [état « +0 ms », à 50 %, poignée @ 309,714] @ 309,714
+bouton « ×1 » [sélectionné] @ 117,792
+bouton « ×2 » @ 198,792
+bouton « ×3 » @ 281,792
+bouton « ×4 » @ 365,792
+bouton « ×6 » @ 448,792
+bouton « ×8 » @ 531,792
+texte « 롤 » @ 59,792
+texte « 셋잇단 » @ 78,849
+bouton « 2칸에 3번 » @ 118,907
+bouton « 한 박에 6번 » @ 267,907
+bouton « ↗ 올라가기 » [désactivé] @ 122,985
+bouton « 균일 » [désactivé, sélectionné] @ 246,985
+bouton « ↘ 내려가기 » [désactivé] @ 369,985
+texte « 박 전체를 ×2로 (1/32 연타) » @ 188,1063
+texte « 재생 확률 » @ 90,1141
+bouton « 100% » [sélectionné] @ 198,1141
+bouton « 75% » @ 306,1141
+bouton « 50% » @ 409,1141
+bouton « 25% » @ 512,1141

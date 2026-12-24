@@ -1,0 +1,29 @@
+Écran 46 (1035x1243)
+dessin @ 518,39
+texte « Ready to share? » @ 210,111
+bouton « ↓ More below » @ 780,110
+icône ✕ @ 932,111
+champ « Name » contenu « Liquid DnB » @ 518,220
+icône ✕ @ 932,228
+texte « 4:58 » @ 109,315
+texte « 44 passages · 11 different parts » @ 371,317
+bouton ■ «  Stop » @ 883,359
+texte « Volume: −8.0, the usual volume of your style » @ 427,356
+texte « details » @ 689,399
+bouton « ? » @ 763,399
+interrupteur « Rename the song too » [non coché] @ 518,478
+bouton « Streaming » @ 386,568
+bouton « Club » @ 546,568
+bouton « Auto (style) » [sélectionné] @ 715,568
+bouton « Off » @ 874,568
+texte « Target loudness » @ 175,568
+bouton « ? » @ 90,635
+texte (rond coché) « All set: no solo left on, no track muted. » @ 518,696
+bouton (clap de cinéma) «   Video for social media · 30 s » @ 518,771
+bouton (notes sur une pile) « More files Track by track, MIDI, FLAC… in Mix » › @ 495,872
+bouton « ? » @ 945,872
+bouton « M4A · for sharing » [sélectionné] @ 211,992
+bouton « WAV · max quality » @ 514,992
+bouton (trois points reliés) «   Share » @ 518,1088
+bouton (dossier) « My files Find and share: M4A, WAV, video, .zip » › @ 495,1195
+bouton « ? » @ 945,1195

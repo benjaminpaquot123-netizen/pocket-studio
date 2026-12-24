@@ -1,0 +1,37 @@
+Écran 26 (588x1278)
+bouton ✕ @ 54,54
+bouton ▶ @ 534,54
+onglet « A » [sélectionné] @ 177,54
+onglet « B » @ 255,54
+onglet « C » @ 333,54
+onglet « D » @ 411,54
+bouton « किक लूप » @ 79,225
+bouton « Clap » @ 222,225
+bouton « Acid 303 लूप » @ 365,225
+bouton « बेस लूप » @ 508,225
+bouton « हॉर्न » @ 79,475
+bouton « लेज़र » @ 222,475
+bouton « सायरन » @ 365,475
+bouton « नारा “Go go go!” » @ 508,475
+bouton « Kick » @ 79,725
+bouton « Snare » @ 222,725
+bouton « Hi-hat » @ 365,725
+bouton « Open hi-hat » @ 508,725
+bouton « बिल्ड-अप » @ 79,974
+bouton « Impact » @ 222,974
+bouton « ड्रॉप » @ 365,974
+bouton « “Go!” » @ 508,974
+bouton @ 194,1154
+texte « इको » @ 194,1140
+texte « निकलते समय » @ 194,1175
+bouton @ 348,1154
+texte « ड्रॉप » @ 348,1138
+texte « ब्रेक » @ 348,1175
+bouton @ 502,1154
+texte « हकलाहट » @ 502,1138
+texte « 1/16 » @ 502,1175
+bouton ■ « सब रोको » @ 63,1155
+texte « ●  REC » @ 358,1248
+texte « ✎  नोट करो » @ 455,1248
+texte « ⋯ » @ 540,1248
+texte « प्रतिक्रिया मोड » @ 161,1248

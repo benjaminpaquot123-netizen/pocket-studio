@@ -1,0 +1,6 @@
+Écran 76 (1035x1243)
+texte « Je prépare ton morceau… » @ 464,429
+texte « Fabrication du son, puis compression en M4A. » @ 517,545
+texte «   18 % » @ 844,641
+texte « Ensuite, choisis l'appli pour l'envoyer. » @ 468,707
+bouton « Annuler » @ 789,809

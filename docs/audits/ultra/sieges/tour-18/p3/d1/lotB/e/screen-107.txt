@@ -1,0 +1,48 @@
+Écran 107 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 232,108
+texte « Schließen » @ 493,108
+bouton « 4. Ping-Pong-Echo » [sélectionné] @ 294,196
+icône ⏻ @ 312,268
+icône ⌃ @ 384,268
+icône ⌄ @ 456,268
+icône ✕ @ 528,268
+bouton « Alles » [sélectionné] @ 163,346
+bouton « A · Intro » @ 287,346
+bouton « B · Groove » @ 438,346
+bouton « C · Drop » [coupé] @ 544,346
+texte « Spielt in: » @ 64,346
+texte « Ein Echo, das im Takt von links nach rechts springt: breit und lebendig. » @ 294,415
+texte « Zeit » @ 221,457
+texte « punktierte 1/8 » @ 491,457
+curseur [état « punktierte 1/8 », à 42 %, poignée @ 251,508] @ 294,508
+texte « Wiederholungen » @ 266,559
+texte « 35 % » @ 536,559
+curseur [état « 35 % », à 35 %, poignée @ 214,610] @ 294,610
+texte « Klang » @ 254,661
+texte « 3,6 kHz » @ 524,661
+curseur [état « 3,6 kHz », à 50 %, poignée @ 294,712] @ 294,712
+texte « Mischung » @ 266,763
+texte « 25 % » @ 536,763
+curseur [état « 25 % », à 25 %, poignée @ 162,814] @ 294,814
+bouton « 5. Parametrischer EQ » @ 294,892
+icône ⏻ @ 312,964
+icône ⌃ @ 384,964
+icône ⌄ @ 456,964
+icône ✕ @ 528,964
+bouton « Alles » [sélectionné] @ 163,1042
+bouton « A · Intro » @ 287,1042
+bouton « B · Groove » @ 438,1042
+bouton « C · Drop » [coupé] @ 544,1042
+texte « Spielt in: » @ 64,1042
+bouton « 6. Stereobreite » @ 150,1120
+icône ⏻ @ 312,1120
+icône ⌃ @ 384,1120
+icône ⌄ [désactivé] @ 456,1120
+icône ✕ @ 528,1120
+texte « Spielt in: » @ 64,1198
+bouton « Alles » [sélectionné] @ 163,1198
+bouton « A · Intro » @ 287,1198
+bouton « B · Groove » @ 438,1198
+bouton « C · Drop » [coupé] @ 544,1198
+texte « Ein Effekt kann nur in bestimmten Teilen spielen: Tippe auf ihre Buchstaben. » [coupé] @ 294,1259

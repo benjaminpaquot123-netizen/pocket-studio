@@ -1,0 +1,4 @@
+Écran 71 (540x1170)
+texte « Wahrgenommene Lautheit (LUFS) » @ 270,474
+texte « Die Lautheit, wie das Ohr sie empfindet, gemessen wie bei Spotify oder YouTube. Um −14: Streaming-Pegel; näher an 0: lauter. » @ 270,591
+texte « Verstanden » @ 426,708

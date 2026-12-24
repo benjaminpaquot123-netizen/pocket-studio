@@ -1,0 +1,48 @@
+Écran 113 (900x1509)
+— au-dessus : dialogue —
+image (rond coché) @ 335,48
+texte « Well done, you did it! » @ 470,48
+— dessous —
+dessin @ 450,36
+texte « 808 » @ 411,108
+texte « Close » @ 828,108
+bouton « Muted » @ 81,189
+bouton « Solo » @ 198,189
+texte « Volume » @ 409,258
+texte « +0.0 dB » @ 835,258
+curseur [état « +0.0 dB », à 80 %, poignée @ 702,327] @ 450,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Centre » @ 842,399
+curseur [état « Centre », à 50 %, poignée @ 450,472] @ 450,472
+bouton (barres de son) «  What's playing » @ 234,559
+bouton (courbe) «  Curves » @ 666,559
+texte « Effects » @ 59,625
+texte « Effects in place: 1 of 8 » @ 136,670
+icône ⏻ @ 624,727
+icône ⌃ [désactivé] @ 696,727
+icône ⌄ [désactivé] @ 768,727
+icône ✕ @ 840,727
+bouton « 1. Saturation » [sélectionné] @ 306,727
+texte « Drive » @ 425,784
+texte « 30% » @ 851,784
+curseur [état « 30% », à 30 %, poignée @ 282,835] @ 450,835
+texte « Tone » @ 423,886
+texte « Open » @ 849,886
+curseur [état « Open », à 100 %, poignée @ 870,937] @ 450,937
+texte « Mix » @ 418,988
+texte « 100% » @ 844,988
+curseur [état « 100% », à 100 %, poignée @ 870,1039] @ 450,1039
+texte « Volume » @ 425,1090
+texte « 70% » @ 851,1090
+curseur [état « 70% », à 70 %, poignée @ 618,1141] @ 450,1141
+texte « Constant volume » @ 435,1192
+texte « No » @ 861,1192
+curseur [état « No », à 0 %, poignée @ 30,1243] @ 450,1243
+bouton ✕ «   Close the effects list » @ 450,1321
+texte « Tap the effects you want: they are added one after another, in order. » @ 331,1376
+texte « Distortion & colour » @ 120,1414
+bouton + « Equaliser » @ 109,1474
+bouton + « Saturation » @ 293,1474
+bouton + « Bitcrusher » @ 482,1474
+bouton + « Parametric EQ » @ 690,1474

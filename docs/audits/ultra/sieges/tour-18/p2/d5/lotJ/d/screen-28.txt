@@ -1,0 +1,44 @@
+Écran 28 (1035x1243)
+dessin @ 518,36
+texte « Mélodie » @ 472,108
+texte « Fermer » @ 919,108
+bouton « Muet » @ 112,189
+bouton « Solo » @ 223,189
+texte « Volume » @ 477,258
+texte « -2,9 dB » @ 933,258
+curseur [état « -2,9 dB », à 67 %, poignée @ 678,327] @ 518,327
+texte « Place » @ 93,400
+bouton « ? » @ 145,399
+texte « Droite 25 % » @ 913,399
+curseur [état « Droite 25 % », à 62 %, poignée @ 626,472] @ 518,472
+bouton (barres de son) «  Ce qui joue » @ 287,559
+bouton (courbe) «  Courbes » @ 749,559
+texte « Effets » @ 91,625
+texte « Effets en place : 0 sur 8 » @ 182,670
+bouton + «   Ajouter un effet » @ 518,727
+texte « Réglé aussi sur ce son : » @ 184,793
+texte « Écho commun » @ 490,826
+texte « 25 % » @ 946,826
+curseur [état « 25 % », à 25 %, poignée @ 293,880] @ 518,880
+bouton « ? » @ 339,952
+texte « Ambiances toutes prêtes » @ 190,953
+bouton « Pour : Mélodie » [sélectionné] @ 160,1022
+bouton ★ « Favoris » @ 342,1022
+bouton « Ambiance » @ 501,1022
+bouton « Couleur » @ 652,1022
+bouton « Saleté » @ 782,1022
+bouton « Mouvement » [coupé] @ 911,1022
+texte « Style : » @ 91,1106
+bouton « Acide » @ 183,1106
+bouton « Techno » @ 309,1106
+bouton « DnB » @ 427,1106
+bouton « Dubstep » @ 549,1106
+bouton « House » @ 684,1106
+bouton « Lo-fi » @ 800,1106
+bouton « Lead qui crie » @ 152,1190
+bouton « Large et vivant » @ 351,1190
+bouton « Dub profond » @ 548,1190
+bouton « Rêve » @ 695,1190
+bouton « Distorsion » @ 832,1190
+bouton « Lointain » [coupé] @ 128,1240
+bouton « Sans effet » [coupé] @ 280,1240

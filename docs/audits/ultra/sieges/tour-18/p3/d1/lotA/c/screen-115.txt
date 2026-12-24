@@ -1,0 +1,36 @@
+Écran 115 (588x1278)
+icône (dossier ouvert) ✓ « UK Garage » @ 172,42
+bouton « Pro » @ 378,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 132 BPM » @ 61,144
+texte « Couplet mes. 45/116 » @ 251,144
+bouton (flèches en boucle) [état « désactivé »] @ 462,144
+bouton « ? » @ 543,144
+image (courbe) @ 0,0
+bouton « ? » @ 202,245
+texte « Format » @ 107,246
+bouton « M4A · pour partager » [sélectionné] @ 259,324
+bouton « WAV · qualité max » @ 238,405
+texte « Environ dix fois plus léger, lu par tous les appareils : pour partager. » @ 294,531
+texte « Volume visé » @ 154,652
+bouton « ? » @ 296,651
+bouton « Streaming · −14 LUFS » [sélectionné] @ 270,724
+bouton « Club · −8 LUFS » @ 208,805
+bouton « Auto (UK Garage) · −8 LUFS » [coupé] @ 294,888
+bouton (boussole) « Guide  · Change un son 36 % » ⌃ [état « replié »] @ 294,963
+bouton ▶ « le morceau » @ 370,1049
+texte « 132 Tempo » @ 460,1048
+icône ↶ « Annuler » @ 217,1049
+icône ↷ « Rétablir » [désactivé] @ 291,1049
+icône (trois points reliés) « Partager » @ 545,1049
+icône (dossier ouvert) « Morceaux » @ 90,1048
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

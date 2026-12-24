@@ -1,0 +1,33 @@
+Écran 71 (900x1509)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 286,55
+bouton « Eenvoudig » @ 630,55
+icône ● @ 747,55
+bouton ■ « dit deel » @ 841,55
+bouton « 120  Tempo » @ 107,148
+icône (flèches en boucle) « A in een lus maat 1/1 » ▾ @ 367,148
+bouton (flèches en boucle) « Lus » [allumé, état « aan »] @ 716,148
+bouton « ? » @ 841,148
+bouton ← « Meer  · Hulp » @ 450,234
+titre « HULP » @ 119,358
+bouton « Ik leer Je maakt het hele nummer zelf, stap voor stap: ik leg uit en ik controleer. » @ 450,469
+bouton « Mijn eerste nummer, met de Gids » @ 450,604
+bouton « Snelle rondleiding opnieuw bekijken » @ 450,714
+bouton « De Gids van mijn nummer openen » @ 450,824
+bouton (notes sur une pile) «   Muziekwoorden om te beluisteren » @ 450,934
+texte « Het ‘?’ aan het eind van de strook onder de bovenbalk labelt het scherm: één tik om te tonen, nog een om te verbergen. » @ 450,1033
+texte « Overal in de app legt het kleine ‘?’ naast een woord het ook uit. » [coupé] @ 432,1086
+bouton (boussole) « Gids  · Voeg een bas toe 35 % » ⌃ [état « ingeklapt »] @ 450,1134
+icône ↶ « Ongedaan » @ 114,1228
+image ↷ @ 274,1215
+bouton ▶ « het nummer » @ 446,1228
+texte « 120 Tempo » @ 626,1228
+icône ⋮ « Meer » @ 790,1228
+onglet (lignes et note) « Mijn nummer » @ 84,1353
+onglet (quatre carrés) « Ritme » @ 267,1353
+onglet (touches de piano) « Klavier » @ 450,1353
+onglet (curseurs) « Mix » @ 633,1353
+onglet (trois points reliés) « Delen » @ 816,1353
+texte « ●  REC » @ 602,1470
+texte « ✎  Noteren » @ 727,1470
+texte « ⋯ » @ 837,1470
+texte « Feedbackmodus » @ 278,1470

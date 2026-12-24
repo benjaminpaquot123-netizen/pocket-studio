@@ -1,0 +1,69 @@
+Écran 104 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 151,42
+texte « Pro » @ 330,42
+bouton ▾ « F » @ 405,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+icône « H partenza 29/32 » ▾ @ 247,114
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 468,114
+bouton « ? » @ 571,114
+bouton « Melodia Lead » @ 78,186
+bouton « Melodia 2 Lead » @ 218,186
+bouton « Basso rotondo » ⋮ @ 379,186
+icône ♪ « Suono » @ 531,186
+image ← @ 10,187
+image → @ 605,187
+texte « Parte: F » @ 59,249
+bouton « ✏ Disegna » [sélectionné] @ 122,306
+bouton « ⬚ Seleziona » @ 298,306
+bouton « Vedi tutto » @ 466,306
+texte «   Zoom » [coupé] @ 561,306
+texte « − » @ 141,387
+icône « 4 batt. » ▾ @ 238,387
+texte « + » @ 334,387
+texte « Loop » @ 65,387
+texte «   Nota » @ 414,387
+bouton « 1/16 » @ 494,387
+bouton « 1/8 » [coupé, sélectionné] @ 561,387
+bouton « Accordi » @ 106,468
+bouton « Basso fantasma » @ 281,468
+texte « A tempo 50% » @ 479,468
+texte « 100% » [coupé] @ 572,468
+texte « batt. » @ 69,525
+bouton « 1 » @ 156,537
+bouton « 2 » @ 276,537
+bouton « 3 » @ 396,537
+bouton « 4 » @ 516,537
+dessin « La2 » @ 69,589
+dessin « Sol#2 » @ 69,627
+dessin « Sol2 » @ 69,665
+dessin « Fa#2 » @ 69,703
+dessin « Fa2 » @ 69,741
+dessin « Mi2 » @ 69,779
+dessin « Re#2 » @ 69,817
+dessin « Re2 » @ 69,855
+dessin « Do#2 » @ 69,893
+texte « Do2 » @ 69,931
+dessin « Si1 » @ 69,969
+dessin « La#1 » @ 69,1007
+dessin « La1 » @ 69,1045
+dessin « Sol#1 » @ 69,1083
+dessin « Sol1 » [coupé] @ 69,1110
+dessin « Griglia delle note: 2 note » [coupé] @ 335,844
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » @ 134,1155
+icône ↷ « Ripristina » [désactivé] @ 212,1155
+bouton ▶ « il brano » @ 293,1155
+texte « 140 Tempo » @ 383,1155
+icône (trois points reliés) « Condividi » @ 470,1155
+icône (boussole) « Guida 39 % » [état « chiuso »] @ 559,1155
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

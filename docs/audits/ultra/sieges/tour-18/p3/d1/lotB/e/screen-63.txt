@@ -1,0 +1,54 @@
+Écran 63 (588x1278)
+icône (dossier ouvert) ✓ « Afro House 2 Gespeichert » @ 183,42
+texte « Pro » @ 393,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 122  BPM » @ 73,114
+icône « Build-up Takt 28/96 » ▾ @ 225,114
+bouton (flèches en boucle) [état « aus »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Timeline » [sélectionné] @ 79,183
+onglet « Teile » @ 194,183
+bouton » [sélectionné] @ 286,183
+bouton (flèches en boucle) @ 358,183
+icône (courbe) [sélectionné] @ 433,183
+icône ⇕ [coupé] @ 498,183
+icône (quatre coins) @ 552,183
+texte « Teile » @ 42,245
+texte « Takte » @ 45,285
+dessin @ 381,262
+icône (loupe +) @ 534,279
+icône (loupe −) @ 534,351
+icône (flèches vers les coins) @ 534,411
+texte « Bass » [coupé] @ 52,307
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 56,330
+bouton (casque) [état « aus »] @ 125,330
+bouton (courbe) « Lautstärke » @ 87,392
+bouton (courbe) « Filter Cutoff » [coupé] @ 87,446
+dessin « Timeline: 22 Durchgänge · 10 verschiedene Teile, 8 Spuren » [coupé] @ 381,379
+bouton (boussole) « Guide  · Ändere einen Sound 27 % » ⌄ [état « offen »] @ 294,492
+texte « EINSTIEG » @ 294,570
+texte « Ändere einen Sound » @ 206,615
+texte « Mach ihn zu deinem: ein anderer Sound für die Melodie oder die Drums. » @ 294,678
+texte « → » @ 61,744
+texte « Du bist dran: Tippe auf „Der Sound der Melodie“. » @ 313,759
+bouton « ↗ Der Sound der Melodie » @ 294,843
+texte « SEITE DER EINSTELLUNG ÖFFNEN » @ 209,912
+texte « ↗ Ein anderes Drum-Kit » [coupé] @ 294,951
+texte « ↓ Weiter unten » @ 146,996
+texte « ↓ Zur Auswahl » @ 441,996
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » [désactivé] @ 147,1062
+icône ↷ « Wiederholen » [désactivé] @ 246,1062
+bouton ■ « der Song » @ 342,1062
+texte « 122 Tempo » @ 438,1062
+icône (trois points reliés) « Teilen » @ 534,1062
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

@@ -1,0 +1,27 @@
+Écran 36 (588x1278)
+dessin @ 294,36
+texte « Pad A11: “Fire in the hole!” » @ 232,93
+texte « Cuando toco el pad » @ 123,154
+bouton « ? » @ 244,153
+bouton « Golpe: suena una vez » [sélectionné] @ 159,229
+bouton « Bucle: un toque lo lanza, otro lo para » @ 235,313
+bouton « Mantener: suena mientras pulso » @ 213,397
+texte « Uno a la vez » @ 86,473
+bouton « ? » @ 169,472
+texte « Los pads de un mismo grupo se cortan entre sí (charles abierto y cerrado). » @ 294,542
+bouton « Ninguno » [sélectionné] @ 92,626
+bouton « Grupo 1 » @ 236,626
+bouton « Grupo 2 » @ 377,626
+bouton « Grupo 3 » @ 89,710
+bouton « Grupo 4 » @ 233,710
+texte « Volumen » @ 70,779
+curseur [état « 100 % », à 50 %, poignée @ 294,848] @ 294,848
+bouton « − » @ 326,938
+bouton « + » @ 520,938
+texte « Tono » @ 147,938
+texte « normal » @ 423,938
+bouton « Al revés » @ 89,1028
+texte « Ataque: seco » @ 92,1104
+bouton « ? » @ 181,1103
+curseur [état « seco », à 0 %, poignée @ 30,1179] @ 294,1179
+texte « Final: seco » @ 80,1248

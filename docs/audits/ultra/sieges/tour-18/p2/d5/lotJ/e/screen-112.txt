@@ -1,0 +1,49 @@
+Écran 112 (900x1509)
+dessin @ 450,36
+texte « 808 » @ 411,108
+texte « Close » @ 828,108
+bouton « Muted » @ 81,189
+bouton « Solo » @ 198,189
+texte « Volume » @ 409,258
+texte « +0.0 dB » @ 835,258
+curseur [état « +0.0 dB », à 80 %, poignée @ 702,327] @ 450,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Centre » @ 842,399
+curseur [état « Centre », à 50 %, poignée @ 450,472] @ 450,472
+bouton (barres de son) «  What's playing » @ 234,559
+bouton (courbe) «  Curves » @ 666,559
+texte « Effects » @ 59,625
+texte « Effects in place: 0 of 8 » @ 138,670
+texte « None yet: add an effect, or tap a ready-made vibe. » @ 254,704
+bouton ✕ «   Close the effects list » @ 450,760
+texte « Tap the effects you want: they are added one after another, in order. » @ 331,815
+texte « Distortion & colour » @ 120,853
+bouton + « Equaliser » @ 109,913
+bouton + « Saturation » @ 293,913
+bouton + « Bitcrusher » @ 482,913
+bouton + « Parametric EQ » @ 690,913
+bouton + « Old vinyl » @ 105,988
+bouton + « Walkie-talkie » @ 300,988
+bouton + « Distortion » @ 500,988
+bouton + « Audible bass » @ 700,988
+texte « Filters & movement » @ 122,1048
+bouton + « Chorus » @ 98,1108
+bouton + « Filter » @ 243,1108
+bouton + « Flanger » @ 390,1108
+bouton + « Phaser » @ 546,1108
+bouton + « Tremolo » @ 707,1108
+bouton + « Wah-wah » @ 110,1183
+bouton + « Auto-pan » @ 290,1183
+bouton + « Wobble » @ 460,1183
+texte « Space » @ 56,1243
+bouton + « Widener » @ 103,1303
+bouton + « Echo » @ 254,1303
+bouton + « Ping-pong echo » @ 445,1303
+bouton + « Reverb » @ 645,1303
+texte « Dynamics » @ 76,1363
+bouton + « Compressor » @ 123,1423
+bouton + « Pump » @ 298,1423
+bouton + « Noise gate » @ 465,1423
+bouton + « Multiband OTT » @ 679,1423
+bouton + « Soft clipper » [coupé] @ 119,1491

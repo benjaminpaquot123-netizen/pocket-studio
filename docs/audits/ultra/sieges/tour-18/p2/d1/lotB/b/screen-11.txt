@@ -1,0 +1,32 @@
+Écran 11 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 120 Tempo » @ 60,123
+bouton « ? » @ 495,123
+image ▾ @ 0,0
+icône « Parte: A » ▾ @ 89,172
+texte « La velocità e il colore del brano Capitolo 1/15 · Passo 1/3 · Facile » @ 182,272
+icône (liste) « Capitoli » @ 395,272
+icône ⌄ @ 483,272
+texte « Ascolta un estratto di pop finito: il Pre-ritornello (sale), poi il Ritornello (cantano tutti). È quello che costruirai, blocco dopo blocco. » @ 270,468
+texte « ▾ Perché? » @ 270,589
+texte « Il pop di oggi avanza a passo di marcia veloce e suona luminoso: si regola questo prima di tutto il resto. » @ 270,674
+bouton ■ «  Ferma l'ascolto » @ 270,784
+icône ← «  Indietro » [désactivé] @ 109,868
+icône « Avanti  » → @ 440,868
+icône ↶ « Annulla » @ 60,953
+image ↷ @ 165,940
+bouton ▶ « il brano » @ 274,953
+texte « 120 Tempo » @ 379,953
+icône ⋮ « Altro » @ 480,953
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « ●  REC » @ 304,1140
+texte « ✎  Annota » @ 404,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 134,1140

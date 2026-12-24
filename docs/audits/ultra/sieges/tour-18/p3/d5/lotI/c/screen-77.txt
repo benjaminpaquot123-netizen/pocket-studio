@@ -1,0 +1,42 @@
+Écran 77 (540x1170)
+icône (dossier ouvert) ✓ « 底特律 techno 已保存 » @ 161,42
+bouton « 专业 » @ 350,42
+icône ● @ 423,42
+bouton ▶ « 这个段落 » @ 495,42
+bouton « 126  BPM » @ 73,114
+icône « 高潮 3 小节 81/176 » ▾ @ 231,114
+bouton (flèches en boucle) [état « 关 »] @ 414,114
+bouton « ? » @ 495,114
+image (courbe) @ 0,0
+champ « 艺术家 » contenu «  » [coupé] @ 270,164
+texte « 标题、速度和调性来自歌曲。 » @ 167,211
+bouton « 选择封面 » @ 121,273
+bouton « 随文件附报告 » [sélectionné] @ 297,273
+bouton « 生成整首曲子的文件 » @ 270,357
+texte « 已保存到 音乐 › BenStudio：底特律-techno-歌曲-俱乐部-20261224-052805.wav » @ 270,432
+texte « 完成，但比目标轻（−3.7 LU） » @ 186,487
+texte « 时长：2 分 20 秒 » @ 116,520
+texte « 电平：比目标轻（俱乐部） » @ 157,551
+texte « 峰值：低于上限，没有削波 » @ 157,582
+texte « WAV，48 kHz，24 位 » @ 140,613
+texte « 整体 −11.7 LUFS · 峰值 −1.2 dBTP » @ 189,661
+bouton « ? » @ 357,660
+texte « 目标：俱乐部 · −8 LUFS » @ 147,708
+texte « 与目标相差：−3.7 LU。 » @ 145,748
+bouton « 分享 » @ 270,810
+bouton (boussole) « 向导  · 底鼓：音色、Pattern、在哪里播放 36 % » ⌃ [état « 已收起 »] @ 270,882
+icône (dossier ouvert) « 歌曲 » @ 48,954
+icône ↶ « 撤销 » @ 139,954
+icône ↷ « 重做 » [désactivé] @ 224,954
+bouton ▶ « 歌曲 » @ 309,954
+texte « 126 速度 » @ 400,954
+icône (trois points reliés) « 分享 » @ 491,954
+onglet (ligne brisée et points) « 结构 » @ 49,1050
+onglet (touches de piano) « 音色 » @ 160,1050
+onglet (curseurs) « 混音 » [sélectionné] @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « 更多 » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  记一笔 » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « 反馈模式 » @ 138,1140

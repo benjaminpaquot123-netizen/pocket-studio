@@ -1,0 +1,12 @@
+Écran 2 (900x1509)
+texte « Kies je taal » @ 160,303
+texte « TAAL VAN DE TELEFOON » @ 193,376
+bouton « 🇳🇱 Nederlands » (rond coché) [sélectionné] @ 450,447
+texte « ALLE TALEN » @ 131,526
+bouton « 🇮🇩 Bahasa Indonesia Indonesisch » @ 450,597
+bouton « 🇩🇪 Deutsch Duits » @ 450,696
+bouton « 🇬🇧 English Engels » @ 450,795
+bouton « 🇪🇸 Español Spaans » @ 450,894
+bouton « 🇫🇷 Français Frans » @ 450,993
+bouton « 🇮🇹 Italiano Italiaans » [coupé] @ 450,1084
+texte « Sluiten » @ 779,1194

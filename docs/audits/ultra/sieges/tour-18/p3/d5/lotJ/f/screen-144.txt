@@ -1,0 +1,75 @@
+Écran 144 (900x1509)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 324,42
+bouton « Eenvoudig » @ 693,42
+icône ● @ 783,42
+bouton ▶ « dit deel » @ 855,42
+bouton « 140  Tempo » @ 83,114
+icône « Intro start maat 1/112 » ▾ @ 276,114
+bouton « ? » @ 855,114
+bouton « Akkoorden van het nummer B · Intro, D · Drop, E · Break, F · Drop 2, G · Einde Em  Em  Em  F  Em  Em  Em  F C · Opbouw Em  Em  Em  F Tik om de akkoorden van het hele nummer te wijzigen. » [coupé] @ 450,162
+icône ▶ @ 78,234
+texte « B · Intro 16 maten » @ 330,234
+icône − @ 582,234
+icône + @ 750,234
+icône ⋮ @ 822,234
+texte « 16 maten » @ 666,234
+icône ▶ @ 78,330
+texte « C · Opbouw 8 maten » @ 330,330
+icône − @ 582,330
+icône + @ 750,330
+icône ⋮ @ 822,330
+texte « 8 maten » @ 666,330
+icône ▶ @ 78,426
+texte « D · Drop 32 maten » @ 330,426
+icône − @ 582,426
+icône + @ 750,426
+icône ⋮ @ 822,426
+texte « 32 maten » @ 666,426
+icône ▶ @ 78,522
+texte « E · Break 8 maten » @ 330,522
+icône − @ 582,522
+icône + @ 750,522
+icône ⋮ @ 822,522
+texte « 8 maten » @ 666,522
+icône ▶ @ 78,618
+texte « C · Opbouw 8 maten » @ 330,618
+icône − @ 582,618
+icône + @ 750,618
+icône ⋮ @ 822,618
+texte « 8 maten » @ 666,618
+icône ▶ @ 78,714
+texte « F · Drop 2 32 maten » @ 330,714
+icône − @ 582,714
+icône + @ 750,714
+icône ⋮ @ 822,714
+texte « 32 maten » @ 666,714
+icône ▶ [coupé] @ 78,787
+texte « G · Einde 8 maten » [coupé] @ 330,787
+icône − [coupé] @ 582,793
+icône + [coupé] @ 750,793
+icône ⋮ [coupé] @ 822,793
+texte « 8 maten » [coupé] @ 666,802
+texte « De overgangen Hoofdstuk 12/15 · Stap 1/2 · 1/2 · Makkelijk » @ 358,855
+icône (liste) « Hoofdstukken » @ 751,855
+icône ⌄ @ 843,855
+texte « Jouw beurt: tik op ‘Naar deel Opbouw’. » @ 242,936
+texte « ▸ Waarom? » @ 450,978
+bouton ⊕ «   Naar deel ‘Opbouw’ » @ 450,1044
+bouton ▶ «  Luister naar het voorbeeld » @ 232,1128
+bouton (œil) «  Laat zien » @ 667,1128
+icône ← «  Vorige » @ 89,1209
+icône « Volgende  » → @ 796,1209
+icône ↶ « Ongedaan » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « het nummer » @ 446,1293
+texte « 140 Tempo » @ 620,1293
+icône ⋮ « Meer » @ 781,1293
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 85,1389
+onglet (quatre carrés) « Ritme » @ 268,1389
+onglet (touches de piano) « Klavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Delen » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noteren » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedbackmodus » @ 318,1479

@@ -1,0 +1,35 @@
+Écran 25 (540x1170)
+icône (dossier ouvert) ✓ « Remix Sauvegardé » @ 139,42
+bouton « Simple » @ 320,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 495,114
+icône ← « Retour  · Plus » @ 270,198
+bouton (maison) « Accueil » @ 99,297
+bouton (dossier) « Mes fichiers » @ 270,297
+bouton (micro) « Enregistrer ma voix » @ 441,297
+bouton (notes sur une pile) « Bibliothèque de sons » @ 99,432
+bouton ★ « Ma bibliothèque » @ 270,432
+bouton (insecte) « Signaler un bug » @ 441,432
+bouton (? dans un rond) « Aide » @ 99,567
+bouton (roue dentée) « Réglages » @ 270,567
+bouton (interrupteur) « Passer en mode Pro » @ 441,567
+bouton (dossier ouvert) « Mes projets » @ 99,702
+bouton (disque) « Remix » @ 270,702
+bouton (neuf points) « Live : jouer en direct » @ 441,702
+bouton (boussole) « Guide  · Pose un rythme 5 % » ⌃ [état « replié »] @ 270,882
+icône ↶ « Annuler » @ 61,954
+image ↷ @ 159,944
+bouton ▶ « le morceau » @ 264,954
+texte « 120 Tempo » @ 375,954
+icône ⋮ « Plus » @ 479,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

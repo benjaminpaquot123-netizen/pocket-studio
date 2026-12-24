@@ -1,0 +1,39 @@
+Écran 24 (588x1278)
+dessin @ 294,36
+texte « Orgel » @ 248,108
+texte « Sluiten » @ 509,108
+curseur [coupé, état « 75% », à 75 %, poignée @ 426,159] @ 294,159
+bouton « ? » @ 260,216
+texte « Kant-en-klare sferen » @ 131,217
+bouton « Voor: Orgel » @ 106,286
+bouton ★ « Favorieten » @ 288,286
+bouton « Sfeer » [sélectionné] @ 440,286
+bouton « Kleur » [coupé] @ 532,286
+texte « Stijl: » @ 44,370
+bouton « Acid » @ 121,370
+bouton « Techno » @ 241,370
+bouton « DnB » @ 359,370
+bouton « Dubstep » @ 481,370
+bouton « House » [coupé] @ 561,370
+bouton « Onder water » @ 111,454
+bouton « Grote kathedraal » @ 317,454
+bouton « Kleine kamer » @ 115,526
+bouton « ★ Ver weg » @ 295,526
+bouton « Ruimte » @ 444,526
+bouton « Dub-echo » @ 100,598
+bouton « Diepe dub » @ 261,598
+bouton « Pingpong-pluck » @ 454,598
+bouton « Heldere stem » @ 116,670
+bouton « Rapstem » @ 286,670
+bouton « Geen effect » @ 448,670
+texte « Tik op een sfeer om hem te proberen: je kunt altijd terug met Ongedaan maken. » @ 294,745
+texte « Houd je vinger op een sfeer om hem te horen; laat los en je geluid komt terug. » @ 294,811
+texte « XY-pad, op-neer: » @ 103,871
+bouton « ? » @ 213,871
+bouton « Ruimte » @ 84,941
+bouton « Vuil » @ 199,941
+bouton « Beweging » [sélectionné] @ 328,941
+texte « ↑ Golvend » @ 294,1001
+texte « ← Donker » [coupé] @ 131,1276
+texte « ↓ Statisch » [coupé] @ 293,1276
+texte « Helder → » [coupé] @ 456,1276

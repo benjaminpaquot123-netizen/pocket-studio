@@ -1,0 +1,46 @@
+Écran 32 (1035x1243)
+dessin @ 518,36
+texte « Mélodie » @ 472,108
+texte « Fermer » @ 919,108
+icône ⏻ @ 722,189
+icône ⌃ [désactivé] @ 794,189
+icône ⌄ [désactivé] @ 866,189
+icône ✕ @ 938,189
+bouton « 1. Égaliseur » [sélectionné] @ 374,189
+bouton « Tout » [sélectionné] @ 224,267
+bouton « B · Intro » @ 345,267
+bouton « C · Montée » @ 497,267
+bouton « D · Drop » @ 651,267
+bouton « E · Break » @ 795,267
+bouton « F · Drop 2 » [coupé] @ 923,267
+texte « Joue dans : » @ 115,267
+texte « Graves » @ 477,468
+texte « -3,5 dB » @ 933,468
+curseur [état « -3,5 dB », à 35 %, poignée @ 387,519] @ 518,519
+texte « Médiums » @ 484,570
+texte « 0,0 dB » @ 940,570
+curseur [état « 0,0 dB », à 50 %, poignée @ 518,621] @ 518,621
+texte « Aigus » @ 484,672
+texte « 0,0 dB » @ 940,672
+curseur [état « 0,0 dB », à 50 %, poignée @ 518,723] @ 518,723
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » @ 375,778
+bouton ✕ «   Fermer la liste des effets » @ 518,834
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » @ 340,889
+texte « Distorsion & couleur » @ 167,927
+bouton + « Égaliseur » @ 147,987
+bouton + « Saturation » @ 331,987
+bouton + « Bitcrusher » @ 520,987
+bouton + « EQ paramétrique » @ 741,987
+bouton + « Vieux vinyle » @ 161,1062
+bouton + « Talkie-walkie » @ 376,1062
+bouton + « Distorsion » @ 581,1062
+bouton + « Basse audible » @ 788,1062
+texte « Filtres & mouvement » @ 167,1122
+bouton + « Chorus » @ 136,1182
+bouton + « Filtre » @ 281,1182
+bouton + « Flanger » @ 428,1182
+bouton + « Phaser » @ 584,1182
+bouton + « Trémolo » @ 745,1182
+bouton + « Wah-wah » [coupé] @ 148,1238
+bouton + « Auto-pan » [coupé] @ 328,1238
+bouton + « Wobble » [coupé] @ 498,1238

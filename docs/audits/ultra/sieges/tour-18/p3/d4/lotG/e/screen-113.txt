@@ -1,0 +1,61 @@
+Écran 113 (616x1371)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 84  Tempo » @ 75,114
+icône « Intro mesure 1/68 » ▾ @ 239,114
+bouton « ? » @ 571,114
+bouton « Accords du morceau A · Intro, H · Fin Fa  Fa  Fa  Sol m C · Refrain, B · Couplet, G · Refrain 2 Si♭  Fa  Ré m  Sol m  Si♭  Fa  Ré m  Sol m E · Couplet 2, F · Couplet 3 Si♭  Fa  Ré m  Sol m Touche pour changer les accords de tout le morceau. » [coupé] @ 308,146
+texte « A · Intro 8 mes.  ·  × 2  ·  mélange de pistes d'autres parties  ·  joue » @ 206,207
+icône ▶ @ 78,207
+icône − @ 334,207
+icône + @ 466,207
+icône ⋮ @ 538,207
+texte « × 2 » @ 400,207
+icône ▶ @ 78,307
+texte « C · Refrain 8 mes.  ·  Voir les bouts (3)  ·  ensuite » @ 272,307
+icône ⌄ @ 466,307
+icône ⋮ @ 538,307
+icône ▶ @ 78,403
+texte « B · Couplet 16 mes.  ·  Voir les bouts (3) » @ 272,403
+icône ⌄ @ 466,403
+icône ⋮ @ 538,403
+icône ▶ @ 78,499
+texte « C · Refrain 8 mes.  ·  Voir les bouts (3) » @ 272,499
+icône ⌄ @ 466,499
+icône ⋮ @ 538,499
+icône ▶ @ 78,595
+texte « B · Couplet 16 mes.  ·  Voir les bouts (3) » @ 272,595
+icône ⌄ @ 466,595
+icône ⋮ @ 538,595
+icône ▶ @ 78,691
+texte « C · Refrain 8 mes.  ·  Voir les bouts (3) » @ 272,691
+icône ⌄ @ 466,691
+icône ⋮ @ 538,691
+icône ▶ @ 78,796
+texte « H · Fin 4 mes.  ·  mélange de pistes d'autres parties » @ 206,795
+icône − [désactivé] @ 334,796
+icône + @ 466,796
+icône ⋮ @ 538,796
+texte « × 1 » @ 400,795
+texte « Ajouter : » @ 83,873
+bouton « + A · Intro » @ 128,936
+bouton « + B · Couplet » @ 326,936
+bouton « + C · Refrain » @ 141,1017
+bouton « + D · Pont » @ 336,1017
+bouton (boussole) « Guide  · Écouter en mono 69 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » [désactivé] @ 74,1155
+image ↷ @ 184,1145
+bouton ■ « le morceau » @ 302,1155
+texte « 84 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

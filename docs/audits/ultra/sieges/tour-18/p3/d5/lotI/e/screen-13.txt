@@ -1,0 +1,23 @@
+Écran 13 (900x1509)
+texte « Play from… » @ 247,33
+icône ▶ « The whole song, from the start » @ 374,90
+texte « 1 · Intro 2 » @ 374,162
+texte « 2 · Intro » @ 374,234
+texte « 3 · Intro » @ 374,306
+texte « 4 · Groove » @ 374,378
+texte « 5 · Build-up » @ 374,450
+texte « 6 · Build-up 2 » @ 374,522
+texte « 7 · Drop » @ 374,594
+texte « 8 · Drop » @ 374,666
+texte « 9 · Drop » @ 374,738
+texte « 10 · Drop 2 » @ 374,810
+texte « 11 · Drop 2 » @ 374,882
+texte « 12 · Break » @ 374,954
+texte « 13 · Break » @ 374,1026
+texte « 14 · Build-up » @ 374,1098
+texte « 15 · Build-up 2 » @ 374,1170
+texte « 16 · Drop » @ 374,1242
+texte « 17 · Drop » @ 374,1314
+texte « 18 · Drop » @ 374,1386
+texte « 19 · Drop 3 » @ 374,1458
+texte « 20 · Drop 3 » [coupé] @ 374,1495

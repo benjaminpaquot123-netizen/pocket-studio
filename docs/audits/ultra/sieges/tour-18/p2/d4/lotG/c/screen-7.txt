@@ -1,0 +1,22 @@
+Écran 7 (616x1371)
+texte « Zrób mi utwór » @ 135,35
+icône ✕ @ 574,48
+texte « Krok 2 z 12 · Boom bap » @ 128,69
+bouton « Zmień » @ 405,120
+texte « Ten utwór będzie w trybie Prosty. » @ 177,120
+bouton « Przygotowanie… » [désactivé] @ 308,228
+titre « DŁUGOŚĆ UTWORU » @ 165,324
+texte « Krótko około 40 s » @ 172,415
+texte « Pełny około 2 min 50 » [sélectionné] @ 444,415
+texte « Cały utwór, z powracającymi częściami, jak prawdziwy kawałek. » @ 308,516
+texte « Jaki klimat ma mieć melodia? Wybieram skalę i pasujące akordy, a klawiaturę blokuję na tej skali: żadnych fałszywych nut, bez teorii muzyki. » @ 308,630
+titre « PRAWDZIWE DŹWIĘKI STYLU » @ 214,735
+texte « Żeby naprawdę brzmiało jak Boom bap: Wybór Boom bap, Akai MPC60, Boom bap, Smyczki (17,1 MB). „Zrób mi utwór” weźmie z nich dźwięki. » @ 308,810
+bouton « Pobierz dźwięki stylu » @ 308,903
+texte « Dotknij klimatu, żeby go usłyszeć: jego cztery akordy na bicie stylu. » @ 308,1008
+choix « Mrocznie / epicko Molowe akordy: tajemnicze, intensywne albo trochę smutne. » [sélectionné] @ 308,1122
+icône ▶ @ 78,1122
+choix « Wesoło / energicznie Jasne akordy, które dodają energii. » [coupé] @ 308,1242
+icône ▶ [coupé] @ 78,1257
+bouton « Wstecz » @ 158,1317
+bouton « Dalej » @ 457,1317

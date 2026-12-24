@@ -1,0 +1,33 @@
+Écran 39 (588x1278)
+texte « Bir ses seç » @ 109,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « 14. canlı pad için » @ 101,69
+onglet ◎ « Kick'ler » @ 93,129
+onglet ○ « Trampetler » @ 268,129
+onglet (main) « Clap'ler » @ 443,129
+onglet « Kapalı hi-hat'ler » (points en rond) [coupé] @ 548,129
+titre « SESLER » @ 104,216
+champ (loupe) « Ses ara (siren…) » contenu «  » @ 294,288
+bouton (horloge et flèche) « Son kullanılanlar 2 ses » › @ 294,385
+bouton (cotillons) « Parti 22 ses » › @ 294,484
+texte « Bir sesi “Favoriler”de bulmak için ☆'a dokun. » @ 246,553
+texte « Dinlemek için bir sese dokun, 14. canlı pad üzerine koymak için “Kullan”. » @ 294,606
+titre « SES PAKETLERİ » @ 166,720
+bouton « ? » @ 269,720
+texte « Yalnızca istersen indir; her paket yer açmak için silinebilir. » @ 294,781
+bouton (nuage et flèche) «  Her şeyi indir (84 paket, 337,9 MB) » @ 294,856
+texte « Modern 808'ler » @ 130,927
+bouton « İndir » @ 486,940
+texte « 72 ses · 2 MB » @ 103,958
+texte « Acid house » @ 106,1011
+bouton « İndir » @ 486,1024
+texte « 116 ses · 2 MB » @ 106,1042
+texte « Acid techno » @ 110,1095
+bouton « İndir » @ 486,1108
+texte « 128 ses · 3 MB » @ 108,1126
+texte « Afro house » @ 104,1179
+bouton « İndir » @ 486,1192
+texte « 100 ses · 2 MB » @ 108,1210
+texte « Afrobeats » @ 98,1261
+bouton « İndir » [coupé] @ 486,1262

@@ -1,0 +1,9 @@
+lang=id
+device=foldable
+font=100
+mode=pro
+theme=night
+gestes.max=120
+mission=pistes-separees
+timeout.minutes=30
+niveau=4

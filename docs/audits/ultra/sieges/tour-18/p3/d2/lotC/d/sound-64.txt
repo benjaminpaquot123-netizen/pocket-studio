@@ -1,0 +1,2 @@
+Son : la musique du projet joue en boucle.
+Le sélecteur de fichiers du téléphone s'est ouvert ; tu y as choisi « Le-morceau-de-Sam.mid » (dossier Téléchargements, 1,0 Ko), envoyé par un ami.

@@ -1,0 +1,56 @@
+Écran 88 (540x1170)
+icône (dossier ouvert) ✓ « Onyx noir Sauvegardé » @ 154,42
+texte « Pro » @ 336,42
+icône ● @ 408,42
+bouton ■ « cette partie » @ 487,42
+bouton « 140  BPM » @ 73,114
+icône (flèches en boucle) « H en boucle 1/1 » ▾ @ 221,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 377,114
+bouton « ? » @ 495,114
+onglet « Ligne du temps » [sélectionné] @ 104,183
+onglet « Parties » @ 247,183
+bouton » [sélectionné] @ 343,183
+bouton (flèches en boucle) @ 415,183
+icône ⇕ [coupé] @ 464,183
+icône (quatre coins) @ 504,183
+texte « Parties » @ 53,245
+texte « Mesures » @ 60,285
+dessin @ 357,262
+texte « Batterie » @ 66,327
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,373
+bouton (casque) [état « désactivé »] @ 125,373
+texte « Synthé » @ 62,417
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,463
+bouton (casque) [état « désactivé »] @ 125,463
+texte « Basse » @ 58,507
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,553
+bouton (casque) [état « désactivé »] @ 125,553
+texte « Pluck » @ 55,597
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,643
+bouton (casque) [état « désactivé »] @ 125,643
+texte « Mélodie » @ 67,687
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,733
+bouton (casque) [état « désactivé »] @ 125,733
+texte « Accords » @ 69,777
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,823
+bouton (casque) [état « désactivé »] @ 125,823
+dessin « Ligne du temps : 8 parties, 6 pistes » @ 357,573
+icône (loupe +) @ 486,645
+icône (loupe −) @ 486,717
+icône (flèches vers les coins) [sélectionné] @ 486,789
+bouton (boussole) « Guide  · Pour où : téléphone, streaming ou club ? 12 % » ⌃ [état « replié »] @ 270,882
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 138,954
+icône ↷ « Rétablir » [désactivé] @ 218,954
+bouton ▶ « le morceau » @ 308,954
+texte « 140 Tempo » @ 406,954
+icône (trois points reliés) « Partager » @ 494,954
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 49,1050
+onglet (touches de piano) « Sons » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

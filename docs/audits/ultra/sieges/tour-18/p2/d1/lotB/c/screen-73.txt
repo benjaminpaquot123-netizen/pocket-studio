@@ -1,0 +1,46 @@
+Écran 73 (540x1170)
+icône (dossier ouvert) ✓ « Onyx noir Sauvegardé » @ 154,42
+texte « Pro » @ 336,42
+icône ● @ 408,42
+bouton ■ « cette partie » @ 487,42
+bouton « 140  BPM » @ 73,114
+icône (flèches en boucle) « D en boucle 1/1 » ▾ @ 221,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 377,114
+bouton « ? » @ 495,114
+onglet « Ligne du temps » @ 109,186
+onglet « Parties » [sélectionné] @ 240,186
+icône − [désactivé, coupé] @ 258,218
+icône + [coupé] @ 390,218
+icône ⋮ [coupé] @ 462,218
+icône ▶ @ 78,280
+texte « E · Partie 5 1 mes. » @ 306,280
+texte « × 1 » @ 324,334
+icône − [désactivé] @ 258,358
+icône + @ 390,358
+icône ⋮ @ 462,358
+texte « Ajouter : » @ 83,421
+bouton « + A » @ 96,484
+bouton « + B » @ 212,484
+bouton « + C » @ 329,484
+bouton « + D » @ 96,565
+bouton « + E » @ 212,565
+bouton « + Nouvelle partie (copie de D) » @ 230,646
+bouton « + Nouvelle partie vide » @ 190,727
+texte « − / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois. » @ 270,802
+bouton (barres de son) «   Ce qui joue dans le morceau » [coupé] @ 270,843
+bouton (boussole) « Guide  · Pour où : téléphone, streaming ou club ? 8 % » ⌃ [état « replié »] @ 270,882
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 138,954
+icône ↷ « Rétablir » [désactivé] @ 218,954
+bouton ▶ « le morceau » @ 308,954
+texte « 140 Tempo » @ 406,954
+icône (trois points reliés) « Partager » @ 494,954
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 49,1050
+onglet (touches de piano) « Sons » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

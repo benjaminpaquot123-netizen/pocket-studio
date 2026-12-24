@@ -1,0 +1,135 @@
+Écran 30 (588x1278)
+icône ← @ 51,45
+texte « Pad Live » @ 125,45
+bouton ▶ @ 245,45
+icône − @ 323,45
+texte « 124 テンポ » @ 385,45
+icône + @ 447,45
+texte « REC » @ 528,45
+bouton « ? » @ 187,45
+onglet « A » [sélectionné] @ 51,135
+onglet « B » @ 108,135
+onglet « C » @ 165,135
+onglet « D » @ 222,135
+bouton (notes sur une pile) « パーティー » @ 321,135
+bouton ★ « チャレンジ » @ 507,135
+bouton « ? » @ 416,135
+bouton @ 77,233
+dessin « パッドの設定, パッド A1 » @ 37,207
+image (curseurs) @ 37,207
+texte « ループ » @ 95,207
+texte « キックのループ » @ 77,249
+bouton @ 205,233
+dessin « パッドの設定, パッド A2 » @ 165,207
+image (curseurs) @ 165,207
+texte « ショット » @ 223,204
+texte « クラップ » @ 198,256
+bouton @ 333,233
+dessin « パッドの設定, パッド A3 » @ 293,207
+image (curseurs) @ 293,207
+texte « ループ » @ 351,207
+texte « Acid 303 のループ » @ 333,249
+bouton @ 461,233
+dessin « パッドの設定, パッド A4 » @ 421,207
+image (curseurs) @ 421,207
+texte « ループ » @ 479,207
+texte « ベースのループ » @ 461,249
+bouton ▶ @ 550,233
+bouton @ 77,334
+dessin « パッドの設定, パッド A5 » @ 37,308
+image (curseurs) @ 37,308
+texte « ショット » @ 95,305
+texte « エアホーン » @ 75,359
+bouton @ 205,334
+dessin « パッドの設定, パッド A6 » @ 165,308
+image (curseurs) @ 165,308
+texte « ショット » @ 223,305
+texte « レーザー » @ 198,357
+bouton @ 333,334
+dessin « パッドの設定, パッド A7 » @ 293,308
+image (curseurs) @ 293,308
+texte « ショット » @ 351,305
+texte « サイレン » @ 326,357
+bouton @ 461,334
+dessin « パッドの設定, パッド A8 » @ 421,308
+image (curseurs) @ 421,308
+texte « ショット » @ 479,305
+texte « 掛け声「Go go go!」 » @ 461,350
+bouton ▶ @ 550,334
+bouton @ 77,435
+dessin « パッドの設定, パッド A9 » @ 37,409
+image (curseurs) @ 37,409
+texte « ショット » @ 95,406
+texte « キック » @ 59,458
+bouton @ 205,435
+dessin « パッドの設定, パッド A10 » @ 165,409
+image (curseurs) @ 165,409
+texte « ショット » @ 223,406
+texte « スネア » @ 187,458
+bouton @ 333,435
+dessin « パッドの設定, パッド A11 » @ 293,409
+image (curseurs) @ 293,409
+texte « ショット » @ 351,406
+texte « ハイハット » @ 331,460
+bouton @ 461,435
+dessin « パッドの設定, パッド A12 » @ 421,409
+image (curseurs) @ 421,409
+texte « ショット » @ 479,406
+texte « オープンハイハット » @ 461,451
+bouton ▶ @ 550,435
+bouton @ 77,536
+dessin « パッドの設定, パッド A13 » @ 37,510
+image (curseurs) @ 37,510
+texte « ショット » @ 95,507
+texte « ビルドアップ » @ 76,563
+bouton @ 205,536
+dessin « パッドの設定, パッド A14 » @ 165,510
+image (curseurs) @ 165,510
+texte « ショット » @ 223,507
+texte « インパクト » @ 203,561
+bouton @ 333,536
+dessin « パッドの設定, パッド A15 » @ 293,510
+image (curseurs) @ 293,510
+texte « ショット » @ 351,507
+texte « ドロップ » @ 326,559
+bouton @ 461,536
+dessin « パッドの設定, パッド A16 » @ 421,510
+image (curseurs) @ 421,510
+texte « ショット » @ 479,507
+texte « 「Go!」 » @ 451,559
+bouton ▶ @ 550,536
+texte « テイクはパッド B8 にあります。 » @ 173,648
+bouton « ? » @ 195,700
+texte « ライブエフェクト » @ 96,701
+texte « 押し続けて » @ 521,701
+bouton @ 106,779
+texte « フィルター » @ 106,765
+texte « 低 ↔ 高 » @ 106,795
+bouton @ 294,779
+texte « エコー » @ 294,765
+texte « 抜けぎわに » @ 294,795
+bouton @ 482,779
+texte « ロール » @ 482,767
+texte « 1/16 » @ 482,795
+bouton @ 106,881
+texte « ビルドアップ » @ 106,867
+texte « 4 小節 » @ 106,897
+bouton @ 294,881
+texte « ドロップ » @ 294,867
+texte « ブレーキ » @ 294,897
+bouton @ 482,881
+texte « スタッター » @ 482,869
+texte « 1/16 » @ 482,897
+bouton ↶ « 元に戻す » @ 107,977
+bouton (quatre carrés) « ブロック » @ 294,977
+bouton (curseurs) « エフェクト » @ 481,977
+bouton (cotillons) « 大きいパッド » @ 140,1058
+bouton (trois points reliés) « シェア » @ 395,1058
+bouton « ? » @ 548,1058
+bouton ■ « 全部止める » @ 66,1157
+bouton « 準備完了: 小節頭でスタート » @ 258,1148
+bouton ⌃ « 閉じる » @ 486,1148
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

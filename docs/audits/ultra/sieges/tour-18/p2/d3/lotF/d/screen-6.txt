@@ -1,0 +1,14 @@
+Écran 6 (588x1278)
+icône (maison) «  Accueil » @ 108,54
+texte « Mes projets » @ 384,54
+bouton (étincelles) «   Fais-moi un morceau » @ 294,147
+bouton + «   Nouveau morceau : style, démo ou vide » @ 294,257
+bouton (boîte, flèche vers le haut) « Importer un morceau (.zip) » › @ 294,367
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 271,489
+bouton « ? » @ 547,489
+texte « Le premier rythme de l'appli, jamais touché, est dans la corbeille (30 jours). » @ 294,606
+bouton « Mon projet 1 OUVERT à l'instant · 120 BPM · Boucle de 1 mes. » @ 294,767
+icône ⋮ @ 534,767
+icône (trois points reliés) « Partager mon morceau » @ 236,826
+texte « ▸ Corbeille (1) gardés 30 jours » @ 138,939
+icône (poubelle et traits) « Vider la corbeille » @ 414,940

@@ -1,0 +1,14 @@
+Écran 45 (900x1509)
+icône (maison) «  Home » @ 112,70
+texte « My projects » @ 539,70
+bouton (étincelles) «   Make me a song » @ 450,191
+bouton + «   New song: style, demo or empty » @ 450,316
+bouton (boîte, flèche vers le haut) « Import a song (.zip) » › @ 450,441
+bouton (dossier) « My files Find and share: M4A, WAV, video, .zip » › @ 422,570
+bouton « ? » @ 849,570
+texte « The app's first beat, never touched, is in the bin (30 days). » @ 373,663
+bouton « My project 1 OPEN just now · 120 BPM · 2 bars · 0:04 » @ 450,809
+icône ⋮ @ 830,810
+icône (trois points reliés) « Share my song » @ 202,851
+texte « ▸ Bin (1) kept 30 days » @ 305,987
+icône (poubelle et traits) « Empty the bin » @ 732,988

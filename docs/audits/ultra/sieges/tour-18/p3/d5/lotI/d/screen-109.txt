@@ -1,0 +1,5 @@
+Écran 109 (540x1170)
+texte « Supprimer définitivement ? » @ 270,489
+texte « « Remix 2 » et ses sons seront effacés pour de bon. Impossible de revenir en arrière. » @ 270,567
+texte « Annuler » @ 288,669
+texte « Supprimer » @ 431,669

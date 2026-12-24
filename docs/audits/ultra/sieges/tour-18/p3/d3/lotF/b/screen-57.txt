@@ -1,0 +1,81 @@
+Écran 57 (616x1371)
+icône ← @ 42,49
+titre « Briques » @ 126,13
+icône − @ 225,49
+texte « 138 Tempo » @ 300,49
+icône + @ 375,49
+texte « ■ Arrêté » @ 475,49
+texte « REC » @ 568,49
+bouton ▶ @ 123,62
+texte « Drop mesure 1/8 » [désactivé] @ 81,128
+bouton « ? » @ 571,128
+texte « Morceau écrit : 3 parties, 0 réglage » @ 190,185
+texte « Annuler » @ 74,236
+texte « Écouter » @ 191,236
+texte « Versions » @ 313,236
+icône ✕ @ 565,236
+icône − @ 480,323
+icône + @ 568,323
+texte « Cases » @ 411,323
+texte « 8 » @ 524,323
+bouton « Lancer à 1 mesure » @ 123,323
+bouton « ? » @ 256,323
+texte « Batterie » @ 180,394
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 180,449
+texte « Acid 303 » @ 351,394
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 351,449
+texte « Souffle montant » @ 522,394
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 522,449
+bouton « ? » @ 51,428
+bouton « A Intro » @ 51,527
+dessin @ 180,527
+dessin « Acid 303 · A · Intro · prêt » @ 351,527
+dessin @ 522,527
+bouton « B Groove » @ 51,596
+dessin @ 180,596
+dessin « Acid 303 · B · Groove · prêt » @ 351,596
+dessin @ 522,596
+bouton « C Drop » @ 51,665
+dessin @ 180,665
+dessin « Acid 303 · C · Drop · prêt » @ 351,665
+dessin @ 522,665
+bouton « D Break » @ 51,734
+dessin @ 180,734
+dessin « Acid 303 · D · Break · prêt » @ 351,734
+dessin @ 522,734
+bouton « E Intro 2 » @ 51,803
+dessin « Batterie · E · Intro 2 · prêt » @ 180,803
+dessin « Acid 303 · E · Intro 2 · vide » @ 351,803
+dessin « Souffle montant · E · Intro 2 · vide » @ 522,803
+bouton « F Intro 3 » @ 51,872
+dessin « Batterie · F · Intro 3 · prêt » @ 180,872
+dessin « Acid 303 · F · Intro 3 · vide » @ 351,872
+dessin « Souffle montant · F · Intro 3 · vide » @ 522,872
+bouton « G Montée » @ 51,941
+dessin @ 180,941
+dessin « Acid 303 · G · Montée · prêt » @ 351,941
+dessin @ 522,941
+bouton « H Montée 2 » [coupé] @ 51,986
+dessin « Batterie · H · Montée 2 · prêt » [coupé] @ 180,986
+dessin « Acid 303 · H · Montée 2 · prêt » [coupé] @ 351,986
+dessin « Souffle montant · H · Montée 2 · prêt » [coupé] @ 522,986
+bouton « ■ Tout » @ 51,1038
+bouton « ■ » @ 180,1038
+bouton « ■ » @ 351,1038
+bouton « ■ » @ 522,1038
+icône (quatre carrés) « Briques » [sélectionné] @ 64,1137
+icône (neuf points) « Pads » @ 150,1137
+icône (étincelles) « Effets » @ 236,1137
+icône ♪ « Notes » @ 322,1137
+icône (barres de son) « Acid 303 » @ 408,1137
+icône (quatre coins) @ 487,1137
+icône ⌃ @ 559,1137
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

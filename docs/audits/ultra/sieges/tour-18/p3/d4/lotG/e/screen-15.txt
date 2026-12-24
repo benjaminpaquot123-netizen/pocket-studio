@@ -1,0 +1,41 @@
+Écran 15 (616x1371)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 84  Tempo » @ 75,114
+icône « Refrain mesure 7/64 » ▾ @ 239,114
+bouton « ? » @ 571,114
+titre « MES PISTES » @ 128,204
+texte « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » @ 308,261
+bouton « Batterie Changer le son » › @ 190,342
+bouton ▶ « Écouter seule » @ 420,342
+icône (curseurs) @ 538,342
+bouton « Basse Changer le son » › @ 190,452
+bouton ▶ « Écouter seule » @ 420,452
+icône (curseurs) @ 538,452
+bouton (boussole) « Guide  · Change un son 28 % » ⌄ [état « ouvert »] @ 308,547
+icône « 0/8 Les effets de chaque piste » ⌃ [coupé] @ 308,603
+texte « ○ Voilà ce que j'ai mis » @ 308,660
+texte « ○ La batterie : du punch et de la colle » @ 308,729
+texte « ○ La basse : ses effets » @ 308,798
+texte « ○ La basse s'écarte quand le kick frappe » @ 308,867
+texte « ○ Les accords : de la place et de l'espace » @ 308,936
+texte « ○ Le lead : écho et réverbe » @ 308,1005
+texte « ○ Une réverbe et un écho pour tout le morceau » [coupé] @ 308,1050
+texte « ↓ La suite » @ 153,1089
+texte « ↓ La carte » @ 462,1089
+icône ↶ « Annuler » [désactivé] @ 74,1155
+image ↷ @ 184,1145
+bouton ■ « le morceau » @ 302,1155
+texte « 84 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

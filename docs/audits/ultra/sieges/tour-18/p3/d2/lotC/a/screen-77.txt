@@ -1,0 +1,52 @@
+Écran 77 (900x1509)
+dessin @ 450,36
+texte « Dźwięk: Bas » @ 121,108
+texte « Zamknij » @ 816,108
+texte « Dotknij dźwięku: zastąpi dźwięk tej ścieżki w całym utworze. » @ 303,172
+icône ← @ 60,237
+texte « Basy » @ 486,237
+bouton (vagues) (dents de scie) « Okrągły bas Piła · trzymany » [sélectionné] @ 234,333
+icône ☆ @ 396,333
+bouton (vagues) (zigzag) « Sub bas Trójkąt · trzymany » @ 666,333
+icône ☆ @ 828,333
+bouton (vagues) (dents de scie) « Bas reese Piła · trzymany » @ 234,441
+icône ☆ @ 396,441
+bouton (vagues) (dents de scie) « Nowoczesny reese Piła · 5 głosów · trzymany » @ 666,442
+icône ☆ @ 828,442
+bouton (vagues) (dents de scie) « Bas wobble Piła · trzymany » @ 234,551
+icône ☆ @ 396,551
+bouton (vagues) (dents de scie) « Mówiący bas Piła · trzymany » @ 666,551
+icône ☆ @ 828,551
+bouton (vagues) (dents de scie) « Bas growl Piła · 3 głosy · trzymany » @ 234,659
+icône ☆ @ 396,659
+bouton (vagues) (dents de scie) « Reese DnB Piła · 3 głosy · trzymany » @ 666,659
+icône ☆ @ 828,659
+bouton (vagues) (créneaux) « Bas riddim Kwadrat · trzymany » @ 234,767
+icône ☆ @ 396,767
+bouton (vagues) (dents de scie) « Bas neuro Piła · 3 głosy · trzymany » @ 666,767
+icône ☆ @ 828,767
+bouton (vagues) (zigzag) « Czysty sub Trójkąt · trzymany » @ 234,875
+icône ☆ @ 396,875
+bouton (vagues) (dents de scie) « Toczący się bas Piła · trzymany » @ 666,875
+icône ☆ @ 828,875
+bouton (vagues) (dents de scie) « Bas pluck Piła · krótko » @ 234,983
+icône ☆ @ 396,983
+bouton (vagues) (zigzag) « Syntezatorowe 808 Trójkąt · trzymany » @ 666,983
+icône ☆ @ 828,983
+bouton (vagues) (zigzag) « Donk Trójkąt · krótko » @ 234,1091
+icône ☆ @ 396,1091
+bouton (vagues) (zigzag) « Ciepły sub Trójkąt · trzymany » @ 666,1091
+icône ☆ @ 828,1091
+bouton (dé) « Losowo » @ 234,1187
+bouton ★ « Zachowaj ten dźwięk » @ 666,1187
+texte « „Zachowaj ten dźwięk” zapisuje go w ulubionych, dla wszystkich twoich projektów. » @ 403,1248
+titre « PRAWDZIWE INSTRUMENTY » @ 184,1289
+texte « Nagrany nuta po nucie. Pobierz raz (najlepiej przez Wi-Fi); do tego czasu ścieżka gra dźwiękiem syntezatora. » @ 450,1340
+bouton (touches de piano) « Fortepian Do pobrania: 11 MB » @ 234,1427
+icône ▶ @ 396,1427
+bouton (touches de piano) « Fortepian koncertowy Do pobrania: 16 MB » @ 666,1427
+icône ▶ @ 828,1427
+bouton (vagues) « Smyczki Do pobrania: 9 MB » [coupé] @ 234,1498
+icône ▶ [coupé] @ 396,1507
+bouton (vagues) « Smyczki pizzicato Do pobrania: 2 MB » [coupé] @ 666,1498
+icône ▶ [coupé] @ 828,1507

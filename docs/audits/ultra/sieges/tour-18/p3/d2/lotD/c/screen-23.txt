@@ -1,0 +1,54 @@
+Écran 23 (588x1278)
+icône (dossier ouvert) ✓ « Remix Opgeslagen » @ 168,42
+bouton « Eenvoudig » @ 381,42
+icône ● @ 471,42
+bouton ▶ « dit deel » @ 543,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+icône ← «  Mijn nummer » @ 108,180
+texte « Remix » @ 246,180
+texte « Het nummer knippen » @ 246,253
+bouton « ? » @ 435,252
+bouton ▶ @ 528,267
+icône ← @ 42,267
+texte « Ma chanson préférée · 0:40 » @ 215,289
+texte « Alles kiezen » [coupé] @ 489,319
+bouton ▶ « Zang 1 0:03.0 » @ 106,393
+icône ☐ @ 158,372
+bouton ▶ « Zang 2 0:02.0 » @ 294,393
+icône ☐ @ 346,372
+bouton ▶ « Zang 3 0:04.0 » @ 482,393
+icône ☐ @ 534,372
+bouton ▶ « Zang 4 0:03.0 » [coupé] @ 106,513
+icône ☐ @ 158,498
+bouton ▶ « Zang 5 0:02.0 » [coupé] @ 294,513
+icône ☐ @ 346,498
+bouton ▶ « Zang 6 0:04.0 » [coupé] @ 482,513
+icône ☐ @ 534,498
+bouton ✂ « Zinnen » ▾ @ 117,612
+bouton (aimant) « Op de tel » ▾ @ 326,612
+bouton « ? » @ 456,612
+icône ↶ @ 534,612
+bouton « Zang » [sélectionné] @ 75,690
+bouton « Drums » @ 210,690
+bouton « Bas » @ 337,690
+bouton « Rest » @ 454,690
+texte « Vink stukken aan om ze op een pad of spoor te zetten. » @ 294,789
+bouton (quatre carrés) « Op een pad » [désactivé] @ 118,876
+bouton (bandes empilées) « In het nummer » [désactivé] @ 294,876
+bouton (bandes) « In de Live » [désactivé] @ 470,876
+bouton (boussole) « Gids  · Zet een ritme neer 5 % » ⌃ [état « ingeklapt »] @ 294,990
+icône ↶ « Ongedaan » [désactivé] @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « het nummer » @ 290,1062
+texte « 120 Tempo » @ 412,1062
+icône ⋮ « Meer » @ 521,1062
+onglet (lignes et note) « Mijn nummer » @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

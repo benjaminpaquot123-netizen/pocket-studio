@@ -1,0 +1,37 @@
+Écran 25 (1200x540)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 318,42
+bouton « Simples » @ 682,42
+bouton « A » ▾ @ 775,42
+icône ↶ @ 850,42
+icône ● @ 922,42
+bouton ■ « esta parte » @ 996,42
+bouton ■ « a música » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 120  Andamento » @ 106,114
+icône (flèches en boucle) « A em loop compasso 1/4 » [désactivé] @ 338,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Minha música » @ 60,182
+onglet (quatre carrés) « Ritmo » @ 60,247
+onglet (touches de piano) « Teclado » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,377
+onglet (trois points reliés) « Compartilhar » @ 60,442
+bouton « Synth » ⋮ @ 204,183
+icône ♪ « Som » @ 339,183
+bouton + «  Faixa » @ 482,183
+texte « Mudar a escala não move as notas já colocadas. » @ 377,241
+bouton « i–v–VI–iv » @ 382,303
+bouton « VI–iv–i–v » @ 532,303
+bouton « iv–v–i–i » @ 675,303
+bouton « i–VI–III–VII » [sélectionné] @ 825,303
+bouton « i–iv–v–i » @ 975,303
+bouton « ? » @ 281,303
+texte « Progressão » @ 208,303
+texte « Acordes » @ 343,387
+texte « Linha de baixo » @ 507,387
+texte « Arpejo » @ 661,387
+texte « Criar » @ 179,387
+texte « Substitui as notas da faixa escolhida (Desfazer as traz de volta). Uma faixa por função: baixo, acordes, arpejo. » @ 658,448
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

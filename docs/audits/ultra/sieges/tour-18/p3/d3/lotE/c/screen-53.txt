@@ -1,0 +1,50 @@
+Écran 53 (540x1170)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+bouton « Simple » @ 320,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 495,114
+bouton « Synthé » @ 69,186
+bouton « Ma mélodie » ⋮ @ 238,186
+icône ♪ « Son » @ 400,186
+bouton «  Piste » + [coupé] @ 489,186
+image → @ 529,187
+icône « Partie : A » ▾ @ 82,264
+texte « Boucle » [coupé] @ 73,309
+texte « − » [coupé] @ 157,317
+icône « 4 mes. » ▾ [coupé] @ 256,317
+texte « + » [coupé] @ 354,317
+texte «   Note » [coupé] @ 434,309
+bouton « 1/16 » [coupé] @ 484,314
+texte « En rythme 50 % » [coupé] @ 456,385
+bouton « Accords » @ 109,385
+bouton « Basse en fantôme » @ 296,385
+texte « mes. » @ 69,442
+bouton « 1 » [coupé] @ 146,446
+bouton « 2 » [coupé] @ 247,446
+bouton « 3 » [coupé] @ 348,446
+bouton « 4 » [coupé] @ 449,446
+bouton (boussole) « Guide  · Ajoute une basse 23 % » ⌄ [état « ouvert »] @ 270,498
+texte « Le mot : Basse L'instrument le plus grave après le kick : il joue les notes de base des accords et fait bouger le corps. » @ 306,607
+icône ▶ @ 78,608
+bouton « Plus tard » @ 106,726
+bouton « Sauter » @ 231,726
+bouton « En savoir plus » @ 383,726
+bouton « Ne plus proposer » @ 148,801
+texte « ↓ La suite » @ 134,888
+texte « ↓ La carte » @ 405,888
+icône ↶ « Annuler » @ 61,954
+image ↷ @ 159,944
+bouton ▶ « le morceau » @ 264,954
+texte « 120 Tempo » @ 375,954
+icône ⋮ « Plus » @ 479,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

@@ -1,0 +1,16 @@
+Écran 64 (540x1170)
+texte « Le parole della musica » @ 275,30
+icône ← @ 42,48
+texte « Tocca ▶ per sentire ogni parola. » @ 271,72
+champ (loupe) « Cerca una parola (reverb, drop…) » contenu «  » @ 270,169
+texte « Parte » @ 80,304
+bouton ▶ @ 459,320
+texte « Un pezzo di brano che gira in loop (spesso 4 o 8 battute). Il brano concatena le parti: una parte, poi un'altra. » @ 222,435
+texte « Intro » @ 75,621
+bouton ▶ @ 459,637
+texte « L'inizio del brano, più leggero: pochi strumenti, per far venire voglia del resto. » @ 222,732
+texte « Strofa » @ 86,897
+bouton ▶ @ 459,913
+texte « La parte che racconta: batteria e basso fanno il groove, si tengono le forze per il ritornello. » @ 222,1008
+texte « Ritornello » [coupé] @ 111,1160
+bouton ▶ [coupé] @ 459,1160

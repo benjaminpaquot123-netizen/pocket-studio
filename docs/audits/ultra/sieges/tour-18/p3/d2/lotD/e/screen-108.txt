@@ -1,0 +1,8 @@
+Écran 108 (616x1371)
+texte « È pronto » @ 108,540
+texte « Il-mio-brano-20261224-060558.m4a, una copia è anche in Music › BenStudio. » @ 308,618
+texte « −15,2 LUFS integrati · picco −2,2 dBTP » @ 211,667
+texte « M4A, 48 kHz, 256 kb/s · 41 s » @ 166,700
+texte « Obiettivo: nessuno (Volume obiettivo disattivato) » @ 257,733
+texte « Vedi i miei file » @ 390,819
+texte « OK » @ 536,819

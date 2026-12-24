@@ -1,0 +1,48 @@
+Écran 98 (616x1371)
+icône (dossier ouvert) ✓ « Pop Guardado » @ 197,42
+texte « Pro » @ 422,42
+icône ● @ 494,42
+bouton ▶ « esta parte » @ 568,42
+bouton « 116  BPM » @ 73,114
+icône « Pre-estribillo 2 comp. 17/108 » ▾ @ 248,114
+bouton (flèches en boucle) « Bucle » [état « desactivado »] @ 464,114
+bouton « ? » @ 571,114
+image (courbe) @ 0,0
+bouton « M4A · para compartir » [coupé, sélectionné] @ 175,162
+bouton « WAV · calidad máx. » [coupé] @ 440,162
+texte « Unas diez veces más ligero, lo leen todos los dispositivos: para compartir. » @ 308,231
+texte « Volumen objetivo » @ 127,292
+bouton « ? » @ 234,291
+bouton « Streaming · −14 LUFS » [sélectionné] @ 176,355
+bouton « Club · −8 LUFS » @ 419,355
+bouton « Auto (Pop) · −9 LUFS » @ 173,436
+bouton « Desactivado » @ 402,436
+texte « −14 LUFS en todo el tema: el volumen al que Spotify y YouTube llevan todas las canciones. » @ 308,505
+texte « Fundido final » @ 106,559
+bouton « Ninguno » @ 110,622
+bouton « Corto (3 s) » [sélectionné] @ 267,622
+bouton « Largo (8 s) » @ 435,622
+bouton « Avanzado Pista por pista · M4A · 48 kHz · 256 kb/s » ⌄ @ 308,707
+bouton « Crear el archivo del tema » @ 308,793
+texte « Guardado en Música › BenStudio: Pop-canción-20261224-051448.m4a » @ 308,868
+texte « Listo, pero más suave que el objetivo (−1,4 LU) » @ 282,922
+texte « Duración: 3 min 43 s » @ 136,953
+texte « Nivel: más suave que el objetivo · Auto (estilo) » @ 251,983
+texte « Pico: bajo el límite, sin saturación » @ 194,1013
+texte « M4A, 48 kHz, 256 kb/s » [coupé] @ 146,1038
+bouton (boussole) « Guía  · Cambia un sonido 38 % » ⌃ [état « plegado »] @ 308,1083
+icône (dossier ouvert) « Canciones » @ 51,1155
+icône ↶ « Deshacer » @ 156,1155
+icône ↷ « Rehacer » [désactivé] @ 250,1155
+bouton ▶ « la canción » @ 348,1155
+texte « 116 Tempo » @ 452,1155
+icône (trois points reliés) « Compartir » @ 555,1155
+onglet (ligne brisée et points) « Estructura » @ 56,1251
+onglet (touches de piano) « Sonidos » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Más » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

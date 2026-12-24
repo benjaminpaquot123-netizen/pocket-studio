@@ -1,0 +1,18 @@
+Écran 74 (616x1371)
+icône ← @ 54,48
+texte « Lagu baru » @ 344,48
+image ♪ @ 81,159
+texte « Satu gaya, satu sentuhan » @ 343,144
+texte « Sentuh satu gaya: lagu utuh, siap didengar. » @ 354,180
+bouton « Techno » @ 104,246
+bouton « House » @ 236,246
+bouton « Trap » @ 353,246
+bouton « Pop » @ 457,246
+bouton « Lo-fi hip-hop » @ 134,330
+bouton « Dubstep » @ 305,330
+bouton (éclair) « Buatkan aku lagu Pilih gaya: aplikasi membuat lagunya, Panduan membantumu menyelesaikannya. » → @ 308,492
+texte « Nama lagu: nama gayanya, atau “Proyekku 1”  ✎ » @ 308,642
+bouton (chapeau de diplômé) « Aku belajar Kamu membuat seluruh lagu sendiri, langkah demi langkah: aku menjelaskan dan memeriksa. » → @ 308,792
+bouton (crayon) « Aku mulai dari nol Belum ada not: drum dan synth menunggu not darimu. » → @ 308,969
+texte « Gaya lagu kosong: Tanpa gaya ▾ » @ 214,1092
+bouton « Cara lain untuk memulai Semua gaya · Beat awal · Demo · Remix · Impor lagu » ⌄ @ 308,1177

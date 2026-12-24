@@ -1,0 +1,4 @@
+Écran 100 (588x1278)
+texte « Brano usato » @ 139,528
+texte « “Ma chanson préférée” suona in “Prova banca”, “Ma chanson préférée”, “Remix”. Prima toglilo da quel brano (“Togli dal brano”) per poterlo eliminare. » @ 294,621
+texte « OK » @ 508,738

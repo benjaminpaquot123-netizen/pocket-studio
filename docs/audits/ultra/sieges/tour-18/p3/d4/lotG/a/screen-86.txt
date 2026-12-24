@@ -1,0 +1,96 @@
+Écran 86 (1920x1200)
+icône (dossier ouvert) ✓ « İlk ritmim » @ 651,42
+bouton « Pro » @ 1331,42
+bouton « A » ▾ @ 1409,42
+icône ↶ @ 1485,42
+icône ↷ [désactivé] @ 1557,42
+icône ● @ 1629,42
+bouton ▶ « bu bölüm » @ 1710,42
+bouton ▶ « şarkı » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 83,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Yapı » @ 60,216
+onglet (touches de piano) « Sesler » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,408
+onglet (neuf points) « Live » @ 60,504
+onglet ⋮ « Diğer » @ 60,600
+onglet « Davul 16 pad » @ 200,201
+onglet « Acid 303 Asit döngü » @ 372,201
+onglet « Vokal Mikrofon » @ 558,201
+onglet « Remix Ayrıştır » @ 723,201
+bouton « Kare lead Yumuşak kare » @ 916,201
+bouton « Bas Yuvarlak » ⋮ @ 1131,201
+icône ♪ « Ses » @ 1292,202
+bouton « Efektler » @ 1447,202
+bouton + «  Kanal » @ 1638,202
+bouton « Klavye » [sélectionné] @ 202,289
+bouton « Notalar » @ 356,289
+icône (poubelle et traits) «  Temizle » @ 529,289
+bouton « 3 oktav » [sélectionné] @ 702,289
+bouton « 1 oktav » @ 858,289
+bouton « Gam » @ 995,289
+bouton « Akorlar » @ 1342,289
+bouton « Akor pad'leri » @ 1537,289
+icône − @ 1694,289
+icône + @ 1872,289
+texte « Oktav 3 » @ 1783,289
+texte « Bend » @ 171,370
+curseur [état « 0,0 yarım ton », à 50 %, poignée @ 544,370] @ 544,370
+texte « Mod. » @ 917,370
+curseur [état « %0 », à 0 %, poignée @ 971,370] @ 1290,370
+bouton « Sustain » @ 1700,370
+bouton « Arpej » @ 1846,370
+texte « Kanalın sesi (tüm notaları için aynı) » @ 346,445
+titre « ENSTRÜMAN » @ 285,524
+bouton « ? » @ 391,524
+onglet (curseurs) « Synth » [sélectionné] @ 230,588
+onglet (rond relié à des points) « Plaits » @ 386,588
+onglet (barres de son) « Sample » @ 552,588
+onglet (touches de piano) « Gerçek enstrümanlar » @ 825,588
+onglet (notes sur une pile) « Enstrümanlar » @ 1139,588
+titre « ÇALMAYA HAZIR SESLER » @ 341,697
+bouton « Do » @ 162,925
+bouton @ 192,846
+bouton @ 222,925
+bouton @ 251,846
+bouton @ 282,925
+bouton @ 342,925
+bouton @ 371,846
+bouton @ 402,925
+bouton @ 430,846
+bouton @ 462,925
+bouton @ 490,846
+bouton @ 522,925
+bouton « Do » @ 582,925
+bouton @ 610,846
+bouton @ 642,925
+bouton @ 669,846
+bouton @ 702,925
+bouton @ 762,925
+bouton @ 789,846
+bouton @ 822,925
+bouton @ 848,846
+bouton @ 882,925
+bouton @ 908,846
+bouton @ 942,925
+bouton « Do » @ 1002,925
+bouton @ 1028,846
+bouton @ 1062,925
+bouton @ 1087,846
+bouton @ 1122,925
+bouton @ 1182,925
+bouton @ 1207,846
+bouton @ 1242,925
+bouton @ 1266,846
+bouton @ 1302,925
+bouton @ 1326,846
+bouton @ 1359,925
+bouton ● «  Melodimi kaydet » @ 1532,926
+icône (chronomètre) «  1 » @ 1721,926
+icône (horloge et flèche) @ 1814,926
+bouton « ? » @ 1885,926
+texte « ●  REC » @ 1692,1170
+texte « ✎  Not al » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Geri bildirim modu » @ 828,1170

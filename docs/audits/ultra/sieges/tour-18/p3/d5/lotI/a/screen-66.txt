@@ -1,0 +1,75 @@
+Écran 66 (616x1371)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop 2 Tersimpan » @ 160,42
+texte « Pro » @ 347,42
+bouton « A » ▾ @ 422,42
+icône ● @ 497,42
+bouton ▶ « bagian ini » @ 570,42
+bouton « 84  BPM » @ 65,114
+icône « Intro birama 1/68 » ▾ @ 215,114
+bouton (flèches en boucle) « Loop » [état « mati »] @ 468,114
+bouton « ? » @ 571,114
+bouton « Bass 808 1 · Pilihan Lo-fi » [coupé] @ 102,186
+bouton « Piano Grand » ⋮ @ 262,186
+icône ♪ « Suara » @ 402,186
+bouton « Lead terfilter » @ 533,186
+image ← @ 10,187
+image → @ 605,187
+texte « Bagian: A · Intro » @ 101,249
+texte « Lagu sedang diputar: sentuh grid dan bagian ini tetap di bawah jarimu, di-loop. » @ 308,291
+bouton « Keyboard » [sélectionné] @ 91,378
+bouton « Not » @ 217,378
+icône (poubelle et traits) «  Kosongkan » @ 505,378
+bouton ● «  Rekam melodiku » @ 185,471
+icône (chronomètre) «  1 » @ 407,471
+icône (horloge et flèche) [désactivé] @ 503,471
+bouton « ? » @ 576,471
+icône − @ 390,588
+icône + @ 538,588
+texte « Oktaf 4 » @ 464,588
+titre « KEYBOARD » @ 143,588
+bouton « ? » @ 223,588
+bouton « Akor » @ 90,672
+bouton « Pad akor » @ 217,672
+bouton « 2 oktaf » [sélectionné] @ 102,756
+bouton « 1 oktaf » @ 230,756
+bouton « Tangga nada » @ 388,756
+bouton « C » @ 61,916
+dessin « D♭ 4 » [désactivé, état « Di luar tangga nada lagu »] @ 80,872
+bouton @ 99,916
+dessin « E♭ 4 » [désactivé, état « Di luar tangga nada lagu »] @ 118,872
+bouton @ 137,916
+bouton @ 175,916
+dessin « G♭ 4 » [désactivé, état « Di luar tangga nada lagu »] @ 194,872
+bouton @ 213,916
+dessin « A♭ 4 » [désactivé, état « Di luar tangga nada lagu »] @ 232,872
+bouton @ 251,916
+bouton @ 270,872
+dessin « B 4 » [désactivé, état « Di luar tangga nada lagu »] @ 289,916
+bouton « C » @ 327,916
+dessin « D♭ 5 » [désactivé, état « Di luar tangga nada lagu »] @ 346,872
+bouton @ 365,916
+dessin « E♭ 5 » [désactivé, état « Di luar tangga nada lagu »] @ 384,872
+bouton @ 403,916
+bouton @ 441,916
+dessin « G♭ 5 » [désactivé, état « Di luar tangga nada lagu »] @ 460,872
+bouton @ 479,916
+dessin « A♭ 5 » [désactivé, état « Di luar tangga nada lagu »] @ 498,872
+bouton @ 517,916
+bouton @ 536,872
+dessin « B 5 » [désactivé, état « Di luar tangga nada lagu »] @ 555,916
+bouton (boussole) « Panduan  · Kick: suara, pola, di mana ia dimainkan 33 % » ⌃ [état « diciutkan »] @ 308,1083
+icône (dossier ouvert) « Lagu » @ 48,1155
+icône ↶ « Urungkan » @ 152,1155
+icône ↷ « Ulangi » [désactivé] @ 250,1155
+bouton ■ « lagu » @ 348,1155
+texte « 84 Tempo » @ 451,1155
+icône (trois points reliés) « Bagikan » @ 555,1155
+onglet (ligne brisée et points) « Struktur » @ 56,1251
+onglet (touches de piano) « Suara » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Lainnya » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

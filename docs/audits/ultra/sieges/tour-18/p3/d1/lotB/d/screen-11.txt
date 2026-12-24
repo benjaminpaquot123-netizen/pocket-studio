@@ -1,0 +1,69 @@
+Écran 11 (1035x1243)
+icône ← @ 42,41
+bouton ■ @ 240,41
+icône − @ 478,41
+texte « 124 BPM » @ 551,41
+icône + @ 625,41
+texte « ♪ Bucles » @ 881,40
+texte « REC » @ 987,41
+titre « Bloques » @ 141,41
+bouton « Lanzar en 1 compás » @ 165,131
+texte « Toca ● para grabar tu toma. » @ 558,131
+icône − @ 896,131
+icône + @ 987,131
+texte « Casillas » @ 806,131
+texte « 8 » @ 941,131
+bouton « ? » @ 340,131
+texte « Batería » @ 231,206
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 231,261
+texte « Acid 303 » @ 420,206
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 420,261
+texte « Sinte » @ 609,206
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 609,261
+bouton « ? » @ 72,240
+bouton « A » @ 72,347
+dessin @ 231,347
+dessin « Acid 303 · A · vacío » @ 420,347
+dessin @ 609,347
+bouton « B » @ 72,432
+dessin @ 231,432
+dessin « Acid 303 · B · vacío » @ 420,432
+dessin @ 609,432
+bouton « C » @ 72,517
+dessin @ 231,517
+dessin « Acid 303 · C · vacío » @ 420,517
+dessin @ 609,517
+bouton « D » @ 72,602
+dessin @ 231,602
+dessin « Acid 303 · D · vacío » @ 420,602
+dessin @ 609,602
+bouton « E » @ 72,687
+dessin @ 231,687
+dessin « Acid 303 · E · vacío » @ 420,687
+dessin @ 609,687
+bouton « F » @ 72,772
+dessin @ 231,772
+dessin « Acid 303 · F · vacío » @ 420,772
+dessin @ 609,772
+bouton « G » @ 72,857
+dessin @ 231,857
+dessin « Acid 303 · G · vacío » @ 420,857
+dessin @ 609,857
+bouton « H » @ 72,942
+dessin @ 231,942
+dessin « Acid 303 · H · vacío » @ 420,942
+dessin @ 609,942
+bouton « ■ Todo » @ 72,1025
+bouton « ■ » @ 231,1025
+bouton « ■ » @ 420,1025
+bouton « ■ » @ 609,1025
+icône (quatre carrés) « Bloques » [sélectionné] @ 127,1129
+icône (neuf points) « Pads » @ 340,1129
+icône (étincelles) « Efectos y 303 » @ 552,1129
+icône ♪ « Notas » @ 764,1129
+icône (quatre coins rentrés) @ 906,1129
+icône ⌃ @ 978,1129
+texte « ●  REC » @ 803,1213
+texte « ✎  Anotar » @ 901,1213
+texte « ⋯ » @ 987,1213
+texte « Modo comentarios » @ 383,1213

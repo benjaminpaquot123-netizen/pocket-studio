@@ -1,0 +1,43 @@
+Écran 90 (1035x1243)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 394,42
+bouton « Simple » @ 830,42
+icône ● @ 918,42
+bouton ▶ « this part » @ 990,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 990,114
+titre « THE SONG » @ 140,207
+bouton « ? » @ 217,207
+titre « MY TRACKS » @ 635,204
+texte « Tap a track's name to change its sound; ▶ to hear it alone. » [coupé] @ 771,234
+bouton (boussole) « Guide  · Lay down a beat 14 % » ⌄ [état « open »] @ 517,271
+icône ▶ [coupé] @ 78,336
+texte « The word: Kick The bass drum: the low “boom” that marks the beats. In house and techno it hits on every beat. » [coupé] @ 553,336
+icône « Where we are 13 to decide » ⌃ @ 517,435
+texte « Mon projet 1 · 0:02 · 2 tracks · step 3/15: Lay down a beat » @ 291,508
+texte « Let's start with: Lay down a beat. » @ 197,543
+texte « Done: the sounds. » @ 122,579
+texte « Left: the start, the arrangement, the levels, the sharing. Shall we go on? » @ 385,615
+texte « THE PLAN » @ 67,672
+icône « 1/5 Getting started » ⌄ @ 517,726
+icône « ✓ Sounds and patterns » ⌃ @ 517,801
+texte « ✓ The bass · already in place » [coupé] @ 517,848
+texte « ↓ More below » @ 258,886
+texte « ↓ The card » @ 776,886
+texte « Later » @ 62,952
+texte « Skip » @ 157,952
+bouton « Learn more » @ 284,952
+bouton « Don't suggest again » @ 491,952
+icône ↶ « Undo » @ 147,1027
+image ↷ @ 329,1017
+bouton ▶ « the song » @ 512,1027
+texte « 120 Tempo » @ 700,1027
+icône ⋮ « More » @ 889,1027
+onglet (lignes et note) « My song » [sélectionné] @ 99,1123
+onglet (quatre carrés) « Rhythm » @ 309,1123
+onglet (touches de piano) « Keyboard » @ 518,1123
+onglet (curseurs) « Mix » @ 727,1123
+onglet (trois points reliés) « Share » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

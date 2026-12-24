@@ -1,0 +1,19 @@
+Écran 19 (540x1170)
+dessin @ 270,36
+texte « Ficha: Bajo » @ 121,96
+texte « Sonido, cuándo, qué efectos, cuántas veces, en otro sitio: todo sobre esta pista. » @ 207,174
+texte « Cerrar » @ 453,150
+titre « SONIDO » @ 123,288
+bouton ■ « Detener » [sélectionné] @ 393,354
+texte « Bajo que habla » @ 165,354
+bouton « Cambiar el sonido » @ 207,438
+bouton « Capas (1/4 sonidos) » @ 219,519
+titre « CUÁNDO » @ 129,639
+texte « Suena en 50 partes de 50. » @ 224,689
+bouton « 1 Intro 2 » [allumé, sélectionné] @ 90,765
+bouton « 2 Intro 3 » [allumé, sélectionné] @ 180,765
+bouton « 3 Intro » [allumé, sélectionné] @ 270,765
+bouton « 4 Subida » [allumé, sélectionné] @ 360,765
+bouton « 5 Subida 2 » [allumé, sélectionné] @ 450,765
+texte « → 45 más » @ 430,838
+texte « El estilo recomienda: La estrella: un bajo gordo que gruñe, como en el dubstep. Golpea con el kick, se calla antes de la caja para dejar responder al hoover y luego se desliza hacia el agudo. Una pista “Sub” lo dobla una octava más abajo: el grave que se siente en el estómago. » @ 270,1012

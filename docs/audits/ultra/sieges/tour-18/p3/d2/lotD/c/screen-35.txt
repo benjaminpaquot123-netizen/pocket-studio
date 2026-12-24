@@ -1,0 +1,5 @@
+Écran 35 (588x1278)
+texte « Eén stuk » @ 102,684
+texte « Zinnen » @ 102,756
+texte « Aanslagen » @ 102,828
+texte « Maten » @ 102,900

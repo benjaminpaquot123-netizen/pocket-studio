@@ -1,0 +1,14 @@
+Écran 6 (588x1278)
+icône ← @ 54,48
+texte « Nouveau morceau » @ 330,48
+image ♪ @ 0,0
+bouton (disque) « House 9 styles » ⌄ [coupé, état « fermé »] @ 294,131
+bouton (enceinte) « Bass music 7 styles » ⌃ [état « ouvert »] @ 294,220
+bouton (étincelles) « Drum & bass 174 BPM · 5 min Une batterie très rapide qui roule, sur une basse énorme qui gronde : la musique des clubs londoniens, à 174 BPM.  Créer le morceau » @ 294,395
+icône (curseurs) « Régler avant de créer » @ 185,478
+bouton (étincelles) « Jump up DnB 174 BPM · 5 min La drum & bass des gros dancefloors : une basse grasse qui grogne comme en dubstep, sur une batterie rapide à 174 BPM.  Créer le morceau » @ 294,650
+icône (curseurs) « Régler avant de créer » @ 185,733
+bouton (étincelles) « Dubstep 140 BPM · 5 min Une basse qui fait « wob wob » sur un rythme lourd qui semble joué au ralenti : le dubstep d'origine, né à Londres vers 2005, plus sombre et plus lent que celui de Skrillex.  Créer le morceau » @ 294,919
+icône (curseurs) « Régler avant de créer » @ 185,1015
+bouton (étincelles) « Liquid DnB 174 BPM · 5 min La drum & bass douce et chaleureuse : le même rythme rapide, mais avec des accords jazzy au piano électrique et une basse ronde.  Créer le morceau » [coupé] @ 294,1118
+bouton « ↓ La suite » @ 469,1212

@@ -1,0 +1,20 @@
+Écran 5 (1920x1200)
+texte « Faça uma música pra mim » @ 649,35
+icône ✕ @ 1458,48
+texte « Etapa 1: escolha um estilo » @ 561,69
+bouton « Trocar » @ 814,120
+texte « Esta música ficará no modo Pro. » @ 591,120
+texte « Escolha um estilo: eu preparo a bateria e depois as partes da música. Você pode mudar tudo depois. Toque num card para ler a descrição, ▶ para ouvir. » @ 960,195
+bouton (éclair) « Techno 10 estilos » ⌃ [état « aberto »] @ 960,285
+bouton ✓ « Techno 132 BPM O techno das baladas de Berlim: um kick pesado em cada tempo, um baixo rolando entre as batidas, loops hipnóticos. Para referência: Amelie Lens – Hypnotized (2019) » @ 960,414
+icône ▶ @ 477,384
+bouton ✓ « Techno de Detroit Techno · 126 BPM O primeiro techno de todos, nascido em Detroit: cordas melancólicas e funkeadas sobre uma bateria eletrônica que rola. Para referência: Rhythim Is Rhythim – Strings of Life (1987) » @ 960,576
+icône ▶ @ 477,546
+bouton ✓ « Acid techno Techno · 138 BPM O acid techno: uma linha que guincha e se contorce (a famosa TB-303 da Roland) roda em loop sobre um kick 909 que soca. Para referência: Josh Wink – Higher State of Consciousness (1995) » @ 960,738
+icône ▶ @ 477,708
+bouton ✓ « Hard techno Techno · 150 BPM O techno das festas de hoje, mais rápido e mais pesado: um kick saturado seguido de um rumble, e sirenes de rave. Para referência: Sara Landry & Alt8 – Heaven (2024) » @ 960,900
+icône ▶ @ 477,870
+bouton ✓ « Techno industrial Techno · 136 BPM O techno mais sombrio: ruídos de metal e de máquinas, como uma fábrica, sobre um kick saturado que ronca. Para referência: I Hate Models – Daydream (2016) » @ 960,1062
+icône ▶ @ 477,1032
+bouton ✓ « Techno retrô Techno · 128 BPM As raves belgas e holandesas de 1991: um synth enorme que berra (o “hoover”) roda em loop sobre uma 909 seca. Para referência: T99 – Anasthasia (1991) » [coupé] @ 960,1174
+icône ▶ [coupé] @ 477,1182

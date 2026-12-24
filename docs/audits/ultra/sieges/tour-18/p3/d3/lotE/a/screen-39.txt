@@ -1,0 +1,36 @@
+Écran 39 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 200,42
+texte « 간단 » @ 427,42
+icône ● @ 499,42
+bouton ▶ « 이 파트 » @ 571,42
+bouton « 120  템포 » @ 69,114
+bouton « ? » @ 571,114
+icône ← « 뒤로  · 더보기 » @ 308,198
+bouton (maison) « 홈 » @ 112,399
+bouton (dossier) « 내 파일 » @ 308,399
+bouton (micro) « 내 목소리 녹음 » @ 504,399
+bouton (notes sur une pile) « 사운드 라이브러리 » @ 112,540
+bouton ★ « 내 라이브러리 » @ 308,540
+bouton (insecte) « 버그 신고 » @ 504,540
+bouton (? dans un rond) « 도움말 » @ 112,681
+bouton (roue dentée) « 설정 » @ 308,681
+bouton (interrupteur) « 프로 모드로 전환 » @ 504,681
+bouton (dossier ouvert) « 내 프로젝트 » @ 112,822
+bouton (disque) « 리믹스 » @ 308,822
+bouton (neuf points) « Live: 실시간 연주 » @ 504,822
+bouton (liste cochée) « 테스트 체크리스트 » @ 112,963
+bouton (boussole) « 가이드  · 베이스 더하기 14 % » ⌃ [état « 접힘 »] @ 308,1083
+icône ↶ « 실행 취소 » @ 77,1155
+image ↷ @ 189,1143
+bouton ▶ « 곡 » @ 302,1155
+texte « 120 템포 » @ 421,1155
+icône ⋮ « 더보기 » @ 539,1155
+onglet (lignes et note) « 내 곡 » @ 56,1251
+onglet (quatre carrés) « 리듬 » @ 181,1251
+onglet (touches de piano) « 건반 » @ 307,1251
+onglet (curseurs) « 믹스 » @ 433,1251
+onglet (trois points reliés) « 공유 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

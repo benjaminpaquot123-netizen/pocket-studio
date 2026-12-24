@@ -1,0 +1,21 @@
+Écran 82 (540x1170)
+icône (maison) «  Accueil » @ 95,54
+texte « Mes projets » @ 347,54
+bouton (étincelles) «   Fais-moi un morceau » @ 270,147
+bouton + «   Nouveau morceau : style, démo ou vide » @ 270,246
+bouton (boîte, flèche vers le haut) « Importer un morceau (.zip) » › @ 270,345
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 248,453
+bouton « ? » @ 500,453
+texte « « Remix 2 » est dans la corbeille (30 jours). » @ 176,555
+texte « Annuler » @ 376,555
+texte « OK » @ 478,555
+texte « « Synthwave » est ouvert maintenant. » @ 207,604
+bouton « Synthwave OUVERT à l'instant · 105 BPM · 84 mes. · 3:12 · remix » @ 270,730
+icône ⋮ @ 486,731
+icône (trois points reliés) « Partager mon morceau » @ 196,762
+bouton « Ma chanson préférée il y a 1 min · 120 BPM · 20 mes. · 0:40 · remix » @ 270,876
+icône ⋮ @ 486,876
+bouton « Remix il y a 2 min · 120 BPM · 20 mes. · 0:40 · remix » @ 270,990
+icône ⋮ @ 486,990
+texte « ▸ Corbeille (2) gardés 30 jours » @ 142,1093
+icône (poubelle et traits) « Vider la corbeille » @ 394,1094

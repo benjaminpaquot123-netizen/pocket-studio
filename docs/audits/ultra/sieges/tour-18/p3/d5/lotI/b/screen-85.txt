@@ -1,0 +1,49 @@
+Écran 85 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A en boucle mesure 1/1 » [désactivé] @ 286,114
+bouton « ? » @ 571,114
+bouton « ■ Arrêter » [sélectionné] @ 404,192
+texte « Mix » @ 48,193
+texte «  · Mon projet 1 » @ 148,193
+bouton « ? » @ 239,192
+bouton « ? » @ 545,192
+bouton « ↺ Tout remettre à normal » @ 172,273
+texte « À toi : monte ce qui doit s'entendre, baisse ce qui gêne. Touche ▶ pour écouter une piste seule. » @ 311,363
+texte « Batterie » @ 75,456
+curseur [état « Normal », à 80 %, poignée @ 75,550] @ 75,633
+texte « Normal » @ 75,790
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 49,849
+bouton ▶ @ 100,840
+texte « Acid 303 » @ 198,456
+curseur [état « Normal », à 80 %, poignée @ 198,550] @ 198,633
+texte « Normal » @ 198,790
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 172,849
+bouton ▶ @ 223,840
+texte « Lead » @ 321,456
+curseur [état « Normal », à 80 %, poignée @ 321,550] @ 321,633
+texte « Normal » @ 321,790
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 295,849
+bouton ▶ @ 346,840
+texte « Sortie » @ 456,456
+curseur [état « −6 », à 60 %, poignée @ 456,605] @ 456,633
+texte « Bien » @ 456,810
+texte « Aucun conseil pour l'instant : règle à l'oreille. » @ 254,945
+bouton (boussole) « Guide  · Pose un rythme 9 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » @ 74,1155
+image ↷ @ 184,1145
+bouton ■ « le morceau » @ 302,1155
+texte « 120 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » [sélectionné] @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

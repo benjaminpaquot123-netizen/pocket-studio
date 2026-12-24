@@ -1,0 +1,9 @@
+Écran 110 (588x1278)
+dessin @ 294,639
+dessin @ 294,693
+texte « Prêt à partager ? » @ 235,762
+icône ✕ @ 522,797
+bouton « ↓ La suite » @ 145,833
+texte « Sauvegardé dans Musique › BenStudio : ⁨UK-Garage-morceau-streaming-20261224-052909.m4a⁩ » @ 294,994
+champ « Nom » contenu « UK Garage » @ 294,1192
+icône ✕ @ 522,1204

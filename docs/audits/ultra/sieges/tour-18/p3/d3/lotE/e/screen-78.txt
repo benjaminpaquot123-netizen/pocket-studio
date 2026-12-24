@@ -1,0 +1,12 @@
+Écran 78 (1035x1243)
+dessin @ 518,575
+texte « Van bass » @ 470,647
+texte « Close » @ 926,647
+texte « Volume » @ 504,716
+texte « +1 » @ 960,716
+curseur [état « +1 », à 86 %, poignée @ 849,785] @ 518,785
+bouton ▶ « Hear alone » @ 163,877
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 312,876
+icône (barres de son) «   Change the sound » @ 518,968
+icône (crayon) «   Rename » @ 518,1055
+icône (poubelle) «   Delete the track (can be undone) » @ 518,1171

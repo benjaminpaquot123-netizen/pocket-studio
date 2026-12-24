@@ -1,0 +1,1 @@
+lang=zh-CN device=phone411 font=200 mode=pro

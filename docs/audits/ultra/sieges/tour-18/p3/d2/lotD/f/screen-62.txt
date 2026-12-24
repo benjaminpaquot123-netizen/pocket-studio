@@ -1,0 +1,26 @@
+Écran 62 (616x1371)
+dessin @ 308,124
+texte « Pronto a condividere? » @ 203,181
+icône ✕ @ 550,202
+bouton « ↓ Più in basso » @ 124,226
+champ « Nome » contenu « Notte in hotel » @ 308,311
+icône ✕ @ 550,318
+texte « 45 passaggi · 13 parti diverse » @ 253,408
+texte « 5:58 » @ 66,418
+bouton ▶ «  Ascolta » @ 494,449
+texte « Volume: −14,0, come la musica in streaming (−14 LUFS, il livello di Spotify e YouTube) » @ 210,478
+bouton « Streaming » [sélectionné] @ 282,573
+bouton « Club » @ 416,573
+texte « Volume obiettivo » @ 113,573
+bouton « Auto (stile) » @ 111,654
+bouton « Disattivato » @ 281,654
+bouton « ? » @ 391,654
+texte (rond coché) « Tutto pronto: nessun solo dimenticato, nessuna traccia muta. » @ 308,738
+bouton (clap de cinéma) «   Video per i social · 30 s » @ 308,822
+bouton (notes sur une pile) « Altri file Traccia per traccia, MIDI, FLAC… (passa alla modalità Pro) » › @ 286,927
+bouton « ? » @ 564,927
+bouton « M4A · per condividere » [sélectionné] @ 167,1050
+bouton « WAV · qualità massima » @ 172,1131
+bouton (trois points reliés) «   Condividi » @ 308,1227
+bouton (dossier) « I miei file Ritrova e condividi: M4A, WAV, video, .zip » › @ 286,1329
+bouton « ? » @ 564,1329

@@ -1,0 +1,47 @@
+Écran 18 (540x1170)
+icône (dossier ouvert) ✓ « Deep house 저장됨 » @ 162,42
+texte « 간단 » @ 351,42
+icône ● @ 423,42
+bouton ▶ « 이 파트 » @ 495,42
+bouton « 120  템포 » @ 69,114
+icône « 드롭 39/96마디 » ▾ @ 211,114
+bouton « ? » @ 495,114
+texte « 직접 해 보세요: 들려야 할 소리는 올리고, 방해되는 소리는 내리세요. ▶를 누르면 트랙 하나만 들을 수 있어요. » [coupé] @ 273,154
+bouton « 드럼 ▸ » [état « 닫힘 »] @ 84,228
+curseur [état « 보통 », à 80 %, poignée @ 84,323] @ 84,406
+texte « 보통 » @ 84,566
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 55,631
+bouton ▶ @ 109,619
+bouton › « 소리 보기 » [état « 닫힘 »] @ 84,716
+texte « Acid 303 » @ 216,228
+curseur [état « 보통 », à 80 %, poignée @ 216,323] @ 216,406
+texte « 보통 » @ 216,566
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 190,631
+bouton ▶ @ 241,619
+texte « 베이스 » @ 339,228
+curseur [état « 보통 », à 80 %, poignée @ 339,323] @ 339,406
+texte « 보통 » @ 339,566
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 313,631
+bouton ▶ @ 364,619
+texte « 스탭 » [coupé] @ 459,228
+curseur [coupé, état « 보통 », à 80 %, poignée @ 444,323] @ 444,406
+texte « 보통 » [coupé] @ 459,566
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 436,631
+bouton ▶ [coupé] @ 469,619
+bouton › @ 498,473
+texte « 지금은 조언이 없어요: 귀를 믿으세요. » @ 193,803
+bouton (boussole) « 가이드  · 멜로디 녹음 27 % » ⌃ [état « 접힘 »] @ 270,882
+icône ↶ « 실행 취소 » @ 64,954
+image ↷ @ 164,942
+bouton ■ « 곡 » @ 264,954
+texte « 120 템포 » @ 370,954
+icône ⋮ « 더보기 » @ 476,954
+onglet (lignes et note) « 내 곡 » @ 49,1050
+onglet (quatre carrés) « 리듬 » @ 160,1050
+onglet (touches de piano) « 건반 » @ 271,1050
+onglet (curseurs) « 믹스 » [sélectionné] @ 381,1050
+onglet (trois points reliés) « 공유 » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  메모 » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « 피드백 모드 » @ 138,1140

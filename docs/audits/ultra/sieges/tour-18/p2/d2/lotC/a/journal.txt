@@ -1,0 +1,653 @@
+#0 SIEGE lang=nl device=foldable font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.2 simule_s=2.4 jvm_s=19.2 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE cec4c5fb86 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 518 495
+#1 DOIGT launch_new « Nieuw nummer »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE 866506e996 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 517 786
+#2 DOIGT start_empty « Ik begin vanaf nul »
+#3 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 3f4d5147bc | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 517 1117
+#3 DOIGT mode_card_pro « Pro »
+#4 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 16f51fa7d6 | project=p-11ac830e no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 73 114
+#4 DOIGT top_tempo « Tempo: 120 BPM »
+#5 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE cec95b3e97 | project=p-11ac830e no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT OVERLAP « Tempo » over the touchable « Paneel sluiten » (73 x 28 dp)
+#5 LAYOUT OVERLAP « ? » over the touchable « Paneel sluiten » (7 x 15 dp)
+#5 LAYOUT OVERLAP « Sluiten » over the touchable « Paneel sluiten » (48 x 20 dp)
+#5 LAYOUT OVERLAP « 120 » over the touchable « Paneel sluiten » (86 x 53 dp)
+#5 LAYOUT OVERLAP «  BPM » over the touchable « Paneel sluiten » (39 x 24 dp)
+#5 LAYOUT OVERLAP « Tussen 40 en 300 » over the touchable « Paneel sluiten » (120 x 20 dp)
+#5 LAYOUT OVERLAP « 70 » over the touchable « Paneel sluiten » (21 x 19 dp)
+#5 LAYOUT OVERLAP « 90 » over the touchable « Paneel sluiten » (21 x 19 dp)
+#5 LAYOUT OVERLAP « 120 » over the touchable « Paneel sluiten » (32 x 19 dp)
+#5 LAYOUT OVERLAP « 140 » over the touchable « Paneel sluiten » (32 x 19 dp)
+#5 LAYOUT OVERLAP « 174 » over the touchable « Paneel sluiten » (32 x 19 dp)
+#5 LAYOUT OVERLAP « ½ » over the touchable « Paneel sluiten » (14 x 24 dp)
+#5 LAYOUT OVERLAP « ×2 » over the touchable « Paneel sluiten » (21 x 24 dp)
+#5 LAYOUT OVERLAP « 1 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#5 LAYOUT OVERLAP « 2 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#5 LAYOUT OVERLAP « 3 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#5 LAYOUT OVERLAP « 4 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#5 LAYOUT OVERLAP « 5 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#5 LAYOUT OVERLAP « 6 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#5 LAYOUT OVERLAP « 7 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#5 LAYOUT OVERLAP « 8 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#5 LAYOUT OVERLAP « 9 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#5 LAYOUT OVERLAP « 0 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#5 LAYOUT OVERLAP « OK » over the touchable « Paneel sluiten » (33 x 27 dp)
+#5 LAYOUT OVERLAP « Tik in de maat » over the touchable « Paneel sluiten » (108 x 24 dp)
+#5 LAYOUT OVERLAP « Tik hier op elke tel: het tempo volgt. » over the touchable « Paneel sluiten » (215 x 18 dp)
+#5 > tape 518 1177 8 556
+#5 DOIGT tempo_tap « Tik in de maat »
+#6 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 425b59e639 | project=p-11ac830e no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT OVERLAP « 300 » over the touchable « Paneel sluiten » (86 x 53 dp)
+#6 > tape 518 1177 8 700
+#6 DOIGT tempo_tap « Tik in de maat »
+#7 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 425b59e639 | project=p-11ac830e no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 518 1177
+#7 DOIGT tempo_tap « Tik in de maat »
+#8 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 425b59e639 | project=p-11ac830e no tuto
+#8 SON Son : rien ne joue.
+#8 RIEN NE CHANGE (3 écrans identiques)
+#8 > touche 518 1177
+#8 DOIGT tempo_tap « Tik in de maat »
+#9 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE d8c7465e4e | project=p-11ac830e no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT OVERLAP « 85 » over the touchable « Paneel sluiten » (57 x 53 dp)
+#9 > touche 675 724
+#9 DOIGT tempo_double « Dubbel tempo »
+#10 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 7160b1fba7 | project=p-11ac830e no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « 170 » over the touchable « Paneel sluiten » (86 x 53 dp)
+#10 > touche 591 724
+#10 DOIGT tempo_half « Half tempo »
+#11 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE d8c7465e4e | project=p-11ac830e no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 211 817
+#11 DOIGT tempo_key_1 « 1 »
+#12 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 94d06dfc4f | project=p-11ac830e no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT OVERLAP « 1 » over the touchable « Paneel sluiten » (29 x 53 dp)
+#12 > touche 518 1078
+#12 DOIGT tempo_key_0 « 0 »
+#13 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 7e1604db8c | project=p-11ac830e no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « 10 » over the touchable « Paneel sluiten » (57 x 53 dp)
+#13 > touche 518 991
+#13 DOIGT tempo_key_8 « 8 »
+#14 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE d44c119923 | project=p-11ac830e no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « 108 » over the touchable « Paneel sluiten » (86 x 53 dp)
+#14 > touche 825 1078
+#14 DOIGT tempo_key_ok « OK »
+#15 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE b47a182a8f | project=p-11ac830e no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 370 838
+#15 DOIGT record_count_in « Aftellen: 1 maat »
+#16 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 4cae1fd5d0 | project=p-11ac830e no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 370 838
+#16 DOIGT record_count_in « Aftellen: 2 maten »
+#17 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE fccc23bb40 | project=p-11ac830e no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 370 838
+#17 DOIGT record_count_in « Aftellen: geen »
+#18 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE b47a182a8f | project=p-11ac830e no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 918 42
+#18 DOIGT top_record
+#19 ROUTE dialogue:record_choice | MODE pro | EMPREINTE a7803414d0 | project=p-11ac830e no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT CONTRAST «   Aftellen: 1 maat » 2.14:1 (needs 4.5:1, 14 sp)
+#19 LAYOUT CONTRAST « Annuleren » 1.37:1 (needs 4.5:1, 14 sp)
+#19 > touche 517 561
+#19 DOIGT record_choice_keys «   Een melodie op de toetsen »
+#20 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e30a5eae38 | project=p-11ac830e no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 LAYOUT OVERLAP « Drums » over « Je hebt 4 maten om je melodie te spelen, daarna begint ze opnieuw. » (43 x 18 dp)
+#20 LAYOUT OVERLAP « Drums » over « Je melodie duurt nu 4 maten. » (43 x 2 dp)
+#20 LAYOUT OVERLAP « 16 pads » over « Je melodie duurt nu 4 maten. » (49 x 16 dp)
+#20 LAYOUT OVERLAP « Zang » over « Je hebt 4 maten om je melodie te spelen, daarna begint ze opnieuw. » (34 x 18 dp)
+#20 LAYOUT OVERLAP « Zang » over « Je melodie duurt nu 4 maten. » (34 x 2 dp)
+#20 LAYOUT OVERLAP « Microfoon » over « Je melodie duurt nu 4 maten. » (63 x 16 dp)
+#20 LAYOUT OVERLAP « Remix » over « Je hebt 4 maten om je melodie te spelen, daarna begint ze opnieuw. » (40 x 18 dp)
+#20 LAYOUT OVERLAP « Synth » over « Je hebt 4 maten om je melodie te spelen, daarna begint ze opnieuw. » (41 x 18 dp)
+#20 LAYOUT OVERLAP «  Spoor » over « Begrepen » (20 x 20 dp)
+#20 LAYOUT OVERLAP « Je hebt 4 maten om je melodie te spelen, daarna begint ze opnieuw. » over the touchable « Klank van Synth wijzigen » (17 x 18 dp)
+#20 LAYOUT OVERLAP « Begrepen » floats over the touchable « Effecten » (9 x 40 dp)
+#20 > touche 76 900
+#20 DOIGT key_60 « C 4 »
+#21 ROUTE synth/tab_Sons | MODE pro | EMPREINTE fe649667f0 | project=p-11ac830e no tuto
+#21 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#21 > touche 212 900
+#21 DOIGT key_64 « E 4 »
+#22 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4dce1ef351 | project=p-11ac830e no tuto
+#22 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#22 > touche 348 900
+#22 DOIGT key_67 « G 4 »
+#23 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c7ebb8de41 | project=p-11ac830e no tuto
+#23 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#23 > touche 416 900
+#23 DOIGT key_69 « A 4 »
+#24 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b2a792d14f | project=p-11ac830e no tuto
+#24 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#24 > touche 348 900
+#24 DOIGT key_67 « G 4 »
+#25 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 60e078b56a | project=p-11ac830e no tuto
+#25 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#25 > touche 76 900
+#25 DOIGT key_60 « C 4 »
+#26 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c974ee0cc7 | project=p-11ac830e no tuto
+#26 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#26 > touche 921 425
+#26 DOIGT record_stop «  Stoppen »
+#27 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a41ebece18 | project=p-11ac830e no tuto
+#27 SON Son : rien ne joue.
+#27 LAYOUT CONTRAST « In de maat zetten » 3.63:1 (needs 4.5:1, 14 sp)
+#27 > touche 518 468
+#27 DOIGT take_in_time « In de maat zetten »
+#28 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 03210e0fb5 | project=p-11ac830e no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « ✓ In de maat zetten » 4.26:1 (needs 4.5:1, 14 sp)
+#28 > touche 176 468
+#28 DOIGT take_keep « Houden »
+#29 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7d5abc7921 | project=p-11ac830e no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 203 324
+#29 DOIGT mode_notes « Noten »
+#30 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b62fe13c6b | project=p-11ac830e no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « − » 4.37:1 (needs 4.5:1, 14 sp)
+#30 LAYOUT CONTRAST « + » 4.37:1 (needs 4.5:1, 14 sp)
+#30 > glisse 960 780 960 300
+#30 DOIGT rien
+#31 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 354de62170 | project=p-11ac830e no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 936 1123
+#31 DOIGT tab_Plus « Meer »
+#32 ROUTE plus/tab_Plus | MODE pro | EMPREINTE a0779b0345 | project=p-11ac830e no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 518 840
+#32 DOIGT tool_Reglages « Instellingen »
+#33 ROUTE settings/tab_Plus | MODE pro | EMPREINTE 781109c4c9 | project=p-11ac830e no tuto
+#33 SON Son : rien ne joue.
+#33 > glisse 771 486 860 486
+#33 DOIGT metronome_level « Volume van de metronoom »
+#34 ROUTE settings/tab_Plus | MODE pro | EMPREINTE 8c75edf42a | project=p-11ac830e no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 721 696
+#34 DOIGT metronome_in_takes « Metronoom tijdens opnames »
+#35 ROUTE settings/tab_Plus | MODE pro | EMPREINTE 0817723d05 | project=p-11ac830e no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 721 696
+#35 DOIGT metronome_in_takes « Metronoom tijdens opnames »
+#36 ROUTE settings/tab_Plus | MODE pro | EMPREINTE 8c75edf42a | project=p-11ac830e no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 309 1123
+#36 DOIGT tab_Sons « Klanken »
+#37 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 2bd6a4c209 | project=p-11ac830e no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 382 186
+#37 DOIGT sons_Remix « Remix »
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE dd80009de7 | project=p-11ac830e no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 101 258
+#38 DOIGT audio_page_0 « Audiosporen »
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE 8bd6ebb4cb | project=p-11ac830e no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 517 721
+#39 DOIGT audio_add «   Audiospoor »
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE a924f2ffa6 | project=p-11ac830e no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 758 753
+#40 DOIGT audio_import_0 « Geluidsbestand »
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE 7b02999657 | project=p-11ac830e no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 258 258
+#41 DOIGT audio_page_1 « Remix »
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE 9fb1bca78f | project=p-11ac830e no tuto
+#42 SON Son : rien ne joue.
+#42 LAYOUT CONTRAST « Remix » 3.95:1 (needs 4.5:1, 14 sp)
+#42 > touche 517 606
+#42 DOIGT remix_pick « Kies een nummer »
+#43 ROUTE dialogue:remix_model_ask | MODE pro | EMPREINTE 11576e5344 | project=p-11ac830e no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 646 762
+#43 DOIGT remix_model_ask_ok « Kies het nummer, download dan het model »
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE 04087538f1 | project=p-11ac830e no tuto
+#44 SON Son : rien ne joue.
+#44 > attends 60
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE cd55ce5f33 | project=p-11ac830e no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 771 561
+#45 DOIGT use_3a02635f77d71cd9a979f25b « Met mijn nummer spelen »
+#46 ROUTE dialogue:song_import | MODE pro | EMPREINTE 87f804ab7f | project=p-11ac830e no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT CONTRAST « Mijn synths en bassen spelen in A mineur » 1.89:1 (needs 4.5:1, 14 sp)
+#46 LAYOUT CONTRAST « Annuleren » 3.68:1 (needs 4.5:1, 14 sp)
+#46 > touche 517 249
+#46 DOIGT import_tempo_song « Mijn project neemt het tempo van Ma chan »
+#47 ROUTE dialogue:song_import | MODE pro | EMPREINTE f3422a5e60 | project=p-11ac830e no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 757 1098
+#47 DOIGT import_go « In mijn project zetten »
+#48 ROUTE tab_Sons | MODE pro | EMPREINTE d2809e1f65 | project=p-11ac830e no tuto
+#48 SON Son : rien ne joue.
+#48 LAYOUT CUT « Ma chanson préférée » ellipsized (« … »)
+#48 LAYOUT CUT « Nummer: Ma chanson préférée » ellipsized (« … »)
+#48 LAYOUT CONTRAST « Nummer: Ma chanson préférée » 3.36:1 (needs 4.5:1, 14 sp)
+#48 LAYOUT CONTRAST « Effecten » 4.24:1 (needs 4.5:1, 14 sp)
+#48 > touche 73 114
+#48 DOIGT top_tempo « Tempo: 120 BPM »
+#49 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE cec95b3e97 | project=p-11ac830e no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 591 724
+#49 DOIGT tempo_half « Half tempo »
+#50 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE a64927a0ec | project=p-11ac830e no tuto
+#50 SON Son : rien ne joue.
+#50 LAYOUT OVERLAP « 60 » over the touchable « Paneel sluiten » (57 x 53 dp)
+#50 > touche 194 488
+#50 DOIGT help_Tempo instellen « Wat is ‘Tempo instellen’? »
+#50 AIDE help_Tempo
+#51 ROUTE dialogue:« Tempo instellen » | MODE pro | EMPREINTE 60c5ae039a | project=p-11ac830e no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 833 720
+#51 DOIGT #6081 « Begrepen »
+#52 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE a64927a0ec | project=p-11ac830e no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 675 724
+#52 DOIGT tempo_double « Dubbel tempo »
+#53 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE cec95b3e97 | project=p-11ac830e no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 919 488
+#53 DOIGT tempo_close « Sluiten »
+#54 ROUTE tab_Sons | MODE pro | EMPREINTE 334135c781 | project=p-11ac830e no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 727 1123
+#54 DOIGT tab_Live « Live »
+#55 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 2f34f25fc5 | project=p-11ac830e no tuto
+#55 SON Son : rien ne joue.
+#55 LAYOUT CONTRAST « Nieuwe versie » 3.34:1 (needs 4.5:1, 13 sp)
+#55 LAYOUT CONTRAST « H » 1.99:1 (needs 3.0:1, 16 sp)
+#55 LAYOUT CONTRAST « Acid 303 » 3.23:1 (needs 4.5:1, 12 sp)
+#55 > touche 993 363
+#55 DOIGT live_rail_Pads « Pads openen »
+#56 ROUTE live_pads_full | MODE pro | EMPREINTE d5281f7b47 | project=p-11ac830e no tuto
+#56 SON Son : rien ne joue.
+#56 LAYOUT OVERLAP « REC » over « Alles stoppen » (24 x 9 dp)
+#56 LAYOUT OVERLAP « REC » over the touchable « Alles stoppen Alles stoppen » (26 x 16 dp)
+#56 LAYOUT OVERLAP « Live-pads » over the touchable « Afspelen » (19 x 24 dp)
+#56 LAYOUT OVERLAP « Alles stoppen » over the touchable « Optreden opnemen » (39 x 20 dp)
+#56 LAYOUT OVERLAP « Kant-en-klare pads voorbereiden… » over the touchable « Afspelen vanaf een deel » (109 x 20 dp)
+#56 LAYOUT OVERLAP « + » over the touchable « Acid 303 · A · leeg » (19 x 24 dp)
+#56 LAYOUT OVERLAP « + » over the touchable « Acid 303 · B · Refrein · leeg » (19 x 5 dp)
+#56 LAYOUT OVERLAP « + » over the touchable « Audio 1 · A · leeg » (19 x 24 dp)
+#56 LAYOUT OVERLAP « + » over the touchable « Audio 1 · B · Refrein · leeg » (19 x 5 dp)
+#56 LAYOUT OVERLAP « + » over the touchable « Acid 303 · D · leeg » (19 x 31 dp)
+#56 LAYOUT OVERLAP « + » over the touchable « Audio 1 · D · leeg » (19 x 31 dp)
+#56 LAYOUT OVERLAP « + » over the touchable « Acid 303 · G · leeg » (19 x 35 dp)
+#56 LAYOUT OVERLAP « + » over the touchable « Audio 1 · G · leeg » (19 x 35 dp)
+#56 LAYOUT OVERLAP « Live-effecten » over the touchable « Spoor stoppen » (81 x 20 dp)
+#56 LAYOUT OVERLAP « Live-effecten » floats over the touchable « Spoor stoppen ■ » (101 x 47 dp)
+#56 LAYOUT CONTRAST « 120 » 1.54:1 (needs 3.0:1, 18 sp)
+#56 LAYOUT CONTRAST « BPM » 1.55:1 (needs 4.5:1, 12 sp)
+#56 > touche 368 310
+#56 DOIGT live_full_pad_0 « Pad 1 · leeg »
+#57 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE fd4b1194b7 | project=p-11ac830e no tuto
+#57 SON Son : rien ne joue.
+#57 LAYOUT OVERLAP « Pad 1: wat zet je erop? » over the touchable « Paneel sluiten » (232 x 28 dp)
+#57 LAYOUT OVERLAP « Mijn bibliotheek » over the touchable « Paneel sluiten » (113 x 20 dp)
+#57 LAYOUT OVERLAP « Geluiden van de app » over the touchable « Paneel sluiten » (143 x 20 dp)
+#57 LAYOUT OVERLAP « Opnemen » over the touchable « Paneel sluiten » (68 x 20 dp)
+#57 > touche 518 1147
+#57 DOIGT live_chooser_keep «  Houden »
+#58 ROUTE live_pads_grid | MODE pro | EMPREINTE a25194a955 | project=p-11ac830e no tuto
+#58 SON Son : rien ne joue.
+#58 LAYOUT OVERLAP « Tik: spelen · lang drukken: wijzigen » over the touchable « Afspelen vanaf een deel » (109 x 20 dp)
+#58 LAYOUT OVERLAP « Toeter » over the touchable « Drums · A · leeg » (23 x 12 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Drums · B · Refrein · leeg » (24 x 18 dp)
+#58 LAYOUT OVERLAP « Laser » over the touchable « Acid 303 · A · leeg » (43 x 12 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Acid 303 · B · Refrein · leeg » (54 x 18 dp)
+#58 LAYOUT OVERLAP « Sirene » over the touchable « Synth · A · klaar » (5 x 12 dp)
+#58 LAYOUT OVERLAP « Sirene » over the touchable « Audio 1 · A · leeg » (40 x 12 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Synth · B · Refrein · leeg » (7 x 18 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Audio 1 · B · Refrein · leeg » (41 x 18 dp)
+#58 LAYOUT OVERLAP « Kreet ‘Go go go!’ » over the touchable « Ma chanson préférée · A · klaar » (91 x 12 dp)
+#58 LAYOUT OVERLAP « Kreet ‘Go go go!’ » over the touchable « Noten openen » (27 x 19 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Ma chanson préférée · B · Refrein · klaa » (53 x 18 dp)
+#58 LAYOUT OVERLAP « Kick » over the touchable « Drums · D · leeg » (15 x 19 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Drums · E · leeg » (24 x 12 dp)
+#58 LAYOUT OVERLAP « Snare » over the touchable « Acid 303 · D · leeg » (46 x 19 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Acid 303 · E · leeg » (54 x 12 dp)
+#58 LAYOUT OVERLAP « Hi-hat » over the touchable « Synth · D · leeg » (4 x 19 dp)
+#58 LAYOUT OVERLAP « Hi-hat » over the touchable « Audio 1 · D · leeg » (39 x 19 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Synth · E · leeg » (7 x 12 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Audio 1 · E · leeg » (41 x 12 dp)
+#58 LAYOUT OVERLAP « Open hi-hat » over the touchable « Ma chanson préférée · D · leeg » (72 x 19 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Ma chanson préférée · E · leeg » (53 x 12 dp)
+#58 LAYOUT OVERLAP « Opbouw » over the touchable « Drums · G · leeg » (31 x 19 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Drums · G · leeg » (24 x 7 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Drums · H · leeg » (24 x 5 dp)
+#58 LAYOUT OVERLAP « Impact » over the touchable « Acid 303 · G · leeg » (55 x 19 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Acid 303 · G · leeg » (54 x 7 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Acid 303 · H · leeg » (54 x 5 dp)
+#58 LAYOUT OVERLAP « Drop » over the touchable « Audio 1 · G · leeg » (33 x 19 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Synth · G · leeg » (7 x 7 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Audio 1 · G · leeg » (41 x 7 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Synth · H · leeg » (7 x 5 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Audio 1 · H · leeg » (41 x 5 dp)
+#58 LAYOUT OVERLAP « ‘Go!’ » over the touchable « Ma chanson préférée · G · leeg » (37 x 19 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Ma chanson préférée · G · leeg » (53 x 7 dp)
+#58 LAYOUT OVERLAP « één keer » over the touchable « Ma chanson préférée · H · leeg » (53 x 5 dp)
+#58 LAYOUT OVERLAP « ‘Kick-loop’ staat in je bibliotheek (Effecten): je vindt het bij ‘Klank wijzigen’, voor al je projecten. » over the touchable « Wat is ‘Starten op en Vakken’? » (29 x 20 dp)
+#58 LAYOUT OVERLAP « ‘Kick-loop’ staat in je bibliotheek (Effecten): je vindt het bij ‘Klank wijzigen’, voor al je projecten. » over the touchable « Kick-loop · klaar » (142 x 20 dp)
+#58 LAYOUT OVERLAP « ‘Kick-loop’ staat in je bibliotheek (Effecten): je vindt het bij ‘Klank wijzigen’, voor al je projecten. » over the touchable « Clap · klaar » (157 x 20 dp)
+#58 LAYOUT OVERLAP « ‘Kick-loop’ staat in je bibliotheek (Effecten): je vindt het bij ‘Klank wijzigen’, voor al je projecten. » over the touchable « Acid 303-loop · klaar » (157 x 20 dp)
+#58 LAYOUT OVERLAP « ‘Kick-loop’ staat in je bibliotheek (Effecten): je vindt het bij ‘Klank wijzigen’, voor al je projecten. » over the touchable « Bas-loop · klaar » (135 x 20 dp)
+#58 LAYOUT OVERLAP « Begrepen » over the touchable « Pads openen » (19 x 12 dp)
+#58 LAYOUT OVERLAP « Begrepen » over the touchable « Bas-loop · klaar » (65 x 20 dp)
+#58 LAYOUT CONTRAST « één keer » 3.37:1 (needs 4.5:1, 13 sp)
+#58 LAYOUT CONTRAST « één keer » 4.08:1 (needs 4.5:1, 13 sp)
+#58 LAYOUT CONTRAST « één keer » 4.29:1 (needs 4.5:1, 13 sp)
+#58 LAYOUT CONTRAST « één keer » 4.31:1 (needs 4.5:1, 13 sp)
+#58 LAYOUT CONTRAST « één keer » 4.01:1 (needs 4.5:1, 13 sp)
+#58 LAYOUT CONTRAST « één keer » 3.48:1 (needs 4.5:1, 13 sp)
+#58 > appui-long 137 360
+#58 COUVERT « ‘Kick-loop’ staat in je bibliotheek (Effecten): je vindt het bij ‘Klank wijzigen’, voor al je projecten. » couvre « Kick-loop · klaar »
+#58 REFUS doigt couvert : « ‘Kick-loop’ staat in je bibliotheek (Effecten): je vindt het bij ‘Klank wijzigen’, voor al je projecten. » couvre « Kick-loop · klaar »
+BENCH-FLAG where=gesture:appui-long n=58 target="live_full_pad_0 « Kick-loop · klaar »" found=oui covered_by="‘Kick-loop’ staat in je bibliotheek (Effecten): je vindt het bij ‘Klank wijzigen’, voor al je projecten." bounds=19,189,255,397 why=doigt-couvert at=137,360
+#59 ROUTE live_pads_grid | MODE pro | EMPREINTE 61c35913e5 | project=p-11ac830e no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 937 330
+#59 DOIGT notice_close « Begrepen »
+#60 ROUTE live_pads_grid | MODE pro | EMPREINTE 38d26a50a1 | project=p-11ac830e no tuto
+#60 SON Son : rien ne joue.
+#60 LAYOUT OVERLAP « 1 maat » over « Kick-loop » (34 x 10 dp)
+#60 LAYOUT OVERLAP « 1 maat » over the touchable « Kick-loop · klaar » (44 x 20 dp)
+#60 LAYOUT OVERLAP « Pads » over the touchable « Bas-loop · klaar » (29 x 15 dp)
+#60 LAYOUT CONTRAST « 1 maat » 4.01:1 (needs 4.5:1, 13 sp)
+#60 LAYOUT CONTRAST « één keer » 3.79:1 (needs 4.5:1, 13 sp)
+#60 LAYOUT CONTRAST « 1 maat » 3.94:1 (needs 4.5:1, 13 sp)
+#60 LAYOUT CONTRAST « 2 maten » 4.41:1 (needs 4.5:1, 13 sp)
+#60 > appui-long 137 340
+#60 DOIGT live_full_pad_0 « Kick-loop · klaar »
+#61 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 8f9d8ff88b | project=p-11ac830e no tuto
+#61 SON Son : rien ne joue.
+#61 LAYOUT OVERLAP « Nu: Kick-loop » over the touchable « Paneel sluiten » (91 x 20 dp)
+#61 LAYOUT OVERLAP «  Instellen » over the touchable « Paneel sluiten » (62 x 20 dp)
+#61 LAYOUT OVERLAP «  Houden » over the touchable « Paneel sluiten » (57 x 20 dp)
+#61 LAYOUT OVERLAP «  Wissen » over the touchable « Paneel sluiten » (55 x 20 dp)
+#61 > touche 210 1177
+#61 DOIGT live_chooser_settings «  Instellen »
+#62 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE e3d7fa33db | project=p-11ac830e no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT CONTRAST « Acid 303 » 4.27:1 (needs 4.5:1, 14 sp)
+#62 > touche 551 42
+#62 DOIGT live_tempo « Tempo: 120 BPM »
+#63 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE cec95b3e97 | project=p-11ac830e no tuto
+#63 SON Son : rien ne joue.
+#63 > retour
+#63 RETOUR
+#64 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE e3d7fa33db | project=p-11ac830e no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 883 994
+#64 DOIGT live_done « Klaar »
+#65 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 7a0826e004 | project=p-11ac830e no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 883 988
+#65 DOIGT live_pads_fullscreen « Volledig scherm »
+#66 ROUTE live_pads_grid | MODE pro | EMPREINTE 38d26a50a1 | project=p-11ac830e no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT OVERLAP « Pads » over « Acid 303-loop » (34 x 2 dp)
+#66 LAYOUT OVERLAP « 16 » over « Kreet ‘Go go go!’ » (15 x 9 dp)
+#66 LAYOUT OVERLAP « Toeter » over « Hi-hat » (3 x 14 dp)
+#66 LAYOUT OVERLAP « één keer » over « één keer » (8 x 11 dp)
+#66 LAYOUT OVERLAP « één keer » over « één keer » (6 x 11 dp)
+#66 LAYOUT OVERLAP « Sirene » over « Open hi-hat » (14 x 14 dp)
+#66 LAYOUT OVERLAP « Kreet ‘Go go go!’ » over « Open hi-hat » (43 x 19 dp)
+#66 LAYOUT OVERLAP « Kreet ‘Go go go!’ » over « één keer » (23 x 5 dp)
+#66 LAYOUT OVERLAP « één keer » over « één keer » (17 x 12 dp)
+#66 LAYOUT OVERLAP « Opbouw » over « Drop » (2 x 7 dp)
+#66 LAYOUT OVERLAP « Opbouw » over « één keer » (11 x 7 dp)
+#66 LAYOUT OVERLAP « Impact » over « één keer » (5 x 7 dp)
+#66 LAYOUT OVERLAP « ‘Go!’ » over « één keer » (10 x 7 dp)
+#66 LAYOUT OVERLAP « één keer » over « één keer » (17 x 11 dp)
+#66 LAYOUT OVERLAP « Pads » over the touchable « Acid 303-loop · klaar » (34 x 20 dp)
+#66 LAYOUT OVERLAP « 16 » over the touchable « Kreet ‘Go go go!’ · klaar » (15 x 20 dp)
+#66 LAYOUT OVERLAP « 1 maat » over the touchable « Hi-hat · klaar » (31 x 12 dp)
+#66 LAYOUT OVERLAP « één keer » over the touchable « Hi-hat · klaar » (38 x 12 dp)
+#66 LAYOUT OVERLAP « Acid 303-loop » over the touchable « Kreet ‘Go go go!’ · klaar » (49 x 6 dp)
+#66 LAYOUT OVERLAP « Acid 303-loop » over the touchable « Open hi-hat · klaar » (49 x 9 dp)
+#66 LAYOUT OVERLAP « 1 maat » over the touchable « Open hi-hat · klaar » (31 x 12 dp)
+#66 LAYOUT OVERLAP « 2 maten » over the touchable « Open hi-hat · klaar » (36 x 12 dp)
+#66 LAYOUT OVERLAP « Toeter » over the touchable « Hi-hat · klaar » (35 x 14 dp)
+#66 LAYOUT OVERLAP « Laser » over the touchable « Hi-hat · klaar » (31 x 14 dp)
+#66 LAYOUT OVERLAP « Sirene » over the touchable « Open hi-hat · klaar » (35 x 14 dp)
+#66 LAYOUT OVERLAP « één keer » over the touchable « Open hi-hat · klaar » (38 x 12 dp)
+#66 LAYOUT OVERLAP « Kreet ‘Go go go!’ » over the touchable « Open hi-hat · klaar » (50 x 27 dp)
+#66 LAYOUT OVERLAP « Kick » over the touchable « Drop · klaar » (23 x 11 dp)
+#66 LAYOUT OVERLAP « één keer » over the touchable « Drop · klaar » (38 x 12 dp)
+#66 LAYOUT OVERLAP « Snare » over the touchable « Drop · klaar » (32 x 11 dp)
+#66 LAYOUT OVERLAP « Hi-hat » over the touchable « ‘Go!’ · klaar » (34 x 11 dp)
+#66 LAYOUT OVERLAP « één keer » over the touchable « ‘Go!’ · klaar » (38 x 12 dp)
+#66 LAYOUT OVERLAP « Open hi-hat » over the touchable « ‘Go!’ · klaar » (63 x 11 dp)
+#66 LAYOUT OVERLAP « Opbouw » over the touchable « Drop · klaar » (43 x 14 dp)
+#66 LAYOUT OVERLAP « Impact » over the touchable « Drop · klaar » (37 x 14 dp)
+#66 LAYOUT OVERLAP « Drop » over the touchable « ‘Go!’ · klaar » (26 x 14 dp)
+#66 LAYOUT OVERLAP « ‘Go!’ » over the touchable « ‘Go!’ · klaar » (23 x 14 dp)
+#66 LAYOUT OVERLAP « Toeter » over the touchable « Drums · A · leeg » (39 x 18 dp)
+#66 LAYOUT OVERLAP « Toeter » over the touchable « Acid 303 · A · leeg » (7 x 18 dp)
+#66 LAYOUT OVERLAP « één keer » over the touchable « Drums · A · leeg » (42 x 18 dp)
+#66 LAYOUT OVERLAP « één keer » over the touchable « Acid 303 · A · leeg » (8 x 18 dp)
+#66 LAYOUT OVERLAP « Laser » over the touchable « Audio 1 · A · leeg » (29 x 18 dp)
+#66 LAYOUT OVERLAP « Laser » over the touchable « Ma chanson préférée · A · klaar » (11 x 18 dp)
+#66 LAYOUT OVERLAP « één keer » over the touchable « Audio 1 · A · leeg » (35 x 18 dp)
+#66 LAYOUT OVERLAP « één keer » over the touchable « Ma chanson préférée · A · klaar » (16 x 18 dp)
+#66 LAYOUT OVERLAP « Kick » over the touchable « Drums · D · leeg » (32 x 19 dp)
+#66 LAYOUT OVERLAP « één keer » over the touchable « Drums · D · leeg » (42 x 18 dp)
+#66 LAYOUT OVERLAP « één keer » over the touchable « Acid 303 · D · leeg » (8 x 18 dp)
+#66 LAYOUT OVERLAP « Snare » over the touchable « Audio 1 · D · leeg » (30 x 19 dp)
+#66 LAYOUT OVERLAP « Snare » over the touchable « Ma chanson préférée · D · leeg » (12 x 19 dp)
+#66 LAYOUT OVERLAP « één keer » over the touchable « Audio 1 · D · leeg » (35 x 18 dp)
+#66 LAYOUT OVERLAP « één keer » over the touchable « Ma chanson préférée · D · leeg » (16 x 18 dp)
+#66 LAYOUT OVERLAP « Opbouw » over the touchable « Drums · G · leeg » (47 x 19 dp)
+#66 LAYOUT OVERLAP « Opbouw » over the touchable « Acid 303 · G · leeg » (15 x 19 dp)
+#66 LAYOUT OVERLAP « één keer » over the touchable « Drums · G · leeg » (42 x 17 dp)
+#66 LAYOUT OVERLAP « één keer » over the touchable « Acid 303 · G · leeg » (8 x 17 dp)
+#66 LAYOUT OVERLAP « Impact » over the touchable « Audio 1 · G · leeg » (34 x 19 dp)
+#66 LAYOUT OVERLAP « Impact » over the touchable « Ma chanson préférée · G · leeg » (17 x 19 dp)
+#66 LAYOUT OVERLAP « één keer » over the touchable « Audio 1 · G · leeg » (35 x 17 dp)
+#66 LAYOUT OVERLAP « één keer » over the touchable « Ma chanson préférée · G · leeg » (16 x 17 dp)
+#66 LAYOUT OVERLAP « Live-effecten » over the touchable « Spoor stoppen » (22 x 20 dp)
+#66 LAYOUT OVERLAP « Live-effecten » floats over the touchable « Spoor stoppen ■ » (50 x 48 dp)
+#66 LAYOUT OVERLAP « Live-effecten » floats over the touchable « Pads instellen » (150 x 38 dp)
+#66 LAYOUT OVERLAP « Live-effecten » floats over the touchable « Volledig scherm » (150 x 38 dp)
+#66 LAYOUT CONTRAST « 1 maat » 2.10:1 (needs 3.0:1, 14 sp)
+#66 LAYOUT CONTRAST « Pads » 2.65:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « één keer » 3.45:1 (needs 4.5:1, 10 sp)
+#66 LAYOUT CONTRAST « één keer » 2.69:1 (needs 4.5:1, 10 sp)
+#66 LAYOUT CONTRAST « één keer » 3.71:1 (needs 4.5:1, 10 sp)
+#66 LAYOUT CONTRAST « Opbouw » 1.36:1 (needs 4.5:1, 12 sp)
+#66 LAYOUT CONTRAST « één keer » 4.29:1 (needs 4.5:1, 10 sp)
+#66 LAYOUT CONTRAST « één keer » 3.49:1 (needs 4.5:1, 10 sp)
+#66 LAYOUT CONTRAST « één keer » 4.37:1 (needs 4.5:1, 10 sp)
+#66 > appui-long 645 293
+#66 DOIGT live_full_pad_2 « Acid 303-loop · klaar »
+#67 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 9986003cb2 | project=p-11ac830e no tuto
+#67 SON Son : rien ne joue.
+#67 LAYOUT OVERLAP « Pad 3: wat zet je erop? » over the touchable « Paneel sluiten » (237 x 28 dp)
+#67 LAYOUT OVERLAP « Nu: Acid 303-loop » over the touchable « Paneel sluiten » (122 x 20 dp)
+#67 > touche 210 1057
+#67 DOIGT live_chooser_mine « Mijn bibliotheek »
+#68 ROUTE dialogue:library | MODE pro | EMPREINTE b9c7c99428 | project=p-11ac830e no tuto
+#68 SON Son : rien ne joue.
+#68 LAYOUT OVERLAP « ? » over the touchable « Kick-loop · klaar » (7 x 15 dp)
+#68 LAYOUT OVERLAP « ? » over the touchable « Toeter · klaar » (7 x 15 dp)
+#68 LAYOUT OVERLAP « Effecten » over the touchable « Acid 303-loop · klaar » (35 x 20 dp)
+#68 LAYOUT OVERLAP « Effecten » over the touchable « Bas-loop · klaar » (10 x 20 dp)
+#68 LAYOUT CONTRAST « ? » 1.82:1 (needs 3.0:1, 16 sp)
+#68 LAYOUT CONTRAST « Effecten » 3.98:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « JE GESPLITSTE NUMMERS » 3.52:1 (needs 4.5:1, 12 sp)
+#68 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#68 > touche 993 48
+#68 DOIGT library_close
+#69 ROUTE live_pads_grid | MODE pro | EMPREINTE 38d26a50a1 | project=p-11ac830e no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 45 48
+#69 DOIGT live_pads_full_close
+#70 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 1420a179cd | project=p-11ac830e no tuto
+#70 SON Son : rien ne joue.
+#70 LAYOUT CUT « LIVE-PADS » a word split over two lines
+#70 > touche 99 1123
+#70 DOIGT tab_Structure « Structuur »
+#71 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 88eb9e7488 | project=p-11ac830e no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT CUT « ▾ Ma chanson préférée » ellipsized (« … »)
+#71 LAYOUT CUT « nummer · 4 sporen » ellipsized (« … »)
+#71 > touche 82 597
+#71 DOIGT timeline_fold_remix « ▾ Ma chanson préférée »
+#72 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 713f579d1e | project=p-11ac830e no tuto
+#72 SON Son : rien ne joue.
+#72 > regarde image
+#73 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 713f579d1e | project=p-11ac830e no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 219 1027
+#73 DOIGT thumb_undo « Ongedaan maken »
+#74 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 661d86df3a | project=p-11ac830e no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 219 1027
+#74 DOIGT thumb_undo « Ongedaan maken »
+#75 ROUTE session/tab_Structure | MODE pro | EMPREINTE 4b038ffe9e | project=p-11ac830e no tuto
+#75 SON Son : rien ne joue.
+#75 LAYOUT CONTRAST « Tijdlijn » 2.73:1 (needs 3.0:1, 14 sp)
+#75 > touche 384 1027
+#75 DOIGT thumb_redo « Opnieuw »
+#76 ROUTE session/tab_Structure | MODE pro | EMPREINTE b2f14424b6 | project=p-11ac830e no tuto
+#76 SON Son : rien ne joue.
+#76 LAYOUT CUT « 20 maten » lines dropped (more lines than room)
+#76 > touche 96 891
+#76 DOIGT add_part_0 « + A »
+#77 ROUTE session/tab_Structure | MODE pro | EMPREINTE 21ff9bbecb | project=p-11ac830e no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 909 1027
+#77 DOIGT thumb_share « Mijn nummer delen »
+#77 DIALOGUE 0.5 s
+#78 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE ba1ca3abd9 | project=p-11ac830e no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT OVERLAP « Klaar om te delen? » over the touchable « Paneel sluiten » (196 x 28 dp)
+#78 LAYOUT OVERLAP « ↓ Verder omlaag » over the touchable « Paneel sluiten » (95 x 17 dp)
+#78 LAYOUT OVERLAP « Naam » over the touchable « Paneel sluiten » (36 x 18 dp)
+#78 LAYOUT OVERLAP « 0:48 » over the touchable « Paneel sluiten » (48 x 27 dp)
+#78 LAYOUT OVERLAP « 2 delen » over the touchable « Paneel sluiten » (49 x 20 dp)
+#78 LAYOUT OVERLAP « Volume: −21,7, vrij zacht » over the touchable « Paneel sluiten » (146 x 18 dp)
+#78 LAYOUT OVERLAP « Tot nu toe gehoord: het bestand kan een ander volume hebben. » over the touchable « Paneel sluiten » (382 x 18 dp)
+#78 LAYOUT OVERLAP « details » over the touchable « Paneel sluiten » (35 x 9 dp)
+#78 LAYOUT OVERLAP «  Luisteren » over the touchable « Paneel sluiten » (67 x 20 dp)
+#78 LAYOUT OVERLAP « Het nummer houdt zijn naam ‘Mijn project 1’. » over the touchable « Paneel sluiten » (268 x 18 dp)
+#78 LAYOUT OVERLAP « Doelvolume » over the touchable « Paneel sluiten » (78 x 20 dp)
+#78 LAYOUT OVERLAP « Streaming » over the touchable « Paneel sluiten » (70 x 20 dp)
+#78 LAYOUT OVERLAP « Club » over the touchable « Paneel sluiten » (32 x 20 dp)
+#78 LAYOUT OVERLAP « Auto (stijl) » over the touchable « Paneel sluiten » (72 x 20 dp)
+#78 LAYOUT OVERLAP « Uit » over the touchable « Paneel sluiten » (19 x 20 dp)
+#78 LAYOUT OVERLAP « Alles klaar: geen vergeten solo, geen gedempt spoor. » over the touchable « Paneel sluiten » (352 x 20 dp)
+#78 LAYOUT OVERLAP «   Video voor sociale media · 30 s » over the touchable « Paneel sluiten » (65 x 20 dp)
+#78 LAYOUT OVERLAP « Meer bestanden » over the touchable « Paneel sluiten » (109 x 20 dp)
+#78 LAYOUT OVERLAP « M4A · om te delen » over the touchable « Paneel sluiten » (123 x 20 dp)
+#78 LAYOUT OVERLAP « WAV · max. kwaliteit » over the touchable « Paneel sluiten » (139 x 20 dp)
+#78 LAYOUT OVERLAP « "Ma chanson préférée" is van de makers: houd deze remix voor persoonlijk gebruik. » over the touchable « Paneel sluiten » (507 x 18 dp)
+#78 LAYOUT OVERLAP «   Delen » over the touchable « Paneel sluiten » (53 x 24 dp)
+#78 LAYOUT OVERLAP « Mijn bestanden » over the touchable « Paneel sluiten » (104 x 20 dp)
+#78 LAYOUT OVERLAP « Terugvinden en delen: M4A, WAV, video, .zip » over the touchable « Paneel sluiten » (271 x 18 dp)
+#78 > touche 518 1099
+#78 DOIGT share_go «   Delen »
+#78 DIALOGUE 0.3 s
+#79 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 02ee980e8e | project=p-11ac830e no tuto
+#79 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#79 > attends 20
+#79 PARTAGE Mijn-nummer-20261224-051115.m4a
+#79 DIALOGUE 3.7 s
+#80 ROUTE dialogue:« Mijn nummer delen · Mijn-numme » | MODE pro | EMPREINTE 3775c92003 | project=p-11ac830e no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 517 509
+#80 DOIGT vue « WhatsApp »
+#80 DIALOGUE 0.3 s
+#81 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE fc0f2e525c | project=p-11ac830e no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 857 755
+#81 DOIGT share_bilan_ok « OK »
+#81 DIALOGUE 0.2 s
+#82 ROUTE session/tab_Structure | MODE pro | EMPREINTE 21ff9bbecb | project=p-11ac830e no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 936 1123
+#82 DOIGT tab_Plus « Meer »
+#83 ROUTE settings/tab_Plus | MODE pro | EMPREINTE ded325b2e3 | project=p-11ac830e no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 850 612
+#83 DOIGT dans:settings « 2 maten »
+#84 ROUTE settings/tab_Plus | MODE pro | EMPREINTE 3026780cae | project=p-11ac830e no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 517 180
+#84 DOIGT plus_back « Meer »
+#85 ROUTE plus/tab_Plus | MODE pro | EMPREINTE a0774b618a | project=p-11ac830e no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 518 525
+#85 DOIGT tool_Aide « Hulp »
+#86 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 6fa5ee7a37 | project=p-11ac830e no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 309 1123
+#86 DOIGT tab_Sons « Klanken »
+#87 ROUTE tab_Sons | MODE pro | EMPREINTE 8d203c430b | project=p-11ac830e no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 420 258
+#87 DOIGT audio_page_2 « Stemapparaat »
+#88 ROUTE tab_Sons | MODE pro | EMPREINTE bc24c5dc88 | project=p-11ac830e no tuto
+#88 SON Son : rien ne joue.
+#88 > touche 918 42
+#88 DOIGT top_record
+#89 ROUTE dialogue:record_choice | MODE pro | EMPREINTE d7341ebbe4 | project=p-11ac830e no tuto
+#89 SON Son : rien ne joue.
+#89 LAYOUT CONTRAST «   De pads (de drums) » 1.89:1 (needs 4.5:1, 14 sp)
+#89 > touche 829 846
+#89 DOIGT record_choice_cancel « Annuleren »
+#90 ROUTE tab_Sons | MODE pro | EMPREINTE bc24c5dc88 | project=p-11ac830e no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 727 1123
+#90 DOIGT tab_Live « Live »
+#91 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 3753e4da34 | project=p-11ac830e no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 993 363
+#91 DOIGT live_rail_Pads « Pads openen »
+#92 ROUTE live_pads_full | MODE pro | EMPREINTE d5281f7b47 | project=p-11ac830e no tuto
+#92 SON Son : rien ne joue.
+#92 > attends 10
+#93 ROUTE live_pads_grid | MODE pro | EMPREINTE 38d26a50a1 | project=p-11ac830e no tuto
+#93 SON Son : rien ne joue.
+#93 > appui-long 899 519
+#93 DOIGT live_full_pad_7 « Kreet ‘Go go go!’ · klaar »
+#94 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE ee48d33e48 | project=p-11ac830e no tuto
+#94 SON Son : le pad live 8 (« Cri « Go go go! » ») a joué une fois.
+#94 LAYOUT OVERLAP « Pad 8: wat zet je erop? » over the touchable « Paneel sluiten » (237 x 28 dp)
+#94 LAYOUT OVERLAP « Nu: Kreet ‘Go go go!’ » over the touchable « Paneel sluiten » (138 x 20 dp)
+#94 > touche 518 1057
+#94 DOIGT live_chooser_app « Geluiden van de app »
+#94 DIALOGUE 0.4 s
+#95 ROUTE dialogue:library | MODE pro | EMPREINTE 89713da573 | project=p-11ac830e no tuto
+#95 SON Son : rien ne joue.
+#95 LAYOUT OVERLAP « ? » over the touchable « Kick-loop · klaar » (7 x 11 dp)
+#95 LAYOUT OVERLAP « Effecten » over the touchable « Kreet ‘Go go go!’ · klaar » (39 x 14 dp)
+#95 LAYOUT CONTRAST « ? » 2.52:1 (needs 4.5:1, 12 sp)
+#95 LAYOUT CONTRAST « Effecten » 4.27:1 (needs 4.5:1, 12 sp)
+#95 LAYOUT CONTRAST « ? » 4.29:1 (needs 4.5:1, 12 sp)
+#95 > fin
+#95 BENCH-VERDICT ok where=seat.fin
+#95 FIN : fin

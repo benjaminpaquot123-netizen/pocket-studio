@@ -1,0 +1,105 @@
+Écran 93 (616x1371)
+icône ← @ 42,49
+titre « Blocchi » @ 125,13
+icône − @ 226,49
+texte « 140 BPM » @ 298,49
+icône + @ 370,49
+texte « ■ Fermato » @ 475,49
+texte « REC » @ 568,49
+bouton ▶ @ 123,62
+texte « C partenza batt. 5/32 » [désactivé] @ 115,128
+bouton « ? » @ 571,128
+bouton « Nuova versione » @ 191,200
+bouton « Aggiungi dopo » @ 382,200
+texte « La take: » @ 51,200
+icône − @ 480,287
+icône + @ 568,287
+texte « Caselle » @ 405,287
+texte « 6 » @ 524,287
+bouton « Lancia a 1 battuta » @ 120,287
+bouton « ? » @ 250,287
+texte « Batteria » @ 124,355
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 124,410
+texte « Acid 303 » @ 211,355
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 211,410
+texte « Synth » @ 298,355
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 298,410
+texte « Melodia » @ 385,355
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 385,410
+texte « Melodia 2 » @ 472,355
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 472,410
+texte « Basso » @ 559,355
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 559,410
+bouton « ? » @ 45,389
+bouton « A » @ 45,497
+dessin @ 124,497
+dessin « Acid 303 · A · pronto » @ 211,497
+dessin @ 298,497
+dessin @ 385,497
+dessin « Melodia 2 · A · pronto » @ 472,497
+dessin @ 559,497
+bouton « B » @ 45,587
+dessin @ 124,587
+dessin « Acid 303 · B · pronto » @ 211,587
+dessin @ 298,587
+dessin @ 385,587
+dessin « Melodia 2 · B · pronto » @ 472,587
+dessin @ 559,587
+bouton « C » @ 45,677
+dessin @ 124,677
+dessin « Acid 303 · C · pronto » @ 211,677
+dessin @ 298,677
+dessin @ 385,677
+dessin « Melodia 2 · C · pronto » @ 472,677
+dessin @ 559,677
+bouton « D » @ 45,767
+dessin @ 124,767
+dessin « Acid 303 · D · pronto » @ 211,767
+dessin @ 298,767
+dessin @ 385,767
+dessin « Melodia 2 · D · pronto » @ 472,767
+dessin @ 559,767
+bouton « E » @ 45,857
+dessin @ 124,857
+dessin « Acid 303 · E · pronto » @ 211,857
+dessin @ 298,857
+dessin @ 385,857
+dessin « Melodia 2 · E · pronto » @ 472,857
+dessin @ 559,857
+bouton « F » @ 45,947
+dessin @ 124,947
+dessin « Acid 303 · F · pronto » @ 211,947
+dessin @ 298,947
+dessin @ 385,947
+dessin « Melodia 2 · F · pronto » @ 472,947
+dessin @ 559,947
+bouton « G » [coupé] @ 45,995
+dessin [coupé] @ 124,995
+dessin « Acid 303 · G · pronto » [coupé] @ 211,995
+dessin [coupé] @ 298,995
+dessin [coupé] @ 385,995
+dessin « Melodia 2 · G · pronto » [coupé] @ 472,995
+dessin [coupé] @ 559,995
+bouton « ■ Tutto » @ 45,1038
+bouton « ■ » @ 124,1038
+bouton « ■ » @ 211,1038
+bouton « ■ » @ 298,1038
+bouton « ■ » @ 385,1038
+bouton « ■ » @ 472,1038
+bouton « ■ » @ 559,1038
+icône (quatre carrés) « Blocchi » [sélectionné] @ 64,1137
+icône (neuf points) « Pad » @ 150,1137
+icône (étincelles) « Effetti » @ 236,1137
+icône ♪ « Note » @ 322,1137
+icône (barres de son) « Acid 303 » @ 408,1137
+icône (quatre coins) @ 487,1137
+icône ⌃ @ 559,1137
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » [sélectionné] @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

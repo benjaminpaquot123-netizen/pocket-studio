@@ -1,0 +1,96 @@
+Écran 3 (1920x1200)
+icône (dossier ouvert) ✓ « Beat pertamaku Tersimpan » @ 662,42
+texte « Pro » @ 1351,42
+bouton « A » ▾ @ 1426,42
+icône ↶ [désactivé] @ 1501,42
+icône ↷ [désactivé] @ 1573,42
+icône ● @ 1645,42
+bouton ▶ « bagian ini » @ 1718,42
+bouton ▶ « lagu » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Suara » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Lainnya » @ 60,541
+onglet « Drum 16 pad » @ 191,183
+onglet « Acid 303 Loop acid » @ 333,183
+onglet « Vokal Mikrofon » @ 488,183
+onglet « Remix Pisahkan » @ 639,183
+bouton « Synth » ⋮ @ 792,183
+icône ♪ « Suara » @ 933,183
+bouton « Efek » @ 1062,183
+bouton + «  Trek » @ 1205,183
+bouton « Keyboard » [sélectionné] @ 205,270
+bouton « Not » @ 331,270
+icône (poubelle et traits) «  Kosongkan » [désactivé] @ 476,270
+bouton « 3 oktaf » [sélectionné] @ 638,270
+bouton « 1 oktaf » @ 766,270
+bouton « Tangga nada » @ 924,270
+bouton « Akor » @ 1482,270
+bouton « Pad akor » @ 1609,270
+icône − @ 1724,270
+icône + @ 1872,270
+texte « Oktaf 4 » @ 1798,270
+texte « Bend » @ 171,351
+curseur [état « 0,0 semiton », à 50 %, poignée @ 544,351] @ 544,351
+texte « Mod. » @ 918,351
+curseur [état « 0% », à 0 %, poignée @ 972,351] @ 1292,351
+bouton « Sustain » @ 1691,351
+bouton « Arpeggio » @ 1836,351
+texte « Suara trek (sama untuk semua notnya) » @ 313,421
+titre « INSTRUMEN » @ 263,495
+bouton « ? » @ 349,495
+onglet (curseurs) « Synth » [sélectionné] @ 221,556
+onglet (rond relié à des points) « Plaits » @ 359,556
+onglet (barres de son) « Sampel » @ 505,556
+onglet (touches de piano) « Instrumen asli » @ 696,556
+onglet (notes sur une pile) « Instrumen » @ 900,556
+titre « SUARA SIAP MAIN » @ 273,664
+icône ← [coupé] @ 192,703
+bouton « C » @ 162,921
+bouton @ 192,841
+bouton @ 222,921
+bouton @ 251,841
+bouton @ 282,921
+bouton @ 342,921
+bouton @ 371,841
+bouton @ 402,921
+bouton @ 430,841
+bouton @ 462,921
+bouton @ 490,841
+bouton @ 522,921
+bouton « C » @ 582,921
+bouton @ 610,841
+bouton @ 642,921
+bouton @ 669,841
+bouton @ 702,921
+bouton @ 762,921
+bouton @ 789,841
+bouton @ 822,921
+bouton @ 848,841
+bouton @ 882,921
+bouton @ 908,841
+bouton @ 942,921
+bouton « C » @ 1002,921
+bouton @ 1028,841
+bouton @ 1062,921
+bouton @ 1087,841
+bouton @ 1122,921
+bouton @ 1182,921
+bouton @ 1207,841
+bouton @ 1242,921
+bouton @ 1266,841
+bouton @ 1302,921
+bouton @ 1326,841
+bouton @ 1359,921
+bouton ● «  Rekam melodiku » @ 1530,922
+icône (chronomètre) «  1 » @ 1717,922
+icône (horloge et flèche) [désactivé] @ 1813,922
+bouton « ? » @ 1886,922
+texte « ●  REC » @ 1692,1170
+texte « ✎  Catat » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode masukan » @ 828,1170

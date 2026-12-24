@@ -1,0 +1,48 @@
+Écran 14 (616x1371)
+icône (dossier ouvert) ✓ « Gabber » @ 189,42
+bouton « 专业 » @ 411,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+texte « 渐强段 34/216 » @ 307,144
+bouton « 175  BPM » @ 114,144
+bouton (flèches en boucle) [état « 关 »] @ 490,144
+bouton « ? » @ 571,144
+onglet « 时间线 » [sélectionné] @ 92,243
+onglet « 段落 » @ 234,243
+bouton » [sélectionné] @ 340,243
+bouton (flèches en boucle) @ 412,243
+icône (courbe) [sélectionné] @ 487,243
+icône ⇕ [coupé] @ 539,243
+icône (quatre coins) @ 580,243
+texte « 段落 » @ 49,304
+texte « 小节 » @ 43,345
+dessin @ 395,322
+icône (loupe +) @ 562,339
+icône (loupe −) @ 562,411
+icône (flèches vers les coins) @ 562,448
+texte « 鼓 » @ 46,391
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 56,435
+bouton (casque) [état « 关 »] @ 125,435
+bouton (courbe) « 音量 » [coupé] @ 87,458
+dessin « 时间线：49 个段落 · 10 个不同部分，5 条音轨 » [coupé] @ 395,416
+bouton (boussole) « 向导  · 底鼓：音色、Pattern、在哪里播放 32 % » ⌄ [état « 已打开 »] @ 308,554
+texte « 第 1 章 · 音色和 PATTERN » @ 308,696
+texte « 底鼓：音色、Pattern、在哪里播放 » @ 308,807
+texte « 超级失真的底鼓像风镐一样敲击每一拍。歌曲的调就是底鼓的音：贝斯由它来演奏。 » [coupé] @ 308,954
+texte « ↓ 下面还有 » @ 153,1048
+texte « ↓ 选项 » @ 462,1048
+texte « 175 速度 » @ 451,1134
+icône ↶ « 撤销 » [désactivé] @ 152,1134
+icône ↷ « 重做 » [désactivé] @ 249,1134
+bouton ■ « 歌曲 » @ 347,1135
+icône (trois points reliés) « 分享 » @ 554,1134
+icône (dossier ouvert) « 歌曲 » @ 48,1134
+onglet (ligne brisée et points) « 结构 » [sélectionné] @ 56,1251
+onglet (touches de piano) « 音色 » @ 181,1251
+onglet (curseurs) « 混音 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 331,1341
+texte « ✎  记一笔 » @ 459,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 144,1341

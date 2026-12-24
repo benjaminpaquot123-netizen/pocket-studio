@@ -1,0 +1,76 @@
+Écran 67 (1035x1243)
+icône (dossier ouvert) ✓ « House 已保存 » @ 191,42
+bouton « 专业 » @ 411,42
+bouton « C · 高潮 » ▾ @ 515,42
+icône ↶ @ 618,42
+icône ↷ [désactivé] @ 690,42
+icône ● @ 762,42
+bouton ▶ « 这个段落 » @ 834,42
+bouton ▶ « 歌曲 » @ 918,42
+icône (trois points reliés) @ 990,42
+bouton « 122  BPM » @ 73,114
+icône « 高潮 小节 41/96 » ▾ @ 224,114
+interrupteur (flèches en boucle) « 循环 » [non coché, état « 关 »] @ 891,114
+bouton « ? » @ 990,114
+onglet « 鼓 16 个打击垫 » @ 91,186
+onglet « 人声 麦克风 » @ 236,186
+onglet « Remix 分离 » @ 359,186
+bouton « 贝斯 圆润贝斯 » @ 487,186
+bouton « Stab Hoover » @ 615,186
+bouton « Lead Future Pluck » ⋮ @ 785,186
+icône ♪ « 音色 » @ 949,186
+bouton « 叠加 Hoover » [coupé] @ 1012,186
+image → @ 1024,187
+texte « 段落：C · 高潮 » @ 88,249
+bouton « 和弦 » @ 88,321
+bouton « 幽灵贝斯 » @ 204,321
+texte « 对齐 50% » @ 340,321
+texte « 100% » @ 458,321
+bouton « ? » @ 530,321
+texte « 清除 » [désactivé] @ 598,321
+texte « 小节 » @ 84,380
+bouton « 1 » @ 180,390
+bouton « 2 » @ 288,390
+bouton « 3 » @ 396,390
+bouton « 4 » @ 504,390
+bouton « 5 » @ 612,390
+bouton « 6 » @ 720,390
+bouton « 7 » @ 828,390
+bouton « 8 » @ 936,390
+texte « F » @ 84,435
+texte « E » @ 84,460
+texte « D♯ » @ 84,485
+texte « D » @ 84,510
+texte « C♯ » @ 84,535
+texte « C6 » @ 84,560
+texte « B » @ 84,585
+texte « A♯ » @ 84,610
+texte « A » @ 84,635
+texte « G♯ » @ 84,660
+texte « G » @ 84,685
+texte « F♯ » @ 84,710
+texte « F » @ 84,735
+texte « E » @ 84,760
+texte « D♯ » @ 84,785
+texte « D » @ 84,810
+texte « C♯ » @ 84,835
+texte « C5 » @ 84,860
+texte « B » @ 84,885
+texte « A♯ » @ 84,910
+texte « A » @ 84,935
+texte « G♯ » @ 84,960
+texte « G » [coupé] @ 84,982
+dessin « 音符网格：0 个音符 » [coupé] @ 559,707
+bouton (boussole) « 向导  · 底鼓：音色、Pattern、在哪里播放 36 % » ⌃ [état « 已收起 »] @ 517,1027
+onglet (ligne brisée et points) « 结构 » @ 99,1123
+onglet (touches de piano) « 音色 » [sélectionné] @ 309,1123
+onglet (curseurs) « 混音 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 更多 » @ 936,1123
+bouton ✓ @ 268,42
+texte « 撤销 » @ 468,42
+texte « 已删除音符：49 » @ 247,42
+texte « ●  REC » @ 807,1213
+texte « ✎  记一笔 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 反馈模式 » @ 385,1213

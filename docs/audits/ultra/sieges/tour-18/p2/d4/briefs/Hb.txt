@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p2/d4/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p2/d4/lotH/b (seat b, lot H; lang ja, device phone, font 100, mode simple, options amenee=padlive, mission padlive, budget 120 gestures).
+Profile (id t182-Hb): 21 ans, cherche du travail ; niveau moyen, fait de la musique de temps en temps sur un téléphone ; a peur de tout effacer. Création : Joue un rythme aux doigts, fais-en une boucle, range-la, puis retrouve-la dans ton morceau. Fonctions : LIV-068 = Jouer un pad de Pad Live ; LIV-092 = Enregistrer un rythme joué aux pads pour en faire une boucle ; LIV-093 = Ranger la boucle jouée sur un pad vide ou dans une brique du Live ; LIV-094 = Jeter la boucle que je viens de jouer ; LIV-095 = Annuler ma dernière action dans Pad Live ; LIV-096 = Passer de Pad Live à la grille des briques du même projet. Act as this person (habits, patience, vocabulary).
+Mission padlive; its 3 goals (ids, the bench checks them): son (un pad sonne au 1er toucher), stop (tout s'arrête quand tu le demandes), prise (une performance est enregistrée).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P066 | « Enregistre ce que tu joues sur les pads, en mesures entières, puis pose-le sur un pad libre ou dans une brique du Live. REC enregistre toute ta perf pour en faire un morceau. »
+  - id=P071 | « Prêt : ça part à la mesure » (prise posée sur un pad)
+Your report docs/audits/ultra/sieges/tour-18/p2/d4/lotH/b/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

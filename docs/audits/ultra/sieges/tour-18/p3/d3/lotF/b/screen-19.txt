@@ -1,0 +1,4 @@
+Écran 19 (616x1371)
+texte « Lancer à et Cases » @ 188,559
+texte « Ce que tu lances part au prochain départ choisi (la mesure, 2 ou 4 mesures, un temps, une demi-mesure) : tout reste en rythme. « Cases − + » montre plus ou moins de briques dans la grille. » @ 308,667
+texte « Compris » @ 517,799

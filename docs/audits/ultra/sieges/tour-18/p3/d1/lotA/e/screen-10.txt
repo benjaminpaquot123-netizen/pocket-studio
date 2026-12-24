@@ -1,0 +1,93 @@
+Écran 10 (1035x1243)
+icône (dossier ouvert) ✓ « Beat pertamaku Tersimpan » @ 297,42
+texte « Pro » @ 622,42
+bouton « A » ▾ @ 697,42
+icône ↶ @ 772,42
+icône ↷ [désactivé] @ 844,42
+icône ● @ 916,42
+bouton ▶ « bagian ini » @ 989,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Drum 16 pad » @ 71,183
+onglet « Acid 303 Loop acid » [sélectionné] @ 214,183
+onglet « Vokal Mikrofon » @ 369,183
+onglet « Remix Pisahkan » @ 520,183
+bouton « Synth » @ 652,183
+bouton + «  Trek » @ 788,183
+texte « Bagian: A » @ 68,243
+curseur [coupé, état « 80% », à 80 %, poignée @ 392,275] @ 263,275
+titre « BASSLINE · NADA DASAR C » @ 227,386
+bouton « ? » @ 390,386
+bouton « C D E » [sélectionné] @ 432,444
+texte « Panjang » @ 79,528
+bouton « 1 birama » [sélectionné] @ 193,528
+bouton « 2 » @ 305,528
+bouton « 3 » @ 386,528
+bouton « 4 » @ 78,600
+bouton « 8 » @ 159,600
+bouton « D ↑ » @ 67,683
+bouton « – » @ 123,683
+bouton « C ↑ » @ 179,683
+bouton « D# ↑ » @ 235,683
+bouton « C » @ 291,683
+bouton « – » @ 347,683
+bouton « C » @ 403,683
+bouton « C ⌒ » @ 459,683
+bouton « – » @ 67,766
+bouton « – » @ 123,766
+bouton « – » @ 179,766
+bouton « G ↑ » @ 235,766
+bouton « – » @ 291,766
+bouton « – » @ 347,766
+bouton « C » @ 403,766
+bouton « C » @ 459,766
+texte « Sentuh step untuk mengeditnya. Warna penuh = aksen, ⌒ = slide, ↑ = oktaf atas (Up), ↓ = oktaf bawah (Down), – = jeda, 🔒 = dikunci generator. » @ 263,854
+titre « STEP 1 » @ 630,342
+bouton « ? » @ 688,342
+bouton (cadenas) « Kunci » @ 921,342
+texte « D ↑ » @ 581,410
+bouton « C » @ 581,514
+bouton « C# » @ 613,484
+bouton « D » @ 644,514
+bouton « D# » @ 677,484
+bouton « E » @ 708,514
+bouton « F » @ 771,514
+bouton « F# » @ 803,484
+bouton « G » @ 834,514
+bouton « G# » @ 866,484
+bouton « A » @ 897,514
+bouton « A# » @ 930,484
+bouton « B » @ 961,514
+bouton « Not » [sélectionné] @ 593,634
+bouton « Aksen » [sélectionné] @ 702,634
+bouton « Slide » @ 818,634
+texte « Oktaf (Down ↓ / Up ↑) » @ 685,718
+icône − @ 857,718
+icône + @ 957,718
+texte « +1 » @ 907,718
+icône − @ 870,802
+icône + @ 957,802
+texte « Nada dasar » @ 692,802
+texte « C » @ 913,802
+bouton ● «  Rekam gerakan knob » [coupé] @ 676,898
+icône (chronomètre) «  1 » [coupé] @ 881,898
+icône (horloge et flèche) [désactivé, coupé] @ 977,901
+bouton (boussole) « Panduan  · Buat bagian kedua 30 % » ⌃ [état « diciutkan »] @ 517,955
+icône (dossier ouvert) « Lagu » @ 48,1027
+icône ↶ « Urungkan » @ 221,1027
+icône ↷ « Ulangi » [désactivé] @ 390,1027
+bouton ▶ « lagu » @ 557,1027
+texte « 120 Tempo » @ 730,1027
+icône (trois points reliés) « Bagikan » @ 904,1027
+onglet (ligne brisée et points) « Struktur » @ 99,1123
+onglet (touches de piano) « Suara » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Lainnya » @ 936,1123
+bouton ✓ @ 268,42
+texte « Pola baru: menggantikan yang lama. » @ 221,42
+texte « Urungkan » @ 443,42
+texte « ●  REC » @ 807,1213
+texte « ✎  Catat » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Mode masukan » @ 385,1213

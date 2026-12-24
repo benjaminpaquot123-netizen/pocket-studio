@@ -1,0 +1,67 @@
+Écran 27 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 200,42
+texte « 간단 » @ 427,42
+icône ● @ 499,42
+bouton ▶ « 이 파트 » @ 571,42
+bouton « 120  템포 » @ 69,114
+bouton « ? » @ 571,114
+icône « 파트: A » ▾ @ 66,180
+bouton « 심벌 » [coupé] @ 87,248
+bouton « 셰이커 » [coupé] @ 235,248
+bouton « 콩가 » [coupé] @ 382,248
+bouton « 잽 » [coupé] @ 529,248
+bouton « 킷: 커스텀 » ▾ @ 100,322
+texte « 패드는 소리를 내고, 칸은 히트를 저장해요. 길게 누르기: 사운드 바꾸기. » @ 396,322
+bouton ● «  내 패드 녹음 » @ 135,413
+icône (chronomètre) «  1 » @ 307,413
+bouton (horloge et flèche) «  방금 연주한 것 저장 » [désactivé] @ 480,412
+bouton « 모든 패드 » @ 508,527
+titre « 스텝: KICK 2 (PAD 1) » @ 188,526
+bouton « ? » @ 312,526
+bouton « 1 » [état « 히트, 세기 100 % »] @ 73,614
+bouton [état « 비어 있음 »] @ 141,614
+bouton [état « 비어 있음 »] @ 208,613
+bouton [état « 비어 있음 »] @ 275,613
+bouton « 2 » [état « 히트, 세기 100 % »] @ 342,613
+bouton [état « 비어 있음 »] @ 409,613
+bouton [état « 비어 있음 »] @ 476,613
+bouton [état « 비어 있음 »] @ 543,613
+bouton « 3 » [état « 히트, 세기 100 % »] @ 73,698
+bouton [état « 비어 있음 »] @ 141,698
+bouton [état « 비어 있음 »] @ 208,697
+bouton [état « 비어 있음 »] @ 275,697
+bouton « 4 » [état « 히트, 세기 100 % »] @ 342,697
+bouton [état « 비어 있음 »] @ 409,697
+bouton [état « 비어 있음 »] @ 476,697
+bouton [état « 비어 있음 »] @ 543,697
+texte « 전체 » @ 134,785
+texte « 1/2 » @ 209,785
+texte « 1/4 » @ 284,785
+texte « ⇠ » @ 424,785
+texte « ⇢ » @ 499,785
+texte « 채우기 » @ 68,785
+texte « 시프트 » @ 358,785
+texte « 지우기 » @ 83,857
+texte « 칸을 탭하면 히트가 들어가고, 손가락을 밀면 여러 개를 그려요. 히트를 길게 누르면: 세기와 롤 (×2~×8). » @ 308,932
+bouton « 1마디 » [sélectionné] @ 137,1008
+bouton « 2 » @ 231,1008
+bouton « 3 » @ 312,1008
+bouton « 4 » @ 393,1008
+texte « 길이 » @ 61,1008
+titre « 패드 사운드 » [coupé] @ 137,1111
+bouton « ? » [coupé] @ 210,1111
+icône ↶ « 실행 취소 » @ 58,1155
+image ↷ @ 153,1143
+bouton ▶ « 곡 » @ 247,1155
+texte « 120 템포 » @ 348,1155
+icône ⋮ « 더보기 » @ 448,1155
+icône (boussole) « 가이드 14 % » [état « 접힘 »] @ 550,1155
+onglet (lignes et note) « 내 곡 » @ 56,1251
+onglet (quatre carrés) « 리듬 » [sélectionné] @ 181,1251
+onglet (touches de piano) « 건반 » @ 307,1251
+onglet (curseurs) « 믹스 » @ 433,1251
+onglet (trois points reliés) « 공유 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

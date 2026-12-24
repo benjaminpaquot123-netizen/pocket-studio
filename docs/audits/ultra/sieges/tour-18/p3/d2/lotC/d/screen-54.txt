@@ -1,0 +1,48 @@
+Écran 54 (540x1170)
+icône ✓ « Mon premier rythme Sauvegardé » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 151,114
+bouton « A » ▾ @ 333,114
+icône ● @ 408,114
+bouton ■ « cette partie » @ 487,114
+bouton « 120  BPM » @ 73,186
+icône (flèches en boucle) « A en boucle mes. 2/4 » [désactivé] @ 252,186
+bouton « ? » @ 495,186
+onglet « Voix Micro » [coupé] @ 34,258
+onglet « Remix Séparer » @ 121,258
+bouton « Basse ronde » ⋮ @ 302,258
+icône ♪ « Son » @ 468,258
+image ← @ 10,259
+image → @ 529,259
+texte « Partie : A » @ 67,321
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » [coupé] @ 270,346
+titre « RÉGLAGES DU SON » @ 163,432
+texte « Forme d'onde » @ 111,477
+bouton (dents de scie) « Scie » [sélectionné] @ 102,540
+bouton (créneaux) « Carré » @ 238,540
+bouton (zigzag) « Triangle » @ 393,540
+dessin @ 270,603
+texte « Coupure » @ 84,603
+texte « 1,8 kHz » @ 458,603
+curseur [état « 1,8 kHz », à 66 %, poignée @ 342,666] @ 270,666
+dessin @ 270,729
+texte « Résonance » @ 97,729
+texte « 35 % » @ 470,729
+curseur [état « 35 % », à 35 %, poignée @ 203,792] @ 270,792
+bouton (touches de piano) « Clavier » @ 443,870
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 124,954
+icône ↷ « Rétablir » [désactivé] @ 175,954
+bouton ■ « le morceau » @ 243,954
+texte « 120 Tempo » @ 333,954
+icône (trois points reliés) « Partager » @ 406,954
+icône (boussole) « Guide 26 % » [état « replié »] @ 483,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

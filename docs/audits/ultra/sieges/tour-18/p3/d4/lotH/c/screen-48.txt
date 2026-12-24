@@ -1,0 +1,26 @@
+Écran 48 (588x1278)
+dessin @ 294,36
+texte « Pad 6 · Hi-hat » @ 213,108
+bouton « Fechar » @ 492,108
+bouton ▶ « Ouvir sozinho » @ 141,195
+texte « Som » @ 47,261
+bouton ✓ « Hi-hat » [sélectionné] @ 156,333
+bouton « Shaker » @ 432,333
+bouton « Charley 2 · Akai MPC60 » @ 156,429
+bouton « Charley 2 · Deep house » @ 432,429
+bouton « Charley 4 · Disco / funk » @ 156,525
+bouton « Charley 2 · Dubstep » @ 432,525
+bouton « Charley 4 · Hard techno » @ 156,621
+bouton « Charley 2 · Jersey club » @ 432,621
+bouton « Charley 6 · LinnDrum » @ 156,717
+bouton « Charley 10 · Lo-fi hip-hop » @ 432,717
+bouton « Charley 2 · Minimal » @ 156,813
+bouton « Charley 2 · Phonk » @ 432,813
+bouton (notes sur une pile) « Todos os sons… » @ 294,909
+texte « Volume do pad » @ 269,981
+texte « 80% » @ 539,981
+curseur [état « 80% », à 80 %, poignée @ 452,1047] @ 294,1047
+texte « Pan do pad » @ 260,1113
+texte « Centro » @ 530,1113
+curseur [état « Centro », à 50 %, poignée @ 294,1179] @ 294,1179
+bouton « Silenciar este pad » [coupé] @ 140,1254

@@ -1,0 +1,30 @@
+Écran 67 (588x1278)
+dessin @ 294,91
+texte « 0:21 » [coupé] @ 66,129
+texte « une partie en boucle » [coupé] @ 218,129
+bouton ▶ «  Écouter » [coupé] @ 466,137
+texte « Longueur de la boucle » @ 140,180
+bouton « 4 » @ 66,231
+bouton « 8 » @ 150,231
+bouton « 11 » [sélectionné] @ 234,231
+bouton « 16 » @ 318,231
+bouton « 32 » @ 404,231
+bouton « Streaming » @ 235,321
+bouton « Club » @ 369,321
+texte « Volume visé » @ 89,321
+bouton « Auto (style) » @ 114,402
+bouton « Désactivée » [sélectionné] @ 289,402
+bouton « ? » @ 400,402
+image (i dans un rond) @ 45,473
+texte « Pas encore de morceau : ta partie part en boucle (11 mesures). » @ 316,486
+bouton « Modifier le morceau » @ 214,564
+bouton (clap de cinéma) «   Vidéo pour les réseaux · 30 s » @ 294,654
+bouton (notes sur une pile) « Enregistrer autrement Piste par piste, MIDI, FLAC… dans Mix » › @ 272,750
+bouton « ? » @ 536,750
+bouton (boîte, flèche vers le bas) « Partager le morceau (.zip) Pour un autre appareil ou une copie de sécurité » › @ 272,861
+bouton « ? » @ 536,861
+bouton « M4A · pour partager » [sélectionné] @ 157,1020
+bouton « WAV · qualité max » @ 414,1020
+bouton (trois points reliés) «   Partager » @ 294,1116
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 272,1227
+bouton « ? » @ 536,1227

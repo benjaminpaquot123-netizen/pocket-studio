@@ -1,0 +1,12 @@
+Écran 65 (540x1170)
+texte « Buatkan aku lagu » @ 161,35
+icône ✕ @ 498,48
+texte « Langkah 1: pilih gaya » @ 120,69
+bouton « Ganti » @ 375,120
+texte « Lagu ini akan dalam mode Pro. » @ 164,120
+texte « Pilih gaya: aku siapkan drumnya, lalu bagian-bagian lagunya. Nanti kamu bisa ubah semuanya. Sentuh kartu untuk baca deskripsinya, ▶ untuk dengar. » @ 270,615
+bouton (éclair) « Techno 10 gaya » ⌄ [état « tertutup »] @ 270,735
+bouton (disque) « House 9 gaya » ⌄ [état « tertutup »] @ 270,831
+bouton (enceinte) « Bass music 7 gaya » ⌄ [état « tertutup »] @ 270,927
+bouton (micro) « Hip-hop 7 gaya » ⌄ [état « tertutup »] @ 270,1023
+bouton ♪ « Lainnya 4 gaya » ⌄ [état « tertutup »] @ 270,1119

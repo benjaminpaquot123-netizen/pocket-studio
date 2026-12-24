@@ -1,0 +1,24 @@
+Écran 105 (540x1170)
+dessin @ 270,36
+texte « 2. » [coupé] @ 66,80
+texte « Bajo audible » [coupé] @ 196,81
+texte « Cantidad 25 % » [coupé] @ 400,78
+texte « Añade los armónicos del grave: el bajo se oye también en un teléfono, que no suena por debajo de 150 Hz. » @ 288,165
+texte « Recortador suave » @ 209,295
+texte « 3. » @ 66,295
+texte « Margen 5 dB » @ 413,295
+texte « Redondea los picos que sobresalen del nivel del sonido: más denso, sin bombear. Perfecto en un bajo, antes del OTT. » @ 288,416
+texte « OTT multibanda » @ 177,546
+texte « 4. » @ 66,546
+texte « Profundidad 75 % » @ 381,546
+texte « Comprime en tres bandas: denso, grande, presente. » @ 288,631
+texte « 5. » @ 66,702
+texte « Filtro » @ 214,702
+texte « Corte 78 Hz » @ 418,702
+texte « Un pasa altos a 78 Hz: quita los graves por debajo. » @ 288,764
+texte « EQ paramétrico » @ 173,858
+texte « 6. » @ 66,858
+texte « Frecuencia 120 Hz » @ 377,858
+texte « Un ecualizador: +3,0 dB en 120 Hz. » @ 288,943
+texte « Envíos: reverb 0 %, eco 0 % » @ 238,1011
+bouton « Ajustar los efectos » @ 212,1080

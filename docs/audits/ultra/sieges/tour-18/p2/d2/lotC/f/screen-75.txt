@@ -1,0 +1,20 @@
+Écran 75 (540x1170)
+dessin @ 270,96
+texte « Bereit zum Teilen? » @ 177,153
+icône ✕ @ 474,174
+bouton « ↓ Weiter unten » @ 125,198
+texte « Gespeichert in Musik › BenStudio: ⁨Acid-Techno-song-club-20261224-051456.wav⁩ » @ 270,264
+champ « Name » contenu « Acid Techno » @ 270,361
+icône ✕ @ 474,368
+texte « 34 Durchgänge · 12 verschiedene Teile » @ 211,473
+texte « 5:06 » @ 66,498
+texte « Lautstärke: −14,0, wie Streaming-Musik (−14 LUFS, der Pegel von Spotify und YouTube) » @ 167,572
+bouton ▶ «  Anhören » @ 413,549
+texte « Details » @ 218,648
+bouton « ? » @ 283,647
+interrupteur « Song auch umbenennen » [non coché] @ 270,723
+bouton « M4A · zum Teilen » @ 143,831
+bouton « WAV · max. Qualität » [sélectionné] @ 155,912
+bouton (trois points reliés) «   Teilen » @ 270,1008
+bouton (dossier) « Meine Dateien Finden und teilen: M4A, WAV, Video, .zip » › @ 248,1119
+bouton « ? » @ 488,1119

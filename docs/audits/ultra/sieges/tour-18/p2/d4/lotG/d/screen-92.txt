@@ -1,0 +1,10 @@
+Écran 92 (540x1170)
+texte « BenStudio » @ 201,92
+texte « Cosa vuoi fare? » @ 233,182
+bouton ✓ « Continua Semplice Il mio primo ritmo Loop di 4 batt. Salvato 1 min fa » → @ 270,502
+bouton (étincelles) « Nuovo brano Uno stile con un tocco, o “Fammi un brano”. » → [coupé] @ 270,899
+bouton « ↓ 8 altri » @ 414,1056
+texte « ●  REC » @ 242,1140
+texte « ✎  Annota » @ 377,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 99,1140

@@ -1,0 +1,42 @@
+Écran 84 (900x1509)
+texte « Change the sound » @ 170,35
+icône ▶ @ 786,48
+icône ✕ @ 858,48
+texte « For pad 1 (Studio kick) » @ 125,69
+onglet ◎ « Kicks » [sélectionné] @ 82,129
+onglet ○ « Snares » @ 226,129
+onglet (main) « Claps » @ 370,129
+onglet (points en rond) « Closed hi-hats » @ 554,129
+onglet (points en rond) « Open hi-hats » @ 776,129
+titre « SOUNDS » @ 109,216
+champ (loupe) « Search a sound (snare, conga, siren…) » contenu «  » @ 450,288
+bouton (neuf points) « Built-in sounds 2 sounds » › @ 450,385
+bouton (neuf points) « Other kit sounds 14 sounds » › @ 450,484
+bouton (cotillons) « Party 22 sounds » › @ 450,583
+texte « Tap ☆ on a sound to find it again in “Favourites”. » @ 262,652
+texte « Tap a sound to hear it, “Use” to put it on pad 1 (Studio kick). » @ 311,691
+titre « SOUND PACKS » @ 162,792
+bouton « ? » @ 260,792
+texte « Download only if you want; each pack can be deleted to free up space. » @ 366,839
+bouton (nuage et flèche) «  Download everything (84 packs, 337.9 MB) » @ 450,901
+texte « Modern 808s » @ 119,972
+bouton « Download » @ 769,985
+texte « 72 sounds · 2 MB » @ 121,1003
+texte « Acid house » @ 106,1056
+bouton « Download » @ 769,1069
+texte « 116 sounds · 2 MB » @ 123,1087
+texte « Acid techno » @ 110,1140
+bouton « Download » @ 769,1153
+texte « 128 sounds · 3 MB » @ 125,1171
+texte « Afro house » @ 104,1224
+bouton « Download » @ 769,1237
+texte « 100 sounds · 2 MB » @ 125,1255
+texte « Afrobeats » @ 98,1308
+bouton « Download » @ 769,1321
+texte « 108 sounds · 2 MB » @ 125,1339
+texte « Akai MPC60 » @ 112,1392
+bouton « Download » @ 769,1405
+texte « 104 sounds · 2 MB » @ 125,1423
+texte « Amapiano » @ 98,1476
+bouton « Download » [coupé] @ 769,1484
+texte « 104 sounds · 2 MB » [coupé] @ 125,1501

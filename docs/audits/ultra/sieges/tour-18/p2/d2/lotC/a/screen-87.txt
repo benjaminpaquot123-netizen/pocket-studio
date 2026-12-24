@@ -1,0 +1,64 @@
+Écran 87 (1035x1243)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 337,42
+texte « Pro » @ 702,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « dit deel » @ 990,42
+bouton « 120  BPM » @ 73,114
+icône « Refrein start maat 1/24 » ▾ @ 248,114
+bouton (flèches en boucle) « Lus » [état « uit »] @ 894,114
+bouton « ? » @ 990,114
+onglet « Drums 16 pads » @ 76,183
+onglet « Zang 1 spoor » @ 212,183
+onglet « Ma chanson préférée Nummer » [sélectionné] @ 404,183
+bouton « Synth » @ 584,183
+bouton + «  Spoor » @ 728,183
+onglet « Audiosporen » @ 101,258
+onglet « Remix » [sélectionné] @ 258,258
+onglet « Stemapparaat » @ 420,258
+onglet « Genereren » @ 592,258
+titre « Nummer: Ma chanson préférée » @ 108,351
+bouton ▶ «  Afspelen » @ 274,376
+texte « Effecten » @ 429,376
+texte « 0:00 / 0:40 · start » @ 108,391
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 391,455
+bouton (casque) [état « uit »] @ 457,455
+texte « Zang » @ 210,455
+texte « Drums » @ 210,515
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 391,515
+bouton (casque) [état « uit »] @ 457,515
+texte « Bas » @ 210,575
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 391,575
+bouton (casque) [état « uit »] @ 457,575
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 391,635
+bouton (casque) [état « uit »] @ 457,635
+texte « Rest » @ 210,635
+bouton (barres de son) «  Sporenbord openen » [coupé] @ 263,706
+titre « Ma chanson préférée » @ 682,406
+icône (poubelle) @ 957,419
+texte « 0:40 · 120 BPM · A mineur » @ 667,437
+texte « Zet elk spoor aan of uit, ook tijdens het afspelen. » @ 882,507
+bouton ▶ «  Luisteren » @ 655,508
+bouton « Drums » [état « Gestopt »] @ 602,602
+bouton « Bas » [état « Gestopt »] @ 715,602
+bouton « Rest » [état « Gestopt »] @ 828,602
+bouton « Zang » [état « Gestopt »] @ 941,602
+bouton + «  Kies een nummer » @ 517,781
+bouton ✂ «  Het nummer knippen » @ 517,868
+bouton (boussole) « Gids  · Zet een ritme neer 17 % » ⌃ [état « ingeklapt »] @ 517,955
+icône (dossier ouvert) « Nummers » @ 48,1027
+icône ↶ « Ongedaan » @ 219,1027
+icône ↷ « Opnieuw » [désactivé] @ 384,1027
+bouton ▶ « het nummer » @ 559,1027
+texte « 120 Tempo » @ 740,1027
+icône (trois points reliés) « Delen » @ 909,1027
+onglet (ligne brisée et points) « Structuur » @ 99,1123
+onglet (touches de piano) « Klanken » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Meer » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Noteren » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedbackmodus » @ 385,1213

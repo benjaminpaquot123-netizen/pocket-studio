@@ -1,0 +1,11 @@
+Écran 14 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 5 (Clap) » @ 165,69
+champ (loupe) « Szukaj dźwięku (werbel, conga, syrena…) » contenu «  » [coupé] @ 600,98
+bouton (neuf points) « Wbudowane dźwięki 1 dźwięk » › @ 600,167
+bouton (neuf points) « Inne dźwięki zestawu 15 dźwięków » › @ 600,266
+bouton ★ « Do tego stylu 2 dźwięki » › @ 600,365
+bouton (cotillons) « Impreza 22 dźwięki » › @ 600,464
+bouton ♪ › « Inne 16 dźwięków » [coupé] @ 600,530

@@ -1,0 +1,54 @@
+Écran 9 (1035x1243)
+icône (dossier ouvert) ✓ « Liquid DnB » @ 330,42
+bouton « Pro » @ 689,42
+icône ↶ [désactivé] @ 764,42
+icône ↷ [désactivé] @ 836,42
+icône ● @ 908,42
+bouton ▶ « this part » @ 985,42
+bouton « 174  BPM » @ 83,123
+icône « Build-up bar 34/216 » ▾ @ 266,123
+bouton (flèches en boucle) « Loop » [état « off »] @ 878,123
+bouton « ? » @ 990,123
+onglet « Timeline » [sélectionné] @ 94,198
+onglet « Parts » @ 234,198
+bouton » [sélectionné] @ 337,198
+bouton (flèches en boucle) @ 409,198
+icône (courbe) @ 484,198
+icône ⇕ @ 562,198
+icône (loupe +) @ 711,198
+icône (loupe −) @ 783,198
+icône (flèches vers les coins) @ 855,198
+icône (? dans un rond) @ 927,198
+icône (quatre coins) @ 999,198
+bouton (boussole) « Guide  · The kick: sound, pattern, where it plays 28 % » ⌄ [état « open »] @ 517,269
+texte « CHAPTER 1 · SOUNDS AND PATTERNS » @ 517,351
+texte « The kick: sound, pattern, where it plays » @ 391,403
+texte « The “two-step” (one hit on the 1, another just after the 3), with one extra little hit at the start of the second bar to make it roll. » @ 517,480
+texte « → » @ 61,560
+texte « Your turn: listen to this sound on its own, then decide. » @ 415,582
+bouton ▶ « Play alone » @ 877,582
+bouton « Keep this sound » @ 517,679
+texte « It does its job: on to the next one. » @ 249,739
+texte « OPEN THE SETTING'S SCREEN » @ 232,791
+texte « ↗ The sheet of the “Kick” track » [coupé] @ 517,836
+texte « ↓ More below » @ 258,884
+texte « ↓ The choices » @ 776,884
+bouton « Later » @ 72,950
+bouton « Skip » @ 183,950
+bouton « Learn more » @ 336,950
+bouton « Don't suggest again » @ 598,950
+bouton ■ « the song » @ 556,1026
+icône ↶ « Undo » [désactivé] @ 218,1026
+icône ↷ « Redo » [désactivé] @ 383,1026
+texte « 174 Tempo » @ 736,1026
+icône (trois points reliés) « Share » @ 907,1026
+icône (dossier ouvert) « Songs » @ 48,1026
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 99,1123
+onglet (touches de piano) « Sounds » @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « More » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

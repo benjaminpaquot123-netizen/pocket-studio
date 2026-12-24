@@ -1,0 +1,6 @@
+Écran 47 (588x1278)
+texte « Zachowaj ten dźwięk » @ 218,524
+champ « Nazwa dźwięku » contenu « Nocny kurs » @ 294,621
+icône ✕ @ 516,628
+texte « Anuluj » @ 350,742
+texte « Zachowaj » @ 483,742

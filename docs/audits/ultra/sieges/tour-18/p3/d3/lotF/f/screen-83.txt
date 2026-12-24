@@ -1,0 +1,80 @@
+Écran 83 (900x1509)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ■ « esta parte » @ 852,42
+bouton « 100  BPM » @ 73,114
+icône (flèches en boucle) « A em loop comp. 1/1 » [désactivé] @ 249,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » @ 76,186
+onglet « Voz Microfone » @ 227,186
+onglet « Remix Separar » @ 379,186
+bouton « Synth » @ 505,186
+bouton « Baixo redondo » ⋮ @ 647,186
+icône ♪ « Som » @ 791,186
+bouton « Efeitos » [coupé] @ 866,186
+image → @ 889,187
+texte « Parte: A » @ 61,249
+bouton « Teclado » @ 83,324
+bouton « Notas » [sélectionné] @ 213,324
+icône (poubelle et traits) «  Limpar » @ 811,324
+texte « Ajustar o som da faixa ↓ » @ 163,411
+bouton ● «  Gravar minha melodia » @ 192,504
+icône (chronomètre) «  1 » @ 422,504
+bouton (horloge et flèche) «  Guardar o que acabei de tocar » @ 652,504
+bouton « ? » @ 860,504
+texte « − » @ 665,621
+texte « + » @ 811,621
+bouton « ✏ Desenhar » [sélectionné] @ 129,621
+bouton « ⬚ Selecionar » @ 316,621
+bouton « Ver tudo » @ 482,621
+texte «   Zoom » @ 590,621
+texte « 102% » @ 738,621
+texte « − » [désactivé] @ 141,702
+icône « 1 comp. » ▾ @ 244,702
+texte « + » @ 347,702
+bouton « 1/16 » @ 507,702
+bouton « 1/8 » [sélectionné] @ 601,702
+bouton « 1/4 » @ 690,702
+bouton « 1/2 » @ 780,702
+texte « Loop » @ 65,702
+texte «   Nota » @ 427,702
+bouton « 1/8 » @ 158,777
+bouton « 1/16 » [sélectionné] @ 251,777
+bouton « 1/16 t » @ 355,777
+bouton « 1/32 » @ 461,777
+texte «   Grade » @ 75,777
+bouton « Acordes » @ 109,858
+bouton « Baixo fantasma » @ 284,858
+texte « No ritmo 50% » @ 480,858
+texte « 100% » @ 621,858
+bouton « ? » @ 693,858
+texte « Limpar » @ 772,858
+texte « comp. » @ 84,915
+bouton « 1 » @ 492,927
+texte « Fá » [coupé] @ 84,976
+texte « Mi » @ 84,1014
+texte « Ré♯ » @ 84,1056
+texte « Ré » @ 84,1098
+texte « Dó♯ » @ 84,1140
+texte « Dó2 » [coupé] @ 84,1173
+dessin « Grade de notas: 4 notas » [coupé] @ 492,1072
+bouton (boussole) « Guia  · A duração e a grade de 8 compassos 10 % » ⌃ [état « recolhido »] @ 450,1221
+icône (dossier ouvert) « Músicas » @ 48,1293
+icône ↶ « Desfazer » @ 193,1293
+icône ↷ « Refazer » [désactivé] @ 332,1293
+bouton ■ « a música » @ 472,1293
+texte « 100 Andamento » @ 621,1293
+icône (trois points reliés) « Compartilhar » @ 783,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

@@ -1,0 +1,65 @@
+Écran 50 (616x1371)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 179,42
+bouton « Einfach » @ 403,42
+icône ● @ 493,42
+bouton ■ « dieser Teil » @ 568,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A im Loop Takt 2/2 » [désactivé] @ 260,114
+bouton « ? » @ 571,114
+bouton « Synth » ⋮ @ 84,186
+icône ♪ « Sound » @ 229,186
+bouton + «  Spur » @ 379,186
+icône « Teil: A » ▾ @ 67,264
+bouton « ✏ Zeichnen » [sélectionné] @ 128,336
+bouton « ⬚ Auswählen » @ 317,336
+bouton « Alle zeigen » @ 496,336
+texte « − » [désactivé] @ 141,417
+icône « 1 Takt » ▾ @ 234,417
+texte « + » @ 327,417
+bouton « 1/16 » @ 487,417
+bouton « 1/8 » [coupé, sélectionné] @ 557,417
+texte « Loop » @ 65,417
+texte «   Note » @ 407,417
+texte « 1 Note » @ 70,498
+texte « Alles » @ 146,498
+texte « Keine » @ 241,498
+texte « ▲ ½ Ton » @ 355,498
+texte « ▼ ½ Ton » @ 485,498
+texte « ▲ Oktave » [coupé] @ 563,498
+texte « Duplizieren » @ 119,573
+texte « Kopieren » @ 264,573
+texte « Takt 1 einfügen » [désactivé] @ 428,573
+texte « In den Takt rücken » [coupé] @ 550,573
+texte « Takt » @ 69,630
+bouton « 1 » @ 335,642
+dessin « E5 » @ 69,690
+dessin « D#5 » @ 69,720
+dessin « D5 » @ 69,750
+dessin « C#5 » @ 69,780
+texte « C5 » @ 69,810
+dessin « H4 » @ 69,840
+dessin « A#4 » @ 69,870
+dessin « A4 » @ 69,900
+dessin « G#4 » @ 69,930
+dessin « G4 » @ 69,960
+dessin « F#4 » @ 69,990
+dessin « F4 » @ 69,1020
+dessin « E4 » @ 69,1050
+dessin « D#4 » @ 69,1080
+dessin « D4 » [coupé] @ 69,1107
+dessin « Notenraster: 1 Note » [coupé] @ 335,897
+icône ↶ « Rückgängig » @ 59,1155
+image ↷ @ 165,1145
+bouton ■ « der Song » @ 265,1155
+texte « 120 Tempo » @ 360,1155
+icône ⋮ « Mehr » @ 455,1155
+icône (boussole) « Guide 23 % » [état « eingeklappt »] @ 554,1155
+onglet (lignes et note) « Mein Song » @ 56,1251
+onglet (quatre carrés) « Rhythmus » @ 181,1251
+onglet (touches de piano) « Tastatur » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Teilen » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Notieren » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback-Modus » @ 176,1341

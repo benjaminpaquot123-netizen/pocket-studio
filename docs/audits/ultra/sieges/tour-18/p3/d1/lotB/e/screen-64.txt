@@ -1,0 +1,25 @@
+Écran 64 (588x1278)
+dessin @ 294,36
+texte « Sound von: Lead » @ 158,108
+texte « Schließen » @ 493,108
+texte « Tippe auf einen Sound: Er ersetzt den Sound dieser Spur im ganzen Song. » @ 294,186
+icône ← @ 60,264
+texte « Pluck » @ 330,264
+bouton (points épars) « FM-Piano DX7-Sounds, Serie 2 » @ 294,360
+icône ☆ @ 516,360
+bouton (points épars) « FM-Rhodes DX7-Sounds, Serie 2 » @ 294,468
+icône ☆ @ 516,468
+bouton (points épars) « FM-Vibraphon DX7-Sounds, Serie 2 » @ 294,576
+icône ☆ @ 516,576
+bouton (points épars) « FM-Glocke DX7-Sounds, Serie 2 » @ 294,684
+icône ☆ @ 516,684
+bouton (points épars) « Marimba Glocken, Holz » [sélectionné] @ 294,792
+icône ☆ @ 516,792
+bouton (points épars) « Glocke Marimba, Glocken, Holz » @ 294,900
+icône ☆ @ 516,900
+bouton (dé) « Zufällig » @ 156,1002
+bouton ★ « Diesen Sound behalten » @ 432,1002
+texte « „Diesen Sound behalten“ legt ihn in deine Favoriten, für alle deine Projekte. » @ 294,1083
+titre « ECHTE INSTRUMENTE » @ 154,1137
+texte « Note für Note aufgenommen. Nur einmal herunterladen (WLAN empfohlen); bis dahin spielt die Spur einen Synth-Sound. » @ 294,1201
+bouton (touches de piano) « Flügel Bald verfügbar » [coupé] @ 294,1266

@@ -1,0 +1,31 @@
+Écran 18 (1035x1243)
+dessin @ 518,93
+icône ✕ @ 932,165
+texte « Siap dibagikan? » @ 195,165
+bouton « ↓ Lanjut di bawah » @ 784,165
+champ « Nama » contenu « Beat pertamaku » @ 518,268
+icône ✕ @ 932,275
+bouton ▶ «  Dengar » @ 878,371
+texte « 0:16 » @ 104,371
+texte « satu bagian yang di-loop » @ 279,376
+texte « Panjang loop » @ 132,440
+bouton « 4 » @ 104,491
+bouton « 8 » [sélectionné] @ 188,491
+bouton « 16 » @ 272,491
+bouton « 32 » @ 358,491
+interrupteur « Ganti nama lagu juga » [non coché] @ 518,581
+bouton « Streaming » @ 314,671
+bouton « Klub » @ 448,671
+bouton « Otomatis (gaya) » @ 612,671
+bouton « Mati » [sélectionné] @ 775,671
+texte « Target loudness » @ 148,671
+bouton « ? » @ 852,671
+image (i dans un rond) @ 83,742
+texte « Belum ada lagu: bagianmu dikirim sebagai loop (8 birama). » @ 540,740
+bouton « Edit lagu » @ 194,805
+bouton (clap de cinéma) «   Video untuk medsos · 30 dtk » @ 518,895
+bouton « M4A · untuk berbagi » [sélectionné] @ 197,1003
+bouton « WAV · kualitas maks » @ 466,1003
+bouton (trois points reliés) «   Bagikan » @ 518,1099
+bouton (dossier) « File-ku Temukan dan bagikan: M4A, WAV, video, .zip » › @ 496,1201
+bouton « ? » @ 946,1201

@@ -1,0 +1,8 @@
+Écran 110 (588x1278)
+texte « Three gestures to know » @ 218,441
+texte « Long press on a step or a note: louder or softer. » @ 294,516
+texte « On a knob: slide up or down; a double tap resets it. » @ 294,606
+texte « A mistake? ↶ fixes everything, as many times as you like. » @ 294,696
+texte « Skip » @ 73,822
+texte « Back » @ 393,822
+bouton « Next » @ 497,822

@@ -1,0 +1,18 @@
+Écran 44 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 10 sur 13 · Afro house » @ 190,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton « Créer tout de suite avec les choix conseillés » @ 294,257
+titre « BASSE » @ 108,370
+texte « Elle joue la note principale de chaque accord, dans le grave : elle fait le lien entre la batterie et l'harmonie. » @ 294,492
+texte « En Afro house : une basse ronde et grave, entre les coups de grosse caisse, qui se baisse à chaque coup (l'effet « pompe ») ; à la fin de la deuxième mesure elle monte d'une note pour relancer. » @ 294,719
+texte « • Mesure : un tour du rythme, quatre temps ; on compte « 1, 2, 3, 4 ». » @ 294,890
+texte « • Accord : plusieurs notes jouées ensemble. » @ 294,965
+texte « • Effet : ce qui change le son (écho, filtre, distorsion…). » @ 294,1040
+texte « Créer cette piste » @ 255,1124
+bouton [allumé] @ 507,1124
+texte « Joue dans Groove, Drop et Break » [coupé] @ 268,1177
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

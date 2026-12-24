@@ -1,0 +1,48 @@
+Écran 49 (900x1509)
+dessin @ 450,36
+texte « Som de Baixo » @ 132,108
+texte « Fechar » @ 822,108
+texte « Toque num som: ele substitui o desta faixa na música inteira. » @ 301,172
+icône ← @ 60,237
+texte « Baixos » @ 486,237
+bouton (vagues) (dents de scie) « Baixo redondo Serra · sustentado » [sélectionné] @ 234,333
+icône ☆ @ 396,333
+bouton (vagues) (zigzag) « Baixo sub Triângulo · sustentado » @ 666,333
+icône ☆ @ 828,333
+bouton (vagues) (dents de scie) « Baixo reese Serra · sustentado » @ 234,441
+icône ☆ @ 396,441
+bouton (vagues) (dents de scie) « Reese moderno Serra · 5 vozes · sustentado » @ 666,442
+icône ☆ @ 828,442
+bouton (vagues) (dents de scie) « Baixo wobble Serra · sustentado » @ 234,551
+icône ☆ @ 396,551
+bouton (vagues) (dents de scie) « Baixo que fala Serra · sustentado » @ 666,551
+icône ☆ @ 828,551
+bouton (vagues) (dents de scie) « Baixo growl Serra · 3 vozes · sustentado » @ 234,660
+icône ☆ @ 396,660
+bouton (vagues) (dents de scie) « Reese DnB Serra · 3 vozes · sustentado » @ 666,660
+icône ☆ @ 828,660
+bouton (vagues) (créneaux) « Baixo riddim Quadrada · sustentado » @ 234,769
+icône ☆ @ 396,769
+bouton (vagues) (dents de scie) « Baixo neuro Serra · 3 vozes · sustentado » @ 666,770
+icône ☆ @ 828,770
+bouton (vagues) (zigzag) « Sub puro Triângulo · sustentado » @ 234,879
+icône ☆ @ 396,879
+bouton (vagues) (dents de scie) « Baixo rolante Serra · sustentado » @ 666,879
+icône ☆ @ 828,879
+bouton (vagues) (dents de scie) « Baixo pluck Serra · curto » @ 234,987
+icône ☆ @ 396,987
+bouton (vagues) (zigzag) « 808 de synth Triângulo · sustentado » @ 666,987
+icône ☆ @ 828,987
+bouton (vagues) (zigzag) « Donk Triângulo · curto » @ 234,1095
+icône ☆ @ 396,1095
+bouton (vagues) (zigzag) « Sub quente Triângulo · sustentado » @ 666,1095
+icône ☆ @ 828,1095
+bouton (dé) « Aleatório » @ 234,1191
+bouton ★ « Guardar este som » @ 666,1191
+texte « “Guardar este som” o salva nos seus favoritos, para todos os seus projetos. » @ 366,1252
+titre « INSTRUMENTOS REAIS » @ 158,1293
+texte « Gravados nota por nota. Para baixar uma vez só (Wi-Fi recomendado); enquanto isso, a faixa toca um som de synth. » @ 450,1344
+bouton (touches de piano) « Piano de cauda Em breve » @ 234,1426
+bouton (touches de piano) « Piano de concerto Em breve » @ 666,1426
+bouton (vagues) « Cordas Em breve » [coupé] @ 234,1495
+bouton (vagues) « Cordas pizzicato Em breve » [coupé] @ 666,1495

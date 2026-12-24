@@ -1,0 +1,7 @@
+Écran 52 (1035x1243)
+texte « Change the sound » @ 428,267
+texte « Rename » @ 428,339
+texte « Colour » @ 428,411
+texte « Duplicate » @ 428,483
+texte « Clear in part A » @ 428,555
+texte « Delete (can be undone) » @ 428,627

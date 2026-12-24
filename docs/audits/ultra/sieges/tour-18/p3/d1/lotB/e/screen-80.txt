@@ -1,0 +1,60 @@
+Écran 80 (588x1278)
+icône (dossier ouvert) ✓ « Afro House 2 Gespeichert » @ 183,42
+texte « Pro » @ 393,42
+icône ● @ 465,42
+bouton ■ « dieser Teil » @ 540,42
+bouton « 122  BPM » @ 73,114
+icône (flèches en boucle) « Drop im Loop Takt 1/8 » ▾ @ 253,114
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 440,114
+bouton « ? » @ 543,114
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 96,157] @ 84,157
+texte « +0,0 » @ 84,190
+icône (étincelles) « 3 » @ 66,228
+image (courbe) @ 99,228
+texte « 1 » @ 117,228
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 216,157] @ 204,157
+texte « +0,0 » @ 204,190
+icône (étincelles) « 4 » @ 185,228
+image (courbe) @ 218,228
+texte « 2 » @ 238,228
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 336,157] @ 324,157
+texte « +0,0 » @ 324,190
+icône (étincelles) « 7 » @ 305,228
+image (courbe) @ 337,228
+texte « 2 » @ 357,228
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 456,157] @ 444,157
+texte « +0,0 » @ 444,190
+icône (étincelles) « 6 » @ 424,228
+image (courbe) @ 457,228
+texte « 3 » @ 477,228
+bouton › « Ihre Klänge zeigen » @ 84,298
+image (courbe) @ 60,419
+texte « Kurven und Effekte » @ 204,405
+texte « 12 Einstellungen bewegen sich von selbst. » @ 285,436
+bouton « Kurven ansehen » @ 165,498
+bouton « Was spielt » @ 423,498
+bouton ● « Aufnehmen » @ 443,633
+titre « KURVEN » @ 191,633
+bouton « ? » @ 195,633
+texte « Lass eine Einstellung sich von selbst bewegen: Wähl sie aus und zeichne ihre Kurve (mit dem Finger oder eine Linie mit zwei Taps). » @ 294,721
+bouton + «  Eine Einstellung automatisieren » @ 261,810
+bouton (vagues) «  Was spielt » @ 148,891
+texte « Riser » [coupé] @ 99,952
+texte « Leeren » [coupé] @ 408,949
+icône (poubelle) [coupé] @ 510,952
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 37 % » ⌃ [état « eingeklappt »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » @ 147,1062
+icône ↷ « Wiederholen » [désactivé] @ 246,1062
+bouton ▶ « der Song » @ 342,1062
+texte « 122 Tempo » @ 438,1062
+icône (trois points reliés) « Teilen » @ 534,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

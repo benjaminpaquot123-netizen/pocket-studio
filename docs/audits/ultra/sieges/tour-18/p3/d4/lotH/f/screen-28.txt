@@ -1,0 +1,25 @@
+Écran 28 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 5 sur 13 · Afro house » @ 185,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton « Créer tout de suite avec les choix conseillés » @ 294,257
+titre « CHARLEY FERMÉ (HI-HAT) » @ 255,388
+bouton [allumé] @ 507,388
+texte « Utiliser cette ligne » @ 294,456
+texte « Le « tic-tic » régulier et léger : il donne la vitesse et le groove. » @ 294,535
+texte « En Afro house : le shaker qui tourne sans arrêt, plus fort entre les coups : la base de tout le groove. » @ 294,654
+texte « 1 » @ 105,786
+texte « 2 » @ 231,786
+texte « 3 » @ 357,786
+texte « 4 » @ 483,786
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 294,850
+texte « Joue dans toutes les parties » @ 236,918
+titre « CHOISIS LE SON » @ 124,1041
+bouton ▶ «   Avec le rythme » @ 382,1041
+icône ← @ 78,1125
+texte « Sons intégrés » @ 330,1125
+bouton « Shaker » (points en rond) [coupé, sélectionné] @ 294,1177
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

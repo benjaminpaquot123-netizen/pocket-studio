@@ -1,0 +1,748 @@
+#0 SIEGE lang=hi device=phone411 font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=left amenee=-
+#0 PREMIER ECRAN reel_s=0.6 simule_s=2.4 jvm_s=953.9 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE b1744cc149 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 308 507
+#1 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=1 target="launch_new « नया गाना »" found=oui covered_by=- bounds=- why=hors-de-portee at=308,507 more="main d'une main, la gauche, écran 616x1371"
+#2 ROUTE launch | MODE pro | EMPREINTE 67d87cbb83 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 110 560
+#2 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=2 target="launch_new « नया गाना »" found=oui covered_by=- bounds=- why=hors-de-portee at=110,560 more="main d'une main, la gauche, écran 616x1371"
+#3 ROUTE launch | MODE pro | EMPREINTE 67d87cbb83 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 200 800 200 1200
+#3 DOIGT launch_remix « रीमिक्स »
+#4 ROUTE launch | MODE pro | EMPREINTE b1744cc149 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 529 1257
+#4 DOIGT scroll_hint « ↓ 4 और »
+#5 ROUTE launch | MODE pro | EMPREINTE f0b1d69132 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 468 1233
+#5 DOIGT launch_demo « एक डेमो सुनो »
+#6 ROUTE dialogue:new_project | MODE pro | EMPREINTE 506168a700 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 308 899
+#6 DOIGT starter_wizard « मेरे लिए एक ट्रैक बनाओ »
+#7 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 71e5ac4518 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 308 921
+#7 DOIGT mode_card_pro « प्रो »
+#8 ROUTE dialogue:wizard | MODE pro | EMPREINTE b8dfafecf8 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 308 1128
+#8 DOIGT wizard_family_Bass music « Bass music »
+#9 ROUTE dialogue:wizard | MODE pro | EMPREINTE ab69db74e0 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CUT « एक बेस जो भारी बीट पर “वॉब वॉब” करता है, जैसे स्लो मोशन में बजी हो: असली dubstep, 2005 के आस-पास लंदन में पैदा हुआ, Skrillex वाले से ज़्यादा डार्क और धीमा। » ellipsized (« … »)
+#9 LAYOUT CUT « आइडिया के लिए: Skrillex – Scary Monsters and Nice Sprites (2010) » ellipsized (« … »)
+#9 LAYOUT CONTRAST « Jungle » 3.50:1 (needs 4.5:1, 16 sp)
+#9 LAYOUT CONTRAST « Bass music · 165 BPM » 1.69:1 (needs 4.5:1, 13 sp)
+#9 > glisse 250 1250 250 750
+#9 DOIGT wizard_style_neurofunk « Neurofunk »
+#10 ROUTE dialogue:wizard | MODE pro | EMPREINTE ba22db4625 | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CUT « आइडिया के लिए: M-Beat feat. General Levy – Incredible (1994) » ellipsized (« … »)
+#10 LAYOUT CUT « हड्डी तक घटाया गया dubstep: रोबोट जैसा गुर्राता बेस वही छोटा फ़्रेज़ दोहराता है, ख़ामोशियों के बीच। ड्रम्स आधी स्पीड पर लगते हैं: अपने टेम्पो से दुगने धीमे महसूस होते हैं। » ellipsized (« … »)
+#10 LAYOUT CUT « आइडिया के लिए: Marshmello & Svdden Death – Sell Out (2019) » ellipsized (« … »)
+#10 > touche 308 1095
+#10 DOIGT wizard_style_riddim « Riddim »
+#11 ROUTE dialogue:wizard | MODE pro | EMPREINTE b29ffd80ae | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT CONTRAST « • Marshmello & Svdden Death – Sell Out (2019) » 1.48:1 (needs 4.5:1, 13 sp)
+#11 > touche 336 1290
+#11 DOIGT wizard_style_choose_riddim « यह स्टाइल चुनो और आगे बढ़ो »
+#12 ROUTE dialogue:wizard | MODE pro | EMPREINTE a35ca6f40f | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CONTRAST « पूरा » 4.37:1 (needs 4.5:1, 16 sp)
+#12 > touche 127 430
+#12 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=12 target="wizard_length_short « छोटा »" found=oui covered_by=- bounds=- why=hors-de-portee at=127,430 more="main d'une main, la gauche, écran 616x1371"
+#13 ROUTE dialogue:wizard | MODE pro | EMPREINTE f271a10931 | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 457 1317
+#13 DOIGT wizard_next « अगला »
+#14 ROUTE dialogue:wizard | MODE pro | EMPREINTE b55d38902e | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 457 1317
+#14 DOIGT wizard_next « अगला »
+#15 ROUTE dialogue:wizard | MODE pro | EMPREINTE d8e3b1f626 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 457 1317
+#15 DOIGT wizard_next « अगला »
+#16 ROUTE dialogue:wizard | MODE pro | EMPREINTE a0d512b9f2 | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 457 1317
+#16 DOIGT wizard_next « अगला »
+#17 ROUTE dialogue:wizard | MODE pro | EMPREINTE f95c6d442f | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 457 1317
+#17 DOIGT wizard_next « अगला »
+#18 ROUTE dialogue:wizard | MODE pro | EMPREINTE b22c2b4c7e | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 457 1317
+#18 DOIGT wizard_next « अगला »
+#19 ROUTE dialogue:wizard | MODE pro | EMPREINTE 25368ca7ec | project=projet-1 no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT CONTRAST « सुझाया गया » 4.15:1 (needs 4.5:1, 12 sp)
+#19 > touche 457 1317
+#19 DOIGT wizard_next « अगला »
+#20 ROUTE dialogue:wizard | MODE pro | EMPREINTE 66cba21c40 | project=projet-1 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 457 1317
+#20 DOIGT wizard_next « अगला »
+#21 ROUTE dialogue:wizard | MODE pro | EMPREINTE f209cd07f0 | project=projet-1 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 269 547
+#21 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=21 target="rien (texte « ये ट्रैक बनाओ »)" found=non covered_by=- bounds=- why=hors-de-portee at=269,547 more="main d'une main, la gauche, écran 616x1371"
+#22 ROUTE dialogue:wizard | MODE pro | EMPREINTE 07f1b8434c | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 457 1317
+#22 DOIGT wizard_next « अगला »
+#23 ROUTE dialogue:wizard | MODE pro | EMPREINTE 59f8346ead | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 457 1317
+#23 DOIGT wizard_create « गाना बनाओ »
+#24 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE db00708386 | project=p-8ca63768 no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT TARGET « ड्रम्स की आवाज़ ड्रम्स चुप करो ऑन » 40 x 22 dp (touch 48 x 48)
+#24 LAYOUT TARGET « ट्रैक ड्रम्स Solo ऑफ़ » 40 x 22 dp (touch 48 x 48)
+#24 LAYOUT TARGET « बेस बेस का साउंड बदलो » 20 x 32 dp (touch 48 x 48)
+#24 LAYOUT TARGET « बेस की आवाज़ बेस चुप करो ऑन » 40 x 22 dp (touch 48 x 48)
+#24 LAYOUT TARGET « ट्रैक बेस Solo ऑफ़ » 40 x 22 dp (touch 48 x 48)
+#24 > touche 307 1251
+#24 DOIGT tab_Mix « मिक्स »
+#25 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f8d456d89d | project=p-8ca63768 no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#25 LAYOUT CONTRAST « Sub drop » 3.91:1 (needs 4.5:1, 13 sp)
+#25 > glisse 324 464 324 500
+#25 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=25 target="volume_5 « बेस 2 की आवाज़ »" found=oui covered_by=- bounds=- why=hors-de-portee at=324,464 more="main d'une main, la gauche, écran 616x1371"
+#26 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE aa8dce5bd6 | project=p-8ca63768 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 330 695
+#26 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=26 target="rien" found=non covered_by=- bounds=- why=hors-de-portee at=330,695 more="main d'une main, la gauche, écran 616x1371"
+#27 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE aa8dce5bd6 | project=p-8ca63768 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 444 969
+#27 DOIGT automation_entry_overview « क्या बज रहा है »
+#28 ROUTE dialogue:what_plays | MODE pro | EMPREINTE d443610d5c | project=p-8ca63768 no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « बंद करो » 3.63:1 (needs 4.5:1, 14 sp)
+#28 > glisse 250 1200 250 300
+#28 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=28 target="rien" found=non covered_by=- bounds=- why=hors-de-portee at=250,300 more="main d'une main, la gauche, écran 616x1371"
+#29 ROUTE dialogue:what_plays | MODE pro | EMPREINTE b0aeb705d3 | project=p-8ca63768 no tuto
+#29 SON Son : rien ne joue.
+#29 > glisse 100 1230 100 830
+#29 DOIGT rien
+#30 ROUTE dialogue:what_plays | MODE pro | EMPREINTE d443610d5c | project=p-8ca63768 no tuto
+#30 SON Son : rien ne joue.
+#30 > glisse 150 1150 150 850
+#30 DOIGT rien (texte « 21. D · ब्रेक : ड्रम्स, बेस, बेस 2, राइज »)
+#31 ROUTE dialogue:what_plays | MODE pro | EMPREINTE 705d3d54fe | project=p-8ca63768 no tuto
+#31 SON Son : rien ne joue.
+#31 > glisse 100 1200 100 780
+#31 DOIGT rien (texte « 29. J · ड्रॉप 3 : ड्रम्स, बेस, बेस 2 »)
+#32 ROUTE dialogue:what_plays | MODE pro | EMPREINTE 4329c55df2 | project=p-8ca63768 no tuto
+#32 SON Son : rien ne joue.
+#32 > glisse 100 1200 100 780
+#32 DOIGT rien (texte « 38. C · ड्रॉप : ड्रम्स, बेस, बेस 2, राइज »)
+#33 ROUTE dialogue:what_plays | MODE pro | EMPREINTE 86a5de7ea2 | project=p-8ca63768 no tuto
+#33 SON Son : rien ne joue.
+#33 > glisse 100 1190 100 780
+#33 DOIGT what_plays_scene_2 « C · ड्रॉप »
+#34 ROUTE dialogue:what_plays | MODE pro | EMPREINTE fbe8166ca7 | project=p-8ca63768 no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « इफ़ेक्ट्स और सेंड » 4.32:1 (needs 4.5:1, 16 sp)
+#34 > glisse 100 1190 100 880
+#34 DOIGT rien
+#35 ROUTE dialogue:what_plays | MODE pro | EMPREINTE 16ea2c27ef | project=p-8ca63768 no tuto
+#35 SON Son : rien ne joue.
+#35 LAYOUT CONTRAST « 38. C · ड्रॉप : ड्रम्स, बेस, बेस 2, राइज़र, Sub drop » 1.50:1 (needs 4.5:1, 14 sp)
+#35 > touche 455 965
+#35 DOIGT act_fx_0_go « एडिट »
+#36 ROUTE dialogue:effects_box_0 | MODE pro | EMPREINTE 5e5954108b | project=p-8ca63768 no tuto
+#36 SON Son : rien ne joue.
+#36 LAYOUT CONTRAST « लगे इफ़ेक्ट्स: 3 / 8 » 3.63:1 (needs 4.5:1, 14 sp)
+#36 LAYOUT CONTRAST « C · ड्रॉप » 1.26:1 (needs 4.5:1, 14 sp)
+#36 LAYOUT CONTRAST « तैयार वाइब्स » 3.63:1 (needs 4.5:1, 14 sp)
+#36 LAYOUT CONTRAST « ? » 3.84:1 (needs 4.5:1, 12 sp)
+#36 > touche 515 1299
+#36 DOIGT fx_close « बंद करो »
+#37 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f8d456d89d | project=p-8ca63768 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 84 780
+#37 DOIGT console_drums_open « इसकी आवाज़ें दिखाओ »
+#38 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE 82a5a7125d | project=p-8ca63768 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT OVERLAP « इसकी आवाज़ें दिखाओ » over the touchable « पैनल बंद करें » (197 x 31 dp)
+#38 LAYOUT OVERLAP « बंद करो » over the touchable « पैनल बंद करें » (41 x 20 dp)
+#38 LAYOUT OVERLAP « Kick » over the touchable « पैनल बंद करें » (30 x 20 dp)
+#38 LAYOUT OVERLAP « -0.5 dB » over the touchable « पैनल बंद करें » (54 x 17 dp)
+#38 LAYOUT OVERLAP « इफ़ेक्ट्स » over the touchable « पैनल बंद करें » (45 x 20 dp)
+#38 LAYOUT OVERLAP « Kick 2 » over the touchable « पैनल बंद करें » (42 x 20 dp)
+#38 LAYOUT OVERLAP « +0.0 dB » over the touchable « पैनल बंद करें » (54 x 17 dp)
+#38 LAYOUT OVERLAP « Snare » over the touchable « पैनल बंद करें » (40 x 20 dp)
+#38 LAYOUT OVERLAP « +1.0 dB » over the touchable « पैनल बंद करें » (54 x 17 dp)
+#38 LAYOUT OVERLAP « Snare 2 » over the touchable « पैनल बंद करें » (52 x 20 dp)
+#38 LAYOUT OVERLAP « Clap » over the touchable « पैनल बंद करें » (31 x 20 dp)
+#38 LAYOUT OVERLAP « Hi-hat » over the touchable « पैनल बंद करें » (43 x 20 dp)
+#38 LAYOUT OVERLAP « Open hi-hat » over the touchable « पैनल बंद करें » (81 x 20 dp)
+#38 LAYOUT OVERLAP « Low tom » over the touchable « पैनल बंद करें » (58 x 20 dp)
+#38 > touche 530 507
+#38 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=38 target="console_pad_fx_2 « इफ़ेक्ट्स · Snare »" found=oui covered_by=- bounds=- why=hors-de-portee at=530,507 more="main d'une main, la gauche, écran 616x1371"
+#39 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE 386cdda909 | project=p-8ca63768 no tuto
+#39 SON Son : rien ne joue.
+#39 > glisse 100 980 100 1250
+#39 DOIGT rien (texte « Hi-hat »)
+#40 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f8d456d89d | project=p-8ca63768 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 559 1251
+#40 DOIGT tab_Plus « और »
+#41 ROUTE plus/tab_Plus | MODE pro | EMPREINTE af06f99fb1 | project=p-8ca63768 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 200 870
+#41 DOIGT tool_Reglages « सेटिंग्स »
+#42 ROUTE settings/tab_Plus | MODE pro | EMPREINTE 2c9a81f7f0 | project=p-8ca63768 no tuto
+#42 SON Son : rien ne joue.
+#42 > glisse 50 1030 50 780
+#42 DOIGT rien
+#43 ROUTE settings/tab_Plus | MODE pro | EMPREINTE 476b3a55d3 | project=p-8ca63768 no tuto
+#43 SON Son : rien ne joue.
+#43 > glisse 50 1030 50 780
+#43 DOIGT rien
+#44 ROUTE settings/tab_Plus | MODE pro | EMPREINTE 6604b9719c | project=p-8ca63768 no tuto
+#44 SON Son : rien ne joue.
+#44 > glisse 50 1030 50 740
+#44 DOIGT rien
+#45 ROUTE settings/tab_Plus | MODE pro | EMPREINTE fa2fbcf064 | project=p-8ca63768 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 181 1251
+#45 DOIGT tab_Sons « साउंड्स »
+#46 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 188c0448ca | project=p-8ca63768 no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 307 1251
+#46 DOIGT tab_Mix « मिक्स »
+#47 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f8d456d89d | project=p-8ca63768 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 60 695
+#47 DOIGT strip_fx_0 « 3 »
+#48 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 5e5c7ca695 | project=p-8ca63768 no tuto
+#48 SON Son : rien ne joue.
+#48 LAYOUT OVERLAP « ड्रम्स » over the touchable « पैनल बंद करें » (39 x 31 dp)
+#48 LAYOUT OVERLAP « चुप » over the touchable « पैनल बंद करें » (19 x 20 dp)
+#48 LAYOUT OVERLAP « सोलो » over the touchable « पैनल बंद करें » (29 x 20 dp)
+#48 LAYOUT OVERLAP « आवाज़ » over the touchable « पैनल बंद करें » (41 x 24 dp)
+#48 LAYOUT OVERLAP « पैन » over the touchable « पैनल बंद करें » (18 x 24 dp)
+#48 LAYOUT OVERLAP « ? » over the touchable « पैनल बंद करें » (7 x 15 dp)
+#48 LAYOUT OVERLAP « सेंटर » over the touchable « पैनल बंद करें » (24 x 19 dp)
+#48 LAYOUT OVERLAP «  क्या हिलता है (1) » over the touchable « पैनल बंद करें » (83 x 20 dp)
+#48 LAYOUT OVERLAP «  कर्व्स » over the touchable « पैनल बंद करें » (31 x 20 dp)
+#48 LAYOUT OVERLAP «  पैड इफ़ेक्ट्स » over the touchable « पैनल बंद करें » (69 x 20 dp)
+#48 LAYOUT OVERLAP « लगे इफ़ेक्ट्स: 3 / 8 » over the touchable « पैनल बंद करें » (105 x 20 dp)
+#48 LAYOUT OVERLAP « 1. कंप्रेसर » over the touchable « पैनल बंद करें » (51 x 20 dp)
+#48 LAYOUT OVERLAP « यहाँ बजता है: » over the touchable « पैनल बंद करें » (62 x 18 dp)
+#48 LAYOUT OVERLAP « सब » over the touchable « पैनल बंद करें » (19 x 20 dp)
+#48 LAYOUT OVERLAP « A · इंट्रो » over the touchable « पैनल बंद करें » (40 x 20 dp)
+#48 LAYOUT OVERLAP « B · बिल्ड-अप » over the touchable « पैनल बंद करें » (76 x 20 dp)
+#48 LAYOUT OVERLAP « C · ड्रॉप » over the touchable « पैनल बंद करें » (41 x 20 dp)
+#48 LAYOUT OVERLAP « 2. Saturation » over the touchable « पैनल बंद करें » (88 x 20 dp)
+#48 LAYOUT OVERLAP « 3. Soft clipper » over the touchable « पैनल बंद करें » (95 x 20 dp)
+#48 LAYOUT OVERLAP « कोई इफ़ेक्ट सिर्फ़ कुछ पार्ट्स में बज सकता है: उनके अक्षरों पर टैप करो। » over the touchable « पैनल बंद करें » (323 x 18 dp)
+#48 LAYOUT OVERLAP «   इफ़ेक्ट जोड़ो » over the touchable « पैनल बंद करें » (73 x 20 dp)
+#48 > touche 60 648
+#48 DOIGT strip_pads_0 «  पैड इफ़ेक्ट्स »
+#49 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE aec162cd69 | project=p-8ca63768 no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT OVERLAP « पैड इफ़ेक्ट्स » over the touchable « पैनल बंद करें » (105 x 31 dp)
+#49 LAYOUT OVERLAP « पैड 1 · Kick » over the touchable « पैनल बंद करें » (70 x 20 dp)
+#49 LAYOUT OVERLAP « पैड 2 · Kick 2 » over the touchable « पैनल बंद करें » (85 x 20 dp)
+#49 LAYOUT OVERLAP « पैड 3 · Snare » over the touchable « पैनल बंद करें » (81 x 20 dp)
+#49 LAYOUT OVERLAP « पैड 4 · Snare 2 » over the touchable « पैनल बंद करें » (94 x 20 dp)
+#49 LAYOUT OVERLAP « पैड 5 · Clap » over the touchable « पैनल बंद करें » (73 x 20 dp)
+#49 LAYOUT OVERLAP « पैड 6 · Hi-hat » over the touchable « पैनल बंद करें » (85 x 20 dp)
+#49 LAYOUT OVERLAP « पैड 7 · Open hi-hat » over the touchable « पैनल बंद करें » (122 x 20 dp)
+#49 LAYOUT OVERLAP « पैड 8 · Low tom » over the touchable « पैनल बंद करें » (100 x 20 dp)
+#49 LAYOUT OVERLAP « पैड 9 · Mid tom » over the touchable « पैनल बंद करें » (97 x 20 dp)
+#49 LAYOUT OVERLAP « पैड 10 · High tom » over the touchable « पैनल बंद करें » (111 x 20 dp)
+#49 LAYOUT OVERLAP « पैड 11 · Rim » over the touchable « पैनल बंद करें » (72 x 20 dp)
+#49 LAYOUT OVERLAP « पैड 12 · Cowbell » over the touchable « पैनल बंद करें » (104 x 20 dp)
+#49 LAYOUT OVERLAP « पैड 13 · Cymbal » over the touchable « पैनल बंद करें » (100 x 20 dp)
+#49 LAYOUT OVERLAP « पैड 14 · Shaker » over the touchable « पैनल बंद करें » (96 x 20 dp)
+#49 LAYOUT OVERLAP « पैड 15 · Conga » over the touchable « पैनल बंद करें » (92 x 20 dp)
+#49 LAYOUT OVERLAP « पैड 16 · Zap » over the touchable « पैनल बंद करें » (74 x 20 dp)
+#49 LAYOUT OVERLAP « इफ़ेक्ट्स · पैड 1 (Kick) » over the touchable « पैनल बंद करें » (127 x 20 dp)
+#49 LAYOUT OVERLAP « लगे इफ़ेक्ट्स: 0 / 8 » over the touchable « पैनल बंद करें » (106 x 20 dp)
+#49 LAYOUT OVERLAP « अभी कोई नहीं: एक इफ़ेक्ट जोड़ो, या कोई तैयार वाइब टैप करो। » over the touchable « पैनल बंद करें » (286 x 18 dp)
+#49 LAYOUT OVERLAP « तैयार वाइब्स » over the touchable « पैनल बंद करें » (67 x 20 dp)
+#49 LAYOUT OVERLAP « इसके लिए: Kick » over the touchable « पैनल बंद करें » (95 x 20 dp)
+#49 LAYOUT OVERLAP « फ़ेवरेट » over the touchable « पैनल बंद करें » (33 x 20 dp)
+#49 LAYOUT OVERLAP « माहौल » over the touchable « पैनल बंद करें » (36 x 20 dp)
+#49 LAYOUT OVERLAP « रंग » over the touchable « पैनल बंद करें » (15 x 20 dp)
+#49 LAYOUT OVERLAP « गंदगी » over the touchable « पैनल बंद करें » (12 x 20 dp)
+#49 LAYOUT OVERLAP « स्टाइल: » over the touchable « पैनल बंद करें » (33 x 18 dp)
+#49 LAYOUT OVERLAP « एसिड » over the touchable « पैनल बंद करें » (33 x 20 dp)
+#49 LAYOUT OVERLAP « Techno » over the touchable « पैनल बंद करें » (51 x 20 dp)
+#49 LAYOUT OVERLAP « DnB » over the touchable « पैनल बंद करें » (28 x 20 dp)
+#49 LAYOUT OVERLAP « Dubstep » over the touchable « पैनल बंद करें » (57 x 20 dp)
+#49 LAYOUT OVERLAP « Punch » over the touchable « पैनल बंद करें » (44 x 20 dp)
+#49 LAYOUT OVERLAP « EDM पंप » over the touchable « पैनल बंद करें » (52 x 20 dp)
+#49 LAYOUT OVERLAP « क्रंची » over the touchable « पैनल बंद करें » (26 x 20 dp)
+#49 LAYOUT OVERLAP « Lo-Fi Tape » over the touchable « पैनल बंद करें » (73 x 20 dp)
+#49 LAYOUT OVERLAP « छोटा कमरा » over the touchable « पैनल बंद करें » (60 x 20 dp)
+#49 LAYOUT OVERLAP « Rumble » over the touchable « पैनल बंद करें » (52 x 20 dp)
+#49 LAYOUT OVERLAP « कोई इफ़ेक्ट नहीं » over the touchable « पैनल बंद करें » (84 x 20 dp)
+#49 LAYOUT OVERLAP « साउंड जैसा है वैसा: कोई इफ़ेक्ट नहीं, मैक्रो आराम पर। » over the touchable « पैनल बंद करें » (244 x 18 dp)
+#49 LAYOUT OVERLAP « सुनने के लिए किसी वाइब पर उँगली रखे रहो; छोड़ो तो तुम्हारा साउंड वापस। » over the touchable « पैनल बंद करें » (341 x 18 dp)
+#49 LAYOUT OVERLAP « XY पैड, ऊपर-नीचे: » over the touchable « पैनल बंद करें » (92 x 4 dp)
+#49 LAYOUT CONTRAST « ? » 1.29:1 (needs 4.5:1, 12 sp)
+#49 > touche 457 189
+#49 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=49 target="pad_fx_2 « पैड 3 · Snare »" found=oui covered_by=- bounds=- why=hors-de-portee at=457,189 more="main d'une main, la gauche, écran 616x1371"
+#50 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE f8a5937dbe | project=p-8ca63768 no tuto
+#50 SON Son : rien ne joue.
+#50 > retour
+#50 RETOUR
+#51 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f8d456d89d | project=p-8ca63768 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 559 1251
+#51 DOIGT tab_Plus « और »
+#52 ROUTE settings/tab_Plus | MODE pro | EMPREINTE fa2fbcf064 | project=p-8ca63768 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 200 870
+#52 DOIGT rien (texte « खुलते समय धड़कन »)
+#53 ROUTE settings/tab_Plus | MODE pro | EMPREINTE fa2fbcf064 | project=p-8ca63768 no tuto
+#53 SON Son : rien ne joue.
+#53 > glisse 50 690 50 1240
+#53 DOIGT rien (texte « बजते समय स्क्रीन ऑन रखो »)
+#54 ROUTE settings/tab_Plus | MODE pro | EMPREINTE fedd1dc59a | project=p-8ca63768 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 405 787
+#54 DOIGT scale_130 « 130% »
+#55 ROUTE plus/tab_Plus | MODE pro | EMPREINTE c7ca215dca | project=p-8ca63768 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 307 1251
+#55 DOIGT tab_Mix « मिक्स »
+#56 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d9b192fcbe | project=p-8ca63768 no tuto
+#56 SON Son : rien ne joue.
+#56 LAYOUT CONTRAST « ? » 3.92:1 (needs 4.5:1, 12 sp)
+#56 > glisse 265 685 265 725
+#56 DOIGT volume_2 « बेस की आवाज़ »
+#57 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a98b25bc18 | project=p-8ca63768 no tuto
+#57 SON Son : rien ne joue.
+#57 > glisse 30 940 30 700
+#57 DOIGT rien
+#58 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE eefccf5ba1 | project=p-8ca63768 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 290 796
+#58 DOIGT rien
+#59 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE eefccf5ba1 | project=p-8ca63768 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 239 796
+#59 DOIGT strip_fx_2 « 7 »
+#60 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 7ae46f7a4b | project=p-8ca63768 no tuto
+#60 SON Son : rien ne joue.
+#60 LAYOUT OVERLAP « बेस » over the touchable « पैनल बंद करें » (38 x 39 dp)
+#60 LAYOUT OVERLAP « बंद करो » over the touchable « पैनल बंद करें » (54 x 26 dp)
+#60 LAYOUT OVERLAP « चुप » over the touchable « पैनल बंद करें » (24 x 26 dp)
+#60 LAYOUT OVERLAP « सोलो » over the touchable « पैनल बंद करें » (37 x 26 dp)
+#60 LAYOUT OVERLAP « आवाज़ » over the touchable « पैनल बंद करें » (53 x 31 dp)
+#60 LAYOUT OVERLAP « -2.7 dB » over the touchable « पैनल बंद करें » (67 x 22 dp)
+#60 LAYOUT OVERLAP « पैन » over the touchable « पैनल बंद करें » (23 x 31 dp)
+#60 LAYOUT OVERLAP « ? » over the touchable « पैनल बंद करें » (9 x 20 dp)
+#60 LAYOUT OVERLAP « सेंटर » over the touchable « पैनल बंद करें » (31 x 25 dp)
+#60 LAYOUT OVERLAP «  क्या हिलता है (3) » over the touchable « पैनल बंद करें » (83 x 52 dp)
+#60 LAYOUT OVERLAP «  कर्व्स » over the touchable « पैनल बंद करें » (40 x 26 dp)
+#60 LAYOUT OVERLAP « इफ़ेक्ट्स » over the touchable « पैनल बंद करें » (58 x 26 dp)
+#60 LAYOUT OVERLAP « लगे इफ़ेक्ट्स: 7 / 8 » over the touchable « पैनल बंद करें » (136 x 26 dp)
+#60 LAYOUT OVERLAP « 1. डिस्टॉर्शन » over the touchable « पैनल बंद करें » (84 x 26 dp)
+#60 LAYOUT OVERLAP « यहाँ बजता है: » over the touchable « पैनल बंद करें » (81 x 24 dp)
+#60 LAYOUT OVERLAP « सब » over the touchable « पैनल बंद करें » (25 x 26 dp)
+#60 LAYOUT OVERLAP « A · इंट्रो » over the touchable « पैनल बंद करें » (54 x 26 dp)
+#60 LAYOUT OVERLAP « B · बिल्ड-अप » over the touchable « पैनल बंद करें » (77 x 26 dp)
+#60 LAYOUT OVERLAP « 2. Parametric EQ » over the touchable « पैनल बंद करें » (149 x 26 dp)
+#60 > glisse 88 638 150 640
+#60 DOIGT sheet_pan_2 « पैन »
+#61 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 7ae46f7a4b | project=p-8ca63768 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 110 638
+#61 DOIGT sheet_pan_2 « पैन »
+#62 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE d43d036196 | project=p-8ca63768 no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT OVERLAP « बाएँ 89% » over the touchable « पैनल बंद करें » (73 x 25 dp)
+#62 > glisse 82 630 230 690
+#62 DOIGT sheet_pan_2 « पैन »
+#63 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE d43d036196 | project=p-8ca63768 no tuto
+#63 SON Son : rien ne joue.
+#63 > glisse 110 634 175 636
+#63 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=63 target="sheet_pan_2 « पैन »" found=oui covered_by=- bounds=- why=hors-de-portee at=175,636 more="main d'une main, la gauche, écran 616x1371"
+#64 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 9f738024a4 | project=p-8ca63768 no tuto
+#64 SON Son : rien ne joue.
+#64 > tape 110 632 2 150
+#64 DOIGT sheet_pan_2 « पैन »
+#65 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 7ae46f7a4b | project=p-8ca63768 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 165 745
+#65 DOIGT strip_moves_2 «  क्या हिलता है (3) »
+#66 ROUTE dialogue:what_plays | MODE pro | EMPREINTE dd2392bc6c | project=p-8ca63768 no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT CONTRAST « सारे ट्रैक्स देखो » 3.63:1 (needs 4.5:1, 14 sp)
+#66 > touche 480 1033
+#66 DOIGT act_lane_1_go « एडिट »
+#67 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 439127cd55 | project=p-8ca63768 no tuto
+#67 SON Son : rien ne joue.
+#67 LAYOUT CUT « E · इंट्रो 2 » ellipsized (« … »)
+#67 LAYOUT CUT « F · इंट्रो 3 » ellipsized (« … »)
+#67 LAYOUT CUT « A · इंट्रो » ellipsized (« … »)
+#67 LAYOUT CUT « B · बिल्ड-अप » ellipsized (« … »)
+#67 LAYOUT CUT « G · बिल्ड-अप 2 » ellipsized (« … »)
+#67 LAYOUT CUT « H · फ़ेक ड्रॉप » ellipsized (« … »)
+#67 LAYOUT CUT « C · ड्रॉप » ellipsized (« … »)
+#67 LAYOUT CUT « I · ड्रॉप 2 » ellipsized (« … »)
+#67 LAYOUT CUT « D · ब्रेक » ellipsized (« … »)
+#67 > touche 55 1215
+#67 DOIGT tab_Structure « स्ट्रक्चर »
+#68 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE dc1575fe07 | project=p-8ca63768 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 163 737
+#68 DOIGT timeline_solo_inst:0 « ट्रैक बेस Solo »
+#69 ROUTE tab_Structure | MODE pro | EMPREINTE a76a411928 | project=p-8ca63768 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 73 740
+#69 DOIGT rien
+#70 ROUTE tab_Structure | MODE pro | EMPREINTE a76a411928 | project=p-8ca63768 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 73 815
+#70 DOIGT timeline_mute_inst:0 « बेस की आवाज़ »
+#71 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE b3716b65f2 | project=p-8ca63768 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 450 257
+#71 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=71 target="timeline_loop « लूप »" found=oui covered_by=- bounds=- why=hors-de-portee at=450,257 more="main d'une main, la gauche, écran 616x1371"
+#72 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 96a2e4e542 | project=p-8ca63768 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 309 1215
+#72 DOIGT tab_Mix « मिक्स »
+#73 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 439127cd55 | project=p-8ca63768 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 166 1090
+#73 DOIGT thumb_undo « आख़िरी काम वापस लो »
+#74 ROUTE console/tab_Mix | MODE pro | EMPREINTE 560adcd4ac | project=p-8ca63768 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 55 1215
+#74 DOIGT tab_Structure « स्ट्रक्चर »
+#75 ROUTE tab_Structure | MODE pro | EMPREINTE 94c7581d42 | project=p-8ca63768 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 200 257
+#75 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=75 target="solo_banner « बेस पर Solo ऑन »" found=oui covered_by=- bounds=- why=hors-de-portee at=200,257 more="main d'une main, la gauche, écran 616x1371"
+#76 ROUTE tab_Structure | MODE pro | EMPREINTE 78bbd44148 | project=p-8ca63768 no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 308 996
+#76 DOIGT guide_bar « गाइड »
+#77 ROUTE tab_Structure | MODE pro | EMPREINTE 5526511c18 | project=p-8ca63768 no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT CONTRAST « शुरुआत के लिए » 4.30:1 (needs 4.5:1, 12 sp)
+#77 > touche 462 1004
+#77 DOIGT guide_card_below « ↓ विकल्प »
+#78 ROUTE tab_Structure | MODE pro | EMPREINTE 3128def02d | project=p-8ca63768 no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT CONTRAST « • » 2.71:1 (needs 4.5:1, 14 sp)
+#78 LAYOUT CONTRAST « Riddim · 5:09 · 44 हिस्से · 11 अलग पार्ट » 3.70:1 (needs 4.5:1, 14 sp)
+#78 > touche 309 1215
+#78 DOIGT tab_Mix « मिक्स »
+#79 ROUTE console/tab_Mix | MODE pro | EMPREINTE 4ac61b64da | project=p-8ca63768 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 140 655
+#79 DOIGT solo_0 « ट्रैक ड्रम्स Solo »
+#80 ROUTE console/tab_Mix | MODE pro | EMPREINTE 452663d3f1 | project=p-8ca63768 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 74 652
+#80 DOIGT mute_0 « ड्रम्स की आवाज़ »
+#81 ROUTE console/tab_Mix | MODE pro | EMPREINTE fd4efbdc72 | project=p-8ca63768 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 74 652
+#81 DOIGT mute_0 « ड्रम्स की आवाज़ »
+#82 ROUTE console/tab_Mix | MODE pro | EMPREINTE 2d24ef9ffa | project=p-8ca63768 no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 182 1215
+#82 DOIGT tab_Sons « साउंड्स »
+#83 ROUTE tab_Sons | MODE pro | EMPREINTE 76ac5444cf | project=p-8ca63768 no tuto
+#83 SON Son : rien ne joue.
+#83 > appui-long 89 760
+#83 DOIGT pad_4 « Clap »
+#83 DIALOGUE 0.5 s
+#84 ROUTE dialogue:library | MODE pro | EMPREINTE 91b0ff0b0b | project=p-8ca63768 no tuto
+#84 SON Son : rien ne joue.
+#84 > retour
+#84 RETOUR
+#84 DIALOGUE 0.2 s
+#85 ROUTE tab_Sons | MODE pro | EMPREINTE 76ac5444cf | project=p-8ca63768 no tuto
+#85 SON Son : rien ne joue.
+#85 > glisse 60 930 60 660
+#85 DOIGT pad_12 « Cymbal »
+#86 ROUTE tab_Sons | MODE pro | EMPREINTE 4147a99015 | project=p-8ca63768 no tuto
+#86 SON Son : rien ne joue.
+#86 LAYOUT CONTRAST « R 45 » 2.89:1 (needs 4.5:1, 9 sp)
+#86 LAYOUT CONTRAST « FX » 2.03:1 (needs 4.5:1, 9 sp)
+#86 LAYOUT CONTRAST « R 50 » 3.06:1 (needs 4.5:1, 9 sp)
+#86 > glisse 60 940 60 660
+#86 DOIGT rien
+#87 ROUTE tab_Sons | MODE pro | EMPREINTE 4352caab79 | project=p-8ca63768 no tuto
+#87 SON Son : rien ne joue.
+#87 > glisse 60 940 60 640
+#87 DOIGT rien
+#88 ROUTE tab_Sons | MODE pro | EMPREINTE 26fe406dc5 | project=p-8ca63768 no tuto
+#88 SON Son : rien ne joue.
+#88 > glisse 60 940 60 640
+#88 DOIGT step_0 « Clap, स्टेप 1 »
+#89 ROUTE tab_Sons | MODE pro | EMPREINTE 93ddbaf7dc | project=p-8ca63768 no tuto
+#89 SON Son : rien ne joue.
+#89 LAYOUT CONTRAST « 3 » 1.80:1 (needs 4.5:1, 14 sp)
+#89 LAYOUT CONTRAST « 4 » 1.50:1 (needs 4.5:1, 14 sp)
+#89 LAYOUT CONTRAST « ▶ » 1.42:1 (needs 4.5:1, 14 sp)
+#89 LAYOUT CONTRAST « फ़ॉलो » 2.23:1 (needs 4.5:1, 14 sp)
+#89 > glisse 30 660 30 1220
+#89 DOIGT rien
+#90 ROUTE tab_Sons | MODE pro | EMPREINTE 58c1e90d2d | project=p-8ca63768 no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 470 890
+#90 DOIGT all_pads « सारे पैड »
+#91 ROUTE tab_Sons | MODE pro | EMPREINTE 2878c005a6 | project=p-8ca63768 no tuto
+#91 SON Son : rien ne joue.
+#91 > glisse 60 940 60 670
+#91 DOIGT rien
+#92 ROUTE tab_Sons | MODE pro | EMPREINTE 69a552b490 | project=p-8ca63768 no tuto
+#92 SON Son : rien ne joue.
+#92 LAYOUT TARGET « Kick, स्टेप 1 हिट, ज़ोर 100 % » 13 x 29 dp (touch 62 x 62)
+#92 LAYOUT TARGET « Kick, स्टेप 2 खाली » 13 x 29 dp (touch 62 x 62)
+#92 LAYOUT TARGET « Kick, स्टेप 3 खाली » 13 x 29 dp (touch 62 x 62)
+#92 LAYOUT TARGET « Kick, स्टेप 4 खाली » 13 x 29 dp (touch 62 x 62)
+#92 LAYOUT TARGET « Kick, स्टेप 5 खाली » 13 x 29 dp (touch 62 x 62)
+#92 LAYOUT TARGET « Kick, स्टेप 6 खाली » 13 x 29 dp (touch 62 x 62)
+#92 LAYOUT TARGET « Kick, स्टेप 7 खाली » 13 x 29 dp (touch 62 x 62)
+#92 LAYOUT TARGET « Kick, स्टेप 8 खाली » 13 x 29 dp (touch 62 x 62)
+#92 LAYOUT TARGET « Kick, स्टेप 9 हिट, ज़ोर 36 % » 13 x 29 dp (touch 62 x 62)
+#92 LAYOUT TARGET « Kick, स्टेप 10 खाली » 13 x 29 dp (touch 62 x 62)
+#92 LAYOUT TARGET « Kick, स्टेप 11 खाली » 13 x 29 dp (touch 62 x 62)
+#92 LAYOUT TARGET « Kick, स्टेप 12 खाली » 13 x 29 dp (touch 62 x 62)
+#92 LAYOUT TARGET « Kick, स्टेप 13 खाली » 13 x 29 dp (touch 62 x 62)
+#92 LAYOUT TARGET « Kick, स्टेप 14 खाली » 13 x 29 dp (touch 62 x 62)
+#92 LAYOUT TARGET « Kick, स्टेप 15 खाली » 13 x 29 dp (touch 62 x 62)
+#92 LAYOUT TARGET « Kick, स्टेप 16 खाली » 13 x 29 dp (touch 62 x 62)
+#92 > glisse 60 860 60 690
+#92 DOIGT drum_page_2 « 3 »
+#93 ROUTE tab_Sons | MODE pro | EMPREINTE d0a41eae71 | project=p-8ca63768 no tuto
+#93 SON Son : rien ne joue.
+#93 LAYOUT CONTRAST « ? » 3.10:1 (needs 4.5:1, 12 sp)
+#93 LAYOUT CONTRAST « 2 » 3.40:1 (needs 4.5:1, 14 sp)
+#93 LAYOUT TARGET « Kick 2, स्टेप 1 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Kick 2, स्टेप 2 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Kick 2, स्टेप 3 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Kick 2, स्टेप 4 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Kick 2, स्टेप 5 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Kick 2, स्टेप 6 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Kick 2, स्टेप 7 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Kick 2, स्टेप 8 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Kick 2, स्टेप 9 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Kick 2, स्टेप 10 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Kick 2, स्टेप 11 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Kick 2, स्टेप 12 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Kick 2, स्टेप 13 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Kick 2, स्टेप 14 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Kick 2, स्टेप 15 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Kick 2, स्टेप 16 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare, स्टेप 1 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare, स्टेप 2 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare, स्टेप 3 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare, स्टेप 4 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare, स्टेप 5 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare, स्टेप 6 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare, स्टेप 7 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare, स्टेप 8 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare, स्टेप 9 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare, स्टेप 10 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare, स्टेप 11 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare, स्टेप 12 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare, स्टेप 13 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare, स्टेप 14 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare, स्टेप 15 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare, स्टेप 16 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare 2, स्टेप 1 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare 2, स्टेप 2 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare 2, स्टेप 3 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare 2, स्टेप 4 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare 2, स्टेप 5 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare 2, स्टेप 6 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare 2, स्टेप 7 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare 2, स्टेप 8 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare 2, स्टेप 9 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare 2, स्टेप 10 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare 2, स्टेप 11 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare 2, स्टेप 12 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare 2, स्टेप 13 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare 2, स्टेप 14 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare 2, स्टेप 15 खाली » 13 x 29 dp (touch 62 x 62)
+#93 LAYOUT TARGET « Snare 2, स्टेप 16 खाली » 13 x 29 dp (touch 62 x 62)
+#93 > touche 124 863
+#93 DOIGT rien (texte « Snare »)
+#94 ROUTE tab_Sons | MODE pro | EMPREINTE d0a41eae71 | project=p-8ca63768 no tuto
+#94 SON Son : rien ne joue.
+#94 > touche 309 1215
+#94 DOIGT tab_Mix « मिक्स »
+#95 ROUTE console/tab_Mix | MODE pro | EMPREINTE 2d24ef9ffa | project=p-8ca63768 no tuto
+#95 SON Son : rien ne joue.
+#95 > glisse 30 930 30 690
+#95 DOIGT rien
+#96 ROUTE console/tab_Mix | MODE pro | EMPREINTE 28ffc123ef | project=p-8ca63768 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 398 874
+#96 DOIGT strip_fx_5 « 6 »
+#97 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 6f006b4ad0 | project=p-8ca63768 no tuto
+#97 SON Son : rien ne joue.
+#97 LAYOUT OVERLAP « बेस 2 » over the touchable « पैनल बंद करें » (62 x 39 dp)
+#97 LAYOUT OVERLAP « +0.0 dB » over the touchable « पैनल बंद करें » (67 x 22 dp)
+#97 LAYOUT OVERLAP «  क्या हिलता है (1) » over the touchable « पैनल बंद करें » (83 x 52 dp)
+#97 LAYOUT OVERLAP « लगे इफ़ेक्ट्स: 6 / 8 » over the touchable « पैनल बंद करें » (137 x 26 dp)
+#97 > touche 140 652
+#97 DOIGT sheet_pan_5 « पैन »
+#98 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE e8e5655d8a | project=p-8ca63768 no tuto
+#98 SON Son : rien ne joue.
+#98 LAYOUT OVERLAP « बाएँ 76% » over the touchable « पैनल बंद करें » (73 x 25 dp)
+#98 > retour
+#98 RETOUR
+#99 ROUTE console/tab_Mix | MODE pro | EMPREINTE 28ffc123ef | project=p-8ca63768 no tuto
+#99 SON Son : rien ne joue.
+#99 > touche 86 874
+#99 DOIGT strip_fx_0 « 3 »
+#100 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 3e0b450a83 | project=p-8ca63768 no tuto
+#100 SON Son : rien ne joue.
+#100 LAYOUT OVERLAP « ड्रम्स » over the touchable « पैनल बंद करें » (50 x 39 dp)
+#100 LAYOUT OVERLAP «  पैड इफ़ेक्ट्स » over the touchable « पैनल बंद करें » (91 x 26 dp)
+#100 LAYOUT OVERLAP « लगे इफ़ेक्ट्स: 3 / 8 » over the touchable « पैनल बंद करें » (137 x 26 dp)
+#100 LAYOUT OVERLAP « 1. कंप्रेसर » over the touchable « पैनल बंद करें » (66 x 26 dp)
+#100 LAYOUT OVERLAP « 2. Saturation » over the touchable « पैनल बंद करें » (115 x 7 dp)
+#100 LAYOUT CONTRAST « 2. Saturation » 3.27:1 (needs 4.5:1, 14 sp)
+#100 > touche 308 861
+#100 DOIGT strip_pads_0 «  पैड इफ़ेक्ट्स »
+#101 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE 03fa89447a | project=p-8ca63768 no tuto
+#101 SON Son : rien ne joue.
+#101 LAYOUT OVERLAP « पैड इफ़ेक्ट्स » over the touchable « पैनल बंद करें » (134 x 39 dp)
+#101 LAYOUT OVERLAP « पैड 1 · Kick » over the touchable « पैनल बंद करें » (91 x 26 dp)
+#101 LAYOUT OVERLAP « पैड 2 · Kick 2 » over the touchable « पैनल बंद करें » (111 x 26 dp)
+#101 LAYOUT OVERLAP « पैड 3 · Snare » over the touchable « पैनल बंद करें » (108 x 26 dp)
+#101 LAYOUT OVERLAP « पैड 4 · Snare 2 » over the touchable « पैनल बंद करें » (125 x 26 dp)
+#101 LAYOUT OVERLAP « पैड 5 · Clap » over the touchable « पैनल बंद करें » (96 x 26 dp)
+#101 LAYOUT OVERLAP « पैड 6 · Hi-hat » over the touchable « पैनल बंद करें » (112 x 26 dp)
+#101 LAYOUT OVERLAP « पैड 7 · Open hi-hat » over the touchable « पैनल बंद करें » (162 x 26 dp)
+#101 LAYOUT OVERLAP « पैड 8 · Low tom » over the touchable « पैनल बंद करें » (130 x 26 dp)
+#101 LAYOUT OVERLAP « पैड 9 · Mid tom » over the touchable « पैनल बंद करें » (127 x 26 dp)
+#101 LAYOUT OVERLAP « पैड 10 · High tom » over the touchable « पैनल बंद करें » (144 x 26 dp)
+#101 LAYOUT OVERLAP « पैड 11 · Rim » over the touchable « पैनल बंद करें » (92 x 26 dp)
+#101 LAYOUT OVERLAP « पैड 12 · Cowbell » over the touchable « पैनल बंद करें » (135 x 26 dp)
+#101 LAYOUT OVERLAP « पैड 13 · Cymbal » over the touchable « पैनल बंद करें » (131 x 26 dp)
+#101 LAYOUT OVERLAP « पैड 14 · Shaker » over the touchable « पैनल बंद करें » (126 x 26 dp)
+#101 LAYOUT OVERLAP « पैड 15 · Conga » over the touchable « पैनल बंद करें » (121 x 26 dp)
+#101 LAYOUT OVERLAP « पैड 16 · Zap » over the touchable « पैनल बंद करें » (98 x 26 dp)
+#101 LAYOUT OVERLAP « इफ़ेक्ट्स · पैड 1 (Kick) » over the touchable « पैनल बंद करें » (165 x 26 dp)
+#101 LAYOUT OVERLAP « लगे इफ़ेक्ट्स: 0 / 8 » over the touchable « पैनल बंद करें » (137 x 26 dp)
+#101 LAYOUT OVERLAP « अभी कोई नहीं: एक इफ़ेक्ट जोड़ो, या कोई तैयार वाइब टैप करो। » over the touchable « पैनल बंद करें » (341 x 48 dp)
+#101 LAYOUT OVERLAP «   इफ़ेक्ट जोड़ो » over the touchable « पैनल बंद करें » (97 x 26 dp)
+#101 > touche 362 733
+#101 DOIGT pad_fx_10 « पैड 11 · Rim »
+#102 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE 4da4993556 | project=p-8ca63768 no tuto
+#102 SON Son : rien ne joue.
+#102 LAYOUT OVERLAP « इफ़ेक्ट्स · पैड 11 (Rim) » over the touchable « पैनल बंद करें » (167 x 26 dp)
+#102 > touche 308 1299
+#102 DOIGT fx_add_26 «   इफ़ेक्ट जोड़ो »
+#103 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE 0e16f40c7f | project=p-8ca63768 no tuto
+#103 SON Son : rien ne joue.
+#103 LAYOUT OVERLAP «   इफ़ेक्ट्स की लिस्ट बंद करो » over the touchable « पैनल बंद करें » (192 x 26 dp)
+#103 LAYOUT OVERLAP « जो इफ़ेक्ट्स चाहिए उन पर टैप करो: वो एक के बाद एक, क्रम से जुड़ते हैं। » over the touchable « पैनल बंद करें » (360 x 11 dp)
+#103 > glisse 30 1300 30 680
+#103 DOIGT rien
+#104 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE 345cfd7104 | project=p-8ca63768 no tuto
+#104 SON Son : rien ne joue.
+#104 LAYOUT OVERLAP « पैड 12 · Cowbell » over the touchable « पैनल बंद करें » (135 x 15 dp)
+#104 LAYOUT OVERLAP « पैड 13 · Cymbal » over the touchable « पैनल बंद करें » (131 x 15 dp)
+#104 LAYOUT OVERLAP « जो इफ़ेक्ट्स चाहिए उन पर टैप करो: वो एक के बाद एक, क्रम से जुड़ते हैं। » over the touchable « पैनल बंद करें » (360 x 48 dp)
+#104 LAYOUT OVERLAP « डिस्टॉर्शन और रंग » over the touchable « पैनल बंद करें » (122 x 26 dp)
+#104 LAYOUT OVERLAP « इक्वलाइज़र » over the touchable « पैनल बंद करें » (81 x 26 dp)
+#104 LAYOUT OVERLAP « Saturation » over the touchable « पैनल बंद करें » (93 x 26 dp)
+#104 LAYOUT OVERLAP « Bitcrusher » over the touchable « पैनल बंद करें » (93 x 26 dp)
+#104 LAYOUT OVERLAP « Parametric EQ » over the touchable « पैनल बंद करें » (127 x 26 dp)
+#104 LAYOUT OVERLAP « पुराना विनाइल » over the touchable « पैनल बंद करें » (101 x 26 dp)
+#104 LAYOUT OVERLAP « वॉकी-टॉकी » over the touchable « पैनल बंद करें » (78 x 26 dp)
+#104 LAYOUT OVERLAP « डिस्टॉर्शन » over the touchable « पैनल बंद करें » (66 x 26 dp)
+#104 LAYOUT OVERLAP « सुनाई देने वाला बेस » over the touchable « पैनल बंद करें » (134 x 26 dp)
+#104 LAYOUT OVERLAP « फ़िल्टर और मूवमेंट » over the touchable « पैनल बंद करें » (129 x 26 dp)
+#104 LAYOUT OVERLAP « Chorus » over the touchable « पैनल बंद करें » (65 x 7 dp)
+#104 LAYOUT OVERLAP « फ़िल्टर » over the touchable « पैनल बंद करें » (47 x 7 dp)
+#104 LAYOUT CONTRAST « Chorus » 3.54:1 (needs 4.5:1, 14 sp)
+#104 > touche 140 928
+#104 DOIGT fx_pick_26_EQ « इक्वलाइज़र »
+#105 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE fabcdcc152 | project=p-8ca63768 no tuto
+#105 SON Son : rien ne joue.
+#105 LAYOUT OVERLAP « लगे इफ़ेक्ट्स: 1 / 8 » over the touchable « पैनल बंद करें » (133 x 26 dp)
+#105 LAYOUT OVERLAP « 1. इक्वलाइज़र » over the touchable « पैनल बंद करें » (99 x 26 dp)
+#105 LAYOUT OVERLAP « लो » over the touchable « पैनल बंद करें » (17 x 26 dp)
+#105 LAYOUT OVERLAP « 0.0 dB » over the touchable « पैनल बंद करें » (55 x 22 dp)
+#105 LAYOUT OVERLAP « मिड » over the touchable « पैनल बंद करें » (27 x 26 dp)
+#105 LAYOUT OVERLAP « हाई » over the touchable « पैनल बंद करें » (23 x 26 dp)
+#105 > touche 182 1215
+#105 DOIGT rien (texte « मिड »)
+#106 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE fabcdcc152 | project=p-8ca63768 no tuto
+#106 SON Son : rien ne joue.
+#106 > retour
+#106 RETOUR
+#107 ROUTE console/tab_Mix | MODE pro | EMPREINTE 28ffc123ef | project=p-8ca63768 no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 55 1215
+#107 DOIGT tab_Structure « स्ट्रक्चर »
+#108 ROUTE tab_Structure | MODE pro | EMPREINTE a76a411928 | project=p-8ca63768 no tuto
+#108 SON Son : rien ne joue.
+#108 > touche 163 815
+#108 DOIGT timeline_solo_inst:0 « सभी ट्रैक फिर से सुनो »
+#109 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE dc1575fe07 | project=p-8ca63768 no tuto
+#109 SON Son : rien ne joue.
+#109 > touche 556 1090
+#109 DOIGT thumb_share « मेरा गाना शेयर करो »
+#109 DIALOGUE 0.3 s
+#110 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 22bdef3279 | project=p-8ca63768 no tuto
+#110 SON Son : rien ne joue.
+#110 LAYOUT OVERLAP « शेयर करने को तैयार? » over the touchable « पैनल बंद करें » (225 x 39 dp)
+#110 LAYOUT OVERLAP « ↓ नीचे और है » over the touchable « पैनल बंद करें » (75 x 22 dp)
+#110 LAYOUT OVERLAP « नाम » over the touchable « पैनल बंद करें » (23 x 24 dp)
+#110 LAYOUT OVERLAP « 5:09 » over the touchable « पैनल बंद करें » (61 x 35 dp)
+#110 LAYOUT OVERLAP « 44 हिस्से · 11 अलग पार्ट » over the touchable « पैनल बंद करें » (133 x 52 dp)
+#110 LAYOUT OVERLAP « आवाज़: −7.5, तुम्हारी शैली की सामान्य आवाज़ » over the touchable « पैनल बंद करें » (186 x 48 dp)
+#110 LAYOUT OVERLAP « डिटेल्स » over the touchable « पैनल बंद करें » (32 x 12 dp)
+#110 LAYOUT OVERLAP «  सुनो » over the touchable « पैनल बंद करें » (35 x 26 dp)
+#110 LAYOUT OVERLAP « गाने का नाम भी बदलें » over the touchable « पैनल बंद करें » (139 x 26 dp)
+#110 LAYOUT OVERLAP « M4A · शेयर करने के लिए » over the touchable « पैनल बंद करें » (183 x 26 dp)
+#110 LAYOUT OVERLAP « WAV · मैक्स क्वालिटी » over the touchable « पैनल बंद करें » (159 x 26 dp)
+#110 LAYOUT OVERLAP «   शेयर करो » over the touchable « पैनल बंद करें » (85 x 31 dp)
+#110 LAYOUT OVERLAP « मेरी फ़ाइलें » over the touchable « पैनल बंद करें » (72 x 26 dp)
+#110 LAYOUT OVERLAP « ढूँढो और शेयर करो: M4A, WAV, वीडियो, .zip » over the touchable « पैनल बंद करें » (210 x 48 dp)
+#110 > glisse 30 1300 30 660
+#110 DOIGT rien
+#110 DIALOGUE 0.2 s
+#111 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 22bdef3279 | project=p-8ca63768 no tuto
+#111 SON Son : rien ne joue.
+#111 > glisse 60 1100 60 650
+#111 DOIGT rien
+#111 DIALOGUE 0.2 s
+#112 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 22bdef3279 | project=p-8ca63768 no tuto
+#112 SON Son : rien ne joue.
+#112 RIEN NE CHANGE (3 écrans identiques)
+#112 BENCH-VERDICT ok where=seat.budget
+#112 FIN : abandon : budget (120 gestes, 111 faits, 19 images)

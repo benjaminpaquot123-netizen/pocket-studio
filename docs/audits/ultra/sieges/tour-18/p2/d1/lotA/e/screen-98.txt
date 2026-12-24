@@ -1,0 +1,31 @@
+Écran 98 (616x1371)
+dessin @ 308,47
+texte « बंद करो » @ 520,141
+texte « बेस 2 » @ 255,141
+bouton « चुप » @ 81,247
+bouton « सोलो » @ 208,247
+texte « आवाज़ » @ 258,337
+texte « +0.0 dB » @ 535,337
+curseur [état « +0.0 dB », à 80 %, poignée @ 473,428] @ 308,428
+texte « पैन » @ 48,522
+bouton « ? » @ 93,522
+texte « बाएँ 76% » @ 530,522
+curseur [état « बाएँ 76% », à 12 %, poignée @ 113,617] @ 308,617
+bouton (barres de son) «  क्या हिलता है (1) » @ 165,739
+bouton (courbe) «  कर्व्स » @ 450,731
+texte « इफ़ेक्ट्स » @ 74,833
+texte « लगे इफ़ेक्ट्स: 6 / 8 » @ 134,892
+bouton « 1. डिस्टॉर्शन » @ 308,967
+icône ⏻ @ 256,1061
+icône ⌃ [désactivé] @ 350,1061
+icône ⌄ @ 444,1061
+icône ✕ @ 538,1061
+bouton « सब » [sélectionné] @ 217,1163
+bouton « A · इंट्रो » @ 353,1163
+bouton « B · बिल्ड-अप » [coupé] @ 511,1163
+texte « यहाँ बजता है: » @ 92,1163
+bouton « 2. Parametric EQ » @ 308,1265
+icône ⏻ [coupé] @ 256,1345
+icône ⌃ [coupé] @ 350,1345
+icône ⌄ [coupé] @ 444,1345
+icône ✕ [coupé] @ 538,1345

@@ -1,0 +1,55 @@
+Écran 65 (616x1371)
+icône (dossier ouvert) ✓ « Jersey club تم الحفظ » @ 419,42
+bouton « بسيط » @ 192,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône « مقدمة المازورة 1/104 » ▾ @ 378,126
+bouton « 140  السرعة » @ 541,126
+bouton « ? » @ 45,126
+texte « المكس » @ 558,216
+bouton « ? » @ 362,216
+bouton « ▶ تكرار الجزء » @ 239,216
+bouton « ? » @ 139,216
+texte «  · Jersey club » @ 451,216
+bouton « ↺ إعادة كل شيء إلى الطبيعي » @ 456,297
+texte « دورك: ارفع ما يجب أن يُسمع، واخفض ما يزعج. المس ▶ لتسمع مسارًا وحده. » @ 305,390
+bouton « الطبول ▸ » [état « مغلق »] @ 532,489
+curseur [état « عادي », à 80 %, poignée @ 532,586] @ 532,669
+texte « عادي » @ 532,831
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 560,899
+bouton ▶ @ 506,885
+texte « Acid 303 » @ 400,489
+curseur [état « عادي », à 80 %, poignée @ 400,586] @ 400,669
+texte « عادي » @ 400,831
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 425,899
+bouton ▶ @ 374,885
+texte « اللحن » @ 277,489
+curseur [état « عادي », à 80 %, poignée @ 277,586] @ 277,669
+texte « عادي » @ 277,831
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 302,899
+bouton ▶ @ 251,885
+texte « لحن مضاد » @ 154,489
+curseur [état « عادي », à 80 %, poignée @ 154,586] @ 154,669
+texte « عادي » @ 154,831
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 179,899
+bouton ▶ @ 128,885
+texte « خلفية مزعجة » [coupé] @ 71,489
+curseur [coupé, état « ⁦−14⁩ », à 34 %, poignée @ 72,710] @ 72,669
+bouton (haut-parleur barré) [coupé, état « متوقف »] @ 72,890
+bouton › @ 42,738
+bouton « ↓ المزيد في الأسفل » @ 127,989
+bouton (boussole) « المرشد  · تغيير صوت 32 % » ⌃ [état « مطويّ »] @ 308,1079
+bouton ▶ « الأغنية » @ 314,1153
+icône ↶ « تراجع » @ 539,1153
+image ↷ @ 427,1139
+texte « 140 السرعة » @ 195,1153
+icône ⋮ « المزيد » @ 77,1153
+onglet (lignes et note) « أغنيتي » @ 559,1251
+onglet (quatre carrés) « الإيقاع » @ 434,1251
+onglet (touches de piano) « لوحة المفاتيح » @ 309,1251
+onglet (curseurs) « المكس » [sélectionné] @ 183,1251
+onglet (trois points reliés) « مشاركة » @ 57,1251
+texte « ●  REC » @ 228,1341
+texte « ✎  دوّن » @ 132,1341
+texte « ⋯ » @ 48,1341
+texte « وضع الملاحظات » @ 440,1341

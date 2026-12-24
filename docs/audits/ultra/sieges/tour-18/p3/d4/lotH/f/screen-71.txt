@@ -1,0 +1,67 @@
+Écran 71 (588x1278)
+icône (dossier ouvert) ✓ « Afro house » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ■ « cette partie » @ 535,42
+bouton « 122 Tempo » @ 60,123
+icône (flèches en boucle) « Intro 2 en boucle mesure 8/8 » ▾ @ 267,123
+bouton (flèches en boucle) [allumé, état « activé »] @ 462,123
+bouton « ? » @ 543,123
+bouton « Souffle montant Synthé » [coupé] @ 64,204
+bouton « Sub drop pur » @ 201,204
+bouton « Ma mélodie Vibraphone FM » ⋮ @ 431,204
+image ← @ 10,205
+image → @ 577,205
+icône (flèches en boucle) « Partie : E · Intro 2 » ▾ @ 166,283
+texte « Elle tourne en boucle pendant que tu la modifies. ⟳ Boucler, en haut, pour reprendre le morceau. » @ 294,367
+texte « Ta prise : 3 notes » @ 148,480
+bouton « Remettre en rythme » @ 294,566
+bouton « Garder » @ 108,566
+bouton « Refaire » @ 479,566
+texte « Do » [désactivé, état « Hors de la gamme du morceau »] @ 37,761
+bouton @ 57,717
+dessin « Ré 3 » [désactivé, état « Hors de la gamme du morceau »] @ 76,761
+bouton @ 96,717
+bouton @ 115,761
+dessin « Fa 3 » [désactivé, état « Hors de la gamme du morceau »] @ 154,761
+bouton @ 175,717
+dessin « Sol 3 » [désactivé, état « Hors de la gamme du morceau »] @ 193,761
+bouton @ 215,717
+bouton @ 232,761
+dessin « La♯ 3 » [désactivé, état « Hors de la gamme du morceau »] @ 254,717
+bouton @ 271,761
+texte « Do » [désactivé, état « Hors de la gamme du morceau »] @ 310,761
+bouton @ 333,717
+dessin « Ré 4 » [désactivé, état « Hors de la gamme du morceau »] @ 349,761
+bouton @ 372,717
+bouton @ 388,761
+dessin « Fa 4 » [désactivé, état « Hors de la gamme du morceau »] @ 427,761
+bouton @ 451,717
+dessin « Sol 4 » [désactivé, état « Hors de la gamme du morceau »] @ 466,761
+bouton @ 491,717
+bouton @ 505,761
+dessin « La♯ 4 » [désactivé, état « Hors de la gamme du morceau »] @ 530,717
+bouton @ 544,761
+icône − [coupé] @ 315,932
+icône + [coupé] @ 510,932
+texte « Octave 3 » [coupé] @ 412,942
+titre « CLAVIER » [coupé] @ 143,939
+bouton « ? » [coupé] @ 222,939
+bouton (boussole) « Guide  · Le kick (le « boum ») 37 % » ⌃ [état « replié »] @ 294,988
+icône ↶ « Annuler » @ 65,1061
+image ↷ @ 168,1048
+bouton ▶ « le morceau » @ 291,1061
+texte « 122 Tempo » @ 419,1061
+icône ⋮ « Plus » @ 524,1061
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+image (boussole) @ 63,774
+texte « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » @ 315,774
+bouton « Compris » @ 453,868
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

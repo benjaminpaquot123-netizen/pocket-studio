@@ -1,0 +1,372 @@
+#0 SIEGE lang=en device=foldable font=130 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.6 simule_s=2.4 jvm_s=283.7 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 1e8819bd5c | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 518 546
+#1 DOIGT launch_new « New song »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE 479c5b4659 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 517 418
+#2 DOIGT starter_wizard « Make me a song »
+#3 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 2c5f25c455 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 517 1117
+#3 DOIGT mode_card_pro « Pro »
+#4 ROUTE dialogue:wizard | MODE pro | EMPREINTE 726003a845 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 517 1000
+#4 DOIGT wizard_family_Bass music « Bass music »
+#5 ROUTE dialogue:wizard | MODE pro | EMPREINTE 950f458aa6 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CUT « A bass that goes “wob wob” over a heavy beat that seems played in slow motion: the original dubstep, born in London around 2005, darker and slower than Skrillex's. » ellipsized (« … »)
+#5 > touche 517 1201
+#5 DOIGT wizard_style_liquid_dnb « Liquid DnB »
+#6 ROUTE dialogue:wizard | MODE pro | EMPREINTE 91529539c4 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > glisse 517 1050 517 500
+#6 DOIGT wizard_style_dubstep « Dubstep »
+#7 ROUTE dialogue:wizard | MODE pro | EMPREINTE 9f76643e17 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 546 808
+#7 DOIGT wizard_style_play_liquid_dnb «  Create and listen »
+#8 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 98ef700263 | project=p-2fdeac1f no tuto
+#8 SON Son : le morceau joue (partie « B »).
+#8 > touche 484 201
+#8 DOIGT timeline_lanes
+#9 ROUTE guide_panel/tab_Structure | MODE pro | EMPREINTE a731eedaf8 | project=p-2fdeac1f no tuto
+#9 SON Son : le morceau joue (partie « B »).
+#9 LAYOUT CONTRAST « CHAPTER 1 · SOUNDS AND PATTERNS » 4.37:1 (needs 4.5:1, 12 sp)
+#9 > touche 1005 269
+#9 DOIGT guide_bar « Guide »
+#10 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE d36043995e | project=p-2fdeac1f no tuto
+#10 SON Son : le morceau joue (partie « B »).
+#10 LAYOUT CUT « Counter-melody » ellipsized (« … »)
+#10 > touche 562 201
+#10 DOIGT timeline_height
+#11 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 65ea2bcd7b | project=p-2fdeac1f no tuto
+#11 SON Son : le morceau joue (partie « H »).
+#11 > touche 562 201
+#11 DOIGT timeline_height
+#12 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE f5cd98e31d | project=p-2fdeac1f no tuto
+#12 SON Son : le morceau joue (partie « H »).
+#12 > touche 927 201
+#12 DOIGT timeline_help
+#13 ROUTE dialogue:timeline_help_text | MODE pro | EMPREINTE 683eab0195 | project=p-2fdeac1f no tuto
+#13 SON Son : le morceau joue (partie « H »).
+#13 LAYOUT CONTRAST « • Long press a cell: open it, change its part, repeat, cut, duplicate. » 4.01:1 (needs 4.5:1, 14 sp)
+#13 LAYOUT CONTRAST « Got it » 4.40:1 (needs 4.5:1, 14 sp)
+#13 > touche 846 976
+#13 DOIGT #4942 « Got it »
+#14 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 36d1a16760 | project=p-2fdeac1f no tuto
+#14 SON Son : le morceau joue (partie « C »).
+#14 > touche 855 201
+#14 DOIGT timeline_fit
+#15 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 38c2746571 | project=p-2fdeac1f no tuto
+#15 SON Son : le morceau joue (partie « C »).
+#15 > touche 64 531
+#15 DOIGT timeline_name_inst:1 « Piano »
+#16 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 283f52d437 | project=p-2fdeac1f no tuto
+#16 SON Son : le morceau joue (partie « C »).
+#16 LAYOUT OVERLAP « Sound of: Piano » over the touchable « Close panel » (186 x 32 dp)
+#16 LAYOUT OVERLAP « Close » over the touchable « Close panel » (52 x 27 dp)
+#16 LAYOUT OVERLAP « Tap a sound: it replaces this track's sound in the whole song. » over the touchable « Close panel » (487 x 24 dp)
+#16 LAYOUT OVERLAP « Pluck » over the touchable « Close panel » (54 x 31 dp)
+#16 LAYOUT OVERLAP « FM piano » over the touchable « Close panel » (82 x 23 dp)
+#16 LAYOUT OVERLAP « DX7 sounds, series 2 » over the touchable « Close panel » (161 x 21 dp)
+#16 LAYOUT OVERLAP « FM Rhodes » over the touchable « Close panel » (100 x 23 dp)
+#16 LAYOUT OVERLAP « FM vibraphone » over the touchable « Close panel » (134 x 23 dp)
+#16 LAYOUT OVERLAP « FM bell » over the touchable « Close panel » (65 x 23 dp)
+#16 LAYOUT OVERLAP « Marimba » over the touchable « Close panel » (79 x 23 dp)
+#16 LAYOUT OVERLAP « Bells, wood » over the touchable « Close panel » (89 x 21 dp)
+#16 LAYOUT OVERLAP « Bell » over the touchable « Close panel » (33 x 23 dp)
+#16 LAYOUT OVERLAP « Marimba, bells, wood » over the touchable « Close panel » (166 x 21 dp)
+#16 LAYOUT OVERLAP « Random » over the touchable « Close panel » (75 x 27 dp)
+#16 LAYOUT OVERLAP « Keep this sound » over the touchable « Close panel » (147 x 27 dp)
+#16 LAYOUT OVERLAP « “Keep this sound” saves it to your favourites, for all your projects. » over the touchable « Close panel » (521 x 24 dp)
+#16 LAYOUT OVERLAP « REAL INSTRUMENTS » over the touchable « Close panel » (176 x 21 dp)
+#16 LAYOUT OVERLAP « Recorded note by note. Download once (Wi-Fi advised); until then, the track plays a synth sound. » over the touchable « Close panel » (607 x 48 dp)
+#16 LAYOUT OVERLAP « Grand piano » over the touchable « Close panel » (108 x 23 dp)
+#16 LAYOUT OVERLAP « Coming soon » over the touchable « Close panel » (101 x 21 dp)
+#16 LAYOUT OVERLAP « Concert piano » over the touchable « Close panel » (127 x 23 dp)
+#16 LAYOUT OVERLAP « Strings » over the touchable « Close panel » (64 x 23 dp)
+#16 LAYOUT OVERLAP « Pizzicato strings » over the touchable « Close panel » (149 x 23 dp)
+#16 LAYOUT OVERLAP « Brass » over the touchable « Close panel » (50 x 23 dp)
+#16 LAYOUT OVERLAP « Woodwinds » over the touchable « Close panel » (106 x 23 dp)
+#16 LAYOUT OVERLAP « Harp » over the touchable « Close panel » (44 x 23 dp)
+#16 LAYOUT OVERLAP « Coming soon » over the touchable « Close panel » (101 x 4 dp)
+#16 LAYOUT OVERLAP « 808 bass » over the touchable « Close panel » (83 x 23 dp)
+#16 LAYOUT OVERLAP « It slides from note to note, nothing to download » over the touchable « Close panel » (199 x 4 dp)
+#16 > touche 270 450
+#16 DOIGT plaits_sounds_12 « FM vibraphone »
+#17 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 6c160c4e63 | project=p-2fdeac1f no tuto
+#17 SON Son : le morceau joue (partie « C »).
+#17 LAYOUT CUT « FM vibraphone » ellipsized (« … »)
+#17 LAYOUT OVERLAP « Liquid DnB » over « New sound: FM vibraphone » (103 x 25 dp)
+#17 LAYOUT OVERLAP « Liquid DnB » over the touchable « Close » (105 x 25 dp)
+#17 LAYOUT OVERLAP « Drop » over the touchable « Close » (44 x 3 dp)
+#17 LAYOUT CONTRAST « Undo » 3.63:1 (needs 4.5:1, 14 sp)
+#17 LAYOUT LABEL « done_bar » touchable without text nor description
+#17 > touche 378 795
+#17 DOIGT rien
+#18 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 102d732bca | project=p-2fdeac1f no tuto
+#18 SON Son : le morceau joue (partie « C »).
+#18 LAYOUT OVERLAP « Liquid DnB » over « “Pad” no longer plays in “A · Intro”. » (103 x 25 dp)
+#18 > touche 400 795
+#18 DOIGT rien
+#19 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 7c2df4f19f | project=p-2fdeac1f no tuto
+#19 SON Son : le morceau joue (partie « C »).
+#19 LAYOUT OVERLAP « Liquid DnB » over « “Pad” no longer plays in “B · Build-up”. » (103 x 25 dp)
+#19 > touche 414 795
+#19 DOIGT rien
+#20 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 5b2ef5c2df | project=p-2fdeac1f no tuto
+#20 SON Son : le morceau joue (partie « I »).
+#20 LAYOUT OVERLAP « Liquid DnB » over « “Pad” no longer plays in “H · Build-up 2”. » (103 x 25 dp)
+#20 LAYOUT OVERLAP « Drop 2 » over the touchable « Close » (61 x 3 dp)
+#20 > touche 544 795
+#20 DOIGT rien
+#21 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 583bb04a55 | project=p-2fdeac1f no tuto
+#21 SON Son : le morceau joue (partie « I »).
+#21 LAYOUT OVERLAP « Liquid DnB » over « “Pad” no longer plays in “D · Break”. » (103 x 25 dp)
+#21 > touche 572 795
+#21 DOIGT rien
+#22 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 9f751e3b03 | project=p-2fdeac1f no tuto
+#22 SON Son : le morceau joue (partie « I »).
+#22 > touche 572 795
+#22 DOIGT rien
+#23 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE f30e6d3b8d | project=p-2fdeac1f no tuto
+#23 SON Son : le morceau joue (partie « I »).
+#23 LAYOUT OVERLAP « Liquid DnB » over « “Pad” plays again in “D · Break”. » (103 x 25 dp)
+#23 > touche 572 795
+#23 DOIGT rien
+#24 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE c4fdd91023 | project=p-2fdeac1f no tuto
+#24 SON Son : le morceau joue (partie « I »).
+#24 > touche 594 795
+#24 DOIGT rien
+#25 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 2f798c726b | project=p-2fdeac1f no tuto
+#25 SON Son : le morceau joue (partie « I »).
+#25 > touche 607 795
+#25 DOIGT rien
+#26 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE e3a16a9f2f | project=p-2fdeac1f no tuto
+#26 SON Son : le morceau joue (partie « C »).
+#26 > touche 738 795
+#26 DOIGT rien
+#27 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 8ffa7ef7a3 | project=p-2fdeac1f no tuto
+#27 SON Son : le morceau joue (partie « C »).
+#27 > touche 766 795
+#27 DOIGT rien
+#28 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE d7adf63d66 | project=p-2fdeac1f no tuto
+#28 SON Son : le morceau joue (partie « C »).
+#28 > touche 789 795
+#28 DOIGT rien
+#29 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE d9c70eb3a6 | project=p-2fdeac1f no tuto
+#29 SON Son : le morceau joue (partie « C »).
+#29 > touche 802 795
+#29 DOIGT rien
+#30 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE d693ef71b3 | project=p-2fdeac1f no tuto
+#30 SON Son : le morceau joue (partie « C »).
+#30 > touche 934 795
+#30 DOIGT rien
+#31 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE f8c5760591 | project=p-2fdeac1f no tuto
+#31 SON Son : le morceau joue (partie « C »).
+#31 > glisse 321 261 366 261
+#31 DOIGT rien
+#32 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 01020c7607 | project=p-2fdeac1f no tuto
+#32 SON Son : le morceau joue (partie « I »).
+#32 > appui-long 321 261
+#32 DOIGT rien
+#32 DIALOGUE 0.5 s
+#33 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 2e7b50a259 | project=p-2fdeac1f no tuto
+#33 SON Son : le morceau joue (partie « I »).
+#33 LAYOUT OVERLAP « Part 2 · F · Intro 3 » over the touchable « Close panel » (199 x 32 dp)
+#33 LAYOUT OVERLAP « 8 bars » over the touchable « Close panel » (57 x 23 dp)
+#33 LAYOUT OVERLAP « Comes back at several places in the song (2). Edit: » over the touchable « Close panel » (448 x 27 dp)
+#33 LAYOUT OVERLAP « This one only » over the touchable « Close panel » (121 x 27 dp)
+#33 LAYOUT OVERLAP « All 2 » over the touchable « Close panel » (39 x 27 dp)
+#33 LAYOUT OVERLAP « Fill at the end » over the touchable « Close panel » (121 x 27 dp)
+#33 LAYOUT OVERLAP « Break after · 4 bars » over the touchable « Close panel » (174 x 27 dp)
+#33 LAYOUT OVERLAP « Break after · 8 bars » over the touchable « Close panel » (173 x 27 dp)
+#33 LAYOUT OVERLAP « Build-up before · 4 bars » over the touchable « Close panel » (214 x 27 dp)
+#33 LAYOUT OVERLAP « Build-up before · 8 bars » over the touchable « Close panel » (214 x 27 dp)
+#33 LAYOUT OVERLAP « Fade in » over the touchable « Close panel » (65 x 27 dp)
+#33 LAYOUT OVERLAP « Fade out » over the touchable « Close panel » (79 x 27 dp)
+#33 LAYOUT OVERLAP « Add an ending » over the touchable « Close panel » (131 x 27 dp)
+#33 LAYOUT OVERLAP « Add a Verse » over the touchable « Close panel » (109 x 27 dp)
+#33 LAYOUT OVERLAP « Energy: 3 » over the touchable « Close panel » (86 x 27 dp)
+#33 LAYOUT OVERLAP « 1 · pads » over the touchable « Close panel » (68 x 27 dp)
+#33 LAYOUT OVERLAP « 2 · + bass » over the touchable « Close panel » (87 x 27 dp)
+#33 LAYOUT OVERLAP « 3 · + drums » over the touchable « Close panel » (103 x 27 dp)
+#33 LAYOUT OVERLAP « 4 · all out » over the touchable « Close panel » (83 x 27 dp)
+#33 LAYOUT OVERLAP « Length » over the touchable « Close panel » (63 x 27 dp)
+#33 LAYOUT OVERLAP « ×2 » over the touchable « Close panel » (24 x 27 dp)
+#33 LAYOUT OVERLAP « bars » over the touchable « Close panel » (35 x 24 dp)
+#33 LAYOUT OVERLAP « OK » over the touchable « Close panel » (28 x 27 dp)
+#33 LAYOUT OVERLAP « Part » over the touchable « Close panel » (37 x 27 dp)
+#33 LAYOUT OVERLAP « Rename » over the touchable « Close panel » (74 x 19 dp)
+#33 LAYOUT OVERLAP « Move up » over the touchable « Close panel » (78 x 19 dp)
+#33 LAYOUT OVERLAP « Move down » over the touchable « Close panel » (105 x 19 dp)
+#33 LAYOUT OVERLAP « Duplicate » over the touchable « Close panel » (86 x 19 dp)
+#33 > touche 557 1221
+#33 DOIGT part_down_1 « Move down »
+#33 DIALOGUE 0.3 s
+#34 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE eb97d79b3c | project=p-2fdeac1f no tuto
+#34 SON Son : le morceau joue (partie « I »).
+#34 LAYOUT OVERLAP « Part 2 · G · Intro 4 » over the touchable « Close panel » (203 x 32 dp)
+#34 > touche 557 1221
+#34 DOIGT part_down_1 « Move down »
+#34 DIALOGUE 0.2 s
+#35 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 2e7b50a259 | project=p-2fdeac1f no tuto
+#35 SON Son : le morceau joue (partie « I »).
+#35 > touche 557 1221
+#35 DOIGT part_down_1 « Move down »
+#35 DIALOGUE 0.2 s
+#36 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE eb97d79b3c | project=p-2fdeac1f no tuto
+#36 SON Son : le morceau joue (partie « I »).
+#36 > touche 916 113
+#36 DOIGT part_sheet_close « Close »
+#36 DIALOGUE 0.2 s
+#37 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE fdefd86226 | project=p-2fdeac1f no tuto
+#37 SON Son : le morceau joue (partie « I »).
+#37 > glisse 349 261 296 261
+#37 DOIGT rien
+#38 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 98442c9e4d | project=p-2fdeac1f no tuto
+#38 SON Son : le morceau joue (partie « D »).
+#38 > touche 243 699
+#38 DOIGT timeline_solo_inst:3 « Solo track Sub »
+#39 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 6e633e3a33 | project=p-2fdeac1f no tuto
+#39 SON Son : le morceau joue (partie « D »).
+#39 > touche 243 699
+#39 DOIGT timeline_solo_inst:2 « Solo track Lead »
+#40 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 60ad5b14fb | project=p-2fdeac1f no tuto
+#40 SON Son : le morceau joue (partie « D »).
+#40 > touche 517 194
+#40 DOIGT solo_banner « Solo on Lead, Sub »
+#41 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 1ef28a91da | project=p-2fdeac1f no tuto
+#41 SON Son : le morceau joue (partie « D »).
+#41 > touche 174 867
+#41 DOIGT timeline_mute_inst:5 « Counter-melody sound »
+#42 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 060e544fd3 | project=p-2fdeac1f no tuto
+#42 SON Son : le morceau joue (partie « D »).
+#42 > touche 174 867
+#42 DOIGT timeline_mute_inst:5 « Counter-melody sound »
+#43 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE ce172f4468 | project=p-2fdeac1f no tuto
+#43 SON Son : le morceau joue (partie « D »).
+#43 > tape 459 627 2 150
+#43 DOIGT rien
+#44 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ec30758164 | project=p-2fdeac1f no tuto
+#44 SON Son : le morceau joue (partie « D »).
+#44 > retour
+#44 RETOUR
+#45 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE e0e343e808 | project=p-2fdeac1f no tuto
+#45 SON Son : le morceau joue (partie « D »).
+#45 > touche 907 1013
+#45 DOIGT thumb_share « Share my song »
+#45 DIALOGUE 0.4 s
+#46 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE a81f701163 | project=p-2fdeac1f no tuto
+#46 SON Son : le morceau joue (partie « D »).
+#46 LAYOUT OVERLAP « Ready to share? » over the touchable « Close panel » (189 x 32 dp)
+#46 LAYOUT OVERLAP « ↓ More below » over the touchable « Close panel » (109 x 24 dp)
+#46 LAYOUT OVERLAP « Name » over the touchable « Close panel » (47 x 24 dp)
+#46 LAYOUT OVERLAP « 4:58 » over the touchable « Close panel » (55 x 30 dp)
+#46 LAYOUT OVERLAP « 44 passages · 11 different parts » over the touchable « Close panel » (275 x 27 dp)
+#46 LAYOUT OVERLAP « Volume: −8.0, the usual volume of your style » over the touchable « Close panel » (356 x 24 dp)
+#46 LAYOUT OVERLAP « details » over the touchable « Close panel » (46 x 14 dp)
+#46 LAYOUT OVERLAP « ? » over the touchable « Close panel » (9 x 19 dp)
+#46 LAYOUT OVERLAP «  Stop » over the touchable « Close panel » (46 x 27 dp)
+#46 LAYOUT OVERLAP « Rename the song too » over the touchable « Close panel » (188 x 27 dp)
+#46 LAYOUT OVERLAP « Target loudness » over the touchable « Close panel » (142 x 27 dp)
+#46 LAYOUT OVERLAP « Streaming » over the touchable « Close panel » (93 x 27 dp)
+#46 LAYOUT OVERLAP « Club » over the touchable « Close panel » (42 x 27 dp)
+#46 LAYOUT OVERLAP « Auto (style) » over the touchable « Close panel » (105 x 27 dp)
+#46 LAYOUT OVERLAP « Off » over the touchable « Close panel » (29 x 27 dp)
+#46 LAYOUT OVERLAP « All set: no solo left on, no track muted. » over the touchable « Close panel » (341 x 27 dp)
+#46 LAYOUT OVERLAP «   Video for social media · 30 s » over the touchable « Close panel » (133 x 27 dp)
+#46 LAYOUT OVERLAP « More files » over the touchable « Close panel » (90 x 27 dp)
+#46 LAYOUT OVERLAP « M4A · for sharing » over the touchable « Close panel » (158 x 27 dp)
+#46 LAYOUT OVERLAP « WAV · max quality » over the touchable « Close panel » (164 x 27 dp)
+#46 LAYOUT OVERLAP «   Share » over the touchable « Close panel » (66 x 31 dp)
+#46 LAYOUT OVERLAP « My files » over the touchable « Close panel » (71 x 27 dp)
+#46 LAYOUT OVERLAP « Find and share: M4A, WAV, video, .zip » over the touchable « Close panel » (303 x 24 dp)
+#46 > touche 518 1088
+#46 DOIGT share_go «   Share »
+#46 DIALOGUE 0.3 s
+#47 ROUTE dialogue:share_progress | MODE pro | EMPREINTE cf77b9ffa4 | project=p-2fdeac1f no tuto
+#47 SON Son : le morceau joue (partie « D ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#47 > retour
+#47 RETOUR
+#47 DIALOGUE 0.2 s
+#48 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 1510f08016 | project=p-2fdeac1f no tuto
+#48 SON Son : le morceau joue (partie « D »).
+#48 > touche 907 1013
+#48 DOIGT thumb_share « Share my song »
+#48 DIALOGUE 0.3 s
+#49 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 5b33947a7d | project=p-2fdeac1f no tuto
+#49 SON Son : le morceau joue (partie « B »).
+#49 > touche 518 1088
+#49 DOIGT share_go «   Share »
+#49 DIALOGUE 0.3 s
+#50 ROUTE dialogue:share_progress | MODE pro | EMPREINTE c1d04ffa34 | project=p-2fdeac1f no tuto
+#50 SON Son : le morceau joue (partie « B ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#50 > attends 20
+#50 DIALOGUE 20.2 s
+#51 ROUTE dialogue:share_progress | MODE pro | EMPREINTE f154efce71 | project=p-2fdeac1f no tuto
+#51 SON Son : le morceau joue (partie « I ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#51 > attends 10
+#51 DIALOGUE 10.3 s
+#52 ROUTE dialogue:share_progress | MODE pro | EMPREINTE e37f96daf9 | project=p-2fdeac1f no tuto
+#52 SON Son : le morceau joue (partie « J ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#52 > attends 40
+#52 DIALOGUE 30.3 s
+#52 BANC dialogue lent (30 s > 30 s)
+#53 ROUTE dialogue:share_progress | MODE pro | EMPREINTE dec96827f9 | project=p-2fdeac1f no tuto
+#53 SON Son : le morceau joue (partie « B ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#53 > attends 60
+#53 PARTAGE Liquid-DnB-song-20261224-060757.m4a
+#53 DIALOGUE 34.0 s
+#53 BANC dialogue lent (34 s > 30 s)
+#54 ROUTE dialogue:« Share my song · Liquid-DnB-son » | MODE pro | EMPREINTE ab11bb82d9 | project=p-2fdeac1f no tuto
+#54 SON Son : le morceau joue (partie « C »).
+#54 > touche 517 800
+#54 DOIGT vue « Files »
+#54 DIALOGUE 0.3 s
+#55 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE 51c90e4919 | project=p-2fdeac1f no tuto
+#55 SON Son : le morceau joue (partie « C »).
+#55 LAYOUT CONTRAST « See my files » 3.84:1 (needs 4.5:1, 14 sp)
+#55 LAYOUT CONTRAST « OK » 3.84:1 (needs 4.5:1, 14 sp)
+#55 > touche 857 803
+#55 DOIGT share_bilan_ok « OK »
+#55 DIALOGUE 0.2 s
+#56 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 0024f1b56c | project=p-2fdeac1f no tuto
+#56 SON Son : le morceau joue (partie « C »).
+#56 > touche 990 123
+#56 DOIGT help_labels_button « Label the screen »
+#56 AIDE help_labels_button
+#57 ROUTE help_labels | MODE pro | EMPREINTE 584b41dbfd | project=p-2fdeac1f no tuto
+#57 SON Son : le morceau joue (partie « J »).
+#57 LAYOUT OVERLAP « Undo » over « Your tracks » (5 x 9 dp)
+#57 LAYOUT OVERLAP « Tempo » over « Play live » (43 x 5 dp)
+#57 LAYOUT OVERLAP « Undo » over the touchable « Pro mode. Touch to change mode. Change m » (37 x 18 dp)
+#57 LAYOUT OVERLAP « Play · hold: Fill » over the touchable « Loop » (9 x 19 dp)
+#57 LAYOUT OVERLAP « 2 taps: open » over the touchable « Lead sound Mute Lead on » (11 x 32 dp)
+#57 LAYOUT OVERLAP « 2 taps: open » over the touchable « Solo track Lead off » (32 x 32 dp)
+#57 LAYOUT OVERLAP « Change the sound » over the touchable « Bass sound Mute Bass on » (28 x 32 dp)
+#57 LAYOUT OVERLAP « Change the sound » over the touchable « Solo track Bass off » (24 x 32 dp)
+#57 LAYOUT OVERLAP « Order of the parts » over the touchable « My projects » (48 x 39 dp)
+#57 LAYOUT OVERLAP « Your tracks » over the touchable « Undo » (15 x 19 dp)
+#57 LAYOUT OVERLAP « Your tracks » over the touchable « Redo » (18 x 19 dp)
+#57 LAYOUT OVERLAP « Volumes » over the touchable « Stop Stop » (37 x 19 dp)
+#57 LAYOUT OVERLAP « Play live » over the touchable « Tempo: 174 BPM Change the tempo » (53 x 19 dp)
+#57 LAYOUT OVERLAP « Projects, help » over the touchable « Share my song » (56 x 19 dp)
+#57 LAYOUT OVERLAP « Hide the labels » floats over the touchable « Solo track Counter-melody off » (12 x 32 dp)
+#57 > touche 380 873
+#57 DOIGT help_labels_hide « Hide the labels »
+#57 AIDE help_labels_hide
+#58 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 27f30371dd | project=p-2fdeac1f no tuto
+#58 SON Son : le morceau joue (partie « J »).
+#58 > touche 517 953
+#58 DOIGT guide_bar « Guide »
+#59 ROUTE guide_panel/tab_Structure | MODE pro | EMPREINTE e72465d4c8 | project=p-2fdeac1f no tuto
+#59 SON Son : le morceau joue (partie « J »).
+#59 > fin
+#59 BENCH-VERDICT ok where=seat.fin
+#59 FIN : fin

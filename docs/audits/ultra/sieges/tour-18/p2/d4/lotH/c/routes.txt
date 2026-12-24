@@ -1,0 +1,8 @@
+welcome
+padlive
+dialogue:tempo_sheet
+live_grid
+live_pads_grid
+dialogue:versions_sheet
+help_labels
+dialogue:live_take_undo_dialog

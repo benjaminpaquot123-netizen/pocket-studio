@@ -1,0 +1,20 @@
+welcome
+mode_step
+dialogue:wizard
+tab_simple_Morceau
+simple_tracks/tab_simple_Morceau
+session/tab_simple_Morceau
+dialogue:part_sheet
+tab_simple_Envoyer
+tab_simple_Mix
+plus
+dialogue:my_exports
+launch
+dialogue:projects
+dialogue:share_sheet
+dialogue:video_sheet
+dialogue:« Partager la vidéo · UK-Garage- »
+dialogue:share_progress
+dialogue:« Partager mon morceau · UK-Gara »
+dialogue:share_bilan
+mixer/tab_Mix

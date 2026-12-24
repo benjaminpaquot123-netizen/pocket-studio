@@ -1,0 +1,7 @@
+Écran 83 (540x1170)
+texte « Et ensuite ? » @ 122,423
+texte « Pour commencer : touche ▶, puis les cases dans Rythme. » @ 270,498
+texte « Pour partager : l'onglet Partager. » @ 215,570
+texte « Cette visite se retrouve dans ⋮ › Aide. » @ 240,624
+texte « Retour » @ 265,732
+bouton « C'est parti ! » @ 414,732

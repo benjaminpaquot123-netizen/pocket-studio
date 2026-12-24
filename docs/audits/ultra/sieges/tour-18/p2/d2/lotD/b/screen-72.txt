@@ -1,0 +1,4 @@
+Écran 72 (1200x540)
+texte « Song » @ 261,174
+texte « Die Teile aneinandergereiht, jeder so oft wiederholt, wie du willst. In der Timeline schaltet jedes Kästchen eine Spur in einem Teil an oder aus. » @ 600,252
+texte « Verstanden » @ 906,354

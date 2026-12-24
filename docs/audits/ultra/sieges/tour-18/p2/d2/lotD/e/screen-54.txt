@@ -1,0 +1,55 @@
+Écran 54 (588x1278)
+icône (dossier ouvert) ✓ « Acid Techno » @ 176,42
+bouton « Pro » @ 382,42
+icône ● @ 457,42
+bouton ■ « dieser Teil » @ 536,42
+bouton « 138 BPM » @ 46,123
+icône (flèches en boucle) « Drop im Loop Takt 2/2 » ▾ @ 224,123
+bouton (flèches en boucle) [allumé, état « an »] @ 462,123
+bouton « ? » @ 543,123
+onglet « Timeline » @ 106,204
+onglet « Teile » [sélectionné] @ 244,204
+icône − [coupé] @ 306,236
+icône + [coupé] @ 438,236
+icône ⋮ [coupé] @ 510,236
+icône ▶ @ 78,310
+texte « F · Build-up 8 Takte  ·  Stücke zeigen (2) » @ 258,310
+icône ⌄ @ 438,310
+icône ⋮ @ 510,310
+texte « C · Drop 17 Takte  ·  Stücke ausblenden (4) » @ 294,428
+icône ▶ @ 78,428
+icône ⌃ @ 510,428
+icône ▶ @ 102,535
+texte « Stück 1 · C · Drop 8 Takte  ·  × 4 » @ 342,535
+icône − @ 306,613
+texte « × 4 » @ 372,594
+icône + @ 438,613
+icône ⋮ @ 510,613
+texte « Stück 2 · C · Drop 1 Takt  ·  Mix aus Spuren anderer Teile » @ 342,714
+icône ▶ @ 102,714
+icône − [désactivé] @ 270,803
+texte « 1 Takt » @ 354,784
+icône + @ 438,803
+icône ⋮ @ 510,803
+icône ▶ @ 102,893
+texte « Stück 3 · H · Drop 2 7 Takte  ·  × 7 » @ 342,893
+texte « × 7 » [coupé] @ 372,944
+icône − [coupé] @ 306,947
+icône + [coupé] @ 438,947
+icône ⋮ [coupé] @ 510,947
+bouton (boussole) « Guide  · Die Länge und das 8-Takt-Raster 29 % » ⌃ [état « eingeklappt »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » @ 147,1062
+icône ↷ « Wiederholen » [désactivé] @ 246,1062
+bouton ▶ « der Song » @ 342,1062
+texte « 138 Tempo » @ 438,1062
+icône (trois points reliés) « Teilen » @ 534,1062
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 340,1248
+texte « ✎  Notieren » @ 446,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 152,1248

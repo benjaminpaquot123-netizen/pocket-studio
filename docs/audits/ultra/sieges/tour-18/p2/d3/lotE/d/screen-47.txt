@@ -1,0 +1,45 @@
+Écran 47 (588x1278)
+icône (dossier ouvert) ✓ « Jump up DnB Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+icône « Drop mes. 64/216 » ▾ @ 235,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+curseur [coupé, état « 100 % », à 100 %, poignée @ 270,152] @ 159,152
+curseur [coupé, état « 4,8 kHz », à 60 %, poignée @ 451,152] @ 429,152
+titre « ENREGISTRER AUTREMENT » @ 205,256
+bouton (touches de piano) « Créer le fichier MIDI des notes (tout le morceau) » › @ 294,328
+texte « Quoi » @ 65,397
+bouton « Le morceau entier » [sélectionné] @ 158,460
+bouton « La partie en boucle » @ 406,460
+texte « Toutes les parties de Structure, dans l'ordre. » @ 243,521
+texte « Format » @ 77,569
+bouton « ? » @ 133,568
+bouton « M4A · pour partager » @ 169,638
+bouton « WAV · qualité max » [sélectionné] @ 423,638
+texte « Qualité studio, lu par tous les logiciels. Le plus lourd. » @ 281,699
+texte « Volume visé » @ 101,747
+bouton « ? » @ 182,746
+bouton « Streaming · −14 LUFS » @ 176,810
+bouton « Club · −7,5 LUFS » [sélectionné] @ 427,810
+bouton « Auto (Jump up DnB) · −7,5 LUFS » @ 229,891
+bouton « Désactivée » [coupé] @ 123,951
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 37 % » ⌃ [état « replié »] @ 294,990
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ■ « le morceau » @ 335,1062
+texte « 174 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

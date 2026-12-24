@@ -1,0 +1,39 @@
+Écran 3 (540x1170)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+bouton « Simple » @ 320,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 116  Tempo » @ 83,114
+bouton « ? » @ 495,114
+icône « Partie : A » ▾ @ 82,180
+image ▾ @ 0,0
+bouton « Kick FX » @ 78,276
+bouton « Kick 2 » @ 206,276
+bouton « Caisse FX » @ 334,276
+bouton « Caisse 2 » @ 462,276
+bouton « Clap FX » [coupé] @ 78,352
+bouton « Charley G 30 » [coupé] @ 206,352
+bouton « Charley ouvert D 30 » [coupé] @ 334,352
+bouton « Tom grave » [coupé] @ 462,352
+icône (liste) « Chapitres » @ 396,429
+texte « La mélodie Chapitre 7/15 · Étape 1/4 · Facile » @ 183,429
+icône ⌄ @ 483,429
+texte « Écoute la mélodie : deux notes pareilles, puis elle monte ; la réponse redescend et se pose. » @ 270,546
+texte « ▸ Pourquoi ? » @ 270,624
+bouton ■ «  Arrêter l'écoute » @ 270,786
+icône ← «  Précédent » @ 107,870
+icône « Suivant  » → @ 445,870
+icône ↶ « Annuler » @ 61,954
+image ↷ @ 159,944
+bouton ▶ « le morceau » @ 264,954
+texte « 116 Tempo » @ 375,954
+icône ⋮ « Plus » @ 479,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

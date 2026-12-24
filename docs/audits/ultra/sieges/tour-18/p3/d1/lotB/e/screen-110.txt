@@ -1,0 +1,45 @@
+Écran 110 (588x1278)
+texte « Was spielt » @ 141,60
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (curseurs) @ 0,0
+texte « Alles, was auf den Sound wirkt: Effekte, Sends, bewegte Kurven. „Bearbeiten“ bringt dich dahin, wo man es einstellt. » @ 294,148
+texte « Wer spielt wo » @ 119,219
+texte « 1. E · Intro 2 : Drums » @ 150,264
+texte « 2. A · Intro : Drums » @ 143,309
+texte « 3. A · Intro : Drums » @ 143,354
+texte « 4. B · Groove : Drums, Bass, Sub, Riser » @ 243,399
+texte « 5. B · Groove : Drums, Bass, Sub, Riser » @ 242,444
+texte « 6. F · Build-up : Drums, Bass, Sub, Riser » @ 247,489
+texte « 7. G · Build-up 2 : Drums, Riser » @ 202,534
+texte « 8. C · Drop : Drums, Bass, Pad, Lead, Sub, Dopplung, Riser, Sub-Drop » @ 294,594
+texte « 9. C · Drop : Drums, Bass, Pad, Lead, Sub, Dopplung » @ 294,669
+texte « 10. C · Drop : Drums, Bass, Pad, Lead, Sub, Dopplung » @ 294,744
+texte « 11. H · Drop 2 : Drums, Bass, Pad, Lead, Sub, Dopplung » @ 294,819
+texte « 12. H · Drop 2 : Drums, Bass, Pad, Lead, Sub, Dopplung » @ 294,894
+texte « 13. D · Break : Drums, Bass, Pad, Lead, Sub, Riser » @ 294,969
+texte « 14. D · Break : Drums, Bass, Pad, Lead, Sub » @ 265,1029
+texte « 15. F · Build-up : Drums, Bass, Sub, Riser » @ 251,1074
+texte « 16. G · Build-up 2 : Drums, Riser » @ 208,1119
+texte « Schließen » @ 466,1206

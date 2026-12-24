@@ -1,0 +1,43 @@
+Écran 72 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 12 sur 12 · Acid techno » @ 155,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+texte « Charley ouvert » @ 234,207
+texte « Charley ouvert » @ 478,207
+texte « 1 » @ 105,291
+texte « 2 » @ 231,291
+texte « 3 » @ 357,291
+texte « 4 » @ 483,291
+texte « Clap » @ 279,333
+texte « Clap » @ 524,333
+texte « 1 » @ 105,417
+texte « 2 » @ 231,417
+texte « 3 » @ 357,417
+texte « 4 » @ 483,417
+texte « Charley fermé (hi-hat) » @ 265,459
+texte « Charley » @ 510,459
+texte « 1 » @ 105,543
+texte « 2 » @ 231,543
+texte « 3 » @ 357,543
+texte « 4 » @ 483,543
+texte « Cymbale » @ 259,585
+texte « Cymbale » @ 504,585
+texte « 1 » @ 105,669
+texte « 2 » @ 231,669
+texte « 3 » @ 357,669
+texte « 4 » @ 483,669
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 294,720
+texte « Ambiance : Sombre / épique. Le clavier ne joue que des notes qui vont ensemble. » @ 294,789
+texte « Ligne acide » @ 112,849
+texte « Acid 303 · Saturée · 2 mesures · ta ligne » @ 364,849
+texte « Basse » @ 241,897
+texte « pas utilisée » @ 493,897
+texte « Accords courts » @ 241,945
+texte « pas utilisée » @ 493,945
+texte « Mélodie » @ 241,993
+texte « pas utilisée » @ 493,993
+texte « « Créer le morceau » le crée : chaque son est sur son pad et le rythme est dans la grille. Une petite visite te montre ensuite comment jouer tout le morceau et écouter chaque partie. » @ 294,1113
+bouton « Retour » @ 151,1224
+bouton « Créer le morceau » @ 436,1224

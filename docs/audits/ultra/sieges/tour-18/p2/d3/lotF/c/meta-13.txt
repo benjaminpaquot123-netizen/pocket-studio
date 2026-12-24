@@ -1,0 +1,2 @@
+route=dialogue:« Ataque y final »
+nouvelle=1

@@ -1,0 +1,33 @@
+Écran 14 (1035x1243)
+texte « Changer le son » @ 210,45
+icône ▶ @ 921,72
+icône ✕ @ 993,72
+texte « Pour le pad 1 (Kick) » @ 197,105
+onglet ◎ « Kicks » [sélectionné] @ 105,186
+onglet ○ « Caisses claires » @ 379,186
+onglet (main) « Claps » @ 655,186
+onglet (points en rond) « Charleys fermés » [coupé] @ 885,186
+titre « SONS » @ 121,289
+icône ← @ 78,361
+texte « Techno » @ 553,361
+bouton ◎ « Grosse caisse 1 Sélection Hard » @ 517,469
+bouton « Poser » @ 890,469
+icône ☆ @ 763,469
+bouton ◎ « Kick 1 Acid techno » @ 517,601
+icône ☆ @ 763,601
+bouton « Poser » @ 890,601
+bouton ◎ « Kick 2 Gabber » @ 517,733
+bouton « Poser » @ 890,733
+icône ☆ @ 763,733
+bouton ◎ « Kick 3 Hard techno » @ 517,865
+bouton « Poser » @ 890,865
+icône ☆ @ 763,865
+bouton ◎ « Kick 3 Techno » @ 517,997
+icône ☆ @ 763,997
+bouton « Poser » @ 890,997
+bouton ◎ « Kick 1 Techno de Detroit » @ 517,1129
+bouton « Poser » @ 890,1129
+icône ☆ @ 763,1129
+bouton ◎ « Kick 3 Trance » [coupé] @ 517,1222
+bouton « Poser » [coupé] @ 890,1232
+icône ☆ [coupé] @ 763,1237

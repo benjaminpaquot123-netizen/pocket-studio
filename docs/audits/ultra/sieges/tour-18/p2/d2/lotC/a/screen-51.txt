@@ -1,0 +1,4 @@
+Écran 51 (1035x1243)
+texte « Tempo instellen » @ 269,510
+texte « Het tempo is de snelheid van het nummer. Typ het, of tik op ‘Tik in de maat’ op elke tel. Via MIDI verbonden met een ander apparaat kan de app het tempo daarvan volgen: pagina MIDI, ‘MIDI-klok volgen’. » @ 517,603
+texte « Begrepen » @ 833,720

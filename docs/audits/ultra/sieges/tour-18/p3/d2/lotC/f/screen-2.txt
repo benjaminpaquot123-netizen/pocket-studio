@@ -1,0 +1,4 @@
+Écran 2 (588x1278)
+texte « Remix » @ 90,468
+texte « L'app separa una canzone in 4 tracce (batteria, basso, voce, il resto). Sotto la canzone, “Taglia quello che voglio” (nella libreria, sotto “Le tue canzoni separate”, è Taglia “…”): scegli dei pezzi e mettili sui tuoi pad, nel tuo Live o su una traccia. Oppure suona dei passaggi nelle caselle Remix del Live. » @ 294,621
+texte « Capito » @ 500,798

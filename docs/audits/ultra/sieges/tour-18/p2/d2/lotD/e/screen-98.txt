@@ -1,0 +1,7 @@
+Écran 98 (588x1278)
+texte « Die kleinen Extras » @ 188,351
+texte « Riser: Ein Rauschen steigt vor jedem Drop und knallt auf dessen ersten Schlag. Du hörst es nur, wenn der ganze Song spielt; dreh seine Spur leiser, wenn es dich stört. » @ 294,508
+texte « Build-up: Vor jedem Drop setzen Kick und Bass 2 Takte aus, die Snare rollt, dann ein Schlag Stille: Alles fällt auf einmal rein. » @ 294,733
+texte « Überspringen » @ 142,915
+texte « Zurück » @ 327,915
+bouton « Weiter » @ 476,915

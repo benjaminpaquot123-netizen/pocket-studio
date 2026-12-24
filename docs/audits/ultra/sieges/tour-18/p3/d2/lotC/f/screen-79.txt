@@ -1,0 +1,6 @@
+Écran 79 (588x1278)
+texte « Rinomina » @ 165,507
+champ « Nome del brano 13/40 » contenu « Remix (copia) » @ 294,620
+icône ✕ @ 468,611
+texte « Annulla » @ 347,758
+texte « OK » @ 460,758

@@ -1,0 +1,426 @@
+#0 SIEGE lang=fr device=phone font=100 mode=simple theme=Colorblind fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=405.2 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 67a75cb167 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 4.07:1 (needs 4.5:1, 13 sp)
+#1 LAYOUT CONTRAST « ✎ » 4.17:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 1026
+#1 DOIGT welcome_empty « Partir de zéro »
+#2 ROUTE mode_step | MODE simple | EMPREINTE b9eaf8bcfa | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 720
+#2 DOIGT mode_card_simple « Simple »
+#3 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a76a080ab5 | project=p-4670b00b no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 1158
+#3 DOIGT tab_simple_Clavier « Clavier »
+#4 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 25b79f15e7 | project=p-4670b00b no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT TARGET « Do 3 Do Jouer » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Ré 3 Jouer » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Mi 3 Jouer » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Fa 3 Jouer » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Sol 3 Jouer » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « La 3 Jouer » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Si 3 Jouer » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Do 4 Do Jouer » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Ré 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Mi 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Fa 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Sol 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « La 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Si 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Do# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Ré# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Fa# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Sol# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « La# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Do# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Ré# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Fa# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Sol# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « La# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#4 > touche 229 186
+#4 DOIGT track_sound_0 « Changer le son de Synthé »
+#5 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 2b9ada2851 | project=p-4670b00b no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT OVERLAP « Son de : Synthé » over the touchable « Fermer le panneau » (167 x 28 dp)
+#5 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (48 x 20 dp)
+#5 LAYOUT OVERLAP « Touche un son : il remplace celui de cette piste dans tout le morceau. » over the touchable « Fermer le panneau » (358 x 36 dp)
+#5 LAYOUT OVERLAP « Basses » over the touchable « Fermer le panneau » (55 x 24 dp)
+#5 LAYOUT OVERLAP « Basse ronde » over the touchable « Fermer le panneau » (84 x 17 dp)
+#5 LAYOUT OVERLAP « Brillant · tenu » over the touchable « Fermer le panneau » (80 x 16 dp)
+#5 LAYOUT OVERLAP « Basse sub » over the touchable « Fermer le panneau » (70 x 17 dp)
+#5 LAYOUT OVERLAP « Doux · tenu » over the touchable « Fermer le panneau » (68 x 16 dp)
+#5 LAYOUT OVERLAP « Basse reese » over the touchable « Fermer le panneau » (82 x 17 dp)
+#5 LAYOUT OVERLAP « Reese moderne » over the touchable « Fermer le panneau » (105 x 17 dp)
+#5 LAYOUT OVERLAP « Brillant · épais » over the touchable « Fermer le panneau » (85 x 16 dp)
+#5 LAYOUT OVERLAP « Basse wobble » over the touchable « Fermer le panneau » (94 x 17 dp)
+#5 LAYOUT OVERLAP « Basse qui parle » over the touchable « Fermer le panneau » (104 x 17 dp)
+#5 LAYOUT OVERLAP « Basse growl » over the touchable « Fermer le panneau » (83 x 17 dp)
+#5 LAYOUT OVERLAP « Reese DnB » over the touchable « Fermer le panneau » (72 x 17 dp)
+#5 LAYOUT OVERLAP « Basse riddim » over the touchable « Fermer le panneau » (88 x 17 dp)
+#5 LAYOUT OVERLAP « Creux · tenu » over the touchable « Fermer le panneau » (72 x 16 dp)
+#5 LAYOUT CONTRAST « Fermer » 4.22:1 (needs 4.5:1, 14 sp)
+#5 > glisse 294 1150 294 350
+#5 DOIGT synth_sounds_7 « Reese DnB »
+#6 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE c32bde03b8 | project=p-4670b00b no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT OVERLAP « Basse neuro » over the touchable « Fermer le panneau » (84 x 17 dp)
+#6 LAYOUT OVERLAP « Sub pur » over the touchable « Fermer le panneau » (53 x 17 dp)
+#6 LAYOUT OVERLAP « Basse roulante » over the touchable « Fermer le panneau » (100 x 17 dp)
+#6 LAYOUT OVERLAP « Basse pluck » over the touchable « Fermer le panneau » (82 x 17 dp)
+#6 LAYOUT OVERLAP « Brillant · court » over the touchable « Fermer le panneau » (85 x 16 dp)
+#6 LAYOUT OVERLAP « 808 synthé » over the touchable « Fermer le panneau » (76 x 17 dp)
+#6 LAYOUT OVERLAP « Donk » over the touchable « Fermer le panneau » (35 x 17 dp)
+#6 LAYOUT OVERLAP « Doux · court » over the touchable « Fermer le panneau » (73 x 16 dp)
+#6 LAYOUT OVERLAP « Sub chaud » over the touchable « Fermer le panneau » (72 x 17 dp)
+#6 LAYOUT OVERLAP « Au hasard » over the touchable « Fermer le panneau » (70 x 3 dp)
+#6 LAYOUT OVERLAP « Garder ce son » over the touchable « Fermer le panneau » (96 x 3 dp)
+#6 > glisse 294 1100 294 200
+#6 DOIGT synth_sounds_14 « Donk »
+#7 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE b79015c075 | project=p-4670b00b no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT OVERLAP « 808 synthé » over the touchable « Fermer le panneau » (76 x 11 dp)
+#7 LAYOUT OVERLAP « Au hasard » over the touchable « Fermer le panneau » (70 x 20 dp)
+#7 LAYOUT OVERLAP « Garder ce son » over the touchable « Fermer le panneau » (96 x 20 dp)
+#7 LAYOUT OVERLAP « « Garder ce son » le range dans tes favoris, pour tous tes projets. » over the touchable « Fermer le panneau » (344 x 36 dp)
+#7 LAYOUT OVERLAP « INSTRUMENTS RÉELS » over the touchable « Fermer le panneau » (147 x 16 dp)
+#7 LAYOUT OVERLAP « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » over the touchable « Fermer le panneau » (329 x 54 dp)
+#7 LAYOUT OVERLAP « Piano à queue » over the touchable « Fermer le panneau » (95 x 17 dp)
+#7 LAYOUT OVERLAP « À télécharger : 11 Mo » over the touchable « Fermer le panneau » (124 x 16 dp)
+#7 LAYOUT OVERLAP « Piano de concert » over the touchable « Fermer le panneau » (114 x 17 dp)
+#7 LAYOUT OVERLAP « À télécharger : 16 Mo » over the touchable « Fermer le panneau » (127 x 16 dp)
+#7 LAYOUT OVERLAP « Cordes » over the touchable « Fermer le panneau » (48 x 17 dp)
+#7 LAYOUT OVERLAP « À télécharger : 9 Mo » over the touchable « Fermer le panneau » (121 x 16 dp)
+#7 LAYOUT OVERLAP « Cordes pizzicato » over the touchable « Fermer le panneau » (114 x 17 dp)
+#7 LAYOUT OVERLAP « À télécharger : 2 Mo » over the touchable « Fermer le panneau » (121 x 16 dp)
+#7 LAYOUT OVERLAP « Cuivres » over the touchable « Fermer le panneau » (52 x 17 dp)
+#7 LAYOUT OVERLAP « À télécharger : 6 Mo » over the touchable « Fermer le panneau » (121 x 16 dp)
+#7 LAYOUT OVERLAP « Bois » over the touchable « Fermer le panneau » (30 x 17 dp)
+#7 LAYOUT OVERLAP « À télécharger : 7 Mo » over the touchable « Fermer le panneau » (120 x 16 dp)
+#7 > retour
+#7 RETOUR
+#8 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 25b79f15e7 | project=p-4670b00b no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 367 186
+#8 DOIGT track_add «  Piste »
+#9 ROUTE dialogue:track_add_sheet | MODE simple | EMPREINTE 70ed1610d6 | project=p-4670b00b no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CONTRAST « Tiens un accord : ses notes une à une » 1.92:1 (needs 4.5:1, 12 sp)
+#9 LAYOUT CONTRAST « Piste vide (son de base) » 1.97:1 (needs 4.5:1, 14 sp)
+#9 > touche 294 385
+#9 DOIGT track_add_acid « Acid 303 »
+#10 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 59c54d4e70 | project=p-4670b00b no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CONTRAST « 80 % » 4.29:1 (needs 4.5:1, 14 sp)
+#10 > glisse 294 880 294 380
+#10 DOIGT acid_bars_2 « 2 »
+#11 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 7cbe2be823 | project=p-4670b00b no tuto
+#11 SON Son : rien ne joue.
+#11 > glisse 294 750 294 520
+#11 DOIGT rien (texte « Touche une case pour la changer. Couleur »)
+#12 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 2169b9ea15 | project=p-4670b00b no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 78 860
+#12 DOIGT acid_key_0 « Do »
+#13 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 1ed17718bd | project=p-4670b00b no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 217 943
+#13 DOIGT dans:acid_step_marks « Plus fort »
+#14 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE fc1152893d | project=p-4670b00b no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 197 344
+#14 DOIGT acid_step_2 « – »
+#15 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE ae9729e714 | project=p-4670b00b no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT CONTRAST « Do » 3.86:1 (needs 4.5:1, 12 sp)
+#15 > touche 185 765
+#15 DOIGT acid_key_3 « Ré# »
+#16 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 5fd185ee5b | project=p-4670b00b no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT CONTRAST « Ré# » 2.18:1 (needs 4.5:1, 10 sp)
+#16 > touche 352 918
+#16 DOIGT dans:acid_step_marks « Glisse »
+#17 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 1db9b80521 | project=p-4670b00b no tuto
+#17 SON Son : rien ne joue.
+#17 LAYOUT CONTRAST « ⌒ » 2.82:1 (needs 4.5:1, 11 sp)
+#17 LAYOUT CONTRAST « Ré# » 2.30:1 (needs 4.5:1, 10 sp)
+#17 > touche 261 320
+#17 DOIGT acid_step_3 « – »
+#18 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 8a3035e442 | project=p-4670b00b no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT CONTRAST « Do » 4.17:1 (needs 4.5:1, 12 sp)
+#18 > touche 294 805
+#18 DOIGT acid_key_5 « Fa »
+#19 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 230a57ae2b | project=p-4670b00b no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 453 320
+#19 DOIGT acid_step_6 « – »
+#20 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 48e0457686 | project=p-4670b00b no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT CONTRAST « Do » 4.15:1 (needs 4.5:1, 12 sp)
+#20 > touche 366 805
+#20 DOIGT acid_key_7 « Sol »
+#21 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE d757ac9325 | project=p-4670b00b no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 468 626
+#21 DOIGT dans:acid « Garder »
+#22 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 2b9fbf966f | project=p-4670b00b no tuto
+#22 SON Son : rien ne joue.
+#22 LAYOUT CONTRAST « 🔒 » 2.90:1 (needs 4.5:1, 11 sp)
+#22 > touche 197 320
+#22 DOIGT acid_step_2 « Ré# »
+#23 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 0eba265ae8 | project=p-4670b00b no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT CONTRAST « ⌒ » 2.47:1 (needs 4.5:1, 11 sp)
+#23 > touche 69 1062
+#23 DOIGT thumb_undo « Annuler la dernière action »
+#24 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 6ca65ea74e | project=p-4670b00b no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 468 626
+#24 DOIGT dans:acid « Garder »
+#25 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 03a8ad247c | project=p-4670b00b no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « ⌒🔒 » 2.90:1 (needs 4.5:1, 11 sp)
+#25 > touche 70 320
+#25 DOIGT acid_step_0 « Do »
+#26 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE bdc6d47ccf | project=p-4670b00b no tuto
+#26 SON Son : rien ne joue.
+#26 LAYOUT CONTRAST « Do# » 2.30:1 (needs 4.5:1, 10 sp)
+#26 > touche 78 810
+#26 DOIGT acid_key_0 « Do »
+#27 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 06ebfeab64 | project=p-4670b00b no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 468 626
+#27 DOIGT dans:acid « Garder »
+#28 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 15f4a41e9f | project=p-4670b00b no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « 🔒 » 1.33:1 (needs 4.5:1, 11 sp)
+#28 > touche 197 392
+#28 DOIGT acid_step_10 « – »
+#29 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 48386b0039 | project=p-4670b00b no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT CONTRAST « Do » 4.03:1 (needs 4.5:1, 12 sp)
+#29 > touche 91 918
+#29 DOIGT dans:acid_step_marks « Note »
+#30 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 4a356197df | project=p-4670b00b no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 91 918
+#30 DOIGT dans:acid_step_marks « Note »
+#31 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 48386b0039 | project=p-4670b00b no tuto
+#31 SON Son : rien ne joue.
+#31 > glisse 294 480 294 960
+#31 DOIGT rien (texte « Touche une case pour la changer. Couleur »)
+#32 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 34628168e8 | project=p-4670b00b no tuto
+#32 SON Son : rien ne joue.
+#32 > glisse 294 440 294 800
+#32 DOIGT rien
+#33 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 5ff90c1c0d | project=p-4670b00b no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 294 489
+#33 DOIGT acid_generate « Écris-moi une ligne »
+#34 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 6dc9a783c5 | project=p-4670b00b no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT OVERLAP « Mon projet 1 » over « Nouveau pattern : il remplace l'ancien. » (94 x 19 dp)
+#34 LAYOUT OVERLAP « Sauvegardé » over « Nouveau pattern : il remplace l'ancien. » (73 x 18 dp)
+#34 LAYOUT OVERLAP « Simple » over « Nouveau pattern : il remplace l'ancien. » (29 x 20 dp)
+#34 LAYOUT OVERLAP « Mon projet 1 » over the touchable « Fermer » (96 x 19 dp)
+#34 LAYOUT OVERLAP « Sauvegardé » over the touchable « Fermer » (73 x 18 dp)
+#34 LAYOUT OVERLAP « Simple » over the touchable « Fermer » (48 x 20 dp)
+#34 LAYOUT OVERLAP « cette partie » over the touchable « Fermer » (50 x 13 dp)
+#34 LAYOUT OVERLAP « Nouveau pattern : il remplace l'ancien. » over the touchable « Mode Simple. Toucher pour changer de mod » (39 x 40 dp)
+#34 LAYOUT OVERLAP « Annuler » over the touchable « Jouer cette partie Jouer cette partie » (35 x 20 dp)
+#34 LAYOUT CONTRAST « ↑ » 3.58:1 (needs 4.5:1, 11 sp)
+#34 LAYOUT CONTRAST « cette partie » 3.76:1 (needs 4.5:1, 11 sp)
+#34 LAYOUT CONTRAST « Annuler » 3.29:1 (needs 4.5:1, 14 sp)
+#34 LAYOUT LABEL « done_bar » touchable without text nor description
+#34 > glisse 294 400 294 600
+#34 DOIGT fold_Ligne de basse « LIGNE DE BASSE · BASE DO »
+#35 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE c79dae14eb | project=p-4670b00b no tuto
+#35 SON Son : rien ne joue.
+#35 LAYOUT CONTRAST « 80 % » 4.34:1 (needs 4.5:1, 14 sp)
+#35 > touche 294 333
+#35 DOIGT acid_generate « Écris-moi une ligne »
+#36 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE eb41855dc7 | project=p-4670b00b no tuto
+#36 SON Son : rien ne joue.
+#36 LAYOUT CONTRAST « ↑↑⌒ » 2.59:1 (needs 4.5:1, 11 sp)
+#36 LAYOUT CONTRAST « ↑ » 2.57:1 (needs 4.5:1, 11 sp)
+#36 LAYOUT CONTRAST « ↑↑ » 3.58:1 (needs 4.5:1, 11 sp)
+#36 LAYOUT CONTRAST « ↑⌒ » 3.77:1 (needs 4.5:1, 11 sp)
+#36 LAYOUT CONTRAST « ↑↑ » 2.60:1 (needs 4.5:1, 11 sp)
+#36 > touche 535 42
+#36 DOIGT top_play « Jouer cette partie »
+#37 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 257bc408d6 | project=p-4670b00b no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 175 1062
+#37 DOIGT thumb_redo « Rétablir »
+#38 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE dc0c9b3ba4 | project=p-4670b00b no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 535 42
+#38 DOIGT top_play « Jouer cette partie »
+#39 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 3238f70aff | project=p-4670b00b no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 > glisse 294 920 294 320
+#39 DOIGT rien (texte « Touche une case pour la changer. Couleur »)
+#40 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 7fb499b2ab | project=p-4670b00b no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 > touche 510 901
+#40 DOIGT dans:acid
+#41 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE ccb6971e41 | project=p-4670b00b no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > touche 510 901
+#41 DOIGT dans:acid
+#42 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 965764c62e | project=p-4670b00b no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 > glisse 294 420 294 720
+#42 DOIGT rien
+#43 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE d6d5fbece8 | project=p-4670b00b no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 > glisse 294 940 294 310
+#43 DOIGT acid_key_5 « Fa »
+#44 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 14b88b7b62 | project=p-4670b00b no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 > glisse 294 900 294 340
+#44 DOIGT rien (texte « Classiques »)
+#45 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 8a722e831b | project=p-4670b00b no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 LAYOUT CONTRAST « Brillant » 3.61:1 (needs 4.5:1, 12 sp)
+#45 > touche 270 545
+#45 DOIGT acid_sounds_1 « Squelchy »
+#46 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 84fc872eac | project=p-4670b00b no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 LAYOUT CONTRAST « Brillant · piquant » 3.09:1 (needs 4.5:1, 12 sp)
+#46 > glisse 92 896 92 830
+#46 DOIGT dans:acid_knob_0 « Coupure »
+#47 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 0d65cbab4b | project=p-4670b00b no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 423 749
+#47 DOIGT acid_sounds_save « Garder ce son »
+#47 DIALOGUE 0.3 s
+#48 ROUTE dialogue:acid_sounds_name_dialog | MODE simple | EMPREINTE 89216fe7b3 | project=p-4670b00b no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 > retour
+#48 RETOUR
+#48 DIALOGUE 0.3 s
+#49 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 0d65cbab4b | project=p-4670b00b no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 > touche 423 749
+#49 DOIGT acid_sounds_save « Garder ce son »
+#49 DIALOGUE 0.3 s
+#50 ROUTE dialogue:acid_sounds_name_dialog | MODE simple | EMPREINTE 89216fe7b3 | project=p-4670b00b no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 > touche 516 628
+#50 DOIGT name_clear
+#50 DIALOGUE 0.3 s
+#51 ROUTE dialogue:acid_sounds_name_dialog | MODE simple | EMPREINTE acdc914ad8 | project=p-4670b00b no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > ecris Acide club
+#51 DIALOGUE 0.2 s
+#52 ROUTE dialogue:acid_sounds_name_dialog | MODE simple | EMPREINTE 8c37747882 | project=p-4670b00b no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 > touche 498 742
+#52 DOIGT acid_sounds_name_ok « Garder »
+#52 DIALOGUE 0.3 s
+#53 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 8d6cbabc75 | project=p-4670b00b no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 LAYOUT CONTRAST « Brillant · piquant » 3.94:1 (needs 4.5:1, 12 sp)
+#53 LAYOUT CONTRAST « Renommer « Acide club » » 4.41:1 (needs 4.5:1, 14 sp)
+#53 > glisse 550 330 550 970
+#53 DOIGT rien
+#54 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 4e2d4ccdf9 | project=p-4670b00b no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 LAYOUT OVERLAP « Compris » floats over the touchable « Curseurs » (75 x 26 dp)
+#54 > glisse 40 330 40 960
+#54 DOIGT rien
+#55 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 12ba862217 | project=p-4670b00b no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 > touche 453 480
+#55 DOIGT acid_step_6 « La »
+#56 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE d886eb61b0 | project=p-4670b00b no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 LAYOUT CONTRAST « 🔒 » 2.58:1 (needs 4.5:1, 11 sp)
+#56 LAYOUT CONTRAST « La# » 2.31:1 (needs 4.5:1, 10 sp)
+#56 > touche 69 1062
+#56 DOIGT thumb_undo « Annuler la dernière action »
+#57 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 356e618a35 | project=p-4670b00b no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 > glisse 294 470 294 960
+#57 DOIGT rien (texte « Touche une case pour la changer. Couleur »)
+#58 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE a172336fa3 | project=p-4670b00b no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 LAYOUT OVERLAP « Compris » floats over the touchable « Mi ↑↑ » (33 x 28 dp)
+#58 LAYOUT OVERLAP « Compris » floats over the touchable « Mi ↑↑ » (39 x 28 dp)
+#58 > touche 495 900
+#58 COUVERT « Son gardé dans tes favoris : « Acide club ». » couvre « Mi »
+#58 REFUS doigt couvert : « Son gardé dans tes favoris : « Acide club ». » couvre « Mi »
+BENCH-FLAG where=gesture:touche n=58 target="acid_step_15 « Mi »" found=oui covered_by="Son gardé dans tes favoris : « Acide club »." bounds=488,829,546,912 why=doigt-couvert at=495,900
+#59 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE e0d6486e86 | project=p-4670b00b no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 > touche 480 902
+#59 COUVERT « Son gardé dans tes favoris : « Acide club ». » couvre « Mi »
+#59 REFUS doigt couvert : « Son gardé dans tes favoris : « Acide club ». » couvre « Mi »
+BENCH-FLAG where=gesture:touche n=59 target="acid_step_14 « Mi »" found=oui covered_by="Son gardé dans tes favoris : « Acide club »." bounds=424,829,482,912 why=doigt-couvert at=480,902
+#60 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE e0d6486e86 | project=p-4670b00b no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 > glisse 294 440 294 740
+#60 DOIGT rien
+#61 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 91d3fe7705 | project=p-4670b00b no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 LAYOUT OVERLAP « Compris » floats over the touchable « 4 » (42 x 29 dp)
+#61 > touche 294 489
+#61 DOIGT acid_generate « Écris-moi une ligne »
+#62 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 187c427802 | project=p-4670b00b no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 LAYOUT OVERLAP « Annuler » over the touchable « Arrêter Arrêter » (35 x 20 dp)
+#62 LAYOUT CONTRAST « cette partie » 2.10:1 (needs 4.5:1, 11 sp)
+#62 > touche 535 42
+#62 DOIGT top_play « Arrêter »
+#63 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 2f04b6a2f2 | project=p-4670b00b no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 > touche 175 1062
+#63 DOIGT thumb_redo « Rétablir »
+#64 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 7ee46cb16d | project=p-4670b00b no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 > touche 405 183
+#64 DOIGT track_add «  Piste »
+#65 ROUTE dialogue:track_add_sheet | MODE simple | EMPREINTE 2946ec4f47 | project=p-4670b00b no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 LAYOUT CONTRAST « Acid 303 » 1.25:1 (needs 4.5:1, 14 sp)
+#65 LAYOUT CONTRAST « Des accords tenus pour l'ambiance » 4.28:1 (needs 4.5:1, 12 sp)
+#65 LAYOUT CONTRAST « Les notes graves sous la batterie » 4.36:1 (needs 4.5:1, 12 sp)
+#65 LAYOUT CONTRAST « La basse du trap qui glisse d'une note à l'autre » 4.22:1 (needs 4.5:1, 12 sp)
+#65 > touche 294 216
+#65 DOIGT track_add_write «   Écrire une mélodie pour moi »
+#66 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 839a18cce5 | project=p-4670b00b no tuto
+#66 SON Son : la musique du projet joue en boucle.
+#66 LAYOUT OVERLAP « Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie A. « Annuler » la retire. » over the touchable « Do 3 Jouer » (21 x 22 dp)
+#66 LAYOUT OVERLAP « Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie A. « Annuler » la retire. » over the touchable « Ré 3 Jouer » (21 x 22 dp)
+#66 LAYOUT OVERLAP « Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie A. « Annuler » la retire. » over the touchable « Mi 3 Jouer » (21 x 22 dp)
+#66 LAYOUT OVERLAP « Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie A. « Annuler » la retire. » over the touchable « Fa 3 Jouer » (21 x 22 dp)
+#66 LAYOUT OVERLAP « Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie A. « Annuler » la retire. » over the touchable « Sol 3 Jouer » (21 x 22 dp)
+#66 LAYOUT OVERLAP « Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie A. « Annuler » la retire. » over the touchable « La 3 Jouer » (21 x 22 dp)
+#66 LAYOUT OVERLAP « Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie A. « Annuler » la retire. » over the touchable « Si 3 Jouer » (21 x 22 dp)
+#66 LAYOUT OVERLAP « Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie A. « Annuler » la retire. » over the touchable « Do 4 Jouer » (21 x 22 dp)
+#66 LAYOUT OVERLAP « Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie A. « Annuler » la retire. » over the touchable « Ré 4 Jouer » (21 x 22 dp)
+#66 LAYOUT OVERLAP « Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie A. « Annuler » la retire. » over the touchable « Mi 4 Jouer » (21 x 22 dp)
+#66 LAYOUT OVERLAP « Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie A. « Annuler » la retire. » over the touchable « Fa 4 Jouer » (21 x 22 dp)
+#66 LAYOUT OVERLAP « Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie A. « Annuler » la retire. » over the touchable « Sol 4 Jouer » (21 x 22 dp)
+#66 LAYOUT OVERLAP « Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie A. « Annuler » la retire. » over the touchable « La 4 Jouer » (19 x 22 dp)
+#66 > touche 203 354
+#66 DOIGT mode_notes « Notes »
+#67 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 4d2a731034 | project=p-4670b00b no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 LAYOUT OVERLAP « Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie A. « Annuler » la retire. » over the touchable « Ré5 Jouer » (36 x 19 dp)
+#67 LAYOUT OVERLAP « Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie A. « Annuler » la retire. » over the touchable « Do#5 Jouer » (36 x 21 dp)
+#67 LAYOUT CONTRAST « − » 4.15:1 (needs 4.5:1, 14 sp)
+#67 LAYOUT CONTRAST « 8 mes. » 4.15:1 (needs 4.5:1, 14 sp)
+#67 LAYOUT CONTRAST « + » 4.15:1 (needs 4.5:1, 14 sp)
+#67 LAYOUT CONTRAST « En rythme 50 % » 4.15:1 (needs 4.5:1, 14 sp)
+#67 > touche 535 42
+#67 DOIGT top_play « Arrêter »
+#68 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 160211be7d | project=p-4670b00b no tuto
+#68 SON Son : rien ne joue.
+#68 > fin
+#68 BENCH-VERDICT ok where=seat.fin
+#68 FIN : fin

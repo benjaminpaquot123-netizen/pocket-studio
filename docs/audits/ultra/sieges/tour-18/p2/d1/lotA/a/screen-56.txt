@@ -1,0 +1,17 @@
+Écran 56 (588x1278)
+texte « O que toca » @ 144,316
+texte « Tudo o que age no som: efeitos, envios, curvas que se mexem. “Editar” leva você até onde isso se ajusta. » @ 294,391
+texte « Quem toca onde » @ 134,448
+texte « 1. A : Bateria, Acid 303 » @ 163,493
+texte « 2. B : Bateria, Acid 303 » @ 165,538
+texte « 3. A : Bateria, Acid 303 » @ 165,583
+texte « 4. B : Bateria, Acid 303 » @ 165,628
+bouton « A música inteira » @ 158,694
+bouton « A » [sélectionné] @ 311,694
+bouton « B » @ 392,694
+texte « Saída master » @ 303,763
+image (curseurs) @ 81,832
+texte « Volume master » @ 193,819
+bouton « Editar » @ 464,832
+texte « -6,0 dB na saída master. » @ 219,850
+texte « Fechar » @ 483,949

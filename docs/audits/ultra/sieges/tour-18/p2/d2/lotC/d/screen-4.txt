@@ -1,0 +1,12 @@
+Écran 4 (900x1509)
+texte « Faça uma música pra mim » @ 229,35
+icône ✕ @ 858,48
+texte « Etapa 1: escolha um estilo » @ 141,69
+bouton « Trocar » @ 394,120
+texte « Esta música ficará no modo Pro. » @ 171,120
+texte « Escolha um estilo: eu preparo a bateria e depois as partes da música. Você pode mudar tudo depois. Toque num card para ler a descrição, ▶ para ouvir. » @ 450,984
+bouton (éclair) « Techno 10 estilos » ⌄ [état « fechado »] @ 450,1074
+bouton (disque) « House 9 estilos » ⌄ [état « fechado »] @ 450,1170
+bouton (enceinte) « Bass music 7 estilos » ⌄ [état « fechado »] @ 450,1266
+bouton (micro) « Hip-hop 7 estilos » ⌄ [état « fechado »] @ 450,1362
+bouton ♪ « Outros 4 estilos » ⌄ [état « fechado »] @ 450,1458

@@ -1,0 +1,4 @@
+Écran 47 (540x1170)
+texte « Brano » @ 92,395
+texte « Le parti del tuo brano, nell'ordine in cui suonano, ognuna ripetuta quante volte vuoi. Tocca una parte per regolarne la lunghezza; "Cosa suona" mostra chi suona in ogni parte. » @ 270,569
+texte « Capito » @ 441,764

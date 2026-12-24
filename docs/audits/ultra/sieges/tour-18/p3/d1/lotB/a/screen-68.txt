@@ -1,0 +1,25 @@
+Écran 68 (588x1278)
+dessin @ 294,36
+texte « Sound von: Synth » @ 166,108
+texte « Schließen » @ 493,108
+texte « Tippe auf einen Sound: Er ersetzt den Sound dieser Spur im ganzen Song. » @ 294,186
+icône ← @ 60,264
+texte « Bässe » @ 330,264
+bouton (vagues) (dents de scie) « Runder Bass Hell · gehalten » @ 294,360
+icône ☆ @ 516,360
+bouton (vagues) (zigzag) « Sub-Bass Sanft · gehalten » @ 294,468
+icône ☆ @ 516,468
+bouton (vagues) (dents de scie) « Reese-Bass Hell · gehalten » @ 294,576
+icône ☆ @ 516,576
+bouton (vagues) (dents de scie) « Moderner Reese Hell · dick » @ 294,684
+icône ☆ @ 516,684
+bouton (vagues) (dents de scie) « Wobble-Bass Hell · gehalten » @ 294,792
+icône ☆ @ 516,792
+bouton (vagues) (dents de scie) « Sprechender Bass Hell · gehalten » @ 294,900
+icône ☆ @ 516,900
+bouton (vagues) (dents de scie) « Growl-Bass Hell · dick » @ 294,1008
+icône ☆ @ 516,1008
+bouton (vagues) (dents de scie) « DnB-Reese Hell · dick » @ 294,1116
+icône ☆ @ 516,1116
+bouton (vagues) (créneaux) « Riddim-Bass Hohl · gehalten » @ 294,1224
+icône ☆ @ 516,1224

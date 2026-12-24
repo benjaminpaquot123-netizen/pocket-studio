@@ -1,0 +1,70 @@
+Écran 32 (588x1278)
+icône ← @ 51,45
+texte « Pad Live » @ 125,45
+bouton ▶ @ 246,45
+icône − @ 324,45
+texte « 124 BPM » @ 385,45
+icône + @ 447,45
+texte « REC » @ 528,45
+bouton « ? » @ 188,45
+onglet « A » [sélectionné] @ 51,135
+onglet « B » @ 108,135
+onglet « C » @ 165,135
+onglet « D » @ 222,135
+bouton (notes sur une pile) « Paket… » [désactivé] @ 321,135
+bouton ★ « Tantangan » @ 503,135
+bouton « ? » @ 409,135
+bouton @ 77,260
+texte « + » @ 77,260
+bouton @ 205,260
+texte « + » @ 205,260
+bouton @ 333,260
+texte « + » @ 333,260
+bouton @ 461,260
+texte « + » @ 461,260
+bouton @ 77,414
+texte « + » @ 77,414
+bouton @ 205,414
+texte « + » @ 205,414
+bouton @ 333,414
+texte « + » @ 333,414
+bouton @ 461,414
+texte « + » @ 461,414
+bouton @ 77,568
+texte « + » @ 77,568
+bouton @ 205,568
+texte « + » @ 205,568
+bouton @ 333,568
+texte « + » @ 333,568
+bouton @ 461,568
+texte « + » @ 461,568
+bouton @ 77,722
+texte « + » @ 77,722
+bouton @ 205,722
+texte « + » @ 205,722
+bouton @ 333,722
+texte « + » @ 333,722
+bouton @ 461,722
+texte « + » @ 461,722
+texte « Menyiapkan pad siap main… » @ 159,860
+texte « EFEK LIVE » @ 67,911
+bouton « ? » @ 138,911
+texte « Tekan dan tahan » @ 490,911
+bouton @ 106,990
+texte « Filter » @ 106,979
+texte « rendah ↔ tinggi » @ 106,1005
+bouton @ 294,990
+texte « Echo » @ 294,978
+texte « saat keluar » @ 294,1005
+bouton @ 482,990
+texte « Roll » @ 482,978
+texte « 1/16 » @ 482,1005
+texte « ● REC: penampilanmu, di Lagu · Di bawah: loop-mu, di pad atau di blok » @ 294,1077
+bouton ■ « Stop semua » @ 66,1159
+bouton « Rekam yang aku mainkan » @ 220,1152
+bouton ⋯ « Lainnya » @ 476,1152
+bouton « ? » @ 348,1159
+texte « ●  REC » @ 360,1248
+texte « ✎  Catat » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode masukan » @ 162,1248

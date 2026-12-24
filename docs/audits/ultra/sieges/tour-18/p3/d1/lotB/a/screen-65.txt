@@ -1,0 +1,28 @@
+Écran 65 (588x1278)
+dessin @ 294,36
+texte « Drum-Kit » @ 98,93
+bouton « Schließen » @ 475,134
+texte « Tippe auf ein Kit: Es ersetzt die Sounds der 16 Pads. Rückgängig holt sie zurück. » @ 196,154
+texte « In der App » @ 75,225
+bouton « Studio » @ 156,297
+bouton « Klassisch » @ 432,297
+bouton « Trap (808) » @ 156,393
+bouton « Drill (808) » @ 432,393
+bouton « Drum & Bass » @ 156,489
+texte « Geladene Packs » @ 105,561
+bouton « Acid techno » @ 156,633
+bouton « Afro house » @ 432,633
+bouton « Afrobeats » @ 156,729
+bouton « Amapiano » @ 432,729
+bouton « Disco / funk » @ 156,825
+bouton « Drill » @ 432,825
+bouton « Drum & bass » @ 156,921
+bouton « Dubstep » @ 432,921
+bouton « Gabber » @ 156,1017
+bouton « Grime » @ 432,1017
+bouton « Hard techno » @ 156,1113
+bouton « Jersey club » @ 432,1113
+bouton « Jungle » @ 156,1209
+bouton « LinnDrum » @ 432,1209
+bouton « Liquid DnB » [coupé] @ 156,1270
+bouton « Lo-fi hip-hop » [coupé] @ 432,1270

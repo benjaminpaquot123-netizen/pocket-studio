@@ -1,0 +1,15 @@
+Écran 70 (1200x540)
+icône (liste) « Chapters » @ 1059,48
+texte « Arrange your parts Chapter 11/15 · Step 1/2 · Easy » @ 516,48
+icône ⌄ @ 1143,48
+texte « Your turn: in “My song”, under “Add”, tap in order Intro, Build-up, Drop, Break, Build-up, Drop 2 and End. Each part's length comes next. » [coupé] @ 600,129
+icône « Read on » ⌄ @ 600,180
+bouton (doigt qui touche) «   Take me there » @ 600,267
+bouton ▶ «  Listen to the example » @ 307,351
+bouton (œil) «  Show me » @ 892,351
+icône ← «  Previous » @ 101,432
+icône « Next  » → @ 1120,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

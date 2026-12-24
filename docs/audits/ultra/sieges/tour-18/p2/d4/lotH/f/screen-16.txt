@@ -1,0 +1,32 @@
+Écran 16 (1035x1243)
+dessin @ 518,36
+texte « Sound of: Piano » @ 202,108
+texte « Close » @ 916,108
+texte « Tap a sound: it replaces this track's sound in the whole song. » @ 428,177
+icône ← @ 98,246
+texte « Pluck » @ 554,246
+bouton (points épars) « FM piano DX7 sounds, series 2 » @ 287,342
+icône ☆ @ 464,342
+bouton (points épars) « FM Rhodes DX7 sounds, series 2 » [sélectionné] @ 749,342
+icône ☆ @ 926,342
+bouton (points épars) « FM vibraphone DX7 sounds, series 2 » @ 287,450
+icône ☆ @ 464,450
+bouton (points épars) « FM bell DX7 sounds, series 2 » @ 749,450
+icône ☆ @ 926,450
+bouton (points épars) « Marimba Bells, wood » @ 287,558
+icône ☆ @ 464,558
+bouton (points épars) « Bell Marimba, bells, wood » @ 749,558
+icône ☆ @ 926,558
+bouton (dé) « Random » @ 287,654
+bouton ★ « Keep this sound » @ 749,654
+texte « “Keep this sound” saves it to your favourites, for all your projects. » @ 453,720
+titre « REAL INSTRUMENTS » @ 211,769
+texte « Recorded note by note. Download once (Wi-Fi advised); until then, the track plays a synth sound. » @ 518,833
+bouton (touches de piano) « Grand piano Coming soon » @ 287,926
+bouton (touches de piano) « Concert piano Coming soon » @ 749,926
+bouton (vagues) « Strings Coming soon » @ 287,1029
+bouton (vagues) « Pizzicato strings Coming soon » @ 749,1029
+bouton (mégaphone) « Brass Coming soon » @ 287,1132
+bouton (souffle) « Woodwinds Coming soon » @ 749,1132
+bouton ♪ « Harp Coming soon » [coupé] @ 287,1216
+bouton (barres de son) « 808 bass It slides from note to note, nothing to download » [coupé] @ 749,1216

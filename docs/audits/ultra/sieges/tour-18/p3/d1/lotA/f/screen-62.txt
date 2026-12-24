@@ -1,0 +1,39 @@
+Écran 62 (588x1278)
+texte « साउंड बदलो » @ 113,38
+icône ▶ @ 474,56
+icône ✕ @ 546,56
+texte « पैड 14 (Shaker) के लिए » @ 146,82
+onglet ◎ « Kicks » @ 91,147
+onglet ○ « Snares » @ 255,147
+onglet (main) « Claps » @ 420,147
+onglet (points en rond) « Closed hi-hats » [coupé, sélectionné] @ 536,147
+titre « साउंड्स » @ 101,237
+icône ← @ 78,303
+texte « पार्टी » @ 330,303
+bouton (étincelles) « DJ हॉर्न » @ 294,399
+icône ☆ @ 347,399
+bouton « लगाओ » @ 458,399
+bouton (étincelles) « डांसहॉल हॉर्न » @ 294,507
+icône ☆ @ 347,507
+bouton « लगाओ » @ 458,507
+bouton (étincelles) « लंबा हॉर्न » @ 294,615
+icône ☆ @ 347,615
+bouton « लगाओ » @ 458,615
+bouton (étincelles) « सीटी » @ 294,723
+icône ☆ @ 347,723
+bouton « लगाओ » @ 458,723
+bouton (étincelles) « डब सायरन » @ 294,831
+icône ☆ @ 347,831
+bouton « लगाओ » @ 458,831
+bouton (étincelles) « अलार्म सायरन » @ 294,939
+icône ☆ @ 347,939
+bouton « लगाओ » @ 458,939
+bouton (étincelles) « पुलिस सायरन » @ 294,1047
+icône ☆ @ 347,1047
+bouton « लगाओ » @ 458,1047
+bouton (étincelles) « लेज़र » @ 294,1155
+icône ☆ @ 347,1155
+bouton « लगाओ » @ 458,1155
+bouton (étincelles) « ट्रिपल लेज़र » [coupé] @ 294,1246
+icône ☆ [coupé] @ 347,1255
+bouton « लगाओ » [coupé] @ 458,1254

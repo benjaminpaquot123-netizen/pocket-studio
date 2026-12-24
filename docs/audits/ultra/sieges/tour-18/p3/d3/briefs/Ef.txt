@@ -1,0 +1,10 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p3/d3/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p3/d3/lotE/f (seat f, lot E; lang tr, device phone, font 100, mode simple, options main=une, mission padlive, budget 120 gestures).
+Profile (id t183-Ef): 60 ans, conduit des trains ; curieux, jamais fait de musique, abandonne vite ; veut finir avant d'embellir. Création : Fais une petite boîte à bruits avec un pack tout prêt, ta voix et trois sons, pour amuser un enfant. Fonctions : LIV-051 = Lancer ou arrêter le son d'un pad live ; LIV-052 = Mettre un son sur un pad live ; LIV-053 = Enregistrer au micro directement sur un pad live ; LIV-055 = Vider un pad live ; LIV-057 = Lancer ou arrêter la musique + couper tous les pads live d'un coup ; LIV-073 = Remplir les pads avec un pack tout prêt. Act as this person (habits, patience, vocabulary).
+Mission padlive; its 3 goals (ids, the bench checks them): son (un pad sonne au 1er toucher), stop (tout s'arrête quand tu le demandes), prise (une performance est enregistrée).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P006 | « Pad Live · NOUVEAU : des pads prêts à jouer, tes sons, des effets de scène. Ça sonne tout de suite. »
+  - id=P064 | « « Pack » remplit la page affichée avec les sons d'un style ; « Annuler » la remet comme avant. L'étoile « Défi » lance un défi. »
+Your report docs/audits/ultra/sieges/tour-18/p3/d3/lotE/f/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.
+How to play, strictly: ONE gesture per Bash call, and read the whole screen it prints before the next one. Never several gestures in one command, no loop, no output cut by head, tail or grep. Use nothing but human-act.py and your own rapport.md (no ls, no git, no journal).

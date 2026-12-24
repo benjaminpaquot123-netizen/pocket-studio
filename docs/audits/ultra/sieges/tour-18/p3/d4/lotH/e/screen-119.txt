@@ -1,0 +1,32 @@
+Écran 119 (588x1278)
+dessin @ 294,36
+bouton « 1 Intro 2 » [coupé, allumé, sélectionné] @ 90,72
+bouton « 2 Intro 3 » [coupé, allumé, sélectionné] @ 180,72
+bouton « 3 Intro » [coupé, allumé, sélectionné] @ 270,72
+bouton « 4 Intro » [coupé, allumé, sélectionné] @ 360,72
+bouton « 5 Groove » [coupé, allumé, sélectionné] @ 450,72
+bouton « 6 Groove » [coupé, allumé, sélectionné] @ 519,72
+texte « → 29 autres » @ 482,98
+texte « Le style conseille : La basse qui couine quand son filtre s'ouvre : la signature du style, elle bouge tout le morceau. » @ 294,164
+titre « QUEL EFFET ET COMBIEN » @ 202,289
+texte « 1. » @ 66,337
+texte « Écho ping-pong » @ 224,337
+texte « Temps 1/8 pointée » @ 452,337
+texte « Chaque note rebondit à gauche et à droite. » @ 278,371
+texte « 2. » @ 66,415
+texte « EQ paramétrique » @ 224,415
+texte « Fréquence 632 Hz » @ 452,415
+texte « Une bande précise : creuser, monter, ou couper le bas. » @ 312,463
+texte « Élargisseur » @ 241,520
+texte « 3. » @ 66,520
+texte « Largeur 100 % » @ 469,520
+texte « Élargit le son dans la stéréo, le grave reste au centre. » @ 312,568
+texte « Envois : réverbe 0 %, écho 20 % » @ 211,622
+bouton « Régler les effets » @ 167,685
+titre « COMBIEN DE FOIS » @ 165,805
+texte « Une seule chaîne pour tout le morceau. » @ 242,850
+texte « Aucune courbe ne la fait bouger. » @ 196,890
+titre « AILLEURS ? » @ 130,988
+texte « ↗ Réutiliser ce motif dans une autre partie » @ 294,1054
+texte « ↗ Copier cette chaîne sur… » @ 294,1138
+titre « HISTORIQUE » @ 135,1258

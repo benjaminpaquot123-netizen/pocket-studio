@@ -1,0 +1,7 @@
+Écran 19 (1035x1243)
+texte « Wat wil je opnemen? » @ 310,384
+bouton (micro) «   De microfoon: je stem, een gitaar, een instrument » @ 517,471
+bouton (touches de piano) «   Een melodie op de toetsen » @ 517,561
+bouton (quatre carrés) «   De pads (de drums) » @ 517,651
+icône (chronomètre) «   Aftellen: 1 maat » @ 248,738
+texte « Annuleren » @ 829,846

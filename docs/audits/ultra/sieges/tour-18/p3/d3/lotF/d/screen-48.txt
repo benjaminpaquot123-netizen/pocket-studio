@@ -1,0 +1,58 @@
+Écran 48 (616x1371)
+icône (dossier ouvert) ✓ « Jersey club تم الحفظ » @ 422,42
+bouton « محترف » @ 195,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône (flèches en boucle) « مقدمة تكرار المازورة 1/8 » ▾ @ 375,126
+bouton « 140  BPM » @ 543,126
+bouton (flèches en boucle) « تكرار » [état « متوقف »] @ 141,126
+bouton « ? » @ 45,126
+onglet « الخط الزمني » [sélectionné] @ 533,207
+onglet « الأجزاء » @ 413,207
+bouton » [sélectionné] @ 319,207
+bouton (flèches en boucle) @ 247,207
+icône (courbe) [sélectionné] @ 172,207
+icône ⇕ [coupé] @ 98,207
+icône (quatre coins) @ 36,207
+dessin @ 395,286
+texte « الأجزاء » @ 42,269
+texte « المازورات » @ 50,309
+dessin « الخط الزمني: 26 مقطعًا · 9 أجزاء مختلفة، 6 مسارات » [coupé] @ 395,685
+texte « الطبول » @ 54,351
+bouton (casque) [état « متوقف »] @ 125,394
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,394
+texte « اللحن » @ 48,435
+bouton (casque) [état « متوقف »] @ 125,478
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,478
+bouton « إرسال صدى المكان » (courbe) @ 87,540
+texte « لحن مضاد » @ 67,609
+bouton (casque) [état « متوقف »] @ 125,652
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,652
+bouton « المستوى » (courbe) @ 87,714
+bouton « Cutoff » (courbe) @ 87,804
+texte « خلفية مزعجة » @ 80,873
+bouton (casque) [état « متوقف »] @ 125,916
+bouton (haut-parleur barré) [état « متوقف »] @ 56,916
+texte « صعود » @ 49,957
+bouton (casque) [état « متوقف »] @ 125,1000
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,1000
+bouton « فلتر Cutoff » (courbe) [coupé] @ 87,1030
+icône (loupe +) @ 562,842
+icône (loupe −) @ 562,914
+icône (flèches vers les coins) @ 562,986
+bouton (boussole) « المرشد  · تغيير صوت 26 % » ⌃ [état « مطويّ »] @ 308,1079
+bouton ■ « الأغنية » @ 269,1153
+icône ↶ « تراجع » @ 464,1153
+icône ↷ « إعادة » [désactivé] @ 367,1153
+texte « 140 السرعة » @ 165,1153
+icône (trois points reliés) « مشاركة » @ 62,1153
+icône (dossier ouvert) « الأغاني » @ 568,1153
+onglet (ligne brisée et points) « البنية » [sélectionné] @ 559,1251
+onglet (touches de piano) « الأصوات » @ 434,1251
+onglet (curseurs) « المكس » @ 309,1251
+onglet (neuf points) « المباشر » @ 183,1251
+onglet ⋮ « المزيد » @ 57,1251
+texte « ●  REC » @ 228,1341
+texte « ✎  دوّن » @ 132,1341
+texte « ⋯ » @ 48,1341
+texte « وضع الملاحظات » @ 440,1341

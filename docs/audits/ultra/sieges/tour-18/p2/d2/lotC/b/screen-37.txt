@@ -1,0 +1,48 @@
+Écran 37 (616x1371)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 192,42
+texte « Pro » @ 412,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+image (courbe) @ 0,0
+titre « COURBES » @ 209,204
+bouton « ? » @ 208,204
+bouton ● « Enregistrer » @ 475,204
+texte « Fais bouger un réglage tout seul : choisis-le, puis dessine sa courbe (au doigt, ou une ligne en deux touches). » @ 308,279
+bouton + «  Automatiser un réglage » @ 218,354
+bouton (vagues) «  Ce qui joue » @ 152,435
+texte « Acid 303 » @ 118,508
+texte « Vider » @ 444,525
+icône (poubelle) @ 538,525
+texte « 303 Coupure » @ 108,545
+texte « Ouvre et ferme le filtre de la 303 : le « wiou » de l'acide. » @ 416,603
+bouton (curseurs) «  Voir le potard » @ 163,681
+bouton « Boucle » [sélectionné] @ 102,762
+bouton « Par partie » @ 245,762
+bouton « Morceau » @ 397,762
+texte « La même courbe à chaque tour de boucle (16 pas). » @ 274,820
+texte « Lisser » @ 405,879
+bouton (pinceau) « Dessiner » [sélectionné] @ 124,879
+bouton (courbe) « Ligne » @ 281,879
+icône (loupe −) [désactivé] @ 78,957
+icône (loupe +) @ 178,957
+texte « ×1 » @ 128,957
+texte « Dessine au doigt ; deux touches rapides effacent un point. « Lisser » adoucit un trait tremblé, « Annuler » le défait. » [coupé] @ 308,1024
+bouton (boussole) « Guide  · Ajoute une mélodie 23 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 120 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

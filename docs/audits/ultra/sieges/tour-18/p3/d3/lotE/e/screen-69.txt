@@ -1,0 +1,21 @@
+Écran 69 (1035x1243)
+dessin @ 518,36
+texte « Sound of: Van bass » @ 216,108
+texte « Close » @ 926,108
+texte « Tap a sound: it replaces this track's sound in the whole song. » @ 339,172
+champ (loupe) « Search a sound (siren…) » contenu «  » @ 518,243
+bouton (dossier) « Favourites 1 sound » › @ 518,340
+bouton (vagues) « Basses 16 sounds » › @ 518,439
+bouton (éclair) « Melodies 6 sounds » › @ 518,538
+bouton (nuage) « Pads 4 sounds » › @ 518,637
+bouton (points épars) « Short sound 4 sounds » › @ 518,736
+bouton (touches de piano) « Keys 2 sounds » › @ 518,835
+bouton (étincelles) « Effects 2 sounds » › @ 518,934
+bouton (dé) « Random » @ 287,1026
+bouton ★ « Already in your favourites » @ 749,1026
+titre « REAL INSTRUMENTS » @ 184,1089
+texte « Recorded note by note. Download once (Wi-Fi advised); until then, the track plays a synth sound. » @ 503,1126
+bouton (touches de piano) « Grand piano To download: 11 MB » @ 287,1197
+icône ▶ @ 464,1200
+bouton (touches de piano) « Concert piano To download: 16 MB » @ 749,1197
+icône ▶ @ 926,1200

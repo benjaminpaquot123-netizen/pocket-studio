@@ -1,0 +1,64 @@
+Écran 75 (588x1278)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 165,42
+bouton « Simples » @ 376,42
+bouton ● @ 466,42
+bouton ■ « esta parte » @ 540,42
+bouton « 100  Andamento » @ 106,114
+icône (flèches en boucle) « A em loop compasso 1/4 » [désactivé] @ 338,114
+bouton « ? » @ 543,114
+icône « Parte: A » ▾ @ 76,180
+texte « 2 » [coupé] @ 66,230
+texte « O take começa depois da contagem. » [coupé] @ 262,234
+bouton ■ «  Parar » [coupé] @ 490,230
+titre « PASSOS: HI-HAT » @ 172,330
+bouton « ? » @ 280,330
+bouton « Todos os pads » @ 446,331
+bouton « ? » @ 170,415
+texte « ◀ » @ 237,415
+bouton « 1 » @ 318,415
+bouton « 2 » @ 399,415
+bouton « 3 » @ 480,415
+texte « Compasso » @ 95,416
+texte « ▶ » [désactivé] @ 159,496
+bouton « 4 » [sélectionné] @ 78,496
+bouton « Seguir » @ 262,496
+bouton « 1 » [état « vazio »] @ 70,579
+bouton [état « vazio »] @ 133,579
+bouton [état « vazio »] @ 197,580
+bouton [état « vazio »] @ 261,580
+bouton « 2 » [état « vazio »] @ 325,580
+bouton [état « vazio »] @ 389,580
+bouton [état « vazio »] @ 453,580
+bouton [état « vazio »] @ 517,580
+bouton « 3 » [état « vazio »] @ 70,658
+bouton [état « vazio »] @ 133,658
+bouton [état « vazio »] @ 197,659
+bouton [état « vazio »] @ 261,659
+bouton « 4 » [état « vazio »] @ 325,659
+bouton [état « vazio »] @ 389,659
+bouton [état « vazio »] @ 453,659
+bouton [état « vazio »] @ 517,659
+texte « tudo » @ 175,744
+texte « 1/2 » @ 250,744
+texte « 1/4 » @ 325,744
+texte « Preencher » @ 89,744
+texte « ⇠ » @ 222,816
+texte « ⇢ » @ 297,816
+texte « Limpar » @ 384,816
+texte « Deslocamento » @ 117,816
+texte « Limpar · Compasso 4 » [désactivé] @ 164,888
+texte « Toque num quadrado para adicionar uma batida, deslize o dedo para pintar várias. Toque e segure uma batida: intensidade e rufos (×2 a ×8). » @ 294,976
+icône ↶ « Desfazer » [désactivé] @ 71,1062
+image ↷ @ 177,1052
+bouton ■ « a música » @ 284,1062
+texte « 100 Andamento » @ 401,1062
+icône ⋮ « Mais » @ 517,1062
+onglet (lignes et note) « Minha música » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartilhar » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

@@ -1,0 +1,10 @@
+Écran 108 (588x1278)
+texte « The top bar » @ 122,351
+texte « 📁 The song's name: tap it to open, create or share your songs. » @ 294,426
+texte « ↶ ↷ Undo and redo: you can always go back. » @ 292,498
+texte « ● Record: what you play (keyboard, pads, MIDI keyboard) is written in time. » @ 294,570
+texte « ▶ Play and stop, on every screen. » @ 222,642
+texte « ▶ plays the whole song; “⟳ Loop”, right under it, loops the part on screen. Tap the tempo to change it, hold the song's name to rename it. » @ 294,750
+texte « Skip » @ 73,912
+texte « Back » @ 393,912
+bouton « Next » @ 497,912

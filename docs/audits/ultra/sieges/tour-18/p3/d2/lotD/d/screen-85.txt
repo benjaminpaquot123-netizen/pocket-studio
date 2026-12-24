@@ -1,0 +1,26 @@
+Écran 85 (540x1170)
+dessin @ 270,36
+texte « リード » @ 201,112
+texte « 閉じる » @ 438,112
+bouton « ミュート » @ 127,198
+bouton « ソロ » @ 306,198
+texte « 音量 » @ 197,280
+texte « +0.0 dB » @ 443,280
+curseur [état « +0.0 dB », à 80 %, poignée @ 414,363] @ 270,363
+texte « パン » @ 67,445
+bouton « ? » @ 141,445
+texte « 右 12% » @ 447,445
+curseur [état « 右 12% », à 56 %, poignée @ 297,528] @ 270,528
+bouton (barres de son) «  動くもの（3） » @ 144,675
+bouton (courbe) «  カーブ » @ 396,619
+texte « エフェクト » @ 121,815
+texte « 使用中のエフェクト：5 / 8 » @ 264,887
+bouton « 1. ソフトクリッパー » @ 270,958
+icône ⏻ @ 264,1030
+icône ⌃ [désactivé] @ 336,1030
+icône ⌄ @ 408,1030
+icône ✕ @ 480,1030
+texte « 再生パート： » @ 136,1108
+bouton « すべて » [sélectionné] @ 339,1108
+bouton « A · イントロ » [coupé] @ 473,1108
+bouton « 2. コーラス » [coupé] @ 270,1164

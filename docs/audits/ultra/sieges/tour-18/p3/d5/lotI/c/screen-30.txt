@@ -1,0 +1,7 @@
+Écran 30 (540x1170)
+texte « 分享歌曲 · 底特律-techno-歌曲-流媒体-20261224-052457.m4a » @ 270,406
+bouton « WhatsApp » @ 270,494
+bouton « Messages » @ 270,566
+bouton « Gmail » @ 270,638
+bouton « Drive » @ 270,710
+bouton « Files » @ 270,782

@@ -1,0 +1,24 @@
+Écran 5 (540x1170)
+texte « 帮我做一首 » @ 106,37
+icône ✕ @ 498,51
+texte « 第 1 步：选一个风格 » @ 110,76
+bouton « 更换 » @ 300,126
+texte « 这首歌将使用专业模式。 » @ 130,126
+texte « 选一个风格：我先准备好鼓，再准备歌曲的各个段落。之后什么都能改。 点卡片看介绍，点 ▶ 试听。 » @ 270,201
+bouton (éclair) « Techno 10 种风格 » ⌄ [état « 已关闭 »] @ 270,292
+bouton (disque) « House 9 种风格 » ⌄ [état « 已关闭 »] @ 270,388
+bouton (enceinte) « Bass music 7 种风格 » ⌄ [état « 已关闭 »] @ 270,484
+bouton (micro) « Hip-hop 7 种风格 » ⌄ [état « 已关闭 »] @ 270,580
+bouton ♪ « 其他 4 种风格 » ⌄ [état « 已关闭 »] @ 270,676
+titre « 已下载的音色包 » @ 155,781
+bouton « ? » @ 247,781
+texte « 删除 » @ 454,851
+texte « Acid techno · 2 个声音 » @ 226,851
+texte « Afro house · 3 个声音 » @ 226,935
+texte « 删除 » @ 454,935
+texte « 删除 » @ 454,1019
+texte « Afrobeats · 2 个声音 » @ 226,1019
+texte « 删除 » @ 454,1103
+texte « Akai MPC60 · 1 个声音 » @ 226,1103
+texte « Amapiano · 2 个声音 » [coupé] @ 226,1169
+texte « 删除 » [coupé] @ 454,1163

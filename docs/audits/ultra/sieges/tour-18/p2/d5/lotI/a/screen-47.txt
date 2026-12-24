@@ -1,0 +1,49 @@
+Écran 47 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 165,42
+bouton « シンプル » @ 375,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 120  テンポ » @ 79,114
+icône « サビ 開始 小節 1/20 » ▾ @ 253,114
+bouton « ? » @ 543,114
+icône ← «  マイソング » @ 93,180
+texte « リミックス » @ 241,180
+texte « 曲をカット » @ 160,252
+bouton « ? » @ 264,252
+bouton ▶ @ 528,267
+icône ← @ 42,267
+texte « Ma chanson préférée · 0:40 » @ 215,292
+dessin [coupé, état « 0:04.00 »] @ 82,320
+dessin [coupé, état « 0:08.00 »] @ 486,320
+bouton ✂ « 1パーツ » ▾ @ 131,371
+bouton (aimant) « 拍に合わせる » ▾ @ 365,371
+icône ↶ @ 534,371
+bouton (barre, onglet à gauche) « ここを始点に » @ 84,467
+bouton (barre, onglet à droite) « ここを終点に » @ 227,467
+bouton (casque) « パーツを試聴 2 小節 · 0:04.0 » @ 436,467
+bouton « ボーカル » [sélectionné] @ 91,563
+bouton « ドラム » @ 240,563
+bouton « ベース » @ 377,563
+bouton « 残り » @ 504,563
+icône ▾ « 全体表示 » @ 294,647
+texte « 「ボーカル · パーツ 1」は新しいオーディオトラックの3小節目、「サビ」の途中にあります。 » @ 207,773
+texte « 見る » @ 421,774
+texte « OK » @ 508,774
+bouton (quatre carrés) « パッドへ » @ 118,876
+bouton (bandes empilées) « 曲へ » @ 294,876
+bouton (bandes) « Live へ » @ 470,876
+bouton (boussole) « ガイド  · ベースを足そう 14 % » ⌃ [état « 折りたたみ »] @ 294,990
+icône ↶ « 元に戻す » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 曲 » @ 288,1062
+texte « 120 テンポ » @ 402,1062
+icône ⋮ « その他 » @ 516,1062
+onglet (lignes et note) « マイソング » @ 54,1158
+onglet (quatre carrés) « リズム » @ 174,1158
+onglet (touches de piano) « 鍵盤 » @ 294,1158
+onglet (curseurs) « ミックス » @ 414,1158
+onglet (trois points reliés) « シェア » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

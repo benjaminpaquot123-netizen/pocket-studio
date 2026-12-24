@@ -1,0 +1,45 @@
+Écran 7 (1200x540)
+image ▾ @ 0,0
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 278,42
+bouton « Simple » @ 598,42
+bouton « A · Groove » ▾ @ 734,42
+icône ↶ @ 855,42
+icône ● @ 927,42
+bouton ▶ « this part » @ 999,42
+bouton ▶ « the song » @ 1083,42
+icône ⋮ @ 1155,42
+texte « Energy » @ 55,318
+texte « Intro » @ 116,327
+texte « 16 » @ 116,351
+texte «  Intro » @ 46,319
+texte «  Build-up » @ 64,319
+texte «  Drop » @ 46,319
+texte «  Break » @ 50,319
+texte «  Drop 2 » @ 55,319
+texte «  End » @ 41,319
+texte « Build-up » @ 262,327
+texte « 8 » @ 262,351
+texte « Drop » @ 408,327
+texte « 16 » @ 408,351
+texte « Break » @ 601,327
+texte « 16 » @ 601,351
+texte « Build-up » @ 747,327
+texte « 8 » @ 747,351
+texte « Drop 2 » @ 893,327
+texte « 16 » @ 893,351
+texte « End » @ 116,396
+texte « 16 » @ 116,420
+texte « Each number: the part's length in bars. » @ 197,457
+icône (liste) « Chapters » @ 1059,159
+texte « Understanding parts Chapter 9/15 · Step 1/7 · Easy » @ 516,159
+icône ⌄ @ 1143,159
+image (rond coché) @ 36,237
+texte « Listen to the Intro: the drums alone, no bass or piano. On the map, the Break is the song's pause. » @ 610,240
+texte « ▸ Why? » @ 600,282
+bouton ▶ «  Listen to the example » @ 600,348
+icône ← «  Previous » @ 101,432
+icône « Next  » → @ 1120,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

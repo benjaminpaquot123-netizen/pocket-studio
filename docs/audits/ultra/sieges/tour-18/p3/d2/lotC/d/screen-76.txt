@@ -1,0 +1,45 @@
+Écran 76 (540x1170)
+icône ✓ « Mon premier rythme Sauvegardé » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 151,114
+bouton « A » ▾ @ 333,114
+icône ● @ 408,114
+bouton ■ « cette partie » @ 487,114
+bouton « 120  BPM » @ 73,186
+icône (flèches en boucle) « A en boucle mes. 4/4 » [désactivé] @ 252,186
+bouton « ? » @ 495,186
+onglet « Voix Micro » [coupé] @ 30,258
+onglet « Remix Séparer » @ 113,258
+bouton « Basse ronde Basse service » ⋮ @ 298,258
+icône ♪ « Son » @ 468,258
+image ← @ 10,259
+image → @ 529,259
+texte « Partie : A » @ 67,321
+titre « IMPORTER DES NOTES » [coupé] @ 182,347
+texte « Chante, siffle ou joue une mélodie (ou choisis un enregistrement, ou un fichier MIDI) : ses notes remplacent celles du piano roll. Annuler les ramène. » @ 270,418
+bouton (micro) «   Au micro » @ 153,520
+bouton (feuille et flèche) «   Un son » @ 387,520
+bouton (feuille et flèche) «   Un fichier MIDI (.mid) » @ 270,604
+titre « GAMME ET ACCORDS » @ 196,724
+bouton « ? » @ 329,724
+bouton « Accords du morceau (toutes les parties) » @ 270,800
+texte « Do majeure » @ 244,889
+texte « La mineure » @ 405,889
+texte « Sol majeure » [coupé] @ 493,889
+texte « Deviner » @ 78,890
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 124,954
+icône ↷ « Rétablir » [désactivé] @ 175,954
+bouton ■ « le morceau » @ 243,954
+texte « 120 Tempo » @ 333,954
+icône (trois points reliés) « Partager » @ 406,954
+icône (boussole) « Guide 28 % » [état « replié »] @ 483,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

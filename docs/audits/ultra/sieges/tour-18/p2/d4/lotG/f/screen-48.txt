@@ -1,0 +1,56 @@
+Écran 48 (1035x1243)
+icône (dossier ouvert) ✓ « House 已保存 » @ 336,42
+bouton « 专业 » @ 701,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « 这个段落 » @ 990,42
+bouton « 122  BPM » @ 73,114
+icône « 前奏 2 开始 小节 1/96 » ▾ @ 240,114
+interrupteur (flèches en boucle) « 循环 » [non coché, état « 关 »] @ 891,114
+bouton « ? » @ 990,114
+onglet « 时间线 » [sélectionné] @ 65,183
+onglet « 段落 » @ 162,183
+bouton » « 跟随 » [sélectionné] @ 272,183
+bouton (flèches en boucle) « 循环 » @ 388,183
+icône (courbe) [sélectionné] @ 485,183
+icône ⇕ @ 563,183
+icône (loupe +) @ 711,183
+icône (loupe −) @ 783,183
+icône (flèches vers les coins) @ 855,183
+icône (? dans un rond) @ 927,183
+icône (quatre coins) @ 999,183
+texte « 段落 » @ 37,245
+texte « 小节 » @ 37,285
+dessin @ 658,262
+texte « 鼓 » @ 82,345
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 174,345
+bouton (casque) [état « 关 »] @ 243,345
+bouton (courbe) « 音量 » @ 141,432
+texte « 贝斯 » @ 82,519
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 174,519
+bouton (casque) [état « 关 »] @ 243,519
+bouton (courbe) « 音量 » @ 141,606
+bouton (courbe) « 滤波器 截止 » @ 141,696
+texte « Stab » @ 82,783
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 174,783
+bouton (casque) [état « 关 »] @ 243,783
+bouton (courbe) « 滤波器 截止 » @ 141,870
+bouton (courbe) « 截止 » [coupé] @ 141,917
+dessin « 时间线：19 个段落 · 10 个不同部分，8 条音轨 » [coupé] @ 658,611
+bouton (boussole) « 向导  · 录一段旋律 29 % » ⌃ [état « 已收起 »] @ 517,955
+icône (dossier ouvert) « 歌曲 » @ 48,1027
+icône ↶ « 撤销 » @ 222,1027
+icône ↷ « 重做 » [désactivé] @ 389,1027
+bouton ▶ « 歌曲 » @ 557,1027
+texte « 122 速度 » @ 730,1027
+icône (trois points reliés) « 分享 » @ 904,1027
+onglet (ligne brisée et points) « 结构 » [sélectionné] @ 99,1123
+onglet (touches de piano) « 音色 » @ 309,1123
+onglet (curseurs) « 混音 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 更多 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  记一笔 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 反馈模式 » @ 385,1213

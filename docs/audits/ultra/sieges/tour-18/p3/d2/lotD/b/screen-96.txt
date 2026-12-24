@@ -1,0 +1,22 @@
+Écran 96 (540x1170)
+dessin @ 270,36
+bouton ✓ « Caisse » [coupé, sélectionné] @ 144,73
+bouton « Rim » @ 144,129
+bouton « Caisse 2 » [coupé] @ 396,73
+bouton « Caisse claire 1 · Disco / funk » @ 396,140
+bouton « Caisse claire 1 · Dubstep » @ 144,258
+bouton « Caisse claire 1 · LinnDrum » @ 396,258
+bouton « Caisse claire 4 · Lo-fi hip-hop » @ 144,376
+bouton « Caisse claire 1 · Phonk » @ 396,376
+bouton « Caisse claire 1 · Pop » @ 144,494
+bouton « Caisse claire 2 · Reggaeton » @ 396,494
+bouton « Caisse claire 3 · Riddim » @ 144,612
+bouton « Caisse claire 1 · Roland TR-808 » @ 396,612
+bouton (notes sur une pile) « Tous les sons… » @ 270,719
+texte « Volume du pad » @ 234,796
+texte « 80 % » @ 480,797
+curseur [état « 80 % », à 80 %, poignée @ 414,868] @ 270,868
+texte « Place du pad » @ 223,939
+texte « Centre » @ 469,940
+curseur [état « Centre », à 50 %, poignée @ 270,1011] @ 270,1011
+bouton « Couper ce pad » @ 148,1098

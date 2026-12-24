@@ -1,0 +1,16 @@
+Écran 90 (588x1278)
+dessin @ 294,456
+bouton « Fermer » @ 491,528
+texte « Pad 1 · Kick studio » @ 212,528
+bouton ▶ « Écouter seul » @ 134,615
+texte « Son » @ 44,681
+bouton « Kick » @ 156,753
+bouton « Kick 2 » @ 432,753
+bouton (notes sur une pile) « Tous les sons… » @ 294,849
+texte « Volume du pad » @ 266,921
+texte « 78 % » @ 536,921
+curseur [état « 78 % », à 77 %, poignée @ 440,987] @ 294,987
+texte « Place du pad » @ 260,1053
+texte « Centre » @ 530,1053
+curseur [état « Centre », à 50 %, poignée @ 294,1119] @ 294,1119
+bouton « Couper ce pad » @ 123,1206

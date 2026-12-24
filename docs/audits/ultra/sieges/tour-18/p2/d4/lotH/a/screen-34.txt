@@ -1,0 +1,7 @@
+Écran 34 (1920x1200)
+texte « Si m » @ 678,342
+texte « Ré » @ 678,414
+texte « Mi m » @ 678,486
+texte « Fa♯ m » @ 678,558
+texte « Sol » @ 678,630
+texte « La » @ 678,702

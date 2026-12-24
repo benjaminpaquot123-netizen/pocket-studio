@@ -1,0 +1,38 @@
+Écran 20 (588x1278)
+dessin @ 294,36
+texte « Orgel » @ 248,108
+texte « Sluiten » @ 509,108
+bouton « Heldere stem » @ 116,182
+bouton « Rapstem » @ 286,182
+bouton « Geen effect » @ 448,182
+texte « Tik op een sfeer om hem te proberen: je kunt altijd terug met Ongedaan maken. » @ 294,257
+texte « Houd je vinger op een sfeer om hem te horen; laat los en je geluid komt terug. » @ 294,323
+texte « XY-pad, op-neer: » @ 103,383
+bouton « ? » @ 213,383
+bouton « Ruimte » @ 84,453
+bouton « Vuil » @ 199,453
+bouton « Beweging » [sélectionné] @ 328,453
+texte « ↑ Golvend » @ 294,513
+texte « ← Donker » @ 131,798
+texte « ↓ Statisch » @ 293,798
+texte « Helder → » @ 456,798
+texte « Schuif met je vinger om het geluid live te vervormen. Twee keer tikken: terug naar het begingeluid. » @ 294,849
+curseur [état « Neutraal », à 50 %, poignée @ 92,927] @ 92,927
+texte « Kleur » @ 92,984
+texte « Neutraal » @ 91,1012
+curseur [état « 0 », à 0 %, poignée @ 209,927] @ 227,927
+texte « Vuil » @ 227,984
+texte « 0 » @ 227,1012
+curseur [état « 0 », à 0 %, poignée @ 344,927] @ 362,927
+texte « Beweging » @ 361,984
+texte « 0 » @ 362,1012
+curseur [état « 75% », à 75 %, poignée @ 506,927] @ 497,927
+texte « Ruimte » @ 496,984
+texte « 75% » @ 496,1012
+texte « Gedeelde galm en echo » @ 144,1053
+texte « galm-send » @ 276,1098
+texte « 0% » @ 546,1098
+curseur [état « 0% », à 0 %, poignée @ 30,1164] @ 294,1164
+texte « echo-send » @ 276,1230
+texte « 0% » @ 546,1230
+curseur [coupé, état « 0% », à 0 %, poignée @ 30,1276] @ 294,1276

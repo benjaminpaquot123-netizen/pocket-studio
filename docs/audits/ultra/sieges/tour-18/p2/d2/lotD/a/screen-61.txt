@@ -1,0 +1,47 @@
+Écran 61 (588x1278)
+dessin @ 294,36
+texte « Riser » @ 248,108
+texte « Sluiten » @ 509,108
+bouton « Stil » @ 65,189
+bouton « Solo » @ 167,189
+texte « Volume » @ 253,258
+texte « +0,0 dB » @ 523,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,327] @ 294,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Midden » @ 526,399
+curseur [état « Midden », à 50 %, poignée @ 294,472] @ 294,472
+bouton (barres de son) «  Wat beweegt (1) » @ 156,565
+bouton (courbe) «  Curven » @ 432,559
+texte « Effecten » @ 66,637
+texte « Effecten actief: 3 van 8 » @ 141,682
+bouton « 1. Filter » @ 150,739
+icône ⏻ @ 312,739
+icône ⌃ [désactivé] @ 384,739
+icône ⌄ @ 456,739
+icône ✕ @ 528,739
+texte « Speelt in: » @ 67,817
+bouton « Alles » [sélectionné] @ 169,817
+bouton « A · Intro » @ 293,817
+bouton « B · Couplet » @ 447,817
+bouton « C · Refrein » [coupé] @ 550,817
+bouton « 2. Zachte clipper » @ 294,895
+icône ⏻ @ 312,967
+icône ⌃ @ 384,967
+icône ⌄ @ 456,967
+icône ✕ @ 528,967
+bouton « Alles » [sélectionné] @ 169,1045
+bouton « A · Intro » @ 293,1045
+bouton « B · Couplet » @ 447,1045
+bouton « C · Refrein » [coupé] @ 550,1045
+texte « Speelt in: » @ 67,1045
+bouton « 3. Parametrische EQ » @ 294,1123
+icône ⏻ @ 312,1195
+icône ⌃ @ 384,1195
+icône ⌄ [désactivé] @ 456,1195
+icône ✕ @ 528,1195
+bouton « Alles » [coupé, sélectionné] @ 169,1263
+bouton « A · Intro » [coupé] @ 293,1263
+bouton « B · Couplet » [coupé] @ 447,1263
+bouton « C · Refrein » [coupé] @ 550,1263
+texte « Speelt in: » [coupé] @ 67,1269

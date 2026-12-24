@@ -1,0 +1,18 @@
+Écran 75 (1035x1243)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 993,48
+texte « Étape 1 : choisis un style » @ 135,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+texte « Choisis un style : je prépare la batterie, puis les parties du morceau. Tu pourras tout changer. Touche une carte pour lire sa description, ▶ pour l'écouter. » @ 517,195
+texte « • BPM : la vitesse du morceau, en battements par minute. » @ 279,256
+bouton (lune) « Calme (Chill, Lo-fi) 6 styles » ⌄ [état « fermé »] @ 517,330
+bouton (éclair) « Techno 10 styles » ⌃ [état « ouvert »] @ 517,426
+bouton ✓ « Techno 132 BPM La techno des clubs de Berlin : un gros kick sur chaque temps, une basse qui roule entre les coups, des boucles hypnotiques. Pour l'idée : • Amelie Lens – Hypnotized (2019) • Adam Beyer & Bart Skils – Your Mind (2018) • Ben Klock – Subzero (2009) • Laurent Garnier – Crispy Bacon (1997) » @ 517,703
+icône ▶ @ 57,525
+bouton ▶ «  Créer et écouter » @ 546,639
+bouton « Choisir ce style et continuer » @ 546,723
+bouton ✓ « Techno de Detroit Techno · 126 BPM La toute première techno, née à Detroit : des cordes mélancoliques et funky sur une boîte à rythmes qui roule. Pour l'idée : Rhythim Is Rhythim – Strings of Life (1987) » @ 517,1014
+icône ▶ @ 57,984
+bouton ✓ « Acid techno Techno · 138 BPM La techno acide : une ligne qui couine et se tord (la fameuse TB-303 de Roland) tourne en boucle sur un kick 909 qui cogne. Pour l'idée : Josh Wink – Higher State of Consciousness (1995) » @ 517,1172
+icône ▶ @ 57,1146

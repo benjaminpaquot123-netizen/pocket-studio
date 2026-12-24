@@ -1,0 +1,11 @@
+Écran 7 (540x1170)
+texte « Fais-moi un morceau » @ 243,79
+icône ✕ @ 498,105
+texte « Étape 1 : choisis un style » @ 242,172
+texte « Ce morceau sera en mode Pro. » @ 149,276
+bouton « Changer » @ 398,276
+texte « Choisis un style : je prépare la batterie, puis les parties du morceau. Tu pourras tout changer. Touche une carte pour lire sa description, ▶ pour l'écouter. » @ 270,559
+bouton (éclair) « Techno 10 styles » ⌄ [état « fermé »] @ 270,816
+bouton (disque) « House 9 styles » ⌄ [état « fermé »] @ 270,915
+bouton (enceinte) « Bass music 7 styles » ⌄ [état « fermé »] @ 270,1046
+bouton (micro) « Hip-hop 7 styles » ⌃ [coupé, état « ouvert »] @ 270,1151

@@ -1,0 +1,45 @@
+Écran 63 (1200x540)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 249,42
+bouton « プロ » @ 527,42
+bouton « C · ドロップ » ▾ @ 652,42
+icône ↶ @ 777,42
+icône ↷ [désactivé] @ 849,42
+icône ● @ 921,42
+bouton ■ « このパート » @ 996,42
+bouton ▶ « 曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 185  BPM » @ 73,114
+icône (flèches en boucle) « ドロップ ループ中 小節 1/1 » ▾ @ 251,114
+bouton (flèches en boucle) « ループ » [allumé, état « オン »] @ 1046,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « 構成 » @ 60,180
+onglet (touches de piano) « サウンド » [sélectionné] @ 60,240
+onglet (curseurs) « ミックス » @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « その他 » ⋮ [coupé] @ 60,396
+onglet « ドラム 16パッド » @ 199,180
+onglet « Acid 303 アシッドループ » [sélectionné] @ 368,180
+onglet « ボーカル マイク » @ 541,180
+onglet « リミックス 分離 » @ 700,180
+bouton « シンセ » @ 844,180
+bouton + «  トラック » @ 1003,180
+image (flèches en boucle) @ 150,238
+texte « パート：C · ドロップ » @ 270,237
+texte « ループ中（⟳ ループ）。▶でこのパートだけ再生。 » @ 359,267
+bouton « 8 » @ 198,315
+bouton « C » [coupé] @ 188,385
+bouton « – » [coupé] @ 246,385
+bouton « – » [coupé] @ 305,385
+bouton « – » [coupé] @ 364,385
+bouton « – » [coupé] @ 423,385
+bouton « – » [coupé] @ 482,385
+bouton « – » [coupé] @ 541,385
+bouton « – » [coupé] @ 600,385
+bouton (cadenas) « ロック » @ 1083,365
+titre « ステップ 1 » @ 785,365
+bouton « ? » @ 856,365
+bouton (boussole) « ガイド  · どこで聴く？ スマホ、ストリーミング、クラブ？ 11 % » ⌃ [état « 折りたたみ »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  メモ » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « フィードバックモード » @ 468,510

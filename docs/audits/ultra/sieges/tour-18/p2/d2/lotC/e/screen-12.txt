@@ -1,0 +1,23 @@
+Écran 12 (540x1170)
+dessin @ 270,36
+texte « Suara dari: Bass 2 » @ 166,108
+texte « Tutup » @ 467,108
+texte « Sentuh suara: ia menggantikan suara trek ini di seluruh lagu. » @ 270,186
+icône ← @ 60,264
+texte « Bass » @ 306,264
+bouton (vagues) (dents de scie) « Bass bulat Saw · ditahan » [sélectionné] @ 270,360
+icône ☆ @ 468,360
+bouton (vagues) (zigzag) « Sub bass Triangle · ditahan » @ 270,468
+icône ☆ @ 468,468
+bouton (vagues) (dents de scie) « Bass reese Saw · ditahan » @ 270,576
+icône ☆ @ 468,576
+bouton (vagues) (dents de scie) « Reese modern Saw · 5 suara · ditahan » @ 270,684
+icône ☆ @ 468,684
+bouton (vagues) (dents de scie) « Bass wobble Saw · ditahan » @ 270,792
+icône ☆ @ 468,792
+bouton (vagues) (dents de scie) « Bass yang bicara Saw · ditahan » @ 270,900
+icône ☆ @ 468,900
+bouton (vagues) (dents de scie) « Bass growl Saw · 3 suara · ditahan » @ 270,1008
+icône ☆ @ 468,1008
+bouton (vagues) (dents de scie) « Reese DnB Saw · 3 suara · ditahan » @ 270,1116
+icône ☆ @ 468,1116

@@ -1,0 +1,18 @@
+Écran 5 (1920x1200)
+texte « Fais-moi un morceau » @ 611,35
+icône ✕ @ 1458,48
+texte « Étape 1 : choisis un style » @ 555,69
+bouton « Changer » @ 844,120
+texte « Ce morceau sera en mode Simple. » @ 601,120
+texte « Choisis un style : je prépare la batterie, puis les parties du morceau. Tu pourras tout changer. Touche une carte pour lire sa description, ▶ pour l'écouter. » @ 960,195
+texte « • BPM : la vitesse du morceau, en battements par minute. » @ 699,256
+bouton (lune) « Calme (Chill, Lo-fi) 6 styles » ⌄ [état « fermé »] @ 960,330
+bouton (éclair) « Techno 10 styles » ⌄ [état « fermé »] @ 960,426
+bouton (disque) « House 9 styles » ⌄ [état « fermé »] @ 960,522
+bouton (enceinte) « Bass music 7 styles » ⌄ [état « fermé »] @ 960,618
+bouton (micro) « Hip-hop 7 styles » ⌄ [état « fermé »] @ 960,714
+bouton ♪ « Autres 4 styles » ⌃ [état « ouvert »] @ 960,810
+bouton ✓ « Reggaeton 96 BPM Le rythme latino qui fait danser partout : le « boum-tchi-boum-tchi » du dembow, une basse ronde et des accords qui chaloupent. Pour l'idée : • Bad Bunny – Tití Me Preguntó (2022) • Luis Fonsi feat. Daddy Yankee – Despacito (2017) • J Balvin & Willy William – Mi Gente (2017) • Daddy Yankee – Gasolina (2004) » [coupé] @ 960,1032
+icône ▶ @ 477,909
+bouton ▶ «  Créer et écouter » @ 988,1023
+bouton « Choisir ce style et continuer » @ 988,1107

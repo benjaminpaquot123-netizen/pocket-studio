@@ -1,0 +1,56 @@
+Écran 39 (900x1509)
+texte « Faça uma música pra mim » @ 229,35
+icône ✕ @ 858,48
+texte « Etapa 10 de 11 · Afrobeats » @ 140,69
+bouton « Trocar » @ 394,120
+texte « Esta música ficará no modo Pro. » @ 171,120
+bouton (éclair) (dents de scie) « Hoover Serra · 7 vozes · sustentado » [coupé] @ 243,205
+icône ☆ [coupé] @ 396,196
+bouton (éclair) (créneaux) « Pluck Quadrada · curto » [coupé] @ 657,204
+icône ☆ [coupé] @ 810,195
+bouton (éclair) (dents de scie) « Pluck future Serra · 4 vozes · curto » @ 243,288
+icône ☆ @ 396,288
+bouton (éclair) (créneaux) « Arpejo Quadrada · curto » @ 657,288
+icône ☆ @ 810,288
+bouton (éclair) (zigzag) « Sino Triângulo · curto » @ 243,396
+icône ☆ @ 396,396
+bouton (éclair) (créneaux) « Órgão Quadrada · sustentado » @ 657,396
+icône ☆ @ 810,396
+bouton (éclair) (zigzag) « Piano elétrico Triângulo · sustentado » @ 243,504
+icône ☆ @ 396,504
+bouton (éclair) « Lead filtrado Dois osciladores e um filtro » @ 657,505
+icône ☆ @ 810,505
+bouton (éclair) « Lead chiptune Os videogames 8 bits » @ 243,614
+icône ☆ @ 396,614
+bouton (éclair) « Voz de robô Vogais que cantam » @ 657,614
+icône ☆ @ 810,614
+bouton (éclair) « Piano FM Os sons do DX7, série 2 » @ 243,722
+icône ☆ @ 396,722
+bouton (éclair) « Rhodes FM Os sons do DX7, série 2 » @ 657,722
+icône ☆ @ 810,722
+bouton (éclair) « Vibrafone FM Os sons do DX7, série 2 » @ 243,830
+icône ☆ @ 396,830
+bouton (éclair) « Sino FM Os sons do DX7, série 2 » @ 657,830
+icône ☆ @ 810,830
+bouton (éclair) « Stab metálico Sinos e metais » @ 243,938
+icône ☆ @ 396,938
+bouton (éclair) « Sino (Plaits) Marimba, sinos, madeira » @ 657,938
+icône ☆ @ 810,938
+bouton (éclair) « Pluck 1 · Seleção Boom bap Sample de um pack » @ 243,1048
+icône ☆ @ 396,1048
+bouton (éclair) « Pluck 2 · Seleção Boom bap Sample de um pack » @ 657,1048
+icône ☆ @ 810,1048
+bouton (éclair) « Pluck 3 · Seleção Boom bap Sample de um pack » @ 243,1160
+icône ☆ @ 396,1160
+bouton (éclair) « Pluck 4 · Seleção Boom bap Sample de um pack » @ 657,1160
+icône ☆ @ 810,1160
+bouton (éclair) « Stab 1 · Seleção Reggaeton e afro Sample de um pack » @ 243,1272
+icône ☆ @ 396,1272
+bouton (éclair) « Stab 2 · Seleção Reggaeton e afro Sample de um pack » @ 657,1272
+icône ☆ @ 810,1272
+bouton (éclair) « Stab 3 · Seleção Reggaeton e afro Sample de um pack » [coupé] @ 243,1373
+icône ☆ @ 396,1383
+bouton (éclair) « Stab 4 · Seleção Reggaeton e afro Sample de um pack » [coupé] @ 657,1373
+icône ☆ @ 810,1383
+bouton « Voltar » @ 229,1455
+bouton « Próximo » @ 670,1455

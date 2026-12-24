@@ -1,0 +1,28 @@
+Écran 14 (588x1278)
+dessin @ 294,36
+bouton « Tenir : il joue tant que j'appuie » [coupé] @ 203,77
+texte « Un seul à la fois » @ 105,135
+bouton « ? » @ 208,134
+texte « Les pads d'un même groupe se coupent entre eux (charley ouvert et fermé). » @ 294,204
+bouton « Aucun » [sélectionné] @ 82,288
+bouton « Groupe 1 » @ 221,288
+bouton « Groupe 2 » @ 374,288
+bouton « Groupe 3 » @ 95,372
+bouton « Groupe 4 » @ 251,372
+texte « Volume » @ 63,441
+curseur [état « 100 % », à 50 %, poignée @ 294,510] @ 294,510
+bouton « − » @ 271,600
+bouton « + » @ 520,600
+texte « Hauteur » @ 120,600
+texte « +1 demi-ton » @ 396,600
+bouton « À l'envers » [sélectionné] @ 100,690
+texte « Attaque : 0,35 s » @ 105,766
+bouton « ? » @ 207,765
+curseur [état « 0,35 s », à 35 %, poignée @ 215,841] @ 294,841
+texte « Fin : 0,70 s » @ 81,910
+curseur [état « 0,70 s », à 35 %, poignée @ 215,979] @ 294,979
+bouton « Changer le son » @ 156,1069
+bouton « Vider » @ 432,1069
+champ « Nom 7/24 » contenu « « Go! » » @ 272,1188
+icône ✕ @ 485,1179
+bouton « ? » @ 542,1188

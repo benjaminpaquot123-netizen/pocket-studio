@@ -1,0 +1,22 @@
+Écran 63 (1035x1243)
+dessin @ 518,36
+texte « Partie 2 · B » @ 194,105
+texte « Fermer » @ 888,129
+texte « 1 mes. » @ 124,162
+texte « Revient à plusieurs endroits du morceau (2). Modifier : » @ 518,257
+bouton (étincelles) « Celle-ci seulement » @ 287,370
+bouton (crayon) « Toutes les 2 » @ 749,370
+bouton (barres de son) « Fill à la fin » @ 287,469
+bouton ❚❚ « Break après · 4 mes. » @ 749,495
+bouton ❚❚ « Break après · 8 mes. » @ 287,646
+bouton (courbe qui monte) « Montée avant · 4 mes. » @ 749,646
+bouton (courbe qui monte) « Montée avant · 8 mes. » @ 287,797
+bouton (haut-parleur et ondes) « Fondu d'entrée » @ 749,771
+bouton (haut-parleur et une onde) « Fondu de sortie » @ 287,922
+bouton (drapeau) « Ajouter une fin » @ 749,922
+bouton + « Ajouter un Couplet » @ 287,1021
+texte « Énergie : 3 » @ 162,1106
+bouton « 1 · nappes » @ 181,1185
+bouton « 2 · + basse » @ 437,1185
+bouton « 3 · + batterie » [sélectionné] @ 719,1185
+bouton « 4 · à fond » [coupé] @ 176,1236

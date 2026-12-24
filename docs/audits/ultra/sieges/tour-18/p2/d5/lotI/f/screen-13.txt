@@ -1,0 +1,27 @@
+Écran 13 (616x1371)
+dessin @ 308,36
+texte « Sonido de: Sinte » @ 168,108
+texte « Cerrar » @ 529,108
+texte « Toca un sonido: sustituye al de esta pista en toda la canción. » @ 308,195
+icône ← @ 60,282
+texte « Bajos » @ 344,282
+bouton (vagues) (dents de scie) « Bajo redondo Brillante · sostenido » @ 308,378
+icône ☆ @ 544,378
+bouton (vagues) (zigzag) « Bajo sub Suave · sostenido » @ 308,486
+icône ☆ @ 544,486
+bouton (vagues) (dents de scie) « Bajo reese Brillante · sostenido » @ 308,594
+icône ☆ @ 544,594
+bouton (vagues) (dents de scie) « Reese moderno Brillante · grueso » @ 308,702
+icône ☆ @ 544,702
+bouton (vagues) (dents de scie) « Bajo wobble Brillante · sostenido » @ 308,810
+icône ☆ @ 544,810
+bouton (vagues) (dents de scie) « Bajo que habla Brillante · sostenido » @ 308,918
+icône ☆ @ 544,918
+bouton (vagues) (dents de scie) « Bajo growl Brillante · grueso » @ 308,1026
+icône ☆ @ 544,1026
+bouton (vagues) (dents de scie) « Reese DnB Brillante · grueso » @ 308,1134
+icône ☆ @ 544,1134
+bouton (vagues) (créneaux) « Bajo riddim Hueco · sostenido » @ 308,1242
+icône ☆ @ 544,1242
+bouton (vagues) (dents de scie) « Bajo neuro Brillante · grueso » [coupé] @ 308,1336
+icône ☆ [coupé] @ 544,1345

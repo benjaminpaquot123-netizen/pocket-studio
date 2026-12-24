@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p3/d1/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p3/d1/lotA/e (seat e, lot A; lang id, device foldable, font 100, mode pro, options theme=night, mission pistes-separees, budget 120 gestures).
+Profile (id t183-Ae): 49 ans, cuisine dans un restaurant ; pro, vient d'un logiciel sur ordinateur, va vite et compare tout ; prend son temps et note tout. Création : Prépare un dossier pour un remixeur : chaque piste à part, les notes, ton nom d'artiste. Fonctions : REM-117 = Créer le fichier du morceau dans le téléphone ; REM-121 = Créer le fichier MIDI des notes du morceau ; REM-122 = Créer un fichier par piste ; REM-123 = Choisir les pistes séparées avec ou sans les effets ; REM-130 = Écrire le nom de l'artiste dans le fichier + joindre un rapport de mesures au fichier ; ACC-001 = Reprendre le morceau en cours là où on l'a laissé. Act as this person (habits, patience, vocabulary).
+Mission pistes-separees; its 3 goals (ids, the bench checks them): fichiers (un fichier audio par piste qui joue), format (.wav ou .flac), duree (tous de la même durée).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P100 | « Avec les envois, chaque piste garde sa réverbe et son écho. Sans, ils sont dans des fichiers à part » / « remises ensemble, les pistes redonnent le mix »
+  - id=P105 | « Mes exports : retrouver et renvoyer un fichier »
+Your report docs/audits/ultra/sieges/tour-18/p3/d1/lotA/e/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

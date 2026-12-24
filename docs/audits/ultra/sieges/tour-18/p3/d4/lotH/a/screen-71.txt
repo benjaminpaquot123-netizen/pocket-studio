@@ -1,0 +1,53 @@
+Écran 71 (1200x540)
+onglet (ligne brisée et points) « 構成 » @ 60,50
+onglet (touches de piano) « サウンド » @ 60,138
+onglet (curseurs) « ミックス » @ 60,226
+onglet (neuf points) « Live » [sélectionné] @ 60,313
+onglet ⋮ « その他 » @ 60,401
+icône ← @ 162,36
+bouton ■ @ 336,36
+icône − @ 623,36
+texte « 185 BPM » @ 695,36
+icône + @ 767,36
+texte « 84.1 小節 » @ 1059,36
+texte « REC » @ 1152,36
+titre « ブロック » @ 249,36
+icône (flèches en boucle) « ドロップ ループ中 小節 1/1 » [désactivé] @ 221,102
+bouton « ? » @ 1155,102
+bouton « 新しいバージョン » @ 628,177
+bouton « 後ろに追加 » @ 795,177
+texte « テイク： » @ 482,177
+icône − @ 980,177
+icône + @ 1068,177
+texte « マス » @ 922,177
+texte « 8 » @ 1024,177
+bouton « 起動タイミング 1小節 » @ 252,177
+bouton « ? » @ 394,177
+texte « ドラム » @ 348,241
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 348,277
+texte « Acid 303 » @ 534,241
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 534,277
+texte « シンセ » @ 720,241
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 720,277
+bouton « ? » @ 192,261
+bouton « A イントロ » @ 192,339
+dessin @ 348,339
+dessin « Acid 303 · A · イントロ · 準備OK » @ 534,339
+dessin @ 720,339
+bouton « B ビルドアップ » [coupé] @ 192,387
+dessin [coupé] @ 348,387
+dessin « Acid 303 · B · ビルドアップ · 準備OK » [coupé] @ 534,387
+dessin [coupé] @ 720,387
+bouton « ■ 全部 » @ 192,438
+bouton « ■ » @ 348,438
+bouton « ■ » @ 534,438
+bouton « ■ » @ 720,438
+icône (quatre coins) @ 1158,174
+texte « パッド » @ 1158,247
+texte « エフェクト » @ 1158,313
+texte « ノート » @ 1158,379
+texte « Acid 303 » @ 1158,445
+texte « ●  REC » @ 972,510
+texte « ✎  メモ » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « フィードバックモード » @ 468,510

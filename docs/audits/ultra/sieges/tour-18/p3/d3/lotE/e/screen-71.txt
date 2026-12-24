@@ -1,0 +1,58 @@
+Écran 71 (1035x1243)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 280,42
+bouton « Simple » @ 602,42
+icône ↶ @ 690,42
+icône ● @ 762,42
+bouton ▶ « this part » @ 834,42
+bouton ▶ « the song » @ 918,42
+icône ⋮ @ 990,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 990,114
+bouton « Synth » @ 63,186
+bouton « Van bass Van sound » ⋮ @ 215,186
+icône ♪ « Sound » @ 380,186
+bouton + «  Track » @ 534,186
+icône « Part: A » ▾ @ 70,264
+titre « SCALE AND CHORDS » [coupé] @ 193,317
+bouton « ? » [coupé] @ 322,317
+bouton « Song chords (every part) » @ 517,382
+texte « C major » @ 226,466
+texte « F major » @ 349,466
+texte « C minor » @ 473,466
+texte « Guess » @ 71,466
+bouton « Free » [sélectionné] @ 214,550
+bouton « Major » @ 324,550
+bouton « Minor » @ 441,550
+bouton « Dorian » @ 563,550
+bouton « Minor penta » @ 717,550
+bouton « Major penta » @ 897,550
+texte « Scale » @ 68,587
+bouton « Blues » @ 221,625
+bouton « Phrygian » @ 354,625
+bouton « Harmonic minor » @ 541,625
+texte « Progression » @ 96,709
+bouton « ? » @ 172,709
+bouton « I–V–vi–IV » [sélectionné] @ 275,709
+bouton « vi–IV–I–V » @ 428,709
+bouton « ii–V–I–I » @ 570,709
+bouton « I–vi–iii–V » @ 711,709
+bouton « I–IV–V–I » @ 857,709
+texte « Chords » @ 224,793
+texte « Bass line » @ 354,793
+texte « Arpeggio » @ 495,793
+texte « Make » @ 67,793
+texte « Replaces the notes of the selected track (Undo brings them back). One track per role: bass, chords, arpeggio. » @ 517,868
+texte « Chord playing » @ 113,931
+texte « Works on chords (several notes at the same time). » @ 269,971
+bouton (boussole) « Guide  · Lay down a beat 14 % » ⌃ [état « folded »] @ 517,1027
+onglet (lignes et note) « My song » @ 99,1123
+onglet (quatre carrés) « Rhythm » @ 309,1123
+onglet (touches de piano) « Keyboard » [sélectionné] @ 518,1123
+onglet (curseurs) « Mix » @ 727,1123
+onglet (trois points reliés) « Share » @ 936,1123
+texte « Sound kept in your favourites: “Van sound”. » @ 256,886
+texte « Got it » @ 959,937
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

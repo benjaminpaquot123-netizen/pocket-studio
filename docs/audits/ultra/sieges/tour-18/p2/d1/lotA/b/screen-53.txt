@@ -1,0 +1,4 @@
+Écran 53 (616x1371)
+texte « Mis archivos » @ 146,559
+texte « Aquí no hay nada todavía. Todo lo que compartes se añade aquí: los sonidos en Música › BenStudio, los vídeos en Películas › BenStudio y los .zip en Documentos › BenStudio, en este dispositivo. » @ 308,667
+texte « Cerrar » @ 529,799

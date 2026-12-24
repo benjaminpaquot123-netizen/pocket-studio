@@ -1,0 +1,15 @@
+Écran 103 (588x1278)
+dessin @ 294,36
+texte « 28 passages · 10 parties différentes » [coupé] @ 224,125
+texte « 3:31 » @ 88,147
+bouton ▶ «  Écouter » @ 428,163
+texte « Volume : −14,0, comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube) » @ 158,387
+interrupteur « Renommer aussi le morceau » [non coché] @ 294,669
+texte « Volume visé » @ 142,779
+bouton « Streaming » [sélectionné] @ 384,779
+bouton « Club » @ 98,860
+bouton « Auto (style) » @ 313,860
+bouton « Désactivée » @ 160,941
+bouton « ? » @ 330,941
+texte (rond coché) « Tout est prêt : aucun solo oublié, aucune piste coupée. » @ 294,1079
+bouton (clap de cinéma) «   Vidéo pour les réseaux · 30 s » [coupé] @ 294,1229

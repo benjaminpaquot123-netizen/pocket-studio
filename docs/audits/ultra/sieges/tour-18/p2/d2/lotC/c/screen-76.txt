@@ -1,0 +1,69 @@
+Écran 76 (588x1278)
+icône (dossier ouvert) ✓ « 내 첫 비트 저장됨 » @ 147,42
+texte « 프로 » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « 이 파트 » @ 543,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Acid 303 애시드 루프 » [coupé, sélectionné] @ 55,183
+onglet « 보컬 마이크 » @ 152,183
+onglet « 리믹스 분리 » @ 272,183
+bouton « 신스 » @ 380,183
+bouton + «  트랙 » @ 504,183
+image ← @ 10,184
+texte « 파트: A » @ 51,243
+bouton (dé) « 랜덤 » [coupé] @ 165,269
+bouton ★ « 이 사운드 저장 » [coupé] @ 423,269
+texte « “이 사운드 저장”을 누르면 즐겨찾기에 넣어 모든 프로젝트에서 써요. » @ 294,313
+bouton ● « 녹음 » @ 104,389
+texte « 재생 중에 노브 움직임을 녹음해요. » @ 362,389
+curseur [état « 35 », à 35 %, poignée @ 88,470] @ 92,470
+texte « 컷오프 » @ 92,521
+texte « 35 » @ 92,549
+curseur [état « 70 », à 70 %, poignée @ 197,470] @ 193,470
+texte « 레조. » @ 192,521
+texte « 70 » @ 193,549
+curseur [état « 50 », à 50 %, poignée @ 294,470] @ 294,470
+texte « 엔벨. » @ 293,521
+texte « 50 » @ 294,549
+curseur [état « 30 », à 30 %, poignée @ 390,470] @ 395,470
+texte « 디케이 » @ 394,521
+texte « 30 » @ 395,549
+curseur [état « 60 », à 60 %, poignée @ 498,470] @ 496,470
+texte « 액센트 » @ 495,521
+texte « 60 » @ 496,549
+curseur [état « +0.0 », à 50 %, poignée @ 92,602] @ 92,602
+texte « 튜닝 » @ 92,653
+texte « +0.0 » @ 92,681
+curseur [état « 톱니파 », à 0 %, poignée @ 181,602] @ 193,602
+texte « 파형 » @ 193,653
+texte « 톱니파 » @ 192,684
+curseur [état « 30 », à 30 %, poignée @ 289,602] @ 294,602
+texte « 드라이브 » @ 294,653
+texte « 30 » @ 294,681
+curseur [état « 48 », à 48 %, poignée @ 394,602] @ 395,602
+texte « 볼륨 » @ 395,653
+texte « 48 » @ 395,681
+texte « 위아래로 밀어서 돌려요. 두 번 탭: 기본값으로. » @ 220,721
+titre « 이펙트 » @ 115,819
+bouton « ? » @ 166,819
+texte « 적용된 이펙트: 8개 중 0개 » @ 156,868
+texte « 아직 없어요. 이펙트를 추가하거나 기성 분위기를 탭하세요. » @ 269,904
+bouton + «   이펙트 추가 » [coupé] @ 294,939
+bouton (boussole) « 가이드  · 두 번째 파트 만들기 30 % » ⌃ [état « 접힘 »] @ 294,990
+icône (dossier ouvert) « 곡 » @ 48,1062
+icône ↶ « 실행 취소 » @ 147,1062
+icône ↷ « 다시 실행 » [désactivé] @ 240,1062
+bouton ▶ « 곡 » @ 333,1062
+texte « 100 템포 » @ 432,1062
+icône (trois points reliés) « 공유 » @ 531,1062
+onglet (ligne brisée et points) « 구성 » @ 54,1158
+onglet (touches de piano) « 사운드 » [sélectionné] @ 174,1158
+onglet (curseurs) « 믹스 » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « 더보기 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  메모 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 피드백 모드 » @ 162,1248

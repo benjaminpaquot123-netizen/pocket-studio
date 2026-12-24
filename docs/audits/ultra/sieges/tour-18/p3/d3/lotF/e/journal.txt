@@ -1,0 +1,723 @@
+#0 SIEGE lang=hi device=phone360 font=130 mode=pro theme=Colorblind fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.6 simule_s=2.4 jvm_s=253.1 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 378afc854f | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 4.07:1 (needs 4.5:1, 13 sp)
+#1 LAYOUT CONTRAST « ✎ » 4.22:1 (needs 4.5:1, 13 sp)
+#1 > touche 270 571
+#1 DOIGT launch_new « नया गाना »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE feac068022 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 116 302
+#2 DOIGT one_touch_techno « Techno »
+#3 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 1b7d2052f8 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 270 906
+#3 DOIGT mode_card_pro « प्रो »
+#4 ROUTE tab_Structure | MODE pro | EMPREINTE 7cf730c43b | project=p-d8827caf no tuto
+#4 SON Son : le morceau joue (partie « H »).
+#4 LAYOUT CONTRAST « अध्याय 1 · साउंड और पैटर्न » 3.96:1 (needs 4.5:1, 12 sp)
+#4 LAYOUT CONTRAST « → » 1.70:1 (needs 3.0:1, 22 sp)
+#4 LAYOUT CONTRAST « तुम्हारी बारी: इस आवाज़ को अकेले सुनो, फिर तय करो। » 3.44:1 (needs 4.5:1, 16 sp)
+#4 LAYOUT TARGET « ड्रम्स की आवाज़ ड्रम्स चुप करो ऑन » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « ट्रैक ड्रम्स Solo ऑफ़ » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « पूरा गाना दिखाओ » 40 x 20 dp (touch 48 x 48)
+#4 > touche 309 954
+#4 DOIGT thumb_play « रोको »
+#5 ROUTE tab_Structure | MODE pro | EMPREINTE bc515cdacb | project=p-d8827caf no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 511 503
+#5 DOIGT guide_bar « गाइड »
+#6 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 745d6b6250 | project=p-d8827caf no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CUT «  · Kick: साउंड, पैटर्न, कहाँ बजता है » ellipsized (« … »)
+#6 LAYOUT TARGET « बेस की आवाज़ बेस चुप करो ऑन » 40 x 22 dp (touch 48 x 48)
+#6 LAYOUT TARGET « ट्रैक बेस Solo ऑफ़ » 40 x 22 dp (touch 48 x 48)
+#6 > touche 222 207
+#6 DOIGT structure_parts « पार्ट्स »
+#7 ROUTE session/tab_Structure | MODE pro | EMPREINTE 4686473544 | project=p-d8827caf no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CUT « Fm  Fm  Fm  Fm  Fm  Fm  Fm  Fm » ellipsized (« … »)
+#7 > glisse 270 790 270 280
+#7 DOIGT song_chords « गाने के कॉर्ड्स »
+#8 ROUTE session/tab_Structure | MODE pro | EMPREINTE dcf17482b9 | project=p-d8827caf no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CUT « Fm  Fm  Fm  G♭  E♭m  E♭m  Fm  G♭ » ellipsized (« … »)
+#8 > touche 462 834
+#8 DOIGT part_menu_4
+#8 DIALOGUE 0.5 s
+#9 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 8f18ef7034 | project=p-d8827caf no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT OVERLAP « पार्ट 5 · G · ग्रूव 2 » over the touchable « पैनल बंद करें » (165 x 35 dp)
+#9 LAYOUT OVERLAP « 7 बार » over the touchable « पैनल बंद करें » (42 x 25 dp)
+#9 LAYOUT OVERLAP « बंद करो » over the touchable « पैनल बंद करें » (55 x 27 dp)
+#9 LAYOUT OVERLAP « गीत में कई जगह फिर आता है (2)। बदलें: » over the touchable « पैनल बंद करें » (279 x 27 dp)
+#9 LAYOUT OVERLAP « सिर्फ़ ये वाला » over the touchable « पैनल बंद करें » (92 x 27 dp)
+#9 LAYOUT OVERLAP « सभी 2 » over the touchable « पैनल बंद करें » (50 x 27 dp)
+#9 LAYOUT OVERLAP « आख़िर में फ़िल » over the touchable « पैनल बंद करें » (108 x 27 dp)
+#9 LAYOUT OVERLAP « बाद में ब्रेक · 4 बार » over the touchable « पैनल बंद करें » (105 x 55 dp)
+#9 LAYOUT OVERLAP « बाद में ब्रेक · 8 बार » over the touchable « पैनल बंद करें » (104 x 55 dp)
+#9 LAYOUT OVERLAP « पहले बिल्ड-अप · 4 बार » over the touchable « पैनल बंद करें » (111 x 53 dp)
+#9 LAYOUT OVERLAP « पहले बिल्ड-अप · 8 बार » over the touchable « पैनल बंद करें » (111 x 53 dp)
+#9 LAYOUT OVERLAP « फ़ेड-इन » over the touchable « पैनल बंद करें » (55 x 27 dp)
+#9 LAYOUT OVERLAP « फ़ेड-आउट » over the touchable « पैनल बंद करें » (77 x 27 dp)
+#9 LAYOUT OVERLAP « अंत जोड़ो » over the touchable « पैनल बंद करें » (71 x 27 dp)
+#9 LAYOUT OVERLAP « एक अंतरा जोड़ें » over the touchable « पैनल बंद करें » (110 x 27 dp)
+#9 LAYOUT OVERLAP « एनर्जी: 3 » over the touchable « पैनल बंद करें » (66 x 27 dp)
+#9 LAYOUT OVERLAP « 1 · Pads » over the touchable « पैनल बंद करें » (68 x 27 dp)
+#9 LAYOUT OVERLAP « 2 · + बेस » over the touchable « पैनल बंद करें » (70 x 27 dp)
+#9 LAYOUT OVERLAP « 3 · + ड्रम्स » over the touchable « पैनल बंद करें » (78 x 27 dp)
+#9 LAYOUT OVERLAP « 4 · पूरा ज़ोर » over the touchable « पैनल बंद करें » (87 x 27 dp)
+#9 LAYOUT OVERLAP « लंबाई » over the touchable « पैनल बंद करें » (40 x 27 dp)
+#9 LAYOUT CONTRAST « बंद करो » 4.22:1 (needs 4.5:1, 14 sp)
+#9 > touche 396 385
+#9 DOIGT part_break_4 « बाद में ब्रेक · 4 बार »
+#9 DIALOGUE 0.4 s
+#10 ROUTE session/tab_Structure | MODE pro | EMPREINTE f8c01a1db9 | project=p-d8827caf no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « Techno » over « हो गया: G · ग्रूव 2 के बाद 4 बार का ब्रेक » (71 x 25 dp)
+#10 LAYOUT OVERLAP « यह पार्ट » over « पूर्ववत करो » (15 x 9 dp)
+#10 LAYOUT OVERLAP « Techno » over the touchable « बंद करो » (73 x 25 dp)
+#10 LAYOUT OVERLAP « प्रो » over the touchable « बंद करो » (17 x 27 dp)
+#10 LAYOUT OVERLAP « यह पार्ट » over the touchable « बंद करो » (33 x 19 dp)
+#10 LAYOUT OVERLAP « पूर्ववत करो » over the touchable « प्रो मोड। मोड बदलने के लिए छुओ। मोड बदलो » (6 x 27 dp)
+#10 LAYOUT OVERLAP « पूर्ववत करो » over the touchable « यह पार्ट बजाओ यह पार्ट बजाओ » (25 x 27 dp)
+#10 LAYOUT CONTRAST « यह पार्ट » 2.07:1 (needs 4.5:1, 11 sp)
+#10 LAYOUT CONTRAST « पूर्ववत करो » 3.29:1 (needs 4.5:1, 14 sp)
+#10 LAYOUT LABEL « done_bar » touchable without text nor description
+#10 > touche 309 954
+#10 DOIGT thumb_play « गाना बजाओ »
+#11 ROUTE session/tab_Structure | MODE pro | EMPREINTE c90944d413 | project=p-d8827caf no tuto
+#11 SON Son : le morceau joue (partie « E »).
+#11 LAYOUT CONTRAST « G · ग्रूव 2 » 1.67:1 (needs 3.0:1, 18 sp)
+#11 > touche 491 1050
+#11 DOIGT tab_Plus « और »
+#12 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 1ea7ae9463 | project=p-d8827caf no tuto
+#12 SON Son : le morceau joue (partie « E »).
+#12 > touche 270 638
+#12 DOIGT tool_Aide « मदद »
+#13 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE d28631532d | project=p-d8827caf no tuto
+#13 SON Son : le morceau joue (partie « E »).
+#13 LAYOUT CONTRAST « और » 4.22:1 (needs 4.5:1, 14 sp)
+#13 > touche 270 599
+#13 DOIGT help_guide « त्वरित टूर फिर से देखें »
+#13 AIDE help_guide
+#14 ROUTE dialogue:guide | MODE pro | EMPREINTE 9ffe3cf03d | project=p-d8827caf no tuto
+#14 SON Son : le morceau joue (partie « E »).
+#14 LAYOUT CONTRAST « हर कदम पर सब अपने आप सेव होता है। » 1.94:1 (needs 4.5:1, 16 sp)
+#14 > touche 438 748
+#14 DOIGT guide_next « अगला »
+#15 ROUTE dialogue:guide | MODE pro | EMPREINTE 43cd31a092 | project=p-d8827caf no tuto
+#15 SON Son : le morceau joue (partie « E »).
+#15 LAYOUT CONTRAST « ↶ ↷ पीछे और आगे: तुम हमेशा पीछे जा सकते हो। » 2.02:1 (needs 4.5:1, 16 sp)
+#15 > touche 438 936
+#15 DOIGT guide_next « अगला »
+#16 ROUTE dialogue:guide | MODE pro | EMPREINTE 559e7fe2f1 | project=p-d8827caf no tuto
+#16 SON Son : le morceau joue (partie « E »).
+#16 LAYOUT CONTRAST « स्ट्रक्चर: टाइमलाइन पर गाने के पार्ट्स; किसी ब्लॉक पर डबल टैप उसे खोलता है। » 1.99:1 (needs 4.5:1, 16 sp)
+#16 > touche 438 1023
+#16 DOIGT guide_next « अगला »
+#17 ROUTE dialogue:guide | MODE pro | EMPREINTE 863c34dc84 | project=p-d8827caf no tuto
+#17 SON Son : le morceau joue (partie « E »).
+#17 LAYOUT CONTRAST « नॉब पर: ऊपर या नीचे स्लाइड करो; डबल टैप से ज़ीरो पर आ जाता है। » 3.84:1 (needs 4.5:1, 16 sp)
+#17 LAYOUT CONTRAST « अगला » 1.69:1 (needs 4.5:1, 14 sp)
+#17 > touche 438 780
+#17 DOIGT guide_next « अगला »
+#18 ROUTE dialogue:guide | MODE pro | EMPREINTE 4ff900dde3 | project=p-d8827caf no tuto
+#18 SON Son : le morceau joue (partie « E »).
+#18 LAYOUT CONTRAST « शेयर करने के लिए: ⤴ टैब के ठीक ऊपर; आड़ी स्क्रीन या टैबलेट पर: सबसे ऊपर। » 2.14:1 (needs 4.5:1, 16 sp)
+#18 LAYOUT CONTRAST « चलो शुरू करें! » 1.71:1 (needs 4.5:1, 14 sp)
+#18 > touche 396 780
+#18 DOIGT guide_next « चलो शुरू करें! »
+#19 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 160d5f33f6 | project=p-d8827caf no tuto
+#19 SON Son : le morceau joue (partie « F »).
+#19 > glisse 270 790 270 280
+#19 DOIGT help_glossary «   म्यूज़िक के शब्द, सुनने के लिए »
+#19 AIDE help_glossary
+#20 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE aabf9b2a10 | project=p-d8827caf no tuto
+#20 SON Son : le morceau joue (partie « F »).
+#20 > glisse 270 790 270 280
+#20 DOIGT rien (texte « स्क्रीन को आवाज़ के साथ रिकॉर्ड करने और  »)
+#21 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE e0161aa41e | project=p-d8827caf no tuto
+#21 SON Son : le morceau joue (partie « F »).
+#21 LAYOUT CONTRAST « पार्ट » 3.72:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT CONTRAST « ब्लॉक » 3.84:1 (needs 4.5:1, 14 sp)
+#21 > touche 270 437
+#21 DOIGT help_retours_send « मेरी प्रतिक्रिया भेजो »
+#21 AIDE help_retours_send
+#22 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE ce93b283af | project=p-d8827caf no tuto
+#22 SON Son : le morceau joue (partie « F »).
+#22 LAYOUT OVERLAP « स्क्रीन को आवाज़ के साथ रिकॉर्ड करने और नोट लिखने का बबल, बाद में भेजने के लिए। » over « मेरी प्रतिक्रिया भेजो » (148 x 28 dp)
+#22 LAYOUT OVERLAP « मेरी प्रतिक्रिया भेजो » over « नोट्स और स्क्रीनशॉट » (69 x 23 dp)
+#22 LAYOUT OVERLAP « मेरी प्रतिक्रिया भेजो » over « 0.0 MB · notes.zip » (64 x 5 dp)
+#22 LAYOUT OVERLAP « पार्ट » over « अगर मैसेजिंग ऐप बड़ी फ़ाइलें न ले, तो एक-एक वीडियो भेजो। » (23 x 27 dp)
+#22 LAYOUT OVERLAP « गाने का एक हिस्सा (इंट्रो, अंतरा, ड्रॉप…): ये कुछ बार तक एक ब्लॉक बजाता है। गाना शुरू से अंत तक पार्ट्स जोड़ता चलता है। » over « अगर मैसेजिंग ऐप बड़ी फ़ाइलें न ले, तो एक-एक वीडियो भेजो। » (281 x 18 dp)
+#22 LAYOUT OVERLAP « गाने का एक हिस्सा (इंट्रो, अंतरा, ड्रॉप…): ये कुछ बार तक एक ब्लॉक बजाता है। गाना शुरू से अंत तक पार्ट्स जोड़ता चलता है। » over « मेरी प्रतिक्रिया मिटाओ » (155 x 27 dp)
+#22 LAYOUT OVERLAP « स्ट्रक्चर › पार्ट्स के A, B, C… खानों में से एक: ड्रम्स, बेस और नोट्स का एक लूप। गाने का हर पार्ट एक ब्लॉक बजाता है (मुखड़ा, अंतरा वाला ब्लॉक फिर से बजा सकता है); एक ब्लॉक बदलने से वो हर पार्ट बदलता है जो उसे बजाता है। उसके खाने पर टैप करो: वो बार के आख़िर में कमान सँभालता है। » over « बंद करो » (55 x 13 dp)
+#22 LAYOUT OVERLAP « भेजो » floats over the touchable « मेरी प्रतिक्रिया भेजो » (84 x 37 dp)
+#22 LAYOUT OVERLAP « सब भेजो » floats over the touchable « शब्दकोश समेटो » (82 x 19 dp)
+#22 LAYOUT CONTRAST « और » 2.35:1 (needs 4.5:1, 14 sp)
+#22 LAYOUT CONTRAST « प्रतिक्रिया मोड » 2.68:1 (needs 4.5:1, 12 sp)
+#22 LAYOUT CONTRAST « प्रो » 2.55:1 (needs 3.0:1, 14 sp)
+#22 LAYOUT CONTRAST « BPM » 3.92:1 (needs 4.5:1, 12 sp)
+#22 LAYOUT CONTRAST « बार 12/180 » 3.00:1 (needs 4.5:1, 14 sp)
+#22 LAYOUT CONTRAST « गाइड » 2.83:1 (needs 3.0:1, 14 sp)
+#22 LAYOUT CONTRAST « 26 % » 3.69:1 (needs 4.5:1, 13 sp)
+#22 LAYOUT CONTRAST « गाने » 3.62:1 (needs 4.5:1, 11 sp)
+#22 LAYOUT CONTRAST « पूर्ववत करो » 3.62:1 (needs 4.5:1, 9 sp)
+#22 LAYOUT CONTRAST « गाना » 2.94:1 (needs 4.5:1, 9 sp)
+#22 LAYOUT CONTRAST « टेम्पो » 3.62:1 (needs 4.5:1, 9 sp)
+#22 LAYOUT CONTRAST « शेयर करो » 3.62:1 (needs 4.5:1, 9 sp)
+#22 LAYOUT CONTRAST « स्ट्रक्चर » 3.72:1 (needs 4.5:1, 13 sp)
+#22 LAYOUT CONTRAST « साउंड्स » 3.72:1 (needs 4.5:1, 13 sp)
+#22 LAYOUT CONTRAST « मिक्स » 3.72:1 (needs 4.5:1, 13 sp)
+#22 LAYOUT CONTRAST « Live » 3.72:1 (needs 4.5:1, 13 sp)
+#22 LAYOUT CONTRAST « और » 2.85:1 (needs 4.5:1, 13 sp)
+#22 LAYOUT CONTRAST « प्रतिक्रिया मोड » 3.07:1 (needs 4.5:1, 11 sp)
+#22 LAYOUT CONTRAST « ● » 2.30:1 (needs 4.5:1, 13 sp)
+#22 LAYOUT CONTRAST «  REC » 4.28:1 (needs 4.5:1, 10 sp)
+#22 LAYOUT CONTRAST « ✎ » 2.35:1 (needs 4.5:1, 13 sp)
+#22 LAYOUT CONTRAST «  नोट करो » 4.28:1 (needs 4.5:1, 10 sp)
+#22 > touche 431 787
+#22 DOIGT retours_export_close « बंद करो »
+#23 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE e4e4f46bd7 | project=p-d8827caf no tuto
+#23 SON Son : le morceau joue (partie « F »).
+#23 > touche 270 204
+#23 DOIGT plus_back « और »
+#24 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 7e37c6a44c | project=p-d8827caf no tuto
+#24 SON Son : le morceau joue (partie « F »).
+#24 > glisse 270 790 270 280
+#24 DOIGT plus_missions « मेरा पहला गाना, गाइड के साथ »
+#25 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 253888efc0 | project=p-d8827caf no tuto
+#25 SON Son : le morceau joue (partie « F »).
+#25 LAYOUT CONTRAST « त्वरित टूर, गाइड, शब्दकोश » 4.26:1 (needs 4.5:1, 13 sp)
+#25 > glisse 270 790 270 280
+#25 DOIGT tool_Midi « MIDI कीबोर्ड »
+#26 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 806110578d | project=p-d8827caf no tuto
+#26 SON Son : le morceau joue (partie « F »).
+#26 > touche 270 804
+#26 DOIGT plus_bug « बग रिपोर्ट करो »
+#26 DIALOGUE 0.4 s
+#27 ROUTE dialogue:bug_sheet | MODE pro | EMPREINTE aeb33787e1 | project=p-d8827caf no tuto
+#27 SON Son : le morceau joue (partie « A »).
+#27 LAYOUT OVERLAP « बग रिपोर्ट करो » over the touchable « पैनल बंद करें » (134 x 35 dp)
+#27 LAYOUT OVERLAP « क्या हुआ? » over the touchable « पैनल बंद करें » (75 x 31 dp)
+#27 LAYOUT OVERLAP « स्क्रीनशॉट » over the touchable « पैनल बंद करें » (71 x 27 dp)
+#27 LAYOUT OVERLAP « स्क्रीनशॉट जोड़ो » over the touchable « पैनल बंद करें » (112 x 31 dp)
+#27 LAYOUT OVERLAP « इस शीट के पीछे की स्क्रीन, जब तुमने इसे खोला तब ली गई » over the touchable « पैनल बंद करें » (243 x 48 dp)
+#27 LAYOUT OVERLAP « ऑटो » over the touchable « पैनल बंद करें » (30 x 21 dp)
+#27 LAYOUT OVERLAP «   स्क्रीनशॉट लो » over the touchable « पैनल बंद करें » (104 x 27 dp)
+#27 LAYOUT OVERLAP «   एक स्क्रीनशॉट जोड़ो » over the touchable « पैनल बंद करें » (155 x 27 dp)
+#27 LAYOUT OVERLAP « 0 / 5 तस्वीरें जुड़ीं। “स्क्रीनशॉट लो”: जो स्क्रीन दिखानी है वहाँ जाओ, फिर 📸 टैप करो। » over the touchable « पैनल बंद करें » (275 x 48 dp)
+#27 LAYOUT OVERLAP « गाना जोड़ो » over the touchable « पैनल बंद करें » (77 x 31 dp)
+#27 LAYOUT OVERLAP « “Techno”: गाने की फ़ाइल, उसके साउंड के बिना » over the touchable « पैनल बंद करें » (250 x 27 dp)
+#27 > touche 270 263
+#27 DOIGT bug_text « क्या हुआ? »
+#27 DIALOGUE 0.3 s
+#28 ROUTE dialogue:bug_sheet | MODE pro | EMPREINTE 0d8456a95e | project=p-d8827caf no tuto
+#28 SON Son : le morceau joue (partie « A »).
+#28 LAYOUT OVERLAP « क्या हुआ? » over the touchable « पैनल बंद करें » (62 x 24 dp)
+#28 LAYOUT OVERLAP « जैसे: Live में ▶ टैप किया तो साउंड कट गया » over the touchable « पैनल बंद करें » (258 x 61 dp)
+#28 LAYOUT CONTRAST « क्या हुआ? » 4.22:1 (needs 4.5:1, 13 sp)
+#28 > ecris पार्ट्स में B · ग्रूव 24 बार का ⋮ दबाया, लेकिन G · ग्रूव 2 · 7 बार खुला। नाम अलग है, गड़बड़ लगता है।
+#28 DIALOGUE 0.3 s
+#29 ROUTE dialogue:bug_sheet | MODE pro | EMPREINTE 16af2d9af7 | project=p-d8827caf no tuto
+#29 SON Son : le morceau joue (partie « A »).
+#29 > touche 158 850
+#29 DOIGT bug_take «   स्क्रीनशॉट लो »
+#29 DIALOGUE 0.3 s
+#30 ROUTE dialogue:bug_capture_chip | MODE pro | EMPREINTE 61d632b80b | project=p-d8827caf no tuto
+#30 SON Son : le morceau joue (partie « A »).
+#30 > touche 49 1050
+#30 DOIGT tab_Structure « स्ट्रक्चर »
+#30 DIALOGUE 0.3 s
+#31 ROUTE dialogue:bug_capture_chip | MODE pro | EMPREINTE 2503438ce9 | project=p-d8827caf no tuto
+#31 SON Son : le morceau joue (partie « A »).
+#31 > touche 462 746
+#31 DOIGT part_menu_0
+#31 DIALOGUE 0.3 s
+#32 ROUTE dialogue:bug_capture_chip | MODE pro | EMPREINTE 6232bb8295 | project=p-d8827caf no tuto
+#32 SON Son : le morceau joue (partie « A »).
+#32 LAYOUT CUT « OK » a word split over two lines
+#32 LAYOUT OVERLAP « पार्ट 1 · E · इंट्रो 2 » over the touchable « पैनल बंद करें » (159 x 35 dp)
+#32 LAYOUT OVERLAP « 8 बार » over the touchable « पैनल बंद करें » (42 x 25 dp)
+#32 LAYOUT OVERLAP « वेरिएशन » over the touchable « पैनल बंद करें » (61 x 27 dp)
+#32 LAYOUT OVERLAP « हर पार्ट » over the touchable « पैनल बंद करें » (50 x 27 dp)
+#32 LAYOUT OVERLAP « ×2 » over the touchable « पैनल बंद करें » (24 x 13 dp)
+#32 LAYOUT OVERLAP « बार » over the touchable « पैनल बंद करें » (20 x 24 dp)
+#32 LAYOUT OVERLAP « OK » over the touchable « पैनल बंद करें » (15 x 27 dp)
+#32 > touche 130 924
+#32 DOIGT bug_capture_now « 📸 कैप्चर »
+#32 DIALOGUE 0.3 s
+#33 ROUTE dialogue:bug_sheet | MODE pro | EMPREINTE 226d47be18 | project=p-d8827caf no tuto
+#33 SON Son : le morceau joue (partie « A »).
+#33 LAYOUT OVERLAP « 1 / 5 तस्वीरें जुड़ीं। “स्क्रीनशॉट लो”: जो स्क्रीन दिखानी है वहाँ जाओ, फिर 📸 टैप करो। » over the touchable « पैनल बंद करें » (319 x 48 dp)
+#33 > touche 114 610
+#33 DOIGT bug_remove_auto
+#33 DIALOGUE 0.2 s
+#34 ROUTE dialogue:bug_sheet | MODE pro | EMPREINTE 2c33ccdb47 | project=p-d8827caf no tuto
+#34 SON Son : le morceau joue (partie « A »).
+#34 > touche 78 710
+#34 DOIGT rien
+#34 DIALOGUE 0.2 s
+#35 ROUTE dialogue:bug_sheet | MODE pro | EMPREINTE 2c33ccdb47 | project=p-d8827caf no tuto
+#35 SON Son : le morceau joue (partie « A »).
+#35 > touche 158 850
+#35 DOIGT bug_take «   स्क्रीनशॉट लो »
+#35 DIALOGUE 0.2 s
+#36 ROUTE dialogue:bug_capture_chip | MODE pro | EMPREINTE 6232bb8295 | project=p-d8827caf no tuto
+#36 SON Son : le morceau joue (partie « A »).
+#36 > touche 130 924
+#36 DOIGT bug_capture_now « 📸 कैप्चर »
+#36 DIALOGUE 0.3 s
+#37 ROUTE dialogue:bug_sheet | MODE pro | EMPREINTE f28ed7a67e | project=p-d8827caf no tuto
+#37 SON Son : le morceau joue (partie « A »).
+#37 LAYOUT OVERLAP « 2 / 5 तस्वीरें जुड़ीं। “स्क्रीनशॉट लो”: जो स्क्रीन दिखानी है वहाँ जाओ, फिर 📸 टैप करो। » over the touchable « पैनल बंद करें » (274 x 48 dp)
+#37 > touche 234 610
+#37 DOIGT bug_remove_3
+#37 DIALOGUE 0.2 s
+#38 ROUTE dialogue:bug_sheet | MODE pro | EMPREINTE 2c33ccdb47 | project=p-d8827caf no tuto
+#38 SON Son : le morceau joue (partie « A »).
+#38 > touche 470 1143
+#38 DOIGT bug_attach_project « गाना जोड़ो »
+#38 DIALOGUE 0.2 s
+#39 ROUTE dialogue:bug_sheet | MODE pro | EMPREINTE 52472193da | project=p-d8827caf no tuto
+#39 SON Son : le morceau joue (partie « A »).
+#39 > glisse 270 1060 270 400
+#39 DOIGT rien
+#39 DIALOGUE 0.2 s
+#40 ROUTE dialogue:bug_sheet | MODE pro | EMPREINTE 123c29c2e6 | project=p-d8827caf no tuto
+#40 SON Son : le morceau joue (partie « A »).
+#40 LAYOUT OVERLAP « “Techno”: गाने की फ़ाइल, उसके साउंड के बिना » over the touchable « पैनल बंद करें » (250 x 48 dp)
+#40 LAYOUT OVERLAP « क्या भेजा जाएगा » over the touchable « पैनल बंद करें » (122 x 27 dp)
+#40 LAYOUT OVERLAP « • तुम्हारा टेक्स्ट (100 अक्षर) » over the touchable « पैनल बंद करें » (172 x 24 dp)
+#40 LAYOUT OVERLAP « • ऐप का वर्ज़न, फ़ोन का मॉडल, उसका Android वर्ज़न और साउंड आउटपुट » over the touchable « पैनल बंद करें » (234 x 48 dp)
+#40 LAYOUT OVERLAP « • आख़िरी मिनट का साउंड: लेवल, ड्रॉपआउट (0), साउंड फिर खुला (0) » over the touchable « पैनल बंद करें » (267 x 48 dp)
+#40 LAYOUT OVERLAP « • आख़िरी 91 स्क्रीन और जेस्चर, और कोई एरर नहीं » over the touchable « पैनल बंद करें » (279 x 48 dp)
+#40 LAYOUT OVERLAP « • खुले गाने का नाम और सेटिंग्स (स्टाइल, टेम्पो, जगह) » over the touchable « पैनल बंद करें » (279 x 48 dp)
+#40 LAYOUT OVERLAP « • स्क्रीनशॉट: 1 » over the touchable « पैनल बंद करें » (87 x 24 dp)
+#40 LAYOUT OVERLAP « • गाना “Techno” (उसकी आवाज़ों के बिना) » over the touchable « पैनल बंद करें » (275 x 24 dp)
+#40 LAYOUT OVERLAP «   रिपोर्ट वैसे देखो जैसे भेजी जाएगी » over the touchable « पैनल बंद करें » (245 x 27 dp)
+#40 LAYOUT OVERLAP « कुछ अपने आप नहीं जाता: “शेयर करो” Android का मेन्यू खोलता है और तुम चुनते हो किसे भेजना है। » over the touchable « पैनल बंद करें » (278 x 3 dp)
+#40 LAYOUT CONTRAST «   रिपोर्ट वैसे देखो जैसे भेजी जाएगी » 3.61:1 (needs 4.5:1, 14 sp)
+#40 LAYOUT CONTRAST « कुछ अपने आप नहीं जाता: “शेयर करो” Android का मेन्यू खोलता है और तुम चुनते हो किसे भेजना है। » 4.17:1 (needs 4.5:1, 13 sp)
+#40 > touche 264 1117
+#40 DOIGT bug_preview_toggle «   रिपोर्ट वैसे देखो जैसे भेजी जाएगी »
+#40 DIALOGUE 0.3 s
+#41 ROUTE dialogue:bug_sheet | MODE pro | EMPREINTE afd9741fe4 | project=p-d8827caf no tuto
+#41 SON Son : le morceau joue (partie « A »).
+#41 LAYOUT OVERLAP «   रिपोर्ट छिपाओ » over the touchable « पैनल बंद करें » (112 x 27 dp)
+#41 LAYOUT CONTRAST «   रिपोर्ट छिपाओ » 3.61:1 (needs 4.5:1, 14 sp)
+#41 > glisse 270 1060 270 200
+#41 DOIGT rien (texte « • गाना “Techno” (उसकी आवाज़ों के बिना) »)
+#41 DIALOGUE 0.2 s
+#42 ROUTE dialogue:bug_sheet | MODE pro | EMPREINTE 5a671f8692 | project=p-d8827caf no tuto
+#42 SON Son : le morceau joue (partie « A »).
+#42 LAYOUT OVERLAP « • खुले गाने का नाम और सेटिंग्स (स्टाइल, टेम्पो, जगह) » over the touchable « पैनल बंद करें » (279 x 47 dp)
+#42 LAYOUT OVERLAP « # Rapport de bug : BenStudio
+
+Créé le 2026-12-24 à 06:20:44, sur le téléphone, et envoyé par l'utilisateur lui-même.
+
+## Ce qui s'est passé
+पार्ट्स में B · ग्रूव 24 बार का ⋮ दबाया, लेकिन G · ग्रूव 2 · 7 बार खुला। नाम अलग है, गड़बड़ लगता है।
+
+## Appli et téléphone
+- Version : 0.22.1 (code 1, canal dev)
+- Téléphone : robolectric robolectric
+- Android : 16 (API 36)
+- Langue : hi · mode complet
+- Sortie du son : inconnue
+- Audio : flux fermé (arrêté)
+- Latence de sortie : inconnue
+- Décrochages audio depuis le démarrage : 0 · son rouvert par Android : 0 fois
+
+## Projet
+- Nom : « Techno »
+- Style : techno
+- Tempo : 132,0 BPM
+- Position : इंट्रो · mes. 28/180 (en lecture)
+- Morceau : 35 parties, 180 mesures, 4 pistes
+- Master : -1,0 dB, volume visé AUTO, automation du volume master : oui
+
+## Son des 60 dernières secondes
+Aucune mesure (le son n'était pas ouvert).
+
+## Erreurs (0)
+Aucune erreur relevée.
+
+## Journal (50 derniers événements sur 91)
+- 06:16:10 [appli] Live : prise armée (mesure 8)
+- 06:16:21 [appli] ■ Tout : tout est arrêté, la lecture aussi
+- 06:16:21 [appli] Live : morceau écrit (3 parties, 0 réglages)
+- 06:16:21 [appli] Stop
+- 06:16:21 [geste] ■ Arrêt
+- 06:16:24 [appli] Lecture (138 BPM)
+- 06:16:24 [geste] ▶ Lecture (tempo 138, morceau)
+- 06:16:58 [appli] Fin du morceau
+- 06:16:58 [appli] Stop
+- 06:16:58 [geste] ■ Arrêt
+- 06:17:00 [appli] Lecture (138 BPM)
+- 06:17:00 [appli] Live : prise armée (mesure 1)
+- 06:17:00 [geste] ▶ Lecture (tempo 138, morceau)
+- 06:17:03 [appli] ■ Tout : tout est arrêté, la lecture aussi
+- 06:17:03 [appli] Live : morceau écrit (1 parties, 0 réglages)
+- 06:17:03 [appli] Stop
+- 06:17:03 [geste] ■ Arrêt
+- 06:17:15 [appli] Arrière-plan : son fermé
+- 06:17:16 [appli] Démarrage 0.22.1 (dev)
+- 06:17:16 [appli] Ouverture du projet : début
+- 06:17:16 [appli] Ouverture du projet : lu en 0 ms
+- 06:17:16 [écran] Sons › Rythme
+- 06:17:16 [appli] Premier plan : son NON ouvert (moteur absent)
+- 06:18:37 [écran] Sons › Rythme · Mes projets
+- 06:18:42 [appli] Assistant : morceau Techno, 7 lignes, 3 pistes mélodiques
+- 06:18:42 [appli] Ouverture d'un autre projet
+- 06:18:42 [appli] Ouverture du projet : début
+- 06:18:42 [appli] Ouverture du projet : lu en 30 ms
+- 06:18:43 [geste] ▶ Morceau créé : il joue
+- 06:18:43 [appli] Lecture (132 BPM)
+- 06:18:43 [écran] Structure › Morceau · vue Ligne du temps
+- 06:18:43 [appli] Premier plan : son NON ouvert (moteur absent)
+- 06:18:53 [appli] ■ (arrêt)
+- 06:18:53 [appli] Stop
+- 06:18:53 [appli] Pads live du morceau : 6 sons préparés
+- 06:18:53 [geste] ■ Arrêt
+- 06:18:55 [geste] Guide replié
+- 06:18:58 [écran] Structure › Morceau · vue Parties
+- 06:19:07 [appli] Partie 5 : Break(bars=4)
+- 06:19:07 [geste] Fait : हो गया: G · ग्रूव 2 के बाद 4 बार का ब्रेक
+- 06:19:12 [appli] ▶ (moteur de test)
+- 06:19:12 [appli] Lecture (132 BPM)
+- 06:19:12 [geste] ▶ Lecture (tempo 132, morceau)
+- 06:19:18 [écran] Plus › Outils
+- 06:19:21 [écran] Plus › Outils › Aide
+- 06:19:48 [écran] Plus › Outils
+- 06:19:56 [geste] Signaler un bug (Plus)
+- 06:20:09 [écran] Structure › Morceau · vue Parties
+- 06:20:16 [geste] Capture d'écran prise pour le rapport
+- 06:20:30 [geste] Capture d'écran prise pour le rapport
+
+## Pièces jointes
+- report.md : ce rapport
+- journal.json : le journal complet (300 événements au plus) et les mesures du son, 4 par seconde
+- screenshot-1.png : capture d'écran prise avec « Prendre une capture »
+- project.json : le projet « Techno » (sans ses sons)
+ » over the touchable « पैनल बंद करें » (277 x 352 dp)
+#42 LAYOUT OVERLAP « कुछ अपने आप नहीं जाता: “शेयर करो” Android का मेन्यू खोलता है और तुम चुनते हो किसे भेजना है। » over the touchable « पैनल बंद करें » (278 x 72 dp)
+#42 LAYOUT OVERLAP «   शेयर करो » over the touchable « पैनल बंद करें » (82 x 31 dp)
+#42 LAYOUT OVERLAP «   टेक्स्ट कॉपी करो » over the touchable « पैनल बंद करें » (125 x 27 dp)
+#42 LAYOUT CONTRAST «   टेक्स्ट कॉपी करो » 4.22:1 (needs 4.5:1, 14 sp)
+#42 > touche 270 1139
+#42 DOIGT bug_copy «   टेक्स्ट कॉपी करो »
+#42 DIALOGUE 0.2 s
+#43 ROUTE dialogue:bug_sheet | MODE pro | EMPREINTE 1da1209b78 | project=p-d8827caf no tuto
+#43 SON Son : le morceau joue (partie « A »).
+#43 LAYOUT OVERLAP « # Rapport de bug : BenStudio
+
+Créé le 2026-12-24 à 06:20:57, sur le téléphone, et envoyé par l'utilisateur lui-même.
+
+## Ce qui s'est passé
+पार्ट्स में B · ग्रूव 24 बार का ⋮ दबाया, लेकिन G · ग्रूव 2 · 7 बार खुला। नाम अलग है, गड़बड़ लगता है।
+
+## Appli et téléphone
+- Version : 0.22.1 (code 1, canal dev)
+- Téléphone : robolectric robolectric
+- Android : 16 (API 36)
+- Langue : hi · mode complet
+- Sortie du son : inconnue
+- Audio : flux fermé (arrêté)
+- Latence de sortie : inconnue
+- Décrochages audio depuis le démarrage : 0 · son rouvert par Android : 0 fois
+
+## Projet
+- Nom : « Techno »
+- Style : techno
+- Tempo : 132,0 BPM
+- Position : इंट्रो · mes. 30/180 (en lecture)
+- Morceau : 35 parties, 180 mesures, 4 pistes
+- Master : -1,0 dB, volume visé AUTO, automation du volume master : oui
+
+## Son des 60 dernières secondes
+Aucune mesure (le son n'était pas ouvert).
+
+## Erreurs (0)
+Aucune erreur relevée.
+
+## Journal (50 derniers événements sur 92)
+- 06:16:21 [appli] ■ Tout : tout est arrêté, la lecture aussi
+- 06:16:21 [appli] Live : morceau écrit (3 parties, 0 réglages)
+- 06:16:21 [appli] Stop
+- 06:16:21 [geste] ■ Arrêt
+- 06:16:24 [appli] Lecture (138 BPM)
+- 06:16:24 [geste] ▶ Lecture (tempo 138, morceau)
+- 06:16:58 [appli] Fin du morceau
+- 06:16:58 [appli] Stop
+- 06:16:58 [geste] ■ Arrêt
+- 06:17:00 [appli] Lecture (138 BPM)
+- 06:17:00 [appli] Live : prise armée (mesure 1)
+- 06:17:00 [geste] ▶ Lecture (tempo 138, morceau)
+- 06:17:03 [appli] ■ Tout : tout est arrêté, la lecture aussi
+- 06:17:03 [appli] Live : morceau écrit (1 parties, 0 réglages)
+- 06:17:03 [appli] Stop
+- 06:17:03 [geste] ■ Arrêt
+- 06:17:15 [appli] Arrière-plan : son fermé
+- 06:17:16 [appli] Démarrage 0.22.1 (dev)
+- 06:17:16 [appli] Ouverture du projet : début
+- 06:17:16 [appli] Ouverture du projet : lu en 0 ms
+- 06:17:16 [écran] Sons › Rythme
+- 06:17:16 [appli] Premier plan : son NON ouvert (moteur absent)
+- 06:18:37 [écran] Sons › Rythme · Mes projets
+- 06:18:42 [appli] Assistant : morceau Techno, 7 lignes, 3 pistes mélodiques
+- 06:18:42 [appli] Ouverture d'un autre projet
+- 06:18:42 [appli] Ouverture du projet : début
+- 06:18:42 [appli] Ouverture du projet : lu en 30 ms
+- 06:18:43 [geste] ▶ Morceau créé : il joue
+- 06:18:43 [appli] Lecture (132 BPM)
+- 06:18:43 [écran] Structure › Morceau · vue Ligne du temps
+- 06:18:43 [appli] Premier plan : son NON ouvert (moteur absent)
+- 06:18:53 [appli] ■ (arrêt)
+- 06:18:53 [appli] Stop
+- 06:18:53 [appli] Pads live du morceau : 6 sons préparés
+- 06:18:53 [geste] ■ Arrêt
+- 06:18:55 [geste] Guide replié
+- 06:18:58 [écran] Structure › Morceau · vue Parties
+- 06:19:07 [appli] Partie 5 : Break(bars=4)
+- 06:19:07 [geste] Fait : हो गया: G · ग्रूव 2 के बाद 4 बार का ब्रेक
+- 06:19:12 [appli] ▶ (moteur de test)
+- 06:19:12 [appli] Lecture (132 BPM)
+- 06:19:12 [geste] ▶ Lecture (tempo 132, morceau)
+- 06:19:18 [écran] Plus › Outils
+- 06:19:21 [écran] Plus › Outils › Aide
+- 06:19:48 [écran] Plus › Outils
+- 06:19:56 [geste] Signaler un bug (Plus)
+- 06:20:09 [écran] Structure › Morceau · vue Parties
+- 06:20:16 [geste] Capture d'écran prise pour le rapport
+- 06:20:30 [geste] Capture d'écran prise pour le rapport
+- 06:20:57 [geste] Rapport copié
+
+## Pièces jointes
+- report.md : ce rapport
+- journal.json : le journal complet (300 événements au plus) et les mesures du son, 4 par seconde
+- screenshot-1.png : capture d'écran prise avec « Prendre une capture »
+- project.json : le projet « Techno » (sans ses sons)
+ » over the touchable « पैनल बंद करें » (277 x 352 dp)
+#43 LAYOUT OVERLAP « टेक्स्ट कॉपी हुआ: इसे किसी मैसेज में पेस्ट करो। » over the touchable « पैनल बंद करें » (315 x 27 dp)
+#43 > touche 270 1108
+#43 DOIGT bug_share «   शेयर करो »
+#43 PARTAGE rapport-pocket-studio-20261224-062059.zip
+#43 DIALOGUE 0.8 s
+#44 ROUTE dialogue:« रिपोर्ट भेजो · rapport-pocket- » | MODE pro | EMPREINTE 2b8382fa16 | project=p-d8827caf no tuto
+#44 SON Son : le morceau joue (partie « A »).
+#44 > touche 270 641
+#44 DOIGT vue « Gmail »
+#44 DIALOGUE 0.3 s
+#45 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 56406415ef | project=p-d8827caf no tuto
+#45 SON Son : le morceau joue (partie « A »).
+#45 > touche 455 117
+#45 DOIGT part_sheet_close « बंद करो »
+#45 DIALOGUE 0.3 s
+#46 ROUTE session/tab_Structure | MODE pro | EMPREINTE 1d01d067b9 | project=p-d8827caf no tuto
+#46 SON Son : le morceau joue (partie « G »).
+#46 > glisse 270 790 270 350
+#46 DOIGT rien
+#47 ROUTE session/tab_Structure | MODE pro | EMPREINTE 2e7544f26d | project=p-d8827caf no tuto
+#47 SON Son : le morceau joue (partie « G »).
+#47 > touche 462 658
+#47 DOIGT part_menu_5
+#47 DIALOGUE 0.3 s
+#48 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 3dc7efdbfe | project=p-d8827caf no tuto
+#48 SON Son : le morceau joue (partie « G »).
+#48 LAYOUT OVERLAP « पार्ट 6 · V · ब्रेक » over the touchable « पैनल बंद करें » (150 x 35 dp)
+#48 LAYOUT OVERLAP « 4 बार » over the touchable « पैनल बंद करें » (42 x 25 dp)
+#48 > glisse 270 850 270 250
+#48 DOIGT rien
+#48 DIALOGUE 0.2 s
+#49 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 0a052237bf | project=p-d8827caf no tuto
+#49 SON Son : le morceau joue (partie « G »).
+#49 LAYOUT OVERLAP « पहले बिल्ड-अप · 8 बार » over the touchable « पैनल बंद करें » (111 x 27 dp)
+#49 LAYOUT OVERLAP « फ़ेड-इन » over the touchable « पैनल बंद करें » (55 x 7 dp)
+#49 LAYOUT OVERLAP « ×2 » over the touchable « पैनल बंद करें » (24 x 27 dp)
+#49 LAYOUT OVERLAP « OK » over the touchable « पैनल बंद करें » (15 x 55 dp)
+#49 LAYOUT OVERLAP « पार्ट » over the touchable « पैनल बंद करें » (27 x 27 dp)
+#49 LAYOUT OVERLAP « नाम बदलो » over the touchable « पैनल बंद करें » (75 x 27 dp)
+#49 LAYOUT OVERLAP « ऊपर ले जाओ » over the touchable « पैनल बंद करें » (100 x 27 dp)
+#49 LAYOUT OVERLAP « नीचे ले जाओ » over the touchable « पैनल बंद करें » (95 x 27 dp)
+#49 LAYOUT OVERLAP « डुप्लिकेट » over the touchable « पैनल बंद करें » (64 x 27 dp)
+#49 LAYOUT OVERLAP « इसके बाद डालो » over the touchable « पैनल बंद करें » (113 x 27 dp)
+#49 LAYOUT OVERLAP « हटाओ » over the touchable « पैनल बंद करें » (47 x 27 dp)
+#49 LAYOUT OVERLAP « क्या बज रहा है » over the touchable « पैनल बंद करें » (104 x 27 dp)
+#49 LAYOUT CONTRAST « नाम बदलो » 4.22:1 (needs 4.5:1, 14 sp)
+#49 LAYOUT CONTRAST « ऊपर ले जाओ » 4.22:1 (needs 4.5:1, 14 sp)
+#49 LAYOUT CONTRAST « नीचे ले जाओ » 4.22:1 (needs 4.5:1, 14 sp)
+#49 LAYOUT CONTRAST « डुप्लिकेट » 4.22:1 (needs 4.5:1, 14 sp)
+#49 LAYOUT CONTRAST « इसके बाद डालो » 4.22:1 (needs 4.5:1, 14 sp)
+#49 LAYOUT CONTRAST « हटाओ » 4.22:1 (needs 4.5:1, 14 sp)
+#49 > touche 340 978
+#49 DOIGT part_remove_5 « हटाओ »
+#49 DIALOGUE 0.2 s
+#50 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 9e55420f76 | project=p-d8827caf no tuto
+#50 SON Son : le morceau joue (partie « G »).
+#50 LAYOUT OVERLAP « पार्ट को गाने से हटाओ » over the touchable « पैनल बंद करें » (156 x 27 dp)
+#50 LAYOUT OVERLAP « क्या बज रहा है » over the touchable « पैनल बंद करें » (104 x 21 dp)
+#50 > retour
+#50 RETOUR
+#50 DIALOGUE 0.3 s
+#51 ROUTE session/tab_Structure | MODE pro | EMPREINTE 844d2e9060 | project=p-d8827caf no tuto
+#51 SON Son : le morceau joue (partie « G »).
+#51 LAYOUT CONTRAST « G · ग्रूव 2 » 2.46:1 (needs 3.0:1, 18 sp)
+#51 > touche 462 658
+#51 DOIGT part_menu_5
+#51 DIALOGUE 0.3 s
+#52 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 3dc7efdbfe | project=p-d8827caf no tuto
+#52 SON Son : le morceau joue (partie « G »).
+#52 > glisse 270 850 270 250
+#52 DOIGT rien
+#52 DIALOGUE 0.3 s
+#53 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE f190f987f7 | project=p-d8827caf no tuto
+#53 SON Son : le morceau joue (partie « V »).
+#53 > touche 340 978
+#53 DOIGT part_remove_5 « हटाओ »
+#53 DIALOGUE 0.2 s
+#54 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 77db3a6bfb | project=p-d8827caf no tuto
+#54 SON Son : le morceau joue (partie « V »).
+#54 > touche 270 1065
+#54 DOIGT part_remove_confirm_5 « पार्ट को गाने से हटाओ »
+#54 DIALOGUE 0.4 s
+#55 ROUTE session/tab_Structure | MODE pro | EMPREINTE 6b4039254c | project=p-d8827caf no tuto
+#55 SON Son : le morceau joue (partie « G »).
+#55 > attends 3
+#56 ROUTE session/tab_Structure | MODE pro | EMPREINTE 260ac6bac2 | project=p-d8827caf no tuto
+#56 SON Son : le morceau joue (partie « G »).
+#56 > touche 309 954
+#56 DOIGT thumb_play « रोको »
+#57 ROUTE session/tab_Structure | MODE pro | EMPREINTE 5d4eba8da4 | project=p-d8827caf no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 48 954
+#57 DOIGT thumb_projects « मेरे प्रोजेक्ट »
+#58 ROUTE dialogue:projects | MODE pro | EMPREINTE 69b29b50a0 | project=p-d8827caf no tuto
+#58 SON Son : rien ne joue.
+#58 LAYOUT CONTRAST « मेरा गाना शेयर करो » 4.22:1 (needs 4.5:1, 14 sp)
+#58 > touche 270 794
+#58 DOIGT project_projet-1 « मेरी पहली बीट »
+#59 ROUTE tab_Sons | MODE pro | EMPREINTE 7b91587678 | project=projet-1 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 48 954
+#59 DOIGT thumb_projects « मेरे प्रोजेक्ट »
+#60 ROUTE dialogue:projects | MODE pro | EMPREINTE 12d6176dcd | project=projet-1 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 270 598
+#60 DOIGT project_p-d8827caf « Techno »
+#61 ROUTE session/tab_Structure | MODE pro | EMPREINTE c766b75616 | project=p-d8827caf no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 462 555
+#61 DOIGT part_menu_9
+#61 DIALOGUE 0.3 s
+#62 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE e33036ce40 | project=p-d8827caf no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT OVERLAP « पार्ट 10 · H · बिल्ड-अप » over the touchable « पैनल बंद करें » (222 x 35 dp)
+#62 > touche 144 374
+#62 DOIGT part_fill « आख़िर में फ़िल »
+#62 DIALOGUE 0.3 s
+#63 ROUTE session/tab_Structure | MODE pro | EMPREINTE 044f9bdead | project=p-d8827caf no tuto
+#63 SON Son : rien ne joue.
+#63 LAYOUT OVERLAP « Techno » over « हो गया: H · बिल्ड-अप के आख़िर में फ़िल » (71 x 25 dp)
+#63 LAYOUT OVERLAP « प्रो » over « हो गया: H · बिल्ड-अप के आख़िर में फ़िल » (4 x 27 dp)
+#63 LAYOUT OVERLAP « हो गया: H · बिल्ड-अप के आख़िर में फ़िल » over the touchable « प्रो मोड। मोड बदलने के लिए छुओ। मोड बदलो » (19 x 48 dp)
+#63 > touche 48 954
+#63 DOIGT thumb_projects « मेरे प्रोजेक्ट »
+#64 ROUTE dialogue:projects | MODE pro | EMPREINTE 69b29b50a0 | project=p-d8827caf no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 270 794
+#64 DOIGT project_projet-1 « मेरी पहली बीट »
+#65 ROUTE tab_Sons | MODE pro | EMPREINTE 10ed885777 | project=projet-1 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 48 954
+#65 DOIGT thumb_projects « मेरे प्रोजेक्ट »
+#66 ROUTE dialogue:projects | MODE pro | EMPREINTE 12d6176dcd | project=projet-1 no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 270 598
+#66 DOIGT project_p-d8827caf « Techno »
+#67 ROUTE session/tab_Structure | MODE pro | EMPREINTE 6abb63a26b | project=p-d8827caf no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 491 954
+#67 DOIGT thumb_share « मेरा गाना शेयर करो »
+#67 DIALOGUE 0.4 s
+#68 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 11c0f6bfbf | project=p-d8827caf no tuto
+#68 SON Son : rien ne joue.
+#68 LAYOUT OVERLAP « शेयर करने को तैयार? » over the touchable « पैनल बंद करें » (199 x 35 dp)
+#68 LAYOUT OVERLAP « ↓ नीचे और है » over the touchable « पैनल बंद करें » (81 x 24 dp)
+#68 LAYOUT OVERLAP « नाम » over the touchable « पैनल बंद करें » (23 x 24 dp)
+#68 LAYOUT OVERLAP « 5:20 » over the touchable « पैनल बंद करें » (55 x 30 dp)
+#68 LAYOUT OVERLAP « 35 हिस्से · 13 अलग पार्ट » over the touchable « पैनल बंद करें » (140 x 55 dp)
+#68 LAYOUT OVERLAP « आवाज़: −7.5, तुम्हारी शैली की सामान्य आवाज़ » over the touchable « पैनल बंद करें » (186 x 48 dp)
+#68 LAYOUT OVERLAP « डिटेल्स » over the touchable « पैनल बंद करें » (34 x 14 dp)
+#68 LAYOUT OVERLAP « ? » over the touchable « पैनल बंद करें » (9 x 19 dp)
+#68 LAYOUT OVERLAP «  सुनो » over the touchable « पैनल बंद करें » (35 x 27 dp)
+#68 LAYOUT OVERLAP « गाने का नाम भी बदलें » over the touchable « पैनल बंद करें » (144 x 27 dp)
+#68 LAYOUT OVERLAP « M4A · शेयर करने के लिए » over the touchable « पैनल बंद करें » (188 x 27 dp)
+#68 LAYOUT OVERLAP « WAV · मैक्स क्वालिटी » over the touchable « पैनल बंद करें » (164 x 27 dp)
+#68 LAYOUT OVERLAP « मेरी फ़ाइलें » over the touchable « पैनल बंद करें » (74 x 27 dp)
+#68 LAYOUT OVERLAP « ढूँढो और शेयर करो: M4A, WAV, वीडियो, .zip » over the touchable « पैनल बंद करें » (210 x 48 dp)
+#68 LAYOUT CONTRAST « डिटेल्स » 4.22:1 (needs 4.5:1, 12 sp)
+#68 > touche 270 979
+#68 DOIGT share_go «   शेयर करो »
+#68 DIALOGUE 0.3 s
+#69 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 538cc565cb | project=p-d8827caf no tuto
+#69 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#69 > attends 10
+#69 DIALOGUE 10.2 s
+#70 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 6894b20508 | project=p-d8827caf no tuto
+#70 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#70 > attends 5
+#70 DIALOGUE 5.2 s
+#71 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 196ecc9037 | project=p-d8827caf no tuto
+#71 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#71 > attends 20
+#71 DIALOGUE 20.2 s
+#72 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 57ca4455c3 | project=p-d8827caf no tuto
+#72 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#72 > attends 45
+#72 PARTAGE Techno-गाना-20261224-062211.m4a
+#72 DIALOGUE 20.8 s
+#73 ROUTE dialogue:« मेरा गाना शेयर करो · Techno-गा » | MODE pro | EMPREINTE 500bd6e7bb | project=p-d8827caf no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 270 497
+#73 DOIGT vue « WhatsApp »
+#73 DIALOGUE 0.3 s
+#74 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE afeb574336 | project=p-d8827caf no tuto
+#74 SON Son : rien ne joue.
+#74 LAYOUT CUT « Techno-गाना-20261224-062211.m4a, इसकी एक कॉपी Music › BenStudio में भी है। » a word split over two lines
+#74 > touche 460 787
+#74 DOIGT share_bilan_ok « OK »
+#74 DIALOGUE 0.2 s
+#75 ROUTE session/tab_Structure | MODE pro | EMPREINTE 0979ff5163 | project=p-d8827caf no tuto
+#75 SON Son : rien ne joue.
+#75 > appui-long 495 126
+#75 DOIGT help_labels_button « स्क्रीन पर लेबल लगाओ »
+#75 AIDE help_labels_button
+#75 DIALOGUE 0.3 s
+#76 ROUTE dialogue:bug_sheet | MODE pro | EMPREINTE f46c7d3d1c | project=p-d8827caf no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 270 263
+#76 DOIGT bug_text « क्या हुआ? »
+#76 DIALOGUE 0.2 s
+#77 ROUTE dialogue:bug_sheet | MODE pro | EMPREINTE e9e7a74f84 | project=p-d8827caf no tuto
+#77 SON Son : rien ne joue.
+#77 > ecris पार्ट हटाने के बाद ऊपर ब्रेक लूप में लिखा दिखा।
+#77 DIALOGUE 0.2 s
+#78 ROUTE dialogue:bug_sheet | MODE pro | EMPREINTE 26c11f54b5 | project=p-d8827caf no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 474 108
+#78 DOIGT bug_close
+#78 DIALOGUE 0.2 s
+#79 ROUTE session/tab_Structure | MODE pro | EMPREINTE 0979ff5163 | project=p-d8827caf no tuto
+#79 SON Son : rien ne joue.
+#79 > appui-long 495 126
+#79 DOIGT help_labels_button « स्क्रीन पर लेबल लगाओ »
+#79 AIDE help_labels_button
+#79 DIALOGUE 0.3 s
+#80 ROUTE dialogue:bug_sheet | MODE pro | EMPREINTE 26c11f54b5 | project=p-d8827caf no tuto
+#80 SON Son : rien ne joue.
+#80 > fin
+#80 BENCH-VERDICT ok where=seat.fin
+#80 FIN : fin

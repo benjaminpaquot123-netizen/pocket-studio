@@ -1,0 +1,8 @@
+Écran 67 (588x1278)
+texte « Drie gebaren om te kennen » @ 245,441
+texte « Lang drukken op een stap of een noot: harder of zachter. » @ 294,516
+texte « Op een draaiknop: schuif omhoog of omlaag; twee keer tikken zet hem terug. » @ 294,606
+texte « Een foutje? ↶ maakt alles goed, zo vaak als je wilt. » @ 294,696
+texte « Overslaan » @ 100,822
+texte « Terug » @ 340,822
+bouton « Volgende » @ 473,822

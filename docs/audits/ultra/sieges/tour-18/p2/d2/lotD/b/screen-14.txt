@@ -1,0 +1,13 @@
+Écran 14 (1200x540)
+texte « Mach mir einen Track » @ 255,35
+icône ✕ @ 1098,48
+texte « Schritt 1: Wähl einen Stil » @ 193,69
+bouton « Ändern » @ 499,120
+texte « Dieser Song wird im Modus Pro sein. » @ 251,120
+bouton ✓ « Boom Bap Hip-Hop · 92 BPM Old-School-Rap aus New York: ein Jazz-Piano-Loop, eine runde Kick, eine knallende Snare und ein swingender Groove. Zur Orientierung: Nekfeu – On verra (2015) » [coupé] @ 600,167
+bouton ✓ « Grime Hip-Hop · 140 BPM Der elektronische Rap aus London, schnell und roh: trockene Drums voller Lücken, ein knurrender Rechteck-Bass und kleine eisige Akkorde. Zur Orientierung: Stormzy – Shut Up (2015) » @ 600,266
+icône ▶ @ 117,236
+bouton ✓ « Jersey Club Hip-Hop · 140 BPM Die Tanzmusik aus New Jersey, ein TikTok-Star: fünf federnde Kicks, kleine wiederholte Vocal-Schnipsel und jede Menge Energie. Zur Orientierung: Lil Uzi Vert – Just Wanna Rock (2022) » @ 600,428
+icône ▶ @ 117,398
+bouton ✓ « Lo-Fi Hip-Hop Hip-Hop · 84 BPM Der sanfte Hip-Hop der „Lofi Girl“-Videos, perfekt zum Lernen: Jazz-Akkorde auf dem E-Piano, weiche Drums und das Knistern einer alten Platte. Zur Orientierung: Nujabes – Aruarian Dance (2004) » [coupé] @ 600,527
+icône ▶ [coupé] @ 117,535

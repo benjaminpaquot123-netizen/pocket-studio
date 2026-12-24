@@ -1,0 +1,589 @@
+#0 SIEGE lang=id device=tablet11Land font=100 mode=pro theme=Colorblind fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=10.8 simule_s=2.4 jvm_s=21.7 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 814a1edf7a | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 4.07:1 (needs 4.5:1, 13 sp)
+#1 LAYOUT CONTRAST « ✎ » 4.17:1 (needs 4.5:1, 13 sp)
+#1 > touche 633 288
+#1 DOIGT launch_continue « Lanjut »
+#2 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE f6740d040a | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 LAYOUT CONTRAST « ⇠ » 3.88:1 (needs 4.5:1, 14 sp)
+#2 LAYOUT CONTRAST « ⇢ » 4.02:1 (needs 4.5:1, 14 sp)
+#2 > touche 771 180
+#2 DOIGT track_0 « Synth »
+#3 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ff535c061b | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 331 270
+#3 DOIGT mode_notes « Not »
+#4 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6facd8ddd1 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « − » 3.96:1 (needs 4.5:1, 14 sp)
+#4 LAYOUT CONTRAST « 1 birama » 4.15:1 (needs 4.5:1, 14 sp)
+#4 LAYOUT CONTRAST « + » 4.15:1 (needs 4.5:1, 14 sp)
+#4 LAYOUT CONTRAST « Sesuai irama 50% » 4.15:1 (needs 4.5:1, 14 sp)
+#4 LAYOUT CONTRAST « 100% » 4.15:1 (needs 4.5:1, 14 sp)
+#4 > touche 280 1020
+#4 DOIGT rien
+#5 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 68304176da | project=projet-1 no tuto
+#5 SON Son : 1 note du synthé.
+#5 LAYOUT CONTRAST « Hapus » 4.15:1 (needs 4.5:1, 14 sp)
+#5 > touche 1060 936
+#5 DOIGT rien
+#6 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ec578c7410 | project=projet-1 no tuto
+#6 SON Son : 1 note du synthé.
+#6 > touche 1205 183
+#6 DOIGT track_add «  Trek »
+#7 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 4249fa90ba | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CONTRAST « Akor (pad) » 3.84:1 (needs 4.5:1, 14 sp)
+#7 LAYOUT CONTRAST « Bass » 1.69:1 (needs 4.5:1, 14 sp)
+#7 LAYOUT CONTRAST « Bass trap yang meluncur dari not ke not » 1.81:1 (needs 4.5:1, 12 sp)
+#7 LAYOUT CONTRAST « Trek kosong (suara dasar) » 2.04:1 (needs 4.5:1, 14 sp)
+#7 > touche 960 126
+#7 DOIGT track_add_write «   Tuliskan melodi untukku »
+#8 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0f9dea8bf9 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT OVERLAP « Melodi ditulis: 4 birama di kunci nada lagu, di bagian A. Urungkan menghapusnya. » over the touchable « F#6 Putar » (56 x 14 dp)
+#8 LAYOUT OVERLAP « Melodi ditulis: 4 birama di kunci nada lagu, di bagian A. Urungkan menghapusnya. » over the touchable « F6 Putar » (56 x 6 dp)
+#8 LAYOUT CONTRAST « + » 3.96:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « − » 4.15:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « 8 birama » 4.15:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « D♯ » 1.25:1 (needs 4.5:1, 12 sp)
+#8 > touche 1327 183
+#8 DOIGT track_add «  Trek »
+#9 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 4249fa90ba | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CONTRAST « Arpeggio » 1.72:1 (needs 4.5:1, 14 sp)
+#9 > touche 960 646
+#9 DOIGT track_add_bass « Bass »
+#10 ROUTE synth/tab_Sons | MODE pro | EMPREINTE bd7bd5c2f2 | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « Melodi ditulis: 4 birama di kunci nada lagu, di bagian A. Urungkan menghapusnya. » over the touchable « F3 Putar » (56 x 14 dp)
+#10 LAYOUT OVERLAP « Melodi ditulis: 4 birama di kunci nada lagu, di bagian A. Urungkan menghapusnya. » over the touchable « E3 Putar » (56 x 6 dp)
+#10 > touche 270 852
+#10 DOIGT rien
+#11 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1def51ccf8 | project=projet-1 no tuto
+#11 SON Son : 1 note du synthé.
+#11 > touche 990 936
+#11 DOIGT rien
+#12 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c6698f072e | project=projet-1 no tuto
+#12 SON Son : 1 note du synthé.
+#12 > touche 1429 183
+#12 DOIGT track_add «  Trek »
+#13 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 4249fa90ba | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 960 547
+#13 DOIGT track_add_chords « Akor (pad) »
+#14 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1ba4dce7a1 | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « Melodi ditulis: 4 birama di kunci nada lagu, di bagian A. Urungkan menghapusnya. » over the touchable « C5 Putar » (56 x 14 dp)
+#14 LAYOUT OVERLAP « Melodi ditulis: 4 birama di kunci nada lagu, di bagian A. Urungkan menghapusnya. » over the touchable « B4 Putar » (56 x 6 dp)
+#14 LAYOUT CONTRAST « Suara » 4.04:1 (needs 4.5:1, 14 sp)
+#14 > touche 204 729
+#14 DOIGT chord_mode « Akor »
+#15 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4cc7f8cda3 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 262 936
+#15 DOIGT rien
+#16 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 2c7b4becd1 | project=projet-1 no tuto
+#16 SON Son : 3 notes du synthé.
+#16 > touche 1532 183
+#16 DOIGT track_add «  Trek »
+#17 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 4249fa90ba | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 LAYOUT CONTRAST « Bass trap yang meluncur dari not ke not » 4.15:1 (needs 4.5:1, 12 sp)
+#17 > touche 960 943
+#17 DOIGT track_add_pluck « Pluck / perkusif »
+#18 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 22b67e8d3d | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 442 852
+#18 DOIGT rien
+#19 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ac501afc50 | project=projet-1 no tuto
+#19 SON Son : 3 notes du synthé.
+#19 > touche 60 193
+#19 DOIGT tab_Structure « Struktur »
+#20 ROUTE session/tab_Structure | MODE pro | EMPREINTE d6283cff02 | project=projet-1 no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT CONTRAST « Timeline » 2.73:1 (needs 3.0:1, 14 sp)
+#20 > touche 216 457
+#20 DOIGT add_part_0 « + A »
+#21 ROUTE session/tab_Structure | MODE pro | EMPREINTE c23229a0af | project=projet-1 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 445 457
+#21 DOIGT add_part_new_copy « + Bagian baru (salinan A) »
+#22 ROUTE session/tab_Structure | MODE pro | EMPREINTE 57ee313ed4 | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 560 457
+#22 DOIGT add_part_new_copy « + Bagian baru (salinan B) »
+#23 ROUTE session/tab_Structure | MODE pro | EMPREINTE e0ff41b00e | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 678 457
+#23 DOIGT add_part_new_copy « + Bagian baru (salinan C) »
+#24 ROUTE session/tab_Structure | MODE pro | EMPREINTE 2316084c37 | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 795 457
+#24 DOIGT add_part_new_copy « + Bagian baru (salinan D) »
+#25 ROUTE session/tab_Structure | MODE pro | EMPREINTE 934131b6d0 | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 327 538
+#25 DOIGT add_part_new_copy « + Bagian baru (salinan E) »
+#26 ROUTE session/tab_Structure | MODE pro | EMPREINTE 3abe21abd2 | project=projet-1 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 326 538
+#26 DOIGT add_part_new_copy « + Bagian baru (salinan F) »
+#27 ROUTE session/tab_Structure | MODE pro | EMPREINTE 7f7aa2b71a | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 328 538
+#27 DOIGT add_part_new_copy « + Bagian baru (salinan G) »
+#28 ROUTE session/tab_Structure | MODE pro | EMPREINTE f478d34cd7 | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 211 186
+#28 DOIGT structure_timeline « Timeline »
+#29 ROUTE timeline_grid/tab_Structure | MODE pro | EMPREINTE b63f43b55d | project=projet-1 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 176 547
+#29 DOIGT timeline_name_inst:0 « Synth »
+#30 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 0943878acf | project=projet-1 no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT OVERLAP « Suara dari: Synth » over the touchable « Tutup panel » (183 x 28 dp)
+#30 LAYOUT OVERLAP « Tutup » over the touchable « Tutup panel » (39 x 20 dp)
+#30 LAYOUT OVERLAP « Sentuh suara: ia menggantikan suara trek ini di seluruh lagu. » over the touchable « Tutup panel » (364 x 18 dp)
+#30 LAYOUT OVERLAP « Bass » over the touchable « Tutup panel » (37 x 24 dp)
+#30 LAYOUT OVERLAP « Bass bulat » over the touchable « Tutup panel » (71 x 17 dp)
+#30 LAYOUT OVERLAP « Saw · ditahan » over the touchable « Tutup panel » (80 x 16 dp)
+#30 LAYOUT OVERLAP « Sub bass » over the touchable « Tutup panel » (63 x 17 dp)
+#30 LAYOUT OVERLAP « Triangle · ditahan » over the touchable « Tutup panel » (103 x 16 dp)
+#30 LAYOUT OVERLAP « Bass reese » over the touchable « Tutup panel » (74 x 17 dp)
+#30 LAYOUT OVERLAP « Reese modern » over the touchable « Tutup panel » (97 x 17 dp)
+#30 LAYOUT OVERLAP « Saw · 5 suara · ditahan » over the touchable « Tutup panel » (133 x 16 dp)
+#30 LAYOUT OVERLAP « Bass wobble » over the touchable « Tutup panel » (86 x 17 dp)
+#30 LAYOUT OVERLAP « Bass yang bicara » over the touchable « Tutup panel » (115 x 17 dp)
+#30 LAYOUT OVERLAP « Bass growl » over the touchable « Tutup panel » (75 x 17 dp)
+#30 LAYOUT OVERLAP « Saw · 3 suara · ditahan » over the touchable « Tutup panel » (134 x 16 dp)
+#30 LAYOUT OVERLAP « Reese DnB » over the touchable « Tutup panel » (72 x 17 dp)
+#30 LAYOUT OVERLAP « Bass riddim » over the touchable « Tutup panel » (80 x 17 dp)
+#30 LAYOUT OVERLAP « Square · ditahan » over the touchable « Tutup panel » (97 x 16 dp)
+#30 LAYOUT OVERLAP « Bass neuro » over the touchable « Tutup panel » (76 x 17 dp)
+#30 LAYOUT OVERLAP « Sub murni » over the touchable « Tutup panel » (69 x 17 dp)
+#30 LAYOUT OVERLAP « Bass rolling » over the touchable « Tutup panel » (80 x 17 dp)
+#30 LAYOUT OVERLAP « Bass pluck » over the touchable « Tutup panel » (74 x 17 dp)
+#30 LAYOUT OVERLAP « Saw · pendek » over the touchable « Tutup panel » (80 x 16 dp)
+#30 LAYOUT OVERLAP « 808 synth » over the touchable « Tutup panel » (68 x 17 dp)
+#30 LAYOUT OVERLAP « Donk » over the touchable « Tutup panel » (35 x 17 dp)
+#30 LAYOUT OVERLAP « Triangle · pendek » over the touchable « Tutup panel » (103 x 16 dp)
+#30 LAYOUT OVERLAP « Sub hangat » over the touchable « Tutup panel » (77 x 17 dp)
+#30 LAYOUT OVERLAP « Acak » over the touchable « Tutup panel » (35 x 20 dp)
+#30 LAYOUT OVERLAP « Simpan suara ini » over the touchable « Tutup panel » (115 x 20 dp)
+#30 LAYOUT CONTRAST « Tutup » 4.22:1 (needs 4.5:1, 14 sp)
+#30 > retour
+#30 RETOUR
+#31 ROUTE timeline_grid/tab_Structure | MODE pro | EMPREINTE b63f43b55d | project=projet-1 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 60 541
+#31 DOIGT tab_Plus « Lainnya »
+#32 ROUTE plus/tab_Plus | MODE pro | EMPREINTE f342255e29 | project=projet-1 no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 60 367
+#32 DOIGT tab_Mix « Mix »
+#33 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d8e4dd63b2 | project=projet-1 no tuto
+#33 SON Son : rien ne joue.
+#33 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#33 LAYOUT CONTRAST « +0,0 » 4.15:1 (needs 4.5:1, 12 sp)
+#33 LAYOUT CONTRAST « +0,0 » 4.22:1 (needs 4.5:1, 12 sp)
+#33 LAYOUT CONTRAST « Volume: — » 4.09:1 (needs 4.5:1, 14 sp)
+#33 LAYOUT CONTRAST « 0,0 dB » 4.15:1 (needs 4.5:1, 14 sp)
+#33 LAYOUT CONTRAST « Detail » 4.29:1 (needs 4.5:1, 13 sp)
+#33 > touche 1214 372
+#33 DOIGT automation_add «  Otomasi pengaturan »
+#34 ROUTE dialogue:automation_picker | MODE pro | EMPREINTE 9a33e1a0e5 | project=projet-1 no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « Apa yang mau kamu gerakkan? » 1.32:1 (needs 3.0:1, 24 sp)
+#34 LAYOUT CONTRAST « Pluck » 3.36:1 (needs 4.5:1, 14 sp)
+#34 LAYOUT CONTRAST « 2. Yang bergerak di “Synth”: » 1.28:1 (needs 4.5:1, 14 sp)
+#34 LAYOUT CONTRAST « Filter (sweep) » 1.26:1 (needs 4.5:1, 16 sp)
+#34 LAYOUT CONTRAST « Volume » 2.33:1 (needs 4.5:1, 16 sp)
+#34 LAYOUT CONTRAST « Lebih keras atau lebih pelan: fade, masuk, potongan. » 2.38:1 (needs 4.5:1, 13 sp)
+#34 LAYOUT CONTRAST « Send reverb » 2.41:1 (needs 4.5:1, 16 sp)
+#34 LAYOUT CONTRAST « Reverb lebih banyak atau sedikit: ruang, kesan jauh. » 2.41:1 (needs 4.5:1, 13 sp)
+#34 LAYOUT CONTRAST « Echo lebih banyak atau sedikit: pengulangan sesuai irama. » 1.47:1 (needs 4.5:1, 13 sp)
+#34 > touche 960 582
+#34 DOIGT pick_filter_2 « Filter (sweep) »
+#35 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 2427c58b67 | project=projet-1 no tuto
+#35 SON Son : rien ne joue.
+#35 LAYOUT CONTRAST « 1 » 4.16:1 (needs 4.5:1, 12 sp)
+#35 LAYOUT CONTRAST « Kosongkan » 4.22:1 (needs 4.5:1, 14 sp)
+#35 > touche 1635 534
+#35 DOIGT auto_len_part_0 « Sepanjang bagian · 8 birama »
+#36 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE b6e0200687 | project=projet-1 no tuto
+#36 SON Son : rien ne joue.
+#36 > glisse 1158 1000 1855 830
+#36 DOIGT rien
+#37 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE bc2a168c7f | project=projet-1 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 1292 651
+#37 DOIGT auto_tool_line_0 « Garis »
+#38 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 3fea5cab74 | project=projet-1 no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 1153 985
+#38 DOIGT rien
+#39 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 3fea5cab74 | project=projet-1 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 1860 820
+#39 DOIGT rien
+#40 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 3fea5cab74 | project=projet-1 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 1718 42
+#40 DOIGT top_play « Putar bagian ini »
+#41 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 073de33f5e | project=projet-1 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > glisse 1600 390 1600 1000
+#41 DOIGT rien
+#42 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e45ba8500a | project=projet-1 no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 > touche 1800 222
+#42 DOIGT automation_record « Rekam »
+#43 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE c7569c02b1 | project=projet-1 no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 > glisse 564 482 564 620
+#43 DOIGT volume_5 « Volume Melodi »
+#44 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 3b66873b6e | project=projet-1 no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 LAYOUT CONTRAST « -18,4 » 4.16:1 (needs 4.5:1, 12 sp)
+#44 LAYOUT CONTRAST « Kosongkan » 4.15:1 (needs 4.5:1, 14 sp)
+#44 LAYOUT CONTRAST « Haluskan » 4.29:1 (needs 4.5:1, 14 sp)
+#44 > touche 1204 636
+#44 DOIGT auto_show_0 «  Lihat pengaturan »
+#45 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE c0f13efe36 | project=projet-1 no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 LAYOUT CONTRAST « Efek · Synth » 1.32:1 (needs 3.0:1, 24 sp)
+#45 LAYOUT CONTRAST « Main di: » 3.45:1 (needs 4.5:1, 13 sp)
+#45 LAYOUT CONTRAST « Semua » 3.97:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « A » 2.25:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « B » 1.36:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « C » 3.54:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « Resonance » 1.22:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « Jenis » 1.20:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « Campuran » 4.42:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « 100% » 1.55:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « Efek bisa main di bagian tertentu saja: sentuh hurufnya. » 1.28:1 (needs 4.5:1, 13 sp)
+#45 LAYOUT CONTRAST «   Tambah efek » 3.49:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « Tutup » 3.21:1 (needs 4.5:1, 14 sp)
+#45 > glisse 715 513 1100 513
+#45 DOIGT fxp_2_0_1 « Resonance »
+#46 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE 27328b0940 | project=projet-1 no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 LAYOUT CONTRAST « ? » 4.38:1 (needs 4.5:1, 12 sp)
+#46 LAYOUT CONTRAST « 100% » 1.40:1 (needs 4.5:1, 14 sp)
+#46 > glisse 1088 513 1300 513
+#46 DOIGT fxp_2_0_1 « Resonance »
+#47 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE 6f8d69b034 | project=projet-1 no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 1340 1128
+#47 DOIGT fx_close « Tutup »
+#48 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 9697366557 | project=projet-1 no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 LAYOUT CONTRAST « Haluskan » 4.22:1 (needs 4.5:1, 14 sp)
+#48 > touche 1800 222
+#48 DOIGT automation_record « Rekam »
+#49 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 50d99aa00a | project=projet-1 no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 LAYOUT CONTRAST « Rekam » 4.19:1 (needs 4.5:1, 14 sp)
+#49 > touche 465 751
+#49 DOIGT rien
+#50 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE eeeb6c5cce | project=projet-1 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 > touche 444 308
+#50 DOIGT strip_more_2 « Synth »
+#51 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 9a1f8f52b2 | project=projet-1 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 LAYOUT OVERLAP « Synth » over the touchable « Tutup panel » (63 x 28 dp)
+#51 LAYOUT OVERLAP « Senyap » over the touchable « Tutup panel » (51 x 20 dp)
+#51 LAYOUT OVERLAP « Solo » over the touchable « Tutup panel » (31 x 20 dp)
+#51 LAYOUT OVERLAP « Volume » over the touchable « Tutup panel » (57 x 24 dp)
+#51 LAYOUT OVERLAP « +0,0 dB » over the touchable « Tutup panel » (54 x 17 dp)
+#51 LAYOUT OVERLAP « Pan » over the touchable « Tutup panel » (28 x 24 dp)
+#51 LAYOUT OVERLAP « ? » over the touchable « Tutup panel » (7 x 15 dp)
+#51 LAYOUT OVERLAP « Tengah » over the touchable « Tutup panel » (51 x 17 dp)
+#51 LAYOUT OVERLAP «  Yang bergerak (2) » over the touchable « Tutup panel » (71 x 20 dp)
+#51 LAYOUT OVERLAP «  Kurva » over the touchable « Tutup panel » (43 x 20 dp)
+#51 LAYOUT OVERLAP « Efek » over the touchable « Tutup panel » (30 x 20 dp)
+#51 LAYOUT OVERLAP « Efek terpasang: 1 dari 8 » over the touchable « Tutup panel » (159 x 20 dp)
+#51 LAYOUT OVERLAP « 1. Filter » over the touchable « Tutup panel » (49 x 20 dp)
+#51 LAYOUT OVERLAP « Main di: » over the touchable « Tutup panel » (48 x 18 dp)
+#51 LAYOUT OVERLAP « Semua » over the touchable « Tutup panel » (47 x 20 dp)
+#51 LAYOUT OVERLAP « A » over the touchable « Tutup panel » (10 x 20 dp)
+#51 LAYOUT OVERLAP « B » over the touchable « Tutup panel » (9 x 20 dp)
+#51 LAYOUT OVERLAP « C » over the touchable « Tutup panel » (10 x 20 dp)
+#51 LAYOUT OVERLAP « D » over the touchable « Tutup panel » (10 x 20 dp)
+#51 LAYOUT OVERLAP « E » over the touchable « Tutup panel » (9 x 20 dp)
+#51 LAYOUT OVERLAP « F » over the touchable « Tutup panel » (8 x 20 dp)
+#51 LAYOUT OVERLAP « G » over the touchable « Tutup panel » (11 x 20 dp)
+#51 LAYOUT OVERLAP « H » over the touchable « Tutup panel » (11 x 20 dp)
+#51 LAYOUT OVERLAP « Efek bisa main di bagian tertentu saja: sentuh hurufnya. » over the touchable « Tutup panel » (335 x 18 dp)
+#51 LAYOUT OVERLAP « Gaya: » over the touchable « Tutup panel » (35 x 18 dp)
+#51 LAYOUT OVERLAP « Acid » over the touchable « Tutup panel » (31 x 20 dp)
+#51 LAYOUT OVERLAP « Techno » over the touchable « Tutup panel » (51 x 20 dp)
+#51 LAYOUT OVERLAP « DnB » over the touchable « Tutup panel » (28 x 20 dp)
+#51 LAYOUT OVERLAP « Dubstep » over the touchable « Tutup panel » (57 x 20 dp)
+#51 LAYOUT OVERLAP « House » over the touchable « Tutup panel » (44 x 20 dp)
+#51 LAYOUT OVERLAP « Lo-fi » over the touchable « Tutup panel » (33 x 20 dp)
+#51 LAYOUT CONTRAST « +0,0 dB » 4.22:1 (needs 4.5:1, 14 sp)
+#51 LAYOUT CONTRAST « Tengah » 4.22:1 (needs 4.5:1, 14 sp)
+#51 LAYOUT CONTRAST « Efek terpasang: 1 dari 8 » 4.22:1 (needs 4.5:1, 14 sp)
+#51 > touche 729 559
+#51 DOIGT strip_moves_2 «  Yang bergerak (2) »
+#52 ROUTE dialogue:what_plays | MODE pro | EMPREINTE fb0bfaa78b | project=projet-1 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 LAYOUT CONTRAST « Yang bergerak di Synth » 1.32:1 (needs 3.0:1, 24 sp)
+#52 LAYOUT CONTRAST « Semua yang memengaruhi suara: efek, send, kurva yang bergerak. “Edit” membawamu ke tempat pengaturannya. » 1.55:1 (needs 4.5:1, 13 sp)
+#52 LAYOUT CONTRAST « F » 2.30:1 (needs 4.5:1, 14 sp)
+#52 LAYOUT CONTRAST « Synth » 3.06:1 (needs 4.5:1, 16 sp)
+#52 LAYOUT CONTRAST « Bergerak: Filter Cutoff » 1.22:1 (needs 4.5:1, 16 sp)
+#52 LAYOUT CONTRAST « Bergerak: Filter Resonance » 2.34:1 (needs 4.5:1, 16 sp)
+#52 LAYOUT CONTRAST « Filter » 3.02:1 (needs 4.5:1, 16 sp)
+#52 LAYOUT CONTRAST « Efek pada suara, sesuai urutan rantai. » 4.42:1 (needs 4.5:1, 13 sp)
+#52 LAYOUT CONTRAST « Edit » 1.69:1 (needs 4.5:1, 14 sp)
+#52 > touche 1326 733
+#52 DOIGT act_lane_2_go « Edit »
+#53 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5b64dd67b5 | project=projet-1 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > touche 1810 1014
+#53 DOIGT notice_close « Oke, paham »
+#54 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 6ba820c286 | project=projet-1 no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > touche 1623 633
+#54 DOIGT auto_len_part_2 « Sepanjang bagian · 8 birama »
+#55 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 0be24abc9e | project=projet-1 no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 > glisse 1600 420 1600 1040
+#55 DOIGT rien
+#56 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE eda817b2ac | project=projet-1 no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 LAYOUT CONTRAST « Haluskan » 4.43:1 (needs 4.5:1, 14 sp)
+#56 > glisse 1600 190 1600 1040
+#56 DOIGT rien (texte « Lebih keras atau lebih pelan: fade, masu »)
+#57 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE fd8b52566c | project=projet-1 no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 LAYOUT CONTRAST « Kosongkan » 4.36:1 (needs 4.5:1, 14 sp)
+#57 > glisse 1600 200 1600 1040
+#57 DOIGT rien
+#58 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 15627cd02f | project=projet-1 no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 > touche 1800 222
+#58 DOIGT automation_record « Rekam »
+#59 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 406460c704 | project=projet-1 no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 > touche 1192 591
+#59 DOIGT auto_show_0 «  Lihat pengaturan »
+#60 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE fe58b4ff77 | project=projet-1 no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 LAYOUT CONTRAST « Low-pass » 1.85:1 (needs 4.5:1, 14 sp)
+#60 LAYOUT CONTRAST « Ambience » 1.52:1 (needs 4.5:1, 14 sp)
+#60 LAYOUT CONTRAST « Gaya: » 3.67:1 (needs 4.5:1, 13 sp)
+#60 LAYOUT CONTRAST « Acid » 3.67:1 (needs 4.5:1, 14 sp)
+#60 LAYOUT CONTRAST « Techno » 3.67:1 (needs 4.5:1, 14 sp)
+#60 LAYOUT CONTRAST « DnB » 3.67:1 (needs 4.5:1, 14 sp)
+#60 LAYOUT CONTRAST « Lo-fi » 2.51:1 (needs 4.5:1, 14 sp)
+#60 > glisse 735 513 950 513
+#60 DOIGT fxp_2_0_1 « Resonance »
+#61 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE b9318f8db3 | project=projet-1 no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 LAYOUT CONTRAST « Low-pass » 1.71:1 (needs 4.5:1, 14 sp)
+#61 > glisse 938 513 1200 513
+#61 DOIGT fxp_2_0_1 « Resonance »
+#62 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE 7bc2b96f5f | project=projet-1 no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 > glisse 1188 513 1360 513
+#62 DOIGT fxp_2_0_1 « Resonance »
+#63 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE 03815ac3e7 | project=projet-1 no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 > touche 1340 1128
+#63 DOIGT fx_close « Tutup »
+#64 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 75ac6daccf | project=projet-1 no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 > touche 1800 222
+#64 DOIGT automation_record « Rekam »
+#65 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d8003e2507 | project=projet-1 no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 LAYOUT CONTRAST « Rekam » 4.14:1 (needs 4.5:1, 14 sp)
+#65 > touche 1535 372
+#65 DOIGT automation_overview «  Yang sedang main »
+#66 ROUTE dialogue:what_plays | MODE pro | EMPREINTE 8599b8f0ac | project=projet-1 no tuto
+#66 SON Son : la musique du projet joue en boucle.
+#66 LAYOUT CONTRAST « Yang sedang main » 1.32:1 (needs 3.0:1, 24 sp)
+#66 LAYOUT CONTRAST « 2. B : Drum, Acid 303, Synth, Melodi, Bass, Akor, Pluck » 4.32:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « 5. E : Drum, Acid 303, Synth, Melodi, Bass, Akor, Pluck » 1.57:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « 7. G : Drum, Acid 303, Synth, Melodi, Bass, Akor, Pluck » 3.43:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « 8. H : Drum, Acid 303, Synth, Melodi, Bass, Akor, Pluck » 3.48:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « B » 4.42:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « C » 2.41:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « H » 1.71:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « Synth » 4.42:1 (needs 4.5:1, 16 sp)
+#66 LAYOUT CONTRAST « Membuka (cerah) atau menutup (redam) suara: sweep filter. Di tiap putaran loop. Naik dari 16 % ke 97 %. » 4.40:1 (needs 4.5:1, 13 sp)
+#66 LAYOUT CONTRAST « Filter » 1.71:1 (needs 4.5:1, 16 sp)
+#66 LAYOUT CONTRAST « Melodi » 3.62:1 (needs 4.5:1, 16 sp)
+#66 > glisse 900 1000 900 500
+#66 DOIGT rien
+#67 ROUTE dialogue:what_plays | MODE pro | EMPREINTE 44d1c2c4e9 | project=projet-1 no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 LAYOUT CONTRAST « 5. E : Drum, Acid 303, Synth, Melodi, Bass, Akor, Pluck » 3.24:1 (needs 4.5:1, 14 sp)
+#67 LAYOUT CONTRAST « 6. F : Drum, Acid 303, Synth, Melodi, Bass, Akor, Pluck » 1.53:1 (needs 4.5:1, 14 sp)
+#67 LAYOUT CONTRAST « 8. H : Drum, Acid 303, Synth, Melodi, Bass, Akor, Pluck » 1.62:1 (needs 4.5:1, 14 sp)
+#67 LAYOUT CONTRAST « A » 1.22:1 (needs 4.5:1, 14 sp)
+#67 LAYOUT CONTRAST « B » 1.20:1 (needs 4.5:1, 14 sp)
+#67 LAYOUT CONTRAST « C » 3.74:1 (needs 4.5:1, 14 sp)
+#67 LAYOUT CONTRAST « D » 3.71:1 (needs 4.5:1, 14 sp)
+#67 LAYOUT CONTRAST « Synth » 1.23:1 (needs 4.5:1, 16 sp)
+#67 LAYOUT CONTRAST « Bergerak: Filter Cutoff » 4.35:1 (needs 4.5:1, 16 sp)
+#67 LAYOUT CONTRAST « Edit » 1.73:1 (needs 4.5:1, 14 sp)
+#67 LAYOUT CONTRAST « Filter » 3.49:1 (needs 4.5:1, 16 sp)
+#67 LAYOUT CONTRAST « Lebih keras atau lebih pelan: fade, masuk, potongan. Sepanjang seluruh lagu. Kurva kosong: belum ada yang bergerak. » 3.30:1 (needs 4.5:1, 13 sp)
+#67 > touche 1340 1128
+#67 DOIGT what_plays_close « Tutup »
+#68 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 8d54573b33 | project=projet-1 no tuto
+#68 SON Son : la musique du projet joue en boucle.
+#68 > glisse 700 900 700 250
+#68 DOIGT rien
+#69 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE df5ba57776 | project=projet-1 no tuto
+#69 SON Son : la musique du projet joue en boucle.
+#69 > glisse 1600 1000 1600 160
+#69 DOIGT rien (texte « Garis: sentuh awal lalu akhir (atau gese »)
+#70 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 9969cfafef | project=projet-1 no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 LAYOUT OVERLAP « Garis: sentuh awal lalu akhir (atau geser dari satu ke yang lain); garis lurus menghubungkannya. » over the touchable « Loop bagian ini, bukan putar lagunya akt » (11 x 4 dp)
+#70 > touche 987 541
+#70 DOIGT console_more_right « Lihat trek lainnya »
+#71 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 30f693c978 | project=projet-1 no tuto
+#71 SON Son : la musique du projet joue en boucle.
+#71 > glisse 1600 1010 1600 160
+#71 DOIGT rien
+#72 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 51d916690e | project=projet-1 no tuto
+#72 SON Son : la musique du projet joue en boucle.
+#72 > glisse 1750 1000 1750 150
+#72 DOIGT rien
+#73 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 745812b814 | project=projet-1 no tuto
+#73 SON Son : la musique du projet joue en boucle.
+#73 LAYOUT CONTRAST « Volume −14,2 LUFS · seperti musik streaming (−14) » 4.09:1 (needs 4.5:1, 14 sp)
+#73 LAYOUT CONTRAST « Detail » 4.28:1 (needs 4.5:1, 13 sp)
+#73 > glisse 1709 723 1620 723
+#73 DOIGT master_gain « Volume master »
+#74 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE ca0fd45b1a | project=projet-1 no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 LAYOUT CONTRAST « Volume −15,1 LUFS · seperti musik streaming (−14) » 4.09:1 (needs 4.5:1, 14 sp)
+#74 LAYOUT CONTRAST « −2,5 dB » 4.15:1 (needs 4.5:1, 14 sp)
+#74 > glisse 1650 850 1650 160
+#74 DOIGT rien
+#75 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 993ae39311 | project=projet-1 no tuto
+#75 SON Son : la musique du projet joue en boucle.
+#75 LAYOUT CONTRAST « Reverb » 4.15:1 (needs 4.5:1, 14 sp)
+#75 LAYOUT CONTRAST « 60% » 4.22:1 (needs 4.5:1, 14 sp)
+#75 LAYOUT CONTRAST « 50% » 4.22:1 (needs 4.5:1, 14 sp)
+#75 LAYOUT CONTRAST « 100% » 4.34:1 (needs 4.5:1, 14 sp)
+#75 > glisse 1288 1013 1370 1013
+#75 DOIGT bus_0_0 « Ukuran »
+#76 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 4bdb9ab5e3 | project=projet-1 no tuto
+#76 SON Son : la musique du projet joue en boucle.
+#76 LAYOUT CONTRAST « 81% » 4.22:1 (needs 4.5:1, 14 sp)
+#76 > glisse 1650 866 1650 200
+#76 DOIGT rien (texte « Dipakai bersama semua channel: atur sebe »)
+#77 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE bb39937c0d | project=projet-1 no tuto
+#77 SON Son : la musique du projet joue en boucle.
+#77 LAYOUT CONTRAST « 20 ms » 4.34:1 (needs 4.5:1, 14 sp)
+#77 > glisse 1185 623 1290 623
+#77 DOIGT bus_1_0 « Waktu »
+#78 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE dc38290fde | project=projet-1 no tuto
+#78 SON Son : la musique du projet joue en boucle.
+#78 > touche 1875 42
+#78 DOIGT top_share
+#78 DIALOGUE 0.5 s
+#79 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 895808528c | project=projet-1 no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 LAYOUT OVERLAP « Siap dibagikan? » over the touchable « Tutup panel » (168 x 28 dp)
+#79 LAYOUT OVERLAP « ↓ Lanjut di bawah » over the touchable « Tutup panel » (104 x 17 dp)
+#79 LAYOUT OVERLAP « Nama » over the touchable « Tutup panel » (36 x 18 dp)
+#79 LAYOUT OVERLAP « 2:08 » over the touchable « Tutup panel » (48 x 27 dp)
+#79 LAYOUT OVERLAP « 8 bagian » over the touchable « Tutup panel » (57 x 20 dp)
+#79 LAYOUT OVERLAP « Volume: −14,1, seperti musik streaming (−14 LUFS, level Spotify dan YouTube) » over the touchable « Tutup panel » (469 x 18 dp)
+#79 LAYOUT OVERLAP « Yang terdengar sejauh ini: volume file bisa berbeda. » over the touchable « Tutup panel » (316 x 18 dp)
+#79 LAYOUT OVERLAP « detail » over the touchable « Tutup panel » (28 x 9 dp)
+#79 LAYOUT OVERLAP «  Stop » over the touchable « Tutup panel » (35 x 20 dp)
+#79 LAYOUT OVERLAP « Ganti nama lagu juga » over the touchable « Tutup panel » (139 x 20 dp)
+#79 LAYOUT OVERLAP « Target loudness » over the touchable « Tutup panel » (106 x 20 dp)
+#79 LAYOUT OVERLAP « Streaming » over the touchable « Tutup panel » (70 x 20 dp)
+#79 LAYOUT OVERLAP « Klub » over the touchable « Tutup panel » (32 x 20 dp)
+#79 LAYOUT OVERLAP « Otomatis (gaya) » over the touchable « Tutup panel » (109 x 20 dp)
+#79 LAYOUT OVERLAP « Mati » over the touchable « Tutup panel » (30 x 20 dp)
+#79 LAYOUT OVERLAP « Semua siap: tidak ada solo yang tertinggal, tidak ada trek yang di-mute. » over the touchable « Tutup panel » (476 x 20 dp)
+#79 LAYOUT OVERLAP «   Video untuk medsos · 30 dtk » over the touchable « Tutup panel » (38 x 20 dp)
+#79 LAYOUT OVERLAP « File lain » over the touchable « Tutup panel » (52 x 20 dp)
+#79 LAYOUT OVERLAP « M4A · untuk berbagi » over the touchable « Tutup panel » (139 x 20 dp)
+#79 LAYOUT OVERLAP « WAV · kualitas maks » over the touchable « Tutup panel » (139 x 20 dp)
+#79 LAYOUT OVERLAP «   Bagikan » over the touchable « Tutup panel » (71 x 24 dp)
+#79 LAYOUT OVERLAP « File-ku » over the touchable « Tutup panel » (47 x 20 dp)
+#79 LAYOUT OVERLAP « Temukan dan bagikan: M4A, WAV, video, .zip » over the touchable « Tutup panel » (273 x 18 dp)
+#79 LAYOUT CONTRAST « detail » 4.22:1 (needs 4.5:1, 12 sp)
+#79 > touche 960 1056
+#79 DOIGT share_go «   Bagikan »
+#79 DIALOGUE 0.5 s
+#80 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 1c6c8dd183 | project=projet-1 no tuto
+#80 SON Son : la musique du projet joue en boucle ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#80 LAYOUT CONTRAST « Batal » 1.33:1 (needs 4.5:1, 14 sp)
+#80 > touche 1281 709
+#80 DOIGT share_cancel « Batal »
+#80 DIALOGUE 0.2 s
+#81 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e0fafa1fcd | project=projet-1 no tuto
+#81 SON Son : la musique du projet joue en boucle.
+#81 > touche 1465 1008
+#81 DOIGT export « Buat berkas lagu »
+#82 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d7ac61a591 | project=projet-1 no tuto
+#82 SON Son : la musique du projet joue en boucle ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#82 > attends 5
+#83 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f0e6aa77a5 | project=projet-1 no tuto
+#83 SON Son : la musique du projet joue en boucle ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#83 > attends 4
+#84 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE fd2fcf6f7a | project=projet-1 no tuto
+#84 SON Son : la musique du projet joue en boucle.
+#84 > touche 365 987
+#84 DOIGT automation_entry_open « Lihat kurva »
+#85 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE dae899221b | project=projet-1 no tuto
+#85 SON Son : la musique du projet joue en boucle.
+#85 > glisse 1573 387 1573 1060
+#85 DOIGT rien (texte « Satu pengaturan efek. »)
+#86 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE b7891e96f8 | project=projet-1 no tuto
+#86 SON Son : la musique du projet joue en boucle.
+#86 LAYOUT OVERLAP « Kosongkan » over the touchable « Loop bagian ini, bukan putar lagunya akt » (40 x 4 dp)
+#86 > glisse 1573 229 1573 1050
+#86 DOIGT rien (texte « Lebih keras atau lebih pelan: fade, masu »)
+#87 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 7ee4ff7353 | project=projet-1 no tuto
+#87 SON Son : la musique du projet joue en boucle.
+#87 > glisse 1573 394 1573 1050
+#87 DOIGT rien
+#88 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 6e2569ef4c | project=projet-1 no tuto
+#88 SON Son : la musique du projet joue en boucle.
+#88 > touche 1800 222
+#88 DOIGT automation_record « Rekam »
+#89 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 641c03ebcd | project=projet-1 no tuto
+#89 SON Son : la musique du projet joue en boucle.
+#89 > glisse 684 482 684 600
+#89 DOIGT volume_6 « Volume Bass »
+#90 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e6998d71f3 | project=projet-1 no tuto
+#90 SON Son : la musique du projet joue en boucle.
+#90 LAYOUT CONTRAST « -14,2 » 4.16:1 (needs 4.5:1, 12 sp)
+#90 LAYOUT CONTRAST « ? » 4.31:1 (needs 4.5:1, 12 sp)
+#90 LAYOUT CONTRAST « Kosongkan » 4.09:1 (needs 4.5:1, 14 sp)
+#90 > touche 1803 42
+#90 DOIGT top_song « Putar lagu »
+#91 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f8ff06bd4e | project=projet-1 no tuto
+#91 SON Son : le morceau joue (partie « A »).
+#91 > glisse 684 600 684 482
+#91 DOIGT volume_6 « Volume Bass »
+#92 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 70f1f67c04 | project=projet-1 no tuto
+#92 SON Son : le morceau joue (partie « A »).
+#92 > touche 1800 222
+#92 DOIGT automation_record « Rekam »
+#93 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 2430069d40 | project=projet-1 no tuto
+#93 SON Son : le morceau joue (partie « A »).
+#93 > fin
+#93 BENCH-VERDICT ok where=seat.fin
+#93 FIN : fin

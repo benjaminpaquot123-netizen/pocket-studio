@@ -1,0 +1,55 @@
+Écran 51 (616x1371)
+icône (dossier ouvert) ✓ « Gabber » @ 189,42
+bouton « 专业 » @ 411,42
+bouton ● @ 488,42
+bouton ■ « 这个段落 » @ 565,42
+icône (flèches en boucle) « 渐强段 2 循环中 3/4 » @ 329,144
+bouton « 175  BPM » @ 114,144
+bouton (flèches en boucle) [état « 关 »] @ 490,144
+bouton « ? » @ 571,144
+texte « 录音 » @ 284,252
+icône ↶ @ 550,252
+bouton ■ «  停止 » @ 509,341
+texte « 渐强段 2 · 第 3/4 小节 » @ 223,342
+texte « 你的录音：3 个音符 » @ 196,423
+bouton » [sélectionné] @ 340,502
+bouton (flèches en boucle) @ 412,502
+icône (courbe) [sélectionné] @ 487,502
+icône ⇕ [coupé] @ 539,502
+onglet « 时间线 » [sélectionné] @ 92,502
+onglet « 段落 » @ 234,502
+icône (quatre coins) @ 580,502
+texte « 段落 » @ 49,563
+texte « 小节 » @ 43,604
+dessin @ 395,581
+texte « 鼓 » @ 46,650
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 56,694
+bouton (casque) [état « 关 »] @ 125,694
+bouton (courbe) « 音量 » @ 87,751
+texte « Stab » @ 70,824
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 56,867
+bouton (casque) [état « 关 »] @ 125,867
+bouton (courbe) « 滤波器 截止 » @ 87,925
+texte « Lead » @ 73,998
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 56,1041
+bouton (casque) [état « 关 »] @ 125,1041
+bouton (courbe) « 音量 » [coupé] @ 87,1066
+dessin « 时间线：49 个段落 · 10 个不同部分，6 条音轨 » [coupé] @ 395,850
+icône (loupe +) @ 562,877
+icône (loupe −) @ 562,949
+icône (flèches vers les coins) @ 562,1021
+texte « 175 速度 » @ 451,1134
+icône ↶ « 撤销 » [désactivé] @ 152,1134
+icône ↷ « 重做 » [désactivé] @ 249,1134
+bouton ■ « 歌曲 » @ 347,1135
+icône (trois points reliés) « 分享 » @ 554,1134
+icône (dossier ouvert) « 歌曲 » @ 48,1134
+onglet (ligne brisée et points) « 结构 » [sélectionné] @ 56,1251
+onglet (touches de piano) « 音色 » @ 181,1251
+onglet (curseurs) « 混音 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 331,1341
+texte « ✎  记一笔 » @ 459,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 144,1341

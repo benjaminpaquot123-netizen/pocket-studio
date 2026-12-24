@@ -1,0 +1,16 @@
+Écran 5 (616x1371)
+texte « 新歌曲 » @ 344,52
+icône ← @ 54,52
+image ♪ @ 0,0
+texte « 空歌曲风格：无风格 ▾ » [coupé] @ 242,107
+bouton « 其他开始方式 所有风格 · 起步节奏 · Demo · Remix · 导入歌曲 » ⌃ @ 308,213
+titre « 从风格开始 » @ 132,350
+texte « 一键生成一首完整的歌，根据风格长 2 到 6 分钟，马上就能听。 » @ 308,445
+bouton (éclair) « Techno 10 种风格 » ⌄ [état « 已关闭 »] @ 308,557
+bouton (disque) « House 9 种风格 » ⌄ [état « 已关闭 »] @ 308,656
+bouton (enceinte) « Bass music 7 种风格 » ⌄ [état « 已关闭 »] @ 308,755
+bouton (micro) « Hip-hop 7 种风格 » ⌄ [état « 已关闭 »] @ 308,854
+bouton ♪ « 其他 4 种风格 » ⌄ [état « 已关闭 »] @ 308,953
+bouton (barres de son) « 起步节奏 一个节奏和一条 Acid 线条，随时可以开跑。 » → @ 308,1112
+titre « 听一首 DEMO » [coupé] @ 160,1254
+bouton « ↓ 下面还有 » @ 448,1305

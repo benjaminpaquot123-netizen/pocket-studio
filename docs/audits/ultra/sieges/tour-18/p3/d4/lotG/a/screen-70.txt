@@ -1,0 +1,90 @@
+Écran 70 (1920x1200)
+icône (dossier ouvert) ✓ « İlk ritmim » @ 651,42
+bouton « Pro » @ 1331,42
+bouton « A » ▾ @ 1409,42
+icône ↶ @ 1485,42
+icône ↷ [désactivé] @ 1557,42
+icône ● @ 1629,42
+bouton ▶ « bu bölüm » @ 1710,42
+bouton ▶ « şarkı » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 83,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Yapı » @ 60,216
+onglet (touches de piano) « Sesler » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,408
+onglet (neuf points) « Live » @ 60,504
+onglet ⋮ « Diğer » @ 60,600
+onglet « Davul 16 pad » @ 200,201
+onglet « Acid 303 Asit döngü » @ 372,201
+onglet « Vokal Mikrofon » @ 558,201
+onglet « Remix Ayrıştır » @ 723,201
+bouton « Kare lead Yumuşak kare » ⋮ @ 934,201
+icône ♪ « Ses » @ 1128,202
+bouton « Efektler » @ 1283,202
+bouton + «  Kanal » @ 1474,202
+bouton (dents de scie) « Testere » @ 246,276
+bouton (créneaux) « Kare » [sélectionné] @ 415,276
+bouton (zigzag) « Üçgen » @ 577,276
+dessin @ 436,344
+texte « Cutoff » @ 197,344
+texte « 569 Hz » @ 666,345
+dessin @ 1020,344
+texte « Rezonans » @ 805,344
+texte « %20 » @ 1268,345
+dessin @ 1604,344
+texte « Filtre zarfı » @ 1391,344
+texte « %40 » @ 1852,345
+curseur [état « 569 Hz », à 49 %, poignée @ 431,413] @ 436,413
+curseur [état « %20 », à 20 %, poignée @ 855,413] @ 1020,413
+curseur [état « %40 », à 40 %, poignée @ 1549,413] @ 1604,413
+dessin @ 436,481
+texte « Atak » @ 185,481
+texte « 2 ms » @ 683,482
+dessin @ 1020,481
+texte « Release » @ 792,481
+texte « 196 ms » @ 1249,482
+dessin @ 1604,481
+texte « Kalınlık (detune) » @ 1431,481
+texte « %52 » @ 1852,482
+curseur [état « 2 ms », à 5 %, poignée @ 189,550] @ 436,550
+curseur [état « 196 ms », à 62 %, poignée @ 1085,550] @ 1020,550
+curseur [état « %52 », à 52 %, poignée @ 1614,550] @ 1604,550
+dessin @ 436,618
+texte « Sub bas » @ 210,618
+texte « %0 » @ 693,619
+dessin @ 1020,620
+texte « Unison (supersaw) » @ 866,620
+bouton « ? » @ 1014,620
+texte « 1 ses » @ 1263,621
+dessin @ 1604,618
+texte « Unison yayılımı » @ 1425,618
+texte « %30 » @ 1852,619
+curseur [état « %0 », à 0 %, poignée @ 162,687] @ 436,687
+curseur [état « 1 ses », à 0 %, poignée @ 746,691] @ 1020,691
+curseur [état « %30 », à 30 %, poignée @ 1494,687] @ 1604,687
+dessin @ 436,759
+texte « Seviye » @ 200,759
+texte « %60 » @ 684,760
+curseur [état « %60 », à 60 %, poignée @ 490,828] @ 436,828
+image (touches de piano) @ 142,936
+dessin @ 1020,897
+texte «   Klavye » @ 225,936
+icône − @ 1610,936
+icône + @ 1788,936
+texte « Oktav 3 » @ 1699,936
+icône ⌄ @ 1860,936
+bouton « Do 1 » @ 250,1044
+bouton « Re 2 » @ 469,1044
+bouton « Mi♭ 3 » @ 689,1044
+bouton « Fa 4 » @ 909,1044
+bouton « Sol 5 » @ 1129,1044
+bouton « La♭ 6 » @ 1349,1044
+bouton « Si♭ 7 » @ 1569,1044
+bouton « Do 8 » @ 1789,1044
+texte « Ses favorilerine eklendi: “Yumuşak kare”. » @ 314,1029
+texte « Anladım » @ 1816,1086
+texte « ●  REC » @ 1692,1170
+texte « ✎  Not al » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Geri bildirim modu » @ 828,1170

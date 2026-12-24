@@ -1,0 +1,52 @@
+Écran 3 (1035x1243)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 330,42
+texte « Pro » @ 687,42
+icône ↶ @ 759,42
+icône ↷ [désactivé] @ 831,42
+icône ● @ 903,42
+bouton ▶ « cette partie » @ 982,42
+bouton « 122  BPM » @ 73,114
+icône « Fin mes. 81/96 » ▾ @ 228,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 872,114
+bouton « ? » @ 990,114
+image (courbe) @ 0,0
+bouton « ? » @ 148,195
+icône (étincelles) «  Effets du pad » @ 394,196
+texte « Volumes » @ 81,196
+texte « Glisse un fader pour le volume ; touche le nom d'une piste pour ses effets et ses courbes. » @ 263,250
+texte « Batterie » @ 84,332
+texte « Acid 303 » @ 204,332
+texte « Basse » @ 324,332
+texte « Sub » [coupé] @ 426,332
+titre « COURBES » @ 672,222
+bouton « ? » @ 716,222
+bouton ● « Enregistrer » @ 894,222
+texte « Fais bouger un réglage tout seul : choisis-le, puis dessine sa courbe (au doigt, ou une ligne en deux touches). » @ 771,310
+bouton + «  Automatiser un réglage » [coupé] @ 726,368
+texte « Les effets Chapitre 14/17 · Étape 1/2 · Pro » @ 430,421
+icône (liste) « Chapitres » @ 891,421
+icône ⌄ @ 978,421
+texte « À toi : dans la grille de la batterie, touche le pad « Clap », puis « Effets du pad » : monte « Envoi réverbe ». Fais de même dans Mix sur la piste « Accords ». Une réverbe un peu sale, pas trop longue : celle des disques de 1990. » @ 517,538
+bouton « Télécharger le kit House (4 Mo) » @ 459,649
+texte « Plus tard » @ 950,649
+texte « ▸ Pourquoi ? » @ 517,715
+bouton (doigt qui touche) «   Y aller » @ 517,778
+bouton ▶ «  Écouter l'exemple » @ 266,862
+bouton (œil) «  Montre-moi » @ 768,862
+icône ← «  Précédent » @ 107,943
+icône « Suivant  » → @ 940,943
+icône (dossier ouvert) « Morceaux » @ 49,1027
+icône ↶ « Annuler » @ 221,1027
+icône ↷ « Rétablir » [désactivé] @ 386,1027
+bouton ▶ « le morceau » @ 558,1027
+texte « 122 Tempo » @ 736,1027
+icône (trois points reliés) « Partager » @ 907,1027
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sons » @ 309,1123
+onglet (curseurs) « Mix » [sélectionné] @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Plus » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Noter » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Mode retours » @ 385,1213

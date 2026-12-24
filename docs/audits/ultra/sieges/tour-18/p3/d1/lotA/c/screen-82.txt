@@ -1,0 +1,11 @@
+Écran 82 (588x1278)
+dessin @ 294,191
+texte « Vidéo pour les réseaux » @ 258,294
+icône ✕ [désactivé] @ 522,294
+image (image) @ 114,528
+texte « 30 secondes autour de « Refrain » » @ 388,463
+texte « En vertical (9:16) pour les stories, TikTok ou Reels : la forme d'onde, le nom des parties, ton titre. » @ 388,724
+texte « Une copie va dans Films › BenStudio. » @ 388,953
+texte « Je fabrique le son de ta vidéo : 4 %. » @ 294,1079
+dessin [à 4 %] @ 294,1157
+bouton « Annuler » @ 294,1220

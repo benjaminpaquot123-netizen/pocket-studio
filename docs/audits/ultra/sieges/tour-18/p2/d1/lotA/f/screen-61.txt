@@ -1,0 +1,49 @@
+Écran 61 (540x1170)
+icône (dossier ouvert) ✓ « Jungle Salvato » @ 136,42
+bouton « Semplice » @ 315,42
+icône ● @ 404,42
+bouton ■ « questa parte » @ 485,42
+bouton « 165  Tempo » @ 83,114
+icône (flèches en boucle) « Drop 2 in loop 2/8 » ▾ @ 244,114
+bouton (flèches en boucle) « Loop » [allumé, état « attivo »] @ 392,114
+bouton « ? » @ 495,114
+bouton « Batteria ▸ » [coupé, état « chiuso »] @ 22,163
+bouton ▶ [coupé] @ 19,537
+bouton › « Mostra i suoi suoni » [coupé, état « chiuso »] @ 22,630
+texte « Acid 303 » [coupé] @ 101,155
+curseur [état « +4 », à 100 %, poignée @ 101,192] @ 101,330
+texte « +4 » @ 101,487
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 75,545
+bouton ▶ @ 126,537
+texte « Basso » [coupé] @ 224,155
+curseur [état « Normale », à 80 %, poignée @ 224,247] @ 224,330
+texte « Normale » @ 224,487
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 198,545
+bouton ▶ @ 249,537
+texte « Pad » [coupé] @ 347,155
+curseur [état « +1 », à 84 %, poignée @ 347,235] @ 347,330
+texte « +1 » @ 347,487
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 321,545
+bouton ▶ @ 372,537
+texte « Riser » [coupé] @ 459,155
+curseur [coupé, état « Normale », à 80 %, poignée @ 448,247] @ 448,330
+texte « Normale » [coupé] @ 453,487
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 444,545
+bouton ▶ [coupé] @ 473,537
+bouton › @ 498,396
+texte « Nessun consiglio per ora: fidati delle orecchie. » @ 263,723
+bouton (boussole) « Guida  · Arrangia le parti 30 % » ⌃ [état « chiuso »] @ 270,882
+icône ↶ « Annulla » @ 64,954
+image ↷ @ 164,944
+bouton ▶ « il brano » @ 264,954
+texte « 165 Tempo » @ 370,954
+icône ⋮ « Altro » @ 476,954
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » [sélectionné] @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « … » @ 312,1140
+texte « ✎  Annota » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 138,1140

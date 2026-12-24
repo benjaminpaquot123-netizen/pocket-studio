@@ -1,0 +1,9 @@
+padlive
+dialogue:« Jouer les effets live »
+dialogue:padlive_pack_fete
+dialogue:tempo_sheet
+dialogue:« Pages et packs »
+dialogue:padlive_pick
+dialogue:library
+dialogue:padlive_settings
+launch

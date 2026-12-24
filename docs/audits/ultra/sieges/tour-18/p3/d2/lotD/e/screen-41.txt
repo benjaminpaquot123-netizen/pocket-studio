@@ -1,0 +1,68 @@
+Écran 41 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 151,42
+texte « Pro » @ 330,42
+bouton « A » ▾ @ 405,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+bouton « ? » @ 571,114
+icône ♪ « Suono » [coupé] @ 68,186
+bouton « Melodia 2 Lead » @ 198,186
+bouton « Effetti » @ 347,186
+bouton + «  Traccia » @ 513,186
+image ← @ 10,187
+texte « Parte: A » @ 61,249
+bouton « ✏ Disegna » [sélectionné] @ 122,306
+bouton « ⬚ Seleziona » @ 298,306
+bouton « Vedi tutto » @ 466,306
+texte «   Zoom » [coupé] @ 561,306
+texte « − » @ 141,387
+icône « 4 batt. » ▾ @ 238,387
+texte « + » @ 334,387
+texte « Loop » @ 65,387
+texte «   Nota » @ 414,387
+bouton « 1/16 » @ 494,387
+bouton « 1/8 » [coupé, sélectionné] @ 561,387
+bouton « Accordi » @ 106,468
+bouton « Basso fantasma » @ 281,468
+texte « A tempo 50% » @ 479,468
+texte « 100% » [coupé] @ 572,468
+texte « batt. » @ 69,525
+bouton « 1 » @ 156,537
+bouton « 2 » @ 276,537
+bouton « 3 » @ 396,537
+bouton « 4 » @ 516,537
+dessin « La#5 » @ 69,589
+dessin « La5 » @ 69,627
+dessin « Sol#5 » @ 69,665
+dessin « Sol5 » @ 69,703
+dessin « Fa#5 » @ 69,741
+dessin « Fa5 » @ 69,779
+dessin « Mi5 » @ 69,817
+dessin « Re#5 » @ 69,855
+dessin « Re5 » @ 69,893
+dessin « Do#5 » @ 69,931
+texte « Do5 » @ 69,969
+dessin « Si4 » @ 69,1007
+dessin « La#4 » @ 69,1045
+dessin « La4 » @ 69,1083
+dessin « Sol#4 » [coupé] @ 69,1110
+dessin « Griglia delle note: 15 note » [coupé] @ 335,844
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » @ 135,1155
+icône ↷ « Ripristina » [désactivé] @ 213,1155
+bouton ▶ « il brano » @ 294,1155
+texte « 140 Tempo » @ 384,1155
+icône (trois points reliés) « Condividi » @ 471,1155
+icône (boussole) « Guida 27 % » [état « chiuso »] @ 560,1155
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » @ 308,999
+texte « Capito » @ 534,1065
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

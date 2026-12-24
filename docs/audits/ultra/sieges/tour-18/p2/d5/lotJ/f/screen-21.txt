@@ -1,0 +1,26 @@
+Écran 21 (1200x540)
+dessin @ 600,36
+bouton « Majeure » [coupé] @ 219,75
+bouton « Penta majeure » @ 256,123
+bouton ✓ « Mineure » [coupé, sélectionné] @ 378,75
+bouton « Blues » @ 436,123
+bouton « Dorienne » [coupé] @ 544,75
+bouton « Phrygienne » @ 599,123
+bouton « Penta mineure » [coupé] @ 746,75
+bouton « Mineure harmonique » @ 852,123
+texte « Tonique » @ 185,189
+bouton « Do » @ 187,255
+bouton « Do♯ » @ 288,255
+bouton ✓ « Ré » [sélectionné] @ 389,255
+bouton « Mi♭ » @ 485,255
+bouton « Mi » @ 581,255
+bouton « Fa » @ 673,255
+bouton « Fa♯ » @ 770,255
+bouton « Sol » @ 873,255
+bouton « La♭ » @ 973,255
+bouton « La » @ 185,336
+bouton « Si♭ » @ 277,336
+bouton « Si » @ 368,336
+image (rond coché) @ 178,417
+texte « Réussi ! La couleur du morceau est choisie. » @ 461,417
+bouton « Revenir au tuto » @ 600,501

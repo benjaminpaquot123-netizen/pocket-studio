@@ -1,0 +1,55 @@
+Écran 85 (900x1509)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 324,42
+bouton « Eenvoudig » @ 693,42
+icône ● @ 783,42
+bouton ▶ « dit deel » @ 855,42
+bouton « 140  Tempo » @ 83,114
+bouton « ? » @ 855,114
+bouton « Bas Wobblebas » ⋮ @ 107,186
+icône ♪ « Geluid » @ 275,186
+bouton + «  Spoor » @ 431,186
+icône « Deel: A » ▾ @ 71,264
+texte « In de maat 50% » [coupé] @ 530,303
+texte « 100% » [coupé] @ 679,303
+texte « Wissen » @ 99,351
+bouton « Bas · maat 2/8 Alle gestippelde noten staan erin » @ 450,432
+texte « mt » @ 84,489
+bouton « 2 » @ 486,501
+bouton « 3 » [coupé] @ 853,501
+texte « G » [coupé] @ 84,547
+texte « G♭ » @ 84,579
+texte « F » @ 84,616
+texte « E » @ 84,653
+texte « E♭ » @ 84,690
+texte « D » @ 84,727
+texte « D♭ » @ 84,764
+texte « C2 » @ 84,801
+texte « B » @ 84,838
+texte « B♭ » @ 84,875
+texte « A » @ 84,912
+texte « A♭ » [coupé] @ 84,935
+dessin « Notenraster: 20 noten » [coupé] @ 492,736
+icône (liste) « Hoofdstukken » @ 751,987
+texte « De bas Hoofdstuk 5/15 · Klaar · Makkelijk » @ 358,987
+icône ⌄ @ 843,987
+image (coupe) @ 57,1104
+texte « Goed gedaan, hoofdstuk klaar! » @ 248,1077
+texte « Luister naar je nummer zoals het nu is en ga dan naar het volgende hoofdstuk: ‘De pad’. » @ 475,1119
+bouton ▶ «  Mijn nummer beluisteren » @ 233,1206
+bouton ▶ «  Luister naar het voorbeeld » @ 493,1206
+icône ← « Vorige » @ 60,1206
+bouton « Volgend hoofdstuk  » → @ 753,1206
+icône ↶ « Ongedaan » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « het nummer » @ 446,1293
+texte « 140 Tempo » @ 620,1293
+icône ⋮ « Meer » @ 781,1293
+onglet (lignes et note) « Mijn nummer » @ 85,1389
+onglet (quatre carrés) « Ritme » @ 268,1389
+onglet (touches de piano) « Klavier » [sélectionné] @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Delen » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noteren » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedbackmodus » @ 318,1479

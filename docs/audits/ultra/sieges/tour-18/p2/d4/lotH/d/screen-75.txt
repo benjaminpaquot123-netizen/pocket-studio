@@ -1,0 +1,13 @@
+Écran 75 (900x1509)
+texte « BenStudio » @ 204,94
+texte « Wat wil je doen? » @ 248,172
+bouton ✓ « Doorgaan Eenvoudig Mijn project 1 2 maten · 0:04 Opgeslagen zojuist » → @ 450,384
+bouton (étincelles) « Nieuw nummer Een stijl met één tik, of ‘Maak een nummer voor me’. » → @ 450,651
+bouton (dossier ouvert) « Mijn projecten Open een ander nummer, kopieer of hernoem het. » → @ 450,865
+bouton (quatre vagues) « Remix Sporen scheiden: drums, bas, zang en de rest. » → @ 450,1079
+bouton (quatre vagues) « Pad Live NIEUW Pads klaar om te spelen, je eigen geluiden, live-effecten. Het klinkt meteen. » → [coupé] @ 450,1254
+bouton « ↓ nog 5 » @ 784,1361
+texte « ●  REC » @ 602,1470
+texte « ✎  Noteren » @ 727,1470
+texte « ⋯ » @ 837,1470
+texte « Feedbackmodus » @ 278,1470

@@ -1,0 +1,2 @@
+route=dialogue:« Golpe, bucle, mantener »
+nouvelle=1

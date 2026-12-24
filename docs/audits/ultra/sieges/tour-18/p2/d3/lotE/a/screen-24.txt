@@ -1,0 +1,39 @@
+Écran 24 (616x1371)
+texte « Efek · Ma chanson préférée » @ 285,60
+texte « Efek terpasang: 1 dari 8 » @ 171,123
+bouton « 1. Equalizer » @ 164,180
+icône ⏻ @ 313,180
+icône ⌃ [désactivé] @ 385,180
+icône ⌄ [désactivé] @ 457,180
+icône ✕ @ 529,180
+bouton + «   Tambah efek » @ 308,258
+texte « “Katedral besar” juga mengatur: » @ 217,324
+texte « Gerak » @ 283,357
+texte « 15% » @ 540,357
+curseur [état « 15% », à 15 %, poignée @ 142,411] @ 308,411
+texte « Ruang » @ 283,465
+texte « 95% » @ 540,465
+curseur [état « 95% », à 95 %, poignée @ 520,519] @ 308,519
+bouton « ? » @ 262,591
+texte « Nuansa siap pakai » @ 146,592
+bouton « Untuk: Audio » [sélectionné] @ 142,661
+bouton ★ « Favorit » @ 314,661
+bouton « Ambience » @ 471,661
+bouton « Warna » [coupé] @ 561,661
+texte « Gaya: » @ 78,745
+bouton « Acid » @ 162,745
+bouton « Techno » @ 282,745
+bouton « DnB » @ 400,745
+bouton « Dubstep » [coupé] @ 510,745
+bouton « Vokal rap » @ 123,829
+bouton « Vokal jernih » @ 290,829
+bouton « Ruangan kecil » @ 148,901
+bouton « Dub dalam » @ 333,901
+bouton « Radio lama » @ 132,973
+bouton « Telepon » @ 289,973
+bouton « Katedral besar » [sélectionné] @ 463,973
+bouton « Tanpa efek » @ 132,1045
+texte « Reverb yang sangat besar: tiap not bergema lama. » @ 272,1129
+icône ☆ @ 529,1129
+texte « Tahan jarimu di satu nuansa untuk mendengarnya; lepas, suaramu kembali. » @ 308,1202
+texte « Tutup » @ 516,1299

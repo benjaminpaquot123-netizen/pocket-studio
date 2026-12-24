@@ -1,0 +1,46 @@
+Écran 106 (616x1371)
+icône (dossier ouvert) ✓ « Pop Guardado » @ 197,42
+texte « Pro » @ 422,42
+icône ● @ 494,42
+bouton ▶ « esta parte » @ 568,42
+bouton « 116  BPM » @ 73,114
+icône « Pre-estribillo 2 comp. 17/108 » ▾ @ 248,114
+bouton (flèches en boucle) « Bucle » [état « desactivado »] @ 464,114
+bouton « ? » @ 571,114
+image (courbe) @ 0,0
+bouton « Auto (Pop) · −9 LUFS » [coupé] @ 173,161
+bouton « Desactivado » [coupé] @ 402,161
+texte « Fuerte, como en un club (−8 LUFS), medido en el pasaje más fuerte. La salida sube suavemente hasta llegar; la exportación se acerca todo lo que puede sin aplastar el sonido. » @ 308,251
+texte « Fundido final » @ 106,332
+bouton « Ninguno » @ 110,395
+bouton « Corto (3 s) » [sélectionné] @ 267,395
+bouton « Largo (8 s) » @ 435,395
+bouton « Avanzado Pista por pista · M4A · 48 kHz · 256 kb/s » ⌄ @ 308,480
+bouton « Crear el archivo del tema » @ 308,566
+texte « Guardado en Música › BenStudio: Pop-canción-club-20261224-052131.m4a » @ 308,641
+texte « Listo, pero más suave que el objetivo (−1,1 LU) » @ 279,695
+texte « Duración: 3 min 43 s » @ 136,726
+texte « Nivel: más suave que el objetivo (Club) » @ 220,756
+texte « Pico: bajo el límite, sin saturación » @ 194,786
+texte « M4A, 48 kHz, 256 kb/s » @ 146,816
+bouton « ? » @ 411,863
+texte « −9,1 LUFS integrados · pico −2,0 dBTP » @ 216,863
+texte « Objetivo: Club · −8 LUFS » @ 154,910
+texte « Diferencia con el objetivo: −1,1 LU. » @ 203,949
+bouton « Compartir » @ 308,1011
+bouton (boussole) « Guía  · Cambia un sonido 38 % » ⌃ [état « plegado »] @ 308,1083
+icône (dossier ouvert) « Canciones » @ 51,1155
+icône ↶ « Deshacer » @ 156,1155
+icône ↷ « Rehacer » [désactivé] @ 250,1155
+bouton ▶ « la canción » @ 348,1155
+texte « 116 Tempo » @ 452,1155
+icône (trois points reliés) « Compartir » @ 555,1155
+onglet (ligne brisée et points) « Estructura » @ 56,1251
+onglet (touches de piano) « Sonidos » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Más » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

@@ -1,0 +1,41 @@
+Écran 30 (1920x1200)
+dessin @ 960,36
+texte « Suara dari: Synth » @ 641,108
+texte « Tutup » @ 1367,108
+texte « Sentuh suara: ia menggantikan suara trek ini di seluruh lagu. » @ 778,172
+icône ← @ 540,237
+texte « Bass » @ 996,237
+bouton (vagues) (dents de scie) « Bass bulat Saw · ditahan » @ 729,333
+icône ☆ @ 906,333
+bouton (vagues) (zigzag) « Sub bass Triangle · ditahan » @ 1191,333
+icône ☆ @ 1368,333
+bouton (vagues) (dents de scie) « Bass reese Saw · ditahan » @ 729,441
+icône ☆ @ 906,441
+bouton (vagues) (dents de scie) « Reese modern Saw · 5 suara · ditahan » @ 1191,441
+icône ☆ @ 1368,441
+bouton (vagues) (dents de scie) « Bass wobble Saw · ditahan » @ 729,549
+icône ☆ @ 906,549
+bouton (vagues) (dents de scie) « Bass yang bicara Saw · ditahan » @ 1191,549
+icône ☆ @ 1368,549
+bouton (vagues) (dents de scie) « Bass growl Saw · 3 suara · ditahan » @ 729,657
+icône ☆ @ 906,657
+bouton (vagues) (dents de scie) « Reese DnB Saw · 3 suara · ditahan » @ 1191,657
+icône ☆ @ 1368,657
+bouton (vagues) (créneaux) « Bass riddim Square · ditahan » @ 729,765
+icône ☆ @ 906,765
+bouton (vagues) (dents de scie) « Bass neuro Saw · 3 suara · ditahan » @ 1191,765
+icône ☆ @ 1368,765
+bouton (vagues) (zigzag) « Sub murni Triangle · ditahan » @ 729,873
+icône ☆ @ 906,873
+bouton (vagues) (dents de scie) « Bass rolling Saw · ditahan » @ 1191,873
+icône ☆ @ 1368,873
+bouton (vagues) (dents de scie) « Bass pluck Saw · pendek » @ 729,981
+icône ☆ @ 906,981
+bouton (vagues) (zigzag) « 808 synth Triangle · ditahan » @ 1191,981
+icône ☆ @ 1368,981
+bouton (vagues) (zigzag) « Donk Triangle · pendek » @ 729,1089
+icône ☆ @ 906,1089
+bouton (vagues) (zigzag) « Sub hangat Triangle · ditahan » @ 1191,1089
+icône ☆ @ 1368,1089
+bouton (dé) « Acak » [coupé] @ 729,1174
+bouton ★ « Simpan suara ini » [coupé] @ 1191,1174

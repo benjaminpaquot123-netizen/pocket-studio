@@ -1,0 +1,28 @@
+Écran 36 (588x1278)
+dessin @ 294,36
+bouton « Basılı tut: bastığım sürece çalar » [coupé] @ 209,74
+bouton « ? » @ 230,128
+texte « Aynı anda bir tane » @ 116,129
+texte « Aynı gruptaki padler birbirini keser (açık ve kapalı hi-hat). » @ 294,198
+bouton « Hiçbiri » [sélectionné] @ 83,282
+bouton « Grup 1 » @ 211,282
+bouton « Grup 2 » @ 339,282
+bouton « Grup 3 » @ 469,282
+bouton « Grup 4 » @ 83,366
+texte « Seviye » @ 58,435
+curseur [état « %80 », à 40 %, poignée @ 241,504] @ 294,504
+bouton « − » @ 326,594
+bouton « + » @ 520,594
+texte « Perde » @ 147,594
+texte « normal » @ 423,594
+bouton « Ters » @ 71,684
+texte « Atak: keskin » @ 87,760
+bouton « ? » @ 172,759
+curseur [état « keskin », à 0 %, poignée @ 30,835] @ 294,835
+texte « Bırakma: keskin » @ 106,904
+curseur [état « keskin », à 0 %, poignée @ 30,973] @ 294,973
+bouton « Sesi değiştir » @ 156,1063
+bouton « Temizle » @ 432,1063
+champ « Ad 5/24 » contenu « Darbe » @ 272,1182
+icône ✕ @ 485,1173
+bouton « ? » @ 542,1182

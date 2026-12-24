@@ -1,0 +1,15 @@
+Écran 76 (1200x540)
+dessin @ 600,36
+bouton ★ (dents de scie) « Som do bar Brilhante · sustentado » [coupé, sélectionné] @ 369,107
+icône ✕ [coupé] @ 546,98
+bouton (dé) « Aleatório » @ 369,191
+bouton ★ « Já está nos favoritos » @ 831,191
+texte « Renomear “Som do bar” » @ 600,275
+titre « INSTRUMENTOS REAIS » @ 278,338
+texte « Gravados nota por nota. Para baixar uma vez só (Wi-Fi recomendado); enquanto isso, a faixa toca um som de synth. » @ 600,389
+bouton (touches de piano) « Piano de cauda Para baixar: 11 MB » @ 369,476
+icône ▶ @ 546,476
+bouton (touches de piano) « Piano de concerto Para baixar: 16 MB » @ 831,476
+icône ▶ @ 1008,476
+bouton « Cordas Para baixar: 9 MB » (vagues) [coupé] @ 369,538
+bouton « Cordas pizzicato Para baixar: 2 MB » (vagues) [coupé] @ 831,538

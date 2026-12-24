@@ -1,0 +1,12 @@
+Écran 36 (588x1278)
+texte « Choisir un son » @ 120,399
+texte « Fermer » @ 497,412
+texte « le pad D7 » @ 80,430
+onglet (éclair) « Stabs et hoovers » [sélectionné] @ 157,487
+onglet ◎ « Kicks » @ 351,487
+onglet ○ « Caisses claires » [coupé] @ 488,487
+bouton (cotillons) « Fête 22 sons » › @ 294,569
+bouton ♪ « Autres 10 sons » › @ 294,668
+texte « Touche ☆ sur un son pour le retrouver dans « Favoris ». » @ 289,737
+texte « Touche un son pour l'écouter, « Poser » pour le mettre sur le pad D7. » @ 294,790
+bouton « Bibliothèque de sons » @ 294,865

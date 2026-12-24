@@ -1,0 +1,18 @@
+Écran 169 (588x1278)
+icône ← @ 60,48
+texte « Öğreniyorum » @ 219,48
+texte « Bütün parçayı adım adım kendin yaparsın: ben anlatırım ve kontrol ederim. » @ 294,168
+texte « Acid techno eğitimi (Kolay) “Projem 1” parçasında sürüyor. » @ 294,311
+texte « Başka bir stil ya da seviye yeni bir parçada başlar: o eğitim seni parça listende bekliyor. » @ 294,412
+texte « Stilini seç » @ 95,522
+texte « Yalnızca o ailenin stillerini görmek için bir aileye dokun. » @ 294,596
+bouton « Tümü » [sélectionné] @ 87,683
+bouton « Techno » @ 237,683
+bouton « House » @ 392,683
+bouton « Bass music » @ 125,755
+bouton « Hip-hop » @ 318,755
+bouton « Diğer » @ 471,755
+bouton « Techno 132 BPM » → @ 294,862
+bouton « Detroit techno 126 BPM » → @ 294,995
+bouton « Acid techno 138 BPM » → [coupé] @ 294,1118
+bouton « ↓ 35 tane daha » @ 410,1212

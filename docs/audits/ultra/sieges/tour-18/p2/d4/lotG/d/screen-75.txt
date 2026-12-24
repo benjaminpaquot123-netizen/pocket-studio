@@ -1,0 +1,26 @@
+Écran 75 (540x1170)
+icône (dossier ouvert) ✓ @ 146,42
+bouton « Pro » @ 326,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 120 BPM » @ 61,144
+bouton « ? » @ 495,144
+bouton (livre ouvert) « Le parole della musica, da ascoltare Ogni parola con un esempio sonoro » › [coupé] @ 270,320
+bouton (roue dentée) « Impostazioni Lingua, tema, dimensione, audio, modalità semplice » › @ 270,590
+bouton (interrupteur) › « Passa alla modalità Semplice Cinque schede: Il mio brano, Ritmo, Tastiera, Mix, Condividi » [coupé] @ 270,781
+bouton (boussole) « Guida  · Fai una seconda parte 26 % » ⌃ [état « chiuso »] @ 270,855
+bouton ▶ « il brano » @ 313,941
+texte « 120 Tempo » @ 403,940
+icône ↶ « Annulla » @ 146,941
+icône ↷ « Ripristina » @ 229,941
+icône (trois points reliés) « Condividi » @ 492,941
+icône (dossier ouvert) « Brani » @ 52,940
+onglet (ligne brisée et points) « Struttura » @ 49,1050
+onglet (touches de piano) « Suoni » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Altro » [sélectionné] @ 491,1050
+texte « ●  REC » @ 242,1140
+texte « ✎  Annota » @ 377,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 99,1140

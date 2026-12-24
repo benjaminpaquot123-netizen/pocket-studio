@@ -1,0 +1,13 @@
+Écran 57 (1920x1200)
+dessin @ 960,600
+dessin @ 960,532
+texte « Fermer » @ 1361,604
+texte « Lead » @ 905,604
+texte « Volume » @ 922,673
+texte « Normal » @ 1378,673
+curseur [état « Normal », à 80 %, poignée @ 1230,742] @ 960,742
+bouton ▶ « Écouter seule » @ 620,834
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 785,833
+icône (barres de son) «   Changer le son » @ 960,925
+icône (crayon) «   Renommer » @ 960,1012
+icône (poubelle) «   Supprimer la piste (Annuler possible) » @ 960,1128

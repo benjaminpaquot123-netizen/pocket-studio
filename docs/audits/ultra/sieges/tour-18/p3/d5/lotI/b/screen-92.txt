@@ -1,0 +1,60 @@
+Écran 92 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A en boucle mesure 1/1 » [désactivé] @ 286,114
+bouton « ? » @ 571,114
+bouton « Lead Mélodie » ⋮ @ 92,186
+icône ♪ « Son » @ 233,186
+bouton + «  Piste » @ 371,186
+icône « Partie : A » ▾ @ 82,264
+bouton « ✏ Dessiner » [sélectionné] @ 126,332
+bouton « ⬚ Sélectionner » @ 319,332
+bouton « Tout voir » @ 498,332
+texte « − » [désactivé] @ 157,413
+icône « 1 mes. » ▾ @ 253,413
+texte « + » @ 349,413
+bouton « 1/16 » @ 509,413
+bouton « 1/8 » [coupé, sélectionné] @ 568,413
+texte « Boucle » @ 73,413
+texte «   Note » @ 429,413
+texte « En rythme 50 % » [coupé] @ 494,494
+bouton « Accords » @ 109,494
+bouton « Basse en fantôme » @ 296,494
+texte « mes. » @ 69,551
+bouton « 1 » @ 335,563
+dessin « Ré♭5 » @ 69,612
+texte « Do5 » @ 69,644
+dessin « Si4 » @ 69,676
+dessin « Si♭4 » @ 69,708
+dessin « La4 » @ 69,740
+dessin « La♭4 » @ 69,772
+dessin « Sol4 » @ 69,804
+dessin « Sol♭4 » @ 69,836
+dessin « Fa4 » @ 69,868
+dessin « Mi4 » @ 69,900
+dessin « Mi♭4 » @ 69,932
+dessin « Ré4 » @ 69,964
+dessin « Ré♭4 » @ 69,996
+texte « Do4 » @ 69,1028
+dessin « Si3 » @ 69,1060
+dessin « Si♭3 » @ 69,1092
+dessin « La3 » [coupé] @ 69,1113
+dessin « Grille des notes : 7 notes » [coupé] @ 335,857
+icône ↶ « Annuler » @ 57,1155
+image ↷ @ 150,1145
+bouton ■ « le morceau » @ 251,1155
+texte « 120 Tempo » @ 359,1155
+icône ⋮ « Plus » @ 458,1155
+icône (boussole) « Guide 9 % » [état « replié »] @ 555,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

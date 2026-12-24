@@ -1,0 +1,54 @@
+Écran 62 (1035x1243)
+icône (dossier ouvert) ✓ « Mon projet 1 » @ 324,42
+bouton « Pro » @ 681,42
+icône ↶ @ 759,42
+icône ↷ [désactivé] @ 831,42
+icône ● @ 903,42
+bouton ▶ « cette partie » @ 982,42
+icône (flèches en boucle) « C en boucle mes. 1/1 » ▾ @ 431,144
+bouton « 174  BPM » @ 114,144
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 838,144
+bouton « ? » @ 990,144
+onglet « Ligne du temps » @ 193,246
+onglet « Parties » [sélectionné] @ 453,246
+texte « A · Partie 1 1 mes. » [coupé] @ 299,277
+icône − [désactivé] @ 244,315
+texte « × 1 » @ 310,302
+icône + @ 376,315
+icône ⋮ @ 448,315
+texte « B 2 mes.  ·  Voir les bouts (2) » @ 227,460
+icône ▶ @ 78,460
+icône ⌄ @ 376,460
+icône ⋮ @ 448,460
+texte « C · Partie 3 1 mes. » @ 299,619
+icône ▶ @ 78,619
+icône − [désactivé] @ 244,705
+texte « × 1 » @ 310,692
+icône + @ 376,705
+icône ⋮ @ 448,705
+texte « Ajouter : » @ 119,781
+bouton « + A » [coupé] @ 111,857
+bouton « + B » [coupé] @ 257,857
+bouton « + C » [coupé] @ 403,857
+titre « BRIQUES » @ 692,348
+bouton « ? » @ 804,348
+texte « Une brique = la batterie, l'acide et les notes d'une partie. Les parties du morceau en sont faites. Touche-en une pour la modifier, maintiens et glisse pour la déplacer. » @ 771,599
+texte « Afficher : » @ 634,855
+bouton « 8 » [sélectionné] @ 764,855
+bouton « 16 » @ 855,855
+bouton (boussole) « Guide  · La durée et la grille de 8 mesures 6 % » ⌃ [état « replié »] @ 517,924
+icône ▶ « le morceau » @ 601,1012
+texte « 174 Tempo » @ 779,1011
+icône ↶ « Annuler » @ 268,1011
+icône ↷ « Rétablir » [désactivé] @ 421,1011
+icône (trois points reliés) « Partager » @ 936,1011
+icône (dossier ouvert) « Morceaux » @ 90,1011
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 99,1123
+onglet (touches de piano) « Sons » @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Plus » @ 936,1123
+texte « ●  REC » @ 761,1213
+texte « ✎  Noter » @ 884,1213
+texte « ⋯ » @ 987,1213
+texte « Mode retours » @ 359,1213

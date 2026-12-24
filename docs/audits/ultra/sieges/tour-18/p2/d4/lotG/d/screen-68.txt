@@ -1,0 +1,19 @@
+Écran 68 (540x1170)
+texte « La mia libreria » @ 196,45
+icône ▶ @ 426,98
+icône ✕ @ 498,98
+texte « Da mettere sul pad 1 (Kick) » @ 207,131
+onglet (flèches en rond) « Loop » [sélectionné] @ 100,238
+onglet ◎ « Kick » @ 269,238
+onglet ○ « Rullanti » [coupé] @ 438,238
+titre « SUONI » @ 130,341
+icône ← @ 78,413
+texte « La mia libreria » @ 306,413
+titre « LA MIA LIBRERIA » @ 228,485
+bouton (flèches en rond) « Take 05:18 Mio · 120 BPM · 6,1 s » @ 270,608
+icône (crayon) @ 437,572
+bouton « Usa » @ 437,644
+texte « Tocca un suono per ascoltarlo; “Usa” lo mette sul pad 1 (Kick). » @ 270,782
+titre « PACK DI SUONI » @ 249,956
+bouton « ? » @ 425,956
+texte « Caricamento della lista… » @ 270,1062

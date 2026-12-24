@@ -1,0 +1,13 @@
+Écran 41 (1200x540)
+dessin @ 600,36
+texte « Teil 20 · D · Bridge » @ 288,96
+texte « Schließen » @ 985,108
+texte « 6 Takte » @ 182,129
+texte « Erledigt: Fill am Ende von D · Bridge » @ 321,174
+texte « Kommt an mehreren Stellen im Song vor (3). Ändern: » @ 404,219
+bouton (étincelles) « Nur dieser » @ 369,291
+bouton (crayon) « Alle 3 » @ 831,291
+bouton (barres de son) « Fill am Ende » @ 369,390
+bouton ❚❚ « Break danach · 4 Takte » @ 831,390
+bouton ❚❚ « Break danach · 8 Takte » @ 369,489
+bouton (courbe qui monte) « Build-up davor · 4 Takte » @ 831,489

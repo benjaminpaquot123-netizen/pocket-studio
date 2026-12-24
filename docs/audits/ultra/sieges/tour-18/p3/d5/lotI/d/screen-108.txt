@@ -1,0 +1,25 @@
+Écran 108 (540x1170)
+icône (maison) «  Accueil » @ 95,54
+texte « Mes projets » @ 347,54
+bouton (étincelles) «   Fais-moi un morceau » @ 270,147
+bouton + «   Nouveau morceau : style, démo ou vide » @ 270,246
+bouton (boîte, flèche vers le haut) « Importer un morceau (.zip) » › @ 270,345
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 248,453
+bouton « ? » @ 500,453
+bouton « Mon projet 1 OUVERT à l'instant · 120 BPM · Boucle de 1 mes. » [coupé] @ 270,522
+bouton « Synthwave il y a 2 min · 105 BPM · 84 mes. · 3:12 · remix » @ 270,588
+icône ⋮ @ 486,588
+bouton « Ma chanson préférée il y a 3 min · 120 BPM · 20 mes. · 0:40 · remix » @ 270,702
+icône ⋮ @ 486,702
+bouton « Remix il y a 3 min · 120 BPM · 20 mes. · 0:40 · remix » @ 270,816
+icône ⋮ @ 486,816
+texte « ▾ Corbeille (2) gardés 30 jours » @ 142,919
+icône (poubelle et traits) « Vider la corbeille » @ 394,920
+texte « Remix 2 » @ 85,1001
+texte « Restaurer » @ 382,1014
+icône (poubelle et croix) @ 486,1014
+texte « supprimé il y a 1 min » @ 133,1032
+texte « Mon premier rythme » @ 158,1097
+texte « Restaurer » @ 382,1110
+icône (poubelle et croix) @ 486,1110
+texte « supprimé il y a 7 min » @ 134,1128

@@ -1,0 +1,4 @@
+Écran 42 (1035x1243)
+texte « Dengan atau tanpa send » @ 342,525
+texte « Dengan send, setiap trek tetap punya reverb dan echo-nya. Tanpa send, keduanya ada di file terpisah: kamu atur sendiri di software lain. » @ 517,603
+texte « Oke, paham » @ 821,705

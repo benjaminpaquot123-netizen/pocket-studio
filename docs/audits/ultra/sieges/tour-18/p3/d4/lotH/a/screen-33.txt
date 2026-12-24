@@ -1,0 +1,13 @@
+Écran 33 (1200x540)
+dessin @ 600,36
+texte « パート 3 · C » @ 233,97
+texte « 閉じる » @ 1005,113
+texte « 1小節 » @ 172,137
+bouton (étincelles) « バリエーション » @ 369,210
+bouton (crayon) « 全パート » [désactivé] @ 831,210
+bouton (barres de son) « 最後にフィル » @ 369,309
+bouton ❚❚ « 後にブレイク · 4小節 » @ 831,309
+bouton ❚❚ « 後にブレイク · 8小節 » @ 369,408
+bouton (courbe qui monte) « 前にビルドアップ · 4小節 » @ 831,408
+bouton (courbe qui monte) « 前にビルドアップ · 8小節 » [coupé] @ 369,502
+bouton (haut-parleur et ondes) « フェードイン » [coupé] @ 831,502

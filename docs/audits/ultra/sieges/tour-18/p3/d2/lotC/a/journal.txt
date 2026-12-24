@@ -1,0 +1,724 @@
+#0 SIEGE lang=pl device=tablet8 font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.1 simule_s=2.4 jvm_s=18.7 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE a7b2c011f3 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 450 294
+#1 DOIGT launch_continue « Kontynuuj »
+#2 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 17c718a483 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 73 114
+#2 DOIGT top_tempo « Tempo: 120 BPM »
+#3 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 486dec9fac | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT OVERLAP « Tempo » over the touchable « Zamknij panel » (73 x 28 dp)
+#3 LAYOUT OVERLAP « ? » over the touchable « Zamknij panel » (7 x 15 dp)
+#3 LAYOUT OVERLAP « Zamknij » over the touchable « Zamknij panel » (55 x 20 dp)
+#3 LAYOUT OVERLAP « 120 » over the touchable « Zamknij panel » (86 x 53 dp)
+#3 LAYOUT OVERLAP «  BPM » over the touchable « Zamknij panel » (39 x 24 dp)
+#3 LAYOUT OVERLAP « Od 40 do 300 » over the touchable « Zamknij panel » (93 x 20 dp)
+#3 LAYOUT OVERLAP « 70 » over the touchable « Zamknij panel » (21 x 19 dp)
+#3 LAYOUT OVERLAP « 90 » over the touchable « Zamknij panel » (21 x 19 dp)
+#3 LAYOUT OVERLAP « 120 » over the touchable « Zamknij panel » (32 x 19 dp)
+#3 LAYOUT OVERLAP « 140 » over the touchable « Zamknij panel » (32 x 19 dp)
+#3 LAYOUT OVERLAP « 174 » over the touchable « Zamknij panel » (32 x 19 dp)
+#3 LAYOUT OVERLAP « ½ » over the touchable « Zamknij panel » (14 x 24 dp)
+#3 LAYOUT OVERLAP « ×2 » over the touchable « Zamknij panel » (21 x 24 dp)
+#3 LAYOUT OVERLAP « 1 » over the touchable « Zamknij panel » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 2 » over the touchable « Zamknij panel » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 3 » over the touchable « Zamknij panel » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 4 » over the touchable « Zamknij panel » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 5 » over the touchable « Zamknij panel » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 6 » over the touchable « Zamknij panel » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 7 » over the touchable « Zamknij panel » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 8 » over the touchable « Zamknij panel » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 9 » over the touchable « Zamknij panel » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 0 » over the touchable « Zamknij panel » (14 x 27 dp)
+#3 LAYOUT OVERLAP « OK » over the touchable « Zamknij panel » (33 x 27 dp)
+#3 LAYOUT OVERLAP « Wystukaj tempo » over the touchable « Zamknij panel » (125 x 24 dp)
+#3 LAYOUT OVERLAP « Dotykaj tu na każde uderzenie: tempo się dopasuje. » over the touchable « Zamknij panel » (313 x 18 dp)
+#3 > touche 163 1083
+#3 DOIGT tempo_key_1 « 1 »
+#4 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE f2df003cd2 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT OVERLAP « 1 » over the touchable « Zamknij panel » (29 x 53 dp)
+#4 > touche 450 1344
+#4 DOIGT tempo_key_0 « 0 »
+#5 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 58883bfea9 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT OVERLAP « 10 » over the touchable « Zamknij panel » (57 x 53 dp)
+#5 > touche 450 1344
+#5 DOIGT tempo_key_0 « 0 »
+#6 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE e1176fa18d | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT OVERLAP « 100 » over the touchable « Zamknij panel » (86 x 53 dp)
+#6 > touche 737 1344
+#6 DOIGT tempo_key_ok « OK »
+#7 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 8ea7a22d2f | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 752 910
+#7 DOIGT all_pads « Wszystkie pady »
+#8 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 659a45e335 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CUT « Otwarty hi-hat » ellipsized (« … »)
+#8 LAYOUT CONTRAST « Otwarty hi-hat » 2.30:1 (needs 4.5:1, 12 sp)
+#8 LAYOUT TARGET « Kick, Krok 1 uderzenie, siła 100 % » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Krok 2 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Krok 3 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Krok 4 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Krok 5 uderzenie, siła 100 % » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Krok 6 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Krok 7 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Krok 8 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Krok 9 uderzenie, siła 100 % » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Krok 10 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Krok 11 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Krok 12 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Krok 13 uderzenie, siła 100 % » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Krok 14 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Krok 15 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Krok 16 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Krok 1 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Krok 2 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Krok 3 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Krok 4 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Krok 5 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Krok 6 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Krok 7 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Krok 8 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Krok 9 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Krok 10 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Krok 11 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Krok 12 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Krok 13 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Krok 14 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Krok 15 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Krok 16 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel, Krok 1 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel, Krok 2 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel, Krok 3 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel, Krok 4 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel, Krok 5 uderzenie, siła 100 % » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel, Krok 6 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel, Krok 7 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel, Krok 8 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel, Krok 9 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel, Krok 10 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel, Krok 11 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel, Krok 12 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel, Krok 13 uderzenie, siła 100 % » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel, Krok 14 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel, Krok 15 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel, Krok 16 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel 2, Krok 1 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel 2, Krok 2 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel 2, Krok 3 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel 2, Krok 4 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel 2, Krok 5 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel 2, Krok 6 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel 2, Krok 7 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel 2, Krok 8 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel 2, Krok 9 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel 2, Krok 10 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel 2, Krok 11 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel 2, Krok 12 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel 2, Krok 13 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel 2, Krok 14 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel 2, Krok 15 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Werbel 2, Krok 16 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Krok 1 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Krok 2 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Krok 3 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Krok 4 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Krok 5 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Krok 6 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Krok 7 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Krok 8 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Krok 9 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Krok 10 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Krok 11 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Krok 12 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Krok 13 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Krok 14 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Krok 15 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Krok 16 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Krok 1 uderzenie, siła 100 % » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Krok 2 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Krok 3 uderzenie, siła 100 % » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Krok 4 pusty » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Krok 5 uderzenie, siła 100 % » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Krok 6 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Krok 7 uderzenie, siła 100 % » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Krok 8 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Krok 9 uderzenie, siła 100 % » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Krok 10 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Krok 11 uderzenie, siła 100 % » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Krok 12 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Krok 13 uderzenie, siła 100 % » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Krok 14 pusty » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Krok 15 uderzenie, siła 100 % » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Krok 16 pusty » 27 x 22 dp (touch 48 x 48)
+#8 > touche 793 1179
+#8 DOIGT cell_6_14 « Otwarty hi-hat, Krok 15 »
+#9 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 67f77eb757 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CONTRAST « Otwarty hi-hat » 1.74:1 (needs 4.5:1, 12 sp)
+#9 > appui-long 777 692
+#9 DOIGT pad_15 « Zap »
+#9 DIALOGUE 1.1 s
+#10 ROUTE dialogue:library | MODE pro | EMPREINTE 479a222627 | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 > glisse 450 850 450 300
+#10 DOIGT rien
+#10 DIALOGUE 0.4 s
+#11 ROUTE dialogue:library | MODE pro | EMPREINTE 601647350f | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#11 > touche 858 48
+#11 DOIGT library_close
+#11 DIALOGUE 0.3 s
+#12 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 67f77eb757 | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 752 910
+#12 DOIGT all_pads « Wszystkie pady »
+#13 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE bb91b34b34 | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT CONTRAST « Wszystkie pady » 4.14:1 (needs 4.5:1, 14 sp)
+#13 > touche 706 995
+#13 DOIGT step_6 « Zap, Krok 7 »
+#14 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 8b10f4a94d | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 > glisse 700 1115 700 350
+#14 DOIGT rien
+#15 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 2d2cafc5c0 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT CONTRAST « 1 » 1.34:1 (needs 4.5:1, 12 sp)
+#15 LAYOUT CONTRAST « 2 » 1.42:1 (needs 4.5:1, 12 sp)
+#15 LAYOUT CONTRAST « ⇠ » 4.29:1 (needs 4.5:1, 14 sp)
+#15 LAYOUT CONTRAST « ⇢ » 4.44:1 (needs 4.5:1, 14 sp)
+#15 > touche 450 1040
+#15 DOIGT pad_settings «  Ustawienia pada »
+#16 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE b522ba7503 | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT OVERLAP « Pad 16 · Zap » over the touchable « Zamknij panel » (126 x 28 dp)
+#16 LAYOUT OVERLAP « Słuchaj osobno » over the touchable « Zamknij panel » (107 x 20 dp)
+#16 LAYOUT OVERLAP « Dźwięk » over the touchable « Zamknij panel » (50 x 20 dp)
+#16 LAYOUT OVERLAP « Rim » over the touchable « Zamknij panel » (26 x 20 dp)
+#16 LAYOUT OVERLAP « Cowbell » over the touchable « Zamknij panel » (56 x 20 dp)
+#16 LAYOUT OVERLAP « Conga » over the touchable « Zamknij panel » (44 x 20 dp)
+#16 LAYOUT OVERLAP « Shaker » over the touchable « Zamknij panel » (48 x 20 dp)
+#16 LAYOUT OVERLAP « Niski tom » over the touchable « Zamknij panel » (65 x 20 dp)
+#16 LAYOUT OVERLAP « Średni tom » over the touchable « Zamknij panel » (74 x 20 dp)
+#16 LAYOUT OVERLAP « Wysoki tom » over the touchable « Zamknij panel » (81 x 20 dp)
+#16 LAYOUT OVERLAP « Zap » over the touchable « Zamknij panel » (26 x 20 dp)
+#16 LAYOUT OVERLAP « Percu 1 · Dubstep » over the touchable « Zamknij panel » (118 x 20 dp)
+#16 LAYOUT OVERLAP « Percu 1 · Hard techno » over the touchable « Zamknij panel » (144 x 20 dp)
+#16 LAYOUT OVERLAP « Percu 1 · Minimal » over the touchable « Zamknij panel » (115 x 20 dp)
+#16 LAYOUT OVERLAP « Percu 1 · Riddim » over the touchable « Zamknij panel » (108 x 20 dp)
+#16 LAYOUT OVERLAP « Wszystkie dźwięki… » over the touchable « Zamknij panel » (142 x 20 dp)
+#16 LAYOUT OVERLAP « Głośność pada » over the touchable « Zamknij panel » (99 x 20 dp)
+#16 LAYOUT OVERLAP « 80% » over the touchable « Zamknij panel » (33 x 17 dp)
+#16 LAYOUT OVERLAP « Pan pada » over the touchable « Zamknij panel » (62 x 20 dp)
+#16 LAYOUT OVERLAP « Środek » over the touchable « Zamknij panel » (48 x 17 dp)
+#16 LAYOUT OVERLAP « Wycisz ten pad » over the touchable « Zamknij panel » (104 x 20 dp)
+#16 > glisse 40 1290 40 500
+#16 DOIGT rien (texte « Pan pada »)
+#17 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE b522ba7503 | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 > glisse 450 1000 450 400
+#17 DOIGT rien
+#18 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE b522ba7503 | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 RIEN NE CHANGE (3 écrans identiques)
+#18 > touche 798 279
+#18 DOIGT pad_sheet_close « Zamknij »
+#19 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 2d2cafc5c0 | project=projet-1 no tuto
+#19 SON Son : rien ne joue.
+#19 > glisse 700 1080 700 330
+#19 DOIGT rien
+#20 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 5ce22f90e8 | project=projet-1 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 657 722
+#20 DOIGT record_sample «  Mikrofon »
+#21 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 5d4086fa9b | project=projet-1 no tuto
+#21 SON Son : rien ne joue.
+#21 > attends 2
+#22 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 88e190567a | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 450 845
+#22 DOIGT record_stop «  Stop »
+#23 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 04b777aeea | project=projet-1 no tuto
+#23 SON Son : le pad « Mikrofon 05:12:03 » sonne.
+#23 > touche 294 890
+#23 DOIGT edit_sample « Ustaw dźwięk: początek, koniec, wysokość »
+#24 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 44bbe1caca | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « Ukryj ustawienia dźwięku » 3.95:1 (needs 4.5:1, 14 sp)
+#24 > glisse 20 1000 20 300
+#24 DOIGT rien
+#25 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 67e5ed459b | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 > glisse 852 649 250 649
+#25 DOIGT dans:pad_sound « Koniec »
+#26 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE dff7259746 | project=projet-1 no tuto
+#26 SON Son : rien ne joue.
+#26 > glisse 450 775 380 775
+#26 DOIGT dans:pad_sound « Wysokość »
+#27 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 9157e4d3dd | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 261 914
+#27 DOIGT fit_2 « 2 ★ »
+#28 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 2705e248e2 | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 104 998
+#28 DOIGT dans:pad_sound « Wstecz »
+#29 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE b1e8163caa | project=projet-1 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 236 998
+#29 DOIGT dans:pad_sound « W pętli »
+#30 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE de2e9039e6 | project=projet-1 no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 256 1082
+#30 DOIGT dans:pad_sound « Obwiednia, głośność, grupa tłumienia »
+#31 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE e15884eb3d | project=projet-1 no tuto
+#31 SON Son : rien ne joue.
+#31 LAYOUT CONTRAST « Ukryj obwiednię i grupy » 4.05:1 (needs 4.5:1, 14 sp)
+#31 > glisse 700 1060 700 330
+#31 DOIGT rien
+#32 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 81ad1eed42 | project=projet-1 no tuto
+#32 SON Son : rien ne joue.
+#32 LAYOUT CONTRAST « Wstecz » 3.71:1 (needs 4.5:1, 14 sp)
+#32 LAYOUT CONTRAST « W pętli » 3.71:1 (needs 4.5:1, 14 sp)
+#32 > glisse 450 490 530 490
+#32 DOIGT dans:pad_sound « Głośność »
+#33 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE d9519d2038 | project=projet-1 no tuto
+#33 SON Son : rien ne joue.
+#33 > glisse 48 616 120 616
+#33 DOIGT dans:pad_sound « Atak »
+#34 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE f2c95dfd9e | project=projet-1 no tuto
+#34 SON Son : rien ne joue.
+#34 > glisse 48 742 180 742
+#34 DOIGT dans:pad_sound « Opadanie »
+#35 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 4dccfc15dd | project=projet-1 no tuto
+#35 SON Son : rien ne joue.
+#35 > glisse 852 868 550 868
+#35 DOIGT dans:pad_sound « Podtrzymanie »
+#36 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 31ef0a1a6a | project=projet-1 no tuto
+#36 SON Son : rien ne joue.
+#36 > glisse 49 994 150 994
+#36 DOIGT dans:pad_sound « Zwolnienie »
+#37 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 287d72df25 | project=projet-1 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 264 1117
+#37 DOIGT dans:pad_sound « 2 »
+#38 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE b1915e52aa | project=projet-1 no tuto
+#38 SON Son : rien ne joue.
+#38 > glisse 700 300 700 1200
+#38 DOIGT rien
+#39 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE e9a79b2a27 | project=projet-1 no tuto
+#39 SON Son : rien ne joue.
+#39 LAYOUT CONTRAST «  Zachowaj w mojej bibliotece » 4.42:1 (needs 4.5:1, 14 sp)
+#39 > glisse 20 280 20 1190
+#39 DOIGT rien
+#40 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 45508d1520 | project=projet-1 no tuto
+#40 SON Son : rien ne joue.
+#40 LAYOUT CONTRAST « 2 » 4.00:1 (needs 4.5:1, 14 sp)
+#40 LAYOUT CONTRAST « 3 » 3.82:1 (needs 4.5:1, 14 sp)
+#40 LAYOUT CONTRAST « 4 » 3.52:1 (needs 4.5:1, 14 sp)
+#40 LAYOUT CONTRAST « ? » 4.31:1 (needs 4.5:1, 12 sp)
+#40 > glisse 20 280 20 1190
+#40 DOIGT rien
+#41 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 16a8bb318b | project=projet-1 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 559 479
+#41 DOIGT pad_14 « Conga »
+#42 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE d8f25ed98b | project=projet-1 no tuto
+#42 SON Son : le pad « Conga » sonne.
+#42 LAYOUT CONTRAST « Conga » 4.16:1 (needs 4.5:1, 14 sp)
+#42 > touche 809 782
+#42 DOIGT step_7 « Conga, Krok 8 »
+#43 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE d7df5dc82c | project=projet-1 no tuto
+#43 SON Son : rien ne joue.
+#43 > glisse 20 1190 20 280
+#43 DOIGT guide_bar « Przewodnik »
+#44 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE d7df5dc82c | project=projet-1 no tuto
+#44 SON Son : rien ne joue.
+#44 > glisse 700 1130 700 280
+#44 DOIGT rien (texte « Dotknij komórki, żeby dodać uderzenie, p »)
+#45 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 64bf283403 | project=projet-1 no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT CONTRAST « Dotknij komórki, żeby dodać uderzenie, przesuń palec, żeby namalować kilka. Przytrzymaj uderzenie: siła i rolki (×2 do ×8). » 2.85:1 (needs 4.5:1, 13 sp)
+#45 > touche 254 546
+#45 DOIGT help_Sampel pada « Co to jest „Sampel pada”? »
+#45 AIDE help_Sampel
+#46 ROUTE dialogue:« Sampel pada » | MODE pro | EMPREINTE d71b718e29 | project=projet-1 no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 784 853
+#46 DOIGT #2811 « Jasne »
+#47 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 64bf283403 | project=projet-1 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 450 658
+#47 DOIGT open_library «  Zmień dźwięk »
+#47 DIALOGUE 0.3 s
+#48 ROUTE dialogue:library | MODE pro | EMPREINTE 9018496a95 | project=projet-1 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 450 811
+#48 DOIGT library_folder_Fête « Impreza »
+#48 DIALOGUE 0.3 s
+#49 ROUTE dialogue:library | MODE pro | EMPREINTE c96b774abc | project=projet-1 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 786 930
+#49 DOIGT library_sound_use_3 « Użyj »
+#49 DIALOGUE 0.3 s
+#50 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 60d8e404a8 | project=projet-1 no tuto
+#50 SON Son : le pad « Gwizdek » sonne.
+#50 LAYOUT CUT « „Gwizdek” jest na padzie 15 zamiast „Conga”. » ellipsized (« … »)
+#50 LAYOUT OVERLAP « Mój pierwszy bit » over « „Gwizdek” jest na padzie 15 zamiast „Conga”. » (127 x 19 dp)
+#50 LAYOUT OVERLAP « Mój pierwszy bit » over the touchable « Zamknij » (129 x 19 dp)
+#50 LAYOUT CONTRAST « Cofnij » 3.63:1 (needs 4.5:1, 14 sp)
+#50 LAYOUT LABEL « done_bar » touchable without text nor description
+#50 > glisse 20 1100 20 300
+#50 DOIGT rien
+#51 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 1826b5ddde | project=projet-1 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 294 542
+#51 DOIGT edit_sample « Ustaw dźwięk: początek, koniec, wysokość »
+#52 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 4d3c7960ac | project=projet-1 no tuto
+#52 SON Son : rien ne joue.
+#52 > glisse 20 1100 20 400
+#52 DOIGT rien
+#53 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 14018479b2 | project=projet-1 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 256 734
+#53 DOIGT dans:pad_sound « Obwiednia, głośność, grupa tłumienia »
+#54 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 10d9d87658 | project=projet-1 no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT CONTRAST « Ukryj obwiednię i grupy » 4.01:1 (needs 4.5:1, 14 sp)
+#54 > glisse 20 1100 20 500
+#54 DOIGT rien
+#55 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 8e1aeb3fe1 | project=projet-1 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 264 899
+#55 DOIGT dans:pad_sound « 2 »
+#56 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE d08959b116 | project=projet-1 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 705 183
+#56 DOIGT track_0 « Syntezator »
+#57 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 8ec9f1d78a | project=projet-1 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 236 324
+#57 DOIGT mode_notes « Nuty »
+#58 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0ca39fd7f8 | project=projet-1 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 103 933
+#58 DOIGT chord_mode « Akordy »
+#59 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9a3eae444a | project=projet-1 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 754 777
+#59 DOIGT dans:synth « 1/2 »
+#60 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b8192bd9a6 | project=projet-1 no tuto
+#60 SON Son : rien ne joue.
+#60 > glisse 30 1100 30 400
+#60 DOIGT rien
+#61 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 35283326d5 | project=projet-1 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 132 1040
+#61 DOIGT rien
+#62 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 92655f0ebe | project=projet-1 no tuto
+#62 SON Son : 3 notes du synthé.
+#62 > touche 516 662
+#62 DOIGT rien
+#63 ROUTE synth/tab_Sons | MODE pro | EMPREINTE becbfcb61d | project=projet-1 no tuto
+#63 SON Son : 3 notes du synthé.
+#63 > touche 889 187
+#63 DOIGT rien
+#64 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 47e0db6336 | project=projet-1 no tuto
+#64 SON Son : rien ne joue.
+#64 > glisse 700 186 200 186
+#64 DOIGT track_0 « Syntezator »
+#65 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 627492b1fe | project=projet-1 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 795 186
+#65 DOIGT track_add «  Ścieżka »
+#66 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 491154b330 | project=projet-1 no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT CONTRAST « Piszczący bas z acid house » 1.28:1 (needs 4.5:1, 12 sp)
+#66 LAYOUT CONTRAST « Trzymaj akord: jego nuty jedna po drugiej » 4.08:1 (needs 4.5:1, 12 sp)
+#66 LAYOUT CONTRAST «   Wokal (mikrofon): śpiewaj albo rapuj na utworze » 4.08:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « Pusta ścieżka (podstawowy dźwięk) » 1.48:1 (needs 4.5:1, 14 sp)
+#66 > touche 450 758
+#66 DOIGT track_add_bass « Bas »
+#67 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 56892331a4 | project=projet-1 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 150 746
+#67 DOIGT rien
+#68 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 749ed27e8c | project=projet-1 no tuto
+#68 SON Son : 1 note du synthé.
+#68 > touche 424 746
+#68 DOIGT rien
+#69 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 56892331a4 | project=projet-1 no tuto
+#69 SON Son : rien ne joue.
+#69 > glisse 30 400 30 1100
+#69 DOIGT rien
+#70 ROUTE synth/tab_Sons | MODE pro | EMPREINTE af758c1a0a | project=projet-1 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 575 777
+#70 DOIGT dans:synth « 1/8 »
+#71 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a0c693a18d | project=projet-1 no tuto
+#71 SON Son : rien ne joue.
+#71 > glisse 30 1100 30 400
+#71 DOIGT rien
+#72 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 56892331a4 | project=projet-1 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 150 746
+#72 DOIGT rien
+#73 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 749ed27e8c | project=projet-1 no tuto
+#73 SON Son : 1 note du synthé.
+#73 > touche 424 746
+#73 DOIGT rien
+#74 ROUTE synth/tab_Sons | MODE pro | EMPREINTE fb53d99140 | project=projet-1 no tuto
+#74 SON Son : 1 note du synthé.
+#74 > touche 515 956
+#74 DOIGT rien
+#75 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9795f8589b | project=projet-1 no tuto
+#75 SON Son : 1 note du synthé.
+#75 > touche 697 1040
+#75 DOIGT rien
+#76 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f2762fad09 | project=projet-1 no tuto
+#76 SON Son : 1 note du synthé.
+#76 > touche 601 186
+#76 DOIGT track_sound_1 « Zmień dźwięk: Bas »
+#77 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 3121475907 | project=projet-1 no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT OVERLAP « Dźwięk: Bas » over the touchable « Zamknij panel » (129 x 28 dp)
+#77 LAYOUT OVERLAP « Dotknij dźwięku: zastąpi dźwięk tej ścieżki w całym utworze. » over the touchable « Zamknij panel » (371 x 18 dp)
+#77 LAYOUT OVERLAP « Basy » over the touchable « Zamknij panel » (38 x 24 dp)
+#77 LAYOUT OVERLAP « Okrągły bas » over the touchable « Zamknij panel » (81 x 17 dp)
+#77 LAYOUT OVERLAP « Piła · trzymany » over the touchable « Zamknij panel » (89 x 16 dp)
+#77 LAYOUT OVERLAP « Sub bas » over the touchable « Zamknij panel » (55 x 17 dp)
+#77 LAYOUT OVERLAP « Trójkąt · trzymany » over the touchable « Zamknij panel » (108 x 16 dp)
+#77 LAYOUT OVERLAP « Bas reese » over the touchable « Zamknij panel » (66 x 17 dp)
+#77 LAYOUT OVERLAP « Nowoczesny reese » over the touchable « Zamknij panel » (128 x 17 dp)
+#77 LAYOUT OVERLAP « Piła · 5 głosów · trzymany » over the touchable « Zamknij panel » (92 x 32 dp)
+#77 LAYOUT OVERLAP « Bas wobble » over the touchable « Zamknij panel » (78 x 17 dp)
+#77 LAYOUT OVERLAP « Mówiący bas » over the touchable « Zamknij panel » (89 x 17 dp)
+#77 LAYOUT OVERLAP « Bas growl » over the touchable « Zamknij panel » (67 x 17 dp)
+#77 LAYOUT OVERLAP « Piła · 3 głosy · trzymany » over the touchable « Zamknij panel » (143 x 16 dp)
+#77 LAYOUT OVERLAP « Reese DnB » over the touchable « Zamknij panel » (72 x 17 dp)
+#77 LAYOUT OVERLAP « Bas riddim » over the touchable « Zamknij panel » (72 x 17 dp)
+#77 LAYOUT OVERLAP « Kwadrat · trzymany » over the touchable « Zamknij panel » (116 x 16 dp)
+#77 LAYOUT OVERLAP « Bas neuro » over the touchable « Zamknij panel » (68 x 17 dp)
+#77 LAYOUT OVERLAP « Czysty sub » over the touchable « Zamknij panel » (76 x 17 dp)
+#77 LAYOUT OVERLAP « Toczący się bas » over the touchable « Zamknij panel » (108 x 17 dp)
+#77 LAYOUT OVERLAP « Bas pluck » over the touchable « Zamknij panel » (66 x 17 dp)
+#77 LAYOUT OVERLAP « Piła · krótko » over the touchable « Zamknij panel » (70 x 16 dp)
+#77 LAYOUT OVERLAP « Syntezatorowe 808 » over the touchable « Zamknij panel » (131 x 17 dp)
+#77 LAYOUT OVERLAP « Donk » over the touchable « Zamknij panel » (35 x 17 dp)
+#77 LAYOUT OVERLAP « Trójkąt · krótko » over the touchable « Zamknij panel » (89 x 16 dp)
+#77 LAYOUT OVERLAP « Ciepły sub » over the touchable « Zamknij panel » (71 x 17 dp)
+#77 LAYOUT OVERLAP « Losowo » over the touchable « Zamknij panel » (55 x 20 dp)
+#77 LAYOUT OVERLAP « Zachowaj ten dźwięk » over the touchable « Zamknij panel » (146 x 20 dp)
+#77 LAYOUT OVERLAP « „Zachowaj ten dźwięk” zapisuje go w ulubionych, dla wszystkich twoich projektów. » over the touchable « Zamknij panel » (505 x 18 dp)
+#77 LAYOUT OVERLAP « PRAWDZIWE INSTRUMENTY » over the touchable « Zamknij panel » (191 x 16 dp)
+#77 LAYOUT OVERLAP « Nagrany nuta po nucie. Pobierz raz (najlepiej przez Wi-Fi); do tego czasu ścieżka gra dźwiękiem syntezatora. » over the touchable « Zamknij panel » (520 x 36 dp)
+#77 LAYOUT OVERLAP « Fortepian » over the touchable « Zamknij panel » (64 x 17 dp)
+#77 LAYOUT OVERLAP « Do pobrania: 11 MB » over the touchable « Zamknij panel » (112 x 16 dp)
+#77 LAYOUT OVERLAP « Fortepian koncertowy » over the touchable « Zamknij panel » (147 x 17 dp)
+#77 LAYOUT OVERLAP « Do pobrania: 16 MB » over the touchable « Zamknij panel » (115 x 16 dp)
+#77 > glisse 450 1300 450 200
+#77 DOIGT rien
+#78 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 3836acbdc9 | project=projet-1 no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT OVERLAP « Piła · 5 głosów · trzymany » over the touchable « Zamknij panel » (92 x 9 dp)
+#78 LAYOUT OVERLAP « Smyczki » over the touchable « Zamknij panel » (57 x 17 dp)
+#78 LAYOUT OVERLAP « Do pobrania: 9 MB » over the touchable « Zamknij panel » (109 x 16 dp)
+#78 LAYOUT OVERLAP « Smyczki pizzicato » over the touchable « Zamknij panel » (123 x 17 dp)
+#78 LAYOUT OVERLAP « Do pobrania: 2 MB » over the touchable « Zamknij panel » (108 x 16 dp)
+#78 LAYOUT OVERLAP « Blacha » over the touchable « Zamknij panel » (46 x 17 dp)
+#78 LAYOUT OVERLAP « Do pobrania: 6 MB » over the touchable « Zamknij panel » (109 x 16 dp)
+#78 LAYOUT OVERLAP « Dęte drewniane » over the touchable « Zamknij panel » (105 x 17 dp)
+#78 LAYOUT OVERLAP « Do pobrania: 7 MB » over the touchable « Zamknij panel » (108 x 16 dp)
+#78 LAYOUT OVERLAP « Harfa » over the touchable « Zamknij panel » (37 x 17 dp)
+#78 LAYOUT OVERLAP « Do pobrania: 4 MB » over the touchable « Zamknij panel » (109 x 16 dp)
+#78 LAYOUT OVERLAP « Bas 808 » over the touchable « Zamknij panel » (55 x 17 dp)
+#78 LAYOUT OVERLAP « Ślizga się z nuty na nutę, nic do pobrania » over the touchable « Zamknij panel » (188 x 32 dp)
+#78 LAYOUT OVERLAP « Nagrania: Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, domena publiczna), VS Chamber Orchestra (Versilian Studios, CC0). » over the touchable « Zamknij panel » (550 x 36 dp)
+#78 > retour
+#78 RETOUR
+#79 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f8e2b42a47 | project=projet-1 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 815 1389
+#79 DOIGT tab_Plus « Więcej »
+#80 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 90b662aabb | project=projet-1 no tuto
+#80 SON Son : rien ne joue.
+#80 > glisse 450 1100 450 400
+#80 DOIGT rien
+#81 ROUTE plus/tab_Plus | MODE pro | EMPREINTE fd8f7448cd | project=projet-1 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 268 1389
+#81 DOIGT tab_Sons « Dźwięki »
+#82 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 24f9bdb7c6 | project=projet-1 no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 333 186
+#82 DOIGT sons_Remix « Remix »
+#83 ROUTE remix_page/tab_Sons | MODE pro | EMPREINTE 1df8ad26bc | project=projet-1 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 533 258
+#83 DOIGT audio_page_3 « Generuj »
+#84 ROUTE tab_Sons | MODE pro | EMPREINTE 2d9c785c04 | project=projet-1 no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 380 357
+#84 DOIGT help_Wygeneruj dźwięk « Co to jest „Wygeneruj dźwięk”? »
+#84 AIDE help_Wygeneruj
+#85 ROUTE dialogue:« Wygeneruj dźwięk » | MODE pro | EMPREINTE 835779ee9a | project=projet-1 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 727 823
+#85 DOIGT #8183 « Jasne »
+#86 ROUTE tab_Sons | MODE pro | EMPREINTE 2d9c785c04 | project=projet-1 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 450 499
+#86 DOIGT generate_download « Pobierz model (858 MB) »
+#87 ROUTE tab_Sons | MODE pro | EMPREINTE 2dae9bf029 | project=projet-1 no tuto
+#87 SON Son : rien ne joue.
+#87 > attends 60
+#88 ROUTE tab_Sons | MODE pro | EMPREINTE 2dae9bf029 | project=projet-1 no tuto
+#88 SON Son : rien ne joue.
+#88 > glisse 200 183 800 183
+#88 DOIGT sons_Audio « Wokal »
+#89 ROUTE tab_Sons | MODE pro | EMPREINTE b15fca1349 | project=projet-1 no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 85 183
+#89 DOIGT sons_Rythme « Perkusja »
+#90 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE dfb2f67c5b | project=projet-1 no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 855 114
+#90 DOIGT help_labels_button « Podpisz ekran »
+#90 AIDE help_labels_button
+#91 ROUTE help_labels | MODE pro | EMPREINTE 180cc846c3 | project=projet-1 no tuto
+#91 SON Son : rien ne joue.
+#91 LAYOUT OVERLAP « Cofnij » over « Twoje ścieżki » (11 x 7 dp)
+#91 LAYOUT OVERLAP « Tempo » over « Graj na żywo » (35 x 6 dp)
+#91 LAYOUT OVERLAP « Kolejność części » over the touchable « Moje projekty » (55 x 13 dp)
+#91 LAYOUT OVERLAP « Twoje ścieżki » over the touchable « Cofnij » (24 x 13 dp)
+#91 LAYOUT OVERLAP « Twoje ścieżki » over the touchable « Ponów » (14 x 13 dp)
+#91 LAYOUT OVERLAP « Głośności » over the touchable « Graj utwór Graj utwór » (29 x 13 dp)
+#91 LAYOUT OVERLAP « Graj na żywo » over the touchable « Tempo: 100 BPM Zmień tempo » (64 x 13 dp)
+#91 LAYOUT OVERLAP « Projekty, pomoc » over the touchable « Udostępnij mój utwór » (62 x 13 dp)
+#91 LAYOUT OVERLAP « Ukryj podpisy » over the touchable « Otwórz Przewodnik zwinięte » (69 x 9 dp)
+#91 LAYOUT OVERLAP « 🐞 Zgłoś błąd » over the touchable « Otwórz Przewodnik zwinięte » (64 x 9 dp)
+#91 > touche 352 1199
+#91 DOIGT help_labels_hide « Ukryj podpisy »
+#91 AIDE help_labels_hide
+#92 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE dfb2f67c5b | project=projet-1 no tuto
+#92 SON Son : rien ne joue.
+#92 > glisse 20 300 20 1130
+#92 DOIGT rien
+#93 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 56af028424 | project=projet-1 no tuto
+#93 SON Son : rien ne joue.
+#93 > glisse 20 280 20 1190
+#93 DOIGT rien
+#94 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 0419f99e10 | project=projet-1 no tuto
+#94 SON Son : rien ne joue.
+#94 > glisse 20 280 20 1190
+#94 DOIGT rien
+#95 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 4e1534bea9 | project=projet-1 no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 286 408
+#95 DOIGT help_Krok « Co to jest „Krok”? »
+#95 AIDE help_Krok
+#96 ROUTE dialogue:« Krok » | MODE pro | EMPREINTE 1c4893f472 | project=projet-1 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 784 868
+#96 DOIGT #8802 « Jasne »
+#97 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 4e1534bea9 | project=projet-1 no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 744 745
+#97 DOIGT clear_pad « Wyczyść »
+#98 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 9fec389ee2 | project=projet-1 no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 198 1293
+#98 DOIGT thumb_undo « Cofnij »
+#99 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 162d595b50 | project=projet-1 no tuto
+#99 SON Son : rien ne joue.
+#99 > touche 550 183
+#99 DOIGT sons_Remix « Remix »
+#100 ROUTE remix_page/tab_Sons | MODE pro | EMPREINTE ad7ccd2b8b | project=projet-1 no tuto
+#100 SON Son : rien ne joue.
+#100 > touche 533 258
+#100 DOIGT audio_page_3 « Generuj »
+#101 ROUTE tab_Sons | MODE pro | EMPREINTE 6c8362f0b4 | project=projet-1 no tuto
+#101 SON Son : rien ne joue.
+#101 > attends 120
+#102 ROUTE tab_Sons | MODE pro | EMPREINTE 6c8362f0b4 | project=projet-1 no tuto
+#102 SON Son : rien ne joue.
+#102 > touche 450 577
+#102 DOIGT dans:generate_model « Anuluj »
+#103 ROUTE tab_Sons | MODE pro | EMPREINTE 6c8362f0b4 | project=projet-1 no tuto
+#103 SON Son : rien ne joue.
+#103 > attends 20
+#104 ROUTE tab_Sons | MODE pro | EMPREINTE 6c8362f0b4 | project=projet-1 no tuto
+#104 SON Son : rien ne joue.
+#104 > touche 450 577
+#104 DOIGT dans:generate_model « Anuluj »
+#105 ROUTE tab_Sons | MODE pro | EMPREINTE 6c8362f0b4 | project=projet-1 no tuto
+#105 SON Son : rien ne joue.
+#105 RIEN NE CHANGE (3 écrans identiques)
+#105 > touche 855 42
+#105 DOIGT top_play « Graj tę część »
+#106 ROUTE tab_Sons | MODE pro | EMPREINTE bb2896e3d0 | project=projet-1 no tuto
+#106 SON Son : la musique du projet joue en boucle.
+#106 > touche 855 42
+#106 DOIGT top_play « Stop »
+#107 ROUTE tab_Sons | MODE pro | EMPREINTE 6c8362f0b4 | project=projet-1 no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 815 1389
+#107 DOIGT tab_Plus « Więcej »
+#108 ROUTE plus/tab_Plus | MODE pro | EMPREINTE e97edd7d1b | project=projet-1 no tuto
+#108 SON Son : rien ne joue.
+#108 > touche 450 525
+#108 DOIGT tool_Aide « Pomoc »
+#109 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 76306b9e4f | project=projet-1 no tuto
+#109 SON Son : rien ne joue.
+#109 > touche 450 519
+#109 DOIGT help_guide « Zobacz ponownie szybkie wprowadzenie »
+#109 AIDE help_guide
+#110 ROUTE dialogue:guide | MODE pro | EMPREINTE cb0d6e2d39 | project=projet-1 no tuto
+#110 SON Son : rien ne joue.
+#110 LAYOUT CONTRAST « Twórz muzykę na swoim urządzeniu: bity, Acid 303, syntezator, a nawet remiksy ulubionych piosenek. » 1.58:1 (needs 4.5:1, 16 sp)
+#110 LAYOUT CONTRAST « Pomiń » 1.69:1 (needs 4.5:1, 14 sp)
+#110 LAYOUT CONTRAST « Dalej » 1.69:1 (needs 4.5:1, 14 sp)
+#110 > touche 807 874
+#110 DOIGT guide_next « Dalej »
+#111 ROUTE dialogue:guide | MODE pro | EMPREINTE d32265b7ed | project=projet-1 no tuto
+#111 SON Son : rien ne joue.
+#111 LAYOUT CONTRAST « 📁 Nazwa utworu: dotknij jej, żeby otwierać, tworzyć lub udostępniać swoje utwory. » 1.58:1 (needs 4.5:1, 16 sp)
+#111 LAYOUT CONTRAST « ● Nagrywanie: to, co grasz (klawiatura, pady, klawiatura MIDI), zapisuje się w rytmie. » 1.92:1 (needs 4.5:1, 16 sp)
+#111 LAYOUT CONTRAST « Pomiń » 1.74:1 (needs 4.5:1, 14 sp)
+#111 LAYOUT CONTRAST « Wstecz » 1.74:1 (needs 4.5:1, 14 sp)
+#111 LAYOUT CONTRAST « Dalej » 1.74:1 (needs 4.5:1, 14 sp)
+#111 > touche 807 991
+#111 DOIGT guide_next « Dalej »
+#112 ROUTE dialogue:guide | MODE pro | EMPREINTE e560d52810 | project=projet-1 no tuto
+#112 SON Son : rien ne joue.
+#112 LAYOUT CONTRAST « Struktura: części utworu na osi czasu; dwa dotknięcia na komórce ją otwierają. » 1.92:1 (needs 4.5:1, 16 sp)
+#112 LAYOUT CONTRAST « Dźwięki: perkusja, Acid 303, wokal i każda ścieżka instrumentu, jako przyciski u góry. » 1.92:1 (needs 4.5:1, 16 sp)
+#112 > touche 807 1045
+#112 DOIGT guide_next « Dalej »
+#113 ROUTE dialogue:guide | MODE pro | EMPREINTE 97dcdebafc | project=projet-1 no tuto
+#113 SON Son : rien ne joue.
+#113 LAYOUT CONTRAST « Na gałce: przesuń w górę lub w dół; dwa dotknięcia ją resetują. » 2.08:1 (needs 4.5:1, 16 sp)
+#113 LAYOUT CONTRAST « Pomyłka? ↶ naprawia wszystko, ile razy chcesz. » 1.47:1 (needs 4.5:1, 16 sp)
+#113 > touche 807 883
+#113 DOIGT guide_next « Dalej »
+#114 ROUTE dialogue:guide | MODE pro | EMPREINTE 6bb4abcd73 | project=projet-1 no tuto
+#114 SON Son : rien ne joue.
+#114 LAYOUT CONTRAST « Żeby udostępnić: ⤴ tuż nad kartami; ekran w poziomie lub tablet: na samej górze. » 1.94:1 (needs 4.5:1, 16 sp)
+#114 LAYOUT CONTRAST « To wprowadzenie znajdziesz znowu w Więcej › Pomoc. » 1.92:1 (needs 4.5:1, 16 sp)
+#114 LAYOUT CONTRAST « Wstecz » 4.29:1 (needs 4.5:1, 14 sp)
+#114 > touche 799 901
+#114 DOIGT guide_next « Jazda! »
+#115 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 76306b9e4f | project=projet-1 no tuto
+#115 SON Son : rien ne joue.
+#115 > fin
+#115 BENCH-VERDICT ok where=seat.fin
+#115 FIN : fin

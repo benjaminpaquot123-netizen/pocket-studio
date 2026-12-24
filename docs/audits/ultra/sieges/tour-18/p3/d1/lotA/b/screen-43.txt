@@ -1,0 +1,15 @@
+Écran 43 (588x1278)
+dessin @ 294,394
+texte « Souffle montant » @ 226,466
+texte « Fermer » @ 496,466
+texte « Volume » @ 267,540
+texte « −15 » @ 537,540
+curseur [état « −15 », à 33 %, poignée @ 207,614] @ 294,614
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 350,708
+bouton ▶ « Écouter seule » @ 163,708
+icône (barres de son) «   Changer le son » @ 294,802
+icône (crayon) «   Renommer » @ 294,889
+champ « Nom 15/24 » contenu « Souffle montant » @ 250,1016
+icône ✕ @ 429,1003
+texte « OK » @ 508,1016
+icône (poubelle) «   Supprimer la piste (Annuler possible) » @ 294,1189

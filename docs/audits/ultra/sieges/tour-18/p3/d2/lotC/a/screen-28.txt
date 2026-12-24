@@ -1,0 +1,58 @@
+Écran 28 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Perkusja 16 padów » [sélectionné] @ 86,183
+onglet « Acid 303 Pętla acid » @ 245,183
+onglet « Wokal Mikrofon » @ 401,183
+onglet « Remix Rozdziel » @ 550,183
+bouton « Syntezator » @ 705,183
+bouton «  Ścieżka » + [coupé] @ 835,183
+image → @ 889,184
+texte « Część: A » @ 65,243
+texte « 0,97 s · rozsuń palce, żeby powiększyć » @ 221,419
+texte « Początek » @ 417,460
+texte « 0,00 s » @ 825,460
+curseur [état « 0,00 s », à 0 %, poignée @ 48,523] @ 450,523
+texte « Koniec » @ 417,586
+texte « 0,97 s » @ 825,586
+curseur [état « 0,97 s », à 25 %, poignée @ 254,649] @ 450,649
+texte « Wysokość » @ 410,712
+texte « -4 półt. » @ 818,712
+curseur [état « -4 półt. », à 41 %, poignée @ 383,775] @ 450,775
+bouton « ? » @ 673,844
+texte « Dopasuj do tempa: 2 ćw. przy 100 BPM, wysokość bez zmian » @ 347,845
+bouton « Nie » @ 84,914
+bouton « 1 » @ 171,914
+bouton « 2 ★ » [sélectionné] @ 261,914
+bouton « 4 » @ 351,914
+bouton « 8 » @ 432,914
+bouton « 16 » @ 513,914
+bouton « 32 » @ 596,914
+bouton « Wstecz » @ 104,998
+bouton « W pętli » @ 236,998
+texte « Obwiednia, głośność, grupa tłumienia » @ 256,1082
+bouton « ? » @ 491,1082
+bouton ✂ «  Pokrój na plasterki » [coupé] @ 450,1160
+bouton (boussole) « Przewodnik  · Dodaj melodię 23 % » ⌃ [état « zwinięte »] @ 450,1221
+icône (dossier ouvert) « Utwory » @ 48,1293
+icône ↶ « Cofnij » @ 198,1293
+icône ↷ « Ponów » [désactivé] @ 341,1293
+bouton ▶ « utwór » @ 485,1293
+texte « 100 Tempo » @ 634,1293
+icône (trois points reliés) « Udostępnij » @ 788,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » [sélectionné] @ 268,1389
+onglet (curseurs) « Miks » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

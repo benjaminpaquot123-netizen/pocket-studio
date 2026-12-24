@@ -1,0 +1,17 @@
+welcome
+mode_step
+dialogue:wizard
+simple_tracks/tab_simple_Morceau
+tab_simple_Morceau
+dialogue:sound_chooser
+synth/tab_simple_Clavier
+tab_simple_Clavier
+dialogue:simple_track_sheet
+session/tab_simple_Morceau
+dialogue:part_sheet
+plus
+help_page
+launch
+dialogue:song_guide
+recette
+dialogue:projects

@@ -1,0 +1,749 @@
+#0 SIEGE lang=it device=phone411 font=100 mode=pro theme=Night fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.7 simule_s=2.4 jvm_s=333.2 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE b24b386a52 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « Pro » 4.18:1 (needs 4.5:1, 13 sp)
+#1 > touche 308 499
+#1 DOIGT launch_new « Nuovo brano »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE 3391e35933 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 308 1155
+#2 DOIGT start_others « Altri modi per iniziare »
+#3 ROUTE dialogue:new_project | MODE pro | EMPREINTE cc905f31a4 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 474 1305
+#3 DOIGT scroll_hint « ↓ Più in basso »
+#4 ROUTE dialogue:new_project | MODE pro | EMPREINTE 0974c93d3f | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 308 825
+#4 DOIGT quick_family_Autres « Altri »
+#5 ROUTE dialogue:new_project | MODE pro | EMPREINTE c93f7ff32f | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 308 300 308 1250
+#5 DOIGT rien
+#6 ROUTE dialogue:new_project | MODE pro | EMPREINTE cc905f31a4 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 308 933
+#6 DOIGT start_empty « Parto da zero »
+#7 ROUTE dialogue:mode_step | MODE pro | EMPREINTE b1dc2eacdd | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 308 921
+#7 DOIGT mode_card_pro « Pro »
+#8 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE a03bcf2b64 | project=p-fe067dd4 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 73 114
+#8 DOIGT top_tempo « Tempo: 120 BPM »
+#9 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE bd59e548ea | project=p-fe067dd4 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT OVERLAP « Tempo » over the touchable « Chiudi pannello » (73 x 28 dp)
+#9 LAYOUT OVERLAP « ? » over the touchable « Chiudi pannello » (7 x 15 dp)
+#9 LAYOUT OVERLAP « Chiudi » over the touchable « Chiudi pannello » (45 x 20 dp)
+#9 LAYOUT OVERLAP « 120 » over the touchable « Chiudi pannello » (86 x 53 dp)
+#9 LAYOUT OVERLAP «  BPM » over the touchable « Chiudi pannello » (39 x 24 dp)
+#9 LAYOUT OVERLAP « Tra 40 e 300 » over the touchable « Chiudi pannello » (87 x 20 dp)
+#9 LAYOUT OVERLAP « 70 » over the touchable « Chiudi pannello » (21 x 19 dp)
+#9 LAYOUT OVERLAP « 90 » over the touchable « Chiudi pannello » (21 x 19 dp)
+#9 LAYOUT OVERLAP « 120 » over the touchable « Chiudi pannello » (32 x 19 dp)
+#9 LAYOUT OVERLAP « 140 » over the touchable « Chiudi pannello » (32 x 19 dp)
+#9 LAYOUT OVERLAP « 174 » over the touchable « Chiudi pannello » (32 x 19 dp)
+#9 LAYOUT OVERLAP « ½ » over the touchable « Chiudi pannello » (14 x 24 dp)
+#9 LAYOUT OVERLAP « ×2 » over the touchable « Chiudi pannello » (21 x 24 dp)
+#9 LAYOUT OVERLAP « 1 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 2 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 3 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 4 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 5 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 6 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 7 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 8 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 9 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 0 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#9 LAYOUT OVERLAP « OK » over the touchable « Chiudi pannello » (33 x 27 dp)
+#9 LAYOUT OVERLAP « Batti a tempo » over the touchable « Chiudi pannello » (101 x 24 dp)
+#9 LAYOUT OVERLAP « Tocca qui a ogni battito: il tempo segue. » over the touchable « Chiudi pannello » (242 x 18 dp)
+#9 > touche 355 771
+#9 DOIGT tempo_preset_140 « 140 »
+#10 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 36ab885244 | project=p-fe067dd4 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 540 535
+#10 DOIGT pad_11 « Cowbell »
+#11 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE aa26b85328 | project=p-fe067dd4 no tuto
+#11 SON Son : le pad « Cowbell » sonne.
+#11 > touche 56 1251
+#11 DOIGT tab_Structure « Struttura »
+#12 ROUTE session/tab_Structure | MODE pro | EMPREINTE 9873b3c887 | project=p-fe067dd4 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CONTRAST « Linea del tempo » 2.69:1 (needs 3.0:1, 14 sp)
+#12 > touche 178 1007
+#12 DOIGT meter_3 « 3/4 »
+#13 ROUTE session/tab_Structure | MODE pro | EMPREINTE a1a200d4c2 | project=p-fe067dd4 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 349 673
+#13 DOIGT song_end_1 « ricomincia »
+#14 ROUTE session/tab_Structure | MODE pro | EMPREINTE 5ac38861fb | project=p-fe067dd4 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 181 1251
+#14 DOIGT tab_Sons « Suoni »
+#15 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 9c2e0c518d | project=p-fe067dd4 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 498 870
+#15 DOIGT all_pads « Tutti i pad »
+#16 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 2ef5c71626 | project=p-fe067dd4 no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT TARGET « Kick, Passo 1 vuoto » 22 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick, Passo 2 vuoto » 22 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick, Passo 3 vuoto » 22 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick, Passo 4 vuoto » 22 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick, Passo 5 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick, Passo 6 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick, Passo 7 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick, Passo 8 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick, Passo 9 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick, Passo 10 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick, Passo 11 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick, Passo 12 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick 2, Passo 1 vuoto » 22 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick 2, Passo 2 vuoto » 22 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick 2, Passo 3 vuoto » 22 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick 2, Passo 4 vuoto » 22 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick 2, Passo 5 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick 2, Passo 6 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick 2, Passo 7 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick 2, Passo 8 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick 2, Passo 9 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick 2, Passo 10 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick 2, Passo 11 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Kick 2, Passo 12 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Rullante, Passo 1 vuoto » 22 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Rullante, Passo 2 vuoto » 22 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Rullante, Passo 3 vuoto » 22 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Rullante, Passo 4 vuoto » 22 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Rullante, Passo 5 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Rullante, Passo 6 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Rullante, Passo 7 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Rullante, Passo 8 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Rullante, Passo 9 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Rullante, Passo 10 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Rullante, Passo 11 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Rullante, Passo 12 vuoto » 21 x 22 dp (touch 48 x 48)
+#16 > touche 169 934
+#16 DOIGT cell_0_0 « Kick, Passo 1 »
+#17 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE e185b27c06 | project=p-fe067dd4 no tuto
+#17 SON Son : rien ne joue.
+#17 LAYOUT TARGET « Kick, Passo 1 colpo, forza 100 % » 22 x 22 dp (touch 48 x 48)
+#17 > touche 313 1006
+#17 DOIGT cell_2_4 « Rullante, Passo 5 »
+#18 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 0dfdc3ca30 | project=p-fe067dd4 no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT TARGET « Rullante, Passo 5 colpo, forza 100 % » 21 x 22 dp (touch 48 x 48)
+#18 > touche 453 1006
+#18 DOIGT cell_2_8 « Rullante, Passo 9 »
+#19 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE b845976c80 | project=p-fe067dd4 no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT TARGET « Rullante, Passo 9 colpo, forza 100 % » 21 x 22 dp (touch 48 x 48)
+#19 > touche 580 183
+#19 DOIGT track_add «  Traccia »
+#20 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 4980435d5b | project=p-fe067dd4 no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT CONTRAST « Acid 303 » 2.99:1 (needs 4.5:1, 14 sp)
+#20 LAYOUT CONTRAST « Melodia (lead) » 3.51:1 (needs 4.5:1, 14 sp)
+#20 LAYOUT CONTRAST « Un suono acuto per una piccola melodia » 3.37:1 (needs 4.5:1, 12 sp)
+#20 LAYOUT CONTRAST « Accordi (pad) » 3.48:1 (needs 4.5:1, 14 sp)
+#20 LAYOUT CONTRAST « Accordi tenuti per l'atmosfera » 3.41:1 (needs 4.5:1, 12 sp)
+#20 LAYOUT CONTRAST «   Voce (microfono): canta o rappa sul brano » 3.27:1 (needs 4.5:1, 14 sp)
+#20 > touche 308 168
+#20 DOIGT track_add_write «   Scrivi una melodia per me »
+#21 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 53bda742bb | project=p-fe067dd4 no tuto
+#21 SON Son : rien ne joue.
+#21 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « Do 3 Suona » (23 x 40 dp)
+#21 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « Re 3 Suona » (23 x 40 dp)
+#21 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « Mi 3 Suona » (23 x 40 dp)
+#21 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « Fa 3 Suona » (23 x 40 dp)
+#21 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « Sol 3 Suona » (23 x 40 dp)
+#21 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « La 3 Suona » (23 x 40 dp)
+#21 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « Si 3 Suona » (23 x 40 dp)
+#21 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « Do 4 Suona » (23 x 40 dp)
+#21 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « Re 4 Suona » (23 x 40 dp)
+#21 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « Mi 4 Suona » (23 x 40 dp)
+#21 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « Fa 4 Suona » (23 x 40 dp)
+#21 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « Sol 4 Suona » (23 x 40 dp)
+#21 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « La 4 Suona » (19 x 40 dp)
+#21 LAYOUT OVERLAP « Capito » floats over the touchable « Sol 4 Suona » (9 x 8 dp)
+#21 LAYOUT OVERLAP « Capito » floats over the touchable « La 4 Suona » (23 x 8 dp)
+#21 LAYOUT OVERLAP « Capito » floats over the touchable « Si 4 Suona » (23 x 8 dp)
+#21 LAYOUT TARGET « Do 3 Do Suona » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Re 3 Suona » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Mi 3 Suona » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Fa 3 Suona » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Sol 3 Suona » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « La 3 Suona » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Si 3 Suona » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Do 4 Do Suona » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Re 4 Suona » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Mi 4 Suona » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Fa 4 Suona » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Sol 4 Suona » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « La 4 Suona » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Si 4 Suona » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Do# 3 Suona » 16 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « Re# 3 Suona » 16 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « Fa# 3 Suona » 16 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « Sol# 3 Suona » 16 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « La# 3 Suona » 16 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « Do# 4 Suona » 16 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « Re# 4 Suona » 16 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « Fa# 4 Suona » 16 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « Sol# 4 Suona » 16 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « La# 4 Suona » 16 x 91 dp (touch 48 x 91)
+#21 > touche 308 1083
+#21 DOIGT guide_bar « Guida »
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE 296230386e | project=p-fe067dd4 no tuto
+#22 SON Son : rien ne joue.
+#22 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « Conteggio: 1 battuta » (58 x 31 dp)
+#22 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « Tieni quello che ho appena suonato » (38 x 27 dp)
+#22 LAYOUT OVERLAP « Capito » over the touchable « Tieni quello che ho appena suonato » (29 x 7 dp)
+#22 LAYOUT OVERLAP « Capito » floats over the touchable « Tieni quello che ho appena suonato » (41 x 17 dp)
+#22 LAYOUT OVERLAP « Capito » floats over the touchable « Cos'è “Registrare con la tastiera”? ? » (21 x 8 dp)
+#22 > touche 308 898
+#22 DOIGT guide_open_acid « Apri la schermata: Genera una linea Acid »
+#23 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 015c8af844 | project=p-fe067dd4 no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT OVERLAP « Capito » floats over the touchable « – » (41 x 28 dp)
+#23 LAYOUT OVERLAP « Capito » floats over the touchable « – » (17 x 4 dp)
+#23 LAYOUT OVERLAP « Capito » floats over the touchable « – » (37 x 28 dp)
+#23 LAYOUT OVERLAP « Capito » floats over the touchable « – » (41 x 4 dp)
+#23 LAYOUT CONTRAST « Loop acido » 2.40:1 (needs 4.5:1, 12 sp)
+#23 LAYOUT CONTRAST « Microfono » 2.80:1 (needs 4.5:1, 12 sp)
+#23 LAYOUT CONTRAST « Separa » 2.80:1 (needs 4.5:1, 12 sp)
+#23 LAYOUT CONTRAST « Lead » 2.80:1 (needs 4.5:1, 12 sp)
+#23 LAYOUT CONTRAST « 80% » 3.63:1 (needs 4.5:1, 14 sp)
+#23 LAYOUT CONTRAST « LINEA DI BASSO · BASE DO » 3.90:1 (needs 4.5:1, 12 sp)
+#23 LAYOUT CONTRAST « ? » 2.33:1 (needs 4.5:1, 12 sp)
+#23 LAYOUT CONTRAST « Do Re Mi » 2.71:1 (needs 4.5:1, 14 sp)
+#23 LAYOUT CONTRAST « 1 battuta » 2.72:1 (needs 4.5:1, 14 sp)
+#23 LAYOUT CONTRAST « 2 » 2.72:1 (needs 4.5:1, 14 sp)
+#23 LAYOUT CONTRAST « 3 » 2.72:1 (needs 4.5:1, 14 sp)
+#23 LAYOUT CONTRAST « 4 » 2.72:1 (needs 4.5:1, 14 sp)
+#23 LAYOUT CONTRAST « Salvato » 3.76:1 (needs 4.5:1, 13 sp)
+#23 LAYOUT CONTRAST «  BPM » 3.00:1 (needs 4.5:1, 12 sp)
+#23 LAYOUT CONTRAST « ? » 2.94:1 (needs 3.0:1, 16 sp)
+#23 LAYOUT CONTRAST « 20 % » 2.94:1 (needs 4.5:1, 13 sp)
+#23 LAYOUT CONTRAST « Brani » 2.93:1 (needs 4.5:1, 11 sp)
+#23 LAYOUT CONTRAST « Annulla » 2.93:1 (needs 4.5:1, 11 sp)
+#23 LAYOUT CONTRAST « Tempo » 2.93:1 (needs 4.5:1, 11 sp)
+#23 LAYOUT CONTRAST « Condividi » 2.93:1 (needs 4.5:1, 11 sp)
+#23 LAYOUT CONTRAST « Struttura » 2.96:1 (needs 4.5:1, 13 sp)
+#23 LAYOUT CONTRAST « Suoni » 3.84:1 (needs 4.5:1, 13 sp)
+#23 LAYOUT CONTRAST « Mix » 2.96:1 (needs 4.5:1, 13 sp)
+#23 LAYOUT CONTRAST « Live » 2.96:1 (needs 4.5:1, 13 sp)
+#23 LAYOUT CONTRAST « Altro » 2.96:1 (needs 4.5:1, 13 sp)
+#23 > touche 308 405
+#23 DOIGT acid_generate « Generami un pattern »
+#24 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 1ce11b057b | project=p-fe067dd4 no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « 8 » 2.72:1 (needs 4.5:1, 14 sp)
+#24 LAYOUT CONTRAST « Do » 3.77:1 (needs 4.5:1, 12 sp)
+#24 LAYOUT CONTRAST « Re# » 3.77:1 (needs 4.5:1, 12 sp)
+#24 LAYOUT CONTRAST « ↑↑ » 2.95:1 (needs 4.5:1, 11 sp)
+#24 LAYOUT CONTRAST « Do » 3.12:1 (needs 4.5:1, 12 sp)
+#24 LAYOUT CONTRAST « 27 % » 2.94:1 (needs 4.5:1, 13 sp)
+#24 > touche 534 993
+#24 DOIGT notice_close « Capito »
+#25 ROUTE acid/tab_Sons | MODE pro | EMPREINTE ca38f74f2b | project=p-fe067dd4 no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT OVERLAP « – » over « Il parametro è qui. La Guida ti aspetta nella sua barra, in basso. » (6 x 24 dp)
+#25 LAYOUT OVERLAP « Tocca un passo per modificarlo. Colore pieno = accento, ⌒ = slide, ↑ = ottava sopra (Up), ↓ = sotto (Down), – = pausa, 🔒 = tenuto dal generatore. » over « Capito » (46 x 20 dp)
+#25 > touche 506 963
+#25 DOIGT guide_spot_close « Capito »
+#26 ROUTE acid/tab_Sons | MODE pro | EMPREINTE fee7b88e2f | project=p-fe067dd4 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 221 620
+#26 DOIGT acid_bars_1 « 1 battuta »
+#27 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 6f3457e205 | project=p-fe067dd4 no tuto
+#27 SON Son : rien ne joue.
+#27 > glisse 540 183 60 183
+#27 DOIGT track_1 « Melodia »
+#28 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 8121ad860b | project=p-fe067dd4 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 513 183
+#28 DOIGT track_add «  Traccia »
+#29 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 4980435d5b | project=p-fe067dd4 no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT CONTRAST « Tieni un accordo: le sue note una per una » 3.27:1 (needs 4.5:1, 12 sp)
+#29 LAYOUT CONTRAST « Pluck / percussivo » 3.34:1 (needs 4.5:1, 14 sp)
+#29 > touche 308 168
+#29 DOIGT track_add_write «   Scrivi una melodia per me »
+#30 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3b9c7c24cb | project=p-fe067dd4 no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 208 324
+#30 DOIGT mode_notes « Note »
+#31 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f6f91b0c1f | project=p-fe067dd4 no tuto
+#31 SON Son : rien ne joue.
+#31 LAYOUT CUT « 11 » lines dropped (more lines than room)
+#31 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « Si4 Suona » (36 x 13 dp)
+#31 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « La#4 Suona » (36 x 25 dp)
+#31 LAYOUT TARGET « 11 » 17 x 32 dp (touch 48 x 48)
+#31 > touche 240 387
+#31 DOIGT dans:synth « 11 batt. »
+#32 ROUTE dialogue:loop_bars_1 | MODE pro | EMPREINTE dcfd1e4180 | project=p-fe067dd4 no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 269 615
+#32 DOIGT loop_bars_4 « 4 battute »
+#33 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 98de517efb | project=p-fe067dd4 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 77 186
+#33 DOIGT track_0 « Synth »
+#34 ROUTE synth/tab_Sons | MODE pro | EMPREINTE dc9b3421a0 | project=p-fe067dd4 no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « Fa#3 Suona » (36 x 13 dp)
+#34 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « Fa3 Suona » (36 x 25 dp)
+#34 LAYOUT CONTRAST « 1/8 » 1.45:1 (needs 4.5:1, 14 sp)
+#34 > touche 112 741
+#34 DOIGT rien
+#35 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 8320f80cb6 | project=p-fe067dd4 no tuto
+#35 SON Son : 1 note du synthé.
+#35 > touche 270 589
+#35 DOIGT rien
+#36 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 56bf2d0b44 | project=p-fe067dd4 no tuto
+#36 SON Son : 1 note du synthé.
+#36 > touche 428 589
+#36 DOIGT rien
+#37 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 72b251d5a9 | project=p-fe067dd4 no tuto
+#37 SON Son : 1 note du synthé.
+#37 > touche 379 186
+#37 DOIGT track_1 « Melodia »
+#38 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 415a164225 | project=p-fe067dd4 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « Do5 Suona » (36 x 13 dp)
+#38 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « Si4 Suona » (36 x 25 dp)
+#38 > touche 240 387
+#38 DOIGT dans:synth « 11 batt. »
+#39 ROUTE dialogue:loop_bars_1 | MODE pro | EMPREINTE dcfd1e4180 | project=p-fe067dd4 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 269 615
+#39 DOIGT loop_bars_4 « 4 battute »
+#40 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4552833817 | project=p-fe067dd4 no tuto
+#40 SON Son : rien ne joue.
+#40 > glisse 540 186 60 186
+#40 DOIGT track_2 « Melodia 2 »
+#41 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 94e1d4e3f8 | project=p-fe067dd4 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 513 186
+#41 DOIGT track_add «  Traccia »
+#42 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 4980435d5b | project=p-fe067dd4 no tuto
+#42 SON Son : rien ne joue.
+#42 LAYOUT CONTRAST « Melodia (lead) » 1.70:1 (needs 4.5:1, 14 sp)
+#42 LAYOUT CONTRAST « Accordi tenuti per l'atmosfera » 1.28:1 (needs 4.5:1, 12 sp)
+#42 LAYOUT CONTRAST « Basso » 1.64:1 (needs 4.5:1, 14 sp)
+#42 LAYOUT CONTRAST « Le note gravi sotto la batteria » 1.90:1 (needs 4.5:1, 12 sp)
+#42 LAYOUT CONTRAST « Basso 808 » 1.65:1 (needs 4.5:1, 14 sp)
+#42 LAYOUT CONTRAST « Il basso trap che scivola da una nota all'altra » 2.77:1 (needs 4.5:1, 12 sp)
+#42 LAYOUT CONTRAST « Arpeggio » 1.72:1 (needs 4.5:1, 14 sp)
+#42 LAYOUT CONTRAST « Tieni un accordo: le sue note una per una » 2.77:1 (needs 4.5:1, 12 sp)
+#42 > touche 308 688
+#42 DOIGT track_add_bass « Basso »
+#43 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9ba2eb5963 | project=p-fe067dd4 no tuto
+#43 SON Son : rien ne joue.
+#43 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « Si1 Suona » (36 x 13 dp)
+#43 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » over the touchable « La#1 Suona » (36 x 25 dp)
+#43 > touche 103 931
+#43 DOIGT rien
+#44 ROUTE synth/tab_Sons | MODE pro | EMPREINTE dfec3f8bc4 | project=p-fe067dd4 no tuto
+#44 SON Son : 1 note du synthé.
+#44 > touche 343 741
+#44 DOIGT rien
+#45 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 32d768b456 | project=p-fe067dd4 no tuto
+#45 SON Son : 1 note du synthé.
+#45 > touche 405 42
+#45 DOIGT top_scene « Parte attuale: A. Tocca per cambiare par »
+#46 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE cd771cab55 | project=p-fe067dd4 no tuto
+#46 SON Son : rien ne joue.
+#46 > retour
+#46 RETOUR
+#47 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 55ccf59f69 | project=p-fe067dd4 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 56 1251
+#47 DOIGT tab_Structure « Struttura »
+#48 ROUTE session/tab_Structure | MODE pro | EMPREINTE 285a064f1f | project=p-fe067dd4 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 96 457
+#48 DOIGT add_part_0 « + A »
+#49 ROUTE session/tab_Structure | MODE pro | EMPREINTE 22d86a26fc | project=p-fe067dd4 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 329 457
+#49 DOIGT add_part_new_copy « + Nuova parte (copia di A) »
+#50 ROUTE session/tab_Structure | MODE pro | EMPREINTE bce3e2c1fd | project=p-fe067dd4 no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 211 538
+#50 DOIGT add_part_new_copy « + Nuova parte (copia di B) »
+#51 ROUTE session/tab_Structure | MODE pro | EMPREINTE 80d164e9e7 | project=p-fe067dd4 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 212 538
+#51 DOIGT add_part_new_copy « + Nuova parte (copia di C) »
+#52 ROUTE session/tab_Structure | MODE pro | EMPREINTE cf4cc82c7c | project=p-fe067dd4 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 212 538
+#52 DOIGT add_part_new_copy « + Nuova parte (copia di D) »
+#53 ROUTE session/tab_Structure | MODE pro | EMPREINTE bfb886f9f6 | project=p-fe067dd4 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 326 538
+#53 DOIGT add_part_new_copy « + Nuova parte (copia di E) »
+#54 ROUTE session/tab_Structure | MODE pro | EMPREINTE 4c3eed7c96 | project=p-fe067dd4 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 210 619
+#54 DOIGT add_part_new_copy « + Nuova parte (copia di F) »
+#55 ROUTE session/tab_Structure | MODE pro | EMPREINTE 20cddc4114 | project=p-fe067dd4 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 212 619
+#55 DOIGT add_part_new_copy « + Nuova parte (copia di G) »
+#56 ROUTE session/tab_Structure | MODE pro | EMPREINTE 673b2b258e | project=p-fe067dd4 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 129 186
+#56 DOIGT structure_timeline « Linea del tempo »
+#57 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 99af1d575a | project=p-fe067dd4 no tuto
+#57 SON Son : rien ne joue.
+#57 > glisse 354 370 234 370
+#57 DOIGT rien
+#58 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE fe252ea17f | project=p-fe067dd4 no tuto
+#58 SON Son : rien ne joue.
+#58 > appui-long 234 370
+#58 DOIGT rien
+#59 ROUTE dialogue:tl_open | MODE pro | EMPREINTE 0af6252932 | project=p-fe067dd4 no tuto
+#59 SON Son : rien ne joue.
+#59 > retour
+#59 RETOUR
+#60 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE fe252ea17f | project=p-fe067dd4 no tuto
+#60 SON Son : rien ne joue.
+#60 > glisse 200 245 350 245
+#60 DOIGT rien
+#61 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE fe252ea17f | project=p-fe067dd4 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 571 114
+#61 DOIGT help_labels_button « Etichetta la schermata »
+#61 AIDE help_labels_button
+#62 ROUTE help_labels | MODE pro | EMPREINTE 76ce90c894 | project=p-fe067dd4 no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT OVERLAP « Tempo » over « Suona dal vivo » (18 x 10 dp)
+#62 LAYOUT OVERLAP « Suona questa parte » over the touchable « Loop » (7 x 40 dp)
+#62 LAYOUT OVERLAP « I miei progetti » over the touchable « Segui » (35 x 28 dp)
+#62 LAYOUT OVERLAP « I miei progetti » over the touchable « Loop » (4 x 28 dp)
+#62 LAYOUT OVERLAP « Tempo » over the touchable « Suona da una parte » (35 x 4 dp)
+#62 LAYOUT OVERLAP « Suona da una parte » over the touchable « Modalità Pro. Tocca per cambiare modalit » (35 x 47 dp)
+#62 LAYOUT OVERLAP « Suona · pressione lunga: Fill » over the touchable « Ascolta solo la traccia Batteria disatti » (23 x 11 dp)
+#62 LAYOUT OVERLAP « 2 tocchi: apri » over the touchable « Suono di Synth Muta Synth attivo » (35 x 4 dp)
+#62 LAYOUT OVERLAP « 2 tocchi: apri » over the touchable « Ascolta solo la traccia Synth disattivo » (34 x 4 dp)
+#62 LAYOUT OVERLAP « Cambia il suono » over the touchable « Suono di Batteria Muta Batteria attivo » (38 x 26 dp)
+#62 LAYOUT OVERLAP « La Guida: a che punto è il tuo brano » over the touchable « Ascolta solo la traccia Melodia 2 disatt » (32 x 32 dp)
+#62 LAYOUT OVERLAP « La Guida: a che punto è il tuo brano » over the touchable « Ascolta solo la traccia Basso disattivo » (32 x 13 dp)
+#62 LAYOUT OVERLAP « Ordine delle parti » over the touchable « I miei progetti » (54 x 30 dp)
+#62 LAYOUT OVERLAP « Le tue tracce » over the touchable « Annulla l'ultima azione » (33 x 30 dp)
+#62 LAYOUT OVERLAP « Volumi » over the touchable « Ripristina » (36 x 13 dp)
+#62 LAYOUT OVERLAP « Suona dal vivo » over the touchable « Tempo: 140 BPM Cambia il tempo » (32 x 30 dp)
+#62 LAYOUT OVERLAP « Progetti, aiuto » over the touchable « Condividi il mio brano » (44 x 30 dp)
+#62 LAYOUT OVERLAP « Nascondi le etichette » over the touchable « Apri la Guida chiuso » (126 x 9 dp)
+#62 LAYOUT OVERLAP « 🐞 Segnala un bug » over the touchable « Apri la Guida chiuso » (105 x 9 dp)
+#62 LAYOUT OVERLAP « Nascondi le etichette » floats over the touchable « Suono di Basso Muta Basso attivo » (23 x 5 dp)
+#62 LAYOUT OVERLAP « Nascondi le etichette » floats over the touchable « Ascolta solo la traccia Basso disattivo » (40 x 5 dp)
+#62 > touche 185 1061
+#62 DOIGT help_labels_hide « Nascondi le etichette »
+#62 AIDE help_labels_hide
+#63 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE fe252ea17f | project=p-fe067dd4 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 507 183
+#63 DOIGT timeline_height
+#64 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 10eaa3cc70 | project=p-fe067dd4 no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 562 918
+#64 DOIGT timeline_zoom_out
+#65 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 10eaa3cc70 | project=p-fe067dd4 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 361 420
+#65 DOIGT rien
+#66 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 0d4b44f73d | project=p-fe067dd4 no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT OVERLAP « Il mio progetto 1 » over « “Batteria” non suona più in “C”. » (123 x 11 dp)
+#66 LAYOUT OVERLAP « Salvato » over « “Batteria” non suona più in “C”. » (46 x 9 dp)
+#66 LAYOUT OVERLAP « Il mio progetto 1 » over the touchable « Chiudi » (125 x 19 dp)
+#66 LAYOUT OVERLAP « Salvato » over the touchable « Chiudi » (46 x 18 dp)
+#66 LAYOUT OVERLAP « Pro » over the touchable « Chiudi » (24 x 20 dp)
+#66 LAYOUT OVERLAP « questa parte » over the touchable « Chiudi » (53 x 11 dp)
+#66 LAYOUT OVERLAP « “Batteria” non suona più in “C”. » over the touchable « Modalità Pro. Tocca per cambiare modalit » (12 x 20 dp)
+#66 LAYOUT OVERLAP « Annulla » over the touchable « Suona questa parte Suona questa parte » (38 x 20 dp)
+#66 LAYOUT LABEL « done_bar » touchable without text nor description
+#66 > touche 534 42
+#66 DOIGT top_play « Suona questa parte »
+#67 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 06ca51215b | project=p-fe067dd4 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 268 183
+#67 DOIGT structure_parts « Parti »
+#68 ROUTE session/tab_Structure | MODE pro | EMPREINTE 8f28506180 | project=p-fe067dd4 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 208 279
+#68 DOIGT help_Brano « Cos'è “Brano”? »
+#68 AIDE help_Brano
+#69 ROUTE dialogue:« Brano » | MODE pro | EMPREINTE 44842b367c | project=p-fe067dd4 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 528 784
+#69 DOIGT #13271 « Capito »
+#70 ROUTE session/tab_Structure | MODE pro | EMPREINTE 8f28506180 | project=p-fe067dd4 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 538 800
+#70 DOIGT part_menu_1
+#70 DIALOGUE 0.3 s
+#71 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 5f0e287e9e | project=p-fe067dd4 no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT OVERLAP « Parte 2 · B » over the touchable « Chiudi pannello » (107 x 28 dp)
+#71 LAYOUT OVERLAP « 4 batt. » over the touchable « Chiudi pannello » (44 x 17 dp)
+#71 LAYOUT OVERLAP « Variazione » over the touchable « Chiudi pannello » (73 x 20 dp)
+#71 LAYOUT OVERLAP « Tutte le parti » over the touchable « Chiudi pannello » (85 x 20 dp)
+#71 LAYOUT OVERLAP « Fill alla fine » over the touchable « Chiudi pannello » (78 x 20 dp)
+#71 LAYOUT OVERLAP « Break dopo · 4 batt. » over the touchable « Chiudi pannello » (133 x 20 dp)
+#71 LAYOUT OVERLAP « Break dopo · 8 batt. » over the touchable « Chiudi pannello » (132 x 20 dp)
+#71 LAYOUT OVERLAP « Build-up prima · 4 batt. » over the touchable « Chiudi pannello » (123 x 40 dp)
+#71 LAYOUT OVERLAP « Build-up prima · 8 batt. » over the touchable « Chiudi pannello » (122 x 40 dp)
+#71 LAYOUT OVERLAP « Fade in » over the touchable « Chiudi pannello » (49 x 20 dp)
+#71 LAYOUT OVERLAP « Fade out » over the touchable « Chiudi pannello » (58 x 20 dp)
+#71 LAYOUT OVERLAP « Aggiungi un finale » over the touchable « Chiudi pannello » (125 x 20 dp)
+#71 LAYOUT OVERLAP « Aggiungi una strofa » over the touchable « Chiudi pannello » (134 x 20 dp)
+#71 LAYOUT OVERLAP « Energia: 3 » over the touchable « Chiudi pannello » (68 x 20 dp)
+#71 LAYOUT OVERLAP « 1 · pad » over the touchable « Chiudi pannello » (43 x 20 dp)
+#71 LAYOUT OVERLAP « 2 · + basso » over the touchable « Chiudi pannello » (75 x 20 dp)
+#71 LAYOUT OVERLAP « 3 · + batteria » over the touchable « Chiudi pannello » (85 x 20 dp)
+#71 LAYOUT OVERLAP « 4 · a tutta » over the touchable « Chiudi pannello » (64 x 20 dp)
+#71 LAYOUT OVERLAP « Lunghezza » over the touchable « Chiudi pannello » (74 x 20 dp)
+#71 LAYOUT OVERLAP « ×2 » over the touchable « Chiudi pannello » (18 x 20 dp)
+#71 LAYOUT OVERLAP « battute » over the touchable « Chiudi pannello » (43 x 18 dp)
+#71 LAYOUT OVERLAP « OK » over the touchable « Chiudi pannello » (21 x 20 dp)
+#71 LAYOUT OVERLAP « Parte » over the touchable « Chiudi pannello » (35 x 20 dp)
+#71 LAYOUT OVERLAP « Rinomina » over the touchable « Chiudi pannello » (65 x 20 dp)
+#71 LAYOUT OVERLAP « Sposta su » over the touchable « Chiudi pannello » (68 x 20 dp)
+#71 LAYOUT OVERLAP « Sposta giù » over the touchable « Chiudi pannello » (73 x 20 dp)
+#71 LAYOUT OVERLAP « Duplica » over the touchable « Chiudi pannello » (52 x 20 dp)
+#71 LAYOUT OVERLAP « Inserisci dopo » over the touchable « Chiudi pannello » (97 x 20 dp)
+#71 LAYOUT OVERLAP « Togli » over the touchable « Chiudi pannello » (34 x 20 dp)
+#71 LAYOUT OVERLAP « Cosa suona » over the touchable « Chiudi pannello » (80 x 11 dp)
+#71 > touche 467 1205
+#71 DOIGT part_down_1 « Sposta giù »
+#71 DIALOGUE 0.2 s
+#72 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 7ee4fe546f | project=p-fe067dd4 no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT OVERLAP « Parte 3 · B » over the touchable « Chiudi pannello » (107 x 28 dp)
+#72 > touche 540 108
+#72 DOIGT part_sheet_close « Chiudi »
+#72 DIALOGUE 0.2 s
+#73 ROUTE session/tab_Structure | MODE pro | EMPREINTE e1e36a8b59 | project=p-fe067dd4 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 78 896
+#73 DOIGT part_play_2
+#74 ROUTE session/tab_Structure | MODE pro | EMPREINTE 183bb739e5 | project=p-fe067dd4 no tuto
+#74 SON Son : le morceau joue (partie « B »).
+#74 > touche 129 186
+#74 DOIGT structure_timeline « Linea del tempo »
+#75 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 35763c5982 | project=p-fe067dd4 no tuto
+#75 SON Son : le morceau joue (partie « B »).
+#75 > attends 10
+#76 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 59ae32f2e7 | project=p-fe067dd4 no tuto
+#76 SON Son : le morceau joue (partie « F »).
+#76 > touche 360 183
+#76 DOIGT timeline_follow « Segui »
+#77 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE eb65c5fbf9 | project=p-fe067dd4 no tuto
+#77 SON Son : le morceau joue (partie « F »).
+#77 > attends 18
+#78 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE fc932633bf | project=p-fe067dd4 no tuto
+#78 SON Son : le morceau joue (partie « C »).
+#78 > touche 347 1155
+#78 DOIGT thumb_play « Ferma »
+#79 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 165a8dbfe1 | project=p-fe067dd4 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 580 183
+#79 DOIGT timeline_expand
+#80 ROUTE timeline_grid | MODE pro | EMPREINTE 163302678f | project=p-fe067dd4 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 377 123
+#80 DOIGT timeline_help
+#81 ROUTE dialogue:timeline_help_text | MODE pro | EMPREINTE 151188d181 | project=p-fe067dd4 no tuto
+#81 SON Son : rien ne joue.
+#81 LAYOUT CONTRAST « • Pressione lunga sulla bandierina di una parte: la sua scheda (Fill, Break, Build-up…). » 4.29:1 (needs 4.5:1, 14 sp)
+#81 LAYOUT CONTRAST « • Pressione lunga su una casella: aprila, cambia parte, ripeti, taglia, duplica. » 3.12:1 (needs 4.5:1, 14 sp)
+#81 LAYOUT CONTRAST « • Pressione lunga poi trascina: su una bandierina, sposta la parte; sulle battute, crea un loop. » 2.60:1 (needs 4.5:1, 14 sp)
+#81 LAYOUT CONTRAST « • Due dita: zoom. Un dito che scorre ferma “Segui”, Play lo rimette. » 3.26:1 (needs 4.5:1, 14 sp)
+#81 LAYOUT CONTRAST « Capito » 1.56:1 (needs 4.5:1, 14 sp)
+#81 > touche 528 1017
+#81 DOIGT #13931 « Capito »
+#82 ROUTE timeline_grid | MODE pro | EMPREINTE 163302678f | project=p-fe067dd4 no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 42 42
+#82 DOIGT timeline_back
+#83 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 165a8dbfe1 | project=p-fe067dd4 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 433 1251
+#83 DOIGT tab_Live « Live »
+#84 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 6da3751bca | project=p-fe067dd4 no tuto
+#84 SON Son : rien ne joue.
+#84 LAYOUT CONTRAST « Nuova versione » 3.75:1 (needs 4.5:1, 13 sp)
+#84 > touche 480 287
+#84 DOIGT live_cases_less
+#85 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 3b1a6692e7 | project=p-fe067dd4 no tuto
+#85 SON Son : rien ne joue.
+#85 > glisse 385 497 385 677
+#85 DOIGT live_pad_inst:1_0 « Melodia · A · pronto »
+#86 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 3b1a6692e7 | project=p-fe067dd4 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 45 389
+#86 DOIGT help_Blocchi e caselle « Cos'è “Blocchi e caselle”? »
+#86 AIDE help_Blocchi
+#87 ROUTE dialogue:« Blocchi e caselle » | MODE pro | EMPREINTE 8701898e06 | project=p-fe067dd4 no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 528 784
+#87 DOIGT #14483 « Capito »
+#88 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 3b1a6692e7 | project=p-fe067dd4 no tuto
+#88 SON Son : rien ne joue.
+#88 > appui-long 385 497
+#88 DOIGT live_pad_inst:1_0 « Melodia · A · pronto »
+#89 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 0f0cd9ae70 | project=p-fe067dd4 no tuto
+#89 SON Son : rien ne joue.
+#89 LAYOUT LABEL « live_full_cell_scrim » touchable without text nor description
+#89 > retour
+#89 RETOUR
+#90 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 165a8dbfe1 | project=p-fe067dd4 no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 433 1251
+#90 DOIGT tab_Live « Live »
+#91 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 3b1a6692e7 | project=p-fe067dd4 no tuto
+#91 SON Son : rien ne joue.
+#91 > appui-long 45 497
+#91 DOIGT live_row_0 « A »
+#92 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE cdff54a89f | project=p-fe067dd4 no tuto
+#92 SON Son : la musique du projet joue en boucle.
+#92 > touche 123 62
+#92 DOIGT live_play « Ferma »
+#93 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 7f4bf4a9c4 | project=p-fe067dd4 no tuto
+#93 SON Son : rien ne joue.
+#93 > appui-long 385 497
+#93 DOIGT live_pad_inst:1_0 « Melodia · A · pronto »
+#94 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 0f0cd9ae70 | project=p-fe067dd4 no tuto
+#94 SON Son : rien ne joue.
+#94 > retour
+#94 RETOUR
+#95 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE b9fd350f02 | project=p-fe067dd4 no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 240 114
+#95 DOIGT top_position « C »
+#96 ROUTE dialogue:play_from_menu | MODE pro | EMPREINTE 70a8cdd415 | project=p-fe067dd4 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 317 594
+#96 DOIGT play_from_4 « 5 · E »
+#97 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE abeda47c7a | project=p-fe067dd4 no tuto
+#97 SON Son : le morceau joue (partie « E »).
+#97 > touche 268 183
+#97 DOIGT structure_parts « Parti »
+#98 ROUTE session/tab_Structure | MODE pro | EMPREINTE 646cb36212 | project=p-fe067dd4 no tuto
+#98 SON Son : le morceau joue (partie « E »).
+#98 > glisse 206 1000 206 300
+#98 DOIGT part_open_3 « D · Parte 4 »
+#99 ROUTE session/tab_Structure | MODE pro | EMPREINTE bcb6726438 | project=p-fe067dd4 no tuto
+#99 SON Son : le morceau joue (partie « F »).
+#99 > glisse 206 1000 206 300
+#99 DOIGT add_part_new_copy « + Nuova parte (copia di F) »
+#100 ROUTE session/tab_Structure | MODE pro | EMPREINTE 696728f7c4 | project=p-fe067dd4 no tuto
+#100 SON Son : le morceau joue (partie « F »).
+#100 > touche 170 821
+#100 DOIGT follow_1 « resta sulla mia parte »
+#101 ROUTE session/tab_Structure | MODE pro | EMPREINTE 13f83eb2c4 | project=p-fe067dd4 no tuto
+#101 SON Son : le morceau joue (partie « F »).
+#101 > attends 5
+#102 ROUTE session/tab_Structure | MODE pro | EMPREINTE 937f2b0391 | project=p-fe067dd4 no tuto
+#102 SON Son : le morceau joue (partie « H »).
+#102 > touche 181 1251
+#102 DOIGT tab_Sons « Suoni »
+#103 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9be7a715b2 | project=p-fe067dd4 no tuto
+#103 SON Son : le morceau joue (partie « H »).
+#103 > touche 293 1155
+#103 DOIGT thumb_play « Ferma »
+#104 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a97b025e79 | project=p-fe067dd4 no tuto
+#104 SON Son : rien ne joue.
+#104 > touche 470 1155
+#104 DOIGT thumb_share « Condividi il mio brano »
+#104 DIALOGUE 0.4 s
+#105 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 97eb53ed09 | project=p-fe067dd4 no tuto
+#105 SON Son : rien ne joue.
+#105 LAYOUT OVERLAP « Pronto a condividere? » over the touchable « Chiudi pannello » (230 x 28 dp)
+#105 LAYOUT OVERLAP « ↓ Più in basso » over the touchable « Chiudi pannello » (81 x 17 dp)
+#105 LAYOUT OVERLAP « Nome » over the touchable « Chiudi pannello » (36 x 18 dp)
+#105 LAYOUT OVERLAP « 0:41 » over the touchable « Chiudi pannello » (48 x 27 dp)
+#105 LAYOUT OVERLAP « 8 parti » over the touchable « Chiudi pannello » (43 x 20 dp)
+#105 LAYOUT OVERLAP « Volume: −13,6, come la musica in streaming (−14 LUFS, il livello di Spotify e YouTube) » over the touchable « Chiudi pannello » (201 x 54 dp)
+#105 LAYOUT OVERLAP « Ascoltato finora: il file può avere un altro volume. » over the touchable « Chiudi pannello » (214 x 36 dp)
+#105 LAYOUT OVERLAP « dettagli » over the touchable « Chiudi pannello » (41 x 9 dp)
+#105 LAYOUT OVERLAP «  Ascolta » over the touchable « Chiudi pannello » (56 x 20 dp)
+#105 LAYOUT OVERLAP « Il brano mantiene il suo nome “Il mio progetto 1”. » over the touchable « Chiudi pannello » (290 x 18 dp)
+#105 LAYOUT OVERLAP « Volume obiettivo » over the touchable « Chiudi pannello » (110 x 20 dp)
+#105 LAYOUT OVERLAP « Streaming » over the touchable « Chiudi pannello » (70 x 20 dp)
+#105 LAYOUT OVERLAP « Club » over the touchable « Chiudi pannello » (32 x 20 dp)
+#105 LAYOUT OVERLAP « Auto (stile) » over the touchable « Chiudi pannello » (75 x 20 dp)
+#105 LAYOUT OVERLAP « Disattivato » over the touchable « Chiudi pannello » (73 x 20 dp)
+#105 LAYOUT OVERLAP « Tutto pronto: nessun solo dimenticato, nessuna traccia muta. » over the touchable « Chiudi pannello » (312 x 40 dp)
+#105 LAYOUT OVERLAP «   Video per i social · 30 s » over the touchable « Chiudi pannello » (97 x 20 dp)
+#105 LAYOUT OVERLAP « M4A · per condividere » over the touchable « Chiudi pannello » (150 x 20 dp)
+#105 LAYOUT OVERLAP « WAV · qualità massima » over the touchable « Chiudi pannello » (156 x 20 dp)
+#105 LAYOUT OVERLAP «   Condividi » over the touchable « Chiudi pannello » (83 x 24 dp)
+#105 LAYOUT OVERLAP « I miei file » over the touchable « Chiudi pannello » (61 x 20 dp)
+#105 LAYOUT OVERLAP « Ritrova e condividi: M4A, WAV, video, .zip » over the touchable « Chiudi pannello » (252 x 18 dp)
+#105 > touche 308 1227
+#105 DOIGT share_go «   Condividi »
+#105 DIALOGUE 0.3 s
+#106 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 3b483ba734 | project=p-fe067dd4 no tuto
+#106 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#106 > attends 15
+#106 PARTAGE Il-mio-brano-20261224-060558.m4a
+#106 DIALOGUE 5.0 s
+#107 ROUTE dialogue:« Condividi il mio brano · Il-mi » | MODE pro | EMPREINTE a6afbbbaed | project=p-fe067dd4 no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 308 877
+#107 DOIGT vue « Files »
+#107 DIALOGUE 0.3 s
+#108 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE 42b334a279 | project=p-fe067dd4 no tuto
+#108 SON Son : rien ne joue.
+#108 LAYOUT CONTRAST « M4A, 48 kHz, 256 kb/s · 41 s » 3.68:1 (needs 4.5:1, 13 sp)
+#108 LAYOUT CONTRAST « Vedi i miei file » 1.68:1 (needs 4.5:1, 14 sp)
+#108 LAYOUT CONTRAST « OK » 1.51:1 (needs 4.5:1, 14 sp)
+#108 > touche 536 819
+#108 DOIGT share_bilan_ok « OK »
+#108 DIALOGUE 0.2 s
+#109 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1d566ed3ce | project=p-fe067dd4 no tuto
+#109 SON Son : rien ne joue.
+#109 > touche 307 1251
+#109 DOIGT tab_Mix « Mix »
+#110 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 45fb6888c5 | project=p-fe067dd4 no tuto
+#110 SON Son : rien ne joue.
+#110 > retour
+#110 RETOUR
+#111 ROUTE launch | MODE pro | EMPREINTE ce67bb1136 | project=p-fe067dd4 no tuto
+#111 SON Son : rien ne joue.
+#111 > touche 308 294
+#111 DOIGT launch_continue « Continua »
+#112 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 45fb6888c5 | project=p-fe067dd4 no tuto
+#112 SON Son : rien ne joue.
+#112 > touche 56 1251
+#112 DOIGT tab_Structure « Struttura »
+#113 ROUTE session/tab_Structure | MODE pro | EMPREINTE 53613b5978 | project=p-fe067dd4 no tuto
+#113 SON Son : rien ne joue.
+#113 > touche 129 186
+#113 DOIGT structure_timeline « Linea del tempo »
+#114 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE f9c5269229 | project=p-fe067dd4 no tuto
+#114 SON Son : rien ne joue.
+#114 > touche 507 183
+#114 DOIGT timeline_height
+#115 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE f999bc0f40 | project=p-fe067dd4 no tuto
+#115 SON Son : rien ne joue.
+#115 > touche 268 183
+#115 DOIGT structure_parts « Parti »
+#116 ROUTE session/tab_Structure | MODE pro | EMPREINTE 53613b5978 | project=p-fe067dd4 no tuto
+#116 SON Son : rien ne joue.
+#116 > touche 129 186
+#116 DOIGT structure_timeline « Linea del tempo »
+#117 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE f9c5269229 | project=p-fe067dd4 no tuto
+#117 SON Son : rien ne joue.
+#117 > fin
+#117 BENCH-VERDICT ok where=seat.fin
+#117 FIN : fin

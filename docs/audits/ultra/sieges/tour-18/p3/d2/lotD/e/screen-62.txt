@@ -1,0 +1,23 @@
+Écran 62 (616x1371)
+texte « Suona da una parte » @ 415,45
+texte « Tempo » @ 184,77
+texte « Registra » @ 361,114
+texte « I miei progetti » @ 372,176
+texte « Suona questa parte » @ 482,189
+texte « Loop della parte » @ 567,195
+texte « Cambia vista » @ 82,237
+texte « Suona · pressione lunga: Fill » @ 162,354
+texte « Cambia il suono » @ 47,390
+texte « 2 tocchi: apri » @ 96,673
+texte « La Guida: a che punto è il tuo brano » @ 140,938
+bouton « Nascondi le etichette » @ 185,1061
+bouton « 🐞 Segnala un bug » @ 447,1061
+texte « Ordine delle parti » @ 59,1159
+texte « Le tue tracce » @ 164,1153
+texte « Suona dal vivo » @ 421,1160
+texte « Progetti, aiuto » @ 564,1159
+texte « Volumi » @ 248,1170
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

@@ -1,0 +1,27 @@
+Écran 23 (1200x540)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 331,42
+bouton « 专业 » @ 695,42
+icône ↶ @ 772,42
+icône ↷ [désactivé] @ 844,42
+icône ● @ 916,42
+bouton ▶ « 这个段落 » @ 993,42
+bouton ▶ « 歌曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 83,123
+bouton « ? » @ 1155,123
+onglet (ligne brisée et points) « 结构 » [sélectionné] @ 60,198
+onglet « 音色 » (touches de piano) [coupé] @ 60,239
+onglet « 时间线 » @ 208,204
+onglet « 段落 » [sélectionné] @ 322,204
+texte « 添加： » [coupé] @ 204,245
+texte « 搭建你的段落 第 10/16 章 · 第 4/7 步 · 1/2 · 专业 » @ 528,308
+icône (liste) « 章节 » @ 1071,308
+icône ⌃ @ 1143,308
+image (œil) @ 51,421
+texte « 停止 » @ 1132,421
+texte « 看，我来做… » @ 581,421
+image (doigt qui touche) @ 267,229
+texte « ●  REC » @ 971,510
+texte « ✎  记一笔 » @ 1067,510
+texte « ⋯ » @ 1152,510
+texte « 反馈模式 » @ 467,510

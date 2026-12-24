@@ -1,0 +1,491 @@
+#0 SIEGE lang=id device=foldable font=100 mode=pro theme=Night fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.9 simule_s=2.4 jvm_s=246.5 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 3d765d9742 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « Pro » 4.01:1 (needs 4.5:1, 13 sp)
+#1 > touche 518 294
+#1 DOIGT launch_continue « Lanjut »
+#2 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE e3f07899b7 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 651 183
+#2 DOIGT track_0 « Synth »
+#3 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a81fdcf112 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 217 324
+#3 DOIGT mode_notes « Not »
+#4 ROUTE synth/tab_Sons | MODE pro | EMPREINTE fdd3179b5d | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 200 975
+#4 DOIGT rien
+#5 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 68f9d010f4 | project=projet-1 no tuto
+#5 SON Son : 1 note du synthé.
+#5 > glisse 880 730 880 300
+#5 DOIGT rien
+#6 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 695fe7ce5d | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 430 731
+#6 DOIGT rien
+#7 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4af0d7474d | project=projet-1 no tuto
+#7 SON Son : 1 note du synthé.
+#7 > touche 700 857
+#7 DOIGT rien
+#8 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a372f63430 | project=projet-1 no tuto
+#8 SON Son : 1 note du synthé.
+#8 > touche 213 186
+#8 DOIGT sons_Acide « Acid 303 »
+#9 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 6e0922d3f4 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CONTRAST « Loop acid » 3.83:1 (needs 4.5:1, 12 sp)
+#9 > touche 263 405
+#9 DOIGT acid_generate « Buatkan aku pola »
+#10 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 0338519597 | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « Beat pertamaku » over « Pola baru: menggantikan yang lama. » (123 x 19 dp)
+#10 LAYOUT OVERLAP « Tersimpan » over « Pola baru: menggantikan yang lama. » (66 x 18 dp)
+#10 LAYOUT OVERLAP « Beat pertamaku » over the touchable « Tutup » (125 x 19 dp)
+#10 LAYOUT OVERLAP « Tersimpan » over the touchable « Tutup » (66 x 18 dp)
+#10 LAYOUT CONTRAST « ↑ » 1.98:1 (needs 4.5:1, 11 sp)
+#10 LAYOUT LABEL « done_bar » touchable without text nor description
+#10 > touche 518 1123
+#10 DOIGT tab_Mix « Mix »
+#11 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 96b4758ac6 | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 324 335
+#11 DOIGT strip_more_2 « Synth »
+#12 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 82c4c27e89 | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT OVERLAP « Synth » over the touchable « Tutup panel » (63 x 28 dp)
+#12 LAYOUT OVERLAP « Tutup » over the touchable « Tutup panel » (39 x 20 dp)
+#12 LAYOUT OVERLAP « Senyap » over the touchable « Tutup panel » (51 x 20 dp)
+#12 LAYOUT OVERLAP « Solo » over the touchable « Tutup panel » (31 x 20 dp)
+#12 LAYOUT OVERLAP « Volume » over the touchable « Tutup panel » (57 x 24 dp)
+#12 LAYOUT OVERLAP « +0,0 dB » over the touchable « Tutup panel » (54 x 17 dp)
+#12 LAYOUT OVERLAP « Pan » over the touchable « Tutup panel » (28 x 24 dp)
+#12 LAYOUT OVERLAP « ? » over the touchable « Tutup panel » (7 x 15 dp)
+#12 LAYOUT OVERLAP « Tengah » over the touchable « Tutup panel » (51 x 17 dp)
+#12 LAYOUT OVERLAP «  Yang sedang main » over the touchable « Tutup panel » (78 x 20 dp)
+#12 LAYOUT OVERLAP «  Kurva » over the touchable « Tutup panel » (43 x 20 dp)
+#12 LAYOUT OVERLAP « Efek » over the touchable « Tutup panel » (30 x 20 dp)
+#12 LAYOUT OVERLAP « Efek terpasang: 0 dari 8 » over the touchable « Tutup panel » (162 x 20 dp)
+#12 LAYOUT OVERLAP « Belum ada: tambah efek, atau sentuh nuansa siap pakai. » over the touchable « Tutup panel » (341 x 18 dp)
+#12 LAYOUT OVERLAP «   Tambah efek » over the touchable « Tutup panel » (95 x 20 dp)
+#12 LAYOUT OVERLAP « Nuansa siap pakai » over the touchable « Tutup panel » (126 x 20 dp)
+#12 LAYOUT OVERLAP « Untuk: Synth » over the touchable « Tutup panel » (88 x 20 dp)
+#12 LAYOUT OVERLAP « Favorit » over the touchable « Tutup panel » (47 x 20 dp)
+#12 LAYOUT OVERLAP « Ambience » over the touchable « Tutup panel » (69 x 20 dp)
+#12 LAYOUT OVERLAP « Warna » over the touchable « Tutup panel » (44 x 20 dp)
+#12 LAYOUT OVERLAP « Kotor » over the touchable « Tutup panel » (37 x 20 dp)
+#12 LAYOUT OVERLAP « Gerak » over the touchable « Tutup panel » (40 x 20 dp)
+#12 LAYOUT OVERLAP « Ritme » over the touchable « Tutup panel » (17 x 20 dp)
+#12 LAYOUT OVERLAP « Gaya: » over the touchable « Tutup panel » (35 x 18 dp)
+#12 LAYOUT OVERLAP « Acid » over the touchable « Tutup panel » (31 x 20 dp)
+#12 LAYOUT OVERLAP « Techno » over the touchable « Tutup panel » (51 x 20 dp)
+#12 LAYOUT OVERLAP « DnB » over the touchable « Tutup panel » (28 x 20 dp)
+#12 LAYOUT OVERLAP « Dubstep » over the touchable « Tutup panel » (57 x 20 dp)
+#12 LAYOUT OVERLAP « House » over the touchable « Tutup panel » (44 x 20 dp)
+#12 LAYOUT OVERLAP « Lo-fi » over the touchable « Tutup panel » (33 x 20 dp)
+#12 LAYOUT OVERLAP « Lead yang menjerit » over the touchable « Tutup panel » (130 x 20 dp)
+#12 LAYOUT OVERLAP « Lebar dan hidup » over the touchable « Tutup panel » (110 x 20 dp)
+#12 LAYOUT OVERLAP « Dub dalam » over the touchable « Tutup panel » (73 x 20 dp)
+#12 LAYOUT OVERLAP « Mimpi » over the touchable « Tutup panel » (42 x 20 dp)
+#12 LAYOUT OVERLAP « Distorsi » over the touchable « Tutup panel » (53 x 20 dp)
+#12 LAYOUT OVERLAP « Jauh » over the touchable « Tutup panel » (34 x 20 dp)
+#12 LAYOUT OVERLAP « Tanpa efek » over the touchable « Tutup panel » (75 x 20 dp)
+#12 LAYOUT OVERLAP « Suara apa adanya: tanpa efek, makro diam. » over the touchable « Tutup panel » (263 x 18 dp)
+#12 > glisse 900 1140 900 300
+#12 DOIGT rien
+#13 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE ecfff370af | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « Gaya: » over the touchable « Tutup panel » (35 x 13 dp)
+#13 LAYOUT OVERLAP « Acid » over the touchable « Tutup panel » (31 x 13 dp)
+#13 LAYOUT OVERLAP « Techno » over the touchable « Tutup panel » (51 x 13 dp)
+#13 LAYOUT OVERLAP « DnB » over the touchable « Tutup panel » (28 x 13 dp)
+#13 LAYOUT OVERLAP « Dubstep » over the touchable « Tutup panel » (57 x 13 dp)
+#13 LAYOUT OVERLAP « House » over the touchable « Tutup panel » (44 x 13 dp)
+#13 LAYOUT OVERLAP « Lo-fi » over the touchable « Tutup panel » (33 x 13 dp)
+#13 LAYOUT OVERLAP « Tahan jarimu di satu nuansa untuk mendengarnya; lepas, suaramu kembali. » over the touchable « Tutup panel » (457 x 18 dp)
+#13 LAYOUT OVERLAP « Pad XY, atas-bawah: » over the touchable « Tutup panel » (128 x 18 dp)
+#13 LAYOUT OVERLAP « Ruang » over the touchable « Tutup panel » (44 x 20 dp)
+#13 LAYOUT OVERLAP « ↑ Jauh » over the touchable « Tutup panel » (47 x 16 dp)
+#13 LAYOUT OVERLAP « ← Gelap » over the touchable « Tutup panel » (53 x 16 dp)
+#13 LAYOUT OVERLAP « ↓ Kering » over the touchable « Tutup panel » (57 x 16 dp)
+#13 LAYOUT OVERLAP « Cerah → » over the touchable « Tutup panel » (53 x 16 dp)
+#13 LAYOUT OVERLAP « Geser jarimu untuk mengacak suara secara live. Ketuk dua kali: kembali ke suara awal. » over the touchable « Tutup panel » (525 x 18 dp)
+#13 LAYOUT OVERLAP « Warna » over the touchable « Tutup panel » (37 x 24 dp)
+#13 LAYOUT OVERLAP « Netral » over the touchable « Tutup panel » (33 x 14 dp)
+#13 LAYOUT OVERLAP « Kotor » over the touchable « Tutup panel » (31 x 24 dp)
+#13 LAYOUT OVERLAP « 0 » over the touchable « Tutup panel » (7 x 14 dp)
+#13 LAYOUT OVERLAP « Gerak » over the touchable « Tutup panel » (34 x 24 dp)
+#13 LAYOUT OVERLAP « Ruang » over the touchable « Tutup panel » (37 x 24 dp)
+#13 LAYOUT OVERLAP « Reverb dan echo bersama » over the touchable « Tutup panel » (176 x 20 dp)
+#13 LAYOUT OVERLAP « Send reverb » over the touchable « Tutup panel » (80 x 20 dp)
+#13 LAYOUT OVERLAP « 0% » over the touchable « Tutup panel » (23 x 17 dp)
+#13 > glisse 720 1165 720 850
+#13 DOIGT rien (texte « Send reverb »)
+#14 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 25cf106ea7 | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « Send echo » over the touchable « Tutup panel » (70 x 20 dp)
+#14 > glisse 68 1039 420 1039
+#14 DOIGT send_2_0 « Send reverb »
+#15 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 0da8b12fe3 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT OVERLAP « Sentuh nuansa untuk mencobanya: kamu selalu bisa kembali dengan Urungkan. » over the touchable « Tutup panel » (483 x 18 dp)
+#15 LAYOUT OVERLAP « 37% » over the touchable « Tutup panel » (33 x 17 dp)
+#15 > glisse 68 1171 350 1171
+#15 DOIGT send_2_1 « Send echo »
+#16 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 2c61e4d3cb | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT OVERLAP « 29% » over the touchable « Tutup panel » (33 x 17 dp)
+#16 > touche 925 108
+#16 DOIGT strip_sheet_close « Tutup »
+#17 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 96b4758ac6 | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 904 1027
+#17 DOIGT thumb_share « Bagikan laguku »
+#17 DIALOGUE 0.4 s
+#18 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 16c871b277 | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT OVERLAP « Siap dibagikan? » over the touchable « Tutup panel » (168 x 28 dp)
+#18 LAYOUT OVERLAP « ↓ Lanjut di bawah » over the touchable « Tutup panel » (104 x 17 dp)
+#18 LAYOUT OVERLAP « Nama » over the touchable « Tutup panel » (36 x 18 dp)
+#18 LAYOUT OVERLAP « 0:16 » over the touchable « Tutup panel » (48 x 27 dp)
+#18 LAYOUT OVERLAP « satu bagian yang di-loop » over the touchable « Tutup panel » (165 x 20 dp)
+#18 LAYOUT OVERLAP «  Dengar » over the touchable « Tutup panel » (53 x 20 dp)
+#18 LAYOUT OVERLAP « Panjang loop » over the touchable « Tutup panel » (86 x 20 dp)
+#18 LAYOUT OVERLAP « 4 » over the touchable « Tutup panel » (9 x 20 dp)
+#18 LAYOUT OVERLAP « 8 » over the touchable « Tutup panel » (9 x 20 dp)
+#18 LAYOUT OVERLAP « 16 » over the touchable « Tutup panel » (15 x 20 dp)
+#18 LAYOUT OVERLAP « 32 » over the touchable « Tutup panel » (17 x 20 dp)
+#18 LAYOUT OVERLAP « Ganti nama lagu juga » over the touchable « Tutup panel » (139 x 20 dp)
+#18 LAYOUT OVERLAP « Target loudness » over the touchable « Tutup panel » (106 x 20 dp)
+#18 LAYOUT OVERLAP « Streaming » over the touchable « Tutup panel » (70 x 20 dp)
+#18 LAYOUT OVERLAP « Klub » over the touchable « Tutup panel » (32 x 20 dp)
+#18 LAYOUT OVERLAP « Otomatis (gaya) » over the touchable « Tutup panel » (109 x 20 dp)
+#18 LAYOUT OVERLAP « Mati » over the touchable « Tutup panel » (30 x 20 dp)
+#18 LAYOUT OVERLAP « Belum ada lagu: bagianmu dikirim sebagai loop (8 birama). » over the touchable « Tutup panel » (388 x 20 dp)
+#18 LAYOUT OVERLAP « Edit lagu » over the touchable « Tutup panel » (59 x 20 dp)
+#18 LAYOUT OVERLAP «   Video untuk medsos · 30 dtk » over the touchable « Tutup panel » (38 x 20 dp)
+#18 LAYOUT OVERLAP « M4A · untuk berbagi » over the touchable « Tutup panel » (139 x 20 dp)
+#18 LAYOUT OVERLAP « WAV · kualitas maks » over the touchable « Tutup panel » (139 x 20 dp)
+#18 LAYOUT OVERLAP «   Bagikan » over the touchable « Tutup panel » (71 x 24 dp)
+#18 LAYOUT OVERLAP « File-ku » over the touchable « Tutup panel » (47 x 20 dp)
+#18 LAYOUT OVERLAP « Temukan dan bagikan: M4A, WAV, video, .zip » over the touchable « Tutup panel » (273 x 18 dp)
+#18 > touche 466 1003
+#18 DOIGT share_format_Wav « WAV · kualitas maks »
+#18 DIALOGUE 0.2 s
+#19 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 4550ea4882 | project=projet-1 no tuto
+#19 SON Son : rien ne joue.
+#19 > glisse 900 1050 900 350
+#19 DOIGT rien
+#19 DIALOGUE 0.2 s
+#20 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 4550ea4882 | project=projet-1 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 784 165
+#20 DOIGT share_more_below « Lanjut di bawah »
+#20 DIALOGUE 0.2 s
+#21 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 92a2de811b | project=projet-1 no tuto
+#21 SON Son : rien ne joue.
+#21 LAYOUT OVERLAP « 0:16 » over the touchable « Tutup panel » (48 x 15 dp)
+#21 LAYOUT OVERLAP « satu bagian yang di-loop » over the touchable « Tutup panel » (165 x 15 dp)
+#21 LAYOUT OVERLAP «  Dengar » over the touchable « Tutup panel » (53 x 11 dp)
+#21 LAYOUT OVERLAP « File lain » over the touchable « Tutup panel » (52 x 20 dp)
+#21 LAYOUT OVERLAP « Trek demi trek, MIDI, FLAC… di Mix » over the touchable « Tutup panel » (211 x 18 dp)
+#21 LAYOUT OVERLAP « Bagikan lagu (.zip) » over the touchable « Tutup panel » (126 x 20 dp)
+#21 LAYOUT OVERLAP « Untuk perangkat lain atau salinan cadangan » over the touchable « Tutup panel » (266 x 18 dp)
+#21 LAYOUT CONTRAST « 0:16 » 2.31:1 (needs 3.0:1, 22 sp)
+#21 LAYOUT CONTRAST « satu bagian yang di-loop » 1.97:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT CONTRAST «  Dengar » 1.54:1 (needs 4.5:1, 14 sp)
+#21 > touche 496 751
+#21 DOIGT share_other « File lain »
+#21 DIALOGUE 0.2 s
+#22 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 1bba395f6c | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 771 258
+#22 DOIGT export_midi « Buat berkas MIDI dari not »
+#23 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 99a7ffefba | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 > glisse 960 850 960 280
+#23 DOIGT rien
+#24 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e4d1da14fe | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 > glisse 960 880 960 200
+#24 DOIGT rien (texte « Loudness tetap seperti yang kamu atur; o »)
+#25 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 2b0b84c3b1 | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 771 577
+#25 DOIGT export « Buat berkas 8 birama »
+#26 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 85983ee56b | project=projet-1 no tuto
+#26 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#26 > touche 309 1123
+#26 DOIGT tab_Sons « Suara »
+#27 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 6808085861 | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 518 1123
+#27 DOIGT tab_Mix « Mix »
+#28 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 96b4758ac6 | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 > glisse 990 640 990 170
+#28 DOIGT rien
+#29 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 065a3200f6 | project=projet-1 no tuto
+#29 SON Son : rien ne joue.
+#29 > glisse 1005 900 1005 160
+#29 DOIGT rien
+#30 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 962ce9d39b | project=projet-1 no tuto
+#30 SON Son : rien ne joue.
+#30 > glisse 1005 900 1005 150
+#30 DOIGT rien
+#31 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 02b504d1ff | project=projet-1 no tuto
+#31 SON Son : rien ne joue.
+#31 > glisse 1005 900 1005 150
+#31 DOIGT bus_1_2 « Ping-pong »
+#32 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 36bc8c0c8e | project=projet-1 no tuto
+#32 SON Son : rien ne joue.
+#32 > glisse 1005 900 1005 100
+#32 DOIGT rien
+#33 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 67748bbdd2 | project=projet-1 no tuto
+#33 SON Son : rien ne joue.
+#33 > glisse 1005 900 1005 100
+#33 DOIGT rien
+#34 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5cef90d4de | project=projet-1 no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 771 254
+#34 DOIGT export_advanced « Lanjutan »
+#35 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 639d777f50 | project=projet-1 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 647 340
+#35 DOIGT export_what_Stems « Trek demi trek »
+#36 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f774f9e450 | project=projet-1 no tuto
+#36 SON Son : rien ne joue.
+#36 LAYOUT OVERLAP « Dengan pilihan ini, ekspor berubah dari 24 bit ke 32 bit float. » over the touchable « Beri label layar » (25 x 4 dp)
+#36 > glisse 1005 250 1005 700
+#36 DOIGT rien
+#37 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f09b7bc6f4 | project=projet-1 no tuto
+#37 SON Son : rien ne joue.
+#37 LAYOUT OVERLAP « Kualitas studio, bisa dibuka di software apa pun. Paling besar. » over the touchable « Beri label layar » (25 x 4 dp)
+#37 LAYOUT CONTRAST « ✓ Siap dibagikan » 1.98:1 (needs 3.0:1, 14 sp)
+#37 > touche 774 318
+#37 DOIGT help_Trek demi trek « Apa itu “Trek demi trek”? »
+#37 AIDE help_Trek
+#38 ROUTE dialogue:« Trek demi trek » | MODE pro | EMPREINTE 26523bb1d7 | project=projet-1 no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 821 705
+#38 DOIGT #10373 « Oke, paham »
+#39 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f09b7bc6f4 | project=projet-1 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 750 712
+#39 DOIGT export_final « File akhir »
+#40 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE c99779ac43 | project=projet-1 no tuto
+#40 SON Son : rien ne joue.
+#40 > glisse 1005 890 1005 330
+#40 DOIGT rien
+#41 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a63d5f4c19 | project=projet-1 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 571 568
+#41 DOIGT help_Dengan atau tanpa send « Apa itu “Dengan atau tanpa send”? »
+#41 AIDE help_Dengan
+#42 ROUTE dialogue:« Dengan atau tanpa send » | MODE pro | EMPREINTE c4282749d7 | project=projet-1 no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 821 705
+#42 DOIGT #10444 « Oke, paham »
+#43 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a63d5f4c19 | project=projet-1 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 771 786
+#43 DOIGT export_artist « Artis »
+#43 DIALOGUE 0.4 s
+#44 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a63d5f4c19 | project=projet-1 no tuto
+#44 SON Son : rien ne joue.
+#44 > ecris Dapur Malam
+#44 DIALOGUE 0.2 s
+#45 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE dc75bee323 | project=projet-1 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 771 912
+#45 DOIGT export « Buat satu berkas per trek »
+#45 DIALOGUE 0.3 s
+#46 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 4ad5ce9280 | project=projet-1 no tuto
+#46 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#46 > attends 15
+#47 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 548156ec43 | project=projet-1 no tuto
+#47 SON Son : rien ne joue.
+#47 LAYOUT CUT « Disimpan di Music › BenStudio: Beat-pertamaku-01-drum-20261224-052145.wav, Beat-pertamaku-02-acid-303-20261224-052148.wav, Beat-pertamaku-03-synth-20261224-052150.wav » a word split over two lines
+#47 > glisse 1005 300 1005 460
+#47 DOIGT rien
+#48 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 7afb63e305 | project=projet-1 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 771 242
+#48 DOIGT export_stems_dry « Tanpa send (reverb dan echo terpisah) »
+#49 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 05852e2408 | project=projet-1 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 771 746
+#49 DOIGT export « Buat satu berkas per trek »
+#50 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 023cda2660 | project=projet-1 no tuto
+#50 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#50 > attends 20
+#51 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 55f737035d | project=projet-1 no tuto
+#51 SON Son : rien ne joue.
+#51 LAYOUT CUT « Disimpan di Music › BenStudio: Beat-pertamaku-01-drum-20261224-052201.wav, Beat-pertamaku-02-acid-303-20261224-052203.wav, Beat-pertamaku-03-synth-20261224-052205.wav, Beat-pertamaku-04-reverb-20261224-052207.wav, Beat-pertamaku-05-echo-20261224-052210.wav » a word split over two lines
+#51 LAYOUT OVERLAP « Semua trek sama panjang dan mulai dari awal: ditaruh di program lain, hasilnya kembali menjadi mix. » over the touchable « Beri label layar » (14 x 4 dp)
+#51 > glisse 1005 800 1005 400
+#51 DOIGT rien
+#52 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d5a6583a7e | project=projet-1 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 750 826
+#52 DOIGT export_my_exports « File-ku »
+#53 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 60769b0456 | project=projet-1 no tuto
+#53 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#53 LAYOUT CONTRAST « Suara ada di Musik › BenStudio, video di Film › BenStudio, file .zip di Dokumen › BenStudio, di perangkat ini. Yang terbaru lebih dulu. » 3.63:1 (needs 4.5:1, 13 sp)
+#53 LAYOUT CONTRAST « Bagikan » 1.62:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « versi terbaru · 24 Des 2026 05.22 · 6,5 MB » 1.36:1 (needs 4.5:1, 13 sp)
+#53 LAYOUT CONTRAST « Beat-pertamaku-02-acid-303-20261224-052203.wav » 1.35:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « versi terbaru · 24 Des 2026 05.22 · 6,5 MB » 2.47:1 (needs 4.5:1, 13 sp)
+#53 LAYOUT CONTRAST « versi terbaru · 24 Des 2026 05.22 · 6,5 MB » 1.23:1 (needs 4.5:1, 13 sp)
+#53 LAYOUT CONTRAST « Beat-pertamaku-04-reverb-20261224-052207.wav » 3.98:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « 24 Des 2026 05.22 · 6,5 MB » 4.02:1 (needs 4.5:1, 13 sp)
+#53 LAYOUT CONTRAST « Beat-pertamaku-01-drum-20261224-052145.wav » 4.20:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « versi sebelumnya · 24 Des 2026 05.21 · 6,5 MB » 4.07:1 (needs 4.5:1, 13 sp)
+#53 LAYOUT CONTRAST « Beat-pertamaku-02-acid-303-20261224-052148.wav » 4.07:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « Tutup » 1.41:1 (needs 4.5:1, 14 sp)
+#53 > touche 841 660
+#53 DOIGT my_export_send « Bagikan »
+#53 PARTAGE 8
+#54 ROUTE dialogue:« Bagikan file · Beat-pertamaku- » | MODE pro | EMPREINTE 2c52cd7f43 | project=projet-1 no tuto
+#54 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#54 > retour
+#54 RETOUR
+#55 ROUTE dialogue:my_exports | MODE pro | EMPREINTE ef3a860910 | project=projet-1 no tuto
+#55 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#55 > glisse 400 850 400 380
+#55 DOIGT rien (texte « versi sebelumnya · 24 Des 2026 05.21 · 6 »)
+#56 ROUTE dialogue:my_exports | MODE pro | EMPREINTE f78cc519d6 | project=projet-1 no tuto
+#56 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#56 LAYOUT CONTRAST « Beat-pertamaku-01-drum-20261224-052145.wav » 1.39:1 (needs 4.5:1, 14 sp)
+#56 LAYOUT CONTRAST « Beat-pertamaku-loop-20261224-052052.wav » 4.02:1 (needs 4.5:1, 14 sp)
+#56 LAYOUT CONTRAST « 24 Des 2026 05.20 · 4,9 MB » 4.02:1 (needs 4.5:1, 13 sp)
+#56 LAYOUT CONTRAST « Beat-pertamaku-20261224-052045.mid » 4.07:1 (needs 4.5:1, 14 sp)
+#56 LAYOUT CONTRAST « 24 Des 2026 05.20 · 1 KB » 4.07:1 (needs 4.5:1, 13 sp)
+#56 > touche 745 864
+#56 DOIGT my_export_listen
+#57 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 7541914aeb | project=projet-1 no tuto
+#57 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#57 LAYOUT CONTRAST « Bagikan » 1.65:1 (needs 4.5:1, 14 sp)
+#57 LAYOUT CONTRAST « Beat-pertamaku-01-drum-20261224-052145.wav » 1.37:1 (needs 4.5:1, 14 sp)
+#57 LAYOUT CONTRAST « versi sebelumnya · 24 Des 2026 05.21 · 6,5 MB » 1.23:1 (needs 4.5:1, 13 sp)
+#57 LAYOUT CONTRAST « Beat-pertamaku-02-acid-303-20261224-052148.wav » 1.22:1 (needs 4.5:1, 14 sp)
+#57 LAYOUT CONTRAST « versi sebelumnya · 24 Des 2026 05.21 · 6,5 MB » 1.28:1 (needs 4.5:1, 13 sp)
+#57 LAYOUT CONTRAST « versi sebelumnya · 24 Des 2026 05.21 · 6,5 MB » 4.02:1 (needs 4.5:1, 13 sp)
+#57 LAYOUT CONTRAST « Beat-pertamaku-loop-20261224-052052.wav » 4.03:1 (needs 4.5:1, 14 sp)
+#57 LAYOUT CONTRAST « 24 Des 2026 05.20 · 4,9 MB » 4.07:1 (needs 4.5:1, 13 sp)
+#57 > touche 745 801
+#57 DOIGT my_export_listen
+#58 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 7541914aeb | project=projet-1 no tuto
+#58 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#58 > touche 852 999
+#58 DOIGT my_exports_close « Tutup »
+#59 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d5a6583a7e | project=projet-1 no tuto
+#59 SON Son : rien ne joue.
+#59 > glisse 1005 200 1005 890
+#59 DOIGT rien
+#60 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 451db215fb | project=projet-1 no tuto
+#60 SON Son : rien ne joue.
+#60 > glisse 1005 200 1005 700
+#60 DOIGT rien
+#61 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 9f90113c82 | project=projet-1 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 647 345
+#61 DOIGT export_what_Stems « Trek demi trek »
+#62 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 571f11cd8f | project=projet-1 no tuto
+#62 SON Son : rien ne joue.
+#62 > glisse 1005 880 1005 200
+#62 DOIGT rien
+#63 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f36b0a0b35 | project=projet-1 no tuto
+#63 SON Son : rien ne joue.
+#63 > glisse 1005 880 1005 200
+#63 DOIGT rien
+#64 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 83fdcd6afd | project=projet-1 no tuto
+#64 SON Son : rien ne joue.
+#64 > glisse 1005 800 1005 350
+#64 DOIGT rien
+#65 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 40ead1eddf | project=projet-1 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 771 548
+#65 DOIGT export « Buat berkas 8 birama »
+#66 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 18a9b84381 | project=projet-1 no tuto
+#66 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#66 > attends 8
+#67 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 6445ce87a1 | project=projet-1 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 771 883
+#67 DOIGT share « Bagikan »
+#67 PARTAGE Beat-pertamaku-loop-20261224-052309.wav
+#68 ROUTE dialogue:« Bagikan lagu · Beat-pertamaku- » | MODE pro | EMPREINTE a75b20fcff | project=projet-1 no tuto
+#68 SON Son : rien ne joue.
+#68 > retour
+#68 RETOUR
+#69 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 161b7308b5 | project=projet-1 no tuto
+#69 SON Son : rien ne joue.
+#69 > glisse 1005 800 1005 400
+#69 DOIGT rien
+#70 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE eea54baf9a | project=projet-1 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 750 826
+#70 DOIGT export_my_exports « File-ku »
+#71 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 217d900f7b | project=projet-1 no tuto
+#71 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#71 LAYOUT CONTRAST « Suara ada di Musik › BenStudio, video di Film › BenStudio, file .zip di Dokumen › BenStudio, di perangkat ini. Yang terbaru lebih dulu. » 1.81:1 (needs 4.5:1, 13 sp)
+#71 LAYOUT CONTRAST « 24 Des 2026 05.22 · 6,5 MB » 1.37:1 (needs 4.5:1, 13 sp)
+#71 LAYOUT CONTRAST « Beat-pertamaku-01-drum-20261224-052201.wav » 1.34:1 (needs 4.5:1, 14 sp)
+#71 LAYOUT CONTRAST « Beat-pertamaku-02-acid-303-20261224-052203.wav » 1.23:1 (needs 4.5:1, 14 sp)
+#71 LAYOUT CONTRAST « Beat-pertamaku-03-synth-20261224-052205.wav » 3.98:1 (needs 4.5:1, 14 sp)
+#71 LAYOUT CONTRAST « versi terbaru · 24 Des 2026 05.22 · 6,5 MB » 4.02:1 (needs 4.5:1, 13 sp)
+#71 LAYOUT CONTRAST « Beat-pertamaku-04-reverb-20261224-052207.wav » 4.20:1 (needs 4.5:1, 14 sp)
+#71 LAYOUT CONTRAST « 24 Des 2026 05.22 · 6,5 MB » 4.07:1 (needs 4.5:1, 13 sp)
+#71 LAYOUT CONTRAST « Beat-pertamaku-01-drum-20261224-052145.wav » 4.07:1 (needs 4.5:1, 14 sp)
+#71 LAYOUT CONTRAST « Tutup » 1.40:1 (needs 4.5:1, 14 sp)
+#71 > touche 852 978
+#71 DOIGT my_exports_close « Tutup »
+#72 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE eea54baf9a | project=projet-1 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 682 210
+#72 DOIGT export_report « Laporan bersama file »
+#73 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE c87d82ef06 | project=projet-1 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 682 210
+#73 DOIGT export_report « Laporan bersama file »
+#74 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE eea54baf9a | project=projet-1 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 771 294
+#74 DOIGT export « Buat berkas 8 birama »
+#75 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE c2df53cad3 | project=projet-1 no tuto
+#75 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#75 > attends 8
+#76 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE aab073b2f8 | project=projet-1 no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 952 774
+#76 DOIGT help_Loudness yang dirasakan (LUFS) « Apa itu “Loudness yang dirasakan (LUFS)” »
+#76 AIDE help_Loudness
+#77 ROUTE dialogue:« Loudness yang dirasakan (LUFS) » | MODE pro | EMPREINTE 9c3fc49e20 | project=projet-1 no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 821 705
+#77 DOIGT #10990 « Oke, paham »
+#78 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE aab073b2f8 | project=projet-1 no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 771 883
+#78 DOIGT share « Bagikan »
+#78 PARTAGE Beat-pertamaku-loop-20261224-052331.wav
+#79 ROUTE dialogue:« Bagikan lagu · Beat-pertamaku- » | MODE pro | EMPREINTE d4949ec8e8 | project=projet-1 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 517 797
+#79 DOIGT vue « Files »
+#80 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 39db490fc0 | project=projet-1 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 727 1123
+#80 DOIGT tab_Live « Live »
+#81 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 48b21ec75f | project=projet-1 no tuto
+#81 SON Son : rien ne joue.
+#81 LAYOUT CONTRAST « H » 1.96:1 (needs 3.0:1, 16 sp)
+#81 > touche 42 42
+#81 DOIGT live_back
+#82 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 96b4758ac6 | project=projet-1 no tuto
+#82 SON Son : rien ne joue.
+#82 > fin
+#82 BENCH-VERDICT ok where=seat.fin
+#82 FIN : fin

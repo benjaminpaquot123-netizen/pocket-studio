@@ -1,0 +1,46 @@
+Écran 101 (616x1371)
+icône (dossier ouvert) ✓ « Pop Guardado » @ 197,42
+texte « Pro » @ 422,42
+icône ● @ 494,42
+bouton ▶ « esta parte » @ 568,42
+bouton « 116  BPM » @ 73,114
+icône « Pre-estribillo 2 comp. 17/108 » ▾ @ 248,114
+bouton (flèches en boucle) « Bucle » [état « desactivado »] @ 464,114
+bouton « ? » @ 571,114
+image (courbe) @ 0,0
+texte « Todas las partes de Estructura, en orden. » @ 228,179
+texte « Formato » @ 83,227
+bouton « ? » @ 146,226
+bouton « M4A · para compartir » [sélectionné] @ 175,296
+bouton « WAV · calidad máx. » @ 440,296
+texte « Unas diez veces más ligero, lo leen todos los dispositivos: para compartir. » @ 308,371
+bouton « ? » @ 234,431
+texte « Volumen objetivo » @ 127,432
+bouton « Streaming · −14 LUFS » [sélectionné] @ 176,495
+bouton « Club · −8 LUFS » @ 419,495
+bouton « Auto (Pop) · −9 LUFS » @ 173,576
+bouton « Desactivado » @ 402,576
+texte « −14 LUFS en todo el tema: el volumen al que Spotify y YouTube llevan todas las canciones. » @ 308,645
+texte « Fundido final » @ 106,699
+bouton « Ninguno » @ 110,762
+bouton « Corto (3 s) » [sélectionné] @ 267,762
+bouton « Largo (8 s) » @ 435,762
+bouton « Avanzado Pista por pista · M4A · 48 kHz · 256 kb/s » ⌄ @ 308,847
+bouton « Crear el archivo del tema » @ 308,933
+texte « Guardado en Música › BenStudio: Pop-canción-streaming-20261224-052033.m4a » @ 308,1008
+bouton (boussole) « Guía  · Cambia un sonido 38 % » ⌃ [état « plegado »] @ 308,1083
+icône (dossier ouvert) « Canciones » @ 51,1155
+icône ↶ « Deshacer » @ 156,1155
+icône ↷ « Rehacer » [désactivé] @ 250,1155
+bouton ▶ « la canción » @ 348,1155
+texte « 116 Tempo » @ 452,1155
+icône (trois points reliés) « Compartir » @ 555,1155
+onglet (ligne brisée et points) « Estructura » @ 56,1251
+onglet (touches de piano) « Sonidos » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Más » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

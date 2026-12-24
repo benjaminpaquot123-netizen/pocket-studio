@@ -1,0 +1,16 @@
+Écran 21 (616x1371)
+texte « Część do edycji » @ 120,105
+texte « A Intro » @ 208,162
+texte « B Zwrotka » @ 208,234
+texte « C Refren » @ 208,306
+texte « D Bridge » @ 208,378
+texte « E Zwrotka 2 » @ 208,450
+texte « F Zwrotka 3 » @ 208,522
+texte « G Refren 2 » @ 208,594
+texte « H Koniec » @ 208,666
+texte « I Crash » @ 208,738
+texte « J Crash » @ 208,810
+texte « K Przejście » @ 208,882
+texte « L Przejście » @ 208,954
+texte « M Przejście » @ 208,1026
+texte « + Nowa część (kopia B · Zwrotka) » @ 208,1100

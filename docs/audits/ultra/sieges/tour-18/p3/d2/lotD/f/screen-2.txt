@@ -1,0 +1,10 @@
+Écran 2 (616x1371)
+icône ← @ 54,48
+texte « Semplice o Pro? » @ 344,48
+texte « Come vuoi vedere questo brano? Puoi cambiare quando vuoi con l'etichetta in alto. » @ 308,138
+bouton « Semplice Per iniziare: 5 schede, pulsanti grandi e parole di tutti i giorni. » @ 308,690
+bouton « Pro Per andare oltre: tutti gli strumenti, struttura, suoni, mix e live. » @ 308,888
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

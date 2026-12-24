@@ -1,0 +1,76 @@
+Écran 58 (588x1278)
+icône ← @ 42,52
+titre « ブロック » @ 129,16
+bouton ■ @ 123,68
+icône − @ 210,68
+texte « 124 BPM » @ 282,68
+icône + @ 354,68
+texte « ♪ ループ » @ 447,68
+texte « REC » @ 540,68
+bouton « ? » @ 543,134
+bouton « 起動タイミング 1小節 » @ 132,209
+icône − @ 452,209
+icône + @ 540,209
+texte « マス » @ 394,209
+texte « 8 » @ 496,209
+bouton « ? » @ 274,209
+texte « ドラム » @ 174,273
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 174,309
+texte « Acid 303 » @ 336,273
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 336,309
+texte « シンセ » @ 498,273
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 498,309
+bouton « ? » @ 51,293
+bouton « A » @ 51,363
+dessin @ 174,363
+dessin « Acid 303 · A · 空 » @ 336,363
+dessin @ 498,363
+bouton « B » @ 51,414
+dessin @ 174,414
+dessin « Acid 303 · B · 空 » @ 336,414
+dessin @ 498,414
+bouton « C » @ 51,465
+dessin @ 174,465
+dessin « Acid 303 · C · 空 » @ 336,465
+dessin @ 498,465
+bouton « D » @ 51,516
+dessin @ 174,516
+dessin « Acid 303 · D · 空 » @ 336,516
+dessin @ 498,516
+bouton « E » [coupé] @ 51,556
+dessin [coupé] @ 174,556
+dessin « Acid 303 · E · 空 » [coupé] @ 336,556
+dessin [coupé] @ 498,556
+bouton « ■ 全部 » @ 51,606
+bouton « ■ » @ 174,606
+bouton « ■ » @ 336,606
+bouton « ■ » @ 498,606
+texte « ブロック » @ 52,693
+bouton « パッド » [sélectionné] @ 121,693
+texte « エフェクト » @ 195,693
+texte « ノート » @ 269,693
+texte « Acid 303 » @ 359,693
+icône (quatre coins) @ 462,693
+icône ⌄ @ 540,693
+bouton (notes sur une pile) «   サウンドライブラリ » [coupé] @ 294,761
+bouton (étincelles) «  生成 » @ 163,835
+bouton (feuille et flèche) «  デバイスから » @ 424,835
+texte « 「生成」で文章からループを作り（サウンド › ボーカル › 生成）、空いているライブパッドに置きます。 » @ 294,907
+bouton « ループ » [sélectionné] @ 95,980
+bouton « 1回 » @ 200,980
+bouton « ? » @ 270,980
+texte « リスタート間隔： » @ 116,1039
+bouton « 1拍 » [coupé] @ 79,1081
+bouton « 2 拍 » [coupé] @ 172,1081
+bouton « 1小節 » [coupé] @ 276,1081
+bouton « 2 小節 » [coupé, sélectionné] @ 391,1081
+bouton « 4 小節 » [coupé] @ 502,1081
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

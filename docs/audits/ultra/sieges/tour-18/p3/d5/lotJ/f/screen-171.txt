@@ -1,0 +1,20 @@
+Écran 171 (900x1509)
+icône ✕ @ 840,60
+texte « Tutorial van A tot Z » @ 414,60
+bouton « 1 De snelheid en de kleur van het nummer » (rond coché) @ 450,144
+bouton « 2 De kick » (rond coché) @ 450,225
+bouton « 3 Snare en clap » (rond coché) @ 450,306
+bouton « 4 De hi-hats » (rond coché) @ 450,387
+bouton « 5 De bas » (rond coché) @ 450,468
+bouton « 6 De pad » (rond coché) @ 450,549
+bouton « 7 De bel » (rond coché) @ 450,630
+bouton « 8 Je eerste deel: de Groove » (rond coché) @ 450,711
+bouton « 9 De delen begrijpen » (rond coché) @ 450,792
+bouton « 10 Bouw je delen » (rond coché) @ 450,873
+bouton « 11 Zet je delen op volgorde » (rond coché) @ 450,954
+bouton « 12 De overgangen » (rond coché) @ 450,1035
+bouton « 13 De effecten » (rond coché) @ 450,1116
+bouton « 14 De mix: de volumes » (rond coché) @ 450,1197
+bouton « Verder in Pro (alle tools) » @ 450,1281
+bouton ↺ «  Tutorial opnieuw beginnen (nieuw leeg nummer) » @ 450,1365
+texte « Tutorial stoppen (je kunt hem hervatten) » @ 450,1449

@@ -1,0 +1,100 @@
+Écran 60 (1035x1243)
+icône (dossier ouvert) ✓ « House 已保存 » @ 269,42
+bouton « 专业 » @ 567,42
+bouton « A · 前奏 » ▾ @ 671,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « 这个段落 » @ 990,42
+bouton « 122  BPM » @ 73,114
+icône « 前奏 2 开始 小节 1/96 » ▾ @ 240,114
+interrupteur (flèches en boucle) « 循环 » [non coché, état « 关 »] @ 891,114
+bouton « ? » @ 990,114
+onglet « 鼓 16 个打击垫 » [sélectionné] @ 91,183
+onglet « 人声 麦克风 » @ 236,183
+onglet « Remix 分离 » @ 359,183
+bouton « 贝斯 圆润贝斯 » @ 487,183
+bouton « Stab Hoover » @ 615,183
+bouton « Lead Future Pluck » @ 767,183
+bouton « 叠加 Hoover » @ 919,183
+bouton « 上升音效 合成器 » [coupé] @ 1000,183
+image → @ 1024,184
+texte « 段落：A · 前奏 » @ 88,243
+bouton « 录音棚底鼓 FX » @ 75,331
+bouton « 底鼓 2 » @ 200,331
+bouton « 军鼓 » @ 325,331
+bouton « 军鼓 2 » @ 450,331
+bouton « 拍手 FX » @ 75,437
+bouton « 踩镲 左 30 » @ 200,437
+bouton « 开镲 右 30 » @ 325,437
+bouton « 低音嗵鼓 » @ 450,437
+bouton « 中音嗵鼓 右 45 » @ 75,543
+bouton « 高音嗵鼓 » @ 200,543
+bouton « 沙锤 右 50 » @ 325,543
+bouton « 牛铃 » @ 450,543
+bouton « 镲片 右 40 » @ 75,649
+bouton « 康加鼓 左 50 » @ 200,649
+bouton « 康加鼓 » @ 325,649
+bouton « Zap » @ 450,649
+texte « 打击垫只发声，格子保存打击。长按：更换音色。 左 30、右 45：打击垫的声音放在左边或右边。 FX：打击垫有自己的效果。 » @ 370,777
+bouton « 鼓组：自定义 » ▾ @ 119,777
+bouton ● «  录下我的打击垫 » [coupé] @ 171,889
+icône (chronomètre) «  1 » [coupé] @ 380,889
+icône (horloge et flèche) [désactivé, coupé] @ 472,889
+titre « 步进：录音棚底鼓 · 前奏 » @ 688,343
+bouton « ? » @ 804,343
+bouton « 所有打击垫 » @ 915,343
+texte « 小节 » @ 571,427
+bouton « ? » @ 613,427
+texte « ◀ » [désactivé] @ 680,427
+bouton « 1 » [sélectionné] @ 761,427
+bouton « 2 » @ 842,427
+bouton « 3 » @ 923,427
+bouton « 4 » @ 586,508
+texte « ▶ » @ 667,508
+bouton « 跟随 » [sélectionné] @ 758,508
+bouton « 1 » [état « 打击，力度 100% »] @ 575,588
+bouton [état « 空 »] @ 632,587
+bouton [état « 空 »] @ 688,587
+bouton [état « 空 »] @ 744,587
+bouton « 2 » [état « 打击，力度 100% »] @ 800,587
+bouton [état « 空 »] @ 856,587
+bouton [état « 空 »] @ 912,587
+bouton [état « 空 »] @ 968,587
+bouton « 3 » [état « 打击，力度 100% »] @ 575,658
+bouton [état « 空 »] @ 632,657
+bouton [état « 空 »] @ 688,657
+bouton [état « 空 »] @ 744,657
+bouton « 4 » [état « 打击，力度 99% »] @ 800,657
+bouton [état « 空 »] @ 856,657
+bouton [état « 空 »] @ 912,657
+bouton [état « 空 »] @ 968,657
+bouton « 打击 » [sélectionné] @ 596,738
+bouton « 滚奏 » @ 694,738
+bouton « 声像 » @ 792,738
+bouton « 音高 » @ 890,738
+bouton « 力度 » [coupé] @ 967,738
+texte « 填充 » @ 570,822
+texte « 全部 » @ 629,822
+texte « 1/2 » @ 704,822
+texte « 1/4 » @ 779,822
+texte « 偏移 » @ 579,894
+texte « ⇠ » @ 638,891
+texte « ⇢ » @ 713,891
+texte « 清除 » @ 788,891
+bouton (boussole) « 向导  · 录一段旋律 33 % » ⌃ [état « 已收起 »] @ 517,955
+icône (dossier ouvert) « 歌曲 » @ 48,1027
+icône ↶ « 撤销 » @ 222,1027
+icône ↷ « 重做 » [désactivé] @ 389,1027
+bouton ▶ « 歌曲 » @ 557,1027
+texte « 122 速度 » @ 730,1027
+icône (trois points reliés) « 分享 » @ 904,1027
+onglet (ligne brisée et points) « 结构 » @ 99,1123
+onglet (touches de piano) « 音色 » [sélectionné] @ 309,1123
+onglet (curseurs) « 混音 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 更多 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  记一笔 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 反馈模式 » @ 385,1213

@@ -1,0 +1,17 @@
+Écran 55 (540x1170)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 498,48
+texte « Étape 1 : choisis un style » @ 135,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton (lune) ⌃ « Calme (Chill, Lo-fi) 6 styles » [coupé, état « ouvert »] @ 270,163
+bouton « Lo-fi hip-hop Hip-hop · 84 BPM Le hip-hop tout doux des vidéos « Lofi Girl », parfait pour réviser : des accords jazz au piano électrique, une batterie feutrée et le craquement d'un vieux vinyle. Pour l'idée : Nujabes – Aruarian Dance (2004) » @ 270,258
+icône ▶ @ 57,228
+bouton « Deep house House · 120 BPM La house douce et chaude : piano électrique feutré, basse ronde, ambiance coucher de soleil. Pour l'idée : Ben Böhmer – Beyond Beliefs (2019) » @ 270,420
+icône ▶ @ 57,390
+bouton « Amapiano House · 112 BPM La house sud-africaine plus lente : une basse qui rebondit comme un tambour de bois (le « log drum ») et un piano jazzy. Pour l'idée : Tyla – Water (2023) » @ 270,582
+icône ▶ @ 57,552
+bouton « Synthwave 105 BPM Le son des années 80 remis à la mode (Stranger Things, Blinding Lights) : une caisse claire énorme qui résonne, une basse qui pulse sans arrêt et des notes de synthé qui tournent en boucle. Pour l'idée : • The Weeknd – Blinding Lights (2019) • Kavinsky – Nightcall (2010) • Kyle Dixon & Michael Stein – Stranger Things (générique) (2016) • The Midnight – Shadows (2017) • FM-84 – Running in the Night (2016) • College & Electric Youth – A Real Hero (2010) » [coupé] @ 270,919
+icône ▶ @ 57,714
+bouton ▶ «  Créer et écouter » @ 298,909
+bouton « Choisir ce style et continuer » @ 298,993

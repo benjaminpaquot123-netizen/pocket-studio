@@ -1,0 +1,46 @@
+Écran 125 (588x1278)
+texte « Bölümleri anlamak Aşama 5/11 · Adım 3/9 · Kolay » @ 200,57
+icône (liste) « Aşamalar » @ 437,58
+icône ⌄ @ 531,58
+texte « Giriş 2'yi dinle: clap, açık hi-hat ve 303 gelir. 909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » @ 294,238
+texte « Enerji » @ 57,378
+texte « Giriş » @ 56,473
+texte « 16 » @ 57,505
+texte « Giriş 2 » @ 141,473
+texte « 16 » @ 142,505
+texte « Drop » @ 257,473
+texte « 32 » @ 257,505
+texte « Break » @ 367,473
+texte « 12 » @ 367,505
+texte « Yükseliş » @ 471,473
+texte « 4 » @ 471,505
+texte « Drop 2 » @ 87,546
+texte « 32 » @ 87,578
+texte « Bitiş » @ 190,546
+texte « 16 » @ 190,578
+texte «  Giriş » @ 68,618
+texte «  Giriş 2 » @ 173,618
+texte «  Drop » @ 279,618
+texte «  Break » @ 382,618
+texte «  Yükseliş » @ 506,618
+texte «  Drop 2 » @ 80,657
+texte «  Bitiş » @ 184,657
+texte « Her sayı: bölümün ölçü cinsinden süresi. » @ 263,696
+texte « ▸ Neden? » @ 294,743
+bouton ▶ «  Örneği dinle » @ 294,892
+icône ← «  Önceki » @ 105,976
+icône « İleri  » → @ 505,976
+icône ↶ « Geri al » @ 72,1061
+image ↷ @ 180,1048
+bouton ■ « şarkı » @ 288,1061
+texte « 138 Tempo » @ 402,1061
+icône ⋮ « Diğer » @ 516,1061
+onglet (lignes et note) « Şarkım » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritim » @ 174,1158
+onglet (touches de piano) « Klavye » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

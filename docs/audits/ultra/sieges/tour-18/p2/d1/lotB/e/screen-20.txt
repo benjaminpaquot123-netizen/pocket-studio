@@ -1,0 +1,15 @@
+Écran 20 (588x1278)
+texte « Kanal ekle » @ 113,51
+bouton (étincelles) «   Benim için bir melodi yaz » @ 294,126
+texte « Şarkının tonunda 4 ölçüsü zaten yazılmış bir Melodi kanalı. “Geri al” onu kaldırır. » @ 294,207
+bouton (vagues) « Acid 303 Acid house'un ciyaklayan bası » @ 294,295
+texte « Ya da doğru sesle kendin dolduracağın bir kanal: » @ 271,372
+bouton (éclair) « Melodi (lead) Küçük bir melodi için tiz bir ses » @ 294,448
+bouton (nuage) « Akorlar (pad) Hava için uzun tutulan akorlar » @ 294,547
+bouton (vagues) « Bas Davulun altındaki pes notalar » @ 294,646
+bouton (vagues) « 808 bas Notadan notaya kayan trap bası » @ 294,745
+bouton (points épars) « Arpej Bir akor tut: notaları tek tek » @ 294,844
+bouton (points épars) « Pluck / perküsif Şaklayan kısa bir ses » @ 294,943
+bouton (micro) «   Vokal (mikrofon): şarkının üstüne söyle ya da rap yap » @ 294,1047
+texte « Boş kanal (temel ses) » @ 294,1143
+texte « İptal » @ 294,1233

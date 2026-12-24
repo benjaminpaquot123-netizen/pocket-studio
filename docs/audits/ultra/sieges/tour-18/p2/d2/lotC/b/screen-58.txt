@@ -1,0 +1,51 @@
+Écran 58 (616x1371)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Acid 303 Boucle acide » [sélectionné] @ 246,183
+onglet « Voix Micro » @ 401,183
+onglet « Remix Séparer » @ 530,183
+image → @ 605,184
+texte « Partie : A » @ 67,243
+titre « SON » @ 157,290
+bouton « ? » @ 155,290
+bouton « Panneau » @ 351,290
+bouton « Curseurs » [sélectionné] @ 502,290
+icône ← @ 78,374
+texte « Favoris » @ 344,374
+bouton ★ (créneaux) « Acide chantier Carré · piquant » @ 308,470
+icône ✕ @ 526,470
+bouton ★ (dents de scie) « Mon son 1 Scie » [sélectionné] @ 308,578
+icône ✕ @ 526,578
+bouton (dé) « Au hasard » @ 172,680
+bouton ★ « Déjà dans tes favoris » @ 444,680
+texte « Renommer « Mon son 1 » » @ 308,770
+texte « Enregistre tes mouvements de bouton pendant la lecture. » @ 413,854
+bouton ● « Enregistrer » @ 141,854
+texte « Coupure » @ 294,917
+texte « 44 » @ 560,917
+curseur [état « 44 », à 44 %, poignée @ 278,980] @ 308,980
+texte « Résonance » [coupé] @ 294,1037
+texte « 46 » [coupé] @ 560,1039
+bouton (boussole) « Guide  · Ajoute une mélodie 23 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 120 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

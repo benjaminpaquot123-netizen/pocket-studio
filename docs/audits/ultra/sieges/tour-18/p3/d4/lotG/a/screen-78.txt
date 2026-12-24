@@ -1,0 +1,49 @@
+Écran 78 (1920x1200)
+icône (dossier ouvert) ✓ « İlk ritmim » @ 651,42
+bouton « Pro » @ 1331,42
+bouton « A » ▾ @ 1409,42
+icône ↶ @ 1485,42
+icône ↷ [désactivé] @ 1557,42
+icône ● @ 1629,42
+bouton ▶ « bu bölüm » @ 1710,42
+bouton ▶ « şarkı » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 83,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Yapı » @ 60,216
+onglet (touches de piano) « Sesler » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,408
+onglet (neuf points) « Live » @ 60,504
+onglet ⋮ « Diğer » @ 60,600
+onglet « Davul 16 pad » @ 200,201
+onglet « Acid 303 Asit döngü » @ 372,201
+onglet « Vokal Mikrofon » @ 558,201
+onglet « Remix Ayrıştır » @ 723,201
+bouton « Kare lead Yumuşak kare » @ 916,201
+bouton « Bas Yuvarlak » ⋮ @ 1131,201
+icône ♪ « Ses » @ 1292,202
+bouton « Efektler » @ 1447,202
+bouton + «  Kanal » @ 1638,202
+texte « Fa » [coupé] @ 198,256
+texte « Mi » @ 198,302
+texte « Mi♭ » @ 198,362
+texte « Re » @ 198,422
+texte « Re♭ » @ 198,482
+texte « Do2 » @ 198,542
+texte « Si » @ 198,602
+texte « Si♭ » @ 198,662
+texte « La » @ 198,722
+texte « La♭ » [coupé] @ 198,763
+dessin « Nota ızgarası: 0 nota » [coupé] @ 1062,508
+texte « Güç » @ 198,800
+texte « Seçmek için notalara dokun ya da bir çerçeve çiz; hepsini taşımak için seçili bir notayı sürükle. Alt şerit: her notanın gücü. » @ 881,895
+titre « NOTA İÇE AKTAR » @ 289,994
+texte « Bir melodi söyle, ıslıkla ya da çal (veya bir kayıt ya da MIDI dosyası seç): notaları piano roll'dakilerin yerini alır. Geri al onları geri getirir. » @ 954,1042
+bouton (micro) «   Mikrofonla » @ 585,1108
+bouton (feuille et flèche) «   Bir ses » @ 1455,1108
+texte « Ses favorilerine eklendi: “Yumuşak kare”. » @ 314,1029
+texte « Anladım » @ 1816,1086
+texte « ●  REC » @ 1692,1170
+texte « ✎  Not al » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Geri bildirim modu » @ 828,1170

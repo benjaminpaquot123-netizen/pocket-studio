@@ -1,0 +1,65 @@
+Écran 41 (616x1371)
+icône (dossier ouvert) ✓ « Pop Guardado » @ 182,42
+bouton « Simple » @ 406,42
+icône ● @ 494,42
+bouton ▶ « esta parte » @ 568,42
+bouton « 116  Tempo » @ 83,114
+icône « Pre-estribillo 2 compás 17/100 » ▾ @ 272,114
+bouton « ? » @ 571,114
+icône ▶ [coupé] @ 78,181
+texte « E · Pre-estribillo 8 comp.  ·  Ver los trozos (2) » [coupé] @ 272,181
+icône ⌄ @ 466,176
+icône ⋮ @ 538,176
+icône ▶ @ 78,272
+texte « C · Estribillo 16 comp.  ·  Ver los trozos (5) » @ 272,272
+icône ⌄ @ 466,272
+icône ⋮ @ 538,272
+icône ▶ @ 78,368
+texte « H · Post-estribillo 4 comp. » @ 344,368
+texte « × 1 » @ 400,422
+icône − [désactivé] @ 334,446
+icône + @ 466,446
+icône ⋮ @ 538,446
+icône ▶ @ 78,536
+texte « B · Estrofa 8 comp. » @ 206,536
+icône − [désactivé] @ 334,536
+icône + @ 466,536
+icône ⋮ @ 538,536
+texte « × 1 » @ 400,536
+icône ▶ @ 78,632
+texte « E · Pre-estribillo 8 comp.  ·  Ver los trozos (2) » @ 272,632
+icône ⌄ @ 466,632
+icône ⋮ @ 538,632
+icône ▶ @ 78,728
+texte « C · Estribillo 16 comp.  ·  Ver los trozos (5) » @ 272,728
+icône ⌄ @ 466,728
+icône ⋮ @ 538,728
+icône ▶ @ 78,824
+texte « D · Puente 8 comp.  ·  Ver los trozos (2) » @ 272,824
+icône ⌄ @ 466,824
+icône ⋮ @ 538,824
+icône ▶ @ 78,920
+texte « C · Estribillo 16 comp.  ·  Ver los trozos (5) » @ 272,920
+icône ⌄ @ 466,920
+icône ⋮ @ 538,920
+icône ▶ [coupé] @ 78,1010
+texte « J · Fin 4 comp. » [coupé] @ 206,1010
+icône − [désactivé] @ 334,1016
+icône + @ 466,1016
+icône ⋮ @ 538,1016
+texte « × 1 » @ 400,1016
+bouton (boussole) « Guía  · Cambia un sonido 26 % » ⌃ [état « plegado »] @ 308,1083
+icône ↶ « Deshacer » [désactivé] @ 76,1155
+image ↷ @ 187,1145
+bouton ▶ « la canción » @ 302,1155
+texte « 116 Tempo » @ 423,1155
+icône ⋮ « Más » @ 541,1155
+onglet (lignes et note) « Mi canción » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

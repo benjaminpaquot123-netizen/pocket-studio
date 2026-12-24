@@ -1,0 +1,28 @@
+Écran 59 (540x1170)
+icône ← «  Plus » @ 78,40
+texte « Découper la chanson » @ 227,156
+bouton « ? » @ 407,156
+bouton ▶ @ 480,212
+icône ← @ 42,212
+texte « Ma chanson préférée · 0:40 » @ 258,279
+icône « Vue d'ensemble » ▾ @ 270,377
+texte « Place Début et Fin, puis mets ce bout sur un pad ou dans le morceau. » @ 270,540
+bouton (quatre carrés) « Sur un pad » @ 110,713
+bouton (bandes empilées) « Dans le morceau » @ 270,707
+bouton (bandes) « Dans le Live » @ 430,713
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 31 % » ⌃ [état « replié »] @ 270,855
+bouton ▶ « le morceau » @ 338,941
+texte « 92 Tempo » @ 428,940
+icône ↶ « Annuler » @ 209,941
+icône ↷ « Rétablir » [désactivé] @ 267,941
+icône (trois points reliés) « Partager » @ 505,941
+icône (dossier ouvert) « Morceaux » @ 90,940
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

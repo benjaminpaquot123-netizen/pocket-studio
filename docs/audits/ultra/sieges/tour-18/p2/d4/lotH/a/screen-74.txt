@@ -1,0 +1,44 @@
+Écran 74 (1920x1200)
+icône (dossier ouvert) ✓ « Reggaeton Sauvegardé » @ 708,42
+bouton « Simple » @ 1459,42
+icône ↶ @ 1547,42
+icône ● @ 1619,42
+bouton ■ « cette partie » @ 1698,42
+bouton ▶ « le morceau » @ 1796,42
+icône ⋮ @ 1875,42
+bouton « 96  Tempo » @ 75,114
+icône (flèches en boucle) « Refrain en boucle mesure 7/8 » ▾ @ 284,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 1757,114
+bouton « ? » @ 1875,114
+onglet (lignes et note) « Mon morceau » @ 66,193
+onglet (quatre carrés) « Rythme » @ 60,280
+onglet (touches de piano) « Clavier » @ 60,367
+onglet (curseurs) « Mix » @ 60,454
+onglet (trois points reliés) « Partager » @ 60,541
+icône ← « Retour  · Plus » @ 388,198
+bouton (maison) « Accueil Continuer, nouveau morceau, Remix… » › @ 388,297
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 388,414
+bouton (micro) « Enregistrer ma voix Le micro enregistre par-dessus ta musique, pile en rythme. » › @ 388,531
+bouton (notes sur une pile) « Bibliothèque de sons Écouter et choisir des sons » › @ 388,642
+bouton ★ « Ma bibliothèque Les sons que tu as gardés » › @ 388,747
+bouton (insecte) « Signaler un bug Avec des captures ; c'est toi qui l'envoies. Raccourci : appui long sur « ? » » › @ 388,871
+bouton (? dans un rond) › « Aide Le Guide, Mon premier morceau, les mots de la musique » [coupé] @ 388,960
+titre « AIDE » @ 831,204
+bouton « J'apprends Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 1282,274
+bouton « Mon premier morceau, avec le Guide » @ 1282,363
+bouton « Revoir la visite rapide » @ 1282,447
+bouton « Ouvrir le Guide de mon morceau » @ 1282,531
+bouton (notes sur une pile) «   Les mots de la musique, à écouter » @ 1282,615
+texte « Le « ? » au bout du bandeau sous la barre du haut étiquette l'écran : un toucher pour voir, un autre pour cacher. » @ 1282,690
+texte « Partout dans l'appli, le petit « ? » à côté d'un mot l'explique aussi. » @ 1082,742
+texte « Reprendre ton morceau sur un autre appareil : « Partager » › « Sauvegarder le morceau en .zip » (un .zip avec tous ses sons), puis, sur l'autre appareil, Mes projets › « Importer un morceau (.zip) ». » @ 1282,795
+titre « MODE RETOURS » @ 890,906
+bouton [allumé] @ 1741,972
+texte « Une bulle pour filmer l'écran avec le son et écrire des notes, à envoyer ensuite. » @ 1243,972
+bouton « Envoyer mes retours » [coupé] @ 1282,1047
+bouton « ↓ 7 autres » @ 541,1014
+bouton (boussole) « Guide  · Le kick (le « boum ») 33 % » ⌃ [état « replié »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

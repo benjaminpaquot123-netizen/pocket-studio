@@ -1,0 +1,33 @@
+Écran 46 (588x1278)
+icône (dossier ouvert) ✓ « Trap Zapisano » @ 171,42
+bouton « Prosty » @ 384,42
+icône ● @ 471,42
+bouton ▶ « ta część » @ 543,42
+bouton « 140  Tempo » @ 83,114
+icône (flèches en boucle) « Refren w pętli takt 7/8 » ▾ @ 266,114
+bouton « ? » @ 543,114
+bouton ← « Więcej  · Pomoc » @ 294,180
+titre « POMOC » @ 104,276
+bouton « Uczę się Cały utwór robisz sam, krok po kroku: ja tłumaczę i sprawdzam. » @ 294,360
+bouton « Mój pierwszy utwór, z Przewodnikiem » @ 294,462
+bouton « Zobacz ponownie szybkie wprowadzenie » @ 294,546
+bouton « Otwórz Przewodnik mojego utworu » @ 294,630
+bouton (notes sur une pile) «   Słowa muzyki do posłuchania » @ 294,714
+texte « „?” na końcu paska pod górnym paskiem podpisuje ekran: jedno dotknięcie pokazuje, drugie ukrywa. » @ 294,789
+texte « W całej aplikacji małe „?” obok słowa też je wyjaśnia. » @ 285,841
+texte « Kontynuowanie utworu na innym urządzeniu: „Udostępnij” › „Zapisz utwór jako .zip” (.zip ze wszystkimi dźwiękami), potem na drugim urządzeniu Moje projekty › „Importuj utwór (.zip)”. » [coupé] @ 294,910
+bouton (boussole) « Przewodnik  · Zmień dźwięk 24 % » ⌃ [état « zwinięte »] @ 294,990
+icône ↶ « Cofnij » @ 72,1062
+image ↷ @ 180,1052
+bouton ■ « utwór » @ 288,1062
+texte « 140 Tempo » @ 402,1062
+icône ⋮ « Więcej » @ 516,1062
+onglet (lignes et note) « Mój utwór » @ 54,1158
+onglet (quatre carrés) « Rytm » @ 174,1158
+onglet (touches de piano) « Klawiatura » @ 294,1158
+onglet (curseurs) « Miks » @ 414,1158
+onglet (trois points reliés) « Udostępnij » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Zanotuj » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Tryb uwag » @ 162,1248

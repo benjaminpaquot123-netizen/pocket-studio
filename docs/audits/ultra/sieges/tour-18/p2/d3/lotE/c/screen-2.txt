@@ -1,0 +1,16 @@
+Écran 2 (616x1371)
+texte « 新歌曲 » @ 344,52
+icône ← @ 54,52
+texte « 一触即成的风格 » @ 322,166
+image ♪ @ 81,223
+texte « 点一个风格：一首完整的歌，马上就能听。 » @ 357,261
+bouton « Techno » @ 136,366
+bouton « House » @ 328,366
+bouton « Trap » @ 493,366
+bouton « Pop » @ 103,450
+bouton « Lo-fi hip-hop » @ 326,450
+bouton « Dubstep » @ 146,534
+bouton (éclair) « 帮我做一首 选一个风格：应用做出曲子，向导帮你完成它。 » → @ 308,753
+texte « 曲名：风格的名字，或“我的项目 1”  ✎ » @ 308,987
+bouton (chapeau de diplômé) « 我要学 整首曲子由你自己一步步完成：我来讲解和检查。 » → [coupé] @ 308,1168
+bouton « ↓ 还有 4 个 » @ 444,1305

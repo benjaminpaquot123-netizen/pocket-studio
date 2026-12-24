@@ -1,0 +1,484 @@
+#0 SIEGE lang=fr device=phone360 font=100 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.6 simule_s=2.4 jvm_s=20.6 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE f39a21d1c4 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 438 1056
+#1 DOIGT scroll_hint « ↓ 5 autres »
+#2 ROUTE welcome | MODE simple | EMPREINTE 9c5bfec17b | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 270 96
+#2 DOIGT welcome_empty « Partir de zéro »
+#3 ROUTE mode_step | MODE simple | EMPREINTE bdea4cf465 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 270 686
+#3 DOIGT mode_card_simple « Simple »
+#4 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE cbf5b22a22 | project=p-46f4c1ff no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 408 42
+#4 DOIGT top_record
+#5 ROUTE dialogue:record_choice | MODE simple | EMPREINTE 40fb481d0b | project=p-46f4c1ff no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CONTRAST «   Le micro : ta voix, une guitare, un instrument » 1.41:1 (needs 4.5:1, 14 sp)
+#5 LAYOUT CONTRAST «   Une mélodie au clavier » 3.64:1 (needs 4.5:1, 14 sp)
+#5 LAYOUT CONTRAST «   Les pads (la batterie) » 3.43:1 (needs 4.5:1, 14 sp)
+#5 LAYOUT CONTRAST «   Décompte : 1 mesure » 3.45:1 (needs 4.5:1, 14 sp)
+#5 > touche 179 705
+#5 DOIGT record_count_in « Décompte : 1 mesure »
+#6 ROUTE dialogue:record_choice | MODE simple | EMPREINTE 75565e1135 | project=p-46f4c1ff no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CONTRAST «   Décompte : 2 mesures » 3.45:1 (needs 4.5:1, 14 sp)
+#6 > touche 187 705
+#6 DOIGT record_count_in « Décompte : 2 mesures »
+#7 ROUTE dialogue:record_choice | MODE simple | EMPREINTE fccceba8a2 | project=p-46f4c1ff no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CONTRAST «   Décompte : aucun » 3.47:1 (needs 4.5:1, 14 sp)
+#7 > touche 166 705
+#7 DOIGT record_count_in « Décompte : aucun »
+#8 ROUTE dialogue:record_choice | MODE simple | EMPREINTE 40fb481d0b | project=p-46f4c1ff no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 270 618
+#8 DOIGT record_choice_pads «   Les pads (la batterie) »
+#9 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 77f7baeb7a | project=p-46f4c1ff no tuto
+#9 SON Son : la musique du projet joue en boucle.
+#9 > attends 1
+#10 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 960517eaf9 | project=p-46f4c1ff no tuto
+#10 SON Son : la musique du projet joue en boucle.
+#10 > tape 78 276 4 500
+#10 DOIGT pad_0 « Kick »
+#11 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 8864b62be1 | project=p-46f4c1ff no tuto
+#11 SON Son : la musique du projet joue en boucle ; le pad « Kick » sonne (4 coups).
+#11 > tape 334 276 2 1000
+#11 DOIGT pad_2 « Caisse »
+#12 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 3d3e2327f6 | project=p-46f4c1ff no tuto
+#12 SON Son : la musique du projet joue en boucle ; le pad « Caisse » sonne (2 coups).
+#12 LAYOUT CONTRAST « Caisse » 3.86:1 (needs 4.5:1, 14 sp)
+#12 > touche 434 741
+#12 DOIGT record_stop «  Arrêter »
+#13 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d8fcb955e8 | project=p-46f4c1ff no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 391 783
+#13 DOIGT take_redo « Refaire »
+#14 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE dd485bbf96 | project=p-46f4c1ff no tuto
+#14 SON Son : la musique du projet joue en boucle.
+#14 > attends 1
+#15 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 7306b04a75 | project=p-46f4c1ff no tuto
+#15 SON Son : la musique du projet joue en boucle.
+#15 > tape 206 366 9 250
+#15 DOIGT pad_5 « Charley »
+#16 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 79a1221c29 | project=p-46f4c1ff no tuto
+#16 SON Son : la musique du projet joue en boucle ; le pad « Charley » sonne (9 coups).
+#16 LAYOUT CONTRAST « Charley » 4.23:1 (needs 4.5:1, 14 sp)
+#16 > tape 78 276 4 500
+#16 DOIGT pad_0 « Kick »
+#17 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 706f3dcdde | project=p-46f4c1ff no tuto
+#17 SON Son : la musique du projet joue en boucle ; le pad « Kick » sonne (4 coups).
+#17 > tape 206 366 7 250
+#17 DOIGT pad_5 « Charley »
+#18 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE f94eba17aa | project=p-46f4c1ff no tuto
+#18 SON Son : la musique du projet joue en boucle ; le pad « Charley » sonne (7 coups).
+#18 > tape 334 276 2 1000
+#18 DOIGT pad_2 « Caisse »
+#19 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 2fed22a96c | project=p-46f4c1ff no tuto
+#19 SON Son : la musique du projet joue en boucle ; le pad « Caisse » sonne (2 coups).
+#19 > touche 313 741
+#19 DOIGT record_undo_last
+#20 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE ad11abe231 | project=p-46f4c1ff no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 > touche 313 741
+#20 DOIGT record_undo_last
+#21 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 685a6fe331 | project=p-46f4c1ff no tuto
+#21 SON Son : la musique du projet joue en boucle.
+#21 > tape 334 276 2 1000
+#21 DOIGT pad_2 « Caisse »
+#22 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE dd2570e447 | project=p-46f4c1ff no tuto
+#22 SON Son : la musique du projet joue en boucle ; le pad « Caisse » sonne (2 coups).
+#22 > touche 434 741
+#22 DOIGT record_stop «  Arrêter »
+#23 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 4e9a7b2ec5 | project=p-46f4c1ff no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 148 783
+#23 DOIGT take_keep « Garder »
+#24 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 1cf4cfe1fd | project=p-46f4c1ff no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 271 1050
+#24 DOIGT tab_simple_Clavier « Clavier »
+#25 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE fc9e7829dd | project=p-46f4c1ff no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT TARGET « Do 3 Do Jouer » 19 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « Ré 3 Jouer » 19 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « Mi 3 Jouer » 19 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « Fa 3 Jouer » 19 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « Sol 3 Jouer » 19 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « La 3 Jouer » 19 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « Si 3 Jouer » 19 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « Do 4 Do Jouer » 19 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « Ré 4 Jouer » 19 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « Mi 4 Jouer » 19 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « Fa 4 Jouer » 19 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « Sol 4 Jouer » 19 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « La 4 Jouer » 19 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « Si 4 Jouer » 15 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « Do# 3 Jouer » 14 x 91 dp (touch 48 x 91)
+#25 LAYOUT TARGET « Ré# 3 Jouer » 14 x 91 dp (touch 48 x 91)
+#25 LAYOUT TARGET « Fa# 3 Jouer » 14 x 91 dp (touch 48 x 91)
+#25 LAYOUT TARGET « Sol# 3 Jouer » 14 x 91 dp (touch 48 x 91)
+#25 LAYOUT TARGET « La# 3 Jouer » 14 x 91 dp (touch 48 x 91)
+#25 LAYOUT TARGET « Do# 4 Jouer » 14 x 91 dp (touch 48 x 91)
+#25 LAYOUT TARGET « Ré# 4 Jouer » 14 x 91 dp (touch 48 x 91)
+#25 LAYOUT TARGET « Fa# 4 Jouer » 14 x 91 dp (touch 48 x 91)
+#25 LAYOUT TARGET « Sol# 4 Jouer » 14 x 91 dp (touch 48 x 91)
+#25 LAYOUT TARGET « La# 4 Jouer » 14 x 91 dp (touch 48 x 91)
+#25 > touche 500 447
+#25 DOIGT help_Enregistrer au clavier « Qu'est-ce que « Enregistrer au clavier » »
+#25 AIDE help_Enregistrer
+#26 ROUTE dialogue:« Enregistrer au clavier » | MODE simple | EMPREINTE 706628d83e | project=p-46f4c1ff no tuto
+#26 SON Son : rien ne joue.
+#26 LAYOUT CONTRAST « Compris » 2.51:1 (needs 4.5:1, 14 sp)
+#26 > touche 441 729
+#26 DOIGT #1890 « Compris »
+#27 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE fc9e7829dd | project=p-46f4c1ff no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 338 447
+#27 DOIGT record_count_in « Décompte : 1 mesure »
+#28 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 7ec7f01e78 | project=p-46f4c1ff no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 150 447
+#28 DOIGT record_start «  Enregistrer ma mélodie »
+#29 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE d393bb8534 | project=p-46f4c1ff no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 LAYOUT OVERLAP « Synthé » over « Tu as 4 mesures pour jouer ta mélodie, puis elle recommence. » (46 x 20 dp)
+#29 LAYOUT OVERLAP « Ma mélodie » over « Tu as 4 mesures pour jouer ta mélodie, puis elle recommence. » (81 x 20 dp)
+#29 LAYOUT OVERLAP « Son » over « Compris » (7 x 17 dp)
+#29 LAYOUT OVERLAP « Tu as 4 mesures pour jouer ta mélodie, puis elle recommence. » over the touchable « Changer le son de Ma mélodie » (14 x 36 dp)
+#29 LAYOUT OVERLAP « Ta mélodie dure maintenant 4 mesures. » over the touchable « Changer le son de Ma mélodie » (18 x 12 dp)
+#29 LAYOUT OVERLAP « Compris » over the touchable « Changer le son de Ma mélodie » (16 x 20 dp)
+#29 LAYOUT OVERLAP « Compris » floats over the touchable « Changer le son de Ma mélodie Son » (28 x 40 dp)
+#29 > attends 2
+#30 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE d7fae96369 | project=p-46f4c1ff no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 > tape 58 780 3 500
+#30 DOIGT key_60 « Do 3 »
+#31 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE cde3db63dc | project=p-46f4c1ff no tuto
+#31 SON Son : la musique du projet joue en boucle ; 3 notes du synthé.
+#31 > touche 91 800
+#31 DOIGT key_62 « Ré 3 »
+#32 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a9d166a8d1 | project=p-46f4c1ff no tuto
+#32 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#32 > touche 124 800
+#32 DOIGT key_64 « Mi 3 »
+#33 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 7356ba8ea1 | project=p-46f4c1ff no tuto
+#33 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#33 > touche 91 800
+#33 DOIGT key_62 « Ré 3 »
+#34 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE f7a3cb5210 | project=p-46f4c1ff no tuto
+#34 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#34 > touche 58 800
+#34 DOIGT key_60 « Do 3 »
+#35 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE fa6fec2923 | project=p-46f4c1ff no tuto
+#35 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#35 > touche 160 1050
+#35 DOIGT tab_simple_Rythme « Rythme »
+#36 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 2781f80cdf | project=p-46f4c1ff no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 LAYOUT OVERLAP « Partie : A » over « Tu as 4 mesures pour jouer ta mélodie, puis elle recommence. » (64 x 20 dp)
+#36 LAYOUT OVERLAP « Tu as 4 mesures pour jouer ta mélodie, puis elle recommence. » over the touchable « Changer de partie » (85 x 36 dp)
+#36 LAYOUT OVERLAP « Ta mélodie dure maintenant 4 mesures. » over the touchable « Changer de partie » (85 x 4 dp)
+#36 > touche 434 740
+#36 DOIGT record_stop «  Arrêter »
+#37 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 1c89abc78e | project=p-46f4c1ff no tuto
+#37 SON Son : rien ne joue.
+#37 LAYOUT CONTRAST « Remettre en rythme » 3.63:1 (needs 4.5:1, 14 sp)
+#37 > touche 271 1050
+#37 DOIGT tab_simple_Clavier « Clavier »
+#38 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 290f36025c | project=p-46f4c1ff no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 270 504
+#38 DOIGT take_in_time « Remettre en rythme »
+#39 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 0f015bb1b0 | project=p-46f4c1ff no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 271 594
+#39 DOIGT take_strength_50 « 50 % »
+#40 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 957d84e0c0 | project=p-46f4c1ff no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 122 594
+#40 DOIGT take_as_played « Comme joué »
+#41 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 811981f5da | project=p-46f4c1ff no tuto
+#41 SON Son : rien ne joue.
+#41 LAYOUT CONTRAST « 50 % » 4.14:1 (needs 4.5:1, 14 sp)
+#41 > touche 89 666
+#41 DOIGT take_strength_100 « 100 % »
+#42 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 0f015bb1b0 | project=p-46f4c1ff no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 101 504
+#42 DOIGT take_keep « Garder »
+#43 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e22045584a | project=p-46f4c1ff no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 203 354
+#43 DOIGT mode_notes « Notes »
+#44 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 271da1ebf0 | project=p-46f4c1ff no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 44 954
+#44 DOIGT thumb_undo « Annuler la dernière action »
+#45 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 0fd1f7bfe3 | project=p-46f4c1ff no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 120 954
+#45 DOIGT thumb_redo « Rétablir »
+#46 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 271da1ebf0 | project=p-46f4c1ff no tuto
+#46 SON Son : rien ne joue.
+#46 > glisse 470 800 470 640
+#46 DOIGT rien
+#47 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 30d694bbfe | project=p-46f4c1ff no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 487 42
+#47 DOIGT top_play « Jouer cette partie »
+#48 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 96d63ecb31 | project=p-46f4c1ff no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 > touche 487 42
+#48 DOIGT top_play « Arrêter »
+#49 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 30d694bbfe | project=p-46f4c1ff no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 483 954
+#49 DOIGT guide_bar « Guide · Ajoute une basse »
+#50 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE da4e22c339 | project=p-46f4c1ff no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 405 888
+#50 DOIGT guide_card_below « ↓ La carte »
+#51 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 013b23e4b4 | project=p-46f4c1ff no tuto
+#51 SON Son : rien ne joue.
+#51 LAYOUT CONTRAST « ↗ » 3.43:1 (needs 4.5:1, 14 sp)
+#51 LAYOUT CONTRAST « Jouer la basse au clavier » 3.97:1 (needs 4.5:1, 14 sp)
+#51 > touche 405 888
+#51 DOIGT guide_card_below « ↓ La carte »
+#52 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b7347d04ed | project=p-46f4c1ff no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 134 888
+#52 DOIGT guide_more_below « ↓ La suite »
+#53 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE fd8dd267b2 | project=p-46f4c1ff no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 106 726
+#53 DOIGT guide_later « Plus tard »
+#54 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 74a1cff418 | project=p-46f4c1ff no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT OVERLAP « Mon projet 1 » over « Mis de côté : tu y reviendras plus tard. » (94 x 19 dp)
+#54 LAYOUT OVERLAP « Sauvegardé » over « Mis de côté : tu y reviendras plus tard. » (73 x 18 dp)
+#54 LAYOUT OVERLAP « Simple » over « Mis de côté : tu y reviendras plus tard. » (48 x 20 dp)
+#54 LAYOUT OVERLAP « Mon projet 1 » over the touchable « Fermer » (96 x 19 dp)
+#54 LAYOUT OVERLAP « Sauvegardé » over the touchable « Fermer » (73 x 18 dp)
+#54 LAYOUT OVERLAP « Simple » over the touchable « Fermer » (48 x 20 dp)
+#54 LAYOUT OVERLAP « cette partie » over the touchable « Fermer » (50 x 13 dp)
+#54 LAYOUT OVERLAP « Mis de côté : tu y reviendras plus tard. » over the touchable « Mode Simple. Toucher pour changer de mod » (64 x 40 dp)
+#54 LAYOUT OVERLAP « Annuler » over the touchable « Jouer cette partie Jouer cette partie » (35 x 20 dp)
+#54 LAYOUT CONTRAST « cette partie » 3.76:1 (needs 4.5:1, 11 sp)
+#54 LAYOUT CONTRAST « Un bout de morceau qui tourne en boucle (souvent 4 ou 8 mesures). Le morceau enchaîne les parties : une partie, puis une autre. » 2.19:1 (needs 4.5:1, 13 sp)
+#54 LAYOUT CONTRAST « Annuler » 3.63:1 (needs 4.5:1, 14 sp)
+#54 LAYOUT LABEL « done_bar » touchable without text nor description
+#54 > touche 270 498
+#54 DOIGT guide_bar « Guide »
+#55 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 60d71fef68 | project=p-46f4c1ff no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 495 114
+#55 DOIGT help_labels_button « Étiqueter l'écran »
+#55 AIDE help_labels_button
+#56 ROUTE help_labels | MODE simple | EMPREINTE 730327a57e | project=p-46f4c1ff no tuto
+#56 SON Son : rien ne joue.
+#56 LAYOUT OVERLAP « Mes projets » over the touchable « Mode Simple. Toucher pour changer de mod » (37 x 30 dp)
+#56 LAYOUT OVERLAP « Parties et pistes » over the touchable « Sol#2 Jouer » (25 x 9 dp)
+#56 LAYOUT OVERLAP « Parties et pistes » over the touchable « Annuler la dernière action » (46 x 23 dp)
+#56 LAYOUT OVERLAP « Rythme » over the touchable « Jouer le morceau Jouer le morceau » (23 x 13 dp)
+#56 LAYOUT OVERLAP « Rythme » over the touchable « Tempo : 120 battements par minute Change » (17 x 13 dp)
+#56 LAYOUT OVERLAP « Jouer, enregistrer » over the touchable « Rétablir » (34 x 30 dp)
+#56 LAYOUT OVERLAP « Jouer, enregistrer » over the touchable « Jouer le morceau Jouer le morceau » (28 x 30 dp)
+#56 LAYOUT OVERLAP « Volumes » over the touchable « Jouer le morceau Jouer le morceau » (9 x 13 dp)
+#56 LAYOUT OVERLAP « Volumes » over the touchable « Tempo : 120 battements par minute Change » (38 x 13 dp)
+#56 LAYOUT OVERLAP « Fichier ou vidéo » over the touchable « Plus de choix » (46 x 23 dp)
+#56 LAYOUT OVERLAP « Masquer les étiquettes » over the touchable « La2 Jouer » (36 x 10 dp)
+#56 LAYOUT OVERLAP « Masquer les étiquettes » floats over the touchable « La2 Jouer » (36 x 33 dp)
+#56 > touche 145 860
+#56 DOIGT help_labels_hide « Masquer les étiquettes »
+#56 AIDE help_labels_hide
+#57 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 60d71fef68 | project=p-46f4c1ff no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 408 42
+#57 DOIGT top_record
+#58 ROUTE dialogue:record_choice | MODE simple | EMPREINTE 75565e1135 | project=p-46f4c1ff no tuto
+#58 SON Son : rien ne joue.
+#58 LAYOUT CONTRAST «   Décompte : 2 mesures » 1.82:1 (needs 4.5:1, 14 sp)
+#58 > touche 270 435
+#58 DOIGT record_choice_mic «   Le micro : ta voix, une guitare, un in »
+#59 ROUTE audio_tracks | MODE simple | EMPREINTE fdc0e6ba76 | project=p-46f4c1ff no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 > attends 6
+#60 ROUTE audio_tracks | MODE simple | EMPREINTE 6126a4a8c0 | project=p-46f4c1ff no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 > attends 3
+#61 ROUTE audio_tracks | MODE simple | EMPREINTE a969c623b1 | project=p-46f4c1ff no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 > touche 270 774
+#61 DOIGT audio_stop « Arrêter et garder »
+#62 ROUTE ? | MODE simple | EMPREINTE a2a2cf9e65 | project=p-46f4c1ff no tuto
+#62 SON Son : rien ne joue.
+#62 > glisse 270 700 270 300
+#62 DOIGT rien
+#63 ROUTE ? | MODE simple | EMPREINTE 95b0130701 | project=p-46f4c1ff no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 487 42
+#63 DOIGT top_play « Jouer cette partie »
+#64 ROUTE ? | MODE simple | EMPREINTE 66bf44e7c1 | project=p-46f4c1ff no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 > attends 5
+#65 ROUTE ? | MODE simple | EMPREINTE 2e63aacefb | project=p-46f4c1ff no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 > touche 487 42
+#65 DOIGT top_play « Arrêter »
+#66 ROUTE ? | MODE simple | EMPREINTE 95b0130701 | project=p-46f4c1ff no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 137 180
+#66 DOIGT remix_back «  Retour au morceau »
+#67 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE f5f4293db2 | project=p-46f4c1ff no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 49 1050
+#67 DOIGT tab_simple_Morceau « Mon morceau »
+#68 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE bc9a1c6b9a | project=p-46f4c1ff no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 264 954
+#68 DOIGT thumb_play « Jouer le morceau »
+#69 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 190c613a81 | project=p-46f4c1ff no tuto
+#69 SON Son : la musique du projet joue en boucle.
+#69 > attends 4
+#70 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE ceb3cdca20 | project=p-46f4c1ff no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 > touche 264 954
+#70 DOIGT thumb_play « Arrêter »
+#71 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE bc9a1c6b9a | project=p-46f4c1ff no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 195 672
+#71 DOIGT simple_track_audio:0 « Voix »
+#72 ROUTE ? | MODE simple | EMPREINTE 84b984f40d | project=p-46f4c1ff no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 270 455
+#72 DOIGT audio_import_0 « Fichier son »
+#73 ROUTE ? | MODE simple | EMPREINTE 2a8a0fc818 | project=p-46f4c1ff no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 270 371
+#73 DOIGT audio_record_0 «  Nouvelle prise »
+#74 ROUTE audio_track_0 | MODE simple | EMPREINTE a1259e8f91 | project=p-46f4c1ff no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 > touche 270 732
+#74 DOIGT audio_cancel « Annuler »
+#75 ROUTE ? | MODE simple | EMPREINTE f7de1ea91e | project=p-46f4c1ff no tuto
+#75 SON Son : rien ne joue.
+#75 > glisse 270 700 270 450
+#75 DOIGT audio_import_0 « Fichier son »
+#76 ROUTE ? | MODE simple | EMPREINTE 665d57b089 | project=p-46f4c1ff no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 479 954
+#76 DOIGT thumb_more « Plus de choix »
+#77 ROUTE plus | MODE simple | EMPREINTE b49aa65450 | project=p-46f4c1ff no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 99 567
+#77 DOIGT tool_Aide « Aide »
+#78 ROUTE help_page | MODE simple | EMPREINTE 3f8ec75895 | project=p-46f4c1ff no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 270 546
+#78 DOIGT help_guide « Revoir la visite rapide »
+#78 AIDE help_guide
+#79 ROUTE dialogue:guide | MODE simple | EMPREINTE efd4dfc9c6 | project=p-46f4c1ff no tuto
+#79 SON Son : rien ne joue.
+#79 LAYOUT CONTRAST « Fais de la musique avec ton appareil : des rythmes, une basse Acid 303, un synthé, et même le remix de tes morceaux préférés. » 2.97:1 (needs 4.5:1, 16 sp)
+#79 LAYOUT CONTRAST « Tout est sauvegardé tout seul, à chaque geste. » 1.69:1 (needs 4.5:1, 16 sp)
+#79 > touche 434 759
+#79 DOIGT guide_next « Suivant »
+#80 ROUTE dialogue:guide | MODE simple | EMPREINTE e5880adc59 | project=p-46f4c1ff no tuto
+#80 SON Son : rien ne joue.
+#80 LAYOUT CONTRAST « 📁 Le nom du morceau : touche-le pour ouvrir, créer ou partager tes morceaux. » 4.24:1 (needs 4.5:1, 16 sp)
+#80 LAYOUT CONTRAST « ↶ ↷ Annuler et rétablir : on peut toujours revenir en arrière. » 2.15:1 (needs 4.5:1, 16 sp)
+#80 > touche 434 894
+#80 DOIGT guide_next « Suivant »
+#81 ROUTE dialogue:guide | MODE simple | EMPREINTE acbfe39fd3 | project=p-46f4c1ff no tuto
+#81 SON Son : rien ne joue.
+#81 LAYOUT CONTRAST « En bas de l'écran, ou à gauche quand l'écran est couché : » 4.05:1 (needs 4.5:1, 16 sp)
+#81 LAYOUT CONTRAST « Mon morceau : les parties du morceau, dans l'ordre ; touche-en une pour l'ouvrir. » 2.15:1 (needs 4.5:1, 16 sp)
+#81 LAYOUT CONTRAST « Rythme : la batterie, case par case. » 3.43:1 (needs 4.5:1, 16 sp)
+#81 > touche 434 966
+#81 DOIGT guide_next « Suivant »
+#82 ROUTE dialogue:guide | MODE simple | EMPREINTE 05835cf3a7 | project=p-46f4c1ff no tuto
+#82 SON Son : rien ne joue.
+#82 LAYOUT CONTRAST « Sur un potard : glisse vers le haut ou le bas ; deux touchers le remettent à zéro. » 2.15:1 (needs 4.5:1, 16 sp)
+#82 > touche 434 768
+#82 DOIGT guide_next « Suivant »
+#83 ROUTE dialogue:guide | MODE simple | EMPREINTE 241565cfc5 | project=p-46f4c1ff no tuto
+#83 SON Son : rien ne joue.
+#83 LAYOUT CONTRAST « Pour commencer : touche ▶, puis les cases dans Rythme. » 4.15:1 (needs 4.5:1, 16 sp)
+#83 LAYOUT CONTRAST « Cette visite se retrouve dans ⋮ › Aide. » 1.92:1 (needs 4.5:1, 16 sp)
+#83 > touche 414 732
+#83 DOIGT guide_next « C'est parti ! »
+#84 ROUTE help_page | MODE simple | EMPREINTE 3f8ec75895 | project=p-46f4c1ff no tuto
+#84 SON Son : rien ne joue.
+#84 > glisse 270 780 270 330
+#84 DOIGT rien (texte « Le « ? » au bout du bandeau sous la barr »)
+#85 ROUTE help_page | MODE simple | EMPREINTE ad9f92edff | project=p-46f4c1ff no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 271 1050
+#85 DOIGT tab_simple_Clavier « Clavier »
+#86 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE f5f4293db2 | project=p-46f4c1ff no tuto
+#86 SON Son : rien ne joue.
+#86 > glisse 440 385 200 385
+#86 DOIGT quantize_50 « En rythme 50 % »
+#87 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE d2da1ea82b | project=p-46f4c1ff no tuto
+#87 SON Son : rien ne joue.
+#87 > glisse 300 850 300 550
+#87 DOIGT rien
+#88 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE e67a5edd6f | project=p-46f4c1ff no tuto
+#88 SON Son : rien ne joue.
+#88 > glisse 300 850 300 520
+#88 DOIGT rien
+#89 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE b256ddd536 | project=p-46f4c1ff no tuto
+#89 SON Son : rien ne joue.
+#89 > glisse 100 345 100 850
+#89 DOIGT rien
+#90 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 91e443ec3c | project=p-46f4c1ff no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 78 354
+#90 DOIGT mode_keyboard « Clavier »
+#91 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e1beebb963 | project=p-46f4c1ff no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 197 564
+#91 DOIGT help_Clavier « Qu'est-ce que « Clavier » ? »
+#91 AIDE help_Clavier
+#92 ROUTE dialogue:« Clavier » | MODE simple | EMPREINTE 5e81b205d3 | project=p-46f4c1ff no tuto
+#92 SON Son : rien ne joue.
+#92 > touche 441 669
+#92 DOIGT #5821 « Compris »
+#93 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e1beebb963 | project=p-46f4c1ff no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 150 447
+#93 DOIGT record_start «  Enregistrer ma mélodie »
+#94 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 8b5abfa18f | project=p-46f4c1ff no tuto
+#94 SON Son : la musique du projet joue en boucle.
+#94 > attends 4
+#95 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE f69e4f9657 | project=p-46f4c1ff no tuto
+#95 SON Son : la musique du projet joue en boucle.
+#95 > touche 107 698
+#95 DOIGT key_63 « Ré# 3 »
+#96 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 3cf2cefb8e | project=p-46f4c1ff no tuto
+#96 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#96 > touche 434 456
+#96 DOIGT record_stop «  Arrêter »
+#97 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE fe7340d8eb | project=p-46f4c1ff no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 101 504
+#97 DOIGT take_keep « Garder »
+#98 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e1beebb963 | project=p-46f4c1ff no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 203 354
+#98 DOIGT mode_notes « Notes »
+#99 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 234bfcb7b3 | project=p-46f4c1ff no tuto
+#99 SON Son : rien ne joue.
+#99 > touche 44 954
+#99 DOIGT thumb_undo « Annuler la dernière action »
+#100 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 8eeb158111 | project=p-46f4c1ff no tuto
+#100 SON Son : rien ne joue.
+#100 > fin
+#100 BENCH-VERDICT ok where=seat.fin
+#100 FIN : fin

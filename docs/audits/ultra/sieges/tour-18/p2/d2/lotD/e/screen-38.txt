@@ -1,0 +1,68 @@
+Écran 38 (588x1278)
+icône (dossier ouvert) ✓ « Acid Techno » @ 137,42
+bouton « Pro » @ 304,42
+bouton « C » ▾ @ 382,42
+icône ● @ 457,42
+bouton ■ « dieser Teil » @ 536,42
+bouton « 138 BPM » @ 46,123
+icône (flèches en boucle) « Drop im Loop Takt 1/2 » ▾ @ 224,123
+bouton (flèches en boucle) [allumé, état « an »] @ 462,123
+bouton « ? » @ 543,123
+onglet « Acid 303 Acid-Loop » [coupé, sélectionné] @ 72,204
+onglet « Vocals Mikrofon » @ 215,204
+onglet « Remix Trennen » @ 385,204
+bouton « Riser Synth » [coupé] @ 520,204
+image ← @ 10,205
+image → @ 577,205
+image (flèches en boucle) @ 30,274
+texte « Teil: C · Drop » @ 137,273
+texte « Er läuft im Loop, während du ihn bearbeitest. ⟳ Loop oben bringt den Song zurück. » @ 294,330
+bouton (dé) « Zufällig » [coupé] @ 165,380
+bouton ★ « Diesen Sound behalten » [coupé] @ 423,380
+texte « „Diesen Sound behalten“ legt ihn in deine Favoriten, für alle deine Projekte. » @ 294,437
+texte « Nimm deine Reglerbewegungen beim Abspielen auf. » @ 422,539
+bouton ● « Aufnehmen » @ 164,539
+curseur [état « 47 », à 47 %, poignée @ 91,638] @ 92,638
+texte « Cutoff » @ 92,694
+texte « 47 » @ 92,732
+curseur [état « 75 », à 75 %, poignée @ 199,638] @ 193,638
+texte « Reso. » @ 193,694
+texte « 75 » @ 193,732
+curseur [état « 75 », à 75 %, poignée @ 300,638] @ 294,638
+texte « Hüllk. » @ 293,694
+texte « 75 » @ 294,732
+curseur [état « 25 », à 25 %, poignée @ 389,638] @ 395,638
+texte « Decay » @ 395,694
+texte « 25 » @ 395,732
+curseur [état « 80 », à 80 %, poignée @ 503,638] @ 496,638
+texte « Akzent » @ 496,694
+texte « 80 » @ 496,732
+curseur [état « +0,0 », à 50 %, poignée @ 92,788] @ 92,788
+texte « Tuning » @ 92,844
+texte « +0,0 » @ 92,882
+curseur [état « Säge », à 0 %, poignée @ 181,788] @ 193,788
+texte « Welle » @ 193,844
+texte « Säge » @ 193,882
+curseur [état « 30 », à 30 %, poignée @ 289,788] @ 294,788
+texte « Drive » @ 293,844
+texte « 30 » @ 294,882
+curseur [état « 46 », à 46 %, poignée @ 394,788] @ 395,788
+texte « Lautstärke » @ 394,844
+texte « 46 » @ 395,882
+texte « Nach oben oder unten wischen zum Drehen; zweimal tippen: Grundeinstellung. » [coupé] @ 294,929
+bouton (boussole) « Guide  · Die Länge und das 8-Takt-Raster 29 % » ⌃ [état « eingeklappt »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » @ 147,1062
+icône ↷ « Wiederholen » [désactivé] @ 246,1062
+bouton ▶ « der Song » @ 342,1062
+texte « 138 Tempo » @ 438,1062
+icône (trois points reliés) « Teilen » @ 534,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 340,1248
+texte « ✎  Notieren » @ 446,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 152,1248

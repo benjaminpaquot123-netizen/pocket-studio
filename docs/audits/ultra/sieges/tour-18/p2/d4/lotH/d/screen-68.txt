@@ -1,0 +1,37 @@
+Écran 68 (900x1509)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 286,55
+bouton « Eenvoudig » @ 630,55
+icône ● @ 747,55
+bouton ■ « dit deel » @ 841,55
+bouton « 120  Tempo » @ 107,148
+icône (flèches en boucle) « A in een lus maat 1/1 » ▾ @ 367,148
+bouton (flèches en boucle) « Lus » [allumé, état « aan »] @ 716,148
+bouton « ? » @ 841,148
+icône ← « Terug  · Meer » @ 450,257
+bouton (maison) « Start » @ 161,385
+bouton (dossier) « Mijn bestanden » @ 449,385
+bouton (micro) « Mijn stem opnemen » @ 738,385
+bouton (notes sur une pile) « Geluidenbibliotheek » @ 161,559
+bouton ★ « Mijn bibliotheek » @ 449,559
+bouton (insecte) « Een bug melden » @ 738,559
+bouton (? dans un rond) « Hulp » @ 161,733
+bouton (roue dentée) « Instellingen » @ 449,733
+bouton (interrupteur) « Naar de Pro-modus » @ 738,733
+bouton (dossier ouvert) « Mijn projecten » @ 161,896
+bouton (disque) « Remix » @ 449,896
+bouton (neuf points) « Live: live spelen » @ 738,896
+bouton (boussole) « Gids  · Voeg een bas toe 35 % » ⌃ [état « ingeklapt »] @ 450,1134
+icône ↶ « Ongedaan » @ 114,1228
+image ↷ @ 274,1215
+bouton ▶ « het nummer » @ 446,1228
+texte « 120 Tempo » @ 626,1228
+icône ⋮ « Meer » @ 790,1228
+onglet (lignes et note) « Mijn nummer » @ 84,1353
+onglet (quatre carrés) « Ritme » @ 267,1353
+onglet (touches de piano) « Klavier » @ 450,1353
+onglet (curseurs) « Mix » @ 633,1353
+onglet (trois points reliés) « Delen » @ 816,1353
+texte « ●  REC » @ 602,1470
+texte « ✎  Noteren » @ 727,1470
+texte « ⋯ » @ 837,1470
+texte « Feedbackmodus » @ 278,1470

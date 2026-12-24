@@ -1,0 +1,56 @@
+Écran 21 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Perkusja 16 padów » [sélectionné] @ 86,183
+onglet « Acid 303 Pętla acid » @ 245,183
+onglet « Wokal Mikrofon » @ 401,183
+onglet « Remix Rozdziel » @ 550,183
+bouton « Syntezator » @ 705,183
+bouton «  Ścieżka » + [coupé] @ 835,183
+image → @ 889,184
+texte « Część: A » @ 65,243
+bouton (curseurs) «  Ustawienia pada » @ 450,302
+bouton (curseurs) « Efekty pada » @ 243,386
+bouton « Cała perkusja » @ 657,386
+texte « Głośność pada » @ 425,449
+texte « 80% » @ 833,449
+curseur [état « 80% », à 80 %, poignée @ 691,512] @ 450,512
+texte « Pan pada » @ 414,575
+texte « Środek » @ 822,575
+curseur [état « Środek », à 50 %, poignée @ 450,638] @ 450,638
+texte « Nagrywanie… 0,4 s / 30 s » @ 189,704
+texte (micro) « Poziom mikrofonu Za cicho » [état « Za cicho »] @ 450,765
+bouton ■ «  Stop » @ 450,845
+bouton « Metronom » @ 119,977
+bouton « Odliczanie » @ 287,977
+bouton « Efekty » @ 804,977
+bouton « ? » @ 399,977
+bouton « ? » @ 133,1046
+texte « Swing » @ 77,1047
+texte « 0% » @ 840,1046
+texte « − » [désactivé] @ 85,1116
+curseur [état « 0% », à 0 %, poignée @ 135,1116] @ 450,1116
+texte « + » @ 814,1116
+bouton (boussole) « Przewodnik  · Dodaj melodię 23 % » ⌃ [état « zwinięte »] @ 450,1221
+icône (dossier ouvert) « Utwory » @ 48,1293
+icône ↶ « Cofnij » @ 198,1293
+icône ↷ « Ponów » [désactivé] @ 341,1293
+bouton ▶ « utwór » @ 485,1293
+texte « 100 Tempo » @ 634,1293
+icône (trois points reliés) « Udostępnij » @ 788,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » [sélectionné] @ 268,1389
+onglet (curseurs) « Miks » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

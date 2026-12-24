@@ -1,0 +1,2 @@
+route=dialogue:start_empty_style_uk_garage
+nouvelle=1

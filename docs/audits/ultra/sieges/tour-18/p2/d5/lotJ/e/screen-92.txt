@@ -1,0 +1,49 @@
+Écran 92 (900x1509)
+texte « Effects · Drums » @ 183,60
+texte « Effects in place: 3 of 8 » @ 165,123
+bouton « 1. Compressor » @ 306,180
+icône ⏻ @ 597,180
+icône ⌃ [désactivé] @ 669,180
+icône ⌄ @ 741,180
+icône ✕ @ 813,180
+icône ⏻ @ 597,258
+icône ⌃ @ 669,258
+icône ⌄ @ 741,258
+icône ✕ @ 813,258
+bouton « 2. Saturation » @ 306,258
+bouton « 3. Soft clipper » @ 306,336
+icône ⏻ @ 597,336
+icône ⌃ @ 669,336
+icône ⌄ [désactivé] @ 741,336
+icône ✕ @ 813,336
+bouton + «   Add an effect » @ 450,414
+bouton « ? » @ 264,486
+texte « Ready-made vibes » @ 147,487
+bouton « For: Drums » [sélectionné] @ 132,556
+bouton ★ « Favourites » @ 312,556
+bouton « Ambience » @ 488,556
+bouton « Colour » @ 633,556
+bouton « Dirt » @ 744,556
+bouton « Motion » [coupé] @ 822,556
+texte « Style: » @ 77,640
+bouton « Acid » @ 161,640
+bouton « Techno » @ 281,640
+bouton « DnB » @ 399,640
+bouton « Dubstep » @ 521,640
+bouton « House » @ 656,640
+bouton « Lo-fi » @ 772,640
+bouton « Punch » @ 108,724
+bouton « EDM pump » @ 255,724
+bouton « Crunchy » @ 413,724
+bouton « Lo-Fi Tape » @ 569,724
+bouton « Small room » @ 739,724
+bouton « No effect » @ 122,796
+texte « Tap a vibe to try it: you can always go back with Undo. » @ 450,871
+texte « Keep your finger on a vibe to hear it; let go and your sound comes back. » @ 378,923
+bouton « ? » @ 248,970
+texte « XY pad, up-down: » @ 134,970
+bouton « Space » [sélectionné] @ 107,1040
+bouton « Dirt » @ 216,1040
+bouton « Motion » @ 328,1040
+texte « ↑ Distant » @ 450,1100
+texte « Close » @ 801,1437

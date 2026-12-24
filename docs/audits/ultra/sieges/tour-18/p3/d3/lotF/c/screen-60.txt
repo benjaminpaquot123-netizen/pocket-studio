@@ -1,0 +1,18 @@
+Écran 60 (540x1170)
+texte « 파트 19 · I · 드롭 3 · 리드 » @ 157,39
+icône (crayon) « 노트에서 열기 » @ 172,103
+icône − « 이 파트에서 트랙 뮤트 » @ 172,175
+icône ⇅ « 파트 바꾸기… » @ 172,247
+icône ✂ « 78마디에서 파트 자르기 » @ 172,321
+icône (deux feuilles) « 파트 복제 » @ 172,393
+icône + « 뒤에 파트 넣기… » @ 172,465
+texte « 파트 변형 » @ 88,530
+icône (étincelles) « 이것만 » @ 172,594
+icône (barres de son) « 끝에 필인 » @ 172,666
+icône ❚❚ « 뒤에 브레이크 · 4마디 » @ 172,738
+icône (courbe qui monte) « 앞에 빌드업 · 4마디 » @ 172,810
+icône (haut-parleur et ondes) « 페이드 인 » @ 172,882
+icône (haut-parleur et une onde) « 페이드 아웃 » @ 172,954
+icône (drapeau) « 끝 더하기 » @ 172,1026
+icône (curseurs) « 에너지, 길이, 더 보기… » @ 172,1098
+icône (flèches en boucle) « 이 파트 루프 » [coupé] @ 172,1147

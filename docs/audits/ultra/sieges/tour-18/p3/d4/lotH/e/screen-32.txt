@@ -1,0 +1,28 @@
+Écran 32 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 3 sur 8 · Acid techno » @ 146,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « KICK (GROSSE CAISSE) » @ 148,342
+bouton [allumé] @ 496,342
+texte « Utiliser cette ligne » @ 356,342
+texte « La fondation du morceau : le battement de cœur grave que tout le monde suit en tapant du pied. » @ 294,444
+texte « En Acid techno : un kick 909 un peu saturé sur chaque temps, qui cogne sans s'arrêter. » @ 294,540
+texte « • Kick : la grosse caisse, le « boum » grave de la batterie. » @ 294,609
+texte « • Temps : chaque « 1, 2, 3, 4 » d'une mesure, là où on tape du pied. » @ 294,666
+texte « • 909 : une boîte à rythmes célèbre, ses sons de batterie. » @ 294,723
+texte « 1 » @ 105,816
+texte « 2 » @ 231,816
+texte « 3 » @ 357,816
+texte « 4 » @ 483,816
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 294,867
+texte « Joue dans Intro, Groove et Drop » @ 208,921
+titre « CHOISIS LE SON » @ 158,1038
+bouton ▶ «   Avec le rythme » @ 410,1038
+icône ← @ 78,1122
+texte « Sons intégrés » @ 330,1122
+bouton « Kick » ◎ [coupé, sélectionné] @ 294,1176
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

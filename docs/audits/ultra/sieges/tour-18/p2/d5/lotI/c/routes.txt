@@ -1,0 +1,23 @@
+welcome
+mode_step
+remix_page
+dialogue:remix_model_ask
+?
+cut_screen
+session/tab_simple_Morceau
+dialogue:song_import
+workshop
+live_grid
+live_pads_grid
+dialogue:projects
+dialogue:new_project
+dialogue:« Remix »
+plus
+dialogue:library
+help_page
+tab_simple_Morceau
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« Partager mon morceau · House-m »
+dialogue:share_bilan
+dialogue:my_exports

@@ -1,0 +1,25 @@
+Écran 56 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 11 sur 13 · Afro house » @ 187,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+texte « • Accord : plusieurs notes jouées ensemble. » [coupé] @ 294,208
+texte « Créer cette piste » @ 255,270
+bouton [allumé] @ 507,270
+texte « Joue dans Drop et Break » @ 212,338
+titre « CHOISIS LE SON » @ 171,443
+bouton (nuage) « Nappe 1 · Sélection House Sample d'un pack » [sélectionné] @ 294,536
+icône ☆ @ 498,536
+bouton (nuage) (dents de scie) « Nappe Brillant · monte doucement » @ 294,672
+icône ☆ @ 498,673
+bouton (nuage) (zigzag) « Nappe chaude Doux · monte doucement » @ 294,794
+icône ☆ @ 498,794
+bouton (nuage) (dents de scie) « Accords future bass Brillant · épais » @ 294,902
+icône ☆ @ 498,902
+bouton (nuage) (dents de scie) « Cordes Brillant · monte doucement » @ 294,1023
+icône ☆ @ 498,1024
+bouton (nuage) (créneaux) « Orgue Creux · tenu » [coupé] @ 294,1139
+icône ☆ @ 498,1145
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

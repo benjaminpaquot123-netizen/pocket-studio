@@ -1,0 +1,22 @@
+Écran 24 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 5 (Clap) » @ 165,69
+image ✓ @ 91,117
+texte « Gotowe: paczka „Acid house” jest w twoim telefonie. » @ 375,117
+onglet ◎ « Kicki » @ 139,177
+onglet ○ « Werble » @ 280,177
+onglet (main) « Clapy » [sélectionné] @ 425,177
+onglet (points en rond) « Zamknięte hi-haty » @ 628,177
+onglet (points en rond) « Otwarte hi-haty » @ 882,177
+onglet (disque) « Perkusjonalia » [coupé] @ 1064,177
+titre « DŹWIĘKI » @ 169,264
+icône ← @ 138,330
+texte « Do tego stylu » @ 636,330
+bouton (main) « Clap 1 Roland TR-909 » @ 600,426
+icône ☆ @ 931,426
+bouton « Użyj » @ 1026,426
+bouton (main) « Clap 1 Wybór Techno » [coupé] @ 600,513
+icône ☆ [coupé] @ 931,522
+bouton « Użyj » [coupé] @ 1026,522

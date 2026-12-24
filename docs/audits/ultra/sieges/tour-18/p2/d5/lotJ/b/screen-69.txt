@@ -1,0 +1,41 @@
+Écran 69 (616x1371)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 189,42
+bouton « 专业 » @ 411,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+bouton « 140  BPM » @ 83,123
+icône « 副歌 小节 4/120 » ▾ @ 245,123
+bouton (flèches en boucle) [état « 关 »] @ 490,123
+bouton « ? » @ 571,123
+image (courbe) @ 0,0
+bouton « 高级 逐条音轨 · WAV · 48 kHz · 24 位 » ⌄ [coupé] @ 308,197
+bouton « 生成整首曲子的文件 » @ 308,280
+texte « 已保存到 音乐 › BenStudio：我的歌曲-歌曲-20261224-055739.wav » @ 308,364
+texte « 完成，但比目标轻（−1.9 LU） » @ 233,433
+texte « 时长：3 分 26 秒 » @ 139,475
+texte « 电平：比目标轻 · 自动（按风格） » @ 230,515
+texte « 峰值：低于上限，没有削波 » @ 194,555
+texte « WAV，48 kHz，24 位 » @ 171,595
+bouton « ? » @ 452,648
+texte « 整体 −10.4 LUFS · 峰值 −1.1 dBTP » @ 236,648
+texte « 目标：自动（按风格） · −8.5 LUFS » @ 242,701
+texte « 与目标相差：−1.9 LU。 » @ 176,750
+bouton « 分享 » @ 308,817
+bouton (dossier) « 我的文件 找到并分享：M4A、WAV、视频、.zip » › @ 285,931
+bouton « ? » @ 551,931
+bouton (boussole) « 向导  · 风格、速度和调 47 % » ⌃ [état « 已收起 »] @ 308,1075
+icône (dossier ouvert) « 歌曲 » @ 48,1151
+icône ↶ « 撤销 » @ 152,1151
+icône ↷ « 重做 » [désactivé] @ 249,1151
+bouton ■ « 歌曲 » @ 347,1151
+texte « 140 速度 » @ 451,1151
+icône (trois points reliés) « 分享 » @ 554,1151
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » @ 181,1251
+onglet (curseurs) « 混音 » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 387,1341
+texte « ✎  记一笔 » @ 483,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 175,1341

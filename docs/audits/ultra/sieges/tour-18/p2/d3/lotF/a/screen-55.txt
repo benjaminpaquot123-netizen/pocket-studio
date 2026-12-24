@@ -1,0 +1,20 @@
+Écran 55 (588x1278)
+texte « Which pad? » @ 139,366
+texte « The touched pad's sound is replaced (the back arrow puts it back). » @ 294,441
+bouton « 1 Kick » @ 97,516
+bouton « 2 Kick 2 » @ 229,516
+bouton « 3 Snare » @ 360,516
+bouton « 4 Snare 2 » @ 491,516
+bouton « 5 Clap » @ 97,603
+bouton « 6 Hi-hat » @ 229,603
+bouton « 7 Open hi-hat » @ 360,609
+bouton « 8 Low tom » @ 491,603
+bouton « 9 Mid tom » @ 97,702
+bouton « 10 High tom » @ 229,702
+bouton « 11 Rim » @ 360,702
+bouton « 12 Cowbell » @ 491,702
+bouton « 13 Cymbal » @ 97,789
+bouton « 14 Shaker » @ 229,789
+bouton « 15 Conga » @ 360,789
+bouton « 16 Vocals 1 » @ 491,789
+texte « Cancel » @ 498,900

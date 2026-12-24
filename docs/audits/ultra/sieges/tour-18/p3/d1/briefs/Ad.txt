@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p3/d1/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p3/d1/lotA/d (seat d, lot A; lang fr, device phone, font 100, mode pro, options amenee=padlive;main=une, mission padlive, budget 120 gestures).
+Profile (id t183-Ad): 41 ans, code des sites web ; pro, vient d'un logiciel sur ordinateur, va vite et compare tout ; suit les conseils à la lettre. Création : Joue un set d'une minute en plein écran, réécoute-le et envoie-le à un ami. Fonctions : LIV-085 = Monter ou baisser la hauteur d'un pad + jouer le son d'un pad à l'envers + adoucir le début et la fin du son d'un pad ; LIV-088 = Enregistrer toute ma perf Pad Live ; LIV-089 = Réécouter ma perf gardée ; LIV-090 = Partager le son de ma perf + partager les pistes de ma perf, un fichier par pad ; LIV-097 = Ouvrir la boîte d'effets des pads ; LIV-098 = Jouer sur de gros pads en plein écran. Act as this person (habits, patience, vocabulary).
+Mission padlive; its 3 goals (ids, the bench checks them): son (un pad sonne au 1er toucher), stop (tout s'arrête quand tu le demandes), prise (une performance est enregistrée).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P067 | « Tout couper arrête tous les pads. Briques ouvre le Live complet. Gros pads met les pads sur tout l'écran pour jouer à plusieurs. Partager envoie ta perf. »
+  - id=P074 | « Un seul fichier avec tes effets, prêt à envoyer. » (partager la perf)
+Your report docs/audits/ultra/sieges/tour-18/p3/d1/lotA/d/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

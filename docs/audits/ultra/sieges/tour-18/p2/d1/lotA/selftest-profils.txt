@@ -1,0 +1,6 @@
+lang=es device=phone411 font=100 mode=simple theme=night main=une
+lang=fr device=phone360 font=100 mode=simple main=gauche
+lang=hi device=phone font=130 mode=simple main=une
+lang=hi device=phone411 font=100 mode=pro main=gauche
+lang=it device=phone360 font=100 mode=simple
+lang=pt-BR device=phone font=100 mode=simple main=gauche

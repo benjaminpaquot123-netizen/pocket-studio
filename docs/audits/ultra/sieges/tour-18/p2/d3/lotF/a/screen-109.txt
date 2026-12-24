@@ -1,0 +1,12 @@
+Écran 109 (588x1278)
+texte « The spaces » @ 122,261
+texte « At the bottom of the screen, or on the left when the screen is sideways: » @ 294,336
+texte « Structure: the song's parts on the timeline; two taps on a cell open it. » @ 294,426
+texte « Sounds: the drums, the Acid 303, the vocals and each instrument track, as chips at the top. » @ 294,516
+texte « Mix: the volumes side by side, the effects, the curves and sharing. » @ 294,606
+texte « Live: play the parts live, with the pads and the effects. » @ 294,696
+texte « More: your songs, help, settings, the MIDI keyboard. » @ 294,786
+texte « The simple mode (Settings) keeps only five: My song, Rhythm, Keyboard, Mix, Share. » @ 294,876
+texte « Skip » @ 73,1002
+texte « Back » @ 393,1002
+bouton « Next » @ 497,1002

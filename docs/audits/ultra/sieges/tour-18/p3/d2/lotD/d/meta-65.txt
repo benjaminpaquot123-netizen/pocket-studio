@@ -1,0 +1,2 @@
+route=dialogue:knob_automate
+nouvelle=1

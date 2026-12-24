@@ -1,0 +1,64 @@
+Écran 33 (1035x1243)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 394,42
+bouton « Simple » @ 830,42
+icône ● @ 918,42
+bouton ■ « this part » @ 990,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A looping bar 2/4 » [désactivé] @ 254,114
+bouton « ? » @ 990,114
+bouton « ■ Stop » [sélectionné] @ 387,192
+bouton « ↺ Put all back to normal » @ 692,192
+texte « Mix » @ 48,193
+texte «  · My project 1 » @ 147,193
+bouton « ? » @ 237,192
+bouton « ? » @ 512,192
+texte « Your turn: raise what should be heard, lower what gets in the way. Tap ▶ to hear a track on its own. » @ 520,282
+texte « Drums » @ 75,375
+curseur [état « Normal », à 80 %, poignée @ 75,469] @ 75,552
+texte « Normal » @ 75,709
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 49,767
+bouton ▶ @ 100,759
+texte « Acid 303 » @ 198,375
+curseur [état « Normal », à 80 %, poignée @ 198,469] @ 198,552
+texte « Normal » @ 198,709
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 172,767
+bouton ▶ @ 223,759
+texte « Synth » @ 321,375
+curseur [état « Normal », à 80 %, poignée @ 321,469] @ 321,552
+texte « Normal » @ 321,709
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 295,767
+bouton ▶ @ 346,759
+texte « Bass » @ 444,375
+curseur [état « Normal », à 80 %, poignée @ 444,469] @ 444,552
+texte « Normal » @ 444,709
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 418,767
+bouton ▶ @ 469,759
+texte « My melody » @ 567,375
+curseur [état « Normal », à 80 %, poignée @ 567,469] @ 567,552
+texte « Normal » @ 567,709
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 541,767
+bouton ▶ @ 592,759
+texte « Bass 2 » @ 690,375
+curseur [état « Normal », à 80 %, poignée @ 690,469] @ 690,552
+texte « Normal » @ 690,709
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 664,767
+bouton ▶ @ 715,759
+texte « Output » @ 825,375
+curseur [état « −6 », à 60 %, poignée @ 825,524] @ 825,552
+texte « Good » @ 825,729
+texte « No tip for now: trust your ears. » @ 185,860
+bouton (boussole) « Guide  · Lay down a beat 14 % » ⌃ [état « folded »] @ 517,955
+icône ↶ « Undo » @ 147,1027
+image ↷ @ 329,1017
+bouton ■ « the song » @ 512,1027
+texte « 120 Tempo » @ 700,1027
+icône ⋮ « More » @ 889,1027
+onglet (lignes et note) « My song » @ 99,1123
+onglet (quatre carrés) « Rhythm » @ 309,1123
+onglet (touches de piano) « Keyboard » @ 518,1123
+onglet (curseurs) « Mix » [sélectionné] @ 727,1123
+onglet (trois points reliés) « Share » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

@@ -1,0 +1,13 @@
+welcome
+padlive_pads_side
+dialogue:effects_box_3
+launch
+dialogue:« Live-effecten spelen »
+dialogue:new_project
+dialogue:mode_step
+tab_simple_Morceau
+plus
+live_side_by_side
+dialogue:live_take_undo_dialog
+dialogue:« Blokken en vakken »
+help_labels

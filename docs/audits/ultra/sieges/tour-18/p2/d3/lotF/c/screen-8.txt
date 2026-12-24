@@ -1,0 +1,4 @@
+Écran 8 (588x1278)
+texte « Golpe, bucle, mantener » @ 237,528
+texte « Golpe: el sonido suena una vez en cada toque. Bucle: un toque lo lanza a ritmo, otro lo para. Mantener: suena mientras tu dedo siga en el pad. » @ 294,621
+texte « Entendido » @ 481,738

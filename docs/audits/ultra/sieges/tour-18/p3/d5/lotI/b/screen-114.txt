@@ -1,0 +1,57 @@
+Écran 114 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » [coupé] @ 28,186
+onglet « Voix Micro » @ 100,186
+onglet « Remix Séparer » @ 230,186
+bouton « Lead Mon son 1 » ⋮ @ 394,186
+icône ♪ « Son » @ 544,186
+image ← @ 10,187
+image → @ 605,187
+texte « Partie : A » @ 67,249
+titre « RÉGLAGES DU SON » @ 163,348
+texte « Forme d'onde » @ 111,393
+bouton (dents de scie) « Scie » [sélectionné] @ 102,456
+bouton (créneaux) « Carré » @ 238,456
+bouton (zigzag) « Triangle » @ 393,456
+dessin @ 308,519
+texte « Coupure » @ 84,519
+texte « 4,0 kHz » @ 534,519
+curseur [état « 4,0 kHz », à 78 %, poignée @ 453,582] @ 308,582
+dessin @ 308,645
+texte « Résonance » @ 97,645
+texte « 30 % » @ 546,645
+curseur [état « 30 % », à 30 %, poignée @ 204,708] @ 308,708
+dessin @ 308,771
+texte « Enveloppe du filtre » @ 135,771
+texte « 40 % » @ 546,771
+curseur [état « 40 % », à 40 %, poignée @ 256,834] @ 308,834
+dessin @ 308,897
+texte « Attaque » @ 80,897
+texte « 2 ms » @ 548,897
+curseur [coupé, état « 2 ms », à 5 %, poignée @ 74,945] @ 308,945
+bouton (touches de piano) « Clavier » @ 519,999
+bouton (boussole) « Guide  · Pose un rythme 9 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 120 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « Son gardé dans tes favoris avec ses effets : « Mon son 1 ». » @ 308,927
+texte « Compris » @ 523,993
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

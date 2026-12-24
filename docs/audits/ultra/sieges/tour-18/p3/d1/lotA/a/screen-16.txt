@@ -1,0 +1,80 @@
+Écran 16 (1035x1243)
+icône (dossier ouvert) ✓ « Mon projet 1 » @ 280,42
+bouton « Pro » @ 594,42
+bouton « A » ▾ @ 679,42
+icône ↶ @ 759,42
+icône ↷ [désactivé] @ 831,42
+icône ● @ 903,42
+bouton ▶ « cette partie » @ 982,42
+bouton « 174  BPM » @ 114,144
+bouton « ? » @ 990,144
+onglet « Batterie 16 pads » [sélectionné] @ 115,262
+onglet « Voix Micro » @ 311,262
+onglet « Remix Séparer » @ 507,262
+bouton « Synthé » @ 709,262
+bouton + «  Piste » @ 909,262
+texte « Partie : A » @ 106,354
+bouton « Kick 3 » @ 75,454
+bouton « Kick 2 » @ 200,454
+bouton « Caisse » @ 325,454
+bouton « Caisse 2 » @ 450,454
+bouton « Clap » @ 75,560
+bouton « Charley » @ 200,560
+bouton « Charley ouvert » @ 325,560
+bouton « Tom grave » @ 450,560
+bouton « Tom médium » @ 75,666
+bouton « Tom aigu » @ 200,666
+bouton « Rim » @ 325,666
+bouton « Cowbell » @ 450,666
+bouton « Cymbale » @ 75,772
+bouton « Shaker » @ 200,772
+bouton « Conga » @ 325,772
+bouton « Zap » @ 450,772
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. » [coupé] @ 404,859
+titre « PAS : KICK 3 » @ 731,460
+bouton « ? » @ 882,460
+bouton « Tous les pads » @ 705,527
+bouton « 1 » [état « coup, force 100 % »] @ 575,607
+bouton [état « vide »] @ 632,606
+bouton [état « vide »] @ 688,606
+bouton [état « vide »] @ 744,606
+bouton « 2 » [état « vide »] @ 800,606
+bouton [état « vide »] @ 856,606
+bouton [état « vide »] @ 912,606
+bouton [état « vide »] @ 968,606
+bouton « 3 » [état « vide »] @ 575,677
+bouton [état « vide »] @ 632,676
+bouton [état « coup, force 100 % »] @ 688,676
+bouton [état « vide »] @ 744,676
+bouton « 4 » [état « vide »] @ 800,676
+bouton [état « vide »] @ 856,676
+bouton [état « vide »] @ 912,676
+bouton [état « vide »] @ 968,676
+bouton « Coups » [sélectionné] @ 636,757
+bouton « Roulements » @ 861,757
+texte « Remplir » @ 618,841
+texte « tout » @ 740,841
+texte « 1/2 » @ 834,841
+texte « 1/4 » @ 919,841
+texte « Décalage » [coupé] @ 644,887
+texte « ⇠ » [coupé] @ 768,885
+texte « ⇢ » [coupé] @ 843,885
+bouton (boussole) « Guide  · La durée et la grille de 8 mesures 6 % » ⌃ [état « replié »] @ 517,924
+icône ▶ « le morceau » @ 601,1012
+texte « 174 Tempo » @ 779,1011
+icône ↶ « Annuler » @ 268,1011
+icône ↷ « Rétablir » [désactivé] @ 421,1011
+icône (trois points reliés) « Partager » @ 936,1011
+icône (dossier ouvert) « Morceaux » @ 90,1011
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sons » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Plus » @ 936,1123
+bouton ✓ @ 268,62
+texte « « Kick 3 » est sur le pad 1, à la place de « Kick ». » @ 197,62
+texte « Annuler » @ 418,62
+texte « ●  REC » @ 761,1213
+texte « ✎  Noter » @ 884,1213
+texte « ⋯ » @ 987,1213
+texte « Mode retours » @ 359,1213

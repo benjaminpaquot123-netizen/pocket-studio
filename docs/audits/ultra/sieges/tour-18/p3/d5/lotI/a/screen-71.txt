@@ -1,0 +1,56 @@
+Écran 71 (616x1371)
+dessin @ 308,36
+bouton « F » [coupé] @ 66,95
+bouton « F » [coupé] @ 156,95
+bouton « Dm » [coupé] @ 246,95
+bouton « F » [coupé] @ 336,95
+texte « C · Reff  ·  ditemukan di notmu » @ 177,149
+bouton « B♭ » @ 66,206
+bouton « F » @ 156,206
+bouton « Dm » @ 246,206
+bouton « Gm » @ 336,206
+bouton « B♭ » @ 426,206
+bouton « F » @ 516,206
+bouton « Dm » @ 66,284
+bouton « Gm » @ 156,284
+texte « B · Verse  ·  ditemukan di notmu » @ 185,350
+bouton « B♭ » @ 66,407
+bouton « F » @ 156,407
+bouton « Dm » @ 246,407
+bouton « Gm » @ 336,407
+bouton « B♭ » @ 426,407
+bouton « F » @ 516,407
+bouton « Dm » @ 66,485
+bouton « Gm » @ 156,485
+texte « E · Verse 2  ·  ditemukan di notmu » @ 194,551
+bouton « B♭ » @ 66,608
+bouton « F » @ 156,608
+bouton « Dm » @ 246,608
+bouton « Gm » @ 336,608
+texte « F · Verse 3  ·  ditemukan di notmu » @ 193,674
+bouton « B♭ » @ 66,731
+bouton « F » @ 156,731
+bouton « Dm » @ 246,731
+bouton « Gm » @ 336,731
+texte « G · Reff 2  ·  ditemukan di notmu » @ 187,797
+bouton « B♭ » @ 66,854
+bouton « F » @ 156,854
+bouton « Dm » @ 246,854
+bouton « Gm » @ 336,854
+bouton « B♭ » @ 426,854
+bouton « F » @ 516,854
+bouton « Dm » @ 66,932
+bouton « Gm » @ 156,932
+texte « H · Akhir  ·  ditemukan di notmu » @ 184,998
+bouton « F » @ 66,1055
+bouton « F » @ 156,1055
+bouton « Dm » @ 246,1055
+bouton « F » @ 336,1055
+texte « Trek yang mengikuti akor » @ 151,1121
+texte « Trek dari “Buatkan aku lagu” ikut berubah; not yang kamu tulis tetap, kecuali kamu minta di sini. » @ 308,1178
+bouton « Bass » [sélectionné] @ 74,1256
+bouton « Piano » [sélectionné] @ 187,1256
+bouton « Lead » [sélectionné] @ 299,1256
+bouton « Counter-melody » [sélectionné] @ 466,1256
+bouton « Dobel » [sélectionné] @ 78,1337
+bouton « Tekstur » [sélectionné] @ 205,1337

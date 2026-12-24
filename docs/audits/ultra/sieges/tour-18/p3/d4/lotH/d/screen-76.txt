@@ -1,0 +1,39 @@
+Écran 76 (616x1371)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 179,42
+bouton « Einfach » @ 403,42
+icône ● @ 493,42
+bouton ▶ « dieser Teil » @ 568,42
+bouton « 120  Tempo » @ 83,114
+icône « A Start Takt 1/4 » ▾ @ 260,114
+bouton « ? » @ 571,114
+texte « Bereit zum Teilen? » @ 177,183
+bouton « ↓ Weiter unten » @ 490,183
+texte « Gespeichert in Musik › BenStudio: ⁨Mein-Song-20261224-061952.m4a⁩ » @ 308,252
+champ « Name » contenu « Mein Song » @ 308,349
+icône ✕ @ 550,356
+texte « 0:08 » @ 66,436
+texte « 2 Teile » @ 150,441
+texte « Lautstärke: −13,1, wie Streaming-Musik (−14 LUFS, der Pegel von Spotify und YouTube) » @ 205,496
+bouton ▶ «  Anhören » @ 489,504
+texte « Bisher gehört: Die Datei kann eine andere Lautstärke haben. » @ 205,564
+interrupteur « Der Song behält seinen Namen „Mein Projekt 1“. » [non coché] @ 308,645
+bouton « M4A · zum Teilen » [sélectionné] @ 143,753
+bouton « WAV · max. Qualität » @ 394,753
+bouton (trois points reliés) «   Teilen » @ 308,849
+bouton (dossier) « Meine Dateien Finden und teilen: M4A, WAV, Video, .zip » › @ 286,951
+bouton « ? » @ 564,951
+bouton (boussole) « Guide  · Füg einen Bass hinzu 28 % » ⌃ [état « eingeklappt »] @ 308,1083
+icône ↶ « Rückgängig » @ 78,1155
+image ↷ @ 205,1145
+bouton ▶ « der Song » @ 323,1155
+texte « 120 Tempo » @ 434,1155
+icône ⋮ « Mehr » @ 546,1155
+onglet (lignes et note) « Mein Song » @ 56,1251
+onglet (quatre carrés) « Rhythmus » @ 181,1251
+onglet (touches de piano) « Tastatur » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Teilen » [sélectionné] @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Notieren » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback-Modus » @ 176,1341

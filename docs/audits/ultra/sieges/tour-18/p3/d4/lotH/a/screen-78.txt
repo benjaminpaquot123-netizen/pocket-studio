@@ -1,0 +1,49 @@
+Écran 78 (1200x540)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 269,42
+bouton « シンプル » @ 582,42
+bouton « A · イントロ » ▾ @ 724,42
+icône ↶ @ 849,42
+icône ● @ 921,42
+bouton ■ « このパート » @ 996,42
+bouton ▶ « 曲 » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 185  テンポ » @ 79,114
+icône (flèches en boucle) « イントロ ループ中 小節 1/1 » ▾ @ 264,114
+bouton (flèches en boucle) « ループ » [allumé, état « オン »] @ 1046,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « マイソング » @ 60,180
+onglet (quatre carrés) « リズム » [sélectionné] @ 60,240
+onglet (touches de piano) « 鍵盤 » @ 60,300
+onglet (curseurs) « ミックス » @ 60,360
+onglet « シェア » (trois points reliés) [coupé] @ 60,396
+image (flèches en boucle) @ 150,166
+texte « パート：A · イントロ » @ 270,165
+texte « ループ中（⟳ ループ）。▶でこのパートだけ再生。 » @ 359,195
+bouton « キック » @ 198,269
+bouton « キック 2 » @ 328,269
+bouton « スネア » @ 459,269
+bouton « スネア 2 » @ 590,269
+bouton « クラップ » @ 198,350
+bouton « ハイハット » @ 328,350
+bouton « オープン- ハイハット » @ 459,350
+bouton « ロータム » @ 590,350
+bouton « ミッドタム » [coupé] @ 198,401
+bouton « ハイタム » [coupé] @ 328,401
+bouton « リム » [coupé] @ 459,401
+bouton « カウベル » [coupé] @ 590,401
+titre « ステップ：キック · イントロ » @ 852,293
+bouton « ? » @ 990,293
+bouton « 全パッド » @ 1091,293
+bouton « 1 » [état « ヒット、強さ 100 % »] @ 719,373
+bouton [état « 空 »] @ 777,374
+bouton [état « 空 »] @ 836,374
+bouton [état « 空 »] @ 895,374
+bouton « 2 » [état « ヒット、強さ 100 % »] @ 954,374
+bouton [état « 空 »] @ 1013,374
+bouton [état « 空 »] @ 1072,374
+bouton [état « 空 »] @ 1131,374
+bouton (boussole) « ガイド  · キック（「ドン」） 11 % » ⌃ [état « 折りたたみ »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  メモ » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « フィードバックモード » @ 468,510

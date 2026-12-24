@@ -1,0 +1,12 @@
+Écran 72 (588x1278)
+dessin @ 294,614
+texte « Sprechender Bass » @ 223,686
+texte « Schließen » @ 493,686
+texte « Lautstärke » @ 256,755
+texte « Normal » @ 526,755
+curseur [état « Normal », à 80 %, poignée @ 452,824] @ 294,824
+bouton ▶ « Solo hören » @ 124,914
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 273,913
+icône (barres de son) «   Sound ändern » @ 294,1003
+icône (crayon) «   Umbenennen » @ 294,1090
+icône (poubelle) «   Spur löschen (rückgängig machbar) » @ 294,1206

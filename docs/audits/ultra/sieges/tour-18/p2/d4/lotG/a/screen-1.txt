@@ -1,0 +1,11 @@
+Écran 1 (1200x540)
+texte « BenStudio » @ 156,54
+texte « Co chcesz zrobić? » @ 215,114
+bouton ✓ « Kontynuuj Pro Mój pierwszy bit Pętla 1 takt Zapisano przed chwilą » → [coupé] @ 329,271
+bouton (étincelles) « Nowy utwór Styl jednym dotknięciem albo „Zrób mi utwór”. » → @ 910,229
+bouton (dossier ouvert) « Moje projekty Otwórz inny utwór, skopiuj go lub zmień nazwę. » → [coupé] @ 910,351
+bouton « ↓ jeszcze 8 » @ 1091,426
+texte « ●  REC » @ 972,510
+texte « ✎  Zanotuj » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Tryb uwag » @ 468,510

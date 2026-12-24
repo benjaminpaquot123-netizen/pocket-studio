@@ -1,0 +1,26 @@
+Écran 25 (616x1371)
+texte « Buatkan aku lagu » @ 161,35
+icône ✕ @ 574,48
+texte « Langkah 1 dari 11 · Lo-fi hip-hop » @ 169,69
+bouton « Ganti » @ 375,120
+texte « Lagu ini akan dalam mode Pro. » @ 164,120
+texte « Pilih gaya: aku siapkan drumnya, lalu bagian-bagian lagunya. Nanti kamu bisa ubah semuanya. Sentuh kartu untuk baca deskripsinya, ▶ untuk dengar. » @ 308,237
+bouton (éclair) « Techno 10 gaya » ⌄ [état « tertutup »] @ 308,342
+bouton (disque) « House 9 gaya » ⌄ [état « tertutup »] @ 308,438
+bouton (enceinte) « Bass music 7 gaya » ⌄ [état « tertutup »] @ 308,534
+bouton (micro) « Hip-hop 7 gaya » ⌄ [état « tertutup »] @ 308,630
+bouton ♪ « Lainnya 4 gaya » ⌄ [état « tertutup »] @ 308,726
+titre « PACK TERUNDUH » @ 175,831
+bouton « ? » @ 286,831
+texte « Hapus » @ 522,901
+texte « Acid techno · 2 suara » @ 256,901
+texte « Afro house · 3 suara » @ 256,985
+texte « Hapus » @ 522,985
+texte « Hapus » @ 522,1069
+texte « Afrobeats · 2 suara » @ 256,1069
+texte « Hapus » @ 522,1153
+texte « Akai MPC60 · 1 suara » @ 256,1153
+texte « Amapiano · 2 suara » @ 256,1237
+texte « Hapus » @ 522,1237
+texte « Hapus » @ 522,1321
+texte « Boom bap · 1 suara » @ 256,1321

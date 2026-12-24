@@ -1,0 +1,53 @@
+Écran 41 (616x1371)
+icône (dossier ouvert) ✓ « Ma chanson préférée Tersimpan » @ 199,42
+texte « Pro » @ 425,42
+icône ● @ 497,42
+bouton ▶ « bagian ini » @ 570,42
+bouton « 120  BPM » @ 73,114
+icône « A birama 1/20 » ▾ @ 231,114
+bouton (flèches en boucle) « Loop » [état « mati »] @ 468,114
+bouton « ? » @ 571,114
+onglet « Drum 16 pad » @ 71,183
+onglet « Vokal Mikrofon » @ 210,183
+onglet « Ma chanson préférée Lagu » [sélectionné] @ 410,183
+bouton « Synth » [coupé] @ 567,183
+image → @ 605,184
+onglet « Trek audio » @ 89,258
+onglet « Remix » [sélectionné] @ 234,258
+onglet « Penyetem » @ 376,258
+onglet « Buat » @ 517,258
+texte « Kunci nada: lagumu di A minor, lagu impor di A minor » [coupé] @ 283,304
+texte « Vokal » @ 255,353
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 481,353
+bouton (casque) [état « mati »] @ 547,353
+texte « Drum » @ 255,413
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 481,413
+bouton (casque) [état « mati »] @ 547,413
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 481,473
+bouton (casque) [état « mati »] @ 547,473
+texte « Bass » @ 255,473
+texte « Sisanya » @ 255,533
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 481,533
+bouton (casque) [état « mati »] @ 547,533
+bouton (barres de son) «  Buka papan trek » @ 308,608
+texte « Lagu masuk di birama 1, di awal “A”. » @ 218,671
+texte « Geser lagu di atas trekmu, atau taruh di awal: » @ 248,807
+bouton « Awal » [coupé, sélectionné] @ 91,853
+bouton + «  Pilih lagu » @ 308,909
+bouton ✂ «  Potong lagu » @ 308,996
+bouton (boussole) « Panduan  · Tambah bass 14 % » ⌃ [état « diciutkan »] @ 308,1083
+icône (dossier ouvert) « Lagu » @ 48,1155
+icône ↶ « Urungkan » @ 152,1155
+icône ↷ « Ulangi » @ 250,1155
+bouton ▶ « lagu » @ 348,1155
+texte « 120 Tempo » @ 451,1155
+icône (trois points reliés) « Bagikan » @ 555,1155
+onglet (ligne brisée et points) « Struktur » @ 56,1251
+onglet (touches de piano) « Suara » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Lainnya » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

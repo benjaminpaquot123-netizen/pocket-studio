@@ -1,0 +1,53 @@
+Écran 36 (616x1371)
+texte « इफ़ेक्ट्स · ड्रम्स » @ 156,61
+texte « लगे इफ़ेक्ट्स: 3 / 8 » @ 130,125
+bouton « 1. कंप्रेसर » @ 164,182
+icône ⏻ @ 313,182
+icône ⌃ [désactivé] @ 385,182
+icône ⌄ @ 457,182
+icône ✕ @ 529,182
+texte « यहाँ बजता है: » @ 98,260
+bouton « सब » [sélectionné] @ 194,260
+bouton « A · इंट्रो » @ 297,260
+bouton « B · बिल्ड-अप » @ 442,260
+bouton « C · ड्रॉप » [coupé] @ 549,260
+bouton « 2. Saturation » @ 308,338
+icône ⏻ @ 313,410
+icône ⌃ @ 385,410
+icône ⌄ @ 457,410
+icône ✕ @ 529,410
+bouton « सब » [sélectionné] @ 194,488
+bouton « A · इंट्रो » @ 297,488
+bouton « B · बिल्ड-अप » @ 442,488
+bouton « C · ड्रॉप » [coupé] @ 549,488
+texte « यहाँ बजता है: » @ 98,488
+bouton « 3. Soft clipper » @ 308,566
+icône ⏻ @ 313,638
+icône ⌃ @ 385,638
+icône ⌄ [désactivé] @ 457,638
+icône ✕ @ 529,638
+bouton « सब » [sélectionné] @ 194,716
+bouton « A · इंट्रो » @ 297,716
+bouton « B · बिल्ड-अप » @ 442,716
+bouton « C · ड्रॉप » [coupé] @ 549,716
+texte « यहाँ बजता है: » @ 98,716
+texte « कोई इफ़ेक्ट सिर्फ़ कुछ पार्ट्स में बज सकता है: उनके अक्षरों पर टैप करो। » @ 293,771
+bouton + «   इफ़ेक्ट जोड़ो » @ 308,827
+bouton « ? » @ 174,899
+texte « तैयार वाइब्स » @ 102,900
+bouton « इसके लिए: ड्रम्स » [sélectionné] @ 142,969
+bouton ★ « फ़ेवरेट » @ 304,969
+bouton « माहौल » @ 426,969
+bouton « रंग » @ 523,969
+texte « स्टाइल: » @ 76,1053
+bouton « एसिड » @ 160,1053
+bouton « Techno » @ 281,1053
+bouton « DnB » @ 399,1053
+bouton « Dubstep » [coupé] @ 509,1053
+bouton « Punch » @ 108,1137
+bouton « EDM पंप » @ 239,1137
+bouton « क्रंची » @ 356,1137
+bouton « Lo-Fi Tape » [coupé] @ 130,1206
+bouton « छोटा कमरा » [coupé] @ 288,1206
+bouton « कोई इफ़ेक्ट नहीं » [coupé] @ 455,1206
+texte « बंद करो » @ 515,1299

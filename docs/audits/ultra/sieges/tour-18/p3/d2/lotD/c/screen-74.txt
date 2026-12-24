@@ -1,0 +1,40 @@
+Écran 74 (588x1278)
+icône (dossier ouvert) ✓ « Remix Opgeslagen » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « dit deel » @ 543,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Tijdlijn » @ 81,186
+onglet « Onderdelen » [sélectionné] @ 222,186
+titre « HET NUMMER » @ 157,279
+bouton « ? » @ 251,279
+texte « Je nummer is leeg: voeg je delen toe in de volgorde waarin ze spelen (Intro, Couplet, Refrein…). » @ 294,340
+texte « Toevoegen: » @ 100,394
+bouton « + A » @ 96,457
+bouton « + Nieuw leeg deel » @ 287,457
+bouton (barres de son) «   Wat speelt in het nummer » @ 294,541
+titre « INSTELLINGEN VAN HET NUMMER » @ 294,607
+texte « Aan het einde: » @ 112,673
+bouton « stoppen » [sélectionné] @ 261,673
+bouton « herhalen » @ 407,673
+bouton « nummer volgen » [sélectionné] @ 364,757
+texte « Tijdens het afspelen: » @ 145,757
+bouton « op mijn deel blijven » [coupé] @ 166,825
+bouton ✂ « Mijn stukken » @ 460,900
+bouton (boussole) « Gids  · Zet een ritme neer 5 % » ⌃ [état « ingeklapt »] @ 294,990
+icône (dossier ouvert) « Nummers » @ 48,1062
+icône ↶ « Ongedaan » @ 144,1062
+icône ↷ « Opnieuw » [désactivé] @ 235,1062
+bouton ▶ « het nummer » @ 335,1062
+texte « 120 Tempo » @ 442,1062
+icône (trois points reliés) « Delen » @ 536,1062
+onglet (ligne brisée et points) « Structuur » [sélectionné] @ 54,1158
+onglet (touches de piano) « Klanken » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Meer » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

@@ -1,0 +1,15 @@
+Écran 24 (540x1170)
+texte « Mettre Ma chanson préférée dans mon projet » @ 270,144
+choix « Toute la chanson, à partir de la brique A » [coupé] @ 270,320
+choix « Seulement un passage » [sélectionné] @ 270,426
+bouton « − » @ 145,528
+texte « De la mesure 1 » @ 300,528
+bouton « + » @ 454,528
+bouton « − » @ 145,614
+bouton « + » @ 454,614
+texte « 8 mesures » @ 300,614
+choix « Juste la voix sur mon beat » @ 270,716
+texte « Parties » @ 103,818
+texte « Faire des briques avec ses parties Ton morceau a déjà ses parties » [désactivé, coupé] @ 270,858
+bouton « Mettre dans mon projet » @ 270,968
+texte « Annuler » @ 410,1038

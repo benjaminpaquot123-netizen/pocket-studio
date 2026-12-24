@@ -1,0 +1,51 @@
+Écran 94 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 116 Tempo » @ 60,123
+texte « A partenza battuta 1/2 » @ 265,123
+bouton « ? » @ 495,123
+icône « Parte: B » ▾ @ 88,198
+image ▾ @ 0,0
+bouton « Tutti i pad » [coupé] @ 133,237
+texte « Rullante » @ 114,299
+bouton « 1 1 » [état « vuoto »] @ 67,380
+bouton « 2 » [état « vuoto »] @ 124,380
+bouton « 3 » [état « vuoto »] @ 182,380
+bouton « 4 » [état « vuoto »] @ 240,380
+bouton « 2 5 » [état « colpo, forza 100 % »] @ 298,380
+bouton « 6 » [état « vuoto »] @ 356,380
+bouton « 7 » [état « vuoto »] @ 414,380
+bouton « 8 » [état « vuoto »] @ 472,380
+bouton « 3 9 » [état « vuoto »] @ 67,451
+bouton « 10 » [état « vuoto »] @ 124,451
+bouton « 11 » [état « vuoto »] @ 182,451
+bouton « 12 » [état « vuoto »] @ 240,451
+bouton « 4 13 » [état « colpo, forza 100 % »] @ 298,451
+bouton « 14 » [état « vuoto »] @ 356,451
+bouton « 15 » [état « vuoto »] @ 414,451
+bouton « 16 » [état « vuoto »] @ 472,451
+texte « Rullante e clap Capitolo 3/15 · Passo 1/2 · Facile » @ 182,552
+icône (liste) « Capitoli » @ 395,553
+icône ⌄ @ 483,553
+texte « Già fatto! » @ 83,656
+texte « Hai già fatto questo passo. » @ 181,695
+bouton ▶ «  Ascolta il tuo risultato » @ 142,773
+bouton ▶ «  Ascolta l'esempio » @ 397,773
+icône ← «  Indietro » @ 109,868
+bouton « Passo successivo  » → @ 364,868
+icône ↶ « Annulla » @ 60,953
+image ↷ @ 165,940
+bouton ▶ « il brano » @ 274,953
+texte « 116 Tempo » @ 379,953
+icône ⋮ « Altro » @ 480,953
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « ●  REC » @ 304,1140
+texte « ✎  Annota » @ 404,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 134,1140

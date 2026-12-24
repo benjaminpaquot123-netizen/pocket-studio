@@ -1,0 +1,12 @@
+Écran 81 (540x1170)
+texte « Les espaces » @ 129,189
+texte « En bas de l'écran, ou à gauche quand l'écran est couché : » @ 270,264
+texte « Mon morceau : les parties du morceau, dans l'ordre ; touche-en une pour l'ouvrir. » @ 270,354
+texte « Rythme : la batterie, case par case. » @ 230,426
+texte « Clavier : joue et enregistre ta mélodie, toujours dans la gamme. » @ 270,498
+texte « Mix, pour régler le volume de chaque piste. » @ 270,588
+texte « Partager : vérifier le morceau, puis le partager en fichier ou en vidéo. » @ 270,678
+texte « ⋮, juste au-dessus des onglets (tout en haut si l'écran est couché) : tes morceaux, le Live, le Remix, les réglages et l'aide. » @ 270,804
+texte « Passer » @ 84,966
+texte « Retour » @ 306,966
+bouton « Suivant » @ 434,966

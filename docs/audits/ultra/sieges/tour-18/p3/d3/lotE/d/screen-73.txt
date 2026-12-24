@@ -1,0 +1,6 @@
+Écran 73 (1200x540)
+texte « Guardar este som » @ 369,155
+champ « Nome do som » contenu « Meu som 1 » @ 600,252
+icône ✕ @ 948,259
+texte « Cancelar » @ 787,373
+texte « Guardar » @ 924,373

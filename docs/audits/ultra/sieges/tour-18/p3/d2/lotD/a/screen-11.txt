@@ -1,0 +1,37 @@
+Écran 11 (588x1278)
+bouton ✕ @ 54,54
+bouton ▶ @ 534,54
+onglet « A » [sélectionné] @ 177,54
+onglet « B » @ 255,54
+onglet « C » @ 333,54
+onglet « D » @ 411,54
+bouton « キックのループ » @ 79,225
+bouton « クラップ » @ 222,225
+bouton « Acid 303 のループ » @ 365,225
+bouton « ベースのループ » @ 508,225
+bouton « エアホーン » @ 79,475
+bouton « レーザー » @ 222,475
+bouton « サイレン » @ 365,475
+bouton « 掛け声「Go go go!」 » @ 508,475
+bouton « キック » @ 79,725
+bouton « スネア » @ 222,725
+bouton « ハイハット » @ 365,725
+bouton « オープンハイハット » @ 508,725
+bouton « ビルドアップ » @ 79,974
+bouton « インパクト » @ 222,974
+bouton « ドロップ » @ 365,974
+bouton « 「Go!」 » @ 508,974
+bouton ■ « 全部止める » @ 63,1154
+bouton @ 194,1155
+texte « エコー » @ 194,1141
+texte « 抜けぎわに » @ 194,1171
+bouton @ 348,1155
+texte « ドロップ » @ 348,1141
+texte « ブレーキ » @ 348,1171
+bouton @ 502,1155
+texte « スタッター » @ 502,1143
+texte « 1/16 » @ 502,1171
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

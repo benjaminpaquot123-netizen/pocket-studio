@@ -1,0 +1,58 @@
+Écran 29 (1920x1200)
+icône (dossier ouvert) ✓ « Beat pertamaku Tersimpan » @ 701,42
+texte « Pro » @ 1429,42
+icône ↶ @ 1501,42
+icône ↷ [désactivé] @ 1573,42
+icône ● @ 1645,42
+bouton ▶ « bagian ini » @ 1718,42
+bouton ▶ « lagu » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+icône « H birama 57/64 » ▾ @ 238,114
+bouton (flèches en boucle) « Loop » [état « mati »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 60,193
+onglet (touches de piano) « Suara » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Lainnya » @ 60,541
+onglet « Timeline » [sélectionné] @ 199,183
+onglet « Bagian » @ 324,183
+bouton » « Ikuti » [sélectionné] @ 449,183
+bouton (flèches en boucle) « Loop » @ 570,183
+icône ⇕ @ 672,183
+icône (loupe +) @ 1596,183
+icône (loupe −) @ 1668,183
+icône (flèches vers les coins) [sélectionné] @ 1740,183
+icône (? dans un rond) @ 1812,183
+icône (quatre coins) @ 1884,183
+texte « Bagian » @ 171,245
+texte « Birama » @ 171,285
+dessin @ 1161,262
+texte « Drum » @ 174,329
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 176,386
+bouton (casque) [état « mati »] @ 245,386
+texte « Acid 303 » @ 192,438
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 176,495
+bouton (casque) [état « mati »] @ 245,495
+texte « Synth » @ 176,547
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 176,604
+bouton (casque) [état « mati »] @ 245,604
+texte « Melodi » @ 181,656
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 176,713
+bouton (casque) [état « mati »] @ 245,713
+texte « Bass » @ 172,765
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 176,822
+bouton (casque) [état « mati »] @ 245,822
+texte « Akor » @ 170,874
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 176,931
+bouton (casque) [état « mati »] @ 245,931
+texte « Pluck » @ 175,983
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 176,1040
+bouton (casque) [état « mati »] @ 245,1040
+dessin « Timeline: 8 bagian, 7 trek » @ 1161,684
+bouton (boussole) « Panduan  · Gaya, tempo, dan kunci nada 43 % » ⌃ [état « diciutkan »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Catat » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode masukan » @ 828,1170

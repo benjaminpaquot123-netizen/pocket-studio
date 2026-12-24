@@ -1,0 +1,56 @@
+Écran 43 (588x1278)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 144,42
+texte « Pro » @ 315,42
+bouton « A » ▾ @ 390,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Vocals Mikrofon » [coupé] @ 77,186
+onglet « Remix Trennen » @ 209,186
+bouton « Synth » ⋮ @ 358,186
+icône ♪ « Sound » @ 503,186
+image ← @ 10,187
+image → @ 577,187
+texte « Teil: A » @ 52,249
+bouton « Harmonisch Moll » [coupé] @ 154,270
+bouton « A 1 » @ 81,407
+bouton « C 2 » @ 166,407
+bouton « D 3 » @ 251,407
+bouton « E 4 » @ 336,407
+bouton « G 5 » @ 421,407
+bouton « A 6 » @ 506,407
+texte « Bend » @ 81,568
+curseur [état « 0,0 Halbton », à 50 %, poignée @ 337,568] @ 337,568
+texte « Mod. » @ 81,640
+curseur [état « 58 % », à 58 %, poignée @ 370,640] @ 337,640
+bouton « Sustain » [sélectionné] @ 106,712
+bouton « Arpeggio » [sélectionné] @ 251,712
+bouton « 1/32 » [sélectionné] @ 378,712
+bouton « 1/16 » @ 478,712
+bouton « 1/8 » [coupé] @ 539,712
+bouton « Abwärts » [coupé] @ 67,784
+bouton « Auf & ab » [sélectionné] @ 169,784
+bouton « Zufällig » @ 310,784
+bouton « 1 Oktave » @ 450,784
+bouton « 2 Okt. » [coupé, sélectionné] @ 536,784
+texte « Notenlänge » @ 264,838
+texte « 79 % » @ 516,838
+curseur [état « 79 % », à 79 %, poignée @ 436,892] @ 294,892
+texte « Halte Tasten gedrückt: Das Arpeggio spielt sie nacheinander, im Takt. » [coupé] @ 294,941
+bouton (boussole) « Guide  · Füg eine Melodie hinzu 23 % » ⌃ [état « eingeklappt »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » @ 147,1062
+icône ↷ « Wiederholen » [désactivé] @ 246,1062
+bouton ▶ « der Song » @ 342,1062
+texte « 120 Tempo » @ 438,1062
+icône (trois points reliés) « Teilen » @ 534,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

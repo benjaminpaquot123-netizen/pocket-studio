@@ -1,0 +1,44 @@
+Écran 17 (1920x1200)
+texte « Ce qui joue » @ 627,60
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (curseurs) @ 0,0
+image (courbe) @ 561,122
+texte « Bouge : Filtre Coupure » [coupé] @ 716,110
+texte « Ouvre (brillant) ou ferme (sourd) le son : le balayage de filtre. Sur tout le morceau. Descend jusqu'à 35 % puis remonte. Sur 84 mesures. » @ 979,140
+image (étincelles) @ 561,236
+texte « Effets et envois » @ 675,209
+bouton « Modifier » @ 1303,236
+texte « Auto-pan · Chorus · Filtre · Écrêteur doux · Écho ping-pong · EQ paramétrique · Élargisseur · réverbe 20 % » @ 899,254
+texte « Lead » @ 920,323
+texte « 2 courbes » @ 1340,323
+image (courbe) @ 561,401
+texte « Bouge : Envoi réverbe » @ 712,374
+texte « Plus ou moins de réverbe : de l'espace, du lointain. Sur tout le morceau. Monte de 20 % à 50 %. Sur 84 mesures. » @ 979,419
+image (courbe) @ 561,502
+texte « Bouge : Coupure » @ 684,488
+texte « Sur tout le morceau. Descend de 60 % à 51 %. Sur 84 mesures. » @ 875,519
+image (étincelles) @ 561,602
+texte « Effets et envois » @ 675,575
+bouton « Modifier » @ 1303,602
+texte « Écho ping-pong · Réverbe · Écrêteur doux · Chorus · EQ paramétrique · réverbe 20 % · écho 15 % » @ 899,620
+texte « Contre-chant » @ 920,689
+texte « 2 courbes » @ 1340,689
+image (courbe) @ 561,781
+texte « Bouge : Volume » @ 677,740
+texte « Plus fort ou moins fort : fondus, entrées, coupures. Sur tout le morceau. Entendue seulement quand tout le morceau joue. Descend jusqu'à 0 % puis remonte. Sur 84 mesures. » @ 979,798
+image (courbe) @ 561,895
+texte « Bouge : Coupure » @ 684,881
+texte « Sur tout le morceau. Descend de 55 % à 46 %. Sur 84 mesures. » @ 876,912
+image (étincelles) @ 561,995
+texte « Effets et envois » @ 675,968
+bouton « Modifier » @ 1303,995
+texte « Chorus · Écho ping-pong · EQ paramétrique · réverbe 20 % · écho 20 % » @ 899,1013
+texte « Fermer » @ 1334,1128

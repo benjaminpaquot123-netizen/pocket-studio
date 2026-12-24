@@ -1,0 +1,19 @@
+Écran 74 (1035x1243)
+dessin @ 518,36
+texte « Prêt à partager ? » @ 273,108
+bouton « ↓ La suite » @ 781,108
+icône ✕ @ 932,108
+champ « Nom du morceau » contenu «  » @ 518,230
+texte « 4 passages · 3 parties différentes » @ 448,372
+texte « 0:25 » @ 126,396
+texte « Volume : −13,5, comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube) » @ 382,506
+bouton ▶ «  Écouter » @ 838,535
+texte « Entendu jusqu'ici : le fichier peut avoir un autre volume. » @ 382,636
+texte « détails » @ 560,721
+bouton « ? » @ 666,721
+bouton « M4A · pour partager » [sélectionné] @ 285,820
+bouton « WAV · qualité max » @ 710,820
+texte « Donne un nom à ton morceau pour le partager. » @ 499,908
+bouton (trois points reliés) «   Partager » [désactivé] @ 518,1003
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 487,1154
+bouton « ? » @ 937,1154

@@ -1,0 +1,52 @@
+Écran 117 (540x1170)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+bouton « Simple » @ 320,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 116  Tempo » @ 83,114
+icône « Pré-refrain mesure 13/100 » ▾ @ 269,114
+bouton « ? » @ 495,114
+icône « Partie : D · Pré-refrain » ▾ @ 148,180
+image ▾ @ 0,0
+texte « Mesure 4/4 » [coupé] @ 113,223
+texte « Cymbale » @ 104,246
+bouton « 1 1 » [état « vide »] @ 67,313
+bouton « 2 » [état « vide »] @ 124,313
+bouton « 3 » [état « vide »] @ 182,313
+bouton « 4 » [état « vide »] @ 240,313
+bouton « 2 5 » [état « vide »] @ 298,313
+bouton « 6 » [état « vide »] @ 356,313
+bouton « 7 » [état « vide »] @ 414,313
+bouton « 8 » [état « vide »] @ 472,313
+bouton « 3 9 » [état « vide »] @ 67,384
+bouton « 10 » [état « vide »] @ 124,384
+bouton « 11 » [état « vide »] @ 182,384
+bouton « 12 » [état « vide »] @ 240,384
+bouton « 4 13 » [état « vide »] @ 298,384
+bouton « 14 » [état « vide »] @ 356,384
+bouton « 15 » [état « vide »] @ 414,384
+bouton « 16 » [état « vide »] @ 472,384
+texte « Les transitions Chapitre 12/15 · Étape 3/3 · 1/2 · Facile » @ 183,471
+icône (liste) « Chapitres » @ 396,471
+icône ⌄ @ 483,471
+texte « À toi : touche « Aller dans la partie Refrain ». » @ 270,576
+texte « ▸ Pourquoi ? » @ 270,636
+bouton ⊕ «   Aller dans la partie « Refrain » » @ 270,699
+bouton ▶ «  Écouter l'exemple » @ 142,786
+bouton (œil) «  Montre-moi » @ 397,786
+icône ← «  Précédent » @ 107,870
+icône « Suivant  » → @ 445,870
+icône ↶ « Annuler » @ 61,954
+image ↷ @ 159,944
+bouton ▶ « le morceau » @ 264,954
+texte « 116 Tempo » @ 375,954
+icône ⋮ « Plus » @ 479,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

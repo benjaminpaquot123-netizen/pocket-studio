@@ -1,0 +1,28 @@
+Écran 43 (588x1278)
+dessin @ 294,36
+texte « Nappe » @ 217,112
+texte « Fermer » @ 478,112
+curseur [état « 15 % », à 15 %, poignée @ 109,181] @ 294,181
+texte « Espace » @ 244,248
+texte « 95 % » @ 514,248
+curseur [état « 95 % », à 95 %, poignée @ 531,315] @ 294,315
+texte « Ambiances toutes prêtes » @ 262,397
+bouton « ? » @ 530,396
+bouton « Pour : Nappe » @ 172,475
+bouton ★ « Favoris » [sélectionné] @ 434,475
+bouton « Ambiance » [coupé] @ 556,475
+texte « Style : » @ 80,559
+bouton « Acide » @ 225,559
+bouton « Techno » @ 409,559
+bouton « DnB » [coupé] @ 539,559
+bouton « ★ Grande cathédrale » [sélectionné] @ 250,643
+bouton « Sans effet » @ 145,715
+texte « Une immense réverbe : chaque note résonne longtemps. » @ 258,841
+icône ★ @ 528,841
+texte « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » @ 294,1009
+texte « Pad XY, haut-bas : » @ 190,1130
+bouton « ? » @ 396,1129
+bouton « Espace » [sélectionné] @ 118,1208
+bouton « Saleté » @ 305,1208
+bouton « Mouvement » [coupé] @ 481,1208
+texte « ↑ Lointain » [coupé] @ 294,1267

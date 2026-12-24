@@ -1,0 +1,2 @@
+route=dialogue:« 내가 연주하는 걸 녹음 »
+nouvelle=1

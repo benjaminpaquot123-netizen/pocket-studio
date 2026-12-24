@@ -1,0 +1,56 @@
+Écran 15 (540x1170)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+bouton « Simple » @ 320,42
+bouton ● @ 408,42
+bouton ■ « cette partie » @ 487,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A en boucle mesure 1/1 » [désactivé] @ 286,114
+bouton « ? » @ 495,114
+icône « Partie : A » ▾ @ 82,180
+bouton « Kick » @ 78,276
+bouton « Kick 2 » @ 206,276
+bouton « Caisse » @ 334,276
+bouton « Caisse 2 » @ 462,276
+bouton « Clap » @ 78,366
+bouton « Charley » @ 206,366
+bouton « Charley ouvert » @ 334,366
+bouton « Tom grave » @ 462,366
+bouton « Tom médium » @ 78,456
+bouton « Tom aigu » @ 206,456
+bouton « Rim » @ 334,456
+bouton « Cowbell » @ 462,456
+bouton « Cymbale » @ 78,546
+bouton « Shaker » @ 206,546
+bouton « Conga » @ 334,546
+bouton « Zap » @ 462,546
+bouton « Kit : Classique » ▾ @ 130,636
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. » @ 388,636
+texte « Enregistrement » @ 164,715
+icône ↶ [désactivé] @ 313,741
+bouton ■ «  Arrêter » @ 434,741
+texte « A · mes. 1/1 » @ 137,745
+titre « PAS : CAISSE » @ 155,863
+bouton « ? » @ 247,863
+bouton « Tous les pads » @ 402,864
+bouton « 1 » [coupé, état « vide »] @ 67,915
+bouton [coupé, état « vide »] @ 124,915
+bouton [coupé, état « vide »] @ 182,915
+bouton [coupé, état « vide »] @ 240,915
+bouton « 2 » [coupé, état « vide »] @ 298,915
+bouton [coupé, état « vide »] @ 356,915
+bouton [coupé, état « vide »] @ 414,915
+bouton [coupé, état « vide »] @ 472,915
+icône ↶ « Annuler » [désactivé] @ 61,954
+image ↷ @ 159,944
+bouton ■ « le morceau » @ 264,954
+texte « 120 Tempo » @ 375,954
+icône ⋮ « Plus » @ 479,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

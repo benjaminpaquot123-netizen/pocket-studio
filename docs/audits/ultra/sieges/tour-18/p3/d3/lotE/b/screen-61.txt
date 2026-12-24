@@ -1,0 +1,4 @@
+Écran 61 (588x1278)
+texte « Ścieżka audio » @ 156,498
+texte « Ścieżka, która gra twoje nagranie (mikrofon albo plik dźwiękowy). Najpierw wybierz gdzie w „Nagraj na”: jedna część (nagranie wraca za każdym razem) albo cały utwór. Potem dotknij „Nagraj”: odliczanie i śpiewasz albo grasz. Załóż słuchawki. » @ 294,621
+texte « Jasne » @ 502,768

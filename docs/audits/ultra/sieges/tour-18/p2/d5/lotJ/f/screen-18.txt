@@ -1,0 +1,26 @@
+Écran 18 (1200x540)
+dessin @ 600,36
+image (rond coché) @ 0,0
+texte « Tonalité du morceau » @ 545,108
+texte « Fermer » @ 1001,108
+texte « Tonalité du morceau : ? · Mineure » @ 308,189
+texte « Le tuto demande : Ré · Mineure. » @ 301,249
+texte « Gamme » @ 183,294
+bouton « Majeure » @ 219,360
+bouton ✓ « Mineure » [sélectionné] @ 378,360
+bouton « Dorienne » @ 544,360
+bouton « Penta mineure » @ 746,360
+bouton « Penta majeure » @ 256,441
+bouton « Blues » @ 436,441
+bouton « Phrygienne » @ 599,441
+bouton « Mineure harmonique » @ 852,441
+texte « Tonique » @ 185,507
+bouton « Do » [coupé] @ 187,538
+bouton « Do♯ » [coupé] @ 288,538
+bouton « Ré » [coupé] @ 389,538
+bouton « Mi♭ » [coupé] @ 485,538
+bouton « Mi » [coupé] @ 581,538
+bouton « Fa » [coupé] @ 673,538
+bouton « Fa♯ » [coupé] @ 770,538
+bouton « Sol » [coupé] @ 873,538
+bouton « La♭ » [coupé] @ 973,538

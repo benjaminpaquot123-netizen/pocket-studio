@@ -1,0 +1,14 @@
+Écran 91 (1200x540)
+texte « Arrange your parts Chapter 11/15 · Done · Easy » @ 516,78
+icône (liste) « Chapters » @ 1059,78
+icône ⌄ @ 1143,78
+image (coupe) @ 57,182
+texte « Well done, chapter finished! » @ 235,168
+texte « Listen to your song as it is now, then go on to the next chapter: “Transitions”. » @ 434,196
+icône ← « Previous » @ 60,432
+bouton ▶ «  Listen to my song » @ 373,432
+bouton « Next chapter  » → @ 747,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

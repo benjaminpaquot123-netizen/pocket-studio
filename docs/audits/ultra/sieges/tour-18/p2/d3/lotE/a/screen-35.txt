@@ -1,0 +1,50 @@
+Écran 35 (616x1371)
+icône (dossier ouvert) ✓ « Ma chanson préférée Tersimpan » @ 199,42
+texte « Pro » @ 425,42
+icône ● @ 497,42
+bouton ▶ « bagian ini » @ 570,42
+bouton « 120  BPM » @ 73,114
+icône « A birama 6/20 » ▾ @ 231,114
+bouton (flèches en boucle) « Loop » [état « mati »] @ 468,114
+bouton « ? » @ 571,114
+onglet « Drum 16 pad » @ 71,183
+onglet « Vokal Mikrofon » @ 210,183
+onglet « Ma chanson préférée Lagu » [sélectionné] @ 410,183
+bouton « Synth » [coupé] @ 567,183
+image → @ 605,184
+onglet « Trek audio » @ 89,258
+onglet « Remix » [sélectionné] @ 234,258
+onglet « Penyetem » @ 376,258
+onglet « Buat » @ 517,258
+icône − [désactivé] @ 466,334
+icône + @ 538,334
+texte « Mulai dari birama 1 lagu » @ 236,334
+bouton « 1 birama » [sélectionné] @ 189,418
+bouton « 2 birama » @ 334,418
+bouton « 4 birama » @ 481,418
+texte « Ke pad: » @ 77,418
+texte « → Pad » @ 406,502
+texte « → Live » @ 521,502
+texte « Vokal » @ 206,502
+curseur [état « 97% », à 96 %, poignée @ 552,664] @ 308,664
+texte « → Pad » @ 406,748
+texte « → Live » @ 521,748
+texte « Drum » @ 206,748
+bouton + «  Pilih lagu » @ 308,909
+bouton ✂ «  Potong lagu » @ 308,996
+bouton (boussole) « Panduan  · Tambah bass 14 % » ⌃ [état « diciutkan »] @ 308,1083
+icône (dossier ouvert) « Lagu » @ 48,1155
+icône ↶ « Urungkan » @ 152,1155
+icône ↷ « Ulangi » [désactivé] @ 250,1155
+bouton ■ « lagu » @ 348,1155
+texte « 120 Tempo » @ 451,1155
+icône (trois points reliés) « Bagikan » @ 555,1155
+onglet (ligne brisée et points) « Struktur » @ 56,1251
+onglet (touches de piano) « Suara » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Lainnya » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

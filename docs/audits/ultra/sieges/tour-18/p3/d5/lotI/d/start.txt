@@ -1,0 +1,11 @@
+lang=fr
+device=phone360
+font=100
+mode=simple
+amenee=remix
+theme=night
+main=une
+gestes.max=140
+mission=remix-voix
+timeout.minutes=30
+niveau=2

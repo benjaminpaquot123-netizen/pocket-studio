@@ -1,0 +1,9 @@
+Écran 3 (1200x540)
+bouton (casque) « Ouvir uma demo Uma música já pronta, para descobrir o que dá para fazer. » @ 600,81
+bouton + « Começar do zero Ainda sem notas: uma bateria e um sintetizador esperam as suas. » @ 600,231
+bouton (tête qui parle) « Extrair a voz de uma música Escolha uma música do aparelho: o app a separa em bateria, baixo, voz e o resto. » [coupé] @ 600,351
+bouton « ↓ mais 4 » @ 954,426
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

@@ -1,0 +1,28 @@
+Écran 58 (588x1278)
+dessin @ 294,66
+texte « Kapat » @ 505,138
+texte « Parçanın tonu » @ 235,138
+texte « Parçanın tonu: La · Frigyen » @ 203,230
+texte « Gam » @ 55,362
+bouton « Majör » @ 92,434
+bouton « Minör » @ 239,434
+bouton « Dorian » @ 393,434
+bouton « Minör penta » @ 139,515
+bouton « Majör penta » @ 378,515
+bouton « Blues » @ 92,596
+bouton ✓ « Frigyen » [sélectionné] @ 252,596
+bouton « Harmonik minör » @ 167,677
+texte « Ton » @ 49,748
+bouton « Do » @ 71,820
+bouton « Do♯ » @ 182,820
+bouton « Re » @ 293,820
+bouton « Mi♭ » @ 398,820
+bouton « Mi » @ 502,820
+bouton « Fa » @ 68,901
+bouton « Fa♯ » @ 175,901
+bouton « Sol » @ 287,901
+bouton « La♭ » @ 395,901
+bouton ✓ « La » [sélectionné] @ 497,901
+bouton « Si♭ » @ 70,982
+bouton « Si » @ 166,982
+image (rond coché) @ 58,1091

@@ -1,0 +1,39 @@
+Écran 59 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A en boucle mesure 1/1 » [désactivé] @ 286,114
+bouton « ? » @ 571,114
+titre « MES PISTES » @ 128,204
+texte « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » @ 308,261
+bouton « Batterie Changer le son » › @ 190,342
+bouton ▶ « Écouter seule » @ 420,342
+icône (curseurs) @ 538,342
+bouton « Lead Changer le son » › @ 190,452
+bouton ▶ « Écouter seule » @ 420,452
+icône (curseurs) @ 538,452
+titre « LE MORCEAU » @ 154,581
+bouton « ? » @ 245,581
+texte « La ligne du temps met tes parties dans l'ordre, chacune avec sa durée en mesures. Ajoute-les dans l'ordre. » @ 308,642
+texte « Ajouter : » @ 83,696
+bouton « + A » @ 96,759
+bouton « + Nouvelle partie (copie de A) » @ 347,759
+bouton « + Nouvelle partie vide » @ 190,840
+bouton (barres de son) «   Ce qui joue dans le morceau » @ 308,924
+bouton (boussole) « Guide  · Pose un rythme 9 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » @ 74,1155
+icône ↷ « Rétablir » @ 184,1155
+bouton ■ « le morceau » @ 302,1155
+texte « 120 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

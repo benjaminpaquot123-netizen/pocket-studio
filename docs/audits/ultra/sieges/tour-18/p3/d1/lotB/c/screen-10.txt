@@ -1,0 +1,81 @@
+Écran 10 (1920x1200)
+icône (dossier ouvert) ✓ « Beat pertamaku Tersimpan » @ 662,42
+texte « Pro » @ 1351,42
+bouton « A » ▾ @ 1426,42
+icône ↶ @ 1501,42
+icône ↷ [désactivé] @ 1573,42
+icône ● @ 1645,42
+bouton ▶ « bagian ini » @ 1718,42
+bouton ▶ « lagu » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Suara » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Lainnya » @ 60,541
+onglet « Drum 16 pad » @ 191,183
+onglet « Acid 303 Loop acid » @ 333,183
+onglet « Vokal Mikrofon » @ 488,183
+onglet « Remix Pisahkan » @ 639,183
+bouton « Synth » @ 771,183
+bouton « Melodi Lead » @ 889,183
+bouton « Bass bulat » ⋮ @ 1021,183
+icône ♪ « Suara » @ 1157,183
+bouton « Efek » @ 1286,183
+bouton + «  Trek » @ 1429,183
+bouton « Keyboard » @ 205,270
+bouton « Not » [sélectionné] @ 331,270
+icône (poubelle et traits) «  Kosongkan » [désactivé] @ 1815,270
+texte « Atur suara trek ↓ » @ 238,357
+bouton ● «  Rekam melodiku » @ 534,450
+icône (chronomètre) «  1 » @ 992,450
+bouton (horloge et flèche) «  Simpan yang barusan kumainkan » [désactivé] @ 1450,450
+bouton « ? » @ 1886,450
+texte « − » @ 737,567
+texte « + » @ 884,567
+bouton « ✏ Gambar » [sélectionné] @ 235,567
+bouton « ⬚ Pilih » @ 381,567
+bouton « Lihat semua » @ 535,567
+texte «   Zoom » @ 662,567
+texte « 100% » @ 811,567
+texte « − » @ 255,648
+icône « 8 birama » ▾ @ 363,648
+texte « + » @ 471,648
+bouton « 1/16 » @ 620,648
+bouton « 1/8 » [sélectionné] @ 714,648
+bouton « 1/4 » @ 803,648
+bouton « 1/2 » @ 893,648
+bouton « 1/8 » @ 1041,648
+bouton « 1/16 » [sélectionné] @ 1134,648
+bouton « 1/16 t » @ 1238,648
+bouton « 1/32 » @ 1344,648
+texte « Loop » @ 179,648
+texte «   Not » @ 545,648
+texte «   Grid » @ 967,648
+texte « Sesuai irama 50% » @ 537,729
+texte « 100% » @ 700,729
+texte « Hapus » [désactivé] @ 849,729
+bouton « Akor » @ 204,729
+bouton « Ghost bass » @ 339,729
+bouton « ? » @ 772,729
+texte « birama » @ 198,786
+bouton « 1 » @ 600,798
+bouton « 2 » @ 1320,798
+bouton « 3 » [coupé] @ 1783,798
+texte « A » @ 198,852
+texte « G♯ » @ 198,894
+texte « G » @ 198,936
+texte « F♯ » @ 198,978
+texte « F » @ 198,1020
+texte « E » @ 198,1062
+texte « D♯ » @ 198,1104
+texte « D » [coupé] @ 198,1132
+dessin « Grid not: 0 not » [coupé] @ 1062,985
+texte « Melodi ditulis: 4 birama di kunci nada lagu, di bagian A. Urungkan menghapusnya. » @ 448,1035
+texte « Oke, paham » @ 1810,1086
+texte « ●  REC » @ 1692,1170
+texte « ✎  Catat » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode masukan » @ 828,1170

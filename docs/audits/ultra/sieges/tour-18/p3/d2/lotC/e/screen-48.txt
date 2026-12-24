@@ -1,0 +1,5 @@
+Écran 48 (616x1371)
+texte « 保留这个声音 » @ 152,566
+champ « 音色名称 » contenu «  » @ 308,671
+texte « 取消 » @ 427,796
+texte « 保留 » [désactivé] @ 533,796

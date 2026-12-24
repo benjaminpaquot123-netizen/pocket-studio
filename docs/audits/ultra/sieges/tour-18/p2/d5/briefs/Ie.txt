@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p2/d5/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p2/d5/lotI/e (seat e, lot I; lang ja, device tablet11Land, font 100, mode simple, options theme=night, mission defi, budget 120 gestures).
+Profile (id t182-Ie): 44 ans, garde des enfants ; débutant motivé, a regardé deux vidéos, veut y arriver ; prend son temps et note tout. Création : Tu as dix minutes dans le bus : gagne des étoiles à deux jeux de rythme, un facile et un plus dur. Fonctions : ACC-006 = Entrer dans les défis de rythme ; LIV-099 = Choisir un défi de rythme parmi les six niveaux ; LIV-100 = Écouter le rythme du défi, et le réécouter ; LIV-101 = Refaire le rythme du défi sur les pads et gagner des étoiles ; LIV-102 = Rejouer le défi ou passer au suivant ; LIV-103 = Ralentir ou accélérer un défi. Act as this person (habits, patience, vocabulary).
+Mission defi; its 3 goals (ids, the bench checks them): ouvert (un défi est ouvert), tente (une tentative faite), compris (tu sais quel pad taper et quand).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P008 | « Défis : écoute un rythme, refais-le sur les pads, gagne des étoiles. »
+  - id=P068 | « L'appli joue un petit rythme… écoute, puis refais-le. Tu gagnes jusqu'à 3 étoiles selon ta précision. »
+Your report docs/audits/ultra/sieges/tour-18/p2/d5/lotI/e/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

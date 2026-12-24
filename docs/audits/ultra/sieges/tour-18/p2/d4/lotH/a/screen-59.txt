@@ -1,0 +1,79 @@
+Écran 59 (1920x1200)
+icône (dossier ouvert) ✓ « Reggaeton Sauvegardé » @ 708,42
+bouton « Simple » @ 1459,42
+icône ↶ @ 1547,42
+icône ● @ 1619,42
+bouton ■ « cette partie » @ 1698,42
+bouton ▶ « le morceau » @ 1796,42
+icône ⋮ @ 1875,42
+bouton « 96  Tempo » @ 75,114
+icône (flèches en boucle) « Couplet en boucle mesure 6/8 » ▾ @ 284,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 1757,114
+bouton « ? » @ 1875,114
+onglet (lignes et note) « Mon morceau » @ 66,193
+onglet (quatre carrés) « Rythme » @ 60,280
+onglet (touches de piano) « Clavier » @ 60,367
+onglet (curseurs) « Mix » [sélectionné] @ 60,454
+onglet (trois points reliés) « Partager » @ 60,541
+bouton « ■ Arrêter » [sélectionné] @ 523,192
+bouton « ↺ Tout remettre à normal » @ 852,192
+texte « Mix » @ 181,193
+texte «  · Reggaeton » @ 274,193
+bouton « ? » @ 358,192
+bouton « ? » @ 664,192
+texte « À toi : monte ce qui doit s'entendre, baisse ce qui gêne. Touche ▶ pour écouter une piste seule. » @ 1029,267
+bouton « Batterie ▸ » [état « fermé »] @ 217,345
+curseur [état « Normal », à 80 %, poignée @ 217,439] @ 217,522
+texte « Normal » @ 217,679
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 188,738
+bouton ▶ @ 242,729
+bouton › « Voir ses sons » [état « fermé »] @ 217,825
+texte « Acid 303 » @ 349,345
+curseur [état « Normal », à 80 %, poignée @ 349,439] @ 349,522
+texte « Normal » @ 349,679
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 323,738
+bouton ▶ @ 374,729
+texte « Stabs » @ 472,345
+curseur [état « Normal », à 80 %, poignée @ 472,439] @ 472,522
+texte « Normal » @ 472,679
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 446,738
+bouton ▶ @ 497,729
+texte « Lead » @ 595,345
+curseur [état « Normal », à 80 %, poignée @ 595,439] @ 595,522
+texte « Normal » @ 595,679
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 569,738
+bouton ▶ @ 620,729
+texte « Contre-chant » @ 718,345
+curseur [état « Normal », à 80 %, poignée @ 718,439] @ 718,522
+texte « Normal » @ 718,679
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 692,738
+bouton ▶ @ 743,729
+texte « Doublure » @ 841,345
+curseur [état « Normal », à 80 %, poignée @ 841,439] @ 841,522
+texte « Normal » @ 841,679
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 815,738
+bouton ▶ @ 866,729
+texte « Texture » @ 964,345
+curseur [état « Normal », à 80 %, poignée @ 964,439] @ 964,522
+texte « Normal » @ 964,679
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 938,738
+bouton ▶ @ 989,729
+texte « Souffle montant » @ 1087,345
+curseur [état « Normal », à 80 %, poignée @ 1087,439] @ 1087,522
+texte « Normal » @ 1087,679
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 1061,738
+bouton ▶ @ 1112,729
+texte « Boucle » @ 1210,345
+curseur [état « −6 », à 56 %, poignée @ 1210,503] @ 1210,522
+texte « −6 » @ 1210,679
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 1184,738
+bouton ▶ @ 1235,729
+texte « Sortie » @ 1345,345
+curseur [état « −1 », à 76 %, poignée @ 1345,448] @ 1345,522
+texte « Bien » @ 1345,699
+texte « Aucun conseil pour l'instant : règle à l'oreille. » @ 387,920
+bouton (boussole) « Guide  · Le kick (le « boum ») 36 % » ⌃ [état « replié »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

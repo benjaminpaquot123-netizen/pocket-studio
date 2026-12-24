@@ -1,0 +1,6 @@
+Écran 163 (900x1509)
+texte « Ik maak je nummer klaar… » @ 292,633
+texte « Geluid maken, daarna comprimeren naar M4A. » @ 297,696
+texte «   22% » @ 804,738
+texte « Kies daarna de app om het te versturen. » @ 248,778
+bouton « Annuleren » @ 744,864

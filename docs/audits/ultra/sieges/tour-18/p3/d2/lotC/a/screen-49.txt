@@ -1,0 +1,44 @@
+Écran 49 (900x1509)
+texte « Zmień dźwięk » @ 136,35
+icône ▶ @ 786,48
+icône ✕ @ 858,48
+texte « Dla pada 15 (Conga) » @ 117,69
+titre « NOWE DŹWIĘKI » @ 423,144
+texte « 84 » @ 831,144
+texte « Nowe paczki: 31 · aktualizacje: 53 (337,9 MB). » @ 271,189
+bouton « Uzupełnij wszystko » @ 450,252
+onglet ◎ « Kicki » @ 79,357
+onglet ○ « Werble » @ 220,357
+onglet (main) « Clapy » @ 365,357
+onglet (points en rond) « Zamknięte hi-haty » @ 568,357
+onglet (points en rond) « Otwarte hi-haty » [coupé] @ 794,357
+titre « DŹWIĘKI » @ 109,444
+icône ← @ 78,510
+texte « Impreza » @ 486,510
+bouton (étincelles) « Klakson DJ-a » @ 450,606
+icône ☆ @ 691,606
+bouton « Użyj » @ 786,606
+bouton (étincelles) « Klakson dancehall » @ 450,714
+icône ☆ @ 691,714
+bouton « Użyj » @ 786,714
+bouton (étincelles) « Długi klakson » @ 450,822
+icône ☆ @ 691,822
+bouton « Użyj » @ 786,822
+bouton (étincelles) « Gwizdek » @ 450,930
+icône ☆ @ 691,930
+bouton « Użyj » @ 786,930
+bouton (étincelles) « Syrena dub » @ 450,1038
+icône ☆ @ 691,1038
+bouton « Użyj » @ 786,1038
+bouton (étincelles) « Syrena alarmowa » @ 450,1146
+icône ☆ @ 691,1146
+bouton « Użyj » @ 786,1146
+bouton (étincelles) « Syrena policyjna » @ 450,1254
+icône ☆ @ 691,1254
+bouton « Użyj » @ 786,1254
+bouton (étincelles) « Laser » @ 450,1362
+icône ☆ @ 691,1362
+bouton « Użyj » @ 786,1362
+bouton (étincelles) « Potrójny laser » @ 450,1465
+icône ☆ @ 691,1470
+bouton « Użyj » @ 786,1470

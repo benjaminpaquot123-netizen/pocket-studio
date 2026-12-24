@@ -1,0 +1,31 @@
+Écran 66 (588x1278)
+dessin @ 294,91
+texte « Prêt à partager ? » @ 161,163
+icône ✕ @ 522,163
+bouton « ↓ La suite » @ 415,163
+champ « Nom » contenu « Live » @ 294,266
+icône ✕ @ 522,273
+bouton ▶ «  Écouter » @ 466,369
+texte « 0:21 » @ 66,369
+texte « une partie en boucle » @ 218,374
+texte « Longueur de la boucle » @ 140,438
+bouton « 4 » @ 66,489
+bouton « 8 » @ 150,489
+bouton « 11 » [sélectionné] @ 234,489
+bouton « 16 » @ 318,489
+bouton « 32 » @ 404,489
+bouton « Streaming » @ 235,579
+bouton « Club » @ 369,579
+texte « Volume visé » @ 89,579
+bouton « Auto (style) » @ 114,660
+bouton « Désactivée » [sélectionné] @ 289,660
+bouton « ? » @ 400,660
+image (i dans un rond) @ 45,731
+texte « Pas encore de morceau : ta partie part en boucle (11 mesures). » @ 316,744
+bouton « Modifier le morceau » @ 214,822
+bouton (clap de cinéma) «   Vidéo pour les réseaux · 30 s » @ 294,912
+bouton « M4A · pour partager » [sélectionné] @ 157,1020
+bouton « WAV · qualité max » @ 414,1020
+bouton (trois points reliés) «   Partager » @ 294,1116
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 272,1227
+bouton « ? » @ 536,1227

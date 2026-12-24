@@ -1,0 +1,67 @@
+Écran 55 (1035x1243)
+icône (dossier ouvert) ✓ « Mi primer ritmo » @ 327,42
+bouton « Pro » @ 684,42
+icône ↶ @ 759,42
+icône ↷ [désactivé] @ 831,42
+icône ● @ 903,42
+bouton ▶ « esta parte » @ 982,42
+bouton « 120  BPM » @ 83,123
+icône (flèches en boucle) « A en bucle comp. 1/1 » ▾ @ 315,123
+bouton (flèches en boucle) « Bucle » [état « desactivado »] @ 874,123
+bouton « ? » @ 990,123
+image (courbe) @ 0,0
+texte « Volúmenes » @ 113,216
+bouton « ? » @ 213,216
+icône (étincelles) «  Efectos del pad » @ 366,216
+texte « Desliza un fader para el volumen; toca el nombre de una pista para sus efectos y curvas. » @ 263,301
+texte « Batería » @ 84,413
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 57,496
+bouton (casque) [état « desactivado »] @ 111,496
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,587] @ 84,667
+texte « +0,0 » @ 84,822
+texte « Acid 303 » @ 204,413
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 177,496
+bouton (casque) [état « desactivado »] @ 231,496
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,587] @ 204,667
+texte « +0,0 » @ 204,822
+icône (étincelles) « 3 » @ 183,864
+image (courbe) @ 218,864
+texte « 5 » @ 239,864
+texte « Sinte » @ 324,413
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 297,496
+bouton (casque) [état « desactivado »] @ 351,496
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,587] @ 324,667
+texte « +0,0 » @ 324,822
+bouton › « Ver sus sonidos » [coupé] @ 84,889
+titre « CURVAS » @ 682,240
+bouton « ? » @ 727,240
+bouton ● « Grabar » @ 904,240
+texte « Haz que un ajuste se mueva solo: elígelo y dibuja su curva (con el dedo, o una línea en dos toques). » @ 771,342
+bouton + «  Automatizar un ajuste » @ 757,444
+bouton (vagues) «  Lo que suena » @ 695,525
+texte « Acid 303 » @ 640,602
+texte « Vaciar » @ 847,624
+icône (poubelle) @ 957,624
+texte « Color » @ 586,648
+texte « Un ajuste rápido de la pista (caja de efectos). » @ 879,732
+bouton (curseurs) «  Ver el ajuste » @ 688,831
+bouton « Bucle » [coupé] @ 612,902
+bouton « Por parte » [coupé] @ 771,902
+bouton (boussole) « Guía  · Añade una melodía 31 % » ⌃ [état « plegado »] @ 517,953
+bouton ■ « la canción » @ 574,1026
+icône ↶ « Deshacer » @ 244,1026
+icône ↷ « Rehacer » [désactivé] @ 406,1026
+texte « 120 Tempo » @ 744,1026
+icône (trois points reliés) « Compartir » @ 910,1026
+icône (dossier ouvert) « Canciones » @ 64,1026
+onglet (ligne brisée et points) « Estructura » @ 99,1123
+onglet (touches de piano) « Sonidos » @ 309,1123
+onglet (curseurs) « Mix » [sélectionné] @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Más » @ 936,1123
+texte « Toma terminada: la canción está escrita (↶ para deshacerlo). » @ 452,806
+texte « Entendido » @ 917,863
+texte « ●  REC » @ 803,1213
+texte « ✎  Anotar » @ 901,1213
+texte « ⋯ » @ 987,1213
+texte « Modo comentarios » @ 383,1213

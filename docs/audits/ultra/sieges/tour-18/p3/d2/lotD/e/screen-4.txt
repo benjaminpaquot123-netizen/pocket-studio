@@ -1,0 +1,20 @@
+Écran 4 (616x1371)
+icône ← @ 54,48
+texte « Nuovo brano » @ 344,48
+image ♪ @ 0,0
+texte « Stile del brano vuoto: Senza stile ▾ » [coupé] @ 222,127
+bouton « Altri modi per iniziare Tutti gli stili · Ritmo di partenza · Demo · Remix · Importa un brano » ⌃ @ 308,222
+titre « PARTI DA UNO STILE » @ 141,303
+texte « Un tocco, un brano completo da 2 a 6 minuti secondo lo stile, pronto da ascoltare. » @ 308,357
+bouton (éclair) « Techno 10 stili » ⌄ [état « chiuso »] @ 308,441
+bouton (disque) « House 9 stili » ⌄ [état « chiuso »] @ 308,537
+bouton (enceinte) « Bass music 7 stili » ⌄ [état « chiuso »] @ 308,633
+bouton (micro) « Hip-hop 7 stili » ⌄ [état « chiuso »] @ 308,729
+bouton ♪ « Altri 4 stili » ⌄ [état « chiuso »] @ 308,825
+bouton (barres de son) « Ritmo di partenza Un ritmo e una linea acid pronti a girare. » → @ 308,928
+titre « ASCOLTA UNA DEMO » @ 142,1020
+bouton « Acid house 126 BPM, due blocchi e un brano: batteria 4/4 e linea acid che sale. » → @ 308,1101
+bouton ▶ @ 69,1101
+bouton « Funk in Sol minore 111 BPM, groove funky, accordi di synth e un Acid 303 morbido. » → [coupé] @ 308,1216
+bouton ▶ @ 69,1225
+bouton « ↓ Più in basso » @ 474,1305

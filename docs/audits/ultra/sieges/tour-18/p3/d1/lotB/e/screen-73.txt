@@ -1,0 +1,47 @@
+Écran 73 (588x1278)
+icône (dossier ouvert) ✓ « Afro House 2 Gespeichert » @ 144,42
+texte « Pro » @ 315,42
+bouton « C » ▾ @ 390,42
+icône ● @ 465,42
+bouton ■ « dieser Teil » @ 540,42
+bouton « 122  BPM » @ 73,114
+icône (flèches en boucle) « Drop im Loop Takt 3/8 » ▾ @ 253,114
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 440,114
+bouton « ? » @ 543,114
+bouton « Bass Pluck-Bass » [coupé] @ 79,186
+bouton « Pad Warmes » @ 208,186
+bouton « Lead Glocke » ⋮ @ 355,186
+icône ♪ « Sound » @ 503,186
+image ← @ 10,187
+image → @ 577,187
+image (flèches en boucle) @ 30,249
+texte « Teil: C · Drop » @ 115,249
+texte « Er läuft im Loop, während du ihn bearbeitest. ⟳ Loop oben bringt den Song zurück. » @ 294,291
+bouton « Tastatur » @ 85,378
+bouton « Noten » [sélectionné] @ 216,378
+icône (poubelle et traits) «  Leeren » @ 500,378
+texte « Sound der Spur einstellen ↓ » [coupé] @ 181,445
+bouton (boussole) « Guide  · Ordne die Teile an 32 % » ⌄ [état « offen »] @ 294,492
+texte « EINSTIEG » @ 294,570
+texte « Ordne die Teile an » @ 185,615
+texte « Lang auf einen Teil drücken: Füg einen Fill, einen Break oder einen Build-up hinzu. » @ 294,678
+texte « → » @ 61,744
+texte « Du bist dran: Tippe auf „Teile ansehen“ und halte dann den Finger auf einem Teil, um ein Fill, einen Break oder einen Build-up hinzuzufügen. » @ 313,795
+bouton « ↗ Teile ansehen » @ 294,915
+texte « ↓ Weiter unten » @ 146,996
+texte « ↓ Zur Auswahl » @ 441,996
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » @ 147,1062
+icône ↷ « Wiederholen » [désactivé] @ 246,1062
+bouton ▶ « der Song » @ 342,1062
+texte « 122 Tempo » @ 438,1062
+icône (trois points reliés) « Teilen » @ 534,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

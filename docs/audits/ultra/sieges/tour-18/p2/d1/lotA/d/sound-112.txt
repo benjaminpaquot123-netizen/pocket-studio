@@ -1,0 +1,2 @@
+Son : rien ne joue.
+Le pad live 1 reçoit « Batterie · Coup 2 » (0 mesure) : il jouera quand tu le lanceras (Live › Pads).

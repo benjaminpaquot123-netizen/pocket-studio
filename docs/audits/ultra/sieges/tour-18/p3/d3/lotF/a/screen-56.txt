@@ -1,0 +1,5 @@
+Écran 56 (1920x1200)
+texte « Opname annuleren? » @ 766,519
+texte « Het nummer dat de take schreef en zijn spoor “Live-pads” worden gewist. » @ 960,582
+texte « Houden » @ 1142,669
+texte « Wissen » @ 1270,669

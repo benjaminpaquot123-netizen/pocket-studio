@@ -1,0 +1,29 @@
+Écran 54 (588x1278)
+texte « हिट 9 » @ 258,159
+icône ✕ @ 534,159
+bouton « ज़ोरदार » [sélectionné] @ 193,237
+bouton « मीडियम » @ 332,237
+bouton « सॉफ़्ट » @ 462,237
+texte « वेलोसिटी » @ 67,237
+texte « हिट 9 का खिसकाव » @ 252,299
+texte « +0 ms » @ 528,300
+curseur [état « +0 ms », à 50 %, poignée @ 294,362] @ 294,362
+texte « रोल » @ 39,440
+bouton « ×1 » [sélectionné] @ 112,440
+bouton « ×2 » @ 202,440
+bouton « ×3 » @ 294,440
+bouton « ×4 » @ 388,440
+bouton « ×6 » @ 481,440
+bouton « ×8 » @ 61,512
+texte « ट्रिपलेट » @ 56,574
+bouton « 2 खानों में 3 » @ 109,637
+bouton « बीट पर 6 » @ 281,637
+bouton « ↗ ऊपर जाता » [désactivé] @ 115,715
+bouton « बराबर » [désactivé, sélectionné] @ 275,715
+bouton « ↘ नीचे जाता » [désactivé] @ 432,715
+texte « पूरी बीट ×2 पर (1/32 बर्स्ट) » @ 187,793
+texte « बजने का चांस » @ 94,871
+bouton « 100% » [sélectionné] @ 245,871
+bouton « 75% » @ 369,871
+bouton « 50% » @ 487,871
+bouton « 25% » @ 74,943

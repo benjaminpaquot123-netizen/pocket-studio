@@ -1,0 +1,37 @@
+Écran 121 (1200x540)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 292,42
+bouton « Simple » @ 626,42
+bouton « D · Drop » ▾ @ 748,42
+icône ↶ @ 855,42
+icône ● @ 927,42
+bouton ▶ « this part » @ 999,42
+bouton ■ « the song » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 122  Tempo » @ 83,114
+icône « Drop bar 27/96 » ▾ @ 241,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « My song » @ 60,180
+onglet (quatre carrés) « Rhythm » [sélectionné] @ 60,240
+onglet « Keyboard » (touches de piano) [coupé] @ 60,274
+texte « Part: D · Drop » @ 208,165
+texte « The song is playing: tap the grid and this part stays under your fingers, looping. » @ 499,193
+image ▾ @ 0,0
+bouton « Studio kick FX » [coupé] @ 198,258
+bouton « Kick 2 » [coupé] @ 328,258
+bouton « Snare » [coupé] @ 459,258
+bouton « Snare 2 » [coupé] @ 590,258
+texte « ◀ » [désactivé, coupé] @ 815,273
+bouton « 1 » [coupé, sélectionné] @ 896,276
+bouton « 2 » [coupé] @ 977,276
+texte « ▶ » [coupé] @ 1058,273
+texte « Bar » [coupé] @ 710,281
+bouton « ? » [coupé] @ 748,277
+texte « Arrange your parts Chapter 11/15 · Done · Easy » @ 516,333
+icône (liste) « Chapters » @ 1059,333
+icône ⌃ @ 1143,333
+icône (coupe) « Well done, chapter finished! » @ 501,432
+icône « Next chapter » → @ 1080,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

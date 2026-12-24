@@ -1,0 +1,37 @@
+Écran 91 (588x1278)
+icône (dossier ouvert) ✓ « Techno industrielle » @ 172,42
+bouton « Pro » @ 378,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 136 BPM » @ 61,144
+texte « Drop 4 mes. 151/176 » @ 264,144
+bouton (flèches en boucle) [état « désactivé »] @ 462,144
+bouton « ? » @ 543,144
+onglet « Ligne du temps » @ 124,246
+onglet « Parties » [sélectionné] @ 277,246
+bouton « Accords du morceau E · Intro 2, F · Intro 3, G · Intro 4, A · Intro, M · Fin Sol m  Sol m  Sol m  Sol m  Sol m  Sol m  Sol m  Sol m B · Groove, C · Drop, J · Drop 2, K · Drop 3, D · Break, L · Drop 4 Sol m  Sol m  Sol m  La♭  Sol m  Sol m  Sol m  La♭ H · Montée, I · Montée 2 Sol m  Sol m  Sol m  La♭ Touche pour changer les accords de tout le morceau. » [coupé] @ 294,375
+texte « A · Intro 32 mes.  ·  Voir les bouts (5) » @ 258,583
+icône ▶ @ 78,583
+icône ⌄ @ 438,583
+icône ⋮ @ 510,583
+texte « B · Groove 24 mes.  ·  Voir les bouts (5) » @ 258,789
+icône ▶ @ 78,789
+icône ⌄ @ 438,789
+icône ⋮ @ 510,789
+texte « H · Montée 8 mes.  ·  Voir les bouts (2) » [coupé] @ 258,912
+bouton (boussole) « Guide  · Enregistre une mélodie 49 % » ⌃ [état « replié »] @ 294,963
+bouton ■ « le morceau » @ 370,1049
+texte « 136 Tempo » @ 460,1048
+icône ↶ « Annuler » @ 217,1049
+icône ↷ « Rétablir » [désactivé] @ 291,1049
+icône (trois points reliés) « Partager » @ 545,1049
+icône (dossier ouvert) « Morceaux » @ 90,1048
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

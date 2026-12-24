@@ -1,0 +1,30 @@
+Écran 70 (588x1278)
+dessin @ 294,36
+texte « Pad A5 : Stabs 1 » @ 150,93
+texte « Quand je touche le pad » @ 142,154
+bouton « ? » @ 281,153
+bouton « Coup : il joue une fois » @ 159,229
+bouton « Boucle : un toucher lance, un autre arrête » [sélectionné] @ 259,313
+bouton « Tenir : il joue tant que j'appuie » @ 203,397
+texte « Un seul à la fois » @ 105,473
+bouton « ? » @ 208,472
+texte « Les pads d'un même groupe se coupent entre eux (charley ouvert et fermé). » @ 294,542
+bouton « Aucun » [sélectionné] @ 82,626
+bouton « Groupe 1 » @ 221,626
+bouton « Groupe 2 » @ 374,626
+bouton « Groupe 3 » @ 95,710
+bouton « Groupe 4 » @ 251,710
+texte « Longueur de la boucle » @ 138,779
+bouton « 1 temps » [sélectionné] @ 87,848
+bouton « 2 temps » @ 228,848
+bouton « 1 mes. » @ 363,848
+bouton « 2 mes. » @ 491,848
+bouton « 4 mes. » @ 83,932
+bouton « 8 mes. » @ 214,932
+texte « Volume » @ 63,1001
+curseur [état « 100 % », à 50 %, poignée @ 294,1070] @ 294,1070
+bouton « − » @ 312,1160
+bouton « + » @ 520,1160
+texte « Hauteur » @ 140,1160
+texte « normale » @ 416,1160
+bouton « À l'envers » @ 100,1250

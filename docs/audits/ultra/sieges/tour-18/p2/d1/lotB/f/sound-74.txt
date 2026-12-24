@@ -1,0 +1,2 @@
+Son : rien ne joue.
+Le pad live 3 reçoit « Voix · Bout 1 » (0 mesure) : il jouera quand tu le lanceras (Live › Pads).

@@ -1,0 +1,44 @@
+Écran 62 (900x1509)
+texte « قطّع الأغنية » @ 708,53
+bouton « ? » @ 564,53
+icône ← @ 858,82
+bouton ▶ @ 60,82
+texte « Ma chanson préférée · 0:40 » @ 565,126
+bouton « الغناء » [sélectionné] @ 812,199
+bouton « الطبول » @ 649,199
+bouton « باص » @ 490,199
+bouton « الباقي » @ 340,199
+titre « المازورات 2 إلى 6 » @ 735,353
+texte « قرّب بإصبعين للتكبير » @ 164,353
+dessin « القطعة 2 » @ 784,435
+dessin « القطعة 1 » @ 309,435
+bouton ✂ « اقطع هنا » [coupé] @ 769,665
+bouton |‹ « البداية » [coupé] @ 573,665
+bouton ›| « النهاية » [coupé] @ 413,665
+bouton (poubelle) « حذف » [coupé] @ 253,665
+bouton (flèches en rond) « تكرار » [coupé] @ 93,665
+bouton « ↓ 6 أخرى » @ 139,573
+bouton ✂ ▾ « الجُمل » @ 525,757
+bouton « ? » @ 129,797
+icône ↶ [désactivé] @ 54,798
+bouton (aimant) ▾ « على النبضة » @ 525,838
+texte « حدّد قطعًا لوضعها على باد أو مسار. » @ 450,941
+bouton (quatre carrés) « على باد » [désactivé] @ 730,1044
+bouton (bandes empilées) « في الأغنية » [désactivé] @ 450,1044
+bouton (bandes) « إلى المباشر » [désactivé] @ 170,1044
+bouton (boussole) « المرشد  · ضع إيقاعًا 5 % » ⌃ [état « مطويّ »] @ 450,1171
+icône (dossier ouvert) « الأغاني » @ 847,1266
+icône ↶ « تراجع » @ 698,1266
+icône ↷ « إعادة » [désactivé] @ 559,1266
+bouton ▶ « الأغنية » @ 415,1267
+texte « 120 السرعة » @ 263,1266
+icône (trois points reliés) « مشاركة » @ 110,1266
+onglet (ligne brisée et points) « البنية » @ 814,1387
+onglet (touches de piano) « الأصوات » [sélectionné] @ 631,1387
+onglet (curseurs) « المكس » @ 449,1387
+onglet (neuf points) « المباشر » @ 267,1387
+onglet ⋮ « المزيد » @ 85,1387
+texte « وضع الملاحظات » @ 591,1479
+texte « ●  REC » @ 238,1479
+texte « ✎  دوّن » @ 133,1479
+texte « ⋯ » @ 48,1479

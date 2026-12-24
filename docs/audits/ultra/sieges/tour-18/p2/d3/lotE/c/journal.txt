@@ -1,0 +1,131 @@
+#0 SIEGE lang=zh-CN device=phone411 font=200 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=11.3 simule_s=2.4 jvm_s=21.2 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 6cf5adc46f | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 308 726
+#1 DOIGT launch_new « 新歌曲 »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE f57b66fdcb | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 444 1305
+#2 DOIGT scroll_hint « ↓ 还有 4 个 »
+#3 ROUTE dialogue:new_project | MODE pro | EMPREINTE 269c89714a | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 308 1267
+#3 DOIGT start_others « 其他开始方式 »
+#4 ROUTE dialogue:new_project | MODE pro | EMPREINTE 57c430467c | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 449 1305
+#4 DOIGT scroll_hint « ↓ 还有 1 个 »
+#5 ROUTE dialogue:new_project | MODE pro | EMPREINTE 301235f77c | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 308 557
+#5 DOIGT quick_family_Techno « Techno »
+#6 ROUTE dialogue:new_project | MODE pro | EMPREINTE 0d74c4ecf8 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CUT « Techno » a word split over two lines
+#6 LAYOUT CUT « 底特律 techno » a word split over two lines
+#6 LAYOUT CONTRAST « 132 BPM · 5 分 20 秒 » 2.91:1 (needs 4.5:1, 13 sp)
+#6 LAYOUT CONTRAST «  创建歌曲 » 3.63:1 (needs 4.5:1, 14 sp)
+#6 LAYOUT CONTRAST « 126 BPM · 5 分 40 秒 » 2.91:1 (needs 4.5:1, 13 sp)
+#6 > touche 448 1305
+#6 DOIGT scroll_hint « ↓ 下面还有 »
+#7 ROUTE dialogue:new_project | MODE pro | EMPREINTE 9671523160 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CUT « Acid techno » a word split over two lines
+#7 LAYOUT CONTRAST « 创建前先调整 » 1.24:1 (needs 4.5:1, 14 sp)
+#7 LAYOUT CONTRAST « 138 BPM · 5 分 10 秒 » 2.91:1 (needs 4.5:1, 13 sp)
+#7 > touche 448 1305
+#7 DOIGT scroll_hint « ↓ 下面还有 »
+#8 ROUTE dialogue:new_project | MODE pro | EMPREINTE 0540aac61a | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CUT « 工业 techno » a word split over two lines
+#8 LAYOUT CONTRAST « Acid techno：一条吱吱叫、扭曲的线条（Roland 著名的 TB-303）在重击的 909 底鼓上循环。 » 2.38:1 (needs 4.5:1, 13 sp)
+#8 LAYOUT CONTRAST « 150 BPM · 6 分钟 » 2.91:1 (needs 4.5:1, 13 sp)
+#8 LAYOUT CONTRAST « 136 BPM · 5 分 10 秒 » 2.91:1 (needs 4.5:1, 13 sp)
+#8 > touche 448 1305
+#8 DOIGT scroll_hint « ↓ 下面还有 »
+#9 ROUTE dialogue:new_project | MODE pro | EMPREINTE 1beb9b9521 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CUT « 复古 techno » a word split over two lines
+#9 LAYOUT CUT « Acidcore » a word split over two lines
+#9 LAYOUT CONTRAST « 128 BPM · 5 分 30 秒 » 2.91:1 (needs 4.5:1, 13 sp)
+#9 LAYOUT CONTRAST « 185 BPM · 4 分 40 秒 » 2.91:1 (needs 4.5:1, 13 sp)
+#9 > touche 448 1305
+#9 DOIGT scroll_hint « ↓ 下面还有 »
+#10 ROUTE dialogue:new_project | MODE pro | EMPREINTE 3c5cd23174 | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CUT « Trance » a word split over two lines
+#10 LAYOUT CUT « Minimal » a word split over two lines
+#10 LAYOUT CONTRAST « 185 BPM · 4 分 40 秒 » 1.39:1 (needs 4.5:1, 13 sp)
+#10 > touche 448 1305
+#10 DOIGT scroll_hint « ↓ 下面还有 »
+#11 ROUTE dialogue:new_project | MODE pro | EMPREINTE 8a73b7c6a9 | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT CONTRAST « 175 BPM · 5 分钟 » 2.91:1 (needs 4.5:1, 13 sp)
+#11 > touche 308 770
+#11 DOIGT quick_style_gabber « Gabber »
+#12 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 652c1941c2 | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 308 1070
+#12 DOIGT mode_card_pro « 专业 »
+#13 ROUTE dialogue:? | MODE pro | EMPREINTE 4b6ad25260 | project=p-b2d80074 no tuto
+#13 SON Son : le morceau joue (partie « B »).
+#13 LAYOUT TARGET « 鼓 的声音 静音 鼓 开 » 40 x 16 dp (touch 48 x 48)
+#13 LAYOUT TARGET « 独奏音轨 鼓 关 » 40 x 16 dp (touch 48 x 48)
+#13 LAYOUT TARGET « Stab 的声音 静音 Stab 开 » 40 x 17 dp (touch 48 x 48)
+#13 LAYOUT TARGET « 独奏音轨 Stab 关 » 40 x 17 dp (touch 48 x 48)
+#13 LAYOUT TARGET « Lead 的声音 静音 Lead 开 » 40 x 17 dp (touch 48 x 48)
+#13 LAYOUT TARGET « 独奏音轨 Lead 关 » 40 x 17 dp (touch 48 x 48)
+#13 > attends 2
+#14 ROUTE tab_Structure | MODE pro | EMPREINTE 338982df91 | project=p-b2d80074 no tuto
+#14 SON Son : le morceau joue (partie « B »).
+#14 LAYOUT CUT « ? » drawn past its parent's edge (down, 32 dp shown of 42)
+#14 LAYOUT CONTRAST « 第 1 章 · 音色和 PATTERN » 4.24:1 (needs 4.5:1, 12 sp)
+#14 LAYOUT TARGET « 显示整首歌 » 40 x 1 dp (touch 48 x 48)
+#14 > touche 488 42
+#14 DOIGT top_record
+#15 ROUTE dialogue:record_choice | MODE pro | EMPREINTE df4d71700d | project=p-b2d80074 no tuto
+#15 SON Son : le morceau joue (partie « B »).
+#15 > touche 308 539
+#15 DOIGT record_choice_mic «   麦克风：你的声音、吉他、乐器 »
+#16 ROUTE tab_Sons | MODE pro | EMPREINTE 4af6cbe21b | project=p-b2d80074 no tuto
+#16 SON Son : le morceau joue (partie « B »).
+#16 > attends 6
+#17 ROUTE tab_Sons | MODE pro | EMPREINTE 83fa229aa2 | project=p-b2d80074 no tuto
+#17 SON Son : le morceau joue (partie « F »).
+#17 > touche 488 42
+#17 DOIGT top_record
+#18 ROUTE tab_Sons | MODE pro | EMPREINTE 3e326ba018 | project=p-b2d80074 no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT CUT «  · 底鼓：音色、Pattern、在哪里播放 » ellipsized (« … »)
+#18 > glisse 308 950 308 600
+#18 DOIGT rien (texte « 倒数后歌曲开始播放；你的录音会放在歌曲中对应的位置，只播放一次。 »)
+#19 ROUTE tab_Sons | MODE pro | EMPREINTE 6163ad107f | project=p-b2d80074 no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT CONTRAST « ? » 4.38:1 (needs 4.5:1, 12 sp)
+#19 > glisse 308 950 308 600
+#19 DOIGT rien
+#20 ROUTE tab_Sons | MODE pro | EMPREINTE e18403ccc4 | project=p-b2d80074 no tuto
+#20 SON Son : rien ne joue.
+#20 > glisse 308 950 308 600
+#20 DOIGT rien
+#21 ROUTE tab_Sons | MODE pro | EMPREINTE e18403ccc4 | project=p-b2d80074 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 161 823
+#21 DOIGT rien (texte « 录音 1 · 8.9 秒 »)
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE e18403ccc4 | project=p-b2d80074 no tuto
+#22 SON Son : rien ne joue.
+#22 RIEN NE CHANGE (3 écrans identiques)
+#22 > touche 308 900
+#22 DOIGT rien
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE e18403ccc4 | project=p-b2d80074 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 538 595
+#23 DOIGT rien
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE e18403ccc4 | project=p-b2d80074 no tuto
+#24 SON Son : rien ne joue.
+#24 RIEN NE CHANGE (5 écrans identiques)
+#24 BENCH-FLAG where=seat.rien-ne-change want="un écran qui change" saw="5 écrans identiques" waited=112113 screen=tab_Sons
+#24 BENCH-VERDICT fail where=seat.rien-ne-change why="rien ne change (5 écrans identiques)"
+#24 FIN : rien ne change (5 écrans identiques)

@@ -1,0 +1,70 @@
+Écran 29 (540x1170)
+icône ← @ 42,42
+bouton ▶ @ 205,42
+texte « 120 Tempo » @ 301,42
+texte « ■ Arrêté » @ 402,42
+texte « REC » @ 492,42
+titre « Briques » @ 123,42
+bouton « ? » @ 495,114
+texte « Touche ● pour enregistrer ta prise. » @ 270,192
+bouton « Lancer à 1 mesure » @ 123,282
+bouton « ? » @ 256,282
+icône − @ 128,357
+icône + @ 216,357
+texte « Cases » @ 59,357
+texte « 8 » @ 172,357
+texte « Batterie » @ 147,421
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 147,457
+texte « Acid 303 » @ 256,421
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 256,457
+texte « Synthé » @ 365,421
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 365,457
+texte « Voix · Phrase 1 » @ 474,421
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 474,457
+bouton « ? » @ 51,441
+bouton « A » @ 51,519
+dessin @ 147,519
+dessin « Acid 303 · A · vide » @ 256,519
+dessin @ 365,519
+dessin « Voix · Phrase 1 · A · prêt » @ 474,519
+bouton « B » @ 51,585
+dessin @ 147,585
+dessin « Acid 303 · B · vide » @ 256,585
+dessin @ 365,585
+dessin « Voix · Phrase 1 · B · vide » @ 474,585
+bouton « C » @ 51,651
+dessin @ 147,651
+dessin « Acid 303 · C · vide » @ 256,651
+dessin @ 365,651
+dessin « Voix · Phrase 1 · C · vide » @ 474,651
+bouton « D » @ 51,717
+dessin @ 147,717
+dessin « Acid 303 · D · vide » @ 256,717
+dessin @ 365,717
+dessin « Voix · Phrase 1 · D · vide » @ 474,717
+bouton « E » [coupé] @ 51,777
+dessin [coupé] @ 147,777
+dessin « Acid 303 · E · vide » [coupé] @ 256,777
+dessin [coupé] @ 365,777
+dessin « Voix · Phrase 1 · E · vide » [coupé] @ 474,777
+bouton « ■ Tout » @ 51,840
+bouton « ■ » @ 147,840
+bouton « ■ » @ 256,840
+bouton « ■ » @ 365,840
+bouton « ■ » @ 474,840
+icône (quatre carrés) « Briques » [sélectionné] @ 56,936
+icône (neuf points) « Pads » @ 126,936
+icône (étincelles) « Effets » @ 197,936
+icône ♪ « Notes » @ 268,936
+icône (barres de son) « Acid 303 » @ 339,936
+icône (quatre coins) @ 411,936
+icône ⌃ @ 483,936
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

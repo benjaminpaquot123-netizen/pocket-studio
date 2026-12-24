@@ -1,0 +1,31 @@
+Écran 71 (1035x1243)
+texte « File-ku » @ 193,252
+texte « Suara ada di Musik › BenStudio, video di Film › BenStudio, file .zip di Dokumen › BenStudio, di perangkat ini. Yang terbaru lebih dulu. » @ 517,327
+icône ▶ @ 745,408
+texte « Bagikan » @ 841,408
+texte « Beat-pertamaku-loop-20261224-052309.wav » @ 362,394
+texte « versi terbaru · 24 Des 2026 05.23 · 4,9 MB » @ 326,422
+texte « Beat-pertamaku-05-echo-20261224-052210.wav » @ 380,478
+icône ▶ @ 745,492
+texte « Bagikan » @ 841,492
+texte « 24 Des 2026 05.22 · 6,5 MB » @ 260,506
+texte « Beat-pertamaku-01-drum-20261224-052201.wav » @ 380,562
+icône ▶ @ 745,576
+texte « Bagikan » @ 841,576
+texte « versi terbaru · 24 Des 2026 05.22 · 6,5 MB » @ 326,590
+icône ▶ @ 745,660
+texte « Bagikan » @ 841,660
+texte « Beat-pertamaku-02-acid-303-20261224-052203.wav » @ 403,646
+texte « versi terbaru · 24 Des 2026 05.22 · 6,5 MB » @ 326,674
+texte « Beat-pertamaku-03-synth-20261224-052205.wav » @ 384,730
+icône ▶ @ 745,744
+texte « Bagikan » @ 841,744
+texte « versi terbaru · 24 Des 2026 05.22 · 6,5 MB » @ 326,758
+texte « Beat-pertamaku-04-reverb-20261224-052207.wav » @ 389,814
+icône ▶ @ 745,828
+texte « Bagikan » @ 841,828
+texte « 24 Des 2026 05.22 · 6,5 MB » @ 260,842
+icône ▶ [coupé] @ 745,891
+texte « Bagikan » [coupé] @ 841,891
+texte « Beat-pertamaku-01-drum-20261224-052145.wav » [coupé] @ 379,894
+texte « Tutup » @ 852,978

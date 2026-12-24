@@ -1,0 +1,64 @@
+Écran 37 (1920x1200)
+icône (dossier ouvert) ✓ « मेरी पहली बीट सेव हो गया » @ 702,42
+texte « प्रो » @ 1431,42
+icône ↶ @ 1503,42
+icône ↷ [désactivé] @ 1575,42
+icône ● @ 1647,42
+bouton ▶ « यह पार्ट » @ 1719,42
+bouton ▶ « गाना » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,126
+icône « मुखड़ा बार 5/12 » ▾ @ 218,126
+bouton (flèches en boucle) « लूप » [état « ऑफ़ »] @ 1783,126
+bouton « ? » @ 1875,126
+onglet (ligne brisée et points) « स्ट्रक्चर » [sélectionné] @ 60,217
+onglet (touches de piano) « साउंड्स » @ 60,304
+onglet (curseurs) « मिक्स » @ 60,391
+onglet (neuf points) « Live » @ 60,478
+onglet ⋮ « और » @ 60,565
+onglet « टाइमलाइन » [sélectionné] @ 197,207
+onglet « पार्ट्स » @ 307,207
+bouton » « फ़ॉलो » @ 420,207
+bouton (flèches en boucle) « लूप » @ 530,207
+icône ⇕ @ 620,207
+icône (loupe +) @ 1596,207
+icône (loupe −) @ 1668,207
+icône (flèches vers les coins) [sélectionné] @ 1740,207
+icône (? dans un rond) @ 1812,207
+icône (quatre coins) @ 1884,207
+texte « पार्ट्स » @ 158,269
+texte « बार » @ 150,309
+dessin @ 1161,286
+texte « ड्रम्स » @ 202,373
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 294,373
+bouton (casque) [état « ऑफ़ »] @ 363,373
+texte « Acid 303 » @ 202,465
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 294,465
+bouton (casque) [état « ऑफ़ »] @ 363,465
+texte « सिंथ » @ 202,557
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 294,557
+bouton (casque) [état « ऑफ़ »] @ 363,557
+texte « ▾ Ma chanson préférée गाना · 4 ट्रैक » @ 202,649
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 294,649
+bouton (casque) [état « ऑफ़ »] @ 363,649
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 294,741
+bouton (casque) [état « ऑफ़ »] @ 363,741
+texte « वोकल्स » @ 209,741
+bouton (haut-parleur barré) [état « ऑफ़ »] @ 294,833
+bouton (casque) [état « ऑफ़ »] @ 363,833
+texte « ड्रम्स » @ 209,833
+texte « बेस » @ 209,925
+bouton (haut-parleur barré) [état « ऑफ़ »] @ 294,925
+bouton (casque) [état « ऑफ़ »] @ 363,925
+texte « बाकी » @ 209,1017
+bouton (haut-parleur barré) [état « ऑफ़ »] @ 294,1017
+bouton (casque) [état « ऑफ़ »] @ 363,1017
+dessin « टाइमलाइन: 2 पार्ट, 8 ट्रैक्स » @ 1161,696
+bouton (boussole) « गाइड  · एक मेलोडी जोड़ो 27 % » ⌃ [état « समेटा हुआ »] @ 960,1104
+bouton ✓ @ 489,42
+texte « पूर्ववत करो » @ 890,42
+texte « “Ma chanson préférée” अब “B · मुखड़ा” में नहीं बजता। » @ 448,42
+texte « ●  REC » @ 1692,1170
+texte « ✎  नोट करो » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « प्रतिक्रिया मोड » @ 828,1170

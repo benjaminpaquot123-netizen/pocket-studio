@@ -1,0 +1,2 @@
+route=dialogue:guide
+nouvelle=0

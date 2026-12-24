@@ -1,0 +1,27 @@
+Écran 23 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 4 sur 13 · Afro house » @ 185,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+texte « En Afro house : les congas en « un-deux-trois, un-deux-trois, un-deux » : c'est ce qui fait chalouper. » [coupé] @ 294,205
+texte « 1 » @ 72,265
+texte « 2 » @ 133,265
+texte « 3 » @ 195,265
+texte « 4 » @ 257,265
+texte « 1 » @ 330,265
+texte « 2 » @ 391,265
+texte « 3 » @ 453,265
+texte « 4 » @ 515,265
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 294,329
+texte « Joue dans toutes les parties » @ 236,397
+titre « CHOISIS LE SON » @ 124,520
+bouton ▶ «   Avec le rythme » @ 382,520
+champ (loupe) « Chercher un son (caisse, conga…) » contenu «  » @ 294,638
+bouton (neuf points) « Sons intégrés 8 sons » › @ 294,773
+bouton ★ « Pour ce style 20 sons » › @ 294,891
+bouton (disque) « House 20 sons » › @ 294,1009
+texte « Touche ☆ sur un son pour le retrouver dans « Favoris ». » @ 294,1110
+texte « Touche un son pour l'écouter et le choisir ; « Avec le rythme » le fait entendre avec les lignes déjà choisies. » [coupé] @ 294,1170
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

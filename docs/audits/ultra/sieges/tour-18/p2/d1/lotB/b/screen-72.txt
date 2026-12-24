@@ -1,0 +1,16 @@
+Écran 72 (540x1170)
+texte « Le parole della musica » @ 275,30
+icône ← @ 42,48
+texte « Tocca ▶ per sentire ogni parola. » @ 271,72
+champ (loupe) « Cerca una parola (reverb, drop…) » contenu «  » @ 270,169
+texte « Scala » @ 82,304
+bouton ▶ @ 459,320
+texte « Le note che stanno bene insieme in un brano, dalla più grave alla più acuta. Ascolta: una scala suonata nota per nota, salendo. » @ 222,435
+texte « Nota tonica » @ 125,621
+bouton ■ @ 459,637
+texte « La nota “casa” della scala: una melodia che finisce lì suona conclusa. Ascolta: la prima frase resta in sospeso, la seconda torna a casa. » @ 222,773
+texte « In sospeso » @ 123,926
+texte « A casa » @ 273,926
+texte « Tempo (BPM) » @ 140,1033
+bouton ▶ @ 459,1049
+texte « La velocità del brano, in battiti al minuto. Lo stesso ritmo a 90, poi a 140. » [coupé] @ 222,1116

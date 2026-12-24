@@ -1,0 +1,17 @@
+Écran 170 (588x1278)
+icône ← @ 60,48
+texte « Öğreniyorum » @ 219,48
+texte « Yalnızca o ailenin stillerini görmek için bir aileye dokun. » @ 294,140
+bouton « Tümü » @ 87,227
+bouton « Techno » @ 237,227
+bouton « House » @ 392,227
+bouton « Bass music » @ 125,299
+bouton « Hip-hop » [sélectionné] @ 318,299
+bouton « Diğer » @ 471,299
+bouton « Trap 140 BPM » → @ 294,406
+bouton « Drill 142 BPM » → @ 294,539
+bouton « Phonk 130 BPM » → @ 294,672
+bouton « Boom bap 92 BPM » → @ 294,805
+bouton « Grime 140 BPM » → @ 294,938
+bouton « Jersey club 140 BPM » → @ 294,1071
+bouton « Lo-fi hip-hop 84 BPM » → @ 294,1204

@@ -1,0 +1,54 @@
+Écran 100 (540x1170)
+icône (dossier ouvert) ✓ @ 149,42
+bouton « プロ » @ 330,42
+icône ● @ 407,42
+bouton ▶ « このパート » @ 487,42
+texte « サビ 2 29/100 » @ 202,144
+bouton « 116 BPM » @ 61,144
+bouton (flèches en boucle) [état « オフ »] @ 414,144
+bouton « ? » @ 495,144
+image (courbe) @ 0,0
+texte « 100% » [coupé] @ 81,213
+texte « 50% » @ 81,284
+texte « 0% » @ 87,369
+texte « 小節 » @ 81,444
+texte « 1 » @ 137,444
+texte « 9 » @ 201,444
+texte « 17 » @ 268,444
+texte « 25 » @ 332,444
+texte « 33 » @ 392,444
+texte « 41 » @ 448,444
+texte « 49 » [coupé] @ 504,444
+texte « パート » @ 81,501
+texte « A · イントロ » @ 144,501
+texte « B · Aメロ » @ 189,501
+texte « E · プレサビ » @ 233,501
+texte « F · プレサビ 2 » @ 263,501
+texte « C · サビ » @ 281,501
+texte « C · サビ » @ 307,501
+texte « C · サビ » @ 333,501
+texte « G · サビ 2 » @ 363,501
+texte « G · サビ 2 » @ 392,501
+texte « H · ポストサビ » @ 412,501
+texte « B · Aメロ » @ 457,501
+texte « E · プレサビ » @ 493,501
+texte « リード » @ 132,579
+texte « 空にする » @ 316,637
+icône (poubelle) @ 462,637
+texte « カットオフ » @ 124,671
+bouton (boussole) « ガイド  · キック：音、パターン、鳴る場所 31 % » ⌃ [état « 折りたたみ »] @ 270,819
+icône (dossier ouvert) « 曲 » @ 48,904
+bouton ▶ « 曲 » @ 309,905
+texte « 116 テンポ » @ 400,904
+icône ↶ « 元に戻す » @ 139,905
+icône ↷ « やり直す » [désactivé] @ 224,905
+icône (trois points reliés) « シェア » @ 491,905
+onglet (touches de piano) « サウンド » @ 160,1032
+onglet (curseurs) « ミックス » [sélectionné] @ 271,1032
+onglet ⋮ « その他 » @ 491,1032
+onglet (ligne brisée et points) « 構成 » @ 49,1032
+onglet (neuf points) « Live » @ 381,1032
+texte « フィードバックモード » @ 121,1140
+texte « ●  REC » @ 285,1140
+texte « ✎  メモ » @ 398,1140
+texte « ⋯ » @ 492,1140

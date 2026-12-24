@@ -1,0 +1,11 @@
+Écran 88 (1035x1243)
+bouton (étincelles) « Nouveau morceau Un style en une touche, ou « Fais-moi un morceau ». » → @ 518,107
+bouton (dossier ouvert) « Mes projets Ouvrir un autre morceau, le copier ou le renommer. » → @ 518,347
+bouton (quatre vagues) « Remix Séparation des pistes : batterie, basse, voix et le reste. » → @ 518,589
+bouton (grille de pads) « Pad Live NOUVEAU Des pads prêts à jouer, tes sons, des effets live. Ça sonne tout de suite. » → @ 518,859
+bouton ★ ★ ★ → « Défis Écoute un rythme, refais-le sur les pads : gagne des étoiles. » [coupé] @ 518,1053
+bouton « ↓ 4 autres » @ 819,1129
+texte « ●  REC » @ 761,1213
+texte « ✎  Noter » @ 884,1213
+texte « ⋯ » @ 987,1213
+texte « Mode retours » @ 359,1213

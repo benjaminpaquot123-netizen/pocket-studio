@@ -1,0 +1,42 @@
+Écran 72 (616x1371)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 179,42
+bouton « Einfach » @ 403,42
+icône ● @ 493,42
+bouton ▶ « dieser Teil » @ 568,42
+bouton « 120  Tempo » @ 83,114
+icône « A Takt 2/4 » ▾ @ 239,114
+bouton « ? » @ 571,114
+texte « Bereit zum Teilen? » @ 177,183
+bouton « ↓ Weiter unten » @ 490,183
+champ « Name » contenu « Mein Song » @ 308,271
+icône ✕ @ 550,278
+texte « 0:08 » @ 66,358
+texte « 2 Teile » @ 150,363
+texte « Lautstärke: −13,7, wie Streaming-Musik (−14 LUFS, der Pegel von Spotify und YouTube) » @ 206,418
+bouton ■ «  Stoppen » @ 490,426
+texte « Bisher gehört: Die Datei kann eine andere Lautstärke haben. » @ 206,486
+interrupteur « Der Song behält seinen Namen „Mein Projekt 1“. » [non coché] @ 308,567
+bouton « Streaming » @ 240,657
+bouton « Club » @ 374,657
+bouton « Auto (Stil) » @ 508,657
+texte « Ziel-Lautheit » @ 92,657
+bouton « M4A · zum Teilen » [sélectionné] @ 143,756
+bouton « WAV · max. Qualität » @ 394,756
+bouton (trois points reliés) «   Teilen » @ 308,852
+bouton (dossier) « Meine Dateien Finden und teilen: M4A, WAV, Video, .zip » › @ 286,954
+bouton « ? » @ 564,954
+bouton (boussole) « Guide  · Füg einen Bass hinzu 24 % » ⌃ [état « eingeklappt »] @ 308,1083
+icône ↶ « Rückgängig » @ 78,1155
+image ↷ @ 205,1145
+bouton ■ « der Song » @ 323,1155
+texte « 120 Tempo » @ 434,1155
+icône ⋮ « Mehr » @ 546,1155
+onglet (lignes et note) « Mein Song » @ 56,1251
+onglet (quatre carrés) « Rhythmus » @ 181,1251
+onglet (touches de piano) « Tastatur » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Teilen » [sélectionné] @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Notieren » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback-Modus » @ 176,1341

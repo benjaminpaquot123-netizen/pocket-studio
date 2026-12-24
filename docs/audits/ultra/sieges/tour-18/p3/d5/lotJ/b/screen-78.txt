@@ -1,0 +1,16 @@
+Écran 78 (540x1170)
+icône ✕ @ 480,60
+texte « Tuto de A à Z » @ 234,60
+bouton « 6 La basse » (rond coché) [coupé] @ 270,117
+bouton « 7 La mélodie » (rond coché) @ 270,171
+bouton « 8 Ta première partie : le Refrain » (rond coché) @ 270,252
+bouton « 9 Comprendre les parties En cours · il reste l'étape 3 2/8 » @ 270,346
+bouton « 10 Construis tes parties 0/5 » @ 270,441
+bouton « 11 Range tes parties 0/2 » @ 270,522
+bouton « 12 Les transitions 0/3 » @ 270,603
+bouton « 13 Les effets 0/1 » @ 270,684
+bouton « 14 Le mix : les volumes 0/1 » @ 270,765
+bouton « 15 Exporte ton morceau 0/1 » @ 270,846
+bouton « Continuer en Pro (tous les outils) » @ 270,930
+bouton ↺ «  Recommencer le tuto (nouveau morceau vide) » @ 270,1020
+texte « Quitter le tuto (tu pourras le reprendre) » @ 270,1110

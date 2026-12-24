@@ -1,0 +1,59 @@
+Écran 36 (616x1371)
+icône ← «  Mon morceau » @ 111,36
+texte « Remix » @ 252,36
+icône ← @ 54,108
+texte « L'atelier » @ 142,95
+texte « 28 bouts · 1 chanson » @ 189,126
+bouton « Tout » @ 65,192
+bouton « Voix » [sélectionné] @ 169,192
+bouton « Batterie » @ 290,192
+bouton « Basse » @ 419,192
+bouton « Reste » @ 537,192
+champ (loupe) « Chercher un bout par son nom » contenu «  » @ 308,282
+icône ⌃ «  Ma chanson préférée » @ 272,396
+icône (poubelle) @ 538,396
+texte « 28 bouts » @ 124,457
+texte « · » @ 177,457
+texte « 56 Mo » @ 218,457
+bouton ▶ « Voix · Phrase 1 3,0 s · Voix » [coupé] @ 172,513
+icône ⋮ [coupé] @ 266,519
+bouton ▶ « Voix · Bout 1 4,0 s · Voix Morceau · Pad 1 » [coupé] @ 444,513
+icône ⋮ [coupé] @ 538,523
+texte « Annulé : le bout est retiré. » @ 308,570
+texte « Où mettre « Voix · Phrase 2 » ? » @ 170,624
+bouton (quatre carrés) « Sur un pad » @ 112,693
+bouton (lignes et note) « Dans le morceau » @ 308,693
+bouton (neuf points) « Dans le Live » @ 504,693
+texte « Sur quel pad ? » @ 90,762
+bouton « 1 Voix · Bout 1 » @ 87,822
+bouton « 2 » @ 235,822
+bouton « 3 » @ 382,822
+bouton « 4 » @ 529,822
+bouton « 5 » @ 87,903
+bouton « 6 » @ 235,903
+bouton « 7 » @ 382,903
+bouton « 8 » @ 529,903
+bouton « 9 » @ 87,984
+bouton « 10 » @ 235,984
+bouton « 11 » @ 382,984
+bouton « 12 » @ 529,984
+bouton « 13 » @ 87,1065
+bouton « 14 » @ 235,1065
+bouton « 15 » @ 382,1065
+bouton « 16 » @ 529,1065
+bouton « Le premier pad libre » [coupé] @ 308,1114
+icône ↶ « Annuler » @ 57,1155
+icône ↷ « Rétablir » @ 150,1155
+bouton ▶ « le morceau » @ 251,1155
+texte « 120 Tempo » @ 359,1155
+icône ⋮ « Plus » @ 458,1155
+icône (boussole) « Guide 5 % » [état « replié »] @ 555,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

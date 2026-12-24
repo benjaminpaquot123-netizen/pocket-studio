@@ -1,0 +1,31 @@
+Écran 21 (1035x1243)
+texte « Changer le son » @ 210,45
+icône ▶ @ 921,72
+icône ✕ @ 993,72
+texte « Pour le pad 3 (Caisse) » @ 223,105
+texte « 84 » @ 954,204
+titre « NOUVEAUX SONS » @ 479,204
+texte « Nouveaux packs : 31 · mises à jour : 53 (337,9 Mo). » @ 509,275
+bouton « Tout compléter » @ 517,355
+onglet ◎ « Kicks » @ 105,474
+onglet ○ « Caisses claires » [sélectionné] @ 379,474
+onglet (main) « Claps » @ 655,474
+onglet (points en rond) « Charleys fermés » [coupé] @ 885,474
+titre « SONS » @ 121,577
+champ (loupe) contenu « caisse » @ 517,668
+icône ✕ @ 957,669
+bouton ○ « Caisse ✓ Sur le pad maintenant » [sélectionné] @ 517,796
+icône ☆ @ 763,796
+bouton « Poser » @ 890,796
+bouton ○ « Caisse 2 » @ 517,920
+bouton « Poser » @ 890,920
+icône ☆ @ 763,920
+bouton ○ « Rim » @ 517,1036
+icône ☆ @ 763,1036
+bouton « Poser » @ 890,1036
+bouton ○ « Kick » @ 517,1152
+bouton « Poser » @ 890,1152
+icône ☆ @ 763,1152
+bouton ○ « Kick 2 » [coupé] @ 517,1229
+icône ☆ [coupé] @ 763,1240
+bouton « Poser » [coupé] @ 890,1235

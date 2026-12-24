@@ -1,0 +1,12 @@
+Écran 96 (588x1278)
+dessin @ 294,36
+texte « Accords du morceau » @ 282,105
+texte « Tonalité : Sol phrygienne. Les pistes qui suivent changent avec les accords, dans toutes les parties. » @ 294,266
+bouton « Appliquer à tout le morceau » @ 176,461
+bouton « Annuler » @ 452,433
+texte « Tu écoutes les nouveaux accords. « Appliquer » les garde (une étape à annuler), « Annuler » remet ceux d'avant. » @ 294,674
+texte « Progression pour tout le morceau » @ 294,875
+bouton « i–vii–VI–iv  ·  Sol m Fa m Mi♭ Do m » @ 294,982
+bouton « VI–iv–i–vii  ·  Mi♭ Do m Sol m Fa m » @ 294,1063
+bouton « II–vii–i–i  ·  La♭ Fa m Sol m Sol m » [sélectionné] @ 294,1144
+bouton « i–VI–III–vii  ·  Sol m Mi♭ Si♭ Fa m » @ 294,1225

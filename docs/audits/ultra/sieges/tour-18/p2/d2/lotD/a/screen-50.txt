@@ -1,0 +1,43 @@
+Écran 50 (588x1278)
+dessin @ 294,36
+texte « Tegenmelodie » @ 248,108
+texte « Sluiten » @ 509,108
+bouton « 4. Verbreder » [coupé] @ 150,170
+icône ⏻ [coupé] @ 312,173
+icône ⌃ [coupé] @ 384,173
+icône ⌄ [désactivé, coupé] @ 456,173
+icône ✕ [coupé] @ 528,173
+texte « Speelt in: » @ 67,241
+bouton « Alles » [sélectionné] @ 169,241
+bouton « A · Intro » @ 293,241
+bouton « B · Couplet » @ 447,241
+bouton « C · Refrein » [coupé] @ 550,241
+texte « Een effect kan in maar een paar delen spelen: tik op hun letters. » @ 294,310
+bouton + «   Effect toevoegen » @ 294,379
+texte « Ook ingesteld op dit geluid: » @ 165,445
+texte « Gedeelde galm » @ 269,478
+texte « 20% » @ 539,478
+curseur [état « 20% », à 20 %, poignée @ 135,532] @ 294,532
+texte « Gedeelde echo » @ 269,586
+texte « 20% » @ 539,586
+curseur [état « 20% », à 20 %, poignée @ 135,640] @ 294,640
+texte « Kant-en-klare sferen » @ 131,713
+bouton « ? » @ 260,712
+bouton « Voor: Tegenmelodie » [sélectionné] @ 151,782
+bouton ★ « Favorieten » @ 378,782
+bouton « Sfeer » [coupé] @ 521,782
+bouton « Acid » @ 121,866
+bouton « Techno » @ 241,866
+bouton « DnB » @ 359,866
+bouton « Dubstep » @ 481,866
+bouton « House » [coupé] @ 561,866
+texte « Stijl: » @ 44,866
+bouton « Pingpong-pluck » @ 131,950
+bouton « Diepe dub » @ 324,950
+bouton « Breed en levendig » @ 140,1022
+bouton « Kleine kamer » @ 356,1022
+bouton « Lo-Fi Tape » @ 103,1094
+bouton « Geen effect » @ 274,1094
+texte « Tik op een sfeer om hem te proberen: je kunt altijd terug met Ongedaan maken. » @ 294,1169
+texte « Houd je vinger op een sfeer om hem te horen; laat los en je geluid komt terug. » @ 294,1235
+texte « ? » [coupé] @ 213,1276

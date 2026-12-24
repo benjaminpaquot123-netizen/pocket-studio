@@ -1,0 +1,52 @@
+Écran 84 (900x1509)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 324,42
+bouton « Eenvoudig » @ 693,42
+icône ● @ 783,42
+bouton ▶ « dit deel » @ 855,42
+bouton « 140  Tempo » @ 83,114
+bouton « ? » @ 855,114
+bouton « Bas Wobblebas » ⋮ @ 107,186
+icône ♪ « Geluid » @ 275,186
+bouton + «  Spoor » @ 431,186
+icône « Deel: A » ▾ @ 71,264
+texte « In de maat 50% » [coupé] @ 530,303
+texte « 100% » [coupé] @ 679,303
+texte « Wissen » @ 99,351
+texte « Bas · maat 2/8 » @ 385,417
+bouton « Kopiëren » @ 778,432
+texte « Patroon staat erin! „Kopiëren” vult de rest. » @ 274,444
+texte « mt » @ 84,489
+bouton « 2 » @ 486,501
+bouton « 3 » [coupé] @ 853,501
+texte « G » [coupé] @ 84,547
+texte « G♭ » @ 84,579
+texte « F » @ 84,616
+texte « E » @ 84,653
+texte « E♭ » @ 84,690
+texte « D » @ 84,727
+texte « D♭ » [coupé] @ 84,760
+dessin « Notenraster: 5 noten » [coupé] @ 492,654
+icône (liste) « Hoofdstukken » @ 751,822
+texte « De bas Hoofdstuk 5/15 · Stap 3/3 · 2/2 · Makkelijk » @ 358,822
+icône ⌄ @ 843,822
+texte « Nu jij: tik op de 2 noten van maat 2: een heel lange, en een kleine hogere. » @ 437,903
+texte « • Maat: één ronde van het ritme, vier tellen; je telt “1, 2, 3, 4”. » @ 296,943
+texte « ▸ Waarom? » @ 450,981
+bouton ▶ «  Luister naar het voorbeeld » @ 232,1128
+bouton (œil) «  Laat zien » @ 667,1128
+icône ← «  Vorige » @ 89,1209
+icône « Volgende  » → @ 796,1209
+icône ↶ « Ongedaan » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « het nummer » @ 446,1293
+texte « 140 Tempo » @ 620,1293
+icône ⋮ « Meer » @ 781,1293
+onglet (lignes et note) « Mijn nummer » @ 85,1389
+onglet (quatre carrés) « Ritme » @ 268,1389
+onglet (touches de piano) « Klavier » [sélectionné] @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Delen » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noteren » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedbackmodus » @ 318,1479

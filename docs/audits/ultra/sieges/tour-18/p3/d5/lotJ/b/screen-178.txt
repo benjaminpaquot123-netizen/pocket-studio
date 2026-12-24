@@ -1,0 +1,19 @@
+Écran 178 (540x1170)
+icône ← @ 60,48
+texte « J'apprends » @ 195,48
+texte « Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 270,135
+texte « Tuto Techno (Pro) en cours dans le morceau « Mon projet 2 ». » @ 270,234
+texte « Un autre style ou un autre niveau part dans un nouveau morceau : celui-là t'attend dans ta liste de morceaux. » @ 270,310
+texte « Choisis ton style » @ 122,402
+texte « Touche une famille pour ne voir que ses styles. » @ 238,448
+bouton « Tous » [sélectionné] @ 74,513
+bouton « Techno » @ 199,513
+bouton « House » @ 332,513
+bouton « Bass music » @ 108,585
+bouton « Hip-hop » @ 271,585
+bouton « Autres » @ 408,585
+bouton « Techno 132 BPM » → @ 270,682
+bouton « Techno de Detroit 126 BPM » → @ 270,796
+bouton « Acid techno 138 BPM » → @ 270,910
+bouton « Hard techno 150 BPM » → [coupé] @ 270,1017
+bouton « ↓ 34 autres » @ 406,1104

@@ -1,0 +1,64 @@
+Écran 41 (1035x1243)
+icône (dossier ouvert) ✓ « Beat pertamaku Tersimpan » @ 336,42
+texte « Pro » @ 700,42
+icône ↶ @ 772,42
+icône ↷ [désactivé] @ 844,42
+icône ● @ 916,42
+bouton ▶ « bagian ini » @ 989,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+bouton « ? » @ 136,195
+icône (étincelles) «  Efek pad » @ 417,196
+texte « Volume » @ 75,196
+texte « Geser fader untuk volume; sentuh nama trek untuk efek dan kurvanya. » @ 263,250
+texte « Drum » @ 84,335
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 57,418
+bouton (casque) [état « mati »] @ 111,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,509] @ 84,589
+texte « +0,0 » @ 84,740
+texte « Acid 303 » @ 204,335
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 177,418
+bouton (casque) [état « mati »] @ 231,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,509] @ 204,589
+texte « +0,0 » @ 204,740
+texte « Synth » @ 324,335
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 297,418
+bouton (casque) [état « mati »] @ 351,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,509] @ 324,589
+texte « +0,0 » @ 324,740
+bouton › « Lihat suaranya » @ 84,813
+image (courbe) @ 0,0
+texte « Kurva dan efek » [coupé] @ 181,911
+bouton « File akhir 48 kHz · 32 bit float » ⌃ [coupé] @ 750,173
+bouton « ? » @ 971,165
+texte « Frekuensi file » @ 616,229
+bouton « 44,1 kHz » @ 618,292
+bouton « 48 kHz » [sélectionné] @ 757,292
+bouton « 96 kHz » @ 887,292
+texte « Bit » @ 563,355
+bouton « 16 bit » @ 601,418
+bouton « 24 bit » @ 716,418
+bouton « 32 bit float » [sélectionné] @ 858,418
+bouton « Tanpa send (reverb dan echo terpisah) » @ 771,502
+bouton « ? » @ 571,568
+texte « Semua trek sama panjang dan mulai dari awal: ditaruh di program lain, hasilnya kembali menjadi mix. » @ 771,642
+texte « Info file » @ 587,710
+champ « Artis » contenu «  » @ 771,786
+texte « Judul, tempo, dan nada dasar berasal dari lagu. » @ 768,860
+bouton « Pilih sampul » [coupé] @ 650,905
+bouton (boussole) « Panduan  · Buat bagian kedua 30 % » ⌃ [état « diciutkan »] @ 517,955
+icône (dossier ouvert) « Lagu » @ 48,1027
+icône ↶ « Urungkan » @ 221,1027
+icône ↷ « Ulangi » [désactivé] @ 390,1027
+bouton ▶ « lagu » @ 557,1027
+texte « 120 Tempo » @ 730,1027
+icône (trois points reliés) « Bagikan » @ 904,1027
+onglet (ligne brisée et points) « Struktur » @ 99,1123
+onglet (touches de piano) « Suara » @ 309,1123
+onglet (curseurs) « Mix » [sélectionné] @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Lainnya » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Catat » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Mode masukan » @ 385,1213

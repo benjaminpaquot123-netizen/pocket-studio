@@ -1,0 +1,7 @@
+Écran 91 (588x1278)
+texte « मेरा गाना शेयर करो · Live-लूप-20261224-051506.m4a » @ 294,460
+bouton « WhatsApp » @ 294,553
+bouton « Messages » @ 294,625
+bouton « Gmail » @ 294,697
+bouton « Drive » @ 294,769
+bouton « Files » @ 294,841

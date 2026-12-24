@@ -1,0 +1,26 @@
+Écran 83 (588x1278)
+texte « Mach mir einen Track » @ 215,36
+icône ✕ @ 546,54
+texte « Schritt 8 von 12 · Acid Techno » @ 202,78
+texte « Dieser Song wird im Modus Pro sein. » @ 204,132
+bouton « Ändern » @ 477,132
+texte « Tippe auf einen Step: der nächste Ton der Tonleiter (nach dem höchsten eine Pause –). Lang drücken: Akzent (volle Farbe), dann Slide ⌒, dann beides. » [coupé] @ 294,247
+bouton (étincelles) «   Erzeug mir eine Linie » @ 294,348
+texte « Dichte » @ 258,416
+texte « 80 % » @ 510,417
+curseur [état « 80 % », à 80 %, poignée @ 441,485] @ 294,485
+bouton « Die des Stils » @ 294,569
+titre « DER SOUND DER 303 » @ 202,689
+onglet (barres de son) « Klassisch » @ 142,748
+onglet (barres de son) « Gesättigt » @ 349,748
+onglet (barres de son) « Rund » @ 112,816
+onglet (barres de son) « Schrill » [sélectionné] @ 268,816
+curseur [état « 25 », à 25 %, poignée @ 176,906] @ 190,906
+texte « Cutoff » @ 190,977
+texte « 25 » @ 190,1015
+curseur [état « 85 », à 85 %, poignée @ 410,906] @ 392,906
+texte « Resonanz » @ 391,977
+texte « 85 » @ 392,1015
+texte « Dreh „Cutoff“ hoch, damit sie schreit; „Resonanz“ lässt sie pfeifen. Den Rest stellst du später auf ihrer Spur ein. » @ 294,1095
+bouton « Zurück » @ 151,1224
+bouton « Weiter » @ 436,1224

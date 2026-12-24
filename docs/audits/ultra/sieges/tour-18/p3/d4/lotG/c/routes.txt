@@ -1,0 +1,22 @@
+welcome
+mode_step
+dialogue:wizard
+tab_simple_Morceau
+dialogue:simple_track_sheet
+dialogue:kit_sheet
+dialogue:sound_chooser
+simple_tracks/tab_simple_Morceau
+tab_simple_Mix
+simple_mix/tab_simple_Mix
+plus
+help_labels
+dialogue:mode_switch
+timeline_screen/tab_Structure
+console/tab_Mix
+dialogue:strip_sheet
+dialogue:« Ambiance d'effets »
+dialogue:fx_overwrite
+dialogue:« Pad XY »
+session/tab_Structure
+dialogue:part_sheet
+dialogue:song_chords_sheet

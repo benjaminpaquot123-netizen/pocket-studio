@@ -1,0 +1,38 @@
+Écran 38 (588x1278)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 183,42
+texte « Pro » @ 393,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+bouton « Meine Projekte Song öffnen, erstellen, duplizieren, teilen » (dossier ouvert) › [coupé] @ 294,144
+bouton (dossier) « Meine Dateien Finden und teilen: M4A, WAV, Video, .zip » › @ 294,202
+bouton (? dans un rond) « Hilfe Kurztour, der Guide, das Glossar » › @ 294,307
+bouton (drapeau) « Mein erster Song, mit dem Guide Seine ersten Karten, vom Stil bis zum Teilen » › [coupé] @ 294,410
+bouton (boussole) « Guide  · Füg eine Melodie hinzu 23 % » ⌄ [état « offen »] @ 294,492
+bouton « ↗ Tastatur öffnen » [coupé] @ 294,551
+texte « SEITE DER EINSTELLUNG ÖFFNEN » @ 209,605
+texte « ↗ Noten schreiben » @ 294,665
+texte « Das Wort: Lead Die Hauptmelodie, die man sich merkt und mitsingt. Sie steht vor allem anderen. » @ 330,764
+icône ▶ @ 78,764
+bouton « Später » @ 94,869
+bouton « Überspringen » @ 243,869
+bouton « Mehr erfahren » @ 432,869
+bouton « Nicht mehr vorschlagen » [coupé] @ 183,937
+texte « ↓ Weiter unten » @ 146,996
+texte « ↓ Die Karte » @ 441,996
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » @ 147,1062
+icône ↷ « Wiederholen » [désactivé] @ 246,1062
+bouton ▶ « der Song » @ 342,1062
+texte « 120 Tempo » @ 438,1062
+icône (trois points reliés) « Teilen » @ 534,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » [sélectionné] @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

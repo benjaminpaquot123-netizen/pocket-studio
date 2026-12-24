@@ -1,0 +1,21 @@
+Écran 50 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 10 sur 13 · Afro house » @ 190,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton « Log drum Kick analogique » (vagues) [coupé] @ 294,196
+texte « Touche un son pour l'entendre avec la batterie et les pistes déjà choisies. Les sons des packs téléchargés sont en bas de la liste. » @ 294,282
+titre « MOTIFS DE BASSE » @ 184,438
+bouton (barres de son) « Celui du style La recette » @ 165,531
+bouton (barres de son) « Triolets Ça balance » @ 423,513
+bouton (barres de son) « 3-2-2-3 Ça chaloupe » [sélectionné] @ 165,667
+bouton (barres de son) « Sans le temps fort Entre les kicks » @ 423,685
+bouton (barres de son) « Avec le temps fort Sans un trou » @ 165,839
+bouton (barres de son) « Doubles-croches Toutes égales » @ 423,819
+bouton (barres de son) « Trance roulante Avec des quintes » @ 165,993
+bouton (barres de son) « Arpège roulant Trois hauteurs » @ 423,993
+bouton (barres de son) « Deux notes Rebond d'octave » [coupé] @ 165,1133
+bouton (barres de son) « Vélocité et modulation Fort, doux : galop » [coupé] @ 423,1133
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

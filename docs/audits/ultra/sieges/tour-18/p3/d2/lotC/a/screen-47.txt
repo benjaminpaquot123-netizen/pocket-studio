@@ -1,0 +1,59 @@
+Écran 47 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Perkusja 16 padów » [sélectionné] @ 86,183
+onglet « Acid 303 Pętla acid » @ 245,183
+onglet « Wokal Mikrofon » @ 401,183
+onglet « Remix Rozdziel » @ 550,183
+bouton « Syntezator » @ 705,183
+bouton «  Ścieżka » + [coupé] @ 835,183
+image → @ 889,184
+texte « Część: A » @ 65,243
+texte « Dotknij komórki, żeby dodać uderzenie, przesuń palec, żeby namalować kilka. Przytrzymaj uderzenie: siła i rolki (×2 do ×8). » [coupé] @ 450,280
+bouton « 1 takt » [sélectionné] @ 183,345
+bouton « 2 » @ 279,345
+bouton « 3 » @ 360,345
+bouton « 4 » @ 441,345
+texte « Długość » @ 82,345
+texte « − » @ 337,429
+texte « + » [désactivé] @ 533,429
+texte « Długość pętli tego pada: » @ 163,429
+texte « 16 kroków » @ 435,429
+titre « DŹWIĘK PADA » @ 159,546
+bouton « ? » @ 254,546
+texte « Conga (syntezowany) » @ 450,595
+bouton (notes sur une pile) «  Zmień dźwięk » @ 450,658
+bouton (curseurs) «  Ustawienia pada » @ 450,742
+bouton (curseurs) « Efekty pada » @ 243,826
+bouton « Cała perkusja » @ 657,826
+texte « Głośność pada » @ 425,889
+texte « 80% » @ 833,889
+curseur [état « 80% », à 80 %, poignée @ 691,952] @ 450,952
+texte « Pan pada » @ 414,1015
+texte « Środek » @ 822,1015
+curseur [état « Środek », à 50 %, poignée @ 450,1078] @ 450,1078
+bouton (dossier ouvert) «  Importuj » [coupé] @ 243,1158
+bouton (micro) «  Mikrofon » [coupé] @ 657,1158
+bouton (boussole) « Przewodnik  · Dodaj melodię 23 % » ⌃ [état « zwinięte »] @ 450,1221
+icône (dossier ouvert) « Utwory » @ 48,1293
+icône ↶ « Cofnij » @ 198,1293
+icône ↷ « Ponów » [désactivé] @ 341,1293
+bouton ▶ « utwór » @ 485,1293
+texte « 100 Tempo » @ 634,1293
+icône (trois points reliés) « Udostępnij » @ 788,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » [sélectionné] @ 268,1389
+onglet (curseurs) « Miks » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

@@ -1,0 +1,36 @@
+Écran 24 (616x1371)
+texte « Buatkan aku lagu » @ 161,35
+icône ✕ @ 574,48
+texte « Langkah 1 dari 11 · Lo-fi hip-hop » @ 169,69
+bouton « Ganti » @ 375,120
+texte « Lagu ini akan dalam mode Pro. » @ 164,120
+texte « Afro house · 3 suara » [coupé] @ 256,199
+texte « Hapus » [coupé] @ 522,205
+texte « Hapus » @ 522,281
+texte « Afrobeats · 2 suara » @ 256,281
+texte « Hapus » @ 522,365
+texte « Akai MPC60 · 1 suara » @ 256,365
+texte « Amapiano · 2 suara » @ 256,449
+texte « Hapus » @ 522,449
+texte « Hapus » @ 522,533
+texte « Boom bap · 1 suara » @ 256,533
+texte « Hapus » @ 522,617
+texte « Deep house · 1 suara » @ 256,617
+texte « Disco / funk · 4 suara » @ 256,701
+texte « Hapus » @ 522,701
+texte « Hapus » @ 522,785
+texte « Drill · 1 suara » @ 256,785
+texte « Hapus » @ 522,869
+texte « Drum & bass · 1 suara » @ 256,869
+texte « Dubstep · 3 suara » @ 256,953
+texte « Hapus » @ 522,953
+texte « Hapus » @ 522,1037
+texte « Gabber · 4 suara » @ 256,1037
+texte « Hapus » @ 522,1121
+texte « Grime · 2 suara » @ 256,1121
+texte « Hard techno · 5 suara » @ 256,1205
+texte « Hapus » @ 522,1205
+texte « Hapus » @ 522,1289
+texte « Jersey club · 3 suara » @ 256,1289
+texte « Hapus » [coupé] @ 522,1357
+texte « Jungle · 1 suara » [coupé] @ 256,1363

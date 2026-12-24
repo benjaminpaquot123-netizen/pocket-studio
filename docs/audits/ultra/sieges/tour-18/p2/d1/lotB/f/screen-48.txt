@@ -1,0 +1,54 @@
+Écran 48 (616x1371)
+icône (dossier ouvert) ✓ « Ma chanson préférée Sauvegardé » @ 190,42
+bouton « Pro » @ 409,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 120  BPM » @ 83,123
+icône « A mes. 1/20 » ▾ @ 258,123
+bouton (flèches en boucle) [état « désactivé »] @ 490,123
+bouton « ? » @ 571,123
+onglet « Batterie 16 pads » @ 91,204
+onglet « Voix Micro » @ 242,204
+onglet « Ma chanson préférée Chanson » [sélectionné] @ 454,204
+image → @ 605,205
+onglet « Pistes audio » @ 117,285
+onglet « Remix » [sélectionné] @ 290,285
+onglet « Accordeur » @ 452,285
+onglet « Générer » [coupé] @ 581,285
+image › @ 601,285
+titre « Chanson : Ma chanson préférée » @ 161,385
+bouton ▶ «  Jouer » @ 374,420
+texte « Effets » @ 521,420
+texte « 0:00 / 0:40 · départ » @ 161,440
+texte « Tonalité : ton morceau en La mineur, la chanson en La mineur » @ 308,522
+texte « Voix » @ 255,597
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 481,597
+bouton (casque) [état « désactivé »] @ 547,597
+texte « Batterie » @ 255,657
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 481,657
+bouton (casque) [état « désactivé »] @ 547,657
+texte « Basse » @ 255,717
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 481,717
+bouton (casque) [état « désactivé »] @ 547,717
+texte « Reste » @ 255,777
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 481,777
+bouton (casque) [état « désactivé »] @ 547,777
+bouton (barres de son) «  Ouvrir le tableau des pistes » [coupé] @ 308,840
+bouton + «  Choisir une chanson » @ 308,909
+bouton ✂ «  Découper la chanson » @ 308,996
+bouton (boussole) « Guide  · Pose un rythme 5 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 61,1155
+icône ↶ « Annuler » @ 168,1155
+icône ↷ « Rétablir » @ 255,1155
+bouton ▶ « le morceau » @ 357,1155
+texte « 120 Tempo » @ 466,1155
+icône (trois points reliés) « Partager » @ 562,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

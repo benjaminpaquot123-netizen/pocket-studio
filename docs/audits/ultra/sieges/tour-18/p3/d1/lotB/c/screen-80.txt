@@ -1,0 +1,6 @@
+Écran 80 (1920x1200)
+texte « Menyiapkan lagumu… » @ 769,478
+texte « Membuat suara, lalu mengompresnya ke M4A. » @ 806,541
+texte «   22% » @ 1314,583
+texte « Lalu pilih aplikasi untuk mengirimnya. » @ 748,623
+bouton « Batal » @ 1281,709

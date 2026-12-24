@@ -1,0 +1,14 @@
+Écran 1 (588x1278)
+texte « BenStudio » @ 156,72
+texte « Ne yapmak istersin? » @ 232,132
+bouton ✓ « Devam et Pro İlk ritmim 1 ölçü döngüsü az önce kaydedildi » → @ 294,294
+bouton (étincelles) « Yeni şarkı Tek dokunuşla bir stil ya da “Bana bir parça yap”. » → @ 294,499
+bouton (dossier ouvert) « Projelerim Başka bir şarkı aç, kopyala ya da yeniden adlandır. » → @ 294,664
+bouton (quatre vagues) « Remix Parça ayırma: davul, bas, vokal ve geri kalanı. » → @ 294,829
+bouton (grille de pads) « Pad Live YENİ Çalmaya hazır padler, senin seslerin, canlı efektler. Hemen ses verir. » → @ 294,1009
+bouton « Meydan okumalar Bir ritim dinle, pad'lerde tekrar çal: yıldız kazan. » ★ ★ ★ → [coupé] @ 294,1120
+bouton « ↓ 4 tane daha » @ 467,1164
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

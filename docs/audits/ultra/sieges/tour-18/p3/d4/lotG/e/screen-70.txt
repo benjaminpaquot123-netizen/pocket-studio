@@ -1,0 +1,38 @@
+Écran 70 (616x1371)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 84  Tempo » @ 75,114
+icône « Intro départ mesure 1/64 » ▾ @ 275,114
+bouton « ? » @ 571,114
+bouton « Doublure Changer le son » › @ 190,204
+bouton ▶ « Écouter seule » @ 420,204
+icône (curseurs) @ 538,204
+bouton « Texture Changer le son » › @ 190,314
+bouton ▶ « Écouter seule » @ 420,314
+icône (curseurs) @ 538,314
+bouton « Ma mélodie Changer le son » › @ 190,424
+bouton ▶ « Écouter seule » @ 420,424
+icône (curseurs) @ 538,424
+titre « LE MORCEAU » @ 154,553
+bouton « ? » @ 245,553
+texte « Touche une partie pour régler sa longueur ; ▶ écoute le morceau à partir d'elle. » @ 308,614
+texte « Plan : Intro → Refrain → Couplet → Refrain → Couplet → Refrain 2 → Fin » @ 308,683
+texte « 64 mesures · 3:03 » @ 308,737
+bouton « Accords du morceau A · Intro, H · Fin Fa  Fa  Fa  Sol m C · Refrain, B · Couplet, G · Refrain 2 Si♭  Fa  Ré m  Sol m  Si♭  Fa  Ré m  Sol m E · Couplet 2, F · Couplet 3 Si♭  Fa  Ré m  Sol m Touche pour changer les accords de tout le morceau. » [coupé] @ 308,921
+bouton (boussole) « Guide  · Partager le morceau 69 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » @ 74,1155
+image ↷ @ 184,1145
+bouton ▶ « le morceau » @ 302,1155
+texte « 84 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

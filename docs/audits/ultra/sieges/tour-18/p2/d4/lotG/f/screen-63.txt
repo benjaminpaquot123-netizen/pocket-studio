@@ -1,0 +1,79 @@
+Écran 63 (1035x1243)
+icône (dossier ouvert) ✓ « House 已保存 » @ 269,42
+bouton « 专业 » @ 567,42
+bouton « C · 高潮 » ▾ @ 671,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « 这个段落 » @ 990,42
+bouton « 122  BPM » @ 73,114
+icône « 高潮 小节 41/96 » ▾ @ 224,114
+interrupteur (flèches en boucle) « 循环 » [non coché, état « 关 »] @ 891,114
+bouton « ? » @ 990,114
+onglet « 鼓 16 个打击垫 » @ 91,186
+onglet « 人声 麦克风 » @ 236,186
+onglet « Remix 分离 » @ 359,186
+bouton « 贝斯 圆润贝斯 » @ 487,186
+bouton « Stab Hoover » @ 615,186
+bouton « Lead Future Pluck » ⋮ @ 785,186
+icône ♪ « 音色 » @ 949,186
+bouton « 叠加 Hoover » [coupé] @ 1012,186
+image → @ 1024,187
+texte « 段落：C · 高潮 » @ 88,249
+bouton « 键盘 » [sélectionné] @ 64,325
+bouton « 音符 » @ 165,325
+icône (poubelle et traits) «  清空 » @ 961,325
+bouton ● «  录下我的旋律 » @ 226,418
+icône (chronomètre) «  1 » @ 489,418
+bouton (horloge et flèche) «  保留我刚弹的 » [désactivé] @ 753,418
+bouton « ? » @ 995,418
+icône − @ 823,535
+icône + @ 957,535
+texte « 八度 4 » @ 890,535
+titre « 键盘 » @ 106,535
+bouton « ? » @ 149,535
+bouton « 和弦 » @ 88,619
+bouton « 和弦打击垫 » @ 220,619
+bouton « 2 个八度 » [sélectionné] @ 107,703
+bouton « 1 个八度 » @ 245,703
+bouton « 音阶 » @ 364,703
+texte « C » [désactivé, coupé, état « 不在歌曲的音阶内 »] @ 76,835
+bouton @ 109,835
+bouton [coupé] @ 144,835
+dessin « D♯ 4 » [désactivé, état « 不在歌曲的音阶内 »] @ 177,835
+bouton [coupé] @ 212,835
+dessin « F 4 » [désactivé, coupé, état « 不在歌曲的音阶内 »] @ 280,835
+bouton @ 313,835
+dessin « G 4 » [désactivé, coupé, état « 不在歌曲的音阶内 »] @ 348,835
+bouton @ 381,835
+bouton [coupé] @ 416,835
+dessin « A♯ 4 » [désactivé, état « 不在歌曲的音阶内 »] @ 449,835
+bouton [coupé] @ 484,835
+texte « C » [désactivé, coupé, état « 不在歌曲的音阶内 »] @ 552,835
+bouton @ 585,835
+bouton [coupé] @ 620,835
+dessin « D♯ 5 » [désactivé, état « 不在歌曲的音阶内 »] @ 653,835
+bouton [coupé] @ 688,835
+dessin « F 5 » [désactivé, coupé, état « 不在歌曲的音阶内 »] @ 756,835
+bouton @ 788,835
+dessin « G 5 » [désactivé, coupé, état « 不在歌曲的音阶内 »] @ 824,835
+bouton @ 856,835
+bouton [coupé] @ 892,835
+dessin « A♯ 5 » [désactivé, état « 不在歌曲的音阶内 »] @ 924,835
+bouton [coupé] @ 959,835
+bouton (boussole) « 向导  · 录一段旋律 33 % » ⌃ [état « 已收起 »] @ 517,955
+icône (dossier ouvert) « 歌曲 » @ 48,1027
+icône ↶ « 撤销 » @ 222,1027
+icône ↷ « 重做 » [désactivé] @ 389,1027
+bouton ▶ « 歌曲 » @ 557,1027
+texte « 122 速度 » @ 730,1027
+icône (trois points reliés) « 分享 » @ 904,1027
+onglet (ligne brisée et points) « 结构 » @ 99,1123
+onglet (touches de piano) « 音色 » [sélectionné] @ 309,1123
+onglet (curseurs) « 混音 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 更多 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  记一笔 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 反馈模式 » @ 385,1213

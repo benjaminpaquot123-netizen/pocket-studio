@@ -1,0 +1,7 @@
+Écran 60 (540x1170)
+texte « 分享文件 · 底特律-techno-循环-俱乐部-20261224-052704.wav · 2 » @ 270,406
+bouton « WhatsApp » @ 270,494
+bouton « Messages » @ 270,566
+bouton « Gmail » @ 270,638
+bouton « Drive » @ 270,710
+bouton « Files » @ 270,782

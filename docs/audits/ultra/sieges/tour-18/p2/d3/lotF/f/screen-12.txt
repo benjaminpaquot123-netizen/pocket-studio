@@ -1,0 +1,28 @@
+Écran 12 (540x1170)
+icône (dossier ouvert) ✓ @ 148,42
+bouton « Pro » @ 330,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 92 BPM » @ 61,144
+texte « Intro mes. 1/64 » @ 226,144
+bouton (flèches en boucle) [état « désactivé »] @ 414,144
+bouton « ? » @ 495,144
+bouton (maison) « Accueil Continuer, nouveau morceau, Remix… » › @ 270,340
+bouton (dossier ouvert) « Mes projets Ouvrir, créer, dupliquer, partager un morceau » › @ 270,611
+bouton (dossier) › « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » [coupé] @ 270,791
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 31 % » ⌃ [état « replié »] @ 270,855
+bouton ■ « le morceau » @ 338,941
+texte « 92 Tempo » @ 428,940
+icône ↶ « Annuler » [désactivé] @ 209,941
+icône ↷ « Rétablir » [désactivé] @ 267,941
+icône (trois points reliés) « Partager » @ 505,941
+icône (dossier ouvert) « Morceaux » @ 90,940
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » [sélectionné] @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

@@ -1,0 +1,44 @@
+Écran 50 (540x1170)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+bouton « Simple » @ 320,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 495,114
+bouton « Synthé » @ 69,186
+bouton « Ma mélodie » ⋮ @ 238,186
+icône ♪ « Son » @ 400,186
+bouton «  Piste » + [coupé] @ 489,186
+image → @ 529,187
+icône « Partie : A » ▾ @ 82,264
+bouton « ✏ Dessiner » [sélectionné] @ 126,336
+bouton « ⬚ Sélectionner » @ 319,336
+bouton « Tout voir » [coupé] @ 463,336
+texte « − » @ 157,417
+icône « 4 mes. » ▾ @ 256,417
+texte « + » @ 354,417
+bouton « 1/16 » [coupé] @ 484,417
+texte « Boucle » @ 73,417
+texte «   Note » @ 434,417
+bouton (boussole) « Guide  · Ajoute une basse 23 % » ⌄ [état « ouvert »] @ 270,498
+texte « Ajoute une basse » @ 181,561
+texte « Une ligne grave : génère une ligne Acid 303, ou joue des notes graves au clavier d'une piste. » @ 270,639
+texte « → » @ 61,720
+texte « À toi : touche « Générer une ligne Acid 303 ». » @ 289,735
+bouton « ↗ Générer une ligne Acid 303 » @ 270,819
+texte « ↓ La suite » @ 134,888
+texte « ↓ La carte » @ 405,888
+icône ↶ « Annuler » @ 61,954
+image ↷ @ 159,944
+bouton ▶ « le morceau » @ 264,954
+texte « 120 Tempo » @ 375,954
+icône ⋮ « Plus » @ 479,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

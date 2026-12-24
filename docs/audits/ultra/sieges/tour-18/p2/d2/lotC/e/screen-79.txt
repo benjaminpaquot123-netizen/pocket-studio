@@ -1,0 +1,20 @@
+Écran 79 (540x1170)
+dessin @ 270,36
+texte « Lembar: Melodi » @ 148,93
+texte « Tutup » @ 467,120
+texte « Suara, kapan, efek apa, seberapa sering, di mana lagi: semua tentang trek ini. » @ 221,141
+titre « SUARA » @ 107,228
+bouton ▶ « Dengar sendiri » @ 370,294
+texte « Synth » @ 142,294
+bouton « Ganti suara » @ 143,378
+bouton « Layer (1/4 suara) » @ 170,459
+titre « KAPAN » @ 107,579
+texte « Belum ada lagu: trek main di loop. » @ 216,624
+texte « Gayanya menyarankan: Suara lebih tinggi yang memainkan bagian yang diingat orang. » @ 270,678
+titre « EFEK APA DAN SEBERAPA BANYAK » @ 251,789
+texte « Tanpa efek: suaranya lewat apa adanya. » @ 248,834
+texte « Send: reverb 0 %, echo 0 % » @ 188,876
+bouton « Atur efek » @ 131,939
+titre « SEBERAPA SERING » @ 167,1059
+texte « Satu rantai untuk seluruh lagu. » @ 198,1104
+texte « Tidak ada kurva yang menggerakkannya. » @ 236,1144

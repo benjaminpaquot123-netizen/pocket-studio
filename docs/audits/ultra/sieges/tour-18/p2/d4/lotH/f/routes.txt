@@ -1,0 +1,15 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+dialogue:wizard
+timeline_screen/tab_Structure
+guide_panel/tab_Structure
+dialogue:timeline_help_text
+dialogue:sound_chooser
+dialogue:part_sheet
+synth/tab_Sons
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« Share my song · Liquid-DnB-son »
+dialogue:share_bilan
+help_labels

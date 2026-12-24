@@ -1,0 +1,24 @@
+Écran 24 (540x1170)
+dessin @ 270,36
+texte « 리드의 사운드 » @ 118,108
+texte « 닫기 » @ 472,108
+texte « 사운드를 탭하세요. 곡 전체에서 이 트랙의 사운드를 바꿔요. » @ 253,173
+icône ← @ 60,238
+texte « 리드 » @ 306,238
+bouton (éclair) (dents de scie) « 리드 톱니파 · 길게 » @ 270,334
+icône ☆ @ 468,334
+bouton (éclair) (créneaux) « 사각파 리드 사각파 · 길게 » @ 270,442
+icône ☆ @ 468,442
+bouton (éclair) (dents de scie) « 애시드 리드 톱니파 · 길게 » @ 270,550
+icône ☆ @ 468,550
+bouton (éclair) (dents de scie) « 슈퍼소우 톱니파 · 7보이스 · 길게 » [sélectionné] @ 270,658
+icône ☆ @ 468,658
+bouton (éclair) (dents de scie) « 트랜스 리드 톱니파 · 4보이스 · 길게 » @ 270,766
+icône ☆ @ 468,766
+bouton (éclair) (dents de scie) « 후버 톱니파 · 7보이스 · 길게 » @ 270,874
+icône ☆ @ 468,874
+bouton (dé) « 랜덤 » @ 144,970
+bouton ★ « 이 사운드 저장 » @ 396,970
+texte « “이 사운드 저장”을 누르면 즐겨찾기에 넣어 모든 프로젝트에서 써요. » @ 270,1045
+titre « 리얼 악기 » @ 81,1102
+texte « 노트 하나하나 녹음했어요. 한 번만 받으면 돼요 (Wi-Fi 권장). 그동안 트랙은 신스 사운드로 재생돼요. » [coupé] @ 270,1149

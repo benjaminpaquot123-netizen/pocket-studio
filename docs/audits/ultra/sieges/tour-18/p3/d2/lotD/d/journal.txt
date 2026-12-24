@@ -1,0 +1,627 @@
+#0 SIEGE lang=ja device=phone360 font=200 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=419.3 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 11b9704bc8 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CUT « フィードバックモード » ellipsized (« … »)
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 270 849
+#1 DOIGT launch_new « 新しい曲 »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE 335ea93d97 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 340 573
+#2 DOIGT one_touch_pop « ポップ »
+#3 ROUTE dialogue:mode_step | MODE pro | EMPREINTE a95a94b3f3 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 270 972
+#3 DOIGT mode_card_pro « プロ »
+#4 ROUTE tab_Structure | MODE pro | EMPREINTE 23f2cf389c | project=p-57ad804a no tuto
+#4 SON Son : le morceau joue (partie « E »).
+#4 LAYOUT CUT « ? » drawn past its parent's edge (down, 32 dp shown of 42)
+#4 LAYOUT TARGET « ドラムの音 ドラム をミュート オン » 40 x 16 dp (touch 48 x 48)
+#4 LAYOUT TARGET « トラック ドラム をソロ オフ » 40 x 16 dp (touch 48 x 48)
+#4 LAYOUT TARGET « ベースの音 ベース をミュート オン » 40 x 16 dp (touch 48 x 48)
+#4 LAYOUT TARGET « トラック ベース をソロ オフ » 40 x 16 dp (touch 48 x 48)
+#4 > touche 510 687
+#4 DOIGT guide_bar « ガイド »
+#5 ROUTE tab_Structure | MODE pro | EMPREINTE 1b1ba783dc | project=p-57ad804a no tuto
+#5 SON Son : le morceau joue (partie « E »).
+#5 LAYOUT CUT « フィルター カットオフ » ellipsized (« … »)
+#5 LAYOUT CUT «  · キック：音、パターン、鳴る場所 » ellipsized (« … »)
+#5 LAYOUT TARGET « コードの音 コード をミュート オン » 40 x 16 dp (touch 48 x 48)
+#5 LAYOUT TARGET « トラック コード をソロ オフ » 40 x 16 dp (touch 48 x 48)
+#5 > glisse 85 740 85 420
+#5 DOIGT timeline_lane_2 « フィルター カットオフ »
+#6 ROUTE tab_Structure | MODE pro | EMPREINTE d51cbf0d7b | project=p-57ad804a no tuto
+#6 SON Son : le morceau joue (partie « E »).
+#6 LAYOUT TARGET « リードの音 リード をミュート オン » 40 x 16 dp (touch 48 x 48)
+#6 LAYOUT TARGET « トラック リード をソロ オフ » 40 x 16 dp (touch 48 x 48)
+#6 > touche 87 767
+#6 DOIGT timeline_lane_5 « カットオフ »
+#7 ROUTE console/tab_Mix | MODE pro | EMPREINTE bb973583a0 | project=p-57ad804a no tuto
+#7 SON Son : le morceau joue (partie « E »).
+#7 LAYOUT CUT « 1 » lines cut (taller than its box) + drawn past its parent's edge (down, 18 dp shown of 32)
+#7 LAYOUT CUT « 9 » lines cut (taller than its box) + drawn past its parent's edge (down, 18 dp shown of 32)
+#7 LAYOUT CUT « 17 » lines cut (taller than its box) + drawn past its parent's edge (down, 18 dp shown of 32)
+#7 LAYOUT CUT « 25 » lines cut (taller than its box) + drawn past its parent's edge (down, 18 dp shown of 32)
+#7 LAYOUT CUT « 33 » lines cut (taller than its box) + drawn past its parent's edge (down, 18 dp shown of 32)
+#7 LAYOUT CUT « 41 » lines cut (taller than its box) + drawn past its parent's edge (down, 18 dp shown of 32)
+#7 LAYOUT CUT « 49 » lines cut (taller than its box) + drawn past its parent's edge (down, 18 dp shown of 32)
+#7 LAYOUT CUT « パート » lines dropped (more lines than room)
+#7 LAYOUT CUT « A · イントロ » ellipsized (« … »)
+#7 LAYOUT CUT « B · Aメロ » ellipsized (« … »)
+#7 LAYOUT CUT « E · プレサビ » ellipsized (« … »)
+#7 LAYOUT CUT « F · プレサビ 2 » ellipsized (« … »)
+#7 LAYOUT CUT « C · サビ » ellipsized (« … »)
+#7 LAYOUT CUT « G · サビ 2 » ellipsized (« … »)
+#7 LAYOUT CUT « H · ポストサビ » ellipsized (« … »)
+#7 > glisse 420 320 420 700
+#7 DOIGT rien (texte « フェーダーをスライドで音量。トラック名をタップでエフェクトとカーブ。 »)
+#8 ROUTE console/tab_Mix | MODE pro | EMPREINTE 616296b614 | project=p-57ad804a no tuto
+#8 SON Son : le morceau joue (partie « E »).
+#8 > glisse 450 330 450 700
+#8 DOIGT rien (texte « 曲全体（100 小節）で1小節に1つの値。ポイント間はなめらかに変化します。 »)
+#9 ROUTE console/tab_Mix | MODE pro | EMPREINTE 2c9318cf34 | project=p-57ad804a no tuto
+#9 SON Son : le morceau joue (partie « F »).
+#9 > glisse 450 370 450 750
+#9 DOIGT rien
+#10 ROUTE console/tab_Mix | MODE pro | EMPREINTE 940b80701b | project=p-57ad804a no tuto
+#10 SON Son : le morceau joue (partie « F »).
+#10 LAYOUT CUT « 49 » lines cut (taller than its box) + drawn past its parent's edge (across, 24 dp shown of 33)
+#10 > glisse 450 740 450 470
+#10 DOIGT rien
+#11 ROUTE console/tab_Mix | MODE pro | EMPREINTE 1f09721bf7 | project=p-57ad804a no tuto
+#11 SON Son : le morceau joue (partie « F »).
+#11 > touche 339 400
+#11 DOIGT auto_mode_5_1 « パートごと »
+#12 ROUTE console/tab_Mix | MODE pro | EMPREINTE b01c13c885 | project=p-57ad804a no tuto
+#12 SON Son : le morceau joue (partie « C »).
+#12 > touche 258 708
+#12 DOIGT auto_len_part_5 « パート全体に · 8 小節 »
+#13 ROUTE console/tab_Mix | MODE pro | EMPREINTE fd90f18ac7 | project=p-57ad804a no tuto
+#13 SON Son : le morceau joue (partie « C »).
+#13 > touche 86 481
+#13 DOIGT auto_mode_5_2 « 曲 »
+#14 ROUTE console/tab_Mix | MODE pro | EMPREINTE dcd232406f | project=p-57ad804a no tuto
+#14 SON Son : le morceau joue (partie « C »).
+#14 > glisse 450 750 450 260
+#14 DOIGT rien (texte « 曲全体（100 小節）で1小節に1つの値。ポイント間はなめらかに変化します。 »)
+#15 ROUTE console/tab_Mix | MODE pro | EMPREINTE 11c9e007d4 | project=p-57ad804a no tuto
+#15 SON Son : le morceau joue (partie « C »).
+#15 > glisse 450 740 450 470
+#15 DOIGT rien
+#16 ROUTE console/tab_Mix | MODE pro | EMPREINTE aba0a43861 | project=p-57ad804a no tuto
+#16 SON Son : le morceau joue (partie « C »).
+#16 > glisse 130 660 490 510
+#16 DOIGT rien
+#17 ROUTE console/tab_Mix | MODE pro | EMPREINTE 81a4b38373 | project=p-57ad804a no tuto
+#17 SON Son : le morceau joue (partie « C »).
+#17 > touche 200 363
+#17 DOIGT auto_zoom_in_5
+#18 ROUTE console/tab_Mix | MODE pro | EMPREINTE 6450c5e5d5 | project=p-57ad804a no tuto
+#18 SON Son : le morceau joue (partie « C »).
+#18 LAYOUT CUT « 29 » lines cut (taller than its box) + drawn past its parent's edge (down, 18 dp shown of 32)
+#18 LAYOUT CUT « 37 » lines cut (taller than its box) + drawn past its parent's edge (down, 18 dp shown of 32)
+#18 LAYOUT CUT « 45 » lines cut (taller than its box) + drawn past its parent's edge (down, 18 dp shown of 32)
+#18 > touche 78 441
+#18 DOIGT auto_left_5
+#19 ROUTE console/tab_Mix | MODE pro | EMPREINTE a62c811c57 | project=p-57ad804a no tuto
+#19 SON Son : le morceau joue (partie « C »).
+#19 LAYOUT CUT « 21 » lines cut (taller than its box) + drawn past its parent's edge (down, 18 dp shown of 32)
+#19 > touche 118 281
+#19 DOIGT auto_tool_zone_5 « 範囲 »
+#20 ROUTE console/tab_Mix | MODE pro | EMPREINTE 175c51358d | project=p-57ad804a no tuto
+#20 SON Son : le morceau joue (partie « C »).
+#20 > glisse 440 600 440 330
+#20 DOIGT rien (texte « 範囲：設定したい小節の上をスライド（または最初と最後をタップ）。指を離した高さが »)
+#21 ROUTE console/tab_Mix | MODE pro | EMPREINTE 584392ee53 | project=p-57ad804a no tuto
+#21 SON Son : le morceau joue (partie « G »).
+#21 LAYOUT CUT « 17 » lines cut (taller than its box)
+#21 LAYOUT CUT « 21 » lines cut (taller than its box)
+#21 LAYOUT CUT « 25 » lines cut (taller than its box)
+#21 LAYOUT CUT « 29 » lines cut (taller than its box)
+#21 LAYOUT CUT « 33 » lines cut (taller than its box)
+#21 LAYOUT CUT « 37 » lines cut (taller than its box)
+#21 > glisse 200 600 320 540
+#21 DOIGT rien
+#22 ROUTE console/tab_Mix | MODE pro | EMPREINTE 43a7497cf1 | project=p-57ad804a no tuto
+#22 SON Son : le morceau joue (partie « G »).
+#22 > glisse 440 330 440 520
+#22 DOIGT rien (texte « 範囲：設定したい小節の上をスライド（または最初と最後をタップ）。指を離した高さが »)
+#23 ROUTE console/tab_Mix | MODE pro | EMPREINTE d2ece96dd6 | project=p-57ad804a no tuto
+#23 SON Son : le morceau joue (partie « G »).
+#23 > touche 299 222
+#23 DOIGT auto_smooth_5 « スムーズ »
+#24 ROUTE console/tab_Mix | MODE pro | EMPREINTE 5098604214 | project=p-57ad804a no tuto
+#24 SON Son : le morceau joue (partie « G »).
+#24 LAYOUT CONTRAST « スムーズ » 4.30:1 (needs 4.5:1, 14 sp)
+#24 > glisse 440 520 440 345
+#24 DOIGT rien (texte « 範囲：設定したい小節の上をスライド（または最初と最後をタップ）。指を離した高さが »)
+#25 ROUTE console/tab_Mix | MODE pro | EMPREINTE 446ce34a65 | project=p-57ad804a no tuto
+#25 SON Son : le morceau joue (partie « G »).
+#25 > glisse 440 330 440 640
+#25 DOIGT rien (texte « 範囲：設定したい小節の上をスライド（または最初と最後をタップ）。指を離した高さが »)
+#26 ROUTE console/tab_Mix | MODE pro | EMPREINTE e786845c89 | project=p-57ad804a no tuto
+#26 SON Son : le morceau joue (partie « G »).
+#26 > touche 118 253
+#26 DOIGT auto_tool_draw_5 « 描く »
+#27 ROUTE console/tab_Mix | MODE pro | EMPREINTE 5188182993 | project=p-57ad804a no tuto
+#27 SON Son : le morceau joue (partie « G »).
+#27 > touche 299 335
+#27 DOIGT auto_smooth_5 « スムーズ »
+#28 ROUTE console/tab_Mix | MODE pro | EMPREINTE dd82dda872 | project=p-57ad804a no tuto
+#28 SON Son : le morceau joue (partie « G »).
+#28 LAYOUT CONTRAST « スムーズ » 4.19:1 (needs 4.5:1, 14 sp)
+#28 > appui-long 319 603
+#28 DOIGT rien
+#29 ROUTE console/tab_Mix | MODE pro | EMPREINTE 80508c63c9 | project=p-57ad804a no tuto
+#29 SON Son : le morceau joue (partie « H »).
+#29 > tape 423 611 2 150
+#29 DOIGT rien
+#30 ROUTE console/tab_Mix | MODE pro | EMPREINTE 64da8098e1 | project=p-57ad804a no tuto
+#30 SON Son : le morceau joue (partie « H »).
+#30 > touche 279 253
+#30 DOIGT auto_tool_line_5 « 直線 »
+#31 ROUTE console/tab_Mix | MODE pro | EMPREINTE 36f3969948 | project=p-57ad804a no tuto
+#31 SON Son : le morceau joue (partie « H »).
+#31 > touche 309 888
+#31 DOIGT thumb_play « 停止 »
+#32 ROUTE console/tab_Mix | MODE pro | EMPREINTE b1d2902a5c | project=p-57ad804a no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 78 496
+#32 DOIGT auto_left_5
+#33 ROUTE console/tab_Mix | MODE pro | EMPREINTE 33480c47ee | project=p-57ad804a no tuto
+#33 SON Son : rien ne joue.
+#33 > glisse 440 640 440 460
+#33 DOIGT rien (texte « 直線：始点、終点の順にタップ（またはスライド）すると、まっすぐなランプでつながり »)
+#34 ROUTE console/tab_Mix | MODE pro | EMPREINTE d087eccd75 | project=p-57ad804a no tuto
+#34 SON Son : rien ne joue.
+#34 > glisse 440 460 440 640
+#34 DOIGT rien (texte « 直線：始点、終点の順にタップ（またはスライド）すると、まっすぐなランプでつながり »)
+#35 ROUTE console/tab_Mix | MODE pro | EMPREINTE 33480c47ee | project=p-57ad804a no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 118 253
+#35 DOIGT auto_tool_draw_5 « 描く »
+#36 ROUTE console/tab_Mix | MODE pro | EMPREINTE 0dad9afa77 | project=p-57ad804a no tuto
+#36 SON Son : rien ne joue.
+#36 > tape 468 602 2 150
+#36 DOIGT rien
+#37 ROUTE console/tab_Mix | MODE pro | EMPREINTE 0dad9afa77 | project=p-57ad804a no tuto
+#37 SON Son : rien ne joue.
+#37 > appui-long 171 641
+#37 DOIGT rien
+#38 ROUTE console/tab_Mix | MODE pro | EMPREINTE 0dad9afa77 | project=p-57ad804a no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 495 144
+#38 DOIGT help_labels_button « 画面にラベルを表示 »
+#38 AIDE help_labels_button
+#39 ROUTE help_labels | MODE pro | EMPREINTE 16f1959039 | project=p-57ad804a no tuto
+#39 SON Son : rien ne joue.
+#39 LAYOUT OVERLAP « テンポ » over « ライブで演奏 » (5 x 24 dp)
+#39 LAYOUT OVERLAP « テンポ » over the touchable « パートから再生 » (18 x 9 dp)
+#39 LAYOUT OVERLAP « あなたのトラック » over the touchable « やり直す » (22 x 48 dp)
+#39 LAYOUT OVERLAP « あなたのトラック » over the touchable « 曲を再生 曲を再生 » (56 x 55 dp)
+#39 LAYOUT OVERLAP « あなたのトラック » over the touchable « テンポ：116 BPM テンポを変更 » (11 x 60 dp)
+#39 LAYOUT OVERLAP « プロジェクト、ヘルプ » over the touchable « マイプロジェクト » (47 x 55 dp)
+#39 LAYOUT OVERLAP « プロジェクト、ヘルプ » over the touchable « 最後の操作を取り消す » (56 x 48 dp)
+#39 LAYOUT OVERLAP « プロジェクト、ヘルプ » over the touchable « やり直す » (8 x 48 dp)
+#39 LAYOUT OVERLAP « ライブで演奏 » over the touchable « テンポ：116 BPM テンポを変更 » (19 x 63 dp)
+#39 LAYOUT OVERLAP « ライブで演奏 » over the touchable « 曲をシェア » (48 x 48 dp)
+#39 > touche 139 700
+#39 DOIGT help_labels_hide « ラベルを隠す »
+#39 AIDE help_labels_hide
+#40 ROUTE console/tab_Mix | MODE pro | EMPREINTE 0dad9afa77 | project=p-57ad804a no tuto
+#40 SON Son : rien ne joue.
+#40 > glisse 440 260 440 760
+#40 DOIGT automation_entry_open « カーブを見る »
+#41 ROUTE console/tab_Mix | MODE pro | EMPREINTE 5b40db8f69 | project=p-57ad804a no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 270 470
+#41 DOIGT auto_res_beat_5 « 1拍に1ポイント（¼小節） »
+#42 ROUTE console/tab_Mix | MODE pro | EMPREINTE b9f53c2a63 | project=p-57ad804a no tuto
+#42 SON Son : rien ne joue.
+#42 > glisse 480 300 480 560
+#42 DOIGT rien
+#43 ROUTE console/tab_Mix | MODE pro | EMPREINTE be0e0f66bb | project=p-57ad804a no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 124 278
+#43 DOIGT automation_entry_open « カーブを見る »
+#44 ROUTE console/tab_Mix | MODE pro | EMPREINTE be0e0f66bb | project=p-57ad804a no tuto
+#44 SON Son : rien ne joue.
+#44 > appui-long 124 278
+#44 DOIGT automation_entry_open « カーブを見る »
+#45 ROUTE console/tab_Mix | MODE pro | EMPREINTE be0e0f66bb | project=p-57ad804a no tuto
+#45 SON Son : rien ne joue.
+#45 RIEN NE CHANGE (3 écrans identiques)
+#45 > touche 316 244
+#45 DOIGT dans:auto_lane_5 « 空にする »
+#46 ROUTE console/tab_Mix | MODE pro | EMPREINTE 615546dca1 | project=p-57ad804a no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT OVERLAP « プロ » over « 元に戻す » (10 x 26 dp)
+#46 LAYOUT OVERLAP « このパート » over « 元に戻す » (34 x 17 dp)
+#46 LAYOUT OVERLAP « 116 » over « カーブを消しました。 » (12 x 15 dp)
+#46 LAYOUT OVERLAP « ポストサビ » over « カーブを消しました。 » (98 x 18 dp)
+#46 LAYOUT OVERLAP « プロ » over the touchable « 閉じる » (34 x 41 dp)
+#46 LAYOUT OVERLAP « このパート » over the touchable « 閉じる » (51 x 17 dp)
+#46 LAYOUT OVERLAP « 116 » over the touchable « 閉じる » (54 x 19 dp)
+#46 LAYOUT OVERLAP « ポストサビ » over the touchable « 閉じる » (131 x 22 dp)
+#46 LAYOUT OVERLAP « ? » over the touchable « 閉じる » (16 x 3 dp)
+#46 LAYOUT OVERLAP « カーブを消しました。 » over the touchable « テンポ：116 BPM テンポを変更 » (20 x 17 dp)
+#46 LAYOUT OVERLAP « カーブを消しました。 » over the touchable « パートから再生 » (104 x 20 dp)
+#46 LAYOUT OVERLAP « 元に戻す » over the touchable « プロモード。タップでモードを変更。 モードを変える » (21 x 31 dp)
+#46 LAYOUT OVERLAP « 元に戻す » over the touchable « このパートを再生 このパートを再生 » (36 x 32 dp)
+#46 LAYOUT CONTRAST « 空にする » 4.19:1 (needs 4.5:1, 14 sp)
+#46 LAYOUT CONTRAST « このパート » 3.63:1 (needs 4.5:1, 6 sp)
+#46 LAYOUT CONTRAST « 元に戻す » 3.63:1 (needs 4.5:1, 14 sp)
+#46 LAYOUT LABEL « done_bar » touchable without text nor description
+#46 > touche 419 62
+#46 DOIGT top_record
+#47 ROUTE console/tab_Mix | MODE pro | EMPREINTE 5fa6d2e0e5 | project=p-57ad804a no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 462 244
+#47 DOIGT dans:auto_lane_5
+#48 ROUTE console/tab_Mix | MODE pro | EMPREINTE 51fcf735eb | project=p-57ad804a no tuto
+#48 SON Son : rien ne joue.
+#48 LAYOUT OVERLAP « 116 » over « カーブを外しました。 » (12 x 15 dp)
+#48 LAYOUT OVERLAP « ポストサビ » over « カーブを外しました。 » (98 x 18 dp)
+#48 LAYOUT OVERLAP « カーブを外しました。 » over the touchable « テンポ：116 BPM テンポを変更 » (20 x 17 dp)
+#48 LAYOUT OVERLAP « カーブを外しました。 » over the touchable « パートから再生 » (104 x 20 dp)
+#48 > touche 419 62
+#48 DOIGT top_record
+#49 ROUTE console/tab_Mix | MODE pro | EMPREINTE 5fa6d2e0e5 | project=p-57ad804a no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 160 1032
+#49 DOIGT tab_Sons « サウンド »
+#50 ROUTE tab_Sons | MODE pro | EMPREINTE 0635224ce0 | project=p-57ad804a no tuto
+#50 SON Son : rien ne joue.
+#50 > glisse 480 378 80 378
+#50 DOIGT sons_Remix « リミックス »
+#51 ROUTE tab_Sons | MODE pro | EMPREINTE 232b96caeb | project=p-57ad804a no tuto
+#51 SON Son : rien ne joue.
+#51 > glisse 500 378 20 378
+#51 DOIGT track_0 « ベース »
+#52 ROUTE tab_Sons | MODE pro | EMPREINTE 5b359dea5e | project=p-57ad804a no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 415 378
+#52 DOIGT track_2 « リード »
+#53 ROUTE tab_Sons | MODE pro | EMPREINTE d372e18430 | project=p-57ad804a no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 469 379
+#53 DOIGT track_sound_2 « リード の音を変更 »
+#54 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE ba2d921b0c | project=p-57ad804a no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT OVERLAP « 音の元：リード » over the touchable « パネルを閉じる » (206 x 96 dp)
+#54 LAYOUT OVERLAP « 閉じる » over the touchable « パネルを閉じる » (78 x 38 dp)
+#54 LAYOUT OVERLAP « 音をタップ：曲全体でこのトラックの音と入れ替わります。 » over the touchable « パネルを閉じる » (323 x 107 dp)
+#54 LAYOUT OVERLAP « プラック » over the touchable « パネルを閉じる » (112 x 42 dp)
+#54 LAYOUT OVERLAP « プラック » over the touchable « パネルを閉じる » (104 x 39 dp)
+#54 LAYOUT OVERLAP « 矩形波 · 短い » over the touchable « パネルを閉じる » (143 x 36 dp)
+#54 LAYOUT OVERLAP « フューチャー・プラック » over the touchable « パネルを閉じる » (205 x 27 dp)
+#54 LAYOUT OVERLAP « ノコギリ波 · 4 ボイス · 短い » over the touchable « パネルを閉じる » (190 x 68 dp)
+#54 LAYOUT OVERLAP « アルペジオ » over the touchable « パネルを閉じる » (130 x 39 dp)
+#54 LAYOUT OVERLAP « ベル » over the touchable « パネルを閉じる » (52 x 39 dp)
+#54 LAYOUT OVERLAP « 三角波 · 短い » over the touchable « パネルを閉じる » (143 x 36 dp)
+#54 LAYOUT OVERLAP « ランダム » over the touchable « パネルを閉じる » (105 x 11 dp)
+#54 LAYOUT OVERLAP « この音を残す » over the touchable « パネルを閉じる » (110 x 5 dp)
+#54 > touche 250 721
+#54 DOIGT synth_sounds_27 « フューチャー・プラック »
+#55 ROUTE tab_Sons | MODE pro | EMPREINTE 9026814679 | project=p-57ad804a no tuto
+#55 SON Son : 1 note du synthé.
+#55 LAYOUT CUT « フューチャー・プラック » ellipsized (« … »)
+#55 LAYOUT CUT « 新しいサウンド：フューチャー・プラック » ellipsized (« … »)
+#55 LAYOUT OVERLAP « 保存しました » over « 新しいサウンド：フューチャー・プラック » (122 x 23 dp)
+#55 LAYOUT OVERLAP « 保存しました » over the touchable « 閉じる » (148 x 27 dp)
+#55 LAYOUT OVERLAP « プロ » over the touchable « 閉じる » (34 x 10 dp)
+#55 LAYOUT OVERLAP « H » over the touchable « 閉じる » (19 x 31 dp)
+#55 LAYOUT OVERLAP « 元に戻す » over the touchable « 再生中のパート：H · ポストサビ。タップでパートを切り替え。 パートを切り替え » (19 x 23 dp)
+#55 LAYOUT OVERLAP « 元に戻す » over the touchable « このパートを再生 このパートを再生 » (36 x 31 dp)
+#55 LAYOUT CONTRAST « このパート » 2.10:1 (needs 4.5:1, 6 sp)
+#55 > glisse 330 740 330 480
+#55 DOIGT désactivé keep_played « 今弾いたものを残す »
+#56 ROUTE tab_Sons | MODE pro | EMPREINTE 678fc74437 | project=p-57ad804a no tuto
+#56 SON Son : rien ne joue.
+#56 > glisse 440 760 440 440
+#56 DOIGT rien
+#57 ROUTE tab_Sons | MODE pro | EMPREINTE 0ae9e95eeb | project=p-57ad804a no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 230 378
+#57 DOIGT track_2 « リード »
+#58 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE 9fceb97ce8 | project=p-57ad804a no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 260 353
+#58 DOIGT track_menu_settings « 音を調整（フィルター、エンベロープ…） »
+#59 ROUTE tab_Sons | MODE pro | EMPREINTE e4ccca796e | project=p-57ad804a no tuto
+#59 SON Son : rien ne joue.
+#59 LAYOUT CONTRAST « 音の設定 » 3.50:1 (needs 4.5:1, 12 sp)
+#59 > glisse 300 740 300 460
+#59 DOIGT rien
+#60 ROUTE tab_Sons | MODE pro | EMPREINTE 21d5cf56bd | project=p-57ad804a no tuto
+#60 SON Son : rien ne joue.
+#60 > glisse 300 640 300 500
+#60 DOIGT rien
+#61 ROUTE tab_Sons | MODE pro | EMPREINTE f3583fa1b1 | project=p-57ad804a no tuto
+#61 SON Son : rien ne joue.
+#61 > glisse 480 650 480 100
+#61 DOIGT rien
+#62 ROUTE tab_Sons | MODE pro | EMPREINTE 2032f77177 | project=p-57ad804a no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT LABEL « knob_10 » long press without text nor description
+#62 > glisse 480 650 480 350
+#62 DOIGT knob_10 « フィルター・エンベロープ »
+#63 ROUTE tab_Sons | MODE pro | EMPREINTE 48c0bde728 | project=p-57ad804a no tuto
+#63 SON Son : rien ne joue.
+#63 LAYOUT LABEL « knob_15 » long press without text nor description
+#63 LAYOUT LABEL « knob_18 » long press without text nor description
+#63 > glisse 500 650 500 450
+#63 DOIGT rien
+#64 ROUTE tab_Sons | MODE pro | EMPREINTE abec209ce9 | project=p-57ad804a no tuto
+#64 SON Son : rien ne joue.
+#64 LAYOUT LABEL « knob_2 » long press without text nor description
+#64 > appui-long 217 616
+#64 DOIGT knob_2 « 厚み（デチューン） »
+#65 ROUTE dialogue:knob_automate | MODE pro | EMPREINTE a905e0d978 | project=p-57ad804a no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 244 693
+#65 DOIGT knob_automate « オートメーション »
+#66 ROUTE dialogue:automate_sheet | MODE pro | EMPREINTE 3b0dc15522 | project=p-57ad804a no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT OVERLAP « オートメーション » over the touchable « パネルを閉じる » (172 x 96 dp)
+#66 LAYOUT OVERLAP « 厚み（デチューン） · リード » over the touchable « パネルを閉じる » (182 x 75 dp)
+#66 LAYOUT OVERLAP « 設定のカーブを指で描こう（または2回タップで直線）。曲の間、自動で動きます。カーブはすべてミックスにもあります。 » over the touchable « パネルを閉じる » (323 x 176 dp)
+#66 LAYOUT OVERLAP « リード » over the touchable « パネルを閉じる » (75 x 37 dp)
+#66 LAYOUT OVERLAP « 厚み（デチューン） » over the touchable « パネルを閉じる » (129 x 75 dp)
+#66 LAYOUT OVERLAP « 空にする » over the touchable « パネルを閉じる » (105 x 38 dp)
+#66 LAYOUT OVERLAP « ループ » over the touchable « パネルを閉じる » (77 x 38 dp)
+#66 LAYOUT OVERLAP « パートごと » over the touchable « パネルを閉じる » (131 x 38 dp)
+#66 LAYOUT OVERLAP « 曲 » over the touchable « パネルを閉じる » (26 x 38 dp)
+#66 LAYOUT OVERLAP « 1小節に1ポイント » over the touchable « パネルを閉じる » (205 x 38 dp)
+#66 LAYOUT OVERLAP « 1拍に1ポイント（¼小節） » over the touchable « パネルを閉じる » (253 x 25 dp)
+#66 > glisse 480 1050 480 300
+#66 DOIGT rien
+#67 ROUTE dialogue:automate_sheet | MODE pro | EMPREINTE 93958d6342 | project=p-57ad804a no tuto
+#67 SON Son : rien ne joue.
+#67 LAYOUT OVERLAP « 1拍に1ポイント（¼小節） » over the touchable « パネルを閉じる » (253 x 75 dp)
+#67 LAYOUT OVERLAP « 曲全体（100 小節）で1拍に1つの値（¼小節）。ポイント間はなめらかに変化します。 » over the touchable « パネルを閉じる » (321 x 107 dp)
+#67 LAYOUT OVERLAP « 描く » over the touchable « パネルを閉じる » (52 x 38 dp)
+#67 LAYOUT OVERLAP « 直線 » over the touchable « パネルを閉じる » (52 x 38 dp)
+#67 LAYOUT OVERLAP « 範囲 » over the touchable « パネルを閉じる » (52 x 38 dp)
+#67 LAYOUT OVERLAP « スムーズ » over the touchable « パネルを閉じる » (103 x 38 dp)
+#67 LAYOUT OVERLAP « ×2 » over the touchable « パネルを閉じる » (33 x 31 dp)
+#67 LAYOUT OVERLAP « 1〜50 小節 » over the touchable « パネルを閉じる » (135 x 38 dp)
+#67 LAYOUT OVERLAP « 100% » over the touchable « パネルを閉じる » (51 x 23 dp)
+#67 LAYOUT OVERLAP « 50% » over the touchable « パネルを閉じる » (50 x 28 dp)
+#67 LAYOUT OVERLAP « 0% » over the touchable « パネルを閉じる » (42 x 32 dp)
+#67 LAYOUT OVERLAP « 小節 » over the touchable « パネルを閉じる » (50 x 7 dp)
+#67 LAYOUT CONTRAST « 小節 » 1.22:1 (needs 4.5:1, 12 sp)
+#67 > glisse 130 1090 480 960
+#67 DOIGT rien
+#68 ROUTE dialogue:automate_sheet | MODE pro | EMPREINTE 93958d6342 | project=p-57ad804a no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 57 108
+#68 DOIGT rien
+#69 ROUTE dialogue:automate_sheet | MODE pro | EMPREINTE 93958d6342 | project=p-57ad804a no tuto
+#69 SON Son : rien ne joue.
+#69 > glisse 480 400 480 900
+#69 DOIGT auto_res_beat_7 « 1拍に1ポイント（¼小節） »
+#70 ROUTE dialogue:automate_sheet | MODE pro | EMPREINTE ebd28de96c | project=p-57ad804a no tuto
+#70 SON Son : rien ne joue.
+#70 LAYOUT OVERLAP « 厚み（デチューン） · リード » over the touchable « パネルを閉じる » (182 x 5 dp)
+#70 > glisse 57 596 57 500
+#70 DOIGT rien
+#71 ROUTE dialogue:automate_sheet | MODE pro | EMPREINTE 5deb7de00a | project=p-57ad804a no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT OVERLAP « 設定のカーブを指で描こう（または2回タップで直線）。曲の間、自動で動きます。カーブはすべてミックスにもあります。 » over the touchable « パネルを閉じる » (323 x 133 dp)
+#71 > retour
+#71 RETOUR
+#72 ROUTE tab_Sons | MODE pro | EMPREINTE abec209ce9 | project=p-57ad804a no tuto
+#72 SON Son : rien ne joue.
+#72 > glisse 500 640 500 520
+#72 DOIGT rien
+#73 ROUTE tab_Sons | MODE pro | EMPREINTE 7f444c1b1c | project=p-57ad804a no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT LABEL « knob_5 » long press without text nor description
+#73 > glisse 181 585 330 585
+#73 DOIGT dans:synth « 厚み（デチューン） »
+#74 ROUTE tab_Sons | MODE pro | EMPREINTE 9f61499a5f | project=p-57ad804a no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 309 888
+#74 DOIGT thumb_play « 曲を再生 »
+#75 ROUTE tab_Sons | MODE pro | EMPREINTE 2ae3166f06 | project=p-57ad804a no tuto
+#75 SON Son : le morceau joue (partie « E »).
+#75 LAYOUT CUT « 鍵盤 » drawn past its parent's edge (down, 32 dp shown of 38)
+#75 > glisse 200 640 200 480
+#75 DOIGT rien (texte « 曲を再生中：グリッドをタップすると、このパートが手元でループします。 »)
+#76 ROUTE tab_Sons | MODE pro | EMPREINTE b8a4ea8238 | project=p-57ad804a no tuto
+#76 SON Son : le morceau joue (partie « E »).
+#76 > touche 469 379
+#76 DOIGT track_sound_2 « リード の音を変更 »
+#77 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 7cf6319adc | project=p-57ad804a no tuto
+#77 SON Son : le morceau joue (partie « E »).
+#77 LAYOUT CUT « ノコギリ波 · 7 ボイス · ロングトーン » ellipsized (« … »)
+#77 LAYOUT OVERLAP « リード » over the touchable « パネルを閉じる » (84 x 42 dp)
+#77 LAYOUT OVERLAP « リード » over the touchable « パネルを閉じる » (78 x 39 dp)
+#77 LAYOUT OVERLAP « ノコギリ波 · ロングトーン » over the touchable « パネルを閉じる » (192 x 68 dp)
+#77 LAYOUT OVERLAP « 矩形波リード » over the touchable « パネルを閉じる » (156 x 39 dp)
+#77 LAYOUT OVERLAP « 矩形波 · ロングトーン » over the touchable « パネルを閉じる » (167 x 68 dp)
+#77 LAYOUT OVERLAP « アシッドリード » over the touchable « パネルを閉じる » (181 x 39 dp)
+#77 LAYOUT OVERLAP « スーパーソウ » over the touchable « パネルを閉じる » (156 x 39 dp)
+#77 LAYOUT OVERLAP « ノコギリ波 · 7 ボイス · ロングトーン » over the touchable « パネルを閉じる » (191 x 15 dp)
+#77 > glisse 250 1100 250 300
+#77 DOIGT synth_sounds_19 « スーパーソウ »
+#78 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 20c2edf3a2 | project=p-57ad804a no tuto
+#78 SON Son : le morceau joue (partie « E »).
+#78 LAYOUT CUT « ノコギリ波 · 4 ボイス · ロングトーン » ellipsized (« … »)
+#78 LAYOUT OVERLAP « ノコギリ波 · 7 ボイス · ロングトーン » over the touchable « パネルを閉じる » (191 x 68 dp)
+#78 LAYOUT OVERLAP « トランスリード » over the touchable « パネルを閉じる » (181 x 39 dp)
+#78 LAYOUT OVERLAP « ノコギリ波 · 4 ボイス · ロングトーン » over the touchable « パネルを閉じる » (191 x 68 dp)
+#78 LAYOUT OVERLAP « フーバー » over the touchable « パネルを閉じる » (104 x 39 dp)
+#78 LAYOUT OVERLAP « ランダム » over the touchable « パネルを閉じる » (105 x 38 dp)
+#78 LAYOUT OVERLAP « この音を残す » over the touchable « パネルを閉じる » (110 x 27 dp)
+#78 LAYOUT OVERLAP « 「この音を残す」でお気に入りに保存。どのプロジェクトでも使えます。 » over the touchable « パネルを閉じる » (323 x 95 dp)
+#78 > touche 396 946
+#78 DOIGT synth_sounds_save « この音を残す »
+#78 DIALOGUE 0.3 s
+#79 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE e9512ae5c4 | project=p-57ad804a no tuto
+#79 SON Son : le morceau joue (partie « F »).
+#79 LAYOUT CONTRAST « サウンド名 » 3.26:1 (needs 4.5:1, 13 sp)
+#79 > retour
+#79 RETOUR
+#79 DIALOGUE 0.2 s
+#80 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE be04efcb5d | project=p-57ad804a no tuto
+#80 SON Son : le morceau joue (partie « F »).
+#80 > touche 396 946
+#80 DOIGT synth_sounds_save « この音を残す »
+#80 DIALOGUE 0.2 s
+#81 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE e9512ae5c4 | project=p-57ad804a no tuto
+#81 SON Son : le morceau joue (partie « F »).
+#81 > touche 446 720
+#81 DOIGT synth_sounds_name_ok « 残す »
+#81 DIALOGUE 0.3 s
+#82 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 4ac2c8313e | project=p-57ad804a no tuto
+#82 SON Son : le morceau joue (partie « F »).
+#82 LAYOUT OVERLAP « 「マイサウンド 1」の名前を変更 » over the touchable « パネルを閉じる » (280 x 67 dp)
+#82 LAYOUT OVERLAP « リアル楽器 » over the touchable « パネルを閉じる » (129 x 36 dp)
+#82 LAYOUT OVERLAP « 1音ずつ収録。ダウンロードは1回だけ（Wi-Fi 推奨）。それまではシンセの音で鳴ります。 » over the touchable « パネルを閉じる » (323 x 141 dp)
+#82 LAYOUT OVERLAP « ストリングス » over the touchable « パネルを閉じる » (156 x 39 dp)
+#82 LAYOUT OVERLAP « ダウンロード：9 MB » over the touchable « パネルを閉じる » (186 x 68 dp)
+#82 LAYOUT OVERLAP « ピチカート・ストリングス » over the touchable « パネルを閉じる » (216 x 27 dp)
+#82 LAYOUT OVERLAP « ダウンロード：2 MB » over the touchable « パネルを閉じる » (186 x 27 dp)
+#82 > retour
+#82 RETOUR
+#82 DIALOGUE 0.2 s
+#83 ROUTE tab_Sons | MODE pro | EMPREINTE daa01b25ea | project=p-57ad804a no tuto
+#83 SON Son : le morceau joue (partie « F »).
+#83 > touche 271 1032
+#83 DOIGT tab_Mix « ミックス »
+#84 ROUTE console/tab_Mix | MODE pro | EMPREINTE 8e5491d4a2 | project=p-57ad804a no tuto
+#84 SON Son : le morceau joue (partie « C »).
+#84 LAYOUT CONTRAST « ? » 3.92:1 (needs 4.5:1, 12 sp)
+#84 > touche 433 513
+#84 DOIGT strip_more_6 « リード »
+#85 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 952a01201c | project=p-57ad804a no tuto
+#85 SON Son : le morceau joue (partie « C »).
+#85 LAYOUT OVERLAP « リード » over the touchable « パネルを閉じる » (103 x 51 dp)
+#85 LAYOUT OVERLAP « ミュート » over the touchable « パネルを閉じる » (105 x 38 dp)
+#85 LAYOUT OVERLAP « ソロ » over the touchable « パネルを閉じる » (52 x 38 dp)
+#85 LAYOUT OVERLAP « 音量 » over the touchable « パネルを閉じる » (56 x 42 dp)
+#85 LAYOUT OVERLAP « +0.0 dB » over the touchable « パネルを閉じる » (97 x 31 dp)
+#85 LAYOUT OVERLAP « パン » over the touchable « パネルを閉じる » (57 x 42 dp)
+#85 LAYOUT OVERLAP « ? » over the touchable « パネルを閉じる » (13 x 29 dp)
+#85 LAYOUT OVERLAP « 右 12% » over the touchable « パネルを閉じる » (92 x 38 dp)
+#85 LAYOUT OVERLAP «  動くもの（3） » over the touchable « パネルを閉じる » (86 x 113 dp)
+#85 LAYOUT OVERLAP «  カーブ » over the touchable « パネルを閉じる » (84 x 38 dp)
+#85 LAYOUT OVERLAP « エフェクト » over the touchable « パネルを閉じる » (130 x 38 dp)
+#85 LAYOUT OVERLAP « 使用中のエフェクト：5 / 8 » over the touchable « パネルを閉じる » (319 x 38 dp)
+#85 LAYOUT OVERLAP « 1. ソフトクリッパー » over the touchable « パネルを閉じる » (235 x 38 dp)
+#85 LAYOUT OVERLAP « 再生パート： » over the touchable « パネルを閉じる » (149 x 37 dp)
+#85 LAYOUT OVERLAP « すべて » over the touchable « パネルを閉じる » (76 x 38 dp)
+#85 LAYOUT OVERLAP « A · イントロ » over the touchable « パネルを閉じる » (41 x 38 dp)
+#85 LAYOUT OVERLAP « 2. コーラス » over the touchable « パネルを閉じる » (135 x 8 dp)
+#85 LAYOUT CONTRAST « 2. コーラス » 1.61:1 (needs 4.5:1, 14 sp)
+#85 > touche 144 675
+#85 DOIGT strip_moves_6 «  動くもの（3） »
+#86 ROUTE dialogue:what_plays | MODE pro | EMPREINTE 2e73c5637e | project=p-57ad804a no tuto
+#86 SON Son : le morceau joue (partie « C »).
+#86 LAYOUT CONTRAST « 閉じる » 3.63:1 (needs 4.5:1, 14 sp)
+#86 > glisse 400 900 400 300
+#86 DOIGT rien
+#87 ROUTE dialogue:what_plays | MODE pro | EMPREINTE 12d692110b | project=p-57ad804a no tuto
+#87 SON Son : le morceau joue (partie « C »).
+#87 LAYOUT CONTRAST « 全トラックを見る » 3.63:1 (needs 4.5:1, 14 sp)
+#87 > glisse 200 950 200 250
+#87 DOIGT rien (texte « リバーブを多く/少なく：空間と奥行き。 曲全体で。 20 % から 50 % へ »)
+#88 ROUTE dialogue:what_plays | MODE pro | EMPREINTE f0cf6a110e | project=p-57ad804a no tuto
+#88 SON Son : le morceau joue (partie « C »).
+#88 > glisse 200 950 200 450
+#88 DOIGT rien (texte « 曲全体で。 Live ページから書き込み。 85 % まで上がって、また下がりま »)
+#89 ROUTE dialogue:what_plays | MODE pro | EMPREINTE 62b6282153 | project=p-57ad804a no tuto
+#89 SON Son : le morceau joue (partie « C »).
+#89 > touche 407 602
+#89 DOIGT act_lane_5_go « 編集 »
+#90 ROUTE console/tab_Mix | MODE pro | EMPREINTE 89665e4a3c | project=p-57ad804a no tuto
+#90 SON Son : le morceau joue (partie « C »).
+#90 > touche 364 399
+#90 DOIGT auto_right_5
+#91 ROUTE console/tab_Mix | MODE pro | EMPREINTE d1b745cff4 | project=p-57ad804a no tuto
+#91 SON Son : le morceau joue (partie « C »).
+#91 LAYOUT CUT « 57 » lines cut (taller than its box) + drawn past its parent's edge (down, 18 dp shown of 32)
+#91 LAYOUT CUT « 65 » lines cut (taller than its box) + drawn past its parent's edge (down, 18 dp shown of 32)
+#91 LAYOUT CUT « 73 » lines cut (taller than its box) + drawn past its parent's edge (down, 18 dp shown of 32)
+#91 LAYOUT CUT « I · サビ 3 » ellipsized (« … »)
+#91 LAYOUT CUT « D · ブリッジ » ellipsized (« … »)
+#91 > touche 377 393
+#91 DOIGT auto_right_5
+#92 ROUTE console/tab_Mix | MODE pro | EMPREINTE 448d509f46 | project=p-57ad804a no tuto
+#92 SON Son : le morceau joue (partie « G »).
+#92 > touche 309 888
+#92 DOIGT thumb_play « 停止 »
+#93 ROUTE console/tab_Mix | MODE pro | EMPREINTE da6c007bad | project=p-57ad804a no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 352 393
+#93 DOIGT auto_right_5
+#94 ROUTE console/tab_Mix | MODE pro | EMPREINTE 4ba3e16be8 | project=p-57ad804a no tuto
+#94 SON Son : rien ne joue.
+#94 > touche 377 393
+#94 DOIGT auto_right_5
+#95 ROUTE console/tab_Mix | MODE pro | EMPREINTE bf1689ac43 | project=p-57ad804a no tuto
+#95 SON Son : rien ne joue.
+#95 LAYOUT CUT « 81 » lines cut (taller than its box) + drawn past its parent's edge (down, 18 dp shown of 32)
+#95 LAYOUT CUT « 89 » lines cut (taller than its box) + drawn past its parent's edge (down, 18 dp shown of 32)
+#95 LAYOUT CUT « 97 » lines cut (taller than its box) + drawn past its parent's edge (down, 18 dp shown of 32)
+#95 LAYOUT CUT « J · エンディング » ellipsized (« … »)
+#95 > glisse 140 480 500 600
+#95 DOIGT rien
+#96 ROUTE console/tab_Mix | MODE pro | EMPREINTE bf1689ac43 | project=p-57ad804a no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 299 238
+#96 DOIGT auto_smooth_5 « スムーズ »
+#97 ROUTE console/tab_Mix | MODE pro | EMPREINTE bf1689ac43 | project=p-57ad804a no tuto
+#97 SON Son : rien ne joue.
+#97 LAYOUT CONTRAST « スムーズ » 4.12:1 (needs 4.5:1, 14 sp)
+#97 > glisse 400 320 400 760
+#97 DOIGT rien (texte « フェーダーをスライドで音量。トラック名をタップでエフェクトとカーブ。 »)
+#98 ROUTE console/tab_Mix | MODE pro | EMPREINTE 29a95cda48 | project=p-57ad804a no tuto
+#98 SON Son : rien ne joue.
+#98 > glisse 270 330 270 770
+#98 DOIGT rien (texte « 曲全体（100 小節）で1拍に1つの値（¼小節）。ポイント間はなめらかに変化しま »)
+#99 ROUTE console/tab_Mix | MODE pro | EMPREINTE f164f55ff5 | project=p-57ad804a no tuto
+#99 SON Son : rien ne joue.
+#99 > glisse 300 330 300 770
+#99 DOIGT rien (texte «  »)
+#100 ROUTE console/tab_Mix | MODE pro | EMPREINTE e0d7209e7d | project=p-57ad804a no tuto
+#100 SON Son : rien ne joue.
+#100 > touche 160 1032
+#100 DOIGT tab_Sons « サウンド »
+#101 ROUTE tab_Sons | MODE pro | EMPREINTE 8af2211a68 | project=p-57ad804a no tuto
+#101 SON Son : rien ne joue.
+#101 LAYOUT LABEL « knob_24 » long press without text nor description
+#101 LAYOUT LABEL « knob_25 » long press without text nor description
+#101 > glisse 500 650 500 100
+#101 DOIGT rien
+#102 ROUTE tab_Sons | MODE pro | EMPREINTE 74095993be | project=p-57ad804a no tuto
+#102 SON Son : rien ne joue.
+#102 LAYOUT CONTRAST « ? » 4.40:1 (needs 4.5:1, 12 sp)
+#102 LAYOUT CONTRAST « 使用中のエフェクト：5 / 8 » 4.37:1 (needs 4.5:1, 14 sp)
+#102 > glisse 200 520 200 900
+#102 DOIGT rien
+#103 ROUTE tab_Sons | MODE pro | EMPREINTE 2928a61967 | project=p-57ad804a no tuto
+#103 SON Son : rien ne joue.
+#103 LAYOUT LABEL « knob_23 » long press without text nor description
+#103 > touche 487 142
+#103 DOIGT top_play « このパートを再生 »
+#104 ROUTE tab_Sons | MODE pro | EMPREINTE b47c16606b | project=p-57ad804a no tuto
+#104 SON Son : la musique du projet joue en boucle.
+#104 > glisse 225 567 380 567
+#104 DOIGT rien (texte « ループ中（⟳ ループ）。▶でこのパートだけ再生。 »)
+#105 ROUTE tab_Sons | MODE pro | EMPREINTE c5580015eb | project=p-57ad804a no tuto
+#105 SON Son : la musique du projet joue en boucle.
+#105 > glisse 225 657 380 657
+#105 DOIGT dans:synth « ユニゾンの広がり »
+#106 ROUTE tab_Sons | MODE pro | EMPREINTE 5ac63bb184 | project=p-57ad804a no tuto
+#106 SON Son : la musique du projet joue en boucle.
+#106 > glisse 200 560 200 1100
+#106 DOIGT rien (texte « ループ中（⟳ ループ）。▶でこのパートだけ再生。 »)
+#107 ROUTE tab_Sons | MODE pro | EMPREINTE 4ef3738914 | project=p-57ad804a no tuto
+#107 SON Son : la musique du projet joue en boucle.
+#107 > fin
+#107 BENCH-VERDICT ok where=seat.fin
+#107 FIN : fin

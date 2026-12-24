@@ -1,0 +1,51 @@
+Écran 10 (588x1278)
+icône ← @ 54,36
+texte « Atölye » @ 132,23
+texte « 46 parça · 1 şarkı » @ 174,54
+bouton « Tümü » [sélectionné] @ 72,120
+bouton « Vokal » @ 188,120
+bouton « Davul » @ 305,120
+bouton « Bas » @ 412,120
+bouton « Kalan » @ 517,120
+champ (loupe) « Adına göre parça ara » contenu «  » @ 294,210
+icône ⌃ «  Ma chanson préférée » @ 258,324
+icône (poubelle) @ 510,324
+texte « 46 parça » @ 126,385
+texte « · » @ 180,385
+texte « 56 MB » @ 221,385
+bouton ▶ « Davul · Vuruş 1 2,0 sn · Davul » @ 165,475
+icône ⋮ @ 252,476
+bouton ▶ « Davul · Vuruş 2 1,1 sn · Davul » @ 423,475
+icône ⋮ @ 510,476
+bouton ▶ « Davul · Vuruş 3 0,1 sn · Davul » @ 165,592
+icône ⋮ @ 252,593
+bouton ▶ « Davul · Vuruş 4 0,3 sn · Davul » @ 423,592
+icône ⋮ @ 510,593
+bouton ▶ « Davul · Vuruş 5 0,3 sn · Davul » @ 165,709
+icône ⋮ @ 252,710
+bouton ▶ « Davul · Vuruş 6 0,3 sn · Davul » @ 423,709
+icône ⋮ @ 510,710
+bouton ▶ « Davul · Vuruş 7 0,5 sn · Davul » [coupé] @ 165,807
+icône ⋮ [coupé] @ 252,818
+bouton ▶ « Davul · Vuruş 8 0,3 sn · Davul » [coupé] @ 423,807
+icône ⋮ [coupé] @ 510,818
+texte « Dinlemek için bir parçaya dokun, sonra nereye koyacağını seç. » @ 294,882
+bouton (quatre carrés) « Bir pad'e » [désactivé] @ 107,966
+bouton (lignes et note) « Şarkıya » [désactivé] @ 294,966
+bouton (neuf points) « Live'a » [désactivé] @ 481,966
+icône (dossier ouvert) « Parçalar » @ 48,1062
+icône ↶ « Geri al » [désactivé] @ 130,1062
+icône ↷ « Yinele » [désactivé] @ 197,1062
+bouton ▶ « şarkı » @ 273,1062
+texte « 120 Tempo » @ 363,1062
+icône (trois points reliés) « Paylaş » @ 444,1062
+icône (boussole) « Rehber 5 % » [état « daraltıldı »] @ 530,1062
+onglet (ligne brisée et points) « Yapı » @ 54,1158
+onglet (touches de piano) « Sesler » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Diğer » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

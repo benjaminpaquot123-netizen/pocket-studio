@@ -1,0 +1,4 @@
+Écran 29 (540x1170)
+texte « Il Mix semplice » @ 164,429
+texte « Alza il cursore di ciò che deve sentirsi, abbassa ciò che disturba. Sotto “Uscita”, una parola giudica il volume finale: “Bene” o “Forte e pulito” vuol dire pronto da condividere; “Satura”, abbassa l'uscita. “Riporta tutto alla normalità” rimette i volumi di partenza. » @ 270,567
+texte « Capito » @ 452,729

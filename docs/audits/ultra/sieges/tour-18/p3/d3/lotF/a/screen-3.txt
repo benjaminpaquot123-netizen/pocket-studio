@@ -1,0 +1,121 @@
+Écran 3 (1920x1200)
+icône ← @ 51,45
+bouton ▶ @ 1569,45
+icône − @ 1647,45
+texte « 124 Tempo » @ 1713,45
+icône + @ 1779,45
+texte « REC » @ 1860,45
+texte « Pad Live » @ 787,45
+bouton « ? » @ 1511,45
+bouton @ 156,209
+dessin « Padinstellingen, pad A1 » @ 40,114
+image (curseurs) @ 40,114
+texte « loop » @ 257,111
+texte « Kick-loop » @ 77,304
+bouton @ 443,209
+dessin « Padinstellingen, pad A2 » @ 327,114
+image (curseurs) @ 327,114
+texte « slag » @ 545,111
+texte « Clap » @ 338,304
+bouton @ 730,209
+dessin « Padinstellingen, pad A3 » @ 614,114
+image (curseurs) @ 614,114
+texte « loop » @ 831,111
+texte « Acid 303-loop » @ 676,304
+bouton @ 1017,209
+dessin « Padinstellingen, pad A4 » @ 901,114
+image (curseurs) @ 901,114
+texte « loop » @ 1118,111
+texte « Bas-loop » @ 935,304
+bouton ▶ @ 1186,209
+bouton @ 156,453
+dessin « Padinstellingen, pad A5 » @ 40,358
+image (curseurs) @ 40,358
+texte « slag » @ 258,355
+texte « Toeter » @ 62,548
+bouton @ 443,453
+dessin « Padinstellingen, pad A6 » @ 327,358
+image (curseurs) @ 327,358
+texte « slag » @ 545,355
+texte « Laser » @ 344,548
+bouton @ 730,453
+dessin « Padinstellingen, pad A7 » @ 614,358
+image (curseurs) @ 614,358
+texte « slag » @ 832,355
+texte « Sirene » @ 636,548
+bouton @ 1017,453
+dessin « Padinstellingen, pad A8 » @ 901,358
+image (curseurs) @ 901,358
+texte « slag » @ 1119,355
+texte « Kreet ‘Go go go!’ » @ 976,548
+bouton ▶ @ 1186,453
+bouton @ 156,697
+dessin « Padinstellingen, pad A9 » @ 40,602
+image (curseurs) @ 40,602
+texte « slag » @ 258,599
+texte « Kick » @ 51,792
+bouton @ 443,697
+dessin « Padinstellingen, pad A10 » @ 327,602
+image (curseurs) @ 327,602
+texte « slag » @ 545,599
+texte « Snare » @ 345,792
+bouton @ 730,697
+dessin « Padinstellingen, pad A11 » @ 614,602
+image (curseurs) @ 614,602
+texte « slag » @ 832,599
+texte « Hi-hat » @ 634,792
+bouton @ 1017,697
+dessin « Padinstellingen, pad A12 » @ 901,602
+image (curseurs) @ 901,602
+texte « slag » @ 1119,599
+texte « Open hi-hat » @ 950,792
+bouton ▶ @ 1186,697
+bouton @ 156,941
+dessin « Padinstellingen, pad A13 » @ 40,846
+image (curseurs) @ 40,846
+texte « slag » @ 258,843
+texte « Opbouw » @ 71,1036
+bouton @ 443,941
+dessin « Padinstellingen, pad A14 » @ 327,846
+image (curseurs) @ 327,846
+texte « slag » @ 545,843
+texte « Impact » @ 350,1036
+bouton @ 730,941
+dessin « Padinstellingen, pad A15 » @ 614,846
+image (curseurs) @ 614,846
+texte « slag » @ 832,843
+texte « Drop » @ 627,1036
+bouton @ 1017,941
+dessin « Padinstellingen, pad A16 » @ 901,846
+image (curseurs) @ 901,846
+texte « slag » @ 1119,843
+texte « ‘Go!’ » @ 914,1036
+bouton ▶ @ 1186,941
+onglet « A » [sélectionné] @ 1263,132
+onglet « B » @ 1332,132
+onglet « C » @ 1401,132
+onglet « D » @ 1470,132
+bouton (notes sur une pile) « Feest » @ 1577,132
+bouton ★ «  Uitdaging » @ 1801,132
+bouton « ? » @ 1666,132
+texte « LIVE-EFFECTEN » @ 1301,207
+bouton « ? » @ 1400,207
+texte « Druk en houd vast » @ 1814,207
+bouton @ 1333,286
+texte « Filter » @ 1333,274
+texte « laag ↔ hoog » @ 1333,301
+bouton @ 1563,286
+texte « Echo » @ 1563,274
+texte « bij het uitgaan » @ 1563,301
+bouton @ 1793,286
+texte « Roll » @ 1793,274
+texte « 1/16 » @ 1793,301
+texte « ● REC: je optreden, in Nummer · Hieronder: je loop, op een pad of in een blok » @ 1563,359
+bouton ■ « Alles stoppen » @ 1272,1081
+bouton « Opnemen wat ik speel » @ 1505,1074
+bouton ⋯ « Meer » @ 1824,1074
+bouton « ? » @ 1712,1081
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noteren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 828,1170

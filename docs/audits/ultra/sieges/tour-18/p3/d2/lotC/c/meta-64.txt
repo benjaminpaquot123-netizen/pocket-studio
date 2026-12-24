@@ -1,0 +1,2 @@
+route=plus_tiles_compact
+nouvelle=0

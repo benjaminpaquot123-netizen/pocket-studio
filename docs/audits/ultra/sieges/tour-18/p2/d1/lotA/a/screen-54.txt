@@ -1,0 +1,33 @@
+Écran 54 (588x1278)
+dessin @ 294,36
+texte « Parte 1 · A » @ 102,96
+texte « Fechar » @ 510,108
+texte « 2 comp.  ·  × 2 » @ 98,129
+texte « Volta em vários pontos da música (2). Modificar: » @ 266,174
+bouton (étincelles) « Só esta » @ 156,246
+bouton (crayon) « Todas as 2 » @ 432,246
+bouton (barres de son) « Virada no fim » @ 156,345
+bouton ❚❚ « Break depois · 4 comp. » @ 432,345
+bouton ❚❚ « Break depois · 8 comp. » @ 156,444
+bouton (courbe qui monte) « Subida antes · 4 comp. » [désactivé] @ 432,444
+bouton (courbe qui monte) « Subida antes · 8 comp. » [désactivé] @ 156,543
+bouton (haut-parleur et ondes) « Fade-in » @ 432,543
+bouton (haut-parleur et une onde) « Fade-out » @ 156,642
+bouton (drapeau) « Adicionar um final » @ 432,642
+bouton + « Adicionar uma estrofe » @ 156,741
+texte « Energia: 3 » @ 75,813
+bouton « 1 · pads » @ 87,879
+bouton « 2 · + baixo » @ 238,879
+bouton « 3 · + bateria » [sélectionné] @ 410,879
+bouton « 4 · no máximo » @ 121,960
+texte « Duração » @ 67,1026
+champ « compassos » contenu « 2 » @ 364,1105
+icône ✕ @ 411,1112
+icône − @ 60,1105
+icône + @ 141,1105
+texte « ×2 » @ 229,1105
+texte « OK » [désactivé] @ 499,1105
+texte « Parte » @ 50,1184
+icône (crayon) « Renomear » [coupé] @ 111,1246
+icône ↑ « Subir » [désactivé, coupé] @ 266,1246
+icône ↓ « Descer » [coupé] @ 406,1246

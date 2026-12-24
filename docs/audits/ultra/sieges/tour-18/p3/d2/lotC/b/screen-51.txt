@@ -1,0 +1,49 @@
+Écran 51 (588x1278)
+icône (dossier ouvert) ✓ « Mi primer ritmo Guardado » @ 144,42
+texte « Pro » @ 316,42
+bouton « A » ▾ @ 391,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+bouton « Bajo redondo » ⋮ [coupé] @ 64,186
+icône ♪ « Sonido » @ 183,186
+bouton « Efectos » @ 334,186
+bouton + «  Pista » @ 497,186
+image ← @ 10,187
+texte « Parte: A » @ 61,249
+dessin « Fa2 » [coupé] @ 69,278
+dessin « Mi2 » @ 69,302
+dessin « Re#2 » @ 69,332
+dessin « Re2 » @ 69,362
+dessin « Do#2 » @ 69,392
+texte « Do2 » @ 69,422
+dessin « Si1 » @ 69,452
+dessin « La#1 » @ 69,482
+dessin « La1 » @ 69,512
+dessin « Sol#1 » @ 69,542
+dessin « Sol1 » @ 69,572
+dessin « Fa#1 » @ 69,602
+dessin « Fa1 » @ 69,632
+dessin « Mi1 » @ 69,662
+dessin « Re#1 » @ 69,692
+dessin « Cuadrícula de notas: 4 notas » [coupé] @ 321,488
+texte « Fuerza » @ 69,728
+texte « Toca una casilla: añade una nota. Toca una nota: la quita. Mantén pulsado: su menú (copiar, borrar…). Desliza: mueve; el extremo: alarga. Números arriba: un compás entero. Carril de abajo: desliza para ajustar la fuerza. » @ 294,876
+titre « IMPORTAR NOTAS » [coupé] @ 158,1016
+icône (dossier ouvert) « Canciones » @ 51,1062
+icône ↶ « Deshacer » @ 138,1062
+icône ↷ « Rehacer » [désactivé] @ 207,1062
+bouton ▶ « la canción » @ 284,1062
+texte « 100 Tempo » @ 374,1062
+icône (trois points reliés) « Compartir » @ 456,1062
+icône (boussole) « Guía 25 % » [état « plegado »] @ 536,1062
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

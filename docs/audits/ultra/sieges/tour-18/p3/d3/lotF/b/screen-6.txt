@@ -1,0 +1,41 @@
+Écran 6 (616x1371)
+icône (dossier ouvert) « Acid techno » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 138  Tempo » @ 83,114
+icône « Montée mesure 57/176 » ▾ @ 269,114
+bouton « ? » @ 571,114
+titre « MES PISTES » @ 128,204
+texte « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » @ 308,261
+bouton « Batterie Changer le son » › @ 190,342
+bouton ▶ « Écouter seule » @ 420,342
+icône (curseurs) @ 538,342
+bouton « Acid 303 Changer le son » › @ 190,452
+bouton ▶ « Écouter seule » @ 420,452
+icône (curseurs) @ 538,452
+bouton « Souffle montant Changer le son » › @ 190,562
+bouton ▶ « Écouter seule » @ 420,562
+icône (curseurs) @ 538,562
+titre « LE MORCEAU » @ 154,691
+bouton « ? » @ 245,691
+texte « Touche une partie pour régler sa longueur ; ▶ la joue juste après celle en cours. » @ 308,752
+texte « Plan : Intro → Groove ×2 → Montée → Drop → Break → Montée → Drop → Intro → Fin » @ 308,821
+texte « 176 mesures · 5:06 » @ 308,875
+bouton (boussole) « Guide » ⌄ [état « ouvert »] @ 308,951
+texte « Le Guide lit ton morceau… » @ 167,1011
+texte « ↓ La suite » @ 308,1089
+icône ↶ « Annuler » [désactivé] @ 74,1155
+image ↷ @ 184,1145
+bouton ■ « le morceau » @ 302,1155
+texte « 138 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

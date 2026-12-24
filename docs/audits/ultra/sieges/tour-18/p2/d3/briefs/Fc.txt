@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p2/d3/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p2/d3/lotF/c (seat c, lot F; lang es, device phone, font 100, mode pro, options amenee=padlive, mission padlive, budget 120 gestures).
+Profile (id t182-Fc): 33 ans, entraîne une équipe de foot ; confirmé, connaît les pistes, les effets et le mixage ; n'aime pas les longues explications. Création : Règle ta planche pour un set drum & bass : certains carrés tournent, d'autres ne sonnent que si tu les tiens. Fonctions : LIV-079 = Choisir ce que fait un pad quand je le touche : Coup, Boucle ou Tenir ; LIV-080 = Faire qu'un seul pad d'un groupe joue à la fois ; LIV-081 = Choisir la longueur de la boucle d'un pad ; LIV-082 = Régler le volume d'un pad ; LIV-083 = Remplacer le son d'un pad ; LIV-084 = Vider un pad de Pad Live. Act as this person (habits, patience, vocabulary).
+Mission padlive; its 3 goals (ids, the bench checks them): son (un pad sonne au 1er toucher), stop (tout s'arrête quand tu le demandes), prise (une performance est enregistrée).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P069 | « Coup : le son joue une fois à chaque toucher. Boucle : un toucher le lance en rythme, un autre l'arrête. Tenir : il joue tant que ton doigt reste sur le pad. »
+  - id=P070 | « Un seul à la fois : les pads d'un même groupe se coupent entre eux » / « Attaque et fin : le son arrive en douceur… s'éteint doucement »
+Your report docs/audits/ultra/sieges/tour-18/p2/d3/lotF/c/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

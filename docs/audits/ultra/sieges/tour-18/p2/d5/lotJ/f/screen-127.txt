@@ -1,0 +1,9 @@
+Écran 127 (1200x540)
+icône ✕ @ 1140,60
+texte « Tuto de A à Z » @ 564,60
+bouton « 7 Comprendre les parties 4/5 » [coupé] @ 600,123
+bouton « 8 Construis tes parties 0/2 » @ 600,184
+bouton « 9 Range tes parties 0/2 » [coupé] @ 600,246
+bouton « Revenir en Simple » @ 600,312
+bouton ↺ «  Recommencer le tuto (nouveau morceau vide) » @ 600,396
+texte « Quitter le tuto (tu pourras le reprendre) » @ 600,480

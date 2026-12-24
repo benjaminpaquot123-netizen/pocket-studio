@@ -1,0 +1,59 @@
+Écran 61 (540x1170)
+icône ✓ « Mon projet 1 Sauvegardé » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 151,114
+bouton « A » ▾ @ 333,114
+icône ● @ 408,114
+bouton ■ « cette partie » @ 487,114
+bouton « 116  BPM » @ 73,186
+icône (flèches en boucle) « A en boucle mes. 8/8 » [désactivé] @ 252,186
+bouton « ? » @ 495,186
+onglet « Remix Séparer » [coupé] @ 67,258
+bouton « Accords Nappe chaude » ⋮ @ 234,258
+icône ♪ « Son » @ 405,258
+bouton « Basse ronde » [coupé] @ 492,258
+image ← @ 10,259
+image → @ 529,259
+texte « Partie : A » @ 67,321
+texte « Boucle » @ 73,355
+texte « − » [coupé] @ 157,363
+icône « 8 mes. » ▾ [coupé] @ 255,363
+texte « + » [coupé] @ 353,363
+texte «   Note » @ 433,355
+bouton « 1/16 » [coupé] @ 483,360
+bouton « Accords » [sélectionné] @ 109,435
+bouton « Basse en fantôme » @ 296,435
+texte « En rythme 50 % » [coupé] @ 456,435
+texte « mes. » @ 69,492
+bouton « 1 » @ 297,504
+dessin « Ré♯3 » @ 69,552
+dessin « Ré3 » @ 69,582
+dessin « Do♯3 » @ 69,612
+texte « Do3 » @ 69,642
+dessin « Si2 » @ 69,672
+dessin « La♯2 » @ 69,702
+dessin « La2 » [coupé] @ 69,720
+dessin « Grille des notes : 123 notes » [coupé] @ 297,630
+icône (liste) « Chapitres » @ 396,771
+texte « La basse Chapitre 6/16 · Fait · Pro » @ 183,771
+icône ⌃ @ 483,771
+icône (coupe) « Bravo, chapitre fini ! » @ 152,870
+icône « Chapitre suivant » → @ 401,870
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 138,954
+icône ↷ « Rétablir » [désactivé] @ 218,954
+bouton ■ « le morceau » @ 308,954
+texte « 116 Tempo » @ 406,954
+icône (trois points reliés) « Partager » @ 494,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+bouton ✓ @ 270,114
+texte « Annuler » @ 457,114
+texte « Nouveau son : Nappe chaude » @ 233,114
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

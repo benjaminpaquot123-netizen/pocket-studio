@@ -1,0 +1,9 @@
+Écran 55 (1035x1243)
+texte « It's ready » @ 220,430
+texte « Liquid-DnB-song-20261224-060757.m4a, a copy is also in Music › BenStudio. » @ 517,522
+texte « −10.4 LUFS integrated · peak −2.1 dBTP » @ 369,587
+texte « M4A, 48 kHz, 256 kb/s · 4 min 58 s » @ 345,629
+texte « Target: Auto (style) · −8 LUFS » @ 311,671
+texte « Gap from the target: −2.4 LU. » @ 308,713
+texte « See my files » @ 700,803
+texte « OK » @ 857,803

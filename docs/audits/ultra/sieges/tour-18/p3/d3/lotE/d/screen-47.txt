@@ -1,0 +1,19 @@
+Écran 47 (1200x540)
+dessin @ 600,36
+bouton (nuage) (dents de scie) « Pad Brilhante · sobe devagar » [coupé] @ 369,112
+icône ☆ @ 546,105
+bouton (nuage) (zigzag) « Pad quente Suave · sobe devagar » [coupé, sélectionné] @ 831,112
+icône ☆ @ 1008,105
+bouton (nuage) (dents de scie) « Acordes future bass Brilhante · encorpado » @ 369,213
+icône ☆ @ 546,213
+bouton (nuage) (dents de scie) « Cordas Brilhante · sobe devagar » @ 831,213
+icône ☆ @ 1008,213
+bouton (dé) « Aleatório » @ 369,309
+bouton ★ « Guardar este som » @ 831,309
+texte « “Guardar este som” o salva nos seus favoritos, para todos os seus projetos. » @ 486,370
+titre « INSTRUMENTOS REAIS » @ 278,411
+texte « Gravados nota por nota. Para baixar uma vez só (Wi-Fi recomendado); enquanto isso, a faixa toca um som de synth. » @ 600,462
+bouton (touches de piano) « Piano de cauda Para baixar: 11 MB » [coupé] @ 369,520
+icône ▶ [coupé] @ 546,529
+bouton (touches de piano) « Piano de concerto Para baixar: 16 MB » [coupé] @ 831,520
+icône ▶ [coupé] @ 1008,529

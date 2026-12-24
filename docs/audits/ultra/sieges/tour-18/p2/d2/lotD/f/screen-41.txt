@@ -1,0 +1,4 @@
+Écran 41 (540x1170)
+texte « Partager le morceau (.zip) » @ 260,474
+texte « Pour le reprendre sur un autre appareil : un fichier .zip avec tous ses sons, à ouvrir là-bas dans Mes projets › Importer. » @ 270,567
+texte « Compris » @ 441,684

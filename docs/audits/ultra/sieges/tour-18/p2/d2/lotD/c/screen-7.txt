@@ -1,0 +1,57 @@
+Écran 7 (1920x1200)
+icône (dossier ouvert) « Techno » @ 699,42
+texte « Pro » @ 1426,42
+icône ↶ [désactivé] @ 1498,42
+icône ↷ [désactivé] @ 1570,42
+icône ● @ 1642,42
+bouton ▶ « esta parte » @ 1716,42
+bouton ■ « a música » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 132  BPM » @ 73,114
+icône « Subida comp. 57/176 » ▾ @ 242,114
+bouton (flèches en boucle) « Loop » [état « desligado »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Estrutura » [sélectionné] @ 60,193
+onglet (touches de piano) « Sons » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mais » @ 60,541
+onglet « Linha do tempo » [sélectionné] @ 233,183
+onglet « Partes » @ 391,183
+bouton » [sélectionné] @ 492,183
+bouton (flèches en boucle) @ 564,183
+icône (courbe) [sélectionné] @ 639,183
+icône ⇕ @ 717,183
+icône (loupe +) @ 936,183
+icône (loupe −) @ 1008,183
+icône (flèches vers les coins) @ 1080,183
+icône (? dans un rond) @ 1152,183
+icône (quatre coins) @ 1224,183
+texte « Partes » @ 170,245
+texte « Compassos » @ 194,285
+dessin @ 831,262
+texte « Bateria » @ 202,345
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 294,345
+bouton (casque) [état « desligado »] @ 363,345
+bouton (courbe) « Volume » @ 261,432
+texte « Baixo » @ 202,519
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 294,519
+bouton (casque) [état « desligado »] @ 363,519
+bouton (courbe) « Volume » @ 261,606
+bouton (courbe) « Filtro Corte » @ 261,696
+texte « Stabs » @ 202,783
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 294,783
+bouton (casque) [état « desligado »] @ 363,783
+bouton (courbe) « Filtro Corte » @ 261,870
+texte « Lead » @ 202,957
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 294,957
+bouton (casque) [état « desligado »] @ 363,957
+bouton (courbe) « Volume » @ 261,1044
+bouton (courbe) « Envio reverb » [coupé] @ 261,1114
+dessin « Linha do tempo: 34 trechos · 13 partes diferentes, 6 faixas » [coupé] @ 831,721
+bouton (boussole) « Guia » ⌄ [état « aberto »] @ 1590,180
+texte « O Guia está lendo sua música… » @ 1457,240
+texte « ●  REC » @ 1692,1170
+texte « ✎  Anotar » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Modo comentários » @ 828,1170

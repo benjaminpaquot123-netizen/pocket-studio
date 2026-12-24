@@ -1,0 +1,35 @@
+Écran 105 (616x1371)
+icône (dossier ouvert) ✓ « Techno de Detroit Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 126  Tempo » @ 83,114
+icône « Intro 2 départ mesure 1/176 » ▾ @ 289,114
+bouton « ? » @ 571,114
+bouton ← « Plus  · Recette » @ 308,180
+texte « Recette » @ 102,267
+texte « Les essais à faire sur ton téléphone. Chaque point dit le mode, les gestes un par un, et la réponse à recopier. » @ 308,348
+titre « NOUVEAUTÉS » @ 142,462
+texte « BenStudio Test v37.7 : le Remix ne joue plus les muets. Urgan : « Prêtez l'oreille sans ristourne ! » - Une chanson remise au Remix pendant la lecture s'entend tout de suite, là où en est la musique. - Sur un petit téléphone, « Mes bouts » montre enfin tes bouts au lieu de les cacher. - La Découpe garde sa courbe et défile sur les petits écrans, même avec le tuto en pause. - Installe-la par-dessus la v37.6 : tes chansons restent. » @ 308,642
+titre « MESURES AUTOMATIQUES » @ 207,876
+texte « Latence aller-retour (< 20 ms) » @ 197,921
+texte « à mesurer » @ 466,918
+texte « Décrochages audio (0) » @ 162,963
+texte « 0 » @ 431,960
+texte « Buffer (≤ 256 échantillons) » @ 180,1005
+texte « flux fermé » @ 449,1002
+bouton (boussole) « Guide  · Ton morceau est prêt ! 23 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » [désactivé] @ 74,1155
+image ↷ @ 184,1145
+bouton ▶ « le morceau » @ 302,1155
+texte « 126 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

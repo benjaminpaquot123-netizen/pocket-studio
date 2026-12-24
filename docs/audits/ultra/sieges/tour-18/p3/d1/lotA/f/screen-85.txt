@@ -1,0 +1,72 @@
+Écran 85 (588x1278)
+icône (dossier ouvert) ✓ « मेरा प्रोजेक्ट 1 » @ 147,42
+texte « प्रो » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « यह पार्ट » @ 543,42
+bouton « 100 BPM » @ 46,126
+bouton « ? » @ 543,126
+onglet « वोकल्स माइक » [coupé] @ 78,210
+onglet « रीमिक्स अलग करो » @ 219,210
+bouton « सिंथ » ⋮ @ 367,210
+icône ♪ « साउंड » @ 504,211
+image ← @ 10,211
+image → @ 577,211
+texte « पार्ट: A » @ 57,279
+bouton « कीबोर्ड » [sélectionné] @ 80,360
+bouton « नोट्स » @ 206,360
+icône (poubelle et traits) «  खाली करो » [désactivé] @ 478,360
+bouton ● «  मेरी मेलोडी रिकॉर्ड करो » @ 174,464
+icône (chronomètre) «  1 » @ 385,464
+icône (horloge et flèche) [désactivé] @ 477,464
+bouton « ? » @ 547,464
+icône − @ 331,592
+icône + @ 510,592
+texte « ऑक्टेव 4 » @ 420,592
+titre « कीबोर्ड » @ 120,592
+bouton « ? » @ 175,592
+bouton « कॉर्ड्स » @ 102,676
+bouton « कॉर्ड पैड्स » @ 253,676
+bouton « 2 ऑक्टेव » [sélectionné] @ 119,760
+bouton « 1 ऑक्टेव » @ 279,760
+bouton « स्केल » @ 416,760
+bouton « C » [coupé] @ 60,878
+bouton @ 77,876
+bouton [coupé] @ 96,878
+bouton @ 113,876
+bouton [coupé] @ 132,878
+bouton [coupé] @ 168,878
+bouton @ 185,876
+bouton [coupé] @ 204,878
+bouton @ 221,876
+bouton [coupé] @ 240,878
+bouton @ 257,876
+bouton [coupé] @ 276,878
+bouton « C » [coupé] @ 312,878
+bouton @ 329,876
+bouton [coupé] @ 348,878
+bouton @ 365,876
+bouton [coupé] @ 384,878
+bouton [coupé] @ 420,878
+bouton @ 437,876
+bouton [coupé] @ 456,878
+bouton @ 473,876
+bouton [coupé] @ 492,878
+bouton @ 509,876
+bouton [coupé] @ 528,878
+bouton (boussole) « गाइड  · एक बेस जोड़ो 19 % » ⌃ [état « समेटा हुआ »] @ 294,984
+icône (dossier ouvert) « गाने » @ 48,1059
+icône ↶ « पूर्ववत करो » @ 149,1059
+icône ↷ « फिर से करो » [désactivé] @ 250,1059
+bouton ▶ « गाना » @ 346,1059
+texte « 100 टेम्पो » @ 441,1059
+icône (trois points reliés) « शेयर करो » @ 535,1059
+onglet (ligne brisée et points) « स्ट्रक्चर » @ 54,1158
+onglet (touches de piano) « साउंड्स » [sélectionné] @ 174,1158
+onglet (curseurs) « मिक्स » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « और » @ 534,1158
+texte « ●  REC » @ 358,1248
+texte « ✎  नोट करो » @ 455,1248
+texte « ⋯ » @ 540,1248
+texte « प्रतिक्रिया मोड » @ 161,1248

@@ -1,0 +1,13 @@
+Écran 126 (1200x540)
+dessin @ 600,36
+texte « Drums » @ 552,108
+texte « Close » @ 1008,108
+texte « Volume » @ 562,177
+texte « Normal » @ 1018,177
+curseur [état « Normal », à 80 %, poignée @ 870,246] @ 600,246
+bouton ▶ « Hear alone » @ 245,338
+bouton (haut-parleur barré) [état « off »] @ 394,337
+texte « Its sounds, one by one » @ 258,414
+bouton ▶ « Play alone » @ 958,480
+texte « Studio kick » @ 502,480
+bouton ▶ « Play alone » [coupé] @ 958,535

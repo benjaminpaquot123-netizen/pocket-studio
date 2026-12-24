@@ -1,0 +1,18 @@
+Écran 35 (540x1170)
+texte « 8 · Groove » [coupé] @ 338,13
+texte « 9 · Build-up » @ 338,50
+texte « 10 · Build-up 2 » @ 338,122
+texte « 11 · Drop » @ 338,194
+texte « 12 · Drop » @ 338,266
+texte « 13 · Drop » @ 338,338
+texte « 14 · Drop 2 » @ 338,410
+texte « 15 · Drop 2 » @ 338,482
+texte « 16 · Drop » @ 338,554
+texte « 17 · Drop » @ 338,626
+texte « 18 · Drop » @ 338,698
+texte « 19 · Drop 2 » @ 338,770
+texte « 20 · Drop 2 » @ 338,842
+texte « 21 · Break » @ 338,914
+texte « 22 · Break » @ 338,986
+texte « 23 · Break » @ 338,1058
+texte « 24 · Break » [coupé] @ 338,1126

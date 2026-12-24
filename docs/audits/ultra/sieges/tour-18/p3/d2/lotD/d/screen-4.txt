@@ -1,0 +1,47 @@
+Écran 4 (540x1170)
+icône (dossier ouvert) @ 149,42
+bouton « プロ » @ 330,42
+icône ● @ 407,42
+bouton ▶ « このパート » @ 487,42
+texte « プレサビ 13/100 » @ 211,144
+bouton « 116 BPM » @ 61,144
+bouton (flèches en boucle) [état « オフ »] @ 414,144
+bouton « ? » @ 495,144
+onglet « タイムライン » [sélectionné] @ 105,243
+onglet « パート » @ 252,243
+bouton » [sélectionné] @ 351,243
+bouton (flèches en boucle) @ 423,243
+icône (quatre coins) @ 504,243
+texte « パート » @ 64,304
+texte « 小節 » @ 43,345
+dessin @ 357,322
+texte « ドラム » @ 85,391
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 56,435
+bouton (casque) [état « オフ »] @ 125,435
+texte « ベース » @ 84,475
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 56,519
+bouton (casque) [état « オフ »] @ 125,519
+bouton (courbe) « 音量 » @ 87,576
+texte « コード » [coupé] @ 85,636
+dessin « タイムライン：26パッセージ · 異なるパート10個、5 トラック » [coupé] @ 357,507
+icône (loupe +) @ 486,450
+icône (loupe −) @ 486,522
+icône (flèches vers les coins) @ 486,594
+bouton (boussole) « ガイド » ⌄ [état « オープン »] @ 270,687
+texte « ガイドが曲を読んでいます… » [coupé] @ 270,762
+texte « ↓ 下に続きがあります » @ 270,825
+icône (dossier ouvert) « 曲 » @ 48,904
+bouton ■ « 曲 » @ 309,905
+texte « 116 テンポ » @ 400,904
+icône ↶ « 元に戻す » [désactivé] @ 139,905
+icône ↷ « やり直す » [désactivé] @ 224,905
+icône (trois points reliés) « シェア » @ 491,905
+onglet (touches de piano) « サウンド » @ 160,1032
+onglet (curseurs) « ミックス » @ 271,1032
+onglet ⋮ « その他 » @ 491,1032
+onglet (ligne brisée et points) « 構成 » [sélectionné] @ 49,1032
+onglet (neuf points) « Live » @ 381,1032
+texte « フィードバックモード » @ 121,1140
+texte « ●  REC » @ 285,1140
+texte « ✎  メモ » @ 398,1140
+texte « ⋯ » @ 492,1140

@@ -1,0 +1,31 @@
+Écran 74 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 116 Tempo » @ 60,123
+bouton « ? » @ 495,123
+bouton ← « Altro  · Aiuto » @ 270,198
+bouton « Il mio primo brano, con la Guida » [coupé] @ 270,247
+bouton « Rivedi il tour rapido » @ 270,309
+bouton « Apri la Guida del mio brano » @ 270,393
+bouton (notes sur une pile) «   Le parole della musica, da ascoltare » @ 270,494
+texte « Il “?” alla fine della fascia sotto la barra in alto etichetta la schermata: un tocco per vedere, un altro per nascondere. » @ 270,631
+texte « In tutta l'app, anche il piccolo “?” accanto a una parola la spiega. » @ 270,751
+texte « Riprendere il tuo brano su un altro dispositivo: “Condividi” › “Salva il brano in .zip” (uno .zip con tutti i suoi suoni), poi, sull'altro dispositivo, I miei progetti › “Importa un brano (.zip)”. » [coupé] @ 270,804
+texte « Riprendi il tutorial » @ 135,863
+texte « Ricomincia il tutorial » @ 405,863
+icône ↶ « Annulla » @ 60,953
+image ↷ @ 165,940
+bouton ▶ « il brano » @ 274,953
+texte « 116 Tempo » @ 379,953
+icône ⋮ « Altro » @ 480,953
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « ●  REC » @ 304,1140
+texte « ✎  Annota » @ 404,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 134,1140

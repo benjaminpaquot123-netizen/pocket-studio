@@ -1,0 +1,24 @@
+Écran 37 (588x1278)
+dessin @ 294,36
+texte « Nappe » @ 217,112
+texte « Fermer » @ 478,112
+bouton « Large et vivant » [coupé] @ 190,166
+bouton « Espace » [coupé] @ 459,166
+bouton « ★ Grande cathédrale » [sélectionné] @ 250,215
+bouton « Pompe EDM » @ 164,287
+bouton « Sous l'eau » @ 438,287
+bouton « Rêve » @ 95,359
+bouton « Sans effet » @ 296,359
+texte « Une immense réverbe : chaque note résonne longtemps. » @ 258,485
+icône ★ @ 528,485
+texte « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » @ 294,653
+texte « Pad XY, haut-bas : » @ 190,774
+bouton « ? » @ 396,773
+bouton « Espace » [sélectionné] @ 118,852
+bouton « Saleté » @ 305,852
+bouton « Mouvement » [coupé] @ 481,852
+texte « ↑ Lointain » @ 294,924
+texte « ← Sombre » @ 127,1233
+texte « ↓ Sec » @ 293,1233
+texte « Brillant → » @ 460,1233
+texte « Glisse le doigt pour triturer le son en direct. Deux touchers : retour au son de départ. » [coupé] @ 294,1273

@@ -1,0 +1,23 @@
+Écran 111 (1200x540)
+— au-dessus : dialogue —
+image (rond coché) @ 482,54
+texte « 太棒了，成功了！ » @ 621,53
+— dessous —
+texte « 效果 · 打击垫 5（Techno · 拍手） » @ 459,64
+curseur [coupé, état « 中性 », à 50 %, poignée @ 278,125] @ 278,125
+texte « 色彩 » @ 278,152
+texte « 中性 » @ 278,189
+curseur [coupé, état « 0 », à 0 %, poignée @ 474,125] @ 492,125
+texte « 脏度 » @ 492,152
+texte « 0 » @ 492,186
+curseur [coupé, état « 0 », à 0 %, poignée @ 689,125] @ 707,125
+texte « 动感 » @ 707,152
+texte « 0 » @ 706,186
+curseur [coupé, état « 0 », à 0 %, poignée @ 904,125] @ 922,125
+texte « 空间 » @ 922,152
+texte « 0 » @ 921,186
+texte « 公共混响和回声 » @ 270,241
+texte « 混响 发送 » @ 568,306
+texte « 25% » @ 988,307
+curseur [état « 25% », à 25 %, poignée @ 403,363] @ 600,363
+texte « 关闭 » @ 982,468

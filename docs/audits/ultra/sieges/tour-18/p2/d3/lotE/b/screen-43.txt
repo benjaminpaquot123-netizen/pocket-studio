@@ -1,0 +1,115 @@
+Écran 43 (1920x1200)
+icône (dossier ouvert) ✓ « UK Garage Sauvegardé » @ 688,42
+texte « Pro » @ 1403,42
+icône ↶ @ 1475,42
+icône ↷ [désactivé] @ 1547,42
+icône ● @ 1619,42
+bouton ▶ « cette partie » @ 1698,42
+bouton ▶ « le morceau » @ 1796,42
+icône (trois points reliés) @ 1875,42
+bouton « 132  BPM » @ 73,114
+icône « Couplet départ mes. 16/128 » ▾ @ 270,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 1757,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Structure » @ 60,193
+onglet (touches de piano) « Sons » @ 60,280
+onglet (curseurs) « Mix » [sélectionné] @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Plus » @ 60,541
+bouton « ? » @ 268,195
+icône (étincelles) «  Effets du pad » @ 897,196
+texte « Volumes » @ 201,196
+texte « Glisse un fader pour le volume ; touche le nom d'une piste pour ses effets et ses courbes. » @ 562,236
+texte « Batterie » @ 204,308
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 177,391
+bouton (casque) [état « désactivé »] @ 231,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,482] @ 204,562
+texte « +0,0 » @ 204,713
+icône (étincelles) « 3 » @ 204,751
+texte « Basse » @ 324,308
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 297,391
+bouton (casque) [état « désactivé »] @ 351,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,482] @ 324,562
+texte « +0,0 » @ 324,713
+icône (étincelles) « 3 » @ 306,751
+image (courbe) @ 339,751
+texte « 1 » @ 357,751
+texte « Stabs » @ 444,308
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 417,391
+bouton (casque) [état « désactivé »] @ 471,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,482] @ 444,562
+texte « +0,0 » @ 444,713
+icône (étincelles) « 7 » @ 426,751
+image (courbe) @ 458,751
+texte « 1 » @ 476,751
+texte « Lead » @ 564,308
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 537,391
+bouton (casque) [état « désactivé »] @ 591,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 564,482] @ 564,562
+texte « +0,0 » @ 564,713
+icône (étincelles) « 5 » @ 546,751
+image (courbe) @ 579,751
+texte « 1 » @ 597,751
+texte « Sub » @ 684,308
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 657,391
+bouton (casque) [état « désactivé »] @ 711,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 684,482] @ 684,562
+texte « +0,0 » @ 684,713
+icône (étincelles) « 1 » @ 666,751
+image (courbe) @ 697,751
+texte « 1 » @ 715,751
+texte « Doublure » @ 804,308
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 777,391
+bouton (casque) [état « désactivé »] @ 831,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 804,482] @ 804,562
+texte « +0,0 » @ 804,713
+icône (étincelles) « 3 » @ 804,751
+texte « Souffle montant » [coupé] @ 918,308
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 897,391
+bouton (casque) [coupé, état « désactivé »] @ 945,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 922,482] @ 922,562
+texte « +0,0 » @ 924,713
+icône (étincelles) « 3 » @ 906,751
+image (courbe) @ 939,751
+texte « 1 » @ 957,751
+bouton › « Voir ses sons » @ 204,822
+bouton › @ 987,559
+image (courbe) @ 180,944
+texte « Courbes et effets » @ 313,930
+texte « 7 réglages bougent tout seuls. » @ 350,961
+bouton « Voir les courbes » @ 365,1023
+bouton « Ce qui joue » @ 783,1023
+titre « COURBES » @ 1366,222
+bouton « ? » @ 1219,222
+bouton ● « Enregistrer » @ 1779,222
+texte « Fais bouger un réglage tout seul : choisis-le, puis dessine sa courbe (au doigt, ou une ligne en deux touches). » @ 1465,297
+bouton + «  Automatiser un réglage » @ 1229,372
+bouton (vagues) «  Ce qui joue » @ 1528,372
+texte « Vider » @ 1748,462
+texte « Souffle montant » @ 1163,445
+icône (poubelle) @ 1842,462
+texte « Filtre Coupure » @ 1124,482
+texte « Ouvre (brillant) ou ferme (sourd) le son : le balayage de filtre. » @ 1573,540
+bouton (curseurs) «  Montrer le bouton » @ 1196,618
+bouton « Boucle » @ 1113,699
+bouton « Par partie » @ 1256,699
+bouton « Morceau » [sélectionné] @ 1408,699
+bouton « 1 point par mesure » @ 1171,780
+bouton « 1 point par temps (¼ de mesure) » [sélectionné] @ 1486,780
+texte « Une valeur par temps (¼ de mesure) sur tout le morceau (128 mesures) ; elle glisse d'un point à l'autre. » @ 1465,852
+texte « Lisser » @ 1551,924
+icône (loupe −) @ 1646,924
+icône (loupe +) @ 1746,924
+bouton (pinceau) « Dessiner » [sélectionné] @ 1135,924
+bouton (courbe) « Ligne » @ 1292,924
+bouton (carré en pointillé) « Zone » @ 1429,924
+texte « ×2 » @ 1696,924
+icône ← [désactivé] @ 1089,1002
+icône → @ 1282,1002
+texte « mes. 1 à 64 » @ 1185,1002
+texte « Dessine au doigt ; deux touches rapides effacent un point. « Lisser » adoucit un trait tremblé, « Annuler » le défait. » [coupé] @ 1465,1057
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 28 % » ⌃ [état « replié »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

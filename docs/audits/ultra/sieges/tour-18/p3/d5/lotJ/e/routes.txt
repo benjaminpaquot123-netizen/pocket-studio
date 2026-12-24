@@ -1,0 +1,10 @@
+tuto_panel
+tuto_panel/tab_simple_Rythme
+tab_simple_Rythme
+tab_simple_Morceau
+tuto_panel/tab_simple_Morceau
+dialogue:tuto_chapter_list
+dialogue:scene_menu
+dialogue:section_Intro
+dialogue:part_sheet
+dialogue:simple_track_sheet

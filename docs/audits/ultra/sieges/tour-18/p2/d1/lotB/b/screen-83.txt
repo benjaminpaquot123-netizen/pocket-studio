@@ -1,0 +1,6 @@
+Écran 83 (540x1170)
+texte « Preparo il tuo brano… » @ 237,427
+texte « Creazione del suono, poi compressione in M4A. » @ 270,519
+texte «   26% » @ 464,592
+texte « Poi scegli l'app per inviarlo. » @ 201,643
+bouton « Annulla » @ 416,733

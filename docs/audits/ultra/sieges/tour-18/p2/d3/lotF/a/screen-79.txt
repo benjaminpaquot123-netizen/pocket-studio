@@ -1,0 +1,53 @@
+Écran 79 (588x1278)
+icône (dossier ouvert) ✓ « Ma chanson préférée Saved » @ 147,42
+texte « Pro » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 120  BPM » @ 73,114
+icône « A bar 1/20 » ▾ @ 218,114
+bouton (flèches en boucle) [état « off »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Ma chanson préférée Song » @ 449,183
+image → @ 577,184
+texte « Part: A » @ 55,243
+texte « 2.24 s · pinch to zoom » @ 143,308
+texte « Start » @ 261,349
+texte « 0.00 s » @ 513,349
+curseur [état « 0.00 s », à 0 %, poignée @ 48,412] @ 294,412
+texte « End » @ 261,475
+texte « 2.24 s » @ 513,475
+curseur [état « 2.24 s », à 71 %, poignée @ 398,538] @ 294,538
+texte « Pitch » @ 258,601
+texte « normal » @ 510,601
+curseur [état « normal », à 50 %, poignée @ 294,664] @ 294,664
+texte « Fit to tempo: off (the sound keeps its speed) » @ 262,734
+bouton « ? » @ 504,733
+bouton « No » [sélectionné] @ 81,803
+bouton « 1 » @ 166,803
+bouton « 2 » @ 247,803
+bouton « 4 ★ » @ 337,803
+bouton « 8 » @ 428,803
+bouton « 16 » @ 509,803
+bouton « Reverse » @ 107,887
+bouton « Loop » @ 232,887
+texte « Hide envelope and groups » [coupé] @ 194,947
+texte « ? » [coupé] @ 368,952
+bouton (boussole) « Guide  · Add a bass 10 % » ⌃ [état « folded »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Undo » @ 147,1062
+icône ↷ « Redo » [désactivé] @ 240,1062
+bouton ▶ « the song » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Share » @ 531,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

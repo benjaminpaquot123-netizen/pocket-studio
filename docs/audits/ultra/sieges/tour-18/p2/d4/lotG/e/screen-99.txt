@@ -1,0 +1,70 @@
+Écran 99 (1035x1243)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 » @ 214,42
+bouton « 프로 » @ 461,42
+bouton « A » ▾ @ 542,42
+icône ↶ @ 618,42
+icône ↷ @ 690,42
+icône ● @ 762,42
+bouton ■ « 이 파트 » @ 834,42
+bouton ▶ « 곡 » @ 918,42
+icône (trois points reliés) @ 990,42
+bouton « 120  BPM » @ 83,123
+icône (flèches en boucle) « A 루프 중 2/2 » ▾ @ 253,123
+bouton (flèches en boucle) « 루프 » [allumé, état « 켜짐 »] @ 886,123
+bouton « ? » @ 990,123
+onglet « 드럼 16패드 » [coupé] @ 67,205
+onglet « 보컬 마이크 » @ 184,205
+onglet « 리믹스 분리 » @ 321,205
+bouton « 신스 » @ 446,205
+bouton « 베이스 라운드 » @ 567,205
+bouton « 코드 기차 패드 » ⋮ @ 728,205
+icône ♪ « 사운드 » @ 896,206
+bouton « 이펙트 » [coupé] @ 994,206
+image ← @ 10,206
+image → @ 1024,206
+image (flèches en boucle) @ 30,276
+texte « 파트: A » @ 93,275
+texte « 루프 중 (⟳ 루프). ▶를 누르면 이 파트만 재생해요. » @ 285,314
+texte « − » @ 142,383
+icône « 2마디 » ▾ @ 241,383
+texte « + » @ 339,383
+bouton « 1/16 » @ 514,383
+bouton « 1/8 » [sélectionné] @ 620,383
+bouton « 1/4 » @ 721,383
+bouton « 1/2 » @ 821,383
+texte « 루프 » @ 66,383
+texte «   노트 » @ 423,383
+texte «   그리드 » @ 84,458
+bouton « 1/8 » @ 181,458
+bouton « 1/16 » [sélectionné] @ 287,458
+bouton « 1/16 t » @ 408,458
+bouton « 1/32 » @ 531,458
+texte « 복사됨: 노트 6개 (코드 · A) » @ 390,539
+texte « 3마디에 붙여넣기 » @ 870,539
+texte « 박자 맞춤 50% » @ 474,620
+texte « 100% » @ 644,620
+texte « 연주한 그대로 » @ 853,620
+bouton « 코드 » @ 93,620
+bouton « 고스트 베이스 » @ 254,620
+bouton « ? » @ 726,620
+texte « 지우기 » @ 100,695
+texte « 마디 » @ 84,757
+bouton « 1 » @ 343,764
+bouton « 2 » @ 777,764
+texte « G♯ » @ 84,815
+texte « G » @ 84,852
+texte « F♯ » @ 84,889
+texte « F » @ 84,926
+texte « E » @ 84,963
+texte « D♯ » [coupé] @ 84,986
+dessin « 노트 그리드: 노트 12개 » [coupé] @ 559,894
+bouton (boussole) « 가이드  · 비트 넣기 17 % » ⌃ [état « 접힘 »] @ 517,1027
+onglet (ligne brisée et points) « 구성 » @ 99,1123
+onglet (touches de piano) « 사운드 » [sélectionné] @ 309,1123
+onglet (curseurs) « 믹스 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 더보기 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

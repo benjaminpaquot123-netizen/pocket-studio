@@ -1,0 +1,469 @@
+#0 SIEGE lang=it device=phone360 font=100 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=275.9 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 28bf46d40d | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 270 456
+#1 DOIGT welcome_guided « Fammi un brano »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 0c196a288b | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 270 686
+#2 DOIGT mode_card_simple « Semplice »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE a51c729464 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 270 927
+#3 DOIGT wizard_family_Bass music « Bass music »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE bbed2ab35c | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « Una batteria velocissima che rulla, su un basso enorme che rimbomba: la musica dei club londinesi, a 174 BPM. » ellipsized (« … »)
+#4 LAYOUT CUT « Per farti un'idea: Chase & Status x Bou – Baddadan (2023) » ellipsized (« … »)
+#4 LAYOUT CUT « La drum & bass dei grandi dancefloor: un basso grasso che ringhia come nel dubstep, su una batteria veloce a 174 BPM. » ellipsized (« … »)
+#4 LAYOUT CUT « Un basso che fa “wob wob” su un ritmo pesante che sembra suonato al rallentatore: il dubstep originale, nato a Londra verso il 2005, più cupo e più lento di quello di Skrillex. » ellipsized (« … »)
+#4 LAYOUT CUT « Per farti un'idea: Skrillex – Scary Monsters and Nice Sprites (2010) » ellipsized (« … »)
+#4 > glisse 270 1050 270 450
+#4 DOIGT wizard_style_dubstep « Dubstep »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE 59c43df8c6 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CUT « La drum & bass morbida e calda: lo stesso ritmo veloce, ma con accordi jazzy al piano elettrico e un basso rotondo. » ellipsized (« … »)
+#5 LAYOUT CUT « Per farti un'idea: Netsky – Memory Lane (2010) » ellipsized (« … »)
+#5 LAYOUT CUT « La drum & bass più cupa, stile fantascienza: una batteria secca come una macchina e un basso che ruggisce e si contorce senza sosta. » ellipsized (« … »)
+#5 LAYOUT CUT « L'antenato della drum & bass, a metà anni '90: una batteria tagliata da vecchi dischi funk, velocissima, su un basso profondo che viene dal reggae. » ellipsized (« … »)
+#5 LAYOUT CUT « Per farti un'idea: M-Beat feat. General Levy – Incredible (1994) » ellipsized (« … »)
+#5 LAYOUT CUT « Il dubstep ridotto all'essenziale: un basso che ringhia come un robot ripete la stessa piccola frase, tra i silenzi. La batteria colpisce a metà velocità: la senti due volte più lenta del suo tempo. » ellipsized (« … »)
+#5 > touche 270 999
+#5 DOIGT wizard_style_jungle « Jungle »
+#6 ROUTE dialogue:wizard | MODE simple | EMPREINTE 23cd3923f6 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 298 1136
+#6 DOIGT wizard_style_play_jungle «  Crea e ascolta »
+#7 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 1670c565f4 | project=p-29dd50f7 no tuto
+#7 SON Son : le morceau joue (partie « G »).
+#7 > touche 381 1050
+#7 DOIGT tab_simple_Mix « Mix »
+#8 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 3484f1c03d | project=p-29dd50f7 no tuto
+#8 SON Son : le morceau joue (partie « G »).
+#8 LAYOUT CONTRAST « Acid 303 » 4.41:1 (needs 4.5:1, 13 sp)
+#8 > touche 498 720
+#8 DOIGT mix_more_right « Vedi le altre tracce »
+#9 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE d0ba9c76f6 | project=p-29dd50f7 no tuto
+#9 SON Son : le morceau joue (partie « G »).
+#9 LAYOUT CONTRAST « Uscita » 4.21:1 (needs 4.5:1, 13 sp)
+#9 > touche 416 792
+#9 DOIGT scroll_hint « ↓ Più in basso »
+#10 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 5bbffb9add | project=p-29dd50f7 no tuto
+#10 SON Son : le morceau joue (partie « G »).
+#10 LAYOUT OVERLAP « Tocca a te: alza ciò che deve sentirsi, abbassa ciò che disturba. Tocca ▶ per ascoltare una traccia da sola. » over the touchable « Tempo: 165 battiti al minuto Cambia il t » (81 x 4 dp)
+#10 LAYOUT OVERLAP « Tocca a te: alza ciò che deve sentirsi, abbassa ciò che disturba. Tocca ▶ per ascoltare una traccia da sola. » over the touchable « Suona da una parte » (134 x 4 dp)
+#10 LAYOUT OVERLAP « Tocca a te: alza ciò che deve sentirsi, abbassa ciò che disturba. Tocca ▶ per ascoltare una traccia da sola. » over the touchable « Etichetta la schermata » (27 x 4 dp)
+#10 LAYOUT CONTRAST « Tocca a te: alza ciò che deve sentirsi, abbassa ciò che disturba. Tocca ▶ per ascoltare una traccia da sola. » 2.77:1 (needs 4.5:1, 14 sp)
+#10 LAYOUT CONTRAST « Uscita » 4.20:1 (needs 4.5:1, 13 sp)
+#10 > glisse 60 570 460 570
+#10 DOIGT rien (texte « Normale »)
+#11 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 555451b177 | project=p-29dd50f7 no tuto
+#11 SON Son : le morceau joue (partie « H »).
+#11 LAYOUT CONTRAST « Acid 303 » 4.34:1 (needs 4.5:1, 13 sp)
+#11 LAYOUT CONTRAST « Pad » 1.32:1 (needs 4.5:1, 13 sp)
+#11 > touche 239 618
+#11 DOIGT mix_alone_acid « Ascolta “Acid 303” da solo, in loop »
+#12 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 71ccd6b13a | project=p-29dd50f7 no tuto
+#12 SON Son : la musique du projet joue en boucle.
+#12 LAYOUT OVERLAP « Tocca a te: alza ciò che deve sentirsi, abbassa ciò che disturba. Tocca ▶ per ascoltare una traccia da sola. » over the touchable « Suona da una parte » (155 x 4 dp)
+#12 > touche 239 618
+#12 DOIGT mix_alone_acid « Riascolta tutte le tracce »
+#13 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 63c210558a | project=p-29dd50f7 no tuto
+#13 SON Son : la musique du projet joue en boucle.
+#13 > touche 283 114
+#13 DOIGT top_position « Build-up 2 »
+#14 ROUTE dialogue:play_from_menu | MODE simple | EMPREINTE 0cde320643 | project=p-29dd50f7 no tuto
+#14 SON Son : la musique du projet joue en boucle.
+#14 > touche 338 882
+#14 DOIGT play_from_10 « 11 · Drop »
+#15 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE d70a673294 | project=p-29dd50f7 no tuto
+#15 SON Son : le morceau joue (partie « C »).
+#15 > touche 239 618
+#15 DOIGT mix_alone_acid « Ascolta “Acid 303” da solo, in loop »
+#16 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 857c9da2c4 | project=p-29dd50f7 no tuto
+#16 SON Son : la musique du projet joue en boucle.
+#16 > touche 188 626
+#16 DOIGT mix_mute_1 « Suono di Acid 303 »
+#17 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE d22f9e44d5 | project=p-29dd50f7 no tuto
+#17 SON Son : la musique du projet joue en boucle.
+#17 > touche 188 626
+#17 DOIGT mix_mute_1 « Suono di Acid 303 »
+#18 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE b79cdffce8 | project=p-29dd50f7 no tuto
+#18 SON Son : la musique du projet joue en boucle.
+#18 > touche 239 618
+#18 DOIGT mix_alone_acid « Riascolta tutte le tracce »
+#19 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 2a370dd9d7 | project=p-29dd50f7 no tuto
+#19 SON Son : la musique du projet joue en boucle.
+#19 > glisse 206 333 206 290
+#19 DOIGT mix_fader_1 « Volume di Acid 303 »
+#20 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE f6888ae16d | project=p-29dd50f7 no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 > touche 82 711
+#20 DOIGT mix_drums_open « Mostra i suoi suoni »
+#21 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 1149600ee5 | project=p-29dd50f7 no tuto
+#21 SON Son : la musique du projet joue en boucle.
+#21 > glisse 340 362 340 400
+#21 DOIGT mix_pad_fader_2 « Volume di Rullante »
+#22 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 79945e4aa1 | project=p-29dd50f7 no tuto
+#22 SON Son : la musique du projet joue en boucle.
+#22 > touche 340 577
+#22 DOIGT mix_pad_alone_2 « Ascolta “Rullante” da solo, in loop »
+#23 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE cafc0d8f6f | project=p-29dd50f7 no tuto
+#23 SON Son : la musique du projet joue en boucle.
+#23 > touche 340 577
+#23 DOIGT mix_pad_alone_2 « Riascolta tutte le tracce »
+#24 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 6326ed4fd7 | project=p-29dd50f7 no tuto
+#24 SON Son : la musique du projet joue en boucle.
+#24 > touche 82 717
+#24 DOIGT mix_drums_open « Chiudi »
+#25 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE c246ed5759 | project=p-29dd50f7 no tuto
+#25 SON Son : la musique du projet joue en boucle.
+#25 > touche 214 568
+#25 DOIGT rien
+#26 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE ab34c8ff24 | project=p-29dd50f7 no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 > tape 206 297 2 150
+#26 DOIGT mix_fader_1 « Volume di Acid 303 »
+#27 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 04a391be7b | project=p-29dd50f7 no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 > glisse 270 170 270 600
+#27 DOIGT rien (texte « Tocca a te: alza ciò che deve sentirsi,  »)
+#28 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE bfb9351666 | project=p-29dd50f7 no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 > touche 185 192
+#28 DOIGT help_Il Mix semplice « Cos'è “Il Mix semplice”? »
+#28 AIDE help_Il
+#29 ROUTE dialogue:« Il Mix semplice » | MODE simple | EMPREINTE cbcafa85b4 | project=p-29dd50f7 no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 > touche 452 729
+#29 DOIGT #8623 « Capito »
+#30 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE dc97b077c5 | project=p-29dd50f7 no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 > touche 453 192
+#30 DOIGT help_Parte in loop « Cos'è “Parte in loop”? »
+#30 AIDE help_Parte
+#31 ROUTE dialogue:« Parte in loop » | MODE simple | EMPREINTE 5f3a3a7020 | project=p-29dd50f7 no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 > touche 452 729
+#31 DOIGT rien
+#32 ROUTE dialogue:« Parte in loop » | MODE simple | EMPREINTE 5f3a3a7020 | project=p-29dd50f7 no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 > touche 452 684
+#32 DOIGT #8657 « Capito »
+#33 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 04fe932177 | project=p-29dd50f7 no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 > touche 283 114
+#33 DOIGT top_position « Drop »
+#34 ROUTE dialogue:play_from_menu | MODE simple | EMPREINTE 0cde320643 | project=p-29dd50f7 no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 > glisse 270 1000 270 300
+#34 DOIGT play_from_12 « 13 · Drop »
+#35 ROUTE dialogue:play_from_menu | MODE simple | EMPREINTE d54a25f3d8 | project=p-29dd50f7 no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 > touche 338 410
+#35 DOIGT play_from_13 « 14 · Drop 2 »
+#36 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 9ecbc351a9 | project=p-29dd50f7 no tuto
+#36 SON Son : le morceau joue (partie « I »).
+#36 > touche 498 718
+#36 DOIGT mix_more_right « Vedi le altre tracce »
+#37 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE f37a10b90e | project=p-29dd50f7 no tuto
+#37 SON Son : le morceau joue (partie « I »).
+#37 > touche 416 792
+#37 DOIGT scroll_hint « ↓ Più in basso »
+#38 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 0ce198cfe9 | project=p-29dd50f7 no tuto
+#38 SON Son : le morceau joue (partie « I »).
+#38 > glisse 445 337 445 285
+#38 DOIGT mix_out_fader « Volume di uscita »
+#39 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 860bf789c4 | project=p-29dd50f7 no tuto
+#39 SON Son : le morceau joue (partie « I »).
+#39 > glisse 60 568 470 568
+#39 DOIGT rien (texte « Normale »)
+#40 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 9bc2093b44 | project=p-29dd50f7 no tuto
+#40 SON Son : le morceau joue (partie « I »).
+#40 > touche 214 234
+#40 DOIGT rien (texte « Acid 303 »)
+#41 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 99eadf1a3b | project=p-29dd50f7 no tuto
+#41 SON Son : le morceau joue (partie « I »).
+#41 > attends 4
+#42 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE b3a0cd84b5 | project=p-29dd50f7 no tuto
+#42 SON Son : le morceau joue (partie « C »).
+#42 > touche 49 1050
+#42 DOIGT tab_simple_Morceau « Il mio brano »
+#43 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE c07d7c58b1 | project=p-29dd50f7 no tuto
+#43 SON Son : le morceau joue (partie « C »).
+#43 > glisse 270 640 270 250
+#43 DOIGT simple_track_inst:2 « Riser »
+#44 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 569c8713d3 | project=p-29dd50f7 no tuto
+#44 SON Son : le morceau joue (partie « C »).
+#44 > glisse 270 780 270 200
+#44 DOIGT rien
+#45 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 876ed8facf | project=p-29dd50f7 no tuto
+#45 SON Son : le morceau joue (partie « C »).
+#45 LAYOUT CUT « Sol m  Sol m  Sol m  Sol m  Sol m  Sol m  Sol m  Sol m » ellipsized (« … »)
+#45 LAYOUT OVERLAP « Piano: Intro → Groove → Build-up → Drop ×2 → Break → Build-up → Drop → Break → Build-up → Drop ×2 → Intro → Fine » over the touchable « Tempo: 165 battiti al minuto Cambia il t » (77 x 4 dp)
+#45 LAYOUT OVERLAP « Piano: Intro → Groove → Build-up → Drop ×2 → Break → Build-up → Drop → Break → Build-up → Drop ×2 → Intro → Fine » over the touchable « Suona da una parte » (134 x 4 dp)
+#45 LAYOUT OVERLAP « Piano: Intro → Groove → Build-up → Drop ×2 → Break → Build-up → Drop → Break → Build-up → Drop ×2 → Intro → Fine » over the touchable « Etichetta la schermata » (24 x 4 dp)
+#45 > glisse 270 780 270 200
+#45 DOIGT song_section_open_3 « B · Groove »
+#46 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d0e77b1a40 | project=p-29dd50f7 no tuto
+#46 SON Son : le morceau joue (partie « I »).
+#46 LAYOUT OVERLAP « B · Groove » over the touchable « Tempo: 165 battiti al minuto Cambia il t » (21 x 4 dp)
+#46 LAYOUT OVERLAP « B · Groove » over the touchable « Suona da una parte » (57 x 4 dp)
+#46 > touche 271 1050
+#46 DOIGT tab_simple_Clavier « Tastiera »
+#47 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e5b254d8e8 | project=p-29dd50f7 no tuto
+#47 SON Son : le morceau joue (partie « I »).
+#47 LAYOUT TARGET « Mi♭ 3 Suona » 14 x 91 dp (touch 48 x 91)
+#47 LAYOUT TARGET « Si♭ 3 Suona » 14 x 91 dp (touch 48 x 91)
+#47 LAYOUT TARGET « Mi♭ 4 Suona » 14 x 91 dp (touch 48 x 91)
+#47 LAYOUT TARGET « Si♭ 4 Suona » 14 x 91 dp (touch 48 x 91)
+#47 > glisse 480 186 60 186
+#47 DOIGT track_2 « Riser »
+#48 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 08f480da32 | project=p-29dd50f7 no tuto
+#48 SON Son : le morceau joue (partie « I »).
+#48 > touche 437 186
+#48 DOIGT track_add «  Traccia »
+#49 ROUTE dialogue:track_add_sheet | MODE simple | EMPREINTE a18f35e5bc | project=p-29dd50f7 no tuto
+#49 SON Son : le morceau joue (partie « I »).
+#49 LAYOUT CONTRAST « Accordi » 1.89:1 (needs 4.5:1, 14 sp)
+#49 LAYOUT CONTRAST « Accordi tenuti per l'atmosfera » 1.36:1 (needs 4.5:1, 12 sp)
+#49 > touche 270 147
+#49 DOIGT track_add_write «   Scrivi una melodia per me »
+#50 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f977ec47f0 | project=p-29dd50f7 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte I · Drop 2. “Annulla” la toglie. » over the touchable « Do 3 Suona » (19 x 60 dp)
+#50 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte I · Drop 2. “Annulla” la toglie. » over the touchable « Re 3 Suona » (19 x 60 dp)
+#50 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte I · Drop 2. “Annulla” la toglie. » over the touchable « Fa 3 Suona » (19 x 60 dp)
+#50 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte I · Drop 2. “Annulla” la toglie. » over the touchable « Sol 3 Suona » (19 x 60 dp)
+#50 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte I · Drop 2. “Annulla” la toglie. » over the touchable « La 3 Suona » (19 x 60 dp)
+#50 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte I · Drop 2. “Annulla” la toglie. » over the touchable « Do 4 Suona » (19 x 60 dp)
+#50 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte I · Drop 2. “Annulla” la toglie. » over the touchable « Re 4 Suona » (19 x 60 dp)
+#50 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte I · Drop 2. “Annulla” la toglie. » over the touchable « Fa 4 Suona » (19 x 60 dp)
+#50 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte I · Drop 2. “Annulla” la toglie. » over the touchable « Sol 4 Suona » (19 x 60 dp)
+#50 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte I · Drop 2. “Annulla” la toglie. » over the touchable « La 4 Suona » (12 x 60 dp)
+#50 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte I · Drop 2. “Annulla” la toglie. » over the touchable « Mi♭ 3 Suona » (14 x 60 dp)
+#50 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte I · Drop 2. “Annulla” la toglie. » over the touchable « Si♭ 3 Suona » (14 x 60 dp)
+#50 LAYOUT OVERLAP « Melodia scritta: 4 battute nella tonalità del brano, nella parte I · Drop 2. “Annulla” la toglie. » over the touchable « Mi♭ 4 Suona » (14 x 60 dp)
+#50 LAYOUT OVERLAP « Capito » over the touchable « Sol 4 Suona » (8 x 20 dp)
+#50 LAYOUT OVERLAP « Capito » over the touchable « La 4 Suona » (19 x 20 dp)
+#50 LAYOUT OVERLAP « Capito » over the touchable « Si♭ 4 Suona » (14 x 17 dp)
+#50 LAYOUT OVERLAP « Capito » floats over the touchable « Si♭ 4 Suona » (14 x 27 dp)
+#50 > touche 381 1050
+#50 DOIGT tab_simple_Mix « Mix »
+#51 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 7abc9d79f5 | project=p-29dd50f7 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 LAYOUT OVERLAP « Tocca a te: alza ciò che deve sentirsi, abbassa ciò che disturba. Tocca ▶ per ascoltare una traccia da sola. » over the touchable « Suona da una parte » (103 x 4 dp)
+#51 LAYOUT OVERLAP « Tocca a te: alza ciò che deve sentirsi, abbassa ciò che disturba. Tocca ▶ per ascoltare una traccia da sola. » over the touchable « Ripeti la parte invece di suonare il bra » (77 x 4 dp)
+#51 > touche 498 480
+#51 DOIGT mix_more_right « Vedi le altre tracce »
+#52 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 2e617464bf | project=p-29dd50f7 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 LAYOUT CONTRAST « Melodia » 4.34:1 (needs 4.5:1, 13 sp)
+#52 > touche 416 792
+#52 DOIGT rien (texte « Nessun consiglio per ora: fidati delle o »)
+#53 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 68db494327 | project=p-29dd50f7 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > glisse 310 333 310 470
+#53 DOIGT mix_fader_8 « Volume di Melodia »
+#54 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 8f7ea1b703 | project=p-29dd50f7 no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > attends 5
+#55 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 112997aa85 | project=p-29dd50f7 no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 > glisse 60 568 470 568
+#55 DOIGT rien (texte « Normale »)
+#56 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 9fd44d8ee0 | project=p-29dd50f7 no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 LAYOUT CONTRAST « Acid 303 » 4.35:1 (needs 4.5:1, 13 sp)
+#56 LAYOUT CONTRAST « Riser » 1.70:1 (needs 4.5:1, 13 sp)
+#56 > glisse 329 333 329 275
+#56 DOIGT mix_fader_5 « Volume di Pad »
+#57 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 42a37b47f2 | project=p-29dd50f7 no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 > glisse 76 333 76 275
+#57 DOIGT mix_fader_1 « Volume di Acid 303 »
+#58 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE e104bb013e | project=p-29dd50f7 no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 > attends 5
+#59 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 990196c5a4 | project=p-29dd50f7 no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 > touche 416 792
+#59 DOIGT scroll_hint « ↓ Più in basso »
+#60 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 0fc297ce50 | project=p-29dd50f7 no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 LAYOUT OVERLAP « Acid 303 » over the touchable « Tempo: 165 battiti al minuto Cambia il t » (57 x 4 dp)
+#60 LAYOUT OVERLAP « Basso » over the touchable « Suona da una parte » (31 x 4 dp)
+#60 LAYOUT OVERLAP « Pad » over the touchable « Ripeti la parte invece di suonare il bra » (7 x 4 dp)
+#60 LAYOUT OVERLAP « Riser » over the touchable « Etichetta la schermata » (6 x 4 dp)
+#60 LAYOUT CONTRAST « Acid 303 » 1.97:1 (needs 4.5:1, 13 sp)
+#60 LAYOUT CONTRAST « Basso » 3.24:1 (needs 4.5:1, 13 sp)
+#60 LAYOUT CONTRAST « Pad » 2.15:1 (needs 4.5:1, 13 sp)
+#60 LAYOUT CONTRAST « Riser » 1.20:1 (needs 4.5:1, 13 sp)
+#60 > touche 145 783
+#60 DOIGT mix_tip_fix « Abbassalo un po' »
+#61 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 82007bc9d0 | project=p-29dd50f7 no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 > glisse 270 640 270 1000
+#61 DOIGT rien
+#62 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 9406d3f78d | project=p-29dd50f7 no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 LAYOUT CONTRAST « Acid 303 » 4.42:1 (needs 4.5:1, 13 sp)
+#62 LAYOUT CONTRAST « Riser » 1.72:1 (needs 4.5:1, 13 sp)
+#62 > glisse 270 200 270 800
+#62 DOIGT mix_loop « ■ Ferma »
+#63 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE d55ce8f4c4 | project=p-29dd50f7 no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 > touche 191 273
+#63 DOIGT mix_reset « ↺ Riporta tutto alla normalità »
+#64 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 3633ca5b24 | project=p-29dd50f7 no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 LAYOUT OVERLAP « Jungle » over « Volumi riportati all'inizio. » (51 x 11 dp)
+#64 LAYOUT OVERLAP « Salvato » over « Volumi riportati all'inizio. » (46 x 9 dp)
+#64 LAYOUT OVERLAP « Semplice » over « Volumi riportati all'inizio. » (32 x 20 dp)
+#64 LAYOUT OVERLAP « Jungle » over the touchable « Chiudi » (53 x 19 dp)
+#64 LAYOUT OVERLAP « Salvato » over the touchable « Chiudi » (46 x 18 dp)
+#64 LAYOUT OVERLAP « Semplice » over the touchable « Chiudi » (49 x 20 dp)
+#64 LAYOUT OVERLAP « questa parte » over the touchable « Chiudi » (53 x 11 dp)
+#64 LAYOUT OVERLAP « Volumi riportati all'inizio. » over the touchable « Modalità Semplice. Tocca per cambiare mo » (42 x 20 dp)
+#64 LAYOUT OVERLAP « Annulla » over the touchable « Ferma Ferma » (38 x 20 dp)
+#64 LAYOUT CONTRAST « questa parte » 2.42:1 (needs 4.5:1, 10 sp)
+#64 LAYOUT CONTRAST « Annulla » 3.63:1 (needs 4.5:1, 14 sp)
+#64 LAYOUT LABEL « done_bar » touchable without text nor description
+#64 > glisse 440 500 60 500
+#64 DOIGT rien
+#65 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 2699af2cab | project=p-29dd50f7 no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 LAYOUT CONTRAST « Melodia » 4.41:1 (needs 4.5:1, 13 sp)
+#65 > touche 416 792
+#65 DOIGT scroll_hint « ↓ Più in basso »
+#66 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 64b3bc3ba1 | project=p-29dd50f7 no tuto
+#66 SON Son : la musique du projet joue en boucle.
+#66 LAYOUT OVERLAP « Riser » over the touchable « Tempo: 165 battiti al minuto Cambia il t » (20 x 4 dp)
+#66 LAYOUT OVERLAP « Sub drop » over the touchable « Suona da una parte » (58 x 4 dp)
+#66 LAYOUT OVERLAP « Melodia » over the touchable « Ripeti la parte invece di suonare il bra » (35 x 4 dp)
+#66 LAYOUT CONTRAST « Riser » 2.14:1 (needs 4.5:1, 13 sp)
+#66 LAYOUT CONTRAST « Sub drop » 2.51:1 (needs 4.5:1, 13 sp)
+#66 LAYOUT CONTRAST « Melodia » 1.97:1 (needs 4.5:1, 13 sp)
+#66 LAYOUT CONTRAST « Bene » 2.26:1 (needs 3.0:1, 14 sp)
+#66 > glisse 340 252 340 215
+#66 DOIGT mix_fader_8 « Volume di Melodia »
+#67 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 4a7f7fb819 | project=p-29dd50f7 no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 > glisse 270 200 270 700
+#67 DOIGT mix_fader_7 « Volume di Sub drop »
+#68 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE d70cb778f4 | project=p-29dd50f7 no tuto
+#68 SON Son : la musique du projet joue en boucle.
+#68 > touche 191 273
+#68 DOIGT mix_reset « ↺ Riporta tutto alla normalità »
+#69 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 8bf99ef812 | project=p-29dd50f7 no tuto
+#69 SON Son : la musique du projet joue en boucle.
+#69 > touche 458 42
+#69 DOIGT top_play « Ferma »
+#70 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 4856ab8e51 | project=p-29dd50f7 no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 > glisse 60 500 480 500
+#70 DOIGT rien
+#71 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 979a352951 | project=p-29dd50f7 no tuto
+#71 SON Son : la musique du projet joue en boucle.
+#71 > glisse 379 585 379 612
+#71 DOIGT mix_fader_5 « Volume di Pad »
+#72 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE bcf279a4a8 | project=p-29dd50f7 no tuto
+#72 SON Son : la musique du projet joue en boucle.
+#72 > touche 42 486
+#72 DOIGT mix_drums_expand « Batteria ▸ »
+#73 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE dff2026f72 | project=p-29dd50f7 no tuto
+#73 SON Son : la musique du projet joue en boucle.
+#73 > touche 246 486
+#73 DOIGT mix_drums_expand « Batteria ▾ »
+#74 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE a49433be51 | project=p-29dd50f7 no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 > glisse 480 500 20 500
+#74 DOIGT rien
+#75 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 91c747a867 | project=p-29dd50f7 no tuto
+#75 SON Son : la musique du projet joue en boucle.
+#75 > glisse 480 500 60 500
+#75 DOIGT rien
+#76 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE a23fc5865c | project=p-29dd50f7 no tuto
+#76 SON Son : la musique du projet joue en boucle.
+#76 > touche 498 718
+#76 DOIGT mix_more_right « Vedi le altre tracce »
+#77 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE fb7e84386b | project=p-29dd50f7 no tuto
+#77 SON Son : la musique du projet joue en boucle.
+#77 > tape 445 540 2 150
+#77 DOIGT mix_out_fader « Volume di uscita »
+#78 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 0132be4930 | project=p-29dd50f7 no tuto
+#78 SON Son : la musique du projet joue en boucle.
+#78 > touche 49 1050
+#78 DOIGT tab_simple_Morceau « Il mio brano »
+#79 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6a373b090b | project=p-29dd50f7 no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 LAYOUT OVERLAP « A · Intro » over the touchable « Tempo: 165 battiti al minuto Cambia il t » (21 x 4 dp)
+#79 LAYOUT OVERLAP « A · Intro » over the touchable « Suona da una parte » (37 x 4 dp)
+#79 > glisse 270 180 270 840
+#79 DOIGT song_section_open_0 « A · Intro »
+#80 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d8fc609c29 | project=p-29dd50f7 no tuto
+#80 SON Son : la musique du projet joue en boucle.
+#80 LAYOUT OVERLAP « IL BRANO » over the touchable « Tempo: 165 battiti al minuto Cambia il t » (64 x 4 dp)
+#80 LAYOUT OVERLAP « ? » over the touchable « Suona da una parte » (7 x 3 dp)
+#80 > glisse 270 180 270 840
+#80 DOIGT rien
+#81 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 279e277a2e | project=p-29dd50f7 no tuto
+#81 SON Son : la musique du projet joue en boucle.
+#81 LAYOUT OVERLAP « Cambia il suono » over the touchable « Tempo: 165 battiti al minuto Cambia il t » (43 x 4 dp)
+#81 LAYOUT OVERLAP « Cambia il suono » over the touchable « Suona da una parte » (48 x 4 dp)
+#81 LAYOUT CONTRAST « Tocca una parte per regolarne la durata; ▶ suona il brano da lì. » 1.78:1 (needs 4.5:1, 13 sp)
+#81 > touche 462 674
+#81 DOIGT simple_volume_inst:4
+#82 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 77d958944e | project=p-29dd50f7 no tuto
+#82 SON Son : la musique du projet joue en boucle.
+#82 LAYOUT OVERLAP « Melodia » over the touchable « Chiudi pannello » (85 x 28 dp)
+#82 LAYOUT OVERLAP « Chiudi » over the touchable « Chiudi pannello » (45 x 20 dp)
+#82 LAYOUT OVERLAP « Volume » over the touchable « Chiudi pannello » (57 x 24 dp)
+#82 LAYOUT OVERLAP « +2 » over the touchable « Chiudi pannello » (19 x 17 dp)
+#82 LAYOUT OVERLAP « Ascolta da sola » over the touchable « Chiudi pannello » (106 x 20 dp)
+#82 LAYOUT OVERLAP «   Cambia il suono » over the touchable « Chiudi pannello » (117 x 20 dp)
+#82 LAYOUT OVERLAP «   Rinomina » over the touchable « Chiudi pannello » (72 x 20 dp)
+#82 LAYOUT OVERLAP «   Elimina la traccia (si può annullare) » over the touchable « Chiudi pannello » (247 x 20 dp)
+#82 > touche 270 1098
+#82 DOIGT simple_track_delete «   Elimina la traccia (si può annullare) »
+#83 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 9db7db78f3 | project=p-29dd50f7 no tuto
+#83 SON Son : la musique du projet joue en boucle.
+#83 LAYOUT OVERLAP « Jungle » over « Traccia “Melodia” eliminata. » (51 x 11 dp)
+#83 LAYOUT OVERLAP « Salvato » over « Traccia “Melodia” eliminata. » (46 x 9 dp)
+#83 LAYOUT OVERLAP « Semplice » over « Traccia “Melodia” eliminata. » (49 x 20 dp)
+#83 LAYOUT OVERLAP « Traccia “Melodia” eliminata. » over the touchable « Modalità Semplice. Tocca per cambiare mo » (65 x 20 dp)
+#83 > touche 458 42
+#83 DOIGT top_play « Ferma »
+#84 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE de353d7c5c | project=p-29dd50f7 no tuto
+#84 SON Son : la musique du projet joue en boucle.
+#84 > touche 381 1050
+#84 DOIGT tab_simple_Mix « Mix »
+#85 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE ef24a7f641 | project=p-29dd50f7 no tuto
+#85 SON Son : la musique du projet joue en boucle.
+#85 LAYOUT CONTRAST « Uscita » 3.01:1 (needs 4.5:1, 13 sp)
+#85 > touche 416 792
+#85 DOIGT scroll_hint « ↓ Più in basso »
+#86 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE a3680a16af | project=p-29dd50f7 no tuto
+#86 SON Son : la musique du projet joue en boucle.
+#86 LAYOUT CONTRAST « Tocca a te: alza ciò che deve sentirsi, abbassa ciò che disturba. Tocca ▶ per ascoltare una traccia da sola. » 2.09:1 (needs 4.5:1, 14 sp)
+#86 LAYOUT CONTRAST « Uscita » 4.03:1 (needs 4.5:1, 13 sp)
+#86 > glisse 60 480 440 480
+#86 DOIGT mix_fader_6 « Volume di Riser »
+#87 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 61080e1d27 | project=p-29dd50f7 no tuto
+#87 SON Son : la musique du projet joue en boucle.
+#87 LAYOUT CONTRAST « Riser » 3.20:1 (needs 4.5:1, 13 sp)
+#87 > touche 96 613
+#87 DOIGT mix_alone_acid « Ascolta “Acid 303” da solo, in loop »
+#88 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 108101358d | project=p-29dd50f7 no tuto
+#88 SON Son : la musique du projet joue en boucle.
+#88 > attends 5
+#89 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE b6e4a36390 | project=p-29dd50f7 no tuto
+#89 SON Son : la musique du projet joue en boucle.
+#89 > touche 96 618
+#89 DOIGT mix_alone_acid « Riascolta tutte le tracce »
+#90 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 3f08949c52 | project=p-29dd50f7 no tuto
+#90 SON Son : la musique du projet joue en boucle.
+#90 > fin
+#90 BENCH-VERDICT ok where=seat.fin
+#90 FIN : fin

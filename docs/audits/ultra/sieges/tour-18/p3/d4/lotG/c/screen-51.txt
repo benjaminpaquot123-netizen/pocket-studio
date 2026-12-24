@@ -1,0 +1,44 @@
+Écran 51 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 217,112
+texte « Fermer » @ 478,112
+icône ⏻ [coupé] @ 312,178
+icône ⌃ [coupé] @ 384,178
+icône ⌄ [coupé] @ 456,178
+icône ✕ [coupé] @ 528,178
+texte « Joue dans : » @ 128,244
+bouton « Tout » [sélectionné] @ 308,244
+bouton « A · Intro » [coupé] @ 474,244
+bouton « 3. Écrêteur doux » @ 294,322
+icône ⏻ @ 312,394
+icône ⌃ @ 384,394
+icône ⌄ @ 456,394
+icône ✕ @ 528,394
+texte « Joue dans : » @ 128,472
+bouton « Tout » [sélectionné] @ 308,472
+bouton « A · Intro » [coupé] @ 474,472
+bouton « 4. Écho ping-pong » @ 294,550
+icône ⏻ @ 312,622
+icône ⌃ @ 384,622
+icône ⌄ @ 456,622
+icône ✕ @ 528,622
+texte « Joue dans : » @ 128,700
+bouton « Tout » [sélectionné] @ 308,700
+bouton « A · Intro » [coupé] @ 474,700
+bouton « 5. EQ paramétrique » @ 294,778
+icône ⏻ @ 312,850
+icône ⌃ @ 384,850
+icône ⌄ @ 456,850
+icône ✕ @ 528,850
+texte « Joue dans : » @ 128,928
+bouton « Tout » [sélectionné] @ 308,928
+bouton « A · Intro » [coupé] @ 474,928
+bouton « 6. Élargisseur » @ 294,1006
+icône ⏻ @ 312,1078
+icône ⌃ @ 384,1078
+icône ⌄ [désactivé] @ 456,1078
+icône ✕ @ 528,1078
+texte « Joue dans : » @ 128,1156
+bouton « Tout » [sélectionné] @ 308,1156
+bouton « A · Intro » [coupé] @ 474,1156
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » [coupé] @ 294,1238

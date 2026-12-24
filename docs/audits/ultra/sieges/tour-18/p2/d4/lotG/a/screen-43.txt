@@ -1,0 +1,12 @@
+Écran 43 (1200x540)
+dessin @ 600,36
+bouton « Trap (808) » [coupé] @ 369,84
+bouton « Drill (808) » [coupé] @ 831,84
+bouton « Drum & bass » @ 369,150
+texte « Pobrane paczki » @ 222,222
+bouton « 808 modernes » @ 369,294
+bouton « Acid house » @ 831,294
+bouton « Acid techno » @ 369,390
+bouton « Afro house » @ 831,390
+bouton « Afrobeats » @ 369,486
+bouton « Amapiano » @ 831,486

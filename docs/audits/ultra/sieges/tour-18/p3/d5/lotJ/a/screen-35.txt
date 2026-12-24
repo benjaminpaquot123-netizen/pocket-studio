@@ -1,0 +1,22 @@
+Écran 35 (588x1278)
+icône ✕ @ 534,475
+texte « Coup 5 » @ 258,475
+texte « Force » @ 47,553
+bouton « Fort » @ 133,553
+bouton « Moyen » @ 243,553
+bouton « Doux » [sélectionné] @ 359,553
+texte « Décalage du coup 5 » @ 261,610
+texte « +0 ms » @ 537,610
+curseur [état « +0 ms », à 50 %, poignée @ 294,667] @ 294,667
+texte « Roulement » @ 73,745
+bouton « ×1 » [sélectionné] @ 177,745
+bouton « ×2 » @ 258,745
+bouton « ×3 » @ 341,745
+bouton « ×4 » @ 425,745
+bouton « ×6 » @ 508,745
+bouton « ×8 » @ 56,817
+texte « Triolet » @ 51,874
+bouton « 3 sur 2 cases » @ 111,931
+bouton « ↗ Montant » [désactivé] @ 96,1009
+bouton « Égal » [désactivé, sélectionné] @ 227,1009
+bouton « ↘ Descendant » [désactivé] @ 376,1009

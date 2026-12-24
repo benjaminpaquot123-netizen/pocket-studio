@@ -1,0 +1,12 @@
+welcome
+mode_step
+rhythm/tab_simple_Rythme
+synth/tab_simple_Clavier
+dialogue:sound_chooser
+dialogue:loop_bars_1
+dialogue:roll_note_menu
+plus
+dialogue:mode_switch
+plus/tab_Plus
+synth/tab_Sons
+dialogue:synth_sounds_name_dialog

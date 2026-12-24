@@ -1,0 +1,41 @@
+Écran 33 (540x1170)
+icône (dossier ouvert) ✓ @ 136,42
+bouton « Simple » @ 318,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 120 Tempo » @ 60,123
+bouton « ? » @ 495,123
+icône « Partie : A » ▾ @ 96,198
+texte « Décalage » [coupé] @ 108,247
+texte « ⇠ » [coupé] @ 204,253
+texte « ⇢ » [coupé] @ 279,253
+texte « Effacer » [coupé] @ 380,253
+texte « Touche une case pour ajouter un coup, glisse le doigt pour en peindre plusieurs. Appui long sur un coup : force et roulements (×2 à ×8). » @ 270,363
+texte « Longueur » @ 106,483
+bouton « 1 mesure » [sélectionné] @ 264,483
+bouton « 2 » @ 395,483
+bouton « 3 » @ 78,564
+bouton « 4 » @ 159,564
+titre « SON DU PAD » @ 170,682
+bouton « ? » @ 275,682
+texte « Charley 4 » @ 270,737
+bouton (notes sur une pile) «  Changer le son » @ 270,806
+bouton (curseurs) «  Réglages du pad » [coupé] @ 270,886
+icône ↶ « Annuler » @ 40,954
+image ↷ @ 109,942
+bouton ▶ « le morceau » @ 191,954
+texte « 120 Tempo » @ 286,954
+icône ⋮ « Plus » @ 368,954
+icône (boussole) « Guide 20 % » [état « replié »] @ 468,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+bouton ✓ @ 270,47
+texte « « Charley 4 » est sur le pad 6, à la place de « Charley ». » @ 220,47
+texte « Annuler » @ 443,47
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

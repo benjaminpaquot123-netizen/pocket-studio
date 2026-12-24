@@ -1,0 +1,7 @@
+Écran 7 (588x1278)
+texte « Co chcesz nagrać? » @ 201,402
+bouton (micro) «   Mikrofon: twój głos, gitara, instrument » @ 294,489
+bouton (touches de piano) «   Melodia na klawiaturze » @ 294,579
+bouton (quatre carrés) «   Pady (perkusja) » @ 294,669
+icône (chronomètre) «   Odliczanie: 1 takt » @ 160,756
+texte « Anuluj » @ 500,864

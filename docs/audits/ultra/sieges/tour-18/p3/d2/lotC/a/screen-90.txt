@@ -1,0 +1,59 @@
+Écran 90 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Perkusja 16 padów » [sélectionné] @ 86,183
+onglet « Acid 303 Pętla acid » @ 245,183
+onglet « Wokal Mikrofon » @ 401,183
+onglet « Remix Rozdziel » @ 550,183
+bouton « Syntezator » @ 705,183
+bouton « Bas Okrągły » [coupé] @ 835,183
+image → @ 889,184
+texte « Część: A » @ 65,243
+curseur [coupé, état « 100% », à 50 %, poignée @ 450,278] @ 450,278
+texte « Atak » @ 424,335
+texte « 0 ms » @ 832,335
+curseur [état « 0 ms », à 0 %, poignée @ 48,398] @ 450,398
+texte « Opadanie » @ 424,461
+texte « 0 ms » @ 832,461
+curseur [état « 0 ms », à 0 %, poignée @ 48,524] @ 450,524
+texte « Podtrzymanie » @ 418,587
+texte « 100% » @ 826,587
+curseur [état « 100% », à 100 %, poignée @ 852,650] @ 450,650
+texte « Zwolnienie » @ 424,713
+texte « 3 ms » @ 832,713
+curseur [état « 3 ms », à 0 %, poignée @ 49,776] @ 450,776
+texte « Grupa tłumienia: uderzenie ucina inne pady z tej samej grupy (otwarty/zamknięty hi-hat). » @ 449,837
+bouton « Brak » @ 90,899
+bouton « 1 » @ 183,899
+bouton « 2 » [sélectionné] @ 264,899
+bouton « 3 » @ 345,899
+bouton « 4 » @ 426,899
+bouton ✂ «  Pokrój na plasterki » @ 450,983
+bouton (dossier ouvert) «  Importuj » @ 243,1067
+bouton (micro) «  Mikrofon » @ 657,1067
+texte « Paczka na kolejne pady: » @ 153,1128
+bouton (dossier ouvert) « Folder » › [coupé] @ 243,1169
+bouton (dossier ouvert) « .zip » › [coupé] @ 657,1169
+bouton (boussole) « Przewodnik  · Zrób drugą część 31 % » ⌃ [état « zwinięte »] @ 450,1221
+icône (dossier ouvert) « Utwory » @ 48,1293
+icône ↶ « Cofnij » @ 198,1293
+icône ↷ « Ponów » [désactivé] @ 341,1293
+bouton ▶ « utwór » @ 485,1293
+texte « 100 Tempo » @ 634,1293
+icône (trois points reliés) « Udostępnij » @ 788,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » [sélectionné] @ 268,1389
+onglet (curseurs) « Miks » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

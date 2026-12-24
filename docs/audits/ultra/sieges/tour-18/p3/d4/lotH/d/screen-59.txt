@@ -1,0 +1,8 @@
+Écran 59 (616x1371)
+texte « Drei Gesten, die du kennen solltest » @ 307,505
+texte « Lange auf einen Step oder eine Note drücken: lauter oder leiser. » @ 308,580
+texte « Auf einem Regler: nach oben oder unten wischen; zweimal tippen setzt ihn zurück. » @ 308,670
+texte « Ein Fehler? ↶ repariert alles, so oft du willst. » @ 282,742
+texte « Überspringen » @ 118,850
+texte « Zurück » @ 392,850
+bouton « Weiter » @ 516,850

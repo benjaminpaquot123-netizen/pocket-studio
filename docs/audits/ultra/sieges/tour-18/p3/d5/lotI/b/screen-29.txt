@@ -1,0 +1,52 @@
+Écran 29 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A en boucle mesure 1/1 » [désactivé] @ 286,114
+bouton « ? » @ 571,114
+bouton « Lead Mélodie » ⋮ @ 92,186
+icône ♪ « Son » @ 233,186
+bouton + «  Piste » @ 371,186
+icône « Partie : A » ▾ @ 82,264
+bouton « Do » [coupé] @ 81,316
+bouton « Do♯ » [coupé] @ 174,316
+bouton « Ré » [coupé] @ 265,316
+bouton « Mi♭ » [coupé] @ 353,316
+bouton « Mi » [coupé] @ 440,316
+bouton « Fa » [coupé] @ 523,316
+bouton « Fa♯ » @ 84,390
+bouton « Sol » @ 177,390
+bouton « La♭ » @ 268,390
+bouton « La » [sélectionné] @ 355,390
+bouton « Si♭ » @ 439,390
+bouton « Si » @ 523,390
+texte « Gamme » @ 78,451
+bouton « Majeure » [sélectionné] @ 108,513
+bouton « Mineure » @ 249,513
+bouton « Dorienne » @ 396,513
+bouton « Penta mineure » @ 140,594
+bouton « Penta majeure » @ 346,594
+bouton « Blues » @ 506,594
+bouton « Phrygienne » @ 125,675
+bouton « Mineure harmonique » @ 349,675
+texte « Le son de la piste (le même pour toutes ses notes) » @ 252,769
+titre « LE SON » @ 103,840
+texte « Mélodie » @ 87,888
+bouton « Changer le son » @ 308,954
+bouton (boussole) « Guide  · Pose un rythme 9 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » @ 74,1155
+image ↷ @ 184,1145
+bouton ■ « le morceau » @ 302,1155
+texte « 120 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

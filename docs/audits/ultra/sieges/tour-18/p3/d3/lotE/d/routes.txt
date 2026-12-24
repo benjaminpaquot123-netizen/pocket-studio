@@ -1,0 +1,14 @@
+welcome
+mode_step
+tab_simple_Rythme
+tab_simple_Clavier
+tab_simple_Mix
+dialogue:track_menu_sound
+dialogue:sound_chooser
+tab_simple_Morceau
+dialogue:simple_track_sheet
+help_labels
+?
+dialogue:track_add_sheet
+dialogue:synth_sounds_name_dialog
+dialogue:record_choice

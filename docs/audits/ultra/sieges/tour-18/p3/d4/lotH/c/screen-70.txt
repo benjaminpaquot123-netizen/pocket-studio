@@ -1,0 +1,40 @@
+Écran 70 (588x1278)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 165,42
+bouton « Simples » @ 376,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 100  Andamento » @ 106,114
+bouton « ? » @ 543,114
+icône « Parte: A » ▾ @ 76,180
+texte « Toque num quadrado para adicionar uma batida, deslize o dedo para pintar várias. Toque e segure uma batida: intensidade e rufos (×2 a ×8). » @ 294,270
+bouton « 1 compasso » @ 221,359
+bouton « 2 » @ 352,359
+bouton « 3 » @ 433,359
+texte « Duração » @ 84,359
+bouton « 4 » [sélectionné] @ 78,440
+titre « SOM DO PAD » @ 153,557
+bouton « ? » @ 243,557
+texte « Hi-hat (sintetizado) » @ 294,606
+bouton (notes sur une pile) «  Trocar o som » @ 294,669
+bouton (curseurs) «  Ajustes do pad » @ 294,753
+texte « Volume do pad » @ 269,816
+texte « 80% » @ 521,816
+curseur [état « 80% », à 80 %, poignée @ 441,879] @ 294,879
+bouton « Metrônomo » [coupé] @ 125,1006
+bouton « Contagem » [coupé] @ 298,1006
+bouton « ? » [coupé] @ 409,1008
+icône ↶ « Desfazer » @ 54,1062
+image ↷ @ 145,1052
+bouton ▶ « a música » @ 235,1062
+texte « 100 Andamento » @ 336,1062
+icône ⋮ « Mais » @ 436,1062
+icône (boussole) « Guia 29 % » [état « recolhido »] @ 530,1062
+onglet (lignes et note) « Minha música » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartilhar » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

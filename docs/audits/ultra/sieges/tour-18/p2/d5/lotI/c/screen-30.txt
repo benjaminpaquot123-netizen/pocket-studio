@@ -1,0 +1,52 @@
+Écran 30 (616x1371)
+icône ← «  Mon morceau » @ 111,36
+texte « Remix » @ 252,36
+icône ← @ 54,108
+texte « L'atelier » @ 142,95
+texte « 28 bouts · 1 chanson » @ 189,126
+bouton « Tout » [sélectionné] @ 65,192
+bouton « Voix » @ 169,192
+bouton « Batterie » @ 290,192
+bouton « Basse » @ 419,192
+bouton « Reste » @ 537,192
+champ (loupe) « Chercher un bout par son nom » contenu «  » @ 308,282
+icône ⌃ «  Ma chanson préférée » @ 272,396
+icône (poubelle) @ 538,396
+texte « 28 bouts » @ 124,457
+texte « · » @ 177,457
+texte « 56 Mo » @ 218,457
+bouton ▶ « Batterie · Bout 1 2,0 s · Batterie » @ 172,547
+icône ⋮ @ 266,548
+bouton ▶ « Batterie · Bout 2 2,0 s · Batterie » @ 444,547
+icône ⋮ @ 538,548
+bouton ▶ « Batterie · Bout 3 2,0 s · Batterie » @ 172,664
+icône ⋮ @ 266,665
+bouton ▶ « Batterie · Bout 21 4,0 s · Batterie Morceau » @ 444,678
+icône ⋮ @ 538,678
+bouton ▶ « Batterie · Bout 4 2,0 s · Batterie » @ 172,808
+icône ⋮ @ 266,809
+bouton ▶ « Batterie · Bout 5 2,0 s · Batterie » @ 444,808
+icône ⋮ @ 538,809
+bouton ▶ « Batterie · Bout 6 2,0 s · Batterie » [coupé] @ 172,918
+icône ⋮ @ 266,926
+bouton ▶ « Batterie · Bout 7 2,0 s · Batterie » [coupé] @ 444,918
+icône ⋮ @ 538,926
+texte « Touche un bout pour l'écouter, puis choisis où le mettre. » @ 296,990
+bouton (quatre carrés) « Sur un pad » [désactivé] @ 112,1059
+bouton (lignes et note) « Dans le morceau » [désactivé] @ 308,1059
+bouton (neuf points) « Dans le Live » [désactivé] @ 504,1059
+icône ↶ « Annuler » @ 57,1155
+image ↷ @ 150,1145
+bouton ▶ « le morceau » @ 251,1155
+texte « 120 Tempo » @ 359,1155
+icône ⋮ « Plus » @ 458,1155
+icône (boussole) « Guide 5 % » [état « replié »] @ 555,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

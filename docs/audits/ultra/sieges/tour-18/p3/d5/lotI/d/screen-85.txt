@@ -1,0 +1,5 @@
+Écran 85 (540x1170)
+texte « Supprimer « Ma chanson préférée » et ses bouts ? » @ 270,474
+texte « Ses bouts quittent l'atelier ; ses pistes séparées restent, un morceau s'en sert. Rien ne sera retiré de tes morceaux. » @ 270,591
+texte « Annuler » @ 288,708
+texte « Supprimer » @ 431,708

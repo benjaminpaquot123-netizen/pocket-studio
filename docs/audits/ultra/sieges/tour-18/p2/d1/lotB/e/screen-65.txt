@@ -1,0 +1,5 @@
+Écran 65 (588x1278)
+texte « Düzenlenecek bölüm » @ 308,111
+icône ✓ « A » @ 308,168
+icône + « Yeni boş bölüm » @ 308,242
+icône (crayon) « Ad değiştir » @ 308,314

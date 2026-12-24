@@ -1,0 +1,16 @@
+Écran 62 (540x1170)
+icône ✕ @ 480,60
+texte « Tuto de A à Z » @ 234,60
+bouton « 1 Le tempo et la tonalité » (rond coché) @ 270,144
+bouton « 2 Le kick » (rond coché) @ 270,225
+bouton « 3 Caisse claire et clap » (rond coché) @ 270,306
+bouton « 4 Charleys et percussions 2/5 » @ 270,387
+bouton « 5 Les 4 accords » (rond coché) @ 270,468
+bouton « 6 La basse » (rond coché) @ 270,549
+bouton « 7 Le hook » (rond coché) @ 270,630
+bouton « 8 Ta première partie : le Refrain 1/2 » @ 270,711
+bouton « 9 Comprendre les parties 7/8 » @ 270,792
+bouton « 10 Construis tes parties 0/5 » [coupé] @ 270,859
+bouton « Revenir en Simple » @ 270,930
+bouton ↺ «  Recommencer le tuto (nouveau morceau vide) » @ 270,1020
+texte « Quitter le tuto (tu pourras le reprendre) » @ 270,1110

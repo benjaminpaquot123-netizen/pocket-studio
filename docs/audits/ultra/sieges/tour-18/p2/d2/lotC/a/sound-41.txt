@@ -1,0 +1,2 @@
+Son : rien ne joue.
+Le sélecteur de fichiers s'est ouvert, mais sur ce banc il ne propose une chanson que pour le Remix, et un projet (.zip) ou un MIDI (.mid) quand l'appli les demande : rien n'a été choisi.

@@ -1,0 +1,7 @@
+Écran 51 (900x1509)
+dessin @ 450,754
+dessin @ 450,1181
+texte « باد 6: ماذا تضع عليه؟ » @ 667,1261
+bouton (notes sur une pile) « مكتبتي » @ 738,1401
+bouton (barres de son) « أصوات التطبيق » @ 450,1401
+bouton (micro) « تسجيل » @ 162,1401

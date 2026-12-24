@@ -1,0 +1,103 @@
+Écran 58 (1920x1200)
+icône (dossier ouvert) ✓ « Reggaeton Sauvegardé » @ 708,42
+bouton « Simple » @ 1459,42
+icône ↶ @ 1547,42
+icône ● @ 1619,42
+bouton ■ « cette partie » @ 1698,42
+bouton ▶ « le morceau » @ 1796,42
+icône ⋮ @ 1875,42
+bouton « 96  Tempo » @ 75,114
+icône (flèches en boucle) « Couplet en boucle mesure 5/8 » ▾ @ 284,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 1757,114
+bouton « ? » @ 1875,114
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 66,193
+onglet (quatre carrés) « Rythme » @ 60,280
+onglet (touches de piano) « Clavier » @ 60,367
+onglet (curseurs) « Mix » @ 60,454
+onglet (trois points reliés) « Partager » @ 60,541
+icône ▶ [coupé] @ 211,152
+texte « E · Pré-refrain 4 mes. » [coupé] @ 455,152
+texte « × 1 » @ 489,173
+icône − [désactivé] @ 423,197
+icône + @ 555,197
+icône ⋮ @ 627,197
+icône ▶ @ 211,287
+texte « C · Refrain 7 mes.  ·  Cacher les bouts (2) » @ 419,287
+icône ⌃ @ 627,287
+icône ▶ @ 235,383
+texte « Bout 1 · C · Refrain 1 mes.  ·  mélange de pistes d'autres parties » @ 467,383
+icône − [désactivé] @ 387,461
+texte « 1 mes. » @ 471,437
+icône + @ 555,461
+icône ⋮ @ 627,461
+icône ▶ @ 235,551
+texte « Bout 2 · R · Refrain 5 6 mes.  ·  mélange de pistes d'autres parties » @ 467,551
+texte « 6 mes. » @ 471,605
+icône − @ 387,629
+icône + @ 555,629
+icône ⋮ @ 627,629
+icône ▶ @ 211,719
+texte « S · Refrain à fond 6 mes.  ·  mélange de pistes d'autres parties » @ 455,719
+icône − @ 387,797
+texte « 6 mes. » @ 471,773
+icône + @ 555,797
+icône ⋮ @ 627,797
+icône ▶ @ 211,887
+texte « C · Refrain 9 mes.  ·  Voir les bouts (3) » @ 383,887
+icône ⌄ @ 555,887
+icône ⋮ @ 627,887
+icône ▶ @ 211,983
+texte « G · Post-refrain 4 mes. » @ 455,983
+texte « × 1 » @ 489,1037
+icône − [désactivé] @ 423,1061
+icône + @ 555,1061
+icône ⋮ @ 627,1061
+icône ▶ [coupé] @ 211,1124
+texte « B · Couplet 8 mes. » [coupé] @ 455,1124
+titre « MES PISTES » @ 815,204
+texte « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » @ 973,261
+bouton « Batterie Changer le son » › @ 898,342
+bouton ▶ @ 1107,342
+icône (curseurs) @ 1182,342
+bouton « Stabs Changer le son » › @ 898,452
+bouton ▶ @ 1107,452
+icône (curseurs) @ 1182,452
+bouton « Lead Changer le son » › @ 898,562
+bouton ▶ @ 1107,562
+icône (curseurs) @ 1182,562
+bouton « Contre-chant Changer le son » › @ 898,672
+bouton ▶ @ 1107,672
+icône (curseurs) @ 1182,672
+bouton « Doublure Changer le son » › @ 898,782
+bouton ▶ @ 1107,782
+icône (curseurs) @ 1182,782
+bouton « Texture Changer le son » › @ 898,892
+bouton ▶ @ 1107,892
+icône (curseurs) @ 1182,892
+bouton « Souffle montant Changer le son » › @ 898,1002
+bouton ▶ @ 1107,1002
+icône (curseurs) @ 1182,1002
+bouton « Boucle Ouvrir la piste » › [coupé] @ 898,1105
+bouton ▶ [coupé] @ 1107,1108
+icône (curseurs) @ 1182,1111
+bouton (boussole) « Guide  · Le kick (le « boum ») 36 % » ⌄ [état « ouvert »] @ 1590,180
+texte « CHAPITRE 1 · LES SONS ET LES MOTIFS » @ 1590,258
+texte « Le kick (le « boum ») » @ 1467,303
+texte « Le battement grave que tout le monde suit en tapant du pied. » @ 1590,366
+texte « → » @ 1321,432
+texte « À toi : écoute ce son tout seul, puis décide. » @ 1493,447
+bouton ▶ « Écouter seul » @ 1768,447
+bouton « Garder ce son » @ 1590,534
+texte « Il tient son rôle : on passe au suivant. » @ 1475,589
+texte « OUVRIR L'ÉCRAN DU RÉGLAGE » @ 1451,633
+texte « ↗ La fiche de la piste « Kick » » @ 1590,693
+texte « ↗ Autre idée de son » @ 1590,777
+texte « ↗ Où il joue » @ 1590,861
+texte « ↗ Garder ce son dans mes favoris » @ 1590,945
+texte « Le mot : Kick La grosse caisse : le « boum » grave qui marque les temps. En house et en techno, il tape sur chaque temps. » [coupé] @ 1626,1036
+icône ▶ [coupé] @ 1338,1051
+texte « ↓ La suite » @ 1590,1110
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

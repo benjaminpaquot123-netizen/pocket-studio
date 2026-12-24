@@ -1,0 +1,52 @@
+Écran 56 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 174,42
+bouton « Simple » @ 394,42
+icône ● @ 484,42
+bouton ▶ « esta parte » @ 563,42
+bouton « 120  Tempo » @ 98,123
+bouton « ? » @ 571,123
+bouton « Bajo rodante » ⋮ @ 140,204
+icône ♪ « Sonido » @ 355,205
+bouton + «  Pista » [coupé] @ 518,205
+image → @ 605,205
+icône « Parte: A » ▾ @ 89,283
+bouton « I–V–vi–IV » [sélectionné] @ 312,368
+bouton « vi–IV–I–V » @ 490,368
+texte « Progresión » @ 107,369
+bouton « ? » @ 194,368
+texte « Acordes » @ 243,452
+texte « Línea de bajo » @ 437,452
+texte « Arpegio » [coupé] @ 564,452
+texte « Crear » @ 75,452
+texte « Sustituye las notas de la pista elegida (Deshacer las recupera). Una pista por rol: bajo, acordes, arpegio. » @ 308,554
+texte « Forma de tocar los acordes » @ 224,649
+texte « Actúa sobre los acordes (varias notas a la vez). » @ 308,718
+bouton « No » [sélectionné] @ 235,802
+bouton « ↑ » [désactivé] @ 325,802
+bouton « ↓ » [désactivé] @ 408,802
+bouton « ↑↓ » [désactivé] @ 504,802
+bouton « Azar » [désactivé, coupé] @ 568,802
+texte « Arpegio » @ 89,803
+bouton « ? » @ 159,802
+bouton « No » [sélectionné] @ 212,886
+bouton « Ligero » [désactivé] @ 333,886
+bouton « Medio » [désactivé] @ 477,886
+bouton « Lento » [désactivé, coupé] @ 563,886
+texte « Strum » @ 78,886
+texte « No hay acordes en estas notas: aquí no hay nada que cambiar. El sonido es el mismo para toda la pista y se ajusta más abajo. » @ 308,988
+texte « Ajustar el sonido de la pista » @ 247,1088
+icône ↶ « Deshacer » @ 57,1155
+image ↷ @ 152,1143
+bouton ▶ « la canción » @ 249,1155
+texte « 120 Tempo » @ 352,1155
+icône ⋮ « Más » @ 446,1155
+icône (boussole) « Guía 14 % » [état « plegado »] @ 549,1155
+onglet (lignes et note) « Mi canción » @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 384,1341
+texte « ✎  Anotar » @ 482,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 174,1341

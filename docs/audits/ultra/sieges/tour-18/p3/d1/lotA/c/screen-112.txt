@@ -1,0 +1,8 @@
+Écran 112 (588x1278)
+dessin @ 294,639
+dessin @ 294,693
+bouton (notes sur une pile) › « Enregistrer autrement Piste par piste, MIDI, FLAC… (passe en mode Pro) » [coupé] @ 263,791
+bouton « ? » [coupé] @ 527,735
+bouton (boîte, flèche vers le bas) « Partager le morceau (.zip) Pour un autre appareil ou une copie de sécurité » › @ 263,1015
+bouton « ? » @ 527,1015
+bouton « M4A · pour partager » [coupé, sélectionné] @ 247,1254

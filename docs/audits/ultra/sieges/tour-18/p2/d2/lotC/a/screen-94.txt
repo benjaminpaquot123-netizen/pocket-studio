@@ -1,0 +1,11 @@
+Écran 94 (1035x1243)
+dessin @ 517,621
+dessin @ 518,847
+texte « Pad 8: wat zet je erop? » @ 240,904
+texte « Nu: Kreet ‘Go go go!’ » @ 166,958
+bouton (notes sur une pile) « Mijn bibliotheek » @ 210,1057
+bouton (barres de son) « Geluiden van de app » @ 518,1057
+bouton (micro) « Opnemen » @ 826,1057
+bouton (curseurs) «  Instellen » @ 210,1177
+bouton (marque-page et +) «  Houden » @ 518,1177
+bouton (poubelle) «  Wissen » @ 826,1177

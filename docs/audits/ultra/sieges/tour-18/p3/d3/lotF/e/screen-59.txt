@@ -1,0 +1,51 @@
+Écran 59 (540x1170)
+icône (dossier ouvert) ✓ « मेरी पहली बीट » @ 123,42
+texte « प्रो » @ 273,42
+bouton « A » ▾ @ 348,42
+icône ● @ 423,42
+bouton ▶ « यह पार्ट » @ 495,42
+bouton « 120 BPM » @ 46,126
+bouton « ? » @ 495,126
+onglet « ड्रम्स 16 पैड्स » [sélectionné] @ 80,210
+onglet « Acid 303 एसिड लूप » @ 245,210
+onglet « वोकल्स माइक » @ 408,210
+onglet « रीमिक्स अलग करो » [coupé] @ 501,210
+image → @ 529,211
+texte « पार्ट: A » @ 57,279
+bouton « Kick » @ 78,366
+bouton « Kick 2 » @ 206,366
+bouton « Snare » @ 334,366
+bouton « Snare 2 » @ 462,366
+bouton « Clap » @ 78,456
+bouton « Hi-hat » @ 206,456
+bouton « Open hi-hat » @ 334,456
+bouton « Low tom » @ 462,456
+bouton « Mid tom » @ 78,546
+bouton « High tom » @ 206,546
+bouton « Rim » @ 334,546
+bouton « Cowbell » @ 462,546
+bouton « Cymbal » @ 78,636
+bouton « Shaker » @ 206,636
+bouton « Conga » @ 334,636
+bouton « Zap » @ 462,636
+texte « पैड बजते हैं, खाने हिट्स रखते हैं। लॉन्ग प्रेस: साउंड बदलो। » @ 394,739
+bouton « किट: क्लासिक » ▾ @ 136,740
+bouton ● «  मेरे पैड्स रिकॉर्ड करो » [coupé] @ 178,826
+icône (chronomètre) «  1 » [coupé] @ 394,826
+icône (horloge et flèche) [désactivé, coupé] @ 486,826
+bouton (boussole) « गाइड » ⌃ [état « समेटा हुआ »] @ 270,882
+icône (dossier ouvert) « गाने » @ 48,954
+icône ↶ « पूर्ववत करो » [désactivé] @ 139,954
+icône ↷ « फिर से करो » [désactivé] @ 224,954
+bouton ▶ « गाना » @ 309,954
+texte « 120 टेम्पो » @ 400,954
+icône (trois points reliés) « शेयर करो » @ 491,954
+onglet (ligne brisée et points) « स्ट्रक्चर » @ 49,1050
+onglet (touches de piano) « साउंड्स » [sélectionné] @ 160,1050
+onglet (curseurs) « मिक्स » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « और » @ 491,1050
+texte « ●  REC » @ 310,1140
+texte « ✎  नोट करो » @ 407,1140
+texte « ⋯ » @ 492,1140
+texte « प्रतिक्रिया मोड » @ 137,1140

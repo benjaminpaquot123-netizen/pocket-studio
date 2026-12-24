@@ -1,0 +1,28 @@
+Écran 9 (588x1278)
+dessin @ 294,36
+texte « Batterie » @ 208,112
+texte « Fermer » @ 478,112
+texte « Volume » @ 225,198
+texte « Normal » @ 495,198
+curseur [état « Normal », à 80 %, poignée @ 452,281] @ 294,281
+bouton ▶ « Écouter seule » @ 200,375
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 424,375
+texte « Ses sons, un par un » @ 208,467
+texte « Kick 4 » @ 130,546
+bouton ▶ « Écouter seul » @ 400,546
+texte « Caisse claire 1 » @ 130,633
+bouton ▶ « Écouter seul » @ 400,633
+texte « Charley 10 » @ 130,720
+bouton ▶ « Écouter seul » @ 400,720
+bouton ▶ « Écouter seul » @ 400,807
+texte « Charley ouvert » @ 130,807
+texte « Cymbale » @ 130,894
+bouton ▶ « Écouter seul » @ 400,894
+texte « Tom grave » @ 130,981
+bouton ▶ « Écouter seul » @ 400,981
+texte « Tom grave » @ 130,1068
+bouton ▶ « Écouter seul » @ 400,1068
+texte « Cowbell » @ 130,1155
+bouton ▶ « Écouter seul » @ 400,1155
+texte « Kick 4 » @ 130,1242
+bouton ▶ « Écouter seul » @ 400,1242

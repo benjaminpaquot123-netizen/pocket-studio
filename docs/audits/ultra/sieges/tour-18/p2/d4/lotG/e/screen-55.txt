@@ -1,0 +1,55 @@
+Écran 55 (1035x1243)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 » @ 403,42
+bouton « 간단 » @ 840,42
+icône ● @ 918,42
+bouton ■ « 이 파트 » @ 990,42
+bouton « 120  템포 » @ 78,123
+icône (flèches en boucle) « A 루프 중 1/2마디 » [désactivé] @ 249,123
+bouton « ? » @ 990,123
+texte « ■ 정지 » [coupé, sélectionné] @ 430,164
+texte « ↺ 모두 보통으로 되돌리기 » [coupé] @ 759,164
+texte « 직접 해 보세요: 들려야 할 소리는 올리고, 방해되는 소리는 내리세요. ▶를 누르면 트랙 하나만 들을 수 있어요. » @ 520,231
+texte « 드럼 » @ 75,341
+curseur [état « 보통 », à 80 %, poignée @ 75,441] @ 75,524
+texte « 보통 » @ 75,688
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 49,759
+bouton ▶ @ 100,744
+texte « Acid 303 » @ 198,341
+curseur [état « 보통 », à 80 %, poignée @ 198,441] @ 198,524
+texte « 보통 » @ 198,688
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 172,759
+bouton ▶ @ 223,744
+texte « 신스 » @ 321,341
+curseur [état « 보통 », à 80 %, poignée @ 321,441] @ 321,524
+texte « 보통 » @ 321,688
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 295,759
+bouton ▶ @ 346,744
+texte « 베이스 » @ 444,341
+curseur [état « 보통 », à 80 %, poignée @ 444,441] @ 444,524
+texte « 보통 » @ 444,688
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 418,759
+bouton ▶ @ 469,744
+texte « 코드 » @ 567,341
+curseur [état « 보통 », à 80 %, poignée @ 567,441] @ 567,524
+texte « 보통 » @ 567,688
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 541,759
+bouton ▶ @ 592,744
+texte « 출력 » @ 702,341
+curseur [état « −6 », à 60 %, poignée @ 702,496] @ 702,524
+texte « 좋음 » @ 702,701
+texte « 지금은 조언이 없어요: 귀를 믿으세요. » @ 252,863
+bouton (boussole) « 가이드  · 비트 넣기 17 % » ⌃ [état « 접힘 »] @ 517,947
+icône ↶ « 실행 취소 » @ 148,1023
+image ↷ @ 337,1007
+bouton ■ « 곡 » @ 521,1023
+texte « 120 템포 » @ 707,1023
+icône ⋮ « 더보기 » @ 892,1023
+onglet (lignes et note) « 내 곡 » @ 99,1123
+onglet (quatre carrés) « 리듬 » @ 309,1123
+onglet (touches de piano) « 건반 » @ 518,1123
+onglet (curseurs) « 믹스 » [sélectionné] @ 727,1123
+onglet (trois points reliés) « 공유 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

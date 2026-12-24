@@ -1,0 +1,579 @@
+#0 SIEGE lang=zh-CN device=phone411 font=200 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=5.7 simule_s=2.4 jvm_s=11.4 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 6cf5adc46f | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 308 726
+#1 DOIGT launch_new « 新歌曲 »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE f57b66fdcb | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 308 1100 308 400
+#2 DOIGT start_learn « 我要学 »
+#3 ROUTE dialogue:new_project | MODE pro | EMPREINTE 269c89714a | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 308 1267
+#3 DOIGT start_others « 其他开始方式 »
+#4 ROUTE dialogue:new_project | MODE pro | EMPREINTE 57c430467c | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > glisse 308 1100 308 300
+#4 DOIGT start_empty_style « 空歌曲风格：无风格 ▾ »
+#5 ROUTE dialogue:new_project | MODE pro | EMPREINTE ed6936d15b | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 308 823
+#5 DOIGT quick_family_Techno « Techno »
+#6 ROUTE dialogue:new_project | MODE pro | EMPREINTE 55bd857255 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CUT « Techno » a word split over two lines
+#6 LAYOUT CONTRAST « 132 BPM · 5 分 20 秒 » 2.91:1 (needs 4.5:1, 13 sp)
+#6 > glisse 308 1150 308 200
+#6 DOIGT quick_style_techno « Techno »
+#7 ROUTE dialogue:new_project | MODE pro | EMPREINTE a5dd2c84ef | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CUT « 底特律 techno » a word split over two lines
+#7 LAYOUT CUT « Acid techno » a word split over two lines
+#7 LAYOUT CONTRAST «  创建歌曲 » 3.63:1 (needs 4.5:1, 14 sp)
+#7 LAYOUT CONTRAST « 126 BPM · 5 分 40 秒 » 2.91:1 (needs 4.5:1, 13 sp)
+#7 LAYOUT CONTRAST « 138 BPM · 5 分 10 秒 » 2.91:1 (needs 4.5:1, 13 sp)
+#7 > glisse 308 1250 308 120
+#7 DOIGT quick_style_acid_techno « Acid techno »
+#8 ROUTE dialogue:new_project | MODE pro | EMPREINTE adeca78170 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CUT « 工业 techno » a word split over two lines
+#8 LAYOUT CONTRAST « 150 BPM · 6 分钟 » 2.91:1 (needs 4.5:1, 13 sp)
+#8 LAYOUT CONTRAST « 136 BPM · 5 分 10 秒 » 2.91:1 (needs 4.5:1, 13 sp)
+#8 > glisse 308 1250 308 100
+#8 DOIGT quick_style_industrial_techno « 工业 techno »
+#9 ROUTE dialogue:new_project | MODE pro | EMPREINTE 5d4e8facc2 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CUT « 复古 techno » a word split over two lines
+#9 LAYOUT CUT « Acidcore » a word split over two lines
+#9 LAYOUT CONTRAST «  创建歌曲 » 1.61:1 (needs 4.5:1, 14 sp)
+#9 LAYOUT CONTRAST « 128 BPM · 5 分 30 秒 » 2.91:1 (needs 4.5:1, 13 sp)
+#9 LAYOUT CONTRAST « 185 BPM · 4 分 40 秒 » 2.91:1 (needs 4.5:1, 13 sp)
+#9 > glisse 308 1250 308 100
+#9 DOIGT quick_style_acidcore « Acidcore »
+#10 ROUTE dialogue:new_project | MODE pro | EMPREINTE 9117f7c69f | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CUT « Trance » a word split over two lines
+#10 LAYOUT CUT « Minimal » a word split over two lines
+#10 LAYOUT CONTRAST «  创建歌曲 » 1.72:1 (needs 4.5:1, 14 sp)
+#10 LAYOUT CONTRAST « 175 BPM · 5 分钟 » 2.91:1 (needs 4.5:1, 13 sp)
+#10 > touche 308 1195
+#10 DOIGT quick_style_gabber « Gabber »
+#11 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 652c1941c2 | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 308 1070
+#11 DOIGT mode_card_pro « 专业 »
+#12 ROUTE tab_Structure | MODE pro | EMPREINTE a926c71ef6 | project=p-740aa836 no tuto
+#12 SON Son : le morceau joue (partie « B »).
+#12 LAYOUT CUT « ? » drawn past its parent's edge (down, 32 dp shown of 42)
+#12 LAYOUT TARGET « 鼓 的声音 静音 鼓 开 » 40 x 16 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 独奏音轨 鼓 关 » 40 x 16 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Stab 的声音 静音 Stab 开 » 40 x 17 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 独奏音轨 Stab 关 » 40 x 17 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Lead 的声音 静音 Lead 开 » 40 x 17 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 独奏音轨 Lead 关 » 40 x 17 dp (touch 48 x 48)
+#12 > touche 488 42
+#12 DOIGT top_record
+#13 ROUTE dialogue:record_choice | MODE pro | EMPREINTE df4d71700d | project=p-740aa836 no tuto
+#13 SON Son : le morceau joue (partie « B »).
+#13 LAYOUT TARGET « 显示整首歌 » 40 x 1 dp (touch 48 x 48)
+#13 > touche 308 539
+#13 DOIGT record_choice_mic «   麦克风：你的声音、吉他、乐器 »
+#14 ROUTE tab_Sons | MODE pro | EMPREINTE b028144318 | project=p-740aa836 no tuto
+#14 SON Son : le morceau joue (partie « B »).
+#14 > attends 6
+#15 ROUTE tab_Sons | MODE pro | EMPREINTE f7c7b796b7 | project=p-740aa836 no tuto
+#15 SON Son : le morceau joue (partie « F »).
+#15 > glisse 308 1000 308 650
+#15 DOIGT rien
+#16 ROUTE tab_Sons | MODE pro | EMPREINTE b16e339779 | project=p-740aa836 no tuto
+#16 SON Son : le morceau joue (partie « C »).
+#16 > touche 308 899
+#16 DOIGT audio_stop « 停止并保留 »
+#17 ROUTE tab_Sons | MODE pro | EMPREINTE 789d49fa60 | project=p-740aa836 no tuto
+#17 SON Son : rien ne joue.
+#17 LAYOUT CUT «  · 底鼓：音色、Pattern、在哪里播放 » ellipsized (« … »)
+#17 LAYOUT CONTRAST « ? » 4.38:1 (needs 4.5:1, 12 sp)
+#17 > glisse 308 930 308 600
+#17 DOIGT rien (texte « 人声 »)
+#18 ROUTE tab_Sons | MODE pro | EMPREINTE 43dd3b422d | project=p-740aa836 no tuto
+#18 SON Son : rien ne joue.
+#18 > glisse 308 930 308 560
+#18 DOIGT rien
+#19 ROUTE tab_Sons | MODE pro | EMPREINTE 43dd3b422d | project=p-740aa836 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 165 843
+#19 DOIGT rien (texte « 录音 1 · 11.4 秒 »)
+#20 ROUTE tab_Sons | MODE pro | EMPREINTE 43dd3b422d | project=p-740aa836 no tuto
+#20 SON Son : rien ne joue.
+#20 RIEN NE CHANGE (3 écrans identiques)
+#20 > touche 538 602
+#20 DOIGT dans:audio_track_0
+#21 ROUTE dialogue:« 重命名 » | MODE pro | EMPREINTE ec02265fc4 | project=p-740aa836 no tuto
+#21 SON Son : rien ne joue.
+#21 > retour
+#21 RETOUR
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE 43dd3b422d | project=p-740aa836 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 260 955
+#22 DOIGT rien
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE 43dd3b422d | project=p-740aa836 no tuto
+#23 SON Son : rien ne joue.
+#23 > glisse 330 850 330 600
+#23 DOIGT rien
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE 68799fde76 | project=p-740aa836 no tuto
+#24 SON Son : rien ne joue.
+#24 > glisse 300 990 300 640
+#24 DOIGT audio_keep_library_0 «  保留到我的音色库 »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE 2b8199f9dc | project=p-740aa836 no tuto
+#25 SON Son : rien ne joue.
+#25 > glisse 300 950 300 600
+#25 DOIGT rien (texte « 你的录音从段落 3. B · 渐强段 的第 1 小节开始（歌曲的第 33 小节） »)
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE a07f981922 | project=p-740aa836 no tuto
+#26 SON Son : rien ne joue.
+#26 > glisse 100 960 100 700
+#26 DOIGT audio_part_0_0 « 1. E · 前奏 2 »
+#27 ROUTE tab_Sons | MODE pro | EMPREINTE ac4fd6bb3e | project=p-740aa836 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 240 793
+#27 DOIGT audio_play_from_0 « ▶ 从我的录音开始 »
+#28 ROUTE tab_Sons | MODE pro | EMPREINTE b97284b426 | project=p-740aa836 no tuto
+#28 SON Son : le morceau joue (partie « B »).
+#28 > attends 8
+#29 ROUTE tab_Sons | MODE pro | EMPREINTE f0df7c9991 | project=p-740aa836 no tuto
+#29 SON Son : le morceau joue (partie « F »).
+#29 > touche 347 1115
+#29 DOIGT thumb_play « 停止 »
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE 96d140b031 | project=p-740aa836 no tuto
+#30 SON Son : rien ne joue.
+#30 > glisse 100 1000 100 600
+#30 DOIGT rien
+#31 ROUTE tab_Sons | MODE pro | EMPREINTE 3b4cfb910b | project=p-740aa836 no tuto
+#31 SON Son : rien ne joue.
+#31 > glisse 100 960 100 580
+#31 DOIGT rien (texte « 音乐从段落开头重新开始；只替换这一段，完整录音仍保留在录音列表里。 »)
+#32 ROUTE tab_Sons | MODE pro | EMPREINTE 88c42d310c | project=p-740aa836 no tuto
+#32 SON Son : rien ne joue.
+#32 > glisse 100 945 100 590
+#32 DOIGT rien (texte « 淡出 »)
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE 4e0a9a095f | project=p-740aa836 no tuto
+#33 SON Son : rien ne joue.
+#33 > glisse 100 980 100 590
+#33 DOIGT rien (texte « “−”：提前，“+”：延后（单位：毫秒）。 »)
+#34 ROUTE tab_Sons | MODE pro | EMPREINTE 72943e34f9 | project=p-740aa836 no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT CUT «   音频轨 » drawn past its parent's edge (down, 32 dp shown of 38)
+#34 > glisse 500 462 120 462
+#34 DOIGT audio_page_2 « 调音器 »
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE bada8467ed | project=p-740aa836 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 116 367
+#35 DOIGT remix_back «  我的歌曲 »
+#36 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 9dd0495ba8 | project=p-740aa836 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 488 42
+#36 DOIGT top_record
+#37 ROUTE dialogue:record_choice | MODE pro | EMPREINTE 61667e160a | project=p-740aa836 no tuto
+#37 SON Son : rien ne joue.
+#37 LAYOUT CONTRAST «   打击垫（鼓） » 2.88:1 (needs 4.5:1, 14 sp)
+#37 LAYOUT CONTRAST « 取消 » 3.76:1 (needs 4.5:1, 14 sp)
+#37 > touche 308 653
+#37 DOIGT record_choice_keys «   用键盘弹旋律 »
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE f07949b987 | project=p-740aa836 no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 > glisse 300 960 300 560
+#38 DOIGT rien
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE 95084ed149 | project=p-740aa836 no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 LAYOUT TARGET « D 4 播放 » 23 x 150 dp (touch 48 x 150)
+#39 LAYOUT TARGET « E 4 播放 » 23 x 150 dp (touch 48 x 150)
+#39 LAYOUT TARGET « A 4 播放 » 23 x 150 dp (touch 48 x 150)
+#39 LAYOUT TARGET « B 4 播放 » 23 x 150 dp (touch 48 x 150)
+#39 LAYOUT TARGET « D 5 播放 » 23 x 150 dp (touch 48 x 150)
+#39 LAYOUT TARGET « E 5 播放 » 23 x 150 dp (touch 48 x 150)
+#39 LAYOUT TARGET « A 5 播放 » 23 x 150 dp (touch 48 x 150)
+#39 LAYOUT TARGET « B 5 播放 » 23 x 150 dp (touch 48 x 150)
+#39 LAYOUT TARGET « C♯ 4 播放 » 16 x 91 dp (touch 48 x 91)
+#39 LAYOUT TARGET « F♯ 4 播放 » 16 x 91 dp (touch 48 x 91)
+#39 LAYOUT TARGET « G♯ 4 播放 » 16 x 91 dp (touch 48 x 91)
+#39 LAYOUT TARGET « C♯ 5 播放 » 16 x 91 dp (touch 48 x 91)
+#39 LAYOUT TARGET « F♯ 5 播放 » 16 x 91 dp (touch 48 x 91)
+#39 LAYOUT TARGET « G♯ 5 播放 » 16 x 91 dp (touch 48 x 91)
+#39 > touche 137 880
+#39 DOIGT key_64 « E 4 »
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE 39607c27af | project=p-740aa836 no tuto
+#40 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#40 > touche 175 900
+#40 DOIGT rien
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE e45f45f9eb | project=p-740aa836 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > touche 251 900
+#41 DOIGT key_69 « A 4 »
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE 4cd6448c45 | project=p-740aa836 no tuto
+#42 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#42 > glisse 400 700 400 1080
+#42 DOIGT rien
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE 17ffd71a1d | project=p-740aa836 no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 > touche 544 532
+#43 DOIGT record_undo_last
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE 639b4670b7 | project=p-740aa836 no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 > touche 503 621
+#44 DOIGT record_stop «  停止 »
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE 7cb43e9334 | project=p-740aa836 no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT CONTRAST « 对齐节奏 » 3.63:1 (needs 4.5:1, 11 sp)
+#45 > touche 503 616
+#45 DOIGT take_redo « 重来 »
+#46 ROUTE tab_Sons | MODE pro | EMPREINTE 8497facb91 | project=p-740aa836 no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 > glisse 400 1000 400 632
+#46 DOIGT key_layout_OneOctave « 1 个八度 »
+#47 ROUTE tab_Sons | MODE pro | EMPREINTE 651cc238ba | project=p-740aa836 no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 137 900
+#47 DOIGT key_64 « E 4 »
+#48 ROUTE tab_Sons | MODE pro | EMPREINTE 76992f5f57 | project=p-740aa836 no tuto
+#48 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#48 > touche 251 900
+#48 DOIGT key_69 « A 4 »
+#49 ROUTE tab_Sons | MODE pro | EMPREINTE d606be51b0 | project=p-740aa836 no tuto
+#49 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#49 > touche 289 900
+#49 DOIGT key_71 « B 4 »
+#50 ROUTE tab_Sons | MODE pro | EMPREINTE 768be1028e | project=p-740aa836 no tuto
+#50 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#50 > touche 56 1251
+#50 DOIGT tab_Structure « 结构 »
+#51 ROUTE tab_Structure | MODE pro | EMPREINTE a6be8ffe4c | project=p-740aa836 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > touche 509 341
+#51 DOIGT record_stop «  停止 »
+#52 ROUTE tab_Structure | MODE pro | EMPREINTE 45175c496e | project=p-740aa836 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 108 336
+#52 DOIGT take_keep « 保留 »
+#53 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 9dd0495ba8 | project=p-740aa836 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 181 1251
+#53 DOIGT tab_Sons « 音色 »
+#54 ROUTE tab_Sons | MODE pro | EMPREINTE 6dea4655cc | project=p-740aa836 no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT CONTRAST « 和弦 » 3.67:1 (needs 4.5:1, 14 sp)
+#54 LAYOUT CONTRAST « 和弦打击垫 » 3.51:1 (needs 4.5:1, 14 sp)
+#54 > touche 137 740
+#54 DOIGT key_64 « E 4 »
+#55 ROUTE tab_Sons | MODE pro | EMPREINTE 9a3e63bc64 | project=p-740aa836 no tuto
+#55 SON Son : 1 note du synthé.
+#55 > touche 251 740
+#55 DOIGT key_69 « A 4 »
+#56 ROUTE tab_Sons | MODE pro | EMPREINTE 9a3e63bc64 | project=p-740aa836 no tuto
+#56 SON Son : 1 note du synthé.
+#56 > glisse 450 540 450 1000
+#56 DOIGT rien
+#57 ROUTE tab_Sons | MODE pro | EMPREINTE dd18681dee | project=p-740aa836 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 489 552
+#57 DOIGT keep_played « 保留我刚弹的 »
+#58 ROUTE tab_Sons | MODE pro | EMPREINTE 0ba87c120c | project=p-740aa836 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 113 636
+#58 DOIGT take_keep « 保留 »
+#59 ROUTE tab_Sons | MODE pro | EMPREINTE c810ff4774 | project=p-740aa836 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 219 455
+#59 DOIGT mode_notes « 音符 »
+#60 ROUTE tab_Sons | MODE pro | EMPREINTE 1348037ef6 | project=p-740aa836 no tuto
+#60 SON Son : rien ne joue.
+#60 LAYOUT CUT « 1 » drawn past its parent's edge (down, 32 dp shown of 37)
+#60 LAYOUT CUT « 2 » drawn past its parent's edge (down, 32 dp shown of 37)
+#60 LAYOUT CUT « 3 » drawn past its parent's edge (down, 32 dp shown of 37)
+#60 LAYOUT CUT « 4 » drawn past its parent's edge (down, 32 dp shown of 37)
+#60 LAYOUT TARGET « C5 C5 播放 » 36 x 15 dp (touch 48 x 48)
+#60 LAYOUT TARGET « B4 播放 » 36 x 15 dp (touch 48 x 48)
+#60 LAYOUT TARGET « A♯4 播放 » 36 x 15 dp (touch 48 x 48)
+#60 LAYOUT TARGET « A4 播放 » 36 x 15 dp (touch 48 x 48)
+#60 LAYOUT TARGET « G♯4 播放 » 36 x 15 dp (touch 48 x 48)
+#60 LAYOUT TARGET « G4 播放 » 36 x 15 dp (touch 48 x 48)
+#60 LAYOUT TARGET « F♯4 播放 » 36 x 15 dp (touch 48 x 48)
+#60 LAYOUT TARGET « F4 播放 » 36 x 15 dp (touch 48 x 48)
+#60 LAYOUT TARGET « E4 播放 » 36 x 15 dp (touch 48 x 48)
+#60 LAYOUT TARGET « D♯4 播放 » 36 x 15 dp (touch 48 x 48)
+#60 LAYOUT TARGET « D4 播放 » 36 x 15 dp (touch 48 x 48)
+#60 LAYOUT TARGET « C♯4 播放 » 36 x 15 dp (touch 48 x 48)
+#60 LAYOUT TARGET « C4 C4 播放 » 36 x 15 dp (touch 48 x 48)
+#60 > glisse 540 436 80 436
+#60 DOIGT roll_fit « 查看全部 »
+#61 ROUTE tab_Sons | MODE pro | EMPREINTE 25e8ef897c | project=p-740aa836 no tuto
+#61 SON Son : rien ne joue.
+#61 LAYOUT CONTRAST « ⬚ 选择 » 1.59:1 (needs 4.5:1, 14 sp)
+#61 > glisse 560 266 60 266
+#61 DOIGT track_sound_0 « 更换 Stab 的音色 »
+#62 ROUTE tab_Sons | MODE pro | EMPREINTE fd65672421 | project=p-740aa836 no tuto
+#62 SON Son : rien ne joue.
+#62 > glisse 560 266 60 266
+#62 DOIGT track_3 « Sub Drop »
+#63 ROUTE tab_Sons | MODE pro | EMPREINTE 954353959f | project=p-740aa836 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 509 265
+#63 DOIGT track_add «  音轨 »
+#64 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE c174de07c5 | project=p-740aa836 no tuto
+#64 SON Son : rien ne joue.
+#64 > glisse 308 1200 308 300
+#64 DOIGT track_add_808 « 808 贝斯 »
+#65 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 3eb05ed130 | project=p-740aa836 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 308 1300
+#65 DOIGT dans:track_add_sheet « 取消 »
+#66 ROUTE tab_Sons | MODE pro | EMPREINTE 954353959f | project=p-740aa836 no tuto
+#66 SON Son : rien ne joue.
+#66 > glisse 106 640 106 395
+#66 DOIGT chord_mode « 和弦 »
+#67 ROUTE tab_Sons | MODE pro | EMPREINTE 45d9570ea4 | project=p-740aa836 no tuto
+#67 SON Son : rien ne joue.
+#67 LAYOUT TARGET « B3 播放 » 36 x 15 dp (touch 48 x 48)
+#67 LAYOUT TARGET « A♯3 播放 » 36 x 15 dp (touch 48 x 48)
+#67 LAYOUT TARGET « A3 播放 » 36 x 15 dp (touch 48 x 48)
+#67 LAYOUT TARGET « G♯3 播放 » 36 x 15 dp (touch 48 x 48)
+#67 LAYOUT TARGET « G3 播放 » 36 x 15 dp (touch 48 x 48)
+#67 LAYOUT TARGET « F♯3 播放 » 36 x 15 dp (touch 48 x 48)
+#67 LAYOUT TARGET « F3 播放 » 36 x 15 dp (touch 48 x 48)
+#67 LAYOUT TARGET « E3 播放 » 36 x 15 dp (touch 48 x 48)
+#67 LAYOUT TARGET « D♯3 播放 » 36 x 15 dp (touch 48 x 48)
+#67 LAYOUT TARGET « D3 播放 » 36 x 15 dp (touch 48 x 48)
+#67 > glisse 60 980 60 420
+#67 DOIGT roll_key_50 « D3 »
+#68 ROUTE tab_Sons | MODE pro | EMPREINTE f777159726 | project=p-740aa836 no tuto
+#68 SON Son : 1 note du synthé.
+#68 LAYOUT TARGET « B2 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « A♯2 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « A2 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « G♯2 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « G2 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « F♯2 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « F2 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « E2 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « D♯2 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « D2 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « C♯2 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « C2 C2 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « B1 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « A♯1 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « A1 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « G♯1 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « G1 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « F♯1 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « F1 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « E1 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « D♯1 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « D1 播放 » 36 x 15 dp (touch 48 x 48)
+#68 LAYOUT TARGET « C♯1 播放 » 36 x 15 dp (touch 48 x 48)
+#68 > touche 559 1251
+#68 DOIGT tab_Plus « 更多 »
+#69 ROUTE plus/tab_Plus | MODE pro | EMPREINTE eb798e9882 | project=p-740aa836 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 308 832
+#69 DOIGT tool_Aide « 帮助 »
+#70 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE be29bb07be | project=p-740aa836 no tuto
+#70 SON Son : rien ne joue.
+#70 > glisse 308 960 308 380
+#70 DOIGT help_glossary «   音乐词汇，听着学 »
+#70 AIDE help_glossary
+#71 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 16d3167e8a | project=p-740aa836 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 308 240
+#71 DOIGT plus_back « 更多 »
+#72 ROUTE plus/tab_Plus | MODE pro | EMPREINTE eb798e9882 | project=p-740aa836 no tuto
+#72 SON Son : rien ne joue.
+#72 > glisse 308 950 308 280
+#72 DOIGT plus_missions « 我的第一首歌，跟着向导做 »
+#73 ROUTE plus/tab_Plus | MODE pro | EMPREINTE a5150950de | project=p-740aa836 no tuto
+#73 SON Son : rien ne joue.
+#73 > glisse 308 400 308 1000
+#73 DOIGT plus_missions « 我的第一首歌，跟着向导做 »
+#74 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 86c37212a2 | project=p-740aa836 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 308 246
+#74 DOIGT plus_home « 首页 »
+#75 ROUTE launch | MODE pro | EMPREINTE 201c133a47 | project=p-740aa836 no tuto
+#75 SON Son : rien ne joue.
+#75 > glisse 308 1150 308 350
+#75 DOIGT launch_remix « Remix »
+#76 ROUTE launch | MODE pro | EMPREINTE acfa7aa8a1 | project=p-740aa836 no tuto
+#76 SON Son : rien ne joue.
+#76 LAYOUT CONTRAST « 一键选风格，或者“帮我做一首”。 » 2.58:1 (needs 4.5:1, 14 sp)
+#76 > touche 308 1190
+#76 DOIGT launch_voice « 录我的人声或吉他 »
+#77 ROUTE tab_Sons | MODE pro | EMPREINTE a8f845865b | project=p-740aa836 no tuto
+#77 SON Son : rien ne joue.
+#77 > glisse 560 266 60 266
+#77 DOIGT sons_Remix « Remix »
+#78 ROUTE tab_Sons | MODE pro | EMPREINTE f9e64c3810 | project=p-740aa836 no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 518 266
+#78 DOIGT track_1 « Lead »
+#79 ROUTE tab_Sons | MODE pro | EMPREINTE f0de4aaabf | project=p-740aa836 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 567 552
+#79 DOIGT help_用琴键录音 « “用琴键录音”是什么？ »
+#79 AIDE help_
+#80 ROUTE dialogue:« 用琴键录音 » | MODE pro | EMPREINTE 098598283a | project=p-740aa836 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 502 923
+#80 DOIGT #9170 « 知道了 »
+#81 ROUTE tab_Sons | MODE pro | EMPREINTE f0de4aaabf | project=p-740aa836 no tuto
+#81 SON Son : rien ne joue.
+#81 > glisse 450 900 450 380
+#81 DOIGT rien
+#82 ROUTE tab_Sons | MODE pro | EMPREINTE bbf08abf4b | project=p-740aa836 no tuto
+#82 SON Son : rien ne joue.
+#82 > glisse 420 980 420 380
+#82 DOIGT rien
+#83 ROUTE tab_Sons | MODE pro | EMPREINTE c1a8ea1c3d | project=p-740aa836 no tuto
+#83 SON Son : rien ne joue.
+#83 > glisse 100 266 560 266
+#83 DOIGT track_0 « Stab »
+#84 ROUTE tab_Sons | MODE pro | EMPREINTE 2fbd761813 | project=p-740aa836 no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 171 265
+#84 DOIGT sons_Audio « 人声 »
+#85 ROUTE tab_Sons | MODE pro | EMPREINTE 815f3fbc2f | project=p-740aa836 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 560 381
+#85 DOIGT audio_page_3 « 生成 »
+#86 ROUTE tab_Sons | MODE pro | EMPREINTE 16e8526932 | project=p-740aa836 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 386 381
+#86 DOIGT audio_page_2 « 调音器 »
+#87 ROUTE tab_Sons | MODE pro | EMPREINTE 9772809fdd | project=p-740aa836 no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 411 42
+#87 DOIGT top_mode « 专业模式。轻触切换模式。 »
+#88 ROUTE dialogue:mode_switch | MODE pro | EMPREINTE 25b26043e3 | project=p-740aa836 no tuto
+#88 SON Son : rien ne joue.
+#88 LAYOUT CONTRAST « 想走得更远：所有工具，结构、声音、混音和现场。 » 3.24:1 (needs 4.5:1, 16 sp)
+#88 > touche 308 627
+#88 DOIGT mode_card_simple « 简单 »
+#89 ROUTE ? | MODE simple | EMPREINTE 1b0d19f006 | project=p-740aa836 no tuto
+#89 SON Son : rien ne joue.
+#89 LAYOUT CUT «  · 底鼓（那声“咚”） » ellipsized (« … »)
+#89 > touche 307 1233
+#89 DOIGT tab_simple_Clavier « 键盘 »
+#90 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 0e029424c3 | project=p-740aa836 no tuto
+#90 SON Son : rien ne joue.
+#90 LAYOUT CUT « 短促和弦 4 · Gabber » ellipsized (« … »)
+#90 LAYOUT CONTRAST « 1 个八度 » 1.63:1 (needs 4.5:1, 14 sp)
+#90 LAYOUT TARGET « C♯ 4 播放 » 18 x 91 dp (touch 48 x 91)
+#90 LAYOUT TARGET « F♯ 4 播放 » 18 x 91 dp (touch 48 x 91)
+#90 LAYOUT TARGET « G♯ 4 播放 » 18 x 91 dp (touch 48 x 91)
+#90 LAYOUT TARGET « C♯ 5 播放 » 18 x 91 dp (touch 48 x 91)
+#90 LAYOUT TARGET « F♯ 5 播放 » 18 x 91 dp (touch 48 x 91)
+#90 LAYOUT TARGET « G♯ 5 播放 » 18 x 91 dp (touch 48 x 91)
+#90 > touche 539 1098
+#90 DOIGT thumb_more « 更多选择 »
+#91 ROUTE plus | MODE simple | EMPREINTE ada53c6d3a | project=p-740aa836 no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 308 732
+#91 DOIGT plus_voice « 录下我的声音 »
+#92 ROUTE ? | MODE simple | EMPREINTE a964999dff | project=p-740aa836 no tuto
+#92 SON Son : rien ne joue.
+#92 > glisse 308 940 308 330
+#92 DOIGT rien (texte « 戴上耳机（最好是有线的）：不然音乐会和你的声音一起被录进去。 »)
+#93 ROUTE ? | MODE simple | EMPREINTE 21ab12bc59 | project=p-740aa836 no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 459 537
+#93 DOIGT help_音频轨 « “音频轨”是什么？ »
+#93 AIDE help_
+#94 ROUTE dialogue:« 音频轨 » | MODE simple | EMPREINTE 01bdfbf8e2 | project=p-740aa836 no tuto
+#94 SON Son : rien ne joue.
+#94 > retour
+#94 RETOUR
+#95 ROUTE ? | MODE simple | EMPREINTE 21ab12bc59 | project=p-740aa836 no tuto
+#95 SON Son : rien ne joue.
+#95 > glisse 308 940 308 330
+#95 DOIGT rien
+#96 ROUTE ? | MODE simple | EMPREINTE 21ab12bc59 | project=p-740aa836 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 308 1006
+#96 DOIGT guide_bar « 向导 »
+#97 ROUTE ? | MODE simple | EMPREINTE bada39bef7 | project=p-740aa836 no tuto
+#97 SON Son : rien ne joue.
+#97 LAYOUT CUT « → » wider than its box (by 7.3 dp) + drawn past its parent's edge (across, 26 dp shown of 33)
+#97 LAYOUT CONTRAST « 单独听 » 1.98:1 (needs 3.0:1, 14 sp)
+#97 > touche 308 604
+#97 DOIGT rien (texte « 第 1 章 · 音色和 节奏型 »)
+#98 ROUTE ? | MODE simple | EMPREINTE bada39bef7 | project=p-740aa836 no tuto
+#98 SON Son : rien ne joue.
+#98 > glisse 250 900 250 600
+#98 DOIGT rien (texte « 轮到你了：先单独听这个声音，再做决定。 »)
+#99 ROUTE ? | MODE simple | EMPREINTE c49c0363c4 | project=p-740aa836 no tuto
+#99 SON Son : rien ne joue.
+#99 > touche 308 490
+#99 DOIGT guide_bar « 向导 »
+#100 ROUTE ? | MODE simple | EMPREINTE 21ab12bc59 | project=p-740aa836 no tuto
+#100 SON Son : rien ne joue.
+#100 > touche 307 1233
+#100 DOIGT tab_simple_Clavier « 键盘 »
+#101 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 0e029424c3 | project=p-740aa836 no tuto
+#101 SON Son : rien ne joue.
+#101 > glisse 560 266 60 266
+#101 DOIGT track_1 « Lead »
+#102 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE c75cd2eb1b | project=p-740aa836 no tuto
+#102 SON Son : rien ne joue.
+#102 > glisse 560 266 60 266
+#102 DOIGT track_3 « Sub Drop »
+#103 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e1298dfa76 | project=p-740aa836 no tuto
+#103 SON Son : rien ne joue.
+#103 > touche 509 265
+#103 DOIGT track_add «  音轨 »
+#104 ROUTE dialogue:track_add_sheet | MODE simple | EMPREINTE 98be7111b3 | project=p-740aa836 no tuto
+#104 SON Son : rien ne joue.
+#104 > retour
+#104 RETOUR
+#105 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e1298dfa76 | project=p-740aa836 no tuto
+#105 SON Son : rien ne joue.
+#105 > retour
+#105 RETOUR
+#106 ROUTE launch | MODE simple | EMPREINTE 06ce87cefa | project=p-740aa836 no tuto
+#106 SON Son : rien ne joue.
+#106 > touche 308 416
+#106 DOIGT launch_continue « 继续 »
+#107 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e1298dfa76 | project=p-740aa836 no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 56 1233
+#107 DOIGT tab_simple_Morceau « 我的歌曲 »
+#108 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 4c3ea35aeb | project=p-740aa836 no tuto
+#108 SON Son : rien ne joue.
+#108 > glisse 233 900 233 380
+#108 DOIGT rien
+#109 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7351cdbb84 | project=p-740aa836 no tuto
+#109 SON Son : rien ne joue.
+#109 > touche 233 771
+#109 DOIGT simple_track_audio:0 « 人声 »
+#110 ROUTE ? | MODE simple | EMPREINTE cdef6e05db | project=p-740aa836 no tuto
+#110 SON Son : rien ne joue.
+#110 > glisse 308 800 308 330
+#110 DOIGT rien
+#111 ROUTE ? | MODE simple | EMPREINTE cdef6e05db | project=p-740aa836 no tuto
+#111 SON Son : rien ne joue.
+#111 > glisse 400 680 400 230
+#111 DOIGT rien
+#112 ROUTE ? | MODE simple | EMPREINTE 0b6ebaaa07 | project=p-740aa836 no tuto
+#112 SON Son : rien ne joue.
+#112 > glisse 540 561 80 561
+#112 DOIGT dans:audio_track_0 « 反向 »
+#113 ROUTE ? | MODE simple | EMPREINTE cf0d047ad9 | project=p-740aa836 no tuto
+#113 SON Son : rien ne joue.
+#113 > glisse 400 735 400 960
+#113 DOIGT rien
+#114 ROUTE ? | MODE simple | EMPREINTE b25de5d6b1 | project=p-740aa836 no tuto
+#114 SON Son : rien ne joue.
+#114 > glisse 540 385 80 385
+#114 DOIGT audio_effects_0 « 这条音轨的效果 »
+#115 ROUTE ? | MODE simple | EMPREINTE 0292f257a8 | project=p-740aa836 no tuto
+#115 SON Son : rien ne joue.
+#115 > fin
+#115 BENCH-VERDICT ok where=seat.fin
+#115 FIN : fin

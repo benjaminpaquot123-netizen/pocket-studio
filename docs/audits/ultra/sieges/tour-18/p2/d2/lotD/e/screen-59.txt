@@ -1,0 +1,19 @@
+Écran 59 (588x1278)
+texte « Teil zum Bearbeiten » @ 251,37
+texte « A · Intro » @ 262,98
+texte « B · Groove » @ 262,170
+icône ✓ « C · Drop » @ 262,242
+texte « D · Break » @ 262,314
+texte « E · Intro 2 » @ 262,386
+texte « F · Build-up » @ 262,458
+texte « G · Build-up 2 » @ 262,530
+texte « H · Drop 2 » @ 262,602
+texte « I · Drop 3 » @ 262,674
+texte « J · Ende » @ 262,746
+texte « K · Fill 1 » @ 262,818
+texte « L · Fill 2 » @ 262,890
+texte « M · Fill 3 » @ 262,962
+texte « N · Fill 4 » @ 262,1034
+texte « O · Fill 5 » @ 262,1106
+icône + « Neuer leerer Teil » @ 262,1180
+icône (crayon) « Umbenennen » [coupé] @ 262,1241

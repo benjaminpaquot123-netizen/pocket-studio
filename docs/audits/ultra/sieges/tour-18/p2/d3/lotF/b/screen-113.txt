@@ -1,0 +1,70 @@
+Écran 113 (588x1278)
+icône (dossier ouvert) ✓ « مشروعي 1 » @ 413,42
+bouton « بسيط » @ 201,42
+bouton ● @ 119,42
+bouton ■ « هذا الجزء » @ 46,42
+bouton « 120 السرعة » @ 539,126
+icône (flèches en boucle) « لازمة تكرار المازورة 2/4 » ▾ @ 401,126
+bouton « ? » @ 45,126
+bouton « سينث » [coupé] @ 524,217
+bouton « لحني اللحن » ⋮ @ 405,217
+icône ♪ « الصوت » @ 262,217
+bouton + «  المسار » @ 98,217
+image ← @ 577,218
+icône « الجزء: A · لازمة » ▾ @ 470,302
+texte « تسجيل » @ 473,388
+icône ↶ @ 221,434
+bouton ■ «  إيقاف » @ 103,434
+texte « لازمة · المازورة 2/4 » @ 404,438
+texte « تسجيلك: 3 نوتات » @ 432,484
+bouton @ 544,639
+bouton @ 530,595
+bouton @ 505,639
+bouton @ 491,595
+bouton @ 466,639
+bouton @ 451,595
+bouton @ 427,639
+bouton @ 388,639
+bouton @ 372,595
+bouton @ 349,639
+bouton @ 333,595
+bouton « دو » @ 310,639
+bouton @ 271,639
+bouton @ 254,595
+bouton @ 232,639
+bouton @ 215,595
+bouton @ 193,639
+bouton @ 175,595
+bouton @ 154,639
+bouton @ 115,639
+bouton @ 96,595
+bouton @ 76,639
+bouton @ 57,595
+bouton « دو » @ 37,639
+icône − @ 267,827
+icône + @ 78,827
+texte « الأوكتاف 3 » @ 172,827
+titre « لوحة المفاتيح » @ 438,827
+bouton « ? » @ 353,827
+bouton « الكوردات » @ 474,911
+bouton « بادات الكوردات » @ 287,911
+bouton « أوكتافان » [coupé, sélectionné] @ 477,986
+bouton « أوكتاف واحد » [coupé] @ 305,986
+bouton « السلّم » [coupé] @ 150,986
+bouton ■ « الأغنية » @ 300,1044
+texte « 120 السرعة » @ 186,1044
+icône ↶ « تراجع » [désactivé] @ 516,1044
+image ↷ @ 408,1026
+icône ⋮ « المزيد » @ 72,1044
+onglet (lignes et note) « أغنيتي » @ 534,1152
+onglet (quatre carrés) « الإيقاع » @ 414,1152
+onglet (touches de piano) « لوحة المفاتيح » [sélectionné] @ 294,1152
+onglet (curseurs) « المكس » @ 174,1152
+onglet (trois points reliés) « مشاركة » @ 54,1152
+texte « لديك 4 مازورات لعزف لحنك، ثم يبدأ من جديد. » @ 358,196
+texte « فهمت » @ 53,236
+texte « لحنك أصبح الآن 4 مازورات. وأجزاء الأغنية التي تعزفه تطول أيضًا. » @ 335,258
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

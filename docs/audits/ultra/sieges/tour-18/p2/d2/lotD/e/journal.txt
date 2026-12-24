@@ -1,0 +1,579 @@
+#0 SIEGE lang=de device=phone font=130 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=466.5 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 981ea3aa3f | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 626
+#1 DOIGT launch_new « Neuer Song »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE 5d2eac94f1 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 733
+#2 DOIGT starter_wizard « Mach mir einen Track »
+#3 ROUTE dialogue:mode_step | MODE pro | EMPREINTE ef0256a080 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 984
+#3 DOIGT mode_card_pro « Pro »
+#4 ROUTE dialogue:wizard | MODE pro | EMPREINTE 9221c72190 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 294 843
+#4 DOIGT wizard_family_Techno « Techno »
+#5 ROUTE dialogue:wizard | MODE pro | EMPREINTE d93a87c8a3 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CUT « Der Techno der Berliner Clubs: eine schwere Kick auf jedem Schlag, ein Bass, der zwischen den Schlägen rollt, hypnotische Loops. » ellipsized (« … »)
+#5 LAYOUT CUT « Zur Orientierung: Amelie Lens – Hypnotized (2019) » ellipsized (« … »)
+#5 LAYOUT CUT « Der allererste Techno, geboren in Detroit: melancholische, funky Streicher über einer rollenden Drum-Machine. » ellipsized (« … »)
+#5 LAYOUT CUT « Zur Orientierung: Rhythim Is Rhythim – Strings of Life (1987) » ellipsized (« … »)
+#5 LAYOUT CUT « Acid Techno: eine quietschende, sich windende Linie (die berühmte TB-303 von Roland) läuft im Loop über einer hämmernden 909-Kick. » ellipsized (« … »)
+#5 LAYOUT CUT « Zur Orientierung: Josh Wink – Higher State of Consciousness (1995) » ellipsized (« … »)
+#5 LAYOUT CUT « Der Party-Techno von heute, schneller und härter: eine verzerrte Kick mit Rumble danach und Rave-Sirenen. » ellipsized (« … »)
+#5 LAYOUT CUT « Zur Orientierung: Sara Landry & Alt8 – Heaven (2024) » ellipsized (« … »)
+#5 LAYOUT CUT « Industrial Techno » ellipsized (« … »)
+#5 LAYOUT CONTRAST « Industrial Techno » 1.35:1 (needs 4.5:1, 16 sp)
+#5 > touche 294 944
+#5 DOIGT wizard_style_acid_techno « Acid Techno »
+#6 ROUTE dialogue:wizard | MODE pro | EMPREINTE 8816a24097 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 322 1211
+#6 DOIGT wizard_style_choose_acid_techno « Diesen Stil wählen und weiter »
+#7 ROUTE dialogue:wizard | MODE pro | EMPREINTE a65d3b43e9 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CONTRAST « Komplett » 4.24:1 (needs 4.5:1, 16 sp)
+#7 > touche 294 489
+#7 DOIGT wizard_length_medium « Mittel »
+#8 ROUTE dialogue:wizard | MODE pro | EMPREINTE fdf490ec08 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CONTRAST « Mittel » 4.24:1 (needs 4.5:1, 16 sp)
+#8 > glisse 294 1000 294 400
+#8 DOIGT fold_Les vrais sons du style « DIE ECHTEN SOUNDS DES STILS »
+#9 ROUTE dialogue:wizard | MODE pro | EMPREINTE c3ab66d8a4 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CONTRAST « Dunkel / episch » 4.24:1 (needs 4.5:1, 16 sp)
+#9 > glisse 294 1050 294 350
+#9 DOIGT wizard_mood_dark « Dunkel / episch »
+#10 ROUTE dialogue:wizard | MODE pro | EMPREINTE 46f05936c2 | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 294 1073
+#10 DOIGT wizard_mood_none « Vorerst keine Melodie »
+#11 ROUTE dialogue:wizard | MODE pro | EMPREINTE a25bd67c62 | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT CONTRAST « Tippe auf eine Stimmung, um sie zu hören: ihre vier Akkorde, gespielt über dem Beat des Stils. » 3.68:1 (needs 4.5:1, 13 sp)
+#11 LAYOUT CONTRAST « Vorerst keine Melodie » 4.24:1 (needs 4.5:1, 16 sp)
+#11 > touche 436 1224
+#11 DOIGT wizard_next « Weiter »
+#12 ROUTE dialogue:wizard | MODE pro | EMPREINTE 133a2b74ad | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 436 1224
+#12 DOIGT wizard_next « Weiter »
+#13 ROUTE dialogue:wizard | MODE pro | EMPREINTE 282754d8ce | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 436 1224
+#13 DOIGT wizard_next « Weiter »
+#14 ROUTE dialogue:wizard | MODE pro | EMPREINTE ebc0aa4cf6 | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 436 1224
+#14 DOIGT wizard_next « Weiter »
+#15 ROUTE dialogue:wizard | MODE pro | EMPREINTE 9731ca3f89 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 436 1224
+#15 DOIGT wizard_next « Weiter »
+#16 ROUTE dialogue:wizard | MODE pro | EMPREINTE 25440977f1 | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 436 1224
+#16 DOIGT wizard_next « Weiter »
+#17 ROUTE dialogue:wizard | MODE pro | EMPREINTE 6b9374a078 | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 436 1207
+#17 DOIGT wizard_create « Song erstellen »
+#18 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE f9693b0b7d | project=p-75f82cdc no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT CUT « Lautstärke · Master-Ausgang » ellipsized (« … »)
+#18 LAYOUT TARGET « Ton von Drums Drums stummschalten an » 40 x 22 dp (touch 48 x 48)
+#18 LAYOUT TARGET « Spur Drums solo hören aus » 40 x 22 dp (touch 48 x 48)
+#18 LAYOUT TARGET « Ton von Riser Riser stummschalten an » 40 x 22 dp (touch 48 x 48)
+#18 LAYOUT TARGET « Spur Riser solo hören aus » 40 x 22 dp (touch 48 x 48)
+#18 > touche 342 1062
+#18 DOIGT thumb_play « Song abspielen »
+#19 ROUTE tab_Structure | MODE pro | EMPREINTE cfdf11a501 | project=p-75f82cdc no tuto
+#19 SON Son : le morceau joue (partie « E »).
+#19 LAYOUT CUT « Du bist dran: Hör dir diesen Klang allein an, dann entscheide. » a word split over two lines
+#19 LAYOUT CONTRAST « KAPITEL 1 · SOUNDS UND PATTERNS » 4.30:1 (needs 4.5:1, 12 sp)
+#19 LAYOUT TARGET « Ganzen Song zeigen » 40 x 20 dp (touch 48 x 48)
+#19 > touche 174 1158
+#19 DOIGT tab_Sons « Sounds »
+#20 ROUTE tab_Sons | MODE pro | EMPREINTE 949593633b | project=p-75f82cdc no tuto
+#20 SON Son : le morceau joue (partie « E »).
+#20 LAYOUT CUT « Studio--
+Kick » ellipsized (« … »)
+#20 LAYOUT CUT «  · Die Kick: Sound, Pattern, wo sie spielt » ellipsized (« … »)
+#20 > glisse 500 204 100 204
+#20 DOIGT sons_Remix « Remix »
+#21 ROUTE tab_Sons | MODE pro | EMPREINTE 5c4fc7a0b7 | project=p-75f82cdc no tuto
+#21 SON Son : le morceau joue (partie « E »).
+#21 > touche 490 205
+#21 DOIGT track_add «  Spur »
+#22 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 1547b3f84c | project=p-75f82cdc no tuto
+#22 SON Son : le morceau joue (partie « E »).
+#22 > touche 294 373
+#22 DOIGT track_add_acid « Acid 303 »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE 5865ca797a | project=p-75f82cdc no tuto
+#23 SON Son : le morceau joue (partie « E »).
+#23 > touche 382 42
+#23 DOIGT top_scene « Aktueller Teil: E · Intro 2. Tippen, um  »
+#24 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE 27975bf08e | project=p-75f82cdc no tuto
+#24 SON Son : le morceau joue (partie « E »).
+#24 LAYOUT CUT « Umbenennen » drawn past its parent's edge (down, 23 dp shown of 27)
+#24 > touche 262 242
+#24 DOIGT scene_pick_2 « C · Drop »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE 283d075dac | project=p-75f82cdc no tuto
+#25 SON Son : la musique du projet joue en boucle.
+#25 > glisse 441 667 340 667
+#25 DOIGT dans:acid « Dichte »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE c31ff40120 | project=p-75f82cdc no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 > touche 298 930
+#26 DOIGT acid_bars_2 « 2 »
+#27 ROUTE tab_Sons | MODE pro | EMPREINTE c38768d6ce | project=p-75f82cdc no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 LAYOUT CUT «  · Die Länge und das 8-Takt-Raster » ellipsized (« … »)
+#27 > touche 294 519
+#27 DOIGT acid_generate « Erzeug mir ein Pattern »
+#28 ROUTE tab_Sons | MODE pro | EMPREINTE cb8a4ba4eb | project=p-75f82cdc no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 LAYOUT CUT « ↑↑ » drawn past its parent's edge (down, 24 dp shown of 31)
+#28 LAYOUT CONTRAST « C » 4.34:1 (needs 4.5:1, 12 sp)
+#28 LAYOUT CONTRAST « ↑↑ » 2.84:1 (needs 4.5:1, 11 sp)
+#28 > touche 197 878
+#28 DOIGT acid_step_2 « – »
+#29 ROUTE tab_Sons | MODE pro | EMPREINTE 9ff0f698b0 | project=p-75f82cdc no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 > touche 185 768
+#29 DOIGT acid_key_3 « D# »
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE c649f2458a | project=p-75f82cdc no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 LAYOUT CONTRAST « D# » 1.67:1 (needs 4.5:1, 10 sp)
+#30 > touche 239 918
+#30 DOIGT dans:acid_step_marks « Akzent »
+#31 ROUTE tab_Sons | MODE pro | EMPREINTE d76c164c80 | project=p-75f82cdc no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 > touche 379 918
+#31 DOIGT dans:acid_step_marks « Slide »
+#32 ROUTE tab_Sons | MODE pro | EMPREINTE 15ebccb1ce | project=p-75f82cdc no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 > glisse 560 900 560 350
+#32 DOIGT rien
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE 99c4d74063 | project=p-75f82cdc no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 > glisse 560 900 560 350
+#33 DOIGT rien
+#34 ROUTE tab_Sons | MODE pro | EMPREINTE 9ccf5b1d31 | project=p-75f82cdc no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 LAYOUT CONTRAST « Säge » 3.60:1 (needs 4.5:1, 12 sp)
+#34 > touche 294 653
+#34 DOIGT acid_sounds_1 « Squelchy »
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE 233a8598d9 | project=p-75f82cdc no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 LAYOUT CONTRAST « Säge · spitz » 3.76:1 (needs 4.5:1, 12 sp)
+#35 > glisse 560 900 560 350
+#35 DOIGT rien
+#36 ROUTE tab_Sons | MODE pro | EMPREINTE f3eb0c5614 | project=p-75f82cdc no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 LAYOUT CONTRAST « Diesen Sound behalten » 1.23:1 (needs 4.5:1, 14 sp)
+#36 > glisse 92 638 92 560
+#36 DOIGT dans:acid_knob_0 « Cutoff »
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE 83411a40b0 | project=p-75f82cdc no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 > glisse 193 638 193 680
+#37 DOIGT dans:acid_knob_1 « Reso. »
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE 82fe76b60d | project=p-75f82cdc no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 > glisse 560 400 560 950
+#38 DOIGT rien
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE 2e863abf16 | project=p-75f82cdc no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 > glisse 560 400 560 960
+#39 DOIGT rien
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE 547828c3ef | project=p-75f82cdc no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 > glisse 560 400 560 970
+#40 DOIGT rien
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE 793f40da17 | project=p-75f82cdc no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > glisse 560 400 560 970
+#41 DOIGT rien
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE e54b0d3713 | project=p-75f82cdc no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 LAYOUT CUT « ↑↑ » lines cut (taller than its box) + drawn past its parent's edge (down, 23 dp shown of 31)
+#42 LAYOUT CUT « ↑↑⌒ » drawn past its parent's edge (down, 24 dp shown of 31)
+#42 LAYOUT CONTRAST « C » 4.36:1 (needs 4.5:1, 12 sp)
+#42 LAYOUT CONTRAST « ↑↑ » 2.88:1 (needs 4.5:1, 11 sp)
+#42 LAYOUT CONTRAST « C » 4.40:1 (needs 4.5:1, 12 sp)
+#42 > touche 139 620
+#42 DOIGT acid_page_0 « 1 »
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE 6d51a634ea | project=p-75f82cdc no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 LAYOUT CUT « ⌒ » drawn past its parent's edge (down, 24 dp shown of 31)
+#43 LAYOUT CUT « ↑ » drawn past its parent's edge (down, 24 dp shown of 31)
+#43 LAYOUT CONTRAST « ↑ » 2.88:1 (needs 4.5:1, 11 sp)
+#43 > glisse 560 400 560 970
+#43 DOIGT rien
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE cbe7c26d60 | project=p-75f82cdc no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 > touche 54 1158
+#44 DOIGT tab_Structure « Struktur »
+#45 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 04139f534e | project=p-75f82cdc no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 > touche 232 201
+#45 DOIGT structure_parts « Teile »
+#46 ROUTE session/tab_Structure | MODE pro | EMPREINTE b5fcb36055 | project=p-75f82cdc no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 LAYOUT CUT « E · Intro 2, A · Intro, B · Groove, H · Drop 2, D · Break, I · Drop 3, J · Ende » ellipsized (« … »)
+#46 > glisse 294 900 294 350
+#46 DOIGT song_chords « Song-Akkorde »
+#47 ROUTE session/tab_Structure | MODE pro | EMPREINTE 1aaf0bc835 | project=p-75f82cdc no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 306 797
+#47 DOIGT dans:part_3
+#48 ROUTE session/tab_Structure | MODE pro | EMPREINTE 7dcd3359e4 | project=p-75f82cdc no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 > tape 306 797 3 400
+#48 DOIGT dans:part_3
+#49 ROUTE session/tab_Structure | MODE pro | EMPREINTE 5a5716e0ad | project=p-75f82cdc no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 > touche 294 390
+#49 DOIGT song_chords « Song-Akkorde »
+#50 ROUTE dialogue:song_chords_sheet | MODE pro | EMPREINTE d2f883caab | project=p-75f82cdc no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 LAYOUT OVERLAP « Song-Akkorde » over the touchable « Bereich schließen » (171 x 32 dp)
+#50 LAYOUT OVERLAP « Tonart: C Dur. Die folgenden Spuren ändern sich mit den Akkorden, in allen Teilen. » over the touchable « Bereich schließen » (340 x 82 dp)
+#50 LAYOUT OVERLAP « Auf den ganzen Song anwenden » over the touchable « Bereich schließen » (147 x 55 dp)
+#50 LAYOUT OVERLAP « Schließen » over the touchable « Bereich schließen » (90 x 27 dp)
+#50 LAYOUT OVERLAP « Tippe auf eine Akkordfolge: Du hörst sie sofort, im ganzen Song, bevor du sie anwendest. » over the touchable « Bereich schließen » (321 x 72 dp)
+#50 LAYOUT OVERLAP « Akkordfolge für den ganzen Song » over the touchable « Bereich schließen » (302 x 27 dp)
+#50 LAYOUT OVERLAP « I–V–vi–IV  ·  C G Am F » over the touchable « Bereich schließen » (191 x 27 dp)
+#50 LAYOUT OVERLAP « vi–IV–I–V  ·  Am F C G » over the touchable « Bereich schließen » (191 x 27 dp)
+#50 LAYOUT OVERLAP « ii–V–I–I  ·  Dm G C C » over the touchable « Bereich schließen » (175 x 27 dp)
+#50 LAYOUT OVERLAP « I–vi–iii–V  ·  C Am Em G » over the touchable « Bereich schließen » (204 x 27 dp)
+#50 LAYOUT OVERLAP « I–IV–V–I  ·  C F G C » over the touchable « Bereich schließen » (164 x 27 dp)
+#50 LAYOUT OVERLAP « Teil für Teil (ein Kästchen = ein Takt) » over the touchable « Bereich schließen » (325 x 27 dp)
+#50 LAYOUT OVERLAP « E · Intro 2  ·  in deinen Noten gefunden » over the touchable « Bereich schließen » (347 x 27 dp)
+#50 LAYOUT OVERLAP « C » over the touchable « Bereich schließen » (14 x 27 dp)
+#50 LAYOUT OVERLAP « A · Intro  ·  in deinen Noten gefunden » over the touchable « Bereich schließen » (333 x 27 dp)
+#50 > touche 459 309
+#50 DOIGT song_chords_cancel « Schließen »
+#51 ROUTE session/tab_Structure | MODE pro | EMPREINTE 5a5716e0ad | project=p-75f82cdc no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > glisse 180 900 180 300
+#51 DOIGT song_section_open_4 « F · Build-up »
+#52 ROUTE session/tab_Structure | MODE pro | EMPREINTE 4f0dcd102c | project=p-75f82cdc no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 > touche 438 428
+#52 DOIGT song_section_arrow_6
+#53 ROUTE session/tab_Structure | MODE pro | EMPREINTE 84c785af86 | project=p-75f82cdc no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > tape 306 613 3 400
+#53 DOIGT dans:part_6
+#54 ROUTE session/tab_Structure | MODE pro | EMPREINTE 1681b7269a | project=p-75f82cdc no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > touche 294 990
+#54 DOIGT guide_bar « Guide »
+#55 ROUTE tab_Structure | MODE pro | EMPREINTE 4823444a18 | project=p-75f82cdc no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 LAYOUT CONTRAST « KAPITEL 0 · DER RAHMEN » 4.37:1 (needs 4.5:1, 12 sp)
+#55 > touche 441 996
+#55 DOIGT guide_card_below « ↓ Zur Auswahl »
+#56 ROUTE tab_Structure | MODE pro | EMPREINTE 1f572e12fc | project=p-75f82cdc no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 LAYOUT CONTRAST « ↗ » 1.59:1 (needs 4.5:1, 14 sp)
+#56 LAYOUT CONTRAST « Teile ansehen » 1.73:1 (needs 4.5:1, 14 sp)
+#56 > touche 294 742
+#56 DOIGT guide_option_keep « Behalten »
+#57 ROUTE tab_Structure | MODE pro | EMPREINTE b6e2938463 | project=p-75f82cdc no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 LAYOUT OVERLAP « Acid Techno » over « Erledigt: Behalten. » (120 x 19 dp)
+#57 LAYOUT OVERLAP « Pro » over « Rückgängig » (15 x 27 dp)
+#57 LAYOUT OVERLAP « dieser Teil » over « Rückgängig » (32 x 3 dp)
+#57 LAYOUT OVERLAP « Acid Techno » over the touchable « Schließen » (122 x 25 dp)
+#57 LAYOUT OVERLAP « Pro » over the touchable « Schließen » (30 x 27 dp)
+#57 LAYOUT OVERLAP « dieser Teil » over the touchable « Schließen » (49 x 14 dp)
+#57 LAYOUT OVERLAP « Rückgängig » over the touchable « Modus Pro. Tippen, um den Modus zu wechs » (26 x 27 dp)
+#57 LAYOUT OVERLAP « Rückgängig » over the touchable « Stoppen Stoppen » (34 x 27 dp)
+#57 LAYOUT CONTRAST « dieser Teil » 3.28:1 (needs 4.5:1, 9 sp)
+#57 LAYOUT CONTRAST « Rückgängig » 3.63:1 (needs 4.5:1, 14 sp)
+#57 LAYOUT LABEL « done_bar » touchable without text nor description
+#57 > touche 174 1158
+#57 DOIGT tab_Sons « Sounds »
+#58 ROUTE tab_Sons | MODE pro | EMPREINTE 2dcf43e358 | project=p-75f82cdc no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 > touche 382 42
+#58 DOIGT top_scene « Aktueller Teil: C · Drop. Tippen, um den »
+#59 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE fb5c1e2dad | project=p-75f82cdc no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 > touche 262 602
+#59 DOIGT scene_pick_7 « H · Drop 2 »
+#60 ROUTE tab_Sons | MODE pro | EMPREINTE a9aed4a137 | project=p-75f82cdc no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 > glisse 355 667 480 667
+#60 DOIGT dans:acid « Dichte »
+#61 ROUTE tab_Sons | MODE pro | EMPREINTE fd0b4c4777 | project=p-75f82cdc no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 > touche 294 519
+#61 DOIGT acid_generate « Erzeug mir ein Pattern »
+#62 ROUTE tab_Sons | MODE pro | EMPREINTE 2678c1c350 | project=p-75f82cdc no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 LAYOUT CUT « ↑ » lines cut (taller than its box) + drawn past its parent's edge (down, 23 dp shown of 31)
+#62 LAYOUT CUT « ↑⌒ » drawn past its parent's edge (down, 24 dp shown of 31)
+#62 LAYOUT CONTRAST « C » 4.30:1 (needs 4.5:1, 12 sp)
+#62 LAYOUT CONTRAST « ↑ » 2.84:1 (needs 4.5:1, 11 sp)
+#62 LAYOUT CONTRAST « ↑ » 2.85:1 (needs 4.5:1, 11 sp)
+#62 > touche 147 1062
+#62 DOIGT thumb_undo « Rückgängig »
+#63 ROUTE tab_Sons | MODE pro | EMPREINTE 7bb73a06d4 | project=p-75f82cdc no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 > touche 246 1062
+#63 DOIGT thumb_redo « Wiederholen »
+#64 ROUTE tab_Sons | MODE pro | EMPREINTE 2678c1c350 | project=p-75f82cdc no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 > touche 48 1062
+#64 DOIGT thumb_projects « Meine Projekte »
+#65 ROUTE dialogue:projects | MODE pro | EMPREINTE 8198bba4b1 | project=p-75f82cdc no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 > touche 294 147
+#65 DOIGT project_wizard «   Mach mir einen Track »
+#66 ROUTE dialogue:wizard | MODE pro | EMPREINTE 9221c72190 | project=p-75f82cdc no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 294 843
+#66 DOIGT wizard_family_Techno « Techno »
+#67 ROUTE dialogue:wizard | MODE pro | EMPREINTE d93a87c8a3 | project=p-75f82cdc no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 294 944
+#67 DOIGT wizard_style_acid_techno « Acid Techno »
+#68 ROUTE dialogue:wizard | MODE pro | EMPREINTE 8816a24097 | project=p-75f82cdc no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 322 1211
+#68 DOIGT wizard_style_choose_acid_techno « Diesen Stil wählen und weiter »
+#69 ROUTE dialogue:wizard | MODE pro | EMPREINTE a65d3b43e9 | project=p-75f82cdc no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 122 489
+#69 DOIGT wizard_length_short « Kurz »
+#70 ROUTE dialogue:wizard | MODE pro | EMPREINTE 3cc4789040 | project=p-75f82cdc no tuto
+#70 SON Son : rien ne joue.
+#70 LAYOUT CONTRAST « Kurz » 4.24:1 (needs 4.5:1, 16 sp)
+#70 > touche 436 1224
+#70 DOIGT wizard_next « Weiter »
+#71 ROUTE dialogue:wizard | MODE pro | EMPREINTE 94a3995c47 | project=p-75f82cdc no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 436 1224
+#71 DOIGT wizard_next « Weiter »
+#72 ROUTE dialogue:wizard | MODE pro | EMPREINTE bae2edc08e | project=p-75f82cdc no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 436 1224
+#72 DOIGT wizard_next « Weiter »
+#73 ROUTE dialogue:wizard | MODE pro | EMPREINTE 60e7942082 | project=p-75f82cdc no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 436 1224
+#73 DOIGT wizard_next « Weiter »
+#74 ROUTE dialogue:wizard | MODE pro | EMPREINTE 0d3db873cc | project=p-75f82cdc no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 436 1224
+#74 DOIGT wizard_next « Weiter »
+#75 ROUTE dialogue:wizard | MODE pro | EMPREINTE 8e237915d6 | project=p-75f82cdc no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 436 1224
+#75 DOIGT wizard_next « Weiter »
+#76 ROUTE dialogue:wizard | MODE pro | EMPREINTE e4b91f9835 | project=p-75f82cdc no tuto
+#76 SON Son : rien ne joue.
+#76 LAYOUT CUT « ⌒ » lines cut (taller than its box) + drawn past its parent's edge (down, 23 dp shown of 31)
+#76 LAYOUT CONTRAST « A » 4.24:1 (needs 4.5:1, 12 sp)
+#76 LAYOUT CONTRAST « ⌒ » 2.72:1 (needs 4.5:1, 11 sp)
+#76 LAYOUT CONTRAST « ↑ » 2.77:1 (needs 4.5:1, 11 sp)
+#76 LAYOUT CONTRAST « ⌒ » 2.75:1 (needs 4.5:1, 11 sp)
+#76 LAYOUT CONTRAST « G » 4.24:1 (needs 4.5:1, 12 sp)
+#76 LAYOUT CONTRAST « E » 4.24:1 (needs 4.5:1, 12 sp)
+#76 > glisse 560 1090 560 400
+#76 DOIGT rien
+#77 ROUTE dialogue:wizard | MODE pro | EMPREINTE d1b3088a45 | project=p-75f82cdc no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 294 706
+#77 DOIGT wizard_acid_generate «   Erzeug mir eine Linie »
+#78 ROUTE dialogue:wizard | MODE pro | EMPREINTE 0c429c05e0 | project=p-75f82cdc no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT CONTRAST « C » 4.24:1 (needs 4.5:1, 12 sp)
+#78 LAYOUT CONTRAST « ↑↑ » 2.77:1 (needs 4.5:1, 11 sp)
+#78 LAYOUT CONTRAST « ↑↑ » 2.80:1 (needs 4.5:1, 11 sp)
+#78 > touche 294 927
+#78 DOIGT wizard_acid_style « Die des Stils »
+#79 ROUTE dialogue:wizard | MODE pro | EMPREINTE d1b3088a45 | project=p-75f82cdc no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 325 460
+#79 DOIGT wizard_acid_step_12 « G »
+#80 ROUTE dialogue:wizard | MODE pro | EMPREINTE 737d013233 | project=p-75f82cdc no tuto
+#80 SON Son : rien ne joue.
+#80 LAYOUT CONTRAST « ↑ » 2.80:1 (needs 4.5:1, 11 sp)
+#80 > appui-long 325 460
+#80 DOIGT wizard_acid_step_12 « A »
+#81 ROUTE dialogue:wizard | MODE pro | EMPREINTE 737d013233 | project=p-75f82cdc no tuto
+#81 SON Son : rien ne joue.
+#81 > glisse 560 1000 560 350
+#81 DOIGT rien
+#82 ROUTE dialogue:wizard | MODE pro | EMPREINTE 4e10e20afd | project=p-75f82cdc no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 268 816
+#82 DOIGT wizard_acid_sound_Criarde « Schrill »
+#83 ROUTE dialogue:wizard | MODE pro | EMPREINTE 50e299964b | project=p-75f82cdc no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 436 1224
+#83 DOIGT wizard_next « Weiter »
+#84 ROUTE dialogue:wizard | MODE pro | EMPREINTE b1194c96b5 | project=p-75f82cdc no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 436 1224
+#84 DOIGT wizard_next « Weiter »
+#85 ROUTE dialogue:wizard | MODE pro | EMPREINTE b9306ae5c8 | project=p-75f82cdc no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 436 1224
+#85 DOIGT wizard_next « Weiter »
+#86 ROUTE dialogue:wizard | MODE pro | EMPREINTE c1e775edae | project=p-75f82cdc no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 436 1224
+#86 DOIGT wizard_next « Weiter »
+#87 ROUTE dialogue:wizard | MODE pro | EMPREINTE 0ef3451b16 | project=p-75f82cdc no tuto
+#87 SON Son : rien ne joue.
+#87 > glisse 560 1050 560 300
+#87 DOIGT rien
+#88 ROUTE dialogue:wizard | MODE pro | EMPREINTE 538e5be238 | project=p-75f82cdc no tuto
+#88 SON Son : rien ne joue.
+#88 > glisse 560 1100 560 220
+#88 DOIGT rien
+#89 ROUTE dialogue:wizard | MODE pro | EMPREINTE 2a12aef765 | project=p-75f82cdc no tuto
+#89 SON Son : rien ne joue.
+#89 LAYOUT CUT « Acid-Linie » a word split over two lines
+#89 > glisse 560 1100 560 220
+#89 DOIGT rien (texte « „Song erstellen“ erstellt ihn: Jeder Sou »)
+#90 ROUTE dialogue:wizard | MODE pro | EMPREINTE 8999628420 | project=p-75f82cdc no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 436 1207
+#90 DOIGT wizard_create « Song erstellen »
+#91 ROUTE tab_Structure | MODE pro | EMPREINTE 040766faed | project=p-5494b013 no tuto
+#91 SON Son : rien ne joue.
+#91 > attends 3
+#92 ROUTE tab_Structure | MODE pro | EMPREINTE b75192c1e9 | project=p-5494b013 no tuto
+#92 SON Son : rien ne joue.
+#92 LAYOUT CONTRAST « EINSTIEG » 4.37:1 (needs 4.5:1, 12 sp)
+#92 > touche 146 996
+#92 DOIGT guide_more_below « ↓ Weiter unten »
+#93 ROUTE tab_Structure | MODE pro | EMPREINTE 07f9f88f5d | project=p-5494b013 no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 441 996
+#93 DOIGT guide_card_below « ↓ Zur Auswahl »
+#94 ROUTE tab_Structure | MODE pro | EMPREINTE e1c0ad4b3b | project=p-5494b013 no tuto
+#94 SON Son : rien ne joue.
+#94 LAYOUT CONTRAST « ↗ » 2.44:1 (needs 4.5:1, 14 sp)
+#94 LAYOUT CONTRAST « Der Guide deines Songs » 2.77:1 (needs 4.5:1, 14 sp)
+#94 > touche 294 936
+#94 DOIGT guide_open_guide « Seite öffnen: Der Guide deines Songs »
+#95 ROUTE dialogue:song_guide | MODE pro | EMPREINTE 2714004213 | project=p-5494b013 no tuto
+#95 SON Son : rien ne joue.
+#95 LAYOUT CONTRAST « Weiter » 1.87:1 (needs 4.5:1, 14 sp)
+#95 > touche 476 1159
+#95 DOIGT guide_next « Weiter »
+#96 ROUTE dialogue:song_guide | MODE pro | EMPREINTE 4e0f11ad2d | project=p-5494b013 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 476 993
+#96 DOIGT guide_next « Weiter »
+#97 ROUTE dialogue:song_guide | MODE pro | EMPREINTE 2e22fe1bc2 | project=p-5494b013 no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 476 1016
+#97 DOIGT guide_next « Weiter »
+#98 ROUTE dialogue:song_guide | MODE pro | EMPREINTE 72fadc741b | project=p-5494b013 no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 476 915
+#98 DOIGT guide_next « Weiter »
+#99 ROUTE dialogue:song_guide | MODE pro | EMPREINTE 70f6af2df7 | project=p-5494b013 no tuto
+#99 SON Son : rien ne joue.
+#99 > touche 360 768
+#99 DOIGT guide_next « ▶ Meinen Song anhören »
+#100 ROUTE tab_Structure | MODE pro | EMPREINTE fa9641205b | project=p-5494b013 no tuto
+#100 SON Son : le morceau joue (partie « A »).
+#100 > touche 174 1158
+#100 DOIGT tab_Sons « Sounds »
+#101 ROUTE tab_Sons | MODE pro | EMPREINTE f7cbd16be4 | project=p-5494b013 no tuto
+#101 SON Son : le morceau joue (partie « A »).
+#101 LAYOUT CONTRAST « A » 4.30:1 (needs 4.5:1, 12 sp)
+#101 LAYOUT CONTRAST « ⌒ » 2.78:1 (needs 4.5:1, 11 sp)
+#101 LAYOUT CONTRAST « A » 4.34:1 (needs 4.5:1, 12 sp)
+#101 LAYOUT CONTRAST « E » 4.34:1 (needs 4.5:1, 12 sp)
+#101 > glisse 565 940 565 260
+#101 DOIGT rien
+#102 ROUTE tab_Sons | MODE pro | EMPREINTE 37acb98ce5 | project=p-5494b013 no tuto
+#102 SON Son : le morceau joue (partie « A »).
+#102 > glisse 565 940 565 200
+#102 DOIGT rien
+#103 ROUTE tab_Sons | MODE pro | EMPREINTE a659c0d9fc | project=p-5494b013 no tuto
+#103 SON Son : le morceau joue (partie « E »).
+#103 > glisse 565 900 565 200
+#103 DOIGT rien
+#104 ROUTE tab_Sons | MODE pro | EMPREINTE 5ae0523a08 | project=p-5494b013 no tuto
+#104 SON Son : le morceau joue (partie « E »).
+#104 > attends 6
+#105 ROUTE tab_Sons | MODE pro | EMPREINTE 8e5e7caeb2 | project=p-5494b013 no tuto
+#105 SON Son : le morceau joue (partie « C »).
+#105 > appui-long 92 733
+#105 DOIGT dans:acid_knob_0 « Cutoff »
+#106 ROUTE tab_Sons | MODE pro | EMPREINTE 3def6b68fd | project=p-5494b013 no tuto
+#106 SON Son : le morceau joue (partie « C »).
+#106 > appui-long 92 789
+#106 DOIGT rien (texte « Cutoff »)
+#107 ROUTE tab_Sons | MODE pro | EMPREINTE 184532b216 | project=p-5494b013 no tuto
+#107 SON Son : le morceau joue (partie « C »).
+#107 > touche 54 1158
+#107 DOIGT tab_Structure « Struktur »
+#108 ROUTE session/tab_Structure | MODE pro | EMPREINTE a6177e2736 | project=p-5494b013 no tuto
+#108 SON Son : le morceau joue (partie « C »).
+#108 > touche 106 204
+#108 DOIGT structure_timeline « Timeline »
+#109 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 3fe48d2052 | project=p-5494b013 no tuto
+#109 SON Son : le morceau joue (partie « C »).
+#109 LAYOUT TARGET « Ton von Acid 303 Acid 303 stummschalten an » 40 x 22 dp (touch 48 x 48)
+#109 LAYOUT TARGET « Spur Acid 303 solo hören aus » 40 x 22 dp (touch 48 x 48)
+#109 > touche 48 1062
+#109 DOIGT thumb_projects « Meine Projekte »
+#110 ROUTE dialogue:projects | MODE pro | EMPREINTE a83e3a643a | project=p-5494b013 no tuto
+#110 SON Son : le morceau joue (partie « F »).
+#110 > touche 294 147
+#110 DOIGT project_wizard «   Mach mir einen Track »
+#111 ROUTE dialogue:wizard | MODE pro | EMPREINTE 9221c72190 | project=p-5494b013 no tuto
+#111 SON Son : rien ne joue.
+#111 > touche 294 843
+#111 DOIGT wizard_family_Techno « Techno »
+#112 ROUTE dialogue:wizard | MODE pro | EMPREINTE d93a87c8a3 | project=p-5494b013 no tuto
+#112 SON Son : rien ne joue.
+#112 > touche 294 944
+#112 DOIGT wizard_style_acid_techno « Acid Techno »
+#113 ROUTE dialogue:wizard | MODE pro | EMPREINTE 8816a24097 | project=p-5494b013 no tuto
+#113 SON Son : rien ne joue.
+#113 > touche 322 1211
+#113 DOIGT wizard_style_choose_acid_techno « Diesen Stil wählen und weiter »
+#114 ROUTE dialogue:wizard | MODE pro | EMPREINTE a65d3b43e9 | project=p-5494b013 no tuto
+#114 SON Son : rien ne joue.
+#114 > touche 546 54
+#114 DOIGT wizard_close
+#115 ROUTE dialogue:projects | MODE pro | EMPREINTE 5fb42f12a4 | project=p-5494b013 no tuto
+#115 SON Son : rien ne joue.
+#115 > touche 294 147
+#115 DOIGT project_wizard «   Mach mir einen Track »
+#116 ROUTE dialogue:wizard | MODE pro | EMPREINTE 9221c72190 | project=p-5494b013 no tuto
+#116 SON Son : rien ne joue.
+#116 > touche 294 843
+#116 DOIGT wizard_family_Techno « Techno »
+#117 ROUTE dialogue:wizard | MODE pro | EMPREINTE d93a87c8a3 | project=p-5494b013 no tuto
+#117 SON Son : rien ne joue.
+#117 > touche 294 944
+#117 DOIGT wizard_style_acid_techno « Acid Techno »
+#118 ROUTE dialogue:wizard | MODE pro | EMPREINTE 8816a24097 | project=p-5494b013 no tuto
+#118 SON Son : rien ne joue.
+#118 > touche 322 1110
+#118 DOIGT wizard_style_play_acid_techno «  Erstellen und anhören »
+#119 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE c62af64ee8 | project=p-543efb46 no tuto
+#119 SON Son : le morceau joue (partie « G »).
+#119 > fin
+#119 BENCH-VERDICT ok where=seat.fin
+#119 FIN : fin

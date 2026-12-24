@@ -1,0 +1,16 @@
+Écran 15 (588x1278)
+dessin @ 294,456
+bouton « Schließen » @ 475,528
+texte « Pad 1 · Studio-Kick » @ 196,528
+bouton ▶ « Allein anhören » @ 144,615
+texte « Sound » @ 57,681
+bouton « Kick » @ 156,753
+bouton « Kick 2 » @ 432,753
+bouton (notes sur une pile) « Alle Sounds… » @ 294,849
+texte « Pad-Lautstärke » @ 266,921
+texte « 78 % » @ 536,921
+curseur [état « 78 % », à 77 %, poignée @ 440,987] @ 294,987
+texte « Pad-Panorama » @ 268,1053
+texte « Mitte » @ 538,1053
+curseur [état « Mitte », à 50 %, poignée @ 294,1119] @ 294,1119
+bouton « Dieses Pad stumm » @ 144,1206

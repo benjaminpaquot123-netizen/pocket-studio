@@ -1,0 +1,12 @@
+Écran 11 (1200x540)
+texte « Mach mir einen Track » @ 255,35
+icône ✕ @ 1098,48
+texte « Schritt 1: Wähl einen Stil » @ 193,69
+bouton « Ändern » @ 499,120
+texte « Dieser Song wird im Modus Pro sein. » @ 251,120
+bouton ✓ « Riddim Bass Music · 140 BPM Dubstep aufs Wesentliche reduziert: Ein Bass, der wie ein Roboter knurrt, wiederholt dieselbe kleine Phrase zwischen Pausen. Die Drums schlagen im halben Tempo: Sie fühlen sich doppelt so langsam an wie ihr Tempo. Zur Orientierung: Marshmello & Svdden Death – Sell Out (2019) » [coupé] @ 600,203
+icône ▶ [coupé] @ 117,166
+bouton (micro) « Hip-Hop 7 Stile » ⌄ [état « geschlossen »] @ 600,305
+bouton ♪ « Andere 4 Stile » ⌄ [état « geschlossen »] @ 600,401
+titre « GELADENE PACKS » @ 239,506
+bouton « ? » @ 355,506

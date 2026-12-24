@@ -1,0 +1,46 @@
+Écran 32 (616x1371)
+icône (dossier ouvert) ✓ « Boom bap Zapisano » @ 185,42
+bouton « Prosty » @ 412,42
+icône ● @ 499,42
+bouton ▶ « ta część » @ 571,42
+bouton « 92  Tempo » @ 75,114
+icône « Refren takt 5/64 » ▾ @ 223,114
+bouton « ? » @ 571,114
+icône ← «  Więcej » @ 75,180
+texte « Mój głos » @ 195,180
+icône « Część: C · Refren » ▾ @ 124,252
+bouton « − » [coupé] @ 377,294
+bouton « + » [coupé] @ 530,294
+bouton ● «  Popraw takty 5-8 » @ 308,355
+texte « Muzyka rusza znowu od początku części; zastępowany jest tylko ten fragment, całe nagranie zostaje w nagraniach. » @ 308,443
+texte « Głośność » @ 283,511
+texte « 53% » @ 549,511
+curseur [état « 53% », à 36 %, poignée @ 237,574] @ 308,574
+texte « Fade-in » @ 275,637
+texte « 1,41 s » @ 541,637
+curseur [état « 1,41 s », à 70 %, poignée @ 414,700] @ 308,700
+texte « Fade-out » @ 275,763
+texte « 0,92 s » @ 541,763
+curseur [état « 0,92 s », à 45 %, poignée @ 286,826] @ 308,826
+texte « Przesuń nagranie » @ 282,889
+texte « 0 ms » @ 548,889
+bouton « −50 » @ 105,952
+bouton « −5 » @ 241,952
+bouton « +5 » @ 376,952
+bouton « +50 » @ 511,952
+texte « „−”: wcześniej, „+”: później (w milisekundach). » @ 254,1013
+bouton (boussole) « Przewodnik  · Zmień dźwięk 29 % » ⌃ [état « zwinięte »] @ 308,1083
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ▶ « utwór » @ 302,1155
+texte « 92 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

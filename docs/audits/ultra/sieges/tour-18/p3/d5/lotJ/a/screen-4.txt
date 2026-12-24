@@ -1,0 +1,19 @@
+Écran 4 (588x1278)
+icône ← @ 60,48
+texte « J'apprends » @ 195,48
+texte « Touche une famille pour ne voir que ses styles. » [coupé] @ 238,109
+bouton « Tous » @ 74,171
+bouton « Techno » @ 199,171
+bouton « House » [sélectionné] @ 332,171
+bouton « Bass music » @ 108,243
+bouton « Hip-hop » @ 271,243
+bouton « Autres » @ 408,243
+bouton « House 122 BPM » → @ 294,340
+bouton « Deep house 120 BPM » → @ 294,454
+bouton « Tech house 126 BPM » → @ 294,568
+bouton « Acid house 130 BPM » → @ 294,682
+bouton « UK Garage 132 BPM » → @ 294,796
+bouton « Afro house 122 BPM » → @ 294,910
+bouton « Speed garage 130 BPM » → @ 294,1024
+bouton « Amapiano 112 BPM » → [coupé] @ 294,1128
+bouton « ↓ 2 autres » @ 462,1212

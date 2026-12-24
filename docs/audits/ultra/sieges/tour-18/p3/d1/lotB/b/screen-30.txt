@@ -1,0 +1,62 @@
+Écran 30 (900x1509)
+icône (dossier ouvert) ✓ « Ma chanson préférée تم الحفظ » @ 636,42
+bouton « محترف » @ 339,42
+icône ↶ @ 261,42
+icône ↷ [désactivé] @ 189,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+bouton « 120  BPM » @ 827,126
+icône « A المازورة 1/20 » ▾ @ 672,126
+bouton (flèches en boucle) « تكرار » [état « متوقف »] @ 141,126
+bouton « ? » @ 45,126
+image (courbe) @ 0,0
+curseur [coupé, état « ⁦+0.0 dB⁩ », à 80 %, poignée @ 816,204] @ 816,259
+texte « ⁦+0.0⁩ » @ 816,370
+curseur [coupé, état « ⁦+0.0 dB⁩ », à 80 %, poignée @ 696,204] @ 696,259
+texte « ⁦+0.0⁩ » @ 696,370
+curseur [coupé, état « ⁦+0.0 dB⁩ », à 80 %, poignée @ 576,204] @ 576,259
+texte « ⁦+0.0⁩ » @ 576,370
+curseur [coupé, état « ⁦+0.0 dB⁩ », à 80 %, poignée @ 456,204] @ 456,259
+texte « ⁦+0.0⁩ » @ 456,370
+curseur [coupé, état « ⁦-8.7 dB⁩ », à 48 %, poignée @ 336,262] @ 336,259
+texte « ⁦-8.7⁩ » @ 336,370
+curseur [coupé, état « ⁦+0.0 dB⁩ », à 80 %, poignée @ 216,204] @ 216,259
+texte « ⁦+0.0⁩ » @ 216,370
+curseur [coupé, état « ⁦+0.0 dB⁩ », à 80 %, poignée @ 102,204] @ 102,259
+texte « ⁦+0.0⁩ » @ 96,370
+bouton › « عرض أصواتها » @ 816,438
+bouton › [coupé] @ 42,201
+titre « المسارات الأربعة لـMA CHANSON PRÉFÉRÉE » @ 643,541
+texte « تمرّ الأغنية كلها عبر قناة «Ma chanson préférée» في المازج، مع مؤثراتها. هنا لكل مسار مستواه وسماعته (استمع إليه وحده) ومكبّر صوته (اكتمه). » @ 450,601
+bouton (haut-parleur barré) [état « متوقف »] @ 132,670
+bouton (casque) [état « متوقف »] @ 69,670
+texte « الغناء » @ 501,670
+curseur [état « 80% », à 80 %, poignée @ 208,745] @ 450,745
+texte « الطبول » @ 501,820
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 132,820
+bouton (casque) [état « متوقف »] @ 69,820
+curseur [état « 67% », à 67 %, poignée @ 312,895] @ 450,895
+texte « باص » @ 501,970
+bouton (haut-parleur barré) [état « متوقف »] @ 132,970
+bouton (casque) [état « متوقف »] @ 69,970
+curseur [état « 80% », à 80 %, poignée @ 208,1045] @ 450,1045
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 132,1120
+bouton (casque) [état « متوقف »] @ 69,1120
+texte « الباقي » @ 501,1120
+curseur [coupé, état « 80% », à 80 %, poignée @ 208,1177] @ 450,1177
+bouton (boussole) « المرشد  · ضع إيقاعًا 21 % » ⌃ [état « مطويّ »] @ 450,1217
+icône (dossier ouvert) « الأغاني » @ 852,1291
+icône ↶ « تراجع » @ 701,1291
+icône ↷ « إعادة » [désactivé] @ 556,1291
+bouton ▶ « الأغنية » @ 411,1291
+texte « 120 السرعة » @ 260,1291
+icône (trois points reliés) « مشاركة » @ 109,1291
+onglet (ligne brisée et points) « البنية » @ 814,1389
+onglet (touches de piano) « الأصوات » @ 631,1389
+onglet (curseurs) « المكس » [sélectionné] @ 449,1389
+onglet (neuf points) « المباشر » @ 267,1389
+onglet ⋮ « المزيد » @ 85,1389
+texte « ●  REC » @ 228,1479
+texte « ✎  دوّن » @ 132,1479
+texte « ⋯ » @ 48,1479
+texte « وضع الملاحظات » @ 582,1479

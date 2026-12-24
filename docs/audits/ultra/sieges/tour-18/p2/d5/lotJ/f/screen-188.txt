@@ -1,0 +1,9 @@
+Écran 188 (1200x540)
+icône ✕ @ 1140,60
+texte « Tuto de A à Z » @ 564,60
+bouton « 5 La mélodie 0/1 » [coupé] @ 600,133
+bouton « 6 Ta première partie : le Refrain 1/2 » @ 600,203
+bouton « 7 Comprendre les parties 4/5 » [coupé] @ 600,256
+bouton « Revenir en Simple » @ 600,312
+bouton ↺ «  Recommencer le tuto (nouveau morceau vide) » @ 600,396
+texte « Quitter le tuto (tu pourras le reprendre) » @ 600,480

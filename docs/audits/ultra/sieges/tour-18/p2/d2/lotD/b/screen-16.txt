@@ -1,0 +1,45 @@
+Écran 16 (1200x540)
+icône (dossier ouvert) « Jersey Club » @ 339,42
+texte « Pro » @ 705,42
+icône ↶ [désactivé] @ 777,42
+icône ↷ [désactivé] @ 849,42
+icône ● @ 921,42
+bouton ▶ « dieser Teil » @ 996,42
+bouton ■ « der Song » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 140  BPM » @ 73,114
+icône « Intro Takt 1/104 » ▾ @ 225,114
+bouton (flèches en boucle) « Loop » [état « aus »] @ 1052,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 60,182
+onglet (touches de piano) « Sounds » @ 60,247
+onglet (curseurs) « Mix » @ 60,312
+onglet (neuf points) « Live » @ 60,377
+onglet ⋮ « Mehr » @ 60,442
+onglet « Timeline » [sélectionné] @ 199,183
+onglet « Teile » @ 314,183
+bouton » [sélectionné] @ 406,183
+bouton (flèches en boucle) @ 478,183
+icône (courbe) [sélectionné] @ 553,183
+icône ⇕ @ 631,183
+icône (quatre coins) @ 708,183
+texte « Teile » @ 162,245
+texte « Takte » @ 165,285
+dessin @ 519,262
+icône (loupe +) @ 690,279
+icône (loupe −) @ 690,351
+icône (flèches vers les coins) @ 690,423
+texte « Drums » @ 180,327
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 176,370
+bouton (casque) [état « aus »] @ 245,370
+texte « Lead » @ 171,411
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 176,454
+bouton (casque) [état « aus »] @ 245,454
+bouton (courbe) « Reverb-Send » [coupé] @ 207,475
+dessin « Timeline: 26 Durchgänge · 9 verschiedene Teile, 6 Spuren » [coupé] @ 519,391
+bouton (boussole) « Guide » ⌄ [état « offen »] @ 972,180
+texte « Der Guide liest deinen Song… » @ 931,240
+texte « ●  REC » @ 972,510
+texte « ✎  Notieren » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback-Modus » @ 468,510

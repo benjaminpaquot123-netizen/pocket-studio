@@ -1,0 +1,47 @@
+Écran 23 (900x1509)
+texte « Faça uma música pra mim » @ 229,35
+icône ✕ @ 858,48
+texte « Etapa 6 de 11 · Afrobeats » @ 136,69
+bouton « Trocar » @ 394,120
+texte « Esta música ficará no modo Pro. » @ 171,120
+bouton « Criar agora com as escolhas recomendadas » @ 450,228
+titre « PERCUSSÃO » @ 226,342
+bouton [allumé] @ 622,342
+texte « Usar esta linha » @ 497,342
+texte « Batidinhas (rim, sino, conga, shaker) encaixadas entre as outras: elas dão personalidade. » @ 450,426
+texte « Em Afrobeats: as congas saltitam entre os kicks, como uma resposta. » @ 386,489
+texte « 1 » @ 92,564
+texte « 2 » @ 192,564
+texte « 3 » @ 292,564
+texte « 4 » @ 393,564
+texte « 1 » @ 506,564
+texte « 2 » @ 606,564
+texte « 3 » @ 706,564
+texte « 4 » @ 807,564
+texte « Prévia: você poderá mudar estas casas depois, na grade. » @ 304,601
+texte « C » @ 63,648
+texte « D » @ 114,648
+texte « Toca em Refrão e Ponte » @ 269,648
+titre « ESCOLHA O SOM » @ 323,771
+bouton ▶ «   Com a batida » @ 731,771
+icône ← @ 78,855
+texte « Sons embutidos » @ 486,855
+bouton (disque) « Conga » [sélectionné] @ 243,951
+icône ☆ @ 396,951
+bouton (disque) « Rim » @ 657,951
+icône ☆ @ 810,951
+bouton (disque) « Cowbell » @ 243,1059
+icône ☆ @ 396,1059
+bouton (disque) « Shaker » @ 657,1059
+icône ☆ @ 810,1059
+bouton (disque) « Tom grave » @ 243,1167
+icône ☆ @ 396,1167
+bouton (disque) « Tom médio » @ 657,1167
+icône ☆ @ 810,1167
+bouton (disque) « Tom agudo » @ 243,1275
+icône ☆ @ 396,1275
+bouton (disque) « Zap » @ 657,1275
+icône ☆ @ 810,1275
+texte « Toque num som para ouvir e escolher; “Com a batida” toca ele com as linhas já escolhidas. » @ 450,1362
+bouton « Voltar » @ 229,1455
+bouton « Próximo » @ 670,1455

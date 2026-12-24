@@ -1,0 +1,9 @@
+lang=fr
+device=foldable
+font=100
+mode=pro
+amenee=tuto:house:14
+gestes.max=250
+mission=tuto-pro
+timeout.minutes=30
+niveau=3

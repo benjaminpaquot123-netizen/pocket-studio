@@ -1,0 +1,14 @@
+launch
+dialogue:projects
+dialogue:new_project
+dialogue:mode_step
+dialogue:wizard
+dialogue:?
+tab_Structure
+dialogue:share_sheet
+console/tab_Mix
+dialogue:« 最终文件 »
+dialogue:« 分享歌曲 · 底特律-techno-歌曲-流媒体-20261 »
+dialogue:play_from_menu
+dialogue:my_exports
+dialogue:« 分享文件 · 底特律-techno-循环-俱乐部-20261 »

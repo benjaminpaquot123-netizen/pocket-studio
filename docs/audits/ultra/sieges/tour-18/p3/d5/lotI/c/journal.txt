@@ -1,0 +1,436 @@
+#0 SIEGE lang=zh-CN device=phone360 font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.8 simule_s=2.4 jvm_s=20.8 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 91a0013005 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 270 693
+#1 DOIGT launch_projects « 我的项目 »
+#2 ROUTE dialogue:projects | MODE pro | EMPREINTE 4c1b666827 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 270 243
+#2 DOIGT project_new «   新歌曲：风格、Demo 或空白 »
+#3 ROUTE dialogue:new_project | MODE pro | EMPREINTE e61778c01a | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 270 514
+#3 DOIGT starter_wizard « 帮我做一首 »
+#4 ROUTE dialogue:mode_step | MODE pro | EMPREINTE ccc089b8fb | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 270 833
+#4 DOIGT mode_card_pro « 专业 »
+#5 ROUTE dialogue:wizard | MODE pro | EMPREINTE a4a7252a61 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#5 LAYOUT CONTRAST « 删除 » 4.24:1 (needs 4.5:1, 14 sp)
+#5 LAYOUT CONTRAST « 删除 » 4.44:1 (needs 4.5:1, 14 sp)
+#5 > touche 270 292
+#5 DOIGT wizard_family_Techno « Techno »
+#6 ROUTE dialogue:wizard | MODE pro | EMPREINTE 7a40eb9962 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CUT « 参考： Rhythim Is Rhythim – Strings of Life (1987) » ellipsized (« … »)
+#6 LAYOUT CUT « Acid techno：一条吱吱叫、扭曲的线条（Roland 著名的 TB-303）在重击的 909 底鼓上循环。 » ellipsized (« … »)
+#6 LAYOUT CUT « 参考： Josh Wink – Higher State of Consciousness (1995) » ellipsized (« … »)
+#6 > touche 290 590
+#6 DOIGT wizard_style_detroit « 底特律 techno »
+#7 ROUTE dialogue:wizard | MODE pro | EMPREINTE 0a911bcba5 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 298 673
+#7 DOIGT wizard_style_play_detroit «  创建并试听 »
+#8 ROUTE dialogue:? | MODE pro | EMPREINTE f07f5ce920 | project=p-e4b5572e no tuto
+#8 SON Son : le morceau joue (partie « J »).
+#8 LAYOUT TARGET « 鼓 更换 鼓 的音色 » 15 x 32 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 鼓 的声音 静音 鼓 开 » 40 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 独奏音轨 鼓 关 » 40 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 贝斯 的声音 静音 贝斯 开 » 40 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 独奏音轨 贝斯 关 » 40 x 22 dp (touch 48 x 48)
+#8 > attends 3
+#9 ROUTE tab_Structure | MODE pro | EMPREINTE 893392ea71 | project=p-e4b5572e no tuto
+#9 SON Son : le morceau joue (partie « J »).
+#9 LAYOUT CONTRAST « 第 1 章 · 音色和 PATTERN » 4.24:1 (needs 4.5:1, 12 sp)
+#9 > touche 491 954
+#9 DOIGT thumb_share « 分享我的歌 »
+#9 DIALOGUE 1.2 s
+#10 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 90487fc5dc | project=p-e4b5572e no tuto
+#10 SON Son : le morceau joue (partie « J »).
+#10 LAYOUT OVERLAP « 准备好分享了吗？ » over the touchable « 关闭面板 » (175 x 33 dp)
+#10 LAYOUT OVERLAP « ↓ 下面还有 » over the touchable « 关闭面板 » (55 x 17 dp)
+#10 LAYOUT OVERLAP « 名称 » over the touchable « 关闭面板 » (25 x 19 dp)
+#10 LAYOUT OVERLAP « 5:35 » over the touchable « 关闭面板 » (48 x 27 dp)
+#10 LAYOUT OVERLAP « 36 个段落 · 14 个不同部分 » over the touchable « 关闭面板 » (151 x 41 dp)
+#10 LAYOUT OVERLAP « 音量：−8.0，你的风格的常用音量 » over the touchable « 关闭面板 » (194 x 19 dp)
+#10 LAYOUT OVERLAP « 详情 » over the touchable « 关闭面板 » (17 x 11 dp)
+#10 LAYOUT OVERLAP « ? » over the touchable « 关闭面板 » (7 x 15 dp)
+#10 LAYOUT OVERLAP «  停止 » over the touchable « 关闭面板 » (32 x 21 dp)
+#10 LAYOUT OVERLAP « 同时重命名歌曲 » over the touchable « 关闭面板 » (98 x 21 dp)
+#10 LAYOUT OVERLAP « 目标响度 » over the touchable « 关闭面板 » (56 x 21 dp)
+#10 LAYOUT OVERLAP « 流媒体 » over the touchable « 关闭面板 » (42 x 21 dp)
+#10 LAYOUT OVERLAP « 俱乐部 » over the touchable « 关闭面板 » (42 x 21 dp)
+#10 LAYOUT OVERLAP « 自动（按风格） » over the touchable « 关闭面板 » (99 x 21 dp)
+#10 LAYOUT OVERLAP « 关闭 » over the touchable « 关闭面板 » (28 x 21 dp)
+#10 LAYOUT OVERLAP « M4A · 适合分享 » over the touchable « 关闭面板 » (100 x 21 dp)
+#10 LAYOUT OVERLAP « WAV · 最高品质 » over the touchable « 关闭面板 » (100 x 21 dp)
+#10 LAYOUT OVERLAP «   分享 » over the touchable « 关闭面板 » (40 x 24 dp)
+#10 LAYOUT OVERLAP « 我的文件 » over the touchable « 关闭面板 » (56 x 21 dp)
+#10 LAYOUT OVERLAP « 找到并分享：M4A、WAV、视频、.zip » over the touchable « 关闭面板 » (172 x 37 dp)
+#10 > touche 103 210
+#10 DOIGT share_more_below « 下面还有 »
+#10 DIALOGUE 0.3 s
+#11 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 35c73344ab | project=p-e4b5572e no tuto
+#11 SON Son : le morceau joue (partie « J »).
+#11 LAYOUT OVERLAP « 5:35 » over the touchable « 关闭面板 » (48 x 15 dp)
+#11 LAYOUT OVERLAP « 36 个段落 · 14 个不同部分 » over the touchable « 关闭面板 » (151 x 15 dp)
+#11 LAYOUT OVERLAP « 一切就绪：没有忘关的独奏，没有被静音的音轨。 » over the touchable « 关闭面板 » (280 x 41 dp)
+#11 LAYOUT OVERLAP «   社交媒体视频 · 30 秒 » over the touchable « 关闭面板 » (83 x 21 dp)
+#11 LAYOUT OVERLAP « 更多文件 » over the touchable « 关闭面板 » (56 x 21 dp)
+#11 LAYOUT OVERLAP « 逐条音轨、MIDI、FLAC…在 混音 里 » over the touchable « 关闭面板 » (206 x 19 dp)
+#11 LAYOUT OVERLAP « 分享歌曲（.zip） » over the touchable « 关闭面板 » (109 x 21 dp)
+#11 LAYOUT OVERLAP « 用于另一台设备或备份 » over the touchable « 关闭面板 » (128 x 19 dp)
+#11 LAYOUT CONTRAST « 5:35 » 1.76:1 (needs 3.0:1, 22 sp)
+#11 > touche 230 658
+#11 DOIGT share_other « 更多文件 »
+#11 DIALOGUE 1.0 s
+#12 ROUTE console/tab_Mix | MODE pro | EMPREINTE e411218648 | project=p-e4b5572e no tuto
+#12 SON Son : le morceau joue (partie « K »).
+#12 LAYOUT CUT «  · 底鼓：音色、Pattern、在哪里播放 » ellipsized (« … »)
+#12 > touche 155 743
+#12 DOIGT export_target_STREAMING « 流媒体 · −14 LUFS »
+#13 ROUTE console/tab_Mix | MODE pro | EMPREINTE 9c4dbc0354 | project=p-e4b5572e no tuto
+#13 SON Son : le morceau joue (partie « K »).
+#13 > glisse 270 780 270 300
+#13 DOIGT export_target_AUTO « 自动（底特律 techno） · −8 LUFS »
+#14 ROUTE console/tab_Mix | MODE pro | EMPREINTE b0e2b63370 | project=p-e4b5572e no tuto
+#14 SON Son : le morceau joue (partie « K »).
+#14 LAYOUT OVERLAP « 目标响度 » over the touchable « 速度：126 BPM 修改速度 » (56 x 4 dp)
+#14 LAYOUT OVERLAP « ? » over the touchable « 从某个段落开始播放 » (5 x 4 dp)
+#14 > touche 328 567
+#14 DOIGT export_fade_Long « 长 (8 秒) »
+#15 ROUTE console/tab_Mix | MODE pro | EMPREINTE 5b620301c5 | project=p-e4b5572e no tuto
+#15 SON Son : le morceau joue (partie « K »).
+#15 > touche 270 653
+#15 DOIGT export_advanced « 高级 »
+#16 ROUTE console/tab_Mix | MODE pro | EMPREINTE 04e6a1a039 | project=p-e4b5572e no tuto
+#16 SON Son : le morceau joue (partie « C »).
+#16 LAYOUT CONTRAST « 逐条音轨 · M4A · 48 kHz · 256 kb/s » 3.90:1 (needs 4.5:1, 13 sp)
+#16 > glisse 480 780 480 300
+#16 DOIGT rien
+#17 ROUTE console/tab_Mix | MODE pro | EMPREINTE 32743f3c39 | project=p-e4b5572e no tuto
+#17 SON Son : le morceau joue (partie « C »).
+#17 LAYOUT OVERLAP « 无 » over the touchable « 速度：126 BPM 修改速度 » (14 x 4 dp)
+#17 LAYOUT OVERLAP « 短 (3 秒) » over the touchable « 从某个段落开始播放 » (55 x 4 dp)
+#17 LAYOUT OVERLAP « 长 (8 秒) » over the touchable « 从某个段落开始播放 » (20 x 4 dp)
+#17 > touche 230 566
+#17 DOIGT export_final « 最终文件 »
+#18 ROUTE console/tab_Mix | MODE pro | EMPREINTE 3145b279c3 | project=p-e4b5572e no tuto
+#18 SON Son : le morceau joue (partie « C »).
+#18 LAYOUT CONTRAST « 48 kHz · 256 kb/s » 3.83:1 (needs 4.5:1, 13 sp)
+#18 > touche 476 566
+#18 DOIGT help_最终文件 « “最终文件”是什么？ »
+#18 AIDE help_
+#19 ROUTE dialogue:« 最终文件 » | MODE pro | EMPREINTE ff6b26e2b5 | project=p-e4b5572e no tuto
+#19 SON Son : le morceau joue (partie « C »).
+#19 LAYOUT CONTRAST « 知道了 » 2.41:1 (needs 4.5:1, 14 sp)
+#19 > touche 453 687
+#19 DOIGT #4289 « 知道了 »
+#20 ROUTE console/tab_Mix | MODE pro | EMPREINTE a67e7434f1 | project=p-e4b5572e no tuto
+#20 SON Son : le morceau joue (partie « C »).
+#20 > glisse 500 780 500 320
+#20 DOIGT rien
+#21 ROUTE console/tab_Mix | MODE pro | EMPREINTE c73a1b65e4 | project=p-e4b5572e no tuto
+#21 SON Son : le morceau joue (partie « C »).
+#21 > touche 109 582
+#21 DOIGT export_trim « 剪掉静音 »
+#22 ROUTE console/tab_Mix | MODE pro | EMPREINTE 3ebe1d1ee4 | project=p-e4b5572e no tuto
+#22 SON Son : le morceau joue (partie « C »).
+#22 > glisse 510 780 510 320
+#22 DOIGT rien
+#23 ROUTE console/tab_Mix | MODE pro | EMPREINTE 5904d09093 | project=p-e4b5572e no tuto
+#23 SON Son : le morceau joue (partie « L »).
+#23 LAYOUT OVERLAP « 剪掉静音 » over the touchable « 速度：126 BPM 修改速度 » (47 x 4 dp)
+#23 LAYOUT OVERLAP « 结尾静音 0.5 秒 » over the touchable « 从某个段落开始播放 » (72 x 4 dp)
+#23 > touche 270 652
+#23 DOIGT export « 生成整首曲子的文件 »
+#24 ROUTE console/tab_Mix | MODE pro | EMPREINTE b42fa04f16 | project=p-e4b5572e no tuto
+#24 SON Son : le morceau joue (partie « L ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#24 > touche 270 768
+#24 DOIGT export_cancel « 取消 »
+#25 ROUTE console/tab_Mix | MODE pro | EMPREINTE e2a9588a8e | project=p-e4b5572e no tuto
+#25 SON Son : le morceau joue (partie « L »).
+#25 LAYOUT OVERLAP « 整首歌 » over the touchable « 速度：126 BPM 修改速度 » (42 x 4 dp)
+#25 LAYOUT OVERLAP « 一个段落 » over the touchable « 从某个段落开始播放 » (56 x 4 dp)
+#25 LAYOUT OVERLAP « 一段选区 » over the touchable « 循环这个段落，而不是播放整首歌 关 » (25 x 4 dp)
+#25 > glisse 510 700 510 400
+#25 DOIGT rien
+#26 ROUTE console/tab_Mix | MODE pro | EMPREINTE 9e0bb5fd2b | project=p-e4b5572e no tuto
+#26 SON Son : le morceau joue (partie « L »).
+#26 > touche 270 652
+#26 DOIGT export « 生成整首曲子的文件 »
+#27 ROUTE console/tab_Mix | MODE pro | EMPREINTE 1b29fa7a57 | project=p-e4b5572e no tuto
+#27 SON Son : le morceau joue (partie « L ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#27 > attends 15
+#28 ROUTE console/tab_Mix | MODE pro | EMPREINTE 2200c79b4c | project=p-e4b5572e no tuto
+#28 SON Son : le morceau joue (partie « M ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#28 > attends 10
+#29 ROUTE console/tab_Mix | MODE pro | EMPREINTE 3c358ac284 | project=p-e4b5572e no tuto
+#29 SON Son : le morceau joue (partie « L »).
+#29 > touche 270 810
+#29 DOIGT share « 分享 »
+#29 PARTAGE 底特律-techno-歌曲-流媒体-20261224-052457.m4a
+#30 ROUTE dialogue:« 分享歌曲 · 底特律-techno-歌曲-流媒体-20261 » | MODE pro | EMPREINTE dbca1ec8f3 | project=p-e4b5572e no tuto
+#30 SON Son : le morceau joue (partie « L »).
+#30 > touche 270 494
+#30 DOIGT vue « WhatsApp »
+#31 ROUTE console/tab_Mix | MODE pro | EMPREINTE e8eba85557 | project=p-e4b5572e no tuto
+#31 SON Son : le morceau joue (partie « L »).
+#31 > glisse 510 300 510 780
+#31 DOIGT rien
+#32 ROUTE console/tab_Mix | MODE pro | EMPREINTE 45f0e5d404 | project=p-e4b5572e no tuto
+#32 SON Son : le morceau joue (partie « L »).
+#32 > touche 374 160
+#32 DOIGT export_range_bars « 一段选区 »
+#33 ROUTE console/tab_Mix | MODE pro | EMPREINTE 361f39c08c | project=p-e4b5572e no tuto
+#33 SON Son : le morceau joue (partie « D »).
+#33 LAYOUT OVERLAP « 第 1 到 8 小节 » over the touchable « 循环这个段落，而不是播放整首歌 关 » (48 x 4 dp)
+#33 > glisse 65 396 228 396
+#33 DOIGT export_range_to « 结束 »
+#34 ROUTE console/tab_Mix | MODE pro | EMPREINTE e319d6d245 | project=p-e4b5572e no tuto
+#34 SON Son : le morceau joue (partie « D »).
+#34 LAYOUT OVERLAP « 第 1 到 65 小节 » over the touchable « 循环这个段落，而不是播放整首歌 关 » (48 x 4 dp)
+#34 LAYOUT OVERLAP « 第 1 到 65 小节 » over the touchable « 标注界面 » (8 x 4 dp)
+#34 > touche 228 396
+#34 DOIGT export_range_to « 结束 »
+#35 ROUTE console/tab_Mix | MODE pro | EMPREINTE 5c00785162 | project=p-e4b5572e no tuto
+#35 SON Son : le morceau joue (partie « D »).
+#35 LAYOUT OVERLAP « 第 1 到 70 小节 » over the touchable « 循环这个段落，而不是播放整首歌 关 » (48 x 4 dp)
+#35 LAYOUT OVERLAP « 第 1 到 70 小节 » over the touchable « 标注界面 » (8 x 4 dp)
+#35 > touche 232 396
+#35 DOIGT export_range_to « 结束 »
+#36 ROUTE console/tab_Mix | MODE pro | EMPREINTE 98067ea4d8 | project=p-e4b5572e no tuto
+#36 SON Son : le morceau joue (partie « D »).
+#36 LAYOUT OVERLAP « 第 1 到 72 小节 » over the touchable « 循环这个段落，而不是播放整首歌 关 » (48 x 4 dp)
+#36 LAYOUT OVERLAP « 第 1 到 72 小节 » over the touchable « 标注界面 » (8 x 4 dp)
+#36 > touche 214 272
+#36 DOIGT export_range_from « 开始 »
+#37 ROUTE console/tab_Mix | MODE pro | EMPREINTE 9067ce686a | project=p-e4b5572e no tuto
+#37 SON Son : le morceau joue (partie « D »).
+#37 > touche 231 160
+#37 DOIGT export_range_part « 一个段落 »
+#38 ROUTE console/tab_Mix | MODE pro | EMPREINTE 18526a2fe1 | project=p-e4b5572e no tuto
+#38 SON Son : le morceau joue (partie « D »).
+#38 LAYOUT OVERLAP « 段落 1 » over the touchable « 从某个段落开始播放 » (38 x 4 dp)
+#38 LAYOUT OVERLAP « 一段选区 » over the touchable « 从某个段落开始播放 » (19 x 4 dp)
+#38 LAYOUT OVERLAP « 一段选区 » over the touchable « 循环这个段落，而不是播放整首歌 关 » (6 x 4 dp)
+#38 > touche 217 160
+#38 DOIGT export_range_part « 段落 1 »
+#39 ROUTE console/tab_Mix | MODE pro | EMPREINTE 2134733782 | project=p-e4b5572e no tuto
+#39 SON Son : le morceau joue (partie « D »).
+#39 LAYOUT OVERLAP « 段落 2 » over the touchable « 从某个段落开始播放 » (40 x 4 dp)
+#39 LAYOUT OVERLAP « 一段选区 » over the touchable « 从某个段落开始播放 » (16 x 4 dp)
+#39 LAYOUT OVERLAP « 一段选区 » over the touchable « 循环这个段落，而不是播放整首歌 关 » (9 x 4 dp)
+#39 > touche 98 160
+#39 DOIGT export_range_all « 整首歌 »
+#40 ROUTE console/tab_Mix | MODE pro | EMPREINTE ef5dba4ff3 | project=p-e4b5572e no tuto
+#40 SON Son : le morceau joue (partie « D »).
+#40 > glisse 510 200 510 800
+#40 DOIGT rien
+#41 ROUTE console/tab_Mix | MODE pro | EMPREINTE 5f2e5534c7 | project=p-e4b5572e no tuto
+#41 SON Son : le morceau joue (partie « D »).
+#41 LAYOUT OVERLAP « 高级 » over the touchable « 速度：126 BPM 修改速度 » (28 x 4 dp)
+#41 > glisse 510 200 510 830
+#41 DOIGT rien
+#42 ROUTE console/tab_Mix | MODE pro | EMPREINTE 13e0d60ecf | project=p-e4b5572e no tuto
+#42 SON Son : le morceau joue (partie « D »).
+#42 > touche 385 341
+#42 DOIGT export_target_CLUB « 俱乐部 · −8 LUFS »
+#43 ROUTE console/tab_Mix | MODE pro | EMPREINTE 8f6bcf9ae2 | project=p-e4b5572e no tuto
+#43 SON Son : le morceau joue (partie « D »).
+#43 > touche 351 168
+#43 DOIGT export_format_Wav « WAV · 最高品质 »
+#44 ROUTE console/tab_Mix | MODE pro | EMPREINTE bf85bb4f9f | project=p-e4b5572e no tuto
+#44 SON Son : le morceau joue (partie « D »).
+#44 > glisse 510 200 510 480
+#44 DOIGT rien
+#45 ROUTE console/tab_Mix | MODE pro | EMPREINTE cc07ee3e00 | project=p-e4b5572e no tuto
+#45 SON Son : le morceau joue (partie « D »).
+#45 > touche 262 257
+#45 DOIGT export_what_Loop « 正在循环的段落 »
+#46 ROUTE console/tab_Mix | MODE pro | EMPREINTE f890ecda94 | project=p-e4b5572e no tuto
+#46 SON Son : le morceau joue (partie « D »).
+#46 > glisse 510 800 510 250
+#46 DOIGT rien
+#47 ROUTE console/tab_Mix | MODE pro | EMPREINTE d64f8f81cd | project=p-e4b5572e no tuto
+#47 SON Son : le morceau joue (partie « D »).
+#47 > touche 78 575
+#47 DOIGT export_fade_None « 无 »
+#48 ROUTE console/tab_Mix | MODE pro | EMPREINTE 79db7751bc | project=p-e4b5572e no tuto
+#48 SON Son : le morceau joue (partie « J »).
+#48 > glisse 510 800 510 250
+#48 DOIGT rien
+#49 ROUTE console/tab_Mix | MODE pro | EMPREINTE 4e17117cf9 | project=p-e4b5572e no tuto
+#49 SON Son : le morceau joue (partie « J »).
+#49 LAYOUT OVERLAP « 逐条音轨 · WAV · 48 kHz · 24 位 » over the touchable « 速度：126 BPM 修改速度 » (51 x 4 dp)
+#49 LAYOUT OVERLAP « 逐条音轨 · WAV · 48 kHz · 24 位 » over the touchable « 从某个段落开始播放 » (123 x 4 dp)
+#49 > touche 109 832
+#49 DOIGT export_trim « 剪掉静音 »
+#50 ROUTE console/tab_Mix | MODE pro | EMPREINTE d209ab3b3c | project=p-e4b5572e no tuto
+#50 SON Son : le morceau joue (partie « J »).
+#50 LAYOUT CONTRAST « 剪掉静音 » 4.43:1 (needs 4.5:1, 14 sp)
+#50 > touche 238 114
+#50 DOIGT top_position « 渐强段 »
+#51 ROUTE dialogue:play_from_menu | MODE pro | EMPREINTE a124361681 | project=p-e4b5572e no tuto
+#51 SON Son : le morceau joue (partie « J »).
+#51 > touche 276 1030
+#51 DOIGT play_from_12 « 13 · 高潮 »
+#52 ROUTE console/tab_Mix | MODE pro | EMPREINTE ae0578c6c9 | project=p-e4b5572e no tuto
+#52 SON Son : le morceau joue (partie « C »).
+#52 LAYOUT OVERLAP « 逐条音轨 · WAV · 48 kHz · 24 位 » over the touchable « 从某个段落开始播放 » (114 x 4 dp)
+#52 > glisse 510 800 510 200
+#52 DOIGT rien
+#53 ROUTE console/tab_Mix | MODE pro | EMPREINTE c7e3bdea2d | project=p-e4b5572e no tuto
+#53 SON Son : le morceau joue (partie « C »).
+#53 > touche 270 763
+#53 DOIGT export « 生成 8 小节的文件 »
+#54 ROUTE console/tab_Mix | MODE pro | EMPREINTE 0fbf2fcc92 | project=p-e4b5572e no tuto
+#54 SON Son : le morceau joue (partie « C ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#54 > attends 10
+#55 ROUTE console/tab_Mix | MODE pro | EMPREINTE a0c76c8006 | project=p-e4b5572e no tuto
+#55 SON Son : le morceau joue (partie « L »).
+#55 > glisse 510 800 510 400
+#55 DOIGT rien
+#56 ROUTE console/tab_Mix | MODE pro | EMPREINTE 8f735e6e5e | project=p-e4b5572e no tuto
+#56 SON Son : le morceau joue (partie « L »).
+#56 LAYOUT OVERLAP « 选择封面 » over the touchable « 速度：126 BPM 修改速度 » (39 x 4 dp)
+#56 LAYOUT OVERLAP « 选择封面 » over the touchable « 从某个段落开始播放 » (11 x 4 dp)
+#56 LAYOUT OVERLAP « 随文件附报告 » over the touchable « 从某个段落开始播放 » (56 x 4 dp)
+#56 > touche 230 752
+#56 DOIGT export_my_exports « 我的文件 »
+#57 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 40295b3c19 | project=p-e4b5572e no tuto
+#57 SON Son : le morceau joue (partie « L ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#57 > touche 381 566
+#57 DOIGT my_export_listen
+#58 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 0978a58b5d | project=p-e4b5572e no tuto
+#58 SON Son : le morceau joue (partie « L ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#58 > touche 381 688
+#58 DOIGT my_export_listen
+#59 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 0978a58b5d | project=p-e4b5572e no tuto
+#59 SON Son : le morceau joue (partie « L ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#59 > touche 460 587
+#59 DOIGT my_export_send « 分享 »
+#59 PARTAGE 2
+#60 ROUTE dialogue:« 分享文件 · 底特律-techno-循环-俱乐部-20261 » | MODE pro | EMPREINTE 3f182ba820 | project=p-e4b5572e no tuto
+#60 SON Son : le morceau joue (partie « L ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#60 > retour
+#60 RETOUR
+#61 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 7692d2d6d4 | project=p-e4b5572e no tuto
+#61 SON Son : le morceau joue (partie « L ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#61 > touche 460 790
+#61 DOIGT my_exports_close « 关闭 »
+#62 ROUTE console/tab_Mix | MODE pro | EMPREINTE bcc5214d63 | project=p-e4b5572e no tuto
+#62 SON Son : le morceau joue (partie « M »).
+#62 > touche 309 954
+#62 DOIGT thumb_play « 停止 »
+#63 ROUTE console/tab_Mix | MODE pro | EMPREINTE de7d1f53ce | project=p-e4b5572e no tuto
+#63 SON Son : rien ne joue.
+#63 > glisse 520 180 520 840
+#63 DOIGT rien
+#64 ROUTE console/tab_Mix | MODE pro | EMPREINTE c355c68f91 | project=p-e4b5572e no tuto
+#64 SON Son : rien ne joue.
+#64 > glisse 520 180 520 840
+#64 DOIGT rien
+#65 ROUTE console/tab_Mix | MODE pro | EMPREINTE ca7f95b258 | project=p-e4b5572e no tuto
+#65 SON Son : rien ne joue.
+#65 LAYOUT OVERLAP « 结尾淡出 » over the touchable « 速度：126 BPM 修改速度 » (56 x 4 dp)
+#65 > glisse 520 180 520 840
+#65 DOIGT rien
+#66 ROUTE console/tab_Mix | MODE pro | EMPREINTE 3e764c7506 | project=p-e4b5572e no tuto
+#66 SON Son : rien ne joue.
+#66 > glisse 520 200 520 450
+#66 DOIGT rien
+#67 ROUTE console/tab_Mix | MODE pro | EMPREINTE 40608661c3 | project=p-e4b5572e no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 98 251
+#67 DOIGT export_what_Song « 整首歌 »
+#68 ROUTE console/tab_Mix | MODE pro | EMPREINTE b25ed22750 | project=p-e4b5572e no tuto
+#68 SON Son : rien ne joue.
+#68 > glisse 520 820 520 200
+#68 DOIGT rien
+#69 ROUTE console/tab_Mix | MODE pro | EMPREINTE 4c98334f2f | project=p-e4b5572e no tuto
+#69 SON Son : rien ne joue.
+#69 LAYOUT OVERLAP « 关闭 » over the touchable « 速度：126 BPM 修改速度 » (28 x 4 dp)
+#69 > glisse 520 820 520 200
+#69 DOIGT rien
+#70 ROUTE console/tab_Mix | MODE pro | EMPREINTE ffee90f788 | project=p-e4b5572e no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 374 488
+#70 DOIGT export_range_bars « 一段选区 »
+#71 ROUTE console/tab_Mix | MODE pro | EMPREINTE b82e9b89b8 | project=p-e4b5572e no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 232 736
+#71 DOIGT export_range_to « 结束 »
+#72 ROUTE console/tab_Mix | MODE pro | EMPREINTE 502ab5cecb | project=p-e4b5572e no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 217 612
+#72 DOIGT export_range_from « 开始 »
+#73 ROUTE console/tab_Mix | MODE pro | EMPREINTE 869d9b8c09 | project=p-e4b5572e no tuto
+#73 SON Son : rien ne joue.
+#73 > glisse 520 820 520 200
+#73 DOIGT rien
+#74 ROUTE console/tab_Mix | MODE pro | EMPREINTE 8ca4397b46 | project=p-e4b5572e no tuto
+#74 SON Son : rien ne joue.
+#74 LAYOUT OVERLAP « 结束：第 72 小节 » over the touchable « 速度：126 BPM 修改速度 » (63 x 4 dp)
+#74 LAYOUT OVERLAP « 结束：第 72 小节 » over the touchable « 从某个段落开始播放 » (30 x 4 dp)
+#74 > glisse 520 820 520 500
+#74 DOIGT rien
+#75 ROUTE console/tab_Mix | MODE pro | EMPREINTE aaf6549d46 | project=p-e4b5572e no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 270 618
+#75 DOIGT export « 生成整首曲子的文件 »
+#76 ROUTE console/tab_Mix | MODE pro | EMPREINTE 113cd4bc2b | project=p-e4b5572e no tuto
+#76 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#76 > attends 15
+#77 ROUTE console/tab_Mix | MODE pro | EMPREINTE d5f1e07510 | project=p-e4b5572e no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT OVERLAP « 艺术家 » over the touchable « 速度：126 BPM 修改速度 » (47 x 4 dp)
+#77 > glisse 520 200 520 760
+#77 DOIGT rien
+#78 ROUTE console/tab_Mix | MODE pro | EMPREINTE e2a78afae5 | project=p-e4b5572e no tuto
+#78 SON Son : rien ne joue.
+#78 > glisse 520 200 520 500
+#78 DOIGT rien
+#79 ROUTE console/tab_Mix | MODE pro | EMPREINTE 2c744626fd | project=p-e4b5572e no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 147 352
+#79 DOIGT export_range_from « 开始 »
+#80 ROUTE console/tab_Mix | MODE pro | EMPREINTE cff6f810e3 | project=p-e4b5572e no tuto
+#80 SON Son : rien ne joue.
+#80 > glisse 520 820 520 270
+#80 DOIGT rien
+#81 ROUTE console/tab_Mix | MODE pro | EMPREINTE 090ff1d60f | project=p-e4b5572e no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 270 655
+#81 DOIGT export « 生成整首曲子的文件 »
+#82 ROUTE console/tab_Mix | MODE pro | EMPREINTE 01f1ebc290 | project=p-e4b5572e no tuto
+#82 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#82 > attends 15
+#83 ROUTE console/tab_Mix | MODE pro | EMPREINTE 00b147fc70 | project=p-e4b5572e no tuto
+#83 SON Son : rien ne joue.
+#83 > glisse 520 200 520 760
+#83 DOIGT rien
+#84 ROUTE console/tab_Mix | MODE pro | EMPREINTE e2a78afae5 | project=p-e4b5572e no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 160 188
+#84 DOIGT automation_entry_open « 查看曲线 »
+#85 ROUTE console/tab_Mix | MODE pro | EMPREINTE 7325b226ed | project=p-e4b5572e no tuto
+#85 SON Son : rien ne joue.
+#85 > glisse 520 820 520 440
+#85 DOIGT rien
+#86 ROUTE console/tab_Mix | MODE pro | EMPREINTE ae590de269 | project=p-e4b5572e no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 270 537
+#86 DOIGT export « 生成整首曲子的文件 »
+#87 ROUTE console/tab_Mix | MODE pro | EMPREINTE 113cd4bc2b | project=p-e4b5572e no tuto
+#87 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#87 > attends 15
+#88 ROUTE console/tab_Mix | MODE pro | EMPREINTE 1d146fa06f | project=p-e4b5572e no tuto
+#88 SON Son : rien ne joue.
+#88 > fin
+#88 BENCH-VERDICT ok where=seat.fin
+#88 FIN : fin

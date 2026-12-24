@@ -1,0 +1,26 @@
+Écran 28 (1035x1243)
+texte « Changer le son » @ 210,45
+icône ▶ @ 921,72
+icône ✕ @ 993,72
+texte « Pour le pad 6 (Charley) » @ 231,105
+texte « 84 » @ 954,204
+titre « NOUVEAUX SONS » @ 479,204
+texte « Nouveaux packs : 31 · mises à jour : 53 (337,9 Mo). » @ 509,275
+bouton « Tout compléter » @ 517,355
+onglet ◎ « Kicks » @ 105,474
+onglet ○ « Caisses claires » @ 379,474
+onglet (main) « Claps » @ 655,474
+onglet (points en rond) « Charleys fermés » [coupé, sélectionné] @ 885,474
+titre « SONS » @ 121,577
+icône ← @ 78,649
+texte « Sons intégrés » @ 553,649
+bouton (points en rond) « Charley ✓ Sur le pad maintenant » [sélectionné] @ 517,757
+bouton « Poser » @ 890,757
+icône ☆ @ 763,757
+bouton (points en rond) « Shaker » @ 517,881
+bouton « Poser » @ 890,881
+icône ☆ @ 763,881
+texte « Touche un son pour l'écouter, « Poser » pour le mettre sur le pad 6 (Charley). » @ 517,997
+titre « PACKS DE SONS » @ 259,1145
+bouton « ? » @ 446,1145
+texte « À télécharger seulement si tu veux ; chaque pack peut se supprimer pour libérer la place. » [coupé] @ 517,1215

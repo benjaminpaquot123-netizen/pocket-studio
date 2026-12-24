@@ -1,0 +1,23 @@
+Écran 95 (588x1278)
+dessin @ 294,36
+texte « Son de : Ma mélodie » @ 202,108
+texte « Fermer » @ 496,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 294,195
+icône ← @ 60,282
+texte « Son court » @ 330,282
+bouton (points épars) « Piano Sons numériques des années 80 » @ 294,391
+icône ☆ @ 516,392
+bouton (points épars) « Rhodes Sons numériques des années 80 » @ 294,526
+icône ☆ @ 516,527
+bouton (points épars) « Vibraphone Sons numériques des années 80 » [sélectionné] @ 294,661
+icône ☆ @ 516,662
+bouton (points épars) « Cloche Sons numériques des années 80 » @ 294,796
+icône ☆ @ 516,797
+bouton (points épars) « Marimba Marimba, cloches, bois » @ 294,918
+icône ☆ @ 516,918
+bouton (points épars) « Cloche Marimba, cloches, bois » @ 294,1026
+icône ☆ @ 516,1026
+bouton (dé) « Au hasard » @ 156,1139
+bouton ★ « Déjà dans tes favoris » @ 432,1139
+titre « INSTRUMENTS RÉELS » @ 180,1223
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » [coupé] @ 294,1264

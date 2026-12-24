@@ -1,0 +1,50 @@
+Écran 63 (616x1371)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 179,42
+bouton « Einfach » @ 403,42
+icône ● @ 493,42
+bouton ■ « dieser Teil » @ 568,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A im Loop Takt 2/2 » [désactivé] @ 260,114
+bouton « ? » @ 571,114
+texte « Mix » @ 48,169
+texte «  · Mein Projekt 1 » @ 157,169
+bouton « ? » @ 257,168
+bouton « ■ Stoppen » [coupé, sélectionné] @ 414,174
+bouton « ? » @ 546,168
+bouton « ↺ Alles wieder normal » @ 157,249
+texte « Du bist dran: lauter, was man hören soll, leiser, was stört. Tippe ▶, um eine Spur allein zu hören. » @ 311,339
+bouton « Drums ▸ » [état « geschlossen »] @ 84,432
+curseur [état « Normal », à 80 %, poignée @ 84,526] @ 84,609
+texte « Normal » @ 84,766
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 55,822
+bouton ▶ @ 109,816
+bouton › « Ihre Klänge zeigen » [état « geschlossen »] @ 84,904
+texte « Acid 303 » @ 216,432
+curseur [état « Normal », à 80 %, poignée @ 216,526] @ 216,609
+texte « Normal » @ 216,766
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 190,822
+bouton ▶ @ 241,816
+texte « Synth » @ 339,432
+curseur [état « Normal », à 80 %, poignée @ 339,526] @ 339,609
+texte « Normal » @ 339,766
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 313,822
+bouton ▶ @ 364,816
+texte « Ausgang » @ 474,432
+curseur [état « −6 », à 60 %, poignée @ 474,581] @ 474,609
+texte « Gut » @ 474,786
+texte « Gerade kein Tipp: vertrau deinen Ohren. » @ 232,1005
+bouton (boussole) « Guide  · Füg einen Bass hinzu 23 % » ⌃ [état « eingeklappt »] @ 308,1083
+icône ↶ « Rückgängig » @ 78,1155
+image ↷ @ 205,1145
+bouton ■ « der Song » @ 323,1155
+texte « 120 Tempo » @ 434,1155
+icône ⋮ « Mehr » @ 546,1155
+onglet (lignes et note) « Mein Song » @ 56,1251
+onglet (quatre carrés) « Rhythmus » @ 181,1251
+onglet (touches de piano) « Tastatur » @ 307,1251
+onglet (curseurs) « Mix » [sélectionné] @ 433,1251
+onglet (trois points reliés) « Teilen » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Notieren » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback-Modus » @ 176,1341

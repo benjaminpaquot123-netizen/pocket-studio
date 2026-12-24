@@ -1,0 +1,86 @@
+Écran 66 (1920x1200)
+icône (dossier ouvert) ✓ « Reggaeton Sauvegardé » @ 625,42
+bouton « Simple » @ 1292,42
+bouton « C · Refrain » ▾ @ 1427,42
+icône ↶ @ 1547,42
+icône ● @ 1619,42
+bouton ■ « cette partie » @ 1698,42
+bouton ▶ « le morceau » @ 1796,42
+icône ⋮ @ 1875,42
+bouton « 96  Tempo » @ 75,114
+icône (flèches en boucle) « Refrain en boucle mesure 1/8 » ▾ @ 284,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 1757,114
+bouton « ? » @ 1875,114
+onglet (lignes et note) « Mon morceau » @ 66,193
+onglet (quatre carrés) « Rythme » @ 60,280
+onglet (touches de piano) « Clavier » [sélectionné] @ 60,367
+onglet (curseurs) « Mix » @ 60,454
+onglet (trois points reliés) « Partager » @ 60,541
+bouton « Stabs Stab 1 · Sélection Reggaeton et afro » @ 265,183
+bouton « Lead Cloche » ⋮ @ 469,183
+icône ♪ « Son » @ 605,183
+bouton « Contre-chant Son court » @ 755,183
+bouton « Doublure Sample » @ 922,183
+bouton « Texture Souffle » @ 1060,183
+bouton « Souffle montant Synthé » @ 1233,183
+bouton + «  Piste » @ 1423,183
+image (flèches en boucle) @ 163,243
+texte « Partie : C · Refrain » @ 276,243
+texte « Elle tourne en boucle pendant que tu la modifies. ⟳ Boucler, en haut, pour reprendre le morceau. » @ 589,271
+bouton « Clavier » @ 205,339
+bouton « Notes » [sélectionné] @ 330,339
+icône (poubelle et traits) «  Vider » @ 1846,339
+texte « Régler le son de la piste ↓ » @ 297,426
+bouton ● «  Enregistrer ma mélodie » @ 544,519
+icône (chronomètre) «  1 » @ 998,519
+bouton (horloge et flèche) «  Garder ce que je viens de jouer » [désactivé] @ 1453,519
+bouton « ? » @ 1886,519
+texte « − » @ 810,636
+texte « + » @ 951,636
+bouton « ✏ Dessiner » [sélectionné] @ 253,636
+bouton « ⬚ Sélectionner » @ 446,636
+bouton « Tout voir » @ 625,636
+texte «   Zoom » @ 735,636
+texte « 28 % » @ 881,636
+texte « − » @ 284,717
+icône « 8 mes. » ▾ @ 382,717
+texte « + » @ 480,717
+bouton « 1/16 » @ 640,717
+bouton « 1/8 » [sélectionné] @ 734,717
+bouton « 1/4 » @ 823,717
+bouton « 1/2 » @ 913,717
+bouton « 1/8 » @ 1071,717
+bouton « 1/16 » [sélectionné] @ 1164,717
+bouton « 1/16 t » @ 1268,717
+bouton « 1/32 » @ 1374,717
+texte « Boucle » @ 200,717
+texte «   Note » @ 560,717
+texte «   Grille » @ 992,717
+texte « En rythme 50 % » @ 642,798
+texte « 100 % » @ 795,798
+texte « Effacer » @ 950,798
+bouton « Accords » @ 236,798
+bouton « Basse en fantôme » @ 423,798
+bouton « ? » @ 870,798
+texte « mes. » @ 211,855
+bouton « 1 » @ 355,867
+bouton « 2 » @ 559,867
+bouton « 3 » @ 763,867
+bouton « 4 » @ 967,867
+bouton « 5 » @ 1171,867
+bouton « 6 » @ 1375,867
+bouton « 7 » @ 1579,867
+bouton « 8 » @ 1783,867
+texte « Ré » @ 211,917
+texte « Do♯ » @ 211,951
+texte « Do6 » @ 211,985
+texte « Si » @ 211,1019
+texte « La♯ » @ 211,1053
+texte « La » @ 211,1087
+texte « Sol♯ » @ 211,1121
+texte « Sol » [coupé] @ 211,1139
+dessin « Grille des notes : 36 notes » [coupé] @ 1068,1020
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

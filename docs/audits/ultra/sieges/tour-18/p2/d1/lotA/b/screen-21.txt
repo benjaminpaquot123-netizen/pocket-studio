@@ -1,0 +1,23 @@
+Écran 21 (616x1371)
+texte « Hazme un tema » @ 149,35
+icône ✕ @ 574,48
+texte « Paso 1: elige un estilo » @ 122,69
+bouton « Cambiar » @ 446,120
+texte « Esta canción estará en modo Simple. » @ 192,120
+bouton (éclair) « Techno 10 estilos » ⌄ [coupé, état « cerrado »] @ 308,183
+bouton (disque) « House 9 estilos » ⌄ [état « cerrado »] @ 308,264
+bouton (enceinte) « Bass music 7 estilos » ⌄ [état « cerrado »] @ 308,360
+bouton (micro) « Hip-hop 7 estilos » ⌄ [état « cerrado »] @ 308,456
+bouton ♪ « Otros 4 estilos » ⌃ [état « abierto »] @ 308,552
+bouton ✓ « Reggaetón 96 BPM El ritmo latino que hace bailar en todas partes: el “bum-chi-bum-chi” del dembow, un bajo redondo y acordes que se contonean. Como referencia: Bad Bunny – Tití Me Preguntó (2022) » @ 308,681
+icône ▶ @ 57,651
+bouton ✓ « Afrobeats 105 BPM El pop de Nigeria y Ghana: un groove flexible y bailable, percusiones que se responden y melodías soleadas. Como referencia: Rema & Selena Gomez – Calm Down (2022) » @ 308,843
+icône ▶ @ 57,813
+bouton ✓ « Synthwave 105 BPM El sonido de los 80 vuelto a poner de moda (Stranger Things, Blinding Lights): una caja enorme que resuena, un bajo que pulsa sin parar y notas de sinte en bucle. Como referencia: The Weeknd – Blinding Lights (2019) » @ 308,1005
+icône ▶ @ 57,975
+bouton ✓ « Pop 116 BPM El pop de las radios de hoy: un ritmo simple que da ganas de moverse, los cuatro acordes que se oyen en todas partes y una melodía pegadiza. ¡Solo falta tu voz! Como referencia: Sabrina Carpenter – Espresso (2024) » @ 308,1167
+icône ▶ @ 57,1137
+titre « PACKS DESCARGADOS » @ 203,1305
+bouton « ? » @ 342,1305
+texte « Eliminar » [coupé] @ 513,1358
+texte « Acid techno · 2 sonidos » [coupé] @ 247,1364

@@ -1,0 +1,66 @@
+Écran 50 (900x1509)
+icône (dossier ouvert) ✓ « Afrobeats Salvo » @ 267,42
+texte « Pro » @ 562,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+icône « Intro comp. 3/84 » ▾ @ 228,114
+bouton (flèches en boucle) « Loop » [état « desligado »] @ 752,114
+bouton « ? » @ 855,114
+onglet « Linha do tempo » [sélectionné] @ 113,183
+onglet « Partes » @ 271,183
+bouton » [sélectionné] @ 372,183
+bouton (flèches en boucle) @ 444,183
+icône (courbe) [sélectionné] @ 519,183
+icône ⇕ @ 597,183
+icône (? dans un rond) @ 675,183
+icône (quatre coins) @ 864,183
+texte « Partes » @ 50,245
+texte « Compassos » @ 74,285
+dessin @ 591,262
+texte « Bateria » @ 82,345
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 174,345
+bouton (casque) [état « desligado »] @ 243,345
+texte « Baixo » @ 82,429
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 174,429
+bouton (casque) [état « desligado »] @ 243,429
+bouton (courbe) « Volume » @ 141,516
+texte « Piano » @ 82,603
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 174,603
+bouton (casque) [état « desligado »] @ 243,603
+bouton (courbe) « Filtro Corte » @ 141,690
+bouton (courbe) « Corte » @ 141,780
+texte « Lead » @ 82,867
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 174,867
+bouton (casque) [état « desligado »] @ 243,867
+bouton (courbe) « Envio reverb » @ 141,954
+texte « Contracanto » @ 82,1041
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 174,1041
+bouton (casque) [état « desligado »] @ 243,1041
+bouton (courbe) « Volume » @ 141,1128
+bouton (courbe) « Corte » [coupé] @ 141,1179
+dessin « Linha do tempo: 22 trechos · 9 partes diferentes, 9 faixas » [coupé] @ 591,744
+icône (loupe +) @ 846,984
+icône (loupe −) @ 846,1056
+icône (flèches vers les coins) @ 846,1128
+bouton (boussole) « Guia  · O kick: som, padrão, onde ele toca 26 % » ⌃ [état « recolhido »] @ 450,1221
+icône (dossier ouvert) « Músicas » @ 48,1293
+icône ↶ « Desfazer » @ 193,1293
+icône ↷ « Refazer » [désactivé] @ 332,1293
+bouton ■ « a música » @ 472,1293
+texte « 105 Andamento » @ 621,1293
+icône (trois points reliés) « Compartilhar » @ 783,1293
+onglet (ligne brisée et points) « Estrutura » [sélectionné] @ 85,1389
+onglet (touches de piano) « Sons » @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+bouton ✓ @ 234,42
+texte « Som novo: Sub quente » @ 192,42
+texte « Desfazer » @ 379,42
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

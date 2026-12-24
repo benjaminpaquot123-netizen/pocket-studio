@@ -1,0 +1,13 @@
+launch
+rhythm/tab_Sons
+dialogue:tempo_sheet
+dialogue:kit_sheet
+dialogue:library
+dialogue:track_add_sheet
+synth/tab_Sons
+pad_sound/tab_Sons
+dialogue:resample_confirm
+dialogue:scene_menu
+live_grid/tab_Live
+tab_Sons
+session/tab_Structure

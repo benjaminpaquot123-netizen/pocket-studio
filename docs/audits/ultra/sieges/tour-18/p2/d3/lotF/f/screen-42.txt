@@ -1,0 +1,33 @@
+Écran 42 (540x1170)
+icône ← «  Plus » @ 78,40
+texte « Découper la chanson » @ 227,156
+bouton « ? » @ 407,156
+bouton ▶ @ 480,212
+icône ← @ 42,212
+texte « Ma chanson préférée · 0:40 » @ 258,279
+bouton « Voix » [sélectionné] @ 90,392
+bouton « Batterie » @ 280,392
+bouton « Basse » @ 106,464
+bouton « Reste » @ 290,464
+texte « Pince pour zoomer » @ 341,540
+dessin [état « 0:04.00 »] @ 75,670
+dessin [état « 0:07.00 »] @ 363,670
+bouton (barre, onglet à gauche) « Début ici » [coupé] @ 78,795
+bouton (barre, onglet à droite) « Fin ici » [coupé] @ 209,795
+bouton (casque) « Écouter le bout 6 temps · 0:03.0 » [coupé] @ 400,795
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 31 % » ⌃ [état « replié »] @ 270,855
+bouton ▶ « le morceau » @ 338,941
+texte « 92 Tempo » @ 428,940
+icône ↶ « Annuler » @ 209,941
+icône ↷ « Rétablir » [désactivé] @ 267,941
+icône (trois points reliés) « Partager » @ 505,941
+icône (dossier ouvert) « Morceaux » @ 90,940
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

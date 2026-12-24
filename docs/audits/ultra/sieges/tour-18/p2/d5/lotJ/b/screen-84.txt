@@ -1,0 +1,58 @@
+Écran 84 (616x1371)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 189,42
+bouton « 专业 » @ 411,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+bouton « 140  BPM » @ 83,123
+icône « 主歌 小节 22/120 » ▾ @ 252,123
+bouton (flèches en boucle) [état « 关 »] @ 490,123
+bouton « ? » @ 571,123
+bouton « ? » @ 114,218
+icône (étincelles) «  打击垫效果 » @ 481,218
+texte « 音量 » @ 64,218
+texte « 滑动推子调音量；点音轨名称查看它的效果和曲线。 » @ 308,287
+texte « 鼓 » @ 84,382
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 57,465
+bouton (casque) [état « 关 »] @ 111,465
+curseur [état « +0.0 dB », à 80 %, poignée @ 84,556] @ 84,636
+texte « +0.0 » @ 84,791
+icône (étincelles) « 3 » @ 84,833
+texte « 808 » @ 204,382
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 177,465
+bouton (casque) [état « 关 »] @ 231,465
+curseur [état « +0.0 dB », à 80 %, poignée @ 204,556] @ 204,636
+texte « +0.0 » @ 204,791
+icône (étincelles) « 2 » @ 204,833
+texte « 和弦 » @ 324,382
+bouton (haut-parleur barré) [état « 关 »] @ 297,465
+bouton (casque) [état « 关 »] @ 351,465
+curseur [état « -3.4 dB », à 65 %, poignée @ 324,594] @ 324,636
+texte « -3.4 » @ 324,791
+icône (étincelles) « 2 » @ 324,833
+texte « 旋律 » @ 444,382
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 417,465
+bouton (casque) [état « 关 »] @ 471,465
+curseur [état « -4.0 dB », à 63 %, poignée @ 444,599] @ 444,636
+texte « -4.0 » @ 444,791
+icône (étincelles) « 2 » @ 425,833
+image (courbe) @ 459,833
+texte « 1 » @ 478,833
+bouton › « 显示它的声音 » @ 84,913
+image (courbe) @ 60,1037
+texte « 曲线和效果 » [coupé] @ 168,1025
+bouton (boussole) « 向导  · 风格、速度和调 53 % » ⌃ [état « 已收起 »] @ 308,1075
+icône (dossier ouvert) « 歌曲 » @ 48,1151
+icône ↶ « 撤销 » @ 152,1151
+icône ↷ « 重做 » [désactivé] @ 249,1151
+bouton ■ « 歌曲 » @ 347,1151
+texte « 140 速度 » @ 451,1151
+icône (trois points reliés) « 分享 » @ 554,1151
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » @ 181,1251
+onglet (curseurs) « 混音 » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 387,1341
+texte « ✎  记一笔 » @ 483,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 175,1341

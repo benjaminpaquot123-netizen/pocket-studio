@@ -1,0 +1,65 @@
+Écran 25 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 151,42
+texte « Pro » @ 330,42
+bouton « A » ▾ @ 405,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Acid 303 Loop acido » [coupé, sélectionné] @ 33,183
+onglet « Voce Microfono » @ 132,183
+onglet « Remix Separa » @ 280,183
+bouton « Synth » @ 401,183
+bouton « Melodia Lead » @ 525,183
+image ← @ 10,184
+image → @ 605,184
+texte « Parte: A » @ 61,243
+bouton (étincelles) « Generami un pattern » [coupé] @ 308,284
+texte « Densità » @ 283,335
+texte « 80% » @ 549,335
+curseur [état « 80% », à 80 %, poignée @ 464,401] @ 308,401
+titre « LINEA DI BASSO · BASE DO » @ 238,536
+bouton « ? » @ 389,536
+bouton « Do Re Mi » @ 504,536
+texte « Lunghezza » @ 93,620
+bouton « 1 battuta » @ 221,620
+bouton « 2 » @ 334,620
+bouton « 3 » @ 415,620
+bouton « 4 » @ 496,620
+bouton « 8 » @ 78,692
+bouton « Do » @ 73,784
+bouton « – » @ 141,784
+bouton « Re# ↑↑ » @ 208,783
+bouton « Do ↑↑ » @ 275,783
+bouton « – » @ 342,783
+bouton « Do » @ 409,783
+bouton « – » @ 476,783
+bouton « – » @ 543,783
+bouton « – » @ 73,885
+bouton « – » @ 141,885
+bouton « – » @ 208,884
+bouton « – » @ 275,884
+bouton « – » @ 342,884
+bouton « – » @ 409,884
+bouton « – » @ 476,884
+bouton « – » @ 543,884
+texte « Tocca un passo per modificarlo. Colore pieno = accento, ⌒ = slide, ↑ = ottava sopra (Up), ↓ = sotto (Down), – = pausa, 🔒 = tenuto dal generatore. » @ 308,982
+bouton (boussole) « Guida  · Fai una seconda parte 27 % » ⌃ [état « chiuso »] @ 308,1083
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » @ 152,1155
+icône ↷ « Ripristina » [désactivé] @ 249,1155
+bouton ▶ « il brano » @ 347,1155
+texte « 140 Tempo » @ 451,1155
+icône (trois points reliés) « Condividi » @ 554,1155
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+image (boussole) @ 63,879
+texte « Il parametro è qui. La Guida ti aspetta nella sua barra, in basso. » @ 329,879
+bouton « Capito » @ 506,963
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

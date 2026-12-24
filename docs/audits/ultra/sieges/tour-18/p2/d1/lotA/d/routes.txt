@@ -1,0 +1,14 @@
+?
+dialogue:remix_model_ask
+remix_page
+cut_screen
+dialogue:cut_auto_0
+session/tab_simple_Morceau
+my_pieces_scrim/tab_simple_Morceau
+live_grid
+live_pads_grid
+dialogue:workshop_pad_busy
+plus
+workshop
+dialogue:library
+help_page

@@ -1,0 +1,33 @@
+Écran 60 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 174,42
+bouton « Simple » @ 394,42
+icône ● @ 484,42
+bouton ▶ « esta parte » @ 563,42
+bouton « 120  Tempo » @ 98,123
+bouton « ? » @ 571,123
+icône ← « Atrás  · Más » @ 308,216
+bouton (maison) « Inicio » @ 160,306
+bouton (dossier) « Mis archivos » @ 455,306
+bouton (micro) « Grabar mi voz » @ 160,443
+bouton (notes sur une pile) « Biblioteca de sonidos » @ 455,443
+bouton ★ « Mi biblioteca » @ 160,600
+bouton (insecte) « Informar de un error » @ 455,600
+bouton (? dans un rond) « Ayuda » @ 160,737
+bouton (roue dentée) « Ajustes » @ 455,737
+bouton (interrupteur) « Cambiar al modo Pro » @ 160,874
+bouton (dossier ouvert) « Mis proyectos » @ 455,874
+bouton (boussole) « Guía  · Pon un ritmo 14 % » ⌃ [état « plegado »] @ 308,1081
+icône ↶ « Deshacer » @ 77,1154
+image ↷ @ 195,1141
+bouton ▶ « la canción » @ 318,1154
+texte « 120 Tempo » @ 442,1154
+icône ⋮ « Más » @ 550,1154
+onglet (lignes et note) « Mi canción » @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 384,1341
+texte « ✎  Anotar » @ 482,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 174,1341

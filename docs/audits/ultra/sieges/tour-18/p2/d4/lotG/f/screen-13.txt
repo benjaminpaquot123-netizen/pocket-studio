@@ -1,0 +1,73 @@
+Écran 13 (1035x1243)
+icône (dossier ouvert) ✓ « House 已保存 » @ 408,42
+bouton « 简单 » @ 845,42
+icône ● @ 918,42
+bouton ▶ « 这个段落 » @ 990,42
+bouton « 122  速度 » @ 70,114
+icône « 前奏 2 开始 第 1/96 小节 » ▾ @ 247,114
+bouton « ? » @ 990,114
+bouton « ▶ 循环当前段落 » @ 333,192
+bouton « ↺ 全部恢复正常 » @ 584,192
+texte « 混音 » @ 51,192
+texte «  · House » @ 126,192
+bouton « ? » @ 189,192
+bouton « ? » @ 452,192
+texte « 轮到你了：把该听清的调大，把碍事的调小。点 ▶ 单独听一条音轨。 » @ 520,267
+bouton « 鼓 ▸ » [état « 已关闭 »] @ 84,346
+curseur [état « 正常 », à 80 %, poignée @ 84,440] @ 84,523
+texte « 正常 » @ 84,683
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 55,748
+bouton ▶ @ 109,736
+bouton « 显示它的声音 » › [coupé, état « 已关闭 »] @ 84,811
+texte « Acid 303 » @ 216,346
+curseur [état « 正常 », à 80 %, poignée @ 216,440] @ 216,523
+texte « 正常 » @ 216,683
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 190,748
+bouton ▶ @ 241,736
+texte « 贝斯 » @ 339,346
+curseur [état « 正常 », à 80 %, poignée @ 339,440] @ 339,523
+texte « 正常 » @ 339,683
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 313,748
+bouton ▶ @ 364,736
+texte « Stab » @ 462,346
+curseur [état « 正常 », à 80 %, poignée @ 462,440] @ 462,523
+texte « 正常 » @ 462,683
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 436,748
+bouton ▶ @ 487,736
+texte « Lead » @ 585,346
+curseur [état « 正常 », à 80 %, poignée @ 585,440] @ 585,523
+texte « 正常 » @ 585,683
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 559,748
+bouton ▶ @ 610,736
+texte « 叠加 » @ 708,346
+curseur [état « 正常 », à 80 %, poignée @ 708,440] @ 708,523
+texte « 正常 » @ 708,683
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 682,748
+bouton ▶ @ 733,736
+texte « 上升音效 » @ 831,346
+curseur [état « 正常 », à 80 %, poignée @ 831,440] @ 831,523
+texte « 正常 » @ 831,683
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 805,748
+bouton ▶ @ 856,736
+texte « 人声 » [coupé] @ 951,346
+curseur [coupé, état « 正常 », à 80 %, poignée @ 937,440] @ 937,523
+texte « 正常 » @ 952,683
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 928,748
+bouton ▶ [coupé] @ 963,736
+bouton › @ 993,600
+bouton « ↓ 下面还有 » @ 932,865
+bouton (boussole) « 向导  · 录一段旋律 24 % » ⌃ [état « 已收起 »] @ 517,955
+icône ↶ « 撤销 » @ 147,1027
+image ↷ @ 329,1015
+bouton ▶ « 歌曲 » @ 512,1027
+texte « 122 速度 » @ 700,1027
+icône ⋮ « 更多 » @ 889,1027
+onglet (lignes et note) « 我的歌曲 » @ 99,1123
+onglet (quatre carrés) « 节奏 » @ 309,1123
+onglet (touches de piano) « 键盘 » @ 518,1123
+onglet (curseurs) « 混音 » [sélectionné] @ 727,1123
+onglet (trois points reliés) « 分享 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  记一笔 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 反馈模式 » @ 385,1213

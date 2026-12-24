@@ -1,0 +1,90 @@
+Écran 30 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ■ « this part » @ 855,42
+bouton « 96  BPM » @ 65,114
+icône (flèches en boucle) « A looping bar 1/2 » [désactivé] @ 217,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton + «  Track » @ 537,183
+image ▾ @ 0,0
+image ● @ 0,0
+image (chronomètre) @ 0,0
+image (horloge et flèche) @ 0,0
+titre « STEPS: SHAKER » @ 169,301
+bouton « ? » @ 275,301
+bouton « All pads » @ 791,302
+texte « ◀ » [désactivé] @ 164,386
+texte « ▶ » @ 407,386
+texte « Bar » @ 59,387
+bouton « ? » @ 97,386
+bouton « 1 » [sélectionné] @ 245,386
+bouton « 2 » @ 326,386
+bouton « Follow » @ 510,386
+texte « Bar 1/2 » @ 90,454
+texte « Bar 2 · 12 cells → » @ 746,470
+texte « Shaker · 6 more dotted cells here » @ 230,483
+texte « 2 hits too many here (crossed out) » @ 450,536
+bouton « 1 1 » [état « hit, strength 100 % »] @ 90,603
+bouton « 2 » [état « hit, strength 100 %, crossed out: take it away »] @ 192,603
+bouton « 3 » [état « hit, strength 100 % »] @ 294,603
+bouton « 4 » [allumé, état « hit, strength 100 % »] @ 397,603
+bouton « 2 5 » [état « hit, strength 100 % »] @ 500,603
+bouton « 6 » [état « hit, strength 100 %, crossed out: take it away »] @ 603,603
+bouton « 7 » [état « hit, strength 100 % »] @ 706,603
+bouton « 8 » [état « hit, strength 100 % »] @ 809,603
+bouton « 3 9 » [état « empty, dotted: tap it »] @ 90,684
+bouton « 10 » [état « empty »] @ 192,684
+bouton « 11 » [état « empty, dotted: tap it »] @ 294,684
+bouton « 12 » [état « empty, dotted: tap it »] @ 397,684
+bouton « 4 13 » [état « empty, dotted: tap it »] @ 500,684
+bouton « 14 » [état « empty »] @ 603,684
+bouton « 15 » [état « empty, dotted: tap it »] @ 706,684
+bouton « 16 » [état « empty, dotted: tap it »] @ 809,684
+bouton « Hits » [sélectionné] @ 87,770
+bouton « Rolls » @ 189,770
+bouton « Pan » @ 290,770
+bouton « Pitch » @ 392,770
+bouton « Velocity » @ 515,770
+texte « all » @ 109,854
+texte « 1/2 » @ 184,854
+texte « 1/4 » @ 259,854
+texte « ⇠ » @ 388,854
+texte « ⇢ » @ 463,854
+texte « Clear » @ 541,854
+texte « Clear · Bar 1 » @ 657,854
+texte « Fill » @ 56,854
+texte « Shift » @ 328,854
+texte « Tap a cell to add a hit, slide your finger to paint several. Long press on a hit: strength and rolls (×2 to ×8). » @ 450,929
+texte « Length » @ 76,1004
+bouton « 1 bar » @ 167,1004
+bouton « 2 » [sélectionné] @ 261,1004
+bouton « 3 » @ 342,1004
+bouton « 4 » @ 423,1004
+texte « − » [coupé] @ 292,1060
+texte « + » [désactivé, coupé] @ 469,1060
+icône (liste) « Chapters » @ 759,1110
+texte « Hi-hats and percussion Chapter 4/16 · Step 2/6 · Pro » @ 366,1110
+icône ⌃ @ 843,1110
+icône « Your turn: on the “Shaker” pad, the continuous güira (“Fill all”, then clear the 4 cells without dots if you want the exact pattern: long-short-short on each beat). Read » ⌃ @ 450,1209
+icône (dossier ouvert) « Songs » @ 48,1293
+icône ↶ « Undo » @ 199,1293
+icône ↷ « Redo » [désactivé] @ 344,1293
+bouton ■ « the song » @ 489,1293
+texte « 96 Tempo » @ 640,1293
+icône (trois points reliés) « Share » @ 791,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

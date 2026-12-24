@@ -1,0 +1,15 @@
+Écran 61 (616x1371)
+icône (maison) «  Home » @ 87,54
+texte « I miei progetti » @ 377,54
+bouton (étincelles) «   Fammi un brano » @ 308,147
+bouton + «   Nuovo brano: stile, demo o vuoto » @ 308,243
+bouton (boîte, flèche vers le haut) « Importa un brano (.zip) » › @ 308,339
+bouton (dossier) « I miei file Ritrova e condividi: M4A, WAV, video, .zip » › @ 286,438
+bouton « ? » @ 576,438
+bouton « Brano di Sam proprio ora · 150 BPM · 224 batt. · 5:58 » @ 308,546
+icône ⋮ @ 562,546
+bouton « Notte in hotel APERTO 3 min fa · 150 BPM · 224 batt. · 5:58 » @ 308,691
+icône ⋮ @ 562,692
+icône (trois points reliés) « Condividi il mio brano » @ 192,723
+texte « ▸ Cestino (1) conservati 30 giorni » @ 181,826
+icône (poubelle et traits) « Svuota il cestino » @ 471,827

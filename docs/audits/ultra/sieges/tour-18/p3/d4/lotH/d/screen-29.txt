@@ -1,0 +1,65 @@
+Écran 29 (616x1371)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 179,42
+bouton « Einfach » @ 403,42
+icône ● @ 493,42
+bouton ■ « dieser Teil » @ 568,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A im Loop Takt 1/1 » [désactivé] @ 260,114
+bouton « ? » @ 571,114
+icône « Teil: A » ▾ @ 67,180
+bouton ● «  Meine Pads aufnehmen » [coupé] @ 205,239
+icône (chronomètre) «  2 » [coupé] @ 448,239
+icône (horloge et flèche) [coupé] @ 551,239
+titre « STEPS: HI-HAT » @ 164,333
+bouton « ? » @ 264,333
+bouton « Alle Pads » @ 501,334
+bouton « 1 » [état « leer »] @ 73,421
+bouton [état « leer »] @ 141,421
+bouton [état « Schlag, Stärke 100 % »] @ 208,420
+bouton [état « leer »] @ 275,420
+bouton « 2 » [état « leer »] @ 342,420
+bouton [état « leer »] @ 409,420
+bouton [état « Schlag, Stärke 100 % »] @ 476,420
+bouton [état « leer »] @ 543,420
+bouton « 3 » [état « leer »] @ 73,505
+bouton [état « leer »] @ 141,505
+bouton [état « Schlag, Stärke 100 % »] @ 208,504
+bouton [état « leer »] @ 275,504
+bouton « 4 » [état « leer »] @ 342,504
+bouton [état « leer »] @ 409,504
+bouton [état « Schlag, Stärke 100 % »] @ 476,504
+bouton [état « leer »] @ 543,504
+texte « alles » @ 138,592
+texte « 1/2 » @ 214,592
+texte « 1/4 » @ 289,592
+texte « ⇠ » @ 446,592
+texte « ⇢ » @ 521,592
+texte « Füllen » @ 70,592
+texte « Versatz » @ 372,592
+texte « Löschen » @ 98,664
+texte « Tippe auf ein Kästchen, um einen Schlag hinzuzufügen, wisch mit dem Finger, um mehrere zu malen. Lang auf einen Schlag drücken: Stärke und Rolls (×2 bis ×8). » @ 308,752
+texte « Länge » @ 72,841
+bouton « 1 Takt » [sélectionné] @ 166,841
+bouton « 2 » @ 265,841
+bouton « 3 » @ 346,841
+bouton « 4 » @ 427,841
+titre « PAD-SOUND » @ 149,958
+bouton « ? » @ 235,958
+texte « Hi-Hat (synthetisiert) » @ 308,1007
+bouton (notes sur une pile) «  Sound ändern » @ 308,1070
+bouton (curseurs) «  Pad-Einstellungen » [coupé] @ 308,1118
+icône ↶ « Rückgängig » @ 59,1155
+image ↷ @ 164,1145
+bouton ■ « der Song » @ 264,1155
+texte « 120 Tempo » @ 360,1155
+icône ⋮ « Mehr » @ 455,1155
+icône (boussole) « Guide 20 % » [état « eingeklappt »] @ 553,1155
+onglet (lignes et note) « Mein Song » @ 56,1251
+onglet (quatre carrés) « Rhythmus » [sélectionné] @ 181,1251
+onglet (touches de piano) « Tastatur » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Teilen » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Notieren » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback-Modus » @ 176,1341

@@ -1,0 +1,29 @@
+Écran 90 (588x1278)
+texte « Mach mir einen Track » @ 215,36
+icône ✕ @ 546,54
+texte « Schritt 12 von 12 · Acid Techno » @ 207,78
+texte « Dieser Song wird im Modus Pro sein. » @ 204,132
+bouton « Ändern » @ 477,132
+texte « 1 » [coupé] @ 105,200
+texte « 2 » [coupé] @ 231,200
+texte « 3 » [coupé] @ 357,200
+texte « 4 » [coupé] @ 483,200
+texte « Becken » @ 256,240
+texte « Becken » @ 500,240
+texte « 1 » @ 105,333
+texte « 2 » @ 231,333
+texte « 3 » @ 357,333
+texte « 4 » @ 483,333
+texte « Vorschau: Du kannst diese Felder später im Raster ändern. » @ 294,397
+texte « Stimmung: Dunkel / episch. Die Tastatur spielt nur Töne, die zusammenpassen. » @ 294,506
+texte « Acid-Linie » @ 71,649
+texte « Acid 303 · Schrill · 1 Takt · deine Linie » @ 323,649
+texte « Bass » @ 214,753
+texte « nicht genutzt » @ 466,753
+texte « Stabs » @ 214,811
+texte « nicht genutzt » @ 466,811
+texte « Lead » @ 214,869
+texte « nicht genutzt » @ 466,869
+texte « „Song erstellen“ erstellt ihn: Jeder Sound liegt auf seinem Pad und der Beat steht im Raster. Eine kurze Tour zeigt dir dann, wie du den ganzen Song abspielst und jeden Teil anhörst. » @ 294,1036
+bouton « Zurück » @ 151,1190
+bouton « Song erstellen » @ 436,1207

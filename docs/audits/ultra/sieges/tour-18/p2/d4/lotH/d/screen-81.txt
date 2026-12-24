@@ -1,0 +1,50 @@
+Écran 81 (900x1509)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 324,42
+bouton « Eenvoudig » @ 693,42
+icône ● @ 783,42
+bouton ▶ « dit deel » @ 855,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A in een lus maat 1/1 » ▾ @ 286,114
+bouton (flèches en boucle) « Lus » [allumé, état « aan »] @ 759,114
+bouton « ? » @ 855,114
+bouton ← « Meer  · Instellingen » @ 450,180
+bouton « Kleurenblindvriendelijk » [sélectionné] @ 186,255
+texte « Grootte van de interface » @ 163,318
+bouton « 85% » @ 90,381
+bouton « 100% » [sélectionné] @ 202,381
+bouton « 115% » @ 316,381
+bouton « 130% » @ 429,381
+texte « Nootnamen » @ 99,444
+bouton « Do Re Mi » [sélectionné] @ 111,507
+bouton « C D E » @ 241,507
+titre « AANRAKING » @ 128,627
+texte « Trillingen » @ 94,680
+bouton [allumé] @ 819,693
+texte « Een lichte trilling op de pads en bij lang drukken. » @ 263,711
+texte « De maat voelen in Live » @ 170,764
+bouton [allumé] @ 819,777
+texte « Een kleine trilling op elke tel terwijl de Live-pagina speelt. » @ 305,795
+texte « Scherm aan tijdens het afspelen » @ 224,848
+bouton [allumé] @ 819,861
+texte « Het scherm gaat niet uit zolang de muziek speelt. » @ 267,879
+titre « GELUID » @ 103,981
+texte « Hartslag bij het openen » @ 174,1034
+bouton [allumé] @ 819,1047
+texte « Twee hartslagen als trilling als de app opent. Niets als de telefoon op stil staat. » @ 399,1065
+texte « Volume metronoom: 50% » @ 167,1110
+curseur [coupé, état « 50% », à 50 %, poignée @ 450,1168] @ 450,1168
+bouton (boussole) « Gids  · Voeg een bas toe 35 % » ⌃ [état « ingeklapt »] @ 450,1221
+icône ↶ « Ongedaan » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « het nummer » @ 446,1293
+texte « 120 Tempo » @ 620,1293
+icône ⋮ « Meer » @ 781,1293
+onglet (lignes et note) « Mijn nummer » @ 85,1389
+onglet (quatre carrés) « Ritme » @ 268,1389
+onglet (touches de piano) « Klavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Delen » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noteren » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedbackmodus » @ 318,1479

@@ -1,0 +1,88 @@
+Écran 72 (1920x1200)
+icône (dossier ouvert) ✓ « İlk ritmim » @ 651,42
+bouton « Pro » @ 1331,42
+bouton « A » ▾ @ 1409,42
+icône ↶ @ 1485,42
+icône ↷ [désactivé] @ 1557,42
+icône ● @ 1629,42
+bouton ▶ « bu bölüm » @ 1710,42
+bouton ▶ « şarkı » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 83,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Yapı » @ 60,216
+onglet (touches de piano) « Sesler » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,408
+onglet (neuf points) « Live » @ 60,504
+onglet ⋮ « Diğer » @ 60,600
+onglet « Davul 16 pad » @ 200,201
+onglet « Acid 303 Asit döngü » @ 372,201
+onglet « Vokal Mikrofon » @ 558,201
+onglet « Remix Ayrıştır » @ 723,201
+bouton « Kare lead Yumuşak kare » @ 916,201
+bouton « Bas Yuvarlak » ⋮ @ 1131,201
+icône ♪ « Ses » @ 1292,202
+bouton « Efektler » @ 1447,202
+bouton + «  Kanal » @ 1638,202
+bouton (dé) « Rastgele » @ 585,277
+bouton ★ « Bu sesi sakla » @ 1455,277
+titre « SES AYARLARI » @ 273,394
+texte « Dalga formu » @ 238,444
+bouton (dents de scie) « Testere » [sélectionné] @ 246,513
+bouton (créneaux) « Kare » @ 415,513
+bouton (zigzag) « Üçgen » @ 577,513
+dessin @ 436,581
+texte « Cutoff » @ 197,581
+texte « 265 Hz » @ 666,582
+dessin @ 1020,581
+texte « Rezonans » @ 805,581
+texte « %35 » @ 1268,582
+dessin @ 1604,581
+texte « Filtre zarfı » @ 1391,581
+texte « %50 » @ 1852,582
+curseur [état « 265 Hz », à 38 %, poignée @ 370,650] @ 436,650
+curseur [état « %35 », à 35 %, poignée @ 937,650] @ 1020,650
+curseur [état « %50 », à 50 %, poignée @ 1604,650] @ 1604,650
+dessin @ 436,718
+texte « Atak » @ 185,718
+texte « 1 ms » @ 683,719
+dessin @ 1020,718
+texte « Release » @ 792,718
+texte « 5 ms » @ 1267,719
+dessin @ 1604,718
+texte « Kalınlık (detune) » @ 1431,718
+texte « %30 » @ 1852,719
+curseur [état « 1 ms », à 0 %, poignée @ 162,787] @ 436,787
+curseur [état « 5 ms », à 20 %, poignée @ 855,787] @ 1020,787
+curseur [état « %30 », à 30 %, poignée @ 1494,787] @ 1604,787
+dessin @ 436,855
+texte « Sub bas » @ 210,855
+texte « %60 » @ 684,856
+dessin @ 1020,855
+texte « Unison (supersaw) » @ 866,856
+bouton « ? » @ 1014,855
+texte « 1 ses » @ 1263,858
+dessin @ 1604,855
+texte « Unison yayılımı » @ 1425,855
+texte « %30 » @ 1852,856
+image (touches de piano) @ 142,936
+dessin @ 1020,897
+texte «   Klavye » @ 225,936
+icône − @ 1610,936
+icône + @ 1788,936
+texte « Oktav 3 » @ 1699,936
+icône ⌄ @ 1860,936
+bouton « Do 1 » @ 250,1044
+bouton « Re 2 » @ 469,1044
+bouton « Mi♭ 3 » @ 689,1044
+bouton « Fa 4 » @ 909,1044
+bouton « Sol 5 » @ 1129,1044
+bouton « La♭ 6 » @ 1349,1044
+bouton « Si♭ 7 » @ 1569,1044
+bouton « Do 8 » @ 1789,1044
+texte « Ses favorilerine eklendi: “Yumuşak kare”. » @ 314,1029
+texte « Anladım » @ 1816,1086
+texte « ●  REC » @ 1692,1170
+texte « ✎  Not al » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Geri bildirim modu » @ 828,1170

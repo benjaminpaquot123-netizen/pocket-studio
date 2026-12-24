@@ -1,0 +1,8 @@
+padlive
+dialogue:padlive_pack_fete
+dialogue:tempo_sheet
+dialogue:padlive_settings
+dialogue:« Golpe, bucle, mantener »
+dialogue:« Ataque y final »
+dialogue:padlive_pick
+launch

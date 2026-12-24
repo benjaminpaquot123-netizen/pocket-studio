@@ -1,0 +1,36 @@
+Écran 6 (1200x540)
+image ▾ @ 0,0
+texte « Energy » @ 55,105
+texte « Intro » @ 116,114
+texte « 16 » @ 116,138
+texte «  Intro » @ 46,106
+texte «  Build-up » @ 64,106
+texte «  Drop » @ 46,106
+texte «  Break » @ 50,106
+texte «  Drop 2 » @ 55,106
+texte «  End » @ 41,106
+texte « Each number: the part's length in bars. » @ 197,106
+texte « Build-up » @ 262,114
+texte « 8 » @ 262,138
+texte « Drop » @ 408,114
+texte « 16 » @ 408,138
+texte « Break » @ 601,114
+texte « 16 » @ 601,138
+texte « Build-up » @ 747,114
+texte « 8 » @ 747,138
+texte « Drop 2 » @ 893,114
+texte « 16 » @ 893,138
+texte « End » @ 116,183
+texte « 16 » @ 116,207
+image (rond coché) @ 36,63
+texte « Listen to the Intro: the drums alone, no bass or piano. On the map, the Break is the song's pause. » @ 610,66
+texte « ▾ Why? » @ 600,117
+texte « The DJ lines up the mix on a clean kick and hi-hats. » @ 276,150
+bouton ▶ «  Listen to the example » @ 600,348
+icône ← «  Previous » @ 101,432
+icône (liste) « Chapters » @ 622,432
+icône « Next  » → @ 1120,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

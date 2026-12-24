@@ -1,0 +1,15 @@
+Écran 107 (1200x540)
+dessin @ 600,36
+bouton (barres de son) « Fill am Ende » [coupé] @ 369,95
+bouton ❚❚ « Break danach · 4 Takte » [coupé] @ 831,95
+bouton ❚❚ « Break danach · 8 Takte » @ 369,176
+bouton (courbe qui monte) « Build-up davor · 4 Takte » [désactivé] @ 831,176
+bouton (courbe qui monte) « Build-up davor · 8 Takte » [désactivé] @ 369,275
+bouton (haut-parleur et ondes) « Fade-in » @ 831,275
+bouton (haut-parleur et une onde) « Fade-out » @ 369,374
+bouton (drapeau) « Ende hinzufügen » @ 831,374
+texte « Energie: 4 » @ 195,446
+bouton « 1 · Pads » [coupé] @ 207,508
+bouton « 2 · + Bass » [coupé] @ 355,508
+bouton « 3 · + Drums » [coupé] @ 522,508
+bouton « 4 · Vollgas » [coupé, sélectionné] @ 694,508

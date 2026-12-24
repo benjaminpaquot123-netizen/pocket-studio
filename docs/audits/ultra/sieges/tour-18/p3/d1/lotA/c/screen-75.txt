@@ -1,0 +1,17 @@
+Écran 75 (588x1278)
+dessin @ 294,36
+texte « Vidéo pour les réseaux » @ 258,139
+icône ✕ @ 522,139
+image (image) @ 114,373
+texte « 30 secondes autour de « Refrain » » @ 388,308
+texte « En vertical (9:16) pour les stories, TikTok ou Reels : la forme d'onde, le nom des parties, ton titre. » @ 388,569
+texte « Une copie va dans Films › BenStudio. » @ 388,798
+texte « Quelle partie ? » @ 163,896
+bouton « 1. Intro » @ 118,978
+bouton « 2. Intro » @ 308,978
+bouton « 3. Couplet » [coupé] @ 484,978
+bouton « 15 s » @ 90,1068
+bouton « 30 s » [sélectionné] @ 226,1068
+bouton « 60 s » @ 367,1068
+bouton (clap de cinéma) «   Créer la vidéo » @ 294,1165
+texte « Moins d'une minute, en général. » [coupé] @ 294,1252

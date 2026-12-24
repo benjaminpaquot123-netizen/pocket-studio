@@ -1,0 +1,38 @@
+Écran 56 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 290,55
+bouton « Simple » @ 634,55
+icône ● @ 747,55
+bouton ■ « this part » @ 841,55
+bouton « 120  Tempo » @ 107,148
+icône (flèches en boucle) « A looping bar 1/1 » ▾ @ 344,148
+bouton (flèches en boucle) « Loop » [allumé, état « on »] @ 707,148
+bouton « ? » @ 841,148
+icône ← « Back  · More » @ 450,257
+bouton (maison) « Home » @ 161,385
+bouton (dossier) « My files » @ 449,385
+bouton (micro) « Record my voice » @ 738,385
+bouton (notes sur une pile) « Sound library » @ 161,537
+bouton ★ « My library » @ 449,537
+bouton (insecte) « Report a bug » @ 738,537
+bouton (? dans un rond) « Help » @ 161,689
+bouton (roue dentée) « Settings » @ 449,689
+bouton (interrupteur) « Switch to Pro mode » @ 738,689
+bouton (dossier ouvert) « My projects » @ 161,841
+bouton (disque) « Remix » @ 449,841
+bouton (neuf points) « Live: play live » @ 738,841
+bouton (liste cochée) « Test checklist » @ 161,993
+bouton (boussole) « Guide  · Add a bass 35 % » ⌃ [état « folded »] @ 450,1134
+icône ↶ « Undo » @ 116,1228
+image ↷ @ 279,1215
+bouton ▶ « the song » @ 442,1228
+texte « 120 Tempo » @ 612,1228
+icône ⋮ « More » @ 783,1228
+onglet (lignes et note) « My song » @ 84,1353
+onglet (quatre carrés) « Rhythm » @ 267,1353
+onglet (touches de piano) « Keyboard » @ 450,1353
+onglet (curseurs) « Mix » @ 633,1353
+onglet (trois points reliés) « Share » @ 816,1353
+texte « ●  REC » @ 602,1470
+texte « ✎  Note » @ 727,1470
+texte « ⋯ » @ 837,1470
+texte « Feedback mode » @ 278,1470

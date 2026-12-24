@@ -1,0 +1,6 @@
+Écran 43 (1035x1243)
+texte « Rename the track » @ 457,490
+champ « Name 6/24 » contenu « Bass 2 » @ 517,603
+icône ✕ @ 691,594
+texte « Cancel » @ 574,741
+texte « OK » @ 683,741

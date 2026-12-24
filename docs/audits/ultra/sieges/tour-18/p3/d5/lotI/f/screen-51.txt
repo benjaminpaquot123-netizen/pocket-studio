@@ -1,0 +1,35 @@
+Écran 51 (588x1278)
+dessin @ 294,36
+texte « الجزء 1 · A · مقدمة » @ 441,100
+texte « إغلاق » @ 67,118
+texte « 4 مازورات » @ 521,145
+bouton (étincelles) « تنويع » @ 432,220
+bouton (crayon) « كل جزء » [désactivé] @ 156,220
+bouton (barres de son) « حشوة في النهاية » @ 432,319
+bouton ❚❚ « فاصل بعده · 4 مازورات » @ 156,319
+bouton ❚❚ « فاصل بعده · 8 مازورات » @ 432,418
+bouton (courbe qui monte) « تصاعد قبله · 4 مازورات » [désactivé] @ 156,418
+bouton (courbe qui monte) « تصاعد قبله · 8 مازورات » [désactivé] @ 432,517
+bouton (haut-parleur et ondes) « ظهور تدريجي » @ 156,517
+bouton (haut-parleur et une onde) « اختفاء تدريجي » @ 432,616
+bouton (drapeau) « إضافة نهاية » @ 156,616
+texte « الطاقة: 3 » @ 526,691
+bouton « 1 · بادات » @ 504,760
+bouton « 2 · + باص » @ 367,760
+bouton « 3 · + طبول » [sélectionné] @ 219,760
+bouton « 4 · كل شيء » @ 490,841
+texte « الطول » @ 539,910
+champ « مازورات » contenu « 4 » @ 223,992
+icône ✕ @ 177,999
+icône − @ 528,992
+icône + @ 447,992
+texte « ×2 » @ 358,992
+texte « حسنًا » [désactivé] @ 88,992
+texte « جزء » @ 548,1074
+icône (crayon) « إعادة تسمية » @ 480,1143
+icône ↑ « تحريك للأعلى » [désactivé] @ 301,1143
+icône ↓ « تحريك للأسفل » @ 115,1143
+icône (deux feuilles) « نسخ » @ 511,1215
+icône + « إدراج بعده » @ 375,1215
+icône (poubelle) « حذف » @ 237,1215
+bouton « ما يُعزف » (curseurs) › [coupé] @ 294,1272

@@ -1,0 +1,696 @@
+#0 SIEGE lang=fr device=phone font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.1 simule_s=2.4 jvm_s=18.8 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 08e5bd9dc0 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 294
+#1 DOIGT launch_continue « Continuer »
+#2 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 418d95b59d | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 73 114
+#2 DOIGT top_tempo « Tempo : 120 BPM »
+#3 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 5cd6c1b681 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT OVERLAP « Tempo » over the touchable « Fermer le panneau » (73 x 28 dp)
+#3 LAYOUT OVERLAP « ? » over the touchable « Fermer le panneau » (7 x 15 dp)
+#3 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (48 x 20 dp)
+#3 LAYOUT OVERLAP « 120 » over the touchable « Fermer le panneau » (86 x 53 dp)
+#3 LAYOUT OVERLAP «  BPM » over the touchable « Fermer le panneau » (39 x 24 dp)
+#3 LAYOUT OVERLAP « Entre 40 et 300 » over the touchable « Fermer le panneau » (104 x 20 dp)
+#3 LAYOUT OVERLAP « 70 » over the touchable « Fermer le panneau » (21 x 19 dp)
+#3 LAYOUT OVERLAP « 90 » over the touchable « Fermer le panneau » (21 x 19 dp)
+#3 LAYOUT OVERLAP « 120 » over the touchable « Fermer le panneau » (32 x 19 dp)
+#3 LAYOUT OVERLAP « 140 » over the touchable « Fermer le panneau » (32 x 19 dp)
+#3 LAYOUT OVERLAP « 174 » over the touchable « Fermer le panneau » (32 x 19 dp)
+#3 LAYOUT OVERLAP « ½ » over the touchable « Fermer le panneau » (14 x 24 dp)
+#3 LAYOUT OVERLAP « ×2 » over the touchable « Fermer le panneau » (21 x 24 dp)
+#3 LAYOUT OVERLAP « 1 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 2 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 3 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 4 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 5 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 6 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 7 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 8 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 9 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 0 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#3 LAYOUT OVERLAP « OK » over the touchable « Fermer le panneau » (33 x 27 dp)
+#3 LAYOUT OVERLAP « Taper en rythme » over the touchable « Fermer le panneau » (128 x 24 dp)
+#3 LAYOUT OVERLAP « Touche ici à chaque temps : le tempo suit. » over the touchable « Fermer le panneau » (254 x 18 dp)
+#3 > touche 111 852
+#3 DOIGT tempo_key_1 « 1 »
+#4 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 8aa793c97e | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT OVERLAP « 1 » over the touchable « Fermer le panneau » (29 x 53 dp)
+#4 > touche 294 1113
+#4 DOIGT tempo_key_0 « 0 »
+#5 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 5334fdf54b | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT OVERLAP « 10 » over the touchable « Fermer le panneau » (57 x 53 dp)
+#5 > touche 294 1113
+#5 DOIGT tempo_key_0 « 0 »
+#6 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE aa7428efd3 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT OVERLAP « 100 » over the touchable « Fermer le panneau » (86 x 53 dp)
+#6 > touche 477 1113
+#6 DOIGT tempo_key_ok « OK »
+#7 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 374bcf8400 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 364 324
+#7 DOIGT pad_2 « Caisse »
+#8 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE b4f8fb432a | project=projet-1 no tuto
+#8 SON Son : le pad « Caisse » sonne.
+#8 LAYOUT CONTRAST « Caisse » 3.86:1 (needs 4.5:1, 14 sp)
+#8 > touche 450 882
+#8 DOIGT all_pads « Tous les pads »
+#9 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 26dd5d8df1 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 > glisse 340 820 340 350
+#9 DOIGT rien
+#10 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE efacd030dd | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CUT « Charley ouvert » ellipsized (« … »)
+#10 LAYOUT CUT « Tom médium » ellipsized (« … »)
+#10 LAYOUT TARGET « Kick, Pas 1 coup, force 100 % » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick, Pas 2 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick, Pas 3 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick, Pas 4 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick, Pas 5 coup, force 100 % » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick, Pas 6 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick, Pas 7 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick, Pas 8 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick, Pas 9 coup, force 100 % » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick, Pas 10 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick, Pas 11 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick, Pas 12 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick, Pas 13 coup, force 100 % » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick, Pas 14 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick, Pas 15 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick, Pas 16 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick 2, Pas 1 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick 2, Pas 2 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick 2, Pas 3 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick 2, Pas 4 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick 2, Pas 5 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick 2, Pas 6 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick 2, Pas 7 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick 2, Pas 8 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick 2, Pas 9 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick 2, Pas 10 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick 2, Pas 11 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick 2, Pas 12 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick 2, Pas 13 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick 2, Pas 14 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick 2, Pas 15 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Kick 2, Pas 16 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse, Pas 1 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse, Pas 2 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse, Pas 3 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse, Pas 4 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse, Pas 5 coup, force 100 % » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse, Pas 6 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse, Pas 7 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse, Pas 8 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse, Pas 9 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse, Pas 10 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse, Pas 11 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse, Pas 12 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse, Pas 13 coup, force 100 % » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse, Pas 14 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse, Pas 15 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse, Pas 16 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse 2, Pas 1 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse 2, Pas 2 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse 2, Pas 3 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse 2, Pas 4 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse 2, Pas 5 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse 2, Pas 6 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse 2, Pas 7 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse 2, Pas 8 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse 2, Pas 9 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse 2, Pas 10 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse 2, Pas 11 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse 2, Pas 12 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse 2, Pas 13 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse 2, Pas 14 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse 2, Pas 15 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Caisse 2, Pas 16 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Clap, Pas 1 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Clap, Pas 2 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Clap, Pas 3 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Clap, Pas 4 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Clap, Pas 5 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Clap, Pas 6 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Clap, Pas 7 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Clap, Pas 8 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Clap, Pas 9 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Clap, Pas 10 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Clap, Pas 11 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Clap, Pas 12 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Clap, Pas 13 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Clap, Pas 14 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Clap, Pas 15 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Clap, Pas 16 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley, Pas 1 coup, force 100 % » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley, Pas 2 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley, Pas 3 coup, force 100 % » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley, Pas 4 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley, Pas 5 coup, force 100 % » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley, Pas 6 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley, Pas 7 coup, force 100 % » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley, Pas 8 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley, Pas 9 coup, force 100 % » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley, Pas 10 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley, Pas 11 coup, force 100 % » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley, Pas 12 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley, Pas 13 coup, force 100 % » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley, Pas 14 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley, Pas 15 coup, force 100 % » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley, Pas 16 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley ouvert, Pas 1 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley ouvert, Pas 2 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley ouvert, Pas 3 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley ouvert, Pas 4 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley ouvert, Pas 5 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley ouvert, Pas 6 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley ouvert, Pas 7 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley ouvert, Pas 8 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley ouvert, Pas 9 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley ouvert, Pas 10 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley ouvert, Pas 11 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley ouvert, Pas 12 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley ouvert, Pas 13 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley ouvert, Pas 14 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley ouvert, Pas 15 coup, force 100 % » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Charley ouvert, Pas 16 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom grave, Pas 1 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom grave, Pas 2 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom grave, Pas 3 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom grave, Pas 4 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom grave, Pas 5 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom grave, Pas 6 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom grave, Pas 7 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom grave, Pas 8 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom grave, Pas 9 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom grave, Pas 10 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom grave, Pas 11 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom grave, Pas 12 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom grave, Pas 13 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom grave, Pas 14 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom grave, Pas 15 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom grave, Pas 16 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom médium, Pas 1 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom médium, Pas 2 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom médium, Pas 3 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom médium, Pas 4 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom médium, Pas 5 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom médium, Pas 6 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom médium, Pas 7 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom médium, Pas 8 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom médium, Pas 9 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom médium, Pas 10 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom médium, Pas 11 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom médium, Pas 12 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom médium, Pas 13 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom médium, Pas 14 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom médium, Pas 15 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom médium, Pas 16 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom aigu, Pas 1 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom aigu, Pas 2 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom aigu, Pas 3 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom aigu, Pas 4 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom aigu, Pas 5 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom aigu, Pas 6 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom aigu, Pas 7 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom aigu, Pas 8 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom aigu, Pas 9 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom aigu, Pas 10 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom aigu, Pas 11 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom aigu, Pas 12 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom aigu, Pas 13 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom aigu, Pas 14 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom aigu, Pas 15 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Tom aigu, Pas 16 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Rim, Pas 1 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Rim, Pas 2 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Rim, Pas 3 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Rim, Pas 4 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Rim, Pas 5 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Rim, Pas 6 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Rim, Pas 7 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Rim, Pas 8 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Rim, Pas 9 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Rim, Pas 10 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Rim, Pas 11 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Rim, Pas 12 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Rim, Pas 13 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Rim, Pas 14 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Rim, Pas 15 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Rim, Pas 16 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cowbell, Pas 1 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cowbell, Pas 2 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cowbell, Pas 3 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cowbell, Pas 4 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cowbell, Pas 5 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cowbell, Pas 6 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cowbell, Pas 7 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cowbell, Pas 8 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cowbell, Pas 9 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cowbell, Pas 10 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cowbell, Pas 11 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cowbell, Pas 12 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cowbell, Pas 13 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cowbell, Pas 14 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cowbell, Pas 15 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cowbell, Pas 16 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cymbale, Pas 1 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cymbale, Pas 2 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cymbale, Pas 3 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cymbale, Pas 4 vide » 14 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cymbale, Pas 5 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cymbale, Pas 6 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cymbale, Pas 7 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cymbale, Pas 8 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cymbale, Pas 9 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cymbale, Pas 10 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cymbale, Pas 11 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cymbale, Pas 12 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cymbale, Pas 13 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cymbale, Pas 14 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cymbale, Pas 15 vide » 15 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Cymbale, Pas 16 vide » 15 x 22 dp (touch 48 x 48)
+#10 > touche 510 704
+#10 DOIGT cell_6_14 « Charley ouvert, Pas 15 »
+#11 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 9a2b76dd90 | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT TARGET « Charley ouvert, Pas 15 vide » 15 x 22 dp (touch 48 x 48)
+#11 > touche 450 424
+#11 DOIGT all_pads « Tous les pads »
+#12 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE a03385d926 | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CONTRAST « Tous les pads » 4.14:1 (needs 4.5:1, 14 sp)
+#12 LAYOUT CONTRAST « ⇠ » 4.29:1 (needs 4.5:1, 14 sp)
+#12 LAYOUT CONTRAST « ⇢ » 4.44:1 (needs 4.5:1, 14 sp)
+#12 > glisse 300 350 300 850
+#12 DOIGT record_start «  Enregistrer mes pads »
+#13 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 44ae9b3f89 | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 > appui-long 504 594
+#13 DOIGT pad_15 « Zap »
+#13 DIALOGUE 1.0 s
+#14 ROUTE dialogue:library | MODE pro | EMPREINTE bc3e162241 | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 > glisse 294 1000 294 300
+#14 DOIGT help_Pack de sons « Qu'est-ce que « Pack de sons » ? »
+#14 AIDE help_Pack
+#14 DIALOGUE 0.6 s
+#15 ROUTE dialogue:library | MODE pro | EMPREINTE eb927cd1ac | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT CONTRAST « ? » 4.29:1 (needs 4.5:1, 12 sp)
+#15 > touche 546 48
+#15 DOIGT library_close
+#15 DIALOGUE 0.3 s
+#16 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE acede01bd6 | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 > glisse 40 900 40 270
+#16 DOIGT rien
+#17 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 092060ffd6 | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 LAYOUT CONTRAST « PAS : ZAP » 1.21:1 (needs 4.5:1, 12 sp)
+#17 LAYOUT CONTRAST « ? » 1.34:1 (needs 4.5:1, 12 sp)
+#17 LAYOUT CONTRAST « Tous les pads » 1.28:1 (needs 4.5:1, 14 sp)
+#17 > glisse 40 920 40 270
+#17 DOIGT rien
+#18 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE f0ef06403f | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT CONTRAST « − » 3.20:1 (needs 4.5:1, 14 sp)
+#18 > touche 165 688
+#18 DOIGT pad_effects « Effets du pad »
+#19 ROUTE dialogue:effects_box_31 | MODE pro | EMPREINTE e45d9009e0 | project=projet-1 no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT CONTRAST « Effets en place : 0 sur 8 » 3.63:1 (needs 4.5:1, 14 sp)
+#19 LAYOUT CONTRAST « Ambiances toutes prêtes » 3.63:1 (needs 4.5:1, 14 sp)
+#19 LAYOUT CONTRAST « ? » 3.84:1 (needs 4.5:1, 12 sp)
+#19 LAYOUT CONTRAST « Fermer » 3.63:1 (needs 4.5:1, 14 sp)
+#19 > touche 302 622
+#19 DOIGT fx_preset_small_room « Petite pièce »
+#20 ROUTE dialogue:effects_box_31 | MODE pro | EMPREINTE 062590c29e | project=projet-1 no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT CONTRAST « « Petite pièce » règle aussi : » 3.63:1 (needs 4.5:1, 14 sp)
+#20 LAYOUT CONTRAST « 25 % » 3.63:1 (needs 4.5:1, 14 sp)
+#20 > touche 482 1206
+#20 DOIGT fx_close « Fermer »
+#21 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE ea9ce7177d | project=projet-1 no tuto
+#21 SON Son : rien ne joue.
+#21 > glisse 40 920 40 300
+#21 DOIGT rien
+#22 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 7fb70bbd38 | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 LAYOUT CONTRAST « Centre » 4.40:1 (needs 4.5:1, 14 sp)
+#22 > touche 165 444
+#22 DOIGT import_sample «  Importer »
+#23 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE cebdc40576 | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 423 444
+#23 DOIGT record_sample «  Micro »
+#24 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE c944a5fa35 | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 > attends 2
+#25 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 734262150f | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 294 567
+#25 DOIGT record_stop «  Arrêter »
+#26 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE b593aeeece | project=projet-1 no tuto
+#26 SON Son : le pad « Micro 05:13:03 » sonne.
+#26 LAYOUT CONTRAST « Place du pad » 1.92:1 (needs 4.5:1, 14 sp)
+#26 LAYOUT CONTRAST « Centre » 1.55:1 (needs 4.5:1, 14 sp)
+#26 LAYOUT CONTRAST « 4 mes. » 2.73:1 (needs 4.5:1, 14 sp)
+#26 > touche 240 584
+#26 DOIGT edit_sample « Régler le son : début, fin, hauteur… »
+#27 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE ec513c5f4c | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 LAYOUT CONTRAST « Place du pad » 1.93:1 (needs 4.5:1, 14 sp)
+#27 LAYOUT CONTRAST « Centre » 1.54:1 (needs 4.5:1, 14 sp)
+#27 > touche 110 905
+#27 DOIGT dans:pad_sound « Début »
+#28 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE a4f31e83ee | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 > glisse 20 840 20 440
+#28 DOIGT rien
+#29 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 15a67a25f1 | project=projet-1 no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT CONTRAST « 16 » 3.75:1 (needs 4.5:1, 14 sp)
+#29 > touche 195 643
+#29 DOIGT dans:pad_sound « Fin »
+#30 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 328af68820 | project=projet-1 no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « 16 » 4.35:1 (needs 4.5:1, 14 sp)
+#30 > touche 147 1062
+#30 DOIGT thumb_undo « Annuler la dernière action »
+#31 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE b583e7f050 | project=projet-1 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 237 1062
+#31 DOIGT thumb_redo « Rétablir »
+#32 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 328af68820 | project=projet-1 no tuto
+#32 SON Son : rien ne joue.
+#32 > glisse 20 920 20 320
+#32 DOIGT rien
+#33 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 760c838b7c | project=projet-1 no tuto
+#33 SON Son : rien ne joue.
+#33 > glisse 20 280 20 940
+#33 DOIGT rien
+#34 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE ab0cca993c | project=projet-1 no tuto
+#34 SON Son : rien ne joue.
+#34 > glisse 20 300 20 860
+#34 DOIGT rien
+#35 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 2b2b9707ce | project=projet-1 no tuto
+#35 SON Son : rien ne joue.
+#35 > glisse 20 300 20 520
+#35 DOIGT rien
+#36 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 7ff81f6f3d | project=projet-1 no tuto
+#36 SON Son : rien ne joue.
+#36 LAYOUT CONTRAST « Micro 05:13:03 » 2.86:1 (needs 4.5:1, 14 sp)
+#36 > touche 294 424
+#36 DOIGT pad_settings «  Réglages du pad »
+#37 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE d6df83332a | project=projet-1 no tuto
+#37 SON Son : rien ne joue.
+#37 LAYOUT OVERLAP « Pad 16 · Micro 05:13:03 » over the touchable « Fermer le panneau » (244 x 28 dp)
+#37 LAYOUT OVERLAP « Écouter seul » over the touchable « Fermer le panneau » (88 x 20 dp)
+#37 LAYOUT OVERLAP « Son » over the touchable « Fermer le panneau » (27 x 20 dp)
+#37 LAYOUT OVERLAP « Son d'origine » over the touchable « Fermer le panneau » (92 x 20 dp)
+#37 LAYOUT OVERLAP « Rim » over the touchable « Fermer le panneau » (26 x 20 dp)
+#37 LAYOUT OVERLAP « Cowbell » over the touchable « Fermer le panneau » (56 x 20 dp)
+#37 LAYOUT OVERLAP « Conga » over the touchable « Fermer le panneau » (44 x 20 dp)
+#37 LAYOUT OVERLAP « Shaker » over the touchable « Fermer le panneau » (48 x 20 dp)
+#37 LAYOUT OVERLAP « Tom grave » over the touchable « Fermer le panneau » (71 x 20 dp)
+#37 LAYOUT OVERLAP « Tom médium » over the touchable « Fermer le panneau » (88 x 20 dp)
+#37 LAYOUT OVERLAP « Tom aigu » over the touchable « Fermer le panneau » (63 x 20 dp)
+#37 LAYOUT OVERLAP « Zap » over the touchable « Fermer le panneau » (26 x 20 dp)
+#37 LAYOUT OVERLAP « Percu 1 · Dubstep » over the touchable « Fermer le panneau » (118 x 20 dp)
+#37 LAYOUT OVERLAP « Percu 1 · Hard techno » over the touchable « Fermer le panneau » (93 x 40 dp)
+#37 LAYOUT OVERLAP « Percu 1 · Minimal » over the touchable « Fermer le panneau » (115 x 20 dp)
+#37 LAYOUT OVERLAP « Percu 1 · Riddim » over the touchable « Fermer le panneau » (108 x 20 dp)
+#37 LAYOUT OVERLAP « Tous les sons… » over the touchable « Fermer le panneau » (59 x 40 dp)
+#37 LAYOUT OVERLAP « Volume du pad » over the touchable « Fermer le panneau » (99 x 20 dp)
+#37 LAYOUT OVERLAP « 80 % » over the touchable « Fermer le panneau » (37 x 17 dp)
+#37 LAYOUT OVERLAP « Place du pad » over the touchable « Fermer le panneau » (86 x 20 dp)
+#37 LAYOUT OVERLAP « Centre » over the touchable « Fermer le panneau » (45 x 17 dp)
+#37 LAYOUT OVERLAP « Couper ce pad » over the touchable « Fermer le panneau » (99 x 18 dp)
+#37 > glisse 20 1150 20 350
+#37 DOIGT rien
+#38 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE f3ed2509f9 | project=projet-1 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT OVERLAP « Couper ce pad » over the touchable « Fermer le panneau » (99 x 20 dp)
+#38 LAYOUT OVERLAP « Couches » over the touchable « Fermer le panneau » (60 x 20 dp)
+#38 LAYOUT OVERLAP « Frappe forte : un autre son. Le son du pad garde les coups doux. » over the touchable « Fermer le panneau » (353 x 36 dp)
+#38 LAYOUT OVERLAP « Ajouter une couche » over the touchable « Fermer le panneau » (133 x 20 dp)
+#38 > touche 135 1064
+#38 DOIGT help_Couches « Qu'est-ce que « Couches » ? »
+#38 AIDE help_Couches
+#39 ROUTE dialogue:« Couches » | MODE pro | EMPREINTE 541f017e42 | project=projet-1 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 489 753
+#39 DOIGT #2902 « Compris »
+#40 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE f3ed2509f9 | project=projet-1 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 160 1206
+#40 DOIGT pad_layer_add « Ajouter une couche »
+#41 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE d05c0b1f13 | project=projet-1 no tuto
+#41 SON Son : rien ne joue.
+#41 > glisse 20 1150 20 450
+#41 DOIGT rien
+#42 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE 2b2d3313b6 | project=projet-1 no tuto
+#42 SON Son : rien ne joue.
+#42 LAYOUT OVERLAP « Tous les sons… » over the touchable « Fermer le panneau » (59 x 9 dp)
+#42 > touche 156 720
+#42 DOIGT pad_layer_sound_0 « Rim »
+#43 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE d07e8cbda6 | project=projet-1 no tuto
+#43 SON Son : le pad « Micro 05:13:03 » sonne.
+#43 LAYOUT OVERLAP « Rim » over the touchable « Fermer le panneau » (25 x 20 dp)
+#43 LAYOUT OVERLAP « dès 79 % » over the touchable « Fermer le panneau » (65 x 17 dp)
+#43 LAYOUT OVERLAP « Retirer » over the touchable « Fermer le panneau » (45 x 20 dp)
+#43 > glisse 20 1150 20 450
+#43 DOIGT rien
+#44 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE cd7cc643f7 | project=projet-1 no tuto
+#44 SON Son : rien ne joue.
+#44 LAYOUT OVERLAP « Shaker » over the touchable « Fermer le panneau » (48 x 13 dp)
+#44 LAYOUT OVERLAP « Tom grave » over the touchable « Fermer le panneau » (71 x 13 dp)
+#44 > touche 350 1119
+#44 DOIGT pad_layer_slider_0 « Rim »
+#45 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE 5503ea26cc | project=projet-1 no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT OVERLAP « dès 62 % » over the touchable « Fermer le panneau » (65 x 17 dp)
+#45 > touche 511 1032
+#45 DOIGT pad_layer_remove_0 « Retirer »
+#46 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE f3ed2509f9 | project=projet-1 no tuto
+#46 SON Son : rien ne joue.
+#46 > retour
+#46 RETOUR
+#47 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 7ff81f6f3d | project=projet-1 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 147 1062
+#47 DOIGT thumb_undo « Annuler la dernière action »
+#48 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 0d138c3943 | project=projet-1 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 294 424
+#48 DOIGT pad_settings «  Réglages du pad »
+#49 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE d6df83332a | project=projet-1 no tuto
+#49 SON Son : rien ne joue.
+#49 > glisse 20 1200 20 200
+#49 DOIGT rien
+#50 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE 5503ea26cc | project=projet-1 no tuto
+#50 SON Son : rien ne joue.
+#50 > retour
+#50 RETOUR
+#51 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE 8377648c0f | project=projet-1 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 294 844
+#51 DOIGT pad_to_keyboard «   Jouer ce sample au clavier »
+#52 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 8c512211a1 | project=projet-1 no tuto
+#52 SON Son : 1 note du synthé.
+#52 LAYOUT TARGET « Do# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#52 LAYOUT TARGET « Ré# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#52 LAYOUT TARGET « Fa# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#52 LAYOUT TARGET « Sol# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#52 LAYOUT TARGET « La# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#52 LAYOUT TARGET « Do# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#52 LAYOUT TARGET « Ré# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#52 LAYOUT TARGET « Fa# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#52 LAYOUT TARGET « Sol# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#52 LAYOUT TARGET « La# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#52 > touche 204 865
+#52 DOIGT key_67 « Sol 3 »
+#53 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 80027c0d6b | project=projet-1 no tuto
+#53 SON Son : 1 note du synthé.
+#53 > touche 203 324
+#53 DOIGT mode_notes « Notes »
+#54 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6e4e991958 | project=projet-1 no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT TARGET « Mi4 Jouer » 36 x 20 dp (touch 48 x 48)
+#54 LAYOUT TARGET « Ré#4 Jouer » 36 x 20 dp (touch 48 x 48)
+#54 LAYOUT TARGET « Ré4 Jouer » 36 x 20 dp (touch 48 x 48)
+#54 LAYOUT TARGET « Do#4 Jouer » 36 x 20 dp (touch 48 x 48)
+#54 LAYOUT TARGET « Do4 Do4 Jouer » 36 x 20 dp (touch 48 x 48)
+#54 LAYOUT TARGET « Si3 Jouer » 36 x 20 dp (touch 48 x 48)
+#54 LAYOUT TARGET « La#3 Jouer » 36 x 20 dp (touch 48 x 48)
+#54 LAYOUT TARGET « La3 Jouer » 36 x 20 dp (touch 48 x 48)
+#54 LAYOUT TARGET « Sol#3 Jouer » 36 x 20 dp (touch 48 x 48)
+#54 LAYOUT TARGET « Sol3 Jouer » 36 x 20 dp (touch 48 x 48)
+#54 LAYOUT TARGET « Fa#3 Jouer » 36 x 20 dp (touch 48 x 48)
+#54 LAYOUT TARGET « Fa3 Jouer » 36 x 20 dp (touch 48 x 48)
+#54 LAYOUT TARGET « Mi3 Jouer » 36 x 20 dp (touch 48 x 48)
+#54 LAYOUT TARGET « Ré#3 Jouer » 36 x 20 dp (touch 48 x 48)
+#54 LAYOUT TARGET « Ré3 Jouer » 36 x 20 dp (touch 48 x 48)
+#54 > touche 111 585
+#54 DOIGT rien
+#55 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 33dde74d35 | project=projet-1 no tuto
+#55 SON Son : 1 note du synthé.
+#55 > touche 335 705
+#55 DOIGT rien
+#56 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c9e667ff1a | project=projet-1 no tuto
+#56 SON Son : 1 note du synthé.
+#56 > touche 577 187
+#56 DOIGT rien
+#57 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 43a68db39d | project=projet-1 no tuto
+#57 SON Son : rien ne joue.
+#57 > glisse 500 186 100 186
+#57 DOIGT track_sound_0 « Changer le son de Synthé »
+#58 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c120a0ead1 | project=projet-1 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 497 186
+#58 DOIGT track_add «  Piste »
+#59 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 905489caf3 | project=projet-1 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 294 646
+#59 DOIGT track_add_bass « Basse »
+#60 ROUTE synth/tab_Sons | MODE pro | EMPREINTE deac420982 | project=projet-1 no tuto
+#60 SON Son : rien ne joue.
+#60 LAYOUT TARGET « La2 Jouer » 36 x 20 dp (touch 48 x 48)
+#60 LAYOUT TARGET « Sol#2 Jouer » 36 x 20 dp (touch 48 x 48)
+#60 LAYOUT TARGET « Sol2 Jouer » 36 x 20 dp (touch 48 x 48)
+#60 LAYOUT TARGET « Fa#2 Jouer » 36 x 20 dp (touch 48 x 48)
+#60 LAYOUT TARGET « Fa2 Jouer » 36 x 20 dp (touch 48 x 48)
+#60 LAYOUT TARGET « Mi2 Jouer » 36 x 20 dp (touch 48 x 48)
+#60 LAYOUT TARGET « Ré#2 Jouer » 36 x 20 dp (touch 48 x 48)
+#60 LAYOUT TARGET « Ré2 Jouer » 36 x 20 dp (touch 48 x 48)
+#60 LAYOUT TARGET « Do#2 Jouer » 36 x 20 dp (touch 48 x 48)
+#60 LAYOUT TARGET « Do2 Do2 Jouer » 36 x 20 dp (touch 48 x 48)
+#60 LAYOUT TARGET « Si1 Jouer » 36 x 20 dp (touch 48 x 48)
+#60 LAYOUT TARGET « La#1 Jouer » 36 x 20 dp (touch 48 x 48)
+#60 LAYOUT TARGET « La1 Jouer » 36 x 20 dp (touch 48 x 48)
+#60 LAYOUT TARGET « Sol#1 Jouer » 36 x 20 dp (touch 48 x 48)
+#60 LAYOUT TARGET « Sol1 Jouer » 36 x 20 dp (touch 48 x 48)
+#60 > touche 111 855
+#60 DOIGT rien
+#61 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c033259e82 | project=projet-1 no tuto
+#61 SON Son : 1 note du synthé.
+#61 > touche 279 855
+#61 DOIGT rien
+#62 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3dcb803c4d | project=projet-1 no tuto
+#62 SON Son : 1 note du synthé.
+#62 > touche 335 645
+#62 DOIGT rien
+#63 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e9bfa60733 | project=projet-1 no tuto
+#63 SON Son : 1 note du synthé.
+#63 > touche 447 705
+#63 DOIGT rien
+#64 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 2c3d5f3a96 | project=projet-1 no tuto
+#64 SON Son : 1 note du synthé.
+#64 > touche 552 186
+#64 DOIGT track_add «  Piste »
+#65 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 905489caf3 | project=projet-1 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 294 547
+#65 DOIGT track_add_chords « Accords (nappe) »
+#66 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d6ac7e7741 | project=projet-1 no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 109 468
+#66 DOIGT chord_mode « Accords »
+#67 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1c0f396655 | project=projet-1 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 111 705
+#67 DOIGT rien
+#68 ROUTE synth/tab_Sons | MODE pro | EMPREINTE afc091f000 | project=projet-1 no tuto
+#68 SON Son : 3 notes du synthé.
+#68 > touche 335 795
+#68 DOIGT rien
+#69 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a8b04d7c09 | project=projet-1 no tuto
+#69 SON Son : 3 notes du synthé.
+#69 > touche 535 42
+#69 DOIGT top_play « Jouer cette partie »
+#70 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 17ec329f7a | project=projet-1 no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 > touche 294 1158
+#70 DOIGT tab_Mix « Mix »
+#71 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 6276bde53a | project=projet-1 no tuto
+#71 SON Son : la musique du projet joue en boucle.
+#71 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#71 > touche 535 42
+#71 DOIGT top_play « Arrêter »
+#72 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 8a846d6ec2 | project=projet-1 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 84 648
+#72 DOIGT console_drums_open « Voir ses sons »
+#73 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE bb5627f54c | project=projet-1 no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT OVERLAP « Voir ses sons » over the touchable « Fermer le panneau » (140 x 28 dp)
+#73 LAYOUT OVERLAP « Kick » over the touchable « Fermer le panneau » (30 x 20 dp)
+#73 LAYOUT OVERLAP « +0,0 dB » over the touchable « Fermer le panneau » (54 x 17 dp)
+#73 LAYOUT OVERLAP « Effets » over the touchable « Fermer le panneau » (39 x 20 dp)
+#73 LAYOUT OVERLAP « Kick 2 » over the touchable « Fermer le panneau » (42 x 20 dp)
+#73 LAYOUT OVERLAP « Caisse » over the touchable « Fermer le panneau » (47 x 20 dp)
+#73 LAYOUT OVERLAP « Caisse 2 » over the touchable « Fermer le panneau » (59 x 20 dp)
+#73 LAYOUT OVERLAP « Clap » over the touchable « Fermer le panneau » (31 x 20 dp)
+#73 LAYOUT OVERLAP « Charley » over the touchable « Fermer le panneau » (55 x 20 dp)
+#73 LAYOUT OVERLAP « Charley ouvert » over the touchable « Fermer le panneau » (104 x 20 dp)
+#73 > touche 509 108
+#73 DOIGT pad_sheet_close « Fermer »
+#74 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 8a846d6ec2 | project=projet-1 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 174 1158
+#74 DOIGT tab_Sons « Sons »
+#75 ROUTE synth/tab_Sons | MODE pro | EMPREINTE aa3fcf9582 | project=projet-1 no tuto
+#75 SON Son : rien ne joue.
+#75 LAYOUT TARGET « Sol#4 Jouer » 36 x 20 dp (touch 48 x 48)
+#75 LAYOUT TARGET « Sol4 Jouer » 36 x 20 dp (touch 48 x 48)
+#75 LAYOUT TARGET « Fa#4 Jouer » 36 x 20 dp (touch 48 x 48)
+#75 LAYOUT TARGET « Fa4 Jouer » 36 x 20 dp (touch 48 x 48)
+#75 > glisse 100 186 560 186
+#75 DOIGT track_0 « Synthé »
+#76 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b5e55d146a | project=projet-1 no tuto
+#76 SON Son : rien ne joue.
+#76 > glisse 100 186 560 186
+#76 DOIGT sons_Acide « Acid 303 »
+#77 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 96f82dbd28 | project=projet-1 no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 79 186
+#77 DOIGT sons_Rythme « Batterie »
+#78 ROUTE pad_sound/tab_Sons | MODE pro | EMPREINTE d461d717cd | project=projet-1 no tuto
+#78 SON Son : rien ne joue.
+#78 > glisse 40 300 40 900
+#78 DOIGT rien
+#79 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 4dad24b4ac | project=projet-1 no tuto
+#79 SON Son : rien ne joue.
+#79 LAYOUT CONTRAST « Roulements » 3.49:1 (needs 4.5:1, 14 sp)
+#79 LAYOUT CONTRAST « Place » 3.36:1 (needs 4.5:1, 14 sp)
+#79 LAYOUT CONTRAST « Hauteur » 3.05:1 (needs 4.5:1, 14 sp)
+#79 LAYOUT CONTRAST « ? » 4.38:1 (needs 4.5:1, 12 sp)
+#79 > glisse 40 480 40 780
+#79 DOIGT rien
+#80 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 9262cbf2b2 | project=projet-1 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 517 406
+#80 DOIGT step_7 « Micro 05:13:03, Pas 8 »
+#81 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 49d2f4a7ac | project=projet-1 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 535 42
+#81 DOIGT top_play « Jouer cette partie »
+#82 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE b5ead5d2ab | project=projet-1 no tuto
+#82 SON Son : la musique du projet joue en boucle.
+#82 > touche 577 184
+#82 DOIGT rien
+#83 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE b5ead5d2ab | project=projet-1 no tuto
+#83 SON Son : la musique du projet joue en boucle.
+#83 > fin
+#83 BENCH-VERDICT ok where=seat.fin
+#83 FIN : fin

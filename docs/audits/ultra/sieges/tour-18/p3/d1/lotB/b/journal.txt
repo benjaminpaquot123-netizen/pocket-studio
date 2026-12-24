@@ -1,0 +1,264 @@
+#0 SIEGE lang=ar device=tablet8 font=100 mode=pro theme=- fresh=non gestes.max=140 lit=oui main=both amenee=remix
+#0 PREMIER ECRAN reel_s=11.1 simule_s=2.4 jvm_s=22.4 travail=non vide=non attente_s=0.0
+#0 AMENEE remix
+#0 AMENEE > touche 450 857 (launch_remix)
+#0 AMENEE prête (dialogue:remix_home)
+#1 ROUTE dialogue:remix_home | MODE pro | EMPREINTE b5b3e8b13b | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 450 328
+#1 DOIGT remix_pick « اختر أغنية »
+#2 ROUTE dialogue:remix_model_ask | MODE pro | EMPREINTE 750dd71180 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 LAYOUT CONTRAST « أولًا نموذج الفصل » 1.41:1 (needs 3.0:1, 24 sp)
+#2 LAYOUT CONTRAST « لاحقًا » 2.49:1 (needs 4.5:1, 14 sp)
+#2 LAYOUT CONTRAST « اختر الأغنية ثم نزّل النموذج » 2.53:1 (needs 4.5:1, 14 sp)
+#2 > touche 275 881
+#2 DOIGT remix_model_ask_ok « اختر الأغنية ثم نزّل النموذج »
+#3 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 34d4d34234 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > attends 60
+#4 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE cd661ca062 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « ماذا تفعل بـ«Ma chanson préférée»؟ » 1.81:1 (needs 3.0:1, 24 sp)
+#4 LAYOUT CONTRAST « اختر أيّها: تصل الأغنية إلى ريمكس الخاص به. » 2.16:1 (needs 4.5:1, 13 sp)
+#4 LAYOUT CONTRAST « منصوح به » 2.64:1 (needs 4.5:1, 12 sp)
+#4 LAYOUT CONTRAST « أغنية جديدة بإيقاعها ومقامها (120 BPM, لا الصغير)، مع مساراتها جاهزة. » 1.88:1 (needs 4.5:1, 13 sp)
+#4 LAYOUT CONTRAST « إلغاء » 2.00:1 (needs 4.5:1, 14 sp)
+#4 > touche 450 875
+#4 DOIGT remix_dest_build « منصوح به »
+#5 ROUTE tab_Sons | MODE pro | EMPREINTE 4345ef517c | project=p-b6da9b55 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CUT « Ma chanson préférée » ellipsized (« … »)
+#5 LAYOUT CONTRAST « الأغنية: Ma chanson préférée » 3.41:1 (needs 4.5:1, 14 sp)
+#5 LAYOUT CONTRAST « المؤثرات » 4.24:1 (needs 4.5:1, 14 sp)
+#5 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#5 > touche 450 771
+#5 DOIGT remix_open_board «  افتح لوحة المسارات »
+#6 ROUTE board/tab_Sons | MODE pro | EMPREINTE 88e1b913bb | project=p-b6da9b55 no tuto
+#6 SON Son : rien ne joue.
+#6 > glisse 210 637 370 637
+#6 DOIGT rien
+#7 ROUTE board/tab_Sons | MODE pro | EMPREINTE e7e60f025d | project=p-b6da9b55 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 108 1127
+#7 DOIGT scroll_hint « ↓ 6 أخرى »
+#8 ROUTE board/tab_Sons | MODE pro | EMPREINTE 655a5ada0c | project=p-b6da9b55 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CONTRAST « الطبول » 2.79:1 (needs 4.5:1, 14 sp)
+#8 > glisse 210 640 250 640
+#8 DOIGT rien
+#9 ROUTE board/tab_Sons | MODE pro | EMPREINTE bcae197cdd | project=p-b6da9b55 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 352 1019
+#9 DOIGT board_to_instrument « آلة »
+#10 ROUTE board/tab_Sons | MODE pro | EMPREINTE d021f74915 | project=p-b6da9b55 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CONTRAST « حسنًا » 4.44:1 (needs 4.5:1, 14 sp)
+#10 > touche 227 207
+#10 DOIGT track_1 « Reste 1 »
+#11 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 26b97cd45c | project=p-b6da9b55 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 361 1020
+#11 DOIGT key_69 « لا 3 »
+#12 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6093730000 | project=p-b6da9b55 no tuto
+#12 SON Son : 1 note du synthé.
+#12 > touche 515 210
+#12 DOIGT sons_Remix « Ma chanson préférée »
+#13 ROUTE board/tab_Sons | MODE pro | EMPREINTE 072b486450 | project=p-b6da9b55 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 846 372
+#13 DOIGT board_close
+#14 ROUTE tab_Sons | MODE pro | EMPREINTE b849ba7009 | project=p-b6da9b55 no tuto
+#14 SON Son : rien ne joue.
+#14 > glisse 450 900 450 380
+#14 DOIGT rien
+#15 ROUTE tab_Sons | MODE pro | EMPREINTE eba021392b | project=p-b6da9b55 no tuto
+#15 SON Son : rien ne joue.
+#15 > glisse 400 900 400 380
+#15 DOIGT rien
+#16 ROUTE tab_Sons | MODE pro | EMPREINTE cc950833d6 | project=p-b6da9b55 no tuto
+#16 SON Son : rien ne joue.
+#16 > glisse 400 900 400 400
+#16 DOIGT rien
+#17 ROUTE tab_Sons | MODE pro | EMPREINTE 8621987b38 | project=p-b6da9b55 no tuto
+#17 SON Son : rien ne joue.
+#17 > glisse 640 900 640 400
+#17 DOIGT rien (texte « جمل الصوت على لوحاتك، وطبوله كطقم، وباصه »)
+#18 ROUTE tab_Sons | MODE pro | EMPREINTE b2a041459c | project=p-b6da9b55 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 657 645
+#18 DOIGT remix_bass_notes « أعد عزف الباص كنوتات »
+#19 ROUTE tab_Sons | MODE pro | EMPREINTE e1042516cf | project=p-b6da9b55 no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT CUT « Basse · Ma chanson préfé » ellipsized (« … »)
+#19 > touche 243 645
+#19 DOIGT remix_bass_acid « أعد عزف الباص على Acid 303 »
+#20 ROUTE tab_Sons | MODE pro | EMPREINTE 8bd362f908 | project=p-b6da9b55 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 450 729
+#20 DOIGT remix_voice_notes « أعد عزف الصوت كنوتات »
+#21 ROUTE tab_Sons | MODE pro | EMPREINTE 01110dfb31 | project=p-b6da9b55 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 450 477
+#21 DOIGT remix_split_voice «  ضع الصوت على اللوحات »
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE 5f19f890d6 | project=p-b6da9b55 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 700 207
+#22 DOIGT sons_Acide « Acid 303 »
+#23 ROUTE acid/tab_Sons | MODE pro | EMPREINTE f57dfb96a6 | project=p-b6da9b55 no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT OVERLAP « فهمت » floats over the touchable « لا ↓⌒ » (50 x 13 dp)
+#23 LAYOUT CONTRAST « حلقة أسيد » 4.29:1 (needs 4.5:1, 12 sp)
+#23 > touche 73 1127
+#23 DOIGT notice_close « فهمت »
+#24 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 888b2cafa4 | project=p-b6da9b55 no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « لا » 4.34:1 (needs 4.5:1, 12 sp)
+#24 LAYOUT CONTRAST « ↓⌒ » 2.50:1 (needs 4.5:1, 11 sp)
+#24 LAYOUT CONTRAST « ↓ » 2.44:1 (needs 4.5:1, 11 sp)
+#24 LAYOUT CONTRAST « لا » 4.40:1 (needs 4.5:1, 12 sp)
+#24 > touche 449 1389
+#24 DOIGT tab_Mix « المكس »
+#25 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 85ebc84815 | project=p-b6da9b55 no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#25 LAYOUT CONTRAST « المسارات الأربعة لـMA CHANSON PRÉFÉRÉE » 3.52:1 (needs 4.5:1, 12 sp)
+#25 > glisse 336 517 336 600
+#25 DOIGT volume_6 « مستوى Basse · Ma chanson préfé »
+#26 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 709dfc998d | project=p-b6da9b55 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 132 1048
+#26 DOIGT song_stem_mute_3 « صوت الغناء »
+#27 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 339946960b | project=p-b6da9b55 no tuto
+#27 SON Son : rien ne joue.
+#27 > glisse 640 1090 640 700
+#27 DOIGT rien
+#28 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 37f8b796b6 | project=p-b6da9b55 no tuto
+#28 SON Son : rien ne joue.
+#28 > glisse 212 895 330 895
+#28 DOIGT song_stem_volume_0 « مستوى الطبول »
+#29 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE eab40771a6 | project=p-b6da9b55 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 132 970
+#29 DOIGT song_stem_mute_1 « صوت باص »
+#30 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 370052ab55 | project=p-b6da9b55 no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 411 1291
+#30 DOIGT thumb_play « تشغيل الأغنية »
+#31 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE ac1e910830 | project=p-b6da9b55 no tuto
+#31 SON Son : le morceau joue (partie « A ») ; avec la batterie et les autres sons de « Ma chanson préférée ».
+#31 > touche 631 1389
+#31 DOIGT tab_Sons « الأصوات »
+#32 ROUTE acid/tab_Sons | MODE pro | EMPREINTE fbda9cad3f | project=p-b6da9b55 no tuto
+#32 SON Son : le morceau joue (partie « A ») ; avec la batterie et les autres sons de « Ma chanson préférée ».
+#32 LAYOUT CONTRAST « فا » 4.34:1 (needs 4.5:1, 12 sp)
+#32 > touche 450 468
+#32 DOIGT acid_generate « اصنع لي نمطًا إيقاعيًا »
+#33 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 68d888dc0f | project=p-b6da9b55 no tuto
+#33 SON Son : le morceau joue (partie « A ») ; avec la batterie et les autres sons de « Ma chanson préférée ».
+#33 LAYOUT OVERLAP « Ma chanson préférée » over « نمط جديد: حلّ محل القديم. » (139 x 11 dp)
+#33 LAYOUT OVERLAP « تم الحفظ » over « نمط جديد: حلّ محل القديم. » (45 x 13 dp)
+#33 LAYOUT OVERLAP « Ma chanson préférée » over the touchable « إغلاق » (166 x 19 dp)
+#33 LAYOUT OVERLAP « تم الحفظ » over the touchable « إغلاق » (45 x 22 dp)
+#33 LAYOUT CONTRAST « ↑ » 3.79:1 (needs 4.5:1, 11 sp)
+#33 LAYOUT CONTRAST « ⌒ » 2.71:1 (needs 4.5:1, 11 sp)
+#33 LAYOUT CONTRAST « Ma chanson préférée » 2.72:1 (needs 3.0:1, 16 sp)
+#33 LAYOUT CONTRAST « تراجع » 3.63:1 (needs 4.5:1, 14 sp)
+#33 LAYOUT LABEL « done_bar » touchable without text nor description
+#33 > touche 499 42
+#33 DOIGT done_undo « تراجع »
+#34 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 08035c5892 | project=p-b6da9b55 no tuto
+#34 SON Son : le morceau joue (partie « A ») ; avec la batterie et les autres sons de « Ma chanson préférée ».
+#34 LAYOUT CONTRAST « صول » 4.34:1 (needs 4.5:1, 12 sp)
+#34 LAYOUT CONTRAST « صول » 4.40:1 (needs 4.5:1, 12 sp)
+#34 LAYOUT CONTRAST « ↓⌒ » 2.53:1 (needs 4.5:1, 11 sp)
+#34 LAYOUT CONTRAST « ↓ » 2.48:1 (needs 4.5:1, 11 sp)
+#34 > glisse 150 207 750 207
+#34 DOIGT track_0 « سينث »
+#35 ROUTE acid/tab_Sons | MODE pro | EMPREINTE f61dd878bf | project=p-b6da9b55 no tuto
+#35 SON Son : le morceau joue (partie « A ») ; avec la batterie et les autres sons de « Ma chanson préférée ».
+#35 LAYOUT CUT « Voix · Ma chanson préfér » ellipsized (« … »)
+#35 > touche 210 207
+#35 DOIGT track_3 « Voix · Ma chanson préfér »
+#36 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 292513961b | project=p-b6da9b55 no tuto
+#36 SON Son : le morceau joue (partie « A ») ; avec la batterie et les autres sons de « Ma chanson préférée ».
+#36 > touche 660 387
+#36 DOIGT mode_notes « النوتات »
+#37 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0cf79833a7 | project=p-b6da9b55 no tuto
+#37 SON Son : le morceau joue (partie « A ») ; avec la batterie et les autres sons de « Ma chanson préférée ».
+#37 LAYOUT CONTRAST « − » 4.37:1 (needs 4.5:1, 14 sp)
+#37 LAYOUT CONTRAST « + » 4.37:1 (needs 4.5:1, 14 sp)
+#37 > touche 779 474
+#37 DOIGT synth_to_sound « ضبط صوت المسار ↓ »
+#38 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c4b84ab335 | project=p-b6da9b55 no tuto
+#38 SON Son : le morceau joue (partie « A ») ; avec la batterie et les autres sons de « Ma chanson préférée ».
+#38 LAYOUT LABEL « knob_8 » long press without text nor description
+#38 LAYOUT LABEL « knob_9 » long press without text nor description
+#38 LAYOUT LABEL « knob_10 » long press without text nor description
+#38 LAYOUT LABEL « knob_15 » long press without text nor description
+#38 LAYOUT LABEL « knob_18 » long press without text nor description
+#38 LAYOUT LABEL « knob_2 » long press without text nor description
+#38 LAYOUT LABEL « knob_5 » long press without text nor description
+#38 LAYOUT LABEL « knob_24 » long press without text nor description
+#38 LAYOUT LABEL « knob_25 » long press without text nor description
+#38 LAYOUT LABEL « knob_23 » long press without text nor description
+#38 > touche 797 489
+#38 DOIGT dans:synth « Saw »
+#39 ROUTE synth/tab_Sons | MODE pro | EMPREINTE aa9242293a | project=p-b6da9b55 no tuto
+#39 SON Son : le morceau joue (partie « A ») ; avec la batterie et les autres sons de « Ma chanson préférée ».
+#39 > touche 141 126
+#39 DOIGT top_loop_part « كرّر الجزء بدل تشغيل الأغنية »
+#40 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 17e9db87d9 | project=p-b6da9b55 no tuto
+#40 SON Son : le morceau joue (partie « A ») ; avec la batterie et les autres sons de « Ma chanson préférée ».
+#40 > touche 411 1291
+#40 DOIGT thumb_play « إيقاف »
+#41 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 59002fe907 | project=p-b6da9b55 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 852 1291
+#41 DOIGT thumb_projects « مشاريعي »
+#42 ROUTE dialogue:projects | MODE pro | EMPREINTE 5252ddba5d | project=p-b6da9b55 no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 809 54
+#42 DOIGT projects_back «  الرئيسية »
+#43 ROUTE launch | MODE pro | EMPREINTE 87cf12fe55 | project=p-b6da9b55 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 450 843
+#43 DOIGT launch_remix « ريمكس »
+#44 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 63dcc8d1f9 | project=p-b6da9b55 no tuto
+#44 SON Son : rien ne joue.
+#44 > retour
+#44 RETOUR
+#45 ROUTE launch | MODE pro | EMPREINTE 87cf12fe55 | project=p-b6da9b55 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 90 1395
+#45 DOIGT scroll_hint « ↓ 3 أخرى »
+#46 ROUTE launch | MODE pro | EMPREINTE 1e0690a9d2 | project=p-b6da9b55 no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT CONTRAST « محترف » 4.18:1 (needs 4.5:1, 13 sp)
+#46 > touche 450 1245
+#46 DOIGT launch_learn « أتعلّم »
+#47 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 7d4d51d6e3 | project=p-b6da9b55 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 450 1163
+#47 DOIGT mode_card_pro « محترف »
+#48 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 116e8dae90 | project=p-b6da9b55 no tuto
+#48 SON Son : rien ne joue.
+#48 > retour
+#48 RETOUR
+#49 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9798aad96e | project=p-b6da9b55 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 707 447
+#49 DOIGT record_start «  سجّل لحني »
+#50 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f08505390c | project=p-b6da9b55 no tuto
+#50 SON Son : la musique du projet joue en boucle ; avec la batterie et les autres sons de « Ma chanson préférée ».
+#50 > touche 449 1389
+#50 DOIGT tab_Mix « المكس »
+#51 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 89f8a5a9f2 | project=p-b6da9b55 no tuto
+#51 SON Son : la musique du projet joue en boucle ; avec la batterie et les autres sons de « Ma chanson préférée ».
+#51 > touche 88 235
+#51 DOIGT record_stop «  إيقاف »
+#52 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e0a46a77a4 | project=p-b6da9b55 no tuto
+#52 SON Son : rien ne joue.
+#52 > fin
+#52 BENCH-VERDICT ok where=seat.fin
+#52 FIN : fin

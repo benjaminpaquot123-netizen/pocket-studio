@@ -1,0 +1,64 @@
+Écran 79 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A en boucle mesure 1/1 » [désactivé] @ 286,114
+bouton « ? » @ 571,114
+bouton « Lead Mélodie » ⋮ @ 92,186
+icône ♪ « Son » @ 233,186
+bouton + «  Piste » @ 371,186
+icône « Partie : A » ▾ @ 82,264
+texte « − » @ 443,332
+texte « + » @ 530,332
+bouton « ⬚ Sélectionner » [coupé, sélectionné] @ 110,332
+bouton « Tout voir » @ 258,332
+texte «   Zoom » @ 368,332
+texte « − » [désactivé] @ 157,413
+icône « 1 mes. » ▾ @ 253,413
+texte « + » @ 349,413
+bouton « 1/16 » @ 509,413
+bouton « 1/8 » [coupé, sélectionné] @ 568,413
+texte « Boucle » @ 73,413
+texte «   Note » @ 429,413
+texte « ▼ ½ ton » [coupé] @ 82,494
+texte « ▲ octave » @ 191,494
+texte « ▼ octave » @ 327,494
+texte « ◀ » @ 440,494
+texte « ▶ » @ 530,494
+texte « Legato (notes liées) » [coupé] @ 52,569
+texte « Humaniser (temps moins raide) » @ 246,569
+texte « Supprimer » @ 501,569
+texte « mes. » @ 69,626
+bouton « 1 » @ 335,638
+dessin « Ré♭5 » @ 69,687
+texte « Do5 » @ 69,719
+dessin « Si4 » @ 69,751
+dessin « Si♭4 » @ 69,783
+dessin « La4 » @ 69,815
+dessin « La♭4 » @ 69,847
+dessin « Sol4 » @ 69,879
+dessin « Sol♭4 » @ 69,911
+dessin « Fa4 » @ 69,943
+dessin « Mi4 » @ 69,975
+dessin « Mi♭4 » @ 69,1007
+dessin « Ré4 » @ 69,1039
+dessin « Ré♭4 » @ 69,1071
+texte « Do4 » @ 69,1103
+dessin « Grille des notes : 7 notes » [coupé] @ 335,895
+icône ↶ « Annuler » @ 57,1155
+image ↷ @ 150,1145
+bouton ■ « le morceau » @ 251,1155
+texte « 120 Tempo » @ 359,1155
+icône ⋮ « Plus » @ 458,1155
+icône (boussole) « Guide 9 % » [état « replié »] @ 555,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

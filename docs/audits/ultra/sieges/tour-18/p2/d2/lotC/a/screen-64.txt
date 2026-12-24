@@ -1,0 +1,117 @@
+Écran 64 (1035x1243)
+icône ← @ 42,42
+bouton ▶ @ 214,42
+icône − @ 479,42
+texte « 120 BPM » @ 551,42
+icône + @ 623,42
+texte « ■ Gestopt » @ 894,42
+texte « REC » @ 987,42
+titre « Blokken » @ 128,42
+texte « Refrein start maat 1/20 » [désactivé] @ 98,114
+bouton « ? » @ 990,114
+bouton « Nieuwe versie » @ 223,186
+bouton « Erachter toevoegen » @ 429,186
+texte « De opname: » @ 70,186
+bouton « Starten op 1 maat » @ 118,270
+bouton « ? » @ 246,270
+icône − @ 140,345
+icône + @ 228,345
+texte « Vakken » @ 65,345
+texte « 8 » @ 184,345
+texte « Drums » @ 121,413
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 121,468
+texte « Acid 303 » @ 202,413
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 202,468
+texte « Synth » @ 283,413
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 283,468
+texte « Audio 1 » @ 364,413
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 364,468
+texte « Ma chanson préférée » @ 445,413
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 445,468
+bouton « ? » @ 45,447
+bouton « A » @ 45,543
+dessin @ 121,543
+dessin « Acid 303 · A · leeg » @ 202,543
+dessin @ 283,543
+dessin « Audio 1 · A · leeg » @ 364,543
+dessin @ 445,543
+bouton « B Refrein » @ 45,609
+dessin @ 121,609
+dessin « Acid 303 · B · Refrein · leeg » @ 202,609
+dessin @ 283,609
+dessin « Audio 1 · B · Refrein · leeg » @ 364,609
+dessin @ 445,609
+bouton « C » @ 45,675
+dessin @ 121,675
+dessin « Acid 303 · C · leeg » @ 202,675
+dessin @ 283,675
+dessin « Audio 1 · C · leeg » @ 364,675
+dessin @ 445,675
+bouton « D » @ 45,741
+dessin @ 121,741
+dessin « Acid 303 · D · leeg » @ 202,741
+dessin @ 283,741
+dessin « Audio 1 · D · leeg » @ 364,741
+dessin @ 445,741
+bouton « E » @ 45,807
+dessin @ 121,807
+dessin « Acid 303 · E · leeg » @ 202,807
+dessin @ 283,807
+dessin « Audio 1 · E · leeg » @ 364,807
+dessin @ 445,807
+bouton « F » @ 45,873
+dessin @ 121,873
+dessin « Acid 303 · F · leeg » @ 202,873
+dessin @ 283,873
+dessin « Audio 1 · F · leeg » @ 364,873
+dessin @ 445,873
+bouton « G » @ 45,939
+dessin @ 121,939
+dessin « Acid 303 · G · leeg » @ 202,939
+dessin @ 283,939
+dessin « Audio 1 · G · leeg » @ 364,939
+dessin @ 445,939
+bouton « H » [coupé] @ 45,975
+dessin [coupé] @ 121,975
+dessin « Acid 303 · H · leeg » [coupé] @ 202,975
+dessin [coupé] @ 283,975
+dessin « Audio 1 · H · leeg » [coupé] @ 364,975
+dessin [coupé] @ 445,975
+bouton « ■ Alles » @ 45,1018
+bouton « ■ » @ 121,1018
+bouton « ■ » @ 202,1018
+bouton « ■ » @ 283,1018
+bouton « ■ » @ 364,1018
+bouton « ■ » @ 445,1018
+texte « Blokken » @ 564,273
+bouton « Pads » [sélectionné] @ 656,273
+texte « Effecten » @ 754,273
+texte « Noten » @ 857,273
+texte « Acid 303 » @ 960,273
+icône (quatre coins) @ 909,348
+icône › @ 990,348
+texte « PADS » @ 558,348
+bouton (étincelles) «  Genereren » @ 765,427
+bouton (feuille et flèche) «  Van het apparaat » @ 765,508
+texte « ‘Genereren’ maakt een loop uit een zin (Klanken › Zang › Genereren) en zet hem op een vrije live-pad. » @ 765,593
+bouton « Herhalen » [sélectionné] @ 605,679
+bouton « Eén keer » @ 754,679
+bouton « ? » @ 853,679
+texte « Begint opnieuw elke: » @ 629,737
+bouton « 1 tel » @ 578,796
+bouton « 2 tellen » @ 694,796
+bouton « 1 maat » [sélectionné] @ 822,796
+bouton « 2 maten » [coupé] @ 942,796
+texte « Volume » @ 568,854
+curseur [état « 100% », à 50 %, poignée @ 765,913] @ 765,913
+bouton (poubelle) «  Wissen » @ 646,994
+bouton « Klaar » @ 883,994
+onglet (ligne brisée et points) « Structuur » @ 99,1123
+onglet (touches de piano) « Klanken » @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » [sélectionné] @ 727,1123
+onglet ⋮ « Meer » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Noteren » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedbackmodus » @ 385,1213

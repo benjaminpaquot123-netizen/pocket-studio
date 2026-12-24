@@ -1,0 +1,6 @@
+Écran 62 (540x1170)
+texte « Dans quel morceau ? » @ 216,312
+icône (dossier ouvert) « Synthwave morceau ouvert · 105 BPM » @ 270,420
+icône (dossier ouvert) « Ma chanson préférée 120 BPM · a déjà une chanson : elle sera remplacée » @ 270,559
+icône (dossier ouvert) « Remix 120 BPM · a déjà une chanson : elle sera remplacée » @ 270,706
+icône ← «  Retour » @ 435,846

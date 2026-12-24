@@ -1,0 +1,68 @@
+Écran 57 (1200x540)
+icône ← @ 42,36
+bouton ▶ @ 196,36
+icône − @ 553,36
+texte « 105 BPM » @ 625,36
+icône + @ 697,36
+texte « ■ Zatrzymany » @ 1059,36
+texte « REC » @ 1152,36
+titre « Klocki » @ 119,36
+bouton « Start w rytmie: ½ taktu » @ 147,117
+bouton « Nowa wersja » @ 534,117
+bouton « Dodaj za nią » @ 700,117
+texte « Nagranie: » @ 398,117
+icône − @ 980,117
+icône + @ 1068,117
+texte « Pola » @ 920,117
+texte « 8 » @ 1024,117
+bouton « ? » @ 304,117
+texte « Perkusja » @ 249,181
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 249,217
+texte « Acid 303 » @ 405,181
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 405,217
+texte « Bas » @ 561,181
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 561,217
+texte « Akordy » @ 717,181
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 717,217
+texte « Lead » @ 873,181
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 873,217
+texte « Riser » @ 1029,181
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 1029,217
+bouton « ? » @ 90,201
+bouton « A Intro » @ 90,279
+dessin @ 249,279
+dessin « Acid 303 · A · Intro · pusty » @ 405,279
+dessin @ 561,279
+dessin @ 717,279
+dessin @ 873,279
+dessin @ 1029,279
+bouton « B Zwrotka » @ 90,345
+dessin @ 249,345
+dessin « Acid 303 · B · Zwrotka · pusty » @ 405,345
+dessin @ 561,345
+dessin @ 717,345
+dessin @ 873,345
+dessin @ 1029,345
+bouton « C Refren » [coupé] @ 90,390
+dessin [coupé] @ 249,390
+dessin « Acid 303 · C · Refren · pusty » [coupé] @ 405,390
+dessin [coupé] @ 561,390
+dessin [coupé] @ 717,390
+dessin [coupé] @ 873,390
+dessin [coupé] @ 1029,390
+bouton « ■ Wszystko » @ 90,438
+bouton « ■ » @ 249,438
+bouton « ■ » @ 405,438
+bouton « ■ » @ 561,438
+bouton « ■ » @ 717,438
+bouton « ■ » @ 873,438
+bouton « ■ » @ 1029,438
+icône (quatre coins rentrés) @ 1158,114
+texte « Pady » @ 1158,195
+texte « Efekty » @ 1158,276
+texte « Nuty » @ 1158,357
+texte « Acid 303 » @ 1158,438
+texte « … » @ 972,510
+texte « ✎  Zanotuj » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Tryb uwag » @ 468,510

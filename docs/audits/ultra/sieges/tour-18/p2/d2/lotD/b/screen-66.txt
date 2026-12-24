@@ -1,0 +1,9 @@
+Écran 66 (1200x540)
+texte « Spielen ab… » @ 231,33
+icône ▶ « Der ganze Song, von Anfang an » @ 355,90
+texte « 1 · Intro » @ 355,162
+texte « 2 · Refrain » @ 355,234
+texte « 3 · Refrain » @ 355,306
+texte « 4 · Refrain » @ 355,378
+texte « 5 · Refrain 2 » @ 355,450
+texte « 6 · Refrain 2 » [coupé] @ 355,507

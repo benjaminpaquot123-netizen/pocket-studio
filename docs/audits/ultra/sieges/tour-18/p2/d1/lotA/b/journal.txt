@@ -1,0 +1,591 @@
+#0 SIEGE lang=es device=phone411 font=100 mode=simple theme=Night fresh=non gestes.max=120 lit=oui main=right amenee=-
+#0 PREMIER ECRAN reel_s=10.7 simule_s=2.4 jvm_s=22.1 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 31a927fdd4 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 308 426
+#1 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=1 target="welcome_guided « Hazme un tema »" found=oui covered_by=- bounds=- why=hors-de-portee at=308,426 more="main d'une main, la droite, écran 616x1371"
+#2 ROUTE welcome | MODE simple | EMPREINTE 5ced36423f | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 500 480
+#2 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=2 target="welcome_guided « Hazme un tema »" found=oui covered_by=- bounds=- why=hors-de-portee at=500,480 more="main d'une main, la droite, écran 616x1371"
+#3 ROUTE welcome | MODE simple | EMPREINTE 5ced36423f | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 524 1257
+#3 DOIGT scroll_hint « ↓ 4 más »
+#4 ROUTE welcome | MODE simple | EMPREINTE e2f832c7c4 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > glisse 450 700 450 1200
+#4 DOIGT launch_padlive « Pad Live »
+#5 ROUTE welcome | MODE simple | EMPREINTE 13981e070b | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 565 490
+#5 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=5 target="welcome_demo « Escuchar una demo »" found=oui covered_by=- bounds=- why=hors-de-portee at=565,490 more="main d'une main, la droite, écran 616x1371"
+#6 ROUTE welcome | MODE simple | EMPREINTE bf21c3b374 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > glisse 450 700 450 1000
+#6 DOIGT welcome_empty « Empezar de cero »
+#7 ROUTE welcome | MODE simple | EMPREINTE 31a927fdd4 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 500 786
+#7 DOIGT welcome_demo « Escuchar una demo »
+#8 ROUTE mode_step | MODE simple | EMPREINTE a227a34e69 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 400 760
+#8 DOIGT mode_card_simple « Simple »
+#9 ROUTE dialogue:demo_ready | MODE simple | EMPREINTE a18f430994 | project=p-0d04a9dc no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 474 769
+#9 DOIGT demo_play «  Escuchar »
+#10 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE b116ebb169 | project=p-0d04a9dc no tuto
+#10 SON Son : le morceau joue (partie « A »).
+#10 > touche 541 1155
+#10 DOIGT thumb_more « Más opciones »
+#11 ROUTE plus | MODE simple | EMPREINTE 548b268bc6 | project=p-0d04a9dc no tuto
+#11 SON Son : le morceau joue (partie « A »).
+#11 > touche 135 830
+#11 DOIGT plus_projects « Mis proyectos »
+#12 ROUTE dialogue:projects | MODE simple | EMPREINTE 4a4af928bb | project=p-0d04a9dc no tuto
+#12 SON Son : le morceau joue (partie « B »).
+#12 > touche 560 265
+#12 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=12 target="project_new « Nueva canción: estilo, demo o vacío »" found=oui covered_by=- bounds=- why=hors-de-portee at=560,265 more="main d'une main, la droite, écran 616x1371"
+#13 ROUTE dialogue:projects | MODE simple | EMPREINTE 3208bb2c17 | project=p-0d04a9dc no tuto
+#13 SON Son : le morceau joue (partie « B »).
+#13 > glisse 450 700 450 1100
+#13 DOIGT project_p-0d04a9dc « Demo · Acid house »
+#14 ROUTE dialogue:projects | MODE simple | EMPREINTE 4a4af928bb | project=p-0d04a9dc no tuto
+#14 SON Son : le morceau joue (partie « B »).
+#14 > retour
+#14 RETOUR
+#15 ROUTE launch | MODE simple | EMPREINTE aebcffb50a | project=p-0d04a9dc no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT CONTRAST « Simple » 4.44:1 (needs 4.5:1, 13 sp)
+#15 > glisse 450 950 450 350
+#15 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=15 target="launch_continue « Continuar »" found=oui covered_by=- bounds=- why=hors-de-portee at=450,350 more="main d'une main, la droite, écran 616x1371"
+#16 ROUTE launch | MODE simple | EMPREINTE c8cfbb8fdc | project=p-0d04a9dc no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 510 555
+#16 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=16 target="launch_new « Nueva canción »" found=oui covered_by=- bounds=- why=hors-de-portee at=510,555 more="main d'une main, la droite, écran 616x1371"
+#17 ROUTE launch | MODE simple | EMPREINTE c8cfbb8fdc | project=p-0d04a9dc no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 524 1257
+#17 DOIGT scroll_hint « ↓ 4 más »
+#18 ROUTE launch | MODE simple | EMPREINTE c8158269a0 | project=p-0d04a9dc no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT CONTRAST « Un estilo con un toque, o “Hazme un tema”. » 1.32:1 (needs 4.5:1, 14 sp)
+#18 > touche 308 1161
+#18 DOIGT launch_missions « Mi primera canción, con la Guía »
+#19 ROUTE dialogue:wizard | MODE simple | EMPREINTE f24f15a309 | project=p-0d04a9dc no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 308 840
+#19 DOIGT wizard_family_Autres « Otros »
+#20 ROUTE dialogue:wizard | MODE simple | EMPREINTE a40ebe9563 | project=p-0d04a9dc no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT CUT « El ritmo latino que hace bailar en todas partes: el “bum-chi-bum-chi” del dembow, un bajo redondo y acordes que se contonean. » ellipsized (« … »)
+#20 LAYOUT CUT « El pop de Nigeria y Ghana: un groove flexible y bailable, percusiones que se responden y melodías soleadas. » ellipsized (« … »)
+#20 LAYOUT CUT « Como referencia: Rema & Selena Gomez – Calm Down (2022) » ellipsized (« … »)
+#20 LAYOUT CUT « El sonido de los 80 vuelto a poner de moda (Stranger Things, Blinding Lights): una caja enorme que resuena, un bajo que pulsa sin parar y notas de sinte en bucle. » ellipsized (« … »)
+#20 > glisse 500 1200 500 900
+#20 DOIGT wizard_style_afrobeats « Afrobeats »
+#21 ROUTE dialogue:wizard | MODE simple | EMPREINTE 185336ec00 | project=p-0d04a9dc no tuto
+#21 SON Son : rien ne joue.
+#21 LAYOUT CUT « El pop de las radios de hoy: un ritmo simple que da ganas de moverse, los cuatro acordes que se oyen en todas partes y una melodía pegadiza. ¡Solo falta tu voz! » ellipsized (« … »)
+#21 > glisse 500 750 500 1200
+#21 DOIGT wizard_style_reggaeton « Reggaetón »
+#22 ROUTE dialogue:wizard | MODE simple | EMPREINTE a40ebe9563 | project=p-0d04a9dc no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 480 570
+#22 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=22 target="wizard_family_House « House »" found=oui covered_by=- bounds=- why=hors-de-portee at=480,570 more="main d'une main, la droite, écran 616x1371"
+#23 ROUTE dialogue:wizard | MODE simple | EMPREINTE dcca48f4cc | project=p-0d04a9dc no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 572 588
+#23 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=23 target="wizard_family_House « House »" found=oui covered_by=- bounds=- why=hors-de-portee at=572,588 more="main d'une main, la droite, écran 616x1371"
+#24 ROUTE dialogue:wizard | MODE simple | EMPREINTE dcca48f4cc | project=p-0d04a9dc no tuto
+#24 SON Son : rien ne joue.
+#24 > glisse 500 1200 500 900
+#24 DOIGT wizard_style_afrobeats « Afrobeats »
+#25 ROUTE dialogue:wizard | MODE simple | EMPREINTE 185336ec00 | project=p-0d04a9dc no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 400 1167
+#25 DOIGT wizard_style_pop « Pop »
+#26 ROUTE dialogue:wizard | MODE simple | EMPREINTE f2fd4f42e6 | project=p-0d04a9dc no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 336 1305
+#26 DOIGT wizard_style_play_pop «  Crear y escuchar »
+#27 ROUTE dialogue:wizard | MODE simple | EMPREINTE 79346a5652 | project=p-0d04a9dc no tuto
+#27 SON Son : rien ne joue.
+#27 > attends 5
+#28 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 96b9882b4d | project=p-1909dd8a no tuto
+#28 SON Son : le morceau joue (partie « E »).
+#28 > touche 560 550
+#28 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=28 target="guide_bar « Guía »" found=oui covered_by=- bounds=- why=hors-de-portee at=560,550 more="main d'une main, la droite, écran 616x1371"
+#29 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f23e40c60c | project=p-1909dd8a no tuto
+#29 SON Son : le morceau joue (partie « E »).
+#29 > touche 60 1240
+#29 DOIGT tab_simple_Morceau « Mi canción »
+#30 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 68daa89c99 | project=p-1909dd8a no tuto
+#30 SON Son : le morceau joue (partie « E »).
+#30 > retour
+#30 RETOUR
+#31 ROUTE launch | MODE simple | EMPREINTE 8431498a1e | project=p-1909dd8a no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 480 700
+#31 DOIGT launch_projects « Mis proyectos »
+#32 ROUTE dialogue:projects | MODE simple | EMPREINTE 3e493616e1 | project=p-1909dd8a no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 460 635
+#32 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=32 target="project_p-1909dd8a « Pop »" found=oui covered_by=- bounds=- why=hors-de-portee at=460,635 more="main d'une main, la droite, écran 616x1371"
+#33 ROUTE dialogue:projects | MODE simple | EMPREINTE 0b4240f124 | project=p-1909dd8a no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 570 650
+#33 DOIGT project_p-1909dd8a « Pop »
+#34 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 152d5acf01 | project=p-1909dd8a no tuto
+#34 SON Son : rien ne joue.
+#34 > glisse 400 1020 400 640
+#34 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=34 target="simple_track_inst:2 « Lead »" found=oui covered_by=- bounds=- why=hors-de-portee at=400,640 more="main d'une main, la droite, écran 616x1371"
+#35 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a7bec6b102 | project=p-1909dd8a no tuto
+#35 SON Son : rien ne joue.
+#35 > glisse 400 1020 400 640
+#35 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=35 target="simple_track_inst:2 « Lead »" found=oui covered_by=- bounds=- why=hors-de-portee at=400,640 more="main d'une main, la droite, écran 616x1371"
+#36 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a7bec6b102 | project=p-1909dd8a no tuto
+#36 SON Son : rien ne joue.
+#36 > glisse 590 1040 590 700
+#36 DOIGT rien
+#37 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7ab9130750 | project=p-1909dd8a no tuto
+#37 SON Son : rien ne joue.
+#37 LAYOUT OVERLAP « Cambiar el sonido » over the touchable « Tempo: 116 golpes por minuto Cambiar el  » (43 x 4 dp)
+#37 LAYOUT OVERLAP « Cambiar el sonido » over the touchable « Tocar desde una parte » (61 x 4 dp)
+#37 > glisse 590 1040 590 700
+#37 DOIGT rien
+#38 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE f0645ad992 | project=p-1909dd8a no tuto
+#38 SON Son : rien ne joue.
+#38 > glisse 590 1040 590 700
+#38 DOIGT rien
+#39 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6a8a34cb33 | project=p-1909dd8a no tuto
+#39 SON Son : rien ne joue.
+#39 LAYOUT OVERLAP « 100 compases · 3:27 » over the touchable « Tempo: 116 golpes por minuto Cambiar el  » (77 x 4 dp)
+#39 LAYOUT OVERLAP « 100 compases · 3:27 » over the touchable « Tocar desde una parte » (64 x 4 dp)
+#39 > glisse 590 1040 590 700
+#39 DOIGT rien
+#40 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 9cb3cd5b05 | project=p-1909dd8a no tuto
+#40 SON Son : rien ne joue.
+#40 > glisse 590 1040 590 700
+#40 DOIGT rien
+#41 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6bd9eec1aa | project=p-1909dd8a no tuto
+#41 SON Son : rien ne joue.
+#41 > glisse 590 1040 590 700
+#41 DOIGT rien
+#42 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE e470db0cd4 | project=p-1909dd8a no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 366 901
+#42 DOIGT add_part_3 « + D · Puente »
+#43 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7e5d45af34 | project=p-1909dd8a no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 76 1155
+#43 DOIGT thumb_undo « Deshacer »
+#44 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 3ffe32bea9 | project=p-1909dd8a no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 150 901
+#44 DOIGT add_part_4 « + E · Pre-estribillo »
+#45 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 809e1cb6dc | project=p-1909dd8a no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT OVERLAP « 16 comp.  ·  Ver los trozos (5) » over the touchable « Tempo: 116 golpes por minuto Cambiar el  » (21 x 4 dp)
+#45 LAYOUT OVERLAP « 16 comp.  ·  Ver los trozos (5) » over the touchable « Tocar desde una parte » (141 x 4 dp)
+#45 > touche 76 1155
+#45 DOIGT thumb_undo « Deshacer »
+#46 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 25239dd031 | project=p-1909dd8a no tuto
+#46 SON Son : rien ne joue.
+#46 > glisse 590 750 590 980
+#46 DOIGT rien
+#47 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 5ad24c439c | project=p-1909dd8a no tuto
+#47 SON Son : rien ne joue.
+#47 LAYOUT OVERLAP « B · Estrofa » over the touchable « Tempo: 116 golpes por minuto Cambiar el  » (21 x 4 dp)
+#47 LAYOUT OVERLAP « B · Estrofa » over the touchable « Tocar desde una parte » (57 x 4 dp)
+#47 > touche 160 860
+#47 DOIGT add_part_2 « + C · Estribillo »
+#48 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 4a0cd2b170 | project=p-1909dd8a no tuto
+#48 SON Son : rien ne joue.
+#48 > glisse 590 740 590 1030
+#48 DOIGT rien
+#49 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 12b060806b | project=p-1909dd8a no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT OVERLAP « C · Estribillo » over the touchable « Tempo: 116 golpes por minuto Cambiar el  » (21 x 4 dp)
+#49 LAYOUT OVERLAP « C · Estribillo » over the touchable « Tocar desde una parte » (70 x 4 dp)
+#49 > touche 559 1251
+#49 DOIGT tab_simple_Envoyer « Compartir »
+#50 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 4e0ecc2581 | project=p-1909dd8a no tuto
+#50 SON Son : rien ne joue.
+#50 > glisse 590 1040 590 700
+#50 DOIGT rien
+#51 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 4e0ecc2581 | project=p-1909dd8a no tuto
+#51 SON Son : rien ne joue.
+#51 > glisse 480 1020 480 730
+#51 DOIGT share_my_exports « Mis archivos »
+#52 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 4e0ecc2581 | project=p-1909dd8a no tuto
+#52 SON Son : rien ne joue.
+#52 RIEN NE CHANGE (3 écrans identiques)
+#52 > touche 286 992
+#52 DOIGT share_my_exports « Mis archivos »
+#53 ROUTE dialogue:my_exports | MODE simple | EMPREINTE 46be35fe8a | project=p-1909dd8a no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 529 799
+#53 DOIGT my_exports_close « Cerrar »
+#54 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 4e0ecc2581 | project=p-1909dd8a no tuto
+#54 SON Son : rien ne joue.
+#54 > glisse 595 940 595 690
+#54 DOIGT rien
+#55 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 4e0ecc2581 | project=p-1909dd8a no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 502 185
+#55 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=55 target="share_more_below « Más abajo »" found=oui covered_by=- bounds=- why=hors-de-portee at=502,185 more="main d'une main, la droite, écran 616x1371"
+#56 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE cb5ae264d5 | project=p-1909dd8a no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 308 881
+#56 DOIGT share_go «   Compartir »
+#57 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 53f557edb7 | project=p-1909dd8a no tuto
+#57 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#57 > attends 8
+#58 ROUTE dialogue:share_progress | MODE simple | EMPREINTE b68cd5e5bf | project=p-1909dd8a no tuto
+#58 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#58 > attends 4
+#59 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 53f557edb7 | project=p-1909dd8a no tuto
+#59 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#59 > attends 10
+#59 PARTAGE Pop-canción-20261224-051448.m4a
+#60 ROUTE dialogue:« Compartir mi canción · Pop-can » | MODE simple | EMPREINTE 597d92a02e | project=p-1909dd8a no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 340 877
+#60 DOIGT vue « Files »
+#61 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE c197a62687 | project=p-1909dd8a no tuto
+#61 SON Son : rien ne joue.
+#61 LAYOUT CONTRAST « Sin saturación. » 2.79:1 (needs 4.5:1, 13 sp)
+#61 LAYOUT CONTRAST « Archivo M4A: ligero, se reproduce en cualquier dispositivo. » 3.53:1 (needs 4.5:1, 13 sp)
+#61 LAYOUT CONTRAST « Ver mis archivos » 3.57:1 (needs 4.5:1, 14 sp)
+#61 LAYOUT CONTRAST « OK » 3.57:1 (needs 4.5:1, 14 sp)
+#61 > touche 377 852
+#61 DOIGT share_bilan_files « Ver mis archivos »
+#62 ROUTE dialogue:my_exports | MODE simple | EMPREINTE b72806dca2 | project=p-1909dd8a no tuto
+#62 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#62 > touche 529 835
+#62 DOIGT my_exports_close « Cerrar »
+#63 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE c1c46ef05c | project=p-1909dd8a no tuto
+#63 SON Son : rien ne joue.
+#63 > glisse 480 1020 480 660
+#63 DOIGT share_my_exports « Mis archivos »
+#64 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE c1c46ef05c | project=p-1909dd8a no tuto
+#64 SON Son : rien ne joue.
+#64 > glisse 600 718 600 648
+#64 DOIGT rien
+#65 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 6e11426cb3 | project=p-1909dd8a no tuto
+#65 SON Son : rien ne joue.
+#65 > glisse 600 718 600 648
+#65 DOIGT rien
+#66 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 4f9a7549a3 | project=p-1909dd8a no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT OVERLAP « Guardado en Música › BenStudio:
+⁨Pop-canción-20261224-051448.m4a⁩ » over the touchable « Tempo: 116 golpes por minuto Cambiar el  » (85 x 4 dp)
+#66 LAYOUT OVERLAP « Guardado en Música › BenStudio:
+⁨Pop-canción-20261224-051448.m4a⁩ » over the touchable « Tocar desde una parte » (141 x 4 dp)
+#66 LAYOUT CONTRAST « Guardado en Música › BenStudio:
+⁨Pop-canción-20261224-051448.m4a⁩ » 2.79:1 (needs 4.5:1, 14 sp)
+#66 > glisse 600 718 600 648
+#66 DOIGT rien
+#67 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 9018a5346c | project=p-1909dd8a no tuto
+#67 SON Son : rien ne joue.
+#67 LAYOUT OVERLAP « Nombre » over the touchable « Tempo: 116 golpes por minuto Cambiar el  » (48 x 4 dp)
+#67 > glisse 600 718 600 648
+#67 DOIGT rien
+#68 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 1db468e095 | project=p-1909dd8a no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 400 695
+#68 DOIGT share_video «   Vídeo para redes sociales · 30 s »
+#69 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE df0fc56d67 | project=p-1909dd8a no tuto
+#69 SON Son : rien ne joue.
+#69 LAYOUT OVERLAP « Vídeo para redes sociales » over the touchable « Cerrar panel » (271 x 28 dp)
+#69 LAYOUT OVERLAP « En vertical (9:16) para stories, TikTok o Reels: la forma de onda, el nombre de las partes, tu título. » over the touchable « Cerrar panel » (237 x 60 dp)
+#69 LAYOUT OVERLAP « Una copia va a Películas › BenStudio. » over the touchable « Cerrar panel » (225 x 18 dp)
+#69 LAYOUT OVERLAP « ¿Qué parte? » over the touchable « Cerrar panel » (80 x 20 dp)
+#69 LAYOUT OVERLAP « 1. Intro » over the touchable « Cerrar panel » (46 x 20 dp)
+#69 LAYOUT OVERLAP « 2. Estrofa » over the touchable « Cerrar panel » (66 x 20 dp)
+#69 LAYOUT OVERLAP « 3. Pre-estribillo » over the touchable « Cerrar panel » (106 x 20 dp)
+#69 LAYOUT OVERLAP « 4. Pre-estribillo 2 » over the touchable « Cerrar panel » (20 x 20 dp)
+#69 LAYOUT OVERLAP « 15 s » over the touchable « Cerrar panel » (26 x 20 dp)
+#69 LAYOUT OVERLAP « 30 s » over the touchable « Cerrar panel » (30 x 20 dp)
+#69 LAYOUT OVERLAP « 60 s » over the touchable « Cerrar panel » (30 x 20 dp)
+#69 LAYOUT OVERLAP «   Crear el vídeo » over the touchable « Cerrar panel » (117 x 24 dp)
+#69 LAYOUT OVERLAP « Menos de un minuto, en general. » over the touchable « Cerrar panel » (197 x 18 dp)
+#69 > glisse 560 1080 160 1080
+#69 DOIGT dans:video_parts « 4. Pre-estribillo 2 »
+#70 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 6ef925f804 | project=p-1909dd8a no tuto
+#70 SON Son : rien ne joue.
+#70 LAYOUT OVERLAP « 3. Pre-estribillo » over the touchable « Cerrar panel » (53 x 20 dp)
+#70 LAYOUT OVERLAP « 4. Pre-estribillo 2 » over the touchable « Cerrar panel » (119 x 20 dp)
+#70 LAYOUT OVERLAP « 5. Estribillo » over the touchable « Cerrar panel » (78 x 20 dp)
+#70 LAYOUT OVERLAP « 6. Estribillo » over the touchable « Cerrar panel » (4 x 20 dp)
+#70 > touche 278 1170
+#70 DOIGT dans:video_lengths « 60 s »
+#71 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE aec19766bb | project=p-1909dd8a no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 308 1266
+#71 DOIGT video_create «   Crear el vídeo »
+#72 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE a3f15aaa43 | project=p-1909dd8a no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT OVERLAP « 60 segundos alrededor de “Estribillo” » over the touchable « Cerrar panel » (176 x 40 dp)
+#72 LAYOUT OVERLAP « Estoy creando el sonido de tu vídeo: 6 %. » over the touchable « Cerrar panel » (276 x 20 dp)
+#72 LAYOUT OVERLAP « Cancelar » over the touchable « Cerrar panel » (61 x 20 dp)
+#72 > touche 308 1317
+#72 DOIGT video_cancel « Cancelar »
+#73 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE b6a5c7c0c9 | project=p-1909dd8a no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 80 1170
+#73 DOIGT dans:video_lengths « 15 s »
+#74 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE e0db438a56 | project=p-1909dd8a no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 308 1266
+#74 DOIGT video_create «   Crear el vídeo »
+#75 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE a818dbe043 | project=p-1909dd8a no tuto
+#75 SON Son : rien ne joue.
+#75 LAYOUT OVERLAP « 15 segundos alrededor de “Estribillo” » over the touchable « Cerrar panel » (173 x 40 dp)
+#75 LAYOUT OVERLAP « Estoy creando el sonido de tu vídeo: 9 %. » over the touchable « Cerrar panel » (276 x 20 dp)
+#75 > attends 15
+#76 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE ad851b467c | project=p-1909dd8a no tuto
+#76 SON Son : rien ne joue.
+#76 LAYOUT OVERLAP « Estoy creando el sonido de tu vídeo: 24 %. » over the touchable « Cerrar panel » (285 x 20 dp)
+#76 > attends 60
+#77 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE ad851b467c | project=p-1909dd8a no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT OVERLAP « Estoy creando el sonido de tu vídeo: 36 %. » over the touchable « Cerrar panel » (285 x 20 dp)
+#77 > attends 60
+#78 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE df6d558fbd | project=p-1909dd8a no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT OVERLAP « Estoy creando el sonido de tu vídeo: 37 %. » over the touchable « Cerrar panel » (284 x 20 dp)
+#78 > attends 60
+#79 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE df6d558fbd | project=p-1909dd8a no tuto
+#79 SON Son : rien ne joue.
+#79 > attends 30
+#80 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE cd3efbbfe2 | project=p-1909dd8a no tuto
+#80 SON Son : rien ne joue.
+#80 LAYOUT OVERLAP « Estoy montando las imágenes de tu vídeo: 88 %. » over the touchable « Cerrar panel » (323 x 20 dp)
+#80 > attends 15
+#80 PARTAGE Pop-video-20261224-051600.mp4
+#81 ROUTE dialogue:« Compartir el vídeo · Pop-video » | MODE simple | EMPREINTE 931e6dd5dd | project=p-1909dd8a no tuto
+#81 SON Son : rien ne joue.
+#81 > retour
+#81 RETOUR
+#82 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 77e5d260de | project=p-1909dd8a no tuto
+#82 SON Son : rien ne joue.
+#82 LAYOUT OVERLAP « Tu vídeo está listo. » over the touchable « Cerrar panel » (124 x 20 dp)
+#82 LAYOUT OVERLAP «   Compartir el vídeo » over the touchable « Cerrar panel » (154 x 24 dp)
+#82 LAYOUT OVERLAP « Hacer otro » over the touchable « Cerrar panel » (71 x 20 dp)
+#82 > touche 308 1221
+#82 DOIGT video_share «   Compartir el vídeo »
+#82 PARTAGE Pop-video-20261224-051600.mp4
+#83 ROUTE dialogue:« Compartir el vídeo · Pop-video » | MODE simple | EMPREINTE 931e6dd5dd | project=p-1909dd8a no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 308 589
+#83 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=83 target="vue « WhatsApp »" found=oui covered_by=- bounds=- why=hors-de-portee at=308,589 more="main d'une main, la droite, écran 616x1371"
+#84 ROUTE dialogue:« Compartir el vídeo · Pop-video » | MODE simple | EMPREINTE bda04a809c | project=p-1909dd8a no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 450 733
+#84 DOIGT vue « Gmail »
+#85 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 78d88ff2f7 | project=p-1909dd8a no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 308 1317
+#85 DOIGT video_again « Hacer otro »
+#86 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE e0db438a56 | project=p-1909dd8a no tuto
+#86 SON Son : rien ne joue.
+#86 > glisse 560 1080 100 1080
+#86 DOIGT dans:video_parts « 4. Pre-estribillo 2 »
+#87 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 4d8be2616c | project=p-1909dd8a no tuto
+#87 SON Son : rien ne joue.
+#87 LAYOUT OVERLAP « 3. Pre-estribillo » over the touchable « Cerrar panel » (13 x 20 dp)
+#87 LAYOUT OVERLAP « 6. Estribillo » over the touchable « Cerrar panel » (44 x 20 dp)
+#87 LAYOUT CONTRAST « 3. Pre-estribillo » 2.17:1 (needs 4.5:1, 14 sp)
+#87 > touche 565 1080
+#87 DOIGT dans:video_parts « 6. Estribillo »
+#88 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 192d980fac | project=p-1909dd8a no tuto
+#88 SON Son : rien ne joue.
+#88 > touche 308 1266
+#88 DOIGT video_create «   Crear el vídeo »
+#89 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE a818dbe043 | project=p-1909dd8a no tuto
+#89 SON Son : rien ne joue.
+#89 > retour
+#89 RETOUR
+#90 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE c3827acd50 | project=p-1909dd8a no tuto
+#90 SON Son : rien ne joue.
+#90 LAYOUT OVERLAP « Estoy creando el sonido de tu vídeo: 21 %. » over the touchable « Cerrar panel » (282 x 20 dp)
+#90 > touche 308 1317
+#90 DOIGT video_cancel « Cancelar »
+#91 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE e0db438a56 | project=p-1909dd8a no tuto
+#91 SON Son : rien ne joue.
+#91 > retour
+#91 RETOUR
+#92 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 1db468e095 | project=p-1909dd8a no tuto
+#92 SON Son : rien ne joue.
+#92 > glisse 600 720 600 645
+#92 DOIGT rien
+#93 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 1db468e095 | project=p-1909dd8a no tuto
+#93 SON Son : rien ne joue.
+#93 > glisse 600 720 600 645
+#93 DOIGT rien
+#94 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 1db468e095 | project=p-1909dd8a no tuto
+#94 SON Son : rien ne joue.
+#94 RIEN NE CHANGE (3 écrans identiques)
+#94 > glisse 600 712 600 642
+#94 DOIGT rien
+#95 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 08b2a00f6c | project=p-1909dd8a no tuto
+#95 SON Son : rien ne joue.
+#95 LAYOUT OVERLAP « 27 pasajes · 10 partes distintas » over the touchable « Tempo: 116 golpes por minuto Cambiar el  » (27 x 4 dp)
+#95 LAYOUT OVERLAP « 27 pasajes · 10 partes distintas » over the touchable « Tocar desde una parte » (111 x 4 dp)
+#95 LAYOUT CONTRAST « 27 pasajes · 10 partes distintas » 4.03:1 (needs 4.5:1, 14 sp)
+#95 > touche 440 706
+#95 DOIGT share_other « Más archivos »
+#96 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE fc6c6c710e | project=p-1909dd8a no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 220 770
+#96 DOIGT export_target_STREAMING « Streaming · −14 LUFS »
+#97 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 84a1678429 | project=p-1909dd8a no tuto
+#97 SON Son : rien ne joue.
+#97 > glisse 500 1010 500 640
+#97 DOIGT rien
+#98 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5e0b862676 | project=p-1909dd8a no tuto
+#98 SON Son : rien ne joue.
+#98 LAYOUT OVERLAP « M4A · para compartir » over the touchable « Tempo: 116 BPM Cambiar el tempo » (47 x 4 dp)
+#98 LAYOUT OVERLAP « M4A · para compartir » over the touchable « Tocar desde una parte » (91 x 4 dp)
+#98 LAYOUT OVERLAP « WAV · calidad máx. » over the touchable « Tocar desde una parte » (6 x 4 dp)
+#98 LAYOUT OVERLAP « WAV · calidad máx. » over the touchable « Repetir la parte en vez de tocar la canc » (82 x 4 dp)
+#98 > touche 308 793
+#98 DOIGT export « Crear el archivo del tema »
+#99 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 09f26cc028 | project=p-1909dd8a no tuto
+#99 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#99 LAYOUT OVERLAP « Todas las partes de Estructura, en orden. » over the touchable « Tempo: 116 BPM Cambiar el tempo » (63 x 4 dp)
+#99 LAYOUT OVERLAP « Todas las partes de Estructura, en orden. » over the touchable « Tocar desde una parte » (136 x 4 dp)
+#99 LAYOUT OVERLAP « Todas las partes de Estructura, en orden. » over the touchable « Repetir la parte en vez de tocar la canc » (7 x 4 dp)
+#99 LAYOUT CONTRAST « Todas las partes de Estructura, en orden. » 1.30:1 (needs 4.5:1, 13 sp)
+#99 > attends 20
+#100 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 8aceb95322 | project=p-1909dd8a no tuto
+#100 SON Son : rien ne joue.
+#100 > glisse 590 700 590 1040
+#100 DOIGT rien
+#101 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5ead695c2b | project=p-1909dd8a no tuto
+#101 SON Son : rien ne joue.
+#101 > glisse 590 700 590 980
+#101 DOIGT rien
+#102 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 7d5e6fdb5c | project=p-1909dd8a no tuto
+#102 SON Son : rien ne joue.
+#102 > touche 419 763
+#102 DOIGT export_target_CLUB « Club · −8 LUFS »
+#103 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE c5470839d7 | project=p-1909dd8a no tuto
+#103 SON Son : rien ne joue.
+#103 > glisse 500 1010 500 690
+#103 DOIGT rien (texte « Fuerte, como en un club (−8 LUFS), medid »)
+#104 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE ad8cea123d | project=p-1909dd8a no tuto
+#104 SON Son : rien ne joue.
+#104 > touche 308 1001
+#104 DOIGT export « Crear el archivo del tema »
+#105 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 32ac29295d | project=p-1909dd8a no tuto
+#105 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#105 > attends 20
+#106 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e7c730de19 | project=p-1909dd8a no tuto
+#106 SON Son : rien ne joue.
+#106 LAYOUT OVERLAP « Auto (Pop) · −9 LUFS » over the touchable « Tempo: 116 BPM Cambiar el tempo » (47 x 4 dp)
+#106 LAYOUT OVERLAP « Auto (Pop) · −9 LUFS » over the touchable « Tocar desde una parte » (89 x 4 dp)
+#106 LAYOUT OVERLAP « Desactivado » over the touchable « Tocar desde una parte » (8 x 4 dp)
+#106 LAYOUT OVERLAP « Desactivado » over the touchable « Repetir la parte en vez de tocar la canc » (42 x 4 dp)
+#106 > touche 555 1155
+#106 DOIGT thumb_share « Compartir mi canción »
+#106 DIALOGUE 0.3 s
+#107 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 36c67f8420 | project=p-1909dd8a no tuto
+#107 SON Son : rien ne joue.
+#107 LAYOUT OVERLAP « ¿Listo para compartir? » over the touchable « Cerrar panel » (235 x 28 dp)
+#107 LAYOUT OVERLAP « ↓ Más abajo » over the touchable « Cerrar panel » (68 x 17 dp)
+#107 LAYOUT OVERLAP « Guardado en Música › BenStudio:
+⁨Pop-canción-club-20261224-052131.m4a⁩ » over the touchable « Cerrar panel » (279 x 40 dp)
+#107 LAYOUT OVERLAP « Nombre » over the touchable « Cerrar panel » (48 x 18 dp)
+#107 LAYOUT OVERLAP « 3:43 » over the touchable « Cerrar panel » (48 x 27 dp)
+#107 LAYOUT OVERLAP « 27 pasajes · 10 partes distintas » over the touchable « Cerrar panel » (144 x 40 dp)
+#107 LAYOUT OVERLAP « Volumen: −8,0, fuerte, como la música de club » over the touchable « Cerrar panel » (185 x 36 dp)
+#107 LAYOUT OVERLAP « detalles » over the touchable « Cerrar panel » (43 x 9 dp)
+#107 LAYOUT OVERLAP « ? » over the touchable « Cerrar panel » (7 x 15 dp)
+#107 LAYOUT OVERLAP «  Escuchar » over the touchable « Cerrar panel » (67 x 20 dp)
+#107 LAYOUT OVERLAP « Renombrar también la canción » over the touchable « Cerrar panel » (201 x 20 dp)
+#107 LAYOUT OVERLAP « Volumen objetivo » over the touchable « Cerrar panel » (114 x 20 dp)
+#107 LAYOUT OVERLAP « Streaming » over the touchable « Cerrar panel » (70 x 20 dp)
+#107 LAYOUT OVERLAP « Club » over the touchable « Cerrar panel » (32 x 20 dp)
+#107 LAYOUT OVERLAP « Auto (estilo) » over the touchable « Cerrar panel » (84 x 20 dp)
+#107 LAYOUT OVERLAP « Desactivado » over the touchable « Cerrar panel » (85 x 20 dp)
+#107 LAYOUT OVERLAP « Todo listo: ningún solo olvidado, ninguna pista silenciada. » over the touchable « Cerrar panel » (307 x 40 dp)
+#107 LAYOUT OVERLAP «   Vídeo para redes sociales · 30 s » over the touchable « Cerrar panel » (185 x 20 dp)
+#107 LAYOUT OVERLAP « Más archivos » over the touchable « Cerrar panel » (90 x 20 dp)
+#107 LAYOUT OVERLAP « M4A · para compartir » over the touchable « Cerrar panel » (144 x 20 dp)
+#107 LAYOUT OVERLAP « WAV · calidad máx. » over the touchable « Cerrar panel » (131 x 20 dp)
+#107 LAYOUT OVERLAP «   Compartir » over the touchable « Cerrar panel » (88 x 24 dp)
+#107 LAYOUT OVERLAP « Mis archivos » over the touchable « Cerrar panel » (86 x 20 dp)
+#107 LAYOUT OVERLAP « Encontrar y compartir: M4A, WAV, vídeo, .zip » over the touchable « Cerrar panel » (205 x 36 dp)
+#107 > touche 286 1320
+#107 DOIGT share_my_exports « Mis archivos »
+#107 DIALOGUE 0.3 s
+#108 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 2bfbaa42a9 | project=p-1909dd8a no tuto
+#108 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#108 LAYOUT CONTRAST « Compartir » 2.83:1 (needs 4.5:1, 14 sp)
+#108 > touche 529 976
+#108 DOIGT my_exports_close « Cerrar »
+#108 DIALOGUE 0.2 s
+#109 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 36c67f8420 | project=p-1909dd8a no tuto
+#109 SON Son : rien ne joue.
+#109 > touche 308 918
+#109 DOIGT share_video «   Vídeo para redes sociales · 30 s »
+#109 DIALOGUE 0.3 s
+#110 ROUTE dialogue:video_sheet | MODE pro | EMPREINTE e0db438a56 | project=p-1909dd8a no tuto
+#110 SON Son : rien ne joue.
+#110 > touche 80 1170
+#110 DOIGT dans:video_lengths « 15 s »
+#110 DIALOGUE 0.2 s
+#111 ROUTE dialogue:video_sheet | MODE pro | EMPREINTE e0db438a56 | project=p-1909dd8a no tuto
+#111 SON Son : rien ne joue.
+#111 > touche 308 1266
+#111 DOIGT video_create «   Crear el vídeo »
+#111 DIALOGUE 0.2 s
+#112 ROUTE dialogue:video_sheet | MODE pro | EMPREINTE 43d20ef232 | project=p-1909dd8a no tuto
+#112 SON Son : rien ne joue.
+#112 > touche 560 690
+#112 DOIGT #6695 « Cerrar panel »
+#112 DIALOGUE 0.2 s
+#113 ROUTE dialogue:video_sheet | MODE pro | EMPREINTE ad851b467c | project=p-1909dd8a no tuto
+#113 SON Son : rien ne joue.
+#113 LAYOUT OVERLAP « Estoy creando el sonido de tu vídeo: 22 %. » over the touchable « Cerrar panel » (285 x 20 dp)
+#113 > attends 20
+#113 DIALOGUE 5.2 s
+#114 ROUTE dialogue:video_sheet | MODE pro | EMPREINTE cd3efbbfe2 | project=p-1909dd8a no tuto
+#114 SON Son : rien ne joue.
+#114 > attends 20
+#114 PARTAGE Pop-video-20261224-052229.mp4
+#114 DIALOGUE 2.3 s
+#115 ROUTE dialogue:« Compartir el vídeo · Pop-video » | MODE pro | EMPREINTE 4f460b57e3 | project=p-1909dd8a no tuto
+#115 SON Son : rien ne joue.
+#115 > retour
+#115 RETOUR
+#115 DIALOGUE 0.2 s
+#116 ROUTE dialogue:video_sheet | MODE pro | EMPREINTE 77e5d260de | project=p-1909dd8a no tuto
+#116 SON Son : rien ne joue.
+#116 > retour
+#116 RETOUR
+#116 DIALOGUE 0.3 s
+#117 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e7c730de19 | project=p-1909dd8a no tuto
+#117 SON Son : rien ne joue.
+#117 > fin
+#117 BENCH-VERDICT ok where=seat.fin
+#117 FIN : fin

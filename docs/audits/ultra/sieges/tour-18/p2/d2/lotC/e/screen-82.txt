@@ -1,0 +1,24 @@
+Écran 82 (540x1170)
+dessin @ 270,36
+texte « Suara dari: Melodi » @ 168,108
+texte « Tutup » @ 467,108
+texte « Sentuh suara: ia menggantikan suara trek ini di seluruh lagu. » @ 270,186
+icône ← @ 60,264
+texte « Lead » @ 306,264
+bouton (éclair) (dents de scie) « Lead Saw · ditahan » @ 270,360
+icône ☆ @ 468,360
+bouton (éclair) (créneaux) « Lead square Square · ditahan » @ 270,468
+icône ☆ @ 468,468
+bouton (éclair) (dents de scie) « Lead acid Saw · ditahan » @ 270,576
+icône ☆ @ 468,576
+bouton (éclair) (dents de scie) « Supersaw Saw · 7 suara · ditahan » @ 270,684
+icône ☆ @ 468,684
+bouton (éclair) (dents de scie) « Lead trance Saw · 4 suara · ditahan » @ 270,792
+icône ☆ @ 468,792
+bouton (éclair) (dents de scie) « Hoover Saw · 7 suara · ditahan » @ 270,900
+icône ☆ @ 468,900
+bouton (dé) « Acak » @ 144,1002
+bouton ★ « Simpan suara ini » @ 396,1002
+titre « INSTRUMEN ASLI » @ 130,1071
+texte « Direkam not demi not. Unduh sekali saja (disarankan Wi-Fi); sementara itu, trek memainkan suara synth. » @ 270,1122
+bouton « Grand piano Perlu diunduh: 11 MB » (touches de piano) [coupé] @ 270,1165

@@ -1,0 +1,11 @@
+Écran 22 (588x1278)
+dessin @ 294,639
+dessin @ 294,882
+texte « Pad 1: what do you put on it? » @ 249,939
+texte « Now: Vocals 1 » @ 93,993
+bouton (notes sur une pile) « My library » @ 110,1092
+bouton (barres de son) « App sounds » @ 294,1092
+bouton (micro) « Record » @ 478,1092
+bouton (curseurs) «  Settings » @ 110,1212
+bouton (marque-page et +) «  Keep » @ 294,1212
+bouton (poubelle) «  Clear » @ 478,1212

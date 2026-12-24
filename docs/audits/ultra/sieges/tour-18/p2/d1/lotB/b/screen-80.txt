@@ -1,0 +1,41 @@
+Écran 80 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 116 Tempo » @ 60,123
+texte « A battuta 1/2 » @ 206,123
+bouton « ? » @ 495,123
+bouton « Accordi del brano A, B Mi Tocca per cambiare gli accordi di tutto il brano. » [coupé] @ 270,238
+icône ▶ @ 78,369
+texte « A · Parte 1 1 batt.  ·  suona » @ 306,369
+texte « × 1 » @ 324,428
+icône − [désactivé] @ 258,447
+icône + @ 390,447
+icône ⋮ @ 462,447
+icône ▶ @ 78,537
+texte « B · Parte 2 1 batt.  ·  dopo » @ 306,537
+icône − [désactivé] @ 258,615
+texte « × 1 » @ 324,596
+icône + @ 390,615
+icône ⋮ @ 462,615
+texte « Aggiungi: » @ 105,683
+bouton « + A » @ 102,757
+bouton « + B » @ 230,757
+bouton « + Nuova parte (copia di A) » [coupé] @ 255,809
+texte « Riprendi il tutorial » @ 135,863
+texte « Ricomincia il tutorial » @ 405,863
+icône ↶ « Annulla » @ 60,953
+image ↷ @ 165,940
+bouton ■ « il brano » @ 274,953
+texte « 116 Tempo » @ 379,953
+icône ⋮ « Altro » @ 480,953
+onglet (lignes et note) « Il mio brano » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « ●  REC » @ 304,1140
+texte « ✎  Annota » @ 404,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 134,1140

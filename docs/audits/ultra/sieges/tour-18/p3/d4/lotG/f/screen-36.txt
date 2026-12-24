@@ -1,0 +1,27 @@
+Écran 36 (540x1170)
+texte « Efectos · Bajo » @ 178,62
+texte « Efectos en uso: 6 de 8 » @ 203,133
+bouton « 1. Distorsión » [sélectionné] @ 270,196
+icône ⏻ @ 237,268
+icône ⌃ [désactivé] @ 309,268
+icône ⌄ @ 381,268
+icône ✕ @ 453,268
+bouton « Todo » [sélectionné] @ 240,346
+bouton « A · Intro » @ 386,346
+bouton « B · Subida » [coupé] @ 481,346
+texte « Suena en: » @ 112,346
+texte « Lleva el sonido al rojo: cálido (overdrive), espeso (fuzz), cortante (recorte) o metálico (foldback). » @ 270,442
+texte « Drive » @ 234,516
+texte « 72 % » @ 453,517
+curseur [état « 72 % », à 72 %, poignée @ 358,573] @ 270,573
+texte « Tono » @ 217,629
+texte « 5,2 kHz » @ 436,630
+curseur [état « 5,2 kHz », à 60 %, poignée @ 309,686] @ 270,686
+texte « Tipo » @ 209,742
+texte « Foldback » @ 428,743
+curseur [état « Foldback », à 80 %, poignée @ 388,799] @ 270,799
+texte « Mezcla » @ 234,855
+texte « 75 % » @ 453,856
+curseur [état « 75 % », à 75 %, poignée @ 369,912] @ 270,912
+bouton « 2. Bajo audible » @ 270,990
+texte « Cerrar » @ 426,1098

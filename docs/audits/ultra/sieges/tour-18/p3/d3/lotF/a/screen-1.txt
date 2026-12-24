@@ -1,0 +1,18 @@
+Écran 1 (1920x1200)
+bouton « 🇳🇱   Nederlands » ⌄ @ 1594,78
+texte « BenStudio » @ 422,168
+texte « Maak je muziek op je telefoon of tablet. » @ 514,213
+texte « Welkom! Maak je eigen muziek op je apparaat. Waar beginnen we mee? » @ 960,270
+bouton (étincelles) « Maak een nummer voor me De app componeert, jij luistert en past aan. » @ 579,390
+bouton (chapeau de diplômé) « Ik leer Je maakt het hele nummer zelf, stap voor stap: ik leg uit en ik controleer. » @ 1341,390
+bouton (casque) « Een demo beluisteren Een kant-en-klaar nummer, om te ontdekken wat je kunt doen. » @ 579,570
+bouton + « Vanaf nul beginnen Nog geen noten: een drumstel en een synth wachten op de jouwe. » @ 1341,570
+bouton (tête qui parle) « De zang uit een nummer halen Kies een nummer op je apparaat: de app splitst het in drums, bas, zang en de rest. » @ 579,750
+bouton (grille de pads) « Pad Live NIEUW Pads klaar om te spelen, je eigen geluiden, live-effecten. Het klinkt meteen. » → @ 1341,742
+bouton (micro) « Mijn stem of gitaar opnemen De microfoon neemt op over je muziek, precies in de maat. Een heel couplet in één keer, zonder eerst het nummer te bouwen. » @ 579,945
+bouton ★ ★ ★ « Uitdagingen Luister naar een ritme, speel het na op de pads: win sterren. » → @ 1341,922
+bouton « ↓ Verder omlaag » @ 1605,1086
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noteren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 828,1170

@@ -1,0 +1,6 @@
+Écran 79 (540x1170)
+texte « Bienvenue dans BenStudio » @ 245,396
+texte « Fais de la musique avec ton appareil : des rythmes, une basse Acid 303, un synthé, et même le remix de tes morceaux préférés. » @ 270,507
+texte « Tout est sauvegardé tout seul, à chaque geste. » @ 270,633
+texte « Passer » @ 84,759
+bouton « Suivant » @ 434,759

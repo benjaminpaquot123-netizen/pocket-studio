@@ -1,0 +1,16 @@
+dialogue:remix_home
+dialogue:remix_model_ask
+dialogue:remix_dest
+dialogue:song_import
+tab_Sons
+timeline_screen/tab_Structure
+session/tab_Structure
+dialogue:section_Intro
+dialogue:tl_open
+dialogue:timeline_help_text
+cut_screen/tab_Sons
+dialogue:tempo_sheet
+dialogue:projects
+dialogue:project_opening_projet-1
+dialogue:part_sheet
+launch

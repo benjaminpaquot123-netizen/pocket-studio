@@ -1,0 +1,9 @@
+Écran 79 (1200x540)
+dessin @ 600,80
+bouton (boîte, flèche vers le bas) « Song teilen (.zip) Für ein anderes Gerät oder als Sicherungskopie » › @ 578,154
+bouton « ? » @ 1028,150
+bouton « M4A · zum Teilen » [sélectionné] @ 263,300
+bouton « WAV · max. Qualität » @ 514,300
+bouton (trois points reliés) «   Teilen » @ 600,396
+bouton (dossier) « Meine Dateien » › @ 578,498
+bouton « ? » @ 1028,498

@@ -1,0 +1,945 @@
+#0 SIEGE lang=en device=phoneLand font=100 mode=simple theme=- fresh=non gestes.max=250 lit=oui main=both amenee=tuto:house:9
+#0 PREMIER ECRAN reel_s=0.4 simule_s=2.4 jvm_s=653.1 travail=non vide=non attente_s=0.0
+#0 AMENEE tuto:house:9
+#0 AMENEE > touche 600 306 (welcome_learn)
+#0 AMENEE > touche 319 279 (mode_card_simple)
+#0 AMENEE > touche 600 379 (tuto_style_house)
+#0 AMENEE chapitres 1 à 8 construits dans le projet
+#0 AMENEE > touche 1059 90 (tuto_chapters)
+#0 AMENEE > touche 600 480 (tuto_quit)
+#0 AMENEE > touche 300 444 (tuto_resume)
+#0 AMENEE chapitres 1 à 8 cochés (20 étapes)
+#0 AMENEE > touche 1059 48 (tuto_chapters)
+#0 AMENEE > touche 600 214 (tuto_chapter_8)
+#0 AMENEE prête (tuto_panel)
+#1 ROUTE tuto_panel | MODE simple | EMPREINTE 4a03b0b42a | project=p-40f20b50 tuto=house/Facile active=true step=map_intro done=20 chapters=1,2,3,4,5,6,7,8 playing=false
+#1 SON Son : rien ne joue.
+#1 LAYOUT OVERLAP « Energy » over « Intro » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Energy » over « 16 » (14 x 16 dp)
+#1 LAYOUT OVERLAP « Energy » over « Build-up » (45 x 16 dp)
+#1 LAYOUT OVERLAP « Energy » over « 8 » (8 x 16 dp)
+#1 LAYOUT OVERLAP « Energy » over « Drop » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Energy » over « Break » (37 x 16 dp)
+#1 LAYOUT OVERLAP « Energy » over « Drop 2 » (43 x 16 dp)
+#1 LAYOUT OVERLAP « Energy » over « End » (25 x 16 dp)
+#1 LAYOUT OVERLAP « Energy » over «  Intro » (33 x 16 dp)
+#1 LAYOUT OVERLAP « Energy » over «  Build-up » (45 x 16 dp)
+#1 LAYOUT OVERLAP « Energy » over «  Drop » (33 x 16 dp)
+#1 LAYOUT OVERLAP « Energy » over «  Break » (38 x 16 dp)
+#1 LAYOUT OVERLAP « Energy » over «  Drop 2 » (45 x 16 dp)
+#1 LAYOUT OVERLAP « Energy » over «  End » (27 x 16 dp)
+#1 LAYOUT OVERLAP « Energy » over « Each number: the part's length in bars. » (45 x 16 dp)
+#1 LAYOUT OVERLAP « Intro » over « 16 » (14 x 16 dp)
+#1 LAYOUT OVERLAP « Intro » over « Build-up » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Intro » over « 8 » (8 x 16 dp)
+#1 LAYOUT OVERLAP « Intro » over « Drop » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Intro » over « Break » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Intro » over « Drop 2 » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Intro » over « End » (25 x 16 dp)
+#1 LAYOUT OVERLAP « Intro » over «  Intro » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Intro » over «  Build-up » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Intro » over «  Drop » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Intro » over «  Break » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Intro » over «  Drop 2 » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Intro » over «  End » (27 x 16 dp)
+#1 LAYOUT OVERLAP « Intro » over « Each number: the part's length in bars. » (31 x 16 dp)
+#1 LAYOUT OVERLAP « 16 » over « Build-up » (14 x 16 dp)
+#1 LAYOUT OVERLAP « 16 » over « 8 » (8 x 16 dp)
+#1 LAYOUT OVERLAP « 16 » over « Drop » (14 x 16 dp)
+#1 LAYOUT OVERLAP « 16 » over « Break » (14 x 16 dp)
+#1 LAYOUT OVERLAP « 16 » over « Drop 2 » (14 x 16 dp)
+#1 LAYOUT OVERLAP « 16 » over « End » (14 x 16 dp)
+#1 LAYOUT OVERLAP « 16 » over «  Intro » (14 x 16 dp)
+#1 LAYOUT OVERLAP « 16 » over «  Build-up » (14 x 16 dp)
+#1 LAYOUT OVERLAP « 16 » over «  Drop » (14 x 16 dp)
+#1 LAYOUT OVERLAP « 16 » over «  Break » (14 x 16 dp)
+#1 LAYOUT OVERLAP « 16 » over «  Drop 2 » (14 x 16 dp)
+#1 LAYOUT OVERLAP « 16 » over «  End » (14 x 16 dp)
+#1 LAYOUT OVERLAP « 16 » over « Each number: the part's length in bars. » (14 x 16 dp)
+#1 LAYOUT OVERLAP « Build-up » over « 8 » (8 x 16 dp)
+#1 LAYOUT OVERLAP « Build-up » over « Drop » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Build-up » over « 16 » (14 x 16 dp)
+#1 LAYOUT OVERLAP « Build-up » over « Break » (37 x 16 dp)
+#1 LAYOUT OVERLAP « Build-up » over « Drop 2 » (43 x 16 dp)
+#1 LAYOUT OVERLAP « Build-up » over « End » (25 x 16 dp)
+#1 LAYOUT OVERLAP « Build-up » over «  Intro » (33 x 16 dp)
+#1 LAYOUT OVERLAP « Build-up » over «  Build-up » (56 x 16 dp)
+#1 LAYOUT OVERLAP « Build-up » over «  Drop » (33 x 16 dp)
+#1 LAYOUT OVERLAP « Build-up » over «  Break » (38 x 16 dp)
+#1 LAYOUT OVERLAP « Build-up » over «  Drop 2 » (45 x 16 dp)
+#1 LAYOUT OVERLAP « Build-up » over «  End » (27 x 16 dp)
+#1 LAYOUT OVERLAP « Build-up » over « Each number: the part's length in bars. » (56 x 16 dp)
+#1 LAYOUT OVERLAP « 8 » over « Drop » (8 x 16 dp)
+#1 LAYOUT OVERLAP « 8 » over « 16 » (8 x 16 dp)
+#1 LAYOUT OVERLAP « 8 » over « Break » (8 x 16 dp)
+#1 LAYOUT OVERLAP « 8 » over « Build-up » (8 x 16 dp)
+#1 LAYOUT OVERLAP « 8 » over « Drop 2 » (8 x 16 dp)
+#1 LAYOUT OVERLAP « 8 » over « End » (8 x 16 dp)
+#1 LAYOUT OVERLAP « 8 » over «  Intro » (8 x 16 dp)
+#1 LAYOUT OVERLAP « 8 » over «  Build-up » (8 x 16 dp)
+#1 LAYOUT OVERLAP « 8 » over «  Drop » (8 x 16 dp)
+#1 LAYOUT OVERLAP « 8 » over «  Break » (8 x 16 dp)
+#1 LAYOUT OVERLAP « 8 » over «  Drop 2 » (8 x 16 dp)
+#1 LAYOUT OVERLAP « 8 » over «  End » (8 x 16 dp)
+#1 LAYOUT OVERLAP « 8 » over « Each number: the part's length in bars. » (8 x 16 dp)
+#1 LAYOUT OVERLAP « Drop » over « 16 » (14 x 16 dp)
+#1 LAYOUT OVERLAP « Drop » over « Break » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Drop » over « Build-up » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Drop » over « 8 » (8 x 16 dp)
+#1 LAYOUT OVERLAP « Drop » over « Drop 2 » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Drop » over « End » (25 x 16 dp)
+#1 LAYOUT OVERLAP « Drop » over «  Intro » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Drop » over «  Build-up » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Drop » over «  Drop » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Drop » over «  Break » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Drop » over «  Drop 2 » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Drop » over «  End » (27 x 16 dp)
+#1 LAYOUT OVERLAP « Drop » over « Each number: the part's length in bars. » (31 x 16 dp)
+#1 LAYOUT OVERLAP « Break » over « 16 » (14 x 16 dp)
+#1 LAYOUT OVERLAP « Break » over « Build-up » (37 x 16 dp)
+#1 LAYOUT OVERLAP « Break » over « 8 » (8 x 16 dp)
+#1 LAYOUT OVERLAP « Break » over « Drop 2 » (37 x 16 dp)
+#1 LAYOUT OVERLAP « Break » over « End » (25 x 16 dp)
+#1 LAYOUT OVERLAP « Break » over «  Intro » (33 x 16 dp)
+#1 LAYOUT OVERLAP « Break » over «  Build-up » (37 x 16 dp)
+#1 LAYOUT OVERLAP « Break » over «  Drop » (33 x 16 dp)
+#1 LAYOUT OVERLAP « Break » over «  Break » (37 x 16 dp)
+#1 LAYOUT OVERLAP « Break » over «  Drop 2 » (37 x 16 dp)
+#1 LAYOUT OVERLAP « Break » over «  End » (27 x 16 dp)
+#1 LAYOUT OVERLAP « Break » over « Each number: the part's length in bars. » (37 x 16 dp)
+#1 LAYOUT OVERLAP « Drop 2 » over « 16 » (14 x 16 dp)
+#1 LAYOUT OVERLAP « Drop 2 » over « End » (25 x 16 dp)
+#1 LAYOUT OVERLAP « Drop 2 » over «  Intro » (33 x 16 dp)
+#1 LAYOUT OVERLAP « Drop 2 » over «  Build-up » (43 x 16 dp)
+#1 LAYOUT OVERLAP « Drop 2 » over «  Drop » (33 x 16 dp)
+#1 LAYOUT OVERLAP « Drop 2 » over «  Break » (38 x 16 dp)
+#1 LAYOUT OVERLAP « Drop 2 » over «  Drop 2 » (43 x 16 dp)
+#1 LAYOUT OVERLAP « Drop 2 » over «  End » (27 x 16 dp)
+#1 LAYOUT OVERLAP « Drop 2 » over « Each number: the part's length in bars. » (43 x 16 dp)
+#1 LAYOUT OVERLAP « End » over « 16 » (14 x 16 dp)
+#1 LAYOUT OVERLAP « End » over «  Intro » (25 x 16 dp)
+#1 LAYOUT OVERLAP « End » over «  Build-up » (25 x 16 dp)
+#1 LAYOUT OVERLAP « End » over «  Drop » (25 x 16 dp)
+#1 LAYOUT OVERLAP « End » over «  Break » (25 x 16 dp)
+#1 LAYOUT OVERLAP « End » over «  Drop 2 » (25 x 16 dp)
+#1 LAYOUT OVERLAP « End » over «  End » (25 x 16 dp)
+#1 LAYOUT OVERLAP « End » over « Each number: the part's length in bars. » (25 x 16 dp)
+#1 LAYOUT OVERLAP «  Intro » over «  Build-up » (33 x 18 dp)
+#1 LAYOUT OVERLAP «  Intro » over «  Drop » (33 x 18 dp)
+#1 LAYOUT OVERLAP «  Intro » over «  Break » (33 x 18 dp)
+#1 LAYOUT OVERLAP «  Intro » over «  Drop 2 » (33 x 18 dp)
+#1 LAYOUT OVERLAP «  Intro » over «  End » (27 x 18 dp)
+#1 LAYOUT OVERLAP «  Intro » over « Each number: the part's length in bars. » (33 x 18 dp)
+#1 LAYOUT OVERLAP «  Build-up » over «  Drop » (33 x 18 dp)
+#1 LAYOUT OVERLAP «  Build-up » over «  Break » (38 x 18 dp)
+#1 LAYOUT OVERLAP «  Build-up » over «  Drop 2 » (45 x 18 dp)
+#1 LAYOUT OVERLAP «  Build-up » over «  End » (27 x 18 dp)
+#1 LAYOUT OVERLAP «  Build-up » over « Each number: the part's length in bars. » (56 x 18 dp)
+#1 LAYOUT OVERLAP «  Drop » over «  Break » (33 x 18 dp)
+#1 LAYOUT OVERLAP «  Drop » over «  Drop 2 » (33 x 18 dp)
+#1 LAYOUT OVERLAP «  Drop » over «  End » (27 x 18 dp)
+#1 LAYOUT OVERLAP «  Drop » over « Each number: the part's length in bars. » (33 x 18 dp)
+#1 LAYOUT OVERLAP «  Break » over «  Drop 2 » (38 x 18 dp)
+#1 LAYOUT OVERLAP «  Break » over «  End » (27 x 18 dp)
+#1 LAYOUT OVERLAP «  Break » over « Each number: the part's length in bars. » (38 x 18 dp)
+#1 LAYOUT OVERLAP «  Drop 2 » over «  End » (27 x 18 dp)
+#1 LAYOUT OVERLAP «  Drop 2 » over « Each number: the part's length in bars. » (45 x 18 dp)
+#1 LAYOUT OVERLAP «  End » over « Each number: the part's length in bars. » (27 x 18 dp)
+#1 LAYOUT OVERLAP « Chapters » over the touchable « Play this part Play this part » (14 x 16 dp)
+#1 LAYOUT OVERLAP « Chapters » over the touchable « Play the song Play the song » (37 x 16 dp)
+#1 LAYOUT OVERLAP « Listen to the Intro: the drums alone, no bass or piano. On the map, the Break is the song's pause. » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 24 dp)
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 LAYOUT TARGET « ▸ Why? » 772 x 20 dp (touch 772 x 48)
+#1 > touche 600 348
+#1 DOIGT tuto_listen «  Listen to the example »
+#2 ROUTE tuto_panel | MODE simple | EMPREINTE bed68d330a | project=p-40f20b50 tuto=house/Facile active=true step=map_intro done=20 chapters=1,2,3,4,5,6,7,8 playing=false
+#2 SON Son : l'exemple du tuto joue (encore 3 s).
+#2 > touche 1126 252
+#2 DOIGT tuto_kit_later « Later »
+#3 ROUTE tuto_panel | MODE simple | EMPREINTE 11d7879800 | project=p-40f20b50 tuto=house/Facile active=true step=map_intro done=21 chapters=1,2,3,4,5,6,7,8 playing=false
+#3 SON Son : l'exemple du tuto joue (encore 1 s).
+#3 LAYOUT OVERLAP « Listen to the Intro: the drums alone, no bass or piano. On the map, the Break is the song's pause. » over the touchable « Tempo: 122 beats per minute Change the t » (65 x 24 dp)
+#3 LAYOUT OVERLAP « Listen to the Intro: the drums alone, no bass or piano. On the map, the Break is the song's pause. » over the touchable « Label the screen » (27 x 24 dp)
+#3 > glisse 600 190 600 60
+#3 DOIGT rien
+#4 ROUTE tuto_panel | MODE simple | EMPREINTE 521380d448 | project=p-40f20b50 tuto=house/Facile active=true step=map_intro done=21 chapters=1,2,3,4,5,6,7,8 playing=false
+#4 SON Son : rien ne joue.
+#4 > touche 62 171
+#4 DOIGT tuto_why « ▸ Why? »
+#5 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE af1262932e | project=p-40f20b50 tuto=house/Facile active=true step=map_intro done=21 chapters=1,2,3,4,5,6,7,8 playing=false
+#5 SON Son : rien ne joue.
+#5 LAYOUT OVERLAP « Energy » over « ▾ Why? » (45 x 10 dp)
+#5 LAYOUT OVERLAP « Intro » over «  Build-up » (8 x 12 dp)
+#5 LAYOUT OVERLAP « Intro » over « Each number: the part's length in bars. » (31 x 12 dp)
+#5 LAYOUT OVERLAP « 16 » over « The DJ lines up the mix on a clean kick and hi-hats. » (14 x 10 dp)
+#5 LAYOUT OVERLAP « Build-up » over « Each number: the part's length in bars. » (56 x 12 dp)
+#5 LAYOUT OVERLAP « 8 » over « The DJ lines up the mix on a clean kick and hi-hats. » (8 x 10 dp)
+#5 LAYOUT OVERLAP «  Intro » over « ▾ Why? » (33 x 12 dp)
+#5 LAYOUT OVERLAP «  Build-up » over « ▾ Why? » (46 x 12 dp)
+#5 LAYOUT OVERLAP «  Drop » over « ▾ Why? » (33 x 12 dp)
+#5 LAYOUT OVERLAP «  Break » over « ▾ Why? » (38 x 12 dp)
+#5 LAYOUT OVERLAP «  Drop 2 » over « ▾ Why? » (45 x 12 dp)
+#5 LAYOUT OVERLAP «  End » over « ▾ Why? » (27 x 12 dp)
+#5 LAYOUT OVERLAP « Each number: the part's length in bars. » over « ▾ Why? » (46 x 12 dp)
+#5 LAYOUT OVERLAP « Listen to the Intro: the drums alone, no bass or piano. On the map, the Break is the song's pause. » over the touchable « Simple mode. Touch to change mode. Chang » (69 x 20 dp)
+#5 LAYOUT OVERLAP « Listen to the Intro: the drums alone, no bass or piano. On the map, the Break is the song's pause. » over the touchable « Current part: A · Groove. Tap to change  » (109 x 14 dp)
+#5 LAYOUT OVERLAP « Listen to the Intro: the drums alone, no bass or piano. On the map, the Break is the song's pause. » over the touchable « Play this part Play this part » (48 x 20 dp)
+#5 LAYOUT OVERLAP « Listen to the Intro: the drums alone, no bass or piano. On the map, the Break is the song's pause. » over the touchable « Play the song Play the song » (48 x 20 dp)
+#5 LAYOUT OVERLAP « Listen to the Intro: the drums alone, no bass or piano. On the map, the Break is the song's pause. » over the touchable « Tempo: 122 beats per minute Change the t » (65 x 4 dp)
+#5 LAYOUT OVERLAP « Listen to the Intro: the drums alone, no bass or piano. On the map, the Break is the song's pause. » over the touchable « Label the screen » (27 x 4 dp)
+#5 LAYOUT OVERLAP « Energy » over the touchable « Tempo: 122 beats per minute Change the t » (45 x 16 dp)
+#5 LAYOUT OVERLAP « Intro » over the touchable « Tempo: 122 beats per minute Change the t » (31 x 16 dp)
+#5 LAYOUT OVERLAP « 16 » over the touchable « Tempo: 122 beats per minute Change the t » (14 x 16 dp)
+#5 LAYOUT OVERLAP «  Intro » over the touchable « Tempo: 122 beats per minute Change the t » (33 x 18 dp)
+#5 LAYOUT OVERLAP «  Build-up » over the touchable « Tempo: 122 beats per minute Change the t » (56 x 18 dp)
+#5 LAYOUT OVERLAP «  Drop » over the touchable « Tempo: 122 beats per minute Change the t » (33 x 18 dp)
+#5 LAYOUT OVERLAP «  Break » over the touchable « Tempo: 122 beats per minute Change the t » (38 x 18 dp)
+#5 LAYOUT OVERLAP «  Drop 2 » over the touchable « Tempo: 122 beats per minute Change the t » (45 x 18 dp)
+#5 LAYOUT OVERLAP «  End » over the touchable « Tempo: 122 beats per minute Change the t » (27 x 18 dp)
+#5 LAYOUT OVERLAP « Each number: the part's length in bars. » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 18 dp)
+#5 LAYOUT OVERLAP « ▾ Why? » over the touchable « Tempo: 122 beats per minute Change the t » (46 x 20 dp)
+#5 LAYOUT OVERLAP « The DJ lines up the mix on a clean kick and hi-hats. » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 10 dp)
+#5 LAYOUT TARGET « ▾ Why? » 772 x 20 dp (touch 772 x 48)
+#5 > glisse 600 250 600 80
+#5 DOIGT rien
+#6 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE af1262932e | project=p-40f20b50 tuto=house/Facile active=true step=map_intro done=21 chapters=1,2,3,4,5,6,7,8 playing=false
+#6 SON Son : rien ne joue.
+#6 > touche 62 117
+#6 DOIGT tuto_why « ▾ Why? »
+#7 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 131c3b366b | project=p-40f20b50 tuto=house/Facile active=true step=map_intro done=21 chapters=1,2,3,4,5,6,7,8 playing=false
+#7 SON Son : rien ne joue.
+#7 LAYOUT OVERLAP « Break » over «  Listen to the example » (37 x 4 dp)
+#7 LAYOUT OVERLAP « 16 » over «  Listen to the example » (14 x 16 dp)
+#7 LAYOUT OVERLAP « Build-up » over «  Listen to the example » (14 x 4 dp)
+#7 LAYOUT OVERLAP « 16 » over «  Previous » (14 x 10 dp)
+#7 LAYOUT OVERLAP « Each number: the part's length in bars. » over «  Previous » (64 x 2 dp)
+#7 LAYOUT OVERLAP « Understanding parts » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 13 dp)
+#7 > glisse 600 270 600 180
+#7 DOIGT tuto_why « ▸ Why? »
+#8 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 131c3b366b | project=p-40f20b50 tuto=house/Facile active=true step=map_intro done=21 chapters=1,2,3,4,5,6,7,8 playing=false
+#8 SON Son : rien ne joue.
+#8 > touche 1120 432
+#8 DOIGT tuto_next « Next  »
+#9 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 952934648f | project=p-40f20b50 tuto=house/Facile active=true step=map_montee done=21 chapters=1,2,3,4,5,6,7,8 playing=false
+#9 SON Son : rien ne joue.
+#9 LAYOUT OVERLAP « Energy » over «  Intro » (31 x 16 dp)
+#9 LAYOUT OVERLAP « Intro » over «  Build-up » (10 x 12 dp)
+#9 LAYOUT OVERLAP « Break » over «  Listen to the example » (37 x 6 dp)
+#9 LAYOUT OVERLAP « 16 » over «  Listen to the example » (14 x 14 dp)
+#9 LAYOUT OVERLAP « Build-up » over «  Listen to the example » (14 x 6 dp)
+#9 LAYOUT OVERLAP « 16 » over «  Previous » (14 x 12 dp)
+#9 LAYOUT OVERLAP «  Intro » over «  Build-up » (31 x 18 dp)
+#9 LAYOUT OVERLAP «  Intro » over «  Drop » (31 x 18 dp)
+#9 LAYOUT OVERLAP «  Intro » over «  Break » (31 x 18 dp)
+#9 LAYOUT OVERLAP «  Intro » over «  Drop 2 » (31 x 18 dp)
+#9 LAYOUT OVERLAP « Chapter 9/15 · Step 2/7 · Easy » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 7 dp)
+#9 LAYOUT OVERLAP « Chapters » over the touchable « Play this part Play this part » (14 x 10 dp)
+#9 LAYOUT OVERLAP « Chapters » over the touchable « Play the song Play the song » (37 x 10 dp)
+#9 LAYOUT OVERLAP « Listen to the Build-up: no kick or bass, the clap speeds up and the piano opens, then everything goes quiet for a beat. » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 18 dp)
+#9 LAYOUT OVERLAP « Listen to the Build-up: no kick or bass, the clap speeds up and the piano opens, then everything goes quiet for a beat. » over the touchable « Label the screen » (38 x 18 dp)
+#9 > touche 600 348
+#9 DOIGT tuto_listen «  Listen to the example »
+#10 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 6deb1c6750 | project=p-40f20b50 tuto=house/Facile active=true step=map_montee done=21 chapters=1,2,3,4,5,6,7,8 playing=false
+#10 SON Son : l'exemple du tuto joue (encore 3 s).
+#10 LAYOUT OVERLAP « Break » over «  Stop listening » (37 x 6 dp)
+#10 LAYOUT OVERLAP « 16 » over «  Stop listening » (14 x 14 dp)
+#10 > glisse 600 240 600 130
+#10 DOIGT rien
+#11 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE e8622849e2 | project=p-40f20b50 tuto=house/Facile active=true step=map_montee done=22 chapters=1,2,3,4,5,6,7,8 playing=false
+#11 SON Son : l'exemple du tuto joue (encore 1 s).
+#11 LAYOUT OVERLAP « Listen to the Build-up: no kick or bass, the clap speeds up and the piano opens, then everything goes quiet for a beat. » over the touchable « Tempo: 122 beats per minute Change the t » (65 x 18 dp)
+#11 LAYOUT OVERLAP « Listen to the Build-up: no kick or bass, the clap speeds up and the piano opens, then everything goes quiet for a beat. » over the touchable « Label the screen » (22 x 18 dp)
+#11 > touche 1120 432
+#11 DOIGT tuto_next « Next  »
+#12 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE ed9874c7b4 | project=p-40f20b50 tuto=house/Facile active=true step=map_drop done=22 chapters=1,2,3,4,5,6,7,8 playing=false
+#12 SON Son : rien ne joue.
+#12 LAYOUT OVERLAP « Energy » over «  Drop » (34 x 16 dp)
+#12 LAYOUT OVERLAP «  Build-up » over «  Drop » (34 x 18 dp)
+#12 LAYOUT OVERLAP «  Drop » over «  Break » (34 x 18 dp)
+#12 LAYOUT OVERLAP «  Drop » over «  Drop 2 » (34 x 18 dp)
+#12 LAYOUT OVERLAP « Understanding parts » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 20 dp)
+#12 LAYOUT OVERLAP « Chapter 9/15 · Step 3/7 · Easy » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 15 dp)
+#12 > touche 600 348
+#12 DOIGT tuto_listen «  Listen to the example »
+#13 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 198947c5a7 | project=p-40f20b50 tuto=house/Facile active=true step=map_drop done=22 chapters=1,2,3,4,5,6,7,8 playing=false
+#13 SON Son : l'exemple du tuto joue (encore 3 s).
+#13 > touche 1120 432
+#13 DOIGT tuto_next « Next  »
+#14 ROUTE tuto_panel | MODE simple | EMPREINTE 21dd53c276 | project=p-40f20b50 tuto=house/Facile active=true step=map_break done=23 chapters=1,2,3,4,5,6,7,8 playing=false
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « Energy » over «  Break » (40 x 16 dp)
+#14 LAYOUT OVERLAP «  Build-up » over «  Break » (40 x 18 dp)
+#14 LAYOUT OVERLAP «  Break » over «  Drop 2 » (40 x 18 dp)
+#14 LAYOUT OVERLAP « Listen to the Break (the song's pause): the kick and the bass go quiet, but the piano and the hi-hats keep playing. » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 26 dp)
+#14 LAYOUT OVERLAP « Listen to the Break (the song's pause): the kick and the bass go quiet, but the piano and the hi-hats keep playing. » over the touchable « Label the screen » (21 x 26 dp)
+#14 > glisse 600 280 600 130
+#14 DOIGT rien (texte « 16 »)
+#15 ROUTE tuto_panel | MODE simple | EMPREINTE 21dd53c276 | project=p-40f20b50 tuto=house/Facile active=true step=map_break done=23 chapters=1,2,3,4,5,6,7,8 playing=false
+#15 SON Son : rien ne joue.
+#15 > touche 600 348
+#15 DOIGT tuto_listen «  Listen to the example »
+#16 ROUTE tuto_panel | MODE simple | EMPREINTE e577812a7a | project=p-40f20b50 tuto=house/Facile active=true step=map_break done=23 chapters=1,2,3,4,5,6,7,8 playing=false
+#16 SON Son : l'exemple du tuto joue (encore 3 s).
+#16 > attends 4
+#17 ROUTE tuto_panel | MODE simple | EMPREINTE 2e9662a509 | project=p-40f20b50 tuto=house/Facile active=true step=map_break done=24 chapters=1,2,3,4,5,6,7,8 playing=false
+#17 SON Son : rien ne joue.
+#17 LAYOUT OVERLAP « Listen to the Break (the song's pause): the kick and the bass go quiet, but the piano and the hi-hats keep playing. » over the touchable « Tempo: 122 beats per minute Change the t » (65 x 26 dp)
+#17 > touche 1120 432
+#17 DOIGT tuto_next « Next  »
+#18 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 6869ba282f | project=p-40f20b50 tuto=house/Facile active=true step=map_drop2 done=24 chapters=1,2,3,4,5,6,7,8 playing=false
+#18 SON Son : rien ne joue.
+#18 LAYOUT OVERLAP «  Build-up » over «  Drop 2 » (46 x 18 dp)
+#18 LAYOUT OVERLAP « Chapter 9/15 · Step 5/7 · Easy » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 15 dp)
+#18 > touche 600 348
+#18 DOIGT tuto_listen «  Listen to the example »
+#19 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 7df19fb580 | project=p-40f20b50 tuto=house/Facile active=true step=map_drop2 done=24 chapters=1,2,3,4,5,6,7,8 playing=false
+#19 SON Son : l'exemple du tuto joue (encore 3 s).
+#19 > attends 4
+#20 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 5850a682ee | project=p-40f20b50 tuto=house/Facile active=true step=map_drop2 done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#20 SON Son : rien ne joue.
+#20 > touche 1120 432
+#20 DOIGT tuto_next « Next  »
+#21 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 74f745d8db | project=p-40f20b50 tuto=house/Facile active=true step=map_fin done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#21 SON Son : rien ne joue.
+#21 LAYOUT OVERLAP « Energy » over «  End » (28 x 16 dp)
+#21 LAYOUT OVERLAP «  Intro » over «  End » (28 x 18 dp)
+#21 LAYOUT OVERLAP «  Build-up » over «  End » (28 x 18 dp)
+#21 LAYOUT OVERLAP «  Drop » over «  End » (28 x 18 dp)
+#21 LAYOUT OVERLAP «  Break » over «  End » (28 x 18 dp)
+#21 LAYOUT OVERLAP «  Drop 2 » over «  End » (28 x 18 dp)
+#21 > touche 600 348
+#21 DOIGT tuto_listen «  Listen to the example »
+#22 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 268656ea72 | project=p-40f20b50 tuto=house/Facile active=true step=map_fin done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#22 SON Son : l'exemple du tuto joue (encore 3 s).
+#22 LAYOUT OVERLAP « Break » over «  Stop listening » (37 x 4 dp)
+#22 LAYOUT OVERLAP « 16 » over «  Stop listening » (14 x 16 dp)
+#22 > attends 4
+#23 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE e4c3dd2a34 | project=p-40f20b50 tuto=house/Facile active=true step=map_fin done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#23 SON Son : rien ne joue.
+#23 > touche 1120 432
+#23 DOIGT tuto_next « Next  »
+#24 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 8ac66b894d | project=p-40f20b50 tuto=house/Facile active=true step=map_phrases done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT OVERLAP « Break » over «   Got it » (31 x 6 dp)
+#24 LAYOUT OVERLAP « 16 » over «   Got it » (14 x 14 dp)
+#24 LAYOUT OVERLAP « Chapter 9/15 · Step 7/7 · Easy » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 7 dp)
+#24 LAYOUT OVERLAP « Look at the map: each box is a part with its length in bars. The Intro (16 bars) and the Build-up (8 bars) make 24 bars together; so do the Break (16 bars) and the Build-up after it (8 bars). » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 18 dp)
+#24 LAYOUT CONTRAST « Break » 1.84:1 (needs 4.5:1, 12 sp)
+#24 > glisse 600 270 600 120
+#24 DOIGT tuto_why « ▸ Why? »
+#25 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 8ac66b894d | project=p-40f20b50 tuto=house/Facile active=true step=map_phrases done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#25 SON Son : rien ne joue.
+#25 > touche 1143 60
+#25 DOIGT tuto_fold
+#26 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e7d8fcea2f | project=p-40f20b50 tuto=house/Facile active=true step=map_phrases done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#26 SON Son : rien ne joue.
+#26 LAYOUT CUT « My song » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#26 LAYOUT CUT « Rhythm » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#26 LAYOUT CONTRAST « My song » 2.44:1 (needs 4.5:1, 16 sp)
+#26 LAYOUT CONTRAST « Rhythm » 1.94:1 (needs 4.5:1, 16 sp)
+#26 > touche 60 180
+#26 DOIGT tab_simple_Morceau « My song »
+#27 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 51a769991f | project=p-40f20b50 tuto=house/Facile active=true step=map_phrases done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#27 SON Son : rien ne joue.
+#27 LAYOUT CONTRAST « My song » 1.94:1 (needs 4.5:1, 16 sp)
+#27 LAYOUT CONTRAST « Rhythm » 2.44:1 (needs 4.5:1, 16 sp)
+#27 > touche 1143 333
+#27 DOIGT tuto_fold
+#28 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 6ac7c77383 | project=p-40f20b50 tuto=house/Facile active=true step=map_phrases done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#28 SON Son : rien ne joue.
+#28 LAYOUT OVERLAP « Build-up » over «  Intro » (31 x 16 dp)
+#28 LAYOUT OVERLAP « Break » over «  Intro » (31 x 16 dp)
+#28 LAYOUT OVERLAP « Drop 2 » over «  Intro » (31 x 16 dp)
+#28 LAYOUT OVERLAP «  Intro » over « Each number: the part's length in bars. » (31 x 18 dp)
+#28 > touche 600 348
+#28 DOIGT tuto_mark «   Got it »
+#29 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE e6f2e92eda | project=p-40f20b50 tuto=house/Facile active=true step=map_phrases done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#29 SON Son : rien ne joue.
+#29 LAYOUT OVERLAP « Chapter 9/15 · Done · Easy » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 7 dp)
+#29 LAYOUT OVERLAP « Well done, chapter finished! » over the touchable « Tempo: 122 beats per minute Change the t » (45 x 10 dp)
+#29 > touche 373 432
+#29 DOIGT tuto_play_mine «  Listen to my song »
+#30 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE e9d0e2475c | project=p-40f20b50 tuto=house/Facile active=true step=map_phrases done=27 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#30 SON Son : la musique du projet joue en boucle.
+#30 LAYOUT OVERLAP « Chapter 9/15 · Done · Easy » over the touchable « Play from a part » (62 x 7 dp)
+#30 LAYOUT OVERLAP « Chapters » over the touchable « Stop Stop » (14 x 10 dp)
+#30 LAYOUT OVERLAP « Chapters » over the touchable « Stop Stop » (37 x 10 dp)
+#30 LAYOUT OVERLAP « Well done, chapter finished! » over the touchable « Play from a part » (116 x 10 dp)
+#30 > touche 1059 60
+#30 DOIGT tuto_chapters « Chapters »
+#31 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE a16de1e3b4 | project=p-40f20b50 tuto=house/Facile active=true step=map_phrases done=27 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#31 SON Son : la musique du projet joue en boucle.
+#31 LAYOUT CONTRAST « 1 » 3.63:1 (needs 4.5:1, 16 sp)
+#31 LAYOUT CONTRAST « 2 » 3.63:1 (needs 4.5:1, 16 sp)
+#31 > glisse 600 250 600 60
+#31 DOIGT tuto_chapter_1 « 2 »
+#32 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 5c00c30c92 | project=p-40f20b50 tuto=house/Facile active=true step=map_phrases done=27 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#32 SON Son : la musique du projet joue en boucle.
+#32 LAYOUT CONTRAST « 3 » 3.63:1 (needs 4.5:1, 16 sp)
+#32 LAYOUT CONTRAST « 4 » 3.63:1 (needs 4.5:1, 16 sp)
+#32 > glisse 600 250 600 60
+#32 DOIGT rien
+#33 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 8ded3bfc1f | project=p-40f20b50 tuto=house/Facile active=true step=map_phrases done=27 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#33 SON Son : la musique du projet joue en boucle.
+#33 LAYOUT CONTRAST « 5 » 3.63:1 (needs 4.5:1, 16 sp)
+#33 LAYOUT CONTRAST « 6 » 3.63:1 (needs 4.5:1, 16 sp)
+#33 > glisse 600 250 600 60
+#33 DOIGT tuto_chapter_6 « 7 »
+#34 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 611a98e18b | project=p-40f20b50 tuto=house/Facile active=true step=map_phrases done=27 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#34 SON Son : la musique du projet joue en boucle.
+#34 LAYOUT CONTRAST « 8 » 3.63:1 (needs 4.5:1, 16 sp)
+#34 > touche 500 177
+#34 DOIGT tuto_chapter_7 « 8 »
+#35 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE b01f1eff9e | project=p-40f20b50 tuto=house/Facile active=true step=groove_hear done=27 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#35 SON Son : la musique du projet joue en boucle.
+#35 > touche 600 363
+#35 DOIGT tuto_text_more « Read on »
+#36 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE f4f62ff14b | project=p-40f20b50 tuto=house/Facile active=true step=groove_hear done=27 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#36 SON Son : la musique du projet joue en boucle.
+#36 LAYOUT OVERLAP « Chapter 8/15 · Step 1/2 · Easy » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 17 dp)
+#36 LAYOUT OVERLAP « Chapter 8/15 · Step 1/2 · Easy » over the touchable « Play from a part » (79 x 17 dp)
+#36 LAYOUT OVERLAP « Your result is heard. Now listen to the example to finish the step. » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 8 dp)
+#36 LAYOUT OVERLAP « Your result is heard. Now listen to the example to finish the step. » over the touchable « Play from a part » (116 x 8 dp)
+#36 > touche 643 432
+#36 DOIGT tuto_listen «  Listen to the example »
+#37 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 5d12b82370 | project=p-40f20b50 tuto=house/Facile active=true step=groove_hear done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#37 SON Son : l'exemple du tuto joue (encore 3 s).
+#37 > attends 4
+#38 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 5d59964f4e | project=p-40f20b50 tuto=house/Facile active=true step=groove_hear done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#38 SON Son : rien ne joue.
+#38 LAYOUT OVERLAP « Already done! » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 8 dp)
+#38 > touche 910 432
+#38 DOIGT tuto_next_big « Next step  »
+#39 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 63a53044dc | project=p-40f20b50 tuto=house/Facile active=true step=groove_name done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#39 SON Son : rien ne joue.
+#39 > touche 62 372
+#39 DOIGT tuto_why « ▸ Why? »
+#40 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE df82ce266e | project=p-40f20b50 tuto=house/Facile active=true step=groove_name done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#40 SON Son : rien ne joue.
+#40 > touche 1143 195
+#40 DOIGT tuto_fold
+#41 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 8199a33fd5 | project=p-40f20b50 tuto=house/Facile active=true step=groove_name done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#41 SON Son : rien ne joue.
+#41 > touche 60 240
+#41 DOIGT tab_simple_Rythme « Rhythm »
+#42 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2407eb42c6 | project=p-40f20b50 tuto=house/Facile active=true step=groove_name done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#42 SON Son : rien ne joue.
+#42 > touche 734 42
+#42 DOIGT top_scene « Current part: A · Groove. Tap to change  »
+#43 ROUTE dialogue:scene_menu | MODE simple | EMPREINTE 9a1ac9e314 | project=p-40f20b50 tuto=house/Facile active=true step=groove_name done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#43 SON Son : rien ne joue.
+#43 > touche 776 314
+#43 DOIGT scene_rename « Rename »
+#43 DIALOGUE 0.2 s
+#44 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE e42151b8b1 | project=p-40f20b50 tuto=house/Facile active=true step=groove_name done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#44 SON Son : rien ne joue.
+#44 LAYOUT CONTRAST « Verse » 2.42:1 (needs 4.5:1, 14 sp)
+#44 LAYOUT CONTRAST « Groove » 4.30:1 (needs 4.5:1, 14 sp)
+#44 LAYOUT CONTRAST « Build-up » 3.52:1 (needs 4.5:1, 14 sp)
+#44 LAYOUT CONTRAST « Break » 2.40:1 (needs 4.5:1, 14 sp)
+#44 LAYOUT TARGET « Or another name 6/20 Groove » 512 x 12 dp (touch 512 x 48)
+#44 LAYOUT TARGET « Clear » 40 x 3 dp (touch 48 x 48)
+#44 > touche 948 394
+#44 DOIGT name_clear
+#44 DIALOGUE 0.3 s
+#45 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE 9eeebba9d5 | project=p-40f20b50 tuto=house/Facile active=true step=groove_name done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#45 SON Son : rien ne joue.
+#45 LAYOUT TARGET « Or another name 0/20 » 512 x 12 dp (touch 512 x 48)
+#45 > ecris Nap time
+#45 DIALOGUE 0.2 s
+#46 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE 949ca71e19 | project=p-40f20b50 tuto=house/Facile active=true step=groove_name done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#46 SON Son : rien ne joue.
+#46 LAYOUT TARGET « Or another name 8/20 Nap time » 512 x 12 dp (touch 512 x 48)
+#46 > touche 940 468
+#46 DOIGT scene_name_ok « OK »
+#46 DIALOGUE 0.2 s
+#47 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 28dfee3ff6 | project=p-40f20b50 tuto=house/Facile active=true step=groove_name done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#47 SON Son : rien ne joue.
+#47 > touche 999 42
+#47 DOIGT top_play « Play this part »
+#48 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2a55448982 | project=p-40f20b50 tuto=house/Facile active=true step=groove_name done=27 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#48 SON Son : la musique du projet joue en boucle.
+#48 > touche 1080 432
+#48 DOIGT tuto_chapter_next_folded « Next chapter »
+#49 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3be05c9285 | project=p-40f20b50 tuto=house/Facile active=true step=map_intro done=27 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#49 SON Son : la musique du projet joue en boucle.
+#49 > touche 1059 333
+#49 DOIGT tuto_chapters « Chapters »
+#50 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE a16de1e3b4 | project=p-40f20b50 tuto=house/Facile active=true step=map_intro done=27 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#50 SON Son : la musique du projet joue en boucle.
+#50 > glisse 600 255 600 20
+#50 DOIGT tuto_chapter_1 « 2 »
+#51 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 2c7f071a91 | project=p-40f20b50 tuto=house/Facile active=true step=map_intro done=27 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#51 SON Son : la musique du projet joue en boucle.
+#51 > glisse 600 255 600 20
+#51 DOIGT tuto_chapter_4 « 5 »
+#52 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 24c3e76561 | project=p-40f20b50 tuto=house/Facile active=true step=map_intro done=27 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#52 SON Son : la musique du projet joue en boucle.
+#52 LAYOUT CONTRAST « 7 » 3.63:1 (needs 4.5:1, 16 sp)
+#52 > glisse 600 255 600 20
+#52 DOIGT tuto_chapter_7 « 8 »
+#53 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 0f6a96b6b8 | project=p-40f20b50 tuto=house/Facile active=true step=map_intro done=27 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#53 SON Son : la musique du projet joue en boucle.
+#53 LAYOUT CONTRAST « 10 » 3.63:1 (needs 4.5:1, 16 sp)
+#53 > touche 500 204
+#53 DOIGT tuto_chapter_9 « 10 »
+#54 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ab3ac5bb67 | project=p-40f20b50 tuto=house/Facile active=true step=make_intro done=27 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#54 SON Son : la musique du projet joue en boucle.
+#54 LAYOUT OVERLAP « THE SONG » over the touchable « Play from a part » (70 x 4 dp)
+#54 LAYOUT OVERLAP « ? » over the touchable « Play from a part » (5 x 4 dp)
+#54 > touche 600 432
+#54 DOIGT tuto_need_folded « Create the “Intro” part »
+#55 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 3282df34d3 | project=p-40f20b50 tuto=house/Facile active=true step=make_intro done=28 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#55 SON Son : la musique du projet joue en boucle.
+#55 > touche 1143 333
+#55 DOIGT tuto_fold
+#56 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 7dad06c56c | project=p-40f20b50 tuto=house/Facile active=true step=make_intro done=28 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#56 SON Son : la musique du projet joue en boucle.
+#56 > touche 910 432
+#56 DOIGT tuto_next_big « Next step  »
+#57 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE de606c8794 | project=p-40f20b50 tuto=house/Facile active=true step=make_montee done=28 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#57 SON Son : la musique du projet joue en boucle.
+#57 LAYOUT OVERLAP « Chapter 10/15 · Step 2/6 · 1/2 · Easy » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 18 dp)
+#57 LAYOUT OVERLAP « Chapter 10/15 · Step 2/6 · 1/2 · Easy » over the touchable « Play from a part » (116 x 18 dp)
+#57 LAYOUT OVERLAP « Your turn: tap “Create the Build-up part”. » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 6 dp)
+#57 LAYOUT OVERLAP « Your turn: tap “Create the Build-up part”. » over the touchable « Play from a part » (116 x 6 dp)
+#57 > touche 600 267
+#57 DOIGT tuto_need «   Create the “Build-up” part »
+#58 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 0ffed3b722 | project=p-40f20b50 tuto=house/Facile active=true step=make_montee done=29 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#58 SON Son : la musique du projet joue en boucle.
+#58 LAYOUT OVERLAP « Chapter 10/15 · Step 2/6 · 2/2 · Easy » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 18 dp)
+#58 LAYOUT OVERLAP « Chapter 10/15 · Step 2/6 · 2/2 · Easy » over the touchable « Play from a part » (116 x 18 dp)
+#58 > touche 910 432
+#58 DOIGT tuto_next_big « Next step  »
+#59 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE d12d0d3f31 | project=p-40f20b50 tuto=house/Facile active=true step=make_drop done=29 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#59 SON Son : la musique du projet joue en boucle.
+#59 LAYOUT OVERLAP « Chapter 10/15 · Step 3/6 · 1/2 · Easy » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 18 dp)
+#59 LAYOUT OVERLAP « Chapter 10/15 · Step 3/6 · 1/2 · Easy » over the touchable « Play from a part » (116 x 18 dp)
+#59 LAYOUT OVERLAP « Your turn: tap “Create the Drop part”. » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 6 dp)
+#59 LAYOUT OVERLAP « Your turn: tap “Create the Drop part”. » over the touchable « Play from a part » (116 x 6 dp)
+#59 > touche 1120 432
+#59 DOIGT tuto_next « Next  »
+#60 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 98fb8a524f | project=p-40f20b50 tuto=house/Facile active=true step=make_drop done=29 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#60 SON Son : la musique du projet joue en boucle.
+#60 LAYOUT OVERLAP « This step is not done yet. Touch “Next” again to skip it anyway. » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 6 dp)
+#60 LAYOUT OVERLAP « This step is not done yet. Touch “Next” again to skip it anyway. » over the touchable « Play from a part » (116 x 6 dp)
+#60 > touche 600 267
+#60 DOIGT tuto_need «   Create the “Drop” part »
+#61 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE e6fcb82f7b | project=p-40f20b50 tuto=house/Facile active=true step=make_drop done=30 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#61 SON Son : la musique du projet joue en boucle.
+#61 LAYOUT OVERLAP « Chapter 10/15 · Step 3/6 · 2/2 · Easy » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 18 dp)
+#61 LAYOUT OVERLAP « Chapter 10/15 · Step 3/6 · 2/2 · Easy » over the touchable « Play from a part » (116 x 18 dp)
+#61 > touche 910 432
+#61 DOIGT tuto_next_big « Next step  »
+#62 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 7003b59324 | project=p-40f20b50 tuto=house/Facile active=true step=make_break done=30 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#62 SON Son : la musique du projet joue en boucle.
+#62 LAYOUT OVERLAP « Chapter 10/15 · Step 4/6 · 1/2 · Easy » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 18 dp)
+#62 LAYOUT OVERLAP « Chapter 10/15 · Step 4/6 · 1/2 · Easy » over the touchable « Play from a part » (116 x 18 dp)
+#62 LAYOUT OVERLAP « Your turn: tap “Create the Break part”. » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 6 dp)
+#62 LAYOUT OVERLAP « Your turn: tap “Create the Break part”. » over the touchable « Play from a part » (116 x 6 dp)
+#62 > touche 600 267
+#62 DOIGT tuto_need «   Create the “Break” part »
+#63 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 0b7725e019 | project=p-40f20b50 tuto=house/Facile active=true step=make_break done=31 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#63 SON Son : la musique du projet joue en boucle.
+#63 LAYOUT OVERLAP « Chapter 10/15 · Step 4/6 · 2/2 · Easy » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 18 dp)
+#63 LAYOUT OVERLAP « Chapter 10/15 · Step 4/6 · 2/2 · Easy » over the touchable « Play from a part » (116 x 18 dp)
+#63 > touche 910 432
+#63 DOIGT tuto_next_big « Next step  »
+#64 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 47a45d2ae1 | project=p-40f20b50 tuto=house/Facile active=true step=make_drop2 done=31 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#64 SON Son : la musique du projet joue en boucle.
+#64 LAYOUT OVERLAP « Chapter 10/15 · Step 5/6 · 1/2 · Easy » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 18 dp)
+#64 LAYOUT OVERLAP « Chapter 10/15 · Step 5/6 · 1/2 · Easy » over the touchable « Play from a part » (115 x 18 dp)
+#64 LAYOUT OVERLAP « Your turn: tap “Create the Drop 2 part”. » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 6 dp)
+#64 LAYOUT OVERLAP « Your turn: tap “Create the Drop 2 part”. » over the touchable « Play from a part » (116 x 6 dp)
+#64 > touche 600 267
+#64 DOIGT tuto_need «   Create the “Drop 2” part »
+#65 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 521acda317 | project=p-40f20b50 tuto=house/Facile active=true step=make_drop2 done=32 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#65 SON Son : la musique du projet joue en boucle.
+#65 LAYOUT OVERLAP « Chapter 10/15 · Step 5/6 · 2/2 · Easy » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 18 dp)
+#65 LAYOUT OVERLAP « Chapter 10/15 · Step 5/6 · 2/2 · Easy » over the touchable « Play from a part » (116 x 18 dp)
+#65 > touche 910 432
+#65 DOIGT tuto_next_big « Next step  »
+#66 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 70fce096eb | project=p-40f20b50 tuto=house/Facile active=true step=make_fin done=32 chapters=1,2,3,4,5,6,7,8,9 playing=true
+#66 SON Son : la musique du projet joue en boucle.
+#66 LAYOUT OVERLAP « Chapter 10/15 · Step 6/6 · 1/2 · Easy » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 18 dp)
+#66 LAYOUT OVERLAP « Chapter 10/15 · Step 6/6 · 1/2 · Easy » over the touchable « Play from a part » (116 x 18 dp)
+#66 LAYOUT OVERLAP « Your turn: tap “Create the End part”. » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 6 dp)
+#66 LAYOUT OVERLAP « Your turn: tap “Create the End part”. » over the touchable « Play from a part » (116 x 6 dp)
+#66 > touche 892 351
+#66 DOIGT tuto_show «  Show me »
+#67 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 03949f2b78 | project=p-40f20b50 tuto=house/Facile active=true step=make_fin done=32 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#67 SON Son : rien ne joue.
+#67 LAYOUT CONTRAST « Stop » 3.91:1 (needs 4.5:1, 14 sp)
+#67 > attends 5
+#68 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE f497ad427d | project=p-40f20b50 tuto=house/Facile active=true step=make_fin done=32 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#68 SON Son : rien ne joue.
+#68 > touche 600 267
+#68 DOIGT tuto_need «   Create the “End” part »
+#69 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 101c8a86c8 | project=p-40f20b50 tuto=house/Facile active=true step=make_fin done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#69 SON Son : rien ne joue.
+#69 LAYOUT OVERLAP « Chapter 10/15 · Done · Easy » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 18 dp)
+#69 > touche 927 432
+#69 DOIGT tuto_next_big « Next chapter  »
+#70 ROUTE tuto_panel | MODE simple | EMPREINTE 08dc18dfaf | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#70 SON Son : rien ne joue.
+#70 LAYOUT OVERLAP « Your turn: in “My song”, under “Add”, tap in order Intro, Build-up, Drop, Break, Build-up, Drop 2 and End. Each part's length comes next. » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 24 dp)
+#70 LAYOUT OVERLAP « Your turn: in “My song”, under “Add”, tap in order Intro, Build-up, Drop, Break, Build-up, Drop 2 and End. Each part's length comes next. » over the touchable « Label the screen » (18 x 24 dp)
+#70 > touche 600 267
+#70 DOIGT tuto_do «   Take me there »
+#71 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 598eaa6c98 | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#71 SON Son : rien ne joue.
+#71 > glisse 400 265 400 175
+#71 DOIGT rien
+#72 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 31dd55e0dc | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#72 SON Son : rien ne joue.
+#72 > touche 473 242
+#72 DOIGT add_part_1 « + B · Intro »
+#73 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 2e71c5477c | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#73 SON Son : rien ne joue.
+#73 > glisse 630 262 630 182
+#73 DOIGT rien
+#74 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 54c5a64f3b | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#74 SON Son : rien ne joue.
+#74 > touche 269 255
+#74 DOIGT add_part_2 « + C · Build-up »
+#75 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 6e73442b2e | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#75 SON Son : rien ne joue.
+#75 LAYOUT OVERLAP « C · Build-up » over the touchable « Play from a part » (81 x 4 dp)
+#75 > glisse 630 262 630 152
+#75 DOIGT rien
+#76 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f5d0642a0d | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#76 SON Son : rien ne joue.
+#76 > glisse 630 275 630 110
+#76 DOIGT rien
+#77 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE fe22659478 | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#77 SON Son : rien ne joue.
+#77 > touche 472 205
+#77 DOIGT add_part_3 « + D · Drop »
+#78 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e1f86d16d8 | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#78 SON Son : rien ne joue.
+#78 LAYOUT OVERLAP « D · Drop » over the touchable « Play from a part » (65 x 4 dp)
+#78 > glisse 630 275 630 15
+#78 DOIGT rien
+#79 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 9a491d324d | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#79 SON Son : rien ne joue.
+#79 > touche 253 270
+#79 DOIGT add_part_4 « + E · Break »
+#80 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ceea280b59 | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#80 SON Son : rien ne joue.
+#80 LAYOUT OVERLAP « E · Break » over the touchable « Play from a part » (71 x 4 dp)
+#80 > glisse 630 275 630 15
+#80 DOIGT rien
+#81 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 39c9388b35 | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#81 SON Son : rien ne joue.
+#81 > touche 472 208
+#81 DOIGT add_part_3 « + D · Drop »
+#82 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 29516ff28e | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#82 SON Son : rien ne joue.
+#82 > touche 855 42
+#82 DOIGT top_undo
+#83 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b9cd0993bb | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#83 SON Son : rien ne joue.
+#83 > touche 269 256
+#83 DOIGT add_part_2 « + C · Build-up »
+#84 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a933153e6a | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#84 SON Son : rien ne joue.
+#84 > glisse 630 275 630 5
+#84 DOIGT rien
+#85 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 2d34f637be | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#85 SON Son : rien ne joue.
+#85 > touche 448 267
+#85 DOIGT add_part_5 « + F · Drop 2 »
+#86 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 2e7d77cf09 | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#86 SON Son : rien ne joue.
+#86 LAYOUT OVERLAP « F · Drop 2 » over the touchable « Play from a part » (78 x 4 dp)
+#86 > glisse 630 275 630 5
+#86 DOIGT rien
+#87 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 105eb09e0e | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#87 SON Son : rien ne joue.
+#87 > glisse 630 262 630 160
+#87 DOIGT rien
+#88 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f70253bdd0 | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#88 SON Son : rien ne joue.
+#88 > touche 245 260
+#88 DOIGT add_part_6 « + G · End »
+#89 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 4fddfbdf11 | project=p-40f20b50 tuto=house/Facile active=true step=song_order done=34 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#89 SON Son : rien ne joue.
+#89 > touche 600 432
+#89 DOIGT tuto_next_folded « Passed »
+#90 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE d3ac0ac4ad | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=34 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#90 SON Son : rien ne joue.
+#90 LAYOUT OVERLAP « Chapter 11/15 · Step 2/2 · 1/2 · Easy » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 18 dp)
+#90 LAYOUT OVERLAP « Chapter 11/15 · Step 2/2 · 1/2 · Easy » over the touchable « Play from a part » (113 x 18 dp)
+#90 LAYOUT OVERLAP « Chapters » over the touchable « Loop the part instead of playing the son » (59 x 16 dp)
+#90 LAYOUT OVERLAP « Your turn: tap “Set the suggested lengths”. » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 6 dp)
+#90 LAYOUT OVERLAP « Your turn: tap “Set the suggested lengths”. » over the touchable « Play from a part » (134 x 6 dp)
+#90 > touche 600 267
+#90 DOIGT tuto_need «   Set the suggested lengths »
+#91 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 255d5b33a3 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#91 SON Son : rien ne joue.
+#91 LAYOUT OVERLAP « Chapter 11/15 · Done · Easy » over the touchable « Tempo: 122 beats per minute Change the t » (91 x 18 dp)
+#91 LAYOUT OVERLAP « Chapter 11/15 · Done · Easy » over the touchable « Play from a part » (64 x 18 dp)
+#91 > touche 373 432
+#91 DOIGT tuto_play_mine «  Listen to my song »
+#92 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 78fed4d81d | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#92 SON Son : le morceau joue (partie « B »).
+#92 > touche 1143 78
+#92 DOIGT tuto_fold
+#93 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 2da50736b2 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#93 SON Son : le morceau joue (partie « B »).
+#93 > touche 351 188
+#93 DOIGT dans:part_0
+#94 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 625e62d2f2 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#94 SON Son : le morceau joue (partie « B »).
+#94 LAYOUT OVERLAP « My project 1 » over « Done: new length for B · Intro » (92 x 11 dp)
+#94 LAYOUT OVERLAP « Saved » over « Done: new length for B · Intro » (38 x 9 dp)
+#94 LAYOUT OVERLAP « My project 1 » over the touchable « Close » (94 x 19 dp)
+#94 LAYOUT OVERLAP « Saved » over the touchable « Close » (38 x 18 dp)
+#94 LAYOUT CONTRAST « Undo » 3.63:1 (needs 4.5:1, 14 sp)
+#94 LAYOUT LABEL « done_bar » touchable without text nor description
+#94 > touche 548 42
+#94 DOIGT done_undo « Undo »
+#95 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ae3a165410 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#95 SON Son : le morceau joue (partie « B »).
+#95 > touche 591 188
+#95 DOIGT part_menu_0
+#95 DIALOGUE 0.3 s
+#96 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 931e912e34 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#96 SON Son : le morceau joue (partie « B »).
+#96 LAYOUT OVERLAP « Part 1 · B · Intro » over the touchable « Close panel » (155 x 28 dp)
+#96 LAYOUT OVERLAP « 16 bars » over the touchable « Close panel » (53 x 17 dp)
+#96 LAYOUT OVERLAP « Close » over the touchable « Close panel » (39 x 20 dp)
+#96 LAYOUT OVERLAP « Variation » over the touchable « Close panel » (61 x 20 dp)
+#96 LAYOUT OVERLAP « Every part » over the touchable « Close panel » (69 x 20 dp)
+#96 LAYOUT OVERLAP « Fill at the end » over the touchable « Close panel » (91 x 20 dp)
+#96 LAYOUT OVERLAP « Break after · 4 bars » over the touchable « Close panel » (129 x 20 dp)
+#96 LAYOUT OVERLAP « Break after · 8 bars » over the touchable « Close panel » (128 x 20 dp)
+#96 LAYOUT OVERLAP « Build-up before · 4 bars » over the touchable « Close panel » (162 x 20 dp)
+#96 LAYOUT OVERLAP « Build-up before · 8 bars » over the touchable « Close panel » (161 x 20 dp)
+#96 LAYOUT OVERLAP « Fade in » over the touchable « Close panel » (49 x 20 dp)
+#96 > glisse 600 480 600 160
+#96 DOIGT rien
+#96 DIALOGUE 0.2 s
+#97 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE a67741efaf | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#97 SON Son : le morceau joue (partie « B »).
+#97 LAYOUT OVERLAP « Fade out » over the touchable « Close panel » (58 x 20 dp)
+#97 LAYOUT OVERLAP « Add an ending » over the touchable « Close panel » (98 x 20 dp)
+#97 LAYOUT OVERLAP « Add a Verse » over the touchable « Close panel » (81 x 20 dp)
+#97 LAYOUT OVERLAP « Energy: 3 » over the touchable « Close panel » (64 x 20 dp)
+#97 LAYOUT OVERLAP « 1 · pads » over the touchable « Close panel » (52 x 19 dp)
+#97 LAYOUT OVERLAP « 2 · + bass » over the touchable « Close panel » (66 x 19 dp)
+#97 LAYOUT OVERLAP « 3 · + drums » over the touchable « Close panel » (77 x 19 dp)
+#97 LAYOUT OVERLAP « 4 · all out » over the touchable « Close panel » (63 x 19 dp)
+#97 > glisse 600 480 600 160
+#97 DOIGT rien
+#97 DIALOGUE 0.2 s
+#98 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 0e97e955db | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#98 SON Son : le morceau joue (partie « B »).
+#98 LAYOUT OVERLAP « Add a Verse » over the touchable « Close panel » (81 x 15 dp)
+#98 LAYOUT OVERLAP « 1 · pads » over the touchable « Close panel » (52 x 20 dp)
+#98 LAYOUT OVERLAP « 2 · + bass » over the touchable « Close panel » (66 x 20 dp)
+#98 LAYOUT OVERLAP « 3 · + drums » over the touchable « Close panel » (77 x 20 dp)
+#98 LAYOUT OVERLAP « 4 · all out » over the touchable « Close panel » (63 x 20 dp)
+#98 LAYOUT OVERLAP « Length » over the touchable « Close panel » (47 x 20 dp)
+#98 LAYOUT OVERLAP « ×2 » over the touchable « Close panel » (18 x 20 dp)
+#98 LAYOUT OVERLAP « bars » over the touchable « Close panel » (27 x 18 dp)
+#98 LAYOUT OVERLAP « OK » over the touchable « Close panel » (21 x 20 dp)
+#98 LAYOUT OVERLAP « Part » over the touchable « Close panel » (27 x 20 dp)
+#98 LAYOUT OVERLAP « Rename » over the touchable « Close panel » (55 x 20 dp)
+#98 LAYOUT OVERLAP « Move up » over the touchable « Close panel » (58 x 20 dp)
+#98 LAYOUT OVERLAP « Move down » over the touchable « Close panel » (79 x 20 dp)
+#98 LAYOUT OVERLAP « Duplicate » over the touchable « Close panel » (65 x 20 dp)
+#98 LAYOUT OVERLAP « Insert after » over the touchable « Close panel » (74 x 20 dp)
+#98 > touche 561 506
+#98 DOIGT part_down_0 « Move down »
+#98 DIALOGUE 0.2 s
+#99 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 611f757434 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#99 SON Son : le morceau joue (partie « B »).
+#99 > touche 382 506
+#99 DOIGT part_up_1 « Move up »
+#99 DIALOGUE 0.2 s
+#100 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 0e97e955db | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#100 SON Son : le morceau joue (partie « B »).
+#100 > retour
+#100 RETOUR
+#100 DIALOGUE 0.2 s
+#101 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE bac6669721 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#101 SON Son : le morceau joue (partie « B »).
+#101 > glisse 1150 270 1150 120
+#101 DOIGT rien (texte « Tap a track's name to change its sound;  »)
+#102 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e8ea7d3dc1 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#102 SON Son : le morceau joue (partie « B »).
+#102 LAYOUT OVERLAP « Tap a track's name to change its sound; ▶ to hear it alone. » over the touchable « Label the screen » (18 x 4 dp)
+#102 > touche 591 188
+#102 DOIGT part_menu_0
+#102 DIALOGUE 0.3 s
+#103 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 931e912e34 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#103 SON Son : le morceau joue (partie « B »).
+#103 > glisse 600 480 600 100
+#103 DOIGT rien
+#103 DIALOGUE 0.2 s
+#104 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 0dca6c4772 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#104 SON Son : le morceau joue (partie « B »).
+#104 LAYOUT OVERLAP « Length » over the touchable « Close panel » (47 x 15 dp)
+#104 > touche 684 466
+#104 DOIGT part_energy_4 « 4 · all out »
+#104 DIALOGUE 0.3 s
+#105 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE b881a694fa | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#105 SON Son : le morceau joue (partie « B »).
+#105 LAYOUT OVERLAP « Break after · 8 bars » over the touchable « Close panel » (128 x 13 dp)
+#105 LAYOUT OVERLAP « Build-up before · 4 bars » over the touchable « Close panel » (162 x 13 dp)
+#105 LAYOUT OVERLAP « Energy: 4 » over the touchable « Close panel » (64 x 20 dp)
+#105 > retour
+#105 RETOUR
+#105 DIALOGUE 0.2 s
+#106 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e5c8720d3e | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#106 SON Son : le morceau joue (partie « B »).
+#106 LAYOUT OVERLAP « 16 bars  ·  mix of tracks from other parts  ·  playing » over the touchable « Play from a part » (47 x 4 dp)
+#106 > touche 855 42
+#106 DOIGT top_undo
+#107 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f5f474301a | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#107 SON Son : le morceau joue (partie « B »).
+#107 > touche 591 188
+#107 DOIGT part_menu_0
+#107 DIALOGUE 0.3 s
+#108 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 931e912e34 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#108 SON Son : le morceau joue (partie « B »).
+#108 > glisse 600 480 600 100
+#108 DOIGT rien
+#108 DIALOGUE 0.2 s
+#109 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE a9a5f51bb0 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#109 SON Son : le morceau joue (partie « C »).
+#109 > touche 207 466
+#109 DOIGT part_energy_1 « 1 · pads »
+#109 DIALOGUE 0.2 s
+#110 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 9d1b296fbd | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#110 SON Son : le morceau joue (partie « C »).
+#110 > touche 207 507
+#110 DOIGT part_energy_1 « 1 · pads »
+#110 DIALOGUE 0.2 s
+#111 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 9d1b296fbd | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#111 SON Son : le morceau joue (partie « C »).
+#111 > retour
+#111 RETOUR
+#111 DIALOGUE 0.2 s
+#112 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 6a47f3f4bc | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#112 SON Son : le morceau joue (partie « C »).
+#112 LAYOUT OVERLAP « Nothing changed: there is no room for another part (24 at most, 128 in the song). Empty one to go on. » over the touchable « Change the sound of Drums » (210 x 20 dp)
+#112 LAYOUT OVERLAP « Nothing changed: there is no room for another part (24 at most, 128 in the song). Empty one to go on. » over the touchable « Play “Drums” alone, looping Hear alone » (25 x 18 dp)
+#112 LAYOUT OVERLAP « Got it » floats over the touchable « Drums settings: volume, mute » (40 x 22 dp)
+#112 LAYOUT CONTRAST « 8 bars  ·  playing » 1.43:1 (needs 4.5:1, 14 sp)
+#112 > touche 1124 231
+#112 COUVERT « Nothing changed: there is no room for another part (24 at most, 128 in the song). Empty one to go on. » couvre « simple_volume_drums »
+#112 REFUS doigt couvert : « Nothing changed: there is no room for another part (24 at most, 128 in the song). Empty one to go on. » couvre « simple_volume_drums »
+BENCH-FLAG where=gesture:touche n=112 target="simple_volume_drums" found=oui covered_by="Nothing changed: there is no room for another part (24 at most, 128 in the song). Empty one to go on." bounds=1092,174,1152,234 why=doigt-couvert at=1124,231
+#113 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 36bfae8f33 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#113 SON Son : le morceau joue (partie « C »).
+#113 > attends 6
+#114 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 523bfc9935 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#114 SON Son : le morceau joue (partie « C »).
+#114 > touche 1115 233
+#114 COUVERT « Nothing changed: there is no room for another part (24 at most, 128 in the song). Empty one to go on. » couvre « simple_volume_drums »
+#114 REFUS doigt couvert : « Nothing changed: there is no room for another part (24 at most, 128 in the song). Empty one to go on. » couvre « simple_volume_drums »
+BENCH-FLAG where=gesture:touche n=114 target="simple_volume_drums" found=oui covered_by="Nothing changed: there is no room for another part (24 at most, 128 in the song). Empty one to go on." bounds=1092,174,1152,234 why=doigt-couvert at=1115,233
+#115 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 16837f6fa2 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#115 SON Son : le morceau joue (partie « C »).
+#115 > touche 1143 333
+#115 DOIGT tuto_fold
+#116 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE b1e9e6d7b0 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#116 SON Son : le morceau joue (partie « C »).
+#116 LAYOUT CUT « My song » lines cut (taller than its box)
+#116 LAYOUT OVERLAP « Nothing changed: there is no room for another part (24 at most, 128 in the song). Empty one to go on. » over the touchable « Tempo: 122 beats per minute Change the t » (77 x 18 dp)
+#116 LAYOUT OVERLAP « Nothing changed: there is no room for another part (24 at most, 128 in the song). Empty one to go on. » over the touchable « Play from a part » (99 x 18 dp)
+#116 LAYOUT OVERLAP « Got it » over the touchable « Label the screen » (21 x 16 dp)
+#116 > touche 1124 141
+#116 COUVERT « Nothing changed: there is no room for another part (24 at most, 128 in the song). Empty one to go on. » couvre « Label the screen »
+#116 REFUS doigt couvert : « Nothing changed: there is no room for another part (24 at most, 128 in the song). Empty one to go on. » couvre « Label the screen »
+BENCH-FLAG where=gesture:touche n=116 target="help_labels_button « Label the screen »" found=oui covered_by="Nothing changed: there is no room for another part (24 at most, 128 in the song). Empty one to go on." bounds=1119,78,1191,150 why=doigt-couvert at=1124,141
+#117 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE d25fd70cd5 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#117 SON Son : le morceau joue (partie « C »).
+#117 > touche 1143 243
+#117 DOIGT tuto_fold
+#118 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 135ba3c94c | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#118 SON Son : le morceau joue (partie « D »).
+#118 > touche 60 240
+#118 COUVERT « Nothing changed: there is no room for another part (24 at most, 128 in the song). Empty one to go on. » couvre « Rhythm »
+#118 REFUS doigt couvert : « Nothing changed: there is no room for another part (24 at most, 128 in the song). Empty one to go on. » couvre « Rhythm »
+BENCH-FLAG where=gesture:touche n=118 target="tab_simple_Rythme « Rhythm »" found=oui covered_by="Nothing changed: there is no room for another part (24 at most, 128 in the song). Empty one to go on." bounds=0,210,120,270 why=doigt-couvert at=60,240
+#119 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE d52de54f0a | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#119 SON Son : le morceau joue (partie « D »).
+#119 > retour
+#119 RETOUR
+#120 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 199de38537 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#120 SON Son : le morceau joue (partie « D »).
+#120 > touche 60 240
+#120 DOIGT tab_simple_Rythme « Rhythm »
+#121 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d601c7c448 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#121 SON Son : le morceau joue (partie « D »).
+#121 LAYOUT CONTRAST « ? » 1.62:1 (needs 4.5:1, 12 sp)
+#121 LAYOUT CONTRAST « ▶ » 4.37:1 (needs 4.5:1, 14 sp)
+#121 > touche 748 42
+#121 DOIGT top_scene « Current part: D · Drop. Tap to change pa »
+#122 ROUTE dialogue:scene_menu | MODE simple | EMPREINTE 98556cba5a | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#122 SON Son : le morceau joue (partie « D »).
+#122 LAYOUT CUT « G · End » drawn past its parent's edge (down, 14 dp shown of 20)
+#122 > touche 804 234
+#122 DOIGT scene_pick_2 « C · Build-up »
+#123 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 486c6d2cf0 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#123 SON Son : la musique du projet joue en boucle.
+#123 > touche 60 180
+#123 DOIGT tab_simple_Morceau « My song »
+#124 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 3bc1f02580 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#124 SON Son : la musique du projet joue en boucle.
+#124 LAYOUT OVERLAP « Tap a track's name to change its sound; ▶ to hear it alone. » over the touchable « Loop the part instead of playing the son » (77 x 4 dp)
+#124 > touche 1122 204
+#124 DOIGT simple_volume_drums
+#125 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 80da11a8e2 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#125 SON Son : la musique du projet joue en boucle.
+#125 LAYOUT OVERLAP « Drums » over the touchable « Close panel » (70 x 28 dp)
+#125 LAYOUT OVERLAP « Volume » over the touchable « Close panel » (57 x 24 dp)
+#125 LAYOUT OVERLAP « Normal » over the touchable « Close panel » (50 x 17 dp)
+#125 LAYOUT OVERLAP « Hear alone » over the touchable « Close panel » (76 x 20 dp)
+#125 LAYOUT OVERLAP « Its sounds, one by one » over the touchable « Close panel » (152 x 20 dp)
+#125 LAYOUT OVERLAP « Studio kick » over the touchable « Close panel » (83 x 24 dp)
+#125 LAYOUT OVERLAP « Play alone » over the touchable « Close panel » (72 x 20 dp)
+#125 > touche 394 337
+#125 DOIGT simple_track_mute « Drums sound »
+#126 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 8d3a0466b5 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#126 SON Son : la musique du projet joue en boucle.
+#126 > touche 394 337
+#126 DOIGT simple_track_mute « Drums sound »
+#127 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 80da11a8e2 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#127 SON Son : la musique du projet joue en boucle.
+#127 > touche 1008 108
+#127 DOIGT dans:simple_track_sheet « Close »
+#128 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 3bc1f02580 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#128 SON Son : la musique du projet joue en boucle.
+#128 > touche 591 259
+#128 DOIGT part_menu_6
+#128 DIALOGUE 0.3 s
+#129 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 549d1494fa | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#129 SON Son : la musique du projet joue en boucle.
+#129 LAYOUT OVERLAP « Part 7 · G · End » over the touchable « Close panel » (152 x 28 dp)
+#129 > glisse 600 480 600 100
+#129 DOIGT rien
+#129 DIALOGUE 0.2 s
+#130 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 750e829474 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#130 SON Son : la musique du projet joue en boucle.
+#130 > touche 207 466
+#130 DOIGT part_energy_1 « 1 · pads »
+#130 DIALOGUE 0.2 s
+#131 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE db0408ca82 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#131 SON Son : la musique du projet joue en boucle.
+#131 > retour
+#131 RETOUR
+#131 DIALOGUE 0.2 s
+#132 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 964a4581d6 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#132 SON Son : la musique du projet joue en boucle.
+#132 > touche 1143 333
+#132 DOIGT tuto_fold
+#133 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 5a0957cbb0 | project=p-40f20b50 tuto=house/Facile active=true step=song_phrases done=35 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=true
+#133 SON Son : la musique du projet joue en boucle.
+#133 LAYOUT CONTRAST « 16 bars » 1.79:1 (needs 4.5:1, 14 sp)
+#133 > fin
+#133 BENCH-VERDICT ok where=seat.fin
+#133 FIN : fin

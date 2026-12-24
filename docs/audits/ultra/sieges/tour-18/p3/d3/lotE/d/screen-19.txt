@@ -1,0 +1,41 @@
+Écran 19 (1200x540)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 318,42
+bouton « Simples » @ 682,42
+bouton « A » ▾ @ 775,42
+icône ↶ [désactivé] @ 850,42
+icône ● @ 922,42
+bouton ▶ « esta parte » @ 996,42
+bouton ▶ « a música » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 120  Andamento » @ 106,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Minha música » @ 60,182
+onglet (quatre carrés) « Ritmo » @ 60,247
+onglet (touches de piano) « Teclado » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,377
+onglet (trois points reliés) « Compartilhar » @ 60,442
+bouton « Synth » ⋮ @ 204,183
+icône ♪ « Som » @ 339,183
+bouton + «  Faixa » @ 482,183
+titre « ESCALA E ACORDES » [coupé] @ 304,237
+bouton « ? » [coupé] @ 430,237
+bouton « Acordes da música (todas as partes) » @ 660,300
+bouton « Livre » [sélectionné] @ 332,384
+bouton « Maior » @ 445,384
+bouton « Menor » @ 565,384
+bouton « Dórico » @ 690,384
+bouton « Penta menor » @ 847,384
+bouton « Penta maior » @ 1032,384
+bouton « Blues » [coupé] @ 1145,384
+texte « Escala » @ 186,384
+bouton « ? » [coupé] @ 281,463
+bouton « I–V–vi–IV » [coupé, sélectionné] @ 384,462
+bouton « vi–IV–I–V » [coupé] @ 537,462
+bouton « ii–V–I–I » [coupé] @ 679,462
+bouton « I–vi–iii–V » [coupé] @ 820,462
+bouton « I–IV–V–I » [coupé] @ 966,462
+texte « Progressão » @ 208,467
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

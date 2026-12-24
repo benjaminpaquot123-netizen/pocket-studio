@@ -1,0 +1,5 @@
+Écran 6 (540x1170)
+texte « Un bout » @ 102,750
+texte « Phrases » @ 102,822
+texte « Attaques » @ 102,894
+texte « Mesures » @ 102,966

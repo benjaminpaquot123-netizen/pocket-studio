@@ -1,0 +1,25 @@
+Écran 48 (588x1278)
+dessin @ 294,36
+texte « Nappe » @ 217,112
+texte « Fermer » @ 478,112
+curseur [coupé, état « Centre », à 50 %, poignée @ 294,168] @ 294,168
+bouton (barres de son) «  Ce qui joue » @ 156,258
+bouton (courbe) «  Courbes » @ 432,230
+texte « Effets » @ 79,369
+texte « Effets en place : 1 sur 8 » @ 244,440
+bouton « 1. Égaliseur » @ 294,510
+icône ⏻ @ 312,582
+icône ⌃ [désactivé] @ 384,582
+icône ⌄ [désactivé] @ 456,582
+icône ✕ @ 528,582
+texte « Joue dans : » @ 128,660
+bouton « Tout » [sélectionné] @ 308,660
+bouton « A · Intro » [coupé] @ 474,660
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » @ 294,780
+bouton + «   Ajouter un effet » @ 294,904
+texte « « Grande cathédrale » règle aussi : » @ 294,1015
+texte « Mouvement » @ 244,1102
+texte « 15 % » @ 514,1102
+curseur [état « 15 % », à 15 %, poignée @ 109,1169] @ 294,1169
+texte « Espace » @ 244,1236
+texte « 95 % » @ 514,1236

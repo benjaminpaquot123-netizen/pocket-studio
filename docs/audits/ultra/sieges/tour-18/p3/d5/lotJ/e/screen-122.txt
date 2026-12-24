@@ -1,0 +1,9 @@
+Écran 122 (1200x540)
+texte « Part to edit » @ 757,33
+texte « A · Nap time » @ 804,90
+texte « B · Intro » @ 804,162
+texte « C · Build-up » @ 804,234
+icône ✓ « D · Drop » @ 804,306
+texte « E · Break » @ 804,378
+texte « F · Drop 2 » @ 804,450
+texte « G · End » [coupé] @ 804,507

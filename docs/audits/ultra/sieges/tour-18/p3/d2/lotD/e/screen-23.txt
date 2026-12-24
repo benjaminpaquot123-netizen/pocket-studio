@@ -1,0 +1,67 @@
+Écran 23 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 151,42
+texte « Pro » @ 330,42
+bouton « A » ▾ @ 405,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Acid 303 Loop acido » [coupé, sélectionné] @ 33,183
+onglet « Voce Microfono » @ 132,183
+onglet « Remix Separa » @ 280,183
+bouton « Synth » @ 401,183
+bouton « Melodia Lead » @ 525,183
+image ← @ 10,184
+image → @ 605,184
+texte « Parte: A » @ 61,243
+texte « Acid 303 » @ 96,303
+bouton (étincelles) « Generami un pattern » @ 308,405
+texte « Densità » @ 283,477
+texte « 80% » @ 549,477
+curseur [état « 80% », à 80 %, poignée @ 464,543] @ 308,543
+titre « LINEA DI BASSO · BASE DO » @ 238,678
+bouton « ? » @ 389,678
+bouton « Do Re Mi » @ 504,678
+texte « Lunghezza » @ 93,762
+bouton « 1 battuta » @ 221,762
+bouton « 2 » @ 334,762
+bouton « 3 » @ 415,762
+bouton « 4 » @ 496,762
+bouton « 8 » @ 78,834
+bouton « – » @ 73,926
+bouton « – » @ 141,926
+bouton « – » @ 208,925
+bouton « – » @ 275,925
+bouton « – » @ 342,925
+bouton « – » @ 409,925
+bouton « – » @ 476,925
+bouton « – » @ 543,925
+bouton « – » [coupé] @ 73,1015
+bouton « – » [coupé] @ 141,1015
+bouton « – » [coupé] @ 208,1015
+bouton « – » [coupé] @ 275,1015
+bouton « – » [coupé] @ 342,1015
+bouton « – » [coupé] @ 409,1015
+bouton « – » [coupé] @ 476,1015
+bouton « – » [coupé] @ 543,1015
+bouton (boussole) « Guida  · Aggiungi un basso 20 % » ⌃ [état « chiuso »] @ 308,1083
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » @ 152,1155
+icône ↷ « Ripristina » [désactivé] @ 249,1155
+bouton ▶ « il brano » @ 347,1155
+texte « 140 Tempo » @ 451,1155
+icône (trois points reliés) « Condividi » @ 554,1155
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+image (boussole) @ 63,879
+texte « Il parametro è qui. La Guida ti aspetta nella sua barra, in basso. » @ 329,879
+bouton « Capito » @ 506,963
+texte « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » @ 308,927
+texte « Capito » @ 534,993
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

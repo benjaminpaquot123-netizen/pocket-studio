@@ -1,0 +1,17 @@
+Écran 30 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 5 (Clap) » @ 165,69
+image ✓ @ 91,117
+texte « Gotowe: paczka „Acid house” jest w twoim telefonie. » @ 375,117
+onglet ◎ « Kicki » @ 139,177
+onglet ○ « Werble » @ 280,177
+onglet (main) « Clapy » [sélectionné] @ 425,177
+onglet (points en rond) « Zamknięte hi-haty » @ 628,177
+onglet (points en rond) « Otwarte hi-haty » @ 882,177
+onglet (disque) « Perkusjonalia » [coupé] @ 1064,177
+titre « DŹWIĘKI » @ 169,264
+champ (loupe) « Szukaj dźwięku (werbel, conga, syrena…) » contenu «  » @ 600,336
+bouton (neuf points) « Wbudowane dźwięki 1 dźwięk » › @ 600,433
+bouton (neuf points) « Inne dźwięki zestawu 15 dźwięków » › [coupé] @ 600,514

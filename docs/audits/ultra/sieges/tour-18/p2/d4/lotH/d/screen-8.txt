@@ -1,0 +1,42 @@
+Écran 8 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 326,42
+bouton « Simple » @ 695,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 855,114
+bouton ← « More  · Settings » @ 450,180
+titre « DISPLAY » @ 109,276
+texte « This song's mode » @ 130,321
+bouton « Simple: 5 tabs » [sélectionné] @ 140,384
+bouton « Pro: every tool » @ 345,384
+texte « Changing the way of working changes nothing in your songs. » @ 320,445
+texte « Language » @ 91,486
+bouton « 🇬🇧   English » ⌄ @ 136,549
+texte « Theme » @ 76,612
+bouton « Studio (grey and orange) » [sélectionné] @ 193,675
+bouton « Night (darker) » @ 138,759
+bouton « Colour-blind friendly » @ 174,843
+texte « Interface size » @ 109,906
+bouton « 85% » @ 90,969
+bouton « 100% » [sélectionné] @ 202,969
+bouton « 115% » @ 316,969
+bouton « 130% » @ 429,969
+texte « Note names » @ 101,1032
+bouton « Do Re Mi » @ 111,1095
+bouton « C D E » [sélectionné] @ 241,1095
+bouton (boussole) « Guide  · Lay down a beat 5 % » ⌃ [état « folded »] @ 450,1221
+icône ↶ « Undo » [désactivé] @ 124,1293
+image ↷ @ 284,1283
+bouton ▶ « the song » @ 444,1293
+texte « 120 Tempo » @ 610,1293
+icône ⋮ « More » @ 776,1293
+onglet (lignes et note) « My song » @ 85,1389
+onglet (quatre carrés) « Rhythm » @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Share » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

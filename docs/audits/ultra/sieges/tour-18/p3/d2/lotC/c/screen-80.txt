@@ -1,0 +1,17 @@
+Écran 80 (1035x1243)
+icône (maison) «  Accueil » @ 95,54
+texte « Mes projets » @ 595,54
+bouton (étincelles) «   Fais-moi un morceau » @ 517,147
+bouton + «   Nouveau morceau : style, démo ou vide » @ 517,243
+bouton (boîte, flèche vers le haut) « Importer un morceau (.zip) » › @ 517,339
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 496,438
+bouton « ? » @ 995,438
+bouton « Techno OUVERT à l'instant · 132 BPM · 176 mes. · 5:20 » @ 517,577
+icône ⋮ @ 981,578
+icône (trois points reliés) « Partager mon morceau » @ 196,609
+bouton « Grime 2 à l'instant · 140 BPM · 30 mes. · 0:51 » @ 517,723
+icône ⋮ @ 981,723
+bouton « Grime il y a 3 min · 140 BPM · 104 mes. · 2:58 » @ 517,837
+icône ⋮ @ 981,837
+texte « ▸ Corbeille (1) gardés 30 jours » @ 390,940
+icône (poubelle et traits) « Vider la corbeille » @ 889,941

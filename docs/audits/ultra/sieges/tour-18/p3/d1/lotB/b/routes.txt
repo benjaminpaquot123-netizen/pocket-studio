@@ -1,0 +1,12 @@
+dialogue:remix_home
+dialogue:remix_model_ask
+dialogue:remix_dest
+tab_Sons
+board/tab_Sons
+synth/tab_Sons
+acid/tab_Sons
+mixer/tab_Mix
+dialogue:projects
+launch
+dialogue:mode_step
+dialogue:tuto_chooser

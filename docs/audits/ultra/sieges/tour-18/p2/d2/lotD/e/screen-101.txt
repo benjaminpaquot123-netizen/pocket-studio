@@ -1,0 +1,59 @@
+Écran 101 (588x1278)
+icône (dossier ouvert) ✓ « Acid Techno 2 Gespeichert » @ 137,42
+bouton « Pro » @ 304,42
+bouton « A » ▾ @ 382,42
+icône ● @ 457,42
+bouton ▶ « dieser Teil » @ 536,42
+bouton « 138 BPM » @ 46,123
+icône « Intro Takt 2/20 » ▾ @ 181,123
+bouton (flèches en boucle) [état « aus »] @ 462,123
+bouton « ? » @ 543,123
+onglet « Drums 16 Pads » @ 87,204
+onglet « Acid 303 Acid-Loop » [sélectionné] @ 264,204
+onglet « Vocals Mikrofon » @ 448,204
+onglet « Remix Trennen » [coupé] @ 553,204
+image → @ 577,205
+texte « Teil: A · Intro » @ 106,273
+texte « Der Song läuft: Tippe auf das Raster und dieser Teil bleibt im Loop unter deinen Fingern. » @ 294,348
+titre « BASSLINE · GRUNDTON A » @ 252,454
+bouton « ? » @ 440,454
+bouton « C D E » [sélectionné] @ 485,513
+bouton « 1 Takt » [sélectionné] @ 189,597
+bouton « 2 » @ 298,597
+bouton « 3 » @ 379,597
+bouton « 4 » @ 460,597
+texte « Länge » @ 79,597
+bouton « 8 » @ 78,669
+bouton « A » @ 70,757
+bouton « A ⌒ » @ 133,757
+bouton « A ↑ » @ 197,758
+bouton « – » @ 261,758
+bouton « A » @ 325,758
+bouton « A ↑ » @ 389,758
+bouton « – » @ 453,758
+bouton « C » @ 517,758
+bouton « A » @ 70,852
+bouton « – » @ 133,852
+bouton « A ↑ » @ 197,853
+bouton « A ⌒ » @ 261,853
+bouton « A ↑ » @ 325,853
+bouton « – » @ 389,853
+bouton « A ↑⌒ » @ 453,853
+bouton « E » @ 517,853
+texte « Tippe auf einen Step, um ihn zu bearbeiten. Volle Farbe = Akzent, ⌒ = Slide, ↑ = Oktave höher (Up), ↓ = Oktave tiefer (Down), – = Pause, 🔒 = vom Generator behalten. » [coupé] @ 294,930
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 24 % » ⌃ [état « eingeklappt »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » [désactivé] @ 147,1062
+icône ↷ « Wiederholen » [désactivé] @ 246,1062
+bouton ■ « der Song » @ 342,1062
+texte « 138 Tempo » @ 438,1062
+icône (trois points reliés) « Teilen » @ 534,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 340,1248
+texte « ✎  Notieren » @ 446,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 152,1248

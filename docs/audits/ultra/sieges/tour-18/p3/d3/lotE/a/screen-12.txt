@@ -1,0 +1,41 @@
+Écran 12 (616x1371)
+texte « 사운드 바꾸기 » @ 118,37
+icône ▶ @ 502,51
+icône ✕ @ 574,51
+texte « 패드 1 (킥)용 » @ 75,76
+onglet ◎ « 킥 » [sélectionné] @ 62,135
+onglet ○ « 스네어 » @ 180,135
+onglet (main) « 클랩 » @ 307,135
+onglet (points en rond) « 클로즈드 하이햇 » @ 476,135
+onglet « 오픈 하이햇 » (points en rond) [coupé] @ 594,135
+titre « 사운드 » @ 93,222
+icône ← @ 78,288
+texte « Techno » @ 344,288
+bouton ◎ « 큰북 1 셀렉션 Hard » @ 308,384
+icône ☆ @ 414,384
+bouton « 넣기 » @ 506,384
+bouton ◎ « 킥 1 Acid techno » @ 308,492
+icône ☆ @ 414,492
+bouton « 넣기 » @ 506,492
+bouton ◎ « 킥 2 Gabber » @ 308,600
+icône ☆ @ 414,600
+bouton « 넣기 » @ 506,600
+bouton ◎ « 킥 3 Hard techno » @ 308,708
+icône ☆ @ 414,708
+bouton « 넣기 » @ 506,708
+bouton ◎ « 킥 3 Techno » @ 308,816
+icône ★ @ 414,816
+bouton « 넣기 » @ 506,816
+bouton ◎ « 킥 1 Detroit techno » @ 308,924
+icône ☆ @ 414,924
+bouton « 넣기 » @ 506,924
+bouton ◎ « 킥 3 Trance » @ 308,1032
+icône ☆ @ 414,1032
+bouton « 넣기 » @ 506,1032
+bouton ◎ « 킥 2 Minimal » @ 308,1140
+icône ☆ @ 414,1140
+bouton « 넣기 » @ 506,1140
+bouton ◎ « 킥 4 Industrial techno » @ 308,1248
+icône ☆ @ 414,1248
+bouton « 넣기 » @ 506,1248
+texte « 사운드를 탭해서 듣고, “넣기”로 패드 1 (킥)에 넣어요. » @ 248,1322

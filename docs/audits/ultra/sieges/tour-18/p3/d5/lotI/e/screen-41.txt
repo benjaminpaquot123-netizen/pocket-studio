@@ -1,0 +1,4 @@
+Écran 41 (900x1509)
+texte « Loop the part » @ 181,658
+texte « The current part loops while you adjust: you hear what you change right away. “■ Stop” ends the loop. » @ 450,736
+texte « Got it » @ 788,838

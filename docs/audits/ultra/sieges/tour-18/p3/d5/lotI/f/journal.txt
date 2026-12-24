@@ -1,0 +1,490 @@
+#0 SIEGE lang=ar device=phone font=100 mode=pro theme=Colorblind fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.7 simule_s=2.4 jvm_s=394.2 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE c6c669ca3a | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 4.07:1 (needs 4.5:1, 13 sp)
+#1 LAYOUT CONTRAST « ✎ » 4.17:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 545
+#1 DOIGT launch_new « أغنية جديدة »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE c40cf5017c | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 1173
+#2 DOIGT start_others « طرق أخرى للبدء »
+#3 ROUTE dialogue:new_project | MODE pro | EMPREINTE 424e46a2e4 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 294 1050 294 300
+#3 DOIGT start_empty_style « أسلوب المقطوعة الفارغة: بلا أسلوب ▾ »
+#4 ROUTE dialogue:new_project | MODE pro | EMPREINTE f038a354ca | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 294 1043
+#4 DOIGT quick_family_Autres « أخرى »
+#5 ROUTE dialogue:new_project | MODE pro | EMPREINTE ba8528f24a | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 294 1133
+#5 DOIGT quick_style_reggaeton « Reggaeton »
+#6 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 6d2a2995b1 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 294 880
+#6 DOIGT mode_card_pro « محترف »
+#7 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 67298a71d5 | project=p-e8daad32 no tuto
+#7 SON Son : le morceau joue (partie « B »).
+#7 LAYOUT TARGET « صوت الطبول كتم الطبول يعمل » 40 x 22 dp (touch 48 x 48)
+#7 LAYOUT TARGET « عزف منفرد المسار الطبول متوقف » 40 x 22 dp (touch 48 x 48)
+#7 LAYOUT TARGET « صوت أورغ كتم أورغ يعمل » 40 x 22 dp (touch 48 x 48)
+#7 LAYOUT TARGET « عزف منفرد المسار أورغ متوقف » 40 x 22 dp (touch 48 x 48)
+#7 LAYOUT TARGET « صوت اللحن كتم اللحن يعمل » 40 x 22 dp (touch 48 x 48)
+#7 LAYOUT TARGET « عزف منفرد المسار اللحن متوقف » 40 x 22 dp (touch 48 x 48)
+#7 > touche 36 207
+#7 DOIGT timeline_expand
+#8 ROUTE timeline_screen | MODE pro | EMPREINTE a0f378257c | project=p-e8daad32 no tuto
+#8 SON Son : le morceau joue (partie « B »).
+#8 LAYOUT CONTRAST « المازورة 5.3 / 84 » 4.12:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « مضاعفة » 2.73:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT TARGET « صوت لحن مضاد كتم لحن مضاد يعمل » 40 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « عزف منفرد المسار لحن مضاد متوقف » 40 x 22 dp (touch 48 x 48)
+#8 > touche 42 42
+#8 DOIGT timeline_fullscreen
+#9 ROUTE timeline_grid | MODE pro | EMPREINTE 9b7e090496 | project=p-e8daad32 no tuto
+#9 SON Son : le morceau joue (partie « B »).
+#9 LAYOUT CONTRAST « المازورة 6.2 / 84 » 4.12:1 (needs 4.5:1, 14 sp)
+#9 LAYOUT TARGET « صوت مضاعفة كتم مضاعفة يعمل » 40 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « عزف منفرد المسار مضاعفة متوقف » 40 x 22 dp (touch 48 x 48)
+#9 > touche 534 1161
+#9 DOIGT timeline_fit
+#10 ROUTE timeline_grid | MODE pro | EMPREINTE aa438adf32 | project=p-e8daad32 no tuto
+#10 SON Son : le morceau joue (partie « B »).
+#10 LAYOUT CONTRAST « المازورة 7.1 / 84 » 4.12:1 (needs 4.5:1, 14 sp)
+#10 > touche 428 183
+#10 DOIGT rien
+#10 DIALOGUE 0.5 s
+#11 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 833eb45843 | project=p-e8daad32 no tuto
+#11 SON Son : le morceau joue (partie « B »).
+#11 LAYOUT OVERLAP « الجزء 13 · C · لازمة » over the touchable « إغلاق اللوحة » (28 x 37 dp)
+#11 LAYOUT OVERLAP « 6 مازورات » over the touchable « إغلاق اللوحة » (57 x 23 dp)
+#11 LAYOUT OVERLAP « إغلاق » over the touchable « إغلاق اللوحة » (30 x 24 dp)
+#11 LAYOUT OVERLAP « تعود في عدة مواضع من المقطوعة (9). تعديل: » over the touchable « إغلاق اللوحة » (115 x 24 dp)
+#11 LAYOUT OVERLAP « هذا فقط » over the touchable « إغلاق اللوحة » (45 x 24 dp)
+#11 LAYOUT OVERLAP « الكل (9) » over the touchable « إغلاق اللوحة » (46 x 24 dp)
+#11 LAYOUT OVERLAP « حشوة في النهاية » over the touchable « إغلاق اللوحة » (88 x 24 dp)
+#11 LAYOUT OVERLAP « فاصل بعده · 4 مازورات » over the touchable « إغلاق اللوحة » (124 x 24 dp)
+#11 LAYOUT OVERLAP « فاصل بعده · 8 مازورات » over the touchable « إغلاق اللوحة » (123 x 24 dp)
+#11 LAYOUT OVERLAP « تصاعد قبله · 4 مازورات » over the touchable « إغلاق اللوحة » (126 x 24 dp)
+#11 LAYOUT OVERLAP « تصاعد قبله · 8 مازورات » over the touchable « إغلاق اللوحة » (125 x 24 dp)
+#11 LAYOUT OVERLAP « ظهور تدريجي » over the touchable « إغلاق اللوحة » (71 x 24 dp)
+#11 LAYOUT OVERLAP « اختفاء تدريجي » over the touchable « إغلاق اللوحة » (79 x 24 dp)
+#11 LAYOUT OVERLAP « إضافة نهاية » over the touchable « إغلاق اللوحة » (61 x 24 dp)
+#11 LAYOUT OVERLAP « الطاقة: 3 » over the touchable « إغلاق اللوحة » (51 x 24 dp)
+#11 LAYOUT OVERLAP « 1 · بادات » over the touchable « إغلاق اللوحة » (48 x 24 dp)
+#11 LAYOUT OVERLAP « 2 · + باص » over the touchable « إغلاق اللوحة » (58 x 24 dp)
+#11 LAYOUT OVERLAP « 3 · + طبول » over the touchable « إغلاق اللوحة » (63 x 24 dp)
+#11 LAYOUT OVERLAP « 4 · كل شيء » over the touchable « إغلاق اللوحة » (67 x 24 dp)
+#11 LAYOUT OVERLAP « الطول » over the touchable « إغلاق اللوحة » (33 x 24 dp)
+#11 LAYOUT OVERLAP « ×2 » over the touchable « إغلاق اللوحة » (19 x 20 dp)
+#11 LAYOUT OVERLAP « مازورات » over the touchable « إغلاق اللوحة » (39 x 22 dp)
+#11 LAYOUT OVERLAP « حسنًا » over the touchable « إغلاق اللوحة » (7 x 24 dp)
+#11 LAYOUT OVERLAP « جزء » over the touchable « إغلاق اللوحة » (21 x 24 dp)
+#11 LAYOUT OVERLAP « إعادة تسمية » over the touchable « إغلاق اللوحة » (66 x 24 dp)
+#11 LAYOUT OVERLAP « تحريك للأعلى » over the touchable « إغلاق اللوحة » (72 x 24 dp)
+#11 LAYOUT OVERLAP « تحريك للأسفل » over the touchable « إغلاق اللوحة » (76 x 24 dp)
+#11 LAYOUT OVERLAP « نسخ » over the touchable « إغلاق اللوحة » (25 x 20 dp)
+#11 LAYOUT OVERLAP « إدراج بعده » over the touchable « إغلاق اللوحة » (56 x 20 dp)
+#11 LAYOUT OVERLAP « حذف » over the touchable « إغلاق اللوحة » (29 x 20 dp)
+#11 LAYOUT CONTRAST « إغلاق » 4.22:1 (needs 4.5:1, 14 sp)
+#11 LAYOUT CONTRAST « إعادة تسمية » 4.22:1 (needs 4.5:1, 14 sp)
+#11 LAYOUT CONTRAST « تحريك للأعلى » 4.22:1 (needs 4.5:1, 14 sp)
+#11 LAYOUT CONTRAST « تحريك للأسفل » 4.22:1 (needs 4.5:1, 14 sp)
+#11 LAYOUT CONTRAST « نسخ » 4.22:1 (needs 4.5:1, 14 sp)
+#11 LAYOUT CONTRAST « إدراج بعده » 4.22:1 (needs 4.5:1, 14 sp)
+#11 LAYOUT CONTRAST « حذف » 4.22:1 (needs 4.5:1, 14 sp)
+#11 > touche 520 118
+#11 DOIGT part_sheet_close « إغلاق »
+#11 DIALOGUE 0.2 s
+#12 ROUTE timeline_grid | MODE pro | EMPREINTE 33e80f6d35 | project=p-e8daad32 no tuto
+#12 SON Son : le morceau joue (partie « B »).
+#12 LAYOUT CONTRAST « المازورة 8.2 / 84 » 4.12:1 (needs 4.5:1, 14 sp)
+#12 > touche 416 226
+#12 DOIGT rien
+#13 ROUTE timeline_grid | MODE pro | EMPREINTE e53dd15457 | project=p-e8daad32 no tuto
+#13 SON Son : le morceau joue (partie « B »).
+#13 LAYOUT CONTRAST « المازورة 9.1 / 84 » 4.12:1 (needs 4.5:1, 14 sp)
+#13 > attends 2
+#14 ROUTE timeline_grid | MODE pro | EMPREINTE d487365532 | project=p-e8daad32 no tuto
+#14 SON Son : le morceau joue (partie « B »).
+#14 LAYOUT CONTRAST « المازورة 10.1 / 84 » 4.12:1 (needs 4.5:1, 14 sp)
+#14 > appui-long 416 226
+#14 DOIGT rien
+#15 ROUTE timeline_grid | MODE pro | EMPREINTE 0b3ee2b387 | project=p-e8daad32 no tuto
+#15 SON Son : le morceau joue (partie « B »).
+#15 LAYOUT CONTRAST « المازورة 11.1 / 84 » 4.12:1 (needs 4.5:1, 14 sp)
+#15 > attends 4
+#16 ROUTE timeline_grid | MODE pro | EMPREINTE 2b10e07b64 | project=p-e8daad32 no tuto
+#16 SON Son : le morceau joue (partie « C »).
+#16 LAYOUT CONTRAST « المازورة 50.1 / 84 » 4.12:1 (needs 4.5:1, 14 sp)
+#16 > touche 146 123
+#16 DOIGT timeline_help
+#17 ROUTE dialogue:timeline_help_text | MODE pro | EMPREINTE 7beb02bef6 | project=p-e8daad32 no tuto
+#17 SON Son : le morceau joue (partie « C »).
+#17 LAYOUT CONTRAST « • اضغط مطوّلًا على علَم جزء: بطاقته (حشوة، فاصل، تصاعد…). » 4.29:1 (needs 4.5:1, 14 sp)
+#17 LAYOUT CONTRAST « • إصبعان: تكبير. التمرير بإصبع يوقف «تتبّع»، والتشغيل يعيده. » 2.62:1 (needs 4.5:1, 14 sp)
+#17 LAYOUT CONTRAST « فهمت » 1.47:1 (needs 4.5:1, 14 sp)
+#17 > touche 80 896
+#17 DOIGT #6924 « فهمت »
+#18 ROUTE timeline_grid | MODE pro | EMPREINTE 52f4922037 | project=p-e8daad32 no tuto
+#18 SON Son : le morceau joue (partie « C »).
+#18 LAYOUT CONTRAST « المازورة 51.3 / 84 » 4.12:1 (needs 4.5:1, 14 sp)
+#18 > touche 534 1017
+#18 DOIGT timeline_zoom_in
+#19 ROUTE timeline_grid | MODE pro | EMPREINTE 1df503997d | project=p-e8daad32 no tuto
+#19 SON Son : le morceau joue (partie « C »).
+#19 LAYOUT CONTRAST « المازورة 52.2 / 84 » 4.12:1 (needs 4.5:1, 14 sp)
+#19 > touche 534 1089
+#19 DOIGT timeline_zoom_out
+#20 ROUTE timeline_grid | MODE pro | EMPREINTE 588d0833e2 | project=p-e8daad32 no tuto
+#20 SON Son : le morceau joue (partie « C »).
+#20 LAYOUT CONTRAST « المازورة 53.1 / 84 » 4.12:1 (needs 4.5:1, 14 sp)
+#20 > touche 428 375
+#20 DOIGT rien
+#21 ROUTE timeline_grid | MODE pro | EMPREINTE 74f8ad9d12 | project=p-e8daad32 no tuto
+#21 SON Son : le morceau joue (partie « C »).
+#21 LAYOUT OVERLAP « تراجع » over the touchable « عزف منفرد المسار مضاعفة متوقف » (17 x 8 dp)
+#21 LAYOUT OVERLAP « تراجع » floats over the touchable « عزف منفرد المسار مضاعفة متوقف » (31 x 16 dp)
+#21 LAYOUT CONTRAST « المازورة 53.4 / 84 » 4.12:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT CONTRAST « تراجع » 3.29:1 (needs 4.5:1, 14 sp)
+#21 > touche 186 42
+#21 DOIGT timeline_undo
+#22 ROUTE timeline_grid | MODE pro | EMPREINTE e0f02775c2 | project=p-e8daad32 no tuto
+#22 SON Son : le morceau joue (partie « C »).
+#22 LAYOUT CONTRAST « المازورة 54.3 / 84 » 4.12:1 (needs 4.5:1, 14 sp)
+#22 > touche 114 42
+#22 DOIGT timeline_redo
+#23 ROUTE timeline_grid | MODE pro | EMPREINTE 88b1190097 | project=p-e8daad32 no tuto
+#23 SON Son : le morceau joue (partie « C »).
+#23 LAYOUT CONTRAST « المازورة 55.2 / 84 » 4.12:1 (needs 4.5:1, 14 sp)
+#23 > touche 428 1170
+#23 DOIGT rien
+#24 ROUTE timeline_grid | MODE pro | EMPREINTE 33a98b8cac | project=p-e8daad32 no tuto
+#24 SON Son : le morceau joue (partie « C »).
+#24 > glisse 452 226 484 226
+#24 DOIGT rien
+#25 ROUTE timeline_grid | MODE pro | EMPREINTE a580c08536 | project=p-e8daad32 no tuto
+#25 SON Son : le morceau joue (partie « C »).
+#25 LAYOUT CONTRAST « المازورة 50.4 / 84 » 4.12:1 (needs 4.5:1, 14 sp)
+#25 > glisse 441 230 486 230
+#25 DOIGT rien
+#26 ROUTE timeline_grid | MODE pro | EMPREINTE d66a2609c3 | project=p-e8daad32 no tuto
+#26 SON Son : le morceau joue (partie « C »).
+#26 > touche 411 123
+#26 DOIGT timeline_loop « تكرار 13 »
+#27 ROUTE timeline_grid | MODE pro | EMPREINTE 6f81f2bb79 | project=p-e8daad32 no tuto
+#27 SON Son : le morceau joue (partie « C »).
+#27 > touche 425 123
+#27 DOIGT timeline_loop « تكرار »
+#28 ROUTE timeline_grid | MODE pro | EMPREINTE adb8330196 | project=p-e8daad32 no tuto
+#28 SON Son : le morceau joue (partie « C »).
+#28 > appui-long 465 226
+#28 DOIGT rien
+#29 ROUTE timeline_grid | MODE pro | EMPREINTE e80d32275a | project=p-e8daad32 no tuto
+#29 SON Son : le morceau joue (partie « C »).
+#29 LAYOUT CONTRAST « المازورة 54.1 / 84 » 4.12:1 (needs 4.5:1, 14 sp)
+#29 > touche 503 183
+#29 DOIGT rien
+#29 DIALOGUE 0.3 s
+#30 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE fef0187930 | project=p-e8daad32 no tuto
+#30 SON Son : le morceau joue (partie « C »).
+#30 LAYOUT OVERLAP « الجزء 18 · C · لازمة » over the touchable « إغلاق اللوحة » (28 x 37 dp)
+#30 > touche 351 1250
+#30 DOIGT part_remove_17 « حذف »
+#30 DIALOGUE 0.2 s
+#31 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE fef0187930 | project=p-e8daad32 no tuto
+#31 SON Son : le morceau joue (partie « C »).
+#31 > glisse 294 900 294 400
+#31 DOIGT rien
+#31 DIALOGUE 0.2 s
+#32 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 6a42e14d99 | project=p-e8daad32 no tuto
+#32 SON Son : le morceau joue (partie « C »).
+#32 LAYOUT OVERLAP « نسخ » over the touchable « إغلاق اللوحة » (25 x 24 dp)
+#32 LAYOUT OVERLAP « إدراج بعده » over the touchable « إغلاق اللوحة » (56 x 24 dp)
+#32 LAYOUT OVERLAP « حذف » over the touchable « إغلاق اللوحة » (29 x 24 dp)
+#32 LAYOUT OVERLAP « إزالة الجزء من الأغنية » over the touchable « إغلاق اللوحة » (115 x 24 dp)
+#32 LAYOUT OVERLAP « ما يُعزف » over the touchable « إغلاق اللوحة » (42 x 24 dp)
+#32 > touche 351 999
+#32 DOIGT part_remove_17 « حذف »
+#32 DIALOGUE 0.2 s
+#33 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE c44c68fabb | project=p-e8daad32 no tuto
+#33 SON Son : le morceau joue (partie « C »).
+#33 > glisse 294 250 294 700
+#33 DOIGT rien
+#33 DIALOGUE 0.3 s
+#34 ROUTE timeline_grid | MODE pro | EMPREINTE 254b0fb1c2 | project=p-e8daad32 no tuto
+#34 SON Son : le morceau joue (partie « D »).
+#34 LAYOUT CONTRAST « المازورة 57.3 / 84 » 4.12:1 (needs 4.5:1, 14 sp)
+#34 > touche 503 183
+#34 DOIGT rien
+#34 DIALOGUE 0.3 s
+#35 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE ff11e12272 | project=p-e8daad32 no tuto
+#35 SON Son : le morceau joue (partie « D »).
+#35 > glisse 294 900 294 400
+#35 DOIGT rien
+#35 DIALOGUE 0.2 s
+#36 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 0b66637bec | project=p-e8daad32 no tuto
+#36 SON Son : le morceau joue (partie « D »).
+#36 > touche 351 1086
+#36 DOIGT part_remove_17 « حذف »
+#36 DIALOGUE 0.2 s
+#37 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE c28434b89a | project=p-e8daad32 no tuto
+#37 SON Son : le morceau joue (partie « D »).
+#37 LAYOUT OVERLAP « ما يُعزف » over the touchable « إغلاق اللوحة » (42 x 20 dp)
+#37 > touche 294 1173
+#37 DOIGT part_remove_confirm_17 « إزالة الجزء من الأغنية »
+#37 DIALOGUE 0.3 s
+#38 ROUTE timeline_grid | MODE pro | EMPREINTE 5cc0b27b5c | project=p-e8daad32 no tuto
+#38 SON Son : le morceau joue (partie « D »).
+#38 LAYOUT CONTRAST « المازورة 60.1 / 78 » 4.12:1 (needs 4.5:1, 14 sp)
+#38 > touche 474 42
+#38 DOIGT timeline_play « إيقاف »
+#39 ROUTE timeline_grid | MODE pro | EMPREINTE 28006af40e | project=p-e8daad32 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 275 226
+#39 DOIGT rien
+#40 ROUTE timeline_grid | MODE pro | EMPREINTE 49bd8328d6 | project=p-e8daad32 no tuto
+#40 SON Son : le morceau joue (partie « C »).
+#40 LAYOUT CONTRAST « المازورة 18.2 / 78 » 4.12:1 (needs 4.5:1, 14 sp)
+#40 > touche 385 226
+#40 DOIGT rien
+#41 ROUTE timeline_grid | MODE pro | EMPREINTE d52f6525dd | project=p-e8daad32 no tuto
+#41 SON Son : le morceau joue (partie « C »).
+#41 LAYOUT CONTRAST « المازورة 19.1 / 78 » 4.12:1 (needs 4.5:1, 14 sp)
+#41 > touche 411 123
+#41 DOIGT timeline_loop « تكرار 16 »
+#42 ROUTE timeline_grid | MODE pro | EMPREINTE a570c75afc | project=p-e8daad32 no tuto
+#42 SON Son : le morceau joue (partie « C »).
+#42 LAYOUT CONTRAST « المازورة 19.4 / 78 » 4.12:1 (needs 4.5:1, 14 sp)
+#42 > touche 546 42
+#42 DOIGT timeline_back
+#43 ROUTE tab_Structure | MODE pro | EMPREINTE 5e0475d617 | project=p-e8daad32 no tuto
+#43 SON Son : le morceau joue (partie « C »).
+#43 LAYOUT CONTRAST « الفصل 0 · الإطار » 3.84:1 (needs 4.5:1, 12 sp)
+#43 LAYOUT CONTRAST « افتح شاشة الإعداد » 3.07:1 (needs 4.5:1, 12 sp)
+#43 LAYOUT TARGET « عرض الأغنية كلها » 40 x 13 dp (touch 48 x 48)
+#43 > touche 385 207
+#43 DOIGT structure_parts « الأجزاء »
+#44 ROUTE tab_Structure | MODE pro | EMPREINTE 085f1bf2a4 | project=p-e8daad32 no tuto
+#44 SON Son : le morceau joue (partie « C »).
+#44 > touche 432 303
+#44 DOIGT help_الأغنية « ما معنى «الأغنية»؟ »
+#44 AIDE help_
+#45 ROUTE dialogue:« الأغنية » | MODE pro | EMPREINTE 9aac6d27a4 | project=p-e8daad32 no tuto
+#45 SON Son : le morceau joue (partie « C »).
+#45 LAYOUT CONTRAST « فهمت » 3.57:1 (needs 4.5:1, 14 sp)
+#45 > touche 79 733
+#45 DOIGT #8127 « فهمت »
+#46 ROUTE tab_Structure | MODE pro | EMPREINTE 085f1bf2a4 | project=p-e8daad32 no tuto
+#46 SON Son : le morceau joue (partie « C »).
+#46 > touche 294 488
+#46 DOIGT guide_bar « المرشد »
+#47 ROUTE session/tab_Structure | MODE pro | EMPREINTE 7d8e8fe4c4 | project=p-e8daad32 no tuto
+#47 SON Son : le morceau joue (partie « C »).
+#47 > touche 383 126
+#47 DOIGT top_position « لازمة »
+#48 ROUTE dialogue:play_from_menu | MODE pro | EMPREINTE 2519b506d2 | project=p-e8daad32 no tuto
+#48 SON Son : le morceau joue (partie « B »).
+#48 > touche 306 1176
+#48 DOIGT play_from_14 « 15 · جسر »
+#49 ROUTE session/tab_Structure | MODE pro | EMPREINTE bbae5f1290 | project=p-e8daad32 no tuto
+#49 SON Son : le morceau joue (partie « B »).
+#49 > glisse 294 900 294 300
+#49 DOIGT song_chords « كوردات الأغنية »
+#50 ROUTE session/tab_Structure | MODE pro | EMPREINTE f5741c59c6 | project=p-e8daad32 no tuto
+#50 SON Son : le morceau joue (partie « B »).
+#50 > touche 78 620
+#50 DOIGT part_menu_0
+#50 DIALOGUE 0.3 s
+#51 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 117228f85e | project=p-e8daad32 no tuto
+#51 SON Son : le morceau joue (partie « B »).
+#51 LAYOUT OVERLAP « الجزء 1 · A · مقدمة » over the touchable « إغلاق اللوحة » (24 x 37 dp)
+#51 LAYOUT OVERLAP « 4 مازورات » over the touchable « إغلاق اللوحة » (57 x 23 dp)
+#51 LAYOUT OVERLAP « تنويع » over the touchable « إغلاق اللوحة » (27 x 24 dp)
+#51 LAYOUT OVERLAP « كل جزء » over the touchable « إغلاق اللوحة » (39 x 24 dp)
+#51 > touche 67 118
+#51 DOIGT part_sheet_close « إغلاق »
+#51 DIALOGUE 0.2 s
+#52 ROUTE session/tab_Structure | MODE pro | EMPREINTE f5741c59c6 | project=p-e8daad32 no tuto
+#52 SON Son : le morceau joue (partie « B »).
+#52 > touche 195 42
+#52 DOIGT top_mode « الوضع محترف. المس لتغيير الوضع. »
+#53 ROUTE dialogue:mode_switch | MODE pro | EMPREINTE b4dbdeda57 | project=p-e8daad32 no tuto
+#53 SON Son : le morceau joue (partie « B »).
+#53 > touche 294 585
+#53 DOIGT mode_card_simple « بسيط »
+#54 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE ff93811195 | project=p-e8daad32 no tuto
+#54 SON Son : le morceau joue (partie « B »).
+#54 > glisse 294 900 294 200
+#54 DOIGT simple_track_inst:4 « نسيج »
+#55 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 41b104af7d | project=p-e8daad32 no tuto
+#55 SON Son : le morceau joue (partie « B »).
+#55 > touche 192 42
+#55 DOIGT top_mode « الوضع بسيط. المس لتغيير الوضع. »
+#56 ROUTE dialogue:mode_switch | MODE simple | EMPREINTE 36bf1a9ee8 | project=p-e8daad32 no tuto
+#56 SON Son : le morceau joue (partie « B »).
+#56 LAYOUT CONTRAST « الآن » 1.20:1 (needs 4.5:1, 13 sp)
+#56 LAYOUT CONTRAST « للبداية: 5 تبويبات وأزرار كبيرة وكلمات يومية. » 3.55:1 (needs 4.5:1, 16 sp)
+#56 LAYOUT CONTRAST « إغلاق » 1.47:1 (needs 4.5:1, 14 sp)
+#56 > touche 294 797
+#56 DOIGT mode_card_pro « محترف »
+#57 ROUTE session/tab_Structure | MODE pro | EMPREINTE f5741c59c6 | project=p-e8daad32 no tuto
+#57 SON Son : le morceau joue (partie « B »).
+#57 > touche 57 1060
+#57 DOIGT thumb_share « شارك أغنيتي »
+#57 DIALOGUE 0.3 s
+#58 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 0f84445fda | project=p-e8daad32 no tuto
+#58 SON Son : le morceau joue (partie « B »).
+#58 LAYOUT OVERLAP « جاهز للمشاركة؟ » over the touchable « إغلاق اللوحة » (87 x 37 dp)
+#58 LAYOUT OVERLAP « ↓ المزيد في الأسفل » over the touchable « إغلاق اللوحة » (106 x 21 dp)
+#58 LAYOUT OVERLAP « الاسم » over the touchable « إغلاق اللوحة » (26 x 22 dp)
+#58 LAYOUT OVERLAP « 3:15 » over the touchable « إغلاق اللوحة » (48 x 27 dp)
+#58 LAYOUT OVERLAP « 21 مقطعًا · 9 أجزاء مختلفة » over the touchable « إغلاق اللوحة » (97 x 24 dp)
+#58 LAYOUT OVERLAP « المستوى: ⁦−9.0⁩، مستوى الصوت المعتاد لأسلوبك » over the touchable « إغلاق اللوحة » (222 x 22 dp)
+#58 LAYOUT OVERLAP « التفاصيل » over the touchable « إغلاق اللوحة » (39 x 13 dp)
+#58 LAYOUT OVERLAP « ? » over the touchable « إغلاق اللوحة » (7 x 15 dp)
+#58 LAYOUT OVERLAP «  إيقاف » over the touchable « إغلاق اللوحة » (35 x 24 dp)
+#58 LAYOUT OVERLAP « إعادة تسمية الأغنية أيضًا » over the touchable « إغلاق اللوحة » (125 x 24 dp)
+#58 LAYOUT OVERLAP « علوّ الصوت المستهدف » over the touchable « إغلاق اللوحة » (110 x 24 dp)
+#58 LAYOUT OVERLAP « البث » over the touchable « إغلاق اللوحة » (23 x 24 dp)
+#58 LAYOUT OVERLAP « Club » over the touchable « إغلاق اللوحة » (33 x 20 dp)
+#58 LAYOUT OVERLAP « تلقائي (النمط) » over the touchable « إغلاق اللوحة » (77 x 24 dp)
+#58 LAYOUT OVERLAP « إيقاف » over the touchable « إغلاق اللوحة » (31 x 24 dp)
+#58 LAYOUT OVERLAP « كل شيء جاهز: لا عزف منفرد مفعّل، ولا مسار مكتوم. » over the touchable « إغلاق اللوحة » (263 x 24 dp)
+#58 LAYOUT OVERLAP «   فيديو لمواقع التواصل · 30 ث » over the touchable « إغلاق اللوحة » (104 x 24 dp)
+#58 LAYOUT OVERLAP « ملفات أخرى » over the touchable « إغلاق اللوحة » (62 x 24 dp)
+#58 LAYOUT OVERLAP « M4A · للمشاركة » over the touchable « إغلاق اللوحة » (90 x 24 dp)
+#58 LAYOUT OVERLAP « WAV · أعلى جودة » over the touchable « إغلاق اللوحة » (101 x 24 dp)
+#58 LAYOUT OVERLAP «   مشاركة » over the touchable « إغلاق اللوحة » (53 x 28 dp)
+#58 LAYOUT OVERLAP « ملفاتي » over the touchable « إغلاق اللوحة » (35 x 24 dp)
+#58 LAYOUT OVERLAP « اعثر عليها وشاركها: M4A، WAV، فيديو، ‎.zip » over the touchable « إغلاق اللوحة » (187 x 22 dp)
+#58 LAYOUT CONTRAST « التفاصيل » 4.22:1 (needs 4.5:1, 12 sp)
+#58 LAYOUT CONTRAST « كل شيء جاهز: لا عزف منفرد مفعّل، ولا مسار مكتوم. » 4.38:1 (needs 4.5:1, 14 sp)
+#58 > touche 294 1134
+#58 DOIGT share_go «   مشاركة »
+#58 DIALOGUE 0.3 s
+#59 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 8d96766bfa | project=p-e8daad32 no tuto
+#59 SON Son : le morceau joue (partie « D ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#59 > attends 10
+#59 DIALOGUE 10.3 s
+#60 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 97221dbeaf | project=p-e8daad32 no tuto
+#60 SON Son : le morceau joue (partie « D ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#60 > attends 5
+#60 DIALOGUE 5.3 s
+#61 ROUTE dialogue:share_progress | MODE pro | EMPREINTE bed76746d3 | project=p-e8daad32 no tuto
+#61 SON Son : le morceau joue (partie « D ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#61 > attends 20
+#61 PARTAGE Reggaeton-الأغنية-20261224-053258.m4a
+#61 DIALOGUE 27.8 s
+#62 ROUTE dialogue:« شارك أغنيتي · Reggaeton-الأغني » | MODE pro | EMPREINTE c4e6e24fa4 | project=p-e8daad32 no tuto
+#62 SON Son : le morceau joue (partie « H »).
+#62 > touche 294 836
+#62 DOIGT vue « Files »
+#62 DIALOGUE 0.3 s
+#63 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE f036297128 | project=p-e8daad32 no tuto
+#63 SON Son : le morceau joue (partie « I »).
+#63 > touche 79 811
+#63 DOIGT share_bilan_ok « حسنًا »
+#63 DIALOGUE 0.2 s
+#64 ROUTE session/tab_Structure | MODE pro | EMPREINTE e35b8d86b0 | project=p-e8daad32 no tuto
+#64 SON Son : le morceau joue (partie « I »).
+#64 > touche 45 126
+#64 DOIGT help_labels_button « تسمية الشاشة »
+#64 AIDE help_labels_button
+#65 ROUTE help_labels | MODE pro | EMPREINTE b98dcbff25 | project=p-e8daad32 no tuto
+#65 SON Son : le morceau joue (partie « I »).
+#65 LAYOUT OVERLAP « السرعة » over « العزف المباشر » (26 x 10 dp)
+#65 LAYOUT OVERLAP « تسجيل » over the touchable « الوضع محترف. المس لتغيير الوضع. تغيير ال » (26 x 17 dp)
+#65 LAYOUT OVERLAP « مشاريعي » over the touchable « الوضع محترف. المس لتغيير الوضع. تغيير ال » (34 x 17 dp)
+#65 LAYOUT OVERLAP « تغيير العرض » over the touchable « كوردات الأغنية » (52 x 17 dp)
+#65 LAYOUT OVERLAP « عزف · ضغطة مطوّلة: حشوة » over the touchable « كوردات الأغنية » (113 x 17 dp)
+#65 LAYOUT OVERLAP « المشاريع، المساعدة » over the touchable « شارك أغنيتي » (35 x 34 dp)
+#65 LAYOUT OVERLAP « العزف المباشر » over the touchable « السرعة: 96 BPM تغيير السرعة » (53 x 17 dp)
+#65 LAYOUT OVERLAP « المستويات » over the touchable « إعادة » (8 x 17 dp)
+#65 LAYOUT OVERLAP « المستويات » over the touchable « إيقاف إيقاف » (27 x 17 dp)
+#65 LAYOUT OVERLAP « مساراتك » over the touchable « تراجع » (22 x 17 dp)
+#65 LAYOUT OVERLAP « مساراتك » over the touchable « إعادة » (4 x 17 dp)
+#65 LAYOUT OVERLAP « ترتيب الأجزاء » over the touchable « مشاريعي » (45 x 17 dp)
+#65 LAYOUT OVERLAP « إخفاء الأسماء » over the touchable « فتح المرشد مطويّ » (37 x 13 dp)
+#65 LAYOUT OVERLAP « 🐞 الإبلاغ عن خلل » over the touchable « فتح المرشد مطويّ » (71 x 13 dp)
+#65 > touche 395 986
+#65 DOIGT help_labels_hide « إخفاء الأسماء »
+#65 AIDE help_labels_hide
+#66 ROUTE session/tab_Structure | MODE pro | EMPREINTE 15ee365f90 | project=p-e8daad32 no tuto
+#66 SON Son : le morceau joue (partie « I »).
+#66 > touche 493 210
+#66 DOIGT structure_timeline « الخط الزمني »
+#67 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE f2baa1d028 | project=p-e8daad32 no tuto
+#67 SON Son : le morceau joue (partie « I »).
+#67 > touche 294 1158
+#67 DOIGT tab_Mix « المكس »
+#68 ROUTE console/tab_Mix | MODE pro | EMPREINTE 5735cedc81 | project=p-e8daad32 no tuto
+#68 SON Son : le morceau joue (partie « I »).
+#68 LAYOUT CONTRAST « ? » 3.92:1 (needs 4.5:1, 12 sp)
+#68 LAYOUT CONTRAST « ⁦+0.0⁩ » 4.15:1 (needs 4.5:1, 12 sp)
+#68 LAYOUT CONTRAST « 3 » 4.05:1 (needs 4.5:1, 12 sp)
+#68 LAYOUT CONTRAST « 6 » 4.05:1 (needs 4.5:1, 12 sp)
+#68 LAYOUT CONTRAST « 5 » 4.05:1 (needs 4.5:1, 12 sp)
+#68 > touche 54 1158
+#68 DOIGT tab_Plus « المزيد »
+#69 ROUTE plus/tab_Plus | MODE pro | EMPREINTE d58f992395 | project=p-e8daad32 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 294 549
+#69 DOIGT tool_Aide « المساعدة »
+#70 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 23398c7e2d | project=p-e8daad32 no tuto
+#70 SON Son : rien ne joue.
+#70 LAYOUT CONTRAST « المزيد » 4.22:1 (needs 4.5:1, 14 sp)
+#70 > touche 294 555
+#70 DOIGT help_guide « شاهد الجولة السريعة مرة أخرى »
+#70 AIDE help_guide
+#71 ROUTE dialogue:guide | MODE pro | EMPREINTE 611294defd | project=p-e8daad32 no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT CONTRAST « كل شيء يُحفظ وحده، مع كل حركة. » 4.22:1 (needs 4.5:1, 16 sp)
+#71 LAYOUT CONTRAST « تخطٍّ » 1.69:1 (needs 4.5:1, 14 sp)
+#71 LAYOUT CONTRAST « التالي » 1.69:1 (needs 4.5:1, 14 sp)
+#71 > touche 89 772
+#71 DOIGT guide_next « التالي »
+#72 ROUTE dialogue:guide | MODE pro | EMPREINTE 3259553b60 | project=p-e8daad32 no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT CONTRAST « ● تسجيل: ما تعزفه (لوحة المفاتيح، البادات، لوحة MIDI) يُكتب على الإيقاع. » 1.60:1 (needs 4.5:1, 16 sp)
+#72 LAYOUT CONTRAST « ▶ تشغيل وإيقاف، في كل شاشة. » 1.68:1 (needs 4.5:1, 16 sp)
+#72 LAYOUT CONTRAST « ▶ يشغّل الأغنية كلها؛ «⟳ تكرار» تحته مباشرة يكرّر الجزء المعروض. اضغط على السرعة لتغييرها، واضغط مطوّلًا على اسم الأغنية لإعادة تسميتها. » 4.22:1 (needs 4.5:1, 16 sp)
+#72 LAYOUT CONTRAST « تخطٍّ » 1.74:1 (needs 4.5:1, 14 sp)
+#72 LAYOUT CONTRAST « رجوع » 1.74:1 (needs 4.5:1, 14 sp)
+#72 LAYOUT CONTRAST « التالي » 1.74:1 (needs 4.5:1, 14 sp)
+#72 > touche 89 898
+#72 DOIGT guide_next « التالي »
+#73 ROUTE dialogue:guide | MODE pro | EMPREINTE a224af7f0f | project=p-e8daad32 no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT CONTRAST « البنية: أجزاء الأغنية على الخط الزمني؛ نقرتان على خانة تفتحانها. » 1.58:1 (needs 4.5:1, 16 sp)
+#73 LAYOUT CONTRAST « الأصوات: الطبول، الـAcid 303، الغناء وكل مسار آلة، كأزرار صغيرة في الأعلى. » 1.69:1 (needs 4.5:1, 16 sp)
+#73 LAYOUT CONTRAST « المزيد: أغانيك، المساعدة، الإعدادات، لوحة مفاتيح MIDI. » 2.79:1 (needs 4.5:1, 16 sp)
+#73 LAYOUT CONTRAST « الوضع البسيط (الإعدادات) يُبقي خمسة فقط: أغنيتي، الإيقاع، لوحة المفاتيح، المكس، مشاركة. » 1.77:1 (needs 4.5:1, 16 sp)
+#73 > touche 89 976
+#73 DOIGT guide_next « التالي »
+#74 ROUTE dialogue:guide | MODE pro | EMPREINTE 943859f36f | project=p-e8daad32 no tuto
+#74 SON Son : rien ne joue.
+#74 LAYOUT CONTRAST « على زر: مرّر للأعلى أو للأسفل؛ نقرتان تعيدانه. » 4.37:1 (needs 4.5:1, 16 sp)
+#74 LAYOUT CONTRAST « خطأ؟ ↶ يصلح كل شيء، مرات بقدر ما تشاء. » 2.14:1 (needs 4.5:1, 16 sp)
+#74 > touche 514 784
+#74 DOIGT guide_skip « تخطٍّ »
+#75 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 23398c7e2d | project=p-e8daad32 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 294 639
+#75 DOIGT help_steps « فتح مرشد أغنيتي »
+#75 AIDE help_steps
+#76 ROUTE tab_Structure | MODE pro | EMPREINTE 40d9224406 | project=p-e8daad32 no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 146 992
+#76 DOIGT guide_card_below « ↓ الخيارات »
+#77 ROUTE tab_Structure | MODE pro | EMPREINTE 9bdb950742 | project=p-e8daad32 no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT CONTRAST « حفظ » 2.16:1 (needs 3.0:1, 16 sp)
+#77 LAYOUT CONTRAST « ↗ » 3.16:1 (needs 4.5:1, 14 sp)
+#77 LAYOUT CONTRAST « عرض الأجزاء » 3.57:1 (needs 4.5:1, 14 sp)
+#77 > fin
+#77 BENCH-VERDICT ok where=seat.fin
+#77 FIN : fin

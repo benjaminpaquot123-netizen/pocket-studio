@@ -1,0 +1,15 @@
+Écran 64 (1200x540)
+texte « Build your parts Chapter 10/15 · Step 5/6 · 1/2 · Easy » @ 516,78
+icône (liste) « Chapters » @ 1059,78
+icône ⌄ @ 1143,78
+texte « Your turn: tap “Create the Drop 2 part”. » @ 242,159
+texte « ▸ Why? » @ 600,201
+bouton ⊕ «   Create the “Drop 2” part » @ 600,267
+bouton ▶ «  Listen to the example » @ 307,351
+bouton (œil) «  Show me » @ 892,351
+icône ← «  Previous » @ 101,432
+icône « Next  » → @ 1120,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

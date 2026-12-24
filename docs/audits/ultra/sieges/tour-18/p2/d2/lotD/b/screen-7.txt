@@ -1,0 +1,11 @@
+Écran 7 (1200x540)
+texte « Mach mir einen Track » @ 255,35
+icône ✕ @ 1098,48
+texte « Schritt 1: Wähl einen Stil » @ 193,69
+bouton « Ändern » @ 499,120
+texte « Dieser Song wird im Modus Pro sein. » @ 251,120
+bouton (enceinte) « Bass Music 7 Stile » ⌄ [état « geschlossen »] @ 600,209
+bouton (micro) « Hip-Hop 7 Stile » ⌄ [état « geschlossen »] @ 600,305
+bouton ♪ « Andere 4 Stile » ⌄ [état « geschlossen »] @ 600,401
+titre « GELADENE PACKS » @ 239,506
+bouton « ? » @ 355,506

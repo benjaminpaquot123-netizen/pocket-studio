@@ -1,0 +1,5 @@
+Écran 46 (588x1278)
+texte « Zachowaj ten dźwięk » @ 218,524
+champ « Nazwa dźwięku » contenu «  » @ 294,621
+texte « Anuluj » @ 350,742
+texte « Zachowaj » [désactivé] @ 483,742

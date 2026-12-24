@@ -1,0 +1,14 @@
+Écran 34 (1200x540)
+dessin @ 600,36
+bouton ❚❚ « 後にブレイク · 8小節 » [coupé] @ 369,102
+bouton (courbe qui monte) « 前にビルドアップ · 4小節 » [coupé] @ 831,102
+bouton (courbe qui monte) « 前にビルドアップ · 8小節 » @ 369,189
+bouton (haut-parleur et ondes) « フェードイン » @ 831,189
+bouton (haut-parleur et une onde) « フェードアウト » @ 369,288
+bouton (drapeau) « エンディングを追加 » @ 831,288
+bouton + « Aメロを追加 » @ 369,387
+texte « エネルギー：3 » @ 213,459
+bouton « 1 · パッド » [coupé] @ 213,515
+bouton « 2 · ＋ベース » [coupé] @ 373,515
+bouton « 3 · ＋ドラム » [coupé, sélectionné] @ 546,515
+bouton « 4 · 全開 » [coupé] @ 698,515

@@ -1,0 +1,12 @@
+Écran 66 (588x1278)
+texte « De ruimtes » @ 116,279
+texte « Onderaan het scherm, of links als het scherm liggend staat: » @ 294,354
+texte « Mijn nummer: de delen van het nummer, op volgorde; tik er een aan om het te openen. » @ 294,444
+texte « Ritme: de drums, vakje per vakje. » @ 218,516
+texte « Klavier: speel en neem je melodie op, altijd in de toonladder. » @ 294,588
+texte « Mix, om het volume van elk spoor in te stellen. » @ 292,660
+texte « Delen: controleer het nummer en deel het dan als bestand of als video. » @ 294,732
+texte « ⋮ vlak boven de tabbladen (helemaal bovenaan als het scherm gekanteld is): je nummers, Live, Remix, de instellingen en de hulp. » @ 294,840
+texte « Overslaan » @ 100,984
+texte « Terug » @ 340,984
+bouton « Volgende » @ 473,984

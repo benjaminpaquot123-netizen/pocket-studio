@@ -1,0 +1,51 @@
+Écran 11 (540x1170)
+icône (dossier ouvert) ✓ « Jump up DnB » @ 152,42
+bouton « Pro » @ 333,42
+icône ● @ 408,42
+bouton ▶ « esta parte » @ 487,42
+bouton « 174 BPM » @ 46,123
+texte « Subida 2 comp. 38/216 » @ 198,123
+bouton (flèches en boucle) [état « desactivado »] @ 414,123
+bouton « ? » @ 495,123
+bouton (casque) « Solo activo en Bajo Quitar todo » @ 270,194
+bouton » [sélectionné] @ 328,266
+bouton (flèches en boucle) @ 400,266
+icône (courbe) [coupé, sélectionné] @ 456,266
+onglet « Línea de tiempo » [sélectionné] @ 103,266
+onglet « Partes » @ 238,266
+icône (quatre coins) @ 504,266
+texte « Partes » @ 58,328
+texte « Compases » @ 84,368
+dessin @ 357,345
+texte « Batería » @ 75,410
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 56,453
+bouton (casque) [état « desactivado »] @ 125,453
+bouton (courbe) « Volumen » @ 87,515
+texte « Bajo » @ 56,584
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 56,627
+bouton (casque) [allumé, état « activado »] @ 125,627
+bouton (courbe) « Volumen » @ 87,689
+texte « Pad » @ 52,758
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 56,801
+bouton (casque) [état « desactivado »] @ 125,801
+bouton (courbe) « Filtro Corte » [coupé] @ 87,832
+dessin « Línea de tiempo: 50 pasajes · 10 partes distintas, 9 pistas » [coupé] @ 357,616
+icône (loupe +) @ 486,645
+icône (loupe −) @ 486,717
+icône (flèches vers les coins) @ 486,789
+bouton (boussole) « Guía  · El kick: sonido, patrón, dónde suena 29 % » ⌃ [état « plegado »] @ 270,882
+icône (dossier ouvert) « Canciones » @ 64,954
+icône ↶ « Deshacer » @ 166,954
+icône ↷ « Rehacer » [désactivé] @ 241,954
+bouton ■ « la canción » @ 321,954
+texte « 174 Tempo » @ 411,954
+icône (trois points reliés) « Compartir » @ 496,954
+onglet (ligne brisée et points) « Estructura » [sélectionné] @ 49,1050
+onglet (touches de piano) « Sonidos » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Más » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentarios » @ 136,1140

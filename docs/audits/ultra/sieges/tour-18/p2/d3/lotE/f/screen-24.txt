@@ -1,0 +1,65 @@
+Écran 24 (900x1509)
+icône (dossier ouvert) ✓ « Ma chanson préférée » @ 636,42
+bouton « محترف » @ 340,42
+icône ↶ @ 263,42
+icône ↷ [désactivé] @ 191,42
+icône ● @ 119,42
+bouton ▶ « هذا الجزء » @ 46,42
+icône « A المازورة 1/20 » ▾ @ 542,144
+bouton « 120  BPM » @ 786,144
+bouton (flèches en boucle) [état « متوقف »] @ 126,144
+bouton « ? » @ 45,144
+onglet « الخط الزمني » [sélectionné] @ 777,243
+onglet « الأجزاء » @ 594,243
+bouton » [sélectionné] @ 477,243
+bouton (flèches en boucle) @ 405,243
+icône (loupe +) @ 324,243
+icône (loupe −) @ 252,243
+icône (flèches vers les coins) [sélectionné] @ 180,243
+icône (? dans un rond) @ 108,243
+icône (quatre coins) @ 36,243
+dessin @ 591,322
+texte « الأجزاء » @ 51,305
+texte « المازورات » @ 54,345
+dessin « الخط الزمني: جزء واحد، 8 مسارات » @ 591,695
+texte « الطبول » @ 82,405
+bouton (casque) [état « متوقف »] @ 243,405
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 174,405
+bouton (casque) [état « متوقف »] @ 243,489
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 174,489
+texte « سينث » @ 82,489
+texte « الغناء · القطعة 1 » @ 82,573
+bouton (casque) [état « متوقف »] @ 243,573
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 174,573
+texte « ▾ Ma chanson préférée أغنية · 4 مسارات » @ 82,657
+bouton (casque) [état « متوقف »] @ 243,657
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 174,657
+bouton (casque) [état « متوقف »] @ 243,741
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 174,741
+texte « الغناء » @ 89,741
+texte « الطبول » @ 89,825
+bouton (casque) [état « متوقف »] @ 243,825
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 174,825
+texte « باص » @ 89,909
+bouton (casque) [état « متوقف »] @ 243,909
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 174,909
+bouton (casque) [état « متوقف »] @ 243,993
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 174,993
+texte « الباقي » @ 89,993
+bouton ✂ « قطعي » @ 106,1081
+bouton (boussole) « المرشد  · ضع إيقاعًا 5 % » ⌃ [état « مطويّ »] @ 450,1171
+icône (dossier ouvert) « الأغاني » @ 847,1266
+icône ↶ « تراجع » @ 698,1266
+icône ↷ « إعادة » [désactivé] @ 559,1266
+bouton ▶ « الأغنية » @ 415,1267
+texte « 120 السرعة » @ 263,1266
+icône (trois points reliés) « مشاركة » @ 110,1266
+onglet (ligne brisée et points) « البنية » [sélectionné] @ 814,1387
+onglet (touches de piano) « الأصوات » @ 631,1387
+onglet (curseurs) « المكس » @ 449,1387
+onglet (neuf points) « المباشر » @ 267,1387
+onglet ⋮ « المزيد » @ 85,1387
+texte « وضع الملاحظات » @ 591,1479
+texte « ●  REC » @ 238,1479
+texte « ✎  دوّن » @ 133,1479
+texte « ⋯ » @ 48,1479

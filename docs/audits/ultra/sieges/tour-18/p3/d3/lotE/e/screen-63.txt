@@ -1,0 +1,45 @@
+Écran 63 (1035x1243)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 280,42
+bouton « Simple » @ 602,42
+icône ↶ @ 690,42
+icône ● @ 762,42
+bouton ▶ « this part » @ 834,42
+bouton ▶ « the song » @ 918,42
+icône ⋮ @ 990,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 990,114
+bouton « Synth » @ 63,186
+bouton « Van bass Pluck » ⋮ @ 213,186
+icône ♪ « Sound » @ 375,186
+bouton + «  Track » @ 529,186
+icône « Part: A » ▾ @ 70,264
+texte « Works on chords (several notes at the same time). » @ 269,323
+texte « Arpeggio » @ 85,385
+bouton « ? » @ 149,385
+bouton « No » [sélectionné] @ 219,385
+bouton « ↑ » [désactivé] @ 304,385
+bouton « ↓ » [désactivé] @ 385,385
+bouton « ↑↓ » [désactivé] @ 474,385
+bouton « Random » [désactivé] @ 594,385
+bouton « Pattern » [désactivé] @ 731,385
+bouton « No » [sélectionné] @ 207,469
+bouton « Light » [désactivé] @ 306,469
+bouton « Medium » [désactivé] @ 432,469
+bouton « Slow » [désactivé] @ 557,469
+texte « Strum » @ 69,469
+texte « No chord in these notes: nothing to change here. The sound is the same for the whole track and is set further down. » @ 517,544
+texte « Set the track's sound » @ 169,619
+texte « The track's sound (the same for all its notes) » @ 226,713
+titre « THE SOUND » @ 126,784
+texte « Pluck bass » @ 104,832
+bouton « Change the sound » @ 517,898
+bouton (boussole) « Guide  · Lay down a beat 14 % » ⌃ [état « folded »] @ 517,1027
+onglet (lignes et note) « My song » @ 99,1123
+onglet (quatre carrés) « Rhythm » @ 309,1123
+onglet (touches de piano) « Keyboard » [sélectionné] @ 518,1123
+onglet (curseurs) « Mix » @ 727,1123
+onglet (trois points reliés) « Share » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

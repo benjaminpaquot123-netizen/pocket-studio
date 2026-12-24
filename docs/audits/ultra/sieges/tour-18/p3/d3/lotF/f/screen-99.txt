@@ -1,0 +1,46 @@
+Écran 99 (900x1509)
+texte « Trocar o som » @ 127,35
+icône ■ @ 786,48
+icône ✕ @ 858,48
+texte « Para o pad 5 (Clap 11) » @ 124,69
+onglet ◎ « Kicks » @ 82,129
+onglet ○ « Caixas » @ 225,129
+onglet (main) « Claps » [sélectionné] @ 368,129
+onglet (points en rond) « Hi-hats fechados » @ 566,129
+onglet (points en rond) « Hi-hats abertos » [coupé] @ 790,129
+titre « SONS » @ 94,216
+champ (loupe) contenu « 808 modernes » @ 450,288
+icône ✕ @ 822,288
+bouton (enceinte) « 808 1 808 modernos » @ 450,390
+icône ☆ @ 689,390
+bouton « Usar » @ 785,390
+bouton (enceinte) « 808 2 808 modernos » @ 450,498
+icône ☆ @ 689,498
+bouton « Usar » @ 785,498
+bouton (enceinte) « 808 3 808 modernos » @ 450,606
+icône ☆ @ 689,606
+bouton « Usar » @ 785,606
+bouton (enceinte) « 808 4 808 modernos » @ 450,714
+icône ☆ @ 689,714
+bouton « Usar » @ 785,714
+bouton (enceinte) « 808 5 808 modernos » @ 450,822
+icône ☆ @ 689,822
+bouton « Usar » @ 785,822
+bouton (enceinte) « 808 6 808 modernos » @ 450,930
+icône ☆ @ 689,930
+bouton « Usar » @ 785,930
+bouton (enceinte) « 808 7 808 modernos » @ 450,1038
+icône ☆ @ 689,1038
+bouton « Usar » @ 785,1038
+bouton (enceinte) « 808 8 808 modernos » @ 450,1146
+icône ☆ @ 689,1146
+bouton « Usar » @ 785,1146
+bouton (enceinte) « 808 9 808 modernos » @ 450,1254
+icône ☆ @ 689,1254
+bouton « Usar » @ 785,1254
+bouton (enceinte) « 808 10 808 modernos » @ 450,1362
+icône ☆ @ 689,1362
+bouton « Usar » @ 785,1362
+bouton (enceinte) « 808 11 808 modernos » @ 450,1465
+icône ☆ @ 689,1470
+bouton « Usar » @ 785,1470

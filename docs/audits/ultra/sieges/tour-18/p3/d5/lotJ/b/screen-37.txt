@@ -1,0 +1,28 @@
+Écran 37 (540x1170)
+texte « Effets · Basse » @ 167,60
+texte « Effets en place : 0 sur 8 » @ 171,123
+texte « Aucun pour l'instant : ajoute un effet, ou touche une ambiance toute prête. » @ 270,171
+bouton + «   Ajouter un effet » @ 270,240
+texte « Ambiances toutes prêtes » @ 179,313
+bouton « ? » @ 328,312
+bouton « Pour : Basse » [sélectionné] @ 140,382
+bouton ★ « Favoris » @ 312,382
+bouton « Ambiance » [coupé] @ 442,382
+bouton « Acide » @ 172,466
+bouton « Techno » @ 298,466
+bouton « DnB » @ 416,466
+bouton « Dubstep » [coupé] @ 480,466
+texte « Style : » @ 80,466
+bouton « Basse grasse » @ 144,550
+bouton « Growl » @ 302,550
+bouton « Wob dubstep » @ 143,622
+bouton « Reese DnB » @ 324,622
+bouton « Pompe EDM » @ 138,694
+bouton « Pompe » @ 294,694
+bouton « Croustillant » @ 135,766
+bouton « Distorsion » @ 307,766
+bouton « Sans effet » [sélectionné] @ 127,838
+texte « Le son tel quel : plus d'effets, macros au repos. » @ 270,913
+texte « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » @ 270,979
+texte « ? » [coupé] @ 251,1022
+texte « Fermer » @ 434,1098

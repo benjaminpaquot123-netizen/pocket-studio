@@ -1,0 +1,32 @@
+Écran 78 (1035x1243)
+dessin @ 518,73
+texte « Klaar om te delen? » @ 215,145
+icône ✕ @ 932,145
+bouton « ↓ Verder omlaag » @ 791,145
+champ « Naam » contenu « Mijn nummer » @ 518,248
+icône ✕ @ 932,255
+texte « 0:48 » @ 104,335
+texte « 2 delen » @ 191,340
+texte « Volume: −21,7, vrij zacht » @ 411,368
+bouton ▶ «  Luisteren » @ 867,384
+texte « Tot nu toe gehoord: het bestand kan een ander volume hebben. » @ 411,395
+texte « details » @ 669,431
+bouton « ? » @ 733,430
+interrupteur « Het nummer houdt zijn naam ‘Mijn project 1’. » [non coché] @ 518,506
+bouton « Streaming » @ 271,596
+bouton « Club » @ 405,596
+bouton « Auto (stijl) » @ 541,596
+bouton « Uit » [sélectionné] @ 668,596
+bouton « ? » @ 737,596
+texte « Doelvolume » @ 126,596
+texte (rond coché) « Alles klaar: geen vergeten solo, geen gedempt spoor. » @ 518,666
+bouton (clap de cinéma) «   Video voor sociale media · 30 s » @ 518,736
+bouton (notes sur une pile) « Meer bestanden Spoor per spoor, MIDI, FLAC… in Mix » › @ 496,832
+bouton « ? » @ 946,832
+bouton « M4A · om te delen » [sélectionné] @ 185,946
+bouton « WAV · max. kwaliteit » @ 443,946
+image (i dans un rond) @ 80,1020
+texte « "Ma chanson préférée" is van de makers: houd deze remix voor persoonlijk gebruik. » @ 482,1019
+bouton (trois points reliés) «   Delen » @ 518,1099
+bouton (dossier) « Mijn bestanden Terugvinden en delen: M4A, WAV, video, .zip » › @ 496,1201
+bouton « ? » @ 946,1201

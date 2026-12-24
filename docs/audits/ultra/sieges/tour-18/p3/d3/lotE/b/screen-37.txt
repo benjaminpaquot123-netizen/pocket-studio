@@ -1,0 +1,56 @@
+Écran 37 (588x1278)
+icône (dossier ouvert) ✓ « Trap Zapisano » @ 171,42
+bouton « Prosty » @ 384,42
+icône ● @ 471,42
+bouton ▶ « ta część » @ 543,42
+bouton « 140  Tempo » @ 83,114
+icône (flèches en boucle) « Refren w pętli takt 5/8 » ▾ @ 266,114
+bouton « ? » @ 543,114
+icône ▶ [coupé] @ 78,157
+texte « C · Refren 16 taktów  ·  Pokaż kawałki (5) » [coupé] @ 258,157
+icône ⌄ [coupé] @ 438,151
+icône ⋮ [coupé] @ 510,151
+icône ▶ @ 78,224
+texte « B · Zwrotka 16 taktów  ·  Pokaż kawałki (4) » @ 258,224
+icône ⌄ @ 438,224
+icône ⋮ @ 510,224
+icône ▶ @ 78,320
+texte « D · Bridge 8 taktów  ·  Pokaż kawałki (2) » @ 258,320
+icône ⌄ @ 438,320
+icône ⋮ @ 510,320
+icône ▶ @ 78,416
+texte « C · Refren 16 taktów  ·  Pokaż kawałki (5) » @ 258,416
+icône ⌄ @ 438,416
+icône ⋮ @ 510,416
+icône ▶ @ 78,512
+texte « I · Koniec 8 taktów » @ 192,512
+icône − [désactivé] @ 306,512
+icône + @ 438,512
+icône ⋮ @ 510,512
+texte « × 1 » @ 372,512
+texte « Dodaj: » @ 74,581
+bouton « + A · Intro » @ 128,644
+bouton « + B · Zwrotka » @ 328,644
+bouton « + C · Refren » @ 138,725
+bouton « + D · Bridge » @ 339,725
+bouton « + E · Refren 2 » @ 146,806
+bouton « + F · Zwrotka 2 » @ 372,806
+bouton « + G · Zwrotka 3 » @ 156,887
+bouton « + H · Refren 3 » @ 386,887
+bouton « + I · Koniec » [coupé] @ 135,946
+bouton « + J · Crash » [coupé] @ 329,946
+bouton (boussole) « Przewodnik  · Zmień dźwięk 24 % » ⌃ [état « zwinięte »] @ 294,990
+icône ↶ « Cofnij » @ 72,1062
+image ↷ @ 180,1052
+bouton ■ « utwór » @ 288,1062
+texte « 140 Tempo » @ 402,1062
+icône ⋮ « Więcej » @ 516,1062
+onglet (lignes et note) « Mój utwór » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rytm » @ 174,1158
+onglet (touches de piano) « Klawiatura » @ 294,1158
+onglet (curseurs) « Miks » @ 414,1158
+onglet (trois points reliés) « Udostępnij » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Zanotuj » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Tryb uwag » @ 162,1248

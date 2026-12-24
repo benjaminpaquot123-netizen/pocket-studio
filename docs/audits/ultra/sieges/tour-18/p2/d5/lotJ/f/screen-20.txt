@@ -1,0 +1,26 @@
+Écran 20 (1200x540)
+dessin @ 600,36
+texte « Le tuto demande : Ré · Mineure. » [coupé] @ 301,84
+texte « Gamme » @ 183,126
+bouton « Majeure » @ 219,192
+bouton ✓ « Mineure » [sélectionné] @ 378,192
+bouton « Dorienne » @ 544,192
+bouton « Penta mineure » @ 746,192
+bouton « Penta majeure » @ 256,273
+bouton « Blues » @ 436,273
+bouton « Phrygienne » @ 599,273
+bouton « Mineure harmonique » @ 852,273
+texte « Tonique » @ 185,339
+bouton « Do » @ 187,405
+bouton « Do♯ » @ 288,405
+bouton « Ré » @ 389,405
+bouton « Mi♭ » @ 485,405
+bouton « Mi » @ 581,405
+bouton « Fa » @ 673,405
+bouton « Fa♯ » @ 770,405
+bouton « Sol » @ 873,405
+bouton « La♭ » @ 973,405
+bouton « La » @ 185,486
+bouton « Si♭ » @ 277,486
+bouton « Si » @ 368,486
+image (rond coché) @ 0,0

@@ -1,0 +1,88 @@
+Écran 40 (540x1170)
+icône ← @ 42,36
+bouton ■ @ 164,36
+texte « 124 템포 » @ 280,36
+texte « 26.4 마디 » @ 402,36
+texte « REC » @ 492,36
+titre « 블록 » @ 103,36
+bouton « 실행 시점 1마디 » @ 97,117
+icône − @ 404,117
+icône + @ 492,117
+texte « 칸 » @ 358,117
+texte « 8 » @ 448,117
+bouton « ? » @ 204,117
+texte « 드럼 » @ 147,181
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 147,217
+texte « Acid 303 » @ 256,181
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 256,217
+texte « 신스 » @ 365,181
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 365,217
+texte « 오디오 1 » @ 474,181
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 474,217
+bouton « ? » @ 51,201
+bouton « A » @ 51,271
+dessin @ 147,271
+dessin « Acid 303 · A · 비어 있음 » @ 256,271
+dessin @ 365,271
+dessin « 오디오 1 · A · 비어 있음 » @ 474,271
+bouton « B » @ 51,322
+dessin @ 147,322
+dessin « Acid 303 · B · 비어 있음 » @ 256,322
+dessin @ 365,322
+dessin « 오디오 1 · B · 비어 있음 » @ 474,322
+bouton « C » @ 51,373
+dessin @ 147,373
+dessin « Acid 303 · C · 비어 있음 » @ 256,373
+dessin @ 365,373
+dessin « 오디오 1 · C · 비어 있음 » @ 474,373
+bouton « D » @ 51,424
+dessin @ 147,424
+dessin « Acid 303 · D · 재생 중 » [allumé] @ 256,424
+dessin @ 365,424
+dessin « 오디오 1 · D · 재생 중 » [allumé] @ 474,424
+bouton « E » @ 51,475
+dessin @ 147,475
+dessin « Acid 303 · E · 비어 있음 » @ 256,475
+dessin @ 365,475
+dessin « 오디오 1 · E · 비어 있음 » @ 474,475
+bouton « F » @ 51,526
+dessin @ 147,526
+dessin « Acid 303 · F · 비어 있음 » @ 256,526
+dessin @ 365,526
+dessin « 오디오 1 · F · 비어 있음 » @ 474,526
+bouton « G » [coupé] @ 51,567
+dessin [coupé] @ 147,567
+dessin « Acid 303 · G · 비어 있음 » [coupé] @ 256,567
+dessin [coupé] @ 365,567
+dessin « 오디오 1 · G · 비어 있음 » [coupé] @ 474,567
+bouton « ■ 전체 » @ 51,618
+bouton « ■ » @ 147,618
+bouton « ■ » @ 256,618
+bouton « ■ » @ 365,618
+bouton « ■ » @ 474,618
+texte « 블록 » @ 43,705
+bouton « 패드 » [sélectionné] @ 99,705
+texte « 이펙트 » @ 160,705
+texte « 노트 » @ 221,705
+texte « Acid 303 » @ 309,705
+icône (quatre coins rentrés) @ 414,705
+icône ⌄ @ 492,705
+titre « 라이브 패드 » @ 142,810
+bouton « ? » @ 207,810
+texte « 이펙트 » @ 293,810
+icône ■ «  모두 정지 » @ 421,810
+texte « 패드를 탭하면 사운드가 시작되고, 다시 탭하면 멈춰요. 모두 박에 맞춰져요. » @ 270,885
+texte « 패드: » @ 61,961
+bouton « 4 » [désactivé] @ 128,961
+bouton « 6 » [désactivé] @ 209,961
+bouton « 8 » [désactivé] @ 290,961
+bouton « 12 » [désactivé] @ 371,961
+bouton « 16 » [sélectionné] @ 452,961
+bouton « 킥 루프 1마디 » [coupé, allumé] @ 92,1055
+bouton « 클랩 한 번 » [coupé] @ 210,1055
+bouton « Acid 303 루프 1마디 » [coupé] @ 328,1055
+bouton « 베이스 루프 2마디 » [coupé, allumé] @ 447,1055
+texte « ●  REC » @ 312,1140
+texte « ✎  메모 » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « 피드백 모드 » @ 138,1140

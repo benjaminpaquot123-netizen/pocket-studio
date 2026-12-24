@@ -1,0 +1,8 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p2/d1/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p2/d1/lotA/b (seat b, lot A; lang es, device phone411, font 100, mode simple, options theme=night;main=une, mission exports, budget 120 gestures).
+Profile (id t182-Ab): 29 ans, livre des colis ; débutant motivé, a regardé deux vidéos, veut y arriver ; a de gros doigts et vise mal. Création : Allonge ton morceau disco, puis fais une courte vidéo du refrain pour tes réseaux, change d'avis en route, refais-la. Fonctions : REM-112 = Créer une vidéo du morceau pour les réseaux ; REM-113 = Choisir la partie du morceau et la longueur de la vidéo ; REM-114 = Annuler la vidéo en cours ; REM-115 = Partager la vidéo prête, ou en refaire une ; REM-116 = Ouvrir les autres sortes de fichiers ; MOR-002 = Ajouter une partie déjà créée à la suite du morceau. Act as this person (habits, patience, vocabulary).
+Mission exports; its 3 goals (ids, the bench checks them): spotify (un fichier « streaming »), club (un fichier « club »), retrouve (retrouvés dans Mes exports).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P107 | « Vidéo prête : touche pour la partager. »
+Your report docs/audits/ultra/sieges/tour-18/p2/d1/lotA/b/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

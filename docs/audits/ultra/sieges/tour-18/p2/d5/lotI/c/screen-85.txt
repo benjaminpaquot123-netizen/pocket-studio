@@ -1,0 +1,17 @@
+Écran 85 (616x1371)
+icône ← @ 54,48
+texte « Nouveau morceau » @ 344,48
+image ♪ @ 0,0
+texte « Style du morceau vide : Sans style ▾ » [coupé] @ 231,115
+bouton « Autres façons de commencer Tous les styles · Rythme de départ · Démos · Remix · Importer un morceau » ⌃ @ 308,197
+titre « PARTIR D'UN STYLE » @ 138,278
+texte « Une touche, un morceau complet de 2 à 6 minutes selon le style, prêt à écouter. » @ 308,332
+bouton (lune) « Calme (Chill, Lo-fi) 6 styles » ⌄ [état « fermé »] @ 308,416
+bouton (éclair) « Techno 10 styles » ⌄ [état « fermé »] @ 308,512
+bouton (disque) « House 9 styles » ⌃ [état « ouvert »] @ 308,608
+bouton (étincelles) « House 122 BPM · 3 min 10 La house classique, née à Chicago : un piano joyeux, un kick sur chaque temps et un « tchi » entre les coups.  Créer le morceau » @ 308,770
+icône (curseurs) « Régler avant de créer » @ 185,839
+bouton (étincelles) « Deep house 120 BPM · 3 min 10 La house douce et chaude : piano électrique feutré, basse ronde, ambiance coucher de soleil.  Créer le morceau » @ 308,998
+icône (curseurs) « Régler avant de créer » @ 185,1067
+bouton (étincelles) « Tech house 126 BPM · 3 min La house des gros clubs d'aujourd'hui : un rythme sec qui roule, une basse accrocheuse, presque pas d'accords.  Créer le morceau » [coupé] @ 308,1190
+bouton « ↓ La suite » @ 497,1305

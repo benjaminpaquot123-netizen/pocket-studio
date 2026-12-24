@@ -1,0 +1,66 @@
+Écran 8 (1035x1243)
+icône (dossier ouvert) ✓ « Beat pertamaku Tersimpan » @ 219,42
+texte « Pro » @ 466,42
+bouton « A » ▾ @ 541,42
+icône ↶ @ 616,42
+icône ↷ [désactivé] @ 688,42
+icône ● @ 760,42
+bouton ▶ « bagian ini » @ 833,42
+bouton ▶ « lagu » @ 918,42
+icône (trois points reliés) @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Drum 16 pad » @ 71,186
+onglet « Acid 303 Loop acid » @ 213,186
+onglet « Vokal Mikrofon » @ 368,186
+onglet « Remix Pisahkan » @ 519,186
+bouton « Synth » ⋮ @ 672,186
+icône ♪ « Suara » @ 813,186
+bouton « Efek » @ 942,186
+bouton + «  Trek » [coupé] @ 1012,186
+image → @ 1024,187
+texte « Bagian: A » @ 68,249
+texte « Loop » @ 65,284
+texte « − » [désactivé, coupé] @ 141,292
+icône « 1 birama » ▾ [coupé] @ 247,292
+texte « + » [coupé] @ 353,292
+texte «   Not » @ 427,284
+bouton « 1/16 » [coupé] @ 502,289
+bouton « 1/8 » [coupé, sélectionné] @ 596,289
+bouton « 1/4 » [coupé] @ 685,289
+bouton « 1/2 » [coupé] @ 775,289
+bouton « 1/8 » @ 141,359
+bouton « 1/16 » [sélectionné] @ 234,359
+bouton « 1/16 t » @ 338,359
+bouton « 1/32 » @ 444,359
+texte «   Grid » @ 67,359
+texte « Sesuai irama 50% » @ 423,440
+texte « 100% » @ 586,440
+texte « Hapus » @ 735,440
+bouton « Akor » @ 90,440
+bouton « Ghost bass » @ 225,440
+bouton « ? » @ 658,440
+texte « birama » @ 84,497
+bouton « 1 » @ 559,509
+texte « E » @ 84,563
+texte « D♯ » @ 84,605
+texte « D » @ 84,647
+texte « C♯ » @ 84,689
+texte « C5 » @ 84,731
+texte « B » @ 84,773
+texte « A♯ » @ 84,815
+texte « A » @ 84,857
+texte « G♯ » @ 84,899
+texte « G » @ 84,941
+texte « F♯ » [coupé] @ 84,976
+dessin « Grid not: 3 not » [coupé] @ 559,766
+bouton (boussole) « Panduan  · Buat bagian kedua 30 % » ⌃ [état « diciutkan »] @ 517,1027
+onglet (ligne brisée et points) « Struktur » @ 99,1123
+onglet (touches de piano) « Suara » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Lainnya » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Catat » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Mode masukan » @ 385,1213

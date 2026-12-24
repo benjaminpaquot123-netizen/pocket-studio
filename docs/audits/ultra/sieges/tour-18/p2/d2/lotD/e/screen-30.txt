@@ -1,0 +1,55 @@
+Écran 30 (588x1278)
+icône (dossier ouvert) ✓ « Acid Techno » @ 137,42
+bouton « Pro » @ 304,42
+bouton « C » ▾ @ 382,42
+icône ● @ 457,42
+bouton ■ « dieser Teil » @ 536,42
+bouton « 138 BPM » @ 46,123
+icône (flèches en boucle) « Drop im Loop Takt 1/2 » ▾ @ 224,123
+bouton (flèches en boucle) [allumé, état « an »] @ 462,123
+bouton « ? » @ 543,123
+onglet « Acid 303 Acid-Loop » [coupé, sélectionné] @ 72,204
+onglet « Vocals Mikrofon » @ 215,204
+onglet « Remix Trennen » @ 385,204
+bouton « Riser Synth » [coupé] @ 520,204
+image ← @ 10,205
+image → @ 577,205
+image (flèches en boucle) @ 30,274
+texte « Teil: C · Drop » @ 137,273
+texte « Er läuft im Loop, während du ihn bearbeitest. ⟳ Loop oben bringt den Song zurück. » @ 294,330
+texte « Tippe auf einen Step, um ihn zu bearbeiten. Volle Farbe = Akzent, ⌒ = Slide, ↑ = Oktave höher (Up), ↓ = Oktave tiefer (Down), – = Pause, 🔒 = vom Generator behalten. » [coupé] @ 294,447
+titre « STEP 3 » @ 134,621
+bouton « ? » @ 203,621
+bouton (cadenas) « Sperre » @ 457,621
+texte « D# » @ 67,691
+bouton « C » @ 78,798
+bouton « C# » @ 113,768
+bouton « D » @ 150,798
+bouton « D# » @ 185,768
+bouton « E » @ 222,798
+bouton « F » @ 294,798
+bouton « F# » @ 329,768
+bouton « G » @ 366,798
+bouton « G# » @ 401,768
+bouton « A » @ 438,798
+bouton « A# » @ 473,768
+bouton « H » @ 510,798
+bouton « Note » [sélectionné] @ 99,918
+bouton « Akzent » @ 239,918
+bouton « Slide » @ 379,918
+bouton (boussole) « Guide  · Die Länge und das 8-Takt-Raster 29 % » ⌃ [état « eingeklappt »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » @ 147,1062
+icône ↷ « Wiederholen » [désactivé] @ 246,1062
+bouton ▶ « der Song » @ 342,1062
+texte « 138 Tempo » @ 438,1062
+icône (trois points reliés) « Teilen » @ 534,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 340,1248
+texte « ✎  Notieren » @ 446,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 152,1248

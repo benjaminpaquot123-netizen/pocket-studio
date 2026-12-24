@@ -1,0 +1,39 @@
+Écran 47 (1200x540)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 270,42
+bouton « Simple » @ 582,42
+bouton « A · Nap time » ▾ @ 726,42
+icône ↶ @ 855,42
+icône ● @ 927,42
+bouton ▶ « this part » @ 999,42
+bouton ▶ « the song » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 122  Tempo » @ 83,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « My song » @ 60,180
+onglet (quatre carrés) « Rhythm » [sélectionné] @ 60,240
+onglet « Keyboard » (touches de piano) [coupé] @ 60,274
+image ▾ @ 0,0
+bouton « Studio kick FX » @ 198,198
+bouton « Kick 2 » @ 328,198
+bouton « Snare » @ 459,198
+bouton « Snare 2 » @ 590,198
+bouton « Clap FX » [coupé] @ 198,264
+bouton « Hi-hat L 30 » [coupé] @ 328,264
+bouton « Open hi-hat R 30 » [coupé] @ 459,264
+bouton « Low tom » [coupé] @ 590,264
+texte « ◀ » [désactivé] @ 815,222
+texte « ▶ » @ 1058,222
+texte « Bar » @ 710,223
+bouton « ? » @ 748,222
+bouton « 1 » [sélectionné] @ 896,222
+bouton « 2 » @ 977,222
+bouton « Follow » [coupé] @ 751,282
+texte « Your first part: the Groove, your basic loop Chapter 8/15 · Done · Easy » @ 516,333
+icône (liste) « Chapters » @ 1059,333
+icône ⌃ @ 1143,333
+icône (coupe) « Well done, chapter finished! » @ 501,432
+icône « Next chapter » → @ 1080,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

@@ -1,0 +1,59 @@
+Écran 64 (616x1371)
+icône (dossier ouvert) ✓ « Boom bap Zapisano » @ 185,42
+bouton « Prosty » @ 412,42
+icône ● @ 499,42
+bouton ▶ « ta część » @ 571,42
+bouton « 92  Tempo » @ 75,114
+icône « Koniec takt 63/64 » ▾ @ 228,114
+bouton « ? » @ 571,114
+icône ▶ [coupé] @ 78,173
+texte « B · Zwrotka 16 taktów  ·  Pokaż kawałki (3) » [coupé] @ 272,173
+icône ⌄ [coupé] @ 466,167
+icône ⋮ [coupé] @ 538,167
+icône ▶ @ 78,257
+texte « C · Refren 8 taktów  ·  Ukryj kawałki (3) » @ 308,257
+icône ⌃ @ 538,257
+icône ▶ @ 102,353
+texte « Kawałek 1 · G · Refren 2 1 takt  ·  mieszanka ścieżek z innych części » @ 356,353
+texte « 1 takt » @ 382,407
+icône − [désactivé] @ 298,431
+icône + @ 466,431
+icône ⋮ @ 538,431
+icône ▶ @ 102,521
+texte « Kawałek 2 · G · Refren 2 6 taktów  ·  mieszanka ścieżek z innych części » @ 356,521
+icône − @ 298,599
+texte « 6 taktów » @ 382,575
+icône + @ 466,599
+icône ⋮ @ 538,599
+icône ▶ @ 102,689
+texte « Kawałek 3 · G · Refren 2 1 takt  ·  mieszanka ścieżek z innych części » @ 356,689
+icône − [désactivé] @ 298,767
+texte « 1 takt » @ 382,743
+icône + @ 466,767
+icône ⋮ @ 538,767
+icône ▶ @ 78,857
+texte « H · Koniec 4 takty  ·  gra » @ 206,857
+icône − [désactivé] @ 334,857
+icône + @ 466,857
+icône ⋮ @ 538,857
+texte « × 1 » @ 400,857
+texte « Dodaj: » @ 74,926
+bouton « + A · Intro » @ 128,989
+bouton « + B · Zwrotka » @ 328,989
+bouton « + C · Refren » [coupé] @ 138,1043
+bouton « + D · Bridge » [coupé] @ 339,1043
+bouton (boussole) « Przewodnik  · Zmień dźwięk 29 % » ⌃ [état « zwinięte »] @ 308,1083
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ■ « utwór » @ 302,1155
+texte « 92 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

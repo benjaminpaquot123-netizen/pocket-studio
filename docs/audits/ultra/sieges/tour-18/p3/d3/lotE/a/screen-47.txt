@@ -1,0 +1,41 @@
+Écran 47 (616x1371)
+texte « 사운드 바꾸기 » @ 118,37
+icône ▶ @ 502,51
+icône ✕ @ 574,51
+texte « 패드 1 (Kick 2 (pad 1))용 » @ 129,76
+titre « 새 사운드 » @ 281,150
+texte « 84 » @ 547,150
+texte « 새 팩: 31개 · 업데이트: 53개 (337.9 MB). » @ 226,195
+bouton « 모두 채우기 » @ 308,259
+onglet ◎ « 킥 » [sélectionné] @ 62,364
+onglet ○ « 스네어 » @ 180,364
+onglet (main) « 클랩 » @ 307,364
+onglet (points en rond) « 클로즈드 하이햇 » @ 476,364
+onglet « 오픈 하이햇 » (points en rond) [coupé] @ 594,364
+titre « 사운드 » @ 93,451
+icône ← @ 78,517
+texte « Techno » @ 344,517
+bouton ◎ « 큰북 1 셀렉션 Hard » @ 308,613
+icône ☆ @ 414,613
+bouton « 넣기 » @ 506,613
+bouton ◎ « 킥 1 Acid techno » @ 308,721
+icône ☆ @ 414,721
+bouton « 넣기 » @ 506,721
+bouton ◎ « 킥 2 Gabber » @ 308,829
+icône ☆ @ 414,829
+bouton « 넣기 » @ 506,829
+bouton ◎ « 킥 3 Hard techno » @ 308,937
+icône ☆ @ 414,937
+bouton « 넣기 » @ 506,937
+bouton ◎ « 킥 3 Techno » @ 308,1045
+icône ★ @ 414,1045
+bouton « 넣기 » @ 506,1045
+bouton ◎ « 킥 1 Detroit techno » @ 308,1153
+icône ☆ @ 414,1153
+bouton « 넣기 » @ 506,1153
+bouton ◎ « 킥 3 Trance » @ 308,1261
+icône ☆ @ 414,1261
+bouton « 넣기 » @ 506,1261
+bouton ◎ « 킥 2 Minimal » [coupé] @ 308,1346
+icône ★ [coupé] @ 414,1355
+bouton « 넣기 » [coupé] @ 506,1355

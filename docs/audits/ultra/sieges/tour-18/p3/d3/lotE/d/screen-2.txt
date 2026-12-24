@@ -1,0 +1,9 @@
+Écran 2 (1200x540)
+bouton (étincelles) « Faça uma música pra mim O app compõe, você escuta e muda. » @ 600,96
+bouton (chapeau de diplômé) « Estou aprendendo Você faz a música inteira sozinho, passo a passo: eu explico e confiro. » @ 600,276
+bouton « Ouvir uma demo Uma música já pronta, para descobrir o que dá para fazer. » (casque) [coupé] @ 600,381
+bouton « ↓ mais 6 » @ 955,426
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

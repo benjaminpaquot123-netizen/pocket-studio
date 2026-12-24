@@ -1,0 +1,36 @@
+Écran 63 (1920x1200)
+dessin @ 960,36
+texte « Sesi: Kare lead » @ 636,108
+texte « Kapat » @ 1357,108
+texte « Bir sese dokun: tüm şarkıda bu kanalın sesinin yerini alır. » @ 842,177
+icône ← @ 540,246
+texte « Lead'ler » @ 996,246
+bouton (éclair) (dents de scie) « Lead Testere · uzun » @ 729,342
+icône ☆ @ 906,342
+bouton (éclair) (créneaux) « Kare lead Kare · uzun » [sélectionné] @ 1191,342
+icône ☆ @ 1368,342
+bouton (éclair) (dents de scie) « Asit lead Testere · uzun » @ 729,450
+icône ☆ @ 906,450
+bouton (éclair) (dents de scie) « Supersaw Testere · 7 ses · uzun » @ 1191,450
+icône ☆ @ 1368,450
+bouton (éclair) (dents de scie) « Trance lead Testere · 4 ses · uzun » @ 729,558
+icône ☆ @ 906,558
+bouton (éclair) (dents de scie) « Hoover Testere · 7 ses · uzun » @ 1191,558
+icône ☆ @ 1368,558
+bouton (dé) « Rastgele » @ 729,654
+bouton ★ « Bu sesi sakla » @ 1191,654
+texte « “Bu sesi sakla” onu tüm projelerin için favorilerine ekler. » @ 837,720
+titre « GERÇEK ENSTRÜMANLAR » @ 686,769
+texte « Nota nota kaydedildi. Yalnızca bir kez indirilir (Wi-Fi önerilir); o zamana kadar kanal bir synth sesi çalar. » @ 960,833
+bouton (touches de piano) « Kuyruklu piyano İndirilecek: 11 MB » @ 729,929
+icône ▶ @ 906,929
+bouton (touches de piano) « Konser piyanosu İndirilecek: 16 MB » @ 1191,929
+icône ▶ @ 1368,929
+bouton (vagues) « Yaylılar İndirilecek: 9 MB » @ 729,1037
+icône ▶ @ 906,1037
+bouton (vagues) « Pizzicato yaylılar İndirilecek: 2 MB » @ 1191,1037
+icône ▶ @ 1368,1037
+bouton (mégaphone) « Bakırlar İndirilecek: 6 MB » @ 729,1145
+icône ▶ @ 906,1145
+bouton (souffle) « Tahta nefesliler İndirilecek: 7 MB » @ 1191,1145
+icône ▶ @ 1368,1145

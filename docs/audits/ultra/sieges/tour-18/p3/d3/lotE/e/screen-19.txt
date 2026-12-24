@@ -1,0 +1,42 @@
+Écran 19 (1035x1243)
+dessin @ 518,36
+texte « Sound of: Bass 2 » @ 196,108
+texte « Close » @ 926,108
+texte « Tap a sound: it replaces this track's sound in the whole song. » @ 339,172
+icône ← @ 98,237
+texte « Basses » @ 554,237
+bouton (vagues) (dents de scie) « Round bass Bright · sustained » [sélectionné] @ 287,333
+icône ☆ @ 464,333
+bouton (vagues) (zigzag) « Sub bass Soft · sustained » @ 749,333
+icône ☆ @ 926,333
+bouton (vagues) (dents de scie) « Reese bass Bright · sustained » @ 287,441
+icône ☆ @ 464,441
+bouton (vagues) (dents de scie) « Modern reese Bright · thick » @ 749,441
+icône ☆ @ 926,441
+bouton (vagues) (dents de scie) « Wobble bass Bright · sustained » @ 287,549
+icône ☆ @ 464,549
+bouton (vagues) (dents de scie) « Talking bass Bright · sustained » @ 749,549
+icône ☆ @ 926,549
+bouton (vagues) (dents de scie) « Growl bass Bright · thick » @ 287,657
+icône ☆ @ 464,657
+bouton (vagues) (dents de scie) « DnB reese Bright · thick » @ 749,657
+icône ☆ @ 926,657
+bouton (vagues) (créneaux) « Riddim bass Hollow · sustained » @ 287,765
+icône ☆ @ 464,765
+bouton (vagues) (dents de scie) « Neuro bass Bright · thick » @ 749,765
+icône ☆ @ 926,765
+bouton (vagues) (zigzag) « Pure sub Soft · sustained » @ 287,873
+icône ☆ @ 464,873
+bouton (vagues) (dents de scie) « Rolling bass Bright · sustained » @ 749,873
+icône ☆ @ 926,873
+bouton (vagues) (dents de scie) « Pluck bass Bright · short » @ 287,981
+icône ☆ @ 464,981
+bouton (vagues) (zigzag) « Synth 808 Soft · sustained » @ 749,981
+icône ☆ @ 926,981
+bouton (vagues) (zigzag) « Donk Soft · short » @ 287,1089
+icône ☆ @ 464,1089
+bouton (vagues) (zigzag) « Warm sub Soft · sustained » @ 749,1089
+icône ☆ @ 926,1089
+bouton (dé) « Random » @ 287,1185
+bouton ★ « Keep this sound » @ 749,1185
+texte « “Keep this sound” saves it to your favourites, for all your projects. » [coupé] @ 358,1238

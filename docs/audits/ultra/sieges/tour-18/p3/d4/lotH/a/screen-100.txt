@@ -1,0 +1,43 @@
+Écran 100 (1200x540)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 338,42
+bouton « プロ » @ 704,42
+icône ↶ @ 777,42
+icône ↷ [désactivé] @ 849,42
+icône ● @ 921,42
+bouton ▶ « このパート » @ 996,42
+bouton ■ « 曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 185  BPM » @ 73,114
+icône « ドロップ 小節 4/4 » ▾ @ 218,114
+bouton (flèches en boucle) « ループ » [état « オフ »] @ 1046,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « 構成 » [sélectionné] @ 60,180
+onglet (touches de piano) « サウンド » @ 60,240
+onglet (curseurs) « ミックス » @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « その他 » ⋮ [coupé] @ 60,396
+onglet « タイムライン » [sélectionné] @ 216,183
+onglet « パート » @ 354,183
+bouton » « 追従 » [sélectionné] @ 475,183
+bouton (flèches en boucle) « ループ » @ 601,183
+icône ⇕ @ 708,183
+icône (loupe +) @ 876,183
+icône (loupe −) @ 948,183
+icône (flèches vers les coins) [sélectionné] @ 1020,183
+icône (? dans un rond) @ 1092,183
+icône (quatre coins) @ 1164,183
+texte « パート » @ 167,245
+texte « 小節 » @ 157,285
+dessin @ 801,262
+texte « ドラム » @ 202,345
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 294,345
+bouton (casque) [état « オフ »] @ 363,345
+texte « Acid 303 » [coupé] @ 202,406
+bouton (haut-parleur et ondes) [coupé, allumé, état « オン »] @ 294,406
+bouton (casque) [coupé, état « オフ »] @ 363,406
+dessin « タイムライン：3 パート、3 トラック » [coupé] @ 801,355
+bouton (boussole) « ガイド  · 長さと8小節のグリッド 11 % » ⌃ [état « 折りたたみ »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  メモ » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « フィードバックモード » @ 468,510

@@ -1,0 +1,331 @@
+#0 SIEGE lang=pl device=phoneLand font=100 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=304.7 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 019aada162 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 941 426
+#1 DOIGT scroll_hint « ↓ jeszcze 8 »
+#2 ROUTE welcome | MODE simple | EMPREINTE 3d6c1a90c3 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 600 96
+#2 DOIGT welcome_guided « Zrób mi utwór »
+#3 ROUTE mode_step | MODE simple | EMPREINTE f5a36c5c81 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 319 279
+#3 DOIGT mode_card_simple « Prosty »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE 41c3f734f1 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > glisse 600 450 600 120
+#4 DOIGT wizard_family_Techno « Techno »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE 01cce09b5e | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 600 492
+#5 DOIGT wizard_family_Autres « Inne »
+#6 ROUTE dialogue:wizard | MODE simple | EMPREINTE 35462631a9 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > glisse 600 450 600 120
+#6 DOIGT wizard_family_Autres « Inne »
+#7 ROUTE dialogue:wizard | MODE simple | EMPREINTE e0616ad43e | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > glisse 600 450 600 120
+#7 DOIGT wizard_style_afrobeats « Afrobeats »
+#8 ROUTE dialogue:wizard | MODE simple | EMPREINTE 0fecb928d0 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CONTRAST « Pop z Nigerii i Ghany: gładki, taneczny groove, perkusjonalia, które sobie odpowiadają, i słoneczne melodie. » 1.50:1 (needs 4.5:1, 13 sp)
+#8 > touche 700 309
+#8 DOIGT wizard_style_synthwave « Synthwave »
+#9 ROUTE dialogue:wizard | MODE simple | EMPREINTE 2a8c119bf3 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 628 393
+#9 DOIGT wizard_style_play_synthwave «  Utwórz i posłuchaj »
+#10 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 819576ab07 | project=p-14b53b22 no tuto
+#10 SON Son : le morceau joue (partie « B »).
+#10 LAYOUT CUT « Mój utwór » drawn past its parent's edge (down, 19 dp shown of 24)
+#10 LAYOUT CUT « Rytm » drawn past its parent's edge (down, 19 dp shown of 24)
+#10 LAYOUT CUT « Klawiatura » drawn past its parent's edge (down, 19 dp shown of 24)
+#10 LAYOUT CUT « Miks » drawn past its parent's edge (down, 19 dp shown of 24)
+#10 LAYOUT CONTRAST « Mój utwór » 2.39:1 (needs 4.5:1, 16 sp)
+#10 LAYOUT CONTRAST « Rytm » 3.01:1 (needs 4.5:1, 16 sp)
+#10 LAYOUT CONTRAST « Klawiatura » 3.37:1 (needs 4.5:1, 16 sp)
+#10 LAYOUT CONTRAST « Miks » 3.08:1 (needs 4.5:1, 16 sp)
+#10 LAYOUT CONTRAST « Udostępnij » 2.55:1 (needs 4.5:1, 16 sp)
+#10 LAYOUT CONTRAST « Zrób go po swojemu: inny dźwięk melodii albo perkusji. » 3.03:1 (needs 4.5:1, 14 sp)
+#10 > touche 60 233
+#10 DOIGT tab_simple_Rythme « Rytm »
+#11 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 1966f59d40 | project=p-14b53b22 no tuto
+#11 SON Son : le morceau joue (partie « B »).
+#11 LAYOUT CUT « Mój utwór » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#11 LAYOUT CUT « Rytm » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#11 LAYOUT CUT « Klawiatura » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#11 LAYOUT CUT « Miks » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#11 LAYOUT CONTRAST « Mój utwór » 3.15:1 (needs 4.5:1, 16 sp)
+#11 LAYOUT CONTRAST « Rytm » 2.36:1 (needs 4.5:1, 16 sp)
+#11 LAYOUT CONTRAST « Klawiatura » 3.42:1 (needs 4.5:1, 16 sp)
+#11 > touche 198 267
+#11 DOIGT pad_0 « Kick »
+#12 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4683f6262f | project=p-14b53b22 no tuto
+#12 SON Son : le morceau joue (partie « B ») ; le pad « Kick » sonne.
+#12 > touche 1083 32
+#12 DOIGT top_song « Stop »
+#13 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d739d7d10a | project=p-14b53b22 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 1155 42
+#13 DOIGT top_more
+#14 ROUTE ? | MODE simple | EMPREINTE 8e2691d7a9 | project=p-14b53b22 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 768 42
+#14 DOIGT top_mode « Tryb Prosty. Dotknij, aby zmienić tryb. »
+#15 ROUTE dialogue:mode_switch | MODE simple | EMPREINTE 9b96bb035f | project=p-14b53b22 no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT CONTRAST « Tryb tego utworu » 1.23:1 (needs 3.0:1, 24 sp)
+#15 LAYOUT CONTRAST « Teraz » 3.10:1 (needs 4.5:1, 13 sp)
+#15 LAYOUT CONTRAST « Zamknij » 3.21:1 (needs 4.5:1, 14 sp)
+#15 > touche 600 417
+#15 DOIGT mode_card_pro « Pro »
+#16 ROUTE tab_Plus | MODE pro | EMPREINTE d68549adc7 | project=p-14b53b22 no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT CUT « Struktura » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#16 LAYOUT CUT « Dźwięki » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#16 LAYOUT CUT « Live » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#16 LAYOUT CONTRAST « Struktura » 3.37:1 (needs 4.5:1, 16 sp)
+#16 LAYOUT CONTRAST « Dźwięki » 2.71:1 (needs 4.5:1, 16 sp)
+#16 LAYOUT CONTRAST « Live » 2.63:1 (needs 4.5:1, 16 sp)
+#16 > touche 60 360
+#16 DOIGT tab_Live « Live »
+#17 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 9fd347fdd0 | project=p-14b53b22 no tuto
+#17 SON Son : rien ne joue.
+#17 LAYOUT CONTRAST « Nowa wersja » 3.38:1 (needs 4.5:1, 13 sp)
+#17 LAYOUT CONTRAST « Acid 303 » 3.23:1 (needs 4.5:1, 12 sp)
+#17 > touche 192 261
+#17 DOIGT help_Klocki i pola « Co to jest „Klocki i pola”? »
+#17 AIDE help_Klocki
+#18 ROUTE dialogue:« Klocki i pola » | MODE pro | EMPREINTE df7c0b40ae | project=p-14b53b22 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 934 354
+#18 DOIGT #11089 « Jasne »
+#19 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 9fd347fdd0 | project=p-14b53b22 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 326 339
+#19 DOIGT live_pad_drums_0 « Perkusja · A · Intro · gotowe »
+#20 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE ae3b2dacf2 | project=p-14b53b22 no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 > touche 752 339
+#20 DOIGT live_pad_inst:1_0 « Akordy · A · Intro · gotowe »
+#21 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 99d46284f5 | project=p-14b53b22 no tuto
+#21 SON Son : la musique du projet joue en boucle.
+#21 > touche 894 339
+#21 DOIGT live_pad_inst:2_0 « Lead · A · Intro · gotowe »
+#22 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 7203b8a63f | project=p-14b53b22 no tuto
+#22 SON Son : la musique du projet joue en boucle.
+#22 > touche 610 387
+#22 DOIGT live_pad_inst:0_1 « Bas · B · Zwrotka · gotowe »
+#23 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 360d07e826 | project=p-14b53b22 no tuto
+#23 SON Son : la musique du projet joue en boucle.
+#23 > touche 752 438
+#23 DOIGT live_stop_inst:1 « Zatrzymaj ścieżkę »
+#24 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 4c7e733aa0 | project=p-14b53b22 no tuto
+#24 SON Son : la musique du projet joue en boucle.
+#24 > touche 326 277
+#24 DOIGT live_mute_drums « Dźwięk: Perkusja »
+#25 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 3bc92074be | project=p-14b53b22 no tuto
+#25 SON Son : la musique du projet joue en boucle.
+#25 > touche 326 277
+#25 DOIGT live_mute_drums « Dźwięk: Perkusja »
+#26 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE e2e82209f1 | project=p-14b53b22 no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 > touche 400 177
+#26 DOIGT help_„Start w rytmie” i pola « Co to jest „„Start w rytmie” i pola”? »
+#26 AIDE help_
+#27 ROUTE dialogue:« „Start w rytmie” i pola » | MODE pro | EMPREINTE f8943bb2e3 | project=p-14b53b22 no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 > touche 934 369
+#27 DOIGT #11148 « Jasne »
+#28 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 109a1ab03d | project=p-14b53b22 no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 > touche 255 177
+#28 DOIGT live_quantum « Start w rytmie: »
+#29 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 14ba09a230 | project=p-14b53b22 no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 > touche 192 387
+#29 DOIGT live_row_1 « B »
+#30 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 19433ef0eb | project=p-14b53b22 no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 > touche 264 177
+#30 DOIGT live_quantum « Start w rytmie: »
+#31 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 939e6500db | project=p-14b53b22 no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 > touche 326 339
+#31 DOIGT live_pad_drums_0 « Perkusja · A · Intro · gotowe »
+#32 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE bb97268503 | project=p-14b53b22 no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 > touche 265 177
+#32 DOIGT live_quantum « Start w rytmie: »
+#33 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 9f4a503f4f | project=p-14b53b22 no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 > touche 293 177
+#33 DOIGT live_quantum « Start w rytmie: »
+#34 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 3dfdf9027f | project=p-14b53b22 no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 > touche 267 177
+#34 DOIGT live_quantum « Start w rytmie: »
+#35 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 1284f15bcb | project=p-14b53b22 no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 > touche 192 438
+#35 DOIGT live_stop_all « ■ Wszystko »
+#36 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 9fd347fdd0 | project=p-14b53b22 no tuto
+#36 SON Son : rien ne joue.
+#36 > appui-long 255 177
+#36 DOIGT live_quantum « Start w rytmie: »
+#37 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 5057c1e0a7 | project=p-14b53b22 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 1155 102
+#37 DOIGT help_labels_button « Podpisz ekran »
+#37 AIDE help_labels_button
+#38 ROUTE help_labels | MODE pro | EMPREINTE 7a78e117b8 | project=p-14b53b22 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT OVERLAP « Kolejność części » over the touchable « Graj od części » (96 x 9 dp)
+#38 LAYOUT OVERLAP « Twoje ścieżki » over the touchable « Co to jest „Klocki i pola”? » (16 x 10 dp)
+#38 LAYOUT OVERLAP « Kiedy rusza » over the touchable « Co to jest „„Start w rytmie” i pola”? » (26 x 10 dp)
+#38 LAYOUT OVERLAP « Głośności » over the touchable « Co to jest „Klocki i pola”? » (29 x 3 dp)
+#38 LAYOUT OVERLAP « Wycisz » over the touchable « Perkusja · A · Intro · gotowe » (39 x 12 dp)
+#38 LAYOUT OVERLAP « Zatrzymaj wszystko » over the touchable « Perkusja · A · Intro · gotowe » (56 x 8 dp)
+#38 LAYOUT OVERLAP « Zatrzymaj wszystko » over the touchable « Perkusja · B · Zwrotka · gotowe » (56 x 16 dp)
+#38 LAYOUT OVERLAP « Zatrzymaj tę ścieżkę » over the touchable « Acid 303 · B · Zwrotka · pusty » (85 x 8 dp)
+#38 LAYOUT OVERLAP « Zatrzymaj tę ścieżkę » over the touchable « Bas · B · Zwrotka · gotowe » (33 x 8 dp)
+#38 LAYOUT OVERLAP « Ukryj podpisy » over the touchable « Zatrzymaj ścieżkę » (62 x 10 dp)
+#38 LAYOUT OVERLAP « 🐞 Zgłoś błąd » over the touchable « Zatrzymaj ścieżkę » (22 x 10 dp)
+#38 LAYOUT OVERLAP « 🐞 Zgłoś błąd » over the touchable « Otwórz Acid 303 » (30 x 10 dp)
+#38 LAYOUT OVERLAP « Ukryj podpisy » floats over the touchable « Zatrzymaj ścieżkę ■ » (11 x 40 dp)
+#38 LAYOUT OVERLAP « Ukryj podpisy » floats over the touchable « Zatrzymaj ścieżkę ■ » (91 x 40 dp)
+#38 LAYOUT OVERLAP « Ukryj podpisy » floats over the touchable « Zatrzymaj ścieżkę ■ » (17 x 40 dp)
+#38 LAYOUT OVERLAP « 🐞 Zgłoś błąd » floats over the touchable « Zatrzymaj ścieżkę ■ » (66 x 40 dp)
+#38 > touche 898 438
+#38 DOIGT help_labels_hide « Ukryj podpisy »
+#38 AIDE help_labels_hide
+#39 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 5057c1e0a7 | project=p-14b53b22 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 316 36
+#39 DOIGT live_play « Graj »
+#40 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE c3174f73d4 | project=p-14b53b22 no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 > touche 316 36
+#40 DOIGT live_play « Stop »
+#41 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 5057c1e0a7 | project=p-14b53b22 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 972 510
+#41 DOIGT retours_rec « Nagraj ekran z dźwiękiem »
+#42 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE a89b73bd8f | project=p-14b53b22 no tuto
+#42 SON Son : rien ne joue.
+#42 > attends 2
+#43 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE a89b73bd8f | project=p-14b53b22 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 1152 30
+#43 DOIGT live_record « Nagraj występ »
+#44 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 6f4e4af8d3 | project=p-14b53b22 no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 LAYOUT CUT « Nagranie bez przycisku M (wyciszenie). Przerwa: ■. » wider than its box (by 185.1 dp) + drawn past its parent's edge (across, 158 dp shown of 747)
+#44 > touche 1152 36
+#44 DOIGT live_record « Zakończ nagranie i zapisz utwór »
+#45 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 3a2d59da4d | project=p-14b53b22 no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 LAYOUT TARGET « Zamknij » 17 x 40 dp (touch 48 x 48)
+#45 > touche 531 177
+#45 DOIGT live_take_undo « Anuluj »
+#46 ROUTE dialogue:live_take_undo_dialog | MODE pro | EMPREINTE a1d33405a8 | project=p-14b53b22 no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 LAYOUT CONTRAST « Wyczyść » 3.90:1 (needs 4.5:1, 14 sp)
+#46 > touche 906 339
+#46 DOIGT live_take_undo_confirm « Wyczyść »
+#47 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE abec2a79f8 | project=p-14b53b22 no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 192 438
+#47 DOIGT live_stop_all « ■ Wszystko »
+#48 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE eadcfb42ae | project=p-14b53b22 no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 > touche 192 438
+#48 DOIGT live_stop_all « ■ Wszystko »
+#49 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE a89b73bd8f | project=p-14b53b22 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 1158 174
+#49 DOIGT live_fullscreen
+#50 ROUTE live_grid | MODE pro | EMPREINTE d4f903fc8c | project=p-14b53b22 no tuto
+#50 SON Son : rien ne joue.
+#50 LAYOUT CONTRAST « C » 1.96:1 (needs 3.0:1, 16 sp)
+#50 > touche 144 117
+#50 DOIGT live_quantum « Start w rytmie: »
+#51 ROUTE live_grid | MODE pro | EMPREINTE 554289a7fe | project=p-14b53b22 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 561 345
+#51 DOIGT live_pad_inst:0_1 « Bas · B · Zwrotka · gotowe »
+#52 ROUTE live_grid | MODE pro | EMPREINTE 15f84f922d | project=p-14b53b22 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 > touche 90 438
+#52 DOIGT live_stop_all « ■ Wszystko »
+#53 ROUTE live_grid | MODE pro | EMPREINTE 3fde3a934d | project=p-14b53b22 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > touche 90 438
+#53 DOIGT live_stop_all « ■ Wszystko »
+#54 ROUTE live_grid | MODE pro | EMPREINTE d575314a2d | project=p-14b53b22 no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > touche 196 36
+#54 DOIGT live_play « Stop »
+#55 ROUTE live_grid | MODE pro | EMPREINTE 554289a7fe | project=p-14b53b22 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 145 117
+#55 DOIGT live_quantum « Start w rytmie: »
+#56 ROUTE live_grid | MODE pro | EMPREINTE f71a74c0a4 | project=p-14b53b22 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 145 117
+#56 DOIGT live_quantum « Start w rytmie: »
+#57 ROUTE live_grid | MODE pro | EMPREINTE c77318d23d | project=p-14b53b22 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 147 117
+#57 DOIGT live_quantum « Start w rytmie: »
+#58 ROUTE live_grid | MODE pro | EMPREINTE e7b46b74d3 | project=p-14b53b22 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 249 279
+#58 DOIGT live_pad_drums_0 « Perkusja · A · Intro · gotowe »
+#59 ROUTE live_grid | MODE pro | EMPREINTE 78b27f63d8 | project=p-14b53b22 no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 > touche 1152 36
+#59 DOIGT live_record « Nagraj występ »
+#60 ROUTE live_grid | MODE pro | EMPREINTE 90cf19537d | project=p-14b53b22 no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 LAYOUT CUT « Nagranie bez przycisku M (wyciszenie). Przerwa: ■. » wider than its box (by 93.1 dp) + drawn past its parent's edge (across, 250 dp shown of 472)
+#60 > touche 717 279
+#60 DOIGT live_pad_inst:1_0 « Akordy · A · Intro · gotowe »
+#61 ROUTE live_grid | MODE pro | EMPREINTE 6ed357a3c4 | project=p-14b53b22 no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 > touche 873 279
+#61 DOIGT live_pad_inst:2_0 « Lead · A · Intro · gotowe »
+#62 ROUTE live_grid | MODE pro | EMPREINTE 6e32702364 | project=p-14b53b22 no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 > touche 561 345
+#62 DOIGT live_pad_inst:0_1 « Bas · B · Zwrotka · gotowe »
+#63 ROUTE live_grid | MODE pro | EMPREINTE a1b791f21f | project=p-14b53b22 no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 > touche 1029 345
+#63 DOIGT live_pad_inst:3_1 « Riser · B · Zwrotka · gotowe »
+#64 ROUTE live_grid | MODE pro | EMPREINTE 2f81b65430 | project=p-14b53b22 no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 > attends 4
+#65 ROUTE live_grid | MODE pro | EMPREINTE de8d0dc418 | project=p-14b53b22 no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 > touche 196 36
+#65 DOIGT live_play « Stop »
+#66 ROUTE live_grid | MODE pro | EMPREINTE 3b8420ac04 | project=p-14b53b22 no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT CUT « Utwór zapisany: 4 części, 0 ustawień » wider than its box (by 193.4 dp) + drawn past its parent's edge (across, 53 dp shown of 1144)
+#66 > touche 594 117
+#66 DOIGT live_take_listen « Słuchaj »
+#67 ROUTE live_grid | MODE pro | EMPREINTE 63a78b1801 | project=p-14b53b22 no tuto
+#67 SON Son : le morceau joue (partie « A »).
+#67 > attends 6
+#68 ROUTE live_grid | MODE pro | EMPREINTE d6abd11b5d | project=p-14b53b22 no tuto
+#68 SON Son : le morceau joue (partie « A »).
+#68 > attends 8
+#69 ROUTE live_grid | MODE pro | EMPREINTE 3b8420ac04 | project=p-14b53b22 no tuto
+#69 SON Son : rien ne joue.
+#69 > fin
+#69 BENCH-VERDICT ok where=seat.fin
+#69 FIN : fin

@@ -1,0 +1,72 @@
+Écran 82 (1035x1243)
+dessin @ 518,36
+texte « Lead » @ 483,108
+texte « 关闭 » @ 930,108
+icône ⏻ @ 722,189
+icône ⌃ @ 794,189
+icône ⌄ @ 866,189
+icône ✕ @ 938,189
+bouton « 2. 相位器 » [sélectionné] @ 374,189
+bouton « 全部 » [sélectionné] @ 195,267
+bouton « A · 前奏 » @ 312,267
+bouton « B · 律动 » @ 444,267
+bouton « C · 高潮 » @ 577,267
+bouton « D · 间奏 » @ 710,267
+bouton « E · 前奏 2 » @ 851,267
+bouton « F · 渐强段 » [coupé] @ 952,267
+texte « 播放于： » @ 101,267
+texte « 速度 » @ 477,324
+texte « 0.13 Hz » @ 933,324
+curseur [état « 0.13 Hz », à 20 %, poignée @ 248,376] @ 518,376
+texte « 深度 » @ 493,427
+texte « 70% » @ 949,427
+curseur [état « 70% », à 70 %, poignée @ 698,479] @ 518,479
+texte « 反馈 » @ 493,530
+texte « 50% » @ 949,530
+curseur [état « 50% », à 50 %, poignée @ 518,582] @ 518,582
+texte « 混合 » @ 493,633
+texte « 50% » @ 949,633
+curseur [état « 50% », à 50 %, poignée @ 518,685] @ 518,685
+icône ⏻ @ 722,763
+icône ⌃ @ 794,763
+icône ⌄ @ 866,763
+icône ✕ @ 938,763
+bouton « 3. 失真 » @ 374,763
+bouton « C · 高潮 » [coupé, sélectionné] @ 66,841
+bouton « D · 间奏 » @ 141,841
+bouton « E · 前奏 2 » @ 282,841
+bouton « F · 渐强段 » @ 433,841
+bouton « G · 渐强段 2 » @ 595,841
+bouton « H · 高潮 2 » @ 759,841
+bouton « I · 高潮 3 » @ 907,841
+bouton « 4. 合唱效果 » @ 374,919
+icône ⏻ @ 722,919
+icône ⌃ @ 794,919
+icône ⌄ @ 866,919
+icône ✕ @ 938,919
+texte « 播放于： » @ 101,997
+bouton « 全部 » @ 195,997
+bouton « A · 前奏 » @ 312,997
+bouton « B · 律动 » @ 444,997
+bouton « C · 高潮 » [sélectionné] @ 577,997
+bouton « D · 间奏 » @ 710,997
+bouton « E · 前奏 2 » @ 851,997
+bouton « F · 渐强段 » [coupé] @ 952,997
+bouton « 5. 参量均衡器 » @ 374,1075
+icône ⏻ @ 722,1075
+icône ⌃ @ 794,1075
+icône ⌄ @ 866,1075
+icône ✕ @ 938,1075
+bouton « 全部 » [sélectionné] @ 195,1153
+bouton « A · 前奏 » @ 312,1153
+bouton « B · 律动 » @ 444,1153
+bouton « C · 高潮 » @ 577,1153
+bouton « D · 间奏 » @ 710,1153
+bouton « E · 前奏 2 » @ 851,1153
+bouton « F · 渐强段 » [coupé] @ 952,1153
+texte « 播放于： » @ 101,1153
+icône ⏻ [coupé] @ 722,1222
+icône ⌃ [coupé] @ 794,1222
+icône ⌄ [coupé] @ 866,1222
+icône ✕ [coupé] @ 938,1222
+bouton « 6. 乒乓回声 » [coupé] @ 374,1225

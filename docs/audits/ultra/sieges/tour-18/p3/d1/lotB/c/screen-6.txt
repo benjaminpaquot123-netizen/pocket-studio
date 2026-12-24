@@ -1,0 +1,75 @@
+Écran 6 (1920x1200)
+icône (dossier ouvert) ✓ « Beat pertamaku Tersimpan » @ 662,42
+texte « Pro » @ 1351,42
+bouton « A » ▾ @ 1426,42
+icône ↶ @ 1501,42
+icône ↷ [désactivé] @ 1573,42
+icône ● @ 1645,42
+bouton ▶ « bagian ini » @ 1718,42
+bouton ▶ « lagu » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Suara » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Lainnya » @ 60,541
+onglet « Drum 16 pad » @ 191,183
+onglet « Acid 303 Loop acid » @ 333,183
+onglet « Vokal Mikrofon » @ 488,183
+onglet « Remix Pisahkan » @ 639,183
+bouton « Synth » ⋮ @ 792,183
+icône ♪ « Suara » @ 933,183
+bouton « Efek » @ 1062,183
+bouton + «  Trek » @ 1205,183
+bouton « Keyboard » @ 205,270
+bouton « Not » [sélectionné] @ 331,270
+icône (poubelle et traits) «  Kosongkan » @ 1815,270
+texte « Atur suara trek ↓ » @ 238,357
+bouton ● «  Rekam melodiku » @ 534,450
+icône (chronomètre) «  1 » @ 992,450
+bouton (horloge et flèche) «  Simpan yang barusan kumainkan » [désactivé] @ 1450,450
+bouton « ? » @ 1886,450
+texte « − » @ 737,567
+texte « + » [désactivé] @ 882,567
+bouton « ✏ Gambar » [sélectionné] @ 235,567
+bouton « ⬚ Pilih » @ 381,567
+bouton « Lihat semua » @ 535,567
+texte «   Zoom » @ 662,567
+texte « 213% » @ 810,567
+texte « − » [désactivé] @ 255,648
+icône « 1 birama » ▾ @ 361,648
+texte « + » @ 467,648
+bouton « 1/16 » @ 616,648
+bouton « 1/8 » [sélectionné] @ 710,648
+bouton « 1/4 » @ 799,648
+bouton « 1/2 » @ 889,648
+bouton « 1/8 » @ 1037,648
+bouton « 1/16 » [sélectionné] @ 1130,648
+bouton « 1/16 t » @ 1234,648
+bouton « 1/32 » @ 1340,648
+texte « Loop » @ 179,648
+texte «   Not » @ 541,648
+texte «   Grid » @ 963,648
+texte « Sesuai irama 50% » @ 537,729
+texte « 100% » @ 700,729
+texte « Hapus » @ 849,729
+bouton « Akor » @ 204,729
+bouton « Ghost bass » @ 339,729
+bouton « ? » @ 772,729
+texte « birama » @ 198,786
+bouton « 1 » @ 1008,798
+texte « E » @ 198,852
+texte « D♯ » @ 198,894
+texte « D » @ 198,936
+texte « C♯ » @ 198,978
+texte « C5 » @ 198,1020
+texte « B » @ 198,1062
+texte « A♯ » @ 198,1104
+texte « A » [coupé] @ 198,1132
+dessin « Grid not: 2 not » [coupé] @ 1008,985
+texte « ●  REC » @ 1692,1170
+texte « ✎  Catat » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode masukan » @ 828,1170

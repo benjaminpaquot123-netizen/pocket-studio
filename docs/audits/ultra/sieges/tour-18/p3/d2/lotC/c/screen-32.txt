@@ -1,0 +1,44 @@
+Écran 32 (1035x1243)
+icône (dossier ouvert) ✓ « Grime 2 Sauvegardé » @ 386,42
+bouton « Simple » @ 815,42
+icône ● @ 903,42
+bouton ▶ « cette partie » @ 982,42
+bouton « 140  Tempo » @ 83,114
+icône « Intro mesure 1/24 » ▾ @ 255,114
+bouton « ? » @ 990,114
+titre « LE MORCEAU » @ 154,207
+bouton « ? » @ 245,207
+titre « MES PISTES » @ 636,204
+texte « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » [coupé] @ 771,234
+bouton (boussole) « Guide  · Le kick (le « boum ») 28 % » ⌄ [état « ouvert »] @ 517,271
+texte « CHAPITRE 1 · LES SONS ET LES MOTIFS » @ 517,349
+texte « Le kick (le « boum ») » @ 207,394
+texte « Le battement grave que tout le monde suit en tapant du pied. » @ 344,442
+bouton ▶ « Écouter seul » @ 883,508
+texte « → » @ 61,508
+texte « À toi : écoute ce son tout seul, puis décide. » @ 329,505
+bouton « Garder ce son » @ 517,595
+texte « Il tient son rôle : on passe au suivant. » @ 215,650
+texte « OUVRIR L'ÉCRAN DU RÉGLAGE » @ 191,694
+texte « ↗ La fiche de la piste « Kick » » @ 517,754
+texte « ↗ Autre idée de son » [coupé] @ 517,829
+texte « ↓ La suite » @ 258,886
+texte « ↓ Les choix » @ 776,886
+bouton « Plus tard » @ 82,952
+bouton « Sauter » @ 207,952
+bouton « En savoir plus » @ 359,952
+bouton « Ne plus proposer » @ 565,952
+icône ↶ « Annuler » [désactivé] @ 144,1027
+image ↷ @ 324,1017
+bouton ■ « le morceau » @ 512,1027
+texte « 140 Tempo » @ 705,1027
+icône ⋮ « Plus » @ 891,1027
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 99,1123
+onglet (quatre carrés) « Rythme » @ 309,1123
+onglet (touches de piano) « Clavier » @ 518,1123
+onglet (curseurs) « Mix » @ 727,1123
+onglet (trois points reliés) « Partager » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Noter » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Mode retours » @ 385,1213

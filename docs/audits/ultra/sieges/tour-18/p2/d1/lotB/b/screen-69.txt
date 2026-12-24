@@ -1,0 +1,14 @@
+Écran 69 (540x1170)
+texte « Le parole della musica » @ 275,30
+icône ← @ 42,48
+texte « Tocca ▶ per sentire ogni parola. » @ 271,72
+champ (loupe) contenu « scala » @ 270,146
+icône ✕ @ 486,146
+texte « Scala » @ 82,258
+bouton ▶ @ 459,274
+texte « Le note che stanno bene insieme in un brano, dalla più grave alla più acuta. Ascolta: una scala suonata nota per nota, salendo. » @ 222,389
+texte « Nota tonica » @ 125,575
+bouton ■ @ 459,591
+texte « La nota “casa” della scala: una melodia che finisce lì suona conclusa. Ascolta: la prima frase resta in sospeso, la seconda torna a casa. » @ 222,727
+texte « In sospeso » @ 125,880
+texte « A casa » @ 274,880

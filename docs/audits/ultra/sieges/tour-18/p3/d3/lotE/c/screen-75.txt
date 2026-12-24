@@ -1,0 +1,36 @@
+Écran 75 (540x1170)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+bouton « Simple » @ 320,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 495,114
+icône ← «  Mon morceau » @ 111,180
+texte « Ma voix » @ 262,180
+icône « Partie : A » ▾ @ 82,252
+bouton « La partie A » [coupé, sélectionné] @ 121,297
+bouton « Tout le morceau » [désactivé, coupé] @ 317,297
+texte « Pour enregistrer sur tout le morceau, crée d'abord un morceau (Structure). » @ 270,357
+texte « Mets des écouteurs (filaires de préférence) : sinon la musique s'enregistre avec ta voix. » @ 270,423
+icône ⋮ @ 462,549
+texte « Voix » @ 215,549
+bouton « ? » @ 392,549
+bouton ● «  Nouvelle prise » @ 270,633
+bouton « Fichier son » @ 270,717
+icône (chronomètre) «   Décompte : 2 mesures » @ 193,801
+texte « Effets de cette piste » [coupé] @ 424,801
+bouton (boussole) « Guide  · Fais une deuxième partie 23 % » ⌃ [état « replié »] @ 270,882
+icône ↶ « Annuler » @ 61,954
+image ↷ @ 159,944
+bouton ▶ « le morceau » @ 264,954
+texte « 120 Tempo » @ 375,954
+icône ⋮ « Plus » @ 479,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

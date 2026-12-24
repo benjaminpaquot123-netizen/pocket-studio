@@ -1,0 +1,61 @@
+Écran 27 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 290,55
+bouton « Simple » @ 634,55
+icône ● @ 747,55
+bouton ■ « this part » @ 841,55
+bouton « 120  Tempo » @ 107,148
+icône (flèches en boucle) « A looping bar 1/1 » [désactivé] @ 326,148
+bouton « ? » @ 841,148
+icône ♪ « Sound » @ 298,242
+bouton « Synth » ⋮ @ 109,242
+bouton + «  Track » @ 499,242
+icône « Part: A » ▾ @ 89,344
+bouton « ✏ Draw » [sélectionné] @ 139,438
+bouton « ⬚ Select » @ 325,438
+bouton « See all » @ 503,438
+texte « − » @ 732,438
+texte « + » [coupé] @ 817,438
+texte «   Zoom » @ 634,438
+texte « − » [désactivé] @ 183,544
+icône « 1 bar » ▾ @ 298,544
+texte « + » @ 412,544
+bouton « 1/16 » @ 623,544
+bouton « 1/8 » [sélectionné] @ 745,544
+bouton « 1/4 » [coupé] @ 827,544
+texte « Loop » @ 84,544
+texte «   Note » @ 517,544
+texte « In time 50% » @ 543,650
+texte « 100% » @ 711,650
+texte « Clear » [désactivé, coupé] @ 840,650
+bouton « Chords » @ 135,650
+bouton « Ghost bass » @ 328,650
+bouton « ? » @ 803,650
+texte « bar » @ 89,725
+bouton « 1 » @ 485,740
+dessin « Mi4 » @ 89,802
+dessin « Re#4 » @ 89,841
+dessin « Re4 » @ 89,880
+dessin « Do#4 » @ 89,919
+texte « Do4 » @ 89,958
+dessin « Si3 » @ 89,997
+dessin « La#3 » @ 89,1036
+dessin « La3 » @ 89,1075
+dessin « Sol#3 » @ 89,1114
+dessin « Sol3 » @ 89,1153
+dessin « Fa#3 » [coupé] @ 89,1177
+dessin « Note grid: 0 notes » [coupé] @ 485,982
+icône ↶ « Undo » @ 89,1228
+image ↷ @ 225,1215
+bouton ■ « the song » @ 361,1228
+texte « 120 Tempo » @ 504,1228
+icône ⋮ « More » @ 648,1228
+icône (boussole) « Guide 20 % » [état « folded »] @ 797,1228
+onglet (lignes et note) « My song » @ 84,1353
+onglet (quatre carrés) « Rhythm » @ 267,1353
+onglet (touches de piano) « Keyboard » [sélectionné] @ 450,1353
+onglet (curseurs) « Mix » @ 633,1353
+onglet (trois points reliés) « Share » @ 816,1353
+texte « ●  REC » @ 602,1470
+texte « ✎  Note » @ 727,1470
+texte « ⋯ » @ 837,1470
+texte « Feedback mode » @ 278,1470

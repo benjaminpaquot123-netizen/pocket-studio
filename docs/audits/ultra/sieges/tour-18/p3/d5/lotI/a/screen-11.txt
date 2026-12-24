@@ -1,0 +1,6 @@
+Écran 11 (616x1371)
+icône ← @ 54,81
+texte « Simpel atau Pro? » @ 344,81
+texte « Mau lihat lagu ini dengan cara apa? Kamu bisa menggantinya kapan saja lewat label di atas. » @ 308,171
+bouton « Simpel Pilihan terakhirmu Untuk mulai: 5 tab, tombol besar, dan kata sehari-hari. » @ 308,723
+bouton « Pro Untuk lebih jauh: semua alat, struktur, suara, mix, dan live. » @ 308,921

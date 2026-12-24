@@ -1,0 +1,175 @@
+Écran 24 (540x1170)
+icône ✓ « Onyx noir Sauvegardé » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 151,114
+bouton « A » ▾ @ 333,114
+icône ● @ 408,114
+bouton ▶ « cette partie » @ 487,114
+bouton « 140  BPM » @ 73,186
+bouton « ? » @ 495,186
+onglet « Batterie 16 pads » [sélectionné] @ 81,255
+onglet « Voix Micro » @ 215,255
+onglet « Remix Séparer » @ 345,255
+bouton « Synthé » [coupé] @ 469,255
+image → @ 529,256
+texte « Partie : A » @ 67,315
+bouton ▾ « Kit : Classique » [coupé] @ 130,345
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. » [coupé] @ 388,348
+bouton ● «  Enregistrer mes pads » @ 178,408
+icône (chronomètre) «  1 » @ 393,408
+icône (horloge et flèche) [désactivé] @ 485,408
+titre « PAS : TOUS LES PADS » @ 168,516
+bouton « ? » @ 272,516
+bouton « Tous les pads » [sélectionné] @ 402,516
+texte « Kick » @ 96,581
+bouton [sélectionné, état « coup, force 100 % »] @ 162,580
+bouton [état « vide »] @ 183,580
+bouton [état « vide »] @ 204,580
+bouton [état « vide »] @ 225,580
+bouton [état « vide »] @ 246,580
+bouton [état « vide »] @ 268,580
+bouton [état « vide »] @ 290,580
+bouton [état « vide »] @ 312,580
+bouton [état « vide »] @ 334,580
+bouton [état « vide »] @ 356,580
+bouton [état « vide »] @ 378,580
+bouton [état « vide »] @ 400,580
+bouton [état « vide »] @ 422,580
+bouton [état « vide »] @ 444,580
+bouton [état « vide »] @ 466,580
+bouton [état « vide »] @ 488,580
+texte « Kick 2 » @ 96,617
+bouton [état « vide »] @ 162,616
+bouton [état « vide »] @ 183,616
+bouton [état « vide »] @ 204,616
+bouton [état « vide »] @ 225,616
+bouton [état « vide »] @ 246,616
+bouton [état « vide »] @ 268,616
+bouton [état « vide »] @ 290,616
+bouton [état « vide »] @ 312,616
+bouton [état « vide »] @ 334,616
+bouton [état « vide »] @ 356,616
+bouton [état « vide »] @ 378,616
+bouton [état « vide »] @ 400,616
+bouton [état « vide »] @ 422,616
+bouton [état « vide »] @ 444,616
+bouton [état « vide »] @ 466,616
+bouton [état « vide »] @ 488,616
+texte « Caisse » @ 96,653
+bouton [état « vide »] @ 162,652
+bouton [état « vide »] @ 183,652
+bouton [état « vide »] @ 204,652
+bouton [état « vide »] @ 225,652
+bouton [état « vide »] @ 246,652
+bouton [état « vide »] @ 268,652
+bouton [état « vide »] @ 290,652
+bouton [état « vide »] @ 312,652
+bouton [état « vide »] @ 334,652
+bouton [état « vide »] @ 356,652
+bouton [état « vide »] @ 378,652
+bouton [état « vide »] @ 400,652
+bouton [état « vide »] @ 422,652
+bouton [état « vide »] @ 444,652
+bouton [état « vide »] @ 466,652
+bouton [état « vide »] @ 488,652
+texte « Caisse 2 » @ 96,689
+bouton [état « vide »] @ 162,688
+bouton [état « vide »] @ 183,688
+bouton [état « vide »] @ 204,688
+bouton [état « vide »] @ 225,688
+bouton [état « vide »] @ 246,688
+bouton [état « vide »] @ 268,688
+bouton [état « vide »] @ 290,688
+bouton [état « vide »] @ 312,688
+bouton [état « vide »] @ 334,688
+bouton [état « vide »] @ 356,688
+bouton [état « vide »] @ 378,688
+bouton [état « vide »] @ 400,688
+bouton [état « vide »] @ 422,688
+bouton [état « vide »] @ 444,688
+bouton [état « vide »] @ 466,688
+bouton [état « vide »] @ 488,688
+texte « Clap » @ 96,725
+bouton [état « vide »] @ 162,724
+bouton [état « vide »] @ 183,724
+bouton [état « vide »] @ 204,724
+bouton [état « vide »] @ 225,724
+bouton [état « vide »] @ 246,724
+bouton [état « vide »] @ 268,724
+bouton [état « vide »] @ 290,724
+bouton [état « vide »] @ 312,724
+bouton [état « vide »] @ 334,724
+bouton [état « vide »] @ 356,724
+bouton [état « vide »] @ 378,724
+bouton [état « vide »] @ 400,724
+bouton [état « vide »] @ 422,724
+bouton [état « vide »] @ 444,724
+bouton [état « vide »] @ 466,724
+bouton [état « vide »] @ 488,724
+texte « Charley » @ 96,761
+bouton [état « vide »] @ 162,760
+bouton [état « vide »] @ 183,760
+bouton [état « vide »] @ 204,760
+bouton [état « vide »] @ 225,760
+bouton [état « vide »] @ 246,760
+bouton [état « vide »] @ 268,760
+bouton [état « vide »] @ 290,760
+bouton [état « vide »] @ 312,760
+bouton [état « vide »] @ 334,760
+bouton [état « vide »] @ 356,760
+bouton [état « vide »] @ 378,760
+bouton [état « vide »] @ 400,760
+bouton [état « vide »] @ 422,760
+bouton [état « vide »] @ 444,760
+bouton [état « vide »] @ 466,760
+bouton [état « vide »] @ 488,760
+texte « Charley ouvert » @ 96,797
+bouton [état « vide »] @ 162,796
+bouton [état « vide »] @ 183,796
+bouton [état « vide »] @ 204,796
+bouton [état « vide »] @ 225,796
+bouton [état « vide »] @ 246,796
+bouton [état « vide »] @ 268,796
+bouton [état « vide »] @ 290,796
+bouton [état « vide »] @ 312,796
+bouton [état « vide »] @ 334,796
+bouton [état « vide »] @ 356,796
+bouton [état « vide »] @ 378,796
+bouton [état « vide »] @ 400,796
+bouton [état « vide »] @ 422,796
+bouton [état « vide »] @ 444,796
+bouton [état « vide »] @ 466,796
+bouton [état « vide »] @ 488,796
+texte « Tom grave » @ 96,833
+bouton [état « vide »] @ 162,831
+bouton [état « vide »] @ 183,831
+bouton [état « vide »] @ 204,831
+bouton [état « vide »] @ 225,831
+bouton [état « vide »] @ 246,831
+bouton [état « vide »] @ 268,831
+bouton [état « vide »] @ 290,831
+bouton [état « vide »] @ 312,831
+bouton [état « vide »] @ 334,831
+bouton [état « vide »] @ 356,831
+bouton [état « vide »] @ 378,831
+bouton [état « vide »] @ 400,831
+bouton [état « vide »] @ 422,831
+bouton [état « vide »] @ 444,831
+bouton [état « vide »] @ 466,831
+bouton [état « vide »] @ 488,831
+bouton (boussole) « Guide  · La durée et la grille de 8 mesures 6 % » ⌃ [état « replié »] @ 270,882
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 138,954
+icône ↷ « Rétablir » [désactivé] @ 218,954
+bouton ▶ « le morceau » @ 308,954
+texte « 140 Tempo » @ 406,954
+icône (trois points reliés) « Partager » @ 494,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

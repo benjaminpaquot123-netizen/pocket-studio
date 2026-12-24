@@ -1,0 +1,15 @@
+welcome
+padlive
+live_grid
+live_cell_menu
+live_screen
+dialogue:library
+live_pads_full
+launch
+dialogue:padlive_take_sheet
+dialogue:« 내가 연주하는 걸 녹음 »
+dialogue:padlive_undo_confirm
+dialogue:projects
+simple_tracks/tab_simple_Morceau
+plus
+settings

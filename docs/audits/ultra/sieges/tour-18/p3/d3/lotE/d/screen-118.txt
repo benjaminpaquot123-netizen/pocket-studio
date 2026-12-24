@@ -1,0 +1,63 @@
+Écran 118 (1200x540)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 318,42
+bouton « Simples » @ 682,42
+bouton « A » ▾ @ 775,42
+icône ↶ [désactivé] @ 850,42
+bouton ● @ 922,42
+bouton ■ « esta parte » @ 996,42
+bouton ■ « a música » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 120  Andamento » @ 106,114
+icône (flèches en boucle) « A em loop compasso 1/4 » [désactivé] @ 338,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Minha música » @ 60,182
+onglet (quatre carrés) « Ritmo » @ 60,247
+onglet (touches de piano) « Teclado » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,377
+onglet (trois points reliés) « Compartilhar » @ 60,442
+bouton « Pad quente » @ 212,183
+bouton « Melodia Som do bar » @ 378,183
+bouton « Minha melodia Som do bar » ⋮ @ 581,183
+icône ♪ « Som » @ 762,183
+bouton + «  Faixa » @ 905,183
+bouton « Teclado » [sélectionné] @ 197,270
+bouton « Notas » @ 327,270
+icône (poubelle et traits) «  Limpar » @ 461,270
+bouton « Acordes » @ 654,270
+bouton « Pads de acordes » @ 840,270
+icône − @ 995,270
+icône + @ 1152,270
+texte « Oitava 3 » @ 1073,270
+bouton « Dó » @ 156,391
+bouton @ 180,365
+bouton @ 205,391
+bouton @ 229,365
+bouton @ 254,391
+bouton @ 303,391
+bouton @ 327,365
+bouton @ 352,391
+bouton @ 376,365
+bouton @ 401,391
+bouton @ 425,365
+bouton @ 450,391
+bouton « Dó » @ 499,391
+bouton @ 522,365
+bouton @ 548,391
+bouton @ 571,365
+bouton @ 597,391
+bouton @ 646,391
+bouton @ 669,365
+bouton @ 695,391
+bouton @ 718,365
+bouton @ 744,391
+bouton @ 767,365
+bouton @ 792,391
+texte « Gravação » @ 914,357
+icône ↶ @ 995,409
+bouton ■ «  Parar » @ 1108,409
+texte « A · comp. 1/4 » @ 914,418
+texte « Seu take: 1 nota » [coupé] @ 914,455
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

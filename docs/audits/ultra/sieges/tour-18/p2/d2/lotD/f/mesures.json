@@ -1,0 +1,48 @@
+{
+  "siege": "f",
+  "niveau": "1",
+  "options": {
+    "lang": "fr",
+    "device": "phone360",
+    "font": "100",
+    "mode": "simple",
+    "theme": "daltonien",
+    "gestes.max": "120",
+    "mission": "premier-morceau",
+    "timeout.minutes": "30",
+    "niveau": "1"
+  },
+  "mesures": {
+    "gestes": 58,
+    "images": 3,
+    "gestes_premier_son": 5,
+    "gestes_premier_partage": 27,
+    "touchers_a_vide": 1,
+    "touchers_desactives": 0,
+    "retours": 3,
+    "retours_immediats": 3,
+    "ecrans": 62,
+    "ecrans_revisites": 15,
+    "defilements_sans_toucher": 0,
+    "appels_aide": 6,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 138,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 0.6,
+      "simule": 2.4,
+      "jvm": 413.1,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "premier-morceau",
+  "resultat": "partielle",
+  "pourquoi": "morceau ≥ 3 parties et ≥ 2 min : non ; fichier partagé : oui"
+}

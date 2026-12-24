@@ -1,0 +1,111 @@
+Écran 72 (1920x1200)
+icône (dossier ouvert) ✓ « Beat pertamaku Tersimpan » @ 701,42
+texte « Pro » @ 1429,42
+icône ↶ @ 1501,42
+icône ↷ [désactivé] @ 1573,42
+icône ● @ 1645,42
+bouton ■ « bagian ini » @ 1718,42
+bouton ▶ « lagu » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « H loop birama 8/8 » ▾ @ 249,114
+bouton (flèches en boucle) « Loop » [allumé, état « aktif »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Suara » @ 60,280
+onglet (curseurs) « Mix » [sélectionné] @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Lainnya » @ 60,541
+bouton « ? » @ 256,195
+icône (étincelles) «  Efek pad » @ 920,196
+texte « Volume » @ 195,196
+texte « Geser fader untuk volume; sentuh nama trek untuk efek dan kurvanya. » @ 473,236
+texte « Drum » @ 204,308
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 177,391
+bouton (casque) [état « mati »] @ 231,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,482] @ 204,562
+texte « +0,0 » @ 204,713
+texte « Acid 303 » @ 324,308
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 297,391
+bouton (casque) [état « mati »] @ 351,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,482] @ 324,562
+texte « +0,0 » @ 324,713
+texte « Synth » @ 444,308
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 417,391
+bouton (casque) [état « mati »] @ 471,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,482] @ 444,562
+texte « +0,0 » @ 444,713
+icône (étincelles) « 1 » @ 425,751
+image (courbe) @ 456,751
+texte « 2 » @ 476,751
+texte « Melodi » @ 564,308
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 537,391
+bouton (casque) [état « mati »] @ 591,391
+curseur [état « -18,4 dB », à 27 %, poignée @ 564,620] @ 564,562
+texte « -18,4 » @ 564,713
+texte « Bass » @ 684,308
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 657,391
+bouton (casque) [état « mati »] @ 711,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 684,482] @ 684,562
+texte « +0,0 » @ 684,713
+texte « Akor » @ 804,308
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 777,391
+bouton (casque) [état « mati »] @ 831,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 804,482] @ 804,562
+texte « +0,0 » @ 804,713
+texte « Pluck » @ 924,308
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 897,391
+bouton (casque) [état « mati »] @ 951,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 924,482] @ 924,562
+texte « +0,0 » @ 924,713
+bouton › « Lihat suaranya » @ 204,786
+image (courbe) @ 180,908
+texte « Kurva dan efek » @ 301,894
+texte « 2 pengaturan bergerak sendiri. » @ 354,925
+bouton « Lihat kurva » @ 365,987
+bouton « Yang sedang main » @ 783,987
+icône ← [désactivé] @ 1089,172
+texte « birama 1 sampai 32 » @ 1227,170
+icône → @ 1366,172
+texte « +3,9 dB » @ 1092,227
+texte « -8,2 dB » @ 1095,317
+texte « −∞ dB » @ 1099,407
+texte « birama » @ 1092,457
+texte « 1 » @ 1144,455
+texte « 5 » @ 1239,455
+texte « 9 » @ 1331,455
+texte « 13 » @ 1429,455
+texte « 17 » @ 1521,455
+texte « 21 » @ 1614,455
+texte « 25 » @ 1708,455
+texte « 29 » @ 1801,455
+texte « bagian » @ 1092,488
+texte « A » @ 1150,488
+texte « B » @ 1334,488
+texte « C » @ 1521,488
+texte « D » @ 1706,488
+texte « Kosongkan » @ 1717,557
+texte « Synth » @ 1114,540
+icône (poubelle) @ 1842,557
+texte « Filter Resonance » @ 1137,577
+texte « Satu pengaturan efek. » @ 1573,635
+bouton (curseurs) «  Lihat pengaturan » @ 1192,713
+bouton « Loop » [sélectionné] @ 1103,794
+bouton « Per bagian » @ 1242,794
+bouton « Lagu » @ 1381,794
+texte « Untuk: Synth » @ 1116,875
+bouton « Sepanjang 1 birama. » @ 1316,875
+bouton « Sepanjang bagian · 8 birama » [sélectionné] @ 1623,875
+texte « Kurva yang sama di tiap putaran loop (128 step). » @ 1275,933
+bouton (pinceau) « Gambar » [sélectionné] @ 1130,992
+bouton (courbe) « Garis » @ 1280,992
+texte « Haluskan » @ 1420,992
+icône (loupe −) [désactivé] @ 1533,992
+icône (loupe +) @ 1633,992
+texte « ×1 » @ 1583,992
+texte « 100% » @ 1103,1049
+bouton (boussole) « Panduan  · Gaya, tempo, dan kunci nada 45 % » ⌃ [état « diciutkan »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Catat » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode masukan » @ 828,1170

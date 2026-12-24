@@ -1,0 +1,28 @@
+Écran 56 (1200x540)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 362,42
+bouton « Simple » @ 767,42
+icône ↶ @ 855,42
+icône ● @ 927,42
+bouton ■ « this part » @ 999,42
+bouton ■ « the song » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 122  Tempo » @ 83,114
+icône (flèches en boucle) « Intro looping bar 1/8 » [désactivé] @ 254,114
+bouton « ? » @ 1155,114
+onglet « My song » (lignes et note) [coupé, sélectionné] @ 60,156
+titre « THE SONG » [coupé] @ 260,154
+bouton « ? » [coupé] @ 337,154
+texte « Build your parts Chapter 10/15 · Step 1/6 · 2/2 · Easy » @ 516,216
+icône (liste) « Chapters » @ 1059,216
+icône ⌄ @ 1143,216
+image (coupe) @ 57,333
+texte « Well done, you did it! » @ 198,306
+texte « Part “Intro” made (a copy of “Nap time”): without Bass, Chords, Melody. In it: Studio kick, Clap, Hi-hat, Open hi-hat, Rim. » @ 625,348
+icône ← « Previous » @ 60,432
+bouton ■ «  Stop » @ 283,432
+bouton ▶ «  Listen to the example » @ 643,432
+bouton « Next step  » → @ 910,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

@@ -1,0 +1,17 @@
+Écran 22 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 5 (Clap) » @ 165,69
+image ✓ @ 0,0
+bouton (main) « Clap 1 Wybór Techno » [coupé] @ 600,99
+icône ☆ [coupé] @ 931,90
+bouton « Użyj » [coupé] @ 1026,90
+texte « Dotknij dźwięku, żeby go usłyszeć, „Użyj”, żeby stał się dźwiękiem pada 5 (Clap). » @ 475,139
+titre « NOWE DŹWIĘKI » @ 574,237
+texte « 83 » @ 1072,237
+texte « Nowe paczki: 30 · aktualizacje: 53 (335,9 MB). » @ 334,282
+bouton « Uzupełnij wszystko » @ 600,345
+titre « PACZKI DŹWIĘKÓW » @ 246,468
+bouton « ? » @ 368,468
+texte « Pobieraj tylko, jeśli chcesz; każdą paczkę możesz usunąć, żeby zwolnić miejsce. » @ 472,515

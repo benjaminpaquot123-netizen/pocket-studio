@@ -1,0 +1,17 @@
+welcome
+mode_step
+rhythm/tab_simple_Rythme
+tab_simple_Clavier
+dialogue:track_add_sheet
+synth/tab_simple_Clavier
+dialogue:track_menu_sound
+dialogue:sound_chooser
+simple_mix/tab_simple_Mix
+dialogue:track_name_field
+dialogue:track_color_0
+dialogue:synth_sounds_name_dialog
+session/tab_simple_Morceau
+dialogue:simple_track_sheet
+help_labels
+guide_panel/tab_simple_Morceau
+dialogue:« Keyboard »

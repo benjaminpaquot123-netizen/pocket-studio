@@ -1,0 +1,28 @@
+Écran 106 (616x1371)
+dessin @ 308,47
+texte « बंद करो » @ 520,141
+texte « पैड इफ़ेक्ट्स » @ 243,141
+bouton « पैड 12 · Cowbell » [coupé] @ 165,217
+bouton « पैड 13 · Cymbal » [coupé] @ 442,217
+bouton « पैड 14 · Shaker » @ 158,297
+bouton « पैड 15 · Conga » @ 422,297
+bouton « पैड 16 · Zap » @ 137,391
+texte « इफ़ेक्ट्स · पैड 11 (Rim) » @ 156,477
+texte « लगे इफ़ेक्ट्स: 1 / 8 » @ 131,536
+bouton « 1. इक्वलाइज़र » [sélectionné] @ 308,611
+icône ⏻ @ 256,705
+icône ⌃ [désactivé] @ 350,705
+icône ⌄ [désactivé] @ 444,705
+icône ✕ @ 538,705
+texte « यहाँ बजता है: » @ 92,807
+bouton « सब » [sélectionné] @ 217,807
+bouton « A · इंट्रो » @ 353,807
+bouton « B · बिल्ड-अप » [coupé] @ 511,807
+texte « लो » @ 266,1068
+texte « 0.0 dB » @ 543,1068
+curseur [état « 0.0 dB », à 50 %, poignée @ 308,1135] @ 308,1135
+texte « मिड » @ 266,1201
+texte « 0.0 dB » @ 543,1201
+curseur [état « 0.0 dB », à 50 %, poignée @ 308,1268] @ 308,1268
+texte « हाई » @ 266,1334
+texte « 0.0 dB » @ 543,1334

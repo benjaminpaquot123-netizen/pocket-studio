@@ -1,0 +1,40 @@
+Écran 100 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ■ « cette partie » @ 535,42
+bouton « 138  BPM » @ 73,114
+icône (flèches en boucle) « Break en boucle mes. 2/2 » [désactivé] @ 252,114
+bouton « ? » @ 543,114
+onglet « Ligne du temps » @ 116,186
+onglet « Parties » [sélectionné] @ 259,186
+texte « La ligne du temps met tes parties dans l'ordre, chacune avec sa durée en mesures. Ajoute-les dans l'ordre. » [coupé] @ 294,251
+texte « Ajouter : » @ 83,314
+icône (liste) « Chapitres » @ 444,390
+texte « Range tes parties Chapitre 7/12 · Étape 1/2 · 1/2 · Pro » @ 207,390
+icône ⌄ @ 531,390
+texte « Partie « Montée » créée (copie du Groove) : sans Kick, Charley ouvert, Cymbale. Dedans : Clap, Charley, Acid 303. » @ 294,498
+texte « À toi : dans « Structure », ajoute dans l'ordre Intro, Intro 2, Drop, Break, Montée, Drop 2 et Fin. » [coupé] @ 294,570
+texte « ▸ Pourquoi ? » @ 294,612
+icône « Lire la suite » ⌄ @ 294,660
+texte « Il n'y a pas de partie « Drop 2 » dans ton morceau : cette étape se fait dedans. » @ 294,735
+bouton ⊕ «   Créer la partie « Drop 2 » » @ 294,813
+bouton ▶ «  Écouter l'exemple » @ 154,897
+bouton (œil) «  Montre-moi » @ 433,897
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ■ « le morceau » @ 335,1062
+texte « 138 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

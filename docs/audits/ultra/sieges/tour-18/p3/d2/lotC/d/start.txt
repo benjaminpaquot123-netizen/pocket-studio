@@ -1,0 +1,8 @@
+lang=fr
+device=phone360
+font=100
+mode=pro
+gestes.max=120
+mission=synthe
+timeout.minutes=30
+niveau=4

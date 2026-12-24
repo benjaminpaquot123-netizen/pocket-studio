@@ -1,0 +1,32 @@
+Écran 95 (588x1278)
+dessin @ 294,36
+texte « ड्रम्स » @ 242,108
+texte « बंद करो » @ 503,108
+bouton « चुप » @ 66,189
+bouton « सोलो » @ 174,189
+texte « आवाज़ » @ 241,263
+texte « +0.0 dB » @ 511,263
+curseur [état « +0.0 dB », à 80 %, poignée @ 452,337] @ 294,337
+texte « पैन » @ 41,411
+bouton « ? » @ 80,411
+texte « सेंटर » @ 540,411
+curseur [état « सेंटर », à 50 %, poignée @ 294,485] @ 294,485
+bouton (barres de son) «  क्या बज रहा है » @ 156,572
+bouton (courbe) «  कर्व्स » @ 432,572
+bouton (étincelles) «  पैड इफ़ेक्ट्स » @ 294,659
+texte « इफ़ेक्ट्स » @ 69,730
+texte « लगे इफ़ेक्ट्स: 1 / 8 » @ 128,786
+bouton « 1. Saturation » [sélectionné] @ 294,849
+icône ⏻ @ 312,921
+icône ⌃ [désactivé] @ 384,921
+icône ⌄ [désactivé] @ 456,921
+icône ✕ @ 528,921
+texte « Drive » @ 262,983
+texte « 30% » @ 532,984
+curseur [état « 30% », à 30 %, poignée @ 188,1040] @ 294,1040
+texte « टोन » @ 267,1096
+texte « खुली » @ 537,1097
+curseur [état « खुली », à 100 %, poignée @ 558,1153] @ 294,1153
+texte « मिक्स » @ 253,1209
+texte « 100% » @ 523,1210
+curseur [coupé, état « 100% », à 100 %, poignée @ 558,1261] @ 294,1261

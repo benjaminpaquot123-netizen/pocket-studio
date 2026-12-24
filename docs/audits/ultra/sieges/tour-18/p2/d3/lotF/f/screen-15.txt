@@ -1,0 +1,10 @@
+Écran 15 (540x1170)
+icône ← «  Retour » @ 106,40
+texte « Remix » @ 269,40
+titre « SÉPARER UNE CHANSON » @ 270,170
+bouton « ? » @ 467,170
+texte « Choisis une chanson de l'appareil : l'appli la sépare en batterie, basse, voix et le reste. Compte quelques minutes ; tu peux éteindre l'écran. » @ 270,426
+texte « Il faut d'abord le modèle de séparation (174 Mo, une seule fois, Wi-Fi conseillé). » @ 270,738
+bouton « Choisir une chanson » @ 270,922
+texte « 7 minutes au maximum. Les 3 dernières chansons séparées sont gardées, et celles qu'un de tes morceaux utilise. » [coupé] @ 270,1006
+bouton « Télécharger le modèle (174 Mo) » @ 270,1090

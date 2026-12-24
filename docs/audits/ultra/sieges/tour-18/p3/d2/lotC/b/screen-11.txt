@@ -1,0 +1,67 @@
+Écran 11 (588x1278)
+icône (dossier ouvert) ✓ « Mi primer ritmo Guardado » @ 144,42
+texte « Pro » @ 316,42
+bouton « A » ▾ @ 391,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batería 16 pads » [sélectionné] @ 77,183
+onglet « Acid 303 Bucle ácido » @ 235,183
+onglet « Voz Micro » @ 384,183
+onglet « Remix Separar » @ 508,183
+image → @ 577,184
+texte « Parte: A » @ 61,243
+texte « Los pads suenan, las casillas guardan los golpes. Mantén pulsado: cambiar el sonido. » [coupé] @ 397,266
+bouton ● «  Grabar mis pads » @ 128,322
+icône (chronomètre) «  1 » @ 293,322
+bouton (horloge et flèche) «  Guardar lo que acabo de tocar » [désactivé] @ 459,322
+bouton « Todos los pads » @ 443,436
+titre « PASOS: KICK » @ 154,435
+bouton « ? » @ 244,435
+bouton « 1 » [état « golpe, fuerza 100 % »] @ 70,519
+bouton [état « vacío »] @ 133,519
+bouton [état « vacío »] @ 197,520
+bouton [état « vacío »] @ 261,520
+bouton « 2 » [état « golpe, fuerza 100 % »] @ 325,520
+bouton [état « vacío »] @ 389,520
+bouton [état « vacío »] @ 453,520
+bouton [état « vacío »] @ 517,520
+bouton « 3 » [état « golpe, fuerza 100 % »] @ 70,598
+bouton [état « vacío »] @ 133,598
+bouton [état « vacío »] @ 197,599
+bouton [état « vacío »] @ 261,599
+bouton « 4 » [état « golpe, fuerza 100 % »] @ 325,599
+bouton [état « vacío »] @ 389,599
+bouton [état « vacío »] @ 453,599
+bouton [état « vacío »] @ 517,599
+bouton « Golpes » [sélectionné] @ 103,684
+bouton « Redobles » @ 242,684
+bouton « Pan » @ 365,684
+bouton « Tono » @ 466,684
+bouton « Fuerza » [coupé] @ 534,684
+texte « Rellenar » @ 79,768
+texte « todo » @ 156,768
+texte « 1/2 » @ 231,768
+texte « 1/4 » @ 306,768
+texte « Desplazamiento » @ 125,840
+texte « ⇠ » @ 239,840
+texte « ⇢ » @ 314,840
+texte « Borrar » @ 397,840
+texte « Toca una casilla para añadir un golpe, desliza el dedo para pintar varios. Mantén pulsado un golpe: fuerza y redobles (×2 a ×8). » [coupé] @ 294,921
+bouton (boussole) « Guía  · Añade una melodía 23 % » ⌃ [état « plegado »] @ 294,990
+icône (dossier ouvert) « Canciones » @ 51,1062
+icône ↶ « Deshacer » @ 151,1062
+icône ↷ « Rehacer » [désactivé] @ 241,1062
+bouton ▶ « la canción » @ 334,1062
+texte « 100 Tempo » @ 433,1062
+icône (trois points reliés) « Compartir » @ 531,1062
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

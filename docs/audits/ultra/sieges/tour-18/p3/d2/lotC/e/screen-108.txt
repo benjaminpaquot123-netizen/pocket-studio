@@ -1,0 +1,27 @@
+Écran 108 (616x1371)
+dessin @ 308,36
+texte « 音色：音轨 2 » @ 132,108
+texte « 关闭 » @ 545,108
+texte « 点一个音色：它会替换整首歌里这条音轨的音色。 » @ 301,177
+icône ← @ 60,247
+texte « Lead » @ 344,247
+bouton (éclair) (dents de scie) « Lead 锯齿波 · 持续 » @ 308,343
+icône ☆ @ 544,343
+bouton (éclair) (créneaux) « 方波 Lead 方波 · 持续 » @ 308,452
+icône ☆ @ 544,453
+bouton (éclair) (dents de scie) « Acid Lead 锯齿波 · 持续 » @ 308,562
+icône ☆ @ 544,562
+bouton (éclair) (dents de scie) « Supersaw 锯齿波 · 7 个声部 · 持续 » @ 308,670
+icône ☆ @ 544,670
+bouton (éclair) (dents de scie) « Trance Lead 锯齿波 · 4 个声部 · 持续 » @ 308,778
+icône ☆ @ 544,778
+bouton (éclair) (dents de scie) « Hoover 锯齿波 · 7 个声部 · 持续 » @ 308,886
+icône ☆ @ 544,886
+bouton (dé) « 随机 » @ 163,982
+bouton ★ « 已在收藏中 » @ 453,982
+titre « 真实乐器 » @ 91,1050
+texte « 逐个音符录制。只需下载一次（建议用 Wi-Fi）；下载前，音轨先用合成器音色演奏。 » @ 308,1115
+bouton (touches de piano) « 三角钢琴 待下载：11 MB » @ 308,1213
+icône ▶ @ 544,1214
+bouton (touches de piano) « 音乐会钢琴 待下载：16 MB » @ 308,1323
+icône ▶ @ 544,1325

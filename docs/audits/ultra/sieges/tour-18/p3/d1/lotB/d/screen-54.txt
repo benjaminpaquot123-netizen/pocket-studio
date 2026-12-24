@@ -1,0 +1,30 @@
+Écran 54 (1035x1243)
+dessin @ 518,36
+texte « Acid 303 » @ 464,108
+texte « Cerrar » @ 911,108
+bouton « Mudo » @ 125,189
+bouton « Solo » @ 255,189
+texte « Volumen » @ 465,263
+texte « +0,0 dB » @ 921,263
+curseur [état « +0,0 dB », à 80 %, poignée @ 788,337] @ 518,337
+texte « Pan » @ 89,411
+bouton « ? » @ 138,411
+texte « Centro » @ 927,411
+curseur [état « Centro », à 50 %, poignée @ 518,485] @ 518,485
+bouton (barres de son) «  Lo que se mueve (5) » @ 287,572
+bouton (courbe) «  Curvas » @ 749,572
+texte « Efectos » @ 113,643
+texte « Efectos en uso: 0 de 8 » @ 214,699
+bouton + «   Añadir un efecto » @ 518,762
+texte « Ajustado también en este sonido: » @ 290,833
+texte « Reverb compartida » @ 482,877
+texte « 94 % » @ 938,878
+curseur [état « 94 % », à 94 %, poignée @ 915,937] @ 518,937
+texte « Color » @ 429,996
+texte « Oscuro 65 % » @ 885,997
+curseur [état « Oscuro 65 % », à 17 %, poignée @ 226,1056] @ 518,1056
+texte « Movimiento » @ 482,1115
+texte « 99 % » @ 938,1116
+curseur [état « 99 % », à 98 %, poignée @ 956,1175] @ 518,1175
+texte « Espacio » [coupé] @ 482,1228
+texte « 34 % » [coupé] @ 938,1230

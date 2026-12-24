@@ -1,0 +1,9 @@
+lang=hi
+device=phone
+font=130
+mode=pro
+main=gauche
+gestes.max=120
+mission=boucle-imposee
+timeout.minutes=30
+niveau=4

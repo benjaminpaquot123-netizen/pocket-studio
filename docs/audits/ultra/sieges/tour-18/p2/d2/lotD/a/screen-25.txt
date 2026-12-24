@@ -1,0 +1,43 @@
+Écran 25 (588x1278)
+dessin @ 294,36
+texte « Orgel » @ 248,108
+texte « Sluiten » @ 509,108
+curseur [coupé, état « 75% », à 75 %, poignée @ 426,159] @ 294,159
+bouton « ? » @ 260,216
+texte « Kant-en-klare sferen » @ 131,217
+bouton « Voor: Orgel » @ 106,286
+bouton ★ « Favorieten » [sélectionné] @ 288,286
+bouton « Sfeer » @ 440,286
+bouton « Kleur » [coupé] @ 532,286
+texte « Stijl: » @ 44,370
+bouton « Acid » @ 121,370
+bouton « Techno » @ 241,370
+bouton « DnB » @ 359,370
+bouton « Dubstep » @ 481,370
+bouton « House » [coupé] @ 561,370
+bouton « ★ Ver weg » @ 103,454
+bouton « Geen effect » @ 275,454
+texte « Tik op een sfeer om hem te proberen: je kunt altijd terug met Ongedaan maken. » @ 294,529
+texte « Houd je vinger op een sfeer om hem te horen; laat los en je geluid komt terug. » @ 294,595
+texte « XY-pad, op-neer: » @ 103,655
+bouton « ? » @ 213,655
+bouton « Ruimte » @ 84,725
+bouton « Vuil » @ 199,725
+bouton « Beweging » [sélectionné] @ 328,725
+texte « ↑ Golvend » @ 294,785
+texte « ← Donker » @ 131,1070
+texte « ↓ Statisch » @ 293,1070
+texte « Helder → » @ 456,1070
+texte « Schuif met je vinger om het geluid live te vervormen. Twee keer tikken: terug naar het begingeluid. » @ 294,1121
+curseur [état « Donker 39% », à 30 %, poignée @ 85,1199] @ 92,1199
+texte « Kleur » @ 92,1256
+texte « Donker 39% » [coupé] @ 92,1276
+curseur [état « 0 », à 0 %, poignée @ 209,1199] @ 227,1199
+texte « Vuil » @ 227,1256
+texte « 0 » [coupé] @ 227,1276
+curseur [état « 0 », à 0 %, poignée @ 344,1199] @ 362,1199
+texte « Beweging » @ 361,1256
+texte « 0 » [coupé] @ 362,1276
+curseur [état « 75% », à 75 %, poignée @ 506,1199] @ 497,1199
+texte « Ruimte » @ 496,1256
+texte « 75% » [coupé] @ 496,1276

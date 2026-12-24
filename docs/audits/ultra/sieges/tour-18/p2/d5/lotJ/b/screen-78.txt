@@ -1,0 +1,53 @@
+Écran 78 (616x1371)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 189,42
+bouton « 专业 » @ 411,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+bouton « 140  BPM » @ 83,123
+icône « 副歌 小节 15/120 » ▾ @ 252,123
+bouton (flèches en boucle) [état « 关 »] @ 490,123
+bouton « ? » @ 571,123
+image (courbe) @ 0,0
+curseur [état « +0.0 dB », à 80 %, poignée @ 84,209] @ 84,281
+texte « +0.0 » @ 84,424
+icône (étincelles) « 3 » @ 84,466
+curseur [état « +0.0 dB », à 80 %, poignée @ 204,209] @ 204,281
+texte « +0.0 » @ 204,424
+icône (étincelles) « 2 » @ 204,466
+curseur [état « -3.4 dB », à 65 %, poignée @ 324,244] @ 324,281
+texte « -3.4 » @ 324,424
+icône (étincelles) « 2 » @ 324,466
+curseur [état « -4.0 dB », à 63 %, poignée @ 444,248] @ 444,281
+texte « -4.0 » @ 444,424
+icône (étincelles) « 2 » @ 425,466
+image (courbe) @ 459,466
+texte « 1 » @ 478,466
+bouton « 显示它的声音 » › [coupé] @ 84,501
+bouton (boussole) « 向导  · 风格、速度和调 50 % » ⌄ [état « 已打开 »] @ 308,539
+texte « 第 0 章 · 框架 » @ 308,622
+texte « 风格、速度和调 » @ 171,679
+texte « 你的歌是 140 BPM：速度决定能量。锁定一个音阶，所有音符都会跟着它，不会有错音。 » @ 308,780
+texte « → » @ 61,881
+texte « 轮到你了：点“保持 140 BPM”。 » @ 299,880
+bouton « 保持 140 BPM » @ 308,956
+texte « 现有的已经很好听了：不用动它。 » @ 237,1016
+texte « ↓ 下面还有 » @ 153,1081
+texte « ↓ 选项 » @ 462,1081
+icône (dossier ouvert) « 歌曲 » @ 48,1151
+icône ↶ « 撤销 » @ 152,1151
+icône ↷ « 重做 » [désactivé] @ 249,1151
+bouton ■ « 歌曲 » @ 347,1151
+texte « 140 速度 » @ 451,1151
+icône (trois points reliés) « 分享 » @ 554,1151
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » @ 181,1251
+onglet (curseurs) « 混音 » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+bouton ✓ @ 308,42
+texte « 撤销 » @ 545,42
+texte « 已完成：帮我摆放。 » @ 283,42
+texte « ●  REC » @ 387,1341
+texte « ✎  记一笔 » @ 483,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 175,1341

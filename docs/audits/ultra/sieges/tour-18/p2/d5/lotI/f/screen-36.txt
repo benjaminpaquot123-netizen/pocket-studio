@@ -1,0 +1,62 @@
+Écran 36 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 174,42
+bouton « Simple » @ 394,42
+icône ● @ 484,42
+bouton ▶ « esta parte » @ 563,42
+bouton « 120  Tempo » @ 98,123
+bouton « ? » @ 571,123
+bouton « Bajo rodante » ⋮ @ 140,204
+icône ♪ « Sonido » @ 355,205
+bouton + «  Pista » [coupé] @ 518,205
+image → @ 605,205
+icône « Parte: A » ▾ @ 89,283
+bouton « ✏ Dibujar » [sélectionné] @ 133,375
+bouton « ⬚ Seleccionar » @ 352,375
+bouton « Ver todo » [coupé] @ 527,375
+texte « − » @ 162,456
+icône « 4 comp. » ▾ @ 282,456
+texte « + » @ 401,456
+texte « Bucle » @ 76,456
+texte «   Nota » @ 490,456
+bouton « 1/16 » [coupé] @ 555,456
+texte « 1 nota » @ 78,537
+texte « Todo » @ 169,537
+texte « Ninguna » @ 301,537
+texte « ▲ ½ tono » @ 463,537
+texte « ▼ ½ tono » [coupé] @ 562,537
+texte « Duplicar » @ 117,612
+texte « Copiar » @ 258,612
+texte « Pegar compás 2 » [désactivé] @ 449,612
+texte « comp. » @ 69,673
+bouton « 2 » @ 332,681
+bouton « 3 » [coupé] @ 573,681
+dessin « Mi4 » @ 69,729
+dessin « Re#4 » @ 69,759
+dessin « Re4 » @ 69,789
+dessin « Do#4 » @ 69,819
+texte « Do4 » @ 69,849
+dessin « Si3 » @ 69,879
+dessin « La#3 » @ 69,909
+dessin « La3 » @ 69,939
+dessin « Sol#3 » @ 69,969
+dessin « Sol3 » @ 69,999
+dessin « Fa#3 » @ 69,1029
+dessin « Fa3 » @ 69,1059
+dessin « Mi3 » @ 69,1089
+dessin « Re#3 » [coupé] @ 69,1111
+dessin « Cuadrícula de notas: 7 notas » [coupé] @ 335,916
+icône ↶ « Deshacer » @ 57,1155
+image ↷ @ 152,1143
+bouton ▶ « la canción » @ 249,1155
+texte « 120 Tempo » @ 352,1155
+icône ⋮ « Más » @ 446,1155
+icône (boussole) « Guía 14 % » [état « plegado »] @ 549,1155
+onglet (lignes et note) « Mi canción » @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 384,1341
+texte « ✎  Anotar » @ 482,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 174,1341

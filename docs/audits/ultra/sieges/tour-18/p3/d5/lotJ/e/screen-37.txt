@@ -1,0 +1,17 @@
+Écran 37 (1200x540)
+texte « Your first part: the Groove, your basic loop Chapter 8/15 · Step 1/2 · Easy » @ 516,75
+icône (liste) « Chapters » @ 1059,75
+icône ⌄ @ 1143,75
+texte « Your result is heard. Now listen to the example to finish the step. » @ 338,153
+texte « Already done! » @ 94,192
+texte « You already did this step. » @ 136,220
+texte « ▸ Why? » @ 600,258
+icône « Show less » ⌃ @ 600,306
+icône ← « Previous » @ 60,432
+bouton ▶ «  Listen to your result » @ 283,432
+bouton ■ «  Stop listening » @ 643,432
+bouton « Next step  » → @ 910,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

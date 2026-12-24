@@ -1,0 +1,53 @@
+Écran 50 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 190,42
+texte « Pro » @ 408,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+icône « B batt. 5/8 » ▾ @ 218,114
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 468,114
+bouton « ? » @ 571,114
+onglet « Linea del tempo » @ 129,186
+onglet « Parti » [sélectionné] @ 280,186
+icône ▶ [coupé] @ 78,243
+texte « A · Parte 1 4 batt. » [coupé] @ 206,243
+icône − [désactivé, coupé] @ 334,237
+texte « × 1 » @ 400,229
+icône + [coupé] @ 466,237
+icône ⋮ [coupé] @ 538,237
+icône ▶ @ 78,325
+texte « B · Parte 2 4 batt. » @ 206,325
+icône − [désactivé] @ 334,325
+icône + @ 466,325
+icône ⋮ @ 538,325
+texte « × 1 » @ 400,325
+texte « Aggiungi: » @ 88,394
+bouton « + A » @ 96,457
+bouton « + B » @ 212,457
+bouton « + Nuova parte (copia di B) » @ 211,538
+bouton « + Nuova parte vuota » @ 182,619
+texte « − / + : ripetizioni. Grigi: durata fissa (consigliata o Live) o 1 sola volta. » @ 308,694
+bouton (barres de son) «   Cosa suona nel brano » @ 308,769
+titre « IMPOSTAZIONI DEL BRANO » @ 308,835
+bouton « fermati » @ 200,901
+bouton « ricomincia » [sélectionné] @ 349,901
+texte « Alla fine: » @ 84,901
+texte « Durante la riproduzione: » @ 161,985
+bouton « segui il brano » [sélectionné] @ 387,985
+bouton « resta sulla mia parte » [coupé] @ 170,1040
+bouton (boussole) « Guida  · Concatena le tue parti 32 % » ⌃ [état « chiuso »] @ 308,1083
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » @ 152,1155
+icône ↷ « Ripristina » [désactivé] @ 249,1155
+bouton ▶ « il brano » @ 347,1155
+texte « 140 Tempo » @ 451,1155
+icône (trois points reliés) « Condividi » @ 554,1155
+onglet (ligne brisée et points) « Struttura » [sélectionné] @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

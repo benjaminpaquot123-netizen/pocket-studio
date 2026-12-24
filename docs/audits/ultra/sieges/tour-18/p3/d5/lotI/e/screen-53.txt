@@ -1,0 +1,19 @@
+Écran 53 (900x1509)
+texte « Stop » @ 715,18
+texte « Record » @ 699,60
+texte « My projects » @ 572,94
+texte « Tempo » @ 84,174
+texte « Play from a part » @ 268,171
+texte « Loop the part » @ 752,174
+texte « The Guide: where your song stands » @ 113,1147
+bouton « Hide the labels » @ 340,1199
+bouton « 🐞 Report a bug » @ 556,1199
+texte « Parts and tracks » @ 87,1304
+texte « Rhythm » @ 269,1304
+texte « Play, record » @ 451,1304
+texte « Volumes » @ 633,1304
+texte « File or video » @ 815,1304
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

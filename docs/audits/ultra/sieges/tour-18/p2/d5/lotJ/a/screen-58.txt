@@ -1,0 +1,49 @@
+Écran 58 (588x1278)
+icône (dossier ouvert) ✓ « Proyekku 1 Tersimpan » @ 146,42
+texte « Pro » @ 319,42
+bouton « A » ▾ @ 394,42
+icône ● @ 469,42
+bouton ▶ « bagian ini » @ 542,42
+bouton « 138  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Drum 16 pad » [sélectionné] @ 71,183
+onglet « Acid 303 Loop acid » @ 213,183
+onglet « Vokal Mikrofon » @ 368,183
+onglet « Remix Pisahkan » [coupé] @ 507,183
+image → @ 577,184
+image ▾ @ 0,0
+bouton « Semua pad » [coupé] @ 464,234
+texte « Simbal » @ 93,306
+bouton « 1 1 » [coupé, état « kosong »] @ 70,385
+bouton « 2 » [coupé, état « kosong »] @ 133,385
+bouton « 3 » [coupé, état « kosong »] @ 197,385
+bouton « 4 » [coupé, état « kosong »] @ 261,385
+bouton « 2 5 » [coupé, état « pukulan, kekuatan 100 % »] @ 325,385
+bouton « 6 » [coupé, état « kosong »] @ 389,385
+bouton « 7 » [coupé, état « kosong »] @ 453,385
+bouton « 8 » [coupé, état « kosong »] @ 517,385
+icône (liste) « Bab » @ 459,465
+texte « Drum Bab 2/12 · Selesai · Pro » @ 222,465
+icône ⌄ @ 531,465
+image (rond coché) @ 36,543
+texte « Dengarkan seluruh drum-mu beberapa detik, lalu drum contohnya. » @ 313,564
+texte « ▸ Kenapa? » @ 294,624
+bouton ▶ «   Dengar hasilmu » @ 294,813
+bouton ▶ «  Dengar contohnya » @ 294,897
+icône ← «  Sebelumnya » @ 119,978
+icône « Berikutnya  » → @ 477,978
+icône (dossier ouvert) « Lagu » @ 48,1062
+icône ↶ « Urungkan » @ 147,1062
+icône ↷ « Ulangi » [désactivé] @ 241,1062
+bouton ▶ « lagu » @ 334,1062
+texte « 138 Tempo » @ 432,1062
+icône (trois points reliés) « Bagikan » @ 531,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Suara » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Lainnya » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Catat » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode masukan » @ 162,1248

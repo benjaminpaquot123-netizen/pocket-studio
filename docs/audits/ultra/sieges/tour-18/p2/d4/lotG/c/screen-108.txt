@@ -1,0 +1,43 @@
+Écran 108 (616x1371)
+texte « Co gra » @ 109,60
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (curseurs) @ 0,0
+texte « Wszystko, co działa na dźwięk: efekty, wysyłki, ruchome krzywe. „Edytuj” prowadzi tam, gdzie się to ustawia. » @ 308,148
+texte « Kto gra gdzie » @ 118,219
+texte « 1. A · Intro : Perkusja, Pad, Lead » @ 208,264
+texte « 2. C · Refren : Perkusja, Bas, Pad, Lead, Dublowanie, Głos refren » @ 308,324
+texte « 3. C · Refren : Perkusja, Bas, Pad, Lead, Dublowanie, Głos refren » @ 308,399
+texte « 4. C · Refren : Perkusja, Bas, Pad, Lead, Dublowanie, Głos refren » @ 308,474
+texte « 5. B · Zwrotka : Perkusja, Bas, Pad, Lead » @ 251,534
+texte « 6. E · Zwrotka 2 : Perkusja, Bas, Pad, Lead » @ 261,579
+texte « 7. F · Zwrotka 3 : Perkusja, Bas, Pad, Lead » @ 259,624
+texte « 8. C · Refren : Perkusja, Bas, Lead, Głos refren » @ 280,669
+texte « 9. C · Refren : Perkusja, Bas, Lead, Głos refren » @ 280,714
+texte « 10. C · Refren : Perkusja, Bas, Lead, Głos refren » @ 285,759
+texte « 11. B · Zwrotka : Perkusja, Bas, Pad, Lead » @ 255,804
+texte « 12. E · Zwrotka 2 : Perkusja, Bas, Pad, Lead » @ 266,849
+texte « 13. F · Zwrotka 3 : Perkusja, Bas, Pad, Lead » @ 265,894
+texte « 14. G · Refren 2 : Perkusja, Bas, Pad, Lead, Dublowanie, Audio 2 » @ 308,954
+texte « 15. G · Refren 2 : Perkusja, Bas, Pad, Lead, Dublowanie, Audio 2 » @ 308,1029
+texte « 16. G · Refren 2 : Perkusja, Bas, Pad, Lead, Dublowanie, Audio 2 » @ 308,1104
+texte « 17. H · Koniec : Perkusja, Pad, Lead » @ 224,1164
+bouton « Cały utwór » [coupé] @ 131,1216
+bouton « A · Intro » [coupé] @ 284,1216
+bouton « B · Zwrotka » [coupé] @ 441,1216
+texte « Zamknij » @ 505,1299

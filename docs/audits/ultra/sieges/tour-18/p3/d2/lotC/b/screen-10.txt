@@ -1,0 +1,274 @@
+Écran 10 (588x1278)
+icône (dossier ouvert) ✓ « Mi primer ritmo Guardado » @ 144,42
+texte « Pro » @ 316,42
+bouton « A » ▾ @ 391,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batería 16 pads » [sélectionné] @ 77,183
+onglet « Acid 303 Bucle ácido » @ 235,183
+onglet « Voz Micro » @ 384,183
+onglet « Remix Separar » @ 508,183
+image → @ 577,184
+texte « Parte: A » @ 61,243
+texte « Los pads suenan, las casillas guardan los golpes. Mantén pulsado: cambiar el sonido. » [coupé] @ 397,266
+bouton ● «  Grabar mis pads » @ 128,322
+icône (chronomètre) «  1 » @ 293,322
+bouton (horloge et flèche) «  Guardar lo que acabo de tocar » [désactivé] @ 459,322
+titre « PASOS: TODOS LOS PADS » @ 185,436
+bouton « ? » @ 306,436
+bouton « Todos los pads » [sélectionné] @ 443,436
+bouton [sélectionné, état « golpe, fuerza 100 % »] @ 163,500
+bouton [état « vacío »] @ 187,500
+bouton [état « vacío »] @ 211,500
+bouton [état « vacío »] @ 235,500
+bouton [sélectionné, état « golpe, fuerza 100 % »] @ 260,500
+bouton [état « vacío »] @ 285,500
+bouton [état « vacío »] @ 310,500
+bouton [état « vacío »] @ 335,500
+bouton [sélectionné, état « golpe, fuerza 100 % »] @ 360,500
+bouton [état « vacío »] @ 385,500
+bouton [état « vacío »] @ 410,500
+bouton [état « vacío »] @ 435,500
+bouton [sélectionné, état « golpe, fuerza 100 % »] @ 460,500
+bouton [état « vacío »] @ 485,500
+bouton [état « vacío »] @ 510,500
+bouton [état « vacío »] @ 535,500
+texte « Kick » @ 96,501
+bouton [état « vacío »] @ 163,536
+bouton [état « vacío »] @ 187,536
+bouton [état « vacío »] @ 211,536
+bouton [état « vacío »] @ 235,536
+bouton [état « vacío »] @ 260,536
+bouton [état « vacío »] @ 285,536
+bouton [état « vacío »] @ 310,536
+bouton [état « vacío »] @ 335,536
+bouton [état « vacío »] @ 360,536
+bouton [état « vacío »] @ 385,536
+bouton [état « vacío »] @ 410,536
+bouton [état « vacío »] @ 435,536
+bouton [état « vacío »] @ 460,536
+bouton [état « vacío »] @ 485,536
+bouton [état « vacío »] @ 510,536
+bouton [état « vacío »] @ 535,536
+texte « Kick 2 » @ 96,537
+bouton [état « vacío »] @ 163,572
+bouton [état « vacío »] @ 187,572
+bouton [état « vacío »] @ 211,572
+bouton [état « vacío »] @ 235,572
+bouton [sélectionné, état « golpe, fuerza 100 % »] @ 260,572
+bouton [état « vacío »] @ 285,572
+bouton [état « vacío »] @ 310,572
+bouton [état « vacío »] @ 335,572
+bouton [état « vacío »] @ 360,572
+bouton [état « vacío »] @ 385,572
+bouton [état « vacío »] @ 410,572
+bouton [état « vacío »] @ 435,572
+bouton [sélectionné, état « golpe, fuerza 100 % »] @ 460,572
+bouton [état « vacío »] @ 485,572
+bouton [état « vacío »] @ 510,572
+bouton [état « vacío »] @ 535,572
+texte « Caja » @ 96,573
+bouton [état « vacío »] @ 163,608
+bouton [état « vacío »] @ 187,608
+bouton [état « vacío »] @ 211,608
+bouton [état « vacío »] @ 235,608
+bouton [état « vacío »] @ 260,608
+bouton [état « vacío »] @ 285,608
+bouton [état « vacío »] @ 310,608
+bouton [état « vacío »] @ 335,608
+bouton [état « vacío »] @ 360,608
+bouton [état « vacío »] @ 385,608
+bouton [état « vacío »] @ 410,608
+bouton [état « vacío »] @ 435,608
+bouton [état « vacío »] @ 460,608
+bouton [état « vacío »] @ 485,608
+bouton [état « vacío »] @ 510,608
+bouton [état « vacío »] @ 535,608
+texte « Caja 2 » @ 96,609
+bouton [état « vacío »] @ 163,644
+bouton [état « vacío »] @ 187,644
+bouton [état « vacío »] @ 211,644
+bouton [état « vacío »] @ 235,644
+bouton [état « vacío »] @ 260,644
+bouton [état « vacío »] @ 285,644
+bouton [état « vacío »] @ 310,644
+bouton [état « vacío »] @ 335,644
+bouton [état « vacío »] @ 360,644
+bouton [état « vacío »] @ 385,644
+bouton [état « vacío »] @ 410,644
+bouton [état « vacío »] @ 435,644
+bouton [état « vacío »] @ 460,644
+bouton [état « vacío »] @ 485,644
+bouton [état « vacío »] @ 510,644
+bouton [état « vacío »] @ 535,644
+texte « Clap » @ 96,645
+bouton [sélectionné, état « golpe, fuerza 100 % »] @ 163,680
+bouton [état « vacío »] @ 187,680
+bouton [sélectionné, état « golpe, fuerza 100 % »] @ 211,680
+bouton [état « vacío »] @ 235,680
+bouton [sélectionné, état « golpe, fuerza 100 % »] @ 260,680
+bouton [état « vacío »] @ 285,680
+bouton [sélectionné, état « golpe, fuerza 100 % »] @ 310,680
+bouton [état « vacío »] @ 335,680
+bouton [sélectionné, état « golpe, fuerza 100 % »] @ 360,680
+bouton [état « vacío »] @ 385,680
+bouton [sélectionné, état « golpe, fuerza 100 % »] @ 410,680
+bouton [état « vacío »] @ 435,680
+bouton [sélectionné, état « golpe, fuerza 100 % »] @ 460,680
+bouton [état « vacío »] @ 485,680
+bouton [sélectionné, état « golpe, fuerza 100 % »] @ 510,680
+bouton [état « vacío »] @ 535,680
+texte « Hi-hat » @ 96,681
+bouton [état « vacío »] @ 163,716
+bouton [état « vacío »] @ 187,716
+bouton [état « vacío »] @ 211,716
+bouton [état « vacío »] @ 235,716
+bouton [état « vacío »] @ 260,716
+bouton [état « vacío »] @ 285,716
+bouton [état « vacío »] @ 310,716
+bouton [état « vacío »] @ 335,716
+bouton [état « vacío »] @ 360,716
+bouton [état « vacío »] @ 385,716
+bouton [état « vacío »] @ 410,716
+bouton [état « vacío »] @ 435,716
+bouton [état « vacío »] @ 460,716
+bouton [état « vacío »] @ 485,716
+bouton [sélectionné, état « golpe, fuerza 100 % »] @ 510,716
+bouton [état « vacío »] @ 535,716
+texte « Hi-hat abierto » @ 96,717
+bouton [état « vacío »] @ 163,752
+bouton [état « vacío »] @ 187,752
+bouton [état « vacío »] @ 211,752
+bouton [état « vacío »] @ 235,752
+bouton [état « vacío »] @ 260,752
+bouton [état « vacío »] @ 285,752
+bouton [état « vacío »] @ 310,752
+bouton [état « vacío »] @ 335,752
+bouton [état « vacío »] @ 360,752
+bouton [état « vacío »] @ 385,752
+bouton [état « vacío »] @ 410,752
+bouton [état « vacío »] @ 435,752
+bouton [état « vacío »] @ 460,752
+bouton [état « vacío »] @ 485,752
+bouton [état « vacío »] @ 510,752
+bouton [état « vacío »] @ 535,752
+texte « Tom grave » @ 96,753
+bouton [état « vacío »] @ 163,788
+bouton [état « vacío »] @ 187,788
+bouton [état « vacío »] @ 211,788
+bouton [état « vacío »] @ 235,788
+bouton [état « vacío »] @ 260,788
+bouton [état « vacío »] @ 285,788
+bouton [état « vacío »] @ 310,788
+bouton [état « vacío »] @ 335,788
+bouton [état « vacío »] @ 360,788
+bouton [état « vacío »] @ 385,788
+bouton [état « vacío »] @ 410,788
+bouton [état « vacío »] @ 435,788
+bouton [état « vacío »] @ 460,788
+bouton [état « vacío »] @ 485,788
+bouton [état « vacío »] @ 510,788
+bouton [état « vacío »] @ 535,788
+texte « Tom medio » @ 96,789
+bouton [état « vacío »] @ 163,824
+bouton [état « vacío »] @ 187,824
+bouton [état « vacío »] @ 211,824
+bouton [état « vacío »] @ 235,824
+bouton [état « vacío »] @ 260,824
+bouton [état « vacío »] @ 285,824
+bouton [état « vacío »] @ 310,824
+bouton [état « vacío »] @ 335,824
+bouton [état « vacío »] @ 360,824
+bouton [état « vacío »] @ 385,824
+bouton [état « vacío »] @ 410,824
+bouton [état « vacío »] @ 435,824
+bouton [état « vacío »] @ 460,824
+bouton [état « vacío »] @ 485,824
+bouton [état « vacío »] @ 510,824
+bouton [état « vacío »] @ 535,824
+texte « Tom agudo » @ 96,825
+bouton [état « vacío »] @ 163,860
+bouton [état « vacío »] @ 187,860
+bouton [état « vacío »] @ 211,860
+bouton [état « vacío »] @ 235,860
+bouton [état « vacío »] @ 260,860
+bouton [état « vacío »] @ 285,860
+bouton [état « vacío »] @ 310,860
+bouton [état « vacío »] @ 335,860
+bouton [état « vacío »] @ 360,860
+bouton [état « vacío »] @ 385,860
+bouton [état « vacío »] @ 410,860
+bouton [état « vacío »] @ 435,860
+bouton [état « vacío »] @ 460,860
+bouton [état « vacío »] @ 485,860
+bouton [état « vacío »] @ 510,860
+bouton [état « vacío »] @ 535,860
+texte « Rim » @ 96,861
+bouton [état « vacío »] @ 163,896
+bouton [état « vacío »] @ 187,896
+bouton [état « vacío »] @ 211,896
+bouton [état « vacío »] @ 235,896
+bouton [état « vacío »] @ 260,896
+bouton [état « vacío »] @ 285,896
+bouton [état « vacío »] @ 310,896
+bouton [état « vacío »] @ 335,896
+bouton [état « vacío »] @ 360,896
+bouton [état « vacío »] @ 385,896
+bouton [état « vacío »] @ 410,896
+bouton [état « vacío »] @ 435,896
+bouton [état « vacío »] @ 460,896
+bouton [état « vacío »] @ 485,896
+bouton [état « vacío »] @ 510,896
+bouton [état « vacío »] @ 535,896
+texte « Cowbell » @ 96,897
+bouton [état « vacío »] @ 163,932
+bouton [état « vacío »] @ 187,932
+bouton [état « vacío »] @ 211,932
+bouton [état « vacío »] @ 235,932
+bouton [état « vacío »] @ 260,932
+bouton [état « vacío »] @ 285,932
+bouton [état « vacío »] @ 310,932
+bouton [état « vacío »] @ 335,932
+bouton [état « vacío »] @ 360,932
+bouton [état « vacío »] @ 385,932
+bouton [état « vacío »] @ 410,932
+bouton [état « vacío »] @ 435,932
+bouton [état « vacío »] @ 460,932
+bouton [état « vacío »] @ 485,932
+bouton [état « vacío »] @ 510,932
+bouton [état « vacío »] @ 535,932
+texte « Platillo » @ 96,933
+bouton [coupé, état « vacío »] @ 163,953
+bouton [coupé, état « vacío »] @ 187,953
+bouton [coupé, état « vacío »] @ 211,953
+bouton [coupé, état « vacío »] @ 235,953
+bouton [coupé, état « vacío »] @ 260,953
+bouton [coupé, état « vacío »] @ 285,953
+bouton [coupé, état « vacío »] @ 310,953
+bouton [coupé, état « vacío »] @ 335,953
+bouton [coupé, état « vacío »] @ 360,953
+bouton [coupé, état « vacío »] @ 385,953
+bouton [coupé, état « vacío »] @ 410,953
+bouton [coupé, état « vacío »] @ 435,953
+bouton [coupé, état « vacío »] @ 460,953
+bouton [coupé, état « vacío »] @ 485,953
+bouton [coupé, état « vacío »] @ 510,953
+bouton [coupé, état « vacío »] @ 535,953
+bouton (boussole) « Guía  · Añade una melodía 23 % » ⌃ [état « plegado »] @ 294,990
+icône (dossier ouvert) « Canciones » @ 51,1062
+icône ↶ « Deshacer » @ 151,1062
+icône ↷ « Rehacer » [désactivé] @ 241,1062
+bouton ▶ « la canción » @ 334,1062
+texte « 100 Tempo » @ 433,1062
+icône (trois points reliés) « Compartir » @ 531,1062
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

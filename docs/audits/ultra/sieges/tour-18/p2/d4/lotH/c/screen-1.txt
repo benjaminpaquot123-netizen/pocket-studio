@@ -1,0 +1,17 @@
+Écran 1 (900x1509)
+bouton « 🇹🇷   Türkçe » ⌄ @ 778,78
+texte « BenStudio » @ 242,168
+texte « Müziğini telefonunda ya da tabletinde yap. » @ 348,213
+texte « Hoş geldin! Müziğini cihazında yap. Nereden başlayalım? » @ 450,270
+bouton (étincelles) « Bana bir parça yap Uygulama besteler, sen dinler ve değiştirirsin. » @ 450,390
+bouton (chapeau de diplômé) « Öğreniyorum Bütün parçayı adım adım kendin yaparsın: ben anlatırım ve kontrol ederim. » @ 450,570
+bouton (casque) « Bir demo dinle Hazır bir şarkı, neler yapabileceğini keşfetmek için. » @ 450,735
+bouton + « Sıfırdan başla Henüz nota yok: bir davul ve bir synth seninkileri bekliyor. » @ 450,885
+bouton (tête qui parle) « Bir şarkıdan vokali çıkar Cihazından bir şarkı seç: uygulama onu davul, bas, vokal ve geri kalan olarak ayırır. » @ 450,1050
+bouton (grille de pads) « Pad Live YENİ Çalmaya hazır padler, senin seslerin, canlı efektler. Hemen ses verir. » → @ 450,1222
+bouton (micro) « Sesimi ya da gitarımı kaydet Mikrofon müziğinin üstüne, tam ritminde kaydeder. Önce şarkıyı kurmadan, koca bir kıtayı tek seferde. » [coupé] @ 450,1335
+bouton « ↓ 2 tane daha » @ 780,1395
+texte « ●  REC » @ 672,1479
+texte « ✎  Not al » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Geri bildirim modu » @ 318,1479

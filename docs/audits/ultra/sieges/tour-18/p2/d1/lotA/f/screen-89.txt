@@ -1,0 +1,46 @@
+Écran 89 (540x1170)
+icône (dossier ouvert) ✓ « Jungle Salvato » @ 136,42
+bouton « Semplice » @ 315,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 165  Tempo » @ 83,114
+icône (flèches en boucle) « Drop 2 in loop battuta 5/8 » ▾ @ 283,114
+bouton « ? » @ 495,114
+texte « Tocca a te: alza ciò che deve sentirsi, abbassa ciò che disturba. Tocca ▶ per ascoltare una traccia da sola. » [coupé] @ 273,157
+texte « Acid 303 » @ 71,234
+curseur [état « Normale », à 80 %, poignée @ 71,328] @ 71,411
+texte « Normale » @ 71,568
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 45,626
+bouton ■ [sélectionné] @ 96,618
+texte « Basso » @ 194,234
+curseur [état « Normale », à 80 %, poignée @ 194,328] @ 194,411
+texte « Normale » @ 194,568
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 168,626
+bouton ▶ @ 219,618
+texte « Pad » @ 317,234
+curseur [état « −2 », à 71 %, poignée @ 317,352] @ 317,411
+texte « −2 » @ 317,568
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 291,626
+bouton ▶ @ 342,618
+texte « Riser » @ 440,234
+curseur [coupé, état « Normale », à 80 %, poignée @ 433,328] @ 433,411
+texte « Normale » @ 438,568
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 414,626
+bouton ▶ [coupé] @ 458,618
+bouton › @ 498,477
+texte « Nessun consiglio per ora: fidati delle orecchie. » @ 263,804
+bouton (boussole) « Guida  · Arrangia le parti 33 % » ⌃ [état « chiuso »] @ 270,882
+icône ↶ « Annulla » @ 64,954
+icône ↷ « Ripristina » @ 164,954
+bouton ■ « il brano » @ 264,954
+texte « 165 Tempo » @ 370,954
+icône ⋮ « Altro » @ 476,954
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » [sélectionné] @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « … » @ 312,1140
+texte « ✎  Annota » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 138,1140

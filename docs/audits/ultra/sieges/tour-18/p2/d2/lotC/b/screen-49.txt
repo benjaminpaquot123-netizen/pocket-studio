@@ -1,0 +1,48 @@
+Écran 49 (616x1371)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Acid 303 Boucle acide » [sélectionné] @ 246,183
+onglet « Voix Micro » @ 401,183
+onglet « Remix Séparer » @ 530,183
+image → @ 605,184
+texte « Partie : A » @ 67,243
+curseur [coupé, état « 40 », à 40 %, poignée @ 257,269] @ 308,269
+texte « Accent » @ 294,317
+texte « 71 » @ 560,317
+curseur [état « 71 », à 71 %, poignée @ 418,380] @ 308,380
+texte « Accordage » @ 294,443
+texte « 50 » @ 560,443
+curseur [état « 50 », à 50 %, poignée @ 308,506] @ 308,506
+texte « Onde (scie → carré) » @ 294,569
+texte « 60 » @ 560,569
+curseur [état « 60 », à 59 %, poignée @ 358,632] @ 308,632
+texte « Saturation » @ 294,695
+texte « 60 » @ 560,695
+curseur [état « 60 », à 59 %, poignée @ 358,758] @ 308,758
+texte « Volume » @ 294,821
+texte « 55 » @ 560,821
+curseur [état « 55 », à 55 %, poignée @ 334,884] @ 308,884
+texte « Bouge tout seul (courbe) : Coupure. Garde le doigt dessus pour le reprendre. » @ 308,959
+bouton (boussole) « Guide  · Ajoute une mélodie 23 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 120 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

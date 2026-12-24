@@ -1,0 +1,12 @@
+Écran 76 (588x1278)
+dessin @ 294,389
+texte « Fechar » @ 487,483
+texte « Reese moderno » @ 224,483
+texte « Volume » @ 246,573
+texte « Normal » @ 509,573
+curseur [état « Normal », à 80 %, poignée @ 451,664] @ 294,664
+bouton ▶ « Ouvir sozinha » @ 180,783
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 392,783
+icône (barres de son) «   Trocar o som » @ 294,902
+icône (crayon) «   Renomear » @ 294,1016
+icône (poubelle) «   Excluir a faixa (dá para desfazer) » @ 294,1176

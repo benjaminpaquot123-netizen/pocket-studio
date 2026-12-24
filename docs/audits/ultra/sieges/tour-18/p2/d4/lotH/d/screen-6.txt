@@ -1,0 +1,70 @@
+Écran 6 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 326,42
+bouton « Simple » @ 695,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 855,114
+icône « Part: A » ▾ @ 70,180
+bouton « Kick » @ 123,294
+bouton « Kick 2 » @ 341,294
+bouton « Snare » @ 559,294
+bouton « Snare 2 » @ 777,294
+bouton « Clap » @ 123,420
+bouton « Hi-hat » @ 341,420
+bouton « Open hi-hat » @ 559,420
+bouton « Low tom » @ 777,420
+bouton « Mid tom » @ 123,546
+bouton « High tom » @ 341,546
+bouton « Rim » @ 559,546
+bouton « Cowbell » @ 777,546
+bouton « Cymbal » @ 123,672
+bouton « Shaker » @ 341,672
+bouton « Conga » @ 559,672
+bouton « Zap » @ 777,672
+bouton « Kit: Classic » ▾ @ 114,780
+bouton ● «  Record my pads » @ 360,780
+icône (chronomètre) «  1 » @ 552,780
+bouton (horloge et flèche) «  Keep what I just played » [désactivé] @ 745,780
+titre « STEPS: KICK » @ 153,893
+bouton « ? » @ 242,893
+bouton « All pads » @ 791,894
+bouton « 1 » [état « empty »] @ 90,979
+bouton [état « empty »] @ 192,979
+bouton [état « empty »] @ 294,979
+bouton [état « empty »] @ 397,979
+bouton « 2 » [état « empty »] @ 500,979
+bouton [état « empty »] @ 603,979
+bouton [état « empty »] @ 706,979
+bouton [état « empty »] @ 809,979
+bouton « 3 » [état « empty »] @ 90,1060
+bouton [état « empty »] @ 192,1060
+bouton [état « empty »] @ 294,1060
+bouton [état « empty »] @ 397,1060
+bouton « 4 » [état « empty »] @ 500,1060
+bouton [état « empty »] @ 603,1060
+bouton [état « empty »] @ 706,1060
+bouton [état « empty »] @ 809,1060
+texte « Fill » @ 56,1146
+texte « all » @ 109,1146
+texte « 1/2 » @ 184,1146
+texte « 1/4 » @ 259,1146
+texte « Shift » @ 328,1146
+texte « ⇠ » [désactivé] @ 388,1146
+texte « ⇢ » [désactivé] @ 463,1146
+texte « Clear » [désactivé] @ 541,1146
+bouton (boussole) « Guide  · Lay down a beat 5 % » ⌃ [état « folded »] @ 450,1221
+icône ↶ « Undo » [désactivé] @ 124,1293
+image ↷ @ 284,1283
+bouton ▶ « the song » @ 444,1293
+texte « 120 Tempo » @ 610,1293
+icône ⋮ « More » @ 776,1293
+onglet (lignes et note) « My song » @ 85,1389
+onglet (quatre carrés) « Rhythm » [sélectionné] @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Share » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

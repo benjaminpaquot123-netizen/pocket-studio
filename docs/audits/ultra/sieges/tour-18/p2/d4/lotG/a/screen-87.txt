@@ -1,0 +1,25 @@
+Écran 87 (1200x540)
+texte « Graj tę część » @ 860,32
+texte « Tempo » @ 184,77
+texte « Graj od części » @ 353,114
+texte « Moje projekty » @ 448,104
+texte « Edytowana część » @ 565,104
+texte « Cofnij » @ 703,102
+texte « Nagraj » @ 845,96
+texte « Graj utwór » @ 950,102
+texte « Zapętl część » @ 916,141
+texte « Twoje ścieżki » @ 195,225
+texte « Kolejność części » @ 386,222
+texte « Udostępnij mój utwór » @ 1134,236
+texte « Twoje ścieżki » @ 660,237
+texte « Głośności » @ 182,267
+texte « Zmień zestaw » @ 460,285
+texte « Graj na żywo » @ 190,305
+texte « Przewodnik: na jakim etapie jest twój utwór » @ 603,356
+texte « Projekty, pomoc » @ 212,387
+bouton « Ukryj podpisy » @ 106,438
+bouton « 🐞 Zgłoś błąd » @ 304,438
+texte « ●  REC » @ 972,510
+texte « ✎  Zanotuj » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Tryb uwag » @ 468,510

@@ -1,0 +1,12 @@
+Écran 72 (588x1278)
+icône (maison) «  Accueil » @ 131,58
+texte « Mes projets » @ 407,58
+bouton (étincelles) «   Fais-moi un morceau » @ 294,188
+bouton + «   Nouveau morceau : style, démo ou vide » @ 294,346
+bouton (boîte, flèche vers le haut) « Importer un morceau (.zip) » › @ 294,494
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 263,689
+bouton « ? » @ 539,689
+texte « Le premier rythme de l'appli, jamais touché, est dans la corbeille (30 jours). » @ 294,897
+bouton « UK Garage OUVERT à l'instant · 132 BPM · 116 mes. · 3:31 » [coupé] @ 294,1125
+icône ⋮ @ 534,1157
+icône (trois points reliés) « Partager mon morceau » [coupé] @ 268,1216

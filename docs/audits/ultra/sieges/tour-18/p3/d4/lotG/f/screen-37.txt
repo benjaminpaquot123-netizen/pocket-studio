@@ -1,0 +1,20 @@
+Écran 37 (540x1170)
+dessin @ 270,36
+texte « Redondea los picos que sobresalen del nivel del sonido: más denso, sin bombear. Perfecto en un bajo, antes del OTT. » [coupé] @ 288,133
+texte « OTT multibanda » @ 177,253
+texte « 4. » @ 66,253
+texte « Profundidad 75 % » @ 381,253
+texte « Comprime en tres bandas: denso, grande, presente. » @ 288,338
+texte « 5. » @ 66,409
+texte « Filtro » @ 214,409
+texte « Corte 78 Hz » @ 418,409
+texte « Un pasa altos a 78 Hz: quita los graves por debajo. » @ 288,471
+texte « EQ paramétrico » @ 173,565
+texte « 6. » @ 66,565
+texte « Frecuencia 120 Hz » @ 377,565
+texte « Un ecualizador: +3,0 dB en 120 Hz. » @ 288,650
+texte « Envíos: reverb 0 %, eco 0 % » @ 238,718
+bouton « Ajustar los efectos » @ 212,787
+titre « CUÁNTAS VECES » @ 182,907
+texte « Una sola cadena para toda la canción. » @ 270,978
+texte « • Volumen : baja (Subida, Caída, Break, Intro) » @ 270,1072

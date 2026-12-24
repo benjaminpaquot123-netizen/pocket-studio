@@ -1,0 +1,22 @@
+Écran 47 (900x1509)
+texte « Geri dön » @ 115,42
+texte « Bölümü çal » @ 306,42
+texte « Kaydını kaydet » @ 725,42
+texte « Tempo » @ 478,102
+texte « Bir bölümden çal » @ 239,114
+texte « Kaydın nereye gidiyor » @ 450,258
+texte « Ne zaman başlıyor » @ 151,342
+texte « Sesi kapat » @ 212,468
+texte « Bu kanalı durdur » @ 212,1106
+bouton « Etiketleri gizle » @ 353,1226
+bouton « 🐞 Hata bildir » @ 553,1226
+texte « Her şeyi durdur » @ 83,1227
+texte « Bölümler ve kanallar » @ 106,1304
+texte « Ritim » @ 268,1304
+texte « Çal, kaydet » @ 451,1304
+texte « Seviyeler » @ 633,1304
+texte « Dosya ya da video » @ 804,1304
+texte « ●  REC » @ 672,1479
+texte « ✎  Not al » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Geri bildirim modu » @ 318,1479

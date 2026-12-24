@@ -1,0 +1,17 @@
+Écran 39 (540x1170)
+dessin @ 270,36
+texte « 6. » [coupé] @ 66,74
+texte « EQ paramétrico » [coupé] @ 173,86
+texte « Frecuencia 120 Hz » [coupé] @ 377,72
+texte « Un ecualizador: +3,0 dB en 120 Hz. » @ 288,140
+texte « Envíos: reverb 0 %, eco 0 % » @ 238,208
+bouton « Ajustar los efectos » @ 212,277
+titre « CUÁNTAS VECES » @ 182,397
+texte « Una sola cadena para toda la canción. » @ 270,468
+texte « • Volumen : baja (Subida, Caída, Break, Intro) » @ 270,562
+titre « ¿EN OTRO SITIO? » @ 184,687
+texte « ↗ Guardar este sonido en mis favoritos » @ 270,763
+texte « ↗ Reutilizar este patrón en otra parte » @ 270,867
+texte « ↗ Copiar esta cadena en… » @ 270,961
+titre « HISTORIAL » @ 141,1081
+texte « Nada todavía: cada elección hecha aquí o por la Guía se anota aquí, y se recupera con un gesto. » [coupé] @ 270,1140

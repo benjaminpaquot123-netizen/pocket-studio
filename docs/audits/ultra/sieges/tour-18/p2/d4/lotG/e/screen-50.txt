@@ -1,0 +1,59 @@
+Écran 50 (1035x1243)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 » @ 289,42
+bouton « 간단 » @ 612,42
+icône ↶ @ 690,42
+icône ● @ 762,42
+bouton ■ « 이 파트 » @ 834,42
+bouton ■ « 곡 » @ 918,42
+icône ⋮ @ 990,42
+bouton « 120  템포 » @ 78,123
+icône (flèches en boucle) « A 루프 중 2/2마디 » [désactivé] @ 249,123
+bouton « ? » @ 990,123
+bouton « 신스 » @ 61,205
+bouton « 베이스 라운드 » @ 182,205
+bouton « 코드 웜 패드 » ⋮ @ 331,205
+icône ♪ « 사운드 » @ 488,206
+bouton + «  트랙 » @ 647,206
+icône « 파트: A » ▾ @ 78,285
+bouton « 자유 » [coupé, sélectionné] @ 219,340
+bouton « 메이저 » [coupé] @ 343,340
+bouton « 마이너 » [coupé] @ 480,340
+bouton « 도리안 » [coupé] @ 617,340
+bouton « 마이너 펜타 » [coupé] @ 783,340
+texte « 스케일 » @ 77,372
+bouton « 메이저 펜타 » @ 261,410
+bouton « 블루스 » @ 428,410
+bouton « 프리지안 » @ 578,410
+bouton « 하모닉 마이너 » @ 771,410
+bouton « I–V–vi–IV » [sélectionné] @ 283,494
+bouton « vi–IV–I–V » @ 464,494
+bouton « ii–V–I–I » @ 630,494
+bouton « I–vi–iii–V » @ 793,494
+texte « 코드 진행 » @ 92,531
+bouton « ? » @ 165,531
+bouton « I–IV–V–I » @ 275,569
+texte « 코드 » @ 213,653
+texte « 베이스 라인 » @ 354,653
+texte « 아르페지오 » @ 535,653
+texte « 만들기 » @ 77,653
+texte « 선택한 트랙의 노트를 바꿔요 (실행 취소로 되돌려요). 역할마다 트랙 하나: 베이스, 코드, 아르페지오. » @ 517,737
+texte « 코드 연주 방식 » @ 127,815
+texte « 코드에 적용돼요 (여러 음을 동시에). » @ 232,866
+texte « 아르페지오 » @ 100,933
+bouton « ? » @ 181,933
+bouton « 아니요 » [sélectionné] @ 277,933
+bouton « ↑ » @ 387,933
+bouton « ↓ » @ 470,933
+bouton « ↑↓ » @ 566,933
+bouton « 랜덤 » @ 676,933
+bouton « 패턴 » @ 787,933
+bouton (boussole) « 가이드  · 비트 넣기 17 % » ⌃ [état « 접힘 »] @ 517,1027
+onglet (lignes et note) « 내 곡 » @ 99,1123
+onglet (quatre carrés) « 리듬 » @ 309,1123
+onglet (touches de piano) « 건반 » [sélectionné] @ 518,1123
+onglet (curseurs) « 믹스 » @ 727,1123
+onglet (trois points reliés) « 공유 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

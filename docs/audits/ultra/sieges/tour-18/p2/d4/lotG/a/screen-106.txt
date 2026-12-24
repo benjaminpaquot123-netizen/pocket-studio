@@ -1,0 +1,66 @@
+Écran 106 (1200x540)
+icône (dossier ouvert) ✓ « Techno z Detroit Zapisano » @ 243,42
+texte « Pro » @ 513,42
+bouton « K · Build-up 2 » ▾ @ 648,42
+icône ↶ @ 783,42
+icône ↷ [désactivé] @ 855,42
+icône ● @ 927,42
+bouton ▶ « ta część » @ 999,42
+bouton ▶ « utwór » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 126  BPM » @ 73,114
+icône « Build-up 2 takt 61/176 » ▾ @ 230,114
+bouton (flèches en boucle) « Pętla » [état « wył. »] @ 1051,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Struktura » @ 60,182
+onglet (touches de piano) « Dźwięki » [sélectionné] @ 60,247
+onglet (curseurs) « Miks » @ 60,312
+onglet (neuf points) « Live » @ 60,377
+onglet ⋮ « Więcej » @ 60,442
+onglet « Perkusja 16 padów » @ 205,183
+onglet « Wokal Mikrofon » @ 358,183
+onglet « Remix Rozdziel » @ 507,183
+bouton « Bas Sub 1 · Wybór Techno » ⋮ @ 705,183
+icône ♪ « Dźwięk » @ 902,183
+bouton « Staby Stab 1 · Wybór Techno » [coupé] @ 1079,183
+image → @ 1189,184
+bouton « Klawiatura » [sélectionné] @ 212,270
+bouton « Nuty » @ 350,270
+icône (poubelle et traits) «  Wyczyść » @ 489,270
+bouton « Akordy » @ 672,270
+bouton « Pady akordów » @ 839,270
+icône − @ 982,270
+icône + @ 1152,270
+texte « Oktawa 4 » @ 1067,270
+bouton « C » @ 156,391
+dessin « C♯ 4 » [désactivé, état « Poza skalą utworu »] @ 180,365
+bouton @ 205,391
+dessin « D♯ 4 » [désactivé, état « Poza skalą utworu »] @ 229,365
+bouton @ 254,391
+dessin « F 4 » [désactivé, état « Poza skalą utworu »] @ 303,391
+bouton @ 327,365
+bouton @ 352,391
+dessin « G♯ 4 » [désactivé, état « Poza skalą utworu »] @ 376,365
+bouton @ 401,391
+dessin « A♯ 4 » [désactivé, état « Poza skalą utworu »] @ 425,365
+bouton @ 450,391
+bouton « C » @ 499,391
+dessin « C♯ 5 » [désactivé, état « Poza skalą utworu »] @ 522,365
+bouton @ 548,391
+dessin « D♯ 5 » [désactivé, état « Poza skalą utworu »] @ 571,365
+bouton @ 597,391
+dessin « F 5 » [désactivé, état « Poza skalą utworu »] @ 646,391
+bouton @ 669,365
+bouton @ 695,391
+dessin « G♯ 5 » [désactivé, état « Poza skalą utworu »] @ 718,365
+bouton @ 744,391
+dessin « A♯ 5 » [désactivé, état « Poza skalą utworu »] @ 767,365
+bouton @ 792,391
+bouton ● «  Nagraj moją melodię » @ 931,357
+icône (chronomètre) «  1 » @ 1089,357
+bouton « ? » @ 1166,357
+bouton (horloge et flèche) «  Zachowaj to, co właśnie zagrane » [désactivé, coupé] @ 1008,439
+texte « ●  REC » @ 972,510
+texte « ✎  Zanotuj » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Tryb uwag » @ 468,510

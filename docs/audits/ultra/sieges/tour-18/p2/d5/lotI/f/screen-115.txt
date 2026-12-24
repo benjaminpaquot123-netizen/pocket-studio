@@ -1,0 +1,54 @@
+Écran 115 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 174,42
+bouton « Simple » @ 394,42
+icône ● @ 484,42
+bouton ▶ « esta parte » @ 563,42
+bouton « 120  Tempo » @ 98,123
+bouton « ? » @ 571,123
+bouton « Bajo rodante Mi sonido 1 » ⋮ @ 140,204
+icône ♪ « Sonido » @ 355,205
+bouton + «  Pista » [coupé] @ 518,205
+image → @ 605,205
+icône « Parte: A » ▾ @ 89,283
+bouton (feuille et flèche) «   Un archivo MIDI (.mid) » [coupé] @ 308,321
+titre « ESCALA Y ACORDES » @ 221,412
+bouton « ? » @ 377,412
+bouton « Acordes de la canción (todas las partes) » @ 308,500
+texte « Do mayor » @ 251,601
+texte « La menor » @ 426,601
+texte « Fa mayor » [coupé] @ 546,601
+texte « Adivinar » @ 91,601
+bouton « Libre » @ 227,685
+bouton « Mayor » [sélectionné] @ 362,685
+bouton « Menor » @ 506,685
+texte « Escala » @ 81,685
+bouton « Do » [sélectionné] @ 211,769
+bouton « Do♯ » @ 315,769
+bouton « Re » @ 417,769
+bouton « Mi♭ » @ 514,769
+bouton « Mi » [coupé] @ 572,769
+texte « Tónica » @ 82,769
+texte « Bloquear la escala » @ 164,839
+bouton « ? » @ 309,839
+texte « El teclado, los pads de acordes y el MIDI solo tocan las notas de la escala: ninguna nota falsa. » @ 269,916
+bouton [allumé] @ 535,894
+texte « Cambiar de escala no mueve las notas ya colocadas. » @ 308,1018
+bouton « I–V–vi–IV » [coupé, sélectionné] @ 312,1098
+bouton « vi–IV–I–V » [coupé] @ 490,1098
+texte « Progresión » @ 107,1102
+bouton « ? » [coupé] @ 194,1099
+icône ↶ « Deshacer » @ 57,1155
+image ↷ @ 152,1143
+bouton ▶ « la canción » @ 249,1155
+texte « 120 Tempo » @ 352,1155
+icône ⋮ « Más » @ 446,1155
+icône (boussole) « Guía 14 % » [état « plegado »] @ 549,1155
+onglet (lignes et note) « Mi canción » @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 384,1341
+texte « ✎  Anotar » @ 482,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 174,1341

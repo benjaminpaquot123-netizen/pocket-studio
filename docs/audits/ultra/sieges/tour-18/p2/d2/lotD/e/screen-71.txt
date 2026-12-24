@@ -1,0 +1,26 @@
+Écran 71 (588x1278)
+texte « Mach mir einen Track » @ 215,36
+icône ✕ @ 546,54
+texte « Schritt 3 von 12 · Acid Techno » @ 202,78
+texte « Dieser Song wird im Modus Pro sein. » @ 204,132
+bouton « Ändern » @ 477,132
+bouton « Sofort mit den empfohlenen Optionen erstellen » @ 294,257
+titre « KICK (BASSDRUM) » @ 255,388
+bouton [allumé] @ 507,388
+texte « Diese Linie nutzen » @ 294,456
+texte « Das Fundament des Tracks: der tiefe Herzschlag, dem alle mit dem Fuß folgen. » @ 294,558
+texte « In Acid Techno: Eine leicht verzerrte 909-Kick auf jedem Schlag, die ohne Pause hämmert. » @ 294,700
+texte « 1 » @ 105,832
+texte « 2 » @ 231,832
+texte « 3 » @ 357,832
+texte « 4 » @ 483,832
+texte « Vorschau: Du kannst diese Felder später im Raster ändern. » @ 294,896
+texte « A » @ 63,965
+texte « C » @ 114,965
+texte « Spielt in allen Teilen » @ 282,965
+titre « WÄHL DEN SOUND » @ 136,1088
+bouton ▶ «   Mit dem Beat » @ 394,1088
+icône ← [coupé] @ 78,1162
+texte « Eingebaute Sounds » [coupé] @ 330,1165
+bouton « Zurück » @ 151,1224
+bouton « Weiter » @ 436,1224

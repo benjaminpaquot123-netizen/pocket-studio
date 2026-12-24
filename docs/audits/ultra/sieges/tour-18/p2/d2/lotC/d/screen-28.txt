@@ -1,0 +1,46 @@
+Écran 28 (900x1509)
+texte « Faça uma música pra mim » @ 229,35
+icône ✕ @ 858,48
+texte « Etapa 8 de 11 · Afrobeats » @ 136,69
+bouton « Trocar » @ 394,120
+texte « Esta música ficará no modo Pro. » @ 171,120
+bouton « Criar agora com as escolhas recomendadas » @ 450,228
+titre « BAIXO » @ 97,324
+texte « Ele toca a nota principal de cada acorde, no grave: faz a ligação entre a bateria e a harmonia. » @ 450,390
+texte « Em Afrobeats: um baixo redondo e ligado que segue o kick e quica para o agudo. » @ 445,453
+texte « Criar esta faixa » @ 411,516
+bouton [allumé] @ 819,516
+texte « B » @ 63,585
+texte « C » @ 114,585
+texte « Toca em Verso e Refrão » @ 270,585
+titre « ESCOLHA O SOM » @ 152,690
+bouton (vagues) « Basse 2 · Afrobeats Sample de um pack » [sélectionné] @ 243,768
+icône ☆ @ 396,768
+bouton (vagues) (dents de scie) « Baixo redondo Serra · sustentado » @ 657,768
+icône ☆ @ 810,768
+bouton (vagues) (zigzag) « Baixo sub Triângulo · sustentado » @ 243,876
+icône ☆ @ 396,876
+bouton (vagues) (dents de scie) « Baixo reese Serra · sustentado » @ 657,876
+icône ☆ @ 810,876
+bouton (vagues) (dents de scie) « Reese moderno Serra · 5 vozes · sustentado » @ 243,985
+icône ☆ @ 396,985
+bouton (vagues) (dents de scie) « Baixo wobble Serra · sustentado » @ 657,984
+icône ☆ @ 810,984
+bouton (vagues) (dents de scie) « Baixo que fala Serra · sustentado » @ 243,1094
+icône ☆ @ 396,1094
+bouton (vagues) (dents de scie) « Baixo growl Serra · 3 vozes · sustentado » @ 657,1095
+icône ☆ @ 810,1095
+bouton (vagues) (dents de scie) « Reese DnB Serra · 3 vozes · sustentado » @ 243,1205
+icône ☆ @ 396,1205
+bouton (vagues) (créneaux) « Baixo riddim Quadrada · sustentado » @ 657,1204
+icône ☆ @ 810,1204
+bouton (vagues) (dents de scie) « Baixo neuro Serra · 3 vozes · sustentado » @ 243,1315
+icône ☆ @ 396,1315
+bouton (vagues) (zigzag) « Sub puro Triângulo · sustentado » @ 657,1314
+icône ☆ @ 810,1314
+bouton (vagues) (dents de scie) « Baixo rolante Serra · sustentado » [coupé] @ 243,1394
+icône ☆ [coupé] @ 396,1403
+bouton (vagues) (dents de scie) « Baixo pluck Serra · curto » [coupé] @ 657,1394
+icône ☆ [coupé] @ 810,1403
+bouton « Voltar » @ 229,1455
+bouton « Próximo » @ 670,1455

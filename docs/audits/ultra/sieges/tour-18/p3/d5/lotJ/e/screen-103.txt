@@ -1,0 +1,13 @@
+Écran 103 (1200x540)
+dessin @ 600,36
+texte « Part 1 · B · Intro » @ 261,96
+texte « Close » @ 1008,108
+texte « 16 bars » @ 184,129
+bouton (étincelles) « Variation » @ 369,201
+bouton (crayon) « Every part » [désactivé] @ 831,201
+bouton (barres de son) « Fill at the end » @ 369,300
+bouton ❚❚ « Break after · 4 bars » @ 831,300
+bouton ❚❚ « Break after · 8 bars » @ 369,399
+bouton (courbe qui monte) « Build-up before · 4 bars » [désactivé] @ 831,399
+bouton (courbe qui monte) « Build-up before · 8 bars » [désactivé] @ 369,498
+bouton (haut-parleur et ondes) « Fade in » @ 831,498

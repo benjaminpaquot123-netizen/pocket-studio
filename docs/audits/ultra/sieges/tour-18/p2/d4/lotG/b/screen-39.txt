@@ -1,0 +1,4 @@
+Écran 39 (588x1278)
+texte « Couches » @ 113,513
+texte « D'autres sons pour le même pad, selon la force du coup : les coups doux gardent le son du pad, les coups forts en jouent un autre. La batterie sonne plus vivante. » @ 294,621
+texte « Compris » @ 489,753

@@ -1,0 +1,39 @@
+Écran 103 (616x1371)
+dessin @ 308,36
+texte « Lead » @ 262,108
+texte « Fermer » @ 537,108
+texte « Effets » @ 53,167
+texte « Effets en place : 1 sur 8 » @ 142,212
+bouton « 1. Écho » [sélectionné] @ 164,269
+icône ⏻ @ 340,269
+icône ⌃ [désactivé] @ 412,269
+icône ⌄ [désactivé] @ 484,269
+icône ✕ @ 556,269
+texte « Le son se répète en rythme, calé sur le tempo (la croche pointée est le classique). Tonalité : des répétitions plus sombres ou plus claires. » @ 308,351
+texte « Temps » @ 249,407
+texte « 1/8 pointée » @ 533,407
+curseur [état « 1/8 pointée », à 42 %, poignée @ 263,458] @ 308,458
+texte « Répétitions » @ 280,509
+texte « 40 % » @ 564,509
+curseur [état « 40 % », à 40 %, poignée @ 252,560] @ 308,560
+texte « Tonalité » @ 268,611
+texte « 4,2 kHz » @ 552,611
+curseur [état « 4,2 kHz », à 55 %, poignée @ 335,662] @ 308,662
+texte « Mélange » @ 280,713
+texte « 35 % » @ 564,713
+curseur [état « 35 % », à 35 %, poignée @ 224,764] @ 308,764
+bouton ✕ «   Fermer la liste des effets » @ 308,842
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » @ 302,897
+texte « Distorsion & couleur » @ 129,935
+bouton + « Égaliseur » @ 109,995
+bouton + « Saturation » @ 293,995
+bouton + « Bitcrusher » @ 482,995
+bouton + « EQ paramétrique » @ 146,1070
+bouton + « Vieux vinyle » @ 377,1070
+bouton + « Talkie-walkie » @ 130,1145
+bouton + « Distorsion » @ 335,1145
+bouton + « Basse audible » @ 132,1220
+texte « Filtres & mouvement » @ 129,1280
+bouton + « Chorus » @ 98,1340
+bouton + « Filtre » @ 243,1340
+bouton + « Flanger » @ 390,1340

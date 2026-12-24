@@ -1,0 +1,32 @@
+Écran 60 (540x1170)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 154,42
+texte « Pro » @ 336,42
+icône ● @ 408,42
+bouton ■ « cette partie » @ 487,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 3/4 » [désactivé] @ 252,114
+bouton « ? » @ 495,114
+bouton ← « Plus  · MIDI » @ 270,180
+texte « Tempo, départ et arrêt viennent de l'autre machine (boîte à rythmes, ordinateur…). » [coupé] @ 231,219
+texte « Envoyer l'horloge MIDI » @ 169,253
+bouton [désactivé] @ 459,280
+texte « L'appareil branché suit ton tempo, ton départ et ton arrêt. » @ 231,298
+titre « BOUTONS DU CONTRÔLEUR (MIDI LEARN) » @ 270,763
+bouton « ? » @ 476,763
+texte « Associe un bouton ou un fader de ton contrôleur à un réglage : choisis le réglage, puis tourne le bouton. » [coupé] @ 270,822
+bouton (boussole) « Guide  · Ajoute une mélodie 26 % » ⌃ [état « replié »] @ 270,882
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 138,954
+icône ↷ « Rétablir » [désactivé] @ 218,954
+bouton ■ « le morceau » @ 308,954
+texte « 120 Tempo » @ 406,954
+icône (trois points reliés) « Partager » @ 494,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » [sélectionné] @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

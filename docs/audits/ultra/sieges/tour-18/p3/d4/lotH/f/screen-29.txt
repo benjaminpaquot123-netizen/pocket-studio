@@ -1,0 +1,25 @@
+Écran 29 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 6 sur 13 · Afro house » @ 185,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton « Créer tout de suite avec les choix conseillés » @ 294,257
+titre « CLAP » @ 255,388
+bouton [allumé] @ 507,388
+texte « Utiliser cette ligne » @ 294,456
+texte « Un battement de mains : il renforce ou remplace la caisse claire, très courant en house et en trap. » @ 294,558
+texte « En Afro house : sur 2 et 4, discret : ici ce sont les percussions qui mènent. » @ 294,680
+texte « 1 » @ 105,791
+texte « 2 » @ 231,791
+texte « 3 » @ 357,791
+texte « 4 » @ 483,791
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 294,855
+texte « Joue dans Groove, Drop et Break » @ 268,923
+titre « CHOISIS LE SON » @ 124,1046
+bouton ▶ «   Avec le rythme » @ 382,1046
+icône ← @ 78,1130
+texte « Pour ce style » @ 330,1130
+bouton « Clap 3 Afro house » (main) [coupé, sélectionné] @ 294,1180
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

@@ -1,0 +1,176 @@
+Écran 8 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Perkusja 16 padów » [sélectionné] @ 86,183
+onglet « Acid 303 Pętla acid » @ 245,183
+onglet « Wokal Mikrofon » @ 401,183
+onglet « Remix Rozdziel » @ 550,183
+bouton « Syntezator » @ 705,183
+bouton «  Ścieżka » + [coupé] @ 835,183
+image → @ 889,184
+texte « Część: A » @ 65,243
+bouton « Kick » @ 123,338
+bouton « Kick 2 » @ 341,338
+bouton « Werbel » @ 559,338
+bouton « Werbel 2 » @ 777,338
+bouton « Clap » @ 123,456
+bouton « Hi-hat » @ 341,456
+bouton « Otwarty hi-hat » @ 559,456
+bouton « Niski tom » @ 777,456
+bouton « Średni tom » @ 123,574
+bouton « Wysoki tom » @ 341,574
+bouton « Rim » @ 559,574
+bouton « Cowbell » @ 777,574
+bouton « Talerz » @ 123,692
+bouton « Shaker » @ 341,692
+bouton « Conga » @ 559,692
+bouton « Zap » @ 777,692
+bouton ● «  Nagraj moje pady » @ 418,796
+bouton (horloge et flèche) «  Zachowaj to, co właśnie zagrane » [désactivé] @ 764,796
+icône (chronomètre) «  1 » @ 591,796
+bouton « Zestaw: Klasyczny » ▾ @ 153,796
+titre « KROKI: WSZYSTKIE PADY » @ 219,909
+bouton « ? » @ 374,909
+bouton « Wszystkie pady » [sélectionné] @ 752,910
+texte « Kick » @ 96,975
+bouton [sélectionné, état « uderzenie, siła 100 % »] @ 174,974
+bouton [état « pusty »] @ 219,974
+bouton [état « pusty »] @ 264,974
+bouton [état « pusty »] @ 309,974
+bouton [sélectionné, état « uderzenie, siła 100 % »] @ 353,974
+bouton [état « pusty »] @ 397,974
+bouton [état « pusty »] @ 441,974
+bouton [état « pusty »] @ 485,974
+bouton [sélectionné, état « uderzenie, siła 100 % »] @ 529,974
+bouton [état « pusty »] @ 573,974
+bouton [état « pusty »] @ 617,974
+bouton [état « pusty »] @ 661,974
+bouton [sélectionné, état « uderzenie, siła 100 % »] @ 705,974
+bouton [état « pusty »] @ 749,974
+bouton [état « pusty »] @ 793,974
+bouton [état « pusty »] @ 837,974
+texte « Kick 2 » @ 96,1011
+bouton [état « pusty »] @ 174,1010
+bouton [état « pusty »] @ 219,1010
+bouton [état « pusty »] @ 264,1010
+bouton [état « pusty »] @ 309,1010
+bouton [état « pusty »] @ 353,1010
+bouton [état « pusty »] @ 397,1010
+bouton [état « pusty »] @ 441,1010
+bouton [état « pusty »] @ 485,1010
+bouton [état « pusty »] @ 529,1010
+bouton [état « pusty »] @ 573,1010
+bouton [état « pusty »] @ 617,1010
+bouton [état « pusty »] @ 661,1010
+bouton [état « pusty »] @ 705,1010
+bouton [état « pusty »] @ 749,1010
+bouton [état « pusty »] @ 793,1010
+bouton [état « pusty »] @ 837,1010
+texte « Werbel » @ 96,1047
+bouton [état « pusty »] @ 174,1046
+bouton [état « pusty »] @ 219,1046
+bouton [état « pusty »] @ 264,1046
+bouton [état « pusty »] @ 309,1046
+bouton [sélectionné, état « uderzenie, siła 100 % »] @ 353,1046
+bouton [état « pusty »] @ 397,1046
+bouton [état « pusty »] @ 441,1046
+bouton [état « pusty »] @ 485,1046
+bouton [état « pusty »] @ 529,1046
+bouton [état « pusty »] @ 573,1046
+bouton [état « pusty »] @ 617,1046
+bouton [état « pusty »] @ 661,1046
+bouton [sélectionné, état « uderzenie, siła 100 % »] @ 705,1046
+bouton [état « pusty »] @ 749,1046
+bouton [état « pusty »] @ 793,1046
+bouton [état « pusty »] @ 837,1046
+texte « Werbel 2 » @ 96,1083
+bouton [état « pusty »] @ 174,1082
+bouton [état « pusty »] @ 219,1082
+bouton [état « pusty »] @ 264,1082
+bouton [état « pusty »] @ 309,1082
+bouton [état « pusty »] @ 353,1082
+bouton [état « pusty »] @ 397,1082
+bouton [état « pusty »] @ 441,1082
+bouton [état « pusty »] @ 485,1082
+bouton [état « pusty »] @ 529,1082
+bouton [état « pusty »] @ 573,1082
+bouton [état « pusty »] @ 617,1082
+bouton [état « pusty »] @ 661,1082
+bouton [état « pusty »] @ 705,1082
+bouton [état « pusty »] @ 749,1082
+bouton [état « pusty »] @ 793,1082
+bouton [état « pusty »] @ 837,1082
+texte « Clap » @ 96,1119
+bouton [état « pusty »] @ 174,1118
+bouton [état « pusty »] @ 219,1118
+bouton [état « pusty »] @ 264,1118
+bouton [état « pusty »] @ 309,1118
+bouton [état « pusty »] @ 353,1118
+bouton [état « pusty »] @ 397,1118
+bouton [état « pusty »] @ 441,1118
+bouton [état « pusty »] @ 485,1118
+bouton [état « pusty »] @ 529,1118
+bouton [état « pusty »] @ 573,1118
+bouton [état « pusty »] @ 617,1118
+bouton [état « pusty »] @ 661,1118
+bouton [état « pusty »] @ 705,1118
+bouton [état « pusty »] @ 749,1118
+bouton [état « pusty »] @ 793,1118
+bouton [état « pusty »] @ 837,1118
+texte « Hi-hat » @ 96,1155
+bouton [sélectionné, état « uderzenie, siła 100 % »] @ 174,1154
+bouton [état « pusty »] @ 219,1154
+bouton [sélectionné, état « uderzenie, siła 100 % »] @ 264,1154
+bouton [état « pusty »] @ 309,1154
+bouton [sélectionné, état « uderzenie, siła 100 % »] @ 353,1154
+bouton [état « pusty »] @ 397,1154
+bouton [sélectionné, état « uderzenie, siła 100 % »] @ 441,1154
+bouton [état « pusty »] @ 485,1154
+bouton [sélectionné, état « uderzenie, siła 100 % »] @ 529,1154
+bouton [état « pusty »] @ 573,1154
+bouton [sélectionné, état « uderzenie, siła 100 % »] @ 617,1154
+bouton [état « pusty »] @ 661,1154
+bouton [sélectionné, état « uderzenie, siła 100 % »] @ 705,1154
+bouton [état « pusty »] @ 749,1154
+bouton [sélectionné, état « uderzenie, siła 100 % »] @ 793,1154
+bouton [état « pusty »] @ 837,1154
+texte « Otwarty hi-hat » [coupé] @ 96,1182
+bouton [coupé, état « pusty »] @ 174,1179
+bouton [coupé, état « pusty »] @ 219,1179
+bouton [coupé, état « pusty »] @ 264,1179
+bouton [coupé, état « pusty »] @ 309,1179
+bouton [coupé, état « pusty »] @ 353,1179
+bouton [coupé, état « pusty »] @ 397,1179
+bouton [coupé, état « pusty »] @ 441,1179
+bouton [coupé, état « pusty »] @ 485,1179
+bouton [coupé, état « pusty »] @ 529,1179
+bouton [coupé, état « pusty »] @ 573,1179
+bouton [coupé, état « pusty »] @ 617,1179
+bouton [coupé, état « pusty »] @ 661,1179
+bouton [coupé, état « pusty »] @ 705,1179
+bouton [coupé, état « pusty »] @ 749,1179
+bouton [coupé, sélectionné, état « uderzenie, siła 100 % »] @ 793,1179
+bouton [coupé, état « pusty »] @ 837,1179
+bouton (boussole) « Przewodnik  · Dodaj melodię 23 % » ⌃ [état « zwinięte »] @ 450,1221
+icône (dossier ouvert) « Utwory » @ 48,1293
+icône ↶ « Cofnij » @ 198,1293
+icône ↷ « Ponów » [désactivé] @ 341,1293
+bouton ▶ « utwór » @ 485,1293
+texte « 100 Tempo » @ 634,1293
+icône (trois points reliés) « Udostępnij » @ 788,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » [sélectionné] @ 268,1389
+onglet (curseurs) « Miks » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

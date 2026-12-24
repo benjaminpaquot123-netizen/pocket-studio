@@ -1,0 +1,27 @@
+Écran 21 (588x1278)
+texte « Başlamadan önce: kitin zaten acid techno kiti, “Stüdyo kick” pad'i tona göre akort edilmiş ve “Acid 303” kanalı zaten stilin sesine sahip. Çizgisi henüz boş: ızgarada gördüğün notalar rehber, onları sonra yazacaksın. Ayarlayacak bir şey yok. 909, 808, 707, 303: 80'lerin ünlü ritim ve bas makineleri; uygulamada onların sesleri var. » [coupé] @ 294,198
+texte « • Kick: büyük davul, davulun derin “güm” sesi. » @ 294,430
+texte « • Pad: bir ses çalmak için dokunduğun kare. » @ 285,487
+texte « • Ton: şarkının başlangıç notası ve rengi, neşeli ya da karanlık. » @ 294,544
+texte « • 303: küçük bir bas makinesi; ciyaklayan, hırlayan sesi acid'in sesidir. » @ 294,619
+texte « • Kit: pad'lerindeki tüm davul sesleri (kick, trampet, hi-hat…). » @ 294,694
+image ⌄ @ 553,763
+icône « Küçült » ⌃ @ 294,820
+bouton ✓ «   Anladım » @ 294,892
+icône ← «  Önceki » @ 105,976
+icône (liste) « Aşamalar » @ 317,976
+icône « İleri  » → @ 505,976
+icône ↶ « Geri al » @ 72,1061
+image ↷ @ 180,1048
+bouton ▶ « şarkı » @ 288,1061
+texte « 138 Tempo » @ 402,1061
+icône ⋮ « Diğer » @ 516,1061
+onglet (lignes et note) « Şarkım » @ 54,1158
+onglet (quatre carrés) « Ritim » [sélectionné] @ 174,1158
+onglet (touches de piano) « Klavye » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

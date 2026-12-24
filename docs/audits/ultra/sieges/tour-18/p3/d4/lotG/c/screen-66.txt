@@ -1,0 +1,24 @@
+Écran 66 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 217,112
+texte « Fermer » @ 478,112
+bouton « Muet » @ 97,197
+bouton « Solo » @ 249,197
+texte « Volume » @ 221,279
+texte « +0,0 dB » @ 491,279
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,362] @ 294,362
+texte « Place » @ 78,444
+bouton « ? » @ 163,444
+texte « Droite 12 % » @ 453,444
+curseur [état « Droite 12 % », à 56 %, poignée @ 323,527] @ 294,527
+bouton (barres de son) «  Ce qui bouge (3) » @ 156,674
+bouton (courbe) «  Courbes » @ 432,618
+texte « Effets » @ 79,813
+texte « Effets en place : 0 sur 8 » @ 249,884
+bouton + «   Ajouter un effet » @ 294,958
+texte « Réglé aussi sur ce son : » @ 248,1041
+texte « Saleté » @ 244,1100
+texte « 77 % » @ 514,1100
+curseur [état « 77 % », à 77 %, poignée @ 438,1167] @ 294,1167
+texte « Ambiances toutes prêtes » @ 262,1249
+bouton « ? » @ 530,1248

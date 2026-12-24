@@ -1,0 +1,7 @@
+Écran 68 (1035x1243)
+texte « Bagikan lagu · Beat-pertamaku-loop-20261224-052309.wav » @ 517,442
+bouton « WhatsApp » @ 517,509
+bouton « Messages » @ 517,581
+bouton « Gmail » @ 517,653
+bouton « Drive » @ 517,725
+bouton « Files » @ 517,797

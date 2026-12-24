@@ -1,0 +1,2 @@
+route=dialogue:automate_sheet
+nouvelle=1

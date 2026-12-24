@@ -1,0 +1,43 @@
+Écran 11 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 174,42
+bouton « Simple » @ 394,42
+icône ● @ 484,42
+bouton ▶ « esta parte » @ 563,42
+bouton « 120  Tempo » @ 98,123
+bouton « ? » @ 571,123
+bouton « Sinte » ⋮ @ 88,204
+icône ♪ « Sonido » @ 251,205
+bouton + «  Pista » @ 425,205
+icône « Parte: A » ▾ @ 89,283
+titre « TECLADO » @ 150,363
+bouton « ? » @ 236,363
+icône − @ 344,363
+icône + @ 538,363
+texte « Octava 3 » @ 441,363
+bouton « Acordes » @ 123,447
+bouton « Pads de acordes » @ 351,447
+bouton « 2 octavas » [sélectionné] @ 132,531
+bouton « 1 octava » @ 311,531
+bouton « Escala » @ 469,531
+icône (poubelle et traits) «  Vaciar » [désactivé] @ 519,642
+bouton « Teclado » [sélectionné] @ 96,642
+bouton « Notas » @ 247,642
+texte « El sonido de la pista (el mismo para todas sus notas) » @ 311,735
+titre « EL SONIDO » @ 136,828
+texte « Sinte » @ 77,881
+bouton « Cambiar el sonido » @ 308,952
+bouton (boussole) « Guía  · Pon un ritmo 5 % » ⌃ [état « plegado »] @ 308,1081
+icône ↶ « Deshacer » [désactivé] @ 77,1154
+image ↷ @ 195,1141
+bouton ▶ « la canción » @ 318,1154
+texte « 120 Tempo » @ 442,1154
+icône ⋮ « Más » @ 550,1154
+onglet (lignes et note) « Mi canción » @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 384,1341
+texte « ✎  Anotar » @ 482,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 174,1341

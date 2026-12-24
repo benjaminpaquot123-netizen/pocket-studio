@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p2/d3/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p2/d3/lotF/b (seat b, lot F; lang ar, device phone, font 130, mode simple, options -, mission mon-morceau, budget 120 gestures).
+Profile (id t182-Fb): 57 ans, travaille à l'hôpital ; débutant motivé, a regardé deux vidéos, veut y arriver ; a de gros doigts et vise mal. Création : Ton morceau dure trente secondes : fais-le durer deux minutes, avec un couplet calme et un refrain à fond. Fonctions : MOR-036 = Ajouter un couplet quand le morceau n'en a pas ; MOR-037 = Régler l'énergie d'une partie ; MOR-038 = Doubler la longueur d'une partie ; ACC-066 = Comprendre un message de l'appli et allonger le morceau si elle le propose ; MOR-042 = Insérer une partie après une autre ; MOR-040 = Avancer ou reculer une partie dans le morceau. Act as this person (habits, patience, vocabulary).
+Mission mon-morceau; its 3 goals (ids, the bench checks them): son (un son du morceau de l'assistant changé), melodie (ses notes changées), structure (ses parties changées).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P037 | « Arrange les parties : appui long sur une partie : ajoute un Fill, un Break ou une Montée. »
+  - id=P038 | « Duplique ta partie et change-la : un couplet, un refrain. Donne-leur un nom pour t'y retrouver. »
+Your report docs/audits/ultra/sieges/tour-18/p2/d3/lotF/b/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

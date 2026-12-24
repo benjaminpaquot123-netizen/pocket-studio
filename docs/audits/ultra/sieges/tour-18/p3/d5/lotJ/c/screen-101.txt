@@ -1,0 +1,23 @@
+Écran 101 (1200x540)
+image ▾ @ 0,0
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 252,42
+bouton « 专业 » @ 537,42
+bouton « D · 高潮 » ▾ @ 657,42
+icône ↶ @ 772,42
+icône ↷ [désactivé] @ 844,42
+icône ● @ 916,42
+bouton ▶ « 这个段落 » @ 993,42
+bouton ▶ « 歌曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+texte « 分享你的曲子 第 16/16 章 · 第 1/2 步 · 专业 » @ 528,138
+icône (liste) « 章节 » @ 1071,138
+icône ⌄ @ 1143,138
+texte « WAV 给 DJ（录音棚品质），M4A 给朋友（轻巧的文件）。 » @ 420,227
+texte « ▸ 为什么？ » @ 600,279
+bouton ✓ «   明白了 » @ 600,348
+icône ← «  上一步 » @ 99,432
+icône « 下一步  » → @ 1101,432
+texte « ●  REC » @ 971,510
+texte « ✎  记一笔 » @ 1067,510
+texte « ⋯ » @ 1152,510
+texte « 反馈模式 » @ 467,510

@@ -1,0 +1,43 @@
+Écran 99 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 192,42
+texte « Pro » @ 412,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+bouton « ? » @ 148,195
+icône (étincelles) «  Effets du pad » @ 484,196
+texte « Volumes » @ 81,196
+texte « Batterie » @ 84,275
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 57,358
+bouton (casque) [état « désactivé »] @ 111,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,447] @ 84,523
+texte « +0,0 » @ 84,668
+texte « Lead » @ 204,275
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 177,358
+bouton (casque) [état « désactivé »] @ 231,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,447] @ 204,523
+texte « +0,0 » @ 204,668
+bouton › « Voir ses sons » @ 84,741
+image (courbe) @ 60,876
+texte « Courbes et effets » @ 193,849
+texte « Rien ne bouge encore : fais s'ouvrir un filtre, monter un volume… » @ 333,894
+bouton « Automatiser » @ 172,969
+bouton « Ce qui joue » @ 444,969
+bouton (boussole) « Guide  · Pose un rythme 9 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 120 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

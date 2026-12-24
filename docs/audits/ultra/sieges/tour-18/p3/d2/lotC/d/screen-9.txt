@@ -1,0 +1,10 @@
+Écran 9 (540x1170)
+texte « Fiche de la piste (couches, historique) » @ 330,339
+texte « Changer le son » @ 330,411
+texte « Régler le son (filtre, enveloppe…) » @ 330,483
+texte « Renommer » @ 330,555
+texte « Couleur » @ 330,627
+texte « Dupliquer » @ 330,699
+texte « Vider dans la partie A » [désactivé] @ 330,771
+texte « Geler la piste (rendu audio, moins de calcul) » @ 330,843
+texte « Supprimer (Annuler possible) » @ 330,915

@@ -1,0 +1,50 @@
+Écran 40 (616x1371)
+icône (dossier ouvert) ✓ « Ma chanson préférée Tersimpan » @ 199,42
+texte « Pro » @ 425,42
+icône ● @ 497,42
+bouton ▶ « bagian ini » @ 570,42
+bouton « 120  BPM » @ 73,114
+icône « A birama 1/20 » ▾ @ 231,114
+bouton (flèches en boucle) « Loop » [état « mati »] @ 468,114
+bouton « ? » @ 571,114
+onglet « Drum 16 pad » @ 71,183
+onglet « Vokal Mikrofon » @ 210,183
+onglet « Remix Pisahkan » [sélectionné] @ 361,183
+bouton « Synth » @ 493,183
+bouton «  Trek » + [coupé] @ 574,183
+image → @ 605,184
+onglet « Trek audio » @ 89,258
+onglet « Remix » [sélectionné] @ 234,258
+onglet « Penyetem » @ 376,258
+onglet « Buat » @ 517,258
+texte « Maksimal 7 menit. 3 lagu terakhir yang dipisahkan disimpan, ditambah yang dipakai salah satu lagumu. » [coupé] @ 308,303
+titre « Ma chanson préférée » @ 174,401
+icône (poubelle) @ 538,414
+texte « 0:40 · 120 BPM · A minor » @ 153,432
+texte « Lagumu: 120 BPM · A minor » @ 167,475
+texte « Pilih potongan dari tiap trek dan taruh di pad-mu, di Live atau di sebuah trek. » @ 308,528
+bouton « Putar bersama laguku » @ 308,603
+bouton ■ «  Stop » @ 123,687
+texte « 0:01 / 0:40 » @ 395,687
+bouton « Drum » [état « Aktif »] @ 105,795
+bouton « Bass » [état « Aktif »] @ 241,795
+bouton « Sisanya » [état « Aktif »] @ 376,795
+bouton « Vokal » [état « Aktif »] @ 511,795
+bouton + «  Pilih lagu » @ 308,909
+bouton ✂ «  Potong yang aku mau » @ 308,996
+bouton (boussole) « Panduan  · Tambah bass 14 % » ⌃ [état « diciutkan »] @ 308,1083
+icône (dossier ouvert) « Lagu » @ 48,1155
+icône ↶ « Urungkan » @ 152,1155
+icône ↷ « Ulangi » [désactivé] @ 250,1155
+bouton ▶ « lagu » @ 348,1155
+texte « 120 Tempo » @ 451,1155
+icône (trois points reliés) « Bagikan » @ 555,1155
+onglet (ligne brisée et points) « Struktur » @ 56,1251
+onglet (touches de piano) « Suara » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Lainnya » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

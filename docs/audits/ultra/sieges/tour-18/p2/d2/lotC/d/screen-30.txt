@@ -1,0 +1,56 @@
+Écran 30 (900x1509)
+texte « Faça uma música pra mim » @ 229,35
+icône ✕ @ 858,48
+texte « Etapa 8 de 11 · Afrobeats » @ 136,69
+bouton « Trocar » @ 394,120
+texte « Esta música ficará no modo Pro. » @ 171,120
+bouton (vagues) (dents de scie) « Reese DnB Serra · 3 vozes · sustentado » [coupé] @ 243,224
+icône ☆ @ 396,217
+bouton (vagues) (créneaux) « Baixo riddim Quadrada · sustentado » [coupé] @ 657,223
+icône ☆ @ 810,216
+bouton (vagues) (dents de scie) « Baixo neuro Serra · 3 vozes · sustentado » @ 243,327
+icône ☆ @ 396,327
+bouton (vagues) (zigzag) « Sub puro Triângulo · sustentado » @ 657,326
+icône ☆ @ 810,326
+bouton (vagues) (dents de scie) « Baixo rolante Serra · sustentado » @ 243,436
+icône ☆ @ 396,436
+bouton (vagues) (dents de scie) « Baixo pluck Serra · curto » @ 657,436
+icône ☆ @ 810,436
+bouton (vagues) (zigzag) « 808 de synth Triângulo · sustentado » @ 243,544
+icône ☆ @ 396,544
+bouton (vagues) (zigzag) « Donk Triângulo · curto » @ 657,544
+icône ☆ @ 810,544
+bouton (vagues) (zigzag) « Sub quente Triângulo · sustentado » @ 243,652
+icône ☆ @ 396,652
+bouton (vagues) « Baixo analógico O synth clássico » @ 657,652
+icône ☆ @ 810,652
+bouton (vagues) « Baixo FM Sinos e metais » @ 243,760
+icône ☆ @ 396,760
+bouton (vagues) « Baixo dedilhado Violão, harpa, cordas dedilhadas » @ 657,761
+icône ☆ @ 810,761
+bouton (vagues) « Log drum Kick analógico » @ 243,870
+icône ☆ @ 396,870
+bouton (vagues) « Basse 7 · Afrobeats Sample de um pack » @ 657,870
+icône ☆ @ 810,870
+bouton (vagues) « Basse 3 · Afrobeats Sample de um pack » @ 243,978
+icône ☆ @ 396,978
+bouton (vagues) « Basse 6 · Afrobeats Sample de um pack » @ 657,978
+icône ☆ @ 810,978
+bouton (vagues) « Basse 8 · Afrobeats Sample de um pack » @ 243,1086
+icône ☆ @ 396,1086
+bouton (vagues) « Basse 4 · Afrobeats Sample de um pack » @ 657,1086
+icône ☆ @ 810,1086
+bouton (vagues) « Basse 1 · Afrobeats Sample de um pack » @ 243,1194
+icône ☆ @ 396,1194
+bouton (vagues) « Basse 5 · Afrobeats Sample de um pack » @ 657,1194
+icône ☆ @ 810,1194
+bouton (vagues) « Basse 9 · Afrobeats Sample de um pack » @ 243,1302
+icône ☆ @ 396,1302
+bouton (vagues) « Basse 10 · Afrobeats Sample de um pack » @ 657,1302
+icône ☆ @ 810,1302
+bouton (vagues) « Basse 11 · Afrobeats Sample de um pack » [coupé] @ 243,1387
+icône ☆ [coupé] @ 396,1396
+bouton (vagues) « Basse 12 · Afrobeats Sample de um pack » [coupé] @ 657,1387
+icône ☆ [coupé] @ 810,1396
+bouton « Voltar » @ 229,1455
+bouton « Próximo » @ 670,1455

@@ -1,0 +1,38 @@
+Écran 48 (588x1278)
+icône (dossier ouvert) ✓ « Live Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 124  BPM » @ 73,114
+bouton « ? » @ 543,114
+bouton ← « Plus  · Réglages » @ 294,180
+bouton « 🇫🇷   Français » ⌄ @ 141,258
+texte « Thème » @ 76,321
+bouton « Studio (gris et orange) » [sélectionné] @ 181,384
+bouton « Nuit (plus sombre) » @ 162,468
+bouton « Couleurs pour daltoniens » @ 196,552
+texte « Taille de l'interface » @ 136,615
+bouton « 85 % » @ 93,678
+bouton « 100 % » [sélectionné] @ 209,678
+bouton « 115 % » @ 328,678
+bouton « 130 % » @ 447,678
+texte « Noms des notes » @ 122,741
+bouton « Do Ré Mi » [sélectionné] @ 111,804
+bouton « C D E » @ 241,804
+titre « TOUCHER » @ 115,924
+bouton (boussole) « Guide  · Pose un rythme 5 % » ⌃ [état « replié »] @ 294,990
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ▶ « le morceau » @ 335,1062
+texte « 124 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » [sélectionné] @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

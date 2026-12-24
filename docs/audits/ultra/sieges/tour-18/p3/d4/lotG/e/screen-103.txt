@@ -1,0 +1,50 @@
+Écran 103 (616x1371)
+icône (dossier ouvert) ✓ « Techno de Detroit Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 126  Tempo » @ 83,114
+icône « Intro 2 départ mesure 1/176 » ▾ @ 289,114
+bouton « ? » @ 571,114
+icône ▶ @ 78,184
+texte « J · Montée 8 mes.  ·  Voir les bouts (2) » @ 272,184
+icône ⌄ @ 466,183
+icône ⋮ @ 538,183
+icône ▶ @ 78,279
+texte « C · Drop 32 mes.  ·  Voir les bouts (8) » @ 272,279
+icône ⌄ @ 466,279
+icône ⋮ @ 538,279
+icône ▶ @ 78,375
+texte « D · Break 16 mes.  ·  Voir les bouts (3) » @ 272,375
+icône ⌄ @ 466,375
+icône ⋮ @ 538,375
+icône ▶ @ 78,470
+texte « J · Montée 8 mes.  ·  Voir les bouts (2) » @ 272,470
+icône ⌄ @ 466,471
+icône ⋮ @ 538,471
+bouton (boussole) « Guide  · Ton morceau est prêt ! 23 % » ⌄ [état « ouvert »] @ 308,547
+texte « ↗ Changer un son » [coupé] @ 308,592
+texte « ↗ Modifier le morceau » @ 308,650
+texte « ↗ Partager » @ 308,734
+texte « Le mot : Drop Le moment où tout retombe d'un coup après la montée, plus fort que le reste : le cœur des morceaux électro. » @ 344,846
+icône ▶ @ 78,847
+bouton « Plus tard » @ 106,965
+bouton « Sauter » @ 231,965
+bouton « En savoir plus » @ 383,965
+bouton « Ne plus proposer » [coupé] @ 148,1031
+texte « ↓ La suite » @ 153,1089
+texte « ↓ La carte » @ 462,1089
+icône ↶ « Annuler » [désactivé] @ 74,1155
+image ↷ @ 184,1145
+bouton ▶ « le morceau » @ 302,1155
+texte « 126 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

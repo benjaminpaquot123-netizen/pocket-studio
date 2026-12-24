@@ -1,0 +1,45 @@
+Écran 77 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 151,42
+bouton « Pro » @ 331,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ▶ « esta parte » @ 563,42
+bouton « 120  BPM » @ 83,123
+bouton « ? » @ 571,123
+onglet « Remix Separar » @ 93,204
+bouton « Bajo rodante » ⋮ @ 302,204
+icône ♪ « Sonido » @ 517,205
+image ← @ 10,205
+image → @ 605,205
+texte « Parte: A » @ 74,273
+bouton (vagues) (dents de scie) « Bajo wobble Sierra · sostenido » [coupé] @ 308,322
+icône ☆ [coupé] @ 526,313
+bouton (vagues) (dents de scie) « Bajo que habla Sierra · sostenido » @ 308,404
+icône ☆ @ 526,404
+bouton (vagues) (dents de scie) « Bajo growl Sierra · 3 voces · sostenido » @ 308,512
+icône ☆ @ 526,512
+bouton (vagues) (dents de scie) « Reese DnB Sierra · 3 voces · sostenido » @ 308,620
+icône ☆ @ 526,620
+bouton (vagues) (créneaux) « Bajo riddim Cuadrado · sostenido » @ 308,728
+icône ☆ @ 526,728
+bouton (vagues) (dents de scie) « Bajo neuro Sierra · 3 voces · sostenido » @ 308,836
+icône ☆ @ 526,836
+bouton (vagues) (zigzag) « Sub puro Triángulo · sostenido » [coupé] @ 308,918
+icône ☆ [coupé] @ 526,927
+bouton (touches de piano) « Teclado » @ 502,993
+bouton (boussole) « Guía  · Pon un ritmo 14 % » ⌃ [état « plegado »] @ 308,1083
+icône (dossier ouvert) « Canciones » @ 64,1155
+icône ↶ « Deshacer » @ 176,1155
+icône ↷ « Rehacer » [désactivé] @ 266,1155
+bouton ▶ « la canción » @ 361,1155
+texte « 120 Tempo » @ 463,1155
+icône (trois points reliés) « Compartir » @ 560,1155
+onglet (ligne brisée et points) « Estructura » @ 56,1251
+onglet (touches de piano) « Sonidos » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Más » @ 559,1251
+texte « ●  REC » @ 384,1341
+texte « ✎  Anotar » @ 482,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 174,1341

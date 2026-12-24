@@ -1,0 +1,31 @@
+Écran 79 (1920x1200)
+dessin @ 960,600
+dessin @ 960,87
+texte « Siap dibagikan? » @ 637,159
+bouton « ↓ Lanjut di bawah » @ 1226,159
+icône ✕ @ 1374,159
+champ « Nama » contenu « Beat pertamaku » @ 960,262
+icône ✕ @ 1374,269
+texte « 2:08 » @ 546,349
+texte « 8 bagian » @ 640,354
+texte « Volume: −14,1, seperti musik streaming (−14 LUFS, level Spotify dan YouTube) » @ 877,382
+bouton ■ «  Stop » @ 1333,398
+texte « Yang terdengar sejauh ini: volume file bisa berbeda. » @ 877,409
+texte « detail » @ 1164,445
+bouton « ? » @ 1223,444
+interrupteur « Ganti nama lagu juga » [non coché] @ 960,520
+bouton « Streaming » @ 756,610
+bouton « Klub » @ 890,610
+bouton « Otomatis (gaya) » @ 1054,610
+bouton « Mati » [sélectionné] @ 1217,610
+bouton « ? » @ 1294,610
+texte « Target loudness » @ 590,610
+texte (rond coché) « Semua siap: tidak ada solo yang tertinggal, tidak ada trek yang di-mute. » @ 960,680
+bouton (clap de cinéma) «   Video untuk medsos · 30 dtk » @ 960,750
+bouton (notes sur une pile) « File lain Trek demi trek, MIDI, FLAC… di Mix » › @ 938,846
+bouton « ? » @ 1388,846
+bouton « M4A · untuk berbagi » [sélectionné] @ 639,960
+bouton « WAV · kualitas maks » @ 908,960
+bouton (trois points reliés) «   Bagikan » @ 960,1056
+bouton (dossier) « File-ku Temukan dan bagikan: M4A, WAV, video, .zip » › @ 938,1158
+bouton « ? » @ 1388,1158

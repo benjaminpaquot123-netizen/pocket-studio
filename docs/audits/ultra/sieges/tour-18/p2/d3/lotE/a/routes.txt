@@ -1,0 +1,10 @@
+dialogue:remix_home
+dialogue:« Remix »
+dialogue:remix_model_ask
+dialogue:remix_dest
+tab_Sons
+mixer/tab_Mix
+song_tracks/tab_Mix
+dialogue:effects_box_3
+rhythm/tab_Sons
+dialogue:strip_sheet

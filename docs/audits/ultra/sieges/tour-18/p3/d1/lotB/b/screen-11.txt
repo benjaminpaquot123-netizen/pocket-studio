@@ -1,0 +1,81 @@
+Écran 11 (900x1509)
+icône (dossier ouvert) ✓ « Ma chanson préférée تم الحفظ » @ 675,42
+bouton « محترف » @ 417,42
+bouton « A » ▾ @ 336,42
+icône ↶ @ 261,42
+icône ↷ [désactivé] @ 189,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+bouton « 120  BPM » @ 827,126
+icône « A المازورة 1/20 » ▾ @ 672,126
+bouton (flèches en boucle) « تكرار » [état « متوقف »] @ 141,126
+bouton « ? » @ 45,126
+onglet « الطبول 16 باد » @ 835,210
+onglet « الغناء الميكروفون » @ 708,210
+onglet « Ma chanson préférée أغنية » @ 515,210
+bouton « سينث » @ 340,210
+bouton « Reste 1 » ⋮ @ 207,210
+icône ♪ « الصوت » [coupé] @ 70,210
+image → @ 10,211
+texte « الجزء: A » @ 846,276
+bouton « لوحة المفاتيح » [sélectionné] @ 802,354
+bouton « النوتات » @ 660,354
+icône (poubelle et traits) «  مسح » [désactivé] @ 73,354
+bouton ● «  سجّل لحني » @ 707,447
+icône (chronomètre) «  1 » @ 477,447
+bouton (horloge et flèche) «  احفظ ما عزفته للتو » [désactivé] @ 247,447
+bouton « ? » @ 39,447
+icône − @ 238,564
+icône + @ 78,564
+texte « الأوكتاف 3 » @ 158,564
+titre « لوحة المفاتيح » @ 765,564
+bouton « ? » @ 694,564
+bouton « الكوردات » @ 798,648
+bouton « بادات الكوردات » @ 644,648
+bouton « أوكتافان » [sélectionné] @ 800,732
+bouton « أوكتاف واحد » @ 657,732
+bouton « السلّم » @ 526,732
+bouton @ 825,922
+bouton @ 799,867
+bouton @ 767,922
+bouton @ 741,867
+bouton @ 709,922
+bouton @ 682,867
+bouton @ 651,922
+bouton @ 593,922
+bouton @ 566,867
+bouton @ 535,922
+bouton @ 508,867
+bouton « دو » @ 477,922
+bouton @ 419,922
+bouton @ 391,867
+bouton @ 361,922
+bouton @ 333,867
+bouton @ 303,922
+bouton @ 274,867
+bouton @ 245,922
+bouton @ 187,922
+bouton @ 158,867
+bouton @ 129,922
+bouton @ 100,867
+bouton « دو » @ 71,922
+curseur [état « 0.0 نصف تون », à 50 %, poignée @ 406,1113] @ 406,1113
+texte « Bend » @ 819,1113
+curseur [coupé, état « 0% », à 0 %, poignée @ 765,1172] @ 406,1172
+texte « Mod. » [coupé] @ 819,1175
+bouton (boussole) « المرشد  · ضع إيقاعًا 5 % » ⌃ [état « مطويّ »] @ 450,1217
+icône (dossier ouvert) « الأغاني » @ 852,1291
+icône ↶ « تراجع » @ 701,1291
+icône ↷ « إعادة » [désactivé] @ 556,1291
+bouton ▶ « الأغنية » @ 411,1291
+texte « 120 السرعة » @ 260,1291
+icône (trois points reliés) « مشاركة » @ 109,1291
+onglet (ligne brisée et points) « البنية » @ 814,1389
+onglet (touches de piano) « الأصوات » [sélectionné] @ 631,1389
+onglet (curseurs) « المكس » @ 449,1389
+onglet (neuf points) « المباشر » @ 267,1389
+onglet ⋮ « المزيد » @ 85,1389
+texte « ●  REC » @ 228,1479
+texte « ✎  دوّن » @ 132,1479
+texte « ⋯ » @ 48,1479
+texte « وضع الملاحظات » @ 582,1479

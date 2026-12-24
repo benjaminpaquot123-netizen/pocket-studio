@@ -1,0 +1,43 @@
+Écran 22 (1920x1200)
+dessin @ 960,36
+texte « Accords du morceau » @ 668,93
+texte « Tonalité : Si mineure. Les pistes qui suivent changent avec les accords, dans toutes les parties. » @ 960,159
+bouton « Appliquer à tout le morceau » [désactivé] @ 881,240
+bouton « Fermer » @ 1343,240
+texte « Touche une progression : tu l'entends tout de suite, sur tout le morceau, avant de l'appliquer. » @ 923,304
+texte « Progression pour tout le morceau » @ 672,348
+bouton « i–v–VI–iv  ·  Si m Fa♯ m Sol Mi m » @ 690,414
+bouton « VI–iv–i–v  ·  Sol Mi m Si m Fa♯ m » @ 1071,414
+bouton « iv–v–i–i  ·  Mi m Fa♯ m Si m Si m » @ 688,495
+bouton « i–VI–III–VII  ·  Si m Sol Ré La » @ 1045,495
+bouton « i–iv–v–i  ·  Si m Mi m Fa♯ m Si m » @ 688,576
+texte « Partie par partie (une case = une mesure) » @ 712,642
+texte « A · Intro » @ 544,687
+bouton « Si m » @ 546,744
+bouton « Sol » @ 636,744
+bouton « Ré » @ 726,744
+bouton « La » @ 816,744
+texte « B · Couplet » @ 560,810
+bouton « Si m » @ 546,867
+bouton « Sol » @ 636,867
+bouton « Ré » @ 726,867
+bouton « La » @ 816,867
+bouton « Si m » @ 906,867
+bouton « Sol » @ 996,867
+bouton « Ré » @ 1086,867
+bouton « La » @ 1176,867
+texte « E · Pré-refrain » @ 575,933
+bouton « Si m » @ 546,990
+bouton « Sol » @ 636,990
+bouton « Ré » @ 726,990
+bouton « La » @ 816,990
+texte « C · Refrain » @ 558,1056
+bouton « Si m » @ 546,1113
+bouton « Sol » @ 636,1113
+bouton « Ré » @ 726,1113
+bouton « La » @ 816,1113
+bouton « Si m » @ 906,1113
+bouton « Sol » @ 996,1113
+bouton « Ré » @ 1086,1113
+bouton « La » @ 1176,1113
+texte « F · Refrain 2 » @ 565,1179

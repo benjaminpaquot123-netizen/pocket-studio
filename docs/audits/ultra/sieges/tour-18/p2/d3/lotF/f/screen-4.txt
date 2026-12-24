@@ -1,0 +1,8 @@
+Écran 4 (540x1170)
+texte « Nouveau morceau » @ 306,84
+icône ← @ 54,84
+image ♪ @ 0,0
+bouton (éclair) « Fais-moi un morceau Choisis un style : l'appli fait le morceau, le Guide t'aide à le finir. » → @ 270,417
+texte « Nom du morceau : celui du style, ou « Mon projet 1 »  ✎ » @ 270,766
+bouton (chapeau de diplômé) → « J'apprends Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » [coupé] @ 270,973
+bouton « ↓ 4 autres » @ 373,1104

@@ -1,0 +1,74 @@
+Écran 89 (616x1371)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 150,42
+bouton « 专业 » @ 333,42
+bouton « A » ▾ @ 413,42
+bouton ● @ 488,42
+bouton ■ « 这个段落 » @ 565,42
+bouton « 96  BPM » @ 74,123
+icône (flèches en boucle) « A 循环中 1/4 » [désactivé] @ 220,123
+bouton « ? » @ 571,123
+onglet « Remix 分离 » [coupé] @ 72,205
+bouton « 温暖 Pad 夜色慢开 » ⋮ @ 231,205
+icône ♪ « 音色 » @ 398,206
+bouton « 音轨 2 808 » @ 530,205
+image ← @ 10,206
+image → @ 605,206
+texte « 段落：A » @ 71,275
+bouton « C » [coupé] @ 61,395
+bouton [coupé] @ 80,351
+bouton [coupé] @ 99,395
+bouton [coupé] @ 118,351
+bouton [coupé] @ 137,395
+bouton [coupé] @ 175,395
+bouton [coupé] @ 194,351
+bouton [coupé] @ 213,395
+bouton [coupé] @ 232,351
+bouton [coupé] @ 251,395
+bouton [coupé] @ 270,351
+bouton [coupé] @ 289,395
+bouton « C » [coupé] @ 327,395
+bouton [coupé] @ 346,351
+bouton [coupé] @ 365,395
+bouton [coupé] @ 384,351
+bouton [coupé] @ 403,395
+bouton [coupé] @ 441,395
+bouton [coupé] @ 460,351
+bouton [coupé] @ 479,395
+bouton [coupé] @ 498,351
+bouton [coupé] @ 517,395
+bouton [coupé] @ 536,351
+bouton [coupé] @ 555,395
+texte « 弯音 » @ 81,536
+curseur [état « 0.0 个半音 », à 50 %, poignée @ 351,536] @ 351,536
+texte « 调制 » @ 81,608
+curseur [état « 0% », à 0 %, poignée @ 135,608] @ 351,608
+bouton « 延音 » @ 95,680
+bouton « 琶音 » @ 210,680
+texte « 音轨的音色（所有音符都一样） » @ 201,779
+titre « 乐器 » @ 113,859
+bouton « ? » @ 161,859
+onglet (curseurs) « 合成器 » [sélectionné] @ 119,923
+onglet (rond relié à des points) « Plaits » @ 278,923
+onglet (barres de son) « 采样 » @ 422,923
+onglet (touches de piano) « 真实乐器 » [coupé] @ 534,923
+titre « 即弹即用的音色 » @ 153,1034
+icône ← [coupé] @ 78,1090
+texte « Lead » [coupé] @ 344,1094
+icône (dossier ouvert) « 歌曲 » @ 48,1151
+icône ↶ « 撤销 » [désactivé] @ 152,1151
+icône ↷ « 重做 » [désactivé] @ 249,1151
+bouton ■ « 歌曲 » @ 347,1151
+texte « 96 速度 » @ 451,1151
+icône (trois points reliés) « 分享 » @ 554,1151
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » [sélectionné] @ 181,1251
+onglet (curseurs) « 混音 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « 你有 4 小节来弹你的旋律，然后它会重新开始。 » @ 253,204
+texte « 知道了 » @ 549,223
+texte « 你的旋律现在是 4 小节。 » @ 160,259
+texte « ●  REC » @ 387,1341
+texte « ✎  记一笔 » @ 483,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 175,1341

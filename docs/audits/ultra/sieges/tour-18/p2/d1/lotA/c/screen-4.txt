@@ -1,0 +1,124 @@
+Écran 4 (588x1278)
+icône ← @ 51,45
+texte « REC » @ 528,45
+texte « Pad Live » @ 262,45
+bouton « ? » @ 463,45
+bouton ▶ @ 185,125
+texte « 124 टेम्पो » @ 339,124
+icône − @ 272,125
+icône + @ 407,125
+bouton (notes sur une pile) « पार्टी » @ 321,216
+bouton ★ « चुनौती » @ 525,216
+onglet « A » [sélectionné] @ 51,216
+onglet « B » @ 108,216
+onglet « C » @ 165,216
+onglet « D » @ 222,216
+bouton « ? » @ 452,216
+bouton @ 77,329
+dessin « पैड सेटिंग्स, पैड A1 » @ 37,288
+image (curseurs) @ 37,288
+texte « लूप » @ 104,292
+texte « किक लूप » @ 75,362
+bouton @ 205,329
+dessin « पैड सेटिंग्स, पैड A2 » @ 165,288
+image (curseurs) @ 165,288
+texte « हिट » @ 231,292
+texte « Clap » @ 187,361
+bouton @ 333,329
+dessin « पैड सेटिंग्स, पैड A3 » @ 293,288
+image (curseurs) @ 293,288
+texte « लूप » @ 360,292
+texte « Acid 303 लूप » @ 333,351
+bouton @ 461,329
+dessin « पैड सेटिंग्स, पैड A4 » @ 421,288
+image (curseurs) @ 421,288
+texte « लूप » @ 488,292
+texte « बेस लूप » @ 453,361
+bouton ▶ @ 550,329
+bouton @ 77,459
+dessin « पैड सेटिंग्स, पैड A5 » @ 37,418
+image (curseurs) @ 37,418
+texte « हिट » @ 103,422
+texte « हॉर्न » @ 48,491
+bouton @ 205,459
+dessin « पैड सेटिंग्स, पैड A6 » @ 165,418
+image (curseurs) @ 165,418
+texte « हिट » @ 231,422
+texte « लेज़र » @ 184,491
+bouton @ 333,459
+dessin « पैड सेटिंग्स, पैड A7 » @ 293,418
+image (curseurs) @ 293,418
+texte « हिट » @ 359,422
+texte « सायरन » @ 322,491
+bouton @ 461,459
+dessin « पैड सेटिंग्स, पैड A8 » @ 421,418
+image (curseurs) @ 421,418
+texte « हिट » @ 487,422
+texte « नारा “Go go go!” » @ 461,481
+bouton ▶ @ 550,459
+bouton @ 77,589
+dessin « पैड सेटिंग्स, पैड A9 » @ 37,548
+image (curseurs) @ 37,548
+texte « हिट » @ 103,552
+texte « Kick » @ 58,621
+bouton @ 205,589
+dessin « पैड सेटिंग्स, पैड A10 » @ 165,548
+image (curseurs) @ 165,548
+texte « हिट » @ 231,552
+texte « Snare » @ 195,621
+bouton @ 333,589
+dessin « पैड सेटिंग्स, पैड A11 » @ 293,548
+image (curseurs) @ 293,548
+texte « हिट » @ 359,552
+texte « Hi-hat » @ 326,621
+bouton @ 461,589
+dessin « पैड सेटिंग्स, पैड A12 » @ 421,548
+image (curseurs) @ 421,548
+texte « हिट » @ 487,552
+texte « Open hi-hat » @ 461,611
+bouton ▶ @ 550,589
+bouton @ 77,719
+dessin « पैड सेटिंग्स, पैड A13 » @ 37,678
+image (curseurs) @ 37,678
+texte « हिट » @ 103,682
+texte « बिल्ड-अप » @ 77,753
+bouton @ 205,719
+dessin « पैड सेटिंग्स, पैड A14 » @ 165,678
+image (curseurs) @ 165,678
+texte « हिट » @ 231,682
+texte « Impact » @ 203,751
+bouton @ 333,719
+dessin « पैड सेटिंग्स, पैड A15 » @ 293,678
+image (curseurs) @ 293,678
+texte « हिट » @ 359,682
+texte « ड्रॉप » @ 306,751
+bouton @ 461,719
+dessin « पैड सेटिंग्स, पैड A16 » @ 421,678
+image (curseurs) @ 421,678
+texte « हिट » @ 487,682
+texte « “Go!” » @ 450,751
+bouton ▶ @ 550,719
+icône − @ 182,827
+icône + @ 407,827
+texte « 124 टेम्पो » @ 294,827
+bouton « ? » @ 183,900
+texte « लाइव इफ़ेक्ट्स » @ 89,901
+texte « दबाकर रखो » @ 511,901
+bouton @ 106,983
+texte « फ़िल्टर » @ 106,967
+texte « नीचा ↔ ऊँचा » @ 106,1004
+bouton @ 294,983
+texte « इको » @ 294,967
+texte « निकलते समय » @ 294,1004
+bouton @ 482,983
+texte « रोल » @ 482,967
+texte « 1/16 » @ 482,1004
+texte « ● REC: तुम्हारा परफ़ॉर्मेंस, “गाना” में · नीचे: तुम्हारा लूप, पैड पर या ब्लॉक में » @ 294,1083
+bouton ■ « सब रोको » @ 66,1167
+bouton « जो बजा रहा हूँ, रिकॉर्ड करो » @ 273,1167
+bouton ⋯ « और » @ 528,1167
+bouton « ? » @ 454,1167
+texte « ●  REC » @ 358,1248
+texte « ✎  नोट करो » @ 455,1248
+texte « ⋯ » @ 540,1248
+texte « प्रतिक्रिया मोड » @ 161,1248

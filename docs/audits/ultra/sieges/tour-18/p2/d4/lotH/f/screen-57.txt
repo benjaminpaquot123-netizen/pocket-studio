@@ -1,0 +1,24 @@
+Écran 57 (1035x1243)
+texte « Undo » @ 687,23
+texte « My projects » @ 562,100
+texte « Record » @ 764,107
+texte « Play from a part » @ 489,152
+texte « Loop the part » @ 713,172
+texte « Play this part » @ 892,197
+texte « Play · hold: Fill » @ 520,212
+texte « Tempo » @ 51,251
+texte « Change the view » @ 185,278
+texte « Change the sound » @ 205,449
+texte « 2 taps: open » @ 224,619
+texte « The Guide: where your song stands » @ 947,858
+bouton « Hide the labels » @ 380,873
+bouton « 🐞 Report a bug » @ 649,873
+texte « Order of the parts » @ 69,1022
+texte « Your tracks » @ 309,1034
+texte « Volumes » @ 518,1034
+texte « Play live » @ 727,1034
+texte « Projects, help » @ 936,1034
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

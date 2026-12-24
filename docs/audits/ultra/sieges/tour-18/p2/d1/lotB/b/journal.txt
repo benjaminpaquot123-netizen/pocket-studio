@@ -1,0 +1,557 @@
+#0 SIEGE lang=it device=phone360 font=130 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=11.8 simule_s=2.4 jvm_s=24.5 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 2f565a1502 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 436 1056
+#1 DOIGT scroll_hint « ↓ 6 altri »
+#2 ROUTE welcome | MODE simple | EMPREINTE a135a2ecc2 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 436 1056
+#2 DOIGT scroll_hint « ↓ 3 altri »
+#3 ROUTE welcome | MODE simple | EMPREINTE 8a59877aaf | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 270 200 270 1000
+#3 DOIGT launch_padlive « Pad Live »
+#4 ROUTE welcome | MODE simple | EMPREINTE bf16965295 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > glisse 270 200 270 1000
+#4 DOIGT rien
+#5 ROUTE welcome | MODE simple | EMPREINTE 2784553081 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 270 621
+#5 DOIGT welcome_learn « Imparo »
+#6 ROUTE mode_step | MODE simple | EMPREINTE f52d801e90 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 270 618
+#6 DOIGT mode_card_simple « Semplice »
+#7 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE 0e586f13b6 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 463 508
+#7 DOIGT tuto_family_Autres « Altri »
+#8 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE 5f348bc638 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 270 1014
+#8 DOIGT tuto_style_pop « Pop »
+#9 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 57607a76d4 | project=p-57c1d126 tuto=pop/Facile active=true step=ref done=0 chapters=- playing=false
+#9 SON Son : rien ne joue.
+#9 LAYOUT CUT « Semplice » ellipsized (« … »)
+#9 > touche 95 716
+#9 DOIGT tuto_why « ▸ Perché? »
+#10 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 559611ab4a | project=p-57c1d126 tuto=pop/Facile active=true step=ref done=0 chapters=- playing=false
+#10 SON Son : rien ne joue.
+#10 LAYOUT CUT « Parte: A » lines cut (taller than its box) + drawn past its parent's edge (down, 6 dp shown of 27)
+#10 LAYOUT TARGET « Parte: A Cambia parte » 95 x 6 dp (touch 95 x 48)
+#10 > touche 270 784
+#10 DOIGT tuto_listen «  Ascolta l'esempio »
+#11 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE f9bd2441eb | project=p-57c1d126 tuto=pop/Facile active=true step=ref done=0 chapters=- playing=false
+#11 SON Son : l'exemple du tuto joue (encore 7 s).
+#11 > touche 440 868
+#11 DOIGT tuto_next « Avanti  »
+#12 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE b536653d56 | project=p-57c1d126 tuto=pop/Facile active=true step=tempo done=1 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 > touche 270 675
+#12 DOIGT tuto_do «   Lo faccio io »
+#13 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 6d1fd180a1 | project=p-57c1d126 tuto=pop/Facile active=true step=tempo done=1 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « Tempo » over the touchable « Chiudi pannello » (82 x 32 dp)
+#13 LAYOUT OVERLAP « ? » over the touchable « Chiudi pannello » (9 x 19 dp)
+#13 LAYOUT OVERLAP « Chiudi » over the touchable « Chiudi pannello » (58 x 27 dp)
+#13 LAYOUT OVERLAP « 120 » over the touchable « Chiudi pannello » (86 x 53 dp)
+#13 LAYOUT OVERLAP «  BPM » over the touchable « Chiudi pannello » (50 x 31 dp)
+#13 LAYOUT OVERLAP « Tra 40 e 300 » over the touchable « Chiudi pannello » (116 x 27 dp)
+#13 LAYOUT OVERLAP « 70 » over the touchable « Chiudi pannello » (25 x 24 dp)
+#13 LAYOUT OVERLAP « 90 » over the touchable « Chiudi pannello » (25 x 24 dp)
+#13 LAYOUT OVERLAP « 120 » over the touchable « Chiudi pannello » (38 x 24 dp)
+#13 LAYOUT OVERLAP « 140 » over the touchable « Chiudi pannello » (38 x 24 dp)
+#13 LAYOUT OVERLAP « 174 » over the touchable « Chiudi pannello » (38 x 24 dp)
+#13 LAYOUT OVERLAP « ½ » over the touchable « Chiudi pannello » (17 x 31 dp)
+#13 LAYOUT OVERLAP « ×2 » over the touchable « Chiudi pannello » (26 x 31 dp)
+#13 LAYOUT OVERLAP « 1 » over the touchable « Chiudi pannello » (16 x 30 dp)
+#13 LAYOUT OVERLAP « 2 » over the touchable « Chiudi pannello » (16 x 30 dp)
+#13 LAYOUT OVERLAP « 3 » over the touchable « Chiudi pannello » (16 x 30 dp)
+#13 LAYOUT OVERLAP « 4 » over the touchable « Chiudi pannello » (16 x 30 dp)
+#13 LAYOUT OVERLAP « 5 » over the touchable « Chiudi pannello » (16 x 30 dp)
+#13 LAYOUT OVERLAP « 6 » over the touchable « Chiudi pannello » (16 x 30 dp)
+#13 LAYOUT OVERLAP « 7 » over the touchable « Chiudi pannello » (16 x 30 dp)
+#13 LAYOUT OVERLAP « 8 » over the touchable « Chiudi pannello » (16 x 30 dp)
+#13 LAYOUT OVERLAP « 9 » over the touchable « Chiudi pannello » (16 x 30 dp)
+#13 LAYOUT OVERLAP « 0 » over the touchable « Chiudi pannello » (16 x 30 dp)
+#13 LAYOUT OVERLAP « OK » over the touchable « Chiudi pannello » (37 x 30 dp)
+#13 LAYOUT OVERLAP « Batti a tempo » over the touchable « Chiudi pannello » (128 x 31 dp)
+#13 LAYOUT OVERLAP « Tocca qui a ogni battito: il tempo segue. » over the touchable « Chiudi pannello » (259 x 48 dp)
+#13 > touche 170 331
+#13 DOIGT help_Regolare il tempo « Cos'è “Regolare il tempo”? »
+#13 AIDE help_Regolare
+#14 ROUTE dialogue:« Regolare il tempo » | MODE simple | EMPREINTE 77e2872325 | project=p-57c1d126 tuto=pop/Facile active=true step=tempo done=1 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 LAYOUT CONTRAST « Capito » 2.64:1 (needs 4.5:1, 14 sp)
+#14 > touche 441 764
+#14 DOIGT #1780 « Capito »
+#15 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 6d1fd180a1 | project=p-57c1d126 tuto=pop/Facile active=true step=tempo done=1 chapters=- playing=false
+#15 SON Son : rien ne joue.
+#15 > touche 103 737
+#15 DOIGT tempo_key_1 « 1 »
+#16 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 83e77b274f | project=p-57c1d126 tuto=pop/Facile active=true step=tempo done=1 chapters=- playing=false
+#16 SON Son : rien ne joue.
+#16 LAYOUT OVERLAP « 1 » over the touchable « Chiudi pannello » (29 x 53 dp)
+#16 > touche 103 737
+#16 DOIGT tempo_key_1 « 1 »
+#17 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 388c4a6830 | project=p-57c1d126 tuto=pop/Facile active=true step=tempo done=1 chapters=- playing=false
+#17 SON Son : rien ne joue.
+#17 LAYOUT OVERLAP « 11 » over the touchable « Chiudi pannello » (57 x 53 dp)
+#17 > touche 437 818
+#17 DOIGT tempo_key_6 « 6 »
+#18 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 1fe11071d1 | project=p-57c1d126 tuto=pop/Facile active=true step=tempo done=1 chapters=- playing=false
+#18 SON Son : rien ne joue.
+#18 LAYOUT OVERLAP « 116 » over the touchable « Chiudi pannello » (86 x 53 dp)
+#18 > touche 437 980
+#18 DOIGT tempo_key_ok « OK »
+#19 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ec4b691ce4 | project=p-57c1d126 tuto=pop/Facile active=true step=tempo done=2 chapters=- playing=false
+#19 SON Son : rien ne joue.
+#19 > touche 495 123
+#19 DOIGT help_labels_button « Etichetta la schermata »
+#19 AIDE help_labels_button
+#20 ROUTE help_labels | MODE simple | EMPREINTE e6ff17a50c | project=p-57c1d126 tuto=pop/Facile active=true step=tempo done=2 chapters=- playing=false
+#20 SON Son : rien ne joue.
+#20 LAYOUT OVERLAP « Tempo » over « Volumi » (39 x 6 dp)
+#20 LAYOUT OVERLAP « Registra » over the touchable « Modalità Semplice. Tocca per cambiare mo » (53 x 10 dp)
+#20 LAYOUT OVERLAP « Tempo » over the touchable « Cambia parte » (48 x 19 dp)
+#20 LAYOUT OVERLAP « Parti e tracce » over the touchable « Annulla l'ultima azione » (44 x 35 dp)
+#20 LAYOUT OVERLAP « Ritmo » over the touchable « Ripristina » (40 x 19 dp)
+#20 LAYOUT OVERLAP « Suona, registra » over the touchable « Suona il brano Suona il brano » (57 x 37 dp)
+#20 LAYOUT OVERLAP « Volumi » over the touchable « Tempo: 116 battiti al minuto Cambia il t » (48 x 19 dp)
+#20 LAYOUT OVERLAP « File o video » over the touchable « Più scelte » (36 x 39 dp)
+#20 LAYOUT CONTRAST « Ritmo » 3.62:1 (needs 4.5:1, 11 sp)
+#20 > touche 495 123
+#20 DOIGT rien
+#21 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ec4b691ce4 | project=p-57c1d126 tuto=pop/Facile active=true step=tempo done=2 chapters=- playing=false
+#21 SON Son : rien ne joue.
+#21 > touche 270 857
+#21 DOIGT tuto_next_folded « Riuscito »
+#22 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE a175650c6a | project=p-57c1d126 tuto=pop/Facile active=true step=key done=2 chapters=- playing=false
+#22 SON Son : rien ne joue.
+#22 > touche 270 663
+#22 DOIGT tuto_do « Lo faccio io »
+#23 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 4220cd7129 | project=p-57c1d126 tuto=pop/Facile active=true step=key done=2 chapters=- playing=false
+#23 SON Son : rien ne joue.
+#23 LAYOUT OVERLAP « Tonalità del brano » over the touchable « Chiudi pannello » (210 x 32 dp)
+#23 LAYOUT OVERLAP « Tonalità del brano: nessuna » over the touchable « Chiudi pannello » (245 x 27 dp)
+#23 LAYOUT OVERLAP « Il tutorial chiede: Mi · Maggiore. » over the touchable « Chiudi pannello » (279 x 27 dp)
+#23 LAYOUT OVERLAP « Scala » over the touchable « Chiudi pannello » (49 x 27 dp)
+#23 LAYOUT OVERLAP « Maggiore » over the touchable « Chiudi pannello » (88 x 31 dp)
+#23 LAYOUT OVERLAP « Minore » over the touchable « Chiudi pannello » (65 x 31 dp)
+#23 LAYOUT OVERLAP « Dorica » over the touchable « Chiudi pannello » (62 x 31 dp)
+#23 LAYOUT OVERLAP « Penta minore » over the touchable « Chiudi pannello » (124 x 31 dp)
+#23 LAYOUT OVERLAP « Penta maggiore » over the touchable « Chiudi pannello » (147 x 31 dp)
+#23 LAYOUT OVERLAP « Blues » over the touchable « Chiudi pannello » (52 x 31 dp)
+#23 LAYOUT OVERLAP « Frigia » over the touchable « Chiudi pannello » (52 x 31 dp)
+#23 LAYOUT OVERLAP « Minore armonica » over the touchable « Chiudi pannello » (158 x 31 dp)
+#23 LAYOUT OVERLAP « Tonica » over the touchable « Chiudi pannello » (59 x 27 dp)
+#23 LAYOUT OVERLAP « Do » over the touchable « Chiudi pannello » (27 x 31 dp)
+#23 LAYOUT OVERLAP « Do♯ » over the touchable « Chiudi pannello » (38 x 31 dp)
+#23 LAYOUT OVERLAP « Re » over the touchable « Chiudi pannello » (24 x 31 dp)
+#23 LAYOUT OVERLAP « Mi♭ » over the touchable « Chiudi pannello » (29 x 31 dp)
+#23 LAYOUT OVERLAP « Mi » over the touchable « Chiudi pannello » (23 x 31 dp)
+#23 LAYOUT OVERLAP « Fa » over the touchable « Chiudi pannello » (23 x 31 dp)
+#23 LAYOUT OVERLAP « Fa♯ » over the touchable « Chiudi pannello » (34 x 31 dp)
+#23 LAYOUT OVERLAP « Sol » over the touchable « Chiudi pannello » (29 x 31 dp)
+#23 LAYOUT OVERLAP « La♭ » over the touchable « Chiudi pannello » (29 x 31 dp)
+#23 LAYOUT OVERLAP « La » over the touchable « Chiudi pannello » (23 x 31 dp)
+#23 LAYOUT OVERLAP « Si♭ » over the touchable « Chiudi pannello » (24 x 31 dp)
+#23 LAYOUT OVERLAP « Si » over the touchable « Chiudi pannello » (17 x 31 dp)
+#23 LAYOUT OVERLAP « Fatto! Il colore del brano è scelto. » over the touchable « Chiudi pannello » (249 x 61 dp)
+#23 LAYOUT OVERLAP « Torna al tutorial » over the touchable « Chiudi pannello » (144 x 11 dp)
+#23 > touche 120 404
+#23 DOIGT tuto_scale_Major « Maggiore »
+#24 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 4f387a93ec | project=p-57c1d126 tuto=pop/Facile active=true step=key done=2 chapters=- playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT OVERLAP « Tonalità del brano: ? · Maggiore » over the touchable « Chiudi pannello » (279 x 27 dp)
+#24 LAYOUT OVERLAP « Maggiore » over the touchable « Chiudi pannello » (92 x 31 dp)
+#24 > touche 69 871
+#24 DOIGT tuto_root_4 « Mi »
+#25 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 6d92494328 | project=p-57c1d126 tuto=pop/Facile active=true step=key done=3 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 LAYOUT OVERLAP « Tonalità del brano » over the touchable « Chiudi pannello » (210 x 12 dp)
+#25 LAYOUT OVERLAP « Chiudi » over the touchable « Chiudi pannello » (58 x 10 dp)
+#25 LAYOUT OVERLAP « Tonalità del brano: Mi · Maggiore » over the touchable « Chiudi pannello » (291 x 27 dp)
+#25 LAYOUT OVERLAP « Mi » over the touchable « Chiudi pannello » (24 x 31 dp)
+#25 LAYOUT OVERLAP « Torna al tutorial » over the touchable « Chiudi pannello » (144 x 27 dp)
+#25 > touche 270 1131
+#25 DOIGT tuto_key_continue « Torna al tutorial »
+#26 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5ac23c43b3 | project=p-57c1d126 tuto=pop/Facile active=true step=key done=3 chapters=1 playing=false
+#26 SON Son : rien ne joue.
+#26 LAYOUT CUT « Bravo, capitolo finito! » ellipsized (« … »)
+#26 > touche 397 857
+#26 DOIGT tuto_chapter_next_folded « Capitolo successivo »
+#27 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE c795d79f23 | project=p-57c1d126 tuto=pop/Facile active=true step=ready done=3 chapters=1 playing=false
+#27 SON Son : rien ne joue.
+#27 > touche 270 784
+#27 DOIGT tuto_mark «   Ho capito »
+#28 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5c529f3618 | project=p-57c1d126 tuto=pop/Facile active=true step=kick_do done=4 chapters=1 playing=false
+#28 SON Son : rien ne joue.
+#28 > touche 270 603
+#28 DOIGT tuto_text_more « Continua a leggere »
+#29 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f68c29fdae | project=p-57c1d126 tuto=pop/Facile active=true step=kick_do done=4 chapters=1 playing=false
+#29 SON Son : rien ne joue.
+#29 > touche 270 655
+#29 DOIGT tuto_text_more « Continua a leggere »
+#30 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 02dd15c138 | project=p-57c1d126 tuto=pop/Facile active=true step=kick_do done=4 chapters=1 playing=false
+#30 SON Son : rien ne joue.
+#30 > touche 67 408
+#30 DOIGT step_0 « Kick, Passo 1 »
+#31 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e2632d54f3 | project=p-57c1d126 tuto=pop/Facile active=true step=kick_do done=4 chapters=1 playing=false
+#31 SON Son : rien ne joue.
+#31 > touche 124 408
+#31 DOIGT step_1 « Kick, Passo 2 »
+#32 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0b62c0cf52 | project=p-57c1d126 tuto=pop/Facile active=true step=kick_do done=4 chapters=1 playing=false
+#32 SON Son : rien ne joue.
+#32 > touche 124 448
+#32 DOIGT step_1 « Kick, Passo 2 »
+#33 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e2632d54f3 | project=p-57c1d126 tuto=pop/Facile active=true step=kick_do done=4 chapters=1 playing=false
+#33 SON Son : rien ne joue.
+#33 > touche 298 408
+#33 DOIGT step_4 « Kick, Passo 5 »
+#34 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE cb71e67e16 | project=p-57c1d126 tuto=pop/Facile active=true step=kick_do done=4 chapters=1 playing=false
+#34 SON Son : rien ne joue.
+#34 > touche 67 454
+#34 DOIGT step_8 « Kick, Passo 9 »
+#35 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 61132ba41a | project=p-57c1d126 tuto=pop/Facile active=true step=kick_do done=4 chapters=1 playing=false
+#35 SON Son : rien ne joue.
+#35 > touche 298 454
+#35 DOIGT step_12 « Kick, Passo 13 »
+#36 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE abbf055067 | project=p-57c1d126 tuto=pop/Facile active=true step=kick_do done=5 chapters=1,2 playing=false
+#36 SON Son : rien ne joue.
+#36 > touche 274 953
+#36 DOIGT thumb_play « Suona il brano »
+#37 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2010d9e4b1 | project=p-57c1d126 tuto=pop/Facile active=true step=kick_do done=5 chapters=1,2 playing=true
+#37 SON Son : la musique du projet joue en boucle.
+#37 > touche 480 953
+#37 DOIGT thumb_more « Più scelte »
+#38 ROUTE ? | MODE simple | EMPREINTE 33457edb3b | project=p-57c1d126 tuto=pop/Facile active=true step=kick_do done=5 chapters=1,2 playing=false
+#38 SON Son : rien ne joue.
+#38 > touche 270 771
+#38 DOIGT tuto_text_less « Riduci »
+#39 ROUTE ? | MODE simple | EMPREINTE 0c87071662 | project=p-57c1d126 tuto=pop/Facile active=true step=kick_do done=5 chapters=1,2 playing=false
+#39 SON Son : rien ne joue.
+#39 > touche 483 430
+#39 DOIGT tuto_fold
+#40 ROUTE ? | MODE simple | EMPREINTE eca51299ec | project=p-57c1d126 tuto=pop/Facile active=true step=kick_do done=5 chapters=1,2 playing=false
+#40 SON Son : rien ne joue.
+#40 > touche 397 857
+#40 DOIGT tuto_chapter_next_folded « Capitolo successivo »
+#41 ROUTE ? | MODE simple | EMPREINTE 94b4a01f87 | project=p-57c1d126 tuto=pop/Facile active=true step=snare_do done=5 chapters=1,2 playing=false
+#41 SON Son : rien ne joue.
+#41 LAYOUT CUT « Tocca a te: sul pad “Rullante”, tocca le caselle tratteggiate. » ellipsized (« … »)
+#41 > touche 270 857
+#41 DOIGT tuto_folded_text « Tocca a te: sul pad “Rullante”, tocca le »
+#42 ROUTE tuto_panel | MODE simple | EMPREINTE 46d68cb387 | project=p-57c1d126 tuto=pop/Facile active=true step=snare_do done=5 chapters=1,2 playing=false
+#42 SON Son : rien ne joue.
+#42 > touche 270 675
+#42 DOIGT tuto_do «   Lo faccio io »
+#43 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 25f0602123 | project=p-57c1d126 tuto=pop/Facile active=true step=snare_do done=5 chapters=1,2 playing=false
+#43 SON Son : rien ne joue.
+#43 > touche 298 408
+#43 DOIGT step_4 « Rullante, Passo 5 »
+#44 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0e1406f69e | project=p-57c1d126 tuto=pop/Facile active=true step=snare_do done=5 chapters=1,2 playing=false
+#44 SON Son : rien ne joue.
+#44 LAYOUT CONTRAST « 5 » 4.38:1 (needs 4.5:1, 10 sp)
+#44 > touche 298 479
+#44 DOIGT step_12 « Rullante, Passo 13 »
+#45 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d567f2126b | project=p-57c1d126 tuto=pop/Facile active=true step=snare_do done=6 chapters=1,2 playing=false
+#45 SON Son : rien ne joue.
+#45 > touche 49 1050
+#45 DOIGT tab_simple_Morceau « Il mio brano »
+#46 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE d1d8b0cb45 | project=p-57c1d126 tuto=pop/Facile active=true step=snare_do done=6 chapters=1,2 playing=false
+#46 SON Son : rien ne joue.
+#46 > touche 234 555
+#46 DOIGT help_Brano « Cos'è “Brano”? »
+#46 AIDE help_Brano
+#47 ROUTE dialogue:« Brano » | MODE simple | EMPREINTE 171c5da12a | project=p-57c1d126 tuto=pop/Facile active=true step=snare_do done=6 chapters=1,2 playing=false
+#47 SON Son : rien ne joue.
+#47 > touche 441 764
+#47 DOIGT #2732 « Capito »
+#48 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE d1d8b0cb45 | project=p-57c1d126 tuto=pop/Facile active=true step=snare_do done=6 chapters=1,2 playing=false
+#48 SON Son : rien ne joue.
+#48 > touche 271 1050
+#48 DOIGT tab_simple_Clavier « Tastiera »
+#49 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 8297d86eb0 | project=p-57c1d126 tuto=pop/Facile active=true step=snare_do done=6 chapters=1,2 playing=false
+#49 SON Son : rien ne joue.
+#49 LAYOUT TARGET « Mi 3 Suona » 21 x 128 dp (touch 48 x 128)
+#49 LAYOUT TARGET « La 3 Suona » 21 x 128 dp (touch 48 x 128)
+#49 LAYOUT TARGET « Si 3 Suona » 21 x 128 dp (touch 48 x 128)
+#49 LAYOUT TARGET « Mi 4 Suona » 21 x 128 dp (touch 48 x 128)
+#49 LAYOUT TARGET « La 4 Suona » 21 x 128 dp (touch 48 x 128)
+#49 LAYOUT TARGET « Si 4 Suona » 21 x 128 dp (touch 48 x 128)
+#49 LAYOUT TARGET « Do♯ 3 Suona » 15 x 78 dp (touch 48 x 78)
+#49 LAYOUT TARGET « Re♯ 3 Suona » 15 x 78 dp (touch 48 x 78)
+#49 LAYOUT TARGET « Fa♯ 3 Suona » 15 x 78 dp (touch 48 x 78)
+#49 LAYOUT TARGET « Sol♯ 3 Suona » 15 x 78 dp (touch 48 x 78)
+#49 LAYOUT TARGET « Do♯ 4 Suona » 15 x 78 dp (touch 48 x 78)
+#49 LAYOUT TARGET « Re♯ 4 Suona » 15 x 78 dp (touch 48 x 78)
+#49 LAYOUT TARGET « Fa♯ 4 Suona » 15 x 78 dp (touch 48 x 78)
+#49 LAYOUT TARGET « Sol♯ 4 Suona » 15 x 78 dp (touch 48 x 78)
+#49 > touche 381 1050
+#49 DOIGT tab_simple_Mix « Mix »
+#50 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 9cc496742d | project=p-57c1d126 tuto=pop/Facile active=true step=snare_do done=6 chapters=1,2 playing=false
+#50 SON Son : rien ne joue.
+#50 > touche 291 267
+#50 DOIGT help_Parte in loop « Cos'è “Parte in loop”? »
+#50 AIDE help_Parte
+#51 ROUTE dialogue:« Parte in loop » | MODE simple | EMPREINTE 44a1b616af | project=p-57c1d126 tuto=pop/Facile active=true step=snare_do done=6 chapters=1,2 playing=false
+#51 SON Son : rien ne joue.
+#51 LAYOUT CONTRAST « Capito » 1.77:1 (needs 4.5:1, 14 sp)
+#51 > touche 441 703
+#51 DOIGT #2963 « Capito »
+#52 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 9cc496742d | project=p-57c1d126 tuto=pop/Facile active=true step=snare_do done=6 chapters=1,2 playing=false
+#52 SON Son : rien ne joue.
+#52 > touche 491 1050
+#52 DOIGT tab_simple_Envoyer « Condividi »
+#53 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE bd13649d05 | project=p-57c1d126 tuto=pop/Facile active=true step=snare_do done=6 chapters=1,2 playing=false
+#53 SON Son : rien ne joue.
+#53 > touche 146 255
+#53 DOIGT share_more_below « Più in basso »
+#54 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 22de232168 | project=p-57c1d126 tuto=pop/Facile active=true step=snare_do done=6 chapters=1,2 playing=false
+#54 SON Son : rien ne joue.
+#54 LAYOUT CONTRAST « ? » 2.23:1 (needs 4.5:1, 12 sp)
+#54 > touche 395 727
+#54 DOIGT tuto_chapters « Capitoli »
+#55 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 19b3111b3e | project=p-57c1d126 tuto=pop/Facile active=true step=snare_do done=6 chapters=1,2 playing=false
+#55 SON Son : rien ne joue.
+#55 LAYOUT CONTRAST « 1 » 3.63:1 (needs 4.5:1, 16 sp)
+#55 LAYOUT CONTRAST « 2 » 3.63:1 (needs 4.5:1, 16 sp)
+#55 LAYOUT CONTRAST « 4 » 3.63:1 (needs 4.5:1, 16 sp)
+#55 LAYOUT CONTRAST « 5 » 3.63:1 (needs 4.5:1, 16 sp)
+#55 LAYOUT CONTRAST « 6 » 3.63:1 (needs 4.5:1, 16 sp)
+#55 LAYOUT CONTRAST « 7 » 3.63:1 (needs 4.5:1, 16 sp)
+#55 > touche 270 1093
+#55 DOIGT tuto_quit « Esci dal tutorial (potrai riprenderlo) »
+#56 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 4cf1a06e66 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#56 SON Son : rien ne joue.
+#56 > touche 480 953
+#56 DOIGT thumb_more « Più scelte »
+#57 ROUTE plus | MODE simple | EMPREINTE 54657a2d16 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#57 SON Son : rien ne joue.
+#57 > touche 141 697
+#57 DOIGT tool_Aide « Aiuto »
+#58 ROUTE plus | MODE simple | EMPREINTE a7e70ad68c | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#58 SON Son : rien ne joue.
+#58 > glisse 270 750 270 300
+#58 DOIGT help_guide « Rivedi il tour rapido »
+#58 AIDE help_guide
+#59 ROUTE plus | MODE simple | EMPREINTE 3585cb87cb | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#59 SON Son : rien ne joue.
+#59 LAYOUT CONTRAST « Riprendere il tuo brano su un altro dispositivo: “Condividi” › “Salva il brano in .zip” (uno .zip con tutti i suoi suoni), poi, sull'altro dispositivo, I miei progetti › “Importa un brano (.zip)”. » 1.98:1 (needs 4.5:1, 13 sp)
+#59 > touche 270 494
+#59 DOIGT help_glossary «   Le parole della musica, da ascoltare »
+#59 AIDE help_glossary
+#59 DIALOGUE 0.4 s
+#60 ROUTE dialogue:glossary | MODE simple | EMPREINTE 0e146258bb | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#60 SON Son : rien ne joue.
+#60 LAYOUT CONTRAST « Kick » 4.44:1 (needs 4.5:1, 16 sp)
+#60 LAYOUT CONTRAST « Rullante » 4.44:1 (needs 4.5:1, 16 sp)
+#60 LAYOUT CONTRAST « Hi-hat » 4.24:1 (needs 4.5:1, 16 sp)
+#60 LAYOUT CONTRAST « Clap » 4.24:1 (needs 4.5:1, 16 sp)
+#60 > touche 459 652
+#60 DOIGT glossary_play_snare « Ascolta “Rullante” »
+#60 DIALOGUE 0.5 s
+#61 ROUTE dialogue:glossary | MODE simple | EMPREINTE 2e56976547 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#61 SON Son : l'exemple du mot « Rullante » joue.
+#61 > touche 270 169
+#61 DOIGT glossary_search « Cerca una parola (reverb, drop…) »
+#61 DIALOGUE 0.3 s
+#62 ROUTE dialogue:glossary | MODE simple | EMPREINTE 2e56976547 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#62 SON Son : l'exemple du mot « Rullante » joue.
+#62 > ecris loop
+#62 DIALOGUE 0.2 s
+#63 ROUTE dialogue:glossary | MODE simple | EMPREINTE ff6ca75071 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#63 SON Son : l'exemple du mot « Rullante » joue.
+#63 LAYOUT CONTRAST « Parte » 4.24:1 (needs 4.5:1, 16 sp)
+#63 > touche 486 146
+#63 DOIGT dans:glossary_search
+#63 DIALOGUE 0.2 s
+#64 ROUTE dialogue:glossary | MODE simple | EMPREINTE 8fa8720a12 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#64 SON Son : l'exemple du mot « Rullante » joue.
+#64 LAYOUT CONTRAST « Parte » 4.44:1 (needs 4.5:1, 16 sp)
+#64 LAYOUT CONTRAST « Intro » 4.24:1 (needs 4.5:1, 16 sp)
+#64 LAYOUT CONTRAST « Strofa » 4.24:1 (needs 4.5:1, 16 sp)
+#64 LAYOUT CONTRAST « Ritornello » 4.24:1 (needs 4.5:1, 16 sp)
+#64 > ecris tonalità
+#64 DIALOGUE 0.2 s
+#65 ROUTE dialogue:glossary | MODE simple | EMPREINTE b46a2a536c | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#65 SON Son : l'exemple du mot « Rullante » joue.
+#65 > touche 486 146
+#65 DOIGT dans:glossary_search
+#65 DIALOGUE 0.2 s
+#66 ROUTE dialogue:glossary | MODE simple | EMPREINTE aa608b4fb8 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#66 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#66 > ecris scala
+#66 DIALOGUE 0.2 s
+#67 ROUTE dialogue:glossary | MODE simple | EMPREINTE cb6a3b7e7a | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#67 SON Son : rien ne joue.
+#67 LAYOUT CONTRAST « Scala » 4.24:1 (needs 4.5:1, 16 sp)
+#67 LAYOUT CONTRAST « Nota tonica » 4.24:1 (needs 4.5:1, 16 sp)
+#67 > touche 459 591
+#67 DOIGT glossary_play_tonic « Ascolta “Nota tonica” »
+#67 DIALOGUE 0.5 s
+#68 ROUTE dialogue:glossary | MODE simple | EMPREINTE 1fb64309c2 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#68 SON Son : l'exemple du mot « Nota tonica » joue (« In sospeso »).
+#68 > touche 274 880
+#68 DOIGT rien (texte « A casa »)
+#68 DIALOGUE 0.2 s
+#69 ROUTE dialogue:glossary | MODE simple | EMPREINTE 1fb64309c2 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#69 SON Son : l'exemple du mot « Nota tonica » joue (« In sospeso »).
+#69 > touche 274 880
+#69 DOIGT rien (texte « A casa »)
+#69 DIALOGUE 0.2 s
+#70 ROUTE dialogue:glossary | MODE simple | EMPREINTE 1fb64309c2 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#70 SON Son : l'exemple du mot « Nota tonica » joue (« In sospeso »).
+#70 RIEN NE CHANGE (3 écrans identiques)
+#70 > attends 5
+#70 DIALOGUE 0.2 s
+#71 ROUTE dialogue:glossary | MODE simple | EMPREINTE cb238edfe9 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#71 SON Son : l'exemple du mot « Nota tonica » joue (« A casa »).
+#71 RIEN NE CHANGE (3 écrans identiques)
+#71 > touche 486 146
+#71 DOIGT dans:glossary_search
+#71 DIALOGUE 0.2 s
+#72 ROUTE dialogue:glossary | MODE simple | EMPREINTE 0a41d5d977 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#72 SON Son : l'exemple du mot « Nota tonica » joue (« A casa »).
+#72 LAYOUT CONTRAST « Tempo (BPM) » 4.24:1 (needs 4.5:1, 16 sp)
+#72 > ecris FX
+#72 DIALOGUE 0.2 s
+#73 ROUTE dialogue:glossary | MODE simple | EMPREINTE dabfeaf534 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#73 SON Son : l'exemple du mot « Nota tonica » joue (« A casa »).
+#73 > touche 42 48
+#73 DOIGT glossary_close
+#73 DIALOGUE 0.2 s
+#74 ROUTE plus | MODE simple | EMPREINTE 3ac9f47036 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#74 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#74 > touche 270 393
+#74 DOIGT help_steps « Apri la Guida del mio brano »
+#74 AIDE help_steps
+#75 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 021482a319 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#75 SON Son : rien ne joue.
+#75 > touche 134 886
+#75 DOIGT guide_more_below « ↓ Più in basso »
+#76 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 5c9de0a3f0 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#76 SON Son : rien ne joue.
+#76 > touche 270 496
+#76 DOIGT guide_bar « Guida »
+#77 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 157990956d | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#77 SON Son : rien ne joue.
+#77 > touche 102 716
+#77 DOIGT add_part_0 « + A »
+#78 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE f6e121f435 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#78 SON Son : rien ne joue.
+#78 > touche 255 788
+#78 DOIGT add_part_new_copy « + Nuova parte (copia di A) »
+#79 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE b8ad9e9b46 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#79 SON Son : rien ne joue.
+#79 > touche 274 953
+#79 DOIGT thumb_play « Suona il brano »
+#80 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE cdcf594f97 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=true
+#80 SON Son : le morceau joue (partie « A »).
+#80 > touche 491 1050
+#80 DOIGT tab_simple_Envoyer « Condividi »
+#81 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 6423079d90 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=true
+#81 SON Son : le morceau joue (partie « B »).
+#81 > touche 146 255
+#81 DOIGT share_more_below « Più in basso »
+#82 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 73403d74de | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#82 SON Son : rien ne joue.
+#82 > touche 270 722
+#82 DOIGT share_go «   Condividi »
+#83 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 48bcbb03f4 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#83 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#83 LAYOUT CONTRAST « Annulla » 2.49:1 (needs 4.5:1, 14 sp)
+#83 > touche 416 733
+#83 DOIGT share_cancel « Annulla »
+#84 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 73403d74de | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#84 SON Son : rien ne joue.
+#84 > touche 270 722
+#84 DOIGT share_go «   Condividi »
+#85 ROUTE dialogue:share_progress | MODE simple | EMPREINTE f815bbc3bd | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#85 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#85 > attends 8
+#85 PARTAGE Il-mio-brano-20261224-061552.m4a
+#86 ROUTE dialogue:« Condividi il mio brano · Il-mi » | MODE simple | EMPREINTE 277c85d50d | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#86 SON Son : rien ne joue.
+#86 > touche 270 495
+#86 DOIGT vue « WhatsApp »
+#87 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 67d20aa959 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#87 SON Son : rien ne joue.
+#87 LAYOUT CUT « Il-mio-brano-20261224-061552.m4a, una copia è anche in Music › BenStudio. » a word split over two lines
+#87 LAYOUT CONTRAST « Durata: 4 s » 1.96:1 (needs 4.5:1, 13 sp)
+#87 > touche 460 805
+#87 DOIGT share_bilan_ok « OK »
+#88 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 58e2b01efc | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#88 SON Son : rien ne joue.
+#88 > touche 487 512
+#88 DOIGT help_Condividi il brano (.zip) « Cos'è “Condividi il brano (.zip)”? »
+#88 AIDE help_Condividi
+#89 ROUTE dialogue:« Condividi il brano (.zip) » | MODE simple | EMPREINTE c1e2f59330 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#89 SON Son : rien ne joue.
+#89 > touche 441 723
+#89 DOIGT #4590 « Capito »
+#90 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 58e2b01efc | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#90 SON Son : rien ne joue.
+#90 > touche 160 1050
+#90 DOIGT tab_simple_Rythme « Ritmo »
+#91 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 8a150ef6c1 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#91 SON Son : rien ne joue.
+#91 LAYOUT CONTRAST « ⇠ » 4.45:1 (needs 4.5:1, 14 sp)
+#91 > touche 495 123
+#91 DOIGT help_labels_button « Etichetta la schermata »
+#91 AIDE help_labels_button
+#92 ROUTE help_labels | MODE simple | EMPREINTE 1b4ac9965c | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#92 SON Son : rien ne joue.
+#92 LAYOUT OVERLAP « Suona questa parte » over the touchable « Suona da una parte » (36 x 7 dp)
+#92 LAYOUT OVERLAP « I miei progetti » over the touchable « Modalità Semplice. Tocca per cambiare mo » (57 x 42 dp)
+#92 LAYOUT OVERLAP « Tempo » over the touchable « Cambia parte » (42 x 16 dp)
+#92 LAYOUT OVERLAP « Suona da una parte » over the touchable « Cambia parte » (27 x 40 dp)
+#92 > touche 150 816
+#92 DOIGT help_labels_hide « Nascondi le etichette »
+#92 AIDE help_labels_hide
+#93 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 8a150ef6c1 | project=p-57c1d126 tuto=pop/Facile active=false step=snare_do done=6 chapters=1,2 playing=false
+#93 SON Son : rien ne joue.
+#93 > touche 135 863
+#93 DOIGT tuto_resume « Riprendi il tutorial »
+#94 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0bd9e7cf2c | project=p-57c1d126 tuto=pop/Facile active=true step=snare_do done=7 chapters=1,2,15 playing=false
+#94 SON Son : rien ne joue.
+#94 > touche 364 868
+#94 DOIGT tuto_next_big « Passo successivo  »
+#95 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6fa5dd7ec7 | project=p-57c1d126 tuto=pop/Facile active=true step=clap_do done=7 chapters=1,2,15 playing=false
+#95 SON Son : rien ne joue.
+#95 > touche 298 408
+#95 DOIGT step_4 « Clap, Passo 5 »
+#96 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d98667206e | project=p-57c1d126 tuto=pop/Facile active=true step=clap_do done=7 chapters=1,2,15 playing=false
+#96 SON Son : rien ne joue.
+#96 > touche 298 479
+#96 DOIGT step_12 « Clap, Passo 13 »
+#97 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 332f29e270 | project=p-57c1d126 tuto=pop/Facile active=true step=clap_do done=8 chapters=1,2,3,15 playing=false
+#97 SON Son : rien ne joue.
+#97 LAYOUT CONTRAST « PASSI: CLAP · B » 1.26:1 (needs 4.5:1, 12 sp)
+#97 > touche 364 854
+#97 DOIGT tuto_next_big « Capitolo successivo  »
+#98 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 817651ece0 | project=p-57c1d126 tuto=pop/Facile active=true step=hat_do done=8 chapters=1,2,3,15 playing=false
+#98 SON Son : rien ne joue.
+#98 > touche 270 603
+#98 DOIGT tuto_text_more « Continua a leggere »
+#99 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6a2b5416cd | project=p-57c1d126 tuto=pop/Facile active=true step=hat_do done=8 chapters=1,2,3,15 playing=false
+#99 SON Son : rien ne joue.
+#99 > touche 270 712
+#99 DOIGT tuto_text_less « Riduci »
+#100 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 817651ece0 | project=p-57c1d126 tuto=pop/Facile active=true step=hat_do done=8 chapters=1,2,3,15 playing=false
+#100 SON Son : rien ne joue.
+#100 > touche 480 953
+#100 DOIGT thumb_more « Più scelte »
+#101 ROUTE ? | MODE simple | EMPREINTE b2ec207858 | project=p-57c1d126 tuto=pop/Facile active=true step=hat_do done=8 chapters=1,2,3,15 playing=false
+#101 SON Son : rien ne joue.
+#101 > glisse 270 460 270 240
+#101 DOIGT rien
+#102 ROUTE ? | MODE simple | EMPREINTE b3c7dddaa0 | project=p-57c1d126 tuto=pop/Facile active=true step=hat_do done=8 chapters=1,2,3,15 playing=false
+#102 SON Son : rien ne joue.
+#102 > fin
+#102 BENCH-VERDICT ok where=seat.fin
+#102 FIN : fin

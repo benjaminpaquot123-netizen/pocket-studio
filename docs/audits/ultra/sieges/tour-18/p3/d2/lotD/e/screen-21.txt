@@ -1,0 +1,77 @@
+Écran 21 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 151,42
+texte « Pro » @ 330,42
+bouton « A » ▾ @ 405,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Voce Microfono » [coupé] @ 30,186
+onglet « Remix Separa » @ 110,186
+bouton « Synth » @ 231,186
+bouton « Melodia Lead » ⋮ @ 375,186
+icône ♪ « Suono » @ 531,186
+image ← @ 10,187
+image → @ 605,187
+texte « Parte: A » @ 61,249
+bouton « Tastiera » [sélectionné] @ 84,324
+bouton « Note » @ 208,324
+icône (poubelle et traits) «  Svuota » @ 527,324
+bouton ● «  Registra la mia melodia » @ 189,417
+icône (chronomètre) «  1 » @ 415,417
+icône (horloge et flèche) [désactivé] @ 507,417
+bouton « ? » @ 576,417
+icône − @ 380,534
+icône + @ 538,534
+texte « Ottava 3 » @ 459,534
+titre « TASTIERA » @ 137,534
+bouton « ? » @ 211,534
+bouton « Accordi » @ 106,618
+bouton « Pad accordi » @ 265,618
+bouton « 2 ottave » [sélectionné] @ 107,702
+bouton « 1 ottava » @ 245,702
+bouton « Scala » @ 371,702
+bouton « Do » @ 61,862
+bouton @ 80,818
+bouton @ 99,862
+bouton @ 118,818
+bouton @ 137,862
+bouton @ 175,862
+bouton @ 194,818
+bouton @ 213,862
+bouton @ 232,818
+bouton @ 251,862
+bouton @ 270,818
+bouton @ 289,862
+bouton « Do » @ 327,862
+bouton @ 346,818
+bouton @ 365,862
+bouton @ 384,818
+bouton @ 403,862
+bouton @ 441,862
+bouton @ 460,818
+bouton @ 479,862
+bouton @ 498,818
+bouton @ 517,862
+bouton @ 536,818
+bouton @ 555,862
+curseur [état « 0,0 semitono », à 50 %, poignée @ 351,1023] @ 351,1023
+texte « Bend » @ 81,1023
+bouton (boussole) « Guida  · Aggiungi un basso 20 % » ⌃ [état « chiuso »] @ 308,1083
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » @ 152,1155
+icône ↷ « Ripristina » [désactivé] @ 249,1155
+bouton ▶ « il brano » @ 347,1155
+texte « 140 Tempo » @ 451,1155
+icône (trois points reliés) « Condividi » @ 554,1155
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » @ 308,927
+texte « Capito » @ 534,993
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

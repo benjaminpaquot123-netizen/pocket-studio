@@ -1,0 +1,47 @@
+Écran 61 (540x1170)
+icône (dossier ouvert) ✓ « Techno » @ 162,42
+texte « प्रो » @ 351,42
+icône ● @ 423,42
+bouton ▶ « यह पार्ट » @ 495,42
+texte « इंट्रो 2 शुरुआत 1/176 » @ 182,126
+bouton « 132 BPM » @ 46,126
+bouton (flèches en boucle) [état « ऑफ़ »] @ 414,126
+bouton « ? » @ 495,126
+onglet « टाइमलाइन » @ 103,210
+onglet « पार्ट्स » [sélectionné] @ 234,210
+icône ▶ @ 78,293
+texte « A · इंट्रो 32 बार  ·  टुकड़े दिखाएँ (4) » @ 234,296
+icône ⌄ @ 390,293
+icône ⋮ @ 462,293
+texte « B · ग्रूव 24 बार  ·  टुकड़े दिखाएँ (5) » @ 234,423
+icône ▶ @ 78,424
+icône ⌄ @ 390,424
+icône ⋮ @ 462,424
+texte « H · बिल्ड-अप 8 बार  ·  टुकड़े दिखाएँ (2) » @ 234,554
+icône ▶ @ 78,555
+icône ⌄ @ 390,555
+icône ⋮ @ 462,555
+texte « C · ड्रॉप 32 बार  ·  टुकड़े दिखाएँ (8) » @ 234,685
+icône ▶ @ 78,686
+icône ⌄ @ 390,686
+icône ⋮ @ 462,686
+texte « D · ब्रेक 16 बार  ·  टुकड़े दिखाएँ (3) » [coupé] @ 234,801
+icône ▶ [coupé] @ 78,810
+icône ⌄ @ 390,816
+icône ⋮ @ 462,816
+bouton (boussole) « गाइड  · Kick: साउंड, पैटर्न, कहाँ बजता है 29 % » ⌃ [état « समेटा हुआ »] @ 270,882
+icône (dossier ouvert) « गाने » @ 48,954
+icône ↶ « पूर्ववत करो » [désactivé] @ 139,954
+icône ↷ « फिर से करो » [désactivé] @ 224,954
+bouton ▶ « गाना » @ 309,954
+texte « 132 टेम्पो » @ 400,954
+icône (trois points reliés) « शेयर करो » @ 491,954
+onglet (ligne brisée et points) « स्ट्रक्चर » [sélectionné] @ 49,1050
+onglet (touches de piano) « साउंड्स » @ 160,1050
+onglet (curseurs) « मिक्स » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « और » @ 491,1050
+texte « ●  REC » @ 310,1140
+texte « ✎  नोट करो » @ 407,1140
+texte « ⋯ » @ 492,1140
+texte « प्रतिक्रिया मोड » @ 137,1140

@@ -1,0 +1,11 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p3/d3/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p3/d3/lotE/b (seat b, lot E; lang pl, device phone, font 100, mode simple, options -, mission voix, budget 120 gestures).
+Profile (id t183-Eb): 28 ans, joue au théâtre le week-end ; curieux, jamais fait de musique, abandonne vite ; ne lit presque rien et touche ce qui brille. Création : Chante un couplet sur ton morceau, jette la prise ratée, garde la bonne. Fonctions : ACC-007 = Aller enregistrer sa voix ou sa guitare + aller enregistrer sa voix, en Simple ; SYN-101 = Ajouter une piste audio ; SYN-102 = Enregistrer sa voix ou sa guitare, ou une nouvelle prise, puis Arrêter et garder ; SYN-103 = Jeter la prise en cours ; SYN-105 = Choisir où la prise s'enregistre : la partie, tout le morceau, ou à partir d'une partie ; SYN-106 = Mettre un fichier son sur la piste audio. Act as this person (habits, patience, vocabulary).
+Mission voix; its 3 goals (ids, the bench checks them): prise (une prise de voix existe), ecoute (elle s'entend dans le morceau), garde (elle est encore là après Retour).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P007 | « Enregistrer ma voix ou ma guitare : le micro enregistre par-dessus ta musique, pile en rythme. »
+  - id=P052 | « Ta voix : enregistre-la par-dessus le morceau (mets des écouteurs, sinon le micro entend la musique). »
+Your report docs/audits/ultra/sieges/tour-18/p3/d3/lotE/b/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.
+How to play, strictly: ONE gesture per Bash call, and read the whole screen it prints before the next one. Never several gestures in one command, no loop, no output cut by head, tail or grep. Use nothing but human-act.py and your own rapport.md (no ls, no git, no journal).
+Mark these functions first, as early as your creation allows (earlier testers could not judge them): SYN-106.

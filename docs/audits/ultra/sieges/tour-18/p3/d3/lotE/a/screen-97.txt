@@ -1,0 +1,41 @@
+Écran 97 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 200,42
+texte « 간단 » @ 427,42
+bouton ● @ 499,42
+bouton ■ « 이 파트 » @ 571,42
+bouton « 120  템포 » @ 69,114
+icône « B 2/2마디 » ▾ @ 210,114
+bouton « ? » @ 571,114
+icône ← «  홈 » @ 50,180
+texte « 내 목소리 » @ 142,180
+icône « 파트: B » ▾ @ 65,252
+texte « 곡이 재생 중이에요. 그리드를 탭하면 이 파트가 손끝에 남아 루프돼요. » @ 287,296
+texte « 보컬 » @ 253,394
+bouton « ? » @ 468,394
+icône ⋮ @ 538,394
+image ● @ 84,484
+texte « 카운트인: 2… 첫 박에서 테이크가 시작돼요 » @ 327,484
+texte « 보컬 · 곡 전체에서 » @ 137,528
+texte (micro) « 마이크 레벨 너무 작음 » [état « 너무 작음 »] @ 308,586
+texte « 이어폰을 끼세요 (가능하면 유선). 안 그러면 음악이 목소리와 같이 녹음돼요. » @ 308,657
+bouton « 멈추고 저장 » @ 308,733
+bouton « 취소 » @ 308,817
+bouton ● «  녹음 » [désactivé] @ 172,925
+bouton « 사운드 파일 » [désactivé] @ 444,925
+icône (chronomètre) «   카운트인: 1마디 » @ 147,1009
+texte « 이 트랙의 이펙트 » @ 349,1009
+bouton + «   오디오 트랙 » [coupé] @ 308,1101
+icône ↶ « 실행 취소 » [désactivé] @ 77,1155
+image ↷ @ 189,1143
+bouton ■ « 곡 » @ 302,1155
+texte « 120 템포 » @ 421,1155
+icône ⋮ « 더보기 » @ 539,1155
+onglet (lignes et note) « 내 곡 » @ 56,1251
+onglet (quatre carrés) « 리듬 » @ 181,1251
+onglet (touches de piano) « 건반 » @ 307,1251
+onglet (curseurs) « 믹스 » @ 433,1251
+onglet (trois points reliés) « 공유 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

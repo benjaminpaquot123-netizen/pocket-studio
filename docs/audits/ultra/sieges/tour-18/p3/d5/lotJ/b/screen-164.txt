@@ -1,0 +1,7 @@
+Écran 164 (540x1170)
+texte « Changer le son » @ 313,267
+texte « Renommer » @ 313,339
+texte « Couleur » @ 313,411
+texte « Dupliquer » @ 313,483
+texte « Vider dans la partie C · Couplet » [désactivé] @ 313,555
+texte « Supprimer (Annuler possible) » @ 313,627

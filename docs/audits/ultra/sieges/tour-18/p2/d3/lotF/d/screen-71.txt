@@ -1,0 +1,51 @@
+Écran 71 (588x1278)
+icône (dossier ouvert) ✓ « Afro house » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ■ « cette partie » @ 535,42
+bouton « 122 Tempo » @ 60,123
+icône (flèches en boucle) « Drop 2 en boucle mesure 1/8 » ▾ @ 267,123
+bouton (flèches en boucle) [allumé, état « activé »] @ 462,123
+bouton « ? » @ 543,123
+bouton « Souffle montant Synthé » [coupé] @ 43,204
+bouton « Ma mélodie Vibraphone FM » ⋮ @ 211,204
+icône ♪ « Son » @ 413,205
+bouton « Mélodie Marimba » [coupé] @ 523,204
+image ← @ 10,205
+image → @ 577,205
+icône (flèches en boucle) « Partie : H · Drop 2 » ▾ @ 169,283
+texte « Elle tourne en boucle pendant que tu la modifies. ⟳ Boucler, en haut, pour reprendre le morceau. » @ 294,367
+bouton « Mi 1 » [coupé] @ 49,494
+bouton « Fa♯ 2 » [coupé] @ 118,494
+bouton « Sol♯ 3 » [coupé] @ 188,494
+bouton « La 4 » [coupé] @ 258,494
+bouton « Si 5 » [coupé] @ 328,494
+bouton « Do♯ 6 » [coupé] @ 398,494
+bouton « Ré♯ 7 » [coupé] @ 468,494
+bouton « Mi 8 » [coupé] @ 538,494
+icône − @ 315,636
+icône + @ 510,636
+texte « Octave 4 » @ 412,636
+titre « CLAVIER » @ 143,636
+bouton « ? » @ 222,636
+bouton « Accords » @ 123,720
+bouton « Pads d'accords » @ 342,720
+bouton « 2 octaves » @ 132,804
+bouton « 1 octave » @ 312,804
+bouton « Gamme » [sélectionné] @ 119,885
+texte « Tonique » [coupé] @ 91,942
+bouton (boussole) « Guide  · Le kick (le « boum ») 34 % » ⌃ [état « replié »] @ 294,988
+icône ↶ « Annuler » @ 65,1061
+image ↷ @ 168,1048
+bouton ▶ « le morceau » @ 291,1061
+texte « 122 Tempo » @ 419,1061
+icône ⋮ « Plus » @ 524,1061
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -1,0 +1,46 @@
+Écran 13 (1035x1243)
+dessin @ 518,36
+texte « Synth » @ 478,108
+texte « Tutup » @ 925,108
+texte « Gaya: » [coupé] @ 89,162
+bouton « Acid » [coupé] @ 173,167
+bouton « Techno » [coupé] @ 293,167
+bouton « DnB » [coupé] @ 411,167
+bouton « Dubstep » [coupé] @ 533,167
+bouton « House » [coupé] @ 668,167
+bouton « Lo-fi » [coupé] @ 784,167
+bouton « Lead yang menjerit » @ 184,242
+bouton « Lebar dan hidup » @ 422,242
+bouton « Dub dalam » @ 618,242
+bouton « Mimpi » @ 763,242
+bouton « Distorsi » @ 893,242
+bouton « Jauh » @ 112,314
+bouton « Tanpa efek » [sélectionné] @ 252,314
+texte « Suara apa adanya: tanpa efek, makro diam. » @ 518,389
+texte « Tahan jarimu di satu nuansa untuk mendengarnya; lepas, suaramu kembali. » @ 405,441
+bouton « ? » @ 285,488
+texte « Pad XY, atas-bawah: » @ 158,488
+bouton « Ruang » [sélectionné] @ 119,558
+bouton « Kotor » @ 238,558
+bouton « Gerak » @ 355,558
+texte « ↑ Jauh » @ 518,618
+texte « ← Gelap » @ 266,903
+texte « ↓ Kering » @ 517,903
+texte « Cerah → » @ 769,903
+texte « Geser jarimu untuk mengacak suara secara live. Ketuk dua kali: kembali ke suara awal. » @ 456,940
+curseur [état « Netral », à 50 %, poignée @ 176,1005] @ 176,1005
+texte « Warna » @ 176,1062
+texte « Netral » @ 176,1090
+curseur [état « 0 », à 0 %, poignée @ 386,1005] @ 404,1005
+texte « Kotor » @ 404,1062
+texte « 0 » @ 404,1090
+curseur [état « 0 », à 0 %, poignée @ 614,1005] @ 632,1005
+texte « Gerak » @ 632,1062
+texte « 0 » @ 632,1090
+curseur [état « 0 », à 0 %, poignée @ 842,1005] @ 860,1005
+texte « Ruang » @ 860,1062
+texte « 0 » @ 860,1090
+texte « Reverb dan echo bersama » @ 195,1131
+texte « Send reverb » @ 500,1176
+texte « 0% » @ 956,1176
+curseur [coupé, état « 0% », à 0 %, poignée @ 68,1232] @ 518,1232

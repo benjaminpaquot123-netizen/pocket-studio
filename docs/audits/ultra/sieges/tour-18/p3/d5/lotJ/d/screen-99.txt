@@ -1,0 +1,62 @@
+Écran 99 (588x1278)
+icône (dossier ouvert) ✓ « Projem 1 » @ 162,42
+bouton « Basit » @ 366,42
+icône ● @ 453,42
+bouton ▶ « bu bölüm » @ 534,42
+bouton « 138 Tempo » @ 60,123
+bouton « ? » @ 543,123
+onglet « Acid 303 Asit döngü » [sélectionné] @ 107,204
+bouton + «  Kanal » @ 303,205
+icône « Bölüm: A » ▾ @ 96,283
+bouton « La » [coupé] @ 70,344
+bouton « La ⌒ » [coupé] @ 133,344
+bouton « La ↑ » [coupé] @ 197,345
+bouton « – » [coupé] @ 261,345
+bouton « La » [coupé] @ 325,345
+bouton « La ↑ » [coupé] @ 389,345
+bouton « – » [coupé] @ 453,345
+bouton « Do » [coupé] @ 517,345
+bouton « La » @ 70,423
+bouton « – » @ 133,423
+bouton « La!↑ » @ 197,424
+bouton « Do ↑↑ » @ 261,424
+bouton « Sol » @ 325,424
+bouton « – » @ 389,424
+bouton « La!⌒↑ » @ 453,424
+bouton « La ↑ » @ 517,424
+texte « Değiştirmek için bir kutuya dokun. Dolu renk = daha güçlü, ⌒ = nota bir sonrakine kayar, – = sessizlik. » @ 294,532
+titre « KUTU 10 » @ 143,685
+bouton « ? » @ 221,685
+bouton (cadenas) « Sakla » @ 466,685
+texte « Sus » @ 76,755
+bouton « Do# » [coupé] @ 113,796
+bouton « Re# » [coupé] @ 185,796
+bouton « Fa# » [coupé] @ 329,796
+bouton « Sol# » [coupé] @ 401,796
+bouton « La# » [coupé] @ 473,796
+bouton « Do » [coupé] @ 78,797
+bouton « Re » [coupé] @ 150,797
+bouton « Mi » [coupé] @ 222,797
+bouton « Fa » [coupé] @ 294,797
+bouton « Sol » [coupé] @ 366,797
+bouton « La » [coupé] @ 438,797
+bouton « Si » [coupé] @ 510,797
+texte « Asit çizgisi (303) Aşama 3/11 · Adım 2/2 · Kolay » @ 200,852
+icône (liste) « Aşamalar » @ 437,853
+icône ⌃ @ 531,853
+texte « 303 çizgin henüz istenen değil. Düzeltilecek: notalar: 16, aksanlar: 8, slide'lar: 4. » @ 294,965
+icône (doigt qui touche) «  Ben yaparım » @ 444,965
+icône ↶ « Geri al » @ 72,1061
+image ↷ @ 180,1048
+bouton ▶ « şarkı » @ 288,1061
+texte « 138 Tempo » @ 402,1061
+icône ⋮ « Diğer » @ 516,1061
+onglet (lignes et note) « Şarkım » @ 54,1158
+onglet (quatre carrés) « Ritim » @ 174,1158
+onglet (touches de piano) « Klavye » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

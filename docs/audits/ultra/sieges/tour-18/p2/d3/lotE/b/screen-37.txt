@@ -1,0 +1,36 @@
+Écran 37 (1920x1200)
+dessin @ 960,36
+texte « Partie 32 · W · Fin » @ 642,96
+texte « Fermer » @ 1361,108
+texte « 4 mes. » @ 538,129
+texte « Fait : fondu de sortie sur W · Fin » @ 662,174
+bouton (étincelles) « Variation » @ 729,246
+bouton (crayon) « Toutes les parties » [désactivé] @ 1191,246
+bouton (barres de son) « Fill à la fin » @ 729,345
+bouton ❚❚ « Break après · 4 mes. » @ 1191,345
+bouton ❚❚ « Break après · 8 mes. » @ 729,444
+bouton (courbe qui monte) « Montée avant · 4 mes. » @ 1191,444
+bouton (courbe qui monte) « Montée avant · 8 mes. » @ 729,543
+bouton (haut-parleur et ondes) « Fondu d'entrée » @ 1191,543
+bouton (haut-parleur et une onde) « Fondu de sortie » @ 729,642
+bouton (drapeau) « Ajouter une fin » @ 1191,642
+texte « Énergie : 3 » @ 557,714
+bouton « 1 · nappes » @ 580,780
+bouton « 2 · + basse » @ 745,780
+bouton « 3 · + batterie » [sélectionné] @ 923,780
+bouton « 4 · à fond » @ 1093,780
+texte « Longueur » @ 552,846
+champ « mesures » contenu « 4 » @ 844,925
+icône ✕ @ 891,932
+icône − @ 540,925
+icône + @ 621,925
+texte « ×2 » @ 709,925
+texte « OK » [désactivé] @ 979,925
+texte « Partie » @ 534,1004
+icône (crayon) « Renommer » @ 594,1070
+icône ↑ « Monter » @ 762,1070
+icône ↓ « Descendre » [désactivé] @ 930,1070
+icône (deux feuilles) « Dupliquer » @ 1111,1070
+icône + « Insérer après » @ 1305,1070
+icône (poubelle) « Retirer » @ 573,1142
+bouton (poubelle) « Retirer la partie du morceau » [coupé] @ 960,1196

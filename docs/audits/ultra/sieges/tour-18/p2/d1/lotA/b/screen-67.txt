@@ -1,0 +1,43 @@
+Écran 67 (616x1371)
+icône (dossier ouvert) ✓ « Pop Guardado » @ 182,42
+bouton « Simple » @ 406,42
+icône ● @ 494,42
+bouton ▶ « esta parte » @ 568,42
+bouton « 116  Tempo » @ 83,114
+icône « Pre-estribillo 2 compás 17/108 » ▾ @ 272,114
+bouton « ? » @ 571,114
+champ « Nombre » contenu « Pop » [coupé] @ 308,184
+icône ✕ @ 550,182
+texte « 27 pasajes · 10 partes distintas » @ 244,272
+texte « 3:43 » @ 66,282
+bouton ▶ «  Escuchar » @ 485,299
+texte « Volumen: −9,0, el volumen habitual de tu estilo » @ 201,329
+interrupteur « Renombrar también la canción » [non coché] @ 308,410
+bouton « Streaming » @ 287,500
+bouton « Club » @ 421,500
+texte « Volumen objetivo » @ 115,500
+bouton « Auto (estilo) » [sélectionné] @ 118,581
+bouton « Desactivado » @ 303,581
+bouton « ? » @ 422,581
+texte (rond coché) « Todo listo: ningún solo olvidado, ninguna pista silenciada. » @ 308,665
+bouton (clap de cinéma) «   Vídeo para redes sociales · 30 s » [coupé] @ 308,716
+bouton « M4A · para compartir » [sélectionné] @ 163,773
+bouton « WAV · calidad máx. » @ 431,773
+bouton (trois points reliés) «   Compartir » @ 308,869
+bouton (dossier) « Mis archivos Encontrar y compartir: M4A, WAV, vídeo, .zip » › @ 286,980
+bouton « ? » @ 564,980
+bouton (boussole) « Guía  · Cambia un sonido 36 % » ⌃ [état « plegado »] @ 308,1083
+icône ↶ « Deshacer » @ 76,1155
+image ↷ @ 187,1145
+bouton ▶ « la canción » @ 302,1155
+texte « 116 Tempo » @ 423,1155
+icône ⋮ « Más » @ 541,1155
+onglet (lignes et note) « Mi canción » @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » [sélectionné] @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

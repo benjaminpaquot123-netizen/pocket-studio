@@ -1,0 +1,53 @@
+Écran 22 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 151,42
+texte « Pro » @ 330,42
+bouton « A » ▾ @ 405,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Voce Microfono » [coupé] @ 30,186
+onglet « Remix Separa » @ 110,186
+bouton « Synth » @ 231,186
+bouton « Melodia Lead » ⋮ @ 375,186
+icône ♪ « Suono » @ 531,186
+image ← @ 10,187
+image → @ 605,187
+texte « Parte: A » @ 61,249
+bouton « Tastiera » [sélectionné] @ 84,324
+bouton « Note » @ 208,324
+icône (poubelle et traits) «  Svuota » @ 527,324
+bouton ● «  Registra la mia melodia » @ 189,417
+icône (chronomètre) «  1 » @ 415,417
+icône (horloge et flèche) [désactivé] @ 507,417
+bouton « ? » @ 576,417
+icône − [coupé] @ 380,504
+icône + [coupé] @ 538,504
+bouton (boussole) « Guida  · Aggiungi un basso 20 % » ⌄ [état « aperto »] @ 308,547
+texte « PER INIZIARE » @ 308,625
+texte « Aggiungi un basso » @ 191,670
+texte « Una linea grave: genera una linea Acid 303, o suona note gravi sulla tastiera di una traccia. » @ 308,733
+texte « → » @ 61,799
+texte « Tocca a te: tocca “Genera una linea Acid 303”. » @ 327,814
+bouton « ↗ Genera una linea Acid 303 » @ 308,898
+texte « APRI LA SCHERMATA DEL PARAMETRO » @ 232,967
+texte « ↗ Suona il basso con la tastiera » @ 308,1025
+texte « ↓ Più in basso » @ 153,1089
+texte « ↓ Le scelte » @ 462,1089
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » @ 152,1155
+icône ↷ « Ripristina » [désactivé] @ 249,1155
+bouton ▶ « il brano » @ 347,1155
+texte « 140 Tempo » @ 451,1155
+icône (trois points reliés) « Condividi » @ 554,1155
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » @ 308,391
+texte « Capito » @ 534,457
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

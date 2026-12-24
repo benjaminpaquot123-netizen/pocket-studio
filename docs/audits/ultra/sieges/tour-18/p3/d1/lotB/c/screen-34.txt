@@ -1,0 +1,19 @@
+Écran 34 (1920x1200)
+texte « Apa yang mau kamu gerakkan? » @ 802,168
+texte « 1. Pilih trek: » @ 589,231
+bouton « Drum » @ 591,300
+bouton « Acid 303 » @ 738,300
+bouton « Synth » [sélectionné] @ 887,300
+bouton « Melodi » @ 1025,300
+bouton « Bass » @ 1158,300
+bouton « Akor » @ 1281,300
+bouton « Pluck » @ 592,381
+bouton « Reverb dan echo bersama » @ 826,381
+texte « 2. Yang bergerak di “Synth”: » @ 674,450
+texte « Synth » @ 583,501
+bouton « Filter (sweep) Menambah filter ke trek ini dan membuatnya membuka atau menutup: efek yang paling terdengar. » @ 960,582
+bouton « Volume Lebih keras atau lebih pelan: fade, masuk, potongan. » @ 960,688
+bouton « Send reverb Reverb lebih banyak atau sedikit: ruang, kesan jauh. » @ 960,781
+bouton « Send echo Echo lebih banyak atau sedikit: pengulangan sesuai irama. » @ 960,874
+texte « Lihat 1 pengaturan lain » [coupé] @ 665,936
+texte « Tutup » @ 1340,1020

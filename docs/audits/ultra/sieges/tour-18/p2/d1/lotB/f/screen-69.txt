@@ -1,0 +1,53 @@
+Écran 69 (616x1371)
+icône (dossier ouvert) ✓ « Ma chanson préférée Sauvegardé » @ 190,42
+bouton « Pro » @ 409,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 120  BPM » @ 83,123
+icône « A mes. 1/20 » ▾ @ 258,123
+bouton (flèches en boucle) [état « désactivé »] @ 490,123
+bouton « ? » @ 571,123
+bouton @ 308,604
+texte « Mes bouts » @ 172,452
+icône ✕ @ 54,470
+texte « 11 bouts · 1 chanson » @ 214,493
+bouton ▶ « Voix · Phrase 1 3,0 s · Voix » @ 172,593
+icône ⋮ @ 266,593
+bouton ▶ « Voix · Phrase 2 2,0 s · Voix » @ 444,593
+icône ⋮ @ 538,593
+bouton ▶ « Voix · Phrase 3 4,0 s · Voix » @ 172,741
+icône ⋮ @ 266,741
+bouton ▶ « Voix · Coup 1 0,5 s · Voix » @ 444,741
+icône ⋮ @ 538,741
+bouton ▶ « Voix · Coup 2 0,5 s · Voix » [coupé] @ 172,832
+bouton ▶ « Voix · Bout 1 0,2 s · Voix » [coupé] @ 444,832
+champ (crayon) « Nom du bout » contenu « Voix · Coup 1 » @ 269,779
+texte « OK » @ 548,779
+texte « 0,5 s · Voix » @ 90,870
+bouton @ 60,942
+bouton @ 144,942
+bouton @ 228,942
+bouton ✓ [sélectionné] @ 312,942
+bouton @ 396,942
+bouton @ 480,942
+bouton ▶ «  Écouter » [coupé] @ 308,1021
+texte « Où mettre « Voix · Coup 1 » ? » @ 208,876
+bouton (quatre carrés) « Sur un pad » @ 112,951
+bouton (lignes et note) « Dans le morceau » @ 308,969
+bouton (neuf points) « Dans le Live » @ 504,951
+bouton (boussole) « Guide  · Pose un rythme 5 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 61,1155
+icône ↶ « Annuler » @ 168,1155
+icône ↷ « Rétablir » [désactivé] @ 255,1155
+bouton ▶ « le morceau » @ 357,1155
+texte « 120 Tempo » @ 466,1155
+icône (trois points reliés) « Partager » @ 562,1155
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 56,1251
+onglet (touches de piano) « Sons » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

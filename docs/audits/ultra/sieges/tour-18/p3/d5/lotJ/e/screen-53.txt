@@ -1,0 +1,9 @@
+Écran 53 (1200x540)
+icône ✕ @ 1140,60
+texte « A to Z tutorial » @ 564,60
+bouton « 9 Understanding parts » (rond coché) [coupé] @ 600,133
+bouton « 10 Build your parts 0/6 » @ 600,204
+bouton « 11 Arrange your parts 0/2 » [coupé] @ 600,256
+bouton « Continue in Pro (every tool) » @ 600,312
+bouton ↺ «  Restart the tutorial (new empty song) » @ 600,396
+texte « Quit the tutorial (you can resume it) » @ 600,480

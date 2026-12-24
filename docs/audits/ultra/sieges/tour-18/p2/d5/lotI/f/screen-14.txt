@@ -1,0 +1,27 @@
+Écran 14 (616x1371)
+dessin @ 308,36
+bouton (vagues) (dents de scie) « Bajo reese Brillante · sostenido » @ 308,118
+icône ☆ @ 544,116
+bouton (vagues) (dents de scie) « Reese moderno Brillante · grueso » @ 308,224
+icône ☆ @ 544,224
+bouton (vagues) (dents de scie) « Bajo wobble Brillante · sostenido » @ 308,332
+icône ☆ @ 544,332
+bouton (vagues) (dents de scie) « Bajo que habla Brillante · sostenido » @ 308,440
+icône ☆ @ 544,440
+bouton (vagues) (dents de scie) « Bajo growl Brillante · grueso » @ 308,548
+icône ☆ @ 544,548
+bouton (vagues) (dents de scie) « Reese DnB Brillante · grueso » @ 308,656
+icône ☆ @ 544,656
+bouton (vagues) (créneaux) « Bajo riddim Hueco · sostenido » @ 308,764
+icône ☆ @ 544,764
+bouton (vagues) (dents de scie) « Bajo neuro Brillante · grueso » @ 308,872
+icône ☆ @ 544,872
+bouton (vagues) (zigzag) « Sub puro Suave · sostenido » @ 308,980
+icône ☆ @ 544,980
+bouton (vagues) (dents de scie) « Bajo rodante Brillante · sostenido » @ 308,1088
+icône ☆ @ 544,1088
+bouton (vagues) (dents de scie) « Bajo pluck Brillante · corto » @ 308,1196
+icône ☆ @ 544,1196
+bouton (vagues) (zigzag) « 808 de sinte Suave · sostenido » @ 308,1304
+icône ☆ @ 544,1304
+bouton « Donk Suave · corto » (vagues) (zigzag) [coupé] @ 308,1367

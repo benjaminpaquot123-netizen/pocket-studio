@@ -1,0 +1,33 @@
+Écran 22 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 4 sur 13 · Afro house » @ 185,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+texte « En Afro house : les congas en « un-deux-trois, un-deux-trois, un-deux » : c'est ce qui fait chalouper. » [coupé] @ 294,205
+texte « 1 » @ 72,265
+texte « 2 » @ 133,265
+texte « 3 » @ 195,265
+texte « 4 » @ 257,265
+texte « 1 » @ 330,265
+texte « 2 » @ 391,265
+texte « 3 » @ 453,265
+texte « 4 » @ 515,265
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 294,329
+texte « Joue dans toutes les parties » @ 236,397
+titre « CHOISIS LE SON » @ 124,520
+bouton ▶ «   Avec le rythme » @ 382,520
+icône ← @ 78,604
+texte « Sons intégrés » @ 330,604
+bouton (disque) « Conga » [sélectionné] @ 294,700
+icône ☆ @ 498,700
+bouton (disque) « Rim » @ 294,808
+icône ☆ @ 498,808
+bouton (disque) « Cowbell » @ 294,916
+icône ☆ @ 498,916
+bouton (disque) « Shaker » @ 294,1024
+icône ☆ @ 498,1024
+bouton (disque) « Tom grave » @ 294,1132
+icône ☆ @ 498,1132
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

@@ -1,0 +1,396 @@
+#0 SIEGE lang=ja device=tablet11Land font=100 mode=simple theme=Night fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.9 simule_s=2.4 jvm_s=267.1 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE e151d8578a | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 1341 762
+#1 DOIGT launch_padlive « Pad Live »
+#2 ROUTE padlive_pads_side | MODE simple | EMPREINTE ae66a9b6cd | project=p-f8f898b9 no tuto
+#2 SON Son : rien ne joue.
+#2 LAYOUT OVERLAP « ? » over « ライブエフェクト » (7 x 7 dp)
+#2 LAYOUT OVERLAP « ? » over «  チャレンジ » (8 x 12 dp)
+#2 LAYOUT OVERLAP « 124 » over the touchable « 空, パッド A1 » (32 x 19 dp)
+#2 LAYOUT OVERLAP « ? » over the touchable « チャレンジ：このリズムをまねしよう » (9 x 24 dp)
+#2 LAYOUT OVERLAP « ? » over the touchable « 再生中のパート：A。タップでパートを切り替え。 パートを切り替え » (7 x 15 dp)
+#2 LAYOUT OVERLAP « 124 » over the touchable « このパートを再生 このパートを再生 » (38 x 24 dp)
+#2 LAYOUT OVERLAP « テンポ » over the touchable « このパートを再生 このパートを再生 » (38 x 19 dp)
+#2 LAYOUT OVERLAP « すぐ弾けるパッドを準備中… » over the touchable « ガイドを開く 折りたたみ » (180 x 21 dp)
+#2 LAYOUT OVERLAP «  チャレンジ » over the touchable « 画面にラベルを表示 » (28 x 24 dp)
+#2 LAYOUT OVERLAP « ライブエフェクト » over the touchable « 閉じる » (51 x 15 dp)
+#2 LAYOUT OVERLAP « ライブエフェクト » over the touchable « 「ステップ」って何？ » (29 x 15 dp)
+#2 LAYOUT OVERLAP « フィルター » over the touchable « キック, ステップ 2 置く/外す 空 » (10 x 12 dp)
+#2 LAYOUT OVERLAP « フィルター » over the touchable « キック, ステップ 3 置く/外す 空 » (56 x 12 dp)
+#2 LAYOUT OVERLAP « 低 ↔ 高 » over the touchable « キック, ステップ 2 置く/外す 空 » (10 x 19 dp)
+#2 LAYOUT OVERLAP « 低 ↔ 高 » over the touchable « キック, ステップ 3 置く/外す 空 » (35 x 19 dp)
+#2 LAYOUT OVERLAP « エコー » over the touchable « キック, ステップ 5 置く/外す 空 » (42 x 12 dp)
+#2 LAYOUT OVERLAP « 抜けぎわに » over the touchable « キック, ステップ 5 置く/外す 空 » (63 x 19 dp)
+#2 LAYOUT OVERLAP « ロール » over the touchable « キック, ステップ 7 置く/外す 空 » (42 x 13 dp)
+#2 LAYOUT OVERLAP « 1/16 » over the touchable « キック, ステップ 7 置く/外す 空 » (26 x 16 dp)
+#2 LAYOUT OVERLAP « ● REC：パフォーマンスは「曲」へ · 下のボタン：ループはパッドかブロックへ » over the touchable « キック, ステップ 3 置く/外す 空 » (58 x 18 dp)
+#2 LAYOUT OVERLAP « ● REC：パフォーマンスは「曲」へ · 下のボタン：ループはパッドかブロックへ » over the touchable « キック, ステップ 4 置く/外す 空 » (65 x 18 dp)
+#2 LAYOUT OVERLAP « ● REC：パフォーマンスは「曲」へ · 下のボタン：ループはパッドかブロックへ » over the touchable « キック, ステップ 5 置く/外す 空 » (65 x 18 dp)
+#2 LAYOUT OVERLAP « ● REC：パフォーマンスは「曲」へ · 下のボタン：ループはパッドかブロックへ » over the touchable « キック, ステップ 6 置く/外す 空 » (65 x 18 dp)
+#2 LAYOUT OVERLAP « ● REC：パフォーマンスは「曲」へ · 下のボタン：ループはパッドかブロックへ » over the touchable « キック, ステップ 7 置く/外す 空 » (65 x 18 dp)
+#2 LAYOUT OVERLAP « ● REC：パフォーマンスは「曲」へ · 下のボタン：ループはパッドかブロックへ » over the touchable « キック, ステップ 8 置く/外す 空 » (50 x 18 dp)
+#2 LAYOUT OVERLAP « 全部止める » over the touchable « ガイドを開く 折りたたみ » (51 x 35 dp)
+#2 LAYOUT OVERLAP « 演奏を録音 » over the touchable « ガイドを開く 折りたたみ » (80 x 13 dp)
+#2 LAYOUT OVERLAP « ? » over the touchable « ガイドを開く 折りたたみ » (7 x 15 dp)
+#2 LAYOUT OVERLAP « その他 » over the touchable « ガイドを開く 折りたたみ » (48 x 13 dp)
+#2 > touche 51 45
+#2 DOIGT padlive_back
+#3 ROUTE launch | MODE simple | EMPREINTE 7182265169 | project=p-f8f898b9 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT CONTRAST « シンプル » 4.19:1 (needs 4.5:1, 13 sp)
+#3 > touche 1334 888
+#3 DOIGT launch_challenges « チャレンジ：リズムを聴いて、パッドでまねして、星を集めよう。 »
+#4 ROUTE padlive_pads_side | MODE simple | EMPREINTE 5f6ee12394 | project=p-f8f898b9 no tuto
+#4 SON Son : défi « Boum boum » : pulsation ~120 BPM.
+#4 LAYOUT OVERLAP « ? » over « リズムを聴いて、パッドでまねしてね。 » (7 x 8 dp)
+#4 LAYOUT OVERLAP « 1 » over « ショット » (5 x 5 dp)
+#4 LAYOUT OVERLAP « 2 » over « 3 » (3 x 9 dp)
+#4 LAYOUT OVERLAP « キック » over the touchable « キックのループ, ループ, 準備OK, パッド A1 » (41 x 20 dp)
+#4 LAYOUT OVERLAP « スネア » over the touchable « Acid 303 のループ, ループ, 準備OK, パッド A3 » (41 x 20 dp)
+#4 LAYOUT OVERLAP « クラップ » over the touchable « エアホーン, ショット, 準備OK, パッド A5 » (55 x 20 dp)
+#4 LAYOUT OVERLAP « ハイハット » over the touchable « レーザー, ショット, 準備OK, パッド A6 » (67 x 20 dp)
+#4 LAYOUT OVERLAP « オープンハイハット » over the touchable « サイレン, ショット, 準備OK, パッド A7 » (121 x 20 dp)
+#4 LAYOUT OVERLAP « 1 » over the touchable « 掛け声「Go go go!」, ショット, 準備OK, パッド A8 » (5 x 16 dp)
+#4 LAYOUT OVERLAP « 2 » over the touchable « チャレンジ 3 · ギャロップ · 星: 3つ中 0 » (7 x 16 dp)
+#4 LAYOUT OVERLAP « 3 » over the touchable « 掛け声「Go go go!」, ショット, 準備OK, パッド A8 » (8 x 16 dp)
+#4 LAYOUT OVERLAP « 124 » over the touchable « キックのループ, ループ, 準備OK, パッド A1 » (32 x 19 dp)
+#4 LAYOUT OVERLAP « 124 » over the touchable « パッドの設定, パッド A1 パッドの設定 » (25 x 19 dp)
+#4 LAYOUT OVERLAP « ショット » over the touchable « キック, ステップ 1 置く/外す 空 » (50 x 19 dp)
+#4 LAYOUT OVERLAP « ショット » over the touchable « 閉じる » (50 x 19 dp)
+#4 LAYOUT OVERLAP « リズムを聴いて、パッドでまねしてね。 » over the touchable « 閉じる » (39 x 15 dp)
+#4 LAYOUT OVERLAP « リズムを聴いて、パッドでまねしてね。 » over the touchable « 「ステップ」って何？ » (29 x 15 dp)
+#4 LAYOUT OVERLAP « 試聴 » over the touchable « キック, ステップ 4 置く/外す 空 » (28 x 11 dp)
+#4 LAYOUT OVERLAP « ぼくの番！ » over the touchable « キック, ステップ 7 置く/外す 空 » (55 x 11 dp)
+#4 LAYOUT OVERLAP « ぼくの番！ » over the touchable « キック, ステップ 8 置く/外す 空 » (11 x 11 dp)
+#4 LAYOUT OVERLAP « たたくパッド：A9 · キック » over the touchable « キック, ステップ 2 置く/外す 空 » (8 x 21 dp)
+#4 LAYOUT OVERLAP « たたくパッド：A9 · キック » over the touchable « キック, ステップ 3 置く/外す 空 » (65 x 21 dp)
+#4 LAYOUT OVERLAP « たたくパッド：A9 · キック » over the touchable « キック, ステップ 4 置く/外す 空 » (65 x 21 dp)
+#4 LAYOUT OVERLAP « たたくパッド：A9 · キック » over the touchable « キック, ステップ 5 置く/外す 空 » (21 x 21 dp)
+#4 LAYOUT OVERLAP « 1 » over the touchable « キック, ステップ 3 置く/外す 空 » (6 x 11 dp)
+#4 LAYOUT OVERLAP « 1 » over the touchable « キック, ステップ 11 置く/外す 空 » (6 x 5 dp)
+#4 LAYOUT OVERLAP « 2 » over the touchable « キック, ステップ 4 置く/外す 空 » (9 x 11 dp)
+#4 LAYOUT OVERLAP « 2 » over the touchable « キック, ステップ 12 置く/外す 空 » (9 x 5 dp)
+#4 LAYOUT OVERLAP « 3 » over the touchable « キック, ステップ 5 置く/外す 空 » (9 x 11 dp)
+#4 LAYOUT OVERLAP « 3 » over the touchable « キック, ステップ 13 置く/外す 空 » (9 x 5 dp)
+#4 LAYOUT OVERLAP « 4 » over the touchable « キック, ステップ 6 置く/外す 空 » (9 x 11 dp)
+#4 LAYOUT OVERLAP « 4 » over the touchable « キック, ステップ 14 置く/外す 空 » (9 x 5 dp)
+#4 LAYOUT OVERLAP « 5 » over the touchable « キック, ステップ 7 置く/外す 空 » (9 x 11 dp)
+#4 LAYOUT OVERLAP « 5 » over the touchable « キック, ステップ 15 置く/外す 空 » (9 x 5 dp)
+#4 LAYOUT OVERLAP « 6 » over the touchable « キック, ステップ 8 置く/外す 空 » (9 x 11 dp)
+#4 LAYOUT OVERLAP « 6 » over the touchable « キック, ステップ 16 置く/外す 空 » (9 x 5 dp)
+#4 LAYOUT OVERLAP « ♩ 120 » over the touchable « キック, ステップ 11 置く/外す 空 » (19 x 16 dp)
+#4 LAYOUT OVERLAP « ♩ 120 » over the touchable « キック, ステップ 12 置く/外す 空 » (7 x 16 dp)
+#4 LAYOUT OVERLAP « 試聴 » floats over the touchable « ステップ：キック 閉じる » (39 x 5 dp)
+#4 LAYOUT OVERLAP « 試聴 » floats over the touchable « 「ステップ」って何？ ? » (29 x 5 dp)
+#4 LAYOUT OVERLAP « ぼくの番！ » floats over the touchable « 全パッド » (89 x 7 dp)
+#4 LAYOUT OVERLAP « 試聴 » floats over the touchable « キック, ステップ 2 置く/外す 空 » (8 x 25 dp)
+#4 LAYOUT OVERLAP « 試聴 » floats over the touchable « キック, ステップ 3 置く/外す 空 » (65 x 25 dp)
+#4 LAYOUT OVERLAP « 試聴 » floats over the touchable « キック, ステップ 4 置く/外す 空 » (65 x 25 dp)
+#4 LAYOUT OVERLAP « 試聴 » floats over the touchable « キック, ステップ 5 2 置く/外す 空 » (59 x 25 dp)
+#4 LAYOUT OVERLAP « ぼくの番！ » floats over the touchable « キック, ステップ 6 置く/外す 空 » (65 x 25 dp)
+#4 LAYOUT OVERLAP « ぼくの番！ » floats over the touchable « キック, ステップ 7 置く/外す 空 » (65 x 25 dp)
+#4 LAYOUT OVERLAP « ぼくの番！ » floats over the touchable « キック, ステップ 8 置く/外す 空 » (65 x 25 dp)
+#4 LAYOUT CONTRAST « 1 » 1.87:1 (needs 4.5:1, 12 sp)
+#4 > touche 1399 271
+#4 DOIGT padlive_challenge_listen « 試聴 »
+#5 ROUTE padlive_pads_side | MODE simple | EMPREINTE 28e0d3810a | project=p-f8f898b9 no tuto
+#5 SON Son : l'exemple du tuto joue (encore 2 s) ; défi « Boum boum » (exemple en cours) : pulsation ~120 BPM.
+#5 LAYOUT OVERLAP « ? » over « よく聴いて…光るパッドを見てね。 » (7 x 8 dp)
+#5 LAYOUT OVERLAP « よく聴いて…光るパッドを見てね。 » over the touchable « 閉じる » (39 x 15 dp)
+#5 LAYOUT OVERLAP « よく聴いて…光るパッドを見てね。 » over the touchable « 「ステップ」って何？ » (29 x 15 dp)
+#5 LAYOUT OVERLAP « ぼくの番！ » over the touchable « キック, ステップ 5 置く/外す 空 » (25 x 11 dp)
+#5 LAYOUT OVERLAP « ぼくの番！ » over the touchable « キック, ステップ 6 置く/外す 空 » (41 x 11 dp)
+#5 LAYOUT OVERLAP « ぼくの番！ » floats over the touchable « ステップ：キック 閉じる » (39 x 5 dp)
+#5 LAYOUT OVERLAP « ぼくの番！ » floats over the touchable « 「ステップ」って何？ ? » (29 x 5 dp)
+#5 LAYOUT OVERLAP « ぼくの番！ » floats over the touchable « キック, ステップ 2 置く/外す 空 » (8 x 25 dp)
+#5 LAYOUT OVERLAP « ぼくの番！ » floats over the touchable « キック, ステップ 3 置く/外す 空 » (65 x 25 dp)
+#5 LAYOUT OVERLAP « ぼくの番！ » floats over the touchable « キック, ステップ 4 置く/外す 空 » (65 x 25 dp)
+#5 LAYOUT OVERLAP « ぼくの番！ » floats over the touchable « キック, ステップ 5 2 置く/外す 空 » (65 x 25 dp)
+#5 > attends 3
+#6 ROUTE padlive_pads_side | MODE simple | EMPREINTE 1af71fb8be | project=p-f8f898b9 no tuto
+#6 SON Son : défi « Boum boum » : pulsation ~120 BPM.
+#6 LAYOUT OVERLAP « ? » over « きみの番！パッドでたたいてね。 » (7 x 8 dp)
+#6 LAYOUT OVERLAP « きみの番！パッドでたたいてね。 » over the touchable « 閉じる » (39 x 15 dp)
+#6 LAYOUT OVERLAP « きみの番！パッドでたたいてね。 » over the touchable « 「ステップ」って何？ » (29 x 15 dp)
+#6 LAYOUT OVERLAP « もう一度聴く » over the touchable « キック, ステップ 4 置く/外す 空 » (65 x 11 dp)
+#6 LAYOUT OVERLAP « もう一度聴く » over the touchable « キック, ステップ 5 置く/外す 空 » (8 x 11 dp)
+#6 LAYOUT OVERLAP « できた » over the touchable « キック, ステップ 7 置く/外す 空 » (41 x 11 dp)
+#6 LAYOUT OVERLAP « もう一度聴く » floats over the touchable « ステップ：キック 閉じる » (39 x 5 dp)
+#6 LAYOUT OVERLAP « もう一度聴く » floats over the touchable « 「ステップ」って何？ ? » (29 x 5 dp)
+#6 LAYOUT OVERLAP « できた » floats over the touchable « 全パッド » (89 x 7 dp)
+#6 LAYOUT OVERLAP « もう一度聴く » floats over the touchable « キック, ステップ 2 置く/外す 空 » (8 x 25 dp)
+#6 LAYOUT OVERLAP « もう一度聴く » floats over the touchable « キック, ステップ 3 置く/外す 空 » (65 x 25 dp)
+#6 LAYOUT OVERLAP « もう一度聴く » floats over the touchable « キック, ステップ 4 置く/外す 空 » (65 x 25 dp)
+#6 LAYOUT OVERLAP « もう一度聴く » floats over the touchable « キック, ステップ 5 2 置く/外す 空 » (59 x 25 dp)
+#6 LAYOUT OVERLAP « できた » floats over the touchable « キック, ステップ 6 置く/外す 空 » (65 x 25 dp)
+#6 LAYOUT OVERLAP « できた » floats over the touchable « キック, ステップ 7 置く/外す 空 » (65 x 25 dp)
+#6 LAYOUT OVERLAP « できた » floats over the touchable « キック, ステップ 8 置く/外す 空 » (65 x 25 dp)
+#6 > tape 156 697 4 500
+#6 DOIGT padlive_pad_8 « キック, ショット, 準備OK, パッド A9, 今たたく »
+#7 ROUTE padlive_pads_side | MODE simple | EMPREINTE e6d1853248 | project=p-f8f898b9 no tuto
+#7 SON Son : défi « Boum boum » : pulsation ~120 BPM ; le pad live 9 (« Kick ») a joué 4 fois.
+#7 LAYOUT OVERLAP « ? » over « パーフェクト！ 4 回中 4 回。 » (7 x 8 dp)
+#7 LAYOUT OVERLAP « パーフェクト！ 4 回中 4 回。 » over the touchable « 閉じる » (39 x 15 dp)
+#7 LAYOUT OVERLAP « パーフェクト！ 4 回中 4 回。 » over the touchable « 「ステップ」って何？ » (29 x 15 dp)
+#7 LAYOUT OVERLAP « もう一回 » over the touchable « キック, ステップ 4 置く/外す 空 » (56 x 11 dp)
+#7 LAYOUT OVERLAP « 次のチャレンジ » over the touchable « キック, ステップ 7 置く/外す 空 » (65 x 11 dp)
+#7 LAYOUT OVERLAP « 次のチャレンジ » over the touchable « キック, ステップ 8 置く/外す 空 » (25 x 11 dp)
+#7 LAYOUT OVERLAP « 1 » over the touchable « キック, ステップ 3 置く/外す 空 » (6 x 20 dp)
+#7 LAYOUT OVERLAP « 2 » over the touchable « キック, ステップ 4 置く/外す 空 » (9 x 20 dp)
+#7 LAYOUT OVERLAP « 3 » over the touchable « キック, ステップ 5 置く/外す 空 » (9 x 20 dp)
+#7 LAYOUT OVERLAP « 4 » over the touchable « キック, ステップ 6 置く/外す 空 » (9 x 20 dp)
+#7 LAYOUT OVERLAP « 5 » over the touchable « キック, ステップ 7 置く/外す 空 » (9 x 20 dp)
+#7 LAYOUT OVERLAP « 6 » over the touchable « キック, ステップ 8 置く/外す 空 » (9 x 20 dp)
+#7 LAYOUT OVERLAP « D » over the touchable « シフト −1 » (11 x 13 dp)
+#7 LAYOUT OVERLAP « もう一回 » floats over the touchable « ステップ：キック 閉じる » (39 x 5 dp)
+#7 LAYOUT OVERLAP « もう一回 » floats over the touchable « 「ステップ」って何？ ? » (29 x 5 dp)
+#7 LAYOUT OVERLAP « 次のチャレンジ » floats over the touchable « 全パッド » (89 x 7 dp)
+#7 LAYOUT OVERLAP « もう一回 » floats over the touchable « キック, ステップ 2 置く/外す 空 » (8 x 25 dp)
+#7 LAYOUT OVERLAP « もう一回 » floats over the touchable « キック, ステップ 3 置く/外す 空 » (65 x 25 dp)
+#7 LAYOUT OVERLAP « もう一回 » floats over the touchable « キック, ステップ 4 置く/外す 空 » (65 x 25 dp)
+#7 LAYOUT OVERLAP « もう一回 » floats over the touchable « キック, ステップ 5 2 置く/外す 空 » (59 x 25 dp)
+#7 LAYOUT OVERLAP « 次のチャレンジ » floats over the touchable « キック, ステップ 6 置く/外す 空 » (65 x 25 dp)
+#7 LAYOUT OVERLAP « 次のチャレンジ » floats over the touchable « キック, ステップ 7 置く/外す 空 » (65 x 25 dp)
+#7 LAYOUT OVERLAP « 次のチャレンジ » floats over the touchable « キック, ステップ 8 置く/外す 空 » (65 x 25 dp)
+#7 > touche 1790 144
+#7 DOIGT help_チャレンジ « 「チャレンジ」って何？ »
+#7 AIDE help_
+#8 ROUTE dialogue:« チャレンジ » | MODE simple | EMPREINTE c4b7cfbc49 | project=p-f8f898b9 no tuto
+#8 SON Son : défi « Boum boum » : pulsation ~120 BPM.
+#8 LAYOUT CONTRAST « アプリがページの「ショット」パッドで短いリズムを鳴らします。聴いてから同じように叩きましょう。正確さに応じて最大 3 つ星がもらえます。 » 3.05:1 (needs 4.5:1, 14 sp)
+#8 > touche 1300 687
+#8 DOIGT #7051 « OK »
+#9 ROUTE padlive_pads_side | MODE simple | EMPREINTE 3cf1067072 | project=p-f8f898b9 no tuto
+#9 SON Son : défi « Boum boum » : pulsation ~120 BPM.
+#9 > touche 1726 271
+#9 DOIGT padlive_challenge_next « 次のチャレンジ »
+#10 ROUTE padlive_pads_side | MODE simple | EMPREINTE 0ec34b20c5 | project=p-f8f898b9 no tuto
+#10 SON Son : défi « Ping-pong » : pulsation ~120 BPM.
+#10 LAYOUT OVERLAP « たたくパッド：A9 · キック, A10 · スネア » over the touchable « キック, ステップ 2 置く/外す 空 » (8 x 21 dp)
+#10 LAYOUT OVERLAP « たたくパッド：A9 · キック, A10 · スネア » over the touchable « キック, ステップ 3 置く/外す 空 » (65 x 21 dp)
+#10 LAYOUT OVERLAP « たたくパッド：A9 · キック, A10 · スネア » over the touchable « キック, ステップ 4 置く/外す 空 » (65 x 21 dp)
+#10 LAYOUT OVERLAP « たたくパッド：A9 · キック, A10 · スネア » over the touchable « キック, ステップ 5 置く/外す 空 » (65 x 21 dp)
+#10 LAYOUT OVERLAP « たたくパッド：A9 · キック, A10 · スネア » over the touchable « キック, ステップ 6 置く/外す 空 » (38 x 21 dp)
+#10 > touche 1617 398
+#10 DOIGT padlive_challenge_level_4 « チャレンジ 4 · 裏拍 · 星: 3つ中 0 »
+#11 ROUTE padlive_pads_side | MODE simple | EMPREINTE e3fe4ad0f0 | project=p-f8f898b9 no tuto
+#11 SON Son : défi « Le contretemps » : pulsation ~120 BPM.
+#11 LAYOUT OVERLAP « たたくパッド：A9 · キック, A10 · スネア, A11 · ハイハット » over the touchable « キック, ステップ 2 置く/外す 空 » (8 x 21 dp)
+#11 LAYOUT OVERLAP « たたくパッド：A9 · キック, A10 · スネア, A11 · ハイハット » over the touchable « キック, ステップ 3 置く/外す 空 » (65 x 21 dp)
+#11 LAYOUT OVERLAP « たたくパッド：A9 · キック, A10 · スネア, A11 · ハイハット » over the touchable « キック, ステップ 4 置く/外す 空 » (65 x 21 dp)
+#11 LAYOUT OVERLAP « たたくパッド：A9 · キック, A10 · スネア, A11 · ハイハット » over the touchable « キック, ステップ 5 置く/外す 空 » (65 x 21 dp)
+#11 LAYOUT OVERLAP « たたくパッド：A9 · キック, A10 · スネア, A11 · ハイハット » over the touchable « キック, ステップ 6 置く/外す 空 » (65 x 21 dp)
+#11 LAYOUT OVERLAP « たたくパッド：A9 · キック, A10 · スネア, A11 · ハイハット » over the touchable « キック, ステップ 7 置く/外す 空 » (65 x 21 dp)
+#11 LAYOUT OVERLAP « たたくパッド：A9 · キック, A10 · スネア, A11 · ハイハット » over the touchable « キック, ステップ 8 置く/外す 空 » (10 x 21 dp)
+#11 > touche 1278 482
+#11 DOIGT padlive_challenge_slower
+#12 ROUTE padlive_pads_side | MODE simple | EMPREINTE 1a38f19187 | project=p-f8f898b9 no tuto
+#12 SON Son : défi « Le contretemps » : pulsation ~120 BPM.
+#12 LAYOUT OVERLAP « 115 » over the touchable « キックのループ, ループ, 準備OK, パッド A1 » (32 x 19 dp)
+#12 LAYOUT OVERLAP « 115 » over the touchable « パッドの設定, パッド A1 パッドの設定 » (25 x 19 dp)
+#12 LAYOUT OVERLAP « 115 » over the touchable « このパートを再生 このパートを再生 » (38 x 24 dp)
+#12 LAYOUT OVERLAP « ♩ 115 » over the touchable « キック, ステップ 11 置く/外す 空 » (19 x 16 dp)
+#12 LAYOUT OVERLAP « ♩ 115 » over the touchable « キック, ステップ 12 置く/外す 空 » (4 x 16 dp)
+#12 > touche 1278 482
+#12 DOIGT padlive_challenge_slower
+#13 ROUTE padlive_pads_side | MODE simple | EMPREINTE ba9ecdf6a8 | project=p-f8f898b9 no tuto
+#13 SON Son : défi « Le contretemps » : pulsation ~120 BPM.
+#13 LAYOUT OVERLAP « 110 » over the touchable « キックのループ, ループ, 準備OK, パッド A1 » (32 x 19 dp)
+#13 LAYOUT OVERLAP « 110 » over the touchable « パッドの設定, パッド A1 パッドの設定 » (25 x 19 dp)
+#13 LAYOUT OVERLAP « 110 » over the touchable « このパートを再生 このパートを再生 » (38 x 24 dp)
+#13 LAYOUT OVERLAP « ♩ 110 » over the touchable « キック, ステップ 11 置く/外す 空 » (19 x 16 dp)
+#13 LAYOUT OVERLAP « ♩ 110 » over the touchable « キック, ステップ 12 置く/外す 空 » (5 x 16 dp)
+#13 LAYOUT CONTRAST « 4 » 3.83:1 (needs 4.5:1, 12 sp)
+#13 > appui-long 1278 482
+#13 DOIGT padlive_challenge_slower
+#14 ROUTE padlive_pads_side | MODE simple | EMPREINTE 681ed3676e | project=p-f8f898b9 no tuto
+#14 SON Son : défi « Le contretemps » : pulsation ~120 BPM.
+#14 LAYOUT OVERLAP « 105 » over the touchable « キックのループ, ループ, 準備OK, パッド A1 » (32 x 19 dp)
+#14 LAYOUT OVERLAP « 105 » over the touchable « パッドの設定, パッド A1 パッドの設定 » (25 x 19 dp)
+#14 LAYOUT OVERLAP « 105 » over the touchable « このパートを再生 このパートを再生 » (38 x 24 dp)
+#14 LAYOUT OVERLAP « ♩ 105 » over the touchable « キック, ステップ 11 置く/外す 空 » (19 x 16 dp)
+#14 LAYOUT OVERLAP « ♩ 105 » over the touchable « キック, ステップ 12 置く/外す 空 » (7 x 16 dp)
+#14 > touche 1399 271
+#14 DOIGT padlive_challenge_listen « 試聴 »
+#15 ROUTE padlive_pads_side | MODE simple | EMPREINTE 76883e826e | project=p-f8f898b9 no tuto
+#15 SON Son : l'exemple du tuto joue (encore 2 s) ; défi « Le contretemps » (exemple en cours) : pulsation ~105 BPM.
+#15 LAYOUT OVERLAP « ♩ 105 » over the touchable « キック, ステップ 10 置く/外す 空 » (8 x 16 dp)
+#15 LAYOUT OVERLAP « ♩ 105 » over the touchable « キック, ステップ 11 置く/外す 空 » (18 x 16 dp)
+#15 > attends 3
+#16 ROUTE padlive_pads_side | MODE simple | EMPREINTE 59f6976813 | project=p-f8f898b9 no tuto
+#16 SON Son : défi « Le contretemps » : pulsation ~105 BPM.
+#16 > touche 156 697
+#16 DOIGT padlive_pad_8 « キック, ショット, 準備OK, パッド A9, 今たたく »
+#17 ROUTE padlive_pads_side | MODE simple | EMPREINTE 2243c2ff0c | project=p-f8f898b9 no tuto
+#17 SON Son : défi « Le contretemps » : pulsation ~105 BPM ; le pad live 9 (« Kick ») a joué une fois.
+#17 LAYOUT OVERLAP « ? » over « きみの番！5 回中 1 回 » (7 x 8 dp)
+#17 LAYOUT OVERLAP « きみの番！5 回中 1 回 » over the touchable « 閉じる » (39 x 15 dp)
+#17 LAYOUT OVERLAP « きみの番！5 回中 1 回 » over the touchable « 「ステップ」って何？ » (29 x 15 dp)
+#17 > touche 443 697
+#17 DOIGT padlive_pad_9 « スネア, ショット, 準備OK, パッド A10, 今たたく »
+#18 ROUTE padlive_pads_side | MODE simple | EMPREINTE 284e43b413 | project=p-f8f898b9 no tuto
+#18 SON Son : défi « Le contretemps » : pulsation ~105 BPM ; le pad live 10 (« Caisse ») a joué une fois.
+#18 LAYOUT OVERLAP « ? » over « きみの番！5 回中 2 回 » (7 x 8 dp)
+#18 LAYOUT OVERLAP « きみの番！5 回中 2 回 » over the touchable « 閉じる » (39 x 15 dp)
+#18 LAYOUT OVERLAP « きみの番！5 回中 2 回 » over the touchable « 「ステップ」って何？ » (29 x 15 dp)
+#18 > touche 156 697
+#18 DOIGT padlive_pad_8 « キック, ショット, 準備OK, パッド A9, 今たたく »
+#19 ROUTE padlive_pads_side | MODE simple | EMPREINTE df17fadcae | project=p-f8f898b9 no tuto
+#19 SON Son : défi « Le contretemps » : pulsation ~105 BPM ; le pad live 9 (« Kick ») a joué une fois.
+#19 LAYOUT OVERLAP « ? » over « きみの番！5 回中 3 回 » (7 x 8 dp)
+#19 LAYOUT OVERLAP « きみの番！5 回中 3 回 » over the touchable « 閉じる » (39 x 15 dp)
+#19 LAYOUT OVERLAP « きみの番！5 回中 3 回 » over the touchable « 「ステップ」って何？ » (29 x 15 dp)
+#19 > touche 730 697
+#19 DOIGT padlive_pad_10 « ハイハット, ショット, 準備OK, パッド A11, 今たたく »
+#20 ROUTE padlive_pads_side | MODE simple | EMPREINTE c4526a737f | project=p-f8f898b9 no tuto
+#20 SON Son : défi « Le contretemps » : pulsation ~105 BPM ; le pad live 11 (« Charley ») a joué une fois.
+#20 LAYOUT OVERLAP « ? » over « きみの番！5 回中 4 回 » (7 x 8 dp)
+#20 LAYOUT OVERLAP « きみの番！5 回中 4 回 » over the touchable « 閉じる » (39 x 15 dp)
+#20 LAYOUT OVERLAP « きみの番！5 回中 4 回 » over the touchable « 「ステップ」って何？ » (29 x 15 dp)
+#20 > touche 443 697
+#20 DOIGT padlive_pad_9 « スネア, ショット, 準備OK, パッド A10, 今たたく »
+#21 ROUTE padlive_pads_side | MODE simple | EMPREINTE 6ef3ce6689 | project=p-f8f898b9 no tuto
+#21 SON Son : défi « Le contretemps » : pulsation ~105 BPM ; le pad live 10 (« Caisse ») a joué une fois.
+#21 LAYOUT OVERLAP « ? » over « もう一回やってみよう！ 5 回中 2 回。 ちょっと遅すぎ。 » (7 x 8 dp)
+#21 LAYOUT OVERLAP « もう一回やってみよう！ 5 回中 2 回。 ちょっと遅すぎ。 » over the touchable « 閉じる » (39 x 15 dp)
+#21 LAYOUT OVERLAP « もう一回やってみよう！ 5 回中 2 回。 ちょっと遅すぎ。 » over the touchable « 「ステップ」って何？ » (29 x 15 dp)
+#21 LAYOUT OVERLAP « 見直し：2打目（A10）, 3打目（A9）, 4打目（A11） » over the touchable « キック, ステップ 2 置く/外す 空 » (8 x 21 dp)
+#21 LAYOUT OVERLAP « 見直し：2打目（A10）, 3打目（A9）, 4打目（A11） » over the touchable « キック, ステップ 3 置く/外す 空 » (65 x 21 dp)
+#21 LAYOUT OVERLAP « 見直し：2打目（A10）, 3打目（A9）, 4打目（A11） » over the touchable « キック, ステップ 4 置く/外す 空 » (65 x 21 dp)
+#21 LAYOUT OVERLAP « 見直し：2打目（A10）, 3打目（A9）, 4打目（A11） » over the touchable « キック, ステップ 5 置く/外す 空 » (65 x 21 dp)
+#21 LAYOUT OVERLAP « 見直し：2打目（A10）, 3打目（A9）, 4打目（A11） » over the touchable « キック, ステップ 6 置く/外す 空 » (65 x 21 dp)
+#21 LAYOUT OVERLAP « 見直し：2打目（A10）, 3打目（A9）, 4打目（A11） » over the touchable « キック, ステップ 7 置く/外す 空 » (44 x 21 dp)
+#21 > touche 1399 271
+#21 DOIGT padlive_challenge_again « もう一回 »
+#22 ROUTE padlive_pads_side | MODE simple | EMPREINTE 8672a39fe1 | project=p-f8f898b9 no tuto
+#22 SON Son : défi « Le contretemps » : pulsation ~105 BPM.
+#22 > touche 1509 398
+#22 DOIGT padlive_challenge_level_3 « チャレンジ 3 · ギャロップ · 星: 3つ中 0 »
+#23 ROUTE padlive_pads_side | MODE simple | EMPREINTE c210235b8e | project=p-f8f898b9 no tuto
+#23 SON Son : défi « Le galop » : pulsation ~105 BPM.
+#23 > touche 1401 398
+#23 DOIGT padlive_challenge_level_2 « チャレンジ 2 · ピンポン · 星: 3つ中 0 »
+#24 ROUTE padlive_pads_side | MODE simple | EMPREINTE e8142fa306 | project=p-f8f898b9 no tuto
+#24 SON Son : défi « Ping-pong » : pulsation ~105 BPM.
+#24 > touche 1278 482
+#24 DOIGT padlive_challenge_slower
+#25 ROUTE padlive_pads_side | MODE simple | EMPREINTE 026c95b694 | project=p-f8f898b9 no tuto
+#25 SON Son : défi « Ping-pong » : pulsation ~105 BPM.
+#25 LAYOUT OVERLAP « 100 » over the touchable « キックのループ, ループ, 準備OK, パッド A1 » (32 x 19 dp)
+#25 LAYOUT OVERLAP « 100 » over the touchable « パッドの設定, パッド A1 パッドの設定 » (25 x 19 dp)
+#25 LAYOUT OVERLAP « 100 » over the touchable « このパートを再生 このパートを再生 » (38 x 24 dp)
+#25 LAYOUT OVERLAP « ♩ 100 » over the touchable « キック, ステップ 11 置く/外す 空 » (19 x 16 dp)
+#25 LAYOUT OVERLAP « ♩ 100 » over the touchable « キック, ステップ 12 置く/外す 空 » (7 x 16 dp)
+#25 > touche 1278 482
+#25 DOIGT padlive_challenge_slower
+#26 ROUTE padlive_pads_side | MODE simple | EMPREINTE e035c9198d | project=p-f8f898b9 no tuto
+#26 SON Son : défi « Ping-pong » : pulsation ~105 BPM.
+#26 LAYOUT OVERLAP « 95 » over the touchable « キックのループ, ループ, 準備OK, パッド A1 » (21 x 19 dp)
+#26 LAYOUT OVERLAP « 95 » over the touchable « パッドの設定, パッド A1 パッドの設定 » (21 x 19 dp)
+#26 LAYOUT OVERLAP « 95 » over the touchable « このパートを再生 このパートを再生 » (25 x 24 dp)
+#26 LAYOUT OVERLAP « ♩ 95 » over the touchable « キック, ステップ 11 置く/外す 空 » (19 x 16 dp)
+#26 > touche 1278 482
+#26 DOIGT padlive_challenge_slower
+#27 ROUTE padlive_pads_side | MODE simple | EMPREINTE 081c1aa68c | project=p-f8f898b9 no tuto
+#27 SON Son : défi « Ping-pong » : pulsation ~105 BPM.
+#27 LAYOUT OVERLAP « 90 » over the touchable « キックのループ, ループ, 準備OK, パッド A1 » (21 x 19 dp)
+#27 LAYOUT OVERLAP « 90 » over the touchable « パッドの設定, パッド A1 パッドの設定 » (21 x 19 dp)
+#27 LAYOUT OVERLAP « 90 » over the touchable « このパートを再生 このパートを再生 » (25 x 24 dp)
+#27 LAYOUT OVERLAP « ♩ 90 » over the touchable « キック, ステップ 11 置く/外す 空 » (19 x 16 dp)
+#27 > touche 1278 482
+#27 DOIGT padlive_challenge_slower
+#28 ROUTE padlive_pads_side | MODE simple | EMPREINTE 0d35e9b17d | project=p-f8f898b9 no tuto
+#28 SON Son : défi « Ping-pong » : pulsation ~105 BPM.
+#28 LAYOUT OVERLAP « 85 » over the touchable « キックのループ, ループ, 準備OK, パッド A1 » (21 x 19 dp)
+#28 LAYOUT OVERLAP « 85 » over the touchable « パッドの設定, パッド A1 パッドの設定 » (21 x 19 dp)
+#28 LAYOUT OVERLAP « 85 » over the touchable « このパートを再生 このパートを再生 » (25 x 24 dp)
+#28 LAYOUT OVERLAP « ♩ 85 » over the touchable « キック, ステップ 11 置く/外す 空 » (19 x 16 dp)
+#28 > touche 1278 482
+#28 DOIGT padlive_challenge_slower
+#29 ROUTE padlive_pads_side | MODE simple | EMPREINTE 6662b82703 | project=p-f8f898b9 no tuto
+#29 SON Son : défi « Ping-pong » : pulsation ~105 BPM.
+#29 LAYOUT OVERLAP « 80 » over the touchable « キックのループ, ループ, 準備OK, パッド A1 » (21 x 19 dp)
+#29 LAYOUT OVERLAP « 80 » over the touchable « パッドの設定, パッド A1 パッドの設定 » (21 x 19 dp)
+#29 LAYOUT OVERLAP « 80 » over the touchable « このパートを再生 このパートを再生 » (25 x 24 dp)
+#29 LAYOUT OVERLAP « ♩ 80 » over the touchable « キック, ステップ 11 置く/外す 空 » (19 x 16 dp)
+#29 > touche 1399 271
+#29 DOIGT padlive_challenge_listen « 試聴 »
+#30 ROUTE padlive_pads_side | MODE simple | EMPREINTE bc562a14d8 | project=p-f8f898b9 no tuto
+#30 SON Son : l'exemple du tuto joue (encore 3 s) ; défi « Ping-pong » (exemple en cours) : pulsation ~80 BPM.
+#30 LAYOUT OVERLAP « ♩ 80 » over the touchable « キック, ステップ 10 置く/外す 空 » (8 x 16 dp)
+#30 LAYOUT OVERLAP « ♩ 80 » over the touchable « キック, ステップ 11 置く/外す 空 » (12 x 16 dp)
+#30 > attends 4
+#31 ROUTE padlive_pads_side | MODE simple | EMPREINTE 84b915dacb | project=p-f8f898b9 no tuto
+#31 SON Son : défi « Ping-pong » : pulsation ~80 BPM.
+#31 > touche 156 697
+#31 DOIGT padlive_pad_8 « キック, ショット, 準備OK, パッド A9, 今たたく »
+#32 ROUTE padlive_pads_side | MODE simple | EMPREINTE 2de5503a85 | project=p-f8f898b9 no tuto
+#32 SON Son : défi « Ping-pong » : pulsation ~80 BPM ; le pad live 9 (« Kick ») a joué une fois.
+#32 LAYOUT OVERLAP « ? » over « きみの番！4 回中 1 回 » (7 x 8 dp)
+#32 LAYOUT OVERLAP « きみの番！4 回中 1 回 » over the touchable « 閉じる » (39 x 15 dp)
+#32 LAYOUT OVERLAP « きみの番！4 回中 1 回 » over the touchable « 「ステップ」って何？ » (29 x 15 dp)
+#32 > touche 443 697
+#32 DOIGT padlive_pad_9 « スネア, ショット, 準備OK, パッド A10, 今たたく »
+#33 ROUTE padlive_pads_side | MODE simple | EMPREINTE 17a3194484 | project=p-f8f898b9 no tuto
+#33 SON Son : défi « Ping-pong » : pulsation ~80 BPM ; le pad live 10 (« Caisse ») a joué une fois.
+#33 LAYOUT OVERLAP « ? » over « きみの番！4 回中 2 回 » (7 x 8 dp)
+#33 LAYOUT OVERLAP « きみの番！4 回中 2 回 » over the touchable « 閉じる » (39 x 15 dp)
+#33 LAYOUT OVERLAP « きみの番！4 回中 2 回 » over the touchable « 「ステップ」って何？ » (29 x 15 dp)
+#33 > touche 156 697
+#33 DOIGT padlive_pad_8 « キック, ショット, 準備OK, パッド A9, 今たたく »
+#34 ROUTE padlive_pads_side | MODE simple | EMPREINTE 515a2d6935 | project=p-f8f898b9 no tuto
+#34 SON Son : défi « Ping-pong » : pulsation ~80 BPM ; le pad live 9 (« Kick ») a joué une fois.
+#34 LAYOUT OVERLAP « ? » over « きみの番！4 回中 3 回 » (7 x 8 dp)
+#34 LAYOUT OVERLAP « きみの番！4 回中 3 回 » over the touchable « 閉じる » (39 x 15 dp)
+#34 LAYOUT OVERLAP « きみの番！4 回中 3 回 » over the touchable « 「ステップ」って何？ » (29 x 15 dp)
+#34 > touche 443 697
+#34 DOIGT padlive_pad_9 « スネア, ショット, 準備OK, パッド A10, 今たたく »
+#35 ROUTE padlive_pads_side | MODE simple | EMPREINTE 9b05408e4e | project=p-f8f898b9 no tuto
+#35 SON Son : défi « Ping-pong » : pulsation ~80 BPM ; le pad live 10 (« Caisse ») a joué une fois.
+#35 LAYOUT OVERLAP « ? » over « もう一回やってみよう！ 4 回中 1 回。 ちょっと遅すぎ。 » (7 x 8 dp)
+#35 LAYOUT OVERLAP « もう一回やってみよう！ 4 回中 1 回。 ちょっと遅すぎ。 » over the touchable « 閉じる » (39 x 15 dp)
+#35 LAYOUT OVERLAP « もう一回やってみよう！ 4 回中 1 回。 ちょっと遅すぎ。 » over the touchable « 「ステップ」って何？ » (29 x 15 dp)
+#35 LAYOUT OVERLAP « 見直し：2打目（A10）, 3打目（A9）, 4打目（A10） » over the touchable « キック, ステップ 2 置く/外す 空 » (8 x 21 dp)
+#35 LAYOUT OVERLAP « 見直し：2打目（A10）, 3打目（A9）, 4打目（A10） » over the touchable « キック, ステップ 3 置く/外す 空 » (65 x 21 dp)
+#35 LAYOUT OVERLAP « 見直し：2打目（A10）, 3打目（A9）, 4打目（A10） » over the touchable « キック, ステップ 4 置く/外す 空 » (65 x 21 dp)
+#35 LAYOUT OVERLAP « 見直し：2打目（A10）, 3打目（A9）, 4打目（A10） » over the touchable « キック, ステップ 5 置く/外す 空 » (65 x 21 dp)
+#35 LAYOUT OVERLAP « 見直し：2打目（A10）, 3打目（A9）, 4打目（A10） » over the touchable « キック, ステップ 6 置く/外す 空 » (65 x 21 dp)
+#35 LAYOUT OVERLAP « 見直し：2打目（A10）, 3打目（A9）, 4打目（A10） » over the touchable « キック, ステップ 7 置く/外す 空 » (47 x 21 dp)
+#35 > touche 1725 398
+#35 DOIGT padlive_challenge_level_5 « チャレンジ 5 · ロール · 星: 3つ中 0 »
+#36 ROUTE padlive_pads_side | MODE simple | EMPREINTE 0937754089 | project=p-f8f898b9 no tuto
+#36 SON Son : défi « Le roulement » : pulsation ~80 BPM.
+#36 > touche 1418 482
+#36 DOIGT padlive_challenge_faster
+#37 ROUTE padlive_pads_side | MODE simple | EMPREINTE 1d03a460b7 | project=p-f8f898b9 no tuto
+#37 SON Son : défi « Le roulement » : pulsation ~80 BPM.
+#37 > touche 1726 271
+#37 DOIGT padlive_challenge_go « ぼくの番！ »
+#38 ROUTE padlive_pads_side | MODE simple | EMPREINTE 74421c5a6f | project=p-f8f898b9 no tuto
+#38 SON Son : défi « Le roulement » : pulsation ~85 BPM.
+#38 LAYOUT OVERLAP « ♩ 85 » over the touchable « キック, ステップ 10 置く/外す 空 » (8 x 16 dp)
+#38 LAYOUT OVERLAP « ♩ 85 » over the touchable « キック, ステップ 11 置く/外す 空 » (12 x 16 dp)
+#38 > touche 156 697
+#38 DOIGT padlive_pad_8 « キック, ショット, 準備OK, パッド A9, 今たたく »
+#39 ROUTE padlive_pads_side | MODE simple | EMPREINTE ad44320a4c | project=p-f8f898b9 no tuto
+#39 SON Son : défi « Le roulement » : pulsation ~85 BPM ; le pad live 9 (« Kick ») a joué une fois.
+#39 LAYOUT OVERLAP « ? » over « きみの番！7 回中 1 回 » (7 x 8 dp)
+#39 LAYOUT OVERLAP « きみの番！7 回中 1 回 » over the touchable « 閉じる » (39 x 15 dp)
+#39 LAYOUT OVERLAP « きみの番！7 回中 1 回 » over the touchable « 「ステップ」って何？ » (29 x 15 dp)
+#39 > touche 1399 271
+#39 DOIGT padlive_challenge_listen « もう一度聴く »
+#40 ROUTE padlive_pads_side | MODE simple | EMPREINTE 322efcd36e | project=p-f8f898b9 no tuto
+#40 SON Son : l'exemple du tuto joue (encore 3 s) ; défi « Le roulement » (exemple en cours) : pulsation ~85 BPM.
+#40 > touche 1848 144
+#40 DOIGT padlive_challenge_close
+#41 ROUTE padlive_pads_side | MODE simple | EMPREINTE 354a8f7458 | project=p-f8f898b9 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 1797 132
+#41 DOIGT padlive_challenge_open « チャレンジ：このリズムをまねしよう »
+#42 ROUTE padlive_pads_side | MODE simple | EMPREINTE e49ec790e2 | project=p-f8f898b9 no tuto
+#42 SON Son : défi « Ping-pong » : pulsation ~85 BPM.
+#42 > fin
+#42 BENCH-VERDICT ok where=seat.fin
+#42 FIN : fin

@@ -1,0 +1,26 @@
+Écran 13 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 3 sur 13 · Afro house » @ 185,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+texte « • Temps : chaque « 1, 2, 3, 4 » d'une mesure, là où on tape du pied. » [coupé] @ 294,226
+texte « 1 » @ 105,328
+texte « 2 » @ 231,328
+texte « 3 » @ 357,328
+texte « 4 » @ 483,328
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 294,392
+texte « Joue dans Intro, Groove et Drop » @ 261,460
+titre « CHOISIS LE SON » @ 124,583
+bouton ▶ «   Avec le rythme » @ 382,583
+icône ← @ 78,667
+texte « Sons intégrés » @ 330,667
+bouton ◎ « Kick » @ 294,763
+icône ☆ @ 498,763
+bouton ◎ « Kick 2 » [sélectionné] @ 294,871
+icône ☆ @ 498,871
+texte « Touche un son pour l'écouter et le choisir ; « Avec le rythme » le fait entendre avec les lignes déjà choisies. » @ 294,985
+titre « LES VRAIS SONS DU STYLE » @ 243,1123
+texte « Pour que ça sonne vraiment Afro house : Sélection House, Afro house (5,2 Mo). « Fais-moi un morceau » prendra ses sons dedans. » [coupé] @ 294,1167
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

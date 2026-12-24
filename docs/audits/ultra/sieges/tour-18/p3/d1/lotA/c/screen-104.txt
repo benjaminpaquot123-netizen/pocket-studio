@@ -1,0 +1,15 @@
+Écran 104 (588x1278)
+dessin @ 294,36
+texte « Renommer aussi le morceau » [coupé] @ 294,74
+texte « Volume visé » @ 142,131
+bouton « Streaming » [sélectionné] @ 384,131
+bouton « Club » @ 98,212
+bouton « Auto (style) » @ 313,212
+bouton « Désactivée » @ 160,293
+bouton « ? » @ 330,293
+texte (rond coché) « Tout est prêt : aucun solo oublié, aucune piste coupée. » @ 294,431
+bouton (clap de cinéma) «   Vidéo pour les réseaux · 30 s » @ 294,601
+bouton (notes sur une pile) « Enregistrer autrement Piste par piste, MIDI, FLAC… (passe en mode Pro) » › @ 263,830
+bouton « ? » @ 527,830
+bouton (boîte, flèche vers le bas) « Partager le morceau (.zip) Pour un autre appareil ou une copie de sécurité » › @ 263,1134
+bouton « ? » @ 527,1134

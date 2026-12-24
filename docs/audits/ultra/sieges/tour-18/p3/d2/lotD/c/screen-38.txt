@@ -1,0 +1,49 @@
+Écran 38 (588x1278)
+icône ← «  Mijn nummer » @ 108,36
+texte « Remix » @ 246,36
+icône ← @ 54,108
+texte « De werkplaats » @ 178,95
+texte « 30 stukjes · 1 nummer » @ 195,126
+bouton « Alles » @ 68,192
+bouton « Zang » [sélectionné] @ 179,192
+bouton « Drums » @ 297,192
+bouton « Bas » @ 409,192
+bouton « Rest » @ 509,192
+bouton « Recent » [coupé] @ 568,192
+champ (loupe) « Zoek een stuk op naam » contenu «  » @ 294,282
+icône ⌃ «  Ma chanson préférée » @ 258,396
+icône (poubelle) @ 510,396
+texte « 30 stukjes » @ 131,457
+texte « · » @ 191,457
+texte « 56 MB » @ 232,457
+bouton ▶ « Zang · Stuk 2 0,9 s · Zang » @ 165,547
+icône ⋮ @ 252,548
+bouton ▶ « Zang · Stuk 1 3,0 s · Zang Pad 1 » @ 423,546
+icône ⋮ @ 510,546
+bouton ▶ « Zang · Stuk 3 2,0 s · Zang » @ 165,664
+icône ⋮ @ 252,665
+bouton ▶ « Zang · Stuk 4 2,0 s · Zang » @ 423,664
+icône ⋮ @ 510,665
+bouton ▶ « Zang · Stuk 5 1,1 s · Zang » @ 165,781
+icône ⋮ @ 252,782
+bouton ▶ « Zang · Zin 2 1,9 s · Zang » @ 423,771
+icône ⋮ @ 510,771
+texte « Tik op een stuk om het te horen en kies dan waar het heen gaat. » @ 294,882
+bouton (quatre carrés) « Op een pad » [désactivé] @ 107,966
+bouton (lignes et note) « In het nummer » [désactivé] @ 294,966
+bouton (neuf points) « In de Live » [désactivé] @ 481,966
+icône ↶ « Ongedaan » @ 55,1062
+image ↷ @ 146,1052
+bouton ▶ « het nummer » @ 247,1062
+texte « 120 Tempo » @ 355,1062
+icône ⋮ « Meer » @ 450,1062
+icône (boussole) « Gids 5 % » [état « ingeklapt »] @ 536,1062
+onglet (lignes et note) « Mijn nummer » @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

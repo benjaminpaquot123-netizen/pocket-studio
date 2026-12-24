@@ -1,0 +1,35 @@
+Écran 64 (900x1509)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 286,55
+bouton « Eenvoudig » @ 630,55
+icône ● @ 747,55
+bouton ■ « dit deel » @ 841,55
+bouton « 120  Tempo » @ 107,148
+icône (flèches en boucle) « A in een lus maat 1/1 » ▾ @ 367,148
+bouton (flèches en boucle) « Lus » [allumé, état « aan »] @ 716,148
+bouton « ? » @ 841,148
+bouton ← « Meer  · Instellingen » @ 450,234
+titre « WEERGAVE » @ 157,358
+texte « Modus van dit nummer » @ 202,417
+bouton « Eenvoudig: 5 tabbladen » [sélectionné] @ 244,500
+bouton « Pro: alle gereedschappen » @ 257,606
+texte « Een andere manier van werken verandert niets aan je nummers. » @ 437,687
+texte « Taal » @ 80,740
+bouton « 🇳🇱   Nederlands » ⌄ @ 202,823
+texte « Thema » @ 98,905
+bouton « Studio (grijs en oranje) » @ 238,988
+bouton « Nacht (donkerder) » [coupé] @ 209,1077
+bouton (boussole) « Gids  · Voeg een bas toe 35 % » ⌃ [état « ingeklapt »] @ 450,1134
+icône ↶ « Ongedaan » @ 114,1228
+image ↷ @ 274,1215
+bouton ▶ « het nummer » @ 446,1228
+texte « 120 Tempo » @ 626,1228
+icône ⋮ « Meer » @ 790,1228
+onglet (lignes et note) « Mijn nummer » @ 84,1353
+onglet (quatre carrés) « Ritme » @ 267,1353
+onglet (touches de piano) « Klavier » @ 450,1353
+onglet (curseurs) « Mix » @ 633,1353
+onglet (trois points reliés) « Delen » @ 816,1353
+texte « ●  REC » @ 602,1470
+texte « ✎  Noteren » @ 727,1470
+texte « ⋯ » @ 837,1470
+texte « Feedbackmodus » @ 278,1470

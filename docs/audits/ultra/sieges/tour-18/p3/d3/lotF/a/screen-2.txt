@@ -1,0 +1,70 @@
+Écran 2 (1920x1200)
+icône ← @ 51,45
+bouton ▶ @ 1569,45
+icône − @ 1647,45
+texte « 124 Tempo » @ 1713,45
+icône + @ 1779,45
+texte « REC » @ 1860,45
+texte « Pad Live » @ 787,45
+bouton « ? » @ 1511,45
+bouton @ 156,209
+texte « + » @ 157,209
+bouton @ 443,209
+texte « + » @ 444,209
+bouton @ 730,209
+texte « + » @ 731,209
+bouton @ 1017,209
+texte « + » @ 1018,209
+bouton @ 156,453
+texte « + » @ 157,453
+bouton @ 443,453
+texte « + » @ 444,453
+bouton @ 730,453
+texte « + » @ 731,453
+bouton @ 1017,453
+texte « + » @ 1018,453
+bouton @ 156,697
+texte « + » @ 157,697
+bouton @ 443,697
+texte « + » @ 444,697
+bouton @ 730,697
+texte « + » @ 731,697
+bouton @ 1017,697
+texte « + » @ 1018,697
+bouton @ 156,941
+texte « + » @ 157,941
+bouton @ 443,941
+texte « + » @ 444,941
+bouton @ 730,941
+texte « + » @ 731,941
+bouton @ 1017,941
+texte « + » @ 1018,941
+onglet « A » [sélectionné] @ 1263,132
+onglet « B » @ 1332,132
+onglet « C » @ 1401,132
+onglet « D » @ 1470,132
+bouton (notes sur une pile) « Pakket… » [désactivé] @ 1577,132
+bouton ★ «  Uitdaging » @ 1801,132
+bouton « ? » @ 1666,132
+texte « LIVE-EFFECTEN » @ 1301,207
+bouton « ? » @ 1400,207
+texte « Druk en houd vast » @ 1814,207
+bouton @ 1333,286
+texte « Filter » @ 1333,274
+texte « laag ↔ hoog » @ 1333,301
+bouton @ 1563,286
+texte « Echo » @ 1563,274
+texte « bij het uitgaan » @ 1563,301
+bouton @ 1793,286
+texte « Roll » @ 1793,274
+texte « 1/16 » @ 1793,301
+texte « ● REC: je optreden, in Nummer · Hieronder: je loop, op een pad of in een blok » @ 1563,359
+bouton ■ « Alles stoppen » @ 1272,1081
+bouton « Opnemen wat ik speel » @ 1505,1074
+bouton ⋯ « Meer » @ 1824,1074
+bouton « ? » @ 1712,1081
+texte « Kant-en-klare pads voorbereiden… » @ 193,1125
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noteren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 828,1170

@@ -1,0 +1,10 @@
+Écran 1 (588x1278)
+icône ← «  Geri » @ 62,36
+texte « Remix » @ 154,36
+titre « BİR ŞARKIYI AYRIŞTIR » @ 200,135
+bouton « ? » @ 337,135
+texte « Cihazından bir şarkı seç: uygulama onu davul, bas, vokal ve geri kalan olarak ayırır. Birkaç dakika sürer; ekranı kapatabilirsin. » @ 294,214
+texte « Önce ayrıştırma modeli gerekli (174 MB, yalnızca bir kez, Wi-Fi önerilir). » @ 294,298
+bouton « Bir şarkı seç » @ 294,373
+texte « En fazla 7 dakika. Ayrıştırılan son 3 şarkı ve şarkılarından birinin kullandıkları saklanır. » @ 294,448
+bouton « Modeli indir (174 MB) » @ 294,1227

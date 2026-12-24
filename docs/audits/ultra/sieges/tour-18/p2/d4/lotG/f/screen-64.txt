@@ -1,0 +1,81 @@
+Écran 64 (1035x1243)
+icône (dossier ouvert) ✓ « House 已保存 » @ 191,42
+bouton « 专业 » @ 411,42
+bouton « C · 高潮 » ▾ @ 515,42
+icône ↶ @ 618,42
+icône ↷ [désactivé] @ 690,42
+icône ● @ 762,42
+bouton ▶ « 这个段落 » @ 834,42
+bouton ▶ « 歌曲 » @ 918,42
+icône (trois points reliés) @ 990,42
+bouton « 122  BPM » @ 73,114
+icône « 高潮 小节 41/96 » ▾ @ 224,114
+interrupteur (flèches en boucle) « 循环 » [non coché, état « 关 »] @ 891,114
+bouton « ? » @ 990,114
+onglet « 鼓 16 个打击垫 » @ 91,186
+onglet « 人声 麦克风 » @ 236,186
+onglet « Remix 分离 » @ 359,186
+bouton « 贝斯 圆润贝斯 » @ 487,186
+bouton « Stab Hoover » @ 615,186
+bouton « Lead Future Pluck » ⋮ @ 785,186
+icône ♪ « 音色 » @ 949,186
+bouton « 叠加 Hoover » [coupé] @ 1012,186
+image → @ 1024,187
+texte « 段落：C · 高潮 » @ 88,249
+bouton « 键盘 » @ 64,325
+bouton « 音符 » [sélectionné] @ 165,325
+icône (poubelle et traits) «  清空 » @ 961,325
+texte « 设置音轨的音色 ↓ » @ 123,412
+bouton ● «  录下我的旋律 » @ 226,505
+icône (chronomètre) «  1 » @ 489,505
+bouton (horloge et flèche) «  保留我刚弹的 » [désactivé] @ 753,505
+bouton « ? » @ 995,505
+texte « − » @ 528,622
+texte « + » @ 660,622
+bouton « ✏ 绘制 » [sélectionné] @ 101,622
+bouton « ⬚ 选择 » @ 226,622
+bouton « 查看全部 » @ 359,622
+texte «   缩放 » @ 460,622
+texte « 15% » @ 594,622
+texte « − » @ 134,703
+icône « 8 小节 » ▾ @ 228,703
+texte « + » @ 322,703
+bouton « 1/16 » @ 478,703
+bouton « 1/8 » [sélectionné] @ 572,703
+bouton « 1/4 » @ 661,703
+bouton « 1/2 » @ 751,703
+texte « 循环 » @ 62,703
+texte «   音符 » @ 400,703
+bouton « 1/8 » @ 141,778
+bouton « 1/16 » [sélectionné] @ 234,778
+bouton « 1/16 t » @ 338,778
+bouton « 1/32 » @ 444,778
+texte «   网格 » @ 67,778
+bouton « 和弦 » @ 88,859
+bouton « 幽灵贝斯 » @ 204,859
+texte « 对齐 50% » @ 340,859
+texte « 100% » @ 458,859
+bouton « ? » @ 530,859
+texte « 清除 » @ 598,859
+texte « 小节 » @ 84,918
+bouton « 1 » @ 180,928
+bouton « 2 » @ 288,928
+bouton « 3 » @ 396,928
+bouton « 4 » @ 504,928
+bouton « 5 » @ 612,928
+bouton « 6 » @ 720,928
+bouton « 7 » @ 828,928
+bouton « 8 » @ 936,928
+texte « F » @ 84,973
+texte « E » [coupé] @ 84,988
+dessin « 音符网格：48 个音符 » [coupé] @ 559,976
+bouton (boussole) « 向导  · 录一段旋律 33 % » ⌃ [état « 已收起 »] @ 517,1027
+onglet (ligne brisée et points) « 结构 » @ 99,1123
+onglet (touches de piano) « 音色 » [sélectionné] @ 309,1123
+onglet (curseurs) « 混音 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 更多 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  记一笔 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 反馈模式 » @ 385,1213

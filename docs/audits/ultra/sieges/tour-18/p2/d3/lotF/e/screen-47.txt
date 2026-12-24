@@ -1,0 +1,4 @@
+Écran 47 (588x1278)
+texte « Parçaları şuraya koy… » @ 227,528
+texte « İstediğin parçaları işaretle, sonra koy: “Bir pad'e” (pad başına bir tane), “Şarkıya” ya da “Live'a”. Kestiğin her parça zaten atölyede duruyor. » @ 294,621
+texte « Anladım » @ 491,738

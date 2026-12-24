@@ -1,0 +1,12 @@
+Écran 7 (1200x540)
+texte « Zrób mi utwór » @ 195,35
+icône ✕ @ 1098,48
+texte « Krok 1: wybierz styl » @ 173,69
+bouton « Zmień » @ 438,120
+texte « Ten utwór będzie w trybie Pro. » @ 223,120
+bouton (éclair) « Techno style: 10 » ⌃ [coupé, état « otwarte »] @ 600,172
+bouton ✓ « Techno 132 BPM Techno berlińskich klubów: ciężki kick na każdą ćwierćnutę, bas toczący się między uderzeniami, hipnotyczne pętle. Dla porównania: Amelie Lens – Hypnotized (2019) » @ 600,276
+icône ▶ @ 117,246
+bouton ✓ « Techno z Detroit Techno · 126 BPM Pierwsze techno, narodzone w Detroit: melancholijne, funkowe smyczki na toczącym się automacie perkusyjnym. Dla porównania: Rhythim Is Rhythim – Strings of Life (1987) » @ 600,438
+icône ▶ @ 117,408
+bouton ✓ « Acid techno Techno · 138 BPM Acid techno: piszcząca, wijąca się linia (słynny TB-303 Rolanda) gra w pętli na łomoczącym kicku 909. Dla porównania: Josh Wink – Higher State of Consciousness (1995) » [coupé] @ 600,532

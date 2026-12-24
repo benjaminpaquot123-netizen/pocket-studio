@@ -1,0 +1,17 @@
+Écran 46 (1035x1243)
+texte « Ma chanson préférée in mijn project zetten » @ 498,117
+texte « Tempo » @ 168,192
+choix « Mijn project neemt het tempo van Ma chanson préférée (120 BPM) » @ 517,249
+choix « Ma chanson préférée volgt mijn tempo (108 BPM) » [sélectionné] @ 517,327
+texte « Toonsoort » @ 186,396
+texte « Ma chanson préférée staat in A mineur. » @ 326,432
+case « Mijn synths en bassen spelen in A mineur » [non coché] @ 517,489
+texte « Waar zetten » @ 195,558
+choix « Het hele nummer, vanaf blok A » [sélectionné] @ 517,615
+choix « Alleen een stuk » @ 517,693
+choix « Alleen de stem op mijn beat » @ 517,771
+texte « Onderdelen » @ 194,840
+interrupteur « Blokken maken van de delen Refrein » [coché] @ 517,897
+texte « Ma chanson préférée volgt jouw tempo (108 BPM), zonder de toonhoogte te veranderen. Je nummer wordt langer en duurt zo lang als het liedje (0:45). » @ 517,996
+texte « Annuleren » @ 530,1113
+bouton « In mijn project zetten » @ 757,1113

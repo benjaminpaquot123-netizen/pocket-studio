@@ -1,0 +1,54 @@
+Écran 110 (616x1371)
+icône (dossier ouvert) ✓ « Boom bap Zapisano » @ 185,42
+bouton « Prosty » @ 412,42
+icône ● @ 499,42
+bouton ▶ « ta część » @ 571,42
+bouton « 92  Tempo » @ 75,114
+icône « Refren 2 takt 53/64 » ▾ @ 228,114
+bouton « ? » @ 571,114
+icône ▶ [coupé] @ 78,180
+texte « C · Refren 8 taktów  ·  Pokaż kawałki (3) » [coupé] @ 272,180
+icône ⌄ @ 466,175
+icône ⋮ @ 538,175
+icône ▶ @ 78,271
+texte « B · Zwrotka 16 taktów  ·  Pokaż kawałki (3) » @ 272,271
+icône ⌄ @ 466,271
+icône ⋮ @ 538,271
+icône ▶ @ 78,367
+texte « C · Refren 8 taktów  ·  Pokaż kawałki (3)  ·  gra » @ 272,367
+icône ⌄ @ 466,367
+icône ⋮ @ 538,367
+icône ▶ @ 78,463
+texte « H · Koniec 4 takty » @ 206,463
+icône − [désactivé] @ 334,463
+icône + @ 466,463
+icône ⋮ @ 538,463
+texte « × 1 » @ 400,463
+texte « Dodaj: » @ 74,532
+bouton « + A · Intro » @ 128,595
+bouton « + B · Zwrotka » @ 328,595
+bouton « + C · Refren » @ 138,676
+bouton « + D · Bridge » @ 339,676
+bouton « + E · Zwrotka 2 » @ 155,757
+bouton « + F · Zwrotka 3 » @ 389,757
+bouton « + G · Refren 2 » @ 148,838
+bouton « + H · Koniec » @ 361,838
+bouton « + I · Crash » @ 130,919
+bouton « + J · Crash » @ 319,919
+bouton « + K · Przejście » @ 152,1000
+bouton « + L · Przejście » @ 379,1000
+bouton (boussole) « Przewodnik  · Zmień dźwięk 29 % » ⌃ [état « zwinięte »] @ 308,1083
+icône ↶ « Cofnij » @ 77,1155
+image ↷ @ 189,1145
+bouton ■ « utwór » @ 302,1155
+texte « 92 Tempo » @ 421,1155
+icône ⋮ « Więcej » @ 539,1155
+onglet (lignes et note) « Mój utwór » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rytm » @ 181,1251
+onglet (touches de piano) « Klawiatura » @ 307,1251
+onglet (curseurs) « Miks » @ 433,1251
+onglet (trois points reliés) « Udostępnij » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Zanotuj » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Tryb uwag » @ 176,1341

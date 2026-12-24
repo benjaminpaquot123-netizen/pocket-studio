@@ -1,0 +1,13 @@
+Écran 13 (588x1278)
+dessin @ 294,639
+dessin @ 294,705
+texte « Davul kiti » @ 98,762
+bouton « Kapat » @ 497,789
+texte « Bir kite dokun: 16 pad'in seslerini değiştirir. Geri al eskisini getirir. » @ 218,810
+texte « Uygulamada » @ 87,867
+bouton « Stüdyo » @ 156,939
+bouton « Klasik » @ 432,939
+bouton « Trap (808) » @ 156,1035
+bouton « Drill (808) » @ 432,1035
+bouton « Drum & bass » @ 156,1131
+texte « Daha fazla kit: ses kütüphanesinden paket indir ya da Sesler › bir kanal › Enstrümanlar'dan enstrüman bankasını. » @ 294,1215

@@ -1,0 +1,10 @@
+Écran 20 (540x1170)
+texte « Lembar trek (layer, riwayat) » @ 210,339
+texte « Ganti suara » @ 210,411
+texte « Atur suara (filter, envelope…) » @ 210,483
+texte « Ganti nama » @ 210,555
+texte « Warna » @ 210,627
+texte « Duplikat » @ 210,699
+texte « Kosongkan di bagian A » @ 210,771
+texte « Bekukan trek (render audio, lebih ringan untuk CPU) » @ 210,843
+texte « Hapus (bisa diurungkan) » @ 210,915

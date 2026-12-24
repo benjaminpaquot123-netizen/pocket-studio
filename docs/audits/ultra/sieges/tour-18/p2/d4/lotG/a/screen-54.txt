@@ -1,0 +1,26 @@
+Écran 54 (1200x540)
+icône (dossier ouvert) ✓ « Techno z Detroit Zapisano » @ 342,42
+texte « Pro » @ 711,42
+icône ↶ @ 783,42
+icône ↷ [désactivé] @ 855,42
+icône ● @ 927,42
+bouton ▶ « ta część » @ 999,42
+bouton ▶ « utwór » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 126  BPM » @ 73,114
+icône « Build-up 2 takt 61/176 » ▾ @ 230,114
+bouton (flèches en boucle) « Pętla » [état « wył. »] @ 1051,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Struktura » @ 60,180
+onglet (touches de piano) « Dźwięki » @ 60,240
+onglet (curseurs) « Miks » @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « Więcej » ⋮ [coupé, sélectionné] @ 60,396
+bouton (maison) « Start Kontynuuj, nowy utwór, Remix… » › @ 660,210
+bouton (dossier ouvert) « Moje projekty Otwieraj, twórz, duplikuj, udostępniaj utwór » › @ 660,315
+bouton (dossier) « Moje pliki Znajdź i udostępnij: M4A, WAV, wideo, .zip » › [coupé] @ 660,390
+bouton (boussole) « Przewodnik  · Kick: dźwięk, wzór, gdzie gra 28 % » ⌃ [état « zwinięte »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  Zanotuj » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Tryb uwag » @ 468,510

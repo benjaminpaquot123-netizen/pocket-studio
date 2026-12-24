@@ -1,0 +1,30 @@
+Écran 13 (900x1509)
+texte « Faça uma música pra mim » @ 229,35
+icône ✕ @ 858,48
+texte « Etapa 3 de 11 · Afrobeats » @ 136,69
+bouton « Trocar » @ 394,120
+texte « Esta música ficará no modo Pro. » @ 171,120
+bouton « Criar agora com as escolhas recomendadas » @ 450,228
+titre « KICK (BUMBO) » @ 226,342
+bouton [allumé] @ 622,342
+texte « Usar esta linha » @ 497,342
+texte « A base da música: o batimento grave que todo mundo segue batendo o pé. » @ 450,426
+texte « Em Afrobeats: kick no 1, depois uma batida deslocada logo antes do 3: é isso que dá o impulso. » @ 450,504
+texte « 1 » @ 144,628
+texte « 2 » @ 348,628
+texte « 3 » @ 552,628
+texte « 4 » @ 756,628
+texte « Prévia: você poderá mudar estas casas depois, na grade. » @ 304,665
+texte « B » @ 63,712
+texte « C » @ 114,712
+texte « Toca em Verso e Refrão » @ 270,712
+bouton ■ «   Com a batida » @ 731,835
+titre « ESCOLHA O SOM » @ 323,835
+champ (loupe) « Buscar um som (Kick…) » contenu «  » @ 450,925
+bouton (neuf points) « Sons embutidos 2 sons » › @ 450,1022
+bouton ★ « Para este estilo 33 sons » › @ 450,1121
+bouton ♪ « Outros 33 sons » › @ 450,1220
+texte « Toque em ☆ num som para achá-lo em “Favoritos”. » @ 276,1289
+texte « Toque num som para ouvir e escolher; “Com a batida” toca ele com as linhas já escolhidas. » @ 450,1342
+bouton « Voltar » @ 229,1455
+bouton « Próximo » @ 670,1455

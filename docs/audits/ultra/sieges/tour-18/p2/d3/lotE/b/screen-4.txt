@@ -1,0 +1,24 @@
+Écran 4 (1920x1200)
+texte « Fais-moi un morceau » @ 611,35
+icône ✕ @ 1458,48
+texte « Étape 1 : choisis un style » @ 555,69
+bouton « Changer » @ 811,120
+texte « Ce morceau sera en mode Pro. » @ 584,120
+texte « Choisis un style : je prépare la batterie, puis les parties du morceau. Tu pourras tout changer. Touche une carte pour lire sa description, ▶ pour l'écouter. » @ 960,195
+bouton (éclair) « Techno 10 styles » ⌄ [état « fermé »] @ 960,285
+bouton (disque) « House 9 styles » ⌄ [état « fermé »] @ 960,381
+bouton (enceinte) « Bass music 7 styles » ⌄ [état « fermé »] @ 960,477
+bouton (micro) « Hip-hop 7 styles » ⌄ [état « fermé »] @ 960,573
+bouton ♪ « Autres 4 styles » ⌄ [état « fermé »] @ 960,669
+titre « PACKS TÉLÉCHARGÉS » @ 619,774
+bouton « ? » @ 755,774
+texte « Acid techno · 2 sons » @ 887,844
+texte « Supprimer » @ 1385,844
+texte « Supprimer » @ 1385,928
+texte « Afro house · 3 sons » @ 887,928
+texte « Supprimer » @ 1385,1012
+texte « Afrobeats · 2 sons » @ 887,1012
+texte « Akai MPC60 · 1 son » @ 887,1096
+texte « Supprimer » @ 1385,1096
+texte « Supprimer » [coupé] @ 1385,1175
+texte « Amapiano · 2 sons » @ 887,1180

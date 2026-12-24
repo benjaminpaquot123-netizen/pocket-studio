@@ -1,0 +1,19 @@
+launch
+dialogue:new_project
+dialogue:start_empty_style_none
+dialogue:start_empty_style_trance
+dialogue:mode_step
+tab_Sons
+dialogue:library
+dialogue:sound_chooser
+dialogue:scene_menu
+tab_Structure
+dialogue:part_sheet
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« Partager mon morceau · Roue-li »
+dialogue:share_bilan
+dialogue:my_exports
+dialogue:projects
+plus/tab_Plus
+dialogue:guide

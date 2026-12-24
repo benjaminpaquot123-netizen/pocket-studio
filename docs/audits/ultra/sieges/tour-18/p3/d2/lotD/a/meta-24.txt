@@ -1,0 +1,2 @@
+route=dialogue:« ページとパック »
+nouvelle=1

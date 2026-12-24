@@ -1,0 +1,28 @@
+Écran 11 (588x1278)
+dessin @ 294,36
+champ « Nom » contenu « Jump up DnB » [coupé] @ 294,79
+icône ✕ [coupé] @ 522,73
+texte « 50 passages · 10 parties différentes » @ 243,134
+texte « 4:58 » @ 66,144
+bouton ■ «  Arrêter » @ 470,183
+texte « Volume : −7,5, le volume habituel de ton style » @ 200,191
+texte « détails » @ 284,240
+bouton « ? » @ 348,239
+interrupteur « Renommer aussi le morceau » [non coché] @ 294,315
+bouton « Streaming » @ 235,405
+bouton « Club » @ 369,405
+texte « Volume visé » @ 89,405
+bouton « Auto (style) » [sélectionné] @ 114,486
+bouton « Désactivée » @ 289,486
+bouton « ? » @ 400,486
+texte (rond coché) « Tout est prêt : aucun solo oublié, aucune piste coupée. » @ 294,570
+bouton (clap de cinéma) «   Vidéo pour les réseaux · 30 s » @ 294,654
+bouton (notes sur une pile) « Enregistrer autrement Piste par piste, MIDI, FLAC… dans Mix » › @ 272,750
+bouton « ? » @ 536,750
+bouton (boîte, flèche vers le bas) « Partager le morceau (.zip) Pour un autre appareil ou une copie de sécurité » › @ 272,861
+bouton « ? » @ 536,861
+bouton « M4A · pour partager » [sélectionné] @ 157,1020
+bouton « WAV · qualité max » @ 414,1020
+bouton (trois points reliés) «   Partager » @ 294,1116
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 272,1227
+bouton « ? » @ 536,1227

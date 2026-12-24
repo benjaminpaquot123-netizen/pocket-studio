@@ -1,0 +1,34 @@
+Écran 59 (588x1278)
+dessin @ 294,36
+texte « Parte 2 · B » @ 104,96
+texte « Fechar » @ 510,108
+texte « 2 comp.  ·  × 2 » @ 98,129
+texte « Feito: energia 2 em B » @ 128,174
+texte « Volta em vários pontos da música (2). Modificar: » @ 266,219
+bouton (étincelles) « Só esta » @ 156,291
+bouton (crayon) « Todas as 2 » @ 432,291
+bouton (barres de son) « Virada no fim » @ 156,390
+bouton ❚❚ « Break depois · 4 comp. » @ 432,390
+bouton ❚❚ « Break depois · 8 comp. » @ 156,489
+bouton (courbe qui monte) « Subida antes · 4 comp. » @ 432,489
+bouton (courbe qui monte) « Subida antes · 8 comp. » @ 156,588
+bouton (haut-parleur et ondes) « Fade-in » @ 432,588
+bouton (haut-parleur et une onde) « Fade-out » @ 156,687
+bouton (drapeau) « Adicionar um final » @ 432,687
+bouton + « Adicionar uma estrofe » @ 156,786
+texte « Energia: 2 » @ 75,858
+bouton « 1 · pads » @ 87,924
+bouton « 2 · + baixo » [sélectionné] @ 238,924
+bouton « 3 · + bateria » @ 410,924
+bouton « 4 · no máximo » @ 121,1005
+texte « Duração » @ 67,1071
+champ « compassos » contenu « 2 » @ 364,1150
+icône ✕ @ 411,1157
+icône − @ 60,1150
+icône + @ 141,1150
+texte « ×2 » @ 229,1150
+texte « OK » [désactivé] @ 499,1150
+texte « Parte » @ 50,1229
+icône (crayon) « Renomear » [coupé] @ 111,1268
+icône ↑ « Subir » [coupé] @ 266,1268
+icône ↓ « Descer » [coupé] @ 406,1268

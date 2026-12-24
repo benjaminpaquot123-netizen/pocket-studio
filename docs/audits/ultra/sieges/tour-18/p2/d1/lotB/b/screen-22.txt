@@ -1,0 +1,33 @@
+Écran 22 (540x1170)
+icône (dossier ouvert) ✓ @ 134,42
+bouton « Semplice » @ 314,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 116 Tempo » @ 60,123
+bouton « ? » @ 495,123
+image ▾ @ 0,0
+icône « Parte: A » ▾ @ 89,188
+texte « La velocità e il colore del brano Capitolo 1/15 · Passo 3/3 · Facile » @ 182,303
+icône (liste) « Capitoli » @ 395,303
+icône ⌄ @ 483,303
+texte « Tocca a te: “Lo faccio io” apre la scheda “Tonalità del brano”: tocca i due pulsanti cerchiati. » @ 270,476
+texte « ▸ Perché? » @ 270,574
+bouton (doigt qui touche) « Lo faccio io Tonalità del brano » @ 270,663
+bouton ▶ «  Ascolta l'esempio » @ 142,773
+bouton (œil) «  Mostrami » @ 397,773
+icône ← «  Indietro » @ 109,868
+icône « Avanti  » → @ 440,868
+icône ↶ « Annulla » @ 60,953
+image ↷ @ 165,940
+bouton ▶ « il brano » @ 274,953
+texte « 116 Tempo » @ 379,953
+icône ⋮ « Altro » @ 480,953
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « ●  REC » @ 304,1140
+texte « ✎  Annota » @ 404,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 134,1140

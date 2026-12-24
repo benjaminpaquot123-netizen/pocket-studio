@@ -1,0 +1,13 @@
+Écran 5 (616x1371)
+dessin @ 308,685
+dessin @ 308,798
+texte « Drum-Kit » @ 98,855
+bouton « Schließen » @ 503,882
+texte « Tippe auf ein Kit: Es ersetzt die Sounds der 16 Pads. Rückgängig holt sie zurück. » @ 210,903
+texte « In der App » @ 75,960
+bouton « Studio » @ 163,1032
+bouton « Klassisch » @ 453,1032
+bouton « Trap (808) » @ 163,1128
+bouton « Drill (808) » @ 453,1128
+bouton « Drum & Bass » @ 163,1224
+texte « Mehr Kits: Lade Packs in der Sound-Bibliothek herunter oder die Instrumenten-Bank unter Sounds › eine Spur › Instrumente. » @ 308,1308

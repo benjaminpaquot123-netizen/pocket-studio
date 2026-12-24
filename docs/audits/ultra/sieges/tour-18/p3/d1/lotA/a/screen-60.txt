@@ -1,0 +1,76 @@
+Écran 60 (1035x1243)
+icône (dossier ouvert) ✓ « Mon projet 1 » @ 280,42
+bouton « Pro » @ 594,42
+bouton « C » ▾ @ 679,42
+icône ↶ @ 759,42
+icône ↷ [désactivé] @ 831,42
+icône ● @ 903,42
+bouton ▶ « cette partie » @ 982,42
+icône (flèches en boucle) « C en boucle mes. 1/1 » ▾ @ 431,144
+bouton « 174  BPM » @ 114,144
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 838,144
+bouton « ? » @ 990,144
+onglet « Batterie 16 pads » [coupé, sélectionné] @ 85,262
+onglet « Voix Micro » @ 241,262
+onglet « Remix Séparer » @ 437,262
+bouton « Basse neuro » @ 691,262
+bouton + «  Piste » [coupé] @ 927,262
+image ← @ 10,263
+image → @ 1024,263
+texte « Partie : C » @ 136,354
+image (flèches en boucle) @ 30,354
+texte « En boucle (⟳ Boucler). ▶ joue cette partie seule. » @ 455,408
+bouton « Kick 3 » @ 75,506
+bouton « Kick 2 » @ 200,506
+bouton « Caisse 2 (pad 3) » @ 325,506
+bouton « Caisse 2 » @ 450,506
+bouton « Clap » @ 75,612
+bouton « Charley » @ 200,612
+bouton « Charley ouvert » @ 325,612
+bouton « Tom grave » @ 450,612
+bouton « Tom médium » @ 75,718
+bouton « Tom aigu » @ 200,718
+bouton « Rim » @ 325,718
+bouton « Cowbell » @ 450,718
+bouton « Cymbale » @ 75,824
+bouton « Shaker » @ 200,824
+bouton « Conga » @ 325,824
+bouton « Zap » @ 450,824
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. » [coupé] @ 404,885
+titre « PAS : CYMBALE · C » @ 771,530
+bouton « ? » @ 962,530
+bouton « Tous les pads » @ 705,614
+bouton « 1 » [état « coup, force 100 % »] @ 575,694
+bouton [état « vide »] @ 632,693
+bouton [état « vide »] @ 688,693
+bouton [état « vide »] @ 744,693
+bouton « 2 » [état « vide »] @ 800,693
+bouton [état « vide »] @ 856,693
+bouton [état « vide »] @ 912,693
+bouton [état « vide »] @ 968,693
+bouton « 3 » [état « vide »] @ 575,764
+bouton [état « vide »] @ 632,763
+bouton [état « vide »] @ 688,763
+bouton [état « vide »] @ 744,763
+bouton « 4 » [état « vide »] @ 800,763
+bouton [état « vide »] @ 856,763
+bouton [état « vide »] @ 912,763
+bouton [état « vide »] @ 968,763
+bouton « Coups » [sélectionné] @ 636,844
+bouton « Roulements » @ 861,844
+bouton (boussole) « Guide  · La durée et la grille de 8 mesures 6 % » ⌃ [état « replié »] @ 517,924
+icône ▶ « le morceau » @ 601,1012
+texte « 174 Tempo » @ 779,1011
+icône ↶ « Annuler » @ 268,1011
+icône ↷ « Rétablir » [désactivé] @ 421,1011
+icône (trois points reliés) « Partager » @ 936,1011
+icône (dossier ouvert) « Morceaux » @ 90,1011
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sons » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Plus » @ 936,1123
+texte « ●  REC » @ 761,1213
+texte « ✎  Noter » @ 884,1213
+texte « ⋯ » @ 987,1213
+texte « Mode retours » @ 359,1213

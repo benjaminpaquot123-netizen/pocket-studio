@@ -1,0 +1,44 @@
+Écran 81 (588x1278)
+icône (dossier ouvert) ✓ « Afro House 2 Gespeichert » @ 183,42
+texte « Pro » @ 393,42
+icône ● @ 465,42
+bouton ■ « dieser Teil » @ 540,42
+bouton « 122  BPM » @ 73,114
+icône (flèches en boucle) « Drop im Loop Takt 3/8 » ▾ @ 253,114
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 440,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « 12 Einstellungen bewegen sich von selbst. » [coupé] @ 285,148
+bouton « Kurven ansehen » @ 165,200
+bouton « Was spielt » @ 423,200
+titre « KURVEN » @ 191,335
+bouton « ? » @ 195,335
+bouton ● « Aufnehmen » @ 443,335
+texte « Lass eine Einstellung sich von selbst bewegen: Wähl sie aus und zeichne ihre Kurve (mit dem Finger oder eine Linie mit zwei Taps). » @ 294,423
+bouton + «  Eine Einstellung automatisieren » @ 261,512
+bouton (vagues) «  Was spielt » @ 148,593
+texte « Leeren » @ 408,683
+texte « Riser » @ 99,666
+icône (poubelle) @ 510,683
+texte « Filter Cutoff » @ 102,703
+texte « Öffnet (hell) oder schließt (dumpf) den Sound: der Filter-Sweep. » @ 402,768
+bouton (curseurs) «  Einstellung zeigen » @ 189,854
+bouton « Loop » [coupé] @ 92,932
+bouton « Pro Teil » [coupé] @ 215,932
+bouton « Song » [coupé, sélectionné] @ 338,932
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 37 % » ⌃ [état « eingeklappt »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » @ 147,1062
+icône ↷ « Wiederholen » [désactivé] @ 246,1062
+bouton ▶ « der Song » @ 342,1062
+texte « 122 Tempo » @ 438,1062
+icône (trois points reliés) « Teilen » @ 534,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

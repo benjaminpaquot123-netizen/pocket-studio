@@ -1,0 +1,19 @@
+Écran 59 (1200x540)
+dessin @ 600,36
+bouton (courbe qui monte) « Build-up davor · 8 Takte » [désactivé, coupé] @ 369,87
+bouton (haut-parleur et ondes) « Fade-in » [coupé] @ 831,87
+bouton (haut-parleur et une onde) « Fade-out » @ 369,159
+bouton (drapeau) « Ende hinzufügen » @ 831,159
+texte « Energie: 3 » @ 195,231
+bouton « 1 · Pads » @ 207,297
+bouton « 2 · + Bass » @ 355,297
+bouton « 3 · + Drums » [sélectionné] @ 522,297
+bouton « 4 · Vollgas » @ 694,297
+texte « Länge » @ 175,363
+champ « Takte » contenu « 8 » @ 484,442
+icône ✕ @ 531,449
+icône − @ 180,442
+icône + @ 261,442
+texte « ×2 » @ 349,442
+texte « OK » [désactivé] @ 619,442
+texte « Teil » @ 162,521

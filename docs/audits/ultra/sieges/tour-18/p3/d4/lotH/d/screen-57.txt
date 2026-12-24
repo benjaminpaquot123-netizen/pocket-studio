@@ -1,0 +1,10 @@
+Écran 57 (616x1371)
+texte « Die obere Leiste » @ 158,379
+texte « 📁 Der Name des Songs: Tippe darauf, um deine Songs zu öffnen, zu erstellen oder zu teilen. » @ 308,454
+texte « ↶ ↷ Rückgängig und wiederholen: Du kannst immer zurück. » @ 308,544
+texte « ● Aufnehmen: Was du spielst (Tastatur, Pads, MIDI-Keyboard), wird im Takt notiert. » @ 308,634
+texte « ▶ Abspielen und stoppen, auf jedem Bildschirm. » @ 307,706
+texte « ▶ spielt den ganzen Song; „⟳ Loop“ direkt darunter loopt den angezeigten Teil. Tippe auf das Tempo, um es zu ändern, halte den Namen des Songs gedrückt, um ihn umzubenennen. » @ 308,814
+texte « Überspringen » @ 118,976
+texte « Zurück » @ 392,976
+bouton « Weiter » @ 516,976

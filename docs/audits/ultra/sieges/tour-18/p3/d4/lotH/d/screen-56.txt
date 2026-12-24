@@ -1,0 +1,6 @@
+Écran 56 (616x1371)
+texte « Willkommen bei BenStudio » @ 244,532
+texte « Mach Musik mit deinem Gerät: Beats, eine Acid 303, ein Synth und sogar Remixe deiner Lieblingssongs. » @ 308,625
+texte « Alles speichert sich selbst, bei jeder Geste. » @ 278,715
+texte « Überspringen » @ 118,823
+bouton « Weiter » @ 516,823

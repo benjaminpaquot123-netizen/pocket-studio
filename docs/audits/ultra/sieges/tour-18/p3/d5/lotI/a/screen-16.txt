@@ -1,0 +1,22 @@
+Écran 16 (616x1371)
+texte « Buatkan aku lagu » @ 161,35
+icône ✕ @ 574,48
+texte « Langkah 2 dari 11 · Lo-fi hip-hop » @ 171,69
+bouton « Ganti » @ 375,120
+texte « Lagu ini akan dalam mode Pro. » @ 164,120
+bouton « Buat sekarang dengan pilihan yang disarankan » @ 308,228
+titre « DURASI LAGU » @ 135,324
+texte « Pendek sekitar 50 dtk » @ 172,415
+texte « Lengkap sekitar 3 menit » [sélectionné] @ 444,415
+texte « Seluruh lagu, dengan bagian-bagian yang kembali, seperti lagu sungguhan. » @ 308,516
+texte « Suasana apa untuk melodinya? Aku pilih tangga nada dan akor yang cocok, dan aku kunci keyboard di tangga nada itu: tidak mungkin salah not, tidak perlu teori musik. » @ 308,630
+titre « SUARA ASLI GAYANYA » @ 180,735
+texte « Biar benar-benar terdengar Lo-fi hip-hop: Pilihan Lo-fi, Lo-fi hip-hop, Grand piano (17,9 MB). “Buatkan aku lagu” akan ambil suaranya dari sini. » @ 308,810
+bouton « Unduh suara gayanya » @ 308,903
+texte « Sentuh suasana untuk dengar: empat akornya, dimainkan di atas beat gayanya. » @ 308,1008
+choix « Gelap / epik Akor minor: misterius, intens, atau agak sedih. » @ 308,1113
+icône ▶ @ 78,1113
+choix « Ceria / energik Akor terang yang bikin semangat. » [coupé] @ 308,1233
+icône ▶ @ 78,1248
+bouton « Kembali » @ 158,1317
+bouton « Berikutnya » @ 457,1317

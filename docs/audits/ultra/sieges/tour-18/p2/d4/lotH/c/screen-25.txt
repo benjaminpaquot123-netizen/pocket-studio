@@ -1,0 +1,71 @@
+Écran 25 (900x1509)
+icône − @ 292,48
+texte « 120 Tempo » @ 367,48
+icône + @ 442,48
+texte « 1.4 » @ 518,48
+bouton ■ [sélectionné] @ 685,48
+bouton « Durdur » @ 772,48
+bouton (carré dans un rond) « Hepsini durdur » @ 848,48
+icône ← @ 45,48
+texte « Canlı pad'ler » @ 164,48
+texte « REC 2:03 · ölçü 62 » @ 141,114
+texte « ■ Durdur » @ 819,139
+texte « M (sessiz) düğmesi kaydedilmez. Break: ■. » @ 257,139
+icône − [désactivé] @ 743,220
+icône + [désactivé] @ 849,220
+texte « Pad'ler » @ 670,220
+texte « 16 » @ 796,220
+texte « Dokun: çal · uzun bas: değiştir » @ 319,220
+icône ◎ [allumé] @ 119,576
+texte « Kick döngüsü » @ 120,582
+texte « 1 ölçü » @ 120,610
+icône (main) @ 340,576
+texte « Clap » @ 341,582
+texte « bir kez » @ 340,610
+icône ♪ [allumé] @ 561,576
+texte « Acid 303 döngüsü » @ 561,583
+texte « 1 ölçü » @ 562,624
+icône ♪ [allumé] @ 781,576
+texte « Bas döngüsü » @ 782,582
+texte « 2 ölçü » @ 782,610
+icône ♪ @ 119,797
+texte « Korna » @ 119,803
+texte « bir kez » @ 119,831
+icône ♪ @ 340,797
+texte « Lazer » @ 341,803
+texte « bir kez » @ 341,831
+icône ♪ @ 561,797
+texte « Siren » @ 562,803
+texte « bir kez » @ 561,831
+icône ♪ @ 781,797
+texte « Bağırış “Go go go!” » @ 781,804
+texte « bir kez » @ 781,845
+icône ◎ @ 119,1018
+texte « Kick » @ 119,1024
+texte « bir kez » @ 119,1052
+icône ♪ @ 340,1018
+texte « Trampet » @ 340,1024
+texte « bir kez » @ 340,1052
+icône (points en rond) @ 561,1018
+texte « Hi-hat » @ 562,1024
+texte « bir kez » @ 562,1052
+icône (points en rond) @ 781,1018
+texte « Açık hi-hat » @ 782,1024
+texte « bir kez » @ 782,1052
+icône ♪ @ 119,1239
+texte « Yükseliş » @ 119,1245
+texte « bir kez » @ 119,1273
+icône ♪ @ 340,1239
+texte « Darbe » @ 340,1245
+texte « bir kez » @ 340,1273
+icône ♪ @ 561,1239
+texte « Düşüş » @ 561,1245
+texte « bir kez » @ 561,1273
+icône ♪ @ 781,1239
+texte « “Go!” » @ 781,1245
+texte « bir kez » @ 781,1273
+bouton (curseurs) « Canlı efektler » ⌃ @ 450,1398
+texte « ●  REC » @ 672,1479
+texte « ✎  Not al » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Geri bildirim modu » @ 318,1479

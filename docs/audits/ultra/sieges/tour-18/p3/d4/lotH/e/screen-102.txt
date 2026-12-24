@@ -1,0 +1,33 @@
+Écran 102 (588x1278)
+texte « Ce qui joue » @ 147,60
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (curseurs) @ 0,0
+texte « 17. J · Drop 3 : Batterie, Acid 303 » @ 213,131
+texte « 18. I · Drop 2 : Batterie, Acid 303 » @ 212,176
+texte « 19. I · Drop 2 : Batterie, Acid 303 » @ 212,221
+texte « 20. D · Break : Batterie, Acid 303, Souffle montant » @ 294,281
+texte « 21. D · Break : Batterie, Acid 303, Souffle montant » @ 294,356
+texte « 22. D · Break : Batterie, Acid 303, Souffle montant » @ 294,431
+texte « 23. G · Montée : Batterie, Acid 303, Souffle montant » @ 294,506
+texte « 24. H · Montée 2 : Batterie, Acid 303, Souffle montant » @ 294,581
+texte « 25. C · Drop : Batterie, Acid 303, Souffle montant » @ 292,641
+texte « 26. C · Drop : Batterie, Acid 303, Souffle montant » @ 293,686
+texte « 27. K · Drop 4 : Batterie, Acid 303 » @ 217,731
+texte « 28. K · Drop 4 : Batterie, Acid 303 » @ 218,776
+texte « 29. J · Drop 3 : Batterie, Acid 303 » @ 217,821
+texte « 30. J · Drop 3 : Batterie, Acid 303 » @ 217,866
+texte « 31. K · Drop 4 : Batterie, Acid 303 » @ 216,911
+texte « 32. K · Drop 4 : Batterie, Acid 303 » @ 218,956
+texte « 33. A · Intro : Batterie, Acid 303 » @ 207,1001
+texte « 34. L · Fin : Batterie » @ 147,1046
+bouton « Tout le morceau » @ 158,1111
+bouton « A · Intro » [sélectionné] @ 338,1111
+texte « Fermer » @ 482,1206

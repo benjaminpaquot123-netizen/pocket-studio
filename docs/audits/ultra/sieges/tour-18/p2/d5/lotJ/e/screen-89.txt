@@ -1,0 +1,57 @@
+Écran 89 (900x1509)
+texte « Change the sound » @ 170,35
+icône ▶ @ 786,48
+icône ✕ @ 858,48
+texte « For pad 1 (Studio kick) » @ 125,69
+image ✓ @ 0,0
+texte « Jungle » [coupé] @ 80,89
+bouton « Download » [coupé] @ 769,102
+texte « 120 sounds · 6 MB » @ 125,108
+texte « LinnDrum » @ 96,161
+bouton « Download » @ 769,174
+texte « 117 sounds · 2 MB » @ 123,192
+texte « Liquid DnB » @ 104,245
+bouton « Download » @ 769,258
+texte « 104 sounds · 2 MB » @ 125,276
+texte « Lo-fi hip-hop » @ 117,329
+bouton « Download » @ 769,342
+texte « 120 sounds · 3 MB » @ 125,360
+texte « Minimal » @ 86,413
+bouton « Download » @ 769,426
+texte « 88 sounds · 1 MB » @ 119,444
+texte « Minimoog » @ 98,497
+bouton « Download » @ 769,510
+texte « 32 sounds · 2 MB » @ 121,528
+texte « Risers and impacts » @ 150,581
+bouton « Download » @ 769,594
+texte « 40 sounds · 7 MB » @ 121,612
+texte « Neurofunk » @ 101,665
+bouton « Download » @ 769,678
+texte « 108 sounds · 3 MB » @ 125,696
+texte « Acoustic percussion » @ 158,749
+bouton « Download » @ 769,762
+texte « 267 sounds · 28 MB » @ 133,780
+texte « Chromatic percussion » @ 167,833
+bouton « Download » @ 769,846
+texte « 132 sounds · 20 MB » @ 131,864
+texte « Phonk » @ 77,917
+bouton « Download » @ 769,930
+texte « 128 sounds · 3 MB » @ 125,948
+texte « Concert piano » @ 122,1001
+bouton « Download » @ 769,1014
+texte « 1 sound · 16 MB » @ 112,1032
+texte « Grand piano » @ 111,1085
+bouton « Download » @ 769,1098
+texte « 1 sound · 11 MB » @ 110,1116
+texte « Pop » @ 64,1169
+bouton « Download » @ 769,1182
+texte « 136 sounds · 3 MB » @ 125,1200
+texte « Reggaeton » @ 103,1253
+texte « Delete » @ 807,1266
+texte « 112 sounds · 2.1 MB on the device » @ 193,1284
+bouton (notes sur une pile) « Show its sounds » › @ 450,1356
+texte « Riddim » @ 81,1433
+bouton « Download » @ 769,1446
+texte « 108 sounds · 3 MB » @ 125,1464
+texte « Roland CR-78 » [coupé] @ 120,1504
+bouton « Download » [coupé] @ 769,1504

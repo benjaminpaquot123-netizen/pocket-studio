@@ -1,0 +1,41 @@
+Écran 98 (540x1170)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+bouton « Simple » @ 320,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 116  Tempo » @ 83,114
+icône « Couplet départ mesure 9/28 » ▾ @ 273,114
+bouton « ? » @ 495,114
+icône ▶ [coupé] @ 78,175
+texte « A · Refrain 8 mes. » [coupé] @ 306,175
+icône − [désactivé] @ 258,243
+texte « × 1 » @ 324,219
+icône + @ 390,243
+icône ⋮ @ 462,243
+texte « Ajouter : » @ 83,306
+bouton « + A · Refrain » @ 141,369
+bouton « + B · Intro » @ 336,369
+bouton « + C · Couplet » @ 144,450
+bouton « + D · Pré-refrain » @ 374,450
+bouton « + E · Post-refrain » @ 165,531
+bouton « + F · Pont » @ 383,531
+bouton « + Nouvelle partie (copie de F · Pont) » @ 261,612
+bouton « + Nouvelle partie vide » @ 190,690
+icône (liste) « Chapitres » @ 396,771
+texte « Range tes parties Chapitre 11/15 · Étape 1/2 · Facile » @ 183,771
+icône ⌃ @ 483,771
+icône « Encore : Post-refrain, Couplet, Pré-refrain, Refrain, Pont, Refrain, Fin. Lire » ⌃ @ 270,870
+icône ↶ « Annuler » @ 61,954
+image ↷ @ 159,944
+bouton ▶ « le morceau » @ 264,954
+texte « 116 Tempo » @ 375,954
+icône ⋮ « Plus » @ 479,954
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

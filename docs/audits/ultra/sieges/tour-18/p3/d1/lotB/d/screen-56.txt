@@ -1,0 +1,78 @@
+Écran 56 (1035x1243)
+icône ← @ 42,42
+bouton ■ @ 240,42
+icône − @ 478,42
+texte « 120 BPM » @ 551,42
+icône + @ 625,42
+texte « 20.1 compás » @ 881,42
+texte « REC » @ 987,42
+titre « Bloques » @ 141,42
+icône (flèches en boucle) « A en bucle comp. 1/1 » [désactivé] @ 144,123
+bouton « ? » @ 990,123
+bouton « Nueva versión » @ 239,204
+bouton « Añadir a continuación » @ 510,204
+texte « Versiones (1) » @ 779,204
+texte « La toma: » @ 67,204
+bouton « Lanzar en 1 compás » @ 165,291
+bouton « ? » @ 340,291
+icône − @ 812,291
+icône + @ 903,291
+texte « Casillas » @ 722,291
+texte « 8 » @ 857,291
+texte « Batería » @ 231,362
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 231,417
+texte « Acid 303 » @ 420,362
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 420,417
+texte « Sinte » @ 609,362
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 609,417
+bouton « ? » @ 72,396
+bouton « A » @ 72,495
+dessin [allumé] @ 231,495
+dessin « Acid 303 · A · suena » [allumé] @ 420,495
+dessin @ 609,495
+bouton « B » @ 72,564
+dessin @ 231,564
+dessin « Acid 303 · B · vacío » @ 420,564
+dessin @ 609,564
+bouton « C » @ 72,633
+dessin @ 231,633
+dessin « Acid 303 · C · vacío » @ 420,633
+dessin @ 609,633
+bouton « D » @ 72,702
+dessin @ 231,702
+dessin « Acid 303 · D · vacío » @ 420,702
+dessin @ 609,702
+bouton « E » @ 72,771
+dessin @ 231,771
+dessin « Acid 303 · E · vacío » @ 420,771
+dessin @ 609,771
+bouton « F » @ 72,840
+dessin @ 231,840
+dessin « Acid 303 · F · vacío » @ 420,840
+dessin @ 609,840
+bouton « G » @ 72,909
+dessin @ 231,909
+dessin « Acid 303 · G · vacío » @ 420,909
+dessin @ 609,909
+bouton « H » [coupé] @ 72,960
+dessin [coupé] @ 231,960
+dessin « Acid 303 · H · vacío » [coupé] @ 420,960
+dessin [coupé] @ 609,960
+bouton « ■ Todo » @ 72,1018
+bouton « ■ » @ 231,1018
+bouton « ■ » @ 420,1018
+bouton « ■ » @ 609,1018
+icône (quatre coins) @ 993,288
+texte « Pads » @ 993,369
+texte « Efectos » @ 993,450
+texte « Notas » @ 993,531
+texte « Acid 303 » @ 993,612
+onglet (ligne brisée et points) « Estructura » @ 99,1123
+onglet (touches de piano) « Sonidos » @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » [sélectionné] @ 727,1123
+onglet ⋮ « Más » @ 936,1123
+texte « ●  REC » @ 803,1213
+texte « ✎  Anotar » @ 901,1213
+texte « ⋯ » @ 987,1213
+texte « Modo comentarios » @ 383,1213

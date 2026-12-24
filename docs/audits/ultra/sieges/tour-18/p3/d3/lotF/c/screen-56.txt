@@ -1,0 +1,40 @@
+Écran 56 (540x1170)
+texte « 재생 중인 것 » @ 142,63
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (curseurs) @ 0,0
+texte « 소리에 영향을 주는 모든 것: 이펙트, 센드, 움직이는 곡선. “편집”을 누르면 설정하는 곳으로 가요. » @ 270,141
+texte « 누가 어디서 연주하나 » @ 141,199
+texte « 1. E · 인트로 2 : 드럼 » @ 143,245
+texte « 2. A · 인트로 : 드럼, 스탭 » @ 161,291
+texte « 3. A · 인트로 : 드럼, 스탭 » @ 161,337
+texte « 4. B · 그루브 : 드럼, 베이스, 스탭 » @ 196,383
+texte « 5. F · 빌드업 : 드럼, 베이스, 스탭 » @ 194,429
+texte « 6. G · 빌드업 2 : 드럼, 베이스, 스탭 » @ 206,475
+texte « 7. C · 드롭 : 드럼, 베이스, 스탭, 리드, 카운터 멜로디, 더블, 보컬 » @ 270,536
+texte « 8. C · 드롭 : 드럼, 베이스, 스탭, 리드, 카운터 멜로디, 더블, 보컬 » @ 270,612
+texte « 9. C · 드롭 : 드럼, 베이스, 스탭, 리드, 카운터 멜로디, 더블, 보컬 » @ 270,688
+texte « 10. H · 드롭 2 : 드럼, 베이스, 스탭, 리드, 카운터 멜로디, 더블, 보컬 » @ 270,764
+texte « 11. H · 드롭 2 : 드럼, 베이스, 스탭, 리드, 카운터 멜로디, 더블, 보컬 » @ 270,840
+texte « 12. D · 브레이크 : 드럼, 베이스, 스탭, 리드 » @ 235,901
+texte « 13. D · 브레이크 : 드럼, 베이스, 스탭, 리드 » @ 235,947
+texte « 14. F · 빌드업 : 드럼, 베이스, 스탭 » @ 199,993
+texte « 15. G · 빌드업 2 : 드럼, 베이스, 스탭 » [coupé] @ 210,1025
+texte « 닫기 » @ 445,1098

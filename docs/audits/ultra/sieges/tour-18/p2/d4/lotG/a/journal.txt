@@ -1,0 +1,704 @@
+#0 SIEGE lang=pl device=phoneLand font=100 mode=pro theme=Night fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.3 simule_s=2.4 jvm_s=19.4 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 681870f922 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « Pro » 4.25:1 (needs 4.5:1, 13 sp)
+#1 > touche 910 229
+#1 DOIGT launch_new « Nowy utwór »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE 88487a625b | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 1013 474
+#2 DOIGT scroll_hint « ↓ jeszcze 6 »
+#3 ROUTE dialogue:new_project | MODE pro | EMPREINTE e18730c2dc | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 600 186
+#3 DOIGT starter_wizard « Zrób mi utwór »
+#4 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 039e0c0d98 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 865 399
+#4 DOIGT mode_card_pro « Pro »
+#5 ROUTE dialogue:wizard | MODE pro | EMPREINTE abe49a046a | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 600 285
+#5 DOIGT wizard_family_Techno « Techno »
+#6 ROUTE dialogue:wizard | MODE pro | EMPREINTE 780731f043 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > glisse 700 480 700 330
+#6 DOIGT wizard_style_techno « Techno »
+#7 ROUTE dialogue:wizard | MODE pro | EMPREINTE 28eb123190 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CONTRAST « style: 10 » 3.13:1 (needs 4.5:1, 13 sp)
+#7 > touche 600 438
+#7 DOIGT wizard_style_detroit « Techno z Detroit »
+#8 ROUTE dialogue:wizard | MODE pro | EMPREINTE 8b5f13c203 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 628 514
+#8 DOIGT wizard_style_play_detroit «  Utwórz i posłuchaj »
+#9 ROUTE dialogue:wizard | MODE pro | EMPREINTE 7d8283d930 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 > attends 5
+#10 ROUTE tab_Structure | MODE pro | EMPREINTE ae29bf41be | project=p-f7bb3375 no tuto
+#10 SON Son : le morceau joue (partie « J »).
+#10 LAYOUT CUT « Struktura » drawn past its parent's edge (down, 19 dp shown of 24)
+#10 LAYOUT CUT « Dźwięki » drawn past its parent's edge (down, 19 dp shown of 24)
+#10 LAYOUT CUT « Miks » drawn past its parent's edge (down, 19 dp shown of 24)
+#10 LAYOUT CUT « Live » drawn past its parent's edge (down, 19 dp shown of 24)
+#10 LAYOUT CONTRAST « Struktura » 2.93:1 (needs 4.5:1, 16 sp)
+#10 LAYOUT CONTRAST « Dźwięki » 1.97:1 (needs 4.5:1, 16 sp)
+#10 LAYOUT CONTRAST « Miks » 2.26:1 (needs 4.5:1, 16 sp)
+#10 LAYOUT CONTRAST « Live » 1.48:1 (needs 4.5:1, 16 sp)
+#10 LAYOUT CONTRAST « Więcej » 1.79:1 (needs 4.5:1, 16 sp)
+#10 LAYOUT CONTRAST « Kick na każdą ćwierćnutę, równy jak linia montażowa samochodów (Detroit to miasto samochodów). » 4.31:1 (needs 4.5:1, 14 sp)
+#10 LAYOUT TARGET « Dźwięk: Perkusja Wycisz Perkusja wł. » 40 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Solo ścieżki Perkusja wył. » 40 x 22 dp (touch 48 x 48)
+#10 > touche 60 247
+#10 DOIGT tab_Sons « Dźwięki »
+#11 ROUTE tab_Sons | MODE pro | EMPREINTE 76ce95bddb | project=p-f7bb3375 no tuto
+#11 SON Son : le morceau joue (partie « K »).
+#11 LAYOUT CUT « Struktura » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#11 LAYOUT CUT « Dźwięki » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#11 LAYOUT CUT « Miks » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#11 LAYOUT CUT « Live » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#11 LAYOUT CUT « Sub 1 · Wybór Techno » ellipsized (« … »)
+#11 LAYOUT CUT « Stab 1 · Wybór Techno » ellipsized (« … »)
+#11 LAYOUT CONTRAST « Struktura » 2.38:1 (needs 4.5:1, 16 sp)
+#11 LAYOUT CONTRAST « Dźwięki » 2.39:1 (needs 4.5:1, 16 sp)
+#11 LAYOUT CONTRAST « Live » 1.88:1 (needs 4.5:1, 16 sp)
+#11 > touche 1083 42
+#11 DOIGT top_song « Stop »
+#12 ROUTE tab_Sons | MODE pro | EMPREINTE f7ddddbc66 | project=p-f7bb3375 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CONTRAST « Dźwięki » 2.34:1 (needs 4.5:1, 16 sp)
+#12 > appui-long 198 351
+#12 DOIGT pad_4 « Clap »
+#12 DIALOGUE 0.9 s
+#13 ROUTE dialogue:library | MODE pro | EMPREINTE 1e05c47454 | project=p-f7bb3375 no tuto
+#13 SON Son : rien ne joue.
+#13 > glisse 600 460 600 230
+#13 DOIGT library_folder_Autres sons du kit « Inne dźwięki zestawu »
+#13 DIALOGUE 0.5 s
+#14 ROUTE dialogue:library | MODE pro | EMPREINTE ac51262d3c | project=p-f7bb3375 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 600 365
+#14 DOIGT library_folder_Pour ce style « Do tego stylu »
+#14 DIALOGUE 0.3 s
+#15 ROUTE dialogue:library | MODE pro | EMPREINTE 0c44e07c4e | project=p-f7bb3375 no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT CONTRAST « Uzupełnij wszystko » 1.58:1 (needs 4.5:1, 14 sp)
+#15 > touche 600 160
+#15 DOIGT library_sound_0 « Clap 1 »
+#15 DIALOGUE 0.5 s
+#16 ROUTE dialogue:library | MODE pro | EMPREINTE 7033a8ca4e | project=p-f7bb3375 no tuto
+#16 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#16 > glisse 600 460 600 160
+#16 DOIGT rien
+#16 DIALOGUE 0.2 s
+#17 ROUTE dialogue:library | MODE pro | EMPREINTE aa349743d5 | project=p-f7bb3375 no tuto
+#17 SON Son : rien ne joue.
+#17 > glisse 600 440 600 140
+#17 DOIGT rien (texte « Pobieraj tylko, jeśli chcesz; każdą pacz »)
+#17 DIALOGUE 0.2 s
+#18 ROUTE dialogue:library | MODE pro | EMPREINTE e0d166f636 | project=p-f7bb3375 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 1022 371
+#18 DOIGT library_download_acid_house « Pobierz »
+#18 DIALOGUE 0.3 s
+#19 ROUTE dialogue:library | MODE pro | EMPREINTE 5d9e8e9065 | project=p-f7bb3375 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 1046 371
+#19 DOIGT dans:library_pack_acid_house « Anuluj »
+#19 DIALOGUE 0.4 s
+#20 ROUTE dialogue:library | MODE pro | EMPREINTE fd4f29a075 | project=p-f7bb3375 no tuto
+#20 SON Son : rien ne joue.
+#20 > glisse 600 180 600 290
+#20 DOIGT rien (texte « Pobieraj tylko, jeśli chcesz; każdą pacz »)
+#20 DIALOGUE 0.2 s
+#21 ROUTE dialogue:library | MODE pro | EMPREINTE 8b90b69d6e | project=p-f7bb3375 no tuto
+#21 SON Son : rien ne joue.
+#21 > glisse 600 180 600 420
+#21 DOIGT rien
+#21 DIALOGUE 0.3 s
+#22 ROUTE dialogue:library | MODE pro | EMPREINTE 0ed4bd2c9d | project=p-f7bb3375 no tuto
+#22 SON Son : rien ne joue.
+#22 > glisse 600 140 600 500
+#22 DOIGT rien (texte « Dotknij dźwięku, żeby go usłyszeć, „Użyj »)
+#22 DIALOGUE 0.2 s
+#23 ROUTE dialogue:library | MODE pro | EMPREINTE 135b18f249 | project=p-f7bb3375 no tuto
+#23 SON Son : rien ne joue.
+#23 > glisse 600 140 600 500
+#23 DOIGT rien
+#23 DIALOGUE 0.2 s
+#24 ROUTE dialogue:library | MODE pro | EMPREINTE 1ac6ac44d9 | project=p-f7bb3375 no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « Wybór Techno » 1.22:1 (needs 4.5:1, 12 sp)
+#24 > touche 138 330
+#24 DOIGT library_back
+#24 DIALOGUE 0.3 s
+#25 ROUTE dialogue:library | MODE pro | EMPREINTE 1ddc6d77f6 | project=p-f7bb3375 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 600 336
+#25 DOIGT library_search « Szukaj dźwięku (werbel, conga, syrena…) »
+#25 DIALOGUE 0.3 s
+#26 ROUTE dialogue:library | MODE pro | EMPREINTE 1ddc6d77f6 | project=p-f7bb3375 no tuto
+#26 SON Son : rien ne joue.
+#26 > ecris conga
+#26 DIALOGUE 0.3 s
+#27 ROUTE dialogue:library | MODE pro | EMPREINTE 4e75e2bfca | project=p-f7bb3375 no tuto
+#27 SON Son : rien ne joue.
+#27 > glisse 600 500 600 200
+#27 DOIGT rien (texte « Dotknij dźwięku, żeby go usłyszeć, „Użyj »)
+#27 DIALOGUE 0.2 s
+#28 ROUTE dialogue:library | MODE pro | EMPREINTE 23508dd0ba | project=p-f7bb3375 no tuto
+#28 SON Son : rien ne joue.
+#28 > glisse 600 200 600 500
+#28 DOIGT rien
+#28 DIALOGUE 0.2 s
+#29 ROUTE dialogue:library | MODE pro | EMPREINTE 4e75e2bfca | project=p-f7bb3375 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 1062 336
+#29 DOIGT dans:library_search
+#29 DIALOGUE 0.3 s
+#30 ROUTE dialogue:library | MODE pro | EMPREINTE 1ddc6d77f6 | project=p-f7bb3375 no tuto
+#30 SON Son : rien ne joue.
+#30 > ecris cabasa
+#30 DIALOGUE 0.3 s
+#31 ROUTE dialogue:library | MODE pro | EMPREINTE 0c539c0e09 | project=p-f7bb3375 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 1062 336
+#31 DOIGT dans:library_search
+#31 DIALOGUE 0.2 s
+#32 ROUTE dialogue:library | MODE pro | EMPREINTE 1ddc6d77f6 | project=p-f7bb3375 no tuto
+#32 SON Son : rien ne joue.
+#32 > ecris 808
+#32 DIALOGUE 0.3 s
+#33 ROUTE dialogue:library | MODE pro | EMPREINTE 80164ce243 | project=p-f7bb3375 no tuto
+#33 SON Son : rien ne joue.
+#33 > glisse 600 500 600 120
+#33 DOIGT library_result_1 « 808 1 »
+#33 DIALOGUE 0.2 s
+#34 ROUTE dialogue:library | MODE pro | EMPREINTE e7721a07f1 | project=p-f7bb3375 no tuto
+#34 SON Son : rien ne joue.
+#34 > glisse 600 520 600 90
+#34 DOIGT library_result_4 « 808 1 »
+#34 DIALOGUE 0.2 s
+#35 ROUTE dialogue:library | MODE pro | EMPREINTE d711315fec | project=p-f7bb3375 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 1022 438
+#35 DOIGT library_offer_modern_808 « Pobierz »
+#35 DIALOGUE 0.2 s
+#36 ROUTE dialogue:library | MODE pro | EMPREINTE 07d8fa0095 | project=p-f7bb3375 no tuto
+#36 SON Son : rien ne joue.
+#36 > attends 3
+#36 DIALOGUE 0.5 s
+#37 ROUTE dialogue:library | MODE pro | EMPREINTE e5ed52af5f | project=p-f7bb3375 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 1026 192
+#37 DOIGT library_result_use_5 « Użyj »
+#37 DIALOGUE 0.5 s
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE eaa9c34fa1 | project=p-f7bb3375 no tuto
+#38 SON Son : le pad « 808 6 » sonne.
+#38 LAYOUT OVERLAP « Techno z Detroit » over « „808 6” jest na padzie 5 zamiast „Clap”. » (127 x 11 dp)
+#38 LAYOUT OVERLAP « Zapisano » over « „808 6” jest na padzie 5 zamiast „Clap”. » (58 x 9 dp)
+#38 LAYOUT OVERLAP « Pro » over « Cofnij » (12 x 20 dp)
+#38 LAYOUT OVERLAP « K · Build-up 2 » over « Cofnij » (5 x 20 dp)
+#38 LAYOUT OVERLAP « Techno z Detroit » over the touchable « Zamknij » (129 x 19 dp)
+#38 LAYOUT OVERLAP « Zapisano » over the touchable « Zamknij » (58 x 18 dp)
+#38 LAYOUT OVERLAP « Pro » over the touchable « Zamknij » (24 x 20 dp)
+#38 LAYOUT OVERLAP « K · Build-up 2 » over the touchable « Zamknij » (22 x 20 dp)
+#38 LAYOUT OVERLAP « Cofnij » over the touchable « Tryb Pro. Dotknij, aby zmienić tryb. Zmi » (24 x 20 dp)
+#38 LAYOUT OVERLAP « Cofnij » over the touchable « Bieżąca część: K · Build-up 2. Dotknij,  » (15 x 20 dp)
+#38 LAYOUT LABEL « done_bar » touchable without text nor description
+#38 > touche 544 42
+#38 DOIGT top_mode « Tryb Pro. Dotknij, aby zmienić tryb. »
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE 348af2f252 | project=p-f7bb3375 no tuto
+#39 SON Son : rien ne joue.
+#39 > glisse 395 390 395 230
+#39 DOIGT rien
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE e47f7ef8be | project=p-f7bb3375 no tuto
+#40 SON Son : rien ne joue.
+#40 > glisse 395 370 395 220
+#40 DOIGT rien
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE 2451407711 | project=p-f7bb3375 no tuto
+#41 SON Son : rien ne joue.
+#41 LAYOUT CONTRAST « Conga » 3.08:1 (needs 4.5:1, 14 sp)
+#41 LAYOUT CONTRAST « Zap » 3.08:1 (needs 4.5:1, 14 sp)
+#41 > touche 258 356
+#41 DOIGT kit_chip « Zestaw: Własny »
+#42 ROUTE dialogue:kit_sheet | MODE pro | EMPREINTE beef48d0e2 | project=p-f7bb3375 no tuto
+#42 SON Son : rien ne joue.
+#42 LAYOUT OVERLAP « Zestaw perkusyjny » over the touchable « Zamknij panel » (203 x 28 dp)
+#42 LAYOUT OVERLAP « Dotknij zestawu: zastąpi dźwięki 16 padów. Cofnij je przywróci. » over the touchable « Zamknij panel » (385 x 18 dp)
+#42 LAYOUT OVERLAP « Zamknij » over the touchable « Zamknij panel » (55 x 20 dp)
+#42 LAYOUT OVERLAP « W aplikacji » over the touchable « Zamknij panel » (74 x 20 dp)
+#42 LAYOUT OVERLAP « Studio » over the touchable « Zamknij panel » (43 x 20 dp)
+#42 LAYOUT OVERLAP « Klasyczny » over the touchable « Zamknij panel » (68 x 20 dp)
+#42 LAYOUT OVERLAP « Trap (808) » over the touchable « Zamknij panel » (72 x 20 dp)
+#42 LAYOUT OVERLAP « Drill (808) » over the touchable « Zamknij panel » (67 x 20 dp)
+#42 LAYOUT OVERLAP « Drum & bass » over the touchable « Zamknij panel » (85 x 20 dp)
+#42 LAYOUT OVERLAP « Pobrane paczki » over the touchable « Zamknij panel » (104 x 20 dp)
+#42 > glisse 600 480 600 180
+#42 DOIGT rien
+#43 ROUTE dialogue:kit_sheet | MODE pro | EMPREINTE a707af13c8 | project=p-f7bb3375 no tuto
+#43 SON Son : rien ne joue.
+#43 LAYOUT OVERLAP « 808 modernes » over the touchable « Zamknij panel » (97 x 20 dp)
+#43 LAYOUT OVERLAP « Acid house » over the touchable « Zamknij panel » (74 x 20 dp)
+#43 LAYOUT OVERLAP « Acid techno » over the touchable « Zamknij panel » (80 x 20 dp)
+#43 LAYOUT OVERLAP « Afro house » over the touchable « Zamknij panel » (73 x 20 dp)
+#43 LAYOUT OVERLAP « Afrobeats » over the touchable « Zamknij panel » (66 x 20 dp)
+#43 LAYOUT OVERLAP « Amapiano » over the touchable « Zamknij panel » (67 x 20 dp)
+#43 > glisse 600 500 600 60
+#43 DOIGT rien
+#44 ROUTE dialogue:kit_sheet | MODE pro | EMPREINTE 85e59b293f | project=p-f7bb3375 no tuto
+#44 SON Son : rien ne joue.
+#44 LAYOUT OVERLAP « Disco / funk » over the touchable « Zamknij panel » (81 x 20 dp)
+#44 LAYOUT OVERLAP « Drill » over the touchable « Zamknij panel » (26 x 20 dp)
+#44 LAYOUT OVERLAP « Dubstep » over the touchable « Zamknij panel » (56 x 20 dp)
+#44 LAYOUT OVERLAP « Gabber » over the touchable « Zamknij panel » (50 x 20 dp)
+#44 LAYOUT OVERLAP « Grime » over the touchable « Zamknij panel » (40 x 20 dp)
+#44 LAYOUT OVERLAP « Hard techno » over the touchable « Zamknij panel » (83 x 20 dp)
+#44 LAYOUT OVERLAP « Jersey club » over the touchable « Zamknij panel » (77 x 20 dp)
+#44 LAYOUT OVERLAP « Jungle » over the touchable « Zamknij panel » (45 x 11 dp)
+#44 LAYOUT OVERLAP « LinnDrum » over the touchable « Zamknij panel » (63 x 11 dp)
+#44 > retour
+#44 RETOUR
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE 2451407711 | project=p-f7bb3375 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 1132 180
+#45 DOIGT track_2 « Lead »
+#46 ROUTE tab_Sons | MODE pro | EMPREINTE fda58d666b | project=p-f7bb3375 no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT TARGET « F♯ 4 Graj » 21 x 67 dp (touch 48 x 67)
+#46 LAYOUT TARGET « F♯ 5 Graj » 21 x 67 dp (touch 48 x 67)
+#46 > touche 1110 183
+#46 DOIGT track_sound_2 « Zmień dźwięk: Lead »
+#47 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE a58e220d19 | project=p-f7bb3375 no tuto
+#47 SON Son : rien ne joue.
+#47 LAYOUT OVERLAP « Dźwięk: Lead » over the touchable « Zamknij panel » (143 x 28 dp)
+#47 LAYOUT OVERLAP « Dotknij dźwięku: zastąpi dźwięk tej ścieżki w całym utworze. » over the touchable « Zamknij panel » (371 x 18 dp)
+#47 LAYOUT OVERLAP « Pluck » over the touchable « Zamknij panel » (44 x 24 dp)
+#47 LAYOUT OVERLAP « Pianino FM » over the touchable « Zamknij panel » (75 x 17 dp)
+#47 LAYOUT OVERLAP « Dźwięki DX7, seria 2 » over the touchable « Zamknij panel » (120 x 16 dp)
+#47 LAYOUT OVERLAP « Rhodes FM » over the touchable « Zamknij panel » (75 x 17 dp)
+#47 LAYOUT OVERLAP « Wibrafon FM » over the touchable « Zamknij panel » (86 x 17 dp)
+#47 LAYOUT OVERLAP « Dzwon FM » over the touchable « Zamknij panel » (71 x 17 dp)
+#47 LAYOUT OVERLAP « Marimba » over the touchable « Zamknij panel » (60 x 11 dp)
+#47 LAYOUT OVERLAP « Dzwonek » over the touchable « Zamknij panel » (63 x 11 dp)
+#47 > touche 180 237
+#47 DOIGT plaits_sounds_back
+#47 DIALOGUE 0.2 s
+#48 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 939d3f87c3 | project=p-f7bb3375 no tuto
+#48 SON Son : rien ne joue.
+#48 LAYOUT OVERLAP « Szukaj dźwięku (werbel…) » over the touchable « Zamknij panel » (200 x 24 dp)
+#48 LAYOUT OVERLAP « Basy » over the touchable « Zamknij panel » (38 x 24 dp)
+#48 LAYOUT OVERLAP « 4 dźwięki » over the touchable « Zamknij panel » (59 x 18 dp)
+#48 LAYOUT OVERLAP « Leady » over the touchable « Zamknij panel » (48 x 24 dp)
+#48 LAYOUT OVERLAP « Pady » over the touchable « Zamknij panel » (39 x 22 dp)
+#48 > glisse 600 500 600 100
+#48 DOIGT plaits_sounds_folder_Nappes « Pady »
+#48 DIALOGUE 0.2 s
+#49 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 0e63f6f1bf | project=p-f7bb3375 no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT OVERLAP « 4 dźwięki » over the touchable « Zamknij panel » (59 x 7 dp)
+#49 LAYOUT OVERLAP « Pady » over the touchable « Zamknij panel » (39 x 24 dp)
+#49 LAYOUT OVERLAP « 3 dźwięki » over the touchable « Zamknij panel » (59 x 18 dp)
+#49 LAYOUT OVERLAP « Pluck » over the touchable « Zamknij panel » (43 x 24 dp)
+#49 LAYOUT OVERLAP « 6 dźwięków » over the touchable « Zamknij panel » (73 x 18 dp)
+#49 LAYOUT OVERLAP « Perkusja » over the touchable « Zamknij panel » (67 x 24 dp)
+#49 LAYOUT OVERLAP « Efekty » over the touchable « Zamknij panel » (49 x 24 dp)
+#49 LAYOUT OVERLAP « 2 dźwięki » over the touchable « Zamknij panel » (59 x 18 dp)
+#49 LAYOUT OVERLAP « Dotknij ☆ przy dźwięku, aby znaleźć go w „Ulubionych”. » over the touchable « Zamknij panel » (343 x 18 dp)
+#49 > glisse 600 500 600 100
+#49 DOIGT rien
+#49 DIALOGUE 0.2 s
+#50 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE dbd8df6f87 | project=p-f7bb3375 no tuto
+#50 SON Son : rien ne joue.
+#50 LAYOUT OVERLAP « 2 dźwięki » over the touchable « Zamknij panel » (59 x 13 dp)
+#50 LAYOUT OVERLAP « Losowo » over the touchable « Zamknij panel » (55 x 20 dp)
+#50 LAYOUT OVERLAP « Zachowaj ten dźwięk » over the touchable « Zamknij panel » (146 x 20 dp)
+#50 LAYOUT OVERLAP « „Zachowaj ten dźwięk” zapisuje go w ulubionych, dla wszystkich twoich projektów. » over the touchable « Zamknij panel » (505 x 18 dp)
+#50 LAYOUT OVERLAP « PRAWDZIWE INSTRUMENTY » over the touchable « Zamknij panel » (191 x 16 dp)
+#50 LAYOUT OVERLAP « Nagrany nuta po nucie. Pobierz raz (najlepiej przez Wi-Fi); do tego czasu ścieżka gra dźwiękiem syntezatora. » over the touchable « Zamknij panel » (589 x 36 dp)
+#50 LAYOUT OVERLAP « Fortepian » over the touchable « Zamknij panel » (64 x 17 dp)
+#50 LAYOUT OVERLAP « Do pobrania: 11 MB » over the touchable « Zamknij panel » (112 x 16 dp)
+#50 LAYOUT OVERLAP « Fortepian koncertowy » over the touchable « Zamknij panel » (147 x 17 dp)
+#50 LAYOUT OVERLAP « Do pobrania: 16 MB » over the touchable « Zamknij panel » (115 x 16 dp)
+#50 LAYOUT OVERLAP « Smyczki » over the touchable « Zamknij panel » (57 x 17 dp)
+#50 LAYOUT OVERLAP « Smyczki pizzicato » over the touchable « Zamknij panel » (123 x 17 dp)
+#50 > glisse 600 500 600 250
+#50 DOIGT rien
+#50 DIALOGUE 0.2 s
+#51 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 45b90e6cec | project=p-f7bb3375 no tuto
+#51 SON Son : rien ne joue.
+#51 LAYOUT OVERLAP « Do pobrania: 9 MB » over the touchable « Zamknij panel » (109 x 16 dp)
+#51 LAYOUT OVERLAP « Do pobrania: 2 MB » over the touchable « Zamknij panel » (108 x 16 dp)
+#51 LAYOUT OVERLAP « Blacha » over the touchable « Zamknij panel » (46 x 17 dp)
+#51 LAYOUT OVERLAP « Do pobrania: 6 MB » over the touchable « Zamknij panel » (109 x 16 dp)
+#51 LAYOUT OVERLAP « Dęte drewniane » over the touchable « Zamknij panel » (105 x 17 dp)
+#51 LAYOUT OVERLAP « Do pobrania: 7 MB » over the touchable « Zamknij panel » (108 x 16 dp)
+#51 LAYOUT OVERLAP « Harfa » over the touchable « Zamknij panel » (37 x 17 dp)
+#51 LAYOUT OVERLAP « Do pobrania: 4 MB » over the touchable « Zamknij panel » (109 x 15 dp)
+#51 LAYOUT OVERLAP « Bas 808 » over the touchable « Zamknij panel » (55 x 17 dp)
+#51 LAYOUT OVERLAP « Ślizga się z nuty na nutę, nic do pobrania » over the touchable « Zamknij panel » (243 x 16 dp)
+#51 > touche 369 300
+#51 DOIGT real_instrument_cordes « Smyczki »
+#51 DIALOGUE 0.4 s
+#52 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 76989e4c59 | project=p-f7bb3375 no tuto
+#52 SON Son : rien ne joue.
+#52 LAYOUT OVERLAP « Do pobrania: 11 MB » over the touchable « Zamknij panel » (112 x 13 dp)
+#52 LAYOUT OVERLAP « Do pobrania: 16 MB » over the touchable « Zamknij panel » (115 x 13 dp)
+#52 LAYOUT OVERLAP « Pobieranie… 0% » over the touchable « Zamknij panel » (100 x 16 dp)
+#52 LAYOUT OVERLAP « Do pobrania: 4 MB » over the touchable « Zamknij panel » (109 x 16 dp)
+#52 LAYOUT OVERLAP « Nagrania: Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, domena publiczna), VS Chamber Orchestra (Versilian Studios, CC0). » over the touchable « Zamknij panel » (588 x 36 dp)
+#52 > retour
+#52 RETOUR
+#52 DIALOGUE 0.8 s
+#53 ROUTE tab_Sons | MODE pro | EMPREINTE 84ad9e5a76 | project=p-f7bb3375 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 60 442
+#53 DOIGT tab_Plus « Więcej »
+#54 ROUTE tab_Plus | MODE pro | EMPREINTE 617e4092f8 | project=p-f7bb3375 no tuto
+#54 SON Son : rien ne joue.
+#54 > glisse 660 390 660 160
+#54 DOIGT plus_files « Moje pliki »
+#55 ROUTE tab_Plus | MODE pro | EMPREINTE 7f7e1573cc | project=p-f7bb3375 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 600 444
+#55 DOIGT guide_bar « Przewodnik »
+#56 ROUTE tab_Plus | MODE pro | EMPREINTE c84eea275f | project=p-f7bb3375 no tuto
+#56 SON Son : rien ne joue.
+#56 LAYOUT CONTRAST « Więcej » 2.11:1 (needs 4.5:1, 16 sp)
+#56 > glisse 972 410 972 240
+#56 DOIGT rien (texte « Kick na każdą ćwierćnutę, równy jak lini »)
+#57 ROUTE tab_Plus | MODE pro | EMPREINTE cd5f600cde | project=p-f7bb3375 no tuto
+#57 SON Son : rien ne joue.
+#57 LAYOUT CUT « Twoja kolej: posłuchaj tego dźwięku osobno, potem zdecyduj. » a word split over two lines
+#57 > glisse 972 420 972 235
+#57 DOIGT guide_more_below « ↓ Niżej »
+#58 ROUTE tab_Plus | MODE pro | EMPREINTE cd5f600cde | project=p-f7bb3375 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 972 450
+#58 DOIGT guide_more_below « ↓ Niżej »
+#59 ROUTE tab_Plus | MODE pro | EMPREINTE f62806bb4c | project=p-f7bb3375 no tuto
+#59 SON Son : rien ne joue.
+#59 LAYOUT CONTRAST « Słuchaj osobno » 1.81:1 (needs 3.0:1, 14 sp)
+#59 > touche 60 247
+#59 DOIGT tab_Sons « Dźwięki »
+#60 ROUTE tab_Sons | MODE pro | EMPREINTE 16388caafd | project=p-f7bb3375 no tuto
+#60 SON Son : rien ne joue.
+#60 LAYOUT CONTRAST « Dźwięki » 2.65:1 (needs 4.5:1, 16 sp)
+#60 > glisse 300 183 800 183
+#60 DOIGT sons_Remix « Remix »
+#61 ROUTE tab_Sons | MODE pro | EMPREINTE 21298d2936 | project=p-f7bb3375 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 205 183
+#61 DOIGT sons_Rythme « Perkusja »
+#62 ROUTE tab_Sons | MODE pro | EMPREINTE 5cdbfc63a3 | project=p-f7bb3375 no tuto
+#62 SON Son : rien ne joue.
+#62 > glisse 395 390 395 230
+#62 DOIGT rien (texte « Pady grają dźwięk, komórki trzymają uder »)
+#63 ROUTE tab_Sons | MODE pro | EMPREINTE fa169b54b8 | project=p-f7bb3375 no tuto
+#63 SON Son : rien ne joue.
+#63 > glisse 395 250 395 400
+#63 DOIGT rien (texte « Pady grają dźwięk, komórki trzymają uder »)
+#64 ROUTE tab_Sons | MODE pro | EMPREINTE a1b2c962ae | project=p-f7bb3375 no tuto
+#64 SON Son : rien ne joue.
+#64 LAYOUT CONTRAST « Talerz » 2.37:1 (needs 4.5:1, 14 sp)
+#64 LAYOUT CONTRAST « Shaker » 2.82:1 (needs 4.5:1, 14 sp)
+#64 LAYOUT CONTRAST « Conga » 1.49:1 (needs 4.5:1, 14 sp)
+#64 LAYOUT CONTRAST « Zap » 1.37:1 (needs 4.5:1, 14 sp)
+#64 > appui-long 459 234
+#64 DOIGT pad_14 « Conga »
+#64 DIALOGUE 0.3 s
+#65 ROUTE dialogue:library | MODE pro | EMPREINTE 0da4f67e3a | project=p-f7bb3375 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 600 252
+#65 DOIGT library_complete_all « Uzupełnij wszystko »
+#65 DIALOGUE 0.2 s
+#66 ROUTE dialogue:library_all_metered | MODE pro | EMPREINTE 5680ed5640 | project=p-f7bb3375 no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 926 375
+#66 DOIGT library_all_confirm « Pobierz »
+#66 DIALOGUE 0.2 s
+#67 ROUTE dialogue:library | MODE pro | EMPREINTE 7f0cda7539 | project=p-f7bb3375 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 1054 270
+#67 DOIGT library_queue_stop « Stop »
+#67 DIALOGUE 1.4 s
+#68 ROUTE dialogue:library | MODE pro | EMPREINTE bc2e9e86fc | project=p-f7bb3375 no tuto
+#68 SON Son : rien ne joue.
+#68 LAYOUT OVERLAP « Szukaj dźwięku (werbel, conga, syrena…) » over « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » (316 x 6 dp)
+#68 > glisse 600 430 600 90
+#68 DOIGT rien
+#68 DIALOGUE 0.2 s
+#69 ROUTE dialogue:library | MODE pro | EMPREINTE 09fa5e1c65 | project=p-f7bb3375 no tuto
+#69 SON Son : rien ne joue.
+#69 LAYOUT OVERLAP « Inne dźwięki zestawu » over « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » (166 x 7 dp)
+#69 LAYOUT OVERLAP « 8 dźwięków » over « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » (73 x 13 dp)
+#69 LAYOUT CONTRAST « Inne dźwięki zestawu » 4.36:1 (needs 4.5:1, 16 sp)
+#69 > glisse 600 440 600 90
+#69 DOIGT library_folder_Autres sons du kit « Inne dźwięki zestawu »
+#69 DIALOGUE 0.2 s
+#70 ROUTE dialogue:library | MODE pro | EMPREINTE fef306f52d | project=p-f7bb3375 no tuto
+#70 SON Son : rien ne joue.
+#70 > glisse 600 450 600 90
+#70 DOIGT library_folder_Techno « Techno »
+#70 DIALOGUE 0.2 s
+#71 ROUTE dialogue:library | MODE pro | EMPREINTE 19a44a9f17 | project=p-f7bb3375 no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT OVERLAP « PACZKI DŹWIĘKÓW » over « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » (131 x 11 dp)
+#71 LAYOUT OVERLAP « ? » over « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » (7 x 11 dp)
+#71 LAYOUT OVERLAP « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » over the touchable « Zwiń » (192 x 18 dp)
+#71 LAYOUT OVERLAP « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » over the touchable « Co to jest „Paczka dźwięków”? » (29 x 18 dp)
+#71 > glisse 600 500 600 90
+#71 DOIGT rien (texte « Pobieranie przerwane: 14 paczek zainstal »)
+#71 DIALOGUE 0.2 s
+#72 ROUTE dialogue:library | MODE pro | EMPREINTE a6a12a03ba | project=p-f7bb3375 no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT OVERLAP « Acid house » over « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » (85 x 3 dp)
+#72 LAYOUT OVERLAP « 116 dźwięków · 1,9 MB na urządzeniu » over « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » (224 x 17 dp)
+#72 LAYOUT CONTRAST « Usuń » 4.36:1 (needs 4.5:1, 14 sp)
+#72 > touche 600 386
+#72 DOIGT library_show_modern_808 « Pokaż jej dźwięki »
+#72 DIALOGUE 0.3 s
+#73 ROUTE dialogue:library | MODE pro | EMPREINTE c0b163b198 | project=p-f7bb3375 no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT OVERLAP « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » over the touchable « 808 modernes » (603 x 20 dp)
+#73 > glisse 600 430 600 90
+#73 DOIGT rien
+#73 DIALOGUE 0.2 s
+#74 ROUTE dialogue:library | MODE pro | EMPREINTE 68f016525a | project=p-f7bb3375 no tuto
+#74 SON Son : rien ne joue.
+#74 LAYOUT OVERLAP « 808 3 » over « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » (39 x 17 dp)
+#74 LAYOUT OVERLAP « Użyj » over « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » (3 x 11 dp)
+#74 LAYOUT CONTRAST « Użyj » 4.29:1 (needs 4.5:1, 14 sp)
+#74 > touche 1062 188
+#74 DOIGT dans:library_search
+#74 DIALOGUE 0.3 s
+#75 ROUTE dialogue:library | MODE pro | EMPREINTE 09fa5e1c65 | project=p-f7bb3375 no tuto
+#75 SON Son : rien ne joue.
+#75 > glisse 600 450 600 40
+#75 DOIGT library_folder_Autres sons du kit « Inne dźwięki zestawu »
+#75 DIALOGUE 0.2 s
+#76 ROUTE dialogue:library | MODE pro | EMPREINTE bdf90e32e3 | project=p-f7bb3375 no tuto
+#76 SON Son : rien ne joue.
+#76 LAYOUT OVERLAP « House » over « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » (50 x 6 dp)
+#76 LAYOUT OVERLAP « 41 dźwięków » over « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » (78 x 14 dp)
+#76 > glisse 600 440 600 20
+#76 DOIGT library_folder_House « House »
+#76 DIALOGUE 0.2 s
+#77 ROUTE dialogue:library | MODE pro | EMPREINTE da7ef56c74 | project=p-f7bb3375 no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT OVERLAP «  Pobierz wszystko (paczki: 67, 309,8 MB) » over « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » (282 x 19 dp)
+#77 > glisse 600 430 600 20
+#77 DOIGT rien (texte « Pobieraj tylko, jeśli chcesz; każdą pacz »)
+#77 DIALOGUE 0.2 s
+#78 ROUTE dialogue:library | MODE pro | EMPREINTE 47dd8c6c5e | project=p-f7bb3375 no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT OVERLAP « Acid techno » over « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » (91 x 5 dp)
+#78 > touche 1052 356
+#78 DOIGT library_delete_acid_house « Usuń »
+#78 DIALOGUE 0.2 s
+#79 ROUTE dialogue:library_delete_confirm | MODE pro | EMPREINTE 21a39beed9 | project=p-f7bb3375 no tuto
+#79 SON Son : rien ne joue.
+#79 LAYOUT CONTRAST « Anuluj » 1.98:1 (needs 4.5:1, 14 sp)
+#79 LAYOUT CONTRAST « Usuń » 2.19:1 (needs 4.5:1, 14 sp)
+#79 > touche 938 354
+#79 DOIGT library_delete_confirm « Usuń »
+#79 DIALOGUE 0.3 s
+#80 ROUTE dialogue:library | MODE pro | EMPREINTE d80c376bf7 | project=p-f7bb3375 no tuto
+#80 SON Son : rien ne joue.
+#80 LAYOUT OVERLAP « Nowa wersja: więcej dźwięków » over « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » (202 x 9 dp)
+#80 > touche 1009 448
+#80 DOIGT library_update_acid_techno « Aktualizuj »
+#80 DIALOGUE 0.2 s
+#81 ROUTE dialogue:library | MODE pro | EMPREINTE aa2843b1ca | project=p-f7bb3375 no tuto
+#81 SON Son : rien ne joue.
+#81 > glisse 600 460 600 60
+#81 DOIGT rien
+#81 DIALOGUE 0.4 s
+#82 ROUTE dialogue:library | MODE pro | EMPREINTE 69a00232fe | project=p-f7bb3375 no tuto
+#82 SON Son : rien ne joue.
+#82 > glisse 600 500 600 20
+#82 DOIGT rien
+#82 DIALOGUE 0.2 s
+#83 ROUTE dialogue:library | MODE pro | EMPREINTE a918e891c2 | project=p-f7bb3375 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 1022 454
+#83 DOIGT library_download_instrument_bois « Pobierz »
+#83 DIALOGUE 0.2 s
+#84 ROUTE dialogue:library | MODE pro | EMPREINTE ec8e0a343a | project=p-f7bb3375 no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 1046 406
+#84 DOIGT dans:library_pack_instrument_bois « Anuluj »
+#84 DIALOGUE 0.5 s
+#85 ROUTE dialogue:library | MODE pro | EMPREINTE 24e0204439 | project=p-f7bb3375 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 1098 48
+#85 DOIGT library_close
+#85 DIALOGUE 0.2 s
+#86 ROUTE tab_Sons | MODE pro | EMPREINTE e59bc4935f | project=p-f7bb3375 no tuto
+#86 SON Son : rien ne joue.
+#86 LAYOUT CONTRAST « Conga » 1.51:1 (needs 4.5:1, 14 sp)
+#86 > touche 1155 114
+#86 DOIGT help_labels_button « Podpisz ekran »
+#86 AIDE help_labels_button
+#87 ROUTE help_labels | MODE pro | EMPREINTE 71a54bfd3e | project=p-f7bb3375 no tuto
+#87 SON Son : rien ne joue.
+#87 LAYOUT OVERLAP « Tempo » over the touchable « Graj od części » (35 x 4 dp)
+#87 LAYOUT OVERLAP « Ukryj podpisy » over the touchable « Otwórz Przewodnik zwinięte » (69 x 10 dp)
+#87 LAYOUT OVERLAP « 🐞 Zgłoś błąd » over the touchable « Otwórz Przewodnik zwinięte » (64 x 10 dp)
+#87 > touche 106 438
+#87 DOIGT help_labels_hide « Ukryj podpisy »
+#87 AIDE help_labels_hide
+#88 ROUTE tab_Sons | MODE pro | EMPREINTE e59bc4935f | project=p-f7bb3375 no tuto
+#88 SON Son : rien ne joue.
+#88 LAYOUT CONTRAST « Conga » 1.48:1 (needs 4.5:1, 14 sp)
+#88 > touche 60 396
+#88 DOIGT tab_Plus « Więcej »
+#89 ROUTE tab_Plus | MODE pro | EMPREINTE 617e4092f8 | project=p-f7bb3375 no tuto
+#89 SON Son : rien ne joue.
+#89 > glisse 660 390 660 160
+#89 DOIGT plus_files « Moje pliki »
+#90 ROUTE tab_Plus | MODE pro | EMPREINTE 7f7e1573cc | project=p-f7bb3375 no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 660 307
+#90 DOIGT tool_Aide « Pomoc »
+#91 ROUTE tab_Plus | MODE pro | EMPREINTE 580ba265aa | project=p-f7bb3375 no tuto
+#91 SON Son : rien ne joue.
+#91 > glisse 660 400 660 140
+#91 DOIGT help_missions « Mój pierwszy utwór, z Przewodnikiem »
+#91 AIDE help_missions
+#92 ROUTE tab_Plus | MODE pro | EMPREINTE a0e0b77f1e | project=p-f7bb3375 no tuto
+#92 SON Son : rien ne joue.
+#92 > touche 660 355
+#92 DOIGT help_steps « Otwórz Przewodnik mojego utworu »
+#92 AIDE help_steps
+#93 ROUTE tab_Structure | MODE pro | EMPREINTE 71af5ab6c0 | project=p-f7bb3375 no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 972 450
+#93 DOIGT guide_more_below « ↓ Niżej »
+#94 ROUTE tab_Structure | MODE pro | EMPREINTE 5d74a196d6 | project=p-f7bb3375 no tuto
+#94 SON Son : rien ne joue.
+#94 > glisse 972 400 972 60
+#94 DOIGT rien
+#95 ROUTE tab_Structure | MODE pro | EMPREINTE 1193423bcc | project=p-f7bb3375 no tuto
+#95 SON Son : rien ne joue.
+#95 > glisse 972 400 972 60
+#95 DOIGT rien
+#96 ROUTE tab_Structure | MODE pro | EMPREINTE bdf6d39485 | project=p-f7bb3375 no tuto
+#96 SON Son : rien ne joue.
+#96 LAYOUT CONTRAST « Zachowaj ten dźwięk » 1.24:1 (needs 3.0:1, 16 sp)
+#96 > glisse 972 400 972 60
+#96 DOIGT guide_sheet « ↗ »
+#97 ROUTE tab_Structure | MODE pro | EMPREINTE 6edeb8d2c5 | project=p-f7bb3375 no tuto
+#97 SON Son : rien ne joue.
+#97 LAYOUT CONTRAST « ↗ » 2.03:1 (needs 4.5:1, 14 sp)
+#97 LAYOUT CONTRAST « Gdzie gra » 2.78:1 (needs 4.5:1, 14 sp)
+#97 LAYOUT CONTRAST « Stopa: niskie „bum”, które wyznacza ćwierćnuty. W house i techno uderza na każdą. » 1.51:1 (needs 4.5:1, 13 sp)
+#97 > touche 1155 42
+#97 DOIGT top_share
+#97 DIALOGUE 0.4 s
+#98 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 9f11c854e3 | project=p-f7bb3375 no tuto
+#98 SON Son : rien ne joue.
+#98 LAYOUT OVERLAP « Gotowe do udostępnienia? » over the touchable « Zamknij panel » (209 x 24 dp)
+#98 LAYOUT OVERLAP « ↓ Niżej » over the touchable « Zamknij panel » (35 x 17 dp)
+#98 LAYOUT OVERLAP « Nazwa » over the touchable « Zamknij panel » (42 x 18 dp)
+#98 LAYOUT OVERLAP « 5:35 » over the touchable « Zamknij panel » (48 x 27 dp)
+#98 LAYOUT OVERLAP « 36 fragmentów · 14 różnych części » over the touchable « Zamknij panel » (232 x 20 dp)
+#98 LAYOUT OVERLAP « Głośność: −8,0, zwykła głośność twojego stylu » over the touchable « Zamknij panel » (284 x 18 dp)
+#98 LAYOUT OVERLAP « szczegóły » over the touchable « Zamknij panel » (56 x 9 dp)
+#98 LAYOUT OVERLAP « ? » over the touchable « Zamknij panel » (7 x 15 dp)
+#98 LAYOUT OVERLAP «  Słuchaj » over the touchable « Zamknij panel » (55 x 20 dp)
+#98 LAYOUT OVERLAP « Zmień też nazwę utworu » over the touchable « Zamknij panel » (161 x 20 dp)
+#98 > touche 921 152
+#98 DOIGT share_more_below « Niżej »
+#98 DIALOGUE 0.2 s
+#99 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 8491a0b31e | project=p-f7bb3375 no tuto
+#99 SON Son : rien ne joue.
+#99 LAYOUT OVERLAP « Udostępnij utwór (.zip) » over the touchable « Zamknij panel » (155 x 20 dp)
+#99 LAYOUT OVERLAP « Na inne urządzenie albo jako kopia zapasowa » over the touchable « Zamknij panel » (278 x 18 dp)
+#99 LAYOUT OVERLAP « M4A · do udostępniania » over the touchable « Zamknij panel » (163 x 20 dp)
+#99 LAYOUT OVERLAP « WAV · maks. jakość » over the touchable « Zamknij panel » (134 x 20 dp)
+#99 LAYOUT OVERLAP «   Udostępnij » over the touchable « Zamknij panel » (93 x 24 dp)
+#99 LAYOUT OVERLAP « Moje pliki » over the touchable « Zamknij panel » (65 x 20 dp)
+#99 > touche 600 396
+#99 DOIGT share_go «   Udostępnij »
+#99 DIALOGUE 0.4 s
+#100 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 7d38dbd92d | project=p-f7bb3375 no tuto
+#100 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#100 > attends 20
+#100 DIALOGUE 20.2 s
+#101 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 641c94163c | project=p-f7bb3375 no tuto
+#101 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#101 > attends 10
+#101 PARTAGE Techno-z-Detroit-utwór-20261224-051639.m4a
+#101 DIALOGUE 16.1 s
+#102 ROUTE dialogue:« Udostępnij mój utwór · Techno- » | MODE pro | EMPREINTE 195ec3e65f | project=p-f7bb3375 no tuto
+#102 SON Son : rien ne joue.
+#102 > touche 600 446
+#102 DOIGT vue « Files »
+#102 DIALOGUE 0.4 s
+#103 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE 1813276c84 | project=p-f7bb3375 no tuto
+#103 SON Son : rien ne joue.
+#103 LAYOUT CONTRAST « Zobacz moje pliki » 4.24:1 (needs 4.5:1, 14 sp)
+#103 > touche 940 420
+#103 DOIGT share_bilan_ok « OK »
+#103 DIALOGUE 0.2 s
+#104 ROUTE tab_Structure | MODE pro | EMPREINTE 6edeb8d2c5 | project=p-f7bb3375 no tuto
+#104 SON Son : rien ne joue.
+#104 > touche 60 247
+#104 DOIGT tab_Sons « Dźwięki »
+#105 ROUTE tab_Sons | MODE pro | EMPREINTE e59bc4935f | project=p-f7bb3375 no tuto
+#105 SON Son : rien ne joue.
+#105 > touche 707 180
+#105 DOIGT track_0 « Bas »
+#106 ROUTE tab_Sons | MODE pro | EMPREINTE 96b78b26a2 | project=p-f7bb3375 no tuto
+#106 SON Son : rien ne joue.
+#106 LAYOUT CONTRAST « Sub 1 · Wybór Techno » 4.25:1 (needs 4.5:1, 12 sp)
+#106 > touche 902 183
+#106 DOIGT track_sound_0 « Zmień dźwięk: Bas »
+#107 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 13fd554f99 | project=p-f7bb3375 no tuto
+#107 SON Son : rien ne joue.
+#107 LAYOUT OVERLAP « Dźwięk: Bas » over the touchable « Zamknij panel » (129 x 28 dp)
+#107 LAYOUT OVERLAP « Okrągły bas » over the touchable « Zamknij panel » (81 x 17 dp)
+#107 LAYOUT OVERLAP « Piła · trzymany » over the touchable « Zamknij panel » (89 x 16 dp)
+#107 LAYOUT OVERLAP « Sub bas » over the touchable « Zamknij panel » (55 x 17 dp)
+#107 LAYOUT OVERLAP « Trójkąt · trzymany » over the touchable « Zamknij panel » (108 x 16 dp)
+#107 LAYOUT OVERLAP « Bas reese » over the touchable « Zamknij panel » (66 x 17 dp)
+#107 LAYOUT OVERLAP « Nowoczesny reese » over the touchable « Zamknij panel » (128 x 17 dp)
+#107 LAYOUT OVERLAP « Piła · 5 głosów · trzymany » over the touchable « Zamknij panel » (152 x 16 dp)
+#107 LAYOUT OVERLAP « Bas wobble » over the touchable « Zamknij panel » (78 x 11 dp)
+#107 LAYOUT OVERLAP « Mówiący bas » over the touchable « Zamknij panel » (89 x 11 dp)
+#107 > touche 180 237
+#107 DOIGT synth_sounds_back
+#107 DIALOGUE 0.2 s
+#108 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE b2d6561160 | project=p-f7bb3375 no tuto
+#108 SON Son : rien ne joue.
+#108 LAYOUT OVERLAP « Szukaj dźwięku (syrena…) » over the touchable « Zamknij panel » (198 x 24 dp)
+#108 LAYOUT OVERLAP « 16 dźwięków » over the touchable « Zamknij panel » (78 x 18 dp)
+#108 > glisse 600 480 600 100
+#108 DOIGT synth_sounds_folder_Leads « Leady »
+#108 DIALOGUE 0.2 s
+#109 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 54160510bc | project=p-f7bb3375 no tuto
+#109 SON Son : rien ne joue.
+#109 LAYOUT OVERLAP « Klawisze » over the touchable « Zamknij panel » (69 x 24 dp)
+#109 LAYOUT OVERLAP « Dotknij ☆ przy dźwięku, aby znaleźć go w „Ulubionych”. » over the touchable « Zamknij panel » (343 x 11 dp)
+#109 > glisse 600 480 600 100
+#109 DOIGT synth_sounds_folder_Effets « Efekty »
+#109 DIALOGUE 0.2 s
+#110 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 6cc69a2225 | project=p-f7bb3375 no tuto
+#110 SON Son : rien ne joue.
+#110 LAYOUT OVERLAP « Efekty » over the touchable « Zamknij panel » (49 x 21 dp)
+#110 > glisse 600 480 600 60
+#110 DOIGT rien
+#110 DIALOGUE 0.2 s
+#111 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 3e7707c2ef | project=p-f7bb3375 no tuto
+#111 SON Son : rien ne joue.
+#111 LAYOUT OVERLAP « Do pobrania: 11 MB » over the touchable « Zamknij panel » (112 x 11 dp)
+#111 LAYOUT OVERLAP « Do pobrania: 16 MB » over the touchable « Zamknij panel » (115 x 11 dp)
+#111 LAYOUT OVERLAP « Długie dźwięki skrzypiec, altówek i wiolonczel » over the touchable « Zamknij panel » (153 x 32 dp)
+#111 LAYOUT OVERLAP « Szarpane smyczki, krótkie » over the touchable « Zamknij panel » (157 x 16 dp)
+#111 LAYOUT OVERLAP « Fagot, klarnet i flet » over the touchable « Zamknij panel » (113 x 16 dp)
+#111 > fin
+#111 BENCH-VERDICT ok where=seat.fin
+#111 FIN : fin

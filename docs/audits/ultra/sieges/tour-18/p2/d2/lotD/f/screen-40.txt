@@ -1,0 +1,23 @@
+Écran 40 (540x1170)
+dessin @ 270,54
+texte « 0:39 » [coupé] @ 66,96
+texte « Volume : −7,5, le volume habituel de ton style » @ 172,129
+texte « 4 parties » [coupé] @ 161,96
+bouton ▶ «  Écouter » [coupé] @ 418,117
+bouton « Streaming » @ 235,210
+bouton « Club » @ 369,210
+texte « Volume visé » @ 89,210
+bouton « Auto (style) » [sélectionné] @ 114,291
+bouton « Désactivée » @ 289,291
+bouton « ? » @ 400,291
+texte (rond coché) « Tout est prêt : aucun solo oublié, aucune piste coupée. » @ 270,375
+bouton (clap de cinéma) «   Vidéo pour les réseaux · 30 s » @ 270,459
+bouton (notes sur une pile) « Enregistrer autrement Piste par piste, MIDI, FLAC… (passe en mode Pro) » › @ 248,564
+bouton « ? » @ 488,564
+bouton (boîte, flèche vers le bas) « Partager le morceau (.zip) Pour un autre appareil ou une copie de sécurité » › @ 248,684
+bouton « ? » @ 488,684
+bouton « M4A · pour partager » [sélectionné] @ 157,831
+bouton « WAV · qualité max » @ 147,912
+bouton (trois points reliés) «   Partager » @ 270,1008
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 248,1119
+bouton « ? » @ 488,1119

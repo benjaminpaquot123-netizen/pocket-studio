@@ -1,0 +1,51 @@
+Écran 88 (588x1278)
+icône (dossier ouvert) ✓ « Techno industrielle » @ 172,42
+bouton « Pro » @ 378,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 136 BPM » @ 61,144
+texte « Drop 4 mes. 148/176 » @ 264,144
+bouton (flèches en boucle) [état « désactivé »] @ 462,144
+bouton « ? » @ 543,144
+onglet « Ligne du temps » [sélectionné] @ 116,243
+onglet « Parties » @ 276,243
+bouton » [sélectionné] @ 376,243
+bouton (flèches en boucle) @ 448,243
+icône (courbe) [coupé, sélectionné] @ 504,243
+icône (quatre coins) @ 552,243
+texte « Parties » @ 81,305
+texte « Mesures » @ 81,345
+dessin @ 381,322
+texte « Batterie » @ 97,391
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,434
+bouton (casque) [état « désactivé »] @ 125,434
+bouton (courbe) « Volume » @ 87,492
+texte « Nappe » @ 89,565
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,608
+bouton (casque) [état « désactivé »] @ 125,608
+texte « Lead » @ 73,649
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,692
+bouton (casque) [état « désactivé »] @ 125,692
+bouton (courbe) « Volume » @ 87,750
+bouton (courbe) « Envoi réverbe » @ 87,840
+bouton (courbe) « Coupure » [coupé] @ 87,906
+dessin « Ligne du temps : 41 passages · 13 parties différentes, 5 pistes » [coupé] @ 381,645
+icône (loupe +) @ 534,726
+icône (loupe −) @ 534,798
+icône (flèches vers les coins) @ 534,870
+bouton (boussole) « Guide  · Enregistre une mélodie 49 % » ⌃ [état « replié »] @ 294,963
+bouton ■ « le morceau » @ 370,1049
+texte « 136 Tempo » @ 460,1048
+icône ↶ « Annuler » @ 217,1049
+icône ↷ « Rétablir » [désactivé] @ 291,1049
+icône (trois points reliés) « Partager » @ 545,1049
+icône (dossier ouvert) « Morceaux » @ 90,1048
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

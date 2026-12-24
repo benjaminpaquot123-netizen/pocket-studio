@@ -1,0 +1,41 @@
+Écran 29 (588x1278)
+icône (dossier ouvert) ✓ « Afro house » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 122 Tempo » @ 60,123
+icône « Drop 2 mesure 41/96 » ▾ @ 240,123
+bouton « ? » @ 543,123
+bouton « Basse pluck » @ 75,204
+bouton « Nappe chaude » ⋮ @ 235,204
+icône ♪ « Son » @ 388,205
+bouton « Lead Marimba » [coupé] @ 510,204
+image → @ 577,205
+icône « Partie : H · Drop 2 » ▾ @ 154,283
+texte « Le morceau joue : touche la grille et cette partie reste sous tes doigts, en boucle. » @ 294,349
+bouton « Accords » @ 123,418
+bouton « Pads d'accords » @ 342,418
+bouton « 2 octaves » [sélectionné] @ 132,502
+bouton « 1 octave » @ 312,502
+bouton « Gamme » @ 119,583
+icône (poubelle et traits) «  Vider » @ 498,694
+bouton « Clavier » [sélectionné] @ 90,694
+bouton « Notes » @ 237,694
+texte « Le son de la piste (le même pour toutes ses notes) » @ 297,787
+titre « LE SON » @ 113,880
+texte « Nappe chaude » @ 145,931
+bouton (boussole) « Guide  · Le kick (le « boum ») 29 % » ⌃ [état « replié »] @ 294,988
+icône ↶ « Annuler » @ 65,1061
+image ↷ @ 168,1048
+bouton ■ « le morceau » @ 291,1061
+texte « 122 Tempo » @ 419,1061
+icône ⋮ « Plus » @ 524,1061
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

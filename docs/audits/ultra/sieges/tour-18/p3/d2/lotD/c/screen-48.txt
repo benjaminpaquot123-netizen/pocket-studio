@@ -1,0 +1,72 @@
+Écran 48 (588x1278)
+icône ← @ 42,49
+titre « Blokken » @ 128,13
+bouton ■ @ 123,62
+icône − @ 207,62
+texte « 120 Tempo » @ 282,62
+icône + @ 357,62
+texte « ♪ Loops » @ 447,62
+texte « REC » @ 540,62
+bouton « ? » @ 543,128
+texte « Tik op ● om je take op te nemen. » @ 294,206
+bouton « Starten op 1 maat » @ 118,299
+icône − @ 452,299
+icône + @ 540,299
+texte « Vakken » @ 377,299
+texte « 8 » @ 496,299
+bouton « ? » @ 246,299
+texte « Drums » @ 175,370
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 175,425
+texte « Acid 303 » @ 337,370
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 337,425
+texte « Synth » @ 499,370
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 499,425
+bouton « ? » @ 51,404
+bouton « A » @ 51,503
+dessin @ 175,503
+dessin « Acid 303 · A · leeg » @ 337,503
+dessin @ 499,503
+bouton « B » @ 51,572
+dessin @ 175,572
+dessin « Acid 303 · B · leeg » @ 337,572
+dessin @ 499,572
+bouton « C » @ 51,641
+dessin @ 175,641
+dessin « Acid 303 · C · leeg » @ 337,641
+dessin @ 499,641
+bouton « D » @ 51,710
+dessin @ 175,710
+dessin « Acid 303 · D · leeg » @ 337,710
+dessin @ 499,710
+bouton « E » @ 51,779
+dessin @ 175,779
+dessin « Acid 303 · E · leeg » @ 337,779
+dessin @ 499,779
+bouton « F » @ 51,848
+dessin @ 175,848
+dessin « Acid 303 · F · leeg » @ 337,848
+dessin @ 499,848
+bouton « G » [coupé] @ 51,893
+dessin [coupé] @ 175,893
+dessin « Acid 303 · G · leeg » [coupé] @ 337,893
+dessin [coupé] @ 499,893
+bouton « ■ Alles » @ 51,945
+bouton « ■ » @ 175,945
+bouton « ■ » @ 337,945
+bouton « ■ » @ 499,945
+icône (quatre carrés) « Blokken » [sélectionné] @ 61,1044
+icône (neuf points) « Pads » @ 142,1044
+icône (étincelles) « Effecten » @ 223,1044
+icône ♪ « Noten » @ 303,1044
+icône (barres de son) « Acid 303 » @ 383,1044
+icône (quatre coins) @ 459,1044
+icône ⌃ @ 531,1044
+onglet (lignes et note) « Mijn nummer » @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

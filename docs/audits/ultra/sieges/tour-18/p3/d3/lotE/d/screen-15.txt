@@ -1,0 +1,32 @@
+Écran 15 (1200x540)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 318,42
+bouton « Simples » @ 682,42
+bouton « A » ▾ @ 775,42
+icône ↶ [désactivé] @ 850,42
+icône ● @ 922,42
+bouton ▶ « esta parte » @ 996,42
+bouton ▶ « a música » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 120  Andamento » @ 106,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Minha música » @ 60,182
+onglet (quatre carrés) « Ritmo » @ 60,247
+onglet (touches de piano) « Teclado » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,377
+onglet (trois points reliés) « Compartilhar » @ 60,442
+bouton « Synth » ⋮ @ 204,183
+icône ♪ « Som » @ 339,183
+bouton + «  Faixa » @ 482,183
+dessin « Si2 » [coupé] @ 183,225
+dessin « Lá#2 » @ 183,243
+dessin « Lá2 » @ 183,273
+dessin « Sol#2 » @ 183,303
+dessin « Sol2 » @ 183,333
+dessin « Fá#2 » [coupé] @ 183,361
+dessin « Grade de notas: 0 nota » [coupé] @ 687,298
+texte « Intensidade » @ 183,395
+texte « Toque num quadrado: adiciona uma nota. Toque numa nota: remove. Toque e segure: o menu dela (copiar, apagar…). Arraste: move; a ponta: alonga. Números em cima: um compasso inteiro. Faixa de baixo: arraste para ajustar a intensidade. » [coupé] @ 660,478
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

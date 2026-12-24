@@ -1,0 +1,18 @@
+Écran 34 (540x1170)
+texte « Suona da… » @ 245,33
+icône ▶ « Tutto il brano, dall'inizio » @ 338,90
+texte « 1 · Intro 2 » @ 338,162
+texte « 2 · Intro » @ 338,234
+texte « 3 · Intro » @ 338,306
+texte « 4 · Groove 2 » @ 338,378
+texte « 5 · Groove 2 » @ 338,450
+texte « 6 · Groove » @ 338,522
+texte « 7 · Groove » @ 338,594
+texte « 8 · Groove » @ 338,666
+texte « 9 · Build-up » @ 338,738
+texte « 10 · Build-up 2 » @ 338,810
+texte « 11 · Drop » @ 338,882
+texte « 12 · Drop » @ 338,954
+texte « 13 · Drop » @ 338,1026
+texte « 14 · Drop 2 » @ 338,1098
+texte « 15 · Drop 2 » [coupé] @ 338,1146

@@ -1,0 +1,66 @@
+Écran 16 (588x1278)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 186,42
+texte « 간단 » @ 399,42
+icône ● @ 471,42
+bouton ■ « 이 파트 » @ 543,42
+bouton « 120  템포 » @ 69,114
+icône (flèches en boucle) « B 루프 중 1/1마디 » ▾ @ 230,114
+bouton (flèches en boucle) « 루프 » [allumé, état « 켜짐 »] @ 446,114
+bouton « ? » @ 543,114
+icône (flèches en boucle) « 파트: B » ▾ @ 80,180
+texte « 루프 중 (⟳ 루프). ▶를 누르면 이 파트만 재생해요. » @ 215,224
+bouton « 킥 » @ 84,304
+bouton « 킥 2 » @ 224,304
+bouton « 스네어 » @ 364,304
+bouton « 스네어 2 » @ 504,304
+bouton « 클랩 » @ 84,394
+bouton « 하이햇 » @ 224,394
+bouton « 오픈 하이햇 » @ 364,394
+bouton « 로우 탐 » @ 504,394
+bouton « 미드 탐 » @ 84,484
+bouton « 하이 탐 » @ 224,484
+bouton « 림 » @ 364,484
+bouton « 카우벨 » @ 504,484
+bouton « 심벌 » @ 84,574
+bouton « 셰이커 » @ 224,574
+bouton « 콩가 » @ 364,574
+bouton « 잽 » @ 504,574
+bouton « 킷: 클래식 » ▾ @ 100,658
+texte « 패드는 소리를 내고, 칸은 히트를 저장해요. 길게 누르기: 사운드 바꾸기. » @ 382,658
+bouton ● «  내 패드 녹음 » @ 128,749
+icône (chronomètre) «  1 » @ 293,749
+bouton (horloge et flèche) «  방금 연주한 것 저장 » @ 459,748
+titre « 스텝: 하이햇 · B » @ 157,862
+bouton « ? » @ 251,862
+bouton « 모든 패드 » @ 480,863
+bouton « 1 » [état « 히트, 세기 100 % »] @ 70,946
+bouton [état « 비어 있음 »] @ 133,946
+bouton [état « 히트, 세기 100 % »] @ 197,947
+bouton [état « 비어 있음 »] @ 261,947
+bouton « 2 » [état « 비어 있음 »] @ 325,947
+bouton [état « 비어 있음 »] @ 389,947
+bouton [état « 비어 있음 »] @ 453,947
+bouton [état « 비어 있음 »] @ 517,947
+bouton « 3 » [coupé, état « 비어 있음 »] @ 70,1008
+bouton [coupé, état « 비어 있음 »] @ 133,1008
+bouton [coupé, état « 비어 있음 »] @ 197,1008
+bouton [coupé, état « 비어 있음 »] @ 261,1008
+bouton « 4 » [coupé, état « 비어 있음 »] @ 325,1008
+bouton [coupé, état « 비어 있음 »] @ 389,1008
+bouton [coupé, état « 비어 있음 »] @ 453,1008
+bouton [coupé, état « 비어 있음 »] @ 517,1008
+icône ↶ « 실행 취소 » @ 54,1062
+image ↷ @ 144,1050
+bouton ▶ « 곡 » @ 234,1062
+texte « 120 템포 » @ 330,1062
+icône ⋮ « 더보기 » @ 426,1062
+icône (boussole) « 가이드 24 % » [état « 접힘 »] @ 525,1062
+onglet (lignes et note) « 내 곡 » @ 54,1158
+onglet (quatre carrés) « 리듬 » [sélectionné] @ 174,1158
+onglet (touches de piano) « 건반 » @ 294,1158
+onglet (curseurs) « 믹스 » @ 414,1158
+onglet (trois points reliés) « 공유 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  메모 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 피드백 모드 » @ 162,1248

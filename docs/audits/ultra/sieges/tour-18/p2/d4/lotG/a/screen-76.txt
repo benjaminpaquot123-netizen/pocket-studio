@@ -1,0 +1,12 @@
+Écran 76 (1200x540)
+texte « Zmień dźwięk » @ 196,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Dla pada 15 (Conga) » @ 177,69
+bouton (neuf points) « Inne dźwięki zestawu 8 dźwięków » › [coupé] @ 600,106
+bouton (cotillons) « Impreza 22 dźwięki » › @ 600,184
+bouton (puce) « Maszyny 40 dźwięków » › @ 600,283
+bouton (éclair) « Techno 23 dźwięki » › @ 600,382
+bouton (disque) « House 41 dźwięków » › @ 600,481
+bouton « Inne 44 dźwięki » ♪ › [coupé] @ 600,538
+texte « Pobieranie przerwane: 14 paczek zainstalowanych, reszta przyjdzie z „Uzupełnij wszystko”. » @ 600,492

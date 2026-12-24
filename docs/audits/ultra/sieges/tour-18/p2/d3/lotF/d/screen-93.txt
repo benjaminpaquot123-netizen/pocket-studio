@@ -1,0 +1,5 @@
+Écran 93 (588x1278)
+texte « Garder ce son » @ 166,520
+champ « Nom du son » contenu «  » @ 294,623
+texte « Annuler » @ 336,748
+texte « Garder » [désactivé] @ 486,748

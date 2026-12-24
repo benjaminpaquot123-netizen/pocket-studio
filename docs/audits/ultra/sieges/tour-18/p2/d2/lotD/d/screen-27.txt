@@ -1,0 +1,4 @@
+Écran 27 (1200x540)
+texte « „Start w rytmie” i pola » @ 407,159
+texte « To, co uruchamiasz, startuje w następnym wybranym miejscu (1 takt, 2 lub 4 takty, 1 ćwierćnuta, ½ taktu): wszystko zostaje w rytmie. „Pola − +” pokazuje w siatce więcej lub mniej klocków. » @ 600,252
+texte « Jasne » @ 934,369

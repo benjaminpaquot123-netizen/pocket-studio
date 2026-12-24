@@ -1,0 +1,30 @@
+Écran 53 (540x1170)
+icône ← «  Plus » @ 78,40
+texte « L'atelier » @ 177,111
+icône ← @ 54,138
+texte « 10 bouts · 1 chanson » @ 276,169
+bouton « Tout » [sélectionné] @ 85,243
+bouton « Voix » @ 228,243
+bouton « Batterie » @ 402,243
+bouton « Basse » [coupé] @ 516,243
+champ (loupe) « Chercher un bout par son nom » contenu «  » @ 270,378
+texte « Touche un bout pour l'écouter, puis choisis où le mettre. » @ 270,561
+bouton (quatre carrés) « Sur un pad » [désactivé] @ 99,733
+bouton (lignes et note) « Dans le morceau » [désactivé, coupé] @ 270,738
+bouton (neuf points) « Dans le Live » [désactivé] @ 441,733
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 31 % » ⌃ [état « replié »] @ 270,855
+bouton ▶ « le morceau » @ 338,941
+texte « 92 Tempo » @ 428,940
+icône ↶ « Annuler » @ 209,941
+icône ↷ « Rétablir » [désactivé] @ 267,941
+icône (trois points reliés) « Partager » @ 505,941
+icône (dossier ouvert) « Morceaux » @ 90,940
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

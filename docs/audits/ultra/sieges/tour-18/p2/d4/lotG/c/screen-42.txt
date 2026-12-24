@@ -1,0 +1,5 @@
+Écran 42 (616x1371)
+texte « Zmień nazwę » @ 403,594
+texte « Kolor » @ 403,666
+texte « Wyczyść ścieżkę » @ 403,738
+texte « Usuń ścieżkę (można cofnąć) » @ 403,810

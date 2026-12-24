@@ -1,0 +1,47 @@
+Écran 77 (540x1170)
+icône (dossier ouvert) ✓ @ 148,42
+bouton « Pro » @ 330,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 92 BPM » @ 61,144
+texte « Intro mes. 1/64 » @ 226,144
+bouton (flèches en boucle) [état « désactivé »] @ 414,144
+bouton « ? » @ 495,144
+onglet « Ligne du temps » [sélectionné] @ 108,243
+onglet « Parties » @ 256,243
+bouton » [sélectionné] @ 352,243
+bouton (flèches en boucle) @ 424,243
+icône (quatre coins) @ 504,243
+texte « Parties » @ 81,305
+texte « Mesures » @ 81,345
+dessin @ 357,322
+bouton (courbe) « Coupure » [coupé] @ 87,383
+texte « Doublure » @ 97,431
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,474
+bouton (casque) [état « désactivé »] @ 125,474
+texte « Voix · Bout 10 » @ 97,515
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,558
+bouton (casque) [état « désactivé »] @ 125,558
+texte « ▾ Ma chanson préférée chanson · 4 pistes » @ 97,613
+texte « Voix » @ 83,683
+dessin « Ligne du temps : 17 passages · 7 parties différentes, 11 pistes » [coupé] @ 357,537
+icône (loupe +) @ 486,510
+icône (loupe −) @ 486,582
+icône (flèches vers les coins) @ 486,654
+bouton ✂ « Mes bouts » @ 378,765
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 31 % » ⌃ [état « replié »] @ 270,855
+bouton ■ « le morceau » @ 338,941
+texte « 92 Tempo » @ 428,940
+icône ↶ « Annuler » @ 209,941
+icône ↷ « Rétablir » [désactivé] @ 267,941
+icône (trois points reliés) « Partager » @ 505,941
+icône (dossier ouvert) « Morceaux » @ 90,940
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 49,1050
+onglet (touches de piano) « Sons » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

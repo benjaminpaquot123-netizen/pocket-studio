@@ -1,0 +1,54 @@
+Écran 24 (616x1371)
+icône (dossier ouvert) « Riddim » @ 200,42
+texte « प्रो » @ 427,42
+icône ● @ 499,42
+bouton ▶ « यह पार्ट » @ 571,42
+bouton « 140  BPM » @ 73,126
+icône « इंट्रो 2 शुरुआत 1/180 » ▾ @ 232,126
+bouton (flèches en boucle) « लूप » [état « ऑफ़ »] @ 479,126
+bouton « ? » @ 571,126
+onglet « टाइमलाइन » [sélectionné] @ 77,207
+onglet « पार्ट्स » @ 187,207
+bouton » [sélectionné] @ 277,207
+bouton (flèches en boucle) @ 349,207
+icône (courbe) [sélectionné] @ 424,207
+icône ⇕ @ 502,207
+icône (quatre coins) @ 580,207
+texte « पार्ट्स » @ 38,269
+texte « बार » @ 30,309
+dessin @ 395,286
+texte « ड्रम्स » @ 45,351
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 56,394
+bouton (casque) [état « ऑफ़ »] @ 125,394
+bouton (courbe) « आवाज़ » @ 87,456
+texte « बेस » @ 41,525
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 56,568
+bouton (casque) [état « ऑफ़ »] @ 125,568
+bouton (courbe) « आवाज़ » @ 87,630
+bouton (courbe) « Flanger स्पीड » @ 87,720
+bouton (courbe) « स्वीप टेम्पो पर लॉक » @ 87,810
+texte « बेस 2 » @ 50,879
+bouton (haut-parleur et ondes) [coupé, allumé, état « ऑन »] @ 56,910
+bouton (casque) [coupé, état « ऑफ़ »] @ 125,910
+dessin « टाइमलाइन: 44 हिस्से · 11 अलग पार्ट, 5 ट्रैक्स » [coupé] @ 395,621
+icône (loupe +) @ 562,714
+icône (loupe −) @ 562,786
+icône (flèches vers les coins) @ 562,858
+bouton (boussole) « गाइड » ⌄ [état « खुला »] @ 308,951
+texte « गाइड तुम्हारा गाना पढ़ रही है… » @ 152,1011
+texte « ↓ नीचे और है » @ 308,1089
+icône (dossier ouvert) « गाने » @ 48,1155
+icône ↶ « पूर्ववत करो » [désactivé] @ 152,1155
+icône ↷ « फिर से करो » [désactivé] @ 249,1155
+bouton ▶ « गाना » @ 347,1155
+texte « 140 टेम्पो » @ 451,1155
+icône (trois points reliés) « शेयर करो » @ 554,1155
+onglet (ligne brisée et points) « स्ट्रक्चर » [sélectionné] @ 56,1251
+onglet (touches de piano) « साउंड्स » @ 181,1251
+onglet (curseurs) « मिक्स » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « और » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  नोट करो » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « प्रतिक्रिया मोड » @ 176,1341

@@ -1,0 +1,95 @@
+Écran 70 (588x1278)
+icône ← @ 42,49
+titre « Blocchi » @ 125,13
+bouton ▶ @ 123,62
+icône − @ 210,62
+texte « 120 BPM » @ 282,62
+icône + @ 354,62
+texte « ■ Fermato » @ 447,62
+texte « REC » @ 540,62
+texte « A batt. 1/20 » [désactivé] @ 81,128
+bouton « ? » @ 543,128
+bouton « Nuova versione » @ 191,200
+bouton « Aggiungi dopo » @ 382,200
+texte « La take: » @ 51,200
+icône − @ 452,287
+icône + @ 540,287
+texte « Caselle » @ 377,287
+texte « 8 » @ 496,287
+bouton « Lancia a 1 battuta » @ 120,287
+bouton « ? » @ 250,287
+texte « Batteria » @ 130,355
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 130,410
+texte « Acid 303 » @ 229,355
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 229,410
+texte « Synth » @ 328,355
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 328,410
+texte « Voce · Frase 3 » @ 427,355
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 427,410
+texte « Ma chanson préférée » @ 526,355
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 526,410
+bouton « ? » @ 45,389
+bouton « A » @ 45,485
+dessin @ 130,485
+dessin « Acid 303 · A · vuoto » @ 229,485
+dessin @ 328,485
+dessin « Voce · Frase 3 · A · pronto » @ 427,485
+dessin @ 526,485
+bouton « B » @ 45,551
+dessin @ 130,551
+dessin « Acid 303 · B · vuoto » @ 229,551
+dessin @ 328,551
+dessin « Voce · Frase 3 · B · vuoto » @ 427,551
+dessin @ 526,551
+bouton « C » @ 45,617
+dessin @ 130,617
+dessin « Acid 303 · C · vuoto » @ 229,617
+dessin @ 328,617
+dessin « Voce · Frase 3 · C · vuoto » @ 427,617
+dessin @ 526,617
+bouton « D » @ 45,683
+dessin @ 130,683
+dessin « Acid 303 · D · vuoto » @ 229,683
+dessin @ 328,683
+dessin « Voce · Frase 3 · D · vuoto » @ 427,683
+dessin @ 526,683
+bouton « E » @ 45,749
+dessin @ 130,749
+dessin « Acid 303 · E · vuoto » @ 229,749
+dessin @ 328,749
+dessin « Voce · Frase 3 · E · vuoto » @ 427,749
+dessin @ 526,749
+bouton « F » @ 45,815
+dessin @ 130,815
+dessin « Acid 303 · F · vuoto » @ 229,815
+dessin @ 328,815
+dessin « Voce · Frase 3 · F · vuoto » @ 427,815
+dessin @ 526,815
+bouton « G » [coupé] @ 45,877
+dessin [coupé] @ 130,877
+dessin « Acid 303 · G · vuoto » [coupé] @ 229,877
+dessin [coupé] @ 328,877
+dessin « Voce · Frase 3 · G · vuoto » [coupé] @ 427,877
+dessin [coupé] @ 526,877
+bouton « ■ Tutto » @ 45,945
+bouton « ■ » @ 130,945
+bouton « ■ » @ 229,945
+bouton « ■ » @ 328,945
+bouton « ■ » @ 427,945
+bouton « ■ » @ 526,945
+icône (quatre carrés) « Blocchi » [sélectionné] @ 61,1044
+icône (neuf points) « Pad » @ 142,1044
+icône (étincelles) « Effetti » @ 223,1044
+icône ♪ « Note » @ 303,1044
+icône (barres de son) « Acid 303 » @ 383,1044
+icône (quatre coins) @ 459,1044
+icône ⌃ @ 531,1044
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

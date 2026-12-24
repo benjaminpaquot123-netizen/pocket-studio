@@ -1,0 +1,24 @@
+Écran 19 (1035x1243)
+texte « Changer le son » @ 210,45
+icône ▶ @ 921,72
+icône ✕ @ 993,72
+texte « Pour le pad 3 (Caisse) » @ 223,105
+texte « 84 » @ 954,204
+titre « NOUVEAUX SONS » @ 479,204
+texte « Nouveaux packs : 31 · mises à jour : 53 (337,9 Mo). » @ 509,275
+bouton « Tout compléter » @ 517,355
+onglet ◎ « Kicks » @ 105,474
+onglet ○ « Caisses claires » [sélectionné] @ 379,474
+onglet (main) « Claps » @ 655,474
+onglet (points en rond) « Charleys fermés » [coupé] @ 885,474
+titre « SONS » @ 121,577
+champ (loupe) contenu « neuro » @ 517,668
+icône ✕ @ 957,669
+bouton ◎ « Kick 3 Neurofunk » @ 517,796
+icône ☆ @ 763,796
+bouton « Poser » @ 890,796
+texte « Touche un son pour l'écouter, « Poser » pour le mettre sur le pad 3 (Caisse). » @ 517,920
+titre « PACKS DE SONS » @ 259,1068
+bouton « ? » @ 446,1068
+texte « À télécharger seulement si tu veux ; chaque pack peut se supprimer pour libérer la place. » @ 517,1163
+bouton (nuage et flèche) «  Tout télécharger (84 packs, 337,9 Mo) » [coupé] @ 517,1235

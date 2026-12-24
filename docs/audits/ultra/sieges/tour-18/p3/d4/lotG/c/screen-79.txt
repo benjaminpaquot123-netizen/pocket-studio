@@ -1,0 +1,30 @@
+Écran 79 (588x1278)
+dessin @ 294,36
+texte « Souffle montant » @ 217,139
+texte « Fermer » @ 478,139
+bouton « Espace » @ 118,243
+bouton « Saleté » @ 305,243
+bouton « Mouvement » [coupé, sélectionné] @ 481,243
+texte « ↑ Ondulant » @ 294,315
+texte « ← Sombre » @ 100,624
+texte « ↓ Immobile » @ 293,624
+texte « Brillant → » @ 487,624
+texte « Glisse le doigt pour triturer le son en direct. Deux touchers : retour au son de départ. » @ 294,738
+curseur [état « Brillant 50 % », à 75 %, poignée @ 101,867] @ 92,867
+texte « Couleur » @ 92,940
+texte « Brillant 50 % » @ 91,996
+curseur [état « 0 », à 0 %, poignée @ 209,867] @ 227,867
+texte « Saleté » @ 227,942
+texte « 0 » @ 227,999
+curseur [état « 53 % », à 52 %, poignée @ 362,867] @ 362,867
+texte « Mouvement » @ 361,928
+texte « 53 % » @ 361,972
+curseur [état « 0 », à 0 %, poignée @ 479,867] @ 497,867
+texte « Espace » @ 497,942
+texte « 0 » @ 497,999
+texte « Réverbe et écho communs » @ 279,1063
+texte « Envoi réverbe » @ 257,1134
+texte « 0 % » @ 527,1134
+curseur [état « 0 % », à 0 %, poignée @ 30,1213] @ 294,1213
+texte « Envoi écho » [coupé] @ 257,1271
+texte « 0 % » [coupé] @ 527,1273

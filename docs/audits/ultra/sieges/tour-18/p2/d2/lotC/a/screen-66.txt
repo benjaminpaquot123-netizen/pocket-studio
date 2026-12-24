@@ -1,0 +1,68 @@
+Écran 66 (1035x1243)
+icône − @ 271,48
+texte « 120 BPM » @ 341,48
+icône + @ 412,48
+texte « –.– » @ 484,48
+bouton ▶ @ 659,48
+texte « REC » @ 746,48
+bouton (carré dans un rond) « Alles stoppen » @ 911,48
+icône ← @ 45,48
+texte « Live-pads » @ 148,48
+icône − [désactivé] @ 878,135
+icône + [désactivé] @ 984,135
+texte « Pads » @ 815,135
+texte « 16 » @ 931,135
+texte « Tik: spelen · lang drukken: wijzigen » @ 397,135
+icône ◎ @ 137,293
+texte « Kick-loop » @ 137,299
+texte « 1 maat » @ 137,327
+icône (main) @ 391,293
+texte « Clap » @ 392,299
+texte « één keer » @ 391,327
+icône ♪ @ 645,293
+texte « Acid 303-loop » @ 645,299
+texte « 1 maat » @ 646,327
+icône ♪ @ 899,293
+texte « Bas-loop » @ 899,299
+texte « 2 maten » @ 899,327
+icône ♪ @ 137,519
+texte « Toeter » @ 138,525
+texte « één keer » @ 137,553
+icône ♪ @ 391,519
+texte « Laser » @ 391,525
+texte « één keer » @ 391,553
+icône ♪ @ 645,519
+texte « Sirene » @ 646,525
+texte « één keer » @ 645,553
+icône ♪ @ 899,519
+texte « Kreet ‘Go go go!’ » @ 899,525
+texte « één keer » @ 899,553
+icône ◎ @ 137,745
+texte « Kick » @ 137,751
+texte « één keer » @ 137,779
+icône ○ @ 391,745
+texte « Snare » @ 391,751
+texte « één keer » @ 391,779
+icône (points en rond) @ 645,745
+texte « Hi-hat » @ 646,751
+texte « één keer » @ 645,779
+icône (points en rond) @ 899,745
+texte « Open hi-hat » @ 899,751
+texte « één keer » @ 899,779
+icône ♪ @ 137,971
+texte « Opbouw » @ 137,977
+texte « één keer » @ 137,1005
+icône (étincelles) @ 391,971
+texte « Impact » @ 392,977
+texte « één keer » @ 391,1005
+icône ♪ @ 645,971
+texte « Drop » @ 645,977
+texte « één keer » @ 645,1005
+icône ♪ @ 899,971
+texte « ‘Go!’ » @ 899,977
+texte « één keer » @ 899,1005
+bouton (curseurs) « Live-effecten » ⌃ @ 517,1132
+texte « ●  REC » @ 807,1213
+texte « ✎  Noteren » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedbackmodus » @ 385,1213

@@ -1,0 +1,21 @@
+Écran 4 (1035x1243)
+texte « 帮我做一首 » @ 106,37
+icône ✕ @ 993,51
+texte « 第 1 步：选一个风格 » @ 110,76
+bouton « 更换 » @ 300,126
+texte « 这首歌将使用简单模式。 » @ 130,126
+texte « 选一个风格：我先准备好鼓，再准备歌曲的各个段落。之后什么都能改。 点卡片看介绍，点 ▶ 试听。 » @ 488,186
+texte « • BPM：歌曲的速度，即每分钟的拍数。 » @ 191,234
+bouton (lune) « 安静（Chill、Lo-fi） 6 种风格 » ⌄ [état « 已关闭 »] @ 517,308
+bouton (éclair) « Techno 10 种风格 » ⌄ [état « 已关闭 »] @ 517,404
+bouton (disque) « House 9 种风格 » ⌃ [état « 已打开 »] @ 517,500
+bouton « House 122 BPM 经典 house，诞生于芝加哥：欢快的钢琴、每拍一下的底鼓，以及打击之间的“嚓”。 参考： MK & Dom Dolla – Rhyme Dust (2023) » @ 517,618
+icône ▶ @ 57,599
+bouton « Deep house House · 120 BPM 柔和温暖的 house：柔和的电钢琴、圆润的贝斯、日落般的氛围。 参考： Ben Böhmer – Beyond Beliefs (2019) » @ 517,758
+icône ▶ @ 57,739
+bouton « Tech house House · 126 BPM 当今大型俱乐部的 house：干脆滚动的节奏、抓耳的贝斯，几乎没有和弦。 参考： John Summit & Hayla – Where You Are (2023) » @ 517,898
+icône ▶ @ 57,879
+bouton « Acid house House · 130 BPM 今天的酸性音乐，1987 年诞生于芝加哥：神奇的小机器 TB-303 让一条循环的贝斯线“尖叫”并张开，压在有力的 909 底鼓上。 参考： Charlotte de Witte – Doppler (2020) » @ 517,1051
+icône ▶ @ 57,1019
+bouton « UK Garage House · 132 BPM 90 年代末的英国“2-step”：跳拍的底鼓、摇摆的踩镲、爵士风风琴和人声片段。名字来自纽约的一家俱乐部。 参考： Jorja Smith – Little Things (2023) » [coupé] @ 517,1192
+icône ▶ @ 57,1186

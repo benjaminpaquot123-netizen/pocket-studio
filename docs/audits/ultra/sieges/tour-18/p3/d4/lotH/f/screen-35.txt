@@ -1,0 +1,21 @@
+Écran 35 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 7 sur 13 · Afro house » @ 184,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton « Créer tout de suite avec les choix conseillés » @ 294,257
+titre « CHARLEY OUVERT » @ 255,388
+bouton @ 507,388
+texte « Utiliser cette ligne » @ 294,456
+texte « Un « tsss » plus long : placé entre les temps, il fait respirer le rythme. » @ 294,535
+texte « En Afro house : un « tchi » discret entre chaque coup de grosse caisse : il donne de l'élan sans couvrir les percussions. » @ 294,675
+texte « • Temps : chaque « 1, 2, 3, 4 » d'une mesure, là où on tape du pied. » @ 294,805
+texte « 1 » @ 105,911
+texte « 2 » @ 231,911
+texte « 3 » @ 357,911
+texte « 4 » @ 483,911
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 294,975
+texte « Cette ligne restera vide : tu pourras l'ajouter plus tard en touchant les cases de la grille. » @ 294,1089
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

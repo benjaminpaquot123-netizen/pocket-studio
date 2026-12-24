@@ -1,0 +1,15 @@
+Écran 180 (540x1170)
+icône ✕ @ 480,60
+texte « Tuto de A à Z » @ 234,60
+bouton « 1 La vitesse et la couleur du morceau En cours · il reste l'étape 1 0/3 » @ 270,175
+bouton « 2 Le kick et le grondement 0/4 » @ 270,288
+bouton « 3 Le clap 0/2 » @ 270,369
+bouton « 4 Les charleys 0/3 » @ 270,450
+bouton « 5 La basse 0/4 » @ 270,531
+bouton « 6 Le stab (un accord court) 0/3 » @ 270,612
+bouton « 7 Le riff 0/3 » @ 270,693
+bouton « 8 Ta première partie : le Groove, ta boucle de base 0/2 » @ 270,792
+bouton « 9 Comprendre les parties 0/9 » [coupé] @ 270,868
+bouton « Continuer en Pro (tous les outils) » @ 270,930
+bouton ↺ «  Recommencer le tuto (nouveau morceau vide) » @ 270,1020
+texte « Quitter le tuto (tu pourras le reprendre) » @ 270,1110

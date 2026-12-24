@@ -1,0 +1,7 @@
+Écran 23 (1920x1200)
+texte « Si m » @ 588,669
+texte « Ré » @ 588,741
+texte « Mi m » @ 588,813
+texte « Fa♯ m » @ 588,885
+texte « Sol » @ 588,957
+texte « La » @ 588,1029

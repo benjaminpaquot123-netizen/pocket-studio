@@ -1,0 +1,11 @@
+Écran 8 (1200x540)
+texte « Mach mir einen Track » @ 255,35
+icône ✕ @ 1098,48
+texte « Schritt 1: Wähl einen Stil » @ 193,69
+bouton « Ändern » @ 499,120
+texte « Dieser Song wird im Modus Pro sein. » @ 251,120
+bouton (enceinte) « Bass Music 7 Stile » ⌃ [état « offen »] @ 600,209
+bouton ✓ « Drum & Bass Bass Music · 174 BPM Sehr schnelle, rollende Drums über einem riesigen, grollenden Bass: die Musik der Londoner Clubs, mit 174 BPM. Zur Orientierung: Chase & Status x Bou – Baddadan (2023) » @ 600,338
+icône ▶ @ 117,308
+bouton « Jump-up DnB Bass Music · 174 BPM Drum & Bass für volle Dancefloors: ein fetter, knurrender Bass wie im Dubstep, über schnellen Drums mit 174 BPM. Zur Orientierung: Chase & Status x Bou – Baddadan (2023) » [coupé] @ 600,482
+icône ▶ @ 117,470

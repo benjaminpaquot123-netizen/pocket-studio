@@ -1,0 +1,54 @@
+Écran 94 (900x1509)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 324,42
+bouton « Eenvoudig » @ 693,42
+icône ● @ 783,42
+bouton ▶ « dit deel » @ 855,42
+bouton « 140  Tempo » @ 83,114
+bouton « ? » @ 855,114
+bouton « Bas Wobblebas » @ 89,186
+bouton « Akkoorden Pad » @ 253,186
+bouton « Melodie FM-bel » ⋮ @ 423,186
+icône ♪ « Geluid » @ 580,186
+bouton + «  Spoor » @ 736,186
+icône « Deel: A » ▾ @ 71,264
+texte « In de maat 50% » [coupé] @ 530,303
+texte « 100% » [coupé] @ 679,303
+texte « Wissen » [désactivé] @ 99,351
+bouton « Melodie · maat 1/8 Nog 3 gestippelde noten om aan te tikken » @ 450,432
+texte « mt » @ 84,489
+bouton « 1 » @ 486,501
+bouton « 2 » [coupé] @ 853,501
+texte « C6 » [coupé] @ 84,545
+texte « B » @ 84,575
+texte « B♭ » @ 84,612
+texte « A » @ 84,649
+texte « A♭ » @ 84,686
+texte « G » @ 84,723
+texte « G♭ » @ 84,760
+texte « F » @ 84,797
+texte « E » @ 84,834
+texte « E♭ » @ 84,871
+texte « D » @ 84,908
+texte « D♭ » @ 84,945
+texte « C5 » @ 84,982
+texte « B » @ 84,1019
+texte « B♭ » [coupé] @ 84,1050
+dessin « Notenraster: 0 noten » [3 en pointillé, pointillé @ 148,834, pointillé @ 508,723, pointillé @ 778,797, coupé] @ 492,798
+icône (liste) « Hoofdstukken » @ 751,1110
+texte « De bel Hoofdstuk 7/15 · Stap 2/3 · 2/2 · Makkelijk » @ 358,1110
+icône ⌃ @ 843,1110
+icône « Nu jij: tik op de 3 gestippelde noten van maat 1. Maat 2 blijft leeg: dat is bewust. Lees » ⌃ @ 450,1209
+icône ↶ « Ongedaan » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « het nummer » @ 446,1293
+texte « 140 Tempo » @ 620,1293
+icône ⋮ « Meer » @ 781,1293
+onglet (lignes et note) « Mijn nummer » @ 85,1389
+onglet (quatre carrés) « Ritme » @ 268,1389
+onglet (touches de piano) « Klavier » [sélectionné] @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Delen » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noteren » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedbackmodus » @ 318,1479

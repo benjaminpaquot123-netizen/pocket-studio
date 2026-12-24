@@ -1,0 +1,55 @@
+Écran 3 (616x1371)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 189,42
+bouton « 专业 » @ 411,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+bouton « 140  BPM » @ 83,123
+icône « 预副歌 小节 51/120 » ▾ @ 252,123
+bouton (flèches en boucle) [état « 关 »] @ 490,123
+bouton « ? » @ 571,123
+image (courbe) @ 0,0
+bouton « ? » @ 114,218
+icône (étincelles) «  打击垫效果 » @ 481,218
+texte « 音量 » @ 64,218
+texte « 滑动推子调音量；点音轨名称查看它的效果和曲线。 » @ 308,287
+texte « 鼓 » @ 84,382
+bouton (haut-parleur et ondes) [coupé, allumé, état « 开 »] @ 57,440
+bouton (casque) [coupé, état « 关 »] @ 111,440
+texte « Acid 303 » @ 204,382
+bouton (haut-parleur et ondes) [coupé, allumé, état « 开 »] @ 177,440
+bouton (casque) [coupé, état « 关 »] @ 231,440
+texte « 808 » @ 324,382
+bouton (haut-parleur et ondes) [coupé, allumé, état « 开 »] @ 297,440
+bouton (casque) [coupé, état « 关 »] @ 351,440
+texte « 和弦 » @ 444,382
+bouton (haut-parleur et ondes) [coupé, allumé, état « 开 »] @ 417,440
+bouton (casque) [coupé, état « 关 »] @ 471,440
+texte « 旋律 » [coupé] @ 531,382
+bouton (haut-parleur et ondes) [coupé, allumé, état « 开 »] @ 531,440
+texte « 效果 第 13/16 章 · 第 1/2 步 · 专业 » @ 236,497
+icône (liste) « 章节 » @ 487,497
+icône ⌄ @ 559,497
+texte « 轮到你：在混音里，点“和弦”音轨的名字，然后在“混响和回声”里把“混响发送”调高。在“拍手”打击垫的通道上也这样做。 » @ 308,632
+bouton « 把 Trap 鼓组的声音放到打击垫上 » @ 261,758
+texte « 稍后 » @ 542,758
+texte « ▸ 为什么？ » @ 308,829
+bouton (doigt qui touche) «   我来做 » @ 308,898
+bouton ▶ «  听示例 » @ 161,982
+bouton (œil) «  示范给我看 » @ 454,982
+icône ← «  上一步 » @ 99,1063
+icône « 下一步  » → @ 517,1063
+icône (dossier ouvert) « 歌曲 » @ 48,1151
+icône ↶ « 撤销 » @ 152,1151
+icône ↷ « 重做 » [désactivé] @ 249,1151
+bouton ▶ « 歌曲 » @ 347,1151
+texte « 140 速度 » @ 451,1151
+icône (trois points reliés) « 分享 » @ 554,1151
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » @ 181,1251
+onglet (curseurs) « 混音 » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 387,1341
+texte « ✎  记一笔 » @ 483,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 175,1341

@@ -1,0 +1,56 @@
+Écran 107 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » [coupé] @ 51,186
+onglet « Voix Micro » @ 146,186
+onglet « Remix Séparer » @ 276,186
+bouton « Lead » ⋮ @ 417,186
+icône ♪ « Son » @ 544,186
+image ← @ 10,187
+image → @ 605,187
+texte « Partie : A » @ 67,249
+texte « Gamme » [coupé] @ 78,281
+bouton « Majeure » @ 108,341
+bouton « Mineure » [sélectionné] @ 249,341
+bouton « Dorienne » @ 396,341
+bouton « Penta mineure » @ 140,422
+bouton « Penta majeure » @ 346,422
+bouton « Blues » @ 506,422
+bouton « Phrygienne » @ 125,503
+bouton « Mineure harmonique » @ 349,503
+bouton « La 1 » @ 73,663
+bouton « Si 2 » @ 141,663
+bouton « Do 3 » @ 208,663
+bouton « Ré 4 » @ 275,663
+bouton « Mi 5 » @ 342,663
+bouton « Fa 6 » @ 409,663
+bouton « Sol 7 » @ 476,663
+bouton « La 8 » @ 543,663
+texte « Bend » @ 81,824
+curseur [état « 0,0 demi-ton », à 50 %, poignée @ 351,824] @ 351,824
+texte « Modul. » @ 81,896
+curseur [état « 0 % », à 0 %, poignée @ 135,896] @ 351,896
+bouton « Sustain » @ 106,968
+bouton « Arpège » @ 240,968
+bouton (boussole) « Guide  · Pose un rythme 9 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 120 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

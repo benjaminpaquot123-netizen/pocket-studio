@@ -1,0 +1,48 @@
+Écran 12 (1200x540)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 318,42
+bouton « Simples » @ 682,42
+bouton « A » ▾ @ 775,42
+icône ↶ [désactivé] @ 850,42
+icône ● @ 922,42
+bouton ▶ « esta parte » @ 996,42
+bouton ▶ « a música » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 120  Andamento » @ 106,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Minha música » @ 60,182
+onglet (quatre carrés) « Ritmo » @ 60,247
+onglet (touches de piano) « Teclado » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,377
+onglet (trois points reliés) « Compartilhar » @ 60,442
+bouton « Synth » ⋮ @ 204,183
+icône ♪ « Som » @ 339,183
+bouton + «  Faixa » @ 482,183
+texte « Loop » [coupé] @ 179,224
+texte « − » [désactivé, coupé] @ 255,232
+icône « 1 comp. » ▾ [coupé] @ 358,232
+texte « + » [coupé] @ 461,232
+texte «   Nota » [coupé] @ 541,224
+bouton « 1/16 » [coupé] @ 621,229
+bouton « 1/8 » [coupé, sélectionné] @ 715,229
+bouton « 1/4 » [coupé] @ 804,229
+bouton « 1/2 » [coupé] @ 894,229
+texte «   Grade » [coupé] @ 976,224
+bouton « 1/8 » [coupé] @ 1059,229
+bouton « 1/16 » [coupé, sélectionné] @ 1136,229
+bouton « Acordes » @ 223,293
+bouton « Baixo fantasma » @ 398,293
+texte « No ritmo 50% » @ 594,293
+texte « 100% » @ 735,293
+texte « Limpar » [désactivé] @ 886,293
+bouton « ? » @ 807,293
+texte « comp. » @ 183,350
+bouton « 1 » @ 687,362
+dessin « Lá3 » [coupé] @ 183,406
+dessin « Sol#3 » @ 183,432
+dessin « Sol3 » @ 183,462
+dessin « Fá#3 » [coupé] @ 183,478
+dessin « Grade de notas: 0 nota » [coupé] @ 687,437
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

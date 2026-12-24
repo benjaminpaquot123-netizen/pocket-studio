@@ -1,0 +1,67 @@
+Écran 41 (616x1371)
+icône (dossier ouvert) ✓ « Gabber » @ 150,42
+bouton « 专业 » @ 333,42
+bouton « F » ▾ @ 413,42
+bouton ● @ 488,42
+bouton ■ « 这个段落 » @ 565,42
+icône (flèches en boucle) « 渐强段 2 循环中 1/4 » @ 329,144
+bouton « 175  BPM » @ 114,144
+bouton (flèches en boucle) [état « 关 »] @ 490,144
+bouton « ? » @ 571,144
+onglet « Remix 分离 » [coupé] @ 85,266
+bouton « Stab 4 · Gabber » ⋮ @ 302,266
+icône ♪ « 音色 » @ 525,266
+image ← @ 10,266
+image → @ 605,266
+texte « 段落：F · 渐强段 2 » @ 181,361
+icône − @ 353,444
+icône + @ 538,444
+texte « 八度 4 » @ 445,444
+titre « 键盘 » @ 134,444
+bouton « ? » @ 196,444
+bouton « 和弦 » @ 106,528
+bouton « 和弦打击垫 » @ 302,528
+bouton « 2 个八度 » [sélectionné] @ 143,612
+bouton « 1 个八度 » @ 350,612
+bouton « 音阶 » @ 106,693
+texte « C » [désactivé, état « 不在歌曲的音阶内 »] @ 61,853
+bouton @ 80,809
+bouton @ 99,853
+dessin « D♯ 4 » [désactivé, état « 不在歌曲的音阶内 »] @ 118,809
+bouton @ 137,853
+dessin « F 4 » [désactivé, état « 不在歌曲的音阶内 »] @ 175,853
+bouton @ 194,809
+dessin « G 4 » [désactivé, état « 不在歌曲的音阶内 »] @ 213,853
+bouton @ 232,809
+bouton @ 251,853
+dessin « A♯ 4 » [désactivé, état « 不在歌曲的音阶内 »] @ 270,809
+bouton @ 289,853
+texte « C » [désactivé, état « 不在歌曲的音阶内 »] @ 327,853
+bouton @ 346,809
+bouton @ 365,853
+dessin « D♯ 5 » [désactivé, état « 不在歌曲的音阶内 »] @ 384,809
+bouton @ 403,853
+dessin « F 5 » [désactivé, état « 不在歌曲的音阶内 »] @ 441,853
+bouton @ 460,809
+dessin « G 5 » [désactivé, état « 不在歌曲的音阶内 »] @ 479,853
+bouton @ 498,809
+bouton @ 517,853
+dessin « A♯ 5 » [désactivé, état « 不在歌曲的音阶内 »] @ 536,809
+bouton @ 555,853
+texte « 弯音 » [coupé] @ 81,1028
+curseur [état « 0.0 个半音 », à 50 %, poignée @ 351,1035] @ 351,1035
+texte « 175 速度 » @ 451,1134
+icône ↶ « 撤销 » [désactivé] @ 152,1134
+icône ↷ « 重做 » [désactivé] @ 249,1134
+bouton ■ « 歌曲 » @ 347,1135
+icône (trois points reliés) « 分享 » @ 554,1134
+icône (dossier ouvert) « 歌曲 » @ 48,1134
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » [sélectionné] @ 181,1251
+onglet (curseurs) « 混音 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 331,1341
+texte « ✎  记一笔 » @ 459,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 144,1341

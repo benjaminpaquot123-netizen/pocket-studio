@@ -1,0 +1,4 @@
+Écran 35 (616x1371)
+texte « Copiar la nota » @ 473,867
+texte « Duplicar » @ 473,939
+texte « Borrar la nota » @ 473,1011

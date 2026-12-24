@@ -1,0 +1,21 @@
+Écran 24 (588x1278)
+dessin @ 294,36
+texte « Partie 3 · B · Couplet » @ 208,139
+texte « Fermer » @ 478,163
+texte « 8 mes. » @ 86,229
+texte « Revient à plusieurs endroits du morceau (2). Modifier : » @ 294,324
+bouton (étincelles) « Celle-ci seulement » @ 156,461
+bouton (crayon) « Toutes les 2 » @ 432,463
+bouton (barres de son) « Fill à la fin » @ 156,588
+bouton ❚❚ « Break après · 4 mes. » @ 432,603
+bouton ❚❚ « Break après · 8 mes. » @ 156,732
+bouton (courbe qui monte) « Montée avant · 4 mes. » @ 432,728
+bouton (courbe qui monte) « Montée avant · 8 mes. » @ 156,857
+bouton (haut-parleur et ondes) « Fondu d'entrée » @ 432,872
+bouton (haut-parleur et une onde) « Fondu de sortie » @ 156,1023
+bouton (drapeau) « Ajouter une fin » @ 432,1023
+texte « Énergie : 3 » @ 124,1134
+bouton « 1 · nappes » @ 143,1213
+bouton « 2 · + basse » @ 399,1213
+bouton « 3 · + batterie » [coupé, sélectionné] @ 169,1268
+bouton « 4 · à fond » [coupé] @ 438,1268

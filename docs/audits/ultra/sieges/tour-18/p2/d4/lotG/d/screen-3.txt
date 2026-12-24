@@ -1,0 +1,9 @@
+Écran 3 (540x1170)
+bouton (casque) « Ascolta una demo Un brano già pronto, per scoprire cosa si può fare. » @ 270,224
+bouton + « Parti da zero Ancora nessuna nota: una batteria e un synth aspettano le tue. » @ 270,626
+bouton (tête qui parle) « Estrai la voce da una canzone Scegli un brano dal dispositivo: l'app lo divide in batteria, basso, voce e il resto. » [coupé] @ 270,918
+bouton « ↓ 4 altri » @ 414,1056
+texte « ●  REC » @ 242,1140
+texte « ✎  Annota » @ 377,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 99,1140

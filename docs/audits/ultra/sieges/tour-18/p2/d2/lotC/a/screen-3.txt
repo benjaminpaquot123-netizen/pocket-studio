@@ -1,0 +1,6 @@
+Écran 3 (1035x1243)
+icône ← @ 54,48
+texte « Eenvoudig of Pro? » @ 553,48
+texte « Hoe wil je dit nummer zien? Je kunt het altijd veranderen met het label bovenaan. » @ 485,120
+bouton « Eenvoudig Om te beginnen: 5 tabbladen, grote knoppen en gewone woorden. » @ 517,919
+bouton « Pro Om verder te gaan: alle gereedschappen, structuur, klanken, mix en live. » @ 517,1117

@@ -1,0 +1,13 @@
+Écran 1 (540x1170)
+texte « BenStudio » @ 156,72
+texte « Mau bikin apa? » @ 179,132
+bouton ✓ « Lanjut Pro Beat pertamaku Loop 1 birama Tersimpan baru saja » → @ 270,294
+bouton (étincelles) « Lagu baru Satu gaya dengan satu sentuhan, atau “Buatkan aku lagu”. » → @ 270,514
+bouton (dossier ouvert) « Proyekku Buka lagu lain, salin, atau ganti namanya. » → @ 270,694
+bouton (quatre vagues) « Remix Pemisahan trek: drum, bass, vokal, dan sisanya. » → @ 270,859
+bouton (quatre vagues) → « Pad Live BARU Pad siap dimainkan, suaramu, efek live. Langsung berbunyi. » [coupé] @ 270,984
+bouton « ↓ 5 lagi » @ 451,1056
+texte « ●  REC » @ 312,1140
+texte « ✎  Catat » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode masukan » @ 138,1140

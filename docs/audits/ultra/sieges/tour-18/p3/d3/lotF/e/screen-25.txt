@@ -1,0 +1,32 @@
+Écran 25 (540x1170)
+icône (dossier ouvert) ✓ « Techno » @ 162,42
+texte « प्रो » @ 351,42
+icône ● @ 423,42
+bouton ▶ « यह पार्ट » @ 495,42
+texte « इंट्रो 3 बार 15/180 » @ 175,126
+bouton « 132 BPM » @ 46,126
+bouton (flèches en boucle) [état « ऑफ़ »] @ 414,126
+bouton « ? » @ 495,126
+bouton (? dans un rond) › « मदद त्वरित टूर, गाइड, शब्दकोश » [coupé] @ 270,179
+bouton (drapeau) « मेरा पहला गाना, गाइड के साथ इसके पहले कार्ड, स्टाइल से शेयर तक » › @ 270,250
+bouton (livre ouvert) « म्यूज़िक के शब्द, सुनने के लिए हर शब्द एक साउंड उदाहरण के साथ » › @ 270,360
+bouton (roue dentée) « सेटिंग्स भाषा, थीम, साइज़, साउंड, सिंपल मोड » › @ 270,488
+bouton (interrupteur) « सिंपल मोड पर जाओ पाँच टैब: मेरा गाना, रिदम, कीबोर्ड, मिक्स, शेयर करो » › @ 270,634
+bouton (touches de piano) « MIDI कीबोर्ड कीबोर्ड लगाओ, नॉब सिखाओ » › @ 270,762
+bouton (chronomètre) › « देरी टाइम पर टेक के लिए माइक की देरी नापो » [coupé] @ 270,834
+bouton (boussole) « गाइड  · लंबाई और 8 बार की ग्रिड 26 % » ⌃ [état « समेटा हुआ »] @ 270,882
+icône (dossier ouvert) « गाने » @ 48,954
+icône ↶ « पूर्ववत करो » @ 139,954
+icône ↷ « फिर से करो » [désactivé] @ 224,954
+bouton ■ « गाना » @ 309,954
+texte « 132 टेम्पो » @ 400,954
+icône (trois points reliés) « शेयर करो » @ 491,954
+onglet (ligne brisée et points) « स्ट्रक्चर » @ 49,1050
+onglet (touches de piano) « साउंड्स » @ 160,1050
+onglet (curseurs) « मिक्स » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « और » [sélectionné] @ 491,1050
+texte « ●  REC » @ 310,1140
+texte « ✎  नोट करो » @ 407,1140
+texte « ⋯ » @ 492,1140
+texte « प्रतिक्रिया मोड » @ 137,1140

@@ -1,0 +1,54 @@
+Écran 11 (1035x1243)
+icône (dossier ouvert) ✓ « Liquid DnB » @ 330,42
+bouton « Pro » @ 689,42
+icône ↶ [désactivé] @ 764,42
+icône ↷ [désactivé] @ 836,42
+icône ● @ 908,42
+bouton ▶ « this part » @ 985,42
+bouton « 174  BPM » @ 83,123
+icône « Build-up 2 bar 37/216 » ▾ @ 266,123
+bouton (flèches en boucle) « Loop » [état « off »] @ 878,123
+bouton « ? » @ 990,123
+onglet « Timeline » [sélectionné] @ 94,201
+onglet « Parts » @ 234,201
+bouton » [sélectionné] @ 337,201
+bouton (flèches en boucle) @ 409,201
+icône (courbe) @ 484,201
+icône ⇳ [sélectionné] @ 562,201
+icône (loupe +) @ 711,201
+icône (loupe −) @ 783,201
+icône (flèches vers les coins) @ 855,201
+icône (? dans un rond) @ 927,201
+icône (quatre coins) @ 999,201
+texte « Parts » @ 51,263
+texte « Bars » @ 46,303
+dessin @ 658,280
+texte « Drums » @ 71,365
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 56,422
+bouton (casque) [état « off »] @ 125,422
+texte « Bass » @ 59,509
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 56,566
+bouton (casque) [état « off »] @ 125,566
+texte « Piano » @ 64,653
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 56,710
+bouton (casque) [état « off »] @ 125,710
+texte « Lead » @ 60,797
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 56,854
+bouton (casque) [état « off »] @ 125,854
+dessin « Timeline: 44 passages · 11 different parts, 9 tracks » [coupé] @ 658,619
+bouton (boussole) « Guide  · The kick: sound, pattern, where it plays 28 % » ⌃ [état « folded »] @ 517,953
+bouton ■ « the song » @ 556,1026
+icône ↶ « Undo » [désactivé] @ 218,1026
+icône ↷ « Redo » [désactivé] @ 383,1026
+texte « 174 Tempo » @ 736,1026
+icône (trois points reliés) « Share » @ 907,1026
+icône (dossier ouvert) « Songs » @ 48,1026
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 99,1123
+onglet (touches de piano) « Sounds » @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « More » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

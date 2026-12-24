@@ -1,0 +1,60 @@
+Écran 59 (588x1278)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 165,42
+bouton « Simples » @ 376,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 100  Andamento » @ 106,114
+bouton « ? » @ 543,114
+bouton « Synth » @ 63,186
+bouton « Baixo redondo » ⋮ @ 205,186
+icône ♪ « Som » @ 349,186
+bouton + «  Faixa » @ 492,186
+icône « Parte: A » ▾ @ 76,264
+bouton « ✏ Desenhar » [sélectionné] @ 129,336
+bouton « ⬚ Selecionar » @ 316,336
+bouton « Ver tudo » @ 480,336
+texte « − » [désactivé] @ 141,417
+icône « 1 comp. » ▾ @ 244,417
+texte « + » @ 347,417
+bouton « 1/16 » @ 504,417
+texte « Loop » @ 65,417
+texte «   Nota » @ 427,417
+texte « 1 nota » @ 69,498
+texte « Tudo » @ 143,498
+texte « Nenhuma » @ 259,498
+texte « ▲ ½ tom » @ 393,498
+texte « ▼ ½ tom » [coupé] @ 503,498
+texte « Duplicar » @ 104,573
+texte « Copiar » @ 221,573
+texte « Colar comp. 1 » [désactivé] @ 365,573
+texte « Colocar no ritmo » [coupé] @ 501,573
+texte « comp. » @ 69,630
+bouton « 1 » @ 321,642
+dessin « Lá2 » @ 69,690
+dessin « Sol#2 » @ 69,720
+dessin « Sol2 » @ 69,750
+dessin « Fá#2 » @ 69,780
+dessin « Fá2 » @ 69,810
+dessin « Mi2 » @ 69,840
+dessin « Ré#2 » @ 69,870
+dessin « Ré2 » @ 69,900
+dessin « Dó#2 » @ 69,930
+texte « Dó2 » @ 69,960
+dessin « Si1 » @ 69,990
+dessin « Lá#1 » [coupé] @ 69,1015
+dessin « Grade de notas: 4 notas » [coupé] @ 321,850
+icône ↶ « Desfazer » @ 54,1062
+image ↷ @ 145,1052
+bouton ▶ « a música » @ 235,1062
+texte « 100 Andamento » @ 336,1062
+icône ⋮ « Mais » @ 436,1062
+icône (boussole) « Guia 26 % » [état « recolhido »] @ 530,1062
+onglet (lignes et note) « Minha música » @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartilhar » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

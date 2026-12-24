@@ -1,0 +1,539 @@
+#0 SIEGE lang=fr device=phone font=130 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=325.7 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 35b4c6361f | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 514
+#1 DOIGT welcome_guided « Fais-moi un morceau »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 84a39e1e16 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 767
+#2 DOIGT mode_card_simple « Simple »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE 38572b0663 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 939
+#3 DOIGT wizard_family_House « House »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE 540ac1f6ae | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « La house classique, née à Chicago : un piano joyeux, un kick sur chaque temps et un « tchi » entre les coups. » ellipsized (« … »)
+#4 LAYOUT CUT « Pour l'idée : MK & Dom Dolla – Rhyme Dust (2023) » ellipsized (« … »)
+#4 LAYOUT CUT « La house douce et chaude : piano électrique feutré, basse ronde, ambiance coucher de soleil. » ellipsized (« … »)
+#4 LAYOUT CUT « Pour l'idée : Ben Böhmer – Beyond Beliefs (2019) » ellipsized (« … »)
+#4 LAYOUT CUT « La house des gros clubs d'aujourd'hui : un rythme sec qui roule, une basse accrocheuse, presque pas d'accords. » ellipsized (« … »)
+#4 LAYOUT CUT « Pour l'idée : John Summit & Hayla – Where You Are (2023) » ellipsized (« … »)
+#4 > glisse 294 1100 294 400
+#4 DOIGT wizard_style_deep_house « Deep house »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE 35943cf071 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CUT « L'acid d'aujourd'hui, née à Chicago en 1987 : la petite machine magique, la TB-303, fait « couiner » une ligne de basse qui tourne et s'ouvre, sur un kick de 909 qui frappe. » ellipsized (« … »)
+#5 LAYOUT CUT « Pour l'idée : Charlotte de Witte – Doppler (2020) » ellipsized (« … »)
+#5 LAYOUT CUT « Le « 2-step » anglais de la fin des années 90 : une grosse caisse qui saute des temps, des charleys qui balancent, un orgue jazzy et des bouts de voix. Son nom vient d'un club de New York. » ellipsized (« … »)
+#5 LAYOUT CUT « Pour l'idée : Jorja Smith – Little Things (2023) » ellipsized (« … »)
+#5 LAYOUT CUT « La house d'Afrique du Sud portée par les percussions : congas, shaker, marimba et nappes chaudes. » ellipsized (« … »)
+#5 LAYOUT CUT « Pour l'idée : Adam Port & Stryv feat. Malachiii – Move (2024) » ellipsized (« … »)
+#5 > touche 300 1132
+#5 DOIGT wizard_style_afro_house « Afro house »
+#6 ROUTE dialogue:wizard | MODE simple | EMPREINTE 6932e1c129 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > glisse 294 1000 294 600
+#6 DOIGT wizard_style_uk_garage « UK Garage »
+#7 ROUTE dialogue:wizard | MODE simple | EMPREINTE 646e148526 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 322 958
+#7 DOIGT wizard_style_choose_afro_house « Choisir ce style et continuer »
+#8 ROUTE dialogue:wizard | MODE simple | EMPREINTE 6aec70878f | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CONTRAST « Complet » 4.24:1 (needs 4.5:1, 16 sp)
+#8 > glisse 294 1000 294 500
+#8 DOIGT rien (texte « Pour que ça sonne vraiment Afro house :  »)
+#9 ROUTE dialogue:wizard | MODE simple | EMPREINTE 76c6d6a5b9 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CONTRAST « Sombre / épique » 4.24:1 (needs 4.5:1, 16 sp)
+#9 > touche 340 1130
+#9 DOIGT wizard_mood_happy « Joyeux / énergique »
+#10 ROUTE dialogue:wizard | MODE simple | EMPREINTE 3b95223a73 | project=projet-1 no tuto
+#10 SON Son : l'assistant fait écouter les accords de l'ambiance « Joyeux / énergique » sur le rythme du style.
+#10 LAYOUT CONTRAST « Joyeux / énergique » 4.24:1 (needs 4.5:1, 16 sp)
+#10 > touche 436 1224
+#10 DOIGT wizard_next « Suivant »
+#11 ROUTE dialogue:wizard | MODE simple | EMPREINTE a23c4edd92 | project=projet-1 no tuto
+#11 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#11 > glisse 294 1000 294 400
+#11 DOIGT rien (texte « Aperçu : tu pourras changer ces cases pl »)
+#12 ROUTE dialogue:wizard | MODE simple | EMPREINTE 8dfcf4d160 | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 294 871
+#12 DOIGT wizard_sound_1 « Kick 2 »
+#13 ROUTE dialogue:wizard | MODE simple | EMPREINTE 39d7069924 | project=projet-1 no tuto
+#13 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#13 > touche 382 583
+#13 DOIGT wizard_line_listen «   Avec le rythme »
+#14 ROUTE dialogue:wizard | MODE simple | EMPREINTE ae945de257 | project=projet-1 no tuto
+#14 SON Son : un son de la bibliothèque joue (écoute).
+#14 > touche 78 667
+#14 DOIGT wizard_back
+#14 DIALOGUE 0.4 s
+#15 ROUTE dialogue:wizard | MODE simple | EMPREINTE 312ff7605d | project=projet-1 no tuto
+#15 SON Son : un son de la bibliothèque joue (écoute).
+#15 > glisse 294 1100 294 700
+#15 DOIGT rien
+#15 DIALOGUE 0.2 s
+#16 ROUTE dialogue:wizard | MODE simple | EMPREINTE b9561cf3cf | project=projet-1 no tuto
+#16 SON Son : un son de la bibliothèque joue (écoute).
+#16 > touche 294 1113
+#16 DOIGT wizard_style_packs_download « Télécharger les sons du style »
+#16 DIALOGUE 0.2 s
+#17 ROUTE dialogue:wizard | MODE simple | EMPREINTE 0a6b8f57fc | project=projet-1 no tuto
+#17 SON Son : un son de la bibliothèque joue (écoute).
+#17 > attends 15
+#17 DIALOGUE 0.6 s
+#18 ROUTE dialogue:wizard | MODE simple | EMPREINTE 433de78332 | project=projet-1 no tuto
+#18 SON Son : un son de la bibliothèque joue (écoute).
+#18 > touche 294 648
+#18 DOIGT wizard_folder_Pour ce style « Pour ce style »
+#18 DIALOGUE 0.3 s
+#19 ROUTE dialogue:wizard | MODE simple | EMPREINTE 217dd29757 | project=projet-1 no tuto
+#19 SON Son : un son de la bibliothèque joue (écoute).
+#19 > touche 294 720
+#19 DOIGT wizard_sound_2 « Kick 4 »
+#19 DIALOGUE 0.3 s
+#20 ROUTE dialogue:wizard | MODE simple | EMPREINTE f2120f5e69 | project=projet-1 no tuto
+#20 SON Son : un son de la bibliothèque joue (écoute).
+#20 LAYOUT CONTRAST « Afro house » 4.23:1 (needs 4.5:1, 12 sp)
+#20 > touche 436 1224
+#20 DOIGT wizard_next « Suivant »
+#20 DIALOGUE 0.3 s
+#21 ROUTE dialogue:wizard | MODE simple | EMPREINTE edf597b5a6 | project=projet-1 no tuto
+#21 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#21 LAYOUT CONTRAST « Sons intégrés » 1.88:1 (needs 3.0:1, 16 sp)
+#21 > glisse 294 1000 294 400
+#21 DOIGT rien (texte « Joue dans toutes les parties »)
+#21 DIALOGUE 0.2 s
+#22 ROUTE dialogue:wizard | MODE simple | EMPREINTE 01e8c4df35 | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 78 604
+#22 DOIGT wizard_back
+#22 DIALOGUE 0.2 s
+#23 ROUTE dialogue:wizard | MODE simple | EMPREINTE 2ad7a2b98f | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 294 891
+#23 DOIGT wizard_folder_Pour ce style « Pour ce style »
+#23 DIALOGUE 0.2 s
+#24 ROUTE dialogue:wizard | MODE simple | EMPREINTE 94e52a30bf | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 294 808
+#24 DOIGT wizard_sound_1 « Percu 3 »
+#24 DIALOGUE 0.3 s
+#25 ROUTE dialogue:wizard | MODE simple | EMPREINTE d82bad839d | project=projet-1 no tuto
+#25 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#25 LAYOUT CONTRAST « Afro house » 4.18:1 (needs 4.5:1, 12 sp)
+#25 > touche 436 1224
+#25 DOIGT wizard_next « Suivant »
+#25 DIALOGUE 0.2 s
+#26 ROUTE dialogue:wizard | MODE simple | EMPREINTE 0f5fa1b765 | project=projet-1 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 507 388
+#26 DOIGT wizard_enabled « Utiliser cette ligne »
+#26 DIALOGUE 0.2 s
+#27 ROUTE dialogue:wizard | MODE simple | EMPREINTE 32d71c013a | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 507 388
+#27 DOIGT wizard_enabled « Utiliser cette ligne »
+#27 DIALOGUE 0.2 s
+#28 ROUTE dialogue:wizard | MODE simple | EMPREINTE 0f5fa1b765 | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 436 1224
+#28 DOIGT wizard_next « Suivant »
+#28 DIALOGUE 0.3 s
+#29 ROUTE dialogue:wizard | MODE simple | EMPREINTE f20c2cc2b3 | project=projet-1 no tuto
+#29 SON Son : rien ne joue.
+#29 > glisse 294 1000 294 500
+#29 DOIGT rien
+#29 DIALOGUE 0.2 s
+#30 ROUTE dialogue:wizard | MODE simple | EMPREINTE c9b7db5611 | project=projet-1 no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « Afro house » 4.14:1 (needs 4.5:1, 12 sp)
+#30 > touche 294 954
+#30 DOIGT wizard_sound_2 « Clap 7 »
+#30 DIALOGUE 0.2 s
+#31 ROUTE dialogue:wizard | MODE simple | EMPREINTE f30647b36b | project=projet-1 no tuto
+#31 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#31 > touche 382 558
+#31 DOIGT wizard_line_listen «   Avec le rythme »
+#31 DIALOGUE 0.2 s
+#32 ROUTE dialogue:wizard | MODE simple | EMPREINTE 64e274cfd9 | project=projet-1 no tuto
+#32 SON Son : rien ne joue.
+#32 > attends 3
+#32 DIALOGUE 0.2 s
+#33 ROUTE dialogue:wizard | MODE simple | EMPREINTE 2d8d7b3afc | project=projet-1 no tuto
+#33 SON Son : un son de la bibliothèque joue (écoute).
+#33 > touche 436 1224
+#33 DOIGT wizard_next « Suivant »
+#33 DIALOGUE 0.3 s
+#34 ROUTE dialogue:wizard | MODE simple | EMPREINTE a59dde8b6d | project=projet-1 no tuto
+#34 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#34 > touche 507 388
+#34 DOIGT wizard_enabled « Utiliser cette ligne »
+#34 DIALOGUE 0.3 s
+#35 ROUTE dialogue:wizard | MODE simple | EMPREINTE 6f01c62da9 | project=projet-1 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 436 1224
+#35 DOIGT wizard_next « Suivant »
+#35 DIALOGUE 0.2 s
+#36 ROUTE dialogue:wizard | MODE simple | EMPREINTE da78fa78c4 | project=projet-1 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 151 1224
+#36 DOIGT wizard_back « Retour »
+#36 DIALOGUE 0.2 s
+#37 ROUTE dialogue:wizard | MODE simple | EMPREINTE 6f01c62da9 | project=projet-1 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 436 1224
+#37 DOIGT wizard_next « Suivant »
+#37 DIALOGUE 0.2 s
+#38 ROUTE dialogue:wizard | MODE simple | EMPREINTE da78fa78c4 | project=projet-1 no tuto
+#38 SON Son : rien ne joue.
+#38 > glisse 294 1000 294 400
+#38 DOIGT rien (texte « Joue dans toutes les parties »)
+#38 DIALOGUE 0.2 s
+#39 ROUTE dialogue:wizard | MODE simple | EMPREINTE de40131e5e | project=projet-1 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 294 1049
+#39 DOIGT wizard_sound_3 « Cowbell »
+#39 DIALOGUE 0.2 s
+#40 ROUTE dialogue:wizard | MODE simple | EMPREINTE 73263b578d | project=projet-1 no tuto
+#40 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#40 > touche 436 1224
+#40 DOIGT wizard_next « Suivant »
+#40 DIALOGUE 0.2 s
+#41 ROUTE dialogue:wizard | MODE simple | EMPREINTE 056f9b7fca | project=projet-1 no tuto
+#41 SON Son : rien ne joue.
+#41 > glisse 294 1000 294 400
+#41 DOIGT rien
+#41 DIALOGUE 0.2 s
+#42 ROUTE dialogue:wizard | MODE simple | EMPREINTE bf821ba271 | project=projet-1 no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 294 851
+#42 DOIGT wizard_sound_1 « Tom médium »
+#42 DIALOGUE 0.2 s
+#43 ROUTE dialogue:wizard | MODE simple | EMPREINTE bb0147cdc8 | project=projet-1 no tuto
+#43 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#43 > touche 436 1224
+#43 DOIGT wizard_next « Suivant »
+#43 DIALOGUE 0.3 s
+#44 ROUTE dialogue:wizard | MODE simple | EMPREINTE 60cd899ecf | project=projet-1 no tuto
+#44 SON Son : rien ne joue.
+#44 > glisse 294 1000 294 300
+#44 DOIGT rien (texte « • Accord : plusieurs notes jouées ensemb »)
+#44 DIALOGUE 0.2 s
+#45 ROUTE dialogue:wizard | MODE simple | EMPREINTE c9d1b8d82e | project=projet-1 no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT CONTRAST « Sample d'un pack » 4.45:1 (needs 4.5:1, 12 sp)
+#45 > touche 294 795
+#45 DOIGT wizard_part_sound_1 « Basse ronde »
+#45 DIALOGUE 0.6 s
+#46 ROUTE dialogue:wizard | MODE simple | EMPREINTE fe75e2ddcd | project=projet-1 no tuto
+#46 SON Son : un son de la bibliothèque joue (écoute).
+#46 LAYOUT CONTRAST « En écoute… » 4.34:1 (needs 4.5:1, 12 sp)
+#46 > glisse 294 1100 294 200
+#46 DOIGT wizard_part_sound_4 « Reese moderne »
+#46 DIALOGUE 0.2 s
+#47 ROUTE dialogue:wizard | MODE simple | EMPREINTE 09eb9bfdcd | project=projet-1 no tuto
+#47 SON Son : un son de la bibliothèque joue (écoute).
+#47 > glisse 294 1150 294 190
+#47 DOIGT rien
+#47 DIALOGUE 0.2 s
+#48 ROUTE dialogue:wizard | MODE simple | EMPREINTE 1c77679320 | project=projet-1 no tuto
+#48 SON Son : un son de la bibliothèque joue (écoute).
+#48 > glisse 294 1150 294 250
+#48 DOIGT rien (texte « Touche un son pour l'entendre avec la ba »)
+#48 DIALOGUE 0.2 s
+#49 ROUTE dialogue:wizard | MODE simple | EMPREINTE 254c2b2741 | project=projet-1 no tuto
+#49 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#49 > touche 165 651
+#49 DOIGT wizard_bass_grid_2 « 3-2-2-3 »
+#49 DIALOGUE 0.5 s
+#50 ROUTE dialogue:wizard | MODE simple | EMPREINTE 936b284ad4 | project=projet-1 no tuto
+#50 SON Son : un son de la bibliothèque joue (écoute).
+#50 > touche 546 54
+#50 DOIGT wizard_close
+#50 DIALOGUE 0.3 s
+#51 ROUTE dialogue:wizard_close_stay | MODE simple | EMPREINTE b16664b507 | project=projet-1 no tuto
+#51 SON Son : un son de la bibliothèque joue (écoute).
+#51 > touche 267 783
+#51 DOIGT wizard_close_stay « Continuer »
+#51 DIALOGUE 0.2 s
+#52 ROUTE dialogue:wizard | MODE simple | EMPREINTE 936b284ad4 | project=projet-1 no tuto
+#52 SON Son : un son de la bibliothèque joue (écoute).
+#52 > touche 436 1224
+#52 DOIGT wizard_next « Suivant »
+#52 DIALOGUE 0.2 s
+#53 ROUTE dialogue:wizard | MODE simple | EMPREINTE 4878087dea | project=projet-1 no tuto
+#53 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#53 > touche 507 858
+#53 DOIGT wizard_part_enabled « Créer cette piste »
+#53 DIALOGUE 0.3 s
+#54 ROUTE dialogue:wizard | MODE simple | EMPREINTE 58bccd6572 | project=projet-1 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 507 858
+#54 DOIGT wizard_part_enabled « Créer cette piste »
+#54 DIALOGUE 0.2 s
+#55 ROUTE dialogue:wizard | MODE simple | EMPREINTE af6f9a52e8 | project=projet-1 no tuto
+#55 SON Son : rien ne joue.
+#55 > glisse 294 1000 294 400
+#55 DOIGT rien
+#55 DIALOGUE 0.2 s
+#56 ROUTE dialogue:wizard | MODE simple | EMPREINTE ee7ddfaea8 | project=projet-1 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 294 794
+#56 DOIGT wizard_part_sound_2 « Nappe chaude »
+#56 DIALOGUE 0.2 s
+#57 ROUTE dialogue:wizard | MODE simple | EMPREINTE 7f8ceb15d8 | project=projet-1 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 436 1224
+#57 DOIGT wizard_next « Suivant »
+#57 DIALOGUE 0.2 s
+#58 ROUTE dialogue:wizard | MODE simple | EMPREINTE cd025668e6 | project=projet-1 no tuto
+#58 SON Son : rien ne joue.
+#58 LAYOUT CONTRAST « Conseillé » 3.07:1 (needs 4.5:1, 12 sp)
+#58 > touche 436 1224
+#58 DOIGT wizard_next « Suivant »
+#58 DIALOGUE 0.2 s
+#59 ROUTE dialogue:wizard | MODE simple | EMPREINTE 0063013d8b | project=projet-1 no tuto
+#59 SON Son : rien ne joue.
+#59 > glisse 294 1000 294 300
+#59 DOIGT rien (texte « Clap, Charley fermé, Percussion, Toms, P »)
+#59 DIALOGUE 0.2 s
+#60 ROUTE dialogue:wizard | MODE simple | EMPREINTE 6090b87d9e | project=projet-1 no tuto
+#60 SON Son : rien ne joue.
+#60 > glisse 294 1100 294 200
+#60 DOIGT rien (texte « 3 »)
+#60 DIALOGUE 0.2 s
+#61 ROUTE dialogue:wizard | MODE simple | EMPREINTE 4951d02b97 | project=projet-1 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 436 1207
+#61 DOIGT wizard_create « Créer le morceau »
+#61 DIALOGUE 1.4 s
+#62 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 60dfb46ba1 | project=p-6e8da338 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 291 1061
+#62 DOIGT thumb_play « Jouer le morceau »
+#63 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ec03e6bd90 | project=p-6e8da338 no tuto
+#63 SON Son : le morceau joue (partie « E »).
+#63 LAYOUT CONTRAST « POUR COMMENCER » 4.37:1 (needs 4.5:1, 12 sp)
+#63 > touche 294 897
+#63 DOIGT guide_open_melody « Ouvrir l'écran : Le son de la mélodie »
+#64 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 367c573d00 | project=p-6e8da338 no tuto
+#64 SON Son : le morceau joue (partie « E »).
+#64 LAYOUT OVERLAP « Son de : Lead » over the touchable « Fermer le panneau » (158 x 32 dp)
+#64 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (65 x 27 dp)
+#64 LAYOUT OVERLAP « Touche un son : il remplace celui de cette piste dans tout le morceau. » over the touchable « Fermer le panneau » (333 x 48 dp)
+#64 LAYOUT OVERLAP « Son court » over the touchable « Fermer le panneau » (95 x 31 dp)
+#64 LAYOUT OVERLAP « Piano » over the touchable « Fermer le panneau » (50 x 23 dp)
+#64 LAYOUT OVERLAP « Sons numériques des années 80 » over the touchable « Fermer le panneau » (226 x 43 dp)
+#64 LAYOUT OVERLAP « Rhodes » over the touchable « Fermer le panneau » (67 x 23 dp)
+#64 LAYOUT OVERLAP « Vibraphone » over the touchable « Fermer le panneau » (104 x 23 dp)
+#64 LAYOUT OVERLAP « Cloche » over the touchable « Fermer le panneau » (63 x 23 dp)
+#64 LAYOUT OVERLAP « Marimba » over the touchable « Fermer le panneau » (79 x 23 dp)
+#64 LAYOUT OVERLAP « Marimba, cloches, bois » over the touchable « Fermer le panneau » (180 x 21 dp)
+#64 LAYOUT OVERLAP « Au hasard » over the touchable « Fermer le panneau » (92 x 27 dp)
+#64 LAYOUT OVERLAP « Garder ce son » over the touchable « Fermer le panneau » (90 x 55 dp)
+#64 LAYOUT OVERLAP « « Garder ce son » le range dans tes favoris, pour tous tes projets. » over the touchable « Fermer le panneau » (348 x 48 dp)
+#64 > touche 280 661
+#64 DOIGT plaits_sounds_12 « Vibraphone »
+#65 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE fc68fbafef | project=p-6e8da338 no tuto
+#65 SON Son : le morceau joue (partie « E »).
+#65 LAYOUT OVERLAP « Afro house » over « Nouveau son : Vibraphone FM » (105 x 25 dp)
+#65 LAYOUT OVERLAP « cette partie » over « Annuler » (33 x 6 dp)
+#65 LAYOUT OVERLAP « Afro house » over the touchable « Fermer » (107 x 25 dp)
+#65 LAYOUT OVERLAP « Simple » over the touchable « Fermer » (52 x 26 dp)
+#65 LAYOUT OVERLAP « cette partie » over the touchable « Fermer » (50 x 13 dp)
+#65 LAYOUT OVERLAP « Intro 2 » over the touchable « Fermer » (59 x 3 dp)
+#65 LAYOUT OVERLAP « Annuler » over the touchable « Jouer cette partie Jouer cette partie » (35 x 27 dp)
+#65 LAYOUT CONTRAST « cette partie » 3.15:1 (needs 4.5:1, 8 sp)
+#65 LAYOUT CONTRAST « Annuler » 3.63:1 (needs 4.5:1, 14 sp)
+#65 LAYOUT LABEL « done_bar » touchable without text nor description
+#65 > touche 294 925
+#65 DOIGT guide_open_keys « Ouvrir l'écran : Ouvrir le clavier »
+#66 ROUTE mission_overlay/tab_simple_Clavier | MODE simple | EMPREINTE 88498fdbdd | project=p-6e8da338 no tuto
+#66 SON Son : le morceau joue (partie « E »).
+#66 LAYOUT CUT «  · Enregistre une mélodie » ellipsized (« … »)
+#66 LAYOUT OVERLAP « Do » over « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » (22 x 12 dp)
+#66 LAYOUT OVERLAP « CLAVIER » over « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » (53 x 3 dp)
+#66 LAYOUT OVERLAP « ? » over « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » (9 x 3 dp)
+#66 LAYOUT OVERLAP « Octave 3 » over « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » (82 x 5 dp)
+#66 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Mi 3 Jouer » (23 x 18 dp)
+#66 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « La 3 Jouer » (23 x 18 dp)
+#66 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Si 3 Jouer » (23 x 18 dp)
+#66 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Mi 4 Jouer » (23 x 18 dp)
+#66 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « La 4 Jouer » (21 x 18 dp)
+#66 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Replier » (103 x 8 dp)
+#66 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Qu'est-ce que « Clavier » ? » (30 x 8 dp)
+#66 LAYOUT OVERLAP « Compris » floats over the touchable « Octave plus haut » (44 x 23 dp)
+#66 LAYOUT OVERLAP « Compris » floats over the touchable « Pads d'accords » (70 x 9 dp)
+#66 LAYOUT CONTRAST « Basse » 4.28:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « ronde » 3.07:1 (needs 4.5:1, 12 sp)
+#66 LAYOUT CONTRAST « Nappe » 4.28:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « chaude » 3.07:1 (needs 4.5:1, 12 sp)
+#66 LAYOUT CONTRAST « Vibraphone FM » 3.02:1 (needs 4.5:1, 12 sp)
+#66 LAYOUT CONTRAST « Partie : E · Intro 2 » 2.88:1 (needs 3.0:1, 14 sp)
+#66 LAYOUT CONTRAST « Le morceau joue : touche la grille et cette partie reste sous tes doigts, en boucle. » 3.48:1 (needs 4.5:1, 13 sp)
+#66 LAYOUT CONTRAST «  1 » 2.91:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « ? » 2.89:1 (needs 4.5:1, 12 sp)
+#66 LAYOUT CONTRAST « Accords » 3.37:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « Simple » 2.62:1 (needs 3.0:1, 14 sp)
+#66 LAYOUT CONTRAST « Tempo » 3.92:1 (needs 4.5:1, 12 sp)
+#66 LAYOUT CONTRAST « mesure 4/96 » 3.69:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « 29 % » 3.69:1 (needs 4.5:1, 13 sp)
+#66 LAYOUT CONTRAST « Annuler » 3.62:1 (needs 4.5:1, 11 sp)
+#66 LAYOUT CONTRAST « le morceau » 3.62:1 (needs 4.5:1, 11 sp)
+#66 LAYOUT CONTRAST « Tempo » 3.62:1 (needs 4.5:1, 11 sp)
+#66 LAYOUT CONTRAST « Plus » 3.62:1 (needs 4.5:1, 11 sp)
+#66 LAYOUT CONTRAST « Mon morceau » 3.72:1 (needs 4.5:1, 13 sp)
+#66 LAYOUT CONTRAST « Rythme » 3.72:1 (needs 4.5:1, 13 sp)
+#66 LAYOUT CONTRAST « Clavier » 3.07:1 (needs 4.5:1, 13 sp)
+#66 LAYOUT CONTRAST « Mix » 3.72:1 (needs 4.5:1, 13 sp)
+#66 LAYOUT CONTRAST « Partager » 3.72:1 (needs 4.5:1, 13 sp)
+#66 LAYOUT TARGET « Mi 3 Jouer » 23 x 150 dp (touch 48 x 150)
+#66 LAYOUT TARGET « La 3 Jouer » 23 x 150 dp (touch 48 x 150)
+#66 LAYOUT TARGET « Si 3 Jouer » 23 x 150 dp (touch 48 x 150)
+#66 LAYOUT TARGET « Mi 4 Jouer » 23 x 150 dp (touch 48 x 150)
+#66 LAYOUT TARGET « La 4 Jouer » 23 x 150 dp (touch 48 x 150)
+#66 LAYOUT TARGET « Si 4 Jouer » 23 x 150 dp (touch 48 x 150)
+#66 LAYOUT TARGET « Do♯ 3 Jouer » 17 x 91 dp (touch 48 x 91)
+#66 LAYOUT TARGET « Ré♯ 3 Jouer » 17 x 91 dp (touch 48 x 91)
+#66 LAYOUT TARGET « Fa♯ 3 Jouer » 17 x 91 dp (touch 48 x 91)
+#66 LAYOUT TARGET « Sol♯ 3 Jouer » 17 x 91 dp (touch 48 x 91)
+#66 LAYOUT TARGET « Do♯ 4 Jouer » 17 x 91 dp (touch 48 x 91)
+#66 LAYOUT TARGET « Ré♯ 4 Jouer » 17 x 91 dp (touch 48 x 91)
+#66 LAYOUT TARGET « Fa♯ 4 Jouer » 17 x 91 dp (touch 48 x 91)
+#66 LAYOUT TARGET « Sol♯ 4 Jouer » 17 x 91 dp (touch 48 x 91)
+#66 > touche 164 462
+#66 DOIGT record_start «  Enregistrer ma mélodie »
+#67 ROUTE mission_overlay/tab_simple_Clavier | MODE simple | EMPREINTE 0852899a5f | project=p-6e8da338 no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 LAYOUT CUT « Enregistrement » a word split over two lines
+#67 LAYOUT OVERLAP « Do » over « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » (22 x 24 dp)
+#67 LAYOUT OVERLAP « Octave 3 » over « Compris » (54 x 7 dp)
+#67 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Mi 3 Jouer » (23 x 61 dp)
+#67 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « La 3 Jouer » (23 x 61 dp)
+#67 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Si 3 Jouer » (23 x 61 dp)
+#67 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Mi 4 Jouer » (23 x 61 dp)
+#67 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « La 4 Jouer » (21 x 61 dp)
+#67 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Ré♯ 3 Jouer » (13 x 3 dp)
+#67 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Fa♯ 3 Jouer » (17 x 3 dp)
+#67 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Sol♯ 3 Jouer » (17 x 3 dp)
+#67 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Do♯ 4 Jouer » (17 x 3 dp)
+#67 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Ré♯ 4 Jouer » (17 x 3 dp)
+#67 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Fa♯ 4 Jouer » (17 x 3 dp)
+#67 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Sol♯ 4 Jouer » (17 x 3 dp)
+#67 LAYOUT OVERLAP « Compris » floats over the touchable « Octave plus haut » (44 x 29 dp)
+#67 > touche 232 780
+#67 DOIGT key_69 « La 3 »
+#68 ROUTE mission_overlay/tab_simple_Clavier | MODE simple | EMPREINTE 797c016401 | project=p-6e8da338 no tuto
+#68 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#68 > touche 271 780
+#68 DOIGT key_71 « Si 3 »
+#69 ROUTE mission_overlay/tab_simple_Clavier | MODE simple | EMPREINTE 25b32af5d5 | project=p-6e8da338 no tuto
+#69 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#69 > touche 388 780
+#69 DOIGT key_76 « Mi 4 »
+#70 ROUTE mission_overlay/tab_simple_Clavier | MODE simple | EMPREINTE dbc59ce8e7 | project=p-6e8da338 no tuto
+#70 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#70 > touche 467 549
+#70 DOIGT record_stop «  Arrêter »
+#71 ROUTE mission_overlay/tab_simple_Clavier | MODE simple | EMPREINTE d4c263516e | project=p-6e8da338 no tuto
+#71 SON Son : la musique du projet joue en boucle.
+#71 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Ré♯ 3 Jouer » (13 x 39 dp)
+#71 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Fa♯ 3 Jouer » (17 x 39 dp)
+#71 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Sol♯ 3 Jouer » (17 x 39 dp)
+#71 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Do♯ 4 Jouer » (17 x 39 dp)
+#71 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Ré♯ 4 Jouer » (17 x 39 dp)
+#71 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Fa♯ 4 Jouer » (17 x 39 dp)
+#71 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Sol♯ 4 Jouer » (17 x 39 dp)
+#71 LAYOUT OVERLAP « Compris » over the touchable « Mi 4 Jouer » (9 x 17 dp)
+#71 LAYOUT OVERLAP « Compris » over the touchable « La 4 Jouer » (16 x 17 dp)
+#71 LAYOUT OVERLAP « Compris » floats over the touchable « Mi 4 Jouer » (23 x 28 dp)
+#71 LAYOUT OVERLAP « Compris » floats over the touchable « La 4 Jouer » (23 x 28 dp)
+#71 LAYOUT OVERLAP « Compris » floats over the touchable « Si 4 Jouer » (9 x 28 dp)
+#71 LAYOUT CONTRAST « Remettre en rythme » 3.63:1 (needs 4.5:1, 14 sp)
+#71 > touche 108 566
+#71 DOIGT take_keep « Garder »
+#72 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 08b9ebe9d3 | project=p-6e8da338 no tuto
+#72 SON Son : la musique du projet joue en boucle.
+#72 > touche 174 1158
+#72 DOIGT tab_simple_Rythme « Rythme »
+#73 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 326ff8ed4c | project=p-6e8da338 no tuto
+#73 SON Son : la musique du projet joue en boucle.
+#73 > touche 267 123
+#73 DOIGT top_position « Intro 2 »
+#74 ROUTE dialogue:play_from_menu | MODE simple | EMPREINTE dfcb91c578 | project=p-6e8da338 no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 LAYOUT CUT « Tout le morceau, du début » ellipsized (« … »)
+#74 LAYOUT CUT « 16 · Drop » drawn past its parent's edge (down, 24 dp shown of 27)
+#74 > retour
+#74 RETOUR
+#75 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 4dac254c2c | project=p-6e8da338 no tuto
+#75 SON Son : la musique du projet joue en boucle.
+#75 > touche 54 1158
+#75 DOIGT tab_simple_Morceau « Mon morceau »
+#76 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 2901c9154e | project=p-6e8da338 no tuto
+#76 SON Son : la musique du projet joue en boucle.
+#76 > glisse 294 900 294 200
+#76 DOIGT simple_track_inst:3 « Sub »
+#77 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 01ead5584e | project=p-6e8da338 no tuto
+#77 SON Son : la musique du projet joue en boucle.
+#77 > glisse 294 900 294 250
+#77 DOIGT rien (texte « Touche une partie pour régler sa longueu »)
+#78 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 69b50e75ae | project=p-6e8da338 no tuto
+#78 SON Son : la musique du projet joue en boucle.
+#78 > glisse 294 900 294 200
+#78 DOIGT song_chords « Accords du morceau »
+#79 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE f2855596d1 | project=p-6e8da338 no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 > touche 438 744
+#79 DOIGT dans:part_3
+#80 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 3bf0314b40 | project=p-6e8da338 no tuto
+#80 SON Son : la musique du projet joue en boucle.
+#80 > touche 291 1061
+#80 DOIGT thumb_play « Jouer le morceau »
+#81 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 3ade2f04c1 | project=p-6e8da338 no tuto
+#81 SON Son : le morceau joue (partie « E »).
+#81 > touche 160 42
+#81 DOIGT top_projects « Afro house »
+#82 ROUTE dialogue:projects | MODE simple | EMPREINTE 85250c2c7f | project=p-6e8da338 no tuto
+#82 SON Son : le morceau joue (partie « E »).
+#82 LAYOUT CUT « gardés 30 jours » lines dropped (more lines than room)
+#82 > touche 294 147
+#82 DOIGT project_wizard «   Fais-moi un morceau »
+#83 ROUTE dialogue:wizard | MODE simple | EMPREINTE 302db9b190 | project=p-6e8da338 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 294 587
+#83 DOIGT wizard_family_Techno « Techno »
+#84 ROUTE dialogue:wizard | MODE simple | EMPREINTE ce0b5f8656 | project=p-6e8da338 no tuto
+#84 SON Son : rien ne joue.
+#84 LAYOUT CUT « La techno des clubs de Berlin : un gros kick sur chaque temps, une basse qui roule entre les coups, des boucles hypnotiques. » ellipsized (« … »)
+#84 LAYOUT CUT « Pour l'idée : Amelie Lens – Hypnotized (2019) » ellipsized (« … »)
+#84 LAYOUT CUT « Techno de Detroit » ellipsized (« … »)
+#84 LAYOUT CUT « La toute première techno, née à Detroit : des cordes mélancoliques et funky sur une boîte à rythmes qui roule. » ellipsized (« … »)
+#84 LAYOUT CUT « Pour l'idée : Rhythim Is Rhythim – Strings of Life (1987) » ellipsized (« … »)
+#84 LAYOUT CUT « La techno acide : une ligne qui couine et se tord (la fameuse TB-303 de Roland) tourne en boucle sur un kick 909 qui cogne. » ellipsized (« … »)
+#84 LAYOUT CUT « Pour l'idée : Josh Wink – Higher State of Consciousness (1995) » ellipsized (« … »)
+#84 > touche 300 734
+#84 DOIGT wizard_style_techno « Techno »
+#85 ROUTE dialogue:wizard | MODE simple | EMPREINTE 624f8c4c33 | project=p-6e8da338 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 322 984
+#85 DOIGT wizard_style_choose_techno « Choisir ce style et continuer »
+#86 ROUTE dialogue:wizard | MODE simple | EMPREINTE 2c41a6f8d1 | project=p-6e8da338 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 546 54
+#86 DOIGT wizard_close
+#87 ROUTE dialogue:projects | MODE simple | EMPREINTE bb7911dad5 | project=p-6e8da338 no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 294 720
+#87 DOIGT project_p-6e8da338 « Afro house »
+#88 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 95e99c96a6 | project=p-6e8da338 no tuto
+#88 SON Son : rien ne joue.
+#88 > fin
+#88 BENCH-VERDICT ok where=seat.fin
+#88 FIN : fin

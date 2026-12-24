@@ -1,0 +1,48 @@
+{
+  "siege": "b",
+  "niveau": "3",
+  "options": {
+    "lang": "es",
+    "device": "phone",
+    "font": "100",
+    "mode": "pro",
+    "theme": "night",
+    "gestes.max": "120",
+    "mission": "boucle-imposee",
+    "timeout.minutes": "30",
+    "niveau": "3"
+  },
+  "mesures": {
+    "gestes": 88,
+    "images": 6,
+    "gestes_premier_son": 14,
+    "gestes_premier_partage": null,
+    "touchers_a_vide": 23,
+    "touchers_desactives": 0,
+    "retours": 3,
+    "retours_immediats": 2,
+    "ecrans": 89,
+    "ecrans_revisites": 20,
+    "defilements_sans_toucher": 9,
+    "appels_aide": 3,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 393,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 9.0,
+      "simule": 2.4,
+      "jvm": 19.0,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "boucle-imposee",
+  "resultat": "reussie",
+  "pourquoi": "« Mon premier rythme » : rythme, basse et accords comme la fiche"
+}

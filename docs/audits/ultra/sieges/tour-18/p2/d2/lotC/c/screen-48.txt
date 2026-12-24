@@ -1,0 +1,67 @@
+Écran 48 (588x1278)
+icône (dossier ouvert) ✓ « 내 첫 비트 저장됨 » @ 147,42
+texte « 프로 » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « 이 파트 » @ 543,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Acid 303 애시드 루프 » [coupé] @ 45,186
+onglet « 보컬 마이크 » @ 132,186
+onglet « 리믹스 분리 » @ 252,186
+bouton « 신스 » ⋮ @ 378,186
+icône ♪ « 사운드 » @ 507,186
+image ← @ 10,187
+image → @ 577,187
+texte « 파트: A » @ 51,249
+bouton « ✏ 그리기 » [sélectionné] @ 109,307
+bouton « ⬚ 선택 » @ 239,307
+bouton « 모두 보기 » @ 368,307
+texte « − » [coupé] @ 517,307
+texte «   확대 » @ 466,307
+texte « − » [désactivé] @ 130,388
+icône « 1마디 » ▾ @ 218,388
+texte « + » @ 305,388
+texte « 루프 » @ 60,388
+texte «   노트 » @ 381,388
+bouton « 1/16 » @ 457,388
+bouton « 1/8 » [coupé, sélectionné] @ 528,388
+bouton « 코드 » [sélectionné] @ 86,469
+bouton « 고스트 베이스 » @ 217,469
+texte « 박자 맞춤 50% » @ 391,469
+texte « 100% » [coupé] @ 513,469
+texte « 마디 » @ 69,528
+bouton « 1 » @ 321,538
+dessin « E5 » @ 69,586
+dessin « D#5 » @ 69,616
+dessin « D5 » @ 69,646
+dessin « C#5 » @ 69,676
+texte « C5 » @ 69,706
+dessin « B4 » @ 69,736
+dessin « A#4 » @ 69,766
+dessin « A4 » @ 69,796
+dessin « G#4 » @ 69,826
+dessin « G4 » @ 69,856
+dessin « F#4 » @ 69,886
+dessin « F4 » @ 69,916
+dessin « E4 » @ 69,946
+dessin « D#4 » @ 69,976
+dessin « D4 » @ 69,1006
+dessin « C#4 » [coupé] @ 69,1023
+dessin « 노트 그리드: 노트 6개 » [coupé] @ 321,798
+icône (dossier ouvert) « 곡 » @ 48,1062
+icône ↶ « 실행 취소 » @ 130,1062
+icône ↷ « 다시 실행 » [désactivé] @ 198,1062
+bouton ▶ « 곡 » @ 274,1062
+texte « 100 템포 » @ 364,1062
+icône (trois points reliés) « 공유 » @ 446,1062
+icône (boussole) « 가이드 30 % » [état « 접힘 »] @ 531,1062
+onglet (ligne brisée et points) « 구성 » @ 54,1158
+onglet (touches de piano) « 사운드 » [sélectionné] @ 174,1158
+onglet (curseurs) « 믹스 » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « 더보기 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  메모 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 피드백 모드 » @ 162,1248

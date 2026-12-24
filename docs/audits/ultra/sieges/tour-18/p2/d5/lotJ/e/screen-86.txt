@@ -1,0 +1,58 @@
+Écran 86 (900x1509)
+texte « Change the sound » @ 170,35
+icône ▶ @ 786,48
+icône ✕ @ 858,48
+texte « For pad 1 (Studio kick) » @ 125,69
+texte « Deep house » [coupé] @ 110,97
+bouton « Download » [coupé] @ 769,109
+texte « 116 sounds · 2 MB » @ 123,123
+texte « Disco / funk » @ 110,176
+bouton « Download » @ 769,189
+texte « 136 sounds · 2 MB » @ 125,207
+texte « Drill » @ 64,260
+bouton « Download » @ 769,273
+texte « 124 sounds · 3 MB » @ 125,291
+texte « Drum & bass » @ 114,344
+bouton « Download » @ 769,357
+texte « 120 sounds · 2 MB » @ 125,375
+texte « Dubstep » @ 90,428
+bouton « Download » @ 769,441
+texte « 128 sounds · 3 MB » @ 125,459
+texte « E-mu SP-1200 » @ 123,512
+bouton « Download » @ 769,525
+texte « 104 sounds · 2 MB » @ 125,543
+texte « Future bass » @ 109,596
+bouton « Download » @ 769,609
+texte « 76 sounds · 9 MB » @ 120,627
+texte « Gabber » @ 84,680
+bouton « Download » @ 769,693
+texte « 120 sounds · 2 MB » @ 125,711
+texte « Grime » @ 76,764
+bouton « Download » @ 769,777
+texte « 124 sounds · 2 MB » @ 125,795
+texte « Hard techno » @ 112,848
+bouton « Download » @ 769,861
+texte « 100 sounds · 2 MB » @ 125,879
+texte « Harp » @ 70,932
+bouton « Download » @ 769,945
+texte « 1 sound · 4 MB » @ 108,963
+texte « House » @ 78,1016
+bouton « Download » @ 769,1029
+texte « 136 sounds · 2 MB » @ 125,1047
+texte « Hyperpop » @ 99,1100
+bouton « Download » @ 769,1113
+texte « 136 sounds · 5 MB » @ 125,1131
+texte « Jersey club » @ 108,1184
+bouton « Download » @ 769,1197
+texte « 108 sounds · 1 MB » @ 123,1215
+texte « Jungle » @ 80,1268
+bouton « Download » @ 769,1281
+texte « 120 sounds · 6 MB » @ 125,1299
+texte « LinnDrum » @ 96,1352
+bouton « Download » @ 769,1365
+texte « 117 sounds · 2 MB » @ 123,1383
+texte « Liquid DnB » @ 104,1436
+bouton « Download » @ 769,1449
+texte « 104 sounds · 2 MB » @ 125,1467
+texte « Lo-fi hip-hop » [coupé] @ 117,1505
+bouton « Download » [coupé] @ 769,1506

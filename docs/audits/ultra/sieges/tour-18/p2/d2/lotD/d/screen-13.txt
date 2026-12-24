@@ -1,0 +1,50 @@
+Écran 13 (1200x540)
+icône (dossier ouvert) ✓ « Synthwave Zapisano » @ 275,42
+bouton « Prosty » @ 591,42
+bouton « B · Zwrotka » ▾ @ 730,42
+icône ↶ [désactivé] @ 855,42
+icône ● @ 927,42
+bouton ▶ « ta część » @ 999,42
+bouton ▶ « utwór » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 105  Tempo » @ 83,114
+icône « Zwrotka takt 5/84 » ▾ @ 239,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Mój utwór » @ 60,180
+onglet (quatre carrés) « Rytm » [sélectionné] @ 60,240
+onglet (touches de piano) « Klawiatura » @ 60,300
+onglet (curseurs) « Miks » @ 60,360
+onglet « Udostępnij » (trois points reliés) [coupé] @ 60,396
+bouton « Kick FX » @ 198,198
+bouton « Kick 2 » @ 328,198
+bouton « Werbel FX » @ 459,198
+bouton « Werbel 2 » @ 590,198
+bouton « Clap FX » @ 198,279
+bouton « Hi-hat L 30 » @ 328,279
+bouton « Otwarty hi-hat P 30 » @ 459,279
+bouton « Niski tom » @ 590,279
+bouton « Średni tom P 45 » @ 198,360
+bouton « Wysoki tom » @ 328,360
+bouton « Rim P 50 » @ 459,360
+bouton « Cowbell » @ 590,360
+bouton « Talerz FX P 40 » [coupé] @ 198,406
+bouton « Shaker L 50 » [coupé] @ 328,406
+bouton « Conga » [coupé] @ 459,406
+bouton « Zap » [coupé] @ 590,406
+titre « KROKI: KICK · ZWROTKA » @ 813,222
+bouton « ? » @ 912,222
+bouton « Wszystkie pady » @ 1052,222
+bouton « ? » @ 758,306
+texte « ◀ » @ 825,306
+bouton « 1 » @ 906,306
+bouton « 2 » [sélectionné] @ 987,306
+bouton « 3 » @ 1068,306
+texte « Takt » @ 715,307
+texte « ▶ » [coupé] @ 810,382
+bouton « 4 » @ 729,385
+bouton « Podążaj » @ 921,385
+bouton (boussole) « Przewodnik  · Zmień dźwięk 23 % » ⌃ [état « zwinięte »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  Zanotuj » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Tryb uwag » @ 468,510

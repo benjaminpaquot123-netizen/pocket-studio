@@ -1,0 +1,42 @@
+Écran 39 (1035x1243)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 298,42
+texte « Pro » @ 624,42
+bouton « A » ▾ @ 699,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « dit deel » @ 990,42
+bouton « 108  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Drums 16 pads » @ 76,183
+onglet « Zang Microfoon » [sélectionné] @ 227,183
+onglet « Remix Splitsen » @ 382,183
+bouton « Synth » @ 510,183
+bouton + «  Spoor » @ 654,183
+onglet « Audiosporen » [sélectionné] @ 101,258
+onglet « Remix » @ 258,258
+onglet « Stemapparaat » @ 420,258
+onglet « Genereren » @ 592,258
+texte « Deel: A » @ 56,315
+titre « AUDIOSPOREN » @ 162,399
+bouton « ? » @ 261,399
+texte « Neem je stem, een gitaar, handgeklap… op over je muziek, of voeg een geluidsbestand toe. Een opname op een deel speelt één keer telkens als dat deel langskomt; een opname op het hele nummer speelt van begin tot eind. » @ 517,478
+texte « Zet een koptelefoon op (liefst met draad): anders wordt de muziek mee opgenomen met je stem. » @ 480,548
+bouton ● «  Opnemen » @ 125,610
+bouton + «   Audiospoor » @ 517,721
+bouton (boussole) « Gids  · Zet een ritme neer 9 % » ⌃ [état « ingeklapt »] @ 517,955
+icône (dossier ouvert) « Nummers » @ 48,1027
+icône ↶ « Ongedaan » @ 219,1027
+icône ↷ « Opnieuw » [désactivé] @ 384,1027
+bouton ▶ « het nummer » @ 559,1027
+texte « 108 Tempo » @ 740,1027
+icône (trois points reliés) « Delen » @ 909,1027
+onglet (ligne brisée et points) « Structuur » @ 99,1123
+onglet (touches de piano) « Klanken » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Meer » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Noteren » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedbackmodus » @ 385,1213

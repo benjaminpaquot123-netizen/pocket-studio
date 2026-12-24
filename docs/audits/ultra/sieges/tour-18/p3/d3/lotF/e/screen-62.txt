@@ -1,0 +1,23 @@
+Écran 62 (540x1170)
+dessin @ 270,36
+texte « पार्ट 10 · H · बिल्ड-अप » @ 191,98
+texte « बंद करो » @ 455,117
+texte « 4 बार » @ 55,143
+texte « गीत में कई जगह फिर आता है (2)। बदलें: » @ 233,197
+bouton (étincelles) « सिर्फ़ ये वाला » @ 144,275
+bouton (crayon) « सभी 2 » @ 396,275
+bouton (barres de son) « आख़िर में फ़िल » @ 144,374
+bouton ❚❚ « बाद में ब्रेक · 4 बार » @ 396,385
+bouton ❚❚ « बाद में ब्रेक · 8 बार » @ 144,506
+bouton (courbe qui monte) « पहले बिल्ड-अप · 4 बार » @ 396,505
+bouton (courbe qui monte) « पहले बिल्ड-अप · 8 बार » @ 144,626
+bouton (haut-parleur et ondes) « फ़ेड-इन » @ 396,616
+bouton (haut-parleur et une onde) « फ़ेड-आउट » @ 144,735
+bouton (drapeau) « अंत जोड़ो » @ 396,735
+bouton + « एक अंतरा जोड़ें » @ 144,834
+texte « एनर्जी: 3 » @ 73,911
+bouton « 1 · Pads » @ 100,983
+bouton « 2 · + बेस » @ 262,983
+bouton « 3 · + ड्रम्स » [sélectionné] @ 432,983
+bouton « 4 · पूरा ज़ोर » @ 113,1064
+texte « लंबाई » @ 54,1135

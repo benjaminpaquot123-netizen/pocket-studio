@@ -1,0 +1,49 @@
+Écran 156 (1200x540)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 331,42
+bouton « 专业 » @ 695,42
+icône ↶ @ 772,42
+icône ↷ [désactivé] @ 844,42
+icône ● @ 916,42
+bouton ▶ « 这个段落 » @ 993,42
+bouton ▶ « 歌曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 83,123
+icône « 高潮 小节 33/160 » ▾ @ 252,123
+bouton (flèches en boucle) « 循环 » [état « 关 »] @ 1049,123
+bouton « ? » @ 1155,123
+onglet (ligne brisée et points) « 结构 » @ 60,198
+onglet (touches de piano) « 音色 » @ 60,258
+onglet (curseurs) « 混音 » [sélectionné] @ 60,318
+onglet (neuf points) « Live » @ 60,375
+image (courbe) @ 0,0
+bouton (haut-parleur et ondes) [coupé, allumé, état « 开 »] @ 177,170
+bouton (casque) [coupé, état « 关 »] @ 231,170
+curseur [état « +0.0 dB », à 80 %, poignée @ 204,212] @ 204,248
+texte « +0.0 » @ 204,331
+icône (étincelles) « 3 » @ 204,373
+bouton (haut-parleur et ondes) [coupé, allumé, état « 开 »] @ 297,170
+bouton (casque) [coupé, état « 关 »] @ 351,170
+curseur [état « +0.0 dB », à 80 %, poignée @ 324,212] @ 324,248
+texte « +0.0 » @ 324,331
+icône (étincelles) « 1 » @ 324,373
+bouton (haut-parleur et ondes) [coupé, allumé, état « 开 »] @ 417,170
+bouton (casque) [coupé, état « 关 »] @ 471,170
+curseur [état « -3.6 dB », à 65 %, poignée @ 444,230] @ 444,248
+texte « -3.6 » @ 444,331
+icône (étincelles) « 2 » @ 444,373
+bouton (haut-parleur et ondes) [coupé, allumé, état « 开 »] @ 537,170
+bouton (casque) [coupé, état « 关 »] @ 591,170
+curseur [état « -3.6 dB », à 65 %, poignée @ 564,230] @ 564,248
+texte « -3.6 » @ 564,331
+icône (étincelles) « 1 » @ 545,373
+texte « 1 » @ 596,373
+image (courbe) @ 577,373
+bouton « 显示它的声音 » › [coupé] @ 204,407
+bouton « 俱乐部 · −8 LUFS » [sélectionné] @ 830,196
+bouton « 流媒体 · −14 LUFS » @ 836,277
+bouton « Apple Music · −16 LUFS » @ 878,358
+bouton (boussole) « 向导  · 风格、速度和调 47 % » ⌃ [état « 已收起 »] @ 600,444
+texte « ●  REC » @ 971,510
+texte « ✎  记一笔 » @ 1067,510
+texte « ⋯ » @ 1152,510
+texte « 反馈模式 » @ 467,510

@@ -1,0 +1,9 @@
+lang=hi
+device=phone360
+font=130
+mode=pro
+theme=daltonien
+gestes.max=120
+mission=premier-morceau
+timeout.minutes=30
+niveau=3

@@ -1,0 +1,45 @@
+Écran 34 (1035x1243)
+dessin @ 518,36
+texte « Mélodie » @ 472,108
+texte « Fermer » @ 919,108
+texte « Graves » @ 477,180
+texte « -3,5 dB » @ 933,180
+curseur [état « -3,5 dB », à 35 %, poignée @ 387,231] @ 518,231
+texte « Médiums » @ 484,282
+texte « 0,0 dB » @ 940,282
+curseur [état « 0,0 dB », à 50 %, poignée @ 518,333] @ 518,333
+texte « Aigus » @ 484,384
+texte « 0,0 dB » @ 940,384
+curseur [état « 0,0 dB », à 50 %, poignée @ 518,435] @ 518,435
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » @ 375,490
+bouton + «   Ajouter un effet » @ 518,546
+texte « Réglé aussi sur ce son : » @ 184,612
+texte « Écho commun » @ 490,645
+texte « 25 % » @ 946,645
+curseur [état « 25 % », à 25 %, poignée @ 293,699] @ 518,699
+bouton « ? » @ 339,771
+texte « Ambiances toutes prêtes » @ 190,772
+bouton « Pour : Mélodie » [sélectionné] @ 160,841
+bouton ★ « Favoris » @ 342,841
+bouton « Ambiance » @ 501,841
+bouton « Couleur » @ 652,841
+bouton « Saleté » @ 782,841
+bouton « Mouvement » [coupé] @ 911,841
+texte « Style : » @ 91,925
+bouton « Acide » @ 183,925
+bouton « Techno » @ 309,925
+bouton « DnB » @ 427,925
+bouton « Dubstep » @ 549,925
+bouton « House » @ 684,925
+bouton « Lo-fi » @ 800,925
+bouton « Lead qui crie » @ 152,1009
+bouton « Large et vivant » @ 351,1009
+bouton « Dub profond » @ 548,1009
+bouton « Rêve » @ 695,1009
+bouton « Distorsion » @ 832,1009
+bouton « Lointain » @ 128,1081
+bouton « Sans effet » @ 280,1081
+texte « Touche une ambiance pour l'essayer : tu peux toujours revenir avec Annuler. » @ 518,1156
+texte « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » @ 378,1208
+bouton « ? » [coupé] @ 262,1238
+texte « Pad XY, haut-bas : » [coupé] @ 147,1242

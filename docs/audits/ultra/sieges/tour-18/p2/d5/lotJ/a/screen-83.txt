@@ -1,0 +1,70 @@
+Écran 83 (588x1278)
+icône (dossier ouvert) ✓ « Proyekku 1 Tersimpan » @ 146,42
+texte « Pro » @ 319,42
+bouton « A » ▾ @ 394,42
+icône ● @ 469,42
+bouton ▶ « bagian ini » @ 542,42
+bouton « 138  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Drum 16 pad » @ 71,183
+onglet « Acid 303 Loop acid » [sélectionné] @ 214,183
+onglet « Vokal Mikrofon » @ 369,183
+onglet « Remix Pisahkan » [coupé] @ 508,183
+image → @ 577,184
+texte « Bagian: A » @ 68,243
+bouton « 8 » [coupé] @ 78,281
+bouton « 1 » @ 152,359
+bouton « 2 » [sélectionné] @ 233,359
+bouton « Ikuti » @ 325,359
+texte « Salin → 1 » @ 445,359
+texte « Birama » @ 74,359
+bouton « A » @ 70,447
+bouton « A ⌒ » @ 133,447
+bouton « A ↑ » @ 197,448
+bouton « – » @ 261,448
+bouton « A » @ 325,448
+bouton « A ↑ » @ 389,448
+bouton « – » @ 453,448
+bouton « C » @ 517,448
+bouton « A » @ 70,542
+bouton « – » @ 133,542
+bouton « A ↑ » @ 197,543
+bouton « A ⌒ » @ 261,543
+bouton « A# ↑ » @ 325,543
+bouton « – » @ 389,543
+bouton « A ↑⌒ » @ 453,543
+bouton « E » @ 517,543
+texte « Sentuh step untuk mengeditnya. Warna penuh = aksen, ⌒ = slide, ↑ = oktaf atas (Up), ↓ = oktaf bawah (Down), – = jeda, 🔒 = dikunci generator. » @ 294,637
+bouton (cadenas) « Kunci » @ 474,777
+titre « STEP 29 » @ 130,777
+bouton « ? » @ 196,777
+texte « A# ↑ » @ 84,845
+bouton « C » [coupé] @ 78,916
+bouton « C# » @ 113,915
+bouton « D » [coupé] @ 150,916
+bouton « D# » @ 185,915
+bouton « E » [coupé] @ 222,916
+bouton « F » [coupé] @ 294,916
+bouton « F# » @ 329,915
+bouton « G » [coupé] @ 366,916
+bouton « G# » @ 401,915
+bouton « A » [coupé] @ 438,916
+bouton « A# » @ 473,915
+bouton « B » [coupé] @ 510,916
+texte « Lanjutkan tutorial » @ 147,990
+texte « Ulangi tutorial » @ 441,990
+icône (dossier ouvert) « Lagu » @ 48,1062
+icône ↶ « Urungkan » @ 147,1062
+icône ↷ « Ulangi » [désactivé] @ 241,1062
+bouton ▶ « lagu » @ 334,1062
+texte « 138 Tempo » @ 432,1062
+icône (trois points reliés) « Bagikan » @ 531,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Suara » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Lainnya » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Catat » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode masukan » @ 162,1248

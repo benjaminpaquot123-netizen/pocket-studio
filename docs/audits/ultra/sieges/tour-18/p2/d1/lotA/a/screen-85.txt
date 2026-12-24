@@ -1,0 +1,32 @@
+Écran 85 (588x1278)
+icône ✓ « Demo · Acid house Salvo » @ 299,47
+bouton « Simples » @ 506,47
+icône (dossier ouvert) @ 196,149
+bouton ▶ « esta parte » @ 525,149
+icône ● @ 428,149
+bouton « 126  Andamento » @ 137,242
+icône (flèches en boucle) « B em loop 1/1 » ▾ @ 371,242
+bouton « ? » @ 529,242
+bouton « Acid 303 Trocar o som » › @ 294,367
+bouton ▶ « Ouvir sozinha » @ 294,477
+icône (curseurs) @ 487,477
+titre « A MÚSICA » @ 178,636
+bouton « ? » @ 274,636
+texte « Toque numa parte para ajustar a duração; ▶ toca a música a partir dela. » @ 294,716
+texte « Plano: A → B → A → B » @ 194,787
+texte « 7 compassos · 0:13 » @ 294,839
+bouton (boussole) « Guia  · Adicione uma melodia 35 % » ⌃ [état « recolhido »] @ 294,903
+icône ↶ « Desfazer » @ 62,997
+image ↷ @ 170,984
+bouton ■ « a música » @ 279,997
+texte « 126 Andamento » @ 402,997
+icône ⋮ « Mais » @ 525,997
+onglet (lignes et note) « Minha música » [sélectionné] @ 52,1122
+onglet (quatre carrés) « Ritmo » @ 172,1122
+onglet (touches de piano) « Teclado » @ 293,1122
+onglet (curseurs) « Mix » @ 414,1122
+onglet (trois points reliés) « Compartilhar » @ 535,1122
+texte « ●  REC » @ 290,1239
+texte « ✎  Anotar » @ 415,1239
+texte « ⋯ » @ 525,1239
+texte « Modo comentários » @ 122,1239

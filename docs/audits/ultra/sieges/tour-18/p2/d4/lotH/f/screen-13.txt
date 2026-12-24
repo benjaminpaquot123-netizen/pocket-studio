@@ -1,0 +1,11 @@
+Écran 13 (1035x1243)
+texte « Timeline » @ 214,256
+texte « • Tap a cell: mute or unmute the track in this part. » @ 464,327
+texte « • Two taps on a cell: open it in its editor, on that part. » @ 485,383
+texte « • Tap a track's name: change its sound (the kit for the drums). » @ 517,460
+texte « • Hold a part's flag: its sheet (Fill, Break, Build-up…). » @ 483,536
+texte « • Long press a cell: open it, change its part, repeat, cut, duplicate. » @ 517,613
+texte « • Tap the ruler: play from that part. » @ 365,689
+texte « • Long press then slide: on a flag, move the part; on the bars, loop. » @ 517,766
+texte « • Two fingers: zoom. Scrolling with a finger stops “Follow”, Play turns it back on. » @ 517,863
+texte « Got it » @ 846,976

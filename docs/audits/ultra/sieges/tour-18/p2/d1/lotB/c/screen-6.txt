@@ -1,0 +1,17 @@
+Écran 6 (540x1170)
+icône ← @ 54,48
+texte « Nouveau morceau » @ 306,48
+texte « Un style en une touche » @ 319,162
+image ♪ @ 81,192
+texte « Touche un style : un morceau complet, prêt à écouter. » @ 319,234
+bouton « Techno » @ 104,312
+bouton « House » @ 236,312
+bouton « Trap » @ 353,312
+bouton « Pop » @ 86,396
+bouton « Lo-fi hip-hop » @ 234,396
+bouton « Dubstep » @ 405,396
+bouton (éclair) « Fais-moi un morceau Choisis un style : l'appli fait le morceau, le Guide t'aide à le finir. » → @ 270,579
+texte « Nom du morceau : Onyx brut  ✎ » @ 270,738
+bouton (chapeau de diplômé) « J'apprends Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » → @ 270,876
+bouton (crayon) « Je pars de zéro Aucune note : une batterie et un synthé attendent les tiennes. » → [coupé] @ 270,1020
+bouton « ↓ 3 autres » @ 420,1104

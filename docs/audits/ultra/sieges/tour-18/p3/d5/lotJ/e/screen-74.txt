@@ -1,0 +1,29 @@
+Écran 74 (1200x540)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 362,42
+bouton « Simple » @ 767,42
+icône ↶ @ 855,42
+icône ● @ 927,42
+bouton ▶ « this part » @ 999,42
+bouton ▶ « the song » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 122  Tempo » @ 83,114
+icône (flèches en boucle) « End looping bar 1/8 » ▾ @ 267,114
+bouton (flèches en boucle) « Loop » [allumé, état « on »] @ 1052,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « My song » [sélectionné] @ 60,180
+onglet (quatre carrés) « Rhythm » @ 60,240
+onglet « Keyboard » (touches de piano) [coupé] @ 60,274
+bouton « + A · Nap time » @ 270,174
+bouton « + B · Intro » @ 473,174
+bouton « + C · Build-up » @ 269,255
+bouton « + D · Drop » @ 472,255
+titre « MY TRACKS » @ 778,204
+texte « Tap a track's name to change its sound; ▶ to hear it alone. » @ 925,259
+texte « Arrange your parts Chapter 11/15 · Step 1/2 · Easy » @ 516,333
+icône (liste) « Chapters » @ 1059,333
+icône ⌃ @ 1143,333
+icône « Still to add: Build-up, Drop, Break, Build-up, Drop 2, End. Read » ⌃ @ 600,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

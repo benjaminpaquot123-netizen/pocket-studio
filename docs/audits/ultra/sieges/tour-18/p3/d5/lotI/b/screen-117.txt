@@ -1,0 +1,75 @@
+Écran 117 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » [coupé, sélectionné] @ 31,183
+onglet « Voix Micro » @ 105,183
+onglet « Remix Séparer » @ 235,183
+bouton « Lead Mon son 1 » @ 381,183
+bouton + «  Piste » [coupé] @ 528,183
+image ← @ 10,184
+image → @ 605,184
+texte « Partie : A » @ 67,243
+bouton « Kick » @ 87,324
+bouton « Kick 2 » @ 235,324
+bouton « Caisse » @ 382,324
+bouton « Caisse 2 » @ 529,324
+bouton « Clap » @ 87,414
+bouton « Charley » @ 235,414
+bouton « Charley ouvert » @ 382,414
+bouton « Tom grave » @ 529,414
+bouton « Tom médium » @ 87,504
+bouton « Tom aigu » @ 235,504
+bouton « Rim » @ 382,504
+bouton « Cowbell » @ 529,504
+bouton « Cymbale » @ 87,594
+bouton « Shaker » @ 235,594
+bouton « Conga » @ 382,594
+bouton « Zap » @ 529,594
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. » @ 426,684
+bouton « Kit : Classique » ▾ @ 130,684
+bouton ● «  Enregistrer mes pads » @ 135,780
+icône (chronomètre) «  1 » @ 307,780
+bouton (horloge et flèche) «  Garder ce que je viens de jouer » [désactivé] @ 480,780
+titre « PAS : KICK » @ 143,893
+bouton « ? » @ 222,893
+bouton « Tous les pads » @ 478,894
+bouton « 1 » [état « vide »] @ 73,981
+bouton [état « vide »] @ 141,981
+bouton [état « vide »] @ 208,980
+bouton [état « vide »] @ 275,980
+bouton « 2 » [état « vide »] @ 342,980
+bouton [état « vide »] @ 409,980
+bouton [état « vide »] @ 476,980
+bouton [état « vide »] @ 543,980
+bouton « 3 » [coupé, état « vide »] @ 73,1036
+bouton [coupé, état « vide »] @ 141,1036
+bouton [coupé, état « vide »] @ 208,1036
+bouton [coupé, état « vide »] @ 275,1036
+bouton « 4 » [coupé, état « vide »] @ 342,1036
+bouton [coupé, état « vide »] @ 409,1036
+bouton [coupé, état « vide »] @ 476,1036
+bouton [coupé, état « vide »] @ 543,1036
+bouton (boussole) « Guide  · Pose un rythme 9 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 120 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « Son gardé dans tes favoris avec ses effets : « Mon son 1 ». » @ 308,927
+texte « Compris » @ 523,993
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

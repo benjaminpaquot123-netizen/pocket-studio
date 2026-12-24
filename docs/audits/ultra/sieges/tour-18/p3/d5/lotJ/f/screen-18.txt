@@ -1,0 +1,30 @@
+Écran 18 (900x1509)
+dessin @ 450,754
+dessin @ 450,651
+texte « Sluiten » @ 821,723
+texte « Toonsoort van het nummer » @ 395,723
+texte « Toonsoort van het nummer: ? · Frygisch » @ 220,804
+texte « De tutorial vraagt: E · Frygisch. » @ 177,864
+texte « Toonladder » @ 82,909
+bouton « Majeur » @ 92,975
+bouton « Mineur » @ 237,975
+bouton « Dorisch » @ 388,975
+bouton « Mineur-penta » @ 577,975
+bouton « Majeur-penta » @ 131,1056
+bouton « Blues » @ 306,1056
+bouton ✓ « Frygisch » [sélectionné] @ 453,1056
+bouton « Harmonisch mineur » @ 683,1056
+texte « Grondtoon » @ 78,1122
+bouton « C » @ 63,1188
+bouton « C♯ » @ 153,1188
+bouton « D » @ 244,1188
+bouton « E♭ » @ 331,1188
+bouton « E » @ 418,1188
+bouton « F » @ 505,1188
+bouton « F♯ » @ 593,1188
+bouton « G » @ 682,1188
+bouton « A♭ » @ 770,1188
+bouton « A » @ 63,1269
+bouton « B♭ » @ 150,1269
+bouton « B » @ 237,1269
+image (rond coché) @ 58,1350

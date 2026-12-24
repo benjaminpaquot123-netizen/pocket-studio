@@ -1,0 +1,17 @@
+Écran 54 (540x1170)
+dessin @ 270,36
+texte « 音の元：リード » @ 192,144
+texte « 閉じる » @ 438,144
+texte « 音をタップ：曲全体でこのトラックの音と入れ替わります。 » @ 270,311
+icône ← @ 60,442
+texte « プラック » @ 306,442
+bouton (points épars) (créneaux) « プラック 矩形波 · 短い » [sélectionné] @ 270,558
+icône ☆ @ 468,558
+bouton (points épars) (dents de scie) « フューチャー・プラック ノコギリ波 · 4 ボイス · 短い » @ 270,721
+icône ☆ @ 468,722
+bouton (points épars) (créneaux) « アルペジオ 矩形波 · 短い » @ 270,885
+icône ☆ @ 468,885
+bouton (points épars) (zigzag) « ベル 三角波 · 短い » @ 270,1033
+icône ☆ @ 468,1033
+bouton (dé) « ランダム » [coupé] @ 144,1141
+bouton ★ « この音を残す » [coupé] @ 396,1141

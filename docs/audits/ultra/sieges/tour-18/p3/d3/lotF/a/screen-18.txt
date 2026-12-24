@@ -1,0 +1,4 @@
+Écran 18 (1920x1200)
+texte « Live-effecten spelen » @ 752,474
+texte « Houd je vinger op een effect: het speelt zolang je drukt, daarna komt alles terug. Filter en Roll: schuif je vinger omhoog om de klank of de snelheid van de slagen te kiezen. Met ‘Meer’: Opbouw (een ruis die stijgt), Drop (de muziek remt af), Stotteren (de klank wordt gehakt). » @ 960,582
+texte « Begrepen » @ 1276,714

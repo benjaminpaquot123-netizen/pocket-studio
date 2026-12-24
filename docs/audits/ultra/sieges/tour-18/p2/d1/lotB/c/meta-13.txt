@@ -1,0 +1,2 @@
+route=dialogue:start_empty_style_house
+nouvelle=1

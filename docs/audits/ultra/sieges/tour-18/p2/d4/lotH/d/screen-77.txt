@@ -1,0 +1,72 @@
+Écran 77 (900x1509)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 286,55
+bouton « Eenvoudig » @ 630,55
+icône ● @ 747,55
+bouton ▶ « dit deel » @ 841,55
+bouton « 120  Tempo » @ 107,148
+icône (flèches en boucle) « A in een lus maat 1/1 » ▾ @ 367,148
+bouton (flèches en boucle) « Lus » [allumé, état « aan »] @ 716,148
+bouton « ? » @ 841,148
+icône (flèches en boucle) « Deel: A » ▾ @ 110,234
+texte « In een lus (⟳ Lus). ▶ speelt alleen dit deel. » @ 282,291
+bouton « Kick » @ 125,376
+bouton « Kick 2 » @ 341,376
+bouton « Snare » @ 557,376
+bouton « Snare 2 » @ 774,376
+bouton « Clap » @ 125,456
+bouton « Hi-hat » @ 341,456
+bouton « Open hi-hat » @ 557,456
+bouton « Lage tom » @ 774,456
+bouton « Midtom » @ 125,536
+bouton « Hoge tom » @ 341,536
+bouton « Rim » @ 557,536
+bouton « Koebel » @ 774,536
+bouton « Bekken » @ 125,616
+bouton « Shaker » @ 341,616
+bouton « Conga » @ 557,616
+bouton « Zap » @ 774,616
+bouton ● «  Mijn pads opnemen » @ 465,715
+icône (chronomètre) «  1 » @ 699,715
+icône (horloge et flèche) @ 824,715
+bouton « Kit: Klassiek » ▾ @ 155,715
+titre « VAKJES: CLAP · A » @ 229,863
+bouton « ? » @ 376,863
+bouton « Alle pads » @ 751,864
+bouton « 1 » [état « leeg »] @ 100,976
+bouton [état « leeg »] @ 200,976
+bouton [état « leeg »] @ 300,976
+bouton [état « leeg »] @ 400,976
+bouton « 2 » [état « leeg »] @ 500,976
+bouton [état « leeg »] @ 600,976
+bouton [état « leeg »] @ 700,976
+bouton [état « leeg »] @ 800,976
+bouton « 3 » [état « leeg »] @ 100,1082
+bouton [état « leeg »] @ 200,1082
+bouton [état « leeg »] @ 300,1082
+bouton [état « leeg »] @ 400,1082
+bouton « 4 » [état « leeg »] @ 500,1082
+bouton [état « leeg »] @ 600,1082
+bouton [état « leeg »] @ 700,1082
+bouton [état « slag, kracht 100 % »] @ 800,1082
+texte « alles » [coupé] @ 181,1168
+texte « 1/2 » [coupé] @ 280,1168
+texte « 1/4 » [coupé] @ 378,1168
+texte « ⇠ » [coupé] @ 648,1168
+texte « ⇢ » [coupé] @ 746,1168
+texte « Vullen » [coupé] @ 92,1178
+texte « Verschuiving » [coupé] @ 519,1178
+icône ↶ « Ongedaan » @ 90,1228
+image ↷ @ 226,1215
+bouton ▶ « het nummer » @ 374,1228
+texte « 120 Tempo » @ 530,1228
+icône ⋮ « Meer » @ 670,1228
+icône (boussole) « Gids 35 % » [état « ingeklapt »] @ 808,1228
+onglet (lignes et note) « Mijn nummer » @ 84,1353
+onglet (quatre carrés) « Ritme » [sélectionné] @ 267,1353
+onglet (touches de piano) « Klavier » @ 450,1353
+onglet (curseurs) « Mix » @ 633,1353
+onglet (trois points reliés) « Delen » @ 816,1353
+texte « ●  REC » @ 602,1470
+texte « ✎  Noteren » @ 727,1470
+texte « ⋯ » @ 837,1470
+texte « Feedbackmodus » @ 278,1470

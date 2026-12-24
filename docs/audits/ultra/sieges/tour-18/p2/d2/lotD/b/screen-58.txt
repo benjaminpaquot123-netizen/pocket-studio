@@ -1,0 +1,13 @@
+Écran 58 (1200x540)
+dessin @ 600,36
+texte « Teil 1 · A · Intro » @ 258,96
+texte « Schließen » @ 985,108
+texte « 8 Takte » @ 182,129
+bouton (étincelles) « Variation » @ 369,201
+bouton (crayon) « Alle Teile » [désactivé] @ 831,201
+bouton (barres de son) « Fill am Ende » @ 369,300
+bouton ❚❚ « Break danach · 4 Takte » @ 831,300
+bouton ❚❚ « Break danach · 8 Takte » @ 369,399
+bouton (courbe qui monte) « Build-up davor · 4 Takte » [désactivé] @ 831,399
+bouton (courbe qui monte) « Build-up davor · 8 Takte » [désactivé] @ 369,498
+bouton (haut-parleur et ondes) « Fade-in » @ 831,498

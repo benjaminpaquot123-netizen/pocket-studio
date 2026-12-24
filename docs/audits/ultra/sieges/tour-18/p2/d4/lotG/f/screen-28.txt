@@ -1,0 +1,86 @@
+Écran 28 (1035x1243)
+dessin @ 518,36
+texte « Lead » @ 483,108
+texte « 关闭 » @ 930,108
+bouton « 1. 饱和 » [coupé] @ 374,159
+icône ⏻ [coupé] @ 722,162
+icône ⌃ [désactivé, coupé] @ 794,162
+icône ⌄ [coupé] @ 866,162
+icône ✕ [coupé] @ 938,162
+bouton « 全部 » [sélectionné] @ 195,219
+bouton « A · 前奏 » @ 312,219
+bouton « B · 律动 » @ 444,219
+bouton « C · 高潮 » @ 577,219
+bouton « D · 间奏 » @ 710,219
+bouton « E · 前奏 2 » @ 851,219
+bouton « F · 渐强段 » [coupé] @ 952,219
+texte « 播放于： » @ 101,219
+icône ⏻ @ 722,297
+icône ⌃ @ 794,297
+icône ⌄ @ 866,297
+icône ✕ @ 938,297
+bouton « 2. 相位器 · 关 » @ 374,297
+bouton « 全部 » [sélectionné] @ 195,375
+bouton « A · 前奏 » @ 312,375
+bouton « B · 律动 » @ 444,375
+bouton « C · 高潮 » @ 577,375
+bouton « D · 间奏 » @ 710,375
+bouton « E · 前奏 2 » @ 851,375
+bouton « F · 渐强段 » [coupé] @ 952,375
+texte « 播放于： » @ 101,375
+bouton « 3. 合唱效果 » @ 374,453
+icône ⏻ @ 722,453
+icône ⌃ @ 794,453
+icône ⌄ @ 866,453
+icône ✕ @ 938,453
+texte « 播放于： » @ 101,531
+bouton « 全部 » [sélectionné] @ 195,531
+bouton « A · 前奏 » @ 312,531
+bouton « B · 律动 » @ 444,531
+bouton « C · 高潮 » @ 577,531
+bouton « D · 间奏 » @ 710,531
+bouton « E · 前奏 2 » @ 851,531
+bouton « F · 渐强段 » [coupé] @ 952,531
+bouton « 4. 参量均衡器 » @ 374,609
+icône ⏻ @ 722,609
+icône ⌃ @ 794,609
+icône ⌄ @ 866,609
+icône ✕ @ 938,609
+bouton « 全部 » [sélectionné] @ 195,687
+bouton « A · 前奏 » @ 312,687
+bouton « B · 律动 » @ 444,687
+bouton « C · 高潮 » @ 577,687
+bouton « D · 间奏 » @ 710,687
+bouton « E · 前奏 2 » @ 851,687
+bouton « F · 渐强段 » [coupé] @ 952,687
+texte « 播放于： » @ 101,687
+icône ⏻ @ 722,765
+icône ⌃ @ 794,765
+icône ⌄ @ 866,765
+icône ✕ @ 938,765
+bouton « 5. 乒乓回声 » @ 374,765
+bouton « D · 间奏 » [coupé] @ 98,843
+bouton « E · 前奏 2 » @ 213,843
+bouton « F · 渐强段 » @ 364,843
+bouton « G · 渐强段 2 » @ 526,843
+bouton « H · 高潮 2 » [sélectionné] @ 690,843
+bouton « I · 高潮 3 » [sélectionné] @ 838,843
+bouton « J · 结束 » [coupé] @ 944,843
+bouton « 6. 扩展器 » @ 374,921
+icône ⏻ @ 722,921
+icône ⌃ @ 794,921
+icône ⌄ [désactivé] @ 866,921
+icône ✕ @ 938,921
+texte « 播放于： » @ 101,999
+bouton « 全部 » [sélectionné] @ 195,999
+bouton « A · 前奏 » @ 312,999
+bouton « B · 律动 » @ 444,999
+bouton « C · 高潮 » @ 577,999
+bouton « D · 间奏 » @ 710,999
+bouton « E · 前奏 2 » @ 851,999
+bouton « F · 渐强段 » [coupé] @ 952,999
+texte « 效果可以只在某些段落播放：点它们的字母。 » @ 254,1055
+bouton + «   添加效果 » @ 518,1111
+texte « 这个音色上也设置了： » @ 168,1177
+texte « 公共混响 » @ 493,1211
+texte « 20% » @ 949,1211

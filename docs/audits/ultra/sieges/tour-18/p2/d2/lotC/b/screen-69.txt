@@ -1,0 +1,26 @@
+Écran 69 (616x1371)
+dessin @ 308,36
+bouton (étincelles) « Effets 2 sons » › @ 308,124
+texte « Touche ☆ sur un son pour le retrouver dans « Favoris ». » @ 277,193
+bouton (dé) « Au hasard » @ 163,255
+bouton ★ « Garder ce son » @ 453,255
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 308,330
+titre « INSTRUMENTS RÉELS » @ 152,384
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 308,435
+bouton (touches de piano) « Piano à queue À télécharger : 11 Mo » @ 308,522
+icône ▶ @ 544,522
+bouton (touches de piano) « Piano de concert À télécharger : 16 Mo » @ 308,630
+icône ▶ @ 544,630
+bouton (vagues) « Cordes À télécharger : 9 Mo » @ 308,738
+icône ▶ @ 544,738
+bouton (vagues) « Cordes pizzicato À télécharger : 2 Mo » @ 308,846
+icône ▶ @ 544,846
+bouton (mégaphone) « Cuivres À télécharger : 6 Mo » @ 308,954
+icône ▶ @ 544,954
+bouton (souffle) « Bois À télécharger : 7 Mo » @ 308,1062
+icône ▶ @ 544,1062
+bouton ♪ « Harpe À télécharger : 4 Mo » @ 308,1170
+icône ▶ @ 544,1170
+bouton (barres de son) « Basse 808 Elle glisse d'une note à l'autre, rien à télécharger » [coupé] @ 308,1264
+texte « Annuler » @ 545,1335
+texte « Favori « Mon son 1 » supprimé. » @ 255,1335

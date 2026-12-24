@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.automirrored.filled.Undo
 import com.pocketstudio.model.LivePads
 import androidx.compose.material.icons.filled.Star
@@ -408,7 +409,7 @@ internal const val PACK_UNDO_MS = 12_000L
 
 /** Lot F15, LP-46: « Pads du pack Techno · ↶ Annuler », under the pads; T17-45: « Pad A2 vidé · ↶ Annuler ». */
 @Composable
-internal fun PackUndoLine(offer: UndoOffer, undo: () -> Unit) {
+internal fun PackUndoLine(offer: UndoOffer, close: (() -> Unit)? = null, undo: () -> Unit) {
     val name = if (offer.pad != null) "clear" else "pack"
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Neon.SurfaceHigh).padding(start = 12.dp)
@@ -430,6 +431,9 @@ internal fun PackUndoLine(offer: UndoOffer, undo: () -> Unit) {
         androidx.compose.material3.TextButton(onClick = undo, modifier = Modifier.heightIn(min = 48.dp).testTag("padlive_${name}_undo")) {
             Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = null, tint = Neon.Amber, modifier = Modifier.size(18.dp))
             Text(" " + tr("Annuler"), maxLines = 1, fontWeight = FontWeight.Bold, color = Neon.Amber)
+        }
+        if (close != null) androidx.compose.material3.IconButton(onClick = close, modifier = Modifier.size(44.dp).testTag("padlive_${name}_close")) {
+            Icon(Icons.Filled.Close, contentDescription = tr("Fermer"), tint = Neon.TextSecondary, modifier = Modifier.size(18.dp))
         }
     }
 }

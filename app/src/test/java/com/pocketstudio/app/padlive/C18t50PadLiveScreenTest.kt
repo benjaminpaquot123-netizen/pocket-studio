@@ -169,10 +169,16 @@ class C18t50PadLiveScreenTest {
         compose.waitForIdle()
         whole("live_record")
         listOf("padlive_party_stop_all", "padlive_party_leave").forEach(::whole)
+        // REC squeezes no neighbour: the effects' words stay whole beside it.
+        val cut = listOf("echo", "brake", "stutter").flatMap { listOf("padlive_fx_party_${it}_title", "padlive_fx_party_${it}_line") }.mapNotNull(::broken)
+        assertEquals(emptyList<String>(), cut)
     }
 
     @Test
     fun theBigPadsHaveTheRecordButton() = bigPadsRecord()
+
+    @Test
+    fun theBigPadsHaveTheRecordButton_largeText() { RuntimeEnvironment.setFontScale(1.3f); bigPadsRecord() }
 
     @Test
     @Config(qualifiers = "w320dp-h568dp-xxhdpi")

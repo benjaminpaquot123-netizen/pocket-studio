@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -46,6 +47,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.changedToDown
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -56,6 +58,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.session.PadClock
@@ -109,8 +112,8 @@ class PadLevels {
 }
 
 /**
- * « Fête » (lot B3): the pads of the page shown on the whole screen, big, nothing else but the way
- * out, ▶/■ and the pages; the room's light follows the music (the loudest pad), each pad's light
+ * « Fête » (lot B3): the pads of the page shown on the whole screen, big, with the way out, ▶/■, the
+ * pages and, by the thumb, « Tout couper », ● REC (V1-062) and three effects; the room's light follows the music (the loudest pad), each pad's light
  * its own sound. Nothing moves while nothing plays. The pads are played as on Pad Live (their
  * modes, their groups); a pad with no sound is left dark (sounds are chosen on Pad Live).
  */
@@ -123,6 +126,7 @@ fun PartyScreen(
     readLevels: ((FloatArray) -> Unit)?,
     leave: () -> Unit,
     still: Boolean = false,
+    record: @Composable () -> Unit = {},
 ) {
     val clock = remember { PadClock() }
     val statesNow by rememberUpdatedState(ui.states)
@@ -216,15 +220,34 @@ fun PartyScreen(
             // LP-42 (F45-B): with the big pads too, cut everything and hold an effect (the same buttons
             // as Pad Live's, so the same hands find them); the pads keep the rest of the screen.
             // Each button writes its word and what it does (« Écho · en sortie »): no « ? » needed (Help.kt, lot coquille4).
-            Row(
-                Modifier.fillMaxWidth()
-                    .semantics { set(com.pocketstudio.ui.HelpAbout, listOf("padlive_party_stop_all", "padlive_fx_party_echo", "padlive_fx_party_brake", "padlive_fx_party_stutter")) }
-                    .testTag("padlive_party_tools"),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            val about = Modifier.fillMaxWidth()
+                .semantics { set(com.pocketstudio.ui.HelpAbout, listOf("padlive_party_stop_all", "padlive_fx_party_echo", "padlive_fx_party_brake", "padlive_fx_party_stutter", "padlive_party_rec", "live_record")) }
+                .testTag("padlive_party_tools")
+            // V1-062: a performance starts and ends here too, its red light in sight.
+            val red: @Composable () -> Unit = {
                 StopAllButton(actions.stopAll, tag = "padlive_party_stop_all")
-                HeldEffect(tr("Écho"), tr("en sortie"), "party_echo", Modifier.weight(1f), hold = actions.echo)
-                HeldEffect(tr("Chute"), tr("freinage"), "party_brake", Modifier.weight(1f), hold = actions.brake)
-                HeldEffect(tr("Bégaie"), HeldFx.divisionWords(ui.chop), "party_stutter", Modifier.weight(1f), hold = actions.stutter)
+                Box(Modifier.testTag("padlive_party_rec")) { record() }
+            }
+            val effects: @Composable RowScope.(Dp) -> Unit = { side ->
+                HeldEffect(tr("Écho"), tr("en sortie"), "party_echo", Modifier.weight(1f), side = side, hold = actions.echo)
+                HeldEffect(tr("Chute"), tr("freinage"), "party_brake", Modifier.weight(1f), side = side, hold = actions.brake)
+                HeldEffect(tr("Bégaie"), HeldFx.divisionWords(ui.chop), "party_stutter", Modifier.weight(1f), side = side, hold = actions.stutter)
+            }
+            val gap = Arrangement.spacedBy(8.dp)
+            // Five buttons across a small phone (or with a big text) cut the effects' words: they get their own row there.
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val wide = maxWidth
+                if (wide / LocalDensity.current.fontScale.coerceAtLeast(1f) < PARTY_ONE_ROW) {
+                    Column(about, verticalArrangement = gap) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = gap) { effects(10.dp) }
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = gap) { red() }
+                    }
+                } else {
+                    Row(about, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = gap) {
+                        red()
+                        effects(if (wide < 400.dp) 6.dp else 10.dp)
+                    }
+            }
             }
         }
     }
@@ -233,6 +256,9 @@ fun PartyScreen(
 /** « Gros pads »: how wide ✕ and ▶/■ are, and a page's letter. */
 private val ROUND = 52.dp
 private val PAGE = 44.dp
+
+/** « Gros pads »: the least width (for the text's size) of its five buttons in one row. */
+private val PARTY_ONE_ROW = 340.dp
 
 @Composable
 private fun RoundButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, tag: String, bg: Color, tint: Color, onClick: () -> Unit) {

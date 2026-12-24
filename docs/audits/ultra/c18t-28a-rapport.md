@@ -1,11 +1,11 @@
 # Rapport du lot C18T-28A (correcteur, 2026-12-24)
 
 État : « tenté », jamais « corrigé » (un testeur neuf doit le constater). Branche `eq/c18t-28a`, partie de `eq/c18t-n1` (`211d349c66`), avec `eq/c18t-33` (`6eb64e9fb7`) et l'intégration fusionnées.
-Rouges : `b12b83693` (141), `1e64332f7` (193, 211, 76, N1), `b86c34413` (125, 203, AIL-44). Verts : `a3ded76f1`, `f3a886456`, `d91feb602`. Après la première relecture : rouge `6ab83ba96`, vert `28e932bf7` (125, « Couper »).
+Rouges : `b12b83693` (141), `1e64332f7` (193, 211, 76, N1), `b86c34413` (125, 203, AIL-44). Verts : `a3ded76f1`, `f3a886456`, `d91feb602`. Après la première relecture : rouge `6ab83ba96`, vert `28e932bf7` (125, « Couper »). Après la deuxième : rouge `147eec142`, vert `13752135a` (141, un seul calage à la fois).
 
 | Défaut | Phrase d'acceptation | Gravité | État | Preuve |
 |---|---|---|---|---|
-| C18-remix-141 | Je retire ou je change la chanson pendant le calage : l'écran répond tout de suite. | grave | tenté | `C18t28aRetirerPendantCalageTest` (3 méthodes) |
+| C18-remix-141 | Je retire ou je change la chanson pendant le calage : l'écran répond tout de suite. | grave | tenté | `C18t28aRetirerPendantCalageTest` (5 méthodes) |
 | C18-remix-193 | Je mets une chanson dans un projet vide et j'ajoute une batterie : à la fin de la chanson, elle tombe toujours sur le temps. | gêne | tenté | moteur : `c18t28a_tempo_read_stays_with_the_song` |
 | C18-remix-211 | Même si je change le tempo pendant l'intro, la chanson entre à la mesure où je l'ai posée. | gêne | **en partie** : reste une chanson qui ne suit pas le tempo quand on le change pendant le décompte (une ligne de 28B, plus bas) | moteur : `c18t28a_entry_keeps_its_bar_when_the_tempo_moves`, `c18t28a_entry_is_on_the_sequencers_step` |
 | C18-remix-76 | Quelle que soit la mesure d'où part la chanson, je ne l'entends pas avant l'endroit où je l'ai posée. | gêne | **en partie** : il manque deux lignes de 28B (plus bas) ; l'utilisateur n'entend encore aucun changement | moteur : `c18t28a_song_comes_in_further_in_after_its_wait`, `c18t28a_entry_follows_the_copy_made_during_the_wait` ; modèle : `RemixVoiceTest` |
@@ -22,7 +22,7 @@ Dans « fichiers: », ce lot n'a changé lui-même que : `NativeStems.kt`, `Anal
 
 mesure avant: 141 : l'écran attendait la fin du calage ; 193 : batterie décalée de 94 à 128 ms à la fin de la chanson ; 211 : entrée à 4,0 s au lieu de 7,0, 4,5 et 2,5 s selon le tempo ; 76 : 192068 images de silence au lieu de 48000 ; 125 : chanson comptée à la longueur d'un calage qui n'a pas lieu ; N1 : attaque douce de 3,78 à 6,28 dB trop bas
 
-mesure après: les six tests du moteur et les onze de l'appli sont verts, dans leurs tolérances
+mesure après: les six tests du moteur et ceux des cinq classes `C18t28a*` sont verts, dans leurs tolérances
 
 chemin: Remix, retirer la chanson pendant son calage | test: C18t28aRetirerPendantCalageTest#takingTheSongOffWhileItIsFittedDoesNotFreezeTheScreen
 chemin: Remix, chanson trop loin du tempo du morceau | test: C18t28aTropLoinTest#aSongTooFarToBeFittedLastsWhatIsHeard
@@ -45,7 +45,9 @@ corrige: AIL-44 | gravité: mineur
 
 Sans elles, le moteur reçoit 0 comme entrée et joue comme avant. `RemixVoiceTest#theSongComesInWhereItIsPlaced` (l. 42-43) attend encore l'ancien départ de `remixStemStart` : il reste juste pour cette fonction, non changée ; la phrase de 76 est portée par `RemixVoiceTest#aSongStartedFurtherInWaitsForItsPlaceThenComesInThere`, sur `remixEntry`.
 
-**125**, passer de `stretchFor` à `heardStretchFor` : `StemEdits.kt:116` (`remixSecondsPerStep`), `StemBoardRouter.kt:1071`, `RhythmViewModel.kt` vers 7105 et 7865. Garder `stretchFor` vers 6963 et 7016 : là, « différent de 1 » veut dire « à caler, ou trop loin ». Et `tempoLine` (`RemixScreen.kt:1443`) doit dire que la chanson garde sa vitesse quand `heardStretchFor` vaut 1 alors que `stretchFor` ne vaut pas 1.
+**125**, passer de `stretchFor` à `heardStretchFor` : `StemEdits.kt:116` (`remixSecondsPerStep`), `StemBoardRouter.kt:1071`, `RhythmViewModel.kt` vers 7865. Garder `stretchFor` vers 6963, 7016 et 7105 (sans elle, l'avis « Le tempo de ton morceau est trop loin de celui de la chanson pour la caler » ne sortirait plus) : là, « différent de 1 » veut dire « à caler, ou trop loin ». Et `tempoLine` (`RemixScreen.kt:1443`) doit dire que la chanson garde sa vitesse quand `heardStretchFor` vaut 1 alors que `stretchFor` ne vaut pas 1. De même `importNotes` (`SongImportSheet.kt`, vers 165-187) annonce qu'une chanson trop loin « suivra ton tempo » et compte sa longueur comme calée : déjà là avant ce lot.
+
+À vérifier par 28B avec la ligne de `StemEdits.kt:116` : après « Couper » sur une chanson trop loin (90 BPM dans un morceau à 200), les lignes des pistes dans la Structure s'arrêtent à 45 % du morceau, alors qu'on entend la chanson jusqu'au bout. L'échelle fausse était là avant ; la coupe au bon endroit la rend visible.
 
 **211**, `RhythmViewModel.kt:11835` (`pushTempo`) : `if (project.value.remix.followTempo) pushRemix()` devient `if (project.value.remix.followTempo) pushRemix() else if (project.value.remix.setId != null) pushRemixStart()`. Sans elle, une chanson qui ne suit pas le tempo garde pendant le décompte un départ compté à l'ancien tempo (sonde de la première relecture : de 120 à 60 BPM, entrée 4 s trop tôt). Ligne non essayée.
 
@@ -61,6 +63,7 @@ Aucun : chaque défaut avait son test rouge.
 
 ## Signalé
 - Première relecture (tête `6350742d0`) : 0 bloquant, 0 grave, un moyen dû au lot : « Couper la chanson à la fin » coupait encore une chanson trop loin du tempo comme si elle était calée (133 s au lieu de 60). Réparé dans `RemixOverrun.kt`, puis relu à neuf.
+- Deuxième relecture (tête `a4d0616e4`) : 0 bloquant, 1 grave dû au lot (141). En ôtant l'attente de l'écran, plusieurs calages pouvaient tourner ensemble (jusqu'à quatre dans le test), avec environ 300 Mo de plus chacun. Réparé dans `NativeStems.kt` : un seul calage à la fois dans toute l'appli, sans que la fermeture attende. Un calage commencé pour un tempo qui n'est plus voulu va toujours au bout, comme avant.
 - Fusion de `eq/c18t-33` : un conflit non annoncé dans `engine/host-tests/engine_tests.cpp` ; gardé le côté de ma branche (les lignes de N1).
 - Mon premier commit de cette fusion portait un nom de modèle dans sa ligne de fin : refait avant tout push. Rien n'en est sorti, aucun historique poussé n'a changé.
 

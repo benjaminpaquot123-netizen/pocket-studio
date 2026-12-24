@@ -328,11 +328,14 @@ class BenchEngineTest {
         pass(3_000)  // step 20: bar 2 of the song, step 4 of the pattern
         assertEquals(20, engine.songStep())
         assertEquals(4, engine.currentStep())
+        val before = vm.project.value.mixer.channels[0].volume
         vm.setChannelVolume(0, 0.3f)
         val lanes = vm.project.value.automation
         assertEquals("one curve, made by the gesture (notice: ${vm.notice.value})", 1, lanes.size)
         assertEquals("a volume moves along the song", com.pocketstudio.model.AutomationLane.SONG, lanes[0].mode)
-        assertEquals("one point, on the song's second bar", listOf(1), lanes[0].songValues.indices.filter { lanes[0].songValues[it] != null })
+        // C18-rythme-195: the point just before keeps what was heard up to the gesture (one point alone moved the whole song).
+        assertEquals("the song's second bar, and the one before it held", listOf(0, 1), lanes[0].songValues.indices.filter { lanes[0].songValues[it] != null })
+        assertEquals("the bar before the gesture keeps its volume", before, lanes[0].songValues[0]!!, 0.001f)
         assertEquals(0.3f, lanes[0].songValues[1]!!, 0.001f)
     }
 

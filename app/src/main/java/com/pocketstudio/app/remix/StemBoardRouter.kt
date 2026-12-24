@@ -433,7 +433,7 @@ class StemBoardRouter(
                         if (!updateLivePad(pcm, name, pad, bpm, colorOf(sel))) continue
                         done += pad
                         putOn(sel, pad)
-                        host.cutShelf()?.use(sel.setId, sel.stem, sel.startFrame, sel.endFrame, padUse(pad))
+                        host.cutShelf()?.use(sel.setId, sel.stem, sel.startFrame, sel.endFrame, padUse(sel, pad))
                     }
                     val said = when {
                         done.isEmpty() -> null
@@ -489,7 +489,7 @@ class StemBoardRouter(
      * have been put with other fades.
      */
     private fun alreadyOnLivePad(sel: StemSelection, p: Project): Pair<Int, String>? {
-        val kept = pieceOf(sel)?.padFiles.orEmpty().filter { (pad, file) -> file.isNotEmpty() && onLivePads[pad]?.let { it.second == file && it.first != sel } != true }
+        val kept = pieceOf(sel)?.padsAsCut.orEmpty().filter { (pad, file) -> file.isNotEmpty() && onLivePads[pad]?.let { it.second == file && it.first != sel } != true }
         val known = kept + onLivePads.filterValues { it.first == sel }.mapValues { it.value.second }
         return known.keys.sorted().firstNotNullOfOrNull { pad -> p.live.at(pad)?.takeIf { it.file == known[pad] }?.let { pad to it.name } }
     }
@@ -530,8 +530,8 @@ class StemBoardRouter(
         host.cutShelf()?.pieces(sel.setId, sel.stem)?.firstOrNull { it.start == sel.startFrame && it.end == sel.endFrame }
 
     /** What the shelf keeps of a piece just put on live pad [pad], the sound it holds with it. */
-    private fun padUse(pad: Int) =
-        com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.PAD, pad = pad).of(host.project().live.at(pad)?.file.orEmpty())
+    private fun padUse(sel: StemSelection, pad: Int) =
+        com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.PAD, pad = pad).of(host.project().live.at(pad)?.file.orEmpty(), listOf(sel.startFrame, sel.endFrame))
 
     /**
      * C18-remix-11: live pad [pad] of [p] still holds [sel]'s own sound: the very file it was given or, for a piece put
@@ -645,7 +645,7 @@ class StemBoardRouter(
     /** [sel] is at [landing]: its piece's badge says so (W9), the banner too (W8). */
     private fun landed(sel: StemSelection, landing: Landing, known: Map<Int, Pair<StemSelection, String>> = HashMap(onLivePads)) {
         val use = when (landing.kind) {
-            Landing.Kind.PAD -> padUse(landing.pad)
+            Landing.Kind.PAD -> padUse(sel, landing.pad)
             Landing.Kind.TRACK -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.TRACK, part = landing.part)
             Landing.Kind.LIVE -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.LIVE)
         }
@@ -702,7 +702,7 @@ class StemBoardRouter(
         val twins = host.cutShelf()?.pieces(sel.setId, sel.stem)?.filter { it.start == sel.startFrame && it.end == sel.endFrame }.orEmpty()
         val piece = twins.firstOrNull() ?: return emptyList()
         return piece.uses.filter { use -> twins.all { use in it.uses } }
-            .map { if (it.kind == com.pocketstudio.model.PieceUse.PAD) it.of(piece.padFiles[it.pad].orEmpty()) else it }
+            .map { if (it.kind == com.pocketstudio.model.PieceUse.PAD) it.of(piece.padFiles[it.pad].orEmpty(), piece.padCuts[it.pad]) else it }
     }
 
     /** [put] was taken back: its piece and the live pads say again what they said before it (the last mark pushes the oldest out). */

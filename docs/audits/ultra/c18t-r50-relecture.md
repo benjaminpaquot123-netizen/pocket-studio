@@ -25,4 +25,13 @@ Relecteur neuf (n'a pas écrit le lot), en lecture seule : `git diff 4b11f8c02d.
 ## Pas vérifié
 Aucun test joué, aucune compilation, aucun journal lu : les nombres de tests du rapport ne sont pas contrôlés. Captures non regardées. Hauteurs du constat 1 calculées, non mesurées. Reprise par cherry-pick non essayée. Traductions non relues par des personnes dont c'est la langue. Rien sur un vrai téléphone.
 
+## Septième commit
+relu : 132af54a502326fe6b61d9ae0b6fb9d859a26e2a (autre relecteur neuf, ce seul commit, par lecture)
+
+1. Mineur, rapport : la phrase y était encore « Non pris » : réglé.
+2. Mineur, `StemBoardRouter.kt:416` : la phrase échappe à la règle parce que « : » suit le numéro. Honnête : c'est un numéro de pad, un pluriel serait faux. Choix écrit au rapport.
+3. Mineur, style : un peu plus haché que l'ancienne phrase ; la phrase sœur au pluriel (l. 417) garde l'ancienne tournure. Laissé.
+
+Vérifié : clé identique au caractère près dans le code et les 14 catalogues, traductions et variables intactes, aucune trace de l'ancienne phrase hors des docs, `C18t03EnvoisTest` non affaibli, `CountWordsTest` non modifié, rien d'autre dans le commit. Pas vérifié par le relecteur : les tests eux-mêmes.
+
 Verdict : 0 bloquant, 0 grave

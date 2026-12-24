@@ -1,4 +1,4 @@
-relu : fe4a0ab9a9abcf159a4bf2eb5011e12a82aa0239
+relu : 9b337abd73b6a091f8091b9a72d0c8c7894efa92
 
 Relecture neuve du lot C18T-32, branche `eq/c18t-32`. Suite des relectures de 19ebb4cf et de 69981eb3.
 Méthode : lecture seulement (code, tests, historique, rapport, traductions). Aucun test, aucune compilation, aucun essai sur téléphone. « Tenu » veut dire : le code lu fait ce que dit la phrase d'acceptation ; l'état officiel reste « tenté ».
@@ -57,5 +57,7 @@ Non vérifié : les chiffres d'exécution (1030 tests, 48 sautés, 1 rouge ; 177
 ## Hors liste
 - H1 : AR 1222. Dans « Mes projets », une démo dont l'écoute rate semble ne rien dire. AR 5504 (vrais instruments) : non vérifié jusqu'au bout.
 - H2 : AR 3101. La carte du kit du tuto peut montrer comme une erreur le message « Dans la file d'attente » ; non rejoué.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de fe4a0ab9a9 à 9b337abd73. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-32-rapport.md`).
 
 Verdict : 0 bloquant, 0 grave

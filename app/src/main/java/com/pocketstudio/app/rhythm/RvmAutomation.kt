@@ -28,8 +28,8 @@ internal fun RhythmViewModel.setAutomationModeBody(index: Int, mode: Int) {
     session.edit { p ->
         p.copy(automation = p.automation.mapIndexed { i, l ->
             if (i != index || l.mode == mode) l
-            // Going per scene: every scene starts from the loop's steps.
-            else if (mode == AutomationLane.PER_SCENE) l.copy(mode = mode, sceneValues = p.allScenes.indices.associateWith { l.values })
+            // Going per scene: every scene never drawn starts from the loop's steps, the others keep theirs (C18-morceau-11).
+            else if (mode == AutomationLane.PER_SCENE) l.copy(mode = mode, sceneValues = p.allScenes.indices.associateWith { l.sceneValues[it] ?: l.values })
             else l.copy(mode = mode)
         })
     }
@@ -76,9 +76,10 @@ internal fun RhythmViewModel.removeAutomationBody(index: Int) {
     if (project.value.automation != before) saidDone(tr("Courbe retirée."))  // T17-40
 }
 
+/** « Vider »: the drawing shown goes (the loop's, the part's or the song's), the lane's settings and its other drawings stay (C18-morceau-12). */
 internal fun RhythmViewModel.clearAutomationBody(index: Int) {
     val before = project.value.automation
-    session.edit { p -> p.copy(automation = p.automation.mapIndexed { i, l -> if (i == index) AutomationLane(l.target) else l }) }
+    session.edit { p -> p.copy(automation = p.automation.mapIndexed { i, l -> if (i == index) l.emptied(p.scene) else l }) }
     pushAutomation()
     pushMixer(project.value)
     if (project.value.automation == before) return

@@ -156,10 +156,18 @@ object AudioEdits {
         val from = Math.round(punch.from * perStep)
         val newAt = punchNewAt(punch.clip, takeStart, perStep, rate)
         val fade = rate / 100
-        val sung = newAt + take.frames
         val bars = Math.round(punch.until * perStep)
+        // Sung again up to its last step, the voice counts no step more: the take stops there with it (C18T-74).
+        val steps = kotlin.math.ceil(voice.frames.toDouble() / voice.sampleRate * bpm / 15.0 - 1e-6).toInt()
+        val stepsEnd = oldAt + (steps * perStep + 1e-6).toLong()
+        // In the song nothing loops: a voice heard early keeps its last word whole.
+        val last = if (punch.clip.song && bars - stepsEnd > 1) bars else stepsEnd
+        @Suppress("NAME_SHADOWING")
+        val take = if (punch.until > punch.clip.start + steps || newAt + take.frames <= last) take
+        else Pcm(take.data.copyOf((last - newAt).coerceAtLeast(0L).toInt() * take.channels), take.channels, rate)
+        val sung = newAt + take.frames
         // The slope back to the voice ends with the last word (it is centred on the edge).
-        val until = if (sung < bars) sung - fade / 2 else bars
+        val until = minOf(sung - fade / 2, bars)
         if (until - from < fade) return null
         val pcm = punch(voice, take, oldAt = oldAt, newAt = newAt, from = from, until = until, fadeFrames = fade)
         return Passage(pcm, (oldAt - from).coerceAtLeast(0L).toDouble() / rate)

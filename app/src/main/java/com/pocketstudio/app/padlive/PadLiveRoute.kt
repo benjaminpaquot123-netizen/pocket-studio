@@ -26,6 +26,7 @@ import com.pocketstudio.app.ui.TempoActions
 import com.pocketstudio.app.ui.TempoSheet
 import com.pocketstudio.app.ui.liveActionsOf
 import com.pocketstudio.model.AutoTarget
+import kotlinx.coroutines.launch
 
 /**
  * Pad Live as the app opens it (home screen card → the « Live » project): the Live page's state
@@ -109,8 +110,13 @@ fun PadLiveRoute(
     var tempoOpen by rememberSaveable { mutableStateOf(false) }
     val p = live.project
     // T18-01, V2-136: the last take of this project, offered again once Pad Live was left and opened again.
-    val keptPerf = androidx.lifecycle.viewmodel.compose.viewModel<KeptPerf>()
-    val perf = keptPerf.follow(vm.projectId, live.take, p.song)
+    // Unconfined: leaving ends a take and lets its line go in one go (leaveLiveEndingTake), before any frame could see it.
+    LaunchedEffect(vm) {
+        launch(kotlinx.coroutines.Dispatchers.Unconfined) {
+            vm.take.collect { if (it is com.pocketstudio.app.live.TakeUi.Done) KeptPerf.note(vm.projectId, it, vm.project.value.song) }
+        }
+    }
+    val perf = KeptPerf.follow(vm.projectId, live.take, p.song)
     val perfAgain = perf != null && live.take !is com.pocketstudio.app.live.TakeUi.Done
     val ui = PadLiveUi(
         pads = p.live, states = states, page = p.padLive.shownPage,
@@ -205,7 +211,7 @@ fun PadLiveRoute(
                         } else vm.listenPerformance()
                     },
                     dismissTake = {
-                        keptPerf.forget(vm.projectId)
+                        KeptPerf.forget(vm.projectId)
                         vm.dismissPerformance()
                     },
                 ),

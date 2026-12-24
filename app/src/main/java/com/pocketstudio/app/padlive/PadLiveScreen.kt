@@ -1631,25 +1631,33 @@ internal suspend fun riserLoop(riserMs: Long, onLeft: (Float) -> Unit) {
     }
 }
 
-/** T18-01, V2-136: each project's last take, as long as the song is the one it wrote and ✕ was not touched. */
-internal class KeptPerf : androidx.lifecycle.ViewModel() {
+/**
+ * T18-01, V2-136: each project's last take, as long as the song is the one it wrote and ✕ was not touched. Kept as long as
+ * the app runs: opening another project clears every ViewModel. Main thread only.
+ */
+internal object KeptPerf {
     private class Kept(val done: com.pocketstudio.app.live.TakeUi.Done, val song: List<com.pocketstudio.model.SongPart>)
     private val kept = HashMap<String, Kept>()
-    private var closed: com.pocketstudio.app.live.TakeUi.Done? = null
+    /** Read by [follow]: ✕ on a take offered again changes nothing else the page reads. */
+    private val closes = androidx.compose.runtime.mutableIntStateOf(0)
+
+    /** The take [done] just wrote [song] in [project]. */
+    fun note(project: String, done: com.pocketstudio.app.live.TakeUi.Done, song: List<com.pocketstudio.model.SongPart>) {
+        kept[project] = Kept(done, song)
+    }
 
     /** The take to offer in [project], from the one shown now ([take]) and its [song]; null: none, or another one under way. */
     fun follow(project: String, take: com.pocketstudio.app.live.TakeUi, song: List<com.pocketstudio.model.SongPart>): com.pocketstudio.app.live.TakeUi.Done? {
-        if (take is com.pocketstudio.app.live.TakeUi.Done) {
-            if (take !== closed) kept[project] = Kept(take, song)
-            return take
-        }
+        closes.intValue
+        if (take is com.pocketstudio.app.live.TakeUi.Done) return take
         if (take !is com.pocketstudio.app.live.TakeUi.Ready || kept[project]?.song != song) kept.remove(project)
         return kept[project]?.done
     }
 
     /** ✕: not offered again. */
     fun forget(project: String) {
-        closed = kept.remove(project)?.done
+        kept.remove(project)
+        closes.intValue++
     }
 }
 

@@ -8,7 +8,7 @@ Choix : `docs/decisions/t18-01.md`.
 |---|---|---|---|
 | V1-085 | gêne | tenté | T1801RetoursDraftTest#theTextIsStillThereAfterATouchBesideAndGoneOnceSaved |
 | V2-081 | gêne | tenté | T1801DropAsksTest#throwingTheTakeAwayAsksFirst |
-| V2-136 | gêne | tenté | T1801PerfBarTest#theLastPerfCanBeHeardAgainOncePadLiveIsOpenedAgain ; #theLastPerfCanBeHeardAgainAfterAnotherProject ; #aPerfEndedByLeavingCanBeHeardAgain ; #closedOncePadLiveIsOpenedAgainItGoesAtOnce ; #aPerfClosedOrUndoneDoesNotComeBack ; T1801TakeKeptTest#aTakeWaitingIsStillThereAfterAnotherProject |
+| V2-136 | gêne | tenté | T1801PerfBarTest#theLastPerfCanBeHeardAgainOncePadLiveIsOpenedAgain ; #theLastPerfCanBeHeardAgainAfterAnotherProject ; #aPerfEndedByLeavingCanBeHeardAgain ; #closedOncePadLiveIsOpenedAgainItGoesAtOnce ; T1801TakeKeptTest#aTakeWaitingIsStillThereAfterAnotherProject |
 | V2-016 | gêne | tenté | T1801DoneBarPlaceTest#playTouchedWhereItWasPlaysAndUndoesNothing |
 | V1-030 | gêne | tenté | T1801CloseIsNotUndoTest#undoIsNotWhereCloseWas |
 | V2-084 | gêne | tenté | T1801PadSizeTest#thePadsAreNoSmallerAt130 |
@@ -31,7 +31,7 @@ tests: T1801RetoursDraftTest, T1801DropAsksTest, T1801DoneBarPlaceTest, T1801Clo
 
 fichiers: app/src/main/java/com/pocketstudio/app/padlive/PadLiveRoute.kt, app/src/main/java/com/pocketstudio/app/padlive/PadLiveScreen.kt, app/src/main/java/com/pocketstudio/app/padlive/PlayedTake.kt, app/src/main/java/com/pocketstudio/app/padlive/PlayedTakeSheet.kt, app/src/main/java/com/pocketstudio/app/retours/RetoursUi.kt, app/src/main/java/com/pocketstudio/app/ui/DoneBar.kt, app/src/test/java/com/pocketstudio/app/T1801DoneBarPlaceTest.kt, app/src/test/java/com/pocketstudio/app/T1801DropAsksTest.kt, app/src/test/java/com/pocketstudio/app/T1801PadSizeTest.kt, app/src/test/java/com/pocketstudio/app/T1801PerfBarTest.kt, app/src/test/java/com/pocketstudio/app/T1801RetoursDraftTest.kt, app/src/test/java/com/pocketstudio/app/T1801TakeKeptTest.kt, app/src/test/java/com/pocketstudio/app/padlive/C18t50PadLiveScreenTest.kt, docs/decisions/t18-01.md
 
-mesure avant: chaque test neuf échoue sur son commit rouge.
+mesure avant: chaque défaut a au moins un test qui échoue sur son commit rouge ; quatre tests neufs sont des gardes, verts dès le départ à la lecture (undoStillUndoesAndTheCardStillLetsItselfGo, aPerfClosedOrUndoneDoesNotComeBack, aTakeThrownAwayDoesNotComeBack, inPadLiveItIsSaidThereOnly).
 
 mesure après: hauteur d'un pad à 100 % / 130 % (dp) : 360 x 592 : 53,7 / 59,3 ; 360 x 640 : 65,7 / 71,3 ; 360 x 696 : 65,7 / 80 ; 360 x 740 : 76,7 / 82,3 ; 384 x 800 : 91,7 / 95,7 ; 412 x 867 : 108,3 / 111,7. Aucun nom coupé, « Plus » ouvert ou non.
 
@@ -62,6 +62,7 @@ corrige: V2-126 | gravité: moyen
 - Une prise en attente ne survit pas à l'arrêt de l'appli par le téléphone ; une prise encore en train de s'enregistrer quand le projet se ferme est perdue, comme avant.
 - Une seule prise est gardée : celle d'un autre projet la remplace, sans le dire (gêne, cas rare : relecture, constat 4 ; en garder plusieurs coûterait jusqu'à 23 Mo chacune).
 - Non pris (détail, consigne du 24/12) : deux placements très rapprochés, le second n'est plus protégé si on quitte à cet instant ; une perf commencée dans Pad Live et finie dans la page Live n'est pas proposée au retour (elle est écrite dans le morceau).
+- V2-084 n'est mesurée qu'à 130 % et sans « Perf gardée » à l'écran.
 
 ## Trouvé en route
 - « Acid-303-Loop » (allemand) coupé en plein mot à 100 % sur les pads de 55 dp : vu par CaptureMatrixPhone360Test, réparé avec V2-126 (rouge `a29dcc116`, vert `bb9d00de4`).

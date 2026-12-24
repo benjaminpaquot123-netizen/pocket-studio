@@ -17,8 +17,11 @@ object TrackRoles {
 
     private fun french(name: String) = DefaultNames.french(name) ?: name
 
-    /** « Basson » (and « bassoon »): the word holds « bass », the instrument is a melody's (C18-rythme-296). */
-    private val BASSOON = Regex("basso?ons?(?![a-z])")
+    /**
+     * « Basson » (and « bassoon »): the word holds « bass », the instrument is a melody's (C18-rythme-296). Its name in the
+     * app's other languages too (« Fagott », « fagotto »…): it plays low, and its notes must not make it a bass (AIL-36).
+     */
+    private val BASSOON = Regex("basso?ons?(?![a-z])|fagott?[eoi]?s?(?![a-z])|ファゴット|바순|巴松|बैसून|باصون")
 
     /** The number a copy takes (« Piano 2 »: the copy is what the original is, C18-rythme-292). */
     private val COPY_NUMBER = Regex(""" \d+$""")

@@ -62,25 +62,33 @@ fun StyleFamilies(
     tag: String, style: @Composable (StarterWizard.Style) -> Unit, open: Set<String> = emptySet(),
     /** Phase 36, Mode simple: « Calme (Chill, Lo-fi) » first (folded like the others: lot 1, one touch opens one). */
     calm: Boolean = false,
-) {
+) = StyleFamiliesIn(tag, { s, _ -> style(s) }, open, calm)
+
+/** [StyleFamilies] whose card is told the family it stands in (V1-142: Lo-fi is under « Calme » and under « Autres »). */
+@Composable
+internal fun StyleFamiliesIn(tag: String, style: @Composable (StarterWizard.Style, String) -> Unit, open: Set<String>, calm: Boolean) {
     val families = (if (calm) listOf(StarterWizard.CALM_FAMILY) else emptyList()) + StarterWizard.FAMILIES
     // Saved as a list (a set is not saveable as is). Every family folded at first (APK 181 opened
     // « Calme » in the Mode simple): only [open], the family of a style already chosen.
     var opened by rememberSaveable { mutableStateOf(families.filter { it in open }) }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         families.forEach { family ->
-            val styles = if (family == StarterWizard.CALM_FAMILY) StarterWizard.calmStyles() else StarterWizard.stylesOf(family)
+            val styles = stylesIn(family)
             if (styles.isEmpty()) return@forEach
             val isOpen = family in opened
             FamilyHeader(family, styles.size, isOpen, Modifier.testTag(if (family == StarterWizard.CALM_FAMILY) "${tag}_family_calm" else "${tag}_family_$family")) {
                 opened = if (isOpen) opened - family else families.filter { it in opened || it == family }
             }
             AnimatedVisibility(isOpen, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { styles.forEach { style(it) } }
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { styles.forEach { style(it, family) } }
             }
         }
     }
 }
+
+/** The styles under [family]'s header. */
+internal fun stylesIn(family: String): List<StarterWizard.Style> =
+    if (family == StarterWizard.CALM_FAMILY) StarterWizard.calmStyles() else StarterWizard.stylesOf(family)
 
 /** A family's icon and colour (mid tones, readable on the dark and the light panels), apart from the accent and the "playing" green. */
 internal fun familyLook(family: String): Pair<ImageVector, Color> = when (family) {

@@ -1,4 +1,4 @@
-relu : 6fc712255e290b5601f1cc64bd8219735c1334fc
+relu : d6320a8208200a43ed92f71fd9b730b63daf03b0
 
 # Relecture neuve : lot C18T-77
 
@@ -41,5 +41,12 @@ Après cette seconde lecture : seul le rapport a changé, aucun code.
 - Pas vérifié : les tests n'ont pas été rejoués par le relecteur.
 
 Après cette troisième lecture : seuls le rapport et les décisions ont changé, aucun code ni test.
+
+## Fusion de C18T-57A (00cd644ba), quatrième relecteur, neuf
+- Fusion exacte, rien de perdu ; dans `RemixScreen.kt`, les deux corrections vont ensemble dans les ordres suivis ; `cutClosed()` appelé deux fois est sans danger.
+- Mineur, déjà là avant la fusion, non rejoué : la même chanson redécoupée après « Accueil » et un retour par un autre onglet (l. 357, 369-370). Dit dans le rapport.
+- Mineur, théorique : une chanson demandée absente de la liste à l'ouverture laisserait l'ancien plateau jusqu'à la prochaine ouverture (l. 357, 362).
+
+Après cette quatrième lecture : seul le rapport a changé, aucun code ni test.
 
 Verdict : 0 bloquant, 0 grave

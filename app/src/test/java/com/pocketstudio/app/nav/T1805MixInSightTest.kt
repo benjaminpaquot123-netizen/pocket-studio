@@ -56,6 +56,7 @@ class T1805MixInSightTest {
         return n.boundsInRoot.height >= laid.height - 1f && laid.height > 0f
     }
 
+    /** [guide]: unfolded on the tab before; the Mix opens with it folded back. */
     private fun theVolumeIsInSight(name: String, scale: Float = 1f, guide: Boolean = false, curves: Boolean = true, remix: Boolean = false) {
         start(simple = false, scale = scale, guide = guide, curves = curves, remix = remix)
         shell.tap("tab_Mix")
@@ -68,13 +69,13 @@ class T1805MixInSightTest {
     @Test fun theVolumeShowsOnASmallPhone() = theVolumeIsInSight("640")
     @Test fun theVolumeShowsOnASmallPhoneInBigText() = theVolumeIsInSight("640_130", scale = 1.3f)
     @Test fun theVolumeShowsWithoutAnyCurve() = theVolumeIsInSight("640_no_curve", curves = false)
-    @Test @Config(qualifiers = "w360dp-h780dp-xhdpi") fun theVolumeShowsUnderTheGuide() = theVolumeIsInSight("780_guide", guide = true)
+    @Test @Config(qualifiers = "w360dp-h780dp-xhdpi") fun theVolumeShowsWhenTheGuideWasOpen() = theVolumeIsInSight("780_guide", guide = true)
     @Test @Config(qualifiers = "w360dp-h780dp-xhdpi") fun theVolumeShowsInBigText() = theVolumeIsInSight("780_130", scale = 1.3f)
 
     /** A remix: its song's tracks stay under, the volume shows all the same. */
     @Test fun theVolumeShowsOnARemix() = theVolumeIsInSight("remix_640", remix = true)
     @Test fun theVolumeShowsOnARemixInBigText() = theVolumeIsInSight("remix_640_130", scale = 1.3f, remix = true)
-    @Test @Config(qualifiers = "w360dp-h780dp-xhdpi") fun theVolumeShowsOnARemixUnderTheGuide() = theVolumeIsInSight("remix_780_guide", guide = true, remix = true)
+    @Test @Config(qualifiers = "w360dp-h780dp-xhdpi") fun theVolumeShowsOnARemixWhenTheGuideWasOpen() = theVolumeIsInSight("remix_780_guide", guide = true, remix = true)
     @Test @Config(qualifiers = "w360dp-h780dp-xhdpi") fun theVolumeShowsOnARemixOnATallerPhone() = theVolumeIsInSight("remix_780", remix = true)
 
     private fun theNamesShowLyingDown(name: String, scale: Float = 1f, guide: Boolean = false) {
@@ -94,7 +95,7 @@ class T1805MixInSightTest {
     }
 
     @Test @Config(qualifiers = "w780dp-h360dp-land-xhdpi") fun theNamesShowLying() = theNamesShowLyingDown("360")
-    @Test @Config(qualifiers = "w780dp-h360dp-land-xhdpi") fun theNamesShowLyingUnderTheGuide() = theNamesShowLyingDown("360_guide", guide = true)
+    @Test @Config(qualifiers = "w780dp-h360dp-land-xhdpi") fun theNamesShowLyingWhenTheGuideWasOpen() = theNamesShowLyingDown("360_guide", guide = true)
     @Test @Config(qualifiers = "w780dp-h360dp-land-xhdpi") fun theNamesShowLyingInBigText() = theNamesShowLyingDown("360_130", scale = 1.3f)
     @Test @Config(qualifiers = "w640dp-h360dp-land-xhdpi") fun theNamesShowLyingOnASmallPhone() = theNamesShowLyingDown("640x360")
     @Test @Config(qualifiers = "w891dp-h411dp-land-xhdpi") fun theNamesShowLyingOnABiggerPhone() = theNamesShowLyingDown("411")

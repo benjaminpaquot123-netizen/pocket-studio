@@ -291,11 +291,11 @@ fun MixerScreen(
     androidx.compose.foundation.layout.BoxWithConstraints(modifier) {
     val lying = lyingDown && maxWidth > maxHeight
     // Tour 7 (D3): upright, the console's faders give way so that « Voir les courbes » and « Ce qui joue » stand
-    // whole on the first screen, above the Guide's bar (the song's stems, in a remix, stay below as before).
+    // whole on the first screen, above the Guide's bar. A remix too (V1-122), its song's stems under the volume.
     val oneColumn = !com.pocketstudio.ui.twoPanes(maxWidth, maxHeight)
     val paneWidth = if (!oneColumn) (maxWidth - 12.dp) / 2 - 12.dp else maxWidth - 24.dp
     FitFaders(
-        fit = !lying && songTracks == null && maxHeight != Dp.Infinity, paneWidth = paneWidth, paneHeight = maxHeight - 24.dp,
+        fit = !lying && maxHeight != Dp.Infinity, paneWidth = paneWidth, paneHeight = maxHeight - 24.dp,
         fallback = consoleFaderHeight(maxHeight, lying),
         probe = fitProbe(strips, channels, lanesOn, automation.lanes.movingCount()), entry = entryProbe(automation.lanes.movingCount()),
         under = if (oneColumn) GAIN_PROBE else NOTHING,

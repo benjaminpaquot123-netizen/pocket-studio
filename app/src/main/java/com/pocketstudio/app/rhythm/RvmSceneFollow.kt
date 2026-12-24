@@ -20,9 +20,12 @@ internal fun RhythmViewModel.removeEmptySceneBody(index: Int) {
         _notice.value = tr("Arrête d'abord l'enregistrement pour supprimer une partie.")
         return
     }
+    val shown = (project.value.removeEmptyScene(index) ?: return).scene
     val map = { s: Int -> if (s > index) s - 1 else s }
-    val heard = sceneHeard()?.let(map)
-    followSceneMove(map)
+    // C18-live-100: the brick taken out was the one playing: what plays is the one shown in its place.
+    val follow = { s: Int -> if (s == index) shown else map(s) }
+    val heard = sceneHeard()?.let(follow)
+    followSceneMove(follow)
     // A Remix passage goes with its scene (REV-216, as for moveScene).
     session.edit(tag = EmptySceneGone(index)) { p ->
         val next = p.removeEmptyScene(index) ?: return@edit p

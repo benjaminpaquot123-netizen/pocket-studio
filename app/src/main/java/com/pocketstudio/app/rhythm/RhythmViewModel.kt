@@ -4356,7 +4356,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         // Playing: the song plays on (a part placed before the one on now moves it on); the screens show the new part at the next bar.
-        session.edit { made(it) }
+        // The screens left on their part (« Suivre » off) show it now: in the same step, or the first ↶ would only leave it.
+        val showNow = following && !_followSong.value
+        session.edit { q -> made(q).let { if (showNow) it.switchScene(target) else it } }
         followExportPart(p.song, map = newPart)
         if (following) followSongEdit { i, explicit -> songIndexAfterInsert(i, place, explicit) }
         selectScene(target)
@@ -9109,14 +9111,20 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     // --- Harmony (scale lock, chords, progressions, arpeggio, strum) -------------------------
 
+    /** The empty 303's root before the keys tried in a row, the one the last of them gave it, and that key. */
+    private var keyTried: Triple<Int, Int, Harmony>? = null
+
     fun setHarmony(harmony: Harmony) {
+        // C18-rythme-385: each key counts from the root the first one found (the nearest of the nearest climbs octaves).
         // BenStudio Test v36, SONS-21: the Acid line's root (« base ») follows the song's key, the nearest one to where it was.
         // PAD-HARMONIE-V38, HARMONIE-303: only while the 303 is still empty; a written line is never moved behind my back.
         session.edit { p ->
             val written = p.acid.steps.any { it.gate } || p.scenes.any { s -> s.acid.steps.any { it.gate } }
             val acid = if (harmony.scale == Scale.Off || written) p.acid else {
-                val shift = Math.floorMod(harmony.root - p.acid.root, 12).let { if (it > 6) it - 12 else it }
-                val root = (p.acid.root + shift).let { if (it < 24) it + 12 else if (it > 60) it - 12 else it }
+                val from = keyTried?.takeIf { (_, last, key) -> last == p.acid.root && key == p.harmony }?.first ?: p.acid.root
+                val shift = Math.floorMod(harmony.root - from, 12).let { if (it > 6) it - 12 else it }
+                val root = (from + shift).let { if (it < 24) it + 12 else if (it > 60) it - 12 else it }
+                keyTried = Triple(from, root, harmony)
                 p.acid.copy(root = root)
             }
             p.copy(harmony = harmony, acid = acid)
@@ -9131,16 +9139,19 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (NativeEngine.isAvailable && !_transport.value.playing) chord.forEach(::previewNote)
     }
 
+    /** Played as its notes are written: the arpeggio of « Arpège » goes with the notes it was made for. */
+    private fun NoteClip.asWritten(): NoteClip = copy(performance = performance.copy(arp = ArpMode.Off))
+
     fun applyProgression(progression: Progression) {
         val h = project.value.harmony
-        editNotes { it.withProgression(progression, h) }
+        editNotes { it.withProgression(progression, h).asWritten() }
         AppLog.add("Progression ${progression.label}")
     }
 
     /** The progression's roots as a bass line (eighth notes, in the bass) on the selected track. */
     fun applyBassLine(progression: Progression) {
         val h = project.value.harmony
-        editNotes { it.withBassLine(progression.degrees, h) }
+        editNotes { it.withBassLine(progression.degrees, h).asWritten() }
         AppLog.add("Ligne de basse ${progression.label}")
     }
 

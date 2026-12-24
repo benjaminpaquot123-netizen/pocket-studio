@@ -1,33 +1,39 @@
 package com.pocketstudio.app.live
 
 import androidx.compose.foundation.background
-import androidx.compose.ui.unit.sp
-import androidx.compose.foundation.systemGestureExclusion
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
@@ -40,8 +46,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.progressBarRangeInfo
@@ -50,7 +60,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.mixer.MacroKnobs
 import com.pocketstudio.app.mixer.XyPad
 import com.pocketstudio.app.session.Perf
@@ -67,7 +79,6 @@ import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.ProSlider
 import com.pocketstudio.ui.fadingHorizontalScroll
 import com.pocketstudio.ui.fadingVerticalEdges
-import com.pocketstudio.ui.pillColors
 import kotlin.math.roundToInt
 
 /** The pads' height on the Live page (their ends are written above and under, about 34 dp). */
@@ -95,8 +106,13 @@ fun LiveFx(
         // A short panel (a big text size, a small phone): no titles, the tools share the effects'
         // line, icons only, so that the pad keeps its room.
         val short = maxHeight < SHORT_PANEL
-        Column(Modifier.fillMaxSize().testTag("live_fx"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        val settings = state.settingsOpen
+        val alone = tools || maxHeight < SETTINGS_WITH_EFFECTS
+        Column(Modifier.fillMaxSize().testTag("live_fx"), verticalArrangement = Arrangement.spacedBy(if (short) 4.dp else 6.dp)) {
             when {
+                // V1-234: in a low panel the settings have the whole page (« Régler » and back close them); a higher one
+                // keeps « L'effet » over four of them.
+                settings && alone -> if (tools) LiveFxSafety(ui, actions, state, if (short) Modifier else Modifier.fillMaxWidth(), iconsOnly = short)
                 tools && short -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     LiveFxSafety(ui, actions, state, Modifier, iconsOnly = true)
                     EffectRow(ui, columns, column, state, Modifier.weight(1f))
@@ -108,23 +124,29 @@ fun LiveFx(
                 }
                 else -> EffectRow(ui, columns, column, state)
             }
-            if (!short) SectionTitle(tr("Comment il joue"))
-            PlayRow(state)
+            if (!settings) {
+                if (!short) SectionTitle(tr("Comment il joue"))
+                PlayRow(state)
+            }
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 when {
-                    column != null -> Scrolled { TrackFx(ui, column, actions, state, clock) }
-                    state.page == LivePage.HOLDS -> HoldsPage(ui, actions, state, clock)
-                    state.page == LivePage.ROLLS -> RollsPage(ui, actions, state)
+                    // C18T-17: each track has its own pads and buttons. Another track chosen mid-gesture: the
+                    // old ones go (they let go, or keep for their own track) and the new track is not touched.
+                    column != null -> Scrolled { key(column.channel) { TrackFx(ui, column, actions, state, clock) } }
+                    // C18T-17: on a small phone these two pages scroll as well, rather than crush their last buttons.
+                    state.page == LivePage.HOLDS -> ScrolledIfNeeded { room -> HoldsPage(ui, actions, state, clock, room) }
+                    state.page == LivePage.ROLLS -> ScrolledIfNeeded { RollsPage(ui, actions, state) }
                     // Tour 10, mo24: these two pages scroll like the others, so that on a short panel
                     // (big text, all the tools open) each slider keeps its full height instead of being squeezed or cut.
                     state.page == LivePage.DUB -> Scrolled { DubPage(ui, actions, state, clock) }
-                    state.page == LivePage.BUILD -> Scrolled { BuildPage(ui, actions, clock) }
+                    state.page == LivePage.BUILD -> ScrolledIfNeeded { room -> BuildPage(ui, actions, clock, room) }
                     state.page == LivePage.SETTINGS -> {
                         // T17-19: back closes the settings, not the Live page.
                         if (androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current != null) {
                             androidx.activity.compose.BackHandler { state.page = LivePage.PAD }
                         }
-                        Scrolled { SettingsPage(ui.project.liveFx, actions.setFxSettings) }
+                        // A short fade: the last setting in view stays plain to read.
+                        ScrolledIfNeeded(fade = 8.dp) { room -> SettingsPage(ui.project.liveFx, room, actions.setFxSettings) }
                     }
                     else -> Scrolled { PadPage(ui, actions, state) }
                 }
@@ -132,6 +154,12 @@ fun LiveFx(
         }
     }
 }
+
+/** The effects' settings are the page shown. */
+internal val LiveFxState.settingsOpen: Boolean get() = page == LivePage.SETTINGS && target < 0
+
+/** « L'effet » (48 dp and its gap) over four settings of 48 dp. */
+private val SETTINGS_WITH_EFFECTS = 252.dp
 
 /** Below this height the effects lose their titles and the tools share a line. */
 private val SHORT_PANEL = 300.dp
@@ -142,14 +170,28 @@ private fun Scrolled(content: @Composable () -> Unit) {
     Column(Modifier.fillMaxSize().fadingVerticalEdges(scroll).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
 }
 
-/** A section's title (« L'EFFET », « COMMENT IL JOUE »): a small accent bar, the words in capitals. */
+/**
+ * A page of buttons to hold: it scrolls only when it is taller than its room. Where everything
+ * fits, a finger that slides a little on a held button must not be taken for a scroll. The page
+ * is told the height it has.
+ */
 @Composable
-internal fun SectionTitle(text: String, modifier: Modifier = Modifier) {
+private fun ScrolledIfNeeded(fade: Dp = 24.dp, content: @Composable (room: Dp) -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
+    val room = maxHeight
+    val scroll = rememberScrollState()
+    val taller by remember { derivedStateOf { scroll.maxValue > 0 } }
+    Column(Modifier.fillMaxSize().fadingVerticalEdges(scroll, fade).verticalScroll(scroll, enabled = taller)) { content(room) }
+}
+
+/** A section's title (« L'EFFET », « COMMENT IL JOUE »): a small accent bar, the words in capitals. [close]: beside buttons, closer letters and margin. */
+@Composable
+internal fun SectionTitle(text: String, modifier: Modifier = Modifier, close: Boolean = false) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(3.dp, 14.dp).clip(RoundedCornerShape(2.dp)).background(Neon.Cyan))
         // Audit stage 1: smaller before a word is lost (« THE » for « THE EFFECT » at a big font size).
         com.pocketstudio.ui.FitText(
-            text.uppercase(), Modifier.padding(start = 8.dp), MaterialTheme.typography.labelMedium.copy(letterSpacing = 1.sp),
+            text.uppercase(), Modifier.padding(start = if (close) 5.dp else 8.dp),
+            MaterialTheme.typography.labelMedium.copy(letterSpacing = if (close) 0.25.sp else 1.sp),
             color = Neon.TextSecondary, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
         )
     }
@@ -293,6 +335,15 @@ private fun DjFilterXy(ui: LiveScreenUi, actions: LiveActions, state: LiveFxStat
             actions.performance(Perf.FILTER, x)
         },
         doubleTap = if (kept) unlock else null,
+        rest = Offset(AutoTarget.liveRest(AutoTarget.LIVE_FILTER), AutoTarget.liveRest(AutoTarget.LIVE_RESONANCE)),
+        // « Remettre » without a finger: always back to rest, the lock on or not; it never locks.
+        reset = {
+            state.djAt = null
+            if (kept) unlock() else {
+                actions.performance(Perf.FILTER, AutoTarget.liveRest(AutoTarget.LIVE_FILTER))
+                actions.performance(Perf.RESONANCE, AutoTarget.liveRest(AutoTarget.LIVE_RESONANCE))
+            }
+        },
     )
 }
 
@@ -323,11 +374,11 @@ private fun ReturnsXy(ui: LiveScreenUi, actions: LiveActions) {
 
 /** A held effect of the whole mix: the ViewModel's hold, its lock when the lock is on, its wait for the grid. */
 @Composable
-private fun FxHold(label: String, param: Int, tag: String, ui: LiveScreenUi, actions: LiveActions, state: LiveFxState, clock: () -> Int, modifier: Modifier) {
+private fun FxHold(label: String, param: Int, tag: String, ui: LiveScreenUi, actions: LiveActions, state: LiveFxState, clock: () -> Int, modifier: Modifier, height: Dp = HOLD_HEIGHT) {
     val wait = remember { StartWait(clock) }
     LatchButton(
         label, modifier, tag, locking = state.locked, latched = param in ui.fx.locks, active = ui.fx.on(param),
-        wait = wait, waitSteps = ui.project.liveFx.gridSteps,
+        height = height, wait = wait, waitSteps = ui.project.liveFx.gridSteps,
         hold = { on -> actions.hold(param, on) },
         latch = { actions.setLock(param, true) },
         unlatch = { actions.setLock(param, false) },
@@ -336,7 +387,11 @@ private fun FxHold(label: String, param: Int, tag: String, ui: LiveScreenUi, act
 
 /** « Tenus »: nine held effects of the whole mix, three by three; the kills on the last row. */
 @Composable
-private fun HoldsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState, clock: () -> Int) {
+private fun HoldsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState, clock: () -> Int, room: Dp) {
+    // A little lower on a usual phone, so that the three rows fit without scrolling; never under a finger's 48 dp.
+    val gap = if (room < HOLD_HEIGHT * 3 + 16.dp) 6.dp else 8.dp
+    // In whole pixels, rounded down: three rows rounded up would scroll for a pixel or two.
+    val height = with(LocalDensity.current) { ((room.roundToPx() - gap.roundToPx() * 2) / 3).toDp() }.coerceIn(48.dp, HOLD_HEIGHT)
     val rows = listOf(
         listOf(
             Triple(tr("Freinage"), AutoTarget.LIVE_TAPE_STOP, "live_hold_brake"),
@@ -354,14 +409,16 @@ private fun HoldsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
             Triple(tr("Sans aigus"), AutoTarget.LIVE_KILL_HIGH, "live_kill_2"),
         ),
     )
-    Column(Modifier.fillMaxWidth().testTag("live_holds"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxWidth().testTag("live_holds"), verticalArrangement = Arrangement.spacedBy(gap)) {
         rows.forEach { row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                row.forEach { (label, param, tag) -> FxHold(label, param, tag, ui, actions, state, clock, Modifier.weight(1f)) }
+                row.forEach { (label, param, tag) -> FxHold(label, param, tag, ui, actions, state, clock, Modifier.weight(1f), height) }
             }
         }
     }
 }
+
+private val HOLD_HEIGHT = 56.dp
 
 // --- Répéter (roll pads) -----------------------------------------------------------------------
 
@@ -378,9 +435,11 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
     val locking by rememberUpdatedState(state.locked)
     val act by rememberUpdatedState(actions)
     val gap = 8.dp
+    // In Arabic the pads are laid out from the right: the finger's place is read the same way.
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Column(
-            Modifier.fillMaxWidth().testTag("live_rolls").pointerInput(Unit) {
+            Modifier.fillMaxWidth().testTag("live_rolls").pointerInput(rtl) {
                 awaitEachGesture {
                     val down = awaitFirstDown()
                     val gapPx = gap.toPx()
@@ -388,7 +447,7 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
                         if (o.x < 0 || o.y < 0 || o.x > size.width || o.y > size.height) return null
                         val col = ((o.x + gapPx / 2) / ((size.width + gapPx) / 3f)).toInt().coerceIn(0, 2)
                         val row = ((o.y + gapPx / 2) / ((size.height + gapPx) / 2f)).toInt().coerceIn(0, 1)
-                        return rolls[row * 3 + col]
+                        return rolls[row * 3 + if (rtl) 2 - col else col]
                     }
                     if (isLatched) {
                         // Kept rolling: this touch lets it go.
@@ -522,43 +581,87 @@ private fun ReturnSlider(label: String, value: Float, modifier: Modifier, tag: S
  * line; armed, it lights and empties to that line) and the noise rising or falling.
  */
 @Composable
-private fun BuildPage(ui: LiveScreenUi, actions: LiveActions, clock: () -> Int) {
+private fun BuildPage(ui: LiveScreenUi, actions: LiveActions, clock: () -> Int, room: Dp) {
     val bar = ui.project.stepsPerBar
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        WideSlider(tr("Montée"), ui.fx.value(AutoTarget.LIVE_BUILD_UP), "live_build_up", Neon.Amber, actions.buildUp)
-        val armed = ui.fx.dropArmed
-        val amber = Neon.Amber
-        Box(
-            Modifier.fillMaxWidth().height(64.dp)
-                .then(if (armed) Modifier.shadow(12.dp, RoundedCornerShape(14.dp), clip = false, ambientColor = amber, spotColor = amber) else Modifier)
-                .clip(RoundedCornerShape(14.dp)).background(if (armed) amber else Neon.Red.copy(alpha = 0.85f))
-                .countdownBar({ if (armed) launchWaitLeft(clock(), bar) else null }, Color.Black.copy(alpha = 0.5f))
-                .clickable(onClick = actions.drop)
-                .testTag("live_drop").semantics { selected = armed },
-            contentAlignment = Alignment.Center,
-        ) {
-            // Armed: the longer words on two lines if need be (a narrow panel), never cut.
-            Text(
-                if (armed) tr("Drop à la prochaine mesure…") else tr("Drop"),
-                Modifier.padding(horizontal = 8.dp),
-                style = if (armed) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
-                color = if (armed) Color.Black else Color.White, maxLines = 2, textAlign = TextAlign.Center,
-            )
+    val noise: @Composable (Boolean, Modifier, Dp) -> Unit = { down, m, height ->
+        TapButton(
+            if (down) tr("↘ Bruit qui descend") else tr("↗ Bruit qui monte"), if (down) "live_downlifter" else "live_riser",
+            clock, bar, m, height,
+        ) { actions.riser(down) }
+    }
+    val slider: @Composable (Dp) -> Unit = { height ->
+        WideSlider(tr("Montée"), ui.fx.value(AutoTarget.LIVE_BUILD_UP), "live_build_up", Neon.Amber, height, actions.buildUp)
+    }
+    // V1-043: every button in view under the slider. Three lines, a little lower if need be; a panel too low for three
+    // lines of 48 dp: « Drop » and the two noises share one. Big text keeps the high ones: the page then scrolls.
+    if (room < BUILD_THREE_LINES && LocalDensity.current.fontScale <= 1.3f) {
+        val gap = if (room < 104.dp) 2.dp else 8.dp
+        val height = ((room - gap) / 2).coerceIn(48.dp, 64.dp)
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap)) {
+            slider(height)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                DropButton(ui, actions, clock, Modifier.weight(1f), height, narrow = true)
+                noise(false, Modifier.weight(1f), height)
+                noise(true, Modifier.weight(1f), height)
+            }
         }
+        return
+    }
+    val spare = (room - BUILD_THREE_LINES).coerceAtLeast(0.dp)
+    val line = (48.dp + spare / 3).coerceAtMost(56.dp)
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        slider(line)
+        DropButton(ui, actions, clock, Modifier.fillMaxWidth(), (room - 16.dp - line * 2).coerceIn(48.dp, 64.dp), narrow = false)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TapButton(tr("↗ Bruit qui monte"), "live_riser", clock, bar, Modifier.weight(1f)) { actions.riser(false) }
-            TapButton(tr("↘ Bruit qui descend"), "live_downlifter", clock, bar, Modifier.weight(1f)) { actions.riser(true) }
+            noise(false, Modifier.weight(1f), line)
+            noise(true, Modifier.weight(1f), line)
         }
     }
 }
 
-/** A wide slider for a finger (56 dp): filled from the left, its name and value inside; it stays where it is let go. */
+/** « Montée » on three lines of 48 dp, 8 dp between them. */
+private val BUILD_THREE_LINES = 160.dp
+
+/** « Drop », armed until the next bar line; [narrow]: a third of the line, its words smaller before they are cut. */
 @Composable
-private fun WideSlider(label: String, value: Float, tag: String, accent: Color, set: (Float) -> Unit) {
+private fun DropButton(ui: LiveScreenUi, actions: LiveActions, clock: () -> Int, modifier: Modifier, height: Dp, narrow: Boolean) {
+    val bar = ui.project.stepsPerBar
+    val armed = ui.fx.dropArmed
+    val amber = Neon.Amber
+    Box(
+        modifier.height(height)
+            .then(if (armed) Modifier.shadow(12.dp, RoundedCornerShape(14.dp), clip = false, ambientColor = amber, spotColor = amber) else Modifier)
+            .clip(RoundedCornerShape(14.dp)).background(if (armed) amber else Neon.Red.copy(alpha = 0.85f))
+            .countdownBar({ if (armed) launchWaitLeft(clock(), bar) else null }, Color.Black.copy(alpha = 0.5f))
+            .clickable(onClick = actions.drop)
+            .testTag("live_drop").semantics { selected = armed },
+        contentAlignment = Alignment.Center,
+    ) {
+        val words = if (armed) tr("Drop à la prochaine mesure…") else tr("Drop")
+        val color = if (armed) Color.Black else Color.White
+        if (narrow) {
+            com.pocketstudio.ui.FitText(
+                words, Modifier.padding(horizontal = 6.dp), if (armed) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleLarge,
+                color = color, maxLines = 2, textAlign = TextAlign.Center,
+            )
+        } else {
+            // Armed: the longer words on two lines if need be (a narrow panel), never cut.
+            Text(
+                words, Modifier.padding(horizontal = 8.dp),
+                style = if (armed) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
+                color = color, maxLines = 2, textAlign = TextAlign.Center,
+            )
+        }
+    }
+}
+
+/** A wide slider for a finger ([height] high): filled from the left, its name and value inside; it stays where it is let go. */
+@Composable
+private fun WideSlider(label: String, value: Float, tag: String, accent: Color, height: Dp = 56.dp, set: (Float) -> Unit) {
     val change by rememberUpdatedState(set)
     val rail = Neon.SurfaceHigh
     Box(
-        Modifier.fillMaxWidth().height(56.dp).clip(RoundedCornerShape(14.dp)).testTag(tag)
+        Modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(14.dp)).testTag(tag)
             .semantics {
                 contentDescription = label
                 progressBarRangeInfo = ProgressBarRangeInfo(value.coerceIn(0f, 1f), 0f..1f)
@@ -610,8 +713,11 @@ internal fun beatsLabel(beats: Double): String = when {
 
 /** The effects' settings (⚙): when held effects start, how they end, their lengths. */
 @Composable
-private fun SettingsPage(s: LiveFxSettings, set: (LiveFxSettings) -> Unit) {
-    Column(Modifier.fillMaxWidth().testTag("live_fx_settings_page"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+private fun SettingsPage(s: LiveFxSettings, room: Dp, set: (LiveFxSettings) -> Unit) {
+    // The edge of the page falls on a setting's title, never across its choices: the air is shared between the settings.
+    val whole = ((room + 2.dp) / 50.dp).toInt()
+    val gap = if (whole > 0 && room - 50.dp * whole > 18.dp) (room - 18.dp) / whole - 48.dp else 2.dp
+    Column(Modifier.fillMaxWidth().testTag("live_fx_settings_page"), verticalArrangement = Arrangement.spacedBy(gap)) {
         Choices(tr("Un effet tenu démarre"), "grid", s.grid, listOf(tr("Tout de suite"), tr("À la double croche"), tr("Au temps"))) { set(s.copy(grid = it)) }
         Choices(
             tr("Quand on lâche Hachoir, À l'envers, Demi-tempo ou Répéter"), "release", s.release,
@@ -633,18 +739,57 @@ private fun SettingsPage(s: LiveFxSettings, set: (LiveFxSettings) -> Unit) {
     }
 }
 
+/**
+ * A setting: its title, its choices under it. V1-234: 48 dp in all, so that several are in view in a low panel; each
+ * choice is still 48 dp high for the finger, its pill drawn at the bottom, under the title.
+ */
 @Composable
 private fun Choices(title: String, key: String, chosen: Int, labels: List<String>, choose: (Int) -> Unit) {
-    Text(title, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary)
-    Row(Modifier.fillMaxWidth().fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        labels.forEachIndexed { i, label ->
-            FilterChip(
-                selected = i == chosen, onClick = { choose(i) }, label = { Text(label, maxLines = 1) },
-                colors = pillColors(Neon.Cyan), modifier = Modifier.testTag("live_set_${key}_$i"),
-            )
+    val style = MaterialTheme.typography.bodySmall
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        // One line, a little smaller if need be; a title too long for that has two, and its setting grows.
+        val room = constraints.maxWidth
+        val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+        val oneLine = remember(title, room, style) { measurer.measure(title, style.copy(fontSize = 10.sp), maxLines = 1, softWrap = false).size.width <= room }
+        Layout({
+            // The title says what its choices set: no « ? » to add (ScreenScanTest census, HELP).
+            com.pocketstudio.ui.FitText(title, Modifier.semantics { set(com.pocketstudio.ui.HelpAbout, listOf("live_set_${key}_#")) }, style, color = Neon.TextPrimary, maxLines = if (oneLine) 1 else 2, min = 10.sp)
+            Row(Modifier.fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                labels.forEachIndexed { i, label ->
+                    val on = i == chosen
+                    val press = remember { MutableInteractionSource() }
+                    Box(
+                        Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp)
+                            .selectable(on, press, indication = null, role = Role.RadioButton) { choose(i) }.testTag("live_set_${key}_$i"),
+                        contentAlignment = Alignment.BottomCenter,
+                    ) {
+                        Box(
+                            Modifier.heightIn(min = CHOICE_PILL).widthIn(min = 48.dp).clip(RoundedCornerShape(CHOICE_PILL / 2))
+                                .background(if (on) Neon.Cyan else Neon.SurfaceHigh.copy(alpha = 0.55f)).indication(press, ripple()).padding(horizontal = 12.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(label, style = MaterialTheme.typography.labelLarge, color = if (on) Neon.OnAccent else Neon.TextSecondary, maxLines = 1)
+                        }
+                    }
+                }
+            }
+        }) { parts, c ->
+            val words = parts[0].measure(c.copy(minWidth = 0, minHeight = 0))
+            val pills = parts[1].measure(c.copy(minHeight = 0))
+            // The title goes over the empty top of the choices, never over their pills (higher with a big text).
+            val over = (48.dp.roundToPx() - CHOICE_PILL.roundToPx()).takeIf { pills.height <= 48.dp.roundToPx() && CHOICE_PILL.toPx() >= PILL_TEXT.toPx() } ?: 0
+            val height = maxOf(pills.height, words.height + pills.height - over)
+            layout(c.maxWidth, height) {
+                pills.placeRelative(0, height - pills.height)
+                words.placeRelative(0, height - pills.height + over - words.height)
+            }
         }
     }
 }
+
+/** A setting's choice, as drawn (the finger has 48 dp); a text higher than [PILL_TEXT] makes it grow. */
+private val CHOICE_PILL = 30.dp
+private val PILL_TEXT = 26.sp
 
 // --- A track -----------------------------------------------------------------------------------
 
@@ -686,6 +831,11 @@ private fun TrackFx(ui: LiveScreenUi, c: LiveColumn, actions: LiveActions, state
                     actions.setSend(c.channel, 0, x)
                     actions.setSend(c.channel, 1, y)
                 },
+                // A new track's sends: dry.
+                reset = {
+                    actions.setSend(c.channel, 0, 0f)
+                    actions.setSend(c.channel, 1, 0f)
+                },
             )
         }
         XyMode.WOBBLE -> {
@@ -703,6 +853,11 @@ private fun TrackFx(ui: LiveScreenUi, c: LiveColumn, actions: LiveActions, state
                 move = { x, y ->
                     actions.setInsertParam(c.channel, wobble, 0, x)
                     actions.setInsertParam(c.channel, wobble, 1, y)
+                },
+                // The Wobble as it is when it is added.
+                reset = {
+                    actions.setInsertParam(c.channel, wobble, 0, EffectType.WOBBLE.defaults[0])
+                    actions.setInsertParam(c.channel, wobble, 1, EffectType.WOBBLE.defaults[1])
                 },
             )
         }

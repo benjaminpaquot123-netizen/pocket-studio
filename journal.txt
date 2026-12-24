@@ -1,0 +1,1 @@
+Mode boost refusé : PS_JUGE_BOOST=1 ligne « boost: actif » expirée le 2026-12-23 23:59 (heure belge) dans docs/audits/ultra/EN-COURS.md : écrire la ligne « boost: actif <date> [jusqu'à <date> <HH:MM>] » (avec sa raison) ou retirer PS_JUGE_BOOST.

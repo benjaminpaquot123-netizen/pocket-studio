@@ -1,0 +1,3 @@
+joue: bash scripts/bench/fusion-equipes.sh rep banc-marge banc-lots
+duree: 1 s
+boost: actif (PS_JUGE_BOOST)

@@ -1,2 +1,0 @@
-route=mixer/tab_Mix
-nouvelle=1

@@ -1,11 +1,14 @@
 package com.pocketstudio.app.ui
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.human.BenchEngine
 import com.pocketstudio.app.library.MySoundLibrary
@@ -35,6 +38,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /** Lot C18T-77: what finished lots (N4, 42, 06, N5) left to do in AppRoot.kt and on the live pads. */
@@ -206,8 +210,7 @@ class C18t77LeftoversTest {
 
     // Lot 06 (V1-038, V1-039, V1-212): the sound chooser of a live pad.
 
-    @Test
-    fun theChooserKeepsAllMySoundsWhateverTheFamily() {
+    private fun mineUnderSnares() {
         File(h.app.filesDir, "mysounds").deleteRecursively()
         NativeEngine.sink = BenchEngine()
         val pcm = Pcm(FloatArray(48_000) { i -> if (i < 4_800) 0.5f else 0f }, 2, 48_000)
@@ -222,9 +225,32 @@ class C18t77LeftoversTest {
         shell.tap("padlive_pick_back")
         shell.tap("padlive_pick_shelf_mine")
         assertTrue("my sounds", shell.reached(10_000) { shell.has("padlive_pick_sound_use_0") })
+    }
+
+    @Test
+    fun theChooserKeepsAllMySoundsWhateverTheFamily() {
+        mineUnderSnares()
         val shown = shell.textOf("padlive_pick")
         assertTrue("my kick is gone: $shown", "Mon kick" in shown)
         assertTrue("the family chosen first: $shown", shown.indexOf("Ma caisse") in 0 until shown.indexOf("Mon kick"))
+    }
+
+    /** The list shows other families than the one chosen: each sound wears its own icon and colour, as in the library. */
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun aKickListedUnderTheSnaresKeepsItsOwnLook() {
+        mineUnderSnares()
+        val sheet = compose.onNodeWithTag("padlive_pick")
+        val origin = sheet.fetchSemanticsNode().boundsInRoot.topLeft
+        val picture = sheet.captureToImage().toPixelMap()
+        // The icon's square, at the left of the row of « Poser ».
+        fun look(i: Int): List<Float> {
+            val y = (compose.onNodeWithTag("padlive_pick_sound_use_$i").fetchSemanticsNode().boundsInRoot.center.y - origin.y).toInt()
+            val dots = (44 until 100).flatMap { x -> (y - 24 until y + 24).map { picture[x, it] } }
+            return listOf(dots.map { it.red }.average().toFloat(), dots.map { it.green }.average().toFloat(), dots.map { it.blue }.average().toFloat())
+        }
+        val apart = look(0).zip(look(1)) { a, b -> kotlin.math.abs(a - b) }.max()
+        assertTrue("my kick wears the snare's look: ${look(0)} and ${look(1)}", apart > 0.05f)
     }
 
     // Lot N5: a bassoon is no bass.

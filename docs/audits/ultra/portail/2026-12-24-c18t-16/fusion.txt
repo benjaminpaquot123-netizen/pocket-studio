@@ -1,0 +1,22 @@
+fusion: 7b608d3dedc1597fdb51a398f00cd5d761362ad0
+branche: eq/c18t-16
+tete: 9783f0f115742e86792e0d07151952fd4822f8f2
+relecture: docs/audits/ultra/c18t-16-relecture.md
+relu: bb66d35e21bab41dc54413b7644a619cb13835c0
+filtres: *C18t16* *AbSameLevelTest
+paquet: 02 04 18 16 05 08 03 38 09 17 07 06 25 15 63 12 14 13 19 30 93 58 36 73 39 92 20 59 40 64 31 61 21 67 46 32 65 72 70 60 62 48 75 51 55 34 66 37 27 80 n1 26 68 69 33 11 n2 44
+selftest commun: docs/audits/ultra/portail/2026-12-24-c18t-02
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

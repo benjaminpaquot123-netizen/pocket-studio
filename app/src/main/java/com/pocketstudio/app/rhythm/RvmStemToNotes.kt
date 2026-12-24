@@ -44,9 +44,14 @@ internal fun RhythmViewModel.voiceToNotesBody() = stemToNotes(voice = true, acid
 /** [scene]: the brick it was asked from, the notes land there whatever is shown when they are ready (C18-remix-127). */
 internal fun RhythmViewModel.stemToNotes(voice: Boolean, acid: Boolean, scene: Int = project.value.scene) {
     if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return
-    val source = songStems() ?: return whenSongRead { stemToNotes(voice, acid, scene) }
     val p = project.value
     val bricks = p.allScenes
+    val source = songStems() ?: return whenSongRead {
+        when (val at = brickNow(scene, bricks)) {
+            null -> _sampleTask.value = SampleTask.Failed(tr("Cette brique n'existe plus."))
+            else -> stemToNotes(voice, acid, at)
+        }
+    }
     val rate = OfflineExport.SAMPLE_RATE
     val part = p.song.indexOfFirst { it.scene == scene }
     val step0 = if (part >= 0) p.songStepOf(part) else p.remix.atStep

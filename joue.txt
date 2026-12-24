@@ -1,2 +1,2 @@
 joue: bash scripts/bench/garde-transverse.sh
-duree: 1062 s
+duree: 1031 s

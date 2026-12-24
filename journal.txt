@@ -1,2 +1,2 @@
-garde-transverse: 48 classes, 757 tests, 16 min
+garde-transverse: 48 classes, 757 tests, 15 min
 garde-transverse: VERT

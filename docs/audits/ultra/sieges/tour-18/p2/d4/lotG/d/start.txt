@@ -1,0 +1,8 @@
+lang=it
+device=phone360
+font=200
+mode=simple
+gestes.max=120
+mission=voix
+timeout.minutes=30
+niveau=1

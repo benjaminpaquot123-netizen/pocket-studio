@@ -1,0 +1,8 @@
+lang=zh-CN
+device=foldable
+font=100
+mode=simple
+gestes.max=120
+mission=mon-morceau
+timeout.minutes=30
+niveau=2

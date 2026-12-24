@@ -103,6 +103,61 @@ class C18t82ChangeOfMindTest {
         assertTrue("B still plays its synth sound; read: $read; said: ${vm.notice.value}", "pack-b" in read)
     }
 
+    /** Track 2 is still reading « A » when track 1 asks for « B », refused; then [then], and A's read ends ([aReads]: well). */
+    private fun refusedDuringTheRead(aReads: Boolean, then: (RhythmViewModel) -> Unit): RhythmViewModel {
+        val hold = CountDownLatch(1)
+        val entered = CountDownLatch(1)
+        val vm = open(Project().addTrack()!!)
+        vm.multiManifest = { _, pack -> manifest(pack) }
+        vm.multiLoader = { _, pack ->
+            if (pack == "pack-a") {
+                entered.countDown()
+                hold.await(30, TimeUnit.SECONDS)
+                if (!aReads) throw java.io.IOException("damaged")
+            }
+            read += pack
+            MultiBank(pack, 1, manifest(pack).instrument!!, listOf(NativeSample.createCompact(FloatArray(96), 1, 48_000)!!))
+        }
+        vm.useMultiInstrument("pack-a", "A", "Piano", id = 1)
+        waitUntil("A is never read") { entered.count == 0L }
+        vm.useMultiInstrument("pack-b", "B", "Piano", id = 0)
+        waitUntil("B is not refused") { "Trop d'instruments" in vm.notice.value.orEmpty() }
+        vm.dismissNotice()
+        then(vm)
+        idle(300)
+        hold.countDown()
+        idle(2_000)
+        return vm
+    }
+
+    /** B refused while A is read, then A's track put on another sound: A's room goes to B once its read ends. */
+    @Test
+    fun theInstrumentRefusedWhileTheOtherIsReadPlaysOnceItsTrackLeavesIt() {
+        val vm = refusedDuringTheRead(aReads = true) {
+            it.selectTrack(1)
+            it.selectSynthEngine(0)
+        }
+        assertTrue("B still plays its synth sound; read: $read; said: ${vm.notice.value}", "pack-b" in read)
+        assertTrue("said again: ${vm.notice.value}", "Trop d'instruments" !in vm.notice.value.orEmpty())
+    }
+
+    /** B refused while A is read, and A cannot be read: its room goes to B. */
+    @Test
+    fun theInstrumentRefusedWhileTheOtherIsReadPlaysWhenThatOneCannotBeRead() {
+        val vm = refusedDuringTheRead(aReads = false) {}
+        assertTrue("B still plays its synth sound; read: $read; said: ${vm.notice.value}", "pack-b" in read)
+    }
+
+    /** B still has no room after another change of the tracks: it is not said again. */
+    @Test
+    fun aRefusalIsSaidOnce() {
+        val vm = refusedDuringTheRead(aReads = true) {}
+        vm.instrumentsChanged()
+        idle(800)
+        assertTrue("B has no room; read: $read", "pack-b" !in read)
+        assertTrue("said again: ${vm.notice.value}", "Trop d'instruments" !in vm.notice.value.orEmpty())
+    }
+
     @Test
     fun control_theInstrumentChosenOnceTheOtherIsReadyPlays() {
         val vm = changeOfMind(duringTheRead = false)

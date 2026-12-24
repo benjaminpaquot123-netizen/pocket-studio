@@ -2364,8 +2364,16 @@ fun AppRoot() {
                 remixHome = true
             },
             missions = {
-                launch.choose(comeBack = true)
-                modeAsk = if (noProject) START_MISSIONS_NEW else START_MISSIONS
+                // C18T-56, V1-050: « Reprendre » takes the first song up where it is; begun, it is chosen how.
+                if (!noProject && com.pocketstudio.app.onboarding.firstSongGoesOn(rhythmVm)) {
+                    launch.choose()
+                    toolPage = null
+                    tab = AppTab.Morceau
+                    guideOpen = true
+                } else {
+                    launch.choose(comeBack = true)
+                    modeAsk = if (noProject) START_MISSIONS_NEW else START_MISSIONS
+                }
             },
             // Audit ultra round 2, n° 21 (seat B b, a guitarist): the microphone's page of the project, one touch away.
             voice = if (noProject) null else ({ openScope.launch(kotlinx.coroutines.Dispatchers.Main.immediate) {

@@ -1331,7 +1331,7 @@ private fun StepGrid(
                             val of = rollStep
                             val spreadsTo = project.drums.lanes[lane].loopSteps(project.drums.steps).coerceAtMost(project.drums.steps)
                             RollMenu(sheetHit, of % per + 1, close = { rollStep = -1 },
-                                softenAll = if (tutoActive) com.pocketstudio.app.tuto.TutoHints.soften?.invoke(project)?.takeIf { it.cells[lane].orEmpty().size > 1 }?.all else null,
+                                softenAll = if (tutoActive) com.pocketstudio.app.tuto.TutoHints.soften?.invoke(project)?.takeIf { !it.cells[lane].isNullOrEmpty() && it.cells.values.sumOf { c -> c.size } > 1 }?.all else null,
                                 force = { actions.setHitVelocity(of, it) }, roll = { n, r -> actions.setRoll(of, n, r) }, burst = { actions.burst(of, it) },
                                 chance = { actions.setHitChance(of, it) }, simple = simple,
                                 offset = { actions.setHitOffset(of, it) },

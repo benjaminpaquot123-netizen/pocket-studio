@@ -54,16 +54,18 @@ Déjà faits : aucun. Non pris : V1-181 hors de `WizardScreen.kt` (PartySounds.k
 - Le champ de recherche, toujours ouvert, poussait des boutons hors de l'écran en très grand texte : `L31GuideMelodyInReachTest#frenchPhoneAt200` et `L31PlusTilesSeenTest#hindiSmallPhoneAt200`, verts sur la base, rouges avec le lot, verts depuis abef2f39 (la recherche s'ouvre par un bouton).
 - À savoir : `inVeryLargeTextTheSearchPushesNoFamilyOffTheScreen` était rouge parce que le bouton manquait ; sa vérification « la famille est visible » était déjà vraie. La vraie preuve du défaut, ce sont les deux tests ci-dessus.
 
-## Laissé, vu par la relecture (mineurs)
+## Laissé, vu par la relecture
+- **Moyen**, non corrigé : dans l'assistant, le message d'un pack raté (ou « Pas téléchargé : … ») reste au bas de toutes les pages, jusqu'à 140 dp, et revient à la réouverture, jusqu'à un nouveau téléchargement ou un passage par la bibliothèque. Gêne en paysage ou en grand texte non mesurée.
+- Les suivants sont mineurs.
 - C18-fichiers-18 : le pack attend son tour, il ne passe pas devant (la file est dans un autre fichier). Un pack déjà arrivé reste nommé « dans la file d'attente » jusqu'à la fin de la file ; le téléchargement automatique de l'assistant peut montrer ce message sans aucun toucher. Une mise à jour d'un pack déjà installé, demandée pendant la file, est écartée.
-- C18-fichiers-17 : un téléchargement neuf, même automatique, efface un bilan pas encore lu ; un bilan lu seulement dans l'assistant revient dans la bibliothèque, et suit l'utilisateur de page en page.
+- C18-fichiers-17 : un téléchargement neuf, même automatique, efface un bilan pas encore lu ; un bilan lu seulement dans l'assistant revient dans la bibliothèque. Un pack repris avec succès peut encore être nommé en échec si un autre téléchargement tournait à la reprise.
 - C18-fichiers-16 : une course étroite reste possible dans `refreshPacks`.
 - V1-141 : un vide réduit reste sous le texte (familles à portée du pouce). V1-139 : la place de la carte reste vide une fois les sons arrivés.
 - V1-163 : le message n'a pas de croix ; il part au changement de page.
 - V1-162 : la durée affichée une fois le morceau créé n'est pas contrôlée.
 - C18-moteur-35 : casque débranché pendant la toute première préparation d'un extrait, l'écoute part sur le haut-parleur. Le lecteur du Guide, du tuto et du Pad Live n'est pas vérifié au débranchement.
-- Accessibilité : les messages de l'assistant ne sont pas annoncés d'eux-mêmes par TalkBack ; la croix de la recherche dit « Effacer » alors qu'elle la ferme.
-- Hors liste, à trier par le chef : dans « Mes projets », une écoute de démo ratée semble rester muette (`AppRoot.kt` vers 1222, lu, non rejoué).
+- Accessibilité : les messages de l'assistant ne sont pas annoncés d'eux-mêmes par TalkBack ; la croix de la recherche dit « Effacer » alors qu'elle la ferme ; la loupe ne dit pas si la recherche est ouverte.
+- Hors liste, à trier par le chef : dans « Mes projets », une écoute de démo ratée semble rester muette (`AppRoot.kt` vers 1222, lu, non rejoué) ; la carte du kit du tuto (`AppRoot.kt` vers 3101) peut montrer comme une erreur le message « Dans la file d'attente » (lu, non rejoué).
 - Banc : un siège qui ouvre la recherche puis fait défiler la page peut se figer (`HumanTester.followTextDialogs` coupe les attentes dès qu'un champ de texte est dans une fenêtre). Aucun siège ne le fait aujourd'hui.
 
 ## Clés orphelines (hors de ma liste, à retirer par le chef)
@@ -76,5 +78,5 @@ Toutes jouées sur le code final, sauf mention.
 - `Tour8KeyboardBigFontTest#phone360At200`, rouge hérité avant la fusion, est vert depuis la fusion de l'intégration.
 - `:project-model:test` entier : 1776 tests, 1 rouge, `I18nCatalogTest#noTranslationIsLeftUnused` : 5 textes orphelins, 4 d'autres lots et 1 du mien (ci-dessus).
 - Self-test du banc : 401 verts, 0 rouge, 168 sautés.
-- Première lecture neuve de la tête fusionnée (19ebb4cf) : 0 bloquant, 0 grave. Deux de ses points moyens sont corrigés ensuite, rouge puis vert (12e7b22e, 55a7aa96) : le Retour du téléphone fermait tout l'assistant quand la recherche était ouverte ; un pack à qui l'appli avait promis son tour disparaissait sans un mot quand on arrêtait la file.
+- Première lecture neuve de la tête fusionnée (19ebb4cf) : 0 bloquant, 0 grave. Deux de ses trois points moyens sont corrigés ensuite, rouge puis vert (12e7b22e, 55a7aa96), le troisième reste (premier point de « Laissé ») : le Retour du téléphone fermait tout l'assistant quand la recherche était ouverte ; un pack à qui l'appli avait promis son tour disparaissait sans un mot quand on arrêtait la file.
 - Pas fait : aucun essai sur un vrai téléphone, ni casque réel débranché (joué par le signal d'Android dans un test).

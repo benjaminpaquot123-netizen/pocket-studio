@@ -26,11 +26,13 @@ object ProjectJson {
     /**
      * A 303 that plays nothing yet, saved at the level it had before its calibration (phase 30):
      * brought to the calibrated one, so that the riff written into it later does not cover the song.
-     * Nothing changes to what is heard (it is silent); a 303 that plays keeps its volume.
+     * Nothing changes to what is heard (it is silent); a 303 that plays keeps its volume, and so does a
+     * ready-made sound calibrated at that very level (« Bulle », lot C18T-62), whatever its tuning.
      */
     internal fun Project.quietUnusedAcid(): Project {
         if (acid.steps.any { it.gate } || scenes.any { s -> s.acid.steps.any { it.gate } }) return this
-        fun AcidPattern.quiet() = if (sound.level == AcidSound.OLD_LEVEL) copy(sound = sound.copy(level = AcidSound.DEFAULT_LEVEL)) else this
+        fun AcidSound.readyMade() = SoundLibrary.ACID.any { it.sound.copy(tuning = tuning) == this }
+        fun AcidPattern.quiet() = if (sound.level == AcidSound.OLD_LEVEL && !sound.readyMade()) copy(sound = sound.copy(level = AcidSound.DEFAULT_LEVEL)) else this
         return copy(acid = acid.quiet(), scenes = scenes.map { it.copy(acid = it.acid.quiet()) })
     }
 

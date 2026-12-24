@@ -30,6 +30,8 @@ object ZipPack {
      *
      * AUDIT-3-3 / REV-221: the archive is copied next to [dir] and read by its central directory, so that only the
      * entries kept are inflated (a readme, pictures or the sounds past [maxFiles] are never decompressed).
+     *
+     * @throws ZipException when [zip] is no archive.
      */
     fun extractAudio(zip: InputStream, dir: File, maxFiles: Int, extensions: Set<String>): List<Pair<File, String>> {
         dir.deleteRecursively()
@@ -136,6 +138,8 @@ object ZipPack {
                 }
             }
         }
+        // Lot C18T-62: not one entry in a file its directory could not open either: no archive at all (a true empty one opens).
+        if (maxFiles > 0 && entries == 0) throw ZipException("not a zip archive")
         return kept.sortedWith(byName)
     }
 }

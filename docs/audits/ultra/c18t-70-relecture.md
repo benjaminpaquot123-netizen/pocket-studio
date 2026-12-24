@@ -1,4 +1,4 @@
-relu : 7c9a3bb07931ddb76fe7238adfbb7099632d63b4
+relu : 29ce123c91bda317d192aadfad2712c4021d8d80
 
 **Qui relit** : un sous-agent relecteur, qui n'a pas écrit le code, en lecture seule. Cinq passages ; deux réparations suivent ses constats.
 
@@ -16,5 +16,7 @@ relu : 7c9a3bb07931ddb76fe7238adfbb7099632d63b4
 - Mineurs : la reprise gardée par une deuxième moitié déplacée, dupliquée ou restée seule ; la comparaison de deux scènes avec leur mémoire d'accords ; le compte de la deuxième moitié dans le plan et le tuto. Écrits dans le rapport.
 
 **Limites** : aucun test joué par le relecteur ; les totaux des passages de tests ne se vérifient pas en lecture ; rien écouté ni vu à l'écran.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de 7c9a3bb079 à 29ce123c91. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-70-rapport.md`).
 
 Verdict : 0 bloquant, 0 grave

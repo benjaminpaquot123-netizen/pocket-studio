@@ -467,6 +467,14 @@ private fun ProjectCard(p: ProjectInfo, open: Boolean, now: Long, actions: Proje
                             onClick = { menu = false; actions.exportRaw(p) },
                             modifier = Modifier.testTag("project_raw_${p.id}"),
                         )
+                        // C18-fichiers-28: the song as it was before the last session, when that version can be read.
+                        if (p.hasOpening) {
+                            DropdownMenuItem(
+                                text = { Text(tr("Copie d'avant la dernière séance")) },
+                                onClick = { menu = false; actions.restoreOpening(p) },
+                                modifier = Modifier.testTag("project_opening_${p.id}"),
+                            )
+                        }
                     } else {
                         DropdownMenuItem(text = { Text(tr("Renommer")) }, onClick = { menu = false; onRename() })
                         DropdownMenuItem(text = { Text(tr("Dupliquer")) }, onClick = { menu = false; actions.duplicate(p) })
@@ -544,9 +552,8 @@ private fun TrashedCard(t: TrashedProject, now: Long, actions: ProjectsActions, 
  * chanson (avant la séance) » → « Ma chanson » and « Version d'avant la séance »; « Ma chanson (copie 2) » → « Copie 2 ».
  */
 internal fun copyReason(stored: String): Pair<String, String?> {
-    val before = com.pocketstudio.model.DefaultNames.BEFORE_SESSION.removePrefix("%s")
-    if (stored.endsWith(before) && stored.length > before.length) {
-        return com.pocketstudio.model.DefaultNames.shown(stored.removeSuffix(before)) to tr("Version d'avant la séance")
+    ProjectCatalog.splitBeforeSession(stored)?.let { (name, n) ->
+        return com.pocketstudio.model.DefaultNames.shown(name) to tr("Version d'avant la séance") + (n?.let { " $it" } ?: "")
     }
     val copy = COPY_NAME.matchEntire(stored) ?: return com.pocketstudio.model.DefaultNames.shown(stored) to null
     val (name, n) = copy.destructured

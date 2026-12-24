@@ -64,14 +64,14 @@ object StemStore {
 
     /**
      * Which saved projects play which set. Reading every project in full is slow with many projects, so the answer
-     * is kept while no project file changed (name, date and size of each project.json and its backup).
+     * is kept while no project file changed (name, date and size of each project.json, its backup and its version of before).
      */
     private fun users(context: Context): Map<String, List<String>> {
         val files = context.filesDir
         // The bin's projects are named in the app's language: another language reads them again.
         val signature = com.pocketstudio.model.i18n.I18n.lang.code + listOf("projects", "projects-trash").joinToString("|") { folder ->
             File(files, folder).listFiles().orEmpty().sortedBy { it.name }.joinToString(";") { dir ->
-                listOf(ProjectStore.MAIN, ProjectStore.BACKUP).joinToString(",") { f ->
+                listOf(ProjectStore.MAIN, ProjectStore.BACKUP, ProjectStore.OPENING).joinToString(",") { f ->
                     val file = File(dir, f)
                     "${dir.name}/$f:${file.lastModified()}:${file.length()}"
                 }

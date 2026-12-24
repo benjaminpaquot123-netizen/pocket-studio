@@ -30,6 +30,10 @@ class ProjectZipSender internal constructor(
     var saved by mutableStateOf<Pair<String, Boolean>?>(null)
         internal set
 
+    /** What the song of [saved] names that is not in its .zip (C18-parcours-05): said with it. */
+    var lacks by mutableStateOf<List<String>>(emptyList())
+        internal set
+
     /** The open project, from « Prêt à partager ? » (a failure is said in a toast: no list to say it in). */
     fun sendOpen() = send(rhythmVm.projectId, rhythmVm.project.value.name, toast = true)
 
@@ -39,6 +43,9 @@ class ProjectZipSender internal constructor(
             id, name, saveFirst = { rhythmVm.savedWithTake(id) },
             failed = { if (toast) Toast.makeText(context, it, Toast.LENGTH_LONG).show() },
         ) { zip ->
+            lacks = zip.lacks
+            // Said before Android's menu covers the app: what is about to be shared is not whole.
+            if (zip.lacks.isNotEmpty()) Toast.makeText(context, zip.lacks.joinToString(" "), Toast.LENGTH_LONG).show()
             if (WavExporter.share(context, listOf(zip.file), tr("Partager le morceau (.zip)"))) saved = zip.file.name to zip.kept
             else shareMenuFailed(context)
         }
@@ -64,13 +71,13 @@ suspend fun RhythmViewModel.savedWithTake(id: String): Boolean {
 /** How long a copy waits for what is still landing in the song. */
 private const val LANDING_MS = 30_000L
 
-/** What « C'est prêt » says once a project's .zip is made: its file, and where its copy is. */
-internal fun zipSavedLines(name: String, kept: Boolean): List<String> =
+/** What « C'est prêt » says once a project's .zip is made: its file, where its copy is, and what it goes without ([lacks]). */
+internal fun zipSavedLines(name: String, kept: Boolean, lacks: List<String> = emptyList()): List<String> =
     // Nothing is said saved when the copy failed: the .zip is then only in the cache and in the share menu.
-    if (kept) listOf(
+    (if (kept) listOf(
         tr("Morceau sauvegardé : %s", name),
         tr("Une copie est dans Documents › BenStudio : tu la retrouves dans « Mes fichiers »."),
-    ) else listOf(tr("Le .zip est prêt : %s. Mais la copie dans Documents n'a pas pu se faire : garde-le depuis le menu de partage.", name))
+    ) else listOf(tr("Le .zip est prêt : %s. Mais la copie dans Documents n'a pas pu se faire : garde-le depuis le menu de partage.", name))) + lacks
 
 /** The app's one [ProjectZipSender], with its « C'est prêt » window (the same as a shared song's) and « Mes fichiers » from it. */
 @Composable
@@ -81,7 +88,7 @@ fun rememberProjectZipSender(rhythmVm: RhythmViewModel): ProjectZipSender {
     var files by rememberSaveable { mutableStateOf(false) }
     sender.saved?.let { (name, kept) ->
         // Not kept: « Mes fichiers » would open Documents, where the .zip is not (tour 5, lot « moyens » C).
-        ShareBilanDialog(zipSavedLines(name, kept), dismiss = { sender.saved = null },
+        ShareBilanDialog(zipSavedLines(name, kept, sender.lacks), dismiss = { sender.saved = null },
             seeFiles = if (kept) ({ sender.saved = null; files = true }) else null)
     }
     if (files) MyExportsDialog { files = false }

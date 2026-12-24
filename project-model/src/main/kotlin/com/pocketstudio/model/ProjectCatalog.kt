@@ -27,8 +27,11 @@ data class ProjectInfo(
     val parts: Int = 0,
 )
 
-/** A project .zip brought in: the new project's [id], and the sounds it named but did not hold (left out). */
-data class ImportedProject(val id: String, val missingSounds: Int = 0)
+/**
+ * A project .zip brought in: the new project's [id], the sounds it named but did not hold (left out), and whether its
+ * remix's separated song is neither in the .zip nor on this phone ([songMissing], C18-fichiers-06).
+ */
+data class ImportedProject(val id: String, val missingSounds: Int = 0, val songMissing: Boolean = false)
 
 /**
  * C18-rythme-150: the kept takes (« Prises ») whose sound is not in the [project folder][folder]. [ProjectStore.loadMirror]
@@ -52,7 +55,11 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         val modified = listOf(File(dir, ProjectStore.MAIN), File(dir, ProjectStore.BACKUP)).filter { it.exists() }.maxOfOrNull { it.lastModified() }
             ?: return null
         val p = runCatching { store.load(id) }.getOrNull()
-            ?: return ProjectInfo(id, tr("Projet illisible"), modified, 0.0, 0, 0, false, unreadable = true)
+            // C18-fichiers-28: its version of before the last session may be whole, the only way back to the song.
+            ?: return ProjectInfo(
+                id, tr("Projet illisible"), modified, 0.0, 0, 0, false, unreadable = true,
+                hasOpening = runCatching { store.loadOpening(id) }.getOrNull() != null,
+            )
         val length = SongLength.of(p)
         return ProjectInfo(
             id, p.name, modified, p.tempoBpm, length.bars, p.allScenes.size, p.remix.setId != null,
@@ -81,7 +88,7 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
     /**
      * « La version d'avant la dernière séance » of [id] ([ProjectStore.keepOpening]) as a new
      * project named [name] (its sounds copied, those put aside since included): nothing is replaced.
-     * Returns the new id.
+     * A second copy is numbered (« … (avant la séance) 2 », AIL-33). Returns the new id.
      */
     @Throws(IOException::class)
     fun restoreOpening(id: String, name: String): String {
@@ -96,7 +103,7 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
                 val aside = File(File(store.folder(id), RETIRED), sound)
                 if (!to.exists() && aside.isFile) aside.copyTo(to)
             }
-            store.save(copy, before.copy(name = name.takeWhole(MAX_NAME)).sanitized().anOrdinarySong())
+            store.save(copy, before.copy(name = freeBeforeSession(name).takeWhole(MAX_NAME)).sanitized().anOrdinarySong())
         } catch (e: Exception) {
             store.folder(copy).deleteRecursively()
             throw if (e is IOException) e else IOException(tr("copie impossible"), e)
@@ -248,13 +255,15 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
     /**
      * Separated songs (stem set ids) played along by a project, with the names of those projects.
      * Trashed projects count too: they may come back. An unreadable project still protects the set
-     * its file names, so cleaning up never removes stems someone may need.
+     * its file names, so cleaning up never removes stems someone may need. The version of before the
+     * session counts as well (C18-parcours-04): « Copie d'avant la dernière séance » still offers it.
      */
     fun stemSetUsers(): Map<String, List<String>> {
         val users = LinkedHashMap<String, MutableList<String>>()
         fun scan(from: ProjectStore, trashed: Boolean) = from.list().forEach { id ->
             val p = runCatching { from.load(id) }.getOrNull()
-            val sets = if (p != null) listOfNotNull(p.remix.setId) else rawSetIds(from.folder(id))
+            val now = if (p != null) listOfNotNull(p.remix.setId) else rawSetIds(from.folder(id), ProjectStore.MAIN, ProjectStore.BACKUP)
+            val sets = now.toSet() + rawSetIds(from.folder(id), ProjectStore.OPENING)
             val name = (p?.name ?: tr("Projet illisible")) + if (trashed) tr(" (corbeille)") else ""
             sets.forEach { users.getOrPut(it) { mutableListOf() } += name }
         }
@@ -263,8 +272,8 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         return users
     }
 
-    private fun rawSetIds(dir: File): Set<String> =
-        listOf(ProjectStore.MAIN, ProjectStore.BACKUP).flatMap { f ->
+    private fun rawSetIds(dir: File, vararg files: String): Set<String> =
+        files.flatMap { f ->
             val text = runCatching { File(dir, f).readText() }.getOrDefault("")
             SET_ID.findAll(text).map { it.groupValues[1] }.toList()
         }.toSet()
@@ -352,6 +361,12 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         return (project.sampleFiles - files.map { it.name }.toSet()).size
     }
 
+    /** C18-fichiers-05: whether [id]'s remix plays a separated song that is not on this phone (its .zip leaves without it). */
+    fun songMissing(id: String): Boolean = songMissing(runCatching { store.load(id) }.getOrNull())
+
+    private fun songMissing(p: Project?): Boolean =
+        stems != null && p?.remix?.setId != null && stemSetDir(p.remix.setId)?.list().isNullOrEmpty()
+
     private fun java.util.zip.ZipOutputStream.putFile(name: String, f: File) {
         putNextEntry(java.util.zip.ZipEntry(name))
         f.inputStream().use { it.copyTo(this) }
@@ -419,7 +434,7 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
             val p = (if (missing.isEmpty()) read else read.withoutSounds(missing)).let { if (it.name.length > MAX_NAME) it.copy(name = it.name.takeWhole(MAX_NAME)) else it }
             store.save(id, oneLiveOnly(id, p))
             moveStems(stemsIn, p.remix.setId)
-            return ImportedProject(id, missing.size)
+            return ImportedProject(id, missing.size, songMissing = songMissing(p))
         } catch (e: Throwable) {
             // Also an OutOfMemoryError: nothing half-imported stays behind, and the app does not crash.
             dir.deleteRecursively()
@@ -461,6 +476,18 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
             val suffix = if (n == 1) " (copie)" else " (copie $n)"
             base.takeWhole(MAX_NAME - suffix.length).trimEnd() + suffix
         }.first { it !in names }
+    }
+
+    /** [name], a [beforeSessionName], or the same with the first free number: the song's name gives way, never the words after it. */
+    private fun freeBeforeSession(name: String): String {
+        if (!isBeforeSession(name)) return name
+        val names = list().map { DefaultNames.shown(it.name) }.toSet()
+        if (DefaultNames.shown(name) !in names) return name
+        val base = name.replace(BEFORE_SUFFIX, "")
+        return generateSequence(2) { it + 1 }.map { n ->
+            val suffix = "$BEFORE_WORDS $n"
+            base.takeWhole(MAX_NAME - suffix.length).trimEnd() + suffix
+        }.first { DefaultNames.shown(it) !in names }
     }
 
     /** [name], or « [name] 2 », « 3 »… when a project already has it (as shown): never two songs alike in the list. */
@@ -510,8 +537,16 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         /** Where the sounds no longer used wait before they are removed (the app's `PadSamples`). */
         const val RETIRED = "samples-retired"
 
-        /** Whether [name] is one [beforeSessionName] gave. */
-        fun isBeforeSession(name: String): Boolean = name.endsWith(DefaultNames.BEFORE_SESSION.removePrefix("%s"))
+        /** « (avant la séance) », as it ends the name of such a copy. */
+        private val BEFORE_WORDS = DefaultNames.BEFORE_SESSION.removePrefix("%s")
+        private val BEFORE_SUFFIX = Regex(Regex.escape(BEFORE_WORDS) + """(?: (\d+))?$""")
+
+        /** Whether [name] is one [beforeSessionName] gave, numbered or not. */
+        fun isBeforeSession(name: String): Boolean = BEFORE_SUFFIX.containsMatchIn(name)
+
+        /** AIL-33: a name of [isBeforeSession] in two: the song's, and the copy's number (null: the first one). Null: not one. */
+        fun splitBeforeSession(name: String): Pair<String, Int?>? = BEFORE_SUFFIX.find(name)?.takeIf { it.range.first > 0 }
+            ?.let { name.substring(0, it.range.first) to it.groupValues[1].toIntOrNull() }
 
         /** The name of « the version before the session » of a project named [name] (see [DefaultNames]). */
         fun beforeSessionName(name: String): String = DefaultNames.BEFORE_SESSION.format(name.takeWhole(MAX_NAME - 20))

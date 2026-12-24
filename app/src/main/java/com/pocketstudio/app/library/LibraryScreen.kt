@@ -619,11 +619,14 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, show: (String) -> U
         DownloadAllDialog(ui, complete, onDismiss = { asking = null }, onConfirm = { asking = null; actions.downloadAll(complete) })
     }
     deleting?.let { id ->
-        val name = (packs.index as? IndexState.Ready)?.index?.packs?.firstOrNull { it.id == id }?.name?.let { packName -> tr(packName) } ?: id
+        val entry = (packs.index as? IndexState.Ready)?.index?.packs?.firstOrNull { it.id == id }
+        val name = entry?.name?.let { packName -> tr(packName) } ?: id
+        // AIL-24: a project copies the sounds of a pack, but only names an instrument.
+        val instrument = entry?.let(com.pocketstudio.model.MultiInstruments::isInstrument) == true || packs.installed.any { it.id == id && it.instrument != null }
         ScaledAlertDialog(
             onDismissRequest = { deleting = null },
             title = { Text(tr("Supprimer le pack ?")) },
-            text = { Text(tr("Les sons de « %s » quittent l'appareil. Tes projets gardent ceux qu'ils utilisent ; pour les autres, il faudra retélécharger le pack.", name)) },
+            text = { Text(if (instrument) tr("« %s » quitte l'appareil. Dans tes projets, les pistes qui l'utilisent joueront leur son de synthé tant que tu ne l'as pas retéléchargé.", name) else tr("Les sons de « %s » quittent l'appareil. Tes projets gardent ceux qu'ils utilisent ; pour les autres, il faudra retélécharger le pack.", name)) },
             confirmButton = {
                 TextButton(onClick = { deleting = null; actions.deletePack(id) }, modifier = Modifier.testTag("library_delete_confirm")) {
                     Text(tr("Supprimer"), color = Neon.RedText)

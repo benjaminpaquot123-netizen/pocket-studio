@@ -1,1 +1,4 @@
-{}
+{
+  "La chanson du remix n'est pas dans le .zip : il faudra la séparer à nouveau.": "रीमिक्स का गाना .zip में नहीं है: उसे फिर से अलग करना होगा।",
+  "« %s » quitte l'appareil. Dans tes projets, les pistes qui l'utilisent joueront leur son de synthé tant que tu ne l'as pas retéléchargé.": "“%s” डिवाइस से हट जाएगा। तुम्हारे प्रोजेक्ट में इसे इस्तेमाल करने वाले ट्रैक अपना सिंथ साउंड बजाएँगे, जब तक तुम इसे फिर से डाउनलोड नहीं करते।"
+}

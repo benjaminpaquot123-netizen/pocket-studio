@@ -59,7 +59,7 @@ data class InstrumentTrack(
     /** What the track's sound is, in a few words. */
     val soundLabel: String get() = instrument?.name ?: when (engine) {
         1 -> "Plaits"
-        2 -> sampled.name.ifBlank { tr("Sample") }
+        2 -> StarterWizard.shownLabel(sampled.name).ifBlank { tr("Sample") }
         ENGINE_MULTI -> tr(multi.name.ifBlank { "Instrument" })
         ENGINE_808 -> "808"
         else -> tr("Synthé")

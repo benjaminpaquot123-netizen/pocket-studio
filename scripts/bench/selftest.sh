@@ -149,6 +149,9 @@ script_test "scripts du banc" python3 -I scripts/bench/test_ultra_bench.py
 [ ! -f scripts/bench/test_constate.py ] || script_test "scripts du banc, constate" python3 -I scripts/bench/test_constate.py
 [ ! -f scripts/bench/test_plan_couvre.py ] || script_test "scripts du banc, plan-couvre" python3 -I scripts/bench/test_plan_couvre.py
 [ ! -f scripts/bench/test_porte_paquet.py ] || script_test "scripts du banc, porte-paquet" python3 -I scripts/bench/test_porte_paquet.py
+[ ! -f scripts/bench/test_fusion_bases.py ] || script_test "scripts du banc, portail à deux ancêtres" python3 -I scripts/bench/test_fusion_bases.py
+[ ! -f scripts/bench/test_ci_rouge_relances.py ] || script_test "scripts du banc, ci-rouge et relances" python3 -I scripts/bench/test_ci_rouge_relances.py
+[ ! -f scripts/bench/test_verifie_fiches.py ] || script_test "scripts du banc, fiches" python3 -I scripts/bench/test_verifie_fiches.py
 [ ! -f scripts/bench/test_live_bench_report.py ] || script_test "scripts du banc, rapport d'écoute" python3 -I scripts/bench/test_live_bench_report.py
 [ ! -f scripts/bench/test_seat_exports.py ] || script_test "scripts du banc, exports des sièges" python3 -I scripts/bench/test_seat_exports.py
 [ ! -f scripts/bench/test_audit_emulator.py ] || script_test "scripts du banc, premier lancement" python3 -I scripts/bench/test_audit_emulator.py

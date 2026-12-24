@@ -52,7 +52,7 @@ if [ -n "$APK" ]; then
     rm -rf "$DEX_DIR"
     [ -z "$robot" ] || { echo "FAIL: the release APK holds BenStudio Test's robot (built with -PbenTest?): $(echo "$robot" | head -3)" >&2; exit 1; }
     echo "No robot in the release APK"
-    echo "$report" | grep -q "broken 0" && ! echo "$report" | grep -q "implementers 0" || {
+    grep -q "broken 0" <<< "$report" && ! grep -q "implementers 0" <<< "$report" || {
         echo "FAIL: release APK lost Demucs.Progress.onProgress: $report" >&2
         exit 1
     }

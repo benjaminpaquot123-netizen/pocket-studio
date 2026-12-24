@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Mic
@@ -34,6 +36,7 @@ import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.ScaledAlertDialog
 import com.pocketstudio.ui.WholeWordsText
+import com.pocketstudio.ui.fadingVerticalEdges
 
 /**
  * Audit ultra round 1 (n° 30, seats A d, C c): the top bar's ● where nothing is played (Mon
@@ -53,7 +56,9 @@ fun RecordChoiceDialog(
         onDismissRequest = dismiss,
         title = { Text(tr("Que veux-tu enregistrer ?")) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("record_choice")) {
+            // Lot C18T-10, C18-remix-166 (a phone lying down: the last choice cut to 12 dp, the count-in over the pads): it scrolls.
+            val scroll = rememberScrollState()
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("record_choice").fadingVerticalEdges(scroll).verticalScroll(scroll)) {
                 val micChoice: @Composable () -> Unit = {
                     Choice(Icons.Filled.Mic, tr("Le micro : ta voix, une guitare, un instrument"), "record_choice_mic") { dismiss(); mic() }
                 }
@@ -64,7 +69,7 @@ fun RecordChoiceDialog(
                     Choice(Icons.Filled.GridView, tr("Les pads (la batterie)"), "record_choice_pads") { dismiss(); pads() }
                 }
                 val acidChoice: @Composable () -> Unit = {
-                    if (acid != null) Choice(Icons.Filled.Tune, tr("Enregistrer ce que je joue sur la 303"), "record_choice_acid") { dismiss(); acid() }
+                    if (acid != null) Choice(Icons.Filled.Tune, tr("Enregistrer les mouvements de réglage"), "record_choice_acid") { dismiss(); acid() }
                 }
                 recordChoiceOrder(first, acid != null).forEach {
                     when (it) {
@@ -136,7 +141,7 @@ fun recordLabelFor(source: TakeSource?, mic: Boolean, recording: Boolean): Strin
     recording -> tr("Arrêter l'enregistrement")
     mic -> tr("Enregistrer le micro sur la piste audio")
     source == TakeSource.KEYS -> tr("Enregistrer ce que je joue au clavier")
-    source == TakeSource.ACID -> tr("Enregistrer ce que je joue sur la 303")
+    source == TakeSource.ACID -> tr("Enregistrer les mouvements de réglage")
     source == TakeSource.PADS -> tr("Enregistrer ce que je joue aux pads")
     else -> tr("Enregistrer : micro, clavier ou pads")
 }

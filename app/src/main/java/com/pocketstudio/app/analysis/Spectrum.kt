@@ -70,7 +70,7 @@ object Spectrum {
 /** What the tuner shows: the nearest note, how far off in cents, the frequency. */
 data class TunerReading(val hz: Double, val midi: Int, val cents: Double)
 
-/** Pitch of a sung or played note (YIN difference function, 60 Hz .. 1.5 kHz). */
+/** Pitch of a sung or played note (YIN difference function, 36 Hz .. 1.5 kHz). */
 object PitchDetector {
     fun detect(samples: FloatArray, sampleRate: Int, a4: Double = 440.0): TunerReading? {
         val window = minOf(samples.size / 2, 2048)
@@ -79,7 +79,8 @@ object PitchDetector {
         for (i in 0 until window) energy += samples[from + i].toDouble().pow(2)
         if (sqrt(energy / window) < 0.003) return null  // too quiet
         val minLag = sampleRate / 1500
-        val maxLag = minOf(window - 1, sampleRate / 60)
+        // Lot C18T-10, C18-remix-32: down to a bass's low E (41 Hz), slack by a tone; it stopped at 60 Hz, silent on E and A.
+        val maxLag = minOf(window - 1, sampleRate / 36)
         val d = DoubleArray(maxLag + 1)
         for (lag in 1..maxLag) {
             var s = 0.0

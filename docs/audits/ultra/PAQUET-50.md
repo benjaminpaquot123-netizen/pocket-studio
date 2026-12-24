@@ -353,4 +353,21 @@ Aucun rapport n'a été refusé pour une ligne « chemin: ».
 - **Wagons décrochés : 50, 74, 78 et 43**, en plus de 53, 22, 45 et 81. 74 : encore un grave (« Refaire » allonge la boucle d'un pas) ; 78 et 43 changent `RhythmViewModel.kt` comme lui. Décision du chef.
 - Répétition de la réunion réduite (68 69 33 11 n2 44, les sept réparations de ROUGES-50, la purge) : aucun conflit, 206 clés orphelines retirées, tout compile, `:project-model:test` vert. Une répétition seulement.
 - Porte 37 : 69 et 33 entrés (354f63e740). Porte 38 : 11 entré (b89c0b7b4a). Porte 39 : n2 et 44 entrés (be04c03f2a). **58 lots entrés, plus aucun à attendre.**
-- Clôture : les sept commits de code de ROUGES-50 repris dans l'ordre, sans conflit, puis la purge (206 clés orphelines, 19 phrases ; `--check` à 0). Chacun a sa ligne « correction: » dans `portes/paquet-50.txt`.
+- Clôture : les sept commits de code de ROUGES-50 repris dans l'ordre, sans conflit, puis la purge (206 clés orphelines : 14 phrases dans 14 langues, 10 clés de pluriel ; `--check` à 0). Chacun a sa ligne « correction: » dans `portes/paquet-50.txt`.
+
+### Morceaux de la porte (code de fffe1c2df)
+| Morceau | Machine | Résultat |
+|---|---|---|
+| rejeux-1 (avec le self-test) | 1 | vert, 3451 s |
+| filtres | 2 | vert, 1867 s |
+| prevol-classes | 3 | vert, 845 s |
+| traces, prevol-garde, prevol-modele, prevol-controles | 1, 2, 2, 3 | joués après cette note : voir leurs tampons sur `eq/porte/paquet-50/…` |
+
+### Relecture neuve de la clôture (sept réparations et purge)
+relu : 9c169a904b91e607afc18a4dc85cdcb218b10ec1 (plage be04c03f2a..9c169a904b). Aucun test joué par le relecteur.
+- Reprises identiques aux originaux (`git patch-id`, sept sur sept). Purge : 14 phrases dans 14 langues et 6 formes de pluriel (10 clés), aucune encore écrite dans l'appli.
+- Mineur : `RepPadliveMessageTest.kt:146` montre encore une phrase purgée ; ce cas ne mesure plus que le français.
+- Mineur, déjà là avant : `KitAndPadSheets.kt:113-116`, un pack au nom de 18 lettres pile s'affiche coupé (« Sélection Boom… »).
+- Mineur : `LiveNotes.kt:163-168`, dans un panneau très bas il peut falloir défiler pour lire « Retouche-la pour arrêter ».
+- Mineur : `C18t04LiveKeysTest.kt`, `everyKeyPlaysUnderASlidingFinger` passe sans rien dire une touche absente en « Gamme ».
+Verdict : 0 bloquant, 0 grave

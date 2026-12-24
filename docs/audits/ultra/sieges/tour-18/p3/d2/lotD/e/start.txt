@@ -1,0 +1,9 @@
+lang=it
+device=phone411
+font=100
+mode=pro
+theme=night
+gestes.max=120
+mission=projet-vide
+timeout.minutes=30
+niveau=3

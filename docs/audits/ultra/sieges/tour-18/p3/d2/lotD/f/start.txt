@@ -1,0 +1,9 @@
+lang=it
+device=phone411
+font=100
+mode=simple
+theme=daltonien
+gestes.max=120
+mission=exports
+timeout.minutes=30
+niveau=2

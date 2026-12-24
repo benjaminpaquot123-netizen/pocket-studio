@@ -1,0 +1,8 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p3/d2/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p3/d2/lotC/f (seat f, lot C; lang it, device phone, font 100, mode pro, options amenee=remix, mission remix-voix, budget 140 gestures).
+Profile (id t183-Cf): 37 ans, travaille à la banque ; confirmé, connaît les pistes, les effets et le mixage ; lit tout avant de toucher. Création : Range tes bouts de chanson (noms, couleurs, doubles), fais un morceau neuf avec, et adieu à la chanson ratée. Fonctions : REM-012 = Faire un morceau entier à partir d'une chanson séparée ; REM-092 = Supprimer une chanson et tous ses bouts ; REM-093 = Renommer un bout + changer la couleur d'un bout ; REM-095 = Retoucher un bout dans sa chanson ; REM-096 = Dupliquer un bout + supprimer un bout, avec retour possible par Annuler ; REM-013 = Mettre une chanson séparée dans un nouveau morceau. Act as this person (habits, patience, vocabulary).
+Mission remix-voix; its 3 goals (ids, the bench checks them): separe (la chanson est séparée), decoupe (la voix est découpée), pose (un bout sur un pad ou une piste).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P010 | « Mes projets : ouvrir un autre morceau, le copier ou le renommer. »
+Your report docs/audits/ultra/sieges/tour-18/p3/d2/lotC/f/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

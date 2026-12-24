@@ -19,7 +19,29 @@ import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SCRIPT = os.path.join("scripts", "ci", "controles-rapides.sh")
-CHECK = re.compile(r"scripts/(?:ci|bench)/[A-Za-z0-9_.-]+\.(?:sh|py)")
+CHECK = re.compile(r"scripts/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:sh|py)")
+# The list before the split. A check may join the script without a line here; none of these may leave it in a new cut.
+BEFORE = """
+scripts/bench/pre-vol.sh --ci --rapide
+scripts/ci/shards.py selftest
+scripts/ci/shards.py policy
+scripts/ci/test_shards_policy.py
+scripts/ci/test_shards.py
+scripts/ci/audio-thread-lint.py
+scripts/ci/test_audio_thread_lint.py
+scripts/ci/test_etendue.py
+scripts/ci/test_sante_file.py
+scripts/bench/test_entree_paquet.py
+scripts/bench/test_selftest_couvre.sh
+scripts/bench/test_garde_transverse.sh
+scripts/bench/test_controles_rapides.sh
+scripts/bench/test_gradle_file.sh
+scripts/bench/test_juge_rapide.py
+scripts/ci/garde-workflow.py
+scripts/bench/garde-integration.sh --fetch
+scripts/ci/test_garde_marbre.py
+scripts/ci/garde-marbre.py
+""".split("\n")[1:-1]
 LAST = 'echo "$name : tout est vert"'
 LIMIT = 15  # minutes, the job's limit before the split: a job that grows is cut again, its limit never goes up
 
@@ -130,6 +152,10 @@ class ControlesPartsTest(unittest.TestCase):
 
     def test_the_parts_play_each_check_once(self):
         self.assertEqual(split_problems(self.text, self.parts or [(1, 2), (2, 2)]), [])
+
+    def test_no_check_of_the_list_before_the_split_is_gone(self):
+        _, _, whole = Toy(self.text).play()
+        self.assertEqual([c for c in BEFORE if c not in whole], [])
 
     def test_a_check_left_out_of_the_split_is_seen(self):
         self.assertEqual(self.text.count(LAST), 1, "the script's last line moved: this test adds its new checks before it")

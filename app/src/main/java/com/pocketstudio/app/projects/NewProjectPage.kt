@@ -132,8 +132,18 @@ private fun NewProjectVisit(
     var emptyStyle by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     // Lot TUTO-ECRANS, P-g12: the new song's name, the next free one written in already (see [NameField]).
     // Saved with the name: after a restart (language changed), the untouched default is still recognised as such.
-    val defaultName = androidx.compose.runtime.saveable.rememberSaveable { com.pocketstudio.model.DefaultNames.shown(NewProjectName.suggested) }
+    var defaultName by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(com.pocketstudio.model.DefaultNames.shown(NewProjectName.suggested)) }
     var name by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(defaultName) }
+    // V1-083: the page may open before the songs are read (« Mon projet 1 » until then, the song before's own name): the
+    // name written in follows the list for the time it can take to be read; a name typed stays.
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        repeat(LIST_READ_MS / NAME_LOOK_MS) {
+            val free = com.pocketstudio.model.DefaultNames.shown(NewProjectName.suggested)
+            if (name == defaultName) name = free
+            defaultName = free
+            kotlinx.coroutines.delay(NAME_LOOK_MS.toLong())
+        }
+    }
     if (learning) {
         // Retour: back on « Simple ou Pro ? », one step at a time.
         androidx.activity.compose.BackHandler { learning = false }
@@ -191,14 +201,15 @@ private fun NewProjectVisit(
             NameField(name, name == defaultName, !busy, Modifier.scrollHintItem(hint)) { name = it }
             BigChoice(Icons.Filled.School, tr("J'apprends"), tr("Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie."),
                 Neon.Acid, !busy, "start_learn", Modifier.scrollHintItem(hint)) { pending = START_LEARN }
+            // Lot UI-RESTES, CS-G2 (tour 13: « Partir de zéro » made a project without a style, its level target and
+            // tempo left to chance): a style chosen before the touch, « Sans style » as before by default.
+            // V2-015: above the button, which makes the song at once: under it, the style was read after the touch.
+            if (actions.createEmpty != null) EmptyStyle(emptyStyle, !busy, Modifier.scrollHintItem(hint)) { emptyStyle = it }
             BigChoice(Icons.Filled.Edit, tr("Je pars de zéro"), tr("Aucune note : une batterie et un synthé attendent les tiennes."),
                 Neon.TextSecondary, !busy, "start_empty", Modifier.scrollHintItem(hint)) {
                 if (actions.createEmpty != null) pending = START_EMPTY + emptyStyle.orEmpty()
                 else starters.indexOfFirst { it.group == StarterGroup.Empty }.takeIf { it >= 0 }?.let { pending = START_STARTER + it }
             }
-            // Lot UI-RESTES, CS-G2 (tour 13: « Partir de zéro » made a project without a style, its level target and
-            // tempo left to chance): a style chosen before the touch, « Sans style » as before by default.
-            if (actions.createEmpty != null) EmptyStyle(emptyStyle, !busy, Modifier.scrollHintItem(hint)) { emptyStyle = it }
             val open = others || busy || quick.error != null
             // Rule 13: a fold says what it hides.
             com.pocketstudio.ui.Disclosure(
@@ -310,6 +321,10 @@ private const val START_QUICK = "quick:"
 private const val START_CUSTOM = "custom:"
 private const val START_EMPTY = "empty:"
 
+/** V1-083: how long the name written in follows the list of songs being read (its clean-up waits up to 2 x 10 s), and how often. */
+private const val LIST_READ_MS = 30_000
+private const val NAME_LOOK_MS = 250
+
 /** P-g12: the name typed in « Nom du morceau », null when left as written in (the catalog's own free name then). */
 private fun typedName(name: String, defaultName: String) = name.trim().takeIf { it != defaultName }
 
@@ -361,7 +376,7 @@ private fun startOf(key: String, starters: List<ProjectStarter>, actions: Projec
 }
 
 /**
- * CS-G2: « Style : Sans style ▾ » under « Je pars de zéro », a menu of the assistant's styles: the empty project takes
+ * CS-G2: « Style : Sans style ▾ » above « Je pars de zéro » (V2-015), a menu of the assistant's styles: the empty project takes
  * its tempo and its level target ([com.pocketstudio.model.Project.style]).
  */
 @Composable

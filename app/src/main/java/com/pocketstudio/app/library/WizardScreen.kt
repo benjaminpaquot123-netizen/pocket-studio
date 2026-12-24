@@ -256,7 +256,7 @@ private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions
                     }
                 }
                 IconButton(
-                    onClick = { if (ui.step >= CONFIRM_CLOSE_FROM) confirmClose = true else actions.close() },
+                    onClick = { if (style != null) confirmClose = true else actions.close() },
                     modifier = Modifier.testTag("wizard_close"),
                 ) { Icon(Icons.Filled.Close, contentDescription = tr("Fermer")) }
             }
@@ -419,9 +419,6 @@ private fun WizardError(message: String?, retry: (() -> Unit)?, busy: Boolean) {
 internal fun wizardStepCount(ui: WizardUi): Int =
     if (ui.style != null) ui.lastStep + 1 else StarterWizard.steps(StarterWizard.STYLES.first()).size
 
-/** Closing the assistant from this step on (the third) asks first. */
-internal const val CONFIRM_CLOSE_FROM = 2
-
 /** How far the assistant is: the steps done in the accent colour on a plain track, nothing else. */
 @Composable
 private fun StepProgress(step: Int, total: Int) {
@@ -490,10 +487,15 @@ private fun StyleStep(
             }
         }
     }
+    val listening = LocalListening.current
     if (query.isBlank()) {
         val style = chosen?.let { StarterWizard.style(it) }
         val family = style?.let { s -> chosenIn?.takeIf { f -> stylesIn(f).any { it.id == s.id } } ?: s.family }
-        StyleFamiliesIn("wizard", card, open = setOfNotNull(family), calm = com.pocketstudio.app.settings.observedSettings().simpleMode)
+        StyleFamiliesIn("wizard", card, open = setOfNotNull(family), calm = com.pocketstudio.app.settings.observedSettings().simpleMode) { gone ->
+            // V2-122: the excerpt of a style folded away stops, its ■ is out of sight. Asked again, it stops.
+            listOfNotNull(listening.playing, listening.preparing).distinct()
+                .filter { ref -> ref is SoundRef.StyleDemo && gone.any { it.id == ref.styleId } }.forEach(actions.preview)
+        }
     } else {
         val found = remember(query, com.pocketstudio.model.i18n.I18n.lang) { stylesFor(query) }
         if (found.isEmpty()) Text(tr("Aucun style ne correspond."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
@@ -570,6 +572,27 @@ private fun StyleCard(s: StarterWizard.Style, chosen: Boolean, expanded: Boolean
     }
 }
 
+/** « Supprimer » of the pack [id], asked first in the library's own words (V2-151: one touch deleted it). */
+@Composable
+private fun DeletePack(id: String, name: String, tag: String, actions: WizardActions) {
+    var asking by rememberSaveable(id) { mutableStateOf(false) }
+    TextButton(onClick = { asking = true }, modifier = Modifier.testTag(tag)) { Text(tr("Supprimer")) }
+    if (asking) ScaledAlertDialog(
+        onDismissRequest = { asking = false },
+        title = { Text(tr("Supprimer le pack ?")) },
+        text = {
+            Text(tr("Les sons de « %s » quittent l'appareil. Tes projets gardent ceux qu'ils utilisent ; pour les autres, il faudra retélécharger le pack.", name),
+                modifier = Modifier.testTag("wizard_delete_ask"))
+        },
+        confirmButton = {
+            TextButton(onClick = { asking = false; actions.deletePack(id) }, modifier = Modifier.testTag("wizard_delete_confirm")) {
+                Text(tr("Supprimer"), color = Neon.RedText)
+            }
+        },
+        dismissButton = { TextButton(onClick = { asking = false }, modifier = Modifier.testTag("wizard_delete_stay")) { Text(tr("Annuler")) } },
+    )
+}
+
 /** The packs on the phone, each with what it takes and a way to delete it. */
 @Composable
 private fun InstalledPacks(packs: PacksUi, actions: WizardActions) {
@@ -579,7 +602,7 @@ private fun InstalledPacks(packs: PacksUi, actions: WizardActions) {
         packs.installed.forEach { m ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("${packShown(m.name)} · ${trCount(m.sounds.size, "1 son", "%d sons")}", modifier = Modifier.weight(1f))
-                TextButton(onClick = { actions.deletePack(m.id) }, modifier = Modifier.testTag("wizard_delete_${m.id}")) { Text(tr("Supprimer")) }
+                DeletePack(m.id, packShown(m.name), "wizard_delete_${m.id}", actions)
             }
         }
         Text(tr("Supprimer un pack libère la place ; tes morceaux gardent les sons qu'ils utilisent."),
@@ -746,7 +769,7 @@ private fun PackOffer(style: StarterWizard.Style, packs: PacksUi, actions: Wizar
         installed != null -> Row(verticalAlignment = Alignment.CenterVertically) {
             Text(tr("Pack %1\$s : %2\$s sur l'appareil.", packShown(installed.name), trCount(installed.sounds.size, "1 son", "%d sons")), style = MaterialTheme.typography.bodySmall,
                 color = Neon.TextSecondary, modifier = Modifier.weight(1f))
-            TextButton(onClick = { actions.deletePack(style.id) }, modifier = Modifier.testTag("wizard_delete_pack")) { Text(tr("Supprimer")) }
+            DeletePack(style.id, packShown(installed.name), "wizard_delete_pack", actions)
         }
         // Not offered twice: the style's packs above already do it ([StylePacks]).
         !offer -> Unit
@@ -987,6 +1010,7 @@ private fun SummaryStep(ui: WizardUi, style: StarterWizard.Style) {
         val mood = ui.mood
         if (mood == null) {
             Text(tr("Mélodie : aucune pour l'instant (la batterie seule)."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+            NoAcidLine(style)
         } else {
             Text(tr("Ambiance : %s. Le clavier ne joue que des notes qui vont ensemble.", tr(mood.label)), style = MaterialTheme.typography.bodyMedium)
             if (style.melody.acid != null) {
@@ -1099,6 +1123,14 @@ private fun keyName(root: Int) =
     com.pocketstudio.model.NoteNames.key(root, com.pocketstudio.app.settings.SettingsStore.state.value.englishNotes)
 
 /** The feeling of the song: it picks the scale and the chords, so nothing can sound wrong. */
+/** V2-038: without a melody, an acid style loses its 303 line too, and its step: said where the choice is made and on the summary. */
+@Composable
+private fun NoAcidLine(style: StarterWizard.Style) {
+    if (style.melody.acid != null) {
+        Text(tr("Pas de ligne acide : l'Acid 303 restera libre pour la tienne."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+    }
+}
+
 @Composable
 private fun MoodStep(style: StarterWizard.Style, mood: StarterWizard.Mood?, packs: PacksUi, actions: WizardActions) {
     Text(
@@ -1133,6 +1165,7 @@ private fun MoodStep(style: StarterWizard.Style, mood: StarterWizard.Mood?, pack
             Column(Modifier.weight(1f)) {
                 Text(tr("Pas de mélodie pour l'instant"), style = MaterialTheme.typography.titleMedium, color = if (mood == null) Neon.Cyan else Neon.TextPrimary)
                 Text(tr("Juste la batterie : tu ajouteras les notes plus tard."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                NoAcidLine(style)
             }
             RadioButton(selected = mood == null, onClick = null)
         }

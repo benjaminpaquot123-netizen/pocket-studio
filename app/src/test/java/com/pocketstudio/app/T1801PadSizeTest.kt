@@ -21,6 +21,8 @@ import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.padlive.PadLiveActions
 import com.pocketstudio.app.padlive.PadLiveScreen
 import com.pocketstudio.app.padlive.PadLiveUi
+import com.pocketstudio.model.i18n.I18n
+import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.LivePads
 import com.pocketstudio.model.LiveStarter
@@ -115,5 +117,19 @@ class T1801PadSizeTest {
         seen.forEach { (p, s) -> println("T1801 $p: pad ${s.pad}, cut ${s.cut}") }
         val cut = seen.filter { it.value.cut.isNotEmpty() }.map { "${it.key}: ${it.value.cut}" }
         assertTrue("names cut: $cut", cut.isEmpty())
+    }
+
+    /** V2-126 in German, « Boucle Acid 303 » is « Acid-303-Loop »: whole at 10.5 sp, no more at 9, on the lowest pads. */
+    @Test
+    fun aNameWithHyphensIsWholeWithTheEffectsOpen() {
+        I18n.lang = Lang.DE
+        try {
+            val seen = onEach(listOf(592, 640, 700, 708, 716, 740, 760).map { Phone(360, it, 1f, true) })
+            seen.forEach { (p, s) -> println("T1801 $p: pad ${s.pad}, cut ${s.cut}") }
+            val cut = seen.filter { it.value.cut.isNotEmpty() }.map { "${it.key}: pad ${it.value.pad}, ${it.value.cut}" }
+            assertTrue("names cut: $cut", cut.isEmpty())
+        } finally {
+            I18n.lang = Lang.FR
+        }
     }
 }

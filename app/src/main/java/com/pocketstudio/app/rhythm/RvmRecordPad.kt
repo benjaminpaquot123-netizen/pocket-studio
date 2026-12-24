@@ -6,6 +6,7 @@ import com.pocketstudio.model.Hit
 import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.sceneView
+import com.pocketstudio.model.allScenes
 
 // Pad hit written while recording. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
@@ -13,7 +14,7 @@ import com.pocketstudio.model.sceneView
 internal fun RhythmViewModel.recordPad(lane: Int, velocity: Float) {
     // C18T-80: a pad with its own loop is written in that loop, where it is heard.
     fun steps(scene: Int) = project.value.sceneView(scene).drums.let { it.lanes[lane].loopSteps(it.steps) }.coerceAtLeast(1)
-    val (scene, tick) = recordAt(LiveSlots.DRUMS) { steps(it) * NoteClip.TICKS_PER_STEP } ?: return
+    val (scene, tick) = recordAt(LiveSlots.DRUMS) { steps(it) * NoteClip.TICKS_PER_STEP }?.let { nextPartsFirstStep() ?: it } ?: return
     val steps = steps(scene)
     val step = Math.floorMod(Math.round(tick.toDouble() / NoteClip.TICKS_PER_STEP).toInt(), steps)
     // Inside a triplet the grid has no hit of its own there: the triplet stays, nothing is written nor counted.
@@ -42,4 +43,22 @@ internal fun RhythmViewModel.recordPad(lane: Int, velocity: Float) {
         val hits = drums.lanes[lane].hits
         for (s in 0 until drums.engineReach) pushHitNow(lane, s, hits[s], loopOf(drums, lane))
     }
+}
+
+/**
+ * C18-remix-91: a pad hit less than half a sixteenth before the song's next part is that part's « 1 »: the scene the
+ * drums play there and the tick they start on. Null: no part comes right then (the song ends), or the drums do not
+ * play the song's part (launched on their own in the Live).
+ */
+private fun RhythmViewModel.nextPartsFirstStep(): Pair<Int, Int>? {
+    val ui = _sessionUi.value
+    val part = partHeard() ?: return null
+    val pos = recordPosition() ?: return null
+    if (ui.ending || Math.round(pos) < stepsToEnd(part)) return null
+    val key = LiveSlots.key(LiveSlots.DRUMS)
+    val p = project.value
+    if (sceneOfSlot(p, LiveSlots.DRUMS).let { it != null && it != part.sceneFor(key) }) return null
+    val next = p.song.getOrNull(nextSongIndex(ui)) ?: return null
+    val scene = next.sceneFor(key).takeIf { it in p.allScenes.indices } ?: return null
+    return scene to next.fromBars(key) * p.stepsPerBar * NoteClip.TICKS_PER_STEP
 }

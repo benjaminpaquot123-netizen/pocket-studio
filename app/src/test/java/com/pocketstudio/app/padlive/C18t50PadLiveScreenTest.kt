@@ -1,6 +1,7 @@
 package com.pocketstudio.app.padlive
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
@@ -20,6 +21,7 @@ import com.pocketstudio.model.LivePads
 import com.pocketstudio.model.PadLive
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
+import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -48,13 +50,16 @@ class C18t50PadLiveScreenTest {
     private var message by mutableStateOf<String?>(null)
     private var recording by mutableStateOf<TakeUi>(TakeUi.Ready)
 
+    /** The language on screen: read by the content, so that changing it draws the screen again ([I18n.lang] alone does not). */
+    private var spoken by mutableStateOf(Lang.FR)
+
     @After
     fun back() { I18n.lang = Lang.FR }
 
     private fun show(names: List<String> = List(16) { "Son ${it + 1}" }, party: Boolean = false, challenge: ChallengeUi = ChallengeUi.Off, record: () -> Unit = {}) {
         val pads = PadLive.placed(LivePads(), 0, names.mapIndexed { i, n -> LiveClip("s.wav", n, 4, oneShot = i >= 8) })
         compose.setContent {
-            PocketStudioTheme {
+            key(spoken) { PocketStudioTheme {
                 PadLiveScreen(
                     PadLiveUi(
                         pads, List(LivePads.ALL) { 0 }, page = 0, pack = "techno", playing = false, tempoBpm = 124.0, beatsPerBar = 4,
@@ -62,7 +67,7 @@ class C18t50PadLiveScreenTest {
                     ),
                     PadLiveActions(), clockOf = { -1 }, record = { RecordButton(recording, record) }, still = true, partyAtStart = party,
                 )
-            }
+            } }
         }
         compose.waitForIdle()
     }
@@ -225,6 +230,44 @@ class C18t50PadLiveScreenTest {
     @Test
     @Config(qualifiers = LYING)
     fun theBigPadsHaveTheRecordButton_lyingDown() = bigPadsRecord()
+
+    /** The effects' words, whole beside REC in every language of the app, not in French only. */
+    private fun bigPadsEffectsInEveryLanguage() {
+        show(party = true)
+        val bad = Lang.entries.flatMap { l ->
+            I18n.lang = l
+            spoken = l
+            compose.waitForIdle()
+            assertEquals("the screen speaks ${l.code}", tr("en sortie"), text("padlive_fx_party_echo_line").layoutInput.text.text)
+            listOf("echo", "brake", "stutter").flatMap { listOf("padlive_fx_party_${it}_title", "padlive_fx_party_${it}_line") }
+                .mapNotNull(::broken).map { "${l.code} $it" }
+        }
+        assertEquals(emptyList<String>(), bad)
+    }
+
+    @Test
+    @Config(qualifiers = "w320dp-h568dp-xxhdpi")
+    fun theBigPadsEffectsReadWholeInEveryLanguage_320() = bigPadsEffectsInEveryLanguage()
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-xxhdpi")
+    fun theBigPadsEffectsReadWholeInEveryLanguage_360() = bigPadsEffectsInEveryLanguage()
+
+    @Test
+    @Config(qualifiers = "w393dp-h852dp-xxhdpi")
+    fun theBigPadsEffectsReadWholeInEveryLanguage_393() = bigPadsEffectsInEveryLanguage()
+
+    @Test
+    @Config(qualifiers = "w412dp-h915dp-xxhdpi")
+    fun theBigPadsEffectsReadWholeInEveryLanguage_412() = bigPadsEffectsInEveryLanguage()
+
+    @Test
+    @Config(qualifiers = "w430dp-h932dp-xxhdpi")
+    fun theBigPadsEffectsReadWholeInEveryLanguage_430() = bigPadsEffectsInEveryLanguage()
+
+    @Test
+    @Config(qualifiers = LYING)
+    fun theBigPadsEffectsReadWholeInEveryLanguage_lyingDown() = bigPadsEffectsInEveryLanguage()
 
     // ---- V1-124, V1-190
 

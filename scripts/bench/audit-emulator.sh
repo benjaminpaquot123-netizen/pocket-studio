@@ -39,7 +39,7 @@ note() { echo "$*" | tee -a "$OUT/summary.txt"; }
 fail() { note "FAIL: $*"; FAIL=1; }
 shot() { adb exec-out screencap -p > "$OUT/screens/$1.png" 2> /dev/null || true; }
 settle() { adb shell input keyevent KEYCODE_WAKEUP > /dev/null 2>&1 || true; sleep "${1:-$SETTLE}"; }
-start() { adb shell am start -W -n "$ACT" 2> /dev/null | tr -d '\r' | grep -q "Status: ok"; }
+start() { adb shell am start -W -n "$ACT" 2> /dev/null | tr -d '\r' | grep "Status: ok" > /dev/null; }
 first_install() { adb shell dumpsys package "$PKG" 2> /dev/null | tr -d '\r' | sed -n 's/.*firstInstallTime=//p' | head -1; }
 
 : > "$OUT/summary.txt"
@@ -93,7 +93,7 @@ if grep -q "result: Success" "$OUT/bmgr.txt"; then note "bmgr : sauvegarde Andro
 
 # 6. A crash or an ANR of the app fails the run.
 adb logcat -d -v time > "$OUT/logcat.txt" 2> /dev/null || true
-if grep -A1 "FATAL EXCEPTION" "$OUT/logcat.txt" | grep -q "Process: $PKG"; then fail "plantage de l'appli (logcat.txt)"; fi
+if grep -A1 "FATAL EXCEPTION" "$OUT/logcat.txt" | grep "Process: $PKG" > /dev/null; then fail "plantage de l'appli (logcat.txt)"; fi
 if grep -q "ANR in $PKG" "$OUT/logcat.txt"; then fail "ANR de l'appli (logcat.txt)"; fi
 [ "$FAIL" = 0 ] && note "premier lancement : OK" || note "premier lancement : FAIL"
 exit "$FAIL"

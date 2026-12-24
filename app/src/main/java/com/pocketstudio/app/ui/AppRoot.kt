@@ -5849,6 +5849,7 @@ internal fun realInstrumentsUi(
             if (taken && packs.installed.none { it.id == e.pack }) libraryVm.downloadPack(e.pack) else close()
         },
         preview = { libraryVm.preview(com.pocketstudio.app.library.SoundRef.Instrument(it.pack)) },
+            list = packs.index,
         cancel = { libraryVm.cancelDownload(it.pack) },
         use808 = { libraryVm.stopPreview(); vm.use808(track); close() },
         is808 = t.engine == com.pocketstudio.model.InstrumentTrack.ENGINE_808,
@@ -5861,6 +5862,9 @@ internal fun SoundChooserSheet(vm: RhythmViewModel, track: Int, close: () -> Uni
     val fullProject by vm.project.collectAsStateWithLifecycle()
     val favorites by vm.favorites.collectAsStateWithLifecycle()
     val project = remember(fullProject, track) { fullProject.viewOfTrack(track) }
+        // C18T-56, V1-055: a ▶ or a download that fails is said here.
+        message = packs.message,
+        retry = { libraryVm.refreshPacks() },
     // T17-118: the first track is the song's own synth, not one of [Project.tracks].
     val name = fullProject.instrumentTracks.firstOrNull { it.id == track }?.name?.let { com.pocketstudio.model.DefaultNames.shown(it) } ?: tr("Synthé")
     val state = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)

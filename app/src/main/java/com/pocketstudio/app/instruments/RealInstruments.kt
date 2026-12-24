@@ -178,7 +178,11 @@ fun RealInstruments(ui: RealInstrumentsUi, modifier: Modifier = Modifier) {
                         }
                         RealState.Unavailable, RealState.Checking, RealState.Offline -> Unit
                         is RealState.Missing, is RealState.Ready -> IconButton(
-                            onClick = { ui.preview(e) },
+                            onClick = {
+                                // C18T-56, V1-055: an excerpt that cannot play says why in sight too.
+                                asked = true
+                                ui.preview(e)
+                            },
                             modifier = Modifier.testTag("real_play_${e.pack}").semantics { contentDescription = if (item.previewing) tr("Arrêter") else tr("Écouter") },
                         ) {
                             Icon(if (item.previewing) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, tint = Neon.Cyan)

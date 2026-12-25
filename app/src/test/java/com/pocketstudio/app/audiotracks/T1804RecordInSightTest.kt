@@ -95,6 +95,21 @@ class T1804RecordInSightTest {
         whole("audio_record_new")
     }
 
+    /** The fresh review: « + Piste audio » under a track that has its take. */
+    private fun recordOnATrackAdded(fontScale: Float) {
+        val sung = AudioTrack(0, "Voix", clip = AudioClip("a.wav", "Prise 12:00", seconds = 8.0, take = 1))
+        show(AudioTracksUi(listOf(sung)), fontScale = fontScale)
+        ui.value = AudioTracksUi(listOf(sung, AudioTrack(1, "Guitare")))
+        compose.waitForIdle()
+        whole("audio_record_1")
+    }
+
+    @Test
+    fun recordIsWholeOnATrackAddedUnderAnother() = recordOnATrackAdded(1f)
+
+    @Test
+    fun recordIsWholeOnATrackAddedInBigLetters() = recordOnATrackAdded(2f)
+
     /** Where the take goes stays on the page, one scroll away, and still says it. */
     @Test
     fun control_whereToRecordIsStillThere() {

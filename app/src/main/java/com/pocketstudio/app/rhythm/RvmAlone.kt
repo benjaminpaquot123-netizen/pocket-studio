@@ -6,10 +6,16 @@ import com.pocketstudio.app.rhythm.RhythmViewModel.Companion.MASTER
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.DrumPattern
 import com.pocketstudio.model.Mixer
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.sceneTitle
 import com.pocketstudio.model.switchScene
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlin.math.ceil
 
 // A track played alone. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
@@ -26,11 +32,14 @@ internal fun RhythmViewModel.toggleAloneBody(target: AloneTarget, from: String) 
         return
     }
     if (target.isEmpty) return
-    if (now != null && target.sceneIn(project.value) == project.value.scene) {
+    // C18-rythme-124: a take laid on the song plays at its place there, not in the part's loop: from one to the other, the loop starts anew.
+    val laid = target.placeInSong(project.value)
+    if (now != null && laid == null && now.target.placeInSong(project.value) == null && target.sceneIn(project.value) == project.value.scene) {
         // Another sound: the same loop goes on, heard through the new one.
         _alone.value = AloneListen(target, from, resume = now.resume)
         releaseAlone(now)
         if (NativeEngine.isAvailable) pushMixer()
+        loopInSong()
         return
     }
     // Round 2, n° 19: the music playing now goes on once the sound alone ends. C18-rythme-126: another sound that does not
@@ -55,7 +64,52 @@ internal fun RhythmViewModel.toggleAloneBody(target: AloneTarget, from: String) 
     heardScene = project.value.scene
     if (NativeEngine.isAvailable) applySongCurves(project.value, project.value.scene)
     playStartsForTest?.add("alone ${project.value.scene}")
-    toggleTransport(songStep = aloneSongStep())
+    if (laid != null && NativeEngine.isAvailable) pushAudio()
+    toggleTransport(songStep = laid?.first ?: aloneSongStep())
+    loopInSong()
+}
+
+/** How often the return to the take's place is asked for again: well within a bar. */
+private const val LOOP_CHECK_MS = 200L
+
+/**
+ * The takes laid on the song among what is heard alone: the song step of the bar they start on, and the whole bars
+ * from there to their end. Null: none (everything else plays in its part's own loop).
+ */
+private fun AloneTarget.placeInSong(p: Project): Pair<Int, Int>? {
+    val clips = p.audioTracks.filter { SongPart.audio(it.id) in parts }.mapNotNull { it.clip }.filter { it.song }
+    if (clips.isEmpty()) return null
+    val bar = p.stepsPerBar
+    val from = clips.minOf { it.start } / bar * bar
+    val end = clips.maxOf { it.start + it.steps(p.tempoBpm) + ceil(it.offsetMs.coerceAtLeast(0f) / 1000.0 * p.tempoBpm / 15.0).toInt() }
+    return from to (end - from + bar - 1) / bar * bar
+}
+
+/** Whether audio track [id] is a take laid on the song that is being heard alone (never in an export). */
+internal fun RhythmViewModel.songTakeAlone(p: Project, id: Int): Boolean =
+    !NativeEngine.isCapturing && _alone.value?.target?.parts?.contains(SongPart.audio(id)) == true &&
+        p.audioTracks.any { it.id == id && it.clip?.song == true }
+
+/** What brings the song's take heard alone back to its start (main thread only). */
+private val songLoops = java.util.WeakHashMap<RhythmViewModel, Job>()
+
+/**
+ * The song's take heard alone starts over once its bars are played: the engine takes that place in the song on the
+ * next multiple of its length, once, so it is asked again and again (asked twice, it still goes back once). Read from
+ * the project each time: another take chosen, moved or trimmed meanwhile loops at its own place.
+ */
+private fun RhythmViewModel.loopInSong() {
+    songLoops.remove(this)?.cancel()
+    if (_alone.value?.target?.parts?.any { it.startsWith("audio:") } != true) return
+    songLoops[this] = viewModelScope.launch {
+        while (isActive && _transport.value.playing) {
+            val a = _alone.value ?: break
+            if (NativeEngine.isAvailable && !NativeEngine.isCapturing && !_take.value.running) {
+                a.target.placeInSong(project.value)?.let { (from, steps) -> NativeEngine.markSong(steps, from) }
+            }
+            delay(LOOP_CHECK_MS)
+        }
+    }
 }
 
 /**
@@ -71,7 +125,16 @@ internal fun RhythmViewModel.stopAloneBody() {
     releaseAlone(a)
     if (a.resume && songGoesOnAfterAlone(songUnderAlone.remove(this))) return
     // Stopping syncs the engine with the project (its mixer included); otherwise the mixer alone.
-    if (_transport.value.playing && !a.resume) toggleTransport() else if (NativeEngine.isAvailable) pushMixer()
+    if (_transport.value.playing && !a.resume) return toggleTransport()
+    if (!NativeEngine.isAvailable) return
+    val laid = a.target.placeInSong(project.value) != null
+    // The part's loop goes on: outside the song again, as before the song's take was heard alone.
+    if (laid && project.value.song.isNotEmpty()) NativeEngine.leaveSong()
+    pushMixer()
+    if (laid) {
+        applySongCurves(project.value, heardScene ?: project.value.scene)
+        pushAudio()
+    }
 }
 
 /** Where the song was playing when « Écouter seul » began: the part (scene) the sound alone plays in (main thread only). */
@@ -98,7 +161,9 @@ private fun RhythmViewModel.songGoesOnAfterAlone(aloneIn: Int?): Boolean {
  * off before the mixer is pushed again, which only speaks of the strips in use.
  */
 internal fun RhythmViewModel.releaseAlone(a: AloneListen) {
+    val looped = songLoops.remove(this)?.also { it.cancel() } != null
     if (!NativeEngine.isAvailable || NativeEngine.isCapturing) return
+    if (looped) NativeEngine.markSong(0, 0)
     a.target.channels.forEach { if (it < NativeEngine.MIXER_CHANNELS) NativeEngine.setChannelSolo(it, false) }
     a.target.pads.forEach { lane ->
         NativeEngine.setChannelSolo(Mixer.padChannel(lane), false)
@@ -119,7 +184,7 @@ internal fun RhythmViewModel.holdAloneBody(): () -> Unit {
                 aloneCheck?.cancel()
                 // A moment's grace: the Guide's « Autre idée de son » folds a card and opens a sheet.
                 aloneCheck = viewModelScope.launch {
-                    kotlinx.coroutines.delay(ALONE_GRACE_MS)
+                    delay(ALONE_GRACE_MS)
                     if (aloneHolds == 0) stopAlone()
                 }
             }

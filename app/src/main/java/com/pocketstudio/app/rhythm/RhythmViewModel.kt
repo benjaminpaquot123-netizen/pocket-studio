@@ -927,9 +927,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     internal var recordHandle = 0L
     internal var recordPoll: kotlinx.coroutines.Job? = null
 
-    /** Audio track [id] sounds in song [part] (null: scene [scene] alone); never the track being retaken (live only). */
+    /** Audio track [id] sounds in song [part] (null: scene [scene] alone, or a take of the song itself heard alone, C18-rythme-124); never the track being retaken (live only). */
     internal fun audioPlays(p: Project, id: Int, part: SongPart?, scene: Int): Boolean =
-        p.audioPlays(id, part, scene) && (NativeEngine.isCapturing || takeMuted != id)
+        (p.audioPlays(id, part, scene) || part == null && songTakeAlone(p, id)) && (NativeEngine.isCapturing || takeMuted != id)
 
     /** The audio track whose clip is silent while a new take is recorded on it (P3: no double voice). */
     internal var takeMuted: Int? = null

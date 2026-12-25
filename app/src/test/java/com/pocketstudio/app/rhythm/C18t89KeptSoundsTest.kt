@@ -128,6 +128,27 @@ class C18t89KeptSoundsTest {
         assertEquals("said: ${vm.notice.value}", emptyList<String>(), names())
     }
 
+    /** A kept sound deleted, another renamed: « Annuler » on « Son renommé » undoes the renaming, or is not there. */
+    @Test
+    fun undoOnARenamingUndoesTheRenaming() {
+        keep("A", 0.1f); keep("B", 0.9f)
+        vm.deleteSynthFavorite(0)
+        vm.renameSynthFavorite(0, "C")
+        assertEquals("Son renommé : « C ».", vm.notice.value)
+        if (vm.canUndoFavoriteDelete) {
+            vm.undoFavoriteDelete()
+            assertTrue("the renaming is still there: ${names()}", "C" !in names())
+        }
+    }
+
+    @Test
+    fun control_aRenamingAloneHasNoUndo() {
+        keep("A", 0.1f); keep("B", 0.9f)
+        vm.renameSynthFavorite(1, "C")
+        assertEquals("Son renommé : « C ».", vm.notice.value)
+        assertTrue(!vm.canUndoFavoriteDelete)
+    }
+
     private companion object {
         const val SYNTH_NOTE_ON = 16
     }

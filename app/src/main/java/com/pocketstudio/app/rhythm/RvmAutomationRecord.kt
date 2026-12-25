@@ -38,14 +38,17 @@ internal class CurveMemory {
 private const val GESTURE_STEPS = 2
 
 /**
- * [value] of [target] written at point [at] of a song curve, reached at [songStep]. A gesture that starts there leaves
+ * [value] written on a song curve ([stepsPerPoint] steps a point) at [songStep]. A gesture that starts there leaves
  * everything before it as it was: the point just before holds what was heard, the curve jumps to the gesture (C18-rythme-195).
  */
-private fun RhythmViewModel.withGesture(lane: AutomationLane, at: Int, value: Float, songStep: Int): AutomationLane {
+private fun RhythmViewModel.withGesture(lane: AutomationLane, stepsPerPoint: Int, value: Float, songStep: Int): AutomationLane {
+    val at = songStep / stepsPerPoint
     val last = curveMemory.lastMoves.put(lane.target, songStep)
     val drawn = lane.withSongPoint(at, value)
     if (lane.hold && lane.songValues.take(at).any { it != null }) return drawn
-    if (last != null && songStep - last in 0..GESTURE_STEPS) return if (lane.songValues.getOrNull(at) == null) drawn.withSongJump(at, false) else drawn
+    // Its last move's point must still be there: « Annuler » may have taken that gesture back since.
+    val goesOn = last != null && songStep - last in 0..GESTURE_STEPS && lane.songValues.getOrNull(last / stepsPerPoint) != null
+    if (goesOn) return if (lane.songValues.getOrNull(at) == null) drawn.withSongJump(at, false) else drawn
     val was = curveMemory.was
     if (at == 0 || was == null) return drawn
     val held = lane.songValues.getOrNull(at - 1) ?: lane.songCurve(at).lastOrNull() ?: was.settingOf(lane.target)
@@ -141,7 +144,7 @@ internal fun RhythmViewModel.recordGestureBody(target: AutoTarget, value: Float,
         // none while a scene plays on its own: its bars are not the song's.
         if (songStep >= 0 && (songPlaying() || project.value.song.isEmpty())) {
             val lane = project.value.automation[index]
-            val written = withGesture(lane, songStep / (if (lane.songPerBeat) 4 else project.value.stepsPerBar), value, songStep)
+            val written = withGesture(lane, if (lane.songPerBeat) 4 else project.value.stepsPerBar, value, songStep)
             session.edit("auto-song-$index") { p -> p.copy(automation = p.automation.mapIndexed { i, l -> if (i == index) written else l }) }
             if (NativeEngine.isAvailable) pushSongCurve(project.value, index, project.value.automation[index])
         } else {

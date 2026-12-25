@@ -117,6 +117,7 @@ internal fun RhythmViewModel.addAutomationBody(target: AutoTarget) {
 }
 
 internal fun RhythmViewModel.removeAutomationBody(index: Int) {
+    endTutoDemoShown()  // the project itself first: « Annuler » must not hold the picture of « Montre-moi »
     val was = project.value
     val depth = session.undoDepth
     val before = was.automation

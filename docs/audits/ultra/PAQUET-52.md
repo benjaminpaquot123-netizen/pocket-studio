@@ -99,6 +99,24 @@ qui cite ce test. 25 dossiers de preuves sont rangés dans `rouges-constates/` ;
 fonction du juge sur la tête assemblée. Pas ce chemin pour `a9fe88c` (il efface un fichier de test), ni pour les tests du moteur (le juge ne
 les lit pas dans `rouges-constates/`), ni pour les paires sans code.
 
+### Tri des 174 écarts, 2026-12-25 (04:50Z), sur `818de87a64` (64 des 121 d'origine, 110 des lots du paquet)
+Tri fait par script sur l'historique, puis à la main pour (c). Limite : le script voit qu'un rouge du même lot précède, pas qu'il porte sur le même défaut ; seul un rejeu le prouve.
+« Le test existe sur la tête » est vérifié ; « il y est vert » ne l'est pas encore : `filtres` joue une partie de ces classes, les autres (environ 86 classes de l'appli) seront jouées à part.
+
+- **(a) fusion sans trace : 0.** Le morceau « traces » ne solde donc aucun des 174.
+- **(b) rouge et vert dont le sujet diffère : 150.**
+  - 72 rouges sans vert du même sujet : feb6ca6 8488615 b4132c4 8f6df1c 55d3d30 b0df247 2642b7c 82552f7 aaef8d9 1e875b2 86b64b3 25fadcf 559f4de 64c6081 f615301 8840fa0 1fdd76a 5e6f659 7e30453 f2f85c2 48b253d 22f2200 a03199e 5cc7319 129cd1a 6e57890 6e5fac7 c986227 86861ad 3a8d13a 171fef4 9bf4461 eb426cb 8245f40 86c884c 68ee744 a39acbe e52cb19 af0fc3c dd831ca 0c2abbc 669b9c5 bd82f09 1e94f0b 3de6e87 2025709 d93bfb9 6e8a865 44ef435 640b1f5 aefb8c3 6b6ca8b ebeccf7 7f0ad5d cc08fd3 f155cf1 44baafc e7d97be 5e4abb8 965266f e00e416 a4a44ea 410c52c 5f0ccc1 bbf0c97 8c8ed26 5bb20a4 633ffc2 31673c0 41e8f7d 6eb93a3 8490bd9
+  - 28 verts dont le rouge est le commit d'avant : 6de6b15 28257ea 98a35d6 394b9fa 06ce08a 93934be b324ab1 116a7f7 a4edfae 96fa40c dab2f9f 9ef701a 18d457e b1c9f0f f095980 0258479 bb25a5b 5e4309a e84be05 e6643ab fbfcadf 513361b 98c581c 9b1aa01 4ae2f32 08f349f f0ff96f 93b64fc
+  - 50 verts dont le rouge est plus haut dans le lot, d'autres verts entre les deux (souvent des suites de relecture) : **lien non prouvé**, ce sont les plus faibles de (b) : f145a51 7297aa2 d324017 feefdfb d24074c 8adbcd6 c0b3b61 217f9d5 8810f21 2d15b27 ff0b2ed 21a936c 1de5438 5918bf6 c1f24a7 062333f ffe807f 6d19cb7 4dae2bf 03b7f0c bfbe5fc d80d04e 5a16d3b 04a3eff a87a7d5 6d9d931 bd16d65 e6fed6b e9773e7 bf7ea1d 156450e f7753f9 b86eca8 b33bca7 df8188b 3bfa120 e71e068 76555e9 13d59b5 847568c eaae90b eaca96a 00ba86e febe884 fdad0a3 f4a0a88 d4ec58b ccfa0ff 20c5cca 60cb398
+- **(c) vert sans rouge prouvé, ou test absent : 21.**
+  - Test écrit dans le même commit que la réparation, aucun rouge avant : `56bfafe92c` (C18T-55, `C18t55ShareTest#noLimiterStandsOnTheWavLineInBigText`), `9418fd6563` (C18T-44, `C18t44NewsTest#theNewsLinesAreKeptFromThePurge`), `3a607da81a` (C18T-04, `C18t04LiveKeysTest#aSlidingFingerHoldsItsNote` et `…InBigLetters`), `66f9060a3b` (C18T-65, `C18t65KitTest`, noms de kit), `23cc847784` (C18T-N9, le même, repris), `cec0fa6859` (C18T-42, `C18t42LisibleTest#theLargestLettersKeepTheTitleWhole`).
+  - Aucun test nommé ni ajouté, textes ou règle des pluriels : `03d9817f50` (C18T-25), `124d3fda27` (C18T-45), `7c0dbe557e` (C18T-42, dit `CountWordsTest`), `db1650692d` (nettoyage du paquet, `CountWordsTest` et `I18nCatalogTest`, rouges vus avant lui dans ce paquet).
+  - Test ancien changé avec la réparation : `f466276822` (C18T-03, `C18t03EnvoisTest`, rejoué sans rouge), `5ccf7e07d3` (C18T-47A, `C18t47aLiveFxTest`).
+  - Aucun code d'appli, un ancien test aligné : `3296fd443f` (`C18t25PartSheetTest`), `4940ddc3e7` (C18T-55, `WhereUsedBadgeTest`).
+  - Rejoués sur leur parent, **pas rouges** avec les tests joués : `2522f0e964` et `3d4cfef656` (C18T-33, `C18t33PoubelleTest`), `02c0184515` (C18T-34, `C18t34NewSongTest`), `b96f668b24` (C18T-40, `C18t40ReportTest`).
+  - Test absent de la tête : `c3a7589ba7` (rouge) et `a9fe88c11f` (vert) (C18T-03, `C18t03EnvoisSuiteTest#aCopyRecolouredGivesItsOwnColourToThePad`), `be57cc6093` (C18T-87, `C18t87PadLoopTest`). Le vert retire le test ; les rapports des lots le disent et **ne disent pas ces défauts corrigés** (C18-remix-35 « bloqué », C18-rythme-423 « toujours là »).
+- **(d) autre : 3**, un rouge plus haut mais aucun code d'appli dans le vert (tests ou traductions seulement) : ef75b25 4d267a9 8111d2c
+
 ## Entrées par la porte, 2026-12-25 (03:15Z)
 - Entrés sur `eq/paquet-52`, dans l'ordre, par la vraie porte : `rep-banc-empiles` (`26eba0a8a3`), `rvm`, `base2`, 85, n11, 56. Tête `e702b84473`. 85, n11 et 23 entrent sous leur nom : 56 porte leur code, la porte le refusait tant qu'ils n'étaient pas déclarés.
 - Voisines poussées avec le sommet `ee0225137a`, tests ciblés verts : 41 `6248806098` (70 joués), 86 `478972006a` (114), 24 et 76b `77cb1adb0b` (99). 28b et 88 l'absorbent chez leurs équipes, consigne du chef.

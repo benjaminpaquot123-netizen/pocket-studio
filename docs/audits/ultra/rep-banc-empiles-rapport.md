@@ -14,5 +14,5 @@ corrige: BANC-EMPILES-01 | gravité: moyen
 | Le même fichier changé (texte ou mode), retiré, remis à une version plus vieille que l'intégration ou reprise depuis par son lot, venu d'un lot sans branche poussée ou lu dans un clone tronqué est refusé | tenté |
 
 ## Mesures
-- Rouge avant le script, vert après : `scripts/bench/test_pre_vol.sh`, cas « EMPILES » (25). Trois trous trouvés par la première relecture ont eu leur propre rouge, puis leur vert.
-- Sur les vraies branches rvm, 87 et 47b face à 62be7f230e : 2 à 3 s chacune (6,5 s pour 87 après la correction) ; il ne reste que `docs/decisions/c18t-46.md` (vraiment changé par le lot N6) et `docs/DECISIONS.md` (l'intégration a avancé depuis ces branches).
+- Rouge avant le script, vert après : `scripts/bench/test_pre_vol.sh`, cas « EMPILES » (27). Trois trous et un faux refus trouvés par la relecture ont eu leur propre rouge, puis leur vert.
+- Sur les vraies branches 87 et 47b face à 62be7f230e : 3 à 9 s chacune selon la charge ; il ne reste que `docs/decisions/c18t-46.md`, vraiment changé par le lot N6.

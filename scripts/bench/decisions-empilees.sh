@@ -18,7 +18,7 @@ refs=refs/heads
 entry() { git ls-tree --full-tree "$1" -- "$2" | cut -f1; } # mode, type and content
 
 faithful() { # <file>
-  local lot ref now was seen commit before after
+  local lot ref now was seen commit before after found
   [ "$cut" = false ] || return 1
   [[ "$1" =~ ^docs/decisions/([a-zA-Z0-9][a-zA-Z0-9-]*)\.md$ ]] || return 1
   lot="${BASH_REMATCH[1]}"
@@ -33,15 +33,21 @@ faithful() { # <file>
     [ -n "$was" ] || return 0
     # The base has the file: its version comes before this one in that history, and not again after it (the lot took
     # this one back), else a decision is undone.
-    before="$(git rev-list --full-history "$commit" -- "$1")" && after="$(git rev-list --full-history "$ref" "^$commit" -- "$1")" || return 1
-    ! has "$was" "$1" <<< "$after" || continue
+    before="$(git rev-list --full-history "$commit" -- "$1")" && after="$(git rev-list --ancestry-path --full-history "$ref" "^$commit" -- "$1")" || return 1
+    has "$was" "$1" <<< "$after"; found=$?
+    [ "$found" != 0 ] || continue
+    [ "$found" = 1 ] || return 1
     ! has "$was" "$1" <<< "$before" || return 0
   done < <(git rev-list --full-history "$ref" -- "$1")
   return 1
 }
-has() { # <entry> <file> < <commits>: one of them holds this version
-  local c
-  while read -r c; do [ -z "$c" ] || [ "$(entry "$c" "$2")" != "$1" ] || return 0; done
+has() { # <entry> <file> < <commits>: 0, one of them holds this version; 1, none; 2, git cannot tell
+  local c held
+  while read -r c; do
+    [ -n "$c" ] || continue
+    held="$(entry "$c" "$2")" || return 2
+    [ "$held" != "$1" ] || return 0
+  done
   return 1
 }
 

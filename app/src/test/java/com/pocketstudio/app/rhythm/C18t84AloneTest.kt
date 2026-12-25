@@ -26,6 +26,8 @@ class C18t84AloneTest {
     /** The engine's last word per strip and whether each audio track sounds. */
     private class Sink(private val strips: AloneEngineSink = AloneEngineSink()) : CommandSink by strips {
         val audioOn = HashMap<Int, Boolean>()
+        /** How many notes each instrument track has. */
+        val notes = HashMap<Int, Int>()
         /** The song step the transport started on (-1: outside the song), the song's place now or not, the last mark (every, song step). */
         var from: Int? = null
         var inSong = false
@@ -38,6 +40,7 @@ class C18t84AloneTest {
                 from = b.takeIf { value > 0.5f }
                 inSong = value > 0.5f && b >= 0
             }
+            if (target == 0L && type == NOTE_COUNT) notes[a shr 16] = a and 0xFFFF
             if (target == 0L && type == MARK_SONG) mark = (a to value.toInt()).takeIf { a > 0 }
             if (target == 0L && type == SCENE_SWAP && a < 0 && b == 3) inSong = false
             strips.post(target, type, value, a, b)
@@ -278,8 +281,32 @@ class C18t84AloneTest {
     @Test
     fun aTakeAloneGoesToItsPart() = assertEquals(1 to true, partTakeAlone(shown = 0))
 
+    /** The song playing part A, a copied track that plays in part B alone, then ↶ takes the copy away: the song goes on with A's own notes. */
+    @Test
+    fun undoingTheTrackHeardAloneLeavesNoNotesOfItsPart() {
+        val notes = NoteClip(16, listOf(Note(0, 24, 60)))
+        val b = Scene("B", trackNotes = mapOf(1 to notes))
+        val p = Project(scenes = listOf(Scene("A"), b), scene = 0, song = listOf(SongPart(0), SongPart(1))).sanitized().addTrack("Basse")!!
+        val vm = open(p.copy(scenes = listOf(p.scenes[0], b)).sanitized())
+        vm.duplicateTrack(1)
+        pass()
+        val copy = vm.project.value.tracks.last().id
+        vm.toggleWholeSong()
+        pass()
+        vm.toggleAlone(AloneTarget.ofSongKey("inst:$copy"))
+        pass()
+        val alone = vm.project.value.scene to sink.notes[1]
+        vm.undo()
+        pass()
+        val after = listOf(vm.alone.value, vm.songPlaying(), vm.project.value.scene, sink.notes[1])
+        end(vm)
+        assertEquals("the copy's part", 1 to 1, alone)
+        assertEquals("the song on part A, silent track", listOf(null, true, 0, 0), after)
+    }
+
     private companion object {
         const val AUDIO_ON = 56
+        const val NOTE_COUNT = 27
         const val MARK_SONG = 75
         const val SCENE_SWAP = 40
     }

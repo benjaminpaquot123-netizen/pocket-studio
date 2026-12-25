@@ -1,4 +1,4 @@
-relu : 44a7c13ca47c1eb468de6685740865025e8d19c1
+relu : aa35122cca785454eea4b2c39e48ef99a35da407
 
 # Relecture neuve de C18T-51
 
@@ -52,5 +52,7 @@ Oui pour les noms, les limites et les chiffres que j'ai pu recouper, sauf le tot
 - La rotation de l'écran avec le clavier ouvert.
 - La lecture simultanée dans le moteur audio, et tout essai sur un vrai téléphone.
 - L'énoncé d'origine des défauts : j'ai jugé sur les phrases reprises dans le rapport.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de 44a7c13ca4 à aa35122cca. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-51-rapport.md`).
 
 Verdict : 0 bloquant, 0 grave

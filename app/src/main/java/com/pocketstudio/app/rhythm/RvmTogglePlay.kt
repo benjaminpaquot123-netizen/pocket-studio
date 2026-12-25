@@ -19,7 +19,6 @@ internal fun RhythmViewModel.togglePlayBody() {
         // ● started while a ▶ waited for the song: this ■ is the last word (C18-remix-180).
         if (playWhenStemsReady) cancelPlayWhenStemsReady()
         toggleTransport(songStep = aloneSongStep())
-        if (followOffForNewPart && !_transport.value.playing) { followOffForNewPart = false; _followSong.value = true }
     } else if (playWhenStemsReady && remixStillLoading()) {
         // ▶ again while it waits for the song: the wait is called off.
         cancelPlayWhenStemsReady()

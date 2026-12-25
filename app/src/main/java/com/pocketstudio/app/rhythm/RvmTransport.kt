@@ -55,7 +55,10 @@ internal fun RhythmViewModel.toggleTransport(countInBars: Int? = null, songStep:
     // A stop (■, a call taking the sound, the headphones out) ends the take, engine or not (Audit stage 2).
     if (!playing && _recording.value) stopRecordingTake()
     if (!playing) padsHeld = emptyMap()  // Stop means silence, for the pads too
-    if (!NativeEngine.isAvailable) return
+    if (!NativeEngine.isAvailable) {
+        if (!playing) followAgainAfterNewPart()
+        return
+    }
     if (playing) {
         drainLaunches(apply = false)  // what an earlier run left
         enginePlay(countInBars ?: if (t.countIn) 1 else 0, songStep)
@@ -67,10 +70,18 @@ internal fun RhythmViewModel.toggleTransport(countInBars: Int? = null, songStep:
         heardScene = null
         // Engine and screens agree again on the scene, whatever the swaps did.
         syncEngine()
+        followAgainAfterNewPart()
     }
     val app = getApplication<Application>()
     AppLog.add(if (playing) "Lecture (${project.value.tempoBpm.toInt()} BPM)" else "Stop")
     if (playing) PlaybackService.start(app) else PlaybackService.stopAfterTakes(app)
+}
+
+/** « Suivre », put off by a new part made while the song played, comes back however the music stops (C18-rythme-311). */
+private fun RhythmViewModel.followAgainAfterNewPart() {
+    if (!followOffForNewPart) return
+    followOffForNewPart = false
+    _followSong.value = true
 }
 
 /**

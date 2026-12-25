@@ -55,6 +55,8 @@ internal fun RhythmViewModel.toggleTransport(countInBars: Int? = null, songStep:
     }
     // A stop (■, a call taking the sound, the headphones out) ends the take, engine or not (Audit stage 2).
     if (!playing && !keepTake && _recording.value) stopRecordingTake()
+    // So does a microphone take still in its count-in: left armed, the next ▶ recorded it (C18-rythme-397).
+    if (!playing && !keepTake && _audioRecording.value?.waiting == true) cancelAudioRecording()
     if (!playing) padsHeld = emptyMap()  // Stop means silence, for the pads too
     if (!NativeEngine.isAvailable) {
         if (!playing) followAgainAfterNewPart()

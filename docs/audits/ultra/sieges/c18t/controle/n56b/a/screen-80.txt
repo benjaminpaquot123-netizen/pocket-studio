@@ -1,0 +1,46 @@
+Écran 80 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+texte « Comprendre les parties Chapitre 5/9 · Étape 4/5 · Facile » @ 207,135
+icône (liste) « Chapitres » @ 444,135
+icône ⌄ @ 531,135
+texte « Écoute le Break : sans kick, la 303 reste avec les charleys, et son filtre se balade. 909, 808, 707, 303 : des machines à rythmes et à basse des années 80, célèbres ; l'appli a leurs sons. » @ 294,288
+texte « Énergie » @ 58,399
+texte « Intro » @ 65,492
+texte « 16 » @ 65,516
+texte « Groove » @ 157,492
+texte « 16 » @ 157,516
+texte « Drop » @ 249,492
+texte « 16 » @ 249,516
+texte « Break » @ 342,492
+texte « 16 » @ 341,516
+texte « Drop » @ 433,492
+texte « 16 » @ 433,516
+texte « Fin » @ 65,561
+texte « 16 » @ 65,585
+texte «  Intro » @ 60,622
+texte «  Groove » @ 150,622
+texte «  Drop » @ 241,622
+texte «  Break » @ 328,622
+texte «  Fin » @ 406,622
+texte « Chaque nombre : la durée de la partie en mesures. » @ 251,652
+texte « ▸ Pourquoi ? » @ 294,690
+bouton ▶ «  Écouter l'exemple » @ 294,894
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 130 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

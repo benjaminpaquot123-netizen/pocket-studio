@@ -292,7 +292,7 @@ class TutoController(
     val goes: SharedFlow<TutoGo> = _goes.asSharedFlow()
 
     private var target: TutoTarget? = null
-    /** C18T-N11, V1-117: whose hits lie on the pads two lines share (kept while the course is open: a restart forgets it). */
+    /** C18T-N11, V1-117: whose hits lie on the pads two lines share (kept while the course is open and, C18T-56, with its progress: a restart forgets it). */
     private var memory = TutoMemory()
     /** C18T-N11, V1-115: the share made of a song that held nothing: it never ticks the share's step, a new one does. */
     private var emptyShare: GuideCardState? = null
@@ -345,13 +345,16 @@ class TutoController(
     private val asked = Channel<Unit>(Channel.CONFLATED)
 
     init {
-        store.load(projectId)?.let(::show)
+        store.load(projectId)?.let {
+            emptyShare = it.emptyShare
+            show(it)
+        }
         own.launch { project.debounce(debounceMs).collect { look() } }
         // The dotted cells are the part's: read again when another part is shown (the screen reads them when the step
         // changes, and a part of the same length left the cells of the one before on its grid).
         own.launch {
             project.map { it.scene }.distinctUntilChanged().drop(1).collect {
-                if (_ui.value != null) showHint(project.value.drums.steps)
+                if (_ui.value != null) drawHints(project.value)
             }
         }
         // C18T-N11, V1-115: the Guide's card, done once, says nothing of the shares that follow: an app picked in Android's
@@ -360,6 +363,7 @@ class TutoController(
             ShareSent.picked.drop(1).filter { it }.collect {
                 if (!TutoChecks.nothingToShare(project.value)) {
                     emptyShare = null
+                    keepMemory()
                     look()
                 }
             }
@@ -382,7 +386,7 @@ class TutoController(
         val p = TutoProgress(style, level)
         userFolded = false
         memory = TutoMemory()
-        store.save(projectId, p)
+        store.save(projectId, remembering(p))
         show(p)
     }
 
@@ -399,7 +403,7 @@ class TutoController(
         val u = _ui.value ?: return
         if (u.progress.kit == kit) return
         val p = u.progress.copy(kit = kit)
-        store.save(projectId, p)
+        store.save(projectId, remembering(p))
         _ui.value = u.copy(progress = p)
     }
 
@@ -419,7 +423,7 @@ class TutoController(
     fun quit() {
         stopListening()
         stopDemo()
-        _ui.value?.let { store.save(projectId, it.progress.copy(active = false)) }
+        _ui.value?.let { store.save(projectId, remembering(it.progress.copy(active = false))) }
         _ui.value = null
         TutoHints.partLength = false
         if (TutoPadEar.heard === padEar) TutoPadEar.heard = null
@@ -448,6 +452,7 @@ class TutoController(
      */
     fun setLevel(level: TutoLevel) {
         val u = _ui.value ?: return
+        if (u.progress.level == level) return
         val at = TutoCourse.of(u.progress.style)?.placeAt(u.current.id, u.progress.level, level) ?: u.current.id
         val progress = target?.let { TutoPlay.atLevel(u.progress, level, project.value, it) } ?: u.progress.copy(level = level)
         show(progress.copy(current = at))
@@ -463,10 +468,18 @@ class TutoController(
         _ui.value = u.copy(open = !u.open, made = u.saidOnStep)
     }
 
-    fun goTo(chapter: Int, step: Int = 0) {
+    /** C18T-56, C18-tuto-08: folded by the app to show a screen: not the user's own fold ([toggleOpen]), the next step opens again. */
+    fun foldForScreen() {
+        _ui.value = _ui.value?.takeIf { it.open }?.let { it.copy(open = false, made = it.saidOnStep) } ?: return
+    }
+
+    /** The step [step] of [chapter]; null (« Chapitres », C18T-56, V1-022): the first one still to do, all done: the first. */
+    fun goTo(chapter: Int, step: Int? = null) {
         val u = _ui.value ?: return
         val c = u.chapters.getOrNull(chapter) ?: return
-        val s = c.steps.getOrNull(step) ?: return
+        // Begun as the list counts it: in Pro an example not heard is settled, a chapter not begun still opens on it.
+        val begun = c.steps.any { it.id in u.progress.done }
+        val s = (if (step != null) c.steps.getOrNull(step) else c.steps.firstOrNull { begun && !u.settled(it) } ?: c.steps.firstOrNull()) ?: return
         // C18T-29, V1-118: a step called back from the end (« il reste : le Charley ») opens the part to correct, not the
         // Drop the course ended on. On the way, « Chapitres » leaves the part the user shows.
         if (u.atEnd) target?.let { TutoChecks.partToFix(s, project.value, it) }?.let { part ->
@@ -1104,11 +1117,26 @@ class TutoController(
      * what « Écris-moi une ligne » writes while the line asked is not there, and the cells to empty ([TutoAcidLine]).
      */
     fun acidHints(p: Project): Map<Int, com.pocketstudio.model.AcidStep>? {
-        val u = _ui.value
+        // C18T-56: the step done, nothing is asked of the 303 any more, whatever line it plays.
+        val u = _ui.value?.takeIf { it.current.check != "notes:acid" || it.current.id !in it.progress.done }
         val t = target
         TutoAcidLine.write = if (u == null || t == null || u.current.check != "notes:acid" || TutoPlay.done(u.current, p, t, null)) null else ::writeAcid
         TutoAcidLine.erase = if (u == null || t == null) emptySet() else TutoChecks.acidToEmpty(u.current, p, t)
         return if (u == null || t == null) null else TutoPlay.acid(u.current, p, t)
+    }
+
+    /**
+     * C18T-56, V1-117: every mark of the step shown on [p]: its dotted cells and notes, the crosses of what is in excess.
+     * Drawn when the song changes (the screen) and when what the tutorial knows of it does ([remember]): the crosses read
+     * before a look were left as they were after it.
+     */
+    fun drawHints(p: Project) {
+        showHint(p.drums.steps)
+        TutoHints.notes = ghostNotes(p)
+        TutoHints.strays = strays(p)
+        TutoHints.acid = acidHints(p)
+        TutoHints.erase = toErase(p)
+        TutoHints.sendNote = sendNote(p)
     }
 
     /** C18T-N11: the 303 line the current step asks for, written at once (one « Annuler »): the step ticks. */
@@ -1244,7 +1272,8 @@ class TutoController(
         val course = TutoCourse.of(p.style) ?: return
         target = TutoTarget.of(p.style) ?: return
         // The course open at another level goes on: the hits on the shared pads are still the same lines'.
-        if (_ui.value?.progress?.style != p.style) memory = TutoMemory()
+        // C18T-56, V1-115: opened again, it takes up what was saved with it.
+        if (_ui.value?.progress?.style != p.style) memory = p.memory
         if (!p.active) return
         TutoPadEar.heard = padEar
         save(p, chapters = course.chaptersFor(p.level))
@@ -1264,9 +1293,9 @@ class TutoController(
         // empty part given its name) is to do again: never « Déjà fait » on a tick kept from another part.
         val stale = moved && step.id in p.done && target?.let { TutoPlay.undone(step, project.value, it) } == true
         val saved = p.copy(current = step.id, done = if (stale) p.done - step.id else p.done)
-        store.save(projectId, saved)
         // C18T-29, V1-117: what is ticked and what is being written tell apart two lines of the same cells.
         if (moved && before != null && before.current.id !in saved.done) target?.let { memory = TutoChecks.left(memory, before.current, project.value, it) }
+        store.save(projectId, remembering(saved))
         target = target?.at(saved.done, step, memory)
         if (moved) {
             skipSaid = null
@@ -1364,9 +1393,19 @@ class TutoController(
     /** C18T-N11, V1-117: whose hits [p] holds, for the looks to come; the dotted cells drawn again when that moves them. */
     private fun remember(p: Project, u: TutoUi) {
         val t = target ?: return
+        val before = memory
         memory = TutoChecks.looked(memory, p, u.progress.done, u.current, t)
+        if (memory != before) keepMemory()
         target = t.at(u.progress.done, u.current, memory)
-        if (target !== t) showHint(p.drums.steps)
+        if (target !== t) drawHints(p)
+    }
+
+    /** C18T-56, V1-115: [p] as it is saved, with what the tutorial knows beyond its ticks. */
+    private fun remembering(p: TutoProgress) = p.copy(memory = memory, emptyShare = emptyShare)
+
+    /** [remembering] in the entry saved, the rest of it as it is (nothing saved: nothing to keep). */
+    private fun keepMemory() {
+        store.load(projectId)?.let { store.save(projectId, remembering(it)) }
     }
 
     /**
@@ -1375,7 +1414,10 @@ class TutoController(
      */
     private suspend fun check(p: Project): Boolean {
         val share = p.guide.cards[TutoChecks.SHARED_CARD]?.takeIf { it.status == GuideStatus.DONE }
-        if (share != null && TutoChecks.nothingToShare(p)) emptyShare = share
+        if (share != null && share != emptyShare && TutoChecks.nothingToShare(p)) {
+            emptyShare = share
+            keepMemory()
+        }
         val u = _ui.value ?: return true
         if (target == null || u.demo != null || demoJob != null) return true
         remember(p, u)
@@ -1423,8 +1465,9 @@ class TutoController(
         }
         // Tour 9, F037 (t9-42, t9-55): the step's work taken away while it is shown (Annuler took back the part it
         // made): to do again, its « Bravo » and what was made said no more, its button back.
+        // C18T-56: the 303's step done, another line asked of « Écris-moi une ligne » is the user's own: nothing taken back.
         else if (_ui.value?.current?.id == u.current.id && u.current.id in now.progress.done &&
-            TutoPlay.takenBack(u.current, p, t, base().takeIf { changedTicked == u.current.id })) {
+            !(u.current.check == "notes:acid" && TutoChecks.acidIsAnother(p, t)) && TutoPlay.takenBack(u.current, p, t, base().takeIf { changedTicked == u.current.id })) {
             changedTicked = null
             save(now.progress.copy(done = now.progress.done - u.current.id))
             _ui.value = _ui.value?.copy(bravo = false, already = false, made = null)
@@ -1481,7 +1524,7 @@ class TutoController(
         // Lot L01, SONS-05: a 303 line written, not the one asked: what to fix is said, and follows the line (never over
         // another word); the line right, the step ticks and it is said no more.
         if (u.current.check == "notes:acid" && _ui.value?.current?.id == u.current.id) {
-            val said = if (u.current.id in found) null else TutoChecks.acidToFix(p, t)?.let(::acidFixText)
+            val said = if (u.current.id in _ui.value?.progress?.done.orEmpty()) null else TutoChecks.acidToFix(p, t)?.let(::acidFixText)
             val made = _ui.value?.made
             if (said != made && (made == null || made == acidSaid)) {
                 acidSaid = said

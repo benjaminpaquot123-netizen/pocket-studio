@@ -160,6 +160,15 @@ class VerifiedDownloadTest {
         assertFalse(VerifiedDownload.verify(spec(), target))
     }
 
+    /** The file goes away between its size being read and its bytes: it is not there, nothing is thrown (packet 52's red). */
+    @Test
+    fun aFileGoneWhileItIsCheckedIsNotThere() {
+        val gone = object : File(tmp.root, "gone.onnx") {
+            override fun length() = body.size.toLong()
+        }
+        assertFalse(VerifiedDownload.verify(spec(), gone))
+    }
+
     @Test
     fun aCancelStopsAndDropsWhatCame() {
         val target = File(tmp.root, "model.onnx")

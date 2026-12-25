@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.live.C18tN6LiveRemixTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-25T12:45:38.372Z" hostname="vm" time="2.776">
+  <properties/>
+  <testcase name="controlAPassageLaunchedInATakeStays" classname="com.pocketstudio.app.live.C18tN6LiveRemixTest" time="1.121"/>
+  <testcase name="controlAnotherPassageInTheSameCellMovesNothing" classname="com.pocketstudio.app.live.C18tN6LiveRemixTest" time="0.757"/>
+  <testcase name="theCellPutOnAVariationIsTheOnePlayed" classname="com.pocketstudio.app.live.C18tN6LiveRemixTest" time="0.873"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before C18tN6LiveRemixTest.controlAPassageLaunchedInATakeStays
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

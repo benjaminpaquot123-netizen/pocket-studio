@@ -1,0 +1,3 @@
+parent: eaae90b7c580e1cc694e27f0045fe1495c35f249
+test: C18t90TracksTest#myMelodyTakesTheSoundOfTheMelodyNamedInEnglish
+rejoué : 2026-12-25, worktree jetable détaché à eaae90b7c, gradle-file.sh : « java.lang.AssertionError: a French app gives another sound » ; vert.xml : le même test sur eaca96a26

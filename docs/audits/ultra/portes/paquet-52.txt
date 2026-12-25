@@ -217,3 +217,12 @@ filtre: c18t 22 *.Tour10CoquilleSavedTest
 filtre: c18t 22 *.Tour10CoquilleTopBarTest
 filtre: c18t 22 *.Tour10PoliceTest
 filtre: c18t 22 *.Tour5AppProof2Test
+zone: c18t 43 592fea25baab02f83b76cf672fd378862c68a9db
+filtre: c18t 43 *C18t43LiveMicTest
+filtre: c18t 43 *C18t43ClockTest
+filtre: c18t 43 *C18t43LearnPadsTest
+filtre: c18t 43 *C18t43TwoChannelsTest
+filtre: c18t 43 *C18t43GuideTest
+filtre: c18t 43 *C18t43NameFieldTest
+filtre: c18t 43 *C18t43NoticeTest
+filtre: c18t 43 *C18t43ShellTest

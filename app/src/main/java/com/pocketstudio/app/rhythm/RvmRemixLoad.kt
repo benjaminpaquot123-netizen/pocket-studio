@@ -98,6 +98,8 @@ internal fun RhythmViewModel.loadStems(id: String) {
             return@launch
         }
         val wanted = project.value.remix
+        // Taken out by « Annuler » meanwhile: the same as « Retirer du morceau » for a ▶ that waits.
+        if (wanted.setId == null && playWhenStemsReady) cancelPlayWhenStemsReady()
         if (loaded == null) {
             if (wanted.setId == id) {
                 AppLog.add("Remix : pistes de « ${wanted.name} » introuvables ou illisibles")
@@ -143,6 +145,8 @@ internal fun RhythmViewModel.readOverview(loaded: NativeStems) {
 }
 
 internal fun RhythmViewModel.clearRemixBody() {
+    // A ▶ waiting for this song has nothing to wait for any more, nor to start with the next one (C18-remix-180).
+    if (playWhenStemsReady) cancelPlayWhenStemsReady()
     dropStretched()
     session.edit("remix") { p -> p.copy(remix = Remix()) }
     StemStore.pin(getApplication(), null)

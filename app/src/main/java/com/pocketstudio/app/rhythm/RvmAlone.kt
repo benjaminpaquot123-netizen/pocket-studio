@@ -37,7 +37,7 @@ internal fun RhythmViewModel.toggleAloneBody(target: AloneTarget, from: String) 
     val resume = _transport.value.playing
     // C18-rythme-371: the song itself, not only its part; read before the stop forgets it.
     val song = resume && songPlaying()
-    if (resume) toggleTransport()
+    if (resume) toggleTransport(goesOn = true)
     val scene = target.sceneIn(project.value)
     if (song) songUnderAlone[this] = scene else songUnderAlone.remove(this)
     // The loop is the scene where the sound plays: shown, as a touch on a part would (not an edit).
@@ -86,7 +86,7 @@ private fun RhythmViewModel.songGoesOnAfterAlone(aloneIn: Int?): Boolean {
     if (_recording.value || _audioRecording.value != null || _take.value.running) return false
     val from = if (partLoopRow >= 0) partLoopRow else if (listensToSong) playFromNow() else return false
     if (from !in project.value.song.indices) return false
-    toggleTransport()
+    toggleTransport(goesOn = true)
     playSongFrom(from, countInBars = 0)
     return true
 }

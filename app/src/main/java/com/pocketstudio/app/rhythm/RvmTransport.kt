@@ -12,9 +12,10 @@ import kotlinx.coroutines.launch
 /**
  * Starts or stops the transport, whatever it plays. Starting: [countInBars] (null: the count-in
  * switch), the first step being song step [songStep] ([NativeEngine.OUTSIDE_SONG]: a scene on its own).
- * Stopping: [keepTake], the music starts over at once and the take goes on over it.
+ * Stopping: [keepTake], the music starts over at once and the take goes on over it. [goesOn]: it starts again at once,
+ * nothing is over for the ear (« Suivre » put off for a new part stays off).
  */
-internal fun RhythmViewModel.toggleTransport(countInBars: Int? = null, songStep: Int = NativeEngine.OUTSIDE_SONG, keepTake: Boolean = false) {
+internal fun RhythmViewModel.toggleTransport(countInBars: Int? = null, songStep: Int = NativeEngine.OUTSIDE_SONG, keepTake: Boolean = false, goesOn: Boolean = keepTake) {
     dropAloneEnd(); val t = _transport.value
     val playing = !t.playing
     stopAllArmed = false
@@ -60,7 +61,7 @@ internal fun RhythmViewModel.toggleTransport(countInBars: Int? = null, songStep:
     if (!playing && !keepTake && _audioRecording.value?.waiting == true) cancelAudioRecording()
     if (!playing) padsHeld = emptyMap()  // Stop means silence, for the pads too
     if (!NativeEngine.isAvailable) {
-        if (!playing) followAgainAfterNewPart()
+        if (!playing && !goesOn) followAgainAfterNewPart()
         return
     }
     if (playing) {
@@ -79,14 +80,14 @@ internal fun RhythmViewModel.toggleTransport(countInBars: Int? = null, songStep:
         heardScene = null
         // Engine and screens agree again on the scene, whatever the swaps did.
         syncEngine()
-        followAgainAfterNewPart()
+        if (!goesOn) followAgainAfterNewPart()
     }
     val app = getApplication<Application>()
     AppLog.add(if (playing) "Lecture (${project.value.tempoBpm.toInt()} BPM)" else "Stop")
     if (playing) PlaybackService.start(app) else PlaybackService.stopAfterTakes(app)
 }
 
-/** « Suivre », put off by a new part made while the song played, comes back however the music stops (C18-rythme-311). */
+/** « Suivre », put off by a new part made while the song played, comes back however the music stops (C18-rythme-311), not when it only starts again at once. */
 private fun RhythmViewModel.followAgainAfterNewPart() {
     if (!followOffForNewPart) return
     followOffForNewPart = false

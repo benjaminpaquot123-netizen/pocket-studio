@@ -137,6 +137,48 @@ class C18t84AloneTest {
         deletedAlone(p.copy(acid = acid).sanitized(), "acid", others = 0) { it.removeAcidLine() }
     }
 
+    /** The song playing, the kick alone, then the clap alone, then nothing alone: the song goes on, whole. */
+    @Test
+    fun theSongGoesOnAfterTheKickThenTheClapAlone() {
+        val a = Scene("A", drums = DrumPattern().toggle(0, 0))
+        val b = Scene("B", drums = DrumPattern().toggle(3, 4))
+        val vm = open(Project(drums = a.drums, scenes = listOf(a, b), scene = 0, song = listOf(SongPart(0), SongPart(1))).sanitized())
+        vm.toggleWholeSong()
+        pass()
+        val before = vm.songPlaying()
+        vm.toggleAlone(AloneTarget.ofKey("pad:0"))
+        pass()
+        vm.toggleAlone(AloneTarget.ofKey("pad:3"))
+        pass()
+        val clap = vm.project.value.scene
+        vm.stopAlone()
+        pass()
+        val after = vm.songPlaying()
+        end(vm)
+        assertEquals("the song, the clap's part, the song", Triple(true, 1, true), Triple(before, clap, after))
+    }
+
+    /** The kick plays in part A only, the clap in part B only. */
+    private fun clapAlone(afterTheKick: Boolean): Int {
+        val a = Scene("A", drums = DrumPattern().toggle(0, 0))
+        val b = Scene("B", drums = DrumPattern().toggle(3, 4))
+        val vm = open(Project(drums = a.drums, scenes = listOf(a, b), scene = 0, song = listOf(SongPart(0), SongPart(1))).sanitized())
+        if (afterTheKick) vm.toggleAlone(AloneTarget.ofKey("pad:0"))
+        pass()
+        vm.toggleAlone(AloneTarget.ofKey("pad:3"))
+        pass()
+        val scene = vm.project.value.scene
+        assertTrue("it plays", sink.playing)
+        end(vm)
+        return scene
+    }
+
+    @Test
+    fun control_theClapAloneGoesToItsPart() = assertEquals(1, clapAlone(afterTheKick = false))
+
+    @Test
+    fun theClapAloneAfterTheKickGoesToItsPart() = assertEquals(1, clapAlone(afterTheKick = true))
+
     private companion object {
         const val AUDIO_ON = 56
     }

@@ -260,3 +260,15 @@ filtre: c18t 78 C18t78PositionDuMorceauTest
 filtre: c18t 78 C18t78SuiteArmeeTest
 filtre: c18t 78 C18t78SuiteOublieeTest
 filtre: c18t 78 C18t78VoixUneFoisTest
+zone: c18t 82 818009625cfea54fc09699b84b7c041929309d22
+filtre: c18t 82 C18t82BanksTest
+filtre: c18t 82 C18t82ChangeOfMindTest
+filtre: c18t 82 C18t82ChosenSoundsTest
+filtre: c18t 82 C18t82DuringExportTest
+filtre: c18t 82 C18t82ImportTest
+filtre: c18t 82 C18t82InstrumentsTest
+filtre: c18t 82 C18t82KeptSoundsTest
+filtre: c18t 82 C18t82OctaveTest
+filtre: c18t 82 C18t82PadToKeysTest
+filtre: c18t 82 C18t82PlaitsGainTest
+filtre: c18t 82 C18t82RealInstrumentsTest

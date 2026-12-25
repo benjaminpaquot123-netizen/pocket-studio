@@ -506,7 +506,7 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
             onDismissRequest = { renaming = false },
             title = { Text(tr("Renommer la piste")) },
             // n° 26 (seat E b: « Audio 1Chitarra »): the name selected, so what is typed replaces it; its limit said.
-            text = { com.pocketstudio.app.ui.NameField(name, { name = it }, 24, tr("Nom"), modifier = Modifier.testTag("audio_name_field")) },
+            text = { com.pocketstudio.app.ui.NameField(name, { name = it }, 24, tr("Nom"), modifier = Modifier.testTag("audio_name_field"), autoFocus = true) },
             confirmButton = { TextButton(onClick = { actions.rename(t.id, name); renaming = false }, enabled = name.isNotBlank()) { Text(tr("OK")) } },
             dismissButton = { TextButton(onClick = { renaming = false }) { Text(tr("Annuler")) } },
         )
@@ -848,7 +848,9 @@ private fun PunchRow(id: Int, clip: AudioClip, ui: AudioTracksUi, actions: Audio
     // One line per end, so the numbers keep their room at any text size.
     BarStepper(tr("de la mesure"), from, down = { from-- }, up = { from++; if (to < from) to = from }, canDown = from > firstBar, canUp = from < lastBar, tag = "audio_punch_from_$id", bars = firstBar..lastBar) { from = it; if (to < it) to = it }
     BarStepper(tr("à la mesure"), to, down = { to-- }, up = { to++ }, canDown = to > from, canUp = to < lastBar, tag = "audio_punch_to_$id", bars = from..lastBar) { to = it }
-    val canPunch = !busy && !clip.tempoDiffers(ui.tempoBpm)
+    // Nor into a loop stretched to the song's tempo: its passage would only wait in « Prises » ([com.pocketstudio.model.passageBase]).
+    val offTempo = clip.tempoDiffers(ui.tempoBpm) || clip.follows && com.pocketstudio.model.AutoTempo.needsFit(clip.bpm, ui.tempoBpm)
+    val canPunch = !busy && !offTempo
     Button(
         onClick = { actions.punch(id, from, to) }, enabled = canPunch,
         colors = ButtonDefaults.buttonColors(containerColor = Neon.Red),
@@ -858,7 +860,7 @@ private fun PunchRow(id: Int, clip: AudioClip, ui: AudioTracksUi, actions: Audio
         Text(" " + if (from == to) tr("Refaire la mes. %d", from) else tr("Refaire mes. %1\$d-%2\$d", from, to))
     }
     Text(
-        if (clip.tempoDiffers(ui.tempoBpm)) tr("Recale d'abord la prise sur le tempo pour refaire un passage.")
+        if (offTempo) tr("Recale d'abord la prise sur le tempo pour refaire un passage.")
         else tr("La musique repart du début de la partie ; seul ce passage est remplacé, la prise entière reste dans les prises."),
         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
     )

@@ -1,1 +1,5 @@
-{}
+{
+  "« %s » dépasse 64 Mo : retire ce son du pack, puis réessaie.": "«%s» يتجاوز 64 MB: أزل هذا الصوت من الحزمة ثم حاول مجددًا.",
+  "Pas assez de pads pour tout le pack. Sons laissés de côté : %d.": "لا توجد بادات كافية للحزمة كلها. الأصوات المتروكة: %d.",
+  "Fait : kit %1$s. Ta basse 808 reste sur le pad %2$d.": "تم: الطقم %1$s. يبقى باص الـ808 على الباد %2$d."
+}

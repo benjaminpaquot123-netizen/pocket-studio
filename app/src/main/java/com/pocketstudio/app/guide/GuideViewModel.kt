@@ -33,6 +33,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -288,7 +289,13 @@ class GuideViewModel(
                 written = true
                 // The faders moved: the song's loudness, its sections and mono are measured again, as any measure.
                 write(cardId, optionId, doneWords(option)) { measure() }.invokeOnCompletion { pending.remove(key) }
-            }.invokeOnCompletion { if (!written) pending.remove(key) }
+            }.invokeOnCompletion { stopped ->
+                if (!written) pending.remove(key)
+                // C18T-56, C18-tuto-05: the listening it waited for was stopped ([cancelMeasure]): said, not given up silently.
+                if (!written && stopped is kotlinx.coroutines.CancellationException && scope.isActive) {
+                    _notices.tryEmit(tr("Réglage pas encore fait : le Guide doit finir d'écouter le morceau. Touche encore une fois ton choix."))
+                }
+            }
             return
         }
         write(cardId, optionId, doneWords(option)).invokeOnCompletion { pending.remove(key) }
@@ -436,7 +443,9 @@ class GuideViewModel(
             cards.fold(p) { q, (id, option) ->
                 // A card put off (« Plus tard ») stays put off: the share only answers cards still open.
                 // TUTO-9-V37: the share itself is a fact: a share.ready card passed over before still ticks.
-                if (q.guide.statusOf(id).let { (if (id == cardId && id == SHARE_READY) it.done else it.settled) || id != cardId && it == GuideStatus.LATER }) q
+                // C18T-56, V1-115: shared again, it is dated again (the share before could be of an empty song).
+                if (id == cardId && id == SHARE_READY && q.guide.statusOf(id) == GuideStatus.DONE) q.copy(guide = q.guide.withStatus(id, GuideStatus.DONE, now, option))
+                else if (q.guide.statusOf(id).let { (if (id == cardId && id == SHARE_READY) it.done else it.settled) || id != cardId && it == GuideStatus.LATER }) q
                 else q.copy(guide = q.guide.withStatus(id, GuideStatus.DONE, now, option))
             }
         }

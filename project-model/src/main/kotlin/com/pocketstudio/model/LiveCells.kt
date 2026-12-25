@@ -152,7 +152,7 @@ private fun Project.grownTo(scene: Int): Project {
     if (scene < allScenes.size) return this
     val synced = syncScenes()
     val all = synced.allScenes
-    return synced.copy(scenes = all + List(scene + 1 - all.size) { Scene() })
+    return synced.copy(scenes = all + List(scene + 1 - all.size) { newScene() })
 }
 
 /** [editScene] that also reaches a new brick past the last one ([grownTo]). */
@@ -216,21 +216,24 @@ fun Project.withRecordedCell(
         LiveCells.Kind.ACID -> {
             val mine = notes.filter { it.track == LiveCells.ACID_TRACK && it.start >= from }
             if (mine.isEmpty()) return null
+            // C18-live-08: every brick plays with the song's own root, not the one its copy of the 303 was saved with.
+            val root = acid.root
             editBrick(scene) { s ->
-                s.copy(acid = s.acid.copy(steps = LiveCells.acidSteps(mine, start, steps, s.acid.root), length = steps).sanitized())
+                s.copy(acid = s.acid.copy(steps = LiveCells.acidSteps(mine, start, steps, root), length = steps).sanitized())
             }
         }
         LiveCells.Kind.DRUMS -> {
             val mine = hits.filter { it.at >= from && it.lane in 0 until DrumPattern.PAD_COUNT }
             if (mine.isEmpty()) return null
             editBrick(scene) { s ->
-                val lanes = s.drums.lanes.map { it.copy(hits = emptyMap()) }.toMutableList()
+                // C18-live-24: a pad's own shorter loop goes with its hits, else what is played after it is never heard.
+                val lanes = s.drums.lanes.map { it.copy(hits = emptyMap(), length = 0) }.toMutableList()
                 mine.forEach { h ->
                     val step = Math.floorMod((h.at - start).coerceAtLeast(0.0).roundToInt(), steps)
                     val lane = lanes[h.lane]
                     if (lane.hits[step] == null) lanes[h.lane] = lane.copy(hits = lane.hits + (step to Hit(h.velocity.coerceIn(0f, 1f))))
                 }
-                s.copy(drums = s.drums.copy(steps = steps, lanes = lanes).sanitized())
+                s.copy(drums = s.drums.copy(steps = steps, lanes = lanes, metreBefore = null).sanitized())
             }
         }
         else -> null
@@ -239,7 +242,7 @@ fun Project.withRecordedCell(
 
 /**
  * Cell ([fromKey], [fromScene]) copied onto cell ([toKey], [toScene]): the same kind of track
- * ([LiveCells.canCopy]); a drum or note cell gets the other's loop and its hits or notes (the
+ * ([LiveCells.canCopy]); a drum or note cell gets the other's loop (each pad's own too) and its hits or notes (the
  * sounds stay the target track's), a 303 cell its pattern, an audio cell a copy of the other's
  * clip that belongs to [toScene] (on an audio track with no clip yet). Null when it cannot be done.
  */
@@ -250,7 +253,10 @@ fun Project.withCopiedCell(fromKey: String, fromScene: Int, toKey: String, toSce
     if (!LiveCells.canCopy(fromKey, toKey) || !cellHasContent(fromKey, fromScene)) return null
     return when (LiveCells.kindOf(toKey)) {
         LiveCells.Kind.DRUMS -> editBrick(toScene) { s ->
-            s.copy(drums = s.drums.copy(steps = from.drums.steps, lanes = s.drums.lanes.mapIndexed { i, l -> l.copy(hits = from.drums.lanes.getOrNull(i)?.hits ?: emptyMap()) }))
+            s.copy(drums = s.drums.copy(steps = from.drums.steps, metreBefore = from.drums.metreBefore, lanes = s.drums.lanes.mapIndexed { i, l ->
+                val lane = from.drums.lanes.getOrNull(i)
+                l.copy(hits = lane?.hits ?: emptyMap(), length = lane?.length ?: 0)
+            }))
         }
         LiveCells.Kind.ACID -> editBrick(toScene) { s -> s.copy(acid = from.acid) }
         LiveCells.Kind.NOTES -> {
@@ -270,19 +276,32 @@ fun Project.withCopiedCell(fromKey: String, fromScene: Int, toKey: String, toSce
 
 /**
  * Owner (2026-11-04): cell ([key], [scene]) emptied: the drums' hits, the acid's line, the track's
- * notes in that brick, or the audio track's clip when it belongs to that brick (the remix cell has its
- * own « Toute la chanson »). Null when there is nothing to empty.
+ * notes in that brick, or the audio track's clip (the remix cell has its own « Toute la chanson »). A clip
+ * heard in every brick stays in the only other one there is (C18-live-16); with more, a clip can only belong
+ * to one brick or to all: it goes from the track. Null when there is nothing to empty.
  */
 fun Project.withClearedCell(key: String, scene: Int): Project? {
     if (!cellHasContent(key, scene) || key == SongPart.REMIX) return null
     return when (LiveCells.kindOf(key)) {
-        LiveCells.Kind.DRUMS -> editBrick(scene) { s -> s.copy(drums = s.drums.copy(lanes = s.drums.lanes.map { it.copy(hits = emptyMap()) })) }
+        LiveCells.Kind.DRUMS -> editBrick(scene) { s ->
+            // The bars a time signature left out under a grown loop are emptied too.
+            val memory = s.drums.metreBefore?.takeIf { it.under.isEmpty() }
+            s.copy(drums = s.drums.copy(lanes = s.drums.lanes.map { it.copy(hits = emptyMap(), length = 0) }, metreBefore = memory))
+        }
         LiveCells.Kind.ACID -> editBrick(scene) { s -> s.copy(acid = s.acid.copy(steps = s.acid.steps.map { it.copy(gate = false) })) }
         LiveCells.Kind.NOTES -> {
             val id = key.removePrefix("inst:").toIntOrNull() ?: return null
             editBrick(scene) { s -> if (id == 0) s.copy(synthNotes = s.synthNotes.cleared()) else s.copy(trackNotes = s.trackNotes + (id to (s.trackNotes[id] ?: NoteClip()).cleared())) }
         }
-        LiveCells.Kind.AUDIO -> copy(audioTracks = audioTracks.map { if (SongPart.audio(it.id) == key) it.copy(clip = null) else it })
+        LiveCells.Kind.AUDIO -> {
+            val bricks = allScenes
+            val used = scenesInUse()
+            val other = bricks.indices.filter { it != scene && (it == this.scene || it in used || !bricks[it].isEmpty) }.singleOrNull()
+            copy(audioTracks = audioTracks.map { t ->
+                if (SongPart.audio(t.id) != key) t
+                else t.copy(clip = if (other == null) null else t.clip?.takeIf { !it.song && it.scene == null }?.copy(scene = other))
+            })
+        }
         else -> null
     }
 }

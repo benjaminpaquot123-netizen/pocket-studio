@@ -193,6 +193,9 @@ object GuideNav {
 
     private fun median(notes: List<Note>) = notes.map { it.pitch }.sorted()[notes.size / 2]
 
+    /** Not as low as a bass; a « Basson » may be (C18T-N9, AIL-36: a low bassoon can carry the tune). */
+    private fun highEnough(t: Playing) = TrackRoles.isBassoonName(t.name) || median(t.notes) >= BASS_BELOW
+
     /**
      * The track « Le son de la mélodie » opens (« Ton morceau est prêt », « Change un son »): the
      * instrument track that carries the tune. The one named for it (« Lead », « Mélodie »…) first; else
@@ -202,7 +205,7 @@ object GuideNav {
     fun mainTrackOf(project: Project): Int? {
         val tracks = playing(project)
         tracks.firstOrNull { it.name in TUNE_NAMES }?.let { return it.id }
-        return tracks.filter { !TrackRoles.isPadName(it.name) && !TrackRoles.isBassName(it.name) && median(it.notes) >= BASS_BELOW && !it.chords }
+        return tracks.filter { !TrackRoles.isPadName(it.name) && !TrackRoles.isBassName(it.name) && highEnough(it) && !it.chords }
             .maxByOrNull { median(it.notes) }?.id
     }
 
@@ -213,7 +216,7 @@ object GuideNav {
     private fun recordTrackOf(p: Project): Int {
         mainTrackOf(p)?.let { return it }
         val tracks = playing(p)
-        return (tracks.filter { median(it.notes) >= BASS_BELOW }.maxByOrNull { median(it.notes) } ?: tracks.maxByOrNull { it.notes.size })?.id
+        return (tracks.filter { highEnough(it) }.maxByOrNull { median(it.notes) } ?: tracks.maxByOrNull { it.notes.size })?.id
             ?: p.instrumentTracks.firstOrNull()?.id ?: 0
     }
 

@@ -170,6 +170,11 @@ class PadLiveController(private val vm: RhythmViewModel) {
         return false
     }
 
+    /** C18T-56, AIL-21: a keyboard's space bar: the ▶ of the screen shown, Pad Live's own ([playOrStop]) or the song's. */
+    fun space() {
+        if (shown) playOrStop() else vm.togglePlay()
+    }
+
     /** C18-live-33: a controller's ■ does what the screen's does; false when nothing plays. */
     fun stop(): Boolean {
         if (vm.transport.value.playing) play() else if (loopsSound()) vm.cutEverything() else return false

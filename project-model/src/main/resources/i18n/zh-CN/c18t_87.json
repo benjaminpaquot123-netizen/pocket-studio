@@ -1,1 +1,5 @@
-{}
+{
+  "« %s » dépasse 64 Mo : retire ce son du pack, puis réessaie.": "“%s”超过 64 MB：请把这个声音从音色包中移除，然后重试。",
+  "Pas assez de pads pour tout le pack. Sons laissés de côté : %d.": "打击垫不够放下整个音色包。未放入的声音：%d 个。",
+  "Fait : kit %1$s. Ta basse 808 reste sur le pad %2$d.": "完成：鼓组 %1$s。你的 808 贝斯仍在打击垫 %2$d 上。"
+}

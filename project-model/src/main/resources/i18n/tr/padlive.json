@@ -42,7 +42,6 @@
   "Lancer la ligne": "Satırı başlat",
   "Arrêter la ligne %d": "%d. satırı durdur",
   "Lancer la ligne %d à la mesure": "%d. satırı ölçü başında başlat",
-  "Prêt : ça part à la mesure": "Hazır: ölçü başında başlar",
   "1 mesure · touche pour finir": "1 ölçü · bitirmek için dokun",
   "%d mesures · touche pour finir": "%d ölçü · bitirmek için dokun",
   "Ça finit à la mesure…": "Ölçü başında biter…",
@@ -113,7 +112,5 @@
   "À taper : %s": "Dokun: %s",
   "À revoir : %s": "Tekrar bak: %s",
   "coup %1$d (%2$s)": "vuruş %1$d (%2$s)",
-  "à taper maintenant": "şimdi dokun",
-  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ projenin müziğini ve yanan padleri çalar. Başlatmak için bir pade dokun.",
-  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: projenin müziğini ve yanan padleri ritimle başlatır. ■ her şeyi durdurur."
+  "à taper maintenant": "şimdi dokun"
 }

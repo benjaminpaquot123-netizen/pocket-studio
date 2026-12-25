@@ -204,7 +204,9 @@ private fun Browser(
         val chosen = kits.firstOrNull { current?.bankId == bankId && current.bank == 128 && current.program == it.program }
         if (chosen != null) {
             Button(onClick = { loadKit(chosen) }, modifier = Modifier.pressScale().fillMaxWidth().testTag("kit_to_pads")) {
-                Text(tr("Mettre « %s » sur les 16 pads du Rythme", chosen.name))
+                // The pads' page has another name in each mode (C18T-91A, C18-rythme-291).
+                val simple = com.pocketstudio.app.settings.observedSettings().simpleMode
+                Text(if (simple) tr("Mettre « %s » sur les 16 pads du Rythme", chosen.name) else tr("Mettre « %s » sur les 16 pads de la Batterie", chosen.name))
             }
         }
         return

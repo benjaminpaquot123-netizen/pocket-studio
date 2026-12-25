@@ -280,6 +280,9 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         val name = catalog.copyName(info.name)
         val copy = catalog.duplicate(info.id, name)
         ProjectModes.copy(getApplication(), info.id, copy)
+        // C18-tuto-09: a tutorial under way goes on in the copy, at the same step.
+        val tutos = com.pocketstudio.app.tuto.PrefsTutoStore(getApplication())
+        tutos.load(info.id)?.let { tutos.save(copy, it) }
         // V1-010: said by its name, as the copy of before the session is; the list shows its card.
         _state.update { it.copy(message = tr("Copie faite : « %s ». Touche-la pour l'ouvrir.", com.pocketstudio.model.DefaultNames.shown(name)), messageOk = true, messageAbout = copy) }
         refreshNow()
@@ -423,6 +426,13 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
     fun restoreOpening(info: ProjectInfo) = io(tr("Copie du morceau")) {
         val name = ProjectCatalog.beforeSessionName(info.name)
         val copy = catalog.restoreOpening(info.id, name)
+        ProjectModes.copy(getApplication(), info.id, copy)
+        // C18-tuto-09: its tutorial too, without the ticks of what that older version does not hold.
+        val tutos = com.pocketstudio.app.tuto.PrefsTutoStore(getApplication())
+        val older = catalog.store.load(copy)
+        if (older != null) tutos.load(info.id)?.let { t ->
+            tutos.save(copy, com.pocketstudio.model.tuto.TutoPlay.heldBy(t, catalog.store.load(info.id), older))
+        }
         AppLog.add("Version d'avant la séance copiée")
         _state.update { it.copy(message = tr("Copie faite : « %s ». Touche-la pour l'ouvrir.", com.pocketstudio.model.DefaultNames.shown(name)), messageOk = true, messageAbout = copy) }
         refreshNow()

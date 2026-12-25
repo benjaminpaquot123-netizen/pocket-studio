@@ -130,20 +130,20 @@ fun Project.partPlayedTimes(index: Int): Int {
 }
 
 /** The first slot free for a new scene (empty, unnamed, not shown, no take, not in the song), or null when all are taken. */
-internal fun Project.freeSceneSlot(): Int? {
+internal fun Project.freeSceneSlot(after: Int = -1): Int? {
     val all = allScenes
     val takes = scenesWithTakes()
     // A passage of the song waits in its scene, written or not: that slot is taken.
     val used = song.flatMap { listOf(it.scene) + it.play.values }.toSet() + remix.cells.map { it.scene }
-    return all.indices.firstOrNull { it != scene && all[it].isEmpty && all[it].label.isBlank() && it !in takes && it !in used }
-        ?: all.size.takeIf { it < Scene.MAX }
+    val free = all.indices.filter { it != scene && all[it].isEmpty && all[it].label.isBlank() && it !in takes && it !in used }
+    return free.firstOrNull { it > after } ?: all.size.takeIf { it < Scene.MAX } ?: free.firstOrNull()
 }
 
 /** Scene [from] copied into slot [to] (its per-scene automation and its effects' scenes too) under [label]; the scene shown stays. */
 internal fun Project.copyScene(from: Int, to: Int, label: String): Project {
     val shown = scene
     // Named first: a copy of an empty scene would be tidied away, and the part made from it with it.
-    val slots = syncScenes().let { p -> p.copy(scenes = p.allScenes + List((to + 1 - p.allScenes.size).coerceAtLeast(0)) { Scene() }) }
+    val slots = syncScenes().let { p -> p.copy(scenes = p.allScenes + List((to + 1 - p.allScenes.size).coerceAtLeast(0)) { p.newScene() }) }
     val named = slots.copy(scenes = slots.scenes.mapIndexed { i, s -> if (i == to) s.copy(label = label) else s })
     return named.switchScene(from).copySceneTo(to).renameScene(to, label).switchScene(shown)
 }
@@ -355,7 +355,9 @@ private fun Project.withNamesSwapped(a: Int, b: Int): Project {
  */
 fun Project.variationOfPart(index: Int): Project {
     val part = song.getOrNull(index) ?: return this
-    val slot = freeSceneSlot() ?: return this
+    // The part that keeps its name is told from its original by the order of the scenes ([variedFrom]): its copy comes after.
+    val keepsName = firstKeepsItsName(index)
+    val slot = freeSceneSlot(after = if (keepsName) part.scene else -1) ?: return this
     val held = heldByScene(part)
     val bars = partBars(index)
     // A fill's or a crash's bar gets its drums in its scene: played from the shared « Fill », a hit put here changed the
@@ -373,7 +375,8 @@ fun Project.variationOfPart(index: Int): Project {
         if (own == null) moved else moved.copy(play = moved.play - SongPart.DRUMS, from = if (isDrumBrick(part)) moved.from - SongPart.DRUMS else moved.from)
     }
     if (p.partBars(index) != bars) p = p.editPart(index) { it.copy(bars = bars, repeats = 1) }
-    if (firstKeepsItsName(index)) p = p.withNamesSwapped(part.scene, slot)
+    // Every brick after it taken: the copy takes the number, or it would not be known as the same part (C18T-N12).
+    if (keepsName && slot > part.scene) p = p.withNamesSwapped(part.scene, slot)
     // At « 2 » on the 808 alone: a layer of its own too, or « 3 » would give it back the drums of the part it left.
     if (alone != null) {
         val (q, at) = p.with808Alone(slot) ?: (p to alone)
@@ -414,9 +417,9 @@ fun Project.fillAtEnd(index: Int, family: String? = styleFamily): Project {
             lane.copy(hits = hits, sample = null, pan = 0f, length = 0)
         },
     )
-    val fill = Scene(drums = PartIntents.withFill(bar, spb, PartIntents.fillOf(family)), label = PartIntents.FILL_LABEL)
+    val fill = newScene().copy(drums = PartIntents.withFill(bar, spb, PartIntents.fillOf(family)), label = PartIntents.FILL_LABEL)
     val synced = syncScenes()
-    val list = synced.allScenes + List((slot + 1 - synced.allScenes.size).coerceAtLeast(0)) { Scene() }
+    val list = synced.allScenes + List((slot + 1 - synced.allScenes.size).coerceAtLeast(0)) { synced.newScene() }
     var p = synced.copy(scenes = list.mapIndexed { i, s -> if (i == slot) fill else s }).syncScenes()
     val keys = p.partKeys + p.passageKey(part)
     val last = part.copy(
@@ -436,19 +439,45 @@ fun Project.fillAtEnd(index: Int, family: String? = styleFamily): Project {
 fun Project.isFillPart(part: SongPart): Boolean =
     part.play[SongPart.DRUMS]?.let { allScenes.getOrNull(it)?.label?.let(::withoutLayer) } == PartIntents.FILL_LABEL
 
-/** True when part [index] ends on a fill: it is the fill, or its own fill (the same scene, or a variation of it) comes right after it ([fillAtEnd] cut it). */
+/** True when part [index] ends on a fill: it is the fill, or its own fill comes right after it: the same scene (or the one it was varied from), carried on from inside it, as [fillAtEnd] cut it. */
 fun Project.endsOnFill(index: Int): Boolean {
     val part = song.getOrNull(index) ?: return false
     if (isFillPart(part)) return true
     val next = song.getOrNull(index + 1) ?: return false
     if (!isFillPart(next) || partBars(index + 1) != 1) return false
-    val labels = allScenes.map { it.label }
-    if (next.scene == part.scene) return true
-    // Its fill carries on from its bars; the fill of a part of its own (« Drop 1 » then « Drop 2 ») starts there.
-    if (next.from.none { (key, bars) -> key != SongPart.DRUMS && bars > 0 }) return false
-    // A variation made since has the part's name with a number (or no name, as the part): the fill is still its own.
-    fun stem(scene: Int) = labels.getOrElse(scene) { "" }.removeSuffix(Scene.ENERGY_SUFFIX).replace(Regex(""" \d+$"""), "")
-    return sectionScene(next.scene, labels) == sectionScene(part.scene, labels) || stem(next.scene) == stem(part.scene)
+    // C18T-N3: the next part's fill, when that whole part is one, starts where that part does: it carries nothing on.
+    // C18T-N6: any track says so, the 303 may have changed scene since.
+    val carriesOn = (partKeys + SongPart.REMIX).any { it != SongPart.DRUMS && next.fromBars(it) > part.fromBars(it) }
+    return carriesOn && (next.scene == part.scene || variedFrom(part.scene, next.scene))
+}
+
+/**
+ * True when scene [scene] looks like a variation of scene [source] ([variationOfPart]): the same section, a number at least
+ * as high (a variation always takes a higher one: « Drop 2 » is never what « Drop 1 » came from), and something of it left.
+ * The song's first part made its own keeps its name and leaves the number to the older scene ([firstKeepsItsName]),
+ * told by the order of the scenes: the part may have moved since.
+ */
+fun Project.variedFrom(scene: Int, source: Int): Boolean {
+    val synced = syncScenes()
+    val a = synced.allScenes.getOrNull(scene) ?: return false
+    val b = synced.allScenes.getOrNull(source) ?: return false
+    val labels = synced.allScenes.map { it.label }
+    fun plain(s: Scene) = s.label.removeSuffix(Scene.ENERGY_SUFFIX)
+    fun number(s: Scene) = SCENE_NUMBER.find(plain(s))?.groupValues?.get(1)?.toIntOrNull() ?: 1
+    val sameSection = sectionScene(scene, labels) == sectionScene(source, labels) || SCENE_NUMBER.replace(plain(a), "") == SCENE_NUMBER.replace(plain(b), "")
+    val keptItsName = scene > source && SCENE_NUMBER.find(plain(a)) == null
+    return sameSection && (number(a) >= number(b) || keptItsName) && a.sharesWith(b)
+}
+
+private val SCENE_NUMBER = Regex(""" (\d+)$""")
+
+/** One pad, the 303 or one instrument plays the same in both scenes (two empty ones share their emptiness). */
+private fun Scene.sharesWith(other: Scene): Boolean {
+    if (isEmpty || other.isEmpty) return isEmpty && other.isEmpty
+    fun same(a: NoteClip?, b: NoteClip?) = a != null && a.notes.isNotEmpty() && a.notes == b?.notes
+    return drums.lanes.zip(other.drums.lanes).any { (a, b) -> a.hits.isNotEmpty() && a.hits == b.hits } ||
+        (acid.steps.any { it.gate } && acid.steps == other.acid.steps) ||
+        same(synthNotes, other.synthNotes) || trackNotes.any { (id, clip) -> same(clip, other.trackNotes[id]) }
 }
 
 /** The remix's key while [part] plays a passage of the song (a loop, like a track's), else none. */

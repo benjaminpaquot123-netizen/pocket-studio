@@ -23,10 +23,14 @@ class PlayedMemory(val capacity: Int = 2048) {
     private val velocity = FloatArray(capacity)
     private val start = DoubleArray(capacity)
     private val end = DoubleArray(capacity)  // NaN while the key is held
+    private val lineOf = DoubleArray(capacity)  // where the part it was played in began, on the same clock
     private val epochOf = IntArray(capacity)
     private val playingOf = BooleanArray(capacity)  // that epoch's [epochPlaying]
     private var head = 0  // the next slot written
     private var count = 0
+
+    /** Keys up on their track (as the app names them) that the sustain pedal still holds: their notes end with it. */
+    val pedalled = HashSet<Long>()
 
     /** The clock the next events count on; see [newEpoch]. */
     var epoch = 0
@@ -81,6 +85,7 @@ class PlayedMemory(val capacity: Int = 2048) {
             velocity[to] = velocity[k]
             start[to] = start[k]
             end[to] = end[k]
+            lineOf[to] = lineOf[k]
             epochOf[to] = epochOf[k]
             playingOf[to] = playingOf[k]
         }
@@ -90,21 +95,25 @@ class PlayedMemory(val capacity: Int = 2048) {
 
     private fun slot(i: Int): Int = Math.floorMod(head - count + i, capacity)
 
-    private fun push(k: Byte, t: Int, p: Int, v: Float, at: Double, until: Double) {
+    private fun push(k: Byte, t: Int, p: Int, v: Float, at: Double, until: Double, line: Double) {
         kind[head] = k
         track[head] = t
         pitch[head] = p
         velocity[head] = v
         start[head] = at
         end[head] = until
+        lineOf[head] = line
         epochOf[head] = epoch
         playingOf[head] = epochPlaying
         head = (head + 1) % capacity
         if (count < capacity) count++
     }
 
-    /** Key [p] down on instrument track [t] at [at] sixteenths. */
-    fun noteOn(t: Int, p: Int, v: Float, at: Double) = push(NOTE, t, p, v, at, Double.NaN)
+    /**
+     * Key [p] down on instrument track [t] at [at] sixteenths. [line]: where the loops heard began on this
+     * clock (the song part's first step): the bars kept count from there.
+     */
+    fun noteOn(t: Int, p: Int, v: Float, at: Double, line: Double = 0.0) = push(NOTE, t, p, v, at, Double.NaN, line)
 
     /** Key [p] up on track [t] at [at]: the last one held gets its end. */
     fun noteOff(t: Int, p: Int, at: Double) {
@@ -117,8 +126,8 @@ class PlayedMemory(val capacity: Int = 2048) {
         }
     }
 
-    /** Pad [lane] hit at [at]. */
-    fun pad(lane: Int, v: Float, at: Double) = push(PAD, lane, 0, v, at, at)
+    /** Pad [lane] hit at [at]; [line] as in [noteOn]. */
+    fun pad(lane: Int, v: Float, at: Double, line: Double = 0.0) = push(PAD, lane, 0, v, at, at, line)
 
     /** A note kept: [start] and [length] in sixteenths from the capture's first bar line. */
     data class KeptNote(val track: Int, val pitch: Int, val velocity: Float, val start: Double, val length: Double)
@@ -128,7 +137,7 @@ class PlayedMemory(val capacity: Int = 2048) {
 
     /**
      * What was played over the last [bars] bars of [stepsPerBar] up to the last event, on the clock it was played on:
-     * [firstBar] is the bar (of that clock) the capture starts on, [bars] how many it covers, from
+     * [firstBar] is the bar the capture starts on, counted from where the loops of its last event began, [bars] how many it covers, from
      * the bar of its first event to the bar of its last. On the wall clock (stopped) the bars are
      * the player's own: the first note starts the first bar. Played over more than [bars] bars, the
      * oldest notes leave, never the last ones. Keys still held end at [now].
@@ -173,7 +182,7 @@ class PlayedMemory(val capacity: Int = 2048) {
                 hits += KeptHit(track[k], velocity[k], at)
             }
         }
-        return Capture(notes, hits, (origin / bar).roundToInt(), span, onMusic)
+        return Capture(notes, hits, ((origin - if (onMusic) lineOf[lastOne] else 0.0) / bar).roundToInt(), span, onMusic)
     }
 
     companion object {
@@ -205,7 +214,8 @@ fun NoteClip.withCaptured(capture: PlayedMemory.Capture, id: Int, stepsPerBar: I
     val firstBar = capture.firstBar + over
     val needed = minOf(longest, (capture.bars - over) * bar)
     // Whole bars, and only longer (the notes already there keep their loop).
-    val steps = maxOf(this.steps, NoteClip.LENGTHS_IN_STEPS.firstOrNull { it >= needed } ?: NoteClip.MAX_STEPS)
+    // C18-remix-47: 1, 2, 4, 8 or 16 bars of the song's own time signature.
+    val steps = maxOf(this.steps, generateSequence(bar) { it * 2 }.takeWhile { it <= longest }.firstOrNull { it >= needed } ?: longest)
     val loopBars = (steps / bar).coerceAtLeast(1)
     val shift = if (capture.playing) Math.floorMod(firstBar, loopBars) * bar else 0
     val ticks = steps * NoteClip.TICKS_PER_STEP

@@ -67,6 +67,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -147,15 +149,22 @@ fun AcidScreen(
     val gridBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val generate: () -> Unit = {
-        actions.generate()
+        // C18T-N11: while the tutorial asks for a line, this button writes that one (an invented one was refused).
+        (com.pocketstudio.app.tuto.TutoAcidLine.write?.takeIf { com.pocketstudio.app.tuto.TutoHints.active } ?: actions.generate)()
         scope.launch { kotlinx.coroutines.delay(150); gridBring.bringIntoView() }
+    }
+    // C18T-29, V1-119: a 303 step of the tutorial has its cells to write by hand: « Y aller » rings them (not the
+    // generator over the page) and brings them in sight.
+    val toWrite = com.pocketstudio.app.tuto.TutoHints.active && !com.pocketstudio.app.tuto.TutoHints.acid.isNullOrEmpty()
+    androidx.compose.runtime.LaunchedEffect(toWrite, com.pocketstudio.app.tuto.TutoHints.arrivals) {
+        if (toWrite) { kotlinx.coroutines.delay(150); gridBring.bringIntoView() }
     }
     // T17-04: the touched step's « Accent », « Slide » and « Note » opened under the screen's edge: the page comes to them.
     // Never while the tutorial waits for steps on the grid (it would move under the finger).
     val marksBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val gridActions = actions.copy(selectStep = { step ->
         actions.selectStep(step)
-        if (!(com.pocketstudio.app.tuto.TutoHints.active && !com.pocketstudio.app.tuto.TutoHints.acid.isNullOrEmpty())) {
+        if (!toWrite) {
             scope.launch { kotlinx.coroutines.delay(150); marksBring.bringIntoView() }
         }
     })
@@ -166,7 +175,7 @@ fun AcidScreen(
     // ▶ is the top bar's (one transport for the whole app): here, the generator alone.
     Button(
         onClick = generate,
-        modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp).pressScale().fillMaxWidth().heightIn(min = 56.dp).spot("acid_generate", tr("Nouvelle ligne")).testTag("acid_generate"),
+        modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp).pressScale().fillMaxWidth().heightIn(min = 56.dp).then(if (toWrite) Modifier else Modifier.spot("acid_generate", tr("Nouvelle ligne"))).testTag("acid_generate"),
         shape = RoundedCornerShape(10.dp),
     ) {
         Icon(Icons.Filled.AutoAwesome, contentDescription = null)
@@ -186,7 +195,8 @@ fun AcidScreen(
             }
             ProSlider(value = acid.density, onValueChange = actions.setDensity, label = if (simple) tr("Nombre de notes") else tr("Densité"), valueText = com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()))
         }
-        StepGrid(acid, playing, currentStep, selected, gridActions, english, setEnglish, simple, Modifier.bringIntoViewRequester(gridBring))
+        StepGrid(acid, playing, currentStep, selected, gridActions, english, setEnglish, simple,
+            Modifier.bringIntoViewRequester(gridBring).then(if (toWrite) Modifier.spot("acid_generate", tr("Nouvelle ligne")) else Modifier))
     }, second = {
         StepEditor(acid, selected, actions, english, simple, Modifier.bringIntoViewRequester(marksBring))
         record?.invoke()
@@ -215,6 +225,15 @@ private fun StepGrid(
     if (page >= pages) page = 0
     // While playing, the grid shows the bar being heard (unless the user picked one).
     val shown = if (playing && follow && playStep >= 0) playStep / AcidPattern.STEPS_PER_PAGE else page
+    // C18T-N11: what is left to empty is in another bar only, this one is as asked: that bar is shown (its cross seen).
+    val erase = if (com.pocketstudio.app.tuto.TutoHints.active) com.pocketstudio.app.tuto.TutoAcidLine.erase.filter { it < acid.length && acid.steps[it].gate } else emptyList()
+    val hints = com.pocketstudio.app.tuto.TutoHints.acid.orEmpty()
+    androidx.compose.runtime.LaunchedEffect(erase, acid.steps, hints) {
+        val bar = shown * AcidPattern.STEPS_PER_PAGE until (shown + 1) * AcidPattern.STEPS_PER_PAGE
+        if (erase.isEmpty() || erase.any { it in bar } || hints.any { (i, h) -> i in bar && toWriteAt(acid.steps[i], h) }) return@LaunchedEffect
+        page = erase.min() / AcidPattern.STEPS_PER_PAGE
+        follow = false
+    }
     val chipColors = pillColors()
     NeonCard(modifier) {
         // Tour 11, mo20 (« LIGNE DE / BASSE · BASE / DO » beside the chip at Taille 130 %): the title stays on one line.
@@ -288,10 +307,13 @@ private fun StepGrid(
                 for (col in 0 until 8) {
                     val i = shown * AcidPattern.STEPS_PER_PAGE + row * 8 + col
                     val hint = com.pocketstudio.app.tuto.TutoHints.acid?.get(i)
+                    // C18T-N11: a note the tutorial's line leaves silent: crossed out as in Rythme, a touch empties its cell.
+                    val crossed = com.pocketstudio.app.tuto.TutoHints.active && i in com.pocketstudio.app.tuto.TutoAcidLine.erase && acid.steps[i].gate
+                    val crossedSaid = tr("barré : à enlever")
                     AcidStepCell(
                         acid, i, english, selected = i == selected, playing = i == playStep,
-                        hint = hint,
-                        modifier = Modifier.weight(1f).combinedClickable(
+                        hint = hint, crossed = crossed,
+                        modifier = Modifier.weight(1f).then(if (crossed) Modifier.semantics { stateDescription = crossedSaid } else Modifier).combinedClickable(
                             // Lot C18T-48 (V1-026): the visit's « Appui long sur un pas : plus fort ou plus doux », its note kept.
                             onLongClickLabel = if (simple) tr("Plus fort") else tr("Accent"),
                             onLongClick = {
@@ -300,7 +322,8 @@ private fun StepGrid(
                             },
                         ) {
                             actions.selectStep(i)
-                            acidCellTap(acid.steps[i], hint)?.let { now -> actions.editStep { now } }
+                            if (crossed) actions.editStep { it.copy(gate = false) }
+                            else acidCellTap(acid.steps[i], hint)?.let { now -> actions.editStep { now } }
                         }.testTag("acid_step_$i"),
                     )
                 }
@@ -337,18 +360,20 @@ internal fun accentSwitched(step: AcidStep): AcidStep = step.copy(accent = !step
 /** The slide switched, as [accentSwitched]. */
 internal fun slideSwitched(step: AcidStep): AcidStep = step.copy(slide = !step.slide, gate = step.gate || !step.slide)
 
+/** Whether step [s] is not yet the one the tutorial asks there ([hint]). */
+private fun toWriteAt(s: AcidStep, hint: AcidStep): Boolean =
+    !s.gate || s.note + 12 * s.octave != hint.note + 12 * hint.octave || s.accent != hint.accent || s.slide != hint.slide
+
 /**
  * One step of the 303 line, as the Acide tab and the assistant draw it: its note's name (– for a
  * rest), full colour for an accent, ↑ ↓ for its octave, ⌒ for a slide, 🔒 when the generator keeps
- * it; a thicker edge when [selected] or [playing]. [modifier] carries its size and its touches.
+ * it; a thicker edge when [selected] or [playing]; [crossed]: a note the tutorial asks to take away. [modifier] carries its size and its touches.
  */
 @Composable
-fun AcidStepCell(acid: AcidPattern, index: Int, english: Boolean, modifier: Modifier = Modifier, selected: Boolean = false, playing: Boolean = false, hint: com.pocketstudio.model.AcidStep? = null) {
+fun AcidStepCell(acid: AcidPattern, index: Int, english: Boolean, modifier: Modifier = Modifier, selected: Boolean = false, playing: Boolean = false, hint: com.pocketstudio.model.AcidStep? = null, crossed: Boolean = false) {
     val s = acid.steps[index]
     // The tutorial's step to write here (its note, accent, slide), while it is not written so: dashed in amber, its note shown.
-    val todo = hint?.takeIf { h ->
-        !s.gate || acid.root + s.note + 12 * s.octave != acid.root + h.note + 12 * h.octave || s.accent != h.accent || s.slide != h.slide
-    }
+    val todo = hint?.takeIf { toWriteAt(s, it) }
     val fill = when {
         !s.gate -> Neon.Surface
         s.accent -> Neon.Cyan
@@ -399,6 +424,7 @@ fun AcidStepCell(acid: AcidPattern, index: Int, english: Boolean, modifier: Modi
             }
             if (marks.isNotEmpty()) CellText(marks, 11.sp, if (s.gate && s.accent) Neon.Background else Neon.TextSecondary)
         }
+        if (crossed) Box(Modifier.matchParentSize()) { com.pocketstudio.app.tuto.TutoEraseCell() }
     }
 }
 

@@ -38,6 +38,8 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
@@ -235,14 +237,50 @@ fun ScaledAlertDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismissRequest,
-        confirmButton = { RescaledWindow(confirmButton) },
+        // V1-082: both in Material's one place, in a row of ours (see [WindowButtons]).
+        confirmButton = {
+            RescaledWindow {
+                WindowButtons {
+                    dismissButton?.invoke()
+                    confirmButton()
+                }
+            }
+        },
         modifier = modifier,
-        dismissButton = dismissButton?.let { d -> { RescaledWindow(d) } },
         title = title?.let { t -> { RescaledWindow(t) } },
         text = text?.let { t -> { RescaledWindow(t) } },
         containerColor = containerColor,
         properties = properties,
     )
+}
+
+/**
+ * A window's buttons as Material lays them out: at the end of one line, or one under the other when they do not fit, the
+ * confirming one first. V1-082: Material's own row (material3 1.4.0, AlertDialogFlowRow) puts the lines the other way up but
+ * not their heights: under an orange button of two lines, « Plus tard » lay over its foot, unseen, and took the finger.
+ */
+@Composable
+private fun WindowButtons(content: @Composable () -> Unit) = Layout(content) { measurables, constraints ->
+    val gap = 8.dp.roundToPx()
+    val lineGap = 12.dp.roundToPx()
+    val lines = mutableListOf<MutableList<Placeable>>()
+    fun List<Placeable>.wide() = sumOf { it.width } + gap * (size - 1)
+    measurables.forEach { m ->
+        val button = m.measure(constraints.copy(minWidth = 0, minHeight = 0))
+        val line = lines.lastOrNull()
+        if (line != null && line.wide() + gap + button.width <= constraints.maxWidth) line += button else lines += mutableListOf(button)
+    }
+    lines.reverse()  // the confirming button comes last: its line goes on top
+    val width = (lines.maxOfOrNull { it.wide() } ?: 0).coerceIn(constraints.minWidth, constraints.maxWidth)
+    val height = lines.sumOf { l -> l.maxOf { it.height } } + lineGap * (lines.size - 1).coerceAtLeast(0)
+    layout(width, height.coerceAtLeast(constraints.minHeight)) {
+        var y = 0
+        lines.forEach { line ->
+            var x = width - line.wide()
+            line.forEach { it.placeRelative(x, y); x += it.width + gap }
+            y += line.maxOf { it.height } + lineGap
+        }
+    }
 }
 
 /** A Dialog at the interface size. */

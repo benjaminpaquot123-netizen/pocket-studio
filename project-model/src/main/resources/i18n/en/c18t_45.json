@@ -1,1 +1,11 @@
-{}
+{
+  "Une partie en plusieurs bouts s'ouvre d'abord : touche ensuite un bout.": "A part in several pieces opens first: then tap a piece.",
+  "− raccourcit, + allonge. − gris : la partie joue déjà une seule fois ou une mesure.": "− shortens, + lengthens. − grey: the part already plays only once or one bar.",
+  "Toucher un drapeau de partie : sa feuille s'ouvre.": "Tap a part's flag: its sheet opens.",
+  "%s seulement": "%s only",
+  "Elle ne dure qu'une mesure : rallonge-la d'abord.": "It lasts only one bar: make it longer first.",
+  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "It plays only once. Add one more time, then split it.",
+  "Seul ce bout change de nom, pas toute la partie « %s ».": "Only this piece changes its name, not the whole part “%s”.",
+  "+ gris : la partie a déjà son maximum de mesures. Pour plus, ajoute-la encore une fois.": "Greyed +: the part already has the most bars it can. For more, add it once again.",
+  "Le morceau joue : modifie cette partie et elle reste sous tes doigts, en boucle.": "The song is playing: change this part and it stays under your fingers, looping."
+}

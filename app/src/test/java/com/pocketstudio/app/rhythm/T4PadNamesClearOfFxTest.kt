@@ -74,7 +74,7 @@ class T4PadNamesClearOfFxTest {
             session.edit {
                 val start = target.blank()
                 val channels = start.mixer.channels.toMutableList()
-                for (lane in start.drums.lanes.indices) channels[Mixer.padChannel(lane)] = channels[Mixer.padChannel(lane)].copy(volume = 0.6f)
+                for (lane in start.drums.lanes.indices) channels[Mixer.padChannel(lane)] = channels[Mixer.padChannel(lane)].let { c -> c.copy(sends = c.sends.mapIndexed { i, v -> if (i == 0) 0.3f else v }) }
                 start.copy(drums = start.drums.copy(lanes = start.drums.lanes.mapIndexed { i, l -> l.copy(pan = if (i % 2 == 0) 0.45f else -1f) }), mixer = start.mixer.copy(channels = channels))
             }
             PrefsTutoStore(h.app).save(projectId, TutoProgress("jump_up", TutoLevel.Pro, current = "snare_do"))

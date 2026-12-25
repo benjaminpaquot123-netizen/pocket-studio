@@ -2,5 +2,6 @@
   "Prise annulée. Ce que tu avais supprimé ensuite est revenu.": "Take undone. What you had deleted after it is back.",
   "D'autres changements ont suivi : utilise ↶ en haut pour revenir en arrière pas à pas.": "Other changes came after: use ↶ at the top to go back step by step.",
   "La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.": "The earlier take, in another place, no longer plays: it is kept in this track's “Takes”.",
+  "Fichier MIDI ajouté : %1$s (%2$s).": "MIDI file added: %1$s (%2$s).",
   "Version supprimée.": "Version deleted."
 }

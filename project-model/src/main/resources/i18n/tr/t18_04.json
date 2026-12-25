@@ -2,5 +2,6 @@
   "Prise annulée. Ce que tu avais supprimé ensuite est revenu.": "Kayıt geri alındı. Ondan sonra sildiklerin geri geldi.",
   "D'autres changements ont suivi : utilise ↶ en haut pour revenir en arrière pas à pas.": "Sonrasında başka değişiklikler oldu: adım adım geri gitmek için üstteki ↶'yi kullan.",
   "La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.": "Başka bir yerdeki önceki kayıt artık çalmıyor: bu kanalın “Kayıtlar” bölümünde duruyor.",
+  "Fichier MIDI ajouté : %1$s (%2$s).": "MIDI dosyası eklendi: %1$s (%2$s).",
   "Version supprimée.": "Sürüm silindi."
 }

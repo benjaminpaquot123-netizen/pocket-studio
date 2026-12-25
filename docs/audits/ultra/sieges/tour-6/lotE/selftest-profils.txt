@@ -1,3 +1,0 @@
-lang=en device=phone font=130 mode=pro
-lang=nl device=phone360 font=100 mode=pro
-lang=pt-BR device=phone font=200 mode=simple

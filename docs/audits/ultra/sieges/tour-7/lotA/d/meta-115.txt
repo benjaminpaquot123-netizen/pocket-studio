@@ -1,2 +1,0 @@
-route=dialogue:« Meinen Song teilen · Mein-Song »
-nouvelle=1

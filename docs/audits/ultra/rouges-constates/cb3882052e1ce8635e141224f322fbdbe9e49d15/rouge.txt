@@ -1,3 +1,0 @@
-parent: 30b4fc0361469f828ffeed90ddbc7fba80a07b85
-test: C18tN2BricksFullTest#withoutRoomAndInAHurryNoBricksAreAskedFor
-rejoué : 2026-12-25, worktree jetable détaché à 30b4fc036, gradle-file.sh : « java.lang.AssertionError: expected:<false> but was:<true> » ; vert.xml : le même test sur cb3882052

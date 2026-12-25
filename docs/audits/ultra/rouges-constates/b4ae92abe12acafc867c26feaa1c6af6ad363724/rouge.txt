@@ -1,3 +1,0 @@
-parent: a06b7b0a18f7010819a2906e98ac0abda128085f
-test: C18t13LivePadsTest#appAwayTheEngineStopsOnceTheTakeIsOver
-rejoué : 2026-12-25, worktree jetable détaché à a06b7b0a1, gradle-file.sh : « java.lang.AssertionError: the engine stopped under the take expected:<[]> but was:<[Ending]> » ; vert.xml : le même test sur b4ae92abe

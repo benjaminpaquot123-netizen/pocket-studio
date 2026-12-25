@@ -1,4 +1,0 @@
-Écran 148 (588x1278)
-texte « Mes fichiers » @ 143,513
-texte « Rien ici pour l'instant. Tout ce que tu partages s'ajoute ici : les sons dans Musique › BenStudio, les vidéos dans Films › BenStudio, les .zip dans Documents › BenStudio, sur cet appareil. » @ 294,621
-texte « Fermer » @ 497,753

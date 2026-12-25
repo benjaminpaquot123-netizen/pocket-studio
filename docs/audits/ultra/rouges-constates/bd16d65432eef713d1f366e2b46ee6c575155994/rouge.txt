@@ -1,0 +1,3 @@
+parent: 6d9d93174c2c6094a25c9186295598d52e68249e
+test: C18t79SoupconsTest#chordsMadeAfterAnArpeggioArePlayedAsChords
+rejoué : 2026-12-25, worktree jetable détaché à 6d9d93174, gradle-file.sh : « java.lang.AssertionError: still arpeggiated expected:<Off> but was:<UpDown> » ; vert.xml : le même test sur bd16d6543

@@ -55,6 +55,8 @@ class SeparationService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val cancelled = AtomicBoolean(false)
     private var running = false
+    /** What [running] is, whatever is asked for next ([currentJob] already names that one). */
+    private var runningJob: String? = null
     private var wakeLock: PowerManager.WakeLock? = null
     /** Why Android itself stopped the job ([onTimeout]); null: it did not. Its pass, still winding down, ends with it. */
     @Volatile private var stoppedByAndroid: String? = null
@@ -81,6 +83,7 @@ class SeparationService : Service() {
             }
             ACTION_DOWNLOAD_GENERATION -> if (!running) {
                 running = true
+                runningJob = JOB_GENERATION
                 cancelled.set(false)
                 stoppedByAndroid = null
                 wakeLock = getSystemService(PowerManager::class.java)
@@ -117,9 +120,11 @@ class SeparationService : Service() {
                 // C18-remix-15: the job on its way out was cancelled: this one waits for its end, and the screen says so.
                 dropNext()
                 next = intent
+                val separation = runningJob == JOB_SEPARATION
                 currentJob = jobOf(intent.action)
                 SeparationJob.begin()
-                _waiting.value = true
+                // Said only of a separation (the generation model's download may be the one that ends).
+                _waiting.value = separation
                 SeparationJob.set(
                     if (intent.data == null) SeparationState.DownloadingModel(0f)
                     else SeparationState.Decoding(intent.getStringExtra(EXTRA_NAME) ?: tr("Morceau")),
@@ -139,6 +144,7 @@ class SeparationService : Service() {
     /** Starts [intent]'s job: the separation of its song, or its model's download alone. */
     private fun begin(intent: Intent) {
         running = true
+        runningJob = JOB_SEPARATION
         cancelled.set(false)
         stoppedByAndroid = null
         SeparationJob.begin()

@@ -295,9 +295,8 @@ class StemBoardRouter(
             // REV-196 (L23): « → Choisir le pad »: the list of the pads, whatever is free.
             is StemDestination.Pad if dest.ask -> ask(listOf(sel))
             is StemDestination.Pad if dest.pad == null && !copy && together == null && drumTarget?.first == sel.setId -> {
-                val lane = drumTarget?.second
-                drumTarget = null
-                route(sel, StemDestination.Pad(pad = lane))
+                // Kept until a piece is there: a silent one, or a try that failed, does not lose the pad chosen.
+                route(sel, StemDestination.Pad(pad = drumTarget?.second))
             }
             is StemDestination.Pad if dest.pad == null -> {
                 if (!copy) alreadyOnLivePad(sel, p)?.let { (pad, name) ->
@@ -321,6 +320,7 @@ class StemBoardRouter(
                     val pcm = cut(sel, fitted = true) ?: return@launchWork null
                     host.putOnPads(listOf(PadCut(lane, pcm, name)))
                     putOnDrums(sel, lane)
+                    if (drumTarget == sel.setId to lane) drumTarget = null
                     arrived(sel)
                     tr("« %1\$s » remplace « %2\$s » sur le pad %3\$d (la flèche retour le remet).", DefaultNames.shownSample(name), replaced, lane + 1)
                         .also { saidOfDrums = it }

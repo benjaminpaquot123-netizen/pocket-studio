@@ -27,6 +27,7 @@ import com.pocketstudio.app.audiotracks.AudioTracksUi
 import com.pocketstudio.model.viewOfTrack
 import com.pocketstudio.model.songBars
 import com.pocketstudio.model.partSteps
+import com.pocketstudio.model.remixCellOf
 import com.pocketstudio.model.remixSteps
 import com.pocketstudio.model.remixSpans
 import com.pocketstudio.model.remixStemSpans
@@ -5077,26 +5078,48 @@ private fun drumPadToLive(
 ) {
     val p = vm.project.value
     val sample = p.drums.lanes.getOrNull(lane)?.sample
-    val stored = sample?.name ?: com.pocketstudio.app.rhythm.DrumKitInfo.names[lane]
     val name = com.pocketstudio.app.rhythm.padName(p, lane)
     val pads = 0 until com.pocketstudio.model.LivePads.MAX
-    val same = pads.firstOrNull { i -> p.live.at(i)?.let { if (sample != null) it.file == sample.file else it.name == stored } == true }
-    if (same != null) return say(tr("« %1\$s » est déjà sur le pad live %2\$d : pas de copie.", name, same + 1))
-    val pad = pads.firstOrNull { p.live.at(it) == null } ?: return say(tr("Les 16 pads live sont pris : vides-en un dans Live › Pads."))
-    val done = tr("« %1\$s » est sur le pad live %2\$d.", name, pad + 1)
+    fun already(pad: Int) = say(tr("« %1\$s » est déjà sur le pad live %2\$d : pas de copie.", name, pad + 1))
+    fun full() = say(tr("Les 16 pads live sont pris : vides-en un dans Live › Pads."))
+    fun done(pad: Int) = say(tr("« %1\$s » est sur le pad live %2\$d.", name, pad + 1))
+    val free = pads.firstOrNull { p.live.at(it) == null }
     if (sample != null) {
+        pads.firstOrNull { p.live.at(it)?.file == sample.file }?.let { return already(it) }
+        val pad = free ?: return full()
         vm.liveFromDrumPad(pad, lane)
-        return say(done)
+        return done(pad)
     }
+    val stored = com.pocketstudio.app.rhythm.DrumKitInfo.names[lane]
+    // The name alone does not make it the kit's sound: what the pad holds is read once the kit's is there.
+    val named = pads.filter { p.live.at(it)?.name == stored }
+    if (free == null && named.isEmpty()) return full()
     if (!com.pocketstudio.engine.NativeEngine.isAvailable) return say(tr("Ce son n'a pas pu être lu."))
-    say(tr("%1\$s vers le pad live %2\$d…", name, pad + 1))
+    if (free != null) say(tr("%1\$s vers le pad live %2\$d…", name, free + 1))
+    var read = false
+    var unread: kotlinx.coroutines.Job? = null
     library.use(com.pocketstudio.app.library.SoundRef.Kit(lane)) { pcm ->
-        if (!vm.placeOnLivePad(pad, pcm, stored, oneShot = true)) return@use say(tr("Un son est encore en train d'être posé ou enregistré : réessaie dans un instant."))
+        read = true
+        unread?.cancel()
         scope.launch {
+            val live = vm.project.value.live
+            val same = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                named.firstOrNull { i -> live.at(i)?.let { c -> runCatching { vm.padSamples.read(c.file).data.contentEquals(pcm.data) }.getOrDefault(false) } == true }
+            }
+            if (same != null) return@launch already(same)
+            val pad = pads.firstOrNull { vm.project.value.live.at(it) == null } ?: return@launch full()
+            if (!vm.placeOnLivePad(pad, pcm, stored, oneShot = true)) return@launch say(tr("Un son est encore en train d'être posé ou enregistré : réessaie dans un instant."))
             // Said once it is there, or why it is not (a full phone).
-            val end = vm.sampleTask.first { it is com.pocketstudio.app.rhythm.SampleTask.Failed || vm.project.value.live.at(pad) != null }
-            say((end as? com.pocketstudio.app.rhythm.SampleTask.Failed)?.message ?: done)
+            val end = vm.sampleTask.first { vm.project.value.live.at(pad) != null || it !is com.pocketstudio.app.rhythm.SampleTask.Busy }
+            if (vm.project.value.live.at(pad) != null) done(pad)
+            else say((end as? com.pocketstudio.app.rhythm.SampleTask.Failed)?.message ?: tr("Ce son n'a pas pu être lu."))
         }
+    }
+    // The library calls back only with the sound: not readable, it says so on its own page, not open here.
+    if (!read) unread = scope.launch {
+        val words = tr("Ce son n'a pas pu être lu.")
+        library.packs.first { words in it.message.orEmpty() }
+        say(words)
     }
 }
 
@@ -5390,6 +5413,8 @@ fun remixRows(p: Project, stems: com.pocketstudio.app.rhythm.StemOverview? = nul
                     ?: heardPeaks(ov, i, r.startFrame(rate))
             },
             takeSteps = steps, takeStart = r.atStep,
+            // A part with a passage plays the passage, not the song from here: no curve rather than another's.
+            noWave = p.song.indices.filterTo(HashSet()) { k -> p.remixCellOf(p.song[k].sceneFor(com.pocketstudio.model.SongPart.REMIX)) >= 0 },
         )
     }
 }

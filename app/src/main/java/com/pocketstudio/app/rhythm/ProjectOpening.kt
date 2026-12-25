@@ -264,6 +264,7 @@ object ProjectOpening {
      */
     suspend fun prepare(context: Context): OpenedProject {
         val app = context.applicationContext
+        val leaving = Leaving.watch(app)
         val opened = withContext(Dispatchers.IO) {
             // Waited for off the main thread (CI 242, ForegroundSoundTest): on the main dispatcher these waits' clock is the
             // main looper's, which a test (Robolectric, a paused looper) or a stalled frame may never move: the opening
@@ -272,7 +273,7 @@ object ProjectOpening {
             if (!ClosingSaves.awaitIdle(WAIT_MS)) AppLog.add("Ouverture : une sauvegarde s'écrit encore")
             val restored = restoreFromBackupOnce(app)
             val id = CurrentProject.get(app)
-            if (!CurrentProject.isNone(id) && markOpening(app, id) > RESCUE_AFTER) {
+            if (!CurrentProject.isNone(id) && (leaving?.marking { markOpening(app, id) } ?: markOpening(app, id)) > RESCUE_AFTER) {
                 AppLog.add("Ouverture sautée : le projet a fermé l'appli deux fois")
                 clearMark(app)
                 CurrentProject.set(app, CurrentProject.NONE)
@@ -314,6 +315,62 @@ object ProjectOpening {
     fun settled(context: Context) = clearMark(context.applicationContext)
 
     /**
+     * C18-parcours-14: the app put behind while a song is still read (« Ouverture du projet… », none of its screens there
+     * yet for [SettledOnceShown]) did not crash: that opening alone is not counted. The ones before it, that closed by
+     * themselves, still are.
+     */
+    private class Leaving(private val app: android.app.Application) : android.app.Application.ActivityLifecycleCallbacks {
+        private var marked = false
+        private var left = false
+
+        /** The mark written by [mark], and taken back at once when the app was left before it. */
+        fun marking(mark: () -> Int): Int = synchronized(LOCK) {
+            mark().also { marked = true; if (left) takeBack() }
+        }
+
+        override fun onActivityStopped(activity: android.app.Activity) {
+            if (activity.isChangingConfigurations) return
+            synchronized(LOCK) {
+                if (current !== this) return
+                left = true
+                if (marked) takeBack()
+            }
+        }
+
+        private fun takeBack() {
+            end()
+            val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val tries = prefs.getInt(KEY_TRIES, 0) - 1
+            // Synchronous: the app may be swiped away right after.
+            if (tries > 0) prefs.edit().putInt(KEY_TRIES, tries).commit() else clearMark(app)
+        }
+
+        override fun onActivityCreated(activity: android.app.Activity, state: android.os.Bundle?) = Unit
+        override fun onActivityStarted(activity: android.app.Activity) = Unit
+        override fun onActivityResumed(activity: android.app.Activity) = Unit
+        override fun onActivityPaused(activity: android.app.Activity) = Unit
+        override fun onActivitySaveInstanceState(activity: android.app.Activity, state: android.os.Bundle) = Unit
+        override fun onActivityDestroyed(activity: android.app.Activity) = Unit
+
+        companion object {
+            private val LOCK = Any()
+            private var current: Leaving? = null
+
+            /** The opening that starts now, in place of the one before. */
+            fun watch(context: Context): Leaving? = synchronized(LOCK) {
+                end()
+                (context as? android.app.Application)?.let { app -> Leaving(app).also { current = it; app.registerActivityLifecycleCallbacks(it) } }
+            }
+
+            /** Nothing left to take back: the song's screens ran, or it was left. */
+            fun end() = synchronized(LOCK) {
+                current?.let { it.app.unregisterActivityLifecycleCallbacks(it) }
+                current = null
+            }
+        }
+    }
+
+    /**
      * The screens ran on the project opened: a moment, or until its user leaves them (C18-parcours-14: the app put
      * behind before that moment did not crash either; twice so and the song was taken for one that closes the app).
      */
@@ -343,6 +400,7 @@ object ProjectOpening {
     }
 
     private fun clearMark(context: Context) {
+        Leaving.end()
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(KEY_ID).remove(KEY_TRIES).commit()
     }
 

@@ -1766,7 +1766,7 @@ private fun TimelineGrid(
                             val peaks = row.peaks
                             val bodyTop = top + strip
                             val bodyH = h - strip
-                            if (peaks != null && peaks.isNotEmpty() && row.takeSteps > 0) {
+                            if (peaks != null && peaks.isNotEmpty() && row.takeSteps > 0 && sp.index !in row.noWave) {
                                 // The take from where this stretch starts in it.
                                 val from = if (row.takeStart >= 0) sp.start + r.start * sp.steps - row.takeStart
                                 else (clip?.playedBefore(carried + Math.round(r.start * sp.steps)) ?: 0).toFloat()

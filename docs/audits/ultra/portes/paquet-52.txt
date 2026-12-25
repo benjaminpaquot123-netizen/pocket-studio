@@ -74,3 +74,12 @@ filtre: c18t 52 *.C18tN6LiveRemixTest
 filtre: c18t 52 *.StemBoardVmTest
 filtre: c18t 52 *.RemixVoiceVmTest
 filtre: c18t 52 *.RemixKeepsTheSongTest
+zone: c18t 87 6aeb07b7bb67d2f6263dbcb40e860cf7cb243c03
+filtre: c18t 87 *C18t87SonsTest
+filtre: c18t 87 *C18t87PadsTest
+filtre: c18t 87 *C18t87KitPendantTest
+filtre: c18t 87 *C18t87ConseilTest
+filtre: c18t 87 *C18t87Pack808Test
+filtre: c18t 87 *C18t87ChokeTest
+filtre: c18t 87 *C18t87DeuxDoigtsTest
+filtre: c18t 87 *C18t87KitLangueTest

@@ -1,12 +1,12 @@
 # Rapport du lot C18T-28B (correcteur, 2026-12-25)
 
-État : « tenté », jamais « corrigé » (un testeur neuf doit le constater). Branche `eq/c18t-28b`, partie de `d7ac95fd1d` (tête du lot 41), avec `eq/c18t-52` (`7dea78cd16`) et l'intégration (`08f2123b80`) fusionnées.
+État : « tenté », jamais « corrigé » (un testeur neuf doit le constater). Branche `eq/c18t-28b`, partie de `d7ac95fd1d` (tête du lot 41), avec `eq/c18t-52` (`83de3c4855`), `eq/c18t-74` (`ee0225137a`, puis `cb12a2a2c7`), `eq/c18t-41` (`6248806098`) et l'intégration (`8ddb2b7071`) fusionnées.
 
 | Défaut | Phrase d'acceptation | Gravité | État | Preuve |
 |---|---|---|---|---|
 | C18-remix-76 | Quelle que soit la mesure d'où part la chanson, je ne l'entends pas avant l'endroit où je l'ai posée. | gêne | tenté | `C18t28bEntreeTest#aSongStartedFurtherInStillWaitsForItsPlace` |
 | C18-remix-211 | Même si je change le tempo pendant l'intro, la chanson entre à la mesure où je l'ai posée. | gêne | tenté | `C18t28bEntreeTest#aTempoChangedBeforeTheSongComesInMovesItsWait` |
-| C18-remix-125 | Quand la chanson est trop loin de mon tempo pour être calée, sa longueur et la fin du morceau suivent ce que j'entends, et l'écran ne dit pas qu'elle est calée. | gêne | tenté | `C18t28bTempoLineTest`, `C18t28bStemLinesTest`, `C18t28bCalageTest#aTempoGoneTooFarDuringTheFittingIsNoLongerSaidToBeFitted` |
+| C18-remix-125 | Quand la chanson est trop loin de mon tempo pour être calée, sa longueur et la fin du morceau suivent ce que j'entends, et l'écran ne dit pas qu'elle est calée. | gêne | tenté, **sauf une chanson découpée en briques** (voir plus bas) | `C18t28bTempoLineTest`, `C18t28bStemLinesTest`, `C18t28bCalageTest#aTempoGoneTooFarDuringTheFittingIsNoLongerSaidToBeFitted` |
 | C18-remix-57 | Quand je change le tempo, mes cases Remix gardent leur hauteur. | gêne | tenté | `C18t28bCalageTest#aRemixCellIsFittedAgainWhenTheTempoMoves` |
 | C18-remix-210 | Je change une case Remix pendant que le morceau joue : quand sa partie arrive, j'entends ce que l'écran montre. | gêne | **déjà fait** : test vert sur le code de départ | `C18t28bCaseSuivanteTest` (3 méthodes) |
 | C18-remix-192 | Si le calage a raté faute de mémoire, rallumer « Caler au tempo » réessaie, et me le redit si ça rate encore. | gêne | tenté | `C18t28bCalageRateTest` |
@@ -39,17 +39,17 @@ chemin: Remix, chanson importée au même tempo | test: C18t28bCalageTest#aSongP
 
 corrige: C18-remix-76 | gravité: moyen
 corrige: C18-remix-211 | gravité: moyen
-corrige: C18-remix-125 | gravité: moyen
 corrige: C18-remix-57 | gravité: moyen
 corrige: C18-remix-192 | gravité: moyen
 corrige: C18-remix-180 | gravité: moyen
 corrige: V1-012 | gravité: moyen
 
-(144 n'a pas de ligne « corrige » : il est en partie. 210 non plus : déjà fait.)
+(125 et 144 n'ont pas de ligne « corrige » : ils sont en partie. 210 non plus : déjà fait.)
 
-## Lignes voulues dans des fichiers interdits
+## Lignes voulues, hors de la liste de la fiche
 - **144**, `StemBoardRouter.kt`, première ligne de `pieceSound` : `if (host.busy()) return failed(tr("Patiente un instant, un son est en cours de préparation."))`. Sans elle, un bout pris par le sélecteur de sons pendant le calage garde le tempo de la chanson.
-- **125**, détail : `RemixScreen.kt:968`, la phrase d'une chanson trop loin reste grise au lieu d'ambre, sa couleur dépend de `r.followTempo`. `SongSections.kt:139` appelle encore `stretchFor` : non mesuré.
+- **125**, `SongSections.kt:139` (`sectionBounds`) : `stretchFor` doit devenir `heardStretchFor`, avec un test. Sans cette ligne, une chanson trop loin du tempo, découpée en briques, a ses débuts de briques vers la moitié de leur vraie place (lu dans le code, non mesuré).
+- **125**, détail : `RemixScreen.kt:968`, la phrase d'une chanson trop loin reste grise au lieu d'ambre, sa couleur dépend de `r.followTempo`. La fiche n'ouvrait que `tempoLine` dans ce fichier.
 
 ## Déjà faits
 - **C18-remix-210** : les trois méthodes de `C18t28bCaseSuivanteTest` sont vertes sur le code de départ (`2f3f841cfe`).
@@ -60,15 +60,24 @@ corrige: V1-012 | gravité: moyen
 - Clés de traduction orphelines : aucune due à ce lot (aucun texte neuf, aucun catalogue touché).
 
 ## Restes
-- Pendant le calage, tout envoi du plateau attend, même un son qui ne vient pas de la chanson.
+- 144 : pendant le calage, tout le plateau attend, même « Annuler » et le découpage en phrases, et même pour un son qui ne vient pas de la chanson.
+- V1-012 : une chanson importée au tempo du morceau suit maintenant aussi l'horloge MIDI ; chaque écart relance le calage de toute la chanson. Coût non mesuré sur un téléphone.
+- V1-012 : ne vaut que pour les chansons importées désormais. Dans un ancien projet, une chanson au même tempo reste sans calage ; l'écran Remix le montre, et on peut allumer « Caler au tempo ».
+- 76 : un ancien projet dont la chanson part d'une mesure plus loin, posée plus tard, s'entend autrement : silence jusqu'à sa place. C'est la phrase d'acceptation.
+- Voisin de 180, déjà là : ▶ pendant le chargement d'une chanson, puis choix direct d'une autre sans retirer la première : la nouvelle part seule une fois chargée. La phrase ne parle que de retirer ou de ■ ; non réparé, sans test.
+- 57 : le faux moteur ne fabrique jamais de copie étirée. Le test prouve que l'appli demande la copie au nouveau tempo, pas la hauteur entendue.
 - 76 et 211 : les tests d'appli prouvent l'ordre envoyé au moteur ; le son lui-même est prouvé par les tests du moteur de 28A. Rien écouté sur un téléphone.
 
+## Relecture
+Première relecture (tête `9e5fd630c`) : 0 bloquant, 0 grave, 2 moyens déjà là (`pieceSound`, `SongSections.kt`), 8 mineurs. Repris : ▶, « Annuler », puis une autre chanson avant la fin de la lecture faisait partir le morceau tout seul (180), réparé avec son test ; tests de 57 et 144 resserrés ; le reste est écrit ci-dessus.
+
 ## Contrôles
-- Tests neufs sur le code de départ : 14 rouges sur 27 dans l'appli, 2 rouges sur 2 côté modèle, dont un témoin mal calculé par moi (100 mesures, plus long que la chanson), refait à 60 mesures. `theSongTakenOutByUndoDoesNotLeaveAWait`, ajouté ensuite : un rouge sur les 5 de sa classe sans sa ligne, vert avec.
-- Sur la tête fusionnée : `C18t28*` et 73 anciennes classes des fichiers touchés, vertes ; aucun ancien test changé.
-- `:project-model:test` en entier avant la dernière fusion : 2431 tests, un rouge, `I18nCatalogTest#noTranslationIsLeftUnused`.
-- `scripts/bench/garde-transverse.sh` sur la tête fusionnée : 757 tests de l'appli, 0 rouge ; part « langues » rouge pour `I18nCatalogTest#noTranslationIsLeftUnused` : trois textes de `tuto_house.json`, venus de la base 52, que ce lot n'a pas touchés.
+- Tests neufs sur le code de départ : 14 rouges sur 27 dans l'appli, 2 rouges sur 2 côté modèle, dont un témoin mal calculé par moi (100 mesures, plus long que la chanson), refait à 60 mesures. `theSongTakenOutByUndoDoesNotLeaveAWait`, ajouté ensuite : un rouge sur les 5 de sa classe sans sa ligne, vert avec. `undoThenAnotherSongBeforeTheReadEndsDoesNotStartByItself` (après la relecture) : rouge avant sa réparation, vert après. Le lot a maintenant 29 tests dans l'appli.
+- Tests ciblés, garde, écoute et self-test ci-dessous : joués sur `18861cc29c`, après la fusion de `eq/c18t-74` ; ensuite, seuls des fichiers de `docs/` ont bougé.
+- `C18t28*` et 73 anciennes classes des fichiers touchés : vertes ; aucun ancien test changé.
+- `:project-model:test` en entier, avant la fusion de `eq/c18t-52` et pas rejoué depuis : 2431 tests, un rouge, `I18nCatalogTest#noTranslationIsLeftUnused`.
+- `scripts/bench/garde-transverse.sh` sur la tête fusionnée : 757 tests de l'appli, 0 rouge ; part « langues » rouge pour `I18nCatalogTest#noTranslationIsLeftUnused` : trois textes de `tuto_house.json`, venus de la base 52, que ce lot n'a pas touchés. Le script sort donc en erreur.
 - `scripts/live-bench.sh` : 37 lignes « ok », aucune alerte.
-- Captures de référence : `RemixSongScreenshotTest`, 5 rouges sur `verifyRoborazziDebug`. Rejoué sur `7dea78cd16` seul : mêmes 5 rouges, images identiques aux miennes. Références périmées, laissées telles quelles.
-- Écrans touchés regardés en entier (chanson à 85 BPM, morceau à 174) : Sons > Remix et Structure ; rien d'autre que la couleur notée plus haut.
-- `scripts/bench/selftest.sh` : vert : 401 verts, 0 rouge, 168 sautés. Joué sur `97c9bb24c5` ; les bases fusionnées ensuite n'ont apporté aucune ligne de code.
+- Captures de référence : `RemixSongScreenshotTest`, 5 rouges sur `verifyRoborazziDebug`. Rejoué sur `7dea78cd16` seul : mêmes 5 rouges, images identiques aux miennes. Références périmées, laissées telles quelles. Captures non rejouées après la fusion de `eq/c18t-74`.
+- Écrans touchés regardés en entier, avant cette fusion (chanson à 85 BPM, morceau à 174) : Sons > Remix et Structure ; rien d'autre que la couleur notée plus haut.
+- `scripts/bench/selftest.sh` : vert : 401 verts, 0 rouge, 168 sautés.

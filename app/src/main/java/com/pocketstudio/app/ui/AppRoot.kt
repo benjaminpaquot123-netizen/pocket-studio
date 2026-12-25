@@ -1904,9 +1904,7 @@ fun AppRoot() {
     val notesMicPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) rhythmVm.recordNotes() else permissionHelp = MIC_REFUSED
     }
-    val pickAudio = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) rhythmVm.importSample(uri)
-    }
+    val pickPadSound = rememberPadSoundPicker(rhythmVm)
     val pickKeyboardSound = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) rhythmVm.importTrackSound(uri)
     }
@@ -3884,7 +3882,7 @@ fun AppRoot() {
                                     setSwing = rhythmVm::setSwing,
                                     undo = { undoAndSay(rhythmVm, context) },
                                     redo = rhythmVm::redo,
-                                    importSample = { pickAudio.launch(arrayOf("audio/*")) },
+                                    importSample = pickPadSound,
                                     startRecording = {
                                         if (hasMic(context)) rhythmVm.startRecording()
                                         else recordPermission.launch(Manifest.permission.RECORD_AUDIO)
@@ -6601,3 +6599,19 @@ private fun copyPart(vm: RhythmViewModel, keep: (Int, Int) -> Unit, copy: () -> 
 
 /** A reveal of the tuto's step: compared by identity, so the same list asked twice is two asks. */
 private class RevealAsk(val ids: List<String>)
+
+/**
+ * « Importer un son » on the pad selected: opens the phone's files. The pad waits on screen for its file (C18-rythme-461):
+ * Android may close the app meanwhile, and the pad selected is then the first one again.
+ */
+@Composable
+private fun rememberPadSoundPicker(vm: RhythmViewModel): () -> Unit {
+    var pad by rememberSaveable { mutableIntStateOf(-1) }
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            if (pad >= 0 && pad != vm.transport.value.selectedPad) vm.selectPad(pad)
+            vm.importSample(uri)
+        }
+    }
+    return { pad = vm.transport.value.selectedPad; pick.launch(arrayOf("audio/*")) }
+}

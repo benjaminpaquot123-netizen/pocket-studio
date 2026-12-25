@@ -696,6 +696,9 @@ private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: andro
             tr("Enregistrée à %1\$s BPM, le morceau est à %2\$s BPM : elle ne tombe plus pile sur le temps.", bpmText(clip.bpm), bpmText(ui.tempoBpm)),
             style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("audio_tempo_$id"),
         )
+    }
+    // Wherever « Refaire » asks for it ([PunchRow]), a loop stretched to the tempo included.
+    if (clip.offTempo(ui.tempoBpm)) {
         // Stretched to the song's tempo, its pitch kept (Annuler brings it back as it was).
         OutlinedButton(onClick = { actions.realign(id) }, enabled = ui.recording == null && !ui.saving, modifier = Modifier.testTag("audio_realign_$id")) {
             Text(tr("Recaler sur le tempo (%s BPM)", bpmText(ui.tempoBpm)))
@@ -832,6 +835,14 @@ private val RECORD_PADDING = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
 private val NUDGE_PADDING = PaddingValues(horizontal = 4.dp, vertical = 8.dp)
 
 /**
+ * No passage can be sung again into it before « Recaler sur le tempo »: it is off the tempo
+ * ([AudioClip.tempoDiffers]), or a loop stretched to it, whose file is at another speed than what is
+ * heard (its passage would only wait in « Prises », [com.pocketstudio.model.passageBase]).
+ */
+internal fun AudioClip.offTempo(projectBpm: Double): Boolean =
+    tempoDiffers(projectBpm) || follows && com.pocketstudio.model.AutoTempo.needsFit(bpm, projectBpm)
+
+/**
  * « Refaire un passage »: the bars to sing again (of the song for a song clip, of the part
  * otherwise), then « ● Refaire mes. 5-8 »: the music starts from the part holding the bar before (or the part's start), the take stops by itself.
  */
@@ -848,8 +859,7 @@ private fun PunchRow(id: Int, clip: AudioClip, ui: AudioTracksUi, actions: Audio
     // One line per end, so the numbers keep their room at any text size.
     BarStepper(tr("de la mesure"), from, down = { from-- }, up = { from++; if (to < from) to = from }, canDown = from > firstBar, canUp = from < lastBar, tag = "audio_punch_from_$id", bars = firstBar..lastBar) { from = it; if (to < it) to = it }
     BarStepper(tr("à la mesure"), to, down = { to-- }, up = { to++ }, canDown = to > from, canUp = to < lastBar, tag = "audio_punch_to_$id", bars = from..lastBar) { to = it }
-    // Nor into a loop stretched to the song's tempo: its passage would only wait in « Prises » ([com.pocketstudio.model.passageBase]).
-    val offTempo = clip.tempoDiffers(ui.tempoBpm) || clip.follows && com.pocketstudio.model.AutoTempo.needsFit(clip.bpm, ui.tempoBpm)
+    val offTempo = clip.offTempo(ui.tempoBpm)
     val canPunch = !busy && !offTempo
     Button(
         onClick = { actions.punch(id, from, to) }, enabled = canPunch,

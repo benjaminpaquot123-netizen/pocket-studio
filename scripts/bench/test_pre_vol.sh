@@ -19,7 +19,7 @@ git config user.name essai
 git config user.email essai@localhost
 mkdir -p scripts/bench docs/audits/ultra/rejeux/r1
 cp "$src"/scripts/bench/pre-vol.sh "$src"/scripts/bench/relecture-verdict.py "$src"/scripts/bench/fusion-equipes.sh scripts/bench/
-for f in portail-paquet.txt decisions-index.sh rapport-zone.py verifie-chantier.py reparations.py lots-ouverts.sh json-merge-ok.py; do [ ! -f "$src/scripts/bench/$f" ] || cp "$src/scripts/bench/$f" scripts/bench/; done
+for f in portail-paquet.txt decisions-index.sh rapport-zone.py verifie-chantier.py reparations.py lots-ouverts.sh json-merge-ok.py decisions-empilees.sh; do [ ! -f "$src/scripts/bench/$f" ] || cp "$src/scripts/bench/$f" scripts/bench/; done
 # The batch of merges in this little repository: 1 (a rule « from_paquet 2 » waits).
 printf '# Paquet de fusions en cours\npaquet: 1\n' > scripts/bench/portail-paquet.txt
 echo oracle > docs/audits/ultra/rejeux/r1/oracle.txt
@@ -351,6 +351,57 @@ portal_says() { # <label> <zone> <yes|no>
 portal_says "the portal names the decisions rule from batch 2" decnew yes
 portal_says "the portal names the decisions rule for another lot's file" decother yes
 portal_says "the portal leaves a lot's own decisions file alone" decown no
+# EMPILES (package 52): a lot built on a finished lot brings that lot's decisions file. It passes only byte for byte as
+# a version of the lot's own eq/ branch (scripts/bench/decisions-empilees.sh), in the pre-flight and in the portal.
+git checkout -q -b eq/tour-9-empbas fx-int && mkdir -p docs/decisions && echo "- 2026-12-24 · le choix du bas" > docs/decisions/tour-9-empbas.md && git add docs/decisions && git commit -q -m "empbas decides"
+stacked() { # <zone> [<command run before the lot's own work is committed>]
+  git checkout -q -b "eq/tour-9-$1" "${3:-eq/tour-9-empbas}" && echo "$1" > "travail-$1.txt" && git add "travail-$1.txt" && { [ -z "${2:-}" ] || eval "$2"; } \
+    && git commit -q -m "work of $1" && rapport "$1" && review "$1" && git checkout -q fx-int
+}
+stacked emphaut
+stacked empmodif 'echo "- un mot de plus" >> docs/decisions/tour-9-empbas.md && git add docs/decisions'
+stacked empmode 'chmod +x docs/decisions/tour-9-empbas.md && git add docs/decisions'
+stacked empjournal 'echo "- du lot empjournal" >> docs/DECISIONS.md && git add docs/DECISIONS.md'
+expect "EMPILES: the decisions of the lot below, untouched: ready" 0 "PRÉ-VOL : PRÊT" non tour-9 emphaut
+portal_says "EMPILES: the portal lets them through too" emphaut no
+for zone in empmodif empmode; do
+  expect "EMPILES: the lot below's file changed ($zone): refused" 1 "décisions écrites ailleurs.*docs/decisions/tour-9-empbas.md" non tour-9 "$zone"
+  portal_says "EMPILES: the portal refuses it too ($zone)" "$zone" yes
+done
+expect "EMPILES: docs/DECISIONS.md stays refused in a stacked lot" 1 "décisions écrites ailleurs.*: docs/DECISIONS.md *$" non tour-9 empjournal
+git checkout -q eq/tour-9-empbas && echo "- 2026-12-25 · un second choix" >> docs/decisions/tour-9-empbas.md && git commit -q -am "empbas decides again" && git checkout -q fx-int
+expect "EMPILES: an earlier version of the lot below: ready" 0 "PRÉ-VOL : PRÊT" non tour-9 emphaut
+git branch -q -m eq/tour-9-empbas mis-de-cote
+expect "EMPILES: the lot below has no branch: refused" 1 "décisions écrites ailleurs.*docs/decisions/tour-9-empbas.md" non tour-9 emphaut
+portal_says "EMPILES: the portal refuses it too (no branch)" emphaut yes
+git branch -q -m mis-de-cote eq/tour-9-empbas
+# The script alone: what it leaves on the list is refused. <label> <expected list> <folder> <base> <branch> <list…>
+left() {
+  local label="$1" want="$2" dir="$3" base="$4" branch="$5" got; shift 5
+  got="$(cd "$dir" && printf '%s\n' "$@" | bash scripts/bench/decisions-empilees.sh "$base" "$branch" 2>/dev/null)" || got="exit $?"
+  if [ "$got" = "$want" ]; then echo "vert  EMPILES: $label"; else reds=$((reds + 1)); echo "ROUGE EMPILES: $label: « $got » (wanted « $want »)"; fi
+}
+low=docs/decisions/tour-9-empbas.md
+left "a faithful copy leaves the list" "" . fx-int eq/tour-9-emphaut "$low"
+left "only the faithful one leaves the list" "docs/DECISIONS.md" . fx-int eq/tour-9-empjournal docs/DECISIONS.md "$low"
+left "a branch that does not exist: refused" "$low" . fx-int eq/tour-9-inconnue "$low"
+# The integration already holds the second version: a branch that puts the first one back undoes a decision.
+git checkout -q -b empint fx-int && mkdir -p docs/decisions && git show "eq/tour-9-empbas:$low" > "$low" && git add "$low" && git commit -q -m "empbas entered" && git checkout -q fx-int
+left "an older version than the integration's: refused" "$low" . empint eq/tour-9-emphaut "$low"
+left "a newer version than the integration's leaves the list" "" . eq/tour-9-emphaut eq/tour-9-empbas "$low"
+git checkout -q -b empsans empint && git rm -q "$low" && git commit -q -m "the file taken out" && git checkout -q fx-int
+left "the lot below's file taken out: refused" "$low" . empint empsans "$low"
+# With a remote, only the pushed branch counts: a local one proves nothing. A cut clone has no whole history: refused.
+git clone -q --no-local . "$t/clone" 2> /dev/null && git -C "$t/clone" branch -q eq/tour-9-emphaut origin/eq/tour-9-emphaut
+cp scripts/bench/decisions-empilees.sh "$t/clone/scripts/bench/" 2> /dev/null
+left "the pushed branch of the lot below is read" "" "$t/clone" origin/fx-int eq/tour-9-emphaut "$low"
+git -C "$t/clone" branch -q eq/tour-9-empbas origin/eq/tour-9-empbas && git -C "$t/clone" update-ref -d refs/remotes/origin/eq/tour-9-empbas
+left "a branch of the lot below that is not pushed: refused" "$low" "$t/clone" origin/fx-int eq/tour-9-emphaut "$low"
+git clone -q --depth 1 --no-single-branch "file://$t" "$t/court" 2> /dev/null && git -C "$t/court" branch -q eq/tour-9-emphaut origin/eq/tour-9-emphaut
+left "a cut clone: refused" "$low" "$t/court" origin/fx-int eq/tour-9-emphaut "$low"
+rm -rf "$t/clone" "$t/court"
+git branch -q -D empint empsans
+over shop decold decnew decother decown
 git checkout -q fx-int && sed -i 's/^paquet: .*/paquet: 1/' scripts/bench/portail-paquet.txt && git commit -q -am "back to batch 1 (test)"
 portal_says "the decisions rule waits at batch 1" decold no
 sed -i 's/^paquet: .*/paquet: 2/' scripts/bench/portail-paquet.txt && git commit -q -am "batch 2 again (test)"

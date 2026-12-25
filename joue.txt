@@ -1,2 +1,2 @@
 joue: bash scripts/bench/gradle-file.sh :project-model:test
-duree: 395 s
+duree: 424 s

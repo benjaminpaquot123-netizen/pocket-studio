@@ -67,3 +67,10 @@ filtre: c18t 23 *Take*
 filtre: c18t 23 *Sustain*
 filtre: c18t 23 *SceneMove*
 filtre: c18t 23 *Played*
+zone: c18t 52 8b5962d381db072fe88cb62d029f444bf63a8a29
+filtre: c18t 52 *.C18t52*
+filtre: c18t 52 *.C18tN4ImportTempoTest
+filtre: c18t 52 *.C18tN6LiveRemixTest
+filtre: c18t 52 *.StemBoardVmTest
+filtre: c18t 52 *.RemixVoiceVmTest
+filtre: c18t 52 *.RemixKeepsTheSongTest

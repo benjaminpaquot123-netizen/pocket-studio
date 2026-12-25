@@ -1,6 +1,21 @@
 # Relecture neuve : lot C18T-78
 
-relu : 93388fe274d7497483f310cdf7596d72d0fcc7d0
+relu : 2b6d646842aa9ab3c93510c4890cc52f63d31417
+
+## Relecture à la porte du paquet 50
+
+- Tête relue : 2b6d646842 (aussi 66, 68, 80). Lecture seule, aucun test joué, rien compilé.
+- Fusion : la dernière est identique à une fusion refaite à neuf, sans conflit. Aucun marqueur, 3184 catalogues JSON valides, aucune phrase du paquet perdue ni changée, 91 zones dans `I18n.kt`, une fois chacune.
+- Lots portés : tous leurs commits de code sont là ; il manque un commit de relecture de 68 et une fusion de 66, sans code. `PadLiveScreen.kt` ne diffère du paquet que par l'ordre de deux déclarations, présentes une fois chacune.
+- Depuis l'ancienne relecture : aucun code du lot changé hors fusions. La liste « fichiers: » correspond.
+- Code relu (`RhythmViewModel.kt`, `Scenes.kt`) : les fonctions appelées existent, aucune n'est en double, rien du paquet n'est défait. Le moteur ne reçoit que des commandes par sa file ; aucun code du thread audio n'est touché par le lot.
+- Point creusé : la remise en place du morceau se sert de la même marque que la prise du Live. Tout arrêt, fin du morceau ou départ vers le Live l'efface avant que la prise pose la sienne : pas de prise bloquée trouvée.
+- Gêne, connue du rapport : une prise au micro garde les anciennes places jusqu'à la partie suivante ; « Annuler » peut allumer « ⟳ Partie ».
+- Détail, connu du rapport : un changement dans les 40 ms après une bascule, ou une file de commandes pleine, peut n'être rattrapé qu'à la partie suivante.
+- Dépôt public : aucun fichier audio, lien symbolique ni secret trouvé ; noms de vendeurs cherchés par quelques motifs seulement, rien.
+
+## Relecture d'avant l'absorption
+relu alors sur 93388fe274d7497483f310cdf7596d72d0fcc7d0
 
 ## Relecture à la porte du paquet 50
 
@@ -47,6 +62,8 @@ Contrôlés sans défaut : boucle de renvoi, appel pendant une modification, ■
 Conformes au code ; les constats 1 à 6 y sont. Précisions demandées et portées ensuite : la remise en place manquée, la file pleine, « Annuler » sur une courbe, les commits de tests, l'exception de ↶ et de la mesure. Non contrôlés : les totaux des grands passages et le caractère hérité des rouges. La fusion de l'intégration ne change ni l'appli, ni le modèle, ni le moteur.
 
 Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de ac8338773f à 43025f9c0e. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-78-rapport.md`).
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict d'alors : 0 bloquant, 0 grave
 

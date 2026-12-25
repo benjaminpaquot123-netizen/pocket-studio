@@ -126,6 +126,8 @@ fun AcidScreen(
     selected: Int,
     actions: AcidActions,
     modifier: Modifier = Modifier,
+    /** Steps in a bar of the song (16 in 4/4): « 1 mesure » and the pages are the song's bars. */
+    stepsPerBar: Int = AcidPattern.STEPS_PER_PAGE,
     browser: SoundBrowserUi? = null,
     /** The acid line's effects, in a card under its sound (null: none shown). */
     effects: com.pocketstudio.app.mixer.EffectsUi? = null,

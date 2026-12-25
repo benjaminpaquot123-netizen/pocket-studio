@@ -23,6 +23,7 @@ internal fun RhythmViewModel.setModBody(amount: Float) {
 internal fun RhythmViewModel.setSustainBody(on: Boolean) {
     _play.value = _play.value.copy(sustain = on)
     expression(NativeEngine.EXPR_SUSTAIN, if (on) 1f else 0f)
+    recordSustain(on)  // C18-remix-44: the take holds what is heard held
 }
 
 internal fun RhythmViewModel.setArpBody(arp: ArpUi) {

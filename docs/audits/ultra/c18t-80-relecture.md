@@ -1,6 +1,21 @@
-relu : 7d2cf4e81d206a5afa25bde01873f044ea75b163
+# Relecture neuve : lot C18T-80
 
-# Relecture neuve du lot C18T-80
+relu : 6ffe4ffd4fbb2cfec00d266713e16de3612e28eb
+
+## Relecture à la porte du paquet 50
+Tête relue : 6ffe4ffd4f, comparée à P 61c819afe5. Lecture seule, aucun test joué.
+- Pendant la relecture, la branche a avancé (4cdf99c5d5, fusion de la tête e073515344 avec 55, 34 et 66). Seul contrôle fait dessus : la fusion refaite à blanc ; le code de 34 et 66 n'est pas relu ici.
+- Fusion d'absorption refaite à blanc : même arbre (dd926931a2), aucun marqueur de conflit, rien de P défait.
+- Code relu en entier : `RhythmViewModel.kt` et `PlayedMemory.kt` (prises, touches tenues, pads à boucle, triolets, oubli des pistes parties). Rien ne touche au thread audio ; aucune perte de notes écrites trouvée.
+- Textes : les deux phrases neuves sont trouvées en anglais, allemand et arabe ; aucune phrase perdue, vidée ou doublée.
+- Gêne : après ↶ puis ↷ d'une piste ajoutée, « Garder » n'a plus ce qui y avait été joué (ce qui est écrit dans le morceau reste).
+- Gêne : rejouer un coup déjà là avec une autre force dit « n'a ajouté aucun coup » alors que la force a changé (↶ marche).
+- Gêne d'avant le lot : « Prise trop courte : rien n'a été écrit » peut s'afficher alors que des notes ont été écrites.
+- Depuis l'ancienne relecture (7d2cf4e81d) : des notes et la fusion, pas de code propre au lot.
+- Aucun secret, audio, nom de chanson, de pack ou de vendeur, ni lien symbolique vu dans le diff.
+
+## Relecture d'avant l'absorption
+relu alors sur 7d2cf4e81d206a5afa25bde01873f044ea75b163
 
 Relecteur neuf, en lecture seule : ni test ni Gradle lancé. « Le test échouerait » est donc jugé à la lecture. Lu : le code du lot (`git diff 917719d7a..7d2cf4e81`), le rapport, les décisions, les résultats des tests. RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 
@@ -34,5 +49,7 @@ Contrôlés sans défaut : l'ordre `synthAllOff` puis arrêt de prise à la mise
 
 ## Rapport et décisions
 Vrais sur tout ce qui a pu être contrôlé ; les constats 1 à 5 y sont dans « Restes mineurs ». Non contrôlés : le détail du conflit de fusion de C18T-40, C18-remix-52 chez C18T-35, la nature des 139 tests sautés, le self-test et le pré-vol (joués après le rapport).
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

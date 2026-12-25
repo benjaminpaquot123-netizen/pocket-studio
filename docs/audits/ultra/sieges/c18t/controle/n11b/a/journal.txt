@@ -1,0 +1,586 @@
+#0 SIEGE lang=fr device=phone font=100 mode=simple theme=- fresh=non gestes.max=300 lit=oui main=both amenee=tuto:acid_house:1
+#0 PREMIER ECRAN reel_s=5.6 simule_s=2.4 jvm_s=11.9 travail=non vide=non attente_s=0.0
+#0 AMENEE tuto:acid_house:1
+#0 AMENEE > touche 294 651 (welcome_learn)
+#0 AMENEE > touche 294 738 (mode_card_simple)
+#0 AMENEE > touche 294 1117 (tuto_style_acid_house)
+#0 AMENEE prête (tab_simple_Rythme)
+#1 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 73e731ddae | project=p-74ba44a0 tuto=acid_house/Facile active=true step=ref done=0 chapters=- playing=false
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 LAYOUT TARGET « ▸ Pourquoi ? » 364 x 20 dp (touch 364 x 48)
+#1 > touche 294 894
+#1 DOIGT tuto_listen «  Écouter l'exemple »
+#2 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE bf76928cfb | project=p-74ba44a0 tuto=acid_house/Facile active=true step=ref done=0 chapters=- playing=false
+#2 SON Son : l'exemple du tuto joue (encore 7 s).
+#2 > attends 8
+#3 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 45b0333fd3 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=ref done=1 chapters=- playing=false
+#3 SON Son : rien ne joue.
+#3 > touche 236 765
+#3 DOIGT tuto_kit_download « Télécharger le kit Acid house (2 Mo) »
+#4 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE bbaa51ab8d | project=p-74ba44a0 tuto=acid_house/Facile active=true step=ref done=1 chapters=- playing=false
+#4 SON Son : rien ne joue.
+#4 > attends 5
+#5 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 7e7e076716 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=ref done=1 chapters=- playing=false
+#5 SON Son : rien ne joue.
+#5 > touche 493 978
+#5 DOIGT tuto_next « Suivant  »
+#6 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a54a9d81dc | project=p-74ba44a0 tuto=acid_house/Facile active=true step=tempo done=1 chapters=- playing=false
+#6 SON Son : rien ne joue.
+#6 > touche 294 813
+#6 DOIGT tuto_do «   Y aller »
+#7 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 5cd6c1b681 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=tempo done=1 chapters=- playing=false
+#7 SON Son : rien ne joue.
+#7 LAYOUT OVERLAP « Tempo » over the touchable « Fermer le panneau » (73 x 28 dp)
+#7 LAYOUT OVERLAP « ? » over the touchable « Fermer le panneau » (7 x 15 dp)
+#7 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (48 x 20 dp)
+#7 LAYOUT OVERLAP « 120 » over the touchable « Fermer le panneau » (86 x 53 dp)
+#7 LAYOUT OVERLAP «  BPM » over the touchable « Fermer le panneau » (39 x 24 dp)
+#7 LAYOUT OVERLAP « Entre 40 et 300 » over the touchable « Fermer le panneau » (104 x 20 dp)
+#7 LAYOUT OVERLAP « 70 » over the touchable « Fermer le panneau » (21 x 19 dp)
+#7 LAYOUT OVERLAP « 90 » over the touchable « Fermer le panneau » (21 x 19 dp)
+#7 LAYOUT OVERLAP « 120 » over the touchable « Fermer le panneau » (32 x 19 dp)
+#7 LAYOUT OVERLAP « 140 » over the touchable « Fermer le panneau » (32 x 19 dp)
+#7 LAYOUT OVERLAP « 174 » over the touchable « Fermer le panneau » (32 x 19 dp)
+#7 LAYOUT OVERLAP « ½ » over the touchable « Fermer le panneau » (14 x 24 dp)
+#7 LAYOUT OVERLAP « ×2 » over the touchable « Fermer le panneau » (21 x 24 dp)
+#7 LAYOUT OVERLAP « 1 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#7 LAYOUT OVERLAP « 2 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#7 LAYOUT OVERLAP « 3 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#7 LAYOUT OVERLAP « 4 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#7 LAYOUT OVERLAP « 5 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#7 LAYOUT OVERLAP « 6 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#7 LAYOUT OVERLAP « 7 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#7 LAYOUT OVERLAP « 8 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#7 LAYOUT OVERLAP « 9 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#7 LAYOUT OVERLAP « 0 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#7 LAYOUT OVERLAP « OK » over the touchable « Fermer le panneau » (33 x 27 dp)
+#7 LAYOUT OVERLAP « Taper en rythme » over the touchable « Fermer le panneau » (128 x 24 dp)
+#7 LAYOUT OVERLAP « Touche ici à chaque temps : le tempo suit. » over the touchable « Fermer le panneau » (254 x 18 dp)
+#7 > touche 111 852
+#7 DOIGT tempo_key_1 « 1 »
+#8 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 8aa793c97e | project=p-74ba44a0 tuto=acid_house/Facile active=true step=tempo done=1 chapters=- playing=false
+#8 SON Son : rien ne joue.
+#8 LAYOUT OVERLAP « 1 » over the touchable « Fermer le panneau » (29 x 53 dp)
+#8 > touche 477 852
+#8 DOIGT tempo_key_3 « 3 »
+#9 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 74122927bb | project=p-74ba44a0 tuto=acid_house/Facile active=true step=tempo done=1 chapters=- playing=false
+#9 SON Son : rien ne joue.
+#9 LAYOUT OVERLAP « 13 » over the touchable « Fermer le panneau » (57 x 53 dp)
+#9 > touche 294 1113
+#9 DOIGT tempo_key_0 « 0 »
+#10 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE a19a9ed24f | project=p-74ba44a0 tuto=acid_house/Facile active=true step=tempo done=1 chapters=- playing=false
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « 130 » over the touchable « Fermer le panneau » (86 x 53 dp)
+#10 > touche 477 1113
+#10 DOIGT tempo_key_ok « OK »
+#11 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 54e2d71dcc | project=p-74ba44a0 tuto=acid_house/Facile active=true step=tempo done=2 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 > touche 294 978
+#11 DOIGT tuto_next_folded « Réussi »
+#12 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 1f0e89910a | project=p-74ba44a0 tuto=acid_house/Facile active=true step=key done=2 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 > touche 294 811
+#12 DOIGT tuto_do « Y aller »
+#13 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 8269b80560 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=key done=2 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « Tonalité du morceau » over the touchable « Fermer le panneau » (215 x 28 dp)
+#13 LAYOUT OVERLAP « Tonalité du morceau : aucune » over the touchable « Fermer le panneau » (195 x 20 dp)
+#13 LAYOUT OVERLAP « Le tuto demande : La · Mineure. » over the touchable « Fermer le panneau » (208 x 20 dp)
+#13 LAYOUT OVERLAP « Gamme » over the touchable « Fermer le panneau » (52 x 20 dp)
+#13 LAYOUT OVERLAP « Majeure » over the touchable « Fermer le panneau » (61 x 24 dp)
+#13 LAYOUT OVERLAP « Mineure » over the touchable « Fermer le panneau » (62 x 24 dp)
+#13 LAYOUT OVERLAP « Dorienne » over the touchable « Fermer le panneau » (68 x 24 dp)
+#13 LAYOUT OVERLAP « Penta mineure » over the touchable « Fermer le panneau » (108 x 24 dp)
+#13 LAYOUT OVERLAP « Penta majeure » over the touchable « Fermer le panneau » (108 x 24 dp)
+#13 LAYOUT OVERLAP « Blues » over the touchable « Fermer le panneau » (42 x 24 dp)
+#13 LAYOUT OVERLAP « Phrygienne » over the touchable « Fermer le panneau » (85 x 24 dp)
+#13 LAYOUT OVERLAP « Mineure harmonique » over the touchable « Fermer le panneau » (156 x 24 dp)
+#13 LAYOUT OVERLAP « Tonique » over the touchable « Fermer le panneau » (55 x 20 dp)
+#13 LAYOUT OVERLAP « Do » over the touchable « Fermer le panneau » (21 x 24 dp)
+#13 LAYOUT OVERLAP « Do♯ » over the touchable « Fermer le panneau » (29 x 24 dp)
+#13 LAYOUT OVERLAP « Ré » over the touchable « Fermer le panneau » (19 x 24 dp)
+#13 LAYOUT OVERLAP « Mi♭ » over the touchable « Fermer le panneau » (24 x 24 dp)
+#13 LAYOUT OVERLAP « Mi » over the touchable « Fermer le panneau » (19 x 24 dp)
+#13 LAYOUT OVERLAP « Fa » over the touchable « Fermer le panneau » (18 x 24 dp)
+#13 LAYOUT OVERLAP « Fa♯ » over the touchable « Fermer le panneau » (26 x 24 dp)
+#13 LAYOUT OVERLAP « Sol » over the touchable « Fermer le panneau » (23 x 24 dp)
+#13 LAYOUT OVERLAP « La♭ » over the touchable « Fermer le panneau » (23 x 24 dp)
+#13 LAYOUT OVERLAP « La » over the touchable « Fermer le panneau » (18 x 24 dp)
+#13 LAYOUT OVERLAP « Si♭ » over the touchable « Fermer le panneau » (19 x 24 dp)
+#13 LAYOUT OVERLAP « Si » over the touchable « Fermer le panneau » (14 x 24 dp)
+#13 LAYOUT OVERLAP « Réussi ! La couleur du morceau est choisie. » over the touchable « Fermer le panneau » (273 x 48 dp)
+#13 LAYOUT OVERLAP « Revenir au tuto » over the touchable « Fermer le panneau » (106 x 20 dp)
+#13 > touche 258 465
+#13 DOIGT tuto_scale_Minor « Mineure »
+#14 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 8b69dbd4d7 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=key done=2 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « Tonalité du morceau : ? · Mineure » over the touchable « Fermer le panneau » (219 x 20 dp)
+#14 LAYOUT OVERLAP « Mineure » over the touchable « Fermer le panneau » (64 x 24 dp)
+#14 > touche 460 921
+#14 DOIGT tuto_root_9 « La »
+#15 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 3fe3de0fb0 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=key done=3 chapters=1 playing=false
+#15 SON Son : rien ne joue.
+#15 LAYOUT OVERLAP « Tonalité du morceau : La · Mineure » over the touchable « Fermer le panneau » (228 x 20 dp)
+#15 LAYOUT OVERLAP « La » over the touchable « Fermer le panneau » (19 x 24 dp)
+#15 > touche 294 1203
+#15 DOIGT tuto_key_continue « Revenir au tuto »
+#16 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b04838c2c9 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=key done=3 chapters=1 playing=false
+#16 SON Son : rien ne joue.
+#16 > touche 449 978
+#16 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#17 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 67ab92de2f | project=p-74ba44a0 tuto=acid_house/Facile active=true step=acid_hear done=3 chapters=1 playing=false
+#17 SON Son : rien ne joue.
+#17 > touche 294 894
+#17 DOIGT tuto_listen «  Écouter l'exemple »
+#18 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE bb4398ee5f | project=p-74ba44a0 tuto=acid_house/Facile active=true step=acid_hear done=3 chapters=1 playing=false
+#18 SON Son : l'exemple du tuto joue (encore 3 s).
+#18 > attends 9
+#19 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 7ce2738935 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=acid_hear done=4 chapters=1 playing=false
+#19 SON Son : rien ne joue.
+#19 > touche 493 978
+#19 DOIGT tuto_next « Suivant  »
+#20 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE f177c496b1 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=acid_do done=4 chapters=1 playing=false
+#20 SON Son : rien ne joue.
+#20 > touche 433 897
+#20 DOIGT tuto_show «  Montre-moi »
+#21 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 11b2e440d1 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=acid_do done=4 chapters=1 playing=false
+#21 SON Son : rien ne joue.
+#21 LAYOUT CONTRAST « La » 4.34:1 (needs 4.5:1, 12 sp)
+#21 LAYOUT CONTRAST « ↓ » 2.69:1 (needs 4.5:1, 11 sp)
+#21 LAYOUT CONTRAST « La » 4.40:1 (needs 4.5:1, 12 sp)
+#21 LAYOUT CONTRAST « Mi » 4.40:1 (needs 4.5:1, 12 sp)
+#21 LAYOUT CONTRAST « Arrêter » 3.91:1 (needs 4.5:1, 14 sp)
+#21 > attends 8
+#22 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b377158ba6 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=acid_do done=5 chapters=1,2 playing=false
+#22 SON Son : rien ne joue.
+#22 > attends 8
+#23 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b377158ba6 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=acid_do done=5 chapters=1,2 playing=false
+#23 SON Son : rien ne joue.
+#23 > touche 69 1062
+#23 DOIGT thumb_undo « Annuler la dernière action »
+#24 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 585aed46eb | project=p-74ba44a0 tuto=acid_house/Facile active=true step=acid_do done=4 chapters=1 playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT CUT « À toi : la 303 a son propre écran. « Y aller » l'ouvre et « Montre-moi » y écrit la ligne : regarde ses 13 notes se poser. » ellipsized (« … »)
+#24 > attends 4
+#25 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 8ce2f1f0de | project=p-74ba44a0 tuto=acid_house/Facile active=true step=acid_do done=4 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 > touche 531 879
+#25 DOIGT tuto_fold
+#26 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE b12bbeb136 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=acid_do done=4 chapters=1 playing=false
+#26 SON Son : rien ne joue.
+#26 LAYOUT CUT « Écris-moi une ligne » lines cut (taller than its box) + drawn past its parent's edge (down, 4 dp shown of 20)
+#26 LAYOUT TARGET « Écris-moi une ligne » 368 x 20 dp (touch 368 x 48)
+#26 > touche 294 813
+#26 DOIGT tuto_do «   Y aller »
+#27 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 7136c7b374 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=acid_do done=4 chapters=1 playing=false
+#27 SON Son : rien ne joue.
+#27 LAYOUT CONTRAST « LIGNE DE BASSE · BASE LA » 3.66:1 (needs 4.5:1, 12 sp)
+#27 LAYOUT CONTRAST « ? » 3.25:1 (needs 4.5:1, 12 sp)
+#27 LAYOUT CONTRAST « Do Ré Mi » 3.66:1 (needs 4.5:1, 14 sp)
+#27 LAYOUT CONTRAST « 2 » 3.70:1 (needs 4.5:1, 14 sp)
+#27 LAYOUT CONTRAST « 3 » 3.70:1 (needs 4.5:1, 14 sp)
+#27 LAYOUT CONTRAST « 4 » 3.70:1 (needs 4.5:1, 14 sp)
+#27 LAYOUT CONTRAST « 8 » 3.70:1 (needs 4.5:1, 14 sp)
+#27 LAYOUT CONTRAST « La!↓ » 4.43:1 (needs 4.5:1, 11 sp)
+#27 LAYOUT CONTRAST « La↓ » 4.43:1 (needs 4.5:1, 11 sp)
+#27 LAYOUT CONTRAST « La!⌒ » 4.43:1 (needs 4.5:1, 11 sp)
+#27 LAYOUT CONTRAST « Sol!↓ » 4.43:1 (needs 4.5:1, 11 sp)
+#27 LAYOUT CONTRAST « La↓ » 4.35:1 (needs 4.5:1, 11 sp)
+#27 LAYOUT CONTRAST « Mi⌒↓ » 4.21:1 (needs 4.5:1, 11 sp)
+#27 LAYOUT CONTRAST « La!⌒ » 4.35:1 (needs 4.5:1, 11 sp)
+#27 LAYOUT CONTRAST « La↓ » 3.54:1 (needs 4.5:1, 11 sp)
+#27 LAYOUT CONTRAST « Do!↓ » 4.43:1 (needs 4.5:1, 11 sp)
+#27 > touche 294 348
+#27 DOIGT acid_generate « Écris-moi une ligne »
+#28 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b673a807b8 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=acid_do done=5 chapters=1,2 playing=false
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « ↓ » 3.53:1 (needs 4.5:1, 11 sp)
+#28 LAYOUT CONTRAST « La » 3.21:1 (needs 4.5:1, 12 sp)
+#28 LAYOUT CONTRAST « ↓ » 2.16:1 (needs 4.5:1, 11 sp)
+#28 LAYOUT CONTRAST « ⌒ » 4.07:1 (needs 4.5:1, 11 sp)
+#28 LAYOUT CONTRAST « La » 3.26:1 (needs 4.5:1, 12 sp)
+#28 LAYOUT CONTRAST « Mi » 3.26:1 (needs 4.5:1, 12 sp)
+#28 > touche 449 978
+#28 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#29 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE d4dd0a1fd7 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=ready done=5 chapters=1,2 playing=false
+#29 SON Son : rien ne joue.
+#29 > touche 294 894
+#29 DOIGT tuto_mark «   J'ai compris »
+#30 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 671d064c1a | project=p-74ba44a0 tuto=acid_house/Facile active=true step=kick_do done=6 chapters=1,2 playing=false
+#30 SON Son : rien ne joue.
+#30 > touche 294 813
+#30 DOIGT tuto_do «   Y aller »
+#31 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e21e29ccf9 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=kick_do done=6 chapters=1,2 playing=false
+#31 SON Son : rien ne joue.
+#31 LAYOUT CONTRAST « Tous les pads » 1.26:1 (needs 4.5:1, 14 sp)
+#31 > touche 70 383
+#31 DOIGT step_0 « Kick studio, Pas 1 »
+#32 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 1e93c970aa | project=p-74ba44a0 tuto=acid_house/Facile active=true step=kick_do done=6 chapters=1,2 playing=false
+#32 SON Son : rien ne joue.
+#32 LAYOUT CONTRAST « 1 » 4.36:1 (needs 4.5:1, 12 sp)
+#32 LAYOUT CONTRAST « ⇠ » 4.34:1 (needs 4.5:1, 14 sp)
+#32 > touche 325 384
+#32 DOIGT step_4 « Kick studio, Pas 5 »
+#33 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 76dae55077 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=kick_do done=6 chapters=1,2 playing=false
+#33 SON Son : rien ne joue.
+#33 > touche 70 462
+#33 DOIGT step_8 « Kick studio, Pas 9 »
+#34 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f1abcbc30a | project=p-74ba44a0 tuto=acid_house/Facile active=true step=kick_do done=6 chapters=1,2 playing=false
+#34 SON Son : rien ne joue.
+#34 > touche 325 463
+#34 DOIGT step_12 « Kick studio, Pas 13 »
+#35 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 001e35f359 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=kick_do done=7 chapters=1,2 playing=false
+#35 SON Son : rien ne joue.
+#35 > touche 294 978
+#35 DOIGT tuto_next_folded « Réussi »
+#36 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE de1f2e6fef | project=p-74ba44a0 tuto=acid_house/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#36 SON Son : rien ne joue.
+#36 LAYOUT CONTRAST « Tous les pads » 1.27:1 (needs 4.5:1, 14 sp)
+#36 > touche 433 897
+#36 DOIGT tuto_show «  Montre-moi »
+#37 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6d8ae743c8 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#37 SON Son : rien ne joue.
+#37 > attends 6
+#38 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b2316c12c6 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#38 SON Son : le pad « Clap » sonne (2 coups).
+#38 > touche 485 978
+#38 DOIGT tuto_demo_do «  Je le fais »
+#39 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 86c966c1a3 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#39 SON Son : rien ne joue.
+#39 > touche 325 384
+#39 DOIGT step_4 « Clap, Pas 5 »
+#40 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE eb8a23e19d | project=p-74ba44a0 tuto=acid_house/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#40 SON Son : rien ne joue.
+#40 LAYOUT CONTRAST « 5 » 3.99:1 (needs 4.5:1, 12 sp)
+#40 > touche 325 463
+#40 DOIGT step_12 « Clap, Pas 13 »
+#41 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5c7c17e29d | project=p-74ba44a0 tuto=acid_house/Facile active=true step=clap_do done=8 chapters=1,2 playing=false
+#41 SON Son : rien ne joue.
+#41 > touche 294 978
+#41 DOIGT tuto_next_folded « Réussi »
+#42 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6a91eec508 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=hat_do done=8 chapters=1,2 playing=false
+#42 SON Son : rien ne joue.
+#42 > touche 294 813
+#42 DOIGT tuto_do «   Y aller »
+#43 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 83d32f1492 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=hat_do done=8 chapters=1,2 playing=false
+#43 SON Son : rien ne joue.
+#43 > touche 152 548
+#43 DOIGT fill_1 « tout »
+#44 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d0672ae26c | project=p-74ba44a0 tuto=acid_house/Facile active=true step=hat_do done=9 chapters=1,2 playing=false
+#44 SON Son : rien ne joue.
+#44 > touche 294 978
+#44 DOIGT tuto_next_folded « Réussi »
+#45 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4a9728ddc8 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=perc_do done=9 chapters=1,2 playing=false
+#45 SON Son : rien ne joue.
+#45 > touche 197 358
+#45 DOIGT step_2 « Rim, Pas 3 »
+#46 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2d254816d8 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=perc_do done=9 chapters=1,2 playing=false
+#46 SON Son : rien ne joue.
+#46 > touche 453 358
+#46 DOIGT step_6 « Rim, Pas 7 »
+#47 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 94ddcb29fa | project=p-74ba44a0 tuto=acid_house/Facile active=true step=perc_do done=9 chapters=1,2 playing=false
+#47 SON Son : rien ne joue.
+#47 > touche 197 437
+#47 DOIGT step_10 « Rim, Pas 11 »
+#48 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e133bb5601 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=perc_do done=9 chapters=1,2 playing=false
+#48 SON Son : rien ne joue.
+#48 > touche 453 437
+#48 DOIGT step_14 « Rim, Pas 15 »
+#49 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 01177b05f1 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=perc_do done=10 chapters=1,2 playing=false
+#49 SON Son : rien ne joue.
+#49 > touche 493 975
+#49 DOIGT tuto_next_big « Étape suivante  »
+#50 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f6e8086566 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=ohat_do done=10 chapters=1,2 playing=false
+#50 SON Son : rien ne joue.
+#50 > touche 433 897
+#50 DOIGT tuto_show «  Montre-moi »
+#51 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5fc4bd4297 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=ohat_do done=10 chapters=1,2 playing=false
+#51 SON Son : rien ne joue.
+#51 > attends 4
+#52 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 512c48e39f | project=p-74ba44a0 tuto=acid_house/Facile active=true step=ohat_do done=10 chapters=1,2 playing=false
+#52 SON Son : le pad « Charley ouvert » sonne (4 coups).
+#52 > attends 6
+#53 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6e737610b8 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=ohat_do done=10 chapters=1,2 playing=false
+#53 SON Son : rien ne joue.
+#53 LAYOUT CUT « À toi : sur le pad « Charley ouvert », touche les 4 cases en pointillé, entre les kicks. » ellipsized (« … »)
+#53 > touche 197 384
+#53 DOIGT step_2 « Charley ouvert, Pas 3 »
+#54 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 83984b504f | project=p-74ba44a0 tuto=acid_house/Facile active=true step=ohat_do done=10 chapters=1,2 playing=false
+#54 SON Son : rien ne joue.
+#54 > touche 453 384
+#54 DOIGT step_6 « Charley ouvert, Pas 7 »
+#55 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a2b4243586 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=ohat_do done=10 chapters=1,2 playing=false
+#55 SON Son : rien ne joue.
+#55 > touche 197 463
+#55 DOIGT step_10 « Charley ouvert, Pas 11 »
+#56 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE cbdc5029c5 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=ohat_do done=10 chapters=1,2 playing=false
+#56 SON Son : rien ne joue.
+#56 > touche 453 463
+#56 DOIGT step_14 « Charley ouvert, Pas 15 »
+#57 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3cfa5ad56c | project=p-74ba44a0 tuto=acid_house/Facile active=true step=ohat_do done=11 chapters=1,2 playing=false
+#57 SON Son : rien ne joue.
+#57 > touche 294 978
+#57 DOIGT tuto_next_folded « Réussi »
+#58 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 67d45e3331 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=drums_hear done=11 chapters=1,2 playing=false
+#58 SON Son : rien ne joue.
+#58 LAYOUT CONTRAST « Tous les pads » 1.32:1 (needs 4.5:1, 14 sp)
+#58 > touche 535 42
+#58 DOIGT top_play « Jouer cette partie »
+#59 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ece7d1ec24 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=drums_hear done=11 chapters=1,2 playing=true
+#59 SON Son : la musique du projet joue en boucle.
+#59 > attends 4
+#60 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4c1fbe078a | project=p-74ba44a0 tuto=acid_house/Facile active=true step=drums_hear done=11 chapters=1,2 playing=true
+#60 SON Son : la musique du projet joue en boucle.
+#60 > touche 294 894
+#60 DOIGT tuto_listen «  Écouter l'exemple »
+#61 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 08984394b9 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=drums_hear done=11 chapters=1,2 playing=false
+#61 SON Son : l'exemple du tuto joue (encore 3 s).
+#61 > attends 9
+#62 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 43849ee385 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=drums_hear done=12 chapters=1,2,3 playing=false
+#62 SON Son : rien ne joue.
+#62 > touche 493 978
+#62 DOIGT tuto_next « Suivant  »
+#63 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3cce32bc31 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=groove_name done=12 chapters=1,2,3 playing=false
+#63 SON Son : rien ne joue.
+#63 > touche 294 813
+#63 DOIGT tuto_need «   Nommer la partie « Drop » »
+#64 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a0f6be2c26 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=groove_name done=13 chapters=1,2,3,4 playing=false
+#64 SON Son : rien ne joue.
+#64 LAYOUT CUT «  Écouter mon morceau » ellipsized (« … »)
+#64 > touche 181 975
+#64 DOIGT tuto_play_mine «  Écouter mon morceau »
+#65 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 8810e4ba42 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=groove_name done=13 chapters=1,2,3,4 playing=true
+#65 SON Son : la musique du projet joue en boucle.
+#65 > touche 493 975
+#65 DOIGT tuto_next_big « Chapitre suivant  »
+#66 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 68b815cfa0 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=map_intro done=13 chapters=1,2,3,4 playing=true
+#66 SON Son : la musique du projet joue en boucle.
+#66 LAYOUT OVERLAP « Comprendre les parties » over the touchable « Tempo : 130 battements par minute Change » (91 x 11 dp)
+#66 LAYOUT OVERLAP « Comprendre les parties » over the touchable « Jouer depuis une partie » (66 x 11 dp)
+#66 LAYOUT CONTRAST « 16 » 3.85:1 (needs 4.5:1, 12 sp)
+#66 LAYOUT CONTRAST « 16 » 4.28:1 (needs 4.5:1, 12 sp)
+#66 > touche 294 894
+#66 DOIGT tuto_listen «  Écouter l'exemple »
+#67 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 48a162d9a0 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=map_intro done=13 chapters=1,2,3,4 playing=false
+#67 SON Son : l'exemple du tuto joue (encore 3 s).
+#67 > attends 12
+#68 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 88be4358e1 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=map_intro done=14 chapters=1,2,3,4 playing=false
+#68 SON Son : rien ne joue.
+#68 > touche 493 978
+#68 DOIGT tuto_next « Suivant  »
+#69 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 29b50c1481 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=map_groove done=14 chapters=1,2,3,4 playing=false
+#69 SON Son : rien ne joue.
+#69 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Intro » (31 x 18 dp)
+#69 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Groove » (47 x 18 dp)
+#69 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Drop » (33 x 18 dp)
+#69 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Break » (38 x 18 dp)
+#69 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Fin » (22 x 18 dp)
+#69 > touche 294 894
+#69 DOIGT tuto_listen «  Écouter l'exemple »
+#70 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE e2f1711681 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=map_groove done=14 chapters=1,2,3,4 playing=false
+#70 SON Son : l'exemple du tuto joue (encore 3 s).
+#70 > attends 10
+#71 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE c1c44394dd | project=p-74ba44a0 tuto=acid_house/Facile active=true step=map_groove done=15 chapters=1,2,3,4 playing=false
+#71 SON Son : rien ne joue.
+#71 > touche 493 978
+#71 DOIGT tuto_next « Suivant  »
+#72 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 5b3973ad27 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=map_drop done=15 chapters=1,2,3,4 playing=false
+#72 SON Son : rien ne joue.
+#72 LAYOUT OVERLAP « Comprendre les parties » over the touchable « Tempo : 130 battements par minute Change » (91 x 15 dp)
+#72 LAYOUT CONTRAST « Drop » 4.19:1 (needs 4.5:1, 12 sp)
+#72 LAYOUT CONTRAST « 16 » 2.81:1 (needs 4.5:1, 12 sp)
+#72 > touche 294 894
+#72 DOIGT tuto_listen «  Écouter l'exemple »
+#73 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE d4c7f185e7 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=map_drop done=15 chapters=1,2,3,4 playing=false
+#73 SON Son : l'exemple du tuto joue (encore 3 s).
+#73 > attends 10
+#74 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE d63286342c | project=p-74ba44a0 tuto=acid_house/Facile active=true step=map_drop done=16 chapters=1,2,3,4 playing=false
+#74 SON Son : rien ne joue.
+#74 > touche 493 978
+#74 DOIGT tuto_next « Suivant  »
+#75 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 87dfde9bca | project=p-74ba44a0 tuto=acid_house/Facile active=true step=map_break done=16 chapters=1,2,3,4 playing=false
+#75 SON Son : rien ne joue.
+#75 LAYOUT OVERLAP « 130 » over « Comprendre les parties » (32 x 15 dp)
+#75 LAYOUT OVERLAP « Comprendre les parties » over the touchable « Tempo : 130 battements par minute Change » (91 x 20 dp)
+#75 LAYOUT OVERLAP « Chapitre 5/9 · Étape 4/5 · Facile » over the touchable « Tempo : 130 battements par minute Change » (91 x 9 dp)
+#75 LAYOUT CONTRAST « Break » 3.78:1 (needs 4.5:1, 12 sp)
+#75 LAYOUT CONTRAST « 16 » 2.53:1 (needs 4.5:1, 12 sp)
+#75 > touche 294 894
+#75 DOIGT tuto_listen «  Écouter l'exemple »
+#76 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 240bfb3f64 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=map_break done=16 chapters=1,2,3,4 playing=false
+#76 SON Son : l'exemple du tuto joue (encore 3 s).
+#76 > attends 10
+#77 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 5bb6a78588 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=map_break done=17 chapters=1,2,3,4 playing=false
+#77 SON Son : rien ne joue.
+#77 > touche 493 978
+#77 DOIGT tuto_next « Suivant  »
+#78 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE d94220b132 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=map_fin done=17 chapters=1,2,3,4 playing=false
+#78 SON Son : rien ne joue.
+#78 > touche 294 894
+#78 DOIGT tuto_listen «  Écouter l'exemple »
+#79 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 19e46c6deb | project=p-74ba44a0 tuto=acid_house/Facile active=true step=map_fin done=17 chapters=1,2,3,4 playing=false
+#79 SON Son : l'exemple du tuto joue (encore 3 s).
+#79 > attends 10
+#80 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 88c9affe81 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=map_fin done=18 chapters=1,2,3,4,5 playing=false
+#80 SON Son : rien ne joue.
+#80 > touche 493 978
+#80 DOIGT tuto_next « Suivant  »
+#81 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 5065759161 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=make_intro done=18 chapters=1,2,3,4,5 playing=false
+#81 SON Son : rien ne joue.
+#81 > touche 294 813
+#81 DOIGT tuto_need «   Créer la partie « Intro » »
+#82 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ebb0795be8 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=make_intro done=19 chapters=1,2,3,4,5 playing=false
+#82 SON Son : rien ne joue.
+#82 > touche 181 975
+#82 DOIGT tuto_play_mine «  Écouter ton résultat »
+#83 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE fbc44a4d5e | project=p-74ba44a0 tuto=acid_house/Facile active=true step=make_intro done=19 chapters=1,2,3,4,5 playing=true
+#83 SON Son : la musique du projet joue en boucle.
+#83 > touche 493 975
+#83 DOIGT tuto_next_big « Étape suivante  »
+#84 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 3fb2d14394 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=make_groove done=19 chapters=1,2,3,4,5 playing=true
+#84 SON Son : la musique du projet joue en boucle.
+#84 > touche 433 897
+#84 DOIGT tuto_show «  Montre-moi »
+#85 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE beb662230d | project=p-74ba44a0 tuto=acid_house/Facile active=true step=make_groove done=19 chapters=1,2,3,4,5 playing=false
+#85 SON Son : rien ne joue.
+#85 LAYOUT OVERLAP « Acid 303 » over the touchable « Tempo : 130 battements par minute Change » (43 x 3 dp)
+#85 > attends 8
+#86 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 216c196b3b | project=p-74ba44a0 tuto=acid_house/Facile active=true step=make_groove done=19 chapters=1,2,3,4,5 playing=false
+#86 SON Son : rien ne joue.
+#86 > touche 294 813
+#86 DOIGT tuto_need «   Créer la partie « Groove » »
+#87 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 232e0b41d2 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=make_groove done=20 chapters=1,2,3,4,5 playing=false
+#87 SON Son : rien ne joue.
+#87 > touche 493 975
+#87 DOIGT tuto_next_big « Étape suivante  »
+#88 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 1b7923085e | project=p-74ba44a0 tuto=acid_house/Facile active=true step=make_break done=20 chapters=1,2,3,4,5 playing=false
+#88 SON Son : rien ne joue.
+#88 > touche 294 813
+#88 DOIGT tuto_need «   Créer la partie « Break » »
+#89 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c0d07265c3 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=make_break done=21 chapters=1,2,3,4,5 playing=false
+#89 SON Son : rien ne joue.
+#89 > touche 493 975
+#89 DOIGT tuto_next_big « Étape suivante  »
+#90 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 678b97aec9 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=make_fin done=21 chapters=1,2,3,4,5 playing=false
+#90 SON Son : rien ne joue.
+#90 > touche 294 813
+#90 DOIGT tuto_need «   Créer la partie « Fin » »
+#91 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE aad277ba5c | project=p-74ba44a0 tuto=acid_house/Facile active=true step=make_fin done=22 chapters=1,2,3,4,5,6 playing=false
+#91 SON Son : rien ne joue.
+#91 > touche 493 975
+#91 DOIGT tuto_next_big « Chapitre suivant  »
+#92 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 0e388b2c8d | project=p-74ba44a0 tuto=acid_house/Facile active=true step=song_order done=22 chapters=1,2,3,4,5,6 playing=false
+#92 SON Son : rien ne joue.
+#92 > touche 294 813
+#92 DOIGT tuto_do «   Y aller »
+#93 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 47dcf3d204 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=song_order done=22 chapters=1,2,3,4,5,6 playing=false
+#93 SON Son : rien ne joue.
+#93 LAYOUT CUT « À toi : dans « Mon morceau », sous « Ajouter », touche dans l'ordre Intro, Groove, Drop, Break, Drop et Fin. » ellipsized (« … »)
+#93 > touche 311 369
+#93 DOIGT add_part_1 « + B · Intro »
+#94 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE ebf00358d2 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=song_order done=22 chapters=1,2,3,4,5,6 playing=false
+#94 SON Son : rien ne joue.
+#94 LAYOUT OVERLAP « Touche pour changer les accords de tout le morceau. » over the touchable « Tempo : 130 battements par minute Change » (67 x 4 dp)
+#94 LAYOUT OVERLAP « Touche pour changer les accords de tout le morceau. » over the touchable « Jouer depuis une partie » (116 x 4 dp)
+#94 LAYOUT OVERLAP « Touche pour changer les accords de tout le morceau. » over the touchable « Boucler la partie au lieu de jouer le mo » (65 x 4 dp)
+#94 > touche 141 450
+#94 DOIGT add_part_2 « + C · Groove »
+#95 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 81d3482849 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=song_order done=22 chapters=1,2,3,4,5,6 playing=false
+#95 SON Son : rien ne joue.
+#95 LAYOUT OVERLAP « 1 mes. » over the touchable « Tempo : 130 battements par minute Change » (21 x 3 dp)
+#95 LAYOUT OVERLAP « 1 mes. » over the touchable « Jouer depuis une partie » (19 x 3 dp)
+#95 LAYOUT OVERLAP « × 1 » over the touchable « Boucler la partie au lieu de jouer le mo » (23 x 4 dp)
+#95 > touche 129 369
+#95 DOIGT add_part_0 « + A · Drop »
+#96 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 15483abe03 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=song_order done=22 chapters=1,2,3,4,5,6 playing=false
+#96 SON Son : rien ne joue.
+#96 > touche 342 450
+#96 DOIGT add_part_3 « + D · Break »
+#97 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 625a418d57 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=song_order done=22 chapters=1,2,3,4,5,6 playing=false
+#97 SON Son : rien ne joue.
+#97 > touche 129 369
+#97 DOIGT add_part_0 « + A · Drop »
+#98 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a26975f4a9 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=song_order done=22 chapters=1,2,3,4,5,6 playing=false
+#98 SON Son : rien ne joue.
+#98 > touche 119 531
+#98 DOIGT add_part_4 « + E · Fin »
+#99 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 4562569a98 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=song_order done=23 chapters=1,2,3,4,5,6 playing=false
+#99 SON Son : rien ne joue.
+#99 > touche 294 978
+#99 DOIGT tuto_next_folded « Réussi »
+#100 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE d40a9c9a18 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=song_phrases done=23 chapters=1,2,3,4,5,6 playing=false
+#100 SON Son : rien ne joue.
+#100 > touche 294 813
+#100 DOIGT tuto_need «   Donner les durées conseillées »
+#101 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 0bb4a9c162 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=song_phrases done=24 chapters=1,2,3,4,5,6,7 playing=false
+#101 SON Son : rien ne joue.
+#101 > touche 220 975
+#101 DOIGT tuto_play_mine «  Écouter mon morceau »
+#102 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c4827258df | project=p-74ba44a0 tuto=acid_house/Facile active=true step=song_phrases done=24 chapters=1,2,3,4,5,6,7 playing=true
+#102 SON Son : le morceau joue (partie « B »).
+#102 LAYOUT OVERLAP « Touche pour changer les accords de tout le morceau. » over the touchable « Jouer depuis une partie » (118 x 4 dp)
+#102 LAYOUT CONTRAST « Touche pour changer les accords de tout le morceau. » 4.26:1 (needs 4.5:1, 13 sp)
+#102 > touche 454 975
+#102 DOIGT tuto_next_big « Chapitre suivant  »
+#103 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE cbbee3109c | project=p-74ba44a0 tuto=acid_house/Facile active=true step=filter_hear done=24 chapters=1,2,3,4,5,6,7 playing=true
+#103 SON Son : le morceau joue (partie « B »).
+#103 > touche 294 894
+#103 DOIGT tuto_listen «  Écouter l'exemple »
+#104 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 6f3ee390b0 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=filter_hear done=24 chapters=1,2,3,4,5,6,7 playing=false
+#104 SON Son : l'exemple du tuto joue (encore 3 s).
+#104 > attends 12
+#105 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE bf05741f6f | project=p-74ba44a0 tuto=acid_house/Facile active=true step=filter_hear done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#105 SON Son : rien ne joue.
+#105 > touche 493 978
+#105 DOIGT tuto_next « Suivant  »
+#106 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 895c8e75b5 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=share done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#106 SON Son : rien ne joue.
+#106 > touche 294 894
+#106 DOIGT tuto_do «   Y aller »
+#107 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE fba929fba5 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=share done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#107 SON Son : rien ne joue.
+#107 LAYOUT CUT « À toi : partage ton morceau : l'appli en fait un fichier son. « M4A » fait un fichier léger pour tes amis, « WAV » garde la qualité studio. » ellipsized (« … »)
+#107 > touche 411 591
+#107 DOIGT share_format_Wav « WAV · qualité max »
+#108 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 5a6dad231d | project=p-74ba44a0 tuto=acid_house/Facile active=true step=share done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#108 SON Son : rien ne joue.
+#108 > touche 157 591
+#108 DOIGT share_format_M4a « M4A · pour partager »
+#109 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 4bc46d3781 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=share done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#109 SON Son : rien ne joue.
+#109 > touche 294 687
+#109 DOIGT share_go «   Partager »
+#110 ROUTE dialogue:share_progress | MODE simple | EMPREINTE c788b7aecb | project=p-74ba44a0 tuto=acid_house/Facile active=true step=share done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#110 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#110 > attends 10
+#110 PARTAGE Mon-morceau-20261224-111929.m4a
+#111 ROUTE dialogue:« Partager mon morceau · Mon-mor » | MODE simple | EMPREINTE 098f712299 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=share done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#111 SON Son : rien ne joue.
+#111 > retour
+#111 RETOUR
+#112 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 47af318c33 | project=p-74ba44a0 tuto=acid_house/Facile active=true step=share done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#112 SON Son : rien ne joue.
+#112 > touche 508 789
+#112 DOIGT share_bilan_ok « OK »
+#113 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 6b601c517d | project=p-74ba44a0 tuto=acid_house/Facile active=true step=share done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#113 SON Son : rien ne joue.
+#113 > touche 294 560
+#113 DOIGT share_go «   Partager »
+#114 ROUTE dialogue:share_progress | MODE simple | EMPREINTE c788b7aecb | project=p-74ba44a0 tuto=acid_house/Facile active=true step=share done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#114 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#114 > attends 10
+#114 PARTAGE Mon-morceau-20261224-112001.m4a
+#115 ROUTE dialogue:« Partager mon morceau · Mon-mor » | MODE simple | EMPREINTE cf7973126c | project=p-74ba44a0 tuto=acid_house/Facile active=true step=share done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#115 SON Son : rien ne joue.
+#115 > touche 294 543
+#115 DOIGT vue « WhatsApp »
+#116 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 15794d8fbc | project=p-74ba44a0 tuto=acid_house/Facile active=true step=share done=26 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#116 SON Son : rien ne joue.
+#116 > touche 508 789
+#116 DOIGT share_bilan_ok « OK »
+#117 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 49c2306b9e | project=p-74ba44a0 tuto=acid_house/Facile active=true step=share done=26 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#117 SON Son : rien ne joue.
+#117 > fin
+#117 BENCH-VERDICT ok where=seat.fin
+#117 FIN : fin

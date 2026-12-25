@@ -1,0 +1,31 @@
+Écran 139 (588x1278)
+texte « Ce qui joue » @ 147,60
+image (étincelles) @ 0,0
+image (curseurs) @ 0,0
+texte « Tout ce qui agit sur le son : effets, envois, courbes qui bougent. « Modifier » t'emmène là où ça se règle. » @ 294,135
+texte « Qui joue où » @ 108,192
+texte « 1. B · Intro : Batterie, Acid 303 » @ 198,237
+texte « 2. C · Groove : Batterie, Acid 303 » @ 214,282
+texte « 3. A · Drop : Batterie, Acid 303 » @ 202,327
+texte « 4. D · Break : Batterie, Acid 303 » @ 207,372
+texte « 5. A · Drop : Batterie, Acid 303 » @ 201,417
+texte « 6. E · Fin : Batterie, Acid 303 » @ 191,462
+bouton « Tout le morceau » [sélectionné] @ 158,528
+bouton « A · Drop » @ 339,528
+bouton « B · Intro » @ 115,606
+bouton « C · Groove » @ 266,606
+bouton « D · Break » @ 423,606
+bouton « E · Fin » @ 106,684
+texte « Batterie » @ 303,753
+image (étincelles) @ 81,831
+texte « Effets et envois » @ 195,804
+bouton « Modifier » @ 451,831
+texte « Compresseur · Saturation · Écrêteur doux » @ 233,849
+image (étincelles) @ 0,0
+texte « Acid 303 » @ 261,918
+texte « 1 courbe » @ 495,918
+image (courbe) @ 81,1037
+texte « Bouge : 303 Coupure » @ 230,969
+texte « Ouvre et ferme le filtre de la 303 : le « wiou » de l'acide. Une courbe par partie. Monte jusqu'à 75 % puis redescend. » @ 233,1054
+bouton « Modifier » @ 451,1037
+texte « Fermer » @ 482,1206

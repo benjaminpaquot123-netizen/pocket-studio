@@ -1,6 +1,9 @@
 package com.pocketstudio.app.rhythm
 
+import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.instrumentTracks
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
@@ -13,7 +16,8 @@ import kotlinx.coroutines.flow.map
  * staying on a part). Notes spread over several parts (the take crossed a part change): the screen stays.
  */
 internal fun RhythmViewModel.showTheTakesPart() {
-    val scenes = takeNotes.filterValues { it.isNotEmpty() }.keys.map { it.first }.toSet() + takeHits.map { it.first }
+    val scenes = takeNotes.filterValues { it.isNotEmpty() }.keys.map { it.first }.toSet() +
+        takeHits.map { it.first } + takeReplacedHits.keys.map { it.first }  // C18-remix-41: hits played again too
     val only = scenes.singleOrNull() ?: return
     if (only != project.value.scene && only in project.value.allScenes.indices) showSceneToEdit(only)
 }
@@ -21,6 +25,16 @@ internal fun RhythmViewModel.showTheTakesPart() {
 /** « Garder »: the take stays as it is (it already is in the project); the card goes. */
 internal fun RhythmViewModel.keepNoteTakeBody() {
     if (_noteTake.value?.phase == com.pocketstudio.app.record.TakePhase.DONE) _noteTake.value = null
+}
+
+/** « Garder » touched on the card: the take stays, and where to find its melody is said (V1-097). */
+internal fun RhythmViewModel.keepTakeAndSay() {
+    val done = _noteTake.value?.phase == com.pocketstudio.app.record.TakePhase.DONE
+    val ids = takeNotes.filterValues { it.isNotEmpty() }.keys.map { it.second }.toSet()
+    val names = project.value.instrumentTracks.filter { it.id in ids }.map { DefaultNames.shown(it.name) }
+    keepNoteTake()
+    if (!done || names.isEmpty()) return
+    android.widget.Toast.makeText(getApplication(), tr("Ta prise est gardée sur la piste « %s ».", names.joinToString(", ")), android.widget.Toast.LENGTH_SHORT).show()
 }
 
 /** The song shown is another one (a version put back): the take before it has nothing to redo or take out there. */

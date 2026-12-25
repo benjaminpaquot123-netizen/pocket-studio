@@ -5,11 +5,43 @@ import kotlin.math.abs
 /** Destructive edits of an audio clip; each returns a new sound (the original stays for Annuler). */
 object AudioEdits {
     /** The loudest point brought to -1 dBFS (silence stays silence). */
-    fun normalize(pcm: Pcm, ceiling: Float = 0.89f): Pcm {
-        val peak = pcm.data.maxOfOrNull { abs(it) } ?: 0f
+    fun normalize(pcm: Pcm, ceiling: Float = NORMAL_PEAK): Pcm {
+        val peak = peak(pcm)
         if (peak < 1e-6f) return pcm
-        val g = ceiling / peak
-        return Pcm(FloatArray(pcm.data.size) { pcm.data[it] * g }, pcm.channels, pcm.sampleRate)
+        return louder(pcm, ceiling / peak)
+    }
+
+    /** The loudest point of [pcm]. */
+    fun peak(pcm: Pcm): Float {
+        var peak = 0f
+        for (v in pcm.data) peak = maxOf(peak, abs(v))
+        return peak
+    }
+
+    private fun louder(pcm: Pcm, g: Float) = Pcm(FloatArray(pcm.data.size) { pcm.data[it] * g }, pcm.channels, pcm.sampleRate)
+
+    /** Where « Normaliser » brings the loudest point of a clip whose volume is [gain]: -1 dBFS in its file, never past [VOICE_PEAK] once at its volume. */
+    fun normalizedPeak(gain: Float): Float = if (gain <= 1f) NORMAL_PEAK else minOf(NORMAL_PEAK, VOICE_PEAK / gain)
+
+    /** Whether a voice whose loudest point is [peak], at the volume [gain], stands right where « Normaliser » leaves one. */
+    fun looksNormalized(peak: Float, gain: Float): Boolean = abs(peak - NORMAL_PEAK) < 0.001f || abs(peak - normalizedPeak(gain)) < 0.001f
+
+    /**
+     * How much louder [voice] was made than the microphone gives it, when nothing noted it (the app was opened again
+     * since): beside [take], sung now, if the voice was normalised; else it was left as recorded (1).
+     */
+    fun guessedLevel(voice: Pcm, take: Pcm, gain: Float): Float {
+        if (!looksNormalized(peak(voice), gain)) return 1f
+        val old = loudPhrases(voice) ?: return 1f
+        val new = loudPhrases(take) ?: return 1f
+        return (old / new).coerceAtLeast(1f)
+    }
+
+    /** What to multiply [take] by to go into a voice made [raised] times louder, played at [gain]: raised, it stays under [VOICE_PEAK]. */
+    fun passageLevel(take: Pcm, raised: Float, gain: Float): Float {
+        val peak = peak(take) * gain.coerceAtLeast(1f)
+        if (raised <= 1f || peak < 1e-6f) return raised
+        return minOf(raised, VOICE_PEAK / peak).coerceAtLeast(1f)
     }
 
     /** The song frame [old]'s first frame is heard on (for [punch]): its step and its whole offset. */
@@ -24,6 +56,8 @@ object AudioEdits {
     fun punchNewAt(old: com.pocketstudio.model.AudioClip, takeStart: Int, perStep: Double, rate: Int): Long =
         Math.round(takeStart * perStep) + old.manualOffsetFrames(rate)
 
+    /** Where « Normaliser » brings the loudest point: -1 dBFS. */
+    const val NORMAL_PEAK = 0.89f
     /** Where the louder phrases of a voice take are brought (about -14 dBFS RMS over 50 ms). */
     const val VOICE_LEVEL = 0.2f
     /** …as long as its loudest point stays under this (+3 dBFS: the strip's compressor and the master take it). */
@@ -36,11 +70,21 @@ object AudioEdits {
      * silence. Only the volume changes: the sound file stays as it was.
      */
     fun voiceLevelGain(pcm: Pcm, maxGain: Float = 4f): Float {
+        val loud = loudPhrases(pcm) ?: return 1f
+        val ch = pcm.channels.coerceAtLeast(1)
+        var peak = 0f
+        for (f in 0 until pcm.frames) peak = maxOf(peak, abs(pcm.data[f * ch]))
+        if (peak < 1e-6f) return 1f
+        val g = minOf(VOICE_LEVEL / loud, VOICE_PEAK / peak).coerceIn(1f, maxGain)
+        return Math.round(g * 20f) / 20f
+    }
+
+    /** How loud the louder phrases of [pcm] are: the 90th percentile of its 50 ms windows above -50 dBFS (null: silence). */
+    private fun loudPhrases(pcm: Pcm): Float? {
         val ch = pcm.channels.coerceAtLeast(1)
         val frames = pcm.frames
         val window = (pcm.sampleRate / 20).coerceAtLeast(1)
         val levels = ArrayList<Float>()
-        var peak = 0f
         var f = 0
         while (f < frames) {
             val end = minOf(frames, f + window)
@@ -48,17 +92,14 @@ object AudioEdits {
             for (i in f until end) {
                 val v = pcm.data[i * ch]
                 sum += v.toDouble() * v
-                peak = maxOf(peak, abs(v))
             }
             val rms = kotlin.math.sqrt(sum / (end - f)).toFloat()
             if (rms > 0.00316f) levels.add(rms)
             f = end
         }
-        if (levels.isEmpty() || peak < 1e-6f) return 1f
+        if (levels.isEmpty()) return null
         levels.sort()
-        val loud = levels[((levels.size - 1) * 0.9).toInt()]
-        val g = minOf(VOICE_LEVEL / loud, VOICE_PEAK / peak).coerceIn(1f, maxGain)
-        return Math.round(g * 20f) / 20f
+        return levels[((levels.size - 1) * 0.9).toInt()]
     }
 
     /** Played backwards (frames reversed, channels kept). */
@@ -147,9 +188,9 @@ object AudioEdits {
     /**
      * The bars of [punch], sung in [take] (its clip on step [takeStart], at [bpm]), put into [voice], the sound of
      * its clip. A take left before the last of them (the app closed, C18-remix-196) goes in up to where it was sung, the
-     * voice goes on from there; null when it never reached the first one.
+     * voice goes on from there; null when it never reached the first one. [level]: the take that much louder.
      */
-    fun passage(voice: Pcm, punch: com.pocketstudio.model.PunchIn, take: Pcm, takeStart: Int, bpm: Double): Passage? {
+    fun passage(voice: Pcm, punch: com.pocketstudio.model.PunchIn, take: Pcm, takeStart: Int, bpm: Double, level: Float = 1f): Passage? {
         val rate = take.sampleRate
         val perStep = 15.0 / bpm * rate
         val oldAt = punchOldAt(punch.clip, perStep, rate)
@@ -161,7 +202,7 @@ object AudioEdits {
         // The slope back to the voice ends with the last word (it is centred on the edge).
         val until = if (sung < bars) sung - fade / 2 else bars
         if (until - from < fade) return null
-        val pcm = punch(voice, take, oldAt = oldAt, newAt = newAt, from = from, until = until, fadeFrames = fade)
+        val pcm = punch(voice, if (level == 1f) take else louder(take, level), oldAt = oldAt, newAt = newAt, from = from, until = until, fadeFrames = fade)
         return Passage(pcm, (oldAt - from).coerceAtLeast(0L).toDouble() / rate)
     }
 

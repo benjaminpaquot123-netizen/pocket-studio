@@ -152,6 +152,17 @@ data class SongPart(
     /** Some track plays another scene, or carries on (« mélange » on the timeline). */
     val mixed: Boolean get() = play.isNotEmpty() || from.isNotEmpty()
 
+    /** Track [copy] playing here as track [model] does: silent or not, its scene, its first bar (C18-rythme-97). */
+    internal fun withTrackCopied(model: Int, copy: Int): SongPart {
+        val from = inst(model)
+        val to = inst(copy)
+        return copy(
+            muted = if (from in muted) muted + to else muted - to,
+            play = play[from]?.let { play + (to to it) } ?: (play - to),
+            from = this.from[from]?.let { this.from + (to to it) } ?: (this.from - to),
+        )
+    }
+
     /** In range for a song of [scenes] scenes whose parts can mute [keys] (and the remix, when [remix] is loaded). */
     internal fun sanitized(keys: List<String>, scenes: Int, remix: Boolean = false): SongPart {
         val length = bars?.coerceIn(1, MAX_BARS)
@@ -199,7 +210,7 @@ private fun cleanOwnHits(own: Map<Int, List<Int>>): Map<Int, List<Int>> {
  * An empty scene added to this project: one bar of its time signature in every loop. Every scene made from nothing is this
  * one: a plain [Scene] is 16 steps long, two bars in 3/4 (C18-rythme-174).
  */
-internal fun Project.newScene(): Scene = stepsPerBar.let { bar ->
+fun Project.newScene(): Scene = stepsPerBar.let { bar ->
     Scene(drums = DrumPattern(steps = bar), acid = AcidPattern(length = bar), synthNotes = NoteClip(steps = bar))
 }
 
@@ -646,6 +657,17 @@ fun Project.withBeatsPerBar(beats: Int): Project {
         if (n.inMetre(to, bar) != home) clips += MetreBefore.Clip(track, c.file, c.scene, c.song, bar / 4, home.start, home.loopSteps, n.start, n.loopSteps)
         return n
     }
+    // A drum loop grown while a signature was tried: read again from the loop grown, itself kept as it was.
+    val grown = mutableListOf<MetreBefore.Grown>()
+    fun convert(d: DrumPattern, scene: Int): DrumPattern {
+        val g = memory.grown.firstOrNull { it.scene == scene && it.beats * 4 != from && it.tried(from).hits == d.playedHits() && it.tried(from).steps == d.steps }
+            ?: d.metreBefore?.takeIf { it.under.isNotEmpty() && it.steps > it.now && it.beats * 4 != from }?.let { MetreBefore.Grown(scene, from / 4, d.steps, d.playedHits(), it) }
+            ?: return d.inMetre(from, to)
+        if (g.beats * 4 == to) return d.copy(steps = g.steps, lanes = d.withPlayed(g.hits), metreBefore = g.metre)
+        // The scene shown is met twice: kept once.
+        if (grown.none { it.scene == scene }) grown += g
+        return g.tried(to).let { t -> d.copy(steps = t.steps, lanes = d.withPlayed(t.hits), metreBefore = t.metre) }
+    }
     // The bricks of a version kept aside are not the project's: only the count of their bars is theirs to keep.
     fun kept(c: NoteClip): NoteClip = c.copy(steps = barsInMetre(c.steps, from, to, NoteClip.MAX_STEPS))
     fun kept(s: Scene): Scene = s.copy(
@@ -656,13 +678,13 @@ fun Project.withBeatsPerBar(beats: Int): Project {
     val shown = if (scenes.isEmpty()) 0 else scene.coerceIn(scenes.indices)
     val converted = copy(
         beatsPerBar = to / 4,
-        drums = drums.inMetre(from, to),
+        drums = convert(drums, shown),
         acid = convert(acid, shown),
         synthNotes = convert(synthNotes, shown, 0),
         tracks = tracks.map { t -> t.copy(notes = convert(t.notes, shown, t.id)) },
         // The scene shown is mirrored above ([syncScenes]): its lengths are kept once.
         scenes = scenes.mapIndexed { i, s ->
-            val d = s.drums.inMetre(from, to)
+            val d = convert(s.drums, i)
             if (i == shown) s.copy(drums = d)
             else s.copy(drums = d, acid = convert(s.acid, i), synthNotes = convert(s.synthNotes, i, 0), trackNotes = s.trackNotes.mapValues { (id, c) -> convert(c, i, id) })
         },
@@ -671,12 +693,16 @@ fun Project.withBeatsPerBar(beats: Int): Project {
         // C18-remix-116: the versions kept aside keep their count of bars too.
         songVersions = songVersions.map { v -> v.copy(scenes = v.scenes.map { kept(it) }) },
     )
-    return converted.copy(metreBefore = MetreBefore(lengths, curves, clips)).sanitized()
+    return converted.copy(metreBefore = MetreBefore(lengths, curves, clips, grown)).sanitized()
 }
 
 /** A loop of [steps] with bars of [to] sixteenths instead of [from]: as many bars, up to the whole bars [max] holds. */
 private fun barsInMetre(steps: Int, from: Int, to: Int, max: Int): Int =
     (((steps + from - 1) / from).coerceAtLeast(1) * to).coerceAtMost(max / to * to)
+
+private fun DrumPattern.playedHits(): List<Map<Int, Hit>> = lanes.map { it.hits }
+
+private fun DrumPattern.withPlayed(hits: List<Map<Int, Hit>>): List<DrumLane> = lanes.mapIndexed { i, l -> l.copy(hits = hits.getOrElse(i) { l.hits }) }
 
 /** This take on the same bar with bars of [to] sixteenths instead of [from]; later in it than the new bar lasts, on its last step. */
 private fun AudioClip.inMetre(from: Int, to: Int): AudioClip = copy(
@@ -687,7 +713,8 @@ private fun AudioClip.inMetre(from: Int, to: Int): AudioClip = copy(
 /**
  * What a time signature tried could not keep ([withBeatsPerBar]): the lengths, curves and takes that would not come back by
  * the count of their bars alone, as they were ([Loop.before]…) in [Loop.beats]/4 and as they are now. One changed since by
- * hand is no longer what the signature made of it: its entry counts for nothing. The drums keep their own ([DrumPattern.metreBefore]).
+ * hand is no longer what the signature made of it: its entry counts for nothing. The drums keep their own
+ * ([DrumPattern.metreBefore]), but for a loop made longer meanwhile ([Grown]).
  */
 @OptIn(ExperimentalSerializationApi::class)
 @Serializable
@@ -695,6 +722,7 @@ data class MetreBefore(
     @EncodeDefault(EncodeDefault.Mode.NEVER) val lengths: List<Loop> = emptyList(),
     @EncodeDefault(EncodeDefault.Mode.NEVER) val curves: List<Curve> = emptyList(),
     @EncodeDefault(EncodeDefault.Mode.NEVER) val clips: List<Clip> = emptyList(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val grown: List<Grown> = emptyList(),
 ) {
     /** The loop of [track] (an instrument track's id, or [ACID]) in scene [scene]. */
     @Serializable
@@ -713,17 +741,61 @@ data class MetreBefore(
         internal fun isOf(c: AudioClip, id: Int) = track == id && file == c.file && scene == c.scene && song == c.song
     }
 
-    internal val isEmpty: Boolean get() = lengths.isEmpty() && curves.isEmpty() && clips.isEmpty()
+    /**
+     * The drums of scene [scene], grown to [steps] in [beats]/4 while that signature was tried: every hit they had then
+     * ([hits], one map per pad), and what the signature had left out ([metre], its [DrumMetre.under]).
+     */
+    @Serializable
+    data class Grown(val scene: Int, val beats: Int, val steps: Int, val hits: List<Map<Int, Hit>>, val metre: DrumMetre) {
+        internal class Tried(val steps: Int, val hits: List<Map<Int, Hit>>, val metre: DrumMetre?)
+
+        /**
+         * This loop with bars of [to] sixteenths: each time it goes round the loop of before the try, what the signature
+         * left out of it is put back at its end (C18T-N12: a hit on the fourth beat was lost, 3/4 tried and the loop doubled).
+         */
+        internal fun tried(to: Int): Tried {
+            val home = metre.beats * 4
+            val bars = (steps + beats * 4 - 1) / (beats * 4)
+            val whole = bars * home
+            val most = DrumPattern.MAX_STEPS / home * home
+            val worked = hits.map { pad -> pad.filterKeys { it in metre.past } } != metre.over
+            val now = DrumPattern(steps = steps, lanes = hits.map { DrumLane(hits = it) })
+            // Too long for the bars of before, and written by hand: left where it is, or its last bars would go.
+            if (whole > most && worked) return now.inMetre(beats * 4, to).tried()
+            val n = whole.coerceAtMost(most)
+            // Shortened under the loop first tried: its hidden bars are read as when it was whole.
+            val short = steps < metre.now
+            val end = if (short) metre.steps else n
+            val lanes = hits.mapIndexed { i, pad ->
+                val put = HashMap<Int, Hit>()
+                for (round in 0..(end - 1) / metre.steps) for ((at, hit) in metre.under[i]) if (at < metre.steps && round * metre.steps + at < end) put[round * metre.steps + at] = hit
+                // Past the loop's end, kept unheard: still past it.
+                for ((at, hit) in pad) put[if (short || at < steps) at / metre.now * metre.steps + at % metre.now else at + n - steps] = hit
+                DrumLane(hits = DrumLane.uncovered(put.filterKeys { it in 0 until DrumPattern.MAX_STEPS }))
+            }
+            return DrumPattern(steps = n, lanes = lanes).inMetre(home, to).tried()
+        }
+
+        private fun DrumPattern.tried() = Tried(steps, playedHits(), metreBefore)
+
+        internal val isClean: Boolean get() = beats in Project.MIN_BEATS..Project.MAX_BEATS && metre.isClean && metre.beats != beats &&
+            metre.under.isNotEmpty() && metre.steps > metre.now && steps % 4 == 0 && steps in DrumPattern.MIN_STEPS..DrumPattern.MAX_STEPS &&
+            hits.size == DrumPattern.PAD_COUNT && hits.all { pad -> pad.all { (at, hit) -> at in 0 until DrumPattern.MAX_STEPS && hit == hit.sanitized() } }
+    }
+
+    internal val isEmpty: Boolean get() = lengths.isEmpty() && curves.isEmpty() && clips.isEmpty() && grown.isEmpty()
 
     /** The scenes changed places: [to] gives where each one is now, null for one that is gone. */
     internal fun movedBy(to: (Int) -> Int?): MetreBefore = if (isEmpty) this else copy(
         lengths = lengths.mapNotNull { l -> to(l.scene)?.let { l.copy(scene = it) } },
         clips = clips.mapNotNull { c -> if (c.scene == null) c else to(c.scene)?.let { c.copy(scene = it) } },
+        grown = grown.mapNotNull { g -> to(g.scene)?.let { g.copy(scene = it) } },
     )
 
     /** Scene [from] copied onto [to] (its takes are not). */
-    internal fun copied(from: Int, to: Int): MetreBefore = if (from == to || lengths.isEmpty()) this else copy(
+    internal fun copied(from: Int, to: Int): MetreBefore = if (from == to || (lengths.isEmpty() && grown.isEmpty())) this else copy(
         lengths = lengths.filter { it.scene != to }.let { kept -> kept + kept.filter { it.scene == from }.map { it.copy(scene = to) } },
+        grown = grown.filter { it.scene != to }.let { kept -> kept + kept.filter { it.scene == from }.map { it.copy(scene = to) } },
     )
 
     companion object {
@@ -744,6 +816,7 @@ internal fun Project.withMetreMemoryFitted(): Project {
         m.lengths.filter { it.scene in scenes && it.track in ids && it.beats in metres && it.before in 1..(if (it.track == MetreBefore.ACID) AcidPattern.MAX_STEPS else NoteClip.MAX_STEPS) },
         m.curves.filter { it.target in targets && it.beats in metres && it.before in 1..AutomationLane.STEPS },
         m.clips.filter { it.track in audio && it.beats in metres && it.start in 0..(if (it.song) AudioClip.MAX_SONG_START else AudioClip.MAX_START) && it.loop in 1..AudioClip.MAX_LOOP },
+        m.grown.filter { it.scene in scenes && it.isClean },
     )
     return if (fitted == m) this else copy(metreBefore = fitted)
 }

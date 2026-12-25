@@ -2,5 +2,10 @@
   "Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.": "Your favourites are full (%d): remove a ☆ to add another.",
   "Il faut une connexion internet pour télécharger un instrument réel.": "You need an internet connection to download a real instrument.",
   "Arrêter le téléchargement": "Stop the download",
-  "Connexion internet nécessaire": "Internet connection needed"
+  "Connexion internet nécessaire": "Internet connection needed",
+  "Il manque un pad dans ta prise : son fichier est illisible.": "A pad is missing from your take: its file can't be read.",
+  "Il manque %d pads dans ta prise : leurs fichiers sont illisibles.": "%d pads are missing from your take: their files can't be read.",
+  "Une ancienne prise manque : son fichier n'est plus sur le téléphone.": "An older take is missing: its file is no longer on the phone.",
+  "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.": "%d older takes are missing: their files are no longer on the phone.",
+  "La prise qui attendait est annulée : retouche « Enregistrer ce que je joue » pour la relancer.": "The take that was waiting is cancelled: tap “Record what I play” again to restart it."
 }

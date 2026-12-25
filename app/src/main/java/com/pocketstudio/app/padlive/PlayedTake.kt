@@ -211,9 +211,15 @@ class PlayedTake(private val vm: RhythmViewModel) {
         hint = null
     }
 
-    /** « Tout couper »: the same as the button when a take is armed or recording; nothing otherwise (never arms one). */
+    /** « Tout couper »: the same as the button when a take is armed (let go, and said) or recording; nothing otherwise (never arms one). */
     fun endForCut() {
-        if (_ui.value == PlayedTakeUi.Armed || _ui.value is PlayedTakeUi.Recording) press()
+        if (_ui.value == PlayedTakeUi.Armed) disarmed() else if (_ui.value is PlayedTakeUi.Recording) press()
+    }
+
+    /** An armed take let go by something else than its own button: said, or I would play for nothing. */
+    private fun disarmed() {
+        cancel()
+        _message.value = tr("La prise qui attendait est annulée : retouche « Enregistrer ce que je joue » pour la relancer.")
     }
 
     /**
@@ -222,7 +228,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
      */
     fun endNow(): Job? = when (_ui.value) {
         PlayedTakeUi.Ready, is PlayedTakeUi.Done -> null
-        PlayedTakeUi.Armed -> { cancel(); null }
+        PlayedTakeUi.Armed -> { disarmed(); null }
         is PlayedTakeUi.Recording, PlayedTakeUi.Ending -> {
             val h = handle.get()
             // Taken out already: it is being kept, by the job under way.

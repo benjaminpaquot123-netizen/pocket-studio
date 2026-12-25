@@ -21,7 +21,7 @@ import kotlinx.coroutines.withContext
  */
 internal fun RhythmViewModel.loadKitBody(kit: Preset, whole: Boolean) {
     val font = soundFont
-    if (font == null || _sampleTask.value is SampleTask.Busy) {
+    if (font == null || _sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) {
         android.widget.Toast.makeText(getApplication(), tr("Patiente un instant, un son est en cours de préparation."), android.widget.Toast.LENGTH_SHORT).show()
         return
     }
@@ -44,21 +44,25 @@ internal fun RhythmViewModel.loadKitBody(kit: Preset, whole: Boolean) {
                 padSamples.register(prepared)
                 pads += pad to sample.copy(choke = if (note == 42 || note == 46) 1 else 0)
             }
-            if (whole) putKit(pads) else session.edit { p -> p.copy(drums = Slicer.apply(p.drums, pads)) }
-            pushPads()
+            // From Rythme's « Kit ▾ »: said under the pads, with Annuler.
+            if (whole) putKit(pads, tr(kit.name)) else {
+                session.edit { p -> p.copy(drums = Slicer.apply(p.drums, pads)) }
+                pushPads()
+            }
             AppLog.add("Kit ${kit.name} : ${pads.size} sons sur les pads")
             _sampleTask.value = SampleTask.Idle
             if (NativeEngine.isAvailable) NativeEngine.triggerPad(0, 0.9f)
-            // From Rythme's « Kit ▾ »: said under the pads, with Annuler.
-            if (whole) {
-                _done.value = tr("Fait : kit %s sur les 16 pads", tr(kit.name))
-                return@launch
-            }
+            if (whole) return@launch
             android.widget.Toast.makeText(
                 getApplication(), tr("Kit « %s » sur les pads : va dans Rythme (Annuler possible).", tr(kit.name)), android.widget.Toast.LENGTH_LONG,
             ).show()
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
+        } catch (e: OutOfMemoryError) {
+            // S10: said, and the pads are free again (the kit before is still on them).
+            AppLog.add("Kit : mémoire insuffisante")
+            _sampleTask.value = SampleTask.Failed(tr("Le kit n'a pas pu être chargé (%s).", tr("mémoire pleine")))
+            android.widget.Toast.makeText(getApplication(), tr("Le kit n'a pas pu être chargé."), android.widget.Toast.LENGTH_LONG).show()
         } catch (e: Exception) {
             _sampleTask.value = SampleTask.Failed(tr("Le kit n'a pas pu être chargé (%s).", e.message))
             android.widget.Toast.makeText(getApplication(), tr("Le kit n'a pas pu être chargé."), android.widget.Toast.LENGTH_LONG).show()

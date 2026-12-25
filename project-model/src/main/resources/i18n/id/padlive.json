@@ -42,7 +42,6 @@
   "Lancer la ligne": "Mulai baris",
   "Arrêter la ligne %d": "Hentikan baris %d",
   "Lancer la ligne %d à la mesure": "Mulai baris %d tepat di birama",
-  "Prêt : ça part à la mesure": "Siap: mulai di birama berikutnya",
   "1 mesure · touche pour finir": "1 birama · ketuk untuk selesai",
   "%d mesures · touche pour finir": "%d birama · ketuk untuk selesai",
   "Ça finit à la mesure…": "Selesai di birama berikutnya…",
@@ -113,7 +112,5 @@
   "À taper : %s": "Ketuk: %s",
   "À revoir : %s": "Ulangi: %s",
   "coup %1$d (%2$s)": "ketukan %1$d (%2$s)",
-  "à taper maintenant": "ketuk sekarang",
-  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ memutar musik proyek dan pad yang menyala. Sentuh pad untuk memulainya.",
-  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: memulai musik proyek dan pad yang menyala, sesuai tempo. ■ menghentikan semuanya."
+  "à taper maintenant": "ketuk sekarang"
 }

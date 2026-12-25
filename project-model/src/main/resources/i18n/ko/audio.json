@@ -23,7 +23,6 @@
   "Enregistre ta voix, une guitare, des claquements de mains… par-dessus ta musique, ou ajoute un fichier son.": "음악 위에 목소리, 기타, 박수 소리…를 녹음하거나 사운드 파일을 추가해요.",
   "Enregistrement : %.1f s": "녹음: %.1f초",
   "Enregistrer sur": "녹음 위치",
-  "Enregistrée à %1$d BPM, le morceau est à %2$d BPM : elle ne tombe plus pile sur le temps.": "%1$d BPM으로 녹음했는데 곡은 %2$d BPM이에요. 이제 박에 딱 맞지 않아요.",
   "Fermer": "닫기",
   "Fichier son": "사운드 파일",
   "Fondu au début": "페이드 인",

@@ -55,7 +55,7 @@ class C18t03EnvoisTest {
         assertEquals(listOf(4), host.livePuts.map { it.first })
         assertEquals("mine.wav", host.p.live.at(6)?.file)
         val said = r.state.value.message!!
-        assertTrue(said, "pad live 5" in said && "Le pad live 7 tient maintenant « Mon solo »" in said)
+        assertTrue(said, "pad live 5" in said && "Le pad live 7 : il tient maintenant « Mon solo »" in said)
         assertEquals(1, r.state.value.pick?.sels?.size)
     }
 

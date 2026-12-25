@@ -55,7 +55,8 @@ class C18t91bFullClipTest {
         played(vm, 3.0, 6.0, 72)
         val after = vm.project.value.synthNotes.notes.toSet()
         assertEquals("notes gone", emptySet<Note>(), before - after)
-        assertEquals("no word during the take", null, vm.notice.value)
+        // T18-04 (« Je joue une note dans une boucle pleine : aucune autre ne disparaît, ou l'appli me le dit. »): said once the take is over.
+        assertEquals(tr("La boucle est pleine (%d notes) : efface des notes pour en ajouter.", 512), vm.notice.value)
     }
 
     /** The same key played again over its own note takes no room: it still replaces it. */

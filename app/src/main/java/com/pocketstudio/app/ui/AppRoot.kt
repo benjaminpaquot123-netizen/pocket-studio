@@ -172,6 +172,10 @@ import com.pocketstudio.app.rhythm.RhythmActions
 import com.pocketstudio.app.rhythm.RhythmScreen
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.rhythm.SampleTask
+import com.pocketstudio.app.rhythm.applyAcidFavorite
+import com.pocketstudio.app.rhythm.favoritesBackWith
+import com.pocketstudio.app.rhythm.restoreSongVersionOrSay
+import com.pocketstudio.app.rhythm.soundChosenOn
 import com.pocketstudio.app.rhythm.toggleSliceMarkerIn
 import com.pocketstudio.app.studio.StudioScreen
 import com.pocketstudio.app.synth.SynthActions
@@ -2225,7 +2229,7 @@ fun AppRoot() {
         com.pocketstudio.app.record.SongVersionsSheet(
             versionsProject,
             com.pocketstudio.app.record.SongVersionsActions(
-                restore = { songVersionsOpen = false; rhythmVm.restoreSongVersion(it) }, drop = rhythmVm::dropSongVersion, close = { songVersionsOpen = false },
+                restore = { songVersionsOpen = false; rhythmVm.restoreSongVersionOrSay(it) }, drop = rhythmVm::dropSongVersion, close = { songVersionsOpen = false },
             ),
         )
     }
@@ -4100,13 +4104,13 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                     open = rhythmVm::openLibrary,
                                     download = rhythmVm::downloadLibrary,
                                     cancel = rhythmVm::cancelLibraryDownload,
-                                    select = rhythmVm::selectInstrument,
+                                    select = { rhythmVm.selectInstrument(it); rhythmVm.soundChosenOn(rhythmVm.selectedTrack.value) },
                                     bankId = bankId,
                                     selectBank = rhythmVm::selectBank,
                                     loadKit = rhythmVm::loadKit,
                                     synthEngine = project.synthEngine,
                                     plaits = project.plaits,
-                                    selectEngine = rhythmVm::selectSynthEngine,
+                                    selectEngine = { rhythmVm.selectSynthEngine(it); rhythmVm.soundChosenOn(rhythmVm.selectedTrack.value) },
                                     setPlaitsModel = rhythmVm::setPlaitsModel,
                                     setPlaitsParam = rhythmVm::setPlaitsParam,
                                     sampled = project.sampled,
@@ -4949,7 +4953,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
         NoticePlace(overStage = showLive || showPadLive, bottomBarPx = bottomBarPx, takes = rhythmVm.take, spots = spots, asks = asks) {
             NoticeDialog(
                 text = text,
-                undoFavorite = rhythmVm.canUndoFavoriteDelete,
+                undoFavorite = rhythmVm.favoritesBackWith(notice),
                 lengthen = noticeLengthen == text,
                 onClose = {
                     pastEndSong?.let { if (it !in pastEndClosed) pastEndClosed = pastEndClosed + it }
@@ -5416,7 +5420,7 @@ fun liveActionsOf(
     openTempo = openTempo,
     togglePlay = togglePlay,
     setQuantum = vm::setLiveQuantum,
-    restoreVersion = vm::restoreSongVersion,
+    restoreVersion = { vm.restoreSongVersionOrSay(it) },
     dropVersion = vm::dropSongVersion,
     noteOn = vm::liveNoteOn,
     noteOff = vm::liveNoteOff,
@@ -5556,7 +5560,7 @@ internal fun LivePadsRoute(
     if (versionsOpen) {
         com.pocketstudio.app.record.SongVersionsSheet(
             ui.project,
-            com.pocketstudio.app.record.SongVersionsActions(restore = { versionsOpen = false; vm.restoreSongVersion(it) }, drop = vm::dropSongVersion, close = { versionsOpen = false }),
+            com.pocketstudio.app.record.SongVersionsActions(restore = { versionsOpen = false; vm.restoreSongVersionOrSay(it) }, drop = vm::dropSongVersion, close = { versionsOpen = false }),
         )
     }
 }
@@ -5787,11 +5791,11 @@ private fun trackSoundBrowser(vm: RhythmViewModel, project: com.pocketstudio.mod
         SoundBrowserUi(
             SoundCategories.PLAITS, SoundLibrary.PLAITS, favorites.plaits,
             current = (SoundLibrary.PLAITS + favorites.plaits).firstOrNull { it.sound == project.plaits.copy(level = it.sound.level, gain = it.sound.gain) }?.name,
-            pick = { vm.applyPlaits(SoundLibrary.PLAITS[it].sound.copy(level = project.plaits.level), SoundLibrary.PLAITS[it].name); afterPick() },
+            pick = { vm.applyPlaits(SoundLibrary.PLAITS[it].sound.copy(level = project.plaits.level), SoundLibrary.PLAITS[it].name); vm.soundChosenOn(vm.selectedTrack.value); afterPick() },
             // Round 1, n° 35: a kept sound comes back with its effects, named, renamed, never kept twice.
             pickFavorite = { vm.applyPlaitsFavorite(it); afterPick() },
             deleteFavorite = vm::deletePlaitsFavorite,
-            random = vm::randomPlaits,
+            random = { vm.randomPlaits(); vm.soundChosenOn(vm.selectedTrack.value) },
             save = { vm.savePlaitsFavorite() },
             tag = "plaits_sounds",
             family = track?.let { com.pocketstudio.app.sounds.familyOfTrack(it) },
@@ -5804,7 +5808,7 @@ private fun trackSoundBrowser(vm: RhythmViewModel, project: com.pocketstudio.mod
             SoundCategories.SYNTH, SoundLibrary.SYNTH, favorites.synth,
             // T17-95: a real instrument, a sample or the 808 plays: the synth's patch under it (its fallback) is not ticked.
             current = if (project.synthEngine == com.pocketstudio.model.InstrumentTrack.ENGINE_SYNTH && project.instrument == null)
-                SoundLibrary.synthNameOf(project.synth, SoundLibrary.SYNTH + favorites.synth) else null,
+                SoundLibrary.synthShown(project.synth, favorites.synth) else null,
             pick = { vm.applySynthPreset(SoundLibrary.SYNTH[it].sound, name = SoundLibrary.SYNTH[it].name); afterPick() },
             pickFavorite = { vm.applySynthFavorite(it); afterPick() },
             deleteFavorite = vm::deleteSynthFavorite,
@@ -5851,13 +5855,14 @@ internal fun realInstrumentsUi(
         pick = { e ->
             libraryVm.stopPreview()
             vm.useMultiInstrument(e.pack, e.name, e.fallback, track)
+            vm.soundChosenOn(track)
             // Lot 81: a frozen track keeps its sound (the note says why): nothing is downloaded for it.
             val taken = vm.project.value.track(track).let { it.engine == com.pocketstudio.model.InstrumentTrack.ENGINE_MULTI && it.multi.pack == e.pack }
             if (taken && packs.installed.none { it.id == e.pack }) libraryVm.downloadPack(e.pack) else close()
         },
         preview = { libraryVm.preview(com.pocketstudio.app.library.SoundRef.Instrument(it.pack)) },
         cancel = { libraryVm.cancelDownload(it.pack) },
-        use808 = { libraryVm.stopPreview(); vm.use808(track); close() },
+        use808 = { libraryVm.stopPreview(); vm.use808(track); vm.soundChosenOn(track); close() },
         is808 = t.engine == com.pocketstudio.model.InstrumentTrack.ENGINE_808,
         // C18T-56, V1-055: a ▶ or a download that fails is said here.
         message = packs.message,
@@ -5905,7 +5910,7 @@ private fun acidSoundBrowser(vm: RhythmViewModel, project: Project, favorites: c
     }?.name,
     // Tuning stays; the volume is the sound's calibrated one unless the user set their own.
     pick = { vm.applyAcidSound(SoundLibrary.withAcidPreset(SoundLibrary.ACID[it].sound, project.acid.sound)); afterPick() },
-    pickFavorite = { vm.applyAcidSound(favorites.acid[it].sound); afterPick() },
+    pickFavorite = { vm.applyAcidFavorite(it); afterPick() },
     deleteFavorite = vm::deleteAcidFavorite,
     random = vm::randomAcid,
     save = { vm.saveAcidFavorite() },
@@ -5948,7 +5953,7 @@ internal fun AcidSoundSheet(vm: RhythmViewModel, close: () -> Unit) {
 @Composable
 private fun FavoriteRemoved(vm: RhythmViewModel) {
     val notice by vm.notice.collectAsStateWithLifecycle()
-    val text = notice?.takeIf { vm.canUndoFavoriteDelete } ?: return
+    val text = notice?.takeIf(vm::favoritesBackWith) ?: return
     Row(Modifier.fillMaxWidth().background(Neon.SurfaceHigh).padding(start = 16.dp, end = 8.dp).testTag("sheet_favorite_removed"), verticalAlignment = Alignment.CenterVertically) {
         Text(text, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.weight(1f).padding(vertical = 8.dp))
         TextButton(onClick = vm::undoFavoriteDelete, modifier = Modifier.testTag("sheet_favorite_undo")) { Text(tr("Annuler"), color = Neon.TextPrimary) }
@@ -6110,10 +6115,7 @@ private fun KeptSynthSounds(vm: RhythmViewModel, track: String, done: () -> Unit
             }
         }
         kept.acid.forEachIndexed { i, s ->
-            row(s.name, acid, "library_kept_acid_$i") {
-                vm.applyAcidSound(s.sound)
-                Toast.makeText(context, tr("Nouveau son : %s", s.name), Toast.LENGTH_SHORT).show()
-            }
+            row(s.name, acid, "library_kept_acid_$i") { vm.applyAcidFavorite(i) }
         }
     }
 }

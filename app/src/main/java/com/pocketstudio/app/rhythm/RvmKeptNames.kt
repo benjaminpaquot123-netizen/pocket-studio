@@ -84,12 +84,12 @@ internal fun RhythmViewModel.copyChainBody(from: String, to: String) {
 internal fun RhythmViewModel.keptFxOf(id: Int): com.pocketstudio.model.Channel? =
     project.value.mixer.channels.getOrNull(InstrumentTrack.mixerChannel(id))?.keptFx()
 
-/** The name of the kept synth sound that is track [id]'s sound with its effects now (null: none is). */
+/** The name of the kept synth sound that is track [id]'s sound with its effects now, every setting the same (C18-rythme-128); null: none is. */
 internal fun RhythmViewModel.keptSynthNameBody(id: Int): String? {
     if (!hasTrack(id)) return null
     val t = project.value.track(id)
     val fx = keptFxOf(id)
-    return _favorites.value.synth.firstOrNull { k -> k.fx == fx && SoundLibrary.synthNameOf(t.synth, listOf(k)) != null }?.name
+    return _favorites.value.synth.firstOrNull { k -> k.fx == fx && k.sound.sanitized() == t.synth.sanitized() }?.name
 }
 
 /** The name of the kept Plaits sound that is track [id]'s sound with its effects now (null: none is). */
@@ -148,8 +148,7 @@ internal fun RhythmViewModel.resolveKeptNameClashBody(name: String) {
         // COQUILLE-7 (rest b of COQUILLE-6): the replaced sound comes back with the notice's « Annuler ».
         val before = _favorites.value
         editFavorites { when (c.kind) { "synth" -> it.copy(synth = swap(it.synth)); "plaits" -> it.copy(plaits = swap(it.plaits)); else -> it.copy(acid = swap(it.acid)) } }
-        _notice.value = tr("Son renommé : « %s ».", clean)
-        favoritesDelete = before to _favorites.value
+        offerFavoritesBack(before, tr("Son renommé : « %s ».", clean))
         return
     }
     if (clean != c.name || list.none { it.name == clean }) {
@@ -159,16 +158,18 @@ internal fun RhythmViewModel.resolveKeptNameClashBody(name: String) {
     // « Remplacer »: the kept sound of that name becomes this one (its place in the list kept).
     val already = when (c.kind) { "synth" -> keptSynthName(c.track); "plaits" -> keptPlaitsName(c.track); else -> keptAcidName() }
     if (already != null) { _notice.value = tr("Ce son est déjà dans tes favoris : « %s ».", already); return }
-    if (c.kind != "acid" && !hasTrack(c.track)) return
+    if (c.kind != "acid" && (!hasTrack(c.track) || refusedUnkeepable(c.track, plaits = c.kind == "plaits"))) return
     val fx = if (c.kind == "acid") null else keptFxOf(c.track)
+    val before = _favorites.value
     editFavorites {
         when (c.kind) {
-            "synth" -> it.copy(synth = it.synth.map { s -> if (s.name == clean) NamedSound(clean, SoundCategories.FAVORITES, project.value.track(c.track).synth.sanitized(), fx) else s })
-            "plaits" -> it.copy(plaits = it.plaits.map { s -> if (s.name == clean) NamedSound(clean, SoundCategories.FAVORITES, project.value.track(c.track).plaits, fx) else s })
+            "synth" -> it.copy(synth = it.synth.map { s -> if (s.name == clean) NamedSound(clean, SoundCategories.FAVORITES, project.value.track(c.track).synth.sanitized(), fx, dry = fx == null) else s })
+            "plaits" -> it.copy(plaits = it.plaits.map { s -> if (s.name == clean) NamedSound(clean, SoundCategories.FAVORITES, project.value.track(c.track).plaits, fx, dry = fx == null) else s })
             else -> it.copy(acid = it.acid.map { s -> if (s.name == clean) NamedSound(clean, SoundCategories.FAVORITES, project.value.acid.sound) else s })
         }
     }
-    _notice.value = keptSaid(clean, fx != null)
+    // C18-rythme-312: the sound replaced comes back with the notice's « Annuler ».
+    offerFavoritesBack(before, keptSaid(clean, fx != null))
 }
 
 internal fun RhythmViewModel.dismissKeptNameClashBody() { _keptNameClash.value = null }

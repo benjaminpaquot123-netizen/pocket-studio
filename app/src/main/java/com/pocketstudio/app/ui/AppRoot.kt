@@ -167,6 +167,7 @@ import com.pocketstudio.app.latency.LatencyViewModel
 import com.pocketstudio.app.recette.RecetteScreen
 import com.pocketstudio.app.recette.RecetteViewModel
 import com.pocketstudio.app.rhythm.PadSoundUi
+import com.pocketstudio.app.rhythm.refusedPassage
 import com.pocketstudio.app.rhythm.RhythmActions
 import com.pocketstudio.app.rhythm.RhythmScreen
 import com.pocketstudio.app.rhythm.RhythmViewModel
@@ -2200,7 +2201,7 @@ fun AppRoot() {
     LaunchedEffect(controllerScreen) { midiVm.padsToDrums = !controllerScreen.isLive }
     // Lot D: a physical keyboard's shortcuts on every screen (space = ▶/■, Ctrl+Z, Ctrl+Maj+Z), as the top bar's buttons.
     KeyShortcuts.Handler(
-        play = rhythmVm::togglePlay,
+        play = rhythmVm.padLive::space,
         undo = { undoAndSay(rhythmVm, context, "↶ Annuler (clavier)") },
         redo = { com.pocketstudio.app.report.Journal.action("↷ Rétablir (clavier)"); rhythmVm.redo() },
     )
@@ -2364,8 +2365,16 @@ fun AppRoot() {
                 remixHome = true
             },
             missions = {
-                launch.choose(comeBack = true)
-                modeAsk = if (noProject) START_MISSIONS_NEW else START_MISSIONS
+                // C18T-56, V1-050: « Reprendre » takes the first song up where it is; begun, it is chosen how.
+                if (!noProject && com.pocketstudio.app.onboarding.firstSongGoesOn(rhythmVm)) {
+                    launch.choose()
+                    toolPage = null
+                    tab = AppTab.Morceau
+                    guideOpen = true
+                } else {
+                    launch.choose(comeBack = true)
+                    modeAsk = if (noProject) START_MISSIONS_NEW else START_MISSIONS
+                }
             },
             // Audit ultra round 2, n° 21 (seat B b, a guitarist): the microphone's page of the project, one touch away.
             voice = if (noProject) null else ({ openScope.launch(kotlinx.coroutines.Dispatchers.Main.immediate) {
@@ -2510,8 +2519,15 @@ fun AppRoot() {
     // REV-199: the open project keeps only a mode chosen on its own screens (the chip, Réglages, « Autres exports »),
     // never any change of the mode shown: a start's choice landing before its new project opens raced `follow` and
     // was written into the project still open.
+    val modeChosen = remember(rhythmVm) { mutableStateOf<Boolean?>(null) }
     val keepModeHere: (Boolean) -> Unit = { v ->
+        modeChosen.value = v
         if (!startingNew && !CurrentProject.isNone(rhythmVm.projectId)) com.pocketstudio.app.settings.ProjectModes.set(context, rhythmVm.projectId, v)
+    }
+    // C18T-56: « Autres fichiers » goes round by the full mode and Retour comes back: no mode chosen, the course keeps its level.
+    val passByMode: (Boolean) -> Unit = { v ->
+        keepModeHere(v)
+        modeChosen.value = null
     }
     // Rapport v34, MODE-1215 D2: the window belongs to the studio. Leaving it (home, « Mes projets », a new song) closes
     // it for good: it never shows over another screen, and it does not come back with the studio.
@@ -2558,7 +2574,7 @@ fun AppRoot() {
             toMixer = if (simple) null else ({ leaveShare(AppTab.Mixeur); tab = AppTab.Mixeur; mixerFocus = com.pocketstudio.app.mixer.Where.Master }),
             otherExports = {
                 leaveShare(AppTab.Mixeur)
-                if (simple) { SettingsStore.update(context) { it.copy(simpleMode = false) }; keepModeHere(false) }
+                if (simple) { SettingsStore.update(context) { it.copy(simpleMode = false) }; passByMode(false) }
                 // Tour 6, seat A c (gesture 13): Pro's files keep the format chosen here (M4A), never WAV by themselves.
                 carryShareFormat()
                 go(AppTab.Mixeur)
@@ -2721,6 +2737,7 @@ fun AppRoot() {
     // v37.6, D1: closed with these screens. The project's ViewModel outlives them (a turn of the phone, a text size or a
     // language changed rebuild them): the course left behind went on ticking steps and opened itself again after « Quitter ».
     DisposableEffect(tuto) { onDispose { tuto.close(); rhythmVm.tutoDemo(null) } }
+    TutoFollowsMode(tuto, modeChosen)
     LaunchedEffect(tutoResumeHere) { if (tutoResumeHere) { tuto.resume(); tutoResumeHere = false } }
     // Socle 2 (owner: every tutorial on its style's box of sounds): the style's pack, once on the phone, on the pads.
     val tutoKitUi by tuto.ui.collectAsStateWithLifecycle()
@@ -2861,15 +2878,7 @@ fun AppRoot() {
     var tutoChapters by rememberSaveable { mutableStateOf(false) }
     // The dotted cells of a drum step (Rythme), the dotted notes of a melodic one (its notes), shown the whole step.
     val tutoProject = rhythmVm.project.collectAsStateWithLifecycle().value
-    val tutoSteps = tutoProject.drums.steps
-    LaunchedEffect(tutoUi?.current?.id, tutoSteps, tutoUi == null, tutoUi?.need, tutoUi?.progress?.done, tutoUi?.progress?.level) { tuto.showHint(tutoSteps) }
-    LaunchedEffect(tutoUi?.current?.id, tutoProject, tutoUi == null, tutoUi?.need) {
-        com.pocketstudio.app.tuto.TutoHints.notes = tuto.ghostNotes(tutoProject)
-        com.pocketstudio.app.tuto.TutoHints.strays = tuto.strays(tutoProject)
-        com.pocketstudio.app.tuto.TutoHints.acid = tuto.acidHints(tutoProject)
-        com.pocketstudio.app.tuto.TutoHints.erase = tuto.toErase(tutoProject)
-        com.pocketstudio.app.tuto.TutoHints.sendNote = tuto.sendNote(tutoProject)
-    }
+    LaunchedEffect(tutoUi?.current?.id, tutoProject, tutoUi == null, tutoUi?.need, tutoUi?.progress?.done, tutoUi?.progress?.level) { tuto.drawHints(tutoProject) }
     // Testers (lot « tuto 4 »): the tutorial's panel has the bottom of the screen (no floating keyboard over its
     // rings), a step ticked closes a hit's menu (its first touch on « Étape suivante » was lost closing it).
     LaunchedEffect(tutoUi == null) { com.pocketstudio.app.tuto.TutoHints.active = tutoUi != null }
@@ -2877,7 +2886,7 @@ fun AppRoot() {
         val u = tuto.ui.value
         // Only a step « Je le fais » does (its control on a screen): a step to hear or to read stays as it was.
         if (tutoTabTouched > 0 && u != null && u.open && !u.atEnd && !u.finished && u.demo == null && !u.bravo && u.need == null &&
-            u.current.spot.isNotEmpty() && u.current.id !in u.progress.done) tuto.toggleOpen()
+            u.current.spot.isNotEmpty() && u.current.id !in u.progress.done) tuto.foldForScreen()
     }
     // n° 19: a tuto or a control pointed at by the Guide: every card open, the target never folded away.
     androidx.compose.runtime.SideEffect { com.pocketstudio.ui.FoldOverride.openAll = tutoUi != null || guideSpot != null }
@@ -3135,7 +3144,7 @@ fun AppRoot() {
     val homeBackOn = studioBackOn && (settings.guideSeen || trail.last != null)
     // T17: the last screen left through a button or a link, as it was (the music and a take go on); none left: home.
     val showPlace: (Place) -> Unit = { p ->
-        if (p.simple && !SettingsStore.state.value.simpleMode) { SettingsStore.update(context) { it.copy(simpleMode = true) }; keepModeHere(true) }
+        if (p.simple && !SettingsStore.state.value.simpleMode) { SettingsStore.update(context) { it.copy(simpleMode = true) }; passByMode(true) }
         if (p.projects) showProjects = true else {
             toolPage = p.tool
             audioPage = p.audioPage
@@ -4546,7 +4555,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                         forgetTake = rhythmVm::forgetTake,
                                         realign = rhythmVm::realignTake,
                                         punch = { id, from, to ->
-                                            if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                                            if (rhythmVm.refusedPassage(id)) { /* said on screen */ } else if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
                                                 rhythmVm.recordPunch(id, from, to)
                                             } else {
                                                 audioPunch = "$id,$from,$to"
@@ -4886,7 +4895,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                 toStructure = { trail.leave(here(), AppTab.Morceau); go(AppTab.Morceau) },
                                 // Audit final (01 M6, 05, 08): no « Voir dans Mix » (it left the Mode simple without a word).
                                 toMixer = null,
-                                otherExports = { trail.leave(here(), AppTab.Mixeur); SettingsStore.update(context) { it.copy(simpleMode = false) }; keepModeHere(false); carryShareFormat(); go(AppTab.Mixeur); mixerFocus = com.pocketstudio.app.mixer.Where.Export },
+                                otherExports = { trail.leave(here(), AppTab.Mixeur); SettingsStore.update(context) { it.copy(simpleMode = false) }; passByMode(false); carryShareFormat(); go(AppTab.Mixeur); mixerFocus = com.pocketstudio.app.mixer.Where.Export },
                                 video = { showVideo = true },
                                 page = true,
                                 sendProject = zipSender::sendOpen,
@@ -5837,6 +5846,7 @@ internal fun realInstrumentsUi(
             published, packs.installed, packs.downloading, loading,
             currentPack = t.multi.pack.takeIf { t.engine == com.pocketstudio.model.InstrumentTrack.ENGINE_MULTI },
             previewing = (playing as? com.pocketstudio.app.library.SoundRef.Instrument)?.packId,
+            list = packs.index,
         ),
         pick = { e ->
             libraryVm.stopPreview()
@@ -5849,6 +5859,9 @@ internal fun realInstrumentsUi(
         cancel = { libraryVm.cancelDownload(it.pack) },
         use808 = { libraryVm.stopPreview(); vm.use808(track); close() },
         is808 = t.engine == com.pocketstudio.model.InstrumentTrack.ENGINE_808,
+        // C18T-56, V1-055: a ▶ or a download that fails is said here.
+        message = packs.message,
+        retry = { libraryVm.refreshPacks() },
     )
 }
 
@@ -5956,6 +5969,16 @@ internal fun ghostNotes(p: Project, shown: Int): List<com.pocketstudio.model.Not
     return (0 until (steps * com.pocketstudio.model.NoteClip.TICKS_PER_STEP + length - 1) / length).flatMap { k ->
         bass.notes.notes.map { it.copy(start = it.start + k * length) }
     }.filter { it.start < steps * com.pocketstudio.model.NoteClip.TICKS_PER_STEP }
+}
+
+/** C18T-56, V1-116: Simple or Pro just chosen ([chosen]): the course shown goes to the level that goes with it. */
+@Composable
+private fun TutoFollowsMode(tuto: com.pocketstudio.app.tuto.TutoController, chosen: androidx.compose.runtime.MutableState<Boolean?>) {
+    val simple = chosen.value ?: return
+    LaunchedEffect(tuto, simple) {
+        tuto.setLevel(if (simple) com.pocketstudio.model.tuto.TutoLevel.Facile else com.pocketstudio.model.tuto.TutoLevel.Pro)
+        chosen.value = null
+    }
 }
 
 /** What a tutorial's step shows or moves on the drum grid (out of [AppRoot], whose compiled method is at its size limit). */

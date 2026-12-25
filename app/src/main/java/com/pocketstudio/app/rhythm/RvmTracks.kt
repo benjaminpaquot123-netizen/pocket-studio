@@ -2,8 +2,9 @@ package com.pocketstudio.app.rhythm
 
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.model.AcidPattern
-import com.pocketstudio.model.addTrack
-import com.pocketstudio.model.duplicateTrack
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.addTrackOrFirst
+import com.pocketstudio.model.duplicateTrackInSong
 import com.pocketstudio.model.firstTrackDeleted
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.intoFirstTrack
@@ -18,11 +19,11 @@ import kotlinx.coroutines.flow.map
 /** A new instrument track (with its own mixer channel), selected at once. */
 internal fun RhythmViewModel.addTrackBody() {
     val p = project.value
-    val next = p.addTrack() ?: run {
+    val next = p.addTrackOrFirst() ?: run {
         _notice.value = tr("Huit pistes d'instruments au maximum : supprime-en une pour en ajouter une autre.")
         return
     }
-    val added = next.tracks.first { t -> p.tracks.none { it.id == t.id } }.id
+    val added = next.newTrackSince(p)
     // The first track deleted from « Mes pistes »: the new track takes its place (one undo step).
     val reuse = p.firstTrackDeleted
     val id = if (reuse) 0 else added
@@ -36,7 +37,7 @@ internal fun RhythmViewModel.addTrackBody() {
 
 internal fun RhythmViewModel.duplicateTrackBody(id: Int) {
     val p = project.value
-    val next = p.duplicateTrack(id) ?: run {
+    val next = p.duplicateTrackInSong(id) ?: run {
         _notice.value = tr("Huit pistes d'instruments au maximum : supprime-en une pour en dupliquer une autre.")
         return
     }
@@ -44,14 +45,19 @@ internal fun RhythmViewModel.duplicateTrackBody(id: Int) {
     session.edit { next }
     pushTracks()
     pushMixer()
-    selectTrack(next.tracks.first { t -> p.tracks.none { it.id == t.id } }.id)
+    pushAutomation()  // C18-rythme-97: the copy's curves are heard at once
+    selectTrack(next.newTrackSince(p))
 }
+
+/** The track this project has and [before] had not: the first one (0) when it took the place of the deleted one (C18-rythme-137). */
+private fun Project.newTrackSince(before: Project): Int = tracks.firstOrNull { t -> before.tracks.none { it.id == t.id } }?.id ?: 0
 
 /** Deletes an added track (Annuler brings it back); the first track stays. */
 internal fun RhythmViewModel.removeTrackBody(id: Int) {
     if (id == 0) return
     val name = project.value.track(id).name
-    if (track == id) selectTrack(0)
+    // C18-rythme-72: the next track listed, never a first one that was deleted.
+    if (track == id) selectTrack(if (project.value.firstTrackDeleted) project.value.tracks.firstOrNull { it.id != id }?.id ?: 0 else 0)
     forgetPlayedOn(id)
     session.edit { it.removeTrack(id) }
     trackLives.removed(TrackLives.instrument(id))
@@ -105,7 +111,8 @@ internal fun RhythmViewModel.removeAcidLineBody() {
 }
 
 internal fun RhythmViewModel.renameTrackBody(id: Int, name: String) {
-    if (name.isBlank()) return
+    // C18-rythme-294: « Renommer » closed on the name as shown (« My melody ») changes nothing: the saved one stays.
+    if (name.isBlank() || name.trim() == com.pocketstudio.model.DefaultNames.shown(project.value.track(id).name)) return
     editTrack(id = id) { it.copy(name = name.trim()) }
 }
 

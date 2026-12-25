@@ -1,0 +1,61 @@
+Écran 111 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 130  Tempo » @ 83,114
+icône (flèches en boucle) « Fin en boucle 1/1 » ▾ @ 254,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 425,114
+bouton « ? » @ 543,114
+icône ▶ [coupé] @ 78,151
+texte « C · Groove 1 mes. » [coupé] @ 192,151
+icône − [désactivé, coupé] @ 306,145
+icône + [coupé] @ 438,145
+icône ⋮ [coupé] @ 510,145
+icône ▶ @ 78,213
+texte « A · Drop 1 mes. » @ 192,213
+icône − [désactivé] @ 306,213
+icône + @ 438,213
+icône ⋮ @ 510,213
+texte « × 1 » @ 372,213
+icône ▶ @ 78,309
+texte « D · Break 1 mes. » @ 192,309
+icône − [désactivé] @ 306,309
+icône + @ 438,309
+icône ⋮ @ 510,309
+texte « × 1 » @ 372,309
+icône ▶ @ 78,405
+texte « A · Drop 1 mes. » @ 192,405
+icône − [désactivé] @ 306,405
+icône + @ 438,405
+icône ⋮ @ 510,405
+texte « × 1 » @ 372,405
+icône ▶ @ 78,501
+texte « E · Fin 1 mes. » @ 192,501
+icône − [désactivé] @ 306,501
+icône + @ 438,501
+icône ⋮ @ 510,501
+texte « × 1 » @ 372,501
+icône (liste) « Chapitres » @ 444,591
+texte « Range tes parties Chapitre 7/9 · Étape 2/2 · 1/2 · Facile » @ 207,591
+icône ⌄ @ 531,591
+texte « À toi : touche « Donner les durées conseillées ». » @ 294,690
+texte « ▸ Pourquoi ? » @ 294,750
+bouton ⊕ «   Donner les durées conseillées » @ 294,813
+bouton (œil) «  Montre-moi » @ 294,897
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 130 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -62,3 +62,4 @@ Un test de ce registre qui retombe se relance ; il ne devient jamais un « vrai 
 - 2026-12-22, CI 1231, 1232 et 1233 : `HumanLucasBugsTest#aPackIsNamedOnceWhenItsSoundsCannotBeRead` : rouge à tous ses passages, ce n'est plus un instable ; remède REP-TESTS (paquet 44), à constater vert dans la CI de ce paquet, pas seulement en local.
 - 2026-12-23, t17_59 : cause dans le banc (écouteur réveillé hors du fil principal, AppHarness), guéri par REP-T17-LISTE (40 sur 40), pas encore entré.
 - 2026-12-23, `RemixSongEverywhereTest` : rouge une fois sous charge (Toast), vert seul.
+- 2026-12-24, paquet 50, `C18t07CreationsTest#controlTheCrossOfTheAssistantOverMyProjectsGivesThemBack` : « home: not in time » (ligne 264), rouge une fois sur 3de25fe7f5 pendant un « git fetch --unshallow » sur la même machine (cause probable, pas prouvée), puis vert trois fois sur la même tête (seul, classe entière, morceau « filtres » entier au calme).

@@ -81,6 +81,9 @@ interface StemBoardHost {
     /** Remix audit 1215, X7: [putOnLivePad] whose pad keeps the workshop piece's [color] (0: none). */
     suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double, color: Int) = putOnLivePad(pcm, name, pad, bpm)
 
+    /** C18-remix-61: [putOnLivePad] over the sound of a pad brought up to date: the pad keeps « une fois » or « en boucle » too. */
+    suspend fun updateLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double, color: Int) = putOnLivePad(pcm, name, pad, bpm, color)
+
     /**
      * [pcm] kept in « Ma bibliothèque » named [name], filed under [kind], at [bpm] with song
      * [setId]'s key; A9 (audit remix 1215): cut from frames [start] to [end] of that song, which the
@@ -412,7 +415,7 @@ class StemBoardRouter(
                     1 -> {
                         val pad = others.single()
                         val holds = DefaultNames.shownSample(p.live.at(pad)?.name.orEmpty())
-                        if (pad < LivePads.MAX) tr("Le pad live %1\$d tient maintenant « %2\$s » : il n'est pas remplacé.", pad + 1, holds)
+                        if (pad < LivePads.MAX) tr("Le pad live %1\$d : il tient maintenant « %2\$s », il n'est pas remplacé.", pad + 1, holds)
                         else tr("Le pad %1\$s tient maintenant « %2\$s » : il n'est pas remplacé.", padSaid(pad), holds)
                     }
                     else -> tr("Les pads live %s tiennent maintenant d'autres sons : ils ne sont pas remplacés.", others.joinToString(", ", transform = ::padSaid))
@@ -517,12 +520,12 @@ class StemBoardRouter(
      */
     private suspend fun updateLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double, color: Int): Boolean {
         if (pad < LivePads.MAX) {
-            host.putOnLivePad(pcm, name, pad, bpm, color)
+            host.updateLivePad(pcm, name, pad, bpm, color)
             return true
         }
         val before = host.project().live.at(pad)
         try {
-            host.putOnLivePad(pcm, name, pad, bpm, color)
+            host.updateLivePad(pcm, name, pad, bpm, color)
         } catch (_: NoSuchElementException) {
             return false
         }
@@ -1143,6 +1146,9 @@ object StemRouting {
      * no song made, or past its end.
      */
     fun trackSaid(p: Project, name: String, step: Int): String {
+        // C18-remix-119: with no song made, the bar the clip really starts on.
+        val last = com.pocketstudio.model.AudioClip.lastBarStart(p.stepsPerBar)
+        if (p.song.isEmpty() && step > last) return trackSaid(p, name, last)
         val bar = step / p.stepsPerBar.coerceAtLeast(1) + 1
         val part = com.pocketstudio.model.RemixVoice.partAt(p, step)
         if (part < 0) return tr("« %1\$s » est sur une nouvelle piste audio, à la mesure %2\$d.", name, bar)

@@ -584,6 +584,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     internal val trackLives = TrackLives()
     /** Takes on their track, but not yet in a project saved on disk (a full phone): their waiting note goes at the next save (C18-rythme-223). */
     internal val unsavedTakes = LinkedHashSet<String>()
+    /** How much louder « Normaliser » made each voice file than what the microphone gave (C18-rythme-378). */
+    internal val takeLevels = HashMap<String, Float>()
+    /** The last failure an audio job said, with its busy line: tried again, it goes (C18-rythme-310). */
+    internal var audioFailure: Pair<String, SampleTask.Failed>? = null
     /** What the last Live take lost, as said on screen: what is known later adds to it (C18-rythme-284). */
     internal var takeLossNotice: String? = null
     /** The estimated drive (dB), for tests and the bug report's journal. */
@@ -1021,7 +1025,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         fun movedIn(p: Project): Int = if (punch != null || songPart !in p.song.indices || p.song.size != songSize) 0 else p.songStepOf(songPart) - anchor.from
     }
 
-    fun recordPunch(id: Int, fromBar: Int, toBar: Int) { recordPunchBody(id, fromBar, toBar) }
+    fun recordPunch(id: Int, fromBar: Int, toBar: Int) { if (!refusedPassage(id)) recordPunchBody(id, fromBar, toBar) }
     internal var takePlan: TakePlan? = null
     /** The take plays the whole song: the song ends instead of starting over (the take stops there). */
     internal var recordingSong = false
@@ -1050,7 +1054,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun realignTake(id: Int) { realignTakeBody(id) }
 
-    fun normalizeAudio(id: Int) = normalizeAudioBody(id)
+    fun normalizeAudio(id: Int) = normalizeTakeBody(id)
     fun reverseAudio(id: Int) = reverseAudioBody(id)
     fun trimAudio(id: Int, from: Float, to: Float) { trimAudioBody(id, from, to) }
 
@@ -1253,6 +1257,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** True while [pushPart] sends a part on purpose (to the playing or the waiting slot). */
     internal var pushingPart = false
 
+    /** The project [pushMixer] is sending (a listen or a render of another one than the screen's); null outside it. */
+    internal var pushedProject: Project? = null
+
     internal val editsWait: Boolean get() {
         val heard = heardScene ?: return false
         return !pushingPart && !NativeEngine.isCapturing && _transport.value.playing && heard != project.value.scene
@@ -1289,6 +1296,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     internal val _done = MutableStateFlow<String?>(null)
     /** « Fait : … » after an intention (the part sheet, a kit): said with « Annuler » beside it; null: nothing. */
     val done: StateFlow<String?> = _done.asStateFlow()
+    /** The « Fait : … » said for a choice that changed nothing (C18-rythme-3): its « Annuler » takes nothing back. */
+    internal var doneNothing: String? = null
 
     fun dismissDone() { dismissDoneBody() }
 
@@ -1904,6 +1913,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     data class RemixCut(val lane: Int, val message: String)
     internal val _remixCut = MutableStateFlow<RemixCut?>(null)
     val remixCut: StateFlow<RemixCut?> = _remixCut.asStateFlow()
+    init { watchCutCard() }
 
     fun stemToPad(stem: Int, bars: Int) { stemToPadBody(stem, bars) }
 
@@ -3386,7 +3396,8 @@ internal fun journalPan(pan: Float): String = when {
 
 /** A melody track's name, as saved (French) or translated: « Lead », « Mélodie », « Lead 2 »… */
 internal fun isMelodyName(name: String): Boolean {
-    val french = com.pocketstudio.model.i18n.I18n.frenchOf(name.trim())
+    // C18-rythme-305: the app's own names first, as the tracks save them, with or without their number.
+    val french = com.pocketstudio.model.DefaultNames.french(name.trim().replace(Regex(""" \d+$"""), "")) ?: com.pocketstudio.model.i18n.I18n.frenchOf(name.trim())
     val words = listOf("Lead", "Mélodie", com.pocketstudio.model.TrackKind.Melody.trackName)
     // DIALOG-131 (hi): a translated name can stand for two French words (« मेलोडी »), so the shown word counts too.
     val shown = name.trim()

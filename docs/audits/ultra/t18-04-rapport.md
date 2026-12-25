@@ -1,0 +1,70 @@
+# T18-04 : Annuler, prises et pistes audio (rapport)
+
+Base : 36199937ce83ba0c0be4282c6d70b58988c8b568. Branche : `eq/t18-04`. Code testé : a4ee67ce44b1e023fd6148924c1ddf4553e48839 (dernier commit de code du lot). Tout est « tenté » (pas encore constaté par un testeur neuf).
+
+tests: *T1804UndoSaysAllTest *T1804TakeUndoAfterDropTest *T1804MelodyEightTracksTest *T1804RetakeElsewhereTest *T1804VersionDroppedTest *T1804RecordInSightTest *T1804MidiSaidTest *T1804PageNamedTest *T1804FullLoopSaidTest *C18t91bFullClipTest *C18t91bLimitsTest
+fichiers: app/src/main/java/com/pocketstudio/app/audiotracks/AudioTracksScreen.kt app/src/main/java/com/pocketstudio/app/record/SongVersionsSheet.kt app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmImportMidi.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmLoadKit.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmMelodyTrack.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmNoteTakes.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmPerformance.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmPlaceTake.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmStemSplit.kt app/src/test/java/com/pocketstudio/app/audiotracks/T1804RecordInSightTest.kt app/src/test/java/com/pocketstudio/app/record/T1804VersionDroppedTest.kt app/src/test/java/com/pocketstudio/app/remix/T1804PageNamedTest.kt app/src/test/java/com/pocketstudio/app/remix/T1804RetakeElsewhereTest.kt app/src/test/java/com/pocketstudio/app/rhythm/C18t91bFullClipTest.kt app/src/test/java/com/pocketstudio/app/rhythm/C18t91bLimitsTest.kt app/src/test/java/com/pocketstudio/app/rhythm/T1804FullLoopSaidTest.kt app/src/test/java/com/pocketstudio/app/rhythm/T1804MelodyEightTracksTest.kt app/src/test/java/com/pocketstudio/app/rhythm/T1804MidiSaidTest.kt app/src/test/java/com/pocketstudio/app/rhythm/T1804TakeUndoAfterDropTest.kt app/src/test/java/com/pocketstudio/app/rhythm/T1804UndoSaysAllTest.kt project-model/src/main/resources/i18n/ar/remixroute.json project-model/src/main/resources/i18n/ar/remixvoix.json project-model/src/main/resources/i18n/ar/rep_planche.json project-model/src/main/resources/i18n/ar/rep_t17_prises.json project-model/src/main/resources/i18n/ar/t18_04.json project-model/src/main/resources/i18n/de/remixroute.json project-model/src/main/resources/i18n/de/remixvoix.json project-model/src/main/resources/i18n/de/rep_planche.json project-model/src/main/resources/i18n/de/rep_t17_prises.json project-model/src/main/resources/i18n/de/t18_04.json project-model/src/main/resources/i18n/en/remixroute.json project-model/src/main/resources/i18n/en/remixvoix.json project-model/src/main/resources/i18n/en/rep_planche.json project-model/src/main/resources/i18n/en/rep_t17_prises.json project-model/src/main/resources/i18n/en/t18_04.json project-model/src/main/resources/i18n/es/remixroute.json project-model/src/main/resources/i18n/es/remixvoix.json project-model/src/main/resources/i18n/es/rep_planche.json project-model/src/main/resources/i18n/es/rep_t17_prises.json project-model/src/main/resources/i18n/es/t18_04.json project-model/src/main/resources/i18n/hi/remixroute.json project-model/src/main/resources/i18n/hi/remixvoix.json project-model/src/main/resources/i18n/hi/rep_planche.json project-model/src/main/resources/i18n/hi/rep_t17_prises.json project-model/src/main/resources/i18n/hi/t18_04.json project-model/src/main/resources/i18n/id/remixroute.json project-model/src/main/resources/i18n/id/remixvoix.json project-model/src/main/resources/i18n/id/rep_planche.json project-model/src/main/resources/i18n/id/rep_t17_prises.json project-model/src/main/resources/i18n/id/t18_04.json project-model/src/main/resources/i18n/it/remixroute.json project-model/src/main/resources/i18n/it/remixvoix.json project-model/src/main/resources/i18n/it/rep_planche.json project-model/src/main/resources/i18n/it/rep_t17_prises.json project-model/src/main/resources/i18n/it/t18_04.json project-model/src/main/resources/i18n/ja/remixroute.json project-model/src/main/resources/i18n/ja/remixvoix.json project-model/src/main/resources/i18n/ja/rep_planche.json project-model/src/main/resources/i18n/ja/rep_t17_prises.json project-model/src/main/resources/i18n/ja/t18_04.json project-model/src/main/resources/i18n/ko/remixroute.json project-model/src/main/resources/i18n/ko/remixvoix.json project-model/src/main/resources/i18n/ko/rep_planche.json project-model/src/main/resources/i18n/ko/rep_t17_prises.json project-model/src/main/resources/i18n/ko/t18_04.json project-model/src/main/resources/i18n/nl/remixroute.json project-model/src/main/resources/i18n/nl/remixvoix.json project-model/src/main/resources/i18n/nl/rep_planche.json project-model/src/main/resources/i18n/nl/rep_t17_prises.json project-model/src/main/resources/i18n/nl/t18_04.json project-model/src/main/resources/i18n/pl/remixroute.json project-model/src/main/resources/i18n/pl/remixvoix.json project-model/src/main/resources/i18n/pl/rep_planche.json project-model/src/main/resources/i18n/pl/rep_t17_prises.json project-model/src/main/resources/i18n/pl/t18_04.json project-model/src/main/resources/i18n/pt-BR/remixroute.json project-model/src/main/resources/i18n/pt-BR/remixvoix.json project-model/src/main/resources/i18n/pt-BR/rep_planche.json project-model/src/main/resources/i18n/pt-BR/rep_t17_prises.json project-model/src/main/resources/i18n/pt-BR/t18_04.json project-model/src/main/resources/i18n/tr/remixroute.json project-model/src/main/resources/i18n/tr/remixvoix.json project-model/src/main/resources/i18n/tr/rep_planche.json project-model/src/main/resources/i18n/tr/rep_t17_prises.json project-model/src/main/resources/i18n/tr/t18_04.json project-model/src/main/resources/i18n/zh-CN/remixroute.json project-model/src/main/resources/i18n/zh-CN/remixvoix.json project-model/src/main/resources/i18n/zh-CN/rep_planche.json project-model/src/main/resources/i18n/zh-CN/rep_t17_prises.json project-model/src/main/resources/i18n/zh-CN/t18_04.json
+
+## Défauts
+
+corrige: V2-021 | gravité: moyen
+corrige: V2-082 | gravité: moyen
+corrige: V2-056 | gravité: moyen
+corrige: V2-067 | gravité: moyen
+corrige: V2-066 | gravité: moyen
+corrige: V2-063 | gravité: moyen
+corrige: V2-071 | gravité: moyen
+corrige: V2-050 | gravité: moyen
+corrige: V2-123 | gravité: moyen
+corrige: C18-rythme-239 | gravité: moyen
+corrige: C18-rythme-467 | gravité: moyen
+corrige: C18-rythme-S06 | gravité: moyen
+
+La gravité « moyen » est la mienne quand la fiche n'en donnait pas : à reprendre du tri. V2-056 couvre V1-191.
+
+- V2-021 : « Je touche Annuler : le message nomme tout ce qui est défait, tempo et structure compris. »
+- V2-082 : « Je supprime une autre version après ma prise : « Annuler » de la prise est encore là et l'annule. » Il rend aussi les versions supprimées ensuite, et le dit.
+- V2-056 : « À huit pistes, ma piste « Mélodie » vide choisie, je touche ● : la prise s'écrit dedans, sans refus. » Une piste qui a des notes, même dans une autre partie, n'est jamais touchée.
+- V2-067 : « Je fais « Nouvelle prise » à un autre passage : la première joue encore, ou un message dit où la retrouver. » Choix : le message.
+- V2-066 : « Je touche ✕ d'une version : un message dit qu'elle est supprimée et propose de l'annuler sur place. »
+- V2-063 : « Pendant une prise au micro, « Arrêter et garder » est visible en entier sans défiler, même en grands caractères. »
+- V2-071 : « J'ouvre une piste audio vide : « Enregistrer » est visible en entier sans défiler, même en grande police. »
+- V2-050 : « En arabe, la poignée gauche est sous la gauche de l'onde ; « Garder la sélection » garde la zone colorée. »
+- V2-123 : « J'importe un fichier MIDI : un message dit combien de notes sont entrées et sur quelle piste. »
+- C18-rythme-239 et C18-rythme-467 : le message du kit et celui de « couper la voix » nomment la page qui existe dans le mode en cours (Rythme ou Batterie) et les pads à vider.
+- C18-rythme-S06 : « Je joue une note dans une boucle pleine : aucune autre ne disparaît, ou l'appli me le dit. » Dit après la prise.
+- Clés orphelines de `rep_planche.json` et `remixroute.json` : retirées dans les 14 langues, avec les trois phrases que mes corrections remplacent (`rep_t17_prises.json`, `remixvoix.json`).
+
+## Chemins
+
+chemin: Partout, ↶ après un tempo et une structure changés d'un même pas | test: T1804UndoSaysAllTest#theTempoAndTheStructureAreBothNamed
+chemin: Live, prise, puis ✕ d'une autre version, puis « Annuler » de la prise | test: T1804TakeUndoAfterDropTest#annulerStillTakesTheTakeBackOnceAnotherVersionIsDropped
+chemin: Clavier, huit pistes, « Mélodie » vide choisie, ● | test: T1804MelodyEightTracksTest#theTakeGoesOnMyEmptyMelody
+chemin: Pistes audio, « Nouvelle prise » dans une autre partie | test: T1804RetakeElsewhereTest#aRetakeInAnotherPartSaysWhereTheFirstOneIs
+chemin: Versions du morceau, ✕ puis « Annuler » | test: T1804VersionDroppedTest#aVersionDroppedIsSaidAndComesBackOnTheSpot
+chemin: Pistes audio, prise en cours, grands caractères | test: T1804RecordInSightTest#stopAndKeepIsWholeInBigLetters
+chemin: Pistes audio, piste vide, grands caractères | test: T1804RecordInSightTest#recordIsWholeOnAnEmptyTrackInBigLetters
+chemin: Pistes audio en arabe, rogner la prise | test: T1804RecordInSightTest#theLeftHandleTrimsTheLeftOfTheWaveInArabic
+chemin: Projet, importer un fichier MIDI | test: T1804MidiSaidTest#theNotesAndTheirTrackAreSaid
+chemin: Mode complet, charger un kit, pads pris | test: T1804PageNamedTest#aKitNamesBatterieInTheFullMode
+chemin: Remix, couper la voix, pads pris | test: T1804PageNamedTest#cuttingTheVoiceNamesThePadsToEmpty
+chemin: Clavier, prise dans une boucle pleine | test: T1804FullLoopSaidTest#aTakeThatWroteNothingSaysTheLoopIsFull
+
+## Anciens tests changés
+
+- `C18t91bFullClipTest#aNotePlayedInAFullLoopDropsNoOther` attendait le silence ; il attend la phrase de la boucle pleine. Remplacé par : « Je joue une note dans une boucle pleine : aucune autre ne disparaît, ou l'appli me le dit. »
+- `C18t91bLimitsTest#control_aShortMidiFileArrivesWholeWithoutAWord` attendait le silence ; devenu `control_aShortMidiFileArrivesWholeAndIsCounted`. Remplacé par : « J'importe un fichier MIDI : un message dit combien de notes sont entrées et sur quelle piste. »
+
+## Vérifications
+
+- Rouge d'abord : 39 tests `T1804*`, 20 rouges avant correction ; aucun point n'était déjà fait. Après : 39 verts.
+- 77 classes voisines (791 tests) : un rouge neuf, causé par ce lot, `C18t02PisteAudioTest#theTakeKeptIsInSight` (la prise gardée n'était plus amenée à l'écran). Corrigé ; les 11 classes qui montrent cet écran ont été rejouées (241 tests, verts), les 66 autres non.
+- `:project-model:test` entier : 2448 tests, un seul rouge, `I18nCatalogTest#noTranslationIsLeftUnused`. Après le retrait de la dernière clé, il ne nomme plus que les 3 clés héritées de `tuto_house.json` (hors liste).
+- Garde transverse : 48 classes, 757 tests, verts ; sa partie « langues » est rouge pour ce même test hérité. Jouée avant les deux derniers commits (une clé retirée, l'écran des pistes audio).
+- Captures regardées en entier : pistes audio en prise (taille normale), piste vide, aucune piste, version supprimée. La capture en grands caractères de la prise n'a pas été redessinée par ces classes : ce cas n'est tenu que par son test. Les images de `app/screenshots` sont à refaire par la CI pour les pistes audio (aucune commitée).
+
+## Trouvé en route, non réparé
+
+- `RvmRecordNotes.kt` (interdit au lot) : `takeDrops` garde quatre refus au plus ; quatre refus d'une autre sorte peuvent donc cacher la boucle pleine.
+- « Annulé : … » ne nomme pas l'automation (comme avant).
+- Fichier MIDI : deux coups de batterie tombés sur le même pas comptent pour une note.

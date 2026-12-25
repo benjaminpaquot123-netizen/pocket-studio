@@ -47,7 +47,7 @@ internal fun RhythmViewModel.keepSynthSoundBody(id: Int, name: String?) {
     keptSynthName(id)?.let { _notice.value = tr("Ce son est déjà dans tes favoris : « %s ».", it); return }
     val f = _favorites.value
     val named = keptNameFrom(name, f.synth.map { it.name }, "synth", id) ?: return
-    addFavorite(f.synth) { f.copy(synth = f.synth + NamedSound(named, SoundCategories.FAVORITES, project.value.track(id).synth.sanitized(), keptFxOf(id))) }
+    addFavorite(f.synth) { f.copy(synth = f.synth + NamedSound(named, SoundCategories.FAVORITES, project.value.track(id).synth.sanitized(), keptFxOf(id), dry = keptFxOf(id) == null)) }
     if (_favorites.value.synth.size > f.synth.size) _notice.value = keptSaid(named, keptFxOf(id) != null)
 }
 
@@ -57,7 +57,7 @@ internal fun RhythmViewModel.keepPlaitsSoundBody(id: Int, name: String?) {
     keptPlaitsName(id)?.let { _notice.value = tr("Ce son est déjà dans tes favoris : « %s ».", it); return }
     val f = _favorites.value
     val named = keptNameFrom(name, f.plaits.map { it.name }, "plaits", id) ?: return
-    addFavorite(f.plaits) { f.copy(plaits = f.plaits + NamedSound(named, SoundCategories.FAVORITES, project.value.track(id).plaits, keptFxOf(id))) }
+    addFavorite(f.plaits) { f.copy(plaits = f.plaits + NamedSound(named, SoundCategories.FAVORITES, project.value.track(id).plaits, keptFxOf(id), dry = keptFxOf(id) == null)) }
     if (_favorites.value.plaits.size > f.plaits.size) _notice.value = keptSaid(named, keptFxOf(id) != null)
 }
 
@@ -151,10 +151,10 @@ internal fun RhythmViewModel.applySynthFavoriteBody(i: Int, confirmed: Boolean) 
     if (refusedFrozen(track)) return
     // COQUILLE-6, DIALOG-83: the track's hand-tuned sound, not kept, is not lost without a word.
     if (!confirmed && tunedUnkept(track, plaits = false)) { _keptAsk.value = KeptAsk("synth", i, k.name); return }
-    if (keptFxRefused(track, k.fx)) return
+    if (keptFxRefused(track, fxOf(k))) return
     val key = "kept:" + System.nanoTime()
     applySynthPreset(k.sound, key, k.name, say = false, hear = true)
-    putKeptFx(track, k.fx, key)
+    putKeptFx(track, fxOf(k), key)
     saidDone(tr("Nouveau son : %s", k.name))
 }
 
@@ -163,7 +163,7 @@ internal fun RhythmViewModel.applyPlaitsFavoriteBody(i: Int, confirmed: Boolean)
     val k = _favorites.value.plaits.getOrNull(i) ?: return
     if (refusedFrozen(track)) return
     if (!confirmed && tunedUnkept(track, plaits = true)) { _keptAsk.value = KeptAsk("plaits", i, k.name); return }
-    if (keptFxRefused(track, k.fx)) return
+    if (keptFxRefused(track, fxOf(k))) return
     val key = "kept:" + System.nanoTime()
     playPlaits(k.sound, k.name, key)
     putKeptFx(track, k.fx, key)

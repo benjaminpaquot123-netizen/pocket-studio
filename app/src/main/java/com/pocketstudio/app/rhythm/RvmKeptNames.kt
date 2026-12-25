@@ -163,8 +163,8 @@ internal fun RhythmViewModel.resolveKeptNameClashBody(name: String) {
     val before = _favorites.value
     editFavorites {
         when (c.kind) {
-            "synth" -> it.copy(synth = it.synth.map { s -> if (s.name == clean) NamedSound(clean, SoundCategories.FAVORITES, project.value.track(c.track).synth.sanitized(), fx) else s })
-            "plaits" -> it.copy(plaits = it.plaits.map { s -> if (s.name == clean) NamedSound(clean, SoundCategories.FAVORITES, project.value.track(c.track).plaits, fx) else s })
+            "synth" -> it.copy(synth = it.synth.map { s -> if (s.name == clean) NamedSound(clean, SoundCategories.FAVORITES, project.value.track(c.track).synth.sanitized(), fx, dry = fx == null) else s })
+            "plaits" -> it.copy(plaits = it.plaits.map { s -> if (s.name == clean) NamedSound(clean, SoundCategories.FAVORITES, project.value.track(c.track).plaits, fx, dry = fx == null) else s })
             else -> it.copy(acid = it.acid.map { s -> if (s.name == clean) NamedSound(clean, SoundCategories.FAVORITES, project.value.acid.sound) else s })
         }
     }

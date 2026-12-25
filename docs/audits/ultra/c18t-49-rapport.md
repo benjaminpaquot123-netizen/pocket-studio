@@ -78,7 +78,7 @@ Relecture sur 943d317bac : 0 bloquant, 1 grave, 5 gênes. Tests rouges en e4c404
 - `:project-model:test` en entier : 2460 tests, 1 sauté, 2 rouges : celui ci-dessus et `dutchAndEnglishWording` (guillemets de `es` et `it`, corrigé en 0f4641dd41, vert depuis). Le modèle n'a pas changé depuis.
 - Sur fa54bd8791 : `C18t49*` et les tests de l'ouverture, de la séparation, du remix et de la planche : 491 tests, verts, sauf la clé ci-dessus.
 - Sur fa54bd8791, `scripts/bench/garde-transverse.sh` en entier : 48 classes, 757 tests, verts ; langues rouges (ci-dessus).
-- Sur e42213573e, `scripts/bench/selftest.sh` : 401 verts, 0 rouge, 168 sautés connus.
+- Sur daa2eee511 (même code que f660089fbc), `scripts/bench/selftest.sh` : 401 verts, 0 rouge, 168 sautés connus.
 - Sur f660089fbc (dernier code) : garde transverse en entier, 48 classes, 757 tests, verts, langues rouges de la même clé ; puis 120 classes liées aux pads du Live et à la planche, 1301 tests dont 411 sautés (surtout des sièges), 0 rouge.
 - Regardés en entier, à 130 % sur 360 dp, en français : la découpe après une pose dans le Live et sur la batterie, le Live ouvert par « Voir » (avant et après la correction), les pads de la batterie, la fiche d'un pad avant et après « Dans le Live », la page Remix, la ligne du temps. Le reste se lit en entier.
 

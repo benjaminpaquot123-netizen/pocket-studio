@@ -23,14 +23,18 @@ import kotlinx.coroutines.withContext
  * Caisse, Caisse 2, Charley): the step grid plays them at once. One undo step.
  */
 internal fun RhythmViewModel.drumsToKitBody() {
-    val source = stems ?: return
     if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return
+    // C18-rythme-239: the song still being read is waited for, as the voice and the notes do.
+    val source = songStems() ?: return whenSongRead { drumsToKitBody() }
     val p = project.value
     val rate = OfflineExport.SAMPLE_RATE
     val from = p.remix.startFrame(rate).coerceAtLeast(0L)
     val count = minOf(source.frames - from, 60L * rate)
     val song = p.remix.name.ifBlank { "Remix" }
-    if (count <= 0) return
+    if (count <= 0) {
+        _sampleTask.value = SampleTask.Failed(tr("Ce passage est après la fin du morceau."))
+        return
+    }
     val lane808 = com.pocketstudio.model.StudioDrums.LANE_808
     val keeps808 = p.padVoices[lane808]?.kind == PadVoice.BASS_808 && p.drums.lanes[lane808].sample == null
     _remixCut.value = null

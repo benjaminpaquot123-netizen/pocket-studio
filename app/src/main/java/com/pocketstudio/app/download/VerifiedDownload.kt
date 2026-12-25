@@ -117,7 +117,9 @@ object VerifiedDownload {
         if (file.length() != spec.sizeBytes) return false
         return try {
             sha256(file) == spec.sha256
-        } catch (_: FileNotFoundException) {
+        } catch (e: FileNotFoundException) {
+            // Also thrown for a file still there that will not open (no descriptor left): that one is not to be deleted.
+            if (file.exists()) throw e
             false
         }
     }

@@ -5727,6 +5727,7 @@ internal fun LiveStateHost(
                     else -> if (liveStarting) tr("Préparation des pads prêts à jouer…") else null
                 },
                 recording = (sampleTask as? SampleTask.Recording)?.seconds,
+                shown = vm.stemBoard.padShown,
             ),
         )
     }

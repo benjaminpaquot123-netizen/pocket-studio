@@ -479,7 +479,10 @@ class StemBoardRouter(
     private var toSee: Int? = null
 
     /** The live pad to open now, once. */
-    fun padToSee(): Int? = toSee.also { toSee = null }
+    fun padToSee(): Int? = toSee.also { toSee = null; if (it != null) padShown.value = it }
+
+    /** The same pad, for the pads' card to bring in sight and show chosen; the card empties it (V1-029, V1-120). */
+    val padShown = androidx.compose.runtime.mutableStateOf<Int?>(null)
 
     /** V1-120: what was said of the last piece put on a drum pad. */
     private var saidOfDrums: String? = null

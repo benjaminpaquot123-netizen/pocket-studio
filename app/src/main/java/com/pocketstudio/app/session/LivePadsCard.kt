@@ -49,6 +49,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.selected
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.Brush
@@ -82,6 +84,8 @@ class LivePadsUi(
     val recording: Float? = null,
     /** The project's bar, in beats (3/4: 3): the lengths are said in its bars, as in Pad Live. */
     val beatsPerBar: Int = 4,
+    /** V1-029, V1-120: the pad a piece was just put on, to show among the others; emptied once taken in charge. */
+    val shown: androidx.compose.runtime.MutableState<Int?>? = null,
 )
 
 class LivePadsActions(
@@ -129,6 +133,21 @@ private fun loopLengths(beats: Int, beatsPerBar: Int): List<Int> =
 @Composable
 fun LivePadsCard(ui: LivePadsUi, actions: LivePadsActions) {
     androidx.compose.runtime.LaunchedEffect(Unit) { actions.opened() }
+    // V1-029, V1-120: the pad of the piece just put. Its settings brought the Live here (they open the pads' page) and
+    // would send the panel to their end, the pad out of sight: they close, and the pad stays chosen until a touch.
+    var seen by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<Int?>(null) }
+    val inSight = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    androidx.compose.runtime.LaunchedEffect(ui.shown?.value) {
+        val pad = ui.shown?.value ?: return@LaunchedEffect
+        seen = pad
+        if (ui.editing != null) actions.edit(null)
+        ui.shown.value = null
+    }
+    androidx.compose.runtime.LaunchedEffect(seen, ui.editing) {
+        if (seen == null || ui.editing != null) return@LaunchedEffect
+        androidx.compose.runtime.withFrameNanos { }
+        inSight.bringIntoView()
+    }
     NeonCard(accent = Neon.Cyan, modifier = Modifier.testTag("live_pads")) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             SectionLabel(tr("Pads live"), Modifier.weight(1f), help = com.pocketstudio.app.help.ScreenHelp.LIVE_PADS_CARD)
@@ -160,7 +179,8 @@ fun LivePadsCard(ui: LivePadsUi, actions: LivePadsActions) {
         (0 until ui.pads.size step 4).forEach { start ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (i in start until start + 4) {
-                    LivePad(i, ui.pads.clips.getOrNull(i), ui.beatsPerBar, ui.states.getOrElse(i) { 0 }, ui.editing == i, Modifier.weight(1f)) {
+                    LivePad(i, ui.pads.clips.getOrNull(i), ui.beatsPerBar, ui.states.getOrElse(i) { 0 }, ui.editing == i || (ui.editing == null && seen == i), if (seen == i) Modifier.weight(1f).bringIntoViewRequester(inSight).semantics { selected = true } else Modifier.weight(1f)) {
+                        seen = null
                         when {
                             ui.editing != null -> actions.edit(i)
                             ui.pads.clips.getOrNull(i) == null -> actions.edit(i)
@@ -173,7 +193,7 @@ fun LivePadsCard(ui: LivePadsUi, actions: LivePadsActions) {
         ui.busy?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
         if (ui.editing == null) {
             Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { actions.edit(0) }, modifier = Modifier.weight(1f).fillMaxHeight().testTag("live_edit")) {
+                OutlinedButton(onClick = { seen = null; actions.edit(0) }, modifier = Modifier.weight(1f).fillMaxHeight().testTag("live_edit")) {
                     WholeWordsText(tr("Régler les pads"), textAlign = TextAlign.Center)
                 }
                 // On stage: the pads big, on the whole screen, with the effects a touch away.

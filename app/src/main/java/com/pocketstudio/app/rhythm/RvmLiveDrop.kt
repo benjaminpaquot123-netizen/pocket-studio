@@ -3,11 +3,18 @@ package com.pocketstudio.app.rhythm
 import androidx.lifecycle.viewModelScope
 import com.pocketstudio.model.AutoTarget
 import kotlinx.coroutines.launch
+import com.pocketstudio.model.i18n.tr
 
 // Riser, drop and the noise it cuts. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
 /** A noise riser ([down]: a downlifter) over the project's [com.pocketstudio.model.LiveFxSettings.riserBars], from the next bar line. */
 internal fun RhythmViewModel.liveRiserBody(down: Boolean) {
+    settleDropIfPassed()
+    // C18-live-118: it starts on the bar line the Drop waits for, which cuts it: said, never a silent button.
+    if (cutByDrop(gesturePosition(project.value.stepsPerBar))) {
+        _notice.value = tr("Le Drop arrive : ce bruit ne part pas. Retouche-le après.")
+        return
+    }
     val param = if (down) AutoTarget.LIVE_DOWNLIFTER else AutoTarget.LIVE_RISER
     livePerformance(param, 1f)
     livePerformance(param, 0f)

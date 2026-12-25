@@ -37,10 +37,8 @@ internal fun RhythmViewModel.resampleSongBody(bars: Int) {
         val job = finishOrRelease(Dispatchers.IO, OfflineExport::close) { OfflineExport() }!!
         val data = try {
             withContext(Dispatchers.Main) {
-                NativeEngine.captureInto(job) {
-                    syncEngine()
-                    NativeEngine.setMetronome(false)
-                }
+                // As the export of the same loop (C18-rythme-440): out of the song, its curves held where the part first plays.
+                describe(job, project.value, song = false, soloChannel = null)
                 resampling = job
             }
             kotlinx.coroutines.coroutineScope {

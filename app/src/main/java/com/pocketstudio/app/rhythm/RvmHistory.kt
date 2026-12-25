@@ -7,9 +7,12 @@ import com.pocketstudio.model.Project
 
 /**
  * « Lancer à » and the Live page's effect settings are not undo steps: Annuler / Rétablir of
- * something else keep them as they were ([before]: the project before the step).
+ * something else keep them as they were ([before]: the project before the step). The same for
+ * Pad Live's page shown and the challenges' stars, won for good (C18-live-07).
  */
 internal fun RhythmViewModel.keepLiveSettings(before: Project) {
+    val pads = before.padLive.stars.foldIndexed(project.value.padLive.copy(page = before.padLive.page)) { i, set, got -> set.withStars(i + 1, got) }
+    if (pads != project.value.padLive) session.editQuietly { it.copy(padLive = pads) }
     val p = project.value
     if (p.liveQuantum == before.liveQuantum && p.liveQuantumFine == before.liveQuantumFine && p.liveFx == before.liveFx) return
     session.editQuietly { it.copy(liveQuantum = before.liveQuantum, liveQuantumFine = before.liveQuantumFine, liveFx = before.liveFx) }

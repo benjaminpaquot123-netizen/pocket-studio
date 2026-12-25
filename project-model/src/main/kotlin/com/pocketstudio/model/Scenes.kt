@@ -152,6 +152,17 @@ data class SongPart(
     /** Some track plays another scene, or carries on (« mélange » on the timeline). */
     val mixed: Boolean get() = play.isNotEmpty() || from.isNotEmpty()
 
+    /** Track [copy] playing here as track [model] does: silent or not, its scene, its first bar (C18-rythme-97). */
+    internal fun withTrackCopied(model: Int, copy: Int): SongPart {
+        val from = inst(model)
+        val to = inst(copy)
+        return copy(
+            muted = if (from in muted) muted + to else muted - to,
+            play = play[from]?.let { play + (to to it) } ?: (play - to),
+            from = this.from[from]?.let { this.from + (to to it) } ?: (this.from - to),
+        )
+    }
+
     /** In range for a song of [scenes] scenes whose parts can mute [keys] (and the remix, when [remix] is loaded). */
     internal fun sanitized(keys: List<String>, scenes: Int, remix: Boolean = false): SongPart {
         val length = bars?.coerceIn(1, MAX_BARS)

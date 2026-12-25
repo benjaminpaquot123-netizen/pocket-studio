@@ -88,6 +88,10 @@ internal fun RhythmViewModel.dismissTranscriptionBody() {
 internal fun RhythmViewModel.transcribeJob(busy: String?, read: suspend () -> Pcm) {
     if (transcribing?.isActive == true && busy != null) return  // one at a time
     if (busy != null) _transcription.value = SampleTask.Busy(busy)
+    // C18-remix-100: the notes come on the track they were asked for on, whichever one is looked at then.
+    val id = track
+    val key = TrackLives.instrument(id)
+    val life = trackLives.of(key)
     transcribing = viewModelScope.launch {
         try {
             val heard = withContext(Dispatchers.Default) {
@@ -102,7 +106,11 @@ internal fun RhythmViewModel.transcribeJob(busy: String?, read: suspend () -> Pc
             }
             if (heard.isEmpty()) throw UserMessage(tr("Aucune note reconnue : essaie une mélodie plus nette, une note à la fois."))
             AppLog.add("Audio vers notes : ${heard.size} notes")
-            editNotes { Transcription.toClip(heard, project.value.tempoBpm, base = it) }
+            if (!stillThere(key, life)) throw UserMessage(tr("La piste a été supprimée entre-temps : rien n'a changé."))
+            // Frozen while its notes were listened to: said, nothing changes.
+            if (!refusedFrozen(id, tr("Piste gelée : « Dégeler » pour modifier ses notes."))) {
+                editTrackNotes(null, id) { Transcription.toClip(heard, project.value.tempoBpm, base = it) }
+            }
             _transcription.value = SampleTask.Idle
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e

@@ -46,7 +46,8 @@ internal fun RhythmViewModel.fillLiveStarterBody(make: suspend (Double) -> Map<I
             }
             // Its loops follow the tempo from then on (step 4e), its hits stay as they are.
             val files = made.values.map { it.file }.toSet()
-            session.editQuietly { q ->
+            // In every step of Annuler too: undoing an older change leaves the pads filled (C18-live-97).
+            session.editEverywhere { q ->
                 val live = com.pocketstudio.model.LiveStarter.applied(q.live, made)
                 q.copy(live = live.copy(clips = live.clips.map { c -> if (c != null && c.file in files && !c.oneShot) c.copy(bpm = madeAt) else c }))
             }

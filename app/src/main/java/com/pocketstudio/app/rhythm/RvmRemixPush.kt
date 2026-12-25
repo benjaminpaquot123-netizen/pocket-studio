@@ -25,6 +25,15 @@ internal fun RhythmViewModel.pushRemix(p: Project = project.value) {
         NativeEngine.setRemixCell(p.remixCellOf(p.scene))
         return
     }
+    if (NativeEngine.isCapturing && p.remix.setId != project.value.remix.setId) {
+        // C18-rythme-251: an example or a demo listened to: the open project's song stays loaded, as it was.
+        NativeEngine.setStems(null)
+        pushRemixStart(p, 1.0)
+        pushStemMix(p)
+        liveRemix.push(p)
+        NativeEngine.setRemixCell(p.remixCellOf(p.scene))
+        return
+    }
     val loaded = stems?.takeIf { stemsId == p.remix.setId }
     // Following the project's tempo: the stretched copy once it is ready, the previous copy meanwhile.
     val ratio = p.remix.stretchFor(p.tempoBpm)

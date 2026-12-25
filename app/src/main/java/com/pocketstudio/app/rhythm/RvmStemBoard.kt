@@ -122,7 +122,8 @@ internal fun RhythmViewModel.makeStemBoardHost(): com.pocketstudio.app.remix.Ste
             val song = p.song.isNotEmpty()
             val bars = AudioClip.barsFor(pcm.seconds, p.tempoBpm, p.beatsPerBar)
             val clip = AudioClip(
-                sample.file, sample.name, seconds = pcm.seconds, start = atStep, loopSteps = bars * p.stepsPerBar,
+                sample.file, sample.name, seconds = pcm.seconds,
+                start = if (song) atStep else atStep.coerceAtMost(AudioClip.lastBarStart(p.stepsPerBar)), loopSteps = bars * p.stepsPerBar,
                 song = song, once = !song, bpm = bpm, scene = if (song) null else p.scene, color = color,
             )
             next.withAudioTrack(added.copy(clip = clip))
@@ -142,19 +143,25 @@ internal fun RhythmViewModel.makeStemBoardHost(): com.pocketstudio.app.remix.Ste
 
     override suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double) = putOnLivePad(pcm, name, pad, bpm, 0)
 
-    override suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double, color: Int) {
+    override suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double, color: Int) = onLivePad(pcm, name, pad, bpm, color, update = false)
+
+    override suspend fun updateLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double, color: Int) = onLivePad(pcm, name, pad, bpm, color, update = true)
+
+    /** [update]: the pad's own sound made again, it keeps « une fois » or « en boucle » as the user set it (C18-remix-61). */
+    private suspend fun onLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double, color: Int, update: Boolean) {
         val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, name) }
         padSamples.register(prepared)
         // One undo step: the grid grown to show the pad, and its sound.
         session.edit { p ->
             val size = if (p.live.size <= pad) LivePads.SIZES.first { it > pad } else p.live.size
             val seconds = prepared.info.seconds
+            val old = p.live.at(pad)
             // Step 4f: a loop of the song (cut at [bpm]) follows the project's tempo, as a library loop.
             val follows = bpm > 0.0 && seconds >= com.pocketstudio.model.AutoTempo.MIN_LOOP_SECONDS && com.pocketstudio.model.AutoTempo.canFit(bpm, p.tempoBpm)
             // Remix audit 1215, X7: the workshop piece's colour, kept by the pad.
             val clip = if (follows) LiveClip(sample.file, sample.name, LivePads.beatsFor(seconds, bpm), bpm = bpm, color = color)
             else LiveClip(sample.file, sample.name, LivePads.beatsFor(seconds, p.tempoBpm), color = color)
-            p.copy(live = p.live.copy(size = size).with(pad, clip.onPadOf(p.live.at(pad))))
+            p.copy(live = p.live.copy(size = size).with(pad, clip.onPadOf(old).let { if (update && old != null) it.copy(oneShot = old.oneShot) else it }))
         }
         pushLive()
         AppLog.add("Tableau des pistes : « $name » sur le pad live ${pad + 1}")

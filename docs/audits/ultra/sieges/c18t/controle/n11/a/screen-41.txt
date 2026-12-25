@@ -1,0 +1,33 @@
+Écran 41 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 130  Tempo » @ 83,114
+bouton « ? » @ 543,114
+onglet « Acid 303 Boucle acide » [sélectionné] @ 103,183
+bouton + «  Piste » @ 281,183
+icône « Partie : A » ▾ @ 82,258
+bouton (étincelles) « Écris-moi une ligne » @ 294,341
+texte « La boîte à rythmes Chapitre 3/9 · Étape 1/7 · Facile » @ 207,423
+icône (liste) « Chapitres » @ 444,423
+icône ⌄ @ 531,423
+texte « Le kit est celui des premiers disques acid : la boîte à rythmes 707, et le charley ouvert de la 909. Tu n'as rien à régler. 909, 808, 707, 303 : des machines à rythmes et à basse des années 80, célèbres ; l'appli a leurs sons. » @ 294,594
+texte « ▸ Pourquoi ? » @ 294,726
+bouton ✓ «   J'ai compris » @ 294,894
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 130 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

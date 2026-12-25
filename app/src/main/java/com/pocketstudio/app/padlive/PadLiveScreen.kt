@@ -1,13 +1,17 @@
 package com.pocketstudio.app.padlive
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import kotlin.math.abs
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -82,6 +86,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.session.PadClock
@@ -132,6 +137,10 @@ class PadLiveUi(
     /** Lot B3: a Live take (● REC) just kept: « Perf gardée » with Écouter and Partager; its song lasts [perfSeconds]. */
     val takeDone: Boolean = false,
     val perfSeconds: Int = 0,
+    /** T18-01, V2-136: that take again, Pad Live left and opened again since. */
+    val perfAgain: Boolean = false,
+    /** T18-01: how long that take itself lasts (the song may hold other parts before it). */
+    val takeSeconds: Int = perfSeconds,
     /** T17-87: pages with no sound yet that fill themselves as soon as they are shown ([reservedPages]). */
     val reserved: Set<Int> = emptySet(),
 )
@@ -259,7 +268,9 @@ fun PadLiveScreen(
         }
     }
     // Lot F15, LP-39: right after a take, « Annuler (défaire) » says what it erases and asks first.
-    val takeUndo = remember { TakeUndo() }
+    // V2-003: kept with the project's own screens, so that « annuler » asks too once Pad Live was left and opened again.
+    val keptTake = LocalViewModelStoreOwner.current?.let { viewModel<KeptTakeUndo>(it) }
+    val takeUndo = remember(keptTake) { keptTake?.again(ui) ?: TakeUndo() }
     LaunchedEffect(ui.takeDone, ui.played, ui.pads, ui.message, ui.canUndo, ui.tempoBpm, ui.song) { takeUndo.follow(ui) }
     LaunchedEffect(takeUndo.placing) {
         if (takeUndo.placing) {
@@ -269,7 +280,8 @@ fun PadLiveScreen(
     }
     // Kept through « Gros pads »: the kept take's line, gone from over the effects, does not come back with them.
     var perfCovered by remember { mutableStateOf(false) }
-    LaunchedEffect(ui.takeDone) { if (!ui.takeDone) perfCovered = false }
+    val perfThere = ui.takeDone || ui.perfAgain
+    LaunchedEffect(perfThere) { if (!perfThere) perfCovered = false }
     if (party) {
         androidx.activity.compose.BackHandler { party = false }
         PartyScreen(ui, actions, clockOf, levels, readLevels, leave = { party = false }, still = still, record = record)
@@ -344,7 +356,7 @@ fun PadLiveScreen(
             if (ui.takeDone && offerShown) if (perfSeen) perfCovered = true else packUndo.withdraw()
             perfSeen = ui.takeDone
         }
-        val perfLine = ui.takeDone && !perfCovered
+        val perfLine = perfThere && !perfCovered
         val played = Triple(ui.states, ui.playing, ui.page)
         var heldAt by remember { mutableStateOf<Triple<List<Int>, Boolean, Int>?>(null) }
         LaunchedEffect(offerShown, played) { if (offerShown) heldAt = played else if (heldAt != played) heldAt = null }
@@ -396,8 +408,14 @@ fun PadLiveScreen(
             // for the notes when none shows (the tempo was only at the top, out of the thumb's reach).
             // Challenge open, its frame takes the room under the pads (and says its tempo): no tempo laid over them.
             val reach = maxHeight >= REACH_TEMPO_FROM && !notesShown && !spotHeld && ui.challenge == ChallengeUi.Off
+            // V2-126: what « Plus » opens scrolls with the effects, in one column: the pads keep the height of their names.
+            val unfolds = remember { MutableTransitionState(more) }
+            unfolds.targetState = more
+            val opened = ui.challenge == ChallengeUi.Off && (unfolds.currentState || unfolds.targetState)
+            val moreRow: @Composable () -> Unit = { MoreRow(ui, actions, party = { party = true }, perfSaid = perfLine, undo = askUndo) }
+            val unfolded = remember { Unfolded() }
             PadLiveUpright(
-                bar = { PadLiveBar(ui, actions, record, onPlay) },
+                bar = { PadLiveBar(ui, actions, record, onPlay, oneLine = true) },
                 page = { PageRow(ui, actions, onPack) },
                 pads = { most, leaves ->
                 // Audit lot 6, U21: the notes (« Perf gardée », a message) under the pads, in the room the grid leaves
@@ -424,18 +442,27 @@ fun PadLiveScreen(
                     // Whole, and nothing touched through it.
                     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Neon.Background).pointerInput(Unit) {}, contentAlignment = Alignment.Center) { notes(true) }
                 }),
-                top = { PadLiveTop(ui, actions, more, held, roomed = true) },
+                top = {
+                    if (ui.challenge != ChallengeUi.Off) PadLiveTop(ui, actions, more, held, roomed = true)
+                    else Column(Modifier.fillMaxWidth().testTag("padlive_effects_scroll").verticalScroll(rememberScrollState())) {
+                        PadLiveTop(ui, actions, more, held)
+                        Box(Modifier.layout { m, c -> m.measure(c).let { unfolded.height = it.height; layout(it.width, it.height) { it.place(0, 0) } } }) {
+                            androidx.compose.animation.AnimatedVisibility(unfolds) { Box(Modifier.padding(top = 10.dp)) { moreRow() } }
+                        }
+                    }
+                },
                 overTop = ui.challenge == ChallengeUi.Off && !more,
-                more = { AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, perfSaid = perfLine, undo = askUndo) } },
+                more = { if (ui.challenge != ChallengeUi.Off) AnimatedVisibility(unfolds) { moreRow() } },
+                unfolded = unfolded,
                 line = if (saysTwoTakes(ui, more)) ({ compact -> TwoTakesLine(compact = compact) }) else null,
                 bottom = { PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more }) },
                 // T12-82: « Plus » open, its row takes the room first, but the pads keep a size a finger can touch.
                 minPads = when {
-                    ui.challenge == ChallengeUi.Off -> 0.dp
+                    ui.challenge == ChallengeUi.Off -> if (opened) namesKept(LocalDensity.current.fontScale) else 0.dp
                     more -> PADS_TOUCH_ROW * 4 + 8.dp * 3
                     else -> padsKept(LocalDensity.current.fontScale)
                 },
-                minTop = if (ui.challenge != ChallengeUi.Off && more) CHALLENGE_KEPT else 0.dp,
+                minTop = if (opened) EFFECTS_KEPT else if (ui.challenge != ChallengeUi.Off && more) CHALLENGE_KEPT else 0.dp,
                 roomy = roomy,
             )
         } else {
@@ -590,10 +617,13 @@ private const val SOUNDS_LAND_MS = 300L
 /** As [PadsGrid] sizes its pads: true when they leave [NOTES_ROOM] free under them. */
 private fun gridLeavesRoom(width: Dp, height: Dp): Boolean = noteCost(width, height) <= 0.dp
 
+/** As [PadsGrid] sizes its pads: the width of one. */
+private fun padWidth(width: Dp): Dp = (width - ROW_BUTTON - 8.dp * 4) / 4
+
 /** As [PadsGrid] sizes its pads: the height each one loses when a note shows under them (0 where the room is kept). */
 private fun noteCost(width: Dp, height: Dp): Dp {
     val gap = 8.dp
-    val byWidth = (width - ROW_BUTTON - gap * 4) / 4
+    val byWidth = padWidth(width)
     return (minOf(byWidth * 1.15f, (height - gap * 3) / 4) - padWithRoom(height)).coerceAtLeast(0.dp)
 }
 
@@ -604,6 +634,20 @@ private val REACH_TEMPO_FROM = 760.dp
 private fun padsKept(fontScale: Float): Dp = PADS_KEPT_ROW * fontScale.coerceAtLeast(1f) * 4 + 8.dp * 3
 
 private val PADS_KEPT_ROW = 64.dp
+
+/** V2-126: with « Plus » open, the pads' height kept: their names on two lines, whole, at [fontScale]. */
+private fun namesKept(fontScale: Float): Dp = (NAMES_KEPT_ROW + NAMES_KEPT_MORE * (fontScale - 1f).coerceAtLeast(0f)) * 4 + 8.dp * 3
+
+private val NAMES_KEPT_ROW = 55.dp
+private val NAMES_KEPT_MORE = 17.dp
+
+/** What the effects keep in sight then: a row of them and the start of the next, which says that they scroll. */
+private val EFFECTS_KEPT = 84.dp
+
+/** The height (px) of what « Plus » opens inside the effects' column, written as it is measured (read in the same layout). */
+private class Unfolded {
+    var height = 0
+}
 
 /** T12-82: the least height of a pad under a finger, whatever is open around. */
 private val PADS_TOUCH_ROW = 48.dp
@@ -632,6 +676,8 @@ private fun PadLiveUpright(
     /** False with the challenge or « Plus » open: [top] is tall then, a note over it would cut it in two or hide too much. */
     overTop: Boolean,
     minPads: Dp,
+    /** What « Plus » opens within [top]: gone, the pads take its height back. */
+    unfolded: Unfolded,
     /** The room [top] keeps before [minPads] is served (a very large text). */
     minTop: Dp = 0.dp,
     /** False on a short screen with a big text: the pads' names need the room of the line first, it is said [compact] there. */
@@ -652,7 +698,9 @@ private fun PadLiveUpright(
         val short = minTop > 0.dp && left - 10.dp.roundToPx() * (shown - 1) < minPads.roundToPx() + minTop.roundToPx()
         var gap = (if (short) 5.dp else 10.dp).roundToPx()
         val rest = (left - gap * (shown - 1)).coerceAtLeast(0)
-        val tops = subcompose("top", top).map { it.measure(loose.copy(maxHeight = (rest - minPads.roundToPx()).coerceIn(0, rest).coerceAtLeast(minOf(minTop.roundToPx(), rest)))) }
+        // « Plus » folding, the line is back at once: its room is not taken from the pads.
+        val lineBack = if (minPads > 0.dp && line != null) lineHeight(w, fontScale > 1.15f) + 6.dp.roundToPx() else 0
+        val tops = subcompose("top", top).map { it.measure(loose.copy(maxHeight = (rest - minPads.roundToPx() - lineBack).coerceIn(0, rest).coerceAtLeast(minOf(minTop.roundToPx(), rest)))) }
         val topH = tops.maxOfOrNull { it.height } ?: 0
         var room = (rest - topH).coerceAtLeast(0)
         // T17-55: the line of both takes leaves the pads as still as without it when a note shows (« Perf gardée »).
@@ -663,10 +711,14 @@ private fun PadLiveUpright(
         // « Plus » is folded: while it folds, the line would show for a moment, then go. Its height is known before it
         // is composed: a line not said is not there at all (measured only, it stayed at the top left, over the title).
         var folded = room + (mores.maxOfOrNull { it.height }?.takeIf { it > 0 }?.let { it + gap } ?: 0)
+        if (unfolded.height > 0 && mores.isEmpty()) folded = maxOf(room, rest - (topH - unfolded.height).coerceAtLeast(0))
         val still = noteCost(w.toDp(), folded.toDp()) <= 0.01.dp
         val lineRoom = if (line == null) 0 else lineHeight(w, false) + 6.dp.roundToPx()
-        val free = roomy && noteCost(w.toDp(), (folded - lineRoom).toDp()) <= noteCost(w.toDp(), folded.toDp()) + 0.01.dp
-        val kept = roomy && !free && padWithRoom((folded - lineRoom).toDp()) >= PADS_KEPT_ROW * (1f + (fontScale - 1f).coerceAtLeast(0f) / 2)
+        // V2-084: in a bigger text the line is said whole only where it takes nothing from the pads, else compact: they keep
+        // their size of a normal text.
+        val big = fontScale > 1.15f
+        val free = roomy && (!big || padWithRoom((folded - lineRoom).toDp()) >= padWidth(w.toDp()) * 1.75f) && noteCost(w.toDp(), (folded - lineRoom).toDp()) <= noteCost(w.toDp(), folded.toDp()) + 0.01.dp
+        val kept = roomy && !free && !big && padWithRoom((folded - lineRoom).toDp()) >= PADS_KEPT_ROW * (1f + (fontScale - 1f).coerceAtLeast(0f) / 2)
         val compact = line != null && !free && !kept
         val above = (if (compact) 2.dp else 6.dp).roundToPx()
         if (compact) {
@@ -821,39 +873,58 @@ private fun PadLiveBottomRow(ui: PadLiveUi, actions: PadLiveActions, more: Boole
  * tempo go on a second line under it.
  */
 @Composable
-private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composable () -> Unit, onPlay: () -> Unit, playedHelp: Boolean = false) {
+private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composable () -> Unit, onPlay: () -> Unit, playedHelp: Boolean = false, oneLine: Boolean = false) {
     BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 6.dp)) {
-        val font = androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
-        // 330 dp: a 360 dp phone (336 dp inside its margins) keeps one line at its font's normal size.
-        val stacked = maxWidth < 330.dp * font
-        if (stacked) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    PadLiveBack(actions)
-                    PadLiveTitle(Modifier.weight(1f))
-                    PadLiveBarHelp(playedHelp)
-                    Box(Modifier.testTag("padlive_rec")) { record() }
-                }
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    PadLivePlay(ui, onPlay)
-                    PadLiveTempo(ui, actions)
-                }
-            }
+        val density = LocalDensity.current
+        val fits = maxWidth / BAR_ONE_LINE
+        // V2-084: upright, in a bigger text (up to 130 %), the bar stays on one line, its words as big as that allows: a
+        // second line took 50 dp from the pads. « ? » and « BPM », the small words, keep their full size ([small]), and « ? »
+        // goes under the title, which keeps its width beside ● REC. Larger still, two lines, the words at their size.
+        if (oneLine && fits >= 1f && density.fontScale > fits && density.fontScale <= BIG_TEXT + 0.01f) {
+            CompositionLocalProvider(LocalDensity provides Density(density.density, fits)) { PadLiveBarRows(ui, actions, record, onPlay, playedHelp, stacked = false, small = density) }
         } else {
+            PadLiveBarRows(ui, actions, record, onPlay, playedHelp, stacked = fits < density.fontScale.coerceAtLeast(1f))
+        }
+    }
+}
+
+/** 330 dp: a 360 dp phone (336 dp inside its margins) keeps one line at its font's normal size. */
+private val BAR_ONE_LINE = 330.dp
+
+@Composable
+private fun PadLiveBarRows(ui: PadLiveUi, actions: PadLiveActions, record: @Composable () -> Unit, onPlay: () -> Unit, playedHelp: Boolean, stacked: Boolean, small: Density? = null) {
+    if (stacked) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 PadLiveBack(actions)
                 PadLiveTitle(Modifier.weight(1f))
                 PadLiveBarHelp(playedHelp)
-                PadLivePlay(ui, onPlay)
-                Spacer(Modifier.width(6.dp))
-                PadLiveTempo(ui, actions)
-                Spacer(Modifier.width(4.dp))
                 Box(Modifier.testTag("padlive_rec")) { record() }
             }
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                PadLivePlay(ui, onPlay)
+                PadLiveTempo(ui, actions)
+            }
+        }
+    } else {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            PadLiveBack(actions)
+            if (small == null) {
+                PadLiveTitle(Modifier.weight(1f))
+                PadLiveBarHelp(playedHelp)
+            } else Column(Modifier.weight(1f)) {
+                PadLiveTitle(Modifier.fillMaxWidth(), lines = 1)
+                CompositionLocalProvider(LocalDensity provides small) { PadLiveBarHelp(playedHelp) }
+            }
+            PadLivePlay(ui, onPlay)
+            Spacer(Modifier.width(6.dp))
+            PadLiveTempo(ui, actions, small ?: LocalDensity.current)
+            Spacer(Modifier.width(4.dp))
+            Box(Modifier.testTag("padlive_rec")) { record() }
         }
     }
 }
@@ -867,8 +938,8 @@ private fun PadLiveBack(actions: PadLiveActions) {
 
 /** Lot D2: smaller before it is cut (« Pad… » on a 360 dp phone), in every language; lot L22: on two lines, words whole, before it shrinks. */
 @Composable
-private fun PadLiveTitle(modifier: Modifier) {
-    com.pocketstudio.ui.FitText(tr("Pad Live"), modifier.testTag("padlive_title"), MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2)
+private fun PadLiveTitle(modifier: Modifier, lines: Int = 2) {
+    com.pocketstudio.ui.FitText(tr("Pad Live"), modifier.testTag("padlive_title"), MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = lines)
 }
 
 /** Lot L22, LOT-AIDE-2: the bar's « ? » (the tempo, REC), with the texts of their own help. */
@@ -903,7 +974,7 @@ private fun PadLivePlay(ui: PadLiveUi, onPlay: () -> Unit) {
 }
 
 @Composable
-private fun PadLiveTempo(ui: PadLiveUi, actions: PadLiveActions) {
+private fun PadLiveTempo(ui: PadLiveUi, actions: PadLiveActions, small: Density = LocalDensity.current) {
     Row(Modifier.clip(RoundedCornerShape(14.dp)).background(Neon.Surface), verticalAlignment = Alignment.CenterVertically) {
         com.pocketstudio.app.ui.RepeatingIconButton({ actions.nudgeTempo(-1) }, modifier = Modifier.size(44.dp).testTag("padlive_tempo_less")) {
             Icon(Icons.Filled.Remove, contentDescription = tr("Moins vite"))
@@ -913,7 +984,7 @@ private fun PadLiveTempo(ui: PadLiveUi, actions: PadLiveActions) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text("${Math.round(ui.tempoBpm)}", style = MonoStyle.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold), color = Neon.Amber)
-            Text(tr("BPM"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary)
+            CompositionLocalProvider(LocalDensity provides small) { Text(tr("BPM"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary) }
         }
         com.pocketstudio.app.ui.RepeatingIconButton({ actions.nudgeTempo(1) }, modifier = Modifier.size(44.dp).testTag("padlive_tempo_more")) {
             Icon(Icons.Filled.Add, contentDescription = tr("Plus vite"))
@@ -1057,7 +1128,8 @@ private fun PadLivePad(
             val grown = WORD_ROOM * fontScale.coerceIn(1f, 1.5f)
             val word = if (maxHeight < PADS_KEPT_ROW || !nameFits(name.orEmpty(), style, maxWidth, maxHeight - grown)) WORD_ROOM else grown
             val nameRoom = (maxHeight - word).coerceAtLeast(NAME_LEAST)
-            val nameStyle = if (big) hyphenStyle(name.orEmpty(), style, maxWidth, nameRoom) else style
+            // V2-126: at any text size with a hyphen (« Acid-303-Loop » on the pads « Plus » makes lower).
+            val nameStyle = if (big || '-' in name.orEmpty()) hyphenStyle(name.orEmpty(), style, maxWidth, nameRoom) else style
             // C18-langues-03, C18-live-106: « boucle » was « bou… » on a small phone, its margins taking a third of its room.
             // There it starts right after the settings icon, its letters closer, and only the longest get under 8 sp (« vasthouden · 4 »).
             val narrow = maxWidth < NARROW_PAD
@@ -1498,7 +1570,7 @@ private fun PerfLine(ui: PadLiveUi, actions: PadLiveActions, said: String?, said
         } else {
             // Audit ultra round 1, n° 10: « Performan… » was cut (pt-BR, 360 dp): two lines that get smaller before any cut.
             com.pocketstudio.ui.FitText(
-                tr("Perf gardée · %s", "%d:%02d".format(ui.perfSeconds / 60, ui.perfSeconds % 60)), Modifier.weight(1.35f).testTag("padlive_perf_text"),
+                tr("Perf gardée · %s", "%d:%02d".format(ui.takeSeconds / 60, ui.takeSeconds % 60)), Modifier.weight(1.35f).testTag("padlive_perf_text"),
                 MaterialTheme.typography.bodyMedium, color = Neon.Acid, fontWeight = FontWeight.Bold, maxLines = 2,
             )
             // LP-55: drawn as buttons (words alone did not look like something to touch).
@@ -1556,5 +1628,47 @@ internal suspend fun riserLoop(riserMs: Long, onLeft: (Float) -> Unit) {
             left = (1f - (t - start).toFloat() / 1e6f / riserMs.coerceAtLeast(1L)).coerceIn(0f, 1f)
             onLeft(left)
         }
+    }
+}
+
+/**
+ * T18-01, V2-136: each project's last take, as long as the song is the one it wrote and ✕ was not touched. Kept as long as
+ * the app runs: opening another project clears every ViewModel. Main thread only.
+ */
+internal object KeptPerf {
+    private class Kept(val done: com.pocketstudio.app.live.TakeUi.Done, val song: List<com.pocketstudio.model.SongPart>)
+    private val kept = HashMap<String, Kept>()
+    /** Read by [follow]: ✕ on a take offered again changes nothing else the page reads. */
+    private val closes = androidx.compose.runtime.mutableIntStateOf(0)
+
+    /** The take [done] just wrote [song] in [project]. */
+    fun note(project: String, done: com.pocketstudio.app.live.TakeUi.Done, song: List<com.pocketstudio.model.SongPart>) {
+        kept[project] = Kept(done, song)
+    }
+
+    /** The take to offer in [project], from the one shown now ([take]) and its [song]; null: none, or another one under way. */
+    fun follow(project: String, take: com.pocketstudio.app.live.TakeUi, song: List<com.pocketstudio.model.SongPart>): com.pocketstudio.app.live.TakeUi.Done? {
+        closes.intValue
+        if (take is com.pocketstudio.app.live.TakeUi.Done) return take
+        if (take !is com.pocketstudio.app.live.TakeUi.Ready || kept[project]?.song != song) kept.remove(project)
+        return kept[project]?.done
+    }
+
+    /** ✕: not offered again. */
+    fun forget(project: String) {
+        kept.remove(project)
+        closes.intValue++
+    }
+}
+
+/** V2-003: what « annuler » would erase after a take, kept while Pad Live is closed. */
+internal class KeptTakeUndo : androidx.lifecycle.ViewModel() {
+    private var kept = TakeUndo()
+
+    /** The take noted before Pad Live was left, as long as [ui] is still the song it was put in; else a new page. */
+    fun again(ui: PadLiveUi): TakeUndo {
+        if (kept.what != null) kept.follow(ui)
+        if (kept.what == null || kept.placing) kept = TakeUndo()
+        return kept
     }
 }

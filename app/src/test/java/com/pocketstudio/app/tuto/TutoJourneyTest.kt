@@ -232,7 +232,7 @@ abstract class TutoJourneyTest(private val style: String, private val level: Tut
                 if (has("tuto_next_big")) click("tuto_next_big")
                 continue
             }
-            val start = p()
+            var start = p()
             val depth = h.vm.session.undoDepth
             // Tour 11, G1: over the roll's dotted notes the panel arrives squeezed (as over the cells): read whole first.
             if (has("tuto_compact") && !has("tuto_text")) unfold()
@@ -249,10 +249,20 @@ abstract class TutoJourneyTest(private val style: String, private val level: Tut
                 // L31-CI-B: a real finger waits past the grace (TUTOB-53) before « Suivant »; 400 ms was inside it.
                 idle(TutoController.DEMO_END_GRACE_MS + 200)
                 unfold()
-                assertEquals("${s.id}: Montre-moi left something", content(start), content(p()))
-                assertEquals("${s.id}: Montre-moi in Annuler", depth, h.vm.session.undoDepth)
-                assertFalse("${s.id}: ticked by Montre-moi", s.id in progress().done)
-                demos++
+                // C18T-N11 (« Ce que Montre-moi pose reste posé et valide l'étape. ») replaces, for a 303 line only, the
+                // « left nothing, ticked nothing » below: the line stays, in one « Annuler », and ticks its step.
+                if (s.check == "notes:acid") {
+                    demos++
+                    await("${s.id}: ticked by Montre-moi") { s.id in progress().done }
+                    assertEquals("${s.id}: Montre-moi in one Annuler", depth + 1, h.vm.session.undoDepth)
+                    assertTrue("${s.id}: the line shown stays", TutoChecks.done(s, p(), TutoTarget.of(style)!!))
+                    start = p()
+                } else {
+                    assertEquals("${s.id}: Montre-moi left something", content(start), content(p()))
+                    assertEquals("${s.id}: Montre-moi in Annuler", depth, h.vm.session.undoDepth)
+                    assertFalse("${s.id}: ticked by Montre-moi", s.id in progress().done)
+                    demos++
+                }
             }
             // « Écoute ta boucle, puis l'exemple » (lot « tuto 4 »): the user's own music first, the example then ticks it.
             if (s.hearMine && TutoController.mineFor(s, p())) {
@@ -279,9 +289,10 @@ abstract class TutoJourneyTest(private val style: String, private val level: Tut
                 }
                 click("tuto_listen")  // stops it
             }
-            assertFalse("${s.id}: done before it was done", s.id in progress().done)
+            val shownDone = s.check == "notes:acid" && s.id in progress().done
+            assertEquals("${s.id}: done before it was done", shownDone, s.id in progress().done)
             assertEquals("${s.id}: something appeared by itself", content(start), content(p()))
-            perform(s, level)
+            if (!shownDone) perform(s, level)
             await("${s.id}: ticked once done") { s.id in progress().done }
             // « C'est fait » goes on (the user's own touch); a step seen done stays (owner, 2026-10-28).
             if (s.manual) {

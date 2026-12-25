@@ -1,6 +1,6 @@
 {
   "Rien n'a changé : le fondu est déjà là.": "바뀐 게 없어요. 페이드가 이미 있어요.",
-  "Rien n'a changé : le fondu est déjà là, ou les 16 courbes sont prises.": "바뀐 게 없어요. 페이드가 이미 있거나 곡선 16개가 모두 차 있어요.",
   "Énergie %1$d sur tout « %2$s »": "“%2$s” 전체에 에너지 %1$d",
-  "Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau.": "바뀐 게 없어요. 페이드는 곡의 처음 %d마디 안에만 넣을 수 있어요."
+  "Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau.": "바뀐 게 없어요. 페이드는 곡의 처음 %d마디 안에만 넣을 수 있어요.",
+  "Rien n'a changé : un fondu se pose dans la première mesure du morceau.": "바뀐 게 없어요. 페이드는 곡의 첫 마디 안에만 넣을 수 있어요."
 }

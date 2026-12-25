@@ -114,6 +114,7 @@ Les deux relectures neuves ont trouvé en plus, réparé avec un test rouge d'ab
 - Tests : `C18t79ResteTest#playStartsTheSongOnceTheLoopedPartIsGone` vérifie que le morceau joue, pas par quelle partie il commence ; `C18t79ReplacerTest#undoingAPartAddedPutsTheStartBack` ne couvre qu'un ajout à la fin, ni au milieu, ni la ligne ci-dessus ; `partOffset` remis à zéro au passage en Live n'a pas de test à lui ; le commit intermédiaire `6d9d93174` n'a pas été testé seul (la tête l'est).
 - Une partie déjà coupée une fois, avec une mélodie dont la boucle ne tombe pas juste avec elle, recoupée derrière la tête de lecture là où cette mélodie revient à son début : la mélodie se décale jusqu'à la partie suivante. Très rare ; avant ce lot, la même coupe renvoyait le morceau en arrière.
 - Une ligne changée à la main pendant un essai d'accords garde les notes de l'essai quand on refuse (voir décisions).
+- Réimporter un morceau en choisissant les briques à la main, quand il n'a qu'une partie : « Boucle » ne couvre plus que la première des nouvelles, et la lecture en cours n'est pas recalée tout de suite. Vu à la lecture, sans rejeu ; déjà ainsi avant ce lot et avant la fusion.
 
 ## Clés orphelines
 Aucune ; aucun texte neuf.
@@ -124,6 +125,13 @@ Aucune ; aucun texte neuf.
 - `:project-model:test` en entier sur `30c3b5ade` : 2 218 tests, 1 rouge hérité, 1 sauté.
 - Garde transverse sur `30c3b5ade` : 48 classes, 757 tests, aucun rouge ; sortie en erreur pour le seul rouge hérité des langues.
 - Self-test du banc : vert sur `30c3b5ade`, 401 verts, 0 rouge, 168 sautés.
+
+### Après la fusion de `eq/c18t-n2` (`9b5d195f2`), sur `ab803810c`
+Règle du relais, demandée par le chef : fusion sans conflit, aucune retouche. Elle n'apporte au code de l'appli que `SongImportSheet.kt` et `SongSections.kt` ; les fichiers de ce lot n'ont pas bougé.
+- Les tests ciblés ci-dessus avec ceux des lots n2 et 11 : 140 tests, tous verts.
+- Les mêmes 423 classes de `:app` : 2 115 tests, 5 rouges, tous nommés plus bas (de `C18t07CreationsTest`, seulement `aSongForMyProjectIsStillAskedAfterAKill`, « home: not in time »).
+- `:project-model:test` en entier : 2 226 tests, le même rouge hérité, 1 sauté.
+- Garde transverse : 48 classes, 757 tests, aucun rouge, même sortie en erreur pour les langues. Self-test du banc : vert.
 
 ## Ce qui n'est pas vert
 - `I18nCatalogTest#noTranslationIsLeftUnused` : hérité, aucune clé de ce lot. La garde transverse sort donc en erreur.

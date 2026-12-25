@@ -1,0 +1,25 @@
+Écran 131 (588x1278)
+dessin @ 294,36
+bouton (éclair) (dents de scie) « Supersaw Brillant · épais » [coupé] @ 294,108
+icône ☆ @ 516,99
+bouton (éclair) (dents de scie) « Mélodie trance Brillant · épais » @ 294,204
+icône ☆ @ 516,204
+bouton (éclair) (dents de scie) « Hoover Brillant · épais » @ 294,312
+icône ☆ @ 516,312
+bouton (dé) « Au hasard » @ 156,408
+bouton ★ « Garder ce son » @ 432,408
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 294,483
+titre « INSTRUMENTS RÉELS » @ 152,537
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 294,601
+bouton (touches de piano) « Piano à queue À télécharger : 11 Mo » @ 294,702
+icône ▶ @ 516,702
+bouton (touches de piano) « Piano de concert À télécharger : 16 Mo » @ 294,810
+icône ▶ @ 516,810
+bouton (vagues) « Cordes À télécharger : 9 Mo » @ 294,918
+icône ▶ @ 516,918
+bouton (vagues) « Cordes pizzicato Les cordes pincées, courtes » [sélectionné] @ 294,1026
+icône ■ @ 516,1026
+bouton (mégaphone) « Cuivres À télécharger : 6 Mo » @ 294,1134
+icône ▶ @ 516,1134
+bouton (souffle) « Bois À télécharger : 7 Mo » [coupé] @ 294,1236
+icône ▶ @ 516,1242

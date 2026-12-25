@@ -33,6 +33,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -63,6 +64,10 @@ data class KitChoice(val id: String, val name: String, val group: Int) {
         const val BUILT_IN = 0
         const val GM = 1
         const val PACK = 2
+        /** Not a kit: why the bank's kits are not listed ([name]), said in the sheet. */
+        const val NOTE = 3
+        /** Sent once by the sheet as it opens, in place of a kit: the bank on the phone is to be read for its kits. */
+        const val LOOK = "look:bank"
     }
 }
 
@@ -148,6 +153,7 @@ internal fun KitChip(name: String, onClick: () -> Unit, modifier: Modifier = Mod
 internal fun KitSheet(current: String, kits: List<KitChoice>, choose: (String) -> Unit, close: () -> Unit, chosenId: String? = null) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("kit_sheet")) {
+        LaunchedEffect(Unit) { if (kits.none { it.group == KitChoice.GM || it.group == KitChoice.NOTE }) choose(KitChoice.LOOK) }
         KitSheetContent(current, kits, { close(); choose(it) }, close, chosenId)
     }
 }
@@ -179,7 +185,9 @@ fun KitSheetContent(current: String, kits: List<KitChoice>, choose: (String) -> 
     val marked = chosenId ?: (
         kits.firstOrNull { it.name == current }
             // Its name as the pads keep it, or as a project saved before keeps it; two packs that read the same: neither is marked.
-            ?: kits.singleOrNull { DefaultNames.kitPad(it.name, 0).substringBefore(" · ") == current || wholeWords(it.name.take(KIT_NAME_KEPT)) == current }
+            ?: kits.singleOrNull { DefaultNames.kitPad(it.name, 0).substringBefore(" · ") == current || wholeWords(it.name.take(KIT_NAME_KEPT)) == current ||
+                // In another language the chip shows the pads' name translated.
+                DefaultNames.shownSample(DefaultNames.kitPad(it.name, 0)).substringBefore(" · ") == current }
         )?.id
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         val narrow = narrowSheet()
@@ -219,7 +227,11 @@ fun KitSheetContent(current: String, kits: List<KitChoice>, choose: (String) -> 
                 if (!narrow && list.size % 2 == 1) Spacer(Modifier.weight(1f))
             }
         }
-        if (kits.none { it.group != KitChoice.BUILT_IN }) {
+        // C18-rythme-287: the bank on the phone that does not open says why, instead of the advice to download it.
+        val note = kits.firstOrNull { it.group == KitChoice.NOTE }
+        if (note != null) {
+            Text(note.name, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("kit_sheet_note"))
+        } else if (kits.none { it.group != KitChoice.BUILT_IN }) {
             Text(
                 // C18T-65, C18-rythme-288: the Mode simple has no Sons tab.
                 if (com.pocketstudio.app.settings.SettingsStore.state.collectAsState().value.simpleMode) {

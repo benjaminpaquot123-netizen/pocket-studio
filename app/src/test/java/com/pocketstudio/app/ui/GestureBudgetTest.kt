@@ -224,8 +224,9 @@ class GestureBudgetTest {
         val before = vm.project.value.synth
         val lib = com.pocketstudio.model.SoundLibrary.SYNTH
         val current = com.pocketstudio.model.SoundLibrary.synthNameOf(before, lib)
-        // The sheet opens on the current sound's family: a tile of that family, not the current one.
-        val family = lib.firstOrNull { it.name == current }?.category ?: com.pocketstudio.model.SoundCategories.SYNTH.first()
+        // The sheet opens on the current sound's family, or on the track's own when the sound is nobody's (C18-rythme-416,
+        // it was the first folder, the basses): a tile of that family, not the current one.
+        val family = lib.firstOrNull { it.name == current }?.category ?: com.pocketstudio.app.sounds.familyOfTrack(vm.project.value.instrumentTracks.first())
         val pick = lib.indexOfFirst { it.category == family && it.name != current }
         compose.setContent {
             PocketStudioTheme {
@@ -557,7 +558,8 @@ class GestureBudgetTest {
         val before = vm.project.value.synth
         val lib = com.pocketstudio.model.SoundLibrary.SYNTH
         val current = com.pocketstudio.model.SoundLibrary.synthNameOf(before, lib)
-        val family = lib.firstOrNull { it.name == current }?.category ?: com.pocketstudio.model.SoundCategories.SYNTH.first()
+        // C18-rythme-416: a sound of nobody's list opens on the track's own folder, no longer on the basses.
+        val family = lib.firstOrNull { it.name == current }?.category ?: com.pocketstudio.app.sounds.familyOfTrack(vm.project.value.instrumentTracks.first())
         val pick = lib.indexOfFirst { it.category == family && it.name != current }
         compose.setContent {
             PocketStudioTheme {

@@ -1,6 +1,6 @@
 {
   "L'écoute s'arrête à une minute : ce passage est plus long.": "L'ascolto si ferma dopo un minuto: questo passaggio è più lungo.",
-  "Le pad live %1$d tient maintenant « %2$s » : il n'est pas remplacé.": "Il pad live %1$d ora contiene “%2$s”: non viene sostituito.",
+  "Le pad live %1$d : il tient maintenant « %2$s », il n'est pas remplacé.": "Il pad live %1$d ora contiene “%2$s”: non viene sostituito.",
   "Les pads live %s tiennent maintenant d'autres sons : ils ne sont pas remplacés.": "I pad live %s ora contengono altri suoni: non vengono sostituiti.",
   "Toutes les briques sont prises : chacune a déjà un passage, ou joue ta chanson dans le morceau.": "Tutti i blocchi sono occupati: ognuno ha già un passaggio o suona la tua canzone nel brano.",
   "Plus de brique libre pour le dernier bout.": "Nessun blocco libero per l'ultimo pezzo.",

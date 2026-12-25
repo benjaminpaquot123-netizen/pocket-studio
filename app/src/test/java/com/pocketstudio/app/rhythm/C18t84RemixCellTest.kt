@@ -198,6 +198,45 @@ class C18t84RemixCellTest {
         assertTrue("the cell is back on the screen, the engine must hold its sound", engineHoldsCell())
     }
 
+    /** Another cell's file is lost ([lost]) or not; brick B's cell, emptied, comes back with « Annuler », its sound read slowly. */
+    private fun undoneBesideAnother(lost: Boolean): Boolean {
+        val first = withCell()
+        first.liveRemix.choose(0, 2, 1, 2)
+        waitUntil("the other passage cut") { first.project.value.remix.cell(0) != null && first.liveRemix.busy.value == null }
+        idle()
+        val name = first.project.value.name
+        val file = first.project.value.remix.cell(1)!!.file
+        save(first)
+        if (lost) assertTrue(first.padSamples.fileOf(first.project.value.remix.cell(0)!!.file).delete())
+        val vm = open(name)
+        waitUntil("its sound loaded") { vm.padSamples.native(file) != null }
+        vm.engineStarted()
+        waitUntil("the stems loaded") { vm.stemOverview.value != null }
+        idle(2000)
+        assertTrue("the engine has it at first", engineHoldsCell())
+        vm.liveRemix.clear(1)
+        idle()
+        val track = vm.project.value.audioTracks.firstOrNull()?.id ?: run { vm.addAudioTrack(); idle(); vm.project.value.audioTracks.first().id }
+        vm.importAudio(track, soundFile())
+        waitUntil("the sound put") { vm.project.value.audioTracks.first { it.id == track }.clip != null }
+        idle()
+        assertTrue("emptied", !engineHoldsCell())
+        val gate = java.util.concurrent.CountDownLatch(1)
+        sink.reading = gate
+        while (vm.project.value.remix.cell(1) == null) vm.undo()
+        idle()
+        gate.countDown()
+        waitUntil("its sound is back in memory") { vm.padSamples.native(file) != null }
+        idle(2000)
+        return engineHoldsCell()
+    }
+
+    @Test
+    fun aRemixCellBroughtBackIsHeardBesideALostOne() = assertTrue("a lost file keeps the other cell silent", undoneBesideAnother(lost = true))
+
+    @Test
+    fun control_aRemixCellBroughtBackBesideAnotherIsHeard() = assertTrue(undoneBesideAnother(lost = false))
+
     @Test
     fun control_aRemixCellUndoneAtOnceIsHeardAgain() {
         undone { }

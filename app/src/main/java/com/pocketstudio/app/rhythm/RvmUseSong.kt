@@ -58,7 +58,7 @@ internal fun RhythmViewModel.useSongBody(
         else p.remix
         if (place == com.pocketstudio.model.SongPlace.Passage && choice != null) remix = remix.onlyPassage(choice.fromBar, choice.bars)
         val keyed = if (setKey) info.root?.let { p.copy(harmony = Harmony(it, if (info.minor) Scale.Minor else Scale.Major)) } ?: p else p
-        val put = if (!adopts) keyed.copy(remix = remix.copy(followTempo = info.bpm > 0 && kotlin.math.abs(info.bpm - p.tempoBpm) > 0.05))
+        val put = if (!adopts) keyed.copy(remix = remix.copy(followTempo = info.bpm > 0))
         else (lead?.let { com.pocketstudio.model.AutoTempo.led(keyed, it) } ?: keyed).copy(
             // A loop set the tempo already (a live pad): it stays, the song is stretched to it (unless asked).
             tempoBpm = if (info.bpm > 0 && (before.tempoLead == null || choice?.takeTempo == true)) info.bpm else p.tempoBpm,

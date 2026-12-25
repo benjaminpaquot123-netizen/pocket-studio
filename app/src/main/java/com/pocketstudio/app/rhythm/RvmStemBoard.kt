@@ -28,6 +28,17 @@ import kotlinx.coroutines.withContext
 
 // Board of the stems. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
+/**
+ * The song follows the project's tempo and its fitted copy is still being made (or its stems read): a piece cut now
+ * would keep the song's own tempo (C18-remix-144). False once the copy is there, has failed, or cannot be made.
+ */
+internal fun RhythmViewModel.remixCopyToCome(): Boolean {
+    val p = project.value
+    val wanted = (p.remix.setId ?: return false) to p.remix.stretchFor(p.tempoBpm)
+    if (p.remix.heardStretchFor(p.tempoBpm) == 1.0 || wanted in stretchFailed || stretchedFor == wanted) return false
+    return _remixLoading.value || (remixStretchJob?.isActive == true && stretchPending == wanted)
+}
+
 /** What the stem board does to the project (tests drive it with their own edits and player). */
 internal fun RhythmViewModel.makeStemBoardHost(): com.pocketstudio.app.remix.StemBoardHost = object : com.pocketstudio.app.remix.StemBoardHost {
     override fun project(): Project = project.value
@@ -56,7 +67,7 @@ internal fun RhythmViewModel.makeStemBoardHost(): com.pocketstudio.app.remix.Ste
         }
     }
 
-    override fun busy(): Boolean =
+    override fun busy(): Boolean = remixCopyToCome() ||
         _sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording ||
             _audioRecording.value != null || _trackSoundBusy.value == BUSY_TRACK_SOUND
 

@@ -1,5 +1,5 @@
 # C18T-74 : relecture neuve
-relu : a3fbc3f6f4d88aeb568e5286c01e198d010e980f
+relu : d8729cad87ae68f31e2b3f41f542a29ee8e66bce
 
 Relu en lecture seule, sans lancer de test : les commits du lot depuis 694c056bd7 (`passage`, `realignTake`, `offTempo`, les deux tests, décision, rapport), avec `punch`, `AudioClip`, `withPassage`, `startedEarlier`, les deux appels de `passage` et la lecture des pistes audio dans le moteur. Les longueurs de `passage` (ancien et neuf) ont été recopiées en Python : cas choisis, puis environ 370 000 tirages.
 
@@ -29,5 +29,14 @@ Débordement, prise vide (rend null, le passage va dans « Prises »), stéréo 
 - Les « rouge puis vert », les 2902 tests, la garde transverse et le self-test : lus au rapport, pas rejoués.
 - Le son : rien d'écouté ; l'étirement natif est imité dans le test. Écran et captures non regardés.
 - La fusion à blanc avec C18T-85, non refaite.
+
+## Relecture neuve pour le paquet 52 (2026-12-25)
+La relecture précédente porte sur `a3fbc3f6f4d88aeb568e5286c01e198d010e980f`. Un autre relecteur neuf a lu ce qui a changé depuis, par git seul, sans test.
+- Dix fusions : neuf propres, une résolue à la main (`33bf3a571a`, T18-01), conflit dans `RhythmViewModel.kt`, résolution juste ligne par ligne.
+- `realignTake` est passé intact dans `RvmAudioEdit.kt:70`, sans double. Les deux tests propres au lot sont identiques octet pour octet ; `passage` et `offTempo` sont conservés.
+- Contre le lot 43 (`3c9347c782`), hors `docs/` : exactement cinq fichiers, tous dans « fichiers: ».
+- Détail : « tests: » ne nomme pas les quatre classes du lot dans `project-model` (`C18t74AudioTest`, `C18t74FreezeTest`, `C18t74OctaveTest`, `C18t74PartsTest`) ; le module entier est joué au pré-vol du paquet.
+- Pas vérifié : la compilation, et le code des lots fusionnés.
+- Tests joués par la discussion du paquet 52 sur `ee0225137a` (même code) : 45 joués, 0 rouge.
 
 Verdict : 0 bloquant, 0 grave

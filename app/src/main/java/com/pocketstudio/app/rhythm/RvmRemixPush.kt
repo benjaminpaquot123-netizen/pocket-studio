@@ -70,8 +70,8 @@ internal fun RhythmViewModel.pushRemix(p: Project = project.value) {
     }
 }
 
-/** The open projects whose Remix cells wait for a sound still being read (main thread only). */
-private val cellsWaiting: MutableSet<RhythmViewModel> = java.util.Collections.newSetFromMap(java.util.WeakHashMap())
+/** The wait of each open project whose Remix cells miss a sound still being read (main thread only). */
+private val cellsWaiting = java.util.WeakHashMap<RhythmViewModel, kotlinx.coroutines.Job>()
 
 /** The sounds of the project's Remix cells that are not in memory. */
 private fun RhythmViewModel.cellSoundsUnread(): Set<String> =
@@ -79,22 +79,20 @@ private fun RhythmViewModel.cellSoundsUnread(): Set<String> =
 
 /**
  * C18-rythme-155: a cell whose sound comes back from the disk after the song was pushed (opening, « Annuler ») goes to the
- * engine as soon as it is read; the cell showed its passage and played nothing.
+ * engine as soon as it is read; the cell showed its passage and played nothing. Each push waits anew from the sounds it
+ * missed: a lost file, never read, must not hide another one that comes back.
  */
 private fun RhythmViewModel.pushCellsOnceRead() {
-    if (cellSoundsUnread().isEmpty() || !cellsWaiting.add(this)) return
-    viewModelScope.launch {
-        try {
-            var unread = cellSoundsUnread()
-            while (unread.isNotEmpty()) {
-                padSamples.info.first { cellSoundsUnread() != unread }
-                unread = cellSoundsUnread()
-                if (!NativeEngine.isAvailable || NativeEngine.isCapturing) continue
-                liveRemix.push(project.value)
-                liveRemixPushed()
-            }
-        } finally {
-            cellsWaiting.remove(this@pushCellsOnceRead)
+    cellsWaiting.remove(this)?.cancel()
+    var unread = cellSoundsUnread()
+    if (unread.isEmpty()) return
+    cellsWaiting[this] = viewModelScope.launch {
+        while (unread.isNotEmpty()) {
+            padSamples.info.first { cellSoundsUnread() != unread }
+            unread = cellSoundsUnread()
+            if (!NativeEngine.isAvailable || NativeEngine.isCapturing) continue
+            liveRemix.push(project.value)
+            liveRemixPushed()
         }
     }
 }

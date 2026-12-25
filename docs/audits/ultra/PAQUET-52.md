@@ -2,7 +2,7 @@
 
 Base : intégration `62be7f230ea6d93657cd514283a9e3b99fe7f1fd`. Branche `eq/paquet-52`. Discussion TRAIN-A.
 
-**État, 2026-12-24 : BLOQUÉ à l'étape 1. Rien n'est assemblé ; aucun pré-vol de paquet, aucune CI.**
+**État, 2026-12-25, 01:25Z : débloqué par le chef (§ 3), assemblage en cours. Rien n'est encore entré ; aucun pré-vol de paquet, aucune CI.**
 
 ## 1. Ce qui est fait
 - Les neuf têtes de la fiche sont aux sha dits, toutes relues « 0 bloquant, 0 grave ».
@@ -44,11 +44,19 @@ du rapport complète. Le balayage du tuto (« controle: ») attend la tête asse
 - **2 : garder le portail.** Il faut alors le droit de pousser les branches de lots, plus une règle neuve pour les décisions portées par un lot
   empilé : la garde change, avec son test.
 
+**Décision du chef (2026-12-25, `docs/DECISIONS.md`) : l'option 2.** Suite :
+- Outil `eq/rep-banc-empiles`, tête `69f5e86e39` : le pré-vol et le portail (qui portait la même règle en double) acceptent la décision d'un
+  autre lot si elle est identique à une version de la branche `eq/` de ce lot. Troisième relecture neuve : 0 bloquant, 0 grave, 1 mineur
+  (une garde sans test). Self-test et contrôles rapides : en cours.
+- Pile montée en local, pas poussée, aucun conflit : rvm, base2, 56, 52, 87, 90, 35, 47b, T18-01, chacune contenant la précédente.
+- `c18t-46.md` remis au texte de l'intégration ; le choix V1-147 est écrit dans `docs/decisions/c18t-rvm.md`.
+- Balayage du tuto sur rvm : lancé.
+
 ## 4. Pas fait
 Étapes 2, 4 et 5 de la fiche.
 
 ## 5. Dette du juge (étape 3, en cours)
-121 écarts, aucun payé à ce jour. Le juge accepte un rejeu : test rouge sur le parent du vert, vert sur le vert ; il solde alors le vert et
-son rouge ensemble. Neuf paires y ont droit et se rejouent : `edfa29f`, `3baeff0`, `99f4dd1`, `1e5601c`, `3da48ea`, `b5ef059`, `4129de4`,
-`14e9358`, `8ca9ad5`. Pas ce chemin pour `a9fe88c` (il efface un fichier de test), ni pour `98a35d6` et `b324ab1` (tests du moteur, que
-le juge ne lit pas dans `rouges-constates/`).
+121 écarts au départ. Le juge accepte un rejeu : test rouge sur le parent du vert, vert sur le vert ; il solde alors le vert et un rouge
+qui cite ce test. 25 dossiers de preuves sont rangés dans `rouges-constates/` ; le nombre exact d'écarts restants sera compté par la
+fonction du juge sur la tête assemblée. Pas ce chemin pour `a9fe88c` (il efface un fichier de test), ni pour les tests du moteur (le juge ne
+les lit pas dans `rouges-constates/`), ni pour les paires sans code.

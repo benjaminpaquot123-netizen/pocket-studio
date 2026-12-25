@@ -130,6 +130,23 @@ class C18t84AloneTest {
         assertEquals("the loop as before", listOf(true, false, false), after)
     }
 
+    /** The same when the take heard alone is deleted: nothing left to hear alone, the part's loop goes on outside the song. */
+    @Test
+    fun thePartsLoopGoesOnOnceTheSongsTakeIsDeleted() {
+        val vm = open(voice(song = true))
+        vm.toggleTransport(songStep = NativeEngine.OUTSIDE_SONG)
+        pass()
+        vm.listenToTakesAlone(0)
+        pass()
+        val alone = sink.audioOn[0] to sink.inSong
+        vm.removeAudioTrack(0)
+        pass()
+        val after = Triple(vm.alone.value, sink.playing, sink.inSong)
+        end(vm)
+        assertEquals("the take", true to true, alone)
+        assertEquals("the loop as before", Triple(null, true, false), after)
+    }
+
     /** From the song's take alone to the drums alone: the drums loop as always, the take silent. */
     @Test
     fun theDrumsAloneAfterASongsTake() {

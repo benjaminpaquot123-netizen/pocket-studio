@@ -1,3 +1,0 @@
-parent: 892ba1fae8d48bc57769dad28f87efa6905dd4e6
-test: C18t08GuideNavTest#leRemixADejaSaBatterie
-rejoué : 2026-12-24, worktree jetable détaché à 892ba1fae, gradle-file.sh : « java.lang.AssertionError: expected:<DONE_ELSEWHERE> but was:<TODO> » ; vert.xml : le même test sur 1d23c9da1

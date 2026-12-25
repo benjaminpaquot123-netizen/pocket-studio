@@ -24,6 +24,21 @@ class C18t91bBoardRouterTest {
 
     private fun beats(n: Double) = StemSelection("a", VOCALS_STEM, 0, (n * 24_000).toLong())
 
+    /** 178: five beats in 3/4 loop over two bars (six beats): nothing is cut, nothing says so. */
+    @Test
+    fun fiveBeatsInThreeFourAreNotSaidCut() {
+        val r = router(Project(beatsPerBar = 3))
+        r.send(beats(5.0), StemDestination.LivePad(0))
+        assertFalse(r.state.value.message!!, "Coupé" in r.state.value.message!!)
+    }
+
+    @Test
+    fun control_fiveBeatsInFourFourAreSaidCut() {
+        val r = router(Project())
+        r.send(beats(5.0), StemDestination.LivePad(0))
+        assertTrue(r.state.value.message!!, "la boucle dure 4 temps" in r.state.value.message!!)
+    }
+
     private fun kitOn(lanes: IntRange) = Project(
         drums = lanes.fold(DrumPattern(steps = 16)) { d, lane -> d.withSample(lane, PadSample("s$lane.wav", "Son $lane")).toggle(lane, 4) },
         remix = Remix("a", "Ma chanson", songBpm = 120.0),

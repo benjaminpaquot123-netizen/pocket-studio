@@ -209,4 +209,28 @@ class C18t91bLimitsTest {
         assertTrue("the kit starts", answeredFrom(0) { it.drumsToKit() })
     }
 
+    /** 178: « → Live » in a song of three beats a bar: two bars are six beats, not eight. */
+    @Test
+    fun twoBarsToLiveInThreeFourLastSixBeats() {
+        val vm = open(Project(tempoBpm = 120.0, beatsPerBar = 3).sanitized())
+        withSong(vm)
+        vm.stemToLive(0, 2)
+        waitUntil({ "the loop never landed: ${vm.sampleTask.value}" }) { vm.project.value.live.clips.any { it != null } }
+        val pad = vm.project.value.live.clips.firstNotNullOf { it }
+        assertEquals("beats", 6, pad.beats)
+        assertEquals("seconds of sound", 3.0, vm.padSamples.read(pad.file).let { it.data.size / it.channels / 48_000.0 }, 0.01)
+    }
+
+    /** 178: a piece of the song put on a live pad from the stem board, three beats a bar. */
+    @Test
+    fun aPieceOnALivePadInThreeFourLoopsOnWholeBars() {
+        val vm = open(Project(tempoBpm = 120.0, beatsPerBar = 3).sanitized())
+        val beats = listOf(120.0, 0.0).map { bpm ->
+            kotlinx.coroutines.runBlocking(kotlinx.coroutines.Dispatchers.IO) {
+                vm.stemBoardHost.putOnLivePad(Pcm(FloatArray(3 * 48_000 * 2) { 0.2f }, 2, 48_000), "Voix", 0, bpm)
+            }
+            vm.project.value.live.at(0)!!.beats
+        }
+        assertEquals("six beats, at the song's tempo and at the project's", listOf(6, 6), beats)
+    }
 }

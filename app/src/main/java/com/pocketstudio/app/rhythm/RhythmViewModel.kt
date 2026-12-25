@@ -2423,6 +2423,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     internal var takeReplacedHits: MutableMap<Triple<Int, Int, Int>, com.pocketstudio.model.Hit> = HashMap()
     /** The project when the last take began (Refaire of a 303 take puts its curves back). */
     internal var takeStartProject: Project? = null
+    internal var takeEndProject: Project? = null  // C18-remix-53: as it was when the last take ended
+    internal var takeTrack = -1  // C18-remix-84: the track shown when the last take began (-1: gone since)
     internal var takeMetronomeOn = false
     internal var takeAcidRecord = false
     /** Keys pressed during the take, and those it could not keep with why (the first few): its journal line. */

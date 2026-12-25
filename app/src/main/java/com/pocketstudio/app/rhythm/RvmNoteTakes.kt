@@ -5,6 +5,8 @@ import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.RhythmViewModel.Companion.TAKE_EMPTY_MS
 import com.pocketstudio.app.rhythm.RhythmViewModel.TakeGesture
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.AutomationLane
+import com.pocketstudio.model.LinkedNotes
 import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Note
 import com.pocketstudio.model.NoteClip
@@ -49,6 +51,7 @@ internal fun RhythmViewModel.recordTakeBody(source: com.pocketstudio.app.record.
     takeCovered = false
     takeDrops.clear()
     takeStartProject = project.value
+    takeTrack = track
     // The metronome during the take (Réglages › Son), given back as it was at its end.
     takeMetronomeOn = !_transport.value.metronome && com.pocketstudio.app.settings.SettingsStore.state.value.metronomeInTakes
     if (takeMetronomeOn) toggleMetronome()
@@ -104,11 +107,11 @@ internal fun RhythmViewModel.takeEnded(before: Project?) {
         if (takeDrops.isEmpty()) "" else " (non gardé : ${takeDrops.joinToString("; ")})"
     lastTakeReport = report
     AppLog.add(report)
-    if (notes == 0 && takeHits.isEmpty() && !moves) {
+    if (notes == 0 && takeHitCount() == 0 && !moves) {
         // Nothing played: no card to answer, a short line where the take was (not a window).
         _noteTake.value = null
-        if (takeReplacedHits.isNotEmpty() || takeCovered) {
-            // C18T-80: hits were played, all on hits already there: said so, not « Rien n'a été joué ».
+        if (takeCovered) {
+            // C18T-80: hits were played, all inside triplets already there: said so, not « Rien n'a été joué ».
             _notice.value = tr("Ta prise n'a ajouté aucun coup : la grille avait déjà ceux que tu as joués.")
             com.pocketstudio.app.report.Journal.action("Prise sans coup neuf")
             return
@@ -120,9 +123,13 @@ internal fun RhythmViewModel.takeEnded(before: Project?) {
         com.pocketstudio.app.report.Journal.action(if (takeKeys == 0) "Prise vide : rien n'a été joué" else "Prise vide : $takeKeys touches non gardées")
         return
     }
-    _noteTake.value = ui.copy(phase = com.pocketstudio.app.record.TakePhase.DONE, beatsLeft = 0, notes = notes, hits = takeHits.size, moves = moves)
+    _noteTake.value = ui.copy(phase = com.pocketstudio.app.record.TakePhase.DONE, beatsLeft = 0, notes = notes, hits = takeHitCount(), moves = moves)
+    takeEndProject = project.value
     showTheTakesPart()
 }
+
+/** C18-remix-41: the hits the take wrote, those played again over hits already there too (their strength is the take's). */
+internal fun RhythmViewModel.takeHitCount(): Int = takeHits.size + takeReplacedHits.size
 
 /** The tracks of [p] on screen, as [trackLives] names them (the first one, hidden, is not there). */
 internal fun RhythmViewModel.trackKeys(p: Project): Set<String> =
@@ -148,40 +155,90 @@ internal fun RhythmViewModel.forgetPlayedOn(id: Int) {
     heldNotes.values.removeAll { it.track == id }
     takeReplaced.keys.removeAll { it.second == id }
     takeGestures.removeAll { it is TakeGesture.Key && it.id == id }
-    if (!takeNotes.keys.removeAll { it.second == id }) return
-    val ui = _noteTake.value ?: return
-    if (ui.running) return takeCounted()
-    if (takeNotes.values.all { it.isEmpty() } && takeHits.isEmpty() && !ui.moves) return dropTakeCard()
-    _noteTake.value = ui.copy(notes = takeNotes.values.sumOf { it.size })
+    if (takeTrack == id) takeTrack = -1
+    if (takeNotes.keys.removeAll { it.second == id }) takeLost()
 }
 
-/** The take's notes [transform]ed where they are (one undo step, [key] gathers the strengths). */
-internal fun RhythmViewModel.editTakeNotes(key: String?, transform: (Note, Int) -> Note) {
+/** Some of what the take wrote is gone (its track, or its scene): the card says what is left, or goes with the last of it. */
+internal fun RhythmViewModel.takeLost() {
+    val ui = _noteTake.value ?: return
+    if (ui.running) return takeCounted()
+    if (takeNotes.values.all { it.isEmpty() } && takeHitCount() == 0 && !ui.moves) return dropTakeCard()
+    _noteTake.value = ui.copy(notes = takeNotes.values.sumOf { it.size }, hits = takeHitCount())
+}
+
+/**
+ * C18-remix-66: which notes of [clip] (indexes) are the take's in [where], those edited since too: a note neither the
+ * take's as it was nor another one there at the take's end is a take's note that is missing when it is still like it: at least three
+ * of its place, length, pitch and strength are the same, or its length and one more (dragged up and aside).
+ */
+private fun RhythmViewModel.takeNotesIn(where: Pair<Int, Int>, clip: NoteClip): Set<Int> {
+    val missing = takeNotes[where].orEmpty().toMutableList()
+    val found = HashSet<Int>()
+    clip.notes.forEachIndexed { i, n -> if (missing.remove(n)) found += i }
+    if (missing.isEmpty()) return found
+    // The take's end, not its start: arming it may make the loop longer, its notes repeated.
+    val others = (clipIn(takeEndProject, where) ?: return found).let { it.notes + it.hidden }.toMutableList()
+    takeNotes[where].orEmpty().forEach { others.remove(it) }
+    val fresh = clip.notes.indices.filter { it !in found && !others.remove(clip.notes[it]) }.toMutableSet()
+    fun alike(a: Note, b: Note): Int {
+        val same = listOf(a.playedStart == b.playedStart, a.pitch == b.pitch, a.velocity == b.velocity).count { it }
+        return if (a.length == b.length) (same + 1).takeIf { same >= 1 } ?: 0 else same.takeIf { it == 3 } ?: 0
+    }
+    val pairs = missing.indices.flatMap { m -> fresh.map { i -> Triple(m, i, alike(missing[m], clip.notes[i])) } }.filter { it.third > 0 }
+        .sortedWith(compareBy({ -it.third }, { (m, i) -> kotlin.math.abs(missing[m].playedStart - clip.notes[i].playedStart) + kotlin.math.abs(missing[m].pitch - clip.notes[i].pitch) }))
+    val paired = HashSet<Int>()
+    pairs.forEach { (m, i) -> if (m !in paired && fresh.remove(i)) { paired += m; found += i } }
+    return found
+}
+
+/** The notes of [where] (scene, track) in [p]; null when they are not there. */
+private fun clipIn(p: Project?, where: Pair<Int, Int>): NoteClip? {
+    if (p == null || where.first !in p.allScenes.indices || p.instrumentTracks.none { it.id == where.second }) return null
+    return p.sceneView(where.first).track(where.second).notes
+}
+
+/** C18-remix-98: [after] ([before] with the take's notes edited) with the Sub and Basse 2 doubling a track of the take following it. */
+private fun RhythmViewModel.linkedToo(before: Project, after: Project): Project =
+    takeTracks().fold(after) { acc, id -> LinkedNotes.sync(before, acc, id) }
+
+/** The tracks the take wrote in, or took notes out of. */
+private fun RhythmViewModel.takeTracks(): Set<Int> = (takeNotes.keys + takeReplaced.keys).map { it.second }.toSet()
+
+/** [keys] (scene, track) and, in the same scenes, the tracks that doubled theirs in [before]. */
+private fun withFollowers(before: Project, keys: Set<Pair<Int, Int>>): Set<Pair<Int, Int>> =
+    keys + keys.flatMap { (scene, id) -> LinkedNotes.followers(before, id).map { scene to it.id } }
+
+/** The take's notes [transform]ed where they are (one undo step, [key] gathers the strengths). False: none of them is left. */
+internal fun RhythmViewModel.editTakeNotes(key: String?, transform: (Note, Int) -> Note): Boolean {
     val p = project.value
     val updated = HashMap<Pair<Int, Int>, List<Note>>()
     session.edit(key) { q ->
         var out = q
-        takeNotes.forEach { (where, notes) ->
+        takeNotes.keys.forEach { where ->
             val (scene, id) = where
             if (out.instrumentTracks.none { it.id == id } || scene !in out.allScenes.indices) return@forEach
             out = inScene(out, scene) { r ->
                 val t = r.track(id)
                 val ticks = t.notes.ticks
-                val mine = notes.toMutableList()
+                val mine = takeNotesIn(where, t.notes)
                 val next = mutableListOf<Note>()
-                val clip = t.notes.copy(notes = t.notes.notes.map { n ->
-                    val i = mine.indexOf(n)
-                    if (i < 0) n else transform(n, ticks).also { mine.removeAt(i); next += it }
+                val clip = t.notes.copy(notes = t.notes.notes.mapIndexed { i, n ->
+                    if (i !in mine) n else transform(n, ticks).also { next += it }
                 })
                 updated[where] = next
                 r.withTrack(t.copy(notes = clip.sanitized()))
             }
         }
-        out
+        linkedToo(q, out)
     }
-    if (project.value === p) return
-    takeNotes = HashMap(updated)
-    pushTakeNotes(updated.keys)
+    if (project.value !== p) {
+        takeNotes = HashMap(updated)
+        // The notes' state the next edit is looked for from; the curves drawn since stay the user's.
+        takeEndProject = project.value.copy(automation = (takeEndProject ?: p).automation)
+        pushTakeNotes(withFollowers(p, updated.keys))
+    }
+    return updated.values.any { it.isNotEmpty() }
 }
 
 /**
@@ -190,7 +247,8 @@ internal fun RhythmViewModel.editTakeNotes(key: String?, transform: (Note, Int) 
  */
 internal fun RhythmViewModel.takeInTimeBody(strength: Float) {
     val ui = _noteTake.value?.takeIf { it.phase == com.pocketstudio.app.record.TakePhase.DONE && it.canPutInTime } ?: return
-    editTakeNotes("take-in-time") { n, ticks -> n.inTime(NoteClip.TICKS_PER_STEP, strength, ticks) }
+    // C18-remix-66: every note of the take taken out since: nothing to put in time, its card goes.
+    if (!editTakeNotes("take-in-time") { n, ticks -> n.inTime(NoteClip.TICKS_PER_STEP, strength, ticks) }) return keepNoteTake()
     _noteTake.value = ui.copy(strength = strength, tuned = true)
 }
 
@@ -209,6 +267,8 @@ internal fun RhythmViewModel.redoTakeBody() {
     val ui = _noteTake.value?.takeIf { it.phase == com.pocketstudio.app.record.TakePhase.DONE } ?: return
     removeTake()
     _noteTake.value = null
+    // C18-remix-84: on the take's own track, even if another one was chosen since.
+    if (ui.source == com.pocketstudio.app.record.TakeSource.KEYS && hasTrack(takeTrack)) selectTrack(takeTrack)
     if (ui.source != com.pocketstudio.app.record.TakeSource.CAPTURE) recordTake(ui.source, takeSpreads)
 }
 
@@ -217,6 +277,8 @@ internal fun RhythmViewModel.removeTake() {
     val hits = takeHits.toList()
     val replaced = takeReplaced
     val replacedHits = takeReplacedHits
+    val before = project.value
+    val kept = _noteTake.value?.source == com.pocketstudio.app.record.TakeSource.CAPTURE
     session.edit { q ->
         var out = q
         (takeNotes.keys + replaced.keys).forEach { where ->
@@ -224,11 +286,12 @@ internal fun RhythmViewModel.removeTake() {
             if (out.instrumentTracks.none { it.id == id } || scene !in out.allScenes.indices) return@forEach
             out = inScene(out, scene) { r ->
                 val t = r.track(id)
-                val mine = takeNotes[where].orEmpty().toMutableList()
+                val mine = takeNotesIn(where, t.notes)
                 // The take's notes go; the ones it had replaced come back.
-                val kept = t.notes.notes.filter { n -> !mine.remove(n) }
-                val back = replaced[where].orEmpty().filter { it !in kept }
-                r.withTrack(t.copy(notes = t.notes.copy(notes = kept + back).sanitized()))
+                val left = t.notes.notes.filterIndexed { i, _ -> i !in mine }
+                val back = replaced[where].orEmpty().filter { it !in left }
+                val clip = t.notes.copy(notes = left + back).sanitized()
+                r.withTrack(t.copy(notes = if (kept) loopAsBefore(where, clip, r.stepsPerBar) else clip))
             }
         }
         (hits.map { it.first } + replacedHits.keys.map { it.first }).distinct().forEach { scene ->
@@ -242,10 +305,10 @@ internal fun RhythmViewModel.removeTake() {
                 r.copy(drums = d)
             }
         }
-        if (acidBefore != null) out = out.copy(automation = acidBefore.automation)
-        out
+        if (acidBefore != null) out = out.copy(automation = withoutTakeMoves(out.automation, acidBefore.automation, (takeEndProject ?: q).automation))
+        linkedToo(q, out)
     }
-    val scenes = takeNotes.keys + replaced.keys
+    val scenes = withFollowers(before, takeNotes.keys + replaced.keys)
     takeNotes = HashMap()
     takeHits = ArrayList()
     takeReplaced = HashMap()
@@ -263,10 +326,58 @@ internal fun RhythmViewModel.removeTake() {
     if (acidBefore != null) pushAutomation()
 }
 
+/**
+ * C18-remix-49: [clip] without what « Garder ce que je viens de jouer » added in [where], its loop as long as before when
+ * it is that which made it longer; not when the user changed its length since, nor wrote past its old end.
+ */
+private fun RhythmViewModel.loopAsBefore(where: Pair<Int, Int>, clip: NoteClip, stepsPerBar: Int): NoteClip {
+    val start = clipIn(takeStartProject, where) ?: return clip
+    val grown = _keptLoop.value ?: return clip
+    if (clip.steps <= start.steps || barsOf(clip.steps, stepsPerBar) != grown.second) return clip
+    val there = (start.notes + start.hidden).map { it.start to it.pitch }.toSet()
+    if (clip.notes.any { it.start >= start.ticks && (it.start to it.pitch) !in there }) return clip
+    return clip.withSteps(start.steps)
+}
+
+/** C18-remix-53: the curves [now] without what the take wrote between [start] and [end]: those drawn since stay. */
+private fun withoutTakeMoves(now: List<AutomationLane>, start: List<AutomationLane>, end: List<AutomationLane>): List<AutomationLane> {
+    if (now == end) return start
+    return now.mapNotNull { lane ->
+        val was = start.firstOrNull { it.target == lane.target }
+        val wrote = end.firstOrNull { it.target == lane.target }
+        when {
+            wrote == null || wrote == was -> lane
+            lane == wrote -> was
+            else -> {
+                val blank = was ?: AutomationLane(lane.target)
+                // Point by point: one still as the take left it is as before the take.
+                fun back(n: List<Float?>, s: List<Float?>, e: List<Float?>) =
+                    List(maxOf(n.size, s.size)) { i -> if (n.getOrNull(i) == e.getOrNull(i)) s.getOrNull(i) else n.getOrNull(i) }
+                val sameGrid = lane.songPerBeat == wrote.songPerBeat && (was == null || was.songPerBeat == lane.songPerBeat)
+                val left = lane.copy(
+                    values = back(lane.values, blank.values, wrote.values),
+                    sceneValues = (lane.sceneValues.keys + blank.sceneValues.keys).associateWith { s ->
+                        back(lane.sceneValues[s].orEmpty(), blank.sceneValues[s].orEmpty(), wrote.sceneValues[s].orEmpty())
+                    }.filterValues { v -> v.any { it != null } },
+                    songValues = if (sameGrid) back(lane.songValues, blank.songValues, wrote.songValues) else lane.songValues,
+                ).sanitized()
+                left.takeIf { was != null || (it.values + it.sceneValues.values.flatten() + it.songValues).any { v -> v != null } }
+            }
+        }
+    }
+}
+
 /** Notes of tracks in scenes changed by a take to the engine, where it plays them now. */
 internal fun RhythmViewModel.pushTakeNotes(keys: Collection<Pair<Int, Int>>) {
+    // C18-remix-98: « Garder ce que je viens de jouer » pushes its notes before its card is there: the tracks doubling
+    // theirs follow then, in the same undo step.
+    val kept = takeStartProject?.takeIf { _noteTake.value == null }
+    if (kept != null) {
+        session.editQuietly { linkedToo(kept, it) }
+        takeEndProject = project.value
+    }
     val p = project.value
-    keys.forEach { (scene, id) ->
+    (if (kept != null) withFollowers(kept, keys.toSet()) else keys).forEach { (scene, id) ->
         if (p.instrumentTracks.none { it.id == id } || scene !in p.allScenes.indices) return@forEach
         val clip = p.sceneView(scene).track(id).notes
         if (playsNow(LiveSlots.INST + id, scene)) pushNotesNow(clip, id) else if (scene == p.scene) pushNotes(clip, id)
@@ -286,7 +397,7 @@ internal fun RhythmViewModel.takeCounted() {
     val ui = _noteTake.value?.takeIf { it.running }
     _takeCanUndo.value = ui != null && takeGestures.isNotEmpty()
     ui ?: return
-    _noteTake.value = ui.copy(notes = takeNotes.values.sumOf { it.size }, hits = takeHits.size)
+    _noteTake.value = ui.copy(notes = takeNotes.values.sumOf { it.size }, hits = takeHitCount())
 }
 
 /** SONS-56: takes back the last note or hit the take recording now wrote (not written yet). */

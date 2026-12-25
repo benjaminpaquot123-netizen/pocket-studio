@@ -63,6 +63,8 @@ chemin: Clavier, prise dans une boucle pleine | test: T1804FullLoopSaidTest#aTak
 - Garde transverse : 48 classes, 757 tests, verts ; sa partie « langues » est rouge pour ce même test hérité. Rejouée entière sur le dernier commit de code.
 - Sur le dernier commit de code aussi : les 47 `T1804*` et dix classes voisines (124 tests), verts ; `*I18n*` du project-model (14 tests), même seul rouge hérité.
 - Captures regardées en entier : pistes audio en prise (taille normale), piste vide, aucune piste, version supprimée. La capture en grands caractères de la prise n'a pas été redessinée par ces classes : ce cas n'est tenu que par son test. Les images de `app/screenshots` sont à refaire par la CI pour les pistes audio (aucune commitée).
+- Self-test complet du banc, sur le dernier commit de code : vert, 401 verts, 0 rouge, 168 sautés.
+- Fusion en mémoire avec l'intégration : sans conflit.
 
 ## Trouvé en route, non réparé
 

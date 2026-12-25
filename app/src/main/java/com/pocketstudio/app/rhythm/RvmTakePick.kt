@@ -65,6 +65,7 @@ internal fun RhythmViewModel.playFromTakeBody(id: Int) {
     val p = project.value
     val part = if (clip.song) p.partAt(clip.start) else p.firstPartHeard(id) { clip.belongsTo(it.scene) }
     if (part >= 0) {
+        loopPartOff()  // the song was asked for (C18-rythme-373)
         playSongFrom(part, countInBars = 0)
     } else {
         clip.scene?.takeIf { it != p.scene && it in p.allScenes.indices }?.let { scene ->

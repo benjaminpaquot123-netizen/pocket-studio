@@ -157,6 +157,8 @@ class C18t83DepartMorceauTest {
     @Test
     fun theSongListenedToFromMyLiveTakeLeavesThePartLoop() {
         val vm = twoParts()
+        // The take is written without an engine (its clock is the test's), then listened to with it.
+        val engine = NativeEngine.sink
         NativeEngine.sink = null
         vm.toggleWholeSong(); pass(20)
         vm.takeClockForTest = 5; vm.togglePerformance()
@@ -165,6 +167,7 @@ class C18t83DepartMorceauTest {
         vm.takeClockForTest = 40; vm.togglePerformance()
         assertTrue("the take is written", vm.take.value is com.pocketstudio.app.live.TakeUi.Done)
         if (vm.transport.value.playing) { vm.togglePlay(); pass(20) }
+        NativeEngine.sink = engine
         vm.togglePart(); pass(20); vm.togglePart(); pass(20)
         assertTrue("the loop stays lit", vm.loopPart.value)
         vm.listenPerformance()

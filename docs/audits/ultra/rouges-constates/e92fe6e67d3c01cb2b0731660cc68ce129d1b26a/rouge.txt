@@ -1,0 +1,3 @@
+parent: 172c1be0b2fdf07cdf903bfed7567916aedb58f9
+test: C18t13RemixMorceauBougeTest#aPartLengthenedBeforeWhileSingingKeepsTheVoiceOnItsPart
+rejoué : 2026-12-24, worktree jetable détaché à 172c1be0b, gradle-file.sh : « java.lang.AssertionError: sung on part B, which starts at step 64; the voice is at step 32 (song [0, 1] → [0, 1], said: null) » ; vert.xml : le même test sur e92fe6e67

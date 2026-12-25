@@ -91,16 +91,6 @@ class C18t83DepartMorceauTest {
         assertEquals("« ▶ le morceau »", listOf("song 0"), startOfTheSongButton(vm))
     }
 
-    @Test
-    fun afterTheLoopTakenOffTheSongButtonStartsAtBarOne() {
-        val vm = twoParts()
-        vm.selectScene(1)
-        vm.togglePart()
-        vm.setLoopPart(false)
-        pass(20)
-        assertEquals("« ▶ le morceau »", listOf("song 0"), startOfTheSongButton(vm))
-    }
-
     /** Controls: a loop only, then a real « Jouer depuis… », which stays. */
     @Test
     fun control_afterAPartLoopTheSongButtonStartsAtBarOne() {

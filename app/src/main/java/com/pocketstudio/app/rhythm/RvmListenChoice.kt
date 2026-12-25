@@ -71,6 +71,8 @@ internal fun RhythmViewModel.listenFromDropBody() {
     val start = com.pocketstudio.model.FirstListen.startPart(project.value)
     playStartsForTest?.add("listen $start")
     if (start <= 0) toggleSong() else playSongPart(start)
+    // The app picked this start, no hand did: « ▶ le morceau » still starts at bar 1 (C18-rythme-372).
+    playFromChosen = -1
 }
 
 /** « Depuis le début », next to « Écouter »: the whole song from its first bar (playing: from there again). */

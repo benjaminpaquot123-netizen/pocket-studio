@@ -772,6 +772,7 @@ class StemBoardRouter(
      * state is left alone (the chooser shows its own notice).
      */
     fun pieceSound(sel: StemSelection, ready: (Pcm, Double) -> Unit, failed: (String) -> Unit) {
+        if (host.busy()) return failed(tr("Patiente un instant, un son est en cours de préparation."))
         scope.launch {
             val said = try {
                 var bpm = 0.0

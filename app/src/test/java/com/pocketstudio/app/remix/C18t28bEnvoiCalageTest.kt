@@ -142,11 +142,13 @@ class C18t28bEnvoiCalageTest {
         synchronized(sink) { sink.made.clear() }
         vm.stemBoard.send(StemSelection("chanson", 3, 96_000, 192_000), dest)
         waitUntil("the piece never went") { vm.stemBoard.state.value.let { it.busy == null && it.message != null } }
-        println("C18t28b said: ${vm.stemBoard.state.value.message}")
+        val said = vm.stemBoard.state.value.message.toString()
         sink.stretchGate?.countDown()
         waitUntil("the fitting never ended") { !vm.remixStretching.value }
         repeat(60) { idle(); Thread.sleep(5) }  // time to put it right afterwards
-        return synchronized(sink) { sink.made.lastOrNull() }
+        val made = synchronized(sink) { sink.made.lastOrNull() }
+        if (made == null) assertTrue("nothing was put, and the app does not ask to wait: « $said »", "Patiente un instant" in said)
+        return made
     }
 
     private fun fitted(dest: StemDestination, during: Boolean) {

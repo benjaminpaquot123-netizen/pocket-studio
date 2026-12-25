@@ -136,6 +136,23 @@ class C18t28bAttenteTest {
         assertTrue("the song put later starts by itself: ${sink.events.toList()}", !vm.transport.value.playing && "play" !in sink.events)
     }
 
+    /** The same, nothing waited for: the message goes at once, and a song put before the first one is read does not start. */
+    @Test
+    fun undoThenAnotherSongBeforeTheReadEndsDoesNotStartByItself() {
+        val vm = waiting()
+        vm.undo()
+        waitUntil("undo kept the song") { vm.project.value.remix.setId == null }
+        repeat(5) { idle() }
+        assertTrue("the first song is still being read", vm.remixLoading.value)
+        val said = vm.notice.value
+        vm.useSong(stemSet("c18-wait-2"))
+        sink.release.countDown()
+        waitUntil("the second song never loaded") { "stems" in sink.events }
+        repeat(10) { idle() }
+        assertTrue("the song put later starts by itself: ${sink.events.toList()}", !vm.transport.value.playing && "play" !in sink.events)
+        assertTrue("no song any more, and the app still says « $said »", said?.contains("harge") != true)
+    }
+
     @Test
     fun anotherSongPutLaterDoesNotStartByItself() {
         val vm = waiting()

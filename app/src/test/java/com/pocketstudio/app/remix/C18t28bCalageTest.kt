@@ -4,6 +4,7 @@ import android.app.Application
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.projects.CurrentProject
+import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
@@ -120,9 +121,12 @@ class C18t28bCalageTest {
         vm.fillCell()
         idle(20)
         val before = sink.installs(1)
+        AppLog.clear()
         vm.setTempo(100.0)
         idle(100)
         assertTrue("the cell keeps the copy made at 120 BPM: slowed down, it plays lower", sink.installs(1) > before)
+        // The fake engine never makes a stretched copy, the app writes down that it asked for the cell's (slot « r1 »).
+        assertTrue("no copy of the cell was asked for at 100 BPM", AppLog.dump(200).contains("Case Remix : calage au tempo impossible (r1)"))
     }
 
     /** V1-012: put at the project's own tempo, nothing to fit; the tempo moved, the song is fitted to the new one. */

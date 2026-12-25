@@ -54,12 +54,14 @@ class C18t83PriseDecompteTest {
                 zero = -1L
             }
         }
-        override fun micStart(onStart: Boolean, seconds: Int, prerollFrames: Int): Long { preroll = prerollFrames; began = -1L; ended = -1L; armed = true; return 7L }
+        val opened = java.util.concurrent.atomic.AtomicInteger()
+        val closed = java.util.concurrent.atomic.AtomicInteger()
+        override fun micStart(onStart: Boolean, seconds: Int, prerollFrames: Int): Long { opened.incrementAndGet(); preroll = prerollFrames; began = -1L; ended = -1L; armed = true; return 7L }
         override fun micStatus(handle: Long): FloatArray {
             follow()
             return floatArrayOf(if (began < 0) 0f else if (ended >= 0) 2f else 1f, frames().toFloat(), 0.2f)
         }
-        override fun micFinish(handle: Long): FloatArray = FloatArray(preroll + frames().toInt()) { 0.2f }
+        override fun micFinish(handle: Long): FloatArray = FloatArray(preroll + frames().toInt()) { 0.2f }.also { closed.incrementAndGet() }
         override fun sceneSwaps(): Int = 0
         override fun playPosition(): Double = if (zero < 0) -1.0 else (now() - zero) * 8.0 / 1000
         override fun scheduleFrom(target: Long, frame: Long) = Unit
@@ -75,9 +77,15 @@ class C18t83PriseDecompteTest {
     }
 
     private val engine = MicEngine()
+    private var opened: RhythmViewModel? = null
 
     @After
     fun end() {
+        // Every microphone closed and every take written: nothing in the background still needs the engine.
+        opened?.let { vm ->
+            if (vm.audioRecording.value != null) vm.cancelAudioRecording()
+            until("a take is still being written") { !vm.takeSaving.value && engine.opened.get() == engine.closed.get() }
+        }
         NativeEngine.sink = null
         CurrentProject.set(app, RhythmViewModel.PROJECT_ID)
     }
@@ -101,6 +109,7 @@ class C18t83PriseDecompteTest {
         ProjectStore(File(app.filesDir, "projects")).save(id, Project(scenes = listOf(Scene("A", a), Scene("B", a)), scene = 0, drums = a, song = listOf(SongPart(0), SongPart(1))))
         CurrentProject.set(app, id)
         val vm = RhythmViewModel(app)
+        opened = vm
         until("the project never opened") { vm.project.value.song.size == 2 }
         vm.setRecordTarget(RecordTarget(song = true, fromPart = 1))
         return vm
@@ -217,6 +226,7 @@ class C18t83PriseDecompteTest {
         ProjectStore(File(app.filesDir, "projects")).save(id, Project(name = id, scenes = listOf(Scene("A", a), Scene("B", a)), scene = 0, drums = a))
         CurrentProject.set(app, id)
         val vm = RhythmViewModel(app)
+        opened = vm
         until("the project never opened") { vm.project.value.name == id }
         vm.countingIn()
         val track = vm.audioRecording.value!!.track

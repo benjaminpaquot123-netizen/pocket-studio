@@ -73,9 +73,11 @@ internal fun RhythmViewModel.endAloneAfterOnePass(steps: Int) {
 internal fun RhythmViewModel.midiStartBody(fromTop: Boolean) {
     if (_transport.value.playing) {
         if (!fromTop) return
-        // C18-rythme-395: the music starts over, the take of notes goes on.
+        // C18-rythme-395: the music starts over, the take of notes goes on. A microphone take is one stretch of sound, that the
+        // engine ends with the music: kept now, or its end, seen a moment later, stopped the music started again.
+        if (_audioRecording.value?.waiting == false) stopAudioRecording()
         if (_recording.value) endHeldNotes()
-        toggleTransport(songStep = aloneSongStep(), keepTake = true)
+        if (_transport.value.playing) toggleTransport(songStep = aloneSongStep(), keepTake = true)
     }
     if (fromTop) _playFrom.value = 0
     startPlaying(countInBars = 0)

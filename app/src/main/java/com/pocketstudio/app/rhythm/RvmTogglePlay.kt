@@ -124,8 +124,25 @@ internal fun RhythmViewModel.togglePartBody() {
     try { togglePlay() } finally { partPlayAsked = false }
 }
 
+/**
+ * Before a microphone take, a part touched and still waiting for its bar line is shown (C18-rythme-400): the take stops the
+ * music anyway, and its track, or the part it is sung over, is chosen on the part it will really record.
+ */
+private fun RhythmViewModel.stopOnPartPicked() {
+    if (_audioRecording.value != null || _sessionUi.value.pending == null || !_transport.value.playing) return
+    if (_recording.value) stopRecordingTake()
+    if (_transport.value.playing) togglePlay()
+}
+
 /** The top bar's ● on the microphone: the track its take goes on (null: said why). */
-internal fun RhythmViewModel.trackForMicTake(): Int? = micTakeTrack()
+internal fun RhythmViewModel.trackForMicTake(): Int? {
+    stopOnPartPicked()
+    return micTakeTrack()
+}
 
 /** « Refaire mes. [fromBar]-[toBar] » of the take on track [id]. */
-internal fun RhythmViewModel.redoBarsOfTake(id: Int, fromBar: Int, toBar: Int) = recordPunch(id, fromBar, toBar)
+internal fun RhythmViewModel.redoBarsOfTake(id: Int, fromBar: Int, toBar: Int) {
+    if (refusedPassage(id)) return
+    stopOnPartPicked()
+    recordPunch(id, fromBar, toBar)
+}

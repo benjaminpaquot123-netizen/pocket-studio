@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.C18t72StemFilesTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-25T01:17:56.977Z" hostname="vm" time="2.042">
+  <properties/>
+  <testcase name="aNameWithADotAndNoExtensionIsKeptWhole" classname="com.pocketstudio.app.rhythm.C18t72StemFilesTest" time="0.039"/>
+  <testcase name="aLongHindiNameIsNotCutInsideALetter" classname="com.pocketstudio.app.rhythm.C18t72StemFilesTest" time="1.534"/>
+  <testcase name="aFrozenTrackAndAnotherOfItsNameHaveTwoFiles" classname="com.pocketstudio.app.rhythm.C18t72StemFilesTest" time="0.216"/>
+  <testcase name="aFrozenTracksStemHasItsPlainName" classname="com.pocketstudio.app.rhythm.C18t72StemFilesTest" time="0.01"/>
+  <testcase name="theFirstTrackFrozenIsNotSaidEmpty" classname="com.pocketstudio.app.rhythm.C18t72StemFilesTest" time="0.027"/>
+  <testcase name="aVoiceOfAnotherSceneMakesNoSilentFile" classname="com.pocketstudio.app.rhythm.C18t72StemFilesTest" time="0.009"/>
+  <testcase name="theFileSaysTheTracksNameInHindi" classname="com.pocketstudio.app.rhythm.C18t72StemFilesTest" time="0.0"/>
+  <testcase name="aRiserOfAnotherSceneMakesNoSilentFile" classname="com.pocketstudio.app.rhythm.C18t72StemFilesTest" time="0.01"/>
+  <testcase name="control_aRiserOfTheSceneShownHasItsFile" classname="com.pocketstudio.app.rhythm.C18t72StemFilesTest" time="0.001"/>
+  <testcase name="control_aVoiceOfTheSceneShownHasItsFile" classname="com.pocketstudio.app.rhythm.C18t72StemFilesTest" time="0.002"/>
+  <testcase name="control_anEmptyTrackIsSaidEmpty" classname="com.pocketstudio.app.rhythm.C18t72StemFilesTest" time="0.119"/>
+  <testcase name="aVoiceOfTheSongMakesNoSilentFileInASceneExport" classname="com.pocketstudio.app.rhythm.C18t72StemFilesTest" time="0.004"/>
+  <testcase name="control_theExtensionLeaves" classname="com.pocketstudio.app.rhythm.C18t72StemFilesTest" time="0.001"/>
+  <testcase name="control_theFileSaysTheTracksName" classname="com.pocketstudio.app.rhythm.C18t72StemFilesTest" time="0.002"/>
+  <testcase name="aVoiceOfASceneTheSongNeverPlaysMakesNoSilentFile" classname="com.pocketstudio.app.rhythm.C18t72StemFilesTest" time="0.006"/>
+  <testcase name="aRiserOfASceneTheSongNeverPlaysMakesNoSilentFile" classname="com.pocketstudio.app.rhythm.C18t72StemFilesTest" time="0.004"/>
+  <testcase name="aFrozenTrackFullOfNotesIsNotSaidEmpty" classname="com.pocketstudio.app.rhythm.C18t72StemFilesTest" time="0.008"/>
+  <testcase name="control_aTrackWithNotesIsNotListed" classname="com.pocketstudio.app.rhythm.C18t72StemFilesTest" time="0.003"/>
+  <testcase name="aRiserAfterTheLoopsEndMakesNoSilentFile" classname="com.pocketstudio.app.rhythm.C18t72StemFilesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

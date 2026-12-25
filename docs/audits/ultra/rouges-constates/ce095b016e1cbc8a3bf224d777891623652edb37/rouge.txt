@@ -1,0 +1,3 @@
+parent: 394b9fa92ed1bd820225e9ef9705b47e6036fe38
+test: C18t72StemFilesTest#aLongHindiNameIsNotCutInsideALetter
+rejoué : 2026-12-24, worktree jetable détaché à 394b9fa92, gradle-file.sh : « org.junit.ComparisonFailure: expected:<aह[िहिहिहिहिहिहिहिहिहिहि]> but was:<aह[-ह-ह-ह-ह-ह-ह-ह-ह-ह-ह-ह]> » ; vert.xml : le même test sur ce095b016

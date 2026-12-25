@@ -1,0 +1,3 @@
+parent: 4fb24beec991d8a1f138cbf3f400337b98ef255b
+test: C18t46PadPickTest#lyingDownTheLastPadCanBeChosen
+rejoué : 2026-12-24, worktree jetable détaché à 4fb24beec, gradle-file.sh : « java.lang.AssertionError: « pad_pick_15 » : 0.0 dp seen of the 52 dp it needs, scrolls: false » ; vert.xml : le même test sur 363ed31fe

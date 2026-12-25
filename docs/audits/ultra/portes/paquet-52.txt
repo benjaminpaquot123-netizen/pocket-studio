@@ -27,3 +27,13 @@ filtre: c18t base2 C18tN4ImportTempoTest
 filtre: c18t base2 C18tN6LiveRemixTest
 filtre: c18t base2 GestureBudgetTest
 filtre: c18t base2 Zone3Round2Test
+zone: c18t 85 9e1e0d7d515df28d20d07e693c2dfd51b0157241
+filtre: c18t 85 C18t85CoupeTest
+filtre: c18t 85 C18t85DeuxTravauxTest
+filtre: c18t 85 C18t85GelTest
+filtre: c18t 85 C18t85PadEnversTest
+filtre: c18t 85 C18t85PisteGeleeTest
+filtre: c18t 85 C18t85PremierePriseTest
+filtre: c18t 85 C18t85RenduFideleTest
+filtre: c18t 85 C18t85SilenceTest
+filtre: c18t 85 C18t85VolumePriseTest

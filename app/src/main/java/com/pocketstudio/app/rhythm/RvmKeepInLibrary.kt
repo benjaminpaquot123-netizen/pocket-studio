@@ -18,7 +18,6 @@ import kotlinx.coroutines.withContext
  */
 internal fun RhythmViewModel.keepPadInLibraryBody(lane: Int): Boolean {
     val s = project.value.drums.lanes.getOrNull(lane)?.sample ?: return false
-    val bpm = if (s.fitBeats > 0) project.value.tempoBpm else 0.0
     viewModelScope.launch {
         val pcm = readOrNull { padSamples.read(s.file) }
         if (pcm == null || pcm.frames == 0) {
@@ -35,6 +34,8 @@ internal fun RhythmViewModel.keepPadInLibraryBody(lane: Int): Boolean {
             data = FloatArray(src.size) { i -> src[(frames - 1 - i / ch) * ch + i % ch] }
         }
         val cut = Pcm(data, ch, pcm.sampleRate)
+        // C18-rythme-66: fitted to the song's tempo, its file keeps its own: the beats it holds in the time it lasts.
+        val bpm = if (s.fitBeats > 0 && cut.seconds > 0) s.fitBeats * 60.0 / cut.seconds else 0.0
         try {
             val kept = com.pocketstudio.app.library.MySoundLibrary.keep(
                 getApplication(), cut, s.name, com.pocketstudio.model.MySounds.kindOfPad(com.pocketstudio.model.MySounds.padKind(lane), cut.seconds, s.name),

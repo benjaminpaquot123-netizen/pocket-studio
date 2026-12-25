@@ -95,6 +95,21 @@ class C18t88PadsTest {
         assertFalse("« Sur les pads » stays grey for good", vm.slicer.value!!.busy)
     }
 
+    /** A loop of 4 beats fitted to a 120 song, kept in the library: its own tempo is said (90), not the song's. */
+    @Test
+    fun aFittedPadKeptInTheLibraryKeepsItsOwnTempo() {
+        val vm = open()
+        vm.selectPad(0)
+        val loop = tone(4 * 60f / 90f)
+        vm.placeOnPad(loop, "Boucle")
+        waitUntil("the loop never landed") { vm.project.value.drums.lanes[0].sample != null && vm.sampleTask.value !is SampleTask.Busy }
+        vm.session.edit { p -> p.copy(tempoBpm = 120.0, drums = p.drums.withSample(0, p.drums.lanes[0].sample!!.copy(start = 0f, end = 1f, fitBeats = 4))) }
+        val before = MySoundLibrary.sounds.value.map { it.id }.toSet()
+        assertTrue(vm.keepPadInLibrary(0))
+        waitUntil("never kept: ${vm.notice.value}") { MySoundLibrary.sounds.value.any { it.id !in before } }
+        assertEquals("tempo kept", 90.0, MySoundLibrary.sounds.value.first { it.id !in before }.bpm, 1.0)
+    }
+
     /** S14: a cut placed by hand stays when the sensitivity moves. */
     @Test
     fun aCutPlacedByHandStaysWhenTheSensitivityMoves() {

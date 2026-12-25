@@ -1,0 +1,3 @@
+parent: f73a987fba5af5325cb1e430539358e4d9cf5ca7
+test: C18t08GuideMeasureTest#placerChaquePisteToucheDeuxFoisNeDitPasDeMesurer
+rejoué : 2026-12-24, worktree jetable détaché à f73a987fb, gradle-file.sh : « java.lang.AssertionError: done once, no refusal said expected:<[]> but was:<[Rien à changer ici : la piste n'a pas cet effet ou il est déjà réglé.]> » ; vert.xml : le même test sur 892ba1fae

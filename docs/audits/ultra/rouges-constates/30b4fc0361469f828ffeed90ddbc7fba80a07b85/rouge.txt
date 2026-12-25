@@ -1,0 +1,3 @@
+parent: 29cf5232381ed0299e0895b4480489b249f73107
+test: C18tN2ModelTest#aBassoonIsNotTreatedAsABass
+rejoué : 2026-12-24, worktree jetable détaché à 29cf52323, gradle-file.sh : « java.lang.AssertionError: Values should be different. Actual: BASS » ; vert.xml : le même test sur 30b4fc036

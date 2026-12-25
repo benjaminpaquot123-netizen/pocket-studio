@@ -73,6 +73,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import com.pocketstudio.model.PartIntents
 import com.pocketstudio.model.Scene
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.liveGlow
@@ -348,7 +349,10 @@ internal fun storedSceneLabel(shown: String): String {
     val keys = Scene.SECTIONS + Scene.DRUM_LABELS
     keys.firstOrNull { Scene.sectionName(it) == shown }?.let { return it }
     if (shown.endsWith(Scene.ENERGY_SUFFIX)) return storedSceneLabel(shown.removeSuffix(Scene.ENERGY_SUFFIX)) + Scene.ENERGY_SUFFIX
-    val numbered = Regex("""^(.+) (\d+)$""").matchEntire(shown) ?: return shown
+    // The same ends as Scene.shownLabel: « Drop 2 808 », and a course's « Drop B ».
+    val under808 = shown.removeSuffix(PartIntents.BASS_808_SUFFIX)
+    if (under808 != shown && !under808.endsWith(PartIntents.BASS_808_SUFFIX)) return storedSceneLabel(under808) + PartIntents.BASS_808_SUFFIX
+    val numbered = Regex("""^(.+) (\d+|[A-Z])$""").matchEntire(shown) ?: return shown
     val (section, n) = numbered.destructured
     return Scene.SECTIONS.firstOrNull { Scene.sectionName(it) == section }?.let { "$it $n" } ?: shown
 }

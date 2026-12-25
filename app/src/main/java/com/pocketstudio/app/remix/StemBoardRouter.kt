@@ -274,7 +274,7 @@ class StemBoardRouter(
     }
 
     /** [send] without the busy check (a batch of pieces sends them one after the other). */
-    private fun route(sel: StemSelection, dest: StemDestination) {
+    private fun route(sel: StemSelection, dest: StemDestination, copy: Boolean = false) {
         if (sel.frames <= 0) return say(tr("Choisis d'abord un bout de la piste : glisse le doigt sur sa courbe."))
         val p = host.project()
         val french = StemRouting.stemFrench(sel.stem)
@@ -292,13 +292,13 @@ class StemBoardRouter(
             // REV-196 (L23): « → Choisir le pad »: the list of the pads, whatever is free.
             is StemDestination.Pad if dest.ask -> ask(listOf(sel))
             is StemDestination.Pad if dest.pad == null -> {
-                alreadyOnLivePad(sel, p)?.let { (pad, name) ->
+                if (!copy) alreadyOnLivePad(sel, p)?.let { (pad, name) ->
                     // T12-51: a second tap keeps « Voir » (and « Annuler ») of the piece the first one put there.
                     val landed = _state.value.landed?.takeIf { it.sel == sel && it.kind == Landing.Kind.PAD }
                     say(tr("« %1\$s » est déjà sur le pad live %2\$d : pas de copie.", DefaultNames.shownSample(name), pad + 1))
                     return _state.update { it.copy(landed = landed) }
                 }
-                val pad = freeLivePad(p) ?: return ask(listOf(sel))
+                val pad = freeLivePad(p) ?: return if (copy && alreadyOnLivePad(sel, p) != null) say(padsFull()) else ask(listOf(sel))
                 toLivePad(sel, pad, p, Landing.Kind.PAD)
             }
             is StemDestination.Pad -> {
@@ -391,7 +391,7 @@ class StemBoardRouter(
                 }
             }
             is StemDestination.Live -> {
-                val pad = freeLivePad(p) ?: return say(tr("Les 16 pads live sont pris : vides-en un dans Live › Pads."))
+                val pad = freeLivePad(p) ?: return say(padsFull())
                 toLivePad(sel, pad, p, Landing.Kind.LIVE)
             }
             // W6: the live pad the workshop's dock named (« Remplacer » over its sound included).
@@ -806,11 +806,24 @@ class StemBoardRouter(
             null
         }
 
-    override fun sendPieces(sels: List<StemSelection>, dest: StemDestination) {
+    override fun sendPieces(sels: List<StemSelection>, dest: StemDestination) = sendPieces(sels, dest, copy = false)
+
+    /**
+     * V2-001: « Envoyer encore »: [sels], on a pad already, each go on the next empty live pad too. No live pad empty:
+     * said for a piece that is on one already (no sound is offered to be replaced by its copy).
+     */
+    internal fun sendCopies(sels: List<StemSelection>) = sendPieces(sels, StemDestination.Pad(), copy = true)
+
+    /** Whether a live pad is empty: what a copy needs. */
+    internal fun roomForCopies(): Boolean = freeLivePad(host.project()) != null
+
+    private fun padsFull() = tr("Les 16 pads live sont pris : vides-en un dans Live › Pads.")
+
+    private fun sendPieces(sels: List<StemSelection>, dest: StemDestination, copy: Boolean) {
         val pieces = sels.filter { it.frames > 0 }.sortedBy { it.startFrame }
         if (pieces.isEmpty()) return say(tr("Coche d'abord un ou plusieurs bouts."))
-        if (pieces.size == 1 && dest !is StemDestination.Mine) return send(pieces.single(), dest)
         if (refusedBusy()) return
+        if (pieces.size == 1 && dest !is StemDestination.Mine) return route(pieces.single(), dest, copy)
         val p = host.project()
         val french = StemRouting.stemFrench(pieces.first().stem)
         val label = StemRouting.stemLabel(pieces.first().stem)
@@ -818,7 +831,10 @@ class StemBoardRouter(
         if (dest !is StemDestination.Track && longest > PAD_MAX_SECONDS) return say(tooLong(dest, p, pieces.first()))
         when (dest) {
             // Round 3, zone 1, n° 4: the empty live pads, one piece each (by the batch below); none empty: asked.
-            is StemDestination.Pad if dest.ask || freeLivePad(p) == null -> ask(pieces)
+            is StemDestination.Pad if dest.ask || freeLivePad(p) == null -> {
+                val new = if (copy) pieces.filter { alreadyOnLivePad(it, p) == null } else pieces
+                if (new.isEmpty()) say(padsFull()) else ask(new)
+            }
             is StemDestination.Track -> {
                 val span = pieces.last().endFrame - pieces.first().startFrame
                 if (span / StemSelection.SAMPLE_RATE.toDouble() > TRACK_MAX_SECONDS) {
@@ -887,6 +903,10 @@ class StemBoardRouter(
                                 left += sel
                                 continue
                             }
+                            if (copy && freeLivePad(now) == null) {
+                                padsFull().let { if (it !in said) said += it }
+                                continue
+                            }
                             if (dest is StemDestination.Live && k > 0 && !hasLiveRoom(now, sel)) {
                                 val n = pieces.size - k
                                 said += if (toRemixColumn(now, sel)) trCount(n, "Plus de brique libre pour le dernier bout.", "Plus de brique libre pour les %d derniers bouts.", n)
@@ -894,7 +914,7 @@ class StemBoardRouter(
                                 break
                             }
                             _state.update { it.copy(message = null, placed = null) }
-                            route(sel, dest)
+                            route(sel, dest, copy)
                             work?.join()
                             keptAside(_state.value.message)?.let { if (it !in said) said += it }
                         }

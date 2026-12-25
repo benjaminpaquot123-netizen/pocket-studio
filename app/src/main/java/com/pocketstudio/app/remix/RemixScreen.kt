@@ -362,8 +362,11 @@ fun RemixScreen(
         ui.sets.firstOrNull { it.id == asked }?.let { set ->
             workshopOpen = null
             cutBack = null
+            cutAgain = null
+            cutTicks = emptyList()
             // Another song is on the board: neither its cut nor its board waits in front of the one asked for.
-            if (ui.board?.setId != asked) { cutOpen = false; boardOpen = false }
+            // A library song's cut is closed for good: its board would stay in front of the project's own song.
+            if (ui.board?.setId != asked) { cutOpen = false; boardOpen = false; actions.cutClosed() }
             cutSong(set)
         }
         cutAskHandled()

@@ -45,6 +45,11 @@ internal fun RhythmViewModel.toggleRecordBody(notes: Boolean) {
                 project.value.sceneSteps(into) != before.sceneSteps(into)
         }
     }
+    // « ▶ le morceau » without a song plays one pass: the take goes on past its end (C18-rythme-401).
+    if (_transport.value.playing && aloneEndWatch != null) {
+        dropAloneEnd()
+        if (NativeEngine.isAvailable) NativeEngine.armSceneSwap(-1)
+    }
     recordBefore = project.value
     recordDepth = session.undoDepth
     heldNotes.clear()

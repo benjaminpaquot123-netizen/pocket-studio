@@ -77,6 +77,7 @@ internal fun RhythmViewModel.renameKept(kind: String, i: Int, typed: String) {
     val old = list.getOrNull(i) ?: return
     val clean = Favorites.cleanName(typed) ?: return
     if (clean == old.name) return
+    favoritesDelete = null  // C18-rythme-135: « Annuler » next to what is said here must not bring back a sound deleted before
     if (list.withIndex().any { (k, it) -> k != i && it.name == clean }) {
         _notice.value = tr("Un son gardé s'appelle déjà « %s » : choisis un autre nom.", clean)
         _keptNameClash.value = KeptNameClash(kind, clean, -1, i)
@@ -189,7 +190,8 @@ internal fun RhythmViewModel.deleteFavorite(name: String, transform: (Favorites)
     val before = _favorites.value
     editFavorites(transform)
     favoritesDelete = before to _favorites.value
-    _notice.value = tr("Favori « %s » supprimé.", name)
+    favoritesBackSaid[this] = said
+    _notice.value = said
 }
 
 internal fun RhythmViewModel.deleteSynthFavoriteBody(i: Int) = _favorites.value.synth.getOrNull(i)?.let { deleteFavorite(it.name) { f -> f.copy(synth = f.synth.filterIndexed { k, _ -> k != i }) } }
@@ -207,10 +209,21 @@ internal fun RhythmViewModel.undoFavoriteDeleteBody() {
     favoritesDelete = null
     val now = _favorites.value
     val back = Favorites(
+    offerFavoritesBack(before, tr("Favori « %s » supprimé.", name))
+}
+
+/** The notice whose « Annuler » brings the favourites back, by view model: another notice come over it offers nothing. */
+private val favoritesBackSaid = java.util.WeakHashMap<RhythmViewModel, String>()
+
+/** [said], with « Annuler » giving back what the favourites were [before]. */
+internal fun RhythmViewModel.offerFavoritesBack(before: Favorites, said: String) {
         undoneDelete(before.synth, after.synth, now.synth),
         undoneDelete(before.plaits, after.plaits, now.plaits),
         undoneDelete(before.acid, after.acid, now.acid),
     )
+/** « Annuler » is shown with [said] only when it undoes what [said] tells (C18-rythme-135). */
+internal fun RhythmViewModel.favoritesBackWith(said: String?): Boolean = canUndoFavoriteDelete && said != null && favoritesBackSaid[this] == said
+
     if (maxOf(back.synth.size, back.plaits.size, back.acid.size) > Favorites.MAX) {
         _notice.value = tr("Tu as déjà %d favoris de ce son : supprime-en un pour en garder un nouveau.", Favorites.MAX)
         return

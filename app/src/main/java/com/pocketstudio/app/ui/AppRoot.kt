@@ -4949,7 +4949,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
         NoticePlace(overStage = showLive || showPadLive, bottomBarPx = bottomBarPx, takes = rhythmVm.take, spots = spots, asks = asks) {
             NoticeDialog(
                 text = text,
-                undoFavorite = rhythmVm.canUndoFavoriteDelete,
+                undoFavorite = rhythmVm.favoritesBackWith(notice),
                 lengthen = noticeLengthen == text,
                 onClose = {
                     pastEndSong?.let { if (it !in pastEndClosed) pastEndClosed = pastEndClosed + it }
@@ -5948,7 +5948,7 @@ internal fun AcidSoundSheet(vm: RhythmViewModel, close: () -> Unit) {
 @Composable
 private fun FavoriteRemoved(vm: RhythmViewModel) {
     val notice by vm.notice.collectAsStateWithLifecycle()
-    val text = notice?.takeIf { vm.canUndoFavoriteDelete } ?: return
+    val text = notice?.takeIf(vm::favoritesBackWith) ?: return
     Row(Modifier.fillMaxWidth().background(Neon.SurfaceHigh).padding(start = 16.dp, end = 8.dp).testTag("sheet_favorite_removed"), verticalAlignment = Alignment.CenterVertically) {
         Text(text, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.weight(1f).padding(vertical = 8.dp))
         TextButton(onClick = vm::undoFavoriteDelete, modifier = Modifier.testTag("sheet_favorite_undo")) { Text(tr("Annuler"), color = Neon.TextPrimary) }

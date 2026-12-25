@@ -204,5 +204,5 @@ internal fun RhythmViewModel.importLiveBody(pad: Int, uri: Uri) = sampleJob(tr("
         throw UserMessage(tr("Ce fichier n'a pas pu être lu (%s).", e.message ?: tr("format inconnu")))
     }
     AppLog.add("Pad live ${pad + 1} : « $name », ${"%.1f".format(pcm.seconds)} s")
-    padSamples.add(pcm, name)
+    padSamples.add(pcm, name).also { sayFileCut(pcm) }
 }

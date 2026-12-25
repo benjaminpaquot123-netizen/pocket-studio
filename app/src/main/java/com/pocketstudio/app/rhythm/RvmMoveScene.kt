@@ -56,3 +56,15 @@ private fun RhythmViewModel.takeFollowsMove(move: SceneMove) {
     takeEndProject = takeEndProject?.moveScene(move.from, move.to, move.replace)
     if (move.replace) takeLost()
 }
+
+/**
+ * « Ramener » a version (C18-rythme-242): while a take records, the song cannot be swapped, and the button touched
+ * says so (it did nothing at all); else version [index] comes back. The very cases restoreSongVersion refuses.
+ */
+internal fun RhythmViewModel.restoreSongVersionOrSay(index: Int) {
+    if (performanceTaking || _recording.value || _audioRecording.value != null) {
+        _notice.value = tr("Arrête d'abord l'enregistrement pour ramener une version.")
+        return
+    }
+    restoreSongVersion(index)
+}

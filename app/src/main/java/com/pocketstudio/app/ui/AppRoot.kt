@@ -2225,7 +2225,7 @@ fun AppRoot() {
         com.pocketstudio.app.record.SongVersionsSheet(
             versionsProject,
             com.pocketstudio.app.record.SongVersionsActions(
-                restore = { songVersionsOpen = false; rhythmVm.restoreSongVersion(it) }, drop = rhythmVm::dropSongVersion, close = { songVersionsOpen = false },
+                restore = { songVersionsOpen = false; rhythmVm.restoreSongVersionOrSay(it) }, drop = rhythmVm::dropSongVersion, close = { songVersionsOpen = false },
             ),
         )
     }
@@ -5416,7 +5416,7 @@ fun liveActionsOf(
     openTempo = openTempo,
     togglePlay = togglePlay,
     setQuantum = vm::setLiveQuantum,
-    restoreVersion = vm::restoreSongVersion,
+    restoreVersion = { vm.restoreSongVersionOrSay(it) },
     dropVersion = vm::dropSongVersion,
     noteOn = vm::liveNoteOn,
     noteOff = vm::liveNoteOff,
@@ -5556,7 +5556,7 @@ internal fun LivePadsRoute(
     if (versionsOpen) {
         com.pocketstudio.app.record.SongVersionsSheet(
             ui.project,
-            com.pocketstudio.app.record.SongVersionsActions(restore = { versionsOpen = false; vm.restoreSongVersion(it) }, drop = vm::dropSongVersion, close = { versionsOpen = false }),
+            com.pocketstudio.app.record.SongVersionsActions(restore = { versionsOpen = false; vm.restoreSongVersionOrSay(it) }, drop = vm::dropSongVersion, close = { versionsOpen = false }),
         )
     }
 }

@@ -206,6 +206,7 @@ internal fun RhythmViewModel.finishPerformance(end: Int) {
     session.commitQuietEdits(undoTo, performanceDepth)
     markTakeStep()
     performanceDoneDepth = session.undoDepth
+    versionDropsAfterTake.clear()
     performanceDoneId = t.id
     // Undone for good (a new take: no ↷ any more), its pads are let go.
     padsWritings.removeAll { it.replacedIn(before.liveTake) == null }
@@ -325,14 +326,23 @@ internal fun RhythmViewModel.songBarOf(p: Project, elapsed: Int): Int {
  * since (a macro, a send, a pattern edited after it would be what ↶ takes back instead).
  */
 internal fun RhythmViewModel.canUndoPerformanceBody(): Boolean =
-    _take.value is com.pocketstudio.app.live.TakeUi.Done && session.undoDepth == performanceDoneDepth && session.canUndo.value
+    _take.value is com.pocketstudio.app.live.TakeUi.Done && session.canUndo.value && versionsDroppedSinceTake() != null
 
-/** « Annuler » on the written take: the song as it was (only while the take is the last change). */
+/** V2-082: how many song versions were dropped on top of the last take's step (0: it is the last change); null = something else followed it. */
+private fun RhythmViewModel.versionsDroppedSinceTake(): Int? {
+    val more = session.undoDepth - performanceDoneDepth
+    return more.takeIf { it == 0 || (it > 0 && versionDropsAfterTake.getOrNull(it - 1).let { step -> step != null && step === session.undoTop }) }
+}
+
+/** « Annuler » on the written take: the song as it was (only while the take is the last change, but for versions dropped since: they come back with it, and it is said). */
 internal fun RhythmViewModel.undoPerformanceBody() {
     if (_take.value !is com.pocketstudio.app.live.TakeUi.Done) return
-    val alone = canUndoPerformance()
+    val dropped = if (canUndoPerformance()) versionsDroppedSinceTake() else null
     _take.value = com.pocketstudio.app.live.TakeUi.Ready
-    if (alone) undo() else _notice.value = tr("D'autres changements ont suivi la prise : utilise ↶ en haut pour revenir en arrière pas à pas.")
+    if (dropped != null) {
+        repeat(dropped + 1) { undo() }
+        if (dropped > 0) _notice.value = tr("Prise annulée. Ce que tu avais supprimé ensuite est revenu.")
+    } else _notice.value = tr("D'autres changements ont suivi la prise : utilise ↶ en haut pour revenir en arrière pas à pas.")
 }
 
 /**
@@ -366,7 +376,12 @@ internal fun RhythmViewModel.restoreSongVersionBody(index: Int) {
 /** Version [index] forgotten (one undo step). */
 internal fun RhythmViewModel.dropSongVersionBody(index: Int) {
     if (index !in project.value.songVersions.indices) return
+    val since = versionsDroppedSinceTake()
     session.edit { it.dropVersion(index) }
+    if (since != null) {
+        while (versionDropsAfterTake.size > since) versionDropsAfterTake.removeAt(versionDropsAfterTake.lastIndex)
+        versionDropsAfterTake += session.undoTop
+    }
 }
 
 /** Stop during a take: it ends at the bar being played (armed: dropped). */

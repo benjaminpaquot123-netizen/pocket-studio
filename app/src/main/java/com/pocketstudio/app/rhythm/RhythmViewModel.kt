@@ -1675,6 +1675,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** [session.undoDepth] just after the last take was written (its undo step on top). */
     internal var performanceDoneDepth = -1
+    /** V2-082: the undo steps of the song versions dropped right after that take, oldest first ([canUndoPerformance]). */
+    internal val versionDropsAfterTake = ArrayList<Any?>()
     /** The id of the last take written ([Project.liveTake] while the song holds it). */
     internal var performanceDoneId = ""
 

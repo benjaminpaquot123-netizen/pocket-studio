@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.C18t65KitTest" tests="24" skipped="0" failures="2" errors="0" timestamp="2026-12-25T14:51:23.184Z" hostname="vm" time="9.399">
+  <properties/>
+  <testcase name="control_theKitsOfTheModeProSendToSons" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="4.478"/>
+  <testcase name="aLongKitNameOfOneWordIsWhole" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.589"/>
+  <testcase name="aLongKitNameIsNotCutInTheMiddleOfAWord" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.048"/>
+  <testcase name="aKitNameThePadsEndedIsNotCutAgain" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.046"/>
+  <testcase name="theClassicKitChosenIsMarkedInTheSheet" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="1.268"/>
+  <testcase name="aLongKitNameOfOneWordSaysItGoesOn" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.058"/>
+  <testcase name="theTileOfAKitNameThePadsEndedIsMarked" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.076"/>
+  <testcase name="theTileOfAKitOfOneVeryLongWordIsMarked" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.073"/>
+  <testcase name="aKitNameOfOneWordSavedCutSaysItGoesOn" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.041">
+    <failure message="org.junit.ComparisonFailure: expected:&lt;Superpercussionnis[…]&gt; but was:&lt;Superpercussionnis[]&gt;" type="org.junit.ComparisonFailure">org.junit.ComparisonFailure: expected:&lt;Superpercussionnis[…]&gt; but was:&lt;Superpercussionnis[]&gt;
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.pocketstudio.app.rhythm.C18t65KitTest.aKitNameOfOneWordSavedCutSaysItGoesOn(C18t65KitTest.kt:159)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$testWithDisposal$1.evaluate(AndroidComposeTestRule.android.kt:426)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invokeSuspend(AndroidComposeTestRule.android.kt:448)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invokeSuspend(ComposeUiTest.android.kt:689)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy$suspendImpl(IdlingStrategy.android.kt:55)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy(IdlingStrategy.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invokeSuspend(ComposeUiTest.android.kt:686)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+	at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+	at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:665)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:447)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="theTileOfAKitNameSavedCutIsMarked" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.075"/>
+  <testcase name="theKitsOfTheModeSimpleDoNotSendToATabItHasNot" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.077"/>
+  <testcase name="aKitMadeOfOneKindOnlyIsNotNamedAfterIt" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.04"/>
+  <testcase name="aSongsKitIsNamedTheSameWhateverTheStyle" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.039"/>
+  <testcase name="aKitNameSavedCutIsNotCutInTheMiddleOfAWord" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.044">
+    <failure message="org.junit.ComparisonFailure: expected:&lt;Un kit au nom[…]&gt; but was:&lt;Un kit au nom[ vrai]&gt;" type="org.junit.ComparisonFailure">org.junit.ComparisonFailure: expected:&lt;Un kit au nom[…]&gt; but was:&lt;Un kit au nom[ vrai]&gt;
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.pocketstudio.app.rhythm.C18t65KitTest.aKitNameSavedCutIsNotCutInTheMiddleOfAWord(C18t65KitTest.kt:156)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$testWithDisposal$1.evaluate(AndroidComposeTestRule.android.kt:426)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invokeSuspend(AndroidComposeTestRule.android.kt:448)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invokeSuspend(ComposeUiTest.android.kt:689)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy$suspendImpl(IdlingStrategy.android.kt:55)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy(IdlingStrategy.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invokeSuspend(ComposeUiTest.android.kt:686)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+	at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+	at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:665)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:447)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="aCutOnAFreePadLeavesTheTrapKitMarked" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.07"/>
+  <testcase name="control_aKitMadeOfTwoKindsIsNotNamedAfterOne" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.054"/>
+  <testcase name="theClassicKitAfterTheTrapOneIsNamedClassic" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.614"/>
+  <testcase name="theTrapKitChosenIsMarkedInTheSheet" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.669"/>
+  <testcase name="control_aShortKitNameIsWhole" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.039"/>
+  <testcase name="aKitsPadIsNamedOnceInTheInterfacesLanguage" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.042"/>
+  <testcase name="theTileOfAPackOfAVeryLongNameIsMarked" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.069"/>
+  <testcase name="theTileOfAPackOfALongNameIsMarked" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.064"/>
+  <testcase name="theDrillKitChosenIsMarkedInTheSheet" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.639"/>
+  <testcase name="control_theClassicKitIsNamedClassic" classname="com.pocketstudio.app.rhythm.C18t65KitTest" time="0.073"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before C18t65KitTest.aLongKitNameOfOneWordIsWhole
+BenchPristine: Compose's state pump revived before C18t65KitTest.aLongKitNameIsNotCutInTheMiddleOfAWord
+BenchPristine: Compose's state pump revived before C18t65KitTest.aKitNameThePadsEndedIsNotCutAgain
+BenchPristine: Compose's state pump revived before C18t65KitTest.theClassicKitChosenIsMarkedInTheSheet
+BenchPristine: Compose's state pump revived before C18t65KitTest.aLongKitNameOfOneWordSaysItGoesOn
+BenchPristine: Compose's state pump revived before C18t65KitTest.theTileOfAKitNameThePadsEndedIsMarked
+BenchPristine: Compose's state pump revived before C18t65KitTest.theTileOfAKitOfOneVeryLongWordIsMarked
+BenchPristine: Compose's state pump revived before C18t65KitTest.aKitNameOfOneWordSavedCutSaysItGoesOn
+BenchPristine: Compose's state pump revived before C18t65KitTest.theTileOfAKitNameSavedCutIsMarked
+BenchPristine: Compose's state pump revived before C18t65KitTest.theKitsOfTheModeSimpleDoNotSendToATabItHasNot
+BenchPristine: Compose's state pump revived before C18t65KitTest.aKitMadeOfOneKindOnlyIsNotNamedAfterIt
+BenchPristine: Compose's state pump revived before C18t65KitTest.aSongsKitIsNamedTheSameWhateverTheStyle
+BenchPristine: Compose's state pump revived before C18t65KitTest.aKitNameSavedCutIsNotCutInTheMiddleOfAWord
+BenchPristine: Compose's state pump revived before C18t65KitTest.aCutOnAFreePadLeavesTheTrapKitMarked
+BenchPristine: Compose's state pump revived before C18t65KitTest.control_aKitMadeOfTwoKindsIsNotNamedAfterOne
+BenchPristine: Compose's state pump revived before C18t65KitTest.theClassicKitAfterTheTrapOneIsNamedClassic
+BenchPristine: Compose's state pump revived before C18t65KitTest.aKitsPadIsNamedOnceInTheInterfacesLanguage
+BenchPristine: Compose's state pump revived before C18t65KitTest.theTileOfAPackOfAVeryLongNameIsMarked
+BenchPristine: Compose's state pump revived before C18t65KitTest.theTileOfAPackOfALongNameIsMarked
+BenchPristine: Compose's state pump revived before C18t65KitTest.theDrillKitChosenIsMarkedInTheSheet
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

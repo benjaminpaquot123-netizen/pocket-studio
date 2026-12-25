@@ -41,7 +41,7 @@ Deux paires de commits sont mal découpées. Le correctif de 186 (`remixStepsUnt
   val go = if (placed) onSee else if (live) onLive else onDrums.takeIf { drums }
   ```
 
-- **V1-120 et V1-029, dans le Live d'un petit écran.** Le bon pad est choisi et son éditeur ouvert, mais le panneau du Live descend aussitôt tout en bas de cet éditeur (Volume, Vider, Terminé) : à 360 dp et 130 %, vu sur capture, ni le pad ni son nom ne sont à l'écran, il faut remonter. Les tests prouvent le pad choisi et ouvert, pas qu'il est en vue. La cause est dans `LiveScreen.kt:2121`, hors liste. À faire, jamais compilé ni testé : retirer cette ligne
+- **V1-120 et V1-029, dans le Live.** (Vu sur un petit écran ; sans doute pas réservé à lui, l'éditeur étant plus haut que le panneau : estimé, pas mesuré.) Le bon pad est choisi et son éditeur ouvert, mais le panneau du Live descend aussitôt tout en bas de cet éditeur (Volume, Vider, Terminé) : à 360 dp et 130 %, vu sur capture, ni le pad ni son nom ne sont à l'écran, il faut remonter. Les tests prouvent le pad choisi et ouvert, pas qu'il est en vue. La cause est dans `LiveScreen.kt:2121`, hors liste. À faire, jamais compilé ni testé : retirer cette ligne
   ```kotlin
   LaunchedEffect(pads?.editing, scroll.maxValue) { if (pads?.editing != null) scroll.animateScrollTo(scroll.maxValue) }
   ```
@@ -63,6 +63,12 @@ Relecture sur 943d317bac : 0 bloquant, 1 grave, 5 gênes. Tests rouges en e4c404
 - C18-remix-202 : le bloc d'un passage ne montre plus la courbe de la chanson, mais un trait neutre (`C18t49FriseDuPassageTest#aPassagesBlockDoesNotDrawTheSongsCurve`).
 - C18-remix-15 : l'attente n'est plus mise sur le compte d'une séparation annulée quand c'est le téléchargement du modèle de génération qui finit. Corrigé sans test à lui.
 
+## Laissés par la seconde relecture (détails)
+
+- `SeparationService` : quand on attend la fin du téléchargement de génération, l'écran ne donne pas de raison ; après l'annulation du seul téléchargement du modèle de séparation, il parle d'une séparation annulée.
+- « Dans le Live » d'un son du kit : si la bibliothèque se ferme pendant la lecture, la fiche reste sur « … vers le pad live » ; deux touches très rapides peuvent faire une copie.
+- Ouverture quittée pendant la lecture, reprise, puis plantage au montage des écrans : cet essai n'est pas compté, le secours vient un essai plus tard.
+
 ## Tests changés
 
 - `CutStaleMessageTest#theMessageLeavesAloneAndOkStillClosesIt` et `CutLeftThumbD2Test#d3b_sendButtonsStayAfterMessage` attendaient 5 s que le message d'une pose sur un pad parte seul. Ce message porte maintenant « Voir » (V1-120), donc il reste 10 s, comme tout message à bouton de l'appli (`MESSAGE_WITH_ACTION_MS`), puis part seul. La phrase de V1-120 remplace cette durée, citée dans les deux tests ; rien d'autre n'y change.
@@ -77,7 +83,8 @@ Relecture sur 943d317bac : 0 bloquant, 1 grave, 5 gênes. Tests rouges en e4c404
 - Sur 9cea013376 et avant : les anciens tests des fonctions touchées, 358 classes, 1395 tests, 3 rouges : l'instable ci-dessus et les deux tests changés plus haut, verts depuis (rejeu de 44 tests).
 - `:project-model:test` en entier : 2460 tests, 1 sauté, 2 rouges : celui ci-dessus et `dutchAndEnglishWording` (guillemets de `es` et `it`, corrigé en 0f4641dd41, vert depuis). Le modèle n'a pas changé depuis.
 - Sur fa54bd8791 : `C18t49*` et les tests de l'ouverture, de la séparation, du remix et de la planche : 491 tests, verts, sauf la clé ci-dessus.
-- Sur fa54bd8791, `scripts/bench/garde-transverse.sh` en entier : 48 classes, 757 tests, verts ; langues rouges (ci-dessus). Le self-test est joué sur la tête de ce rapport : son résultat est dans la relecture.
+- Sur fa54bd8791, `scripts/bench/garde-transverse.sh` en entier : 48 classes, 757 tests, verts ; langues rouges (ci-dessus). 
+- Sur e42213573e, `scripts/bench/selftest.sh` : 401 verts, 0 rouge, 168 sautés connus. Seul ce rapport a changé depuis.
 - Regardés en entier, à 130 % sur 360 dp, en français : la découpe après une pose dans le Live et sur la batterie, le Live ouvert par « Voir » (défaut ci-dessus), les pads de la batterie, la fiche d'un pad avant et après « Dans le Live », la page Remix, la ligne du temps. Le reste se lit en entier.
 
 ## Pas vérifié
@@ -102,14 +109,14 @@ chemin: Morceau, feuille d'une partie depuis la liste | test: C18t49PartSheetTes
 chemin: Morceau, ligne du temps quittée puis rouverte | test: C18t49AllerVoirTest#theTimelineIsFoundAgainAsItWasLeft
 chemin: Ouverture de l'appli après une sortie rapide | test: C18t49QuitteViteTest#leavingTheAppQuicklyTwiceIsNotTakenForACrash
 
-corrige: C18-remix-89 | gravité: moyen
+ne corrige pas: C18-remix-89 : réglé en partie seulement, voir « En partie »
 corrige: C18-remix-202 | gravité: moyen
 corrige: C18-remix-186 | gravité: moyen
 corrige: C18-remix-15 | gravité: moyen
-corrige: V1-120 | gravité: moyen
+ne corrige pas: V1-120 : dans le Live, le pad choisi reste hors de vue (LiveScreen.kt, hors liste)
 corrige: V1-052 | gravité: moyen
 corrige: V1-078 | gravité: moyen
-corrige: V1-029 | gravité: moyen
+ne corrige pas: V1-029 : dans le Live, le pad choisi reste hors de vue (LiveScreen.kt, hors liste)
 corrige: V1-090 | gravité: moyen
 corrige: V1-111 | gravité: moyen
 corrige: C18-morceau-09 | gravité: moyen

@@ -20,6 +20,22 @@ class C18t88EcrireTest {
         return RhythmViewModel(app).also { it.playingForTest = true; it.session.edit { p -> prepare(p) } }
     }
 
+    /** « Accords » in 3/4: one chord per bar of three beats. */
+    @Test
+    fun chordsInAWaltzFallOnItsBars() {
+        val vm = vm { it.copy(beatsPerBar = 3) }
+        vm.applyProgression(Progression.Pop)
+        assertEquals(listOf(0, 12, 24, 36), vm.project.value.synthNotes.notes.map { it.start / 24 }.distinct())
+    }
+
+    /** The same for the bass line. */
+    @Test
+    fun theBassLineOfAWaltzLastsWholeBars() {
+        val vm = vm { it.copy(beatsPerBar = 3) }
+        vm.applyBassLine(Progression.Pop)
+        assertEquals("four bars of three beats", 48, vm.project.value.synthNotes.steps)
+    }
+
     /** « Écrire une mélodie pour moi »: as many bars as the message says. */
     @Test
     fun theMelodyWrittenForMeHasTheBarsItSays() {

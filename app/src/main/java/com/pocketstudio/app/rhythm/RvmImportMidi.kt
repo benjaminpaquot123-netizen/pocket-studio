@@ -39,8 +39,11 @@ internal fun RhythmViewModel.importMidiBody(uri: Uri) {
             val drumsOnly = content.notes.all { it.channel == com.pocketstudio.model.MidiFile.DRUM_CHANNEL }
             // C18-rythme-46: a frozen track keeps its notes for « Dégeler »; a file of drums alone goes to the pads.
             if (!drumsOnly && refusedFrozen(onto, tr("Piste gelée : « Dégeler » pour modifier ses notes."))) return@launch
+            var leftOut = com.pocketstudio.model.MidiFile.LeftOut()
             session.edit { p ->
-                val read = com.pocketstudio.model.MidiFile.importInto(p, content)
+                val imported = com.pocketstudio.model.MidiFile.importCounted(p, content)
+                leftOut = imported.leftOut
+                val read = imported.project
                 // The melody goes on the track shown (AIL-01): the first one keeps its notes.
                 if (onto == 0 || drumsOnly) read
                 else {
@@ -51,6 +54,13 @@ internal fun RhythmViewModel.importMidiBody(uri: Uri) {
             }
             syncEngine()
             AppLog.add("Import MIDI : ${content.notes.size} notes")
+            // C18-rythme-238: what had no room is said, never dropped in silence.
+            if (leftOut.any) _notice.value = listOfNotNull(
+                tr("Le fichier MIDI n'est pas entré en entier."),
+                leftOut.notes.takeIf { it > 0 }?.let { tr("Notes en trop : %d.", it) },
+                leftOut.channels.takeIf { it > 0 }?.let { tr("Canaux sans piste libre : %d.", it) },
+                leftOut.drumsWithoutPad.takeIf { it > 0 }?.let { tr("Notes de batterie sans pad : %d.", it) },
+            ).joinToString(" ")
             if (!listening()) _transcription.value = SampleTask.Idle
         } catch (e: Exception) {
             // C18-rythme-47: said wherever the user is; a listening under way stays shown as it is.

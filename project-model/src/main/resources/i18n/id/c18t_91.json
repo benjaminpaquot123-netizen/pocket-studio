@@ -1,5 +1,9 @@
 {
   "Mettre « %s » sur les 16 pads de la Batterie": "Taruh “%s” di 16 pad Drum",
   "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "Ambil dari pustaka, dari file, atau dari pad dengan “Mainkan sampel ini di keyboard” di Drum.",
-  "La boucle est pleine (%d notes) : efface des notes pour en ajouter.": "Loop penuh (%d not): hapus beberapa not untuk menambah yang baru."
+  "La boucle est pleine (%d notes) : efface des notes pour en ajouter.": "Loop penuh (%d not): hapus beberapa not untuk menambah yang baru.",
+  "Le fichier MIDI n'est pas entré en entier.": "File MIDI tidak masuk seluruhnya.",
+  "Notes en trop : %d.": "Not berlebih: %d.",
+  "Canaux sans piste libre : %d.": "Kanal tanpa trek kosong: %d.",
+  "Notes de batterie sans pad : %d.": "Not drum tanpa pad: %d."
 }

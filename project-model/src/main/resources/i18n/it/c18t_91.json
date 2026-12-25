@@ -1,5 +1,9 @@
 {
   "Mettre « %s » sur les 16 pads de la Batterie": "Metti “%s” sui 16 pad di Batteria",
   "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "Prendilo dalla libreria, da un file, o da un pad con “Suona questo sample con la tastiera” in Batteria.",
-  "La boucle est pleine (%d notes) : efface des notes pour en ajouter.": "Il loop è pieno (%d note): cancella delle note per aggiungerne altre."
+  "La boucle est pleine (%d notes) : efface des notes pour en ajouter.": "Il loop è pieno (%d note): cancella delle note per aggiungerne altre.",
+  "Le fichier MIDI n'est pas entré en entier.": "Il file MIDI non è entrato per intero.",
+  "Notes en trop : %d.": "Note in eccesso: %d.",
+  "Canaux sans piste libre : %d.": "Canali senza traccia libera: %d.",
+  "Notes de batterie sans pad : %d.": "Note di batteria senza pad: %d."
 }

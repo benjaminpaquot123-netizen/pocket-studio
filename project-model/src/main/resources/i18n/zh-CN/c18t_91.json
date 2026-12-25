@@ -1,5 +1,9 @@
 {
   "Mettre « %s » sur les 16 pads de la Batterie": "把“%s”放到 鼓 的 16 个打击垫上",
   "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "从音色库、文件中选，或者在 鼓 里用打击垫的“在键盘上弹这个采样”。",
-  "La boucle est pleine (%d notes) : efface des notes pour en ajouter.": "循环已满（%d 个音符）：删除一些音符才能添加新的。"
+  "La boucle est pleine (%d notes) : efface des notes pour en ajouter.": "循环已满（%d 个音符）：删除一些音符才能添加新的。",
+  "Le fichier MIDI n'est pas entré en entier.": "MIDI 文件没有完整导入。",
+  "Notes en trop : %d.": "多出的音符：%d。",
+  "Canaux sans piste libre : %d.": "没有空闲轨道的通道：%d。",
+  "Notes de batterie sans pad : %d.": "没有对应打击垫的鼓音符：%d。"
 }

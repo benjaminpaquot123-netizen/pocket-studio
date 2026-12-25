@@ -1,5 +1,9 @@
 {
   "Mettre « %s » sur les 16 pads de la Batterie": "ضع «%s» على بادات الطبول الـ16",
   "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "خذه من المكتبة أو ملف أو باد عبر «اعزف هذه العيّنة على لوحة المفاتيح» في الطبول.",
-  "La boucle est pleine (%d notes) : efface des notes pour en ajouter.": "الحلقة ممتلئة (%d نغمة): احذف نغمات لتضيف غيرها."
+  "La boucle est pleine (%d notes) : efface des notes pour en ajouter.": "الحلقة ممتلئة (%d نغمة): احذف نغمات لتضيف غيرها.",
+  "Le fichier MIDI n'est pas entré en entier.": "لم يدخل ملف MIDI كاملًا.",
+  "Notes en trop : %d.": "نغمات زائدة: %d.",
+  "Canaux sans piste libre : %d.": "قنوات بلا مسار فارغ: %d.",
+  "Notes de batterie sans pad : %d.": "نغمات طبول بلا باد: %d."
 }

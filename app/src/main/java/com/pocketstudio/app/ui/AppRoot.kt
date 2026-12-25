@@ -5905,7 +5905,7 @@ private fun acidSoundBrowser(vm: RhythmViewModel, project: Project, favorites: c
     }?.name,
     // Tuning stays; the volume is the sound's calibrated one unless the user set their own.
     pick = { vm.applyAcidSound(SoundLibrary.withAcidPreset(SoundLibrary.ACID[it].sound, project.acid.sound)); afterPick() },
-    pickFavorite = { vm.applyAcidSound(favorites.acid[it].sound); afterPick() },
+    pickFavorite = { vm.applyAcidFavorite(it); afterPick() },
     deleteFavorite = vm::deleteAcidFavorite,
     random = vm::randomAcid,
     save = { vm.saveAcidFavorite() },
@@ -6110,10 +6110,7 @@ private fun KeptSynthSounds(vm: RhythmViewModel, track: String, done: () -> Unit
             }
         }
         kept.acid.forEachIndexed { i, s ->
-            row(s.name, acid, "library_kept_acid_$i") {
-                vm.applyAcidSound(s.sound)
-                Toast.makeText(context, tr("Nouveau son : %s", s.name), Toast.LENGTH_SHORT).show()
-            }
+            row(s.name, acid, "library_kept_acid_$i") { vm.applyAcidFavorite(i) }
         }
     }
 }

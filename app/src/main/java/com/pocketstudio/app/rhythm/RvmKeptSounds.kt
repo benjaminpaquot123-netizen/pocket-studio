@@ -96,7 +96,11 @@ internal fun RhythmViewModel.renameKept(kind: String, i: Int, typed: String) {
 internal fun RhythmViewModel.confirmKeptAskBody() {
     val a = _keptAsk.value ?: return
     _keptAsk.value = null
-    if (a.kind == "plaits") applyPlaitsFavorite(a.index, confirmed = true) else applySynthFavorite(a.index, confirmed = true)
+    when (a.kind) {
+        "plaits" -> applyPlaitsFavorite(a.index, confirmed = true)
+        "acid" -> applyAcidFavorite(a.index, confirmed = true)
+        else -> applySynthFavorite(a.index, confirmed = true)
+    }
 }
 
 internal fun RhythmViewModel.tunedUnkept(id: Int, plaits: Boolean): Boolean {
@@ -125,6 +129,20 @@ internal fun RhythmViewModel.putKeptFx(id: Int, fx: com.pocketstudio.model.Chann
     session.edit(key) { edited }
     pushMixer()
     pushAutomation()
+}
+
+/**
+ * The effects kept sound [k] puts on its track: its own, none at all when it was kept from a track without effects
+ * (C18-rythme-151), null (the track's stay) for one kept before that was written down.
+ */
+private fun fxOf(k: NamedSound<*>): com.pocketstudio.model.Channel? = k.fx ?: com.pocketstudio.model.Channel().takeIf { k.dry }
+
+/** Kept 303 sound [i]: asked first when it would go over settings made by hand and not kept (C18-rythme-407). */
+internal fun RhythmViewModel.applyAcidFavorite(i: Int, confirmed: Boolean = false) {
+    val k = _favorites.value.acid.getOrNull(i) ?: return
+    if (!confirmed && acidTunedUnkept()) { _keptAsk.value = KeptAsk("acid", i, k.name); return }
+    applyAcidSound(k.sound)
+    saidDone(tr("Nouveau son : %s", k.name))
 }
 
 /** Kept synth sound [i] on the track shown: its sound and its effects, one undo step. */

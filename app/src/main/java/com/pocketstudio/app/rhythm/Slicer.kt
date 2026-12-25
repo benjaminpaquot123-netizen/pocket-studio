@@ -51,12 +51,26 @@ object Slicer {
 
     /** The attacks [found] with the cuts [placed] by hand, [max] at most: an attack on a placed cut is that cut. The cuts by hand all stay, only attacks give way. */
     fun withPlaced(found: List<Float>, placed: List<Float>, max: Int): List<Float> {
-        val others = found.filter { f -> f <= 0f || placed.none { abs(it - f) < SAME } }
-        return (others.take((max - placed.size).coerceAtLeast(1)) + placed).sorted()
+        return (notPlaced(found, placed).take((max - placed.size).coerceAtLeast(1)) + placed).sorted()
     }
 
-    /** The attacks to put beside the cuts [placed] by hand, [max] in all; [find]: the detector, given how many at most (the start included). */
-    fun attacksBeside(placed: List<Float>, max: Int, find: (Int) -> List<Float>): List<Float> = find(max)
+    /**
+     * The attacks to put beside the cuts [placed] by hand, [max] in all; [find]: the detector, given
+     * how many at most (the start included): it keeps the strongest, so fewer are asked until they fit.
+     */
+    fun attacksBeside(placed: List<Float>, max: Int, find: (Int) -> List<Float>): List<Float> {
+        val room = (max - placed.size).coerceAtLeast(1)
+        var asked = max
+        while (true) {
+            val found = find(asked)
+            val over = notPlaced(found, placed).size - room
+            if (over <= 0 || asked <= 1) return found
+            asked = (asked - over).coerceAtLeast(1)
+        }
+    }
+
+    /** The attacks [found] that no cut [placed] by hand is on (the start always counts). */
+    private fun notPlaced(found: List<Float>, placed: List<Float>) = found.filter { f -> f <= 0f || placed.none { abs(it - f) < SAME } }
 
     /** Two cuts nearer than this are the same one. */
     private const val SAME = 0.002f

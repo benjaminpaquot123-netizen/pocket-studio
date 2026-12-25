@@ -1,0 +1,51 @@
+Écran 40 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+onglet « Acid 303 Boucle acide » [sélectionné] @ 103,183
+bouton + «  Piste » @ 281,183
+icône « Partie : A » ▾ @ 82,258
+bouton (étincelles) « Écris-moi une ligne » @ 294,348
+bouton « La » @ 70,449
+bouton « La↓ » @ 133,449
+bouton « La » @ 197,450
+bouton « La » @ 261,450
+bouton « – » @ 325,450
+bouton « La↓ » @ 389,450
+bouton « La » @ 453,450
+bouton « La↓ » @ 517,450
+bouton « La↓ » @ 70,544
+bouton « – » @ 133,544
+bouton « La » @ 197,545
+bouton « La!⌒ » @ 261,545
+bouton « La » @ 325,545
+bouton « – » @ 389,545
+bouton « La » @ 453,545
+bouton « La » @ 517,545
+texte « Touche une case pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence. Appui long : plus fort ou plus doux. » @ 294,639
+bouton (cadenas) « Garder » @ 468,779
+titre « CASE 1 » @ 122,779
+bouton « ? » @ 181,779
+texte « La » [coupé] @ 61,829
+icône (liste) « Chapitres » @ 444,879
+texte « La 303 d'abord Chapitre 2/9 · Étape 2/2 · Facile » @ 207,879
+icône ⌃ @ 531,879
+texte « Ta ligne 303 n'est pas encore celle demandée. À revoir : notes : 12, accents : 5, slides : 3. » @ 294,978
+icône (doigt qui touche) «  Je le fais » @ 485,978
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 120 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -11,6 +11,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.DpRect
 import com.pocketstudio.app.audit.LayoutScan
@@ -173,7 +174,9 @@ class C18t50PadLiveScreenTest {
         compose.onNodeWithTag("padlive_perf").assertDoesNotExist()
         compose.onNodeWithTag("padlive_more").performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag("padlive_party_open").performClick()
+        // T18-01, V2-126 (« J'ouvre les effets de Pad Live : je lis encore le nom de chaque pad. »): the pads keep
+        // their names, so on this short phone « Gros pads » is reached by scrolling the effects.
+        compose.onNodeWithTag("padlive_party_open").performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("padlive_party_leave").performClick()
         compose.waitForIdle()
@@ -189,7 +192,9 @@ class C18t50PadLiveScreenTest {
         compose.waitForIdle()
         compose.onNodeWithTag("padlive_more").performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag("padlive_party_open").performClick()
+        // T18-01, V2-126 (« J'ouvre les effets de Pad Live : je lis encore le nom de chaque pad. »): the pads keep
+        // their names, so on this short phone « Gros pads » is reached by scrolling the effects.
+        compose.onNodeWithTag("padlive_party_open").performScrollTo().performClick()
         compose.waitForIdle()
         take = false
         compose.waitForIdle()

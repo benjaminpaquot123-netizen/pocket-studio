@@ -214,5 +214,11 @@
   "Plus de brique libre pour les %d derniers bouts.|many": "لا توجد قطع فارغة لآخر %d جزءًا.",
   "Transposée de %s demi-tons.|two": "منقول بـ%s نصفي درجة.",
   "Transposée de %s demi-tons.|few": "منقول بـ%s أنصاف درجات.",
-  "Transposée de %s demi-tons.|many": "منقول بـ%s نصف درجة."
+  "Transposée de %s demi-tons.|many": "منقول بـ%s نصف درجة.",
+  "%1$d pistes sur %2$d|two": "المسارات: %1$d من %2$d",
+  "%1$d pistes sur %2$d|few": "المسارات: %1$d من %2$d",
+  "%1$d pistes sur %2$d|many": "المسارات: %1$d من %2$d",
+  "cases à vider : %s|two": "خانتان يجب إفراغهما: %s",
+  "cases à vider : %s|few": "خانات يجب إفراغها: %s",
+  "cases à vider : %s|many": "خانات يجب إفراغها: %s"
 }

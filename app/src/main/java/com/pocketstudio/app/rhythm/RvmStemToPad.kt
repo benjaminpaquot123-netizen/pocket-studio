@@ -1,5 +1,6 @@
 package com.pocketstudio.app.rhythm
 
+import androidx.lifecycle.viewModelScope
 import com.pocketstudio.app.audio.AudioDecoder
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.rhythm.RhythmViewModel.Companion.STEM_LABELS
@@ -7,11 +8,15 @@ import com.pocketstudio.app.rhythm.RhythmViewModel.RemixCut
 import com.pocketstudio.app.rhythm.RhythmViewModel.StemPadAsk
 import com.pocketstudio.app.rhythm.RhythmViewModel.UserMessage
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.engine.NativeStems
 import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.model.DrumPattern
 import com.pocketstudio.model.PadSample
 import com.pocketstudio.model.RemixVoice
 import com.pocketstudio.model.i18n.tr
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 // A piece of the song on a pad. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
@@ -41,9 +46,29 @@ internal fun RhythmViewModel.dismissStemPadAskBody() {
     _stemPadAsk.value = null
 }
 
+/** The stems of the project's own song, once read (null: not yet, or another song's are still there). */
+internal fun RhythmViewModel.songStems(): NativeStems? = stems?.takeIf { stemsId == project.value.remix.setId }
+
+/** C18-remix-147: asked while the song is being read: [then] runs once it is ready, and the wait is shown. */
+internal fun RhythmViewModel.whenSongRead(then: () -> Unit) {
+    val id = project.value.remix.setId ?: return
+    if (stemsJob == null) pushRemix()  // nothing reads it (its last reading failed): once more
+    if (stemsJob == null) {
+        _sampleTask.value = SampleTask.Failed(tr("Les pistes de cette chanson ne sont plus sur l'appareil : sépare-la à nouveau."))
+        return
+    }
+    _sampleTask.value = SampleTask.Busy(tr("Chargement des pistes…"), false)
+    viewModelScope.launch {
+        while (songStems() == null) (stemsJob ?: break).join()
+        _sampleTask.value = SampleTask.Idle
+        // Not read: the loading said why. Another song chosen meanwhile: nothing of it is cut.
+        if (project.value.remix.setId == id && songStems() != null) then()
+    }
+}
+
 internal fun RhythmViewModel.cutToPad(stem: Int, bars: Int, lane: Int) {
-    val source = stems ?: return
     if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return
+    val source = songStems() ?: return whenSongRead { cutToPad(stem, bars, lane) }
     val r = project.value.remix
     val count = r.barFrames(OfflineExport.SAMPLE_RATE) * bars
     if (count <= 0) return
@@ -77,6 +102,22 @@ internal fun RhythmViewModel.cutDone(lane: Int, replaced: String) {
         if (simpleMode()) tr("« %1\$s » remplace « %2\$s » sur le pad %3\$d (la flèche retour le remet). Pose-le dans Rythme, sur la partie de ton choix.", shown, replaced, lane + 1)
         else tr("« %1\$s » remplace « %2\$s » sur le pad %3\$d (la flèche retour le remet). Pose-le dans Batterie, sur la partie de ton choix.", shown, replaced, lane + 1),
     )
+}
+
+/**
+ * C18-remix-85: the card of the last cut speaks of one sound: it leaves as soon as its pad holds another one
+ * (a new sound, « Annuler », another project version), so it never sets a sound it does not name.
+ */
+internal fun RhythmViewModel.watchCutCard() {
+    viewModelScope.launch {
+        _remixCut.collectLatest { card ->
+            fun file() = card?.let { project.value.drums.lanes.getOrNull(it.lane)?.sample?.file }
+            if (card == null) return@collectLatest
+            val own = file()
+            project.first { file() != own }
+            _remixCut.compareAndSet(card, null)
+        }
+    }
 }
 
 /** The last cut's start, end and fades ([remixCut]'s pad), one undo step per drag. */

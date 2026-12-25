@@ -130,4 +130,18 @@ class C18t83MorceauSeulTest {
         vm.stopAlone()
         assertEquals("the part touched is still the one to come", 1, vm.sessionUi.value.queued)
     }
+
+    /** A part picked meanwhile (not a song part): it is the one that plays, the song does not take over. */
+    @Test
+    fun aPartPickedMeanwhileIsNotLeftForTheSong() {
+        val vm = songPlaying()
+        vm.toggleAlone(AloneTarget.ofKey("pad:0"))
+        idle()
+        vm.selectScene(1)
+        assertEquals("part B waits", 1, vm.sessionUi.value.pending)
+        vm.stopAlone()
+        idle()
+        assertEquals("the song took over the part picked", -1, vm.sessionUi.value.songIndex)
+        assertEquals("part B still comes", 1, vm.sessionUi.value.pending)
+    }
 }

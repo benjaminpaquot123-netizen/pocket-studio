@@ -222,8 +222,11 @@ fun AudioTracksScreen(ui: AudioTracksUi, actions: AudioTracksActions, modifier: 
         val under = target && ui.tracks.first().clip == null
         fun cards(targetUnder: Boolean) = ui.tracks.mapIndexed { i, t ->
             @Composable {
-                if (i == 0 && targetUnder) Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { TrackCard(t, ui, actions); TargetCard(ui, actions) }
-                else TrackCard(t, ui, actions)
+                // The same place in the tree either way: the card keeps what it awaits when its take lands (V1-032).
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    TrackCard(t, ui, actions)
+                    if (i == 0 && targetUnder) TargetCard(ui, actions)
+                }
             }
         } +
             listOfNotNull(

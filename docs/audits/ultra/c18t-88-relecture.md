@@ -13,7 +13,7 @@ Six relectures, chacune par un sous-agent neuf, par lecture du code seulement. �
    - Petits : marge de 119,5 à 120 s, import d'un pack de sons. Écrits dans les limites du rapport.
 2. Sur 9a4f47b129 : 0 bloquant, 0 grave.
    - Moyens : dans la grille Live, « Annuler » et « Rétablir » transposaient la 303 d'une autre partie ; une cellule en attente gardait d'anciennes notes. Réparés (f9122cc19b, 054d8652b5).
-   - Petit : les attaques les plus faibles doivent céder la place d'abord. Réparé, mêmes commits (18f84cf624, 25dedc8915).
+   - Petit : les attaques les plus faibles doivent céder la place d'abord. Réparé, mêmes commits (f9122cc19b, 054d8652b5).
 3. Sur 054d8652b5 : 0 bloquant, 0 grave.
    - Petits, neufs : courbes perdues au lancement d'une cellule en attente ; ligne vide quand la partie jouée est retirée ; trop de recherches d'attaques. Réparés (d7ca551be2, b90d74a228), et avec eux la 303 retirée pendant que sa cellule attend, déjà là.
    - Petits, déjà là : coupe posée pendant la recherche, fenêtre d'environ 30 ms au lancement. Dans les limites.

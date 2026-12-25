@@ -168,6 +168,7 @@ import com.pocketstudio.app.recette.RecetteScreen
 import com.pocketstudio.app.recette.RecetteViewModel
 import com.pocketstudio.app.rhythm.forgetWaitingPlay
 import com.pocketstudio.app.rhythm.PadSoundUi
+import com.pocketstudio.app.rhythm.redoBarsOfTake
 import com.pocketstudio.app.rhythm.refusedPassage
 import com.pocketstudio.app.rhythm.RhythmActions
 import com.pocketstudio.app.rhythm.RhythmScreen
@@ -178,6 +179,7 @@ import com.pocketstudio.app.rhythm.favoritesBackWith
 import com.pocketstudio.app.rhythm.restoreSongVersionOrSay
 import com.pocketstudio.app.rhythm.soundChosenOn
 import com.pocketstudio.app.rhythm.toggleSliceMarkerIn
+import com.pocketstudio.app.rhythm.trackForMicTake
 import com.pocketstudio.app.studio.StudioScreen
 import com.pocketstudio.app.synth.SynthActions
 import com.pocketstudio.app.synth.SynthScreen
@@ -1928,7 +1930,7 @@ fun AppRoot() {
         audioPunch = null
         when {
             !granted -> { permissionHelp = MIC_REFUSED; rhythmVm.micTakeRefused() }
-            punch != null -> rhythmVm.recordPunch(punch[0], punch[1], punch[2])
+            punch != null -> rhythmVm.redoBarsOfTake(punch[0], punch[1], punch[2])
             else -> rhythmVm.recordAudio(audioRecordTrack)
         }
     }
@@ -2107,7 +2109,7 @@ fun AppRoot() {
     }
     // A take of the microphone on its track (made when there is none), the permission asked first.
     val startMicTake: () -> Unit = {
-        rhythmVm.micTakeTrack()?.let { id ->
+        rhythmVm.trackForMicTake()?.let { id ->
             if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
                 rhythmVm.recordAudio(id)
             } else {
@@ -4562,7 +4564,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                         realign = rhythmVm::realignTake,
                                         punch = { id, from, to ->
                                             if (rhythmVm.refusedPassage(id)) { /* said on screen */ } else if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-                                                rhythmVm.recordPunch(id, from, to)
+                                                rhythmVm.redoBarsOfTake(id, from, to)
                                             } else {
                                                 audioPunch = "$id,$from,$to"
                                                 audioMicPermission.launch(Manifest.permission.RECORD_AUDIO)

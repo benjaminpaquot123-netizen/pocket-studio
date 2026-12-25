@@ -123,3 +123,9 @@ internal fun RhythmViewModel.togglePartBody() {
     partPlayAsked = true
     try { togglePlay() } finally { partPlayAsked = false }
 }
+
+/** The top bar's ● on the microphone: the track its take goes on (null: said why). */
+internal fun RhythmViewModel.trackForMicTake(): Int? = micTakeTrack()
+
+/** « Refaire mes. [fromBar]-[toBar] » of the take on track [id]. */
+internal fun RhythmViewModel.redoBarsOfTake(id: Int, fromBar: Int, toBar: Int) = recordPunch(id, fromBar, toBar)

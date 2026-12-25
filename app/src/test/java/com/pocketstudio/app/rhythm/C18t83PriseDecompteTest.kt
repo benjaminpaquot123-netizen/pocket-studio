@@ -206,4 +206,71 @@ class C18t83PriseDecompteTest {
         assertEquals("the music stopped", com.pocketstudio.app.ui.NamedPlays(part = false, song = false),
             com.pocketstudio.app.ui.namedPlays(playing = false, loopPart = true, hasSong = true, takeOn = true))
     }
+
+    // ---- a part picked, still waiting for its bar line, then a microphone take ----
+
+    /** No song: a first take kept on part A, whose loop plays again; part B is touched and waits. */
+    private fun takeOnAThenBTouched(): Pair<RhythmViewModel, Int> {
+        NativeEngine.sink = engine
+        val id = "c18t83-picked-${System.nanoTime()}"
+        val a = DrumPattern().toggle(0, 0)
+        ProjectStore(File(app.filesDir, "projects")).save(id, Project(name = id, scenes = listOf(Scene("A", a), Scene("B", a)), scene = 0, drums = a))
+        CurrentProject.set(app, id)
+        val vm = RhythmViewModel(app)
+        until("the project never opened") { vm.project.value.name == id }
+        vm.countingIn()
+        val track = vm.audioRecording.value!!.track
+        until("never recorded") { vm.audioRecording.value?.waiting == false }
+        pass(5_000)
+        vm.stopAudioRecording()
+        until("the take is not kept") { vm.clipOf(track) != null }
+        vm.togglePlay()
+        pass(100)
+        vm.selectScene(1)
+        assertEquals("part B waits", 1, vm.sessionUi.value.pending)
+        return vm to track
+    }
+
+    private fun RhythmViewModel.clipOf(track: Int) = project.value.audioTracks.firstOrNull { it.id == track }?.clip
+
+    @Test
+    fun aTakeOnThePartJustTouchedNeverReplacesTheOneOfThePartHeard() {
+        val (vm, track) = takeOnAThenBTouched()
+        val first = vm.clipOf(track)
+        val chosen = vm.trackForMicTake()
+        assertFalse("part A's take would be replaced", chosen == null || chosen == track)
+        vm.recordAudio(chosen!!)
+        until("never recorded") { vm.audioRecording.value?.waiting == false }
+        pass(3_000)
+        vm.stopAudioRecording()
+        until("the second take is not kept") { vm.clipOf(chosen) != null }
+        assertEquals("part A's take", first, vm.clipOf(track))
+        assertEquals("the new take is on part B", 1, vm.clipOf(chosen)?.scene)
+    }
+
+    @Test
+    fun barsSungAgainArePlayedOverTheirOwnPart() {
+        val (vm, track) = takeOnAThenBTouched()
+        vm.redoBarsOfTake(track, 1, 1)
+        until("the take never started") { vm.audioRecording.value != null }
+        assertEquals("the part of the take sung again", 0, vm.project.value.scene)
+        vm.cancelAudioRecording()
+    }
+
+    // ---- the other machine's Start during a microphone take ----
+
+    @Test
+    fun aStartFromTheOtherMachineKeepsTheMicrophoneTakeAndPlays() {
+        val vm = open().countingIn()
+        val track = vm.audioRecording.value!!.track
+        until("never recorded") { vm.audioRecording.value?.waiting == false }
+        pass(3_000)
+        vm.midiStart(fromTop = true)
+        pass(1_000)
+        assertTrue("the music plays from the top", vm.transport.value.playing)
+        assertEquals("from the song's first part", 0, vm.sessionUi.value.songIndex)
+        until("the take is not kept") { vm.clipOf(track) != null }
+        assertTrue("the music goes on once the take is kept", vm.transport.value.playing)
+        vm.togglePlay()
+    }
 }

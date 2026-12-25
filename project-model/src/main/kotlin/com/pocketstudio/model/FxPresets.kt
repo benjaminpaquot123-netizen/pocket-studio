@@ -174,7 +174,8 @@ enum class SoundKind(val label: String) {
 
         /** From a track's name (« Basse », « Nappe / accords », « Lead »…), if it says. */
         fun ofName(name: String): SoundKind? {
-            val n = name.lowercase()
+            // « Basson », « Bassoon »: a wind instrument, not a bass.
+            val n = TrackRoles.withoutBassoon(name)
             return when {
                 listOf("bass", "basse", "808", "sub").any { it in n } -> BASS
                 listOf("nappe", "pad", "accord", "chord").any { it in n } -> PAD

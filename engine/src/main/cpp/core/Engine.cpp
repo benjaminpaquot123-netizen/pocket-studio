@@ -204,11 +204,15 @@ void Engine::applyCommand(const Command& command) {
                 stopTransport(outTotal_);
             }
             break;
-        case CommandType::SetTempo:
+        case CommandType::SetTempo: {
+            const double oldStep = sequencer_.samplesPerStep();
             sequencer_.setTempo(command.value);
+            // The song waiting for its bar still comes in with it.
+            if (sequencer_.running()) stems_.retime(lastTransport_ + 1, oldStep, sequencer_.samplesPerStep());
             // A loop refitted to this tempo may arrive in the same block: it is fitted to the new beat.
             clips_.setBeatFrames(sequencer_.samplesPerStep() * Sequencer::kStepsPerBeat);
             break;
+        }
         case CommandType::SetKitVersion:
             if (std::isfinite(command.value)) drums_.setVersion(static_cast<int>(std::lround(command.value)));
             break;
@@ -791,7 +795,7 @@ void Engine::applyCommand(const Command& command) {
             }
             break;
         case CommandType::SetStemStart:
-            stems_.setStartFrame(command.a);
+            stems_.setStartFrame(command.a, command.b);
             break;
         case CommandType::SetStemClip:
             stems_.setClipField(command.a >> 16, (command.a >> 8) & 0xff, command.a & 0xff, command.b);

@@ -281,7 +281,7 @@ fun SynthScreen(
     val harmonyRequester = remember { BringIntoViewRequester() }
     var harmonyBelow by remember(showNotes) { mutableStateOf(false) }
     val harmonyFoot = with(LocalDensity.current) { 48.dp.toPx() }
-    val settingsShown = !(simple && tracks != null) && hasSettings(instrument)
+    val settingsShown = !(simple && tracks != null) && hasSettings(instrument, tracks)
     val glides = com.pocketstudio.app.instruments.rememberGlides()
     val modulates = modulates(instrument, tracks)
     val scope = rememberCoroutineScope()
@@ -434,7 +434,7 @@ fun SynthScreen(
                 }
                 // The same sound sections, in the same order, as in Clavier mode.
                 SoundArea(trackSounds.bringIntoViewRequester(soundRequester)) {
-                    SoundSections(patch, actions, instrument, browser, advanced, effects, simpleSound = tracks?.takeIf { simple }, trackKey = tracks?.selected, glides = glides, settingsModifier = Modifier.bringIntoViewRequester(settingsRequester)) { advanced = it }
+                    SoundSections(patch, actions, instrument, browser, advanced, effects, simpleSound = tracks?.takeIf { simple }, trackKey = tracks?.selected, settings = settingsShown, glides = glides, settingsModifier = Modifier.bringIntoViewRequester(settingsRequester)) { advanced = it }
                 }
                 Spacer(Modifier.height(floatRoom))
             }
@@ -468,7 +468,7 @@ fun SynthScreen(
                     if (tall && !chordPads && keyLayout == KeyLayout.Scale) notes?.actions?.setHarmony?.let { KeyChooser(harmony, english, it) }
                     if (!simple) play?.let { PlayPanel(it, playActions, compact = true, modulates = modulates) }
                     else play?.takeIf { it.sustain || it.arp.on }?.let { Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { LitPlayChips(it, playActions) } }
-                    SoundArea(Modifier) { SoundSections(patch, actions, instrument, browser, advanced, effects, simpleSound = tracks?.takeIf { simple }, trackKey = tracks?.selected, glides = glides) { advanced = it } }
+                    SoundArea(Modifier) { SoundSections(patch, actions, instrument, browser, advanced, effects, simpleSound = tracks?.takeIf { simple }, trackKey = tracks?.selected, settings = settingsShown, glides = glides) { advanced = it } }
                 }
                 val keys: @Composable () -> Unit = {
                     if (chordPads) {
@@ -548,7 +548,7 @@ fun SynthScreen(
                 }
                 // The same sound sections, in the same order, as in Notes mode.
                 SoundArea(trackSounds) {
-                    SoundSections(patch, actions, instrument, browser, advanced, effects, simpleSound = tracks?.takeIf { simple }, trackKey = tracks?.selected, glides = glides) { advanced = it }
+                    SoundSections(patch, actions, instrument, browser, advanced, effects, simpleSound = tracks?.takeIf { simple }, trackKey = tracks?.selected, settings = settingsShown, glides = glides) { advanced = it }
                 }
                 Spacer(Modifier.height(floatRoom))
             }
@@ -617,8 +617,23 @@ private fun BackWhenSeen(content: @Composable () -> Unit) {
     }
 }
 
-/** The synth's own « Réglages du son » card is shown: no instrument in its place, nor the other engine (its settings are its own). */
-private fun hasSettings(instrument: InstrumentUi?): Boolean = instrument?.current == null && instrument?.synthEngine != 1
+/**
+ * The synth's own « Réglages du son » card is shown: the track plays that synth (C18-rythme-339: it stayed for a sample,
+ * a real instrument or the 808, which it does not change), or will until its sound is loaded.
+ */
+private fun hasSettings(instrument: InstrumentUi?, tracks: TracksUi?): Boolean = instrument == null || when {
+    instrument.current != null -> false
+    instrument.synthEngine == InstrumentTrack.ENGINE_SAMPLED -> instrument.sampled.file == null
+    instrument.synthEngine == InstrumentTrack.ENGINE_MULTI -> !multiLoaded(instrument, tracks)
+    else -> instrument.synthEngine == InstrumentTrack.ENGINE_SYNTH
+}
+
+private fun multiLoaded(instrument: InstrumentUi, tracks: TracksUi?): Boolean {
+    val pack = tracks?.tracks?.firstOrNull { it.id == tracks.selected }?.multi?.pack ?: return false
+    // Its download or its reading still going on: the synth is heard meanwhile.
+    val state = instrument.real?.items?.firstOrNull { it.entry.pack == pack }?.state
+    return state == null || state == com.pocketstudio.app.instruments.RealState.Ready(loading = false)
+}
 
 /**
  * C18T-75 (C18-rythme-345): « Modul. » is heard on the track shown: its own sound or one of its layers is the synth or
@@ -659,6 +674,8 @@ private fun SoundSections(
     simpleSound: TracksUi? = null,
     settingsModifier: Modifier = Modifier,
     trackKey: Any? = null,
+    /** The synth's own settings are heard on this track ([hasSettings]). */
+    settings: Boolean,
     glides: MutableMap<String, Float>,
     setAdvanced: (Boolean) -> Unit,
 ) {
@@ -669,7 +686,7 @@ private fun SoundSections(
     instrument?.let { BackWhenSeen { InstrumentPanel(it, trackKey, glides) } }
     if (instrument?.current == null) {
         BackWhenSeen { PresetsCard(patch, actions, browser) }
-        if (hasSettings(instrument)) SoundCard(patch, actions, advanced, setAdvanced, settingsModifier)
+        if (settings) SoundCard(patch, actions, advanced, setAdvanced, settingsModifier)
     }
     // The track's effects, right after its sound, in every mode.
     effects?.let { com.pocketstudio.app.mixer.EffectsCard(it) }

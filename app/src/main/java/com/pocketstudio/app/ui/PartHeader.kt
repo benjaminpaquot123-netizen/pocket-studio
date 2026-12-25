@@ -61,7 +61,7 @@ private fun headerOf(p: Project, playing: Boolean, songPlaying: Boolean, loopPar
             PartHeaderUi(title, tr("%s arrive à la prochaine mesure…", p.sceneTitle(waiting)), loop = loopPart)
         armedBySelf && playing -> PartHeaderUi(title, tr("Elle tourne en boucle pendant que tu la modifies. ⟳ Boucler, en haut, pour reprendre le morceau."), loop = true)
         loopPart && hasSong -> PartHeaderUi(title, tr("En boucle (⟳ Boucler). ▶ joue cette partie seule."), loop = true)
-        songPlaying -> PartHeaderUi(title, tr("Le morceau joue : touche la grille et cette partie reste sous tes doigts, en boucle."))
+        songPlaying -> PartHeaderUi(title, tr("Le morceau joue : modifie cette partie et elle reste sous tes doigts, en boucle."))
         else -> PartHeaderUi(title)
     }
 }

@@ -1,1 +1,3 @@
-{}
+{
+  "« %s » n'a pas pu être lu : sa piste joue un son de synthé. Choisis-le à nouveau, ou supprime son pack dans la bibliothèque et retélécharge-le.": "Nie udało się odczytać „%s”: ścieżka gra dźwiękiem syntezatora. Wybierz go ponownie albo usuń jego paczkę w bibliotece i pobierz ją jeszcze raz."
+}

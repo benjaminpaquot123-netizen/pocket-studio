@@ -16,9 +16,12 @@ import com.pocketstudio.model.tuto.TutoChecks.tripletsDone
 import com.pocketstudio.model.tuto.TutoChecks.hatBars
 import com.pocketstudio.model.tuto.TutoChecks.hatsSwing
 import com.pocketstudio.model.tuto.TutoChecks.laneExtras
-import com.pocketstudio.model.tuto.TutoChecks.laneMatches
+import com.pocketstudio.model.tuto.TutoChecks.laneLaid
 import com.pocketstudio.model.tuto.TutoChecks.laneOf
 import com.pocketstudio.model.tuto.TutoChecks.lanesOf
+import com.pocketstudio.model.tuto.TutoChecks.padsPlaying
+import com.pocketstudio.model.tuto.TutoChecks.padFor
+import com.pocketstudio.model.tuto.TutoChecks.heldByAnother
 import com.pocketstudio.model.tuto.TutoChecks.leftToLater
 import com.pocketstudio.model.tuto.TutoChecks.loopBefore
 import com.pocketstudio.model.tuto.TutoChecks.namedScene
@@ -274,9 +277,15 @@ internal object ByHand : TutoKind {
     override val byHand get() = true
 }
 
-/** "shared": the song exported and its share sheet opened (the app marks the Guide's « Prêt à partager ? » then), not « C'est fait ». */
+/**
+ * "shared": the song exported and its share sheet opened (the app marks the Guide's « Prêt à partager ? » then), not
+ * « C'est fait ». C18T-29, V1-115: an empty song shared is no song: the last chapter stays to do until something plays.
+ */
 internal object Shared : TutoKind {
-    override fun done(step: TutoStep, p: Project, target: TutoTarget, armed: Any?) = p.guide.statusOf(SHARED_CARD) == GuideStatus.DONE
+    override fun done(step: TutoStep, p: Project, target: TutoTarget, armed: Any?) =
+        p.guide.statusOf(SHARED_CARD) == GuideStatus.DONE && holdsMusic(p)
+
+    private fun holdsMusic(p: Project) = p.liveTake.isNotBlank() || p.audioTracks.isNotEmpty() || p.allScenes.indices.any { !sceneAt(p, it).isEmpty }
     override val byHand get() = true
 }
 
@@ -321,16 +330,17 @@ internal class Lane(val role: String, val rolls: Boolean) : TutoKind {
 
     /** The line laid in a part the step looks at; [soft]: its soft cells played soft too. */
     fun matches(step: TutoStep, p: Project, target: TutoTarget, soft: Boolean): Boolean = target.line(role, partOf(step))?.let { line ->
-        scenesOf(p, partOf(step)).any { laneMatches(it.drums, lanesOf(role, target), line, p.stepsPerBar, rolls = rolls, soft = soft) }
+        scenesOf(p, partOf(step)).any { laneLaid(it.drums, role, target, line, p.stepsPerBar, rolls = rolls, soft = soft) }
     } ?: false
 
     override fun shown(step: TutoStep, p: Project, target: TutoTarget, level: TutoLevel?): Project? {
         val line = target.line(role, partOf(step)) ?: return null
         val wide = withSteps(p, line.pattern.length)
-        val lane = laneOf(role)
+        val lane = padFor(wide.drums, role, target, line)
         // Relecture tour 1, M4: the check asks for no hit more on any pad of the role (Kick 2,
         // the open hat…): their hits inside the loop go too, or « Montre-moi » never ticks.
-        val others = lanesOf(role, target) - lane
+        // C18T-29: but another line's, laid whole there, stays.
+        val others = lanesOf(role, target).filter { it != lane && !heldByAnother(wide.drums, it, role, target, line) }
         val steps = wide.drums.steps
         val later = leftToLater(step, target, level)
         val hits = StarterWizard.hits(line, steps).mapValues { (_, h) ->
@@ -348,7 +358,7 @@ internal class Lane(val role: String, val rolls: Boolean) : TutoKind {
 
     /** A cell more each time, from what the user has of the line (its bars made first). */
     override fun frames(step: TutoStep, p: Project, target: TutoTarget, level: TutoLevel?, end: Project): TutoFrames {
-        val lane = laneOf(role)
+        val lane = target.line(role, partOf(step))?.let { padFor(p.drums, role, target, it) } ?: laneOf(role)
         val wanted = end.drums.lanes[lane].hits
         val start = TutoChecks.ownNeed(step, p, target)?.let { n -> TutoChecks.fulfil(n, step, p, target, level)?.first } ?: p
         var hits = start.drums.lanes[lane].hits.filterKeys { it in wanted }
@@ -399,10 +409,10 @@ internal object VelocityHat : TutoKind {
 
 /** "offset:<role>:<late|early>": at least half the role's hits played late (early), by [TutoChecks.OFFSET_MS] or more (the lo-fi's lazy snare). */
 internal class Offset(val role: String, val early: Boolean) : TutoKind {
-    override fun done(step: TutoStep, p: Project, target: TutoTarget, armed: Any?) = p.allScenes.any { sc -> offsetDone(sc.drums, lanesOf(role, target), early) }
+    override fun done(step: TutoStep, p: Project, target: TutoTarget, armed: Any?) = p.allScenes.any { sc -> offsetDone(sc.drums, padsPlaying(sc.drums, role, target, p.stepsPerBar), early) }
 
     override fun shown(step: TutoStep, p: Project, target: TutoTarget, level: TutoLevel?): Project {
-        val lanes = lanesOf(role, target)
+        val lanes = padsPlaying(p.drums, role, target, p.stepsPerBar)
         return p.copy(drums = p.drums.copy(lanes = p.drums.lanes.mapIndexed { i, l ->
             if (i !in lanes) l else l.copy(hits = l.hits.mapValues { (_, h) -> h.copy(offset = if (early) -SHOWN_OFFSET_MS else SHOWN_OFFSET_MS) })
         }))

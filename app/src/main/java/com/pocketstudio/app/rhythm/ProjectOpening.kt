@@ -10,11 +10,13 @@ import com.pocketstudio.model.TakeJournalStore
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.passageBase
+import com.pocketstudio.model.takesNotIn
 import com.pocketstudio.model.withKeptTake
 import com.pocketstudio.model.withPadsTrack
 import com.pocketstudio.model.withPassage
 import com.pocketstudio.model.withTake
 import com.pocketstudio.model.withWaitingTake
+import com.pocketstudio.model.withoutSounds
 import com.pocketstudio.model.writeJournal
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -80,17 +82,21 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
      */
     private fun fromCopy(damaged: Boolean): Project? {
         var lost = 0
-        val copy = store.loadMirror(id) { lost = it.size } ?: return null
+        val read = store.loadMirror(id) { lost = it.size } ?: return null
+        val takes = read.takesNotIn(store.folder(id))
+        val sounds = lost
+        lost += takes.size
+        val copy = read.withoutSounds(takes)
         AppLog.add("Projet repris de sa copie, sons absents : $lost")
         // Not written (a full phone, the damaged files not kept beside yet): the session saves it at its first change.
         if (store.keepUnreadable(id)) runCatching { store.save(id, copy) }.onFailure { AppLog.add("Copie non écrite : ${it.message}") }
         else AppLog.add("Fichiers abîmés pas gardés à côté : copie pas écrite")
         val name = com.pocketstudio.model.DefaultNames.shown(copy.name)
         val back = when {
-            lost > 0 -> ProjectOpening.restoredNotice(1)
+            sounds > 0 -> ProjectOpening.restoredNotice(1)
             damaged -> tr("« %s » était abîmé : il est revenu, repris de sa dernière sauvegarde.", name)
             else -> tr("« %s » est revenu dans tes morceaux.", name)
-        }
+        } + if (sounds == 0 && takes.isNotEmpty()) " " + ProjectOpening.takesGoneNotice(takes.size) else ""
         val opened = withWaitingLiveTake(withWaitingTakes(copy))
         notice = listOfNotNull(back, notice).joinToString(" ")
         return opened
@@ -210,6 +216,9 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
             val clips = pads.clipList()
             val sounds = padSoundsOf(pads.pads, clips) { com.pocketstudio.app.audio.FloatWav.read(java.io.File(samples, it)) }
             if (sounds.isEmpty()) throw java.io.IOException("sounds of the pads not found")
+            // One pad among others that cannot be read: the rest is kept, and this is said.
+            val missing = pads.pads.distinct().count { clips.getOrNull(it) != null } - sounds.size
+            if (missing > 0) lost(com.pocketstudio.model.i18n.trCount(missing, "Il manque un pad dans ta prise : son fichier est illisible.", "Il manque %d pads dans ta prise : leurs fichiers sont illisibles."))
             // Null: nothing to hear (a pad struck on the take's very end).
             val pcm = com.pocketstudio.app.audio.PadBounce.render(pads.spans.map { it.span() }, clips, sounds, pads.start, pads.end, pads.bpm) ?: return p
             val file = "${java.util.UUID.randomUUID().toString().take(12)}.wav"
@@ -326,6 +335,11 @@ object ProjectOpening {
     /** What a phone set up again says once, at its first opening ([restoreFromBackupOnce] brought [n] projects back). */
     fun restoredNotice(n: Int): String =
         tr("Morceaux retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.", n)
+
+    /** A song back from its copy with everything that plays: only [n] of its older takes are not on the phone any more. */
+    fun takesGoneNotice(n: Int): String = com.pocketstudio.model.i18n.trCount(
+        n, "Une ancienne prise manque : son fichier n'est plus sur le téléphone.", "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.",
+    )
 
     /**
      * Returns how many projects came back (0: none, or already done on this install). C18-fichiers-14: one that could not

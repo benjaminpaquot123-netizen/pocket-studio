@@ -70,6 +70,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.CutShelf
+import com.pocketstudio.model.LivePads
 import com.pocketstudio.model.PieceUse
 import com.pocketstudio.model.SaveRefusal
 import com.pocketstudio.model.ShelfEdit
@@ -126,7 +127,12 @@ fun WorkshopScreen(
     /** X3: the half sheet over the song (« Mes bouts »): no search, no filters, ✕ to put it away. */
     half: Boolean = false,
 ) {
-    BackHandler(onBack = onClose)
+    // C18-remix-34: the button that stops the piece leaves with the page, so the piece stops too.
+    val leave = {
+        if (actions.state.value.playing != null) actions.stop()
+        onClose()
+    }
+    BackHandler(onBack = leave)
     val store = remember(actions) { actions.cutShelf() }
     // Lot REMIX-BANC-V36 (rest of CODE-REMIX): the shelf is read behind; until then a spinner, nothing read here.
     val read = store?.read?.collectAsState()
@@ -216,7 +222,7 @@ fun WorkshopScreen(
         val dockRoom = maxHeight * if (half) 0.4f else 0.55f
         Column(Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                IconButton(onClick = onClose, modifier = Modifier.testTag("workshop_back")) {
+                IconButton(onClick = leave, modifier = Modifier.testTag("workshop_back")) {
                     if (half) Icon(Icons.Filled.Close, contentDescription = tr("Fermer"))
                     else Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
                 }
@@ -264,7 +270,11 @@ fun WorkshopScreen(
             val (id, p) = open
             PieceSheet(
                 store, id, p, heard(id, p), onHear = { hear(id, p) },
-                onRemoved = { gone -> removed = gone.name to store.lastRemoved; sheet = null },
+                onRemoved = { gone ->
+                    if (heard(id, p)) actions.stop()
+                    removed = gone.name to store.lastRemoved
+                    sheet = null
+                },
                 onClose = { sheet = null },
                 onRetouch = onRetouch?.takeIf { sets.any { it.id == id } }?.let { retouch ->
                     {
@@ -282,7 +292,12 @@ fun WorkshopScreen(
         WorkshopDeleteDialog(
             song, set, kept = set != null && (set.usedBy.isNotEmpty() || projectSong == id),
             tracks = onDeleteSong != null,
-            onConfirm = { deleting = null; store?.removeSong(id); onDeleteSong?.invoke(id) },
+            onConfirm = {
+                deleting = null
+                if (work.playing?.setId == id) actions.stop()
+                store?.removeSong(id)
+                onDeleteSong?.invoke(id)
+            },
             onDismiss = { deleting = null },
         )
     }
@@ -298,10 +313,10 @@ private fun WorkshopFilter.label(): String = when (this) {
     else -> StemStore.label(Demucs.STEMS[stem!!])
 }
 
-/** W9: where a piece serves, in a word: « Pad 5 du Live » (a piece only goes on the Live's pads), the song's part (« Morceau » without one), « Live ». */
+/** W9: where a piece serves, in a word: « Pad 5 du Live » (« Pad B2 » past page A: the name Pad Live gives it, AIL-20), the song's part (« Morceau » without one), « Live ». */
 @Composable
 internal fun PieceUse.label(): String = when (kind) {
-    PieceUse.PAD -> tr("Pad %d du Live", pad + 1)
+    PieceUse.PAD -> if (pad < LivePads.MAX) tr("Pad %d du Live", pad + 1) else tr("Pad %s", com.pocketstudio.app.padlive.padName(pad))
     PieceUse.TRACK -> part.ifBlank { tr("Morceau") }
     else -> tr("Live")
 }
@@ -421,7 +436,7 @@ private fun WorkshopSong(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (onFold != null) Icon(if (unfolded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, contentDescription = null, tint = Neon.TextSecondary)
-                Text(" $title", style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                Text(" $title", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f, fill = false))
                 if (compact) {
                     Text(
                         " · " + trCount(song.pieces.size, "1 bout", "%d bouts"), style = MaterialTheme.typography.bodySmall,

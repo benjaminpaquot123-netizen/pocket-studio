@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.NamedSound
 import com.pocketstudio.model.PlaitsPatch
 import com.pocketstudio.model.SoundCategories
+import com.pocketstudio.model.TrackRoles
 import com.pocketstudio.ui.FamilyChip
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.SoundTile
@@ -123,7 +124,8 @@ class SoundBrowserUi(
  * → Nappes…), null when its name says none (audit ultra round 1, n° 35).
  */
 fun familyOfTrack(name: String): String? {
-    val n = name.lowercase()
+    // « Basson » is no bass (AIL-36).
+    val n = TrackRoles.withoutBassoon(name)
     return when {
         "808" in n || "bass" in n -> "Basses"
         "accord" in n || "nappe" in n || "chord" in n || n.startsWith("pad") -> "Nappes"
@@ -136,10 +138,12 @@ fun familyOfTrack(name: String): String? {
 
 /**
  * Lot C10 (SONS-47): the family a track's sounds open on. Its name first ([familyOfTrack]); a name that says none
- * (« Piste 2 »): its notes, low (median under C3) the basses, else the leads; never the basses for a melodic track.
+ * (« Piste 2 »): its notes, low (median under C3) the basses, else the leads; never the basses for a melodic track,
+ * nor for a bassoon, which plays low.
  */
 fun familyOfTrack(track: com.pocketstudio.model.InstrumentTrack): String {
     familyOfTrack(track.name)?.let { return it }
+    if (TrackRoles.isBassoonName(track.name)) return "Leads"
     val pitches = track.notes.notes.map { it.pitch }.sorted()
     return if (pitches.isNotEmpty() && pitches[pitches.size / 2] < 48) "Basses" else "Leads"
 }

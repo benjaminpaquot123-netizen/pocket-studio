@@ -1,1 +1,11 @@
-{}
+{
+  "Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.": "お気に入りがいっぱいです(%d)。☆を1つ外すと追加できます。",
+  "Il faut une connexion internet pour télécharger un instrument réel.": "リアル楽器をダウンロードするには、インターネット接続が必要です。",
+  "Arrêter le téléchargement": "ダウンロードを停止",
+  "Connexion internet nécessaire": "インターネット接続が必要",
+  "Il manque un pad dans ta prise : son fichier est illisible.": "テイクのパッドが1つ足りません：ファイルを読み込めません。",
+  "Il manque %d pads dans ta prise : leurs fichiers sont illisibles.": "テイクのパッドが%d個足りません：ファイルを読み込めません。",
+  "Une ancienne prise manque : son fichier n'est plus sur le téléphone.": "以前のテイクが1つありません：ファイルはもう端末にありません。",
+  "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.": "以前のテイクが%d個ありません：ファイルはもう端末にありません。",
+  "La prise qui attendait est annulée : retouche « Enregistrer ce que je joue » pour la relancer.": "待機中のテイクを取り消しました：もう一度始めるには「演奏を録音」をタップしてください。"
+}

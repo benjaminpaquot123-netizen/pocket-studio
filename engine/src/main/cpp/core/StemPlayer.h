@@ -93,8 +93,16 @@ public:
     // The pieces set aside become `stem`'s edits, its first `count` ones (-1: no edits, the stem
     // plays as separated; 0: silent). Pieces overlapping: the later one is heard.
     void commitClips(int stem, int count);
-    // Negative: that many frames of silence before the song's first frame.
-    void setStartFrame(int64_t frame) { startFrame_ = frame; }
+    // Negative: that many frames of silence before the song, which then comes in at its frame `entry`
+    // (0: its first one; a frame of the bundle playing, as the start frame; unused without a silence).
+    void setStartFrame(int64_t frame, int64_t entry = 0) {
+        startFrame_ = frame;
+        entryFrame_ = frame < 0 && entry > 0 ? entry : 0;
+    }
+    // The tempo moved, the same stems playing on: a silence before the song still going is the project's
+    // time, it ends on the same step. `nextStep`: the step the transport comes to next, whose place in
+    // time is already set; `oldStep`, `newStep`: a step's length in frames before and after.
+    void retime(double nextStep, double oldStep, double newStep);
 
     // Starts `offset` frames into the next render() call, with a 5 ms fade in (what was playing
     // fades out under it).
@@ -140,11 +148,14 @@ private:
     std::array<bool, StemBundle::kStems> solo_{};
     std::array<Smoother, StemBundle::kStems> smooth_{};
     int64_t startFrame_ = 0;
-    int64_t pos_ = 0;
+    int64_t entryFrame_ = 0;  // the song's frame heard once a negative start frame has gone by
+    int64_t pos_ = 0;         // (negative: the silence left before the song comes in)
     // The transport's step the song started on, the start frame it started from in the bundle
     // playing, and its lead-in in steps (a negative start frame).
     double startSteps_ = 0.0, pendingSteps_ = 0.0, pendingStepFrames_ = 0.0, leadSteps_ = 0.0;
-    int64_t playStart_ = 0;
+    int64_t playStart_ = 0, playEntry_ = 0;
+    // `pos` counted from the lead-in's end, as a frame of the song.
+    int64_t entered(int64_t pos) const { return playStart_ < 0 && pos >= 0 ? pos + playEntry_ : pos; }
     int pendingStart_ = -1;
     bool playing_ = false;
     bool unheard_ = false;    // handed over while the transport ran, not one frame of it played yet

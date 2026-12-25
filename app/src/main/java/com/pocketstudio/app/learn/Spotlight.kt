@@ -167,19 +167,20 @@ val LocalSpots = staticCompositionLocalOf<SpotRegistry?> { null }
  * This control is [id] for the missions, and [label] (a few words, already translated) in the
  * « ? » labels of the screen. Does nothing outside the app's registry (tests, previews).
  */
-fun Modifier.spot(id: String, label: String? = null, revealFrom: List<String> = emptyList(), roomAbove: androidx.compose.ui.unit.Dp = 0.dp): Modifier =
-    this then SpotElement(id, label, revealFrom, roomAbove)
+fun Modifier.spot(id: String, label: String? = null, revealFrom: List<String> = emptyList(), roomAbove: androidx.compose.ui.unit.Dp = 0.dp, leastShown: androidx.compose.ui.unit.Dp = 0.dp): Modifier =
+    this then SpotElement(id, label, revealFrom, roomAbove, leastShown)
 
 /** [spot] as a modifier node: it reads the registry where it is attached and leaves it when detached. */
-private data class SpotElement(val id: String, val label: String?, val revealFrom: List<String>, val roomAbove: androidx.compose.ui.unit.Dp) :
+private data class SpotElement(val id: String, val label: String?, val revealFrom: List<String>, val roomAbove: androidx.compose.ui.unit.Dp, val leastShown: androidx.compose.ui.unit.Dp) :
     androidx.compose.ui.node.ModifierNodeElement<SpotNode>() {
-    override fun create() = SpotNode(id, label, revealFrom, roomAbove)
+    override fun create() = SpotNode(id, label, revealFrom, roomAbove, leastShown)
     override fun update(node: SpotNode) {
         if (node.id != id) node.leave()
         node.id = id
         node.label = label
         node.revealFrom = revealFrom
         node.roomAbove = roomAbove
+        node.leastShown = leastShown
     }
 }
 
@@ -191,6 +192,8 @@ internal class SpotNode(
     var id: String, var label: String?, var revealFrom: List<String> = emptyList(),
     /** Room a reveal keeps free over it (the song's add buttons: the part an add puts right above them). */
     var roomAbove: androidx.compose.ui.unit.Dp = 0.dp,
+    /** How much of the control's top a very big font still shows over the tuto's panel; [roomAbove] gives way for it. */
+    var leastShown: androidx.compose.ui.unit.Dp = 0.dp,
 ) : Modifier.Node(),
     androidx.compose.ui.node.GlobalPositionAwareModifierNode,
     androidx.compose.ui.node.CompositionLocalConsumerModifierNode {
@@ -209,6 +212,9 @@ internal class SpotNode(
 
     /** [roomAbove] in pixels. */
     internal val roomAbovePx: Float get() = if (isAttached) with(currentValueOf(androidx.compose.ui.platform.LocalDensity)) { roomAbove.toPx() } else 0f
+
+    /** [leastShown] in pixels. */
+    internal val leastShownPx: Float get() = if (isAttached) with(currentValueOf(androidx.compose.ui.platform.LocalDensity)) { leastShown.toPx() } else 0f
 
     override fun onGloballyPositioned(coordinates: androidx.compose.ui.layout.LayoutCoordinates) {
         width = coordinates.size.width.toFloat()
@@ -268,6 +274,22 @@ internal class SpotNode(
                     // stayed under the finger. The room asked over it ([roomAbove]) comes first then. A no-op without it.
                     val room = roomAbovePx
                     if (room > 0f) bringIntoView { Rect(0f, -room - fade, width, minOf(height, 1f)) }
+                    // C18T-53, V1-114 (seat of ch. 9, 200 %): the whole help sentence kept over the add buttons left « + B ·
+                    // Intro » under the panel. With a very big font the room over them gives way, by what is missing only.
+                    val least = minOf(leastShownPx, height)
+                    if (least > 0f && currentValueOf(androidx.compose.ui.platform.LocalDensity).fontScale >= BIG_FONT) {
+                        // Never further: where the page's own bottom is, is not known here (asked down to the window's, it went
+                        // 300 px too far and took « Ajouter : » away, T9F034): a room grown by what is still missing each time.
+                        androidx.compose.runtime.withFrameNanos { }
+                        var asked = (r?.find(id)?.bottom ?: windowTop) - windowTop
+                        for (go in 1..LEAST_TRIES) {
+                            val missing = if (r != null && r.windowHeight > 0f && r.coverTop < r.windowHeight) windowTop + least - r.coverTop else 0f
+                            if (missing <= 0f) break
+                            asked += missing
+                            bringIntoView { Rect(0f, 0f, width, asked) }
+                            androidx.compose.runtime.withFrameNanos { }
+                        }
+                    }
                 } else bringIntoView()
             }
         }
@@ -278,6 +300,9 @@ internal class SpotNode(
         registry = null
     }
 }
+
+/** How many times at most a reveal scrolls a bit more for [SpotNode.leastShown] to clear the tuto's panel. */
+private const val LEAST_TRIES = 24
 
 /** How many steps a « ? » label may slide each way along a side of its control. */
 private const val SLIDES = 6

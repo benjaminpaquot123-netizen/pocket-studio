@@ -1,1 +1,12 @@
-{}
+{
+  "Trop long pour un instrument : %s au plus. Choisis un bout plus court.": "악기에 넣기엔 너무 길어요: 최대 %s. 더 짧은 조각을 고르세요.",
+  "Trop long pour ta bibliothèque : %s au plus. Choisis un bout plus court.": "라이브러리에 넣기엔 너무 길어요: 최대 %s. 더 짧은 조각을 고르세요.",
+  "Trop long pour une case du Live : %s au plus. Choisis un bout plus court.": "라이브 칸에 넣기엔 너무 길어요: 최대 %s. 더 짧은 조각을 고르세요.",
+  "Le pad %1$s tient maintenant « %2$s » : il n'est pas remplacé.": "패드 %1$s에는 이제 “%2$s”이(가) 있어요: 바꾸지 않아요.",
+  "Mis à jour : pad %s.": "패드 %s 업데이트됨.",
+  "Ancien son gardé : pad %s.": "이전 소리 유지: 패드 %s.",
+  "Annulé, bouts retirés : %d.": "취소됨, 뺀 조각: %d개.",
+  "1 phrase plus courte est restée de côté.": "더 짧은 프레이즈 1개는 빠졌어요.",
+  "Phrases plus courtes laissées de côté : %d.": "빠진 더 짧은 프레이즈: %d개.",
+  "Pad %s": "패드 %s"
+}

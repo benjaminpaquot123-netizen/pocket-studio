@@ -292,16 +292,15 @@ private fun PadPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState) 
 /**
  * The DJ filter on the whole mix: left low-pass, right high-pass, up resonance. Let go, it springs
  * back to neutral (it never stays on the mix by accident) unless the lock keeps it there; kept,
- * two touches (or a new touch) take it back.
+ * two touches (or a new touch) take it back. Without a finger, its dot and what TalkBack says are
+ * the filter's own place: moved by steps, back at rest after ■ or « Tout remettre ».
  */
 @Composable
 private fun DjFilterXy(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState) {
     val kept = AutoTarget.LIVE_FILTER in ui.fx.locks
-    val at = state.djAt ?: if (kept) {
-        Offset(ui.fx.value(AutoTarget.LIVE_FILTER, AutoTarget.liveRest(AutoTarget.LIVE_FILTER)), ui.fx.value(AutoTarget.LIVE_RESONANCE, AutoTarget.liveRest(AutoTarget.LIVE_RESONANCE)))
-    } else {
-        null
-    }
+    val rest = Offset(AutoTarget.liveRest(AutoTarget.LIVE_FILTER), AutoTarget.liveRest(AutoTarget.LIVE_RESONANCE))
+    val place = Offset(ui.fx.value(AutoTarget.LIVE_FILTER, rest.x), ui.fx.value(AutoTarget.LIVE_RESONANCE, rest.y))
+    val at = state.djAt ?: place.takeIf { kept || it != rest }
     val description = if (at == null) tr("Filtre DJ : ouvert") else tr("Filtre DJ : %1\$s, résonance %2\$s", percent((at.x * 100).roundToInt()), percent((at.y * 100).roundToInt()))
     val unlock = {
         // Unlocked, the ViewModel brings the filter and its resonance back to rest.
@@ -309,43 +308,58 @@ private fun DjFilterXy(ui: LiveScreenUi, actions: LiveActions, state: LiveFxStat
         actions.setLock(AutoTarget.LIVE_RESONANCE, false)
     }
     val locks by rememberUpdatedState(ui.fx.locks)
+    val current by rememberUpdatedState(place)
+    val touch = remember { FilterTouch() }
+    SideEffect { if (touch.down && place != rest) touch.heard = true }
+    val toRest = {
+        actions.performance(Perf.FILTER, rest.x)
+        actions.performance(Perf.RESONANCE, rest.y)
+    }
     LiveXyPad(
         tag = "xy_pad", description = description, accent = Neon.Acid, height = PAD_HEIGHT,
         top = tr("↑ Résonance"), left = tr("← Passe-bas"), bottom = tr("Filtre"), right = tr("Passe-haut →"),
         topEnd = if (kept || state.locked) tr("Verrouillé : il reste en place") else tr("Lâche : tout revient"),
         at = { at }, spectrum = ui.spectrum,
         hold = { on ->
+            touch.down = on
             if (on) {
+                touch.heard = false
                 // A new touch on a kept filter takes it over (the finger plays it again).
                 if (AutoTarget.LIVE_FILTER in locks) unlock()
             } else {
                 state.djAt = null
-                if (state.locked) {
+                // Put back at rest under the finger (« Tout remettre »): nothing left to keep.
+                if (state.locked && !(touch.heard && current == rest)) {
                     actions.setLock(AutoTarget.LIVE_FILTER, true)
                     actions.setLock(AutoTarget.LIVE_RESONANCE, true)
                 } else {
-                    actions.performance(Perf.FILTER, AutoTarget.liveRest(AutoTarget.LIVE_FILTER))
-                    actions.performance(Perf.RESONANCE, AutoTarget.liveRest(AutoTarget.LIVE_RESONANCE))
+                    toRest()
                 }
             }
         },
         move = { x, y ->
-            state.djAt = Offset(x, y)
+            if (touch.down) state.djAt = Offset(x, y)
             actions.performance(Perf.RESONANCE, y)
             actions.performance(Perf.FILTER, x)
         },
         doubleTap = if (kept) unlock else null,
-        rest = Offset(AutoTarget.liveRest(AutoTarget.LIVE_FILTER), AutoTarget.liveRest(AutoTarget.LIVE_RESONANCE)),
+        rest = rest,
         // « Remettre » without a finger: always back to rest, the lock on or not; it never locks.
         reset = {
             state.djAt = null
-            if (kept) unlock() else {
-                actions.performance(Perf.FILTER, AutoTarget.liveRest(AutoTarget.LIVE_FILTER))
-                actions.performance(Perf.RESONANCE, AutoTarget.liveRest(AutoTarget.LIVE_RESONANCE))
-            }
+            if (kept) unlock() else toRest()
+        },
+        // The page left with the finger down: the filter opens, the lock on or not.
+        gone = {
+            touch.down = false
+            state.djAt = null
+            toRest()
         },
     )
 }
+
+/** The finger on the DJ filter: there or not ([down]), and whether the filter was seen off its rest since ([heard]). */
+private class FilterTouch(var down: Boolean = false, var heard: Boolean = false)
 
 /** Espace on the whole mix: the reverb return (left to right) × the echo return (bottom to top); two touches: as mixed. */
 @Composable
@@ -434,6 +448,11 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
     val isLatched by rememberUpdatedState(latched)
     val locking by rememberUpdatedState(state.locked)
     val act by rememberUpdatedState(actions)
+    val isRolling by rememberUpdatedState(rolling != null)
+    // A finger rolls it, and the roll was seen on since.
+    val touching = remember { booleanArrayOf(false) }
+    val heard = remember { booleanArrayOf(false) }
+    SideEffect { if (touching[0] && rolling != null) heard[0] = true }
     val gap = 8.dp
     // In Arabic the pads are laid out from the right: the finger's place is read the same way.
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
@@ -458,12 +477,19 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
                         return@awaitEachGesture
                     }
                     var current = at(down.position)
+                    heard[0] = false
+                    touching[0] = true
+                    var released = false
                     current?.let { act.roll(it) }
                     try {
                         while (true) {
                             val e = awaitPointerEvent()
-                            val change = e.changes.firstOrNull { it.id == down.id } ?: break
-                            if (!change.pressed) break
+                            val change = e.changes.firstOrNull { it.id == down.id }
+                            if (change == null || !change.pressed) {
+                                // Compose ends the gesture of a page that goes with an « up » already consumed.
+                                released = change?.isConsumed != true
+                                break
+                            }
                             val d = at(change.position)
                             if (d != null && d != current) {
                                 current = d
@@ -472,8 +498,11 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
                             change.consume()
                         }
                     } finally {
+                        touching[0] = false
+                        // Kept only when let go here while it rolls: not put back at rest meanwhile, nor the page left.
+                        val putBack = heard[0] && !isRolling
                         if (current != null) {
-                            if (locking) act.setLock(AutoTarget.LIVE_REPEAT, true) else act.roll(null)
+                            if (locking && released && !putBack) act.setLock(AutoTarget.LIVE_REPEAT, true) else act.roll(null)
                         }
                     }
                 }

@@ -26,6 +26,7 @@ import com.pocketstudio.model.withTrack
 import com.pocketstudio.model.freeInsertSlot
 import com.pocketstudio.model.insertsOf
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.newScene
 import com.pocketstudio.model.longFxLimitNotice
 import com.pocketstudio.model.longFxOverLimit
 import com.pocketstudio.model.withoutStaleInsertLanes
@@ -263,7 +264,8 @@ object GuideActions {
         if (p.song.any { it.scene == i || i in it.play.values }) return null
         val all = p.allScenes
         if (i !in all.indices || i == p.scene) return null
-        return p.copy(scenes = all.mapIndexed { k, s -> if (k == i) Scene() else s }, automation = p.automation.map { it.copy(sceneValues = it.sceneValues - i) }).syncScenes()
+        return p.copy(scenes = all.mapIndexed { k, s -> if (k == i) p.newScene() else s }, automation = p.automation.map { it.copy(sceneValues = it.sceneValues - i) },
+            metreBefore = p.metreBefore.movedBy { k -> k.takeIf { it != i } }).syncScenes()
     }
 
     /** A free note on the song (or on track [track]). */

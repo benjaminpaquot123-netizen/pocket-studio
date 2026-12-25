@@ -77,7 +77,6 @@ import androidx.compose.foundation.relocation.bringIntoViewRequester
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.automirrored.filled.Redo
 import androidx.compose.material.icons.automirrored.filled.Undo
-import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.PlayArrow
@@ -750,10 +749,7 @@ private fun DrumPad(name: String, color: Color, said: String = name, nameSize: a
         }
         // C18T-36, V1-214: a pad cut says so, not only by its paler name: a barred speaker in the LED's corner, undimmed.
         if (muted) {
-            Icon(
-                Icons.AutoMirrored.Filled.VolumeOff, contentDescription = tr("coupé"), tint = Neon.TextPrimary,
-                modifier = Modifier.align(Alignment.TopEnd).padding(top = BADGE_TOP, end = 5.dp).size(12.dp).testTag("pad_cut_badge"),
-            )
+            com.pocketstudio.app.ui.MutedBadge(Modifier.align(Alignment.TopEnd).padding(top = BADGE_TOP, end = 5.dp).size(12.dp).testTag("pad_cut_badge"))
         }
     }
 }
@@ -813,10 +809,12 @@ private fun StepGrid(
     val playingNow by rememberUpdatedState(playing)
     val padLoopNow by rememberUpdatedState(padLoop)
     val ownLoopNow by rememberUpdatedState(ownLoop)
+    // Read from the engine once per step, not once per cell.
+    val drumsStep = remember { androidx.compose.runtime.derivedStateOf { if (playingNow) drumsHeardStep(liveNow()) else -1 } }
     val padPlayStep: () -> Int = remember {
         {
             val l = liveNow()
-            if (!ownLoopNow) l.currentStep else if (playingNow && l.absoluteStep >= 0) l.absoluteStep % padLoopNow else -1
+            if (!ownLoopNow) l.currentStep else drumsStep.value.let { if (it >= 0) it % padLoopNow else -1 }
         }
     }
     val color = DrumKitInfo.colors[lane]
@@ -1056,7 +1054,7 @@ private fun StepGrid(
             // Its own scope: the step read here composes this grid alone again.
             ReadsAlone {
                 val l = liveNow()
-                AllPadsGrid(project, bar, l.currentStep, actions, absoluteStep = if (playingNow) l.absoluteStep else -1, hold = ::holdBar, modifier = pageHeld)
+                AllPadsGrid(project, bar, l.currentStep, actions, absoluteStep = drumsStep.value, hold = ::holdBar, modifier = pageHeld)
             }
             lengths()
             return@NeonCard
@@ -1331,6 +1329,7 @@ private fun StepGrid(
                             val of = rollStep
                             val spreadsTo = project.drums.lanes[lane].loopSteps(project.drums.steps).coerceAtMost(project.drums.steps)
                             RollMenu(sheetHit, of % per + 1, close = { rollStep = -1 },
+                                softenAll = if (tutoActive) com.pocketstudio.app.tuto.TutoHints.soften?.invoke(project)?.takeIf { !it.cells[lane].isNullOrEmpty() && it.cells.values.sumOf { c -> c.size } > 1 }?.all else null,
                                 force = { actions.setHitVelocity(of, it) }, roll = { n, r -> actions.setRoll(of, n, r) }, burst = { actions.burst(of, it) },
                                 chance = { actions.setHitChance(of, it) }, simple = simple,
                                 offset = { actions.setHitOffset(of, it) },
@@ -1564,6 +1563,8 @@ private fun RollMenu(
     roomFor: (Int) -> Boolean = { true },
     /** The hit early or late, in ms (tour 9, D04: the uk_garage « caisse en retard » is done from this sheet). */
     offset: (Float) -> Unit = {},
+    /** C18T-29, V1-021: a tutorial step with several of this pad's hits to soften: all of them, in one gesture. */
+    softenAll: (() -> Unit)? = null,
 ) {
     val chips = pillColors()
     ScaledDropdownMenu(expanded = true, onDismissRequest = close, modifier = Modifier.testTag("roll_menu")) {
@@ -1582,6 +1583,7 @@ private fun RollMenu(
                     FilterChip(selected = kotlin.math.abs(hit.velocity - v) < 0.05f, onClick = { force(v) }, label = { Text(label) }, colors = chips,
                         modifier = Modifier.testTag("roll_force_${(v * 10).roundToInt()}"))
                 }
+                softenAll?.let { all -> FilterChip(selected = false, onClick = all, label = { Text(tr("Tous doux")) }, colors = chips, modifier = Modifier.testTag("roll_soften_all")) }
             }
             // Tour 9, D04: the long press is where testers look for a hit's settings; its timing is here too (in every mode).
             LabeledSlider(tr("Décalage du coup %d", beatStep), "%+d ms".format(hit.offset.roundToInt()), hit.offset,
@@ -1672,10 +1674,26 @@ private fun BackToKitSound(project: Project, lane: Int, actions: RhythmActions) 
 }
 
 @Composable
-internal fun PadSoundCard(project: Project, lane: Int, ui: PadSoundUi, actions: RhythmActions, simple: Boolean = false, settings: (() -> Unit)? = null) {
+internal fun PadSoundCard(project: Project, selected: Int, ui: PadSoundUi, actions: RhythmActions, simple: Boolean = false, settings: (() -> Unit)? = null) {
+    // C18-rythme-444: while a finger is on the card it stays on its pad: another pad played meanwhile (it becomes the
+    // selected one) neither takes the slider held nor its values.
+    val selectedNow by rememberUpdatedState(selected)
+    var held by remember { mutableStateOf<Int?>(null) }
+    val lane = held ?: selected
     val color = DrumKitInfo.colors[lane]
     val sample = project.drums.lanes[lane].sample
-    NeonCard(modifier = Modifier.testTag("pad_sound")) {
+    val holdPad = Modifier.pointerInput(Unit) {
+        awaitEachGesture {
+            awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+            held = selectedNow
+            try {
+                do { val event = awaitPointerEvent(PointerEventPass.Final) } while (event.changes.any { it.pressed })
+            } finally {
+                held = null
+            }
+        }
+    }
+    NeonCard(modifier = holdPad.testTag("pad_sound")) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             // Its foldKey stays the former title: a card folded before stays folded.
             SectionLabel(tr("Son du pad"), color = color, help = Glossary.SAMPLE, foldKey = "Sample du pad")
@@ -1774,7 +1792,8 @@ internal fun PadSoundCard(project: Project, lane: Int, ui: PadSoundUi, actions: 
                     style = MaterialTheme.typography.bodySmall,
                     color = Neon.TextSecondary,
                 )
-                PadSampleControls(sample, info.seconds, project.tempoBpm, actions.editSample)
+                // These act on the selected pad: nothing while it is not the card's (C18-rythme-444).
+                PadSampleControls(sample, info.seconds, project.tempoBpm, { key, change -> if (selectedNow == lane) actions.editSample(key, change) })
                 OutlinedButton(onClick = actions.openSlicer, modifier = Modifier.fillMaxWidth().testTag("open_slicer")) {
                     Icon(Icons.Filled.ContentCut, contentDescription = null); Text(tr(" Découper en tranches"))
                 }
@@ -2111,6 +2130,22 @@ private fun SlicerPanel(s: SlicerUi, info: SampleInfo, lane: Int, color: Color, 
             modifier = Modifier.weight(1f).testTag("apply_slices"),
         ) { Text(tr("Sur les pads")) }
     }
+}
+
+/**
+ * The step of the drums' own line that is heard (C18T-N12): [LiveUi.absoluteStep] counts from the part's start, while drums
+ * that carry on (a cut, « Fill à la fin ») or were launched on their own started elsewhere, as the live grid says. A pad on
+ * its own loop goes round from there. [LiveUi.currentStep] is the drums' own already.
+ */
+private fun drumsHeardStep(live: LiveUi): Int {
+    val engine = com.pocketstudio.engine.NativeEngine
+    if (live.absoluteStep < 0 || !engine.isAvailable) return live.absoluteStep
+    val transport = engine.transportStep()
+    val step = if (live.songStep >= 0) engine.songStep() else engine.absoluteStep()
+    if (transport < 0 || step < 0) return live.absoluteStep
+    val states = IntArray(com.pocketstudio.engine.NativeEngine.SLOTS * 3).also { engine.slotStates(it) }
+    val now = (if (live.songStep >= 0) live.songStep else live.absoluteStep) + transport - step
+    return (now - states[com.pocketstudio.model.LiveSlots.DRUMS * 3 + 2]).takeIf { it >= 0 } ?: live.absoluteStep
 }
 
 /**

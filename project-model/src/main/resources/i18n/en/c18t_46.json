@@ -1,1 +1,8 @@
-{}
+{
+  "Où le poser ?": "Where should it go?",
+  "À sa place dans la chanson": "At its place in the original song",
+  "À leur place dans la chanson": "At their place in the original song",
+  "Là où joue le morceau": "Where the music is playing now",
+  "%1$s sur la nouvelle piste audio « %2$s », à partir de la mesure %3$d.": "%1$s on the new audio track \"%2$s\", from bar %3$d.",
+  "Champ pour chercher un style": "Field to search for a style"
+}

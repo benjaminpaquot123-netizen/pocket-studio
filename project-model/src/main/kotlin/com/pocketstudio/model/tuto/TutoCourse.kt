@@ -78,6 +78,25 @@ data class TutoCourse(
         return kept
     }
 
+    /**
+     * C18-tuto-02: where step [id] of level [from] is at level [to]: the same step; else, in its chapter, the step before
+     * it that both levels have (« clap_2 » carries on the clap's), or the one after; a chapter [to] leaves out: the
+     * next one it has, else the last. Null: no such step.
+     */
+    fun placeAt(id: String, from: TutoLevel, to: TutoLevel): String? {
+        val there = chaptersFor(to)
+        if (there.any { c -> c.steps.any { it.id == id } }) return id
+        val chapter = chaptersFor(from).firstOrNull { c -> c.steps.any { it.id == id } } ?: return null
+        there.firstOrNull { it.id == chapter.id }?.let { same ->
+            val kept = same.steps.map { it.id }.toSet()
+            val ids = chapter.steps.map { it.id }
+            val at = ids.indexOf(id)
+            return ids.take(at).lastOrNull { it in kept } ?: ids.drop(at).firstOrNull { it in kept } ?: same.steps.first().id
+        }
+        val later = chapters.dropWhile { it.id != chapter.id }.map { it.id }.toSet()
+        return (there.firstOrNull { it.id in later } ?: there.lastOrNull())?.steps?.first()?.id
+    }
+
     companion object {
         private val json = Json { ignoreUnknownKeys = true }
         private val cache = ConcurrentHashMap<String, TutoCourse>()
@@ -249,8 +268,30 @@ data class TutoProgress(
      * ([encode]), so an entry without it was saved before the cut ([decode] counts its pieces then).
      */
     val pieces: Int = PIECES,
+    /**
+     * C18T-56, V1-115: what the tutorial knows beyond its ticks, kept while it is closed: whose hits are on the shared
+     * pads, and the share made of a song that held nothing (null: none). As saved; the open tutorial has the live ones.
+     */
+    val memory: TutoMemory = TutoMemory(),
+    val emptyShare: com.pocketstudio.model.guide.GuideCardState? = null,
 ) {
     fun encode(): String = json.encodeToString(serializer(), this)
+
+    /**
+     * Whether [step] of [chapter] holds nothing back: done, or in Pro an example, or [readBeforeShare]. C18-tuto-01: the
+     * one rule of the panel's « Bravo », of the chapters' list and of every screen that says a course is under way.
+     */
+    fun settled(step: TutoStep, chapter: TutoChapter?): Boolean =
+        step.id in done || (level == TutoLevel.Pro && step.listening) || (chapter != null && readBeforeShare(step, chapter))
+
+    /**
+     * Lot F06, DIALOG-65: a step ticked by hand before its chapter's share step, that one done (the song shared): its
+     * words (Pro « formats ») are said again by the share step, so sharing ends the chapter, not « il reste l'étape 1 ».
+     */
+    private fun readBeforeShare(step: TutoStep, chapter: TutoChapter): Boolean {
+        val at = chapter.steps.indexOf(step)
+        return step.manual && at >= 0 && chapter.steps.drop(at + 1).any { it.check == "shared" && it.id in done }
+    }
 
     /**
      * Read from an entry saved before the Facile steps were cut in pieces: a piece counts as done when the step it was

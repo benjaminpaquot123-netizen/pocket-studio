@@ -258,7 +258,7 @@ class PlaybackService : Service() {
             .build()
 
     companion object {
-        private const val SOUND_TAKEN = "son pris par un appel ou une autre appli"
+        internal const val SOUND_TAKEN = "son pris par un appel ou une autre appli"
         internal const val CHANNEL_ID = "playback"
         private const val NOTIFICATION_ID = 7
         private const val ACTION_STOP = "com.pocketstudio.app.STOP"

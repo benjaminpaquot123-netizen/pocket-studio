@@ -1,1 +1,11 @@
-{}
+{
+  "Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.": "Favorilerin dolu (%d): yenisini eklemek için bir ☆ kaldır.",
+  "Il faut une connexion internet pour télécharger un instrument réel.": "Gerçek bir enstrüman indirmek için internet bağlantısı gerekir.",
+  "Arrêter le téléchargement": "İndirmeyi durdur",
+  "Connexion internet nécessaire": "İnternet bağlantısı gerekli",
+  "Il manque un pad dans ta prise : son fichier est illisible.": "Kaydında bir pad eksik: dosyası okunamıyor.",
+  "Il manque %d pads dans ta prise : leurs fichiers sont illisibles.": "Kaydında %d pad eksik: dosyaları okunamıyor.",
+  "Une ancienne prise manque : son fichier n'est plus sur le téléphone.": "Eski bir kayıt eksik: dosyası artık telefonda değil.",
+  "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.": "%d eski kayıt eksik: dosyaları artık telefonda değil.",
+  "La prise qui attendait est annulée : retouche « Enregistrer ce que je joue » pour la relancer.": "Bekleyen kayıt iptal edildi: yeniden başlatmak için “Çaldığımı kaydet” düğmesine tekrar dokun."
+}

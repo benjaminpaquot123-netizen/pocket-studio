@@ -124,6 +124,25 @@ class C18t88PadsTest {
         assertTrue("the cut placed by hand is gone: ${vm.slicer.value!!.markers}", 0.4f in vm.slicer.value!!.markers)
     }
 
+    /** Beats of the live loop made from a drum pad's sound of one bar, then from the library, at 120 BPM. */
+    private fun liveBeats(beatsPerBar: Int): List<Int> {
+        val seconds = beatsPerBar * 0.5f
+        val vm = open(Project(tempoBpm = 120.0, beatsPerBar = beatsPerBar).let { it.copy(drums = it.drums.withSample(0, PadSample("loop.wav", "Boucle"))) }, "loop.wav", seconds = seconds)
+        vm.liveFromDrumPad(3, 0)
+        vm.placeOnLivePad(2, tone(seconds), "Boucle", 120.0, false)
+        waitUntil("the loop never landed") { vm.project.value.live.at(2) != null }
+        return listOf(vm.project.value.live.at(3)!!.beats, vm.project.value.live.at(2)!!.beats)
+    }
+
+    @Test
+    fun aBarOfThreeFourLoopsOnThreeBeats() = assertEquals(listOf(3, 3), liveBeats(3))
+
+    @Test
+    fun aBarOfFiveFourLoopsOnFiveBeats() = assertEquals(listOf(5, 5), liveBeats(5))
+
+    @Test
+    fun control_aBarOfFourFourLoopsOnFourBeats() = assertEquals(listOf(4, 4), liveBeats(4))
+
     private companion object {
         const val MARK = "c18t88"
     }

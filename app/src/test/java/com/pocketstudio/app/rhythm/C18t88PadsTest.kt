@@ -146,4 +146,9 @@ class C18t88PadsTest {
     private companion object {
         const val MARK = "c18t88"
     }
+
+    /** On the last pad only one slice has a pad: the cuts put by hand stay on the wave all the same. */
+    @Test
+    fun theCutsPlacedByHandStayOnTheLastPadToo() =
+        assertEquals(listOf(0f, 0.3f, 0.6f), Slicer.withPlaced(listOf(0f), listOf(0.3f, 0.6f), 1))
 }

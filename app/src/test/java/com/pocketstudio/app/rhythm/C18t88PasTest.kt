@@ -132,4 +132,37 @@ class C18t88PasTest {
         vm.setAcidBars(1)
         assertEquals(0, vm.selectedAcidStep.value)
     }
+
+    /** What the engine holds of the 303: its root and each step, as last sent. */
+    private class Line : CommandSink by Sink() {
+        private val ACID_STEP = 12
+        private val ACID_ROOT = 14
+        val steps = java.util.concurrent.ConcurrentHashMap<Int, Int>()
+        @Volatile var root = -1
+        override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) {
+            if (type == ACID_STEP) steps[a] = b
+            if (type == ACID_ROOT) root = a
+        }
+    }
+
+    /** « Générer » in part A while the song plays part B: B goes on with its own notes, the common root moved or not. */
+    @Test
+    fun thePartHeardKeepsItsNotesWhenAnotherIsGenerated() {
+        val own = AcidPattern().copy(length = 16, steps = AcidPattern().steps.mapIndexed { i, s -> if (i % 4 == 0) AcidStep(gate = true, note = 7) else s }).sanitized()
+        val line = Line()
+        val vm = open(
+            Project(acid = acid(1), harmony = Harmony(5, Scale.Minor), scenes = listOf(Scene("A", acid = acid(1)), Scene("B", acid = own)), scene = 0, song = listOf(SongPart(1, 4), SongPart(0, 4))).sanitized(),
+            line,
+        )
+        vm._followSong.value = false
+        vm.playSongPart(0)
+        assertEquals("the part shown", 0, vm.project.value.scene)
+        val before = own.root + 7
+        vm.generateAcid()
+        val now = vm.project.value.scenes[1].acid
+        assertTrue("the root has moved", now.root != own.root)
+        assertEquals("the note of B, written", before, now.root + now.steps[0].note + 12 * now.steps[0].octave)
+        assertEquals("the root the engine has", now.root, line.root)
+        assertEquals("the first note of B in the engine", now.steps[0].pack(), line.steps[0])
+    }
 }

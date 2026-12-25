@@ -1,1 +1,11 @@
-{}
+{
+  "Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.": "收藏已满（%d）：取消一个 ☆ 才能再添加。",
+  "Il faut une connexion internet pour télécharger un instrument réel.": "下载真实乐器需要网络连接。",
+  "Arrêter le téléchargement": "停止下载",
+  "Connexion internet nécessaire": "需要网络连接",
+  "Il manque un pad dans ta prise : son fichier est illisible.": "你的录音里少了一个打击垫：它的文件无法读取。",
+  "Il manque %d pads dans ta prise : leurs fichiers sont illisibles.": "你的录音里少了 %d 个打击垫：它们的文件无法读取。",
+  "Une ancienne prise manque : son fichier n'est plus sur le téléphone.": "少了一个旧录音：它的文件已不在手机上。",
+  "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.": "少了 %d 个旧录音：它们的文件已不在手机上。",
+  "La prise qui attendait est annulée : retouche « Enregistrer ce que je joue » pour la relancer.": "等待中的录音已取消：再点一次“录下我弹的”即可重新开始。"
+}

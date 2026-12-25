@@ -1,1 +1,12 @@
-{}
+{
+  "Trop long pour un instrument : %s au plus. Choisis un bout plus court.": "Longo demais para um instrumento: no máximo %s. Escolha um pedaço mais curto.",
+  "Trop long pour ta bibliothèque : %s au plus. Choisis un bout plus court.": "Longo demais para a sua biblioteca: no máximo %s. Escolha um pedaço mais curto.",
+  "Trop long pour une case du Live : %s au plus. Choisis un bout plus court.": "Longo demais para uma casa do Live: no máximo %s. Escolha um pedaço mais curto.",
+  "Le pad %1$s tient maintenant « %2$s » : il n'est pas remplacé.": "O pad %1$s agora tem “%2$s”: ele não é substituído.",
+  "Mis à jour : pad %s.": "O pad %s está atualizado.",
+  "Ancien son gardé : pad %s.": "Som antigo mantido: pad %s.",
+  "Annulé, bouts retirés : %d.": "Desfeito, pedaços retirados: %d.",
+  "1 phrase plus courte est restée de côté.": "1 frase mais curta ficou de fora.",
+  "Phrases plus courtes laissées de côté : %d.": "Frases mais curtas que ficaram de fora: %d.",
+  "Pad %s": "Pad %s"
+}

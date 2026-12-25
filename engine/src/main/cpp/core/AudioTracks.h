@@ -102,6 +102,7 @@ private:
     void retire(Sample* s);
     void releaseHeld(Track& t);
     void play(const Track& t, Voice& v, float& l, float& r);
+    bool quietFrom(const Sample& s, int64_t at) const;
     void startVoice(Track& t, int offset, int64_t pos, double zero = 0.0);
     // The voice playing fades out on a free tail (the quietest one if both still sound).
     void fadeAway(Track& t);

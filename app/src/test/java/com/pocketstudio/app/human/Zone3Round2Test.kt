@@ -241,6 +241,8 @@ class Zone3Round2Test : HumanTester("zone3r2") {
         emptySimpleProject()
         val synth = project()!!.instrumentTracks.first()
         tap("simple_track_inst:${synth.id}")
+        // C18-rythme-416: the sheet opens on the track's own folder (« Mélodies »), no longer on the basses: back to the folders.
+        tap("synth_sounds_back")
         tapText("Basses")
         tapText("Basse sub")
         waitFor("the sheet closed") { centerOf("sound_chooser") == null }

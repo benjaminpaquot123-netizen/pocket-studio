@@ -132,7 +132,9 @@ internal fun FloatingKeyboard(
                     }
                 }
                 // MISC-12: with big letters the title broke in three beside « Octave 4 »: it has its own line when both do not fit.
-                if (androidx.compose.ui.platform.LocalDensity.current.fontScale >= BIG_LETTERS) {
+                // C18T-N9: with a big interface too (the « Taille de l'interface » setting leaves the letters' own size out).
+                val letters = androidx.compose.ui.platform.LocalDensity.current.fontScale * com.pocketstudio.ui.LocalUiScale.current.coerceAtLeast(1f)
+                if (letters >= BIG_LETTERS) {
                     androidx.compose.foundation.layout.FlowRow(
                         dragToFold.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically,
                     ) {

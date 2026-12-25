@@ -42,7 +42,6 @@
   "Lancer la ligne": "Launch the row",
   "Arrêter la ligne %d": "Stop row %d",
   "Lancer la ligne %d à la mesure": "Launch row %d on the bar",
-  "Prêt : ça part à la mesure": "Ready: it starts on the bar",
   "1 mesure · touche pour finir": "1 bar · tap to finish",
   "%d mesures · touche pour finir": "%d bars · tap to finish",
   "Ça finit à la mesure…": "It ends on the bar…",
@@ -113,7 +112,5 @@
   "À taper : %s": "Tap: %s",
   "À revoir : %s": "Go over: %s",
   "coup %1$d (%2$s)": "hit %1$d (%2$s)",
-  "à taper maintenant": "tap it now",
-  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ plays the project's music and the lit pads. Touch a pad to start it.",
-  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: starts the project's music and the lit pads, in time. ■ stops everything."
+  "à taper maintenant": "tap it now"
 }

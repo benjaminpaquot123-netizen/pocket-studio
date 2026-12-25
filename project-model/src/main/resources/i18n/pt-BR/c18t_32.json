@@ -1,1 +1,9 @@
-{}
+{
+  "Tout se télécharge en ce moment. Dans la file d'attente : %s.": "Tudo está sendo baixado agora. Na fila: %s.",
+  "Chercher un style": "Buscar um estilo",
+  "Aucun style ne correspond.": "Nenhum estilo corresponde.",
+  "Toutes les parties, sans les longues reprises.": "Todas as partes, sem as repetições longas.",
+  "Pas téléchargé : %s.": "Não baixado: %s.",
+  "Fermer la recherche": "Fechar a busca",
+  "Des sons que tu as gardés ne s'affichent plus ici : la liste ne les nomme plus, mais ils restent sur le téléphone.": "Alguns sons que você guardou não aparecem mais aqui: a lista não os cita mais, mas eles continuam no celular."
+}

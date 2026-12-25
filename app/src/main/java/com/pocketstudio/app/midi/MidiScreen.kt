@@ -211,6 +211,9 @@ private fun NoMidiGreyed(available: Boolean, tag: String, content: @Composable (
 
 @Composable
 private fun LearnCard(learn: LearnUi, available: Boolean = true) {
+    // C18-rythme-336: the page left, the next knob turned would still be tied to the setting waiting here.
+    val now by androidx.compose.runtime.rememberUpdatedState(learn)
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { if (now.waiting != null) now.learn(null) } }
     NeonCard(modifier = Modifier.testTag("midi_learn")) {
         SectionLabel(tr("Boutons du contrôleur (MIDI learn)"), help = Glossary.MIDI_LEARN)
         Text(

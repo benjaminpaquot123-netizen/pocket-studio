@@ -1,6 +1,33 @@
-# Relecture C18T-26
+# Relecture neuve : lot C18T-26
 
-relu : cd87835ffa363afa7307873e06d370ad547d6eb3
+relu : d54b796fc465abbc79121da1474f1045ae9d20bb
+
+## Relecture à la porte du paquet 50
+Tête d54b796fc4, comparée à l'intégration 61c819afe5, entièrement contenue. Lecture seule : aucun test joué par cette relecture.
+- Fusion d'absorption refaite à blanc : résultat identique. Aucun marqueur de conflit, 91 zones de textes, chacune une fois.
+- Catalogues des 14 langues : fichiers valides, aucune clé en double, aucune phrase perdue, vidée ou changée face à l'intégration. Les 8 phrases par langue disparues du lot ont été retirées par l'intégration ; plus aucun code ne s'en sert.
+- Code de l'appli et du modèle relu en entier (bouton Auto, Pad Live, modes des pads) : rien du travail de l'intégration n'est défait, rien n'est ajouté deux fois, aucune clé de texte manquante.
+- Détail : « Annuler » ne remet pas la marque d'un coup tenu, gardée en mémoire seulement (déjà noté avant).
+- Détail : les anciennes feuilles du Live règlent la durée par un autre chemin que le nouveau (déjà noté avant).
+- Liste des fichiers exacte, hors rapport et relecture. Aucun secret, son ni lien symbolique repéré.
+
+## Relecture d'avant l'absorption
+relu alors sur f818d1db125eae9a1c78b4d1da235ad9668f5eb4
+
+## Relecture à la porte du paquet 50
+
+- Lu : fusion `f818d1db12` (lot `afe07c6cba` + paquet `47eb06370f`) et code propre du lot (`eaf28b9fb5..afe07c6cba`). Lecture seule, aucun test joué.
+- Fusion refaite : un seul conflit, `PadLiveScreen.kt`. `SOUNDS_LAND_MS` puis `padWithRoom`, une fois chacun, dans l'ordre du paquet. Rien d'autre n'a bougé.
+- Textes : 14 langues valides, aucune phrase perdue, 91 zones une fois chacune. Aucun secret, son ni lien symbolique vu dans les ajouts.
+- Code propre du lot : les fonctions appelées existent avec la bonne forme, le moteur audio n'est pas touché. Rien de bloquant ni de grave trouvé.
+- Ordre d'entrée : le lot ne repose pas que sur 39, 40, 64 et 73. Il porte aussi 13, 14, 19, 20, 21, 31, 36, 48, 51, 58, 59, 61, 67, 75, 92 et 93, tous absents du paquet (464 fichiers d'écart, moteur compris). Il doit entrer après eux ou avec eux.
+- Le code de ces lots n'est pas relu ici.
+- Il les porte à des têtes plus anciennes. Pour 20, 21, 39, 40, 51, 64, 73 et 75, le code n'a pas changé depuis, hors catalogues. Fusion à blanc avec les têtes du jour de 13, 20, 21, 36, 39, 40, 48, 51, 64, 73, 75 : aucun conflit hors catalogues ; avec 31 : aucun conflit.
+- Il retire l'ancien test que le lot 31 rend rouge : les faire entrer ensemble règle ce rouge.
+- Détails : « Annuler » ne rend pas la marque du coup tenu ; les anciennes feuilles du Live évitent `setBeats` ; `RepPadliveMessageTest.kt:146` mesure une phrase que l'appli ne dit plus ; rapport et relecture absents de la ligne des fichiers.
+
+## Relecture d'avant l'absorption
+relu alors sur cd87835ffa363afa7307873e06d370ad547d6eb3
 
 ## Méthode
 
@@ -125,5 +152,9 @@ Justes : défaut 12 ; noms des tests et des classes, chemins, autres fichiers ; 
 Non vérifiés, faute de sortie retrouvée : les totaux 677, 1152 et 656 tests, les rouges comptés par correction (seulement cohérents avec les tests ajoutés) et les valeurs mesurées sur le ClipLauncher (le programme existe, pas sa sortie).
 
 Relu dans le rapport commité (cd87835f) : les quatre points sont **tenus**. Ce commit n'ajoute que le rapport ; le code est celui de 0cf629ea.
+
+Verdict d'alors : 0 bloquant, 0 grave
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

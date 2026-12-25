@@ -18,12 +18,9 @@ object TutoResume {
             .mapNotNull { p -> load(p.id)?.let { p.id to it } }
             .firstOrNull { (_, pr) -> pr.style == style && pr.level == level && !finished(pr) }
 
-    /** Every step of its chapters done (Pro's listening steps aside, as [TutoUi.left] counts them). */
-    fun finished(pr: TutoProgress): Boolean {
-        val steps = TutoCourse.of(pr.style)?.chaptersFor(pr.level)?.flatMap { it.steps }
-            ?.filter { !(pr.level == TutoLevel.Pro && it.listening) } ?: return true
-        return steps.all { it.id in pr.done }
-    }
+    /** Nothing left to do in its chapters, by the panel's own rule ([TutoProgress.settled]); a style no longer known: over. */
+    fun finished(pr: TutoProgress): Boolean =
+        TutoCourse.of(pr.style)?.chaptersFor(pr.level)?.all { c -> c.steps.all { pr.settled(it, c) } } ?: true
 
     /** A course not finished ([finished]), in the project [projectId] named [projectName] (as « Mes projets » shows it). */
     data class UnderWay(val projectId: String, val projectName: String, val progress: TutoProgress)

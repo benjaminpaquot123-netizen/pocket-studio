@@ -1,1 +1,14 @@
-{}
+{
+  "Écouté seul : %s": "%sだけ再生中",
+  "Arrêter et garder ma prise": "停止してテイクを残す",
+  "Cette piste enregistre": "このトラックは録音中です",
+  "Choisir où elle joue (mode Pro)": "鳴らす場所を選ぶ（プロモード）",
+  "Elles sont dans le Remix": "リミックスにあります",
+  "L'Acid 303 est déjà là : voici sa page.": "Acid 303はもうあります。これがそのページです。",
+  "La batterie est la base du morceau : elle garde son nom et ne se supprime pas. Tu peux la couper ou changer ses sons.": "ドラムは曲の土台です。名前は変えられず、削除もできません。ミュートしたり、音を変えたりできます。",
+  "La voix et les pistes de la chanson": "曲の声とトラック",
+  "Supprimer la piste": "トラックを削除",
+  "Ta prise est en cours. Tu peux l'arrêter et la garder, ou supprimer la piste avec elle.": "テイクを録音中です。停止して残すか、トラックごと削除できます。",
+  "En haut, ● enregistre tout de suite avec le micro.": "上の●を押すと、すぐにマイクで録音します。",
+  "Mon projet garde son tempo (%s)": "プロジェクトのテンポはそのまま (%s)"
+}

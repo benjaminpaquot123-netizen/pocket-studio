@@ -84,6 +84,12 @@ data class Remix(
     fun stretchFor(projectBpm: Double): Double =
         if (!followTempo || songBpm <= 0 || projectBpm <= 0 || kotlin.math.abs(songBpm - projectBpm) < 0.05) 1.0 else songBpm / projectBpm
 
+    /**
+     * [stretchFor] as it is heard: 1 too when the two tempos are too far apart for a copy to be made (over twice
+     * or under half, StemSet::stretched): the song then plays as it is (C18-remix-125).
+     */
+    fun heardStretchFor(projectBpm: Double): Double = stretchFor(projectBpm).takeIf { it in 0.5..2.0 } ?: 1.0
+
     /** Song frame heard on the project's first step. */
     fun startFrame(rate: Int): Long = Math.round(firstBeat * rate) + startBar * barFrames(rate)
 
@@ -135,7 +141,7 @@ private fun Project.remixStepsUntil(seconds: Double, end: (Remix) -> Double): In
     if (r.setId == null || !(seconds > 0) || !seconds.isFinite() || tempoBpm <= 0) return 0
     val rate = 48_000
     // Step 5b: as long as its last piece, when one was moved past the song's end (or the end cut away).
-    val left = (end(r).coerceAtMost(Remix.MAX_SECONDS * 2) - r.startFrame(rate).toDouble() / rate) * r.stretchFor(tempoBpm)
+    val left = (end(r).coerceAtMost(Remix.MAX_SECONDS * 2) - r.startFrame(rate).toDouble() / rate) * r.heardStretchFor(tempoBpm)
     if (left <= 0) return 0
     return kotlin.math.ceil(left * tempoBpm / 15.0 - 1e-6).toInt()  // a sixteenth = 15/bpm s
 }
@@ -158,6 +164,23 @@ fun Project.remixStemStart(rate: Int, playRatio: Double, fromStep: Int): Long {
         return Math.round(if (place > 0) place / toCome else place)
     }
     return Math.round(remix.startFrame(rate) * playRatio + (fromStep.toLong() - remix.atStep) * sixteenth)
+}
+
+/**
+ * Where the stems start for a playback from a song step ([remixEntry]), in frames of the copy the engine plays:
+ * [start] as [remixStemStart]; [entry], the song's frame heard once a negative [start] has gone by (0: its first one).
+ */
+data class RemixEntry(val start: Long, val entry: Long)
+
+/**
+ * [remixStemStart] with the wait told apart from the song (C18-remix-76): a song that starts at a later bar
+ * ([Remix.startBar]) is silent until its place ([Remix.atStep]), then comes in at that bar. From its first bar, what
+ * comes before its first beat still leads into the place.
+ */
+fun Project.remixEntry(rate: Int, playRatio: Double, fromStep: Int): RemixEntry {
+    val wait = if (tempoBpm > 0) Math.round((remix.atStep - fromStep.toLong()) * (15.0 / tempoBpm * rate)) else 0L
+    if (remix.startBar <= 0 || wait <= 0) return RemixEntry(remixStemStart(rate, playRatio, fromStep), 0L)
+    return RemixEntry(-wait, Math.round(remix.startFrame(rate) * playRatio))
 }
 
 /**
@@ -285,7 +308,7 @@ data class RemixCell(
     fun sanitized(): RemixCell? {
         if (scene !in 0 until Scene.MAX || !PadSample(file, name).isSafe) return null
         return copy(
-            name = name.take(40),
+            name = name.takeWhole(40),
             bars = bars.coerceIn(1, MAX_BARS),
             bpm = bpm.takeIf { it.isFinite() && it in AutoTempo.MIN_BPM..AutoTempo.MAX_BPM } ?: 0.0,
             stem = stem.coerceIn(WHOLE, Remix.STEMS - 1),

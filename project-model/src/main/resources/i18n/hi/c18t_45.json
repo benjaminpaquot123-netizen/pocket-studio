@@ -1,1 +1,11 @@
-{}
+{
+  "Une partie en plusieurs bouts s'ouvre d'abord : touche ensuite un bout.": "कई टुकड़ों वाला पार्ट पहले खुलता है: फिर किसी टुकड़े पर टैप करो।",
+  "− raccourcit, + allonge. − gris : la partie joue déjà une seule fois ou une mesure.": "− छोटा करता है, + लंबा। − धूसर: पार्ट पहले से सिर्फ़ एक दफ़ा या एक बार लंबा है।",
+  "Toucher un drapeau de partie : sa feuille s'ouvre.": "किसी पार्ट के झंडे पर टैप: उसकी शीट खुलती है।",
+  "%s seulement": "सिर्फ़ %s",
+  "Elle ne dure qu'une mesure : rallonge-la d'abord.": "यह सिर्फ़ एक बार लंबा है: पहले इसे लंबा करो।",
+  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "यह सिर्फ़ एक दफ़ा बजता है। एक दफ़ा और जोड़ो, फिर बाँटो।",
+  "Seul ce bout change de nom, pas toute la partie « %s ».": "सिर्फ़ इस टुकड़े का नाम बदलेगा, पूरे हिस्से “%s” का नहीं।",
+  "+ gris : la partie a déjà son maximum de mesures. Pour plus, ajoute-la encore une fois.": "धूसर +: इस हिस्से में पहले से ज़्यादा से ज़्यादा बार हैं। और के लिए, उसे एक बार और जोड़ें।",
+  "Le morceau joue : modifie cette partie et elle reste sous tes doigts, en boucle.": "गाना चल रहा है: इस पार्ट को बदलो, ये लूप में तुम्हारी उँगलियों के नीचे रहेगा।"
+}

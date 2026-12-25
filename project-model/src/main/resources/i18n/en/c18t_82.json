@@ -1,1 +1,3 @@
-{}
+{
+  "« %s » n'a pas pu être lu : sa piste joue un son de synthé. Choisis-le à nouveau, ou supprime son pack dans la bibliothèque et retélécharge-le.": "“%s” couldn't be read: its track plays a synth sound. Choose it again, or delete its pack in the library and download it again."
+}

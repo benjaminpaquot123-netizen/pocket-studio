@@ -105,43 +105,66 @@ object PackStore {
     fun installed(context: Context): List<PackManifest> {
         copyDefaults(context)
         return dir(context).listFiles()?.filter { it.isDirectory && PackManifest.safeName(it.name) }?.mapNotNull { d ->
-            runCatching { SoundPacks.parseManifest(File(d, MANIFEST).readText()) }.getOrNull()?.takeIf { it.id == d.name }
+            runCatching { SoundPacks.parseManifest(File(d, MANIFEST).readText()) }.getOrNull()?.takeIf { it.id == d.name }?.let(::wholeNames)
         }?.sortedBy { it.name }.orEmpty()
+    }
+
+    /** The names a pack gives are cut at 40 when read, in the middle of an emoji at times: its lone half goes. */
+    private fun wholeNames(m: PackManifest): PackManifest {
+        fun whole(name: String) = if (name.lastOrNull()?.isHighSurrogate() == true) name.dropLast(1) else name
+        return m.copy(name = whole(m.name), sounds = m.sounds.map { it.copy(name = whole(it.name)) })
     }
 
     fun file(context: Context, packId: String, sound: PackSound) = File(File(dir(context), packId), sound.file)
 
+    /** The pack [packId] is on the phone (its folder and its list of sounds). */
+    fun isInstalled(context: Context, packId: String): Boolean =
+        PackManifest.safeName(packId) && File(File(dir(context), packId), MANIFEST).isFile
+
     fun bytesOnDisk(context: Context, packId: String): Long =
         File(dir(context), packId).listFiles()?.sumOf { it.length() } ?: 0L
 
-    /** Half-installed packs left by a killed app (never while a download runs). */
-    fun cleanLeftovers(context: Context) {
+    /** The packs [install] is putting in place right now: what they have on the disk is no leftover (C18-fichiers-16). */
+    private val installing = HashSet<String>()
+
+    /** Half-installed packs left by a killed app (never the folders of a pack being installed). */
+    fun cleanLeftovers(context: Context) = synchronized(installing) {
         dir(context).listFiles()?.filter { it.isDirectory && (it.name.endsWith(".part") || it.name.endsWith(DEFAULTS_PART) || it.name.endsWith(".old")) }?.forEach { f ->
             // An old copy whose new pack never arrived is put back.
             val id = f.name.substringBeforeLast('.')
+            if (id in installing) return@forEach
             if (f.name.endsWith(".old") && PackManifest.safeName(id) && !File(dir(context), id).exists()) f.renameTo(File(dir(context), id))
             else f.deleteRecursively()
-        }
+        } ?: Unit
     }
 
     fun delete(context: Context, packId: String) {
         if (PackManifest.safeName(packId)) File(dir(context), packId).deleteRecursively()
     }
 
-    /** The list of packs: the catalogue, its last copy, or the pinned index; null when none is published yet. */
-    fun fetchIndex(context: Context): PackIndex? {
+    /**
+     * The list of packs: the catalogue, its last copy, or the pinned index; null when none is published yet.
+     * [offline] is called when the list given is one kept on the phone because the network did not answer.
+     */
+    fun fetchIndex(context: Context, offline: () -> Unit = {}): PackIndex? {
         catalogueForTest?.let { return it() }
         // Next to the packs (left out of backups like them).
         val saved = File(dir(context), "catalogue.json")
-        runCatching { fetchCatalogue() }.getOrNull()?.let { (text, index) ->
+        val asked = runCatching { fetchCatalogue() }
+        val noNetwork = asked.exceptionOrNull() is java.io.IOException
+        asked.getOrNull()?.let { (text, index) ->
             runCatching { saved.parentFile?.mkdirs(); saved.writeText(text) }
             return index
         }
-        runCatching { SoundPacks.parseIndex(saved.readText()) }.getOrNull()?.takeIf { it.packs.isNotEmpty() }?.let { return it }
+        runCatching { SoundPacks.parseIndex(saved.readText()) }.getOrNull()?.takeIf { it.packs.isNotEmpty() }?.let {
+            if (noNetwork) offline()
+            return it
+        }
         val spec = INDEX ?: return null
         val target = File(context.cacheDir, "packs-index.json")
-        if (!VerifiedDownload.verify(spec, target)) VerifiedDownload.fetch(spec, target, {})
-        return SoundPacks.parseIndex(target.readText())
+        val kept = VerifiedDownload.verify(spec, target)
+        if (!kept) VerifiedDownload.fetch(spec, target, {})
+        return SoundPacks.parseIndex(target.readText()).also { if (kept && noNetwork) offline() }
     }
 
     /** The catalogue (HTTPS from our own release, size capped; each pack in it is checked by its SHA-256). */
@@ -198,6 +221,7 @@ object PackStore {
         if (context.filesDir.usableSpace < needed) {
             throw IOException(tr("Stockage plein : il faut %d Mo libres.", needed / 1_000_000))
         }
+        synchronized(installing) { installing += entry.id }
         try {
             VerifiedDownload.fetch(spec, zip, onProgress, isCancelled, resume = true)
             val root = dir(context).apply { mkdirs() }
@@ -228,6 +252,7 @@ object PackStore {
                 part.deleteRecursively()
             }
         } finally {
+            synchronized(installing) { installing -= entry.id }
             zip.delete()
         }
     }

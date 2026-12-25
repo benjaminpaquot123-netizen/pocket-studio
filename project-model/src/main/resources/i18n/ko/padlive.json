@@ -42,7 +42,6 @@
   "Lancer la ligne": "줄 시작",
   "Arrêter la ligne %d": "%d번 줄 정지",
   "Lancer la ligne %d à la mesure": "%d번 줄을 마디에 맞춰 시작",
-  "Prêt : ça part à la mesure": "준비: 마디에서 시작",
   "1 mesure · touche pour finir": "1마디 · 탭해서 끝내기",
   "%d mesures · touche pour finir": "%d마디 · 탭해서 끝내기",
   "Ça finit à la mesure…": "마디에서 끝나요…",
@@ -113,7 +112,5 @@
   "À taper : %s": "두드릴 패드: %s",
   "À revoir : %s": "다시 보기: %s",
   "coup %1$d (%2$s)": "%1$d번째 타격 (%2$s)",
-  "à taper maintenant": "지금 두드리기",
-  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶는 프로젝트 음악과 켜진 패드를 재생해요. 패드를 터치하면 시작돼요.",
-  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: 프로젝트 음악과 켜진 패드를 박자에 맞춰 시작해요. ■는 모두 멈춰요."
+  "à taper maintenant": "지금 두드리기"
 }

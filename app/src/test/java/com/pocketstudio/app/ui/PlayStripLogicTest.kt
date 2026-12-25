@@ -62,7 +62,10 @@ class PlayStripLogicTest {
         // The song plays and the screens follow it: a touch keeps the part.
         val following = partHeader(song, playing = true, songPlaying = true, loopPart = false, armedBySelf = false)
         assertEquals("Partie : B · Refrain", following.title)
-        assertTrue(following.note!!.contains("touche la grille"))
+        // Lot C18T-N7 (V1-239): « Le texte dit de toucher la grille : la grille est visible sur le même écran. » The note shows
+        // on screens without a grid too: « modifie cette partie » replaces « touche la grille ».
+        assertTrue(following.note!!, following.note!!.contains("modifie cette partie"))
+        assertFalse(following.note!!, following.note!!.contains("grille"))
         assertFalse(following.loop)
         // « ⟳ Partie » went on by itself (a hit touched): said, with the way back to the song.
         val armed = partHeader(song, playing = true, songPlaying = false, loopPart = true, armedBySelf = true)

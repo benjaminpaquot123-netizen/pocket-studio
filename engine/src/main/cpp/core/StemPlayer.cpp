@@ -199,12 +199,14 @@ void StemPlayer::install(StemBundle* bundle, double steps, double stepFrames) {
         // A silence before the song (negative) is the project's time, not the song's: it stays.
         if (startFrame_ > 0) startFrame_ = static_cast<int64_t>(std::llround(static_cast<double>(startFrame_) * ratio));
         playStart_ = static_cast<int64_t>(std::llround(static_cast<double>(playStart_) * ratio));
+        entryFrame_ = static_cast<int64_t>(std::llround(static_cast<double>(entryFrame_) * ratio));
+        playEntry_ = static_cast<int64_t>(std::llround(static_cast<double>(playEntry_) * ratio));
         if ((playing_ || fadeLeft_ < 0) && std::isfinite(steps) && stepFrames > 1.0) {
             // A copy is made for the tempo playing now (the app's rule): the steps gone by since
             // the song started, at this tempo; a lead-in still going: the steps left of it.
             const double since = steps - startSteps_;
             if (playStart_ >= 0) pos = playStart_ + static_cast<int64_t>(std::llround(since * stepFrames));
-            else pos = static_cast<int64_t>(std::llround((since - leadSteps_) * stepFrames));
+            else pos = entered(static_cast<int64_t>(std::llround((since - leadSteps_) * stepFrames)));
         } else if (pos_ > 0) {
             pos = static_cast<int64_t>(std::llround(static_cast<double>(pos_) * ratio));
         }
@@ -231,8 +233,9 @@ void StemPlayer::install(StemBundle* bundle, double steps, double stepFrames) {
         if (bundle_ && (!sameSong || unheard_) && pendingStart_ < 0 && std::isfinite(steps) && steps >= 0.0 && stepFrames > 1.0) {
             // (Counted from the step the start frame stands on: the arrangement may have moved since.)
             playStart_ = startFrame_;
+            playEntry_ = entryFrame_;
             leadSteps_ = startFrame_ < 0 ? static_cast<double>(-startFrame_) / stepFrames : 0.0;
-            pos = startFrame_ + static_cast<int64_t>(std::llround((steps - startSteps_) * stepFrames));
+            pos = entered(startFrame_ + static_cast<int64_t>(std::llround((steps - startSteps_) * stepFrames)));
             playing_ = true;
             unheard_ = true;
             fadeLeft_ = 0;
@@ -453,6 +456,13 @@ void StemPlayer::start(int offset, double steps, double stepFrames) {
     pendingStepFrames_ = stepFrames;
 }
 
+void StemPlayer::retime(double nextStep, double oldStep, double newStep) {
+    if (!playing_ || fadeLeft_ > 0 || pos_ >= 0 || playStart_ >= 0) return;
+    const double left = startSteps_ + leadSteps_ - nextStep;  // steps of silence after the next one
+    if (!std::isfinite(left) || left <= 0.0) return;
+    pos_ = std::min<int64_t>(-1, pos_ - static_cast<int64_t>(std::llround(left * (newStep - oldStep))));
+}
+
 void StemPlayer::stop() {
     pendingStart_ = -1;
     unheard_ = false;
@@ -494,8 +504,9 @@ void StemPlayer::render(float* left, float* right, int numFrames) {
         }
         const double stepFrames = std::fabs(pendingStepFrames_);
         const double since = pendingStepFrames_ < 0.0 ? pendingSteps_ - startSteps_ : 0.0;
-        pos_ = startFrame_ + static_cast<int64_t>(std::llround(since * stepFrames));
         playStart_ = startFrame_;
+        playEntry_ = entryFrame_;
+        pos_ = entered(startFrame_ + static_cast<int64_t>(std::llround(since * stepFrames)));
         unheard_ = false;
         leadSteps_ = startFrame_ < 0 && stepFrames > 1.0 ? static_cast<double>(-startFrame_) / stepFrames : 0.0;
         playing_ = true;
@@ -529,8 +540,8 @@ void StemPlayer::renderFrames(float* left, float* right, int from, int to, int w
         }
         if (!playing_ && fadeLeft_ < 0) ++pos_;
         if (playing_ && pos_ < 0 && fadeLeft_ == 0) {
-            // The song comes in later: silence up to its first frame (the fade in waits for it).
-            ++pos_;
+            // The song comes in later: silence up to its entry (the fade in waits for it).
+            if (++pos_ == 0) pos_ = entered(0);
         } else if (playing_) {
             unheard_ = false;
             float fade = 1.0f;

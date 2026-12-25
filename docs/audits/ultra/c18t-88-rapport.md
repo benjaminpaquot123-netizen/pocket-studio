@@ -42,7 +42,7 @@ Chaque phrase d'acceptation et son test :
 - C18-rythme-178 : « En 3/4, une boucle d'une mesure posée sur un pad live tourne sur 3 temps, et sur 5 temps en 5/4. » Fait pour un son importé, enregistré ou pris d'un pad de rythme (C18t88PadsTest#aBarOfThreeFourLoopsOnThreeBeats). Restent les appels d'une autre équipe ; `LivePads.beatsFor` prend un troisième paramètre, `beatsPerBar` (4 par défaut). Lignes voulues :
   - `RvmStemBoard.kt:155` : `LivePads.beatsFor(seconds, bpm)` devient `LivePads.beatsFor(seconds, bpm, p.beatsPerBar)`
   - `RvmStemBoard.kt:156` : `LivePads.beatsFor(seconds, p.tempoBpm)` devient `LivePads.beatsFor(seconds, p.tempoBpm, p.beatsPerBar)`
-  - `StemBoardRouter.kt:622` : `LivePads.beatsFor(seconds, tempo)` devient `LivePads.beatsFor(seconds, tempo, <temps par mesure du morceau>)`
+  - `StemBoardRouter.kt:622` : `LivePads.beatsFor(seconds, tempo)` devient `LivePads.beatsFor(seconds, tempo, host.project().beatsPerBar)`
 
 ## Non pris
 
@@ -51,7 +51,7 @@ Chaque phrase d'acceptation et son test :
 ## Lignes voulues dans des fichiers interdits au lot
 
 - `i18n/<langue>/synth.json` (14 langues) : retirer les deux clés que plus rien ne montre, « Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie %s. « Annuler » la retire. » et « Une piste Mélodie avec 4 mesures déjà écrites dans la tonalité du morceau. « Annuler » la retire. ». I18nCatalogTest#noTranslationIsLeftUnused, déjà rouge avant le lot, en compte 8 au lieu de 6 tant qu'elles restent.
-- Accords et basses encore écrits en mesures de 16 pas : `SoundLibraryViewModel.kt:950` et `:1094`, `WizardScreen.kt:888`. Même geste : `barSteps = project.stepsPerBar`.
+- À savoir, sans ligne demandée : l'assistant de création compte encore la 303 en mesures de 16 pas (`SoundLibraryViewModel.kt:950` et `:1094`, `WizardScreen.kt:888`, et `WizardAcid.withBars`). Juste en 4/4 ; je n'ai pas vérifié si l'assistant peut faire un morceau dans une autre mesure.
 
 ## Chemins
 

@@ -9,7 +9,8 @@ import com.pocketstudio.model.switchScene
 
 /** The project keeps « ⟳ Partie » as set (also after Annuler / Rétablir, which do not change it). */
 internal fun RhythmViewModel.keepListenChoice() {
-    val cut = keepLoopChoice() && !_loopPart.value
+    // Only while playing: taken off in silence, nothing plays on, and a part touched later is a choice.
+    val cut = keepLoopChoice() && !_loopPart.value && _transport.value.playing
     if (cut) loopCutOn[this] = java.lang.ref.WeakReference(project.value) else loopCutOn.remove(this)
 }
 

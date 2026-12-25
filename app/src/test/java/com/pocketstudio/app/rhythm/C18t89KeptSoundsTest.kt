@@ -119,6 +119,7 @@ class C18t89KeptSoundsTest {
         vm.dismissNotice()
         vm.saveSynthFavorite("Mon piano")
         assertEquals("said: ${vm.notice.value}", emptyList<String>(), names())
+        assertNotNull("said that it cannot be kept", vm.notice.value)
     }
 
     /** The same on a track playing the 808. */
@@ -128,6 +129,7 @@ class C18t89KeptSoundsTest {
         vm.dismissNotice()
         vm.saveSynthFavorite("Ma 808")
         assertEquals("said: ${vm.notice.value}", emptyList<String>(), names())
+        assertNotNull("said that it cannot be kept", vm.notice.value)
     }
 
     /** A kept sound deleted, another renamed: « Annuler » on « Son renommé » undoes the renaming, or is not there. */

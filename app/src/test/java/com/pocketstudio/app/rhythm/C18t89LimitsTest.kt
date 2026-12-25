@@ -151,6 +151,49 @@ class C18t89LimitsTest {
         assertFalse(vm.favoritesBackWith(vm.notice.value))
     }
 
+    /** A sound kept before the mark, kept again from a track without effects: it now says so, and takes them off. */
+    @Test
+    fun anOldSoundKeptAgainDryTakesTheEffectsOff() {
+        effects(false)
+        vm.saveSynthFavorite("Vieux")
+        vm.editFavorites { f -> f.copy(synth = f.synth.map { NamedSound(it.name, it.category, it.sound) }) }
+        vm.saveSynthFavorite("Encore")
+        assertEquals(listOf("Vieux"), vm.favorites.value.synth.map { it.name })
+        effects(true)
+        synthKept("Vieux")
+        assertNull(strip().keptFx())
+    }
+
+    /** « A » replaced, then a 303 sound kept as « A » too: the same words, but this « Annuler » is not theirs. */
+    @Test
+    fun undoIsNotOfferedWithTheSameWordsSaidOfAnotherSound() {
+        while (vm.favorites.value.acid.isNotEmpty()) vm.deleteAcidFavorite(0)
+        vm.setSynthParam(SynthPatch.RESONANCE, 0.22f)
+        vm.saveSynthFavorite("A")
+        vm.setSynthParam(SynthPatch.RESONANCE, 0.77f)
+        vm.saveSynthFavorite("A")
+        vm.resolveKeptNameClash("A")
+        assertTrue(vm.favoritesBackWith(vm.notice.value))
+        vm.saveAcidFavorite("A")
+        assertEquals("A", vm.favorites.value.acid.single().name)
+        assertFalse(vm.favoritesBackWith(vm.notice.value))
+    }
+
+    /** One knob turned on two sounds: two tunings, the first still asks once « Annuler » gave it back. */
+    @Test
+    fun a303TuningGivenBackByUndoStillAsks() {
+        vm.saveAcidFavorite("Mon acide")
+        val i = vm.favorites.value.acid.indexOfFirst { it.name == "Mon acide" }
+        vm.setAcidSound(1, 0.13f)
+        val mine = vm.project.value.acid.sound
+        vm.applyAcidSound(SoundLibrary.ACID[3].sound)
+        vm.setAcidSound(1, 0.71f)
+        repeat(2) { vm.undo() }
+        assertEquals(mine, vm.project.value.acid.sound)
+        vm.applyAcidFavorite(i)
+        assertNotNull(vm.keptAsk.value)
+    }
+
     /** « Remplacer » in the 303's question: the kept sound goes on. */
     @Test
     fun the303sQuestionAnsweredPutsTheKeptSoundOn() {

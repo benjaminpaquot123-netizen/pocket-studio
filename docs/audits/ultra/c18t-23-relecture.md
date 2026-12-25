@@ -1,6 +1,6 @@
 # Relecture neuve : lot C18T-23
 
-relu : d71e91c02d583fced817a882a49353f87fba860a
+relu : 73c7e83302c5662b83bce598dd2fb143a99e22ac
 
 Relecteur neuf (sous-agent), en lecture seule, aucun test lancé : les chiffres de tests du rapport ne sont pas vérifiés par lui. Code lu à `5de316b7e` ; depuis, seul le rapport a changé, relu à `b60d4579c`.
 
@@ -32,5 +32,11 @@ La première relecture, ci-dessus, porte sur `b60d4579ca261a0f522de51c916e187342
 - Gêne, antérieure à ce lot et à la fusion, laissée : les prises ignorent le gel de piste (`RvmNoteTakes.kt:371` et `:267-272`). Carte de prise ouverte, piste gelée ensuite : « Remettre en rythme », « Comme joué » ou « Refaire » changent quand même les notes et les envoient au moteur, qui devrait jouer l'instrument en plus du son gelé (déduit du code, pas entendu). « Refaire » relance aussi l'enregistrement sur la piste gelée (`RvmToggleRecord.kt:73` ne refuse que l'allongement de la boucle).
 - Détail : le rapport ne parle pas de la fusion de 85. Tests joués par la discussion du paquet 52 sur `d71e91c02d` : `C18t23*` et `C18t85*`, 67 joués, 0 rouge, 0 sauté.
 - Pas vérifié par ce relecteur : compilation, son, corps des tests, traductions de 85 hors anglais et arabe.
+
+## Relecture neuve pour le paquet 52 (2026-12-25)
+La relecture précédente porte sur `d71e91c02d583fced817a882a49353f87fba860a`. Un autre relecteur neuf a lu ce qui a changé depuis, par git seul, sans test.
+- Aucun code ni test ne bouge : le filtre `*MoveScene*` du rapport ne visait aucune classe ; `*SceneMove*` vise `F14StopAfterSceneMoveTest`, `RvmSceneMoveDuringTakeTest` et `SceneMoveTest`.
+- Détail : `SceneMoveTest` est dans `project-model`, il ne tourne que si ce module est lancé.
+- Tests joués par la discussion du paquet 52 : `*SceneMove*` de l'appli, 5 joués, 0 rouge.
 
 Verdict : 0 bloquant, 0 grave

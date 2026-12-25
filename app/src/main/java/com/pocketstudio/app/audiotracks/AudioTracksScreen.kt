@@ -198,12 +198,7 @@ fun AudioTracksScreen(ui: AudioTracksUi, actions: AudioTracksActions, modifier: 
         if (ui.tracks.isEmpty()) {
             NeonCard {
                 SectionLabel(tr("Pistes audio"), help = audioTrackHelp())
-                Text(
-                    tr("Enregistre ta voix, une guitare, des claquements de mains… par-dessus ta musique, ou ajoute un fichier son.") + " " +
-                        tr("Une prise sur une partie joue une fois à chaque passage de cette partie ; une prise sur tout le morceau joue d'un bout à l'autre."),
-                    style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary,
-                )
-                ListeningAdvice(ui.listening)
+                // V2-071: before the words, so it is whole on a short screen and in big letters.
                 if (ui.recording == null) actions.recordNew?.let { record ->
                     Button(
                         onClick = record, colors = ButtonDefaults.buttonColors(containerColor = Neon.Red),
@@ -213,10 +208,24 @@ fun AudioTracksScreen(ui: AudioTracksUi, actions: AudioTracksActions, modifier: 
                         Text(" " + tr("Enregistrer"))
                     }
                 }
+                Text(
+                    tr("Enregistre ta voix, une guitare, des claquements de mains… par-dessus ta musique, ou ajoute un fichier son.") + " " +
+                        tr("Une prise sur une partie joue une fois à chaque passage de cette partie ; une prise sur tout le morceau joue d'un bout à l'autre."),
+                    style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary,
+                )
+                ListeningAdvice(ui.listening)
             }
         }
         // The tracks, then the button for one more: in two columns on a tablet.
-        val cards = ui.tracks.map { t -> @Composable { TrackCard(t, ui, actions) } } +
+        val target = ui.tracks.isNotEmpty() && ui.recording == null
+        // V2-071: on one column, an empty first track comes before « Enregistrer sur », its « Enregistrer » in sight.
+        val under = target && ui.tracks.first().clip == null
+        fun cards(targetUnder: Boolean) = ui.tracks.mapIndexed { i, t ->
+            @Composable {
+                if (i == 0 && targetUnder) Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { TrackCard(t, ui, actions); TargetCard(ui, actions) }
+                else TrackCard(t, ui, actions)
+            }
+        } +
             listOfNotNull(
                 if (ui.tracks.size < AudioTrack.MAX) {
                     @Composable {
@@ -227,19 +236,18 @@ fun AudioTracksScreen(ui: AudioTracksUi, actions: AudioTracksActions, modifier: 
                     }
                 } else null,
             )
-        val target = ui.tracks.isNotEmpty() && ui.recording == null
         // Lot C06, CMA-84 (lying down, « Enregistrer » under the fold): where two cards fit side by side, « Enregistrer
         // sur » sits beside the tracks, not above them, so the first track's « Enregistrer » is in sight on a short screen.
         BoxWithConstraints {
             if (target && maxWidth >= 360.dp * 2 + 10.dp) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Column(Modifier.weight(1f)) { TargetCard(ui, actions) }
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) { cards.forEach { it() } }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) { cards(false).forEach { it() } }
                 }
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    if (target) TargetCard(ui, actions)
-                    com.pocketstudio.ui.AdaptiveColumns(cards, minCellWidth = 360.dp, spacing = 10.dp, columnSpacing = 10.dp, masonry = true)
+                    if (target && !under) TargetCard(ui, actions)
+                    com.pocketstudio.ui.AdaptiveColumns(cards(under), minCellWidth = 360.dp, spacing = 10.dp, columnSpacing = 10.dp, masonry = true)
                 }
             }
         }
@@ -367,12 +375,7 @@ private fun RecordingCard(rec: AudioRecordingUi, track: AudioTrack?, ui: AudioTr
                 )
             }
         }
-        val where = if (rec.song) tr("tout le morceau") else tr("la partie %s", ui.sceneTitle)
-        Text(listOfNotNull(track?.name?.let { com.pocketstudio.model.DefaultNames.shown(it) }, tr("sur %s", where)).joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
-        // n° 20 (round 2, seat B b: a thin green line, no word, nothing for TalkBack): named, thick, with a word.
-        com.pocketstudio.app.record.InputLevel(rec.level)
-        ListeningAdvice(ui.listening)
-        MonitorChoice(ui, actions)
+        // V2-063: right under the count, whole without scrolling in big letters (what follows is read, not touched).
         // Tour 10, G-1 (« Stop en / bewaar » on two lines, « Annuleren » cut at 130 %): side by side when both fit, else
         // one under the other, each on one line.
         BoxWithConstraints {
@@ -392,6 +395,12 @@ private fun RecordingCard(rec: AudioRecordingUi, track: AudioTrack?, ui: AudioTr
             if (sideBySide(maxWidth, listOf(tr("Arrêter et garder"), tr("Annuler")))) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { stop(Modifier.weight(1f)); cancel(Modifier.weight(1f)) }
             else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { stop(Modifier.fillMaxWidth()); cancel(Modifier.fillMaxWidth()) }
         }
+        val where = if (rec.song) tr("tout le morceau") else tr("la partie %s", ui.sceneTitle)
+        Text(listOfNotNull(track?.name?.let { com.pocketstudio.model.DefaultNames.shown(it) }, tr("sur %s", where)).joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+        // n° 20 (round 2, seat B b: a thin green line, no word, nothing for TalkBack): named, thick, with a word.
+        com.pocketstudio.app.record.InputLevel(rec.level)
+        ListeningAdvice(ui.listening)
+        MonitorChoice(ui, actions)
     }
     if (confirm) {
         DropTakeDialog(rec, onDrop = { confirm = false; actions.cancel() }, onGoOn = { confirm = false })
@@ -707,7 +716,10 @@ private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: andro
     // The bar lines over the sound: where each bar of the song (or the part) falls in the take.
     info?.let { Waveform(it.peaks, color, region = range.start to range.endInclusive, bars = clipBarMarks(clip, ui.tempoBpm, per)) }
     // Cut: keep the part between the two handles.
-    RangeSlider(value = range, onValueChange = { rangeStart = it.start; rangeEnd = it.endInclusive }, modifier = Modifier.testTag("audio_trim_$id").named(tr("Garder la sélection")))
+    // V2-050: the sound goes left to right in every language, so do its two handles.
+    com.pocketstudio.ui.LeftToRight {
+        RangeSlider(value = range, onValueChange = { rangeStart = it.start; rangeEnd = it.endInclusive }, modifier = Modifier.testTag("audio_trim_$id").named(tr("Garder la sélection")))
+    }
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fadingHorizontalScroll()) {
         OutlinedButton(onClick = { actions.trim(id, range.start, range.endInclusive) }, enabled = range.start > 0.001f || range.endInclusive < 0.999f) {
             Text(tr("Garder la sélection"))

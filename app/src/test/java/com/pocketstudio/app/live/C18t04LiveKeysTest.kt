@@ -5,11 +5,16 @@ import android.content.Context
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.text.TextLayoutResult
@@ -142,6 +147,49 @@ class C18t04LiveKeysTest {
     @Test
     @Config(qualifiers = "w360dp-h640dp-xxhdpi", fontScale = 1.3f)
     fun theNamesShowUnderTheBlackKeysInBigLetters() = noBlackKeyOverTheNames()
+
+    /**
+     * « Sur un petit écran en grandes lettres, j'atteins toutes les touches, je lis leur nom, et mon doigt qui glisse joue » :
+     * a finger that slides on a key holds its note to the end (the settings above scroll, never the keys), and every
+     * setting of the keyboard is reached.
+     */
+    private fun everyKeyPlaysUnderASlidingFinger(big: Boolean) {
+        val song = acidTechnoSong().let { it.copy(harmony = it.harmony.copy(lock = false)) } // (a locked key is silent on purpose)
+        val heard = ArrayList<String>()
+        val actions = LiveActions(noteOn = { _, pitch, _ -> heard += "on $pitch" }, noteOff = { _, pitch -> heard += "off $pitch" })
+        compose.setContent {
+            PocketStudioTheme { LiveScreen(LiveScreenUi(song, LiveState.on(0), clock = 0, playing = true), actions, initialTab = LivePanelTab.Notes) }
+        }
+        for (tag in listOf("live_notes_scale", "live_notes_piano")) {
+            compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().performClick()
+            compose.waitForIdle()
+            val keys = compose.onNodeWithTag("live_notes_keys").fetchSemanticsNode().boundsInRoot.height / density
+            assertTrue("the keys are $keys dp high", keys >= 80f)
+            for (n in octave) {
+                val key = compose.onAllNodesWithTag("live_note_$n").fetchSemanticsNodes().firstOrNull() ?: continue
+                heard.clear()
+                val h = key.size.height.toFloat()
+                compose.onNodeWithTag("live_note_$n").performTouchInput {
+                    down(Offset(width / 4f, h * 0.9f))
+                    repeat(6) { advanceEventTime(30); moveBy(Offset(0f, -h * 0.12f)) }
+                }
+                compose.waitForIdle()
+                assertEquals("$tag: the finger slides, the note holds", listOf("on $n"), heard)
+                compose.onNodeWithTag("live_note_$n").performTouchInput { up() }
+                compose.waitForIdle()
+                assertEquals("$tag: let go", listOf("on $n", "off $n"), heard)
+            }
+        }
+        if (big) assertTrue("the grid keeps the screen's upper part", compose.onNodeWithTag("live_notes").fetchSemanticsNode().boundsInRoot.top / density > 300f)
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-xxhdpi")
+    fun aSlidingFingerHoldsItsNote() = everyKeyPlaysUnderASlidingFinger(big = false)
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-xxhdpi", fontScale = 1.3f)
+    fun aSlidingFingerHoldsItsNoteInBigLetters() = everyKeyPlaysUnderASlidingFinger(big = true)
 
     /** Witness: a tablet has the room, it keeps its two octaves. */
     @Test

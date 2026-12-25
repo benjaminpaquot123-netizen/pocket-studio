@@ -5,9 +5,11 @@ import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.RhythmViewModel.UserMessage
 import com.pocketstudio.model.AudioClip
 import com.pocketstudio.model.AudioTrack
+import com.pocketstudio.model.Freeze
 import com.pocketstudio.model.addAudioTrack
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.passageForgets
+import com.pocketstudio.model.withAudioTrack
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -15,7 +17,24 @@ import kotlinx.coroutines.withContext
 
 // Put a sound on an audio track. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
-internal fun RhythmViewModel.clearAudioClipBody(id: Int) = editAudio(id) { it.copy(clip = null) }
+internal fun RhythmViewModel.clearAudioClipBody(id: Int) = thawing(id, emptied = true) { it.copy(clip = null) }
+
+/**
+ * [edit] takes the sound off audio track [id] (one undo step). When it was a frozen instrument's ([Freeze.released]), that
+ * one is heard again at once, as « Dégeler » does (C18-remix-158).
+ */
+private fun RhythmViewModel.thawing(id: Int, emptied: Boolean, edit: (AudioTrack) -> AudioTrack) {
+    val before = project.value
+    if (before.audioTracks.none { it.id == id && it.frozenFrom != null }) return editAudio(id, transform = edit)
+    val heard = sceneHeard()
+    session.edit { p ->
+        val free = Freeze.released(p, id, emptied)
+        free.audioTracks.firstOrNull { it.id == id }?.let { free.withAudioTrack(edit(it)) } ?: p
+    }
+    pushAudio()
+    pushMixer()
+    followPlaybackAfterHistory(heard, before)
+}
 
 /** A clip made of [pcm] on audio track [id] (one undo step), its loop the bars it lasts. A take playing there goes to « Prises » (C18-remix-157). */
 internal suspend fun RhythmViewModel.putClip(id: Int, pcm: Pcm, name: String, life: Long) {
@@ -30,8 +49,10 @@ internal suspend fun RhythmViewModel.putClip(id: Int, pcm: Pcm, name: String, li
     val clip = AudioClip(sample.file, sample.name, loopSteps = bars * project.value.stepsPerBar).copy(seconds = pcm.seconds)
     fun sung(t: AudioTrack) = t.clip?.takeIf { (it.take > 0 || it.bpm > 0.0) && !it.fit && t.frozenFrom == null }
     val forgotten = if (project.value.audioTracks.any { it.id == id && sung(it) != null }) project.value.passageForgets(id) else null
-    editAudio(id) { t ->
-        val kept = listOfNotNull(sung(t)) + t.otherTakes
+    // Read before the frozen mark goes: a frozen sound is no take to keep.
+    val sungOver = project.value.audioTracks.firstOrNull { it.id == id }?.let(::sung)
+    thawing(id, emptied = false) { t ->
+        val kept = listOfNotNull(sungOver) + t.otherTakes
         t.copy(clip = clip, previous = kept.firstOrNull(), older = kept.drop(1))
     }
     sayForgotten(forgotten)

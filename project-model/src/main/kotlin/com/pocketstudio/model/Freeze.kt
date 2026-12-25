@@ -118,6 +118,22 @@ object Freeze {
         return p.withSwitchesMoved(AudioTrack.mixerChannel(audio.id), InstrumentTrack.mixerChannel(id)).removeAudioTrack(audio.id)
     }
 
+    /**
+     * The sound of audio track [audioId] about to be replaced, or taken off ([emptied]): no longer an instrument's frozen
+     * sound, so that instrument plays its notes again, muted or alone as that sound was (C18-remix-158). « Seule » stays on
+     * the track too when a new sound comes (both are heard); an emptied track keeps neither switch.
+     */
+    fun released(p: Project, audioId: Int, emptied: Boolean): Project {
+        val audio = p.audioTracks.firstOrNull { it.id == audioId } ?: return p
+        val from = audio.frozenFrom ?: return p
+        val strip = AudioTrack.mixerChannel(audioId)
+        val was = p.mixer.channels.getOrNull(strip)
+        val moved = p.withSwitchesMoved(strip, InstrumentTrack.mixerChannel(from))
+        return moved.copy(mixer = moved.mixer.copy(channels = moved.mixer.channels.mapIndexed { i, c ->
+            if (i != strip || was == null) c else if (emptied) c.copy(mute = false, solo = false) else c.copy(mute = was.mute, solo = was.solo)
+        })).withAudioTrack(audio.copy(frozenFrom = null, frozenSignature = 0, frozenContext = null))
+    }
+
     /** Strip [to] muted and heard alone as strip [from] is; « Seule » leaves [from]: one switch to turn off, never a second one hidden. */
     private fun Project.withSwitchesMoved(from: Int, to: Int): Project {
         val strip = mixer.channels.getOrNull(from) ?: return this

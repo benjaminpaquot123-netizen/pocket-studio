@@ -32,6 +32,13 @@ internal fun RhythmViewModel.useSongBody(
 ): Boolean {
     val info = set.info
     val before = project.value
+    // C18-remix-174: the song it plays already: its cells, volumes, cuts and place are the user's, never made anew.
+    val same = set.id == before.remix.setId
+    if (same && choice == null) {
+        StemStore.pin(getApplication(), set.id)
+        pushRemix()  // separated again after it was lost: read now
+        return before.remix.followTempo
+    }
     // Step 5c: « Mettre Boys dans mon projet » says it (its defaults follow the same rule).
     val adopts = choice?.takeTempo ?: !before.hasMusicOfItsOwn()
     val setKey = choice?.setKey ?: adopts
@@ -45,7 +52,10 @@ internal fun RhythmViewModel.useSongBody(
             place == com.pocketstudio.model.SongPlace.VoiceOnly -> Remix.stemsHeard(listOf(false, false, false, true))
             else -> Remix.stemsHeard(heard)
         }
-        var remix = Remix(set.id, set.name, info.bpm, info.firstBeat, seconds = set.seconds, stems = stems)
+        // C18-remix-58: the cells of the Live hold sounds of their own: another song leaves them.
+        var remix = if (!same) Remix(set.id, set.name, info.bpm, info.firstBeat, seconds = set.seconds, stems = stems, cells = p.remix.cells)
+        else if (place == com.pocketstudio.model.SongPlace.VoiceOnly) p.remix.copy(stems = p.remix.stems.zip(stems) { mine, asked -> mine.copy(mute = asked.mute) })
+        else p.remix
         if (place == com.pocketstudio.model.SongPlace.Passage && choice != null) remix = remix.onlyPassage(choice.fromBar, choice.bars)
         val keyed = if (setKey) info.root?.let { p.copy(harmony = Harmony(it, if (info.minor) Scale.Minor else Scale.Major)) } ?: p else p
         val put = if (!adopts) keyed.copy(remix = remix.copy(followTempo = info.bpm > 0 && kotlin.math.abs(info.bpm - p.tempoBpm) > 0.05))

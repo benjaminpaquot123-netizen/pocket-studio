@@ -1235,7 +1235,7 @@ tab_simple_Clavier|encore 4 notes en pointille plus loin →|texte-faux	nouveau	
 tab_simple_Clavier|encore 5 notes en pointille plus haut ↑|texte-faux	nouveau	tour-9	
 tab_simple_Clavier|noch 1 gestrichelte note zu tippen|perdu	nouveau	tour-9	
 tab_simple_Clavier|piano roll de l akor canal pad|affichage	nouveau	tour-9	
-tab_simple_Clavier|tuto_need|affichage	nouveau	tour-9	
+tab_simple_Clavier|tuto_need|affichage	nouveau	tour-9,c18t	
 tab_simple_Clavier|tuto_next_big|incompris	nouveau	tour-9	
 tab_simple_Clavier|tuto_notes_left|incompris	nouveau	tour-9	
 tab_simple_Clavier|المس هنا|perdu	nouveau	tour-9	
@@ -1337,3 +1337,16 @@ tab_simple_Morceau|tuto_play_mine|texte-faux	nouveau	c18t
 tab_simple_Rythme|le boom et le bap chapitre 2/13 · fait · facile|incompris	nouveau	c18t	
 tuto_panel/tab_simple_Morceau|tuto_mark|incompris	nouveau	c18t	
 dialogue:« Partager mon morceau · Mon-mor »|niveau assez doux|incompris	nouveau	c18t	
+tab_simple_Clavier|bouton etincelles ecris-moi une ligne @ 294 348|perdu	nouveau	c18t	
+tab_simple_Clavier|bouton œil montre-moi @ 433 897|texte-faux	nouveau	c18t	
+tab_simple_Envoyer|bouton 120 @ 250 678|texte-faux	nouveau	c18t	
+?|bouton œil montre-moi|incompris	nouveau	c18t	
+?|tuto_show montre-moi|incompris	nouveau	c18t	
+?|a revoir case a vider 5|incompris	nouveau	c18t	
+?|bouton ecris-moi une ligne|sans-aide	nouveau	c18t	
+?|bouton je le fais|rien	nouveau	c18t	
+?|cadre jaune du tuto sur la 303|incompris	nouveau	c18t	
+?|consigne du panneau replie|affichage	nouveau	c18t	
+?|etape 1/1 · 1/2|incompris	nouveau	c18t	
+?|texte de l etape du chapitre 8|texte-faux	nouveau	c18t	
+tab_simple_Morceau|texte • break un moment plus calme le kick et la basse se taisent @ 294 723|incompris	nouveau	c18t	

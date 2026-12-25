@@ -275,4 +275,21 @@ class C18t88PasTest {
         assertEquals("control: C is gone", 2, vm.project.value.scenes.size)
         assertEquals("steps sent over the ones playing", emptyMap<Int, Int>(), sent)
     }
+
+    /** A part chosen while a 303 cell waits takes its place in the engine: a new length sent then leaves that part's own line there. */
+    @Test
+    fun aPartChosenOverAWaitingCellKeepsItsOwnLine() {
+        val line = Line()
+        val vm = live(line, launched = false)
+        val other = AcidPattern().copy(length = 16, steps = AcidPattern().steps.map { AcidStep(gate = true, note = 3) }).sanitized()
+        vm.session.edit { p -> p.copy(scenes = p.scenes + p.scenes[1].copy(name = "C", acid = other)) }
+        vm.selectScene(2)
+        assertEquals("control: C waits", 2, vm._sessionUi.value.pending)
+        val ofC = (0 until 16).associateWith { line.waiting[it] }
+        assertEquals("control: C's own line", vm.project.value.scenes[2].acid.steps[0].pack(), ofC[0])
+        vm.pushAcid(vm.project.value.acid)
+        val after = (0 until 16).associateWith { line.waiting[it] }
+        end(vm)
+        assertEquals("the line waiting", ofC, after)
+    }
 }

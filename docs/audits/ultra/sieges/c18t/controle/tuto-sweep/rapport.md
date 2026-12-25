@@ -1,4 +1,4 @@
-code testé : e39e97f440 (eq/c18t-rvm, atelier propre)
+code testé : e39e97f440
 
 # Balayage complet du tuto (robot du banc, `scripts/bench/tuto-sweep.sh`), 2026-12-25
 

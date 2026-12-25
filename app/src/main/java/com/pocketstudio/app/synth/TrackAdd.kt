@@ -65,7 +65,7 @@ fun TrackAddChoices(
             Icon(Icons.Filled.AutoAwesome, contentDescription = null)
             Text("  " + tr("Écrire une mélodie pour moi"), textAlign = TextAlign.Center)
         }
-        Text(tr("Une piste Mélodie avec 8 mesures déjà écrites dans la tonalité du morceau. « Annuler » la retire."),
+        Text(tr("Une piste Mélodie avec 4 mesures déjà écrites dans la tonalité du morceau. « Annuler » la retire."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         // Benjamin (2026-10-29): the 303 offered here too, before the other kinds (a tile as theirs since 2026-10-30).
         acid?.let { AcidTrackChoice(it) }

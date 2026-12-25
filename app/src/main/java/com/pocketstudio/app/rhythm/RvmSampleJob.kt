@@ -42,9 +42,9 @@ internal fun RhythmViewModel.sampleJob(
                 val lead = com.pocketstudio.model.AutoTempo.leadFor(before, sample.name, bpm)
                 val follows = bpm > 0.0 && com.pocketstudio.model.AutoTempo.canFit(bpm, lead?.bpm ?: before.tempoBpm)
                 val clip = when {
-                    follows -> LiveClip(sample.file, sample.name, LivePads.beatsFor(seconds, bpm), bpm = bpm)
+                    follows -> LiveClip(sample.file, sample.name, LivePads.beatsFor(seconds, bpm, before.beatsPerBar), bpm = bpm)
                     liveTempo?.shot == true -> LiveClip(sample.file, sample.name, 1, oneShot = true)
-                    else -> LiveClip(sample.file, sample.name, beats ?: LivePads.beatsFor(seconds, before.tempoBpm))
+                    else -> LiveClip(sample.file, sample.name, beats ?: LivePads.beatsFor(seconds, before.tempoBpm, before.beatsPerBar))
                 }.sanitized()
                 session.edit { p -> (lead?.let { com.pocketstudio.model.AutoTempo.led(p, it) } ?: p).let { q -> q.copy(live = q.live.withAt(live, clip.onPadOf(q.live.at(live)))) } }
                 if (lead != null) tempoLed(lead, before.tempoBpm)

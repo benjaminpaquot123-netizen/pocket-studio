@@ -1,4 +1,5 @@
 {
   "Mettre « %s » sur les 16 pads de la Batterie": "Metti “%s” sui 16 pad di Batteria",
-  "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "Prendilo dalla libreria, da un file, o da un pad con “Suona questo sample con la tastiera” in Batteria."
+  "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "Prendilo dalla libreria, da un file, o da un pad con “Suona questo sample con la tastiera” in Batteria.",
+  "La boucle est pleine (%d notes) : efface des notes pour en ajouter.": "Il loop è pieno (%d note): cancella delle note per aggiungerne altre."
 }

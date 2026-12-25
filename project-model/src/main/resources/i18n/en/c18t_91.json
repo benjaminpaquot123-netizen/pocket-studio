@@ -1,4 +1,5 @@
 {
   "Mettre « %s » sur les 16 pads de la Batterie": "Put “%s” on the 16 Drums pads",
-  "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "Take it from the library, a file, or a pad with “Play this sample on the keyboard” in Drums."
+  "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "Take it from the library, a file, or a pad with “Play this sample on the keyboard” in Drums.",
+  "La boucle est pleine (%d notes) : efface des notes pour en ajouter.": "The loop is full (%d notes): delete some notes to add new ones."
 }

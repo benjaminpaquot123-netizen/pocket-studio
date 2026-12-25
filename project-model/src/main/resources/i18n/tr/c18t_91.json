@@ -1,4 +1,5 @@
 {
   "Mettre « %s » sur les 16 pads de la Batterie": "“%s” sesini Davul'un 16 pad'ine koy",
-  "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "Kütüphaneden, bir dosyadan ya da Davul'daki “Bu sample'ı klavyede çal” ile bir pad'den al."
+  "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "Kütüphaneden, bir dosyadan ya da Davul'daki “Bu sample'ı klavyede çal” ile bir pad'den al.",
+  "La boucle est pleine (%d notes) : efface des notes pour en ajouter.": "Döngü dolu (%d nota): yeni nota eklemek için birkaç nota sil."
 }

@@ -1,4 +1,5 @@
 {
   "Mettre « %s » sur les 16 pads de la Batterie": "“%s” को ड्रम्स के 16 पैड्स पर लगाओ",
-  "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "इसे लाइब्रेरी से, किसी फ़ाइल से, या ड्रम्स में “ये सैंपल कीबोर्ड पर बजाओ” से किसी पैड से लो।"
+  "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "इसे लाइब्रेरी से, किसी फ़ाइल से, या ड्रम्स में “ये सैंपल कीबोर्ड पर बजाओ” से किसी पैड से लो।",
+  "La boucle est pleine (%d notes) : efface des notes pour en ajouter.": "लूप भर गया है (%d नोट): नए नोट जोड़ने के लिए कुछ नोट मिटाओ।"
 }

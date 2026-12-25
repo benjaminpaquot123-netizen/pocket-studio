@@ -25,7 +25,7 @@ internal fun RhythmViewModel.selectAcidStepBody(step: Int) {
 internal fun RhythmViewModel.generateAcidBody() {
     val before = project.value.acid
     // In the song's key (and with its style's feel), as the assistant's generator: no wrong note.
-    session.edit { it.copy(acid = com.pocketstudio.model.WizardAcid.generateFor(it)) }
+    session.edit { com.pocketstudio.model.WizardAcid.generatedIn(it) }
     pushAcid(project.value.acid)
     // T17-42: a line was written there: said replaced, with « Annuler ».
     if (before.steps.take(before.length).any { it.gate } && project.value.acid != before) saidDone(tr("Nouveau pattern : il remplace l'ancien."))

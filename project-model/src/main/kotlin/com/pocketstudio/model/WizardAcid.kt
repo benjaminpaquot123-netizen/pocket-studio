@@ -131,6 +131,9 @@ object WizardAcid {
         ).sanitized()
     }
 
+    /** [project] with the line « Générer » writes ([generateFor]). */
+    fun generatedIn(project: Project, random: Random = Random.Default): Project = project.copy(acid = generateFor(project, random))
+
     /** [pattern] with its root on the nearest [keyRoot] pitch class in the 303's range, its locked steps keeping their pitch. */
     private fun onKeyRoot(pattern: AcidPattern, keyRoot: Int): AcidPattern {
         val pitches = pattern.locked.mapNotNull { i -> pattern.steps.getOrNull(i)?.takeIf { it.gate }?.let { pattern.root + it.note + 12 * it.octave } }

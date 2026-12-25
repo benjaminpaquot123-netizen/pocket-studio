@@ -130,6 +130,19 @@ class C18t83DepartMorceauTest {
         assertEquals(listOf("song 1"), startOfTheSongButton(vm))
     }
 
+    /** The loop taken off with the music stopped says nothing about a part touched later. */
+    @Test
+    fun aPartTouchedAfterTheLoopWasTakenOffInSilenceIsKept() {
+        val vm = twoParts()
+        vm.setLoopPart(true)
+        vm.setLoopPart(false)
+        vm.toggleAlone(AloneTarget.ofKey("pad:0"))
+        pass(20)
+        vm.playSongPart(1)
+        pass(20)
+        assertEquals(listOf("song 1"), startOfTheSongButton(vm))
+    }
+
     private fun fromMyTake(loop: Boolean): RhythmViewModel {
         val vm = open(listOf(Scene("A"), Scene("B")), listOf(SongPart(0), SongPart(1)), voiceOn = 1)
         if (loop) { vm.selectScene(1); vm.togglePart(); pass(20); vm.togglePart(); pass(20) }

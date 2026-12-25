@@ -313,6 +313,26 @@ object ProjectOpening {
     /** The screens have run a moment on the project opened: no crash at its opening. */
     fun settled(context: Context) = clearMark(context.applicationContext)
 
+    /**
+     * The screens ran on the project opened: a moment, or until its user leaves them (C18-parcours-14: the app put
+     * behind before that moment did not crash either; twice so and the song was taken for one that closes the app).
+     */
+    @androidx.compose.runtime.Composable
+    fun SettledOnceShown(key: Any) {
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val life = androidx.lifecycle.compose.LocalLifecycleOwner.current
+        androidx.compose.runtime.LaunchedEffect(key) {
+            androidx.compose.runtime.withFrameNanos { }
+            kotlinx.coroutines.delay(3000)
+            settled(context)
+        }
+        androidx.compose.runtime.DisposableEffect(key, life) {
+            val leaving = androidx.lifecycle.LifecycleEventObserver { _, e -> if (e == androidx.lifecycle.Lifecycle.Event.ON_STOP) settled(context) }
+            life.lifecycle.addObserver(leaving)
+            onDispose { life.lifecycle.removeObserver(leaving) }
+        }
+    }
+
     /** Notes one more opening of [id]; returns how many in a row never settled, this one included. */
     internal fun markOpening(context: Context, id: String): Int {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)

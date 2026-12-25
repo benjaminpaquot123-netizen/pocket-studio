@@ -911,11 +911,7 @@ fun AppRoot() {
     val midiVm: MidiViewModel = com.pocketstudio.app.projects.appViewModel()
     val rhythmVm: RhythmViewModel = viewModel()
     // The screens ran a moment on the project opened: it did not crash the app as it opened (ProjectOpening).
-    LaunchedEffect(rhythmVm) {
-        androidx.compose.runtime.withFrameNanos { }
-        kotlinx.coroutines.delay(3000)
-        com.pocketstudio.app.rhythm.ProjectOpening.settled(context)
-    }
+    com.pocketstudio.app.rhythm.ProjectOpening.SettledOnceShown(rhythmVm)
     // Phase 39: the controller's first eight knobs follow the screen shown.
     val knobsVm: com.pocketstudio.app.midi.KnobsViewModel = viewModel()
     remember(knobsVm, rhythmVm) { knobsVm.attach(com.pocketstudio.app.midi.rhythmKnobHost(rhythmVm)) }

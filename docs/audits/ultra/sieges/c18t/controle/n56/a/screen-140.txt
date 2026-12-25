@@ -1,0 +1,39 @@
+Écran 140 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 130  Tempo » @ 83,114
+icône « Intro mesure 1/96 » ▾ @ 255,114
+bouton « ? » @ 543,114
+icône ← « Retour  · Plus » @ 294,198
+bouton (maison) « Accueil » @ 107,297
+bouton (dossier) « Mes fichiers » @ 294,297
+bouton (micro) « Enregistrer ma voix » @ 481,297
+bouton (notes sur une pile) « Bibliothèque de sons » @ 107,432
+bouton ★ « Ma bibliothèque » @ 294,432
+bouton (insecte) « Signaler un bug » @ 481,432
+bouton (? dans un rond) « Aide » @ 107,567
+bouton (roue dentée) « Réglages » @ 294,567
+bouton (interrupteur) « Passer en mode Pro » @ 481,567
+bouton (dossier ouvert) « Mes projets » @ 107,702
+bouton (disque) « Remix » @ 294,702
+bouton (neuf points) « Live : jouer en direct » @ 481,702
+icône (liste) « Chapitres » @ 444,879
+texte « La boîte à rythmes Tuto fini : bravo ! · Facile » @ 207,879
+icône ⌃ @ 531,879
+bouton (coupe) « Tuto fini : bravo ! » @ 294,978
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 130 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

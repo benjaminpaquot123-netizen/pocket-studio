@@ -159,7 +159,8 @@ fun RemixDestinationDialog(
                             listOfNotNull(
                                 tr("morceau ouvert").takeIf { p.id == openId },
                                 "%.0f BPM".format(p.tempoBpm),
-                                tr("a déjà une chanson : elle sera remplacée").takeIf { p.hasRemix },
+                                // C18-remix-174: this very song is not replaced, and nothing of it is touched.
+                                (if (p.name in set.usedBy) tr("joue déjà cette chanson") else tr("a déjà une chanson : elle sera remplacée")).takeIf { p.hasRemix },
                             ).joinToString(" · "),
                             "remix_dest_project_${p.id}",
                         ) { onProject(p) }

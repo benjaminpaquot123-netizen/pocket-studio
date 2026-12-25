@@ -7,7 +7,9 @@ import com.pocketstudio.app.rhythm.RhythmViewModel.UserMessage
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.model.AudioTrack
+import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.InstrumentTrack
+import com.pocketstudio.model.Mixer
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.track
@@ -26,7 +28,11 @@ import kotlinx.coroutines.withContext
  */
 internal fun RhythmViewModel.freezeTrackBody(id: Int) {
     val p = project.value
-    if (com.pocketstudio.model.Freeze.isFrozen(p, id) || p.instrumentTracks.none { it.id == id } || _freezing.value != null) return
+    if (com.pocketstudio.model.Freeze.isFrozen(p, id) || p.instrumentTracks.none { it.id == id }) return
+    if (_freezing.value != null) {
+        _notice.value = tr("Gel en cours…")
+        return
+    }
     if (p.song.isEmpty()) {
         _notice.value = tr("Pour geler une piste, il faut un morceau : ajoute tes parties dans Structure.")
         return
@@ -43,10 +49,14 @@ internal fun RhythmViewModel.freezeTrackBody(id: Int) {
     }
     // Past two minutes, rendered straight to mono (the stereo never held in full: memory).
     val mono = com.pocketstudio.model.Freeze.mono(seconds)
-    if (!NativeEngine.isAvailable) return
+    if (!NativeEngine.isAvailable) {
+        _notice.value = tr("Le moteur audio n'a pas démarré : ferme l'appli puis rouvre-la.")
+        return
+    }
     val name = "❄ " + com.pocketstudio.model.DefaultNames.shown(p.track(id).name)
-    // The whole mix's volume (fades, the silence before a Drop) is the master's: it stays on the mix.
-    val rendered = p.copy(automation = p.automation.filterNot { it.target.isMasterVolume })
+    // What belongs to the whole mix stays on the mix, where the frozen sound plays: its general volume, its
+    // curves (fades, the silence before a Drop) and the live effects drawn over the song (C18-rythme-438, 439).
+    val rendered = p.copy(mixer = p.mixer.copy(masterDb = 0f), automation = p.automation.filterNot { it.target.isOfTheWholeMix })
     val life = trackLives.of(TrackLives.instrument(id))
     _freezing.value = id
     audioJob(tr("Gel de la piste…"), always = true) {
@@ -85,11 +95,31 @@ internal fun RhythmViewModel.freezeTrackBody(id: Int) {
             if (com.pocketstudio.model.Freeze.isFrozen(project.value, id)) {
                 _done.value = tr("Fait : piste gelée (%s)", name)
                 AppLog.add("Piste gelée : $name, ${"%.1f".format(pcm.seconds)} s")
+            } else {
+                // The song or the last free audio track went away during the render: said, never silent.
+                pruneSounds()
+                throw UserMessage(
+                    if (project.value.song.isEmpty()) tr("Pour geler une piste, il faut un morceau : ajoute tes parties dans Structure.")
+                    else tr("Les huit pistes audio sont prises : libères-en une pour geler cette piste."),
+                )
             }
         } finally {
             _freezing.value = null
         }
     }
+}
+
+/** Curves heard on the whole mix: the master's own, and the live effects over it (the reverb's and echo's returns belong to the tracks that feed them). */
+private val AutoTarget.isOfTheWholeMix: Boolean get() = isMasterVolume || when (kind) {
+    AutoTarget.VOLUME, AutoTarget.PAN, AutoTarget.SEND, AutoTarget.INSERT_PARAM, AutoTarget.MACRO -> ch == Mixer.MASTER
+    AutoTarget.LIVE -> param != AutoTarget.LIVE_REVERB_RETURN && param != AutoTarget.LIVE_ECHO_RETURN
+    else -> false
+}
+
+/** Audio track [id] holds a frozen sound: a passage sung into it would be lost at « Dégeler ». Refused, and said, before the microphone opens (C18-rythme-327). */
+internal fun RhythmViewModel.refusedPassage(id: Int): Boolean {
+    val from = project.value.audioTracks.firstOrNull { it.id == id }?.frozenFrom ?: return false
+    return refusedFrozen(from, tr("Piste gelée : « Dégeler » pour refaire un passage."))
 }
 
 /** « Dégeler »: the frozen sound's audio track goes, the notes play again. One undo step. */

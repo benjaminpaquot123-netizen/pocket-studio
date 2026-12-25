@@ -3,7 +3,6 @@
   "Copier ces %d notes": "이 노트 %d개 복사",
   "Supprimer la note": "노트 삭제",
   "Supprimer ces %d notes": "이 노트 %d개 삭제",
-  "Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "칸 탭: 노트 추가. 노트 탭: 삭제. 길게 누르기: 메뉴(복사, 삭제…). 드래그: 이동, 끝부분: 길이 늘리기. 위쪽 숫자: 마디 전체. 아래 레인: 드래그해서 벨로시티 조절.",
   "%s demi-ton": "%s 반음",
   "Régler le son (filtre, enveloppe…)": "소리 조절(필터, 엔벨로프…)",
   "Un passe-bas à %s : il garde le grave et adoucit l'aigu.": "%s 로우패스: 저음은 남기고 고음은 부드럽게 해요.",

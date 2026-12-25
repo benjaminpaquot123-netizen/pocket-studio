@@ -77,7 +77,6 @@ import androidx.compose.foundation.relocation.bringIntoViewRequester
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.automirrored.filled.Redo
 import androidx.compose.material.icons.automirrored.filled.Undo
-import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.PlayArrow
@@ -750,10 +749,7 @@ private fun DrumPad(name: String, color: Color, said: String = name, nameSize: a
         }
         // C18T-36, V1-214: a pad cut says so, not only by its paler name: a barred speaker in the LED's corner, undimmed.
         if (muted) {
-            Icon(
-                Icons.AutoMirrored.Filled.VolumeOff, contentDescription = tr("coupé"), tint = Neon.TextPrimary,
-                modifier = Modifier.align(Alignment.TopEnd).padding(top = BADGE_TOP, end = 5.dp).size(12.dp).testTag("pad_cut_badge"),
-            )
+            com.pocketstudio.app.ui.MutedBadge(Modifier.align(Alignment.TopEnd).padding(top = BADGE_TOP, end = 5.dp).size(12.dp).testTag("pad_cut_badge"))
         }
     }
 }

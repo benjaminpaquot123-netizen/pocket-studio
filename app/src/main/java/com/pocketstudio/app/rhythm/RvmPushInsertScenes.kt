@@ -13,7 +13,7 @@ import com.pocketstudio.model.Insert
  */
 internal fun RhythmViewModel.pushInsertScenes(ch: Int, inserts: List<Insert>) {
     // The scene this strip's track plays (on the live grid, its own; stopped: left as it is).
-    sceneOfSlot(project.value, if (ch == MASTER) null else liveSlotOfChannel(ch))?.let { scene ->
+    sceneOfSlot(pushedProject ?: project.value, if (ch == MASTER) null else liveSlotOfChannel(ch))?.let { scene ->
         insertOnCommands(inserts, scene) { slot, on -> NativeEngine.setInsertOn(ch, slot, on) }
     }
     val waiting = _sessionUi.value.pending

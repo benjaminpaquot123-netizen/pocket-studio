@@ -121,12 +121,22 @@ fun RealInstruments(ui: RealInstrumentsUi, modifier: Modifier = Modifier) {
         // C18-rythme-167: a download asked for here that fails is said here, brought into sight if the list hides it.
         val sight = remember { BringIntoViewRequester() }
         var asked by remember { mutableStateOf(false) }
+        // C18T-56, V1-055: the instrument last heard with ▶: its excerpt failing, its download is offered.
+        var heard by remember { mutableStateOf<String?>(null) }
         ui.message?.let { said ->
             LaunchedEffect(said) { if (asked) sight.bringIntoView() }
             Text(
                 said, style = MaterialTheme.typography.bodyMedium, color = Neon.Amber,
                 modifier = Modifier.bringIntoViewRequester(sight).testTag("real_message").semantics { liveRegion = LiveRegionMode.Polite },
             )
+            ui.items.firstOrNull { it.entry.pack == heard }?.let { tried ->
+                (tried.state as? RealState.Missing)?.let { missing ->
+                    val e = tried.entry
+                    TextButton(onClick = { ui.pick(e) }, modifier = Modifier.testTag("real_message_get")) {
+                        Text(tr("Télécharger %s (%s)", tr(e.name), missing.sizeLabel))
+                    }
+                }
+            }
         }
         val tiles = ui.items.size + if (ui.use808 != null) 1 else 0
         TileGrid(tiles, minTileWidth = 240.dp) { i, m ->
@@ -178,7 +188,12 @@ fun RealInstruments(ui: RealInstrumentsUi, modifier: Modifier = Modifier) {
                         }
                         RealState.Unavailable, RealState.Checking, RealState.Offline -> Unit
                         is RealState.Missing, is RealState.Ready -> IconButton(
-                            onClick = { ui.preview(e) },
+                            onClick = {
+                                // C18T-56, V1-055: an excerpt that cannot play says why in sight too.
+                                asked = true
+                                heard = e.pack
+                                ui.preview(e)
+                            },
                             modifier = Modifier.testTag("real_play_${e.pack}").semantics { contentDescription = if (item.previewing) tr("Arrêter") else tr("Écouter") },
                         ) {
                             Icon(if (item.previewing) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, tint = Neon.Cyan)

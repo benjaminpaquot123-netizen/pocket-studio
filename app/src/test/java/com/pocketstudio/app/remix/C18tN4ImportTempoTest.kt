@@ -50,42 +50,46 @@ class C18tN4ImportTempoTest {
         assertTrue("$said", said.any { "La fin de Slow sera coupée" in it && "1:00" in it })
     }
 
-    /** Without a part yet, the one the app makes lasts 35 bars (0:53): not « as long as the song », and the cut is said. */
+    /**
+     * Without a part yet, the one the app makes counts the song at the speed it is heard: 80 bars at 160, its whole 2:00
+     * (it was 35 bars, 0:53, with 1:08 cut). So « as long as the song » is true, and no cut is said.
+     */
     @Test
     fun aPartMadeTooShortIsNotSaidAsLongAsTheSong() {
+        val made = Project(tempoBpm = 160.0).copy(remix = Remix(set.id, set.name, 70.0, 0.0, seconds = 120.0, followTempo = true)).withRemixPlaced()
+        assertEquals(80, made.song.sumOf { it.bars ?: 0 })
         val said = notes(160.0, takeTempo = false)
-        assertTrue("$said", said.none { "autant que la chanson" in it })
-        assertTrue("$said", said.any { "La fin de Slow sera coupée" in it && "1:08" in it })
+        assertEquals("$said", listOf(tooFar, "Ton morceau va s'allonger pour durer autant que la chanson (2:00)."), said)
     }
 
-    /** The other way round, the part made lasts 4:15 for a song of 2:00. */
+    /** The other way round, the part made lasts the song's 2:00 too (it was 4:15). */
     @Test
     fun aPartMadeTooLongIsNotSaidAsLongAsTheSong() {
         val p = Project(tempoBpm = 80.0)
         val fast = StemSet(File("fast"), "Fast", 120.0, 0L, SongInfo(bpm = 170.0, firstBeat = 0.0, root = 9, minor = true))
         val said = importNotes(fast, p, SongImport.defaults(p).copy(takeTempo = false))
-        assertEquals("$said", listOf(tooFar), said)
+        assertEquals("$said", listOf(tooFar, "Ton morceau va s'allonger pour durer autant que la chanson (2:00)."), said)
     }
 
-    /** Its parts made bricks hold more than one part can: 292 bars (7:18) of the 16:40 heard, and the cut is counted from them. */
+    /** Its parts made bricks hold more than one part can: 667 bars, the whole 16:40 heard (it was 292, 7:18): nothing is cut. */
     @Test
     fun aLongSongInBricksIsCountedAsTheBricksMade() {
         val long = StemSet(File("long"), "Long", 1000.0, 0L, SongInfo(bpm = 70.0, firstBeat = 0.0, root = 9, minor = true))
         val p = Project(tempoBpm = 160.0)
         val remix = Remix(long.id, long.name, 70.0, 0.0, seconds = 1000.0, followTempo = true)
         val made = p.copy(remix = remix).withRemixPlaced().withSongSections(listOf(SongSection("Intro", 0, 100, 0), SongSection("Fin", 100, 191, 1)))!!
-        assertEquals(292, made.song.sumOf { it.bars ?: 0 })
+        assertEquals(667, made.song.sumOf { it.bars ?: 0 })
         val said = importNotes(long, p, SongImport.defaults(p).copy(takeTempo = false, bricks = true))
-        assertTrue("$said", said.any { "La fin de Long sera coupée" in it && "9:23" in it })
+        assertTrue("$said", said.none { "sera coupée" in it } && said.any { "autant que la chanson" in it })
     }
 
-    /** Its parts made bricks hold a long song past one part's 256 bars: 18:20 heard, 321 bars made (8:02), 10:19 cut. */
+    /** Its parts made bricks hold a long song past one part's 256 bars: 18:20 heard, 734 bars made (18:21; it was 321, 8:02): nothing is cut. */
     @Test
     fun theBricksOfALongSongTooFarAreCountedWhole() {
         val long = StemSet(File("long"), "Long", 1100.0, 0L, SongInfo(bpm = 70.0, firstBeat = 0.0, root = 9, minor = true))
         val p = Project(tempoBpm = 160.0)
         val said = importNotes(long, p, SongImport.defaults(p).copy(takeTempo = false, bricks = true))
-        assertTrue("$said", said.any { "La fin de Long sera coupée" in it && "10:19" in it })
+        assertTrue("$said", said.none { "sera coupée" in it } && said.any { "autant que la chanson (18:21)" in it })
     }
 
     @Test

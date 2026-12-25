@@ -272,3 +272,15 @@ filtre: c18t 82 C18t82OctaveTest
 filtre: c18t 82 C18t82PadToKeysTest
 filtre: c18t 82 C18t82PlaitsGainTest
 filtre: c18t 82 C18t82RealInstrumentsTest
+zone: c18t n3 d29e00f09d2c8c1638fa4dae9812a7cbc1e36956
+filtre: c18t n3 *C18tN3*
+filtre: c18t n3 *C18t32*
+filtre: c18t n3 *C18t93*
+filtre: c18t n3 *C18t25*
+filtre: c18t n3 *C18t10DecompteTest
+filtre: c18t n3 *RepBarrePriseTest
+filtre: c18t n3 *RecordBar*
+filtre: c18t n3 *Wizard*
+filtre: c18t n3 *MySound*
+filtre: c18t n3 *Barre5*
+filtre: c18t n3 *PlayStrip*

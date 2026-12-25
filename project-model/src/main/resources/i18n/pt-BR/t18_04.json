@@ -3,5 +3,6 @@
   "D'autres changements ont suivi : utilise ↶ en haut pour revenir en arrière pas à pas.": "Outras mudanças vieram depois: use ↶ lá em cima para voltar passo a passo.",
   "La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.": "O take anterior, em outro ponto, não toca mais: ele fica guardado em “Takes” desta faixa.",
   "Fichier MIDI ajouté : %1$s (%2$s).": "Arquivo MIDI adicionado: %1$s (%2$s).",
-  "Version supprimée.": "Versão apagada."
+  "Version supprimée.": "Versão apagada.",
+  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "Kit “%s” nos pads: vá em Bateria (dá para desfazer)."
 }

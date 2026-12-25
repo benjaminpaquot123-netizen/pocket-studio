@@ -3,5 +3,6 @@
   "D'autres changements ont suivi : utilise ↶ en haut pour revenir en arrière pas à pas.": "इसके बाद और बदलाव हुए: स्टेप बाय स्टेप पीछे जाने के लिए ऊपर ↶ इस्तेमाल करो।",
   "La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.": "दूसरी जगह वाला पिछला टेक अब नहीं बजता: वो इस ट्रैक के “टेक” में रखा है।",
   "Fichier MIDI ajouté : %1$s (%2$s).": "MIDI फ़ाइल जोड़ी गई: %1$s (%2$s)।",
-  "Version supprimée.": "वर्ज़न हटाया गया।"
+  "Version supprimée.": "वर्ज़न हटाया गया।",
+  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "किट “%s” पैड्स पर: ड्रम्स में जाओ (↶ से वापस ले सकते हो)।"
 }

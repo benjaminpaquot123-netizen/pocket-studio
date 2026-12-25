@@ -26,10 +26,20 @@ class C18t84AloneTest {
     /** The engine's last word per strip and whether each audio track sounds. */
     private class Sink(private val strips: AloneEngineSink = AloneEngineSink()) : CommandSink by strips {
         val audioOn = HashMap<Int, Boolean>()
+        /** The song step the transport started on (-1: outside the song), the song's place now or not, the last mark (every, song step). */
+        var from: Int? = null
+        var inSong = false
+        var mark: Pair<Int, Int>? = null
         val playing get() = strips.playing
         fun heard(track: Int) = strips.heardTrack(InstrumentTrack.mixerChannel(track))
         override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) {
             if (target == 0L && type == AUDIO_ON) audioOn[a] = value > 0.5f
+            if (target == 0L && type == AloneListenVmTest.TRANSPORT) {
+                from = b.takeIf { value > 0.5f }
+                inSong = value > 0.5f && b >= 0
+            }
+            if (target == 0L && type == MARK_SONG) mark = (a to value.toInt()).takeIf { a > 0 }
+            if (target == 0L && type == SCENE_SWAP && a < 0 && b == 3) inSong = false
             strips.post(target, type, value, a, b)
         }
     }
@@ -66,9 +76,9 @@ class C18t84AloneTest {
         pass(500)
     }
 
-    private fun voice(song: Boolean): Project {
+    private fun voice(song: Boolean, start: Int = 0): Project {
         val p = Project(song = listOf(SongPart(0), SongPart(0)), drums = DrumPattern().toggle(0, 0)).sanitized().addAudioTrack("Voix")!!
-        return p.withAudioTrack(p.audioTracks[0].copy(clip = AudioClip("a.wav", "Voix", 4.0, loopSteps = 32, song = song)))
+        return p.withAudioTrack(p.audioTracks[0].copy(clip = AudioClip("a.wav", "Voix", 4.0, start = start, loopSteps = 32, song = song)))
     }
 
     private fun voiceHeardAlone(song: Boolean): Boolean? {
@@ -83,6 +93,57 @@ class C18t84AloneTest {
 
     @Test
     fun control_aPartsTakeIsHeardAlone() = assertEquals(true, voiceHeardAlone(song = false))
+
+    /** A take laid on the song (the usual place once there is a song): « Écouter seule » plays it. */
+    @Test
+    fun aSongsTakeIsHeardAlone() = assertEquals(true, voiceHeardAlone(song = true))
+
+    /** The engine plays a song's take only at its place in the song: the loop starts on its bar and comes back to it (32 steps from step 36). */
+    @Test
+    fun aSongsTakeAloneLoopsWhereItIsLaid() {
+        val vm = open(voice(song = true, start = 36))
+        vm.listenToTakesAlone(0)
+        pass(500)
+        val heard = Triple(sink.audioOn[0], sink.from, sink.mark)
+        vm.listenToTakesAlone(0)
+        pass()
+        val after = Triple(sink.audioOn[0], sink.playing, sink.mark)
+        end(vm)
+        assertEquals("heard from its bar, over and over", Triple(true, 32, 48 to 32), heard)
+        assertEquals("■: nothing left of it", Triple(false, false, null), after)
+    }
+
+    /** The part's loop playing, the song's take alone, then nothing alone: the loop goes on outside the song, that take silent again. */
+    @Test
+    fun thePartsLoopGoesOnAfterASongsTakeAlone() {
+        val vm = open(voice(song = true))
+        vm.toggleTransport(songStep = NativeEngine.OUTSIDE_SONG)
+        pass()
+        vm.listenToTakesAlone(0)
+        pass()
+        val alone = sink.audioOn[0] to sink.inSong
+        vm.stopAlone()
+        pass()
+        val after = listOf(sink.playing, sink.audioOn[0], sink.inSong)
+        end(vm)
+        assertEquals("the take", true to true, alone)
+        assertEquals("the loop as before", listOf(true, false, false), after)
+    }
+
+    /** From the song's take alone to the drums alone: the drums loop as always, the take silent. */
+    @Test
+    fun theDrumsAloneAfterASongsTake() {
+        val vm = open(voice(song = true))
+        vm.listenToTakesAlone(0)
+        pass()
+        val take = sink.audioOn[0]
+        vm.toggleAlone(AloneTarget.ofKey("pad:0"))
+        pass()
+        val drums = Triple(sink.audioOn[0], sink.from, sink.mark)
+        end(vm)
+        assertEquals("the take", true, take)
+        assertEquals("the drums", Triple(false, NativeEngine.OUTSIDE_SONG, null), drums)
+    }
 
     /** « Écouter seule » then « Supprimer la piste » in the same sheet: the others are heard. */
     @Test
@@ -181,5 +242,7 @@ class C18t84AloneTest {
 
     private companion object {
         const val AUDIO_ON = 56
+        const val MARK_SONG = 75
+        const val SCENE_SWAP = 40
     }
 }

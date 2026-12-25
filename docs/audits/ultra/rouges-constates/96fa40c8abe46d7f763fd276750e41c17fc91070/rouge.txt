@@ -1,0 +1,3 @@
+parent: 6e5789007a6fcbcabeae215a76d77492df72d668
+test: C18t78CourbeParPartieTest#aGestureRecordedLeavesTheSongGoingOn
+rejoué : 2026-12-25, worktree jetable détaché à 6e5789007, gradle-file.sh : « java.lang.AssertionError: « ⟳ Partie » stays off » ; vert.xml : le même test sur 96fa40c8a

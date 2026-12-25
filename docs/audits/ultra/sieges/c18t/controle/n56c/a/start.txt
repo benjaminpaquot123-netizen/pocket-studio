@@ -1,0 +1,8 @@
+lang=fr
+device=phone
+font=100
+mode=pro
+amenee=tuto:acid_house:1
+gestes.max=300
+mission=tuto-pro
+timeout.minutes=120

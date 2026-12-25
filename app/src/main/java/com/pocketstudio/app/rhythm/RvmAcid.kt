@@ -31,14 +31,20 @@ internal fun RhythmViewModel.generateAcidBody() {
     if (before.steps.take(before.length).any { it.gate } && project.value.acid != before) saidDone(tr("Nouveau pattern : il remplace l'ancien."))
 }
 
+/** The step set under the grid, always one of the line shown (C18-rythme-240): a shorter line come meanwhile puts it back on the first. */
+private fun RhythmViewModel.selectedOnLine(): Int {
+    if (_selectedAcidStep.value >= project.value.acid.length) _selectedAcidStep.value = 0
+    return _selectedAcidStep.value
+}
+
 internal fun RhythmViewModel.editAcidStepBody(transform: (AcidStep) -> AcidStep) {
-    val index = _selectedAcidStep.value
+    val index = selectedOnLine()
     session.edit { p -> p.copy(acid = p.acid.withStep(index, transform(p.acid.steps[index]))) }
     if (NativeEngine.isAvailable && !waitsFor(LiveSlots.ACID)) NativeEngine.setAcidStep(index, project.value.acid.steps[index].pack())
 }
 
 internal fun RhythmViewModel.toggleAcidLockBody() {
-    val index = _selectedAcidStep.value
+    val index = selectedOnLine()
     session.edit { p ->
         val locked = p.acid.locked.let { if (index in it) it - index else it + index }
         p.copy(acid = p.acid.copy(locked = locked))
@@ -74,6 +80,7 @@ internal fun RhythmViewModel.setAcidDensityBody(density: Float) {
 
 /** The acid line to the engine: its notes (unless [editsWait]), root and knobs ([keep]: knobs left as they are). */
 internal fun RhythmViewModel.pushAcid(acid: AcidPattern, keep: Set<Int> = emptySet()) {
+    selectedOnLine()
     if (!NativeEngine.isAvailable) return
     // Another scene plays (staying on this one during the song): only the sound goes now.
     val notes = !waitsFor(LiveSlots.ACID)

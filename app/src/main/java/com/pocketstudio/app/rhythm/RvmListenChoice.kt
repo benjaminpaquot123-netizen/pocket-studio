@@ -1,6 +1,7 @@
 package com.pocketstudio.app.rhythm
 
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.Project
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.switchScene
 
@@ -8,9 +9,27 @@ import com.pocketstudio.model.switchScene
 
 /** The project keeps « ⟳ Partie » as set (also after Annuler / Rétablir, which do not change it). */
 internal fun RhythmViewModel.keepListenChoice() {
-    val loop = _loopPart.value
-    if (project.value.loopPart != loop) session.editQuietly { it.copy(loopPart = loop) }
+    val cut = keepLoopChoice() && !_loopPart.value
+    if (cut) loopCutOn[this] = java.lang.ref.WeakReference(project.value) else loopCutOn.remove(this)
 }
+
+/** True when the project's « ⟳ Partie » changed. */
+private fun RhythmViewModel.keepLoopChoice(): Boolean {
+    val loop = _loopPart.value
+    if (project.value.loopPart == loop) return false
+    session.editQuietly { it.copy(loopPart = loop) }
+    return true
+}
+
+/** The project as « ⟳ Partie » turned off left it (main thread only): see [startPickedByLoopOff]. */
+private val loopCutOn = java.util.WeakHashMap<RhythmViewModel, java.lang.ref.WeakReference<Project>>()
+
+/**
+ * True once, right after « ⟳ Partie » was turned off while its part looped: the song goes on from the part heard, which
+ * [setLoopPartBody] picked, not a hand (C18-rythme-372). Any edit since, or the loop left by [loopPartOff]: false.
+ */
+internal fun RhythmViewModel.startPickedByLoopOff(): Boolean =
+    loopCutOn.remove(this)?.get() === project.value && _transport.value.playing && _sessionUi.value.songIndex < 0
 
 internal fun RhythmViewModel.setFollowSongBody(follow: Boolean) {
     followOffForNewPart = false
@@ -88,5 +107,5 @@ internal fun RhythmViewModel.loopPartOff() {
     partLoopRow = -1
     if (!_loopPart.value) return
     _loopPart.value = false
-    keepListenChoice()
+    keepLoopChoice()
 }

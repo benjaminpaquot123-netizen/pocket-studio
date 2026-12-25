@@ -19,9 +19,11 @@ internal fun RhythmViewModel.playSongPartBody(index: Int) {
     val song = project.value.song
     if (index !in song.indices) return
     if (heldByVoiceTake()) return
+    // The loop turned off picks the part itself: « ▶ le morceau » keeps its own start (C18-rythme-372).
+    val picked = startPickedByLoopOff()
     loopPartOff()
     _playFrom.value = index
-    playFromChosen = index
+    if (!picked) playFromChosen = index
     playFromByEditing = false
     if (!NativeEngine.isAvailable) return
     val ui = _sessionUi.value

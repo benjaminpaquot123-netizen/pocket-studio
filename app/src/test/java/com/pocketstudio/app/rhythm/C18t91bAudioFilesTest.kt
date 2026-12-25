@@ -150,6 +150,15 @@ class C18t91bAudioFilesTest {
         assertEquals("song, start", true to 128, now.song to now.start)
     }
 
+    /** A MIDI file that cannot be read, chosen on the MIDI page: said where one is. */
+    @Test
+    fun aBrokenMidiFileIsSaidOnAnyPage() {
+        val vm = open(Project())
+        vm.importMidi(midiFile("nothing of a midi file".toByteArray()))
+        waitUntil("never answered") { vm.transcription.value is SampleTask.Failed }
+        assertNotNull("only the notes page's own card says it", vm.notice.value)
+    }
+
     private companion object {
         const val MARK = "C18 audio"
     }
@@ -165,4 +174,20 @@ class C18t91bAudioFilesTest {
         assertEquals("gain, fades", listOf(0.4f, 0.2f, 0.3f), listOf(now.gain, now.fadeIn, now.fadeOut))
     }
 
+    /** S25: « Pendant « Écoute des notes… », j'importe un fichier MIDI : l'écoute se voit toujours. » */
+    @Test
+    fun aMidiFileImportedWhileListeningLeavesTheListeningShown() {
+        for (content in listOf(MidiFile.export(Project(synthNotes = NoteClip(notes = listOf(Note(0, 4, 60)))), song = false), "nothing of a midi file".toByteArray())) {
+            val vm = open(Project())
+            val f = RhythmViewModel::class.java.getDeclaredField("_transcription").apply { isAccessible = true }
+            val listening = SampleTask.Busy("Écoute des notes…")
+            @Suppress("UNCHECKED_CAST")
+            (f.get(vm) as MutableStateFlow<SampleTask>).value = listening
+            vm.dismissNotice()
+            vm.importMidi(midiFile(content))
+            waitUntil("never answered") { vm.project.value.synthNotes.notes.isNotEmpty() || vm.notice.value != null || vm.transcription.value != listening }
+            pass(200)
+            assertEquals(listening, vm.transcription.value)
+        }
+    }
 }

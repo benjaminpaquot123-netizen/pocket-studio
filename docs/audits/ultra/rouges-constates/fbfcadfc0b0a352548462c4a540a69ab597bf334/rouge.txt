@@ -1,3 +1,0 @@
-parent: 640b1f5c5e891638e22ca62a19547f6cedfdcd79
-test: C18tN12MetreTest#aGrownLoopChangedByHandThenGrownAgainLosesNothing
-rejoué : 2026-12-25, worktree jetable détaché à 640b1f5c5, gradle-file.sh : « java.lang.AssertionError: expected:<[0, 6, 13, 16, 19, 22, 29, 32, 38, 45, 48, 51, 54, 61]> but was:<[0, 6, 12, 15, 18, 24, 30, 36, 39, 42, 48, 54, 60, 63]> » ; vert.xml : le même test sur fbfcadfc0

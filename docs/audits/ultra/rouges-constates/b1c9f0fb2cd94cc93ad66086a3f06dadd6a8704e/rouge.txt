@@ -1,3 +1,0 @@
-parent: a39acbed055b599aec02da68d4f9855eb613d427
-test: C18t82ChangeOfMindTest#theInstrumentRefusedWhileTheOtherIsReadPlaysWhenThatOneCannotBeRead
-rejoué : 2026-12-25, worktree jetable détaché à a39acbed0, gradle-file.sh : « java.lang.AssertionError: B still plays its synth sound; read: []; said: « pack-a » n'a pas pu être lu : sa piste joue un son de synthé. Choisis-le à nouveau, ou supprime son pack dans la bibliothèque » ; vert.xml : le même test sur b1c9f0fb2

@@ -1,0 +1,80 @@
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp8d_f470q'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpx04k4952'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpqoiq98vp'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpyjxxwc0y'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpmocwb514'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmploq1cgad'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp52o6_pb2'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp_h__0q_k'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpetjme3ay'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpuzm9d4iv'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpv9zxyxe6'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpzkq9aihk'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp5_b7rjjf'>
+  _warnings.warn(warn_message, ResourceWarning)
+../usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmptvs3ntou'>
+  _warnings.warn(warn_message, ResourceWarning)
+./usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpwd3fixu_'>
+  _warnings.warn(warn_message, ResourceWarning)
+..
+----------------------------------------------------------------------
+Ran 7 tests in 8.870s
+
+OK
+audio-thread-lint : 77 fichier(s) du cœur et 2 callback(s) audio sans verrou, log ni JNI : OK
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.719s
+
+OK
+.....................................................
+----------------------------------------------------------------------
+Ran 53 tests in 5.262s
+
+OK
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.025s
+
+OK
+........................F.
+======================================================================
+FAIL: test_every_class_of_test_porte_large_is_green (__main__.TheWideGate.test_every_class_of_test_porte_large_is_green)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/pocket-studio/scripts/bench/test_entree_paquet.py", line 409, in test_every_class_of_test_porte_large_is_green
+    self.assertEqual(code, 0, name + "\n" + out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Sentence2
+.....................F..
+======================================================================
+FAIL: test_traces_stopped_by_the_keyboard_or_a_closed_terminal_start_again_alone (__main__.Sentence2.test_traces_stopped_by_the_keyboard_or_a_closed_terminal_start_again_alone)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/pocket-studio/scripts/bench/test_porte_large.py", line 596, in test_traces_stopped_by_the_keyboard_or_a_closed_terminal_start_again_alone
+    self.assertEqual(self.play("traces", PS_TOY_STOP="HUP")[0], 129)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 129
+
+----------------------------------------------------------------------
+Ran 24 tests in 132.165s
+
+FAILED (failures=1)
+
+
+----------------------------------------------------------------------
+Ran 26 tests in 209.785s
+
+FAILED (failures=1)

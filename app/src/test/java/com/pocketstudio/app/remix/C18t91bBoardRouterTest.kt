@@ -39,6 +39,23 @@ class C18t91bBoardRouterTest {
         assertTrue(r.state.value.message!!, "la boucle dure 4 temps" in r.state.value.message!!)
     }
 
+    /** 144: a sound is being prepared: the piece asked for waits its turn, and it is said. */
+    @Test
+    fun aPieceAskedForWhileASoundIsPreparedAsksToWait() {
+        val said = mutableListOf<String>()
+        var given = 0
+        router(Project(), busy = true).pieceSound(beats(4.0), { _, _ -> given++ }, { said += it })
+        assertEquals(listOf("Patiente un instant, un son est en cours de préparation."), said)
+        assertEquals(0, given)
+    }
+
+    @Test
+    fun control_aPieceAskedForAtRestIsGiven() {
+        var given = 0
+        router(Project()).pieceSound(beats(4.0), { _, _ -> given++ }, { })
+        assertEquals(1, given)
+    }
+
     private fun kitOn(lanes: IntRange) = Project(
         drums = lanes.fold(DrumPattern(steps = 16)) { d, lane -> d.withSample(lane, PadSample("s$lane.wav", "Son $lane")).toggle(lane, 4) },
         remix = Remix("a", "Ma chanson", songBpm = 120.0),

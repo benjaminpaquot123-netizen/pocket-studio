@@ -787,5 +787,28 @@ git checkout -q fx-int && git branch -q -D eq/tour-9-shrouge
 shards shvert False
 expect "shards.py selftest and policy green on the merged tree: ready" 0 "ok      scripts/ci/shards.py policy" non tour-9 shvert
 
+# The common ancestors of the reviewed commit are the same for every file: they are asked once per branch, not once per
+# file (package 52: 1,700 to 6,200 files changed since the review of a stacked lot, 0.5 s a merge in memory: hours).
+over
+bases_asked() { # <zone> <number of files the integration brings after the review>: prints how many times
+  local i real
+  team "$1" && review "$1"
+  git checkout -q fx-int && mkdir -p "vrac-$1"
+  for i in $(seq "$2"); do echo "$i" > "vrac-$1/$i.txt"; done
+  git add "vrac-$1" && git commit -q -m "integration: $2 files"
+  git checkout -q "eq/tour-9-$1" && git merge -q --no-edit fx-int && git checkout -q fx-int
+  # (the integration goes on, so that its head is not what the team merged)
+  echo suite >> README.md && git add README.md && git commit -q -m "integration goes on"
+  real="$(command -v git)"; mkdir -p "$t/compte"; : > "$t/compte/log"
+  printf '#!/bin/sh\n[ "$1 $2" != "merge-base --all" ] || echo x >> "%s"\nexec "%s" "$@"\n' "$t/compte/log" "$real" > "$t/compte/git"
+  chmod +x "$t/compte/git"
+  PATH="$t/compte:$PATH" scripts/bench/pre-vol.sh "tour-9" "$1" > "$t/compte/out" 2>&1
+  shows "$(cat "$t/compte/out")" "rien n'a changé depuis" && wc -l < "$t/compte/log" || echo "refused"
+  git branch -q -D "eq/tour-9-$1"
+}
+few="$(bases_asked vracdeux 2)"; many="$(bases_asked vracvingt 20)"
+if [ "$few" = "$many" ] && [ "$few" != refused ]; then echo "vert  the common ancestors are asked once per branch, not once per file ($few times)"
+else reds=$((reds + 1)); echo "ROUGE the common ancestors are asked again for each file: $few times for 2 files, $many for 20"; fi
+
 echo
 if [ "$reds" -eq 0 ]; then echo "test_pre_vol : tout est vert"; else echo "test_pre_vol : $reds ROUGE(S)"; exit 1; fi

@@ -6,6 +6,6 @@
   "Notes en trop : %d.": "Fazla notalar: %d.",
   "Canaux sans piste libre : %d.": "Boş yeri olmayan MIDI kanalları: %d.",
   "Notes de batterie sans pad : %d.": "Pad'i olmayan davul notaları: %d.",
-  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Rythme (son et coups, dans toutes les parties), puis recommence.": "9-16 arası pad'lerin hepsi kullanımda: Ritim'de 9-16 arası bir pad'i boşalt (ses ve vuruşlar, bütün bölümlerde), sonra yeniden dene.",
-  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Batterie (son et coups, dans toutes les parties), puis recommence.": "9-16 arası pad'lerin hepsi kullanımda: Davul'da 9-16 arası bir pad'i boşalt (ses ve vuruşlar, bütün bölümlerde), sonra yeniden dene."
+  "Pads 9 à 16 tous pris : dans Rythme, vide un de ces pads (son et coups, partout).": "9-16 arası pad'ler dolu: Ritim'de birini boşalt (ses ve vuruşlar, her yerde).",
+  "Pads 9 à 16 tous pris : dans Batterie, vide un de ces pads (son et coups, partout).": "9-16 arası pad'ler dolu: Davul'da birini boşalt (ses ve vuruşlar, her yerde)."
 }

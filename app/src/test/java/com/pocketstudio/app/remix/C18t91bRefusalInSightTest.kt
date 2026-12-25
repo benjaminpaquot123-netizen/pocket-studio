@@ -54,9 +54,13 @@ class C18t91bRefusalInSightTest {
         compose.waitForIdle()
         compose.runOnIdle { view.select(3, 4 * 48_000L, 12 * 48_000L) }
         compose.waitForIdle()
-        val cut = Lang.entries.filter { lang ->
+        val cut = Lang.entries.flatMap { lang ->
             I18n.lang = lang
-            val words = tr("Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Rythme (son et coups, dans toutes les parties), puis recommence.")
+            listOf(
+                tr("Pads 9 à 16 tous pris : dans Rythme, vide un de ces pads (son et coups, partout)."),
+                tr("Pads 9 à 16 tous pris : dans Batterie, vide un de ces pads (son et coups, partout)."),
+            )
+        }.filter { words ->
             compose.runOnIdle { actions.state.value = StemBoardState(message = words) }
             compose.waitForIdle()
             val frame = compose.onNodeWithTag("frame").wholeBox()

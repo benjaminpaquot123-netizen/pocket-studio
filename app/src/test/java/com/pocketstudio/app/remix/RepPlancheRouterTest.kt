@@ -122,8 +122,8 @@ class RepPlancheRouterTest {
         }
         Lang.entries.forEach { lang -> said(true, lang).let { assertTrue("$lang: $it", com.pocketstudio.model.i18n.tr("Rythme") in it) } }
         // C18-rythme-467 replaces « Tous les pads ont déjà un son »: « Quand les pads 9 à 16 servent tous, le message le dit et dit comment en libérer un ; je le fais et la voix se coupe ; les pads 1 à 8 ne changent pas. »
-        assertEquals("Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Rythme (son et coups, dans toutes les parties), puis recommence.", said(true, Lang.FR))
-        assertEquals("Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Batterie (son et coups, dans toutes les parties), puis recommence.", said(false, Lang.FR))
+        assertEquals("Pads 9 à 16 tous pris : dans Rythme, vide un de ces pads (son et coups, partout).", said(true, Lang.FR))
+        assertEquals("Pads 9 à 16 tous pris : dans Batterie, vide un de ces pads (son et coups, partout).", said(false, Lang.FR))
     }
 
     /** T12-86: the Mode Pro keeps its way, « Sons › Batterie ». */

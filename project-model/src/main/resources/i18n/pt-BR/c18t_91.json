@@ -6,6 +6,6 @@
   "Notes en trop : %d.": "Notas a mais: %d.",
   "Canaux sans piste libre : %d.": "Canais sem faixa livre: %d.",
   "Notes de batterie sans pad : %d.": "Notas de bateria sem pad: %d.",
-  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Rythme (son et coups, dans toutes les parties), puis recommence.": "Os pads 9 a 16 já estão todos em uso: esvazie um pad de 9 a 16 em Ritmo (som e batidas, em todas as partes) e tente de novo.",
-  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Batterie (son et coups, dans toutes les parties), puis recommence.": "Os pads 9 a 16 já estão todos em uso: esvazie um pad de 9 a 16 em Bateria (som e batidas, em todas as partes) e tente de novo."
+  "Pads 9 à 16 tous pris : dans Rythme, vide un de ces pads (son et coups, partout).": "Pads 9 a 16 todos em uso: em Ritmo, esvazie um deles (som e batidas, em tudo).",
+  "Pads 9 à 16 tous pris : dans Batterie, vide un de ces pads (son et coups, partout).": "Pads 9 a 16 todos em uso: em Bateria, esvazie um deles (som e batidas, em tudo)."
 }

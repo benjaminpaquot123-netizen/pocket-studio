@@ -6,6 +6,6 @@
   "Notes en trop : %d.": "Notes left out: %d.",
   "Canaux sans piste libre : %d.": "Channels without a free track: %d.",
   "Notes de batterie sans pad : %d.": "Drum notes without a pad: %d.",
-  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Rythme (son et coups, dans toutes les parties), puis recommence.": "Pads 9 to 16 are all in use: clear a pad from 9 to 16 in Rhythm (sound and hits, in every part), then try again.",
-  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Batterie (son et coups, dans toutes les parties), puis recommence.": "Pads 9 to 16 are all in use: clear a pad from 9 to 16 in Drums (sound and hits, in every part), then try again."
+  "Pads 9 à 16 tous pris : dans Rythme, vide un de ces pads (son et coups, partout).": "Pads 9 to 16 are all in use: in Rhythm, clear one of them (sound and hits, everywhere).",
+  "Pads 9 à 16 tous pris : dans Batterie, vide un de ces pads (son et coups, partout).": "Pads 9 to 16 are all in use: in Drums, clear one of them (sound and hits, everywhere)."
 }

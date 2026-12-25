@@ -6,6 +6,6 @@
   "Notes en trop : %d.": "Nuty ponad miarę: %d.",
   "Canaux sans piste libre : %d.": "Kanały bez wolnej ścieżki: %d.",
   "Notes de batterie sans pad : %d.": "Nuty perkusji bez padu: %d.",
-  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Rythme (son et coups, dans toutes les parties), puis recommence.": "Pady od 9 do 16 są już wszystkie zajęte: wyczyść pad od 9 do 16 w zakładce Rytm (dźwięk i uderzenia, we wszystkich częściach) i spróbuj ponownie.",
-  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Batterie (son et coups, dans toutes les parties), puis recommence.": "Pady od 9 do 16 są już wszystkie zajęte: wyczyść pad od 9 do 16 w Perkusji (dźwięk i uderzenia, we wszystkich częściach) i spróbuj ponownie."
+  "Pads 9 à 16 tous pris : dans Rythme, vide un de ces pads (son et coups, partout).": "Pady 9–16 są zajęte: wyczyść jeden z nich w zakładce Rytm (dźwięk i uderzenia, wszędzie).",
+  "Pads 9 à 16 tous pris : dans Batterie, vide un de ces pads (son et coups, partout).": "Pady 9–16 są zajęte: wyczyść jeden z nich w Perkusji (dźwięk i uderzenia, wszędzie)."
 }

@@ -69,7 +69,7 @@ class C18t91bBoardRouterTest {
         val said = refusal(kitOn(8..15))
         assertFalse(said, "Tous les pads" in said)
         assertTrue(said, "9 à 16" in said)
-        assertTrue(said, "vide un pad" in said)
+        assertTrue(said, "vide un de ces pads" in said)
     }
 
     /** 467: done as said (a pad from 9 to 16 emptied), the voice is cut; pads 1 to 8 are as they were. */
@@ -78,7 +78,7 @@ class C18t91bBoardRouterTest {
         val p = kitOn(0..15)
         assertTrue(refusal(p), "9 à 16" in refusal(p))
         val lanes = p.drums.lanes.toMutableList().also { it[9] = it[9].copy(sample = null, hits = sortedMapOf()) }
-        assertFalse(refusal(p.copy(drums = p.drums.copy(lanes = lanes))), "vide un pad" in refusal(p.copy(drums = p.drums.copy(lanes = lanes))))
+        assertFalse(refusal(p.copy(drums = p.drums.copy(lanes = lanes))), "vide un de ces pads" in refusal(p.copy(drums = p.drums.copy(lanes = lanes))))
         assertEquals(listOf(9), StemRouting.freePads(p.copy(drums = p.drums.copy(lanes = lanes))))
     }
 }

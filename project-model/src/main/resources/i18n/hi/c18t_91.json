@@ -6,6 +6,6 @@
   "Notes en trop : %d.": "छूटे हुए नोट: %d।",
   "Canaux sans piste libre : %d.": "बिना खाली ट्रैक वाले चैनल: %d।",
   "Notes de batterie sans pad : %d.": "बिना पैड वाले ड्रम नोट: %d।",
-  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Rythme (son et coups, dans toutes les parties), puis recommence.": "पैड 9 से 16 सब इस्तेमाल में हैं: रिदम में 9 से 16 में से एक पैड खाली करो (साउंड और हिट, हर पार्ट में), फिर दोबारा करो।",
-  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Batterie (son et coups, dans toutes les parties), puis recommence.": "पैड 9 से 16 सब इस्तेमाल में हैं: ड्रम्स में 9 से 16 में से एक पैड खाली करो (साउंड और हिट, हर पार्ट में), फिर दोबारा करो।"
+  "Pads 9 à 16 tous pris : dans Rythme, vide un de ces pads (son et coups, partout).": "पैड 9 से 16 सब इस्तेमाल में हैं: रिदम में इनमें से एक खाली करो (साउंड और हिट, हर जगह).",
+  "Pads 9 à 16 tous pris : dans Batterie, vide un de ces pads (son et coups, partout).": "पैड 9 से 16 सब इस्तेमाल में हैं: ड्रम्स में इनमें से एक खाली करो (साउंड और हिट, हर जगह)."
 }

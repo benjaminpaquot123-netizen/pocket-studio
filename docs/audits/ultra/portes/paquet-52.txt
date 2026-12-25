@@ -226,3 +226,11 @@ filtre: c18t 43 *C18t43GuideTest
 filtre: c18t 43 *C18t43NameFieldTest
 filtre: c18t 43 *C18t43NoticeTest
 filtre: c18t 43 *C18t43ShellTest
+zone: c18t 50 7d0016204252b74df64a99e1da9ed7a1c702a1a5
+filtre: c18t 50 *C18t50ChallengePadTest
+filtre: c18t 50 *C18t50EffectsHelpTest
+filtre: c18t 50 *C18t50ExampleTakeTest
+filtre: c18t 50 *C18t50MoreLyingTest
+filtre: c18t 50 *C18t50PadLiveScreenTest
+filtre: c18t 50 *C18t50PerfLengthTest
+filtre: c18t 50 *C18t50TwoFingersTest

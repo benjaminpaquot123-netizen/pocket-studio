@@ -55,6 +55,9 @@ object Slicer {
         return (others.take((max - placed.size).coerceAtLeast(1)) + placed).sorted()
     }
 
+    /** The attacks to put beside the cuts [placed] by hand, [max] in all; [find]: the detector, given how many at most (the start included). */
+    fun attacksBeside(placed: List<Float>, max: Int, find: (Int) -> List<Float>): List<Float> = find(max)
+
     /** Two cuts nearer than this are the same one. */
     private const val SAME = 0.002f
 

@@ -137,10 +137,15 @@ class C18t88PasTest {
     private class Line : CommandSink by Sink() {
         private val ACID_STEP = 12
         private val ACID_ROOT = 14
+        private val STAGING = 39
         val steps = java.util.concurrent.ConcurrentHashMap<Int, Int>()
+        /** The steps of the cell waiting for its launch line. */
+        val waiting = java.util.concurrent.ConcurrentHashMap<Int, Int>()
+        @Volatile private var staging = false
         @Volatile var root = -1
         override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) {
-            if (type == ACID_STEP) steps[a] = b
+            if (type == STAGING) staging = value > 0f
+            if (type == ACID_STEP) (if (staging) waiting else steps)[a] = b
             if (type == ACID_ROOT) root = a
         }
     }
@@ -167,5 +172,55 @@ class C18t88PasTest {
         assertEquals("the note of B, written", before, now.root + now.steps[0].note + 12 * now.steps[0].octave)
         assertEquals("the root the engine has", now.root, line.root)
         assertEquals("the first note of B in the engine", now.steps[0].pack(), sent)
+    }
+
+    /** The Live grid plays, part A shown: the 303 of part B is launched ([launched]) or waits for its line. */
+    private fun live(line: Line, launched: Boolean): RhythmViewModel {
+        val own = AcidPattern().copy(length = 16, steps = AcidPattern().steps.mapIndexed { i, s -> if (i % 4 == 0) AcidStep(gate = true, note = 7) else s }).sanitized()
+        val drums = Project().drums.toggle(0, 0)
+        val vm = open(
+            Project(drums = drums, acid = acid(1), harmony = Harmony(5, Scale.Minor), scenes = listOf(Scene("A", drums, acid = acid(1)), Scene("B", drums, acid = own)), scene = 0).sanitized(),
+            line,
+        )
+        vm.togglePlay()
+        vm.launchPad(LiveSlots.key(LiveSlots.ACID), 1)
+        if (launched) vm.liveLaunchedForTest(LiveSlots.ACID, 1, 0)
+        val slot = vm._liveGrid.value!!.slot(LiveSlots.ACID)
+        assertEquals("control: the 303 of B", if (launched) 1 to null else 0 to 1, slot.playing to slot.pending)
+        assertEquals("control: the part shown", 0, vm.project.value.scene)
+        return vm
+    }
+
+    /** « Générer », « Annuler », « Rétablir » in part A: after each, B's first note as the engine has it ([sent]) is the written one. */
+    private fun firstNoteOfB(line: Line, vm: RhythmViewModel, sent: Map<Int, Int>): List<String> {
+        val roots = arrayListOf(vm.project.value.scenes[1].acid.root)
+        val wrong = ArrayList<String>()
+        fun look(after: String) {
+            val b = vm.project.value.scenes[1].acid
+            roots += b.root
+            if (line.root != b.root || sent[0] != b.steps[0].pack()) wrong += after
+        }
+        vm.generateAcid()
+        look("Générer")
+        vm.undo()
+        look("Annuler")
+        vm.redo()
+        look("Rétablir")
+        vm.togglePlay()
+        org.robolectric.shadows.ShadowLooper.idleMainLooper(1, java.util.concurrent.TimeUnit.SECONDS)
+        assertTrue("control: the root moves each time: $roots", roots.zipWithNext().all { (a, b) -> a != b })
+        return wrong
+    }
+
+    @Test
+    fun the303OfAnotherPartPlayingInTheLiveKeepsItsNotes() {
+        val line = Line()
+        assertEquals("B sounds transposed after", emptyList<String>(), firstNoteOfB(line, live(line, launched = true), line.steps))
+    }
+
+    @Test
+    fun the303OfAnotherPartWaitingInTheLiveKeepsItsNotes() {
+        val line = Line()
+        assertEquals("B starts transposed after", emptyList<String>(), firstNoteOfB(line, live(line, launched = false), line.waiting))
     }
 }

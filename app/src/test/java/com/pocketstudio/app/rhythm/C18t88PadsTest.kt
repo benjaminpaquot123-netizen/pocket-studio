@@ -151,4 +151,17 @@ class C18t88PadsTest {
     @Test
     fun theCutsPlacedByHandStayOnTheLastPadToo() =
         assertEquals(listOf(0f, 0.3f, 0.6f), Slicer.withPlaced(listOf(0f), listOf(0.3f, 0.6f), 1))
+
+    /** With cuts put by hand, the attacks that give way are the weakest ones, not the last ones of the sound. */
+    @Test
+    fun theStrongestAttacksStayBesideTheCutsPlacedByHand() {
+        // Time to strength; as the engine's detector: the start, then the strongest ones in time order.
+        val attacks = listOf(0.1f to 1, 0.2f to 2, 0.5f to 3, 0.7f to 5, 0.9f to 4)
+        fun found(max: Int) = listOf(0f) + attacks.sortedByDescending { it.second }.take(max - 1).map { it.first }.sorted()
+        fun cuts(placed: List<Float>) = Slicer.withPlaced(Slicer.attacksBeside(placed, 4, ::found), placed, 4)
+        assertEquals(listOf(0f, 0.3f, 0.7f, 0.9f), cuts(listOf(0.3f)))
+        // An attack right on a cut by hand is that cut: another takes its place.
+        assertEquals(listOf(0f, 0.5f, 0.7f, 0.9f), cuts(listOf(0.7f)))
+        assertEquals("control: none by hand", listOf(0f, 0.5f, 0.7f, 0.9f), cuts(emptyList()))
+    }
 }

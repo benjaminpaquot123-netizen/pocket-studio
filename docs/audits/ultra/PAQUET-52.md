@@ -64,6 +64,28 @@ du rapport complète. Le balayage du tuto (« controle: ») attend la tête asse
 - Restes mineurs : `rhythm/RvmAudioEdit.kt` `normalizeAudioBody` n'a plus d'appelant (56) ; hypothèse non prouvée (90 et 35) :
   `rhythm/RvmTrackPush.kt:30` change de piste sans le `pedalUp()` de `selectTrack`.
 
+**Suite, 2026-12-25 vers 02:20Z : les dix lots du train B déjà dans la pile** (demande du chef). Chaque tête d'origin a été fusionnée en
+mémoire avec T18-01 `641d4c2c3b` ; « identique » veut dire que cette fusion ne change rien hors `docs/`.
+
+| lot | tête | ce qu'elle a en plus de la pile | suite |
+|---|---|---|---|
+| 22 | `44c1fc9cf7` | sa relecture ; un conflit dans `PadLiveScreen.kt` (deux déclarations dans un autre ordre) ; code identique | fusionnée avec T18-01 : `c9d12513c0`, locale |
+| 43, 50, 53, 78 | `2ba5d785ab`, `2db9f2dfae`, `6b6473f69e`, `ccf940f55b` | leurs relectures (53 : aussi ses sièges de contrôle) ; code identique | tête entière prise |
+| 57a | `67129b3142` | son siège dans KNOWN_SKIPS (déjà dans la pile) et sa relecture ; code identique | fusionnée : `558ce9a64b`, locale |
+| 82, n3, n5 | `8f0ee03fc1`, `4786426570`, `e70fa390d2` | rien | tête entière prise |
+| 74 | `9c88541031` | **vrai code en plus, la pile avait une version plus vieille** : `AudioEdits.kt`, `AudioTracksScreen.kt`, `RhythmViewModel.kt`, `C18t74PassageTest`, `C18t74RealignTest` | fusionnée, conflit relu : `33bf3a571a` |
+
+- **Nouveau sommet : `eq/c18t-74` `ee0225137a`** : T18-01 plus les dix têtes entières. Hors `docs/`, il est identique à `33bf3a571a`. Relecture
+  neuve en cours. T18-01 ne bouge pas ; les dix lots passent la porte après lui, 74 en dernier.
+- Voisines : 41 `6248806098`, 86 `478972006a` et 24 `77cb1adb0b` ont absorbé ce sommet, sans conflit, en local ; tests en cours. 28b et 88 se
+  fusionnent avec lui sans conflit (essai en mémoire) ; leurs équipes le font. 76b avance ensuite jusqu'à 24.
+- Lots ouverts, simulé porte par porte, ces six voisines ayant absorbé `ee0225137a` et r50 étant abandonnée : les 19 lots passent.
+- Tests ciblés verts : 74 `33bf3a571a` 45 joués, 24 `11c22be494` 68 joués, 57a `558ce9a64b` 32 joués dont 1 sauté (un siège). Les codes de
+  57a et de T18-01 sont identiques : ce point de la pile compile.
+- r50 : ses 12 lignes absentes de `plurals.json` sont contrôlées, rien de perdu : 10 viennent du lot 53 et sont dans la pile, 2 ne
+  changent que d'une virgule de fin. Correction : seuls ses commits propres sont dans l'intégration ; ses copies de 50, 53, 74 et 78 vivent
+  dans leurs branches.
+
 ## 4. Pas fait
 Étapes 2, 4 et 5 de la fiche.
 

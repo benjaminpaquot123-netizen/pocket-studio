@@ -46,6 +46,11 @@ internal fun RhythmViewModel.cancelPlayWhenStemsReady() {
     if (_notice.value == tr("Chargement des pistes…")) _notice.value = null
 }
 
+/** The app is left: a ▶ still waiting for the song must not start the music later on its own (C18-rythme-259). */
+internal fun RhythmViewModel.forgetWaitingPlay() {
+    if (playWhenStemsReady) cancelPlayWhenStemsReady()
+}
+
 /** The song's load ended ([loaded]: in the engine): a ▶ waiting for it starts now. */
 internal fun RhythmViewModel.stemsLoadEnded(loaded: Boolean) {
     if (!playWhenStemsReady) return

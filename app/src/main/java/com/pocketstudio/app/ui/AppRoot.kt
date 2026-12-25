@@ -166,6 +166,7 @@ import com.pocketstudio.app.mixer.MixerScreen
 import com.pocketstudio.app.latency.LatencyViewModel
 import com.pocketstudio.app.recette.RecetteScreen
 import com.pocketstudio.app.recette.RecetteViewModel
+import com.pocketstudio.app.rhythm.forgetWaitingPlay
 import com.pocketstudio.app.rhythm.PadSoundUi
 import com.pocketstudio.app.rhythm.refusedPassage
 import com.pocketstudio.app.rhythm.RhythmActions
@@ -1717,6 +1718,7 @@ fun AppRoot() {
         rhythmVm.flush()
         // Turning the phone also stops the activity: the take, the held notes and the sound go on.
         if (context.findActivity()?.isChangingConfigurations == true) return@LifecycleEventEffect
+        rhythmVm.forgetWaitingPlay()
         latencyVm.cancel()
         // A sound being tried (the line looping with the beat) stops when the app is left.
         libraryVm.stopPreview()

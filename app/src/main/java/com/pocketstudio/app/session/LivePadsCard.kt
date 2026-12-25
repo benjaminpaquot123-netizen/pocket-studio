@@ -137,11 +137,15 @@ fun LivePadsCard(ui: LivePadsUi, actions: LivePadsActions) {
     // would send the panel to their end, the pad out of sight: they close, and the pad stays chosen until a touch.
     var seen by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<Int?>(null) }
     val inSight = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
-    androidx.compose.runtime.LaunchedEffect(ui.shown?.value) {
-        val pad = ui.shown?.value ?: return@LaunchedEffect
-        seen = pad
-        if (ui.editing != null) actions.edit(null)
-        ui.shown.value = null
+    androidx.compose.runtime.LaunchedEffect(ui.shown?.value, ui.editing) {
+        val pad = ui.shown?.value
+        if (pad != null) {
+            seen = pad
+            if (ui.editing != null) actions.edit(null)
+            ui.shown.value = null
+        } else if (ui.editing != null) {
+            seen = null // A pad's settings opened, from here or from the full screen: the piece was seen.
+        }
     }
     androidx.compose.runtime.LaunchedEffect(seen, ui.editing) {
         if (seen == null || ui.editing != null) return@LaunchedEffect
@@ -193,7 +197,7 @@ fun LivePadsCard(ui: LivePadsUi, actions: LivePadsActions) {
         ui.busy?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
         if (ui.editing == null) {
             Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { seen = null; actions.edit(0) }, modifier = Modifier.weight(1f).fillMaxHeight().testTag("live_edit")) {
+                OutlinedButton(onClick = { actions.edit(seen ?: 0) }, modifier = Modifier.weight(1f).fillMaxHeight().testTag("live_edit")) {
                     WholeWordsText(tr("Régler les pads"), textAlign = TextAlign.Center)
                 }
                 // On stage: the pads big, on the whole screen, with the effects a touch away.

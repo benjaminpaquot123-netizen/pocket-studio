@@ -9,5 +9,6 @@ package com.pocketstudio.app.rhythm
 internal fun RhythmViewModel.listenPerformanceBody() {
     val done = _take.value as? com.pocketstudio.app.live.TakeUi.Done ?: return
     if (_transport.value.playing) toggleTransport()
+    loopPartOff()  // the song was asked for (C18-rythme-373)
     playSongFrom(done.firstPart.coerceIn(0, (project.value.song.size - 1).coerceAtLeast(0)))
 }

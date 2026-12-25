@@ -166,7 +166,9 @@ import com.pocketstudio.app.mixer.MixerScreen
 import com.pocketstudio.app.latency.LatencyViewModel
 import com.pocketstudio.app.recette.RecetteScreen
 import com.pocketstudio.app.recette.RecetteViewModel
+import com.pocketstudio.app.rhythm.forgetWaitingPlay
 import com.pocketstudio.app.rhythm.PadSoundUi
+import com.pocketstudio.app.rhythm.redoBarsOfTake
 import com.pocketstudio.app.rhythm.refusedPassage
 import com.pocketstudio.app.rhythm.RhythmActions
 import com.pocketstudio.app.rhythm.RhythmScreen
@@ -177,6 +179,7 @@ import com.pocketstudio.app.rhythm.favoritesBackWith
 import com.pocketstudio.app.rhythm.restoreSongVersionOrSay
 import com.pocketstudio.app.rhythm.soundChosenOn
 import com.pocketstudio.app.rhythm.toggleSliceMarkerIn
+import com.pocketstudio.app.rhythm.trackForMicTake
 import com.pocketstudio.app.studio.StudioScreen
 import com.pocketstudio.app.synth.SynthActions
 import com.pocketstudio.app.synth.SynthScreen
@@ -1717,6 +1720,7 @@ fun AppRoot() {
         rhythmVm.flush()
         // Turning the phone also stops the activity: the take, the held notes and the sound go on.
         if (context.findActivity()?.isChangingConfigurations == true) return@LifecycleEventEffect
+        rhythmVm.forgetWaitingPlay()
         latencyVm.cancel()
         // A sound being tried (the line looping with the beat) stops when the app is left.
         libraryVm.stopPreview()
@@ -1926,7 +1930,7 @@ fun AppRoot() {
         audioPunch = null
         when {
             !granted -> { permissionHelp = MIC_REFUSED; rhythmVm.micTakeRefused() }
-            punch != null -> rhythmVm.recordPunch(punch[0], punch[1], punch[2])
+            punch != null -> rhythmVm.redoBarsOfTake(punch[0], punch[1], punch[2])
             else -> rhythmVm.recordAudio(audioRecordTrack)
         }
     }
@@ -2105,7 +2109,7 @@ fun AppRoot() {
     }
     // A take of the microphone on its track (made when there is none), the permission asked first.
     val startMicTake: () -> Unit = {
-        rhythmVm.micTakeTrack()?.let { id ->
+        rhythmVm.trackForMicTake()?.let { id ->
             if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
                 rhythmVm.recordAudio(id)
             } else {
@@ -3244,7 +3248,7 @@ fun AppRoot() {
             val micMode = (tab == AppTab.Audio && audioPage == 0) || topTake != null
             // Tour 5, chantier 4 (2B): which of the two ▶ shows ■, « ▶ cette partie » (the part looped) or « ▶ le morceau ».
             val topLoopPart by rhythmVm.loopPart.collectAsStateWithLifecycle()
-            val plays = namedPlays(topTransport.playing, topLoopPart, topProject.song.isNotEmpty())
+            val plays = namedPlays(topTransport.playing, topLoopPart, topProject.song.isNotEmpty(), topRecording || topTake != null)
             Box(Modifier.onSizeChanged { topRowHeight = it.height }) {
             TopBar(
                 TopBarUi(
@@ -3542,7 +3546,7 @@ fun AppRoot() {
                         ThumbBarUi(
                             playing = thumbTransport.playing, canUndo = thumbUndo && thumbUndoable, canRedo = thumbRedo && thumbUndoable,
                             tempoBpm = thumbProject.tempoBpm.roundToInt(), redoAlways = !simple,
-                            songPlaying = namedPlays(thumbTransport.playing, thumbLoopPart, thumbProject.song.isNotEmpty()).song,
+                            songPlaying = namedPlays(thumbTransport.playing, thumbLoopPart, thumbProject.song.isNotEmpty(), thumbRecording || thumbTake != null).song,
                         ),
                         ThumbBarActions(
                             undo = { undoAndSay(rhythmVm, context, "↶ Annuler") },
@@ -4560,7 +4564,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                         realign = rhythmVm::realignTake,
                                         punch = { id, from, to ->
                                             if (rhythmVm.refusedPassage(id)) { /* said on screen */ } else if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-                                                rhythmVm.recordPunch(id, from, to)
+                                                rhythmVm.redoBarsOfTake(id, from, to)
                                             } else {
                                                 audioPunch = "$id,$from,$to"
                                                 audioMicPermission.launch(Manifest.permission.RECORD_AUDIO)
@@ -6258,9 +6262,9 @@ private const val PILL_ROOM_DP = 240f
 /** Which named ▶ shows ■ (tour 5, chantier 4): [part] « ▶ cette partie », [song] « ▶ le morceau ». */
 internal data class NamedPlays(val part: Boolean, val song: Boolean)
 
-/** Playing, the part looped ([loopPart]) or the song; without a song, the part is all there is to play: both show ■. */
-internal fun namedPlays(playing: Boolean, loopPart: Boolean, hasSong: Boolean) =
-    NamedPlays(part = playing && (loopPart || !hasSong), song = playing && (!loopPart || !hasSong))
+/** Playing, the part looped ([loopPart]) or the song; without a song, the part is all there is to play: both show ■; so do both during a take ([takeOn]), which either stops. */
+internal fun namedPlays(playing: Boolean, loopPart: Boolean, hasSong: Boolean, takeOn: Boolean = false) =
+    NamedPlays(part = playing && (loopPart || !hasSong || takeOn), song = playing && (!loopPart || !hasSong || takeOn))
 
 /** The thumb's bar is shown: the screen (dp as the interface draws them, whatever the text's size) tall enough for a page above it. */
 internal fun thumbBarFits(screenHeightDp: Int): Boolean = screenHeightDp >= THUMB_BAR_MIN_HEIGHT_DP

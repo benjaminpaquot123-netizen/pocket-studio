@@ -35,8 +35,11 @@ internal fun RhythmViewModel.toggleAloneBody(target: AloneTarget, from: String) 
     }
     // Round 2, n° 19: the music playing now goes on once the sound alone ends.
     val resume = _transport.value.playing
-    if (resume) toggleTransport()
+    // C18-rythme-371: the song itself, not only its part; read before the stop forgets it.
+    val song = resume && songPlaying()
+    if (resume) toggleTransport(goesOn = true)
     val scene = target.sceneIn(project.value)
+    if (song) songUnderAlone[this] = scene else songUnderAlone.remove(this)
     // The loop is the scene where the sound plays: shown, as a touch on a part would (not an edit).
     if (scene != project.value.scene) {
         val left = project.value.sceneTitle(project.value.scene)
@@ -64,8 +67,28 @@ internal fun RhythmViewModel.stopAloneBody() {
     _alone.value = null
     aloneCheck?.cancel()
     releaseAlone(a)
+    if (a.resume && songGoesOnAfterAlone(songUnderAlone.remove(this))) return
     // Stopping syncs the engine with the project (its mixer included); otherwise the mixer alone.
     if (_transport.value.playing && !a.resume) toggleTransport() else if (NativeEngine.isAvailable) pushMixer()
+}
+
+/** Where the song was playing when « Écouter seul » began: the part (scene) the sound alone plays in (main thread only). */
+private val songUnderAlone = java.util.WeakHashMap<RhythmViewModel, Int>()
+
+/**
+ * The sound alone is off: the song it interrupted plays on from the part it was in, and follows its parts again
+ * (C18-rythme-371). False when there is nothing to give back: the music stopped, a part was touched meanwhile,
+ * the loop was asked for, or a take runs (a restart would end it: the loop goes on, the whole mix heard).
+ */
+private fun RhythmViewModel.songGoesOnAfterAlone(aloneIn: Int?): Boolean {
+    if (aloneIn == null || _sessionUi.value.pending != null || project.value.scene != aloneIn) return false
+    if (!NativeEngine.isAvailable || !_transport.value.playing || songPlaying() || _sessionUi.value.queued >= 0) return false
+    if (_recording.value || _audioRecording.value != null || _take.value.running) return false
+    val from = if (partLoopRow >= 0) partLoopRow else if (listensToSong) playFromNow() else return false
+    if (from !in project.value.song.indices) return false
+    toggleTransport(goesOn = true)
+    playSongFrom(from, countInBars = 0)
+    return true
 }
 
 /**

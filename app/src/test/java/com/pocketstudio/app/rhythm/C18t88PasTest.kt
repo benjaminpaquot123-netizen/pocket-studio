@@ -223,4 +223,56 @@ class C18t88PasTest {
         val line = Line()
         assertEquals("B starts transposed after", emptyList<String>(), firstNoteOfB(line, live(line, launched = false), line.waiting))
     }
+
+    private fun end(vm: RhythmViewModel) {
+        vm.togglePlay()
+        org.robolectric.shadows.ShadowLooper.idleMainLooper(1, java.util.concurrent.TimeUnit.SECONDS)
+    }
+
+    /** The 303 taken out of the song while its cell waits: the line launched is the empty one. */
+    @Test
+    fun the303TakenOutIsNotLaunchedWithItsOldNotes() {
+        val line = Line()
+        val vm = live(line, launched = false)
+        vm.removeAcidLine()
+        val sent = line.waiting.toMap()
+        val written = vm.project.value.scenes[1].acid.steps
+        end(vm)
+        assertEquals("the first step waiting", written[0].pack(), sent[0])
+    }
+
+    /** The cell of the part shown waits while « Annuler » moves the root: at its launch it is sent whole again, its curves with it. */
+    @Test
+    fun theWaitingCellOfThePartShownIsSentWholeAtItsLaunch() {
+        val line = Line()
+        val vm = live(line, launched = true)
+        vm.generateAcid()
+        vm.launchPad(LiveSlots.key(LiveSlots.ACID), 0)
+        vm.undo()
+        val waiting = line.waiting[0]
+        val written = vm.project.value.acid.steps[0].pack()
+        line.steps.clear()
+        vm.liveLaunchedForTest(LiveSlots.ACID, 0, 16)
+        val sent = line.steps[0]
+        end(vm)
+        assertEquals("the step waiting", written, waiting)
+        assertEquals("sent again at the launch", written, sent)
+    }
+
+    /** The part the 303 plays in the Live is taken away by « Annuler »: its last notes go on, no empty line is sent. */
+    @Test
+    fun the303OfAPartTakenAwayGoesOn() {
+        val line = Line()
+        val vm = live(line, launched = true)
+        vm.session.edit { p -> p.copy(scenes = p.scenes + p.scenes[1].copy(name = "C")) }
+        vm.launchPad(LiveSlots.key(LiveSlots.ACID), 2)
+        vm.liveLaunchedForTest(LiveSlots.ACID, 2, 16)
+        assertEquals("control: the 303 of C", 2, vm._liveGrid.value!!.slot(LiveSlots.ACID).playing)
+        line.steps.clear()
+        vm.undo()
+        val sent = line.steps.toMap()
+        end(vm)
+        assertEquals("control: C is gone", 2, vm.project.value.scenes.size)
+        assertEquals("steps sent over the ones playing", emptyMap<Int, Int>(), sent)
+    }
 }

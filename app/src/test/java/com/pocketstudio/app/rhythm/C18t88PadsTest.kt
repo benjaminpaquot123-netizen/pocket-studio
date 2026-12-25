@@ -164,4 +164,13 @@ class C18t88PadsTest {
         assertEquals(listOf(0f, 0.5f, 0.7f, 0.9f), cuts(listOf(0.7f)))
         assertEquals("control: none by hand", listOf(0f, 0.5f, 0.7f, 0.9f), cuts(emptyList()))
     }
+
+    /** A long sound is not searched over and over: ten attacks, seven cuts by hand, sixteen pads take two searches. */
+    @Test
+    fun theAttacksAreNotSearchedOverAndOver() {
+        var searches = 0
+        val found = Slicer.attacksBeside(List(7) { 0.05f + it * 0.1f }, 16) { max -> searches++; List(minOf(max, 10)) { it * 0.1f } }
+        assertEquals("attacks kept", 9, found.size)
+        assertEquals("searches", 2, searches)
+    }
 }

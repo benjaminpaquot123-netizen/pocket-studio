@@ -6,7 +6,7 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
-import com.pocketstudio.model.copySceneTo
+import com.pocketstudio.model.copySceneWithVoicesTo
 import com.pocketstudio.model.duplicateSongPart
 import com.pocketstudio.model.firstEmptyScene
 import com.pocketstudio.model.i18n.tr
@@ -59,7 +59,7 @@ internal fun RhythmViewModel.newSongPartBody(copy: Boolean, at: Int?) {
     // Lot COQUILLE-5, DIALOG-35: an empty part gets a section name of its own (never a slot's old one, nor the
     // bare letter), so the part list and the timeline read « C · Pont » and not two « Refrain ».
     val name = if (copy) null else freshPartName(p, target)
-    fun made(q: Project): Project = (if (copy) q.copySceneTo(target) else q)
+    fun made(q: Project): Project = (if (copy) q.copySceneWithVoicesTo(target) else q)
         .let { r -> if (first != null) r.insertSongPart(0, first) else r }
         .switchScene(target).insertSongPart(place, target)
         .let { r -> if (name != null) r.renameScene(target, name) else r }

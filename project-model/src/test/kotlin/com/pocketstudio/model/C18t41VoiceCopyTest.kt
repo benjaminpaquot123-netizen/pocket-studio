@@ -9,7 +9,7 @@ class C18t41VoiceCopyTest {
     private fun duplicated(): Project {
         val drums = DrumPattern().toggle(0, 0)
         val voice = AudioTrack(0, "Voix", clip = AudioClip("v.wav", "Prise 1", seconds = 2.0, scene = 0))
-        return Project(scenes = listOf(Scene("A", drums)), scene = 0, drums = drums, audioTracks = listOf(voice)).sanitized().copySceneTo(1)
+        return Project(scenes = listOf(Scene("A", drums)), scene = 0, drums = drums, audioTracks = listOf(voice)).sanitized().copySceneWithVoicesTo(1)
     }
 
     @Test fun aBrickDuplicatedKeepsTheVoiceRecordedInIt() = assertTrue(duplicated().audioTracks.any { it.clip?.belongsTo(1) == true })
@@ -57,5 +57,29 @@ class C18t41VoiceCopyTest {
             assertTrue("$name made a brick", p.allScenes.size > 1)
             assertEquals(name, listOf("Voix"), p.audioTracks.map { it.name })
         }
+    }
+
+    /** Two voices, a track's fader and mute: each copy is on its own track, at the level of the one copied. */
+    @Test fun eachVoiceIsCopiedWithItsMixerStrip() {
+        val drums = DrumPattern().toggle(0, 0)
+        val voices = List(2) { AudioTrack(it, "Voix ${it + 1}", clip = AudioClip("v$it.wav", "Prise $it", seconds = 2.0, scene = 0)) }
+        val base = Project(scenes = listOf(Scene("A", drums)), scene = 0, drums = drums, audioTracks = voices).sanitized()
+        val p = base.copy(mixer = base.mixer.copy(channels = base.mixer.channels.mapIndexed { i, c -> if (i == AudioTrack.mixerChannel(1)) c.copy(volume = 0.4f, mute = true) else c }))
+        val made = p.copySceneWithVoicesTo(1)
+        val copies = made.audioTracks.filter { it.clip?.scene == 1 }
+        assertEquals(listOf("v0.wav", "v1.wav"), copies.map { it.clip!!.file })
+        val strip = made.mixer.channels[AudioTrack.mixerChannel(copies[1].id)]
+        assertEquals(0.4f to true, strip.volume to strip.mute)
+        assertEquals("four names", 4, made.audioTracks.map { it.name }.toSet().size)
+    }
+
+    /** No audio track left: the brick is copied all the same, without its voice. */
+    @Test fun withEveryAudioTrackTakenTheBrickIsStillCopied() {
+        val drums = DrumPattern().toggle(0, 0)
+        val voices = List(AudioTrack.MAX) { AudioTrack(it, "Voix ${it + 1}", clip = AudioClip("v$it.wav", "Prise $it", seconds = 2.0, scene = 0)) }
+        val p = Project(scenes = listOf(Scene("A", drums)), scene = 0, drums = drums, audioTracks = voices).sanitized()
+        val made = p.copySceneWithVoicesTo(1)
+        assertTrue(made.scenes[1].drums.lanes[0].hits.containsKey(0))
+        assertEquals(p.audioTracks, made.audioTracks)
     }
 }

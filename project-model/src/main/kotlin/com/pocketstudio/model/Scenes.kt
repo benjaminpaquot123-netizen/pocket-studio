@@ -450,7 +450,7 @@ internal fun Project.scenesInUse(): Set<Int> =
 /**
  * Copies the current scene into [index] (to start a variation from it), its per-scene automation
  * too, the passage of the song it plays (C18-live-20), and the effects that play in some scenes only play in the
- * copy as in the scene copied. AIL-13: the voice recorded in it too, each on a track of its own.
+ * copy as in the scene copied. Not its audio takes: see [copySceneWithVoicesTo].
  */
 fun Project.copySceneTo(index: Int): Project {
     if (index !in 0 until Scene.MAX) return this
@@ -468,8 +468,14 @@ fun Project.copySceneTo(index: Int): Project {
     }
     val remix = synced.remix.withCell(index, synced.remix.cell(synced.scene))
     return synced.copy(scenes = list, automation = automation, mixer = mixer, remix = remix, metreBefore = synced.metreBefore.copied(synced.scene, index)).syncScenes()
-        .copySceneVoices(synced.scene, index)
 }
+
+/**
+ * [copySceneTo] with the voice recorded in the scene too, each on a track of its own (AIL-13): a brick duplicated as a
+ * whole. Never for a part made from another, which already plays the take by its own scene (it was heard twice).
+ */
+fun Project.copySceneWithVoicesTo(index: Int): Project =
+    if (index !in 0 until Scene.MAX) this else copySceneTo(index).copySceneVoices(scene, index)
 
 /** The audio clips of scene [from] in scene [to] too: a track holds one clip, so each copy has its own (none left: no copy). */
 private fun Project.copySceneVoices(from: Int, to: Int): Project {

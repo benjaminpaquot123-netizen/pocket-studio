@@ -51,9 +51,15 @@ internal fun RhythmViewModel.importMidiBody(uri: Uri) {
             }
             syncEngine()
             AppLog.add("Import MIDI : ${content.notes.size} notes")
-            _transcription.value = SampleTask.Idle
+            if (!listening()) _transcription.value = SampleTask.Idle
         } catch (e: Exception) {
-            _transcription.value = SampleTask.Failed(if (e is UserMessage) e.message!! else tr("Ce fichier MIDI n'a pas pu être lu (%s).", e.message))
+            // C18-rythme-47: said wherever the user is; a listening under way stays shown as it is.
+            val words = if (e is UserMessage) e.message!! else tr("Ce fichier MIDI n'a pas pu être lu (%s).", e.message)
+            _notice.value = words
+            if (!listening()) _transcription.value = SampleTask.Failed(words)
         }
     }
 }
+
+/** « Écoute des notes… »: its card belongs to the sound being heard, not to a MIDI file. */
+private fun RhythmViewModel.listening(): Boolean = _transcription.value.let { it is SampleTask.Busy || it is SampleTask.Recording }

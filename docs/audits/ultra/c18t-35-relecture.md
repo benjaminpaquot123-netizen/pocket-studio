@@ -1,6 +1,6 @@
 # Relecture neuve du lot C18T-35
 
-relu : 563819cc1ddb78b6c9455848fb8e258c3d6d1f66
+relu : b7f215861ab3ea167db3643bbfb0294ccd375d54
 Relu en lisant le code, le rapport et les tests ; aucun test ni compilation lancé. Départ : e4a811c2c.
 Sauf mention, les fichiers sont dans `app/src/main/java/com/pocketstudio/app/`.
 
@@ -50,5 +50,13 @@ Ces trois points existaient avant le lot et sont hors du mot à mot des phrases.
 - AIL-27 et AIL-28 : barre sur une ligne à hauteur fixe ; juste à la lecture, en français.
 - Périmètre tenu ; ni audio, ni secret, ni nom de chanson. Le texte neuf est traduit dans les 14 langues.
 - Commits rouges puis verts présents. Les résultats de tests cités par le rapport n'ont pas été rejoués.
+
+## Relecture neuve pour le paquet 52 (2026-12-25)
+La relecture précédente porte sur `563819cc1ddb78b6c9455848fb8e258c3d6d1f66`. Un autre relecteur neuf a lu ce qui a changé depuis, par git seul, sans test.
+- Deux fusions d'`eq/c18t-90` (`b1f62bbc8e`, `64f05377cc`), propres, puis le rapport seul. Seul fichier de code touché des deux côtés : `RhythmViewModel.kt`, en des endroits éloignés ; aucun conflit de sens trouvé.
+- « fichiers: » couvre les 39 fichiers du lot hors `docs/`. `*AudioScene*` ne visait aucune classe de test : son retrait ne cache rien.
+- Détail : `C18t78SuiteArmeeTest.kt:125` appelle `setAudioScene` et n'est visé par aucun filtre du lot.
+- Pas vérifié : le code des lots 90, 87 et 85 hors des endroits croisés.
+- Tests joués par la discussion du paquet 52 sur cette tête : `C18t35*`, 40 joués, 0 rouge, 0 sauté.
 
 Verdict : 0 bloquant, 0 grave

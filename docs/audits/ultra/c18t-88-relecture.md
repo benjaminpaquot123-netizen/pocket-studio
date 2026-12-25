@@ -1,0 +1,38 @@
+# C18T-88 : relecture neuve
+
+relu : 27529bd77d526a41f7352274c2ffced512130c11
+
+Six relectures, chacune par un sous-agent neuf, par lecture du code seulement. « Réparé » veut dire : test rouge, correction, test vert ; pas encore constaté par un testeur neuf.
+
+## Ce qui a été trouvé, et ce qui en est devenu
+
+1. Sur 3b226f5961 : 0 bloquant, 1 grave.
+   - Grave : pendant la lecture, le pas réglé de la 303 sortait de la ligne à l'écran (C18-rythme-240). Réparé (18f84cf624, 25dedc8915).
+   - Moyen : « Générer » pendant la lecture changeait la ligne d'une autre partie (C18-rythme-350). Réparé, mêmes commits.
+   - Petit : une coupe à la main cédait sa place sur les derniers pads (S14). Réparé, mêmes commits.
+   - Petits : marge de 119,5 à 120 s, import d'un pack de sons. Écrits dans les limites du rapport.
+2. Sur 9a4f47b129 : 0 bloquant, 0 grave.
+   - Moyens : dans la grille Live, « Annuler » et « Rétablir » transposaient la 303 d'une autre partie ; une cellule en attente gardait d'anciennes notes. Réparés (f9122cc19b, 054d8652b5).
+   - Petit : les attaques les plus faibles doivent céder la place d'abord. Réparé, mêmes commits.
+3. Sur 054d8652b5 : 0 bloquant, 0 grave.
+   - Petits, neufs : courbes perdues au lancement d'une cellule en attente ; ligne vide quand la partie jouée est retirée ; trop de recherches d'attaques. Réparés (d7ca551be2, b90d74a228), et avec eux la 303 retirée pendant que sa cellule attend, déjà là.
+   - Petits, déjà là : coupe posée pendant la recherche, fenêtre d'environ 30 ms au lancement. Dans les limites.
+4. Sur b90d74a228 : 0 bloquant, 1 grave.
+   - Grave, neuf : une partie choisie par-dessus une cellule 303 en attente pouvait recevoir la ligne de cette cellule. Réparé (192e629287, ed5bbc6877).
+   - Petit : attaques très proches d'une coupe à la main dans un son de plus de 25 s. Dans les limites.
+5. Sur ed5bbc6877 : 0 bloquant, 0 grave.
+   - Deux moyens et un petit déjà là, dans `RvmLiveCells.kt`, `RvmAutomationPush.kt` et `RvmHistoryPlayback.kt`, interdits au lot : écrits dans le rapport.
+   - Petit, neuf : une annulation qui retire la partie jouée et change la base laisse ses dernières notes transposées. Dans les limites.
+6. Sur la fusion de 74 (27529bd77d) : 0 bloquant, 0 grave. Rien de perdu des deux côtés.
+   - Moyen, déjà déclaré « en partie » : C18-rythme-178 dans `RvmStemBoard.kt` et `StemBoardRouter.kt`.
+   - Petit : les lignes voulues pour ce point gêneraient « → Live » en 3/4. L'avertissement est dans le rapport, numéros de lignes corrigés.
+
+## Self-test
+
+`scripts/bench/selftest.sh` sur b64fb0c863 (même code que 27529bd77d, seul le rapport a changé) : vert, 401 verts, 0 rouge, 0 en quarantaine, 168 sautés (sautés connus du banc).
+
+## Pas vérifié
+
+Rien n'a été écouté ni joué sur un téléphone. Les relecteurs n'ont lancé aucun test. Les tests de la fusion venus de 74 n'ont pas été relus en entier.
+
+Verdict : 0 bloquant, 0 grave

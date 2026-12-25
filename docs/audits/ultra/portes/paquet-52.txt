@@ -248,3 +248,15 @@ filtre: c18t 57a *CutSurvivesModeSwitchTest
 filtre: c18t 57a *RetouchOpensCutTest
 filtre: c18t 57a *C18t43ShellTest
 filtre: c18t 57a *F01PadLiveBackTest
+zone: c18t 78 019b79e325c45e4766d1cb7390c3b98cd3e0c770
+filtre: c18t 78 C18t78BatterieEmprunteeTest
+filtre: c18t 78 C18t78CouperPuisEditerTest
+filtre: c18t 78 C18t78CourbeParPartieTest
+filtre: c18t 78 C18t78FantomeTest
+filtre: c18t 78 C18t78PartieAllongeeTest
+filtre: c18t 78 C18t78PartieSuivanteTest
+filtre: c18t 78 C18t78PlaceDansLeMorceauTest
+filtre: c18t 78 C18t78PositionDuMorceauTest
+filtre: c18t 78 C18t78SuiteArmeeTest
+filtre: c18t 78 C18t78SuiteOublieeTest
+filtre: c18t 78 C18t78VoixUneFoisTest

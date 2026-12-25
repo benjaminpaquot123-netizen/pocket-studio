@@ -4,6 +4,7 @@ import android.app.Application
 import com.pocketstudio.app.playback.PlaybackService
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.switchScene
 import kotlinx.coroutines.launch
 
 // Transport. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
@@ -69,6 +70,11 @@ internal fun RhythmViewModel.toggleTransport(countInBars: Int? = null, songStep:
         NativeEngine.stopTransport()
         NativeEngine.toggleClip(-1)  // live pads too: Stop means silence
         catchUpMissedSwap()
+        // A part picked or copied, still waiting for its bar line, is the one shown (C18-rythme-400); a song part queued is not.
+        val waiting = _sessionUi.value
+        waiting.pending?.takeIf { waiting.songIndex < 0 && waiting.queued < 0 && it != project.value.scene }?.let { picked ->
+            session.showQuietly { it.switchScene(picked) }
+        }
         _sessionUi.value = SessionUi()
         heardScene = null
         // Engine and screens agree again on the scene, whatever the swaps did.

@@ -2334,3 +2334,4 @@
 - 2026-12-25 · lot « 82 » (c18t) : 16 décision(s) dans `docs/decisions/c18t-82.md`
 - 2026-12-25 · lot « 74 » (c18t) : 14 décision(s) dans `docs/decisions/c18t-74.md`
 - 2026-12-25 · lot « 01 » (t18) : 9 décision(s) dans `docs/decisions/t18-01.md`
+- 2026-12-25 · Paquet 52, correction de la ligne « juge du chantier » du même jour : « 1306 écarts contre 1192 » était faux (compte brut, sans retirer les paires que le juge excuse). Le train A donne 1225 contre 1192, lu dans le journal du portail : hausse de 33. Son constat « payer ne ramènerait pas à 1192 » tombe aussi : c'est peut-être possible. Le mode boost reste accordé pour « traces » seul, dans les mêmes limites, parce que la hausse est plus petite que celle acceptée ; les preuves se paient pendant la CI et le compte du vrai juge est donné avant l'entrée. Retour arrière : rejouer « traces » sans boost.

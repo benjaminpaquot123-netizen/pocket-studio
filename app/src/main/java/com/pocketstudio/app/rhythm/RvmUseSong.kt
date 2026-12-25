@@ -85,6 +85,12 @@ internal fun RhythmViewModel.useSongBody(
     StemStore.pin(getApplication(), set.id)
     if (!NativeEngine.isAvailable) return adopts
     NativeEngine.setTempo(project.value.tempoBpm)
+    // C18-rythme-105: the loops that follow the tempo take the song's, as after « − BPM + » (pushTempo).
+    val now = project.value
+    if (now.tempoBpm != before.tempoBpm && (now.audioTracks.any { it.clip?.follows == true || it.clip?.once == true } || now.live.all.any { it?.follows == true })) {
+        pushAudio()
+        pushLive()
+    }
     if (project.value.drums.lanes.any { (it.sample?.fitBeats ?: 0) > 0 }) pushPads()
     pushRemix()
     return adopts

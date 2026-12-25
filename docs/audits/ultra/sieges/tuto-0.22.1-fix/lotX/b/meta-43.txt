@@ -1,2 +1,0 @@
-route=dialogue:roll_menu
-nouvelle=0

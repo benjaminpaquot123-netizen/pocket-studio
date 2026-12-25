@@ -1,7 +1,0 @@
-{
-  "Pad %s vidé": "パッド %s を空にしました",
-  "Pads du pack %1$s · retiré aussi : %2$s": "パック %1$s のパッド · これも消えました：%2$s",
-  "Une prise faite avec « Enregistrer ce que je joue » est sur son pad ou dans sa brique.": "「演奏を録音」で録ったテイクは、そのパッドかブロックにあります。",
-  "Vider ?": "空にする？",
-  "● REC : ta perf, dans Morceau · En dessous : ta boucle, sur un pad ou dans une brique": "● REC：パフォーマンスは「曲」へ · 下のボタン：ループはパッドかブロックへ"
-}

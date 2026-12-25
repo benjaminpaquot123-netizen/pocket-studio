@@ -1,3 +1,0 @@
-parent: 1d23c9da1142132fc1f9f84f4accf12b8f42b977
-test: C18t08GuidePanelTest#ecouterSeulProposeUnAutreSonJusteDessous
-rejoué : 2026-12-25, worktree jetable détaché à 1d23c9da1, gradle-file.sh : « java.lang.AssertionError: another sound stands right under « change le son pour comparer » (gap 228.0 px) » ; vert.xml : le même test sur 7b393abdc

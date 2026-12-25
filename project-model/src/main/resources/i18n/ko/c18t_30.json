@@ -1,8 +1,0 @@
-{
-  "Stockage plein : libère %d Mo pour le modèle, puis relance.": "저장 공간 부족: 모델용으로 %d MB를 비운 뒤 다시 시도하세요.",
-  "le serveur ne répond pas comme prévu": "서버가 제대로 응답하지 않아요",
-  "Échec du téléchargement : %s. Vérifie ta connexion internet, puis relance.": "다운로드 실패: %s. 인터넷 연결을 확인한 뒤 다시 시도하세요.",
-  "Tes morceaux sont abîmés et ne s'ouvrent plus : la chanson ne peut pas y aller.": "곡들이 손상되어 더 이상 열리지 않아요: 이 노래를 넣을 수 없어요.",
-  "Ce morceau est abîmé et ne s'ouvre plus : la chanson ne peut pas y aller.": "이 곡은 손상되어 더 이상 열리지 않아요: 노래를 넣을 수 없어요.",
-  "« %s » est prête : touche pour l'ouvrir.": "“%s” 준비 완료: 탭해서 여세요."
-}

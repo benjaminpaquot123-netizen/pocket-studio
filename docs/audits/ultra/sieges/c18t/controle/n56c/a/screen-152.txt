@@ -1,9 +1,0 @@
-Écran 152 (588x1278)
-texte « Jouer depuis… » @ 244,177
-icône ▶ « Tout le morceau, du début » @ 328,234
-texte « 1 · Intro » @ 328,306
-texte « 2 · Groove » @ 328,378
-texte « 3 · Drop » @ 328,450
-texte « 4 · Break » @ 328,522
-texte « 5 · Drop » @ 328,594
-texte « 6 · Fin » @ 328,666

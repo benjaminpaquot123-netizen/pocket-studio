@@ -1,3 +1,0 @@
-parent: 9e15ddfddba58753683a8d65ff5485ee6e3ef008
-test: C18t08GuideMeasureTest#uneEcouteDemandeePendantLaMesureSEntend
-rejoué : 2026-12-25, worktree jetable détaché à 9e15ddfdd, gradle-file.sh : « java.lang.AssertionError: the check asked for is heard (its state: null) expected:<1> but was:<0> » ; vert.xml : le même test sur d2500f1d3

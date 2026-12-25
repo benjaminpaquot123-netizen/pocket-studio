@@ -1,0 +1,5 @@
+joue: bash scripts/bench/fusion-equipes.sh rep banc-empiles
+joue: bash scripts/bench/fusion-equipes.sh c18t rvm base2 85 n11 56 23 52 87 90 35 47b 22 43 50 53 57a 78 82 n3 n5 74
+joue: bash scripts/bench/fusion-equipes.sh t18 01
+duree: 1998 s
+boost: actif (PS_JUGE_BOOST)

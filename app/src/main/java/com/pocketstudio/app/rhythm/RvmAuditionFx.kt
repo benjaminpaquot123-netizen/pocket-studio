@@ -52,7 +52,9 @@ internal fun RhythmViewModel.auditionFxBody(ch: Int, presetId: String?) {
 internal fun RhythmViewModel.pushHeard(ch: Int, heard: com.pocketstudio.model.Channel) {
     if (!NativeEngine.isAvailable) return
     if (Mixer.isPad(ch) && !heard.routesPad()) {
-        NativeEngine.setPadStrip(ch - Mixer.FIRST_PAD, false)
+        // C18-rythme-246 and 417: its own strip stays while it is heard alone, or its meter shown.
+        NativeEngine.setPadStrip(ch - Mixer.FIRST_PAD, metered(ch - Mixer.FIRST_PAD))
+        applyAlone()
         return
     }
     pushInserts(ch, heard.inserts)
@@ -61,7 +63,7 @@ internal fun RhythmViewModel.pushHeard(ch: Int, heard: com.pocketstudio.model.Ch
     if (Mixer.isPad(ch)) {
         NativeEngine.setChannelVolume(ch, heard.volume)
         NativeEngine.setChannelPan(ch, heard.pan)
-        NativeEngine.setChannelMute(ch, heard.mute)
+        NativeEngine.setChannelMute(ch, heard.mute && _alone.value?.target?.pads?.contains(ch - Mixer.FIRST_PAD) != true)
         NativeEngine.setPadStrip(ch - Mixer.FIRST_PAD, true)
     }
 }

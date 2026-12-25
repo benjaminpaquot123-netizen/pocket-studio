@@ -1,0 +1,22 @@
+fusion: 6aeb07b7bb67d2f6263dbcb40e860cf7cb243c03
+branche: eq/c18t-87
+tete: 706705f31a510b4662ff922a31e6320f3a550e77
+relecture: docs/audits/ultra/c18t-87-relecture.md
+relu: fb33632e7319a7afc825dc8b83843668743886d9
+filtres: *C18t87SonsTest *C18t87PadsTest *C18t87KitPendantTest *C18t87ConseilTest *C18t87Pack808Test *C18t87ChokeTest *C18t87DeuxDoigtsTest *C18t87KitLangueTest
+paquet: rvm base2 85 n11 56 23 52 87 90 35 47b 22 43 50 53 57a 78 82 n3 n5 74
+selftest commun: docs/audits/ultra/portail/2026-12-25-c18t-rvm
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

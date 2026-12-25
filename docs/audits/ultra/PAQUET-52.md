@@ -110,3 +110,13 @@ les lit pas dans `rouges-constates/`), ni pour les paires sans code.
   - 43 : `PadLiveScreen.kt` hors liste, venu d'autres lots ; il absorbe 22 (`3c9347c782`, sans conflit, même code que 22) ;
   - 74 : `RvmAudioEdit.kt` absent de « fichiers: » (le découpage y a déplacé `realignTake`), et sa relecture nomme l'ancienne tête.
   Dans ce clone, les lots refusés ont été fusionnés à la main pour continuer : leur porte n'y est donc pas prouvée.
+
+## Assemblage fini, 2026-12-25 (04:15Z)
+- Tous les lots prévus sont entrés par la vraie porte, dans l'ordre : outil, rvm, base2, 85, n11, 56, 23, 52, 87, 90, 35, 47b, T18-01, 22, 43, 50, 53, 57a, 78, 82, n3, n5, 74. Aucun décroché. 28b et 88 avaient absorbé `ee0225137a` chez leurs équipes. Pas dans ce paquet : 24, 76b, T18-02, T18-05, T18-10.
+- Papiers remis en règle avant l'entrée, chacun avec une relecture neuve (0 bloquant, 0 grave) et ses tests verts : 23 `865f2787ac` (5 joués), 35 `4738451e2f` (40), 22 `99d244f2d1` et 43 `547440580d` (559 joués, 278 sièges sautés, même code), 74 `cb12a2a2c7` (45, joués sur `ee0225137a`, même code). `eq/c18t-74` ne gagne que des textes : le sommet à absorber reste `ee0225137a`.
+- L'intégration `d917e8b19d` (deux commits de textes) est absorbée.
+
+## Étape 2, nettoyage
+- Rouges hérités, rejoués sur le code du sommet : `C18t04LiveKeysTest`, `C18t25PartSheetTest`, `WhereUsedBadgeTest`, `MuteSoloEverywhereTest`, `C18tN6LiveRemixTest` et `C18tN3PartsModelTest` sont verts une fois tout assemblé. Restaient `CountWordsTest` (1 test) et `I18nCatalogTest#noTranslationIsLeftUnused`.
+- `CountWordsTest` : dix formes plurielles manquaient (polonais, arabe), ajoutées. Orphelines : 42 traductions retirées. `GestureBudgetTest` et `Zone3Round2Test` sont dans `garde-classes.txt`. Après : `CountWordsTest`, ces deux classes et `:project-model:test` entier verts (2 485 joués).
+- Relecture neuve des trois commits (`7ee80c7946`, `5162a31168`, `b05da1d34c`, repris ici `7ce2e8525c`, `00cf2efd03`, `fdf64e1821`) : 0 bloquant, 0 grave, 1 mineur : remplacer les deux lignes de `garde-classes.txt` par l'étiquette `GardeTransverse` quand ces fichiers seront libres. L'arabe et le polonais n'ont pas été relus par un locuteur natif.

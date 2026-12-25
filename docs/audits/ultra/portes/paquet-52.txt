@@ -306,3 +306,6 @@ filtre: c18t 74 *C18t74TimelineTest
 filtre: c18t 74 *C18t74PunchTest
 filtre: c18t 74 *C18t74RealignTest
 filtre: c18t 74 *C18t74PassageTest
+correction: 7ce2e8525c46e0f5575ecbb382efb3fa77d48901 formes plurielles polonaises et arabes de deux textes du lot 76 (CountWordsTest rouge sur la pile)
+correction: 00cf2efd034340cc506d6ee929f75a3b275bbf24 purge des 42 traductions orphelines de tuto_house.json (I18nCatalogTest rouge sur la pile)
+correction: fdf64e1821d4452b23f3c4d14c8aa227ab686d51 GestureBudgetTest et Zone3Round2Test ajoutes a garde-classes.txt (lecon de la CI 1243)

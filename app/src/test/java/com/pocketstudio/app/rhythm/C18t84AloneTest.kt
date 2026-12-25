@@ -257,6 +257,27 @@ class C18t84AloneTest {
     @Test
     fun theClapAloneAfterTheKickGoesToItsPart() = assertEquals(1, clapAlone(afterTheKick = true))
 
+    /** A take recorded over part B only, heard alone with part [shown] on screen: the part looped and whether it sounds. */
+    private fun partTakeAlone(shown: Int): Pair<Int, Boolean?> {
+        val p = Project(scenes = listOf(Scene("A"), Scene("B")), scene = 0, song = listOf(SongPart(0), SongPart(1))).sanitized().addAudioTrack("Voix")!!
+        val take = AudioClip("a.wav", "Voix", 4.0, loopSteps = 32, scene = 1)
+        val vm = open(p.withAudioTrack(p.audioTracks[0].copy(clip = take)).switchScene(shown))
+        vm.toggleAlone(AloneTarget.ofKey("pad:0"))
+        pass()
+        vm.listenToTakesAlone(0)
+        pass()
+        assertTrue("it plays", sink.playing)
+        val heard = vm.project.value.scene to sink.audioOn[0]
+        end(vm)
+        return heard
+    }
+
+    @Test
+    fun control_aTakeAloneInItsPartShown() = assertEquals(1 to true, partTakeAlone(shown = 1))
+
+    @Test
+    fun aTakeAloneGoesToItsPart() = assertEquals(1 to true, partTakeAlone(shown = 0))
+
     private companion object {
         const val AUDIO_ON = 56
         const val MARK_SONG = 75

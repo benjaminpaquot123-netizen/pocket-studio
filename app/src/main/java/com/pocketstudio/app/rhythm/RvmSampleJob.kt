@@ -52,7 +52,12 @@ internal fun RhythmViewModel.sampleJob(
                 _sampleTask.value = SampleTask.Idle
                 return@launch
             }
-            session.edit { p -> place?.invoke(p, sample) ?: p.copy(drums = p.drums.withSample(lane, sample)) }
+            session.edit { p ->
+                place?.invoke(p, sample) ?: p.copy(
+                    // C18-rythme-399: the pad's new sound keeps its choke group (the closed hat still cuts the open one).
+                    drums = p.drums.withSample(lane, sample.copy(choke = p.drums.lanes[lane].sample?.choke ?: sample.choke)),
+                )
+            }
             pushPads()
             _sampleTask.value = SampleTask.Idle
             if (NativeEngine.isAvailable) NativeEngine.triggerPad(lane, if (place != null) 1f else 0.9f)

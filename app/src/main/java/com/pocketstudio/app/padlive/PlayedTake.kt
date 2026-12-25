@@ -99,6 +99,32 @@ class PlayedTake(private val vm: RhythmViewModel) {
     private var take: Pcm? = null
     private var takeBpm = 0.0
     private var takeBeats = 4
+
+    /** T18-01: a take on its way to a pad or a brick: in none yet, no longer waiting. Kept until it is there. */
+    private class Placing(val take: KeptTake, val name: String)
+    private var placing: Placing? = null
+
+    init {
+        // The take left behind when this project was closed waits again.
+        KeptTake.again(vm.projectId)?.let { k ->
+            take = k.pcm
+            takeBpm = k.bpm
+            takeBeats = k.beats
+            if (k.cut) _unwritten.value = tr("Elle n'est encore nulle part : sans place, elle est perdue.")
+            _ui.value = PlayedTakeUi.Done(k.bars)
+        }
+    }
+
+    /** What became of a take placed from Pad Live ([here]): said there, or on the screen one went to meanwhile. */
+    private fun say(words: String, here: Boolean) {
+        if (here && !vm.padLive.shown) vm._notice.value = words else _message.value = words
+    }
+
+    /** The word [said] by [say] goes, wherever it was said; another one stays. */
+    private fun unsay(said: String) {
+        _message.compareAndSet(said, null)
+        vm._notice.compareAndSet(said, null)
+    }
     /** The bars of the take armed or recording, counted at the tempo they are played at. */
     private var count = BarCount(120.0, 4)
 
@@ -327,14 +353,19 @@ class PlayedTake(private val vm: RhythmViewModel) {
 
     /**
      * The project closes ([RhythmViewModel.onCleared]): a take armed or recording is ended and its
-     * engine buffer (up to ~23 MB, native) freed away from the screen's scope, which is gone.
+     * engine buffer (up to ~23 MB, native) freed away from the screen's scope, which is gone. One already recorded is kept ([KeptTake]).
      */
     fun release() {
         job?.cancel()
         job = null
         val h = handle.getAndSet(0L)
         if (h != 0L) ClosingSaves.launch { source.finish(h) }
+        // T18-01: the take waiting for its place, or cut on its way there, waits for this project to open again.
+        val bars = (_ui.value as? PlayedTakeUi.Done)?.bars
+        val waiting = take?.let { pcm -> bars?.let { KeptTake(vm.projectId, pcm, it, takeBpm, takeBeats, cut = _unwritten.value != null) } }
+        (waiting ?: placing?.takeIf { it.name !in namesUsed() }?.take)?.let(KeptTake::keep)
         take = null
+        placing = null
     }
 
     /** The first empty pad of the page shown (else of any page), or null: every pad is taken. */
@@ -350,6 +381,11 @@ class PlayedTake(private val vm: RhythmViewModel) {
 
     /** C18-live-85: a name no pad, brick, take or audio track has. */
     private fun takeName(): String {
+        val names = namesUsed()
+        return (1..999).map { tr("Ma prise %d", it) }.first { it !in names }
+    }
+
+    private fun namesUsed(): Set<String> {
         val p = vm.project.value
         val names = HashSet<String>()
         p.live.all.mapNotNullTo(names) { it?.name }
@@ -357,23 +393,24 @@ class PlayedTake(private val vm: RhythmViewModel) {
             names += t.name
             t.mapTakes { c -> names += c.name; c }
         }
-        return (1..999).map { tr("Ma prise %d", it) }.first { it !in names }
+        return names
     }
 
     /** Gives the take [pcm] of [bars] bars back when it could not be placed, unless another one took its place, and says why. */
-    private fun keeper(pcm: Pcm, bars: Int): (String) -> Unit {
+    private fun keeper(pcm: Pcm, bars: Int, here: Boolean): (String) -> Unit {
         val bpm = takeBpm
         val beats = takeBeats
         return { why ->
+            placing = null
             if (take == null && _ui.value == PlayedTakeUi.Ready) {
                 take = pcm
                 takeBpm = bpm
                 takeBeats = beats
                 _unwritten.value = why
                 _ui.value = PlayedTakeUi.Done(bars)
-                _message.value = why
+                say(why, here)
             } else {
-                _message.value = tr("Le fichier n'a pas pu être créé.")
+                say(tr("Le fichier n'a pas pu être créé."), here)
             }
         }
     }
@@ -393,7 +430,9 @@ class PlayedTake(private val vm: RhythmViewModel) {
         val name = takeName()
         val bpm = takeBpm
         val beats = (bars * takeBeats).coerceIn(1, LivePads.MAX_BEATS)
-        val back = keeper(pcm, bars)
+        val here = vm.padLive.shown
+        val back = keeper(pcm, bars, here)
+        placing = Placing(KeptTake(vm.projectId, pcm, bars, bpm, takeBeats, cut = true), name)
         take = null
         _ui.value = PlayedTakeUi.Ready
         vm.viewModelScope.launch {
@@ -412,13 +451,14 @@ class PlayedTake(private val vm: RhythmViewModel) {
             }
             vm.padSamples.register(prepared)
             vm.session.edit { q -> q.copy(live = q.live.withAt(target, LiveClip(sample.file, name, beats, oneShot = false, bpm = bpm).sanitized())) }
+            placing = null
             vm.pushLive()
-            _message.value = tr("Ta prise est sur le pad %1\$s%2\$d.", PadLive.PAGE_NAMES[PadLive.pageOf(target)], target % PadLive.PAGE_SIZE + 1)
+            val said = tr("Ta prise est sur le pad %1\$s%2\$d.", PadLive.PAGE_NAMES[PadLive.pageOf(target)], target % PadLive.PAGE_SIZE + 1)
+            say(said, here)
             AppLog.add("Pad Live : prise sur le pad $target ($bars mesures)")
             // LP-40: undone (or emptied), the take is on no pad: its word goes with it.
-            val said = _message.value
             vm.project.first { it.live.at(target)?.file != sample.file }
-            _message.compareAndSet(said, null)
+            unsay(said)
         }
         return true
     }
@@ -440,7 +480,9 @@ class PlayedTake(private val vm: RhythmViewModel) {
             }
             return false
         }
-        val back = keeper(pcm, bars)
+        val here = vm.padLive.shown
+        val back = keeper(pcm, bars, here)
+        placing = Placing(KeptTake(vm.projectId, pcm, bars, takeBpm, takeBeats, cut = true), name)
         take = null
         _ui.value = PlayedTakeUi.Ready
         val said = tr("Ta prise est dans une brique du Live (Plus › Briques).")
@@ -456,10 +498,11 @@ class PlayedTake(private val vm: RhythmViewModel) {
             }
             val file = vm.project.value.audioTracks.mapNotNull { it.clip }.firstOrNull { it.name == name && it.file !in before }?.file
                 ?: return@launch back(unwrittenWords())
-            _message.value = said
+            placing = null
+            say(said, here)
             // LP-40-SUITE: undone (or emptied), the take is in no brick: its word goes with it.
-            combine(vm.project, _message) { q, shown -> shown != said || q.audioTracks.none { it.clip != null && it.clip?.file == file } }.first { it }
-            _message.compareAndSet(said, null)
+            combine(vm.project, _message, vm._notice) { q, shown, notice -> (shown != said && notice != said) || q.audioTracks.none { it.clip != null && it.clip?.file == file } }.first { it }
+            unsay(said)
         }
         return true
     }
@@ -478,6 +521,24 @@ class PlayedTake(private val vm: RhythmViewModel) {
         private const val MOVED_SLACK_BARS = 0.1
         /** V1-098: the limit is said this long before the take reaches it (a bar at least). */
         private const val LIMIT_NOTICE_SECONDS = 8.0
+    }
+}
+
+/**
+ * T18-01 (V2-136, and Pad Live left while a take is being placed): a take [PlayedTake] had, in no pad and no brick yet, when
+ * its [project] was closed. Found again when that project opens, as long as the app runs: one take at most, the last one (its
+ * sound takes up to ~23 MB), in no file. Main thread only. [cut]: it was being placed, or could not be.
+ */
+internal class KeptTake(val project: String, val pcm: Pcm, val bars: Int, val bpm: Double, val beats: Int, val cut: Boolean) {
+    companion object {
+        private var kept: KeptTake? = null
+
+        fun keep(take: KeptTake) {
+            kept = take
+        }
+
+        /** The take of [project], once: it is the new page's from now on. */
+        fun again(project: String): KeptTake? = kept?.takeIf { it.project == project }?.also { kept = null }
     }
 }
 

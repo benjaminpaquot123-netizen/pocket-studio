@@ -4,6 +4,8 @@ Base : `eq/c18t-55` 3e5a6f781 ; fusionnées : `eq/c18t-31`, 51, 60, 62, 64, 66 e
 
 tests: *C18t53AddPartsTest *C18t53TutoAppTest *C18t53TutoPanelTest *C18t53TutoRollTest *C18t53TutoWordsTest
 fichiers: app/src/main/java/com/pocketstudio/app/learn/Spotlight.kt app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt app/src/main/java/com/pocketstudio/app/synth/PianoRoll.kt app/src/main/java/com/pocketstudio/app/tuto/TutoController.kt app/src/main/java/com/pocketstudio/app/tuto/TutoPanel.kt app/src/test/java/com/pocketstudio/app/tuto/C18t53AddPartsTest.kt app/src/test/java/com/pocketstudio/app/tuto/C18t53TutoAppTest.kt app/src/test/java/com/pocketstudio/app/tuto/C18t53TutoPanelTest.kt app/src/test/java/com/pocketstudio/app/tuto/C18t53TutoRollTest.kt app/src/test/java/com/pocketstudio/app/tuto/C18t53TutoWordsTest.kt docs/decisions/c18t-53.md project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoChecks.kt project-model/src/main/resources/i18n/ar/c18t_53.json project-model/src/main/resources/i18n/de/c18t_53.json project-model/src/main/resources/i18n/en/c18t_53.json project-model/src/main/resources/i18n/es/c18t_53.json project-model/src/main/resources/i18n/hi/c18t_53.json project-model/src/main/resources/i18n/id/c18t_53.json project-model/src/main/resources/i18n/it/c18t_53.json project-model/src/main/resources/i18n/ja/c18t_53.json project-model/src/main/resources/i18n/ko/c18t_53.json project-model/src/main/resources/i18n/nl/c18t_53.json project-model/src/main/resources/i18n/pl/c18t_53.json project-model/src/main/resources/i18n/pt-BR/c18t_53.json project-model/src/main/resources/i18n/tr/c18t_53.json project-model/src/main/resources/i18n/zh-CN/c18t_53.json project-model/src/test/kotlin/com/pocketstudio/model/tuto/C18t53TutoChecksTest.kt docs/audits/ultra/c18t-53-rapport.md docs/audits/ultra/c18t-53-relecture.md
+controle: c53/a | code testé: af000d4551fa0cbb99f325d8fe51dc77c1116bc0 | bloqués: 0 | graves neufs: 0
+controle: c53/b | code testé: af000d4551fa0cbb99f325d8fe51dc77c1116bc0 | bloqués: 1 | graves neufs: 1
 
 ## Défauts
 
@@ -109,3 +111,20 @@ Deux chemins du modèle, prouvés dans `project-model` : une note sur une case �
 - V1-264 : le nombre d'étapes qui restent peut se lire deux fois sur la même fin.
 - V1-260 : seules les cases que le cours veut douces sont vérifiées ; un « discret » que le cours lui-même joue fort ne bloque pas.
 - V1-114 : la place gardée est fixe (144 dp) et ne sert qu'à partir de 150 %.
+
+## Sièges de contrôle du tuto (2026-12-24, PRÉPA-50) : un chapitre bloqué
+
+Deux débutants neufs (sous-agents neufs, chacun avec sa seule fiche) ont joué le tuto sur af000d4551. Self-test du banc vert avant (343 verts, 0 rouge, 110 sautés).
+
+`c53/a` (Boom bap) : « Bravo » atteint, 0 chapitre bloqué, 0 grave. Moyens : chapitre 12, « Accords » redemandé ; « Écouter ton résultat » joue le refrain en boucle.
+
+`c53/b` (Acid house) : **tuto non fini, chapitre 2 (la 303) bloqué, un bloquant neuf**.
+1. **Neuf, apporté par ce lot (V1-256)** : « cases à vider : 5 10 ». Une note de trop retient maintenant l'étape, mais le débutant ne trouve pas comment vider une case : 13 touches font le tour des notes sans jamais donner « – », et l'aide de la grille ne le dit pas. Les notes en trop viennent ici de « Écris-moi une ligne », le bouton que « Je le fais » entoure. Contre-preuve : `c48/b`, sans ce lot, finit la même étape (écran 152, « Bravo, chapitre fini ! ») avec une note jouée sur la même case 5, que la ligne demandée laisse vide. Dans le code : `TutoChecks.acidMatches` exige `acidExtra` vide, et `acidCellTap` (`AcidScreen.kt:325`) n'offre aucun silence. D'après le code, la puce « Note » sous la grille vide la case ; le siège ne l'a pas trouvée.
+2. Antérieur : « Montre-moi » montre la ligne puis l'efface. Antérieur aussi : « Écris-moi une ligne » écrit une ligne refusée. Le siège les note « mission-impossible » parce que l'étape reste bloquée par le point 1 ; sans le lot, ils se contournent (siège témoin sur `2d6182eeff`, rapport du lot 48).
+3. Antérieur : tempo, 120 demandé et 130 attendu (grave, contourné en 28 gestes ; `tutos/acid_house.json:26`, `StyleRecipes.kt:448`).
+
+Le lot n'entre donc pas en l'état : la ligne `controle:` de `c53/b` le dit, et le pré-vol doit le refuser. Après réparation, le siège est à rejouer.
+
+Écarts de méthode : `c53/a` a envoyé à deux dans la même réponse les gestes 1, 5-6 et 75-76 ; `c53/b` les gestes 19-21 et 83-84.
+
+Balayage du robot (`scripts/bench/tuto-sweep.sh`, même code, 2026-12-24) : 0 grave ; lignes de finition : validation 8, text 5, screen 18.

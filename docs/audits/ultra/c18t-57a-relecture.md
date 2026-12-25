@@ -1,6 +1,6 @@
 # C18T-57A : relecture neuve
 
-relu : 6c363c720
+relu : 31bc72ae3b
 
 ## Méthode
 
@@ -35,12 +35,19 @@ Les chiffres des tests, les captures, un vrai appel sur un téléphone.
 - **Détail** : dans les décisions, « efface la panne d'écoute et le mot « prêt », rien d'autre » est incomplet : `dismissMessage()` marque aussi la bibliothèque comme affichée. Le rapport le dit.
 - **Détail** : la ligne « corrige: V1-150 » du rapport ne vaut que pour les deux textes de `AppRoot.kt` ; `KitAndPadSheets.kt`, `Console.kt` et `DefaultNames.kt` restent à faire, V1-150 reste ouvert pour eux.
 
-## Fusion du lot 33 et des bases (e19c8a555 à la tête ci-dessus)
+## Fusion du lot 33 et des bases (e19c8a555 à 6c363c720)
 
 Deux agents neufs, en lecture seule, aucun test joué.
 
 - Premier, sur e19c8a555..18033740c : aucune ligne perdue trouvée dans les fusions, le code des lots 57A et 33 est intact, les appels du code venu de 43 et de N2 concordent, rien de secret. Un constat **moyen**, déjà présent dans e19c8a555 : la découpe d'une chanson de la bibliothèque ouverte, « Découper » la chanson du projet n'ouvrait rien. Corrigé par 527aeba97 (rouge) et 753530092 (vert).
 - Second, sur 753530092 et les textes (5330121eb) : la correction est juste, sans régression trouvée, et les deux tests neufs sont rouges pour la bonne raison. Quatre remarques **mineures** : « Annuler » pendant la découpe d'une autre chanson, non testé ; le test imite le branchement de `AppRoot` ; deux phrases du rapport trop larges ; un test mal choisi dans une ligne « chemin ». Le rapport est précisé en conséquence ; ces dernières retouches de texte ont été vérifiées par l'équipe, pas par un agent neuf.
 - Pas vérifié : les chiffres des tests, les rouges intermittents, le téléphone, la logique interne du lot 43, les traductions venues des bases.
+
+## Siège déclaré dans `KNOWN_SKIPS` (31bc72ae3b)
+
+Un agent neuf, en lecture seule, a relu ce seul commit et relancé `shards.py selftest` et `policy` : verts. `C18t57aTutoKitQueueTest` est bien un siège, une seule méthode sautée (`drive`), les deux autres jouent ; aucune autre classe du lot ne manque à la liste.
+
+- **Mineur**, `scripts/ci/shards.py:68` : la liste vaut pour toute la classe ; si ses deux vrais tests se sautaient un jour, rien ne le dirait. Même forme que les sièges voisins ; aucun workflow ne pose `human.dir`.
+- **Mineur**, `c18t-57a-rapport.md:93` : la phrase parle de 0b83f7992 mais se trouve sous les vérifications de 753530092. Laissé.
 
 Verdict : 0 bloquant, 0 grave

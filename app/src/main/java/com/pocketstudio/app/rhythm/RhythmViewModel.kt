@@ -1296,6 +1296,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     internal val _done = MutableStateFlow<String?>(null)
     /** « Fait : … » after an intention (the part sheet, a kit): said with « Annuler » beside it; null: nothing. */
     val done: StateFlow<String?> = _done.asStateFlow()
+    /** The « Fait : … » said for a choice that changed nothing (C18-rythme-3): its « Annuler » takes nothing back. */
+    internal var doneNothing: String? = null
 
     fun dismissDone() { dismissDoneBody() }
 
@@ -1915,6 +1917,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     data class RemixCut(val lane: Int, val message: String)
     internal val _remixCut = MutableStateFlow<RemixCut?>(null)
     val remixCut: StateFlow<RemixCut?> = _remixCut.asStateFlow()
+    init { watchCutCard() }
 
     fun stemToPad(stem: Int, bars: Int) { stemToPadBody(stem, bars) }
 

@@ -1,1 +1,5 @@
-{}
+{
+  "« %s » dépasse 64 Mo : retire ce son du pack, puis réessaie.": "「%s」は 64 MB を超えています。この音をパックから外して、もう一度試してね。",
+  "Pas assez de pads pour tout le pack. Sons laissés de côté : %d.": "パック全体を入れるにはパッドが足りません。入らなかった音：%d 個。",
+  "Fait : kit %1$s. Ta basse 808 reste sur le pad %2$d.": "完了：キット %1$s。808 ベースはパッド %2$d に残ります。"
+}

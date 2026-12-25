@@ -83,20 +83,23 @@ after_review() { # <commit read> <base> <branch>
 # Is this file, in the branch, what merging the integration into the reviewed commit gives? Then the team did not write
 # it after its review, however far the integration has gone since. The portal's own rule (fusion-equipes.sh, « changed
 # after the review »), read against the same base.
-came_by_merge() ( # <file> <commit read> <base> <branch>
+# <with head>, <with base>: the common base of the commit read with $head and with <base>, empty when there is none. They are
+# the same for every file: the caller asks them once (package 52: thousands of files, 0.5 s a merge in memory).
+came_by_merge() ( # <file> <commit read> <base> <branch> <with head> <with base>
   # (mode and content; nothing when the file is not there)
   entry() { git ls-tree --full-tree "$1" -- "$2" | cut -f1; }
   read="$(entry "$2" "$1")"; now="$(entry "$4" "$1")"
   # The integration's own version, today's or the one last merged, of a file the team had not changed when it was read:
   # brought by a merge. When the team had changed it, only a clean merge of both sides is (below): the integration's
   # text alone means that the reviewed change was undone since.
-  for side in "$head" "$3"; do
+  for side in head base; do
+    if [ "$side" = head ]; then side="$head"; mb="$5"; else side="$3"; mb="$6"; fi
     [ "$(entry "$side" "$1")" = "$now" ] || continue
-    mb="$(common_base "$2" "$side")" || continue
+    [ -n "$mb" ] || continue
     [ "$read" != "$(entry "$mb" "$1")" ] || exit 0
   done
   for rev in "$2" "$3" "$4"; do git cat-file -e "$rev:$1" 2>/dev/null || exit 1; done
-  mb="$(common_base "$2" "$3")" || exit 1
+  mb="$6"; [ -n "$mb" ] || exit 1
   # The mode a merge gives: the side that changed it. Any other one was set by hand after the review.
   was="$(entry "$mb" "$1")"; side="$(entry "$3" "$1")"; mode="${read%% *}"
   [ "$mode" != "${was%% *}" ] || mode="${side%% *}"
@@ -338,8 +341,10 @@ for zone in "$@"; do
       bad "la relecture ne nomme pas le commit qu'elle a lu (ligne « relu : <sha> »${read_sha:+ ; « $read_sha » est inconnu ici})" "ajouter « relu : <sha du commit relu> » dans $review"
     else
       after=""
+      with_head="$(common_base "$read_sha" "$head")" || with_head=""
+      with_base="$(common_base "$read_sha" "$base")" || with_base=""
       while IFS= read -r f; do
-        [ -n "$f" ] && ! came_by_merge "$f" "$read_sha" "$base" "$branch" && after="$after $f"
+        [ -n "$f" ] && ! came_by_merge "$f" "$read_sha" "$base" "$branch" "$with_head" "$with_base" && after="$after $f"
       done < <(after_review "$read_sha" "$base" "$branch" | grep -vxF "$review" || true)
       if [ -z "$after" ]; then
         ok "relecture commitée, « relu : $(git rev-parse --short "$read_sha") », rien n'a changé depuis"

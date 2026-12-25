@@ -18,3 +18,4 @@ corrige: BANC-EMPILES-01 | gravité: moyen
 - Sur les vraies branches 87 et 47b face à 62be7f230e : 3 à 9 s chacune selon la charge ; il ne reste que `docs/decisions/c18t-46.md`, vraiment changé par le lot N6.
 - Self-test complet sur `69f5e86e39` : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés ; contrôles rapides, parties 1 et 2 : verts.
 - chemin: contrôle d'un lot empilé avant la porte (pré-vol et portail) | test: scripts/bench/test_pre_vol.sh
+- Ancêtres communs demandés une fois par branche : rouge avant (4 demandes pour 2 fichiers, 22 pour 20), vert après (4 et 4). Le self-test complet ci-dessus est d'avant ce changement ; `test_pre_vol.sh` est rejoué vert après, `test_lots_ouverts.sh` l'a été juste avant (son script ne change pas).

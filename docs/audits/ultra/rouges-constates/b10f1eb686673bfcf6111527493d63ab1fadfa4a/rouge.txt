@@ -1,3 +1,3 @@
 parent: 363ed31fe6b0d2249b4a31febace4cb6e4a8fd59
 test: C18t46RefusedSendTest#aSilentPieceRefusedIsNotSaidToBeOnAPad
-rejoué : 2026-12-24, worktree jetable détaché à 363ed31fe, gradle-file.sh : « java.lang.AssertionError: Failed to assert count of nodes. Reason: Did not expect any node but found '1' node that satisfies: (TestTag = 'cut_pads_again') Node found: Node #1376 at (l=0.0, t=0.0, r=12 » ; vert.xml : le même test sur b10f1eb68
+rejoué : 2026-12-25, worktree jetable détaché à 363ed31fe, gradle-file.sh : « java.lang.AssertionError: Failed to assert count of nodes. Reason: Did not expect any node but found '1' node that satisfies: (TestTag = 'cut_pads_again') Node found: Node #1376 at (l=0.0, t=0.0, r=12 » ; vert.xml : le même test sur b10f1eb68

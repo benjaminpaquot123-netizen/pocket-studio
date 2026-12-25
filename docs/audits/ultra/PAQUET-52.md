@@ -101,7 +101,7 @@ les lit pas dans `rouges-constates/`), ni pour les paires sans code.
 
 ### Tri des 174 écarts, 2026-12-25 (04:50Z), sur `818de87a64` (64 des 121 d'origine, 110 des lots du paquet)
 Tri fait par script sur l'historique, puis à la main pour (c). Limite : le script voit qu'un rouge du même lot précède, pas qu'il porte sur le même défaut ; seul un rejeu le prouve.
-« Le test existe sur la tête » est vérifié ; « il y est vert » ne l'est pas encore : `filtres` joue une partie de ces classes, les autres (environ 86 classes de l'appli) seront jouées à part.
+« Le test existe sur la tête » est vérifié. « Il y est vert » : `filtres` joue une partie de ces classes ; les 86 autres, jouées à part sur `e8c885a283` : 461 joués, 0 rouge, 1 sauté. Deux de ces 86 n'ont pas de rapport : `TutoJourneyTest` est une classe abstraite, `C18t03EnvoisSuiteTest` n'existe plus sur la tête (voir (c)).
 
 - **(a) fusion sans trace : 0.** Le morceau « traces » ne solde donc aucun des 174.
 - **(b) rouge et vert dont le sujet diffère : 150.**
@@ -145,3 +145,13 @@ Tri fait par script sur l'historique, puis à la main pour (c). Limite : le scri
 - `53ae129c89` : `filtres` **rouge**, 2519 joués, 1 rouge : `C18t82BanksTest#aBankChosenWhileAnotherOpensShowsItsOwnState`. Cause : `VerifiedDownload.verify` lit la taille du fichier puis l'ouvre ; un fichier parti entre les deux lançait une erreur que personne ne rattrape. Réparé dans l'appli, pas dans ce test : rouge `39637dfde5`, vert `09fef336c2`.
 - Relecture neuve de cette réparation : 0 bloquant, 1 grave, 2 mineurs. Le grave (un fichier présent mais impossible à ouvrir aurait été dit absent, donc effacé) est réparé : un rouge et le vert `65a511d560`. Mineurs laissés, antérieurs : une banque disparue est dite « abîmée » (`RvmSoundBanks.kt:81`) ; un fichier du modèle de génération disparu fait effacer tout le modèle (`GenerateViewModel.kt:193`).
 - Le code a changé : tous les morceaux sont à rejouer, les deux verts compris.
+
+## Étape 4, pré-vol : second tour, 2026-12-25 (07:05Z)
+
+- `e8c885a283` : `prevol-classes` vert. Balayage du tuto vert : 0 chapitre bloqué, 0 grave, 31 finitions (8 « déjà fait » faux, 5 noms cités absents, 18 textes coupés), le même compte que sur `rvm`.
+- `filtres` **rouge**, 2519 joués, 1 rouge, un autre que la première fois : `C18t56PliTest#apresJeLeFaisLEtapeSuivanteSOuvre`, « the step is ticked ». `VerifiedDownload` n'y est plus.
+- Cause : l'attente du test, pas l'appli. Le regard du tuto (`TutoController.check`) répond depuis `Dispatchers.Default`, en temps réel ; ce test n'attendait qu'en temps simulé. Preuve : un cas neuf qui occupe ces fils exprès, `sousChargeLEtapeSuivanteSOuvreAussi`, donne le même échec avant ; avec une attente réelle bornée à 30 s, les trois cas sont verts, joués trois fois. Les assertions n'ont pas changé : une étape jamais cochée reste rouge. Ce test est neuf dans ce paquet (lot 56), aucun test ancien n'a été touché.
+- Relecture neuve de ce changement : 0 bloquant, 0 grave, 4 mineurs. Fermé : la charge est attendue à la fin du cas. Déjà prouvé : le cas neuf était bien rouge sans l'attente. Laissés : l'attente avance aussi l'horloge simulée, donc une coche plus lente que 4 s simulées ne serait plus vue ; la dernière assertion est négative et passerait si « Étape suivante » ne faisait rien (antérieur).
+- Second passage de relecture sur `65a511d560` (banque présente mais impossible à ouvrir) : grave levé, 0 bloquant, 0 grave. **Gêne laissée**, antérieure et déduite à la lecture : `readBank` (`RvmSoundBanks.kt:77-82`) ne rattrape pas l'erreur d'une banque présente mais impossible à ouvrir.
+- Les morceaux du second tour sont arrêtés ; tous repartent sur la nouvelle tête, `filtres` d'abord.
+- Dates des preuves rangées : le script écrivait « 2026-12-24 » partout ; corrigées d'après l'heure du rapport de chaque rejeu.

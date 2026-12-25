@@ -1,3 +1,3 @@
 parent: 032a173fd591ac51fa623fa3a867a5e9658aa940
 test: C18t21PerfTest#aLoopOfAnotherTempoStaysOnTheBeatInTheTake
-rejoué : 2026-12-24, worktree jetable détaché à 032a173fd, gradle-file.sh : « java.lang.AssertionError: the third beat of the loop, in beats of the take expected:<6.0> but was:<6.666666666666667> » ; vert.xml : le même test sur 26dde7b68
+rejoué : 2026-12-25, worktree jetable détaché à 032a173fd, gradle-file.sh : « java.lang.AssertionError: the third beat of the loop, in beats of the take expected:<6.0> but was:<6.666666666666667> » ; vert.xml : le même test sur 26dde7b68

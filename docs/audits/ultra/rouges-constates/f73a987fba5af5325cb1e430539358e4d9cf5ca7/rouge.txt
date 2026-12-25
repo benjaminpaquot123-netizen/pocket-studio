@@ -1,4 +1,4 @@
 parent: d2500f1d3aa1a79d3e482c7df090dd4b252bc124
 test: C18t08GuideNavTest#uneLigneJoueeALaMainEstLaMelodie
-rejoué : 2026-12-24, worktree jetable détaché à d2500f1d3, gradle-file.sh : « java.lang.AssertionError » ; vert.xml : le même test sur f73a987fb
+rejoué : 2026-12-25, worktree jetable détaché à d2500f1d3, gradle-file.sh : « java.lang.AssertionError » ; vert.xml : le même test sur f73a987fb
 note : sur le vert, deux autres tests de la classe restent rouges (leRemixADejaSaBatterie, sansMelodieLeBoutonNEstPasPropose) ; le message du commit dit que le bouton vient au commit suivant

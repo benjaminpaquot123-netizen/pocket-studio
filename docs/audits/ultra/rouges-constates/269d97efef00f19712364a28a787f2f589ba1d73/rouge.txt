@@ -1,3 +1,3 @@
 parent: a1dabd2bad3e6cb6059d2e1b3a6a482cdd06df3a
 test: Tour11NoTechWordTest#theseScreensSayMorceauAndPartager
-rejoué : 2026-12-24, worktree jetable détaché à a1dabd2ba, gradle-file.sh : « java.lang.AssertionError: technical words shown: rhythm/RhythmViewModel.kt:12565: Un export est déjà en cours : attends qu'il finisse. rhythm/RhythmViewModel.kt:13021: Un export est déjà en cours : at » ; vert.xml : le même test sur 269d97efe
+rejoué : 2026-12-25, worktree jetable détaché à a1dabd2ba, gradle-file.sh : « java.lang.AssertionError: technical words shown: rhythm/RhythmViewModel.kt:12565: Un export est déjà en cours : attends qu'il finisse. rhythm/RhythmViewModel.kt:13021: Un export est déjà en cours : at » ; vert.xml : le même test sur 269d97efe

@@ -3246,7 +3246,7 @@ fun AppRoot() {
             val micMode = (tab == AppTab.Audio && audioPage == 0) || topTake != null
             // Tour 5, chantier 4 (2B): which of the two ▶ shows ■, « ▶ cette partie » (the part looped) or « ▶ le morceau ».
             val topLoopPart by rhythmVm.loopPart.collectAsStateWithLifecycle()
-            val plays = namedPlays(topTransport.playing, topLoopPart, topProject.song.isNotEmpty())
+            val plays = namedPlays(topTransport.playing, topLoopPart, topProject.song.isNotEmpty(), topRecording || topTake != null)
             Box(Modifier.onSizeChanged { topRowHeight = it.height }) {
             TopBar(
                 TopBarUi(
@@ -3544,7 +3544,7 @@ fun AppRoot() {
                         ThumbBarUi(
                             playing = thumbTransport.playing, canUndo = thumbUndo && thumbUndoable, canRedo = thumbRedo && thumbUndoable,
                             tempoBpm = thumbProject.tempoBpm.roundToInt(), redoAlways = !simple,
-                            songPlaying = namedPlays(thumbTransport.playing, thumbLoopPart, thumbProject.song.isNotEmpty()).song,
+                            songPlaying = namedPlays(thumbTransport.playing, thumbLoopPart, thumbProject.song.isNotEmpty(), thumbRecording || thumbTake != null).song,
                         ),
                         ThumbBarActions(
                             undo = { undoAndSay(rhythmVm, context, "↶ Annuler") },
@@ -6260,9 +6260,9 @@ private const val PILL_ROOM_DP = 240f
 /** Which named ▶ shows ■ (tour 5, chantier 4): [part] « ▶ cette partie », [song] « ▶ le morceau ». */
 internal data class NamedPlays(val part: Boolean, val song: Boolean)
 
-/** Playing, the part looped ([loopPart]) or the song; without a song, the part is all there is to play: both show ■. */
+/** Playing, the part looped ([loopPart]) or the song; without a song, the part is all there is to play: both show ■; so do both during a take ([takeOn]), which either stops. */
 internal fun namedPlays(playing: Boolean, loopPart: Boolean, hasSong: Boolean, takeOn: Boolean = false) =
-    NamedPlays(part = playing && (loopPart || !hasSong), song = playing && (!loopPart || !hasSong))
+    NamedPlays(part = playing && (loopPart || !hasSong || takeOn), song = playing && (!loopPart || !hasSong || takeOn))
 
 /** The thumb's bar is shown: the screen (dp as the interface draws them, whatever the text's size) tall enough for a page above it. */
 internal fun thumbBarFits(screenHeightDp: Int): Boolean = screenHeightDp >= THUMB_BAR_MIN_HEIGHT_DP

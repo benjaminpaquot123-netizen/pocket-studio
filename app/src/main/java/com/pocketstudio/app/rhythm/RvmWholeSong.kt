@@ -13,7 +13,9 @@ import kotlinx.coroutines.launch
  */
 internal fun RhythmViewModel.toggleWholeSongBody() {
     if (_transport.value.playing) {
-        if (!_loopPart.value || project.value.song.isEmpty()) {
+        // During a take (notes or microphone) it stops, as « ▶ cette partie » does: both show ■ (C18-rythme-398).
+        val takeOn = _recording.value || _audioRecording.value != null
+        if (takeOn || !_loopPart.value || project.value.song.isEmpty()) {
             togglePlay()
             return
         }

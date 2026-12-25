@@ -22,8 +22,14 @@ internal fun RhythmViewModel.closeSlicerBody() {
 
 internal fun RhythmViewModel.setSliceModeBody(mode: SliceMode) {
     val s = _slicer.value ?: return
-    _slicer.value = s.copy(mode = mode)
-    if (mode == SliceMode.Attacks) detectSlices() else _slicer.value = s.copy(mode = mode, markers = Slicer.grid(s.grid))
+    if (mode == SliceMode.Attacks) {
+        _slicer.value = s.copy(mode = mode)
+        detectSlices()
+    } else {
+        // C18-rythme-1: a search still running has nothing left to write: stopped, « Sur les pads » comes back.
+        sliceJob?.cancel()
+        _slicer.value = s.copy(mode = mode, markers = Slicer.grid(s.grid), busy = false)
+    }
 }
 
 internal fun RhythmViewModel.setSliceSensitivityBody(v: Float) {

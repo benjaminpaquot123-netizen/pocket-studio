@@ -224,15 +224,18 @@ fun AudioTracksScreen(ui: AudioTracksUi, actions: AudioTracksActions, modifier: 
         val ids = ui.tracks.map { it.id }
         val seen = remember { mutableStateOf(ids) }
         val added = remember { mutableStateOf<Int?>(null) }
-        androidx.compose.runtime.LaunchedEffect(ids) {
-            if (ids.containsAll(seen.value)) added.value = ui.tracks.lastOrNull { it.id !in seen.value && it.clip == null }?.id
+        // During a take, what stays in sight is its « Arrêter et garder » (V2-063), never the row under it.
+        val singing = ui.recording != null
+        androidx.compose.runtime.LaunchedEffect(ids, singing) {
+            if (singing) added.value = null
+            else if (ids.containsAll(seen.value)) added.value = ui.tracks.lastOrNull { it.id !in seen.value && it.clip == null }?.id
             seen.value = ids
         }
         fun cards(targetUnder: Boolean) = ui.tracks.mapIndexed { i, t ->
             @Composable {
                 // The same place in the tree either way: the card keeps what it awaits when its take lands (V1-032).
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    TrackCard(t, ui, actions, justAdded = added.value == t.id, shown = { added.value = null })
+                    TrackCard(t, ui, actions, justAdded = !singing && added.value == t.id, shown = { added.value = null })
                     if (i == 0 && targetUnder) TargetCard(ui, actions)
                 }
             }

@@ -4,5 +4,8 @@
   "La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.": "다른 위치의 이전 테이크는 이제 재생되지 않아요. 이 트랙의 “테이크”에 보관돼 있어요.",
   "Fichier MIDI ajouté : %1$s (%2$s).": "MIDI 파일을 추가했어요: %1$s (%2$s).",
   "Version supprimée.": "버전을 지웠어요.",
-  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "“%s” 킷을 패드에 넣었어요: 드럼으로 가세요 (실행 취소 가능)."
+  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "“%s” 킷을 패드에 넣었어요: 드럼으로 가세요 (실행 취소 가능).",
+  "le swing": "스윙",
+  "la mesure": "박자",
+  "l'automation": "오토메이션"
 }

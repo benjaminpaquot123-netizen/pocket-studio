@@ -4,5 +4,8 @@
   "La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.": "Başka bir yerdeki önceki kayıt artık çalmıyor: bu kanalın “Kayıtlar” bölümünde duruyor.",
   "Fichier MIDI ajouté : %1$s (%2$s).": "MIDI dosyası eklendi: %1$s (%2$s).",
   "Version supprimée.": "Sürüm silindi.",
-  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "Pad'lerde “%s” kiti: Davul'a git (geri alınabilir)."
+  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "Pad'lerde “%s” kiti: Davul'a git (geri alınabilir).",
+  "le swing": "swing",
+  "la mesure": "ölçü",
+  "l'automation": "otomasyon"
 }

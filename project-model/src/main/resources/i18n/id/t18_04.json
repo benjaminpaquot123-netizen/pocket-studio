@@ -4,5 +4,8 @@
   "La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.": "Rekaman sebelumnya, di tempat lain, tidak diputar lagi: tersimpan di “Rekaman” trek ini.",
   "Fichier MIDI ajouté : %1$s (%2$s).": "File MIDI ditambahkan: %1$s (%2$s).",
   "Version supprimée.": "Versi dihapus.",
-  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "Kit “%s” di pad: buka Drum (bisa diurungkan)."
+  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "Kit “%s” di pad: buka Drum (bisa diurungkan).",
+  "le swing": "swing",
+  "la mesure": "birama",
+  "l'automation": "otomasi"
 }

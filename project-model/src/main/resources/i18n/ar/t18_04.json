@@ -4,5 +4,8 @@
   "La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.": "التسجيل السابق في موضع آخر لم يعد يعمل: هو محفوظ في «التسجيلات» لهذا المسار.",
   "Fichier MIDI ajouté : %1$s (%2$s).": "أُضيف ملف MIDI: ‏%1$s ‏(%2$s).",
   "Version supprimée.": "حُذفت النسخة.",
-  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "الطقم «%s» على البادات: اذهب إلى الطبول (يمكن التراجع)."
+  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "الطقم «%s» على البادات: اذهب إلى الطبول (يمكن التراجع).",
+  "le swing": "التأرجح",
+  "la mesure": "الميزان",
+  "l'automation": "الأتمتة"
 }

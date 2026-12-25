@@ -4,5 +4,8 @@
   "La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.": "The earlier take, in another place, no longer plays: it is kept in this track's “Takes”.",
   "Fichier MIDI ajouté : %1$s (%2$s).": "MIDI file added: %1$s (%2$s).",
   "Version supprimée.": "Version deleted.",
-  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "Kit “%s” on the pads: go to Drums (can be undone)."
+  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "Kit “%s” on the pads: go to Drums (can be undone).",
+  "le swing": "the swing",
+  "la mesure": "the time signature",
+  "l'automation": "the automation"
 }

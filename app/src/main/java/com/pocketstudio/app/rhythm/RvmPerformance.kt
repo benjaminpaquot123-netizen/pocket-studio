@@ -378,12 +378,19 @@ internal fun RhythmViewModel.dropSongVersionBody(index: Int) {
     if (index == com.pocketstudio.app.record.UNDO_DROP) {
         // V2-066: « Annuler » in the sheet: only while the version dropped is still the last change.
         val step = versionDropStep
+        val gone = versionDropped
         versionDropStep = null
-        if (step != null && step === session.undoTop) undo() else _notice.value = tr("D'autres changements ont suivi : utilise ↶ en haut pour revenir en arrière pas à pas.")
+        versionDropped = null
+        val top = step != null && step === session.undoTop
+        // A take being sung or written holds ↶ back: the version comes back by a step of its own.
+        if (top && gone != null && (_recording.value || _audioRecording.value != null || _takeSaving.value || performanceTaking)) {
+            session.edit { p -> p.copy(songVersions = p.songVersions.toMutableList().apply { add(gone.first.coerceAtMost(size), gone.second) }) }
+        } else if (top) undo() else _notice.value = tr("D'autres changements ont suivi : utilise ↶ en haut pour revenir en arrière pas à pas.")
         return
     }
     if (index !in project.value.songVersions.indices) return
     val since = versionsDroppedSinceTake()
+    versionDropped = index to project.value.songVersions[index]
     session.edit { it.dropVersion(index) }
     versionDropStep = session.undoTop
     if (since != null) {

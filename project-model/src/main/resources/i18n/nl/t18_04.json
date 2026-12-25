@@ -4,5 +4,8 @@
   "La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.": "De vorige opname, op een andere plek, speelt niet meer: ze blijft bewaard in ‘Opnames’ van deze track.",
   "Fichier MIDI ajouté : %1$s (%2$s).": "MIDI-bestand toegevoegd: %1$s (%2$s).",
   "Version supprimée.": "Versie verwijderd.",
-  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "Kit ‘%s’ op de pads: ga naar Drums (ongedaan maken kan)."
+  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "Kit ‘%s’ op de pads: ga naar Drums (ongedaan maken kan).",
+  "le swing": "de swing",
+  "la mesure": "de maatsoort",
+  "l'automation": "de automation"
 }

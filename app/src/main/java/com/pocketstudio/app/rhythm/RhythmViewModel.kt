@@ -1679,6 +1679,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     internal val versionDropsAfterTake = ArrayList<Any?>()
     /** V2-066: the undo step of the last song version dropped, taken back from its own sheet. */
     internal var versionDropStep: Any? = null
+    /** That version, with its place in the list: brought back during a take, when [undo] waits. */
+    internal var versionDropped: Pair<Int, com.pocketstudio.model.SongVersion>? = null
     /** The id of the last take written ([Project.liveTake] while the song holds it). */
     internal var performanceDoneId = ""
 
@@ -3472,6 +3474,8 @@ internal fun undoneWhat(before: Project, after: Project): String {
     val all = listOfNotNull(
         tr("le nom du morceau").takeIf { before.name != after.name },
         tr("le tempo").takeIf { before.tempoBpm != after.tempoBpm },
+        tr("le swing").takeIf { before.swing != after.swing },
+        tr("la mesure").takeIf { before.beatsPerBar != after.beatsPerBar },
         tr("les accords").takeIf { before.harmony != after.harmony || edited { it.chords } },
         tr("la structure du morceau").takeIf { before.song != after.song || was.size != now.size || moved },
         tr("la batterie").takeIf { edited { it.drums } },
@@ -3480,6 +3484,8 @@ internal fun undoneWhat(before: Project, after: Project): String {
         // The sound before the mix: a sound chosen may set its strip too.
         tr("le son").takeIf { acidSound || firstSound || sounds.isNotEmpty() },
         tr("le mixage").takeIf { mix(before) != mix(after) },
+        // A part copied, moved or taken away takes its curves along: that is the structure alone.
+        tr("l'automation").takeIf { !moved && was.size == now.size && before.automation != after.automation },
     )
     return if (all.isEmpty()) tr("la dernière action") else all.joinToString(com.pocketstudio.model.i18n.listComma())
 }

@@ -4,5 +4,8 @@
   "La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.": "La take di prima, in un altro punto, non suona più: resta in “Take” di questa traccia.",
   "Fichier MIDI ajouté : %1$s (%2$s).": "File MIDI aggiunto: %1$s (%2$s).",
   "Version supprimée.": "Versione eliminata.",
-  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "Kit “%s” sui pad: vai in Batteria (si può annullare)."
+  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "Kit “%s” sui pad: vai in Batteria (si può annullare).",
+  "le swing": "lo swing",
+  "la mesure": "il metro",
+  "l'automation": "l'automazione"
 }

@@ -4,5 +4,8 @@
   "La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.": "別の場所の前のテイクはもう鳴りません。このトラックの「テイク」に残っています。",
   "Fichier MIDI ajouté : %1$s (%2$s).": "MIDIファイルを追加しました：%1$s（%2$s）。",
   "Version supprimée.": "バージョンを削除しました。",
-  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "キット「%s」をパッドに：ドラムへ移動（取り消し可）。"
+  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "キット「%s」をパッドに：ドラムへ移動（取り消し可）。",
+  "le swing": "スウィング",
+  "la mesure": "拍子",
+  "l'automation": "オートメーション"
 }

@@ -4,5 +4,8 @@
   "La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.": "La toma anterior, en otro lugar, ya no suena: se guarda en “Tomas” de esta pista.",
   "Fichier MIDI ajouté : %1$s (%2$s).": "Archivo MIDI añadido: %1$s (%2$s).",
   "Version supprimée.": "Versión eliminada.",
-  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "Kit “%s” en los pads: ve a Batería (se puede deshacer)."
+  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "Kit “%s” en los pads: ve a Batería (se puede deshacer).",
+  "le swing": "el swing",
+  "la mesure": "el compás",
+  "l'automation": "la automatización"
 }

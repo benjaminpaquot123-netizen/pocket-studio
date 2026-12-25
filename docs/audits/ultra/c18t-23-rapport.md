@@ -54,7 +54,7 @@ Branche `eq/c18t-23`, partie de `60fdc7149`. L'intégration 9b03ff265 y est déj
 - `scripts/bench/selftest.sh` : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés.
 
 ## Tests
-tests: *C18t23*, *C18t80*, *C18t78FantomeTest, *C18t79*, *C18t22*, *RecordWithoutFearTest, *HeldKeysTest, *NotesLotTest, *RepRvm*, *TakeOnTheEngineClockTest, *MutedPartEditTest, *C01UndoLastNoteTest, *F18MelodyTakeTest, *RepT17PrisesKeepTest, *RecordZone4Test, *Take*, *Sustain*, *MoveScene*, *Played*
+tests: *C18t23*, *C18t80*, *C18t78FantomeTest, *C18t79*, *C18t22*, *RecordWithoutFearTest, *HeldKeysTest, *NotesLotTest, *RepRvm*, *TakeOnTheEngineClockTest, *MutedPartEditTest, *C01UndoLastNoteTest, *F18MelodyTakeTest, *RepT17PrisesKeepTest, *RecordZone4Test, *Take*, *Sustain*, *SceneMove*, *Played*
 
 fichiers: app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmExpression.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmMovePlay.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmMoveScene.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmNoteTakes.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmRecordPad.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmWriteLiveNote.kt, app/src/test/java/com/pocketstudio/app/rhythm/C18t23*.kt
 

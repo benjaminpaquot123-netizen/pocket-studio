@@ -101,7 +101,7 @@ fun Waveform(
                     if (slid[0]) return@detectTapGestures
                     val at = start + width * p.x / size.width
                     onTap?.invoke(at)
-                    onTapIn?.invoke(at, 1f)
+                    onTapIn?.invoke(at, width)
                 }
             }
             .pointerInput(peaks) {

@@ -58,7 +58,7 @@ class C18t49AllerVoirTest {
         @Synchronized override fun stemsLoad(paths: Array<String>): Long = next++
         override fun stemsFrames(handle: Long): Long = FRAMES
         override fun stemsExtract(handle: Long, stem: Int, start: Long, count: Long): FloatArray =
-            FloatArray((minOf(count, FRAMES - start).coerceAtLeast(0) * 2).toInt()) { 0.1f }
+            FloatArray((minOf(count, FRAMES - start).coerceAtLeast(0) * 2).toInt()) { if (start in SILENT) 0f else 0.1f }
         override fun stemsPeaks(handle: Long, stem: Int, buckets: Int): FloatArray = FloatArray(buckets) { 0.5f }
         @Synchronized override fun stemsStretched(handle: Long, ratio: Double): Long = next++
         override fun stemsRelease(handle: Long): Boolean = true
@@ -113,18 +113,26 @@ class C18t49AllerVoirTest {
         assertTrue("the cut", shell.reached(10_000) { shell.has("cut_screen") })
     }
 
-    private fun livePadWithThePiece() = (0 until com.pocketstudio.model.LivePads.MAX).single { h.vm.project.value.live.at(it) != null }
+    private fun livePadWithThePiece() =
+        (0 until com.pocketstudio.model.LivePads.MAX).single { i -> h.vm.project.value.live.at(i)?.let { it.file !in listOf("un.wav", "deux.wav") } == true }
 
     private fun assertOnItsLivePad() {
         val pad = livePadWithThePiece()
         assertTrue("the Live's pads are not on the screen", shell.has("live_pad_$pad"))
-        assertTrue("the pad of the piece is not the one open", shell.has("live_editor"))
+        val title = com.pocketstudio.model.i18n.tr("Pad %1\$d : %2\$s", pad + 1, "").trim()
+        assertTrue("the pad open is not the one of the piece, « $title »", shell.has("live_editor") && compose.onAllNodes(androidx.compose.ui.test.hasText(title, substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+    }
+
+    /** Pads 1 and 2 hold another piece: the pad shown is never the first by default. */
+    private fun twoPadsTaken() = h.vm.session.edit { p ->
+        p.copy(live = p.live.withAt(0, com.pocketstudio.model.LiveClip("un.wav", "Un")).withAt(1, com.pocketstudio.model.LiveClip("deux.wav", "Deux")))
     }
 
     /** V1-029: « Je touche « Aller aux pads » : les pads s'affichent, avec mon bout dessus. » */
     @Test
     fun goToThePadsShowsThePadOfThePiece() {
         start()
+        twoPadsTaken()
         WorkshopTestKit.seed(checkNotNull(h.vm.stemBoard.cutShelf()), SONG, "Boys", 2)
         tap("tab_Structure")
         tap("my_pieces")
@@ -137,6 +145,7 @@ class C18t49AllerVoirTest {
     @Test
     fun seeAfterTheVoiceOnALivePadShowsThatPad() {
         start()
+        twoPadsTaken()
         cut()
         send(StemDestination.Pad())
         tap("cut_message_see")
@@ -176,6 +185,23 @@ class C18t49AllerVoirTest {
         send(StemDestination.Pad(), start = 200_000L)
         assertEquals("the second piece replaced the first", first, h.vm.project.value.drums.lanes[5].sample)
         livePadWithThePiece()
+    }
+
+    /** V1-052: the first piece had no sound in it: nothing was put, the next one still goes on the drum pad chosen. */
+    @Test
+    fun aSilentPieceDoesNotLoseTheDrumPadChosen() {
+        start()
+        tap("tab_Sons")
+        h.vm.selectPad(5)
+        settle()
+        tap("open_library")
+        tap("library_cut_$SONG")
+        assertTrue("the cut", shell.reached(10_000) { shell.has("cut_screen") })
+        send(StemDestination.Pad(), start = 400_000L)
+        assertEquals("mise en place : the silent piece was put", null, h.vm.project.value.drums.lanes[5].sample)
+        h.vm.stemBoard.dismissMessage()
+        send(StemDestination.Pad())
+        assertNotNull("the piece is not on the drum pad: ${h.vm.stemBoard.state.value.message}", h.vm.project.value.drums.lanes[5].sample)
     }
 
     /** V1-052: a cut opened from a pad, then left, no longer aims at that pad (DECISIONS.md, « jamais remplacé sans le choisir »). */
@@ -218,13 +244,48 @@ class C18t49AllerVoirTest {
         livePadWithThePiece()
     }
 
-    /** V1-090: a pad with the kit's own sound has no file yet: the button is there too, and says what it does. */
+    private fun library() = androidx.lifecycle.ViewModelProvider(compose.activity)[com.pocketstudio.app.library.SoundLibraryViewModel::class.java]
+
+    private fun said(): String = compose.onNodeWithTag("pad_to_live_said", useUnmergedTree = true).fetchSemanticsNode()
+        .config[androidx.compose.ui.semantics.SemanticsProperties.Text].joinToString("") { it.text }
+
+    private fun kitSound() = com.pocketstudio.app.audio.Pcm(FloatArray(9600) { 0.3f }, 2, 48_000)
+
+    /** V1-090: a pad with the kit's own sound has no file yet: it goes to a live pad too, once. */
     @Test
-    fun aPadWithTheKitsSoundOffersItToo() {
+    fun aPadWithTheKitsSoundGoesToALivePadOnce() {
         start()
+        library().kitCache[5] = kitSound()
         padSheet(5)
         tap("pad_to_live")
-        assertTrue("nothing said", shell.has("pad_to_live_said"))
+        assertTrue("not on a live pad, it says « ${said()} »", shell.reached(10_000) { h.vm.project.value.live.at(0) != null })
+        settle()
+        assertTrue("it says « ${said()} »", "est sur le pad live 1" in said())
+        tap("pad_to_live")
+        assertTrue("it says « ${said()} »", shell.reached(10_000) { "est déjà sur le pad live 1" in said() })
+        assertEquals("a second copy", 0, livePadWithThePiece())
+    }
+
+    /** V1-090: another sound that only has the same name is not that sound: the pad still goes to the Live. */
+    @Test
+    fun anotherSoundOfTheSameNameIsNotTheKits() {
+        start()
+        library().kitCache[5] = kitSound()
+        val kitName = com.pocketstudio.app.rhythm.DrumKitInfo.names[5]
+        h.vm.session.edit { p -> p.copy(live = p.live.withAt(0, com.pocketstudio.model.LiveClip("un.wav", kitName))) }
+        padSheet(5)
+        tap("pad_to_live")
+        assertTrue("not on a live pad, it says « ${said()} »", shell.reached(10_000) { h.vm.project.value.live.at(1) != null })
+    }
+
+    /** V1-090: the kit's sound cannot be read: the sheet says so, it does not stay on « vers le pad live… ». */
+    @Test
+    fun aKitSoundThatCannotBeReadIsSaid() {
+        start()
+        library().kitCache.remove(5)
+        padSheet(5)
+        tap("pad_to_live")
+        assertTrue("it says « ${said()} »", shell.reached(10_000) { "n'a pas pu être lu" in said() })
     }
 
     private fun ruler(): List<Int> {
@@ -254,5 +315,7 @@ class C18t49AllerVoirTest {
     private companion object {
         const val SONG = "song-mine"
         const val FRAMES = 48_000L * 20
+        /** Nothing is sung there. */
+        val SILENT = 380_000L..500_000L
     }
 }

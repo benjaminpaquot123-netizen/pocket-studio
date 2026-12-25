@@ -46,6 +46,14 @@ class C18t49FriseDuPassageTest {
     fun aPassageOfTheWholeSongShowsItsFourTracks() =
         assertEquals(List(Remix.STEMS) { true }, shownIn(withPassage(twoParts(), stem = -1), 1))
 
+    /** The song's curve at that place is not the passage's: that part's block has none (the song's own parts keep theirs). */
+    @Test
+    fun aPassagesBlockDoesNotDrawTheSongsCurve() {
+        fun curves(p: Project) = remixRows(p).first { it.key == Remix.stemKey(3) }.let { r -> p.song.indices.map { it !in r.noWave } }
+        assertEquals(listOf(true, false), curves(withPassage(twoParts())))
+        assertEquals(listOf(true, true), curves(twoParts()))
+    }
+
     @Test
     fun control_theStructureShowsTheFourTracksWhereTheSongIsHeard() {
         assertEquals(List(Remix.STEMS) { true }, shownIn(twoParts(), 1))

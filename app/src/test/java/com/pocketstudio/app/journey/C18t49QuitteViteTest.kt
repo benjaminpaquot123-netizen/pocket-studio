@@ -144,4 +144,37 @@ class C18t49QuitteViteTest {
         }
         assertEquals("my song is no longer the open one, nothing had crashed: ${texts().take(6)}", id, currentId())
     }
+
+    // --- Left while « Ouverture du projet… » still shows: the song is read, no screen of it exists yet.
+
+    private fun aSong() {
+        com.pocketstudio.app.rhythm.ProjectOpening.projectStore(app).save("p-nuit", com.pocketstudio.model.Project(name = "Nuit"))
+        com.pocketstudio.app.projects.CurrentProject.set(app, "p-nuit")
+    }
+
+    /** One opening read; [left]: then the app put behind and swiped away (else it closed by itself). */
+    private fun opened(left: Boolean): com.pocketstudio.app.rhythm.OpenedProject {
+        val activity = org.robolectric.Robolectric.buildActivity(androidx.activity.ComponentActivity::class.java).setup()
+        val o = kotlinx.coroutines.runBlocking { com.pocketstudio.app.rhythm.ProjectOpening.prepare(app) }
+        com.pocketstudio.app.rhythm.ProjectOpening.forget(o)
+        if (left) activity.pause().stop().destroy()
+        return o
+    }
+
+    /** 14, on a song long to read: left twice before its screens, it opens the third time and nothing is said of a crash. */
+    @Test
+    fun leavingTwiceWhileTheSongIsStillReadIsNotTakenForACrash() {
+        aSong()
+        repeat(2) { opened(left = true) }
+        val third = opened(left = true)
+        assertEquals("taken for a crash: ${third.notice}", listOf<Any>("p-nuit", false), listOf(third.id, third.rescued))
+    }
+
+    /** Leaving takes back that opening alone: the crashes before it still count, the rescue still comes. */
+    @Test
+    fun leavingOnceDoesNotForgetTheCrashesBefore() {
+        aSong()
+        opened(left = false); opened(left = true); opened(left = false)
+        assertEquals("two crashes, one quick leave", true, opened(left = false).rescued)
+    }
 }

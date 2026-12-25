@@ -118,8 +118,11 @@ class C18t49ApresAnnulerTest {
         SeparationService.separate(app, Uri.parse("content://test/deuxieme"), "Deuxième")
         sendNext(service, 3)
         val said = SeparationJob.state.value
+        val waits = SeparationService.waiting.value
         work.pass.countDown()
         assertFalse("no model is being downloaded, the screen says: $said", (said as? SeparationState.Failed)?.message.orEmpty().contains("téléchargement"))
+        // What makes the screen say « La séparation annulée finit de s'arrêter : « Deuxième » passe juste après. » (RemixScreen).
+        assertEquals("the true reason is not said", listOf("Deuxième", true), listOf((said as? SeparationState.Decoding)?.name, waits))
     }
 
     @Test

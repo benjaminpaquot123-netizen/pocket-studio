@@ -79,4 +79,17 @@ class C18t86CourbeFiltreTest {
         vm.removeAutomation(0)
         assertTrue("then gone too", vm.project.value.mixer.channels[1].inserts.none { it.effect == EffectType.FILTER })
     }
+
+    /** « Montre-moi » on screen when the sweep is removed: « Annuler » gives the project back, never the picture. */
+    @Test
+    fun aSweepRemovedDuringADemoNeverLeavesThePictureInAnnuler() {
+        val vm = vm()
+        vm.addFilterAutomation(0)
+        val with = vm.project.value
+        vm.tutoDemo(with.copy(name = "démonstration"))
+        vm.removeAutomation(0)
+        vm.undo()
+        assertEquals(with.name, vm.project.value.name)
+        assertEquals(with.mixer, vm.project.value.mixer)
+    }
 }

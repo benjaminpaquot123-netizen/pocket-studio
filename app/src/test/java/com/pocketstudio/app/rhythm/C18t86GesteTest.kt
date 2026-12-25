@@ -35,7 +35,7 @@ class C18t86GesteTest {
 
     private fun pass(ms: Long) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
 
-    private fun recorded(drawn: (Project) -> Project = { it }, moves: List<Pair<Long, Float>> = listOf(0L to 0.3f)): Pair<Float, List<Float>> {
+    private fun recorded(drawn: (Project) -> Project = { it }, moves: List<Pair<Long, Float>> = listOf(0L to 0.3f), undoneFirst: Boolean = false): Pair<Float, List<Float>> {
         NativeEngine.sink = BenchEngine()
         val id = "geste-${System.nanoTime()}"
         ProjectStore(File(app.filesDir, "projects")).save(id, drawn(Project(name = id, song = List(4) { SongPart(0) }, tempoBpm = 100.0)))
@@ -52,6 +52,10 @@ class C18t86GesteTest {
         pass(20)
         vm.toggleAutomationRecord()
         pass(3_000)  // the song's second bar
+        if (undoneFirst) {
+            vm.setChannelVolume(0, 0.5f)
+            while (vm.project.value.automation.isNotEmpty()) vm.undo()
+        }
         moves.forEach { (wait, v) -> pass(wait); vm.setChannelVolume(0, v) }
         return heard to vm.project.value.automation.single().songCurve(4)
     }
@@ -78,5 +82,13 @@ class C18t86GesteTest {
     fun theSecondGestureLeavesTheFirstOnesValueUntilItself() {
         val (heard, curve) = recorded(moves = listOf(0L to 0.3f, 4_800L to 0.7f))  // the second bar, then the fourth
         assertEquals("$curve", listOf(heard, 0.3f, 0.3f, 0.7f), curve)
+    }
+
+    /** The first gesture taken back, a new one at once: it is a gesture of its own, not the end of the one undone. */
+    @Test
+    fun aGestureRightAfterOneUndoneKeepsTheStartToo() {
+        val (heard, curve) = recorded(undoneFirst = true)
+        assertEquals("$curve", heard, curve[0], 0.001f)
+        assertEquals("$curve", 0.3f, curve[1], 0.001f)
     }
 }

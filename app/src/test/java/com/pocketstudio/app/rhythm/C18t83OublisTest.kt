@@ -116,4 +116,19 @@ class C18t83OublisTest {
         assertFalse(vm.transport.value.playing)
         assertTrue(vm.followSong.value)
     }
+
+    /** The music goes on, one sound alone: the part being filled is still not left. */
+    @Test
+    fun followStaysOffWhenTheMusicOnlyStartsAgain() {
+        val vm = newPartWhilePlaying()
+        vm.toggleAlone(AloneTarget.ofKey("pad:0"))
+        assertFalse("« Suivre » came back during « Écouter seul »", vm.followSong.value)
+        vm.stopAlone()
+        assertTrue("the music goes on", vm.transport.value.playing)
+        assertFalse("« Suivre » came back after « Écouter seul »", vm.followSong.value)
+        vm.midiStart(fromTop = true)
+        assertFalse("« Suivre » came back at the other machine's Start", vm.followSong.value)
+        vm.togglePlay()
+        assertTrue("■ brings it back", vm.followSong.value)
+    }
 }

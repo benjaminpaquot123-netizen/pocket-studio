@@ -1,1 +1,4 @@
-{}
+{
+  "Mélodie écrite : 8 mesures dans la tonalité du morceau, dans la partie %s. « Annuler » la retire.": "メロディを書きました：曲のキーで8小節、パート %s に。「キャンセル」で消せます。",
+  "Une piste Mélodie avec 8 mesures déjà écrites dans la tonalité du morceau. « Annuler » la retire.": "曲のキーで8小節書き込み済みのメロディトラック。「キャンセル」で消せます。"
+}

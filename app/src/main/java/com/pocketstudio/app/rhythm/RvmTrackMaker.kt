@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.first
 /**
  * A new instrument track for [kind] (a melody, chords, a bass…), named for it, with a sound
  * suited to it (the style's, when the project was made from one), selected at once; with
- * [write], four bars of melody in the song's key in the scene shown. One step to undo.
+ * [write], eight bars of melody in the song's key in the scene shown. One step to undo.
  */
 internal fun RhythmViewModel.addTrackOfBody(kind: com.pocketstudio.model.TrackKind, write: Boolean) {
     val p = project.value
@@ -30,6 +30,6 @@ internal fun RhythmViewModel.addTrackOfBody(kind: com.pocketstudio.model.TrackKi
     pushMixer()
     pushAutomation()
     selectTrack(id)
-    if (write) _notice.value = tr("Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie %s. « Annuler » la retire.", project.value.sceneTitle(project.value.scene))
+    if (write) _notice.value = tr("Mélodie écrite : 8 mesures dans la tonalité du morceau, dans la partie %s. « Annuler » la retire.", project.value.sceneTitle(project.value.scene))
     AppLog.add("Piste ajoutée : ${project.value.track(id).name}${if (write) " (mélodie écrite)" else ""}")
 }

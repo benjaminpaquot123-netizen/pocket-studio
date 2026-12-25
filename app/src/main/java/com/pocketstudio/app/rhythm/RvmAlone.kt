@@ -11,6 +11,7 @@ import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.sceneTitle
 import com.pocketstudio.model.switchScene
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -211,7 +212,12 @@ internal fun RhythmViewModel.applyAlone() {
     if (!NativeEngine.isAvailable || NativeEngine.isCapturing) return
     val t = a.target
     val p = project.value
-    if (t.goneFrom(p)) return stopAlone()  // C18-rythme-125: deleted, it would keep everything else silent
+    if (t.goneFrom(p)) {
+        // C18-rythme-125: deleted, it would keep everything else silent. Stopped once this push is over: an undo sends the
+        // whole project, and the song going on in the middle would get the notes of the part left.
+        viewModelScope.launch(Dispatchers.Main) { if (_alone.value === a && t.goneFrom(project.value)) stopAlone() }
+        return
+    }
     for (ch in Mixer.TRACK_STRIPS) {
         if (ch == MASTER || ch >= NativeEngine.MIXER_CHANNELS) continue
         val heard = ch in t.channels || (ch == 0 && t.pads.isNotEmpty())

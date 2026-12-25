@@ -65,7 +65,7 @@ object Slicer {
             val found = find(asked)
             val over = notPlaced(found, placed).size - room
             if (over <= 0 || asked <= 1) return found
-            asked = (asked - over).coerceAtLeast(1)
+            asked = (minOf(asked, found.size) - over).coerceAtLeast(1)
         }
     }
 

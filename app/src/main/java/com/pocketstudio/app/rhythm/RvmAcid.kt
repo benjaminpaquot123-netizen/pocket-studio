@@ -89,19 +89,26 @@ internal fun stepOnLine(selected: Int, line: AcidPattern): Int = if (selected < 
  */
 private fun RhythmViewModel.sendHeardLine() {
     val p = project.value
-    val scene = sceneOfSlot(p, LiveSlots.ACID) ?: return
+    val scene = sceneOfSlot(p, LiveSlots.ACID)?.takeIf { it in p.allScenes.indices } ?: return  // a part taken away: its last notes go on
     val part = playingPart()?.takeIf { scene == it.scene || scene == it.sceneFor(SongPart.ACID) }
     val line = if (part != null) viewOf(p, part.scene, part).acid else viewOf(p, scene, null).acid
     NativeEngine.setAcidLength(line.length)
     line.steps.forEachIndexed { i, s -> NativeEngine.setAcidStep(i, s.pack()) }
 }
 
-/** The 303 cell waiting for its launch line in the Live was sent around another root: sent again as it is written now. */
+/**
+ * The 303 cell waiting for its launch line in the Live: its notes are sent again as they are written now. [stagedFrom]
+ * stays as it was: the part shown is still sent whole at its launch, its curves with it.
+ */
 private fun RhythmViewModel.restageWaitingLine() {
-    if (pushingPart || NativeEngine.isCapturing) return
-    val scene = _liveGrid.value?.slot(LiveSlots.ACID)?.pending ?: return
-    val sent = stagedFrom[LiveSlots.ACID] ?: return
-    if (scene in project.value.allScenes.indices && sent.acid.root != project.value.acid.root) restageCell(LiveSlots.key(LiveSlots.ACID), scene)
+    if (pushingPart || NativeEngine.isCapturing || stagedFrom[LiveSlots.ACID] == null) return
+    val p = project.value
+    val scene = _liveGrid.value?.slot(LiveSlots.ACID)?.pending?.takeIf { it in p.allScenes.indices } ?: return
+    val line = viewOf(p, scene, null).acid
+    NativeEngine.setStaging(true)
+    NativeEngine.setAcidLength(line.length)
+    line.steps.forEachIndexed { i, s -> NativeEngine.setAcidStep(i, s.pack()) }
+    NativeEngine.setStaging(false)
 }
 
 /** The acid line to the engine: its notes (unless [editsWait]), root and knobs ([keep]: knobs left as they are). */

@@ -155,3 +155,12 @@ Tri fait par script sur l'historique, puis à la main pour (c). Limite : le scri
 - Second passage de relecture sur `65a511d560` (banque présente mais impossible à ouvrir) : grave levé, 0 bloquant, 0 grave. **Gêne laissée**, antérieure et déduite à la lecture : `readBank` (`RvmSoundBanks.kt:77-82`) ne rattrape pas l'erreur d'une banque présente mais impossible à ouvrir.
 - Les morceaux du second tour sont arrêtés ; tous repartent sur la nouvelle tête, `filtres` d'abord.
 - Dates des preuves rangées : le script écrivait « 2026-12-24 » partout ; corrigées d'après l'heure du rapport de chaque rejeu.
+
+## Étape 4, pré-vol : troisième tour, 2026-12-25 (09:30Z)
+
+- `2dd2b81549` : **cinq morceaux verts sur cinq**, tampons poussés : `filtres` (2005 s), `prevol-classes` (1310 s), `prevol-garde` (1275 s), `prevol-modele` (424 s), `rejeux-1` (3391 s). Depuis, des textes sous `docs/` seulement.
+- Pas joués : `traces`, `prevol-controles` (le dernier, sur la tête finale), CI. Le balayage du tuto vert date de `e8c885a283` : depuis, un seul fichier de code a changé, un test (`C18t56PliTest.kt`), rien dans l'appli.
+- Juge sur `69d66c1312` : 1306 écarts, contre 1192 à la dernière trace du portail (`portail/2026-12-24-c18t-44`). Sans boost, `traces` sera donc refusé : le portail refuse un juge qui monte.
+- Dette : **155 des 174 restent** : 136 de (b), 16 de (c), 3 de (d). Les rejeux de (b) continuent.
+- Dette (c), tests neufs joués sur le code d'avant la réparation (fait pour ce journal, le juge ne l'accepte pas) : rouges sur `56bfafe92c` (1), `3a607da81a` (3), `66f9060a3b` (4), `cec0fa6859` (1). `9418fd6563` : son test nomme une constante que la réparation ajoute, il ne compile pas avant ; pas de rouge possible ainsi.
+- Preuves écrites pour les réparations du paquet 50 : `PAQUET-50.md` § 5.1 à 5.7.

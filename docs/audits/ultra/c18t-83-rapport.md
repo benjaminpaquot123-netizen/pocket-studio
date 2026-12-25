@@ -65,6 +65,12 @@ corrige: C18-rythme-401 | gravité: moyen
 - **395** : les touches encore tenues au Départ gardent la longueur jouée jusque-là. **397** : réparé dans le modèle de vue, le moteur n'est pas touché ; ■ coupe net.
 - **400** : une partie du morceau mise « ensuite » n'est pas concernée, comme avant. **401** : la fin armée est retirée par `armSceneSwap(-1)`.
 
+Corrigé après une première relecture neuve (e175d06247, « 0 bloquant, 2 grave »), chaque point avec son test rouge puis vert :
+- **400 et 395, au micro** : partie touchée en jouant puis ● au micro, ou « rechanter des mesures » : la musique s'arrête d'abord, la prise va sur la partie qu'on voit et ne remplace plus celle d'une autre. Départ de l'autre machine pendant une prise au micro : la prise est gardée, finie là, et la musique repart (`C18t83PriseDecompteTest`).
+- **311** : une simple relance de la musique ne rallume plus « Suivre » (`C18t83OublisTest`).
+- **371** : une partie touchée pendant « Écouter seul », même encore en attente, garde la main (`C18t83MorceauSeulTest`).
+- **372** : « ⟳ » coupé à l'arrêt ne dit rien de la partie touchée ensuite (`C18t83DepartMorceauTest`).
+
 ## Tests anciens
 Aucun test ancien n'est modifié : aucun ne contredisait ces phrases. Les tests à garder verts de la fiche le sont.
 
@@ -79,10 +85,16 @@ L'appli entière pendant une prise de notes, « ⟳ » allumé, 411 dp debout et
 - 371 : le morceau reprend au début de sa partie, pas à la mesure exacte où « Écouter seul » l'a pris ; la reprise s'entend comme une relance.
 - 371 : pendant une prise, éteindre « Écouter seul » rend le mix entier, mais la partie continue de tourner seule : relancer finirait la prise.
 - 395 : la prise continue après le Départ ; les notes tenues à cet instant sont coupées en deux, le son étant relancé.
+- 395 : au micro, la prise ne continue pas par-dessus le Départ : le moteur enregistre d'un seul tenant et finit avec la musique. Elle est gardée, à relancer pour la suite. Départ reçu pendant le décompte d'une prise au micro : la prise reste armée, comme avant.
+- 395 : prise de notes lancée sur une partie seule alors qu'un morceau est monté : le Départ joue le morceau depuis la mesure 1, et les notes suivantes vont à la partie entendue.
+- 213 : le départ est cherché par partie ; une partie dont seul le début est coupé peut encore commencer par un silence.
+- 397 : si la musique s'arrête d'elle-même pendant le décompte, sans ■, la prise est abandonnée sans message.
+- 398 : une prise de jeu du Live n'est pas concernée par ces deux boutons.
+- 401 : la fin armée du moteur est prouvée retirée par l'ordre envoyé et par lecture, pas à l'oreille.
 - `AppRoot()` pèse 64 297 octets sur 65 535.
 - Rien écouté sur un téléphone : les tests prouvent les ordres donnés au moteur.
 
 ## Vérifications jouées
-- Classes C18t83* et tests anciens des écrans touchés : 0 rouge (665 tests en quatre passages, dont 3 sautés d'office : des sièges qui ne jouent pas hors d'un tour).
+- Classes C18t83* et tests anciens des écrans touchés : 0 rouge (601 tests en deux passages sur le code final, dont 3 sautés d'office : des sièges qui ne jouent pas hors d'un tour).
 - Garde transverse : 48 classes de l'appli, 757 tests, verte. Sa partie « langues » est rouge sur `I18nCatalogTest#noTranslationIsLeftUnused` : trois clés de `tuto_house.json`, rouge hérité (ce lot ne touche aucun texte ni aucun fichier de project-model).
 - Tests du moteur sur Linux : pas joués jusqu'au bout. `engine_tests` a fini « ALL PASSED », puis mon plafond de temps a coupé le passage compté qui suit. Aucun fichier du moteur n'est modifié.

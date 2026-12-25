@@ -10,11 +10,13 @@ import com.pocketstudio.model.TakeJournalStore
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.passageBase
+import com.pocketstudio.model.takesNotIn
 import com.pocketstudio.model.withKeptTake
 import com.pocketstudio.model.withPadsTrack
 import com.pocketstudio.model.withPassage
 import com.pocketstudio.model.withTake
 import com.pocketstudio.model.withWaitingTake
+import com.pocketstudio.model.withoutSounds
 import com.pocketstudio.model.writeJournal
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -80,7 +82,10 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
      */
     private fun fromCopy(damaged: Boolean): Project? {
         var lost = 0
-        val copy = store.loadMirror(id) { lost = it.size } ?: return null
+        val read = store.loadMirror(id) { lost = it.size } ?: return null
+        val takes = read.takesNotIn(store.folder(id))
+        lost += takes.size
+        val copy = read.withoutSounds(takes)
         AppLog.add("Projet repris de sa copie, sons absents : $lost")
         // Not written (a full phone, the damaged files not kept beside yet): the session saves it at its first change.
         if (store.keepUnreadable(id)) runCatching { store.save(id, copy) }.onFailure { AppLog.add("Copie non écrite : ${it.message}") }

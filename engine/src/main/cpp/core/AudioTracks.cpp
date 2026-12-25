@@ -164,7 +164,8 @@ void AudioTracks::songJump() {
 
 // Whether `s` is as good as silent at frame `at`: for about a millisecond, under -60 dB or, the room's
 // noise, 30 dB under an attack that the declick would soften; or for less, up to an attack that leaps
-// out of it (a slow wave crossing zero is no silence). A start there makes no click that is heard.
+// out of it or, however soft, that comes out of as long a silence before `at` (a slow wave crossing
+// zero is no silence). A start there makes no click that is heard.
 // Bounded: the audio thread calls it.
 bool AudioTracks::quietFrom(const Sample& s, int64_t at) const {
     const auto peak = [&](int frames) {
@@ -181,7 +182,12 @@ bool AudioTracks::quietFrom(const Sample& s, int64_t at) const {
         for (int c = 0; c < ch; ++c) {
             const float x = s.data()[f * ch + c];
             if (std::fabs(x) < quiet) continue;
-            return f > at && std::fabs(x - s.data()[(f - 1) * ch + c]) > 0.05f * loudest;
+            if (f == at) return false;
+            if (std::fabs(x - s.data()[(f - 1) * ch + c]) > 0.05f * loudest) return true;
+            for (int64_t i = std::max<int64_t>(0, at - (end - at)) * ch; i < at * ch; ++i) {
+                if (std::fabs(s.data()[i]) >= quiet) return false;
+            }
+            return at > 0;
         }
     }
     return true;

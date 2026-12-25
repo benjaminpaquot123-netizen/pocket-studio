@@ -1,1 +1,6 @@
-{}
+{
+  "Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.": "तुम्हारे फ़ेवरेट भर गए हैं (%d): नया जोड़ने के लिए एक ☆ हटाओ।",
+  "Il faut une connexion internet pour télécharger un instrument réel.": "असली इंस्ट्रूमेंट डाउनलोड करने के लिए इंटरनेट कनेक्शन चाहिए।",
+  "Arrêter le téléchargement": "डाउनलोड रोको",
+  "Connexion internet nécessaire": "इंटरनेट कनेक्शन चाहिए"
+}

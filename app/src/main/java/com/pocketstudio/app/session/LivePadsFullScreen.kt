@@ -109,6 +109,7 @@ import com.pocketstudio.app.sounds.SoundLooks
 import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.LivePads
+import com.pocketstudio.model.TrackRoles
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.Neon
@@ -158,6 +159,18 @@ fun LivePadsFullScreen(
     var fxOpen by rememberSaveable { mutableStateOf(false) }
     // The pad whose sound is being chosen (« Pad 8 : qu'est-ce que tu mets dessus ? »).
     var choosing by rememberSaveable { mutableStateOf<Int?>(null) }
+    // C18-morceau-28/29: the pad the microphone was asked for: only its sheet shows the recording, which ends with it.
+    var recordingOn by rememberSaveable { mutableStateOf<Int?>(null) }
+    var heard by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(ui.recording != null, choosing) {
+        if (ui.recording == null) {
+            // Not before it began: the microphone may be asked for first.
+            if (heard) { heard = false; recordingOn = null }
+        } else {
+            heard = true
+            if (recordingOn != null && choosing != recordingOn) { recordingOn = null; actions.stopRecord() }
+        }
+    }
     val clock = remember { PadClock() }
     val statesNow by rememberUpdatedState(ui.states)
     val clipsNow by rememberUpdatedState(ui.pads.clips)
@@ -226,7 +239,11 @@ fun LivePadsFullScreen(
         }
     }
     choosing?.let { pad ->
-        PadChooser(pad, ui, actions, close = { choosing = null }, leave = close)
+        PadChooser(
+            pad, ui, actions, close = { choosing = null }, leave = close, recordsHere = recordingOn == pad,
+            record = actions.record?.let { rec -> { recordingOn = pad; rec(pad) } },
+            stop = { recordingOn = null; actions.stopRecord() },
+        )
     }
 }
 
@@ -237,7 +254,10 @@ fun LivePadsFullScreen(
  */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-private fun PadChooser(pad: Int, ui: LivePadsUi, actions: LivePadsActions, close: () -> Unit, leave: () -> Unit) {
+private fun PadChooser(
+    pad: Int, ui: LivePadsUi, actions: LivePadsActions, close: () -> Unit, leave: () -> Unit,
+    recordsHere: Boolean, record: (() -> Unit)?, stop: () -> Unit,
+) {
     val clip = ui.pads.clips.getOrNull(pad)
     val state = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)
     com.pocketstudio.ui.ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("live_pad_chooser"), scrolls = true) {
@@ -249,7 +269,7 @@ private fun PadChooser(pad: Int, ui: LivePadsUi, actions: LivePadsActions, close
             if (clip != null) {
                 Text(tr("Maintenant : %s", DefaultNames.shownSample(clip.name)), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
             }
-            val secs = ui.recording
+            val secs = ui.recording.takeIf { recordsHere }
             if (secs != null) {
                 // The microphone records onto this pad: its time, and « Arrêter » puts it on.
                 Row(
@@ -262,7 +282,7 @@ private fun PadChooser(pad: Int, ui: LivePadsUi, actions: LivePadsActions, close
                         Modifier.padding(start = 10.dp).weight(1f), style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary,
                     )
                     androidx.compose.material3.Button(
-                        onClick = { actions.stopRecord(); close() },
+                        onClick = { stop(); close() },
                         modifier = Modifier.testTag("live_chooser_stop"),
                     ) { Text(tr("Arrêter")) }
                 }
@@ -270,8 +290,8 @@ private fun PadChooser(pad: Int, ui: LivePadsUi, actions: LivePadsActions, close
                 Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     ChoiceTile(Icons.Filled.LibraryMusic, tr("Ma bibliothèque"), "live_chooser_mine", Modifier.weight(1f)) { close(); actions.browse(pad, true) }
                     ChoiceTile(Icons.Filled.GraphicEq, tr("Sons de l'appli"), "live_chooser_app", Modifier.weight(1f)) { close(); actions.browse(pad, false) }
-                    actions.record?.let { rec ->
-                        ChoiceTile(Icons.Filled.Mic, tr("Enregistrer"), "live_chooser_record", Modifier.weight(1f)) { rec(pad) }
+                    record?.let { rec ->
+                        ChoiceTile(Icons.Filled.Mic, tr("Enregistrer"), "live_chooser_record", Modifier.weight(1f)) { rec() }
                     }
                 }
                 if (clip != null) {
@@ -678,13 +698,13 @@ private fun StagePad(
             .testTag("live_full_pad_$i"),
         contentAlignment = Alignment.Center,
     ) {
-        PadFace(clip, state, color, big)
+        PadFace(clip, state, color, big, beatsPerBar)
     }
 }
 
 /** What a pad says: its family's icon, its name, then « 2 mesures » / « une fois » or that it waits. */
 @Composable
-private fun PadFace(clip: LiveClip?, state: Int, color: Color, big: Boolean) {
+private fun PadFace(clip: LiveClip?, state: Int, color: Color, big: Boolean, beatsPerBar: Int) {
     if (clip == null) {
         Text("+", color = Neon.TextSecondary.copy(alpha = 0.6f), fontSize = if (big) 36.sp else 28.sp, fontWeight = FontWeight.Light)
         return
@@ -710,16 +730,17 @@ private fun PadFace(clip: LiveClip?, state: Int, color: Color, big: Boolean) {
             when {
                 state == 1 -> tr("en attente")
                 clip.oneShot -> tr("une fois")
-                else -> loopLabel(clip.beats)
+                else -> loopLabel(clip.beats, beatsPerBar)
             },
             color = ink.copy(alpha = 0.72f), style = MaterialTheme.typography.labelMedium, maxLines = 1,
         )
     }
 }
 
-private fun loopLabel(beats: Int) = when {
-    beats < 4 || beats % 4 != 0 -> com.pocketstudio.model.i18n.trCount(beats, "1 temps", "%d temps")
-    else -> com.pocketstudio.app.ui.barsShort(beats / 4)
+/** AIL-39: in bars of the song's own measure (three beats are a bar in 3/4). */
+private fun loopLabel(beats: Int, beatsPerBar: Int) = when {
+    beats < beatsPerBar || beats % beatsPerBar.coerceAtLeast(1) != 0 -> com.pocketstudio.model.i18n.trCount(beats, "1 temps", "%d temps")
+    else -> com.pocketstudio.app.ui.barsShort(beats / beatsPerBar.coerceAtLeast(1))
 }
 
 /** The effects slid in: a title with ✕, then the live effects themselves. */
@@ -880,7 +901,7 @@ private fun familyOf(name: String): String? {
             w.startsWith("clap") -> "clap"
             w.startsWith("hat") || w.startsWith("charley") || w.startsWith("hihat") -> "hat"
             w.startsWith("perc") -> "perc"
-            w.startsWith("bass") || w == "sub" || w.startsWith("808") -> "basse"
+            (w.startsWith("bass") && !TrackRoles.isBassoonName(w)) || w == "sub" || w.startsWith("808") -> "basse"
             w.startsWith("nappe") || w == "pad" || w == "pads" || w.startsWith("strings") -> "nappes"
             w.startsWith("lead") || w.startsWith("synth") -> "lead"
             w.startsWith("stab") || w.startsWith("hoover") -> "stab"

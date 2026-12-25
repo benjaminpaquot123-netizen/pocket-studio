@@ -58,6 +58,7 @@ import com.pocketstudio.app.session.livePadColor
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.PadChallenge
 import com.pocketstudio.model.PadLive
+import com.pocketstudio.model.PadMode
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.TrackColors
@@ -198,8 +199,14 @@ class ChallengeController(private val vm: RhythmViewModel) {
 
     /** Audit ultra round 1, n° 9: « il faut des pads coup » stayed after a pack brought them: asked again as the pads change. */
     fun refresh() {
-        if (_ui.value == ChallengeUi.NoShots || _ui.value == ChallengeUi.Preparing) open(waitingLevel)
+        val now = _ui.value
+        if (now == ChallengeUi.NoShots || now == ChallengeUi.Preparing) open(waitingLevel)
+        // C18-live-52: a pad of the rhythm emptied (or no hit any more) could never be played: the try had no end. Made
+        // again on the pads left, or the panel says which pads it needs. A score shown stays.
+        else if (now !is ChallengeUi.Done) current()?.takeIf { c -> c.hits.any { !isHit(it.pad) } }?.let { open(it.level) }
     }
+
+    private fun isHit(pad: Int): Boolean = vm.project.value.live.at(pad)?.let { PadLive.modeOf(it) == PadMode.SHOT } == true
 
     fun close() {
         waiting?.cancel()
@@ -234,9 +241,12 @@ class ChallengeController(private val vm: RhythmViewModel) {
         val c = current()?.let(::atProjectTempo) ?: return
         stopExample()
         taps.clear()
+        // C18-live-53: « Enregistrer ce que je joue » takes what comes out: its take is over before the example is heard.
+        val take = vm.padLive.played.endNow()
         if (vm.transport.value.playing) vm.togglePlay()
         if (vm.padsSoundingNow().isNotEmpty()) vm.stopLive()
         job = vm.viewModelScope.launch {
+            take?.join()
             val pcm = try {
                 exampleForTest?.invoke(c) ?: withContext(Dispatchers.Default) { example(c) }
             } catch (e: CancellationException) {

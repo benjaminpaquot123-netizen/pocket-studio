@@ -1,1 +1,11 @@
-{}
+{
+  "Une partie en plusieurs bouts s'ouvre d'abord : touche ensuite un bout.": "Una parte en varios trozos se abre primero: luego toca un trozo.",
+  "− raccourcit, + allonge. − gris : la partie joue déjà une seule fois ou une mesure.": "− acorta, + alarga. − gris: la parte ya suena una sola vez o un compás.",
+  "Toucher un drapeau de partie : sa feuille s'ouvre.": "Tocar la bandera de una parte: se abre su ficha.",
+  "%s seulement": "Solo %s",
+  "Elle ne dure qu'une mesure : rallonge-la d'abord.": "Solo dura un compás: alárgala primero.",
+  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "Suena una sola vez. Añade una vez y luego divídela.",
+  "Seul ce bout change de nom, pas toute la partie « %s ».": "Solo cambia el nombre de este trozo, no el de toda la parte “%s”.",
+  "+ gris : la partie a déjà son maximum de mesures. Pour plus, ajoute-la encore une fois.": "+ en gris: la parte ya tiene el máximo de compases. Para más, añádela otra vez.",
+  "Le morceau joue : modifie cette partie et elle reste sous tes doigts, en boucle.": "La canción suena: modifica esta parte y se queda bajo tus dedos, en bucle."
+}

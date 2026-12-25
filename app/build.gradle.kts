@@ -49,7 +49,11 @@ class KeepAssumptionReason(private val gradle: TestExecuter<JvmTestExecutionSpec
 // CI passes the workflow run number so every build installs over the previous one.
 val envVersionCode = System.getenv("VERSION_CODE")?.toIntOrNull()
 val ciVersionCode = envVersionCode ?: 1
+// Read by ci.yml for the published release's tag; the app's own number is AppInfo's, below.
 val phase = 22
+// V1-268: one number, typed in AppInfo alone (« 37.7 »): Android's « À propos », the settings and the news say the same.
+val appInfoSource = providers.fileContents(layout.projectDirectory.file("src/main/java/com/pocketstudio/app/AppInfo.kt")).asText.get()
+fun appInfo(name: String): String = requireNotNull(Regex("const val $name = (\\d+)").find(appInfoSource)) { "AppInfo.$name not found" }.groupValues[1]
 val releaseChannel = System.getenv("RELEASE_CHANNEL") ?: "dev"
 val signingPassword: String? = System.getenv("SIGNING_PASSWORD")?.takeIf { it.isNotBlank() }
 val signingStore = rootProject.file("signing/release.p12")
@@ -100,7 +104,8 @@ android {
         versionCode = ciVersionCode
         // BenStudio Test v19 installs over v18 (built locally at 1): its own number, the real app's untouched.
         if (benTest && envVersionCode == null) versionCode = 44
-        versionName = "0.$phase.$ciVersionCode"
+        // The same words as AppInfo.versionName.
+        versionName = "${appInfo("NUMBER")}.${appInfo("FIX")}.$versionCode"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "GITHUB_REPO", "\"benjaminpaquot123-netizen/pocket-studio\"")
         buildConfigField("String", "RELEASE_CHANNEL", "\"$releaseChannel\"")

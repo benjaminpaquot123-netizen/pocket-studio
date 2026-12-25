@@ -1,1 +1,11 @@
-{}
+{
+  "Une partie en plusieurs bouts s'ouvre d'abord : touche ensuite un bout.": "الجزء المكوّن من عدة قطع يُفتح أولًا: ثم اضغط على قطعة.",
+  "− raccourcit, + allonge. − gris : la partie joue déjà une seule fois ou une mesure.": "− يقصّر، + يطيل. − رمادي: الجزء يُعزف أصلاً مرة واحدة أو مازورة واحدة.",
+  "Toucher un drapeau de partie : sa feuille s'ouvre.": "اضغط على علَم جزء: تُفتح بطاقته.",
+  "%s seulement": "%s فقط",
+  "Elle ne dure qu'une mesure : rallonge-la d'abord.": "مدته مازورة واحدة فقط: أطِله أولًا.",
+  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "يُعزف مرة واحدة فقط. أضف مرة، ثم قسّمه.",
+  "Seul ce bout change de nom, pas toute la partie « %s ».": "يتغيّر اسم هذه القطعة فقط، وليس الجزء «%s» كله.",
+  "+ gris : la partie a déjà son maximum de mesures. Pour plus, ajoute-la encore une fois.": "+ رمادي: بلغ الجزء أقصى عدد من المازورات. للمزيد، أضِفه مرة أخرى.",
+  "Le morceau joue : modifie cette partie et elle reste sous tes doigts, en boucle.": "الأغنية تعمل: عدّل هذا الجزء ويبقى تحت أصابعك، في تكرار."
+}

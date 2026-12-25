@@ -87,6 +87,7 @@ import com.pocketstudio.model.AutomationLane
 import com.pocketstudio.model.partEnergy
 import com.pocketstudio.model.partPlayedTimes
 import com.pocketstudio.model.partSteps
+import com.pocketstudio.model.sceneLabel
 import com.pocketstudio.model.sceneTitle
 import com.pocketstudio.model.variationOfPart
 import com.pocketstudio.model.withEnding
@@ -246,13 +247,26 @@ data class PartSheetUi(
     val hasEnding: Boolean = false,
     /** The name of the whole part, when it is in pieces that do not all have this piece's energy (null: nothing to spread). */
     val wholeEnergyOf: String? = null,
+    /** V1-209: the number its title says (an unnamed part: the « Partie 18 » of its row; null: its name alone, see [partNumber]). */
+    val number: Int? = index + 1,
 )
+
+/**
+ * V1-209: the number of [song]'s part [index] in its sheet's title: an unnamed part is « Partie 18 » on its row, after its
+ * brick; it says the same. A named one says its rank, or nothing (null) when an unnamed part of the song already bears
+ * that number: two sheets never say the same one. [label]: a scene's name.
+ */
+internal fun partNumber(index: Int, song: List<SongPart>, label: (Int) -> String?): Int? {
+    val scene = song.getOrNull(index)?.scene ?: return index + 1
+    if (label(scene).isNullOrBlank()) return scene + 1
+    return (index + 1).takeIf { n -> song.none { it.scene == n - 1 && label(it.scene).isNullOrBlank() } }
+}
 
 /** The sheet of song part [index] of [p] (null: no such part). */
 fun partSheetUi(p: Project, index: Int): PartSheetUi? {
     val part = p.song.getOrNull(index) ?: return null
     return PartSheetUi(
-        index = index, title = p.sceneTitle(part.scene), bars = (p.partSteps(part) / p.stepsPerBar).coerceAtLeast(1),
+        index = index, number = partNumber(index, p.song, p::sceneLabel), title = p.sceneTitle(part.scene), bars = (p.partSteps(part) / p.stepsPerBar).coerceAtLeast(1),
         played = p.partPlayedTimes(index), first = index == 0, energy = p.partEnergy(index),
         endsOnFill = p.endsOnFill(index), repeats = if (part.bars == null) part.repeats else null, songSize = p.song.size,
         canAddCouplet = p.allScenes.none { it.label == PartIntents.COUPLET_LABEL } && p.withCouplet() != p,
@@ -396,7 +410,7 @@ fun PartSheetContent(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () 
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(tr("Partie %1\$d · %2\$s", ui.index + 1, ui.title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("part_sheet_title"))
+                Text(ui.number?.let { tr("Partie %1\$d · %2\$s", it, ui.title) } ?: ui.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("part_sheet_title"))
                 // F40 (SEA-20): the same words as the part's row (its length, its repeats); how many places of the song
                 // share it is said once, over « Celle-ci seulement / Toutes les N », never as « jouée N fois ».
                 Text(lengthWords(ui.bars, ui.repeats), style = MonoStyle, color = Neon.TextSecondary, modifier = Modifier.testTag("part_sheet_length"))

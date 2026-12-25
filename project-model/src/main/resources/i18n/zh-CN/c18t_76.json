@@ -1,1 +1,6 @@
-{}
+{
+  "Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.": "收藏已满（%d）：取消一个 ☆ 才能再添加。",
+  "Il faut une connexion internet pour télécharger un instrument réel.": "下载真实乐器需要网络连接。",
+  "Arrêter le téléchargement": "停止下载",
+  "Connexion internet nécessaire": "需要网络连接"
+}

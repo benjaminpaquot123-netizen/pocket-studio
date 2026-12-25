@@ -1,1 +1,12 @@
-{}
+{
+  "Trop long pour un instrument : %s au plus. Choisis un bout plus court.": "Te lang voor een instrument: hoogstens %s. Kies een korter stuk.",
+  "Trop long pour ta bibliothèque : %s au plus. Choisis un bout plus court.": "Te lang voor je bibliotheek: hoogstens %s. Kies een korter stuk.",
+  "Trop long pour une case du Live : %s au plus. Choisis un bout plus court.": "Te lang voor een Live-vak: hoogstens %s. Kies een korter stuk.",
+  "Le pad %1$s tient maintenant « %2$s » : il n'est pas remplacé.": "Pad %1$s bevat nu “%2$s”: die wordt niet vervangen.",
+  "Mis à jour : pad %s.": "Pad %s is bijgewerkt.",
+  "Ancien son gardé : pad %s.": "Oud geluid behouden: pad %s.",
+  "Annulé, bouts retirés : %d.": "Ongedaan, stukken weggehaald: %d.",
+  "1 phrase plus courte est restée de côté.": "1 kortere zin is weggelaten.",
+  "Phrases plus courtes laissées de côté : %d.": "Kortere zinnen weggelaten: %d.",
+  "Pad %s": "Pad %s"
+}

@@ -1,1 +1,8 @@
-{}
+{
+  "Où le poser ?": "Nereye konsun?",
+  "À sa place dans la chanson": "Şarkıdaki yerine",
+  "À leur place dans la chanson": "Şarkıdaki yerlerine",
+  "Là où joue le morceau": "Müziğin şu an çaldığı yere",
+  "%1$s sur la nouvelle piste audio « %2$s », à partir de la mesure %3$d.": "%1$s yeni ses kanalı \"%2$s\" üzerinde, %3$d. ölçüden itibaren.",
+  "Champ pour chercher un style": "Tarz arama alanı"
+}

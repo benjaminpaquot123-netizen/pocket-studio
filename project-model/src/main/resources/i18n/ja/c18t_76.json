@@ -1,1 +1,6 @@
-{}
+{
+  "Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.": "お気に入りがいっぱいです(%d)。☆を1つ外すと追加できます。",
+  "Il faut une connexion internet pour télécharger un instrument réel.": "リアル楽器をダウンロードするには、インターネット接続が必要です。",
+  "Arrêter le téléchargement": "ダウンロードを停止",
+  "Connexion internet nécessaire": "インターネット接続が必要"
+}

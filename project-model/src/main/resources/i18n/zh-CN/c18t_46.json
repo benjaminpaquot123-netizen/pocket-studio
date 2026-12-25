@@ -1,1 +1,8 @@
-{}
+{
+  "Où le poser ?": "放在哪里？",
+  "À sa place dans la chanson": "放回它在歌曲中的位置",
+  "À leur place dans la chanson": "放回它们在歌曲中的位置",
+  "Là où joue le morceau": "音乐当前播放的位置",
+  "%1$s sur la nouvelle piste audio « %2$s », à partir de la mesure %3$d.": "%1$s已放到新音频轨“%2$s”，从第 %3$d 小节开始。",
+  "Champ pour chercher un style": "风格搜索框"
+}

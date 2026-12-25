@@ -31,6 +31,12 @@ data class ProjectInfo(
 data class ImportedProject(val id: String, val missingSounds: Int = 0)
 
 /**
+ * C18-rythme-150: the kept takes (« Prises ») whose sound is not in the [project folder][folder]. [ProjectStore.loadMirror]
+ * looks at the takes playing only: a project back from the backup goes without these too ([withoutSounds]).
+ */
+fun Project.takesNotIn(folder: File): Set<String> = previousTakeFiles.filterNot { File(folder, "samples/$it").isFile }.toSet()
+
+/**
  * Every project on the phone: one folder each under [root] (see [ProjectStore]). Deleting moves
  * the folder to [trash] so a slip of the finger never loses work; [purgeTrash] forgets old ones.
  * [stems]: where separated songs live (`stems/<set id>/`), so a remix's .zip carries its song.
@@ -197,7 +203,7 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         dir.listFiles().orEmpty().filter { it.isFile && it.name.endsWith(ProjectStore.MIRROR) }.forEach { f ->
             val id = f.name.removeSuffix(ProjectStore.MIRROR)
             if (id in known || !PadSample(id, "").isSafe) return@forEach
-            val read = store.loadMirror(id) ?: return@forEach
+            val read = (store.loadMirror(id) ?: return@forEach).let { it.withoutSounds(it.takesNotIn(store.folder(id))) }
             runCatching { store.save(id, oneLiveOnly(id, read)) }.onSuccess { restored++ }.onFailure {
                 store.folder(id).delete()  // only when empty: the sounds it may hold stay
                 failed(id)
@@ -213,7 +219,10 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
      */
     fun repairFromCopy(id: String): Pair<String, Int>? {
         var lost = 0
-        val copy = store.loadMirror(id) { lost = it.size } ?: return null
+        val read = store.loadMirror(id) { lost = it.size } ?: return null
+        val takes = read.takesNotIn(store.folder(id))
+        lost += takes.size
+        val copy = read.withoutSounds(takes)
         if (!store.keepUnreadable(id)) return null
         return runCatching { store.save(id, oneLiveOnly(id, copy)) }.map { copy.name to lost }.getOrNull()
     }
@@ -403,7 +412,7 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
             }
             // Cleaned first: only plain file names count (a path like ../x is dropped here).
             val read = (project ?: throw IOException(tr("ce .zip n'est pas un projet BenStudio"))).sanitized()
-            val missing = read.sampleFiles.filterNot { File(dir, "$SAMPLES/$it").isFile }.toSet()
+            val missing = read.sampleFiles.filterNot { File(dir, "$SAMPLES/$it").isFile }.toSet() + read.takesNotIn(dir)
             // A name as long as the file allows (a crafted .zip) is cut as a rename would.
             val p = (if (missing.isEmpty()) read else read.withoutSounds(missing)).let { if (it.name.length > MAX_NAME) it.copy(name = it.name.take(MAX_NAME)) else it }
             store.save(id, oneLiveOnly(id, p))

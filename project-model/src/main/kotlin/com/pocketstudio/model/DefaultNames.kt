@@ -95,7 +95,7 @@ object DefaultNames {
     val TEXTS: List<String> get() = EXACT.toList() + NUMBERED + TIMED + STEMS + KIT_PADS + KIT_VOICES + COPY + BEFORE_SESSION + com.pocketstudio.model.i18n.I18n.EVERYDAY.values
 
     /** The pad's sound cut from the [stem] part (one of "Batterie", "Basse", "Reste", "Voix") of the separated song [song]. */
-    fun stemPad(stem: String, song: String): String = "$stem$JOIN$song".take(40)
+    fun stemPad(stem: String, song: String): String = "$stem$JOIN$song".takeWhole(40)
 
     /**
      * REV-98: the name an older version gave a pad cut from the stem of [song] (« Batterie Da Funk »,
@@ -115,6 +115,18 @@ object DefaultNames {
      * (C18-rythme-253): a name too long ends with « … » after a whole word, never cut in the middle of one.
      */
     fun kitPad(kit: String, pad: Int): String = "${wholeWords(kit, KIT_ROOM)}$JOIN${KIT_PADS[pad]}"
+
+    /**
+     * C18T-N9, V1-150: ends the saved name of a sound of the app's put somewhere from the library. It shows nothing (a
+     * « word joiner ») and no keyboard types it, so a file the user called « Rim » is never taken for the kit's.
+     */
+    private const val FROM_LIBRARY = "\u2060"
+
+    /**
+     * The name of a sound of the app's (the kit's, a pack's: [fr], as its tile says it) as the library puts it on a pad;
+     * a name translated wherever it stands ([isDefault], the assistant's cymbal) needs no mark.
+     */
+    fun ofLibrary(fr: String): String = if (isDefault(fr) || fr == StarterWizard.RIDE_NAME) fr else fr + FROM_LIBRARY
 
     /** [text] in at most [max] characters: whole, or its first words and « … » (one word too long: its first letters). */
     private fun wholeWords(text: String, max: Int): String {
@@ -171,6 +183,8 @@ object DefaultNames {
 
     /** [name] in the interface's language when the app gave it, else as it is; the same in both modes (DIALOG-24). */
     fun shown(name: String): String {
+        // Said as the library's tile says it.
+        if (name.endsWith(FROM_LIBRARY)) return name.removeSuffix(FROM_LIBRARY).let { fr -> tr(fr) }
         if (name in EXACT) return I18n.named(name)
         RENAMED[name]?.let { return I18n.named(it) }
         fromTranslation[name]?.let { return I18n.named(it) }

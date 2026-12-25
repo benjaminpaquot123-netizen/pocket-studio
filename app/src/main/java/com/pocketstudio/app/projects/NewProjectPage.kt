@@ -338,7 +338,7 @@ private fun NameField(name: String, untouched: Boolean, enabled: Boolean, modifi
             title = { Text(tr("Nom du morceau")) },
             text = {
                 com.pocketstudio.app.ui.NameField(typed, { draft = it }, com.pocketstudio.model.ProjectCatalog.MAX_NAME, tr("Nom du morceau"),
-                    modifier = Modifier.testTag("new_project_name_field"))
+                    modifier = Modifier.testTag("new_project_name_field"), autoFocus = true)
             },
             confirmButton = {
                 TextButton(onClick = { change(typed.trim()); draft = null; editing = false }, enabled = typed.isNotBlank(),

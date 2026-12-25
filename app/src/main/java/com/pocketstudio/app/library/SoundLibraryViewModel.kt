@@ -475,6 +475,8 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             if (result.cancelled && next.isNotEmpty()) {
                 saidBefore += "\n" + tr("Pas téléchargé : %s.", next.values.joinToString(com.pocketstudio.model.i18n.listComma()))
             }
+            // News, even in the words of another time.
+            readInWizard -= saidBefore.orEmpty().lines().toSet()
             _packs.update { it.copy(installed = installed, queue = null, message = said()) }
             if (result.installed.isNotEmpty()) {
                 AppLog.add("Packs installés : ${result.installed.joinToString()}")
@@ -523,7 +525,10 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             val installed = withContext(Dispatchers.IO) { PackStore.installed(app) }
             if (error == null) arrivedTogether += entry.name
             else if (error !is VerifiedDownload.CancelledException) {
-                failedTogether[id] = tr("Le pack « %s » n'a pas pu être téléchargé : %s.", packShown(entry.name), error.forUser()).also { m -> AppLog.add(m) }
+                failedTogether[id] = tr("Le pack « %s » n'a pas pu être téléchargé : %s.", packShown(entry.name), error.forUser()).also { m ->
+                    AppLog.add(m)
+                    readInWizard -= m.lines().toSet()
+                }
             }
             val ready = readyWords(arrivedTogether)
             _packs.update {
@@ -560,7 +565,21 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
     private fun said(): String? {
         val turn = waiting.values.takeIf { it.isNotEmpty() }
             ?.let { tr("Tout se télécharge en ce moment. Dans la file d'attente : %s.", it.joinToString(com.pocketstudio.model.i18n.listComma())) }
-        return (listOfNotNull(trouble, turn, saidBefore) + failedTogether.values).joinToString("\n").ifEmpty { null }
+        val packs = packLines().filterNot { _wizard.value.open && it in readInWizard }
+        return (listOfNotNull(trouble, turn) + packs).joinToString("\n").ifEmpty { null }
+    }
+
+    /** What is said of the packs that ended, line by line. */
+    private fun packLines(): List<String> = saidBefore?.lines().orEmpty() + failedTogether.values.flatMap { it.lines() }
+
+    /** C18T-N3: the [packLines] already shown on a page of the assistant that was left: not said on its other pages; the library still says them (main thread). */
+    private val readInWizard = HashSet<String>()
+
+    /** Another page of the assistant: what was said stays on the page it was said on. */
+    private fun turnPage() {
+        trouble = null
+        readInWizard += packLines()
+        _packs.update { it.copy(message = said()) }
     }
 
     private fun readyWords(names: List<String>): String =
@@ -857,9 +876,14 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         runCatching { marksPrefs().edit().putString("recents", com.pocketstudio.model.SoundMarks.write(_recents.value)).apply() }
     }
 
-    /** [ref] starred, or no longer. */
+    /** [ref] starred, or no longer. A full list keeps its stars and says so over whichever screen the ☆ was touched on (C18-rythme-433). */
     fun toggleFavorite(ref: SoundRef) {
         val key = keyOf(ref) ?: return
+        if (key !in _favorites.value && com.pocketstudio.model.SoundMarks.isFull(_favorites.value)) {
+            val full = tr("Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.", com.pocketstudio.model.SoundMarks.MAX_FAVORITES)
+            android.widget.Toast.makeText(getApplication(), full, android.widget.Toast.LENGTH_LONG).show()
+            return
+        }
         _favorites.value = com.pocketstudio.model.SoundMarks.toggled(_favorites.value, key)
         runCatching { marksPrefs().edit().putString("favorites", com.pocketstudio.model.SoundMarks.write(_favorites.value)).apply() }
     }
@@ -1213,8 +1237,8 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
     /** [styleId]: opened on that style's first step (« Personnaliser pas à pas »), else on the styles. */
     fun openWizard(styleId: String? = null) {
         restoring = null
-        forgetTrouble()
         _wizard.value = WizardUi(open = true)
+        turnPage()
         refreshPacks()
         styleId?.let(::chooseStyle)
     }
@@ -1237,8 +1261,10 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         wizardRun++
         restoring = null
         stopPreview()
-        forgetTrouble()
         _wizard.value = WizardUi()
+        readInWizard.clear()
+        trouble = null
+        _packs.update { it.copy(message = said()) }
     }
 
     fun chooseStyle(id: String) {
@@ -1247,7 +1273,7 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         restoring = null
         // An excerpt of the styles' page still being prepared goes with its page: neither heard nor said on the next one.
         if (_preparing.value != null) stopPreview()
-        forgetTrouble()
+        turnPage()
         _wizard.update { withStyle(it, style, installed) }
     }
 
@@ -1355,13 +1381,13 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
 
     fun next() {
         stopPreview()
-        forgetTrouble()
+        turnPage()
         _wizard.update { it.copy(step = (it.step + 1).coerceAtMost(it.lastStep)) }
     }
 
     fun back() {
         stopPreview()
-        forgetTrouble()
+        turnPage()
         _wizard.update { it.copy(step = (it.step - 1).coerceAtLeast(0), error = null) }
     }
 

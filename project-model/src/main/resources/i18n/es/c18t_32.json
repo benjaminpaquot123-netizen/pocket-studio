@@ -3,5 +3,7 @@
   "Chercher un style": "Buscar un estilo",
   "Aucun style ne correspond.": "Ningún estilo coincide.",
   "Toutes les parties, sans les longues reprises.": "Todas las partes, sin las repeticiones largas.",
-  "Pas téléchargé : %s.": "Sin descargar: %s."
+  "Pas téléchargé : %s.": "Sin descargar: %s.",
+  "Fermer la recherche": "Cerrar la búsqueda",
+  "Des sons que tu as gardés ne s'affichent plus ici : la liste ne les nomme plus, mais ils restent sur le téléphone.": "Algunos sonidos que guardaste ya no aparecen aquí: la lista ya no los nombra, pero siguen en el teléfono."
 }

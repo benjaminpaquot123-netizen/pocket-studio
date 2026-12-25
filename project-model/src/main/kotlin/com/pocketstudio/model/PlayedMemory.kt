@@ -205,7 +205,8 @@ fun NoteClip.withCaptured(capture: PlayedMemory.Capture, id: Int, stepsPerBar: I
     val firstBar = capture.firstBar + over
     val needed = minOf(longest, (capture.bars - over) * bar)
     // Whole bars, and only longer (the notes already there keep their loop).
-    val steps = maxOf(this.steps, NoteClip.LENGTHS_IN_STEPS.firstOrNull { it >= needed } ?: NoteClip.MAX_STEPS)
+    // C18-remix-47: 1, 2, 4, 8 or 16 bars of the song's own time signature.
+    val steps = maxOf(this.steps, generateSequence(bar) { it * 2 }.takeWhile { it <= longest }.firstOrNull { it >= needed } ?: longest)
     val loopBars = (steps / bar).coerceAtLeast(1)
     val shift = if (capture.playing) Math.floorMod(firstBar, loopBars) * bar else 0
     val ticks = steps * NoteClip.TICKS_PER_STEP

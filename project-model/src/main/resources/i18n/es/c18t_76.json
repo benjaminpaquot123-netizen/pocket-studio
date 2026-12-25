@@ -1,1 +1,6 @@
-{}
+{
+  "Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.": "Tus favoritos están llenos (%d): quita una ☆ para añadir otra.",
+  "Il faut une connexion internet pour télécharger un instrument réel.": "Hace falta conexión a internet para descargar un instrumento real.",
+  "Arrêter le téléchargement": "Detener la descarga",
+  "Connexion internet nécessaire": "Se necesita internet"
+}

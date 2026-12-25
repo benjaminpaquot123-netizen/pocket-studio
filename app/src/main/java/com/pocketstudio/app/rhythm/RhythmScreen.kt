@@ -1327,6 +1327,7 @@ private fun StepGrid(
                             val of = rollStep
                             val spreadsTo = project.drums.lanes[lane].loopSteps(project.drums.steps).coerceAtMost(project.drums.steps)
                             RollMenu(sheetHit, of % per + 1, close = { rollStep = -1 },
+                                softenAll = if (tutoActive) com.pocketstudio.app.tuto.TutoHints.soften?.invoke(project)?.takeIf { !it.cells[lane].isNullOrEmpty() && it.cells.values.sumOf { c -> c.size } > 1 }?.all else null,
                                 force = { actions.setHitVelocity(of, it) }, roll = { n, r -> actions.setRoll(of, n, r) }, burst = { actions.burst(of, it) },
                                 chance = { actions.setHitChance(of, it) }, simple = simple,
                                 offset = { actions.setHitOffset(of, it) },
@@ -1560,6 +1561,8 @@ private fun RollMenu(
     roomFor: (Int) -> Boolean = { true },
     /** The hit early or late, in ms (tour 9, D04: the uk_garage « caisse en retard » is done from this sheet). */
     offset: (Float) -> Unit = {},
+    /** C18T-29, V1-021: a tutorial step with several of this pad's hits to soften: all of them, in one gesture. */
+    softenAll: (() -> Unit)? = null,
 ) {
     val chips = pillColors()
     ScaledDropdownMenu(expanded = true, onDismissRequest = close, modifier = Modifier.testTag("roll_menu")) {
@@ -1578,6 +1581,7 @@ private fun RollMenu(
                     FilterChip(selected = kotlin.math.abs(hit.velocity - v) < 0.05f, onClick = { force(v) }, label = { Text(label) }, colors = chips,
                         modifier = Modifier.testTag("roll_force_${(v * 10).roundToInt()}"))
                 }
+                softenAll?.let { all -> FilterChip(selected = false, onClick = all, label = { Text(tr("Tous doux")) }, colors = chips, modifier = Modifier.testTag("roll_soften_all")) }
             }
             // Tour 9, D04: the long press is where testers look for a hit's settings; its timing is here too (in every mode).
             LabeledSlider(tr("Décalage du coup %d", beatStep), "%+d ms".format(hit.offset.roundToInt()), hit.offset,

@@ -13,8 +13,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -221,6 +223,18 @@ internal object CutVisits {
     /** C18-remix-131: [heard] goes on, and [loop] goes round after it; false when [heard] is not what is heard. */
     fun loopHeard(actions: StemBoardActions, heard: StemSelection, loop: StemSelection): Boolean = router(actions)?.loopHeard(heard, loop) == true
 
+    /** V1-147: whether « Dans le morceau » has places to offer: a song's parts, or a project's morceau. */
+    fun asksPlace(actions: StemBoardActions): Boolean = router(actions) != null || actions.songParts().isNotEmpty()
+
+    /** The place of [sel] in the song: null when it has none here ([StemBoardRouter.placeOf]). */
+    fun ownPlace(actions: StemBoardActions, sel: StemSelection): StemDestination.Track? {
+        val board = router(actions) ?: return StemDestination.Track()
+        return board.placeOf(sel)?.let { StemDestination.Track(atStep = it) }
+    }
+
+    /** The step the song plays now, null when it does not. */
+    fun songStep(actions: StemBoardActions): Int? = router(actions)?.songStep()
+
     /**
      * Whether one of [sels] is on a pad. The project's own board looks at its pads (C18-remix-21, C18-remix-63: a send
      * refused, or taken back since, put nothing there); another one is known by what was sent.
@@ -254,5 +268,36 @@ fun PadsAgainDialog(several: Boolean, onSend: () -> Unit, onDismiss: () -> Unit)
         confirmButton = { TextButton(onClick = onSend, modifier = Modifier.testTag("cut_pads_again_yes")) { Text(tr("Envoyer encore")) } },
         dismissButton = { TextButton(onClick = onDismiss, modifier = Modifier.testTag("cut_pads_again_no")) { Text(tr("Annuler")) } },
         modifier = Modifier.testTag("cut_pads_again"),
+    )
+}
+
+/**
+ * V1-147: « Dans le morceau » asks where before anything is placed: a part of the song, the piece's own place, where
+ * the song plays now, or its start when it has no part. [sels] start there; « Annuler » places nothing.
+ */
+@Composable
+internal fun SongPlaceDialog(actions: StemBoardActions, sels: List<StemSelection>, onPick: (StemDestination.Track) -> Unit, onDismiss: () -> Unit) {
+    val parts = remember { actions.songParts() }
+    val own = remember { sels.firstOrNull()?.let { CutVisits.ownPlace(actions, it) } }
+    val here = remember { CutVisits.songStep(actions) }
+    ScaledAlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(if (parts.isEmpty()) tr("Où le poser ?") else tr("Dans quelle partie ?")) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                @Composable
+                fun place(label: String, tag: String, dest: StemDestination.Track) = OutlinedButton(
+                    onClick = { onPick(dest) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag(tag),
+                ) { Text(label, textAlign = TextAlign.Center) }
+                own?.let { place(if (sels.size > 1) tr("À leur place dans la chanson") else tr("À sa place dans la chanson"), "song_place_own", it) }
+                here?.let { place(tr("Là où joue le morceau"), "song_place_here", StemDestination.Track(atStep = it)) }
+                if (parts.isEmpty()) place(tr("Au début du morceau"), "song_place_start", StemDestination.Track(atStep = 0))
+                // With its place in the song, as the workshop's parts: a part that comes back has the same name.
+                parts.forEachIndexed { i, (name, step) -> place("${i + 1}. $name", "song_place_part_$i", StemDestination.Track(atStep = step)) }
+            }
+        },
+        confirmButton = {},
+        dismissButton = { TextButton(onClick = onDismiss, modifier = Modifier.testTag("song_place_cancel")) { Text(tr("Annuler")) } },
+        modifier = Modifier.testTag("song_place"),
     )
 }

@@ -1,1 +1,14 @@
-{}
+{
+  "Écouté seul : %s": "%s speelt apart",
+  "Arrêter et garder ma prise": "Stoppen en mijn opname bewaren",
+  "Cette piste enregistre": "Dit spoor neemt op",
+  "Choisir où elle joue (mode Pro)": "Kiezen waar het speelt (Pro-modus)",
+  "Elles sont dans le Remix": "Ze staan in de Remix",
+  "L'Acid 303 est déjà là : voici sa page.": "De Acid 303 is er al: dit is zijn pagina.",
+  "La batterie est la base du morceau : elle garde son nom et ne se supprime pas. Tu peux la couper ou changer ses sons.": "De drums zijn de basis van het nummer: ze houden hun naam en kunnen niet worden verwijderd. Je kunt ze dempen of hun geluiden wijzigen.",
+  "La voix et les pistes de la chanson": "De stem en de sporen van het nummer",
+  "Supprimer la piste": "Spoor verwijderen",
+  "Ta prise est en cours. Tu peux l'arrêter et la garder, ou supprimer la piste avec elle.": "Je opname loopt. Je kunt hem stoppen en bewaren, of het spoor met de opname verwijderen.",
+  "En haut, ● enregistre tout de suite avec le micro.": "Bovenaan neemt ● meteen op met de microfoon.",
+  "Mon projet garde son tempo (%s)": "Mijn project houdt zijn tempo (%s)"
+}

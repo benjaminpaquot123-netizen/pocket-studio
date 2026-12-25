@@ -6,6 +6,6 @@
   "Notes en trop : %d.": "نغمات زائدة: %d.",
   "Canaux sans piste libre : %d.": "قنوات بلا مسار فارغ: %d.",
   "Notes de batterie sans pad : %d.": "نغمات طبول بلا باد: %d.",
-  "Pads 9 à 16 tous pris : dans Rythme, vide un de ces pads (son et coups, partout).": "البادات من 9 إلى 16 مستخدمة كلها: في الإيقاع، أفرغ واحد منها (الصوت والضربات، في كل مكان).",
-  "Pads 9 à 16 tous pris : dans Batterie, vide un de ces pads (son et coups, partout).": "البادات من 9 إلى 16 مستخدمة كلها: في الطبول، أفرغ واحد منها (الصوت والضربات، في كل مكان)."
+  "Pads 9 à 16 tous pris : dans Rythme, vide un de ces pads (son et coups, partout).": "البادات من 9 إلى 16 مستخدمة كلها: في الإيقاع، أفرغ واحدًا منها (الصوت والضربات، في كل مكان).",
+  "Pads 9 à 16 tous pris : dans Batterie, vide un de ces pads (son et coups, partout).": "البادات من 9 إلى 16 مستخدمة كلها: في الطبول، أفرغ واحدًا منها (الصوت والضربات، في كل مكان)."
 }

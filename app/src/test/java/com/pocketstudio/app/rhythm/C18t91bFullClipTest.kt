@@ -4,6 +4,7 @@ import com.pocketstudio.app.record.TakeSource
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.model.*
+import com.pocketstudio.model.i18n.tr
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -27,10 +28,10 @@ class C18t91bFullClipTest {
     fun aNoteAddedToAFullClipDropsNoOther() {
         val full = (0 until 256).flatMap { s -> listOf(Note(s * 24, 12, 60), Note(s * 24, 12, 64)) }
         val vm = vm { it.copy(synthNotes = NoteClip(256, full)) }
-        val last = vm.project.value.synthNotes.notes.last()
         assertEquals(512, vm.project.value.synthNotes.notes.size)
         vm.addNote(Note(0, 12, 72))
-        assertTrue("the last note went without a word (${vm.notice.value})", last in vm.project.value.synthNotes.notes || vm.notice.value != null)
+        assertEquals("the notes of before, all of them", full.toSet(), vm.project.value.synthNotes.notes.toSet())
+        assertEquals(tr("La boucle est pleine (%d notes) : efface des notes pour en ajouter.", 512), vm.notice.value)
     }
 
     private fun fullClip() = NoteClip(256, (0 until 256).flatMap { s -> listOf(Note(s * 24, 12, 60), Note(s * 24, 12, 64)) })

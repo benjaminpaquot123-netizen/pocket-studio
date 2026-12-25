@@ -110,14 +110,22 @@ class C18t91bPadsTakeTest {
         assertNotNull("the pads are kept: ${vm.sampleTask.value}, ${vm.notice.value}", padsTrack(vm.project.value))
     }
 
-    /** Eight audio tracks, all empty: the pads of the take go on one of them. */
+    /** Eight audio tracks, seven of them with a sound: the pads of the take go on the empty one, the seven keep theirs. */
     @Test
     fun thePadsOfATakeUseAnEmptyAudioTrack() {
-        val vm = live { v -> repeat(8) { v.addAudioTrack() } }
-        assertEquals(AudioTrack.MAX, vm.project.value.audioTracks.size)
+        val vm = live { v ->
+            repeat(8) { v.addAudioTrack() }
+            v.session.edit { p ->
+                p.copy(audioTracks = p.audioTracks.mapIndexed { i, t -> if (i == 4) t else t.copy(clip = AudioClip("taken-$i.wav", "Son $i", seconds = 2.0)) })
+            }
+        }
+        val before = vm.project.value.audioTracks
+        assertEquals("tracks", AudioTrack.MAX, before.size)
+        assertEquals("the empty one", listOf(4), before.indices.filter { before[it].clip == null })
         take(vm, 0, pad = 0)
-        settle(vm) { vm.project.value.audioTracks.any { it.clip != null } || vm.notice.value != null }
-        assertTrue("said: ${vm.notice.value}", vm.project.value.audioTracks.any { it.clip != null })
+        settle(vm) { vm.project.value.audioTracks[4].clip != null || vm.notice.value != null }
+        val after = vm.project.value.audioTracks
+        assertNotNull("said: ${vm.notice.value}", after[4].clip)
+        assertEquals("the seven others", before.filterIndexed { i, _ -> i != 4 }, after.filterIndexed { i, _ -> i != 4 })
     }
-
 }

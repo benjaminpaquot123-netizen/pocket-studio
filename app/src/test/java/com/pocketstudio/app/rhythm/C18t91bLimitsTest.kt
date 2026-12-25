@@ -12,6 +12,7 @@ import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.*
+import com.pocketstudio.model.i18n.tr
 import java.io.File
 import java.time.Duration
 import kotlin.math.PI
@@ -19,7 +20,6 @@ import kotlin.math.exp
 import kotlin.math.sin
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -122,7 +122,7 @@ class C18t91bLimitsTest {
     fun aMidiFileTooLongSaysWhatWasLeftOut() {
         val vm = imported(oneNoteABar(listOf(16, 16)), song = true)
         assertEquals("the first 16 bars", 16, vm.project.value.synthNotes.notes.size)
-        assertNotNull("half of the file is missing and nothing says so", vm.notice.value)
+        assertTrue("what was left out: ${vm.notice.value}", tr("Notes en trop : %d.", 16) in vm.notice.value.orEmpty())
     }
 
     /** A MIDI file with nine channels of notes, as the app itself writes: one is left out, and the user is told. */
@@ -138,7 +138,7 @@ class C18t91bLimitsTest {
         assertEquals("channels written by the app", 9, written)
         val vm = imported(p, song = false)
         assertEquals("tracks in the project", 8, vm.project.value.instrumentTracks.size)
-        assertNotNull("a whole channel is missing and nothing says so", vm.notice.value)
+        assertTrue("what was left out: ${vm.notice.value}", tr("Canaux sans piste libre : %d.", 1) in vm.notice.value.orEmpty())
     }
 
     @Test

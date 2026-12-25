@@ -49,11 +49,10 @@ object Slicer {
         }
     }
 
-    /** The attacks [found] with the cuts [placed] by hand, [max] at most: an attack on a placed cut is that cut. */
+    /** The attacks [found] with the cuts [placed] by hand, [max] at most: an attack on a placed cut is that cut. The cuts by hand all stay, only attacks give way. */
     fun withPlaced(found: List<Float>, placed: List<Float>, max: Int): List<Float> {
-        val own = placed.take((max - 1).coerceAtLeast(0))
-        val others = found.filter { f -> f <= 0f || own.none { abs(it - f) < SAME } }
-        return (others.take((max - own.size).coerceAtLeast(1)) + own).sorted()
+        val others = found.filter { f -> f <= 0f || placed.none { abs(it - f) < SAME } }
+        return (others.take((max - placed.size).coerceAtLeast(1)) + placed).sorted()
     }
 
     /** Two cuts nearer than this are the same one. */

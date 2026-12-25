@@ -6,6 +6,7 @@ import com.pocketstudio.model.AcidSound
 import com.pocketstudio.model.AcidStep
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.LiveSlots
+import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.SoundLibrary
 import com.pocketstudio.model.i18n.tr
 
@@ -27,6 +28,7 @@ internal fun RhythmViewModel.generateAcidBody() {
     // In the song's key (and with its style's feel), as the assistant's generator: no wrong note.
     session.edit { com.pocketstudio.model.WizardAcid.generatedIn(it) }
     pushAcid(project.value.acid)
+    if (project.value.acid.root != before.root) sendHeardLine()
     // T17-42: a line was written there: said replaced, with « Annuler ».
     if (before.steps.take(before.length).any { it.gate } && project.value.acid != before) saidDone(tr("Nouveau pattern : il remplace l'ancien."))
 }
@@ -76,6 +78,19 @@ internal fun RhythmViewModel.shiftAcidRootBody(semitones: Int) {
 
 internal fun RhythmViewModel.setAcidDensityBody(density: Float) {
     session.edit("acid-density") { p -> p.copy(acid = p.acid.copy(density = density)) }
+}
+
+/** The step the card shows: [selected], or the first one when the line on screen is shorter (another part shown while playing). */
+internal fun stepOnLine(selected: Int, line: AcidPattern): Int = if (selected < line.length) selected else 0
+
+/** The root all parts share has moved and another part plays: its line, written again around the new root, goes to the engine too. */
+private fun RhythmViewModel.sendHeardLine() {
+    if (!NativeEngine.isAvailable || !waitsFor(LiveSlots.ACID)) return
+    val p = project.value
+    val scene = sceneOfSlot(p, LiveSlots.ACID) ?: return
+    val part = playingPart()?.takeIf { scene == it.scene || scene == it.sceneFor(SongPart.ACID) }
+    val line = if (part != null) viewOf(p, part.scene, part).acid else viewOf(p, scene, null).acid
+    line.steps.forEachIndexed { i, s -> NativeEngine.setAcidStep(i, s.pack()) }
 }
 
 /** The acid line to the engine: its notes (unless [editsWait]), root and knobs ([keep]: knobs left as they are). */

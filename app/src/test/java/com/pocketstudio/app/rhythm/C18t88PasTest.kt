@@ -160,9 +160,12 @@ class C18t88PasTest {
         val before = own.root + 7
         vm.generateAcid()
         val now = vm.project.value.scenes[1].acid
+        val sent = line.steps[0]
+        vm.togglePlay()
+        org.robolectric.shadows.ShadowLooper.idleMainLooper(1, java.util.concurrent.TimeUnit.SECONDS)
         assertTrue("the root has moved", now.root != own.root)
         assertEquals("the note of B, written", before, now.root + now.steps[0].note + 12 * now.steps[0].octave)
         assertEquals("the root the engine has", now.root, line.root)
-        assertEquals("the first note of B in the engine", now.steps[0].pack(), line.steps[0])
+        assertEquals("the first note of B in the engine", now.steps[0].pack(), sent)
     }
 }

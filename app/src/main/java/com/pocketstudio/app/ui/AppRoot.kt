@@ -3983,7 +3983,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                 acid = project.acid,
                                 playing = transport.playing,
                                 currentStep = heardStep(rhythmVm, live, com.pocketstudio.model.LiveSlots.ACID),
-                                selected = selected,
+                                selected = com.pocketstudio.app.rhythm.stepOnLine(selected, project.acid),
                                 actions = AcidActions(
                                     togglePlay = rhythmVm::togglePlay,
                                     generate = rhythmVm::generateAcid,

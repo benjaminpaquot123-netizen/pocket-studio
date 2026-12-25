@@ -2,7 +2,7 @@
 
 Base : intégration `62be7f230ea6d93657cd514283a9e3b99fe7f1fd`. Branche `eq/paquet-52`. Discussion TRAIN-A.
 
-**État, 2026-12-25, 01:25Z : débloqué par le chef (§ 3), assemblage en cours. Rien n'est encore entré ; aucun pré-vol de paquet, aucune CI.**
+**État, 2026-12-25, 10:30Z : assemblé, 23 zones entrées, aucun lot décroché ; six morceaux de pré-vol verts, reste `prevol-controles`, puis la CI. Voir la dernière section ; les §§ 1 à 4 sont l'histoire du début.**
 
 ## 1. Ce qui est fait
 - Les neuf têtes de la fiche sont aux sha dits, toutes relues « 0 bloquant, 0 grave ».
@@ -160,7 +160,23 @@ Tri fait par script sur l'historique, puis à la main pour (c). Limite : le scri
 
 - `2dd2b81549` : **cinq morceaux verts sur cinq**, tampons poussés : `filtres` (2005 s), `prevol-classes` (1310 s), `prevol-garde` (1275 s), `prevol-modele` (424 s), `rejeux-1` (3391 s). Depuis, des textes sous `docs/` seulement.
 - Pas joués : `traces`, `prevol-controles` (le dernier, sur la tête finale), CI. Le balayage du tuto vert date de `e8c885a283` : depuis, un seul fichier de code a changé, un test (`C18t56PliTest.kt`), rien dans l'appli.
-- Juge sur `69d66c1312` : 1306 écarts, contre 1192 à la dernière trace du portail (`portail/2026-12-24-c18t-44`). Sans boost, `traces` sera donc refusé : le portail refuse un juge qui monte.
+- Juge sur `69d66c1312` : la première écriture disait « 1306 écarts, contre 1192 ». **Chiffre faux** : 1306 venait d'un script de cette discussion, qui compte les paires brutes sans retirer celles que le juge excuse. Le vrai juge, lu dans le journal du portail : **1225 contre 1192** (`portail/2026-12-24-c18t-44`), une hausse de 33 et non de 114. Il montait quand même : sans boost, `traces` aurait été refusé.
 - Dette : **155 des 174 restent** : 136 de (b), 16 de (c), 3 de (d). Les rejeux de (b) continuent.
 - Dette (c), tests neufs joués sur le code d'avant la réparation (fait pour ce journal, le juge ne l'accepte pas) : rouges sur `56bfafe92c` (1), `3a607da81a` (3), `66f9060a3b` (4), `cec0fa6859` (1). `9418fd6563` : son test nomme une constante que la réparation ajoute, il ne compile pas avant ; pas de rouge possible ainsi.
 - Preuves écrites pour les réparations du paquet 50 : `PAQUET-50.md` § 5.1 à 5.7.
+
+## Étape 4, traces et dette, 2026-12-25 (10:25Z)
+
+- `traces` **vert** sur `7563869b2b`, 23 zones sur 23, en 1998 s, avec `PS_JUGE_BOOST=1` pour ce seul morceau (accord du chef, ligne « boost: actif 2026-12-25 » de l'intégration). Le journal du portail ne dit qu'un assouplissement, la montée du juge ; ni siège du tuto reporté, ni état écrit par un lot, ni capture sautée. Le chef a confirmé après la correction du chiffre.
+- Vrai juge (`verifie-chantier.py`, résumé de la trace `2026-12-25-t18-01`) après trois preuves de plus (`98c581c`, `116a7f7`, `a4edfae`) : **1219 écarts**, soit 27 de plus que 1192.
+- **Des 174 : 25 soldés, 149 non prouvés, 0 rouge** sur la tête. Les 149 : 130 de (b), 16 de (c), 3 de (d). « Non prouvé » veut dire : le test est vert aujourd'hui, mais personne n'a montré qu'il était rouge avant la réparation d'une façon que le juge accepte.
+- Quatre des 16 de (c) ont quand même un rouge vu, le test neuf joué sur l'ancien code : `56bfafe`, `3a607da`, `66f9060`, `cec0fa6`, rangés dans `rouges-constates/`. Le juge ne les solde pas.
+- Rejoués sur leur parent sans rouge : **non prouvés, à ne pas compter comme réparés.** Le code reste, rien n'est cassé.
+  - `2522f0e` et `3d4cfef` (C18T-33, C18-remix-90) : supprimer une chanson séparée en touchant « Supprimer » très vite. L'utilisateur pourrait effacer avant d'avoir lu « Ses bouts de l'atelier partiront avec elle ». Le test ne touche pas assez vite pour le montrer. `3d4cfef` corrige aussi un texte turc.
+  - `b96f668` (C18T-40) : dans le rapport de bug public, une ligne sur la bibliothèque de l'appli. L'utilisateur verrait le nom de cette bibliothèque masqué, donc une cause de panne moins lisible.
+  - `02c0184` (C18T-34), d'abord dans ce groupe, est prouvé depuis.
+- Anciens tests alignés sans code, dette écrite avec la phrase nouvelle :
+  - `3296fd4` (`C18t25PartSheetTest`), C18-rythme-428 : « Un fondu va au bout de sa partie, même après la mesure 256 ; au-delà de ce qu'une courbe sait tenir (1024 mesures en 4/4), la fiche donne cette limite. »
+  - `4940ddc` (`WhereUsedBadgeTest`), V1-213 : « Je lis un message sur un pad : il précise « pad du Live » ou « pad de Batterie ». »
+- **Toujours ouverts, non réparés par ce paquet** : C18-remix-35 et C18-rythme-423 (tests retirés par `a9fe88c` et `be57cc6`).
+- Pas encore joués : une partie des rejeux de (b), et les tests neufs de `23cc847`, `5ccf7e0`, `2522f0e`, `3d4cfef`, `b96f668` sur l'ancien code. Ils se jouent pendant la CI ; un vrai rouge y vaut un rouge de pré-vol.

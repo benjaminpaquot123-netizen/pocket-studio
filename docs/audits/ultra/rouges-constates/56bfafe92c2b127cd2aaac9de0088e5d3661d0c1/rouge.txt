@@ -1,0 +1,6 @@
+Test neuf joué sur l'ancien code (le juge ne solde pas ce dossier : le test est né dans le commit de réparation).
+réparation : 56bfafe92c2b127cd2aaac9de0088e5d3661d0c1
+ancien code : 6d06a587917cbcc47eabf47d9d67f7c8aceff805, avec le seul fichier de test pris dans la réparation, dans une copie jetable
+joué le : 2026-12-25
+rouges là : C18t55ShareTest#noLimiterStandsOnTheWavLineInBigText
+sur la tête du paquet : vert, dans les classes jouées sur 2dd2b81549 ou e8c885a283

@@ -48,6 +48,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.pocketstudio.app.AppInfo
 import com.pocketstudio.ui.LocalFolding
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.NeonCard
@@ -166,12 +167,11 @@ class BenTestActivity : ComponentActivity() {
         Robot.start(application)
     }
 
-    /** « 0.9.129 abc1234 »: the app's versionName and its short commit, for « Moteur seul »'s report lines (MS29-04). */
+    /** « 37.7.44 abc1234 »: the app's number ([AppInfo], as every report) and its short commit, for « Moteur seul »'s report lines (MS29-04). */
     private fun versionMoteurSeul(): String {
         val id = resources.getIdentifier("bentest_commit", "string", packageName)
         val commit = if (id != 0) getString(id) else ""
-        val nom = runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull()
-        return MoteurSeul.version(nom, commit)
+        return MoteurSeul.version(AppInfo.versionName, commit)
     }
 
     private fun send() {

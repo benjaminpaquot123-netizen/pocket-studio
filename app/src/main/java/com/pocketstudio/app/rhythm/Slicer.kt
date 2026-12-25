@@ -4,6 +4,7 @@ import com.pocketstudio.model.i18n.tr
 
 import com.pocketstudio.model.DrumPattern
 import com.pocketstudio.model.PadSample
+import com.pocketstudio.model.takeWhole
 import kotlin.math.abs
 
 enum class SliceMode {
@@ -50,7 +51,7 @@ object Slicer {
             val pad = firstPad + i
             if (pad >= DrumPattern.PAD_COUNT) return@mapIndexedNotNull null
             val end = cuts.getOrElse(i + 1) { 1f }
-            pad to PadSample(file = source.file, name = "${source.name.take(34)} ${i + 1}", start = start, end = end, gain = source.gain)
+            pad to PadSample(file = source.file, name = "${source.name.takeWhole(34)} ${i + 1}", start = start, end = end, gain = source.gain)
         }
     }
 

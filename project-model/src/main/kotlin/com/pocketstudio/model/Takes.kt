@@ -87,9 +87,14 @@ fun Project.withTake(take: PendingTake): Project {
     val track = p.audioTracks.first { it.id == take.track }
     val previous = track.clip
     if (previous?.file == take.file) return p
+    // Bars sung again that go into no voice ([passageBase]: over a loop stretched to the tempo): what the
+    // track plays stays, whatever it is by now, and they wait in « Prises ».
+    if (previous != null && take.punch != null) return p.withKeptTake(take)
     if (previous != null && previous.file != take.replaces) return this
     val sameAnchor = previous != null && previous.song == take.song
     val bars = AudioClip.barsFor(take.seconds, take.bpm, beatsPerBar)
+    val home = if (take.song) null else take.scene
+    val (heard, instead) = if (home == null) p to null else p.broughtHome(take.track, home, previous)
     val clip = (previous ?: AudioClip(take.file, take.name)).copy(
         file = take.file,
         name = take.name,
@@ -99,18 +104,21 @@ fun Project.withTake(take: PendingTake): Project {
         loopSteps = bars * stepsPerBar,
         once = if (sameAnchor) previous!!.once else !take.song,
         bpm = take.bpm,
-        scene = if (take.song) null else take.scene,
+        scene = home,
+        instead = instead ?: previous?.instead?.takeIf { previous.scene == home },
         // « Décaler la prise » corrects the latency: the new take needs it too. What a cut of the
         // old take left in its offset belonged to that recording only.
         offsetMs = previous?.manualOffsetMs ?: 0f,
         nudgeMs = null,
+        // C18-rythme-326: a voice keeps its speed, even in the place of a loop that followed the tempo.
+        fit = false,
         // n° 18 (round 2): « Prise 3 », after every take the track keeps.
         take = track.nextTake(),
     )
     // The take it replaces stays one touch away (« Prise précédente »), the older ones in the take picker.
     val kept = if (previous != null) listOf(previous) + track.otherTakes else track.otherTakes
     // A take on a frozen track's audio is a take: no longer the frozen sound (the notes play again).
-    return p.withAudioTrack(track.copy(clip = clip, previous = kept.firstOrNull(), older = kept.drop(1), frozenFrom = null, frozenSignature = 0))
+    return heard.withAudioTrack(track.copy(clip = clip, previous = kept.firstOrNull(), older = kept.drop(1), frozenFrom = null, frozenSignature = 0, frozenContext = null))
 }
 
 /**
@@ -134,13 +142,17 @@ fun Project.passageForgets(id: Int): AudioClip? {
 /**
  * The recording the passage of [take] goes into: the clip playing when it is the one that was sung
  * again (set otherwise, or its sound edited in place, meanwhile), else that one as it was (another
- * sound took its place, or the track was emptied). Null without its track, or for a plain take.
+ * sound took its place, or the track was emptied). Null without its track, for a plain take, or over a
+ * loop stretched to the tempo: its file is at another speed than what was sung.
  */
 fun Project.passageBase(take: PendingTake): AudioClip? {
     val sung = take.punch?.clip ?: return null
     val track = audioTracks.firstOrNull { it.id == take.track } ?: return null
-    return track.clip?.takeIf { it.isStill(sung) } ?: sung
+    return (track.clip?.takeIf { it.isStill(sung) } ?: sung).takeIf { !it.stretchedAt(take.bpm) }
 }
+
+/** It plays stretched in a project at [projectBpm], by more than a hair: its file and what is heard are at two speeds. */
+private fun AudioClip.stretchedAt(projectBpm: Double): Boolean = follows && AutoTempo.needsFit(bpm, projectBpm)
 
 /** The same recording as [other], from the same moment to the same moment (its sound may have been normalised). */
 private fun AudioClip.isStill(other: AudioClip): Boolean =
@@ -154,7 +166,8 @@ fun Project.withPassage(take: PendingTake, base: AudioClip, file: String, second
     val track = audioTracks.firstOrNull { it.id == take.track } ?: return this
     val kept = listOfNotNull(track.clip) + track.otherTakes
     // Round 2, n° 18: the passage sung again is a take of its own, numbered after the others.
-    val clip = base.copy(file = file, seconds = seconds, take = track.nextTake()).startedEarlier(leadSeconds, take.bpm, stepsPerBar)
+    // V1-231: named as sung again, not as the take it completes.
+    val clip = base.copy(file = file, name = take.name, seconds = seconds, take = track.nextTake()).startedEarlier(leadSeconds, take.bpm, stepsPerBar)
     return withAudioTrack(track.copy(clip = clip, previous = kept.firstOrNull(), older = kept.drop(1)))
 }
 

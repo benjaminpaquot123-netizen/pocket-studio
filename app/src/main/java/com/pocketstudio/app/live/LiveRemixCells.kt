@@ -13,8 +13,12 @@ import com.pocketstudio.engine.NativeSample
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.RemixCell
 import com.pocketstudio.model.Scene
+import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.variedFrom
+import com.pocketstudio.model.newScene
+import com.pocketstudio.model.withScene
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -186,7 +190,7 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
         vm.session.edit { q ->
             // Remix audit 1215, X7: the workshop piece's colour, kept by the cell.
             val cell = RemixCell(scene, sample.file, sample.name, bars, bpm.takeIf { it > 0.0 } ?: 0.0, stem, fromSeconds, color = color, beats = RemixCell.beatsOf(p.beatsPerBar))
-            withBrickFor(q, scene, sample.name).copy(remix = q.remix.withCell(scene, cell))
+            withBrickFor(q, scene, sample.name).copy(remix = q.remix.withCell(scene, cell), song = songHearing(q, scene))
         }
         push(vm.project.value)
         vm.liveRemixPushed()
@@ -216,6 +220,19 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
 
     companion object {
         /**
+         * C18T-N6: the song once brick [scene] gets a cell, its first one or another (C18T-N12: a project saved before
+         * that repair has its cell already, and still played the old one). « Variation » keeps the passage of the brick a part came
+         * from (`play["remix"]`): that old cell went on playing, unlit, under the one just put here. A passage launched from a
+         * brick of another kind in a take is the user's choice: it stays.
+         */
+        internal fun songHearing(p: Project, scene: Int): List<SongPart> {
+            return p.song.map { part ->
+                val old = part.play[SongPart.REMIX]
+                if (part.scene != scene || old == null || !p.variedFrom(scene, old)) part else part.withScene(SongPart.REMIX, scene)
+            }
+        }
+
+        /**
          * Lot REMIX-3 (LP-01): brick [scene] made to exist for its remix cell. A project with fewer
          * bricks grows to it, and an empty brick with no name takes the passage's [name]: an empty
          * unnamed brick at the end is tidied away on every edit, which left the cell « vide » and
@@ -241,11 +258,13 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
 
         /**
          * What the grid shows for [cell] (LP-01): « Voix · 4 », and « Voix 2 · 4 » for the second
-         * piece of the same stem, so two bricks never read the same.
+         * piece of the same stem, so two bricks never read the same. A piece given its own name shows it (AIL-44).
          */
         fun gridLabel(cell: RemixCell): String {
-            if (cell.stem == RemixCell.WHOLE) return "${com.pocketstudio.model.DefaultNames.shownSample(cell.name)} · ${cell.bars}"
-            val number = Regex("^${Regex.escape(StemRouting.stemFrench(cell.stem))} (\\d{1,4})$").matchEntire(cell.name)?.groupValues?.get(1)
+            val stem = StemRouting.stemFrench(cell.stem)
+            val number = Regex("^${Regex.escape(stem)} (\\d{1,4})$").matchEntire(cell.name)?.groupValues?.get(1)
+            val named = cell.name.isNotBlank() && cell.name != stem && number == null
+            if (cell.stem == RemixCell.WHOLE || named) return "${com.pocketstudio.model.DefaultNames.shownSample(cell.name)} · ${cell.bars}"
             return "${StemRouting.stemLabel(cell.stem)}${number?.let { " $it" } ?: ""} · ${cell.bars}"
         }
 
@@ -268,7 +287,7 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
 
         /** [p]'s bricks, with empty ones added until brick [scene] exists. */
         private fun grownTo(p: Project, scene: Int): List<Scene> =
-            p.allScenes.let { all -> all + List((scene + 1 - all.size).coerceAtLeast(0)) { Scene() } }
+            p.allScenes.let { all -> all + List((scene + 1 - all.size).coerceAtLeast(0)) { p.newScene() } }
 
         /** [name] as a brick's name: one line, not too long. */
         private fun labelOf(name: String) = name.replace(Regex("\\s+"), " ").trim().take(Scene.MAX_LABEL)

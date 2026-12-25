@@ -40,7 +40,9 @@ class Tour8RepeatsGreyedWhyTest {
         }
         val text = compose.onNodeWithTag("song_repeats_help", useUnmergedTree = true).fetchSemanticsNode()
             .config[SemanticsProperties.Text].joinToString("") { it.text }
-        assertTrue("the help under greyed − / + must say why (a length given, « conseillée »): $text", "Gris" in text && "conseillée" in text)
+        // V1-161 (C18T-45) replaces « Gris : durée fixée (conseillée ou Live) » (a length of its own is no longer grey):
+        // « L'aide des répétitions dit en mots simples pourquoi les boutons − et + sont gris. »
+        assertTrue("the help under − / + must say in plain words why they are grey: $text", "gris" in text && "une seule fois" in text)
         // Under the parts' − / + (« juste sous les −/+ »), never above them: above, it pushed the first part off a
         // phone's screen (SpacesTest, CI 380).
         val help = compose.onNodeWithTag("song_repeats_help", useUnmergedTree = true).getUnclippedBoundsInRoot()

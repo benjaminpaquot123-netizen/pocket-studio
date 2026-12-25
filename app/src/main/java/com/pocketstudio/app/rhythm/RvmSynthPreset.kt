@@ -1,0 +1,43 @@
+package com.pocketstudio.app.rhythm
+
+import androidx.lifecycle.viewModelScope
+import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.InstrumentTrack
+import com.pocketstudio.model.SoundLibrary
+import com.pocketstudio.model.SynthPatch
+import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.track
+import kotlinx.coroutines.launch
+
+// Synth preset. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
+
+/**
+ * A sound of the synth's list on the selected track. Audit 01 (G1): a track played by a sound
+ * file, a pack's instrument, the 808 or a General MIDI instrument goes to the synth too (in
+ * the same undo step), or the sound chosen would never be heard.
+ */
+/** [name]: the sound's (a library preset's in French, or a kept sound's), which a track named by the app takes. */
+internal fun RhythmViewModel.applySynthPresetBody(patch: SynthPatch, key: String?, name: String?, say: Boolean, hear: Boolean) {
+    if (refusedFrozen(track)) return
+    val other = currentTrack.engine != InstrumentTrack.ENGINE_SYNTH || currentTrack.instrument != null
+    editTrack(key) { it.copy(synth = patch, engine = InstrumentTrack.ENGINE_SYNTH, instrument = null, name = name?.let { n -> followingName(it, n) } ?: it.name) }
+    pushSynth(currentTrack.synth)
+    if (other) {
+        pushInstrument()
+        pushSampled()
+        pushMulti()
+        pushPlaits()
+        releaseUnusedFonts()
+        freeMulti()
+    }
+    // SEA-38: a sound picked by the user (named, or « au hasard ») is heard at once, as a Plaits one is.
+    if ((say || hear) && NativeEngine.isAvailable && !_transport.value.playing) {
+        viewModelScope.launch {
+            kotlinx.coroutines.delay(30)
+            if (NativeEngine.isAvailable) previewNote(60)
+        }
+    }
+    if (say && name != null) saidDone(tr("Nouveau son : %s", com.pocketstudio.model.DefaultNames.shown(name)))
+}
+
+internal fun RhythmViewModel.randomSynthBody() = applySynthPreset(SoundLibrary.randomSynth(), hear = true)

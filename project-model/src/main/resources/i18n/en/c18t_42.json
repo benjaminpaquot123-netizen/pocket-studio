@@ -1,1 +1,12 @@
-{}
+{
+  "Trop long pour un instrument : %s au plus. Choisis un bout plus court.": "Too long for an instrument: %s at most. Choose a shorter piece.",
+  "Trop long pour ta bibliothèque : %s au plus. Choisis un bout plus court.": "Too long for your library: %s at most. Choose a shorter piece.",
+  "Trop long pour une case du Live : %s au plus. Choisis un bout plus court.": "Too long for a Live cell: %s at most. Choose a shorter piece.",
+  "Le pad %1$s tient maintenant « %2$s » : il n'est pas remplacé.": "Pad %1$s now holds “%2$s”: it is not replaced.",
+  "Mis à jour : pad %s.": "Pad %s is up to date.",
+  "Ancien son gardé : pad %s.": "Old sound kept: pad %s.",
+  "Annulé, bouts retirés : %d.": "Undone, pieces taken out: %d.",
+  "1 phrase plus courte est restée de côté.": "1 shorter phrase was left out.",
+  "Phrases plus courtes laissées de côté : %d.": "Shorter phrases left out: %d.",
+  "Pad %s": "Pad %s"
+}

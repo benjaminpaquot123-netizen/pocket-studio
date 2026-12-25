@@ -56,7 +56,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -232,7 +234,7 @@ fun TrackBar(
                     ui.changeSound?.let { change ->
                         DropdownMenuItem(text = { Text(tr("Changer le son")) }, onClick = { menuFor = null; change(t.id) }, modifier = Modifier.testTag("track_menu_sound"))
                     }
-                    ui.soundSettings?.let { settings ->
+                    ui.soundSettings?.takeIf { hasOwnSettings(t) }?.let { settings ->
                         DropdownMenuItem(text = { Text(tr("Régler le son (filtre, enveloppe…)")) }, onClick = { menuFor = null; settings(t.id) }, modifier = Modifier.testTag("track_menu_settings"))
                     }
                     DropdownMenuItem(text = { Text(tr("Renommer")) }, onClick = { menuFor = null; renamingId = t.id })
@@ -328,7 +330,9 @@ fun TrackBar(
                         Box(
                             Modifier.size(30.dp).clip(CircleShape).background(c)
                                 .border(BorderStroke(if (i == t.color) 3.dp else 0.dp, Neon.TextPrimary), CircleShape)
-                                .clickable { ui.setColor(t.id, i); colouringId = null }
+                                // C18T-N5 (as C18-morceau-35): the colour and the choice, for TalkBack.
+                                .clickable(role = Role.RadioButton) { ui.setColor(t.id, i); colouringId = null }
+                                .semantics { contentDescription = colorName(i); selected = i == t.color }
                                 .testTag("track_color_$i"),
                         )
                     }
@@ -337,6 +341,18 @@ fun TrackBar(
             confirmButton = { TextButton(onClick = { colouringId = null }) { Text(tr("Fermer")) } },
         )
     }
+}
+
+/** The name of [TrackColors]' [i]th colour: the words of the « Pistes » screen (AudioTracksScreen.colorName, private there). */
+private fun colorName(i: Int): String = when (i) {
+    0 -> tr("Bleu ciel")
+    1 -> tr("Orange")
+    2 -> tr("Vert")
+    3 -> tr("Violet")
+    4 -> tr("Jaune")
+    5 -> tr("Turquoise")
+    6 -> tr("Rose")
+    else -> tr("Lavande")
 }
 
 /**
@@ -421,3 +437,7 @@ internal fun Modifier.revealEnd(): Modifier = composed {
         if (reveal.target != whole) reveal.target = whole
     }
 }
+
+/** C18-rythme-339: a filter or an envelope to set: the synth, Plaits and a sound file have theirs; an instrument and the 808 none. */
+private fun hasOwnSettings(t: InstrumentTrack): Boolean = t.instrument == null &&
+    (t.engine <= InstrumentTrack.ENGINE_SAMPLED || (t.engine == InstrumentTrack.ENGINE_MULTI && t.multi.pack == null))

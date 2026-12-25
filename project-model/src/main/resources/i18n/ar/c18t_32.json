@@ -3,5 +3,7 @@
   "Chercher un style": "ابحث عن نمط",
   "Aucun style ne correspond.": "لا يوجد نمط مطابق.",
   "Toutes les parties, sans les longues reprises.": "كل الأجزاء، دون التكرارات الطويلة.",
-  "Pas téléchargé : %s.": "لم يتم التنزيل: %s."
+  "Pas téléchargé : %s.": "لم يتم التنزيل: %s.",
+  "Fermer la recherche": "إغلاق البحث",
+  "Des sons que tu as gardés ne s'affichent plus ici : la liste ne les nomme plus, mais ils restent sur le téléphone.": "بعض الأصوات التي حفظتها لم تعد تظهر هنا: القائمة لم تعد تذكرها، لكنها باقية على الهاتف."
 }

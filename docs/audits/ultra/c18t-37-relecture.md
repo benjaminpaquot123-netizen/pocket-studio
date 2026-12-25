@@ -1,6 +1,22 @@
-relu : 540b7f726fb9d19d2d1e28fe8dae62f4f4dba371
+# Relecture neuve : lot C18T-37
 
-# Relecture neuve : C18T-37
+relu : f2859c099ee88f974f604af2b03f40389602d77c
+
+## Relecture à la porte du paquet 50
+Tête f2859c099e, comparée à l'intégration 61c819afe5, entièrement contenue. Lecture seule : aucun test joué par cette relecture.
+- Fusions refaites à blanc : identiques. Aucun marqueur, 91 zones de textes une fois chacune, 14 catalogues valides, rien de perdu ni en double.
+- Moteur relu en entier : dans le code ajouté au thread audio, ni allocation, ni verrou, ni journal, ni appel vers Kotlin ; tableaux de taille fixe, boucles bornées. L'intégration n'a changé aucun des fichiers du moteur touchés par le lot.
+- Lot porté 55 (appli, guide) relu : les fonctions appelées existent, les textes neufs sont dans les 14 langues.
+- Gêne la plus sérieuse, pour la CI : trois textes retirés du code restent dans les catalogues (« Enregistrée à … BPM », « Recaler sur le tempo », « Pad … : qu'est-ce que tu mets dessus ? »). I18nCatalogTest#noTranslationIsLeftUnused doit rougir, sauf passage de scripts/i18n/purge-orphans.py à l'assemblage. Rouge hérité, déjà dit par le lot.
+- Gêne : pendant l'échange d'un effet, un pas de courbe peut se perdre (lu, pas mesuré ; déjà signalé par la relecture précédente).
+- Gêne : une prise décalée plus tôt démarre sans montée douce ; le lot N1 s'en occupe.
+- Restes annoncés par le lot : la courbe du pré-délai de la réverbe claque encore ; petit clic à la reprise avec le coupe-bas ; l'arpège en triolets de croches n'est pas proposé par l'appli.
+- Détail : en chiffres arabes, un tempo rond peut s'afficher avec un « ,0 » inutile.
+- Détail : la liste des fichiers du rapport oublie c18t-37-relecture.md. Depuis l'ancienne relecture, rien n'a changé hors textes et fusions.
+- Aucun secret, son ni lien symbolique repéré.
+
+## Relecture d'avant l'absorption
+relu alors sur 9d25d425eecd3d73acd68ab0a4a5996f13a541b8
 
 Relu par un sous-agent neuf, qui n'a pas écrit le lot : le diff `48b253d6b6^..540b7f726f`, partie `engine/`. Seuls le rapport et les décisions ont changé depuis. Ses sondes ont tourné hors du dépôt, sur l'ancien moteur et le nouveau. Une première relecture (sur `c2a9f8e636`) avait donné « 0 bloquant, 1 grave » ; ses deux défauts sont revérifiés ici.
 
@@ -36,5 +52,9 @@ Aucune aggravation prouvée due au lot.
 
 ## Non vérifié
 Changement de tempo pendant l'arpège, coût sur un téléphone, écoute à l'oreille.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de 540b7f726f à 9d25d425ee. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-37-rapport.md`, `c18t-37.md`).
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

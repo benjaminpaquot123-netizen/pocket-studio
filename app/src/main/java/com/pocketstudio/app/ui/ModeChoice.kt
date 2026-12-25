@@ -49,6 +49,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.settings.ProjectModes
@@ -354,10 +355,12 @@ fun ModeStepDialog(choose: (Boolean) -> Unit, back: () -> Unit, tuto: Boolean = 
  * colour); a touch opens [ModeSwitchDialog]. A 30 dp chip inside a 48 dp touch target.
  */
 @Composable
-fun ModeChip(simple: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun ModeChip(simple: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, max: Dp = modeChipMax(simple)) {
     // Tour 11, mo3: both modes in the accent orange (the sky blue was a third accent, DESIGN rule 15).
     val color = Neon.Cyan
     val name = modeName(simple)
+    // Its smallest size, as WholeWordsAutoSize has it (9 sp, no larger past 130 %).
+    val smallest = modeWordWidth(simple, (9f / (androidx.compose.ui.platform.LocalDensity.current.fontScale / 1.3f).coerceAtLeast(1f)).sp)
     Box(
         modifier.heightIn(min = 48.dp).widthIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
             .clickable(role = Role.Button, onClickLabel = tr("Changer de mode"), onClick = onClick)
@@ -368,11 +371,12 @@ fun ModeChip(simple: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier
         Text(
             name, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = color, maxLines = 1,
             overflow = TextOverflow.Ellipsis, softWrap = false,
+            // V1-250: a word still too wide at its smallest takes some of the margins (« Eenvo… » in a 130 % font).
             // Audit ultra tour 0 (seat b, 130 %): « Si… »; the word smaller, whole, in the chip's budget.
             autoSize = com.pocketstudio.ui.WholeWordsAutoSize(9.sp, MaterialTheme.typography.labelLarge.fontSize),
-            modifier = Modifier.widthIn(max = modeChipMax(simple)).clip(RoundedCornerShape(15.dp)).background(color.copy(alpha = 0.12f))
+            modifier = Modifier.widthIn(max = max).clip(RoundedCornerShape(15.dp)).background(color.copy(alpha = 0.12f))
                 .border(1.dp, color.copy(alpha = 0.55f), RoundedCornerShape(15.dp))
-                .padding(horizontal = 10.dp, vertical = 5.dp).testTag("top_mode_text"),
+                .padding(horizontal = if (smallest + 1.dp > max - 20.dp) 4.dp else 10.dp, vertical = 5.dp).testTag("top_mode_text"),
         )
     }
 }
@@ -382,6 +386,23 @@ fun ModeChip(simple: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier
  * language, which leaves the scene its letter on a usual phone.
  */
 internal fun modeChipMax(simple: Boolean) = if (simple) 72.dp else 56.dp
+
+/**
+ * V1-198, V1-250: the width at which the chip says its whole word at the usual size (« Eenvoudig »), never under [modeChipMax].
+ * The top bar gives it where nothing else has to go for it.
+ */
+@Composable
+internal fun modeChipWhole(simple: Boolean): Dp =
+    // The text's own 10 dp padding on both sides, and one more dp for the rounding.
+    (modeWordWidth(simple, MaterialTheme.typography.labelLarge.fontSize) + 21.dp).coerceIn(modeChipMax(simple), 160.dp)
+
+/** The mode's word at [size], in the chip's bold. */
+@Composable
+private fun modeWordWidth(simple: Boolean, size: androidx.compose.ui.unit.TextUnit): Dp {
+    val style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold, fontSize = size)
+    val word = androidx.compose.ui.text.rememberTextMeasurer().measure(modeName(simple), style, softWrap = false, maxLines = 1).size.width
+    return with(androidx.compose.ui.platform.LocalDensity.current) { word.toDp() }
+}
 
 /**
  * « Mode de ce projet »: the two cards, the one shown marked « En ce moment », and what changes

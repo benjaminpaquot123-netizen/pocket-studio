@@ -1,1 +1,11 @@
-{}
+{
+  "Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.": "I tuoi preferiti sono pieni (%d): togli una ☆ per aggiungerne un'altra.",
+  "Il faut une connexion internet pour télécharger un instrument réel.": "Serve una connessione internet per scaricare uno strumento vero.",
+  "Arrêter le téléchargement": "Ferma il download",
+  "Connexion internet nécessaire": "Serve una connessione internet",
+  "Il manque un pad dans ta prise : son fichier est illisible.": "Manca un pad nella tua ripresa: il suo file non è leggibile.",
+  "Il manque %d pads dans ta prise : leurs fichiers sont illisibles.": "Mancano %d pad nella tua ripresa: i loro file non sono leggibili.",
+  "Une ancienne prise manque : son fichier n'est plus sur le téléphone.": "Manca una vecchia ripresa: il suo file non è più sul telefono.",
+  "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.": "Mancano %d vecchie riprese: i loro file non sono più sul telefono.",
+  "La prise qui attendait est annulée : retouche « Enregistrer ce que je joue » pour la relancer.": "La ripresa in attesa è annullata: tocca di nuovo “Registra quello che suono” per riavviarla."
+}

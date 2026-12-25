@@ -33,6 +33,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -63,6 +64,10 @@ data class KitChoice(val id: String, val name: String, val group: Int) {
         const val BUILT_IN = 0
         const val GM = 1
         const val PACK = 2
+        /** Not a kit: why the bank's kits are not listed ([name]), said in the sheet. */
+        const val NOTE = 3
+        /** Sent once by the sheet as it opens, in place of a kit: the bank on the phone is to be read for its kits. */
+        const val LOOK = "look:bank"
     }
 }
 
@@ -99,6 +104,7 @@ fun kitName(p: Project): String {
     // Tour 14, N14: a style borrowing another style's pack (afrobeats' kick is boom bap's) names the kit after its own
     // style, not the lender's.
     if (own != null && kit != own.name && com.pocketstudio.model.StarterWizard.STYLES.any { it.name == kit }) return tr(own.name)
+    // C18T-N9: as the pads keep it (DefaultNames.kitPad); only an older song's name, cut net, is ended here.
     val shown = DefaultNames.shownSample(named.first()).substringBefore(" · ").ifBlank { kit }
     return if (shown == kit) wholeWords(kit) else shown
 }
@@ -106,12 +112,13 @@ fun kitName(p: Project): String {
 /** The kinds of hits a kit made from a song is cut into: the head of its pads' names. */
 private val SONG_KINDS = setOf("Kick", "Caisse", "Charley")
 
-/** A kit's name on its pads keeps this many letters (DefaultNames.kitPad). */
+/** A kit's name on its pads kept this many letters, cut net, in the projects saved before DefaultNames.kitPad ended it with « … ». */
 private const val KIT_NAME_KEPT = 18
 
-/** C18T-65, C18-rythme-253: a kit's name cut at [KIT_NAME_KEPT] letters ends after a whole word, with « … ». */
+/** C18T-65, C18-rythme-253: a kit's name cut at [KIT_NAME_KEPT] letters ends after a whole word, with « … » (one that ends so already is left as it is). C18T-N9: a name of the app's own of that length is whole (« Sélection Boom bap »). */
 private fun wholeWords(kit: String): String {
-    if (kit.length != KIT_NAME_KEPT || com.pocketstudio.model.StarterWizard.STYLES.any { it.name == kit }) return kit
+    if (kit.endsWith('…') || kit.length != KIT_NAME_KEPT || com.pocketstudio.model.StarterWizard.STYLES.any { it.name == kit }) return kit
+    if (kit in com.pocketstudio.model.i18n.I18n.table(com.pocketstudio.model.i18n.Lang.EN)) return kit
     return kit.substringBeforeLast(' ', kit).trimEnd() + "…"
 }
 
@@ -146,6 +153,7 @@ internal fun KitChip(name: String, onClick: () -> Unit, modifier: Modifier = Mod
 internal fun KitSheet(current: String, kits: List<KitChoice>, choose: (String) -> Unit, close: () -> Unit, chosenId: String? = null) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("kit_sheet")) {
+        LaunchedEffect(Unit) { if (kits.none { it.group == KitChoice.GM || it.group == KitChoice.NOTE }) choose(KitChoice.LOOK) }
         KitSheetContent(current, kits, { close(); choose(it) }, close, chosenId)
     }
 }
@@ -174,7 +182,13 @@ private fun SheetClose(close: () -> Unit, tag: String) {
 @Composable
 fun KitSheetContent(current: String, kits: List<KitChoice>, choose: (String) -> Unit, close: () -> Unit, chosenId: String? = null) {
     // A pack's name longer than the pads keep ends with « … » on the chip ([kitName]): its tile is marked all the same.
-    val marked = chosenId ?: (kits.firstOrNull { it.name == current } ?: kits.singleOrNull { wholeWords(it.name.take(KIT_NAME_KEPT)) == current })?.id
+    val marked = chosenId ?: (
+        kits.firstOrNull { it.name == current }
+            // Its name as the pads keep it, or as a project saved before keeps it; two packs that read the same: neither is marked.
+            ?: kits.singleOrNull { DefaultNames.kitPad(it.name, 0).substringBefore(" · ") == current || wholeWords(it.name.take(KIT_NAME_KEPT)) == current ||
+                // In another language the chip shows the pads' name translated.
+                DefaultNames.shownSample(DefaultNames.kitPad(it.name, 0)).substringBefore(" · ") == current }
+        )?.id
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         val narrow = narrowSheet()
         if (narrow) {
@@ -213,7 +227,11 @@ fun KitSheetContent(current: String, kits: List<KitChoice>, choose: (String) -> 
                 if (!narrow && list.size % 2 == 1) Spacer(Modifier.weight(1f))
             }
         }
-        if (kits.none { it.group != KitChoice.BUILT_IN }) {
+        // C18-rythme-287: the bank on the phone that does not open says why, instead of the advice to download it.
+        val note = kits.firstOrNull { it.group == KitChoice.NOTE }
+        if (note != null) {
+            Text(note.name, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("kit_sheet_note"))
+        } else if (kits.none { it.group != KitChoice.BUILT_IN }) {
             Text(
                 // C18T-65, C18-rythme-288: the Mode simple has no Sons tab.
                 if (com.pocketstudio.app.settings.SettingsStore.state.collectAsState().value.simpleMode) {
@@ -253,7 +271,9 @@ data class PadSheetUi(
     /** The sound of [sounds] on the pad now, -1 for none of them. */
     val current: Int
         get() = if (!hasSample) -1 else sounds.indexOfFirst { it == sampleName }.takeIf { it >= 0 }
-            ?: sounds.indexOfFirst { it == name || it.substringBefore(" · ") == name }
+            ?: sounds.indexOfFirst { it == name || it.substringBefore(" · ") == name }.takeIf { it >= 0 }
+            // C18T-N9, V1-150: a sound of the app's put from the library says its name in the interface's language.
+            ?: sounds.indexOfFirst { com.pocketstudio.app.library.soundShown(it.substringBefore(" · ")) == sampleName }
 }
 
 fun padSheetUi(p: Project, lane: Int, sounds: List<String>, alone: Boolean = false, pro: Boolean = false): PadSheetUi {

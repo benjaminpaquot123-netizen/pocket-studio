@@ -186,6 +186,9 @@ object TutoHints {
     /** Tour 9, F093: the dotted [cells] a tap does not make ([com.pocketstudio.model.tuto.TutoPlay.longPressCells]). */
     var longPress by mutableStateOf<Set<Int>>(emptySet())
 
+    /** C18T-29, V1-021: the hits a step wants soft, still loud in the project given, and the one gesture that softens them; null: none. */
+    var soften by mutableStateOf<((com.pocketstudio.model.Project) -> TutoSoften?)?>(null)
+
     /** What TalkBack says of an empty cell [step] of pad [lane]: null when it is not dotted. */
     fun dottedState(lane: Int, step: Int): String? =
         when {
@@ -336,11 +339,14 @@ object TutoHints {
     @androidx.annotation.VisibleForTesting
     fun reset() {
         partLength = false
-        swing = null; cells = null; longPress = emptySet(); notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
+        swing = null; cells = null; longPress = emptySet(); soften = null; notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
         erase = null; knobs = emptySet(); strip = null; stripNamed = null; sendNote = null; sendParts = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false; rollInSight = false
         step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE; cellsRowBottom = Float.NaN; refocusAfterFold = false; refocusFrom = Float.NaN; masterEffects = false; masterAsks.clear()
     }
 }
+
+/** C18T-29, V1-021: the hits a step wants soft and still loud, by pad, and [all]: every one softened, one undo step. */
+class TutoSoften(val cells: Map<Int, Set<Int>>, val all: () -> Unit)
 
 /** Lot TUTO-RESTES, S-g18: armed by « Y aller » ([TutoHints.refocusAfterFold]); see [TutoHints.panelTop]. */
 @Composable
@@ -844,8 +850,7 @@ fun restartTutoLabel(): String = tr("Recommencer le tuto")
 
 /** Tour 9 F019: every step of [p]'s course settled (done, or in Pro an example): nothing left to resume, only to restart. */
 fun tutoCourseFinished(p: com.pocketstudio.model.tuto.TutoProgress?): Boolean =
-    p != null && TutoCourse.of(p.style)?.chaptersFor(p.level)?.flatMap { it.steps }
-        ?.all { it.id in p.done || (p.level == TutoLevel.Pro && it.listening) } == true
+    p != null && TutoCourse.of(p.style) != null && TutoResume.finished(p)
 
 /** The words of a need's button, as the step's text names it. */
 fun needLabel(need: TutoNeed, style: String? = null): String = when (need) {
@@ -1014,6 +1019,8 @@ fun TutoPanel(
     // C18T-53, V1-129: px the panel may take without a cell to touch under it (0: not known), and the
     // height of all the panel holds but its words.
     var cellFree by remember(step.id, ui.open, ui.progress.level, cellLetOpen, room, ceiling, ui.bravo, warned) { mutableIntStateOf(0) }
+    // C18T-56, V1-129: in very large text, the shed panel drops its margins and gaps too (over the grid's second row).
+    var cellTight by remember(step.id, ui.open, ui.progress.level, cellLetOpen, room, ceiling, ui.bravo, warned) { mutableStateOf(false) }
     var aroundWords by remember(step.id, ui.open, ui.progress.level, cellShed) { mutableIntStateOf(0) }
     val wordsTall = remember { intArrayOf(0) }
     // Tour 9 (portal, L13): the kit offer pinned under the words raises the panel's cap on every step (F016: the map's
@@ -1024,7 +1031,7 @@ fun TutoPanel(
     // (F003: the work in sight); the head gives the room instead: first the chapter's counter line and the progress, then
     // the title on two lines (a little smaller, never cut). Its arrow and « Chapitres » stay.
     var headShed by remember(step.id, ui.open, ui.progress.level, readAll) { mutableIntStateOf(0) }
-    var held by remember(step.id, ui.open, ui.progress.level, end, cellsToTouch, readAll, shedHeld, cellShed, cellFree, aroundWords) { mutableIntStateOf(0) }
+    var held by remember(step.id, ui.open, ui.progress.level, end, cellsToTouch, readAll, shedHeld, cellShed, cellFree, cellTight, aroundWords) { mutableIntStateOf(0) }
     // Testers (lot « tuto 4 »): a height taken while « Montre-moi »'s one-line caption showed cut the step's
     // words once it ended; the end's card takes the room it needs.
     val holding = ui.open && held > 0 && !end
@@ -1115,7 +1122,14 @@ fun TutoPanel(
         if (rowBottom - twoRows >= screenTop) cellFree = (bottomPx - rowBottom - twoRows).toInt().coerceAtLeast(0)
     }
     if (cellGuard && !readAll && cellShed == 3 && TutoHints.gridInSight && !rowBottom.isNaN() && rowBottom > TutoHints.panelTop + 1f) SideEffect { cellShed++ }
-    val tight = cellShed >= 4
+    // C18T-56, V1-129: at 200 % the words keep their two lines and « Lire la suite », and the panel still lay over the
+    // foot of the grid's second row: its margins and gaps go first, once the page is still, the first row whole above it.
+    LaunchedEffect(cellGuard, TutoHints.gridInSight, rowBottom, TutoHints.panelTop, cellShed) {
+        if (!cellGuard || !bigWords || cellTight || cellShed != 2 || !TutoHints.gridInSight || rowBottom.isNaN()) return@LaunchedEffect
+        kotlinx.coroutines.delay(SPARE_WAIT_MS)
+        if (rowBottom <= TutoHints.panelTop + 1f && rowBottom + twoRows > TutoHints.panelTop) cellTight = true
+    }
+    val tight = cellShed >= 4 || (cellTight && cellShed == 2 && !readAll)
     val squeezed = cellGuard && !readAll && cellShed >= 3
     Surface(
         color = panelColor(), shape = shape,
@@ -2455,7 +2469,10 @@ fun TutoChapterList(ui: TutoUi, goTo: (Int) -> Unit, setLevel: (TutoLevel) -> Un
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             ui.chapters.forEachIndexed { i, c ->
                 // Tour 6 (T9): counted as the panel counts them (in Pro an example not heard holds nothing back).
-                val count = c.steps.count(ui::settled)
+                // C18T-29, V1-008: « settled » is what the end waits for: a chapter not begun (its Pro examples alone, not
+                // heard) has nothing done and no tick until the course is over.
+                val begun = ui.finished || c.steps.any { it.id in ui.progress.done }
+                val count = if (begun) c.steps.count(ui::settled) else 0
                 val whole = count == c.steps.size
                 Row(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(if (i == ui.chapter) Neon.Cyan.copy(alpha = 0.16f) else Neon.SurfaceHigh)
@@ -2465,7 +2482,7 @@ fun TutoChapterList(ui: TutoUi, goTo: (Int) -> Unit, setLevel: (TutoLevel) -> Un
                     Text("${i + 1}", style = MaterialTheme.typography.titleMedium, color = Neon.Cyan, modifier = Modifier.width(32.dp))
                     // L28-TUTO-2, TUTOA-11: the chapter being played says so, with the step that keeps it from its tick
                     // (an example passed with « Suivant » unheard), not a bare « 0/2 ».
-                    val first = c.steps.indexOfFirst { !ui.settled(it) }
+                    val first = if (begun) c.steps.indexOfFirst { !ui.settled(it) } else 0
                     Column(Modifier.weight(1f)) {
                         Text(tutoText(c.title), style = MaterialTheme.typography.titleMedium)
                         if (i == ui.chapter && !whole) Text(

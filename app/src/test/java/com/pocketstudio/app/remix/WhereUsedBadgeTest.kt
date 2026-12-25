@@ -23,6 +23,8 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * Remix audit 1215, W9: « Chaque vignette dit où le bout sert : « Pad 5 », « Live », « Refrain ». »
  * A piece put somewhere looked the same as one never used: the shelf did not know.
+ * Since C18T-55 (V1-213: « Je lis un message sur un pad : il précise « pad du Live » ou « pad de Batterie ». ») the
+ * badge says « Pad 5 du Live »: a cut piece always goes on a pad of the Live.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -89,7 +91,7 @@ class WhereUsedBadgeTest {
         board.store.use("a", second.stem, second.start, second.end, PieceUse(PieceUse.TRACK))
         val set = WorkshopTestKit.song(tmp.newFolder("stems"), "a", "Chanson A")
         compose.setContent { PocketStudioTheme { WorkshopScreen(board, listOf(set), onClose = {}) } }
-        compose.onNodeWithTag("workshop_badge_${first.id}", useUnmergedTree = true).performScrollTo().assertTextEquals("Live · Refrain · Pad 5")
+        compose.onNodeWithTag("workshop_badge_${first.id}", useUnmergedTree = true).performScrollTo().assertTextEquals("Live · Refrain · Pad 5 du Live")
         // A track put with no song made: « Morceau ».
         compose.onNodeWithTag("workshop_badge_${second.id}", useUnmergedTree = true).performScrollTo().assertTextEquals("Morceau")
         compose.onNodeWithTag("workshop_badge_${third.id}", useUnmergedTree = true).assertDoesNotExist()

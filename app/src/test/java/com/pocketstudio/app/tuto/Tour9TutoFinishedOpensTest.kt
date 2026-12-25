@@ -62,7 +62,7 @@ class Tour9TutoFinishedOpensTest {
             assertEquals("$style $level: the course ends on the share", "shared", last.check)
             val store = MemoryStore()
             store.save("p1", TutoProgress(style, level, current = last.id, done = all.map { it.id }.toSet() - last.id))
-            val flow = MutableStateFlow<Project>(target.blank())
+            val flow = MutableStateFlow<Project>(target.song)
             val c = TutoController(
                 scope, "p1", flow, edit = { f -> flow.value = flow.value.f() }, store = store,
                 render = { FloatArray(OfflineExport.SAMPLE_RATE * 2) { 0.1f } }, player = Player(), debounceMs = 10,

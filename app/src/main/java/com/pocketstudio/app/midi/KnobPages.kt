@@ -107,9 +107,26 @@ object KnobPages {
         SynthPatch.OSC2_DETUNE, SynthPatch.WIDTH, SynthPatch.LEVEL,
     )
 
-    private fun plaits(track: Int): List<KnobSlot> {
+    /**
+     * The Plaits models that shape their own decay: they never read « Déclin » nor « Couleur » ([OWN_DECAY_KNOBS]).
+     * The same list as the panel's (PlaitsPanel, lot C18T-62), held to it by C18tN8KnobPagesTest.
+     */
+    private val OWN_DECAY_MODELS = setOf(2, 3, 4, 7, 19, 20, 21, 22, 23)
+    private val OWN_DECAY_KNOBS = 4..5
+
+    /** The module's seven settings; where the track's [model] does not hear one, its knob sets the track's pan or reverb send. */
+    private fun plaits(track: Int, model: Int): List<KnobSlot> {
         val names = listOf(tr("Harmoniques"), tr("Timbre"), tr("Morph"), tr("Déclin"), tr("Couleur"), tr("Relâche"), tr("Volume"))
-        return names.mapIndexed { i, n -> KnobSlot(KnobTarget(AutoTarget.plaits(track, i + 1)), n) }
+        val ch = InstrumentTrack.mixerChannel(track)
+        val instead = listOf(
+            KnobSlot(KnobTarget(AutoTarget(AutoTarget.PAN, ch)), tr("Gauche / droite")),
+            KnobSlot(KnobTarget(AutoTarget(AutoTarget.SEND, ch, 0)), tr("Envoi réverbe")),
+        )
+        return names.mapIndexed { i, n ->
+            val param = i + 1
+            if (model in OWN_DECAY_MODELS && param in OWN_DECAY_KNOBS) instead[param - OWN_DECAY_KNOBS.first]
+            else KnobSlot(KnobTarget(AutoTarget.plaits(track, param)), n)
+        }
     }
 
     private val LIVE: List<KnobSlot> get() = listOf(
@@ -145,7 +162,7 @@ object KnobPages {
         KnobScreen.Mixeur -> if (faders >= 4) pansAndSends(strips) else faders(strips)
         KnobScreen.Synthe -> when (p.track(track).engine) {
             0 -> if (p.track(track).instrument == null) SYNTH_FIRST.map { synth(track, it) } else strip(InstrumentTrack.mixerChannel(track))
-            1 -> plaits(track) + KnobSlot(KnobTarget(AutoTarget(AutoTarget.VOLUME, InstrumentTrack.mixerChannel(track))), tr("Volume de la piste"))
+            1 -> plaits(track, p.track(track).plaits.model) + KnobSlot(KnobTarget(AutoTarget(AutoTarget.VOLUME, InstrumentTrack.mixerChannel(track))), tr("Volume de la piste"))
             else -> strip(InstrumentTrack.mixerChannel(track))
         }
     }.take(SLOTS)

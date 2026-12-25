@@ -648,6 +648,16 @@ private fun thumbWords() = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, Materia
 private fun RemixPanes(
     ui: RemixUi, actions: RemixActions, openBoard: () -> Unit, openCut: () -> Unit, cutSong: (StemSet) -> Unit, cutFor: String?,
     pick: () -> Unit, download: () -> Unit,
+/** V1-078: another song put in the project: the page goes back to its top, where that song's card and title are. */
+@Composable
+private fun TopOnNewSong(song: String?, vararg columns: androidx.compose.foundation.ScrollState) {
+    var shown by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(song) }
+    androidx.compose.runtime.LaunchedEffect(song) {
+        if (song != null && song != shown) columns.forEach { it.scrollTo(0) }
+        shown = song
+    }
+}
+
     /** F53-C, SONS-60: the song whose « Découper ce que je veux » is in the thumb row (its card keeps the line only). */
     thumbSong: String? = null,
     /** DIALOG-55: the song whose « Faire un morceau avec cette chanson » is in the thumb row (its card keeps « Autres choix… »). */
@@ -691,8 +701,10 @@ private fun RemixPanes(
         val lying = com.pocketstudio.ui.twoPanes(maxWidth, maxHeight)
         val height = maxHeight
         @Composable
-        fun centred(m: Modifier, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
-            Column(m.verticalScroll(rememberScrollState())) {
+    val leftScroll = rememberScrollState()
+    TopOnNewSong(ui.remix.setId.takeIf { !ui.home }, phoneScroll, leftScroll)
+        fun centred(m: Modifier, scroll: androidx.compose.foundation.ScrollState, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+            Column(m.verticalScroll(scroll)) {
                 Column(
                     Modifier.fillMaxWidth().heightIn(min = height).padding(horizontal = 6.dp, vertical = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically), content = content,
@@ -700,10 +712,10 @@ private fun RemixPanes(
             }
         }
         when {
-            ui.sets.isEmpty() && lying -> com.pocketstudio.ui.ReadingWidth { centred(Modifier.fillMaxSize().padding(horizontal = 6.dp), startThenTail) }
+            ui.sets.isEmpty() && lying -> com.pocketstudio.ui.ReadingWidth { centred(Modifier.fillMaxSize().padding(horizontal = 6.dp), leftScroll, startThenTail) }
             lying -> Row(Modifier.fillMaxSize().padding(horizontal = 6.dp)) {
-                centred(Modifier.weight(1f).fillMaxHeight(), startThenTail)
-                centred(Modifier.weight(1f).fillMaxHeight(), cards)
+                centred(Modifier.weight(1f).fillMaxHeight(), leftScroll, startThenTail)
+                centred(Modifier.weight(1f).fillMaxHeight(), rememberScrollState(), cards)
             }
             // REV-89 (L23): one column and one scroll, with or without songs: the first song no longer swaps the
             // column for a new one back at its top.

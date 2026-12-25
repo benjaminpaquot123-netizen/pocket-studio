@@ -1,0 +1,3 @@
+parent: 8613a06f99f40582f08cdfef28acfc28d985a80f
+test: C18t56AcidTest#uneAutreLigneNeDefaitPasLeChapitre
+rejoué : 2026-12-25, worktree jetable détaché à 8613a06f9, gradle-file.sh : « java.lang.AssertionError: touch 2: the step stays done » ; vert.xml : le même test sur 9b1aa0138

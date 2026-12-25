@@ -2,6 +2,7 @@ package com.pocketstudio.app.download
 
 import com.pocketstudio.model.i18n.tr
 import java.io.File
+import java.io.FileNotFoundException
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -111,10 +112,14 @@ object VerifiedDownload {
         }
     }
 
-    /** Re-checks an installed file before parsing it. */
+    /** Re-checks an installed file before parsing it; one that goes away meanwhile is not there (any other read error is still thrown). */
     fun verify(spec: VerifiedFile, file: File): Boolean {
         if (file.length() != spec.sizeBytes) return false
-        return sha256(file) == spec.sha256
+        return try {
+            sha256(file) == spec.sha256
+        } catch (_: FileNotFoundException) {
+            false
+        }
     }
 
     fun sha256(file: File): String {

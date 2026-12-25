@@ -118,4 +118,71 @@ class C18t83DepartMorceauTest {
         pass(20)
         assertEquals(listOf("song 1"), startOfTheSongButton(vm))
     }
+
+    private fun fromMyTake(loop: Boolean): RhythmViewModel {
+        val vm = open(listOf(Scene("A"), Scene("B")), listOf(SongPart(0), SongPart(1)), voiceOn = 1)
+        if (loop) { vm.selectScene(1); vm.togglePart(); pass(20); vm.togglePart(); pass(20) }
+        assertFalse(vm.transport.value.playing)
+        vm.playFromTake(0)
+        pass(20)
+        assertTrue(vm.transport.value.playing)
+        assertEquals("the song plays from the take's part", 1, vm.sessionUi.value.songIndex)
+        return vm
+    }
+
+    @Test
+    fun theSongButtonStopsTheSongStartedFromMyTake() {
+        val vm = fromMyTake(loop = true)
+        vm.toggleWholeSong()
+        pass(20)
+        assertFalse("the song plays, its button stops it", vm.transport.value.playing)
+    }
+
+    @Test
+    fun control_withoutALoopBeforeItsButtonStopsIt() {
+        val vm = fromMyTake(loop = false)
+        vm.toggleWholeSong()
+        pass(20)
+        assertFalse(vm.transport.value.playing)
+    }
+
+    /** Part B lasts twice its scene; what comes after it once the song starts from the take. */
+    private fun nextAfterMyTake(loop: Boolean): Int? {
+        val probe = Project(scenes = listOf(Scene("A"), Scene("B"), Scene("C")))
+        val vm = open(probe.scenes, listOf(SongPart(0), SongPart(1, bars = 2 * probe.sceneSteps(1) / 16), SongPart(2)), voiceOn = 1)
+        if (loop) { vm.selectScene(1); vm.togglePart(); pass(20); vm.togglePart(); pass(20) }
+        vm.playFromTake(0)
+        repeat(20) { pass(20) }
+        assertEquals(1, vm.sessionUi.value.songIndex)
+        return vm.sessionUi.value.pending
+    }
+
+    @Test
+    fun theSongStartedFromMyTakeGoesOnToTheNextPart() = assertEquals("next part", 2, nextAfterMyTake(loop = true))
+
+    @Test
+    fun control_withoutALoopBeforeTheSongGoesOn() = assertEquals("next part", 2, nextAfterMyTake(loop = false))
+
+    /** A Live take written over the song, then « ⟳ Partie » lit again before « Écouter ». */
+    @Test
+    fun theSongListenedToFromMyLiveTakeLeavesThePartLoop() {
+        val vm = twoParts()
+        NativeEngine.sink = null
+        vm.toggleWholeSong(); pass(20)
+        vm.takeClockForTest = 5; vm.togglePerformance()
+        vm.takeClockForTest = 16; vm.tickPerformance()
+        vm.launchPad(SongPart.DRUMS, 1); vm.liveLaunchedForTest(LiveSlots.DRUMS, 1, 32)
+        vm.takeClockForTest = 40; vm.togglePerformance()
+        assertTrue("the take is written", vm.take.value is com.pocketstudio.app.live.TakeUi.Done)
+        if (vm.transport.value.playing) { vm.togglePlay(); pass(20) }
+        vm.togglePart(); pass(20); vm.togglePart(); pass(20)
+        assertTrue("the loop stays lit", vm.loopPart.value)
+        vm.listenPerformance()
+        pass(20)
+        assertTrue(vm.transport.value.playing)
+        assertFalse("the song plays, the part loop is off", vm.loopPart.value)
+        vm.toggleWholeSong()
+        pass(20)
+        assertFalse("the song plays, its button stops it", vm.transport.value.playing)
+    }
 }

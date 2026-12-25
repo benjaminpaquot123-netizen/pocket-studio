@@ -1,0 +1,3 @@
+parent: cf7fa8fd9b77a8f2bb6a4d8f9cca31eb643486d1
+test: Coquille7GuideOnMixTest#theProMixFadersStayWholeAboveTheGuide
+rejoué : 2026-12-24, worktree jetable détaché à cf7fa8fd9, gradle-file.sh : « java.lang.AssertionError: faders hidden by the Guide: volume_0 « Volume de Batterie » Rect.fromLTRB(28.0, 96.0, 84.0, 267.0) laid out at Rect.fromLTRB(28.0, 91.0, 84.0, 267.0), the Guide from 274.0 vo » ; vert.xml : le même test sur fc9681194

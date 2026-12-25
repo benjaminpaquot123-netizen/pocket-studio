@@ -1,1 +1,4 @@
-{}
+{
+  "Une copie d'avant la dernière séance la garde encore : elle se libère quand tu modifies ce morceau à une prochaine séance, ou quand tu le supprimes et vides la corbeille.": "A copy from before the last session still holds it: it is freed when you change that project in a later session, or when you delete it and empty the bin.",
+  "La séparation annulée finit de s'arrêter : « %s » passe juste après.": "The cancelled split is still stopping: “%s” goes right after."
+}

@@ -744,7 +744,12 @@ private fun RemixStart(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit
                 s.progress, actions.cancel,
             )
             // REMIX-R, CMA-19: one bar from the reading to the tempo, only forward ([SeparationBar]).
-            is SeparationState.Decoding -> Progress(tr("Lecture de « %s »…", s.name), SeparationBar.fraction(s), actions.cancel)
+            is SeparationState.Decoding -> Progress(
+                // C18-remix-15: chosen right after « Annuler », the song waits for the cancelled one to stop.
+                if (SeparationService.waiting.collectAsState().value) tr("La séparation annulée finit de s'arrêter : « %s » passe juste après.", s.name)
+                else tr("Lecture de « %s »…", s.name),
+                SeparationBar.fraction(s), actions.cancel,
+            )
             is SeparationState.Separating -> {
                 // Lot remix-1214, B3: the four stems appear while the model works.
                 SeparationAnim(s.progress)
@@ -1208,17 +1213,21 @@ private fun pageCovered(root: android.view.View): Boolean {
 
 /** What to do for each project playing [song]: [users] by saved name (the bin's say so), plus the open one when [open]. */
 private fun songInUse(song: String, users: List<String>, open: Boolean): String {
-    val binned = users.count { it.endsWith(tr(" (corbeille)")) }
-    val alive = users.size - binned + if (open) 1 else 0
+    // C18-remix-89: the version kept from before the last session holds the song after « Retirer du morceau »: not asked again.
+    val before = tr("Copie d'avant la dernière séance")
+    val held = users.count { before in it }
+    val binned = users.count { before !in it && it.endsWith(tr(" (corbeille)")) }
+    val alive = users.size - held - binned + if (open) 1 else 0
     val names = (listOfNotNull(tr("le morceau ouvert").takeIf { open }) + users.map { tr("« %s »", com.pocketstudio.model.DefaultNames.shown(it)) })
         .distinct().joinToString(", ")
-    if (alive == 1 && binned == 0) {
+    if (alive == 1 && binned == 0 && held == 0) {
         return tr("« %s » joue dans %s. Retire-le d'abord de ce morceau (« Retirer du morceau ») pour pouvoir le supprimer.", song, names)
     }
     return listOfNotNull(
         tr("« %s » joue dans %s.", song, names),
         tr("Pour pouvoir la supprimer, ouvre chaque morceau et touche « Retirer du morceau ».").takeIf { alive > 0 },
         tr("Pour un morceau de la corbeille : restaure-le et retires-en la chanson, ou vide la corbeille.").takeIf { binned > 0 },
+        tr("Une copie d'avant la dernière séance la garde encore : elle se libère quand tu modifies ce morceau à une prochaine séance, ou quand tu le supprimes et vides la corbeille.").takeIf { held > 0 },
     ).joinToString(" ")
 }
 

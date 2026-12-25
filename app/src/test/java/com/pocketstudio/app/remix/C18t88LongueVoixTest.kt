@@ -49,7 +49,12 @@ class C18t88Sound {
 
 /** Lot C18T-88, AIL-15: a long voice turned into notes keeps them all, or the app says what it cuts. */
 @RunWith(RobolectricTestRunner::class)
-@Config(shadows = [C18t88Pitch::class, C18t88Sound::class], instrumentedPackages = ["com.pocketstudio.separation", "com.pocketstudio.app.audio"])
+// The last package holds nothing: it gives this class a sandbox of its own. [AudioDecoder] keeps the first shadow it is given,
+// and C18t35NotesImporteesTest gives it another one in the sandbox the first two packages name.
+@Config(
+    shadows = [C18t88Pitch::class, C18t88Sound::class],
+    instrumentedPackages = ["com.pocketstudio.separation", "com.pocketstudio.app.audio", "com.pocketstudio.app.remix.c18t88"],
+)
 class C18t88LongueVoixTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
 

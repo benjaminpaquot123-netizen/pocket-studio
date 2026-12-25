@@ -24,12 +24,12 @@ import java.time.Duration
 class C18t84MeterTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
 
-    private class Post(val type: Int, val value: Float, val a: Int)
+    private class Post(val type: Int, val value: Float, val a: Int, val b: Int)
 
     private class Sink : CommandSink {
         val posts = ArrayList<Post>()
         private var next = 1L
-        @Synchronized override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) { if (target == 0L) posts += Post(type, value, a) }
+        @Synchronized override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) { if (target == 0L) posts += Post(type, value, a, b) }
         override fun scheduleFrom(target: Long, frame: Long) = Unit
         override fun install(target: Long, kind: CommandSink.Install, index: Int, sample: Long) = Unit
         @Synchronized override fun sampleCreate(data: FloatArray, channels: Int, sampleRate: Int): Long = next++
@@ -41,6 +41,11 @@ class C18t84MeterTest {
         override fun exportRenderFloat(target: Long, frames: Long, tailFrames: Long): FloatArray = FloatArray(2 * 48_000)
         override fun exportDestroy(target: Long) = Unit
         @Synchronized fun last(type: Int, a: Int) = posts.lastOrNull { it.type == type && it.a == a }?.value
+        /** The room of the first pad (its fourth quick control), as last told. */
+        @Synchronized fun space() = posts.lastOrNull { it.type == MACRO && it.a == Mixer.padChannel(0) && it.b == 3 }?.value
+        /** Every insert slot of strip [ch] told to hold nothing. */
+        @Synchronized fun emptied(ch: Int) =
+            (0 until NativeEngine.INSERTS).all { slot -> posts.lastOrNull { it.type == INSERT_TYPE && it.a == ch * NativeEngine.INSERTS + slot }?.b == 0 }
         @Synchronized fun clear() = posts.clear()
     }
 
@@ -97,6 +102,25 @@ class C18t84MeterTest {
         assertEquals("sent back to the drums' bus: its meter is dead", 1f, sink.last(PAD_STRIP, 0))
     }
 
+    /** Its strip stays for the meter: the ambience must leave it, not go on ringing. */
+    @Test
+    fun theAmbienceLeavesThePadWhoseMeterShows() {
+        val v = open(kick())
+        v.togglePlay()
+        idle()
+        v.meterPads(setOf(0))
+        idle()
+        sink.clear()
+        v.auditionFx(pad, "cathedral")
+        idle()
+        assertTrue("the ambience is in the strip", sink.space()!! > 0.9f)
+        sink.clear()
+        v.auditionFx(pad, null)
+        idle()
+        assertEquals("the ambience still rings on the pad", 0f, sink.space())
+        assertTrue("its equalizer is still in the strip", sink.emptied(pad))
+    }
+
     /** Control: no meter shown, the pad goes back to the drums. */
     @Test
     fun control_withoutAMeterThePadGoesBack() {
@@ -112,6 +136,8 @@ class C18t84MeterTest {
     }
 
     private companion object {
+        const val INSERT_TYPE = 33
         const val PAD_STRIP = 66
+        const val MACRO = 63
     }
 }

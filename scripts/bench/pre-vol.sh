@@ -368,7 +368,10 @@ for zone in "$@"; do
   # 3. What a team branch never brings.
   touched="$(git diff --name-only --no-renames "$base" "$branch" -- "$traces_root" | tr '\n' ' ')"
   [ -z "$touched" ] || bad "la branche touche aux traces du portail : $touched" "retirer ces fichiers de la branche : seul le portail les écrit"
-  decisions="$(git diff --name-only --no-renames "$base" "$branch" -- docs/DECISIONS.md docs/decisions | grep -vxF "docs/decisions/$tour-$zone.md" | tr '\n' ' ')"
+  decisions="$(git diff --name-only --no-renames "$base" "$branch" -- docs/DECISIONS.md docs/decisions | grep -vxF "docs/decisions/$tour-$zone.md")"
+  # (A lot built on another brings that lot's file, untouched: decisions-empilees.sh, the portal's own rule too.)
+  [ -z "$decisions" ] || { kept="$(scripts/bench/decisions-empilees.sh "$base" "$branch" <<< "$decisions" 2>/dev/null)" && decisions="$kept"; }
+  decisions="$(tr '\n' ' ' <<< "$decisions" | sed 's/^ *$//')"
   [ -z "$decisions" ] || rule_from 2 "décisions écrites ailleurs que dans docs/decisions/$tour-$zone.md (docs/DECISIONS.md ou le fichier d'un autre lot) : $decisions" \
     "déplacer ces lignes dans docs/decisions/$tour-$zone.md (une ligne par choix) ; le portail le liste lui-même dans docs/DECISIONS.md après la fusion"
   git diff --quiet "$base" "$branch" -- scripts/bench/portail-paquet.txt || rule_from 2 "la branche change le paquet en cours (scripts/bench/portail-paquet.txt)" \

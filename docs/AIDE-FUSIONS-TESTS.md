@@ -40,7 +40,7 @@ Avant de dire « j'ai fini » :
 6. N'écris rien de plus fort que ta preuve (verdicts, rapport, DECISIONS).
 7. Regarde en entier les captures des écrans touchés, en Simple et en Pro.
 8. Le suivi est à jour dans le lot : `verdicts.tsv`, PLAN-RESTE, journal.
-9. Tes décisions vont dans `docs/decisions/<tour-N>-<zone>.md` (une ligne par choix), **jamais** dans `docs/DECISIONS.md` : le portail y ajoute lui-même le lien vers ton fichier. Refusé à partir du paquet 2.
+9. Tes décisions vont dans `docs/decisions/<tour-N>-<zone>.md` (une ligne par choix), **jamais** dans `docs/DECISIONS.md` : le portail y ajoute lui-même le lien vers ton fichier. Refusé à partir du paquet 2. Lot empilé sur d'autres (« Relais ») : le fichier d'un autre lot passe s'il est, à l'octet près, une version de la branche `eq/` poussée de ce lot ; n'y change donc jamais rien, écris chez toi (`scripts/bench/decisions-empilees.sh`, 2026-12-25).
 10. Un rejeu touche un bouton par son étiquette de test (`touche <étiquette>`, aussi `appui-long`, `double-touche`), jamais par ses pixels : un changement de mise en page ne le casse plus.
 11. Ton rapport de zone `docs/audits/ultra/<tour-N>-<zone>-rapport.md`, commité **dans la branche**, contient (refusé sinon à partir du paquet 2 ; `scripts/bench/rapport-zone.py`) :
     - une ligne `tests: <filtres Gradle>` (tes tests ciblés, que le portail rejoue après la fusion), ou `tests: aucun : <raison>` ;

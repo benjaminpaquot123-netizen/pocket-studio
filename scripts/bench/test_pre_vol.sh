@@ -384,7 +384,7 @@ left() {
 low=docs/decisions/tour-9-empbas.md
 left "a faithful copy leaves the list" "" . fx-int eq/tour-9-emphaut "$low"
 left "only the faithful one leaves the list" "docs/DECISIONS.md" . fx-int eq/tour-9-empjournal docs/DECISIONS.md "$low"
-left "a branch that does not exist: refused" "$low" . fx-int eq/tour-9-inconnue "$low"
+left "a branch that does not exist: the caller keeps its whole list" "exit 2" . fx-int eq/tour-9-inconnue "$low"
 # The integration already holds the second version: a branch that puts the first one back undoes a decision.
 git checkout -q -b empint fx-int && mkdir -p docs/decisions && git show "eq/tour-9-empbas:$low" > "$low" && git add "$low" && git commit -q -m "empbas entered" && git checkout -q fx-int
 left "an older version than the integration's: refused" "$low" . empint eq/tour-9-emphaut "$low"

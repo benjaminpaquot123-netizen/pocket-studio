@@ -5,5 +5,7 @@
   "Le fichier MIDI n'est pas entré en entier.": "MIDI 파일이 전부 들어오지는 않았어요.",
   "Notes en trop : %d.": "남는 노트: %d.",
   "Canaux sans piste libre : %d.": "빈 트랙이 없는 채널: %d.",
-  "Notes de batterie sans pad : %d.": "패드가 없는 드럼 노트: %d."
+  "Notes de batterie sans pad : %d.": "패드가 없는 드럼 노트: %d.",
+  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Rythme (son et coups, dans toutes les parties), puis recommence.": "패드 9~16을 모두 쓰고 있어요. 리듬에서 9~16 중 패드 하나를 비운 뒤(사운드와 히트, 모든 파트에서) 다시 해 보세요.",
+  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Batterie (son et coups, dans toutes les parties), puis recommence.": "패드 9~16을 모두 쓰고 있어요. 드럼에서 9~16 중 패드 하나를 비운 뒤(사운드와 히트, 모든 파트에서) 다시 해 보세요."
 }

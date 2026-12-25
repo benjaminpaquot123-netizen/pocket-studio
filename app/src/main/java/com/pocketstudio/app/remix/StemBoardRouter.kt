@@ -1031,8 +1031,8 @@ class StemBoardRouter(
         val p = host.project()
         val free = StemRouting.freePads(p)
         if (free.isEmpty()) return say(
-            if (simpleMode()) tr("Tous les pads ont déjà un son : vide un pad dans Rythme, puis recommence.")
-            else tr("Tous les pads ont déjà un son : vide un pad dans Batterie, puis recommence."),
+            if (simpleMode()) tr("Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Rythme (son et coups, dans toutes les parties), puis recommence.")
+            else tr("Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Batterie (son et coups, dans toutes les parties), puis recommence."),
         )
         val french = StemRouting.stemFrench(stem)
         val first = StemRouting.nextNumber(p.drums.lanes.mapNotNull { it.sample?.name }, french)

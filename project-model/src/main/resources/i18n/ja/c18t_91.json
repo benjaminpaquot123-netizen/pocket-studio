@@ -5,5 +5,7 @@
   "Le fichier MIDI n'est pas entré en entier.": "MIDIファイルの一部が入りませんでした。",
   "Notes en trop : %d.": "入らなかった音:%d。",
   "Canaux sans piste libre : %d.": "空きトラックのないチャンネル:%d。",
-  "Notes de batterie sans pad : %d.": "パッドのないドラムの音:%d。"
+  "Notes de batterie sans pad : %d.": "パッドのないドラムの音:%d。",
+  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Rythme (son et coups, dans toutes les parties), puis recommence.": "パッド9〜16は全部使用中です。リズムで9〜16のパッドを1つ空にしてから(音とヒット、すべてのパートで)、もう一度試してね。",
+  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Batterie (son et coups, dans toutes les parties), puis recommence.": "パッド9〜16は全部使用中です。ドラムで9〜16のパッドを1つ空にしてから(音とヒット、すべてのパートで)、もう一度試してね。"
 }

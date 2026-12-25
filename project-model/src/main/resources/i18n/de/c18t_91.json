@@ -5,5 +5,7 @@
   "Le fichier MIDI n'est pas entré en entier.": "Die MIDI-Datei ist nicht ganz übernommen worden.",
   "Notes en trop : %d.": "Noten zu viel: %d.",
   "Canaux sans piste libre : %d.": "Kanäle ohne freie Spur: %d.",
-  "Notes de batterie sans pad : %d.": "Schlagzeugnoten ohne Pad: %d."
+  "Notes de batterie sans pad : %d.": "Schlagzeugnoten ohne Pad: %d.",
+  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Rythme (son et coups, dans toutes les parties), puis recommence.": "Die Pads 9 bis 16 sind alle schon belegt: Leer ein Pad von 9 bis 16 unter Rhythmus (Sound und Schläge, in allen Teilen) und versuch es nochmal.",
+  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Batterie (son et coups, dans toutes les parties), puis recommence.": "Die Pads 9 bis 16 sind alle schon belegt: Leer ein Pad von 9 bis 16 in Drums (Sound und Schläge, in allen Teilen) und versuch es nochmal."
 }

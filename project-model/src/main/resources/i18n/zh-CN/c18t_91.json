@@ -5,5 +5,7 @@
   "Le fichier MIDI n'est pas entré en entier.": "MIDI 文件没有完整导入。",
   "Notes en trop : %d.": "多出的音符：%d。",
   "Canaux sans piste libre : %d.": "没有空闲轨道的通道：%d。",
-  "Notes de batterie sans pad : %d.": "没有对应打击垫的鼓音符：%d。"
+  "Notes de batterie sans pad : %d.": "没有对应打击垫的鼓音符：%d。",
+  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Rythme (son et coups, dans toutes les parties), puis recommence.": "打击垫 9 到 16 都已被使用：在“节奏”里清空 9 到 16 中的一个打击垫（声音和打点，所有段落），然后再试一次。",
+  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Batterie (son et coups, dans toutes les parties), puis recommence.": "打击垫 9 到 16 都已被使用：在“鼓”里清空 9 到 16 中的一个打击垫（声音和打点，所有段落），然后再试一次。"
 }

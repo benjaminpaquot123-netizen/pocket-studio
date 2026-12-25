@@ -5,5 +5,7 @@
   "Le fichier MIDI n'est pas entré en entier.": "File MIDI tidak masuk seluruhnya.",
   "Notes en trop : %d.": "Not berlebih: %d.",
   "Canaux sans piste libre : %d.": "Kanal tanpa trek kosong: %d.",
-  "Notes de batterie sans pad : %d.": "Not drum tanpa pad: %d."
+  "Notes de batterie sans pad : %d.": "Not drum tanpa pad: %d.",
+  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Rythme (son et coups, dans toutes les parties), puis recommence.": "Pad 9 sampai 16 sudah terpakai semua: kosongkan satu pad dari 9 sampai 16 di Ritme (suara dan pukulan, di semua bagian), lalu coba lagi.",
+  "Les pads 9 à 16 servent déjà tous : vide un pad de 9 à 16 dans Batterie (son et coups, dans toutes les parties), puis recommence.": "Pad 9 sampai 16 sudah terpakai semua: kosongkan satu pad dari 9 sampai 16 di Drum (suara dan pukulan, di semua bagian), lalu coba lagi."
 }

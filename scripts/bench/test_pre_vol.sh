@@ -414,11 +414,18 @@ git checkout -q -b empotee empAB && git rm -q "$back" && git commit -q -m "the i
 left "a file the integration took out: refused" "$back" . empotee empAB "$back"
 git checkout -q eq/tour-9-empretour && git rm -q "$back" && git commit -q -m "empretour takes its file out" && git checkout -q fx-int
 left "a file taken out by the lot below too: refused" "$back" . empAB eq/tour-9-empretour "$back"
+# The lot below entered at « A », went on, then took the integration in: that merge holds « A » but took nothing back.
+git checkout -q -b eq/tour-9-empsuite fx-int && back2=docs/decisions/tour-9-empsuite.md && put() { mkdir -p docs/decisions && printf '%s\n' "$@" > "$back2" && git add docs/decisions && git commit -q -m "empsuite: $#"; }
+put A && git branch empA && put A B && git branch empAB2 && put A B C && git checkout -q -b empentre fx-int && git merge -q --no-ff -m "Merge empsuite" empA \
+  && git checkout -q eq/tour-9-empsuite && git merge -q --no-edit empentre && git checkout -q fx-int
+left "the lot below took the integration in after: leaves the list" "" . empentre empAB2 "$back2"
+git checkout -q -b empautre fx-int && put "written by someone else" && git checkout -q fx-int
+left "the integration holds a version that is not the lot's: refused" "$back2" . empautre empAB2 "$back2"
 # git cannot read the base's file: that is a doubt, not « the base has no such file ».
 mkdir -p "$t/faux" && printf '#!/bin/sh\n[ "$1 $3" != "ls-tree empint" ] || exit 128\nexec %s "$@"\n' "$(command -v git)" > "$t/faux/git" && chmod +x "$t/faux/git"
 PATH="$t/faux:$PATH" left "git fails on the base's file: refused" "$low" . empint eq/tour-9-emphaut "$low"
 rm -rf "$t/clone" "$t/court" "$t/faux"
-git branch -q -D empint empsans empAB empotee eq/tour-9-empretour
+git branch -q -D empint empsans empAB empotee eq/tour-9-empretour empA empAB2 empentre empautre eq/tour-9-empsuite
 over shop decold decnew decother decown
 git checkout -q fx-int && sed -i 's/^paquet: .*/paquet: 1/' scripts/bench/portail-paquet.txt && git commit -q -am "back to batch 1 (test)"
 portal_says "the decisions rule waits at batch 1" decold no

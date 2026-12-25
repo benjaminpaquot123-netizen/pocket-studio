@@ -291,6 +291,7 @@ internal fun RhythmViewModel.placeInCellBody(key: String, scene: Int, pcm: Pcm, 
 
 /** C18-live-124: a cell changed while it waits for its launch line: the line brings what it holds now. */
 internal fun RhythmViewModel.restageCell(key: String, scene: Int) {
+    if (somethingWaits()) return  // a whole part waits: what is staged is that part, not this cell
     val slot = LiveSlots.of(key) ?: return
     if (_liveGrid.value?.slot(slot)?.pending != scene) return
     val p = project.value

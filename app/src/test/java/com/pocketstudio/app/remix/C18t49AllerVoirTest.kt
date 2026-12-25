@@ -119,8 +119,11 @@ class C18t49AllerVoirTest {
     private fun assertOnItsLivePad() {
         val pad = livePadWithThePiece()
         assertTrue("the Live's pads are not on the screen", shell.has("live_pad_$pad"))
-        val title = com.pocketstudio.model.i18n.tr("Pad %1\$d : %2\$s", pad + 1, "").trim()
-        assertTrue("the pad open is not the one of the piece, « $title »", shell.has("live_editor") && compose.onAllNodes(androidx.compose.ui.test.hasText(title, substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+        repeat(5) { settle() }
+        // In sight, not only there: the panel used to scroll down to the end of the pad's settings.
+        val node = compose.onNodeWithTag("live_pad_$pad", useUnmergedTree = true).fetchSemanticsNode()
+        assertTrue("live pad ${pad + 1} is out of sight: ${node.boundsInRoot} of ${node.size}", node.boundsInRoot.height >= node.size.height - 1f && node.boundsInRoot.width >= node.size.width - 1f)
+        assertTrue("live pad ${pad + 1} does not show chosen", node.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Selected) { false })
     }
 
     /** Pads 1 and 2 hold another piece: the pad shown is never the first by default. */
@@ -150,6 +153,31 @@ class C18t49AllerVoirTest {
         send(StemDestination.Pad())
         tap("cut_message_see")
         assertOnItsLivePad()
+    }
+
+    /** V1-120, on a small phone with big letters. */
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-xhdpi")
+    fun seeAfterTheVoiceShowsThatPadOnASmallPhone() {
+        org.robolectric.RuntimeEnvironment.setFontScale(1.3f)
+        start()
+        twoPadsTaken()
+        cut()
+        send(StemDestination.Pad())
+        tap("cut_message_see")
+        assertOnItsLivePad()
+    }
+
+    /** V1-120: the pad shown plays at a touch, and « Régler les pads » still opens the settings. */
+    @Test
+    fun thePadsSettingsStillOpenAfterSee() {
+        start()
+        cut()
+        send(StemDestination.Pad())
+        tap("cut_message_see")
+        assertOnItsLivePad()
+        tap("live_edit")
+        assertTrue("the settings closed by themselves", shell.has("live_editor"))
     }
 
     /** V1-120, a drum pad chosen in the list. */

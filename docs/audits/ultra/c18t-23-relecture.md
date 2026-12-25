@@ -1,6 +1,6 @@
 # Relecture neuve : lot C18T-23
 
-relu : b60d4579ca261a0f522de51c916e187342fe8165
+relu : d71e91c02d583fced817a882a49353f87fba860a
 
 Relecteur neuf (sous-agent), en lecture seule, aucun test lancé : les chiffres de tests du rapport ne sont pas vérifiés par lui. Code lu à `5de316b7e` ; depuis, seul le rapport a changé, relu à `b60d4579c`.
 
@@ -24,5 +24,13 @@ Aucun trouvé.
 - remix-53, 55, 49, 84, 98 : courbes, déplacement (échange et remplacement), longueur de boucle, piste de la prise et pistes liées suivent, dans le même pas d'annulation. remix-92 : bien « déjà fait ».
 - Annuler et rétablir ferment la carte : aucun numéro périmé vu, ni pas d'annulation de trop ou manquant.
 - Périmètre : sept fichiers de production, tous permis ; deux lignes dans `RhythmViewModel.kt`. Dépôt public : rien d'interdit vu.
+
+## Deuxième relecture neuve (2026-12-25, paquet 52)
+La première relecture, ci-dessus, porte sur `b60d4579ca261a0f522de51c916e187342fe8165`. Un autre relecteur neuf a lu ce qui s'est ajouté jusqu'à `d71e91c02d` : la fusion de C18T-85 (`fa6458892b`) et la ligne « fichiers: » du rapport. Par lecture, sans test.
+- La fusion est celle que git fait seul ; un seul fichier de code commun, `RhythmViewModel.kt`, ajouts éloignés et tous présents ; aucun conflit de sens vu entre les deux lots.
+- La ligne « fichiers: » est exacte et complète pour ce lot.
+- Gêne, antérieure à ce lot et à la fusion, laissée : les prises ignorent le gel de piste (`RvmNoteTakes.kt:371` et `:267-272`). Carte de prise ouverte, piste gelée ensuite : « Remettre en rythme », « Comme joué » ou « Refaire » changent quand même les notes et les envoient au moteur, qui devrait jouer l'instrument en plus du son gelé (déduit du code, pas entendu). « Refaire » relance aussi l'enregistrement sur la piste gelée (`RvmToggleRecord.kt:73` ne refuse que l'allongement de la boucle).
+- Détail : le rapport ne parle pas de la fusion de 85. Tests joués par la discussion du paquet 52 sur `d71e91c02d` : `C18t23*` et `C18t85*`, 67 joués, 0 rouge, 0 sauté.
+- Pas vérifié par ce relecteur : compilation, son, corps des tests, traductions de 85 hors anglais et arabe.
 
 Verdict : 0 bloquant, 0 grave

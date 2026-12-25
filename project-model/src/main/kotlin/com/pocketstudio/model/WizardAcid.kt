@@ -107,7 +107,7 @@ object WizardAcid {
      */
     fun generateFor(project: Project, random: Random = Random.Default): AcidPattern {
         val original = project.acid
-        val pattern = if (project.harmony.scale == Scale.Off) original else onKeyRoot(original, project.harmony.root)
+        val pattern = if (project.harmony.scale == Scale.Off) original else onKeyRoot(original, project.harmony.root, othersPitches(project))
         val feel = AcidGenerator.Feel.forStyle(StarterWizard.STYLES.firstOrNull { it.name == project.name }?.id.orEmpty())
         // The song's own bar (3/4, 5/4 ..), not sixteen steps: a line of one bar stays one bar, any other keeps its length.
         val bar = project.stepsPerBar
@@ -121,7 +121,8 @@ object WizardAcid {
         // A rest the generator turns into a note (the phrase's last turn) lands on the line's root: onto the scale too.
         return line.copy(
             steps = line.steps.mapIndexed { i, st ->
-                if (!st.gate || i in pattern.locked) st else {
+                // Past the length: put aside, not generated, it keeps its pitch.
+                if (!st.gate || i in pattern.locked || i >= pattern.length) st else {
                     val pitch = pattern.root + st.note + 12 * st.octave
                     val snapped = harmony.snap(pitch) - pattern.root
                     // Under the line's root (or over its range): the same scale note an octave up (or down).
@@ -132,22 +133,51 @@ object WizardAcid {
     }
 
     /** [project] with the line « Générer » writes ([generateFor]). */
-    fun generatedIn(project: Project, random: Random = Random.Default): Project = project.copy(acid = generateFor(project, random))
+    fun generatedIn(project: Project, random: Random = Random.Default): Project {
+        val line = generateFor(project, random)
+        val from = project.acid.root
+        if (line.root == from) return project.copy(acid = line)
+        // The root is every part's: the lines of the others are written again from the new one, each note where it was.
+        return project.copy(
+            acid = line,
+            scenes = project.scenes.mapIndexed { i, s ->
+                s.copy(
+                    acid = if (i == project.scene) s.acid else s.acid.copy(root = line.root, steps = s.acid.steps.map { it.from(from, line.root) }),
+                    chordStarts = s.chordStarts.mapValues { (track, start) ->
+                        if (track == ChordTrack.ACID) start.copy(acid = start.acid.map { it.from(from, line.root) }) else start
+                    },
+                )
+            },
+        )
+    }
 
-    /** [pattern] with its root on the nearest [keyRoot] pitch class in the 303's range, its locked steps keeping their pitch. */
-    private fun onKeyRoot(pattern: AcidPattern, keyRoot: Int): AcidPattern {
-        val pitches = pattern.locked.mapNotNull { i -> pattern.steps.getOrNull(i)?.takeIf { it.gate }?.let { pattern.root + it.note + 12 * it.octave } }
-        // A root every locked step can still be written from (octave -1..2), so none changes pitch.
+    /** The pitches of [project]'s other 303 lines (what each remembers of its chords too): the new root must be able to write them. */
+    private fun othersPitches(project: Project): List<Int> = project.scenes.flatMapIndexed { i, s ->
+        (if (i == project.scene) emptyList() else s.acid.steps) + s.chordStarts[ChordTrack.ACID]?.acid.orEmpty()
+    }.filter { it.gate }.map { project.acid.root + it.note + 12 * it.octave }
+
+    /** This step written from root [old], as written from [new]: the same pitch. */
+    private fun AcidStep.from(old: Int, new: Int): AcidStep {
+        if (!gate) return this
+        val offset = old + note + 12 * octave - new
+        return copy(note = Math.floorMod(offset, 12), octave = Math.floorDiv(offset, 12))
+    }
+
+    /**
+     * [pattern] with its root on the nearest [keyRoot] pitch class in the 303's range; the steps « Générer » leaves (locked,
+     * or past the length) keep their pitch, as do [others], the pitches of the other parts.
+     */
+    private fun onKeyRoot(pattern: AcidPattern, keyRoot: Int, others: List<Int>): AcidPattern {
+        fun kept(i: Int) = i in pattern.locked || i >= pattern.length
+        val pitches = others + pattern.steps.filterIndexed { i, st -> kept(i) && st.gate }.map { pattern.root + it.note + 12 * it.octave }
+        // A root every one of them can still be written from (octave -1..2), so none changes pitch; none: the root stays.
         val candidates = (24..60).filter { r -> Math.floorMod(r - keyRoot, 12) == 0 && pitches.all { Math.floorDiv(it - r, 12) in -1..2 } }
         val root = candidates.minByOrNull { kotlin.math.abs(it - pattern.root) } ?: return pattern
         if (root == pattern.root) return pattern
         return pattern.copy(
             root = root,
             steps = pattern.steps.mapIndexed { i, st ->
-                if (i !in pattern.locked || !st.gate) st else {
-                    val offset = pattern.root + st.note + 12 * st.octave - root
-                    st.copy(note = Math.floorMod(offset, 12), octave = Math.floorDiv(offset, 12))
-                }
+                if (kept(i)) st.from(pattern.root, root) else st
             },
         )
     }

@@ -136,6 +136,7 @@ internal fun RhythmViewModel.applyAlone() {
     if (!NativeEngine.isAvailable || NativeEngine.isCapturing) return
     val t = a.target
     val p = project.value
+    if (t.goneFrom(p)) return stopAlone()  // C18-rythme-125: deleted, it would keep everything else silent
     for (ch in Mixer.TRACK_STRIPS) {
         if (ch == MASTER || ch >= NativeEngine.MIXER_CHANNELS) continue
         val heard = ch in t.channels || (ch == 0 && t.pads.isNotEmpty())

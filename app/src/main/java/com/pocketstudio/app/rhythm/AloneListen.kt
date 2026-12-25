@@ -34,6 +34,7 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.firstTrackDeleted
 import com.pocketstudio.model.guide.GuideTrack
 import com.pocketstudio.model.guide.guideTracks
 import com.pocketstudio.model.i18n.tr
@@ -67,6 +68,16 @@ data class AloneTarget(val pads: Set<Int> = emptySet(), val channels: Set<Int> =
             (written.firstOrNull(::plays) ?: written.firstOrNull())?.let { return it }
         }
         return order.firstOrNull(::plays) ?: p.scene
+    }
+
+    /** Every track heard alone was deleted from [p] (C18-rythme-125): nothing is left to hear. */
+    internal fun goneFrom(p: Project): Boolean = pads.isEmpty() && parts.isNotEmpty() && parts.all { key ->
+        when {
+            key == "inst:0" -> p.firstTrackDeleted
+            key.startsWith("inst:") -> p.tracks.none { "inst:${it.id}" == key }
+            key.startsWith("audio:") -> p.audioTracks.none { "audio:${it.id}" == key }
+            else -> false
+        }
     }
 
     /** Whether the track of song key [key] has something to play in [s] (an audio track: the song alone says so). */

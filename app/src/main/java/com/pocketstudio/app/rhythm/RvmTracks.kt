@@ -3,6 +3,7 @@ package com.pocketstudio.app.rhythm
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.model.AcidPattern
 import com.pocketstudio.model.Project
+import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.addTrackOrFirst
 import com.pocketstudio.model.duplicateTrackInSong
 import com.pocketstudio.model.firstTrackDeleted
@@ -101,6 +102,8 @@ internal fun RhythmViewModel.deleteTrackBody(id: Int) = if (id == 0) removeFirst
  * part (its sound stays), so it is no longer listed; Annuler brings it back.
  */
 internal fun RhythmViewModel.removeAcidLineBody() {
+    // C18-rythme-125: heard alone, its line emptied would keep everything else silent.
+    if (_alone.value?.target?.parts == setOf(SongPart.ACID)) stopAlone()
     session.edit { p ->
         fun AcidPattern.silent() = copy(steps = steps.map { it.copy(gate = false) })
         p.copy(acid = p.acid.silent(), scenes = p.scenes.map { it.copy(acid = it.acid.silent()) })

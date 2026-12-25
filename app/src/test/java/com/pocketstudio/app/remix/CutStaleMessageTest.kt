@@ -88,8 +88,10 @@ class CutStaleMessageTest : HumanTester("t8-r-decoupe") {
         sendAndSee()
         for (t in listOf("cut_message", "cut_to_pads", "cut_to_track", "cut_to_live"))
             assertTrue("$t cut after a new message:\n" + screenLines().joinToString("\n"), drawnEntire(t))
-        repeat(5) { act("attends 1") }
-        assertTrue("the message is still there five seconds later, untouched:\n" + screenLines().joinToString("\n"), node("cut_message") == null)
+        // V1-120 (its acceptance sentence wins over « after about four seconds »: « Je pose la voix sur un pad puis je touche
+        // « Voir » : ce pad apparaît, choisi. »): with « Voir », the message stays as long as any other with a button, then leaves alone.
+        repeat((MESSAGE_WITH_ACTION_MS / 1000).toInt() + 1) { act("attends 1") }
+        assertTrue("the message is still there after its time, untouched:\n" + screenLines().joinToString("\n"), node("cut_message") == null)
         // « OK » still closes it at once.
         sendAndSee()
         tap("cut_message_ok")

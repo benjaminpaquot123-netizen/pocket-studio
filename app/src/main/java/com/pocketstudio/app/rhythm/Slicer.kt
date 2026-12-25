@@ -24,6 +24,8 @@ data class SlicerUi(
     val sensitivity: Float = 0.5f,
     val grid: Int = 8,
     val busy: Boolean = false,
+    /** The cuts put by hand: another sensitivity looks for the attacks again and leaves them (S14). */
+    val placed: List<Float> = emptyList(),
 )
 
 /** Pure slicing rules, shared by the screen and the tests. */
@@ -46,6 +48,16 @@ object Slicer {
             markers
         }
     }
+
+    /** The attacks [found] with the cuts [placed] by hand, [max] at most: an attack on a placed cut is that cut. */
+    fun withPlaced(found: List<Float>, placed: List<Float>, max: Int): List<Float> {
+        val own = placed.take((max - 1).coerceAtLeast(0))
+        val others = found.filter { f -> f <= 0f || own.none { abs(it - f) < SAME } }
+        return (others.take((max - own.size).coerceAtLeast(1)) + own).sorted()
+    }
+
+    /** Two cuts nearer than this are the same one. */
+    private const val SAME = 0.002f
 
     /** Pads [firstPad]… each get one slice of [source]'s file; slices past the last pad are dropped. */
     fun toPads(source: PadSample, markers: List<Float>, firstPad: Int): List<Pair<Int, PadSample>> {

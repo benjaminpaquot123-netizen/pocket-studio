@@ -5,6 +5,7 @@ import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Note
 import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.sceneView
 import com.pocketstudio.model.track
@@ -17,6 +18,11 @@ internal fun RhythmViewModel.writeNoteOff(pitch: Int) {
     val (start, velocity, id, scene) = heldNotes.remove(pitch) ?: return
     if (project.value.instrumentTracks.none { it.id == id } || scene !in project.value.allScenes.indices) {
         takeDropped { "key $pitch: track $id or scene $scene gone" }
+        return
+    }
+    // C18-notes-15: ● armed elsewhere, or a frozen track chosen during the take.
+    if (refusedFrozen(id, tr("Piste gelée : « Dégeler » pour modifier ses notes."))) {
+        takeDropped { "key $pitch: track $id frozen" }
         return
     }
     val ticks = clipTicks(id, scene)

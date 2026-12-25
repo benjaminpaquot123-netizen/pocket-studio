@@ -38,6 +38,8 @@ internal fun RhythmViewModel.recordTakeBody(source: com.pocketstudio.app.record.
         return
     }
     if (_audioRecording.value != null || performanceTaking) return
+    // C18-notes-15: said before anything of the take before changes.
+    if (source == com.pocketstudio.app.record.TakeSource.KEYS && refusedFrozen(track, tr("Piste gelée : « Dégeler » pour modifier ses notes."))) return
     keepNoteTake()
     takeSpreads = melody
     _takeEmpty.value = false
@@ -265,6 +267,15 @@ internal fun RhythmViewModel.takeAsPlayedBody() {
  */
 internal fun RhythmViewModel.redoTakeBody() {
     val ui = _noteTake.value?.takeIf { it.phase == com.pocketstudio.app.record.TakePhase.DONE } ?: return
+    // C18-remix-83: no new take can start now: the one there stays, and why is said.
+    if (ui.source != com.pocketstudio.app.record.TakeSource.CAPTURE) {
+        if (_recording.value || _audioRecording.value != null || performanceTaking) {
+            _notice.value = tr("Arrête d'abord l'enregistrement pour refaire ta prise.")
+            return
+        }
+        val into = if (hasTrack(takeTrack)) takeTrack else track
+        if (ui.source == com.pocketstudio.app.record.TakeSource.KEYS && refusedFrozen(into, tr("Piste gelée : « Dégeler » pour modifier ses notes."))) return
+    }
     removeTake()
     _noteTake.value = null
     // C18-remix-84: on the take's own track, even if another one was chosen since.

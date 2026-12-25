@@ -776,7 +776,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun recordMelodyTake() { recordMelodyTakeBody() }
 
-    fun selectTrack(id: Int) { selectTrackBody(id) }
+    fun selectTrack(id: Int) { if (id != track) pedalUp(); selectTrackBody(id) }
 
     fun addTrack() { addTrackBody() }
 
@@ -2395,7 +2395,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun midiNote(channel: Int, pitch: Int, velocity: Float, on: Boolean) { midiNoteBody(channel, pitch, velocity, on) }
 
-    fun synthAllOff() { synthAllOffBody() }
+    fun synthAllOff() { pedalUp(); synthAllOffBody() }
 
     fun setSynthParam(index: Int, value: Float) { setSynthParamBody(index, value) }
 

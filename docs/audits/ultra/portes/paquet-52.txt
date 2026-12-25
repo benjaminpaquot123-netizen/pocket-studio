@@ -300,3 +300,9 @@ filtre: c18t n5 *ScrollHintTest
 filtre: c18t n5 *Lot6UiTrack*
 filtre: c18t n5 *Midi*
 filtre: c18t n5 *GestureBudgetTest
+zone: c18t 74 d594abd6eb51bb9adb3765780439694e33912a18
+filtre: c18t 74 *C18t74RhythmTest
+filtre: c18t 74 *C18t74TimelineTest
+filtre: c18t 74 *C18t74PunchTest
+filtre: c18t 74 *C18t74RealignTest
+filtre: c18t 74 *C18t74PassageTest

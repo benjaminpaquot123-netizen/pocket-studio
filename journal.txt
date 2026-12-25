@@ -1,7 +1,7 @@
 gradle-file: another Gradle runs, waiting in line (/tmp/pocket-studio-gradle.lock)…
-> Task :app:compileDebugKotlin UP-TO-DATE
 > Task :app:processDebugManifest UP-TO-DATE
 > Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
 > Task :app:compileDebugJavaWithJavac UP-TO-DATE
 > Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:mergeDebugUnitTestManifest UP-TO-DATE
@@ -21,6 +21,6 @@ Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_ba
 
 > Task :app:finalizeTestRoborazziDebug SKIPPED
 
-BUILD SUCCESSFUL in 15m 54s
+BUILD SUCCESSFUL in 15m 58s
 83 actionable tasks: 1 executed, 82 up-to-date
 Configuration cache entry reused.

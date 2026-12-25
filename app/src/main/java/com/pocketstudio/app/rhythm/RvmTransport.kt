@@ -11,8 +11,9 @@ import kotlinx.coroutines.launch
 /**
  * Starts or stops the transport, whatever it plays. Starting: [countInBars] (null: the count-in
  * switch), the first step being song step [songStep] ([NativeEngine.OUTSIDE_SONG]: a scene on its own).
+ * Stopping: [keepTake], the music starts over at once and the take goes on over it.
  */
-internal fun RhythmViewModel.toggleTransport(countInBars: Int? = null, songStep: Int = NativeEngine.OUTSIDE_SONG) {
+internal fun RhythmViewModel.toggleTransport(countInBars: Int? = null, songStep: Int = NativeEngine.OUTSIDE_SONG, keepTake: Boolean = false) {
     dropAloneEnd(); val t = _transport.value
     val playing = !t.playing
     stopAllArmed = false
@@ -53,7 +54,7 @@ internal fun RhythmViewModel.toggleTransport(countInBars: Int? = null, songStep:
         endLiveGestures()
     }
     // A stop (■, a call taking the sound, the headphones out) ends the take, engine or not (Audit stage 2).
-    if (!playing && _recording.value) stopRecordingTake()
+    if (!playing && !keepTake && _recording.value) stopRecordingTake()
     if (!playing) padsHeld = emptyMap()  // Stop means silence, for the pads too
     if (!NativeEngine.isAvailable) {
         if (!playing) followAgainAfterNewPart()

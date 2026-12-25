@@ -99,10 +99,14 @@ internal fun RhythmViewModel.dismissTakeLoopBody() {
     _takeLoopSong.value = false
 }
 
-internal fun RhythmViewModel.stopRecordingTake() {
-    // Keys still down when the take ends keep the length they have so far.
+/** Keys still down when the take ends (or the music starts over under it) keep the length they have so far. */
+internal fun RhythmViewModel.endHeldNotes() {
     sustained.clear()
     heldNotes.keys.toList().forEach { writeNoteOff(it) }
+}
+
+internal fun RhythmViewModel.stopRecordingTake() {
+    endHeldNotes()
     if (takeSpreads) spreadMelody()
     _recording.value = false
     liveCountInJob?.cancel()

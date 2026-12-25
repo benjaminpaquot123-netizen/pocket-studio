@@ -71,7 +71,9 @@ internal fun RhythmViewModel.endAloneAfterOnePass(steps: Int) {
 internal fun RhythmViewModel.midiStartBody(fromTop: Boolean) {
     if (_transport.value.playing) {
         if (!fromTop) return
-        toggleTransport(songStep = aloneSongStep())
+        // C18-rythme-395: the music starts over, the take of notes goes on.
+        if (_recording.value) endHeldNotes()
+        toggleTransport(songStep = aloneSongStep(), keepTake = true)
     }
     if (fromTop) _playFrom.value = 0
     startPlaying(countInBars = 0)

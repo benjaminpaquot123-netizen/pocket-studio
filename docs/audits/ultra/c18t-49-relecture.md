@@ -5,8 +5,8 @@ relu : 0d3935fe6da109e8b928d54dd7de459090f6d2b9
 Faite par un relecteur neuf, en lecture seule, en six passages : le lot à 943d317bac, sa suite à e42213573e, puis à db86a54e84, 2add575251, f660089fbc, et enfin les textes à 0d3935fe6d. « Réglé » veut dire : tenu à la lecture du code et des tests, pas constaté par un testeur.
 
 ## Trouvé et réglé
-1. Grave (passage 1, C18-parcours-14) : l'appli quittée pendant « Ouverture du projet… » comptait encore comme un plantage. Rouge e4c404ffa6, vert fa54bd8791.
-2. Grave (passages 2 et 3, V1-029, V1-120) : « Voir » menait au bon pad live, mais hors de vue. Rouge 6b5be5df61, vert 2add575251.
+1. Grave (passage 1, C18-parcours-14) : l'appli quittée pendant « Ouverture du projet… » comptait encore comme un plantage. Rouge e4c404ffa6, vert fa54bd8791. **corrigé**, tenu à la lecture.
+2. Grave (passages 2 et 3, V1-029, V1-120) : « Voir » menait au bon pad live, mais hors de vue. Rouge 6b5be5df61, vert 2add575251. **corrigé**, tenu à la lecture.
 3. Gênes du passage 1 (V1-090, V1-052, C18-remix-202, C18-remix-15) : réglées en fa54bd8791, deux d'entre elles sans test à elles (voir le rapport).
 4. Gêne (passage 4) : après « Voir », « Régler les pads » ouvrait le pad 1. Rouge ef406cbccd, vert f660089fbc.
 5. Détails de textes (passages 4 et 5) : rapport et décision mis à jour, relus au passage 6.

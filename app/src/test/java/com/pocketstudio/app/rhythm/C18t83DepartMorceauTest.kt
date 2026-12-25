@@ -1,0 +1,121 @@
+package com.pocketstudio.app.rhythm
+
+import android.app.Application
+import android.os.Looper
+import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.human.BenchEngine
+import com.pocketstudio.app.human.BenchPristineRule
+import com.pocketstudio.app.projects.CurrentProject
+import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.*
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import java.io.File
+import java.time.Duration
+
+/**
+ * C18-rythme-372 and 373: where « ▶ le morceau » starts after a listen the app began by itself,
+ * and a part loop never survives a listen of the song from a take.
+ */
+@RunWith(RobolectricTestRunner::class)
+class C18t83DepartMorceauTest {
+    @get:Rule
+    val pristine = BenchPristineRule()
+    private val app: Application get() = ApplicationProvider.getApplicationContext()
+    private var opened: RhythmViewModel? = null
+
+    @After
+    fun tearDown() {
+        opened?.let { if (it.transport.value.playing) it.togglePlay() }
+        NativeEngine.sink = null
+    }
+
+    private fun pass(ms: Long) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
+
+    private fun open(scenes: List<Scene>, song: List<SongPart>, voiceOn: Int = -1): RhythmViewModel {
+        NativeEngine.sink = BenchEngine()
+        val id = "depart-${System.nanoTime()}"
+        val voices = if (voiceOn < 0) emptyList() else
+            listOf(AudioTrack(0, "Voix", clip = AudioClip("voix.wav", "Voix", seconds = 2.0, start = 0, scene = voiceOn)))
+        ProjectStore(File(app.filesDir, "projects"))
+            .save(id, Project(name = id, scenes = scenes, scene = 0, song = song).copy(audioTracks = voices))
+        CurrentProject.set(app, id)
+        val vm = RhythmViewModel(app)
+        opened = vm
+        val until = System.currentTimeMillis() + 10_000
+        while (vm.project.value.name != id) {
+            assertTrue("the project never opened", System.currentTimeMillis() < until)
+            pass(20); Thread.sleep(5)
+        }
+        return vm
+    }
+
+    /** ■, then « ▶ le morceau »: the start it takes. */
+    private fun startOfTheSongButton(vm: RhythmViewModel): List<String>? {
+        assertTrue("it plays", vm.transport.value.playing)
+        vm.togglePlay()
+        pass(20)
+        assertFalse(vm.transport.value.playing)
+        vm.playStartsForTest = mutableListOf()
+        vm.toggleWholeSong()
+        pass(20)
+        return vm.playStartsForTest
+    }
+
+    /** Twelve calm parts, a build-up, a Drop: made with the buttons, like a song of the assistant. */
+    private fun lateDrop(): RhythmViewModel {
+        val vm = open(listOf(Scene("A")), emptyList())
+        vm.toggleHit(0, 0); vm.duplicateScene(); vm.toggleHit(0, 4); vm.duplicateScene(); vm.toggleHit(0, 8)
+        vm.renameScene(1, "Montée"); vm.renameScene(2, "Drop"); vm.selectScene(0)
+        repeat(12) { vm.addSongPart(0) }
+        vm.addSongPart(1); vm.addSongPart(2)
+        pass(20)
+        return vm
+    }
+
+    private fun twoParts() = open(listOf(Scene("A"), Scene("B")), listOf(SongPart(0), SongPart(1)))
+
+    @Test
+    fun afterTheFirstListenTheSongButtonStartsAtBarOne() {
+        val vm = lateDrop()
+        vm.listenFromDrop()
+        pass(20)
+        assertTrue("the listen starts late in the song", vm.playFrom.value > 0)
+        assertEquals("« ▶ le morceau »", listOf("song 0"), startOfTheSongButton(vm))
+    }
+
+    @Test
+    fun afterTheLoopTakenOffTheSongButtonStartsAtBarOne() {
+        val vm = twoParts()
+        vm.selectScene(1)
+        vm.togglePart()
+        vm.setLoopPart(false)
+        pass(20)
+        assertEquals("« ▶ le morceau »", listOf("song 0"), startOfTheSongButton(vm))
+    }
+
+    /** Controls: a loop only, then a real « Jouer depuis… », which stays. */
+    @Test
+    fun control_afterAPartLoopTheSongButtonStartsAtBarOne() {
+        val vm = twoParts()
+        vm.selectScene(1)
+        vm.togglePart()
+        pass(20)
+        assertEquals(listOf("song 0"), startOfTheSongButton(vm))
+    }
+
+    @Test
+    fun control_aPartChosenByHandIsKept() {
+        val vm = twoParts()
+        vm.playSongPart(1)
+        pass(20)
+        assertEquals(listOf("song 1"), startOfTheSongButton(vm))
+    }
+}

@@ -48,6 +48,8 @@ internal fun RhythmViewModel.pushRemix(p: Project = project.value) {
     if (p.remix.heardStretchFor(p.tempoBpm) == 1.0 && (stretched != null || remixStretchJob?.isActive == true)) dropStretched()
     pushStemMix(p)
     val wanted = p.remix.setId
+    // Taken out by « Annuler » too: a ▶ waiting for the song has nothing to wait for any more (C18-remix-180).
+    if (wanted == null && project.value.remix.setId == null && playWhenStemsReady) cancelPlayWhenStemsReady()
     if (loaded == null && stems != null) {
         // Another song (or none): the engine let go of the old one, free it now, not after the next load.
         dropStretched()

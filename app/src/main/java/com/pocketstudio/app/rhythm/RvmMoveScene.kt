@@ -26,6 +26,7 @@ internal fun RhythmViewModel.moveSceneBody(from: Int, to: Int, replace: Boolean)
     val move = SceneMove(from, to, replace)
     val heard = sceneHeard()?.let(move::forward)
     followSceneMove(move::forward)
+    takeFollowsMove(move)
     // REV-216: a brick's Remix passage goes with it (the one of a brick replaced goes; Annuler brings it back).
     session.edit(tag = move) { p ->
         val cells = p.remix.cells.filter { !(replace && it.scene == to) }.map { it.copy(scene = move.forward(it.scene)) }
@@ -39,4 +40,19 @@ internal fun RhythmViewModel.moveSceneBody(from: Int, to: Int, replace: Boolean)
     } else {
         followPlaybackAfterHistory(heard)
     }
+}
+
+/** C18-remix-55: the last take's notes and hits are looked for in their scene's new place (« Refaire », « Remettre en rythme »). */
+private fun RhythmViewModel.takeFollowsMove(move: SceneMove) {
+    // What was in a scene replaced is gone with it.
+    fun stays(scene: Int) = !(move.replace && scene == move.to)
+    fun Pair<Int, Int>.moved() = move.forward(first) to second
+    fun Triple<Int, Int, Int>.moved() = copy(first = move.forward(first))
+    takeNotes = takeNotes.filterKeys { stays(it.first) }.mapKeysTo(HashMap()) { it.key.moved() }
+    takeReplaced = takeReplaced.filterKeys { stays(it.first) }.mapKeysTo(HashMap()) { it.key.moved() }
+    takeHits = takeHits.filter { stays(it.first) }.mapTo(ArrayList()) { it.moved() }
+    takeReplacedHits = takeReplacedHits.filterKeys { stays(it.first) }.mapKeysTo(HashMap()) { it.key.moved() }
+    takeStartProject = takeStartProject?.moveScene(move.from, move.to, move.replace)
+    takeEndProject = takeEndProject?.moveScene(move.from, move.to, move.replace)
+    if (move.replace) takeLost()
 }

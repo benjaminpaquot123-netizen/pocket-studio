@@ -70,7 +70,7 @@ object Spectrum {
 /** What the tuner shows: the nearest note, how far off in cents, the frequency. */
 data class TunerReading(val hz: Double, val midi: Int, val cents: Double)
 
-/** Pitch of a sung or played note (YIN difference function, 60 Hz .. 1.5 kHz). */
+/** Pitch of a sung or played note (YIN difference function, 36 Hz .. 1.5 kHz). */
 object PitchDetector {
     fun detect(samples: FloatArray, sampleRate: Int, a4: Double = 440.0): TunerReading? {
         val window = minOf(samples.size / 2, 2048)
@@ -79,7 +79,8 @@ object PitchDetector {
         for (i in 0 until window) energy += samples[from + i].toDouble().pow(2)
         if (sqrt(energy / window) < 0.003) return null  // too quiet
         val minLag = sampleRate / 1500
-        val maxLag = minOf(window - 1, sampleRate / 60)
+        // Lot C18T-10, C18-remix-32: down to a bass's low E (41 Hz), slack by a tone; it stopped at 60 Hz, silent on E and A.
+        val maxLag = minOf(window - 1, sampleRate / 36)
         val d = DoubleArray(maxLag + 1)
         for (lag in 1..maxLag) {
             var s = 0.0
@@ -106,6 +107,14 @@ object PitchDetector {
             }
         }
         if (best < 0) return null
+        // C18T-N2, point 60f: a loud second partial makes a first dip at half the period, but not a full one; the real
+        // period's is far deeper. A plain note's first dip is deep already, a little hum or noise included: it stays.
+        while (true) {
+            val twice = deepest(cmnd, 2 * best) ?: break
+            val here = bottom(cmnd, best)
+            if (here < 0.05 || bottom(cmnd, twice) > here / 4) break
+            best = twice
+        }
         // Parabolic refinement.
         val a = cmnd.getOrElse(best - 1) { cmnd[best] }
         val b = cmnd[best]
@@ -115,5 +124,21 @@ object PitchDetector {
         val note = 69 + 12 * ln(hz / a4) / ln(2.0)
         val midi = kotlin.math.round(note).toInt()
         return TunerReading(hz, midi, (note - midi) * 100)
+    }
+
+    /** The lowest lag next to [lag], null when it runs past the end of what is measured. */
+    private fun deepest(cmnd: DoubleArray, lag: Int): Int? {
+        val slack = maxOf(2, lag / 50)
+        if (lag + slack >= cmnd.size) return null
+        return (lag - slack..lag + slack).minByOrNull { cmnd[it] }
+    }
+
+    /** How deep the dip at [lag] goes between two samples (a high note's falls between them). */
+    private fun bottom(cmnd: DoubleArray, lag: Int): Double {
+        val a = cmnd.getOrElse(lag - 1) { cmnd[lag] }
+        val b = cmnd[lag]
+        val c = cmnd.getOrElse(lag + 1) { cmnd[lag] }
+        val bend = a - 2 * b + c
+        return if (bend > 0) (b - (a - c) * (a - c) / (8 * bend)).coerceAtLeast(0.0) else b
     }
 }

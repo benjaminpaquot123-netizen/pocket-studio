@@ -1,0 +1,8 @@
+{
+  "L'écoute s'arrête à une minute : ce passage est plus long.": "يتوقف الاستماع بعد دقيقة: هذا المقطع أطول.",
+  "Le pad live %1$d : il tient maintenant « %2$s », il n'est pas remplacé.": "الباد الحي %1$d فيه الآن «%2$s»: لن يُستبدل.",
+  "Les pads live %s tiennent maintenant d'autres sons : ils ne sont pas remplacés.": "البادات الحية %s فيها الآن أصوات أخرى: لن تُستبدل.",
+  "Toutes les briques sont prises : chacune a déjà un passage, ou joue ta chanson dans le morceau.": "كل القطع مشغولة: لكل منها مقطع، أو تشغّل أغنيتك في المقطوعة.",
+  "Plus de brique libre pour le dernier bout.": "لا توجد قطعة فارغة للجزء الأخير.",
+  "Plus de brique libre pour les %d derniers bouts.": "لا توجد قطع فارغة لآخر %d جزء."
+}

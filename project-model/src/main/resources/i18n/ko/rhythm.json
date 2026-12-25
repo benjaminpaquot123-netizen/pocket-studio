@@ -16,7 +16,6 @@
   "%d demi-tons": "%d 반음",
   "%d mes.": "%d마디",
   "%d tranches → pads %d à %d (Annuler possible)": "슬라이스 %d개 → 패드 %d~%d (실행 취소 가능)",
-  "%s (synthétisé)": "%s (합성)",
   "%s demi-tons": "%s 반음",
   "+%d demi-ton": "+%d 반음",
   "+%d demi-tons": "+%d 반음",
@@ -164,12 +163,13 @@
   "Rumble": "럼블",
   "Place du coup %d": "히트 %d 팬",
   "Place du pad": "패드 팬",
-  "Pad %d : qu'est-ce que tu mets dessus ?": "패드 %d: 무엇을 올릴까요?",
   "Maintenant : %s": "지금: %s",
   "Enregistrement… %s s": "녹음 중… %s초",
   "Sons de l'appli": "앱 사운드",
   "Régler": "설정",
   "Touche : jouer · appui long : changer": "탭: 재생 · 길게 누르기: 바꾸기",
   "Moins de pads": "패드 줄이기",
-  "Plus de pads": "패드 늘리기"
+  "Plus de pads": "패드 늘리기",
+  "G 30, D 45 : le son du pad est placé à gauche ou à droite.": "L 30, R 45: 패드 소리가 왼쪽이나 오른쪽에 놓여 있어요.",
+  "FX : le pad a ses propres effets.": "FX: 패드에 자체 이펙트가 있어요."
 }

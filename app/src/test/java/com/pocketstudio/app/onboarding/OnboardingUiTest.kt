@@ -129,9 +129,9 @@ class OnboardingUiTest {
         // The other starters still there; the old one-scene genres are gone.
         compose.onNodeWithTag("starter_starter").assertExists()
         compose.onNodeWithTag("starter_genre_0").assertDoesNotExist()
-        // A demo only plays: its play button previews it, no project is created, the card itself does nothing.
-        compose.onNodeWithTag("starter_demo_0").performScrollTo().performClick()
-        assertTrue(created.isEmpty())
+        // A demo's play button only previews it, no project is created (lot F25, DIALOG-33: the card itself opens the
+        // demo as a song, see F25NewSongTest).
+        compose.onNodeWithTag("starter_demo_0").assertExists()
         compose.onNodeWithTag("demo_play_0").performScrollTo().performClick()
         assertEquals(listOf(0), previewed)
         assertTrue(created.isEmpty())

@@ -16,7 +16,6 @@
   "%d demi-tons": "%d semitone",
   "%d mes.": "%d birama",
   "%d tranches → pads %d à %d (Annuler possible)": "%d irisan → pad %d sampai %d (bisa diurungkan)",
-  "%s (synthétisé)": "%s (disintesis)",
   "%s demi-tons": "%s semitone",
   "+%d demi-ton": "+%d semitone",
   "+%d demi-tons": "+%d semitone",
@@ -164,12 +163,13 @@
   "Rumble": "Rumble",
   "Place du coup %d": "Pan pukulan %d",
   "Place du pad": "Pan pad",
-  "Pad %d : qu'est-ce que tu mets dessus ?": "Pad %d: mau ditaruh apa?",
   "Maintenant : %s": "Sekarang: %s",
   "Enregistrement… %s s": "Merekam… %s dtk",
   "Sons de l'appli": "Suara aplikasi",
   "Régler": "Atur",
   "Touche : jouer · appui long : changer": "Sentuh: mainkan · tekan lama: ganti",
   "Moins de pads": "Lebih sedikit pad",
-  "Plus de pads": "Lebih banyak pad"
+  "Plus de pads": "Lebih banyak pad",
+  "G 30, D 45 : le son du pad est placé à gauche ou à droite.": "L 30, R 45: suara pad ditempatkan di kiri atau kanan.",
+  "FX : le pad a ses propres effets.": "FX: pad punya efeknya sendiri."
 }

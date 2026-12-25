@@ -13,6 +13,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -20,8 +21,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.pocketstudio.app.export.keepsPeaks
 import com.pocketstudio.app.export.Loudness
 import com.pocketstudio.app.help.Glossary
+import com.pocketstudio.app.learn.spot
 import com.pocketstudio.app.rhythm.ExportUi
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.LoudnessTarget
@@ -39,17 +42,35 @@ import kotlin.math.roundToInt
 internal fun loudnessText(value: Float): String =
     if (value <= NativeEngine.LOUDNESS_NONE + 1f || !value.isFinite()) "—" else LoudnessTargets.format(value.toDouble())
 
-/** « Volume −8,1 · fort, comme en club »: the master's short-term loudness, in a number and in words (the units are under « Détails »). */
-internal fun loudnessChipText(values: FloatArray): String {
+/** « Volume −8,1 LUFS · fort, comme en club »: the master's short-term loudness, in a number with its unit (REV-249) and in words. */
+internal fun loudnessChipText(values: FloatArray, aim: String? = null): String {
     val lufs = values.getOrElse(NativeEngine.LOUDNESS_SHORT_TERM) { NativeEngine.LOUDNESS_NONE }
     val text = loudnessText(lufs)
-    return if (text == "—") tr("Volume : —") else tr("Volume %1\$s · %2\$s", text, Loudness.describe(lufs.toDouble()))
+    // Lot F35, SEA-67-bis: with a target, the chip names it and its level (« visé : Club · −8 LUFS »), read or not yet.
+    if (aim != null) return if (text == "—") tr("Volume : — · visé : %s", aim) else tr("Volume %1\$s LUFS · visé : %2\$s", text, aim)
+    return if (text == "—") tr("Volume : —") else tr("Volume %1\$s · %2\$s", "$text LUFS", Loudness.describe(lufs.toDouble()))
 }
 
-/** « −8,1 LUFS · TP −1,2 »: the master's short-term loudness and its true peak since ▶, for whoever knows the units. */
-internal fun loudnessDetailsText(values: FloatArray): String =
-    tr("%s LUFS · TP %s", loudnessText(values.getOrElse(NativeEngine.LOUDNESS_SHORT_TERM) { NativeEngine.LOUDNESS_NONE }),
-        loudnessText(values.getOrElse(NativeEngine.LOUDNESS_TRUE_PEAK) { NativeEngine.LOUDNESS_NONE }))
+/** The target the chip names (« Club · −8 LUFS », « Auto (Techno) · −9 LUFS »), null without one. */
+internal fun chipAim(choice: TargetChoice, styleLufs: Float, freeLufs: Float?, styleName: String?): String? =
+    if (choice == TargetChoice.OFF) null else targetChipLabel(choice, LoudnessTargets.shown(choice, styleLufs, freeLufs), styleName)
+
+/**
+ * « −8,1 LUFS · crête −1,2 dBTP »: the master's short-term loudness and its true peak since ▶, each with its unit
+ * (REV-249), written as at sharing (AIDE-CRETE). [playing]: nothing read yet, but ▶ was touched already (AIDE-MESURE).
+ */
+internal fun loudnessDetailsText(values: FloatArray, playing: Boolean = false): String {
+    val lufs = loudnessText(values.getOrElse(NativeEngine.LOUDNESS_SHORT_TERM) { NativeEngine.LOUDNESS_NONE })
+    val peak = loudnessText(values.getOrElse(NativeEngine.LOUDNESS_TRUE_PEAK) { NativeEngine.LOUDNESS_NONE })
+    // T12-79: before a reading, words that say how to get one; a peak never reads as a bare « — ».
+    return when {
+        lufs == "—" && peak == "—" && playing -> tr("Volume et crête : en cours de mesure, attends un instant")
+        lufs == "—" && peak == "—" -> tr("Volume et crête : touche ▶ pour les mesurer")
+        lufs == "—" -> tr("Volume pas encore mesuré · crête %s dBTP", peak)
+        peak == "—" -> tr("%s LUFS · crête pas encore mesurée", lufs)
+        else -> tr("%s LUFS · crête %s dBTP", lufs, peak)
+    }
+}
 
 /**
  * Holds the highest of the last [readings] values given: the true peak of the last 50 ms
@@ -74,9 +95,9 @@ class PeakHold(private val readings: Int = 20) {
  * [PeakHold] in the ViewModel): a clip light. [values] is read when the text changes, not at each reading.
  */
 @Composable
-internal fun LoudnessChip(values: () -> FloatArray, modifier: Modifier = Modifier) {
+internal fun LoudnessChip(values: () -> FloatArray, modifier: Modifier = Modifier, aim: String? = null) {
     // Tour 5 « mixwake »: a new text 4 times a second at most (not at each reading), drawn in a layer of its own.
-    val text by com.pocketstudio.ui.rememberChangesEvery(NUMBER_EVERY_MS, values) { loudnessChipText(values()) }
+    val text by com.pocketstudio.ui.rememberChangesEvery(NUMBER_EVERY_MS, values, aim) { loudnessChipText(values(), aim) }
     val hot by com.pocketstudio.ui.rememberChangesOf(values) { values().getOrElse(NativeEngine.LOUDNESS_RECENT_PEAK) { -100f } > -1f }
     Text(
         text, style = MonoStyle, color = if (hot) Neon.Amber else Neon.Cyan,
@@ -110,17 +131,21 @@ internal val TARGET_CHOICES = listOf(TargetChoice.AUTO, TargetChoice.CLUB, Targe
 /**
  * What « Volume visé » says under its chips, for [choice] at [lufs]. [styleLufs]: « Auto »'s; a style already
  * as loud as a club makes « Club » aim at the same volume, and its hint says so (audit ultra round 2, n° 9).
+ * [loop]: only the loop is exported, measured whole (SEA-59).
  */
-internal fun targetHint(choice: TargetChoice, lufs: Float?, styleLufs: Float? = null): String {
+internal fun targetHint(choice: TargetChoice, lufs: Float?, styleLufs: Float? = null, loop: Boolean = false): String {
     val v = LoudnessTargets.formatTarget(lufs ?: 0f)
     return when (choice) {
         TargetChoice.AUTO -> tr("Le volume des morceaux de ce style (%s LUFS), mesuré sur le passage le plus fort. La sortie monte ou baisse doucement pour y arriver ; l'export s'en approche autant qu'il peut sans écraser le son.", v)
         TargetChoice.CLUB -> if (styleLufs != null && lufs == styleLufs)
             tr("Fort, comme en club (%s LUFS), mesuré sur le passage le plus fort. Ton style sonne déjà aussi fort : ici, Club et Auto visent le même volume.", v)
         else tr("Fort, comme en club (%s LUFS), mesuré sur le passage le plus fort. La sortie monte doucement pour y arriver ; l'export s'en approche autant qu'il peut sans écraser le son.", v)
-        TargetChoice.STREAMING -> tr("%s LUFS sur tout le morceau : le volume où Spotify et YouTube ramènent tous les morceaux.", v)
-        TargetChoice.APPLE -> tr("%s LUFS sur tout le morceau : le volume où Apple Music ramène les morceaux.", v)
-        TargetChoice.FREE -> tr("%s LUFS sur tout le morceau, la valeur que tu choisis.", v)
+        TargetChoice.STREAMING -> if (loop) tr("%s LUFS sur toute la boucle : le volume où Spotify et YouTube ramènent tous les morceaux.", v)
+        else tr("%s LUFS sur tout le morceau : le volume où Spotify et YouTube ramènent tous les morceaux.", v)
+        TargetChoice.APPLE -> if (loop) tr("%s LUFS sur toute la boucle : le volume où Apple Music ramène les morceaux.", v)
+        else tr("%s LUFS sur tout le morceau : le volume où Apple Music ramène les morceaux.", v)
+        TargetChoice.FREE -> if (loop) tr("%s LUFS sur toute la boucle, la valeur que tu choisis.", v)
+        else tr("%s LUFS sur tout le morceau, la valeur que tu choisis.", v)
         TargetChoice.OFF -> tr("Le volume reste celui que tu règles ; la sortie est seulement protégée contre la saturation.")
     }
 }
@@ -132,10 +157,10 @@ internal fun targetHint(choice: TargetChoice, lufs: Float?, styleLufs: Float? = 
  */
 data class TargetPick(val choice: TargetChoice, val styleLufs: Float = LoudnessTargets.DEFAULT_LUFS, val freeLufs: Float? = null, val styleName: String? = null) {
     companion object {
-        /** The project's target as Mix shows it. */
-        fun of(p: com.pocketstudio.model.Project): TargetPick = TargetPick(
-            LoudnessTargets.choiceOf(p.mixer), LoudnessTargets.forStyle(p.style, p.mixVersion), p.mixer.pro?.targetLufs, shownStyleName(p.style),
-        )
+        /** The project's target as Mix shows it ([courseStyle]: the course it is played in, lot RESTES R2). */
+        fun of(p: com.pocketstudio.model.Project, courseStyle: String? = null): TargetPick = LoudnessTargets.styleOf(p, courseStyle).let { style ->
+            TargetPick(LoudnessTargets.choiceOf(p.mixer), LoudnessTargets.forStyle(style, p.mixVersion), p.mixer.pro?.targetLufs, shownStyleName(style))
+        }
     }
 }
 
@@ -148,13 +173,14 @@ private val QUICK_TARGETS = listOf(TargetChoice.STREAMING, TargetChoice.CLUB, Ta
 /**
  * « Volume visé » in short, where one exports: its chips (tagged « [tag]_<choice> ») and what the one chosen
  * does. Choosing changes the project's target, the one of Mix ([MasterLoudnessPanel]): one setting, never two.
+ * [loop]: only the loop is exported.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun TargetPicker(pick: TargetPick, choose: (TargetChoice) -> Unit, tag: String, enabled: Boolean = true, note: String? = null) {
+fun TargetPicker(pick: TargetPick, choose: (TargetChoice) -> Unit, tag: String, enabled: Boolean = true, note: String? = null, loop: Boolean = false) {
     Column(Modifier.testTag(tag), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         WithHelp(
-            if (pick.styleLufs == LoudnessTargets.DEFAULT_LUFS) com.pocketstudio.app.help.ScreenHelp.MASTER_TARGET else com.pocketstudio.app.help.ScreenHelp.masterTarget(pick.styleLufs),
+            com.pocketstudio.app.help.ScreenHelp.exportTarget(pick.styleLufs, quickTargets(pick.choice), loop),
             about = listOf("${tag}_*"),
         ) {
             Text(tr("Volume visé"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f, fill = false))
@@ -169,7 +195,7 @@ fun TargetPicker(pick: TargetPick, choose: (TargetChoice) -> Unit, tag: String, 
             }
         }
         Text(
-            listOfNotNull(targetHint(pick.choice, LoudnessTargets.shown(pick.choice, pick.styleLufs, pick.freeLufs), pick.styleLufs), note).joinToString(" "),
+            listOfNotNull(targetHint(pick.choice, LoudnessTargets.shown(pick.choice, pick.styleLufs, pick.freeLufs), pick.styleLufs, loop), note).joinToString(" "),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("${tag}_hint"),
         )
     }
@@ -187,6 +213,8 @@ internal fun MasterLoudnessPanel(
     values: () -> FloatArray, choice: TargetChoice, freeLufs: Float?, styleLufs: Float, choose: (TargetChoice, Float?) -> Unit,
     /** The project's style, shown (« Techno »): « Auto (Techno) », told apart from « Club » (audit ultra round 2, n° 9); null: « Auto (style) ». */
     styleName: String? = null,
+    /** Whether the piece plays now: without a reading yet, the details say to wait, not to touch ▶ (AIDE-MESURE). */
+    playing: () -> Boolean = { false },
 ) {
     val target = when (choice) {
         TargetChoice.OFF -> LoudnessTarget.OFF
@@ -216,14 +244,17 @@ internal fun MasterLoudnessPanel(
     }
     // The units (LUFS, dBTP) and the three readings under « Détails »: a beginner reads the words above.
     var details by rememberSaveable { mutableStateOf(false) }
-    TextButton(onClick = { details = !details }, modifier = Modifier.testTag("loudness_details")) {
+    // Lot F35, SEA-53: brought into view when the user opens them, not when the Mix comes back with them still open.
+    var asked by remember { mutableStateOf(false) }
+    TextButton(onClick = { details = !details; asked = details }, modifier = Modifier.testTag("loudness_details")) {
         Text(if (details) tr("Masquer les détails") else tr("Détails"), style = MaterialTheme.typography.labelMedium)
     }
     // Testers (lot « tuto 5 »): opened at the screen's bottom, the details were under the tutorial's panel: brought into view.
     val detailsInView = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
-    androidx.compose.runtime.LaunchedEffect(details) { if (details) { kotlinx.coroutines.delay(60); detailsInView.bringIntoView() } }
+    androidx.compose.runtime.LaunchedEffect(asked) { if (asked) { kotlinx.coroutines.delay(60); detailsInView.bringIntoView() } }
     if (details) {
-        val detail by remember(values) { derivedStateOf { loudnessDetailsText(values()) } }
+        val playsNow by rememberUpdatedState(playing)
+        val detail by remember(values) { derivedStateOf { loudnessDetailsText(values(), playsNow()) } }
         androidx.compose.foundation.layout.Column(Modifier.bringIntoViewRequester(detailsInView)) {
             Text(detail, style = MonoStyle, color = Neon.TextSecondary, modifier = Modifier.testTag("loudness_chip_details"))
             WithHelp(Glossary.LUFS) {
@@ -238,7 +269,7 @@ internal fun MasterLoudnessPanel(
         Text(tr("Volume visé"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f, fill = false))
     }
     val colors = pillColors(Neon.Cyan)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    FlowRow(Modifier.spot("mixer_target"), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         TARGET_CHOICES.forEach { c ->
             // « Libre » reads its value only once chosen (until then, the name alone).
             val lufs = if (c == TargetChoice.FREE && choice != TargetChoice.FREE) null else LoudnessTargets.shown(c, styleLufs, freeLufs)
@@ -260,6 +291,10 @@ internal fun MasterLoudnessPanel(
     }
     Text(targetHint(choice, LoudnessTargets.shown(choice, styleLufs, freeLufs), styleLufs), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         modifier = Modifier.testTag("loudness_target_hint"))
+    // Lot F31, SEA-67: « Volume −14,0 · comme la musique en streaming » was read under « Club » with nothing said of Club:
+    // the target aimed at and where the song is, side by side, so the two numbers are read together.
+    val aim = LoudnessTargets.shown(choice, styleLufs, freeLufs)
+    if (target != LoudnessTarget.OFF && aim != null) TargetVsHeardLine(values, targetChipLabel(choice, aim, styleName), aim)
     // No reading yet (the engine not playing, a test without one) reads −100: never « −100 dB », as if the song were silenced.
     if (target != LoudnessTarget.OFF && drive != 0f && drive.isFinite() && kotlin.math.abs(drive) < 40f) {
         Text(
@@ -268,6 +303,24 @@ internal fun MasterLoudnessPanel(
         )
     }
     if (target != LoudnessTarget.OFF && loss >= 0.1f) LossLine(loss.toDouble(), Modifier.testTag("loudness_loss"))
+}
+
+/**
+ * Lot F31, SEA-67: « Visé : Club · ton morceau est à −9,2 LUFS. ». Its own scope, its number changed 4 times a second
+ * at most (like [LoudnessChip]): read at the panel's level, each reading composed the whole panel again (its chips).
+ */
+@Composable
+private fun TargetVsHeardLine(values: () -> FloatArray, label: String, aim: Float) {
+    val heard by com.pocketstudio.ui.rememberChangesEvery(NUMBER_EVERY_MS, values) {
+        val v = values().getOrElse(NativeEngine.LOUDNESS_SHORT_TERM) { NativeEngine.LOUDNESS_NONE }
+        if (v <= NativeEngine.LOUDNESS_NONE + 1f || !v.isFinite()) null else (v * 10f).roundToInt() / 10f
+    }
+    val now = heard ?: return
+    Text(
+        if (kotlin.math.abs(now - aim) <= 1f) tr("Visé : %1\$s · ton morceau y est (%2\$s LUFS).", label, LoudnessTargets.format(now.toDouble()))
+        else tr("Visé : %1\$s · ton morceau est à %2\$s LUFS.", label, LoudnessTargets.format(now.toDouble())),
+        style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("loudness_vs_target"),
+    )
 }
 
 /**
@@ -294,6 +347,13 @@ internal fun durationText(seconds: Double): String {
 }
 
 /**
+ * The file was written without the limiter. Its bits say it, not the chip, which may be touched after the export:
+ * a WAV is in 32-bit float for that reason alone, unless its bits were picked by hand (then the chip is all there is).
+ */
+private fun madeWithoutLimiter(export: ExportUi): Boolean =
+    export.writtenFormat == com.pocketstudio.app.rhythm.ExportFormat.Wav && (if (export.pro.bits == null) export.writtenBits == 32 else export.noLimiter)
+
+/**
  * The end of an export (the mix; not separate tracks), in plain words (phase 38): « Prêt à
  * partager » or what to fix, its length, how loud it is, its peak (checked again after the M4A's
  * compression), the format; the pro readings under it.
@@ -302,16 +362,23 @@ internal fun durationText(seconds: Double): String {
 internal fun ExportReportLine(export: ExportUi) {
     if (export.loudness == null) return
     val summary = export.summary ?: return
+    // V1-146: « Sans limiteur (pour le mastering) » makes a WAV under the target on purpose: no gap, no amber line.
+    val limited = !madeWithoutLimiter(export)
+    val kept = !limited && summary.keepsPeaks
     // Audit ultra round 2 (n° 9, seat A d): never a green « Prêt » above a gap from the target, and the level
     // said against the target it aimed at (a club export read « comme la musique en streaming »).
-    val (verdict, green) = com.pocketstudio.app.export.exportVerdict(summary, export.bilan)
+    val (verdict, green) = com.pocketstudio.app.export.exportVerdict(summary, export.bilan, limited)
     Column(Modifier.testTag("export_summary"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
             (if (green) "✓ " else "") + verdict,
             style = MaterialTheme.typography.titleSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
             color = if (green) Neon.Acid else Neon.Amber, modifier = Modifier.testTag("export_verdict"),
         )
-        listOfNotNull(summary.durationLine(), export.bilan?.levelWords() ?: summary.levelLine(), summary.peakLine(), summary.formatLine()).forEach {
+        listOfNotNull(
+            summary.durationLine(), export.bilan?.takeIf { limited }?.levelWords() ?: summary.levelLine(),
+            // Kept whole in the file: the figure is on the line under it, with nothing to fear.
+            summary.peakLine().takeUnless { kept }, summary.formatLine(),
+        ).forEach {
             Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         }
     }
@@ -323,7 +390,7 @@ internal fun ExportReportLine(export: ExportUi) {
         }
         Text(b.targetLine(), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("export_target"))
         export.lossDb?.takeIf { it >= 0.1 }?.let { LossLine(it, Modifier.testTag("export_loss")) }
-        b.whyLine()?.let {
+        b.whyLine()?.takeIf { limited }?.let {
             Text(it, style = MaterialTheme.typography.bodySmall, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = Neon.Amber,
                 modifier = Modifier.testTag("export_short"))
         }

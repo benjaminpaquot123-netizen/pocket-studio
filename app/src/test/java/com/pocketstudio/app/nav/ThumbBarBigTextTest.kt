@@ -25,6 +25,7 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w411dp-h914dp-xxhdpi")
+@com.pocketstudio.app.GardeTransverse
 open class ThumbBarBigTextTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()

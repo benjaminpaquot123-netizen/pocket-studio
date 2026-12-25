@@ -1,0 +1,22 @@
+{
+  "Bleu ciel": "Azul cielo",
+  "Orange": "Naranja",
+  "Vert": "Verde",
+  "Violet": "Violeta",
+  "Jaune": "Amarillo",
+  "Turquoise": "Turquesa",
+  "Rose": "Rosa",
+  "Lavande": "Lavanda",
+  "la plus récente": "la más reciente",
+  "De %1$d à %2$d": "Del %1$d al %2$d",
+  "Écrire la mesure": "Escribir el compás",
+  "Sans limiteur": "Sin limitador",
+  "Sans limiteur : dans Mix": "Sin limitador: en Mix",
+  "Réécouter avec le master": "Escuchar con el máster",
+  "Tu écoutes sans le master : le fichier, lui, passera par le master.": "Estás escuchando sin el máster: el archivo sí pasará por el máster.",
+  "Pad %d de Batterie": "Pad %d de Batería",
+  "Pad %d du Live": "Pad %d del Live",
+  "Pad %d du Live : qu'est-ce que tu mets dessus ?": "Pad %d del Live: ¿qué le pones?",
+  "Enregistrée à %1$s BPM, le morceau est à %2$s BPM : elle ne tombe plus pile sur le temps.": "Grabada a %1$s BPM, la canción va a %2$s BPM: ya no cae justo en el tiempo.",
+  "Recaler sur le tempo (%s BPM)": "Ajustar al tempo (%s BPM)"
+}

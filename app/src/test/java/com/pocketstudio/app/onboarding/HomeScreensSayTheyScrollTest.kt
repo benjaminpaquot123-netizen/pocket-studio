@@ -108,7 +108,10 @@ class HomeScreensSayTheyScrollTest {
         compose.onNodeWithTag("scroll_hint").performClick()
         compose.waitForIdle()
         assertTrue("$list: the touch scrolled", scrolled(list) > before + 1f)
-        // Scrolled: the chip has said it, the fade at the bottom edge goes on saying it.
+        // T17-60: the chip stays and says how many remain, while one is below.
+        below(list, cards).let { left -> if (left > 0) assertEquals("$list: the hint counts what remains", expected(left), hintWords()) }
+        assertEquals("$list: scrolled, the chip covers no card", emptyList<String>(), underTheChip())
+        // Scrolled, the fade at the bottom edge goes on saying it too.
         if (more(list)) assertEquals("$list: scrolled, still a sign", emptyList<String>(), LayoutScan.unhintedScrolls(compose))
         // At the end of the list, nothing more is said.
         repeat(6) { if (more(list)) { compose.onNodeWithTag(list).performTouchInput { swipeUp() }; compose.waitForIdle() } }

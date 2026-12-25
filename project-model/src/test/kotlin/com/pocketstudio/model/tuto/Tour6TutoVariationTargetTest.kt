@@ -11,6 +11,8 @@ import org.junit.Test
  * its pad (a drum role), and a hit on that very pad, in that part, ticks it.
  */
 class Tour6TutoVariationTargetTest {
+    private val count = Regex("""(\d+) (cases|coups)""")
+
     @Test
     fun aStepOnAnotherPadNamesItsPad() {
         val missing = mutableListOf<String>()
@@ -29,8 +31,10 @@ class Tour6TutoVariationTargetTest {
                 val q = p.switchScene(idx)
                 val base = TutoChecks.signature("drums:$part", q)
                 val lane = TutoChecks.laneOf(s.target)
-                val free = (0 until q.drums.steps).first { it !in q.drums.lanes[lane].hits }
-                val after = q.copy(drums = q.drums.setHit(lane, free, true, 0.8f))
+                // L30-TUTO-2, TUTOB-66: a step that counts its hits (« 4 coups ») ticks with all of them, one otherwise.
+                val asked = listOfNotNull(s.text, s.textPro).minOf { t -> count.findAll(t).mapNotNull { it.groupValues[1].toIntOrNull() }.maxOrNull() ?: 1 }
+                val free = (0 until q.drums.steps).filter { it !in q.drums.lanes[lane].hits }.take(asked)
+                val after = q.copy(drums = free.fold(q.drums) { d, c -> d.setHit(lane, c, true, 0.8f) })
                 assertTrue("$style/${s.id}: a hit on « ${s.target} » in « $part » does not tick it", TutoChecks.done(s, after, target, base))
                 checked++
             }

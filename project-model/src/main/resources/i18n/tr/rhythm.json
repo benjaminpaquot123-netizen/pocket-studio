@@ -16,7 +16,6 @@
   "%d demi-tons": "%d yarım ton",
   "%d mes.": "%d ölçü",
   "%d tranches → pads %d à %d (Annuler possible)": "%d dilim → pad %d - %d (geri alınabilir)",
-  "%s (synthétisé)": "%s (sentezlenmiş)",
   "%s demi-tons": "%s yarım ton",
   "+%d demi-ton": "+%d yarım ton",
   "+%d demi-tons": "+%d yarım ton",
@@ -164,12 +163,13 @@
   "Rumble": "Rumble",
   "Place du coup %d": "%d. vuruşun konumu",
   "Place du pad": "Pad konumu",
-  "Pad %d : qu'est-ce que tu mets dessus ?": "Pad %d: üstüne ne koyuyorsun?",
   "Maintenant : %s": "Şu an: %s",
   "Enregistrement… %s s": "Kaydediliyor… %s sn",
   "Sons de l'appli": "Uygulamanın sesleri",
   "Régler": "Ayarla",
   "Touche : jouer · appui long : changer": "Dokun: çal · uzun bas: değiştir",
   "Moins de pads": "Daha az pad",
-  "Plus de pads": "Daha çok pad"
+  "Plus de pads": "Daha çok pad",
+  "G 30, D 45 : le son du pad est placé à gauche ou à droite.": "L 30, R 45: pedin sesi sola ya da sağa yerleştirildi.",
+  "FX : le pad a ses propres effets.": "FX: pedin kendi efektleri var."
 }

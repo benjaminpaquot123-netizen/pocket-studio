@@ -20,6 +20,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,6 +42,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextLayoutResult
@@ -54,6 +59,7 @@ import com.pocketstudio.model.CutPiece
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.Neon
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
@@ -66,9 +72,13 @@ import kotlin.math.min
  * stem's colour between its two bars « Début » and « Fin » (big handles), the rest dimmed.
  */
 
-/** The pieces' colours, in turn (1 green, 2 blue, 3 purple, 4 orange, 5 yellow, 6 indigo). */
+/**
+ * The pieces' colours, in turn (1 yellow, 2 blue, 3 red, 4 turquoise, 5 violet, 6 cyan). Lot REMIX-RETOUCHES, R4: none
+ * looks like a stem chip (SoundLooks' Voix, Batterie, Basse, Reste), and no two neighbours in the three-wide grid, side
+ * by side or one above the other, share a hue.
+ */
 val PIECE_COLORS = listOf(
-    Color(0xFF8BC34A), Color(0xFF29B6F6), Color(0xFFAB47BC), Color(0xFFFF7043), Color(0xFFFDD835), Color(0xFF7986CB),
+    Color(0xFFFDD835), Color(0xFF3D5AFE), Color(0xFFE53935), Color(0xFF1DE9B6), Color(0xFFD500F9), Color(0xFF00ACC1),
 )
 
 fun pieceColor(i: Int): Color = PIECE_COLORS[((i % PIECE_COLORS.size) + PIECE_COLORS.size) % PIECE_COLORS.size]
@@ -108,11 +118,22 @@ internal fun CutOverview(model: CutModel, view: StemBoardView, levels: BoardPeak
                         val wanted = frame - view.width * view.framesPerPx / 2
                         view.scrollBy(-((wanted - view.start) / view.framesPerPx).toFloat())
                     }
-                    center(down.position.x)
+                    // C18-remix-169: a finger going up or down moves the page, not the song: it is told from its first steps.
+                    var sliding = false
                     while (true) {
                         val e = awaitPointerEvent()
                         val c = e.changes.firstOrNull { it.id == down.id } ?: break
-                        if (!c.pressed) break
+                        if (!c.pressed) {
+                            if (!sliding && !c.isConsumed) center(down.position.x)
+                            break
+                        }
+                        if (c.isConsumed) break
+                        if (!sliding) {
+                            val went = c.position - down.position
+                            if (went.getDistance() <= viewConfiguration.touchSlop) continue
+                            if (abs(went.y) > abs(went.x)) break
+                            sliding = true
+                        }
                         if (c.positionChanged()) center(c.position.x)
                         c.consume()
                     }
@@ -220,14 +241,25 @@ internal fun CutZoom(
                                     continue
                                 }
                                 if (e.changes.count { it.pressed } > 1) {
-                                    // A second finger: the pinch wins, even over a cut being moved.
-                                    model.endMove()
+                                    // A second finger: the pinch wins, and a cut the first one had begun to move goes
+                                    // back where it was (C18-remix-170: zooming never changes the cuts).
+                                    model.cancelMove()
                                     zoomAndScroll(view)
                                     return@awaitEachGesture
                                 }
                                 val c = e.changes.firstOrNull { it.id == down.id } ?: return@awaitEachGesture
                                 if (!c.pressed) break
-                                if (!moved && (c.position - down.position).getDistance() > slop) moved = true
+                                if (!moved) {
+                                    val went = c.position - down.position
+                                    if (went.getDistance() > slop) {
+                                        // C18-remix-169: a finger going up or down is the page's, on a line too.
+                                        if (abs(went.y) > abs(went.x)) {
+                                            model.cancelMove()
+                                            return@awaitEachGesture
+                                        }
+                                        moved = true
+                                    }
+                                }
                                 if (moved) {
                                     if (grabbing) {
                                         lastX = c.position.x
@@ -249,9 +281,10 @@ internal fun CutZoom(
                             val at = view.frameAt(down.position.x)
                             // A touch on a piece's number (the band on top of the curve) ticks it or unticks it and leaves
                             // the play head (round 3, zone 1, n° 9). A touch on the curve's body places the play head and,
-                            // since tour 6 (control Ba-2, A7), also chooses the piece under it; « Enlever » ignores such
-                            // choices (CutModel.remove).
-                            val onNumber = !grabbing && down.position.y < PIECE_NUMBER_ZONE.toPx()
+                            // since tour 6 (control Ba-2, A7), also chooses the piece under it; « Enlever » takes it like
+                            // any other piece shown ticked (C18-remix-107, CutModel.remove). Near a line too, the number wins
+                            // over the line it is beside (C18-remix-156); « Un bout » has no numbers.
+                            val onNumber = (!grabbing || !model.single) && down.position.y < PIECE_NUMBER_ZONE.toPx()
                             // Tour 6, control Ba-2 (A7, a left thumb that cannot reach the numbers on top): a touch on a
                             // piece's body places the play head AND chooses that piece (never unticks it).
                             if (!onNumber || !model.touchPiece(at)) {
@@ -386,13 +419,15 @@ internal fun CutZoom(
                         }
                         }
                         // The play head the tools act at: an orange line, a small triangle on top.
+                        // CMA-07: under « Un bout »'s ruler, whose numbers it hid.
+                        val top = if (model.single) ruler else 0f
                         val hx = view.x(model.cursor)
                         if (hx in 0f..size.width) {
-                            drawLine(head, Offset(hx, 0f), Offset(hx, if (model.single) size.height else size.height - bottom), strokeWidth = lineW)
+                            drawLine(head, Offset(hx, top), Offset(hx, if (model.single) size.height else size.height - bottom), strokeWidth = lineW)
                             tri.rewind()
-                            tri.moveTo(hx - 7.dp.toPx(), 0f)
-                            tri.lineTo(hx + 7.dp.toPx(), 0f)
-                            tri.lineTo(hx, 9.dp.toPx())
+                            tri.moveTo(hx - 7.dp.toPx(), top)
+                            tri.lineTo(hx + 7.dp.toPx(), top)
+                            tri.lineTo(hx, top + 9.dp.toPx())
                             tri.close()
                             drawPath(tri, head)
                         }
@@ -413,6 +448,7 @@ internal fun CutZoom(
             SpanBarNode(model, view, end = false, at = sp.start)
             SpanBarNode(model, view, end = true, at = sp.end)
         }
+        else PieceNumberNodes(model, view)
         model.movedTo?.let { at -> CutMagnifier(model, view, levels, at, Modifier.align(Alignment.TopStart)) }
     }
 }
@@ -420,13 +456,11 @@ internal fun CutZoom(
 /** Outside « Un bout »: the song dimmed. */
 private val DIM = Color(0x8C0B0C10)
 
-/** The colour of stem [stem] (0 drums, 1 bass, 2 other, 3 voice), as its chip's dot. */
-internal fun cutStemColor(stem: Int): Color = when (stem) {
-    VOCALS_STEM -> Color(0xFF8BC34A)
-    0 -> Color(0xFF7986CB)
-    1 -> Color(0xFFFF7043)
-    else -> Color(0xFF29B6F6)
-}
+/**
+ * The colour of stem [stem] (0 drums, 1 bass, 2 other, 3 voice), as its chip's dot. Lot REMIX-RETOUCHES, R3: the board's
+ * own (SoundLooks), so the Voix and the Batterie wear one colour on both screens.
+ */
+internal fun cutStemColor(stem: Int): Color = stemColor(com.pocketstudio.separation.Demucs.STEMS[stem.coerceIn(0, 3)])
 
 /**
  * A bar of « Un bout » at [x]: white, under the ruler, its grip tab outside the piece ([outward] -1
@@ -469,7 +503,7 @@ private fun DrawScope.drawBarRuler(
                 drawLine(tick, Offset(x, height * 0.45f), Offset(x, height), strokeWidth = hair)
                 drawLine(Color.White.copy(alpha = 0.07f), Offset(x, height), Offset(x, size.height), strokeWidth = hair)
             }
-            if (big) label(bar)?.let { drawText(it, topLeft = Offset(x + 3 * hair, 0f)) }
+            if (big) label(bar)?.let { drawText(it, topLeft = Offset(x + 5 * hair, 0f)) }
         } else if (beatPx >= minTick) {
             drawLine(tick, Offset(x, height * 0.75f), Offset(x, height), strokeWidth = hair)
         }
@@ -523,6 +557,51 @@ private fun SpanBarNode(model: CutModel, view: StemBoardView, end: Boolean, at: 
             .testTag(if (end) "cut_span_end" else "cut_span_start"),
     )
 }
+
+/**
+ * Lot F51, SONS-10: each number drawn over the curve (same rule as the drawing: the piece wide enough for its badge,
+ * its middle on screen) is a node for TalkBack: « Bout N », ticked or not, a double tap ticks it. Placed over the
+ * badge, 48 dp; it takes no touch (the finger's touch on the number is the curve's, underneath).
+ */
+@Composable
+private fun PieceNumberNodes(model: CutModel, view: StemBoardView) {
+    val badge = with(androidx.compose.ui.platform.LocalDensity.current) { 10.dp.toPx() }
+    // Only which pieces show a number recomposes; where each sits is read at layout (a pan moves them, no recomposition).
+    val shown by remember(model, view) {
+        androidx.compose.runtime.derivedStateOf {
+            if (view.width <= 0f || view.framesPerPx <= 0.0) emptyList()
+            else model.pieces.indices.filter { i -> numberShown(model.pieces[i], view, badge) }
+        }
+    }
+    val chosen = model.chosen
+    for (i in shown) key(i) {
+        val ticked = i in chosen
+        Box(
+            Modifier
+                .layout { measurable, constraints ->
+                    val w = SPAN_NODE.roundToPx()
+                    val placeable = measurable.measure(constraints.copy(minWidth = w, maxWidth = w, minHeight = w, maxHeight = w))
+                    val p = model.pieces.getOrNull(i)
+                    val cx = if (p == null) -w.toFloat() else numberCentre(p, view)
+                    layout(constraints.maxWidth, w) { placeable.place(IntOffset((cx - w / 2f).toInt(), 0)) }
+                }
+                .semantics {
+                    contentDescription = tr("Bout %d", i + 1)
+                    role = androidx.compose.ui.semantics.Role.Checkbox
+                    toggleableState = androidx.compose.ui.state.ToggleableState(ticked)
+                    onClick { model.toggleChosen(i); true }
+                }
+                .testTag("cut_wave_piece_$i"),
+        )
+    }
+}
+
+/** Where piece [p]'s number is drawn across the curve (as in the drawing). */
+private fun numberCentre(p: CutPiece, view: StemBoardView): Float = (max(0f, view.x(p.start)) + min(view.width, view.x(p.end))) / 2
+
+/** Whether piece [p] gets its number on the curve (as in the drawing: wide enough, its middle on screen). */
+private fun numberShown(p: CutPiece, view: StemBoardView, badge: Float): Boolean =
+    view.x(p.end) - view.x(p.start) > badge * 2.2f && numberCentre(p, view) in 0f..view.width
 
 /** TalkBack's node over a bar of « Un bout ». */
 private val SPAN_NODE = 48.dp

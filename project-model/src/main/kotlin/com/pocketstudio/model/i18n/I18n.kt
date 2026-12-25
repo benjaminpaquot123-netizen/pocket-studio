@@ -90,8 +90,20 @@ object I18n {
     /** One translation file per area and language (they are merged). */
     val AREAS = listOf(
         "common", "home", "rhythm", "song", "synth", "audio", "mixer", "tools", "model", "finish", "master", "parts", "record",
-        "write", "instruments", "learn", "nav", "bugreport", "guide", "a11y", "brand", "plurals", "listen", "tuto", "mixsimple", "retours",
+        "write", "instruments", "learn", "nav", "bugreport", "guide", "a11y", "brand",
+        // Repair plan (2026-12-21, REP-TEXTES-0): one file per REP lot, so that no lot touches this list. No file yet = no text.
+        "rep_planche", "rep_coupe", "rep_mix", "rep_partage", "rep_padlive", "rep_rvm", "rep_guide", "rep_synthe", "rep_morceau",
+        "rep_assistant", "rep_aide", "rep_mots", "tuto_rep1", "tuto_rep2", "tuto_rep3", "tuto_rep4", "rep_approot", "rep_barres",
+        "rep_accueil", "tuto_rep5",
+        // Repairs of round 17 (REP-T17-TEXTES-0): the same, one file per REP-T17 lot.
+        "rep_t17_prises", "rep_t17_petits", "rep_t17_remix", "rep_t17_live", "rep_t17_padlive", "rep_t17_partage", "rep_t17_sons",
+        "rep_t17_mix", "rep_t17_retour", "rep_t17_mots", "rep_t17_annuler", "rep_t17_feuilles",
+        "plurals", "listen", "tuto", "mixsimple", "retours",
         "remixvoix",
+        // Lot AIDE-SYNTH-1 (2026-12-11): new help and piano-roll texts.
+        "aide1",
+        // Lot RESTES-4 (2026-12-11): the wizard grids' « Aperçu » caption.
+        "restes4",
         // Fin 8 (2026-11-02): mute / solo icons, « Piocher dans la chanson », the tuto demos.
         "fin8",
         "remixroute",
@@ -172,6 +184,55 @@ object I18n {
         "access",
         // Tour 6, lot « coquille2 »: a song longer than a loop (it rings on, its end is not cut).
         "coquille2",
+        // Tour 10, lot T10-PLACE: the tuner's title in every language (« Tuner » stayed English in Turkish).
+        "tour10place",
+        // Tour 10, lot T10-MOTS: lexicon (morceau, Partager) and the Remix tempo line.
+        "tour10mots",
+        "tour11c",
+        // Tour 11, lot E: home, mode choice, sharing and guide words without « projet » or « export ».
+        "tour11e",
+        // Lot C01 (SONS-56): « Annuler la dernière note jouée » during a take.
+        "c01",
+        // Lot C02 (CMA-87): « Ouvrir la piste » on a microphone recording's row.
+        "c02",
+        // Lot C04 (CMA-45): « Annulé : … » after ↶ in the Mode simple.
+        "c04",
+        "f15", "f30", "f31", "f31b", "f35",
+        "f21",
+        "f20b",
+        // Lot F60-B: the assistant's snare step title, the export's and the Studio's sample rate, each with its own key.
+        "f60b",
+        "f57",
+        // Lot F53 (Remix 3): the import screen says what it will do, chopped phrases say where they are.
+        "f53",
+        // Lot F38: a part's copy said, and linked.
+        "f38",
+        // Lot F38-B: the song's plan, « Qui joue où », a part played at several places renamed.
+        "f38b",
+        // Lot F41-B: a mixed piece of a part said in words.
+        "f41b",
+        // Lot F40: a part's sheet says how many places of the song play it.
+        "f40",
+        // Lot F24: the welcome's microphone card (a whole verse, nothing built first).
+        "f24",
+        "f51",
+        "remix3",
+        // Lot F52: the Remix parts' state for TalkBack, the model's download that names the song.
+        "f52",
+        "coquille6",
+        // Lot « atelier rangement » (2026-12-15): the workshop's shelf, a piece cut by phrases is called a phrase.
+        "atelier",
+        // Repairs of round 18 (C18T-01): one file per C18T lot, declared at once so that no lot touches this list.
+        "c18t_01", "c18t_02", "c18t_03", "c18t_04", "c18t_05", "c18t_06", "c18t_07", "c18t_08", "c18t_09", "c18t_10",
+        "c18t_11", "c18t_12", "c18t_13", "c18t_14", "c18t_15", "c18t_16", "c18t_17", "c18t_18", "c18t_19", "c18t_20",
+        "c18t_21", "c18t_22", "c18t_23", "c18t_24", "c18t_25", "c18t_26", "c18t_27", "c18t_28", "c18t_29", "c18t_30",
+        "c18t_31", "c18t_32", "c18t_33", "c18t_34", "c18t_35", "c18t_36", "c18t_37", "c18t_38", "c18t_39", "c18t_40",
+        "c18t_41", "c18t_42", "c18t_43", "c18t_44", "c18t_45", "c18t_46", "c18t_47", "c18t_48", "c18t_49", "c18t_50",
+        "c18t_51", "c18t_52", "c18t_53", "c18t_54", "c18t_55", "c18t_56", "c18t_57", "c18t_58", "c18t_59", "c18t_60",
+        "c18t_61", "c18t_62", "c18t_63", "c18t_64", "c18t_65", "c18t_66", "c18t_67", "c18t_68", "c18t_69", "c18t_70",
+        "c18t_71", "c18t_72", "c18t_73", "c18t_74", "c18t_75", "c18t_76", "c18t_77", "c18t_78", "c18t_79", "c18t_80",
+        "c18t_81", "c18t_82", "c18t_83", "c18t_84", "c18t_85", "c18t_86", "c18t_87", "c18t_88", "c18t_89", "c18t_90",
+        "c18t_91",
     )
 
     @Volatile
@@ -198,21 +259,41 @@ object I18n {
     @Volatile
     var everyday: Boolean = false
 
+    /**
+     * DIALOG-24: a name ([fr], a track's or a part's) in the interface's language as the Mode pro says it, whatever
+     * [everyday]: a track keeps its name from one mode to the other (« Lead » stays « Lead »).
+     */
+    fun named(fr: String): String {
+        pseudo?.let { return it(FRENCH_SHOWN[fr] ?: fr) }
+        return shown(lang, fr)
+    }
+
     /** The French texts [everyday] replaces, with their everyday French (each one has its translations). */
-    val EVERYDAY: Map<String, String> = mapOf(
+    private val EVERYDAY_SHOWN: Map<String, String> = mapOf(
         "Lead" to "Mélodie", "Leads" to "Mélodies", "Lead carré" to "Mélodie carrée", "Lead acide" to "Mélodie acide",
         "Lead trance" to "Mélodie trance", "Mélodie (lead)" to "Mélodie", "Pluck" to "Son court", "Pluck future" to "Son court futur",
         "Pluck / percussif" to "Son court / percussif", "Stabs" to "Accords courts", "Accords (nappe)" to "Accords",
         "Sub" to "Basse profonde", "Sub drop" to "Chute grave", "Quantifier" to "Remettre en rythme",
         "Lead qui crie" to "Mélodie qui crie", "Lead chiptune" to "Mélodie chiptune", "Lead filtré" to "Mélodie filtrée",
         "Lead hyperpop" to "Mélodie hyperpop", "Lead / mélodie" to "Mélodie", "Lead 2 (sawtooth)" to "Mélodie 2 (dents de scie)",
-        // Audit ultra round 2, n° 28 (seats A a, B b): the pads, the tempo and the takes' tools said in the person's words.
-        "Kick" to "Grosse caisse 1", "Kick 2" to "Grosse caisse 2", "Kick studio" to "Grosse caisse studio", "Kick dur" to "Grosse caisse sèche",
-        "Rumble" to "Grondement grave", "Clap" to "Claquement de mains", "Rim" to "Bord de caisse", "Cowbell" to "Cloche",
-        "Shaker" to "Maracas", "Zap" to "Laser", "Kicks" to "Grosses caisses", "Claps" to "Claquements de mains",
+        // Audit ultra round 2, n° 28 (seats A a, B b): the tempo and the takes' tools said in the person's words.
+        // CMA-99: the pads keep their names (« Kick » stays « Kick »): the pad, the tutorial and the sound list say one word.
         "BPM" to "Tempo", "Tempo : %d BPM" to "Tempo : %d battements par minute",
         "Normaliser" to "Volume au max", "Inverser" to "À l'envers",
     )
+
+    /**
+     * CMA-99: the pads' everyday words, never shown (the Mode simple says « Kick » as the Mode pro), kept for the sound
+     * search alone: « grosse caisse » still finds « Kick » (LibraryScreen.nameFound).
+     */
+    private val PAD_SEARCH_WORDS: Map<String, String> = mapOf(
+        "Kick" to "Grosse caisse 1", "Kick 2" to "Grosse caisse 2", "Kick studio" to "Grosse caisse studio", "Kick dur" to "Grosse caisse sèche",
+        "Rumble" to "Grondement grave", "Clap" to "Claquement de mains", "Rim" to "Bord de caisse", "Cowbell" to "Cloche",
+        "Shaker" to "Maracas", "Zap" to "Laser", "Kicks" to "Grosses caisses", "Claps" to "Claquements de mains",
+    )
+
+    /** Every app word with its everyday French: the ones the Mode simple shows, and the pads' search words. */
+    val EVERYDAY: Map<String, String> = EVERYDAY_SHOWN + PAD_SEARCH_WORDS
 
     /**
      * Tests only (Audit §3, « pseudo-traduction »): when set, every text is shown through it, from its
@@ -226,10 +307,14 @@ object I18n {
      * Keys whose French is a word another key already is, shown in French as their value (audit ultra round 1,
      * n° 40: « Annuler » is both « Cancel » and « Undo »; the undo arrow said « Cancel » in English).
      */
-    val FRENCH_SHOWN: Map<String, String> = mapOf("Annuler (défaire)" to "Annuler")
+    val FRENCH_SHOWN: Map<String, String> = mapOf(
+        "Annuler (défaire)" to "Annuler",
+        // V1-265: the kit's cymbal, saved « Crash », has the pad's own name, the one the courses say (other languages: DefaultNames).
+        "Crash" to "Cymbale",
+    ) + L34_FRENCH_WORDS
 
     fun t(fr: String): String {
-        val text = if (everyday) EVERYDAY[fr] ?: fr else fr
+        val text = if (everyday) EVERYDAY_SHOWN[fr] ?: fr else fr
         pseudo?.let { return it(FRENCH_SHOWN[text] ?: text) }
         val shown = shown(lang, text)
         // Tour 5, lot « langues »: the trade's English words said in the person's script (EverydayWords).
@@ -243,7 +328,7 @@ object I18n {
     private const val OPEN = "«“„「『\"‘"
     private const val CLOSE = "»”“」』\"’"
 
-    /** Per language: the app's word of each [EVERYDAY] entry between quotes → its everyday word, longest first. */
+    /** Per language: the app's word of each [EVERYDAY_SHOWN] entry between quotes → its everyday word, longest first. */
     private val quotedNames = ConcurrentHashMap<Lang, Pair<Regex, Map<String, String>>?>()
     private val quotedDone = ConcurrentHashMap<String, String>()
 
@@ -256,7 +341,7 @@ object I18n {
         if (text.none { it in OPEN }) return text
         val lang = lang
         val (regex, names) = quotedNames.computeIfAbsent(lang) { l ->
-            val names = EVERYDAY.entries.associate { (pro, plain) -> shown(l, pro) to shown(l, plain) }.filter { (a, b) -> a != b && a.isNotBlank() }
+            val names = EVERYDAY_SHOWN.entries.associate { (pro, plain) -> shown(l, pro) to shown(l, plain) }.filter { (a, b) -> a != b && a.isNotBlank() }
             if (names.isEmpty()) null
             else {
                 val space = "[\\s\u00A0\u202F]?"
@@ -273,14 +358,23 @@ object I18n {
     private val reverse = ConcurrentHashMap<Lang, Map<String, String>>()
 
     /** The app's own word of each everyday one (the first when several give it). */
-    private val everydayReverse: Map<String, String> by lazy { EVERYDAY.entries.reversed().associate { it.value to it.key } }
+    private val everydayReverse: Map<String, String> by lazy { EVERYDAY_SHOWN.entries.reversed().associate { it.value to it.key } }
+
+    /** Every word of the Mode simple's list, the app's and the everyday ones. */
+    private val everydayWords: Set<String> by lazy { EVERYDAY_SHOWN.keys + EVERYDAY_SHOWN.values }
 
     /**
      * The French text a shown text was translated from (itself when unknown): a key that stays the
      * same in every language, and with the Mode simple's words on (« Mélodie » is shown for « Lead »).
      */
     fun frenchOf(shown: String): String {
-        val fr = if (lang == Lang.FR) shown else reverse.getOrPut(lang) { table(lang).entries.associate { it.value to it.key } }[shown] ?: shown
+        // CMA-99: several keys with one translation (ja « Kick », « Kicks » and « Le kick » = « キック »): a word of the
+        // Mode simple's list wins (« Remettre en rythme » over « Remise en rythme »), else the shortest, the name itself.
+        val fr = if (lang == Lang.FR) shown else reverse.getOrPut(lang) {
+            table(lang).entries.groupBy({ it.value }, { it.key }).mapValues { (_, keys) ->
+                keys.firstOrNull { it in everydayWords } ?: keys.minBy { it.length }
+            }
+        }[shown] ?: shown
         return if (everyday) everydayReverse[fr] ?: fr else fr
     }
 }
@@ -364,6 +458,13 @@ fun trCount(n: Int, one: String, other: String, vararg args: Any?): String {
     if (n == 1) return if ('%' in one) tr(one, *values) else tr(one)
     val lang = I18n.lang
     val category = pluralOf(lang.code, n.toLong())
+    // REV-231: French (and Portuguese, Hindi) say « 0 mesure »: 0 takes the singular, its « 1 » said as the count.
+    // A singular with other values (« Joue dans 1 partie sur %d. ») gets its plural form instead: its args are the plural's.
+    if (category == Plural.ONE && I18n.pseudo == null && '%' !in one) {
+        val shown = tr(one)
+        val single = Regex("""(?<!\d)1(?!\d)""")
+        if (single.findAll(shown).count() == 1) return shown.replace(single, String.format(lang.locale, "%d", n))
+    }
     if (lang != Lang.FR && category != Plural.OTHER && I18n.pseudo == null) {
         I18n.table(lang)["$other|${category.key}"]?.takeIf { it.isNotEmpty() }?.let { return String.format(lang.locale, it, *values) }
     }

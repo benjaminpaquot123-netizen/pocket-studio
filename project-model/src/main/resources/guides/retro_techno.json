@@ -367,6 +367,68 @@
    "lexicon": "bass"
   },
   {
+   "id": "sound.acid",
+   "stage": 1,
+   "target": "acid",
+   "kind": "decide",
+   "simple": true,
+   "title": "La 303 : la ligne acide",
+   "why": "La basse qui couine quand son filtre s'ouvre : la signature du style, elle bouge tout le morceau.",
+   "simpleTitle": "Acid 303",
+   "simpleWhy": "Elle « parle » quand son filtre s'ouvre.",
+   "when": "Au début, piste par piste : le kick d'abord.",
+   "applicable": [
+    "has:acid"
+   ],
+   "done": [
+    "has:acid",
+    "by_hand|changed:acid"
+   ],
+   "proposals": [
+    {
+     "id": "keep",
+     "label": "Garder ce son",
+     "why": "Il tient son rôle : on passe au suivant.",
+     "action": {
+      "type": "keep"
+     }
+    },
+    {
+     "id": "other",
+     "label": "Autre idée de son",
+     "why": "Un autre son du même rôle, écouté avec le reste.",
+     "action": {
+      "type": "open",
+      "spot": "acid",
+      "target": "acid"
+     }
+    },
+    {
+     "id": "where",
+     "label": "Où il joue",
+     "why": "Les parties où la piste joue : une case par partie.",
+     "action": {
+      "type": "open",
+      "spot": "song.parts",
+      "target": "acid"
+     }
+    }
+   ],
+   "elsewhere": [
+    {
+     "id": "favorite",
+     "label": "Garder ce son dans mes favoris",
+     "why": "Pour le retrouver dans un autre morceau.",
+     "action": {
+      "type": "open",
+      "spot": "sounds.favorite",
+      "target": "acid"
+     }
+    }
+   ],
+   "lexicon": "acid"
+  },
+  {
    "id": "sound.pad",
    "stage": 1,
    "target": "pad",
@@ -787,6 +849,54 @@
     }
    ],
    "lexicon": "sidechain"
+  },
+  {
+   "id": "fx.acid",
+   "stage": 3,
+   "target": "acid",
+   "kind": "review",
+   "title": "La 303 : grain et écho",
+   "why": "Un peu de saturation pour qu'elle morde, un écho discret pour qu'elle tourne.",
+   "when": "Une fois le son et le motif posés.",
+   "howMuch": "Envoi écho −18 dB environ.",
+   "howOften": "Une chaîne pour tout le morceau.",
+   "applicable": [
+    "has:acid"
+   ],
+   "done": [
+    "changed:acid"
+   ],
+   "proposals": [
+    {
+     "id": "keep",
+     "label": "Garder",
+     "why": "Ce qui est là sonne déjà juste : on n'y touche pas.",
+     "action": {
+      "type": "keep"
+     }
+    },
+    {
+     "id": "echo",
+     "label": "Plus d'écho",
+     "why": "Elle tourne dans l'espace.",
+     "action": {
+      "type": "send",
+      "bus": 1,
+      "delta": 0.1
+     }
+    },
+    {
+     "id": "dry",
+     "label": "Plus sèche",
+     "why": "Elle reste devant, nette.",
+     "action": {
+      "type": "send",
+      "bus": 1,
+      "delta": -0.1
+     }
+    }
+   ],
+   "lexicon": "acid"
   },
   {
    "id": "fx.pad",

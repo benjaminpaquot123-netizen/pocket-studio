@@ -1,0 +1,6 @@
+{
+  "Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "Toque num quadrado: adiciona uma nota. Toque numa nota: remove. Toque e segure: o menu dela (intensidade, copiar, apagar…). Arraste: move; a ponta: alonga. Números em cima: um compasso inteiro. Faixa de baixo: arraste para ajustar a intensidade.",
+  "Appui long : plus fort ou plus doux.": "Toque e segure: mais forte ou mais suave.",
+  "Verrou éteint : le clavier joue aussi les notes hors de la gamme.": "Trava desligada: o teclado também toca notas fora da escala.",
+  "Verrou éteint : sur les autres claviers, toutes les notes jouent.": "Trava desligada: nos outros teclados, todas as notas tocam."
+}

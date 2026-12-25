@@ -16,7 +16,6 @@
   "%d demi-tons": "%d 半音",
   "%d mes.": "%d 小節",
   "%d tranches → pads %d à %d (Annuler possible)": "%d スライス → パッド %d〜%d（取り消し可）",
-  "%s (synthétisé)": "%s（シンセ音）",
   "%s demi-tons": "%s 半音",
   "+%d demi-ton": "+%d 半音",
   "+%d demi-tons": "+%d 半音",
@@ -164,12 +163,13 @@
   "Rumble": "ランブル",
   "Place du coup %d": "ヒット %d のパン",
   "Place du pad": "パッドのパン",
-  "Pad %d : qu'est-ce que tu mets dessus ?": "パッド %d：何をのせる？",
   "Maintenant : %s": "いま：%s",
   "Enregistrement… %s s": "録音中… %s 秒",
   "Sons de l'appli": "アプリの音",
   "Régler": "設定",
   "Touche : jouer · appui long : changer": "タップ：再生 · 長押し：変更",
   "Moins de pads": "パッドを減らす",
-  "Plus de pads": "パッドを増やす"
+  "Plus de pads": "パッドを増やす",
+  "G 30, D 45 : le son du pad est placé à gauche ou à droite.": "L 30、R 45：パッドの音が左か右に配置されています。",
+  "FX : le pad a ses propres effets.": "FX：パッドに専用のエフェクトがあります。"
 }

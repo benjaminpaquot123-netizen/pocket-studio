@@ -2,11 +2,37 @@
 
 #include <algorithm>
 #include <cmath>
+#include <complex>
 
 namespace ps {
 
 namespace {
 constexpr double kPi = 3.14159265358979323846;
+
+// In-place iterative radix-2 FFT (size a power of two); inverse without the 1/n scale.
+void fft(std::vector<std::complex<double>>& a, bool inverse) {
+    const size_t n = a.size();
+    for (size_t i = 1, j = 0; i < n; ++i) {
+        size_t bit = n >> 1;
+        for (; j & bit; bit >>= 1) j ^= bit;
+        j ^= bit;
+        if (i < j) std::swap(a[i], a[j]);
+    }
+    for (size_t len = 2; len <= n; len <<= 1) {
+        const double angle = (inverse ? 2.0 : -2.0) * kPi / static_cast<double>(len);
+        const std::complex<double> step(std::cos(angle), std::sin(angle));
+        for (size_t i = 0; i < n; i += len) {
+            std::complex<double> w(1.0, 0.0);
+            for (size_t k = 0; k < len / 2; ++k) {
+                const std::complex<double> u = a[i + k];
+                const std::complex<double> v = a[i + k + len / 2] * w;
+                a[i + k] = u + v;
+                a[i + k + len / 2] = u - v;
+                w *= step;
+            }
+        }
+    }
+}
 }
 
 void RoundTripMeter::prepare(int sampleRate) {
@@ -83,15 +109,24 @@ RoundTripMeter::Result RoundTripMeter::analyze() const {
     const int maxLag = recordLength - burstLength;
     if (maxLag <= burstStart_) return result;
 
+    // Cross-correlation by FFT (REV-5: the plain sum took ~100 ms on a phone). The size covers
+    // the whole record, so every lag looked at (lag + burst <= record) never wraps around.
+    size_t size = 1;
+    while (size < static_cast<size_t>(recordLength)) size <<= 1;
+    std::vector<std::complex<double>> rec(size), pulse(size);
+    for (int i = 0; i < recordLength; ++i) rec[static_cast<size_t>(i)] = record_[static_cast<size_t>(i)];
+    for (int i = 0; i < burstLength; ++i) pulse[static_cast<size_t>(i)] = burst_[static_cast<size_t>(i)];
+    fft(rec, false);
+    fft(pulse, false);
+    for (size_t k = 0; k < size; ++k) rec[k] *= std::conj(pulse[k]);
+    fft(rec, true);
+    const double scale = 1.0 / static_cast<double>(size);
+
     std::vector<double> correlation(static_cast<size_t>(maxLag - burstStart_), 0.0);
     double bestValue = 0.0;
     int bestLag = 0;
     for (int lag = burstStart_; lag < maxLag; ++lag) {
-        double sum = 0.0;
-        for (int i = 0; i < burstLength; ++i) {
-            sum += static_cast<double>(record_[static_cast<size_t>(lag + i)]) * burst_[static_cast<size_t>(i)];
-        }
-        const double magnitude = std::fabs(sum);
+        const double magnitude = std::fabs(rec[static_cast<size_t>(lag)].real() * scale);
         correlation[static_cast<size_t>(lag - burstStart_)] = magnitude;
         if (magnitude > bestValue) {
             bestValue = magnitude;

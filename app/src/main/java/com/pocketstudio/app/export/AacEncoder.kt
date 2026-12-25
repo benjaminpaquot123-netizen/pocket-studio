@@ -24,6 +24,19 @@ object AacEncoder {
      */
     const val CEILING_DBTP = -2f
 
+    /**
+     * Tour 10 (T10-M4A): an AAC encoder starts with this many frames of its own (priming) and pads
+     * its last frame to 1024: decoded, an M4A lasted about 0.06 s more than its WAV. How many of the
+     * WAV's [total] frames go in so the decoded file lasts as long as the WAV (within half a frame).
+     * The ~53 ms left out are the file's last ones: every export ends on its ring-out tail (until the
+     * sound has died away, [ExportSpan.tailFrames]) or on a fade-out's silence, never on a cut note.
+     */
+    fun framesToFeed(total: Long): Long = (total - PRIMING_FRAMES - AAC_FRAME / 2).coerceAtLeast(0)
+
+    /** An AAC-LC encoder's own priming (Android's encoders: 2048 frames), and one AAC frame. */
+    const val PRIMING_FRAMES = 2048L
+    const val AAC_FRAME = 1024L
+
     /** The gain that brings a source with this true peak (dBTP) under [CEILING_DBTP]; 1 when it already is. */
     fun headroomGain(truePeakDb: Double?, ceiling: Float = CEILING_DBTP): Float =
         if (truePeakDb == null || truePeakDb <= ceiling) 1f else Math.pow(10.0, (ceiling - truePeakDb) / 20.0).toFloat()
@@ -68,7 +81,7 @@ object AacEncoder {
             codec.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
             codec.start()
             // A codec that ended without ever giving its format wrote nothing: an error, not an empty success.
-            if (!pump(CodecPort.of(codec), pcm, gain, isCancelled, progress, { i -> codec.getInputBuffer(i)!! }, mux)) throw IOException(tr("fichier M4A incomplet"))
+            if (!pump(CodecPort.of(codec), pcm, gain, isCancelled, progress, { i -> codec.getInputBuffer(i)!! }, mux, frames = framesToFeed(pcm.framesLeft))) throw IOException(tr("fichier M4A incomplet"))
         } catch (e: Exception) {
             out.delete()
             throw e
@@ -100,9 +113,10 @@ object AacEncoder {
     internal fun pump(
         codec: CodecPort, pcm: WavPcm, gain: Float, isCancelled: () -> Boolean, progress: (Float) -> Unit,
         input: (Int) -> ByteBuffer, sink: MuxSink, now: () -> Long = CodecPump::clockMs,
+        frames: Long = pcm.framesLeft,
     ): Boolean {
         val frameBytes = 2 * pcm.channels  // 16-bit PCM in
-        val total = pcm.framesLeft.coerceAtLeast(1)
+        val total = frames.coerceIn(0, pcm.framesLeft).coerceAtLeast(1)
         var framesIn = 0L
         var muxing = false
         var shown = -1
@@ -111,7 +125,8 @@ object AacEncoder {
             feed = { i ->
                 val buf = input(i).order(ByteOrder.LITTLE_ENDIAN)
                 buf.clear()
-                val frames = pcm.read16(buf, buf.capacity() / frameBytes, gain, dithered = true)
+                val room = minOf((buf.capacity() / frameBytes).toLong(), (total - framesIn).coerceAtLeast(0)).toInt()
+                val frames = if (room > 0) pcm.read16(buf, room, gain, dithered = true) else 0
                 val timeUs = framesIn * 1_000_000L / pcm.sampleRate
                 framesIn += frames
                 val p = (framesIn * 100 / total).toInt().coerceIn(0, 100)

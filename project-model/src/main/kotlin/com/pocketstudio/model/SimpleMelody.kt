@@ -24,15 +24,38 @@ object SimpleMelody {
             ?: return null
         val id = next.tracks.first { t -> p.tracks.none { it.id == t.id } }.id
         val t = next.track(id)
-        val steps = t.notes.steps
+        // C18-rythme-139: no longer than the part shown (the first track added has 16 steps, more than a 3/4 bar).
+        val steps = p.currentSceneContent().emptyClip(t.notes.steps).steps
+        val ch = InstrumentTrack.mixerChannel(id)
         return next.withTrack(t.copy(name = NAME, notes = NoteClip(steps = steps), followChords = false))
-            .copy(scenes = next.scenes.map { s -> s.copy(trackNotes = s.trackNotes + (id to NoteClip(steps = s.trackNotes[id]?.steps ?: steps))) })
+            .copy(
+                // C18-rythme-139: each part stays as long as it was before the track (the copy of a track without notes there has 16 steps, more than a 3/4 bar).
+                scenes = next.scenes.mapIndexed { i, s -> s.copy(trackNotes = s.trackNotes + (id to (p.scenes.getOrNull(i) ?: s).emptyClip(s.trackNotes[id]?.steps ?: steps))) },
+                // Lot C18T-61 (C18-rythme-286): the song's melody muted to play one's own: this one is heard at once.
+                mixer = next.mixer.copy(channels = next.mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(mute = false) else c }),
+            )
+    }
+
+    /**
+     * [p] with track [to] sounding as track [from] (its engine, patches, instrument and layers);
+     * its name, notes and effects stay. DIALOG-131: the sound chosen on the melody track after
+     * « Ma mélodie » was made is the one the next take plays.
+     */
+    fun withSoundOf(p: Project, from: Int, to: Int): Project {
+        if (from == to) return p
+        val src = p.instrumentTracks.firstOrNull { it.id == from } ?: return p
+        val dst = p.instrumentTracks.firstOrNull { it.id == to } ?: return p
+        val next = dst.copy(engine = src.engine, synth = src.synth, plaits = src.plaits, instrument = src.instrument,
+            sampled = src.sampled, multi = src.multi, voice808 = src.voice808, layers = src.layers)
+        return if (next == dst) p else p.withTrack(next)
     }
 
     /**
      * After a take on track [id] in scene [scene]: each song part where the track has no notes to
      * play takes them from [scene] (« ma mélodie » heard through the song, not only where its part
-     * comes back). Parts where the track has notes of its own, or mutes it, stay as they are.
+     * comes back). Parts where the track has notes of its own, or mutes it, stay as they are. The part
+     * recorded in plays its own take, even when an earlier take's [spread] made it play another's
+     * (lot C18T-61, C18-rythme-82).
      */
     fun spread(p: Project, id: Int, scene: Int): Project {
         if (p.tracks.none { it.id == id } || scene !in p.allScenes.indices) return p
@@ -42,8 +65,9 @@ object SimpleMelody {
         val song = p.song.map { part ->
             val plays = part.sceneFor(key)
             when {
-                plays == scene || !silent(plays) -> part
+                plays == scene -> part
                 part.scene == scene -> part.copy(play = part.play - key)
+                !silent(plays) -> part
                 else -> part.copy(play = part.play + (key to scene))
             }
         }

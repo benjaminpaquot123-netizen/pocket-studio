@@ -151,14 +151,68 @@ data class GuideState(
     }
 }
 
-/** G5: a page of a song's guide (« Ton morceau House est prêt », then its lines), kept with the song. */
+/**
+ * G5: a page of a song's guide (« Ton morceau House est prêt », then its lines), kept with the song.
+ * [recipe] (the first page's alone): what writes the whole guide again in another language (REV-L1032);
+ * null: an older app's guide, read as it was written.
+ */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
-data class GuidePageText(val title: String = "", val lines: List<String> = emptyList()) {
-    fun sanitized(): GuidePageText = copy(title = title.take(MAX_LINE), lines = lines.take(MAX_LINES).map { it.take(MAX_LINE) })
+data class GuidePageText(
+    val title: String = "",
+    val lines: List<String> = emptyList(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val recipe: SongGuideRecipe? = null,
+) {
+    fun sanitized(): GuidePageText =
+        copy(title = title.take(MAX_LINE), lines = lines.take(MAX_LINES).map { it.take(MAX_LINE) }, recipe = recipe?.sanitized())
 
     companion object {
         const val MAX_LINES = 12
         const val MAX_LINE = 600
+    }
+}
+
+/**
+ * REV-L1032: what a song's guide tells, without a word of any language: the style and what plays where
+ * ([com.pocketstudio.model.StarterWizard.ScenePlan], by its enums' names; the plan's variants are made again from the
+ * style). [lang]: the language the pages' texts were written in. An unknown name (a newer app's) leaves the texts as written.
+ */
+@OptIn(ExperimentalSerializationApi::class)
+@Serializable
+data class SongGuideRecipe(
+    val lang: String = "",
+    val style: String = "",
+    val form: String = "",
+    val lines: Map<String, List<Int>> = emptyMap(),
+    val parts: Map<String, List<Int>> = emptyMap(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val acid: List<Int> = emptyList(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val roll: String = "",
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val hasBreak: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val riser: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val counter: Boolean = false,
+    /** The song's Drops (or Refrains) fall after a silence: the plan had variants. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val drops: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val inKey: Boolean = false,
+    /** The guide gives the song's summary (« Intro → … : environ 3 min 10. »). */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val summary: Boolean = false,
+    /** The guide names the 303 line, and says it moves on its own ([acidMoves]). */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val acidLine: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val acidMoves: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val sweeps: Boolean = false,
+) {
+    fun sanitized(): SongGuideRecipe = copy(
+        lang = lang.take(GuideState.MAX_ID), style = style.take(GuideState.MAX_ID), form = form.take(GuideState.MAX_ID), roll = roll.take(GuideState.MAX_ID),
+        lines = bounded(lines), parts = bounded(parts), acid = scenes(acid),
+    )
+
+    private fun bounded(map: Map<String, List<Int>>) =
+        map.filterKeys { it.length <= GuideState.MAX_ID }.entries.take(MAX_ROLES).associate { (k, v) -> k to scenes(v) }
+
+    private fun scenes(list: List<Int>) = list.filter { it in 0 until MAX_SCENES }.distinct()
+
+    companion object {
+        const val MAX_ROLES = 64
+        const val MAX_SCENES = 4
     }
 }
 

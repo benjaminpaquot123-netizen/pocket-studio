@@ -28,7 +28,7 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo sur 112 BPM, plus lent que la house. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo sur 112 BPM, plus lent que la house. « Y aller » ouvre la fiche Tempo.",
           "textPro": "À toi : règle le tempo sur 112 BPM (l'amapiano vit entre 108 et 115).",
           "check": "tempo",
           "spot": "tempo",
@@ -37,8 +37,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : mets le morceau en Sol, gamme « Dorienne ». « Je le fais » ouvre la fiche Tonalité.",
-          "textPro": "À toi : règle la tonalité sur Sol dorien : Gm9 et C9, des accords de jazz. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : mets le morceau en Sol, gamme « Dorienne ». « Y aller » ouvre la fiche Tonalité.",
+          "textPro": "À toi : règle la tonalité sur Sol dorien : Gm9 et C9, des accords de jazz. « Y aller » ouvre la fiche Tonalité.",
           "check": "key",
           "spot": "tuto.key",
           "listen": "parts:pad",
@@ -69,7 +69,7 @@
         {
           "id": "kick_do",
           "text": "À toi : sur le pad « Kick », touche les 4 cases en pointillé : un kick doux et rond sur chaque temps.",
-          "textPro": "À toi : le kick sur les 4 temps, en « Moyen » : il laisse la place au log drum.",
+          "textPro": "À toi : le kick sur les 4 temps, en « Moyen » (appui long) : il laisse la place au log drum.",
           "check": "lane:kick",
           "spot": "rhythm.pattern",
           "target": "kick",
@@ -95,7 +95,7 @@
         },
         {
           "id": "conga_do",
-          "text": "À toi : sur le pad « Conga », touche les 8 cases en pointillé : la clave.",
+          "text": "À toi : sur le pad « Shaker », touche les 8 cases en pointillé : la clave.",
           "textPro": "À toi : la conga en clave : le 2, juste avant le 3, entre le 3 et le 4, le 4.",
           "check": "lane:perc2",
           "spot": "rhythm.pattern",
@@ -252,7 +252,7 @@
           "id": "map_intro",
           "text": "Écoute l'Intro : le shaker, les « toc » et le piano, sans kick.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:hat,perc,pad"
         },
         {
           "id": "map_groove",
@@ -266,6 +266,27 @@
           "check": "listen",
           "listen": "vs:Groove:Drop",
           "why": "S'il jouait dès le début, il ne surprendrait plus."
+        },
+        {
+          "id": "map_break",
+          "text": "Écoute le Break : le piano, la petite phrase et le shaker seulement.",
+          "why": "Sans pause, le Drop suivant ne ferait plus d'effet.",
+          "check": "listen",
+          "listen": "parts:hat,pad,lead"
+        },
+        {
+          "id": "map_drop2",
+          "text": "Écoute le Drop 2 : le Drop revient après la pause, avec toute son énergie.",
+          "why": "Après le calme du Break, le même Drop paraît plus fort.",
+          "check": "listen",
+          "listen": "part:Drop 2"
+        },
+        {
+          "id": "map_fin",
+          "text": "Écoute la Fin : il ne reste que le rythme.",
+          "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
+          "check": "listen",
+          "listen": "part:Fin"
         }
       ]
     },
@@ -301,8 +322,8 @@
         },
         {
           "id": "variation",
-          "text": "À toi : dans le Drop 2, ajoute quelques coups de conga ou de « toc ».",
-          "textPro": "À toi : dans la partie « Drop 2 », ajoute quelques coups de conga ou de « toc » : une réponse de plus au log drum.",
+          "text": "À toi : dans le Drop 2, pad « Rim », touche 4 cases, une par temps de la mesure 1.",
+          "textPro": "À toi : dans la partie « Drop 2 », ajoute 4 coups sur le pad « Rim » : une réponse de plus au log drum.",
           "check": "changed:drums:Drop 2",
           "target": "perc",
           "spot": "rhythm.pattern",
@@ -311,7 +332,7 @@
         },
         {
           "id": "make_fin",
-          "text": "À toi : crée la Fin : le kick et les percussions, sans log drum.",
+          "text": "À toi : crée la Fin : le kick, le shaker, le clap et les percussions, sans log drum.",
           "check": "part:Fin:less+nobass",
           "spot": "song.parts",
           "keep": "kick,hat,clap,perc",

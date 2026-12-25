@@ -1,0 +1,10 @@
+{
+  "1 phrase sur le pad %s. Pose-la dans Rythme, sur la partie de ton choix.": "%s numaralı pad'de 1 cümle. Onu Ritim'de istediğin bölüme yerleştir.",
+  "Elle n'est encore nulle part : sans place, elle est perdue.": "Henüz hiçbir yerde değil: yer seçmezsen kaybolur.",
+  "Garder la prise": "Kaydı sakla",
+  "Garder ta prise ?": "Kaydın saklansın mı?",
+  "La boucle s'allonge : %1$s, maintenant %2$d.": "Döngü uzuyor: %1$s, şimdi %2$d.",
+  "Tes phrases sont sur les pads %s. Pose-les dans Rythme, sur la partie de ton choix.": "Cümlelerin %s numaralı pad'lerde. Bunları Ritim'de istediğin bölüme yerleştir.",
+  "Tous les pads servent déjà : vide un pad dans Rythme, puis recommence.": "Tüm pad'ler zaten kullanılıyor: Ritim'de bir pad'i boşalt, sonra tekrar dene.",
+  "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet). Pose-le dans Rythme, sur la partie de ton choix.": "“%1$s”, %3$d. pad'de “%2$s” yerine geçti (geri al oku eskisini getirir). Onu Ritim'de istediğin bölüme yerleştir."
+}

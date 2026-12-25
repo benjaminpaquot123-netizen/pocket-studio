@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+
 package com.pocketstudio.app.analysis
 
 import com.pocketstudio.app.help.Glossary
@@ -7,6 +9,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.draw.clip
@@ -15,6 +18,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -27,8 +31,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.ui.MonoStyle
@@ -39,25 +47,41 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 import com.pocketstudio.model.i18n.tr
 
-/** Spectrum bars (from [Spectrum.bands]): lows on the left, highs on the right. */
+/**
+ * Spectrum bars (from [Spectrum.bands]): lows on the left, highs on the right.
+ * Lot F55, CMA-53: it opens at the foot of the master card, below the fold on a phone; once shown it
+ * brings itself (bars and legend) into view, so tapping « Analyseur de spectre » visibly shows the curve.
+ */
 @Composable
 fun SpectrumView(bands: FloatArray?, modifier: Modifier = Modifier) {
     val bar = Neon.Cyan
     val hot = Neon.Amber
     val empty = Neon.Outline
-    Canvas(modifier.fillMaxWidth().height(110.dp).testTag("spectrum")) {
-        val n = bands?.size ?: 40
-        val gap = 2.dp.toPx()
-        val w = (size.width - gap * (n - 1)) / n
-        for (i in 0 until n) {
-            val db = bands?.getOrNull(i) ?: Spectrum.MIN_DB
-            val h = ((db - Spectrum.MIN_DB) / -Spectrum.MIN_DB).coerceIn(0f, 1f) * size.height
-            val x = i * (w + gap)
-            drawRoundRect(empty, Offset(x, size.height - 2f), Size(w, 2f))
-            if (h > 0f) drawRoundRect(if (db > -6f) hot else bar, Offset(x, size.height - h), Size(w, h), CornerRadius(2f))
+    val seen = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    androidx.compose.runtime.LaunchedEffect(Unit) { seen.bringIntoView() }
+    Column(modifier.fillMaxWidth().bringIntoViewRequester(seen), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Canvas(Modifier.fillMaxWidth().height(110.dp).testTag("spectrum")) {
+            val n = bands?.size ?: 40
+            val gap = 2.dp.toPx()
+            val w = (size.width - gap * (n - 1)) / n
+            for (i in 0 until n) {
+                val db = bands?.getOrNull(i) ?: Spectrum.MIN_DB
+                val h = ((db - Spectrum.MIN_DB) / -Spectrum.MIN_DB).coerceIn(0f, 1f) * size.height
+                val x = i * (w + gap)
+                drawRoundRect(empty, Offset(x, size.height - 2f), Size(w, 2f))
+                if (h > 0f) drawRoundRect(if (db > -6f) hot else bar, Offset(x, size.height - h), Size(w, h), CornerRadius(2f))
+            }
+        }
+        // Lot C18T-10, C18-remix-167: the bars go from left to right in every language, their legend too. In Arabic the words
+        // stay whole, a left-to-right mark on each side of the dots keeps their order.
+        val legend = tr("Graves  ·  Médiums  ·  Aigus")
+        val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+        com.pocketstudio.ui.LeftToRight {
+            Text(if (rtl) legend.replace("·", "\u200E·\u200E") else legend,
+                style = MaterialTheme.typography.labelSmall.copy(textDirection = TextDirection.Ltr, textAlign = TextAlign.Left), color = Neon.TextSecondary,
+                modifier = Modifier.fillMaxWidth().testTag("spectrum_legend"))
         }
     }
-    Text(tr("Graves  ·  Médiums  ·  Aigus"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary)
 }
 
 /** A guitar's six strings in standard tuning, low to high: E2 A2 D3 G3 B3 E4 (MIDI notes). */
@@ -74,10 +98,20 @@ fun nearestString(midi: Int, cents: Double): Int {
 fun TunerView(reading: TunerReading?, micOk: Boolean?, englishNotes: Boolean) {
     // A comfortable width on a tablet: the needle does not stretch across a screen lying down.
     com.pocketstudio.ui.ReadingWidth(maxWidth = 520.dp) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp).testTag("tuner"), verticalArrangement = Arrangement.spacedBy(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally) {
+    // Tour 10, T10: lying down (a tablet's landscape), the tuner sits in the middle of the page, not one card at its top.
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+    // The screen's own shape (the reading width above is narrower than the page lying down).
+    val lying = androidx.compose.ui.platform.LocalConfiguration.current.orientation ==
+        android.content.res.Configuration.ORIENTATION_LANDSCAPE && maxHeight != androidx.compose.ui.unit.Dp.Infinity
+    Column(
+        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).then(if (lying) Modifier.heightIn(min = maxHeight) else Modifier)
+            .padding(16.dp).testTag("tuner"),
+        verticalArrangement = Arrangement.spacedBy(16.dp, if (lying) Alignment.CenterVertically else Alignment.Top),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
         NeonCard(modifier = Modifier.fillMaxWidth()) {
-            SectionLabel(tr("Accordeur"), help = Glossary.TUNER)
+            // Tour 10, MISC-24: « Tuner » stayed English in Turkish; a title of its own, said in every language.
+            SectionLabel(tr("Accorder ton instrument"), help = Glossary.TUNER)
             when {
                 micOk == null -> Text(tr("Ouverture du micro…"), color = Neon.TextSecondary)
                 !micOk -> Text(tr("Le micro n'a pas pu être ouvert (autorisation, ou une prise est en cours)."), color = Neon.Amber)
@@ -108,7 +142,8 @@ fun TunerView(reading: TunerReading?, micOk: Boolean?, englishNotes: Boolean) {
                 reading?.let {
                     val c = it.cents.roundToInt()
                     "${"%.1f".format(com.pocketstudio.model.i18n.I18n.lang.locale, it.hz)} Hz · " + when {
-                        abs(c) < 5 -> tr("juste")
+                        // The same test as the green (C18-remix-43): 4.7 cents showed green and « trop haut de 5 cents ».
+                        inTune -> tr("juste")
                         c < 0 -> com.pocketstudio.model.i18n.trCount(-c, "trop bas de 1 cent", "trop bas de %d cents")
                         else -> com.pocketstudio.model.i18n.trCount(c, "trop haut de 1 cent", "trop haut de %d cents")
                     }
@@ -120,6 +155,7 @@ fun TunerView(reading: TunerReading?, micOk: Boolean?, englishNotes: Boolean) {
         Text(tr("Accorde ta guitare, ta basse ou ta voix avant d'enregistrer une piste audio."), style
  = MaterialTheme.typography.bodySmall,
             color = Neon.TextSecondary)
+    }
     }
     }
 }

@@ -139,6 +139,8 @@ data class AudioClip(
      * before numbers ([AudioTrack.takesInOrder] numbers those by their name).
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val take: Int = 0,
+    /** Remix audit 1215, X7: the workshop piece's colour ([CutShelf.COLORS] of them, shown as the workshop shows it); 0: none. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val color: Int = 0,
 ) {
     /** It is stretched to the project's tempo. */
     val follows: Boolean get() = fit && !song && bpm > 0.0
@@ -165,6 +167,7 @@ data class AudioClip(
         scene = scene?.takeIf { !song && it in 0 until Scene.MAX },
         nudgeMs = nudgeMs?.takeIf { it.isFinite() }?.coerceIn(-MAX_OFFSET_MS, MAX_OFFSET_MS),
         take = take.coerceIn(0, MAX_TAKE_NUMBER),
+        color = color.takeIf { it in 1..CutShelf.COLORS } ?: 0,
     )
 
     /** It sounds in the parts of [scene] (a song clip: wherever the song is). */
@@ -252,15 +255,24 @@ fun Project.addAudioTrack(name: String? = null): Project? {
     val color = (0 until InstrumentTrack.COLORS).firstOrNull { it !in used } ?: (id % InstrumentTrack.COLORS)
     val ch = AudioTrack.mixerChannel(id)
     return copy(
-        audioTracks = (audioTracks + AudioTrack(id, name ?: "Audio ${audioTracks.size + 1}", color)).sortedBy { it.id },
+        // Lot C02, CMA-87: never the name of a track still there (« Audio 2 » twice after the first was deleted).
+        audioTracks = (audioTracks + AudioTrack(id, name ?: freeAudioName(), color)).sortedBy { it.id },
         mixer = mixer.copy(channels = mixer.channels.mapIndexed { i, c -> if (i == ch) Channel() else c }),
     )
+}
+
+/** « Audio N » for a new track: from the count of tracks plus one, the first not taken by another track. */
+private fun Project.freeAudioName(): String {
+    val names = audioTracks.map { it.name }.toSet()
+    return generateSequence(audioTracks.size + 1) { it + 1 }.map { "Audio $it" }.first { it !in names }
 }
 
 fun Project.removeAudioTrack(id: Int): Project {
     val ch = AudioTrack.mixerChannel(id)
     return copy(
         audioTracks = audioTracks.filterNot { it.id == id },
+        // C18-live-84: the pads of a performance go with their track (its number is given again).
+        padLive = if (padLive.take?.track == id) padLive.copy(take = null) else padLive,
         automation = automation.filterNot { it.target.kind != AutoTarget.BUS_PARAM && it.target.ch == ch },
         // Its strip back to neutral: a solo left on it would silence every other one.
         mixer = mixer.copy(channels = mixer.channels.mapIndexed { i, c -> if (i == ch) Channel() else c }),

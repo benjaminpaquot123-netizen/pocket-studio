@@ -16,6 +16,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.FolderOpen
@@ -46,6 +48,7 @@ import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.NeonCard
 import com.pocketstudio.ui.ScaledAlertDialog
+import kotlin.math.roundToInt
 
 /*
  * The Remix from « Que veux-tu faire ? » (owner, 2026-10-29): a song is separated first, outside
@@ -82,9 +85,10 @@ object RemixFromHome {
                 // Step 4e: the song set the tempo (« Revenir au tempo de Boys ») and follows it.
                 remix = remix.copy(followTempo = info.bpm > 0),
                 tempoLead = info.bpm.takeIf { it > 0 }?.let { com.pocketstudio.model.TempoLead(set.name, it).sanitized() },
-            )
-            RemixWay.Source -> Project(name = "Remix", remix = remix)
-        }.sanitized().withRemixPlaced()
+            ).sanitized().withRemixPlaced()
+            // « Un morceau vide »: nothing placed, now or when it is opened again (placed: the song's part is settled).
+            RemixWay.Source -> Project(name = "Remix", remix = remix.copy(placed = true)).sanitized()
+        }
     }
 
     private const val NAME_MAX = 40
@@ -119,43 +123,54 @@ fun RemixDestinationDialog(
     onDismiss: () -> Unit,
 ) {
     var picking by rememberSaveable(set.id) { mutableStateOf(false) }
-    val readable = projects.filter { !it.unreadable }
+    val (unreadable, readable) = projects.partition { it.unreadable }
     ScaledAlertDialog(
         onDismissRequest = { if (picking) picking = false else onDismiss() },
         modifier = Modifier.testTag("remix_dest"),
-        title = { Text(if (picking) tr("Dans quel projet ?") else tr("Que faire de « %s » ?", set.name)) },
+        title = { Text(if (picking) tr("Dans quel morceau ?") else tr("Que faire de « %s » ?", set.name)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!picking) {
                     val what = listOfNotNull(set.info.bpm.takeIf { it > 0 }?.let { "%.0f BPM".format(it) }, set.info.keyLabel).joinToString(", ")
-                    // Chantier 10 (G16): one card in the accent, the recommended one, first; the others neutral (DESIGN §11).
+                    // Chantier 10 (G16): one card in the accent, the recommended one; the others neutral (DESIGN §11).
+                    // Lot F21, DIALOG-52: the recommended one last, right above « Annuler », in the thumb's reach.
                     Way(
-                        Icons.Filled.AutoAwesome, tr("Faire un morceau à partir de cette chanson"),
-                        if (what.isEmpty()) tr("Un nouveau projet avec la chanson et ses pistes prêtes.")
-                        else tr("Un nouveau projet à son tempo et dans sa tonalité (%s), avec ses pistes prêtes.", what),
-                        "remix_dest_build", recommended = true,
-                    ) { onWay(RemixWay.Build) }
-                    Way(
-                        Icons.Filled.AddCircle, tr("Dans un nouveau projet"),
-                        tr("Un projet vide ; la chanson t'attend dans le Remix pour en prendre des morceaux."),
+                        Icons.Filled.AddCircle, tr("Dans un nouveau morceau"),
+                        tr("Un morceau vide ; la chanson t'attend dans le Remix pour en prendre des passages."),
                         "remix_dest_new",
                     ) { onWay(RemixWay.Source) }
                     Way(
-                        Icons.Filled.FolderOpen, tr("Dans un projet existant"),
-                        if (readable.isEmpty()) tr("Aucun projet pour l'instant.") else tr("Choisis lequel : la chanson arrive dans son Remix."),
+                        Icons.Filled.FolderOpen, tr("Dans un morceau existant"),
+                        if (projects.isEmpty()) tr("Aucun morceau pour l'instant.")
+                        else if (readable.isEmpty()) tr("Tes morceaux sont abîmés et ne s'ouvrent plus : la chanson ne peut pas y aller.")
+                        else tr("Choisis lequel : la chanson arrive dans son Remix."),
                         "remix_dest_existing", enabled = readable.isNotEmpty(),
                     ) { picking = true }
+                    Way(
+                        Icons.Filled.AutoAwesome, tr("Faire un morceau à partir de cette chanson"),
+                        if (what.isEmpty()) tr("Un nouveau morceau avec la chanson et ses pistes prêtes.")
+                        else tr("Un nouveau morceau à son tempo et dans sa tonalité (%s), avec ses pistes prêtes.", what),
+                        "remix_dest_build", recommended = true,
+                    ) { onWay(RemixWay.Build) }
                 } else {
                     readable.forEach { p ->
                         Way(
                             Icons.Filled.FolderOpen, com.pocketstudio.model.DefaultNames.shown(p.name),
                             listOfNotNull(
-                                tr("projet ouvert").takeIf { p.id == openId },
+                                tr("morceau ouvert").takeIf { p.id == openId },
                                 "%.0f BPM".format(p.tempoBpm),
                                 tr("a déjà une chanson : elle sera remplacée").takeIf { p.hasRemix },
                             ).joinToString(" · "),
                             "remix_dest_project_${p.id}",
                         ) { onProject(p) }
+                    }
+                    // Left out, never without a word: why the song cannot go there.
+                    unreadable.forEach { p ->
+                        Way(
+                            Icons.Filled.FolderOpen, com.pocketstudio.model.DefaultNames.shown(p.name),
+                            tr("Ce morceau est abîmé et ne s'ouvre plus : la chanson ne peut pas y aller."),
+                            "remix_dest_project_${p.id}", enabled = false,
+                        ) {}
                     }
                 }
             }
@@ -222,6 +237,7 @@ fun RemixHomePage(
     // A song separated from this page: where it goes is asked at once (never a dead end).
     androidx.compose.runtime.LaunchedEffect(state) {
         val done = state as? SeparationState.Done ?: return@LaunchedEffect
+        SeparationProgressLink.seen(done)
         if (startedHere) {
             startedHere = false
             asking = done.set.id
@@ -268,5 +284,129 @@ fun RemixHomePage(
             onProject = { p -> asking = null; vm.stop(); onProject(set, p) },
             onDismiss = { asking = null },
         )
+    }
+}
+
+/**
+ * SEA-18: a separation running, seen from the home and « Mon morceau »: its song and how far it is; a touch opens
+ * the Remix page (as the notification does). Nothing when no separation runs.
+ */
+object SeparationProgressLink {
+    /** What the link says and its bar's fraction for [state]; null: nothing to show. */
+    fun line(state: SeparationState): Pair<String, Float>? {
+        fun pct(f: Float) = (f.coerceIn(0f, 1f) * 100).roundToInt()
+        if (state is SeparationState.DownloadingModel) return tr("Téléchargement du modèle… %d %%", pct(state.progress)) to state.progress.coerceIn(0f, 1f)
+        val f = SeparationBar.fraction(state) ?: return null
+        val name = when (state) {
+            is SeparationState.Decoding -> state.name
+            is SeparationState.Separating -> state.name
+            is SeparationState.Analysing -> state.name
+            else -> return null
+        }
+        return tr("Séparation de « %1\$s » : %2\$d %%", name, pct(f)) to f
+    }
+
+    /**
+     * The finished separation already opened (or seen on the Remix page): the home does not tell it again.
+     * By identity: the same song separated again is news again, though its two ends are equal.
+     */
+    private var seen by mutableStateOf<SeparationState.Done?>(null, androidx.compose.runtime.referentialEqualityPolicy())
+
+    internal fun seen(done: SeparationState.Done) {
+        seen = done
+    }
+
+    /** V1-105: the song just separated, still on the phone and not opened yet; null: no news to tell on the home. */
+    @Composable
+    fun ready(state: SeparationState): SeparationState.Done? {
+        val done = state as? SeparationState.Done ?: return null
+        val there = androidx.compose.runtime.remember(done) { done.set.dir.isDirectory }
+        return done.takeIf { there && it !== seen }
+    }
+
+    /** The home's news of a song that is ready; a touch opens it on the Remix page. */
+    @Composable
+    fun Ready(done: SeparationState.Done, modifier: Modifier = Modifier) {
+        Link(tr("« %s » est prête : touche pour l'ouvrir.", done.set.name), null, "separation_ready", modifier) {
+            seen(done)
+            SeparationJob.requestOpen()
+        }
+    }
+
+    @Composable
+    fun Show(modifier: Modifier = Modifier) {
+        val state by SeparationJob.state.collectAsStateWithLifecycle()
+        val (text, fraction) = line(state) ?: return
+        Link(text, fraction, "separation_running", modifier, SeparationJob::requestOpen)
+    }
+
+    @Composable
+    private fun Link(text: String, fraction: Float?, tag: String, modifier: Modifier, onClick: () -> Unit) {
+        val shape = RoundedCornerShape(14.dp)
+        Column(
+            modifier.fillMaxWidth().heightIn(min = 56.dp).clip(shape).background(Neon.Surface)
+                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .testTag(tag),
+            verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Filled.GraphicEq, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(20.dp))
+                Text(
+                    text, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = Neon.TextPrimary,
+                    maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
+                )
+                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = tr("Ouvrir le Remix"), tint = Neon.Cyan)
+            }
+            if (fraction != null) androidx.compose.material3.LinearProgressIndicator(
+                progress = { fraction }, modifier = Modifier.fillMaxWidth(), color = Neon.Cyan, trackColor = Neon.SurfaceHigh,
+            )
+        }
+    }
+}
+
+/** A song whose place in the project is being asked (« Mettre Boys dans mon projet »): it, and the parts heard. */
+typealias SongImport = Pair<StemSet, List<Boolean>?>
+
+/**
+ * The question « where does this song go? » of project [projectId], still asked when the app comes back from a kill
+ * (C18-parcours-13): the song's folder and the parts heard are kept, the song is read again. Null: nothing asked.
+ */
+@androidx.compose.runtime.Composable
+fun rememberSongImport(projectId: String): androidx.compose.runtime.MutableState<SongImport?> {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val kept = androidx.compose.runtime.saveable.rememberSaveable(key = "song_import") { androidx.compose.runtime.mutableStateOf(emptyList<String>()) }
+    val asked = androidx.compose.runtime.remember(projectId) { KeptSongImport(projectId, kept) }
+    androidx.compose.runtime.LaunchedEffect(asked) {
+        val was = kept.value
+        if (asked.value != null || was.size != 3) return@LaunchedEffect
+        val set = if (was[0] != projectId) null else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            StemStore.read(StemStore.dirFor(context, was[1]))
+        }
+        // Read on a worker, kept on the main thread; nothing else asked or answered meanwhile.
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+            if (asked.value == null && kept.value == was) asked.value = set?.let { it to KeptSongImport.heard(was[2]) }
+        }
+    }
+    return asked
+}
+
+private class KeptSongImport(
+    private val projectId: String, private val kept: androidx.compose.runtime.MutableState<List<String>>,
+) : androidx.compose.runtime.MutableState<SongImport?> {
+    private val shown = androidx.compose.runtime.mutableStateOf<SongImport?>(null)
+    override var value: SongImport?
+        get() = shown.value
+        set(asked) {
+            shown.value = asked
+            kept.value = if (asked == null) emptyList() else listOf(projectId, asked.first.id, asked.second?.joinToString("") { if (it) "1" else "0" } ?: ALL)
+        }
+    override fun component1() = value
+    override fun component2(): (SongImport?) -> Unit = { value = it }
+
+    companion object {
+        private const val ALL = "*"
+        fun heard(text: String): List<Boolean>? = if (text == ALL) null else text.map { it == '1' }
     }
 }

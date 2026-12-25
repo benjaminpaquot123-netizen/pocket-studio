@@ -1,0 +1,30 @@
+Écran 10 (616x1371)
+dessin @ 308,418
+texte « Tempo » @ 86,490
+texte « Chiudi » @ 530,490
+bouton « ? » @ 170,490
+icône − @ 60,584
+texte « 1 » @ 270,584
+icône + @ 556,584
+texte «  BPM » @ 329,589
+texte « Tra 40 e 300 » @ 308,662
+bouton « 70 » @ 67,737
+bouton « 90 » @ 162,737
+bouton « 120 » @ 266,737
+bouton « 140 » @ 380,737
+bouton « 174 » @ 494,737
+bouton « ½ » @ 61,818
+bouton « ×2 » @ 150,818
+bouton « 1 » @ 116,911
+bouton « 2 » @ 308,911
+bouton « 3 » @ 500,911
+bouton « 4 » @ 116,998
+bouton « 5 » @ 308,998
+bouton « 6 » @ 500,998
+bouton « 7 » @ 116,1085
+bouton « 8 » @ 308,1085
+bouton « 9 » @ 500,1085
+bouton ⌫ @ 116,1172
+bouton « 0 » @ 308,1172
+bouton « OK » [désactivé] @ 500,1172
+bouton (doigt qui touche) « Batti a tempo Tocca qui a ogni battito: il tempo segue. » @ 308,1288

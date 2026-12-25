@@ -28,7 +28,7 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo sur 116 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo sur 116 BPM. « Y aller » ouvre la fiche Tempo.",
           "textPro": "À toi : règle le tempo sur 116 BPM, celui de « Get Lucky » (Chic tourne entre 110 et 120).",
           "check": "tempo",
           "spot": "tempo",
@@ -37,8 +37,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : mets le morceau en La, gamme « Dorienne ». « Je le fais » ouvre la fiche Tonalité.",
-          "textPro": "À toi : règle la tonalité sur La dorien : Am7 et D7, le va-et-vient de « Good Times » (Em7–A7), transposé. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : mets le morceau en La, gamme « Dorienne ». « Y aller » ouvre la fiche Tonalité.",
+          "textPro": "À toi : règle la tonalité sur La dorien : Am7 et D7, le va-et-vient de « Good Times » (Em7–A7), transposé. « Y aller » ouvre la fiche Tonalité.",
           "check": "key",
           "spot": "tuto.key",
           "listen": "parts:pad",
@@ -154,7 +154,7 @@
         },
         {
           "id": "bass_3",
-          "text": "À toi : écris enfin les 8 notes de la mesure 4.",
+          "text": "À toi : écris enfin les 7 notes de la mesure 4.",
           "levels": "f",
           "check": "notes:bass",
           "spot": "notes.track",
@@ -260,10 +260,24 @@
       "why": "Un disque de disco est une chanson : des couplets (le Groove), des refrains (le Drop), et le « break » où la basse et la batterie jouent seules.",
       "steps": [
         {
+          "id": "map_intro",
+          "text": "Écoute l'Intro : la batterie et la guitare, sans la basse.",
+          "why": "Le DJ cale ton morceau sur le kick.",
+          "check": "listen",
+          "listen": "parts:kick,snare,open_hat,hat,pad"
+        },
+        {
           "id": "map_groove",
           "text": "Écoute le Groove, le couplet : batterie, basse et guitare. Il laisse la place à la voix.",
           "check": "listen",
           "listen": "part:Groove"
+        },
+        {
+          "id": "map_montee",
+          "text": "Écoute la Montée : 4 mesures comme le Groove, juste avant le Drop.",
+          "why": "Les cordes manquent encore : c'est le Drop qui les ramène.",
+          "check": "listen",
+          "listen": "parts:kick,snare,open_hat,hat,perc,bass,pad"
         },
         {
           "id": "map_drop",
@@ -276,6 +290,13 @@
           "text": "Écoute le Break : le moment où le DJ laisse la batterie et la basse seules.",
           "check": "listen",
           "listen": "part:Break"
+        },
+        {
+          "id": "map_fin",
+          "text": "Écoute la Fin : la batterie, la basse et la guitare.",
+          "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
+          "check": "listen",
+          "listen": "parts:kick,snare,open_hat,hat,bass,pad"
         }
       ]
     },
@@ -360,8 +381,8 @@
       "steps": [
         {
           "id": "fill",
-          "text": "À toi : fin de la Montée, pad « Caisse » : touche les 4 cases du dernier temps.",
-          "textPro": "À toi : un fill de caisse en doubles croches sur le dernier temps de la Montée.",
+          "text": "À toi : « Montée », dernière mesure, « Caisse » : appui long sur le dernier coup, puis « Roulement » ×4.",
+          "textPro": "À toi : dans la dernière mesure de la Montée, appui long sur le dernier coup de « Caisse », et « ×4 » sous « Roulement ».",
           "check": "fill",
           "spot": "rhythm.pattern",
           "target": "snare",

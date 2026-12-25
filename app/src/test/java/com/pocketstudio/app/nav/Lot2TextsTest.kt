@@ -1,5 +1,6 @@
 package com.pocketstudio.app.nav
 
+import com.pocketstudio.app.oneMore
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -93,7 +94,7 @@ class Lot2TextsTest {
     @Test
     fun theModeSimplesHelpGoesBackToTheSong() {
         h.start(simple = true)
-        tap("top_more")
+        tap(compose.oneMore())
         tap("tool_Aide")
         // Tour 5, chantier 5 (G15): the Mode simple has the same Plus page as Pro: « ← Plus » back on its list, then
         // « ← Retour » back on the song.

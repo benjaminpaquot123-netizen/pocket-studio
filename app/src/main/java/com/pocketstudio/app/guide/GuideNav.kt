@@ -2,12 +2,16 @@ package com.pocketstudio.app.guide
 
 import com.pocketstudio.app.mixer.Where
 import com.pocketstudio.app.ui.AppTab
+import com.pocketstudio.model.DefaultNames
+import com.pocketstudio.model.Note
 import com.pocketstudio.model.Project
+import com.pocketstudio.model.TrackRoles
 import com.pocketstudio.model.guide.GuideRoles
 import com.pocketstudio.model.guide.GuideTrack
 import com.pocketstudio.model.guide.guideTracks
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.instrumentTracks
+import com.pocketstudio.model.songSections
 
 /**
  * Where « Voir le réglage » goes (an option of a card that opens a screen,
@@ -84,7 +88,19 @@ object GuideNav {
         "new.style", "song.guide", "sounds.main", "record.melody", "remix", GuideViewModel.PLAY,
         // The tutorial: the song's « Ajouter : » buttons.
         "song.add",
+        // The tutorial's « Montre-moi » of a part to make: « Ajouter : » first, else where "song.parts" goes.
+        "song.make",
     )
+
+    /** The place « touche une partie » lights on « Mon morceau » (an empty song: the first part's, to come). */
+    private fun firstPartSpot(p: Project): String {
+        val sections = p.songSections()
+        sections.take(TOP_LINES).firstOrNull { it.count() == 1 }?.let { return "part_play_${it.first}" }
+        return sections.firstOrNull()?.let { "song_section_open_${it.first}" } ?: "part_play_0"
+    }
+
+    /** How many lines of the song count as its top: seen together, on a small phone too. */
+    private const val TOP_LINES = 2
 
     /**
      * Where [open] goes in [p], in the Mode simple ([simple]: its four tabs, no mixer: the tracks'
@@ -97,8 +113,15 @@ object GuideNav {
             "tempo" -> GuideGo.Tempo
             "key" -> GuideGo.Chords
             // n° 19: in the Mode simple no switch; an empty song: where parts are added.
-            "song.parts" -> GuideGo.Tab(AppTab.Morceau, listOf("part_play_0", "structure_switch", "song_add", "timeline_ruler"), partsView = !simple)
+            // T12-20: the first part with a line of its own. The first of the song may be folded in its section's line (« Intro ×2 »),
+            // that has no ▶ of a part: the Guide then lit the « Ajouter : » buttons for « touche une partie ».
+            // REP-CI-42: that one part only, never every part of the song: once the first had scrolled away, the next one, half
+            // under the page's head, became the place a tuto step and « Montre-moi »'s finger pointed at (17 courses red).
+            // T12-20-SUITE: that part only at the top of the song (its first or second line). Else the song's first line, folded or
+            // not: a song with every part folded lit « Ajouter : » again, another a part far below the one just under the eyes.
+            "song.parts" -> GuideGo.Tab(AppTab.Morceau, listOf(firstPartSpot(p), "structure_switch", "song_add", "timeline_ruler"), partsView = !simple)
             "song.add" -> GuideGo.Tab(AppTab.Morceau, listOf("song_add"), partsView = !simple)
+            "song.make" -> GuideGo.Tab(AppTab.Morceau, listOf("song_add", "part_play_0", "structure_switch", "timeline_ruler"), partsView = !simple)
             "sounds.track", "sounds.favorite" -> soundOf(track) ?: structure
             // G3: an instrument track's layers in their editor; another track's sound as before.
             "sounds.layers" -> track?.key?.takeIf { it.startsWith("inst:") }?.removePrefix("inst:")?.toIntOrNull()?.let { GuideGo.Layers(it) } ?: soundOf(track) ?: structure
@@ -123,11 +146,22 @@ object GuideNav {
             "song.guide" -> GuideGo.SongGuide
             "new.style" -> GuideGo.NewStyle
             "remix" -> GuideGo.Remix
-            "sounds.main" -> mainTrackOf(p)?.let { GuideGo.Sound(it) } ?: structure
-            "record.melody" -> GuideGo.Record(mainTrackOf(p) ?: p.instrumentTracks.firstOrNull()?.id ?: 0)
+            // The acid styles' tune is the 303 (TUTOA-47): with no tune track, its sound is the melody's.
+            "sounds.main" -> mainTrackOf(p)?.let { GuideGo.Sound(it) } ?: GuideGo.AcidSound.takeIf { !needsAcidLine(p) } ?: structure
+            "record.melody" -> GuideGo.Record(recordTrackOf(p))
             else -> structure
         }
     }
+
+    /**
+     * F01 (TUTOB-22): where a tutorial step's « Montre-moi » / « Où ? » goes. Same as [go], but the
+     * 303 always opens its own screen (the line is written there), never only its sounds' sheet.
+     */
+    fun tutoGo(open: GuideOpen, p: Project, simple: Boolean): GuideGo =
+        if (open.spot == "acid") GuideGo.Tab(AppTab.Acide, listOf("acid_generate")) else go(open, p, simple)
+
+    /** F01 (SEA-72): the song has no 303 line yet (« Générer une ligne Acid 303 » writes one). */
+    fun needsAcidLine(p: Project): Boolean = p.allScenes.none { s -> s.acid.steps.take(s.acid.length).any { it.gate } }
 
     /** Notes below this pitch (C3) make a track a bass line. */
     private const val BASS_BELOW = 48
@@ -135,24 +169,52 @@ object GuideNav {
     /** The default names of the tracks that carry the tune (the assistant's lead, its counter-melody). */
     private val TUNE_NAMES = setOf("Lead", "Mélodie", "Contre-chant")
 
+    /** The assistant's effect tracks (riser, sub drop, texture): never the tune (TUTOA-47). */
+    private val FX_NAMES = setOf(
+        com.pocketstudio.model.StarterWizard.RISER_TRACK, com.pocketstudio.model.StarterWizard.OLD_RISER_TRACK,
+        com.pocketstudio.model.StarterWizard.SUB_DROP_TRACK, com.pocketstudio.model.StarterWizard.TEXTURE_TRACK,
+    )
+
+    /** A track that plays: its French name, its notes in each scene. */
+    private class Playing(val id: Int, val name: String, val scenes: List<List<Note>>) {
+        val notes: List<Note> = scenes.flatten()
+
+        /** Mostly several notes at once: chords, not a tune (scene by scene: the same tune in two scenes is not played at once). */
+        val chords: Boolean get() = notes.size > 2 * scenes.sumOf { s -> s.map { it.start }.distinct().size } - 1
+    }
+
+    /** The instrument tracks that play, but the effects' ([FX_NAMES]). */
+    private fun playing(project: Project): List<Playing> {
+        val scenes = project.allScenes
+        return project.instrumentTracks.map { t ->
+            Playing(t.id, DefaultNames.french(t.name) ?: t.name, scenes.map { s -> (if (t.id == 0) s.synthNotes else s.trackNotes[t.id])?.notes.orEmpty() })
+        }.filter { it.notes.isNotEmpty() && it.name !in FX_NAMES }
+    }
+
+    private fun median(notes: List<Note>) = notes.map { it.pitch }.sorted()[notes.size / 2]
+
     /**
-     * The track « Changer un son » opens (from « Ton morceau est prêt », now a card): the instrument
-     * track that carries the tune. The one named for it (« Lead », « Mélodie »…) first; else, among
-     * the tracks that are not a bass line, the one playing highest; a bass line only if nothing else
-     * plays; null when no track has notes.
+     * The track « Le son de la mélodie » opens (« Ton morceau est prêt », « Change un son »): the
+     * instrument track that carries the tune. The one named for it (« Lead », « Mélodie »…) first; else
+     * the highest line that is neither a bass nor chords, by its name or its notes; null when no
+     * melody plays (C18T-08, V1-068: a pad or a bass opened as « the melody »).
      */
     fun mainTrackOf(project: Project): Int? {
-        val scenes = project.allScenes
-        val tracks = project.instrumentTracks.map { t ->
-            val notes = scenes.flatMap { s -> (if (t.id == 0) s.synthNotes else s.trackNotes[t.id])?.notes.orEmpty() }
-            Triple(t.id, t.name, notes)
-        }.filter { it.third.isNotEmpty() }
-        if (tracks.isEmpty()) return null
-        tracks.firstOrNull { (_, name, _) -> (com.pocketstudio.model.DefaultNames.french(name) ?: name) in TUNE_NAMES }?.let { return it.first }
-        fun median(notes: List<com.pocketstudio.model.Note>) = notes.map { it.pitch }.sorted()[notes.size / 2]
-        val tunes = tracks.filter { (_, _, notes) -> median(notes) >= BASS_BELOW }
-        if (tunes.isEmpty()) return tracks.maxByOrNull { it.third.size }?.first
-        return tunes.maxByOrNull { (_, _, notes) -> median(notes) }?.first
+        val tracks = playing(project)
+        tracks.firstOrNull { it.name in TUNE_NAMES }?.let { return it.id }
+        return tracks.filter { !TrackRoles.isPadName(it.name) && !TrackRoles.isBassName(it.name) && median(it.notes) >= BASS_BELOW && !it.chords }
+            .maxByOrNull { median(it.notes) }?.id
+    }
+
+    /** A melody plays: a track's ([mainTrackOf]), or the 303's line (the acid styles' tune). */
+    fun hasTune(p: Project): Boolean = mainTrackOf(p) != null || !needsAcidLine(p)
+
+    /** Where a melody is recorded: on the tune's track; else, as before, the track playing highest, or the first one. */
+    private fun recordTrackOf(p: Project): Int {
+        mainTrackOf(p)?.let { return it }
+        val tracks = playing(p)
+        return (tracks.filter { median(it.notes) >= BASS_BELOW }.maxByOrNull { median(it.notes) } ?: tracks.maxByOrNull { it.notes.size })?.id
+            ?: p.instrumentTracks.firstOrNull()?.id ?: 0
     }
 
     /** The track [role] is about ([GuideRoles]): the first one of that role, null for the whole song or none. */

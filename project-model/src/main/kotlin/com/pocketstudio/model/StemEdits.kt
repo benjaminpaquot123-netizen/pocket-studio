@@ -83,6 +83,18 @@ fun Remix.resetStem(stem: Int): Remix = withStem(stem) { it.copy(clips = null) }
 /** The timeline second the song's last heard piece ends on: its length when no stem is edited. */
 fun Remix.heardEnd(seconds: Double = this.seconds): Double =
     // A stem whose every piece was taken away is silent (the engine plays none): it ends at 0, not at the song's end.
+    endOf(stems, seconds)
+
+/** The stems that sound: not muted, turned up, and soloed when one is. */
+fun Remix.soundingStems(): List<StemMix> {
+    val anySolo = stems.any { it.solo }
+    return stems.filter { !it.mute && it.volume > 0f && (!anySolo || it.solo) }
+}
+
+/** [heardEnd] of the [soundingStems] only (C18-remix-208): a stem switched off does not make the song longer. */
+fun Remix.soundingEnd(seconds: Double = this.seconds): Double = endOf(soundingStems(), seconds)
+
+private fun endOf(stems: List<StemMix>, seconds: Double): Double =
     stems.maxOfOrNull { s -> s.clips?.let { c -> c.maxOfOrNull { it.end } ?: 0.0 } ?: seconds }?.coerceAtMost(Remix.MAX_SECONDS * 2) ?: seconds
 
 /**

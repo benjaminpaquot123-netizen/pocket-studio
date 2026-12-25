@@ -1,0 +1,10 @@
+{
+  "1 phrase sur le pad %s. Pose-la dans Rythme, sur la partie de ton choix.": "1 个乐句已放到打击垫 %s。到“节奏”里把它放进你想要的段落。",
+  "Elle n'est encore nulle part : sans place, elle est perdue.": "它还没有放到任何地方：不选位置就会丢失。",
+  "Garder la prise": "保留录音",
+  "Garder ta prise ?": "保留你的录音吗？",
+  "La boucle s'allonge : %1$s, maintenant %2$d.": "循环变长了：%1$s，现在 %2$d。",
+  "Tes phrases sont sur les pads %s. Pose-les dans Rythme, sur la partie de ton choix.": "乐句已放到打击垫 %s。到“节奏”里把它们放进你想要的段落。",
+  "Tous les pads servent déjà : vide un pad dans Rythme, puis recommence.": "所有打击垫都已被使用：先在“节奏”里清空一个打击垫，再试一次。",
+  "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet). Pose-le dans Rythme, sur la partie de ton choix.": "“%1$s”替换了打击垫 %3$d 上的“%2$s”（撤销箭头可以恢复）。到“节奏”里把它放进你想要的段落。"
+}

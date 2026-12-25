@@ -47,7 +47,7 @@ fun Project.clipPreview(sceneIndex: Int, key: String): ClipPreview {
         key.startsWith("inst:") -> {
             val id = key.removePrefix("inst:").toIntOrNull() ?: return ClipPreview.EMPTY
             if (instrumentTracks.none { it.id == id }) return ClipPreview.EMPTY
-            notesPreview(if (id == 0) s.synthNotes else s.trackNotes[id] ?: NoteClip())
+            notesPreview((if (id == 0) s.synthNotes else s.trackNotes[id] ?: NoteClip()).inSteps())
         }
         else -> ClipPreview.EMPTY
     }
@@ -76,13 +76,20 @@ internal fun acidPreview(a: AcidPattern): ClipPreview {
     val low = gated.minOf(::pitch)
     val high = gated.maxOf(::pitch)
     val marks = gated.map { i ->
-        // A slide holds into the next step: a longer bar.
-        val length = if (a.steps[i].slide && i + 1 < steps) 2 else 1
+        // A slide holds into the next note: a longer bar.
+        val length = if (a.holdsIntoNext(i) && i + 1 < steps) 2 else 1
         PreviewMark(i, length, heightOf(pitch(i), low, high), if (a.steps[i].accent) 1f else 0.7f)
     }
     return ClipPreview(steps, marks, ClipPreview.ACID)
 }
 
+/** The clip's notes in steps, as [notesPreview] reads them (the piano roll keeps them in ticks). */
+private fun NoteClip.inSteps(): NoteClip {
+    val tick = NoteClip.TICKS_PER_STEP
+    return copy(notes = notes.map { it.copy(start = it.start / tick, length = ((it.length + tick - 1) / tick).coerceAtLeast(1)) })
+}
+
+/** [c]'s notes to draw; their starts and lengths are in steps here. */
 internal fun notesPreview(c: NoteClip): ClipPreview {
     val steps = c.steps.coerceAtLeast(1)
     val notes = c.notes.filter { it.start < steps }.take(ClipPreview.MAX_MARKS)
@@ -181,15 +188,37 @@ fun Project.splitSongPart(index: Int, atBar: Int): Project {
     val bars = part.bars
     val (first, second) = if (bars != null) {
         if (atBar !in 1 until bars) return this
-        val carried = partKeys.associateWith { part.fromBars(it) + atBar }.mapValues { it.value.coerceAtMost(SongPart.MAX_FROM) }
+        val carried = (partKeys + passageKey(part)).associateWith { part.fromBars(it) + atBar }.mapValues { it.value.coerceAtMost(SongPart.MAX_FROM) }
         part.copy(bars = atBar) to part.copy(bars = bars - atBar, from = carried)
     } else {
         if (part.repeats < 2) return this
         val sceneBars = (sceneSteps(part.scene) / stepsPerBar).coerceAtLeast(1)
         val cut = Math.round(atBar.toDouble() / sceneBars).toInt().coerceIn(1, part.repeats - 1)
-        part.copy(repeats = cut) to part.copy(repeats = part.repeats - cut)
+        // What is back at its start at the cut starts over there anyway: only the others carry on.
+        val carried = (partKeys + passageKey(part)).filter { isUnderWay(it, part.sceneFor(it), cut * sceneSteps(part.scene)) }
+            .associateWith { (part.fromBars(it) + cut * sceneBars).coerceAtMost(SongPart.MAX_FROM) }
+        part.copy(repeats = cut) to part.copy(repeats = part.repeats - cut, from = part.from + carried)
     }
     return copy(song = song.take(index) + first + second + song.drop(index + 1))
+}
+
+/**
+ * Whether track [key], playing scene [scene] for [steps] steps, is then elsewhere than at the start of its loop: a
+ * voice or a melody longer than the scene, a pad with a loop of its own, a take played once (it must not come back).
+ * False for a track with nothing to hear there, and for a clip placed on the song.
+ */
+private fun Project.isUnderWay(key: String, scene: Int, steps: Int): Boolean {
+    val s = allScenes.getOrNull(scene) ?: return false
+    fun loops(vararg loop: Int) = loop.any { it > 0 && steps % it != 0 }
+    if (key == SongPart.DRUMS) return s.drums.lanes.any { l -> l.loopSteps(s.drums.steps).let { loop -> l.hits.keys.any { it < loop } && loops(loop) } }
+    if (key == SongPart.ACID) return s.acid.steps.take(s.acid.length.coerceAtLeast(0)).any { it.gate } && loops(s.acid.length)
+    if (key == SongPart.REMIX) return loops(remix.cell(scene)?.loopSteps(stepsPerBar) ?: 0)
+    audioTracks.firstOrNull { SongPart.audio(it.id) == key }?.let { t ->
+        val clip = t.clip?.takeIf { !it.song && it.belongsTo(scene) } ?: return false
+        return clip.once || loops(clip.loopSteps)
+    }
+    val notes = instrumentTracks.firstOrNull { SongPart.inst(it.id) == key }?.let { if (it.id == 0) s.synthNotes else s.trackNotes[it.id] }
+    return notes != null && notes.notes.isNotEmpty() && loops(notes.steps)
 }
 
 /** The bar [atBar] of part [index] where [splitSongPart] would really cut it, or null when it cannot. */

@@ -150,7 +150,6 @@ class AutoKnobs(private val host: KnobHost, settings: KnobSettings = KnobSetting
     fun control(cc: Int, value: Int, device: String, channel: Int = 0): Boolean {
         this.device = device
         flash = null
-        if (!settings.enabled) return false
         learning?.let { slot ->
             learning = null
             settings = settings.withKnob(device, slot, cc)
@@ -168,6 +167,8 @@ class AutoKnobs(private val host: KnobHost, settings: KnobSettings = KnobSetting
             flash = tr("Appris : CC %d", cc)
             return true
         }
+        // C18-notes-19: « Apprendre » hears a control even with the automatic knobs off.
+        if (!settings.enabled) return false
         val (control, next) = Controllers.controlOf(cc, channel, device, active, settings) ?: return false
         settings = next
         return when (control) {
@@ -322,12 +323,18 @@ fun rhythmKnobHost(vm: RhythmViewModel): KnobHost = object : KnobHost {
         val playing = vm.transport.value.playing
         return when (a) {
             is ControllerAction.TogglePlay -> {
+                // C18-live-33: on Pad Live, what its own ▶ / ■ does.
+                if (vm.padLive.shown) return if (vm.padLive.playOrStop()) tr("Arrêt") else tr("Lecture")
                 // ▶ on the Live page plays what the grid shows (the scene), as its own ▶.
                 if (a.live && !playing) vm.launchRow(p.scene) else vm.togglePlay()
                 if (playing) tr("Arrêt") else tr("Lecture")
             }
-            ControllerAction.Stop -> if (playing) { vm.togglePlay(); tr("Arrêt") } else null
-            ControllerAction.Record -> { vm.togglePerformance(); tr("Enregistrer") }
+            ControllerAction.Stop -> if (vm.padLive.shown) { if (vm.padLive.stop()) tr("Arrêt") else null } else if (playing) { vm.togglePlay(); tr("Arrêt") } else null
+            ControllerAction.Record -> {
+                // C18-live-32: on Pad Live, what its own ● does.
+                if (vm.padLive.shown) vm.padLive.record { vm.togglePerformance() } else vm.togglePerformance()
+                tr("Enregistrer")
+            }
             is ControllerAction.Tempo -> {
                 vm.nudgeTempo(a.delta)
                 tr("Tempo %d", Math.round(vm.project.value.tempoBpm).toInt())
@@ -381,6 +388,12 @@ class KnobsViewModel(app: Application) : AndroidViewModel(app) {
     private val _screen = MutableStateFlow(KnobScreen.Mixeur)
     /** The screen the controller follows now. */
     val screenShown: StateFlow<KnobScreen> = _screen.asStateFlow()
+    private val _legendScreen = MutableStateFlow(KnobScreen.Rythme)
+    /**
+     * The screen whose knobs the MIDI page's table shows: the one picked there, or the one whose knobs were just
+     * changed (lot RESTES-PADLIVE, LP-63: knob 1's new setting shows in the table).
+     */
+    val legendScreen: StateFlow<KnobScreen> = _legendScreen.asStateFlow()
     private val _flash = MutableStateFlow<String?>(null)
     /** What a button, the encoder or a pad just did (« Tempo 124 »), for a moment. */
     val flash: StateFlow<String?> = _flash.asStateFlow()
@@ -474,7 +487,13 @@ class KnobsViewModel(app: Application) : AndroidViewModel(app) {
         _hint.value = k.hint(device = _hint.value?.device)
     }
 
+    /** The MIDI page's table shows [screen]'s knobs. */
+    fun pickLegend(screen: KnobScreen) {
+        _legendScreen.value = screen
+    }
+
     /** « Apprendre » of a fader or a button ([control] null: cancel). */
+
     fun learnControl(control: Control?) {
         knobs?.learningControl = control
         _learningControl.value = control
@@ -482,6 +501,7 @@ class KnobsViewModel(app: Application) : AndroidViewModel(app) {
 
     fun override(slot: Int, target: KnobTarget?) {
         val k = knobs ?: return
+        _legendScreen.value = k.screen
         k.override(slot, target)
         save(k.settings)
         _hint.value = k.hint(device = _hint.value?.device)
@@ -489,6 +509,7 @@ class KnobsViewModel(app: Application) : AndroidViewModel(app) {
 
     fun reset() {
         val k = knobs ?: return
+        _legendScreen.value = k.screen
         k.reset(_hint.value?.device)
         save(k.settings)
         _hint.value = k.hint(device = _hint.value?.device)

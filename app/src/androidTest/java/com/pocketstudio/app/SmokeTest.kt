@@ -2,7 +2,7 @@ package com.pocketstudio.app
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.semantics.getOrNull
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -45,6 +45,7 @@ class SmokeTest {
     val mic: GrantPermissionRule = GrantPermissionRule.grant(android.Manifest.permission.RECORD_AUDIO)
 
     @get:Rule(order = 2)
+    // The v2 rule (INST-ProjectGate): v1 recomposed on the worker that set a flow, off the main thread.
     val compose = createAndroidComposeRule<MainActivity>()
 
     @Test
@@ -85,7 +86,7 @@ class SmokeTest {
         compose.onNodeWithTag("rhythm").assertIsDisplayed()
         compose.onNodeWithTag("top_play").performClick()
         // RealUse.waitFor: on a timeout, it says what the app went through (the CI emulator).
-        runCatching { RealUse.waitFor("the transport", 5) { NativeEngine.currentStep() >= 0 } }.onFailure {
+        runCatching { RealUse.waitFor("the transport", 5, tick = { compose.mainClock.advanceTimeByFrame() }) { NativeEngine.currentStep() >= 0 } }.onFailure {
             throw IllegalStateException("${it.message}\nscreen:\n${RealUse.screenTree(compose)}")
         }
         var heard = false
@@ -219,6 +220,35 @@ class SmokeTest {
         compose.waitUntil(30_000) { rhythm.project.value.drums.lanes[10].sample != null }
         assertEquals("Morceau 1 mesure", rhythm.project.value.drums.lanes[10].sample!!.name)
         assertEquals(1, rhythm.project.value.drums.lanes[9].sample!!.fitBeats)
+        // The resampled bar is heard, not only named (REV-14): the song stopped, its tail gone, pad 10
+        // replayed until the output peaks (the bar of the starter groove is no quiet sound).
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { if (rhythm.transport.value.playing) rhythm.stop() }
+        compose.waitUntil(10_000) { NativeEngine.currentStep() == -1 }
+        // Rest level: the peak is taken at each look, so each look covers the 300 ms before it. The
+        // tails of the song (reverb, delay, releases) die out on their own: wait for a quiet look
+        // (up to 10 s), and if the output never rests, say which strips still sound.
+        var quiet = 1f
+        val restUntil = System.currentTimeMillis() + 10_000
+        NativeEngine.streamInfo()
+        while (System.currentTimeMillis() < restUntil) {
+            Thread.sleep(300)
+            quiet = NativeEngine.streamInfo().peak
+            if (quiet < 0.02f) break
+        }
+        if (quiet >= 0.02f) {
+            val meters = FloatArray(NativeEngine.METERS).also { NativeEngine.mixerMeters(it) }
+            val loud = meters.withIndex().filter { it.value > 0.01f }.joinToString { "${it.index}:%.3f".format(it.value) }
+            android.util.Log.i("RealUse", "output never rests after stop: peak $quiet, meters $loud")
+        }
+        var resampledPeak = 0f
+        for (attempt in 0 until 20) {
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { NativeEngine.triggerPad(10, 1f) }
+            Thread.sleep(150)
+            resampledPeak = maxOf(resampledPeak, Metrics.streamInfo.value.peak, NativeEngine.streamInfo().peak)
+            if (resampledPeak > 0.05f && resampledPeak > 2 * quiet) break
+        }
+        android.util.Log.i("RealUse", "resampled pad: peak $resampledPeak (quiet before: $quiet)")
+        assertTrue("the resampled bar plays on pad 10 (peak $resampledPeak, quiet before $quiet)", resampledPeak > 0.05f && resampledPeak > 2 * quiet)
 
         // Piano roll: the Notes view opens and a note added through the screen's path is kept.
         // Sons (phase 36): the synth track's chip opens its editor.

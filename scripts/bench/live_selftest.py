@@ -59,6 +59,14 @@ def main():
         probe = run(ps_live, work, "alloc", song(), 3, ["--alloc-probe"])
         if not any(f.startswith("ALLOC") for f in probe):
             failures.append(f"a heap call in the audio callback was not flagged: {probe}")
+        # glibc's page-aligned allocators go round malloc (docs/REVIEW.md, REV-157): counted too.
+        # The allocation itself must count, not only the free after it.
+        for kind in ("valloc", "pvalloc"):
+            out = []
+            probe = run(ps_live, work, "alloc-" + kind, song(), 3, ["--alloc-probe", kind], stdout=out)
+            news = [l for l in out if l.startswith("ALLOC news=") and not l.startswith("ALLOC news=0 ")]
+            if not any(f.startswith("ALLOC") for f in probe) or not news:
+                failures.append(f"a {kind} in the audio callback was not counted: {probe} {out[-3:]}")
     silence = run(ps_live, work, "silence", song(extra=["WAIT ms 6000", "C 20 0.0 0 0"]), 12)
     if not any(f.startswith("SILENCE") for f in silence):
         failures.append(f"the mix turned off while playing was not flagged: {silence}")

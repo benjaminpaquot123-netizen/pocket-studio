@@ -1,5 +1,7 @@
 #pragma once
 
+#include <atomic>
+
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -29,14 +31,15 @@ public:
 
     // Starts so that the first pattern step (step 0) sounds after `countInBars` bars of clicks.
     void start(int countInBars) {
-        running_ = true;
+        running_.store(true, std::memory_order_relaxed);
         nextStep_ = -countInBars * stepsPerBar_;
         frame_ = 0;
         gridFrame_ = 0.0;
         stepLength_ = samplesPerStep();
     }
-    void stop() { running_ = false; }
-    bool running() const { return running_; }
+    void stop() { running_.store(false, std::memory_order_relaxed); }
+    // REV-11: read by the app thread too (written only by the audio thread).
+    bool running() const { return running_.load(std::memory_order_relaxed); }
 
     double swing() const { return swing_; }
     double samplesPerStep() const { return sampleRate_ * 60.0 / (bpm_ * kStepsPerBeat); }
@@ -49,9 +52,9 @@ public:
     // `numFrames` frames, in order (until one of them stops the clock), then moves the clock forward.
     template <typename F>
     void advance(int numFrames, F&& onStep) {
-        if (!running_) return;
+        if (!running()) return;
         const int64_t blockEnd = frame_ + numFrames;
-        while (running_) {  // a step may stop the clock (the song's end): no step after it
+        while (running()) {  // a step may stop the clock (the song's end): no step after it
             const double eventFrame = gridFrame_ + (isOdd(nextStep_) ? swing_ * samplesPerStep() : 0.0);
             const auto eventSample = static_cast<int64_t>(std::llround(eventFrame));
             if (eventSample >= blockEnd) break;
@@ -71,7 +74,7 @@ private:
     int stepsPerBar_ = kStepsPerBar;
     double bpm_ = 120.0;
     double swing_ = 0.0;
-    bool running_ = false;
+    std::atomic<bool> running_{false};
     int nextStep_ = 0;
     int64_t frame_ = 0;
     double gridFrame_ = 0.0;

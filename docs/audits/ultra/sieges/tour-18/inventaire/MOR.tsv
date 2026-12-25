@@ -1,0 +1,144 @@
+# Zone MOR : le morceau (parties, ligne du temps, accords), le Mix, les effets, les courbes, « Ce qui joue ».
+# Chemins SP des parties : comptés depuis « Mon morceau » ; en Pro, toucher d'abord « Parties » (une touche de plus), ou le drapeau de la partie sur la ligne du temps pour sa feuille.
+# Chemins SP des effets : ceux du Pro ; en Simple, le même dialogue s'ouvre par « Ce qui joue dans le morceau › Modifier ».
+# Doublons à fusionner : « Mes pistes » (AppSpaces.kt, MOR-046 à 052) et PartHeader.kt (MOR-044, 045) sont aussi dans ACC ; le potard à automatiser (MOR-125) est aussi dans SYN.
+MOR-001	Passer de la ligne du temps à la liste des parties, et l'inverse	Structure, « Ligne du temps »	P	Parties (ou Ligne du temps)	1	oui		A	L17StructureSwitchTest	AppRoot.kt:3925
+MOR-002	Ajouter une partie déjà créée à la suite du morceau (A, B, C…)	Structure, vue « Parties » / Mon morceau	SP	+ A · Intro (sous « Ajouter : »)	1	oui		A	Tour9StructureGesturesTest	SessionScreen.kt:757
+MOR-003	Ajouter une nouvelle partie copiée de celle en cours	Structure, vue « Parties » / Mon morceau	SP	+ Nouvelle partie (copie de A)	1	oui		A	Zone3JourneysTest	SessionScreen.kt:793
+MOR-004	Ajouter une nouvelle partie vide	Structure, vue « Parties » / Mon morceau	SP	+ Nouvelle partie vide	1	oui		A	Zone3JourneysTest	SessionScreen.kt:798
+MOR-005	Jouer le morceau à partir d'une partie	Structure, vue « Parties » / Mon morceau	SP	▶ de la partie (Jouer à partir de cette partie)	1	oui		A	Tour9StructureGesturesTest	SessionScreen.kt:963
+MOR-006	Répéter une partie une fois de plus ou de moins	Structure, vue « Parties » / Mon morceau	SP	− ou + (Une fois de moins / Une fois de plus)	1	oui		A	SongArrangementTest	SessionScreen.kt:1143
+MOR-007	Allonger ou raccourcir une partie d'une mesure depuis la liste	Structure, vue « Parties » / Mon morceau	SP	− ou + (Une mesure de moins / Une mesure de plus)	1	oui		B	PartSheetBarsPlusTest	SessionScreen.kt:1134
+MOR-008	Jouer un groupe de parties qui se suivent	Structure, vue « Parties » / Mon morceau	SP	▶ du groupe	1	oui		B	SongRowsGroupedTest	SessionScreen.kt:1071
+MOR-009	Ouvrir ou replier les bouts d'un groupe de parties	Structure, vue « Parties » / Mon morceau	SP	Voir les bouts (ou Cacher les bouts)	1	oui		B	SongRowsGroupedTest	SessionScreen.kt:1078
+MOR-010	Donner un nom à une partie (Intro, Couplet, Refrain… ou un nom libre)	Structure, vue « Parties » / Mon morceau, dialogue « Nommer la partie »	SP	appui long sur + A › Renommer › Intro › Valider	4	oui		B	Tour9RenameFromChipTest	SessionScreen.kt:777
+MOR-011	Voir tout ce qui agit sur le son du morceau ou d'une partie	Structure, vue « Parties » / Mon morceau, dialogue « Ce qui joue »	SP	Ce qui joue dans le morceau	1	oui		B	F37WhatPlaysSilentTest	SessionScreen.kt:683
+MOR-012	Choisir la partie examinée dans « Ce qui joue », ou tout le morceau	Dialogue « Ce qui joue »	SP	Ce qui joue dans le morceau › A · Intro (ou Tout le morceau)	2	oui		C	F37WhatPlaysSilentTest	WhatPlays.kt:342
+MOR-013	Aller régler un effet ou une courbe depuis « Ce qui joue »	Dialogue « Ce qui joue »	SP	Ce qui joue dans le morceau › Modifier	2	oui		B	WhatPlaysTest	WhatPlays.kt:308
+MOR-014	Revoir toutes les pistes dans « Ce qui joue » quand une seule est montrée	Dialogue « Ce qui joue »	P	Mix › toucher le nom de la piste › Ce qui joue › Voir toutes les pistes	4	oui		C	aucun	WhatPlays.kt:348
+MOR-015	Choisir si le morceau s'arrête à la fin ou recommence	Structure, « Réglages du morceau »	P	Parties › Réglages du morceau › À la fin : s'arrêter (ou recommencer)	3	oui		B	SongArrangementTest	SessionScreen.kt:691
+MOR-016	Choisir si l'écran suit le morceau pendant la lecture ou reste sur la partie	Structure, « Réglages du morceau »	P	Parties › Réglages du morceau › Pendant la lecture : suivre le morceau	3	oui		C	SongArrangementTest	SessionScreen.kt:692
+MOR-017	Changer le nombre de temps par mesure (2/4 à 7/4)	Structure, « Réglages du morceau »	P	Parties › Réglages du morceau › Temps par mesure : 3/4	3	oui		C	aucun	SessionScreen.kt:703
+MOR-018	Choisir la partie à travailler en touchant sa brique	Structure, carte des briques	P	Parties › toucher la brique	2	oui		B	InsertScenesVmTest	SessionScreen.kt:1376
+MOR-019	Échanger deux parties, ou remplacer l'une par l'autre, en glissant une brique	Structure, carte des briques	P	Parties › appui long et glisser la brique sur une autre › Échanger les parties (ou Remplacer la partie B)	3	oui		C	aucun	SessionScreen.kt:1301
+MOR-020	Nommer ou renommer la partie choisie	Structure, carte des briques	P	Parties › Nommer (ou Renommer) › Refrain › Valider	4	oui		B	Tour9RenameWiredTest	SessionScreen.kt:1196
+MOR-021	Créer une partie neuve sans la mettre dans le morceau	Structure, carte des briques	P	Parties › Nouvelle	2	oui		C	Tour9RenameWiredTest	SessionScreen.kt:1198
+MOR-022	Dupliquer la partie choisie	Structure, carte des briques	P	Parties › Dupliquer	2	oui		B	SceneDuplicateTest	SessionScreen.kt:1199
+MOR-023	Supprimer la partie choisie, ou la vider si elle ne peut pas partir	Structure, carte des briques	P	Parties › Supprimer (ou Vider)	2	oui		B	RestesCRemoveSceneButtonTest	SessionScreen.kt:1202
+MOR-024	Choisir combien de briques s'affichent	Structure, carte des briques	P	Parties › Afficher : choisir un nombre	2	oui		C	aucun	SessionScreen.kt:1176
+MOR-025	Choisir une progression d'accords pour tout le morceau et l'écouter	Feuille « Accords du morceau »	SP	Accords du morceau › toucher une progression	2	partie	son simulé : le banc voit la progression choisie et la lecture, pas l'accord entendu	B	GestureBudgetTest	SongChords.kt:174
+MOR-026	Appliquer la progression choisie à tout le morceau	Feuille « Accords du morceau »	SP	Accords du morceau › toucher une progression › Appliquer à tout le morceau	3	oui		B	GestureBudgetTest	SongChords.kt:156
+MOR-027	Changer l'accord d'une mesure d'une partie	Feuille « Accords du morceau »	SP	Accords du morceau › toucher la case de la mesure › choisir l'accord	3	oui		C	GestureBudgetTest	SongChords.kt:212
+MOR-028	Choisir les pistes qui suivent les accords	Feuille « Accords du morceau »	SP	Accords du morceau › Pistes qui suivent les accords : toucher la piste	2	oui		C	aucun	SongChords.kt:187
+MOR-029	Faire une variation de cette partie seulement, sans toucher aux autres passages	Feuille de la partie	SP	toucher le nom de la partie › Celle-ci seulement (ou Variation)	2	oui		B	SessionSynthPartSheetTest	PartSheet.kt:208
+MOR-030	Modifier tous les passages d'une même partie à la fois	Feuille de la partie	SP	toucher le nom de la partie › Toutes les 3	2	oui		B	L28PartSheetEditAllTest	PartSheet.kt:209
+MOR-031	Ajouter un roulement (fill) à la fin d'une partie	Feuille de la partie	SP	toucher le nom de la partie › Fill à la fin	2	oui		B	LotDPartSheetSaysDoneTest	PartSheet.kt:214
+MOR-032	Ajouter un break de 4 ou 8 mesures après une partie	Feuille de la partie	SP	toucher le nom de la partie › Break après · 4 mes. (ou 8 mes.)	2	oui		B	ScenariosTest	PartSheet.kt:215
+MOR-033	Ajouter une montée de 4 ou 8 mesures avant une partie	Feuille de la partie	SP	toucher le nom de la partie › Montée avant · 4 mes. (ou 8 mes.)	2	oui		B	L28BuildUpAddsBarsTest	PartSheet.kt:217
+MOR-034	Faire entrer ou sortir une partie en fondu	Feuille de la partie	SP	toucher le nom de la partie › Fondu d'entrée (ou Fondu de sortie)	2	oui		B	GestureBudgetTest	PartSheet.kt:219
+MOR-035	Ajouter une fin au morceau	Feuille de la partie	SP	toucher le nom de la partie › Ajouter une fin	2	oui		B	ScenariosTest	PartSheet.kt:221
+MOR-036	Ajouter un couplet quand le morceau n'en a pas	Feuille de la partie	SP	toucher le nom de la partie › Ajouter un Couplet	2	oui		B	PartSheetBarsPlusTest	PartSheet.kt:223
+MOR-037	Régler l'énergie d'une partie (nappes, + basse, + batterie, à fond)	Feuille de la partie	SP	toucher le nom de la partie › 4 · à fond (ou 1 · nappes, 2 · + basse, 3 · + batterie)	2	oui		B	SessionSynthPartSheetTest	PartSheet.kt:345
+MOR-038	Doubler la longueur d'une partie	Feuille de la partie	SP	toucher le nom de la partie › ×2	2	oui		B	PartSheetBarsPlusTest	PartSheet.kt:361
+MOR-039	Écrire la longueur d'une partie en mesures	Feuille de la partie	SP	toucher le nom de la partie › écrire dans « mesures » › OK	3	oui		C	GestureBudgetTest	PartSheet.kt:365
+MOR-040	Avancer ou reculer une partie dans le morceau	Feuille de la partie	SP	toucher le nom de la partie › Monter (ou Descendre)	2	oui		A	L28PartSheetFollowsMoveTest	PartSheet.kt:379
+MOR-041	Dupliquer une partie dans le morceau	Feuille de la partie	SP	toucher le nom de la partie › Dupliquer	2	oui		A	SongArrangementTest	PartSheet.kt:381
+MOR-042	Insérer une partie après une autre	Feuille de la partie, choix « Insérer après la partie »	SP	toucher le nom de la partie › Insérer après › choisir la partie	3	oui		B	SongArrangementTest	PartSheet.kt:382
+MOR-043	Retirer une partie du morceau	Feuille de la partie	SP	toucher le nom de la partie › Retirer › Retirer la partie du morceau	3	oui		A	SessionSynthPartSheetTest	PartSheet.kt:383
+MOR-044	Changer de partie au-dessus du Rythme ou du Clavier	Bandeau « Partie à modifier » (Rythme, Clavier)	S	Rythme › Changer de partie › B	3	oui		A	Tour5BloquantsTest	PartHeader.kt:82
+MOR-045	Créer une partie (copie ou vide) sans quitter le Rythme ou le Clavier	Bandeau « Partie à modifier » (Rythme, Clavier)	S	Rythme › Changer de partie › + Nouvelle partie (copie de A) (ou vide)	3	oui		B	Tour5BloquantsTest	PartHeader.kt:125
+MOR-046	Écouter une piste toute seule	Mon morceau, carte « Mes pistes »	S	▶ Écouter seule	1	partie	son simulé : le banc voit que la piste joue seule, pas ce qu'on entend	A	GuideAloneTest	AppSpaces.kt:654
+MOR-047	Changer le son d'une piste depuis le morceau	Mon morceau, carte « Mes pistes »	S	toucher le nom de la piste (Changer le son)	1	oui		A	SpacesTest	AppSpaces.kt:646
+MOR-048	Régler le volume d'une piste depuis le morceau	Mon morceau, carte « Mes pistes », feuille de la piste	S	bouton Réglages de la piste › Volume	2	oui		A	SimpleNoDecibelTest	AppSpaces.kt:698
+MOR-049	Couper ou remettre une piste depuis le morceau	Mon morceau, carte « Mes pistes », feuille de la piste	S	bouton Réglages de la piste › Son (devient Muet)	2	oui		A	aucun	AppSpaces.kt:703
+MOR-050	Écouter seul un des sons de la batterie	Mon morceau, carte « Mes pistes », feuille de la piste	S	bouton Réglages de la batterie › Écouter seul	2	partie	son simulé : le banc voit le bouton allumé, pas ce qu'on entend	B	GuideAloneTest	AppSpaces.kt:713
+MOR-051	Renommer une piste depuis le morceau	Mon morceau, carte « Mes pistes », feuille de la piste	S	bouton Réglages de la piste › Renommer › écrire le nom › OK	4	oui		B	Barre1SimpleTrackRenameTest	AppSpaces.kt:726
+MOR-052	Supprimer une piste depuis le morceau	Mon morceau, carte « Mes pistes », feuille de la piste	S	bouton Réglages de la piste › Supprimer la piste (Annuler possible)	2	oui		B	PadHoldAndTrackDeleteTest	AppSpaces.kt:747
+MOR-053	Ouvrir la ligne du temps en plein écran	Structure, « Ligne du temps »	P	Plein écran	1	oui		B	EcransRestesTimelineToolsTest	TimelineScreen.kt:670
+MOR-054	Jouer ou arrêter le morceau depuis la ligne du temps	Ligne du temps en plein écran	P	Plein écran › Jouer le morceau (ou Arrêter)	2	oui		B	aucun	TimelineScreen.kt:734
+MOR-055	Annuler ou rétablir une action depuis la ligne du temps	Ligne du temps en plein écran	P	Plein écran › Annuler (défaire) (ou Rétablir)	2	oui		B	aucun	TimelineScreen.kt:748
+MOR-056	Cacher aussi les barres du téléphone pour la ligne du temps	Ligne du temps en plein écran	P	Plein écran › Plein écran	2	oui		C	aucun	TimelineScreen.kt:754
+MOR-057	Faire suivre la lecture par la ligne du temps	Structure, « Ligne du temps »	P	Suivre	1	oui		C	EcransRestesTimelineToolsTest	TimelineScreen.kt:824
+MOR-058	Allumer ou éteindre la boucle sur des mesures	Structure, « Ligne du temps »	P	Boucle	1	oui		B	EcransRestesTimelineToolsTest	TimelineScreen.kt:825
+MOR-059	Choisir les mesures de la boucle au doigt	Structure, « Ligne du temps »	P	appui long et glisser sur les numéros de mesure	1	oui		B	aucun	TimelineScreen.kt:1266
+MOR-060	Montrer ou cacher les courbes sous les pistes	Structure, « Ligne du temps »	P	Montrer les courbes (ou Cacher les courbes)	1	oui		C	TimelineLaneNamesTest	TimelineScreen.kt:836
+MOR-061	Rendre les pistes plus hautes ou moins hautes	Structure, « Ligne du temps »	P	Pistes plus hautes (ou Pistes moins hautes)	1	oui		C	aucun	TimelineScreen.kt:840
+MOR-062	Zoomer, dézoomer ou voir tout le morceau avec les boutons	Structure, « Ligne du temps »	P	Zoomer (ou Dézoomer, Voir tout le morceau)	1	oui		B	SessionSynthTimelineFitTest	TimelineScreen.kt:852
+MOR-063	Zoomer en écartant deux doigts	Structure, « Ligne du temps »	P	écarter ou pincer deux doigts sur la grille	1	non	deux doigts : le banc n'a qu'un doigt, il ne voit que les boutons de zoom	C	aucun	TimelineScreen.kt:988
+MOR-064	Lire l'aide de la ligne du temps	Structure, « Ligne du temps »	P	Aide de la ligne du temps	1	oui		C	aucun	TimelineScreen.kt:861
+MOR-065	Changer le son d'une piste depuis la ligne du temps	Structure, « Ligne du temps »	P	toucher le nom de la piste	1	oui		B	KeyActionsGestureTest	TimelineScreen.kt:1119
+MOR-066	Rendre une piste muette ou l'écouter seule depuis la ligne du temps	Structure, « Ligne du temps »	P	icône Couper le son (ou Écouter la piste seule) à gauche	1	oui		B	RemixSongEverywhereTest	TimelineScreen.kt:1134
+MOR-067	Replier ou déplier les pistes de la chanson remixée	Structure, « Ligne du temps »	P	Replier (ou Déplier) la chanson	1	partie	il faut une chanson séparée en pistes : durée de la séparation simulée, le pli se voit	C	RemixSongEverywhereTest	TimelineScreen.kt:1103
+MOR-068	Jouer le morceau à partir d'une mesure	Structure, « Ligne du temps »	P	toucher un numéro de mesure	1	oui		A	SongArrangementTest	TimelineScreen.kt:1247
+MOR-069	Déplacer une partie en faisant glisser son drapeau	Structure, « Ligne du temps »	P	appui long et glisser le drapeau de la partie	1	oui		B	SongArrangementTest	TimelineScreen.kt:1265
+MOR-070	Couper ou remettre une piste dans une partie en touchant son bloc	Structure, « Ligne du temps »	P	toucher le bloc	1	oui		A	KeyActionsGestureTest	TimelineScreen.kt:1462
+MOR-071	Ouvrir le contenu d'un bloc dans son éditeur	Structure, « Ligne du temps »	P	deux touches rapides sur le bloc	1	oui		B	KeyActionsGestureTest	TimelineScreen.kt:1469
+MOR-072	Remplacer la partie jouée à un endroit par une autre	Structure, « Ligne du temps », menu du bloc	P	appui long sur le bloc › Changer de partie… › B	3	oui		B	SongArrangementTest	TimelineScreen.kt:1831
+MOR-073	Couper une partie en deux à la mesure touchée	Structure, « Ligne du temps », menu du bloc	P	appui long sur le bloc › Couper la partie à la mesure 3	2	oui		B	aucun	TimelineScreen.kt:1850
+MOR-074	Mettre la lecture en boucle sur une partie	Structure, « Ligne du temps », menu du bloc	P	appui long sur le bloc › Boucler sur cette partie	2	oui		B	aucun	TimelineScreen.kt:1882
+MOR-075	Répéter, dupliquer, transformer ou retirer une partie depuis un bloc	Structure, « Ligne du temps », menu du bloc	P	appui long sur le bloc › Dupliquer la partie (ou Une fois de plus, Transformer la partie, Retirer la partie du morceau)	2	oui		B	SongArrangementTest	TimelineScreen.kt:1855
+MOR-076	Aller à la courbe d'un réglage depuis la ligne du temps	Structure, « Ligne du temps »	P	toucher la courbe (Modifier la courbe dans Mix)	1	oui		C	TimelineLaneNamesTest	TimelineScreen.kt:1463
+MOR-077	Couper un bout de la chanson remixée à une mesure	Structure, « Ligne du temps », menu « Retoucher »	P	appui long sur le bout de la chanson › Couper à la mesure 3	2	partie	il faut une chanson séparée en pistes : la durée de la séparation est simulée, le bout change à l'écran	C	aucun	TimelineScreen.kt:1953
+MOR-078	Déplacer un bout de la chanson remixée d'une mesure	Structure, « Ligne du temps », menu « Retoucher »	P	appui long sur le bout › Déplacer ce bout d'une mesure plus tard (ou plus tôt)	2	partie	il faut une chanson séparée en pistes : la durée de la séparation est simulée, le bout change à l'écran	C	aucun	TimelineScreen.kt:1959
+MOR-079	Mettre ou ôter un fondu au début ou à la fin d'un bout de chanson	Structure, « Ligne du temps », menu « Retoucher »	P	appui long sur le bout › Fondu au début (ou Fondu à la fin)	2	partie	il faut une chanson séparée en pistes : la durée de la séparation est simulée, le bout change à l'écran	C	aucun	TimelineScreen.kt:1968
+MOR-080	Enlever un bout de la chanson, ou remettre la piste comme au départ	Structure, « Ligne du temps », menu « Retoucher »	P	appui long sur le bout › Enlever ce bout (ou Remettre comme au départ)	2	partie	il faut une chanson séparée en pistes : la durée de la séparation est simulée, le bout change à l'écran	C	aucun	TimelineScreen.kt:1978
+MOR-081	Régler le volume d'une piste	Mix, carte « Volumes »	P	Mix › glisser le curseur de la piste	2	oui		A	L02MixTest	Console.kt:259
+MOR-082	Couper une piste dans le Mix	Mix, carte « Volumes »	P	Mix › icône Couper le son de la piste	2	oui		A	ScenariosTest	Console.kt:254
+MOR-083	Écouter une piste seule dans le Mix (solo)	Mix, carte « Volumes »	P	Mix › icône Écouter la piste seule	2	oui		A	ScenariosTest	Console.kt:255
+MOR-084	Placer une piste à gauche ou à droite	Mix, feuille de la piste	P	Mix › toucher le nom de la piste › Place	3	oui		B	ScenariosTest	Console.kt:478
+MOR-085	Voir ce qui agit sur une piste, ou aller à ses courbes	Mix, feuille de la piste	P	Mix › toucher le nom de la piste › Ce qui joue (ou Courbes)	3	oui		C	SpacesTest	Console.kt:483
+MOR-086	Régler les effets d'un seul pad de la batterie	Mix, feuille de la piste (Effets du pad)	P	Mix › Voir ses sons (ou Effets du pad) › choisir le pad › choisir une ambiance ou un effet	4	oui		B	L02MixTest	Console.kt:536
+MOR-087	Faire tourner la partie en boucle pendant qu'on règle les volumes	Mix (mode Simple)	S	Mix › ▶ Partie en boucle (ou ■ Arrêter)	2	oui		A	SimpleMixTest	SimpleMix.kt:231
+MOR-088	Régler le volume d'une piste avec un grand curseur	Mix (mode Simple)	S	Mix › glisser le curseur de la piste	2	oui		A	SimpleMixTest	SimpleMix.kt:386
+MOR-089	Remettre une piste au volume normal	Mix (mode Simple)	S	Mix › deux touches rapides sur le curseur	2	oui		C	aucun	SimpleMix.kt:612
+MOR-090	Remettre tous les volumes à zéro (réglage de départ)	Mix (mode Simple)	S	Mix › ↺ Tout à zéro	2	oui		B	SimpleMixTest	SimpleMix.kt:234
+MOR-091	Couper une piste dans le Mix simple	Mix (mode Simple)	S	Mix › icône Couper le son de la piste	2	oui		A	HelpCoverageTest	SimpleMix.kt:393
+MOR-092	Écouter une piste seule, en boucle, dans le Mix simple	Mix (mode Simple)	S	Mix › ▶ de la piste	2	partie	son simulé : le banc voit que la piste joue seule, pas ce qu'on entend	B	SimpleMixTest	SimpleMix.kt:394
+MOR-093	Régler le volume de chaque son de la batterie, ou l'écouter seul	Mix (mode Simple)	S	Mix › Voir ses sons › glisser le curseur du son (ou ▶)	3	oui		B	MixDrumsExpandVisibleTest	SimpleMix.kt:436
+MOR-094	Régler le volume de sortie du morceau	Mix (mode Simple)	S	Mix › Sortie : glisser le curseur	2	partie	son simulé : le banc voit le curseur bouger, mais les mots « Bien » ou « Ça sature » viennent d'un niveau simulé	A	SimpleMixTest	SimpleMix.kt:488
+MOR-095	Appliquer le conseil de mixage proposé	Mix (mode Simple)	S	Mix › bouton de la carte de conseil	2	partie	la carte dépend du niveau simulé et peut ne pas venir ; si elle est là, le réglage change	B	SimpleMixTest	SimpleMix.kt:538
+MOR-096	Donner une ambiance toute prête à une piste	Dialogue « Effets » / feuille de la piste	SP	Mix › toucher le nom de la piste › Ambiances toutes prêtes : toucher une ambiance (Remplacer si demandé)	3	oui		A	FxBrowseTest	QuickFx.kt:163
+MOR-097	Trier les ambiances par catégorie, favoris ou style de musique	Dialogue « Effets » / feuille de la piste	SP	Mix › toucher le nom de la piste › Favoris (ou Pour :, une catégorie, Style : House)	3	oui		B	FxBrowseTest	QuickFx.kt:132
+MOR-098	Écouter une ambiance tant qu'on garde le doigt dessus	Dialogue « Effets » / feuille de la piste	SP	Mix › toucher le nom de la piste › appui long sur une ambiance	3	partie	son simulé : le banc voit « À l'écoute » puis le retour d'avant, pas la différence de son	B	FxBrowseTest	QuickFx.kt:166
+MOR-099	Garder une ambiance dans ses favoris, ou l'en retirer	Dialogue « Effets » / feuille de la piste	SP	Mix › toucher le nom de la piste › toucher une ambiance › Ajouter aux favoris (ou Retirer des favoris)	4	oui		C	FxBrowseTest	QuickFx.kt:185
+MOR-100	Enlever l'ambiance d'une piste	Dialogue « Effets » / feuille de la piste	SP	Mix › toucher le nom de la piste › Sans effet	3	oui		B	FxBrowseTest	QuickFx.kt:171
+MOR-101	Transformer le son au doigt sur le pad XY	Dialogue « Effets » / feuille de la piste	SP	Mix › toucher le nom de la piste › glisser sur le pad XY (deux touches : retour au départ)	3	oui		B	L02MixTest	QuickFx.kt:300
+MOR-102	Choisir ce que règle le haut-bas du pad XY	Dialogue « Effets » / feuille de la piste	SP	Mix › toucher le nom de la piste › Pad XY, haut-bas : Saleté (ou Mouvement, Espace)	3	oui		C	aucun	QuickFx.kt:288
+MOR-103	Régler Couleur, Saleté, Mouvement et Espace d'une piste	Dialogue « Effets » / feuille de la piste	SP	Mix › toucher le nom de la piste › tourner Couleur (ou Saleté, Mouvement, Espace)	3	oui		B	CurvesFindTest	QuickFx.kt:400
+MOR-104	Envoyer une piste dans la réverbe ou l'écho communs	Dialogue « Effets » / feuille de la piste	SP	Mix › toucher le nom de la piste › Envoi réverbe (ou Envoi écho)	3	oui		B	L02MixTest	EffectsPanel.kt:97
+MOR-105	Ajouter un effet à une piste (réverbe, écho, disto, hachoir…)	Dialogue « Effets » / feuille de la piste	SP	Mix › toucher le nom de la piste › Ajouter un effet › choisir l'effet	4	oui		B	Tour9EffectAddTest	EffectsBox.kt:253
+MOR-106	Régler un effet posé sur une piste	Dialogue « Effets » / feuille de la piste	SP	Mix › toucher le nom de la piste › toucher l'effet › glisser un réglage	4	oui		B	EveryEffectStripSheetTest	EffectsBox.kt:473
+MOR-107	Couper ou rallumer un effet sans l'enlever	Dialogue « Effets » / feuille de la piste	SP	Mix › toucher le nom de la piste › toucher l'effet › Couper l'effet (ou Rallumer l'effet)	4	oui		B	LongFxLimitTest	EffectsBox.kt:303
+MOR-108	Changer l'ordre des effets d'une piste	Dialogue « Effets » / feuille de la piste	SP	Mix › toucher le nom de la piste › toucher l'effet › Monter l'effet (ou Descendre l'effet)	4	oui		C	InsertLanesTest	EffectsBox.kt:310
+MOR-109	Retirer un effet d'une piste	Dialogue « Effets » / feuille de la piste	SP	Mix › toucher le nom de la piste › toucher l'effet › Retirer l'effet	4	oui		B	aucun	EffectsBox.kt:316
+MOR-110	Choisir dans quelles parties un effet joue	Dialogue « Effets » / feuille de la piste	SP	Mix › toucher le nom de la piste › toucher l'effet › Joue dans : A (ou Tout)	4	oui		C	PlaysInSongPartsTest	EffectsBox.kt:393
+MOR-111	Régler la réverbe et l'écho communs à toutes les pistes	Mix, carte « Réverbe et écho »	P	Mix › Réverbe et écho : glisser un réglage	2	oui		C	Tour10CouleursEffectsTest	EffectsPanel.kt:132
+MOR-112	Aller aux courbes du morceau depuis le haut du Mix	Mix, carte « Courbes et effets »	P	Mix › Automatiser (ou Voir les courbes)	2	oui		B	Tour11SMixEntryWordsTest	MixerScreen.kt:539
+MOR-113	Faire bouger un réglage tout seul : choisir la piste puis le réglage	Mix, carte des courbes, « Que veux-tu faire bouger ? »	P	Mix › Automatiser un réglage › choisir la piste › Filtre (balayage)	4	oui		B	CurvesFindTest	AutomationCard.kt:445
+MOR-114	Enregistrer les mouvements de ses doigts sur les réglages	Mix, carte des courbes	P	Mix › Enregistrer	2	oui		C	aucun	AutomationCard.kt:430
+MOR-115	Dessiner une courbe au doigt	Mix, carte des courbes	P	Mix › Dessiner › glisser dans la courbe	3	oui		B	T13AutomationDrawTest	AutomationCard.kt:941
+MOR-116	Tracer une ligne droite dans une courbe, en deux touches	Mix, carte des courbes	P	Mix › Ligne › toucher le départ › toucher l'arrivée	4	oui		C	T13AutomationDrawTest	AutomationCard.kt:814
+MOR-117	Choisir une zone d'une courbe pour la retoucher	Mix, carte des courbes	P	Mix › Zone › glisser dans la courbe	3	oui		C	aucun	AutomationCard.kt:820
+MOR-118	Lisser une courbe	Mix, carte des courbes	P	Mix › Lisser	2	oui		C	aucun	AutomationCard.kt:824
+MOR-119	Effacer un point d'une courbe	Mix, carte des courbes	P	Mix › deux touches rapides sur le point	2	oui		C	aucun	AutomationCard.kt:931
+MOR-120	Vider ou supprimer une courbe	Mix, carte des courbes	P	Mix › Vider (ou Supprimer)	2	oui		B	aucun	AutomationCard.kt:550
+MOR-121	Choisir si une courbe suit la boucle, la partie ou tout le morceau	Mix, carte des courbes	P	Mix › Morceau (ou Boucle, Par partie)	2	oui		C	T9S3CurveAbovePanelTest	AutomationCard.kt:572
+MOR-122	Choisir la longueur ou la finesse d'une courbe	Mix, carte des courbes	P	Mix › Sur toute la partie (ou Sur la batterie, 1 point par mesure, 1 point par temps)	2	oui		C	Tour9AutomationFinishTest	AutomationCard.kt:597
+MOR-123	Agrandir une courbe ou se déplacer dans le temps	Mix, carte des courbes	P	Mix › Voir de plus près (ou Voir plus large, Plus tôt, Plus tard)	2	oui		C	aucun	AutomationCard.kt:826
+MOR-124	Aller de la courbe au potard ou au réglage qu'elle bouge	Mix, carte des courbes	P	Mix › Voir le réglage (ou Voir le potard)	2	oui		C	HiddenDefectsGuardTest	AutomationCard.kt:564
+MOR-125	Automatiser un potard du synthé depuis le potard lui-même	Synthé, feuille « Automatiser »	P	Sons › Synthé › appui long sur un réglage du son › Automatiser	4	oui		B	BackClosesSheetFirstTest	AutomateKnob.kt:61
+MOR-126	Régler le volume général du morceau	Mix, carte « Sortie générale »	P	Mix › Volume général	2	oui		A	aucun	MixerScreen.kt:712
+MOR-127	Baisser de 6 dB quand le morceau sature	Mix, carte « Sortie générale »	P	Mix › Baisser de 6 dB	2	non	le bouton ne vient qu'après deux secondes de vraie saturation : le moteur simulé ne sature pas	C	MixerMetersTest	MixerScreen.kt:654
+MOR-128	Mettre des effets sur tout le morceau	Mix, carte « Sortie générale »	P	Mix › Effets › Ajouter un effet › choisir l'effet	4	oui		B	F35MixTest	MixerScreen.kt:320
+MOR-129	Voir le spectre du son	Mix, carte « Sortie générale »	P	Mix › Analyseur de spectre	2	partie	son simulé : le banc voit le dessin s'ouvrir, pas un vrai spectre	C	F55AnalyserShownTest	MixerScreen.kt:322
+MOR-130	Choisir le volume visé du morceau (préréglage ou valeur libre)	Mix, carte « Sortie générale »	P	Mix › Volume visé : toucher un choix	2	oui		B	MasterProFreeTargetTest	MasterLoudness.kt:257
+MOR-131	Voir les mesures détaillées du volume	Mix, carte « Sortie générale »	P	Mix › Détails (ou Masquer les détails)	2	partie	son simulé : le banc voit les lignes s'ouvrir, avec des mesures simulées	C	F35MixTest	MasterLoudness.kt:230
+MOR-132	Régler le plafond de crête du morceau	Mix, « Avancé : master pro »	P	Mix › Avancé : master pro › Plafond de crête	3	oui		C	HelpCoverageTest	MasterPro.kt:345
+MOR-133	Mettre les graves au centre (mono) sous une fréquence	Mix, « Avancé : master pro »	P	Mix › Avancé : master pro › Grave en mono sous	3	oui		C	HelpCoverageTest	MasterPro.kt:363
+MOR-134	Régler l'attaque et le relâchement du limiteur	Mix, « Avancé : master pro »	P	Mix › Avancé : master pro › Attaque (ou Relâchement)	3	oui		C	aucun	MasterPro.kt:372
+MOR-135	Poser la chaîne d'effets pro sur la sortie	Mix, « Avancé : master pro »	P	Mix › Avancé : master pro › Mettre la chaîne pro (réglages dans « Effets »)	3	oui		C	HelpCoverageTest	MasterPro.kt:375
+MOR-136	Comparer avec le master, sans le master ou avec une référence	Mix, « Avancé : master pro »	P	Mix › Avancé : master pro › Écouter : B · sans le master (et Au même volume)	3	partie	son simulé : le banc voit le choix allumé, pas la différence entendue	C	HelpCoverageTest	MasterPro.kt:390
+MOR-137	Importer, changer ou retirer un morceau de référence	Mix, « Avancé : master pro »	P	Mix › Avancé : master pro › Importer une référence › choisir le fichier	4	partie	un seul fichier son est fourni au banc : l'import se voit, la comparaison ne s'entend pas	C	SortieDeLAppliTest	MasterPro.kt:405
+# Ajouts de la relecture neuve (2026-12-21)
+MOR-138	Ramener une piste au milieu en touchant deux fois « Place »	Mix, feuille de la piste	P	Mix › toucher le nom de la piste › deux touches sur « Place »	3	oui		C	PanSliderTest	PanSlider.kt:212
+MOR-139	Remettre Couleur, Saleté, Mouvement ou Espace à son réglage de départ	Dialogue « Effets » / feuille de la piste	SP	Mix › toucher le nom de la piste › deux touches sur « Couleur »	3	oui		C	aucun	Knob.kt:114

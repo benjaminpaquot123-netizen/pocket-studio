@@ -1,0 +1,5 @@
+{
+ "La copie sur l'appareil n'a pas pu se faire. Garde le fichier par le menu de partage : %s.": "डिवाइस पर कॉपी नहीं बन पाई। फ़ाइल को शेयर मेनू से सेव करो: %s।",
+ "Seul le fichier s'appelle « %1$s » : le morceau garde son nom « %2$s ».": "सिर्फ़ फ़ाइल का नाम “%1$s” है: गाने का नाम “%2$s” ही रहता है।",
+ "Reprendre ton morceau sur un autre appareil : « Partager » › « Partager le morceau (.zip) » (un .zip avec tous ses sons), puis, sur l'autre appareil, Mes projets › « Importer un morceau (.zip) ».": "अपना गाना दूसरे डिवाइस पर आगे बढ़ाओ: “शेयर करो” › “गाना शेयर करो (.zip)” (सारी आवाज़ों वाली .zip), फिर दूसरे डिवाइस पर मेरे प्रोजेक्ट › “गाना इंपोर्ट करो (.zip)”।"
+}

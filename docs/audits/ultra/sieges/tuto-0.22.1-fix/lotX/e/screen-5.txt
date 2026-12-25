@@ -1,0 +1,49 @@
+Écran 5 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 112,42
+bouton « Pro » @ 254,42
+bouton « A » ▾ @ 332,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 100  BPM » @ 83,123
+bouton « ? » @ 571,123
+onglet « Batteria 16 pad » [sélectionné] @ 93,204
+onglet « Voce Microfono » @ 275,204
+onglet « Remix Separa » @ 446,204
+bouton «  Traccia » + [coupé] @ 560,205
+image → @ 605,205
+texte « Parte: A » @ 74,273
+bouton « Kick studio FX » @ 87,360
+bouton « Kick 2 » @ 235,360
+bouton « Rullante » @ 382,360
+bouton « Rullante 2 » @ 529,360
+bouton « Clap FX » @ 87,450
+bouton « Hi-hat S 30 » @ 235,450
+bouton « Hi-hat aperto D 30 » @ 382,450
+bouton « Tom grave » @ 529,450
+bouton « Tom medio D 45 » @ 87,540
+bouton « Tom acuto » @ 235,540
+bouton « Rim D 50 » @ 382,540
+bouton « Cowbell » @ 529,540
+texte « Il tempo e la tonalità Capitolo 1/17 · Passo 1/3 · Pro » @ 220,637
+icône (liste) « Capitoli » @ 471,638
+icône ⌄ @ 559,638
+texte « Ascolta un estratto di house finita: il Build-up, poi il Drop in cui suona tutto, con il piano e il basso d'organo. È quello che costruirai. » @ 308,795
+texte « ▸ Perché? » @ 308,916
+bouton ▶ «  Ascolta l'esempio » @ 308,985
+icône ← «  Indietro » [désactivé] @ 109,1069
+icône « Avanti  » → @ 516,1069
+icône ↶ « Annulla » [désactivé] @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 100 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

@@ -27,6 +27,7 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h780dp")
+@com.pocketstudio.app.GardeTransverse
 class OpenOnPadsTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
@@ -80,9 +81,12 @@ class OpenOnPadsTest {
         compose.onNodeWithTag("timeline_screen").assertIsDisplayed()
     }
 
-    /** Back home from another screen, « Continuer » opens it again as a start does. */
+    /**
+     * SEA-80 (wins over the older « Continuer reopens an empty project on its pads », lot CŒUR-R): back home from
+     * another screen, « Continuer » brings me back on the tab I left.
+     */
     @Test
-    fun continuerFromHomeOpensAnEmptyProjectOnItsPadsAgain() {
+    fun continuerFromHomeComesBackOnTheTabLeft() {
         h.start(simple = true, launchChoice = true, build = empty)
         tap("launch_continue")
         tap("tab_simple_Morceau")
@@ -91,7 +95,7 @@ class OpenOnPadsTest {
         compose.waitForIdle()
         compose.onNodeWithTag("launch").assertIsDisplayed()
         tap("launch_continue")
-        compose.onNodeWithTag("pad_0").assertIsDisplayed()
+        compose.onNodeWithTag("tab_simple_Morceau").assertIsSelected()
     }
 
     /**

@@ -3,7 +3,6 @@
   "Copier ces %d notes": "この%d個のノートをコピー",
   "Supprimer la note": "ノートを削除",
   "Supprimer ces %d notes": "この%d個のノートを削除",
-  "Touche une case : ajoute une note. Touche une note : la choisit. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "マスをタップ：ノートを追加。ノートをタップ：選択。長押し：メニュー（コピー、削除…）。ドラッグ：移動、端をドラッグ：長さ。上の数字：1小節まるごと。下のレーン：ドラッグでベロシティ。",
   "%s demi-ton": "%s半音",
   "Régler le son (filtre, enveloppe…)": "音を調整（フィルター、エンベロープ…）",
   "Un passe-bas à %s : il garde le grave et adoucit l'aigu.": "%sのローパス：低音を残し、高音をやわらげます。",

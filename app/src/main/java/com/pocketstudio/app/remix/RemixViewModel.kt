@@ -1,8 +1,16 @@
 package com.pocketstudio.app.remix
 
 import android.app.Application
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.net.Uri
 import android.provider.OpenableColumns
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.pocketstudio.app.report.AppLog
@@ -82,7 +90,13 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
             }
         }.getOrNull() ?: uri.lastPathSegment ?: tr("Morceau")
         stop()
-        SeparationService.separate(app, uri, name.substringBeforeLast('.').ifBlank { name })
+        SeparationService.separate(app, uri, songName(name))
+    }
+
+    /** The file's name without its sound ending (as the pads read it), however long; no other dot cuts it. */
+    private fun songName(name: String): String {
+        val ends = com.pocketstudio.app.rhythm.PadSamples.nameFrom("x." + name.substringAfterLast('.')) == "x"
+        return if (ends) name.substringBeforeLast('.').ifBlank { com.pocketstudio.app.rhythm.PadSamples.nameFrom(null) } else name
     }
 
     fun cancel() = SeparationService.cancel(getApplication())
@@ -118,7 +132,7 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
     fun playAll(set: StemSet) {
         val p = _preview.value
         if (p != null && p.setId == set.id) {
-            if (!p.loading && NativeEngine.isAvailable) {
+            if (!p.loading && NativeEngine.isAvailable && takeSound()) {
                 NativeEngine.playPreview(true)
                 _preview.value = p.copy(playing = true)
             }
@@ -144,6 +158,7 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
         stop()
         heard[set.id] = on
         if (!NativeEngine.isAvailable) return
+        NativeEngine.playPreview(false)  // whatever else is being listened to
         _preview.value = StemPreview(set.id, on, loading = true)
         previewJob = viewModelScope.launch {
             // A bundle loaded while the user moved on is closed, not leaked.
@@ -163,22 +178,46 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
             }
             previewStems = loaded
             NativeEngine.setPreviewStems(loaded)
+            slot = ++PreviewSlot.taken
             p.on.forEachIndexed { i, v -> NativeEngine.setPreviewParam(i, MUTE, if (v) 0f else 1f) }
-            NativeEngine.playPreview(true)
-            _preview.value = p.copy(loading = false, playing = true, frames = loaded.frames)
+            // Refused (a phone call): the song is there, silent, and ▶ asks again.
+            val ours = takeSound()
+            if (ours) NativeEngine.playPreview(true)
+            _preview.value = p.copy(loading = false, playing = ours, frames = loaded.frames)
         }
     }
 
     fun stop() {
+        giveSound()
         previewJob?.cancel()
         previewJob = null
-        if (NativeEngine.isAvailable) {
-            NativeEngine.playPreview(false)
-            NativeEngine.setPreviewStems(null)
-        }
-        previewStems?.close()  // the engine keeps its own reference until it lets go
+        val old = previewStems
         previewStems = null
         _preview.value = null
+        // The page left, or its song started: a piece heard stops with its loop (its stop button leaves with the page).
+        PreviewSlot.piece?.invoke()
+        // C18-remix-140: nothing of this screen in the engine, so nothing to take out of it later: a piece may be there by then.
+        if (old == null) return
+        if (NativeEngine.isAvailable && slot == PreviewSlot.taken) NativeEngine.playPreview(false)
+        // The engine fades the preview out over 5 ms: the stems leave once it is over, never in the same instant
+        // (that cut the fade short, a click). A song started meanwhile stays in (letGo checks).
+        leaving += old
+        main.removeCallbacks(letGo)
+        main.postDelayed(letGo, FADE_OUT_MS)
+    }
+
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+    private val leaving = ArrayList<NativeStems>()
+    private val letGo = Runnable { letGo() }
+
+    /** [PreviewSlot.taken] when this screen put its stems in the engine: another number since, and it holds a piece. */
+    private var slot = -1
+
+    private fun letGo() {
+        main.removeCallbacks(letGo)
+        if (leaving.isNotEmpty() && slot == PreviewSlot.taken && previewStems == null && NativeEngine.isAvailable) NativeEngine.setPreviewStems(null)
+        leaving.forEach { it.close() }  // the engine keeps its own reference until it lets go
+        leaving.clear()
     }
 
     /** Follows the playhead about 30 times a second while the Remix screen is visible. */
@@ -189,7 +228,9 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
             if (p != null && p.playing) {
                 val pos = NativeEngine.previewPositionNow()
                 // Past the end, or stopped: the stems stay loaded, ready to play again.
-                _preview.value = if (pos < 0 && p.position >= 0) p.copy(playing = false, position = -1) else p.copy(position = pos)
+                val over = pos < 0 && p.position >= 0
+                if (over) giveSound()
+                _preview.value = if (over) p.copy(playing = false, position = -1) else p.copy(position = pos)
             }
             kotlinx.coroutines.delay(33)
         }
@@ -197,23 +238,92 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
 
     fun pause() {
         val p = _preview.value ?: return
+        giveSound()
+        if (p.loading) {
+            // C18-remix-33: still loading, so nothing to pause yet; left alone, it would start over the project.
+            previewJob?.cancel()
+            previewJob = null
+            _preview.value = null
+            return
+        }
         if (NativeEngine.isAvailable) NativeEngine.playPreview(false)
         _preview.value = p.copy(playing = false, position = -1)
+    }
+
+    /**
+     * C18-remix-31, C18-remix-181: a song listened to asks for the phone's sound like ▶ does (the other app falls
+     * silent, and comes back once this one stops), and stops when the headphones leave.
+     */
+    private val audio = app.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+    private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+        .setAudioAttributes(
+            AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build(),
+        )
+        .setOnAudioFocusChangeListener {
+            if (it == AudioManager.AUDIOFOCUS_LOSS || it == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) pause()
+        }
+        .build()
+    private val unplugged = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) = pause()
+    }
+    private var sounding = false
+
+    /** False when the phone keeps its sound (a call): nothing may play then. */
+    private fun takeSound(): Boolean {
+        if (sounding) return true
+        if (audio.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return false
+        ContextCompat.registerReceiver(
+            getApplication(), unplugged, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
+        sounding = true
+        return true
+    }
+
+    private fun giveSound() {
+        if (!sounding) return
+        sounding = false
+        runCatching { getApplication<Application>().unregisterReceiver(unplugged) }
+        audio.abandonAudioFocusRequest(focus)
     }
 
     /** Deletes the song's stems, never those a project plays along (the screen asks first). */
     fun delete(set: StemSet) {
         if (_preview.value?.setId == set.id) stop()
+        KeptSongs.said.value = null
         viewModelScope.launch {
-            val deleted = withContext(Dispatchers.IO) { StemStore.delete(getApplication(), set) }
-            if (!deleted) AppLog.add("Remix : « ${set.name} » gardé, un projet l'utilise")
+            val app = getApplication<Application>()
+            val refusal = withContext(Dispatchers.IO) {
+                var gone = StemStore.delete(app, set)
+                val why = if (gone) null else StemStore.refusal(app, set)
+                if (!gone && why == null) gone = StemStore.delete(app, set)  // freed between the two readings
+                if (gone) {
+                    // C18-remix-90: its pieces have no sound any more, they leave with it (the window said so).
+                    CutShelfStore.of(app).removeSong(set.id)
+                }
+                why
+            }
+            if (refusal != null) {
+                AppLog.add("Remix : « ${set.name} » gardé, un projet l'utilise")
+                KeptSongs.said.value = set.id to refusal
+            }
             refresh()
         }
     }
 
     override fun onCleared() {
         stop()
+        letGo()
     }
+}
+
+/**
+ * C18-remix-140: the engine has one preview player, for a song's stems (this screen) and for a piece ([StemBoardRouter]).
+ * [taken] counts who put a sound in it, so the one leaving never takes the next one's sound out; [piece] stops the
+ * piece being listened to, null when there is none. Main thread only.
+ */
+internal object PreviewSlot {
+    var taken = 0
+    var piece: (() -> Unit)? = null
 }
 
 /** Listening to a song's stems together; [on] says which ones sound. [position] -1 = stopped. */
@@ -228,3 +338,4 @@ data class StemPreview(
 
 private const val STEMS = 4
 private const val MUTE = 1  // StemPlayer::Mute
+private const val FADE_OUT_MS = 30L  // well past the engine's 5 ms preview fade, plus a callback or two

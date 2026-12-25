@@ -20,7 +20,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -32,6 +31,7 @@ import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.Mixer
 import com.pocketstudio.model.Project
+import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.guide.GuideTrack
@@ -50,7 +50,8 @@ data class AloneTarget(val pads: Set<Int> = emptySet(), val channels: Set<Int> =
 
     /**
      * The scene looped: the one shown when the sound plays there, else the first one where it plays
-     * (the shown one when it plays nowhere yet).
+     * (the shown one when it plays nowhere yet). A track plays where it has notes (lot C18T-62: a part
+     * where it is silent looped nothing), first of all where the song has it play.
      */
     fun sceneIn(p: Project): Int {
         val scenes = p.allScenes
@@ -60,8 +61,23 @@ data class AloneTarget(val pads: Set<Int> = emptySet(), val channels: Set<Int> =
             if (p.song.isEmpty() || parts.isEmpty()) return true
             return p.song.any { part -> parts.any { k -> part.plays(k) && part.sceneFor(k) == scene } }
         }
-        if (plays(p.scene)) return p.scene
-        return scenes.indices.firstOrNull(::plays) ?: p.scene
+        val order = listOf(p.scene) + scenes.indices
+        if (pads.isEmpty() && parts.isNotEmpty()) {
+            val written = order.filter { i -> scenes.getOrNull(i)?.let { s -> parts.any { hasNotes(s, it) } } == true }
+            (written.firstOrNull(::plays) ?: written.firstOrNull())?.let { return it }
+        }
+        return order.firstOrNull(::plays) ?: p.scene
+    }
+
+    /** Whether the track of song key [key] has something to play in [s] (an audio track: the song alone says so). */
+    private fun hasNotes(s: Scene, key: String): Boolean = when {
+        key == SongPart.DRUMS -> s.drums.lanes.any { lane -> lane.hits.keys.any { it < s.drums.steps } }
+        key == SongPart.ACID -> s.acid.steps.take(s.acid.length).any { it.gate }
+        key.startsWith("inst:") -> {
+            val id = key.removePrefix("inst:").toIntOrNull()
+            (if (id == 0) s.synthNotes else s.trackNotes[id])?.notes?.isNotEmpty() == true
+        }
+        else -> true
     }
 
     companion object {
@@ -127,8 +143,8 @@ fun AloneButton(
     val shape = RoundedCornerShape(24.dp)
     Row(
         modifier.heightIn(min = 48.dp).clip(shape)
-            .background(if (on) Neon.Acid else Neon.Acid.copy(alpha = 0.14f))
-            .border(1.dp, Neon.Acid, shape)
+            .background(if (on) Neon.Cyan else Neon.SurfaceHigh)
+            .border(1.dp, if (on) Neon.Cyan else Neon.Outline, shape)
             .clickable(role = Role.Button, onClickLabel = if (on) tr("Arrêter") else label, onClick = toggle)
             .semantics {
                 selected = on
@@ -139,7 +155,7 @@ fun AloneButton(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        val ink = if (on) Color.Black else Neon.Acid
+        val ink = if (on) Neon.OnAccent else Neon.TextPrimary
         Icon(if (on) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, tint = ink, modifier = Modifier.size(20.dp))
         if (!iconOnly) Text(
             (if (on) tr("Arrêter") else label).let { if (twoLines) it.replaceFirst(' ', '\n') else it },

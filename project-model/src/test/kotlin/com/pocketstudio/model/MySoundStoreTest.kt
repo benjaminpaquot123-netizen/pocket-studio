@@ -138,4 +138,30 @@ class MySoundStoreTest {
         assertEquals("vocal", MySounds.kindOfPad("snare", 4.0, "Voix 2"))
         assertTrue(MySounds.KINDS.all { it in SoundPacks.KIND_LABELS })
     }
+
+    /** A9 (audit remix 1215): a piece kept today knows its song; a sound kept before still opens. */
+    @Test
+    fun remembersItsSong() {
+        val s = store()
+        val f = s.newFile().apply { writeBytes(ByteArray(64)) }
+        val piece = s.add(MySound(f.nameWithoutExtension, "Voix · Boys", "vocal", f.name, 2.0, origin = "Boys", setId = "set1", start = 48_000, end = 144_000))
+        val again = MySoundStore(s.dir).list().single()
+        assertEquals(piece, again)
+        assertEquals("set1", again.setId)
+        assertEquals(48_000L to 144_000L, again.start to again.end)
+        assertEquals("Boys", again.song)
+        assertEquals("Voix", again.shortName)
+        // A sound kept before (no song in its entry) opens as it was, from no song.
+        val g = s.newFile().apply { writeBytes(ByteArray(64)) }
+        File(s.dir, MySoundStore.INDEX).writeText("""{"sounds":[{"id":"${g.nameWithoutExtension}","name":"Voix · Boys","kind":"vocal","file":"${g.name}","origin":"Boys"}]}""")
+        val old = MySoundStore(s.dir).list().single()
+        assertEquals("Voix · Boys", old.name)
+        assertNull(old.song)
+        assertEquals("Voix · Boys", old.shortName)
+        assertEquals(-1L to -1L, old.start to old.end)
+        // A span the wrong way round, or a song id that is a path, is not kept.
+        val bad = MySound("a", "Voix", "vocal", "a.wav", setId = "../x", start = 9, end = 3).sanitized()
+        assertEquals("" to (-1L to -1L), bad.setId to (bad.start to bad.end))
+        assertNull(bad.song)
+    }
 }

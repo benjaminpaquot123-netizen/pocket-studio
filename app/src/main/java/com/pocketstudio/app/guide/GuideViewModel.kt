@@ -95,6 +95,11 @@ data class GuideStageUi(val stage: Int, val title: String, val items: List<Guide
 data class GuideUi(
     /** True until the first analysis is in. */
     val loading: Boolean = true,
+    /**
+     * F56, DIALOG-10: the language these texts are written in. Until the Guide writes them again
+     * after a change of language, the bar shows no step rather than the old language's.
+     */
+    val lang: com.pocketstudio.model.i18n.Lang = com.pocketstudio.model.i18n.I18n.lang,
     val header: String = "",
     /** « Tu en étais à… », « Fait : … », « Reste : … ». */
     val summary: List<String> = emptyList(),
@@ -155,6 +160,8 @@ class GuideViewModel(
      * choice did, said a moment with « Annuler » beside it (the app's « Fait : … »), never a line more in the panel.
      */
     private val said: (String) -> Unit = {},
+    /** T12-05: the course's style, which sets a song without one's loudness target (as the mix and the share read it). */
+    private val courseStyle: () -> String? = { null },
 ) {
     private val _ui = MutableStateFlow(GuideUi())
     val ui: StateFlow<GuideUi> = _ui.asStateFlow()
@@ -175,6 +182,8 @@ class GuideViewModel(
      */
     private val language = MutableStateFlow(com.pocketstudio.model.i18n.I18n.lang)
     private val measuring = MutableStateFlow(false)
+    /** T12-05: bumped when the course's style changes, so that the analysis runs again. */
+    private val courseTicks = MutableStateFlow(0)
     /** One measure at a time: a balance asked for while one runs waits for it (G4 review). */
     private val measureLock = kotlinx.coroutines.sync.Mutex()
     /**
@@ -187,6 +196,8 @@ class GuideViewModel(
     @Volatile private var report: GuideReport? = null
     @Volatile private var fullReport: GuideReport? = null
     private var job: Job? = null
+    /** T17-61: the percentage shown, which what is added does not bring down. */
+    private val progress = com.pocketstudio.model.guide.GuideProgress()
 
     /** How many analyses ran (tests). */
     @Volatile var analyses = 0
@@ -200,16 +211,20 @@ class GuideViewModel(
     private fun start() {
         job = scope.launch {
             // The language is not read below: [tr] reads the one in use. It is here so that a change of it runs this again.
-            combine(session.project, simple, measuring, language) { p, s, m, _ -> Triple(p, s, m) }.debounce(debounceMs).collectLatest { (p, s, busy) ->
+            combine(session.project, simple, measuring, language, courseTicks) { p, s, m, _, _ -> Triple(p, s, m) }.debounce(debounceMs).collectLatest { (p, s, busy) ->
                 if (p.style != null && p.guide.seen.isEmpty()) {
                     // An assistant's song the Guide sees for the first time: what each chain is now, quietly (not an undo step).
                     session.editQuietly { GuideActions.withBaseline(it) }
                     return@collectLatest  // the edit brings the project round again
                 }
                 val now = clock()
-                val r = withContext(worker) { GuideAnalyzer.analyze(p, s, now) }
+                // F56, DIALOG-10: the language the texts below are written in (read before the analysis runs).
+                val lang = com.pocketstudio.model.i18n.I18n.lang
+                // F56, CMA-63: a solo is someone listening on purpose: its card waits for the end of the plan.
+                val read = soloWaits(p, now)
+                val r = withContext(worker) { GuideAnalyzer.analyze(read, s, now, courseStyle = courseStyle()) }
                 // The Mode simple folds the other stages under « Aller plus loin »: they come from the whole parcours.
-                val full = if (s) withContext(worker) { GuideAnalyzer.analyze(p, false, now) } else null
+                val full = if (s) withContext(worker) { GuideAnalyzer.analyze(read, false, now, courseStyle = courseStyle()) } else null
                 // The song's sound signature once (a JSON of the whole song, G5 review): both checks read it.
                 val (fresh, levels) = withContext(worker) {
                     val m = p.guide.measures
@@ -219,7 +234,7 @@ class GuideViewModel(
                 analyses++
                 report = r
                 fullReport = full
-                _ui.value = uiOf(r, p, full, now, levels).copy(measuring = busy, measured = fresh)
+                _ui.value = uiOf(r, p, full, now, levels).copy(percent = progress.shown(p, r.parcours.style, r.percent), lang = lang, measuring = busy, measured = fresh)
             }
         }
     }
@@ -251,23 +266,64 @@ class GuideViewModel(
             // G5: « Écouter » (« Ton morceau est prêt »): the song plays, and the card is decided.
             com.pocketstudio.model.guide.GuideAction.PLAY -> _opens.tryEmit(GuideOpen(PLAY, option.action.name))
         }
+        // C18T-08 (C18-tuto-07): touched twice, a choice is made once: the second touch is let go while the first is
+        // worked out, then until the card shown is no longer the one it was made on, or the choice is undone ([doneOn]).
+        val key = "$cardId/$optionId"
+        if (doneOn?.let { it.key == key && it.on === report && it.mark == markOf(cardId) } == true) return
+        if (!pending.add(key)) return
         if (option.action.needsMeasure && measurer != null) {
             if (!canMeasure()) {
+                // Not made: the same choice is taken once the take is over.
+                pending.remove(key)
                 _notices.tryEmit(tr("Le Guide écoutera le morceau après la prise."))
                 return
             }
+            var written = false
             scope.launch(measures) {
                 if (!measured()) {
                     pauseMusic()
                     // A measure already running is waited for (not given up silently).
                     if (!measureNow()) return@launch
                 }
+                written = true
                 // The faders moved: the song's loudness, its sections and mono are measured again, as any measure.
-                edit(cardId, "apply:$optionId", after = { measure() }, done = tr("C'est fait : %s.", option.labelFor(report?.simple ?: false))) { GuideActions.tryApply(it, cardId, optionId, clock()) }
-            }
+                write(cardId, optionId, doneWords(option)) { measure() }.invokeOnCompletion { pending.remove(key) }
+            }.invokeOnCompletion { if (!written) pending.remove(key) }
             return
         }
-        edit(cardId, "apply:$optionId", done = tr("C'est fait : %s.", option.labelFor(report?.simple ?: false))) { GuideActions.tryApply(it, cardId, optionId, clock()) }
+        write(cardId, optionId, doneWords(option)).invokeOnCompletion { pending.remove(key) }
+    }
+
+    /** The choices (« card/option ») being worked out: a second touch on one is let go. */
+    private val pending: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+
+    /** A choice made ([key]) on a card of the report [on], and what the song said of that card right after ([markOf]). */
+    private class Done(val key: String, val on: GuideReport?, val mark: Any)
+
+    /** The last choice made: until the next report, the screen still offers it. */
+    private var doneOn: Done? = null
+
+    /** What the song says of [cardId]: its status and its changes in place. « Annuler », the card's or the app's, moves it. */
+    private fun markOf(cardId: String): Any = session.project.value.guide.let { g -> g.statusOf(cardId) to g.history.filter { it.card == cardId && !it.reverted }.map { it.id } }
+
+    /** Option [optionId] of [cardId] written in the song; the song changed under it: said, never dropped (C18-tuto-06). */
+    private fun write(cardId: String, optionId: String, done: String, after: (suspend () -> Unit)? = null): Job =
+        editing(
+            cardId, "apply:$optionId",
+            after = {
+                doneOn = Done("$cardId/$optionId", report, markOf(cardId))
+                after?.invoke()
+            },
+            done = done, overtaken = { _notices.tryEmit(changedWords()) },
+        ) { GuideActions.tryApply(it, cardId, optionId, clock()) }
+
+    /** Why a choice asked for was not made: the song changed while the Guide listened to it or wrote it. */
+    private fun changedWords(): String = tr("Le morceau vient de changer : touche encore une fois ton choix.")
+
+    /** What choice [option] is answered with. T17-63: the one named « C'est fait » is not repeated (« C'est fait : C'est fait. »). */
+    private fun doneWords(option: com.pocketstudio.model.guide.GuideProposal): String {
+        val label = option.labelFor(report?.simple ?: false)
+        return if (label == tr("C'est fait")) tr("C'est fait.") else tr("C'est fait : %s.", label)
     }
 
     /** The song's measures are those of the song as it is. */
@@ -283,8 +339,11 @@ class GuideViewModel(
      */
     fun measure() {
         if (measurer == null || measuring.value || !canMeasure() || playing()) return
-        scope.launch(measures) { if (!measured()) measureNow(say = false) }
+        scope.launch(measures) { if (!measured()) measureNow(say = false, auto = true) }
     }
+
+    /** L24, REV-178: an automatic measure that failed is said once, not at every card of the levels; again after one worked. */
+    @Volatile private var autoFailSaid = false
 
     /** G4 review: every measure running (about 15 renders each) stops: the music starts, the panel closes. */
     fun cancelMeasure() {
@@ -293,27 +352,35 @@ class GuideViewModel(
 
     /**
      * One measure now, or the one running waited for; false when it could not be taken (said in
-     * [notices] when [say]: asked for by a button).
+     * [notices] when [say]: asked for by a button). The song changed while it was listened to: a
+     * measure asked for by a button is taken once more, then why it was given up is said (C18T-08, C18-tuto-06).
      */
-    private suspend fun measureNow(say: Boolean = true): Boolean {
+    private suspend fun measureNow(say: Boolean = true, auto: Boolean = false): Boolean {
         val m = measurer ?: return false
         measureLock.lock()
         measuring.value = true
         try {
             // Taken meanwhile (the one this waited for): nothing more to do.
             if (measured()) return true
-            val p = session.project.value
-            val measures = m(p)
-            if (measures == null) {
-                if (say) _notices.tryEmit(tr("Le Guide n'a pas pu écouter le morceau ici."))
-                return false
+            repeat(if (say) 2 else 1) {
+                val p = session.project.value
+                val measures = m(p)
+                if (measures == null) {
+                    if (say || (auto && !autoFailSaid)) _notices.tryEmit(tr("Le Guide n'a pas pu écouter le morceau ici."))
+                    if (auto) autoFailSaid = true
+                    return false
+                }
+                val now = session.project.value
+                val same = now === p || withContext(worker) { com.pocketstudio.model.guide.GuideSignatures.sound(now) } == measures.signature
+                if (same) {
+                    session.editQuietly { cur -> cur.copy(guide = cur.guide.copy(measures = measures)) }
+                    measureCount++
+                    autoFailSaid = false
+                    return true
+                }
             }
-            val now = session.project.value
-            val same = now === p || withContext(worker) { com.pocketstudio.model.guide.GuideSignatures.sound(now) } == measures.signature
-            if (!same) return false
-            session.editQuietly { cur -> cur.copy(guide = cur.guide.copy(measures = measures)) }
-            measureCount++
-            return true
+            if (say) _notices.tryEmit(changedWords())
+            return false
         } finally {
             measuring.value = false
             measureLock.unlock()
@@ -362,9 +429,22 @@ class GuideViewModel(
      */
     fun markDone(cardId: String, optionId: String = "") {
         session.editQuietly { p ->
-            if (p.guide.statusOf(cardId).settled) p
-            else p.copy(guide = p.guide.withStatus(cardId, GuideStatus.DONE, clock(), optionId))
+            val now = clock()
+            // T12-04 (tri v25, seat Aa): a song shared was ready (« start.ready ») and its remix question is answered
+            // (« share.remix »): both tick with it, so « Tout est fait » can come once every card is settled.
+            val cards = if (cardId == SHARE_READY) listOf(cardId to optionId, READY to "", SHARE_REMIX to "keep") else listOf(cardId to optionId)
+            cards.fold(p) { q, (id, option) ->
+                // A card put off (« Plus tard ») stays put off: the share only answers cards still open.
+                // TUTO-9-V37: the share itself is a fact: a share.ready card passed over before still ticks.
+                if (q.guide.statusOf(id).let { (if (id == cardId && id == SHARE_READY) it.done else it.settled) || id != cardId && it == GuideStatus.LATER }) q
+                else q.copy(guide = q.guide.withStatus(id, GuideStatus.DONE, now, option))
+            }
         }
+    }
+
+    /** T12-05: the course's style changed: the analysis runs again at once (its loudness target follows). */
+    fun courseStyleChanged() {
+        courseTicks.value++
     }
 
     /** G5 review: card [cardId] put off quietly (its panel folded on it), unless already decided or put off. */
@@ -389,7 +469,15 @@ class GuideViewModel(
      * session's thread as one undo step: again on the project as it is when it changed meanwhile. A
      * problem it gives is said ([notices]); [onEdited] gets the project from before the step.
      */
-    private fun edit(cardId: String, what: String, after: (suspend () -> Unit)? = null, done: String? = null, transform: (Project) -> GuideOutcome) {
+    private fun edit(cardId: String, what: String, done: String? = null, transform: (Project) -> GuideOutcome) {
+        editing(cardId, what, done = done, transform = transform)
+    }
+
+    /** [edit], followed: [after] once the step is written, [overtaken] when another change passed before it (nothing written). */
+    private fun editing(
+        cardId: String, what: String, after: (suspend () -> Unit)? = null, done: String? = null, overtaken: () -> Unit = {},
+        transform: (Project) -> GuideOutcome,
+    ): Job =
         scope.launch {
             val before = session.project.value
             val worked = withContext(worker) { transform(before) }
@@ -397,17 +485,33 @@ class GuideViewModel(
             val out = if (now === before) worked else transform(now)
             out.problem?.let { _notices.tryEmit(it) }
             if (out.project == now) return@launch
-            session.edit(tag = GuideEdit(cardId, what)) { cur -> if (cur === now) out.project else cur }
-            if (session.project.value !== now) onEdited(now)
+            var applied = false
+            session.edit(tag = GuideEdit(cardId, what)) { cur -> if (cur === now) out.project.also { applied = true } else cur }
+            // L24, REV-228: overtaken by another change (the edit's own beforeChange included), nothing went in: nothing said.
+            if (!applied || session.project.value === now) {
+                overtaken()
+                return@launch
+            }
+            // T17-62: the step passed over for want of anything to change: its problem is said, nothing was done.
+            if (out.problem != null) return@launch
+            onEdited(now)
             done?.let(said)
             edits++
             after?.invoke()
         }
-    }
 
     /** How many actions changed the project (tests). */
     @Volatile var edits = 0
         private set
+
+    /**
+     * F56, CMA-63: the solo's alert put off while it is still to decide (only for the analysis, never
+     * saved): a solo switched on is wanted, it neither leads the Guide (« À corriger ») nor takes its
+     * step back; it comes up once the rest of the plan is decided (before sharing).
+     */
+    private fun soloWaits(p: Project, now: Long): Project =
+        if (p.guide.statusOf(SOLO) != GuideStatus.TODO || p.guide.refused(SOLO)) p
+        else p.copy(guide = p.guide.withStatus(SOLO, GuideStatus.LATER, now).copy(lastUsed = p.guide.lastUsed))
 
     /** [levels]: the tracks' levels were measured on the song as it is (G4 review: the balance is heard only then). */
     private fun uiOf(r: GuideReport, p: Project, full: GuideReport? = null, now: Long = 0L, levels: Boolean = false): GuideUi {
@@ -427,13 +531,15 @@ class GuideViewModel(
         val byRole = p.guideTracks().groupBy { it.role }.mapValues { it.value.first() }
         // G5: « Ton morceau est prêt »: « Depuis le début » only when « Écouter » starts later; its guide when the assistant wrote one.
         val later = com.pocketstudio.model.FirstListen.startsLater(p)
-        fun shown(card: GuideCard, o: GuideOptionUi): Boolean = card.id != READY ||
-            (o.id != "start" || later) && (o.id != "guide" || p.guide.songGuide.isNotEmpty())
+        // C18T-08 (V1-068): « Le son de la mélodie » only where a melody plays.
+        val tune = GuideNav.hasTune(p)
+        fun shown(card: GuideCard, o: GuideOptionUi): Boolean = (o.opens != "sounds.main" || tune) && (card.id != READY ||
+            (o.id != "start" || later) && (o.id != "guide" || p.guide.songGuide.isNotEmpty()))
         fun cardUi(s: GuideCardStatus): GuideCardUi {
             val track = byRole[s.card.target]?.takeIf { it.channel != com.pocketstudio.model.Mixer.MASTER }
             return GuideCardUi(
                 s.card.id, s.card.stage, s.card.target, s.card.kind, said(s.card.titleFor(r.simple)), said(s.card.whyFor(r.simple)),
-                s.card.proposals.map { option(s.card, it) }.filter { !it.refused && shown(s.card, it) }, s.card.elsewhere.map { option(s.card, it) }, s.card.lexicon,
+                s.card.proposals.map { option(s.card, it) }.filter { !it.refused && shown(s.card, it) }, s.card.elsewhere.map { option(s.card, it) }.filter { shown(s.card, it) }, s.card.lexicon,
                 s.status, s.alert, s.card.id in undoable, track?.key, track?.name?.let(com.pocketstudio.model.DefaultNames::shown).orEmpty(),
                 heard = if (s.card.id == READY) listOf(readyLine(p)) else FACTS[s.card.id].orEmpty().mapNotNull { id -> r.fact(id)?.text },
                 effects = if (s.card.stage == 3 && s.card.id !in NO_EFFECTS) effects.filter { fx -> s.card.target == com.pocketstudio.model.guide.GuideRoles.SONG || fx.role in rolesOf(s.card.target) }.map { it.ui } else emptyList(),
@@ -447,12 +553,12 @@ class GuideViewModel(
         val plan = planOf(applicable, r.simple)
         // The Mode simple's « Aller plus loin »: the stages it leaves out, as the full app has them.
         val furtherCards = full?.cards?.filter { it.applicable && it.card.stage !in GuideStages.SIMPLE }.orEmpty()
-        // Audit final: « Étape n/N » counts the cards settled (the same count as the % and « à décider »), not the card's place in the plan.
+        // Audit final: « Étape n/N » counts the cards settled (the same count as « à décider » and as the plan's %, which GuideProgress may hold higher), not the card's place in the plan.
         val step = r.next?.takeIf { n -> applicable.any { it.card.id == n.card.id } }?.let { applicable.count { it.settled } + 1 } ?: 0
         val back = p.guide.lastUsed > 0 && now - p.guide.lastUsed >= GuideAnalyzer.DAY_MS
         return GuideUi(
             loading = false, header = r.header, summary = r.summary, percent = r.percent, done = r.done, total = r.applicable, toDecide = r.toDecide,
-            next = r.next?.let(::cardUi), alerts = r.alerts.map(::cardUi), plan = plan,
+            next = r.next?.let(::cardUi), alerts = r.alerts.filter { it.card.id != SOLO || r.next?.card?.id == SOLO }.map(::cardUi), plan = plan,
             cards = (furtherCards + r.alerts + applicable).associate { it.card.id to cardUi(it) }, sheets = r.sheets, facts = r.facts, simple = r.simple,
             step = step, further = planOf(furtherCards, false), back = back,
         )
@@ -493,13 +599,24 @@ class GuideViewModel(
         return out
     }
 
-    /** « House du soir · 2:40 · 6 parties »: the song just made, in a line (as « Ton morceau est prêt » said it). */
-    private fun readyLine(p: Project): String = listOf(
-        com.pocketstudio.model.DefaultNames.shown(p.name), GuideAnalyzer.duration(p),
-        trCount(p.song.size, "1 partie", "%d parties"),
-    ).filter { it.isNotBlank() }.joinToString(" · ")
-
     companion object {
+        /** « House du soir · 2:40 · 6 parties »: the song just made, in a line (as « Ton morceau est prêt » said it). */
+        internal fun readyLine(p: Project): String = listOf(
+            com.pocketstudio.model.DefaultNames.shown(p.name), GuideAnalyzer.duration(p),
+            songCount(p),
+        ).filter { it.isNotBlank() }.joinToString(" · ")
+
+        /** Same words as the share sheet (SEA-12): repeated parts read as passages over different parts. */
+        private fun songCount(p: Project): String {
+            val parts = p.song.map { it.scene }.distinct().size
+            return if (p.song.size > parts) {
+                trCount(p.song.size, "1 passage", "%d passages") + " · " +
+                    trCount(parts, "1 partie différente", "%d parties différentes")
+            } else {
+                trCount(parts, "1 partie", "%d parties")
+            }
+        }
+
         /**
          * Tests (G6): the Guide's clock, moved days ahead without waiting (« Te revoilà »); null: the
          * phone's. Read at each use, by every Guide made with the default clock.
@@ -510,6 +627,12 @@ class GuideViewModel(
 
         /** « Ton morceau est prêt » (G5): the first card of a song just made. */
         const val READY = com.pocketstudio.model.guide.GuideStart.READY
+        /** The card a successful share ticks (ShareSongUi; TutoChecks.SHARED_CARD). */
+        const val SHARE_READY = "share.ready"
+        /** « Et un remix ? », answered « garder » by a share (T12-04). */
+        const val SHARE_REMIX = "share.remix"
+        /** F56, CMA-63: the card of a solo left on. */
+        const val SOLO = "alert.mix.solo"
 
         /** The screen [GuideOpen.spot] of a [com.pocketstudio.model.guide.GuideAction.PLAY]: the song plays ([GuideOpen.target] "drop" or "start"). */
         const val PLAY = "play"

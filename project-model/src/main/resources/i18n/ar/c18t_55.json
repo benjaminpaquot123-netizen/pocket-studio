@@ -1,0 +1,22 @@
+{
+  "Bleu ciel": "أزرق سماوي",
+  "Orange": "برتقالي",
+  "Vert": "أخضر",
+  "Violet": "بنفسجي",
+  "Jaune": "أصفر",
+  "Turquoise": "فيروزي",
+  "Rose": "وردي",
+  "Lavande": "لافندر",
+  "la plus récente": "الأحدث",
+  "De %1$d à %2$d": "من %1$d إلى %2$d",
+  "Écrire la mesure": "اكتب المازورة",
+  "Sans limiteur": "دون Limiter",
+  "Sans limiteur : dans Mix": "دون Limiter: في المكس",
+  "Réécouter avec le master": "الاستماع مع الماستر",
+  "Tu écoutes sans le master : le fichier, lui, passera par le master.": "أنت تستمع بدون الماستر: أما الملف فسيمر عبر الماستر.",
+  "Pad %d de Batterie": "باد %d (الطبول)",
+  "Pad %d du Live": "باد حي %d",
+  "Pad %d du Live : qu'est-ce que tu mets dessus ?": "باد حي %d: ماذا تضع عليه؟",
+  "Enregistrée à %1$s BPM, le morceau est à %2$s BPM : elle ne tombe plus pile sur le temps.": "سُجّل على %1$s BPM والأغنية على %2$s BPM: لم يعد يقع على النبضة تمامًا.",
+  "Recaler sur le tempo (%s BPM)": "ملاءمة مع السرعة (%s BPM)"
+}

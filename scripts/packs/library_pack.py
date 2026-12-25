@@ -9,6 +9,11 @@ most the rule's `max` per rule, spread evenly over the matches. Each sound is tr
 before a hit), cut to `max_seconds` with a fade, normalized to -1 dBFS, made mono when both sides
 are the same, and written as 16-bit FLAC <kind>_<slug>_<n>.flac; pack.json lists names, kinds,
 tags (the app searches them) and the credits of each source used.
+
+A rule may instead `pick` an ordered list of exact keys (the best first: the app's default sound is
+the first of its kind); a missing key stops the build. A pack's `rate` resamples every sound to it.
+A `synth` source renders the project's own drum synth (drum_synth.py) from a params file: each
+entry's final parameters and seed give one sound, `<file stem>.wav` in the cache.
 """
 import io
 import json
@@ -22,7 +27,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-AUDIO = ('.wav', '.ogg', '.oga', '.flac', '.aif', '.aiff')
+AUDIO = ('.wav', '.ogg', '.oga', '.flac', '.aif', '.aiff', '.mp3')
 UA = {'User-Agent': 'pocket-studio-packs (+https://github.com/benjaminpaquot123-netizen/pocket-studio)'}
 
 # The kinds the app knows (SoundPacks.KIND_LABELS): a sound of another kind would be dropped.
@@ -60,6 +65,8 @@ def fetch(source, cache):
     elif kind == 'files':
         for url in source['urls']:
             (d / url.rsplit('/', 1)[1]).write_bytes(get(url))
+    elif kind == 'synth':
+        render_synth(json.loads(get(source['params'])), set(source.get('only', [])) or None, d)
     elif kind == 'git':
         repo = d / 'repo'
         subprocess.run(['git', 'clone', '-q', '--filter=blob:none', '--no-checkout', source['repo'], str(repo)], check=True)
@@ -69,6 +76,31 @@ def fetch(source, cache):
         raise ValueError(kind)
     (d / '.done').write_text('ok')
     return d
+
+
+def render_synth(entries, only, into):
+    """The drum synth's sounds from their final parameters and seeds (no sample, no recording)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import drum_synth
+    done = set()
+    for e in entries:
+        if (only is not None and e['file'] not in only) or e['family'] not in drum_synth.MODELS:
+            continue
+        audio = drum_synth.from_params(e['family'], e['params'], e['seed'])
+        sf.write(into / (Path(e['file']).stem + '.wav'), audio, drum_synth.SR, subtype='FLOAT')
+        done.add(e['file'])
+    missing = (only or set()) - done
+    if missing:
+        raise RuntimeError(f'synth: no params for {sorted(missing)}')
+
+
+def resample(audio, rate, target):
+    if not target or rate == target:
+        return audio, rate
+    from math import gcd
+    from scipy.signal import resample_poly
+    g = gcd(int(rate), int(target))
+    return resample_poly(audio, target // g, rate // g, axis=0), target
 
 
 def unzip(data, into):
@@ -148,12 +180,18 @@ def main():
 
     exclude = [re.compile(x) for x in pack.get('exclude', [])] + [re.compile(r'preview')]
     picked = {i: [] for i in range(len(pack['rules']))}
-    rules = [re.compile(r['match']) for r in pack['rules']]
+    rules = [re.compile(r['match']) if 'match' in r else None for r in pack['rules']]
+    by_key = {key: (key, f, sid) for key, f, sid in files}
+    for i, r in enumerate(pack['rules']):
+        for k in r.get('pick', []):
+            if k.lower() not in by_key:
+                raise RuntimeError(f'{pack_id}: picked sound {k} not found')
+            picked[i].append(by_key[k.lower()])
     for key, f, sid in files:
         if any(x.search(key) for x in exclude):
             continue
         for i, rx in enumerate(rules):
-            if rx.search(key):
+            if rx is not None and rx.search(key):
                 picked[i].append((key, f, sid))
                 break
 
@@ -165,12 +203,14 @@ def main():
         max_seconds = rule.get('max_seconds', pack.get('max_seconds', 3.0))
         one_shot = kind not in ('loop', 'pad') and not rule.get('ambience')
         n = 0
-        for key, f, sid in spread(picked[i], rule.get('max', pack.get('max_per_rule', 12))):
+        chosen = picked[i] if 'pick' in rule else spread(picked[i], rule.get('max', pack.get('max_per_rule', 12)))
+        for key, f, sid in chosen:
             try:
                 audio, rate = sf.read(f, always_2d=True, dtype='float64')
             except Exception as e:
                 print(f'{pack_id}: {key} unreadable ({e})', flush=True)
                 continue
+            audio, rate = resample(audio, rate, pack.get('rate'))
             take = clean(audio, rate, max_seconds, one_shot)
             if take is None:
                 print(f'{pack_id}: {key} left out (silent or too short)', flush=True)

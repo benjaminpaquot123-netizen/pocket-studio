@@ -5,7 +5,7 @@
 // the OfflineRenderer: what is heard on the phone, not what an export writes.
 //
 //   ps_live [--seconds S (90)] [--burst N (96)] [--wav out.wav] [--csv out.csv] [--solo ch[,ch...]] [--quiet]
-//           [--cpu-scale X (3)] [--buffer-bursts B (2)] [--cpu-out times.f32] [--alloc-probe] <in.pslive>
+//           [--cpu-scale X (3)] [--buffer-bursts B (2)] [--cpu-out times.f32] [--alloc-probe [valloc|pvalloc]] <in.pslive>
 //
 // --solo: those mixer channels alone (posted with the app's first pause, after the project is loaded:
 // the song's basses, META bass, for the « basse au téléphone » column). The recording's own solo
@@ -23,7 +23,7 @@
 // over 0.3, 20x the RMS of the 16 steps before and after it, twice any such step of the 4 s around
 // it: a discontinuity; best effort, a hit's attack or a 303's edge is not one), ALLOC (the audio
 // callback allocated or freed heap memory: the real-time rule; not counted under AddressSanitizer;
-// --alloc-probe makes one such call itself, for the self-test),
+// --alloc-probe [valloc|pvalloc] makes one such call itself, for the self-test),
 // DRIFT (a loop of the song, when it starts over, 1 dB louder or softer than its first time round,
 // or its live gain 1.5 dB away: a soak over many loops). Exit 4 when something is flagged.
 //
@@ -36,8 +36,14 @@
 // --cpu-out writes each block's time (float32 seconds) for scripts/cpu-bench.sh, which keeps the
 // fastest of several runs block by block (the replay is the same each time).
 //
-// File format: the .pscmd lines (C, SAMPLE, PAD, TRACKSAMPLE, AUDIOCLIP, STEMS 0, INSTRUMENT a 0;
+// File format: the .pscmd lines (C, SAMPLE, PAD, TRACKSAMPLE, AUDIOCLIP, INSTRUMENT a 0;
 // see ps_render.cpp), plus
+//   SONGSTEMS <id> <drums> <bass> <other> <vocals>  a separated song (Remix): its four WAV files,
+//                   named from the folder of the .pslive, loaded as the app loads them (no spaces)
+//   SONGSTRETCH <id> <of> <ratio>  a copy of song <of> lasting <ratio> times as long, for another
+//                   tempo (ratio = the song's BPM / the project's), as the app makes it
+//   STEMS <id>      that song (or copy) handed to the engine; 0: none
+//   REMIXCELL <cell> <id>  the sound of a remix cell, as in ps_render.cpp
 //   WAIT ms <n>     the app's own pause (a coroutine's delay): the stream plays meanwhile
 //   WAIT swaps <n>  the app reacts to the engine's n-th scene swap (its 40 ms watch): the stream
 //                   plays until the engine has made it
@@ -56,18 +62,24 @@
 #include <vector>
 
 #include <time.h>
+#if defined(__GLIBC__)
+#include <malloc.h>  // pvalloc
+#include <unistd.h>  // sysconf
+#endif
 
 #include "Engine.h"
 #include "MasterChain.h"
 #include "Sample.h"
+#include "StemPlayer.h"
 #include "WavWriter.h"
 
 // Heap calls made inside Engine::process (the audio callback) by the thread running it, counted
 // while g_inCallback is set: the real-time rule says none. Counted where every allocation goes
 // through on glibc: malloc, calloc, realloc, aligned_alloc, posix_memalign, memalign and free,
 // interposed here and handed to glibc's own (__libc_*). operator new and delete (plain, array,
-// sized, nothrow, aligned) come down to those in libstdc++. Not counted: valloc and pvalloc (never
-// used by the engine), and under AddressSanitizer (it owns the allocator) or without glibc.
+// sized, nothrow, aligned) come down to those in libstdc++. valloc and pvalloc too (REV-157: glibc's
+// own go round the interposed malloc). Not counted under AddressSanitizer (it owns the allocator)
+// or without glibc.
 static thread_local bool g_inCallback = false;
 static std::atomic<long> g_callbackNews{0}, g_callbackDeletes{0};
 #if !defined(__SANITIZE_ADDRESS__) && defined(__GLIBC__)
@@ -108,6 +120,16 @@ int posix_memalign(void** out, size_t alignment, size_t n) {
     if (!p && n) return 12;  // ENOMEM
     *out = p;
     return 0;
+}
+void* valloc(size_t n) {
+    countNew();
+    return __libc_memalign(static_cast<size_t>(sysconf(_SC_PAGESIZE)), n);
+}
+void* pvalloc(size_t n) {
+    countNew();
+    const size_t page = static_cast<size_t>(sysconf(_SC_PAGESIZE));
+    if (n > SIZE_MAX - page) return nullptr;  // as glibc: no size to round up to
+    return __libc_memalign(page, n ? (n + page - 1) / page * page : page);
 }
 void free(void* p) {
     if (p && g_inCallback) g_callbackDeletes.fetch_add(1, std::memory_order_relaxed);
@@ -233,7 +255,8 @@ struct Player {
     bool quiet = false;
     // The self-test's probe (--alloc-probe): one heap call inside the callback's window, which the
     // ALLOC check must see (scripts/bench/live_selftest.py).
-    bool allocProbe = false;
+    // 1: operator new; 2: valloc; 3: pvalloc (--alloc-probe valloc|pvalloc).
+    int allocProbe = 0;
     // This second.
     double sumSq = 0.0;
     float peak = 0.0f, jump = 0.0f, lowestFade = 1.0f, lastL = 0.0f, lastR = 0.0f;
@@ -258,8 +281,17 @@ struct Player {
         const double t0 = threadSeconds();
         engine.process(nullptr, 0, 0, block.data(), burst, 2);
         if (allocProbe && cpu.size() == 100) {
-            g_probe = ::operator new(16);  // a direct call: never elided, as a new-expression may be
-            ::operator delete(g_probe);
+            if (allocProbe == 1) {
+                g_probe = ::operator new(16);  // a direct call: never elided, as a new-expression may be
+                ::operator delete(g_probe);
+            } else {
+#if defined(__GLIBC__)
+                g_probe = allocProbe == 2 ? valloc(16) : pvalloc(16);
+#else
+                g_probe = valloc(16);
+#endif
+                free(g_probe);
+            }
         }
         const double t1 = threadSeconds();
         g_inCallback = false;
@@ -564,7 +596,7 @@ int main(int argc, char** argv) {
     int burst = 96, bufferBursts = 2;
     double cpuScale = 3.0;
     std::string cpuPath;
-    bool allocProbe = false;
+    int allocProbe = 0;
     std::vector<int> solo;
     bool soloing = false;  // --solo given: the recording's own solo commands are left out
     for (int i = 1; i < argc; ++i) {
@@ -576,7 +608,11 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(argv[i], "--cpu-scale") && i + 1 < argc) cpuScale = std::max(0.01, std::atof(argv[++i]));
         else if (!std::strcmp(argv[i], "--buffer-bursts") && i + 1 < argc) bufferBursts = std::max(1, std::atoi(argv[++i]));
         else if (!std::strcmp(argv[i], "--cpu-out") && i + 1 < argc) cpuPath = argv[++i];
-        else if (!std::strcmp(argv[i], "--alloc-probe")) allocProbe = true;
+        else if (!std::strcmp(argv[i], "--alloc-probe")) {
+            allocProbe = 1;
+            if (i + 1 < argc && !std::strcmp(argv[i + 1], "valloc")) allocProbe = 2, ++i;
+            else if (i + 1 < argc && !std::strcmp(argv[i + 1], "pvalloc")) allocProbe = 3, ++i;
+        }
         else if (!std::strcmp(argv[i], "--solo") && i + 1 < argc) {
             std::istringstream list(argv[++i]);
             std::string ch;
@@ -615,6 +651,16 @@ int main(int argc, char** argv) {
         auto it = samples.find(id);
         if (it == samples.end()) fail(line, "unknown sample " + std::to_string(id));
         it->second->retain();
+        return it->second;
+    };
+    std::map<long, ps::StemBundle*> songs;  // the separated songs declared, one reference each
+    auto declareSong = [&](long id, ps::StemBundle* song, int line) {
+        if (!song) fail(line, "cannot make song " + std::to_string(id));
+        if (id <= 0 || !songs.emplace(id, song).second) fail(line, "bad or repeated song number " + std::to_string(id));
+    };
+    auto songOf = [&](long id, int line) -> ps::StemBundle* {
+        auto it = songs.find(id);
+        if (it == songs.end()) fail(line, "unknown song " + std::to_string(id));
         return it->second;
     };
     auto install = [&](ps::CommandType type, int a, ps::Sample* s) {
@@ -662,6 +708,14 @@ int main(int argc, char** argv) {
             ps::Sample* s = ps::Sample::create(data.data(), static_cast<int64_t>(data.size()) / channels, channels, rate, 48000);
             if (!s) fail(line, "sample rejected");
             samples[id] = s;
+        } else if (op == "REMIXCELL") {
+            // Lot D2: cell | refit (0x100) | loop steps << 12, as NativeEngine.setRemixCellSound packs it.
+            int index = 0;
+            long id = 0;
+            if (!(ls >> index >> id)) fail(line, "bad REMIXCELL");
+            ps::Command c{ps::CommandType::InstallRemixCell, 0.0f, index & (0xFF | ps::kRefit), static_cast<int32_t>(static_cast<uint32_t>(index) >> 12)};
+            c.sample = sampleOf(id, line);
+            player->post(c);
         } else if (op == "PAD" || op == "TRACKSAMPLE" || op == "AUDIOCLIP") {
             int index = 0;
             long id = 0;
@@ -670,8 +724,28 @@ int main(int argc, char** argv) {
             if (op == "PAD") install(ps::CommandType::InstallSample, index, s);
             else if (op == "AUDIOCLIP") install(ps::CommandType::InstallAudioClip, index, s);
             else install(ps::CommandType::InstallTrackSample, (std::clamp(index & 0xFF, 0, ps::kSounds - 1) << 16) | ((index >> 8) & 0xFFFF), s);
+        } else if (op == "SONGSTEMS") {
+            long id = 0;
+            std::vector<std::string> wavs(ps::StemBundle::kStems);
+            ls >> id;
+            for (auto& w : wavs) {
+                if (!(ls >> w)) fail(line, "bad SONGSTEMS");
+                w = base + "/" + w;
+            }
+            declareSong(id, ps::StemBundle::load(wavs, 48000), line);
+        } else if (op == "SONGSTRETCH") {
+            long id = 0, of = 0;
+            double ratio = 0.0;
+            if (!(ls >> id >> of >> ratio) || !(ratio > 0.0)) fail(line, "bad SONGSTRETCH");
+            declareSong(id, songOf(of, line)->stretched(ratio, 48000), line);
         } else if (op == "STEMS") {
+            long id = 0;
+            if (!(ls >> id)) fail(line, "bad STEMS");
             ps::Command c{ps::CommandType::InstallStems};
+            if (id != 0) {
+                c.stems = songOf(id, line);
+                c.stems->retain();  // the engine's reference
+            }
             player->post(c);
         } else if (op == "INSTRUMENT") {
             int32_t a = 0;
@@ -730,6 +804,9 @@ int main(int argc, char** argv) {
     player.reset();
     for (auto& [id, s] : samples) {
         if (s->release()) delete s;
+    }
+    for (auto& [id, song] : songs) {
+        if (song->release()) delete song;
     }
     return status;
 }

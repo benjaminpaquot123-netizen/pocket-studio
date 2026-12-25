@@ -54,8 +54,11 @@ enum class HeldKind { FILTER, ROLL }
  */
 @Stable
 class HeldFx {
-    /** The effect held (null: none, the panel hidden). */
+    /** The effect the panel shows (null: none, the panel hidden): of two held together, the first pressed. */
     var kind by mutableStateOf<HeldKind?>(null)
+        private set
+    /** « Filtre » is under a finger, its panel shown or not. */
+    var filtering by mutableStateOf(false)
         private set
     /** The filter: 0 grave (low-pass) .. 0.5 open .. 1 aigu (high-pass). */
     var cutoff by mutableFloatStateOf(0.5f)
@@ -69,21 +72,36 @@ class HeldFx {
 
     internal var panel: LayoutCoordinates? = null
 
+    /** The panel reads right to left (Arabic): the roll's divisions are laid mirrored; the filter's grid never is. */
+    internal var mirrored = false
+
+    /** The effects under a finger now, oldest first (C18-live-66: each is let go on its own). */
+    private val fingers = ArrayList<HeldKind>(HeldKind.entries.size)
+
+    /** « Montée » under way: here, so that folding « Plus » or the big pads do not forget it. */
+    internal val riser = RiserRun()
+
     /**
      * The finger at [window] (window coordinates) on [kind]'s button, whose own place across it is
      * [across] (0..1); null: let go. Returns what changed for the engine (null: nothing).
      */
     fun move(kind: HeldKind, window: Offset?, across: Float): Change? {
         if (window == null) {
-            this.kind = null
+            fingers.remove(kind)
+            filtering = HeldKind.FILTER in fingers
+            this.kind = fingers.firstOrNull()
+            if (kind == HeldKind.ROLL) return Change.RollOff
             val wasRes = resonance
             cutoff = 0.5f
             resonance = REST_RESONANCE
-            return if (kind == HeldKind.FILTER) Change.FilterOff(wasRes != REST_RESONANCE) else Change.RollOff
+            return Change.FilterOff(wasRes != REST_RESONANCE)
         }
-        val started = this.kind != kind
-        this.kind = kind
-        val inPanel = panel?.takeIf { it.isAttached }?.let { p ->
+        val started = kind !in fingers
+        if (started) fingers += kind
+        this.kind = fingers.first()
+        filtering = HeldKind.FILTER in fingers
+        // The panel is the shown effect's: the other finger only holds its button.
+        val inPanel = panel?.takeIf { it.isAttached && this.kind == kind }?.let { p ->
             val local = p.windowToLocal(window)
             val w = p.size.width.toFloat().coerceAtLeast(1f)
             val h = p.size.height.toFloat().coerceAtLeast(1f)
@@ -100,7 +118,7 @@ class HeldFx {
                 if (moved) Change.Filter(x, r) else null
             }
             HeldKind.ROLL -> {
-                val d = inPanel?.let { rollAt(it.x) } ?: division
+                val d = inPanel?.let { rollAt(if (mirrored) 1f - it.x else it.x) } ?: division
                 val moved = started || d != division
                 division = d
                 if (moved) Change.Roll(d) else null
@@ -169,6 +187,8 @@ class HeldFx {
 internal fun HeldFxPanel(fx: HeldFx, modifier: Modifier = Modifier) {
     val kind = fx.kind ?: return
     val shape = RoundedCornerShape(16.dp)
+    val mirrored = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+    androidx.compose.runtime.SideEffect { fx.mirrored = mirrored }
     Column(
         modifier.clip(shape).background(lerp(Neon.Background, Color.Black, 0.35f).copy(alpha = 0.96f))
             .border(1.dp, Neon.Amber.copy(alpha = 0.35f), shape).padding(12.dp).testTag("padlive_held_panel"),
@@ -177,11 +197,19 @@ internal fun HeldFxPanel(fx: HeldFx, modifier: Modifier = Modifier) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             val style = MaterialTheme.typography.labelMedium
             val fit = com.pocketstudio.ui.WholeWordsAutoSize(9.sp, style.fontSize)
-            Text(
-                if (kind == HeldKind.FILTER) tr("FILTRE DJ · TANT QUE TU APPUIES") else tr("ROULEMENT · GLISSE POUR CHANGER"),
-                style = style, color = Neon.TextSecondary, maxLines = 1, softWrap = false, autoSize = fit,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
-            )
+            val title = if (kind == HeldKind.FILTER) tr("FILTRE DJ · TANT QUE TU APPUIES") else tr("ROULEMENT · GLISSE POUR CHANGER")
+            // F15-B, LP-32: one line while it fits at the smallest size (the panel keeps its height over the pads);
+            // only a title too long even then goes over two lines, words whole, rather than being cut.
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f)) {
+                val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+                val oneLine = androidx.compose.runtime.remember(title, style, constraints.maxWidth) {
+                    measurer.measure(title, style.copy(fontSize = 9.sp), softWrap = false, maxLines = 1).size.width <= constraints.maxWidth
+                }
+                Text(
+                    title, style = style, color = Neon.TextSecondary, maxLines = if (oneLine) 1 else 2, softWrap = !oneLine, autoSize = fit,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.testTag("padlive_held_title"),
+                )
+            }
             Text(tr("Lâche : tout revient"), style = style, color = Neon.TextPrimary, maxLines = 1, softWrap = false)
         }
         Box(
@@ -238,6 +266,35 @@ private fun RollArea(fx: HeldFx) {
                 )
             }
         }
+    }
+}
+
+/** The « Montée » under way: what is left of it, 1 → 0 (0: none). */
+@Stable
+internal class RiserRun {
+    var left by mutableFloatStateOf(0f)
+        private set
+
+    /** Counts the presses: each starts its own run. */
+    var run by mutableStateOf(0)
+        private set
+    private var ms = 0L
+
+    fun start(ms: Long) {
+        this.ms = ms
+        left = 1f
+        run++
+    }
+
+    fun stop() {
+        left = 0f
+        run++
+    }
+
+    /** Follows the run under way to its end (nothing under way: returns at once). */
+    suspend fun follow() {
+        val mine = run
+        if (left > 0f) riserLoop(ms) { if (run == mine) left = it }
     }
 }
 

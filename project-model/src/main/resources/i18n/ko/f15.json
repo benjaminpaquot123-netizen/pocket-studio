@@ -1,0 +1,9 @@
+{
+  "La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle.": "녹음은 음악과 함께 시작돼요: ▶ 재생을 누르거나 루프를 시작하세요.",
+  "Pads du pack %s": "%s 팩의 패드",
+  "Annuler efface ta perf (%s) du morceau.": "실행 취소하면 곡에서 내 연주(%s)가 지워져요.",
+  "Annuler retire ta prise de sa brique du Live.": "실행 취소하면 녹음이 Live 블록에서 빠져요.",
+  "Annuler retire ta prise du pad %s.": "실행 취소하면 녹음이 패드 %s에서 빠져요.",
+  "Annuler ta prise ?": "녹음을 취소할까요?",
+  "Oui, annuler": "네, 취소할게요"
+}

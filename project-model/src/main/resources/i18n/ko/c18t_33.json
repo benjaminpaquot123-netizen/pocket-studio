@@ -1,0 +1,9 @@
+{
+  "Tu n'as pas de réseau : connecte-toi avant de télécharger.": "네트워크가 없어요. 다운로드하기 전에 연결하세요.",
+  "« %s » joue dans %s.": "“%s”는 %s에서 재생돼요.",
+  "Pour pouvoir la supprimer, ouvre chaque morceau et touche « Retirer du morceau ».": "삭제하려면 각 곡을 열고 “곡에서 빼기”를 누르세요.",
+  "Pour un morceau de la corbeille : restaure-le et retires-en la chanson, ou vide la corbeille.": "휴지통에 있는 곡은 복원해서 이 곡을 빼거나, 휴지통을 비우세요.",
+  "« %s » vient de servir dans un morceau : l'appli la garde au cas où tu reviens en arrière. Tu pourras la supprimer à partir de : %s.": "“%s”는 방금 곡에서 쓰였어요. 되돌릴 때를 위해 앱이 보관해요. 삭제할 수 있는 때: %s.",
+  "Tes morceaux ne se lisent pas en ce moment : « %s » est gardée, au cas où l'un d'eux la joue. Réessaie plus tard.": "지금은 곡을 읽을 수 없어요. 어느 곡에서 쓰고 있을 수 있어 “%s”를 보관해요. 나중에 다시 해 보세요.",
+  "Ses bouts de l'atelier partiront avec elle : %d.": "작업실에 있는 이 노래의 조각도 함께 사라져요: %d."
+}

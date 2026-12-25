@@ -50,6 +50,70 @@ dry_merge() {
   return "$rc"
 }
 
+# The commit a team's branch is compared with: what it and the integration both hold already. One common ancestor: that
+# one. Several (PREVOL-257: a lot built on another lot, which entered since: PAQUET-41.md), « git merge-base » names
+# only one, and the other lot's files read as this lot's own: the ancestors are merged in memory, as git's own merge
+# does for its base. A file they disagree on keeps its conflict marks there, so it still differs from the branch and
+# is still checked. A git that cannot merge in memory: the single ancestor, as before (stricter, never looser).
+common_base() { # <head> <branch>
+  local bases one next tree rc
+  bases="$(git merge-base --all "$1" "$2")" || return 1
+  one="$(printf '%s\n' "$bases" | head -1)"
+  for next in $(printf '%s\n' "$bases" | sed 1d); do
+    rc=0
+    tree="$(dry_merge "$one" "$next")" || rc=$?
+    [ "$rc" -le 1 ] || { git merge-base "$1" "$2"; return; }
+    one="$(GIT_AUTHOR_NAME=pre-vol GIT_AUTHOR_EMAIL=pre-vol@localhost GIT_COMMITTER_NAME=pre-vol GIT_COMMITTER_EMAIL=pre-vol@localhost \
+      git commit-tree "$(printf '%s\n' "$tree" | head -1)" -p "$one" -p "$next" -m "pre-vol: common base")" || return 1
+  done
+  printf '%s\n' "$one"
+}
+
+# The files to look at after a review: what differs between the commit read and the branch, and what the integration
+# brought since (from the commit read to $base, the integration as the team last merged it) that the team had not
+# touched and that is not in the branch: a file dropped or put back during that merge is in neither side of the first list.
+after_review() { # <commit read> <base> <branch>
+  local mb
+  names() { git -c core.quotePath=false diff --no-renames --name-only "$@" | sort; }
+  names "$1" "$3"
+  mb="$(common_base "$1" "$2")" || return 0
+  comm -12 <(comm -23 <(names "$mb" "$2") <(names "$mb" "$1")) <(names "$2" "$3")
+}
+
+# Is this file, in the branch, what merging the integration into the reviewed commit gives? Then the team did not write
+# it after its review, however far the integration has gone since. The portal's own rule (fusion-equipes.sh, « changed
+# after the review »), read against the same base.
+came_by_merge() ( # <file> <commit read> <base> <branch>
+  # (mode and content; nothing when the file is not there)
+  entry() { git ls-tree --full-tree "$1" -- "$2" | cut -f1; }
+  read="$(entry "$2" "$1")"; now="$(entry "$4" "$1")"
+  # The integration's own version, today's or the one last merged, of a file the team had not changed when it was read:
+  # brought by a merge. When the team had changed it, only a clean merge of both sides is (below): the integration's
+  # text alone means that the reviewed change was undone since.
+  for side in "$head" "$3"; do
+    [ "$(entry "$side" "$1")" = "$now" ] || continue
+    mb="$(common_base "$2" "$side")" || continue
+    [ "$read" != "$(entry "$mb" "$1")" ] || exit 0
+  done
+  for rev in "$2" "$3" "$4"; do git cat-file -e "$rev:$1" 2>/dev/null || exit 1; done
+  mb="$(common_base "$2" "$3")" || exit 1
+  # The mode a merge gives: the side that changed it. Any other one was set by hand after the review.
+  was="$(entry "$mb" "$1")"; side="$(entry "$3" "$1")"; mode="${read%% *}"
+  [ "$mode" != "${was%% *}" ] || mode="${side%% *}"
+  [ "${now%% *}" = "$mode" ] || exit 1
+  d="$(mktemp -d)" || exit 1
+  trap 'rm -rf "${d:?}"' EXIT
+  git show "$2:$1" > "$d/o"; git show "$3:$1" > "$d/t"; git show "$4:$1" > "$d/l"
+  git show "$mb:$1" > "$d/b" 2>/dev/null || : > "$d/b"
+  if [ "$1" = docs/audits/ultra/corrections.tsv ]; then
+    # (A set of lines: all of the integration's, and nothing beyond them and the reviewed ones.)
+    sort -u "$d/t" > "$d/ts"; sort -u "$d/o" "$d/t" > "$d/us"; sort -u "$d/l" > "$d/ls"
+    [ -z "$(comm -23 "$d/ts" "$d/ls")" ] && [ -z "$(comm -23 "$d/ls" "$d/us")" ] && exit 0
+  elif [ "${1##*.}" = json ] && python3 -I scripts/bench/json-merge-ok.py "$d/o" "$d/b" "$d/t" "$d/l" 2>/dev/null; then exit 0
+  elif git merge-file -p "$d/o" "$d/b" "$d/t" > "$d/m" 2>/dev/null && cmp -s "$d/m" "$d/l"; then exit 0; fi
+  [ "${PS_JUGE_BOOST:-0}" = 1 ] && [ "${1##*.}" = png ] # (the tests look at the screenshots again after the merge)
+)
+
 # --- Before a pull request to main -----------------------------------------------------------------------------------
 if [ "${1:-}" = "--main" ]; then
   ref="${2:-origin/main}"
@@ -110,11 +174,12 @@ if [ "${1:-}" = "--ci" ]; then
   fi
   # The same commit already red on GitHub: launching it again cannot turn it green.
   if [ "$quick" -eq 0 ] && [ -x scripts/bench/ci-etat.sh ]; then
-    state="$(scripts/bench/ci-etat.sh HEAD 2>/dev/null | sed -n 's/^ci_build //p')"
+    state="$(scripts/bench/ci-etat.sh HEAD 2>/dev/null | awk -F '\t' '$1 == "ci_build" {print $2}')"
     case "$state" in
       rouge) bad "la CI de ce commit est déjà rouge : la relancer telle quelle donnera le même rouge" "lire l'étape en échec, la reproduire ici, corriger, committer, puis seulement relancer" ;;
       "en cours") bad "une CI tourne déjà pour ce commit" "attendre son résultat" ;;
       vert) warn "la CI de ce commit est déjà verte : rien à relancer" ;;
+      inconnu) warn "état de la CI inconnu : GitHub ne répond pas (ni gh ni son API publique) ; le vérifier sur la page Actions" ;;
     esac
   fi
   # The short checks the CI only reaches after an hour of tests, run here as a brand new runner would: an empty home,
@@ -208,7 +273,7 @@ portal="scripts/bench/fusion-equipes.sh"
 [ -f "$portal" ] && [ -f scripts/bench/relecture-verdict.py ] || { echo "pre-vol : le portail ($portal, relecture-verdict.py) n'est pas dans ce dépôt : à lancer depuis l'atelier d'intégration." >&2; exit 2; }
 # The portal's refusals as this script knew them (their count and a fingerprint of their lines): a rule added or
 # reworded since is said, never silently missed.
-KNOWN_RULES="18 b5d9c7711c"
+KNOWN_RULES="18 90127c7c59"
 rules="$(grep -E 'not merged|undone' "$portal" | grep -c .) $(grep -E 'not merged|undone' "$portal" | sed 's/^ *//' | sha256sum | cut -c1-10)"
 [ "$rules" = "$KNOWN_RULES" ] || warn "le portail a changé depuis l'écriture du pré-vol (règles : $rules, connues : $KNOWN_RULES)" \
   "relire les lignes « not merged » / « undone » de $portal, mettre à jour pre-vol.sh et sa ligne KNOWN_RULES"
@@ -222,7 +287,7 @@ rule_from() { # <N> <message> <fix>
 }
 
 echo "== Atelier d'intégration ($(git rev-parse --abbrev-ref HEAD), $(git rev-parse --short HEAD))"
-if [ -z "$(git status --porcelain --untracked-files=no | grep -v '^ T')" ]; then
+if [ -z "$(git status --porcelain --untracked-files=no | grep -v '^ T' | grep -vxF ' M docs/audits/registre-echecs.tsv')" ]; then
   ok "rien d'en cours dans l'atelier d'intégration"
 else
   bad "l'atelier d'intégration a des changements non commités" "les committer ou les mettre de côté : le portail refuse de démarrer"
@@ -235,13 +300,25 @@ free_gb="$(df -BG --output=avail . | tail -1 | tr -dc 0-9)"
 last_count="$(c="$(git log -1 --format=%H --grep='^Portal traces of the merge ' HEAD -- "$traces_root" 2>/dev/null)"; [ -z "$c" ] || git show "$c" -- "$traces_root" 2>/dev/null | sed -n 's/^+chantier : \([0-9][0-9]*\) écart.*/\1/p' | tail -1)"
 [ -z "$last_count" ] || echo "  …       juge du chantier : $last_count écarts à la dernière trace du portail ; le portail annule la fusion d'un lot qui le fait monter (à partir du paquet 4, non contrôlé ici)"
 
+# PLAN-TOUR-10 § 9.2, G15 (from batch 10): the portal runs Gradle here; without an Android SDK on the disk its tests
+# never run (« classe n'a pas tourné », 2026-11-25). ANDROID_HOME, else ANDROID_SDK_ROOT, else local.properties.
+sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+[ -n "$sdk" ] || sdk="$(sed -n 's/^sdk\.dir=//p' local.properties 2>/dev/null | tail -1)"
+if [ -n "$sdk" ] && [ -d "$sdk/platforms" ]; then
+  ok "SDK Android sur le disque ($sdk)"
+else
+  where=""; [ -z "$sdk" ] || where=" ($sdk sans dossier platforms/)"
+  rule_from 10 "SDK Android introuvable$where : les tests Gradle du portail ne tourneraient pas" \
+    "export ANDROID_HOME=/opt/android-sdk (le dossier qui contient platforms/), ou une ligne « sdk.dir=<ce dossier> » dans local.properties, puis relancer le pré-vol"
+fi
+
 head="$(git rev-parse HEAD)" # moves on, in memory, as each clean zone is merged
 for zone in "$@"; do
   branch="eq/$tour-$zone"
   review="docs/audits/ultra/$tour-$zone-relecture.md"
   echo "== $tour $zone ($branch)"
   git rev-parse -q --verify "$branch^{commit}" >/dev/null || { bad "la branche $branch n'existe pas ici"; continue; }
-  base="$(git merge-base "$head" "$branch")" || base="$branch"
+  base="$(common_base "$head" "$branch")" || base="$branch"
   # Work left uncommitted in the team's workshop never reaches the portal.
   shop="$(git worktree list --porcelain | awk -v b="refs/heads/$branch" '$1 == "worktree" {w = $2} $1 == "branch" && $2 == b {print w}')"
   # (« T »: a file the workshop links, a linked submodule of engine/third_party/…, as in the integration's own check.)
@@ -261,9 +338,9 @@ for zone in "$@"; do
       bad "la relecture ne nomme pas le commit qu'elle a lu (ligne « relu : <sha> »${read_sha:+ ; « $read_sha » est inconnu ici})" "ajouter « relu : <sha du commit relu> » dans $review"
     else
       after=""
-      for f in $(git diff --name-only "$read_sha" "$branch" | grep -vxF "$review" || true); do
-        git diff --quiet "$head" "$branch" -- "$f" || after="$after $f"
-      done
+      while IFS= read -r f; do
+        [ -n "$f" ] && ! came_by_merge "$f" "$read_sha" "$base" "$branch" && after="$after $f"
+      done < <(after_review "$read_sha" "$base" "$branch" | grep -vxF "$review" || true)
       if [ -z "$after" ]; then
         ok "relecture commitée, « relu : $(git rev-parse --short "$read_sha") », rien n'a changé depuis"
       else
@@ -275,7 +352,7 @@ for zone in "$@"; do
     removed="$(comm -23 <(replays "$base") <(replays "$branch"))"
     changed="$(comm -12 <(replays "$base") <(replays "$branch") | while read -r id; do
       git diff --quiet "$base" "$branch" -- "docs/audits/ultra/rejeux/$id" || echo "changé:$id"; done)"
-    evidence="$(git diff --name-only "$base" "$branch" -- docs/audits/ultra/rouges-constates \
+    evidence="$(git diff --name-only --no-renames "$base" "$branch" -- docs/audits/ultra/rouges-constates \
       | sed -n 's#^docs/audits/ultra/rouges-constates/\([^/]*\)/.*#\1#p' | sort -u | while read -r sha; do
         echo "constat:$sha:$(git rev-parse -q --verify "$sha^1" 2>/dev/null || true)"; done)"
     # shellcheck disable=SC2086
@@ -289,9 +366,9 @@ for zone in "$@"; do
   fi
 
   # 3. What a team branch never brings.
-  touched="$(git diff --name-only "$base" "$branch" -- "$traces_root" | tr '\n' ' ')"
+  touched="$(git diff --name-only --no-renames "$base" "$branch" -- "$traces_root" | tr '\n' ' ')"
   [ -z "$touched" ] || bad "la branche touche aux traces du portail : $touched" "retirer ces fichiers de la branche : seul le portail les écrit"
-  decisions="$(git diff --name-only "$base" "$branch" -- docs/DECISIONS.md docs/decisions | grep -vxF "docs/decisions/$tour-$zone.md" | tr '\n' ' ')"
+  decisions="$(git diff --name-only --no-renames "$base" "$branch" -- docs/DECISIONS.md docs/decisions | grep -vxF "docs/decisions/$tour-$zone.md" | tr '\n' ' ')"
   [ -z "$decisions" ] || rule_from 2 "décisions écrites ailleurs que dans docs/decisions/$tour-$zone.md (docs/DECISIONS.md ou le fichier d'un autre lot) : $decisions" \
     "déplacer ces lignes dans docs/decisions/$tour-$zone.md (une ligne par choix) ; le portail le liste lui-même dans docs/DECISIONS.md après la fusion"
   git diff --quiet "$base" "$branch" -- scripts/bench/portail-paquet.txt || rule_from 2 "la branche change le paquet en cours (scripts/bench/portail-paquet.txt)" \
@@ -306,7 +383,7 @@ for zone in "$@"; do
     else
       while IFS= read -r line; do
         [ -z "$line" ] || rule_from 2 "rapport de zone refusé : $line" \
-          "dans $report, commité dans la branche : une ligne « tests: <filtres Gradle> » (ou « tests: aucun : <raison> ») et la liste des chemins, une ligne « chemin: <écran> | test: Classe#méthode » par endroit, chaque test un @Test de app/src/test ; pour chaque rejeu ajouté à rejeux/, sa dernière ligne « <id> : oracle tenu » (rejeu-defauts.sh, joué avec la correction)"
+          "dans $report, commité dans la branche : une ligne « tests: <filtres Gradle> » (ou « tests: aucun : <raison> ») et la liste des chemins, une ligne « chemin: <écran> | test: Classe#méthode » par endroit, chaque test un @Test de app/src/test (ou, pour un endroit du banc, « test: scripts/…/test_x.py » ou .sh, un test présent dans la branche) ; pour chaque rejeu ajouté à rejeux/, sa dernière ligne « <id> : oracle tenu » (rejeu-defauts.sh, joué avec la correction)"
       done <<< "$why"
     fi
     # AUDIT-ULTRA §13.9 (from batch 4): a blocking or grave fix adds its replay (rapport-zone.py --corrections).
@@ -323,6 +400,8 @@ for zone in "$@"; do
     # (rapport-zone.py --tuto). A lot outside the tutorial zone: not a word.
     if why="$(python3 -I scripts/bench/rapport-zone.py --tuto "$branch" "$report" "base:$base" "tete:$head" "tour:$tour")"; then
       [ -z "$why" ] || ok "tuto : le lot touche au tuto, siège(s) de contrôle acceptés (${why#tuto: })"
+    elif [ "${PS_JUGE_BOOST:-}" = 1 ]; then
+      ok "tuto : siège de contrôle reporté à la grande vérification de fin (PS_JUGE_BOOST, mode boost)"
     else
       while IFS= read -r line; do
         [ -z "$line" ] || rule_from 7 "lot du tuto sans son siège de contrôle : $line" \
@@ -338,6 +417,63 @@ for zone in "$@"; do
         "dans docs/audits/ultra/corrections.tsv, le lot n'écrit que « tenté » (avec son commit et sa preuve dans la colonne test : l'id du rejeu, ou Classe#méthode) ; « rejoué », le portail le pose lui-même après la fusion quand la preuve tient ; « constaté », le chef d'après la ligne « corrigé » d'un siège de contrôle ; la phrase d'acceptation et le siège d'origine restent ceux du trieur"
     done <<< "$why"
   fi
+  # PLAN-TOUR-10 § 9.2, G3 (from batch 10): one file, one open lot (scripts/bench/lots-ouverts.sh).
+  if [ -x scripts/bench/lots-ouverts.sh ] && ! why="$(scripts/bench/lots-ouverts.sh "$tour" --base "$head" --branche "$branch" 2>&1)"; then
+    rule_from 10 "${why#lots-ouverts : }" "un fichier = un seul lot ouvert : le second lot attend l'entrée du premier, ou retire ce fichier de sa liste"
+  fi
+  # G4 and G11 (from batch 10, rule « lot-fichiers »): only for lots whose base's pre-flight already holds the rule;
+  # a branch in flight when the rule came is only told. (grep reads to the end: « -q » left early, git died of it and,
+  # with pipefail, a refusal became a mere « seulement dit », one run in a few.)
+  flight=""
+  git show "$base:scripts/bench/pre-vol.sh" 2>/dev/null | grep -F 'rule « lot-fichiers »' >/dev/null || flight=" (branche en vol, partie avant la règle : seulement dit)"
+  rule_lot() { if [ -n "$flight" ]; then warn "$1$flight" "$2"; else rule_from 10 "$1" "$2"; fi; }
+  report_text="$(git show "$branch:$report" 2>/dev/null)" || report_text=""
+  # G4: every file of the diff (docs/ excepted) is on the report's « fichiers: » line(s): paths, folders « dir/ » or
+  # patterns « src/*.kt », separated by commas or spaces.
+  listed="$(printf '%s\n' "$report_text" | sed -n 's/^[-* ]*[Ff]ichiers *: *//p' | tr ',`' '  ' | tr -s ' ' '\n' | grep .)"
+  changed_files="$(git diff --name-only --no-renames "$base" "$branch" | grep -v '^docs/')"
+  if [ -n "$changed_files" ] && [ -z "$listed" ]; then
+    rule_lot "pas de ligne « fichiers: » dans $report : la liste des fichiers du lot n'est pas écrite" \
+      "ajouter « fichiers: <chemin>, <dossier/>, … » (les fichiers de la fiche) dans $report, commité dans la branche"
+  elif [ -n "$changed_files" ]; then
+    outside=""
+    while IFS= read -r f; do
+      hit=0
+      while IFS= read -r pat; do
+        # shellcheck disable=SC2053
+        if [ "$f" = "$pat" ] || { [ "${pat%/}" != "$pat" ] && [ "${f#"$pat"}" != "$f" ]; } || [[ "$f" == $pat ]]; then hit=1; break; fi
+      done <<< "$listed"
+      [ "$hit" -eq 1 ] || outside="$outside $f"
+    done <<< "$changed_files"
+    [ -z "$outside" ] || rule_lot "fichier(s) hors de la liste « fichiers: » du rapport :$outside" \
+      "retirer ces changements de la branche, ou écrire « bloqué » au chef : il réécrit la fiche (hors liste, on ne touche à rien)"
+  fi
+  # G11: a lot that touches engine/ writes what it measured before (« mesure avant: »). (grep reads to the end, as above.)
+  if [ -n "$(git diff --name-only --no-renames "$base" "$branch" -- engine/)" ] && ! printf '%s\n' "$report_text" | grep -iE '^[-* ]*mesure avant *:' >/dev/null; then
+    rule_lot "le lot touche engine/ sans ligne « mesure avant: » dans $report" \
+      "mesurer AVANT de changer le moteur (scripts/live-bench.sh, export, test du moteur) et écrire « mesure avant: <ce qui a été mesuré, chiffre> » dans $report"
+  fi
+  # G6 (at once): no audio outside the white list, no file over 5 MB, no secret in an added line. Our own check:
+  # gitleaks (MIT), git-secrets and trufflehog are not installed here nor in the CI and know nothing of audio files.
+  # White list (frozen 2026-12-01): audio the integration already tracks, and docs/sons/kicks-libres/ (eq/kicks-libres-moteur).
+  # (A file only moved, not one byte changed, brings nothing the integration does not hold already; a copy is refused.)
+  moved="$(git -c core.quotePath=false diff --name-only -M100% --diff-filter=R "$base" "$branch")"
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    ! grep -qxF -- "$f" <<< "$moved" || continue
+    size="$(git cat-file -s "$branch:$f" 2>/dev/null || echo 0)"
+    [ "$size" -le 5242880 ] || bad "fichier de plus de 5 Mo : $f ($((size / 1048576)) Mo)" "le retirer de la branche et de son historique : le dépôt est public, rien de lourd n'y entre"
+    case "${f,,}" in
+      *.wav|*.mp3|*.flac|*.zip)
+        if ! git cat-file -e "$head:$f" 2>/dev/null && [ "${f#docs/sons/kicks-libres/}" = "$f" ]; then
+          bad "fichier audio hors liste blanche : $f" "le retirer de la branche et de son historique : dépôt public, jamais une chanson de Benjamin, un son de pack ou un nom de vendeur"
+        fi ;;
+    esac
+  done < <(git -c core.quotePath=false diff --name-only --no-renames --diff-filter=AM "$base" "$branch")
+  secret_re='gh''p_[A-Za-z0-9]{36}|-----BEGIN [A-Z ]*PRIVATE ''KEY-----|SIGNING_''PASSWORD *[=:] *["'"'"']?[^$"'"'"'[:space:]{]{6,}'
+  secret="$(git diff "$base" "$branch" | grep '^+' | grep -v '^+++' | grep -cE "$secret_re")"
+  [ "$secret" -eq 0 ] || bad "motif de secret dans $secret ligne(s) ajoutée(s) (jeton GitHub, clé privée ou SIGNING_PASSWORD écrit en clair)" \
+    "retirer la ligne de la branche ET de son historique, puis changer ce secret : le dépôt est public"
   links="$(git ls-tree -r "$branch" | awk '$1 == "120000" {print $4}' | tr '\n' ' ')"
   [ -z "$links" ] || bad "lien(s) symbolique(s) commité(s) : $links" "git rm --cached ces liens (les sous-modules liés de l'atelier ne se committent jamais)"
 
@@ -367,6 +503,27 @@ for zone in "$@"; do
     if [ -z "$(git ls-tree --name-only "$tree:docs/audits/ultra/rejeux" 2>/dev/null | grep -v '^_')" ]; then
       bad "plus aucun rejeu dans docs/audits/ultra/rejeux/ après la fusion" "garder au moins un rejeu : le portail annule une fusion qui les retire tous"
     fi
+    # The CI's « Quick checks » run shards.py selftest and policy: a new seat missing from KNOWN_SKIPS was seen only
+    # there (2026-12-10 paquet 9, 2026-12-14 EC17-S17). Played here on the merged tree, extracted to a scratch folder;
+    # only the paths the tree holds are extracted (git archive refuses a path it does not find).
+    shpaths=""
+    for p in scripts/ci app/src/test .github; do git cat-file -e "$tree:$p" 2>/dev/null && shpaths="$shpaths $p"; done
+    shtmp="$(mktemp -d)"
+    # shellcheck disable=SC2086 # the paths are word-split on purpose
+    if git cat-file -e "$tree:scripts/ci/shards.py" 2>/dev/null \
+        && git archive "$tree" $shpaths | tar -x -C "$shtmp" 2>/dev/null; then
+      for sub in selftest policy; do
+        if shout="$(python3 -I "$shtmp/scripts/ci/shards.py" "$sub" 2>&1)"; then
+          ok "scripts/ci/shards.py $sub"
+        else
+          bad "scripts/ci/shards.py $sub rouge après la fusion : $(printf '%s\n' "$shout" | grep -m1 -i 'fail\|error\|missing' | cut -c1-200)" \
+            "un siège neuf (HumanTester concret) va dans KNOWN_SKIPS, daté, dans le même commit que le test (procuration de Benjamin, 2026-12-15)"
+        fi
+      done
+    else
+      warn "scripts/ci/shards.py introuvable après la fusion : selftest et policy non joués"
+    fi
+    rm -rf "$shtmp"
     # The team's targeted tests ran on an older base when the integration's code has moved since.
     if [ "$behind" -gt 0 ] && ! git diff --quiet "$base" "$head" -- . ':!docs'; then
       if [ "$early" -eq 1 ]; then

@@ -1,0 +1,11 @@
+{
+  "« %s » était abîmé : il est revenu, repris de sa dernière sauvegarde.": "‘%s’ was beschadigd: het nummer is terug, uit de laatste back-up.",
+  "Huit prises gardées : la plus ancienne (« %s ») est oubliée.": "Acht opnames bewaard: de oudste (“%s”) wordt vergeten.",
+  "Mise à jour annulée.": "Update geannuleerd.",
+  "Pas assez de place pour la mise à jour : libère de la place sur ton téléphone, puis réessaie.": "Niet genoeg ruimte voor de update: maak ruimte vrij op je telefoon en probeer het opnieuw.",
+  "Ton téléphone a bloqué la mise à jour : autorise BenStudio à installer des applis dans ses réglages, puis réessaie.": "Je telefoon heeft de update geblokkeerd: sta BenStudio in de instellingen toe apps te installeren en probeer het opnieuw.",
+  "Cette mise à jour ne va pas avec ton téléphone ou avec ta version de BenStudio : garde ta version, elle marche toujours.": "Deze update past niet bij je telefoon of bij je versie van BenStudio: houd je versie, die werkt nog steeds.",
+  "La mise à jour ne s'est pas installée : vérifie ta connexion, puis réessaie.": "De update is niet geïnstalleerd: controleer je verbinding en probeer het opnieuw.",
+  "« %s » est revenu dans tes morceaux.": "‘%s’ staat weer bij je nummers.",
+  "Remettre le morceau": "Nummer terugzetten"
+}

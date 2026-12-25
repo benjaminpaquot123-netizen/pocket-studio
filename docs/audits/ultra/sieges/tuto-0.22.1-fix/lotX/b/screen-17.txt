@@ -1,0 +1,31 @@
+Écran 17 (900x1509)
+dessin @ 450,754
+dessin @ 450,678
+texte « مقام المقطوعة » @ 493,750
+texte « إغلاق » @ 67,750
+texte « نغمة المقطوعة: فا · Phrygian » @ 756,831
+texte « السلّم » @ 854,894
+bouton « كبير » @ 831,963
+bouton « صغير » @ 726,963
+bouton « Dorian » @ 599,963
+bouton « خماسي صغير » @ 436,963
+bouton « خماسي كبير » @ 258,963
+bouton « Blues » @ 108,963
+bouton ✓ « Phrygian » [sélectionné] @ 796,1044
+bouton « صغير هارموني » @ 615,1044
+texte « المفتاح » @ 847,1113
+bouton « دو » @ 837,1182
+bouton « دو♯ » @ 744,1182
+bouton « ري » @ 652,1182
+bouton « مي♭ » @ 559,1182
+bouton « مي » @ 464,1182
+bouton ✓ « فا » [sélectionné] @ 375,1182
+bouton « فا♯ » @ 285,1182
+bouton « صول » @ 184,1182
+bouton « لا♭ » @ 86,1182
+bouton « لا » @ 837,1263
+bouton « سي♭ » @ 741,1263
+bouton « سي » @ 640,1263
+image (rond coché) @ 841,1347
+texte « نجحت! تم اختيار لون المقطوعة. » @ 668,1347
+bouton « العودة إلى الدرس » @ 450,1434

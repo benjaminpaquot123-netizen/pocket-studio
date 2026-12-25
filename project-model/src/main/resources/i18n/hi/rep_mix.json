@@ -1,0 +1,9 @@
+{
+  "Tu recevras un fichier %1$s par piste, sur tout le morceau : %2$s.": "तुम्हें पूरे गाने की, हर ट्रैक की एक %1$s फ़ाइल मिलेगी: %2$s।",
+  "Tu recevras un fichier %1$s par piste, sur %2$s : %3$s.": "तुम्हें %2$s की, हर ट्रैक की एक %1$s फ़ाइल मिलेगी: %3$s।",
+  "Tu recevras un fichier %s par piste qui joue.": "तुम्हें बजने वाले हर ट्रैक की एक %s फ़ाइल मिलेगी।",
+  "Aucun fichier à recevoir : toutes les pistes sont vides ou coupées.": "कोई फ़ाइल नहीं मिलेगी: सभी ट्रैक ख़ाली या चुप हैं।",
+  "Avec ce choix, l'export passe de %1$s à %2$s.": "इस विकल्प से एक्सपोर्ट %1$s से %2$s हो जाता है।",
+  "couper": "बंद करो",
+  "aucune de tes pistes n'y joue": "यहाँ तुम्हारा कोई ट्रैक नहीं बजता"
+}

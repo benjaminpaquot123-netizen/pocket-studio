@@ -74,8 +74,12 @@ import com.pocketstudio.model.guide.GuideTrack
 import com.pocketstudio.model.guide.guideText
 import com.pocketstudio.model.guide.guideTracks
 import com.pocketstudio.model.guide.shownName
+import com.pocketstudio.model.Macros
+import com.pocketstudio.model.i18n.listComma
+import com.pocketstudio.model.i18n.percent
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
+import com.pocketstudio.ui.fadingEdges
 import com.pocketstudio.model.layersOf
 import com.pocketstudio.model.sceneLabel
 import com.pocketstudio.model.sceneTitle
@@ -236,12 +240,17 @@ private fun WhenColumn(sheet: GuideSheet, partNames: List<String>, actions: Trac
                 modifier = Modifier.testTag("track_sheet_plays"),
             )
             // One box per part, in the song's order, on a line that scrolls (a long song has 40 or 50).
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("track_sheet_parts"), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            // Tour 10, MISC-22 / mo7: a cut line fades at its edge and says how many boxes are past it.
+            val scroll = rememberScrollState()
+            Row(
+                Modifier.fillMaxWidth().fadingEdges(scroll).horizontalScroll(scroll).testTag("track_sheet_parts"),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
                 sheet.parts.forEachIndexed { i, on ->
                     val label = partNames.getOrNull(i).orEmpty()
                     val shape = RoundedCornerShape(8.dp)
                     Column(
-                        Modifier.width(56.dp).heightIn(min = 56.dp).clip(shape)
+                        Modifier.width(PART_BOX).heightIn(min = 56.dp).clip(shape)
                             .background(if (on) Neon.Cyan.copy(alpha = 0.85f) else Neon.SurfaceHigh.copy(alpha = 0.5f))
                             .border(1.dp, if (on) Neon.Cyan else Neon.Outline, shape)
                             // Fix 2, n° 7 (« règle partout »): a checkbox says whether it is ticked.
@@ -261,10 +270,27 @@ private fun WhenColumn(sheet: GuideSheet, partNames: List<String>, actions: Trac
                     }
                 }
             }
+            val box = with(androidx.compose.ui.platform.LocalDensity.current) { (PART_BOX + 4.dp).toPx() }
+            // Before the first layout maxValue is Int.MAX_VALUE: show nothing until it is measured.
+            val hidden by remember(scroll, box) {
+                androidx.compose.runtime.derivedStateOf {
+                    if (scroll.maxValue == Int.MAX_VALUE || !scroll.canScrollForward) 0
+                    else kotlin.math.ceil((scroll.maxValue - scroll.value) / box).toInt().coerceAtLeast(1)
+                }
+            }
+            if (hidden > 0) {
+                Text(
+                    "→ " + trCount(hidden, "1 autre", "%d autres"), style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary,
+                    maxLines = 1, modifier = Modifier.align(Alignment.End).testTag("track_sheet_parts_more"),
+                )
+            }
         }
         sheet.advice?.let { Text(tr("Le style conseille : %s", guideText(it)), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary) }
     }
 }
+
+/** A part's box on the « Quand » line. */
+private val PART_BOX = 56.dp
 
 /** « Quel effet et combien »: the chain in the order the sound goes through it, each effect's start value and why; the sends. */
 @Composable
@@ -272,7 +298,13 @@ private fun ChainColumn(sheet: GuideSheet, actions: TrackSheetActions) {
     val simple = com.pocketstudio.app.settings.observedSettings().simpleMode
     NeonCard(Modifier.testTag("track_sheet_chain")) {
         SectionLabel(tr("Quel effet et combien"), foldKey = "sheet.chain")
-        if (sheet.chain.isEmpty()) Text(tr("Aucun effet : le son passe tel quel."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
+        val reverb = (sheet.sends.getOrElse(0) { 0f } * 100).roundToInt()
+        val echo = (sheet.sends.getOrElse(1) { 0f } * 100).roundToInt()
+        // GUIDE-EFFET: with some reverb or echo sent, « le son passe tel quel » was false: the sends' line below says it all.
+        val untouched = macrosTurned(sheet.macros).isEmpty()
+        if (sheet.chain.isEmpty() && !(untouched && (reverb > 0 || echo > 0))) {
+            Text(noEffectWords(sheet.macros), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
+        }
         sheet.chain.forEachIndexed { n, e ->
             Column(Modifier.fillMaxWidth().testTag("track_sheet_effect_$n"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -288,12 +320,28 @@ private fun ChainColumn(sheet: GuideSheet, actions: TrackSheetActions) {
                 if (notes.isNotEmpty()) Text(notes.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.padding(start = 24.dp))
             }
         }
-        val reverb = (sheet.sends.getOrElse(0) { 0f } * 100).roundToInt()
-        val echo = (sheet.sends.getOrElse(1) { 0f } * 100).roundToInt()
         Text(tr("Envois : réverbe %1\$d %%, écho %2\$d %%", reverb, echo), style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("track_sheet_sends"))
         actions.effects?.let { OutlinedButton(onClick = it, modifier = Modifier.heightIn(min = 48.dp).testTag("track_sheet_effects")) { Text(tr("Régler les effets")) } }
     }
 }
+
+/**
+ * What the sheet says of a chain with no effect. TUTOA-48: « Petite pièce », « Croustillant », « Distorsion » and « Sous
+ * l'eau » add none and turn the track's [macros] only: « Aucun effet » beside « C'est la chaîne « Petite pièce » » was false.
+ */
+internal fun noEffectWords(macros: List<Float>): String {
+    // The words of Macros.NAMES, in its order, written out: the catalogue's test reads them here.
+    val names = listOf(tr("Couleur"), tr("Saleté"), tr("Mouvement"), tr("Espace"))
+    val turned = macrosTurned(macros)
+    if (turned.isEmpty()) return tr("Aucun effet : le son passe tel quel.")
+    return tr("Pas d'effet ajouté ; ces réglages changent le son : %s.", turned.joinToString(listComma()) { (i, v) -> names[i] + " " + percent(percentOf(v)) })
+}
+
+/** The [macros] away from their start value, as the screen writes them (whole percents). */
+private fun macrosTurned(macros: List<Float>): List<IndexedValue<Float>> =
+    macros.withIndex().filter { (i, v) -> i < Macros.DEFAULTS.size && percentOf(v) != percentOf(Macros.DEFAULTS[i]) }
+
+private fun percentOf(v: Float): Int = (v * 100).roundToInt()
 
 /** « Combien de fois »: one chain for the song (the ready-made one it is), the curves that move the track, part by part. */
 @Composable
@@ -512,6 +560,9 @@ data class LayersEditorUi(
     val favorites: Favorites = Favorites(),
 )
 
+/** The name the layers editor gives the track's own sound (its first card and its title). */
+internal fun layersOwnSound(t: com.pocketstudio.model.InstrumentTrack): String = com.pocketstudio.app.synth.trackSoundName(t)
+
 /** A sound being chosen: for a new layer of [role] ([index] null), or for layer [index]. */
 private data class Picking(val role: String?, val index: Int?)
 
@@ -589,7 +640,7 @@ private fun OwnSoundCard(ui: LayersEditorUi, actions: LayersEditorActions) {
 @Composable
 private fun AloneChip(on: Boolean, tag: String, toggle: () -> Unit) {
     FilterChip(
-        selected = on, onClick = toggle, label = { Text(if (on) tr("Seule ✓") else tr("Écouter seule")) }, colors = pillColors(Neon.Acid),
+        selected = on, onClick = toggle, label = { Text(if (on) tr("Seule ✓") else tr("Écouter seule")) }, colors = pillColors(),
         modifier = Modifier.heightIn(min = 48.dp).testTag(tag),
     )
 }
@@ -598,7 +649,7 @@ private fun AloneChip(on: Boolean, tag: String, toggle: () -> Unit) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LayerCard(i: Int, l: TrackLayer, alone: Boolean, actions: LayersEditorActions, pickSound: () -> Unit) {
-    NeonCard(Modifier.testTag("layer_$i"), accent = if (alone) Neon.Acid else Neon.Outline) {
+    NeonCard(Modifier.testTag("layer_$i"), accent = if (alone) Neon.Cyan else Neon.Outline) {
         SectionLabel(tr("Couche %1\$d · %2\$s", i + 1, Layers.shownTitle(l)), foldKey = "layers.layer")
         Text(
             LayerRole.title(l.role)?.let { roleWhy(l.role) } ?: tr("Joue les mêmes notes que la piste"),
@@ -607,7 +658,7 @@ private fun LayerCard(i: Int, l: TrackLayer, alone: Boolean, actions: LayersEdit
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             AloneChip(alone, "layer_alone_$i") { actions.listen(if (alone) null else i) }
             FilterChip(
-                selected = l.mute, onClick = { actions.setMute(i, !l.mute) }, label = { Text(if (l.mute) tr("Coupée") else tr("Couper")) }, colors = pillColors(Neon.Amber),
+                selected = l.mute, onClick = { actions.setMute(i, !l.mute) }, label = { Text(if (l.mute) tr("Coupée") else tr("Couper")) }, colors = pillColors(),
                 modifier = Modifier.heightIn(min = 48.dp).testTag("layer_mute_$i"),
             )
             OutlinedButton(onClick = pickSound, modifier = Modifier.heightIn(min = 48.dp).testTag("layer_sound_$i")) { Text(tr("Changer le son")) }
@@ -769,7 +820,7 @@ internal fun LayersEditorRoute(vm: RhythmViewModel, track: Int, close: () -> Uni
     DisposableEffect(track) { onDispose { vm.soloLayer(track, null) } }
     val t = project.track(track)
     LayersEditor(
-        LayersEditorUi(DefaultNames.shown(t.name), com.pocketstudio.model.guide.GuideSheets.soundName(t), layers, heard, transport.playing, favorites),
+        LayersEditorUi(DefaultNames.shown(t.name), layersOwnSound(t), layers, heard, transport.playing, favorites),
         LayersEditorActions(
             close = close,
             play = vm::togglePlay,

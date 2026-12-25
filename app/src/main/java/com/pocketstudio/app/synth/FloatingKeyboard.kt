@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package com.pocketstudio.app.synth
 
 import com.pocketstudio.model.i18n.tr
@@ -44,6 +46,10 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.settings.KeyLayout
@@ -100,21 +106,46 @@ internal fun FloatingKeyboard(
                         onDragEnd = { if (dragged > 48.dp.toPx()) onFold(true) },
                     )
                 }
-                Box(Modifier.fillMaxWidth().then(dragToFold).padding(top = 6.dp), contentAlignment = Alignment.Center) {
+                // DIALOG-19 (COQUILLE-6 + RESTES-3): TalkBack names the handle, and a double tap folds the keyboard
+                // (as the drag down does).
+                val handleName = tr("Poignée : glisse vers le bas pour fermer")
+                val foldLabel = tr("Ranger le clavier")
+                Box(
+                    Modifier.fillMaxWidth().then(dragToFold).padding(top = 6.dp).testTag("float_keyboard_handle")
+                        .semantics {
+                            contentDescription = handleName
+                            role = Role.Button
+                            onClick(label = foldLabel) { onFold(true); true }
+                        },
+                    contentAlignment = Alignment.Center,
+                ) {
                     Box(Modifier.width(40.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(Neon.TextSecondary.copy(alpha = 0.5f)))
                 }
-                Row(dragToFold, verticalAlignment = Alignment.CenterVertically) {
+                val title: @Composable (Modifier) -> Unit = { m ->
                     Icon(Icons.Filled.Piano, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(18.dp))
-                    Text(
-                        if (chordPads) tr("  Pads d'accords") else tr("  Clavier"),
-                        style = MaterialTheme.typography.labelLarge, color = Neon.TextPrimary, modifier = Modifier.weight(1f),
-                    )
+                    Text(if (chordPads) tr("  Pads d'accords") else tr("  Clavier"), style = MaterialTheme.typography.labelLarge, color = Neon.TextPrimary, modifier = m)
+                }
+                val octaveAndFold: @Composable () -> Unit = {
                     OctaveControl(octave, actions)
                     IconButton(onClick = { onFold(true) }, modifier = Modifier.testTag("float_keyboard_fold")) {
                         Icon(Icons.Filled.KeyboardArrowDown, contentDescription = tr("Ranger le clavier"))
                     }
                 }
-                if (chordPads) ChordPads(harmony, 12 * (octave + 1), actions.noteOn, actions.noteOff, height = keysHeight)
+                // MISC-12: with big letters the title broke in three beside « Octave 4 »: it has its own line when both do not fit.
+                if (androidx.compose.ui.platform.LocalDensity.current.fontScale >= BIG_LETTERS) {
+                    androidx.compose.foundation.layout.FlowRow(
+                        dragToFold.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) { title(Modifier) }
+                        Row(verticalAlignment = Alignment.CenterVertically) { octaveAndFold() }
+                    }
+                } else {
+                    Row(dragToFold, verticalAlignment = Alignment.CenterVertically) {
+                        title(Modifier.weight(1f))
+                        octaveAndFold()
+                    }
+                }
+                if (chordPads) ChordPads(harmony, 12 * (octave + 1), actions.noteOn, actions.noteOff, height = keysHeight, tag = "float_chord_pads")
                 else PlayKeys(keyLayout, octave, octaves, harmony, english, keyOn, keyOff, keysHeight, tag = "float_keyboard_keys", keyTag = "float_key")
             }
         }

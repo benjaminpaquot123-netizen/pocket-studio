@@ -1,0 +1,5 @@
+{
+ "La copie sur l'appareil n'a pas pu se faire. Garde le fichier par le menu de partage : %s.": "无法复制到设备上。请通过分享菜单保存文件：%s。",
+ "Seul le fichier s'appelle « %1$s » : le morceau garde son nom « %2$s ».": "只有文件叫“%1$s”：歌曲仍保留名称“%2$s”。",
+ "Reprendre ton morceau sur un autre appareil : « Partager » › « Partager le morceau (.zip) » (un .zip avec tous ses sons), puis, sur l'autre appareil, Mes projets › « Importer un morceau (.zip) ».": "在另一台设备上继续你的歌曲：“分享” › “分享歌曲（.zip）”（包含所有声音的 .zip），然后在另一台设备上：我的项目 › “导入歌曲（.zip）”。"
+}

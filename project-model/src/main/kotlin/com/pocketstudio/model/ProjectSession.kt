@@ -134,6 +134,9 @@ class ProjectSession(
     /** How many undo steps there are (to note when a live recording starts). */
     val undoDepth: Int get() = history.undoDepth
 
+    /** Remix code 1215, R2: the step [undo] would take back, as an identity ([History.top]). */
+    val undoTop: Any? get() = history.top
+
     /**
      * Turns the quiet edits made since [before] into one undo step (end of a live recording);
      * [depth]: [undoDepth] when it started, so edits made during it fold into the same step.

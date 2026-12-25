@@ -99,7 +99,6 @@ class HiddenDefectsGuardTest {
      * view; Benjamin had to scroll down to « Réverbe et écho communs » to find it.
      */
     @Test
-    @KnownDefect("CACHE-B20", "« Voir le réglage » leaves the reverb send out of view")
     fun showTheSettingBringsTheReverbSendIntoView() {
         h.start { songWithTracks(); addAutomation(AutoTarget(AutoTarget.SEND, 0, 0)) }
         val i = h.vm.project.value.automation.indexOfFirst { it.target == AutoTarget(AutoTarget.SEND, 0, 0) }
@@ -107,6 +106,9 @@ class HiddenDefectsGuardTest {
         tap("tab_Mix")
         tap("auto_show_$i")
         h.awaitTag("send_0_0")
+        // Tour 10 L3: the spot frame scrolls once laid out (300 ms); look after a second, as a person would.
+        repeat(10) { compose.mainClock.advanceTimeBy(100); compose.waitForIdle() }
+        assertTrue("the send is framed as the curve's control", exists("spot_send_0_0"))
         assertTrue("the drums' effects opened", exists("effects_box_0"))
         assertTrue("« Voir le réglage » leaves the reverb send out of view", compose.onNodeWithTag("send_0_0").isDisplayed())
     }

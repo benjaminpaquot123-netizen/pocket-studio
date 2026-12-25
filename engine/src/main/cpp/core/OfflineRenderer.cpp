@@ -283,8 +283,20 @@ private:
 
 // --- The renderer ---------------------------------------------------------------------------
 
-OfflineRenderer::OfflineRenderer(int sampleRate)
-    : sampleRate_(sampleRate), engine_(std::make_unique<Engine>(sampleRate)), outRate_(sampleRate) {
+namespace {
+// The engine's mixer builds its pool of long effects in Engine's constructor: the size is set
+// for that construction only (this thread, off the audio thread).
+std::unique_ptr<Engine> makeEngine(int sampleRate, OfflineRenderer::Kind kind) {
+    if (kind == OfflineRenderer::Kind::Preview) {
+        LongFxPool::SizeScope light(LongFxPool::kPreview);
+        return std::make_unique<Engine>(sampleRate);
+    }
+    return std::make_unique<Engine>(sampleRate);
+}
+}  // namespace
+
+OfflineRenderer::OfflineRenderer(int sampleRate, Kind kind)
+    : sampleRate_(sampleRate), kind_(kind), engine_(makeEngine(sampleRate, kind)), outRate_(sampleRate) {
     engine_->setCommandBudget(0);  // every command at once: the scheduled ones land on their frame
 }
 

@@ -106,12 +106,16 @@ class HumanRemixJourneyTest : HumanTester("remix-journey") {
 
         // The model comes down, the song is read and separated: each state is on the screen.
         val seen = LinkedHashSet<String>()
+        var looks = 0
         val until = System.currentTimeMillis() + 300_000
         while (SeparationJob.state.value.busy || SeparationJob.state.value == SeparationState.Idle && seen.isEmpty()) {
             assertTrue("the separation never ended", System.currentTimeMillis() < until)
             if (states.isNotEmpty()) seen += states
-            if (centerOf("remix_progress") != null) seen += "progress shown"
-            act("attends 1")
+            // VOIX-REMIX: the first look never counts. On a loaded machine it comes before the page is drawn again.
+            if (looks++ > 0 && centerOf("remix_progress") != null) seen += "progress shown"
+            // « attends » holds until the whole slow work ends (download and separation): it would be the only look.
+            // « regarde » lets the page draw and comes back at once, until the progress has been seen.
+            act(if ("progress shown" in seen) "attends 1" else "regarde")
         }
         sampling.set(false)
         sampler.join()
@@ -144,7 +148,7 @@ class HumanRemixJourneyTest : HumanTester("remix-journey") {
         tap(centerOf("thumb_play"), "■ of the project")
 
         // « Jouer avec le projet »: the song plays along the project.
-        tap(reach("use_${set.id}"), "Jouer avec le projet")
+        tap(reach("use_${set.id}"), "Jouer avec mon morceau")
         // Step 5c: « Mettre … dans mon projet », its choices as they are (the parts read first).
         waitFor("the song in the project") {
             if (project()?.remix?.setId == null) centerOf("import_go")?.let { tap(it, "Mettre dans mon projet") }

@@ -75,13 +75,17 @@ class BugReportViewModel(private val app: Application) : AndroidViewModel(app) {
     init {
         // Pictures of an earlier report the app was closed on: nothing points at them any more.
         val startedAt = System.currentTimeMillis() - 1_000
-        viewModelScope.launch(Dispatchers.IO) { runCatching { shotsDir.listFiles { f -> f.lastModified() < startedAt }?.forEach { it.delete() } } }
+        viewModelScope.launch(Dispatchers.IO) {
+            runCatching { shotsDir.listFiles { f -> f.lastModified() < startedAt }?.forEach { it.delete() } }
+            // A report zip shared earlier: Android's share menu is long done with it.
+            runCatching { File(app.cacheDir, "exports").listFiles { f -> f.name.startsWith(ZIP_PREFIX) && f.lastModified() < startedAt }?.forEach { it.delete() } }
+        }
     }
 
-    /** Opens the sheet from [from] (a word for the journal): the screen is captured first. */
+    /** Opens the sheet from [from] (a word for the journal): the screen is captured first. Only a [crash] given here is in the report. */
     fun request(from: String, crash: String? = null, crashJournal: String? = null) {
         Journal.action("Signaler un bug ($from)")
-        _state.update { it.copy(requested = from, crash = crash ?: it.crash, crashJournal = crashJournal ?: it.crashJournal, attachAuto = crash == null) }
+        _state.update { it.copy(requested = from, crash = crash, crashJournal = crashJournal, attachAuto = crash == null) }
     }
 
     /** The screen behind, captured on the main thread ([screen] null: could not), then the sheet. */
@@ -96,6 +100,9 @@ class BugReportViewModel(private val app: Application) : AndroidViewModel(app) {
     }
 
     fun close() = _state.update { it.copy(open = false, capturing = false, requested = null, message = null) }
+
+    /** The crash (and its journal) taken out of the report. */
+    fun removeCrash() = _state.update { it.copy(crash = null, crashJournal = null) }
 
     fun setText(text: String) = _state.update { it.copy(text = text.take(MAX_TEXT)) }
     fun setAttachAuto(on: Boolean) = _state.update { it.copy(attachAuto = on) }
@@ -160,8 +167,12 @@ class BugReportViewModel(private val app: Application) : AndroidViewModel(app) {
         return all.mapIndexed { i, shot -> shot to "screenshot-${i + 1}.${shot.file.extension.ifBlank { "png" }}" }
     }
 
-    /** report.md's facts, now. */
-    fun input(s: BugReportState = _state.value, project: ReportProject? = runCatching { this.project?.invoke() }.getOrNull()): BugReportInput {
+    /** report.md's facts, now. [projectMissing]: the project was asked for and its file could not be made. */
+    fun input(
+        s: BugReportState = _state.value,
+        project: ReportProject? = runCatching { this.project?.invoke() }.getOrNull(),
+        projectMissing: Boolean = false,
+    ): BugReportInput {
         val shots = zipShots(s).map { (shot, name) ->
             Attachment(
                 name,
@@ -174,7 +185,8 @@ class BugReportViewModel(private val app: Application) : AndroidViewModel(app) {
         }
         val extra = listOfNotNull(
             s.crashJournal?.let { Attachment("journal-plantage.json", "le journal de la session qui s'est fermée d'un coup") },
-            project?.takeIf { s.attachProject }?.let { Attachment("project.json", "le projet « ${it.summary.name} » (sans ses sons)") },
+            if (projectMissing) Attachment("projet", "demandé, mais il n'a pas pu être joint")
+            else project?.takeIf { s.attachProject }?.let { Attachment("project.json", "le projet « ${it.summary.name} » (sans ses sons)") },
         )
         val settings = SettingsStore.state.value
         return BugReportInput(
@@ -217,17 +229,18 @@ class BugReportViewModel(private val app: Application) : AndroidViewModel(app) {
         val s = _state.value
         if (s.busy) return
         val project = runCatching { this.project?.invoke() }.getOrNull()
-        val input = input(s, project)
+        // The project's file first: the report only announces what the zip holds.
+        val projectJson = if (s.attachProject) runCatching { project?.json?.invoke() }.onFailure { Journal.error("projet joint", it) }.getOrNull() else null
+        val input = input(s, project, projectMissing = s.attachProject && projectJson == null)
         val md = BugReportText.markdown(input)
-        val journal = JournalJson.current(listOf("app" to "${input.versionName} (${input.versionCode})", "device" to input.device, "android" to input.android))
-        val projectJson = if (s.attachProject) runCatching { project?.json?.invoke() }.getOrNull() else null
+        val journal = JournalJson.current(listOf("app" to "${input.versionName} (${input.versionCode})", "device" to input.device, "android" to input.android, "language" to input.language))
         val shots = zipShots(s).map { (shot, name) -> BugReportZip.Shot(shot.file, name) }
         _state.update { it.copy(busy = true, message = null) }
         viewModelScope.launch {
             val zip = withContext(Dispatchers.IO) {
                 runCatching {
                     val dir = File(app.cacheDir, "exports")
-                    dir.listFiles { f -> f.name.startsWith("rapport-pocket-studio-") }?.forEach { it.delete() }
+                    dir.listFiles { f -> f.name.startsWith(ZIP_PREFIX) }?.forEach { it.delete() }
                     val extraFiles = listOfNotNull(s.crashJournal?.let { "journal-plantage.json" to it })
                     BugReportZip.write(File(dir, BugReportZip.fileName(input.createdAtMs)), md, journal, shots, projectJson, extraFiles)
                 }.onFailure { Journal.error("rapport", it) }.getOrNull()
@@ -235,23 +248,44 @@ class BugReportViewModel(private val app: Application) : AndroidViewModel(app) {
             val shared = zip != null && WavExporter.share(app, listOf(zip), tr("Envoyer le rapport"), subject = "BenStudio : rapport de bug ${input.versionName}", text = md.take(SHARE_TEXT))
             if (shared) {
                 Journal.action("Rapport partagé")
-                // Sent: the next report starts afresh.
-                s.shots.forEach { it.file.delete() }
-                s.autoShot?.file?.delete()
-                _state.value = BugReportState()
+                sent(s)
             } else {
                 _state.update { it.copy(busy = false, message = tr("Le rapport n'a pas pu être préparé.")) }
             }
         }
     }
 
-    private fun save(bitmap: Bitmap, source: BugShot.Source): BugShot? = runCatching {
-        shotsDir.mkdirs()
-        val id = synchronized(this) { nextId++ }
-        val file = File(shotsDir, "shot-$id-${System.currentTimeMillis()}.png")
-        file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        BugShot(id, file, thumbnail(bitmap), source)
-    }.onFailure { Journal.error("capture", it) }.getOrNull()
+    /** [s] went out: the next report starts afresh, except for the words and the pictures added while it was being made. */
+    private fun sent(s: BugReportState) {
+        s.shots.forEach { it.file.delete() }
+        var auto: BugShot? = null
+        _state.update { now ->
+            val added = now.shots.filterNot { shot -> s.shots.any { it.id == shot.id } }
+            val more = now.text != s.text || added.isNotEmpty() || now.capturing || now.requested != null
+            auto = now.autoShot.takeUnless { more && it?.id != s.autoShot?.id }
+            if (!more) BugReportState()
+            else BugReportState(
+                open = now.open, capturing = now.capturing, requested = now.requested, text = now.text, shots = added,
+                autoShot = now.autoShot.takeIf { auto == null }, attachAuto = now.attachAuto,
+                crash = now.crash.takeIf { it != s.crash }, crashJournal = now.crashJournal.takeIf { it != s.crashJournal },
+            )
+        }
+        s.autoShot?.file?.delete()
+        auto?.file?.delete()
+    }
+
+    /** Writes [bitmap] (a full screen) to the cache, then frees it: only the thumbnail stays in memory. */
+    private fun save(bitmap: Bitmap, source: BugShot.Source): BugShot? = try {
+        runCatching {
+            shotsDir.mkdirs()
+            val id = synchronized(this) { nextId++ }
+            val file = File(shotsDir, "shot-$id-${System.currentTimeMillis()}.png")
+            file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            BugShot(id, file, thumbnail(bitmap), source)
+        }.onFailure { Journal.error("capture", it) }.getOrNull()
+    } finally {
+        bitmap.recycle()
+    }
 
     private fun copyPicked(uri: Uri): BugShot? = runCatching {
         shotsDir.mkdirs()
@@ -266,7 +300,8 @@ class BugReportViewModel(private val app: Application) : AndroidViewModel(app) {
         val id = synchronized(this) { nextId++ }
         val file = File(shotsDir, "picked-$id-${System.currentTimeMillis()}.$ext")
         val input = app.contentResolver.openInputStream(uri) ?: error("no stream")
-        input.use { inp ->
+        // A copy that fails half way leaves nothing behind in the cache.
+        runCatching { input.use { inp ->
             file.outputStream().use { out ->
                 val buf = ByteArray(64 * 1024)
                 var total = 0L
@@ -278,19 +313,23 @@ class BugReportViewModel(private val app: Application) : AndroidViewModel(app) {
                     out.write(buf, 0, n)
                 }
             }
-        }
+        } }.onFailure { file.delete() }.getOrThrow()
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(file.path, bounds)
         var sample = 1
         while (bounds.outHeight / (sample * 2) >= THUMB_HEIGHT) sample *= 2
         val small = BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = sample })
-        BugShot(id, file, small?.let { thumbnail(it) }, BugShot.Source.PICKED)
+        val thumb = small?.let { thumbnail(it) }
+        small?.recycle()
+        BugShot(id, file, thumb, BugShot.Source.PICKED)
     }.onFailure { Journal.error("image ajoutée", it) }.getOrNull()
 
     private fun thumbnail(b: Bitmap): ImageBitmap? = runCatching {
         val h = THUMB_HEIGHT
         val w = (b.width.toFloat() * h / b.height.coerceAtLeast(1)).toInt().coerceAtLeast(1)
-        Bitmap.createScaledBitmap(b, w, h, true).asImageBitmap()
+        val scaled = Bitmap.createScaledBitmap(b, w, h, true)
+        // Already the right size, Android gives [b] itself back: a copy, so that [b] can be freed.
+        (if (scaled === b) b.copy(b.config ?: Bitmap.Config.ARGB_8888, false) else scaled).asImageBitmap()
     }.getOrNull()
 
     override fun onCleared() {
@@ -301,6 +340,7 @@ class BugReportViewModel(private val app: Application) : AndroidViewModel(app) {
     companion object {
         /** Pictures added besides the automatic capture. */
         const val MAX_ADDED = 5
+        const val ZIP_PREFIX = "rapport-pocket-studio-"
         const val MAX_TEXT = 4000
         const val THUMB_HEIGHT = 240
         const val MAX_PICKED_BYTES = 20L * 1024 * 1024

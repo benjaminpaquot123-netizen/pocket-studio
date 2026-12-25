@@ -1,0 +1,8 @@
+{
+  "Stockage plein : libère %d Mo pour le modèle, puis relance.": "Pamięć pełna: zwolnij %d MB na model, potem spróbuj ponownie.",
+  "le serveur ne répond pas comme prévu": "serwer nie odpowiada tak, jak powinien",
+  "Échec du téléchargement : %s. Vérifie ta connexion internet, puis relance.": "Pobieranie nie powiodło się: %s. Sprawdź połączenie z internetem, potem spróbuj ponownie.",
+  "Tes morceaux sont abîmés et ne s'ouvrent plus : la chanson ne peut pas y aller.": "Twoje utwory są uszkodzone i już się nie otwierają: piosenka nie może tam trafić.",
+  "Ce morceau est abîmé et ne s'ouvre plus : la chanson ne peut pas y aller.": "Ten utwór jest uszkodzony i już się nie otwiera: piosenka nie może tam trafić.",
+  "« %s » est prête : touche pour l'ouvrir.": "Piosenka „%s” jest gotowa: dotknij, żeby otworzyć."
+}

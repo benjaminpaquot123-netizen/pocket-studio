@@ -2,6 +2,8 @@
 
 package com.pocketstudio.app.mixer
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.draw.alpha
 import com.pocketstudio.model.i18n.inSentence
 import com.pocketstudio.ui.ScaledAlertDialog
 
@@ -9,7 +11,10 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
+import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -82,10 +87,13 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.PointerInputChange
+import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.help.Glossary
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.AutomationLane
@@ -135,7 +143,7 @@ data class AutomationUi(
     val preferredCh: Int = -1,
     /** Phase 37: where each part of the song starts (bar) and its name, drawn along the song's curves. */
     val parts: List<Pair<Int, String>> = emptyList(),
-    /** Audit 06: steps of the part shown (its longest loop, at most a curve's 64); 0: the drums' [steps]. */
+    /** Audit 06: steps of the part shown (its longest loop, at most a curve's 128); 0: the drums' [steps]. */
     val partSteps: Int = 0,
     /** The step from the part's start, -1 when stopped (curves over the whole part): read when drawn. */
     val playPartStep: (() -> Int)? = null,
@@ -390,6 +398,9 @@ private val ZOOMS = listOf(1, 2, 4, 8)
 
 /** The curve's height, and the width of its value scale. */
 private val CURVE_HEIGHT = 136.dp
+
+/** F127: how far under the curve a finger still draws (and the page does not scroll). */
+private val CURVE_EDGE = 14.dp
 private val AXIS_WIDTH = 56.dp
 
 @Composable
@@ -409,11 +420,14 @@ fun AutomationCard(
     }
     // A curve asked for from elsewhere (« Ce qui joue », the timeline) takes the light: this one is forgotten.
     LaunchedEffect(ui.focusLane) { if (ui.focusLane >= 0) { spot = null; awaiting = null } }
-    val spotIndex = if (ui.focusLane >= 0) -1 else spot?.let { s -> ui.lanes.indexOf(s.lane) } ?: -1
+    // Tour 11 G2d: found by its target, not by equality: the first stroke changes the lane's
+    // values, and the note above it went with the first touch (everything below jumped up).
+    val spotIndex = if (ui.focusLane >= 0) -1 else spot?.let { s -> ui.lanes.indexOfFirst { it.target == s.lane.target } } ?: -1
     val shown = if (spotIndex >= 0) ui.copy(focusLane = spotIndex) else ui
     NeonCard(accent = Neon.Amber, modifier = modifier.testTag("automation")) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            SectionLabel(tr("Courbes"), Modifier.weight(1f), color = Neon.Amber, help = Glossary.AUTOMATION)
+        // REV-249: at 200 % in German « Aufnehmen » left « KURVEN » 27 dp; the record chip then goes under the title.
+        FlowRow(itemVerticalAlignment = Alignment.CenterVertically) {
+            SectionLabel(tr("Courbes"), Modifier.weight(1f).widthIn(min = 120.dp), color = Neon.Amber, help = Glossary.AUTOMATION)
             FilterChip(
                 selected = ui.recording, onClick = actions.toggleRecord,
                 label = { Text(tr("Enregistrer")) },
@@ -488,7 +502,10 @@ internal fun LaneBlock(
     asked: Any? = null,
 ) = com.pocketstudio.ui.LeftToRight {
     val focus = remember { BringIntoViewRequester() }
-    LaunchedEffect(ui.focusLane, asked) { if (ui.focusLane == i) focus.bringIntoView() }
+    // Lot REP-T17-MIX, T17-32: a lane taller than the screen left the grid « Nouvelle courbe : dessine-la » speaks of under
+    // the edge: the grid itself comes last, on screen whatever the lane's height.
+    val grid = remember { BringIntoViewRequester() }
+    LaunchedEffect(ui.focusLane, asked) { if (ui.focusLane == i) { focus.bringIntoView(); grid.bringIntoView() } }
     val lit = ui.focusLane == i
     val shape = RoundedCornerShape(12.dp)
     val song = lane.mode == AutomationLane.SONG
@@ -567,20 +584,36 @@ internal fun LaneBlock(
         val part = ui.partSteps.coerceAtMost(AutomationLane.STEPS)
         if (!song && loopSteps != null && (part > ui.steps || own)) {
             fun length(steps: Int) = if (ui.stepsPerBar > 0 && steps % ui.stepsPerBar == 0) com.pocketstudio.app.ui.barsShort(steps / ui.stepsPerBar) else com.pocketstudio.model.i18n.trCount(steps, "1 pas", "%d pas")
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                FilterChip(selected = !own, onClick = { loopSteps(i, 0) }, label = { Text(tr("Sur la batterie · %s", length(ui.steps))) },
+            // F130: the options say whose curve they shape (« Pour : Rhodes »); « Sur la batterie » only for the drums' own
+            // curves, another track's says the loop's length (« Sur 1 mesure. »).
+            val ch = lane.target.ch
+            val drums = ch == 0 || com.pocketstudio.model.Mixer.isPad(ch)
+            val bars = if (ui.stepsPerBar > 0 && ui.steps % ui.stepsPerBar == 0) ui.steps / ui.stepsPerBar else 0
+            val drumLoop = when {
+                drums || bars == 0 -> tr("Sur la batterie · %s", length(ui.steps))
+                else -> com.pocketstudio.model.i18n.trCount(bars, "Sur 1 mesure.", "Sur %d mesures.")
+            }
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(tr("Pour : %s", laneOwner(lane.target, strips).first), Modifier.testTag("auto_len_for_$i"),
+                    style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary)
+                FilterChip(selected = !own, onClick = { loopSteps(i, 0) }, label = { Text(drumLoop) },
                     modifier = Modifier.testTag("auto_len_drums_$i"))
                 FilterChip(selected = own, onClick = { loopSteps(i, maxOf(part, ui.steps)) }, label = { Text(tr("Sur toute la partie · %s", length(if (own) lane.loopSteps else maxOf(part, ui.steps)))) },
                     modifier = Modifier.testTag("auto_len_part_$i"))
             }
         }
         // Phase 37: along the song, a point a bar or a point a beat (a quarter of a bar in 4/4).
+        // C18-morceau-36: in 3/4 a beat is a third of the bar: the fraction is said in 4/4 only.
+        val quarter = ui.stepsPerBar == 16
         val resolution = actions.setResolution
         if (song && resolution != null) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 FilterChip(selected = !lane.songPerBeat, onClick = { resolution(i, false) }, label = { Text(tr("1 point par mesure")) },
                     modifier = Modifier.testTag("auto_res_bar_$i"))
-                FilterChip(selected = lane.songPerBeat, onClick = { resolution(i, true) }, label = { Text(tr("1 point par temps (¼ de mesure)")) },
+                FilterChip(selected = lane.songPerBeat, onClick = { resolution(i, true) }, label = { Text(if (quarter) tr("1 point par temps (¼ de mesure)") else tr("1 point par temps")) },
                     modifier = Modifier.testTag("auto_res_beat_$i"))
             }
         }
@@ -589,18 +622,12 @@ internal fun LaneBlock(
                 !song && lane.mode == AutomationLane.PER_SCENE -> tr("Pas de la partie %s (chaque partie a les siens).", com.pocketstudio.model.Scene.NAMES.getOrElse(ui.scene) { "?" })
                 !song -> tr("La même courbe à chaque tour de boucle (%d pas).", count)
                 ui.songBars == 0 -> tr("Morceau vide : la courbe suit les mesures depuis le début de la lecture.")
+                lane.songPerBeat && !quarter -> tr("Une valeur par temps sur tout le morceau ; elle glisse d'un point à l'autre.")
                 lane.songPerBeat -> tr("Une valeur par temps (¼ de mesure) sur tout le morceau (%d mesures) ; elle glisse d'un point à l'autre.", bars)
                 else -> tr("Une valeur par mesure sur tout le morceau (%d mesures) ; elle glisse d'un point à l'autre.", bars)
             },
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
-        // A loop repeats every bar or so: a change over a part of the song is the song's curve.
-        if (!song && ui.songBars > 0 && !lane.hasPoints) {
-            Text(
-                tr("Pour changer ce réglage sur une partie du morceau (plus fort au début…), choisis « Morceau »."),
-                style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("auto_song_tip_$i"),
-            )
-        }
         var chosenTool by rememberSaveable(i) { mutableIntStateOf(TOOL_DRAW) }
         val tool = if (!song && chosenTool == TOOL_ZONE) TOOL_DRAW else chosenTool
         var zoom by rememberSaveable(i, song) { mutableIntStateOf(if (song && count > 32) 2 else 1) }
@@ -625,10 +652,10 @@ internal fun LaneBlock(
                 actions.edit(i, null) { l, p -> if (l.mode == AutomationLane.SONG) l.withSongSmoothed() else l.withStepsSmoothed(p.scene) }
             },
         )
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.bringIntoViewRequester(grid), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row {
-                ValueAxis(lane.target, channels, master)
                 CurveEditor(
+                    lead = { ValueAxis(lane.target, channels, master) },
                     tag = if (song) "song_lane_${lane.target.pack()}" else "lane_${lane.target.pack()}",
                     count = count, first = first, visible = visible, song = song, values = values, curve = curve,
                     beat = if (song) perBar else 4, bar = if (song) perBar * 4 else ui.stepsPerBar,
@@ -650,12 +677,15 @@ internal fun LaneBlock(
                     modifier = Modifier.weight(1f),
                 )
             }
+            // F129: a loop said in bars (« 4 mes. ») is counted in bars under its curve too, as a song; beats only
+            // while a bar or less is in sight.
+            val loopBar = ui.stepsPerBar.takeIf { !song && it > 0 && count % it == 0 && visible > it }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    if (song) tr("mesure") else tr("temps"), Modifier.width(AXIS_WIDTH).padding(end = 4.dp),
-                    style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 1, textAlign = TextAlign.End,
+                com.pocketstudio.ui.FitText(
+                    if (song || loopBar != null) tr("mesure") else tr("temps"), Modifier.width(AXIS_WIDTH).padding(end = 4.dp).testTag("auto_time_unit_$i"),
+                    style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 1, textAlign = TextAlign.End, min = 7.sp,
                 )
-                TimeAxis(song, first, visible, perBar, Modifier.weight(1f))
+                TimeAxis(song || loopBar != null, first, visible, loopBar ?: perBar, Modifier.weight(1f).testTag("auto_time_$i"))
             }
             // Phase 37: the parts' names under the song's curve, where each starts (« B · Drop »).
             if (song && ui.parts.isNotEmpty()) {
@@ -665,6 +695,20 @@ internal fun LaneBlock(
                     PartAxis(ui.parts, first, visible, perBar, Modifier.weight(1f).testTag("auto_parts_$i"))
                 }
             }
+        }
+        // A loop repeats every bar or so: a change over a part of the song is the song's curve. Lot REP-T17-MIX, T17-26: said
+        // under the grid: above it, the sentence gone at the first point pulled the grid up from under the finger.
+        // Once shown, its place is kept, blank and unsaid: in the « Automatiser » sheet, held by its foot, a line gone under
+        // the grid brings the grid down.
+        val tip = !song && ui.songBars > 0 && !lane.hasPoints
+        var tipPlace by remember(song, lane.target) { mutableStateOf(tip) }
+        androidx.compose.runtime.SideEffect { if (tip) tipPlace = true }
+        if (tip || (tipPlace && !song)) {
+            Text(
+                tr("Pour changer ce réglage sur une partie du morceau (plus fort au début…), choisis « Morceau »."),
+                style = MaterialTheme.typography.bodySmall, color = Neon.Amber,
+                modifier = if (tip) Modifier.testTag("auto_song_tip_$i") else Modifier.alpha(0f).clearAndSetSemantics {},
+            )
         }
     }
 }
@@ -720,9 +764,10 @@ private fun ValueAxis(t: AutoTarget, channels: List<Channel>, master: List<Inser
         Modifier.width(AXIS_WIDTH).height(CURVE_HEIGHT).padding(end = 4.dp).testTag("auto_scale_${t.pack()}"),
         verticalArrangement = Arrangement.SpaceBetween, horizontalAlignment = Alignment.End,
     ) {
-        Text(automationValueText(t, 1f, channels, master), style = style, color = ink, maxLines = 1, softWrap = false)
-        Text(if (t.isOnOff) "" else automationValueText(t, 0.5f, channels, master), style = style, color = ink, maxLines = 1, softWrap = false)
-        Text(automationValueText(t, 0f, channels, master), style = style, color = ink, maxLines = 1, softWrap = false)
+        // F128: each value whole (« 18,0 kHz », not « 18,0 kH »): smaller letters rather than a cut.
+        com.pocketstudio.ui.FitText(automationValueText(t, 1f, channels, master), style = style, color = ink, maxLines = 1, min = 6.sp, textAlign = TextAlign.End)
+        com.pocketstudio.ui.FitText(if (t.isOnOff) "" else automationValueText(t, 0.5f, channels, master), style = style, color = ink, maxLines = 1, min = 6.sp, textAlign = TextAlign.End)
+        com.pocketstudio.ui.FitText(automationValueText(t, 0f, channels, master), style = style, color = ink, maxLines = 1, min = 6.sp, textAlign = TextAlign.End)
     }
 }
 
@@ -828,6 +873,26 @@ private fun LaneTools(
 }
 
 /**
+ * detectDragGestures, except that a slide which [yieldsAt] (its landing point, its move at the touch slop) is left
+ * unconsumed: the scrolling page around takes it, and this gesture ends without a drag.
+ */
+private suspend fun PointerInputScope.scaleAwareDrag(
+    yieldsAt: (Offset, Offset) -> Boolean,
+    onDragStart: (Offset) -> Unit, onDragEnd: () -> Unit, onDragCancel: () -> Unit,
+    onDrag: (PointerInputChange) -> Unit,
+) = awaitEachGesture {
+    val down = awaitFirstDown(requireUnconsumed = false)
+    var yielded = false
+    val first = awaitTouchSlopOrCancellation(down.id) { change, over ->
+        if (yielded || yieldsAt(down.position, over)) yielded = true else change.consume()
+    } ?: return@awaitEachGesture
+    onDragStart(down.position)
+    onDrag(first)
+    val done = drag(first.id) { onDrag(it); it.consume() }
+    if (done) onDragEnd() else onDragCancel()
+}
+
+/**
  * A curve to draw on: [count] points ([visible] of them shown from [first]), a bar each for a
  * loop's steps or a line through a song's points, big handles, the playhead read only when drawn.
  * [tool]: drawing; a line (two touches or a slide draw a straight ramp); a zone (two touches or a
@@ -838,7 +903,7 @@ private fun CurveEditor(
     tag: String, count: Int, first: Int, visible: Int, song: Boolean, values: List<Float?>, curve: List<Float>,
     beat: Int, bar: Int, playhead: () -> Float, tool: Int,
     onPoint: (Int, Float?) -> Unit, onLine: (Int, Float, Int, Float) -> Unit, onZone: (Int, Int, Float) -> Unit,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier, lead: (@Composable () -> Unit)? = null,
 ) {
     val point by rememberUpdatedState(onPoint)
     val ramp by rememberUpdatedState(onLine)
@@ -846,8 +911,9 @@ private fun CurveEditor(
     val from by rememberUpdatedState(first)
     val shown by rememberUpdatedState(visible)
     val total by rememberUpdatedState(count)
-    var anchor by remember { mutableStateOf<Pair<Int, Float>?>(null) }
-    var dragTo by remember { mutableStateOf<Pair<Int, Float>?>(null) }
+    // C18-morceau-14: another tool forgets the line or the zone left halfway.
+    var anchor by remember(tool) { mutableStateOf<Pair<Int, Float>?>(null) }
+    var dragTo by remember(tool) { mutableStateOf<Pair<Int, Float>?>(null) }
     val color = Neon.Amber
     val ghost = Neon.Amber.copy(alpha = 0.25f)
     val grid = Neon.Outline.copy(alpha = 0.5f)
@@ -856,36 +922,42 @@ private fun CurveEditor(
     val ramping = Neon.Cyan
     val twoTouch = tool == TOOL_LINE || tool == TOOL_ZONE
     val zoning = tool == TOOL_ZONE
-    fun unitAt(x: Float, w: Float) = (from + (x / w * shown).toInt()).coerceIn(0, total - 1)
+    // T13 P-G1/S-g1 (seats P lotA #129, Ad #189): the finger that lands on the value scale left of the curve
+    // (where its first point sits) draws there instead of doing nothing: the touch area spans the scale too.
+    val leadPx = if (lead != null) with(androidx.compose.ui.platform.LocalDensity.current) { AXIS_WIDTH.toPx() } else 0f
+    fun unitAt(x: Float, w: Float) = (from + ((x - leadPx).coerceAtLeast(0f) / (w - leadPx).coerceAtLeast(1f) * shown).toInt()).coerceIn(0, total - 1)
     fun valueAt(y: Float, h: Float) = (1f - y / h).coerceIn(0f, 1f)
     fun finish(a: Pair<Int, Float>, b: Pair<Int, Float>) {
         if (zoning) zone(minOf(a.first, b.first), maxOf(a.first, b.first), b.second) else ramp(a.first, a.second, b.first, b.second)
     }
-    Canvas(
+    // F127: the finger that lands on the canvas's bottom line, a hair under it, draws (value 0) instead of
+    // scrolling the page: the touch area reaches CURVE_EDGE below the drawn canvas.
+    Box(
         modifier
             .fillMaxWidth()
-            .height(CURVE_HEIGHT)
-            .background(back, RoundedCornerShape(8.dp))
-            .testTag(tag)
+            .height(CURVE_HEIGHT + CURVE_EDGE)
             .pointerInput(tool) {
                 if (twoTouch) {
                     detectTapGestures { o ->
-                        val u = unitAt(o.x, size.width.toFloat()) to valueAt(o.y, size.height.toFloat())
+                        val u = unitAt(o.x, size.width.toFloat()) to valueAt(o.y, CURVE_HEIGHT.toPx())
                         val a = anchor
                         if (a == null) { anchor = u; dragTo = null } else { anchor = null; dragTo = null; finish(a, u) }
                     }
                 } else {
                     detectTapGestures(
-                        onTap = { o -> point(unitAt(o.x, size.width.toFloat()), valueAt(o.y, size.height.toFloat())) },
+                        onTap = { o -> point(unitAt(o.x, size.width.toFloat()), valueAt(o.y, CURVE_HEIGHT.toPx())) },
                         onDoubleTap = { o -> point(unitAt(o.x, size.width.toFloat()), null) },
                     )
                 }
             }
             .pointerInput(tool) {
                 var last: Pair<Int, Float>? = null
-                detectDragGestures(
+                // F13 CMA-49 (« 18,0 kHz », a slide up redrew the curve): a slide that starts on the value scale and
+                // goes up or down more than across is the page's (it scrolls); one that goes into the curve draws.
+                scaleAwareDrag(
+                    yieldsAt = { down, over -> down.x < leadPx && kotlin.math.abs(over.y) > kotlin.math.abs(over.x) },
                     onDragStart = { o ->
-                        val u = unitAt(o.x, size.width.toFloat()) to valueAt(o.y, size.height.toFloat())
+                        val u = unitAt(o.x, size.width.toFloat()) to valueAt(o.y, CURVE_HEIGHT.toPx())
                         if (twoTouch) { anchor = u; dragTo = u } else { point(u.first, u.second); last = u }
                     },
                     onDragEnd = {
@@ -896,9 +968,9 @@ private fun CurveEditor(
                         last = null
                     },
                     onDragCancel = { anchor = null; dragTo = null; last = null },
-                ) { change, _ ->
-                    val u = unitAt(change.position.x, size.width.toFloat()) to valueAt(change.position.y, size.height.toFloat())
-                    if (twoTouch) { dragTo = u; return@detectDragGestures }
+                ) { change ->
+                    val u = unitAt(change.position.x, size.width.toFloat()) to valueAt(change.position.y, CURVE_HEIGHT.toPx())
+                    if (twoTouch) { dragTo = u; return@scaleAwareDrag }
                     // A fast finger skips points: the ones in between follow the line it drew.
                     val l = last
                     if (l != null && kotlin.math.abs(u.first - l.first) > 1) {
@@ -914,6 +986,9 @@ private fun CurveEditor(
                 }
             },
     ) {
+    Row {
+    if (lead != null) lead()
+    Canvas(Modifier.weight(1f).height(CURVE_HEIGHT).background(back, RoundedCornerShape(8.dp)).testTag(tag)) {
         val w = size.width / visible
         fun xOf(u: Float) = (u - first) * w
         // The grid: beats faint, bars stronger, the middle line.
@@ -987,6 +1062,8 @@ private fun CurveEditor(
             }
         }
         drawPlayhead(playhead(), first, visible, w, head, column = !song)
+    }
+    }
     }
 }
 

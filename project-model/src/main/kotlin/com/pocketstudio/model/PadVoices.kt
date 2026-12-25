@@ -21,8 +21,8 @@ data class PadVoice(
     @EncodeDefault(EncodeDefault.Mode.NEVER) val params: Map<Int, Float> = emptyMap(),
 ) {
     fun sanitized(): PadVoice = copy(
-        kind = kind.coerceIn(BASS_808, RUMBLE),
-        params = params.filter { (k, v) -> k in TUNE..DROP_TIME && v.isFinite() }.mapValues { (k, v) -> v.coerceIn(range(k)) },
+        kind = kind.coerceIn(BASS_808, KICK_SAMPLE),
+        params = params.filter { (k, v) -> k in TUNE..GAIN && v.isFinite() }.mapValues { (k, v) -> v.coerceIn(range(k)) },
     )
 
     /** A setting of this voice: its own value, or null (the engine's default). */
@@ -31,7 +31,7 @@ data class PadVoice(
     fun with(param: Int, value: Float): PadVoice = copy(params = params + (param to value)).sanitized()
 
     /** One of the studio kicks (a kit chosen on the pads replaces them). */
-    val isKick: Boolean get() = kind == KICK_STUDIO || kind == KICK_HARD
+    val isKick: Boolean get() = kind == KICK_STUDIO || kind == KICK_HARD || kind == KICK_SAMPLE
 
     /** The voice's name on its pad (saved in French, translated at display). */
     val name: String get() = NAMES.getOrElse(kind) { "" }
@@ -43,6 +43,8 @@ data class PadVoice(
         const val KICK_STUDIO = 2
         const val KICK_HARD = 3
         const val RUMBLE = 4
+        /** A free (CC0) recorded kick built into the engine ([SAMPLE], [PITCH], [GAIN]; docs/audits/ultra/KICKS-LIBRES.md). */
+        const val KICK_SAMPLE = 5
 
         // The engine's DrumKit::VoiceParam (append only).
         const val TUNE = 0
@@ -61,6 +63,15 @@ data class PadVoice(
         const val VERSION = 7
         const val PITCH_DROP = 8
         const val DROP_TIME = 9
+        /** The recorded kick's settings ([KICK_SAMPLE]): which file (the engine's freekicks::Id), its pitch in semitones, its gain (linear). */
+        const val SAMPLE = 10
+        const val PITCH = 11
+        const val GAIN = 12
+
+        // The engine's freekicks::Id (append only).
+        const val FREE_X0XPROC1 = 0
+        const val FREE_SDBKIT = 1
+        const val FREE_BD_ADA = 2
 
         /**
          * The settings an 808 track sends (the engine's Track808::Param; its tune is its notes'): its
@@ -83,8 +94,8 @@ data class PadVoice(
             else -> 0f
         }
 
-        /** The names the pads show for each voice. */
-        val NAMES = listOf("", "808", "Kick studio", "Kick dur", "Rumble")
+        /** The names the pads show for each voice (the recorded kick: none, the pad keeps its kit voice's « Kick »). */
+        val NAMES = listOf("", "808", "Kick studio", "Kick dur", "Rumble", "")
 
         /** The range the engine takes each setting in (it clamps the same). */
         fun range(param: Int): ClosedFloatingPointRange<Float> = when (param) {
@@ -93,11 +104,14 @@ data class PadVoice(
             GLIDE -> 0f..0.5f
             PITCH_DROP -> 0f..36f
             DROP_TIME -> 0.005f..0.15f
+            SAMPLE -> 0f..2f
+            PITCH -> -12f..12f
+            GAIN -> 0f..2f
             else -> 0f..1f
         }
 
         /** Pads 0..15 only, voices other than the kit's own (which needs no entry). */
         fun sanitize(voices: Map<Int, PadVoice>): Map<Int, PadVoice> =
-            voices.filter { (lane, v) -> lane in 0 until DrumPattern.PAD_COUNT && v.kind in BASS_808..RUMBLE }.mapValues { it.value.sanitized() }
+            voices.filter { (lane, v) -> lane in 0 until DrumPattern.PAD_COUNT && v.kind in BASS_808..KICK_SAMPLE }.mapValues { it.value.sanitized() }
     }
 }

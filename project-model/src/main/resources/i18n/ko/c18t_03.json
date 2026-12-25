@@ -1,0 +1,8 @@
+{
+  "L'écoute s'arrête à une minute : ce passage est plus long.": "듣기는 1분에서 멈춰요: 이 구간은 더 길어요.",
+  "Le pad live %1$d : il tient maintenant « %2$s », il n'est pas remplacé.": "라이브 패드 %1$d에는 이제 “%2$s”이(가) 있어요: 바꾸지 않아요.",
+  "Les pads live %s tiennent maintenant d'autres sons : ils ne sont pas remplacés.": "라이브 패드 %s에는 이제 다른 소리가 있어요: 바꾸지 않아요.",
+  "Toutes les briques sont prises : chacune a déjà un passage, ou joue ta chanson dans le morceau.": "모든 블록이 사용 중이에요: 이미 구간이 있거나 트랙에서 내 노래를 재생해요.",
+  "Plus de brique libre pour le dernier bout.": "마지막 조각을 놓을 빈 블록이 없어요.",
+  "Plus de brique libre pour les %d derniers bouts.": "마지막 %d개 조각을 놓을 빈 블록이 없어요."
+}

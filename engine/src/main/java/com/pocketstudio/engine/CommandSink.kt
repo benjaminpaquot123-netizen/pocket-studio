@@ -24,6 +24,9 @@ interface CommandSink {
     /** A private export engine ([OfflineExport]). */
     fun exportCreate(): Long
 
+    /** A light private engine for a preview ([OfflineExport.preview]); a sink without its own builds a full one. */
+    fun exportCreatePreview(): Long = exportCreate()
+
     /**
      * [OfflineExport.render]: into a file (the bench writes the commands there). [sampleRate] and
      * [bits] are the file's format ([OfflineExport.render]'s, 32 bits for a float WAV).

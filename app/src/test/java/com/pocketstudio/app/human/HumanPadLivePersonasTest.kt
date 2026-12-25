@@ -27,6 +27,7 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = HumanTester.PHONE)
+@com.pocketstudio.app.GardeTransverse
 class HumanPadLivePersonasTest : HumanTester("padlive-personas") {
     @Before
     fun notOnTheBench() {
@@ -158,6 +159,10 @@ class HumanPadLivePersonasTest : HumanTester("padlive-personas") {
         tap(centerOf("padlive_challenge_go"), "À moi !")
         look("defi-direct")
         assertTrue(rhythm()!!.padLive.challenge.ui.value is ChallengeUi.YourTurn)
+        // LP-24: « J'ai fini » before any hit leaves the try open; one hit, then it scores.
+        tap(centerOf("padlive_challenge_finish"), "J'ai fini")
+        assertTrue(rhythm()!!.padLive.challenge.ui.value is ChallengeUi.YourTurn)
+        tap(centerOf("padlive_pad_0"), "a pad")
         tap(centerOf("padlive_challenge_finish"), "J'ai fini")
         assertTrue(rhythm()!!.padLive.challenge.ui.value is ChallengeUi.Done)
         assertTrue(problems.joinToString("\n"), problems.isEmpty())

@@ -1,0 +1,5 @@
+{
+  "▶ joue la musique du projet et la première ligne de la page qui a une boucle.": "▶ يشغّل موسيقى المشروع وأول صف في الصفحة فيه حلقة.",
+  "▶ : lance la musique du projet et, s'il n'y a pas de pads allumés, la première ligne qui a une boucle. ■ arrête tout.": "▶: يبدأ موسيقى المشروع، وإذا لم تكن أي وسادة تعزف، أول صف فيه حلقة. ■ يوقف كل شيء.",
+  "Le pack %s ne s'est pas chargé. Choisis-le encore pour réessayer.": "لم يتم تحميل حزمة %s. اخترها مرة أخرى لإعادة المحاولة."
+}

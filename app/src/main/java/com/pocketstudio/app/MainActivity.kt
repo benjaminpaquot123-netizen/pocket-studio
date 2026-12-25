@@ -42,10 +42,17 @@ class MainActivity : ComponentActivity() {
     override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean =
         com.pocketstudio.app.ui.KeyShortcuts.dispatch(event) { super.dispatchKeyEvent(it) }
 
+    @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         // The system splash (Android 12+): BenStudio's pads pop in and beat twice; it leaves at the
         // first frame, nothing holds it (BrandIntro takes over at the same place, the app starts under it).
         val splash = installSplashScreen()
+        // Lazy lists prefetch items in a pausable composition by default (Compose foundation 1.10+).
+        // CI saw the screen's teardown die twice with the slot table already corrupt:
+        // ArrayIndexOutOfBoundsException at SlotTable.groupSize <- CompositionImpl.dispose <-
+        // ReportFragment.onActivityPreDestroyed (EC-25). Prefetch composes the classic way instead,
+        // before any composition exists (ClosingWhilePlayingTest checks it).
+        androidx.compose.foundation.ComposeFoundationFlags.isPausableCompositionInPrefetchEnabled = false
         super.onCreate(savedInstanceState)
         // At the hand-over, the intro goes on from where the splash's pads were (same timeline),
         // and the splash leaves at once: the intro draws the same frame under it.

@@ -273,7 +273,7 @@
   "▼ ½ ton": "▼ ½ tom",
   "✏ Dessiner": "✏ Desenhar",
   "⬚ Sélectionner": "⬚ Selecionar",
-  "Son de : %s": "Som de: %s",
+  "Son de : %s": "Som de %s",
   "Touche un son : il remplace celui de cette piste dans tout le morceau.": "Toque num som: ele substitui o desta faixa na música inteira.",
   "Largeur stéréo": "Largura estéreo",
   "Doublure à l'octave basse": "Dobra uma oitava abaixo",
@@ -286,5 +286,6 @@
   "Voyelle": "Vogal",
   "Couche médium": "Camada de médios",
   "Suréchantillonnage": "Oversampling",
-  "Le son": "O som"
+  "Le son": "O som",
+  "Boucle acide": "Loop ácido"
 }

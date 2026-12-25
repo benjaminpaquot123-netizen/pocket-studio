@@ -28,6 +28,10 @@ import com.pocketstudio.ui.ProSlider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -35,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import com.pocketstudio.separation.StableAudio
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.NeonCard
+import com.pocketstudio.ui.ScaledAlertDialog
 import com.pocketstudio.ui.SectionLabel
 import kotlin.math.roundToInt
 
@@ -105,24 +110,29 @@ fun generateExamples(bpm: Int): List<Pair<String, String>> = listOf(
 @Composable
 fun GenerateScreen(ui: GenerateUi, actions: GenerateActions) {
     val main: @Composable () -> Unit = { if (!ui.installed) ModelCard(ui, actions) else PromptCard(ui, actions) }
-    if (ui.result != null) {
-        // On a tablet: the phrase on the left, the sound made on the right.
-        com.pocketstudio.ui.AdaptivePanes(
-            spacing = 12.dp,
-            first = { main() },
-            second = {
-                ResultCard(ui, actions)
-                GenerateFooter(ui, actions)
-            },
-        )
-    } else {
-        com.pocketstudio.ui.ReadingWidth {
-            Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                main()
-                GenerateFooter(ui, actions)
+    // REV-89 (L23): one scroll for the phone's column, kept when the sound arrives (it was a new column, back at its top).
+    val scroll = rememberScrollState()
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+        if (ui.result != null && com.pocketstudio.ui.twoPanes(maxWidth, maxHeight)) {
+            // On a tablet: the phrase on the left, the sound made on the right.
+            com.pocketstudio.ui.AdaptivePanes(
+                spacing = 12.dp,
+                first = { main() },
+                second = {
+                    ResultCard(ui, actions)
+                    GenerateFooter(ui, actions)
+                },
+            )
+        } else {
+            com.pocketstudio.ui.ReadingWidth {
+                Column(
+                    Modifier.fillMaxSize().verticalScroll(scroll).padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    main()
+                    if (ui.result != null) ResultCard(ui, actions)
+                    GenerateFooter(ui, actions)
+                }
             }
         }
     }
@@ -139,8 +149,22 @@ private fun GenerateFooter(ui: GenerateUi, actions: GenerateActions) {
     )
     if (ui.installed) {
         val busy = ui.state is GenerateState.Running || ui.state is GenerateState.Checking
-        TextButton(onClick = actions.removeModel, enabled = !busy, modifier = Modifier.testTag("generate_remove")) {
+        // Lot C18T-10, C18-remix-18: a download this big does not go at one touch.
+        var ask by remember { mutableStateOf(false) }
+        TextButton(onClick = { ask = true }, enabled = !busy, modifier = Modifier.testTag("generate_remove")) {
             Text(tr("Supprimer le modèle (libère %s)", GenerationModel.SIZE_LABEL), color = Neon.TextSecondary)
+        }
+        if (ask) {
+            ScaledAlertDialog(
+                onDismissRequest = { ask = false },
+                title = { Text(tr("Supprimer le modèle ?")) },
+                text = { Text(tr("Pour créer d'autres sons, il faudra le retélécharger (%s).", GenerationModel.SIZE_LABEL)) },
+                confirmButton = {
+                    TextButton(onClick = { ask = false; actions.removeModel() }, modifier = Modifier.testTag("generate_remove_confirm")) { Text(tr("Supprimer"), color = Neon.RedText) }
+                },
+                dismissButton = { TextButton(onClick = { ask = false }, modifier = Modifier.testTag("generate_remove_cancel")) { Text(tr("Annuler")) } },
+                modifier = Modifier.testTag("generate_remove_dialog"),
+            )
         }
     }
 }
@@ -161,7 +185,9 @@ private fun ModelCard(ui: GenerateUi, actions: GenerateActions) {
                 OutlinedButton(onClick = actions.cancelDownload, modifier = Modifier.fillMaxWidth()) { Text(tr("Annuler")) }
             }
             else -> {
-                if (d is ModelDownload.Failed) Text(d.message, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium)
+                // Lot C18T-10, C18-remix-72: why the model is asked for again (found damaged as it was checked).
+                val why = (d as? ModelDownload.Failed)?.message ?: (ui.state as? GenerateState.Failed)?.message
+                if (why != null) Text(why, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("generate_error"))
                 Button(onClick = actions.download, modifier = Modifier.pressScale().fillMaxWidth().testTag("generate_download")) {
                     Text(tr("Télécharger le modèle (%s)", GenerationModel.SIZE_LABEL))
                 }
@@ -200,6 +226,7 @@ private fun PromptCard(ui: GenerateUi, actions: GenerateActions) {
             is GenerateState.Checking -> {
                 Text(tr("Vérification du modèle…"))
                 LinearProgressIndicator(Modifier.fillMaxWidth().padding(vertical = 4.dp), color = Neon.Cyan)
+                OutlinedButton(onClick = actions.cancel, modifier = Modifier.fillMaxWidth().testTag("generate_cancel")) { Text(tr("Annuler")) }
             }
             is GenerateState.Running -> {
                 Text(tr("Création du son… %d %%", (s.progress * 100).roundToInt()), modifier = Modifier.testTag("generate_progress"))
@@ -233,11 +260,25 @@ private fun ResultCard(ui: GenerateUi, actions: GenerateActions) {
         }
         Text(tr("Le poser :"), style = MaterialTheme.typography.bodyMedium)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = actions.toPad, modifier = Modifier.testTag("generate_to_pad")) { Text(tr("Pad %d", ui.selectedPad + 1)) }
+            OutlinedButton(onClick = actions.toPad, modifier = Modifier.testTag("generate_to_pad")) { Text(tr("Pad %d de Batterie", ui.selectedPad + 1)) }
             OutlinedButton(onClick = actions.toLive, modifier = Modifier.testTag("generate_to_live")) { Text(tr("Pad live")) }
             OutlinedButton(onClick = actions.toAudioTrack, modifier = Modifier.testTag("generate_to_track")) { Text(tr("Piste audio")) }
         }
         ui.placeTask?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary) }
-        TextButton(onClick = actions.discard, modifier = Modifier.testTag("generate_discard")) { Text(tr("Jeter ce son")) }
+        // Lot C18T-10, C18-remix-19: a sound made is never made twice the same, it does not go at one touch.
+        var ask by remember { mutableStateOf(false) }
+        TextButton(onClick = { ask = true }, modifier = Modifier.testTag("generate_discard")) { Text(tr("Jeter ce son")) }
+        if (ask) {
+            ScaledAlertDialog(
+                onDismissRequest = { ask = false },
+                title = { Text(tr("Jeter ce son ?")) },
+                text = { Text(tr("S'il n'est posé ni sur un pad ni sur une piste, il sera perdu.")) },
+                confirmButton = {
+                    TextButton(onClick = { ask = false; actions.discard() }, modifier = Modifier.testTag("generate_discard_confirm")) { Text(tr("Jeter ce son"), color = Neon.RedText) }
+                },
+                dismissButton = { TextButton(onClick = { ask = false }, modifier = Modifier.testTag("generate_discard_cancel")) { Text(tr("Annuler")) } },
+                modifier = Modifier.testTag("generate_discard_dialog"),
+            )
+        }
     }
 }

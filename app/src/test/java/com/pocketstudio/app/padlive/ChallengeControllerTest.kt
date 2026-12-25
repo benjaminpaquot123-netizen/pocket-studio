@@ -174,7 +174,6 @@ class ChallengeControllerTest {
      * the third hit, makes a rushed try look dragged. Right: a player who keeps every gap shorter is told too fast.
      */
     @Test
-    @KnownDefect("T5-DEFI-TENDANCE", "four touches 500 ms apart on a 90 BPM challenge are said too slow")
     fun touchesTooCloseAreSaidTooFast() {
         val vm = vm(90.0)
         val ctl = vm.padLive.challenge
@@ -217,7 +216,6 @@ class ChallengeControllerTest {
      * heard, a touch on the rhythm's pad is the player's first.
      */
     @Test
-    @KnownDefect("T5-DEFI-ECOUTE", "a touch on the beat after the example's last hit was not counted")
     fun aTouchOnTheBeatAfterTheExampleCounts() {
         val vm = vm(90.0)
         val ctl = vm.padLive.challenge

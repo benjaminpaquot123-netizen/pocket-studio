@@ -1,0 +1,11 @@
+{
+  "Pas de bout sous la ligne orange : touche la courbe sur un bout.": "オレンジの線の下にパーツがありません：カーブの上のパーツに触れてね。",
+  "Cette piste a déjà %d bouts, le maximum : enlève un bout pour couper encore.": "このトラックにはもう上限の %d 個のパーツがあります：また切るにはパーツを 1 個消してね。",
+  "Trop de bouts : une piste en garde %d au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.": "パーツが多すぎます：1 トラックに残せるのは最大 %d 個。何も変わっていません。パーツを消すか、もっと短い部分にズームインしてね。",
+  "La ligne orange est trop près du bord du bout : éloigne-la un peu.": "オレンジの線がパーツの端に近すぎます：少し離してね。",
+  "Pas la place pour une boucle d'un temps entre les bouts voisins.": "となりのパーツの間に 1 拍のループを入れる場所がありません。",
+  "Coupé jusqu'à %1$s seulement : une piste garde %2$d bouts au plus.": "%1$s までしか切れていません：1 トラックに残せるのは最大 %2$d 個のパーツです。",
+  "Cette piste a déjà 1 bout, le maximum : enlève-le pour couper encore.": "このトラックにはもう上限の 1 個のパーツがあります：また切るにはそれを消してね。",
+  "Trop de bouts : une piste en garde 1 au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.": "パーツが多すぎます：1 トラックに残せるのは最大 1 個。何も変わっていません。パーツを消すか、もっと短い部分にズームインしてね。",
+  "Coupé jusqu'à %1$s seulement : une piste garde 1 bout au plus.": "%1$s までしか切れていません：1 トラックに残せるのは最大 1 個のパーツです。"
+}

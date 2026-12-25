@@ -1,5 +1,6 @@
 package com.pocketstudio.app.nav
 
+import com.pocketstudio.app.oneShare
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
@@ -30,6 +31,7 @@ import org.robolectric.annotation.Config
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp")
+@com.pocketstudio.app.GardeTransverse
 open class KeyActionsGestureTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
@@ -248,7 +250,7 @@ open class KeyActionsGestureTest {
     fun sharing() {
         start()
         compose.withinGestures("Partager", budget("Partager")) {
-            tap("top_share")
+            tap(compose.oneShare())
             tap("share_go")
         }
         // No engine in the tests: the export says so, the sheet is gone.
@@ -260,7 +262,7 @@ open class KeyActionsGestureTest {
     fun exportingAWav() {
         start()
         compose.withinGestures("Exporter en WAV", budget("Exporter en WAV")) {
-            tap("top_share")
+            tap(compose.oneShare())
             tap("share_format_Wav")
             tap("share_go")
         }
@@ -281,6 +283,7 @@ open class KeyActionsGestureTest {
 
 /** G6 (§4.5 « Jamais bloquant »): the 15 key actions within the same budgets with the Guide's panel open (a third of the phone). */
 @Config(qualifiers = "w360dp-h780dp")
+@com.pocketstudio.app.GardeTransverse
 class KeyActionsGuideOpenTest : KeyActionsGestureTest() {
     override val guideOpen = true
 }

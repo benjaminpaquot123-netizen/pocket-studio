@@ -1,0 +1,9 @@
+{
+  "La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle.": "Kayıt müzikle başlar: ▶ Çal'a bas ya da bir döngü başlat.",
+  "Pads du pack %s": "%s paketinin padleri",
+  "Annuler efface ta perf (%s) du morceau.": "Geri al, performansını (%s) şarkıdan siler.",
+  "Annuler retire ta prise de sa brique du Live.": "Geri al, kaydını Live bloğundan kaldırır.",
+  "Annuler retire ta prise du pad %s.": "Geri al, kaydını %s padinden kaldırır.",
+  "Annuler ta prise ?": "Kaydın geri alınsın mı?",
+  "Oui, annuler": "Evet, geri al"
+}

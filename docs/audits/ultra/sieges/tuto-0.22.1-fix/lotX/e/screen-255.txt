@@ -1,0 +1,73 @@
+Écran 255 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 152,42
+bouton « Pro » @ 333,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+icône « Intro batt. 1/96 » ▾ @ 257,123
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 459,123
+bouton « ? » @ 571,123
+texte « Volumi » [coupé] @ 84,180
+bouton « ? » [coupé] @ 154,181
+icône (étincelles) «  Effetti del pad » [coupé] @ 455,183
+texte « Batteria » [coupé] @ 41,270
+bouton (casque) [état « disattivo »] @ 41,345
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 36,408] @ 36,445
+texte « +0,0 » [coupé] @ 28,530
+texte « 3 » @ 25,570
+texte « Acid 303 » @ 133,270
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 106,345
+bouton (casque) [état « disattivo »] @ 160,345
+curseur [état « +0,0 dB », à 80 %, poignée @ 133,408] @ 133,445
+texte « +0,0 » @ 133,530
+texte « Basso » @ 253,270
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 226,345
+bouton (casque) [état « disattivo »] @ 280,345
+curseur [état « +0,0 dB », à 80 %, poignée @ 253,408] @ 253,445
+texte « +0,0 » @ 253,530
+texte « 1 » @ 265,570
+image (étincelles) @ 246,570
+texte « Sub » @ 373,270
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 346,345
+bouton (casque) [état « disattivo »] @ 400,345
+curseur [état « +0,0 dB », à 80 %, poignée @ 373,408] @ 373,445
+texte « +0,0 » @ 373,530
+texte « 1 » @ 385,570
+image (étincelles) @ 366,570
+texte « Accordi » @ 493,270
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 466,345
+bouton (casque) [état « disattivo »] @ 520,345
+curseur [état « -9,7 dB », à 45 %, poignée @ 493,450] @ 493,445
+texte « -9,7 » @ 493,530
+texte « 1 » @ 486,570
+texte « 1 » @ 524,570
+image (étincelles) @ 467,570
+image (courbe) @ 505,570
+bouton › @ 574,403
+image (courbe) @ 60,687
+texte « Curve ed effetti » @ 207,669
+texte « 1 parametro si muove da solo. » @ 271,710
+bouton « Vedi le curve » @ 172,776
+bouton « Cosa suona » @ 444,776
+titre « CURVE » [coupé, état « Espanso »] @ 209,892
+texte « ? » [coupé] @ 201,892
+bouton ● « Registra » [coupé] @ 475,891
+texte « Il mix Capitolo 15/17 · Passo 1/2 · Pro » @ 220,945
+icône (liste) « Capitoli » @ 471,946
+icône ⌃ @ 559,946
+icône « Tocca a te: in Mix, abbassa un po' il fader degli Accordi e quello della Melodia. Leggi » ⌃ @ 308,1058
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

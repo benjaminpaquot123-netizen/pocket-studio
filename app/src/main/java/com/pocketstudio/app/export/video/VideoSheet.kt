@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -33,6 +34,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -40,6 +42,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,8 +50,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -59,7 +66,7 @@ import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.video.VideoLevels
 import com.pocketstudio.model.video.VideoPlan
 import com.pocketstudio.ui.Neon
-import com.pocketstudio.ui.fadingHorizontalScroll
+import com.pocketstudio.ui.fadingEdges
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.sin
@@ -106,8 +113,12 @@ fun previewFrame(plan: VideoPlan, renderer: (VideoPlan, VideoLevels.Levels) -> V
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VideoSheet(ui: VideoSheetUi, actions: VideoSheetActions) {
-    val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    // While the video is being made the sheet stays: a swipe would hide the progress, not stop it.
+    // While the video is being made the sheet stays: a swipe would hide the progress, not stop it. REP-V1-GRAVES
+    // (V1-002): the refusal is the sheet's own. Material hides a sheet before it asks to close it: refused only in
+    // onDismissRequest, the sheet stayed there unseen and took every touch.
+    val running by rememberUpdatedState(ui.run.running)
+    val mayMove = remember { { to: SheetValue -> to != SheetValue.Hidden || !running } }
+    val state = rememberModalBottomSheetState(skipPartiallyExpanded = true, confirmValueChange = mayMove)
     ScaledBottomSheet(onDismissRequest = { if (!ui.run.running) actions.close() }, sheetState = state, containerColor = Neon.Surface) {
         VideoSheetContent(ui, actions)
     }
@@ -155,11 +166,30 @@ fun VideoSheetContent(ui: VideoSheetUi, actions: VideoSheetActions, modifier: Mo
             val chip = com.pocketstudio.ui.pillColors()
             if (ui.parts.isNotEmpty()) {
                 Text(tr("Quelle partie ?"), style = MaterialTheme.typography.bodyMedium)
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fadingHorizontalScroll().testTag("video_parts")) {
+                // V1-217: another length moves the video to another part: the row slides so that the part lit is in sight.
+                val row = rememberScrollState()
+                val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+                var lit by remember { mutableStateOf(0 to 0) }
+                val edge = with(androidx.compose.ui.platform.LocalDensity.current) { 28.dp.roundToPx() }
+                LaunchedEffect(ui.chosen, ui.length, lit, row.viewportSize) {
+                    val (left, right) = lit
+                    val room = row.viewportSize
+                    if (right > left && room > 0) when {
+                        left - edge < row.value -> row.animateScrollTo((left - edge).coerceAtLeast(0))
+                        right + edge > row.value + room -> row.animateScrollTo(minOf(right + edge - room, left))
+                    }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fadingEdges(row).horizontalScroll(row).testTag("video_parts")) {
                     ui.parts.forEachIndexed { i, label ->
                         FilterChip(
                             selected = i == ui.chosen, onClick = { actions.choosePart(i) },
                             label = { Text(if (i == ui.voicePart) tr("%s · ta voix", label) else label) }, colors = chip,
+                            modifier = if (i != ui.chosen) Modifier else Modifier.onPlaced {
+                                // From the row's start: its right end in Arabic.
+                                val x = it.positionInParent().x.toInt()
+                                val left = if (rtl) (it.parentLayoutCoordinates?.size?.width ?: 0) - x - it.size.width else x
+                                lit = left to left + it.size.width
+                            },
                         )
                     }
                 }
@@ -173,12 +203,18 @@ fun VideoSheetContent(ui: VideoSheetUi, actions: VideoSheetActions, modifier: Mo
         }
         when {
             run.running -> {
+                // DIALOG-104: a whole sentence with how far it is, up to 100 % (floored: 100 % only once it is all done).
+                val pct = kotlin.math.floor(run.progress.coerceIn(0f, 1f) * 100f + 1e-3f).toInt()
+                val sound = run.stage == VideoExportUi.Stage.Sound
                 Text(
-                    if (run.stage == VideoExportUi.Stage.Sound) tr("Fabrication du son…") else tr("Images et compression…"),
+                    if (sound) tr("Je fabrique le son de ta vidéo : %d %%.", pct) else tr("Je monte les images de ta vidéo : %d %%.", pct),
                     style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("video_stage"),
                 )
+                // The short stage name stays the bar's spoken label.
+                val stage = if (sound) tr("Fabrication du son…") else tr("Images et compression…")
                 LinearProgressIndicator(
-                    progress = { run.progress }, modifier = Modifier.fillMaxWidth().height(6.dp).testTag("video_progress"),
+                    progress = { run.progress },
+                    modifier = Modifier.fillMaxWidth().height(6.dp).testTag("video_progress").semantics { contentDescription = stage },
                     color = Neon.Acid, trackColor = Neon.SurfaceHigh,
                 )
                 OutlinedButton(onClick = actions.cancel, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("video_cancel")) { Text(tr("Annuler")) }
@@ -203,6 +239,14 @@ fun VideoSheetContent(ui: VideoSheetUi, actions: VideoSheetActions, modifier: Mo
     }
 }
 
+/** The song's parts as the chips say them, each with its moment (V1-222): « 2. Couplet · 0:12 ». */
+internal fun videoPartLabels(p: com.pocketstudio.model.Project): List<String> =
+    com.pocketstudio.model.video.VideoPlanner.partStarts(p).mapIndexed { i, at -> videoPartName(p, i) + " · " + com.pocketstudio.app.export.shareClock(at.toInt()) }
+
+/** « 2. Couplet »: the part [i] of the song, as « Mes fichiers » names the video about it (V1-193). */
+private fun videoPartName(p: com.pocketstudio.model.Project, i: Int): String =
+    "${i + 1}. " + com.pocketstudio.model.video.VideoPlanner.partLabel(p, p.song[i].scene)
+
 /**
  * The sheet for the open project: the plan read once when it opens (its picture drawn off the
  * main thread), « Créer la vidéo », then Android's share sheet as soon as the video is made.
@@ -223,7 +267,8 @@ fun VideoExportRoute(rhythmVm: RhythmViewModel, close: () -> Unit) {
         // Lot coquille4 (the motif of « Mes fichiers »): drawn off the main thread, kept on it.
         withContext(Dispatchers.Main) { preview = drawn }
     }
-    val share = { run.file?.let { WavExporter.share(context, listOf(it), tr("Partager la vidéo")) }; Unit }
+    val send = com.pocketstudio.app.export.rememberFileShare(tr("Partager la vidéo"), tr("Refaire la vidéo")) { vm.reset(); vm.start(rhythmVm) }
+    val share = { run.file?.let { send(listOf(it)) }; Unit }
     // Made: the share sheet opens once by itself (noted in the ViewModel: not again when the screen turns).
     LaunchedEffect(run.file) {
         if (run.file != null && !run.autoShared) {
@@ -232,8 +277,12 @@ fun VideoExportRoute(rhythmVm: RhythmViewModel, close: () -> Unit) {
         }
     }
     val project by rhythmVm.project.collectAsStateWithLifecycle()
+    // V1-193: « Mes fichiers » says which part this video is about, and how long it lasts.
+    LaunchedEffect(run.file) {
+        run.file?.let { com.pocketstudio.app.export.MyExports.noteVideo(context, it.name, if (plan.part in project.song.indices) videoPartName(project, plan.part) else "", plan.seconds) }
+    }
     val part = plan.part.takeIf { it in project.song.indices }?.let { com.pocketstudio.model.video.VideoPlanner.partLabel(project, project.song[it].scene) }
-    val parts = remember(project) { project.song.mapIndexed { i, sp -> "${i + 1}. " + com.pocketstudio.model.video.VideoPlanner.partLabel(project, sp.scene) } }
+    val parts = remember(project) { videoPartLabels(project) }
     val voice = remember(project) { com.pocketstudio.model.video.VideoPlanner.voicePart(project) }
     VideoSheet(
         VideoSheetUi(part = part, seconds = plan.seconds, run = run, preview = preview, parts = parts, chosen = plan.part, voicePart = voice, length = choice.seconds),

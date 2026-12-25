@@ -1,0 +1,5 @@
+{
+  "Polyrythme : ce pad repart à chaque pas, les autres tous les %d.": "Polyrhythm: this pad restarts on every step, the others every %d.",
+  "Polyrythme : ce pad repart tous les %s, les autres tous les %d.": "Polyrhythm: this pad restarts every %s, the others every %d.",
+  "C'est le dernier pad : il n'y en a plus après lui pour les autres tranches. Mets ce son sur un autre pad pour le découper.": "This is the last pad: there are none after it for the other slices. Put this sound on another pad to slice it."
+}

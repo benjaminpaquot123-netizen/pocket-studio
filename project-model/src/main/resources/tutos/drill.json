@@ -34,8 +34,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo sur 142 BPM. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 142 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo sur 142 BPM. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 142 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick,hat",
@@ -43,8 +43,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : « Je le fais » ouvre la fiche Tonalité : touche les deux boutons entourés.",
-          "textPro": "À toi : règle la tonalité sur Sol mineur harmonique : gamme « Mineure harmonique », tonique « Sol ». Son Fa♯ (la 7e haussée) donne l'accord de Ré majeur et la couleur « film noir » des pianos drill. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : « Y aller » ouvre la fiche Tonalité : touche les deux boutons entourés.",
+          "textPro": "À toi : règle la tonalité sur Sol mineur harmonique : gamme « Mineure harmonique », tonique « Sol ». Son Fa♯ (la 7e haussée) donne l'accord de Ré majeur et la couleur « film noir » des pianos drill. « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux.",
           "check": "key",
           "spot": "tuto.key",
@@ -58,6 +58,12 @@
       "title": "La caisse claire",
       "why": "Le secret de la drill : la caisse claire tombe sur le 3e temps de la 1re mesure, puis sur le 4e de la 2e. Ce retard tire le rythme vers l'avant.",
       "steps": [
+        {
+          "id": "ready",
+          "text": "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.",
+          "textPro": "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.",
+          "check": "manual"
+        },
         {
           "id": "snare_hear",
           "text": "Écoute la caisse claire avec le kick : la 2e caisse arrive un temps plus tard que la 1re.",
@@ -139,7 +145,8 @@
         {
           "id": "swing",
           "levels": "p",
-          "text": "À toi : un peu de swing, 16 % sur le curseur « Swing » sous la grille : les doubles croches d'entre les temps arrivent un poil en retard, les charleys sautillent.",
+          "text": "À toi : un peu de swing, 16 % sur le curseur « Swing » : les doubles croches d'entre les temps arrivent un poil en retard, les charleys sautillent. Glisse le curseur « Swing ».",
+          "textPro": "À toi : un peu de swing, 16 % sur le curseur « Swing » : les doubles croches d'entre les temps arrivent un poil en retard, les charleys sautillent.",
           "why": "Les producteurs drill swinguent les charleys de 8 à 15 % : le sautillement sans perdre la raideur.",
           "check": "swing",
           "spot": "rhythm.swing",
@@ -168,7 +175,7 @@
         {
           "id": "bass_do",
           "text": "À toi : touche les 3 notes en pointillé de la mesure 1.",
-          "textPro": "À toi : crée la piste Basse (« Basse 808 », au piano roll). Mesure 1 : Sol1, puis Sol1 qui glisse vers Sol2. Mesure 2 : Mi♭1 qui glisse vers Si♭1 (la quinte), puis Mi♭1 qui glisse vers la mesure 3. « Copier » : la mesure 3 en Do. Mesure 4 : Ré2 tenu, puis le long glissé descendant vers Sol1. « Copier ».",
+          "textPro": "À toi : crée la piste Basse (« 808 », au piano roll). Mesure 1 : Sol1, puis Sol1 qui glisse vers Sol2. Mesure 2 : Mi♭1 qui glisse vers Si♭1 (la quinte), puis Mi♭1 qui glisse vers la mesure 3. « Copier » : la mesure 3 en Do. Mesure 4 : Ré2 tenu, puis le long glissé descendant vers Sol1. « Copier ».",
           "why": "Deux notes qui se chevauchent glissent : en drill, c'est la signature, plusieurs fois par mesure.",
           "check": "notes:bass",
           "length": 16,
@@ -326,13 +333,7 @@
           "id": "map_intro",
           "text": "Écoute l'Intro : le piano seul, comme une menace.",
           "check": "listen",
-          "listen": "part:Intro"
-        },
-        {
-          "id": "map_couplet",
-          "text": "Écoute le Couplet : sans les cordes, la place de la voix.",
-          "check": "listen",
-          "listen": "part:Couplet"
+          "listen": "parts:lead"
         },
         {
           "id": "map_refrain",
@@ -341,8 +342,28 @@
           "listen": "part:Refrain"
         },
         {
+          "id": "map_couplet",
+          "text": "Écoute le Couplet : sans les cordes, la place de la voix.",
+          "check": "listen",
+          "listen": "part:Couplet"
+        },
+        {
+          "id": "map_pre",
+          "text": "Écoute le Pré-refrain : sans kick, sans 808 et sans accords, deux mesures juste avant le Refrain.",
+          "why": "On retire le kick pour créer un manque.",
+          "check": "listen",
+          "listen": "parts:snare,hat,perc,lead"
+        },
+        {
+          "id": "map_outro",
+          "text": "Écoute l'Outro : le kick se tait, le morceau s'éteint.",
+          "why": "L'Outro reprend l'Intro : le morceau se referme comme il s'est ouvert.",
+          "check": "listen",
+          "listen": "part:Outro"
+        },
+        {
           "id": "map_bars",
-          "text": "Bon à savoir : en drill, le rappeur compte une mesure quand l'appli en compte deux (la caisse claire revient toutes les 2 mesures). Son couplet de « 16 mesures » fait donc 32 mesures ici.",
+          "text": "Bon à savoir : en drill, le rappeur compte une mesure quand l'appli en compte deux (la caisse claire revient toutes les 2 mesures). Son couplet de « 16 mesures » fait donc 32 mesures ici : Couplet 30 + Pré-refrain 2 sur la carte.",
           "why": "Un couplet de 16 mesures de l'appli ne durerait que 27 secondes : un rappeur n'aurait pas le temps de dire grand-chose.",
           "check": "manual"
         }
@@ -374,7 +395,7 @@
         },
         {
           "id": "make_pre",
-          "text": "À toi : crée le Pré-refrain : sans kick ni 808, 2 mesures juste avant chaque Refrain.",
+          "text": "À toi : crée le Pré-refrain : sans kick, sans 808 et sans accords, 2 mesures juste avant chaque Refrain.",
           "why": "Couper la 808 deux mesures avant le refrain, c'est le grand classique de la drill : tout le monde attend son retour.",
           "check": "part:Pré-refrain:nokick+nobass",
           "spot": "song.parts",
@@ -417,7 +438,7 @@
         {
           "id": "fill",
           "levels": "p",
-          "text": "À toi : dans la partie « Pré-refrain », dernière mesure, pad « Charley » : appui long sur le dernier coup, puis « Roulement » ×4 : une dernière rafale avant le retour de la 808.",
+          "text": "À toi : dans la partie « Pré-refrain », dernière mesure, pad « Charley » : appui long sur le dernier coup, puis « Roulement » ×4 : une rafale avant le retour de la 808.",
           "check": "fill",
           "spot": "rhythm.pattern",
           "target": "hat",
@@ -468,7 +489,7 @@
         {
           "id": "intro_filter",
           "levels": "p",
-          "text": "À toi : automatise le filtre du piano sur l'Intro : « Automatiser un réglage », « Mélodie », « Filtre (balayage) », « Par partie », et une courbe qui monte du début à la fin de l'Intro : le piano sort du brouillard.",
+          "text": "À toi : automatise le filtre du piano sur l'Intro : « Automatiser un réglage », « Mélodie », « Filtre (balayage) », « Morceau », et une courbe qui monte du début à la fin de l'Intro : le piano sort du brouillard.",
           "check": "automation:rise",
           "spot": "song.automation",
           "target": "lead",
@@ -485,7 +506,7 @@
       "steps": [
         {
           "id": "levels",
-          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −2 ».",
+          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −1 ».",
           "textPro": "À toi : dans Mix, baisse un peu « Accords » et « Mélodie » : la 808 et le kick d'abord, puis la caisse, puis les charleys.",
           "check": "changed:volumes:pad,lead",
           "spot": "mixer.strip",
@@ -523,7 +544,7 @@
         {
           "id": "formats",
           "levels": "p",
-          "text": "WAV pour un rappeur qui enregistre dessus (la qualité studio), M4A pour tes amis (un fichier léger), pistes séparées pour un ingénieur du son.",
+          "text": "WAV pour un rappeur qui enregistre dessus (la qualité studio), M4A pour tes amis (un fichier léger).",
           "check": "manual"
         },
         {

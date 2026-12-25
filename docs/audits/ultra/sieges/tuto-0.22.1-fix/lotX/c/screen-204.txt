@@ -1,0 +1,32 @@
+Écran 204 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simples » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône ⋮ @ 543,42
+bouton « 132 Andamento » @ 130,144
+icône « Intro 1/128 » ▾ @ 340,144
+bouton « ? » @ 543,144
+bouton « M4A · para compartilhar » [sélectionné] @ 285,216
+texte « Compartilhe sua música Tutorial concluído: parabéns! · Fácil » @ 200,348
+icône (liste) « Capítulos » @ 437,348
+icône ⌄ @ 531,348
+image (coupe) @ 42,609
+texte « Parabéns, sua música está pronta! Você pode ouvir tudo de novo e continuar mudando. » @ 321,609
+bouton ▶ «  Ouvir minha música » [coupé] @ 294,774
+bouton ↺ «  Recomeçar o tutorial » @ 294,854
+bouton ✕ «  Fechar o tutorial » @ 294,943
+icône ▶ « a música » @ 231,1047
+texte « 132 Andamento » @ 408,1046
+icône ↶ « Desfazer » @ 42,1047
+image ↷ @ 116,1037
+icône ⋮ « Mais » @ 545,1047
+onglet (lignes et note) « Minha música » @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartilhar » [sélectionné] @ 534,1158
+texte « ●  REC » @ 297,1248
+texte « ✎  Anotar » @ 428,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 127,1248

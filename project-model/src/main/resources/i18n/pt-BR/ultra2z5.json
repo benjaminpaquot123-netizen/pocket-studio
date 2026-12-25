@@ -3,7 +3,6 @@
   "Copier ces %d notes": "Copiar estas %d notas",
   "Supprimer la note": "Apagar a nota",
   "Supprimer ces %d notes": "Apagar estas %d notas",
-  "Touche une case : ajoute une note. Touche une note : la choisit. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "Toque num quadrado: adiciona uma nota. Toque numa nota: seleciona. Toque e segure: o menu dela (copiar, apagar…). Arraste: move; a ponta: alonga. Números em cima: um compasso inteiro. Faixa de baixo: arraste para ajustar a intensidade.",
   "%s demi-ton": "%s semitom",
   "Régler le son (filtre, enveloppe…)": "Ajustar o som (filtro, envelope…)",
   "Un passe-bas à %s : il garde le grave et adoucit l'aigu.": "Um passa-baixa em %s: mantém os graves e suaviza os agudos.",

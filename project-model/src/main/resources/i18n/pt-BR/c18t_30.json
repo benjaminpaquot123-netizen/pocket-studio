@@ -1,0 +1,8 @@
+{
+  "Stockage plein : libère %d Mo pour le modèle, puis relance.": "Armazenamento cheio: libere %d MB para o modelo e tente de novo.",
+  "le serveur ne répond pas comme prévu": "o servidor não está respondendo como deveria",
+  "Échec du téléchargement : %s. Vérifie ta connexion internet, puis relance.": "Falha no download: %s. Confira sua conexão com a internet e tente de novo.",
+  "Tes morceaux sont abîmés et ne s'ouvrent plus : la chanson ne peut pas y aller.": "Suas músicas estão danificadas e não abrem mais: esta música não pode ir para lá.",
+  "Ce morceau est abîmé et ne s'ouvre plus : la chanson ne peut pas y aller.": "Esta música está danificada e não abre mais: a sua não pode ir para lá.",
+  "« %s » est prête : touche pour l'ouvrir.": "“%s” está pronta: toque para abrir."
+}

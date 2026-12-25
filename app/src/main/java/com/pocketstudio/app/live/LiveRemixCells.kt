@@ -13,6 +13,7 @@ import com.pocketstudio.engine.NativeSample
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.RemixCell
 import com.pocketstudio.model.Scene
+import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.i18n.tr
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -44,6 +45,9 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
     /** The brick whose passage is being cut (its cell shows it), or null. */
     val busy: StateFlow<Int?> = _busy.asStateFlow()
 
+    /** The cut in hand: one the user gave up ([clear]) finds another here (or none) and touches nothing more. */
+    private var cut: Any? = null
+
     /** Every cell's passage to the engine (the live one, or an export's while capturing), then the copies at the tempo. */
     internal fun push(p: Project) {
         if (!NativeEngine.isAvailable) return
@@ -60,7 +64,9 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
             }
             val want = TempoFits.want(slot(scene), cell.file, stored.frames, cell.bpm, p.tempoBpm)
             val pick = if (capturing) TempoFits.Pick(fits.ready(want), false) else fits.pick(slot(scene), want)
-            NativeEngine.setRemixCellSound(scene, pick.sample ?: stored, cell.loopSteps(p.stepsPerBar), pick.refit)
+            // C18-live-110: as many beats as the sound holds, whatever the project's bar is now.
+            val steps = cell.withBeatsOf(stored.frames.toLong(), StemSelection.SAMPLE_RATE).loopSteps(p.stepsPerBar)
+            NativeEngine.setRemixCellSound(scene, pick.sample ?: stored, steps, pick.refit)
             if (!capturing) sent += scene
         }
         if (!capturing) fitAll(p)
@@ -113,6 +119,8 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
         val n = bars.coerceIn(1, RemixCell.MAX_BARS)
         val barFrames = RemixCell.framesFor(1, bpm, p.beatsPerBar, StemSelection.SAMPLE_RATE)
         val start = Math.round(p.remix.firstBeat * StemSelection.SAMPLE_RATE) + fromBar.coerceAtLeast(0) * barFrames
+        val mine = Any()
+        cut = mine
         _busy.value = scene
         vm.viewModelScope.launch {
             try {
@@ -127,36 +135,45 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
                     }
                     Pcm(data, 2, StemSelection.SAMPLE_RATE)
                 }
+                if (cut !== mine) return@launch
                 if (pcm == null || pcm.frames == 0) {
                     vm.liveRemixSays(tr("Ce passage n'a pas pu être lu."))
                     return@launch
                 }
-                place(scene, pcm, nameOf(stem, p), bpm, stem, start.toDouble() / StemSelection.SAMPLE_RATE)
+                place(scene, pcm, nameOf(stem, p), bpm, stem, start.toDouble() / StemSelection.SAMPLE_RATE, wanted = { cut === mine })
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: OutOfMemoryError) {
                 AppLog.add("Case Remix : mémoire insuffisante")
-                vm.liveRemixSays(tr("Pas assez de mémoire pour ce son : essaie plus court."))
+                if (cut === mine) vm.liveRemixSays(tr("Pas assez de mémoire pour ce son : essaie plus court."))
             } catch (e: Exception) {
                 // Fix 2, n° 3: a full phone (the sound cannot be stored) is said, never a crash.
                 AppLog.add("Case Remix : échec (${e.message ?: e.javaClass.simpleName})")
-                vm.liveRemixSays(tr("Le son n'a pas pu être rangé sur le téléphone : il manque peut-être de la place."))
+                if (cut === mine) vm.liveRemixSays(tr("Le son n'a pas pu être rangé sur le téléphone : il manque peut-être de la place."))
             } finally {
-                _busy.value = null
+                if (cut === mine) {
+                    cut = null
+                    _busy.value = null
+                }
             }
         }
     }
 
-    /** What a cell of stem [stem] is called (French, shown translated): « Voix », the song's name for the whole song. */
+    /** What a cell of stem [stem] is called (French, shown translated): « Voix », the song's name for the whole song
+     *  (Tour 10, mo8: an unnamed song is « Chanson » in the user's language). */
     private fun nameOf(stem: Int, p: Project): String =
-        if (stem == RemixCell.WHOLE) p.remix.name.ifBlank { "Chanson" } else StemRouting.stemFrench(stem)
+        if (stem == RemixCell.WHOLE) p.remix.name.ifBlank { tr("Chanson") } else StemRouting.stemFrench(stem)
 
     /**
      * [pcm] (a passage of the song cut at [bpm], the song's tempo; 0: not known) in brick [scene]'s
      * remix cell: brought to whole bars (silence after a short one, the end of a long one cut), with
      * short fades so its loop never clicks; one undo step. Also the « Découper la chanson » route.
+     * No longer [wanted] once cut (« Toute la chanson ici » asked meanwhile): the cell is left as it is.
      */
-    suspend fun place(scene: Int, pcm: Pcm, name: String, bpm: Double, stem: Int, fromSeconds: Double, say: Boolean = true) {
+    suspend fun place(
+        scene: Int, pcm: Pcm, name: String, bpm: Double, stem: Int, fromSeconds: Double, say: Boolean = true, color: Int = 0,
+        wanted: () -> Boolean = { true },
+    ) {
         val p = vm.project.value
         // An unknown tempo: as many whole bars at the project's tempo (it then keeps its speed).
         val tempo = bpm.takeIf { it > 0.0 } ?: p.tempoBpm
@@ -165,9 +182,11 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
         val loop = withContext(Dispatchers.Default) { wholeBars(pcm, frames) }
         val (sample, prepared) = withContext(Dispatchers.IO) { vm.padSamples.add(loop, name) }
         vm.padSamples.register(prepared)
+        if (!wanted()) return
         vm.session.edit { q ->
-            val cell = RemixCell(scene, sample.file, sample.name, bars, bpm.takeIf { it > 0.0 } ?: 0.0, stem, fromSeconds)
-            q.copy(remix = q.remix.withCell(scene, cell))
+            // Remix audit 1215, X7: the workshop piece's colour, kept by the cell.
+            val cell = RemixCell(scene, sample.file, sample.name, bars, bpm.takeIf { it > 0.0 } ?: 0.0, stem, fromSeconds, color = color, beats = RemixCell.beatsOf(p.beatsPerBar))
+            withBrickFor(q, scene, sample.name).copy(remix = q.remix.withCell(scene, cell))
         }
         push(vm.project.value)
         vm.liveRemixPushed()
@@ -175,10 +194,17 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
         if (say) vm.liveRemixSays(tr("%1\$s dans la case Remix de la brique %2\$s.", com.pocketstudio.model.DefaultNames.shownSample(name), Scene.NAMES.getOrElse(scene) { "?" }))
     }
 
-    /** Brick [scene]'s cell plays the whole song again (one undo step). */
+    /**
+     * Brick [scene]'s cell plays the whole song again (one undo step); the brick stays, even made by its passage.
+     * C18-live-116: a passage still being cut for it is given up: what is asked last stays.
+     */
     fun clear(scene: Int) {
-        if (vm.project.value.remix.cell(scene) == null) return
-        vm.session.edit { q -> q.copy(remix = q.remix.withCell(scene, null)) }
+        if (_busy.value == scene) {
+            cut = null
+            _busy.value = null
+        }
+        val cell = vm.project.value.remix.cell(scene) ?: return
+        vm.session.edit { q -> withSongFor(q, scene, cell.name, nameOf(RemixCell.WHOLE, q)).copy(remix = q.remix.withCell(scene, null)) }
         push(vm.project.value)
         vm.liveRemixPushed()
     }
@@ -189,6 +215,64 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
     }
 
     companion object {
+        /**
+         * Lot REMIX-3 (LP-01): brick [scene] made to exist for its remix cell. A project with fewer
+         * bricks grows to it, and an empty brick with no name takes the passage's [name]: an empty
+         * unnamed brick at the end is tidied away on every edit, which left the cell « vide » and
+         * unlaunchable (the 2nd piece sent from « Découper »).
+         * C18-live-42: a brick that had only the name of its last passage (or the song's, see [withSongFor]) takes the
+         * new one's; a name written by hand never moves.
+         */
+        fun withBrickFor(p: Project, scene: Int, name: String): Project {
+            if (scene !in 0 until Scene.MAX) return p
+            val all = p.allScenes
+            val grown = grownTo(p, scene)
+            val brick = grown[scene]
+            val label = labelOf(name)
+            // The brick being edited too (V1-003): it is tidied away as soon as another one is opened. Brick A never is.
+            val toName = (scene > 0 || scene != p.scene) && brick.isEmpty && brick.label.isBlank()
+            val before = p.remix.cell(scene)
+            val given = labelOf(before?.name ?: p.remix.name.ifBlank { tr("Chanson") })
+            val toRename = brick.label.isNotBlank() && brick.label == given && brick.label != label && (before != null || brick.isEmpty)
+            if (grown.size == all.size && !toName && !toRename) return p
+            val named = if (toName || toRename) grown.mapIndexed { i, s -> if (i == scene) s.copy(label = label) else s } else grown
+            return p.copy(scenes = named)
+        }
+
+        /**
+         * What the grid shows for [cell] (LP-01): « Voix · 4 », and « Voix 2 · 4 » for the second
+         * piece of the same stem, so two bricks never read the same.
+         */
+        fun gridLabel(cell: RemixCell): String {
+            if (cell.stem == RemixCell.WHOLE) return "${com.pocketstudio.model.DefaultNames.shownSample(cell.name)} · ${cell.bars}"
+            val number = Regex("^${Regex.escape(StemRouting.stemFrench(cell.stem))} (\\d{1,4})$").matchEntire(cell.name)?.groupValues?.get(1)
+            return "${StemRouting.stemLabel(cell.stem)}${number?.let { " $it" } ?: ""} · ${cell.bars}"
+        }
+
+        /**
+         * REP-V1-GRAVES (V1-003): brick [scene], whose cell's passage [name] goes, takes the [song]'s name when it is
+         * empty and had only the passage's (or none, the brick being edited). With no name it would be tidied away and
+         * its cell, given the whole song, would read « vide » and not launch. A row whose brick was already tidied away
+         * (a project saved so) gets it back. Brick A is always there: it just loses the passage's name,
+         * and so does a brick with notes of its own (C18-live-42): it needs no name to stay.
+         */
+        fun withSongFor(p: Project, scene: Int, name: String, song: String): Project {
+            if (scene !in 0 until Scene.MAX) return p
+            val all = grownTo(p, scene)
+            val brick = all[scene]
+            if (brick.label.isNotBlank() && brick.label != labelOf(name)) return p
+            val label = if (scene > 0 && brick.isEmpty) labelOf(song) else ""
+            if (brick.label == label) return p
+            return p.copy(scenes = all.mapIndexed { i, s -> if (i == scene) s.copy(label = label) else s })
+        }
+
+        /** [p]'s bricks, with empty ones added until brick [scene] exists. */
+        private fun grownTo(p: Project, scene: Int): List<Scene> =
+            p.allScenes.let { all -> all + List((scene + 1 - all.size).coerceAtLeast(0)) { Scene() } }
+
+        /** [name] as a brick's name: one line, not too long. */
+        private fun labelOf(name: String) = name.replace(Regex("\\s+"), " ").trim().take(Scene.MAX_LABEL)
+
         /** Fades at the passage's ends, so its loop goes round without a click (ms). */
         const val FADE_IN_MS = 3
         const val FADE_OUT_MS = 8

@@ -1,0 +1,9 @@
+{
+  "%s LUFS intégrés · crête non mesurée dans ce fichier": "%s LUFS integrated · peak not measured in this file",
+  "%s LUFS · crête : touche « Écouter » pour la mesurer": "%s LUFS · peak: tap “Listen” to measure it",
+  "%s LUFS · crête pas encore mesurée": "%s LUFS · peak not measured yet",
+  "Mesuré pendant l'écoute : %s LUFS · crête pas encore mesurée": "Measured while listening: %s LUFS · peak not measured yet",
+  "Partager de nouveau un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans son dossier, appuie longtemps sur le fichier, puis « Supprimer ».": "Share a file again: “Share” on its line. Delete it: open your device's Files app, go to its folder, press and hold the file, then “Delete”.",
+  "Volume et crête : touche ▶ pour les mesurer": "Volume and peak: tap ▶ to measure them",
+  "Volume pas encore mesuré · crête %s dBTP": "Volume not measured yet · peak %s dBTP"
+}

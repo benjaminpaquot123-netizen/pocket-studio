@@ -31,7 +31,6 @@
   "Fondu de sortie": "Fade out",
   "Fort": "Mocno",
   "Insérer après": "Wstaw po",
-  "Jouée %d fois dans le morceau. Modifier :": "Grana w utworze (razy: %d). Edytuj:",
   "Kit : %s": "Zestaw: %s",
   "Kit de batterie": "Zestaw perkusyjny",
   "Kits General MIDI": "Zestawy General MIDI",
@@ -55,7 +54,6 @@
   "Variation": "Wariacja",
   "Variation, fill, break…": "Wariacja, przejście, przerwa…",
   "Volume du pad": "Głośność pada",
-  "jouée %d fois": "grana razy: %d",
   "mesures": "takty",
   "Égal": "Równo",
   "Énergie : %d": "Energia: %d",
@@ -69,5 +67,13 @@
   "dans le triolet": "w trioli",
   "triolet, %1$d coups sur %2$d cases": "triola, %1$d uderzeń na %2$d polach",
   "Fin (partie)": "Koniec",
-  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "Pady grają dźwięk, komórki trzymają uderzenia. Przytrzymaj: zmień dźwięk."
+  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "Pady grają dźwięk, komórki trzymają uderzenia. Przytrzymaj: zmień dźwięk.",
+  "Un son reste pour qu'elle ne soit pas muette.": "Jeden dźwięk zostaje, żeby nie była cicha.",
+  "Fait : un Couplet ajouté à la fin du morceau": "Gotowe: zwrotka dodana na końcu utworu",
+  "Une mesure de moins": "Jeden takt mniej",
+  "Une mesure de plus": "Jeden takt więcej",
+  "%d bouts": "Kawałki: %d",
+  "Voir les bouts": "Pokaż kawałki",
+  "Cacher les bouts": "Ukryj kawałki",
+  "Ajouter un Couplet": "Dodaj zwrotkę"
 }

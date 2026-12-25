@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import com.pocketstudio.ui.aspectRatioAtMost
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -43,6 +44,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -78,6 +80,8 @@ class LivePadsUi(
     val busy: String? = null,
     /** Seconds recorded so far while the microphone records onto a live pad (null: not recording). */
     val recording: Float? = null,
+    /** The project's bar, in beats (3/4: 3): the lengths are said in its bars, as in Pad Live. */
+    val beatsPerBar: Int = 4,
 )
 
 class LivePadsActions(
@@ -111,11 +115,15 @@ class LivePadsActions(
     val stopRecord: () -> Unit = {},
 )
 
-private fun beatsLabel(beats: Int) = when {
-    beats < 4 -> com.pocketstudio.model.i18n.trCount(beats, "1 temps", "%d temps")
-    beats % 4 == 0 -> com.pocketstudio.app.ui.barsShort(beats / 4)
-    else -> com.pocketstudio.model.i18n.trCount(beats, "1 temps", "%d temps")
+/** A pad's length in the project's bars, in Pad Live's words (« 1 mes. », « 3 temps » when it is not whole bars). */
+private fun beatsLabel(beats: Int, beatsPerBar: Int): String {
+    val bar = beatsPerBar.coerceAtLeast(1)
+    return if (beats % bar != 0) com.pocketstudio.model.i18n.trCount(beats, "1 temps", "%d temps") else com.pocketstudio.app.ui.barsShort(beats / bar)
 }
+
+/** The lengths offered, as in Pad Live's settings: 1 and 2 beats, 1 to 8 bars, and the length the loop has (a take of 3 bars). */
+private fun loopLengths(beats: Int, beatsPerBar: Int): List<Int> =
+    (listOf(1, 2) + listOf(1, 2, 4, 8).map { it * beatsPerBar.coerceAtLeast(1) }.filter { it <= LivePads.MAX_BEATS } + beats).distinct().sorted()
 
 /** Live pads: a tap switches a sound on (in time), the next tap switches it off. */
 @Composable
@@ -123,7 +131,7 @@ fun LivePadsCard(ui: LivePadsUi, actions: LivePadsActions) {
     androidx.compose.runtime.LaunchedEffect(Unit) { actions.opened() }
     NeonCard(accent = Neon.Cyan, modifier = Modifier.testTag("live_pads")) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            SectionLabel(tr("Pads live"), Modifier.weight(1f), help = Glossary.LIVE_PADS)
+            SectionLabel(tr("Pads live"), Modifier.weight(1f), help = com.pocketstudio.app.help.ScreenHelp.LIVE_PADS_CARD)
             actions.effects?.let { open ->
                 TextButton(onClick = open, modifier = Modifier.testTag("live_effects")) { Text(tr("Effets")) }
             }
@@ -152,7 +160,7 @@ fun LivePadsCard(ui: LivePadsUi, actions: LivePadsActions) {
         (0 until ui.pads.size step 4).forEach { start ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (i in start until start + 4) {
-                    LivePad(i, ui.pads.clips.getOrNull(i), ui.states.getOrElse(i) { 0 }, ui.editing == i, Modifier.weight(1f)) {
+                    LivePad(i, ui.pads.clips.getOrNull(i), ui.beatsPerBar, ui.states.getOrElse(i) { 0 }, ui.editing == i, Modifier.weight(1f)) {
                         when {
                             ui.editing != null -> actions.edit(i)
                             ui.pads.clips.getOrNull(i) == null -> actions.edit(i)
@@ -177,13 +185,13 @@ fun LivePadsCard(ui: LivePadsUi, actions: LivePadsActions) {
                 }
             }
         } else {
-            PadEditor(ui.editing, ui.pads.clips.getOrNull(ui.editing), ui.drumSounds, actions)
+            PadEditor(ui.editing, ui.pads.clips.getOrNull(ui.editing), ui.drumSounds, actions, ui.beatsPerBar)
         }
     }
 }
 
 @Composable
-private fun LivePad(i: Int, clip: LiveClip?, state: Int, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun LivePad(i: Int, clip: LiveClip?, beatsPerBar: Int, state: Int, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(12.dp)
     // Empty: hollow. Loaded: in relief. Playing: lit green, with the one light of every pad (n° 25):
     // waiting, its ring still; nothing moves on a pad that does not play.
@@ -219,7 +227,7 @@ private fun LivePad(i: Int, clip: LiveClip?, state: Int, selected: Boolean, modi
                     maxLines = 2, min = 8.sp, textAlign = TextAlign.Center,
                 )
                 com.pocketstudio.ui.FitText(
-                    if (clip.oneShot) tr("une fois") else beatsLabel(clip.beats), style = androidx.compose.ui.text.TextStyle(fontSize = 10.sp, lineHeight = 12.sp),
+                    if (clip.oneShot) tr("une fois") else beatsLabel(clip.beats, beatsPerBar), style = androidx.compose.ui.text.TextStyle(fontSize = 10.sp, lineHeight = 12.sp),
                     color = ink.copy(alpha = 0.75f), min = 7.sp, textAlign = TextAlign.Center,
                 )
             }
@@ -228,22 +236,36 @@ private fun LivePad(i: Int, clip: LiveClip?, state: Int, selected: Boolean, modi
 }
 
 @Composable
-private fun PadEditor(pad: Int, clip: LiveClip?, drumSounds: List<Pair<Int, String>>, actions: LivePadsActions) {
+private fun PadEditor(pad: Int, clip: LiveClip?, drumSounds: List<Pair<Int, String>>, actions: LivePadsActions, beatsPerBar: Int) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.testTag("live_editor")) {
         Text(tr("Pad %1\$d : %2\$s", pad + 1, clip?.name?.let { com.pocketstudio.model.DefaultNames.shownSample(it) } ?: tr("vide")), style = MaterialTheme.typography.titleSmall)
         Button(onClick = { actions.library(pad) }, modifier = Modifier.pressScale().fillMaxWidth().testTag("live_library")) {
             Icon(Icons.Filled.LibraryMusic, contentDescription = null)
             Text("  " + tr("Bibliothèque de sons"))
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = actions.generate, modifier = Modifier.weight(1f).testTag("live_generate")) {
-                Icon(Icons.Filled.AutoAwesome, contentDescription = null)
-                Text(" " + tr("Générer"))
+        // Tour 10, G-4 (« Génére / r », « De / l'appar / eil » at a large font): side by side while both words stand on
+        // one line in half the width, else one under the other, as wide as the card.
+        androidx.compose.foundation.layout.BoxWithConstraints {
+            val generate = " " + tr("Générer")
+            val device = " " + tr("De l'appareil")
+            val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+            val style = MaterialTheme.typography.labelLarge
+            val room = with(androidx.compose.ui.platform.LocalDensity.current) { ((maxWidth - 8.dp) / 2 - EDITOR_PADDING * 2 - EDITOR_ICON).toPx() }
+            val side = listOf(generate, device).all { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width <= room }
+            val gen = @Composable { m: Modifier ->
+                OutlinedButton(onClick = actions.generate, contentPadding = EDITOR_BUTTON, modifier = m.testTag("live_generate")) {
+                    Icon(Icons.Filled.AutoAwesome, contentDescription = null, Modifier.size(EDITOR_ICON))
+                    com.pocketstudio.ui.WholeWordsText(generate, maxLines = 1)
+                }
             }
-            OutlinedButton(onClick = { actions.import(pad) }, modifier = Modifier.weight(1f).testTag("live_import")) {
-                Icon(Icons.Filled.FileOpen, contentDescription = null)
-                Text(" " + tr("De l'appareil"))
+            val imp = @Composable { m: Modifier ->
+                OutlinedButton(onClick = { actions.import(pad) }, contentPadding = EDITOR_BUTTON, modifier = m.testTag("live_import")) {
+                    Icon(Icons.Filled.FileOpen, contentDescription = null, Modifier.size(EDITOR_ICON))
+                    com.pocketstudio.ui.WholeWordsText(device, maxLines = 1)
+                }
             }
+            if (side) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { gen(Modifier.weight(1f)); imp(Modifier.weight(1f)) }
+            else Column(verticalArrangement = Arrangement.spacedBy(6.dp)) { gen(Modifier.fillMaxWidth()); imp(Modifier.fillMaxWidth()) }
         }
         Text(tr("« Générer » fabrique une boucle à partir d'une phrase (Sons › Voix › Générer), puis la pose sur un pad live libre."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
@@ -265,23 +287,43 @@ private fun PadEditor(pad: Int, clip: LiveClip?, drumSounds: List<Pair<Int, Stri
             if (!clip.oneShot) {
                 Text(tr("Repart tous les :"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 Row(Modifier.fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    LivePads.BEATS.forEach { b ->
-                        FilterChip(selected = clip.beats == b, onClick = { actions.setBeats(pad, b) }, label = { Text(beatsLabel(b)) },
+                    loopLengths(clip.beats, beatsPerBar).forEach { b ->
+                        FilterChip(selected = clip.beats == b, onClick = { actions.setBeats(pad, b) }, label = { Text(beatsLabel(b, beatsPerBar)) },
                             modifier = Modifier.testTag("live_beats_$b"))
                     }
                 }
             }
-            Text(tr("Volume"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
-            ProSlider(value = clip.gain / 2f, onValueChange = { actions.setGain(pad, it * 2f) }, label = tr("Volume"), valueText = com.pocketstudio.model.i18n.percent(kotlin.math.round(clip.gain * 100).toInt()))
+            // C18T-36, V1-132: the number beside the name, as the pads of the beat write theirs.
+            val volume = com.pocketstudio.model.i18n.percent(kotlin.math.round(clip.gain * 100).toInt())
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(tr("Volume"), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                Text(volume, Modifier.testTag("live_pad_volume_value"), style = com.pocketstudio.ui.MonoStyle, color = Neon.Cyan)
+            }
+            ProSlider(value = clip.gain / 2f, onValueChange = { actions.setGain(pad, it * 2f) }, label = tr("Volume"), valueText = volume)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (clip != null) {
-                OutlinedButton(onClick = { actions.clear(pad) }, modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Filled.Delete, contentDescription = null)
-                    Text(" " + tr("Vider"))
-                }
+                ClearPadButton(pad, Modifier.weight(1f)) { actions.clear(pad) }
             }
             OutlinedButton(onClick = { actions.edit(null) }, modifier = Modifier.weight(1f).testTag("live_done")) { Text(tr("Terminé")) }
         }
+    }
+}
+
+private val EDITOR_PADDING = 12.dp
+private val EDITOR_ICON = 18.dp
+private val EDITOR_BUTTON = androidx.compose.foundation.layout.PaddingValues(horizontal = EDITOR_PADDING, vertical = 8.dp)
+
+/**
+ * T17-45: « Vider » beside no « Annuler » (these pads have none at hand): the first touch asks « Vider ? », the second
+ * empties the pad.
+ */
+@Composable
+internal fun ClearPadButton(pad: Int, modifier: Modifier, clear: () -> Unit) {
+    var asked by androidx.compose.runtime.remember(pad) { androidx.compose.runtime.mutableStateOf(false) }
+    val tint = if (asked) Neon.RedText else androidx.compose.ui.graphics.Color.Unspecified
+    OutlinedButton(onClick = { if (asked) { asked = false; clear() } else asked = true }, modifier = modifier) {
+        Icon(Icons.Filled.Delete, contentDescription = null, tint = if (asked) Neon.RedText else androidx.compose.material3.LocalContentColor.current)
+        com.pocketstudio.ui.FitText(" " + if (asked) tr("Vider ?") else tr("Vider"), style = MaterialTheme.typography.labelLarge, color = tint)
     }
 }

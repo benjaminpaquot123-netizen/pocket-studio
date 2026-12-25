@@ -73,6 +73,19 @@ class GuideNavTest {
         assertEquals(AppTab.Morceau, (GuideNav.go(GuideOpen("sounds.track", "vocal"), Project(), simple = false) as GuideGo.Tab).tab)
     }
 
+    /** T12-20-SUITE: a part standing alone at the top of the song, else the song's first line, never a part far below nor « Ajouter : ». */
+    @Test
+    fun touchAPartLightsTheTopOfTheSong() {
+        fun first(p: Project, simple: Boolean) = (GuideNav.go(GuideOpen("song.parts", "song"), p, simple) as GuideGo.Tab).spots.first()
+        for (simple in listOf(true, false)) {
+            assertEquals("every part folded", "song_section_open_0", first(song("detroit"), simple))
+            assertEquals("the parts alone are the last ones", "song_section_open_0", first(song("techno"), simple))
+            assertEquals("the second part is alone", "part_play_3", first(song("house"), simple))
+            assertEquals("the first part is alone", "part_play_0", first(song("pop"), simple))
+            assertEquals("an empty song", "part_play_0", first(Project(), simple))
+        }
+    }
+
     /** G5 (from « Ton morceau est prêt »): « Changer un son » opens the Lead (named for it), never the chords' track with its many notes. */
     @Test
     fun changerUnSonOpensTheTrackThatCarriesTheTune() {
@@ -82,7 +95,9 @@ class GuideNavTest {
         assertEquals(GuideGo.Sound(lead.id), GuideNav.go(GuideOpen("sounds.main", "song"), song, simple = true))
         assertEquals(null, GuideNav.mainTrackOf(Project()))
         val bass = Project(synthNotes = com.pocketstudio.model.NoteClip(notes = listOf(com.pocketstudio.model.Note(0, 4, 36), com.pocketstudio.model.Note(4, 4, 38), com.pocketstudio.model.Note(8, 4, 41))))
-        assertEquals(0, GuideNav.mainTrackOf(bass))
+        // Was 0 (the bass opened as « the melody »). Replaced by V1-068: « Je touche « Son de la mélodie » : le son de la
+        // mélodie s'ouvre ; sans mélodie, le bouton n'est pas proposé. »
+        assertEquals(null, GuideNav.mainTrackOf(bass))
         val withLead = bass.addTrack("Mélodie")!!.let { p ->
             p.withTrack(p.track(1).copy(notes = com.pocketstudio.model.NoteClip(notes = listOf(com.pocketstudio.model.Note(0, 2, 72), com.pocketstudio.model.Note(2, 2, 74)))))
         }

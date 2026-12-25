@@ -7,6 +7,9 @@ import com.pocketstudio.model.i18n.tr
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -36,6 +39,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -82,10 +86,11 @@ class WelcomeActions(
 /**
  * The first launch: one welcome line and three big choices (the guided song, a demo to listen
  * to, an empty project) instead of pages of text. Shown while [show]; once a demo is chosen and
- * opened (the activity rebuilds), a short dialog offers to play it ([playDemo]).
+ * opened (the activity rebuilds), a short dialog offers to play it ([playDemo]). [refused] goes up each
+ * time the project asked for could not be made (a full phone): the cards answer again (C18-tuto-10).
  */
 @Composable
-fun FirstLaunch(show: Boolean, actions: WelcomeActions, playDemo: () -> Unit, simple: Boolean = false) {
+fun FirstLaunch(show: Boolean, actions: WelcomeActions, playDemo: () -> Unit, simple: Boolean = false, inline: Boolean = false, refused: Int = 0) {
     // Kept through the rebuild that opening the demo does.
     var demoReady by rememberSaveable(key = "demo_ready") { mutableStateOf(false) }
     // A project is being opened (the activity rebuilds then): the choices stay until it is.
@@ -93,11 +98,24 @@ fun FirstLaunch(show: Boolean, actions: WelcomeActions, playDemo: () -> Unit, si
     // Owner (2026-10-29): each way to start (but « Plus tard ») asks « Simple ou Pro ? » first; its
     // Retour comes back to the choices. The way touched waits here (kept through a rotation).
     var asking by rememberSaveable(key = "welcome_asking") { mutableStateOf<String?>(null) }
+    LaunchedEffect(refused) { if (refused > 0) { leaving = false; demoReady = false } }
     if (show || leaving) {
-        ScaledDialog(
-            onDismissRequest = { if (asking != null) asking = null else { leaving = false; demoReady = false; actions.later() } },
-            properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false),
-        ) {
+        val dismiss = { if (asking != null) asking = null else { leaving = false; demoReady = false; actions.later() } }
+        // [inline]: drawn in the app's own window, over the studio, as « Que veux-tu faire ? » is (Benjamin's video,
+        // 2026-11-21: as a window of its own it waited for the opening's logo to end, the studio flashing in between).
+        val frame: @Composable (@Composable () -> Unit) -> Unit = if (inline) { body ->
+            androidx.activity.compose.BackHandler(onBack = dismiss)
+            // Takes every touch (the studio under it never gets one); clear of the status and navigation bars.
+            Surface(color = Neon.Background, modifier = Modifier.fillMaxSize().testTag("welcome_page")) {
+                Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) { body() }
+            }
+        } else { body ->
+            ScaledDialog(
+                onDismissRequest = dismiss,
+                properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false),
+            ) { body() }
+        }
+        frame {
             Surface(color = Neon.Background, modifier = Modifier.fillMaxSize()) {
                 val start: (String) -> Unit = { way ->
                     when (way) {
@@ -178,10 +196,14 @@ fun WelcomeScreen(actions: WelcomeActions, simple: Boolean = true) {
                 Box(Modifier.size(60.dp), contentAlignment = Alignment.Center) { BenStudioMark(120.dp, Modifier.requiredSize(120.dp)) }
                 Column(Modifier.weight(1f)) {
                     BenStudioWordmark(sizeSp = 28)
-                    Text(tr("Ton studio de musique, dans ta poche."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
+                    Text(tr("Crée ta musique sur ton téléphone ou ta tablette."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
                 }
             }
-            Text(tr("Bienvenue ! Fais ta musique sur ton appareil. Par quoi on commence ?"), style = MaterialTheme.typography.bodyLarge)
+            // Tour 11, A4-L9: two lines at most up to 130 % (three in Dutch): the words shrink a little, never cut; past
+            // that, room for four lines (whole words before small ones).
+            val bigText = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f
+            com.pocketstudio.ui.WholeWordsText(tr("Bienvenue ! Fais ta musique sur ton appareil. Par quoi on commence ?"), style = MaterialTheme.typography.bodyLarge,
+                maxLines = if (bigText) 4 else 2, modifier = Modifier.fillMaxWidth().testTag("welcome_title"))
             val choices = listOf<@Composable () -> Unit>(
             { Choice(
                 Icons.Filled.AutoAwesome, tr("Fais-moi un morceau"),
@@ -196,26 +218,28 @@ fun WelcomeScreen(actions: WelcomeActions, simple: Boolean = true) {
             { Choice(
                 Icons.Filled.Headphones, tr("Écouter une démo"),
                 tr("Un morceau déjà prêt, pour découvrir ce qu'on peut faire."),
-                Color(0xFF5BB8F5), onClick = actions.demo, tag = "welcome_demo",  // sky blue: green means "playing"
+                Neon.Cyan, onClick = actions.demo, tag = "welcome_demo",  // Tour 11, mo3: orange, no blue (DESIGN rule 15)
             ) },
             { Choice(
                 Icons.Filled.Add, tr("Partir de zéro"),
-                tr("Aucune note : une batterie, une Acid\u00A0303 et un synthé attendent les tiennes."),
+                tr("Aucune note : une batterie et un synthé attendent les tiennes."),
                 Neon.TextSecondary, onClick = actions.empty, tag = "welcome_empty",
             ) },
             // Remix testers (Sarah installed the app for this and found it nowhere): one way in, under the others.
             { Choice(
                 Icons.Filled.RecordVoiceOver, tr("Extraire la voix d'une chanson"),
-                tr("Choisis une chanson du téléphone : l'appli sépare la voix, la batterie, la basse et le reste."),
-                com.pocketstudio.app.ui.REMIX_COLOR, onClick = actions.remix, tag = "welcome_remix",
+                tr("Choisis une chanson de l'appareil : l'appli la sépare en batterie, basse, voix et le reste."),
+                Neon.Cyan, onClick = actions.remix, tag = "welcome_remix",
             ) },
             // Lot B3 (persona Léo, 8): Pad Live was only on « Que veux-tu faire ? », never on the first launch.
             { PadLiveCard(actions.padLive) },
             // Audit ultra round 2, n° 21 (seat B b, a guitarist: « aucune carte ne parle d'enregistrer »).
             { Choice(
                 Icons.Filled.Mic, tr("Enregistrer ma voix ou ma guitare"),
-                tr("Le micro enregistre par-dessus ta musique, pile en rythme."),
-                Neon.Red, onClick = actions.voice, tag = "welcome_voice",
+                // Lot F24, DIALOG-109 (« incompris »: a verse seemed to need the song built first).
+                tr("Le micro enregistre par-dessus ta musique, pile en rythme.") + " " +
+                    tr("Un couplet entier d'un coup, sans construire le morceau avant."),
+                Neon.Cyan, onClick = actions.voice, tag = "welcome_voice",
             ) },
             // Audit ultra round 2, zone 1, n° 3: the challenges as a picture (a child who cannot read looks for a star).
             { ChallengeCard(actions.challenges) },
@@ -228,7 +252,7 @@ fun WelcomeScreen(actions: WelcomeActions, simple: Boolean = true) {
                     Text(tr("Plus tard : voir le rythme de départ"), color = Neon.TextSecondary)
                 }
             }
-            Text(if (simple) tr("La visite rapide reste dans ⋮ › Aide.") else tr("La visite rapide reste dans Plus › Aide."), style = MaterialTheme.typography.bodySmall,
+            Text(if (simple) tr("Dans l'appli, la visite rapide reste dans ⋮ › Aide.") else tr("Dans l'appli, la visite rapide reste dans Plus › Aide."), style = MaterialTheme.typography.bodySmall,
                 color = Neon.TextSecondary, modifier = Modifier.align(Alignment.CenterHorizontally))
         }
         }

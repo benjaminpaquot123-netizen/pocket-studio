@@ -35,7 +35,7 @@
    {
     "role": "snare",
     "pattern": "....x.......x..o",
-    "source": "tr909",
+    "source": "lib:sel_techno:snare",
     "voice": "snare2",
     "tip_fr": "Une caisse claire qui souffle comme de la vapeur sur les temps 2 et 4, avec un petit coup en plus pour relancer."
    },
@@ -179,7 +179,7 @@
    {
     "role": "kick",
     "pattern": "X...X...X...X...",
-    "source": "hard_techno",
+    "source": "lib:sel_hard:kick",
     "tip_fr": "Un kick saturé sur chaque temps, à 150 BPM, bien plus vite que la techno classique : tout repose sur lui."
    },
    {
@@ -347,13 +347,17 @@
   "drop": [
    "ride"
   ],
+  "break": [
+   "chords",
+   "hat"
+  ],
   "riser": true,
   "sweeps": [
    {
     "on": "chords",
     "break": [
-     0.3,
-     0.9
+     0.25,
+     0.6
     ]
    }
   ]
@@ -375,7 +379,7 @@
    {
     "role": "kick",
     "pattern": "X...X...X...X...",
-    "source": "gabber",
+    "source": "lib:sel_hard:kick",
     "tip_fr": "Le kick ultra-saturé tape chaque temps comme un marteau-piqueur. Le morceau est dans la note du kick : c'est lui qui joue la basse."
    },
    {
@@ -513,12 +517,20 @@
   "notes": "The overdriven TR-909 kick IS the bass: tuned to the key and distorted until it 'sings' the root. The built-in kick sits at 47 Hz (F#1), so the key is F#: the kick plays the root, and its distortion (distortion preset) adds the audible harmonics. A pack kick is not retuned (no per-recipe pad pitch yet). The bass part stays off; if used, it doubles the kick on F#1. Early Rotterdam 150-180 BPM, 190-200 by the mid-90s. Top layer: a hoover/choir stab held on the 1, plus a piercing minor riff in 8ths over a pedal root (lead, off). Closed hats moved off the open hat's steps.",
   "build": true,
   "riser": true,
+  "break": [
+   "chords",
+   "hat"
+  ],
   "sweeps": [
    {
     "on": "chords",
     "groove": [
      0.3,
      1.0
+    ],
+    "break": [
+     0.25,
+     0.6
     ]
    }
   ]
@@ -616,14 +628,14 @@
    "pattern": "....O-......5-......O-......3-..",
    "arp_rate": 24,
    "octave": 4,
-   "sound": "Lead acide"
+   "sound": "Lead trance"
   },
   "acid": {
    "use": true,
    "pattern": "RRORROR2RROR3RO7RRORROR2RO5O3O2O",
    "accents": "..x..x....x...x...x..x...x...x.x",
    "slides": ".x.......x...x...x....x.......xx",
-   "sound": "Hurleur",
+   "sound": "Carré saturé",
    "knobs": {
     "cutoff": 0.4,
     "resonance": 0.8,
@@ -756,7 +768,7 @@
    {
     "role": "clap",
     "pattern": "....o.......o..o",
-    "source": "minimal",
+    "source": "lib:sel_techno:clap",
     "tip_fr": "Un clap très doux sur 2 et 4, et un coup fantôme juste avant la mesure suivante : presque caché, il fait balancer."
    },
    {
@@ -809,12 +821,12 @@
    "rhythm": "...X......X.....",
    "voicing": "seventh",
    "octave": 3,
-   "sound": "Pluck"
+   "sound": "pack:sel_techno:stab|Pluck"
   },
   "bass": {
    "pattern": "..R-..r...R-.r..",
    "octave": 2,
-   "sound": "Basse pluck",
+   "sound": "pack:sel_techno:bass|Basse pluck",
    "glide": false
   },
   "lead": {
@@ -892,7 +904,7 @@
    {
     "role": "clap",
     "pattern": "....X.......X...",
-    "source": "trance",
+    "source": "lib:sel_edm:clap",
     "tip_fr": "Le clap sur 2 et 4 donne la carrure, comme dans tous les hymnes de club."
    },
    {
@@ -956,7 +968,7 @@
    "rhythm": "X-.X-.X.X-.X-.X.",
    "voicing": "triad",
    "octave": 3,
-   "sound": "Supersaw",
+   "sound": "pack:sel_edm:pad|Supersaw",
    "voice_lead": true
   },
   "bass": {
@@ -1028,14 +1040,18 @@
      0.8
     ],
     "break": [
-     0.3,
-     1.0
+     0.25,
+     0.6
     ]
    }
   ],
   "drop": [
    "ride",
    "perc2"
+  ],
+  "break": [
+   "chords",
+   "hat"
   ],
   "counter": {
    "sound": "Pluck",

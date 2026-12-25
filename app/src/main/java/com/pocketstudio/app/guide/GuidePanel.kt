@@ -42,12 +42,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.semantics.getOrNull
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -63,6 +68,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.learn.LocalLearn
 import com.pocketstudio.app.learn.spot
@@ -127,7 +133,8 @@ fun guideMark(status: GuideStatus): String = when (status) {
 fun guideStepLine(ui: GuideUi): String {
     val next = ui.next
     return when {
-        ui.loading -> ""
+        // F56, DIALOG-10: written in another language (the new one is on its way): no step meanwhile.
+        ui.loading || ui.lang != com.pocketstudio.model.i18n.I18n.lang -> ""
         next == null -> tr("Tout est fait")
         next.alert || ui.step == 0 -> tr("À corriger : %s", next.title)
         else -> next.title
@@ -163,8 +170,9 @@ fun GuideBar(ui: GuideUi, open: Boolean, toggle: () -> Unit, modifier: Modifier 
         )
         Text(
             if (line.isEmpty()) "" else " · $line", style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary,
-            // Tour 7, lot 3, D4 (pt-BR at 200 %: « Crie uma batida… »): two lines folded, the whole step open.
-            maxLines = if (open) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).testTag("guide_bar_step"),
+            // Tour 7, lot 3, D4 (pt-BR at 200 %: « Crie uma batida… »): folded, the whole step when open.
+            // Tour 10, MISC-06: the folded banner holds on one line (ellipsis), so it never pushes the screen down.
+            maxLines = if (open) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).testTag("guide_bar_step"),
         )
         if (!ui.loading && ui.total > 0) {
             Text(
@@ -232,16 +240,43 @@ fun GuidePanel(
 ) {
     val scroll = rememberScrollState()
     // Tour 6, G1: « ↓ La suite » adds its own line to the panel while the card goes on below (the card's choices keep the
-    // room they had: GuideJourneyTest's budget).
-    val sized = if (height != null) modifier.fillMaxWidth().height(height + if (scroll.canScrollForward) MORE_BELOW_HEIGHT else 0.dp) else modifier
+    // room they had: GuideJourneyTest's budget). L31-GUIDE-1, SEA-62: so do the card's small actions, on a line of their own
+    // under the scroll (in one pass: the card does not move under a finger when they come).
     // The window's edge beats softly (a double heartbeat), drawn only: the panel is not recomposed for it.
     val beat = rememberGuideBeat(animated = !reducedMotion)
-    Column(sized.background(Neon.Background).guideEdge(beat, Neon.Cyan).testTag("guide_panel")) {
+    val shown = if (ui.loading) null else selected?.let { ui.cards[it] } ?: ui.alerts.firstOrNull() ?: ui.next
+    // Upright on a wide screen only (a tablet): on a phone that line wraps and takes the room of the card's own choices
+    // (Tour7GuideTargetInPanelTest); the panels' heights do not tell them apart (a 360 dp phone gets 264 dp, the 8-inch
+    // tablet at 130 % 261 dp).
+    val actionsApart = height != null && androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= ACTIONS_APART_FROM_WIDTH
+    // Tour 12, T12-19 (ar: « ↓ La suite » scrolled the card while the page above went on, cut by the panel): the line
+    // stands for the page's rest too, and shows it first. Read every so often while the panel is open (the page scrolls
+    // under a finger or changes without the panel moving), and right after each touch.
+    val view = androidx.compose.ui.platform.LocalView.current
+    // The panel is the line « ↓ La suite » higher while it shows: its top is read as if the line showed, or a scroll
+    // just above the panel would count as cut once the line goes and not once it shows (the line came and went, nl 130 %).
+    val panelTop = remember { floatArrayOf(Float.NaN) }
+    val signShown = remember { booleanArrayOf(false) }
+    val signPx = with(androidx.compose.ui.platform.LocalDensity.current) { MORE_BELOW_HEIGHT.toPx() }
+    var pageMore by remember { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        while (true) {
+            val more = pageGoingOn(view, panelTop[0]) != null
+            if (more != pageMore) pageMore = more
+            kotlinx.coroutines.delay(PAGE_READ_MS)
+        }
+    }
+    androidx.compose.ui.layout.Layout(
+        modifier = (if (height != null) modifier.fillMaxWidth() else modifier).background(Neon.Background).guideEdge(beat, Neon.Cyan)
+            .onGloballyPositioned { // Lying down the panel stands beside the page: nothing of it goes on under the panel.
+                panelTop[0] = if (height != null) it.boundsInRoot().top - (if (signShown[0]) 0f else signPx) else Float.NaN
+            }
+            .testTag("guide_panel"),
+        content = {
         GuideBar(ui, open = true, toggle = actions.toggle)
         // Another card shown (decided, picked in the plan): back to the top, where the card is.
-        val shownId = if (ui.loading) null else (selected?.let { ui.cards[it] } ?: ui.alerts.firstOrNull() ?: ui.next)?.id
-        androidx.compose.runtime.LaunchedEffect(shownId) { scroll.animateScrollTo(0) }
-        Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.TopCenter) {
+        androidx.compose.runtime.LaunchedEffect(shown?.id) { scroll.animateScrollTo(0) }
+        Box(Modifier.fillMaxWidth().layoutId(SCROLL_ID), contentAlignment = Alignment.TopCenter) {
             Column(
                 // Tour 6, G1 (seat F a #23: the card's own buttons cut at the panel's edge, no sign of more): the edge
                 // where more waits fades, and the line « ↓ La suite » under it brings it up.
@@ -254,25 +289,141 @@ fun GuidePanel(
                 if (ui.loading) {
                     Text(tr("Le Guide lit ton morceau…"), color = Neon.TextSecondary, modifier = Modifier.testTag("guide_loading").semantics { liveRegion = LiveRegionMode.Polite })
                 } else {
-                    PanelBody(ui, selected, listen, actions, reference, aloneCard)
+                    PanelBody(ui, selected, listen, actions, reference, aloneCard, footer = !actionsApart)
                 }
                 Spacer(Modifier.height(8.dp))
             }
         }
         // A line of its own under the card, never over it (a sign drawn over the card's edge took the touches meant for
-        // the buttons under it); the panel is that line higher while it shows ([sized]): the card keeps its room.
-        if (scroll.canScrollForward) {
+        // the buttons under it); the panel is that line higher while it shows: the card keeps its room.
+        signShown[0] = scroll.canScrollForward || pageMore
+        if (signShown[0]) {
             val scope = androidx.compose.runtime.rememberCoroutineScope()
-            MoreBelow {
-                // Most of a panel's height further: what was cut at the edge comes up whole, the last line read stays in sight.
-                scope.launch { scroll.animateScrollBy(scroll.viewportSize * MORE_BELOW_SHARE) }
+            // REV-L1042: while the page goes on too, « ↓ La suite » moves the page first (T12-19) and the card's choices
+            // stayed under the fold, touch after touch: the card then has its own line beside it, that says what is there.
+            val cardGoesOn = pageMore && scroll.canScrollForward && shown != null && (shown.options.isNotEmpty() || shown.sheet != null)
+            MoreBelow(
+                // Once the card moved, its choices may be above: the line names the card, no longer the choices.
+                cardWords = if (scroll.canScrollBackward || shown?.options.isNullOrEmpty()) tr("La carte") else tr("Les choix"),
+                toCard = if (cardGoesOn) ({ scope.launch { scroll.animateScrollBy(scroll.viewportSize * MORE_BELOW_SHARE) } }) else null,
+            ) {
+                scope.launch {
+                    // The page first (most of its height in sight further), then the card: most of a panel's height
+                    // further, what was cut at the edge comes up whole, the last line read stays in sight.
+                    val page = pageGoingOn(view, panelTop[0])
+                    val byPage = page?.config?.getOrNull(androidx.compose.ui.semantics.SemanticsActions.ScrollBy)?.action
+                    if (page == null || byPage?.invoke(0f, page.boundsInRoot.height * MORE_BELOW_SHARE) != true) {
+                        scroll.animateScrollBy(scroll.viewportSize * MORE_BELOW_SHARE)
+                    }
+                    kotlinx.coroutines.delay(MORE_BELOW_SETTLE_MS)
+                    pageMore = pageGoingOn(view, panelTop[0]) != null
+                }
             }
+        }
+        if (shown != null && actionsApart) {
+            val picked = selected != null && shown.id != (ui.alerts.firstOrNull() ?: ui.next)?.id
+            CardActions(
+                shown, picked, actions,
+                Modifier.widthIn(max = 720.dp).fillMaxWidth()
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                    .padding(horizontal = 12.dp).padding(bottom = 2.dp).testTag("guide_card_actions"),
+            )
+        } else if (shown != null && !ui.loading) {
+            WaysOut(
+                shown, actions,
+                Modifier.widthIn(max = 720.dp).fillMaxWidth()
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                    .padding(horizontal = 12.dp).layoutId(WAYS_OUT_ID).testTag("guide_ways_out"),
+            )
+        }
+        },
+    ) { measurables, constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val outside = measurables.filter { it.layoutId != SCROLL_ID }
+        val others = outside.map { it.measure(loose) }
+        val fixed = others.sumOf { it.height }
+        val bar = others.firstOrNull()?.height ?: 0
+        val room = if (constraints.hasBoundedHeight) constraints.maxHeight - fixed else Int.MAX_VALUE
+        // C18T-08: the ways out's line comes from the panel's growth and from the card, in a share that follows the screen:
+        // a low one takes it all from the card (the page above was left a 30 dp slit), a tall one nothing; on a 780 dp phone
+        // the mix's faders stay whole above the panel (Coquille7GuideOnMixTest).
+        val line = outside.indexOfFirst { it.layoutId == WAYS_OUT_ID }.let { if (it < 0) 0 else others[it].height }
+        val ways = if (height == null) 0 else (line * ((TALL_PANEL - height) / (TALL_PANEL - SHORT_PANEL)).coerceIn(0f, 1f)).toInt()
+        // In large text the ways out alone would take nearly all of it: the card keeps [CARD_MIN], the panel grows by what is
+        // missing; without them (the song being read) the panel is as low as asked.
+        val wanted = if (height != null) (height.roundToPx() - bar - ways).coerceAtLeast(if (line > 0) CARD_MIN.roundToPx() else 0) else room
+        val scroll = measurables.first { it.layoutId == SCROLL_ID }
+        // Unbounded and no height asked (never so today): the scroll part takes its own height rather than an infinite one.
+        val scrollHeight = if (wanted == Int.MAX_VALUE) scroll.maxIntrinsicHeight(constraints.maxWidth)
+        else wanted.coerceAtMost(room).coerceAtLeast(0)
+        val box = scroll.measure(loose.copy(minHeight = scrollHeight, maxHeight = scrollHeight))
+        val width = constraints.maxWidth
+        layout(width, (fixed + scrollHeight).coerceIn(constraints.minHeight, constraints.maxHeight)) {
+            var y = 0
+            others.firstOrNull()?.let { it.placeRelative((width - it.width) / 2, 0); y = it.height }
+            box.placeRelative((width - box.width) / 2, y)
+            y += box.height
+            others.drop(1).forEach { it.placeRelative((width - it.width) / 2, y); y += it.height }
         }
     }
 }
 
+/** The layout id of the panel's scrolled part (the rest keeps its own height). */
+private const val SCROLL_ID = "guide_scroll"
+
+/** The layout id of a phone's line [WaysOut]. */
+private const val WAYS_OUT_ID = "guide_ways_out"
+
+/** A panel lower than this stands on a low screen (AppRoot's guidePanelHeightDp: 200 dp on 600 dp, 264 dp on a 780 dp phone). */
+private val SHORT_PANEL = 240.dp
+
+/** A panel this high stands on a tall screen: its ways out take nothing from the card. */
+private val TALL_PANEL = 330.dp
+
+/** The least height a card is read and scrolled in: two lines of a text 200 % and its margins. */
+private val CARD_MIN = 100.dp
+
+/** The screen's width (dp) from which the card's small actions stand on their own line under the scroll (SEA-62). */
+private const val ACTIONS_APART_FROM_WIDTH = 440
+
 /** How much of the panel's height « ↓ La suite » scrolls. */
 private const val MORE_BELOW_SHARE = 0.7f
+
+/** How often the open panel reads whether the page above goes on under it (ms). */
+private const val PAGE_READ_MS = 400L
+
+/** How long « ↓ La suite » lets the page's scroll settle before it reads whether more is left (ms). */
+private const val MORE_BELOW_SETTLE_MS = 450L
+
+/**
+ * T12-19: the page's own vertical scroll above the Guide's panel (its biggest), when it goes on below; null else, or
+ * when [panelTop] is unknown (the panel lying down beside the page). Read in the window's semantics, the way TalkBack
+ * reaches every screen's scroll: the panel does not know the screens' own scroll states.
+ */
+private fun pageGoingOn(view: android.view.View, panelTop: Float): androidx.compose.ui.semantics.SemanticsNode? {
+    if (panelTop.isNaN()) return null
+    val root = (view as? androidx.compose.ui.node.RootForTest)?.semanticsOwner?.unmergedRootSemanticsNode ?: return null
+    var best: androidx.compose.ui.semantics.SemanticsNode? = null
+    var bestArea = 0f
+    fun walk(node: androidx.compose.ui.semantics.SemanticsNode) {
+        val config = node.config
+        if (config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag) == "guide_panel") return
+        val bounds = node.boundsInRoot
+        if (bounds.top >= panelTop) return
+        // Only a scroll the panel cuts (it reaches the panel's top): not a card shown whole above it.
+        val range = config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange)
+        if (range != null && config.getOrNull(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) != null &&
+            range.value() < range.maxValue() - 1f && bounds.height > 0f && bounds.bottom >= panelTop - 2f &&
+            bounds.width * bounds.height > bestArea
+        ) {
+            best = node
+            bestArea = bounds.width * bounds.height
+        }
+        node.children.forEach { walk(it) }
+    }
+    walk(root)
+    return best
+}
 
 /** The height of the line « ↓ La suite ». */
 private val MORE_BELOW_HEIGHT = 40.dp
@@ -280,20 +431,34 @@ private val MORE_BELOW_HEIGHT = 40.dp
 /**
  * « ↓ La suite », the last line of the Guide's panel while its card goes on below (tour 6, G1): a beginner saw
  * buttons cut in half and did not know the panel scrolled. A touch brings the rest up; it goes at the card's end.
+ * [toCard] (REV-L1042): « ↓ Les choix » ([cardWords]) beside it, the card's own rest, while [onClick] moves the page above.
  */
 @Composable
-private fun MoreBelow(onClick: () -> Unit) {
-    Box(
-        Modifier.fillMaxWidth().background(lerp(Neon.Background, Color.Black, 0.1f)).height(MORE_BELOW_HEIGHT)
-            .clickable(role = Role.Button, onClick = onClick).testTag("guide_more_below"),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text("↓ " + tr("La suite"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan, maxLines = 1)
+private fun MoreBelow(cardWords: String, toCard: (() -> Unit)?, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().background(lerp(Neon.Background, Color.Black, 0.1f)).height(MORE_BELOW_HEIGHT)) {
+        MoreBelowSign(tr("La suite"), "guide_more_below", Modifier.weight(1f), onClick)
+        if (toCard != null) {
+            Box(Modifier.padding(vertical = 10.dp).width(1.dp).fillMaxHeight().background(Neon.Outline.copy(alpha = 0.6f)))
+            MoreBelowSign(cardWords, "guide_card_below", Modifier.weight(1f), toCard)
+        }
     }
 }
 
 @Composable
-private fun PanelBody(ui: GuideUi, selected: String?, listen: GuideListenUi?, actions: GuidePanelActions, reference: String?, aloneCard: String?) {
+private fun MoreBelowSign(words: String, tag: String, modifier: Modifier, onClick: () -> Unit) {
+    Box(
+        modifier.fillMaxHeight().clickable(role = Role.Button, onClick = onClick).testTag(tag)
+            // Its own words say what it does, like the share sheet's « ↓ La suite »: no « ? » to add (ScreenScanTest, HELP).
+            .semantics { set(com.pocketstudio.ui.HelpAbout, listOf(tag)) }
+            .padding(horizontal = 4.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text("↓ $words", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+@Composable
+private fun PanelBody(ui: GuideUi, selected: String?, listen: GuideListenUi?, actions: GuidePanelActions, reference: String?, aloneCard: String?, footer: Boolean) {
                 // The bar says the step and how far; « Où on en est » in full comes first only to welcome a
                 // return after days, else under the card (the decision stays in sight on a phone).
                 if (ui.back) WhereWeAre(ui)
@@ -302,7 +467,7 @@ private fun PanelBody(ui: GuideUi, selected: String?, listen: GuideListenUi?, ac
                     val picked = selected != null && shown.id != (ui.alerts.firstOrNull() ?: ui.next)?.id
                     // G4: a card of the levels needs the song's measures (each track alone, mono, phone).
                     androidx.compose.runtime.LaunchedEffect(shown.id, ui.measured) { if (shown.stage == 6 && !ui.measured) actions.measure() }
-                    GuideCard(shown, listen, actions, picked = picked, measuring = ui.measuring, reference = reference, alone = aloneCard == shown.id)
+                    GuideCard(shown, listen, actions, picked = picked, measuring = ui.measuring, reference = reference, alone = aloneCard == shown.id, footer = footer)
                 } else {
                     Text(ui.summary.firstOrNull() ?: tr("Tout est fait"), style = MaterialTheme.typography.titleMedium, modifier = Modifier.testTag("guide_all_done"))
                 }
@@ -387,6 +552,8 @@ fun GuideCard(
     measuring: Boolean = false, reference: String? = null,
     /** Its sound is heard alone in a loop now (« Écouter seul »). */
     alone: Boolean = false,
+    /** False: the panel shows all the card's small actions on a line of its own, under its scroll ([CardActions]); true: its ways out only ([WaysOut]). */
+    footer: Boolean = true,
 ) {
     val learn = LocalLearn.current
     // A card about one sound (chapter 1: the kick, the bass…): « Écouter seul » first, the loop kept while it shows.
@@ -394,25 +561,28 @@ fun GuideCard(
     val canAlone = card.sheet != null && (card.stage == 1 || card.id.startsWith("sound."))
     com.pocketstudio.app.rhythm.HoldAlone(alone, actions.holdAlone)
     NeonCard(modifier.testTag("guide_card_${card.id}"), accent = if (card.alert) Neon.Amber else Neon.Cyan) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                (if (card.alert) tr("À corriger") else if (card.stage == GuideStages.START) card.stageTitle
-                // Audit final: a stage of the plan is a « chapitre » (« Étape n/N » counts the cards).
-                else tr("Chapitre %1\$d · %2\$s", card.stage, card.stageTitle)).upperShown(),
-                style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = if (card.alert) Neon.Amber else Neon.Cyan,
-                modifier = Modifier.weight(1f),
-            )
-            if (card.status != GuideStatus.TODO) {
+        // C18T-08: the stage, the title and the why are one block, close together: the room goes to the card's choices.
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    guideMark(card.status) + " " + statusWord(card.status), style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary,
-                    modifier = Modifier.testTag("guide_card_status"),
+                    (if (card.alert) tr("À corriger") else if (card.stage == GuideStages.START) card.stageTitle
+                    // Audit final: a stage of the plan is a « chapitre » (« Étape n/N » counts the cards).
+                    else tr("Chapitre %1\$d · %2\$s", card.stage, card.stageTitle)).upperShown(),
+                    style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = if (card.alert) Neon.Amber else Neon.Cyan,
+                    modifier = Modifier.weight(1f),
                 )
+                if (card.status != GuideStatus.TODO) {
+                    Text(
+                        guideMark(card.status) + " " + statusWord(card.status), style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary,
+                        modifier = Modifier.testTag("guide_card_status"),
+                    )
+                }
             }
+            // Audit ultra round 1, n° 25 (seats B b, C c: « tout en petit texte »): the card's title a size larger (its
+            // choices stay in the panel's height without a scroll: GuideJourneyTest's budget).
+            Text(card.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = Neon.TextPrimary)
+            if (card.why.isNotBlank()) Text(card.why, style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
         }
-        // Audit ultra round 1, n° 25 (seats B b, C c: « tout en petit texte »): the card's title a size larger (its
-        // choices stay in the panel's height without a scroll: GuideJourneyTest's budget).
-        Text(card.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = Neon.TextPrimary)
-        if (card.why.isNotBlank()) Text(card.why, style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
         // G4: what the Guide hears in the song about this card (its measures, its analysis).
         if (measuring && card.stage == 6) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("guide_measuring")) {
@@ -444,7 +614,8 @@ fun GuideCard(
                 stepInView.bringIntoView()
             }
         }
-        Column(Modifier.fillMaxWidth().then(if (named != null) Modifier.bringIntoViewRequester(stepInView) else Modifier), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        // Tour 8, R (guide2): no empty block (and its spacing) when the card has no step to show.
+        if (step != null || canAlone || named != null) Column(Modifier.fillMaxWidth().testTag("guide_step_block").then(if (named != null) Modifier.bringIntoViewRequester(stepInView) else Modifier), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (step != null || canAlone) {
             Row(
                 Modifier.fillMaxWidth().padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically,
@@ -463,12 +634,15 @@ fun GuideCard(
         }
         if (named != null) OpenRow(card.id, named, primary = true, actions)
         }
+        // C18T-08 (V1-064): « change le son pour comparer » comes with the way to another sound, right under it.
+        val anotherSound = opens.firstOrNull { it.opens in SOUND_SPOTS && !it.refused }?.takeIf { canAlone && alone }
         if (canAlone) {
             if (alone) {
                 Text(
-                    tr("Joue en boucle, tout seul : change le son pour comparer."), style = MaterialTheme.typography.bodySmall, color = Neon.Acid,
+                    if (anotherSound != null) tr("Joue en boucle, tout seul : change le son pour comparer.") else tr("Joue en boucle, tout seul."), style = MaterialTheme.typography.bodySmall, color = Neon.Acid,
                     modifier = Modifier.testTag("guide_alone_hint"),
                 )
+                if (anotherSound != null) OpenRow(card.id, anotherSound, primary = false, actions)
             }
         }
         // Tour 6, G3: « Plus tard » is never the card's big button (the first choice is, when it is a real one).
@@ -477,7 +651,7 @@ fun GuideCard(
         if (card.effects.isNotEmpty()) EffectsList(card.id, card.effects, listen, actions)
         if (reference != null && card.options.any { it.listen == "reference" }) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Text(tr("Morceau : %s", reference), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                Text(tr("Morceau : %s", reference), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.weight(1f))
                 SmallAction(tr("Changer"), "guide_reference_change") { actions.pickReference() }
             }
         }
@@ -486,14 +660,14 @@ fun GuideCard(
             Text(tr("Ailleurs ?").upperShown(), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = Neon.TextSecondary, modifier = Modifier.padding(top = 4.dp))
             elsewhere.forEach { o -> OptionRow(card.id, o, primary = false, listen, actions) }
         }
-        val otherOpens = opens.filter { it !== named }
+        val otherOpens = opens.filter { it !== named && it !== anotherSound }
         if (otherOpens.isNotEmpty() || card.sheet != null) {
-            Text(tr("Voir le réglage").upperShown(), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = Neon.TextSecondary, modifier = Modifier.padding(top = 4.dp))
+            Text(tr("Ouvrir l'écran du réglage").upperShown(), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = Neon.TextSecondary, modifier = Modifier.padding(top = 4.dp))
             // G3: the track's whole sheet (its sound and layers, when, effects, history), one touch away.
             card.sheet?.let { key ->
                 Row(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
-                        .clickable(role = Role.Button, onClickLabel = tr("Voir le réglage")) { actions.sheet(key) }
+                        .clickable(role = Role.Button, onClickLabel = tr("Ouvrir l'écran du réglage")) { actions.sheet(key) }
                         .heightIn(min = 48.dp).padding(horizontal = 4.dp)
                         .testTag("guide_sheet"),
                     verticalAlignment = Alignment.CenterVertically,
@@ -507,27 +681,87 @@ fun GuideCard(
         val word = SoundGlossary.ALL.firstOrNull { it.key == card.lexicon }
         // G5: the card's word, heard and said in a line before the decision (« pré-entraînement »); the glossary one touch further.
         if (word != null) WordLine(word, learn, actions.stopListen)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.padding(top = 4.dp)) {
-            // A card picked in the plan: the way back to the one in progress.
-            if (picked) SmallAction("← " + tr("Revenir à l'étape en cours"), "guide_back_to_next") { actions.select(null) }
-            if (!card.status.settled && card.status != GuideStatus.LATER) SmallAction(tr("Plus tard"), "guide_later") { actions.later(card.id) }
-            if (!card.status.settled) SmallAction(tr("Sauter"), "guide_skip") { actions.skip(card.id) }
-            if (word != null) SmallAction(tr("En savoir plus"), "guide_learn") { learn.open(word.term) }
-            if (card.undoable) SmallAction(tr("Annuler mon choix"), "guide_undo") { actions.undo(card.id) }
-            if (card.status != GuideStatus.SKIPPED) SmallAction(tr("Ne plus proposer"), "guide_refuse") { actions.refuse(card.id) }
-        }
+        if (footer) CardActions(card, picked, actions, Modifier.padding(top = 4.dp), waysOut = false)
     }
 }
 
-/** « ↗ » and an option that opens a screen (« Voir le réglage »); [primary]: the one the card's step names, a full button. */
+/** The screens where a card's sound is swapped for another. */
+private val SOUND_SPOTS = setOf("sounds.track", "rhythm.kit", "acid")
+
+/**
+ * The card's small actions: « Plus tard », « Sauter », « En savoir plus », « Annuler mon choix », « Ne plus proposer ».
+ * L31-GUIDE-1, SEA-62 (tablet, 130 %, on Envoyer: the four under the panel's fold, behind the bottom bar):
+ * a wide upright panel (a tablet) shows them on a line of their own under the card's scroll, always in sight.
+ * [waysOut] false: without the three that leave the card, which a phone has under its scroll ([WaysOut]).
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CardActions(card: GuideCardUi, picked: Boolean, actions: GuidePanelActions, modifier: Modifier = Modifier, waysOut: Boolean = true) {
+    val learn = LocalLearn.current
+    val word = SoundGlossary.ALL.firstOrNull { it.key == card.lexicon }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp), modifier = modifier) {
+        // A card picked in the plan: the way back to the one in progress.
+        if (picked) SmallAction("← " + tr("Revenir à l'étape en cours"), "guide_back_to_next") { actions.select(null) }
+        if (waysOut && !card.status.settled && card.status != GuideStatus.LATER) SmallAction(tr("Plus tard"), "guide_later") { actions.later(card.id) }
+        if (waysOut && !card.status.settled) SmallAction(tr("Sauter"), "guide_skip") { actions.skip(card.id) }
+        if (word != null) SmallAction(tr("En savoir plus"), "guide_learn") { learn.open(word.term) }
+        if (card.undoable) SmallAction(tr("Annuler mon choix"), "guide_undo") { actions.undo(card.id) }
+        if (waysOut && card.status != GuideStatus.SKIPPED) SmallAction(tr("Ne plus proposer"), "guide_refuse") { actions.refuse(card.id) }
+    }
+}
+
+/**
+ * C18T-08 (V1-148): a phone's card kept « Plus tard », « Sauter » and « Ne plus proposer » far under the panel's fold.
+ * They stand on one line under its scroll, always in sight: each its own width when they fit, else the room shared
+ * between them in proportion, the words on two lines rather than cut.
+ */
+@Composable
+private fun WaysOut(card: GuideCardUi, actions: GuidePanelActions, modifier: Modifier = Modifier) {
+    androidx.compose.ui.layout.Layout(
+        content = {
+            if (!card.status.settled && card.status != GuideStatus.LATER) SmallAction(tr("Plus tard"), "guide_later", tight = true) { actions.later(card.id) }
+            if (!card.status.settled) SmallAction(tr("Sauter"), "guide_skip", tight = true) { actions.skip(card.id) }
+            if (card.status != GuideStatus.SKIPPED) SmallAction(tr("Ne plus proposer"), "guide_refuse", tight = true) { actions.refuse(card.id) }
+        },
+        modifier = modifier,
+    ) { measurables, constraints ->
+        val gap = 6.dp.roundToPx()
+        val room = constraints.maxWidth - gap * (measurables.size - 1).coerceAtLeast(0)
+        val natural = measurables.map { it.maxIntrinsicWidth(Constraints.Infinity) }
+        // A word is never broken: each keeps at least its longest word's width, what is left goes to those that miss it.
+        val least = measurables.map { it.minIntrinsicWidth(Constraints.Infinity) }
+        val missing = natural.zip(least) { n, l -> n - l }
+        val spare = (room - least.sum()).coerceAtLeast(0)
+        val widths = if (natural.sum() <= room) natural else least.mapIndexed { i, l -> l + (spare.toLong() * missing[i] / missing.sum().coerceAtLeast(1)).toInt().coerceAtMost(missing[i]) }
+        val placed = measurables.mapIndexed { i, m -> m.measure(Constraints(maxWidth = widths[i].coerceAtMost(constraints.maxWidth))) }
+        // Very large words (200 %): on more lines when even the longest words do not fit side by side.
+        val at = ArrayList<Pair<Int, Int>>()
+        var x = 0
+        var y = 0
+        var line = 0
+        placed.forEach { p ->
+            if (x > 0 && x + p.width > constraints.maxWidth) {
+                x = 0
+                y += line
+                line = 0
+            }
+            at += x to y
+            x += p.width + gap
+            line = maxOf(line, p.height)
+        }
+        layout(constraints.maxWidth, y + line) { placed.forEachIndexed { i, p -> p.placeRelative(at[i].first, at[i].second) } }
+    }
+}
+
+/** « ↗ » and an option that opens a screen (« Ouvrir l'écran du réglage »: REV-L1193, it says where it leads); [primary]: the one the card's step names, a full button. */
 @Composable
 private fun OpenRow(card: String, o: GuideOptionUi, primary: Boolean, actions: GuidePanelActions) {
     val shape = RoundedCornerShape(if (primary) 12.dp else 10.dp)
     Row(
         Modifier.fillMaxWidth().clip(shape).then(if (primary) Modifier.background(Neon.Cyan) else Modifier)
-            .clickable(role = Role.Button, onClickLabel = tr("Voir le réglage")) { actions.open(card, o.id) }
+            .clickable(role = Role.Button, onClickLabel = tr("Ouvrir l'écran du réglage")) { actions.open(card, o.id) }
             .heightIn(min = if (primary) 52.dp else 48.dp).padding(horizontal = if (primary) 12.dp else 4.dp)
-            .semantics(mergeDescendants = true) { contentDescription = tr("Voir le réglage : %s", o.label) }
+            .semantics(mergeDescendants = true) { contentDescription = tr("Ouvrir l'écran : %s", o.label) }
             .testTag("guide_open_${o.id}"),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -569,8 +803,8 @@ private fun WordLine(word: com.pocketstudio.model.learn.SoundWord, learn: com.po
             Modifier.weight(1f).clickable(role = Role.Button, onClickLabel = tr("En savoir plus")) { learn.open(word.term) }
                 .padding(end = 10.dp, top = 6.dp, bottom = 6.dp),
         ) {
-            Text(tr("Le mot : %s", word.term), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(word.text, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(tr("Le mot : %s", word.term), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan)
+            Text(word.text, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         }
     }
 }
@@ -588,6 +822,9 @@ internal fun nextStep(card: GuideCardUi, choices: List<GuideOptionUi>, opens: Li
         canAlone && !alone -> tr("À toi : écoute ce son tout seul, puis décide.")
         canAlone && first != null -> tr("À toi : il te plaît ? Touche « %s ».", first.label)
         first != null -> tr("À toi : touche « %s ».", first.label)
+        // F57, TUTOA-44: arranging the parts says the gesture after the screen (its card's « why » alone was missed).
+        card.id == "start.arrange" && opens.isNotEmpty() ->
+            tr("À toi : touche « %s », puis garde le doigt sur une partie pour lui ajouter un Fill, un Break ou une Montée.", opens.first().label)
         opens.isNotEmpty() -> tr("À toi : touche « %s ».", opens.first().label)
         else -> null
     }
@@ -699,7 +936,6 @@ private fun EffectsList(card: String, effects: List<GuideFxUi>, listen: GuideLis
                         Text(list.first().trackName.upperShown(), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = Neon.Cyan)
                         Text(
                             list.joinToString(", ") { it.name }, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
-                            maxLines = 1, overflow = TextOverflow.Ellipsis,
                         )
                     }
                     Icon(if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, contentDescription = null, tint = Neon.TextSecondary, modifier = Modifier.size(18.dp))
@@ -729,12 +965,12 @@ private fun EffectsList(card: String, effects: List<GuideFxUi>, listen: GuideLis
                     Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
                         Text(
                             fx.name + if (fx.off) " · " + tr("retiré") else "", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold,
-                            color = if (fx.off) Neon.TextSecondary else Neon.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            color = if (fx.off) Neon.TextSecondary else Neon.TextPrimary,
                         )
                         when {
                             mine?.failed == true -> Text(tr("Écoute impossible ici."), style = MaterialTheme.typography.bodySmall, color = Neon.Amber)
                             mine != null && !mine.preparing -> Takes(mine)
-                            fx.why.isNotBlank() -> Text(fx.why, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            fx.why.isNotBlank() -> Text(fx.why, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                         }
                     }
                     SmallAction(if (fx.off) tr("Le remettre") else tr("Retirer"), "guide_fx_toggle_${fx.option}") { actions.apply(card, fx.option) }
@@ -745,14 +981,14 @@ private fun EffectsList(card: String, effects: List<GuideFxUi>, listen: GuideLis
 }
 
 @Composable
-private fun SmallAction(text: String, tag: String, onClick: () -> Unit) {
+private fun SmallAction(text: String, tag: String, tight: Boolean = false, onClick: () -> Unit) {
     Box(
         Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(20.dp)).clickable(role = Role.Button, onClick = onClick).testTag(tag),
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text, style = MaterialTheme.typography.labelLarge, color = Neon.TextPrimary,
-            modifier = Modifier.border(1.dp, Neon.Outline, RoundedCornerShape(20.dp)).padding(horizontal = 12.dp, vertical = 7.dp),
+            text, style = MaterialTheme.typography.labelLarge, color = Neon.TextPrimary, textAlign = if (tight) androidx.compose.ui.text.style.TextAlign.Center else null,
+            modifier = Modifier.border(1.dp, Neon.Outline, RoundedCornerShape(20.dp)).padding(horizontal = if (tight) 10.dp else 12.dp, vertical = 7.dp),
         )
     }
 }
@@ -777,7 +1013,9 @@ private fun GuidePlan(stages: List<GuideStageUi>, current: String?, select: (Str
             ) {
                 Text(
                     if (s.settled) "✓" else "${s.done}/${s.items.size}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
-                    color = if (s.settled) Neon.Acid else if (s.stage == currentStage) Neon.Cyan else Neon.TextSecondary, modifier = Modifier.width(44.dp),
+                    color = if (s.settled) Neon.Acid else if (s.stage == currentStage) Neon.Cyan else Neon.TextSecondary,
+                    // C18T-08 (V1-180): in large text the count takes the width it needs, on one line, apart from the name.
+                    maxLines = 1, softWrap = false, modifier = Modifier.widthIn(min = 44.dp).padding(end = 8.dp),
                 )
                 Text(
                     s.title, style = MaterialTheme.typography.bodyLarge, color = if (s.stage == currentStage) Neon.Cyan else Neon.TextPrimary,
@@ -799,7 +1037,7 @@ private fun GuidePlan(stages: List<GuideStageUi>, current: String?, select: (Str
                     )
                     Text(
                         item.title + if (item.auto) " · " + tr("déjà en place") else "", style = MaterialTheme.typography.bodyMedium,
-                        color = if (here) Neon.Cyan else if (item.status.settled) Neon.TextSecondary else Neon.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                        color = if (here) Neon.Cyan else if (item.status.settled) Neon.TextSecondary else Neon.TextPrimary,
                     )
                 }
             }

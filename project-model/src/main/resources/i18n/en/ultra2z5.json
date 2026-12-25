@@ -3,7 +3,6 @@
   "Copier ces %d notes": "Copy these %d notes",
   "Supprimer la note": "Delete the note",
   "Supprimer ces %d notes": "Delete these %d notes",
-  "Touche une case : ajoute une note. Touche une note : la choisit. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "Tap a cell: adds a note. Tap a note: selects it. Long press: its menu (copy, delete…). Drag: moves, the end: lengthens. Numbers on top: a whole bar. Bottom lane: drag to set the velocity.",
   "%s demi-ton": "%s semitone",
   "Régler le son (filtre, enveloppe…)": "Adjust the sound (filter, envelope…)",
   "Un passe-bas à %s : il garde le grave et adoucit l'aigu.": "A low-pass at %s: it keeps the lows and softens the highs.",

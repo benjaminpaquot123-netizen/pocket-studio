@@ -1,0 +1,22 @@
+fusion: dcb667a39afbb223dca8944cf1365bdda2c9be79
+branche: eq/rep-coupe
+tete: 82f8a85c0d8e4ee35004904687624b480d4ceefb
+relecture: docs/audits/ultra/rep-coupe-relecture.md
+relu: 4575c3cb0
+filtres: *RepCoupe* com.pocketstudio.app.remix.* *Coquille2SeatTest
+paquet: banc-rejeux banc-relance banc-instables morceau robot tests mix coupe partage t17-petits accueil t17-prises aide mots t17-mots t17-remix t17-padlive t17-partage barres t17-live tuto-2 restes-a restes-c tuto-3 synthe
+selftest commun: docs/audits/ultra/portail/2026-12-22-rep-banc-rejeux
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

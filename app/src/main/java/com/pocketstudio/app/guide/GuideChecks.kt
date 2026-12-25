@@ -78,10 +78,11 @@ object GuideChecks {
      * chorus or Drop, the part to compare with. Linear resampling: a comparison, not a mastering.
      */
     fun loudestExcerpt(pcm: Pcm, seconds: Double): FloatArray {
-        val stereo = toStereo48(pcm)
-        val frames = stereo.size / 2
+        // L24, REV-181: the whole reference is not converted (≈ 46 Mo for 120 s); only the excerpt is built, the same
+        // samples as before (read through the resampling, frame by frame).
+        val frames = stereoFrames(pcm)
         val want = (seconds * RATE).toInt().coerceIn(RATE, frames.coerceAtLeast(RATE))
-        if (frames <= want) return stereo
+        if (frames <= want) return toStereo48(pcm)
         val step = 3 * RATE
         var best = 0
         var bestEnergy = -1.0
@@ -90,31 +91,34 @@ object GuideChecks {
             var e = 0.0
             var i = start
             // Every 8th frame is enough to tell the loud passage.
-            while (i < start + want) { val l = stereo[2 * i]; val r = stereo[2 * i + 1]; e += l * l + r * r; i += 8 }
+            while (i < start + want) { val l = sampleAt(pcm, i, 0); val r = sampleAt(pcm, i, 1); e += l * l + r * r; i += 8 }
             if (e > bestEnergy) { bestEnergy = e; best = start }
             start += step
         }
-        return stereo.copyOfRange(2 * best, 2 * (best + want))
+        return FloatArray(2 * want) { sampleAt(pcm, best + it / 2, it % 2) }
+    }
+
+    /** How many frames [toStereo48] gives for [pcm]. */
+    private fun stereoFrames(pcm: Pcm): Int {
+        val inFrames = pcm.data.size / pcm.channels.coerceAtLeast(1)
+        return if (pcm.sampleRate == RATE) inFrames else (inFrames / (pcm.sampleRate.toDouble() / RATE)).toInt()
+    }
+
+    /** Sample [c] (0 left, 1 right) of output frame [f] of [toStereo48] for [pcm], without building the rest. */
+    private fun sampleAt(pcm: Pcm, f: Int, c: Int): Float {
+        val ch = pcm.channels.coerceAtLeast(1)
+        val inFrames = pcm.data.size / ch
+        fun at(i: Int): Float = pcm.data[i * ch + if (ch == 1) 0 else c.coerceAtMost(ch - 1)]
+        if (pcm.sampleRate == RATE) return at(f)
+        val x = f * (pcm.sampleRate.toDouble() / RATE)
+        val i = x.toInt().coerceAtMost(inFrames - 1)
+        val j = (i + 1).coerceAtMost(inFrames - 1)
+        val t = (x - i).toFloat()
+        return at(i) * (1 - t) + at(j) * t
     }
 
     /** [pcm] (any rate, mono or stereo) as stereo at the engine's rate. */
-    fun toStereo48(pcm: Pcm): FloatArray {
-        val ch = pcm.channels.coerceAtLeast(1)
-        val inFrames = pcm.data.size / ch
-        fun at(f: Int, c: Int): Float = pcm.data[f * ch + if (ch == 1) 0 else c.coerceAtMost(ch - 1)]
-        if (pcm.sampleRate == RATE) return FloatArray(inFrames * 2) { i -> at(i / 2, i % 2) }
-        val ratio = pcm.sampleRate.toDouble() / RATE
-        val outFrames = (inFrames / ratio).toInt()
-        val out = FloatArray(outFrames * 2)
-        for (f in 0 until outFrames) {
-            val x = f * ratio
-            val i = x.toInt().coerceAtMost(inFrames - 1)
-            val j = (i + 1).coerceAtMost(inFrames - 1)
-            val t = (x - i).toFloat()
-            for (c in 0..1) out[2 * f + c] = at(i, c) * (1 - t) + at(j, c) * t
-        }
-        return out
-    }
+    fun toStereo48(pcm: Pcm): FloatArray = FloatArray(2 * stereoFrames(pcm)) { sampleAt(pcm, it / 2, it % 2) }
 
     /** [x] by [db] dB. */
     fun gain(x: FloatArray, db: Double): FloatArray {

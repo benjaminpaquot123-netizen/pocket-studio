@@ -1,7 +1,12 @@
 package com.pocketstudio.app.nav
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.pocketstudio.app.audio.Pcm
@@ -56,8 +61,14 @@ class Tour6GuideCoquilleLookTest {
 
     @OptIn(ExperimentalRoborazziApi::class)
     private fun shot(name: String) {
-        shell.idle(800)
+        beforeShot()
         captureScreenRoboImage("screenshots/tour6/shell_$name.png")
+    }
+
+    /** What a shot waits for before it is taken: 800 ms, then the screen still (a touch's light gone, D4-TabLight). */
+    private fun beforeShot() {
+        shell.idle(800)
+        shell.still()
     }
 
     private fun mode(simple: Boolean) = if (simple) "simple" else "pro"
@@ -119,14 +130,43 @@ class Tour6GuideCoquilleLookTest {
         shot("mode_asked_simple_130")
     }
 
+    /**
+     * A click without a finger (the node's own click action): no touch, so no touch's light. Tour 10, CAP-INSTAB: the
+     * light of the earlier touches on « Sons » and « Voix » faded to a last trace of one shade whose value changed from
+     * run to run (3 different audio_pages_end images in 3 runs); these shots show the pages, not a finger.
+     */
+    private fun press(tag: String) {
+        val node = compose.onNodeWithTag(tag)
+        if (!node.isDisplayed()) node.performScrollTo()
+        node.performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+    }
+
     /** R19: the pages of Sons › Voix, the row going on past the edge, then at its end. */
     private fun pages(scale: Float, lang: Lang) {
         start(false, scale, lang)
+        press("tab_Sons")
+        press("sons_Audio")
+        shot("audio_pages_${lang.code}_${size(scale)}")
+        press("audio_page_3".takeIf { shell.bounds(it)?.width?.let { w -> w > 1f } == true } ?: "audio_page_2")
+        shot("audio_pages_end_${lang.code}_${size(scale)}")
+    }
+
+    /**
+     * Tour 11, D4-TabLight (3 different images of audio_pages_end_tr_130 in 5 runs: the light of a touch on « Sesler »
+     * and « Vokal »): when a shot is taken, the touches' light is gone: the screen is the same a long while later.
+     */
+    @Test
+    fun aShotWaitsForTheTouchesLightToGo() {
+        start(false, 1.3f, Lang.TR)
         shell.tap("tab_Sons")
         shell.tap("sons_Audio")
-        shot("audio_pages_${lang.code}_${size(scale)}")
+        beforeShot()
         shell.tap("audio_page_3".takeIf { shell.bounds(it)?.width?.let { w -> w > 1f } == true } ?: "audio_page_2")
-        shot("audio_pages_end_${lang.code}_${size(scale)}")
+        beforeShot()
+        val shown = shell.screen()
+        repeat(10) { shell.idle(300); Thread.sleep(100) }
+        assertTrue("the screen still moved after the shot's wait (a touch's light)", shown.sameAs(shell.screen()))
     }
 
     @Test fun audioPagesFrench100() = pages(1f, Lang.FR)

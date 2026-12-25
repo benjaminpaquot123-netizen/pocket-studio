@@ -1,0 +1,8 @@
+# Lot PREUVES-1 (tests seulement)
+
+| Défaut | Verdict | Preuve |
+|---|---|---|
+| SEA-75 | déjà fait | `app/src/test/java/com/pocketstudio/app/home/Preuves1HomeNavigationBarTest.kt` : carte « Continuer » en turc, police 1,3, vraie barre du bas de 48 dp : nom, détails, phrase d'aide entiers, rien sous la barre. Sensibilité prouvée : sans la barre simulée, le test tombe (« le dernier lien finit à 780 dp, la barre commence à 732 dp »). |
+| SEA-77 | déjà fait | `app/src/test/java/com/pocketstudio/app/home/Preuves1OneTouchFirstLaunchTest.kt` : au premier lancement (aucun mode choisi), une touche sur Techno = au plus un écran de choix (Simple), puis le morceau est créé ; la lecture à l'ouverture (`PendingNotice.playOnOpen`/`takePlay`) est vérifiée seule, le branchement dans `AppRoot.kt:1058` n'est pas testable isolément. |
+| DIALOG-94 | déjà fait | `app/src/test/java/com/pocketstudio/app/ui/Preuves1TempoSheetRealTutoTest.kt` : vrai `TutoPanel` (techno, Facile, étape tempo) sous la feuille Tempo : la feuille couvre le panneau, chaque texte est visible et lisible, les touches répondent, le panneau ne reçoit aucune touche. |
+| SONS-01 | bloqué | `project-model/src/test/kotlin/com/pocketstudio/model/tuto/Preuves1AcidKeyNamesTest.kt` (rouge, `@Ignore`) : `project-model/src/main/resources/tutos/acidcore.json:128` (étape acid_do) écrit Fa♯ et Do♯ (F♯/C♯ dans toutes les langues) alors que les touches de la 303 affichent Fa# et Do# (`app/src/main/java/com/pocketstudio/app/acid/AcidScreen.kt:87`, via `NoteNames.pitchClass`). À corriger d'un côté ou de l'autre. Hors sujet : techno, jungle, drill ne nomment aucune touche de la 303 (leurs notes sont dans le piano-roll ou la tonalité) ; tous les autres tutos qui nomment une touche de la 303 sont justes. |

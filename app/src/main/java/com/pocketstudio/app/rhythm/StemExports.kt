@@ -2,10 +2,17 @@ package com.pocketstudio.app.rhythm
 
 import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.AutoTarget
+import com.pocketstudio.model.AutomationLane
 import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongPart
+import com.pocketstudio.model.audioPlays
+import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.partView
+import com.pocketstudio.model.songBars
+import com.pocketstudio.model.songCurvesAt
+import com.pocketstudio.model.takeWhole
+import com.pocketstudio.model.track
 
 /**
  * The files of a « Piste par piste » export: (label, mixer channel) of each strip that sounds in
@@ -17,7 +24,7 @@ internal fun stemExports(p: Project, song: Boolean): List<Pair<String, Int>> {
     val tracks = stripSounds(p, song).filter { (stem, sounds) -> sounds && p.mixer.channels.getOrNull(stem.second)?.mute != true }.map { it.first }
         // Audit ultra round 3 (n° 12, seat F b 53): the remix's song is four separated stems: one file each
         // (« remix-voix », « remix-batterie »…), a stem muted in the remix left out like a muted strip.
-        .flatMap { stem -> if (stem.second == com.pocketstudio.model.Remix.STRIP) remixStemExports(p) else listOf(stem) }
+        .flatMap { stem -> if (stem.second == com.pocketstudio.model.Remix.STRIP) remixStemExports(p, song) else listOf(stem) }
     // The Live page's own sounds (riser, downlifter, the build-up's noise) come from no track: each
     // track's file leaves them out, and they get a file of their own, so the files add up to the mix.
     return if (tracks.isNotEmpty() && hasLiveNoises(p, song)) tracks + (LIVE_FX_STEM_LABEL to LIVE_FX_STEM) else tracks
@@ -33,21 +40,45 @@ internal fun stripSounds(p: Project, song: Boolean): List<Pair<Pair<String, Int>
     val views = if (inSong) p.song.map { p.partView(it) } else listOf(p)
     // Phase 37: a frozen track is silent in the song (its sound is its audio track's file).
     val frozen = if (inSong) com.pocketstudio.model.Freeze.frozenIds(p) else emptySet()
-    fun slug(name: String) = name.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-').take(16)
-    return listOf(
+    val fixed = listOf(
         "batterie" to 0 to views.any { v -> v.drums.lanes.any { lane -> lane.hits.keys.any { it < v.drums.steps } } },
         "acide" to 1 to views.any { v -> v.acid.steps.take(v.acid.length).any { it.gate } },
-        "synthe" to 2 to (0 !in frozen && views.any { v -> v.synthNotes.notes.isNotEmpty() }),
         "remix" to 3 to (p.remix.setId != null),
-    ) + p.tracks.map { t ->
-        // One file per added instrument track, named after it.
-        "piste${t.id + 1}-${slug(t.name)}" to InstrumentTrack.mixerChannel(t.id) to
+    )
+    // Tour 12 (S-g19, P-g16): each track's file is named after the track as shown, accents kept (« mélodie »,
+    // « basse-808 »), never « piste3-m-lodie »; two tracks of one name get « -2 », never one file over the other.
+    val taken = (fixed.map { it.first.first } + RESERVED_STEM_LABELS).toMutableSet()
+    fun named(name: String, fallback: String): String {
+        val base = trackFileWord(name).ifEmpty { fallback }
+        val label = generateSequence(1) { it + 1 }.map { n -> if (n == 1) base else "$base-$n" }.first { it !in taken }
+        taken += label
+        return label
+    }
+    // A frozen track has no file of its own (its sound is its audio track's): its name is free for that one (C18-rythme-48).
+    fun trackLabel(id: Int, name: String, fallback: String): String =
+        if (id in frozen) trackFileWord(name).ifEmpty { fallback } else named(name, fallback)
+    val first = p.track(0).name
+    val synth = (if (first == FIRST_TRACK_DEFAULT) "synthe".also { if (0 !in frozen) taken += it } else trackLabel(0, first, "synthe")) to 2 to
+        (0 !in frozen && views.any { v -> v.synthNotes.notes.isNotEmpty() })
+    return fixed.take(2) + synth + fixed.drop(2) + p.tracks.map { t ->
+        trackLabel(t.id, t.name, "piste${t.id + 1}") to InstrumentTrack.mixerChannel(t.id) to
             (t.id !in frozen && views.any { v -> v.tracks.firstOrNull { it.id == t.id }?.notes?.notes?.isNotEmpty() == true })
     } + p.audioTracks.map { t ->
-        "audio${t.id + 1}-${slug(t.name)}" to AudioTrack.mixerChannel(t.id) to
-            (t.clip != null && (!song || p.song.isEmpty() || p.song.any { it.plays(SongPart.audio(t.id)) }))
+        named(t.name, "audio${t.id + 1}") to AudioTrack.mixerChannel(t.id) to
+            // C18-rythme-210: heard there, as the engine plays it: a take belongs to its scene, or to the song.
+            (t.clip != null && if (inSong) p.song.any { p.audioPlays(t.id, it) } else p.audioPlays(t.id, null))
     }
 }
+
+/** The first track's name in a new project: its file keeps the app's word « synthe » (said in the app's language). */
+private const val FIRST_TRACK_DEFAULT = "Synthé"
+
+/** The labels of the files that are no track's (the returns, the Live page's sounds, the remix's stems). */
+private val RESERVED_STEM_LABELS: Set<String> get() = setOf("morceau", "boucle", "reverbe", "echo", LIVE_FX_STEM_LABEL, REMIX_CELLS_LABEL) + REMIX_STEM_LABELS.values
+
+/** A track's name as a file word: as shown, lower case, letters (accented too, with their signs: « हिंदी », but not an emoji's invisible one) and digits, joined by « - ». */
+internal fun trackFileWord(name: String): String =
+    com.pocketstudio.model.DefaultNames.shown(name).lowercase().replace(Regex("([^\\p{L}\\p{M}\\p{N}]|[\\uFE00-\\uFE0F])+"), "-").trim('-').takeWhole(24).trimEnd('-')
 
 /**
  * Audit ultra round 3 (n° 12): a remix stem's render in [stemExports], as a channel of its own:
@@ -61,9 +92,45 @@ internal fun remixStemOf(ch: Int?): Int? = ch?.let { REMIX_STEM_BASE - it }?.tak
 /** The file labels of the remix's stems, in the order shown (Voix, Batterie, Basse, Reste). */
 internal val REMIX_STEM_LABELS = mapOf(3 to "remix-voix", 0 to "remix-batterie", 1 to "remix-basse", 2 to "remix-reste")
 
-/** The remix's stems heard (not muted in the remix), one file each, in the order shown. */
-private fun remixStemExports(p: Project): List<Pair<String, Int>> =
-    com.pocketstudio.model.Remix.SHOWN_ORDER.filter { p.remix.stems.getOrNull(it)?.mute != true }.map { REMIX_STEM_LABELS.getValue(it) to REMIX_STEM_BASE - it }
+/**
+ * C18-remix-209: the file of the passages of the Live grid's Remix cells when all four stems are off (a song entered
+ * silent, to be cut): they play all the same, so they get a file of their own.
+ */
+internal const val REMIX_CELLS_STEM = REMIX_STEM_BASE - com.pocketstudio.model.Remix.STEMS
+internal const val REMIX_CELLS_LABEL = "remix-passages"
+
+/** The remix's stems heard (not muted in the remix), in the order shown. */
+private fun openRemixStems(p: Project): List<Int> =
+    com.pocketstudio.model.Remix.SHOWN_ORDER.filter { p.remix.stems.getOrNull(it)?.mute != true }
+
+/** Whether the export plays the passage of a Remix cell (in a part of the song when [song], else in the scene shown). */
+private fun playsRemixCells(p: Project, song: Boolean): Boolean = p.remix.setId != null && (
+    if (song && p.song.isNotEmpty()) p.song.any { it.plays(SongPart.REMIX) && p.remix.cell(it.sceneFor(SongPart.REMIX)) != null }
+    else p.remix.cell(p.scene) != null
+    )
+
+/** The files of the remix's song: one for each stem heard, or the passages' alone when none is. */
+private fun remixStemExports(p: Project, song: Boolean): List<Pair<String, Int>> =
+    openRemixStems(p).map { REMIX_STEM_LABELS.getValue(it) to REMIX_STEM_BASE - it }
+        .ifEmpty { if (playsRemixCells(p, song)) listOf(REMIX_CELLS_LABEL to REMIX_CELLS_STEM) else emptyList() }
+
+/**
+ * C18-remix-209: [p] as the remix file [channel] of [stemExports] plays it, or null when it is no remix file: its stem
+ * alone (none for [REMIX_CELLS_STEM]), and each cell's passage in one file only: its own stem's, or the first file when
+ * that stem has none. In the other files the cell stays chosen without its sound, so the song still stops for it there.
+ */
+internal fun remixAlone(p: Project, channel: Int?): Project? {
+    val stem = remixStemOf(channel)
+    if (stem == null && channel != REMIX_CELLS_STEM) return null
+    val open = openRemixStems(p)
+    return p.copy(remix = p.remix.copy(
+        stems = p.remix.stems.mapIndexed { i, s -> s.copy(mute = i != stem, solo = false) },
+        cells = p.remix.cells.map { c ->
+            val carrier = c.stem.takeIf { it in open } ?: open.firstOrNull()
+            if (carrier == stem) c else c.copy(file = "")
+        },
+    ))
+}
 
 /**
  * Audit ultra round 3 (n° 12, seat F d 54): the tracks a « Piste par piste » export gives no file, and why, in
@@ -71,9 +138,12 @@ private fun remixStemExports(p: Project): List<Pair<String, Int>> =
  * [names]: each strip's shown name by mixer channel.
  */
 internal fun stemSkips(p: Project, song: Boolean, names: Map<Int, String>): List<String> {
-    val made = stemExports(p, song).map { it.second }.toSet()
-    val strips = stripSounds(p, song).filter { it.first.second in names }
-    return strips.flatMap { (stem, sounds) ->
+    val files = stemExports(p, song).map { it.second }
+    val made = files.toSet()
+    // C18-rythme-228: a frozen track is in the files, under its audio track: neither empty nor missing.
+    val frozen = if (song && p.song.isNotEmpty()) com.pocketstudio.model.Freeze.frozenIds(p).map { InstrumentTrack.mixerChannel(it) }.toSet() else emptySet()
+    val strips = stripSounds(p, song).filter { it.first.second in names && it.first.second !in frozen }
+    val skipped = strips.flatMap { (stem, sounds) ->
         val ch = stem.second
         val name = names.getValue(ch)
         val muted = p.mixer.channels.getOrNull(ch)?.mute == true
@@ -88,6 +158,26 @@ internal fun stemSkips(p: Project, song: Boolean, names: Map<Int, String>): List
             else -> listOf(com.pocketstudio.model.i18n.tr("%s (vide)", name))
         }
     }
+    return StemPlan(skipped, files.mapNotNull { stemShownName(it, names) })
+}
+
+/**
+ * Lot REP-MIX, T12-44: a « Piste par piste » export told before it is made. The list itself is the tracks without a file
+ * ([stemSkips]); [made] is the tracks that get one, by the names the user reads on them, in the files' order.
+ */
+internal class StemPlan(private val skipped: List<String>, val made: List<String>) : List<String> by skipped {
+    override fun equals(other: Any?): Boolean = skipped == other && (other !is StemPlan || made == other.made)
+    override fun hashCode(): Int = skipped.hashCode()
+    override fun toString(): String = skipped.toString()
+}
+
+/** The file of channel [ch] in [stemExports] in the user's words: its track, a stem of the remix's song, or the Live page's sounds. */
+private fun stemShownName(ch: Int, names: Map<Int, String>): String? {
+    if (ch == LIVE_FX_STEM) return com.pocketstudio.model.i18n.tr("Effets live")
+    if (ch == REMIX_CELLS_STEM) return names[com.pocketstudio.model.Remix.STRIP] ?: "Remix"
+    val stem = remixStemOf(ch) ?: return names[ch]
+    val label = com.pocketstudio.app.remix.StemRouting.stemLabel(stem)
+    return names[com.pocketstudio.model.Remix.STRIP]?.let { "$label ($it)" } ?: label
 }
 
 /** The « Effets live » file's channel in [stemExports]: no strip, the Live page's own sounds alone. */
@@ -97,12 +187,38 @@ internal const val LIVE_FX_STEM_LABEL = "effets-live"
 /** The Live params that make a sound of their own (not a change of the mix). */
 private val LIVE_NOISES = setOf(AutoTarget.LIVE_RISER, AutoTarget.LIVE_DOWNLIFTER, AutoTarget.LIVE_BUILD_UP)
 
-/** Whether a lane of [p] plays the riser, the downlifter or the build-up in the export ([song]: the whole song). */
-internal fun hasLiveNoises(p: Project, song: Boolean): Boolean = p.automation.any { lane ->
-    lane.target.kind == AutoTarget.LIVE && lane.target.param in LIVE_NOISES && (
-        lane.values.any { (it ?: 0f) > 0f } || lane.sceneValues.values.any { v -> v.any { (it ?: 0f) > 0f } } ||
-            ((song || !lane.songOnly) && lane.songValues.any { (it ?: 0f) > 0f })
-        )
+/**
+ * Whether a lane of [p] plays the riser, the downlifter or the build-up in the export ([song]: the whole song):
+ * only the points the scene shown, or a part of the song, reaches (C18-rythme-211: a riser of another scene made
+ * a silent file).
+ */
+internal fun hasLiveNoises(p: Project, song: Boolean): Boolean {
+    val inSong = song && p.song.isNotEmpty()
+    // What each lane's loop runs in: the scene, the drum loop's steps, the one it starts on (a part can carry on
+    // with the drums of the one before), and how many steps are played.
+    class Stretch(val scene: Int, val drumSteps: Int, val from: Int, val steps: Int)
+    val stretches = if (inSong) p.song.map { Stretch(it.scene, p.partView(it).drums.steps, it.fromBars(SongPart.DRUMS) * p.stepsPerBar, p.partSteps(it)) }
+    else listOf(Stretch(p.scene, p.drums.steps, 0, AutomationLane.STEPS))
+    val held = if (inSong) emptyMap() else p.songCurvesAt(p.scene)
+    return p.automation.withIndex().any { (i, lane) ->
+        lane.target.kind == AutoTarget.LIVE && lane.target.param in LIVE_NOISES && when {
+            lane.mode != AutomationLane.SONG -> stretches.any { part ->
+                val values = lane.valuesFor(part.scene)
+                // A loop of its own starts with the part; the others run with the drums.
+                val loop = if (lane.loopSteps > 0) lane.loopSteps else part.drumSteps.coerceAtLeast(8)
+                val from = if (lane.loopSteps > 0) 0 else part.from
+                (0 until minOf(loop, part.steps)).any { (values.getOrNull((from + it) % loop) ?: 0f) > 0f }
+            }
+            // Without a song, the curve follows the bars from the start.
+            p.song.isEmpty() -> lane.songValues.any { (it ?: 0f) > 0f }
+            // The curve the engine gets, up to the song's end (its last bar slides toward the point after it).
+            inSong -> lane.pointsPerBar(p.beatsPerBar).let { perBar ->
+                lane.songCurve(maxOf(RhythmViewModel.SONG_LANE_MIN_BARS, p.songBars) * perBar).take(p.songBars * perBar + 1).any { it > 0f }
+            }
+            // A scene played on its own holds the song's curve where it first plays.
+            else -> (held[i] ?: 0f) > 0f
+        }
+    }
 }
 
 /**

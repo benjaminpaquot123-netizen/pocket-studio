@@ -7,7 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -41,12 +41,16 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -118,16 +122,35 @@ class SpotRegistry {
         val match = if (id.endsWith("*")) spots.entries.firstOrNull { it.key.startsWith(id.dropLast(1)) }?.value else spots[id]
         val node = match?.owner as? SpotNode ?: return false
         // What it names to keep in sight with it, above it (the drum grid's bar pages and tuto line over its cells).
-        val above = if (!withHead) 0f else node.revealFrom.mapNotNull { (spots[it]?.owner as? SpotNode)?.windowTop }.minOrNull()
-            ?.let { node.windowTop - it }?.takeIf { it > 0f } ?: 0f
-        node.reveal(roomBelow(REVEAL_MARGIN_PX), above)
+        val tops = if (!withHead) emptyList() else node.revealFrom.mapNotNull { (spots[it]?.owner as? SpotNode)?.windowTop }.filter { it < node.windowTop }
+        val above = maxOf(tops.minOrNull()?.let { node.windowTop - it } ?: 0f, node.roomAbovePx)
+        // Lot rouges3: the nearest of them (the tuto's line right over the cells), what a very big font keeps with the first row.
+        val near = tops.maxOrNull()?.let { node.windowTop - it } ?: 0f
+        node.reveal(roomBelow(REVEAL_MARGIN_PX), above, near)
         return true
     }
 
+    /**
+     * Tour 9, T22: [targets] in the order a reveal tries them. Those that keep others of [targets] in sight with them
+     * ([Modifier.spot]'s revealFrom: a step's two knobs) come first, the lowest on the screen first, so the others,
+     * above it, come along (Plaits draws « Résonance » over « Coupure »); any other order is kept as it is.
+     */
+    fun revealOrder(targets: List<String>): List<String> {
+        val linked = targets.mapNotNull { id -> (spots[id]?.owner as? SpotNode)?.takeIf { n -> n.revealFrom.any { it in targets } }?.let { id to it.windowTop } }
+        if (linked.isEmpty()) return targets
+        val first = linked.sortedByDescending { it.second }.map { it.first }
+        return first + targets.filter { it !in first }
+    }
+
     /** Where control [id] is in the window (null: not on the screen). A [id] ending with « * » matches a prefix. */
-    fun find(id: String): Rect? {
+    fun find(id: String): Rect? = shown(id)?.rect
+
+    /** The words of control [id] (as [find] takes it); null: not on the screen, or without a name of its own. */
+    fun labelOf(id: String): String? = shown(id)?.label?.takeIf { it.isNotBlank() }
+
+    private fun shown(id: String): Spot? {
         val match = if (id.endsWith("*")) spots.entries.firstOrNull { it.key.startsWith(id.dropLast(1)) }?.value else spots[id]
-        return match?.rect?.takeIf { it.width > 1f && it.height > 1f }
+        return match?.takeIf { it.rect.width > 1f && it.rect.height > 1f }
     }
 
     /** The labelled controls on the screen now, with their words. */
@@ -144,16 +167,19 @@ val LocalSpots = staticCompositionLocalOf<SpotRegistry?> { null }
  * This control is [id] for the missions, and [label] (a few words, already translated) in the
  * « ? » labels of the screen. Does nothing outside the app's registry (tests, previews).
  */
-fun Modifier.spot(id: String, label: String? = null, revealFrom: List<String> = emptyList()): Modifier = this then SpotElement(id, label, revealFrom)
+fun Modifier.spot(id: String, label: String? = null, revealFrom: List<String> = emptyList(), roomAbove: androidx.compose.ui.unit.Dp = 0.dp): Modifier =
+    this then SpotElement(id, label, revealFrom, roomAbove)
 
 /** [spot] as a modifier node: it reads the registry where it is attached and leaves it when detached. */
-private data class SpotElement(val id: String, val label: String?, val revealFrom: List<String>) : androidx.compose.ui.node.ModifierNodeElement<SpotNode>() {
-    override fun create() = SpotNode(id, label, revealFrom)
+private data class SpotElement(val id: String, val label: String?, val revealFrom: List<String>, val roomAbove: androidx.compose.ui.unit.Dp) :
+    androidx.compose.ui.node.ModifierNodeElement<SpotNode>() {
+    override fun create() = SpotNode(id, label, revealFrom, roomAbove)
     override fun update(node: SpotNode) {
         if (node.id != id) node.leave()
         node.id = id
         node.label = label
         node.revealFrom = revealFrom
+        node.roomAbove = roomAbove
     }
 }
 
@@ -161,7 +187,11 @@ private data class SpotElement(val id: String, val label: String?, val revealFro
  * [revealFrom]: the spots above this one that a reveal keeps in sight with it (from the highest of
  * those there), when the screen has room for both; else from them down, as far as it goes.
  */
-internal class SpotNode(var id: String, var label: String?, var revealFrom: List<String> = emptyList()) : Modifier.Node(),
+internal class SpotNode(
+    var id: String, var label: String?, var revealFrom: List<String> = emptyList(),
+    /** Room a reveal keeps free over it (the song's add buttons: the part an add puts right above them). */
+    var roomAbove: androidx.compose.ui.unit.Dp = 0.dp,
+) : Modifier.Node(),
     androidx.compose.ui.node.GlobalPositionAwareModifierNode,
     androidx.compose.ui.node.CompositionLocalConsumerModifierNode {
     private var registry: SpotRegistry? = null
@@ -176,6 +206,9 @@ internal class SpotNode(var id: String, var label: String?, var revealFrom: List
 
     /** [REVEAL_TOP] in pixels: what a reveal keeps free over it. */
     internal val fadePx: Float get() = if (isAttached) with(currentValueOf(androidx.compose.ui.platform.LocalDensity)) { REVEAL_TOP.toPx() } else 0f
+
+    /** [roomAbove] in pixels. */
+    internal val roomAbovePx: Float get() = if (isAttached) with(currentValueOf(androidx.compose.ui.platform.LocalDensity)) { roomAbove.toPx() } else 0f
 
     override fun onGloballyPositioned(coordinates: androidx.compose.ui.layout.LayoutCoordinates) {
         width = coordinates.size.width.toFloat()
@@ -194,7 +227,7 @@ internal class SpotNode(var id: String, var label: String?, var revealFrom: List
      * tuto's panel) and [above] pixels over it in sight too. Too tall for the screen, its top goes
      * first (what is above it, then itself): A1, the tuto's « Mesure 2 · 3 cases → » went off the top.
      */
-    fun reveal(below: Float = 0f, above: Float = 0f) {
+    fun reveal(below: Float = 0f, above: Float = 0f, near: Float = above) {
         if (isAttached) coroutineScope.launch {
             runCatching {
                 if (width > 0f && height > 0f) {
@@ -202,19 +235,39 @@ internal class SpotNode(var id: String, var label: String?, var revealFrom: List
                     // below) taller than the page left it where it was, its first row half under « Partie : A » and in the
                     // page's fading top: then the control itself, whole, under the fade (its top first when it is taller).
                     val fade = with(currentValueOf(androidx.compose.ui.platform.LocalDensity)) { REVEAL_TOP.toPx() }
+                    // INST-1 (MS-4, T4BarPagesInSightTest): a room asked taller than the page was left as it stood, so
+                    // where the view ended hung on where the page started. The head named above (the bar pages) first.
+                    if (above > 0f) bringIntoView { Rect(0f, -above - fade, width, -above + 1f) }
                     bringIntoView { Rect(0f, -above - fade, width, height + below) }
                     bringIntoView { Rect(0f, -fade, width, height) }
                     // Tour 5, chantier 4 (TutoBigFontTest): with the phone's font very big there is no room for both; what is
                     // named above it (the tuto's line, « Rumble · Encore 4 cases ») comes back in sight with the control's
                     // first row: the line says what to do there. A no-op whenever both fit.
-                    if (above > 0f && currentValueOf(androidx.compose.ui.platform.LocalDensity).fontScale >= BIG_FONT) {
-                        bringIntoView { Rect(0f, -above, width, minOf(height, 1f)) }
+                    // Lot rouges3 (T9PanelTargetTest, ch. 12 fill, Japanese at 200 % on 360 dp): from the highest of them (the bar
+                    // pages on two rows, then the line) the room asked was taller than the page's room left over the panel; the
+                    // view kept its top and the cells went back under the panel. Only the nearest one ([near], the line).
+                    if (near > 0f && currentValueOf(androidx.compose.ui.platform.LocalDensity).fontScale >= BIG_FONT) {
+                        bringIntoView { Rect(0f, -near, width, minOf(height, 1f)) }
                     }
                     // Round 5 (lot « bloquants »): coming back up from a control far below (the tutorials' Swing, under the
                     // drum grid), the grid stayed with its top under « Partie : A »: its top line brought in last.
                     androidx.compose.runtime.withFrameNanos { }
                     val shown = registry?.find(id)
                     if (shown != null && shown.top > windowTop + 2f) bringIntoView { Rect(0f, -fade, width, minOf(height, 1f)) }
+                    // Tour 9, T27 (a knob in the low room over the tuto's panel, phone at 130 %): with the fade and the margin
+                    // kept, its foot (the slider) stayed under the panel though it fits whole over it; then whole, its foot
+                    // right on the panel's top (part of it in the page's fade). A no-op when it is not cut by the panel or
+                    // taller than the room over it.
+                    val r = registry
+                    val now = r?.find(id)
+                    if (r != null && now != null && r.windowHeight > 0f && r.coverTop < r.windowHeight && now.bottom < windowTop + height - 1f &&
+                        now.bottom >= r.coverTop - 1f && height <= r.coverTop - (now.top - fade)
+                    ) bringIntoView { Rect(0f, 0f, width, height + (r.windowHeight - r.coverTop)) }
+                    // Tour 9, series 4, T3 (ch. 12, phone360 over the tuto's panel): the song's add buttons, taller than the room,
+                    // came with their top on the page's edge; the part an add puts right above them could not show while they
+                    // stayed under the finger. The room asked over it ([roomAbove]) comes first then. A no-op without it.
+                    val room = roomAbovePx
+                    if (room > 0f) bringIntoView { Rect(0f, -room - fade, width, minOf(height, 1f)) }
                 } else bringIntoView()
             }
         }
@@ -225,6 +278,49 @@ internal class SpotNode(var id: String, var label: String?, var revealFrom: List
         registry = null
     }
 }
+
+/** How many steps a « ? » label may slide each way along a side of its control. */
+private const val SLIDES = 6
+
+/** How many orders the « ? » labels are placed in, the best one kept. */
+private const val ORDERS = 6
+
+/** How many widths are tried between a « ? » label's widest and its narrowest. */
+private const val WIDTHS = 12
+
+/** How thick the stroke from a « ? » label to its control is. */
+private val LINE = 2.dp
+
+/** The shortest way from label [l] to control [r]: a point of the edge of each. */
+private fun linkBetween(l: Rect, r: Rect): Pair<Offset, Offset> {
+    // On one axis: the middle of what they share, else the two sides that face each other.
+    fun axis(a0: Float, a1: Float, b0: Float, b1: Float): Pair<Float, Float> {
+        val from = max(a0, b0)
+        val to = min(a1, b1)
+        return if (from <= to) (from + to).div(2f).let { it to it } else if (a1 < b0) a1 to b0 else a0 to b1
+    }
+    val (lx, rx) = axis(l.left, l.right, r.left, r.right)
+    val (ly, ry) = axis(l.top, l.bottom, r.top, r.bottom)
+    return Offset(lx, ly) to Offset(rx, ry)
+}
+
+/** Does the stroke [from]–[to] pass over [r]? */
+private fun crosses(from: Offset, to: Offset, r: Rect): Boolean = (0..STROKE_POINTS).any { r.contains(from + (to - from) * (it / STROKE_POINTS.toFloat())) }
+
+private const val STROKE_POINTS = 24
+
+/** How far from its control a « ? » label is first looked a place for. */
+private val REACH = 130.dp
+
+/** How often, and with how many places each, the labels tied from afar are brought closer. */
+private const val ROUNDS = 2
+private const val TRIES = 80
+
+/** What a label lying whole on another labelled control is worth in distance: it goes that much further out rather. */
+private val OVER = 60.dp
+
+/** The « ? » of the help strip. */
+private const val HELP_BUTTON = "help_labels_button"
 
 /**
  * « ? qui étiquette l'écran »: a label next to each main control of the screen shown, over a
@@ -243,17 +339,8 @@ fun HelpLabelsOverlay(registry: SpotRegistry, hide: () -> Unit, reportBug: (() -
     val withIds = registry.labelledById().filter { (_, r, _) -> r.top >= origin.y - 1f }
     val items = withIds.map { it.second to it.third }
     val ids = withIds.associate { (id, r, l) -> (r to l) to id }
-    val amber = Neon.Amber
     Box(Modifier.fillMaxSize().onGloballyPositioned { origin = it.boundsInWindow().topLeft }.testTag("help_labels")) {
-        Canvas(Modifier.fillMaxSize()) {
-            drawRect(Color.Black.copy(alpha = 0.38f))
-            items.forEach { (r, _) ->
-                drawRoundRect(
-                    amber, topLeft = Offset(r.left - origin.x, r.top - origin.y), size = Size(r.width, r.height),
-                    cornerRadius = CornerRadius(10.dp.toPx()), style = Stroke(2.dp.toPx()),
-                )
-            }
-        }
+        Canvas(Modifier.fillMaxSize()) { drawRect(Color.Black.copy(alpha = 0.38f)) }
         // Lot 2 (audit 35): the labels never sit on another control (« Mes projets » was on the
         // tempo), never off the screen, and « Masquer » / « Signaler un bug » go to the bottom, just
         // above the bar of the spaces, rather than over the middle of the screen.
@@ -267,14 +354,31 @@ fun HelpLabelsOverlay(registry: SpotRegistry, hide: () -> Unit, reportBug: (() -
         val allSpots = registry.spots.entries.filter { it.value.rect.width > 1f && it.value.rect.height > 1f }
             .map { it.key to it.value.rect.translate(-origin.x, -origin.y) }
         val sorted = remember(items) { items.sortedWith(compareBy({ it.first.top }, { it.first.left })) }
+        // Each label's stroke (none: it touches its control), written by the layout, read by the drawing that follows it.
+        val lines = remember(sorted) { sorted.map { mutableStateOf<Pair<Offset, Offset>?>(null) } }
+        val amber = Neon.Amber
         Layout(
             content = {
+                // T17-80: the frames are laid out with the labels, so that a control is framed only when its words are there.
+                sorted.forEach { item ->
+                    Box(Modifier.border(2.dp, Neon.Amber, RoundedCornerShape(10.dp)).testTag("help_frame_" + (ids[item] ?: "")))
+                }
+                // T12-75: the stroke from a label to its control, where no room is left right beside it.
+                sorted.forEachIndexed { i, item ->
+                    Canvas(Modifier.testTag("help_line_" + (ids[item] ?: ""))) {
+                        lines[i].value?.let { (from, to) ->
+                            val corner = Offset(min(from.x, to.x), min(from.y, to.y)) - Offset(LINE.toPx() / 2f, LINE.toPx() / 2f)
+                            drawLine(amber, from - corner, to - corner, strokeWidth = LINE.toPx())
+                        }
+                    }
+                }
                 sorted.forEach { item ->
                     Text(
                         item.second, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = Color.Black,
-                        maxLines = 2, overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.widthIn(max = 150.dp).background(Neon.Amber, RoundedCornerShape(8.dp)).padding(horizontal = 7.dp, vertical = 3.dp)
-                            .testTag("help_label_" + (ids[item] ?: "")),
+                        // T17-80: as many lines as its words take (a narrow shape is taller): never ended by « … ».
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        modifier = Modifier.testTag("help_label_" + (ids[item] ?: "")).widthIn(max = 150.dp)
+                            .background(Neon.Amber, RoundedCornerShape(8.dp)).padding(horizontal = 5.dp, vertical = 3.dp),
                     )
                 }
                 // The way out (and « Signaler un bug », where help is looked for), last.
@@ -298,7 +402,16 @@ fun HelpLabelsOverlay(registry: SpotRegistry, hide: () -> Unit, reportBug: (() -
             modifier = Modifier.fillMaxSize(),
         ) { measurables, constraints ->
             val loose = Constraints(maxWidth = constraints.maxWidth, maxHeight = constraints.maxHeight)
-            val placeables = measurables.dropLast(1).map { it.measure(loose) }
+            val frames = sorted.mapIndexed { i, (r, _) -> measurables[i].measure(Constraints.fixed(r.width.roundToInt(), r.height.roundToInt())) }
+            val texts = measurables.subList(2 * sorted.size, measurables.size - 1)
+            // A label's shapes: its words on as few lines as they take, then the narrowest of each number of lines more,
+            // down to its longest word (a tab, a small button).
+            val shapes = texts.map { t ->
+                fun shape(w: Int) = Size(w.toFloat(), t.minIntrinsicHeight(w).toFloat())
+                val wide = min(t.maxIntrinsicWidth(Constraints.Infinity), 150.dp.roundToPx())
+                val narrow = min(t.minIntrinsicWidth(Constraints.Infinity) + 1, wide)
+                (0..WIDTHS).map { shape(wide - (wide - narrow) * it / WIDTHS) }.groupBy { it.height }.values.map { same -> same.minBy { it.width } }
+            }
             val chips = measurables.last().measure(loose)
             val width = constraints.maxWidth.toFloat()
             val height = constraints.maxHeight.toFloat()
@@ -306,7 +419,7 @@ fun HelpLabelsOverlay(registry: SpotRegistry, hide: () -> Unit, reportBug: (() -
             // Above the bottom bar when it is at the bottom (upright), else at the screen's bottom.
             val barTop = bottomBarTop.filter { it > height / 2f }.minOrNull()
             // A line of labels' room left between them and the bar: the bar's own labels go above it.
-            val labelRoom = if (barTop != null) (placeables.maxOfOrNull { it.height } ?: 0) + 2 * margin else 0f
+            val labelRoom = if (barTop != null) (shapes.maxOfOrNull { it.first().height } ?: 0f) + 2 * margin else 0f
             val chipsBottom = ((barTop ?: height) - margin - labelRoom).coerceAtLeast(chips.height.toFloat())
             // Small controls (not a whole screen's grid) the chips should not cover; with no bar (lying
             // down), the bottom place that covers the least of them: middle, right or left.
@@ -316,51 +429,145 @@ fun HelpLabelsOverlay(registry: SpotRegistry, hide: () -> Unit, reportBug: (() -
             val chipsAt = listOf((width - chips.width) / 2f, width - margin - chips.width, margin)
                 .map { x -> Rect(x, chipsTop, x + chips.width, chipsBottom) }
                 .let { places -> if (barTop != null) places.first() else places.minBy(::covered) }
-            val placed = ArrayList<Rect>()
-            placed += chipsAt
             val controls = sorted.map { it.first.translate(-origin.x, -origin.y) }
             val ownIds = sorted.map { ids[it] }
             // The unlabelled controls too (the « ? »): kept clear like the others.
-            val others = allSpots.filter { (id, _) -> id !in ownIds }.map { it.second }
-            val gap = 2.dp.toPx()
+            val unlabelled = allSpots.filter { (id, _) -> id !in ownIds }
+            val others = unlabelled.map { it.second }
+            val gap = 4.dp.toPx()
             fun onScreen(c: Rect) = c.left >= 0f && c.top >= 0f && c.right <= width && c.bottom <= height
-            // Audit ultra round 3, n° 34 (seats D d, E c, D c: « Volumes », « Projets, aide » off at the top, Mix without a
-            // label): the bar's tabs have the fewest places (nothing below them), so they are labelled first; the
-            // controls over them then find their places around what is left.
-            val barFirst = barTop?.let { top -> controls.indices.sortedBy { j -> if (controls[j].top >= top - 1f) 0 else 1 } } ?: controls.indices.toList()
-            val positions = arrayOfNulls<Pair<Int, Int>>(placeables.size)
-            for (i in barFirst) positions[i] = run {
-                val pl = placeables[i]
+            // The places of label [i] right beside its control, the best first.
+            fun beside(i: Int): List<Rect> = shapes[i].flatMap { (w, h) ->
                 val r = controls[i]
-                val w = pl.width.toFloat()
-                val h = pl.height.toFloat()
                 // Sideways a label may slide to stay on the screen, never up or down.
                 fun at(x: Float, y: Float): Rect {
                     val left = x.coerceIn(0f, max(0f, width - w))
-                    return Rect(left, y, left + w, y + h)
+                    return Rect(left.roundToInt().toFloat(), y.roundToInt().toFloat(), left.roundToInt() + w, y.roundToInt() + h)
                 }
-                val around = listOf(
+                // T12-75 (tour 17: « Speel af » 93 px under ▶): it slides along the four sides of its control, still touching it.
+                val slides = (1..SLIDES).flatMap { listOf(it, -it) }.map { it / SLIDES.toFloat() }
+                listOf(
                     at(r.center.x - w / 2f, r.bottom + gap),
                     at(r.center.x - w / 2f, r.top - gap - h),
                     at(r.left, r.bottom + gap),
                     at(r.right - w, r.bottom + gap),
                     at(r.right + gap, r.center.y - h / 2f),
                     at(r.left - gap - w, r.center.y - h / 2f),
-                )
-                // On its own control (its lower edge, inside it).
-                val inside = at(r.center.x - w / 2f, (r.bottom - h - 2.dp.toPx()).coerceAtLeast(r.top))
-                fun clearOfLabels(c: Rect) = onScreen(c) && placed.none { it.overlaps(c) }
-                // Free: over no other control at all.
-                fun free(c: Rect) = clearOfLabels(c) && controls.indices.none { j -> j != i && controls[j].overlaps(c) } && others.none { it.overlaps(c) }
-                // Else over a corner of another control at most: never on its middle, where its icon or word is.
-                fun middle(o: Rect) = o.deflate(min(o.width, o.height) * 0.3f)
-                fun light(c: Rect) = clearOfLabels(c) && controls.indices.none { j -> j != i && middle(controls[j]).overlaps(c) } && others.none { middle(it).overlaps(c) }
-                val spot = (around + inside).firstOrNull(::free) ?: (around + inside).firstOrNull(::light)
-                if (spot != null) placed += spot
-                spot?.let { it.left.roundToInt() to it.top.roundToInt() }
+                    at(r.left, r.top - gap - h),
+                    at(r.right - w, r.top - gap - h),
+                    at(r.right + gap, r.bottom + gap),
+                    at(r.left - gap - w, r.bottom + gap),
+                    at(r.right + gap, r.top - gap - h),
+                    at(r.left - gap - w, r.top - gap - h),
+                ) + slides.flatMap { k ->
+                    val x = r.center.x - w / 2f + k * (r.width + w) / 2f
+                    val y = r.center.y - h / 2f + k * (r.height + h) / 2f
+                    listOf(at(x, r.bottom + gap), at(x, r.top - gap - h), at(r.right + gap, y), at(r.left - gap - w, y))
+                }
+            }
+            fun apart(i: Int, c: Rect) = linkBetween(c, controls[i]).let { (from, to) -> (to - from).getDistance() }
+            // What a place costs: its distance, and how much of the label lies on other labelled controls (it would seem to name them).
+            fun price(i: Int, c: Rect): Float {
+                var over = 0f
+                var ends = 0
+                controls.forEachIndexed { j, o ->
+                    if (j != i && o.overlaps(c)) {
+                        over += o.intersect(c).let { it.width * it.height }
+                        // A wide bar's words start at its end (the Guide's): a label there only when nowhere else will do.
+                        val edge = o.height * 0.3f - 3.dp.toPx()
+                        if (o.width > 3 * o.height && c.bottom > o.top + edge && c.top < o.bottom - edge) ends++
+                    }
+                }
+                return apart(i, c) + OVER.toPx() * (over / (c.width * c.height) + ends)
+            }
+            // Further out, the nearest first: the places [reach] around the control (null: the whole screen), a few dp apart.
+            fun further(i: Int, reach: Float?): List<Rect> = shapes[i].flatMap { (w, h) ->
+                val area = Rect(0f, 0f, width, height).let { if (reach == null) it else it.intersect(controls[i].inflate(reach)) }
+                val stepY = min(8.dp.toPx(), max(6.dp.toPx(), h / 3f)) // Fine enough for a tall label to find the one gap it fits in.
+                val stepX = max(6.dp.toPx(), w / 6f)
+                (0..((area.height - h) / stepY).toInt()).flatMap { row ->
+                    (0..((area.width - w) / stepX).toInt()).map { col -> Rect(area.left + col * stepX, area.top + row * stepY, area.left + col * stepX + w, area.top + row * stepY + h) }
+                }
+            }.map { it.translate(it.left.roundToInt() - it.left, it.top.roundToInt() - it.top) }
+            // Else over a corner of another control at most: never on its middle, where its icon or word is.
+            fun middle(o: Rect) = o.deflate(max(0f, min(o.width, o.height) * 0.3f - 3.dp.toPx()))
+            val middles = controls.map(::middle)
+            // The « ? » that shows and hides the labels: kept whole.
+            val otherMiddles = unlabelled.map { (id, r) -> if (id == HELP_BUTTON) r else middle(r) }
+            // On the screen, never on what it names (sliding sideways to stay on the screen may bring it back over it).
+            fun fits(i: Int, c: Rect) = onScreen(c) && !c.deflate(1f).overlaps(controls[i]) && !chipsAt.overlaps(c) &&
+                middles.indices.none { j -> j != i && middles[j].overlaps(c) } && otherMiddles.none { it.overlaps(c) }
+            // Free: over no other control at all.
+            fun free(i: Int, c: Rect) = controls.indices.none { j -> j != i && controls[j].overlaps(c) } && others.none { it.overlaps(c) }
+            // T12-75: a place beside the control, even over another's corner, before a free one further out.
+            val near = texts.indices.map { i -> beside(i).filter { fits(i, it) }.partition { free(i, it) }.let { (a, b) -> a + b.sortedBy { c -> price(i, c) } } }
+            // Else further out, tied to its control by a stroke that crosses no other label.
+            val around = texts.indices.map { i -> lazy(LazyThreadSafetyMode.NONE) { (near[i] + further(i, REACH.toPx()).filter { fits(i, it) }).map { it to price(i, it) }.sortedBy { it.second }.map { it.first } } }
+            val anywhere = texts.indices.map { i -> lazy(LazyThreadSafetyMode.NONE) { further(i, null).filter { fits(i, it) }.sortedBy { apart(i, it) } } }
+            fun nearest(i: Int, taken: Array<Rect?>, places: List<Rect> = around[i].value): Rect? {
+                val open = places.asSequence().filter { c -> taken.none { it?.overlaps(c) == true } }
+                return open.firstOrNull { c -> linkBetween(c, controls[i]).let { (from, to) -> taken.none { it != null && crosses(from, to, it) } } } ?: open.firstOrNull()
+            }
+            // The labels [first] choose before the others, then the one with the fewest places left (the bar's tabs, a corner's
+            // button: audit ultra round 3, n° 34, « Volumes »).
+            fun placed(first: List<Int>): Array<Rect?> {
+                val at = arrayOfNulls<Rect>(texts.size)
+                val left = texts.indices.associateWithTo(HashMap()) { near[it] }
+                while (left.isNotEmpty()) {
+                    val i = first.firstOrNull { it in left } ?: left.keys.minWith(compareBy({ left.getValue(it).size }, { it }))
+                    val spot = left.remove(i)!!.firstOrNull() ?: continue
+                    at[i] = spot
+                    left.keys.toList().forEach { j -> left[j] = left.getValue(j).filter { !it.overlaps(spot) } }
+                }
+                for (i in first + (at.indices - first.toSet())) if (at[i] == null) at[i] = nearest(i, at) ?: nearest(i, at, anywhere[i].value)
+                return at
+            }
+            fun cost(at: Array<Rect?>) = at.indices.sumOf { i -> at[i]?.let { c -> price(i, c).let { (it * it).toDouble() } } ?: 1e9 }
+            fun far(at: Array<Rect?>) = at.indices.filter { j -> at[j].let { it == null || price(j, it) > 2 * gap } }.sortedByDescending { j -> at[j]?.let { price(j, it) } ?: Float.MAX_VALUE }
+            // The worst off chooses first the next time (« Plus » lying down: the Guide's label sat in its only place); the best try is kept.
+            var spots = placed(emptyList())
+            var tried = spots
+            val first = ArrayDeque<Int>()
+            for (turn in 1 until ORDERS) {
+                val worst = far(tried).firstOrNull { it !in first } ?: break
+                first.addFirst(worst)
+                tried = placed(first)
+                if (cost(tried) < cost(spots)) spots = tried
+            }
+            // The last ones placed went far: closer, when the labels in the way find other places without losing more.
+            repeat(ROUNDS) {
+                for (i in far(spots)) {
+                    val now = spots[i]?.let { price(i, it) } ?: Float.MAX_VALUE
+                    var best = cost(spots)
+                    val missing = spots[i] == null // A full screen (a font of 130 %): the whole of it is searched, for this label and those it moves.
+                    // The nearest places, then some further out, evenly spread (a full screen: every near one may cost another label its own).
+                    val closer = if (missing) around[i].value + anywhere[i].value else around[i].value.takeWhile { price(i, it) < now }
+                    val spread = closer.drop(TRIES).let { rest -> rest.filterIndexed { k, _ -> k % (rest.size / TRIES + 1) == 0 } }
+                    for (c in closer.take(TRIES) + spread) {
+                        val moved = spots.copyOf().also { it[i] = c }
+                        val inTheWay = spots.indices.filter { j -> j != i && spots[j]?.overlaps(c) == true }
+                        inTheWay.forEach { moved[it] = null }
+                        inTheWay.sortedBy { around[it].value.size }.forEach { moved[it] = nearest(it, moved) ?: if (missing) nearest(it, moved, anywhere[it].value) else null }
+                        val total = cost(moved)
+                        if (total < best) {
+                            best = total
+                            moved.copyInto(spots)
+                        }
+                    }
+                }
+            }
+            val labels = texts.mapIndexed { i, t -> spots[i]?.let { t.measure(Constraints.fixedWidth(it.width.roundToInt())) } }
+            val stroke = LINE.toPx()
+            val links = controls.indices.map { i ->
+                val link = spots[i]?.let { linkBetween(it, controls[i]) }?.takeIf { (from, to) -> (to - from).getDistance() > 2 * gap }
+                lines[i].value = link
+                link?.let { (from, to) -> measurables[sorted.size + i].measure(Constraints.fixed((abs(to.x - from.x) + stroke).roundToInt(), (abs(to.y - from.y) + stroke).roundToInt())) to
+                    Offset(min(from.x, to.x) - stroke / 2f, min(from.y, to.y) - stroke / 2f) }
             }
             layout(constraints.maxWidth, constraints.maxHeight) {
-                placeables.forEachIndexed { i, pl -> positions[i]?.let { (x, y) -> pl.place(x, y) } }
+                frames.forEachIndexed { i, f -> if (spots[i] != null) f.place(controls[i].left.roundToInt(), controls[i].top.roundToInt()) }
+                links.forEach { link -> link?.let { (pl, at) -> pl.place(at.x.roundToInt(), at.y.roundToInt()) } }
+                labels.forEachIndexed { i, pl -> spots[i]?.let { pl?.place(it.left.roundToInt(), it.top.roundToInt()) } }
                 chips.place(chipsAt.left.roundToInt(), chipsAt.top.roundToInt())
             }
         }
@@ -417,11 +624,29 @@ fun SpotRingOverlay(registry: SpotRegistry, targets: List<String>) {
     var origin by remember { mutableStateOf(Offset.Zero) }
     androidx.compose.runtime.LaunchedEffect(targets) { revealAndCheck(registry, targets) }
     registry.version.intValue
-    val target = targets.firstNotNullOfOrNull { registry.find(it) }?.translate(-origin.x, -origin.y)
-    Box(Modifier.fillMaxSize().onGloballyPositioned { origin = it.boundsInWindow().topLeft }) {
+    val lit = targets.firstOrNull { registry.find(it) != null }
+    val target = lit?.let { registry.find(it) }?.translate(-origin.x, -origin.y)
+    // REP-TUTO-5, TUTOA-55: the ring was only drawn: TalkBack says what it shows. The words come a few frames after their
+    // node: a polite region is read when it changes, not when it appears.
+    val words = lit?.let { id -> (registry.labelOf(id) ?: com.pocketstudio.app.tuto.TutoHints.nameOf(id))?.let { tr("Le tuto montre : %s", it) } ?: tr("Le contrôle à toucher est entouré.") }
+    var said by remember { mutableStateOf<String?>(null) }
+    androidx.compose.runtime.LaunchedEffect(words) {
+        repeat(RING_SAID_FRAMES) { androidx.compose.runtime.withFrameNanos { } }
+        said = words
+    }
+    // From the window's left in every language: the target's place is, and in Arabic a plain TopStart is the right edge.
+    Box(Modifier.fillMaxSize().onGloballyPositioned { origin = it.boundsInWindow().topLeft }, contentAlignment = androidx.compose.ui.AbsoluteAlignment.TopLeft) {
         com.pocketstudio.app.tuto.TutoSpotRing(target)
+        // One dp, without touches: it hides nothing of the control under the ring, from the finger or from TalkBack.
+        Box(
+            Modifier.absoluteOffset { target?.let { androidx.compose.ui.unit.IntOffset(it.left.toInt(), it.top.toInt()) } ?: androidx.compose.ui.unit.IntOffset.Zero }.size(1.dp).testTag("tuto_spot_said")
+                .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite; said?.let { contentDescription = it } },
+        )
     }
 }
+
+/** Frames between the ring's node and its words (TalkBack's tree is read about every 100 ms). */
+private const val RING_SAID_FRAMES = 10
 
 /** The screen just opened may take a few frames to put its controls: tried this many times, this far apart. */
 private const val REVEAL_TRIES = 10
@@ -469,15 +694,25 @@ private fun androidx.compose.foundation.layout.BoxScope.BoxLayoutHalf(target: Re
  * frames to put it), then, once the scroll settled, recorded for the tests ([SpotChecks]).
  */
 suspend fun revealAndCheck(registry: SpotRegistry, targets: List<String>) {
+    val found = revealTargets(registry, targets)
+    SpotChecks.record(registry, targets, found)
+}
+
+/**
+ * [revealAndCheck] without the record: the first of [targets] there (in [SpotRegistry.revealOrder]) scrolled into view
+ * above the tuto's panel; false when none came on the screen in time. Tour 9, T27: « Régler le son de la piste ↓ »
+ * lands on the knobs a step names this way.
+ */
+suspend fun revealTargets(registry: SpotRegistry, targets: List<String>): Boolean {
     var found = false
     for (i in 0 until REVEAL_TRIES) {
-        if (targets.any { registry.reveal(it) }) { found = true; break }
+        if (registry.revealOrder(targets).any { registry.reveal(it) }) { found = true; break }
         kotlinx.coroutines.delay(REVEAL_WAIT_MS)
     }
     kotlinx.coroutines.delay(REVEAL_SETTLE_MS)
     // A screen too short for what is over the target too (the cells' line, the tuto's panel unfolded): the target alone, it comes first.
-    if (found && registry.hidden(targets) != null && targets.any { registry.reveal(it, withHead = false) }) kotlinx.coroutines.delay(REVEAL_SETTLE_MS)
-    SpotChecks.record(registry, targets, found)
+    if (found && registry.hidden(targets) != null && registry.revealOrder(targets).any { registry.reveal(it, withHead = false) }) kotlinx.coroutines.delay(REVEAL_SETTLE_MS)
+    return found
 }
 
 /** A scroll into view takes this long at most. */

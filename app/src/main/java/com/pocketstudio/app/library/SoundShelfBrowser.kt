@@ -24,12 +24,14 @@ import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Celebration
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.Forest
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.NewReleases
-import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
@@ -55,6 +57,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -86,6 +89,8 @@ internal const val STYLE_FAMILY = "Pour ce style"
 /** The browser's own folders at the top: « Récents », « Favoris », « Ma bibliothèque ». */
 private const val RECENTS = "@recents"
 private const val FAVORITES = "@favorites"
+/** Remix audit 1215, X2: « Mes bouts », the workshop's pieces. */
+internal const val PIECES = "@pieces"
 /** « Ma bibliothèque »'s folder id (a chooser can open on it). */
 internal const val MINE = "@mine"
 
@@ -98,16 +103,38 @@ fun keyOf(ref: SoundRef): String? = when (ref) {
     else -> null
 }?.takeIf(SoundMarks::isKey)
 
-/** The party sounds as options (shipped in the app), and the downloaded packs' that belong to « Fête ». */
-internal fun partyItems(installed: List<PackManifest>): List<SoundShelves.Item<SoundOption>> =
-    PartySounds.ALL.map { SoundShelves.Item(SoundOption(SoundRef.Party(it.id), it.name), PartySounds.FAMILY, it.group) } +
+/** The families of a drum pad: a party sound may take the place of any of them (an air horn on the kick's pad). */
+private val DRUM_KINDS = setOf("kick", "snare", "clap", "hat", "open_hat", "perc", "tom", "ride")
+
+/**
+ * The party sounds as options (shipped in the app), and the downloaded packs' that belong to « Fête ».
+ * [kind] (the family open in the library): a drum's keeps them all, any other only its own (« Voix »: the
+ * voices, V1-039 and V1-212); null: all.
+ */
+internal fun partyItems(installed: List<PackManifest>, kind: String? = null): List<SoundShelves.Item<SoundOption>> {
+    fun fits(k: String) = kind == null || kind in DRUM_KINDS || k == kind
+    return PartySounds.ALL.filter { fits(it.kind) }.map { SoundShelves.Item(SoundOption(SoundRef.Party(it.id), it.name), PartySounds.FAMILY, it.group) } +
         installed.flatMap { m ->
-            m.sounds.mapNotNull { s ->
+            m.sounds.filter { fits(it.kind) }.mapNotNull { s ->
                 PartySounds.fromPack(m.id, s)?.let { group ->
                     SoundShelves.Item(SoundOption(SoundRef.Pack(m.id, s), "${s.name} · ${m.name}"), PartySounds.FAMILY, group, m.id)
                 }
             }
         }
+}
+
+/**
+ * V1-187: « 808 1 » to « 808 40 » say nothing of how they sound: the word under such a name, its measured
+ * character (« Grave et rond »), or its family's name when nobody measured it: both are folder titles the
+ * catalogues already hold. Null: the name says enough.
+ */
+internal fun wordOf(ref: SoundRef): String? {
+    val sound = (ref as? SoundRef.Pack)?.sound ?: return null
+    if (!NUMBERED_808.matches(sound.name)) return null
+    return SoundCharacter.of(ref.packId, sound.file) ?: com.pocketstudio.model.SoundPacks.KIND_LABELS["808"]
+}
+
+private val NUMBERED_808 = Regex("808 \\d+")
 
 /**
  * A pack sound's second level: the machine inside « Machines », the library's own groups (Conga,
@@ -120,12 +147,19 @@ internal fun subOf(m: PackManifest, file: String, name: String): String? = when 
 }
 
 /**
+ * The folder a live pad's sound chooser opens on: the chosen family's sounds, to hear at once.
+ * Lot SONS-1, V26-16: never « Fête » (a klaxon for « Stabs »); no sound of that family yet: the folders.
+ */
+fun liveStartFolder(shelves: List<SoundShelf>): String? =
+    shelves.firstOrNull { it.id != com.pocketstudio.model.PartySounds.FAMILY && it.count > 0 }?.id
+
+/**
  * The folders of a sound chooser, built from the categories its caller already lists (in their
  * order: the line's kit voice, the style's machine and own pack, the kit, the other packs): the
  * kit's voices in « Sons intégrés », the style's packs in « Pour ce style » (also filed in their
- * family), each pack's sounds in its family, and « Fête » when [party].
+ * family), each pack's sounds in its family, and « Fête » when [party] ([kind]: see [partyItems]).
  */
-fun shelvesOf(categories: List<SoundCategory>, installed: List<PackManifest>, styleId: String?, party: Boolean = false): List<SoundShelf> {
+fun shelvesOf(categories: List<SoundCategory>, installed: List<PackManifest>, styleId: String?, party: Boolean = false, kind: String? = null): List<SoundShelf> {
     val style = styleId?.let(StarterWizard::style)
     val stylePacks = (style?.kit?.values.orEmpty() + style?.packs.orEmpty() + listOfNotNull(styleId)).toSet()
     val items = ArrayList<SoundShelves.Item<SoundOption>>()
@@ -159,8 +193,9 @@ fun shelvesOf(categories: List<SoundCategory>, installed: List<PackManifest>, st
         }
     }
     if (party) {
-        pin(PartySounds.FAMILY)
-        items += partyItems(installed)
+        val festive = partyItems(installed, kind)
+        if (festive.isNotEmpty()) pin(PartySounds.FAMILY)
+        items += festive
     }
     return SoundShelves.build(items, pinned)
 }
@@ -197,7 +232,8 @@ internal fun shelfLook(family: String): Pair<ImageVector, Color> = when (family)
     "Bruitages" -> Icons.Filled.Vibration to Color(0xFFF06292)
     RECENTS -> Icons.Filled.History to Color(0xFF90A4AE)
     FAVORITES -> Icons.Filled.Star to Color(0xFFFFD54F)
-    MINE -> Icons.Filled.Person to Color(0xFF9575CD)
+    MINE -> Icons.Filled.Folder to Color(0xFF9575CD)
+    PIECES -> Icons.Filled.ContentCut to Neon.Acid
     // A synth's family (Basses, Leads…): its own look, as on its tiles.
     in com.pocketstudio.model.SoundCategories.SYNTH, in com.pocketstudio.model.SoundCategories.PLAITS, in com.pocketstudio.model.SoundCategories.ACID ->
         SoundLooks.of(family).let { it.icon to it.color }
@@ -223,6 +259,11 @@ class ShelfBrowserUi(
     val use: String = "",
     /** A touch chooses the sound (and plays it) instead of only playing it: the assistant's lines. */
     val pickOnTap: Boolean = false,
+    /**
+     * Lot SONS-1 (V26-16, V26-18), a live pad's chooser: each sound has its own « Écouter » button, and a
+     * [start] known later (the packs read after opening) is followed while the user has not moved nor searched.
+     */
+    val live: Boolean = false,
     /** « Ma bibliothèque »: its sounds (null: not offered here) and what to show inside it. */
     val mine: List<SoundOption>? = null,
     val mineContent: (@Composable () -> Unit)? = null,
@@ -249,9 +290,21 @@ class ShelfBrowserUi(
     val mineContentOf: (@Composable (List<SoundOption>) -> Unit)? = null,
     /** Audit ultra round 1, n° 11: under the search's sounds, what else answers the words (packs to download). */
     val searchMore: (@Composable (String) -> Unit)? = null,
+    /** T17-117: whether packs are still to come under the search: a search with no hit speaks of them only then. */
+    val morePacks: Boolean = false,
     /** Audit ultra round 1, n° 12: words put in the search from outside (a pack's « Voir ses sons »), each new one once. */
     val searchAsked: String? = null,
+    /** Remix audit 1215, X2: the workshop's pieces, a folder before « Récents » (null: not offered here). */
+    val pieces: PiecesFolderUi? = null,
+    /**
+     * T12-35: whether a sound without a key of its own ([keyOf]: the ready-made synth sounds) is starred, its ☆ drawn on
+     * its tile; null for the sounds that take none. The starred ones are the caller's [mine] (one « Favoris », not two).
+     */
+    val starred: ((SoundOption) -> Boolean?)? = null,
 )
+
+/** Remix audit 1215, X2: « Mes bouts », the pieces cut in the workshop: how many, and what the open folder shows. */
+class PiecesFolderUi(val count: Int, val content: @Composable () -> Unit)
 
 /** A folder of « Ma bibliothèque »: the song (or project) its sounds came from. */
 private const val MINE_FOLDER = "$MINE/"
@@ -274,6 +327,12 @@ class SoundMarksUi(val recents: List<String> = emptyList(), val favorites: List<
 
 val LocalSoundMarks = androidx.compose.runtime.staticCompositionLocalOf { SoundMarksUi() }
 
+/** T17-109, T17-110: a pack's name as the interface's language writes it (« Sélection Techno »: « Techno picks »). */
+internal fun packShown(pack: String): String = tr(pack)
+
+/** A pack sound's own name, a kit pad's or a ready-made sound's, as the interface's language writes it. */
+internal fun soundShown(name: String): String = tr(name)
+
 /** The sounds of [shelves] whose name or pack holds [query] (as written or as shown). */
 internal fun shelfSearch(shelves: List<SoundShelf>, query: String): List<SoundOption> {
     val q = query.trim().lowercase()
@@ -282,8 +341,23 @@ internal fun shelfSearch(shelves: List<SoundShelf>, query: String): List<SoundOp
         val name = o.name.substringBefore(" · ")
         val pack = o.name.substringAfter(" · ", "")
         // Round 3, n° 33: as the app shows it, its everyday word too, accents not counted.
-        nameFound(q, name) || listOf(pack, tr(pack)).any { q in it.lowercase() }
+        // DIALOG-13 (lot BIBLIO-2): the pack's name folded too (« cirpma » finds « çırpma »).
+        val folded = com.pocketstudio.model.PackSearch.fold(q)
+        nameFound(q, name) || (folded.isNotEmpty() && listOf(pack, tr(pack)).any { folded in com.pocketstudio.model.PackSearch.fold(it) }) || describedAs(q, name)
     }
+}
+
+/**
+ * DIALOG-78 (lot F10): a sound found by what its instrument is made of, in the language (« keman », the violins in
+ * Turkish, finds « Cordes »), from the instrument's own description.
+ */
+private fun describedAs(query: String, name: String): Boolean {
+    val entry = com.pocketstudio.model.MultiInstruments.KNOWN.firstOrNull { it.name == name } ?: return false
+    val words = com.pocketstudio.model.PackSearch.fold(query).split(' ').filter { it.isNotBlank() }
+    // The entry's description (MultiInstruments.KNOWN, checked by ModelTextsTest), searched as it reads in every language.
+    val title = entry.description
+    val text = listOf(title, tr(title)).joinToString(" ") { com.pocketstudio.model.PackSearch.fold(it) }
+    return words.isNotEmpty() && words.all { it in text }
 }
 
 class ShelfBrowserActions(
@@ -293,6 +367,23 @@ class ShelfBrowserActions(
     /** A ✕ on the sounds it may remove (null: none), e.g. a kept synth sound. */
     val remove: ((SoundOption) -> Unit)? = null,
 )
+
+/**
+ * T17-117: what the search field shows while it is empty. Its examples are words [search] finds among [shelves]: the
+ * usual three, those of them that are found (a kick's sounds have no siren), or the first sound's own name.
+ */
+private fun searchExample(shelves: List<SoundShelf>, search: (String) -> List<SoundOption>): String {
+    val usual = tr("Chercher un son (caisse, conga, sirène…)")
+    val words = usual.substringAfter('(').substringAfter('（').substringBefore(')').substringBefore('）')
+        .split(',', '،', '、').map { it.trim().trimEnd('…').trim() }.filter { it.isNotEmpty() }
+    val found = words.filter { search(it).isNotEmpty() }
+    if (found.size == words.size) return usual
+    val said = found.ifEmpty {
+        listOfNotNull(shelves.asSequence().flatMap { it.all }.map { soundShown(it.name.substringBefore(" · ")) }
+            .firstOrNull { name -> name.none { it in "(),（）、،" } && search(name).isNotEmpty() })
+    }
+    return if (said.isEmpty()) tr("Chercher un son") else tr("Chercher un son (%s…)", said.joinToString(com.pocketstudio.model.i18n.listComma()))
+}
 
 /** How many tiles a folder shows before « Voir plus ». */
 private const val PAGE = 30
@@ -306,9 +397,20 @@ private const val PAGE = 30
 @Composable
 fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Modifier = Modifier) {
     var at by rememberSaveable(ui.stateKey) { mutableStateOf(ui.start.orEmpty()) }
+    // T17-21: whether the user moved in the folders: the back gesture goes up only then. On the folder the browser
+    // opened in by itself, it leaves the page, as everywhere else (the « ‹ » still goes up).
+    var moved by rememberSaveable(ui.stateKey) { mutableStateOf(false) }
+    val go: (String) -> Unit = { at = it; moved = true }
     var query by rememberSaveable(ui.stateKey) { mutableStateOf("") }
+    // Lot SONS-1, V26-16 (a live pad's chooser only): a start that comes later (the packs read after opening) is
+    // followed while the folder shown is still the first one and nothing is searched; a folder the user opened stays.
+    var opened by rememberSaveable(ui.stateKey) { mutableStateOf(ui.start.orEmpty()) }
+    if (ui.live && ui.start.orEmpty() != opened) {
+        if (at == opened && query.isBlank()) at = ui.start.orEmpty()
+        opened = ui.start.orEmpty()
+    }
     androidx.compose.runtime.LaunchedEffect(ui.searchAsked) {
-        ui.searchAsked?.let { query = it.take(60); at = "" }
+        ui.searchAsked?.let { query = it.take(60); go("") }
     }
     val all = remember(ui.shelves, ui.mine) {
         val map = LinkedHashMap<String, SoundOption>()
@@ -326,19 +428,21 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
         at == RECENTS -> recents.isEmpty()
         at == FAVORITES -> favorites.isEmpty()
         at == MINE -> ui.mine.isNullOrEmpty()
+        at == PIECES -> ui.pieces == null || ui.pieces.count <= 0
         at.startsWith(MINE_FOLDER) -> mineFolder == null
         else -> at.isNotEmpty() && folder == null
     }
-    if (gone) at = if (at.startsWith(MINE_FOLDER) && !ui.mine.isNullOrEmpty()) MINE else ""
+    if (gone) go(if (at.startsWith(MINE_FOLDER) && !ui.mine.isNullOrEmpty()) MINE else "")
     val parent = if (at.startsWith(MINE_FOLDER)) MINE else ui.shelves.firstOrNull { s -> s.children.any { it.id == at } }?.id.orEmpty()
-    BackHandler(enabled = at.isNotEmpty()) { at = parent }
+    BackHandler(enabled = at.isNotEmpty() && moved) { go(parent) }
     Column(modifier.fillMaxWidth().testTag("${ui.tag}_browser"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (at.isEmpty() && ui.search != null) {
+            val example = remember(ui.shelves, com.pocketstudio.model.i18n.I18n.lang, com.pocketstudio.model.i18n.I18n.everyday) { searchExample(ui.shelves, ui.search) }
             OutlinedTextField(
                 value = query, onValueChange = { query = it.take(60) }, singleLine = true,
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Filled.Close, contentDescription = tr("Effacer")) } },
-                placeholder = { Text(tr("Chercher un son (caisse, conga, sirène…)")) },
+                placeholder = { Text(example) },
                 modifier = Modifier.fillMaxWidth().testTag("${ui.tag}_search"),
             )
         }
@@ -347,23 +451,31 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
                 when {
                     here.isEmpty() && searching && ui.search != null -> {
                         val hits = remember(query, ui.search) { ui.search.invoke(query.trim()).take(60) }
-                        if (hits.isEmpty()) Text(tr("Aucun son trouvé : essaie un autre mot, ou télécharge d'autres packs ci-dessous."),
+                        if (hits.isEmpty()) Text(if (ui.morePacks) tr("Aucun son trouvé : essaie un autre mot, ou télécharge d'autres packs ci-dessous.") else tr("Aucun son trouvé : essaie un autre mot."),
                             style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
                         Sounds(hits, ui, actions, favoriteKeys, "${ui.tag}_result")
                         ui.searchMore?.invoke(query.trim())
                     }
                     here.isEmpty() -> {
-                        if (recents.isNotEmpty()) FolderRow(RECENTS, tr("Récents"), recents.size, "${ui.tag}_recents") { at = RECENTS }
-                        if (favorites.isNotEmpty()) FolderRow(FAVORITES, tr("Favoris"), favorites.size, "${ui.tag}_favorites") { at = FAVORITES }
-                        if (!ui.mine.isNullOrEmpty()) FolderRow(MINE, ui.mineTitle ?: tr("Ma bibliothèque"), ui.mine.size, "${ui.tag}_shelf_mine") { at = MINE }
-                        ui.shelves.forEach { s -> FolderRow(s.title, shelfTitle(s.title), s.count, "${ui.tag}_folder_${s.id}") { at = s.id } }
-                        if (favorites.isEmpty()) Text(tr("Touche ☆ sur un son pour le retrouver dans « Favoris »."),
+                        // Remix audit 1215, X2: the pieces cut in the workshop first, before « Récents ».
+                        if (ui.pieces != null && ui.pieces.count > 0) {
+                            FolderRow(PIECES, tr("Mes bouts"), ui.pieces.count, "${ui.tag}_shelf_pieces",
+                                trCount(ui.pieces.count, "1 bout", "%d bouts")) { go(PIECES) }
+                        }
+                        if (recents.isNotEmpty()) FolderRow(RECENTS, tr("Récents"), recents.size, "${ui.tag}_recents") { go(RECENTS) }
+                        if (favorites.isNotEmpty()) FolderRow(FAVORITES, tr("Favoris"), favorites.size, "${ui.tag}_favorites") { go(FAVORITES) }
+                        if (!ui.mine.isNullOrEmpty()) FolderRow(MINE, ui.mineTitle ?: tr("Ma bibliothèque"), ui.mine.size, "${ui.tag}_shelf_mine") { go(MINE) }
+                        ui.shelves.forEach { s -> FolderRow(s.title, shelfTitle(s.title), s.count, "${ui.tag}_folder_${s.id}") { go(s.id) } }
+                        // DIALOG-84 (lot BIBLIO-2): said only where the tiles have a ☆ (T12-35: the ready-made synth sounds too).
+                        val starsToCome = ui.starred != null && ui.mine.isNullOrEmpty()
+                        if (favorites.isEmpty() && (all.isNotEmpty() || starsToCome)) Text(tr("Touche ☆ sur un son pour le retrouver dans « Favoris »."),
                             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                     }
                     else -> {
                         val title = when {
                             here == RECENTS -> tr("Récents")
                             here == FAVORITES -> tr("Favoris")
+                            here == PIECES -> tr("Mes bouts")
                             here == MINE -> ui.mineTitle ?: tr("Ma bibliothèque")
                             here.startsWith(MINE_FOLDER) -> (ui.mineTitle ?: tr("Ma bibliothèque")) + " › " + here.removePrefix(MINE_FOLDER)
                             else -> listOfNotNull(
@@ -371,22 +483,23 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
                                 ui.shelves.firstNotNullOfOrNull { it.find(here) }?.title?.let(::shelfTitle),
                             ).joinToString(" › ")
                         }
-                        Header(title, "${ui.tag}_back") { at = parent }
+                        Header(title, "${ui.tag}_back") { go(parent) }
                         val filed = mineFiled
                         when {
                             here == RECENTS -> Sounds(recents, ui, actions, favoriteKeys, "${ui.tag}_sound")
                             here == FAVORITES -> Sounds(favorites, ui, actions, favoriteKeys, "${ui.tag}_sound")
+                            here == PIECES -> ui.pieces?.content?.invoke()
                             here == MINE && filed != null -> {
                                 // One folder per song the sounds were kept from (« Boys »), then the others.
                                 filed.first.forEach { (name, sounds) ->
-                                    FolderRow(MINE, name, sounds.size, "${ui.tag}_mine_folder_$name") { at = MINE_FOLDER + name }
+                                    FolderRow(MINE, name, sounds.size, "${ui.tag}_mine_folder_$name") { go(MINE_FOLDER + name) }
                                 }
                                 if (filed.second.isNotEmpty()) MineSounds(filed.second, ui, actions, favoriteKeys)
                             }
                             here == MINE -> ui.mineContent?.invoke() ?: Sounds(ui.mine.orEmpty(), ui, actions, favoriteKeys, "${ui.tag}_sound")
                             here.startsWith(MINE_FOLDER) -> MineSounds(mineFolder?.second.orEmpty(), ui, actions, favoriteKeys)
                             else -> ui.shelves.firstNotNullOfOrNull { it.find(here) }?.let { f ->
-                                f.children.forEach { c -> FolderRow(f.title, shelfTitle(c.title), c.count, "${ui.tag}_folder_${c.id}") { at = c.id } }
+                                f.children.forEach { c -> FolderRow(f.title, shelfTitle(c.title), c.count, "${ui.tag}_folder_${c.id}") { go(c.id) } }
                                 Sounds(f.items, ui, actions, favoriteKeys, "${ui.tag}_sound")
                             }
                         }
@@ -403,9 +516,9 @@ private fun MineSounds(sounds: List<SoundOption>, ui: ShelfBrowserUi, actions: S
     ui.mineContentOf?.invoke(sounds) ?: Sounds(sounds, ui, actions, favorites, "${ui.tag}_sound")
 }
 
-/** A folder: its icon, its name, how many sounds, the whole width a target. */
+/** A folder: its icon, its name, how many sounds ([counted]: in its own words, « 2 bouts »), the whole width a target. */
 @Composable
-private fun FolderRow(family: String, title: String, count: Int, tag: String, open: () -> Unit) {
+private fun FolderRow(family: String, title: String, count: Int, tag: String, counted: String? = null, open: () -> Unit) {
     val shape = RoundedCornerShape(12.dp)
     val (icon, color) = shelfLook(family)
     Row(
@@ -416,10 +529,11 @@ private fun FolderRow(family: String, title: String, count: Int, tag: String, op
         Box(Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(color.copy(alpha = 0.22f)), contentAlignment = Alignment.Center) {
             Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(22.dp))
         }
-        Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = Neon.TextPrimary,
-            maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 12.dp))
-        Text(trCount(count, "1 son", "%d sons"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1,
-            modifier = Modifier.padding(start = 8.dp, end = 4.dp))
+        // Tour 10, mo21 (« Ingebouwde gel… » at 130 %): the count under the name, which has the row's whole width.
+        Column(Modifier.weight(1f).padding(start = 12.dp, end = 4.dp)) {
+            com.pocketstudio.ui.WholeWordsText(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = Neon.TextPrimary, maxLines = 2)
+            Text(counted ?: trCount(count, "1 son", "%d sons"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1)
+        }
         Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = Neon.TextSecondary)
     }
 }
@@ -442,13 +556,16 @@ private fun Header(title: String, tag: String, back: () -> Unit) {
 private fun Sounds(options: List<SoundOption>, ui: ShelfBrowserUi, actions: ShelfBrowserActions, favorites: Set<String>, tag: String) {
     var shown by remember(options) { mutableIntStateOf(PAGE) }
     val visible = options.take(shown)
-    TileGrid(visible.size, minTileWidth = 260.dp) { i, m ->
+    // Tour 10, T3 (tablet: « Claquement de… » beside ☆ and « Poser »): a tile with its « Poser » button needs more room
+    // for its name.
+    TileGrid(visible.size, minTileWidth = if (ui.pickOnTap) 260.dp else 340.dp) { i, m ->
         val option = visible[i]
         val look = SoundLooks.of(ui.kindOf(option) ?: ui.kind)
         val playing = ui.heard?.invoke(option) ?: (ui.playing == option.ref)
         val chosen = ui.chosen == option.ref
-        val key = keyOf(option.ref)
+        val starred = ui.starred?.invoke(option) ?: keyOf(option.ref)?.let { it in favorites }
         val source = option.name.substringAfter(" · ", "").takeIf { it.isNotBlank() }?.let { pack -> tr(pack) }
+            .let { pack -> listOfNotNull(wordOf(option.ref)?.let { title -> tr(title) }, pack).joinToString(" · ").ifEmpty { null } }
         SoundTile(
             title = tr(option.name.substringBefore(" · ")), icon = if (playing) Icons.Filled.GraphicEq else look.icon,
             accent = look.color, selected = playing || chosen,
@@ -457,9 +574,19 @@ private fun Sounds(options: List<SoundOption>, ui: ShelfBrowserUi, actions: Shel
             wave = option.wave,
             trailing = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (key != null) {
-                        val fav = key in favorites
-                        IconButton(onClick = { actions.toggleFavorite(option) }, modifier = Modifier.testTag("${tag}_fav_$i")) {
+                    // Lot SONS-1, V26-18: each sound heard before it is placed (the preview, as a touch on the tile).
+                    if (ui.live && !ui.pickOnTap) {
+                        // Its name says what it does (« Écouter »): no « ? » to add (ScreenScanTest census, HELP; as ShareSheet's « La suite »).
+                        IconButton(onClick = { actions.preview(option) }, modifier = Modifier.testTag("${tag}_listen_$i")
+                            .semantics { set(com.pocketstudio.ui.HelpAbout, listOf("${tag}_listen_$i")) }) {
+                            Icon(if (playing) Icons.Filled.GraphicEq else Icons.Filled.PlayArrow, contentDescription = tr("Écouter"),
+                                tint = if (playing) look.color else Neon.TextSecondary)
+                        }
+                    }
+                    starred?.let { fav ->
+                        // As « Écouter »: its name says what it does, no « ? » to add.
+                        IconButton(onClick = { actions.toggleFavorite(option) }, modifier = Modifier.testTag("${tag}_fav_$i")
+                            .semantics { set(com.pocketstudio.ui.HelpAbout, listOf("${tag}_fav_$i")) }) {
                             Icon(if (fav) Icons.Filled.Star else Icons.Filled.StarBorder,
                                 contentDescription = if (fav) tr("Retirer des favoris") else tr("Ajouter aux favoris"),
                                 tint = if (fav) Color(0xFFFFD54F) else Neon.TextSecondary)

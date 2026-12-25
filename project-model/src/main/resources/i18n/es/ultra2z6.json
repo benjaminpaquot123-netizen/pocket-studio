@@ -14,6 +14,5 @@
   "D'abord le modèle de séparation": "Primero, el modelo de separación",
   "Pour séparer une chanson, l'appli télécharge d'abord son modèle : %s, une seule fois.": "Para separar una canción, la app descarga primero su modelo: %s, una sola vez.",
   "Tu es en Wi-Fi.": "Estás con wifi.",
-  "Tu n'es pas en Wi-Fi : ces %s seront pris sur ton forfait mobile.": "No estás con wifi: estos %s saldrán de tus datos móviles.",
-  "Télécharger, puis choisir la chanson": "Descargar y luego elegir la canción"
+  "Tu n'es pas en Wi-Fi : ces %s seront pris sur ton forfait mobile.": "No estás con wifi: estos %s saldrán de tus datos móviles."
 }

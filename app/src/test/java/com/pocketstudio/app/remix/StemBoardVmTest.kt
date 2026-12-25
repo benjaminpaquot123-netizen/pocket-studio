@@ -147,7 +147,7 @@ class StemBoardVmTest {
         val depth = vm.session.undoDepth
         vm.stemBoard.chop(set.id, 3)
         // Audit ultra round 1, n° 2: the kit's first eight are never taken: pads 9 to 11.
-        assertEquals("3 phrases sur les pads 9 à 11. (Batterie · 16 pads)", said(vm))
+        assertEquals("3 phrases sur les pads 9 à 11. À jouer dans Sons › Batterie.", said(vm))
         val p = vm.project.value
         // The kick and the snare as they were.
         assertNull(p.drums.lanes[0].sample)
@@ -169,6 +169,8 @@ class StemBoardVmTest {
     @Test
     fun aStretchIsKeptInMyLibraryWithTheSongsTempoAndKey() {
         File(app.filesDir, "mysounds").deleteRecursively()
+        runBlocking { com.pocketstudio.app.library.MySoundLibrary.refresh(app) }
+        assertEquals("another test left its sounds in the library", emptyList<Any>(), com.pocketstudio.app.library.MySoundLibrary.sounds.value)
         val vm = open()
         val set = withSong(vm)
         val before = vm.project.value
@@ -243,7 +245,8 @@ class StemBoardVmTest {
         val set = withSong(vm)
         val depth = vm.session.undoDepth
         vm.stemBoard.send(StemSelection(set.id, 3, 384_000, 528_000), StemDestination.Track(atStep = 8 * 16))
-        assertEquals("« Voix 1 » est sur une nouvelle piste audio, à la mesure 9.", said(vm))
+        // Remix audit 1215, P8 (was « …, à la mesure N. »): the bar, then the part of the song it falls in.
+        assertEquals("« Voix 1 » est sur une nouvelle piste audio, à la mesure 9, au début de « Drop ».", said(vm))
         val t = vm.project.value.audioTracks.single { it.name == "Voix 1" }
         val clip = t.clip!!
         // A song clip: once, from the drop's first step.
@@ -256,15 +259,19 @@ class StemBoardVmTest {
         assertTrue(vm.project.value.audioTracks.none { it.name == "Voix 1" })
     }
 
-    /** Lot D2: a stretch of the project's song « Dans le Live » goes in the remix column's first free brick. */
+    /**
+     * Lot D2: a stretch of the project's song « Dans le Live » goes in the remix column's first free brick. C18-remix-201,
+     * « Quand j'envoie un bout « Dans le Live », mon morceau continue de jouer ma chanson comme avant. »: bricks A
+     * and B play the song in the morceau, so it is brick C (it was A).
+     */
     @Test
     fun aStretchInTheLivesRemixColumn() {
         val vm = open()
         val set = withSong(vm)
         val depth = vm.session.undoDepth
         vm.stemBoard.send(StemSelection(set.id, 1, 0, 96_000), StemDestination.Live)
-        assertEquals("« Basse » est dans la case Remix de la brique A.", said(vm))
-        val cell = vm.project.value.remix.cell(0)!!
+        assertEquals("« Basse » est dans la case Remix de la brique C.", said(vm))
+        val cell = vm.project.value.remix.cell(2)!!
         assertEquals("Basse", cell.name)
         assertEquals(1, cell.bars)  // 2 s at 120 BPM
         assertEquals(120.0, cell.bpm, 0.0)

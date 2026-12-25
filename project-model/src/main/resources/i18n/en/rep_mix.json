@@ -1,0 +1,9 @@
+{
+  "Tu recevras un fichier %1$s par piste, sur tout le morceau : %2$s.": "You will get one %1$s file per track, over the whole song: %2$s.",
+  "Tu recevras un fichier %1$s par piste, sur %2$s : %3$s.": "You will get one %1$s file per track, over %2$s: %3$s.",
+  "Tu recevras un fichier %s par piste qui joue.": "You will get one %s file per track that plays.",
+  "Aucun fichier à recevoir : toutes les pistes sont vides ou coupées.": "No file to get: every track is empty or muted.",
+  "Avec ce choix, l'export passe de %1$s à %2$s.": "With this choice, the export goes from %1$s to %2$s.",
+  "couper": "Turn off",
+  "aucune de tes pistes n'y joue": "none of your tracks plays here"
+}

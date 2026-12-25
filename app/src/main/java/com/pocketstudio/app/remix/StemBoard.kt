@@ -37,8 +37,11 @@ data class StemSelection(
 
 /** Where a stretch goes. */
 sealed interface StemDestination {
-    /** A drum pad: [pad], or the first free one when null (never one that has a sound of its own without asking). */
-    data class Pad(val pad: Int? = null) : StemDestination
+    /**
+     * A drum pad: [pad], or the first free one when null (never one that has a sound of its own without asking).
+     * [ask] (REV-196, L23): the user picks the pad in the list of the 16 pads, even with some free.
+     */
+    data class Pad(val pad: Int? = null, val ask: Boolean = false) : StemDestination
 
     /** A new instrument track that plays the stretch on the keyboard (its pitch follows the keys). */
     data object Instrument : StemDestination
@@ -48,6 +51,18 @@ sealed interface StemDestination {
 
     /** A free live pad (Live › Pads). */
     data object Live : StemDestination
+
+    /**
+     * Remix audit 1215, W6: live pad [pad] itself, the one the user touched in the workshop (what it held, the user
+     * chose to replace it: one undo step gives it back).
+     */
+    data class LivePad(val pad: Int) : StemDestination
+
+    /**
+     * Remix audit 1215, X6: the live [pads] a retouched piece already sat on, each given the new bounds in place
+     * (« Mettre à jour aussi »): one cut, one work, the piece's places kept.
+     */
+    data class LivePads(val pads: List<Int>) : StemDestination
 
     /** « Ma bibliothèque »: kept for every project, at the song's own tempo, with its key. */
     data object Mine : StemDestination
@@ -110,6 +125,9 @@ interface StemBoardActions {
     /** The cut screen's pieces, kept in the project as they change (no undo step: the screen has its own « Annuler »). */
     fun saveCuts(cuts: SongCuts) {}
 
+    /** The workshop's shelf the cut screen keeps its pieces in, song by song (null: none, a stand-in). */
+    fun cutShelf(): CutShelfStore? = null
+
     /**
      * The auto cuts [mode] of stem [stem] between frames [from] and [to] of song [setId], each
      * `start until end`; worked off the main thread. Null when the song cannot be read.
@@ -120,7 +138,33 @@ interface StemBoardActions {
     fun sendPieces(sels: List<StemSelection>, dest: StemDestination) {
         sels.forEach { send(it, dest) }
     }
+
+    // --- Remix audit 1215, lot 4 (W6-W8): the workshop's dock ---------------------------------------
+
+    /** W6: the 16 live pads, each the name of the sound it holds as shown, null when empty (empty list: none known). */
+    fun livePads(): List<String?> = emptyList()
+
+    /** W7: the song's parts in order, each its name (« Intro », « Refrain ») and the song step it starts at. */
+    fun songParts(): List<Pair<String, Int>> = emptyList()
+
+    /** W8: the banner's « Annuler »: the last piece put ([StemBoardState.landed]) leaves where it went. */
+    fun undoLast() {}
 }
+
+/**
+ * Remix audit 1215, W8: where the last piece went ([sel]), for the banner's « Annuler » and « Aller aux pads » (or
+ * « Aller au morceau », « Aller au Live »): live pad [pad] ([Kind.PAD]), the song's part [part] ([Kind.TRACK]), the
+ * Live ([Kind.LIVE]).
+ */
+data class Landing(val sel: StemSelection, val kind: Kind, val pad: Int = -1, val part: String = "") {
+    enum class Kind { PAD, TRACK, LIVE }
+}
+
+/**
+ * Remix code 1215, R1: [sel] arrived where it was sent. Not a data class: two arrivals of the same piece are two
+ * events, so the screen hears each one.
+ */
+class Arrival(val sel: StemSelection)
 
 /** What the board shows of its actions' work (B3). */
 /**
@@ -140,6 +184,18 @@ data class StemBoardState(
     val message: String? = null,
     /** No pad free for [PadPick.sels]: the user picks the pad they go on ([StemBoardActions.pickPad]). */
     val pick: PadPick? = null,
+    /**
+     * Remix audit 1215, P8: the audio track the last « Sur une piste » made (its id), while [message] says where it
+     * is; « Voir » then takes the user to the song. Null: nothing placed to see.
+     */
+    val placed: Int? = null,
+    /** Remix audit 1215, W8: where the last piece went, while [message] says it; null: nothing to undo nor to go to. */
+    val landed: Landing? = null,
+    /**
+     * Remix code 1215, R1: the last piece that really arrived somewhere (a pad, a track, an instrument, the library),
+     * a new [Arrival] each time; the cut screen lets « Un bout » go only then, never on a refused send.
+     */
+    val arrived: Arrival? = null,
 ) {
     companion object {
         /** Nothing playing, nothing said. */

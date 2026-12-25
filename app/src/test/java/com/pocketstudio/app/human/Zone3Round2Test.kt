@@ -128,6 +128,23 @@ class Zone3Round2Test : HumanTester("zone3r2") {
         assertNotNull(project())
     }
 
+    /**
+     * REP-BARRES, DIALOG-129 (« le gros bouton du haut montre ■ » once « Créer et écouter » plays): the ▶ of what plays,
+     * « le morceau », shows ■. The top one is « ▶ cette partie » (the owner's 2B, TwoPlaysNamedTest): it stays ▶ while the
+     * whole song plays, by choice.
+     */
+    @Test
+    fun theSongsButtonSaysStopWhileTheNewSongPlays() {
+        techno(SeatOptions(simple = true, device = "phone360"))
+        tap("wizard_style_play_techno")
+        waitFor("the song's tabs") { screenRoute().endsWith("tab_simple_Morceau") }
+        waitFor("the song playing") { rhythm()?.transport?.value?.playing == true }
+        act("attends 0.5")
+        val said = compose.onAllNodes(hasTestTag("thumb_play") or hasAnyAncestor(hasTestTag("thumb_play")), useUnmergedTree = true)
+            .fetchSemanticsNodes().flatMap { n -> n.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription) { emptyList() } }
+        assertTrue("« le morceau » says « Arrêter » while it plays: $said", said.any { "Arrêter" in it })
+    }
+
     /** n° 12 / n° 13 (seat B a): « Choisir ce style » right under the description, never under the references. */
     @Test
     fun theStylesChoicesComeRightUnderItsDescription() {

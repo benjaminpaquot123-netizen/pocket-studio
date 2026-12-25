@@ -5,16 +5,10 @@ import com.pocketstudio.ui.ScaledAlertDialog
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -23,6 +17,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,6 +27,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -70,8 +66,15 @@ import kotlinx.coroutines.launch
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -95,6 +98,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
@@ -102,12 +106,21 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.mixer.QuickFxActions
 import com.pocketstudio.app.session.LivePadsActions
@@ -126,6 +139,8 @@ import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.cellHasContent
+import com.pocketstudio.model.remixCellEmpty
+import com.pocketstudio.model.remixCutInMix
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.liveColumns
@@ -160,7 +175,7 @@ fun liveColumnsOf(p: Project): List<LiveColumn> = p.liveColumns.mapNotNull { key
             LiveColumn(key, DefaultNames.shown(it.name), trackColor(it.color), InstrumentTrack.mixerChannel(it.id))
         }
         else -> p.audioTracks.firstOrNull { SongPart.audio(it.id) == key }?.let {
-            LiveColumn(key, DefaultNames.shown(it.name), trackColor(it.color), AudioTrack.mixerChannel(it.id))
+            LiveColumn(key, DefaultNames.shown(it.name), com.pocketstudio.app.audiotracks.audioTrackColor(it), AudioTrack.mixerChannel(it.id))
         }
     }
 }
@@ -243,7 +258,7 @@ class LiveActions(
     val setAcid: (param: Int, value: Float) -> Unit = { _, _ -> },
     val holdAcid: (param: Int, held: Boolean) -> Unit = { _, _ -> },
     val resetAcid: (param: Int) -> Unit = {},
-    /** ● / ■ Fin. */
+    /** ● / « ■ Arrêter ». */
     val record: () -> Unit = {},
     val setTakeAppend: (Boolean) -> Unit = {},
     /** « Versions du morceau »: what each take put aside, one touch to bring it back. */
@@ -314,8 +329,8 @@ enum class LivePanelTab { Briques, Effets, Acide, Pads, Notes }
  * the grid (a row per scene, a column per track) and a panel with the effects, the 303 and the
  * live pads. Phone upright: the grid above the panel (tracks as rows when their columns would
  * not fit across); a wide screen upright: effects and 303 side by side; lying down: the grid on
- * the left, the panel on the right. « Plein écran » hides the phone's bars and folds the panel
- * (to its tabs upright, to a thin rail lying down): the grid gets the whole screen.
+ * the left, the panel on the right. « Plein écran » hides the phone's bars; a panel open stays open
+ * (V1-227), a folded one stays on its tabs upright or its thin rail lying down.
  */
 @Composable
 fun LiveScreen(
@@ -356,9 +371,8 @@ fun LiveScreen(
     LaunchedEffect(pads?.editing) { if (pads?.editing != null) { tab = LivePanelTab.Pads; panelOpen = true } }
     var immersive by rememberSaveable { mutableStateOf(false) }
     val toggleFull: () -> Unit = {
+        // V1-227: the phone's bars go, the panel stays as it was (open on its tab, or folded).
         immersive = !immersive
-        // Full screen is for the grid: the panel folds (one touch on a tab brings it back).
-        if (immersive) panelOpen = false
     }
     HideSystemBars(immersive)
     androidx.compose.runtime.LaunchedEffect(immersive) { onImmersive(immersive) }
@@ -374,6 +388,7 @@ fun LiveScreen(
     if (confirmLeave && ui.take.running) {
         LeaveDuringTake(
             armed = ui.take is TakeUi.Armed,
+            replaces = ui.project.song.isNotEmpty() && !ui.takeAppend,
             leave = { confirmLeave = false; actions.record(); actions.back() },
             stay = { confirmLeave = false },
         )
@@ -384,6 +399,7 @@ fun LiveScreen(
     // through a rotation. Leaving the page lets go of what the lock kept (nothing stays on unseen):
     // the ViewModel does it as the page closes (RhythmViewModel.leaveLive), not a rotation.
     val fx = rememberSaveable(saver = LiveFxState.Saver) { LiveFxState() }
+    val keyboard = rememberSaveable(saver = LiveNotesState.Saver) { LiveNotesState() }
     var versionsOpen by rememberSaveable { mutableStateOf(false) }
     if (versionsOpen) {
         com.pocketstudio.app.record.SongVersionsSheet(
@@ -391,6 +407,21 @@ fun LiveScreen(
             com.pocketstudio.app.record.SongVersionsActions(
                 restore = { versionsOpen = false; actions.restoreVersion(it) }, drop = actions.dropVersion, close = { versionsOpen = false },
             ),
+        )
+    }
+    // V1-189: the mode's window, opened by the bar's chip (kept for the open project, as from the studio's bar).
+    var modeOpen by rememberSaveable { mutableStateOf(false) }
+    if (modeOpen) {
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val settings by com.pocketstudio.app.settings.SettingsStore.state.collectAsState()
+        com.pocketstudio.app.ui.ModeSwitchDialog(
+            settings.simpleMode,
+            choose = { v ->
+                com.pocketstudio.app.settings.ProjectModes.choose(context, v)
+                val id = com.pocketstudio.app.projects.CurrentProject.get(context)
+                if (!com.pocketstudio.app.projects.CurrentProject.isNone(id)) com.pocketstudio.app.settings.ProjectModes.set(context, id, v)
+            },
+            close = { modeOpen = false },
         )
     }
     if (ui.beatHaptics && ui.playing) BeatTicks(ui.clockOf)
@@ -404,7 +435,15 @@ fun LiveScreen(
     val full = LiveCell.read(fullMenu)
     val menu = LiveCell.read(menuCell)
     val copyTarget = LiveCell.read(copyInto)
-    val trackName: (String) -> String = { key -> columns.firstOrNull { it.key == key }?.name ?: "" }
+    // C18-live-37: Retour closes what is open first (registered after the page's own Retour, so it comes before it).
+    if (androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current != null) {
+        androidx.activity.compose.BackHandler(enabled = menu != null || full != null || remixMenu != null || copyTarget != null) {
+            if (menu != null || full != null || remixMenu != null) {
+                menuCell = null; fullMenu = null; remixMenu = null
+            } else copyInto = null
+        }
+    }
+    val trackName: (String) -> String = { key -> columns.firstOrNull { it.key == key }?.name ?: if (key == SongPart.ACID) tr("Acid 303") else "" }
     // Recording a cell: the panel shows what to play on (the notes, or the drum pads there).
     // An audio cell records the microphone: nothing to play on, the grid stays as it is.
     LaunchedEffect(ui.cellRecording) {
@@ -416,27 +455,44 @@ fun LiveScreen(
         when {
             rec != null && rec.key == c.key && rec.scene == scene -> actions.stopCellRecording()
             copyTarget != null -> {
-                if (hasContent && !(copyTarget.key == c.key && copyTarget.scene == scene)) actions.copyCell(c.key, scene, copyTarget.key, copyTarget.scene)
-                copyInto = null
+                // C18-live-41: a cell that does not go there (the app says so) or an empty one: still picking. The cell
+                // to fill touched again: no copy.
+                val itself = copyTarget.key == c.key && copyTarget.scene == scene
+                if (itself || (hasContent && actions.copyCell(c.key, scene, copyTarget.key, copyTarget.scene))) copyInto = null
             }
+            // Lot F12 (LP-16): an empty remix brick: its passage menu (never the whole song by surprise).
+            !hasContent && c.key == SongPart.REMIX -> remixMenu = scene
             !hasContent -> menuCell = LiveCell(c.key, scene).save()
             else -> actions.launchPad(c.key, scene)
         }
     }
     val gridMarks = GridMarks(
         copyTarget ?: menu ?: full ?: remixMenu?.let { LiveCell(SongPart.REMIX, it) }, ui.cellRecording, picking = copyTarget != null, tap = cellTap,
-        remixHold = { scene -> if (ui.cellRecording == null && copyTarget == null) remixMenu = scene },
-        cellHold = { cell -> if (ui.cellRecording == null && copyTarget == null) fullMenu = cell.save() },
+        // C18-live-46: while a cell to copy is picked, no long press: held or not, the touch picks it on the let-go.
+        remixHold = if (copyTarget != null) null else { scene -> if (ui.cellRecording == null) remixMenu = scene },
+        cellHold = if (copyTarget != null) null else { cell -> if (ui.cellRecording == null) fullMenu = cell.save() },
     )
     BoxWithConstraints(Modifier.fillMaxSize().background(Neon.Background).testTag("live_screen")) {
         // Lying down (or full screen) every row of height counts: a slimmer bar, and the take's
         // line only once ● is touched (it then offers where the take goes).
         val short = immersive || maxWidth > maxHeight
-        Column(Modifier.fillMaxSize()) {
-            LiveTopBar(ui, actions, leave, slim = short, padsOn = pads.loopsOn(), cutPads = padsActions.stopAll)
+        val screenW = maxWidth
+        // Lot F12-C: a cell menu open covers the screen behind its scrim: TalkBack stays on the menu,
+        // and what lies dimmed under it is neither read nor counted (its tags stay for the tests).
+        val covered = menu != null || full != null || remixMenu != null
+        Column(Modifier.fillMaxSize().then(if (covered) Modifier.semantics { hideFromAccessibility() } else Modifier)) {
+            LiveTopBar(ui, actions, leave, slim = short, padsOn = pads.loopsOn(), cutPads = padsActions.stopAll, openMode = { modeOpen = true })
             // Full screen is for the grid: the strip gives way there.
             if (under != null && !immersive) under()
-            TakeBanner(ui, actions, showReady = !short, openVersions = { versionsOpen = true })
+            // The tools open, their panel shares the height: the line keeps its own there.
+            // Lot F12-D: lying down (tools folded), the line goes between « Lancer à » and « Cases », in a row
+            // the grid has anyway: held from ● to « ■ Arrêter », it no longer costs the grid its rows nor « Tout ».
+            val inlineTake = short && !panelOpen && screenW - RAIL_WIDTH >= INLINE_TAKE_MIN_W &&
+                androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.3f
+            val gridTake: (@Composable () -> Unit)? = if (inlineTake) {
+                { TakeBanner(ui, actions, showReady = false, openVersions = { versionsOpen = true }, steady = true, inline = true) }
+            } else null
+            if (!inlineTake) TakeBanner(ui, actions, showReady = !short, openVersions = { versionsOpen = true }, steady = !panelOpen)
             ui.cellRecording?.let { CellRecordingBar(trackName(it.key), it, actions.stopCellRecording) }
             copyTarget?.let { CopyCellBar(trackName(it.key), it, cancel = { copyInto = null }) }
             BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
@@ -447,10 +503,10 @@ fun LiveScreen(
                 if (liveExpanded(maxWidth, maxHeight + LIVE_BARS)) {
                     // Lot D: the bricks on the left, the pads (or the panel's other pages) on the right.
                     Row(Modifier.fillMaxSize().testTag("live_side_by_side")) {
-                        LiveGrid(ui, columns, actions, gridMarks, Modifier.weight(1f).fillMaxHeight())
+                        LiveGrid(ui, columns, actions, gridMarks, Modifier.weight(1f).fillMaxHeight(), take = gridTake)
                         if (panelOpen) {
                             LivePanel(
-                                ui, columns, actions, fx, pads, padsActions, sideBySide = false, fold = { panelOpen = false },
+                                ui, columns, actions, fx, keyboard, pads, padsActions, sideBySide = false, fold = { panelOpen = false },
                                 tab = tab, choose = choose, immersive = immersive, toggleFull = toggleFull, sideways = true,
                                 modifier = Modifier.width(sidePanel).fillMaxHeight(),
                             )
@@ -460,10 +516,10 @@ fun LiveScreen(
                     }
                 } else if (landscape) {
                     Row(Modifier.fillMaxSize()) {
-                        LiveGrid(ui, columns, actions, gridMarks, Modifier.weight(1f).fillMaxHeight())
+                        LiveGrid(ui, columns, actions, gridMarks, Modifier.weight(1f).fillMaxHeight(), take = gridTake)
                         if (panelOpen) {
                             LivePanel(
-                                ui, columns, actions, fx, pads, padsActions, sideBySide = false, fold = { panelOpen = false },
+                                ui, columns, actions, fx, keyboard, pads, padsActions, sideBySide = false, fold = { panelOpen = false },
                                 tab = tab, choose = choose, immersive = immersive, toggleFull = toggleFull, sideways = true,
                                 modifier = Modifier.width(panelWidth).fillMaxHeight(),
                             )
@@ -477,23 +533,42 @@ fun LiveScreen(
                     // bricks in view), at least PANEL_MIN (its pad in view: the grid then scrolls);
                     // a wide screen: its full height up to 430 dp.
                     if (panelOpen) {
-                        val gridDense = 48.dp + HEADER_COMPACT + 48.dp + (ROW_MIN_DENSE + 4.dp) * 6 + 40.dp
+                        // V1-100: at a big text size the grid's top line grows (two lines) and the letters too: the six
+                        // rows keep their height, the panel gives way down to PANEL_MIN_BIG (it scrolls); where even
+                        // that is too much (a small phone at 200 %), « Lancer à » and « Cases » wait for it to fold.
+                        val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+                        val big = fontScale > 1f
+                        var topLine by remember(maxWidth, fontScale) { mutableStateOf(44.dp) }
+                        val sixRows = GRID_PAD_V * 2 + HEADER_COMPACT + 44.dp + (ROW_MIN_DENSE + 4.dp) * 6 + 4.dp * 2
+                        // At the usual size too (a song's « La prise » line, a top line of two lines in a long language): the
+                        // panel gives way down to PANEL_MIN_SONG; short of that the top line waits for it to fold.
+                        // Weighed at fixed heights, never at the words shown: a touch on « Lancer à » (longer words) moves nothing
+                        // away. Where two lines would squeeze the panel, « Cases » alone waits for it to fold.
+                        val spare = maxHeight - sixRows - 4.dp
+                        val showTop = if (big) spare - topLine >= PANEL_MIN_BIG else spare - TOP_LINE_ONE >= PANEL_MIN_SONG
+                        val showCases = big || spare - TOP_LINE_TWO >= PANEL_MIN_SONG
+                        val exact = maxHeight - sixRows - if (showTop) topLine + 4.dp else 0.dp
+                        val panelMin = if (big) PANEL_MIN_BIG else if (exact >= PANEL_MIN_SONG && exact < PANEL_MIN) exact else PANEL_MIN
+                        // The six rows and the edge of row G (it says that the grid scrolls), whatever the height of the top line
+                        // (two lines in a long language). The bar's mode chip (V1-189) costs the panel nothing: an effect's
+                        // pad keeps its end names clear of the panel's bottom fade.
+                        val gridDense = sixRows + (if (showTop) topLine + 4.dp else 0.dp) + if (big) 0.dp else 8.dp
                         val gridShort = HEADER_COMPACT + 96.dp + (MIN_CELL_H + 6.dp) + 24.dp
                         val panelHeight = when {
-                            wide -> minOf(430.dp, maxHeight - gridDense).coerceAtLeast(PANEL_MIN)
-                            else -> (maxHeight - gridDense).coerceIn(PANEL_MIN, PANEL_MAX)
-                        }.coerceAtMost((maxHeight - gridShort).coerceAtLeast(PANEL_MIN))
+                            wide -> minOf(430.dp, maxHeight - gridDense).coerceAtLeast(panelMin)
+                            else -> (maxHeight - gridDense).coerceIn(panelMin, PANEL_MAX)
+                        }.coerceAtMost((maxHeight - gridShort).coerceAtLeast(panelMin))
                         Column(Modifier.fillMaxSize()) {
-                            LiveGrid(ui, columns, actions, gridMarks, Modifier.fillMaxWidth().weight(1f), dense = true)
+                            LiveGrid(ui, columns, actions, gridMarks, Modifier.fillMaxWidth().weight(1f), dense = true, topLine = showTop, cases = showCases, onTopLine = { topLine = it })
                             LivePanel(
-                                ui, columns, actions, fx, pads, padsActions, sideBySide = wide, fold = { panelOpen = false },
+                                ui, columns, actions, fx, keyboard, pads, padsActions, sideBySide = wide, fold = { panelOpen = false },
                                 tab = tab, choose = choose, immersive = immersive, toggleFull = toggleFull, sideways = false,
                                 modifier = Modifier.fillMaxWidth().height(panelHeight),
                             )
                         }
                     } else {
                         Column(Modifier.fillMaxSize()) {
-                            LiveGrid(ui, columns, actions, gridMarks, Modifier.fillMaxWidth().weight(1f))
+                            LiveGrid(ui, columns, actions, gridMarks, Modifier.fillMaxWidth().weight(1f), take = gridTake)
                             LiveDock(ui, wide, choose, unfold = { panelOpen = true }, immersive = immersive, toggleFull = toggleFull)
                         }
                     }
@@ -596,20 +671,24 @@ private fun PanelRail(ui: LiveScreenUi, onTab: (LivePanelTab) -> Unit, immersive
             val label = tabLabel(t)
             val idle = t == LivePanelTab.Acide && !ui.hasAcid
             Box(
-                Modifier.size(48.dp).clip(RoundedCornerShape(12.dp))
+                // CMA-100: on a rail too short for them all (Taille 130 %) they share its height; the last had none.
+                Modifier.weight(1f, fill = false).size(48.dp).clip(RoundedCornerShape(12.dp))
                     .clickable { onTab(t) }.testTag("live_rail_${t.name}")
                     .semantics { contentDescription = tr("Ouvrir %s", label) },
                 contentAlignment = Alignment.Center,
             ) {
-                // « Acid 303 » on two lines in the 48 dp rail.
-                Text(
-                    label, style = MaterialTheme.typography.labelSmall, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                // « Acid 303 » on two lines in the 48 dp rail; smaller before a word is cut (« Effecten », or 200 %).
+                com.pocketstudio.ui.WholeWordsText(
+                    label, style = MaterialTheme.typography.labelSmall.shrinking(), maxLines = if (oneWord(label)) 1 else 2, minScale = 0.5f, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                     color = if (idle) Neon.TextSecondary.copy(alpha = 0.6f) else Neon.TextPrimary,
                 )
             }
         }
     }
 }
+
+/** The line and the gaps between letters as shares of the size: in sp they stayed as large when the letters shrank, and the word was cut. */
+private fun androidx.compose.ui.text.TextStyle.shrinking() = copy(lineHeight = 1.2.em, letterSpacing = 0.em)
 
 /** The folded panel lying down. */
 private val RAIL_WIDTH = 56.dp
@@ -629,20 +708,31 @@ private fun liveSidePanel(width: Dp): Dp = (width * 0.42f).coerceIn(420.dp, 640.
 /** The open panel upright, at least (the grid scrolls past that), and at most on a phone. */
 private val PANEL_MIN = 300.dp
 private val PANEL_MAX = 470.dp
+/** V1-100: the same past the phone's 100 % text size, where the six rows come first. */
+private val PANEL_MIN_BIG = 200.dp
+/** V1-100: how far the panel gives way at 100 % so that row F stays whole; short of that, [PANEL_MIN]. */
+private val PANEL_MIN_SONG = 264.dp
+/** The grid's top line at 100 %: « Lancer à » alone or beside « Cases », and over it when both do not fit on one line. */
+private val TOP_LINE_ONE = 48.dp
+private val TOP_LINE_TWO = 96.dp
 
-/** « Finir la prise ? »: leaving the Live page during a take ends it (or drops it while armed). */
+/**
+ * « Finir la prise ? »: leaving the Live page during a take ends it (or drops it while armed). T17-06: when the take
+ * [replaces] the song, it says so before, and that both are kept (the old one in « Versions », as the app always does).
+ */
 @Composable
-private fun LeaveDuringTake(armed: Boolean, leave: () -> Unit, stay: () -> Unit) {
+private fun LeaveDuringTake(armed: Boolean, replaces: Boolean, leave: () -> Unit, stay: () -> Unit) {
     ScaledAlertDialog(
         onDismissRequest = stay,
         title = { Text(if (armed) tr("Annuler la prise ?") else tr("Finir la prise ?")) },
         text = {
             Text(
                 if (armed) tr("La prise n'a pas encore commencé : quitter la page Live l'annule.")
+                else if (replaces) tr("Quitter arrête la prise : elle remplace ta chanson. L'ancienne n'est pas perdue, elle est gardée dans « %s ».", tr("Versions"))
                 else tr("Quitter la page Live arrête la prise et l'écrit dans le morceau."),
             )
         },
-        confirmButton = { TextButton(onClick = leave, modifier = Modifier.testTag("live_leave_confirm")) { Text(tr("Quitter")) } },
+        confirmButton = { TextButton(onClick = leave, modifier = Modifier.testTag("live_leave_confirm")) { Text(if (!armed && replaces) tr("Quitter et garder les deux") else tr("Quitter")) } },
         dismissButton = { TextButton(onClick = stay, modifier = Modifier.testTag("live_leave_stay")) { Text(tr("Rester")) } },
         modifier = Modifier.testTag("live_leave_dialog"),
     )
@@ -658,8 +748,10 @@ private fun LiveTopBar(
     /** Tour 6, padlive2 (P4, control seat Ab-2 écran 41): live pads' loops playing on their own, transport stopped. */
     padsOn: Boolean = false,
     cutPads: () -> Unit = {},
+    openMode: () -> Unit = {},
 ) = BoxWithConstraints(
-    Modifier.fillMaxWidth().height(if (slim) 48.dp else 56.dp)
+    // Tour 9 L11 (N3): at least its height, taller when a big text size makes the tempo or the counter taller.
+    Modifier.fillMaxWidth().heightIn(min = if (slim) 48.dp else 56.dp)
         // Lit from above with a machined foot, as the app's top bar (lot « design pro »).
         .background(Brush.verticalGradient(listOf(lerp(Neon.Surface, Color.White, 0.03f), lerp(Neon.Surface, Color.Black, 0.08f))))
         .drawBehind {
@@ -673,14 +765,44 @@ private fun LiveTopBar(
     // went down beside « Cases ». A narrow bar keeps the figure alone (a touch: the tempo sheet).
     // The counter and ● REC are placed first and never squeezed out.
     val compact = maxWidth < LIVE_BAR_FULL
-    Row(
-        Modifier.fillMaxSize().padding(horizontal = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 6.dp),
-    ) {
-        IconButton(onClick = leave, modifier = Modifier.size(48.dp).testTag("live_back").spot("live_back", tr("Revenir"))) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
-        }
+    val gap = if (compact) 4.dp else 6.dp
+    val min = if (slim) 48.dp else 56.dp
+    // T17-67: the page's name beside ←. On the bar's line when the tempo keeps all it had (its − and + too);
+    // else just over ▶, still beside ← (the tempo and the counter keep the bar's whole height, so the grid loses the
+    // least); over all the buttons only where even that takes the tempo's room.
+    // V1-189: the mode's chip goes with the name (beside it on a line, under it over ▶'s place).
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val titleStyle = MaterialTheme.typography.titleSmall.let { it.copy(lineHeight = it.fontSize * 1.2f) }
+    val title = tr("Briques")
+    val titleW = with(density) { rememberTextMeasurer().measure(title, titleStyle, maxLines = 1, softWrap = false).size.width.toDp() } + 1.dp
+    val tempoW = maxWidth - 8.dp - 48.dp * 2 - COUNTER_W * density.fontScale.coerceIn(1f, COUNTER_GROWTH) - 56.dp - gap * 4
+    val settings by com.pocketstudio.app.settings.SettingsStore.state.collectAsState()
+    val chipW = com.pocketstudio.app.ui.modeChipMax(settings.simpleMode)
+    val tempoLeft = tempoW - titleW - chipW - gap * 2
+    val tempoMin = if (tempoW >= TEMPO_WITH_STEPS) TEMPO_WITH_STEPS else 56.dp * density.fontScale.coerceAtLeast(1f)
+    val oneLine = tempoLeft >= tempoMin
+    // The least a three-figure tempo reads whole in (45 dp, 67 at the phone's font 200 %).
+    val figure = maxOf(48.dp, 45.dp + 22.dp * (density.fontScale - 1f).coerceAtLeast(0f))
+    val stacked = !oneLine && tempoW - maxOf(titleW, chipW) - gap >= if (tempoW >= TEMPO_WITH_STEPS) TEMPO_WITH_STEPS else figure
+    val name = @Composable { Text(title, Modifier.semantics { heading() }.testTag("live_title"), style = titleStyle, maxLines = 1, softWrap = false) }
+    val chip = @Composable { m: Modifier -> com.pocketstudio.app.ui.ModeChip(settings.simpleMode, openMode, m) }
+    // The name over the buttons: the chip then takes room the bar already has (its own 48 dp line pushed the grid's last
+    // row out): on the buttons' line, else under ← where big text makes the bar tall enough, else beside the name.
+    val own = !oneLine && !stacked
+    // The least the chip's word reads whole in: at its smallest size (ModeChip's 9 sp), with its padding.
+    val chipWord = with(density) { rememberTextMeasurer().measure(com.pocketstudio.app.ui.modeName(settings.simpleMode), MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold, fontSize = 9.sp), maxLines = 1, softWrap = false).size.width.toDp() }
+    val chipLeast = (chipWord + 22.dp).coerceIn(48.dp, chipW)
+    val lineRoom = tempoW - gap - if (tempoW >= TEMPO_WITH_STEPS) TEMPO_WITH_STEPS else figure
+    val chipInLine = own && lineRoom >= chipLeast
+    // Under ←, the chip may use the bar's edge and the gap before ▶ (4 dp each).
+    val backRoom = 48.dp + CHIP_OVERHANG * 2 + (tempoW - figure).coerceAtLeast(0.dp)
+    val chipUnderBack = own && !chipInLine && density.fontScale >= VERY_BIG_TEXT && backRoom >= chipLeast
+    // The name over ▶ (and the chip) alone: the tempo and the counter keep the bar's whole height, the grid loses the least.
+    val headExtra = (titleW - 48.dp).coerceAtLeast(0.dp)
+    val overPlay = if (chipInLine) titleW <= chipLeast + gap + 48.dp
+        else chipUnderBack && tempoW - headExtra - (chipLeast - 48.dp - CHIP_OVERHANG * 2).coerceAtLeast(0.dp) >= figure
+    val chipMax = minOf(chipW, if (chipInLine) lineRoom else if (overPlay) backRoom - headExtra.coerceAtMost(backRoom - chipLeast) else backRoom)
+    val play = @Composable {
         // ■ whenever something plays, the scene or the live pads' loops alone; a touch then stops it (the pads: « Tout couper »).
         val sounding = ui.playing || padsOn
         Box(
@@ -698,9 +820,48 @@ private fun LiveTopBar(
                 Icon(if (sounding) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, tint = Neon.OnAccent)
             }
         }
-        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { LiveTempo(p.tempoBpm, actions) }
-        Counter(ui)
-        RecordButton(ui.take, actions.record)
+    }
+    val controls = @Composable { m: Modifier ->
+        Row(m, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap)) {
+            if (overPlay) Column {
+                name()
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    if (chipInLine) chip(Modifier.widthIn(max = chipMax))
+                    play()
+                }
+            } else play()
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { LiveTempo(p.tempoBpm, actions) }
+            Counter(ui, padsOn)
+            RecordButton(ui.take, actions.record)
+        }
+    }
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = min).padding(horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(gap),
+    ) {
+        val back = @Composable {
+            IconButton(onClick = leave, modifier = Modifier.size(48.dp).testTag("live_back").spot("live_back", tr("Revenir"))) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
+            }
+        }
+        if (chipUnderBack) Column(horizontalAlignment = Alignment.CenterHorizontally) { back(); chip(Modifier.overhang(CHIP_OVERHANG).widthIn(max = chipMax)) } else back()
+        if (oneLine) {
+            name()
+            chip(Modifier)
+            controls(Modifier.weight(1f))
+        } else if (stacked) {
+            Column { name(); chip(Modifier) }
+            controls(Modifier.weight(1f))
+        } else if (overPlay) controls(Modifier.weight(1f))
+        else Column(Modifier.weight(1f)) {
+            if (chipInLine || chipUnderBack) name()
+            else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap)) { name(); chip(Modifier) }
+            if (chipInLine) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap)) {
+                chip(Modifier.widthIn(max = chipMax))
+                controls(Modifier.weight(1f))
+            } else controls(Modifier.fillMaxWidth())
+        }
     }
 }
 
@@ -726,17 +887,30 @@ fun liveQuantumLabel(code: Int): String = when (code) {
 
 /** Below this width the Live bar's ← loses its word. */
 private val LIVE_BAR_FULL = 380.dp
+/** From this width [LiveTempo] shows its − and + (its own TEMPO_STEPS_WIDTH). */
+private val TEMPO_WITH_STEPS = 150.dp
+/** From this text size the bar (the name over the buttons) is as tall as ← with the mode's chip under it, and « La prise » is two lines tall. */
+private const val VERY_BIG_TEXT = 1.8f
+private val CHIP_OVERHANG = 4.dp
+
+/** Drawn whole, but counted [by] narrower on each side (never under 48 dp): it hangs over the empty space beside it. */
+private fun Modifier.overhang(by: androidx.compose.ui.unit.Dp) = layout { measurable, constraints ->
+    val it = measurable.measure(constraints)
+    val w = (it.width - 2 * by.roundToPx()).coerceAtLeast(minOf(it.width, 48.dp.roundToPx()))
+    layout(w, it.height) { it.place((w - it.width) / 2, 0) }
+}
 
 /**
  * ●: ready (a red dot), armed (a blinking ring until the take starts on the launch line),
- * recording (■ Fin), writing.
+ * recording (« ■ Arrêter »), writing.
  */
 @Composable
 internal fun RecordButton(take: TakeUi, record: () -> Unit) {
     val blink = rememberBlink(take is TakeUi.Armed, low = 0.25f, periodMs = 400)
     val label = when (take) {
         is TakeUi.Armed -> tr("Prêt")
-        is TakeUi.Recording -> tr("Fin")
+        // T17-146: not « Fin », the name of the song's last part.
+        is TakeUi.Recording -> tr("Arrêter")
         is TakeUi.Writing -> "…"
         else -> "REC"
     }
@@ -764,25 +938,98 @@ internal fun RecordButton(take: TakeUi, record: () -> Unit) {
             }
         }
         // Tour 6, lot 5 (R1: « REC » cut at the phone's font 200 %): smaller before it is cut.
-        com.pocketstudio.ui.FitText(label, style = MaterialTheme.typography.labelSmall, color = Neon.TextPrimary, min = 7.sp)
+        com.pocketstudio.ui.FitText(label, style = MaterialTheme.typography.labelSmall, color = Neon.TextPrimary, min = 5.sp)
     }
 }
+
+/** T17-136: what a take leaves out, and how to make a break (the grid's ■). */
+@Composable
+private fun takeNote(): String = tr("Enregistré sans le bouton M (muet). Break : ■.")
 
 /**
  * Under the bar, what the ● does: where the take goes (in place of the song or after it), the
  * countdown, « REC 0:42 · mesure 21 », then « Morceau écrit » with Annuler and Écouter. Without
  * [showReady] (lying down, full screen) the line waits for ●: armed, it offers the same choice.
+ * [steady] (the Live page, tools folded): from ● to « ■ Arrêter » the line keeps one height, so ● never moves the grid under
+ * the finger (Lot F12, CMA-103); lying down it then shows the choice before ● too. When that height
+ * would cost more than a tenth of the room left (and more than 72 dp) (small screen, big letters), the line keeps its own.
+ * Annuler asks first: it wipes the song the take wrote and its « Pads live » track (Lot F12, LP-22).
+ */
+@Composable
+internal fun TakeBanner(
+    ui: LiveScreenUi, actions: LiveActions, showReady: Boolean = true, openVersions: () -> Unit = {}, steady: Boolean = false,
+    inline: Boolean = false,
+) {
+    val take = ui.take
+    val parts = ui.project.song.size
+    var confirmUndo by remember { mutableStateOf(false) }
+    val askUndo = { confirmUndo = true }
+    if (confirmUndo && take is TakeUi.Done && ui.takeUndoable) {
+        UndoTakeDialog(undo = { confirmUndo = false; actions.undoTake() }, keep = { confirmUndo = false })
+    } else if (confirmUndo) confirmUndo = false
+    if (!steady) {
+        if (take is TakeUi.Ready && (parts == 0 || !showReady)) return
+        TakeRow(ui, take, actions, openVersions, askUndo)
+        return
+    }
+    // The slot is as tall as the tallest state from ● to « ■ Arrêter » (each measured unseen, never placed).
+    Layout(
+        content = {
+            // Lot F12-D: the line shown fills the slot (its ground too): no empty band under a shorter state.
+            Box(propagateMinConstraints = true) { TakeRow(ui, take, actions, openVersions, askUndo, inline = inline) }
+            Box(Modifier.clearAndSetSemantics {}) {
+                if (parts > 0) TakeRow(ui, TakeUi.Ready, actions, openVersions, askUndo, ghost = true, inline = inline)
+            }
+            Box(Modifier.clearAndSetSemantics {}) { TakeRow(ui, TakeUi.Armed(0), actions, openVersions, askUndo, ghost = true, inline = inline) }
+            Box(Modifier.clearAndSetSemantics {}) {
+                // Two lines of the language's own letters (Arabic ones are taller): the note and a limit both fit in them.
+                TakeRow(ui, TakeUi.Recording(0, warning = if (inline) "" else takeNote().let { "$it\n$it" }), actions, openVersions, askUndo, ghost = true, inline = inline)
+            }
+        },
+        modifier = Modifier.fillMaxWidth().testTag("live_take_slot"),
+    ) { measurables, c ->
+        val loose = c.copy(minHeight = 0)
+        val tallest = measurables.drop(1).maxOf { it.measure(loose).height }.coerceIn(c.minHeight, c.maxHeight)
+        // A small screen with big letters: holding that height would push grid rows out of sight,
+        // so the line goes back to its own height (and an empty song's hint stays hidden).
+        val roomy = !c.hasBoundedHeight || tallest <= maxOf(c.maxHeight / 10, 72.dp.roundToPx())
+        if (!roomy && take is TakeUi.Ready && (parts == 0 || !showReady)) return@Layout layout(c.maxWidth, 0) {}
+        val shown = measurables[0].measure(if (roomy) c.copy(minHeight = tallest) else loose)
+        layout(c.maxWidth, shown.height) { shown.place(0, 0) }
+    }
+}
+
+@Composable
+private fun UndoTakeDialog(undo: () -> Unit, keep: () -> Unit) {
+    ScaledAlertDialog(
+        onDismissRequest = keep,
+        title = { Text(tr("Annuler la prise ?")) },
+        text = { Text(tr("Le morceau écrit par la prise et sa piste « Pads live » seront effacés.")) },
+        confirmButton = { TextButton(onClick = undo, modifier = Modifier.testTag("live_take_undo_confirm")) { Text(tr("Effacer")) } },
+        dismissButton = { TextButton(onClick = keep, modifier = Modifier.testTag("live_take_undo_keep")) { Text(tr("Garder")) } },
+        modifier = Modifier.testTag("live_take_undo_dialog"),
+    )
+}
+
+/**
+ * One state of the take's line; a [ghost] only gives its height: its words and buttons are measured, never
+ * composed as texts or buttons (no tag, no tutorial spot, nothing TalkBack or a test could find).
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun TakeBanner(ui: LiveScreenUi, actions: LiveActions, showReady: Boolean = true, openVersions: () -> Unit = {}) {
-    val take = ui.take
+private fun TakeRow(
+    ui: LiveScreenUi, take: TakeUi, actions: LiveActions, openVersions: () -> Unit, askUndo: () -> Unit, ghost: Boolean = false,
+    inline: Boolean = false,
+) {
     val parts = ui.project.song.size
-    if (take is TakeUi.Ready && (parts == 0 || !showReady)) return
+    // [inline] (lying down, in the grid's top row): one 48 dp line; a longer word rolls rather than wraps.
+    val lines = if (inline) 1 else 2
     Row(
         Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .then(if (inline) Modifier.clip(RoundedCornerShape(12.dp)) else Modifier)
             .background(if (take is TakeUi.Recording) Neon.Red.copy(alpha = 0.16f) else Neon.SurfaceHigh.copy(alpha = 0.6f))
-            .padding(horizontal = 10.dp, vertical = 4.dp).testTag("live_take").spot("live_take", tr("Où va ta prise")),
+            .padding(horizontal = 10.dp, vertical = if (inline) 0.dp else 4.dp)
+            .then(if (ghost) Modifier else Modifier.testTag("live_take").spot("live_take", tr("Où va ta prise"))),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -791,69 +1038,185 @@ internal fun TakeBanner(ui: LiveScreenUi, actions: LiveActions, showReady: Boole
             is TakeUi.Recording -> {
                 Box(Modifier.size(12.dp).clip(CircleShape).background(Neon.Red))
                 Column(Modifier.weight(1f)) {
-                    Text(
-                        tr("REC %1\$d:%2\$02d · mesure %3\$d", take.seconds / 60, take.seconds % 60, take.bar),
-                        Modifier.testTag("live_take_clock"), style = MonoStyle, maxLines = 1,
-                    )
+                    // One line, smaller before it is cut: the room kept for it (the ghost) must not take the grid's.
+                    val at = tr("REC %1\$d:%2\$02d · mesure %3\$d", take.seconds / 60, take.seconds % 60, take.bar)
+                    if (ghost) TakeText(at, true, style = MonoStyle, maxLines = 1)
+                    else com.pocketstudio.ui.FitText(at, Modifier.testTag("live_take_clock"), style = MonoStyle, maxLines = 1)
                     // A limit coming is said before it bites; else what the take leaves out.
-                    Text(
-                        take.warning ?: tr("Pads enregistrés, pas M : pour un break, utilise ■."),
-                        Modifier.testTag("live_take_note"), style = MaterialTheme.typography.labelSmall,
-                        color = if (take.warning != null) Neon.Amber else Neon.TextSecondary, maxLines = 2,
-                    )
+                    val said = take.warning ?: takeNote()
+                    val small = MaterialTheme.typography.labelSmall
+                    val tint = if (take.warning != null) Neon.Amber else Neon.TextSecondary
+                    // The room kept for it (the ghost) is two lines: smaller before it takes a third from the grid. Big
+                    // letters never had that room: four lines there, so the words stay readable.
+                    val rows = if (LocalDensity.current.fontScale > 1.3f) 4 else 2
+                    if (ghost || inline) TakeText(said, ghost, Modifier.testTag("live_take_note"), style = small, color = tint, maxLines = if (inline) 1 else rows, rolling = inline)
+                    else Box {
+                        // Two lines held even when a limit shrinks to fit: a limit said never moves the grid either.
+                        if (rows == 2) TakeText(takeNote().let { "$it\n$it" }, true, style = small, maxLines = 2)
+                        com.pocketstudio.ui.FitText(said, Modifier.testTag("live_take_note"), style = small, color = tint, maxLines = rows, min = 8.sp)
+                    }
                 }
-                TextButton(onClick = actions.record, modifier = Modifier.testTag("live_take_end")) { Text(tr("■ Fin"), maxLines = 1) }
+                TakeButton("■ " + tr("Arrêter"), "live_take_end", ghost, onClick = actions.record)
             }
-            is TakeUi.Writing -> Text(tr("Écriture du morceau…"), Modifier.weight(1f), style = style)
+            is TakeUi.Writing -> TakeText(tr("Écriture du morceau…"), ghost, Modifier.weight(1f), style = style, maxLines = lines, rolling = inline)
             is TakeUi.Done -> {
-                Text(
-                    tr("Morceau écrit : %1\$s, %2\$s", com.pocketstudio.model.i18n.trCount(take.parts, "1 partie", "%d parties"), com.pocketstudio.model.i18n.trCount(take.settings, "1 réglage", "%d réglages")),
-                    Modifier.weight(1f).testTag("live_take_done"), style = style, maxLines = 2,
-                )
-                // Annuler undoes the take only: once something else changed, it is gone (↶ in the top bar then).
-                if (ui.takeUndoable) {
-                    TextButton(onClick = actions.undoTake, modifier = Modifier.heightIn(min = 48.dp).testTag("live_take_undo")) { Text(tr("Annuler"), maxLines = 1) }
+                val written = tr("Morceau écrit : %1\$s, %2\$s", com.pocketstudio.model.i18n.trCount(take.parts, "1 partie", "%d parties"), com.pocketstudio.model.i18n.trCount(take.settings, "1 réglage", "%d réglages"))
+                val choices = @Composable {
+                    // Annuler undoes the take only: once something else changed, it is gone (↶ in the top bar then).
+                    if (ui.takeUndoable) TakeButton(tr("Annuler"), "live_take_undo", ghost, onClick = askUndo)
+                    TakeButton(tr("Écouter"), "live_take_listen", ghost, onClick = actions.listenTake)
+                    if (ui.project.songVersions.isNotEmpty()) TakeButton(tr("Versions"), "live_take_versions", ghost, onClick = openVersions)
                 }
-                TextButton(onClick = actions.listenTake, modifier = Modifier.heightIn(min = 48.dp).testTag("live_take_listen")) { Text(tr("Écouter"), maxLines = 1) }
-                if (ui.project.songVersions.isNotEmpty()) {
-                    TextButton(onClick = openVersions, modifier = Modifier.heightIn(min = 48.dp).testTag("live_take_versions")) { Text(tr("Versions"), maxLines = 1) }
+                val dismiss = @Composable {
+                    IconButton(onClick = actions.dismissTake, modifier = Modifier.testTag("live_take_dismiss")) {
+                        Icon(Icons.Filled.Close, contentDescription = tr("Fermer"))
+                    }
                 }
-                IconButton(onClick = actions.dismissTake, modifier = Modifier.testTag("live_take_dismiss")) {
-                    Icon(Icons.Filled.Close, contentDescription = tr("Fermer"))
-                }
-            }
-            else -> {
-                // Ready or armed: where the take goes, while it can still change.
-                val armed = take is TakeUi.Armed
-                // Audit stage 5: the short « La prise : » takes only its width and the choices wrap to a
-                // second line rather than hide « Ajouter à la suite » behind a fade (cut at 400 dp in French).
-                Text(
-                    if (armed) tr("Prêt : l'enregistrement part au prochain lancement.") else tr("La prise :"),
-                    if (armed) Modifier.weight(1f, fill = false) else Modifier, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 2,
-                )
-                if (parts > 0) {
-                    FlowRow(
-                        Modifier.weight(1f, fill = false).testTag("live_take_choices"),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        TakeChoice(tr("Nouvelle version"), !ui.takeAppend, "live_take_replace") { actions.setTakeAppend(false) }
-                        TakeChoice(tr("Ajouter à la suite"), ui.takeAppend, "live_take_append") { actions.setTakeAppend(true) }
-                        // The songs earlier takes put aside: one touch away (the song is never lost).
-                        val versions = ui.project.songVersions.size
-                        if (versions > 0 && !armed) {
-                            TextButton(onClick = openVersions, modifier = Modifier.heightIn(min = 48.dp).testTag("live_versions")) {
-                                Text(tr("Versions (%d)", versions), maxLines = 1)
-                            }
+                if (inline) {
+                    TakeText(written, ghost, Modifier.weight(1f).testTag("live_take_done"), style = style, maxLines = 1, rolling = true)
+                    choices()
+                    dismiss()
+                } else BoxWithConstraints(Modifier.weight(1f)) {
+                    // T17-133: beside its buttons where its words stay whole (the tools below keep their room), else on
+                    // its own line above them, never squeezed into a cut word.
+                    val labels = listOfNotNull(
+                        tr("Annuler").takeIf { ui.takeUndoable }, tr("Écouter"), tr("Versions").takeIf { ui.project.songVersions.isNotEmpty() },
+                    )
+                    if (besideButtons(written, style, labels, maxWidth)) Row(verticalAlignment = Alignment.CenterVertically) {
+                        TakeText(written, ghost, Modifier.weight(1f).testTag("live_take_done"), style = style)
+                        choices()
+                        dismiss()
+                    } else Column {
+                        TakeText(written, ghost, Modifier.padding(top = 4.dp).testTag("live_take_done"), style = style)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            FlowRow(Modifier.weight(1f)) { choices() }
+                            dismiss()
                         }
                     }
                 }
             }
+            TakeUi.Ready -> if (parts == 0) {
+                TakeText(tr("Touche ● pour enregistrer ta prise."), ghost, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = lines, rolling = inline)
+            } else TakeChoices(ui, actions, armed = false, openVersions, ghost, inline)
+            // Ready or armed: where the take goes, while it can still change.
+            else -> TakeChoices(ui, actions, armed = true, openVersions, ghost, inline)
         }
     }
 }
 
+/** Whether [text] holds in three lines, each broken at a space (Chinese, Japanese: one line), in what text buttons named [labels] and a 48 dp ✕ leave of [width]. */
 @Composable
-private fun TakeChoice(label: String, selected: Boolean, tag: String, choose: () -> Unit) {
+private fun besideButtons(text: String, style: TextStyle, labels: List<String>, width: Dp): Boolean {
+    val measurer = rememberTextMeasurer()
+    val base = LocalTextStyle.current
+    val button = MaterialTheme.typography.labelLarge
+    return with(LocalDensity.current) {
+        val taken = labels.sumOf { maxOf(measurer.measure(it, button, maxLines = 1).size.width + 24.dp.roundToPx(), ButtonDefaults.MinWidth.roundToPx()) }
+        val room = width.roundToPx() - taken - 50.dp.roundToPx()
+        if (room <= 0) return@with false
+        val laid = measurer.measure(text, base.merge(style), constraints = Constraints(maxWidth = room))
+        laid.lineCount <= 3 && (0 until laid.lineCount - 1).all { text[laid.getLineEnd(it) - 1].isWhitespace() }
+    }
+}
+
+/** A text of the take's line; for a ghost, only the room it takes. */
+@Composable
+private fun TakeText(
+    text: String, ghost: Boolean, modifier: Modifier = Modifier, style: TextStyle,
+    color: Color = Color.Unspecified, maxLines: Int = Int.MAX_VALUE, textAlign: TextAlign? = null, rolling: Boolean = false,
+) {
+    if (!ghost && rolling) {
+        // Lot F12-D: one line that rolls (a limit said in full, never cut), as a long sound name does.
+        Text(
+            text, modifier.basicMarquee(iterations = Int.MAX_VALUE, initialDelayMillis = 1_500, repeatDelayMillis = 2_000, velocity = 30.dp),
+            style = style, color = color, maxLines = 1, softWrap = false, overflow = TextOverflow.Clip, textAlign = textAlign,
+        )
+        return
+    }
+    if (!ghost) {
+        Text(text, modifier, style = style, color = color, maxLines = maxLines, textAlign = textAlign)
+        return
+    }
+    val measurer = rememberTextMeasurer()
+    val merged = LocalTextStyle.current.merge(style)
+    Layout(modifier) { _, c ->
+        val r = measurer.measure(text, merged, maxLines = maxLines, constraints = Constraints(maxWidth = c.maxWidth))
+        layout(r.size.width.coerceIn(c.minWidth, c.maxWidth), r.size.height.coerceIn(c.minHeight, c.maxHeight)) {}
+    }
+}
+
+/** A text button of the take's line (48 dp tall); for a ghost, only the room it takes. */
+@Composable
+private fun TakeButton(label: String, tag: String, ghost: Boolean, onClick: () -> Unit) {
+    if (!ghost) {
+        TextButton(onClick = onClick, modifier = Modifier.heightIn(min = 48.dp).testTag(tag)) { Text(label, maxLines = 1) }
+        return
+    }
+    Box(
+        Modifier.heightIn(min = 48.dp).defaultMinSize(ButtonDefaults.MinWidth, ButtonDefaults.MinHeight).padding(ButtonDefaults.TextButtonContentPadding),
+        contentAlignment = Alignment.Center,
+    ) { TakeText(label, true, style = MaterialTheme.typography.labelLarge, maxLines = 1) }
+}
+
+@Composable
+private fun RowScope.TakeChoices(ui: LiveScreenUi, actions: LiveActions, armed: Boolean, openVersions: () -> Unit, ghost: Boolean, inline: Boolean = false) {
+    // Audit stage 5: the short « La prise : » takes only its width and the choices wrap to a
+    // second line rather than hide « Ajouter à la suite » behind a fade (cut at 400 dp in French).
+    // V1-100: at a very big text size the label goes over the choices, each then on one line: the line is lower, and an
+    // open panel leaves row F whole.
+    if (!armed && !inline && ui.project.song.isNotEmpty() && LocalDensity.current.fontScale >= VERY_BIG_TEXT) {
+        Column(Modifier.weight(1f)) {
+            TakeText(tr("La prise :"), ghost, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1)
+            TakeChoicesFlow(ui, actions, armed, openVersions, ghost, Modifier)
+        }
+        return
+    }
+    TakeText(
+        if (armed) tr("Prêt : l'enregistrement part au prochain lancement.") else tr("La prise :"), ghost,
+        if (armed) Modifier.weight(1f, fill = false) else Modifier, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+        maxLines = if (inline) 1 else 2, rolling = inline,
+    )
+    if (ui.project.song.isNotEmpty() && inline) {
+        // Lying down, in the grid's top row: the choices on one line, sliding sideways when the row is short.
+        Row(
+            Modifier.weight(1f, fill = false).horizontalScroll(rememberScrollState())
+                .then(if (ghost) Modifier else Modifier.testTag("live_take_choices")),
+            horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TakeChoice(tr("Nouvelle version"), !ui.takeAppend, "live_take_replace", ghost, lines = 1) { actions.setTakeAppend(false) }
+            TakeChoice(tr("Ajouter à la suite"), ui.takeAppend, "live_take_append", ghost, lines = 1) { actions.setTakeAppend(true) }
+            val versions = ui.project.songVersions.size
+            if (versions > 0 && !armed) TakeButton(tr("Versions (%d)", versions), "live_versions", ghost, onClick = openVersions)
+        }
+    } else if (ui.project.song.isNotEmpty()) {
+        TakeChoicesFlow(ui, actions, armed, openVersions, ghost, Modifier.weight(1f, fill = false))
+    }
+}
+
+/** The choices themselves, wrapping. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun TakeChoicesFlow(ui: LiveScreenUi, actions: LiveActions, armed: Boolean, openVersions: () -> Unit, ghost: Boolean, modifier: Modifier) {
+    FlowRow(
+        modifier.then(if (ghost) Modifier else Modifier.testTag("live_take_choices")),
+        horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        TakeChoice(tr("Nouvelle version"), !ui.takeAppend, "live_take_replace", ghost) { actions.setTakeAppend(false) }
+        TakeChoice(tr("Ajouter à la suite"), ui.takeAppend, "live_take_append", ghost) { actions.setTakeAppend(true) }
+        // The songs earlier takes put aside: one touch away (the song is never lost).
+        val versions = ui.project.songVersions.size
+        if (versions > 0 && !armed) TakeButton(tr("Versions (%d)", versions), "live_versions", ghost, onClick = openVersions)
+    }
+}
+
+@Composable
+private fun TakeChoice(label: String, selected: Boolean, tag: String, ghost: Boolean, lines: Int = 2, choose: () -> Unit) {
+    if (ghost) {
+        Box(Modifier.heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 4.dp), contentAlignment = Alignment.Center) {
+            TakeText(label, true, style = MaterialTheme.typography.labelMedium, maxLines = lines)
+        }
+        return
+    }
     Box(
         Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(if (selected) Neon.Red.copy(alpha = 0.85f) else Neon.Surface)
             .clickable(onClick = choose).padding(horizontal = 12.dp, vertical = 4.dp).testTag(tag)
@@ -862,7 +1225,7 @@ private fun TakeChoice(label: String, selected: Boolean, tag: String, choose: ()
     ) {
         // R1 (« Ajouter à la suite » cut at the phone's font 200 %): on two lines, words whole, rather than cut.
         com.pocketstudio.ui.FitText(
-            label, style = MaterialTheme.typography.labelMedium, color = if (selected) Color.White else Neon.TextPrimary, maxLines = 2, textAlign = TextAlign.Center,
+            label, style = MaterialTheme.typography.labelMedium, color = if (selected) Color.White else Neon.TextPrimary, maxLines = lines, textAlign = TextAlign.Center,
         )
     }
 }
@@ -874,32 +1237,52 @@ private fun TakeChoice(label: String, selected: Boolean, tag: String, choose: ()
  * counts, on screen and to TalkBack (« Mesure 30 · temps 2 », stopped « Mesure · Arrêté »).
  */
 @Composable
-private fun Counter(ui: LiveScreenUi) {
+private fun Counter(ui: LiveScreenUi, padsOn: Boolean) {
     val p = ui.project
-    // The only part of the bar that follows the clock (it alone recomposes, 30 times a second).
-    val step = ui.clockOf()
-    val waiting = ui.grid?.hasPending == true
-    // Waiting: the frame counts down to the first launch line armed (each keeps the quantum it was armed with).
-    val q = ui.grid?.let { g -> nextLaunchQuantum(g, step, p.liveQuantumSteps) } ?: p.liveQuantumSteps
-    val ring = if (step < 0) 0f else (step % q) / q.toFloat()
-    val bar = step / p.stepsPerBar + 1
-    val beat = step % p.stepsPerBar / 4 + 1
-    val text = if (step < 0) "–" else "$bar.$beat"
+    val clockOf by rememberUpdatedState(ui.clockOf)
+    val perBar = p.stepsPerBar
+    // Lot G, G3 (38 % slow frames on the Live while playing): composed again only when bar.beat changes (once a beat,
+    // its texts fitted again), never at each 16th; the ring follows the clock in drawing only.
+    val shown by remember(perBar) {
+        derivedStateOf {
+            val s = clockOf()
+            if (s < 0) -1L else ((s / perBar + 1).toLong() shl 32) or (s % perBar / 4 + 1).toLong()
+        }
+    }
+    val stopped = shown < 0
+    val bar = (shown shr 32).toInt()
+    val beat = shown.toInt()
+    val grid = ui.grid
+    val waiting = grid?.hasPending == true
+    val quantum = p.liveQuantumSteps
+    // Report 0.22.1: stopped, « – » over « mesure » read as a « − mesure » button; stopped, it says « ■ Arrêté ».
+    // T17-69: the live pads' loops playing on their own are not « Arrêté ».
+    val loops = stopped && padsOn
+    val text = if (loops) "♪" else if (stopped) "■" else "$bar.$beat"
     val unit = tr("mesure")
-    val said = if (step < 0) unit.replaceFirstChar { it.titlecase() } + " · " + tr("Arrêté") else tr("Mesure %d", bar) + " · " + tr("temps") + " " + beat
+    val under = if (loops) tr("Boucles") else if (stopped) tr("Arrêté") else unit
+    val said = if (loops) tr("Des boucles tournent") else if (stopped) unit.replaceFirstChar { it.titlecase() } + " · " + tr("Arrêté") else tr("Mesure %d", bar) + " · " + tr("temps") + " " + beat
     val accent = if (waiting) Neon.Cyan else Neon.Outline
     val track = Neon.SurfaceHigh
     Column(
-        Modifier.size(COUNTER_W, 48.dp)
-            .drawBehind {
+        // Tour 9 L11 (N3): wider with a big text size (its figures stay readable, never shrunk to nothing), taller if need be.
+        Modifier.width(COUNTER_W * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceIn(1f, COUNTER_GROWTH)).heightIn(min = 48.dp)
+            .drawWithCache {
                 val stroke = 3.dp.toPx()
                 val frame = counterFrame(stroke / 2, stroke / 2, size.width - stroke, size.height - stroke, 12.dp.toPx())
-                drawPath(frame, track, style = Stroke(stroke))
-                if (ring > 0f) {
-                    val measure = androidx.compose.ui.graphics.PathMeasure().apply { setPath(frame, false) }
-                    val done = androidx.compose.ui.graphics.Path()
-                    measure.getSegment(0f, measure.length * ring, done, true)
-                    drawPath(done, accent, style = Stroke(stroke, cap = StrokeCap.Round))
+                val measure = androidx.compose.ui.graphics.PathMeasure().apply { setPath(frame, false) }
+                val done = androidx.compose.ui.graphics.Path()
+                onDrawBehind {
+                    drawPath(frame, track, style = Stroke(stroke))
+                    // Waiting: the frame counts down to the first launch line armed (each keeps the quantum it was armed with).
+                    val step = clockOf()
+                    val q = grid?.let { g -> nextLaunchQuantum(g, step, quantum) } ?: quantum
+                    val ring = if (step < 0) 0f else (step % q) / q.toFloat()
+                    if (ring > 0f) {
+                        done.reset()
+                        measure.getSegment(0f, measure.length * ring, done, true)
+                        drawPath(done, accent, style = Stroke(stroke, cap = StrokeCap.Round))
+                    }
                 }
             }
             .semantics(mergeDescendants = true) { contentDescription = said }
@@ -909,17 +1292,20 @@ private fun Counter(ui: LiveScreenUi) {
         verticalArrangement = Arrangement.Center,
     ) {
         com.pocketstudio.ui.FitText(
-            text, style = MonoStyle.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold, lineHeight = 18.sp), color = Neon.TextPrimary, maxLines = 1,
+            text, style = MonoStyle.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold, lineHeight = 18.sp), color = if (stopped && !loops) Neon.TextSecondary else Neon.TextPrimary, maxLines = 1,
         )
         // Without the small labels' wide spacing: « compasso », « Schlag » fit at a big font size.
         com.pocketstudio.ui.FitText(
-            unit, style = MaterialTheme.typography.labelSmall.copy(lineHeight = 12.sp, letterSpacing = 0.sp), color = Neon.TextSecondary, maxLines = 1, min = 7.sp,
+            under, style = MaterialTheme.typography.labelSmall.copy(lineHeight = 12.sp, letterSpacing = 0.sp), color = Neon.TextSecondary, maxLines = 1, min = 7.sp,
         )
     }
 }
 
 /** The counter's width: as ● REC beside it. */
 private val COUNTER_W = 56.dp
+
+/** How much wider the counter grows with the text size (56 dp at 100 %, 112 dp at 200 %: tour 10, LIVE-200, its subtitle drawn bigger than at 100 %). */
+private const val COUNTER_GROWTH = 2f
 
 /** A frame [w] x [h] from ([x], [y]), its corners [r] round, drawn from the middle of its top edge clockwise (as a clock's hand). */
 private fun counterFrame(x: Float, y: Float, w: Float, h: Float, r: Float) = androidx.compose.ui.graphics.Path().apply {
@@ -945,14 +1331,26 @@ private fun counterFrame(x: Float, y: Float, w: Float, h: Float, r: Float) = and
  * « Cases − 8 + » sets how many bricks share the height (none smaller than [ROW_MIN_H]: past that
  * the grid scrolls); rows past the song's last brick are new bricks, their dots ready to fill.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun LiveGrid(ui: LiveScreenUi, columns: List<LiveColumn>, actions: LiveActions, marks: GridMarks, modifier: Modifier, dense: Boolean = false) = BoxWithConstraints(modifier.background(GridLook.Ground)) {
+private fun LiveGrid(
+    ui: LiveScreenUi, columns: List<LiveColumn>, actions: LiveActions, marks: GridMarks, modifier: Modifier, dense: Boolean = false,
+    take: (@Composable () -> Unit)? = null,
+    /** V1-100: false: « Lancer à » and « Cases » give their line to the rows (a small phone at a big text size, panel open). */
+    topLine: Boolean = true,
+    /** V1-100: false: « Cases » alone waits, « Lancer à » keeps its one line. */
+    cases: Boolean = true,
+    /** V1-100: how tall that line really is. */
+    onTopLine: (Dp) -> Unit = {},
+) = BoxWithConstraints(modifier.background(GridLook.Ground)) {
     val p = ui.project
     val shown = p.liveRowsShown
     val rows = maxOf(shown, p.allScenes.size).coerceAtMost(Scene.MAX)
     val scenes = (0 until rows).toList()
     val n = columns.size.coerceAtLeast(1)
     val compact = dense || maxHeight < 440.dp
+    // REV-130: a finger sliding away takes back only its own launch, never a later finger's.
+    val ledger = remember { PressLedger() }
     // Lot 4d: on a phone upright, five tracks or more take narrower columns (and gaps) so that all of
     // them fit across; past [MIN_CELL_W] the columns scroll, with a › that says so.
     val crowded = maxWidth < 440.dp && n >= 5
@@ -969,6 +1367,8 @@ private fun LiveGrid(ui: LiveScreenUi, columns: List<LiveColumn>, actions: LiveA
     // (the Remix) past the edge of a tablet lying down, behind a ›.
     val density = androidx.compose.ui.platform.LocalDensity.current
     val fitW = with(density) { kotlin.math.floor(((innerW - sceneWidth - gap * n) / n).toPx()).toDp() }
+    // T17-145: when the columns scroll, a strip kept free at their end holds the › (it covered a name).
+    val gutter = if (fitW < MIN_CELL_W) MORE_W else 0.dp
     val h = rememberScrollState()
     val v = rememberScrollState()
     val reduced = ui.reducedMotion ?: com.pocketstudio.app.onboarding.animationsOff(androidx.compose.ui.platform.LocalContext.current)
@@ -987,18 +1387,45 @@ private fun LiveGrid(ui: LiveScreenUi, columns: List<LiveColumn>, actions: LiveA
         val header = if (compact) HEADER_COMPACT else HEADER_HEIGHT
         val stopH = if (compact) 44.dp else 48.dp
         val top = 48.dp
+        // Tour 9 L11 (N3): the row over the grid as tall as it really is (two lines at a big text size).
+        var topRow by remember { mutableStateOf(top - gap) }
         val cellW = fitW.coerceIn(MIN_CELL_W, MAX_CELL_W)
-        val cellH = ((innerH - top - header - stopH - gap * (shown + 2)) / shown).coerceAtLeast(if (dense) ROW_MIN_DENSE else ROW_MIN_H)
+        // V1-009: the first loop's word has its own line, over no dot; closed once, it is closed for good.
+        val context = androidx.compose.ui.platform.LocalContext.current
+        var firstLoopClosed by remember { mutableStateOf(FirstLoop.closed(context)) }
+        // Not over an open panel: there the height goes to the rows (V1-100).
+        val firstLoop = !dense && !firstLoopClosed && single != null && ui.playing && marks.here == null && marks.recording == null
+        // Its height is taken from the rows, so that it pushes none of them out of view.
+        var firstLoopH by remember { mutableStateOf(48.dp) }
+        val cellH = ((innerH - (if (topLine) topRow + gap else 0.dp) - (if (firstLoop) firstLoopH + gap else 0.dp) - header - stopH - gap * (shown + 2)) / shown).coerceAtLeast(if (dense) ROW_MIN_DENSE else if (firstLoop) ROW_MIN_BUBBLE else ROW_MIN_H)
         val look = CellLook(clock, cellW.value, cellH.value, gap.value)
         Column(Modifier.padding(horizontal = GRID_PAD_H, vertical = GRID_PAD_V).testTag("live_grid"), verticalArrangement = Arrangement.spacedBy(gap)) {
-            Row(Modifier.fillMaxWidth().height(top - gap), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+            // Tour 9 L11 (N3, Arabic at 200 %: « Lancer à » and « Cases » cut in a fixed 42 dp row): « Cases » goes under
+            // « Lancer à » when both do not fit side by side, and the row is as tall as its words.
+            val launchAt = @Composable { m: Modifier ->
                 // Lot 4d: « Lancer à » here (the bar keeps the tempo), beside « Cases ».
-                Row(Modifier.weight(1f, fill = false), verticalAlignment = Alignment.CenterVertically) {
+                Row(m, verticalAlignment = Alignment.CenterVertically) {
                     QuantumButton(p, actions.setQuantum, Modifier.weight(1f, fill = false))
                     com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.LIVE_LAUNCH, about = listOf("live_quantum", "live_cases_less", "live_cases_more"))
+                    Spacer(Modifier.width(8.dp))
                 }
-                Spacer(Modifier.width(8.dp))
-                CasesStepper(shown, actions.setRows)
+            }
+            val topModifier = Modifier.fillMaxWidth().heightIn(min = top - gap).onSizeChanged { topRow = with(density) { it.height.toDp() }; onTopLine(topRow) }
+            if (!topLine) Unit
+            else if (take != null) {
+                // Lot F12-D: lying down, the take's line between them (one height from ● to « ■ Arrêter »).
+                Row(topModifier, verticalAlignment = Alignment.CenterVertically) {
+                    launchAt(Modifier)
+                    Box(Modifier.weight(1f).padding(end = 8.dp)) { take() }
+                    CasesStepper(shown, actions.setRows)
+                }
+            } else FlowRow(
+                topModifier,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.spacedBy(gap, Alignment.CenterVertically),
+            ) {
+                launchAt(Modifier.align(Alignment.CenterVertically))
+                if (cases) CasesStepper(shown, actions.setRows, Modifier.align(Alignment.CenterVertically))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
                 // Lot « Aide à jour »: the empty corner over the bricks' letters holds the grid's « ? ».
@@ -1011,46 +1438,39 @@ private fun LiveGrid(ui: LiveScreenUi, columns: List<LiveColumn>, actions: LiveA
                     )
                 }
                 Box {
-                    ScrolledRow(h, gap) { columns.forEach { c -> ColumnHeader(c, c.key in ui.muted, cellW, header) { actions.toggleMute(c.key) } } }
-                    // Over the last name (never over an M): more tracks wait to the right.
-                    if (h.canScrollForward) MoreColumns(h, Modifier.align(Alignment.TopEnd).padding(top = 3.dp))
+                    val nameSize = sharedNameSize(columns, cellW, header)
+                    ScrolledRow(h, gap, gutter) { columns.forEach { c -> ColumnHeader(c, c.key in ui.muted, cellW, header, nameSize) { actions.toggleMute(c.key) } } }
+                    // Beside the heads, over neither a name nor an M: more tracks wait there.
+                    if (h.canScrollForward) MoreColumns(h, Modifier.align(Alignment.CenterEnd))
                 }
             }
+            if (firstLoop) FirstLoopWord(Modifier.onSizeChanged { firstLoopH = with(density) { it.height.toDp() } }) { FirstLoop.close(context); firstLoopClosed = true }
             Box(Modifier.weight(1f, fill = false)) {
-                Column(Modifier.fadingVerticalEdges(v).verticalScroll(v), verticalArrangement = Arrangement.spacedBy(gap)) {
+                Column(
+                    // V1-100: rows made low end in a short fade, that leaves the last letter in view.
+                    Modifier.fadingVerticalEdges(v, if (dense) 6.dp else 24.dp).verticalScroll(v), verticalArrangement = Arrangement.spacedBy(gap)) {
                     scenes.forEach { scene ->
                         Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
-                            SceneButton(ui, scene, sceneWidth, cellH, blink, press = { actions.press(null, scene) }, retract = { actions.retract(null) }) { actions.launchRow(scene) }
-                            ScrolledRow(h, gap) {
+                            SceneButton(ui, scene, sceneWidth, cellH, blink, press = { ledger.press("row:$scene", null) { actions.press(null, scene) } }, retract = { ledger.retract("row:$scene", null) { actions.retract(null) } }, release = { ledger.release("row:$scene") }) { actions.launchRow(scene) }
+                            ScrolledRow(h, gap, gutter) {
                                 columns.forEachIndexed { i, c ->
                                     val hint = single != null && ui.playing && single.second == scene && single.first + 1 == i
-                                    GridCell(ui, c, i, scene, cellW, cellH, blink, look, actions, marks, hint)
+                                    GridCell(ui, c, i, scene, cellW, cellH, blink, look, actions, marks, hint, ledger)
                                 }
                             }
                         }
                     }
                 }
-                if (single != null && ui.playing && marks.here == null && marks.recording == null) {
-                    // Over the dots, below the first loop (the touches go through to the cells).
-                    Text(
-                        tr("Ta première boucle tourne. Touche un point pour y ajouter un son."),
-                        Modifier.align(Alignment.Center).padding(start = sceneWidth + 12.dp, end = 12.dp)
-                            .clip(RoundedCornerShape(12.dp)).background(GridLook.Ground)
-                            .border(1.dp, Color(0xFF2C3035), RoundedCornerShape(12.dp))
-                            .padding(horizontal = 14.dp, vertical = 8.dp).testTag("live_first_loop"),
-                        style = MaterialTheme.typography.bodyMedium, color = Color(0xFFAAB2BD), textAlign = TextAlign.Center,
-                    )
-                }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
-                StopButton(tr("■ Tout"), Modifier.size(sceneWidth, stopH), waiting = false, blink, "live_stop_all", { actions.press(null, -1) }, { actions.retract(null) }, actions.stopAll)
-                ScrolledRow(h, gap) {
+                StopButton(tr("■ Tout"), Modifier.size(sceneWidth, stopH), waiting = false, blink, "live_stop_all", { ledger.press("all", null) { actions.press(null, -1) } }, { ledger.retract("all", null) { actions.retract(null) } }, { ledger.release("all") }, stop = actions.stopAll)
+                ScrolledRow(h, gap, gutter) {
                     columns.forEach { c ->
                         val slot = LiveSlots.of(c.key) ?: return@forEach
                         val state = ui.grid?.slot(slot)
                         StopButton(
                             "■", Modifier.size(cellW, stopH), waiting = ui.playing && state?.pending == -1, blink, "live_stop_${c.key}",
-                            { actions.press(c.key, -1) }, { actions.retract(c.key) },
+                            { ledger.press("stop:${c.key}", c.key) { actions.press(c.key, -1) } }, { ledger.retract("stop:${c.key}", c.key) { actions.retract(c.key) } }, { ledger.release("stop:${c.key}") }, track = c.name,
                         ) { actions.stopTrack(c.key) }
                     }
                 }
@@ -1059,19 +1479,60 @@ private fun LiveGrid(ui: LiveScreenUi, columns: List<LiveColumn>, actions: LiveA
     }
 }
 
+/** V1-009: whether the first loop's word was closed (kept on the phone, so it never comes back). */
+private object FirstLoop {
+    private const val KEY = "live_first_loop_closed"
+    private fun prefs(context: android.content.Context) = context.getSharedPreferences("ui", android.content.Context.MODE_PRIVATE)
+    fun closed(context: android.content.Context) = prefs(context).getBoolean(KEY, false)
+    fun close(context: android.content.Context) = prefs(context).edit().putBoolean(KEY, true).apply()
+}
+
+/** V1-009: the first loop's invitation, on a line of its own between the heads and the bricks, with its ✕. */
+@Composable
+private fun FirstLoopWord(modifier: Modifier, close: () -> Unit) {
+    Row(
+        modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).border(1.dp, Color(0xFF2C3035), RoundedCornerShape(12.dp)).padding(start = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        // Three lines at most: at a big text size the words shrink rather than take the rows' place.
+        com.pocketstudio.ui.WholeWordsText(
+            tr("Ta première boucle tourne. Touche un point pour y ajouter un son."),
+            Modifier.weight(1f).padding(vertical = 4.dp).testTag("live_first_loop"),
+            style = MaterialTheme.typography.bodyMedium, color = Color(0xFFAAB2BD), maxLines = 3, minScale = 0.8f,
+        )
+        IconButton(onClick = close, modifier = Modifier.size(48.dp).testTag("live_first_loop_close")) {
+            Icon(Icons.Filled.Close, contentDescription = tr("Fermer"), tint = Neon.TextSecondary)
+        }
+    }
+}
+
 /** What every cell's drawing shares: the clock, where the wave leaves from, the cells' size and gap (dp). */
 internal class CellLook(val clock: GridClock, val w: Float, val h: Float, val gap: Float)
 
+/**
+ * Remix audit 1215, X7: the colour of column [key]'s cell in brick [scene]: a remix passage taken from
+ * a workshop piece wears the piece's colour; any other cell, the column's [base].
+ */
+fun liveCellColor(p: Project, key: String, scene: Int, base: androidx.compose.ui.graphics.Color): androidx.compose.ui.graphics.Color =
+    p.remix.cell(scene)?.color?.takeIf { key == SongPart.REMIX && it > 0 }?.let { com.pocketstudio.app.remix.pieceColor(it) } ?: base
+
 /** One pad of the grid: track [c] (column [col]) in scene [scene], as the engine plays it. */
 @Composable
-private fun GridCell(ui: LiveScreenUi, c: LiveColumn, col: Int, scene: Int, width: Dp, height: Dp, blink: State<Float>, look: CellLook, actions: LiveActions, marks: GridMarks, hint: Boolean) {
+private fun GridCell(ui: LiveScreenUi, c: LiveColumn, col: Int, scene: Int, width: Dp, height: Dp, blink: State<Float>, look: CellLook, actions: LiveActions, marks: GridMarks, hint: Boolean, ledger: PressLedger) {
     val p = ui.project
     val slot = LiveSlots.of(c.key) ?: return
     val state = ui.grid?.slot(slot)
     val playing = ui.playing && state?.playing == scene
     val start = state?.start ?: 0
     val loop = if (playing) p.slotLoopSteps(c.key, scene) else 0
-    val hasContent = p.cellHasContent(c.key, scene)
+    // Lot F12 (LP-16): a remix brick with no passage, while others have one: « vide », a touch picks its passage.
+    val remixEmpty = c.key == SongPart.REMIX && p.remixCellEmpty(scene)
+    val hasContent = p.cellHasContent(c.key, scene) && !remixEmpty
+    // Lot F12 (CMA-102, LP-16): a remix cell launched while Mix cuts the remix gives it back (once per edit).
+    val giveBack = remember(p, c.key) { booleanArrayOf(c.key == SongPart.REMIX && p.remixCutInMix()) }
+    val heard = { if (giveBack[0]) { giveBack[0] = false; actions.toggleMute(SongPart.REMIX) } }
+    // C18-live-40: given back on the let-go only: a finger that scrolls the grid changes nothing it hears.
+    val launchedHere = remember(c.key, scene) { booleanArrayOf(false) }
     val bars = remember(p, c.key, scene, hasContent) { if (hasContent) cellBars(p, c.key, scene) else null }
     val mark = when {
         marks.recording?.let { it.key == c.key && it.scene == scene } == true -> CellMark.Rec
@@ -1082,8 +1543,10 @@ private fun GridCell(ui: LiveScreenUi, c: LiveColumn, col: Int, scene: Int, widt
     val plain = hasContent && !marks.picking && mark == CellMark.None
     val tap = marks.tap
     val clock = look.clock
+    // Remix audit 1215, X7: a passage cut from a workshop piece shows the piece's colour.
+    val shown = liveCellColor(p, c.key, scene, c.color).let { if (it == c.color) c else c.copy(color = it) }
     LivePadCell(
-        c, rowName(p, scene), width, height, hasContent, playing, pending = ui.playing && state?.pending == scene,
+        shown, rowName(p, scene), width, height, hasContent, playing, pending = ui.playing && state?.pending == scene,
         // The loop's progress, smooth between the clock's polls while the animations run.
         position = {
             val s = clock.steps
@@ -1091,30 +1554,45 @@ private fun GridCell(ui: LiveScreenUi, c: LiveColumn, col: Int, scene: Int, widt
         },
         blink, look, col, scene, bars, hint,
         tag = "live_pad_${c.key}_$scene",
-        press = { if (plain || tap == null) actions.press(c.key, scene) else false }, retract = { actions.retract(c.key) },
+        press = {
+            ledger.press("pad:${c.key}:$scene", c.key) {
+                if (!remixEmpty && (plain || tap == null)) actions.press(c.key, scene).also { launchedHere[0] = it } else false
+            }
+        },
+        retract = { launchedHere[0] = false; ledger.retract("pad:${c.key}:$scene", c.key) { actions.retract(c.key) } },
+        release = {
+            ledger.release("pad:${c.key}:$scene")
+            if (launchedHere[0]) { launchedHere[0] = false; heard() }
+        },
         mark = mark,
         // Lot D2: the remix column's cells take a passage of the song (a long press: their menu).
-        hold = if (!hasContent) null
+        hold = if (!hasContent && !remixEmpty) null
         else if (c.key == SongPart.REMIX) marks.remixHold?.let { h -> { h(scene) } }
         else marks.cellHold?.let { h -> { h(LiveCell(c.key, scene)) } },
         holdLabel = if (c.key == SongPart.REMIX) tr("Choisir un passage") else tr("Vider la case"),
-        label = if (c.key == SongPart.REMIX) p.remix.cell(scene)?.label() else null,
+        label = if (c.key == SongPart.REMIX) p.remix.cell(scene)?.let(LiveRemixCells::gridLabel) else null,
         busy = c.key == SongPart.REMIX && ui.remixBusy == scene,
-    ) { if (tap != null) tap(c, scene, hasContent) else actions.launchPad(c.key, scene) }
+    ) {
+        when {
+            remixEmpty && tap == null -> marks.remixHold?.invoke(scene)
+            tap != null -> { if (plain) heard(); tap(c, scene, hasContent) }
+            else -> { heard(); actions.launchPad(c.key, scene) }
+        }
+    }
 }
 
 @Composable
-private fun ScrolledRow(state: ScrollState, gap: Dp, content: @Composable () -> Unit) {
+private fun ScrolledRow(state: ScrollState, gap: Dp, gutter: Dp, content: @Composable () -> Unit) {
     // Faded on the side where more tracks (or scenes) wait.
-    Row(Modifier.fadingEdges(state).horizontalScroll(state), horizontalArrangement = Arrangement.spacedBy(gap)) { content() }
+    Row(Modifier.padding(end = gutter).fadingEdges(state).horizontalScroll(state), horizontalArrangement = Arrangement.spacedBy(gap)) { content() }
 }
 
-/** Lot 4d: more tracks to the right (the columns scroll): a › over the last name, a touch shows the last ones. */
+/** Lot 4d: more tracks to the right (the columns scroll): a › in the strip after them, a touch shows the last ones. */
 @Composable
 private fun MoreColumns(state: ScrollState, modifier: Modifier) {
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     Box(
-        modifier.size(24.dp, 20.dp).clip(RoundedCornerShape(topStart = 8.dp, bottomStart = 8.dp)).background(Neon.Cyan.copy(alpha = 0.9f))
+        modifier.size(MORE_W, 48.dp).clip(RoundedCornerShape(topStart = 8.dp, bottomStart = 8.dp)).background(Neon.Cyan.copy(alpha = 0.9f))
             .clickable { scope.launch { state.animateScrollTo(state.maxValue) } }
             .semantics { contentDescription = tr("Voir les autres pistes") }.testTag("live_columns_more"),
         contentAlignment = Alignment.Center,
@@ -1137,7 +1615,7 @@ private fun MuteButton(c: LiveColumn, muted: Boolean, toggleMute: () -> Unit, mo
 
 /** A column's head: the track's colour, its name, then its M (a full 48 dp when there is room). */
 @Composable
-private fun ColumnHeader(c: LiveColumn, muted: Boolean, width: Dp, height: Dp, toggleMute: () -> Unit) {
+private fun ColumnHeader(c: LiveColumn, muted: Boolean, width: Dp, height: Dp, nameSize: androidx.compose.ui.unit.TextUnit, toggleMute: () -> Unit) {
     Column(
         Modifier.width(width).height(height).clip(RoundedCornerShape(10.dp)).background(GridLook.Panel),
     ) {
@@ -1145,11 +1623,16 @@ private fun ColumnHeader(c: LiveColumn, muted: Boolean, width: Dp, height: Dp, t
         // A narrow column (six tracks on a phone): the name gets smaller before it is cut; R1 (« Souffle mo… » at 130 %):
         // a name of two words that no size fits on one line goes on two. One word (« Syntezator ») is never split over
         // two lines: it stays on one, smaller still (Chinese, Japanese and Korean break between any two signs).
-        val oneWord = c.name.none { it.isWhitespace() || it.code >= 0x2E80 }
+        // Report 0.22.1 (« Batterie » small, « Acid 303 » big on two lines, « Souffle montant » small): every name at the
+        // size the hardest one needs ([sharedNameSize]), so the row of heads reads as one.
+        val oneWord = oneWord(c.name)
+        val song = c.key == com.pocketstudio.model.SongPart.REMIX
         com.pocketstudio.ui.FitText(
             // Lines a little closer than the style's: two of them fit over a short M (a header 56 dp high).
-            c.name, Modifier.fillMaxWidth().weight(1f).padding(horizontal = 2.dp, vertical = 1.dp), style = MaterialTheme.typography.labelMedium.copy(lineHeight = 15.sp),
-            maxLines = if (oneWord) 1 else 2, min = if (oneWord) 7.sp else 8.sp, textAlign = TextAlign.Center,
+            c.name, Modifier.fillMaxWidth().weight(1f).padding(horizontal = NAME_PAD_H, vertical = NAME_PAD_V).testTag("live_col_name_${c.key}"),
+            style = nameStyle().copy(fontSize = nameSize, lineHeight = nameSize * NAME_LINE),
+            // CMA-101: the song's own title goes on three lines, a little smaller, before its end is cut.
+            maxLines = if (oneWord) 1 else if (song) 3 else 2, min = nameFloor(if (song) 6f else if (oneWord) 7f else 8f).sp, textAlign = TextAlign.Center,
         )
         // Under the name: a finger that misses it does not land on a pad (which would launch a
         // scene, into the take). Lying down it is shorter, as wide as the column.
@@ -1160,11 +1643,82 @@ private fun ColumnHeader(c: LiveColumn, muted: Boolean, width: Dp, height: Dp, t
     }
 }
 
+/** One word (« Syntezator »): never split over two lines (Chinese, Japanese and Korean break between any two signs). */
+private fun oneWord(name: String) = name.none { it.isWhitespace() || it.code >= 0x2E80 }
+
+@Composable
+private fun nameStyle() = MaterialTheme.typography.labelMedium
+
+private val NAME_PAD_H = 2.dp
+private val NAME_PAD_V = 1.dp
+/** How much smaller (sp) all names go to keep a two-word name on one line. */
+private const val ONE_LINE_GIVE = 2f
+/** A name's line height over its size (15 sp lines for a 13 sp name). */
+private const val NAME_LINE = 15f / 13f
+
+/** The smallest size of a column's name, in sp: past 100 % it stays as small on the glass as at 100 %, so a long word keeps its end. */
+private fun nameFloor(sp: Float, fontScale: Float): Float = sp / fontScale.coerceAtLeast(1f)
+
+@Composable
+private fun nameFloor(sp: Float): Float = nameFloor(sp, androidx.compose.ui.platform.LocalDensity.current.fontScale)
+
+/**
+ * The one size every column name is written at: the largest at which each name stands whole in its head (one line for
+ * one word, two at most for more, never a word cut), down to [FitText]'s floors.
+ */
+@Composable
+private fun sharedNameSize(columns: List<LiveColumn>, width: Dp, height: Dp): androidx.compose.ui.unit.TextUnit {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val base = nameStyle()
+    return androidx.compose.runtime.remember(columns.map { it.name }, width, height, base, density) {
+        val top = base.fontSize.value
+        with(density) {
+            val w = (width - NAME_PAD_H * 2).roundToPx().coerceAtLeast(1)
+            val mute = if (height < HEADER_HEIGHT) 30.dp else 48.dp
+            val h = (height - 3.dp - mute - NAME_PAD_V * 2).toPx()
+            fun fits(name: String, size: Float, oneLine: Boolean = false): Boolean {
+                val style = base.copy(fontSize = size.sp, lineHeight = (size * NAME_LINE).sp)
+                val one = oneLine || oneWord(name)
+                val words = if (one) listOf(name) else name.split(Regex("\\s+")).filter { it.isNotEmpty() }
+                if (!one && name.none { it.code >= 0x2E80 } && words.any { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width > w }) return false
+                val r = measurer.measure(
+                    name, style, maxLines = if (one) 1 else 2, softWrap = !one,
+                    constraints = androidx.compose.ui.unit.Constraints(maxWidth = w),
+                )
+                return !r.hasVisualOverflow && r.size.height <= h + 0.5f
+            }
+            val floor = nameFloor(if (columns.all { oneWord(it.name) }) 7f else 8f, fontScale)
+            fun largest(name: String, oneLine: Boolean = false): Float {
+                var s = top
+                while (s > floor && !fits(name, s, oneLine)) s -= 0.5f
+                return s
+            }
+            // CMA-101: a song's long title that no shared size can hold shrinks alone ([ColumnHeader]): the others stay readable.
+            val sharing = columns.filterNot { it.key == com.pocketstudio.model.SongPart.REMIX && !fits(it.name, floor) }
+            var shared = sharing.minOfOrNull { largest(it.name) } ?: top
+            // A short name of two words (« Acid 303 ») that a little smaller keeps on one line: all go that little smaller
+            // rather than it alone on two lines among names on one.
+            sharing.filter { !oneWord(it.name) }.forEach { c ->
+                val line = largest(c.name, oneLine = true)
+                if (line < shared && line >= shared - ONE_LINE_GIVE) shared = line
+            }
+            shared.sp
+        }
+    }
+}
+
+/** The shortest brick row that still shows its scene's name under its letter (Lot F12-D). */
+private val SCENE_LABEL_MIN_H = 40.dp
+
+/** The grid's width from which, lying down, the take's line sits in its top row (Lot F12-D). */
+private val INLINE_TAKE_MIN_W = 560.dp
+
 /** A brick's button: its letter and name; the brick playing outlined in orange, one waiting blinks. */
 @Composable
 private fun SceneButton(
     ui: LiveScreenUi, scene: Int, width: Dp, height: Dp, blink: State<Float>,
-    press: () -> Boolean, retract: () -> Unit, launch: () -> Unit,
+    press: () -> Boolean, retract: () -> Unit, release: () -> Unit = {}, launch: () -> Unit,
 ) {
     val p = ui.project
     val current = ui.playing && ui.grid?.row == scene
@@ -1182,18 +1736,23 @@ private fun SceneButton(
                     else -> m
                 }
             }
-            .launchOnPress(press, retract, launch).padding(horizontal = 2.dp).testTag("live_row_$scene"),
+            .launchOnPress(press, retract, launch, release = release).padding(horizontal = 2.dp).testTag("live_row_$scene")
+            // C18-live-45: what its orange outline and its blinking show, for TalkBack.
+            .semantics { if (waiting) stateDescription = tr("en attente") else if (current) stateDescription = tr("joue") },
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         // R1 (the letter cut at the phone's font 200 % in a short row): smaller before it is cut.
         com.pocketstudio.ui.FitText(Scene.NAMES.getOrElse(scene) { "?" }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, min = 9.sp)
-        if (label != null && height >= 52.dp) {
+        // Lot F12-D: down to 40 dp (the letter 24 and the name 16 fit), so a held take line does not take the names away.
+        // A bigger font takes the old 52 dp: the letter and the name grow with it.
+        val labelMin = if (androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1f) SCENE_LABEL_MIN_H else 52.dp
+        if (label != null && height >= labelMin) {
             // Tour 6, lot 5 (R1: « Cou… », « Refr… », « Przejś… » in a 52 dp column): smaller, on two lines when the row has
             // room, without the small labels' wide spacing, before a word is cut.
             com.pocketstudio.ui.FitText(
                 label, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp), color = Neon.TextSecondary, textAlign = TextAlign.Center,
-                maxLines = if (height >= 64.dp) 2 else 1, min = 6.sp,
+                maxLines = if (height >= 60.dp) 2 else 1, min = 6.sp,
             )
         }
     }
@@ -1226,6 +1785,7 @@ private fun LivePadCell(
     tag: String,
     press: () -> Boolean,
     retract: () -> Unit,
+    release: () -> Unit = {},
     mark: CellMark = CellMark.None,
     hold: (() -> Unit)? = null,
     holdLabel: String = "",
@@ -1237,10 +1797,13 @@ private fun LivePadCell(
     val haptics = LocalHapticFeedback.current
     val shape = RoundedCornerShape(9.dp)
     // A track playing an empty cell: nothing lights up there.
-    val lit = animateFloatAsState(if (playing && hasContent) 1f else 0f, tween(220), label = "pad-lit")
+    // Lot 4 ÉCRANS: fades on the shared grid of what moves, as every pad light (not at every vsync).
+    val lit = com.pocketstudio.ui.rememberMovingFade(if (playing && hasContent) 1f else 0f, 220, 220)
     val color = c.color
     val clock = look.clock
-    val showDot = !hasContent && !pending && mark == CellMark.None && !hint
+    // PAD-HARMONIE-V38, PAD-VIDE: an empty pad queued with its row never looks « en attente » (nothing will start).
+    val waits = pending && hasContent
+    val showDot = !hasContent && !waits && mark == CellMark.None && !hint
     val light = com.pocketstudio.ui.rememberPadLight()
     Box(
         Modifier.size(width, height)
@@ -1259,7 +1822,7 @@ private fun LivePadCell(
                 val line = 1.dp.toPx()
                 onDrawBehind {
                     val on = lit.value
-                    if (pending && on < 0.01f) {
+                    if (waits && on < 0.01f) {
                         drawRect(GridLook.queued(color))
                     } else if (hasContent) {
                         if (on < 0.99f) {
@@ -1283,7 +1846,7 @@ private fun LivePadCell(
                 when {
                     mark == CellMark.Rec -> m.border(3.dp, Neon.Red, shape)
                     mark == CellMark.Here -> m.border(2.dp, Neon.Amber, shape)
-                    pending -> m.border(1.5.dp, color.copy(alpha = 0.6f), shape)
+                    waits -> m.border(1.5.dp, color.copy(alpha = 0.6f), shape)
                     hint -> m.border(1.dp, Color(0xFF3A3F46), shape)
                     else -> m
                 }
@@ -1298,13 +1861,15 @@ private fun LivePadCell(
                 },
                 hold = hold?.let { h -> { haptics.performHapticFeedback(HapticFeedbackType.LongPress); h() } },
                 holdLabel = holdLabel,
+                release = release,
             )
             .testTag(tag)
             .semantics {
-                // TalkBack: the track, the row, and what the pad does now.
+                // TalkBack: the track, the row, and what the pad does now. BenStudio Test v36 (CMA-103): as the pad's
+                // light, an empty cell its track is on plays nothing: « joue » / « en attente » only with something in it.
                 val state = when {
-                    playing -> tr("joue")
-                    pending -> tr("en attente")
+                    playing && hasContent -> tr("joue")
+                    pending && hasContent -> tr("en attente")
                     hasContent -> tr("prêt")
                     else -> tr("vide")
                 }
@@ -1321,7 +1886,7 @@ private fun LivePadCell(
                     Text(tr("ici"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Color.Black, maxLines = 1, softWrap = false)
                 }
             }
-        } else if (pending) {
+        } else if (waits) {
             Text("→", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = color)
         } else if (busy) {
             Text("…", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = GridLook.Ink)
@@ -1351,28 +1916,30 @@ private fun RecMark(clock: GridClock) {
 }
 
 @Composable
-private fun StopButton(label: String, modifier: Modifier, waiting: Boolean, blink: State<Float>, tag: String, press: () -> Boolean, retract: () -> Unit, stop: () -> Unit) {
+private fun StopButton(label: String, modifier: Modifier, waiting: Boolean, blink: State<Float>, tag: String, press: () -> Boolean, retract: () -> Unit, release: () -> Unit, track: String = "", stop: () -> Unit) {
     Box(
         modifier.clip(RoundedCornerShape(10.dp))
             .let { m ->
                 val red = Neon.Red
                 if (waiting) m.drawBehind { drawRect(red.copy(alpha = 0.25f + 0.35f * blink.value)) } else m.background(GridLook.Panel)
             }
-            .launchOnPress(press, retract, stop).testTag(tag)
+            .launchOnPress(press, retract, stop, release = release).testTag(tag)
             // One id per control; the drums' ■ alone says what a track's ■ does (one label, not seven).
             .spot(tag, when (tag) {
                 "live_stop_all" -> tr("Tout arrêter")
                 "live_stop_" + com.pocketstudio.model.SongPart.DRUMS -> tr("Arrêter cette piste")
                 else -> null
             })
-            .semantics { if (label == "■") contentDescription = tr("Arrêter la piste") },
+            // C18-live-44: with its track's name, as the cells (« Batterie · … »).
+            .semantics { if (label == "■") contentDescription = tr("Arrêter la piste") + " · " + track },
         contentAlignment = Alignment.Center,
     ) {
         // « ■ Tout » in a narrow scene column (six tracks on a phone): smaller, never cut.
-        val style = MaterialTheme.typography.titleSmall
+        val style = MaterialTheme.typography.titleSmall.shrinking()
         // Audit stage 1: two lines before a cut word (« ■ Wszys » in Polish on a phone): « ■ » then the word.
-        com.pocketstudio.ui.FitText(
-            label, Modifier.padding(horizontal = 2.dp), style, color = Neon.TextPrimary, maxLines = 2, min = 7.sp,
+        // T12-27: a Chinese, Japanese or Korean word is not split either (« 전 / 체 »).
+        com.pocketstudio.ui.WholeWordsText(
+            label, Modifier.padding(horizontal = 2.dp), style, color = Neon.TextPrimary, maxLines = 2, minScale = 0.5f,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
     }
@@ -1420,7 +1987,10 @@ private fun LiveDock(ui: LiveScreenUi, sideBySide: Boolean, choose: (LivePanelTa
             // Each tab's share of the dock (its padding, ⛶ and ︿ aside); the floor of WholeWordsAutoSize at this font size.
             val tabW = with(density) { ((maxWidth - 8.dp - 96.dp) / tabs.size).toPx() }
             val smallest = TAB_WORDS_MIN.value / (density.fontScale / 1.3f).coerceAtLeast(1f)
-            maxWidth >= 300.dp && labels.all { measurer.measure(it, labelStyle.copy(fontSize = smallest.sp), maxLines = 1, softWrap = false).size.width <= tabW }
+            // Tour 11, mo15: a name of two words (« Acid 303 ») may take two lines, so each word must fit, not the whole name.
+            maxWidth >= 300.dp && labels.all { l ->
+                l.split(' ').all { measurer.measure(it, labelStyle.copy(fontSize = smallest.sp), maxLines = 1, softWrap = false).size.width <= tabW }
+            }
         }
         Row(
             Modifier.fillMaxWidth().height(DOCK_HEIGHT).shadow(10.dp, shape).clip(shape).background(Neon.Surface)
@@ -1446,9 +2016,12 @@ private fun LiveDock(ui: LiveScreenUi, sideBySide: Boolean, choose: (LivePanelTa
                 ) {
                     Icon(tabIcon(t), contentDescription = null, tint = ink, modifier = Modifier.size(22.dp))
                     if (words) {
-                        val style = MaterialTheme.typography.labelMedium
+                        val two = ' ' in label
+                        // The line follows the size the word is drawn at (a 16 sp line under a shrunk word ran past the tab at 200 %).
+                        val style = MaterialTheme.typography.labelMedium.copy(lineHeight = 1.1.em)
                         Text(
-                            label, color = ink, style = style, maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                            label, color = ink, style = style, maxLines = if (two) 2 else 1, softWrap = two,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                             autoSize = com.pocketstudio.ui.WholeWordsAutoSize(TAB_WORDS_MIN, style.fontSize),
                         )
                     }
@@ -1482,6 +2055,7 @@ private fun LivePanel(
     columns: List<LiveColumn>,
     actions: LiveActions,
     fx: LiveFxState,
+    keyboard: LiveNotesState,
     pads: LivePadsUi?,
     padsActions: LivePadsActions,
     sideBySide: Boolean,
@@ -1508,8 +2082,16 @@ private fun LivePanel(
         } else {
             Spacer(Modifier.height(6.dp))
         }
+        // V1-234: a low panel with the effects' settings open: the tools take the tabs' line (« Régler », lit, and back
+        // close the settings), so that at least four settings are in view at once.
+        val settings = tight && shown == LivePanelTab.Effets && fx.settingsOpen
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            Segmented(ui, liveTabs(sideBySide), shown, sideBySide, choose, Modifier.weight(1f))
+            if (settings) {
+                LiveFxSafety(ui, actions, fx, Modifier, iconsOnly = true)
+                Spacer(Modifier.weight(1f))
+            } else {
+                Segmented(ui, liveTabs(sideBySide), shown, sideBySide, choose, Modifier.weight(1f))
+            }
             if (tight) {
                 FullScreenButton(immersive, toggleFull)
                 FoldButton(sideways, fold)
@@ -1517,10 +2099,11 @@ private fun LivePanel(
         }
         if (!tight) {
             Row(
-                Modifier.fillMaxWidth().height(52.dp).padding(start = 12.dp, end = 6.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
+                // AIL-50: little air between the buttons and the letters, so that the title is whole in every language.
+                Modifier.fillMaxWidth().height(52.dp).padding(start = 8.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                SectionTitle(if (shown == LivePanelTab.Effets) tr("L'effet") else tabLabel(shown, sideBySide), Modifier.weight(1f))
+                SectionTitle(if (shown == LivePanelTab.Effets) tr("L'effet") else tabLabel(shown, sideBySide), Modifier.weight(1f), close = true)
                 if (shown == LivePanelTab.Effets) LiveFxSafety(ui, actions, fx, Modifier, iconsOnly = true)
                 FullScreenButton(immersive, toggleFull)
                 FoldButton(sideways, fold)
@@ -1538,13 +2121,13 @@ private fun LivePanel(
                         if (pads != null) LivePadsCard(pads, padsActions)
                     }
                 }
-                shown == LivePanelTab.Notes -> LiveNotes(ui, actions, Modifier.fillMaxSize())
+                shown == LivePanelTab.Notes -> LiveNotes(ui, actions, Modifier.fillMaxSize(), keyboard)
                 sideBySide -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    LiveFx(ui, columns, actions, Modifier.weight(1f).fillMaxHeight(), fx, tools = tight)
+                    LiveFx(ui, columns, actions, Modifier.weight(1f).fillMaxHeight(), fx, tools = tight && !settings)
                     LiveAcid(ui, actions, Modifier.weight(1f).fillMaxHeight())
                 }
                 shown == LivePanelTab.Acide -> LiveAcid(ui, actions, Modifier.fillMaxSize())
-                else -> LiveFx(ui, columns, actions, Modifier.fillMaxSize(), fx, tools = tight)
+                else -> LiveFx(ui, columns, actions, Modifier.fillMaxSize(), fx, tools = tight && !settings)
             }
         }
     }
@@ -1613,6 +2196,8 @@ private fun FoldButton(sideways: Boolean, fold: () -> Unit) {
 /** The grid's column headers: the track's colour, its name, then a 48 dp M (lying down: [HEADER_COMPACT]). */
 private val HEADER_HEIGHT = 80.dp
 private val HEADER_COMPACT = 56.dp
+/** The › « autres pistes » and the strip kept for it. */
+private val MORE_W = 24.dp
 
 /** A cell never gets smaller than a finger: past these the grid scrolls. */
 private val MIN_CELL_W = 44.dp
@@ -1621,6 +2206,9 @@ private val MIN_CELL_H = 48.dp
 private val MAX_CELL_W = 120.dp
 /** Lot 4c: a brick's row stops shrinking here (« Cases » past what fits: the grid scrolls). */
 private val ROW_MIN_H = 40.dp
+
+/** V1-009: the rows a little closer while the first loop's word is there: all eight still hold on a 360 × 780 phone. */
+private val ROW_MIN_BUBBLE = 34.dp
 /** Lot 4d: lower with the tools open (about six bricks stay in view over the panel). */
 private val ROW_MIN_DENSE = 30.dp
 private val GRID_PAD_H = 8.dp
@@ -1645,10 +2233,33 @@ private fun rowName(p: Project, scene: Int): String {
  */
 @Composable
 private fun rememberBlink(active: Boolean, low: Float = 0.35f, periodMs: Int = 450): State<Float> {
-    if (!active) return remember { mutableFloatStateOf(1f) }
-    return rememberInfiniteTransition(label = "blink").animateFloat(
-        low, 1f, infiniteRepeatable(tween(periodMs, easing = LinearEasing), RepeatMode.Reverse), label = "blink",
-    )
+    val v = remember { mutableFloatStateOf(1f) }
+    LaunchedEffect(active, low, periodMs) {
+        v.floatValue = 1f
+        if (active) blinkLoop(v, low, periodMs)
+    }
+    return v
+}
+
+/** The blink's value [ms] into it: from 1 down to [low] and back up in [periodMs] each way (a triangle). */
+internal fun blinkValue(ms: Float, low: Float, periodMs: Int): Float {
+    val phase = (ms / periodMs).mod(2f)
+    val k = if (phase <= 1f) phase else 2f - phase
+    return 1f + (low - 1f) * k
+}
+
+/**
+ * Runs a blink into [out] until cancelled, on the shared grid of what moves (about 30 a second): on an infinite
+ * transition it took a new value at every vsync (lot 4 ÉCRANS, Live 100 % slow frames).
+ */
+internal suspend fun blinkLoop(out: androidx.compose.runtime.MutableFloatState, low: Float, periodMs: Int) {
+    var start = Long.MIN_VALUE
+    while (true) {
+        com.pocketstudio.ui.withInfiniteMovingFrame { t ->
+            if (start == Long.MIN_VALUE) start = t
+            out.floatValue = blinkValue((t - start) / 1e6f, low, periodMs)
+        }
+    }
 }
 
 /** A rounded border whose colour is read when drawn (a blink redraws it without recomposing). */

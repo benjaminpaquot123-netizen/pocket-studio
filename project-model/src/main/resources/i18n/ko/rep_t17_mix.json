@@ -1,0 +1,4 @@
+{
+  "Tu recevras un fichier %1$s par piste, sur la partie %2$d : %3$s.": "파트 %2$d를 트랙마다 %1$s 파일 하나씩 받아요: %3$s.",
+  "Tu recevras un fichier %1$s par piste, de la mesure %2$d à la mesure %3$d : %4$s.": "%2$d마디부터 %3$d마디까지 트랙마다 %1$s 파일 하나씩 받아요: %4$s."
+}

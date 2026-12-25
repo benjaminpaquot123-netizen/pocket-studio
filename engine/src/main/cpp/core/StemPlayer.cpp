@@ -199,7 +199,7 @@ void StemPlayer::install(StemBundle* bundle, double steps, double stepFrames) {
         // A silence before the song (negative) is the project's time, not the song's: it stays.
         if (startFrame_ > 0) startFrame_ = static_cast<int64_t>(std::llround(static_cast<double>(startFrame_) * ratio));
         playStart_ = static_cast<int64_t>(std::llround(static_cast<double>(playStart_) * ratio));
-        if (playing_ && std::isfinite(steps) && stepFrames > 1.0) {
+        if ((playing_ || fadeLeft_ < 0) && std::isfinite(steps) && stepFrames > 1.0) {
             // A copy is made for the tempo playing now (the app's rule): the steps gone by since
             // the song started, at this tempo; a lead-in still going: the steps left of it.
             const double since = steps - startSteps_;
@@ -219,8 +219,25 @@ void StemPlayer::install(StemBundle* bundle, double steps, double stepFrames) {
             fadeIn_ = fadeInLength_ = crossfade_;
         }
     } else {
+        // A copy of the song already here (another tempo) starts nothing: that song has ended or was
+        // stopped, and stays so until the next "play". Unless not a frame of it was played: picked
+        // where the music was already past its end, and its longer copy still has music there.
+        const bool sameSong = old && bundle && old->song() == bundle->song();
         retire(old);
         bundle_ = bundle;
+        // Handed over while the transport runs with nothing playing (the song was still loading
+        // at "play", or the other song was picked): it starts now, where the music is, instead of
+        // staying silent until the next "play". Past its end, the render stops it at once.
+        if (bundle_ && (!sameSong || unheard_) && pendingStart_ < 0 && std::isfinite(steps) && steps >= 0.0 && stepFrames > 1.0) {
+            // (Counted from the step the start frame stands on: the arrangement may have moved since.)
+            playStart_ = startFrame_;
+            leadSteps_ = startFrame_ < 0 ? static_cast<double>(-startFrame_) / stepFrames : 0.0;
+            pos = startFrame_ + static_cast<int64_t>(std::llround((steps - startSteps_) * stepFrames));
+            playing_ = true;
+            unheard_ = true;
+            fadeLeft_ = 0;
+            fadeIn_ = fadeInLength_ = fadeLength_;
+        }
     }
     pos_ = pos;
     scaleEdits(bundle_, playCount_, playEdits_);
@@ -228,6 +245,7 @@ void StemPlayer::install(StemBundle* bundle, double steps, double stepFrames) {
     if (!bundle_) {
         playing_ = false;
         pendingStart_ = -1;
+        fadeLeft_ = 0;
         position_.store(-1, std::memory_order_relaxed);
     }
 }
@@ -301,10 +319,35 @@ void StemPlayer::setClipField(int stem, int clip, int field, int64_t value) {
 void StemPlayer::commitClips(int stem, int count) {
     if (stem < 0 || stem >= StemBundle::kStems) return;
     const auto s = static_cast<size_t>(stem);
-    editCount_[s] = count < 0 ? -1 : std::min(count, kMaxClips);
+    const int pieces = count < 0 ? -1 : std::min(count, kMaxClips);
+    const bool changed = pieces != editCount_[s] ||
+        !std::equal(staged_[s].begin(), staged_[s].begin() + std::max(0, pieces), edits_[s].begin(), [](const Clip& a, const Clip& b) {
+            return a.at == b.at && a.from == b.from && a.length == b.length && a.fadeIn == b.fadeIn && a.fadeOut == b.fadeOut;
+        });
+    // Heard now: the song as it was fades out under the song as it becomes, at the same place (no
+    // click where a piece goes or comes). The stems committed together share one fade: the song just
+    // put in place has no level yet, nothing of it needs to fade.
+    if (changed && playing_ && bundle_ && (fadeIn_ == 0 || fadeIn_ < fadeInLength_)) {
+        StemBundle* b = bundle_;
+        const bool stopping = fadeLeft_ > 0;
+        b->retain();  // the fading copy holds its own reference
+        fadeAway(fadeLength_);
+        bundle_ = b;
+        if (!stopping) {
+            playing_ = true;
+            fadeIn_ = fadeInLength_ = fadeLength_;
+        }
+    }
+    editCount_[s] = pieces;
     edits_[s] = staged_[s];
     scaleEdits(bundle_, playCount_, playEdits_);
     updateEnd();
+    // The song was over while the music went on: a piece now lies further on, it comes when the music gets there.
+    if (bundle_ && !playing_ && fadeLeft_ < 0 && pos_ < playEnd_) {
+        playing_ = true;
+        fadeLeft_ = 0;
+        fadeIn_ = fadeInLength_ = fadeLength_;
+    }
 }
 
 void StemPlayer::updateEnd() {
@@ -371,6 +414,15 @@ int64_t StemPlayer::sourceOf(const Clip* clips, int count, int64_t pos, int64_t 
     const int fi = std::max(edge, static_cast<int>(c.fadeIn)), fo = std::max(edge, static_cast<int>(c.fadeOut));
     if (in < fi) gain *= static_cast<float>(in + 1) / static_cast<float>(fi);
     if (out < fo) gain *= static_cast<float>(out + 1) / static_cast<float>(fo);
+    // Where a later piece covers this one and where it lets go of it: an edge too, the shortest fade.
+    int64_t near = edge;
+    for (int i = hit + 1; i < count; ++i) {
+        if (clips[i].length <= 0) continue;
+        const int64_t before = clips[i].at - 1 - pos, after = pos - (clips[i].at + clips[i].length);
+        if (before >= 0) near = std::min(near, before + 1);
+        if (after >= 0) near = std::min(near, after + 1);
+    }
+    if (near < edge) gain *= static_cast<float>(near) / static_cast<float>(edge);
     return src;
 }
 
@@ -384,7 +436,17 @@ void StemPlayer::updateTargets() {
     }
 }
 
+// startSteps_ is the transport's step the start frame stands on; it is kept without a song too, for the
+// one handed over later. Two more uses, when the arrangement moves under a running transport:
+// - `offset` < 0: nothing starts, that step moves by `steps` (NaN: unknown, the next one is taken);
+// - `stepFrames` < 0: the song picks up `offset` frames into the next render() at the place it has on
+//   the transport's step `steps`, instead of its start frame.
 void StemPlayer::start(int offset, double steps, double stepFrames) {
+    if (offset < 0 && stepFrames == 0.0) {
+        startSteps_ += steps;
+        return;
+    }
+    if (stepFrames >= 0.0 || !std::isfinite(startSteps_)) startSteps_ = steps;
     if (!bundle_) return;
     pendingStart_ = std::max(0, offset);
     pendingSteps_ = steps;
@@ -393,7 +455,8 @@ void StemPlayer::start(int offset, double steps, double stepFrames) {
 
 void StemPlayer::stop() {
     pendingStart_ = -1;
-    if (playing_) fadeLeft_ = fadeLength_;
+    unheard_ = false;
+    fadeLeft_ = playing_ ? fadeLength_ : 0;
 }
 
 void StemPlayer::setLive(bool on, int offset) {
@@ -425,10 +488,16 @@ void StemPlayer::render(float* left, float* right, int numFrames) {
             fadeAway(fadeLength_);
             bundle_ = b;
         }
-        pos_ = startFrame_;
+        // (Or where the arrangement went: the steps from the one its start frame stands on.)
+        if (!playing_ && !fading()) {
+            for (auto& s : smooth_) s.snap(s.target());  // nothing heard: the faders are where they were put
+        }
+        const double stepFrames = std::fabs(pendingStepFrames_);
+        const double since = pendingStepFrames_ < 0.0 ? pendingSteps_ - startSteps_ : 0.0;
+        pos_ = startFrame_ + static_cast<int64_t>(std::llround(since * stepFrames));
         playStart_ = startFrame_;
-        startSteps_ = pendingSteps_;
-        leadSteps_ = startFrame_ < 0 && pendingStepFrames_ > 1.0 ? static_cast<double>(-startFrame_) / pendingStepFrames_ : 0.0;
+        unheard_ = false;
+        leadSteps_ = startFrame_ < 0 && stepFrames > 1.0 ? static_cast<double>(-startFrame_) / stepFrames : 0.0;
         playing_ = true;
         fadeLeft_ = 0;
         fadeIn_ = fadeInLength_ = fadeLength_;
@@ -440,8 +509,11 @@ void StemPlayer::render(float* left, float* right, int numFrames) {
 void StemPlayer::renderFrames(float* left, float* right, int from, int to, int wait) {
     const float liveTarget = live_ ? 1.0f : 0.0f;
     if (from >= to) return;
+    // The song over (fadeLeft_ < 0) while the music goes on: its place goes on too.
     if (!playing_ && !fading()) {
         if (wait < to) liveGain_ = liveTarget;
+        for (auto& s : smooth_) s.snap(s.target());
+        if (fadeLeft_ < 0) pos_ += to - from;
         return;
     }
     const float liveStep = 1.0f / static_cast<float>(fadeLength_);
@@ -450,11 +522,17 @@ void StemPlayer::renderFrames(float* left, float* right, int from, int to, int w
         float g[StemBundle::kStems];
         for (int s = 0; s < StemBundle::kStems; ++s) g[s] = smooth_[static_cast<size_t>(s)].next() * kScale;
         float l = 0.0f, r = 0.0f;
-        if (playing_ && pos_ >= playEnd_) playing_ = false;
+        if (playing_ && pos_ >= playEnd_) {
+            // Stopping there: stopped. Else over, until the next start or a piece laid further on.
+            playing_ = false;
+            fadeLeft_ = fadeLeft_ > 0 ? 0 : -1;
+        }
+        if (!playing_ && fadeLeft_ < 0) ++pos_;
         if (playing_ && pos_ < 0 && fadeLeft_ == 0) {
             // The song comes in later: silence up to its first frame (the fade in waits for it).
             ++pos_;
         } else if (playing_) {
+            unheard_ = false;
             float fade = 1.0f;
             bool last = false;
             if (fadeLeft_ > 0) {
@@ -512,6 +590,7 @@ void StemPlayer::renderFrames(float* left, float* right, int from, int to, int w
         right[i] += r * liveGain_;
         if (!playing_ && !fading()) {
             if (wait < to) liveGain_ = liveTarget;
+            if (fadeLeft_ < 0) pos_ += to - i - 1;
             return;
         }
     }

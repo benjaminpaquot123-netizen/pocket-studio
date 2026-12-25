@@ -1,0 +1,9 @@
+{
+  "Aucun pad n'est libre : touche celui que tu veux remplacer.": "空きパッドがありません。置き換えるパッドをタップしてください。",
+  "« %1$s » existe, mais le tri « %2$s » le cache.": "「%1$s」はありますが、フィルター「%2$s」で隠れています。",
+  "Supprimer les bouts de « %s » ?": "「%s」のパーツを削除しますか？",
+  "Ses bouts quittent l'atelier ; ses pistes séparées restent sur le téléphone. Rien ne sera retiré de tes morceaux.": "パーツは工房から消えます。分離トラックはスマホに残ります。プロジェクトからは何も消えません。",
+  "Tes derniers bouts ne sont pas gardés : le téléphone est plein. Fais de la place.": "最近のパーツは保存されていません。スマホの容量がいっぱいです。空きを作ってください。",
+  "Tes derniers bouts ne sont pas gardés : le téléphone a refusé de les écrire.": "最近のパーツは保存されていません。スマホに書き込めませんでした。",
+  "Toujours pas.": "まだ保存できません。"
+}

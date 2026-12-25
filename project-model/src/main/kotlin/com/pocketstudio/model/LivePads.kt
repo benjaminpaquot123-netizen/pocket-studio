@@ -35,11 +35,22 @@ data class LiveClip(
     @EncodeDefault(EncodeDefault.Mode.NEVER) val attack: Float = 0f,
     /** Pad Live B2: stopped, it fades out over this many seconds (0 .. [MAX_RELEASE]; 0: the short click-free fade). */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val release: Float = 0f,
+    /** Remix audit 1215, X7: the workshop piece's colour ([CutShelf.COLORS] of them, shown as the workshop shows it); 0: none. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val color: Int = 0,
 ) {
     /** It is stretched to the project's tempo. */
     val follows: Boolean get() = !oneShot && bpm > 0.0
 
     val isSafe: Boolean get() = PadSample(file, name).isSafe
+
+    /**
+     * This sound put on the pad where [old] was: the pad's own settings stay (volume, group, pitch,
+     * direction, fades, « Tenir » for a loop); the length and the tempo are this sound's.
+     */
+    fun onPadOf(old: LiveClip?): LiveClip = if (old == null) this else copy(
+        gain = old.gain, group = old.group, pitch = old.pitch, reverse = old.reverse,
+        attack = old.attack, release = old.release, hold = old.hold && !oneShot,
+    )
 
     fun sanitized() = copy(
         name = name.take(40),
@@ -51,6 +62,7 @@ data class LiveClip(
         pitch = pitch.coerceIn(-PITCH_RANGE, PITCH_RANGE),
         attack = attack.takeIf { it.isFinite() }?.coerceIn(0f, MAX_ATTACK) ?: 0f,
         release = release.takeIf { it.isFinite() }?.coerceIn(0f, MAX_RELEASE) ?: 0f,
+        color = color.takeIf { it in 1..CutShelf.COLORS } ?: 0,
     )
 
     companion object {
@@ -168,10 +180,10 @@ fun padGrid(count: Int, w: Float, h: Float, gap: Float): PadGrid {
     }.maxWith(compareBy<PadGrid> { it.padW * it.padH }.thenBy { -it.cols })
 }
 
-/** Every sample file the project uses (drum pads of every scene, live pads, audio clips, sampled instruments). */
+/** Every sample file the project uses (drum pads of every scene, live pads and the ones the last performance kept, audio clips, sampled instruments). */
 val Project.sampleFiles: Set<String> get() =
     (allScenes.flatMap { s -> s.drums.lanes.flatMap { it.sample?.files.orEmpty() } } +
-        drums.lanes.flatMap { it.sample?.files.orEmpty() } + live.all.mapNotNull { it?.file } + remix.cells.map { it.file } +
+        drums.lanes.flatMap { it.sample?.files.orEmpty() } + live.all.mapNotNull { it?.file } + padLive.take?.clips?.values.orEmpty().map { it.file } + remix.cells.map { it.file } +
         audioTracks.mapNotNull { it.clip?.file } + allTrackSounds.mapNotNull { it.sampled.file }).toSet()
 
 /**
@@ -193,6 +205,8 @@ fun Project.withoutSounds(files: Set<String>): Project {
         drums = drums.cleaned(),
         scenes = scenes.map { it.copy(drums = it.drums.cleaned()) },
         live = live.copy(clips = live.clips.map { c -> c?.takeIf { it.file !in files } }, more = live.more.map { c -> c?.takeIf { it.file !in files } }),
+        // The pad stays among those the performance played: « Pistes séparées » says its name.
+        padLive = padLive.copy(take = padLive.take?.let { r -> r.copy(clips = r.clips.filterValues { it.file !in files }) }),
         remix = remix.copy(cells = remix.cells.filter { it.file !in files }),
         audioTracks = audioTracks.map { t ->
             t.mapTakes { c -> c.takeIf { it.file !in files } }

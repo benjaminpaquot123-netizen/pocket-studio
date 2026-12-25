@@ -8,6 +8,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
+import com.github.takahirom.roborazzi.RoborazziOptions
+import com.github.takahirom.roborazzi.RoborazziTaskType
 import com.github.takahirom.roborazzi.captureRoboImage
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -41,6 +43,8 @@ import java.io.File
 @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w400dp-h1600dp")
 class RemixChantier10Test {
+    private val lookOnly = RoborazziOptions(taskType = RoborazziTaskType.Record)
+
     @get:Rule
     val compose = createComposeRule()
 
@@ -111,11 +115,13 @@ class RemixChantier10Test {
         compose.onNodeWithTag("share_fix_remix_longer").performScrollTo().performClick()
         compose.onNodeWithTag("share_fix_remix_cut").performScrollTo().performClick()
         assertEquals(listOf(1, 1), listOf(longer, cut))
-        compose.onRoot().captureRoboImage("build/chantier10/share_overrun_pro.png")
+        // A look for the review, never a golden (none is committed): recorded in every Roborazzi mode, so the verdict
+        // never depends on whether an earlier run left the file in build/ (verify failed on a clean build).
+        compose.onRoot().captureRoboImage("build/chantier10/share_overrun_pro.png", roborazziOptions = lookOnly)
         simple = true
         compose.waitForIdle()
         compose.onNodeWithTag("share_fix_remix_longer").assertExists()
-        compose.onRoot().captureRoboImage("build/chantier10/share_overrun_simple.png")
+        compose.onRoot().captureRoboImage("build/chantier10/share_overrun_simple.png", roborazziOptions = lookOnly)
     }
 
     /** Fresh review: the song comes in after the song's end: nothing to cut before it, so no « Couper » that does nothing. */

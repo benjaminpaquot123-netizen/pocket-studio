@@ -1,0 +1,9 @@
+{
+  "Tu recevras un fichier %1$s par piste, sur tout le morceau : %2$s.": "Recibirás un archivo %1$s por pista, de toda la canción: %2$s.",
+  "Tu recevras un fichier %1$s par piste, sur %2$s : %3$s.": "Recibirás un archivo %1$s por pista, de %2$s: %3$s.",
+  "Tu recevras un fichier %s par piste qui joue.": "Recibirás un archivo %s por cada pista que suena.",
+  "Aucun fichier à recevoir : toutes les pistes sont vides ou coupées.": "Ningún archivo que recibir: todas las pistas están vacías o silenciadas.",
+  "Avec ce choix, l'export passe de %1$s à %2$s.": "Con esta opción, la exportación pasa de %1$s a %2$s.",
+  "couper": "Desactivar",
+  "aucune de tes pistes n'y joue": "ninguna de tus pistas suena aquí"
+}

@@ -45,6 +45,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -149,7 +150,7 @@ import com.pocketstudio.model.Remix
 import com.pocketstudio.model.piecesOf
 import com.pocketstudio.model.pieceAt
 import com.pocketstudio.model.remixTimeAtStep
-import com.pocketstudio.model.clipPreview
+import com.pocketstudio.model.clipPreviewInSteps
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.model.partAtStep
@@ -165,6 +166,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.abs
+import kotlin.math.floor
 import kotlin.math.roundToInt
 
 /** A song curve drawn under its track: lane [index] of the project's automation, [key] its track (null: the whole mix), [label] in words. */
@@ -235,7 +237,41 @@ class TimelineActions(
     val trackSound: ((String) -> Unit)? = null,
     /** Phase 36: « Ce qui joue » in scene (index), from the part sheet a long press on a flag opens. */
     val whatPlays: (Int) -> Unit = {},
+    /**
+     * Lot SESSION-SYNTH (P-g10): brick (first, a scene) named (second, its stored label: a section key or a typed name),
+     * from a part's sheet, as on the Session screen; null: the sheet has no « Renommer ».
+     */
+    val renameScene: ((Int, String) -> Unit)? = null,
 )
+
+/**
+ * F38-B, DIALOG-39: « Toutes les N » of part [i] opens an editor of its part (every part playing it changes with it):
+ * the track [key] touched, else the first track it plays, else the drums.
+ */
+internal fun editAllOf(ui: TimelineUi, i: Int, actions: TimelineActions, key: String? = null) {
+    val part = ui.project.song.getOrNull(i) ?: return
+    val track = key?.takeIf { it != SongPart.REMIX } ?: ui.rows.firstOrNull { it.key != SongPart.REMIX && part.plays(it.key) }?.key ?: SongPart.DRUMS
+    actions.openEditor(i, track)
+}
+
+/** F38-B, TL-DUP: part (index) is being duplicated on the timeline: its copy is said over the grid. */
+internal val LocalTimelineCopied = androidx.compose.runtime.staticCompositionLocalOf<(Int) -> Unit> { {} }
+
+/** The timeline part sheet's other actions on part [i] of [p]; [rename] opens the naming of its brick (null: none). */
+internal fun timelinePartMore(p: Project, i: Int, actions: TimelineActions, rename: (() -> Unit)?, copied: (Int) -> Unit = {}, insertAfter: (() -> Unit)? = null, moves: Boolean = true): PartMoreActions {
+    val full = p.song.size >= SongPart.MAX_PARTS
+    return PartMoreActions(
+        whatPlays = { p.song.getOrNull(i)?.let { actions.whatPlays(it.scene) } },
+        moveUp = if (moves && i > 0) ({ actions.movePart(i, i - 1) }) else null,
+        moveDown = if (moves && i < p.song.lastIndex) ({ actions.movePart(i, i + 1) }) else null,
+        duplicate = if (!full) ({ copied(i); actions.duplicatePart(i) }) else null,
+        // F41-B (SEA-50): the same sheet as the Morceau list's: insert after, and a greyed action says why.
+        insertAfter = if (!full) insertAfter else null,
+        remove = { actions.removePart(i) },
+        rename = if (actions.renameScene != null) rename else null,
+        greyedWhy = if (full) tr("Le morceau a déjà %d parties : retires-en une pour en ajouter une autre.", SongPart.MAX_PARTS) else null,
+    )
+}
 
 private val BAND_H = 30.dp
 private val BARS_H = 24.dp
@@ -244,8 +280,11 @@ internal val ROW_MIN = 56.dp
 internal val ROW_MAX = 132.dp
 internal val ROW_TALL_MIN = 96.dp
 internal val ROW_TALL_MAX = 200.dp
+/** « Pistes hautes » on an unfolded phone, where the usual rows already reach [ROW_TALL_MAX] (L-M1). */
+internal val ROW_ROOMY_TALL_MAX = 320.dp
 internal val LANE_H = 60.dp
 private val MIN_BAR = 6.dp
+private val MIN_FIT_BAR = 1.dp
 private val MAX_BAR = 220.dp
 
 /** The playhead past this share of the screen turns the page (as FL Studio and Ableton follow). */
@@ -276,15 +315,27 @@ internal fun timelineLines(rows: List<TimelineRow>, lanes: List<TimelineLane>, s
 }
 
 /**
+ * The opening zoom (dp a bar): the whole song on the screen when it fits at a readable size (14 dp), else 20 dp a bar.
+ * F04 (SEA-52): on an unfolded phone ([roomy]) the readable size drops to [MIN_BAR], so the room gained shows more
+ * of the song instead of the same 20 dp bars.
+ */
+internal fun timelineStartBar(gridWidth: Dp, bars: Int, roomy: Boolean): Dp {
+    val fit = (gridWidth - 16.dp) / bars.coerceAtLeast(1)
+    val readable = if (roomy) MIN_BAR else 14.dp
+    return if (fit >= readable) fit.coerceAtMost(48.dp) else 20.dp
+}
+
+/**
  * A track row's height: the rows share the [available] height left by the [lanes] curves, so a
  * short song fills the screen, never thinner than [ROW_MIN] (they scroll then) nor taller than
  * [ROW_MAX]. [tall]: « Pistes hautes », for a closer look at the clips.
  */
-internal fun timelineRowHeight(available: Dp, rows: Int, lanes: Int, tall: Boolean): Dp {
+internal fun timelineRowHeight(available: Dp, rows: Int, lanes: Int, tall: Boolean, roomy: Boolean = false): Dp {
     if (rows <= 0) return ROW_MIN
     val fit = (available - LANE_H * lanes) / rows
-    val normal = fit.coerceIn(ROW_MIN, ROW_MAX)
-    return if (tall) (normal * 1.6f).coerceIn(ROW_TALL_MIN, ROW_TALL_MAX) else normal
+    // F04 (SEA-52): an unfolded phone ([roomy]) lets the rows grow up to the tall bound, no empty band under them.
+    val normal = fit.coerceIn(ROW_MIN, if (roomy) ROW_TALL_MAX else ROW_MAX)
+    return if (tall) (normal * 1.6f).coerceIn(ROW_TALL_MIN, if (roomy) ROW_ROOMY_TALL_MAX else ROW_TALL_MAX) else normal
 }
 
 /**
@@ -362,7 +413,8 @@ private val SCENE_COLORS = listOf(
     Color(0xFFC59BFF), Color(0xFFFFE07A), Color(0xFF6FD3E8), Color(0xFFFF9FD6),
 )
 
-private fun sceneColor(scene: Int): Color = SCENE_COLORS[Math.floorMod(scene, SCENE_COLORS.size)]
+/** F38-B, SEA-31: also the parts' mark in the editors' part choice ([com.pocketstudio.app.ui.PartHeader]). */
+internal fun sceneColor(scene: Int): Color = SCENE_COLORS[Math.floorMod(scene, SCENE_COLORS.size)]
 
 /** Zoom (pixels per bar) and horizontal scroll of the timeline, shared by its ruler and its grid. */
 @Stable
@@ -538,18 +590,29 @@ fun TimelineScreen(
     var tallRows by rememberSaveable { mutableStateOf(false) }
     var help by remember { mutableStateOf(false) }
     val follow = rememberSaveable { mutableStateOf(true) }
+    // F38-B, TL-DUP: what a « Dupliquer » made, said over the grid (as on the Morceau tab), until the song changes again.
+    var copySaid by remember { mutableStateOf<Pair<Int, String>?>(null) }
+    val songNow by androidx.compose.runtime.rememberUpdatedState(p)
+    val copied: (Int) -> Unit = remember { { i -> songNow.song.getOrNull(i)?.let { copySaid = (songNow.song.size + 1) to copySaidText(songNow.sceneTitle(it.scene)) } } }
+    LaunchedEffect(p.song.size) { if (copySaid?.first != p.song.size) copySaid = null }
+    // A copy the app refused never grows the song: drop its message so a later add cannot show it.
+    LaunchedEffect(copySaid) { if (copySaid != null && copySaid?.first != songNow.song.size) { kotlinx.coroutines.delay(1500); if (copySaid?.first != songNow.song.size) copySaid = null } }
+    androidx.compose.runtime.CompositionLocalProvider(LocalTimelineCopied provides copied) {
     BoxWithConstraints(Modifier.fillMaxSize().background(Neon.Background).testTag("timeline_screen")) {
         val density = LocalDensity.current
         val landscape = maxWidth > maxHeight && maxWidth >= 600.dp
         val headerW = if (maxWidth >= 600.dp) 188.dp else 116.dp
+        // L-M1: an unfolded phone, told once for the opening zoom and the rows, so both grow together.
+        val roomy = maxWidth >= 600.dp && maxHeight >= 600.dp
         val gridWidth = maxWidth - headerW
         val bars = p.songBars.coerceAtLeast(1)
-        val minPx = with(density) { MIN_BAR.toPx() }
+        // F41-B (SEA-51): a long song still fits on a phone (« Voir tout le morceau », the zoom out): under 6 dp a bar
+        // when it must, never under 1 dp.
+        val minPx = with(density) { minOf(MIN_BAR, (gridWidth / (bars + 1)).coerceAtLeast(MIN_FIT_BAR)).toPx() }
         val maxPx = with(density) { MAX_BAR.toPx() }
         val view = rememberSaveable(saver = TimelineView.Saver) {
             // The whole song on the screen when it fits at a readable size, else 20 dp a bar.
-            val fit = (gridWidth - 16.dp) / bars
-            val start = barDp ?: if (fit >= 14.dp) fit.coerceAtMost(48.dp) else 20.dp
+            val start = barDp ?: timelineStartBar(gridWidth, bars, roomy)
             TimelineView(with(density) { start.toPx() })
         }
         view.bars = bars
@@ -623,26 +686,36 @@ fun TimelineScreen(
             }
             // Full screen is for the clips: the strip gives way there.
             if (under != null && !immersive && !embedded) under()
+            copySaid?.takeIf { it.first == p.song.size }?.let { (_, text) ->
+                Text(
+                    text, style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).testTag("tl_copy_said"),
+                )
+            }
             if (p.song.isEmpty()) {
                 Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(tr("Le morceau est vide : ajoute des parties (Structure › Parties) pour les voir ici, piste par piste."), color = Neon.TextSecondary)
-                    OutlinedButton(onClick = actions.back, modifier = Modifier.testTag("timeline_empty_back")) { Text(if (embedded) tr("Voir les parties") else tr("Revenir au morceau")) }
+                    OutlinedButton(onClick = actions.back, colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = Neon.TextPrimary), modifier = Modifier.testTag("timeline_empty_back")) { Text(if (embedded) tr("Voir les parties") else tr("Revenir au morceau")) }
                 }
                 return@Column
             }
             Box(Modifier.fillMaxWidth().weight(1f)) {
-                TimelineBody(ui, actions, view, scroller, showLanes, tallRows, headerW, minPx, maxPx, Modifier.fillMaxSize())
+                TimelineBody(ui, actions, view, scroller, showLanes, tallRows, headerW, minPx, maxPx, roomy, Modifier.fillMaxSize())
                 if (!landscape) {
                     // Narrow: the zoom floats over the grid's corner, always in reach (on its right in
                     // Arabic too: the grid stays left to right, its track names on the left).
                     Column(
-                        Modifier.align(androidx.compose.ui.AbsoluteAlignment.BottomRight).padding(12.dp).clip(RoundedCornerShape(24.dp))
+                        // X3: above « Mes bouts » when the song shows it in this corner.
+                        Modifier.align(androidx.compose.ui.AbsoluteAlignment.BottomRight)
+                            .padding(start = 12.dp, top = 12.dp, end = 12.dp, bottom = 12.dp + com.pocketstudio.app.remix.LocalFloatingRoom.current)
+                            .clip(RoundedCornerShape(24.dp))
                             .background(Neon.Surface.copy(alpha = 0.92f)).padding(vertical = 2.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) { zoom() }
                 }
             }
         }
+    }
     }
     if (help) TimelineHelp(close = { help = false })
 }
@@ -726,40 +799,54 @@ private fun TimelineTools(
     setLoop: (IntRange?) -> Unit, modifier: Modifier,
 ) {
     val p = ui.project
-    Row(
-        modifier.height(52.dp).fadingHorizontalScroll().padding(horizontal = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        ToolPill(tr("Suivre"), follow, "timeline_follow", Icons.Filled.KeyboardDoubleArrowRight) { setFollow(!follow) }
-        val loop = ui.loop
-        ToolPill(
-            when {
-                loop == null -> tr("Boucle")
-                loop.first == loop.last -> tr("Boucle %d", loop.first + 1)
-                else -> tr("Boucle %1\$d–%2\$d", loop.first + 1, loop.last + 1)
-            },
-            loop != null, "timeline_loop", Icons.Filled.Repeat,
+    val loop = ui.loop
+    val followLabel = tr("Suivre")
+    val loopLabel = when {
+        loop == null -> tr("Boucle")
+        loop.first == loop.last -> tr("Boucle %d", loop.first + 1)
+        else -> tr("Boucle %1\$d–%2\$d", loop.first + 1, loop.last + 1)
+    }
+    // ECRANS-RESTES E2: when the line with its words would run under the fade (« Boucl› »), the two switches show
+    // their icon alone (the word stays their spoken name): no word is ever half hidden by the fade.
+    val measurer = rememberTextMeasurer()
+    val style = MaterialTheme.typography.labelLarge
+    val density = LocalDensity.current
+    BoxWithConstraints(modifier) {
+        val words = with(density) {
+            // The loop's longest form counts, so a touch on « Boucle » never flips the line to icons under the finger.
+            val longestLoop = tr("Boucle %1\$d–%2\$d", p.song.size.coerceAtLeast(1), p.song.size.coerceAtLeast(1))
+            listOf(followLabel, longestLoop).sumOf { measurer.measure(it, style, maxLines = 1).size.width.toDp().value.toDouble() + 44.0 }
+        }
+        val icons = 48.0 * (1 + (if (ui.lanes.isNotEmpty()) 1 else 0) + (if (openHelp != null) 1 else 0))
+        val gaps = 4.0 * (1 + (if (ui.lanes.isNotEmpty()) 1 else 0) + (if (openHelp != null) 1 else 0) + 1)
+        val compact = words + icons + gaps + 8.0 > maxWidth.value
+        Row(
+            Modifier.fillMaxWidth().height(52.dp).fadingHorizontalScroll().padding(horizontal = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            if (loop != null) {
-                setLoop(null)
-            } else {
-                // The part playing, or the first one on the screen.
-                val part = ui.songIndex.takeIf { it >= 0 }
-                    ?: p.partAtStep((view.scrollX / (view.barPx / view.stepsPerBar)).toInt()).takeIf { it >= 0 } ?: 0
-                setLoop(songLoopOf(part, part, p.song.size))
+            ToolPill(followLabel, follow, "timeline_follow", Icons.Filled.KeyboardDoubleArrowRight, compact) { setFollow(!follow) }
+            ToolPill(loopLabel, loop != null, "timeline_loop", Icons.Filled.Repeat, compact) {
+                if (loop != null) {
+                    setLoop(null)
+                } else {
+                    // The part playing, or the first one on the screen.
+                    val part = ui.songIndex.takeIf { it >= 0 }
+                        ?: p.partAtStep((view.scrollX / (view.barPx / view.stepsPerBar)).toInt()).takeIf { it >= 0 } ?: 0
+                    setLoop(songLoopOf(part, part, p.song.size))
+                }
             }
-        }
-        if (ui.lanes.isNotEmpty()) {
+            if (ui.lanes.isNotEmpty()) {
+                ToolIcon(
+                    Icons.AutoMirrored.Filled.ShowChart, if (showLanes) tr("Cacher les courbes") else tr("Montrer les courbes"), "timeline_lanes", on = showLanes,
+                ) { setLanes(!showLanes) }
+            }
             ToolIcon(
-                Icons.AutoMirrored.Filled.ShowChart, if (showLanes) tr("Cacher les courbes") else tr("Montrer les courbes"), "timeline_lanes", on = showLanes,
-            ) { setLanes(!showLanes) }
+                if (tall) Icons.Filled.UnfoldLess else Icons.Filled.UnfoldMore,
+                if (tall) tr("Pistes moins hautes") else tr("Pistes plus hautes"), "timeline_height", on = tall,
+            ) { setTall(!tall) }
+            if (openHelp != null) HelpIcon(openHelp)
         }
-        ToolIcon(
-            if (tall) Icons.Filled.UnfoldLess else Icons.Filled.UnfoldMore,
-            if (tall) tr("Pistes moins hautes") else tr("Pistes plus hautes"), "timeline_height", on = tall,
-        ) { setTall(!tall) }
-        if (openHelp != null) HelpIcon(openHelp)
     }
 }
 
@@ -768,7 +855,8 @@ private fun TimelineTools(
 private fun ZoomIcons(view: TimelineView, scroller: TimelineScroller, songBars: Int, minPx: Float, maxPx: Float, zoomAnchor: () -> Float) {
     ToolIcon(Icons.Filled.ZoomIn, tr("Zoomer"), "timeline_zoom_in") { scroller.zoomBy(1.6f, minPx, maxPx, zoomAnchor) }
     ToolIcon(Icons.Filled.ZoomOut, tr("Dézoomer"), "timeline_zoom_out") { scroller.zoomBy(1f / 1.6f, minPx, maxPx, zoomAnchor) }
-    ToolIcon(Icons.Filled.ZoomOutMap, tr("Voir tout le morceau"), "timeline_fit") {
+    // Lit while the whole song is already on the screen (P-g9: a touch then changes nothing, and says so).
+    ToolIcon(Icons.Filled.ZoomOutMap, tr("Voir tout le morceau"), "timeline_fit", on = songOnScreen(view, songBars)) {
         scroller.fit((view.viewport / (songBars.coerceAtLeast(1) + 1)).coerceIn(minPx, maxPx))
     }
 }
@@ -778,24 +866,40 @@ private fun HelpIcon(open: () -> Unit) = ToolIcon(Icons.AutoMirrored.Filled.Help
 
 /** A switch of the tool line: an icon and a word, lit in the accent when on. */
 @Composable
-private fun ToolPill(label: String, on: Boolean, tag: String, icon: ImageVector, toggle: () -> Unit) {
+private fun ToolPill(label: String, on: Boolean, tag: String, icon: ImageVector, iconOnly: Boolean = false, toggle: () -> Unit) {
     Row(
-        Modifier.heightIn(min = 40.dp).clip(RoundedCornerShape(20.dp))
+        Modifier.heightIn(min = 40.dp).then(if (iconOnly) Modifier.widthIn(min = 44.dp) else Modifier).clip(RoundedCornerShape(20.dp))
             .background(if (on) Neon.Cyan.copy(alpha = 0.22f) else Neon.SurfaceHigh.copy(alpha = 0.55f))
-            .clickable(onClick = toggle).semantics { selected = on }.padding(start = 8.dp, end = 12.dp).testTag(tag),
+            .clickable(onClick = toggle).semantics { selected = on; if (iconOnly) contentDescription = label }
+            .padding(start = if (iconOnly) 0.dp else 8.dp, end = if (iconOnly) 0.dp else 12.dp).testTag(tag),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = if (iconOnly) Arrangement.Center else Arrangement.spacedBy(6.dp),
     ) {
-        Icon(icon, contentDescription = null, tint = if (on) Neon.Cyan else Neon.TextSecondary, modifier = Modifier.size(18.dp))
-        Text(label, style = MaterialTheme.typography.labelLarge, color = if (on) Neon.Cyan else Neon.TextPrimary, maxLines = 1)
+        Icon(icon, contentDescription = null, tint = if (on) Neon.Cyan else Neon.TextSecondary, modifier = Modifier.size(if (iconOnly) 22.dp else 18.dp))
+        if (!iconOnly) Text(label, style = MaterialTheme.typography.labelLarge, color = Neon.TextPrimary, maxLines = 1)
     }
 }
 
-/** A button of the tool line: an icon alone, 48 dp, lit when [on]. */
+/**
+ * A part's flag names, longest first: « A · Refrain ×4 », « A · Refrain », « Refrain », « A » (F41-B, SEA-51: the
+ * flag draws the first that fits, so a zoomed-out song still reads its parts).
+ */
+internal fun flagTitleChoices(title: String): List<String> {
+    val base = title.substringBefore(" ×").substringBefore(" ≈").trim()
+    val letter = base.substringBefore(" · ", base)
+    val label = base.substringAfter(" · ", "")
+    return listOf(title, base, label, letter).filter { it.isNotEmpty() }.distinct()
+}
+
+/** The whole song is on the screen: no scroll, and its bars fit in the grid's width. */
+internal fun songOnScreen(view: TimelineView, songBars: Int): Boolean =
+    view.viewport > 0f && view.scrollX < 1f && songBars.coerceAtLeast(1) * view.barPx <= view.viewport + 1f
+
+/** A button of the tool line: an icon alone, 48 dp, lit (and said selected) when [on]; null: never lit. */
 @Composable
-private fun ToolIcon(icon: ImageVector, description: String, tag: String, on: Boolean = false, onClick: () -> Unit) {
-    IconButton(onClick = onClick, modifier = Modifier.testTag(tag)) {
-        Icon(icon, contentDescription = description, tint = if (on) Neon.Cyan else Neon.TextPrimary)
+private fun ToolIcon(icon: ImageVector, description: String, tag: String, on: Boolean? = null, onClick: () -> Unit) {
+    IconButton(onClick = onClick, modifier = Modifier.testTag(tag).then(if (on != null) Modifier.semantics { selected = on } else Modifier)) {
+        Icon(icon, contentDescription = description, tint = if (on == true) Neon.Cyan else Neon.TextPrimary)
     }
 }
 
@@ -819,7 +923,7 @@ private fun TimelineHelp(close: () -> Unit) {
                 ).forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
             }
         },
-        confirmButton = { TextButton(onClick = close) { Text(tr("Compris")) } },
+        confirmButton = { TextButton(onClick = close) { Text(tr("Compris"), color = Neon.TextPrimary) } },
     )
 }
 
@@ -864,7 +968,7 @@ private fun timelinePalette(): TimelinePalette {
 @Composable
 private fun TimelineBody(
     ui: TimelineUi, actions: TimelineActions, view: TimelineView, scroller: TimelineScroller, showLanes: Boolean, tall: Boolean,
-    headerW: Dp, minPx: Float, maxPx: Float, modifier: Modifier,
+    headerW: Dp, minPx: Float, maxPx: Float, roomy: Boolean, modifier: Modifier,
 ) = com.pocketstudio.ui.LeftToRight {
     val p = ui.project
     val spans = remember(p) { p.partSpans }
@@ -881,7 +985,7 @@ private fun TimelineBody(
     val colors = timelinePalette()
     val density = LocalDensity.current
     BoxWithConstraints(modifier) {
-        val rowH = timelineRowHeight(maxHeight - RULER_H - 2.dp, lines.count { it.row != null }, lines.count { it.lane != null }, tall)
+        val rowH = timelineRowHeight(maxHeight - RULER_H - 2.dp, lines.count { it.row != null }, lines.count { it.lane != null }, tall, roomy)
         val lineHeights = remember(lines, rowH, density) { FloatArray(lines.size) { with(density) { lines[it].height(rowH).toPx() } } }
         val lineTops = remember(lineHeights) { FloatArray(lineHeights.size).also { t -> for (i in 1 until t.size) t[i] = t[i - 1] + lineHeights[i - 1] } }
         val totalHeight = lines.fold(0.dp) { a, l -> a + l.height(rowH) }
@@ -945,12 +1049,31 @@ private fun RulerCorner(width: Dp, colors: TimelinePalette) {
         }.padding(start = 12.dp),
     ) {
         Box(Modifier.height(BAND_H), contentAlignment = Alignment.CenterStart) {
-            Text(tr("Parties"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 1)
+            RulerLabel(tr("Parties"), BAND_H)
         }
         Box(Modifier.height(BARS_H), contentAlignment = Alignment.CenterStart) {
-            Text(tr("Mesures"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 1)
+            RulerLabel(tr("Mesures"), BARS_H)
         }
     }
+}
+
+/**
+ * REV-248 (L35): the ruler's bands keep their height (the canvas draws the parts and the bars in them), so a large
+ * font, or a script with taller lines (Arabic, Chinese), shrinks the corner's label just enough to stay in its band.
+ */
+@Composable
+private fun RulerLabel(text: String, band: Dp) {
+    val style = MaterialTheme.typography.labelSmall
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val bandPx = with(LocalDensity.current) { band.toPx() }
+    val tall = remember(text, style, measurer) { measurer.measure(text, style, maxLines = 1).size.height.toFloat() }
+    // A hair under the band: the line's height is not exactly linear in the font's size.
+    val room = (bandPx / tall.coerceAtLeast(1f)) * 0.97f
+    val fitted = if (room >= 1f) style else style.copy(
+        fontSize = style.fontSize * room,
+        lineHeight = if (style.lineHeight.isSp) style.lineHeight * room else style.lineHeight,
+    )
+    Text(text, style = fitted, color = Neon.TextSecondary, maxLines = 1)
 }
 
 /** A track's header: its colour, its name, M and S (its mixer channel); on one line when [wide] and low. */
@@ -1051,7 +1174,8 @@ private fun LaneHeader(lane: TimelineLane, color: Color, colors: TimelinePalette
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Icon(Icons.AutoMirrored.Filled.ShowChart, contentDescription = null, tint = color, modifier = Modifier.size(16.dp))
-        Text(lane.label, style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 14.sp)
+        // One line, read whole: a long curve name (« 303 Coupure » at 130 %) gets smaller, down to 7 sp, before it is cut.
+        com.pocketstudio.ui.FitText(lane.label, Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary, min = 7.sp)
     }
 }
 
@@ -1093,6 +1217,8 @@ private fun TimelineRuler(
     var dragStartX by remember { mutableFloatStateOf(0f) }
     // Phase 36: a long press on a part's flag, released without sliding, opens its sheet.
     var sheetFor by remember { mutableStateOf<Int?>(null) }
+    var renaming by remember { mutableStateOf<Int?>(null) }
+    var insertingAfter by remember { mutableStateOf<Int?>(null) }
     val slop = with(LocalDensity.current) { 12.dp.toPx() }
     val bandPx = with(LocalDensity.current) { BAND_H.toPx() }
     fun partAt(x: Float): Int {
@@ -1107,8 +1233,8 @@ private fun TimelineRuler(
     }
     Canvas(
         modifier
-            // One detector for the three gestures, so they never race: a touch plays from the part
-            // there; a long press then a slide moves a part (on the flags) or loops over parts (on
+            // One detector for the three gestures, so they never race: a touch on a flag opens its
+            // part's sheet, on the bars plays from the part there; a long press then a slide moves a part (on the flags) or loops over parts (on
             // the bars); a long press let go where it was opens the part's sheet (on the flags).
             .pointerInput(Unit) {
                 awaitEachGesture {
@@ -1117,10 +1243,12 @@ private fun TimelineRuler(
                     if (long == null) {
                         val up = currentEvent.changes.firstOrNull { it.id == down.id }
                         if (up != null && up.changedToUp() && !up.isConsumed) {
-                            // A touch on the ruler plays from the part there (the song moves on at part boundaries).
+                            // A touch on a part's flag selects it (its sheet opens, nothing plays: P-g8); on the
+                            // bars, it plays from the part there (the song moves on at part boundaries).
                             val stepPx = view.barPx / view.stepsPerBar
                             val i = latestUi.project.partAtStep(((view.scrollX + down.position.x) / stepPx).toInt())
-                            if (i >= 0) latestActions.playPart(i)
+                            if (i >= 0 && down.position.y < bandPx) sheetFor = i
+                            else if (i >= 0) latestActions.playPart(i)
                         }
                         return@awaitEachGesture
                     }
@@ -1213,8 +1341,11 @@ private fun TimelineRuler(
             // The pole down through the bars.
             drawLine(c.copy(alpha = 0.85f), Offset(left + 0.75.dp.toPx(), flagTop), Offset(left + 0.75.dp.toPx(), h), 1.5.dp.toPx())
             val title = p.sceneTitle(part.scene) + (if (part.bars == null && part.repeats > 1) " ×${part.repeats}" else "") + (if (part.mixed) " ≈" else "")
-            val layout = flagLabels.get(title)
             val room = right - left - 3.dp.toPx()
+            // F41-B (SEA-51): zoomed out, the flag says the longest of its names that fits (« Refrain », then « A »).
+            val pad = 14.dp.toPx()
+            val choices = flagTitleChoices(title)
+            val layout = choices.firstNotNullOfOrNull { t -> flagLabels.get(t).takeIf { it.size.width + pad <= room } } ?: flagLabels.get(choices.last())
             val flagW = minOf(layout.size.width + 14.dp.toPx(), room)
             if (flagW >= 10.dp.toPx()) {
                 // Sticky: while the part is on the screen its flag stays at the left edge.
@@ -1259,18 +1390,29 @@ private fun TimelineRuler(
         if (sheet == null) {
             LaunchedEffect(Unit) { sheetFor = null }
         } else {
-            val full = p.song.size >= SongPart.MAX_PARTS
             PartSheet(
-                sheet, onIntent = { actions.partIntent(i, it) }, close = { sheetFor = null },
-                more = PartMoreActions(
-                    whatPlays = { p.song.getOrNull(i)?.let { actions.whatPlays(it.scene) } },
-                    moveUp = if (i > 0) ({ actions.movePart(i, i - 1) }) else null,
-                    moveDown = if (i < p.song.lastIndex) ({ actions.movePart(i, i + 1) }) else null,
-                    duplicate = if (!full) ({ actions.duplicatePart(i) }) else null,
-                    remove = { actions.removePart(i) },
+                sheet, onIntent = { val next = it.sheetIndexAfter(p, i); actions.partIntent(i, it); sheetFor = if (it == PartIntent.EditAll) null else next; if (it == PartIntent.EditAll) editAllOf(ui, i, actions) }, close = { sheetFor = null },
+                more = timelinePartMore(
+                    p, i, actions, rename = { renaming = p.song.getOrNull(i)?.scene }, copied = LocalTimelineCopied.current,
+                    insertAfter = { sheetFor = null; insertingAfter = i },
                 ),
+                project = p,
             )
         }
+    }
+    insertingAfter?.let { i ->
+        TimelineScenePicker(
+            title = tr("Insérer après la partie %d", i + 1), p = p, current = -1,
+            onPick = { scene -> actions.insertPart(i + 1, scene); insertingAfter = null },
+            onDismiss = { insertingAfter = null },
+        )
+    }
+    renaming?.let { scene ->
+        RenameSceneDialog(
+            scene, p.scenes.getOrNull(scene)?.label.orEmpty(),
+            onDone = { label -> actions.renameScene?.invoke(scene, label); renaming = null },
+            onDismiss = { renaming = null },
+        )
     }
 }
 
@@ -1341,7 +1483,7 @@ private fun TimelineGrid(
                 .spot("timeline_grid", tr("2 touches : ouvrir"))
                 .testTag("timeline_grid")
                 .semantics {
-                    contentDescription = tr("Ligne du temps : %1\$s, %2\$s", trCount(p.song.size, "1 partie", "%d parties"), trCount(ui.rows.size, "1 piste", "%d pistes"))
+                    contentDescription = tr("Ligne du temps : %1\$s, %2\$s", songCountWords(p.song), trCount(ui.rows.size, "1 piste", "%d pistes"))
                     // Audit final (22): each clip within TalkBack's reach (the grid is drawn, not made of nodes).
                     customActions = timelineActions(ui.rows.filter { Remix.stemOfKey(it.key) == null }, p.song.size, latestActions)
                 },
@@ -1396,7 +1538,7 @@ private fun TimelineGrid(
                     val cl = left + gap
                     val cw = (right - left - 2 * gap).coerceAtLeast(1f)
                     val color = trackColors[row.key] ?: row.color
-                    if (!part.plays(row.key)) {
+                    if (!part.shows(row.key)) {
                         // Silent here: a dashed outline, the empty slot it would fill.
                         drawRoundRect(color.copy(alpha = 0.05f), Offset(cl, top), Size(cw, h), radius)
                         drawRoundRect(color.copy(alpha = 0.32f), Offset(cl, top), Size(cw, h), radius, style = dashed)
@@ -1445,12 +1587,11 @@ private fun TimelineGrid(
                     // What it plays, drawn small, repeated over the part (from where it carries on).
                     val bodyTop = top + strip + 3.dp.toPx()
                     val bodyH = (h - strip - 6.dp.toPx()).coerceAtLeast(2f)
-                    if (stepPx >= 0.5f) {
-                        val preview = previews.getOrPut(scene to row.key) { p.clipPreview(scene, row.key) }
-                        if (!preview.isEmpty) {
-                            clipRect(left = cl, top = top, right = cl + cw, bottom = top + h) {
-                                drawPreview(preview, part.fromBars(row.key) * view.stepsPerBar, sp.steps, left, stepPx, bodyTop, bodyH, w, ink)
-                            }
+                    // T17-97: at any zoom (a long song drew nothing at all), the smallest ones a band.
+                    val preview = previews.getOrPut(scene to row.key) { p.clipPreviewInSteps(scene, row.key) }
+                    if (!preview.isEmpty) {
+                        clipRect(left = cl, top = top, right = cl + cw, bottom = top + h) {
+                            drawPreview(preview, part.fromBars(row.key) * view.stepsPerBar, sp.steps, left, stepPx, bodyTop, bodyH, w, ink)
                         }
                     }
                     // The repeats: soft dividers through the body.
@@ -1533,7 +1674,7 @@ private fun TimelineGrid(
                     val r = CLIP_RADIUS.toPx()
                     lines.forEachIndexed { li, line ->
                         val row = line.row ?: return@forEachIndexed
-                        if (!part.plays(row.key)) return@forEachIndexed
+                        if (!part.shows(row.key)) return@forEachIndexed
                         val color = trackColors[row.key] ?: row.color
                         val top = lineTops[li] + padV
                         val h = lineHeights[li] - 2 * padV
@@ -1565,7 +1706,7 @@ private fun DrawScope.drawPreview(
 ) {
     val loop = preview.steps.coerceAtLeast(1)
     // Zoomed far out the marks would be too small to read (and thousands to draw): one soft band instead.
-    if (loop * stepPx < 20.dp.toPx()) {
+    if (loop * stepPx < 12.dp.toPx()) {
         val x = left.coerceAtLeast(0f)
         val end = minOf(left + partSteps * stepPx, width)
         if (end > x) drawRect(ink.copy(alpha = 0.28f), Offset(x, top + height * 0.36f), Size(end - x, height * 0.28f))
@@ -1577,9 +1718,7 @@ private fun DrawScope.drawPreview(
     val tickW = (stepPx * 0.5f).coerceIn(1.5.dp.toPx(), 3.dp.toPx())
     val tickH = (rowGap * 0.72f).coerceIn(2.dp.toPx(), 12.dp.toPx())
     val bar = (height / 9f).coerceIn(2.dp.toPx(), 5.dp.toPx())
-    var base = -(fromSteps % loop)
-    var guard = 0
-    while (base < partSteps && guard++ < 4096) {
+    for (base in previewPasses(fromSteps, partSteps, loop, left, stepPx, width)) {
         val loopLeft = left + base * stepPx
         // Loops wholly off the screen are skipped.
         if (loopLeft + loop * stepPx >= 0f && loopLeft <= width) {
@@ -1604,8 +1743,26 @@ private fun DrawScope.drawPreview(
             }
             line?.let { drawPath(it, ink.copy(alpha = 0.35f), style = Stroke(1.dp.toPx())) }
         }
-        base += loop
     }
+}
+
+/**
+ * The passes of a [loop] of steps over a part of [partSteps] steps whose clip starts at [left], the track
+ * [fromSteps] into its loop: each pass's first step (negative for the one it carries on into).
+ */
+internal fun previewPasses(fromSteps: Int, partSteps: Int, loop: Int, left: Float, stepPx: Float, width: Float): IntProgression {
+    val start = -(fromSteps % loop)
+    var first = start
+    var last = minOf(partSteps - 1, start + 4095 * loop)
+    if (stepPx > 0f && left.isFinite() && width.isFinite()) {
+        // Only the passes on screen (phase 32, REVIEW: a long loop zoomed in walked them all), one
+        // spare pass on each side for the rounding.
+        val skip = floor((-left / stepPx - start) / loop.toDouble()).toLong() - 1
+        val upTo = floor(((width - left) / stepPx - start) / loop.toDouble()).toLong() + 1
+        if (skip > 0) first = (start + minOf(skip, Int.MAX_VALUE.toLong() / loop) * loop).toInt().coerceAtMost(partSteps)
+        last = minOf(partSteps.toLong() - 1, start + upTo.coerceAtLeast(-1) * loop).toInt()
+    }
+    return IntProgression.fromClosedRange(first, maxOf(last, first - 1), loop)
 }
 
 /**
@@ -1644,6 +1801,8 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
     var picking by remember { mutableStateOf<String?>(null) }
     var inserting by remember { mutableStateOf(false) }
     var sheet by remember { mutableStateOf(false) }
+    var renaming by remember { mutableStateOf<Int?>(null) }
+    val copied = LocalTimelineCopied.current
     val sheetUi = partSheetUi(p, m.part)
     // A stem's line stands for its song (on or off in a part, opened on its card).
     val key = m.key?.let { if (Remix.stemOfKey(it) != null) SongPart.REMIX else it }
@@ -1651,7 +1810,7 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
     val songBar = (p.partSpans.getOrNull(m.part)?.start ?: 0) / p.stepsPerBar
     val cutAt = p.splitBar(m.part, m.bar.coerceAtLeast(1))
     Box(Modifier.offset { IntOffset(m.x.roundToInt(), m.y.roundToInt()) }.size(1.dp)) {
-        ScaledDropdownMenu(expanded = picking == null && !inserting && !sheet, onDismissRequest = close) {
+        ScaledDropdownMenu(expanded = picking == null && !inserting && !sheet && renaming == null, onDismissRequest = close) {
             val trackName = ui.rows.firstOrNull { it.key == key }?.name?.let(DefaultNames::shown)
             Text(
                 tr("Partie %d", m.part + 1) + " · " + p.sceneTitle(part.scene) + (trackName?.let { " · $it" } ?: ""),
@@ -1698,7 +1857,7 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
             )
             DropdownMenuItem(
                 text = { Text(tr("Dupliquer la partie")) }, leadingIcon = { Icon(Icons.Filled.ContentCopy, null) }, enabled = !full,
-                onClick = { close(); actions.duplicatePart(m.part) }, modifier = Modifier.testTag("tl_duplicate"),
+                onClick = { close(); copied(m.part); actions.duplicatePart(m.part) }, modifier = Modifier.testTag("tl_duplicate"),
             )
             DropdownMenuItem(
                 text = { Text(tr("Insérer une partie après…")) }, leadingIcon = { Icon(Icons.Filled.Add, null) }, enabled = !full,
@@ -1749,7 +1908,25 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
         )
     }
     if (sheet && sheetUi != null) {
-        PartSheet(sheetUi, onIntent = { actions.partIntent(m.part, it) }, close = close)
+        // F41-B (SEA-50): a long press gives the Morceau list's sheet, Renommer and Insérer après included.
+        PartSheet(
+            sheetUi, onIntent = { actions.partIntent(m.part, it); if (it == PartIntent.EditAll) { close(); editAllOf(ui, m.part, actions, key) } },
+            close = { sheet = false; if (renaming == null && !inserting) close() },
+            more = timelinePartMore(
+                p, m.part, actions, rename = { sheet = false; renaming = part.scene }, copied = copied,
+                insertAfter = { sheet = false; inserting = true },
+                // The menu stays on the part it was opened on: a move there would leave the sheet on its neighbour.
+                moves = false,
+            ),
+            project = p,
+        )
+    }
+    renaming?.let { scene ->
+        RenameSceneDialog(
+            scene, p.scenes.getOrNull(scene)?.label.orEmpty(),
+            onDone = { label -> actions.renameScene?.invoke(scene, label); renaming = null; close() },
+            onDismiss = { renaming = null; close() },
+        )
     }
     if (inserting) {
         TimelineScenePicker(
@@ -1829,12 +2006,25 @@ private fun TimelineScenePicker(title: String, p: Project, current: Int, onPick:
                         border = if (i == current) androidx.compose.foundation.BorderStroke(2.dp, Neon.Cyan) else androidx.compose.foundation.BorderStroke(1.dp, Neon.Outline),
                         modifier = Modifier.heightIn(min = 48.dp).testTag("tl_pick_$i"),
                     ) {
-                        Text(p.sceneTitle(i), maxLines = 1, softWrap = false)
+                        Text(p.sceneTitle(i), color = Neon.TextPrimary, maxLines = 1, softWrap = false)
                     }
                 }
             }
         },
         confirmButton = {},
-        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Annuler")) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Annuler"), color = Neon.TextPrimary) } },
     )
+}
+
+/**
+ * SEA-12 (MORCEAU-7): how many parts a song has, in the share sheet's words (CS-8): « 19 passages · 9 parties
+ * différentes » when parts come back, « 3 parties » otherwise, so every screen gives the same count.
+ */
+internal fun songCountWords(song: List<SongPart>): String {
+    val parts = song.map { it.scene }.distinct().size
+    return if (song.size > parts) {
+        trCount(song.size, "1 passage", "%d passages") + " · " + trCount(parts, "1 partie différente", "%d parties différentes")
+    } else {
+        trCount(parts, "1 partie", "%d parties")
+    }
 }

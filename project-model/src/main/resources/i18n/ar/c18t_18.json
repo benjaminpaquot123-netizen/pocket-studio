@@ -1,0 +1,11 @@
+{
+  "Plus de place : cette piste a déjà toutes les notes qu'elle peut contenir.": "لم يعد هناك مكان: في هذا المسار كل النوتات التي يتسع لها.",
+  "Plus de place : la boucle est déjà à sa longueur maximale.": "لم يعد هناك مكان: التكرار في أقصى طول له.",
+  "La boucle s'est allongée pour que tout y tienne : %s.": "طال التكرار ليتسع كل شيء: %s.",
+  "Boucle plus courte": "تكرار أقصر",
+  "Boucle plus longue": "تكرار أطول",
+  "Déplacer les notes plus tôt": "تقديم النوتات",
+  "Déplacer les notes plus tard": "تأخير النوتات",
+  "Pour coller ailleurs : touche un numéro de mesure.": "للصق في مكان آخر: المس رقم مازورة.",
+  "Notes mises dans la gamme.": "وُضعت النوتات في السلّم."
+}

@@ -11,10 +11,19 @@ import com.pocketstudio.ui.Help
  * that names the controls it explains (HelpCoverageTest checks every control of those screens has one).
  */
 object ScreenHelp {
+    // --- The song's pads card (RESTES-1, CMA-97: not the Pad Live screen's words of [Glossary.LIVE_PADS]) ---
+    val LIVE_PADS_CARD: Help get() = Help(
+        tr("Pads"),
+        tr("Touche un pad pour lancer son son, retouche-le pour l'arrêter. Tout reste calé sur le temps."),
+    )
     // --- Pad Live ---
+    /**
+     * AIDE-SYNTH-1, DIALOG-137: names the buttons on screen (the pack button shows the style's name, « Annuler » only
+     * shows under the pads after a swap).
+     */
     val PADLIVE_PAGES: Help get() = Help(
         tr("Pages et packs"),
-        tr("Pad Live a 4 pages de 16 pads, A à D : touche une lettre pour changer de page. « Pack » remplit la page affichée avec les sons d'un style ; « Annuler » la remet comme avant. L'étoile « Défi » lance un défi."),
+        tr("Pad Live a 4 pages de 16 pads, A à D : touche une lettre pour changer de page. Le bouton au nom du style (▾) remplit la page affichée avec les sons d'un autre style. Juste après, « Annuler » apparaît sous les pads quelques secondes et remet la page comme avant. L'étoile « Défi » lance un défi."),
     )
     val PADLIVE_EFFECTS: Help get() = Help(
         tr("Jouer les effets live"),
@@ -77,7 +86,7 @@ object ScreenHelp {
         tr("Outils de coupe"),
         tr("Place la tête orange ou écoute, puis : Couper ici coupe à cet endroit, Début et Fin raccourcissent le bout, Enlever le retire, Boucle le fait tourner. Pince la vue pour zoomer.") +
             // Audit ultra round 3, zone 1, n° 9: how a piece is chosen, said where the tools are.
-            " " + tr("Touche le numéro d'un bout, en haut de la courbe, pour le choisir, puis mets-le sur un pad ou une piste."),
+            " " + tr("Touche le numéro d'un bout, en haut de la courbe, pour le choisir, puis mets-le sur un pad ou dans le morceau."),
     )
     val CUT_BOUT: Help get() = Help(
         tr("Un bout"),
@@ -85,7 +94,7 @@ object ScreenHelp {
     )
     val CUT_SEND: Help get() = Help(
         tr("Mettre les bouts sur…"),
-        tr("Coche les bouts que tu veux, puis mets-les : sur les pads (un par pad), dans le Live, dans « Garder » (ta bibliothèque) ou sur une piste du morceau."),
+        tr("Coche les bouts que tu veux, puis mets-les : « Sur un pad » (un par pad), « Dans le morceau » ou « Dans le Live ». Chaque bout coupé est déjà rangé dans l'atelier."),
     )
 
     // --- Master pro and the file ---
@@ -102,6 +111,28 @@ object ScreenHelp {
                 "Le volume visé, en LUFS : plus près de 0, plus fort. Une cible par projet, la même dans Mix et au partage. Auto (%1\$s LUFS, ton style) et Club (%2\$s LUFS) se mesurent sur le passage le plus fort ; Streaming (−14 LUFS), Apple Music (−16) et Libre sur tout le morceau. Si le son devait s'écraser, l'appli s'arrête avant et le dit.",
                 t.formatTarget(styleLufs), t.formatTarget(t.clubLufs(styleLufs)),
             ),
+        )
+    }
+
+    /**
+     * DIALOG-139: « Volume visé » where one exports, whose chips are fewer than Mix's: names only [offered], the
+     * targets with a chip there. SEA-59: a [loop] exported alone is measured on the loop, not on the song.
+     */
+    fun exportTarget(styleLufs: Float, offered: List<com.pocketstudio.model.TargetChoice>, loop: Boolean): Help = com.pocketstudio.model.LoudnessTargets.let { t ->
+        val whole = offered.mapNotNull {
+            when (it) {
+                com.pocketstudio.model.TargetChoice.STREAMING -> tr("Streaming (−14 LUFS)")
+                com.pocketstudio.model.TargetChoice.APPLE -> tr("Apple Music (−16)")
+                com.pocketstudio.model.TargetChoice.FREE -> tr("Libre")
+                else -> null
+            }
+        }.reduce { a, b -> tr("%s et %s", a, b) }
+        val auto = t.formatTarget(styleLufs)
+        val club = t.formatTarget(t.clubLufs(styleLufs))
+        Help(
+            tr("Volume visé"),
+            if (loop) tr("Le volume visé, en LUFS : plus près de 0, plus fort. Une cible par projet, la même dans Mix et au partage. Auto (%1\$s LUFS, ton style) et Club (%2\$s LUFS) se mesurent sur le passage le plus fort ; %3\$s sur toute la boucle. Si le son devait s'écraser, l'appli s'arrête avant et le dit.", auto, club, whole)
+            else tr("Le volume visé, en LUFS : plus près de 0, plus fort. Une cible par projet, la même dans Mix et au partage. Auto (%1\$s LUFS, ton style) et Club (%2\$s LUFS) se mesurent sur le passage le plus fort ; %3\$s sur tout le morceau. Si le son devait s'écraser, l'appli s'arrête avant et le dit.", auto, club, whole),
         )
     }
     val MASTER_CEILING: Help get() = Help(
@@ -142,7 +173,7 @@ object ScreenHelp {
     )
     val SIMPLE_MIX: Help get() = Help(
         tr("Le Mix simple"),
-        tr("Monte le curseur de ce qui doit s'entendre, baisse ce qui gêne. Sous « Sortie », un mot juge le volume final : « Bien » ou « Fort et propre », c'est prêt à partager ; « Ça sature », baisse la sortie. « Tout à zéro » remet les volumes du départ."),
+        tr("Monte le curseur de ce qui doit s'entendre, baisse ce qui gêne. Sous « Sortie », un mot juge le volume final : « Bien » ou « Fort et propre », c'est prêt à partager ; « Ça sature », baisse la sortie. « Tout remettre à normal » remet les volumes du départ."),
     )
     val MIX_LOOP: Help get() = Help(
         tr("Partie en boucle"),
@@ -151,7 +182,7 @@ object ScreenHelp {
 
     /** Every one (the test checks their length and that each is shown somewhere). */
     val ALL: List<Help> get() = listOf(
-        PADLIVE_PAGES, PADLIVE_EFFECTS, PADLIVE_PLAYED, PADLIVE_MORE, PADLIVE_CHALLENGE, PADLIVE_MODES, PADLIVE_GROUPS, PADLIVE_SHAPE, TEMPO_SET,
+        LIVE_PADS_CARD, PADLIVE_PAGES, PADLIVE_EFFECTS, PADLIVE_PLAYED, PADLIVE_MORE, PADLIVE_CHALLENGE, PADLIVE_MODES, PADLIVE_GROUPS, PADLIVE_SHAPE, TEMPO_SET,
         LIVE_GRID, LIVE_LAUNCH, REMIX_CELL, CUT_AUTO, CUT_TOOLS, CUT_BOUT, CUT_SEND,
         MASTER_TARGET, MASTER_CEILING, MASTER_CHAIN, MASTER_AB, PRO_READINGS, FINAL_FILE, STEMS_SENDS, LAYERS,
         RECORD_KEYS, SIMPLE_MIX, MIX_LOOP,

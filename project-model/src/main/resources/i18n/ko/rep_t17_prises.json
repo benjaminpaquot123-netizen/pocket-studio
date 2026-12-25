@@ -1,0 +1,10 @@
+{
+  "1 phrase sur le pad %s. Pose-la dans Rythme, sur la partie de ton choix.": "패드 %s에 프레이즈 1개. 리듬에서 원하는 파트에 놓으세요.",
+  "Elle n'est encore nulle part : sans place, elle est perdue.": "아직 어디에도 없어요. 자리를 정하지 않으면 사라져요.",
+  "Garder la prise": "테이크 남기기",
+  "Garder ta prise ?": "테이크를 남길까요?",
+  "La boucle s'allonge : %1$s, maintenant %2$d.": "루프가 길어졌어요: %1$s, 이제 %2$d.",
+  "Tes phrases sont sur les pads %s. Pose-les dans Rythme, sur la partie de ton choix.": "프레이즈가 패드 %s에 있어요. 리듬에서 원하는 파트에 놓으세요.",
+  "Tous les pads servent déjà : vide un pad dans Rythme, puis recommence.": "모든 패드가 이미 쓰이고 있어요. 리듬에서 패드 하나를 비운 뒤 다시 해 보세요.",
+  "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet). Pose-le dans Rythme, sur la partie de ton choix.": "“%1$s”이(가) 패드 %3$d의 “%2$s”을(를) 대신해요 (되돌리기 화살표로 복구돼요). 리듬에서 원하는 파트에 놓으세요."
+}

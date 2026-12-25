@@ -7,6 +7,7 @@ import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.fadingHorizontalScroll
 import com.pocketstudio.app.help.Glossary
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -25,6 +26,8 @@ import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.CloudDownload
+import com.pocketstudio.ui.LinkRow
+import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -36,12 +39,26 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.remember
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import com.pocketstudio.ui.fadingEdges
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.PackManifest
 import com.pocketstudio.model.SoundPacks
@@ -84,6 +101,8 @@ class LibraryUi(
     val title: String? = null,
     /** The sound on the target now (« Kick »), marked in the list where it is (null: none). */
     val current: String? = null,
+    /** Remix audit 1215, X2: the workshop's pieces, first of the folders (null: none to offer). */
+    val pieces: PiecesFolderUi? = null,
 )
 
 class LibraryActions(
@@ -136,14 +155,34 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
             val scope = androidx.compose.runtime.rememberCoroutineScope()
             // Audit ultra round 1, n° 12: a pack's « Voir ses sons » puts its name in the search.
             var searchAsked by rememberSaveable { mutableStateOf<String?>(null) }
-            Column(Modifier.weight(1f).verticalScroll(scroll).padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                // Errors and notices at the top, where they are seen (the pack list can be far below).
-                ui.packs.message?.let { Text(it, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("library_message")) }
+            // DIALOG-16 (lot F10): a notice (a sound not ready, a pack's error) floats over the bottom of the list, always
+            // seen, and never pushes the families and the sounds down while a finger is on them.
+            // C18-fichiers-15 and 19: so is what went wrong with the user's own sounds, until the library is left.
+            val trouble by MySoundLibrary.trouble.collectAsState()
+            val context = androidx.compose.ui.platform.LocalContext.current
+            LaunchedEffect(trouble) { if (trouble == MySoundLibrary.Trouble.LIST_DAMAGED) MySoundLibrary.damageTold(context) }
+            // Not when Android only rebuilds the screen (the system's text size changed under the notice).
+            DisposableEffect(Unit) { onDispose { if (!context.isRebuilding()) MySoundLibrary.troubleRead() } }
+            val notice = listOfNotNull(ui.packs.message, trouble?.let(::troubleNotice)).joinToString("\n").ifEmpty { null }
+            // The list ends above the notice, however many lines it takes.
+            var noticeHeight by remember { mutableIntStateOf(0) }
+            val underList = if (notice != null) maxOf(72.dp, with(LocalDensity.current) { noticeHeight.toDp() }) else 12.dp
+            androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
+            Column(
+                Modifier.fillMaxSize().testTag("library_list").verticalScroll(scroll).padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = underList),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
                 ui.packs.readyNote?.let { ReadyLine(it, Modifier.testTag("library_ready")) }
-                // New packs or richer versions published: one touch brings them all.
-                AllPacksNews(ui, actions)
-                // Without its pack, a style has one or two kicks to offer: the pack is proposed first.
-                StylePackOffer(ui, actions)
+                // T15-Hb1: news that comes while one reads (the catalogue downloaded after the opening) never pushes the
+                // list down under the finger: it then goes under the sounds, above the packs.
+                val newsAtTop = rememberSaveable { ui.packs.index is IndexState.Ready }
+                val news: @Composable () -> Unit = {
+                    // New packs or richer versions published: one touch brings them all.
+                    AllPacksNews(ui, actions)
+                    // Without its pack, a style has one or two kicks to offer: the pack is proposed first.
+                    StylePackOffer(ui, actions)
+                }
+                if (newsAtTop) news()
                 // Audit ultra round 1, n° 3 (two testers looked here for their song's voice): the songs separated
                 // on the phone, each one touch from its cut screen (the pieces then come back as sounds).
                 if (ui.songs.isNotEmpty()) SeparatedSongs(ui.songs, actions.cutSong)
@@ -157,9 +196,18 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                     }
                 }
                 val shelves = androidx.compose.runtime.remember(kind, ui.packs.installed, ui.styleId) {
-                    shelvesOf(libraryChoices(kind, ui.packs.installed, ui.styleId), ui.packs.installed, ui.styleId, party = true)
+                    shelvesOf(libraryChoices(kind, ui.packs.installed, ui.styleId), ui.packs.installed, ui.styleId, party = true, kind = kind)
                 }
-                val mine = ui.mine.filter { it.kind == kind }
+                // V1-038: « Ma bibliothèque » holds every kept sound, whatever the family open; that family's first.
+                val mine = ui.mine.sortedBy { it.kind != kind }
+                val mineOfKind = mine.any { it.kind == kind }
+                // The family's last kept sound filed elsewhere or deleted: back to its folders, as when it is opened.
+                var emptied by rememberSaveable(kind) { mutableIntStateOf(0) }
+                var hadMine by remember(kind) { mutableStateOf(mineOfKind) }
+                LaunchedEffect(kind, mineOfKind) {
+                    if (hadMine && !mineOfKind && !ui.startMine) emptied++
+                    hadMine = mineOfKind
+                }
                 // Audit ultra round 2, zone 1, n° 6: the sound on the pad now, marked where it is in the list.
                 val current = androidx.compose.runtime.remember(shelves, mine, ui.current) {
                     ui.current?.let { now ->
@@ -177,20 +225,21 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                             chosen = current, chosenNote = tr("✓ Sur le pad maintenant"),
                             // The user's own sounds of this family found at once, as before (« À moi » first).
                             // « Ma bibliothèque » asked for (a live pad): there even when it is empty, to say so.
-                            start = MINE.takeIf { mine.isNotEmpty() || ui.startMine }, stateKey = "library_$kind",
+                            start = MINE.takeIf { mineOfKind || ui.startMine }, stateKey = "library_${kind}_$emptied",
                             use = tr("Poser"),
                             mine = mine.map { SoundOption(SoundRef.Mine(it.id), it.name) },
-                            mineContent = { MySoundsCard(mine, kind, ui, actions) },
+                            mineContent = { MySoundsCard(mine, null, ui, actions) },
                             // Lot C: the pieces kept from a song in its own folder (« Ma bibliothèque › Boys »).
                             mineGroupOf = { o -> (o.ref as? SoundRef.Mine)?.let { r -> mine.firstOrNull { it.id == r.id }?.origin } },
                             mineContentOf = { some ->
                                 val ids = some.mapNotNull { (it.ref as? SoundRef.Mine)?.id }.toSet()
-                                MySoundsCard(mine.filter { it.id in ids }, kind, ui, actions)
+                                MySoundsCard(mine.filter { it.id in ids }, null, ui, actions)
                             },
                             search = { q -> librarySearch(q, ui, shelves) },
-                            searchMore = { q -> PackOffers(q, ui, actions) },
+                            searchMore = { q -> PackOffers(q, ui, actions) }, morePacks = ui.packs.toDownload.isNotEmpty(),
                             searchAsked = searchAsked,
                             kindOf = { o -> soundKind(o.ref, ui.mine) },
+                            pieces = ui.pieces,
                         ),
                         ShelfBrowserActions(
                             preview = { actions.preview(it.ref) },
@@ -198,18 +247,32 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                             toggleFavorite = { actions.toggleFavorite(it.ref) },
                         ),
                     )
-                    if (shelves.isEmpty() && mine.isEmpty()) {
-                        Text(tr("Aucun son de ce type pour l'instant : télécharge un pack ci-dessous qui en contient."),
+                    if (shelves.isEmpty() && !mineOfKind) {
+                        Text(
+                            // A pack is promised only while some are to come.
+                            if (ui.packs.toDownload.isNotEmpty()) tr("Aucun son de ce type pour l'instant : télécharge un pack ci-dessous qui en contient.")
+                            else tr("Aucun son de ce type pour l'instant."),
                             style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
                     }
                     Text(tr("Touche un son pour l'écouter, « Poser » pour le mettre sur %s.", ui.target),
                         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 }
+                if (!newsAtTop) news()
                 PackList(ui, actions, show = { name ->
                     // Audit ultra round 1, n° 12: a pack on the phone shows its sounds (the search, at the top).
                     searchAsked = name
                     scope.launch { scroll.animateScrollTo(0) }
                 })
+            }
+            notice?.let {
+                Text(
+                    it, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { noticeHeight = it.height }.padding(12.dp)
+                        .background(Neon.Background.copy(alpha = 0.96f), androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+                        .border(1.dp, Neon.Amber.copy(alpha = 0.6f), androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+                        .padding(horizontal = 12.dp, vertical = 10.dp).testTag("library_message"),
+                )
+            }
             }
         }
     }
@@ -235,7 +298,7 @@ private fun PackOffers(query: String, ui: LibraryUi, actions: LibraryActions) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(tr(entry.name))
-                Text(tr("%d sons · %s", entry.sounds, entry.sizeLabel), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                Text("${com.pocketstudio.model.i18n.trCount(entry.sounds, "1 son", "%d sons")} · ${entry.sizeLabel}", style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 if (progress != null) LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth(), color = Neon.Cyan)
             }
             if (progress == null) {
@@ -245,13 +308,13 @@ private fun PackOffers(query: String, ui: LibraryUi, actions: LibraryActions) {
     }
 }
 
-/** « Tes chansons séparées »: each song's « Découper », its stems' pieces then go on the pads or are kept here. */
+/** « Tes chansons séparées »: each song's « Découper », its stems' pieces then go on the pads. */
 @Composable
 private fun SeparatedSongs(songs: List<Pair<String, String>>, cut: (String) -> Unit) {
     NeonCard(accent = com.pocketstudio.app.remix.SONG_COLOR, modifier = Modifier.testTag("library_songs")) {
         SectionLabel(tr("Tes chansons séparées"), color = com.pocketstudio.app.remix.SONG_COLOR)
         Text(
-            tr("Leurs pistes (voix, batterie, basse, le reste) se découpent en bouts pour tes pads ; « Garder » les range ici."),
+            tr("Leurs pistes (voix, batterie, basse, le reste) se découpent en bouts pour tes pads : coupe, puis touche « Sur un pad »."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
         songs.forEach { (id, name) ->
@@ -275,14 +338,17 @@ internal fun libraryKinds(mine: List<com.pocketstudio.model.MySound>): List<Stri
 
 /** A kept sound found by a search: its name (as saved and as shown) or its family's. */
 private fun matches(s: com.pocketstudio.model.MySound, query: String): Boolean {
-    val q = query.trim().lowercase()
+    // DIALOG-12/13 (lot BIBLIO-2): folded as every other search (« cirpma » finds « çırpma »), the kind's everyday words too.
+    val q = com.pocketstudio.model.PackSearch.fold(query)
     if (q.isEmpty()) return false
     val label = SoundPacks.KIND_LABELS[s.kind].orEmpty()
-    return listOf(s.name, com.pocketstudio.model.DefaultNames.shownSample(s.name), label, tr(label)).any { q in it.lowercase() }
+    val names = listOf(s.name, com.pocketstudio.model.DefaultNames.shownSample(s.name), label, tr(label))
+    return names.any { q in com.pocketstudio.model.PackSearch.fold(it) } || q in com.pocketstudio.model.PackSearch.fold(com.pocketstudio.model.PackSearch.everyday(s.kind))
 }
 
-/** « 98 BPM · La mineur · 2,4 s »: what is known of a kept sound. */
+/** « de Boys · 98 BPM · La mineur · 2,4 s »: what is known of a kept sound (A9: the song a piece was cut from first). */
 internal fun mySoundDetails(s: com.pocketstudio.model.MySound): String = listOfNotNull(
+    s.song?.let { tr("de %s", it) },
     s.bpm.takeIf { it > 0 }?.let { "%.0f BPM".format(it) },
     com.pocketstudio.app.remix.SongInfo(root = s.root.takeIf { it in 0..11 }, minor = s.minor).keyLabel,
     tr("%.1f s", s.seconds),
@@ -291,7 +357,7 @@ internal fun mySoundDetails(s: com.pocketstudio.model.MySound): String = listOfN
 /**
  * The user's own sounds, as the app's are shown (the same tiles, in their family's colour), with
  * an « À moi » badge: touch to hear, « Poser » to use, ✎ to rename, file elsewhere or delete.
- * [kind] null: the sounds of several families (a search), each in its own colour.
+ * [kind] null: the sounds of several families (« Ma bibliothèque » whole, a search), each in its own colour.
  */
 @Composable
 private fun MySoundsCard(sounds: List<com.pocketstudio.model.MySound>, kind: String?, ui: LibraryUi, actions: LibraryActions) {
@@ -301,7 +367,8 @@ private fun MySoundsCard(sounds: List<com.pocketstudio.model.MySound>, kind: Str
         val s = sounds.firstOrNull { it.id == id }
         if (s == null) editing = null else MySoundEditor(s, actions, onDone = { editing = null })
     }
-    NeonCard(modifier = Modifier.testTag("library_mine")) {
+    // Tour 9, R9: it lies inside the « Sons » card, so no card of its own (a card in a card took 32 dp off each tile).
+    Column(Modifier.fillMaxWidth().testTag("library_mine"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         SectionLabel(tr("Ma bibliothèque"))
         TileGrid(sounds.size, minTileWidth = 260.dp) { i, m ->
             val s = sounds[i]
@@ -309,23 +376,26 @@ private fun MySoundsCard(sounds: List<com.pocketstudio.model.MySound>, kind: Str
             val ref = SoundRef.Mine(s.id)
             val playing = ui.playing == ref
             SoundTile(
-                title = com.pocketstudio.model.DefaultNames.shownSample(s.name), icon = if (playing) Icons.Filled.GraphicEq else look.icon,
+                // A9 (audit remix 1215): a piece's name without its song, « de <chanson> » said under it.
+                title = com.pocketstudio.model.DefaultNames.shownSample(s.shortName), icon = if (playing) Icons.Filled.GraphicEq else look.icon,
                 accent = look.color, selected = playing, onClick = { actions.preview(ref) },
-                subtitle = if (playing) tr("En écoute… touche pour arrêter") else mySoundDetails(s),
-                badge = tr("À moi"),
+                // Tour 9, R9: « À moi » starts the line under the name (a pill beside it took a third of the name's room).
+                subtitle = tr("À moi") + " · " + if (playing) tr("En écoute… touche pour arrêter") else mySoundDetails(s),
                 trailing = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    // Tour 9, R9 (audit remix 1215): the pencil over « Poser », not beside it, so a 30-letter name keeps
+                    // two lines of room in the tile.
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         IconButton(onClick = { editing = s.id }, modifier = Modifier.testTag("library_mine_edit_$i")) {
                             Icon(Icons.Filled.Edit, contentDescription = tr("Modifier %s", com.pocketstudio.model.DefaultNames.shownSample(s.name)), tint = Neon.TextSecondary)
                         }
-                        FilledTonalButton(onClick = { actions.use(SoundOption(ref, s.name)) }, modifier = Modifier.pressScale().testTag("library_mine_use_$i")) { Text(tr("Poser")) }
+                        FilledTonalButton(onClick = { actions.use(SoundOption(ref, s.name)) }, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp),
+                            modifier = Modifier.pressScale().testTag("library_mine_use_$i")) { Text(tr("Poser"), maxLines = 1) }
                     }
                 },
                 modifier = m.testTag("library_mine_$i"),
             )
         }
-        Text(tr("Touche un son pour l'écouter, « Poser » pour le mettre sur %s.", ui.target),
-            style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+        // Tour 9, R9: « Touche un son pour l'écouter… » is said once, under the whole « Sons » card that holds this one.
     }
 }
 
@@ -346,27 +416,42 @@ internal fun MySoundEditor(s: com.pocketstudio.model.MySound, actions: LibraryAc
             label = { Text(tr("Nom")) }, modifier = Modifier.fillMaxWidth().testTag("library_mine_name"),
         )
         Text(tr("Famille"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary)
-        Row(Modifier.fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        // V1-167: the row opens on the sound's own family (the twentieth of the row for a noise).
+        val families = rememberScrollState()
+        var ownAt by remember(s.id) { mutableStateOf<Int?>(null) }
+        val before = with(LocalDensity.current) { 40.dp.roundToPx() }
+        val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+        LaunchedEffect(ownAt) { ownAt?.let { families.scrollTo((it - before).coerceAtLeast(0)) } }
+        Row(Modifier.fadingEdges(families).horizontalScroll(families), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             com.pocketstudio.model.MySounds.KINDS.forEach { k ->
                 val label = SoundPacks.KIND_LABELS.getValue(k)
                 val look = SoundLooks.of(k)
-                FamilyChip(tr(label), look.icon, look.color, selected = kind == k, onClick = { kind = k }, modifier = Modifier.testTag("library_mine_kind_$k"))
+                FamilyChip(tr(label), look.icon, look.color, selected = kind == k, onClick = { kind = k },
+                    modifier = (if (k == s.kind) Modifier.onGloballyPositioned {
+                        // How far from the row's start: its right end in Arabic, where a scroll of 0 is.
+                        val left = it.positionInParent().x.toInt()
+                        if (ownAt == null) ownAt = if (rtl) (it.parentLayoutCoordinates?.size?.width ?: 0) - left - it.size.width else left
+                    } else Modifier)
+                        .testTag("library_mine_kind_$k"))
             }
         }
         Text(mySoundDetails(s), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = { deleting = true }, modifier = Modifier.testTag("library_mine_delete")) { Text(tr("Supprimer"), color = Neon.RedText) }
-            androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
-            TextButton(onClick = onDone, modifier = Modifier.testTag("library_mine_cancel")) { Text(tr("Annuler")) }
-            FilledTonalButton(
-                onClick = {
-                    onDone()
-                    val shown = com.pocketstudio.model.DefaultNames.shownSample(s.name)
-                    if (name.isNotBlank() && name.trim() != shown) actions.renameMine(s.id, name.trim())
-                    if (kind != s.kind) actions.setMineKind(s.id, kind)
-                },
-                modifier = Modifier.testTag("library_mine_save"),
-            ) { Text(tr("Enregistrer")) }
+        // C18-langues-18: a word that does not fit goes down whole, never cut in two.
+        @OptIn(ExperimentalLayoutApi::class)
+        FlowRow(Modifier.fillMaxWidth()) {
+            TextButton(onClick = { deleting = true }, modifier = Modifier.testTag("library_mine_delete")) { Text(tr("Supprimer"), color = Neon.RedText, maxLines = 1, softWrap = false) }
+            FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.End) {
+                TextButton(onClick = onDone, modifier = Modifier.testTag("library_mine_cancel")) { Text(tr("Annuler"), maxLines = 1, softWrap = false) }
+                FilledTonalButton(
+                    onClick = {
+                        onDone()
+                        val shown = com.pocketstudio.model.DefaultNames.shownSample(s.name)
+                        if (name.isNotBlank() && name.trim() != shown) actions.renameMine(s.id, name.trim())
+                        if (kind != s.kind) actions.setMineKind(s.id, kind)
+                    },
+                    modifier = Modifier.testTag("library_mine_save"),
+                ) { Text(tr("Enregistrer"), maxLines = 1, softWrap = false) }
+            }
         }
     }
     if (deleting) {
@@ -382,6 +467,13 @@ internal fun MySoundEditor(s: com.pocketstudio.model.MySound, actions: LibraryAc
             dismissButton = { TextButton(onClick = { deleting = false }) { Text(tr("Annuler")) } },
         )
     }
+}
+
+/** Whether this screen's activity goes away only to come back (a configuration change). */
+private tailrec fun android.content.Context.isRebuilding(): Boolean = when (this) {
+    is android.app.Activity -> isChangingConfigurations
+    is android.content.ContextWrapper -> baseContext.isRebuilding()
+    else -> false
 }
 
 /** The id of the "other sounds of the kit" category. */
@@ -422,7 +514,7 @@ private fun StylePackOffer(ui: LibraryUi, actions: LibraryActions) {
     NeonCard(accent = Neon.Cyan, modifier = Modifier.testTag("library_style_packs")) {
         SectionLabel(tr("Les vrais sons du style"))
         Text(
-            tr("Plus de sons %s : %s (%s), à télécharger seulement si tu veux.", tr(style.name), missing.joinToString(", ") { it.name }, mb(missing.sumOf { it.sizeBytes })),
+            tr("Plus de sons %s : %s (%s), à télécharger seulement si tu veux.", tr(style.name), missing.joinToString(com.pocketstudio.model.i18n.listComma()) { packShown(it.name) }, mb(missing.sumOf { it.sizeBytes })),
             style = MaterialTheme.typography.bodyMedium,
         )
         if (downloading.isNotEmpty()) {
@@ -450,7 +542,7 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, show: (String) -> U
             IndexState.Unavailable -> Text(tr("Aucun pack à télécharger : les sons intégrés sont tous là, prêts à servir."), color = Neon.TextSecondary)
             is IndexState.Failed -> Text(index.message, color = Neon.Amber)
             is IndexState.Ready -> {
-                Text(tr("À télécharger seulement si tu veux ; chaque pack se supprime d'un geste pour libérer la place."),
+                Text(tr("À télécharger seulement si tu veux ; chaque pack peut se supprimer pour libérer la place."),
                     style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 val all = packs.toDownload
                 if (all.isNotEmpty() && packs.queue == null) {
@@ -459,7 +551,9 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, show: (String) -> U
                         modifier = Modifier.pressScale().fillMaxWidth().testTag("library_download_all"),
                     ) {
                         Icon(Icons.Filled.CloudDownload, contentDescription = null)
-                        Text(" " + tr("Tout télécharger (%1\$d packs, %2\$s)", all.size, mb(com.pocketstudio.model.PackCatalog.totalBytes(all))))
+                        val size = mb(com.pocketstudio.model.PackCatalog.totalBytes(all))
+                        // C18-langues-31: one pack left, said in the singular.
+                        Text(" " + if (all.size == 1) tr("Tout télécharger (1 pack, %s)", size) else tr("Tout télécharger (%1\$d packs, %2\$s)", all.size, size))
                     }
                 }
                 index.index.packs.sortedBy { it.name.lowercase() }.forEach { entry ->
@@ -470,8 +564,8 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, show: (String) -> U
                         Column(Modifier.weight(1f)) {
                             Text(tr(entry.name))
                             Text(
-                                if (installed) tr("%d sons · %s sur l'appareil", entry.sounds, mb(ui.sizes[entry.id] ?: entry.sizeBytes))
-                                else tr("%d sons · %s", entry.sounds, entry.sizeLabel),
+                                com.pocketstudio.model.i18n.trCount(entry.sounds, "1 son", "%d sons") + " · " +
+                                    if (installed) tr("%s sur l'appareil", mb(ui.sizes[entry.id] ?: entry.sizeBytes)) else entry.sizeLabel,
                                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
                             )
                             if (outdated) Text(tr("Nouvelle version : plus de sons"), style = MaterialTheme.typography.labelSmall, color = Neon.Acid)
@@ -483,19 +577,28 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, show: (String) -> U
                             outdated && packs.queue == null -> OutlinedButton(onClick = { actions.download(entry.id) }, modifier = Modifier.testTag("library_update_${entry.id}")) {
                                 Text(tr("Mettre à jour"))
                             }
-                            installed -> Row {
-                                // Audit ultra round 1, n° 12: a pack downloaded was nowhere to be found (« Supprimer » only).
-                                TextButton(onClick = { show(entry.name) }, modifier = Modifier.testTag("library_show_${entry.id}")) { Text(tr("Voir ses sons")) }
-                                TextButton(onClick = { deleting = entry.id }, modifier = Modifier.testTag("library_delete_${entry.id}")) {
-                                    Text(tr("Supprimer"), color = Neon.RedText)
-                                }
+                            installed -> TextButton(onClick = { deleting = entry.id }, modifier = Modifier.testTag("library_delete_${entry.id}")) {
+                                Text(tr("Supprimer"), color = Neon.RedText)
                             }
                             else -> OutlinedButton(onClick = { actions.download(entry.id) }, modifier = Modifier.testTag("library_download_${entry.id}")) {
                                 Text(tr("Télécharger"))
                             }
                         }
                     }
+                    // Audit ultra round 1, n° 12: a pack downloaded was nowhere to be found (« Supprimer » only).
+                    // Tour 10, mo27: what opens its sounds is a link row (rule 12), under the pack's line.
+                    if (installed && progress == null && !(outdated && packs.queue == null)) {
+                        LinkRow(
+                            tr("Voir ses sons"), onClick = { show(entry.name) },
+                            modifier = Modifier.testTag("library_show_${entry.id}"), icon = Icons.Filled.LibraryMusic,
+                        )
+                    }
                 }
+                // Some packs' sounds come out of Stable Audio Open: its licence asks for the mention.
+                Text(
+                    "Powered by Stability AI · Stable Audio Open, " + tr("licence Stability AI Community."),
+                    style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, modifier = Modifier.testTag("library_powered"),
+                )
             }
         }
     }
@@ -585,7 +688,10 @@ private fun DownloadAllDialog(ui: LibraryUi, complete: Boolean, onDismiss: () ->
         title = { Text(if (complete) tr("Tout compléter ?") else tr("Tout télécharger ?")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(tr("%1\$d packs, %2\$s en tout. Ils arrivent l'un après l'autre ; si la connexion coupe, ça reprend où ça s'était arrêté.", entries.size, size))
+                Text(
+                    if (entries.size == 1) tr("1 pack, %s en tout. Si la connexion coupe, ça reprend où ça s'était arrêté.", size)
+                    else tr("%1\$d packs, %2\$s en tout. Ils arrivent l'un après l'autre ; si la connexion coupe, ça reprend où ça s'était arrêté.", entries.size, size),
+                )
                 if (ui.metered) {
                     Text(tr("Tu n'es pas en Wi-Fi : ça compte sur ton forfait mobile. Mieux vaut attendre le Wi-Fi."),
                         color = Neon.Amber, modifier = Modifier.testTag("library_all_metered"))
@@ -626,7 +732,9 @@ internal fun nameFound(query: String, name: String): Boolean {
     val words = com.pocketstudio.model.PackSearch.fold(query).split(' ').filter { it.isNotBlank() }
     if (words.isEmpty()) return false
     val plain = com.pocketstudio.model.i18n.I18n.EVERYDAY[name]
-    val text = listOfNotNull(name, tr(name), plain, plain?.let { tr(it) }).joinToString(" ") { com.pocketstudio.model.PackSearch.fold(it) }
+    // DIALOG-12 (lot BIBLIO-2): the common word of each language too (« alkış » finds the clap).
+    val everyday = com.pocketstudio.model.PackSearch.everyday(name)
+    val text = listOfNotNull(name, tr(name), plain, plain?.let { tr(it) }, everyday).joinToString(" ") { com.pocketstudio.model.PackSearch.fold(it) }
     return words.all { it in text }
 }
 

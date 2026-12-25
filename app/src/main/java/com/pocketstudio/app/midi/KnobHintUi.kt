@@ -1,5 +1,7 @@
 package com.pocketstudio.app.midi
 
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import com.pocketstudio.ui.named
 import com.pocketstudio.ui.ScaledBottomSheet
 import com.pocketstudio.ui.ScaledDropdownMenu
@@ -83,13 +85,34 @@ fun KnobHintBar(hint: KnobHint, open: () -> Unit, modifier: Modifier = Modifier)
             )
             Text(tr("Tout voir"), style = MaterialTheme.typography.labelMedium, color = Neon.Cyan)
         }
-        hint.slots.chunked(4).forEachIndexed { row, four ->
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                four.forEachIndexed { col, slot ->
-                    val i = row * 4 + col
-                    KnobCell(i, slot.label, hint.values.getOrElse(i) { 0f }, touched = i == hint.touched, turn = if (i == hint.touched) hint.turn else 0, modifier = Modifier.weight(1f))
+        // Tour 10, mo19 (« Résonan… », « Envelo… » at 130 %): four cells a row while every word of every name fits its
+        // cell, else two (taller, every name whole).
+        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+            val name = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp)
+            val turn = MaterialTheme.typography.labelSmall
+            val density = androidx.compose.ui.platform.LocalDensity.current
+            val labels = hint.slots.map { it.label }
+            val turns = listOf(tr("Tourne ▲"), tr("Tourne ▼"))
+            // Measured once per names and width, not at each turn of a knob (the bar is drawn again at every value).
+            val perRow = androidx.compose.runtime.remember(labels, turns, maxWidth, density, name, turn) {
+                val inside = with(density) { ((maxWidth - 18.dp) / 4 - 12.dp).toPx() }
+                val arrow = with(density) { 24.dp.toPx() }
+                val words = labels.flatMap { it.split(' ') }.filter { it.isNotBlank() }
+                if (words.all { measurer.measure(it, name).size.width <= inside } &&
+                    turns.all { measurer.measure(it, turn).size.width + arrow <= inside }
+                ) 4 else 2
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                hint.slots.chunked(perRow).forEachIndexed { row, some ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        some.forEachIndexed { col, slot ->
+                            val i = row * perRow + col
+                            KnobCell(i, slot.label, hint.values.getOrElse(i) { 0f }, touched = i == hint.touched, turn = if (i == hint.touched) hint.turn else 0, modifier = Modifier.weight(1f))
+                        }
+                        repeat(perRow - some.size) { Box(Modifier.weight(1f)) }
+                    }
                 }
-                repeat(4 - four.size) { Box(Modifier.weight(1f)) }
             }
         }
     }
@@ -104,15 +127,19 @@ private fun KnobCell(index: Int, label: String, value: Float, touched: Boolean, 
             .padding(horizontal = 6.dp, vertical = 4.dp).testTag("knob_cell_$index"),
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
-        // The name has the whole width; the knob's number sits before its level.
-        Text(
-            label, style = MaterialTheme.typography.labelMedium, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        // The name has the whole width; the knob's number sits before its level. Tour 10, mo19 (« Résonan… », « Envelo… » at
+        // 130 %): smaller rather than cut, on two lines when it has two words.
+        com.pocketstudio.ui.WholeWordsText(
+            label, style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp), maxLines = 2,
             color = if (touched) Neon.TextPrimary else Neon.TextSecondary,
         )
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("${index + 1}", style = MonoStyle, fontSize = 11.sp, color = if (touched) Neon.Cyan else Neon.TextSecondary)
             if (turn != 0) {
-                Text(if (turn > 0) tr("Tourne ▲") else tr("Tourne ▼"), style = MaterialTheme.typography.labelSmall, color = Neon.Amber, maxLines = 1, modifier = Modifier.testTag("knob_turn"))
+                com.pocketstudio.ui.WholeWordsText(
+                    if (turn > 0) tr("Tourne ▲") else tr("Tourne ▼"), style = MaterialTheme.typography.labelSmall, color = Neon.Amber, maxLines = 1,
+                    modifier = Modifier.weight(1f).testTag("knob_turn"),
+                )
             } else {
                 Box(Modifier.weight(1f).height(5.dp).clip(RoundedCornerShape(3.dp)).background(Neon.SurfaceHigh)) {
                     Box(Modifier.fillMaxWidth(value.coerceIn(0f, 1f)).fillMaxHeight().clip(RoundedCornerShape(3.dp)).background(if (touched) Neon.Acid else Neon.Cyan))
@@ -190,10 +217,12 @@ private fun PanelRow(i: Int, slot: KnobSlot, hint: KnobHint, candidates: List<Kn
                     }
                 }
             }
+            // Tour 10, T16 (« Changer » out of its column on the row that learns): « Annuler » and « Apprendre » take the
+            // room of the wider of the two, the other one laid under it unseen.
             if (hint.learning == i) {
-                TextButton(onClick = { actions.learn(null) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(tr("Annuler"), maxLines = 1) }
+                TextButton(onClick = { actions.learn(null) }, modifier = Modifier.heightIn(min = 48.dp)) { OneOfTwo(tr("Annuler"), tr("Apprendre")) }
             } else {
-                TextButton(onClick = { actions.learn(i) }, modifier = Modifier.heightIn(min = 48.dp).testTag("knob_learn_$i")) { Text(tr("Apprendre"), maxLines = 1) }
+                TextButton(onClick = { actions.learn(i) }, modifier = Modifier.heightIn(min = 48.dp).testTag("knob_learn_$i")) { OneOfTwo(tr("Apprendre"), tr("Annuler")) }
             }
         }
     }
@@ -248,4 +277,13 @@ fun AutoKnobsCard(enabled: Boolean, setEnabled: (Boolean) -> Unit, open: () -> U
 @Composable
 fun KnobScreenFollower(vm: KnobsViewModel, screen: KnobScreen) {
     LaunchedEffect(screen) { vm.screen = screen }
+}
+
+/** [shown], in a box as wide as the wider of it and [other] (never seen, never read aloud). */
+@Composable
+private fun OneOfTwo(shown: String, other: String) {
+    Box(contentAlignment = Alignment.Center) {
+        Text(other, maxLines = 1, modifier = Modifier.alpha(0f).clearAndSetSemantics {})
+        Text(shown, maxLines = 1)
+    }
 }

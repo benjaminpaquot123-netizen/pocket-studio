@@ -1,9 +1,17 @@
 package com.pocketstudio.model
 
+import com.pocketstudio.model.guide.GuideActions
+import com.pocketstudio.model.guide.GuideChange
+import com.pocketstudio.model.guide.GuideTrack
 import com.pocketstudio.model.i18n.tr
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.intOrNull
 
 /**
  * An instrument track: a piano roll and its sound. Track 0 is the project's first synth track
@@ -41,6 +49,11 @@ data class InstrumentTrack(
      * Left out of the file when there are none: every track saved before has none and sounds as it did.
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val layers: List<TrackLayer> = emptyList(),
+    /**
+     * Made by « Dupliquer » ([duplicateTrack]): it plays its own notes, whatever its name ([LinkedNotes]
+     * ties only the tracks the assistant wrote). Absent in an older file: the link stays as it was.
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val copied: Boolean = false,
 ) {
     fun sanitized(): InstrumentTrack = copy(
         layers = Layers.sanitize(layers),
@@ -59,7 +72,7 @@ data class InstrumentTrack(
     /** What the track's sound is, in a few words. */
     val soundLabel: String get() = instrument?.name ?: when (engine) {
         1 -> "Plaits"
-        2 -> sampled.name.ifBlank { tr("Sample") }
+        2 -> sampled.shownName.ifBlank { tr("Sample") }
         ENGINE_MULTI -> tr(multi.name.ifBlank { "Instrument" })
         ENGINE_808 -> "808"
         else -> tr("Synthé")
@@ -116,17 +129,97 @@ fun Project.viewOfTrack(id: Int): Project {
     )
 }
 
-/** A new track (or null when all eight exist), with a free id, a fresh mixer channel and the next colour. */
+/**
+ * T12-76 (« Deux pistes n'ont jamais le même nom »): [base] when no instrument track has it, else « base 2 »,
+ * « base 3 »… (the base cut so the whole stays within [InstrumentTrack.MAX_NAME]).
+ */
+fun Project.freeTrackName(base: String, numbered: Boolean = false): String {
+    val taken = instrumentTracks.map { it.name }.toSet()
+    val whole = base.take(InstrumentTrack.MAX_NAME)
+    if (!numbered && whole !in taken) return whole
+    return generateSequence(2) { it + 1 }.map { n -> "${base.take(InstrumentTrack.MAX_NAME - " $n".length).trimEnd()} $n" }.first { it !in taken }
+}
+
+/** A new track (or null when all eight exist), with a free id, a fresh mixer channel, the next colour and a name no other track has. */
 fun Project.addTrack(name: String? = null, engine: Int = 0): Project? {
     val id = (1 until InstrumentTrack.MAX).firstOrNull { free -> tracks.none { it.id == free } } ?: return null
     val color = (0 until InstrumentTrack.COLORS).firstOrNull { c -> instrumentTracks.none { it.color == c } } ?: (id % InstrumentTrack.COLORS)
     val steps = maxOf(synthNotes.steps, tracks.maxOfOrNull { it.notes.steps } ?: 16)
-    val track = InstrumentTrack(id, name ?: "Piste ${instrumentTracks.size + 1}", color, engine, notes = NoteClip(steps = steps))
+    val track = InstrumentTrack(id, (name?.let { freeTrackName(it) } ?: generateSequence(instrumentTracks.size + 1) { it + 1 }.map { "Piste $it" }.first { n -> instrumentTracks.none { it.name == n } }), color, engine, notes = NoteClip(steps = steps))
     val ch = InstrumentTrack.mixerChannel(id)
-    return copy(
+    // Also for a file saved before a deleted track took all of its own with it.
+    val clean = withoutTracesOf(id)
+    return clean.copy(
         tracks = (tracks + track).sortedBy { it.id },
-        mixer = mixer.copy(channels = mixer.channels.mapIndexed { i, c -> if (i == ch) Channel() else c }),
+        mixer = clean.mixer.copy(channels = mixer.channels.mapIndexed { i, c -> if (i == ch) Channel() else c }),
+    ).withMusicMember(ch, !isSubDrop(track.name))
+}
+
+/** The assistant's sub drop, or a second one: it hits with the kick, so it never ducks under it. */
+private fun isSubDrop(name: String): Boolean =
+    name.replace(Regex(""" \d+$"""), "").let { (DefaultNames.french(it) ?: it) == StarterWizard.SUB_DROP_TRACK }
+
+/**
+ * Strip [ch] in the « Musique » bus, which ducks under the kick, or out of it (a song without the bus
+ * gets none). The Guide's lines about that bus follow: they stay what it left there, so « Ramener » still works.
+ */
+private fun Project.withMusicMember(ch: Int, member: Boolean): Project {
+    fun of(m: Collection<Int>): List<Int> = (if (member) m + ch else m - ch).distinct().sorted()
+    fun line(e: JsonElement?): JsonElement? {
+        val bus = (e as? JsonObject)?.get("bus") as? JsonObject ?: return e
+        val members = (bus["members"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.intOrNull } ?: return e
+        return JsonObject(e + ("bus" to JsonObject(bus + ("members" to JsonArray(of(members).map(::JsonPrimitive))))))
+    }
+    return copy(
+        mixer = mixer.copy(musicBus = mixer.musicBus?.let { it.copy(members = of(it.members).toSet()) }),
+        guide = guide.copy(history = guide.history.map { c -> if (c.field == GuideActions.DUCKING) c.copy(before = line(c.before), after = line(c.after)) else c }),
     )
+}
+
+/**
+ * What the project keeps about track [id] beside the track itself, gone with it, so that the next one to
+ * take its number and strip starts from nothing: its mutes and scenes in the song's parts, the MIDI knobs
+ * learned on its strip, the assistant's volume, its lines and notes in the Guide, its music in the versions kept.
+ */
+private fun Project.withoutTracesOf(id: Int): Project {
+    val ch = InstrumentTrack.mixerChannel(id)
+    val key = GuideTrack.inst(id)
+    fun its(track: String) = track == key || track.startsWith("$key/")
+    return copy(
+        song = song.map { it.withoutTrack(id) },
+        midiMap = midiMap.filterNot { it.target.kind in STRIP_KNOBS && it.target.ch == ch },
+        mixer = mixer.copy(startVolumes = mixer.startVolumes.mapIndexed { i, v -> if (i == ch) Mixer.DEFAULT_VOLUME else v }),
+        guide = guide.copy(
+            history = guide.history.filterNot { its(it.track) || it.curveChannel() == ch }.map { it.withoutPartsOf(id) },
+            notes = guide.notes.filterNot { its(it.track) },
+            seen = guide.seen.filterKeys { !its(it) },
+        ),
+        songVersions = songVersions.map { it.withoutTrack(id) },
+    )
+}
+
+/** The MIDI knobs that move one strip; the others move the track shown, or the whole song. */
+private val STRIP_KNOBS = setOf(AutoTarget.VOLUME, AutoTarget.PAN, AutoTarget.SEND, AutoTarget.INSERT_PARAM)
+
+/** The strip whose curve this line is about (null: another setting, or a return's). */
+private fun GuideChange.curveChannel(): Int? {
+    if (kind != GuideChange.LANE) return null
+    val json = (after ?: before) as? JsonObject ?: return null
+    val target = if (field == GuideActions.LANE_TARGET) json else json["target"] as? JsonObject ?: return null
+    fun int(name: String) = (target[name] as? JsonPrimitive)?.intOrNull
+    return if (int("kind") == AutoTarget.BUS_PARAM) null else int("ch")
+}
+
+/** A line about the song's parts, track [id] no longer named in them (nor muted again by « Ramener »). */
+private fun GuideChange.withoutPartsOf(id: Int): GuideChange {
+    if (!field.startsWith(GuideActions.MUTED) && !field.startsWith(GuideActions.PARTS)) return this
+    val key = SongPart.inst(id)
+    fun clean(e: JsonElement): JsonElement = when (e) {
+        is JsonArray -> JsonArray(e.filterNot { it is JsonPrimitive && it.content == key }.map(::clean))
+        is JsonObject -> JsonObject(e.filterKeys { it != key }.mapValues { clean(it.value) })
+        else -> e
+    }
+    return copy(before = before?.let(::clean), after = after?.let(::clean))
 }
 
 /** Removes added track [id] from the project and from every scene (the first track stays). */
@@ -145,7 +238,7 @@ private fun Project.removeInstrumentTrack(id: Int, ch: Int): Project {
         automation = automation.filterNot { it.target.kind != AutoTarget.BUS_PARAM && it.target.ch == ch },
         // Its strip back to neutral: a solo left on it would silence every other one.
         mixer = mixer.copy(channels = mixer.channels.mapIndexed { i, c -> if (i == ch) Channel() else c }),
-    )
+    ).withMusicMember(ch, false).withoutTracesOf(id)
 }
 
 /**
@@ -164,7 +257,7 @@ fun Project.removeFirstTrack(): Project {
         scenes = blank.scenes.map { it.copy(synthNotes = it.synthNotes.cleared()) },
         automation = blank.automation.filterNot { it.target.kind != AutoTarget.BUS_PARAM && it.target.ch == ch },
         mixer = blank.mixer.copy(channels = blank.mixer.channels.mapIndexed { i, c -> if (i == ch) Channel() else c }),
-    )
+    ).withoutTracesOf(0)
 }
 
 /**
@@ -189,13 +282,14 @@ fun Project.intoFirstTrack(id: Int): Project {
     val from = InstrumentTrack.mixerChannel(id)
     val to = InstrumentTrack.mixerChannel(0)
     val level = mixer.channels.getOrNull(from) ?: Channel()
+    val ducks = mixer.musicBus?.let { from in it.members } == true
     val moved = withTrack(t.copy(id = 0)).copy(
         firstTrackHidden = false,
         scenes = scenes.map { s -> s.copy(synthNotes = s.trackNotes[id] ?: s.synthNotes, trackNotes = s.trackNotes - id) },
         mixer = mixer.copy(channels = mixer.channels.mapIndexed { i, c -> if (i == to) level else c }),
         automation = automation.map { if (it.target.kind != AutoTarget.BUS_PARAM && it.target.ch == from) it.copy(target = it.target.copy(ch = to)) else it },
     )
-    return moved.removeInstrumentTrack(id, from)
+    return moved.removeInstrumentTrack(id, from).withoutTracesOf(0).withMusicMember(to, ducks)
 }
 
 /** A copy of track [id] with its notes and mixer settings, as a new track (null when full). */
@@ -203,13 +297,14 @@ fun Project.duplicateTrack(id: Int): Project? {
     val source = track(id)
     val added = addTrack() ?: return null
     val newId = added.tracks.map { it.id }.first { n -> tracks.none { it.id == n } }
-    val copy = source.copy(id = newId, name = "${source.name.take(InstrumentTrack.MAX_NAME - 2)} 2", color = added.track(newId).color)
+    // T12-76: the copy of « Basse » is « Basse 2 », the next one « Basse 3 » (never a second « Basse 2 »).
+    val copy = source.copy(id = newId, name = freeTrackName(source.name.replace(Regex(""" \d+$"""), "").takeIf { stem -> stem.isNotBlank() && instrumentTracks.any { it.name == stem } } ?: source.name, numbered = true), color = added.track(newId).color, copied = true)
     val from = InstrumentTrack.mixerChannel(id)
     val to = InstrumentTrack.mixerChannel(newId)
     return added.withTrack(copy).copy(
         mixer = added.mixer.copy(channels = added.mixer.channels.mapIndexed { i, c -> if (i == to) added.mixer.channels[from] else c }),
         scenes = added.scenes.map { s -> s.copy(trackNotes = s.trackNotes + (newId to (s.trackNotes[id] ?: if (id == 0) s.synthNotes else NoteClip()))) },
-    )
+    ).withMusicMember(to, mixer.musicBus?.let { from in it.members } == true)
 }
 
 /**
@@ -235,6 +330,9 @@ data class SampledPatch(
     val loop: Boolean = false,
     val gain: Float = 1f,
 ) {
+    /** The sound's name as shown: as the pad says it ([DefaultNames.shownOnPad]), else a library sound's and its pack's. */
+    val shownName: String get() = DefaultNames.shownOnPad(name).takeIf { it != name } ?: StarterWizard.shownLabel(name)
+
     fun sanitized(): SampledPatch = copy(
         file = file?.takeIf { PadSample(it, "").isSafe },
         name = name.take(40),

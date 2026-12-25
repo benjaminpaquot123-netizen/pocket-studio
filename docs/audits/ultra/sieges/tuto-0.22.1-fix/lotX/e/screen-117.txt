@@ -1,0 +1,32 @@
+Écran 117 (616x1371)
+texte « Effetti · Sub » @ 159,62
+texte « Effetti presenti: 0 su 8 » @ 202,133
+texte « Ancora nessuno: aggiungi un effetto, o tocca un'atmosfera già pronta. » @ 308,196
+bouton + «   Aggiungi un effetto » @ 308,274
+texte « Atmosfere già pronte » @ 195,347
+bouton « ? » @ 362,347
+bouton « Per: Basso » [sélectionné] @ 148,418
+bouton ★ « Preferiti » @ 345,418
+bouton « Ambiente » [coupé] @ 505,418
+texte « Stile: » @ 81,502
+bouton « Acid » @ 175,502
+bouton « Techno » @ 314,502
+bouton « DnB » @ 450,502
+bouton « Dubstep » [coupé] @ 538,502
+bouton « Basso grasso » @ 166,586
+bouton « Growl » @ 355,586
+bouton « Wob dubstep » @ 166,658
+bouton « Reese DnB » @ 388,658
+bouton « Pompa EDM » @ 158,730
+bouton « Pompa » @ 345,730
+bouton « Croccante » @ 146,802
+bouton « Distorsione » @ 353,802
+bouton « Nessun effetto » [sélectionné] @ 177,874
+texte « Il suono così com'è: niente più effetti, macro a riposo. » @ 308,958
+texte « Tieni il dito su un'atmosfera per ascoltarla; lascia e il suono torna. » @ 308,1042
+texte « Pad XY, su-giù: » @ 143,1113
+bouton « ? » @ 267,1112
+bouton « Spazio » [sélectionné] @ 122,1183
+bouton « Sporco » @ 275,1183
+bouton « Movimento » @ 458,1183
+texte « Chiudi » @ 503,1299

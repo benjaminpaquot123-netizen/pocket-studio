@@ -11,9 +11,13 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -21,6 +25,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -84,6 +89,8 @@ class ProjectsActions(
     val open: (ProjectInfo) -> Unit = {},
     /** Index in the starters list. */
     val create: (Int) -> Unit = {},
+    /** Lot UI-RESTES, CS-G2: an empty project with that style (its id; null: none). Null: the empty starter of [create]. */
+    val createEmpty: ((String?) -> Unit)? = null,
     /** The beginner's step-by-step assistant. */
     val wizard: () -> Unit = {},
     /** « J'apprends »: an empty project with the tutorial of that style and level. */
@@ -150,6 +157,17 @@ fun ProjectsScreen(
     var showTrash by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     // A deletion for good is asked first: the trash entry (or EMPTY_ALL for the whole trash).
     var confirmingDelete by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    // T17-93: « Annuler » after the open song was deleted opens it again, once it is back in the list.
+    // One already asked when the screen opens dates from an earlier visit, left meanwhile: nothing opens by itself.
+    var stale by remember { mutableStateOf(ui.reopen) }
+    androidx.compose.runtime.LaunchedEffect(ui.reopen) { if (ui.reopen != stale) stale = null }
+    val back = ui.reopen?.takeIf { !ui.busy && it != stale }?.let { id -> ui.projects.firstOrNull { it.id == id } }
+    androidx.compose.runtime.LaunchedEffect(back?.id) {
+        if (back != null) {
+            actions.dismissDeleted()
+            actions.open(back)
+        }
+    }
     // A list to read: centred at a comfortable width on a tablet.
     com.pocketstudio.ui.ReadingWidth {
         // « Nouveau projet » takes the screen (a song being prepared keeps it there).
@@ -170,29 +188,110 @@ fun ProjectsScreen(
                 }
                 Text(tr("Mes projets"), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
             }
-            // The guided song first: the main action for a beginner.
-            Button(onClick = actions.wizard, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("project_wizard")) {
-                Icon(Icons.Filled.AutoAwesome, contentDescription = null)
-                Text("  " + tr("Fais-moi un morceau"), style = MaterialTheme.typography.titleMedium)
+            // Lot L17 (CI 946): on a short window (a phone lying down) the three ways in took the height of the list and
+            // left room for a single project: there they share one line, the list keeps its rows.
+            // Only where the two button names fit whole in a third of the line (FIX-ER2 reste): measured in the language, the
+            // font and the width the screen is drawn at, not a fixed font size, so a long language never comes cut.
+            val window = androidx.compose.ui.platform.LocalConfiguration.current
+            val wizardName = "  " + tr("Fais-moi un morceau")
+            val newName = "  " + tr("Nouveau morceau")
+            val nameStyle = MaterialTheme.typography.titleSmall
+            val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val third = (maxWidth - 16.dp) / 3
+            val pad = androidx.compose.material3.ButtonDefaults.ContentPadding
+            val dir = androidx.compose.ui.platform.LocalLayoutDirection.current
+            val room = third - pad.calculateStartPadding(dir) - pad.calculateEndPadding(dir) - 24.dp
+            val roomPx = with(androidx.compose.ui.platform.LocalDensity.current) { room.roundToPx() }
+            val namesFit = roomPx > 0 && listOf(wizardName, newName).all { name ->
+                measurer.measure(name, nameStyle, maxLines = 1, softWrap = false).size.width <= roomPx
             }
-            OutlinedButton(onClick = { setChoosingStart(true) }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("project_new")) {
-                Icon(Icons.Filled.Add, contentDescription = null)
-                Text("  " + tr("Nouveau morceau : style, démo ou vide"), style = MaterialTheme.typography.titleSmall)
+            val short = window.screenHeightDp < SHORT_HEIGHT_DP
+            // V1-070: half of the line each, a name on two lines at most and never cut inside a word (large text: one under the other).
+            val halfPad = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+            val halfPx = with(androidx.compose.ui.platform.LocalDensity.current) { ((maxWidth - 8.dp) / 2 - 24.dp - 32.dp).roundToPx() }
+            val halvesFit = halfPx > 0 && listOf(wizardName, newName).all { name ->
+                name.trim().split(' ').all { measurer.measure(it, nameStyle, maxLines = 1, softWrap = false).size.width <= halfPx } &&
+                    measurer.measure(name.trim(), nameStyle, constraints = androidx.compose.ui.unit.Constraints(maxWidth = halfPx)).lineCount <= 2
             }
-            // Chantier 2 (G3): it opens Android's file picker: the shared link row.
-            com.pocketstudio.ui.LinkRow(tr("Importer un projet (.zip)"), onClick = actions.importZip, modifier = Modifier.testTag("project_import"), icon = Icons.Filled.Unarchive)
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (short && namesFit) {
+                // The buttons as high as the link row beside them (56 dp): one even line.
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Button(onClick = actions.wizard, modifier = Modifier.weight(1f).heightIn(min = 56.dp).testTag("project_wizard")) {
+                        Icon(Icons.Filled.AutoAwesome, contentDescription = null)
+                        Text("  " + tr("Fais-moi un morceau"), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                    OutlinedButton(onClick = { setChoosingStart(true) }, modifier = Modifier.weight(1f).heightIn(min = 56.dp).testTag("project_new")) {
+                        Icon(Icons.Filled.Add, contentDescription = null)
+                        Text("  " + tr("Nouveau morceau"), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                    // It opens Android's file picker: the shared link row here too (chantier 2, G3), never an orange sentence.
+                    com.pocketstudio.ui.LinkRow(tr("Importer un morceau (.zip)"), onClick = actions.importZip, modifier = Modifier.weight(1f).testTag("project_import"), icon = Icons.Filled.Unarchive)
+                }
+            } else if (!short && halvesFit) {
+                // V1-070: the two ways to make a song side by side, so that the songs themselves keep more than half of the screen.
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = actions.wizard, contentPadding = halfPad, modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 56.dp).testTag("project_wizard")) {
+                        Icon(Icons.Filled.AutoAwesome, contentDescription = null)
+                        Text(wizardName.trim(), style = nameStyle, maxLines = 2, modifier = Modifier.padding(start = 8.dp))
+                    }
+                    OutlinedButton(onClick = { setChoosingStart(true) }, contentPadding = halfPad, modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 56.dp).testTag("project_new")) {
+                        Icon(Icons.Filled.Add, contentDescription = null)
+                        Text(newName.trim(), style = nameStyle, maxLines = 2, modifier = Modifier.padding(start = 8.dp))
+                    }
+                }
+                com.pocketstudio.ui.LinkRow(tr("Importer un morceau (.zip)"), onClick = actions.importZip, modifier = Modifier.testTag("project_import"), icon = Icons.Filled.Unarchive)
+            } else Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                // The guided song first: the main action for a beginner.
+                Button(onClick = actions.wizard, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("project_wizard")) {
+                    Icon(Icons.Filled.AutoAwesome, contentDescription = null)
+                    Text("  " + tr("Fais-moi un morceau"), style = MaterialTheme.typography.titleMedium)
+                }
+                OutlinedButton(onClick = { setChoosingStart(true) }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("project_new")) {
+                    Icon(Icons.Filled.Add, contentDescription = null)
+                    Text("  " + tr("Nouveau morceau : style, démo ou vide"), style = MaterialTheme.typography.titleSmall)
+                }
+                // Chantier 2 (G3): it opens Android's file picker: the shared link row.
+                com.pocketstudio.ui.LinkRow(tr("Importer un morceau (.zip)"), onClick = actions.importZip, modifier = Modifier.testTag("project_import"), icon = Icons.Filled.Unarchive)
+            }
+            // Lot F07, LP-61: « Mes fichiers » (the exports) found at once here too, as in « Plus »; its name alone, so the songs keep the room (V1-070): what it holds is in its « ? ».
+            com.pocketstudio.app.export.MyExportsButton("projects_my_exports", compact = true)
+            }
+            }
             ui.deleted?.let { (_, name) ->
                 Card(colors = CardDefaults.cardColors(containerColor = Neon.SurfaceHigh), modifier = Modifier.testTag("project_deleted")) {
-                    Row(Modifier.padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(tr("« %s » est dans la corbeille (30 jours).", name), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                        TextButton(onClick = actions.undoDelete, enabled = !ui.busy, modifier = Modifier.testTag("project_undo_delete")) { Text(tr("Annuler")) }
-                        TextButton(onClick = actions.dismissDeleted) { Text("OK") }
+                    // V1-155, V1-195: the sentence on the whole width, down to its last word (beside the buttons it was four words
+                    // a line); under it a button that says what it does (« Annuler » alone was read as closing the message).
+                    Text(tr("« %s » est dans la corbeille (30 jours).", name), Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 10.dp), style = MaterialTheme.typography.bodyMedium)
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(onClick = actions.undoDelete, enabled = !ui.busy, modifier = Modifier.weight(1f, fill = false).testTag("project_undo_delete")) { Text(tr("Remettre le morceau")) }
+                        TextButton(onClick = actions.dismissDeleted, enabled = !ui.busy, modifier = Modifier.testTag("project_dismiss_deleted")) { Text(tr("OK")) }
+                    }
+                    // T17-93: the open song deleted opened another one: which one is said here too, on the whole width.
+                    val nowOpen = if (ui.deletedWasOpen) ui.projects.firstOrNull { it.id == currentId } else null
+                    if (nowOpen != null) {
+                        Text(
+                            tr("« %s » est ouvert maintenant.", com.pocketstudio.model.DefaultNames.shown(nowOpen.name)),
+                            Modifier.padding(start = 12.dp, end = 12.dp, bottom = 10.dp),
+                            style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+                        )
                     }
                 }
             }
             ui.message?.let {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                androidx.compose.runtime.LaunchedEffect(it) { RepairedSongs.shown(context, it) }
                 Text(it, color = if (ui.messageOk) Neon.Acid else Neon.Amber, style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.clickable(onClick = actions.dismissMessage))
+                    // V1-015: « Touche-la pour l'ouvrir »: the song it speaks of opens, as its card does.
+                    modifier = Modifier.fillMaxWidth().clickable {
+                        val about = ui.projects.firstOrNull { p -> p.id == ui.messageAbout && !p.unreadable }
+                        if (about == null) actions.dismissMessage()
+                        else if (!ui.busy) {
+                            actions.dismissMessage()
+                            if (about.id == currentId) (actions.resume ?: actions.back)() else actions.open(about)
+                        }
+                    }.heightIn(min = 48.dp).wrapContentHeight(Alignment.CenterVertically).testTag("projects_message"))
             }
             // Lot 1: no project at all (the last one deleted, or none saved yet): what to do next, big.
             // Lot 6, U23 (seat F a #36): while the catalogue is read (its queue may wait for a save closing), the screen says so:
@@ -207,7 +306,11 @@ fun ProjectsScreen(
                 }
             }
             if (!ui.loading && ui.projects.isEmpty()) EmptyProjects(newSong = { setChoosingStart(true) }, importZip = actions.importZip)
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.weight(1f)) {
+            // V1-010, V1-102: the song a message speaks of (a copy, one back from the trash) is in view with it, once.
+            val list = androidx.compose.foundation.lazy.rememberLazyListState()
+            val aboutAt = ui.messageAbout?.let { id -> ui.projects.indexOfFirst { it.id == id } } ?: -1
+            androidx.compose.runtime.LaunchedEffect(ui.messageAbout, aboutAt >= 0) { if (aboutAt >= 0) list.scrollToItem(aboutAt) }
+            LazyColumn(state = list, verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.weight(1f)) {
                 items(ui.projects, key = { it.id }) { p ->
                     ProjectCard(p, p.id == currentId, now, actions, busy = ui.busy, onRename = { renamingId = p.id })
                 }
@@ -216,16 +319,17 @@ fun ProjectsScreen(
                         // « Vider la corbeille » beside its heading (lot 1): there without unfolding it, asked first.
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             TextButton(onClick = { showTrash = !showTrash }, modifier = Modifier.weight(1f).testTag("project_trash")) {
-                                // Its name on one line, how long it keeps them under it (room for « Vider la corbeille »).
+                                // Its name, how long it keeps them under it (room for « Vider la corbeille »). C18-langues-16: on
+                                // more lines in large text, never cut.
                                 Column(Modifier.weight(1f)) {
-                                    Text((if (showTrash) "▾ " else "▸ ") + tr("Corbeille (%d)", ui.trash.size), color = Neon.TextSecondary, maxLines = 1)
+                                    Text((if (showTrash) "▾ " else "▸ ") + tr("Corbeille (%d)", ui.trash.size), color = Neon.TextSecondary)
                                     Text(tr("gardés %d jours", ProjectCatalog.TRASH_DAYS), color = Neon.TextSecondary, style = MaterialTheme.typography.bodySmall,
-                                        maxLines = 1, modifier = Modifier.padding(start = 14.dp))
+                                        modifier = Modifier.padding(start = 14.dp))
                                 }
                             }
-                            TextButton(onClick = { confirmingDelete = EMPTY_ALL }, enabled = !ui.busy, modifier = Modifier.testTag("project_empty_trash")) {
+                            TextButton(onClick = { confirmingDelete = EMPTY_ALL }, enabled = !ui.busy, modifier = Modifier.weight(1.2f, fill = false).testTag("project_empty_trash")) {
                                 Icon(Icons.Filled.DeleteSweep, contentDescription = null, tint = Neon.Amber, modifier = Modifier.padding(end = 6.dp))
-                                Text(tr("Vider la corbeille"), color = Neon.Amber, maxLines = 1)
+                                Text(tr("Vider la corbeille"), color = Neon.Amber)
                             }
                         }
                     }
@@ -244,11 +348,11 @@ fun ProjectsScreen(
             title = { Text(tr("Renommer")) },
             text = {
                 // n° 26: the name selected to be typed over, its limit said before it cuts.
-                com.pocketstudio.app.ui.NameField(name, { name = it }, com.pocketstudio.model.ProjectCatalog.MAX_NAME, tr("Nom du projet"),
-                    modifier = Modifier.testTag("project_name_field"))
+                com.pocketstudio.app.ui.NameField(name, { name = it }, com.pocketstudio.model.ProjectCatalog.MAX_NAME, tr("Nom du morceau"),
+                    modifier = Modifier.testTag("project_name_field"), autoFocus = true)
             },
             confirmButton = {
-                TextButton(onClick = { actions.rename(p, name); renamingId = null }, enabled = name.isNotBlank(), modifier = Modifier.testTag("project_rename_ok")) { Text("OK") }
+                TextButton(onClick = { actions.rename(p, name); renamingId = null }, enabled = name.isNotBlank(), modifier = Modifier.testTag("project_rename_ok")) { Text(tr("OK")) }
             },
             dismissButton = { TextButton(onClick = { renamingId = null }) { Text(tr("Annuler")) } },
         )
@@ -262,8 +366,8 @@ fun ProjectsScreen(
             title = { Text(if (all) tr("Vider la corbeille ?") else tr("Supprimer définitivement ?")) },
             text = {
                 Text(
-                    if (all && ui.trash.size == 1) tr("Le projet de la corbeille et ses sons seront effacés pour de bon. Impossible de revenir en arrière.")
-                    else if (all) tr("Les %d projets de la corbeille et leurs sons seront effacés pour de bon. Impossible de revenir en arrière.", ui.trash.size)
+                    if (all && ui.trash.size == 1) tr("Le morceau de la corbeille et ses sons seront effacés pour de bon. Impossible de revenir en arrière.")
+                    else if (all) tr("Les %d morceaux de la corbeille et leurs sons seront effacés pour de bon. Impossible de revenir en arrière.", ui.trash.size)
                     else tr("« %s » et ses sons seront effacés pour de bon. Impossible de revenir en arrière.", com.pocketstudio.model.DefaultNames.shown(item!!.name)),
                 )
             },
@@ -285,6 +389,7 @@ fun ProjectsScreen(
 @Composable
 private fun ProjectCard(p: ProjectInfo, open: Boolean, now: Long, actions: ProjectsActions, busy: Boolean = false, onRename: () -> Unit) {
     var menu by remember { mutableStateOf(false) }
+    val (name, reason) = remember(p.name, I18n.lang) { copyReason(p.name) }
     Card(
         shape = RoundedCornerShape(10.dp),
         colors = CardDefaults.cardColors(containerColor = Neon.Surface),
@@ -301,13 +406,20 @@ private fun ProjectCard(p: ProjectInfo, open: Boolean, now: Long, actions: Proje
         Row(Modifier.padding(start = 14.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(com.pocketstudio.model.DefaultNames.shown(p.name), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 1,
+                    Text(name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2,
                         overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                     // A plain badge: a section heading's accent bar drew a stray « ▌ » after the name (APK 181).
                     if (open) {
                         Text(tr("ouvert").upperShown(), style = MaterialTheme.typography.labelSmall, color = Neon.Acid, maxLines = 1,
                             modifier = Modifier.padding(start = 10.dp).testTag("project_open_badge"))
                     }
+                }
+                // T17-86: why this card looks like another one, on its own line (cut off at the end of a long name before).
+                if (reason != null) {
+                    Text(
+                        reason, style = MaterialTheme.typography.bodySmall, color = Neon.Cyan, fontWeight = FontWeight.Bold,
+                        modifier = Modifier.testTag("project_reason_${p.id}"),
+                    )
                 }
                 if (p.unreadable) {
                     Text(
@@ -316,7 +428,7 @@ private fun ProjectCard(p: ProjectInfo, open: Boolean, now: Long, actions: Proje
                     )
                 } else Text(
                     listOfNotNull(
-                        whenText(p.modified, now),
+                        savedText(p.modified, now),
                         if (p.tempoBpm > 0) "${p.tempoBpm.toInt()} BPM" else null,
                         // n° 23: the song's length as the home and the studio count it (SongLength).
                         com.pocketstudio.app.ui.lengthWords(com.pocketstudio.model.SongLength(p.bars, p.seconds, p.parts)),
@@ -325,6 +437,18 @@ private fun ProjectCard(p: ProjectInfo, open: Boolean, now: Long, actions: Proje
                     ).joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
                 )
+                // TUTOA-61: the project holding a course not finished says so (the tutorial is taken up there).
+                val context = androidx.compose.ui.platform.LocalContext.current
+                val tuto = remember(p.id, p.modified) {
+                    com.pocketstudio.app.tuto.PrefsTutoStore(context).load(p.id)?.takeIf { !p.unreadable && !com.pocketstudio.app.tuto.TutoResume.finished(it) }
+                }
+                if (tuto != null) {
+                    Text(
+                        tr("tuto en cours"),
+                        style = MaterialTheme.typography.bodySmall, color = Neon.Cyan, fontWeight = FontWeight.Bold, maxLines = 1,
+                        modifier = Modifier.testTag("project_tuto_${p.id}"),
+                    )
+                }
                 if (open) {
                     TextButton(onClick = actions.shareSong, modifier = Modifier.testTag("project_share_song")) {
                         Icon(Icons.Filled.Share, contentDescription = null, modifier = Modifier.padding(end = 6.dp))
@@ -339,14 +463,14 @@ private fun ProjectCard(p: ProjectInfo, open: Boolean, now: Long, actions: Proje
                 ScaledDropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     if (p.unreadable) {
                         DropdownMenuItem(
-                            text = { Text(tr("Partager le projet (.zip)")) },
+                            text = { Text(tr("Partager le morceau (.zip)")) },
                             onClick = { menu = false; actions.exportRaw(p) },
                             modifier = Modifier.testTag("project_raw_${p.id}"),
                         )
                     } else {
                         DropdownMenuItem(text = { Text(tr("Renommer")) }, onClick = { menu = false; onRename() })
                         DropdownMenuItem(text = { Text(tr("Dupliquer")) }, onClick = { menu = false; actions.duplicate(p) })
-                        DropdownMenuItem(text = { Text(tr("Partager le projet (.zip)")) }, onClick = { menu = false; actions.exportZip(p) })
+                        DropdownMenuItem(text = { Text(tr("Partager le morceau (.zip)")) }, onClick = { menu = false; actions.exportZip(p) })
                         if (p.hasOpening) {
                             DropdownMenuItem(
                                 text = { Text(if (open) tr("Copie d'avant cette séance") else tr("Copie d'avant la dernière séance")) },
@@ -377,14 +501,14 @@ private fun EmptyProjects(newSong: () -> Unit, importZip: () -> Unit) {
         modifier = Modifier.fillMaxWidth().testTag("projects_empty"),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(tr("Aucun projet pour l'instant"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Text(tr("Commence un morceau, ou ramène un projet envoyé depuis un autre téléphone."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
+            Text(tr("Aucun morceau pour l'instant"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(tr("Commence un morceau, ou ramène un morceau partagé depuis un autre téléphone."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
             Button(onClick = newSong, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("projects_empty_new")) {
                 Icon(Icons.Filled.Add, contentDescription = null)
                 Text("  " + tr("Nouveau morceau"), style = MaterialTheme.typography.titleSmall)
             }
             OutlinedButton(onClick = importZip, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("projects_empty_import")) {
-                Text(tr("Importer un projet"))
+                Text(tr("Importer un morceau"))
             }
         }
     }
@@ -415,6 +539,28 @@ private fun TrashedCard(t: TrashedProject, now: Long, actions: ProjectsActions, 
     }
 }
 
+/**
+ * T17-86: a stored project name in two: the song's name as shown, and what kind of copy it is (null: not one). « Ma
+ * chanson (avant la séance) » → « Ma chanson » and « Version d'avant la séance »; « Ma chanson (copie 2) » → « Copie 2 ».
+ */
+internal fun copyReason(stored: String): Pair<String, String?> {
+    val before = com.pocketstudio.model.DefaultNames.BEFORE_SESSION.removePrefix("%s")
+    if (stored.endsWith(before) && stored.length > before.length) {
+        return com.pocketstudio.model.DefaultNames.shown(stored.removeSuffix(before)) to tr("Version d'avant la séance")
+    }
+    val copy = COPY_NAME.matchEntire(stored) ?: return com.pocketstudio.model.DefaultNames.shown(stored) to null
+    val (name, n) = copy.destructured
+    return com.pocketstudio.model.DefaultNames.shown(name) to (n.toIntOrNull()?.let { tr("Copie %d", it) } ?: tr("Copie"))
+}
+
+private val COPY_NAME = Regex("""^(.+) \(copie(?: (\d+))?\)$""")
+
+/** [whenText] with the hour once it says a day: two versions saved the same day are told apart (T17-86). */
+private fun savedText(time: Long, now: Long): String {
+    val day = whenText(time, now)
+    return if ((now - time) / 60_000 < 24 * 60) day else day + ", " + SimpleDateFormat("HH:mm", I18n.lang.locale).format(Date(time))
+}
+
 /** "à l'instant", "il y a 5 min", "il y a 3 h", "hier", "le 12/10/2026". */
 fun whenText(time: Long, now: Long): String {
     val minutes = (now - time) / 60_000
@@ -427,8 +573,18 @@ fun whenText(time: Long, now: Long): String {
     }
 }
 
-/** A date the way the interface's language writes it: 21/10/2026 in French and British English, 21-10-2026 in Dutch. */
+/** A date the way the interface's language writes it: 21/10/2026 in French, 21-10-2026 in Dutch, 21.10.2026 in German, 2026/10/21 in Japanese. */
 fun shortDate(time: Long, lang: Lang = I18n.lang): String {
-    val pattern = if (lang == Lang.NL) "dd-MM-yyyy" else "dd/MM/yyyy"
+    // REV-91: the language's own order and separator (fixed here, not the phone's library: the same on every phone).
+    val pattern = when (lang) {
+        Lang.NL -> "dd-MM-yyyy"
+        Lang.DE, Lang.PL, Lang.TR -> "dd.MM.yyyy"
+        Lang.JA, Lang.ZH_CN -> "yyyy/MM/dd"
+        Lang.KO -> "yyyy. MM. dd."
+        else -> "dd/MM/yyyy"
+    }
     return SimpleDateFormat(pattern, lang.locale).format(Date(time))
 }
+
+/** Below this window height (dp), the ways in of « Mes projets » share one line (lot L17). */
+private const val SHORT_HEIGHT_DP = 560

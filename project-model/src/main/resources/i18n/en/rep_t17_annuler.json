@@ -1,0 +1,13 @@
+{
+  "« %1$s » est sur le pad %2$d, à la place de « %3$s ».": "“%1$s” is on pad %2$d, in place of “%3$s”.",
+  "« %1$s » rejoue dans « %2$s ».": "“%1$s” plays again in “%2$s”.",
+  "« %1$s » ne joue plus dans « %2$s ».": "“%1$s” no longer plays in “%2$s”.",
+  "Courbe retirée.": "Curve removed.",
+  "Courbe effacée.": "Curve cleared.",
+  "Fait : kit %s. Tes sons sont restés sur leurs pads.": "Done: kit %s. Your own sounds stayed on their pads.",
+  "Notes effacées : %d": "Notes deleted: %d",
+  "Volumes remis au départ.": "Volumes back to the start.",
+  "Nouveau pattern : il remplace l'ancien.": "New pattern: it replaces the old one.",
+  "Ce son ne joue pas dans « %1$s » : tu l'écoutes dans « %2$s ».": "This sound doesn't play in “%1$s”: you're hearing it in “%2$s”.",
+  "Enregistrer les mouvements de réglage": "Record the knob movements"
+}

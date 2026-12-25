@@ -139,7 +139,13 @@ void AcidTrack::onStep(int frameOffset, int step, double samplesPerStep) {
 
 void AcidTrack::liveNote(int key, bool accent) {
     if (key < 0) {
-        if (liveKey_ >= 0 && sounding_) releaseCountdown_ = 1;
+        if (liveKey_ >= 0 && pending_.offset >= 0) {
+            // A tap shorter than a block: the note has not started yet. It plays, briefly, then
+            // lets go (its release was lost: it rang on until the next one).
+            pending_.releaseAfter = std::max(1, sampleRate_ / 100);
+        } else if (liveKey_ >= 0 && sounding_) {
+            releaseCountdown_ = 1;
+        }
         liveKey_ = -1;
         return;
     }
@@ -169,7 +175,7 @@ void AcidTrack::render(float* mono, int numFrames) {
             } else {
                 voice_->trigger(pending_.key, pending_.accent);
             }
-            ++notesPlayed_;
+            notesPlayed_.store(notesPlayed_.load(std::memory_order_relaxed) + 1, std::memory_order_relaxed);
             sounding_ = true;
             releaseCountdown_ = pending_.releaseAfter;
             pending_.offset = -1;

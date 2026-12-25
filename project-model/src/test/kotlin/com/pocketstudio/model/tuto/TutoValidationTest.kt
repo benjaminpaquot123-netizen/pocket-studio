@@ -44,7 +44,8 @@ class TutoValidationTest {
         val cells = TutoChecks.hint(hat, target, 16)!!.second.sorted()
         assertEquals(9, cells.size)
         assertFalse("7 of 9", TutoChecks.done(hat, withHits(one, lane, cells.take(7)), target))
-        assertTrue("9 of 9", TutoChecks.done(hat, withHits(one, lane, cells), target))
+        // TUTOA-51: the course made the loop 2 bars before the hats, and the step counts both: one bar right is not the step.
+        assertFalse("9 of 9 on one bar", TutoChecks.done(hat, withHits(one, lane, cells), target))
         // Two bars (« Passer à 2 mesures » at the snare): the dotted cells are 18, the first bar is not enough.
         val two = bars(one, 2)
         val all = TutoChecks.hint(hat, target, 32)!!.second

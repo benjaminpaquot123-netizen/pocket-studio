@@ -1,0 +1,8 @@
+{
+  "Stockage plein : libère %d Mo pour le modèle, puis relance.": "容量不足：モデル用に %d MB 空けてから、もう一度実行してね。",
+  "le serveur ne répond pas comme prévu": "サーバーが正しく応答していません",
+  "Échec du téléchargement : %s. Vérifie ta connexion internet, puis relance.": "ダウンロードに失敗：%s。インターネット接続を確認して、もう一度実行してね。",
+  "Tes morceaux sont abîmés et ne s'ouvrent plus : la chanson ne peut pas y aller.": "曲が壊れていて開けません：この曲は入れられません。",
+  "Ce morceau est abîmé et ne s'ouvre plus : la chanson ne peut pas y aller.": "この曲は壊れていて開けません：曲を入れられません。",
+  "« %s » est prête : touche pour l'ouvrir.": "「%s」の準備ができました。タップして開いてね。"
+}

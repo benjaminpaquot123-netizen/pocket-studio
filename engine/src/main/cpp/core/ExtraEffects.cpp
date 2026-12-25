@@ -93,18 +93,50 @@ void Distortion::process(float* l, float* r, int n) {
         int type;
         double f(double x) const { return Distortion::shape(type, static_cast<float>(x)); }
         double F(double x) const { return Distortion::antiderivative(type, x); }
-    } const curve{type};
+    };
+    // Two types at once, each on its own bias: from [a] ([share] 0) to [b] (1).
+    struct Blend {
+        int a, b;
+        double biasA, biasB, share;
+        double f(double x) const {
+            return (1.0 - share) * Distortion::shape(a, static_cast<float>(x + biasA)) + share * Distortion::shape(b, static_cast<float>(x + biasB));
+        }
+        double F(double x) const {
+            return (1.0 - share) * Distortion::antiderivative(a, x + biasA) + share * Distortion::antiderivative(b, x + biasB);
+        }
+    };
     // Levelled: a half-scale input comes out about half scale whatever the drive. The fuzz is
     // biased: its wave spends longer on one side (even harmonics, the "fuzz" grit); silence still
     // gives silence.
+    const auto biasOf = [](int t, float d) { return t == 1 ? 0.15f * d : 0.0f; };
+    const auto restOf = [&](int t, float d) { return t == 1 ? shape(t, biasOf(t, d)) : 0.0f; };
+    // C18T-12: when « Type » is turned, the old curve fades into the new one over 100 ms: changed at
+    // once, the wave leant to one side at 1.5 times the level until the DC blocker had caught up.
+    // Turned again meanwhile: the fade under way ends first.
+    if (sh_.type < 0) sh_.type = type;
+    constexpr int kFadeStep = 16;
+    const int fadeFrames = static_cast<int>(0.1f * rate_);
     const bool gliding = startDrive != drive_;
-    float drive = drive_, level = 0.5f / std::tanh(0.5f * drive), bias = type == 1 ? 0.15f * drive : 0.0f;
-    float rest = type == 1 ? shape(type, bias) : 0.0f;
+    float drive = drive_, level = 0.5f / std::tanh(0.5f * drive);
     constexpr int kChunk = DriveShaperPair::kMaxBlock;
     float inL[kChunk], inR[kChunk], gain[kChunk], offset[kChunk], levels[kChunk], rests[kChunk];
     float wl[kChunk], wr[kChunk], dryL[kChunk], dryR[kChunk];
-    for (int from = 0; from < n; from += kChunk) {
-        const int m = std::min(kChunk, n - from);
+    for (int from = 0, m = 0; from < n; from += m) {
+        m = std::min(kChunk, n - from);
+        if (sh_.next < 0 && type != sh_.type) {
+            sh_.next = type;
+            sh_.faded = 0;
+            sh_.shift(-static_cast<double>(biasOf(sh_.type, drive)));  // the blend adds the biases itself
+        }
+        const bool fading = sh_.next >= 0;
+        // The fade moves every kFadeStep frames counted from its start: the same whatever the blocks.
+        if (fading) m = std::min({m, kFadeStep - sh_.faded % kFadeStep, fadeFrames - sh_.faded});
+        const float share = fading ? static_cast<float>(sh_.faded / kFadeStep * kFadeStep) / static_cast<float>(fadeFrames) : 0.0f;
+        const auto restNow = [&] {
+            const float held = restOf(sh_.type, drive);
+            return fading ? held + share * (restOf(sh_.next, drive) - held) : held;
+        };
+        float bias = fading ? 0.0f : biasOf(sh_.type, drive), rest = restNow();
         float* bl = l + from;
         float* br = r + from;
         for (int j = 0; j < m; ++j) {
@@ -112,8 +144,8 @@ void Distortion::process(float* l, float* r, int n) {
             if (gliding) {
                 drive = startDrive + (drive_ - startDrive) * static_cast<float>(i + 1) / static_cast<float>(n);
                 level = 0.5f / std::tanh(0.5f * drive);
-                bias = type == 1 ? 0.15f * drive : 0.0f;
-                rest = type == 1 ? shape(type, bias) : 0.0f;
+                bias = fading ? 0.0f : biasOf(sh_.type, drive);
+                rest = restNow();
             }
             inL[j] = finiteOr0(bl[j]);
             inR[j] = finiteOr0(br[j]);
@@ -123,7 +155,19 @@ void Distortion::process(float* l, float* r, int n) {
             rests[j] = rest;
         }
         // Both channels' curves in one go (audit stage 4: the same output, in less time).
-        sh_.process(inL, inR, wl, wr, dryL, dryR, m, gain, offset, curve);
+        if (fading) {
+            const int a = sh_.type, b = sh_.next;
+            sh_.faded += m;
+            const Blend blend{a, b, biasOf(a, drive), biasOf(b, drive), share};
+            sh_.process(inL, inR, wl, wr, dryL, dryR, m, gain, offset, blend);
+            if (sh_.faded >= fadeFrames) {
+                sh_.type = b;
+                sh_.next = -1;
+                sh_.shift(static_cast<double>(biasOf(b, drive)));
+            }
+        } else {
+            sh_.process(inL, inR, wl, wr, dryL, dryR, m, gain, offset, Curve{sh_.type});
+        }
         for (int j = 0; j < m; ++j) {
             const float yl = (wl[j] - rests[j]) * levels[j];
             const float yr = (wr[j] - rests[j]) * levels[j];
@@ -275,33 +319,43 @@ void Ott::process(float* l, float* r, int n) {
 
 // --- Frequency shifter -----------------------------------------------------------------------
 
-void FreqShifter::Hilbert::init() {
+void FreqShifter::Hilbert4::init() {
     // Olli Niemitalo's 90-degree phase difference network (about 15 Hz..20 kHz at 48 kHz).
     static constexpr float kA[4] = {0.6923878f, 0.9360654322959f, 0.9882295226860f, 0.9987488452737f};
     static constexpr float kB[4] = {0.4021921162426f, 0.8561710882420f, 0.9722909545651f, 0.9952884791278f};
+    const Lanes4 zero = {0.0f, 0.0f, 0.0f, 0.0f};
     for (size_t k = 0; k < 4; ++k) {
-        a[k] = Allpass2{};
-        b[k] = Allpass2{};
-        a[k].a2 = kA[k] * kA[k];
-        b[k].a2 = kB[k] * kB[k];
+        const float a = kA[k] * kA[k], b = kB[k] * kB[k];
+        a2[k] = Lanes4{a, b, a, b};
+        x1[k] = x2[k] = y1[k] = y2[k] = zero;
     }
-    aDelay = 0.0f;
+    aDelayL = aDelayR = 0.0f;
 }
 
-void FreqShifter::Hilbert::run(float x, float& re, float& im) {
-    float ya = x, yb = x;
+void FreqShifter::Hilbert4::run(float xl, float xr, float& reL, float& imL, float& reR, float& imR) {
+    Lanes4 x = {xl, xl, xr, xr};
+    // a2 * (x + y2) - x2, written so that only one multiply-add waits for x: the chain of eight
+    // stages per sample is the shifter's critical path.
+    Lanes4 t[4];
+    for (size_t k = 0; k < 4; ++k) t[k] = a2[k] * y2[k] - x2[k];
     for (size_t k = 0; k < 4; ++k) {
-        ya = a[k].run(ya);
-        yb = b[k].run(yb);
+        const Lanes4 y = a2[k] * x + t[k];
+        x2[k] = x1[k];
+        x1[k] = x;
+        y2[k] = y1[k];
+        y1[k] = y;
+        x = y;
     }
-    re = aDelay;  // the first path, one sample later: then the two are 90 degrees apart
-    aDelay = ya;
-    im = yb;
+    reL = aDelayL;  // the first path, one sample later: then the two are 90 degrees apart
+    aDelayL = x[0];
+    imL = x[1];
+    reR = aDelayR;
+    aDelayR = x[2];
+    imR = x[3];
 }
 
 void FreqShifter::reset() {
-    hL_.init();
-    hR_.init();
+    h_.init();
     phase_ = 0.0;
     fbL_ = fbR_ = 0.0f;
 }
@@ -316,23 +370,39 @@ float FreqShifter::shiftHz(float v) {
 void FreqShifter::process(float* l, float* r, int n) {
     const double inc = shiftHz(p_[0]) / rate_;
     const float feedback = 0.8f * p_[1], mix = p_[2];
+    // MOTEUR-V21 E2: cos and sin once per block (from the exact phase), then a rotation in double
+    // per sample; cos and sin on every sample were most of the shifter's cost. The phase still
+    // advances sample by sample, so the next block starts where the old oscillator would be.
+    // The state lives in locals for the block: stores to l and r could alias the members, which
+    // forced a reload of the whole filter state on every sample.
+    double phase = phase_;
+    double oc = std::cos(kTwoPi * phase), os = std::sin(kTwoPi * phase);
+    const double rc = std::cos(kTwoPi * inc), rs = std::sin(kTwoPi * inc);
+    Hilbert4 h = h_;
+    float fbL = fbL_, fbR = fbR_;
     for (int i = 0; i < n; ++i) {
-        const float c = static_cast<float>(std::cos(kTwoPi * phase_));
-        const float s = static_cast<float>(std::sin(kTwoPi * phase_));
+        const float c = static_cast<float>(oc);
+        const float s = static_cast<float>(os);
+        const double nc = oc * rc - os * rs;
+        os = os * rc + oc * rs;
+        oc = nc;
         const float xl = finiteOr0(l[i]), xr = finiteOr0(r[i]);
-        float re, im;
-        hL_.run(xl + feedback * fbL_, re, im);
-        const float yl = re * c + im * s;
-        hR_.run(xr + feedback * fbR_, re, im);
-        const float yr = re * c + im * s;
-        fbL_ = yl;
-        fbR_ = yr;
+        float reL, imL, reR, imR;
+        h.run(xl + feedback * fbL, xr + feedback * fbR, reL, imL, reR, imR);
+        const float yl = reL * c + imL * s;
+        const float yr = reR * c + imR * s;
+        fbL = yl;
+        fbR = yr;
         l[i] = xl + mix * (yl - xl);
         r[i] = xr + mix * (yr - xr);
-        phase_ += inc;
-        if (phase_ >= 1.0) phase_ -= 1.0;
-        if (phase_ < 0.0) phase_ += 1.0;
+        phase += inc;
+        if (phase >= 1.0) phase -= 1.0;
+        if (phase < 0.0) phase += 1.0;
     }
+    h_ = h;
+    fbL_ = fbL;
+    fbR_ = fbR;
+    phase_ = phase;
 }
 
 // --- Insert echo -----------------------------------------------------------------------------
@@ -437,32 +507,45 @@ void TapeStop::process(float* l, float* r, int n) {
     const bool stop = p_[0] >= 0.5f;
     // Linear slow-down: the reading falls behind by half the stop time at most (< kMaxSeconds).
     const double slow = 1.0 / (expMap(p_[1], 0.1f, 2.0f) * rate_);
-    const float fadeFrames = 0.3f * p_[2] * rate_;
-    const float backStep = fadeFrames < 1.0f ? 1.0f : 1.0f / fadeFrames;
+    // The live sound's return: at least 5 ms, no click even with the shortest setting.
+    const float backStep = 1.0f / std::max(1.0f, std::max(0.005f, 0.3f * p_[2]) * rate_);
+    // C18T-12: let go before the halt, the braked sound dies away under the live one's return (its
+    // level is the root of its speed: a 2 ms time constant here, 4 ms on the level).
+    const double die = std::exp(-1.0 / (0.002 * rate_));
     for (int i = 0; i < n; ++i) {
         bufL_[write_] = finiteOr0(l[i]);
         bufR_[write_] = finiteOr0(r[i]);
-        if (stop && !stopping_) {
+        // Asked again while the last stop dies away (30 ms at most): the new one waits for its end, no click.
+        if (stop && !stopping_ && speed_ >= 1.0) {
             stopping_ = true;
             speed_ = 1.0;
             readPos_ = static_cast<double>(write_);
         } else if (!stop && stopping_) {
             stopping_ = false;  // back to the live sound, faded in
-            speed_ = 1.0;
+            speed_ *= static_cast<double>(back_) * back_;  // from the level heard (a return still under way)
             back_ = 0.0f;
         }
-        if (stopping_) {
+        const bool returning = !stopping_ && back_ < 1.0f;
+        if (back_ < 1.0f) back_ = std::min(1.0f, back_ + backStep);
+        if (stopping_ || speed_ < 1.0) {
             const auto i0 = static_cast<size_t>(readPos_) % size;
             const auto i1 = (i0 + 1) % size;
             const float t = static_cast<float>(readPos_ - std::floor(readPos_));
-            const float level = static_cast<float>(std::sqrt(speed_));
-            l[i] = (bufL_[i0] + t * (bufL_[i1] - bufL_[i0])) * level;
-            r[i] = (bufR_[i0] + t * (bufR_[i1] - bufR_[i0])) * level;
-            speed_ = std::max(0.0, speed_ - slow);
+            const float level = static_cast<float>(std::sqrt(speed_)) * (stopping_ ? back_ : 1.0f);
+            const float tl = (bufL_[i0] + t * (bufL_[i1] - bufL_[i0])) * level;
+            const float tr = (bufR_[i0] + t * (bufR_[i1] - bufR_[i0])) * level;
+            if (stopping_) {
+                l[i] = tl;
+                r[i] = tr;
+                speed_ = std::max(0.0, speed_ - slow);
+            } else {
+                l[i] = l[i] * (returning ? back_ : 1.0f) + tl;
+                r[i] = r[i] * (returning ? back_ : 1.0f) + tr;
+                speed_ = speed_ > 1e-6 ? speed_ * die : 1.0;  // -60 dB: gone
+            }
             readPos_ += speed_;
             if (readPos_ >= static_cast<double>(size)) readPos_ -= static_cast<double>(size);
-        } else if (back_ < 1.0f) {
-            back_ = std::min(1.0f, back_ + backStep);
+        } else if (returning) {
             l[i] *= back_;
             r[i] *= back_;
         }

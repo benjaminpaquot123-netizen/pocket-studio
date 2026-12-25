@@ -90,6 +90,7 @@ class CiRougeTest(unittest.TestCase):
             # A stand-in for `gh run download <run> -R <repo> -n unit-test-reports -D <dir>`: the toy reports into <dir>.
             f.write(
                 "#!/usr/bin/env bash\n"
+                '[ "$1" = run ] || exit 1\n'     # the run's jobs (`gh api`, no folder) are not this test's subject
                 'while [ $# -gt 0 ]; do [ "$1" = -D ] && dir="$2"; shift; done\n'
                 f'echo "$dir" > "{seen}"\n'
                 f'cp "{src}"/*.xml "$dir"/\n'
@@ -105,7 +106,7 @@ class CiRougeTest(unittest.TestCase):
         self.assertFalse(os.path.exists(downloaded), f"the downloaded artifact's folder is left behind: {downloaded}")
         # The exit code of the reading is kept: a folder without any report is refused (2), the folder removed all the same.
         with open(os.path.join(bin_dir, "gh"), "w") as f:
-            f.write("#!/usr/bin/env bash\n" 'while [ $# -gt 0 ]; do [ "$1" = -D ] && dir="$2"; shift; done\n' f'echo "$dir" > "{seen}"\n')
+            f.write("#!/usr/bin/env bash\n" '[ "$1" = run ] || exit 1\n' 'while [ $# -gt 0 ]; do [ "$1" = -D ] && dir="$2"; shift; done\n' f'echo "$dir" > "{seen}"\n')
         r = subprocess.run(["bash", TOOL, "12345"], capture_output=True, text=True, timeout=60, env=env)
         self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
         with open(seen) as f:

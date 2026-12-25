@@ -1,0 +1,27 @@
+Écran 43 (588x1278)
+texte « O clap Capítulo 3/15 · Etapa 2/2 · Fácil » @ 200,111
+icône (liste) « Capítulos » @ 437,111
+icône ⌄ @ 531,111
+texte « Sua vez: segure essa última batida do pad “Palma”, depois “Suave”. » @ 294,312
+texte « • Pad: um quadrado que você toca para tocar um som. » @ 294,468
+texte « ▸ Por quê? » @ 294,557
+icône « Reduzir » ⌃ @ 294,620
+bouton (doigt qui touche) «   Eu faço » @ 294,695
+bouton ▶ «  Ouvir o exemplo » @ 154,807
+bouton (œil) «  Mostre-me » @ 433,807
+icône ← «  Anterior » @ 136,919
+icône « Próximo  » → @ 452,919
+texte « 132 Andamento » @ 408,1022
+icône ↶ « Desfazer » @ 42,1023
+image ↷ @ 116,1013
+icône ▶ « a música » @ 231,1023
+icône ⋮ « Mais » @ 545,1023
+onglet (lignes et note) « Minha música » @ 54,1146
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1146
+onglet (touches de piano) « Teclado » @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Compartilhar » @ 534,1146
+texte « ●  REC » @ 297,1248
+texte « ✎  Anotar » @ 428,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 127,1248

@@ -1,0 +1,22 @@
+{
+  "Bleu ciel": "水色",
+  "Orange": "オレンジ",
+  "Vert": "緑",
+  "Violet": "紫",
+  "Jaune": "黄色",
+  "Turquoise": "ターコイズ",
+  "Rose": "ピンク",
+  "Lavande": "ラベンダー",
+  "la plus récente": "最新",
+  "De %1$d à %2$d": "%1$d から %2$d まで",
+  "Écrire la mesure": "小節を入力",
+  "Sans limiteur": "リミッターなし",
+  "Sans limiteur : dans Mix": "リミッターなし：ミックスで",
+  "Réécouter avec le master": "マスターありで聴く",
+  "Tu écoutes sans le master : le fichier, lui, passera par le master.": "マスターなしで聴いています。ファイルはマスターを通ります。",
+  "Pad %d de Batterie": "ドラムのパッド %d",
+  "Pad %d du Live": "ライブパッド %d",
+  "Pad %d du Live : qu'est-ce que tu mets dessus ?": "ライブパッド %d：何をのせる？",
+  "Enregistrée à %1$s BPM, le morceau est à %2$s BPM : elle ne tombe plus pile sur le temps.": "%1$s BPM で録音、曲は %2$s BPM：拍にぴったり合わなくなっています。",
+  "Recaler sur le tempo (%s BPM)": "テンポに合わせる（%s BPM）"
+}

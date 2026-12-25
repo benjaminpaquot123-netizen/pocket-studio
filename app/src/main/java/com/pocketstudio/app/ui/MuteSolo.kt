@@ -5,6 +5,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -50,11 +53,22 @@ object MuteSolo {
 
     val soloIcon: ImageVector get() = Icons.Filled.Headphones
 
-    /** The Mode simple's word under the icon. */
-    fun muteCaption(muted: Boolean): String = if (muted) tr("Muet") else tr("Son")
+    /**
+     * The Mode simple's word under the icon: what a touch does (lot REP-MIX, DIALOG-70: « Son » under a button that cuts
+     * the sound said neither); the icon and its colour say the state.
+     */
+    fun muteCaption(muted: Boolean): String =
+        // « couper », its own entry: many languages translate « Couper » by the very word of « Muet » (« Stumm », « Muto »).
+        if (muted) tr("Activer") else tr("couper").replaceFirstChar { it.uppercase(com.pocketstudio.model.i18n.I18n.lang.locale) }
 
     fun soloCaption(): String = tr("Seule")
 }
+
+/** How far a word under an icon may pass its button on each side: the gap between two buttons. */
+private val CAPTION_OVER = 4.dp
+
+/** The smallest a word under an icon gets (7 sp and more at the usual font size, RepMixMuteWordTest). */
+private val CAPTION_MIN = 5.5.sp
 
 /** Whether the Mode simple's words show under the icons (read from the settings; tests may force it). */
 @Composable
@@ -87,6 +101,11 @@ fun MuteToggle(
     caption = if (captions(caption)) MuteSolo.muteCaption(muted) else null, toggle = toggle,
     checked = !muted, action = if (muted) tr("Remettre le son de %s", name) else tr("Couper le son de %s", name),
 )
+
+/** The small crossed speaker on what is cut (a pad of the kit): a sign, not a button; same icon as [MuteToggle]. */
+@Composable
+fun MutedBadge(modifier: Modifier) =
+    Icon(MuteSolo.muteIcon(true), contentDescription = tr("coupé"), tint = Neon.TextPrimary, modifier = modifier)
 
 /** Hear track [name] alone ([solo] lights it, headphones), or every track again. */
 @Composable
@@ -135,8 +154,12 @@ private fun IconToggle(
         if (caption != null) {
             // Audit ultra round 3 (n° 27, seat E c: « Mute », « off » was read on a muted track): the word under the icon is
             // for the eyes only; TalkBack says the switch's own name and state (« Son de Voix », « désactivé »), true in every language.
-            Text(caption, style = MaterialTheme.typography.labelSmall, fontSize = 10.sp, lineHeight = 11.sp, color = if (on) color else Neon.TextSecondary,
-                maxLines = 1, textAlign = TextAlign.Center, modifier = Modifier.clearAndSetSemantics { })
+            // A little wider than the button at most, smaller before a word is cut; it takes the button's width only, so a long
+            // word (« Einschalten ») never pushes the button beside it.
+            com.pocketstudio.ui.FitText(
+                caption, Modifier.width(size.width).wrapContentWidth(unbounded = true).widthIn(max = size.width + CAPTION_OVER * 2).clearAndSetSemantics { }, style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp),
+                color = if (on) color else Neon.TextSecondary, maxLines = 1, textAlign = TextAlign.Center, min = CAPTION_MIN,
+            )
         }
     }
 }

@@ -66,7 +66,7 @@ class StemBoardScreenTest {
         val actions = FakeActions()
         show(state, actions)
         assertTrue(state.width > 0f)
-        compose.onNodeWithText(com.pocketstudio.model.i18n.tr("Glisse le doigt sur une courbe, de gauche à droite, pour choisir un morceau. Deux doigts pour zoomer ; appui long puis glisse pour défiler.")).assertExists()
+        compose.onNodeWithText(com.pocketstudio.model.i18n.tr("Glisse sur une courbe pour choisir. Deux doigts : zoom.")).assertExists()
         compose.onNodeWithTag("board_track_3").performTouchInput {
             down(Offset(width * 0.2f, centerY))
             moveTo(Offset(width * 0.3f, centerY))
@@ -282,5 +282,24 @@ class StemBoardScreenTest {
         }
         compose.onNodeWithTag("remix_project").assertExists()
         compose.onNodeWithTag("remix_open_board").assertDoesNotExist()
+    }
+
+    /** REV-196 (L23): « → Pad » laisse choisir le pad. Besides « → Pad » (the first free one), the pad can be chosen. */
+    @Test
+    fun thePadCanBeChosenBesidesTheFirstFreeOne() {
+        val state = StemBoardView(frames)
+        val actions = FakeActions()
+        show(state, actions)
+        compose.onNodeWithTag("board_track_3").performTouchInput {
+            down(Offset(width * 0.2f, centerY))
+            moveTo(Offset(width * 0.5f, centerY))
+            up()
+        }
+        val sel = StemSelection("song", 3, state.selStart, state.selEnd)
+        compose.onNodeWithTag("board_to_pad_pick").assertExists("no way to choose the pad: « → Pad » always takes the first free one")
+        compose.onNodeWithTag("board_to_pad_pick").performClick()
+        val (sent, dest) = actions.sent.single()
+        assertEquals(sel, sent)
+        assertEquals("choosing the pad sent it to the first free one", StemDestination.Pad(ask = true), dest)
     }
 }

@@ -1,0 +1,8 @@
+{
+  "Stockage plein : libère %d Mo pour le modèle, puis relance.": "التخزين ممتلئ: وفّر %d MB للنموذج، ثم حاول مجددًا.",
+  "le serveur ne répond pas comme prévu": "الخادم لا يستجيب كما هو متوقع",
+  "Échec du téléchargement : %s. Vérifie ta connexion internet, puis relance.": "فشل التنزيل: %s. تحقق من اتصالك بالإنترنت، ثم حاول مجددًا.",
+  "Tes morceaux sont abîmés et ne s'ouvrent plus : la chanson ne peut pas y aller.": "أغانيك تالفة ولم تعد تُفتح: لا يمكن وضع الأغنية فيها.",
+  "Ce morceau est abîmé et ne s'ouvre plus : la chanson ne peut pas y aller.": "هذه الأغنية تالفة ولم تعد تُفتح: لا يمكن وضع الأغنية فيها.",
+  "« %s » est prête : touche pour l'ouvrir.": "«%s» جاهزة: اضغط لفتحها."
+}

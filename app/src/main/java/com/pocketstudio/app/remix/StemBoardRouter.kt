@@ -622,7 +622,7 @@ class StemBoardRouter(
         val now = host.project().tempoBpm
         val follows = bpm > 0 && seconds >= com.pocketstudio.model.AutoTempo.MIN_LOOP_SECONDS && com.pocketstudio.model.AutoTempo.canFit(bpm, now)
         val tempo = if (follows) bpm else now
-        return cutAtTheBar(seconds, tempo, LivePads.beatsFor(seconds, tempo))
+        return cutAtTheBar(seconds, tempo, LivePads.beatsFor(seconds, tempo, host.project().beatsPerBar))
     }
 
     // --- Remix audit 1215, lot 4 (W6-W9): the workshop's dock ------------------------------------------

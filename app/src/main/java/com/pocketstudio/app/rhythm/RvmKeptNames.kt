@@ -84,12 +84,12 @@ internal fun RhythmViewModel.copyChainBody(from: String, to: String) {
 internal fun RhythmViewModel.keptFxOf(id: Int): com.pocketstudio.model.Channel? =
     project.value.mixer.channels.getOrNull(InstrumentTrack.mixerChannel(id))?.keptFx()
 
-/** The name of the kept synth sound that is track [id]'s sound with its effects now (null: none is). */
+/** The name of the kept synth sound that is track [id]'s sound with its effects now, every setting the same (C18-rythme-128); null: none is. */
 internal fun RhythmViewModel.keptSynthNameBody(id: Int): String? {
     if (!hasTrack(id)) return null
     val t = project.value.track(id)
     val fx = keptFxOf(id)
-    return _favorites.value.synth.firstOrNull { k -> k.fx == fx && SoundLibrary.synthNameOf(t.synth, listOf(k)) != null }?.name
+    return _favorites.value.synth.firstOrNull { k -> k.fx == fx && k.sound.sanitized() == t.synth.sanitized() }?.name
 }
 
 /** The name of the kept Plaits sound that is track [id]'s sound with its effects now (null: none is). */

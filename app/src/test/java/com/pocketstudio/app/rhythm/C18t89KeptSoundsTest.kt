@@ -56,6 +56,8 @@ class C18t89KeptSoundsTest {
 
     @After
     fun tearDown() {
+        vm.flush()
+        idle(300)  // a save still on its way would write in the folder being deleted
         NativeEngine.sink = null
         blocked.deleteRecursively()
     }

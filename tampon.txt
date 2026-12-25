@@ -1,0 +1,9 @@
+paquet: eq/paquet-52
+morceau: prevol-classes
+tete: e8c885a283751cc6e9aef19130dc4a874a58039f
+code: 34749fbc4416532104327f6bb21d1d49d5611415
+verdict: vert
+fichier: joue.txt 02da6879cae7787355899137440bc954aba1f43bac2fb80f9acd2708af634e65
+fichier: journal.txt 78fbc08ff2157c3f604cc89bc2a6c1186f22cd0af5a923402a326fe33b3efe3a
+date: 2026-12-25T06:02:39Z
+sceau: 87318a887bf231f6112290403191f13c44d34ef0045508e4cfaa8906f46c19eb

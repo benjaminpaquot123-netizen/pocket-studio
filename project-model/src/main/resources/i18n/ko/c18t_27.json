@@ -1,5 +1,0 @@
-{
- "La copie sur l'appareil n'a pas pu se faire. Garde le fichier par le menu de partage : %s.": "기기에 복사하지 못했어요. 공유 메뉴에서 파일을 저장하세요: %s.",
- "Seul le fichier s'appelle « %1$s » : le morceau garde son nom « %2$s ».": "파일 이름만 “%1$s”이 되고, 곡 이름은 “%2$s” 그대로예요.",
- "Reprendre ton morceau sur un autre appareil : « Partager » › « Partager le morceau (.zip) » (un .zip avec tous ses sons), puis, sur l'autre appareil, Mes projets › « Importer un morceau (.zip) ».": "다른 기기에서 곡을 이어서 하려면: “공유” › “곡을 .zip으로 저장”(모든 소리가 담긴 .zip), 그다음 다른 기기에서 내 프로젝트 › “곡 가져오기 (.zip)”."
-}

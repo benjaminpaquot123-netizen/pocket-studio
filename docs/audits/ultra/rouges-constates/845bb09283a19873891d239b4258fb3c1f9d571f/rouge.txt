@@ -1,3 +1,0 @@
-parent: 64c608111b2e1f3188d0bcdfb11c363c6fc892a0
-test: C18t21MySoundsTest#aSoundAddedBeforeTheRemovalKeepsTheOtherFile
-rejoué : 2026-12-24, worktree jetable détaché à 64c608111, gradle-file.sh : « java.lang.AssertionError: the file of « Boucle » went with « Voix » » ; vert.xml : le même test sur 845bb0928

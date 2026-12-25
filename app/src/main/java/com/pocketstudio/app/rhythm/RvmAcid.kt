@@ -98,10 +98,11 @@ private fun RhythmViewModel.sendHeardLine() {
 
 /**
  * The 303 cell waiting for its launch line in the Live: its notes are sent again as they are written now. [stagedFrom]
- * stays as it was: the part shown is still sent whole at its launch, its curves with it.
+ * stays as it was: the part shown is still sent whole at its launch, its curves with it. A part of the song or a scene
+ * chosen since took the only waiting place of the engine: its line is not touched ([restageIfEditingUpcoming] sees to it).
  */
 private fun RhythmViewModel.restageWaitingLine() {
-    if (pushingPart || NativeEngine.isCapturing || stagedFrom[LiveSlots.ACID] == null) return
+    if (pushingPart || NativeEngine.isCapturing || stagedFrom[LiveSlots.ACID] == null || somethingWaits()) return
     val p = project.value
     val scene = _liveGrid.value?.slot(LiveSlots.ACID)?.pending?.takeIf { it in p.allScenes.indices } ?: return
     val line = viewOf(p, scene, null).acid

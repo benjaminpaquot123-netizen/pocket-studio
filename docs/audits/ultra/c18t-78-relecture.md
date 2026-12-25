@@ -1,6 +1,37 @@
-relu : 43025f9c0ebf589042d595c14df7b5b9c3abf917
+# Relecture neuve : lot C18T-78
 
-# Relecture neuve du lot C18T-78
+relu : 2b6d646842aa9ab3c93510c4890cc52f63d31417
+
+## Relecture à la porte du paquet 50
+
+- Tête relue : 2b6d646842 (aussi 66, 68, 80). Lecture seule, aucun test joué, rien compilé.
+- Fusion : la dernière est identique à une fusion refaite à neuf, sans conflit. Aucun marqueur, 3184 catalogues JSON valides, aucune phrase du paquet perdue ni changée, 91 zones dans `I18n.kt`, une fois chacune.
+- Lots portés : tous leurs commits de code sont là ; il manque un commit de relecture de 68 et une fusion de 66, sans code. `PadLiveScreen.kt` ne diffère du paquet que par l'ordre de deux déclarations, présentes une fois chacune.
+- Depuis l'ancienne relecture : aucun code du lot changé hors fusions. La liste « fichiers: » correspond.
+- Code relu (`RhythmViewModel.kt`, `Scenes.kt`) : les fonctions appelées existent, aucune n'est en double, rien du paquet n'est défait. Le moteur ne reçoit que des commandes par sa file ; aucun code du thread audio n'est touché par le lot.
+- Point creusé : la remise en place du morceau se sert de la même marque que la prise du Live. Tout arrêt, fin du morceau ou départ vers le Live l'efface avant que la prise pose la sienne : pas de prise bloquée trouvée.
+- Gêne, connue du rapport : une prise au micro garde les anciennes places jusqu'à la partie suivante ; « Annuler » peut allumer « ⟳ Partie ».
+- Détail, connu du rapport : un changement dans les 40 ms après une bascule, ou une file de commandes pleine, peut n'être rattrapé qu'à la partie suivante.
+- Dépôt public : aucun fichier audio, lien symbolique ni secret trouvé ; noms de vendeurs cherchés par quelques motifs seulement, rien.
+
+## Relecture d'avant l'absorption
+relu alors sur 93388fe274d7497483f310cdf7596d72d0fcc7d0
+
+## Relecture à la porte du paquet 50
+
+- Fusion (93388fe274, avec a521e8e0d1) : refaite à blanc, un seul conflit, `PadLiveScreen.kt`. La version gardée est celle du lot ; le travail du paquet y est entier (une constante a seulement changé de place, sans doublon). Tous les autres fichiers sont identiques à la fusion automatique.
+- Textes : JSON valides, aucune phrase perdue ni vidée, 91 zones distinctes dans `I18n.kt`, aucun marqueur de conflit. Toute phrase écrite en dur dans un `tr("…")` des fichiers Kotlin changés existe dans les langues.
+- Code du lot (`RhythmViewModel.kt`, `Scenes.kt`) : la fusion ne le change pas, et aucune fonction disparue n'est encore appelée.
+- Point creusé : la marque de position du morceau pouvait-elle annuler celle d'une prise du Live ? Non dans les chemins lus : l'arrêt, la fin du morceau et la sortie vers le Live l'effacent avant que la prise pose la sienne.
+- Callback audio : les commits propres au lot ne touchent pas le moteur.
+- Détail, déjà dit au rapport : une marque qui raterait son pas tomberait au double de ce pas ; file de commandes pleine ; retouche à moins de 40 ms d'un changement de partie.
+- Détail : la différence avec le paquet contient aussi le code des lots posés dessous (48, 51, 55, 66, 68, 75, 80), non relu ligne à ligne ici.
+- Depuis l'ancienne relecture : textes seulement, d'après les titres des commits (différence non rejouée). Les lignes « fichiers: » correspondent aux fichiers du lot.
+- Aucun secret (recherche par motifs), fichier audio ni lien symbolique. Noms de chansons, de packs ou de vendeurs : rien vu dans le code lu, sans recherche dédiée.
+- Lecture seule : aucun test joué.
+
+## Relecture d'avant l'absorption
+relu alors sur 43025f9c0ebf589042d595c14df7b5b9c3abf917
 
 Relecteur neuf, en lecture seule : ni test ni Gradle lancé. « Échouerait sans la réparation » est jugé en comparant le code d'avant et d'après. Lu : le code du lot (`a03199e3c6~1..adbf076f12`), le moteur, puis les trois tests ajoutés, le rapport, les décisions et la fusion de l'intégration, sur `7edd26084`. Depuis cette lecture, seuls le rapport et les décisions ont changé, pour y porter les précisions demandées ci-dessous ; aucun code ni test. RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 
@@ -31,5 +62,9 @@ Contrôlés sans défaut : boucle de renvoi, appel pendant une modification, ■
 Conformes au code ; les constats 1 à 6 y sont. Précisions demandées et portées ensuite : la remise en place manquée, la file pleine, « Annuler » sur une courbe, les commits de tests, l'exception de ↶ et de la mesure. Non contrôlés : les totaux des grands passages et le caractère hérité des rouges. La fusion de l'intégration ne change ni l'appli, ni le modèle, ni le moteur.
 
 Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de ac8338773f à 43025f9c0e. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-78-rapport.md`).
+
+Verdict d'alors : 0 bloquant, 0 grave
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

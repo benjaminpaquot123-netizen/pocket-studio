@@ -21,6 +21,7 @@ internal fun RhythmViewModel.applySynthPresetBody(patch: SynthPatch, key: String
     if (refusedFrozen(track)) return
     val other = currentTrack.engine != InstrumentTrack.ENGINE_SYNTH || currentTrack.instrument != null
     editTrack(key) { it.copy(synth = patch, engine = InstrumentTrack.ENGINE_SYNTH, instrument = null, name = name?.let { n -> followingName(it, n) } ?: it.name) }
+    soundChosenOn(track)
     pushSynth(currentTrack.synth)
     if (other) {
         pushInstrument()

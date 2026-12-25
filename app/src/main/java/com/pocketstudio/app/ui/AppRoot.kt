@@ -172,6 +172,10 @@ import com.pocketstudio.app.rhythm.RhythmActions
 import com.pocketstudio.app.rhythm.RhythmScreen
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.rhythm.SampleTask
+import com.pocketstudio.app.rhythm.applyAcidFavorite
+import com.pocketstudio.app.rhythm.favoritesBackWith
+import com.pocketstudio.app.rhythm.restoreSongVersionOrSay
+import com.pocketstudio.app.rhythm.soundChosenOn
 import com.pocketstudio.app.rhythm.toggleSliceMarkerIn
 import com.pocketstudio.app.studio.StudioScreen
 import com.pocketstudio.app.synth.SynthActions
@@ -4100,13 +4104,13 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                     open = rhythmVm::openLibrary,
                                     download = rhythmVm::downloadLibrary,
                                     cancel = rhythmVm::cancelLibraryDownload,
-                                    select = rhythmVm::selectInstrument,
+                                    select = { rhythmVm.selectInstrument(it); rhythmVm.soundChosenOn(rhythmVm.selectedTrack.value) },
                                     bankId = bankId,
                                     selectBank = rhythmVm::selectBank,
                                     loadKit = rhythmVm::loadKit,
                                     synthEngine = project.synthEngine,
                                     plaits = project.plaits,
-                                    selectEngine = rhythmVm::selectSynthEngine,
+                                    selectEngine = { rhythmVm.selectSynthEngine(it); rhythmVm.soundChosenOn(rhythmVm.selectedTrack.value) },
                                     setPlaitsModel = rhythmVm::setPlaitsModel,
                                     setPlaitsParam = rhythmVm::setPlaitsParam,
                                     sampled = project.sampled,
@@ -5787,11 +5791,11 @@ private fun trackSoundBrowser(vm: RhythmViewModel, project: com.pocketstudio.mod
         SoundBrowserUi(
             SoundCategories.PLAITS, SoundLibrary.PLAITS, favorites.plaits,
             current = (SoundLibrary.PLAITS + favorites.plaits).firstOrNull { it.sound == project.plaits.copy(level = it.sound.level, gain = it.sound.gain) }?.name,
-            pick = { vm.applyPlaits(SoundLibrary.PLAITS[it].sound.copy(level = project.plaits.level), SoundLibrary.PLAITS[it].name); afterPick() },
+            pick = { vm.applyPlaits(SoundLibrary.PLAITS[it].sound.copy(level = project.plaits.level), SoundLibrary.PLAITS[it].name); vm.soundChosenOn(vm.selectedTrack.value); afterPick() },
             // Round 1, n° 35: a kept sound comes back with its effects, named, renamed, never kept twice.
             pickFavorite = { vm.applyPlaitsFavorite(it); afterPick() },
             deleteFavorite = vm::deletePlaitsFavorite,
-            random = vm::randomPlaits,
+            random = { vm.randomPlaits(); vm.soundChosenOn(vm.selectedTrack.value) },
             save = { vm.savePlaitsFavorite() },
             tag = "plaits_sounds",
             family = track?.let { com.pocketstudio.app.sounds.familyOfTrack(it) },
@@ -5851,13 +5855,14 @@ internal fun realInstrumentsUi(
         pick = { e ->
             libraryVm.stopPreview()
             vm.useMultiInstrument(e.pack, e.name, e.fallback, track)
+            vm.soundChosenOn(track)
             // Lot 81: a frozen track keeps its sound (the note says why): nothing is downloaded for it.
             val taken = vm.project.value.track(track).let { it.engine == com.pocketstudio.model.InstrumentTrack.ENGINE_MULTI && it.multi.pack == e.pack }
             if (taken && packs.installed.none { it.id == e.pack }) libraryVm.downloadPack(e.pack) else close()
         },
         preview = { libraryVm.preview(com.pocketstudio.app.library.SoundRef.Instrument(it.pack)) },
         cancel = { libraryVm.cancelDownload(it.pack) },
-        use808 = { libraryVm.stopPreview(); vm.use808(track); close() },
+        use808 = { libraryVm.stopPreview(); vm.use808(track); vm.soundChosenOn(track); close() },
         is808 = t.engine == com.pocketstudio.model.InstrumentTrack.ENGINE_808,
         // C18T-56, V1-055: a ▶ or a download that fails is said here.
         message = packs.message,

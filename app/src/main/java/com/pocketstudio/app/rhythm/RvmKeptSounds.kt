@@ -166,7 +166,8 @@ internal fun RhythmViewModel.applyPlaitsFavoriteBody(i: Int, confirmed: Boolean)
     if (keptFxRefused(track, fxOf(k))) return
     val key = "kept:" + System.nanoTime()
     playPlaits(k.sound, k.name, key)
-    putKeptFx(track, k.fx, key)
+    soundChosenOn(track)
+    putKeptFx(track, fxOf(k), key)
     saidDone(tr("Nouveau son : %s", k.name))
 }
 

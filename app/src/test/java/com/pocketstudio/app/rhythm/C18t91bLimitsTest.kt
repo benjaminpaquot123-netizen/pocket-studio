@@ -166,6 +166,22 @@ class C18t91bLimitsTest {
         return false
     }
 
+    /** « Rejouer la basse en notes » and its two sisters on a part placed after the end of the song. */
+    @Test
+    fun replayingAStemAfterTheEndOfTheSongAnswers() {
+        val silent = listOf<Pair<String, (RhythmViewModel) -> Unit>>(
+            "basse en notes" to { it.bassToNotes(false) },
+            "basse sur la 303" to { it.bassToNotes(true) },
+            "voix en notes" to { it.voiceToNotes() },
+        ).filterNot { answered(1, it.second) }.map { it.first }
+        assertEquals("buttons that do nothing at all", emptyList<String>(), silent)
+    }
+
+    @Test
+    fun control_replayingAStemInsideTheSongAnswers() {
+        assertTrue(answered(0) { it.bassToNotes(false) })
+    }
+
     /** The Remix start moved to [bar] of a 20 s song at 120 BPM, then [act]: whether anything at all was said. */
     private fun answeredFrom(bar: Int, act: (RhythmViewModel) -> Unit) = answered(0) { vm ->
         vm.setRemixStartBar(bar)
@@ -179,5 +195,18 @@ class C18t91bLimitsTest {
     }.let { kitAnswer }
 
     private var kitAnswer = false
+
+    /** Remix starting after the end of the song, « Faire un kit avec la batterie »: something is said, as « Mettre la voix sur les pads » does. */
+    @Test
+    fun aKitFromAfterTheEndOfTheSongAnswers() {
+        assertTrue("the button does nothing at all", answeredFrom(500) { it.drumsToKit() })
+    }
+
+    /** Controls: the voice speaks from the same place, and the kit starts from inside the song. */
+    @Test
+    fun control_theVoiceSpeaksAndTheKitStartsInsideTheSong() {
+        assertTrue("the voice speaks", answeredFrom(500) { it.splitVoice() })
+        assertTrue("the kit starts", answeredFrom(0) { it.drumsToKit() })
+    }
 
 }

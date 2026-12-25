@@ -52,6 +52,18 @@ du rapport complète. Le balayage du tuto (« controle: ») attend la tête asse
 - `c18t-46.md` remis au texte de l'intégration ; le choix V1-147 est écrit dans `docs/decisions/c18t-rvm.md`.
 - Balayage du tuto sur rvm : lancé.
 
+**Suite, 2026-12-25 vers 01:50Z.** Remplace les deux lignes « Pile montée » et « Balayage » ci-dessus :
+- Balayage du tuto sur rvm (`e39e97f440`) : 0 bloqué, 0 grave, 31 finitions. À refaire sur la tête assemblée.
+- Pile réempilée et poussée, par avances simples : rvm `d5cd44581a`, base2 `14ff38c2ef`, 56 `f69af9eaea`, 52 `83de3c4855` (a absorbé 23, que 35
+  portait déjà), 87 `706705f31a`, 90 `6978d410cd`, 35 `64f05377cc`, 47b `f91d35ffb3`, T18-01 `641d4c2c3b` (sommet). Ni compilée ni testée.
+- Voisines 57a `558ce9a64b`, 74 `33bf3a571a` et 24 `11c22be494` : fusionnées avec le sommet, en local. Conflits de 74 (`RhythmViewModel.kt`) et de
+  24 (`AppRoot.kt`, `C18tN4ImportTempoTest.kt`) résolus à la main ; relecture neuve : 0 bloquant, 0 grave. Tests ciblés en cours, pas poussées.
+- Lots ouverts, simulé porte par porte avec ces têtes : rvm, base2, 90, 35, 47b et T18-01 passent. Restent 56 (barré par 76b),
+  52 (41, 86, 88, r50) et 87 (41, 86, 28b, r50). Ces six branches sont hors de mes droits : demandé au chef.
+- 42 phrases orphelines au sommet (`tuto_house.json`, 3 clés, 14 langues), à purger à l'étape 2.
+- Restes mineurs : `rhythm/RvmAudioEdit.kt` `normalizeAudioBody` n'a plus d'appelant (56) ; hypothèse non prouvée (90 et 35) :
+  `rhythm/RvmTrackPush.kt:30` change de piste sans le `pedalUp()` de `selectTrack`.
+
 ## 4. Pas fait
 Étapes 2, 4 et 5 de la fiche.
 

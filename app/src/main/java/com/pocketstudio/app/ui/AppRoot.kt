@@ -1271,7 +1271,12 @@ fun AppRoot() {
                         deleteMine = libraryVm::deleteMine,
                         toggleFavorite = libraryVm::toggleFavorite,
                         // Audit ultra round 3, zone 1, n° 4: opened « pour le pad live N », « Dans le Live » puts the piece there.
-                        cutSong = { id -> rhythmVm.stemBoard.liveTarget = live.takeIf { it >= 0 }; close(); libraryCutAsk = id },
+                        cutSong = { id ->
+                            rhythmVm.stemBoard.liveTarget = live.takeIf { it >= 0 }
+                            // V1-052: opened for a drum pad, the first piece sent goes on it.
+                            rhythmVm.stemBoard.drumTarget = (id to lane).takeIf { live < 0 && !forTrack && cell == null && !libraryFromMenu }
+                            close(); libraryCutAsk = id
+                        },
                     ),
                 )
                 }
@@ -3208,7 +3213,7 @@ fun AppRoot() {
         trail.toolFrom = null
         go(AppTab.Outils)
     })
-    androidx.compose.runtime.CompositionLocalProvider(com.pocketstudio.app.learn.LocalSpots provides spots, com.pocketstudio.ui.LocalBreath provides breath) {
+    androidx.compose.runtime.CompositionLocalProvider(com.pocketstudio.app.learn.LocalSpots provides spots, com.pocketstudio.ui.LocalBreath provides breath) { FoundAgain(rhythmVm, libraryVm) {
     // A new mode draws every screen again (their names and words change; the project does not).
     androidx.compose.runtime.key(simple) {
     Box(Modifier.fillMaxSize().then(studioTyping)) {
@@ -3742,9 +3747,9 @@ fun AppRoot() {
                                     songStep = { if (playingNow) songLive.value.songStep else -1 },
                                     partSteps = project.song.map { project.partSteps(it) },
                                     sheetOf = { i -> com.pocketstudio.app.session.partSheetUi(rhythmVm.project.value, i) },
-                                    versions = project.songVersions.size,
                                     // C18-morceau-09: the sheet knows whether something changed, as on the timeline.
                                     project = { rhythmVm.project.value },
+                                    versions = project.songVersions.size,
                                     chords = com.pocketstudio.app.session.songChordsStrip(project, englishChords),
                                 )
                             }
@@ -4327,6 +4332,8 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                         // Where the new track is: the timeline, in the Structure (the Mode simple has none).
                                         if (!simple && rhythmVm.project.value.song.isNotEmpty()) { partsView = false; navPrefs.partsView = false }
                                     } else {
+                                        // V1-029: the pad the piece was put on, open.
+                                        rhythmVm.stemBoard.padToSee()?.let { liveEditing = it }
                                         openLive()
                                     }
                                 },
@@ -4704,7 +4711,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                         remixVm.pause()
                                         if (rhythmVm.project.value.remix.setId != set.id) rhythmVm.cutApart(set)
                                     },
-                                    cutClosed = rhythmVm::closeApart,
+                                    cutClosed = { rhythmVm.stemBoard.drumTarget = null; rhythmVm.closeApart() },
                                     clearRemix = rhythmVm::clearRemix,
                                     // The project's ▶ and « Écouter » never sound together.
                                     togglePlay = { remixVm.pause(); stemBoard.stop(); rhythmVm.togglePlay() },
@@ -4716,7 +4723,8 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                         trail.leave(here(), AppTab.Morceau)
                                         go(AppTab.Morceau)
                                     },
-                                    openLive = { stemBoard.stop(); openLive() },
+                                    openLive = { stemBoard.stop(); rhythmVm.stemBoard.padToSee()?.let { liveEditing = it }; openLive() },
+                                    openDrums = { stemBoard.stop(); trail.leave(here(), AppTab.Rythme); go(AppTab.Rythme) },
                                     retry = remixVm::retry,
                                     setStartBar = rhythmVm::setRemixStartBar,
                                     setStemVolume = rhythmVm::setStemVolume,
@@ -5037,13 +5045,59 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
     launchChooser()
     }
     }
-    }
+    } }
     // Over everything of the studio, the first launch's welcome (its own « Simple ou Pro ? » outlives the mode's key).
     firstLaunch()
 
     LaunchPrompts(mainVm)
     val bugProject by rhythmVm.project.collectAsStateWithLifecycle()
     com.pocketstudio.app.report.BugReportHost(bugVm, com.pocketstudio.model.DefaultNames.shown(bugProject.name))
+}
+
+/** What the screens under it find again: how the timeline was left (V1-111), the live pads for a drum pad's sound (V1-090). */
+@Composable
+private fun FoundAgain(rhythmVm: RhythmViewModel, libraryVm: com.pocketstudio.app.library.SoundLibraryViewModel, content: @Composable () -> Unit) {
+    val keep = rememberSaveable(rhythmVm, saver = com.pocketstudio.app.session.TimelineKeep.Saver) { com.pocketstudio.app.session.TimelineKeep() }
+    val scope = rememberCoroutineScope()
+    val toLive = remember(rhythmVm, libraryVm, scope) {
+        { lane: Int, say: (String) -> Unit -> drumPadToLive(rhythmVm, libraryVm, scope, lane, say) }
+    }
+    androidx.compose.runtime.CompositionLocalProvider(
+        com.pocketstudio.app.session.LocalTimelineKeep provides keep, com.pocketstudio.app.rhythm.LocalPadToLive provides toLive, content = content,
+    )
+}
+
+/**
+ * V1-090: drum pad [lane]'s sound on the first empty live pad, [say] told what happens: its own file as it is, else the
+ * kit's sound made into one, as the library puts it.
+ */
+private fun drumPadToLive(
+    vm: RhythmViewModel, library: com.pocketstudio.app.library.SoundLibraryViewModel, scope: kotlinx.coroutines.CoroutineScope, lane: Int,
+    say: (String) -> Unit,
+) {
+    val p = vm.project.value
+    val sample = p.drums.lanes.getOrNull(lane)?.sample
+    val stored = sample?.name ?: com.pocketstudio.app.rhythm.DrumKitInfo.names[lane]
+    val name = com.pocketstudio.app.rhythm.padName(p, lane)
+    val pads = 0 until com.pocketstudio.model.LivePads.MAX
+    val same = pads.firstOrNull { i -> p.live.at(i)?.let { if (sample != null) it.file == sample.file else it.name == stored } == true }
+    if (same != null) return say(tr("« %1\$s » est déjà sur le pad live %2\$d : pas de copie.", name, same + 1))
+    val pad = pads.firstOrNull { p.live.at(it) == null } ?: return say(tr("Les 16 pads live sont pris : vides-en un dans Live › Pads."))
+    val done = tr("« %1\$s » est sur le pad live %2\$d.", name, pad + 1)
+    if (sample != null) {
+        vm.liveFromDrumPad(pad, lane)
+        return say(done)
+    }
+    if (!com.pocketstudio.engine.NativeEngine.isAvailable) return say(tr("Ce son n'a pas pu être lu."))
+    say(tr("%1\$s vers le pad live %2\$d…", name, pad + 1))
+    library.use(com.pocketstudio.app.library.SoundRef.Kit(lane)) { pcm ->
+        if (!vm.placeOnLivePad(pad, pcm, stored, oneShot = true)) return@use say(tr("Un son est encore en train d'être posé ou enregistré : réessaie dans un instant."))
+        scope.launch {
+            // Said once it is there, or why it is not (a full phone).
+            val end = vm.sampleTask.first { it is com.pocketstudio.app.rhythm.SampleTask.Failed || vm.project.value.live.at(pad) != null }
+            say((end as? com.pocketstudio.app.rhythm.SampleTask.Failed)?.message ?: done)
+        }
+    }
 }
 
 /** « Partager » of Mix on its file; gone from the phone, it is said, and made again on a touch (C18-fichiers-39). */

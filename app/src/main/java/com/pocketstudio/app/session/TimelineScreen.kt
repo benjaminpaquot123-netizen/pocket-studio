@@ -462,6 +462,40 @@ internal class TimelineView(barPx: Float, scrollX: Float = 0f) {
 }
 
 /**
+ * V1-111: how the timeline was last left (its zoom, its place), for the next time it opens; one for a project, in the
+ * song's page and full screen alike. A timeline nobody zoomed nor moved opens as ever, the whole song in view.
+ */
+@Stable
+internal class TimelineKeep(private var left: List<Float>? = null) {
+    private var opened: List<Float>? = null
+    private var view: TimelineView? = null
+
+    /** What is on the screen now, or was when it closed; null: left as it opened. */
+    private fun now(): List<Float>? = view?.let { v -> listOf(v.barPx, v.scrollX).takeIf { left != null || it != opened } } ?: left
+
+    /** [fresh], just made with its opening zoom, is put back as the last one was left. */
+    fun bringBack(fresh: TimelineView, min: Float, max: Float) {
+        left = now()
+        view = null
+        opened = listOf(fresh.barPx, fresh.scrollX)
+        val (bar, x) = left ?: return
+        fresh.barPx = bar.coerceIn(min, max)
+        fresh.scrollTo(x)
+    }
+
+    fun follow(shown: TimelineView) {
+        view = shown
+    }
+
+    companion object {
+        val Saver = listSaver<TimelineKeep, Float>(save = { it.now().orEmpty() }, restore = { TimelineKeep(it) })
+    }
+}
+
+/** Where the timeline keeps how it was left; null (a screen alone): it opens afresh. */
+internal val LocalTimelineKeep = androidx.compose.runtime.staticCompositionLocalOf<TimelineKeep?> { null }
+
+/**
  * The one owner of the timeline's scroll. A finger drag, a fling, the zoom, « Tout voir » and the
  * follow all go through [state]'s mutex: only one moves the grid at a time, a finger always wins
  * over the follow (which then stops), and a new zoom replaces the one still running.
@@ -623,13 +657,20 @@ fun TimelineScreen(
         // when it must, never under 1 dp.
         val minPx = with(density) { minOf(MIN_BAR, (gridWidth / (bars + 1)).coerceAtLeast(MIN_FIT_BAR)).toPx() }
         val maxPx = with(density) { MAX_BAR.toPx() }
+        val keep = if (barDp == null) LocalTimelineKeep.current else null
+        val viewportPx = with(density) { gridWidth.toPx() }
         val view = rememberSaveable(saver = TimelineView.Saver) {
             // The whole song on the screen when it fits at a readable size, else 20 dp a bar.
-            val start = barDp ?: timelineStartBar(gridWidth, bars, roomy)
-            TimelineView(with(density) { start.toPx() })
+            val start = with(density) { (barDp ?: timelineStartBar(gridWidth, bars, roomy)).toPx() }
+            TimelineView(start).also { v ->
+                v.bars = bars
+                v.viewport = viewportPx
+                keep?.bringBack(v, minPx, maxPx)
+            }
         }
         view.bars = bars
-        view.viewport = with(density) { gridWidth.toPx() }
+        view.viewport = viewportPx
+        if (keep != null) androidx.compose.runtime.SideEffect { keep.follow(view) }
         view.stepsPerBar = p.stepsPerBar.coerceAtLeast(1)
         val scope = rememberCoroutineScope()
         val scroller = remember(view) { TimelineScroller(view, scope) }

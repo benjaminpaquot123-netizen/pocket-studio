@@ -308,7 +308,22 @@ class PadSheetActions(
     val setLayerFrom: (index: Int, from: Int) -> Unit = { _, _ -> },
     /** « Son d'origine » touched: the message of a file that could not be read goes away (C18T-65). */
     val clearError: () -> Unit = {},
+    /** V1-090: the pad's sound on an empty live pad; what it says (under way, done, refused) goes to the function given. Null: no button. */
+    val toLive: (((String) -> Unit) -> Unit)? = null,
 )
+
+/** V1-090: sends drum pad N's sound to an empty live pad and tells what happens; null: nowhere to send it. */
+internal val LocalPadToLive = androidx.compose.runtime.staticCompositionLocalOf<((Int, (String) -> Unit) -> Unit)?> { null }
+
+/** V1-090: « Dans le Live », and what came of it just under. */
+@Composable
+private fun PadToLive(lane: Int, send: ((String) -> Unit) -> Unit) {
+    var said by androidx.compose.runtime.saveable.rememberSaveable(lane) { androidx.compose.runtime.mutableStateOf<String?>(null) }
+    OutlinedButton(onClick = { send { said = it } }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("pad_to_live")) {
+        Text(tr("Dans le Live"))
+    }
+    said?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("pad_to_live_said")) }
+}
 
 /** A pad held: its sheet (another sound in one touch, its volume and pan, cut it). */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -316,6 +331,7 @@ class PadSheetActions(
 internal fun PadSheet(ui: PadSheetUi, actions: PadSheetActions, close: () -> Unit) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     HoldAlone(true, actions.holdAlone)
+    val toLive = LocalPadToLive.current
     ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("pad_sheet")) {
         PadSheetContent(
             ui,
@@ -325,6 +341,7 @@ internal fun PadSheet(ui: PadSheetUi, actions: PadSheetActions, close: () -> Uni
                 setVolume = actions.setVolume, setPan = actions.setPan, toggleMute = actions.toggleMute, panDone = actions.panDone,
                 listenAlone = actions.listenAlone,
                 addLayer = actions.addLayer, removeLayer = actions.removeLayer, setLayerFrom = actions.setLayerFrom, clearError = actions.clearError,
+                toLive = toLive?.let { send -> { said -> send(ui.lane, said) } },
             ),
             close,
         )
@@ -381,6 +398,7 @@ fun PadSheetContent(ui: PadSheetUi, actions: PadSheetActions, close: () -> Unit)
             label = { Text(if (ui.muted) tr("Pad coupé : touche pour l'entendre") else tr("Couper ce pad")) },
             modifier = Modifier.heightIn(min = 48.dp).testTag("pad_mute"),
         )
+        actions.toLive?.let { PadToLive(ui.lane, it) }
         if (ui.pro && ui.hasSample) PadLayers(ui, actions)
     }
 }

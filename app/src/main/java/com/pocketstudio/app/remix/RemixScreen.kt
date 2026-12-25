@@ -221,6 +221,8 @@ class RemixActions(
     val seeSong: () -> Unit = {},
     /** Remix audit 1215, W8: « Aller aux pads » / « Aller au Live » after a piece left the workshop: the Live. */
     val openLive: () -> Unit = {},
+    /** V1-120: « Voir » after a piece put on a drum pad from the cut: the kit's pads. */
+    val openDrums: () -> Unit = {},
 )
 
 /**
@@ -426,6 +428,8 @@ fun RemixScreen(
                 model = cut,
                 onClose = { cutOpen = false; actions.cutClosed(); cutBack?.let { workshopOpen = it }; cutBack = null },
                 onSee = actions.seeSong,
+                onLive = actions.openLive,
+                onDrums = actions.openDrums,
                 onWorkshop = {
                     cutTicks = cut.chosen.mapNotNull { cut.pieces.getOrNull(it) }.map { it.start until it.end }
                     cutOpen = false
@@ -644,10 +648,6 @@ private fun RemixThumbRow(ui: RemixUi, pick: () -> Unit, download: () -> Unit, c
 @Composable
 private fun thumbWords() = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, MaterialTheme.typography.labelLarge.fontSize)
 
-@Composable
-private fun RemixPanes(
-    ui: RemixUi, actions: RemixActions, openBoard: () -> Unit, openCut: () -> Unit, cutSong: (StemSet) -> Unit, cutFor: String?,
-    pick: () -> Unit, download: () -> Unit,
 /** V1-078: another song put in the project: the page goes back to its top, where that song's card and title are. */
 @Composable
 private fun TopOnNewSong(song: String?, vararg columns: androidx.compose.foundation.ScrollState) {
@@ -658,6 +658,10 @@ private fun TopOnNewSong(song: String?, vararg columns: androidx.compose.foundat
     }
 }
 
+@Composable
+private fun RemixPanes(
+    ui: RemixUi, actions: RemixActions, openBoard: () -> Unit, openCut: () -> Unit, cutSong: (StemSet) -> Unit, cutFor: String?,
+    pick: () -> Unit, download: () -> Unit,
     /** F53-C, SONS-60: the song whose « Découper ce que je veux » is in the thumb row (its card keeps the line only). */
     thumbSong: String? = null,
     /** DIALOG-55: the song whose « Faire un morceau avec cette chanson » is in the thumb row (its card keeps « Autres choix… »). */
@@ -697,12 +701,12 @@ private fun TopOnNewSong(song: String?, vararg columns: androidx.compose.foundat
     }
     val startThenTail: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = { start(); tail?.invoke() }
     val phoneScroll = rememberScrollState()
+    val leftScroll = rememberScrollState()
+    TopOnNewSong(ui.remix.setId.takeIf { !ui.home }, phoneScroll, leftScroll)
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
         val lying = com.pocketstudio.ui.twoPanes(maxWidth, maxHeight)
         val height = maxHeight
         @Composable
-    val leftScroll = rememberScrollState()
-    TopOnNewSong(ui.remix.setId.takeIf { !ui.home }, phoneScroll, leftScroll)
         fun centred(m: Modifier, scroll: androidx.compose.foundation.ScrollState, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
             Column(m.verticalScroll(scroll)) {
                 Column(

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.C18t44RailLangTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-24T23:53:47.741Z" hostname="vm" time="3.069">
+  <properties/>
+  <testcase name="everyNameIsWhole_tablet" classname="com.pocketstudio.app.C18t44RailLangTest" time="1.851"/>
+  <testcase name="everyNameIsWhole_phone" classname="com.pocketstudio.app.C18t44RailLangTest" time="1.212"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before C18t44RailLangTest.everyNameIsWhole_tablet
+BenchPristine: Compose's state pump revived before C18t44RailLangTest.everyNameIsWhole_phone
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

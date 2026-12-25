@@ -1,0 +1,3 @@
+parent: 0f6f1c829ea5977398dc892c965d49411189351d
+test: C18t44RailLangTest#everyNameIsWhole_phone
+rejoué : 2026-12-24, worktree jetable détaché à 0f6f1c829, gradle-file.sh : « java.lang.AssertionError: expected:<[]> but was:<[fr x1.15 « Mon morceau » cut, fr x1.3 « Mon morceau » cut, fr x2.0 « Mon morceau » cut, nl x1.15 « Mijn nummer » cut, nl x1.3 « Mijn nummer » cut, nl  » ; vert.xml : le même test sur 4129de49e

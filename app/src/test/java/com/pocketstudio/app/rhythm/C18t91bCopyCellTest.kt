@@ -109,6 +109,29 @@ class C18t91bCopyCellTest {
     @Test
     fun control_withATrackFreeTheSameCopyWorks() = assertTrue(copyVoice(7).first)
 
+    /** A cell waits, another part is chosen, the cell changes before the bar: what the part staged stays as it is. */
+    @Test
+    fun aWaitingCellChangedAfterAnotherPartWasChosenLeavesThatPartAlone() {
+        val vm = live()
+        vm.launchPad(SongPart.DRUMS, 1)
+        assertEquals("the cell waits", 1, vm.liveGrid.value?.slot(LiveSlots.DRUMS)?.pending)
+        vm.stageScene(1, 0)
+        vm.sessionPendingForTest(1)
+        assertTrue("the part waits", vm.somethingWaits())
+        assertEquals("the cell still waits", 1, vm.liveGrid.value?.slot(LiveSlots.DRUMS)?.pending)
+        sink.staged.clear()
+        vm.restageCell(SongPart.DRUMS, 1)
+        assertEquals("the cell went over the part that waits", emptyList<Float>(), sink.staged.toList())
+    }
+
     private fun RhythmViewModel.sessionPendingForTest(scene: Int) { _sessionUi.value = _sessionUi.value.copy(pending = scene) }
 
+    @Test
+    fun control_aWaitingCellAloneIsSentAgain() {
+        val vm = live()
+        vm.launchPad(SongPart.DRUMS, 1)
+        sink.staged.clear()
+        vm.restageCell(SongPart.DRUMS, 1)
+        assertEquals(listOf(1f, 0f), sink.staged.toList())
+    }
 }

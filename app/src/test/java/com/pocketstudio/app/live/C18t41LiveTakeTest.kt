@@ -93,5 +93,6 @@ class C18t41LiveTakeTest {
         assertEquals("the pads are cut", 1, padsCut)
         assertTrue("the Montée goes on: ${vm.liveCommandsForTest}", vm.liveCommandsForTest!!.any { it.startsWith("perf ${LiveFxSettings.ENGINE_RESET_ALL} ") })
         assertTrue("the take goes on: ${vm.take.value}", vm.take.value is TakeUi.Recording)
+        vm.stop()  // no take left to the next test
     }
 }

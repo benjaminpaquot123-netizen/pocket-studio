@@ -2317,3 +2317,4 @@
 - 2026-12-25 · lot « banc-empiles » (rep) : 5 décision(s) dans `docs/decisions/rep-banc-empiles.md`
 - 2026-12-25 · lot « rvm » (c18t) : 8 décision(s) dans `docs/decisions/c18t-rvm.md`
 - 2026-12-25 · lot « 85 » (c18t) : 11 décision(s) dans `docs/decisions/c18t-85.md`
+- 2026-12-25 · lot « n11 » (c18t) : 11 décision(s) dans `docs/decisions/c18t-n11.md`

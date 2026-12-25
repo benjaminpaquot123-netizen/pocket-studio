@@ -1674,10 +1674,26 @@ private fun BackToKitSound(project: Project, lane: Int, actions: RhythmActions) 
 }
 
 @Composable
-internal fun PadSoundCard(project: Project, lane: Int, ui: PadSoundUi, actions: RhythmActions, simple: Boolean = false, settings: (() -> Unit)? = null) {
+internal fun PadSoundCard(project: Project, selected: Int, ui: PadSoundUi, actions: RhythmActions, simple: Boolean = false, settings: (() -> Unit)? = null) {
+    // C18-rythme-444: while a finger is on the card it stays on its pad: another pad played meanwhile (it becomes the
+    // selected one) neither takes the slider held nor its values.
+    val selectedNow by rememberUpdatedState(selected)
+    var held by remember { mutableStateOf<Int?>(null) }
+    val lane = held ?: selected
     val color = DrumKitInfo.colors[lane]
     val sample = project.drums.lanes[lane].sample
-    NeonCard(modifier = Modifier.testTag("pad_sound")) {
+    val holdPad = Modifier.pointerInput(Unit) {
+        awaitEachGesture {
+            awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+            held = selectedNow
+            try {
+                do { val event = awaitPointerEvent(PointerEventPass.Final) } while (event.changes.any { it.pressed })
+            } finally {
+                held = null
+            }
+        }
+    }
+    NeonCard(modifier = holdPad.testTag("pad_sound")) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             // Its foldKey stays the former title: a card folded before stays folded.
             SectionLabel(tr("Son du pad"), color = color, help = Glossary.SAMPLE, foldKey = "Sample du pad")
@@ -1776,7 +1792,8 @@ internal fun PadSoundCard(project: Project, lane: Int, ui: PadSoundUi, actions: 
                     style = MaterialTheme.typography.bodySmall,
                     color = Neon.TextSecondary,
                 )
-                PadSampleControls(sample, info.seconds, project.tempoBpm, actions.editSample)
+                // These act on the selected pad: nothing while it is not the card's (C18-rythme-444).
+                PadSampleControls(sample, info.seconds, project.tempoBpm, { key, change -> if (selectedNow == lane) actions.editSample(key, change) })
                 OutlinedButton(onClick = actions.openSlicer, modifier = Modifier.fillMaxWidth().testTag("open_slicer")) {
                     Icon(Icons.Filled.ContentCut, contentDescription = null); Text(tr(" Découper en tranches"))
                 }

@@ -1,0 +1,143 @@
+package com.pocketstudio.app.rhythm
+
+import android.app.Application
+import android.os.Looper
+import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.projects.CurrentProject
+import com.pocketstudio.engine.CommandSink
+import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.*
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import java.io.File
+import java.time.Duration
+
+/** C18T-84: silence where a sound was asked for (« Écouter seule »). */
+@RunWith(RobolectricTestRunner::class)
+class C18t84AloneTest {
+    private val app: Application = ApplicationProvider.getApplicationContext()
+
+    /** The engine's last word per strip and whether each audio track sounds. */
+    private class Sink(private val strips: AloneEngineSink = AloneEngineSink()) : CommandSink by strips {
+        val audioOn = HashMap<Int, Boolean>()
+        val playing get() = strips.playing
+        fun heard(track: Int) = strips.heardTrack(InstrumentTrack.mixerChannel(track))
+        override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) {
+            if (target == 0L && type == AUDIO_ON) audioOn[a] = value > 0.5f
+            strips.post(target, type, value, a, b)
+        }
+    }
+
+    private val sink = Sink()
+
+    @After
+    fun tearDown() {
+        NativeEngine.sink = null
+        CurrentProject.set(app, RhythmViewModel.PROJECT_ID)
+    }
+
+    private fun pass(ms: Long = 100) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
+
+    private fun open(p: Project): RhythmViewModel {
+        val id = "c18q-${System.nanoTime()}"
+        ProjectStore(File(app.filesDir, "projects")).save(id, p.copy(name = id))
+        CurrentProject.set(app, id)
+        NativeEngine.sink = sink
+        val vm = RhythmViewModel(app)
+        val until = System.currentTimeMillis() + 40_000
+        while (vm.project.value.name != id) {
+            assertTrue("the project never opened", System.currentTimeMillis() < until)
+            pass(20)
+            Thread.sleep(5)
+        }
+        vm.engineStarted()
+        pass()
+        return vm
+    }
+
+    private fun end(vm: RhythmViewModel) {
+        vm.stop()
+        pass(500)
+    }
+
+    private fun voice(song: Boolean): Project {
+        val p = Project(song = listOf(SongPart(0), SongPart(0)), drums = DrumPattern().toggle(0, 0)).sanitized().addAudioTrack("Voix")!!
+        return p.withAudioTrack(p.audioTracks[0].copy(clip = AudioClip("a.wav", "Voix", 4.0, loopSteps = 32, song = song)))
+    }
+
+    private fun voiceHeardAlone(song: Boolean): Boolean? {
+        val vm = open(voice(song))
+        vm.listenToTakesAlone(0)
+        pass()
+        assertTrue("it plays", sink.playing)
+        val on = sink.audioOn[0]
+        end(vm)
+        return on
+    }
+
+    @Test
+    fun control_aPartsTakeIsHeardAlone() = assertEquals(true, voiceHeardAlone(song = false))
+
+    /** « Écouter seule » then « Supprimer la piste » in the same sheet: the others are heard. */
+    @Test
+    fun deletingTheTrackHeardAloneGivesTheOthersBack() {
+        var p = Project(song = listOf(SongPart(0)), synthNotes = NoteClip(16, listOf(Note(0, 24, 60)))).addTrack("Basse")!!
+        p = p.copy(tracks = p.tracks.map { it.copy(notes = NoteClip(16, listOf(Note(0, 36, 40)))) }).sanitized()
+        val vm = open(p)
+        vm.holdAlone()
+        vm.toggleAlone(AloneTarget.ofSongKey("inst:1"), from = "simple")
+        pass()
+        assertEquals("the bass alone", listOf(false, true), listOf(sink.heard(0), sink.heard(1)))
+        vm.deleteTrack(1)
+        pass(3_000)
+        val stillPlaying = sink.playing
+        val others = sink.heard(0)
+        val alone = vm.alone.value
+        end(vm)
+        assertTrue("the transport runs in silence", !stillPlaying || others)
+        assertNull("nothing left to hear alone", alone)
+    }
+
+    /** Heard alone, then deleted by [delete]: nothing is left to hear alone, and [others] is heard if it still plays. */
+    private fun deletedAlone(p: Project, key: String, others: Int, delete: (RhythmViewModel) -> Unit) {
+        val vm = open(p)
+        vm.holdAlone()
+        vm.toggleAlone(AloneTarget.ofSongKey(key), from = "simple")
+        pass()
+        assertTrue("it plays", sink.playing)
+        assertEquals("the others silent", false, sink.heard(others))
+        delete(vm)
+        pass(3_000)
+        val silent = sink.playing && !sink.heard(others)
+        val alone = vm.alone.value
+        end(vm)
+        assertTrue("the transport runs in silence", !silent)
+        assertNull("nothing left to hear alone", alone)
+    }
+
+    @Test
+    fun deletingTheTakeHeardAloneGivesTheOthersBack() = deletedAlone(voice(song = false), "audio:0", others = 0) { it.removeAudioTrack(0) }
+
+    @Test
+    fun deletingTheFirstTrackHeardAloneGivesTheOthersBack() {
+        val p = Project(synthNotes = NoteClip(16, listOf(Note(0, 24, 60)))).addTrack("Basse")!!
+        deletedAlone(p.copy(tracks = p.tracks.map { it.copy(notes = NoteClip(16, listOf(Note(0, 36, 40)))) }).sanitized(), "inst:0", others = 1) { it.deleteTrack(0) }
+    }
+
+    @Test
+    fun deletingThe303HeardAloneGivesTheOthersBack() {
+        val p = Project(synthNotes = NoteClip(16, listOf(Note(0, 24, 60))))
+        val acid = p.acid.copy(steps = p.acid.steps.map { it.copy(gate = true) })
+        deletedAlone(p.copy(acid = acid).sanitized(), "acid", others = 0) { it.removeAcidLine() }
+    }
+
+    private companion object {
+        const val AUDIO_ON = 56
+    }
+}

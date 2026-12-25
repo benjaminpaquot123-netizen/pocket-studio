@@ -54,7 +54,7 @@ class C18t86GesteTest {
         pass(3_000)  // the song's second bar
         if (undoneFirst) {
             vm.setChannelVolume(0, 0.5f)
-            while (vm.project.value.automation.isNotEmpty()) vm.undo()
+            while (vm.project.value.mixer.channels[0].volume != heard) vm.undo()  // its curve, then its volume
         }
         moves.forEach { (wait, v) -> pass(wait); vm.setChannelVolume(0, v) }
         return heard to vm.project.value.automation.single().songCurve(4)

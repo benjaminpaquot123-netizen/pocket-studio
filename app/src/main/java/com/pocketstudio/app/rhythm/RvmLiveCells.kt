@@ -11,6 +11,7 @@ import com.pocketstudio.app.rhythm.RhythmViewModel.LiveHeld
 import com.pocketstudio.app.rhythm.RhythmViewModel.UserMessage
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.AudioClip
+import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.DrumPattern
 import com.pocketstudio.model.LiveCells
 import com.pocketstudio.model.LiveSlots
@@ -219,7 +220,11 @@ internal fun RhythmViewModel.copyCellBody(fromKey: String, fromScene: Int, toKey
     val before = project.value
     val next = before.withCopiedCell(fromKey, fromScene, toKey, toScene)
     if (next == null) {
-        _notice.value = tr("Cette case ne va pas ici : choisis une case de la même piste ou du même genre.")
+        // C18-rythme-283: an audio cell goes to any audio track: what is missing is a free one.
+        val full = LiveCells.kindOf(fromKey) == LiveCells.Kind.AUDIO && LiveCells.kindOf(toKey) == LiveCells.Kind.AUDIO &&
+            before.cellHasContent(fromKey, fromScene) && before.audioTracks.size >= AudioTrack.MAX && before.audioTracks.all { it.clip != null }
+        _notice.value = if (full) tr("Les huit pistes audio sont prises : vide-en une pour poser ce son.")
+        else tr("Cette case ne va pas ici : choisis une case de la même piste ou du même genre.")
         return false
     }
     session.edit { q -> q.withCopiedCell(fromKey, fromScene, toKey, toScene) ?: q }

@@ -109,9 +109,13 @@ internal fun RhythmViewModel.takeEnded(before: Project?) {
         if (takeDrops.isEmpty()) "" else " (non gardé : ${takeDrops.joinToString("; ")})"
     lastTakeReport = report
     AppLog.add(report)
+    // C18-rythme-S06: a note that had no room in a full loop is said, once the take is over.
+    val full = takeDrops.any { "clip full" in it }
+    if (full) _notice.value = tr("La boucle est pleine (%d notes) : efface des notes pour en ajouter.", com.pocketstudio.model.NoteClip.MAX_NOTES)
     if (notes == 0 && takeHitCount() == 0 && !moves) {
         // Nothing played: no card to answer, a short line where the take was (not a window).
         _noteTake.value = null
+        if (full) return
         if (takeCovered) {
             // C18T-80: hits were played, all inside triplets already there: said so, not « Rien n'a été joué ».
             _notice.value = tr("Ta prise n'a ajouté aucun coup : la grille avait déjà ceux que tu as joués.")

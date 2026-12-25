@@ -1,4 +1,11 @@
 {
   "Mettre « %s » sur les 16 pads de la Batterie": "「%s」をドラムの16パッドに置く",
-  "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "ライブラリ、ファイル、またはドラムでパッドの「このサンプルを鍵盤で弾く」から取り込めます。"
+  "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "ライブラリ、ファイル、またはドラムでパッドの「このサンプルを鍵盤で弾く」から取り込めます。",
+  "La boucle est pleine (%d notes) : efface des notes pour en ajouter.": "ループがいっぱいです(%d音)。音を消すと新しく追加できます。",
+  "Le fichier MIDI n'est pas entré en entier.": "MIDIファイルの一部が入りませんでした。",
+  "Notes en trop : %d.": "入らなかった音:%d。",
+  "Canaux sans piste libre : %d.": "空きトラックのないチャンネル:%d。",
+  "Notes de batterie sans pad : %d.": "パッドのないドラムの音:%d。",
+  "Pads 9 à 16 tous pris : dans Rythme, vide un de ces pads (son et coups, partout).": "パッド9〜16は全部使用中です。リズムでどれか1つを空にしてね(音とヒット、すべてのパートで)。",
+  "Pads 9 à 16 tous pris : dans Batterie, vide un de ces pads (son et coups, partout).": "パッド9〜16は全部使用中です。ドラムでどれか1つを空にしてね(音とヒット、すべてのパートで)。"
 }

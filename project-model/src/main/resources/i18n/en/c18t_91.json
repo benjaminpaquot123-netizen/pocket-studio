@@ -1,4 +1,11 @@
 {
   "Mettre « %s » sur les 16 pads de la Batterie": "Put “%s” on the 16 Drums pads",
-  "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "Take it from the library, a file, or a pad with “Play this sample on the keyboard” in Drums."
+  "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "Take it from the library, a file, or a pad with “Play this sample on the keyboard” in Drums.",
+  "La boucle est pleine (%d notes) : efface des notes pour en ajouter.": "The loop is full (%d notes): delete some notes to add new ones.",
+  "Le fichier MIDI n'est pas entré en entier.": "The MIDI file did not come in whole.",
+  "Notes en trop : %d.": "Notes left out: %d.",
+  "Canaux sans piste libre : %d.": "Channels without a free track: %d.",
+  "Notes de batterie sans pad : %d.": "Drum notes without a pad: %d.",
+  "Pads 9 à 16 tous pris : dans Rythme, vide un de ces pads (son et coups, partout).": "Pads 9 to 16 are all in use: in Rhythm, clear one of them (sound and hits, everywhere).",
+  "Pads 9 à 16 tous pris : dans Batterie, vide un de ces pads (son et coups, partout).": "Pads 9 to 16 are all in use: in Drums, clear one of them (sound and hits, everywhere)."
 }

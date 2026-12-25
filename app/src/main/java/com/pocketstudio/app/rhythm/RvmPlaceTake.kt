@@ -92,6 +92,12 @@ internal suspend fun RhythmViewModel.placeTake(r: TakeVault.Outcome.Saved, laten
     if (session.undoTop !== top) markTakeStep()
     // The ninth take: the oldest leaves the take picker (its sound waits a week aside; Annuler brings it back).
     sayForgotten(forgotten)
+    // V2-067: a track plays one take: the one sung at another place plays no more, and where to find it is said.
+    val old = before.audioTracks.firstOrNull { it.id == r.take.track }?.clip
+    val new = project.value.audioTracks.firstOrNull { it.id == r.take.track }?.clip
+    if (forgotten == null && old != null && new != null && !samePlace(old, new)) {
+        _done.value = tr("La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.")
+    }
     AppLog.add("Prise audio : ${"%.1f".format(r.take.seconds)} s, latence compensée ${latencyFrames * 1000 / OfflineExport.SAMPLE_RATE} ms")
     // The waiting note goes only once the project with the take is really on disk.
     saveTake(r.take.file)
@@ -132,6 +138,9 @@ internal suspend fun RhythmViewModel.saveAndSettleTakes(): Boolean = withContext
     }
     saved
 }
+
+/** Both sung at the same place: over the whole song, or in the same part. */
+private fun samePlace(a: AudioClip, b: AudioClip) = a.song == b.song && (if (a.song) a.start == b.start else a.scene == b.scene)
 
 /** The ninth take pushed [forgotten] out of the takes kept. */
 internal fun RhythmViewModel.sayForgotten(forgotten: AudioClip?) {

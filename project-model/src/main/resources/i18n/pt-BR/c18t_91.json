@@ -1,4 +1,11 @@
 {
   "Mettre « %s » sur les 16 pads de la Batterie": "Colocar “%s” nos 16 pads da Bateria",
-  "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "Pegue na biblioteca, num arquivo ou de um pad com “Tocar este sample no teclado” em Bateria."
+  "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "Pegue na biblioteca, num arquivo ou de um pad com “Tocar este sample no teclado” em Bateria.",
+  "La boucle est pleine (%d notes) : efface des notes pour en ajouter.": "O loop está cheio (%d notas): apague notas para adicionar outras.",
+  "Le fichier MIDI n'est pas entré en entier.": "O arquivo MIDI não entrou inteiro.",
+  "Notes en trop : %d.": "Notas a mais: %d.",
+  "Canaux sans piste libre : %d.": "Canais sem faixa livre: %d.",
+  "Notes de batterie sans pad : %d.": "Notas de bateria sem pad: %d.",
+  "Pads 9 à 16 tous pris : dans Rythme, vide un de ces pads (son et coups, partout).": "Pads 9 a 16 todos em uso: em Ritmo, esvazie um deles (som e batidas, em tudo).",
+  "Pads 9 à 16 tous pris : dans Batterie, vide un de ces pads (son et coups, partout).": "Pads 9 a 16 todos em uso: em Bateria, esvazie um deles (som e batidas, em tudo)."
 }

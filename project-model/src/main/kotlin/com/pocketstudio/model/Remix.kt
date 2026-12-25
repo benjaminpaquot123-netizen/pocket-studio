@@ -74,8 +74,8 @@ data class Remix(
     fun withCell(scene: Int, cell: RemixCell?): Remix =
         copy(cells = (cells.filter { it.scene != scene } + listOfNotNull(cell?.copy(scene = scene))).sortedBy { it.scene })
 
-    /** Frames of one bar of the song (4/4) at [rate]; 0 when the tempo is unknown. */
-    fun barFrames(rate: Int): Long = if (songBpm > 0) Math.round(4 * 60.0 / songBpm * rate) else 0L
+    /** Frames of one bar of the song ([beatsPerBar] beats) at [rate]; 0 when the tempo is unknown. */
+    fun barFrames(rate: Int, beatsPerBar: Int = 4): Long = if (songBpm > 0) Math.round(beatsPerBar * 60.0 / songBpm * rate) else 0L
 
     /**
      * How much longer the song lasts when it follows [projectBpm] (1 = played as is): songBpm / projectBpm,

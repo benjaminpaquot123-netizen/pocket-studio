@@ -25,7 +25,7 @@ internal fun RhythmViewModel.stemToLiveBody(stem: Int, bars: Int) {
         return
     }
     val r = project.value.remix
-    val count = r.barFrames(OfflineExport.SAMPLE_RATE) * bars
+    val count = r.barFrames(OfflineExport.SAMPLE_RATE, project.value.beatsPerBar) * bars
     if (count <= 0) return
     if (count > AudioDecoder.MAX_SECONDS * OfflineExport.SAMPLE_RATE) {
         _sampleTask.value = SampleTask.Failed(tr("Trop long pour un pad : choisis moins de mesures."))

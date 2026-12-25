@@ -3971,6 +3971,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                             WithLive(liveState) { live ->
                                                         AcidScreen(
                                 modifier = partModifier,
+                                stepsPerBar = project.stepsPerBar,
                                 simple = simple,
                                 record = {
                                     com.pocketstudio.app.record.RecordBar(

@@ -40,6 +40,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import com.pocketstudio.ui.aspectRatioAtMost
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -197,7 +198,7 @@ fun AcidScreen(
             }
             ProSlider(value = acid.density, onValueChange = actions.setDensity, label = if (simple) tr("Nombre de notes") else tr("Densité"), valueText = com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()))
         }
-        StepGrid(acid, playing, currentStep, selected, gridActions, english, setEnglish, simple,
+        StepGrid(acid, playing, currentStep, selected, gridActions, english, setEnglish, simple, stepsPerBar = stepsPerBar,
             Modifier.bringIntoViewRequester(gridBring).then(if (toWrite) Modifier.spot("acid_generate", tr("Nouvelle ligne")) else Modifier))
     }, second = {
         StepEditor(acid, selected, actions, english, simple, Modifier.bringIntoViewRequester(marksBring))
@@ -218,22 +219,24 @@ private fun StepGrid(
     english: Boolean,
     setEnglish: (Boolean) -> Unit,
     simple: Boolean = false,
+    /** Steps in a bar of the song: 12 in 3/4, 16 in 4/4, 20 in 5/4. */
+    stepsPerBar: Int = AcidPattern.STEPS_PER_PAGE,
     modifier: Modifier = Modifier,
 ) = com.pocketstudio.ui.LeftToRight {
     val playStep = if (currentStep >= 0) currentStep % acid.length else -1
-    val pages = (acid.length + AcidPattern.STEPS_PER_PAGE - 1) / AcidPattern.STEPS_PER_PAGE
+    val pages = (acid.length + stepsPerBar - 1) / stepsPerBar
     var page by rememberSaveable { mutableIntStateOf(0) }
     var follow by rememberSaveable { mutableStateOf(true) }
     if (page >= pages) page = 0
     // While playing, the grid shows the bar being heard (unless the user picked one).
-    val shown = if (playing && follow && playStep >= 0) playStep / AcidPattern.STEPS_PER_PAGE else page
+    val shown = if (playing && follow && playStep >= 0) playStep / stepsPerBar else page
     // C18T-N11: what is left to empty is in another bar only, this one is as asked: that bar is shown (its cross seen).
     val erase = if (com.pocketstudio.app.tuto.TutoHints.active) com.pocketstudio.app.tuto.TutoAcidLine.erase.filter { it < acid.length && acid.steps[it].gate } else emptyList()
     val hints = com.pocketstudio.app.tuto.TutoHints.acid.orEmpty()
     androidx.compose.runtime.LaunchedEffect(erase, acid.steps, hints) {
-        val bar = shown * AcidPattern.STEPS_PER_PAGE until (shown + 1) * AcidPattern.STEPS_PER_PAGE
+        val bar = shown * stepsPerBar until (shown + 1) * stepsPerBar
         if (erase.isEmpty() || erase.any { it in bar } || hints.any { (i, h) -> i in bar && toWriteAt(acid.steps[i], h) }) return@LaunchedEffect
-        page = erase.min() / AcidPattern.STEPS_PER_PAGE
+        page = erase.min() / stepsPerBar
         follow = false
     }
     val chipColors = pillColors()
@@ -276,9 +279,10 @@ private fun StepGrid(
         // mo20: the lengths and the bars wrap to a second line rather than hide past the card's edge.
         FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(tr("Longueur"), style = MaterialTheme.typography.bodySmall)
-            AcidPattern.LENGTHS_IN_BARS.forEach { bars ->
+            // The lengths the line can hold (128 steps): no 8 bars in 5/4.
+            AcidPattern.LENGTHS_IN_BARS.filter { it * stepsPerBar <= AcidPattern.MAX_STEPS }.forEach { bars ->
                 FilterChip(
-                    selected = acid.length == bars * AcidPattern.STEPS_PER_PAGE,
+                    selected = acid.length == bars * stepsPerBar,
                     onClick = { actions.setBars(bars) },
                     label = { Text(if (bars == 1) tr("1 mesure") else "$bars") },
                     colors = chipColors,
@@ -304,10 +308,15 @@ private fun StepGrid(
                 }
             }
         }
-        for (row in 0 until 2) {
+        for (row in 0 until (stepsPerBar + 7) / 8) {
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 for (col in 0 until 8) {
-                    val i = shown * AcidPattern.STEPS_PER_PAGE + row * 8 + col
+                    val i = shown * stepsPerBar + row * 8 + col
+                    // Past the bar, or past the line: an empty place, the cells keep their width.
+                    if (row * 8 + col >= stepsPerBar || i >= acid.length) {
+                        Spacer(Modifier.weight(1f))
+                        continue
+                    }
                     val hint = com.pocketstudio.app.tuto.TutoHints.acid?.get(i)
                     // C18T-N11: a note the tutorial's line leaves silent: crossed out as in Rythme, a touch empties its cell.
                     val crossed = com.pocketstudio.app.tuto.TutoHints.active && i in com.pocketstudio.app.tuto.TutoAcidLine.erase && acid.steps[i].gate

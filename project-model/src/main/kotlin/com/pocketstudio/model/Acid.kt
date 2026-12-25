@@ -91,9 +91,8 @@ data class AcidPattern(
         steps.size == MAX_STEPS && length in 1..MAX_STEPS && root in ROOTS && density.isFinite() && density in 0f..1f &&
             steps.all { it.note in 0..12 && it.octave in AcidStep.OCTAVES } && locked.all { it in 0 until MAX_STEPS } && sound.sanitized() == sound
 
-    /** Copies the 16 steps of bar [from] onto bar [to] (both 0-based), locks included. */
-    fun copyPage(from: Int, to: Int): AcidPattern {
-        val n = STEPS_PER_PAGE
+    /** Copies the [n] steps of bar [from] onto bar [to] (both 0-based), locks included. */
+    fun copyPage(from: Int, to: Int, n: Int = STEPS_PER_PAGE): AcidPattern {
         val steps = steps.toMutableList()
         for (i in 0 until n) if (to * n + i < MAX_STEPS && from * n + i < MAX_STEPS) steps[to * n + i] = steps[from * n + i]
         val movedLocks = locked.filter { it / n == from }.map { it - from * n + to * n }

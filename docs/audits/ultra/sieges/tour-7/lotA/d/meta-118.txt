@@ -1,2 +1,0 @@
-route=tab_Mix
-nouvelle=0

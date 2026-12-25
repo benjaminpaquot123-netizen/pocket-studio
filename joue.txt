@@ -1,2 +1,2 @@
 joue: bash scripts/ci/controles-rapides.sh
-duree: 502 s
+duree: 497 s

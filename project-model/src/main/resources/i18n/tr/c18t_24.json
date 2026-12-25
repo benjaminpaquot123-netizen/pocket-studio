@@ -1,1 +1,4 @@
-{}
+{
+  "La chanson du remix n'est pas dans le .zip : il faudra la séparer à nouveau.": "Remix'in şarkısı .zip'te yok: yeniden ayrılması gerekecek.",
+  "« %s » quitte l'appareil. Dans tes projets, les pistes qui l'utilisent joueront leur son de synthé tant que tu ne l'as pas retéléchargé.": "“%s” cihazdan çıkar. Projelerinde onu kullanan kanallar, sen yeniden indirene kadar synth seslerini çalar."
+}

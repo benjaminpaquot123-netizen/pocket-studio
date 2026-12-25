@@ -1296,6 +1296,8 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
     fun wizardStillWaits(): () -> Boolean = wizardRun.let { run -> { run == wizardRun && _wizard.value.creating } }
 
     fun closeWizard() {
+        // C18-fichiers-25: a name typed for a song not made is given to no other (a song made took it already).
+        com.pocketstudio.app.projects.NewProjectName.take()
         createJob?.cancel()
         createJob = null
         wizardRun++
@@ -1717,7 +1719,9 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             if (pcm == null) throw IllegalStateException(tr("un son n'a pas pu être lu, réessaie"))
             val file = "${UUID.randomUUID().toString().take(12)}.wav"
             files[file] = pcm
-            val sample = PadSample(file, option.name.substringBefore(" · ").takeWhole(40))
+            // V1-150: a sound of the app's is marked as the library marks it, to be said in the interface's language.
+            val named = option.name.substringBefore(" · ")
+            val sample = PadSample(file, if (ref is SoundRef.Mine) named.takeWhole(40) else com.pocketstudio.model.DefaultNames.ofLibrary(named.takeWhole(39)))
             sounds[line.role] = if (ref is SoundRef.Kit) StarterWizard.kitShaped(line.role, sample) else sample
         }
         if (sounds.isEmpty() && (w.mood == null || w.parts.values.none { it.enabled })) return null

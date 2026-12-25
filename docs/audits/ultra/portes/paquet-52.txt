@@ -83,3 +83,7 @@ filtre: c18t 87 *C18t87Pack808Test
 filtre: c18t 87 *C18t87ChokeTest
 filtre: c18t 87 *C18t87DeuxDoigtsTest
 filtre: c18t 87 *C18t87KitLangueTest
+zone: c18t 90 cfe0b027398012b4d35e4371117ed9aa3d2f9972
+filtre: c18t 90 C18t90TrackShownTest
+filtre: c18t 90 C18t90ExampleTest
+filtre: c18t 90 C18t90TracksTest

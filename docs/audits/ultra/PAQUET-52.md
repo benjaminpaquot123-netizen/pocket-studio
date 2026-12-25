@@ -98,3 +98,15 @@ mémoire avec T18-01 `641d4c2c3b` ; « identique » veut dire que cette fusion n
 qui cite ce test. 25 dossiers de preuves sont rangés dans `rouges-constates/` ; le nombre exact d'écarts restants sera compté par la
 fonction du juge sur la tête assemblée. Pas ce chemin pour `a9fe88c` (il efface un fichier de test), ni pour les tests du moteur (le juge ne
 les lit pas dans `rouges-constates/`), ni pour les paires sans code.
+
+## Entrées par la porte, 2026-12-25 (03:15Z)
+- Entrés sur `eq/paquet-52`, dans l'ordre, par la vraie porte : `rep-banc-empiles` (`26eba0a8a3`), `rvm`, `base2`, 85, n11, 56. Tête `e702b84473`. 85, n11 et 23 entrent sous leur nom : 56 porte leur code, la porte le refusait tant qu'ils n'étaient pas déclarés.
+- Voisines poussées avec le sommet `ee0225137a`, tests ciblés verts : 41 `6248806098` (70 joués), 86 `478972006a` (114), 24 et 76b `77cb1adb0b` (99). 28b et 88 l'absorbent chez leurs équipes, consigne du chef.
+- 23 : a absorbé 85 (`3cea3bdc07`, sans conflit) et déclaré ses tests ; relecture neuve de `d71e91c02d` : 0 bloquant, 0 grave ; 67 tests joués, 0 rouge ; poussée avec l'accord du chef (`4cd433af0c`).
+- **Gêne laissée pour un lot suivant** (accord du chef, antérieure à ce paquet) : les prises ignorent le gel de piste (`RvmNoteTakes.kt:371` et `:267-272`). Piste gelée, « Remettre en rythme », « Comme joué » et « Refaire » changent quand même les notes et les renvoient au moteur ; « Refaire » relance l'enregistrement sur la piste gelée (`RvmToggleRecord.kt:73`).
+- Répétition de toutes les portes dans un clone jetable : passent 52, 87, 90, 47b, T18-01, 50, 53, 57a, 78, 82, n3, n5. Refusés, sans défaut dans l'appli, en cours de remise en règle :
+  - 23 et 35 : un filtre de tests qui ne vise aucune classe (`*MoveScene*`, `*AudioScene*`), et pour 35 ses 11 classes de tests absentes de « fichiers: » ;
+  - 22 : sa relecture nomme la tête d'avant la fusion de T18-01 ;
+  - 43 : `PadLiveScreen.kt` hors liste, venu d'autres lots ; il absorbe 22 (`3c9347c782`, sans conflit, même code que 22) ;
+  - 74 : `RvmAudioEdit.kt` absent de « fichiers: » (le découpage y a déplacé `realignTake`), et sa relecture nomme l'ancienne tête.
+  Dans ce clone, les lots refusés ont été fusionnés à la main pour continuer : leur porte n'y est donc pas prouvée.

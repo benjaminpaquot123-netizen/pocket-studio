@@ -40,9 +40,10 @@ Chaque phrase d'acceptation et son test :
 ## En partie
 
 - C18-rythme-178 : « En 3/4, une boucle d'une mesure posée sur un pad live tourne sur 3 temps, et sur 5 temps en 5/4. » Fait pour un son importé, enregistré ou pris d'un pad de rythme (C18t88PadsTest#aBarOfThreeFourLoopsOnThreeBeats). Restent les appels d'une autre équipe ; `LivePads.beatsFor` prend un troisième paramètre, `beatsPerBar` (4 par défaut). Lignes voulues :
-  - `RvmStemBoard.kt:155` : `LivePads.beatsFor(seconds, bpm)` devient `LivePads.beatsFor(seconds, bpm, p.beatsPerBar)`
-  - `RvmStemBoard.kt:156` : `LivePads.beatsFor(seconds, p.tempoBpm)` devient `LivePads.beatsFor(seconds, p.tempoBpm, p.beatsPerBar)`
-  - `StemBoardRouter.kt:622` : `LivePads.beatsFor(seconds, tempo)` devient `LivePads.beatsFor(seconds, tempo, host.project().beatsPerBar)`
+  - `RvmStemBoard.kt:162` : `LivePads.beatsFor(seconds, bpm)` devient `LivePads.beatsFor(seconds, bpm, p.beatsPerBar)`
+  - `RvmStemBoard.kt:163` : `LivePads.beatsFor(seconds, p.tempoBpm)` devient `LivePads.beatsFor(seconds, p.tempoBpm, p.beatsPerBar)`
+  - `StemBoardRouter.kt:625` : `LivePads.beatsFor(seconds, tempo)` devient `LivePads.beatsFor(seconds, tempo, host.project().beatsPerBar)`
+  - Attention avant de poser ces lignes : depuis la fusion de 74, « → Live » (`RvmStemToLive.kt:42`) passe aussi par `RvmStemBoard.kt:162-163`, et il coupe toujours des mesures de 4 temps (`barFrames`, `Remix.kt:78`). En 3/4, ces lignes donneraient alors 3 temps de boucle pour 4 temps de son. Il faut dans le même lot que « → Live » coupe des mesures du morceau, ou qu'il donne lui-même sa longueur en temps.
 
 ## Non pris
 
@@ -82,7 +83,7 @@ chemin: Pad live, son importé en 3/4 | test: C18t88PadsTest#aBarOfThreeFourLoop
   - 216 tests de l'appli sur ces fichiers : 7 rouges. Quatre sont ceux de `C18tN4ImportTempoTest`, donnés comme hérités par la fiche. Trois étaient à moi (`C18t88LongueVoixTest`, rouge seulement à côté de `C18t35NotesImporteesTest`, même remplaçant de test) : réparés dans bca862afc, les deux classes rejouées ensemble, 5 tests verts.
   - `scripts/bench/garde-transverse.sh` : 48 classes, 757 tests, verts ; seule sa partie « langues » est rouge, pour le même `I18nCatalogTest#noTranslationIsLeftUnused`.
   - Après la première relecture (sur 3b226f5961) : trois tests de plus, rouges avant (18f84cf624), verts après (25dedc8915) ; 76 tests `C18t88*`, `*Slicer*` et de la 303 verts ensemble. Le test de « Générer » a reçu dans le commit vert un arrêt de la lecture à sa fin ; sans la correction il est toujours rouge.
-  - Après les relectures suivantes, trois paires rouge puis vert, chacune vue rouge avant sa correction : f9122cc19b et 054d8652b5 (3 tests), le « rouge » suivant et b90d74a228 (4 tests), puis le dernier « rouge » et ed5bbc6877 (1 test). Sur ed5bbc6877 : 94 tests verts en 26 classes (`C18t88*`, `*Slicer*`, 303, grille et lancements du Live). Après la fusion de 74 (27529bd77d) : 129 tests verts en 32 classes.
+  - Après les relectures suivantes, trois paires rouge puis vert, chacune vue rouge avant sa correction : f9122cc19b et 054d8652b5 (3 tests), d7ca551be2 et b90d74a228 (4 tests), puis 192e629287 et ed5bbc6877 (1 test). Sur ed5bbc6877 : 94 tests verts en 26 classes (`C18t88*`, `*Slicer*`, 303, grille et lancements du Live). Après la fusion de 74 (27529bd77d) : 129 tests verts en 32 classes.
   - `scripts/bench/garde-transverse.sh` rejoué entier sur 27529bd77d, après la fusion de 74 : 48 classes, 757 tests, verts ; seule la partie « langues » est rouge, `I18nCatalogTest#noTranslationIsLeftUnused` (5 clés, dont les 2 de ce lot).
   - `scripts/bench/selftest.sh` : joué sur le commit de ce rapport ; son résultat est dans la relecture.
 

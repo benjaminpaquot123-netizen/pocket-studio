@@ -6259,7 +6259,7 @@ private const val PILL_ROOM_DP = 240f
 internal data class NamedPlays(val part: Boolean, val song: Boolean)
 
 /** Playing, the part looped ([loopPart]) or the song; without a song, the part is all there is to play: both show ■. */
-internal fun namedPlays(playing: Boolean, loopPart: Boolean, hasSong: Boolean) =
+internal fun namedPlays(playing: Boolean, loopPart: Boolean, hasSong: Boolean, takeOn: Boolean = false) =
     NamedPlays(part = playing && (loopPart || !hasSong), song = playing && (!loopPart || !hasSong))
 
 /** The thumb's bar is shown: the screen (dp as the interface draws them, whatever the text's size) tall enough for a page above it. */

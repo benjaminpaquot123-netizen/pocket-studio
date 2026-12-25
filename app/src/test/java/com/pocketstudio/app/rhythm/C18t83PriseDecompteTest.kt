@@ -142,4 +142,68 @@ class C18t83PriseDecompteTest {
         pass(6_000)
         assertFalse("▶ touched only to listen records the microphone", vm.audioRecording.value?.waiting == false)
     }
+
+    @Test
+    fun control_withoutALoopThePlaySongButtonStopsTheTake() {
+        val vm = open().countingIn()
+        until("never recorded") { vm.audioRecording.value?.waiting == false }
+        engine.transport.clear()
+        vm.toggleWholeSong()
+        pass(300)
+        assertEquals("one stop, no new start", listOf(0), engine.transport.toList())
+    }
+
+    @Test
+    fun withTheLoopLitThePlaySongButtonStopsTheMicrophoneTake() {
+        val vm = open()
+        vm.togglePart(); pass(200); vm.togglePart(); pass(200)
+        assertTrue("the loop stays lit", vm.loopPart.value)
+        vm.countingIn()
+        until("never recorded") { vm.audioRecording.value?.waiting == false }
+        engine.transport.clear()
+        vm.toggleWholeSong()
+        pass(300)
+        assertEquals("one stop, no new start", listOf(0), engine.transport.toList())
+    }
+
+    @Test
+    fun withTheLoopLitThePlaySongButtonStopsTheNotesTake() {
+        val vm = open(sound = false)
+        vm.togglePart(); vm.togglePart()
+        assertTrue("the loop stays lit", vm.loopPart.value)
+        vm.toggleRecord()
+        assertTrue("a take runs, the open part plays", vm.recording.value && vm.transport.value.playing)
+        vm.toggleWholeSong()
+        assertFalse("the take ended", vm.recording.value)
+        assertFalse("« ▶ le morceau » stops the take's music, it does not start the song", vm.transport.value.playing)
+    }
+
+    @Test
+    fun withTheLoopLitThePlaySongButtonStopsTheTakeStillWaiting() {
+        val vm = open()
+        vm.togglePart(); pass(200); vm.togglePart(); pass(200)
+        assertTrue("the loop stays lit", vm.loopPart.value)
+        vm.countingIn()
+        engine.transport.clear()
+        vm.toggleWholeSong()
+        pass(300)
+        assertEquals("one stop, no new start", listOf(0), engine.transport.toList())
+        assertNull("the take ends with the music", vm.audioRecording.value)
+    }
+
+    @Test
+    fun bothPlaysShowStopWhileATakeRuns() {
+        for (loop in listOf(false, true))
+            assertEquals("loop $loop", com.pocketstudio.app.ui.NamedPlays(part = true, song = true),
+                com.pocketstudio.app.ui.namedPlays(playing = true, loopPart = loop, hasSong = true, takeOn = true))
+    }
+
+    @Test
+    fun control_withoutATakeOnlyOneOfThePlaysShowsStop() {
+        for (loop in listOf(false, true))
+            assertEquals("loop $loop", com.pocketstudio.app.ui.NamedPlays(part = loop, song = !loop),
+                com.pocketstudio.app.ui.namedPlays(playing = true, loopPart = loop, hasSong = true, takeOn = false))
+        assertEquals("the music stopped", com.pocketstudio.app.ui.NamedPlays(part = false, song = false),
+            com.pocketstudio.app.ui.namedPlays(playing = false, loopPart = true, hasSong = true, takeOn = true))
+    }
 }

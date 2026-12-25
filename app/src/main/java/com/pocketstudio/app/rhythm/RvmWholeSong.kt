@@ -26,8 +26,15 @@ internal fun RhythmViewModel.toggleWholeSongBody() {
     _playFrom.value = playFromChosen.takeIf { it in project.value.song.indices } ?: 0
     playFromByEditing = false
     togglePlay()
-    // T12-71: no song yet and « À la fin : arrêter » (the song's loop off): the part open plays once, then stops,
-    // as a song does at its end; never a loop without end.
+    waitAsWholeSong()
+    endPartAloneAfterOnePass()
+}
+
+/**
+ * T12-71: no song yet and « À la fin : arrêter » (the song's loop off): the part open plays once, then stops,
+ * as a song does at its end; never a loop without end.
+ */
+internal fun RhythmViewModel.endPartAloneAfterOnePass() {
     val p = project.value
     if (p.song.isEmpty() && !p.songLoops && _transport.value.playing && NativeEngine.isAvailable) endAloneAfterOnePass(p.sceneSteps(p.scene))
 }

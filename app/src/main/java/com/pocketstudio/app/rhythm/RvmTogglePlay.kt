@@ -26,6 +26,7 @@ internal fun RhythmViewModel.togglePlayBody() {
         // Remix v37.4, n° 1: the engine starts the stems only on a ▶ that finds them in it; a ▶ during the load
         // played silence for good. It waits for the song, says so, and starts by itself once it is ready.
         playWhenStemsReady = true
+        waitingPlays[this] = WaitingPlay(part = partPlayAsked)
         AppLog.add("Remix : ▶ attend la fin du chargement")
         _notice.value = tr("Chargement des pistes…")
     } else {
@@ -35,6 +36,17 @@ internal fun RhythmViewModel.togglePlayBody() {
     }
 }
 
+/** Which button the ▶ waiting for the song came from: « ▶ cette partie » ([part]), « ▶ le morceau » ([wholeSong]). */
+private data class WaitingPlay(val part: Boolean = false, val wholeSong: Boolean = false)
+
+/** The ▶ waiting for the song of each project open (main thread only). */
+private val waitingPlays = java.util.WeakHashMap<RhythmViewModel, WaitingPlay>()
+
+/** « ▶ le morceau » was touched: if its ▶ waits for the song, it is remembered as such. */
+internal fun RhythmViewModel.waitAsWholeSong() {
+    if (playWhenStemsReady) waitingPlays[this] = WaitingPlay(wholeSong = true)
+}
+
 /** The project's remix song is still being read into the engine (its ▶ would play it never). */
 internal fun RhythmViewModel.remixStillLoading(): Boolean =
     NativeEngine.isAvailable && project.value.remix.setId != null && stemsId != project.value.remix.setId && stemsJob?.isActive == true
@@ -42,6 +54,7 @@ internal fun RhythmViewModel.remixStillLoading(): Boolean =
 /** A ▶ waiting for the song is called off (■, another ▶, the song changed): its « chargement » goes with it. */
 internal fun RhythmViewModel.cancelPlayWhenStemsReady() {
     playWhenStemsReady = false
+    waitingPlays.remove(this)
     if (_notice.value == tr("Chargement des pistes…")) _notice.value = null
 }
 
@@ -55,7 +68,12 @@ internal fun RhythmViewModel.stemsLoadEnded(loaded: Boolean) {
     if (!playWhenStemsReady) return
     playWhenStemsReady = false
     if (_notice.value == tr("Chargement des pistes…")) _notice.value = null
-    if (loaded && !_transport.value.playing) startPlaying(null)
+    val asked = waitingPlays.remove(this)
+    if (!loaded || _transport.value.playing) return
+    // The button touched does what it does without a wait (C18-rythme-317).
+    partPlayAsked = asked?.part == true
+    try { startPlaying(null) } finally { partPlayAsked = false }
+    if (asked?.wholeSong == true) endPartAloneAfterOnePass()
 }
 
 /** ▶ from where it starts: the song from its part ([playFromNow]), else the scene on its own; [countInBars] null: the switch. */

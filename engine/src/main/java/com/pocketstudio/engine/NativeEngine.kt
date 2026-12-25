@@ -772,7 +772,10 @@ object NativeEngine {
     fun setStemParam(stem: Int, param: Int, value: Float) = post(CMD_STEM_PARAM, value, stem, param)
 
     /** Song frame (48 kHz) heard on step 0; negative: the song comes in that many frames after step 0 (silence first). */
-    fun setStemStart(frame: Long) = post(CMD_STEM_START, 0f, frame.coerceIn(-Int.MAX_VALUE.toLong(), Int.MAX_VALUE.toLong()).toInt())
+    fun setStemStart(frame: Long, entry: Long = 0) = post(
+        CMD_STEM_START, 0f, frame.coerceIn(-Int.MAX_VALUE.toLong(), Int.MAX_VALUE.toLong()).toInt(),
+        entry.coerceIn(0L, Int.MAX_VALUE.toLong()).toInt(),
+    )
 
     /**
      * Step 5b: stem [stem]'s edits, pieces of 5 numbers each (frames of the song as separated, 48 kHz):

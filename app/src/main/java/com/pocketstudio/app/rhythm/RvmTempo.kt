@@ -42,7 +42,14 @@ internal fun RhythmViewModel.pushTempo() {
         pushAudio()
         pushLive()
     }
-    if (project.value.remix.followTempo) pushRemix()
+    val remix = project.value.remix
+    if (remix.followTempo) pushRemix()
+    else if (remix.setId != null) {
+        // The song keeps its own tempo: its place in the project's time moves all the same (C18-remix-211), and the
+        // Remix cells, which follow the tempo, are fitted to the new one (C18-remix-57).
+        pushRemixStart()
+        liveRemix.push(project.value)
+    }
     if (project.value.drums.lanes.any { (it.sample?.fitBeats ?: 0) > 0 }) pushPads()
 }
 

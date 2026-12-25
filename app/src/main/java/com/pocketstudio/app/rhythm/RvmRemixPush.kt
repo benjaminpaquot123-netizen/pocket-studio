@@ -6,8 +6,8 @@ import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.Remix
 import com.pocketstudio.model.remixCellOf
+import com.pocketstudio.model.remixEntry
 import com.pocketstudio.model.remixFromStepAlone
-import com.pocketstudio.model.remixStemStart
 import com.pocketstudio.model.stemClipFrames
 import kotlinx.coroutines.isActive
 
@@ -45,7 +45,7 @@ internal fun RhythmViewModel.pushRemix(p: Project = project.value) {
     pushRemixStart(p)
     if (loaded != null && ratio != 1.0 && fitted == null) stretchStems(loaded, p.remix.setId!!, ratio)
     if (loaded != null && _stemOverview.value == null) readOverview(loaded)
-    if (ratio == 1.0 && (stretched != null || remixStretchJob?.isActive == true)) dropStretched()
+    if (p.remix.heardStretchFor(p.tempoBpm) == 1.0 && (stretched != null || remixStretchJob?.isActive == true)) dropStretched()
     pushStemMix(p)
     val wanted = p.remix.setId
     if (loaded == null && stems != null) {
@@ -88,7 +88,7 @@ internal fun RhythmViewModel.remixFrom(p: Project, songStep: Int, scene: Int): I
 internal fun RhythmViewModel.pushRemixStart(p: Project = project.value, ratio: Double = playRatio) {
     if (!NativeEngine.isAvailable) return
     val from = if (NativeEngine.isCapturing) remixFrom(p, captureSongStep, p.scene) else remixFromLive
-    NativeEngine.setStemStart(p.remixStemStart(OfflineExport.SAMPLE_RATE, ratio, from))
+    p.remixEntry(OfflineExport.SAMPLE_RATE, ratio, from).let { NativeEngine.setStemStart(it.start, it.entry) }
 }
 
 /** Starts the transport on song step [songStep], the remix's song placed for it first. */

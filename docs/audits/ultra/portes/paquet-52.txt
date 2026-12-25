@@ -113,3 +113,9 @@ filtre: c18t 35 *RepRvmTake*
 filtre: c18t 35 *C18t77LearnLeft*
 filtre: c18t 35 *RepT17PrisesKeep*
 filtre: c18t 35 *RecordZone4*
+zone: c18t 47b f1a7e04ba37a4e1591311c69c5c98d0ea1518376
+filtre: c18t 47b C18t47bLiveBruitTest
+filtre: c18t 47b C18t47bLiveWordsTest
+filtre: c18t 47b C18t47bCurvesTest
+filtre: c18t 47b C18t47bEffectsTest
+filtre: c18t 47b C18t47bPadLiveUndoTest

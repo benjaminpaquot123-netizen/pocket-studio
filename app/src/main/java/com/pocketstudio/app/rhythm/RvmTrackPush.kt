@@ -8,6 +8,7 @@ import com.pocketstudio.model.Layers
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.addLayer
 import com.pocketstudio.model.editLayer
+import com.pocketstudio.model.firstTrackDeleted
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.layersOf
@@ -20,10 +21,14 @@ import kotlinx.coroutines.flow.map
 
 /** Sends every instrument track to the engine; tracks that do not exist are switched off. */
 internal fun RhythmViewModel.pushTracks(p: Project = project.value) {
-    // A selected track that went away (undo, another project) hands over to the first one.
-    if (p.tracks.none { it.id == _selectedTrack.value }) {
-        _selectedTrack.value = 0
-        if (NativeEngine.isAvailable) NativeEngine.liveTrack = 0
+    // A selected track that went away (undo, another project) hands over to the first one listed. An example
+    // or an export described to an engine of its own (C18-rythme-252) leaves the selection alone.
+    val shown = _selectedTrack.value
+    if (!NativeEngine.isCapturing && p.tracks.none { it.id == shown } && (shown != 0 || p.firstTrackDeleted)) {
+        // C18-rythme-72, 434: a deleted first track is on no list, the next one is.
+        val to = if (p.firstTrackDeleted) p.tracks.firstOrNull()?.id ?: 0 else 0
+        _selectedTrack.value = to
+        if (NativeEngine.isAvailable) NativeEngine.liveTrack = to
     }
     if (!NativeEngine.isAvailable) return
     for (id in 1 until InstrumentTrack.MAX) {

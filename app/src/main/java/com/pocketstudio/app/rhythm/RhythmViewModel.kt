@@ -3396,7 +3396,8 @@ internal fun journalPan(pan: Float): String = when {
 
 /** A melody track's name, as saved (French) or translated: « Lead », « Mélodie », « Lead 2 »… */
 internal fun isMelodyName(name: String): Boolean {
-    val french = com.pocketstudio.model.i18n.I18n.frenchOf(name.trim())
+    // C18-rythme-305: the app's own names first, as the tracks save them, with or without their number.
+    val french = com.pocketstudio.model.DefaultNames.french(name.trim().replace(Regex(""" \d+$"""), "")) ?: com.pocketstudio.model.i18n.I18n.frenchOf(name.trim())
     val words = listOf("Lead", "Mélodie", com.pocketstudio.model.TrackKind.Melody.trackName)
     // DIALOG-131 (hi): a translated name can stand for two French words (« मेलोडी »), so the shown word counts too.
     val shown = name.trim()

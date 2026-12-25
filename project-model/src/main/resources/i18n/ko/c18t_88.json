@@ -1,4 +1,5 @@
 {
   "Mélodie écrite : 8 mesures dans la tonalité du morceau, dans la partie %s. « Annuler » la retire.": "멜로디 완성: 곡의 키로 8마디, 파트 %s에 넣었어요. “실행 취소”로 지워요.",
-  "Une piste Mélodie avec 8 mesures déjà écrites dans la tonalité du morceau. « Annuler » la retire.": "곡의 키로 8마디가 이미 쓰인 멜로디 트랙. “실행 취소”로 지워요."
+  "Une piste Mélodie avec 8 mesures déjà écrites dans la tonalité du morceau. « Annuler » la retire.": "곡의 키로 8마디가 이미 쓰인 멜로디 트랙. “실행 취소”로 지워요.",
+  "La boucle est pleine à la mesure %d : la suite n'est pas écrite.": "루프가 %d번째 마디에서 가득 찼어요. 나머지는 쓰지 않아요."
 }

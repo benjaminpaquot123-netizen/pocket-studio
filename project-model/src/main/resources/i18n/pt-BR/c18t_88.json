@@ -1,4 +1,5 @@
 {
   "Mélodie écrite : 8 mesures dans la tonalité du morceau, dans la partie %s. « Annuler » la retire.": "Melodia escrita: 8 compassos no tom da música, na parte %s. “Desfazer” a remove.",
-  "Une piste Mélodie avec 8 mesures déjà écrites dans la tonalité du morceau. « Annuler » la retire.": "Uma faixa Melodia com 8 compassos já escritos no tom da música. “Desfazer” a remove."
+  "Une piste Mélodie avec 8 mesures déjà écrites dans la tonalité du morceau. « Annuler » la retire.": "Uma faixa Melodia com 8 compassos já escritos no tom da música. “Desfazer” a remove.",
+  "La boucle est pleine à la mesure %d : la suite n'est pas écrite.": "O loop está cheio no compasso %d: o resto não é escrito."
 }

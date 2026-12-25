@@ -1,4 +1,5 @@
 {
   "Mélodie écrite : 8 mesures dans la tonalité du morceau, dans la partie %s. « Annuler » la retire.": "Melodie geschreven: 8 maten in de toonsoort van het nummer, in deel %s. Met ongedaan maken haal je hem weg.",
-  "Une piste Mélodie avec 8 mesures déjà écrites dans la tonalité du morceau. « Annuler » la retire.": "Een Melodie-spoor met 8 maten al geschreven in de toonsoort van het nummer. Met ongedaan maken haal je het weg."
+  "Une piste Mélodie avec 8 mesures déjà écrites dans la tonalité du morceau. « Annuler » la retire.": "Een Melodie-spoor met 8 maten al geschreven in de toonsoort van het nummer. Met ongedaan maken haal je het weg.",
+  "La boucle est pleine à la mesure %d : la suite n'est pas écrite.": "De loop is vol bij maat %d: de rest wordt niet geschreven."
 }

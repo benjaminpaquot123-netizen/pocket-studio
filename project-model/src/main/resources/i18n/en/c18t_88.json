@@ -1,4 +1,5 @@
 {
   "Mélodie écrite : 8 mesures dans la tonalité du morceau, dans la partie %s. « Annuler » la retire.": "Melody written: 8 bars in the song's key, in part %s. Undo removes it.",
-  "Une piste Mélodie avec 8 mesures déjà écrites dans la tonalité du morceau. « Annuler » la retire.": "A Melody track with 8 bars already written in the song's key. Undo removes it."
+  "Une piste Mélodie avec 8 mesures déjà écrites dans la tonalité du morceau. « Annuler » la retire.": "A Melody track with 8 bars already written in the song's key. Undo removes it.",
+  "La boucle est pleine à la mesure %d : la suite n'est pas écrite.": "The loop is full at bar %d: the rest is not written."
 }

@@ -1,4 +1,5 @@
 {
   "Mélodie écrite : 8 mesures dans la tonalité du morceau, dans la partie %s. « Annuler » la retire.": "كُتب اللحن: 8 مازورات على مفتاح الأغنية، في الجزء %s. التراجع يحذفه.",
-  "Une piste Mélodie avec 8 mesures déjà écrites dans la tonalité du morceau. « Annuler » la retire.": "مسار لحن فيه 8 مازورات مكتوبة على مفتاح الأغنية. التراجع يحذفه."
+  "Une piste Mélodie avec 8 mesures déjà écrites dans la tonalité du morceau. « Annuler » la retire.": "مسار لحن فيه 8 مازورات مكتوبة على مفتاح الأغنية. التراجع يحذفه.",
+  "La boucle est pleine à la mesure %d : la suite n'est pas écrite.": "امتلأت الحلقة عند المازورة %d: لم تُكتب البقية."
 }

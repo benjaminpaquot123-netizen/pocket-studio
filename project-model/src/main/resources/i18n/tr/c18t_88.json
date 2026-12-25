@@ -1,4 +1,5 @@
 {
   "Mélodie écrite : 8 mesures dans la tonalité du morceau, dans la partie %s. « Annuler » la retire.": "Melodi yazıldı: %s bölümünde, şarkının tonunda 8 ölçü. “Geri al” onu kaldırır.",
-  "Une piste Mélodie avec 8 mesures déjà écrites dans la tonalité du morceau. « Annuler » la retire.": "Şarkının tonunda 8 ölçüsü zaten yazılmış bir Melodi kanalı. “Geri al” onu kaldırır."
+  "Une piste Mélodie avec 8 mesures déjà écrites dans la tonalité du morceau. « Annuler » la retire.": "Şarkının tonunda 8 ölçüsü zaten yazılmış bir Melodi kanalı. “Geri al” onu kaldırır.",
+  "La boucle est pleine à la mesure %d : la suite n'est pas écrite.": "Döngü %d. ölçüde doldu: devamı yazılmadı."
 }

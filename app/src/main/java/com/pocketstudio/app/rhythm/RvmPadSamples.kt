@@ -3,6 +3,7 @@ package com.pocketstudio.app.rhythm
 import android.app.Application
 import android.net.Uri
 import com.pocketstudio.app.audio.AudioDecoder
+import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.RhythmViewModel.UserMessage
 import com.pocketstudio.model.Hit
@@ -31,6 +32,12 @@ internal fun RhythmViewModel.importSampleBody(uri: Uri) {
         padSamples.add(pcm, name)
     }
 }
+
+/** Whether [pcm], read by [AudioDecoder.decode], is only the start of its file. */
+internal fun isFileCut(pcm: Pcm): Boolean = pcm.seconds >= AudioDecoder.MAX_SECONDS - 0.5
+
+/** What is said then, as on an audio track. */
+internal fun fileCutWords(): String = tr("Ce fichier dure plus de %d minutes : seul le début est gardé.", AudioDecoder.MAX_SECONDS / 60)
 
 internal fun RhythmViewModel.stopRecordingBody() {
     recorder?.stop()

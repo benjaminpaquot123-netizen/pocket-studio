@@ -1,4 +1,5 @@
 {
   "Mélodie écrite : 8 mesures dans la tonalité du morceau, dans la partie %s. « Annuler » la retire.": "Melodie geschrieben: 8 Takte in der Tonart des Songs, in Teil %s. „Rückgängig“ entfernt sie.",
-  "Une piste Mélodie avec 8 mesures déjà écrites dans la tonalité du morceau. « Annuler » la retire.": "Eine Melodie-Spur mit 8 Takten, schon in der Tonart des Songs geschrieben. „Rückgängig“ entfernt sie."
+  "Une piste Mélodie avec 8 mesures déjà écrites dans la tonalité du morceau. « Annuler » la retire.": "Eine Melodie-Spur mit 8 Takten, schon in der Tonart des Songs geschrieben. „Rückgängig“ entfernt sie.",
+  "La boucle est pleine à la mesure %d : la suite n'est pas écrite.": "Die Schleife ist bei Takt %d voll: Der Rest wird nicht geschrieben."
 }

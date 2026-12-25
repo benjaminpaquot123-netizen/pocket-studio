@@ -94,8 +94,10 @@ internal fun RhythmViewModel.transcribeJob(busy: String?, read: suspend () -> Pc
     val life = trackLives.of(key)
     transcribing = viewModelScope.launch {
         try {
+            var fileCut = false
             val heard = withContext(Dispatchers.Default) {
                 val pcm = read()
+                fileCut = isFileCut(pcm)
                 _transcription.value = SampleTask.Busy(tr("Écoute des notes…"))
                 val mono = FloatArray(pcm.frames) { f ->
                     var v = 0f
@@ -109,7 +111,13 @@ internal fun RhythmViewModel.transcribeJob(busy: String?, read: suspend () -> Pc
             if (!stillThere(key, life)) throw UserMessage(tr("La piste a été supprimée entre-temps : rien n'a changé."))
             // Frozen while its notes were listened to: said, nothing changes.
             if (!refusedFrozen(id, tr("Piste gelée : « Dégeler » pour modifier ses notes."))) {
-                editTrackNotes(null, id) { Transcription.toClip(heard, project.value.tempoBpm, base = it, barSteps = project.value.stepsPerBar) }
+                val before = project.value
+                val bar = before.stepsPerBar
+                editTrackNotes(null, id) { Transcription.toClip(heard, before.tempoBpm, base = it, barSteps = bar) }
+                // AIL-15: what found no place is said, never dropped in silence.
+                val full = Transcription.fullAtBar(heard, project.value.track(id).notes, before.tempoBpm, bar)
+                    ?.let { tr("La boucle est pleine à la mesure %d : la suite n'est pas écrite.", it) }
+                listOfNotNull(if (fileCut) fileCutWords() else null, full).takeIf { it.isNotEmpty() }?.let { _notice.value = it.joinToString(" ") }
             }
             _transcription.value = SampleTask.Idle
         } catch (e: kotlinx.coroutines.CancellationException) {

@@ -95,6 +95,20 @@ class C18t88PadsTest {
         assertFalse("« Sur les pads » stays grey for good", vm.slicer.value!!.busy)
     }
 
+    /** S14: a cut placed by hand stays when the sensitivity moves. */
+    @Test
+    fun aCutPlacedByHandStaysWhenTheSensitivityMoves() {
+        val vm = open(Project().let { it.copy(drums = it.drums.withSample(0, PadSample("loop.wav", "Boucle"))) }, "loop.wav")
+        vm.selectPad(0)
+        vm.openSlicer()
+        waitUntil("the attacks never came") { !vm.slicer.value!!.busy }
+        vm.toggleSliceMarker(0.4f)
+        assertTrue("control: ${vm.slicer.value!!.markers}", 0.4f in vm.slicer.value!!.markers)
+        vm.setSliceSensitivity(0.8f)
+        waitUntil("the attacks never came back") { !vm.slicer.value!!.busy }
+        assertTrue("the cut placed by hand is gone: ${vm.slicer.value!!.markers}", 0.4f in vm.slicer.value!!.markers)
+    }
+
     private companion object {
         const val MARK = "c18t88"
     }

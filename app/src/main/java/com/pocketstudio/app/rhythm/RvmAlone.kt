@@ -34,7 +34,7 @@ internal fun RhythmViewModel.toggleAloneBody(target: AloneTarget, from: String) 
     if (target.isEmpty) return
     // C18-rythme-124: a take laid on the song plays at its place there, not in the part's loop: from one to the other, the loop starts anew.
     val laid = target.placeInSong(project.value)
-    if (now != null && laid == null && now.target.placeInSong(project.value) == null && target.sceneIn(project.value) == project.value.scene) {
+    if (now != null && laid == null && songLoops[this]?.inSong != true && target.sceneIn(project.value) == project.value.scene) {
         // Another sound: the same loop goes on, heard through the new one.
         _alone.value = AloneListen(target, from, resume = now.resume)
         releaseAlone(now)
@@ -90,8 +90,11 @@ internal fun RhythmViewModel.songTakeAlone(p: Project, id: Int): Boolean =
     !NativeEngine.isCapturing && _alone.value?.target?.parts?.contains(SongPart.audio(id)) == true &&
         p.audioTracks.any { it.id == id && it.clip?.song == true }
 
-/** What brings the song's take heard alone back to its start (main thread only). */
-private val songLoops = java.util.WeakHashMap<RhythmViewModel, Job>()
+/** What brings the song's take heard alone back to its start; [inSong]: the music was put on the song for it. */
+private class SongLoop(var inSong: Boolean = false, var job: Job? = null)
+
+/** Main thread only. */
+private val songLoops = java.util.WeakHashMap<RhythmViewModel, SongLoop>()
 
 /**
  * The song's take heard alone starts over once its bars are played: the engine takes that place in the song on the
@@ -99,13 +102,18 @@ private val songLoops = java.util.WeakHashMap<RhythmViewModel, Job>()
  * the project each time: another take chosen, moved or trimmed meanwhile loops at its own place.
  */
 private fun RhythmViewModel.loopInSong() {
-    songLoops.remove(this)?.cancel()
+    songLoops.remove(this)?.job?.cancel()
     if (_alone.value?.target?.parts?.any { it.startsWith("audio:") } != true) return
-    songLoops[this] = viewModelScope.launch {
-        while (isActive && _transport.value.playing) {
+    val loop = SongLoop()
+    songLoops[this] = loop
+    loop.job = viewModelScope.launch {
+        while (isActive) {
             val a = _alone.value ?: break
-            if (NativeEngine.isAvailable && !NativeEngine.isCapturing && !_take.value.running) {
-                a.target.placeInSong(project.value)?.let { (from, steps) -> NativeEngine.markSong(steps, from) }
+            if (_transport.value.playing && NativeEngine.isAvailable && !NativeEngine.isCapturing && !_take.value.running) {
+                a.target.placeInSong(project.value)?.let { (from, steps) ->
+                    loop.inSong = true
+                    NativeEngine.markSong(steps, from)
+                }
             }
             delay(LOOP_CHECK_MS)
         }
@@ -122,16 +130,16 @@ internal fun RhythmViewModel.stopAloneBody() {
     val a = _alone.value ?: return
     _alone.value = null
     aloneCheck?.cancel()
+    val inSong = songLoops[this]?.inSong == true
     releaseAlone(a)
     if (a.resume && songGoesOnAfterAlone(songUnderAlone.remove(this))) return
     // Stopping syncs the engine with the project (its mixer included); otherwise the mixer alone.
     if (_transport.value.playing && !a.resume) return toggleTransport()
     if (!NativeEngine.isAvailable) return
-    val laid = a.target.placeInSong(project.value) != null
-    // The part's loop goes on: outside the song again, as before the song's take was heard alone.
-    if (laid && project.value.song.isNotEmpty()) NativeEngine.leaveSong()
+    // The part's loop goes on: outside the song again, as before the song's take was heard alone (deleted since, or not).
+    if (inSong && project.value.song.isNotEmpty()) NativeEngine.leaveSong()
     pushMixer()
-    if (laid) {
+    if (inSong) {
         applySongCurves(project.value, heardScene ?: project.value.scene)
         pushAudio()
     }
@@ -161,7 +169,7 @@ private fun RhythmViewModel.songGoesOnAfterAlone(aloneIn: Int?): Boolean {
  * off before the mixer is pushed again, which only speaks of the strips in use.
  */
 internal fun RhythmViewModel.releaseAlone(a: AloneListen) {
-    val looped = songLoops.remove(this)?.also { it.cancel() } != null
+    val looped = songLoops.remove(this)?.also { it.job?.cancel() } != null
     if (!NativeEngine.isAvailable || NativeEngine.isCapturing) return
     if (looped) NativeEngine.markSong(0, 0)
     a.target.channels.forEach { if (it < NativeEngine.MIXER_CHANNELS) NativeEngine.setChannelSolo(it, false) }

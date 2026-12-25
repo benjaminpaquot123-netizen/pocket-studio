@@ -36,8 +36,10 @@ internal fun RhythmViewModel.auditionFxBody(ch: Int, presetId: String?) {
     _auditioning.value = preset?.let { ch to it.id }
     pushHeard(ch, heard)
     // DIALOG-05: the song stopped, holding plays it so the ambience is heard; letting go stops it again.
+    // C18-rythme-236: not while the Remix song loads: this ▶ would wait for it and start it once let go, or call off the
+    // user's own ▶ that waits.
     if (preset != null) {
-        if (!_transport.value.playing) {
+        if (!_transport.value.playing && !remixStillLoading()) {
             togglePlay()
             auditionStartedPlay = true
         }

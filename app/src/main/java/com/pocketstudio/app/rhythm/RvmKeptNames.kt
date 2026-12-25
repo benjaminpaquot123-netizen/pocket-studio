@@ -159,7 +159,7 @@ internal fun RhythmViewModel.resolveKeptNameClashBody(name: String) {
     // « Remplacer »: the kept sound of that name becomes this one (its place in the list kept).
     val already = when (c.kind) { "synth" -> keptSynthName(c.track); "plaits" -> keptPlaitsName(c.track); else -> keptAcidName() }
     if (already != null) { _notice.value = tr("Ce son est déjà dans tes favoris : « %s ».", already); return }
-    if (c.kind != "acid" && !hasTrack(c.track)) return
+    if (c.kind != "acid" && (!hasTrack(c.track) || refusedUnkeepable(c.track, plaits = c.kind == "plaits"))) return
     val fx = if (c.kind == "acid") null else keptFxOf(c.track)
     editFavorites {
         when (c.kind) {

@@ -32,9 +32,18 @@ internal fun RhythmViewModel.saveFavoriteOfBody(id: Int) {
     _notice.value = tr("Seuls les sons du synthé et de Plaits se gardent en favori.")
 }
 
+/** C18-rythme-129: what track [id] plays is not its synth's (or [plaits]') sound: it cannot be kept, said; nothing else is kept. */
+internal fun RhythmViewModel.refusedUnkeepable(id: Int, plaits: Boolean): Boolean {
+    val t = project.value.track(id)
+    // The Plaits sound of a track gone back to the synth may be kept (only Plaits' own controls ask for it).
+    if (t.instrument == null && (t.engine == InstrumentTrack.ENGINE_SYNTH || plaits && t.engine == InstrumentTrack.ENGINE_PLAITS)) return false
+    _notice.value = tr("Seuls les sons du synthé et de Plaits se gardent en favori.")
+    return true
+}
+
 /** « Garder ce son » for track [id]'s synth sound, its effects with it, named [name] (else « Mon son N »); twice: said. */
 internal fun RhythmViewModel.keepSynthSoundBody(id: Int, name: String?) {
-    if (!hasTrack(id)) return
+    if (!hasTrack(id) || refusedUnkeepable(id, plaits = false)) return
     keptSynthName(id)?.let { _notice.value = tr("Ce son est déjà dans tes favoris : « %s ».", it); return }
     val f = _favorites.value
     val named = keptNameFrom(name, f.synth.map { it.name }, "synth", id) ?: return
@@ -44,7 +53,7 @@ internal fun RhythmViewModel.keepSynthSoundBody(id: Int, name: String?) {
 
 /** « Garder ce son » for track [id]'s Plaits sound, as [keepSynthSound]. */
 internal fun RhythmViewModel.keepPlaitsSoundBody(id: Int, name: String?) {
-    if (!hasTrack(id)) return
+    if (!hasTrack(id) || refusedUnkeepable(id, plaits = true)) return
     keptPlaitsName(id)?.let { _notice.value = tr("Ce son est déjà dans tes favoris : « %s ».", it); return }
     val f = _favorites.value
     val named = keptNameFrom(name, f.plaits.map { it.name }, "plaits", id) ?: return

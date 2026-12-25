@@ -124,5 +124,36 @@ class C18t83PartieAttendueTest {
 
     // ---- ● during the one pass of « ▶ le morceau » without a song ----
 
+    private fun onePass(vm: RhythmViewModel) {
+        vm.setSongLoops(false)
+        assertTrue("no song", vm.project.value.song.isEmpty())
+        vm.toggleWholeSong()
+        idle(100)
+        assertTrue("the music plays", vm.transport.value.playing)
+    }
+
+    @Test
+    fun control_aTakeOverThePartPlayingGoesOnUntilItsStop() {
+        val vm = open()
+        vm.setSongLoops(false)
+        play(vm)
+        vm.toggleRecord()
+        idle(500)
+        assertTrue("the take goes on", vm.recording.value)
+        vm.toggleRecord()
+    }
+
+    @Test
+    fun aTakeStartedDuringTheOnePassGoesOnUntilItsStop() {
+        val vm = open()
+        onePass(vm)
+        vm.toggleRecord()
+        idle(100)
+        assertTrue("the take is on", vm.recording.value)
+        engine.barLine() // the end armed by « ▶ le morceau »
+        idle(200)
+        assertTrue("the take goes on", vm.recording.value)
+    }
+
     // ---- ↶ of a copy that waits ----
 }

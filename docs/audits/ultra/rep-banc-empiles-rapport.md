@@ -4,7 +4,7 @@ Branche `eq/rep-banc-empiles`, partie de l'intégration `d284995ff0`. Lot de scr
 
 tests: aucun : lot de scripts, prouvé par `scripts/bench/test_pre_vol.sh`
 
-- fichiers: scripts/bench/decisions-empilees.sh, scripts/bench/pre-vol.sh, scripts/bench/fusion-equipes.sh, scripts/bench/test_pre_vol.sh
+- fichiers: scripts/bench/decisions-empilees.sh, scripts/bench/pre-vol.sh, scripts/bench/fusion-equipes.sh, scripts/bench/test_pre_vol.sh, scripts/bench/lots-abandonnes.txt
 
 corrige: BANC-EMPILES-01 | gravité: moyen
 
@@ -16,3 +16,5 @@ corrige: BANC-EMPILES-01 | gravité: moyen
 ## Mesures
 - Rouge avant le script, vert après : `scripts/bench/test_pre_vol.sh`, cas « EMPILES » (27). Trois trous et un faux refus trouvés par la relecture ont eu leur propre rouge, puis leur vert.
 - Sur les vraies branches 87 et 47b face à 62be7f230e : 3 à 9 s chacune selon la charge ; il ne reste que `docs/decisions/c18t-46.md`, vraiment changé par le lot N6.
+- Self-test complet sur `69f5e86e39` : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés ; contrôles rapides, parties 1 et 2 : verts.
+- chemin: contrôle d'un lot empilé avant la porte (pré-vol et portail) | test: scripts/bench/test_pre_vol.sh

@@ -34,6 +34,13 @@ class T1804UndoSaysAllTest {
         assertEquals(words("le tempo", "la structure du morceau", "la batterie", "les notes", "le mixage"), undoneWhat(after, two))
     }
 
+    /** The second fresh review: the swing, the metre and the automation curves are said beside the tempo. */
+    @Test
+    fun theSwingTheMetreAndTheCurvesAreNamed() {
+        val after = two.copy(tempoBpm = 90.0, swing = 0.3, beatsPerBar = 3, automation = listOf(com.pocketstudio.model.AutomationLane(com.pocketstudio.model.AutoTarget(com.pocketstudio.model.AutoTarget.VOLUME, 1))))
+        assertEquals(words("le tempo", "le swing", "la mesure", "l'automation"), undoneWhat(after, two))
+    }
+
     /** Nothing named that did not change: a part copied holds the drums of its model. */
     @Test
     fun aPartCopiedIsTheStructureAlone() =

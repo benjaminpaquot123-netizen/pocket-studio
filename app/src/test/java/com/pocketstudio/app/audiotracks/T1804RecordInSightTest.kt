@@ -110,6 +110,27 @@ class T1804RecordInSightTest {
     @Test
     fun recordIsWholeOnATrackAddedInBigLetters() = recordOnATrackAdded(2f)
 
+    /** The second fresh review: « Enregistrer » with no empty track makes one and starts its take: « Arrêter et garder » stays. */
+    private fun stopOnATrackMadeByItsTake(before: List<AudioTrack>, trackFirst: Boolean) {
+        val made = before + AudioTrack(before.size, "Voix 2")
+        show(AudioTracksUi(before), fontScale = 2f)
+        if (trackFirst) { ui.value = AudioTracksUi(made); compose.waitForIdle() }
+        ui.value = AudioTracksUi(made, recording = AudioRecordingUi(before.size, waiting = true, seconds = 0f, beatsLeft = 4))
+        compose.waitForIdle()
+        whole("audio_stop")
+    }
+
+    private val sungTrack = AudioTrack(0, "Voix", clip = AudioClip("a.wav", "Prise 12:00", seconds = 8.0, take = 1))
+
+    @Test
+    fun stopIsWholeOnTheFirstTrackMadeByItsTake() = stopOnATrackMadeByItsTake(emptyList(), trackFirst = false)
+
+    @Test
+    fun stopIsWholeOnATrackMadeByItsTakeUnderAnother() = stopOnATrackMadeByItsTake(listOf(sungTrack), trackFirst = false)
+
+    @Test
+    fun stopIsWholeWhenTheTrackComesJustBeforeItsTake() = stopOnATrackMadeByItsTake(listOf(sungTrack), trackFirst = true)
+
     /** Where the take goes stays on the page, one scroll away, and still says it. */
     @Test
     fun control_whereToRecordIsStillThere() {

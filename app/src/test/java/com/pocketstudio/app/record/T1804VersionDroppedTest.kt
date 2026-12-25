@@ -78,6 +78,17 @@ class T1804VersionDroppedTest {
         assertEquals((1L..8L).toList(), vm.ats())
     }
 
+    /** The second fresh review: ↶ waits for the end of a take at the mic, not this « Annuler ». */
+    @Test
+    fun duringATakeAtTheMicItComesBackToo() {
+        val vm = sheet(2)
+        vm._audioRecording.value = com.pocketstudio.app.rhythm.AudioRecordingUi(0, waiting = false, seconds = 3f, beatsLeft = 0)
+        compose.onNodeWithTag("version_drop_0").performClick()
+        compose.onNodeWithTag("versions_undo_drop").performClick()
+        assertEquals(listOf(1L, 2L), vm.ats())
+        vm._audioRecording.value = null
+    }
+
     @Test
     fun control_nothingIsOfferedBeforeAnyDrop() {
         sheet(2)

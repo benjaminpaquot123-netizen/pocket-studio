@@ -24,10 +24,17 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.Project
@@ -80,10 +87,14 @@ internal fun versionSizeWords(song: List<com.pocketstudio.model.SongPart>, bars:
     return count + " · " + com.pocketstudio.model.i18n.trCount(bars, "1 mes.", "%d mes.")
 }
 
+/** V2-066: [SongVersionsActions.drop] with this index brings the version just dropped back. */
+internal const val UNDO_DROP = -1
+
 class SongVersionsActions(
     val restore: (Int) -> Unit = {},
     val drop: (Int) -> Unit = {},
     val close: () -> Unit = {},
+    val undoDrop: () -> Unit = { drop(UNDO_DROP) },
 )
 
 /**
@@ -102,6 +113,7 @@ fun SongVersionsSheet(p: Project, actions: SongVersionsActions) {
 /** The sheet's body (drawn alone in the screenshots). */
 @Composable
 fun SongVersionsContent(p: Project, rows: List<VersionRow>, actions: SongVersionsActions) {
+    var dropped by rememberSaveable { mutableStateOf(false) }
     Column(
         Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -122,6 +134,16 @@ fun SongVersionsContent(p: Project, rows: List<VersionRow>, actions: SongVersion
             Column(Modifier.weight(1f)) {
                 Text(tr("Le morceau en cours"), style = MaterialTheme.typography.titleSmall)
                 Text(versionSizeWords(p.song, p.songBars), style = MonoStyle, color = Neon.TextSecondary)
+            }
+        }
+        // V2-066: a version dropped is said here, where it was, with the way back.
+        if (dropped) Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Neon.SurfaceHigh).padding(start = 12.dp, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(tr("Version supprimée."), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite })
+            TextButton(onClick = { dropped = false; actions.undoDrop() }, modifier = Modifier.heightIn(min = 48.dp).testTag("versions_undo_drop")) {
+                Text(tr("Annuler"), color = Neon.TextPrimary)
             }
         }
         if (rows.isEmpty()) {
@@ -153,8 +175,8 @@ fun SongVersionsContent(p: Project, rows: List<VersionRow>, actions: SongVersion
                     }
                 }
                 val buttons = @Composable {
-                    OutlinedButton(onClick = { actions.restore(i) }, colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = Neon.TextPrimary), modifier = Modifier.heightIn(min = 48.dp).testTag("version_restore_$i")) { Text(ramener, maxLines = 1) }
-                    IconButton(onClick = { actions.drop(i) }, modifier = Modifier.testTag("version_drop_$i")) {
+                    OutlinedButton(onClick = { dropped = false; actions.restore(i) }, colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = Neon.TextPrimary), modifier = Modifier.heightIn(min = 48.dp).testTag("version_restore_$i")) { Text(ramener, maxLines = 1) }
+                    IconButton(onClick = { actions.drop(i); dropped = true }, modifier = Modifier.testTag("version_drop_$i")) {
                         Icon(Icons.Filled.Close, contentDescription = tr("Oublier cette version"))
                     }
                 }

@@ -1,4 +1,6 @@
 {
   "Prise annulée. Ce que tu avais supprimé ensuite est revenu.": "테이크를 되돌렸어요. 그 뒤에 지운 것도 돌아왔어요.",
-  "La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.": "다른 위치의 이전 테이크는 이제 재생되지 않아요. 이 트랙의 “테이크”에 보관돼 있어요."
+  "D'autres changements ont suivi : utilise ↶ en haut pour revenir en arrière pas à pas.": "그 뒤에 다른 변경이 있었어요. 위쪽 ↶로 한 단계씩 되돌리세요.",
+  "La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.": "다른 위치의 이전 테이크는 이제 재생되지 않아요. 이 트랙의 “테이크”에 보관돼 있어요.",
+  "Version supprimée.": "버전을 지웠어요."
 }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.C18t81AccordsEssayesTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-25T08:00:28.866Z" hostname="vm" time="9.418">
+  <properties/>
+  <testcase name="aSoundWhoseTrackIsGoneIsNotPlacedOnAnotherTrack" classname="com.pocketstudio.app.rhythm.C18t81AccordsEssayesTest" time="5.125"/>
+  <testcase name="aSoundForTheKeysWhoseTrackIsGoneIsNotPutOnAnotherTrack" classname="com.pocketstudio.app.rhythm.C18t81AccordsEssayesTest" time="0.972"/>
+  <testcase name="control_aSoundGoesToItsTrack" classname="com.pocketstudio.app.rhythm.C18t81AccordsEssayesTest" time="0.238"/>
+  <testcase name="control_aSoundForTheKeysGoesToItsTrack" classname="com.pocketstudio.app.rhythm.C18t81AccordsEssayesTest" time="1.266"/>
+  <testcase name="control_aSoundForTheKeysBringsTheHiddenFirstTrackBack" classname="com.pocketstudio.app.rhythm.C18t81AccordsEssayesTest" time="1.258"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

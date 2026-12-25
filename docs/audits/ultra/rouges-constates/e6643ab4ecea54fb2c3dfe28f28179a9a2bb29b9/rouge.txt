@@ -1,0 +1,3 @@
+parent: 6e8a865681a0e9afdd3a653e1752bf144699af45
+test: C18t43GuideTest#aPadsSheetOverTheKeysOffersMyPacks
+rejoué : 2026-12-25, worktree jetable détaché à 6e8a86568, gradle-file.sh : « java.lang.AssertionError: my pack is not offered: [] » ; vert.xml : le même test sur e6643ab4e

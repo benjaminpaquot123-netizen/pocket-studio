@@ -1,6 +1,24 @@
 # Relecture neuve : lot C18T-43
 
-relu : 98d96b5e01d7c1aaaa9fdc70ea3ca9fbe9555d3a
+relu : 3f37c931711f0287c2aad153101e6dedd0bc8eeb
+
+## Relecture à la porte du paquet 50
+
+- Tête lue : 3f37c93171, contre 61c819afe5. Lecture seule, aucun test joué.
+- **Le lot 74 n'est pas dans cette branche**, contrairement à la consigne : 30 commits manquent, dont tous ceux de son code. Sa réunion avec le 43 n'est donc pas jugée ; un essai de fusion à blanc ne donne aucun conflit de texte, rien de plus.
+- Fusion d'absorption et fusion du 78 refaites à blanc : aucun conflit, résultats identiques. Depuis l'ancienne relecture : son compte rendu et ces deux fusions.
+- Lots portés : 68, 69, 70, 80, 31, 60, 62, 75 entiers ; code du 66, du 78 et du 26 présent, sans leurs dernières fusions (ni la relecture du 26). `ci.yml` est identique à la tête du paquet.
+- `PadLiveScreen.kt` : `padWithRoom` et `SOUNDS_LAND_MS` une seule fois ; écarts avec la tête : ces deux déclarations inversées et le travail du 26. Trois lignes diffèrent de la branche du 26, non examinées.
+- Textes : catalogues valides, 91 zones une fois chacune, aucune phrase perdue ni vide ; les textes ajoutés trouvés dans le code sont dans toutes les langues.
+- Code propre au lot relu (Guide, Voix, « Plus », pads MIDI, noms de pistes) : aucun bloquant ni grave trouvé.
+- Lot 78 porté : différence de `RhythmViewModel.kt` et `Scenes.kt` lue une fois ; rien de perdu ni de doublé vu. Le C++ apporté par le lot 37 n'a pas été relu en détail.
+- Gêne : la bulle du Guide reste affichée pendant une prise.
+- Gêne : depuis Clavier, un son qui n'a pas pu se poser par la fiche de pad du Guide échoue sans message.
+- Gêne : batterie coupée, le pad écouté seul n'est pas nommé (AppSpaces.kt:816).
+- « fichiers: » correspond aux fichiers propres au lot. Aucun secret, audio, nom interdit ni lien symbolique trouvé.
+
+## Relecture d'avant l'absorption
+relu alors sur 98d96b5e01d7c1aaaa9fdc70ea3ca9fbe9555d3a
 
 ## Relecture à la porte du paquet 50
 
@@ -30,6 +48,8 @@ relu alors sur 6ef1d8255bef72de303921cc1668e118226bd913
 - Le son réellement entendu quand on écoute seul un tambour d'une batterie coupée : seul le texte de la ligne a été vérifié.
 - Les traductions : les 11 clés sont présentes dans les 14 langues, rien de faux ne saute aux yeux, mais aucun locuteur natif ne les a relues.
 - Les limites déjà écrites dans le rapport (onglet touché dans les 600 ms, message par-dessus la bulle, 303 sans pas, V1-235 dans TrackBar.kt, limites des tests) ne sont pas recomptées comme constats.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict d'alors : 0 bloquant, 0 grave
 

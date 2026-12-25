@@ -36,6 +36,12 @@ internal fun RhythmViewModel.kitChoicesBody(packs: List<com.pocketstudio.model.P
     (lib as? LibraryState.Ready)?.presets?.filter { it.bank == 128 }?.sortedBy { it.program }?.forEach { kit ->
         add(KitChoice("gm:${kit.program}", tr(kit.name), KitChoice.GM))
     }
+    // C18-rythme-287: a bank being opened, or that would not open, is said, never « download it ».
+    when (lib) {
+        is LibraryState.Failed -> add(KitChoice("note:bank", lib.message, KitChoice.NOTE))
+        LibraryState.Loading -> add(KitChoice("note:bank", tr("Ouverture de la bibliothèque…"), KitChoice.NOTE))
+        else -> {}
+    }
     packs.filter(com.pocketstudio.model.PackKits::hasDrums).forEach { add(KitChoice("pack:${it.id}", it.name, KitChoice.PACK)) }
 }
 
@@ -56,6 +62,17 @@ internal fun RhythmViewModel.isKitSound(sample: com.pocketstudio.model.PadSample
  * prepared first (the busy line under the pads says so).
  */
 internal fun RhythmViewModel.chooseKitBody(id: String) {
+    // C18-rythme-287: « Kit ▾ » opened: the bank on the phone but not read yet is opened for its kits (never at the app's start: it is big).
+    if (id == KitChoice.LOOK) {
+        if (_library.value == LibraryState.Missing) showBank()
+        return
+    }
+    // C18-rythme-215: a kit on its way would land over the one chosen now.
+    if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) {
+        _notice.value = tr("Patiente un instant, un son est en cours de préparation.")
+        return
+    }
+    val before = session.undoTop
     val kind = id.substringBefore(':')
     val rest = id.substringAfter(':', "")
     when (kind) {
@@ -78,8 +95,11 @@ internal fun RhythmViewModel.chooseKitBody(id: String) {
             }
             val kit = if (version >= Project.KIT_V2) tr("Studio") else tr("Classique")
             // T17-96: the pads holding the user's own sounds did not change: « les 16 pads » would be false.
-            _done.value = if (project.value.drums.lanes.any { it.sample != null }) tr("Fait : kit %s. Tes sons sont restés sur leurs pads.", kit)
-            else tr("Fait : kit %s sur les 16 pads", kit)
+            sayDone(
+                if (project.value.drums.lanes.any { it.sample != null }) tr("Fait : kit %s. Tes sons sont restés sur leurs pads.", kit)
+                else tr("Fait : kit %s sur les 16 pads", kit),
+                before,
+            )
         }
         "gm" -> {
             val program = rest.toIntOrNull() ?: return
@@ -96,7 +116,7 @@ internal fun RhythmViewModel.chooseKitBody(id: String) {
                 pushPadVoices(project.value)
                 NativeEngine.triggerPad(0, 0.9f)
             }
-            _done.value = tr("Fait : kit %s sur les 16 pads", tr("Drum & bass"))
+            sayDone(tr("Fait : kit %s sur les 16 pads", tr("Drum & bass")), before)
         }
         "kit808" -> {
             if (com.pocketstudio.model.StudioDrums.with808Kit(project.value, rest) == null) return
@@ -110,11 +130,14 @@ internal fun RhythmViewModel.chooseKitBody(id: String) {
             }
             val kitName = if (rest == "drill") tr("Drill (808)") else tr("Trap (808)")
             // A « Basse 808 » track already plays the bass: said, so two 808s are not a surprise.
-            _done.value = if (project.value.tracks.any { it.engine == com.pocketstudio.model.InstrumentTrack.ENGINE_808 }) {
-                tr("Fait : kit %s sur les 16 pads. Ta piste Basse 808 joue aussi : coupe-la si tu n'en veux qu'une.", kitName)
-            } else {
-                tr("Fait : kit %s sur les 16 pads", kitName)
-            }
+            sayDone(
+                if (project.value.tracks.any { it.engine == com.pocketstudio.model.InstrumentTrack.ENGINE_808 }) {
+                    tr("Fait : kit %s sur les 16 pads. Ta piste Basse 808 joue aussi : coupe-la si tu n'en veux qu'une.", kitName)
+                } else {
+                    tr("Fait : kit %s sur les 16 pads", kitName)
+                },
+                before,
+            )
         }
     }
 }

@@ -30,10 +30,13 @@ data class SlicerUi(
 object Slicer {
     val GRIDS = listOf(2, 4, 8, 16)
 
+    /** How near a cut a touch takes it away, as a part of the width shown. */
+    const val TOLERANCE = 0.015f
+
     fun grid(n: Int): List<Float> = List(n.coerceIn(1, DrumPattern.PAD_COUNT)) { it.toFloat() / n }
 
     /** Adds a cut at [at], or removes the cut within [tolerance] of it (never the first). */
-    fun toggle(markers: List<Float>, at: Float, tolerance: Float = 0.015f): List<Float> {
+    fun toggle(markers: List<Float>, at: Float, tolerance: Float = TOLERANCE): List<Float> {
         val near = markers.drop(1).minByOrNull { abs(it - at) }
         return if (near != null && abs(near - at) <= tolerance) {
             markers - near

@@ -37,9 +37,12 @@ internal fun RhythmViewModel.setSliceGridBody(n: Int) {
     _slicer.value = s.copy(grid = n, markers = Slicer.grid(n))
 }
 
-internal fun RhythmViewModel.toggleSliceMarkerBody(at: Float) {
+internal fun RhythmViewModel.toggleSliceMarkerBody(at: Float) = toggleSliceMarkerIn(at, 1f)
+
+/** A touch at [at] on the wave showing [width] of the sound (less than 1: zoomed in): only a cut under the finger goes. */
+internal fun RhythmViewModel.toggleSliceMarkerIn(at: Float, width: Float) {
     val s = _slicer.value ?: return
-    _slicer.value = s.copy(markers = Slicer.toggle(s.markers, at))
+    _slicer.value = s.copy(markers = Slicer.toggle(s.markers, at, Slicer.TOLERANCE * width))
 }
 
 /** Puts one slice per pad, from the selected pad on (one undo step). */

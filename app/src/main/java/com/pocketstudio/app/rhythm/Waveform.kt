@@ -81,6 +81,8 @@ fun Waveform(
     markers: List<Float> = emptyList(),
     markerColor: Color = Color.White,
     onTap: ((Float) -> Unit)? = null,
+    /** As [onTap], with the part of the sound shown (1: all of it, less when zoomed in). */
+    onTapIn: ((at: Float, width: Float) -> Unit)? = null,
     /** Bar lines over the sound: (fraction of it, bar number), numbered where there is room. */
     bars: List<Pair<Float, Int>> = emptyList(),
 ) = com.pocketstudio.ui.LeftToRight {
@@ -94,8 +96,13 @@ fun Waveform(
             .fillMaxWidth()
             .height(96.dp)
             .testTag("waveform")
-            .pointerInput(peaks, onTap) {
-                if (onTap != null) detectTapGestures { p -> if (!slid[0]) onTap(start + width * p.x / size.width) }
+            .pointerInput(peaks, onTap, onTapIn) {
+                if (onTap != null || onTapIn != null) detectTapGestures { p ->
+                    if (slid[0]) return@detectTapGestures
+                    val at = start + width * p.x / size.width
+                    onTap?.invoke(at)
+                    onTapIn?.invoke(at, 1f)
+                }
             }
             .pointerInput(peaks) {
                 detectWaveGestures(slid) { centroid, pan, zoom ->

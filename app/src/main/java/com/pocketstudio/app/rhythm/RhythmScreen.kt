@@ -184,7 +184,7 @@ data class RhythmActions(
     val setSliceMode: (SliceMode) -> Unit = {},
     val setSliceSensitivity: (Float) -> Unit = {},
     val setSliceGrid: (Int) -> Unit = {},
-    val toggleSliceMarker: (Float) -> Unit = {},
+    val toggleSliceMarker: (at: Float, width: Float) -> Unit = { _, _ -> },
     val applySlices: () -> Unit = {},
     val resampleSong: (bars: Int) -> Unit = {},
     val cancelResample: () -> Unit = {},
@@ -2091,7 +2091,7 @@ private fun LabeledSlider(
 private fun SlicerPanel(s: SlicerUi, info: SampleInfo, lane: Int, color: Color, actions: RhythmActions) {
     val chipColors = pillColors()
     Text(tr("Découpe"), style = MaterialTheme.typography.titleMedium)
-    Waveform(info.peaks, color, markers = s.markers, markerColor = Neon.TextPrimary, onTap = actions.toggleSliceMarker,
+    Waveform(info.peaks, color, markers = s.markers, markerColor = Neon.TextPrimary, onTapIn = actions.toggleSliceMarker,
         modifier = Modifier.testTag("slicer_wave"))
     Text(tr("Touche la forme d'onde pour ajouter ou retirer une coupe. Pince pour zoomer."),
         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)

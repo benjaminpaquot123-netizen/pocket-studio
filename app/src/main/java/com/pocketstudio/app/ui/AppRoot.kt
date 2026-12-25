@@ -172,6 +172,7 @@ import com.pocketstudio.app.rhythm.RhythmActions
 import com.pocketstudio.app.rhythm.RhythmScreen
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.rhythm.SampleTask
+import com.pocketstudio.app.rhythm.toggleSliceMarkerIn
 import com.pocketstudio.app.studio.StudioScreen
 import com.pocketstudio.app.synth.SynthActions
 import com.pocketstudio.app.synth.SynthScreen
@@ -3897,7 +3898,7 @@ fun AppRoot() {
                                     setSliceMode = rhythmVm::setSliceMode,
                                     setSliceSensitivity = rhythmVm::setSliceSensitivity,
                                     setSliceGrid = rhythmVm::setSliceGrid,
-                                    toggleSliceMarker = rhythmVm::toggleSliceMarker,
+                                    toggleSliceMarker = rhythmVm::toggleSliceMarkerIn,
                                     applySlices = rhythmVm::applySlices,
                                     resampleSong = rhythmVm::resampleSong,
                                     cancelResample = rhythmVm::cancelResample,

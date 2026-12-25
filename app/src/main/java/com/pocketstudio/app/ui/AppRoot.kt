@@ -5332,7 +5332,7 @@ fun remixRows(p: Project, stems: com.pocketstudio.app.rhythm.StemOverview? = nul
         com.pocketstudio.app.session.TimelineRow(
             com.pocketstudio.model.Remix.stemKey(i), com.pocketstudio.app.remix.StemRouting.stemLabel(i), com.pocketstudio.app.remix.stemColor(i),
             // Step 5b: an edited stem shows its pieces where they play.
-            spans = if (r.stems.getOrNull(i)?.clips != null) p.remixStemSpans(i, seconds) else spans,
+            spans = p.remixStemSpans(i, seconds),
             peaks = stems?.let { ov ->
                 r.stems.getOrNull(i)?.clips?.let { editedPeaks(ov, i, it, r.startFrame(rate).toDouble() / rate, r.heardEnd(seconds)) }
                     ?: heardPeaks(ov, i, r.startFrame(rate))

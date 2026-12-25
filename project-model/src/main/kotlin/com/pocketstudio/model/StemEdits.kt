@@ -127,12 +127,18 @@ fun Project.remixStepAtTime(t: Double): Double {
     return if (per <= 0) 0.0 else remix.atStep + (t - remix.startFrame(48_000) / 48_000.0) / per
 }
 
+/** The passage holds stem [stem]: its own, or all of them (a passage of the whole song). */
+private fun RemixCell.hasStem(stem: Int) = this.stem == RemixCell.WHOLE || this.stem == stem
+
 /**
  * Where stem [stem] is heard in each part of the song, as fractions of the part (its line in the
- * Structure): its pieces placed by the song, nothing in a part that leaves the song out.
+ * Structure): its pieces placed by the song, nothing in a part that leaves the song out. In a part that
+ * plays a passage, that passage's stem only (C18-remix-202).
  */
 fun Project.remixStemSpans(stem: Int, seconds: Double = remix.seconds): List<List<ClosedFloatingPointRange<Float>>> {
-    if (remix.stems.getOrNull(stem)?.clips == null) return remixSpans(seconds)
+    if (remix.stems.getOrNull(stem)?.clips == null) {
+        return remixSpans(seconds).mapIndexed { i, spans -> if (passageOf(song[i])?.hasStem(stem) == false) emptyList() else spans }
+    }
     val ranges = remix.piecesOf(stem, seconds).map { remixStepAtTime(it.at) to remixStepAtTime(it.end) }
     var at = 0
     return song.map { part ->
@@ -140,6 +146,7 @@ fun Project.remixStemSpans(stem: Int, seconds: Double = remix.seconds): List<Lis
         val partStart = at
         at += steps
         if (steps <= 0 || !part.plays(SongPart.REMIX)) return@map emptyList()
+        passageOf(part)?.let { return@map if (it.hasStem(stem)) listOf(0f..1f) else emptyList() }
         ranges.mapNotNull { (a, b) ->
             val from = (a - partStart).coerceIn(0.0, steps.toDouble())
             val to = (b - partStart).coerceIn(0.0, steps.toDouble())

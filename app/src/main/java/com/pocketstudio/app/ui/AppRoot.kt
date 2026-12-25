@@ -3747,6 +3747,8 @@ fun AppRoot() {
                                     partSteps = project.song.map { project.partSteps(it) },
                                     sheetOf = { i -> com.pocketstudio.app.session.partSheetUi(rhythmVm.project.value, i) },
                                     versions = project.songVersions.size,
+                                    // C18-morceau-09: the sheet knows whether something changed, as on the timeline.
+                                    project = { rhythmVm.project.value },
                                     chords = com.pocketstudio.app.session.songChordsStrip(project, englishChords),
                                 )
                             }

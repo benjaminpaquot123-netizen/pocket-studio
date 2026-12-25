@@ -156,7 +156,9 @@ internal fun RhythmViewModel.removeSongPartBody(index: Int) {
     // V1-108: the part shown is taken out: the one that takes its place shows (the one before it at the song's end).
     // What plays decides what shows: only stopped, or when the screens stay on a part while the song plays.
     val stopped = !_transport.value.playing
-    val next = before.filterIndexed { k, _ -> k != index }.let { left -> left.getOrNull(index) ?: left.lastOrNull() }?.scene
+    // Its brick still plays elsewhere in the song: it stays shown.
+    val next = before.filterIndexed { k, _ -> k != index }.takeIf { left -> left.none { it.scene == before[index].scene } }
+        ?.let { left -> left.getOrNull(index) ?: left.lastOrNull() }?.scene
         ?.takeIf { before[index].scene == project.value.scene && it != project.value.scene && (stopped || (following && !_followSong.value)) }
     session.edit { p -> p.removeSongPart(index).let { if (next != null) it.switchScene(next) else it } }
     if (next != null && stopped) {

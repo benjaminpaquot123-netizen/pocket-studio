@@ -109,7 +109,7 @@ internal fun RhythmViewModel.transcribeJob(busy: String?, read: suspend () -> Pc
             if (!stillThere(key, life)) throw UserMessage(tr("La piste a été supprimée entre-temps : rien n'a changé."))
             // Frozen while its notes were listened to: said, nothing changes.
             if (!refusedFrozen(id, tr("Piste gelée : « Dégeler » pour modifier ses notes."))) {
-                editTrackNotes(null, id) { Transcription.toClip(heard, project.value.tempoBpm, base = it) }
+                editTrackNotes(null, id) { Transcription.toClip(heard, project.value.tempoBpm, base = it, barSteps = project.value.stepsPerBar) }
             }
             _transcription.value = SampleTask.Idle
         } catch (e: kotlinx.coroutines.CancellationException) {

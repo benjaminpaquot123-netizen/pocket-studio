@@ -397,10 +397,28 @@ cp scripts/bench/decisions-empilees.sh "$t/clone/scripts/bench/" 2> /dev/null
 left "the pushed branch of the lot below is read" "" "$t/clone" origin/fx-int eq/tour-9-emphaut "$low"
 git -C "$t/clone" branch -q eq/tour-9-empbas origin/eq/tour-9-empbas && git -C "$t/clone" update-ref -d refs/remotes/origin/eq/tour-9-empbas
 left "a branch of the lot below that is not pushed: refused" "$low" "$t/clone" origin/fx-int eq/tour-9-emphaut "$low"
-git clone -q --depth 1 --no-single-branch "file://$t" "$t/court" 2> /dev/null && git -C "$t/court" branch -q eq/tour-9-emphaut origin/eq/tour-9-emphaut
-left "a cut clone: refused" "$low" "$t/court" origin/fx-int eq/tour-9-emphaut "$low"
-rm -rf "$t/clone" "$t/court"
-git branch -q -D empint empsans
+# (The copy is the lot below's last version: only the cut clone can refuse it.)
+stacked emptete
+git clone -q --depth 1 --no-single-branch "file://$t" "$t/court" 2> /dev/null && git -C "$t/court" branch -q eq/tour-9-emptete origin/eq/tour-9-emptete
+cp scripts/bench/decisions-empilees.sh "$t/court/scripts/bench/" 2> /dev/null
+left "the last version, whole clone: leaves the list" "" . fx-int eq/tour-9-emptete "$low"
+left "the last version, a cut clone: refused" "$low" "$t/court" origin/fx-int eq/tour-9-emptete "$low"
+# What the lot below took back, or what the integration took out, does not come back by a stacked lot.
+version() { mkdir -p docs/decisions && printf '%s\n' "$@" > docs/decisions/tour-9-empretour.md && git add docs/decisions && git commit -q -m "empretour: $#"; }
+back=docs/decisions/tour-9-empretour.md
+git checkout -q -b eq/tour-9-empretour fx-int && version A && version A B && git branch empAB && version A && git checkout -q fx-int
+left "a version the lot below took back since the integration's: refused" "$back" . eq/tour-9-empretour empAB "$back"
+git checkout -q eq/tour-9-empretour && version A B && git checkout -q fx-int
+left "the same version, put back for good by the lot below, leaves the list" "" . empAB~1 eq/tour-9-empretour "$back"
+git checkout -q -b empotee empAB && git rm -q "$back" && git commit -q -m "the integration takes it out" && git checkout -q fx-int
+left "a file the integration took out: refused" "$back" . empotee empAB "$back"
+git checkout -q eq/tour-9-empretour && git rm -q "$back" && git commit -q -m "empretour takes its file out" && git checkout -q fx-int
+left "a file taken out by the lot below too: refused" "$back" . empAB eq/tour-9-empretour "$back"
+# git cannot read the base's file: that is a doubt, not « the base has no such file ».
+mkdir -p "$t/faux" && printf '#!/bin/sh\n[ "$1 $3" != "ls-tree empint" ] || exit 128\nexec %s "$@"\n' "$(command -v git)" > "$t/faux/git" && chmod +x "$t/faux/git"
+PATH="$t/faux:$PATH" left "git fails on the base's file: refused" "$low" . empint eq/tour-9-emphaut "$low"
+rm -rf "$t/clone" "$t/court" "$t/faux"
+git branch -q -D empint empsans empAB empotee eq/tour-9-empretour
 over shop decold decnew decother decown
 git checkout -q fx-int && sed -i 's/^paquet: .*/paquet: 1/' scripts/bench/portail-paquet.txt && git commit -q -am "back to batch 1 (test)"
 portal_says "the decisions rule waits at batch 1" decold no

@@ -73,7 +73,11 @@ internal fun RhythmViewModel.stretchStems(source: NativeStems, id: String, ratio
 }
 
 /** The song follows the project's tempo (stretched) or keeps its own. */
-internal fun RhythmViewModel.setRemixFollowTempoBody(on: Boolean) = editRemix(null) { it.copy(followTempo = on) }
+internal fun RhythmViewModel.setRemixFollowTempoBody(on: Boolean) {
+    // Switched on by hand: a fitting that failed for want of memory is tried again, and said again (C18-remix-192).
+    if (on) project.value.remix.setId?.let { id -> stretchFailed.removeAll { it.first == id } }
+    editRemix(null) { it.copy(followTempo = on) }
+}
 
 /** Reads the stems into the engine's memory (seconds, worker thread), then plays them along. */
 internal fun RhythmViewModel.loadStems(id: String) {

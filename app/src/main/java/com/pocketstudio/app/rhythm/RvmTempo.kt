@@ -37,8 +37,8 @@ internal fun RhythmViewModel.pushTempo() {
     if (NativeEngine.isAvailable) NativeEngine.setTempo(project.value.tempoBpm)
     // C18-remix-176: changed before the take's first step (count-in): the voice is sung on this tempo.
     if (_audioRecording.value?.waiting == true) takePlan = takePlan?.let { if (it.punch == null) it.at(project.value.tempoBpm) else it }
-    // Loops following the tempo: their copies at the new one, then refitted (step 4e).
-    if (project.value.audioTracks.any { it.clip?.follows == true } || project.value.live.all.any { it?.follows == true }) {
+    // Loops following the tempo: their copies at the new one, then refitted (step 4e). A voice played once: the pass it comes back on (C18-rythme-370).
+    if (project.value.audioTracks.any { it.clip?.follows == true || it.clip?.once == true } || project.value.live.all.any { it?.follows == true }) {
         pushAudio()
         pushLive()
     }

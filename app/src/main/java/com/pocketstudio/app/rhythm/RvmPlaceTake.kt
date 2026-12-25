@@ -84,6 +84,9 @@ internal suspend fun RhythmViewModel.placeTake(r: TakeVault.Outcome.Saved, laten
     // (03 G2; one undo step with the take). A retake keeps the volume chosen.
     val first = project.value.audioTracks.firstOrNull { it.id == r.take.track }?.clip == null
     val gain = if (first) withContext(Dispatchers.Default) { AudioEdits.voiceLevelGain(r.pcm, AudioClip.MAX_GAIN) } else 1f
+    takeLevels[r.take.file] = 1f
+    val heard = sceneHeard()
+    val before = project.value
     val top = session.undoTop
     session.edit { p -> p.withTake(onto(p)).let { if (first) it.withFirstTakeLevel(r.take.track, r.take.file, gain) else it } }
     if (session.undoTop !== top) markTakeStep()
@@ -95,6 +98,9 @@ internal suspend fun RhythmViewModel.placeTake(r: TakeVault.Outcome.Saved, laten
     val prepared = withContext(Dispatchers.Default) { padSamples.prepared(r.take.file, r.pcm) }
     padSamples.register(prepared)
     pushAudio()
+    // Its « Voix claire », put on the strip with a first take, is heard from the first ▶ (C18-rythme-369).
+    if (first) pushMixer()
+    followThawed(heard, before)
     // Long clips weigh tens of MB each: older takes and edits leave memory (Annuler reloads them).
     pruneSounds()
 }
@@ -148,8 +154,13 @@ internal suspend fun RhythmViewModel.placePunch(r: TakeVault.Outcome.Saved, punc
     }
     while (base != null) {
         val voice = base
+        var level = takeLevels[voice.file]
         val passage = try {
-            withContext(Dispatchers.Default) { AudioEdits.passage(padSamples.read(voice.file), punch, r.pcm, r.take.start, r.take.bpm) }
+            withContext(Dispatchers.Default) {
+                val old = padSamples.read(voice.file)
+                val raised = level ?: AudioEdits.guessedLevel(old, r.pcm, voice.gain).also { level = it }
+                AudioEdits.passage(old, punch, r.pcm, r.take.start, r.take.bpm, AudioEdits.passageLevel(r.pcm, raised, voice.gain))
+            }
         } catch (e: java.io.IOException) {
             AppLog.add("Prise : la voix à compléter n'a pas pu être relue (${e.message})")
             null
@@ -171,6 +182,7 @@ internal suspend fun RhythmViewModel.placePunch(r: TakeVault.Outcome.Saved, punc
                 }
             }
             padSamples.register(prepared)
+            level?.let { takeLevels[sample.file] = it }
             val now = project.value.passageBase(r.take)
             if (now != null && now.file != voice.file) {
                 base = now

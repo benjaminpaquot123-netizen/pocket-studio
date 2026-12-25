@@ -110,6 +110,24 @@ class C18t89KeptSoundsTest {
         assertNotNull(vm.keptAsk.value)
     }
 
+    /** « Garder ce son » on a track playing a real piano: said that it cannot, never another sound kept in its place. */
+    @Test
+    fun keepingAPianoNeverKeepsAnotherSound() {
+        vm.useMultiInstrument("un-piano", "Piano", "Nappe", id = 0)
+        vm.dismissNotice()
+        vm.saveSynthFavorite("Mon piano")
+        assertEquals("said: ${vm.notice.value}", emptyList<String>(), names())
+    }
+
+    /** The same on a track playing the 808. */
+    @Test
+    fun keepingAn808NeverKeepsAnotherSound() {
+        vm.use808(0)
+        vm.dismissNotice()
+        vm.saveSynthFavorite("Ma 808")
+        assertEquals("said: ${vm.notice.value}", emptyList<String>(), names())
+    }
+
     private companion object {
         const val SYNTH_NOTE_ON = 16
     }

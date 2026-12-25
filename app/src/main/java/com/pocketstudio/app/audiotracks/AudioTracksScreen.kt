@@ -220,11 +220,19 @@ fun AudioTracksScreen(ui: AudioTracksUi, actions: AudioTracksActions, modifier: 
         val target = ui.tracks.isNotEmpty() && ui.recording == null
         // V2-071: on one column, an empty first track comes before « Enregistrer sur », its « Enregistrer » in sight.
         val under = target && ui.tracks.first().clip == null
+        // V2-071: an empty track just added comes with its « Enregistrer » in sight, under tracks that have their take too.
+        val ids = ui.tracks.map { it.id }
+        val seen = remember { mutableStateOf(ids) }
+        val added = remember { mutableStateOf<Int?>(null) }
+        androidx.compose.runtime.LaunchedEffect(ids) {
+            if (ids.containsAll(seen.value)) added.value = ui.tracks.lastOrNull { it.id !in seen.value && it.clip == null }?.id
+            seen.value = ids
+        }
         fun cards(targetUnder: Boolean) = ui.tracks.mapIndexed { i, t ->
             @Composable {
                 // The same place in the tree either way: the card keeps what it awaits when its take lands (V1-032).
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    TrackCard(t, ui, actions)
+                    TrackCard(t, ui, actions, justAdded = added.value == t.id, shown = { added.value = null })
                     if (i == 0 && targetUnder) TargetCard(ui, actions)
                 }
             }
@@ -431,7 +439,7 @@ fun audioTrackColor(t: AudioTrack): androidx.compose.ui.graphics.Color =
     t.clip?.color?.takeIf { it > 0 }?.let { com.pocketstudio.app.remix.pieceColor(it) } ?: trackColor(t.color)
 
 @Composable
-private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActions) {
+private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActions, justAdded: Boolean, shown: () -> Unit) {
     val color = audioTrackColor(t)
     // n° 20 (round 2): « Audio 1 » in the interface's language, wherever the track is named.
     val shownName = com.pocketstudio.model.DefaultNames.shown(t.name)
@@ -452,6 +460,14 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
             androidx.compose.runtime.withFrameNanos { }  // placed first (the cards are laid out by a subcomposition)
             inSight.bringIntoView()
             actions.trackShown()
+        }
+    }
+    val recordInSight = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    if (justAdded) {
+        androidx.compose.runtime.LaunchedEffect(t.id) {
+            androidx.compose.runtime.withFrameNanos { }  // placed first, as above
+            recordInSight.bringIntoView()
+            shown()
         }
     }
     NeonCard(modifier = Modifier.bringIntoViewRequester(inSight).testTag("audio_track_${t.id}")) {
@@ -479,7 +495,7 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
         sung?.let { RecordingCard(it, t, ui, actions) }
         // Tour 10, mo23 (« Geluidsbestand » smaller than « Nieuwe opname »): side by side while both read at full size,
         // else one under the other, each as wide as the card (the same size of words, never shrunk one against the other).
-        BoxWithConstraints {
+        BoxWithConstraints(Modifier.bringIntoViewRequester(recordInSight)) {
             val record = @Composable { m: Modifier ->
                 Button(
                     onClick = { actions.record(t.id) }, enabled = !busy,

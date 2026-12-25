@@ -1,6 +1,6 @@
 # Relecture neuve : lot C18T-22
 
-relu : 0b4328dc472a8a55297f0751e6aa0508d4c98c33
+relu : c9d12513c012a9d89b4cbd0db79789f9ec6cb286
 
 ## Relecture à la porte du paquet 50
 
@@ -39,5 +39,11 @@ Faite par un relecteur neuf, en lecture seule, en deux passages : le lot à f2f9
 - `scripts/bench/garde-transverse.sh` sur 6dc139c4a : 48 classes, 757 tests, verts ; sa partie « langues » est rouge (code 1) à cause du seul `I18nCatalogTest.noTranslationIsLeftUnused` : 14 clés, toutes héritées, aucune née de ce lot.
 
 Verdict d'alors : 0 bloquant, 0 grave
+
+## Relecture neuve pour le paquet 52 (2026-12-25)
+La relecture précédente porte sur `0b4328dc472a8a55297f0751e6aa0508d4c98c33`. Un autre relecteur neuf a lu ce qui a changé depuis, par git seul, sans test.
+- Une fusion depuis, `c9d12513c0`, qui prend T18-01 (`641d4c2c3b`). Un conflit, dans `PadLiveScreen.kt` : deux déclarations dans un autre ordre ; aucune ligne perdue, code identique à celui de T18-01.
+- Aucun constat : ni moyen, ni mineur. Rien d'exécuté par ce relecteur.
+- Tests joués par la discussion du paquet 52, sur le même code (`3c9347c782`) : `C18t22*`, `C18t43*` et `PadLive*`, 559 joués, 0 rouge, 278 sautés (sièges, hors d'un tour).
 
 Verdict : 0 bloquant, 0 grave

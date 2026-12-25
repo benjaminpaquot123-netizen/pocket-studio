@@ -309,3 +309,8 @@ filtre: c18t 74 *C18t74PassageTest
 correction: 7ce2e8525c46e0f5575ecbb382efb3fa77d48901 formes plurielles polonaises et arabes de deux textes du lot 76 (CountWordsTest rouge sur la pile)
 correction: 00cf2efd034340cc506d6ee929f75a3b275bbf24 purge des 42 traductions orphelines de tuto_house.json (I18nCatalogTest rouge sur la pile)
 correction: fdf64e1821d4452b23f3c4d14c8aa227ab686d51 GestureBudgetTest et Zone3Round2Test ajoutes a garde-classes.txt (lecon de la CI 1243)
+correction: 39637dfde57546b989893aab3aae9379e9cd4614 test rouge : banque disparue pendant sa verification (filtres rouge sur 53ae129c89)
+correction: 09fef336c2123dd538875062c6ff79c22bd6613a banque disparue pendant sa verification : plus aucune erreur lancee ; relu, 1 grave, repare par 65a511d56
+correction: bc16fa24efd7c0ffc98c6190aa93f835a226a265 test rouge du grave de la relecture : banque presente mais impossible a ouvrir
+correction: 65a511d560f11ee2fc8caa9ab261300658276d9d ce grave repare ; seconde relecture neuve : 0 bloquant, 0 grave
+correction: 96e6aaa876b519264e4538004d7432bf05d5e8ec C18t56PliTest attend en temps reel le regard du tuto (filtres rouge sur e8c885a283) ; test seul, relecture neuve : 0 bloquant, 0 grave

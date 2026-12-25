@@ -7,8 +7,9 @@ import com.pocketstudio.model.AutoTarget
 // 303: a setting of the sound. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
 internal fun RhythmViewModel.setAcidSoundBody(index: Int, value: Float) {
+    val before = project.value.acid.sound
     session.edit("acid-sound-$index") { p -> p.copy(acid = p.acid.copy(sound = p.acid.sound.with(index, value))) }
-    acidTuned.getOrPut(this) { AcidTuned() }.add(project.value.acid.sound, index)
+    acidTuned.getOrPut(this) { AcidTuned() }.add(before, project.value.acid.sound, index)
     if (NativeEngine.isAvailable) NativeEngine.setAcidParam(index, project.value.acid.sound.values()[index])
     // Turned while the automation records: the gesture goes into a lane of that knob.
     if (index in AutoTarget.ACID_PARAMS) recordAutomation(AutoTarget.acid(index), value.coerceIn(0f, 1f))
@@ -19,9 +20,9 @@ private class AcidTuned {
     private val sounds = LinkedHashSet<AcidSound>()
     private var knob = -1
 
-    /** One drag of one knob is one tuning, not one per tick. */
-    fun add(sound: AcidSound, index: Int) {
-        if (index == knob && sounds.isNotEmpty()) sounds.remove(sounds.last())
+    /** One drag of one knob is one tuning, not one per tick; the same knob on another sound ([before]) is another tuning. */
+    fun add(before: AcidSound, sound: AcidSound, index: Int) {
+        if (index == knob && sounds.lastOrNull() == before) sounds.remove(before)
         knob = index
         sounds.remove(sound)
         sounds.add(sound)

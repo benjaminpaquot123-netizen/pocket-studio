@@ -1,0 +1,3 @@
+parent: fdad0a39dfc5d705223f0e2efed1a5bccc429698
+test: C18t35PriseDiteTest#aTakeOfHitsPlayedAgainShowsItsPart
+rejoué : 2026-12-25, worktree jetable détaché à fdad0a39d, gradle-file.sh : « java.lang.AssertionError: expected:<1> but was:<0> » ; vert.xml : le même test sur f4a0a8887

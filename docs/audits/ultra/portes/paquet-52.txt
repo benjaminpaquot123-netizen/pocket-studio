@@ -240,3 +240,11 @@ filtre: c18t 53 *C18t53TutoAppTest
 filtre: c18t 53 *C18t53TutoPanelTest
 filtre: c18t 53 *C18t53TutoRollTest
 filtre: c18t 53 *C18t53TutoWordsTest
+zone: c18t 57a 85691be7a8d212892fcd0432c647212665a5dc0e
+filtre: c18t 57a *C18t57a*
+filtre: c18t 57a *LivePadsFullScreenTest
+filtre: c18t 57a *RemixCutFromCardTest
+filtre: c18t 57a *CutSurvivesModeSwitchTest
+filtre: c18t 57a *RetouchOpensCutTest
+filtre: c18t 57a *C18t43ShellTest
+filtre: c18t 57a *F01PadLiveBackTest

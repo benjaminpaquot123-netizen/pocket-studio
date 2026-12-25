@@ -56,14 +56,14 @@ internal fun RhythmViewModel.forgetTakeBody(id: Int, index: Int) {
 
 /**
  * « ▶ Depuis ma prise »: the song plays from the part the clip of track [id] starts in (a
- * scene clip: the first part of its scene), without count-in; no song: its scene plays.
+ * scene clip: the first part where it is heard), without count-in; no song: its scene plays.
  */
 internal fun RhythmViewModel.playFromTakeBody(id: Int) {
     val clip = project.value.audioTracks.firstOrNull { it.id == id }?.clip ?: return
     if (!NativeEngine.isAvailable || _audioRecording.value != null) return
     if (_transport.value.playing) toggleTransport()
     val p = project.value
-    val part = if (clip.song) p.partAt(clip.start) else p.song.indexOfFirst { clip.belongsTo(it.scene) }
+    val part = if (clip.song) p.partAt(clip.start) else p.firstPartHeard(id) { clip.belongsTo(it.scene) }
     if (part >= 0) {
         playSongFrom(part, countInBars = 0)
     } else {

@@ -26,18 +26,20 @@ internal fun RhythmViewModel.toggleAloneBody(target: AloneTarget, from: String) 
         return
     }
     if (target.isEmpty) return
-    if (now != null) {
+    if (now != null && target.sceneIn(project.value) == project.value.scene) {
         // Another sound: the same loop goes on, heard through the new one.
         _alone.value = AloneListen(target, from, resume = now.resume)
         releaseAlone(now)
         if (NativeEngine.isAvailable) pushMixer()
         return
     }
-    // Round 2, n° 19: the music playing now goes on once the sound alone ends.
-    val resume = _transport.value.playing
+    // Round 2, n° 19: the music playing now goes on once the sound alone ends. C18-rythme-126: another sound that does not
+    // play in the part looped goes to its own part; what goes on afterwards is what played before the first one.
+    val playing = _transport.value.playing
+    val resume = now?.resume ?: playing
     // C18-rythme-371: the song itself, not only its part; read before the stop forgets it.
-    val song = resume && songPlaying()
-    if (resume) toggleTransport(goesOn = true)
+    val song = if (now != null) this in songUnderAlone else playing && songPlaying()
+    if (playing) toggleTransport(goesOn = true) else now?.let(this::releaseAlone)
     val scene = target.sceneIn(project.value)
     if (song) songUnderAlone[this] = scene else songUnderAlone.remove(this)
     // The loop is the scene where the sound plays: shown, as a touch on a part would (not an edit).

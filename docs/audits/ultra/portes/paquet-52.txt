@@ -119,3 +119,12 @@ filtre: c18t 47b C18t47bLiveWordsTest
 filtre: c18t 47b C18t47bCurvesTest
 filtre: c18t 47b C18t47bEffectsTest
 filtre: c18t 47b C18t47bPadLiveUndoTest
+zone: t18 01 ee4ea15115c7a2bd919313020b51f452b1524d7e
+filtre: t18 01 T1801RetoursDraftTest
+filtre: t18 01 T1801DropAsksTest
+filtre: t18 01 T1801DoneBarPlaceTest
+filtre: t18 01 T1801CloseIsNotUndoTest
+filtre: t18 01 T1801PerfBarTest
+filtre: t18 01 T1801TakeKeptTest
+filtre: t18 01 T1801PadSizeTest
+filtre: t18 01 C18t50PadLiveScreenTest

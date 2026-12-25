@@ -105,4 +105,29 @@ class C18t83MorceauSeulTest {
         idle(300)
         assertTrue(vm.sessionUi.value.songIndex >= 0)
     }
+
+    /** Control: a take of notes started meanwhile is never cut by the song coming back; the music goes on. */
+    @Test
+    fun control_aTakeStartedMeanwhileGoesOn() {
+        val vm = songPlaying()
+        vm.toggleAlone(AloneTarget.ofKey("pad:0"))
+        idle()
+        vm.toggleRecord()
+        vm.stopAlone()
+        idle()
+        assertTrue("the take goes on", vm.recording.value)
+        assertTrue("the music goes on", vm.transport.value.playing)
+        vm.toggleRecord()
+    }
+
+    /** Control: a part touched meanwhile is the one that plays, not the one the sound alone interrupted. */
+    @Test
+    fun control_aPartTouchedMeanwhileStaysTheOneThatPlays() {
+        val vm = songPlaying()
+        vm.toggleAlone(AloneTarget.ofKey("pad:0"))
+        idle()
+        vm.playSongPart(1)
+        vm.stopAlone()
+        assertEquals("the part touched is still the one to come", 1, vm.sessionUi.value.queued)
+    }
 }

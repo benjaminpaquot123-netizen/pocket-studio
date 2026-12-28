@@ -134,4 +134,61 @@ class T1806MixTest {
         assertEquals(steps, vm.project.value)
         assertEquals(null, vm.notice.value)
     }
+
+    // ---- V2-030
+
+    private val far = Channel().withFx(FxPresets.byId("far_away")!!)
+    private val curve = AutomationLane(AutoTarget(AutoTarget.INSERT_PARAM, 1, 0, 0))
+
+    /** The ambience [id]'s chip over [mine], its curves shown in Mix; true when the question came. */
+    private fun touch(id: String, mine: Channel, vararg lanes: AutomationLane, apply: (Int, String) -> Unit = { _, _ -> }): Boolean {
+        PlayedCurves.ui = AutomationUi(lanes = lanes.toList())
+        compose.setContent {
+            PocketStudioTheme { Column(Modifier.verticalScroll(rememberScrollState())) { QuickFxPanel(1, mine, QuickFxActions(applyFx = apply)) } }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("fx_preset_$id").performClick()
+        compose.waitForIdle()
+        return compose.onAllNodesWithTag("fx_overwrite").fetchSemanticsNodes().isNotEmpty()
+    }
+
+    /** An ambience already lit asked nothing: its effect's curve went without a word. */
+    @Test
+    fun anAmbienceOverAnotherSaysItsCurveGoes() {
+        val applied = mutableListOf<String>()
+        assertTrue("no question: $applied", touch("underwater", far, curve) { _, id -> applied += id })
+        assertTrue("$applied", applied.isEmpty())
+        compose.onNodeWithText("courbe", substring = true).assertExists()
+        compose.onNodeWithTag("fx_overwrite_ok").performClick()
+        compose.waitForIdle()
+        assertEquals(listOf("underwater"), applied)
+    }
+
+    /** Effects set by hand: the question already came, it names the curve too. */
+    @Test
+    fun theQuestionOverMyEffectsNamesTheCurve() {
+        val mine = far.copy(inserts = far.inserts.mapIndexed { i, ins -> if (i == 0) ins.copy(params = ins.params.map { 0.9f }) else ins })
+        assertTrue(touch("underwater", mine, curve))
+        compose.onNodeWithText("courbe", substring = true).assertExists()
+    }
+
+    /** A curve on another track, or on a volume, stays: nothing said of it, nothing asked. */
+    @Test
+    fun control_aCurveThatStaysIsNotNamed() {
+        val applied = mutableListOf<String>()
+        val stay = arrayOf(AutomationLane(AutoTarget(AutoTarget.INSERT_PARAM, 2, 0, 0)), AutomationLane(AutoTarget(AutoTarget.VOLUME, 1)))
+        assertFalse(touch("underwater", far, *stay) { _, id -> applied += id })
+        assertEquals(listOf("underwater"), applied)
+    }
+
+    /** Put from anywhere, the ambience says the curve left, and « Annuler » gives both back. */
+    @Test
+    fun theCurveGoneIsSaidAndComesBack() {
+        val vm = open(Project().let { p -> p.copy(mixer = p.mixer.copy(channels = p.mixer.channels.mapIndexed { i, c -> if (i == 1) far else c }), automation = listOf(curve)) })
+        vm.applyFx(1, "underwater")
+        assertTrue(vm.project.value.automation.isEmpty())
+        assertTrue("said: ${vm.notice.value}", "courbe" in vm.notice.value.orEmpty())
+        vm.undo()
+        assertEquals(1, vm.project.value.automation.size)
+    }
 }

@@ -191,4 +191,43 @@ class T1806MixTest {
         vm.undo()
         assertEquals(1, vm.project.value.automation.size)
     }
+
+    // ---- V2-116
+
+    private fun loopOf(bars: Int) = Project(synthNotes = NoteClip(steps = bars * 16, notes = listOf(Note(0, 4, 60))))
+
+    @Test
+    fun aGestureOverEightBarsMakesACurveOfEightBars() {
+        val vm = open(loopOf(8))
+        assertEquals("the drums' loop is shorter", 16, vm.project.value.drums.steps)
+        NativeEngine.sink = Clock(100)
+        val target = AutoTarget(AutoTarget.PAN, 1)
+        vm.recordGesture(target, 0.7f, step = 4, songStep = -1)
+        val lane = vm.project.value.automation.single { it.target == target }
+        assertEquals("the curve's length", 128, lane.loopSteps)
+        assertEquals(0.7f, lane.values.getOrNull(100) ?: -1f, 1e-6f)
+        assertEquals("written once, not at each bar", 1, lane.values.count { it != null })
+    }
+
+    /** The song plays its second part, eight bars long, while the screen shows the first, one bar long. */
+    @Test
+    fun aGestureInTheSongTakesTheLengthOfThePartHeard() {
+        val long = loopOf(8).synthNotes
+        val vm = open(loopOf(1).copy(scenes = listOf(Scene("A", synthNotes = loopOf(1).synthNotes), Scene("B", synthNotes = long)), song = listOf(SongPart(0), SongPart(1))))
+        NativeEngine.sink = Clock(50, song = 50)
+        val target = AutoTarget(AutoTarget.PAN, 1)
+        vm.recordGesture(target, 0.7f, step = 2, songStep = 50)
+        assertEquals(128, vm.project.value.automation.single { it.target == target }.loopSteps)
+    }
+
+    @Test
+    fun control_aLoopOfTheDrumsLengthKeepsTheDrumsCurve() {
+        val vm = open(loopOf(1))
+        NativeEngine.sink = Clock(20)
+        val target = AutoTarget(AutoTarget.PAN, 1)
+        vm.recordGesture(target, 0.7f, step = 4, songStep = -1)
+        val lane = vm.project.value.automation.single { it.target == target }
+        assertEquals(0, lane.loopSteps)
+        assertEquals(0.7f, lane.values[4] ?: -1f, 1e-6f)
+    }
 }

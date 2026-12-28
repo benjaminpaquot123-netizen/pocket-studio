@@ -54,6 +54,9 @@ class CutModel(
     /** The project's cuts the screen opened on because the shelf has none of them ([opened]); null: the shelf is read. */
     private var projectOnly: SongCuts? = null
 
+    /** V1-035: what this project shows that nobody asked for ([placed]): the workshop knows nothing of it. */
+    private var projectPlaced = SongCuts(setId)
+
     var cuts by mutableStateOf(opened(saved))
         private set
 
@@ -66,9 +69,60 @@ class CutModel(
         val mine = saved.sanitized(setId, frames)
         val shelf = shelf ?: return mine
         val known = shelf.cutsOf(setId)?.sanitized(setId, frames)
-        shelf.adopt(mine, title, frames)
+        shelf.adopt(mine.asked(), title, frames)
+        if (!shelf.gone(setId)) projectPlaced = mine.placedOnly()
         // Remix audit 1215, W12: a song thrown away in the workshop opens empty, its project's old cuts kept out.
-        return known ?: shelf.cutsOf(setId)?.sanitized(setId, frames) ?: if (shelf.gone(setId)) SongCuts(setId, emptyList()) else mine.also { projectOnly = it }
+        return (known ?: shelf.cutsOf(setId)?.sanitized(setId, frames))?.withPlaced() ?: if (shelf.gone(setId)) SongCuts(setId, emptyList()) else mine.also { projectOnly = it }
+    }
+
+    /**
+     * V1-035: a piece the screen put there by itself (the first auto cuts, « Un bout » placed on arrival) says so with its
+     * identity, made of its bounds: cut, moved or looped by the user, it no longer is that piece and is asked for.
+     */
+    private fun CutPiece.placed(): Boolean = !loop && id == "$PLACED$start-$end"
+
+    private fun CutPiece.byTheScreen(): CutPiece =
+        if (shelf == null || (start <= 0L && end >= this@CutModel.frames)) this else copy(id = "$PLACED$start-$end")
+
+    /** The piece as asked for: the mark of a place it no longer has, or no longer deserves, is no identity. */
+    private fun CutPiece.wanted(): CutPiece = if (id.startsWith(PLACED)) unknown() else this
+
+    /** What the workshop is told: the pieces asked for, and only them. */
+    private fun SongCuts.asked(): SongCuts = copy(stems = stems.map { s ->
+        val on = s.pieces.indices.filter { !s.pieces[it].placed() }
+        val none = on.isEmpty() && s.pieces.isNotEmpty()
+        s.copy(
+            pieces = if (none) Cuts.whole(frames) else on.map { s.pieces[it].wanted() },
+            chosen = s.chosen.mapNotNull { c -> on.indexOf(c).takeIf { it >= 0 } },
+            auto = if (none) "" else s.auto,
+            span = s.span?.takeIf { !it.placed() }?.wanted(),
+        )
+    })
+
+    private fun SongCuts.placedOnly(): SongCuts = copy(stems = stems.map { s ->
+        val on = s.pieces.indices.filter { s.pieces[it].placed() }
+        s.copy(pieces = on.map { s.pieces[it] }, chosen = s.chosen.mapNotNull { c -> on.indexOf(c).takeIf { it >= 0 } }, span = s.span?.takeIf { it.placed() })
+    }.filter { it.pieces.isNotEmpty() || it.span != null })
+
+    /** The workshop's cuts, with what this project shows around them ([projectPlaced]) where there is room. */
+    private fun SongCuts.withPlaced(): SongCuts = projectPlaced.stems.fold(this) { all, placed ->
+        val s = all.of(placed.stem) ?: StemCuts(placed.stem, Cuts.whole(frames))
+        val theirs = if (s.pieces == Cuts.whole(frames)) emptyList() else s.pieces
+        val room = placed.pieces.filter { p -> theirs.none { it.start < p.end && p.start < it.end } }
+        val pieces = if (room.isEmpty()) s.pieces else Cuts.ordered(theirs + room)
+        val ticked = s.chosen.mapNotNull { s.pieces.getOrNull(it) } + placed.chosen.mapNotNull { placed.pieces.getOrNull(it) }
+        all.with(s.copy(
+            pieces = pieces, chosen = pieces.indices.filter { pieces[it] in ticked },
+            auto = s.auto.ifEmpty { if (room.isEmpty()) "" else placed.auto }, span = s.span ?: placed.span,
+        ))
+    }
+
+    /** V1-035: the bounds sent somewhere, by stem: asked for from then on, even once ↶ brings back the cuts of before. */
+    private val sentOnce = HashSet<Triple<Int, Long, Long>>()
+
+    private fun StemCuts.withSent(): StemCuts {
+        fun CutPiece.known() = if (Triple(stem, start, end) in sentOnce) wanted() else this
+        return copy(pieces = pieces.map { it.known() }, span = span?.known())
     }
 
     /**
@@ -98,21 +152,27 @@ class CutModel(
     private fun kept(): SongCuts {
         val mine = toSave(cuts)
         val shelf = shelf ?: return mine
-        val known = shelf.cutsOf(setId) ?: projectOnly
+        val known = shelf.cutsOf(setId)?.withPlaced() ?: projectOnly
         val ours = mine.stems.mapNotNull { if (it.stem in touched) it else known?.of(it.stem) }
         return mine.copy(stems = ours + known?.stems.orEmpty().filter { k -> k.stem !in touched && ours.none { it.stem == k.stem } })
     }
 
-    /** The cuts on the shelf, each piece given back with its identity, name and colour. */
+    /** The cuts on the shelf, each piece asked for given back with its identity, name and colour. */
     private fun stamp() {
         val shelf = shelf ?: return
         // A stem the shelf already has goes with them: left out, the shelf would take its pieces for removed ones.
         val known = shelf.cutsOf(setId)
         val told = kept().let { c -> c.copy(stems = c.stems.filter { it.stem in touched || known?.of(it.stem) != null }) }
-        shelf.sync(told, title, frames).let { stamped ->
+        shelf.sync(told.asked(), title, frames).let { stamped ->
             cuts = cuts.copy(stems = cuts.stems.map { sc ->
-                val st = stamped.of(sc.stem)
-                if (st == null || st.pieces.size != sc.pieces.size) sc else sc.copy(pieces = st.pieces, span = st.span ?: sc.span.takeIf { sc.stem !in touched })
+                val st = stamped.of(sc.stem) ?: return@map sc
+                val asked = sc.pieces.count { !it.placed() }
+                if (asked != 0 && asked != st.pieces.size) return@map sc
+                val given = st.pieces.iterator()
+                sc.copy(
+                    pieces = if (asked == 0) sc.pieces else sc.pieces.map { if (it.placed()) it else given.next() },
+                    span = st.span ?: sc.span?.takeIf { sc.stem !in touched || it.placed() },
+                )
             })
         }
     }
@@ -140,6 +200,8 @@ class CutModel(
             shelf?.expect(waiting?.sel, title, frames)
             return
         }
+        those.forEach { sentOnce += Triple(it.stem, it.startFrame, it.endFrame) }
+        cuts.of(stem)?.let { cuts = cuts.with(it.withSent()) }
         save()
         waiting = those.singleOrNull()?.takeIf { single }?.let { sel -> span?.id?.takeIf { it.isNotEmpty() }?.let { Waiting(sel, it) } }
     }
@@ -184,6 +246,8 @@ class CutModel(
                 if (!moved) setAside += it
             }
             cuts = before.with(there.copy(span = CutPiece(sel.startFrame, sel.endFrame)))
+        } else {
+            cuts = before.with(there.copy(span = now?.wanted()))
         }
         if (!moved && follow?.stem == s) follow = null
         stamp()
@@ -284,6 +348,9 @@ class CutModel(
     /** « Un bout » of the stem shown, null until placed. */
     val span: CutPiece? get() = following()?.piece ?: cuts.of(stem)?.span
 
+    /** V1-035: how many of the [pieces] shown the user asked for: those are in the workshop. */
+    val askedCount: Int get() = pieces.count { !it.placed() }
+
     val chosen: List<Int> get() = cuts.of(stem)?.chosen.orEmpty()
 
     /** The piece under the play head, -1 in a gap. */
@@ -310,7 +377,7 @@ class CutModel(
     private fun following(): Follow? = follow?.takeIf { it.stem == stem }
 
     /** The stems whose « Un bout » is the user's: the song had it when the screen opened, or a bar was moved here. */
-    private var placedOn by mutableStateOf(cuts.stems.filter { it.span != null }.map { it.stem }.toSet())
+    private var placedOn by mutableStateOf(cuts.stems.filter { s -> s.span?.placed() == false }.map { it.stem }.toSet())
 
     /** V2-090: whether the passage shown was chosen by the user, not only placed by the screen that opens. */
     val spanChosen: Boolean get() = single && (following()?.from ?: stem) in placedOn
@@ -369,14 +436,17 @@ class CutModel(
      * V1-031: what ↶ knows, as the screen leaves it, with the pieces it was made on. Only data: nothing of the screen,
      * nor of the board, is kept with it.
      */
-    internal class Past private constructor(private val steps: List<Step>, private val aside: Set<String>, private val on: List<Any?>) {
-        internal constructor(m: CutModel) : this(m.history.toList(), m.setAside.toSet(), m.shape())
+    internal class Past private constructor(
+        private val steps: List<Step>, private val aside: Set<String>, private val sent: Set<Triple<Int, Long, Long>>, private val on: List<Any?>,
+    ) {
+        internal constructor(m: CutModel) : this(m.history.toList(), m.setAside.toSet(), m.sentOnce.toSet(), m.shape())
 
         internal fun into(m: CutModel) {
             if (m.shape() != on) return
             m.history.clear()
             m.history.addAll(steps)
             m.setAside.addAll(aside)
+            m.sentOnce.addAll(sent)
             m.undoCount = m.history.size
         }
     }
@@ -501,9 +571,9 @@ class CutModel(
         // C18-remix-10: cut by hand while they were looked for: those pieces stay, only « Un bout » is still placed.
         if (cutYet) return ensureSpan(shownFrom)
         val s = stemCuts()
-        val pieces = if (found.isEmpty()) s.pieces else Cuts.replaceIn(s.pieces, from, to, found)
+        val pieces = if (found.isEmpty()) s.pieces else Cuts.replaceIn(s.pieces, from, to, found).map { if (it.id.isEmpty()) it.byTheScreen() else it }
         val auto = if (found.isEmpty()) s.auto else mode.name
-        val span = s.span ?: if (following() != null) null else firstSpan(found, shownFrom)
+        val span = s.span ?: if (following() != null) null else firstSpan(found, shownFrom)?.byTheScreen()
         cuts = cuts.with(s.copy(pieces = pieces, chosen = keepChoice(s, pieces), auto = auto, span = span))
         save(shelve = false)
     }
@@ -513,7 +583,7 @@ class CutModel(
         if (span != null) return
         val s = stemCuts()
         val first = s.pieces.takeIf { it != Cuts.whole(frames) }.orEmpty().map { it.start until it.end }
-        val placed = firstSpan(first, shownFrom) ?: return
+        val placed = firstSpan(first, shownFrom)?.byTheScreen() ?: return
         cuts = cuts.with(s.copy(span = placed))
         save(shelve = false)
     }
@@ -785,7 +855,7 @@ class CutModel(
         }
         // The same between « Un bout » and the pieces: what goes back is in view.
         if (single != (step.mode == AutoCut.Selection)) mode = step.mode
-        val old = before.of(step.stem)
+        val old = before.of(step.stem)?.withSent()
         cuts = if (old != null) cuts.with(old) else cuts.copy(stems = cuts.stems.filter { it.stem != step.stem })
         // C18-remix-67: the menu says the cuts that are back, not those just taken back.
         if (!single && cutYet) mode = auto
@@ -824,6 +894,9 @@ class CutModel(
 
     companion object {
         const val MAX_UNDO = 50
+
+        /** The identity of a piece the screen placed starts so ([placed]). */
+        private const val PLACED = "auto:"
 
         /** « Fin » let go: this many seconds before it are heard. */
         const val PREVIEW_SECONDS = 2L

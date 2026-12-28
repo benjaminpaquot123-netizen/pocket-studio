@@ -89,6 +89,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.AutoCut
 import com.pocketstudio.model.CutMagnet
@@ -249,8 +250,8 @@ fun CutScreen(
         shelfBase[0] = shelfCount
         // A song opened (or none to show) clears what the song of before said: its wait was cancelled with it.
         if (before < 0 || onWorkshop == null || shelfCount <= before) { shelved = null; return@LaunchedEffect }
-        // V1-204: the pieces of the track shown, as the title over them counts them; a passage, the one just kept.
-        shelved = if (model.single) shelfCount - before else model.pieces.size
+        // V1-204: the pieces of the track shown that are there (V1-035: those asked for); a passage, the one just kept.
+        shelved = if (model.single) shelfCount - before else model.askedCount
         kotlinx.coroutines.delay(MESSAGE_WITH_ACTION_MS)
         shelved = null
     }
@@ -809,7 +810,10 @@ private fun CutHeader(ui: StemBoardUi, model: CutModel, actions: StemBoardAction
         Column(Modifier.weight(1f).then(if (cramped) Modifier.heightIn(max = 56.dp) else Modifier)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // Tour 6, R1 (E c, pt-BR at 200 %: « Cortar a mú… »): two lines, smaller before ever cut.
-                Text(tr("Découper la chanson"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                Text(tr("Découper la chanson"), style = MaterialTheme.typography.titleLarge.let { t ->
+                    // Its lines get lower with it: two of them hold in the cramped height (de: « Den Song zerschneiden »).
+                    if (cramped) t.copy(lineHeight = (t.lineHeight.value / t.fontSize.value).em) else t
+                }, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis,
                     autoSize = com.pocketstudio.ui.WholeWordsAutoSize(14.sp, MaterialTheme.typography.titleLarge.fontSize),
                     modifier = Modifier.weight(1f, fill = false))
                 // Lot « Aide à jour »: how to cut, by the title (the rows under it keep their height).

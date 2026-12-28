@@ -405,8 +405,8 @@ internal fun RhythmViewModel.startExport(settings: ExportUi, share: Boolean) {
                     seconds = report?.seconds ?: measured?.second
                     proReport = report
                     loss = report?.takeIf { it.driveDb != 0.0 }?.lossDb
-                    // S5: the live target settles on the drive the whole song needed.
-                    report?.takeIf { p.mixVersion >= Project.MIX_V2 && it.loudLufs != null && settings.what == ExportWhat.Song }
+                    // S5: the live target settles on the drive the whole song needed (C18-rythme-83: never on one part's).
+                    report?.takeIf { p.mixVersion >= Project.MIX_V2 && it.loudLufs != null && settings.what == ExportWhat.Song && !settings.pro.ranged }
                         ?.let {
                             liveDriveAim = loudnessAim(p)
                             if (liveDriveAim == loudnessAim(project.value)) giveKnownDrive(p, it.driveDb.toFloat(), knownLevelOf(p, it))

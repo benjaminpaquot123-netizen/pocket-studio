@@ -16,6 +16,8 @@ internal fun RhythmViewModel.applyChordsBody() {
         return
     }
     session.commitQuietEdits(before, chordDepth)
+    // « déjà en place » said before is no longer true beside « Fait ».
+    _notice.value = null
     val p = project.value
     val english = com.pocketstudio.app.settings.SettingsStore.state.value.englishNotes
     // Lot 6, U14 (seat F a, screen 30): the chords the song got, not the whole progression: parts shorter than it

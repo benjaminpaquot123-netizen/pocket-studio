@@ -1,6 +1,6 @@
 # Relecture neuve : lot C18T-43
 
-relu : 3f37c931711f0287c2aad153101e6dedd0bc8eeb
+relu : 3c9347c7826cfb739dbf110df92ac8b130ea7900
 
 ## Relecture à la porte du paquet 50
 
@@ -52,5 +52,14 @@ relu alors sur 6ef1d8255bef72de303921cc1668e118226bd913
 Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict d'alors : 0 bloquant, 0 grave
+
+## Relecture neuve pour le paquet 52 (2026-12-25)
+La relecture précédente porte sur `3f37c931711f0287c2aad153101e6dedd0bc8eeb`. Un autre relecteur neuf a lu ce qui a changé depuis, par git seul, sans test.
+- La fusion d'`eq/c18t-22` (`c9d12513c0`) est propre ; hors `docs/`, la tête est identique à `c9d12513c0`, qui portait déjà le code du 43.
+- `AppSpaces.kt`, `NameField.kt` et les huit tests `C18t43*` sont inchangés. D'autres lots ont remplacé quelques lignes du 43 : `releaseHeld` (`MidiViewModel.kt`), `toVoice` (`AppRoot.kt:4989`) et l'attente de 600 ms de la bulle du Guide (`AppRoot.kt:315`), qui se ferme maintenant au premier changement de page. À la lecture le Guide ne la ferme pas lui-même ; `C18t43GuideTest` le contrôle.
+- Détail : le commentaire `AppRoot.kt:312-313` parle encore de cette attente.
+- Gêne déjà connue, inchangée : batterie coupée avec un pad seul (`AppSpaces.kt:816`).
+- Pas vérifié par ce relecteur : le détail de `PadLiveScreen.kt`, la fin du diff d'`AppRoot.kt`, la bulle pendant une prise.
+- Tests joués par la discussion du paquet 52 sur cette tête : `C18t43*`, `C18t22*` et `PadLive*`, 559 joués, 0 rouge, 278 sautés (sièges, hors d'un tour).
 
 Verdict : 0 bloquant, 0 grave

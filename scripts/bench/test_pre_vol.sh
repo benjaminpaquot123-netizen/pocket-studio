@@ -19,7 +19,7 @@ git config user.name essai
 git config user.email essai@localhost
 mkdir -p scripts/bench docs/audits/ultra/rejeux/r1
 cp "$src"/scripts/bench/pre-vol.sh "$src"/scripts/bench/relecture-verdict.py "$src"/scripts/bench/fusion-equipes.sh scripts/bench/
-for f in portail-paquet.txt decisions-index.sh rapport-zone.py verifie-chantier.py reparations.py lots-ouverts.sh json-merge-ok.py; do [ ! -f "$src/scripts/bench/$f" ] || cp "$src/scripts/bench/$f" scripts/bench/; done
+for f in portail-paquet.txt decisions-index.sh rapport-zone.py verifie-chantier.py reparations.py lots-ouverts.sh json-merge-ok.py decisions-empilees.sh; do [ ! -f "$src/scripts/bench/$f" ] || cp "$src/scripts/bench/$f" scripts/bench/; done
 # The batch of merges in this little repository: 1 (a rule « from_paquet 2 » waits).
 printf '# Paquet de fusions en cours\npaquet: 1\n' > scripts/bench/portail-paquet.txt
 echo oracle > docs/audits/ultra/rejeux/r1/oracle.txt
@@ -351,6 +351,82 @@ portal_says() { # <label> <zone> <yes|no>
 portal_says "the portal names the decisions rule from batch 2" decnew yes
 portal_says "the portal names the decisions rule for another lot's file" decother yes
 portal_says "the portal leaves a lot's own decisions file alone" decown no
+# EMPILES (package 52): a lot built on a finished lot brings that lot's decisions file. It passes only byte for byte as
+# a version of the lot's own eq/ branch (scripts/bench/decisions-empilees.sh), in the pre-flight and in the portal.
+git checkout -q -b eq/tour-9-empbas fx-int && mkdir -p docs/decisions && echo "- 2026-12-24 · le choix du bas" > docs/decisions/tour-9-empbas.md && git add docs/decisions && git commit -q -m "empbas decides"
+stacked() { # <zone> [<command run before the lot's own work is committed>]
+  git checkout -q -b "eq/tour-9-$1" "${3:-eq/tour-9-empbas}" && echo "$1" > "travail-$1.txt" && git add "travail-$1.txt" && { [ -z "${2:-}" ] || eval "$2"; } \
+    && git commit -q -m "work of $1" && rapport "$1" && review "$1" && git checkout -q fx-int
+}
+stacked emphaut
+stacked empmodif 'echo "- un mot de plus" >> docs/decisions/tour-9-empbas.md && git add docs/decisions'
+stacked empmode 'chmod +x docs/decisions/tour-9-empbas.md && git add docs/decisions'
+stacked empjournal 'echo "- du lot empjournal" >> docs/DECISIONS.md && git add docs/DECISIONS.md'
+expect "EMPILES: the decisions of the lot below, untouched: ready" 0 "PRÉ-VOL : PRÊT" non tour-9 emphaut
+portal_says "EMPILES: the portal lets them through too" emphaut no
+for zone in empmodif empmode; do
+  expect "EMPILES: the lot below's file changed ($zone): refused" 1 "décisions écrites ailleurs.*docs/decisions/tour-9-empbas.md" non tour-9 "$zone"
+  portal_says "EMPILES: the portal refuses it too ($zone)" "$zone" yes
+done
+expect "EMPILES: docs/DECISIONS.md stays refused in a stacked lot" 1 "décisions écrites ailleurs.*: docs/DECISIONS.md *$" non tour-9 empjournal
+git checkout -q eq/tour-9-empbas && echo "- 2026-12-25 · un second choix" >> docs/decisions/tour-9-empbas.md && git commit -q -am "empbas decides again" && git checkout -q fx-int
+expect "EMPILES: an earlier version of the lot below: ready" 0 "PRÉ-VOL : PRÊT" non tour-9 emphaut
+git branch -q -m eq/tour-9-empbas mis-de-cote
+expect "EMPILES: the lot below has no branch: refused" 1 "décisions écrites ailleurs.*docs/decisions/tour-9-empbas.md" non tour-9 emphaut
+portal_says "EMPILES: the portal refuses it too (no branch)" emphaut yes
+git branch -q -m mis-de-cote eq/tour-9-empbas
+# The script alone: what it leaves on the list is refused. <label> <expected list> <folder> <base> <branch> <list…>
+left() {
+  local label="$1" want="$2" dir="$3" base="$4" branch="$5" got; shift 5
+  got="$(cd "$dir" && printf '%s\n' "$@" | bash scripts/bench/decisions-empilees.sh "$base" "$branch" 2>/dev/null)" || got="exit $?"
+  if [ "$got" = "$want" ]; then echo "vert  EMPILES: $label"; else reds=$((reds + 1)); echo "ROUGE EMPILES: $label: « $got » (wanted « $want »)"; fi
+}
+low=docs/decisions/tour-9-empbas.md
+left "a faithful copy leaves the list" "" . fx-int eq/tour-9-emphaut "$low"
+left "only the faithful one leaves the list" "docs/DECISIONS.md" . fx-int eq/tour-9-empjournal docs/DECISIONS.md "$low"
+left "a branch that does not exist: the caller keeps its whole list" "exit 2" . fx-int eq/tour-9-inconnue "$low"
+# The integration already holds the second version: a branch that puts the first one back undoes a decision.
+git checkout -q -b empint fx-int && mkdir -p docs/decisions && git show "eq/tour-9-empbas:$low" > "$low" && git add "$low" && git commit -q -m "empbas entered" && git checkout -q fx-int
+left "an older version than the integration's: refused" "$low" . empint eq/tour-9-emphaut "$low"
+left "a newer version than the integration's leaves the list" "" . eq/tour-9-emphaut eq/tour-9-empbas "$low"
+git checkout -q -b empsans empint && git rm -q "$low" && git commit -q -m "the file taken out" && git checkout -q fx-int
+left "the lot below's file taken out: refused" "$low" . empint empsans "$low"
+# With a remote, only the pushed branch counts: a local one proves nothing. A cut clone has no whole history: refused.
+git clone -q --no-local . "$t/clone" 2> /dev/null && git -C "$t/clone" branch -q eq/tour-9-emphaut origin/eq/tour-9-emphaut
+cp scripts/bench/decisions-empilees.sh "$t/clone/scripts/bench/" 2> /dev/null
+left "the pushed branch of the lot below is read" "" "$t/clone" origin/fx-int eq/tour-9-emphaut "$low"
+git -C "$t/clone" branch -q eq/tour-9-empbas origin/eq/tour-9-empbas && git -C "$t/clone" update-ref -d refs/remotes/origin/eq/tour-9-empbas
+left "a branch of the lot below that is not pushed: refused" "$low" "$t/clone" origin/fx-int eq/tour-9-emphaut "$low"
+# (The copy is the lot below's last version: only the cut clone can refuse it.)
+stacked emptete
+git clone -q --depth 1 --no-single-branch "file://$t" "$t/court" 2> /dev/null && git -C "$t/court" branch -q eq/tour-9-emptete origin/eq/tour-9-emptete
+cp scripts/bench/decisions-empilees.sh "$t/court/scripts/bench/" 2> /dev/null
+left "the last version, whole clone: leaves the list" "" . fx-int eq/tour-9-emptete "$low"
+left "the last version, a cut clone: refused" "$low" "$t/court" origin/fx-int eq/tour-9-emptete "$low"
+# What the lot below took back, or what the integration took out, does not come back by a stacked lot.
+version() { mkdir -p docs/decisions && printf '%s\n' "$@" > docs/decisions/tour-9-empretour.md && git add docs/decisions && git commit -q -m "empretour: $#"; }
+back=docs/decisions/tour-9-empretour.md
+git checkout -q -b eq/tour-9-empretour fx-int && version A && version A B && git branch empAB && version A && git checkout -q fx-int
+left "a version the lot below took back since the integration's: refused" "$back" . eq/tour-9-empretour empAB "$back"
+git checkout -q eq/tour-9-empretour && version A B && git checkout -q fx-int
+left "the same version, put back for good by the lot below, leaves the list" "" . empAB~1 eq/tour-9-empretour "$back"
+git checkout -q -b empotee empAB && git rm -q "$back" && git commit -q -m "the integration takes it out" && git checkout -q fx-int
+left "a file the integration took out: refused" "$back" . empotee empAB "$back"
+git checkout -q eq/tour-9-empretour && git rm -q "$back" && git commit -q -m "empretour takes its file out" && git checkout -q fx-int
+left "a file taken out by the lot below too: refused" "$back" . empAB eq/tour-9-empretour "$back"
+# The lot below entered at « A », went on, then took the integration in: that merge holds « A » but took nothing back.
+git checkout -q -b eq/tour-9-empsuite fx-int && back2=docs/decisions/tour-9-empsuite.md && put() { mkdir -p docs/decisions && printf '%s\n' "$@" > "$back2" && git add docs/decisions && git commit -q -m "empsuite: $#"; }
+put A && git branch empA && put A B && git branch empAB2 && put A B C && git checkout -q -b empentre fx-int && git merge -q --no-ff -m "Merge empsuite" empA \
+  && git checkout -q eq/tour-9-empsuite && git merge -q --no-edit empentre && git checkout -q fx-int
+left "the lot below took the integration in after: leaves the list" "" . empentre empAB2 "$back2"
+git checkout -q -b empautre fx-int && put "written by someone else" && git checkout -q fx-int
+left "the integration holds a version that is not the lot's: refused" "$back2" . empautre empAB2 "$back2"
+# git cannot read the base's file: that is a doubt, not « the base has no such file ».
+mkdir -p "$t/faux" && printf '#!/bin/sh\n[ "$1 $3" != "ls-tree empint" ] || exit 128\nexec %s "$@"\n' "$(command -v git)" > "$t/faux/git" && chmod +x "$t/faux/git"
+PATH="$t/faux:$PATH" left "git fails on the base's file: refused" "$low" . empint eq/tour-9-emphaut "$low"
+rm -rf "$t/clone" "$t/court" "$t/faux"
+git branch -q -D empint empsans empAB empotee eq/tour-9-empretour empA empAB2 empentre empautre eq/tour-9-empsuite
+over shop decold decnew decother decown
 git checkout -q fx-int && sed -i 's/^paquet: .*/paquet: 1/' scripts/bench/portail-paquet.txt && git commit -q -am "back to batch 1 (test)"
 portal_says "the decisions rule waits at batch 1" decold no
 sed -i 's/^paquet: .*/paquet: 2/' scripts/bench/portail-paquet.txt && git commit -q -am "batch 2 again (test)"
@@ -710,6 +786,29 @@ expect "shards.py selftest red on the merged tree: refused" 1 "shards.py selftes
 git checkout -q fx-int && git branch -q -D eq/tour-9-shrouge
 shards shvert False
 expect "shards.py selftest and policy green on the merged tree: ready" 0 "ok      scripts/ci/shards.py policy" non tour-9 shvert
+
+# The common ancestors of the reviewed commit are the same for every file: they are asked once per branch, not once per
+# file (package 52: 1,700 to 6,200 files changed since the review of a stacked lot, 0.5 s a merge in memory: hours).
+over
+bases_asked() { # <zone> <number of files the integration brings after the review>: prints how many times
+  local i real
+  team "$1" && review "$1"
+  git checkout -q fx-int && mkdir -p "vrac-$1"
+  for i in $(seq "$2"); do echo "$i" > "vrac-$1/$i.txt"; done
+  git add "vrac-$1" && git commit -q -m "integration: $2 files"
+  git checkout -q "eq/tour-9-$1" && git merge -q --no-edit fx-int && git checkout -q fx-int
+  # (the integration goes on, so that its head is not what the team merged)
+  echo suite >> README.md && git add README.md && git commit -q -m "integration goes on"
+  real="$(command -v git)"; mkdir -p "$t/compte"; : > "$t/compte/log"
+  printf '#!/bin/sh\n[ "$1 $2" != "merge-base --all" ] || echo x >> "%s"\nexec "%s" "$@"\n' "$t/compte/log" "$real" > "$t/compte/git"
+  chmod +x "$t/compte/git"
+  PATH="$t/compte:$PATH" scripts/bench/pre-vol.sh "tour-9" "$1" > "$t/compte/out" 2>&1
+  shows "$(cat "$t/compte/out")" "rien n'a changé depuis" && wc -l < "$t/compte/log" || echo "refused"
+  git branch -q -D "eq/tour-9-$1"
+}
+few="$(bases_asked vracdeux 2)"; many="$(bases_asked vracvingt 20)"
+if [ "$few" = "$many" ] && [ "$few" != refused ]; then echo "vert  the common ancestors are asked once per branch, not once per file ($few times)"
+else reds=$((reds + 1)); echo "ROUGE the common ancestors are asked again for each file: $few times for 2 files, $many for 20"; fi
 
 echo
 if [ "$reds" -eq 0 ]; then echo "test_pre_vol : tout est vert"; else echo "test_pre_vol : $reds ROUGE(S)"; exit 1; fi

@@ -1,4 +1,4 @@
-relu : 69008732a73673fd7811f47a066dda5d348483d9
+relu : 3bb2c76992560ee8111c6e806ba5735bb7f9b76e
 
 # Relecture neuve du lot C18T-RVM
 
@@ -32,5 +32,15 @@ J'avais noté `failedPlacing` « gardée » et la réflexion sans danger. C'éta
 - Je n'ai pas contrôlé que la liste couvre toutes les classes qui utilisent `RhythmViewModel`, ni que le tableau des 17 lots donne à chacun les bonnes fonctions.
 - Je n'ai pas vu de trace des fautes plantées par l'auteur dans son contrôle, ni des 10 tests de `test_verifie_fiches.py`.
 - La garde transverse sort en erreur pour sa partie « langues » (rouge hérité) ; ses 48 classes sont vertes.
+
+## Passes neuves du 2026-12-25, de `69008732a7` à `3bb2c76992` (trois relecteurs neufs, lecture seule)
+Le texte ci-dessus date de `69008732a7`.
+- `e1ec8245cd` (fusion de l'intégration) : deux conflits résolus à la main, `remix/StemBoardRouter.kt` et `rhythm/KitAndPadSheets.kt` ; aucune ligne
+  perdue d'un côté ni de l'autre, le reste identique à la fusion automatique. Deux fautes de pluriel (arabe, polonais) trouvées là, corrigées par
+  `db1650692d`.
+- `db1650692d` (pluriels, trois phrases orphelines retirées des 14 langues) et `1505100174` (KNOWN_SKIPS, « fichiers: ») : corrects.
+- `e39e97f440` : `c18t-46.md` est le texte de sa branche, le choix V1-147 est repris en entier dans `c18t-rvm.md`.
+- Balayage du tuto : chiffres du rapport et tableaux concordent. Mineur : les nombres d'étapes et de textes ne sont que dans le rapport.
+- Pas vérifié par ces passes : compilation et tests (joués par l'auteur, dans `PAQUET-52.md`).
 
 Verdict : 0 bloquant, 0 grave

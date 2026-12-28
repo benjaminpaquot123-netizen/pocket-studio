@@ -146,5 +146,9 @@
   "%1$d pistes sur %2$d|few": "Ścieżki: %1$d z %2$d",
   "%1$d pistes sur %2$d|many": "Ścieżki: %1$d z %2$d",
   "cases à vider : %s|few": "pola do opróżnienia: %s",
-  "cases à vider : %s|many": "pola do opróżnienia: %s"
+  "cases à vider : %s|many": "pola do opróżnienia: %s",
+  "Il manque %d pads dans ta prise : leurs fichiers sont illisibles.|few": "W twoim nagraniu brakuje %d padów: ich plików nie da się odczytać.",
+  "Il manque %d pads dans ta prise : leurs fichiers sont illisibles.|many": "W twoim nagraniu brakuje %d padów: ich plików nie da się odczytać.",
+  "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.|few": "Brakuje %d starszych nagrań: ich plików nie ma już w telefonie.",
+  "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.|many": "Brakuje %d starszych nagrań: ich plików nie ma już w telefonie."
 }

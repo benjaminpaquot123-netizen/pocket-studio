@@ -1,0 +1,3 @@
+parent: 171fef412d3f0c13c0d83c42b6e9f4efd2298765
+test: C18t81AccordsEssayesTest#aSoundForTheKeysWhoseTrackIsGoneIsNotPutOnAnotherTrack
+rejoué : 2026-12-25, worktree jetable détaché à 171fef412, gradle-file.sh : « java.lang.AssertionError: the new track keeps its own sound expected:<null> but was:<aebd9a09-5c2.wav> » ; vert.xml : le même test sur 9ef701a7d

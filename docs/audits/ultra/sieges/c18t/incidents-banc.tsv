@@ -12,3 +12,55 @@ controle/c48/b	0	150	au premier regarde, « Le banc démarre encore », puis éc
 controle/c48/b	0	0	écran 1, le texte donne « Télécharger le kit Acid house » là où l'image montre une ligne d'explication
 controle/c48/b	84	0	écrans 81 à 86, le texte place deux lignes à la même hauteur, l'image de l'écran 85 est normale
 controle/c48/b	0	0	numéros : le geste N donne l'écran N+1 (vérifié à la fin dans journal.txt du siège) ; mesures.json lu aussi à la fin. Hors human-act.py : cat de la fiche, un sleep au démarrage, ouverture des images, écriture de ce rapport ; pas de script
+controle/c53/a	1, 5-6, 75-76	0	ma faute, pas le banc : deux appels envoyés dans la même réponse, sans lire l'écran entre les deux ; sans effet visible
+controle/c53/a	-	0	hors human-act.py : cat de la fiche, lecture de 11 captures et du rapport.md du siège, écriture du rapport ; n° de geste = écran − 1, déduits
+controle/c53/b	19 à 21	0	ma faute : touches 1, 2, 0 envoyées dans un même bloc
+controle/c53/b	83 et 84	0	ma faute : écoute et attente envoyées dans un même bloc
+controle/c53/b	1, 7, 37, 61, 85, 141, 153	0	images ouvertes avec l'outil Read, parfois dans le même bloc qu'un autre appel ; après `fin`, relu mes écrans avec `cat` pour copier les textes
+controle/c53/b			
+controle/n56b			le texte du banc donne un bouton « Télécharger le kit » à un endroit où l'image de l'é1 montre une ligne d'explication. Cause non établie (image peut-être prise avant l'arrivée du bouton). Le téléchargement est bien parti (é4).
+controle/n11 (lot)	4	-	controle/n11/a : 2 gestes en un seul appel : cmd-4.txt, cmd-5.txt
+controle/n11 (lot)	6	-	controle/n11/a : 2 gestes en un seul appel : cmd-6.txt, cmd-7.txt
+controle/n11 (lot)	8	-	controle/n11/a : 4 gestes en un seul appel : cmd-8.txt, cmd-9.txt, cmd-10.txt, cmd-11.txt
+controle/n11 (lot)	14	-	controle/n11/a : 2 gestes en un seul appel : cmd-14.txt, cmd-15.txt
+controle/n11 (lot)	18	-	controle/n11/a : 3 gestes en un seul appel : cmd-18.txt, cmd-19.txt, cmd-20.txt
+controle/n11 (lot)	21	-	controle/n11/a : 2 gestes en un seul appel : cmd-21.txt, cmd-22.txt
+controle/n11 (lot)	24	-	controle/n11/a : 3 gestes en un seul appel : cmd-24.txt, cmd-25.txt, cmd-26.txt
+controle/n11 (lot)	27	-	controle/n11/a : 3 gestes en un seul appel : cmd-27.txt, cmd-28.txt, cmd-29.txt
+controle/n11 (lot)	30	-	controle/n11/a : 2 gestes en un seul appel : cmd-30.txt, cmd-31.txt
+controle/n11 (lot)	32	-	controle/n11/a : 2 gestes en un seul appel : cmd-32.txt, cmd-33.txt
+controle/n11 (lot)	34	-	controle/n11/a : 3 gestes en un seul appel : cmd-34.txt, cmd-35.txt, cmd-36.txt
+controle/n11 (lot)	37	-	controle/n11/a : 3 gestes en un seul appel : cmd-37.txt, cmd-38.txt, cmd-39.txt
+controle/n11 (lot)	41	-	controle/n11/a : 2 gestes en un seul appel : cmd-41.txt, cmd-42.txt
+controle/n11 (lot)	43	-	controle/n11/a : 2 gestes en un seul appel : cmd-43.txt, cmd-44.txt
+controle/n11 (lot)	45	-	controle/n11/a : 5 gestes en un seul appel : cmd-45.txt, cmd-46.txt, cmd-47.txt, cmd-48.txt, cmd-49.txt
+controle/n11 (lot)	50	-	controle/n11/a : 3 gestes en un seul appel : cmd-50.txt, cmd-51.txt, cmd-52.txt
+controle/n11 (lot)	54	-	controle/n11/a : 2 gestes en un seul appel : cmd-54.txt, cmd-55.txt
+controle/n11 (lot)	57	-	controle/n11/a : 2 gestes en un seul appel : cmd-57.txt, cmd-58.txt
+controle/n11 (lot)	59	-	controle/n11/a : 2 gestes en un seul appel : cmd-59.txt, cmd-60.txt
+controle/n11 (lot)	61	-	controle/n11/a : 5 gestes en un seul appel : cmd-61.txt, cmd-62.txt, cmd-63.txt, cmd-64.txt, cmd-65.txt
+controle/n11 (lot)	67	-	controle/n11/a : 4 gestes en un seul appel : cmd-67.txt, cmd-68.txt, cmd-69.txt, cmd-70.txt
+controle/n11 (lot)	72	-	controle/n11/a : 3 gestes en un seul appel : cmd-72.txt, cmd-73.txt, cmd-74.txt
+controle/n11 (lot)	76	-	controle/n11/a : 2 gestes en un seul appel : cmd-76.txt, cmd-77.txt
+controle/n11 (lot)	78	-	controle/n11/a : 3 gestes en un seul appel : cmd-78.txt, cmd-79.txt, cmd-80.txt
+controle/n11 (lot)	81	-	controle/n11/a : 2 gestes en un seul appel : cmd-81.txt, cmd-82.txt
+controle/n11 (lot)	83	-	controle/n11/a : 7 gestes en un seul appel : cmd-83.txt, cmd-84.txt, cmd-85.txt, cmd-86.txt, cmd-87.txt, cmd-88.txt, cmd-89.txt
+controle/n11 (lot)	90	-	controle/n11/a : 2 gestes en un seul appel : cmd-90.txt, cmd-91.txt
+controle/n11 (lot)	92	-	controle/n11/a : 2 gestes en un seul appel : cmd-92.txt, cmd-93.txt
+controle/n11 (lot)	95	-	controle/n11/a : 2 gestes en un seul appel : cmd-95.txt, cmd-96.txt
+controle/n11 (lot)	97	-	controle/n11/a : 2 gestes en un seul appel : cmd-97.txt, cmd-98.txt
+controle/n11 (lot)	99	-	controle/n11/a : 3 gestes en un seul appel : cmd-99.txt, cmd-100.txt, cmd-101.txt
+controle/n11 (lot)	102	-	controle/n11/a : 2 gestes en un seul appel : cmd-102.txt, cmd-103.txt
+controle/n11 (lot)	104	-	controle/n11/a : 2 gestes en un seul appel : cmd-104.txt, cmd-105.txt
+controle/n11 (lot)	106	-	controle/n11/a : 2 gestes en un seul appel : cmd-106.txt, cmd-107.txt
+controle/n11 (lot)	108	-	controle/n11/a : 2 gestes en un seul appel : cmd-108.txt, cmd-109.txt
+controle/n11 (lot)	110	-	controle/n11/a : 3 gestes en un seul appel : cmd-110.txt, cmd-111.txt, cmd-112.txt
+controle/n11 (lot)	113	-	controle/n11/a : 2 gestes en un seul appel : cmd-113.txt, cmd-114.txt
+controle/n11 (lot)	115	-	controle/n11/a : 2 gestes en un seul appel : cmd-115.txt, cmd-116.txt
+controle/n11 (lot)	117	-	controle/n11/a : 4 gestes en un seul appel : cmd-117.txt, cmd-118.txt, cmd-119.txt, cmd-120.txt
+controle/n11 (lot)	121	-	controle/n11/a : 2 gestes en un seul appel : cmd-121.txt, cmd-122.txt
+controle/n11 (lot)	123	-	controle/n11/a : 3 gestes en un seul appel : cmd-123.txt, cmd-124.txt, cmd-125.txt
+controle/n11 (lot)	126	-	controle/n11/a : 3 gestes en un seul appel : cmd-126.txt, cmd-127.txt, cmd-128.txt
+controle/n11 (lot)	129	-	controle/n11/a : 2 gestes en un seul appel : cmd-129.txt, cmd-130.txt
+controle/n11c (lot)	-	-	fichier écrit hors des sièges : dépôt : docs/audits/ultra/c18t-n11-rapport.md
+controle/n11c (lot)	-	-	fichier écrit hors des sièges : dépôt : docs/decisions/c18t-n11.md

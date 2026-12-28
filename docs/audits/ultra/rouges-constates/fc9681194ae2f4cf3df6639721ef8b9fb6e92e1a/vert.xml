@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.coquille.Coquille7GuideOnMixTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-25T02:12:42.443Z" hostname="vm" time="13.752">
+  <properties/>
+  <testcase name="theExportsCancelStaysAboveTheGuideWhileTheSoundIsMade" classname="com.pocketstudio.app.coquille.Coquille7GuideOnMixTest" time="9.772"/>
+  <testcase name="theProMixFadersStayWholeAboveTheGuide" classname="com.pocketstudio.app.coquille.Coquille7GuideOnMixTest" time="1.124"/>
+  <testcase name="theExportsCancelComesBackAboveTheGuideOpenedDuringTheSound" classname="com.pocketstudio.app.coquille.Coquille7GuideOnMixTest" time="1.32"/>
+  <testcase name="theSimpleMixFadersStayWholeAboveTheGuide" classname="com.pocketstudio.app.coquille.Coquille7GuideOnMixTest" time="0.9"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before Coquille7GuideOnMixTest.theProMixFadersStayWholeAboveTheGuide
+BenchPristine: Compose's state pump revived before Coquille7GuideOnMixTest.theExportsCancelComesBackAboveTheGuideOpenedDuringTheSound
+BenchPristine: Compose's state pump revived before Coquille7GuideOnMixTest.theSimpleMixFadersStayWholeAboveTheGuide
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

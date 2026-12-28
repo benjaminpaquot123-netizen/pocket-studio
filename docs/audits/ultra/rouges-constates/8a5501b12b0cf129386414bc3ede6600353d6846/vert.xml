@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.padlive.C18t31PadLiveCoucheTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-25T01:03:49.429Z" hostname="vm" time="46.803">
+  <properties/>
+  <testcase name="theRedButtonKeepsItsHelpInTheBar" classname="com.pocketstudio.app.padlive.C18t31PadLiveCoucheTest" time="7.9"/>
+  <testcase name="theWordOfEachPadIsWholeInEveryLanguage" classname="com.pocketstudio.app.padlive.C18t31PadLiveCoucheTest" time="5.681"/>
+  <testcase name="theRecordButtonAndItsEndAreWholeInEveryLanguage" classname="com.pocketstudio.app.padlive.C18t31PadLiveCoucheTest" time="12.778"/>
+  <testcase name="noNameIsSlicedOnALowPad" classname="com.pocketstudio.app.padlive.C18t31PadLiveCoucheTest" time="3.022"/>
+  <testcase name="theLineOfBothTakesStaysStandingUp" classname="com.pocketstudio.app.padlive.C18t31PadLiveCoucheTest" time="15.34"/>
+  <testcase name="noLongWordIsSlicedOnALowPad" classname="com.pocketstudio.app.padlive.C18t31PadLiveCoucheTest" time="0.274"/>
+  <testcase name="theLineDoesNotFlashWhilePlusFolds" classname="com.pocketstudio.app.padlive.C18t31PadLiveCoucheTest" time="1.116"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before C18t31PadLiveCoucheTest.theWordOfEachPadIsWholeInEveryLanguage
+BenchPristine: Compose's state pump revived before C18t31PadLiveCoucheTest.theRecordButtonAndItsEndAreWholeInEveryLanguage
+BenchPristine: Compose's state pump revived before C18t31PadLiveCoucheTest.noNameIsSlicedOnALowPad
+BenchPristine: Compose's state pump revived before C18t31PadLiveCoucheTest.theLineOfBothTakesStaysStandingUp
+BenchPristine: Compose's state pump revived before C18t31PadLiveCoucheTest.noLongWordIsSlicedOnALowPad
+BenchPristine: Compose's state pump revived before C18t31PadLiveCoucheTest.theLineDoesNotFlashWhilePlusFolds
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -104,6 +104,18 @@ class C18t54ChordsShownTest {
         compose.onNodeWithTag("song_chords").assertIsNotDisplayed()
     }
 
+    /** Long after, the song's page opens where it was: nobody waits for the chords any more. */
+    @Test
+    fun theChordsAppliedLongAgoMoveNothing() {
+        shown(page = false)
+        touch("song_progression_Sad")
+        touch("song_chords_apply")
+        org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMinutes(10))
+        onSong = true
+        compose.waitForIdle()
+        compose.onNodeWithTag("song_chords").assertIsNotDisplayed()
+    }
+
     /** Witness: chords given up move nothing. */
     @Test
     fun controlChordsGivenUpLeaveThePageWhereItIs() {

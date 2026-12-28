@@ -27,6 +27,8 @@ internal fun RhythmViewModel.copyAcidPageBody(from: Int, to: Int) {
         return
     }
     pushAcid(project.value.acid)
+    // « déjà pareilles » said before is no longer true beside the copy.
+    _notice.value = null
     // V1-051, V1-154: said, with « Annuler »; a bar already filled is named as replaced.
     saidDone(
         if (filled) tr("La mesure %1\$d était remplie : elle est remplacée par la mesure %2\$d.", to + 1, from + 1)

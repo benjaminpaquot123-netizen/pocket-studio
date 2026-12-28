@@ -1,5 +1,6 @@
 package com.pocketstudio.app.rhythm
 
+import androidx.lifecycle.viewModelScope
 import com.pocketstudio.app.rhythm.RhythmViewModel.RemixCopy
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.engine.OfflineExport
@@ -9,7 +10,9 @@ import com.pocketstudio.model.remixCellOf
 import com.pocketstudio.model.remixEntry
 import com.pocketstudio.model.remixFromStepAlone
 import com.pocketstudio.model.stemClipFrames
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 
 // Remix sent to the engine. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
@@ -61,7 +64,37 @@ internal fun RhythmViewModel.pushRemix(p: Project = project.value) {
     if (loaded == null && wanted != null && stemsJob?.isActive != true) loadStems(wanted)
     liveRemix.push(p)
     // The passage of the brick heard (an export: the scene it renders; a song's parts stage theirs).
-    if (NativeEngine.isCapturing) NativeEngine.setRemixCell(p.remixCellOf(p.scene)) else liveRemixPushed()
+    if (NativeEngine.isCapturing) NativeEngine.setRemixCell(p.remixCellOf(p.scene)) else {
+        liveRemixPushed()
+        pushCellsOnceRead()
+    }
+}
+
+/** The wait of each open project whose Remix cells miss a sound still being read (main thread only). */
+private val cellsWaiting = java.util.WeakHashMap<RhythmViewModel, kotlinx.coroutines.Job>()
+
+/** The sounds of the project's Remix cells that are not in memory. */
+private fun RhythmViewModel.cellSoundsUnread(): Set<String> =
+    project.value.remix.cells.map { it.file }.filterTo(HashSet()) { padSamples.native(it) == null }
+
+/**
+ * C18-rythme-155: a cell whose sound comes back from the disk after the song was pushed (opening, « Annuler ») goes to the
+ * engine as soon as it is read; the cell showed its passage and played nothing. Each push waits anew from the sounds it
+ * missed: a lost file, never read, must not hide another one that comes back.
+ */
+private fun RhythmViewModel.pushCellsOnceRead() {
+    cellsWaiting.remove(this)?.cancel()
+    var unread = cellSoundsUnread()
+    if (unread.isEmpty()) return
+    cellsWaiting[this] = viewModelScope.launch {
+        while (unread.isNotEmpty()) {
+            padSamples.info.first { cellSoundsUnread() != unread }
+            unread = cellSoundsUnread()
+            if (!NativeEngine.isAvailable || NativeEngine.isCapturing) continue
+            liveRemix.push(project.value)
+            liveRemixPushed()
+        }
+    }
 }
 
 /** The four stems' faders, mutes, solos and pieces. */

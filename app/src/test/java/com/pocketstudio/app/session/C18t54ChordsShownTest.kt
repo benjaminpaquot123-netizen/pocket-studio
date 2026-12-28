@@ -129,6 +129,11 @@ class C18t54ChordsShownTest {
         vm.applyChords()
         assertEquals("control: the same song", written, vm.project.value)
         assertEquals("Accords du morceau : déjà en place", vm.notice.value)
+        // Other chords written next: the old word does not stay beside « Fait ».
+        vm.tryProgression(com.pocketstudio.model.Progression.Pop)
+        vm.applyChords()
+        assertTrue("control: other chords", vm.project.value != written)
+        assertEquals(null, vm.notice.value)
     }
 
     /** Witness: chords given up move nothing. */

@@ -20,8 +20,8 @@ internal fun RhythmViewModel.startRecordingBody() {
     countIn { recordOnto(lane) }
 }
 
-/** V1-197: the same on pad [pad] of the Live. */
-internal fun RhythmViewModel.recordOntoLivePad(pad: Int) = countIn {
+/** V1-197: the same on pad [pad] of the Live; false when a sound is already being worked on. */
+internal fun RhythmViewModel.recordOntoLivePad(pad: Int): Boolean = countIn {
     val before = project.value.live.at(pad)
     startLiveRecording(pad)
     viewModelScope.launch {
@@ -30,9 +30,9 @@ internal fun RhythmViewModel.recordOntoLivePad(pad: Int) = countIn {
     }
 }
 
-/** V1-197: counts [COUNT_IN] seconds (« Annuler » gives up), then [record]. */
-private fun RhythmViewModel.countIn(record: () -> Unit) {
-    if (_sampleTask.value != SampleTask.Idle && _sampleTask.value !is SampleTask.Failed) return
+/** V1-197: counts [COUNT_IN] seconds (« Annuler » gives up), then [record]; false when a sound is already being worked on. */
+private fun RhythmViewModel.countIn(record: () -> Unit): Boolean {
+    if (_sampleTask.value != SampleTask.Idle && _sampleTask.value !is SampleTask.Failed) return false
     fun count(n: Int) { _sampleTask.value = SampleTask.Busy(tr("La prise commence dans %d…", n), cancellable = true) }
     count(COUNT_IN)
     resampleJob = viewModelScope.launch {
@@ -48,6 +48,7 @@ private fun RhythmViewModel.countIn(record: () -> Unit) {
         _sampleTask.value = SampleTask.Idle
         record()
     }
+    return true
 }
 
 private fun RhythmViewModel.recordOnto(lane: Int) {

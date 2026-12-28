@@ -1821,10 +1821,7 @@ fun AppRoot() {
         if (granted) rhythmVm.startRecording() else permissionHelp = MIC_REFUSED
     }
     // Lot 4a: « Enregistrer » on a live pad (the pad waits here while the permission is asked).
-    var liveMicPad by rememberSaveable { mutableIntStateOf(-1) }
-    val liveRecordPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted && liveMicPad >= 0) rhythmVm.recordOntoLivePad(liveMicPad) else if (!granted) permissionHelp = MIC_REFUSED
-    }
+    val recordLivePad = rememberLivePadMic(rhythmVm) { permissionHelp = MIC_REFUSED }
     // The "REC" live activity is a notification: without the permission (Android 13+), the phone
     // hides it. Asked once per launch, once the first recording is over (audit ultra round 3, n° 26,
     // seat C c: asked as the first take began, the system's window came over it and the take was lost).
@@ -3596,10 +3593,7 @@ fun AppRoot() {
                         setSize = rhythmVm::setLiveSize,
                         library = { pad -> rhythmVm.dismissSampleError(); libraryLive = pad; showLibrary = true },
                         browse = { pad, mine -> rhythmVm.dismissSampleError(); libraryLive = pad; libraryMine = mine; showLibrary = true },
-                        record = { pad ->
-                            liveMicPad = pad
-                            if (hasMic(context)) rhythmVm.recordOntoLivePad(pad) else liveRecordPermission.launch(Manifest.permission.RECORD_AUDIO)
-                        },
+                        record = recordLivePad,
                         stopRecord = rhythmVm::stopRecording,
                         clear = rhythmVm::clearLive,
                         keep = { rhythmVm.keepLivePadInLibrary(it) },
@@ -5279,6 +5273,36 @@ private fun MicRefusedDialog(close: () -> Unit) {
         },
         dismissButton = { TextButton(onClick = close) { Text(tr("Plus tard")) } },
     )
+}
+
+/**
+ * « Enregistrer » on a pad of the Live: the permission first when it is missing ([refused] without it), then the count,
+ * over the pad's sheet (which hides the page's own line), with « Annuler ».
+ */
+@Composable
+private fun rememberLivePadMic(vm: RhythmViewModel, refused: () -> Unit): (Int) -> Unit {
+    val context = LocalContext.current
+    // The pad waits here while the permission is asked.
+    var asked by rememberSaveable { mutableIntStateOf(-1) }
+    var counting by rememberSaveable { mutableStateOf(false) }
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted && asked >= 0) counting = vm.recordOntoLivePad(asked) else if (!granted) refused()
+    }
+    if (counting) {
+        val count = vm.sampleTask.collectAsStateWithLifecycle().value as? SampleTask.Busy
+        LaunchedEffect(count == null) { if (count == null) counting = false }
+        if (count != null) ScaledAlertDialog(
+            onDismissRequest = vm::cancelResample,
+            properties = androidx.compose.ui.window.DialogProperties(dismissOnClickOutside = false),
+            modifier = Modifier.testTag("live_count"),
+            text = { Text(count.message, style = MaterialTheme.typography.titleLarge) },
+            confirmButton = { TextButton(onClick = vm::cancelResample, modifier = Modifier.testTag("live_count_cancel")) { Text(tr("Annuler")) } },
+        )
+    }
+    return { pad ->
+        asked = pad
+        if (hasMic(context)) counting = vm.recordOntoLivePad(pad) else permission.launch(Manifest.permission.RECORD_AUDIO)
+    }
 }
 
 private fun hasMic(context: Context) =

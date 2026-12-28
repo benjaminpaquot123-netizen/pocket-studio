@@ -1,6 +1,7 @@
 package com.pocketstudio.app.rhythm
 
 import com.pocketstudio.model.NoteClip
+import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.track
 import com.pocketstudio.model.withTrack
@@ -27,5 +28,7 @@ internal fun RhythmViewModel.editTrackNotes(key: String?, id: Int, transform: (N
 /** Empties track [id]'s notes in the scene shown (one undo step), whichever track is open. */
 internal fun RhythmViewModel.clearTrackNotesBody(id: Int) {
     if (project.value.instrumentTracks.none { it.id == id }) return
+    // C18-notes-14: a frozen track plays its sound, not its notes: they wait for « Dégeler », as on the notes page.
+    if (refusedFrozen(id, tr("Piste gelée : « Dégeler » pour modifier ses notes."))) return
     editTrackNotes(null, id) { it.cleared() }
 }

@@ -2,6 +2,7 @@
 
 package com.pocketstudio.app.session
 
+import android.os.SystemClock
 import com.pocketstudio.ui.pressScale
 import com.pocketstudio.model.i18n.inSentence
 import com.pocketstudio.ui.ScaledAlertDialog
@@ -41,6 +42,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -122,10 +124,12 @@ fun songChordsUi(p: Project, tried: RhythmViewModel.ChordTry?, english: Boolean)
 }
 
 /**
- * « Appliquer à tout le morceau » touched and not shown yet: [SongChordsStrip] comes into view, at once on the song's
- * page, or when it opens next (the notes page applies chords too, V1-133).
+ * When « Appliquer à tout le morceau » was touched, 0 once shown: [SongChordsStrip] comes into view, at once on the
+ * song's page, or when it opens within [CHORDS_AWAITED_MS] (the notes page applies chords too, V1-133).
  */
-private var chordsToShow by mutableStateOf(false)
+internal var chordsAppliedAt by mutableLongStateOf(0L)
+
+private const val CHORDS_AWAITED_MS = 60_000L
 
 /** « Accords du morceau » over the screen, wired to [vm]; closing it without « Appliquer » gives the song back. */
 @Composable
@@ -138,7 +142,7 @@ fun SongChordsRoute(vm: RhythmViewModel, close: () -> Unit) {
         ui,
         SongChordsActions(
             tryProgression = vm::tryProgression, tryChord = vm::tryChord, setFollow = vm::setFollowsChords,
-            apply = { vm.applyChords(); close(); chordsToShow = true }, cancel = { vm.cancelChords(); close() },
+            apply = { vm.applyChords(); close(); chordsAppliedAt = SystemClock.uptimeMillis() }, cancel = { vm.cancelChords(); close() },
         ),
         close = { vm.cancelChords(); close() },
     )
@@ -274,10 +278,14 @@ internal fun SongChordsStrip(parts: List<Pair<String, List<String>>>, sizes: Lis
     val shape = RoundedCornerShape(12.dp)
     // V1-133: the chords just applied are shown, wherever the page was left.
     val inView = remember { BringIntoViewRequester() }
-    LaunchedEffect(chordsToShow) {
-        if (chordsToShow) {
-            inView.bringIntoView()
-            chordsToShow = false
+    LaunchedEffect(chordsAppliedAt) {
+        val at = chordsAppliedAt
+        if (at == 0L) return@LaunchedEffect
+        // Shown once, even when a finger on the page stops it on its way.
+        try {
+            if (SystemClock.uptimeMillis() - at in 0..CHORDS_AWAITED_MS) inView.bringIntoView()
+        } finally {
+            if (chordsAppliedAt == at) chordsAppliedAt = 0L
         }
     }
     Column(

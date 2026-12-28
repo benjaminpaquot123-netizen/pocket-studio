@@ -47,6 +47,7 @@ class C18t54ChordsShownTest {
 
     /** The page left lower than its chords, with the sheet open over it. */
     private fun shown(page: Boolean = true): RhythmViewModel {
+        chordsAppliedAt = 0L
         onSong = page
         File(app.filesDir, "projects").deleteRecursively()
         val vm = RhythmViewModel(app)

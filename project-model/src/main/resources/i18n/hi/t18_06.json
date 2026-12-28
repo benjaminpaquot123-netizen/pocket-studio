@@ -1,3 +1,7 @@
 {
-  "Partage annulé.": "शेयर करना रद्द किया गया।"
+  "Partage annulé.": "शेयर करना रद्द किया गया।",
+  "La courbe de l'effet remplacé part aussi (Annuler la rend).": "बदले गए इफ़ेक्ट का कर्व भी हट जाता है (↶ बटन उसे वापस लाता है)।",
+  "Les courbes des effets remplacés partent aussi (Annuler les rend).": "बदले गए इफ़ेक्ट के कर्व्स भी हट जाते हैं (↶ बटन उन्हें वापस लाता है)।",
+  "Ambiance posée : la courbe de l'effet remplacé est partie.": "माहौल लग गया: बदले गए इफ़ेक्ट का कर्व हट गया।",
+  "Ambiance posée : les courbes des effets remplacés sont parties.": "माहौल लग गया: बदले गए इफ़ेक्ट के कर्व्स हट गए।"
 }

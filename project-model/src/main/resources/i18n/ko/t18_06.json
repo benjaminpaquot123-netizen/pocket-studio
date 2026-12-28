@@ -1,3 +1,7 @@
 {
-  "Partage annulé.": "공유를 취소했어요."
+  "Partage annulé.": "공유를 취소했어요.",
+  "La courbe de l'effet remplacé part aussi (Annuler la rend).": "바뀌는 이펙트의 곡선도 지워져요 (실행 취소로 되돌려요).",
+  "Les courbes des effets remplacés partent aussi (Annuler les rend).": "바뀌는 이펙트들의 곡선도 모두 지워져요 (실행 취소로 되돌려요).",
+  "Ambiance posée : la courbe de l'effet remplacé est partie.": "분위기를 넣었어요: 바뀐 이펙트의 곡선이 지워졌어요.",
+  "Ambiance posée : les courbes des effets remplacés sont parties.": "분위기를 넣었어요: 바뀐 이펙트들의 곡선이 모두 지워졌어요."
 }

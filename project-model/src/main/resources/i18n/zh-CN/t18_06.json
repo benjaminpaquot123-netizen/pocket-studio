@@ -1,3 +1,7 @@
 {
-  "Partage annulé.": "已取消分享。"
+  "Partage annulé.": "已取消分享。",
+  "La courbe de l'effet remplacé part aussi (Annuler la rend).": "被替换效果的曲线也会删除（撤销可以恢复）。",
+  "Les courbes des effets remplacés partent aussi (Annuler les rend).": "被替换的多个效果的曲线也会全部删除（撤销可以恢复）。",
+  "Ambiance posée : la courbe de l'effet remplacé est partie.": "氛围已设置：被替换效果的曲线已删除。",
+  "Ambiance posée : les courbes des effets remplacés sont parties.": "氛围已设置：被替换的多个效果的曲线已全部删除。"
 }

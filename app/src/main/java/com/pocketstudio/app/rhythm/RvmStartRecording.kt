@@ -6,6 +6,7 @@ import com.pocketstudio.app.rhythm.RhythmViewModel.UserMessage
 import androidx.lifecycle.viewModelScope
 import com.pocketstudio.model.i18n.tr
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 // Record a sound for a drum pad. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
@@ -13,13 +14,25 @@ import kotlinx.coroutines.launch
 /** The seconds counted before a pad's microphone listens. */
 private const val COUNT_IN = 3
 
-/**
- * Counts [COUNT_IN] seconds (V1-197: « Annuler » gives up), then records the microphone until [stopRecording]
- * (or 30 s) and puts it on the pad selected at the touch, said with « Annuler ».
- */
+/** Counts in, then records the microphone until [stopRecording] (or 30 s) onto the pad selected at the touch, said with « Annuler ». */
 internal fun RhythmViewModel.startRecordingBody() {
-    if (_sampleTask.value != SampleTask.Idle && _sampleTask.value !is SampleTask.Failed) return
     val lane = _transport.value.selectedPad
+    countIn { recordOnto(lane) }
+}
+
+/** V1-197: the same on pad [pad] of the Live. */
+internal fun RhythmViewModel.recordOntoLivePad(pad: Int) = countIn {
+    val before = project.value.live.at(pad)
+    startLiveRecording(pad)
+    viewModelScope.launch {
+        val end = sampleTask.first { it == SampleTask.Idle || it is SampleTask.Failed }
+        if (end == SampleTask.Idle && project.value.live.at(pad) != before) saidDone(tr("Ta prise est sur le pad %d.", pad + 1))
+    }
+}
+
+/** V1-197: counts [COUNT_IN] seconds (« Annuler » gives up), then [record]. */
+private fun RhythmViewModel.countIn(record: () -> Unit) {
+    if (_sampleTask.value != SampleTask.Idle && _sampleTask.value !is SampleTask.Failed) return
     fun count(n: Int) { _sampleTask.value = SampleTask.Busy(tr("La prise commence dans %d…", n), cancellable = true) }
     count(COUNT_IN)
     resampleJob = viewModelScope.launch {
@@ -32,7 +45,8 @@ internal fun RhythmViewModel.startRecordingBody() {
                 return@launch
             }
         }
-        recordOnto(lane)
+        _sampleTask.value = SampleTask.Idle
+        record()
     }
 }
 
@@ -48,6 +62,3 @@ private fun RhythmViewModel.recordOnto(lane: Int) {
         padSamples.add(pcm.withoutTail(), "Micro ${java.time.LocalTime.now().withNano(0)}")  // French, shown translated (DefaultNames)
     }
 }
-
-/** The « Micro » of live pad [pad]. */
-internal fun RhythmViewModel.recordOntoLivePad(pad: Int) = startLiveRecording(pad)

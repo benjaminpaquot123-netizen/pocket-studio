@@ -180,6 +180,7 @@ import com.pocketstudio.app.rhythm.sayOnlyAChange
 import com.pocketstudio.app.rhythm.SampleTask
 import com.pocketstudio.app.rhythm.applyAcidFavorite
 import com.pocketstudio.app.rhythm.favoritesBackWith
+import com.pocketstudio.app.rhythm.recordOntoLivePad
 import com.pocketstudio.app.rhythm.restoreSongVersionOrSay
 import com.pocketstudio.app.rhythm.soundChosenOn
 import com.pocketstudio.app.rhythm.toggleSliceMarkerIn
@@ -1822,7 +1823,7 @@ fun AppRoot() {
     // Lot 4a: « Enregistrer » on a live pad (the pad waits here while the permission is asked).
     var liveMicPad by rememberSaveable { mutableIntStateOf(-1) }
     val liveRecordPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted && liveMicPad >= 0) rhythmVm.startLiveRecording(liveMicPad) else if (!granted) permissionHelp = MIC_REFUSED
+        if (granted && liveMicPad >= 0) rhythmVm.recordOntoLivePad(liveMicPad) else if (!granted) permissionHelp = MIC_REFUSED
     }
     // The "REC" live activity is a notification: without the permission (Android 13+), the phone
     // hides it. Asked once per launch, once the first recording is over (audit ultra round 3, n° 26,
@@ -3597,7 +3598,7 @@ fun AppRoot() {
                         browse = { pad, mine -> rhythmVm.dismissSampleError(); libraryLive = pad; libraryMine = mine; showLibrary = true },
                         record = { pad ->
                             liveMicPad = pad
-                            if (hasMic(context)) rhythmVm.startLiveRecording(pad) else liveRecordPermission.launch(Manifest.permission.RECORD_AUDIO)
+                            if (hasMic(context)) rhythmVm.recordOntoLivePad(pad) else liveRecordPermission.launch(Manifest.permission.RECORD_AUDIO)
                         },
                         stopRecord = rhythmVm::stopRecording,
                         clear = rhythmVm::clearLive,

@@ -48,3 +48,6 @@ private fun RhythmViewModel.recordOnto(lane: Int) {
         padSamples.add(pcm.withoutTail(), "Micro ${java.time.LocalTime.now().withNano(0)}")  // French, shown translated (DefaultNames)
     }
 }
+
+/** The « Micro » of live pad [pad]. */
+internal fun RhythmViewModel.recordOntoLivePad(pad: Int) = startLiveRecording(pad)

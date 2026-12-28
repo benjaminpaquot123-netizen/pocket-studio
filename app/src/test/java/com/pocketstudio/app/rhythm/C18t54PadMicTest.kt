@@ -79,4 +79,33 @@ class C18t54PadMicTest {
         idle(4_000); Thread.sleep(100); idle(100)
         assertEquals(0, BenchMic.opened)
     }
+
+    /** The same on a pad of the Live. */
+    @Test
+    fun aLivePadsTakeCountsInThenIsSaid() {
+        val before = vm.project.value.live.at(3)
+        vm.recordOntoLivePad(3)
+        val counted = vm.sampleTask.value
+        assertTrue("no count-in: $counted", counted is SampleTask.Busy && "3" in counted.message)
+        assertEquals("it listens before the count ends", 0, BenchMic.opened)
+        waitUntil("the take never started") { (vm.sampleTask.value as? SampleTask.Recording)?.let { it.seconds > 0.5f } == true }
+        vm.stopRecording()
+        waitUntil("the take never landed") { vm.sampleTask.value == SampleTask.Idle }
+        waitUntil("the take kept is not said: ${vm.done.value}") { vm.done.value.orEmpty().isNotEmpty() }
+        assertTrue("on the pad touched", vm.project.value.live.at(3) != before)
+        vm.undoDone()
+        assertEquals(before, vm.project.value.live.at(3))
+    }
+
+    /** « Annuler » during the count of a Live pad: the microphone never opens. */
+    @Test
+    fun cancelledDuringALivePadsCountTheMicrophoneNeverOpens() {
+        vm.recordOntoLivePad(3)
+        idle(1_200)
+        vm.cancelResample()
+        assertEquals(SampleTask.Idle, vm.sampleTask.value)
+        idle(4_000); Thread.sleep(100); idle(100)
+        assertEquals(0, BenchMic.opened)
+        assertTrue(vm.done.value.isNullOrEmpty())
+    }
 }

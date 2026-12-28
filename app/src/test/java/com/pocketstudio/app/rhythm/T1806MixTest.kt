@@ -112,7 +112,7 @@ class T1806MixTest {
         vm.setMasterDb(5f)
         vm.resetMixLevels()
         assertEquals(Mixer.NEW_PROJECT_DB, vm.project.value.mixer.masterDb, 1e-3f)
-        assertEquals(tr("Volumes remis au départ."), vm.notice.value)
+        assertEquals(tr("Volumes remis au départ."), vm.done.value)
         vm.undo()
         assertEquals("« Annuler » gives it back", 5f, vm.project.value.mixer.masterDb, 1e-3f)
     }
@@ -132,7 +132,7 @@ class T1806MixTest {
         val steps = vm.project.value
         vm.resetMixLevels()
         assertEquals(steps, vm.project.value)
-        assertEquals(null, vm.notice.value)
+        assertEquals(null, vm.done.value)
     }
 
     // ---- V2-030
@@ -187,7 +187,7 @@ class T1806MixTest {
         val vm = open(Project().let { p -> p.copy(mixer = p.mixer.copy(channels = p.mixer.channels.mapIndexed { i, c -> if (i == 1) far else c }), automation = listOf(curve)) })
         vm.applyFx(1, "underwater")
         assertTrue(vm.project.value.automation.isEmpty())
-        assertTrue("said: ${vm.notice.value}", "courbe" in vm.notice.value.orEmpty())
+        assertTrue("said: ${vm.done.value}", "courbe" in vm.done.value.orEmpty())
         vm.undo()
         assertEquals(1, vm.project.value.automation.size)
     }

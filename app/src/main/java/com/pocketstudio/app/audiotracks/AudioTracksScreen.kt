@@ -725,7 +725,7 @@ private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: andro
             modifier = Modifier.testTag("audio_kept_$id").semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite },
         )
         Text(takeLabel(clip, number, decimals = 1), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
-        if (justKept) JustKept(id, retime = { scope.launch { retimeInSight.bringIntoView() } })
+        if (justKept) JustKept(id, playFrom = { actions.playFrom(id) }, retime = { scope.launch { retimeInSight.bringIntoView() } })
     }
     if (clip.tempoDiffers(ui.tempoBpm)) {
         Text(
@@ -816,7 +816,7 @@ private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: andro
             }
         }
     }
-    if (ui.songParts.isNotEmpty() && ui.recording == null) {
+    if (ui.songParts.isNotEmpty() && ui.recording == null && !justKept) {
         OutlinedButton(onClick = { actions.playFrom(id) }, modifier = Modifier.testTag("audio_play_from_$id")) { Text(tr("▶ Depuis ma prise")) }
     }
     PunchRow(id, clip, ui, actions)
@@ -852,9 +852,10 @@ private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: andro
     }
 }
 
-/** The take just kept: set back on the beat when the voice is early or late (V1-121: « Décaler la prise »). */
+/** The take just kept: heard at once (V1-101), and set back on the beat when the voice is early or late (V1-121: « Décaler la prise »). */
 @Composable
-private fun JustKept(id: Int, retime: () -> Unit) {
+private fun JustKept(id: Int, playFrom: () -> Unit, retime: () -> Unit) {
+    OutlinedButton(onClick = playFrom, modifier = Modifier.fillMaxWidth().testTag("audio_play_from_$id")) { Text(tr("▶ Depuis ma prise")) }
     androidx.compose.material3.TextButton(onClick = retime, modifier = Modifier.fillMaxWidth().testTag("audio_kept_retime_$id")) {
         Text(tr("Pas en rythme ? Décale la prise"))
     }

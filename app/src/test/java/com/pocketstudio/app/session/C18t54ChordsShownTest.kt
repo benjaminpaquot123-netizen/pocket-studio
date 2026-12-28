@@ -1,0 +1,94 @@
+package com.pocketstudio.app.session
+
+import android.app.Application
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
+import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.model.Harmony
+import com.pocketstudio.model.Note
+import com.pocketstudio.model.NoteClip
+import com.pocketstudio.model.Scale
+import com.pocketstudio.model.allScenes
+import com.pocketstudio.ui.PocketStudioTheme
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import java.io.File
+
+/** V1-133: « Appliquer à tout le morceau » says the chords are written, and the page under it comes to the song's chords. */
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w360dp-h780dp")
+class C18t54ChordsShownTest {
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private val app: Application = ApplicationProvider.getApplicationContext()
+
+    /** The page left lower than its chords, with the sheet open over it. */
+    private fun shown(): RhythmViewModel {
+        File(app.filesDir, "projects").deleteRecursively()
+        val vm = RhythmViewModel(app)
+        vm.addSongPart(0)
+        val c = NoteClip(steps = 16, notes = listOf(60, 64, 67).map { Note(0, 16 * NoteClip.TICKS_PER_STEP, it) })
+        vm.session.edit { p ->
+            p.copy(scenes = p.allScenes.map { it.copy(synthNotes = c) }, synthNotes = c, style = "house", harmony = Harmony(0, Scale.Major))
+        }
+        var open by mutableStateOf(true)
+        compose.setContent {
+            PocketStudioTheme {
+                Box {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        Spacer(Modifier.height(1500.dp))
+                        SongChordsStrip(listOf("A" to listOf("Do"))) {}
+                        Spacer(Modifier.height(1500.dp))
+                    }
+                    if (open) SongChordsRoute(vm, close = { open = false })
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("song_chords").assertIsNotDisplayed()
+        return vm
+    }
+
+    private fun touch(tag: String) {
+        compose.onNodeWithTag(tag).performClick()
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun theChordsAppliedAreBroughtInView() {
+        val vm = shown()
+        touch("song_progression_Sad")
+        touch("song_chords_apply")
+        assertTrue("control: said: ${vm.done.value}", vm.done.value.orEmpty().isNotEmpty())
+        compose.onNodeWithTag("song_chords").assertIsDisplayed()
+    }
+
+    /** Witness: chords given up move nothing. */
+    @Test
+    fun controlChordsGivenUpLeaveThePageWhereItIs() {
+        shown()
+        touch("song_progression_Sad")
+        touch("song_chords_cancel")
+        compose.onNodeWithTag("song_chords").assertIsNotDisplayed()
+    }
+}

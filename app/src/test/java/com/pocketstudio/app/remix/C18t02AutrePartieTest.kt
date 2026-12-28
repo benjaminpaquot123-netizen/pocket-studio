@@ -102,12 +102,13 @@ class C18t02AutrePartieTest {
     private fun RhythmViewModel.audio(id: Int): AudioTrack = project.value.audioTracks.first { it.id == id }
 
     /** A project of two parts, its part A sung over once: the track's first take, more than two bars long. */
-    private fun sung(song: List<SongPart> = emptyList(), firstOn: Int = 0): Pair<RhythmViewModel, Int> {
+    private fun sung(song: List<SongPart> = emptyList(), firstOn: Int = 0, barsOfA: Int = 1): Pair<RhythmViewModel, Int> {
         NativeEngine.sink = MicEngine()
+        val a = DrumPattern(steps = 16 * barsOfA).toggle(0, 0)
         val p = Project(
             name = "Voix",
-            scenes = listOf(Scene("A", DrumPattern().toggle(0, 0)), Scene("B", DrumPattern().toggle(0, 4))),
-            scene = 0, drums = DrumPattern().toggle(0, 0), song = song,
+            scenes = listOf(Scene("A", a), Scene("B", DrumPattern().toggle(0, 4))),
+            scene = 0, drums = a, song = song,
         ).sanitized()
         val id = "mic-" + System.nanoTime()
         store.save(id, p)
@@ -144,8 +145,10 @@ class C18t02AutrePartieTest {
 
     @Test
     fun anotherPartIsKeptFromItsFirstBeat() {
-        val (vm, id) = sung()
+        // C18-morceau-20: « Je ne peux choisir qu'une mesure où ma prise s'entend ; les autres sont grisées. » Bar 3 exists.
+        val (vm, id) = sung(barsOfA = 4)
         vm.setAudioStart(id, 3)
+        assertEquals("the take moved to bar 3", 32, vm.audio(id).clip!!.start)
         singPartB(vm, id)
         val clip = vm.audio(id).clip!!
         assertTrue("more than 5 s sung from the « 1 » of part B, only ${clip.seconds} s kept, from step ${clip.start}", clip.seconds > 4.5 && clip.start == 0)
@@ -161,8 +164,10 @@ class C18t02AutrePartieTest {
 
     @Test
     fun control_theSamePartSungAgainKeepsItsPlace() {
-        val (vm, id) = sung()
+        // C18-morceau-20: « Je ne peux choisir qu'une mesure où ma prise s'entend ; les autres sont grisées. » Bar 3 exists.
+        val (vm, id) = sung(barsOfA = 4)
         vm.setAudioStart(id, 3)
+        assertEquals("the take moved to bar 3", 32, vm.audio(id).clip!!.start)
         take(vm, id)
         assertEquals(32, vm.audio(id).clip!!.start)
     }

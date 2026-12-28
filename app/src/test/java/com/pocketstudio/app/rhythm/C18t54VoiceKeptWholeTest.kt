@@ -78,4 +78,27 @@ class C18t54VoiceKeptWholeTest {
         vm.addSongPart(1)
         assertEquals(listOf(SongPart(1)), vm.project.value.song)
     }
+
+    /** « Insérer une partie après »: the same part put between two others, its voice whole there too. */
+    @Test
+    fun thePartInsertedInTheMiddleKeepsTheVoiceWhole() {
+        val vm = sung(seconds = 9.0)
+        vm.session.edit { it.copy(song = listOf(SongPart(1), SongPart(1))) }
+        vm.insertSongPart(1, 0)
+        assertTrue("the voice is cut: ${vm.project.value.song}", wholeIn(vm, 0))
+        assertEquals("the part after stays last", 1, vm.project.value.song.last().scene)
+        vm.undo()
+        assertEquals("one undo step", listOf(SongPart(1), SongPart(1)), vm.project.value.song)
+    }
+
+    /** A take laid on the whole song goes to any bar of it, past the eighth too (C18-morceau-20 greys a part's bars only). */
+    @Test
+    fun aTakeOnTheWholeSongStillGoesPastBarEight() {
+        val vm = sung(seconds = 2.0)
+        vm.session.edit { p ->
+            p.copy(song = listOf(SongPart(0, repeats = 16)), audioTracks = p.audioTracks.map { t -> t.copy(clip = t.clip!!.copy(song = true, scene = null)) })
+        }
+        vm.setAudioStart(0, 12)
+        assertEquals(11 * vm.project.value.stepsPerBar, vm.project.value.audioTracks[0].clip!!.start)
+    }
 }

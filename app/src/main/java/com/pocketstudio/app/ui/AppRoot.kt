@@ -6177,7 +6177,7 @@ private fun LaidAudioTracks(p: Project, open: (Int) -> Unit) {
  * of « Ma bibliothèque ». A touch puts one on the track written beside it ([track], the one shown), then [done].
  */
 @Composable
-private fun KeptSynthSounds(vm: RhythmViewModel, track: String, done: () -> Unit) {
+internal fun KeptSynthSounds(vm: RhythmViewModel, track: String, done: () -> Unit) {
     val kept by vm.favorites.collectAsStateWithLifecycle()
     if (kept.synth.isEmpty() && kept.plaits.isEmpty() && kept.acid.isEmpty()) return
     val context = LocalContext.current

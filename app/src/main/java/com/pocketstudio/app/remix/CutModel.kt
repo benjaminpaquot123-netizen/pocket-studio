@@ -658,10 +658,11 @@ class CutModel(
         }
     }
 
-    /** V1-035: the pieces shown were chosen in the « Coupes » menu: asked for from then on, though they are where the screen had put them. */
+    /** V1-035: the pieces shown were chosen in the « Coupes » menu: asked for from then on, though they are where the screen had put them. One undo step, back to where the choice was made. */
     fun askForPieces() {
         val s = stemCuts()
         if (s.pieces.none { it.placed() }) return
+        pushUndo()
         cuts = cuts.with(s.copy(pieces = s.pieces.map { if (it.placed()) it.wanted() else it }))
         save()
     }

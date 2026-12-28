@@ -383,9 +383,9 @@ fun CutScreen(
         if (mode == AutoCut.Bars && !model.hasGrid) return autoCut(mode)
         // C18-remix-152: no piece at all (the last one was taken back for « Un bout ») is nothing to come back to.
         val back = model.single && model.cutYet && model.auto == mode && model.pieces.isNotEmpty()
+        if (back) model.askForPieces()  // before the mode: ↶ comes back to « Un bout »
         model.mode = mode
         if (!back) return autoCut(mode)
-        model.askForPieces()
         note = stopText(mode, model.pieces.map { it.start until it.end }, ui.frames)
     }
 

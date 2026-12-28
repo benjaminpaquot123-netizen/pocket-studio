@@ -1134,13 +1134,18 @@ private fun spanUse(model: CutModel, shelf: com.pocketstudio.model.CutShelf, act
     // None of the pads known then left: these ones came with the bars where they are.
     // An update undone (or done again) in the project: the pads play the bounds they had with that sound.
     val base = (CutVisits.boundsPlayed(actions, key) ?: known[key])?.takeIf { it.pads.isEmpty() || pads.isEmpty() || pads.any(it.pads::contains) } ?: CutVisits.PadBounds(pads.toSet(), sp.start, sp.end)
+    // V2-045: a track or a Remix cell is never brought up to date from here: each keeps the bounds it was first seen with,
+    // whatever the pads play since.
+    val kept = piece.uses.filterNot { it.kind == PieceUse.PAD && it.pad >= 0 }.associateBy { "$key/${it.kind}/${it.part}" }
+    val here = CutVisits.PadBounds(emptySet(), sp.start, sp.end)
     androidx.compose.runtime.SideEffect {
         val now = base.copy(pads = pads.toSet())
         if (known[key] != now) known[key] = now
+        known.keys.filter { it.startsWith("$key/") && it !in kept }.forEach(known::remove)
+        kept.keys.filter { it !in known }.forEach { known[it] = here }
     }
     val moved = sp.start != base.start || sp.end != base.end
-    val kept = piece.uses.filterNot { it.kind == PieceUse.PAD && it.pad >= 0 }.map { it.label() }
-    return SpanUse(key, piece.uses.map { it.label() }, pads, moved, if (moved) kept else emptyList())
+    return SpanUse(key, piece.uses.map { it.label() }, pads, moved, kept.filterKeys { (known[it] ?: here) != here }.values.map { it.label() })
 }
 
 /** « 2 mesures · 0:04.2 » (or « 9 temps · … »): the length of « Un bout », in beats or bars first when it holds whole ones. */

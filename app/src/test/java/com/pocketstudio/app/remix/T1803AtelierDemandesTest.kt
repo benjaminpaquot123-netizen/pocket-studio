@@ -170,4 +170,24 @@ class T1803AtelierDemandesTest {
         assertTrue("moved, it is mine", (s.start to s.end) in drums())
         assertEquals(3, all())
     }
+
+    /** 64 pieces at most on a track: those asked for in another project come before the ones the screen only placed. */
+    @Test
+    fun thePiecesAskedForInAnotherProjectComeBeforeThePlacedOnes() {
+        val a = song("songA", "Chanson A")
+        val vm = open()
+        vm.useSong(a)
+        val dense = (0L until 64L).map { it * 12_000L until (it + 1) * 12_000L }
+        fun shown(v: RhythmViewModel) = cutScreen(v, a).apply { mode = AutoCut.Attacks; stem = 0 }
+        shown(vm).apply { firstCuts(AutoCut.Attacks, 0L, frames, dense); toggleChosen(0) }
+        idle()
+        waitUntil("the project keeps what the screen showed") { vm.project.value.songCuts.of(0)?.pieces?.size == 64 }
+        val late = (0L until 15L).map { 1_000_000L + it * 12_000L to 1_000_000L + (it + 1) * 12_000L }
+        shelf().sync(com.pocketstudio.model.SongCuts("songA", listOf(com.pocketstudio.model.StemCuts(0, late.map { com.pocketstudio.model.CutPiece(it.first, it.second) }))), "Chanson A", frames)
+        val again = shown(vm)
+        assertEquals("every piece asked for is on the screen", late, bounds(again.pieces).filter { it.first >= 1_000_000L })
+        assertTrue(again.pieces.size <= 64)
+        again.toggleChosen(0)
+        assertEquals("and still in the workshop", late, drums())
+    }
 }

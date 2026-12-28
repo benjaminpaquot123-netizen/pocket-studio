@@ -77,4 +77,23 @@ class T1803GardeAncienTest {
         assertTrue(texts, "garde l'ancien" !in texts)
         compose.onNodeWithTag("cut_span_update").assertExists()
     }
+
+    /** Put again in the part from the workshop, as the line asks: the part plays the piece as it is now. */
+    @Test
+    fun putAgainFromTheWorkshopThePartIsNoLongerOld() {
+        val (board, model) = updated()
+        val sp = model.span!!
+        val sel = StemSelection("a", VOCALS_STEM, sp.start, sp.end)
+        compose.runOnIdle { shown = false }
+        compose.waitForIdle()
+        compose.runOnIdle {
+            board.store.use("a", VOCALS_STEM, sp.start, sp.end, PieceUse(PieceUse.TRACK, part = "Refrain"))
+            board.state.value = board.state.value.copy(arrived = Arrival(sel), landed = Landing(sel, Landing.Kind.TRACK, part = "Refrain"))
+            shown = true
+        }
+        compose.waitForIdle()
+        compose.runOnIdle { board.state.value = board.state.value.copy(landed = null) }
+        val texts = compose.onNodeWithTag("cut_span_uses").fetchSemanticsNode().config.toString()
+        assertTrue(texts, "garde l'ancien" !in texts)
+    }
 }

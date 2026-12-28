@@ -5,7 +5,9 @@ import com.pocketstudio.app.remix.WorkshopTestKit.BAR
 import com.pocketstudio.app.remix.WorkshopTestKit.FRAMES
 import com.pocketstudio.model.AutoCut
 import com.pocketstudio.model.PieceUse
+import com.pocketstudio.model.SongCuts
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -82,4 +84,46 @@ class T1803EnvoiVisibleTest {
 
     @Test
     fun updateInVeryLargeTextOnATallerPhone() = seen(392, 690, 2f, moved = true)
+
+    /** « Un bout » placed by the screen, on a short phone at a normal font. */
+    private fun placedByTheScreen(): CutModel {
+        val board = WorkshopTestKit.ShelfBoard(tmp.newFolder("shelf"))
+        val model = CutModel("a", FRAMES, 120.0, 0.0, SongCuts("a", emptyList()), {}, mode = AutoCut.Selection, shelf = board.store, title = "Chanson A")
+            .also { it.stem = VOCALS_STEM }
+        model.firstCuts(AutoCut.Phrases, 0L, FRAMES, listOf(0L until 2 * BAR, 2 * BAR until 4 * BAR))
+        model.ensureSpan()
+        assertFalse(model.spanChosen)
+        compose.setContent { T1803Kit.Screen(board, model, 480, 1f, 411) }
+        compose.waitForIdle()
+        return model
+    }
+
+    private fun CutModel.pullTheEnd(by: Long) {
+        val end = span!!.end
+        assertTrue(beginMove(end, 1000L))
+        moveTo(end + by)
+    }
+
+    private fun sendsSeen(why: String) = assertEquals(why, emptyList<String>(),
+        listOf("cut_wave", "cut_to_pads", "cut_to_track", "cut_to_live").mapNotNull { T1803Kit.hidden(compose, it) })
+
+    @Test
+    fun sendsOnceThePlacedPieceIsPulledByAFinger() {
+        val model = placedByTheScreen()
+        compose.runOnIdle { model.pullTheEnd(BAR); model.endMove() }
+        compose.waitForIdle()
+        sendsSeen("the passage pulled is mine")
+    }
+
+    @Test
+    fun sendsStayWhileAPieceChosenOnTheVoiceIsPulledOnTheDrums() {
+        val model = placedByTheScreen()
+        compose.runOnIdle { assertTrue(model.setSpanEdge(end = true, at = 3 * BAR)) }
+        compose.runOnIdle { model.switchStem(0); model.pullTheEnd(BAR) }
+        compose.waitForIdle()
+        sendsSeen("under the finger")
+        compose.runOnIdle { model.endMove() }
+        compose.waitForIdle()
+        sendsSeen("the finger lifted")
+    }
 }

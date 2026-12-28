@@ -136,6 +136,16 @@ class C18t54ChordsShownTest {
         assertEquals(null, vm.notice.value)
     }
 
+    /** Another message, not read yet, stays. */
+    @Test
+    fun theChordsAppliedLeaveTheOtherMessages() {
+        val vm = shown()
+        vm._notice.value = "La prise s'est arrêtée"
+        touch("song_progression_Sad")
+        touch("song_chords_apply")
+        assertEquals("La prise s'est arrêtée", vm.notice.value)
+    }
+
     /** Witness: chords given up move nothing. */
     @Test
     fun controlChordsGivenUpLeaveThePageWhereItIs() {

@@ -309,6 +309,12 @@ class CutModel(
 
     private fun following(): Follow? = follow?.takeIf { it.stem == stem }
 
+    /** The stems whose « Un bout » is the user's: the song had it when the screen opened, or a bar was moved here. */
+    private var placedOn by mutableStateOf(cuts.stems.filter { it.span != null }.map { it.stem }.toSet())
+
+    /** V2-090: whether the passage shown was chosen by the user, not only placed by the screen that opens. */
+    val spanChosen: Boolean get() = single && (following()?.from ?: stem) in placedOn
+
     /**
      * T15-R12: shows stem [to]. In « Un bout » the passage chosen stays the one on screen: same start, same end on the
      * new stem. Looking writes nothing: a piece [to] already had stays as it is under it, until a gesture ([settle]).
@@ -340,6 +346,7 @@ class CutModel(
     private fun place(now: CutPiece): Boolean {
         if (now == span) return false
         pushUndo()
+        placedOn = placedOn + stem
         settle(now)
         save()
         return true

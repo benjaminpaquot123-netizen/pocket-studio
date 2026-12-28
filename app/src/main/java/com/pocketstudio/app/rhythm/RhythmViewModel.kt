@@ -2913,6 +2913,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     internal class Renamed(val key: String, val old: String, val name: String, val step: Any?, val at: Long)
     internal var renamed: Renamed? = null
     internal var renames = 0
+    /** What the share going on gives back when it is cancelled (V2-041, V2-129). */
+    internal val shareKept = ShareKept()
 
     /** The studio voices last sent to the live engine (null: unknown, everything is sent). */
     internal var pushedVoices: Map<Int, PadVoice>? = null

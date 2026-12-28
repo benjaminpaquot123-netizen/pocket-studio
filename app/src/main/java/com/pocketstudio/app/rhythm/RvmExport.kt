@@ -580,6 +580,9 @@ internal fun RhythmViewModel.startExport(settings: ExportUi, share: Boolean) {
             exportHold?.end()
             padSamples.hold(emptyList(), p.tempoBpm)
             afterRender()
+            // Over, and not cancelled (that gave them back already): the name given stays, the one typed has served.
+            shareKept.rename = null
+            shareKept.typed = null
             exportCancelled = false
             exportJob = null
             com.pocketstudio.app.export.ExportRun.end(ending)
@@ -588,6 +591,8 @@ internal fun RhythmViewModel.startExport(settings: ExportUi, share: Boolean) {
 }
 
 internal fun RhythmViewModel.cancelExportBody() {
+    // V2-044: a share stopped is said; Mix's own export, or nothing left to stop, is not one.
+    val share = _export.value.sharing && (_export.value.running || exportJobLive || shareWaiting)
     exportCancelled = true
     running?.cancel()
     // Lot 1: whatever step it is in (waiting for the sounds, between two steps), the export stops now.
@@ -596,4 +601,8 @@ internal fun RhythmViewModel.cancelExportBody() {
     // (its files deleted, no share menu). A run with no job left (it died) is let go too.
     _export.value = if (!exportJobLive && !_takeSaving.value) _export.value.copy(running = false, stage = null, sharing = false)
     else _export.value.copy(sharing = false)
+    if (share) {
+        giveShareNameBack()
+        _notice.value = tr("Partage annulé.")
+    }
 }

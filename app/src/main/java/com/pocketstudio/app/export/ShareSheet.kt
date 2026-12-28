@@ -75,6 +75,7 @@ import com.pocketstudio.app.mixer.LIMITER_METER
 import com.pocketstudio.app.mixer.StripInfo
 import com.pocketstudio.app.rhythm.ExportFormat
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.app.rhythm.SharedName
 import com.pocketstudio.app.rhythm.stripSounds
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.DefaultNames
@@ -1194,6 +1195,17 @@ fun ShareSheetRoute(
     // Tour 9, F122: « Renommer aussi le projet », per project. F09, DIALOG-65: untouched, it follows the field: on
     // once a name is typed, off while the field shows the suggestion (the project keeps « Mon projet 1 »).
     var renameChoice by rememberSaveable(rhythmVm.projectId) { mutableStateOf<Boolean?>(null) }
+    // V2-129: a share cancelled, or a trip to the video, gives back the name typed for it, on the page as in the sheet opened again.
+    val back by rhythmVm.shareKept.back.collectAsStateWithLifecycle()
+    LaunchedEffect(back, rhythmVm.projectId) {
+        val kept = back ?: return@LaunchedEffect
+        if (kept.projectId == rhythmVm.projectId) {
+            edited = kept.name
+            renameChoice = kept.renameChoice
+        }
+        rhythmVm.shareKept.back.value = null
+    }
+    val typed = edited?.let { SharedName(rhythmVm.projectId, it, renameChoice) }
     val renameOn = shareRenameOn(renameChoice, typed = edited != null)
     val name = edited ?: initialShareName(project.name)
     // T5-8MES: the length Mix shows and sends (the default loop until one is picked), not a second count of its own.
@@ -1233,6 +1245,7 @@ fun ShareSheetRoute(
                 } else {
                     val clean = name.trim()
                     if (renameOn && shareRenamesProject(project.name, clean)) rhythmVm.renameProject(clean)
+                    rhythmVm.shareKept.typed = typed
                     edited = null
                     if (!page) close()
                     rhythmVm.shareSong(format, title = clean)
@@ -1268,6 +1281,8 @@ fun ShareSheetRoute(
                 val clean = name.trim()
                 // T12-81: this rename is part of the sharing too, no undo step of its own.
                 if (renameOn && shareRenamesProject(project.name, clean)) rhythmVm.renameForShare(clean)
+                // The project's own name shows by itself; one it did not take waits for the way back.
+                rhythmVm.shareKept.back.value = typed?.takeIf { rhythmVm.project.value.name != clean }
                 edited = null
                 if (!page) close()
                 video()

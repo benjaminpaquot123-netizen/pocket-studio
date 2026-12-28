@@ -230,4 +230,26 @@ class T1806MixTest {
         assertEquals(0, lane.loopSteps)
         assertEquals(0.7f, lane.values[4] ?: -1f, 1e-6f)
     }
+
+    // ---- V1-246
+
+    private fun emptySongError(simple: Boolean): String {
+        SettingsStore.update(app) { it.copy(simpleMode = simple) }
+        NativeEngine.sink = Clock(-1)
+        val vm = open(loopOf(1))
+        vm.setExportWhat(ExportWhat.Song)
+        vm.exportWav()
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100)) // [RhythmViewModel.export] follows on the main looper
+        return vm.export.value.error.orEmpty()
+    }
+
+    @Test
+    fun anEmptySongSendsToAnAreaTheModeSimpleHas() {
+        val said = emptySongError(simple = true)
+        assertFalse(said, "Structure" in said)
+        assertTrue(said, "Mon morceau" in said)
+    }
+
+    @Test
+    fun control_theModeProStillNamesStructure() = emptySongError(simple = false).let { assertTrue(it, "Structure" in it) }
 }

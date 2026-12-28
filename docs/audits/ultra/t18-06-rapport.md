@@ -1,12 +1,12 @@
 # T18-06 : rapport (Partage, courbes et volumes)
 
-Branche `eq/t18-06`, base `e7846a9319` (lot 49), puis quatre fusions : lot 84 `c3a3782653`, lot 86 `478972006a`, intégration `78733ee77a`, T18-05 `4852fe96fb`. Dernier code : `dfe897b7ae`.
-État : dix points tentés, dont un en partie (V2-041, l'annulation de la vidéo). Aucun bloqué, aucun « déjà fait » en entier.
+Branche `eq/t18-06`, base `e7846a9319` (lot 49), puis quatre fusions : lot 84 `c3a3782653`, lot 86 `478972006a`, intégration `78733ee77a`, T18-05 `4852fe96fb`. Dernier code : `fd75cc1f6c`.
+État : dix points tentés. Aucun en partie, aucun bloqué, aucun « déjà fait » en entier.
 
 ## Phrases d'acceptation et état
 | Défaut | Phrase | État |
 |---|---|---|
-| V2-041 | Je tape un nom, je partage puis j'annule : le morceau garde son ancien nom. | tenté ; **en partie** pour la vidéo (plus bas) |
+| V2-041 | Je tape un nom, je partage puis j'annule : le morceau garde son ancien nom. | tenté (partage et vidéo) |
 | V2-129 | Je tape un nom, je partage, je touche « Annuler » : le nom tapé est encore là. | tenté |
 | V2-044 | Je fais retour pendant « Je prépare ton morceau… » : un message dit que le partage est annulé. | tenté |
 | V2-040 | Je change le nom au partage : je vois en entier la phrase et l'interrupteur qui renomment le morceau. | tenté |
@@ -36,15 +36,17 @@ e421facd39 vert: T18-06 V2-030, an ambience says that the effect's curve goes (T
 c74fffd86f vert: T18-06 V1-246, an empty song sends to an area the mode Simple has (T1806MixTest#anEmptySongSendsToAnAreaTheModeSimpleHas)
 dfe897b7ae vert: T18-06 C18-rythme-83, one part exported leaves the whole song's live level alone (T1806NiveauPartieTest#exportingOnePartLeavesTheSongsLiveLevelAlone)
 927c52370b docs: T18-06 decisions
+9457ec07c9 docs: T18-06 report
+2209efcc3e docs: T18-06 report, the gravity word the pre-flight reads
+28329c34ff rouge: T18-06 V2-041, a video cancelled gives the song its name back (T1806VideoAnnuleeTest#aVideoCancelledGivesTheSongItsNameBack, #cancelledFromTheNotificationToo, #cancelledAtTheSecondTry)
+fd75cc1f6c vert: T18-06 V2-041, a video cancelled gives the song its name back (T1806VideoAnnuleeTest#aVideoCancelledGivesTheSongItsNameBack, #cancelledFromTheNotificationToo, #cancelledAtTheSecondTry)
+c1e377dea3 docs: T18-06 decisions, the video cancelled
 ```
 - Changé dans un commit vert : trois lignes de `T1806MixTest` (deux pour V2-010, une pour V2-030) lisaient `vm.notice` alors que ces messages passent par `vm.done`. Le rouge de V2-010 s'arrêtait avant cette ligne, sur la valeur de la Sortie.
 
-## En partie : la ligne voulue
-- **V2-041, vidéo.** Je tape un nom, je passe à « Vidéo », puis j'annule la vidéo : le morceau garde le nouveau nom. Il faut un fichier interdit, `app/src/main/java/com/pocketstudio/app/export/video/VideoSheet.kt`, ligne 291. Ligne voulue, à la place de `cancel = vm::cancel,` :
-  `cancel = { vm.cancel(); rhythmVm.giveShareNameBack() },`
-  (import `com.pocketstudio.app.rhythm.giveShareNameBack`), et retirer dans `RvmProjectName.kt`, `renameForShareBody`, la ligne `shareKept.rename = null`. Non essayé.
-
 ## À savoir
+- V2-041, vidéo : une première relecture neuve, sur `2209efcc3e`, a trouvé un grave : une vidéo annulée gardait le nouveau nom, ce que ce rapport disait « en partie ». Réparé depuis (`28329c34ff` rouge, `fd75cc1f6c` vert), sans toucher à `export/video`. Limite : si je retouche le morceau avant de lancer la vidéo, il garde le nouveau nom. Une vidéo réussie est simulée dans le test (pas d'encodeur H.264 ici).
+- Restes mineurs de cette relecture, non pris : un partage qui échoue ne rend pas un nom tapé que le morceau n'a pas pris (V2-129 ne parle que de l'annulation) ; le geste retour de V2-044 est lu dans `ShareSongUi.kt`, pas joué par un test, qui appelle `cancelExport()`.
 - V2-087 : la page « Partager » gardait déjà son choix après un envoi (test vert d'emblée, `theShareSheetKeepsItsVolumeAfterAShare`). Le défaut était dans la carte d'export du Mix.
 - V2-010 : un morceau fait à la main enregistré avant la règle des −6 dB revient à −6 dB, pas à 0 ; un morceau de l'assistant enregistré avant ce lot revient à −1 dB, la valeur habituelle de l'assistant. ↶ annule. Les courbes de volume ne sont pas remises (voisin rythme-297).
 - V2-030 : si les effets sont ouverts sans que les courbes du Mix soient connues, pas de question sur la courbe ; le message d'après le dit et ↶ la rend. La question avec la phrase de la courbe est prouvée par test, sans capture regardée.
@@ -56,19 +58,23 @@ dfe897b7ae vert: T18-06 C18-rythme-83, one part exported leaves the whole song's
 - Captures regardées en entier, non commitées : « Partager » à 480, 520 et 560 dp de haut, carte d'export à 500 dp (M4a, Flac). Pas essayé sur un téléphone.
 
 ## Vérifications
-- T1806 et anciens tests des fichiers touchés : 0 rouge. Deuxième série plus large (Mix, partage, effets, T1805, règles d'architecture) : 118 tests, 1 rouge, `ArchitectureRulesTest#oneSoundBrowser`. Il existait au départ : il refuse `rememberPadSoundPicker`, déjà dans `AppRoot.kt:6704` à `e7846a9319`, fichier que ce lot ne touche pas.
-- `:project-model:test` en entier : 0 rouge.
-- `garde-transverse.sh` : verte, 48 classes, 757 tests.
-- `selftest.sh` : vert sur `927c52370b` (même code que `dfe897b7ae`) : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, tous connus du banc.
+- T1806 et `RepRvmExportTest` sur `fd75cc1f6c` (à l'ordre des imports près) : 0 rouge. Avant le correctif de la vidéo : anciens tests des fichiers touchés, 0 rouge ; deuxième série plus large (Mix, partage, effets, T1805, règles d'architecture) : 118 tests, 1 rouge, `ArchitectureRulesTest#oneSoundBrowser`. Il existait au départ : il refuse `rememberPadSoundPicker`, déjà dans `AppRoot.kt:6704` à `e7846a9319`, fichier que ce lot ne touche pas.
+- Sur `c1e377dea3`, toutes les classes de test qui touchent le partage, le renommage ou la vidéo, plus `ArchitectureRulesTest` : 220 tests, 1 rouge (le même `oneSoundBrowser`), 1 sauté.
+- `:project-model:test` en entier : 0 rouge (sur `dfe897b7ae` ; `project-model` n'a pas changé depuis).
+- `garde-transverse.sh` : verte sur `fd75cc1f6c`, 48 classes, 757 tests.
+- `selftest.sh` : vert sur `c1e377dea3` (même code que `fd75cc1f6c`) : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, tous connus du banc.
 
 ## Tests
 tests: *T1806*
-fichiers: app/src/main/java/com/pocketstudio/app/export/ShareSheet.kt, app/src/main/java/com/pocketstudio/app/mixer/MixerScreen.kt, app/src/main/java/com/pocketstudio/app/mixer/QuickFx.kt, app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmAutomation.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmAutomationRecord.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmExport.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmInserts.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmMixer.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmProjectName.kt, app/src/test/java/com/pocketstudio/app/export/T1806NomEntierTest.kt, app/src/test/java/com/pocketstudio/app/export/T1806PartageAnnuleTest.kt, app/src/test/java/com/pocketstudio/app/mixer/T1806VolumeApresEnvoiTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/RepRvmExportTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/T1806MixTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/T1806NiveauPartieTest.kt, docs/decisions/t18-06.md, project-model/src/main/kotlin/com/pocketstudio/model/Project.kt, project-model/src/main/resources/i18n/ar/t18_06.json, project-model/src/main/resources/i18n/de/t18_06.json, project-model/src/main/resources/i18n/en/t18_06.json, project-model/src/main/resources/i18n/es/t18_06.json, project-model/src/main/resources/i18n/hi/t18_06.json, project-model/src/main/resources/i18n/id/t18_06.json, project-model/src/main/resources/i18n/it/t18_06.json, project-model/src/main/resources/i18n/ja/t18_06.json, project-model/src/main/resources/i18n/ko/t18_06.json, project-model/src/main/resources/i18n/nl/t18_06.json, project-model/src/main/resources/i18n/pl/t18_06.json, project-model/src/main/resources/i18n/pt-BR/t18_06.json, project-model/src/main/resources/i18n/tr/t18_06.json, project-model/src/main/resources/i18n/zh-CN/t18_06.json
+fichiers: app/src/main/java/com/pocketstudio/app/export/ShareSheet.kt, app/src/main/java/com/pocketstudio/app/mixer/MixerScreen.kt, app/src/main/java/com/pocketstudio/app/mixer/QuickFx.kt, app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmAutomation.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmAutomationRecord.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmExport.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmInserts.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmMixer.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmProjectName.kt, app/src/test/java/com/pocketstudio/app/export/T1806NomEntierTest.kt, app/src/test/java/com/pocketstudio/app/export/T1806PartageAnnuleTest.kt, app/src/test/java/com/pocketstudio/app/export/T1806VideoAnnuleeTest.kt, app/src/test/java/com/pocketstudio/app/mixer/T1806VolumeApresEnvoiTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/RepRvmExportTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/T1806MixTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/T1806NiveauPartieTest.kt, docs/decisions/t18-06.md, project-model/src/main/kotlin/com/pocketstudio/model/Project.kt, project-model/src/main/resources/i18n/ar/t18_06.json, project-model/src/main/resources/i18n/de/t18_06.json, project-model/src/main/resources/i18n/en/t18_06.json, project-model/src/main/resources/i18n/es/t18_06.json, project-model/src/main/resources/i18n/hi/t18_06.json, project-model/src/main/resources/i18n/id/t18_06.json, project-model/src/main/resources/i18n/it/t18_06.json, project-model/src/main/resources/i18n/ja/t18_06.json, project-model/src/main/resources/i18n/ko/t18_06.json, project-model/src/main/resources/i18n/nl/t18_06.json, project-model/src/main/resources/i18n/pl/t18_06.json, project-model/src/main/resources/i18n/pt-BR/t18_06.json, project-model/src/main/resources/i18n/tr/t18_06.json, project-model/src/main/resources/i18n/zh-CN/t18_06.json
 chemin: Partager, nom tapé puis « Annuler », nom du morceau | test: T1806PartageAnnuleTest#aShareCancelledGivesTheSongItsNameBack
 chemin: Partager, annulé, une autre retouche puis ↶ | test: T1806PartageAnnuleTest#anEditUndoneAfterTheCancelKeepsTheOldName
 chemin: Partager (page), nom tapé puis « Annuler » | test: T1806PartageAnnuleTest#theNameTypedIsStillThereOnThePage
 chemin: Partager (feuille rouverte), nom tapé puis « Annuler » | test: T1806PartageAnnuleTest#theNameTypedIsStillThereInTheSheetOpenedAgain
 chemin: Partager, retour de la vidéo | test: T1806PartageAnnuleTest#theNameTypedIsStillThereBackFromTheVideo
+chemin: Vidéo, nom tapé puis « Annuler » | test: T1806VideoAnnuleeTest#aVideoCancelledGivesTheSongItsNameBack
+chemin: Vidéo, « Annuler » de la notification | test: T1806VideoAnnuleeTest#cancelledFromTheNotificationToo
+chemin: Vidéo en échec, refaite puis annulée | test: T1806VideoAnnuleeTest#cancelledAtTheSecondTry
 chemin: « Je prépare ton morceau… », retour | test: T1806PartageAnnuleTest#aShareCancelledIsSaid
 chemin: Partager (page), petit écran, interrupteur du nom | test: T1806NomEntierTest#theSwitchIsWholeOnAShortPage
 chemin: Partager (page), téléphone, interrupteur du nom | test: T1806NomEntierTest#theSwitchIsWholeOnAPhonesPage

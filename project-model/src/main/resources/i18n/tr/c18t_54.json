@@ -1,1 +1,9 @@
-{}
+{
+  "La mesure %1$d était remplie : elle est remplacée par la mesure %2$d.": "%1$d. ölçü doluydu: yerine %2$d. ölçü geldi.",
+  "La note d'origine du son passe à %s, pour suivre tes notes.": "Sesin kök notası notalarına uymak için %s oldu.",
+  "La prise commence dans %d…": "Kayıt başlıyor: %d…",
+  "Les mesures %1$d et %2$d sont déjà pareilles : rien n'a changé.": "%1$d. ve %2$d. ölçüler zaten aynı: hiçbir şey değişmedi.",
+  "Mesure %1$d copiée dans la mesure %2$d.": "%1$d. ölçü %2$d. ölçüye kopyalandı.",
+  "Pas en rythme ? Décale la prise": "Ritimde değil mi? Kaydı kaydır",
+  "Ta prise est sur le pad %d.": "Kaydın %d numaralı pad'de."
+}

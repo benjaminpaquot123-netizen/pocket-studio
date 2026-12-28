@@ -350,7 +350,7 @@ internal fun XyPad(
         }
     }
     if (hint) {
-        Text(tr("Glisse le doigt pour triturer le son en direct. Deux touchers : retour au son de départ."),
+        Text(tr("Pose le doigt sur le point et glisse pour triturer le son en direct. Deux touchers : retour au son de départ."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
     }
 }

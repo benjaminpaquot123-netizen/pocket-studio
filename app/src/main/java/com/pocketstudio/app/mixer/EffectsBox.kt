@@ -501,9 +501,12 @@ private fun InsertEditor(ch: Int, slot: Int, ins: Insert, actions: MixerActions)
 private fun EffectPicker(ch: Int, inserts: List<Insert>, actions: MixerActions, added: (Int) -> Unit) {
     var notice by remember(ch) { mutableStateOf<String?>(null) }
     val full = freeInsertSlot(inserts) == null
+    // V2-074: with the last place taken, the effect goes to the first one left free (freeInsertSlot), not after the others.
+    val lastTaken = inserts.lastOrNull()?.effect.let { it != null && it != EffectType.NONE }
     Column(Modifier.fillMaxWidth().testTag("fx_picker_$ch"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             if (full) tr("%d effets au maximum sur ce son : retires-en un pour en ajouter un autre.", inserts.size)
+            else if (lastTaken) tr("La dernière place est prise : l'effet ajouté va à la première place libre.")
             else tr("Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre."),
             style = MaterialTheme.typography.bodySmall, color = if (full) Neon.Amber else Neon.TextSecondary,
         )

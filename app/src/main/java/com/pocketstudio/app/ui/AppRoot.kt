@@ -176,6 +176,7 @@ import com.pocketstudio.app.rhythm.refusedPassage
 import com.pocketstudio.app.rhythm.RhythmActions
 import com.pocketstudio.app.rhythm.RhythmScreen
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.app.rhythm.sayOnlyAChange
 import com.pocketstudio.app.rhythm.SampleTask
 import com.pocketstudio.app.rhythm.applyAcidFavorite
 import com.pocketstudio.app.rhythm.favoritesBackWith
@@ -5888,9 +5889,9 @@ internal fun trackSoundBrowser(vm: RhythmViewModel, project: com.pocketstudio.mo
         SoundBrowserUi(
             SoundCategories.PLAITS, SoundLibrary.PLAITS, favorites.plaits,
             current = (SoundLibrary.PLAITS + favorites.plaits).firstOrNull { it.sound == project.plaits.copy(level = it.sound.level, gain = it.sound.gain) }?.name,
-            pick = { vm.applyPlaits(SoundLibrary.PLAITS[it].sound.copy(level = project.plaits.level), SoundLibrary.PLAITS[it].name); vm.soundChosenOn(vm.selectedTrack.value); afterPick() },
+            pick = { vm.sayOnlyAChange { vm.applyPlaits(SoundLibrary.PLAITS[it].sound.copy(level = project.plaits.level), SoundLibrary.PLAITS[it].name) }; vm.soundChosenOn(vm.selectedTrack.value); afterPick() },
             // Round 1, n° 35: a kept sound comes back with its effects, named, renamed, never kept twice.
-            pickFavorite = { vm.applyPlaitsFavorite(it); afterPick() },
+            pickFavorite = { vm.sayOnlyAChange { vm.applyPlaitsFavorite(it) }; afterPick() },
             deleteFavorite = vm::deletePlaitsFavorite,
             random = { vm.randomPlaits(); vm.soundChosenOn(vm.selectedTrack.value) },
             save = { vm.savePlaitsFavorite() },
@@ -5906,8 +5907,8 @@ internal fun trackSoundBrowser(vm: RhythmViewModel, project: com.pocketstudio.mo
             // T17-95: a real instrument, a sample or the 808 plays: the synth's patch under it (its fallback) is not ticked.
             current = if (project.synthEngine == com.pocketstudio.model.InstrumentTrack.ENGINE_SYNTH && project.instrument == null)
                 SoundLibrary.synthShown(project.synth, favorites.synth) else null,
-            pick = { vm.applySynthPreset(SoundLibrary.SYNTH[it].sound, name = SoundLibrary.SYNTH[it].name); afterPick() },
-            pickFavorite = { vm.applySynthFavorite(it); afterPick() },
+            pick = { vm.sayOnlyAChange { vm.applySynthPreset(SoundLibrary.SYNTH[it].sound, name = SoundLibrary.SYNTH[it].name) }; afterPick() },
+            pickFavorite = { vm.sayOnlyAChange { vm.applySynthFavorite(it) }; afterPick() },
             deleteFavorite = vm::deleteSynthFavorite,
             random = vm::randomSynth,
             save = { vm.saveSynthFavorite() },
@@ -6007,7 +6008,7 @@ private fun acidSoundBrowser(vm: RhythmViewModel, project: Project, favorites: c
     }?.name,
     // Tuning stays; the volume is the sound's calibrated one unless the user set their own.
     pick = { vm.applyAcidSound(SoundLibrary.withAcidPreset(SoundLibrary.ACID[it].sound, project.acid.sound)); afterPick() },
-    pickFavorite = { vm.applyAcidFavorite(it); afterPick() },
+    pickFavorite = { vm.sayOnlyAChange { vm.applyAcidFavorite(it) }; afterPick() },
     deleteFavorite = vm::deleteAcidFavorite,
     random = vm::randomAcid,
     save = { vm.saveAcidFavorite() },

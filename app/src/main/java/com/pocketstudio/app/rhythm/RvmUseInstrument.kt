@@ -60,3 +60,11 @@ internal fun RhythmViewModel.use808Body(id: Int) {
     releaseUnusedFonts()
     freeMulti()
 }
+
+/** A sound touched in the list ([pick]): the one in place changes nothing, so it announces no new sound (V1-241). */
+internal fun RhythmViewModel.sayOnlyAChange(pick: () -> Unit) {
+    val before = project.value
+    val said = done.value
+    pick()
+    if (project.value == before && done.value != said) dismissDone()
+}

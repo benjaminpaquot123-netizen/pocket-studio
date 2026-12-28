@@ -69,6 +69,16 @@ class C18t54CopyBarTest {
         assertFalse("nothing was replaced: $said", said!!.contains("remplacé"))
     }
 
+    /** « déjà pareilles » does not stay beside the copy written next. */
+    @Test
+    fun aRealCopyTakesTheOldWordAway() {
+        val vm = twoBars(filled = false)
+        vm.copyAcidPage(0, 0)
+        assertNotNull("control: nothing changed is said", vm.notice.value)
+        vm.copyAcidPage(0, 1)
+        assertEquals(null, vm.notice.value)
+    }
+
     @Test
     fun copyingShowsTheBarCopiedTo() {
         compose.setContent {

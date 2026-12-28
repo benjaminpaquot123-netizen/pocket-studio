@@ -129,7 +129,7 @@ fun songChordsUi(p: Project, tried: RhythmViewModel.ChordTry?, english: Boolean)
  */
 internal var chordsAppliedAt by mutableLongStateOf(0L)
 
-private const val CHORDS_AWAITED_MS = 60_000L
+private const val CHORDS_AWAITED_MS = 5 * 60_000L
 
 /** « Accords du morceau » over the screen, wired to [vm]; closing it without « Appliquer » gives the song back. */
 @Composable

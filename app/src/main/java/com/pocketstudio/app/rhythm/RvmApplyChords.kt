@@ -10,7 +10,11 @@ internal fun RhythmViewModel.applyChordsBody() {
     val before = chordBefore ?: return
     val tried = _chordTry.value
     endChordTrial()
-    if (project.value == before) return
+    if (project.value == before) {
+        // V1-133: the chords the song already has: nothing to undo, but never a sheet that closes without a word.
+        _notice.value = tr("Accords du morceau") + " : " + tr("déjà en place")
+        return
+    }
     session.commitQuietEdits(before, chordDepth)
     val p = project.value
     val english = com.pocketstudio.app.settings.SettingsStore.state.value.englishNotes

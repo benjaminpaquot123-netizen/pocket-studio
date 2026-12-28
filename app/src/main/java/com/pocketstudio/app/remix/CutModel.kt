@@ -108,7 +108,7 @@ class CutModel(
     private fun SongCuts.withPlaced(): SongCuts = projectPlaced.stems.fold(this) { all, placed ->
         val s = all.of(placed.stem) ?: StemCuts(placed.stem, Cuts.whole(frames))
         val theirs = if (s.pieces == Cuts.whole(frames)) emptyList() else s.pieces
-        val room = placed.pieces.filter { p -> theirs.none { it.start < p.end && p.start < it.end } }
+        val room = placed.pieces.filter { p -> theirs.none { it.start < p.end && p.start < it.end } }.take(Cuts.MAX_PIECES - theirs.size)
         val pieces = if (room.isEmpty()) s.pieces else Cuts.ordered(theirs + room)
         val ticked = s.chosen.mapNotNull { s.pieces.getOrNull(it) } + placed.chosen.mapNotNull { placed.pieces.getOrNull(it) }
         all.with(s.copy(
@@ -399,6 +399,7 @@ class CutModel(
      * stays in the workshop as it is, name and colour.
      */
     private fun settle(now: CutPiece) {
+        if (spanChosen) placedOn = placedOn + stem  // a passage chosen on another stem stays chosen here
         if (following() != null) {
             cuts.of(stem)?.span?.id?.takeIf { it.isNotEmpty() }?.let {
                 shelf?.free(setId, it)
@@ -657,6 +658,14 @@ class CutModel(
         }
     }
 
+    /** V1-035: the pieces shown were chosen in the « Coupes » menu: asked for from then on, though they are where the screen had put them. */
+    fun askForPieces() {
+        val s = stemCuts()
+        if (s.pieces.none { it.placed() }) return
+        cuts = cuts.with(s.copy(pieces = s.pieces.map { if (it.placed()) it.wanted() else it }))
+        save()
+    }
+
     fun toggleChosen(i: Int) {
         if (i !in pieces.indices) return
         val p = pieces[i]
@@ -833,7 +842,10 @@ class CutModel(
         movingFrom = null
         movedTo = null
         undoBefore = emptyList()
-        if (moved) save()
+        if (moved) {
+            if (edge != null) placedOn = placedOn + stem
+            save()
+        }
         moved = false
         return edge
     }

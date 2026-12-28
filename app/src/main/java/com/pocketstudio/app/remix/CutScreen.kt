@@ -384,7 +384,9 @@ fun CutScreen(
         // C18-remix-152: no piece at all (the last one was taken back for « Un bout ») is nothing to come back to.
         val back = model.single && model.cutYet && model.auto == mode && model.pieces.isNotEmpty()
         model.mode = mode
-        if (!back) autoCut(mode) else note = stopText(mode, model.pieces.map { it.start until it.end }, ui.frames)
+        if (!back) return autoCut(mode)
+        model.askForPieces()
+        note = stopText(mode, model.pieces.map { it.start until it.end }, ui.frames)
     }
 
     CompositionLocalProvider(LocalFolding provides false) {
@@ -444,6 +446,8 @@ fun CutScreen(
             // screen at a normal font, from the moment the passage is the user's: until then the tools, the stems and
             // « Vue d'ensemble » keep the place the left thumb finds them at on arrival (CMA-03), the sends come after them.
             val sendsPinned = !wide && (cramped || (model.single && (bigText || !foldOverview || model.spanChosen)))
+            // « Un bout » leaves « Pince pour zoomer » over its curve wherever the curve still shows whole over the sends.
+            val pinchOnTop = model.single && maxHeight >= 500.dp
             val curveHeight = (maxHeight - if (bigText) 380.dp else 368.dp).coerceIn(120.dp, 180.dp)
             val tightCurve = (maxHeight - 560.dp).coerceIn(120.dp, 140.dp)
             // Tour 7, lot 2 D3: in « Un bout » at a normal font the instruction is read on top, out of the send bar below.
@@ -481,13 +485,13 @@ fun CutScreen(
                     else if (!foldOverview) CutOverview(model, view, levels, Modifier.fillMaxWidth().height(OVERVIEW_HEIGHT))
                     else if (!bigText) Spacer(Modifier.height(OVERVIEW_HEIGHT))
                     if (hintOnTop) SpanHint()
-                    else if (!squeezed) Row(verticalAlignment = Alignment.CenterVertically) {
+                    else if (!squeezed || pinchOnTop) CappedText(capped) { Row(verticalAlignment = Alignment.CenterVertically) {
                         // « Un bout » numbers its bars on the curve's ruler: no « Mes. 3 à 8 » above it.
                         if (model.single) Spacer(Modifier.weight(1f))
                         else SectionLabel(shownPart(model, view), modifier = Modifier.weight(1f).testTag("cut_part"))
                         Text(tr("Pince pour zoomer"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary, maxLines = 1, softWrap = false,
                             modifier = Modifier.onGloballyPositioned { pinch = said.at(it) }.then(if (hint?.shown == true && !beside) Modifier.unseen() else Modifier))
-                    }
+                    } }
                     // « Un bout »: no list of pieces, the curve takes the room (taller bars to grab).
                     val zoom = when {
                         // Lot CODE-REMIX (v36), D1: on a 360 dp phone (~680 dp for the cut) « Boucle » came 14 dp under the
@@ -523,6 +527,8 @@ fun CutScreen(
                         if (model.single && bigText) AutoRow(model, finding, onUndo = ::takeBack, onAuto = { pick(it) })
                         if (model.single && !bigText) StemChips(model, top = 0.dp) { note = null; actions.stop() }
                         if (foldOverview || squeezed) OverviewFold { CutOverview(model, view, levels, it) }
+                        // The tightest room has no line for it over the curve: read with the song's name.
+                        if (squeezed && !pinchOnTop) Text(tr("Pince pour zoomer"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary)
                         if (cramped) SongLine(ui)
                         if (model.single && !sendsPinned) SendBar(model, actions, work, Modifier.padding(bottom = 12.dp)) { SpanUpdate(model, shelfNow, actions) }
                     }
@@ -1142,14 +1148,20 @@ private fun spanUse(model: CutModel, shelf: com.pocketstudio.model.CutShelf, act
     // whatever the pads play since.
     val kept = piece.uses.filterNot { it.kind == PieceUse.PAD && it.pad >= 0 }.associateBy { "$key/${it.kind}/${it.part}" }
     val here = CutVisits.PadBounds(emptySet(), sp.start, sp.end)
+    // Put there again, from the workshop: the part plays the piece as it is now.
+    val work = actions.state.collectAsState()
+    val put by remember(work) { derivedStateOf { work.value.landed } }
+    val landed = put?.takeIf {
+        it.kind == Landing.Kind.TRACK && it.sel.setId == model.setId && it.sel.stem == model.stem && it.sel.startFrame == sp.start && it.sel.endFrame == sp.end
+    }?.let { "$key/${PieceUse.TRACK}/${it.part}" }
     androidx.compose.runtime.SideEffect {
         val now = base.copy(pads = pads.toSet())
         if (known[key] != now) known[key] = now
         known.keys.filter { it.startsWith("$key/") && it !in kept }.forEach(known::remove)
-        kept.keys.filter { it !in known }.forEach { known[it] = here }
+        kept.keys.filter { it !in known || (it == landed && known[it] != here) }.forEach { known[it] = here }
     }
     val moved = sp.start != base.start || sp.end != base.end
-    return SpanUse(key, piece.uses.map { it.label() }, pads, moved, kept.filterKeys { (known[it] ?: here) != here }.values.map { it.label() })
+    return SpanUse(key, piece.uses.map { it.label() }, pads, moved, kept.filterKeys { it != landed && (known[it] ?: here) != here }.values.map { it.label() })
 }
 
 /** « 2 mesures · 0:04.2 » (or « 9 temps · … »): the length of « Un bout », in beats or bars first when it holds whole ones. */

@@ -18,9 +18,6 @@ import kotlin.coroutines.EmptyCoroutineContext
 
 /** Lot T18-03: the cut screen on the room a short phone leaves it under the app's bars, and what is seen of it. */
 internal object T1803Kit {
-    /** The rooms of a short phone, « width x height x text »: 130 % and very large, as docs/audits/ultra/t18-03-rapport.md says. */
-    val ROOMS = listOf(Triple(360, 450, 1.3f), Triple(411, 450, 1.3f), Triple(360, 430, 2f), Triple(411, 430, 2f))
-
     @Composable
     fun Screen(actions: StemBoardActions, model: CutModel, heightDp: Int, scale: Float, widthDp: Int) {
         val d = LocalDensity.current

@@ -52,6 +52,7 @@ dfe897b7ae vert: T18-06 C18-rythme-83, one part exported leaves the whole song's
 - V1-246 : les autres textes qui nomment « Structure » ont été relus. `Welcome.kt`, `MixerScreen.kt`, `TimelineScreen.kt`, `AudioTracksScreen.kt`, `Glossary.kt` et le guide regardent déjà le mode. `RvmFreeze.kt:37` et `:102` ne le regardent pas, mais « Geler » n'est pas proposé en Simple (`AppRoot.kt:2664`).
 - Textes : `t18_06.json`, 14 langues, traductions non relues par des locuteurs.
 - Anciens tests : `RepRvmExportTest#anOlderEditUndoneKeepsTheSharedName` défait maintenant le tempo pendant le partage, plus après : « Je tape un nom, je partage puis j'annule : le morceau garde son ancien nom. » (V2-041) dit la suite, prouvée par `T1806PartageAnnuleTest#anEditUndoneAfterTheCancelKeepsTheOldName`. Aucun retiré.
+- Gravité : la fiche dit « gêne » pour les dix ; le pré-vol n'accepte pas ce mot, les lignes « corrige: » disent donc « moyen », comme T18-05.
 - Captures regardées en entier, non commitées : « Partager » à 480, 520 et 560 dp de haut, carte d'export à 500 dp (M4a, Flac). Pas essayé sur un téléphone.
 
 ## Vérifications
@@ -86,13 +87,13 @@ chemin: Enregistrer un réglage sur une boucle de 8 mesures | test: T1806MixTest
 chemin: Enregistrer un réglage pendant le morceau | test: T1806MixTest#aGestureInTheSongTakesTheLengthOfThePartHeard
 chemin: Mode Simple, exporter un morceau vide | test: T1806MixTest#anEmptySongSendsToAnAreaTheModeSimpleHas
 chemin: Exporter une seule partie, niveau du direct | test: T1806NiveauPartieTest#exportingOnePartLeavesTheSongsLiveLevelAlone
-corrige: V2-041 | gravité: gêne
-corrige: V2-129 | gravité: gêne
-corrige: V2-044 | gravité: gêne
-corrige: V2-040 | gravité: gêne
-corrige: V2-087 | gravité: gêne
-corrige: V2-010 | gravité: gêne
-corrige: V2-030 | gravité: gêne
-corrige: V2-116 | gravité: gêne
-corrige: V1-246 | gravité: gêne
-corrige: C18-rythme-83 | gravité: gêne
+corrige: V2-041 | gravité: moyen
+corrige: V2-129 | gravité: moyen
+corrige: V2-044 | gravité: moyen
+corrige: V2-040 | gravité: moyen
+corrige: V2-087 | gravité: moyen
+corrige: V2-010 | gravité: moyen
+corrige: V2-030 | gravité: moyen
+corrige: V2-116 | gravité: moyen
+corrige: V1-246 | gravité: moyen
+corrige: C18-rythme-83 | gravité: moyen

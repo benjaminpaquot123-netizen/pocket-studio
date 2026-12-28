@@ -42,8 +42,12 @@ class C18t54ChordsShownTest {
 
     private val app: Application = ApplicationProvider.getApplicationContext()
 
+    /** False: another page is on the screen (the notes page has « Accords du morceau » too). */
+    private var onSong by mutableStateOf(true)
+
     /** The page left lower than its chords, with the sheet open over it. */
-    private fun shown(): RhythmViewModel {
+    private fun shown(page: Boolean = true): RhythmViewModel {
+        onSong = page
         File(app.filesDir, "projects").deleteRecursively()
         val vm = RhythmViewModel(app)
         vm.addSongPart(0)
@@ -55,7 +59,7 @@ class C18t54ChordsShownTest {
         compose.setContent {
             PocketStudioTheme {
                 Box {
-                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                    if (onSong) Column(Modifier.verticalScroll(rememberScrollState())) {
                         Spacer(Modifier.height(1500.dp))
                         SongChordsStrip(listOf("A" to listOf("Do"))) {}
                         Spacer(Modifier.height(1500.dp))
@@ -65,7 +69,7 @@ class C18t54ChordsShownTest {
             }
         }
         compose.waitForIdle()
-        compose.onNodeWithTag("song_chords").assertIsNotDisplayed()
+        if (page) compose.onNodeWithTag("song_chords").assertIsNotDisplayed()
         return vm
     }
 
@@ -81,6 +85,23 @@ class C18t54ChordsShownTest {
         touch("song_chords_apply")
         assertTrue("control: said: ${vm.done.value}", vm.done.value.orEmpty().isNotEmpty())
         compose.onNodeWithTag("song_chords").assertIsDisplayed()
+    }
+
+    /** Applied from the notes page: the song's page, opened next, shows them. */
+    @Test
+    fun theChordsAppliedFromAnotherPageAreShownOnceBackOnTheSong() {
+        shown(page = false)
+        touch("song_progression_Sad")
+        touch("song_chords_apply")
+        onSong = true
+        compose.waitForIdle()
+        compose.onNodeWithTag("song_chords").assertIsDisplayed()
+        // Once: the page opened again later stays where it opens.
+        onSong = false
+        compose.waitForIdle()
+        onSong = true
+        compose.waitForIdle()
+        compose.onNodeWithTag("song_chords").assertIsNotDisplayed()
     }
 
     /** Witness: chords given up move nothing. */

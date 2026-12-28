@@ -20,6 +20,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -36,8 +38,10 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -118,6 +122,9 @@ fun songChordsUi(p: Project, tried: RhythmViewModel.ChordTry?, english: Boolean)
     )
 }
 
+/** Counts the « Appliquer à tout le morceau » of this run: [SongChordsStrip] comes into view at each one (V1-133). */
+private var chordsApplied by mutableIntStateOf(0)
+
 /** « Accords du morceau » over the screen, wired to [vm]; closing it without « Appliquer » gives the song back. */
 @Composable
 fun SongChordsRoute(vm: RhythmViewModel, close: () -> Unit) {
@@ -129,7 +136,7 @@ fun SongChordsRoute(vm: RhythmViewModel, close: () -> Unit) {
         ui,
         SongChordsActions(
             tryProgression = vm::tryProgression, tryChord = vm::tryChord, setFollow = vm::setFollowsChords,
-            apply = { vm.applyChords(); close() }, cancel = { vm.cancelChords(); close() },
+            apply = { vm.applyChords(); close(); chordsApplied++ }, cancel = { vm.cancelChords(); close() },
         ),
         close = { vm.cancelChords(); close() },
     )
@@ -263,8 +270,12 @@ private fun PartChords(part: ChordPartUi, choices: List<Pair<Int, String>>, acti
 @Composable
 internal fun SongChordsStrip(parts: List<Pair<String, List<String>>>, sizes: List<Int> = List(parts.size) { 1 }, open: () -> Unit) {
     val shape = RoundedCornerShape(12.dp)
+    // V1-133: the chords just applied are shown, wherever the page was left.
+    val inView = remember { BringIntoViewRequester() }
+    val seen = remember { chordsApplied }
+    LaunchedEffect(chordsApplied) { if (chordsApplied != seen) inView.bringIntoView() }
     Column(
-        Modifier.fillMaxWidth().background(Neon.Surface, shape).border(1.dp, Neon.Outline, shape)
+        Modifier.fillMaxWidth().bringIntoViewRequester(inView).background(Neon.Surface, shape).border(1.dp, Neon.Outline, shape)
             .clickable(role = Role.Button, onClickLabel = tr("Accords du morceau"), onClick = open).padding(10.dp).testTag("song_chords"),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {

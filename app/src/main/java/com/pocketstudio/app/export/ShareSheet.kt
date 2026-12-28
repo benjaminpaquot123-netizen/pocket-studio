@@ -570,9 +570,11 @@ fun ShareSheetContent(
             // Tour 9 (base-rouges2): the switch row is 48 dp tall; under the name it pushed « Longueur de la boucle » out of
             // a small phone's sight (« partager » took a scroll, budget 3 touches, G1). It sits under the loop's length now;
             // the label of the name field above still says whether the project is renamed.
+            // V2-040: one line whole or not at all (the pinned formats cut it in two); once another name is typed, it comes
+            // right under that name, before what is only read.
             val renameRow: @Composable () -> Unit = {
                 Row(
-                    Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                    Modifier.layoutId(WHOLE_LINE).fillMaxWidth().heightIn(min = 48.dp)
                         .toggleable(value = ui.renameProject, role = Role.Switch, onValueChange = actions.renameProject)
                         .testTag("share_rename_project"),
                     verticalAlignment = Alignment.CenterVertically,
@@ -587,7 +589,8 @@ fun ShareSheetContent(
                     Switch(checked = ui.renameProject, onCheckedChange = null, modifier = Modifier.padding(start = 8.dp))
                 }
             }
-            if (!canRename) sentence?.invoke(Modifier)
+            val nameTyped = canRename && ui.name.trim() != initialShareName(ui.projectName.orEmpty())
+            if (!canRename) sentence?.invoke(Modifier) else if (nameTyped) renameRow()
             if (cramped) FormatChips(ui, actions, simple)
             // How long it lasts, and one last listen (the saturation is checked while it plays).
             // Tour 8, R (seat 3a #64): one line whole or not at all; the edge cut it under the clock (hi, 130 %) and
@@ -681,7 +684,7 @@ fun ShareSheetContent(
                     }
                 }
             }
-            if (canRename) renameRow()
+            if (canRename && !nameTyped) renameRow()
             // Audit ultra round 3 (n° 10, seats A d 3, F b 26): the target chosen here, where the song leaves (it was only
             // said, « se règle dans Mix », and only once set there). The same setting as Mix's. Pro keeps it above the checks.
             // Tour 7 lot 5 D3: the same plain target chips in both modes (Pro's LUFS stay in Mix and under « détails »).

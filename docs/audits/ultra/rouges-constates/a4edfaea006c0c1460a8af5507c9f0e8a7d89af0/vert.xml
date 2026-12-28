@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.C18t78FantomeTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-25T09:45:55.014Z" hostname="vm" time="7.614">
+  <properties/>
+  <testcase name="aVoiceFollowsItsPartWhenTheDrumsBeforeItGrow" classname="com.pocketstudio.app.rhythm.C18t78FantomeTest" time="0.55"/>
+  <testcase name="aDeletedFrozenInstrumentIsNoLongerHeard" classname="com.pocketstudio.app.rhythm.C18t78FantomeTest" time="0.711"/>
+  <testcase name="aVoiceFollowsItsPartWhenATakeMakesRoomBeforeIt" classname="com.pocketstudio.app.rhythm.C18t78FantomeTest" time="6.348"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

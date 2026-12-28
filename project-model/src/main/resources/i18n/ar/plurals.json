@@ -220,5 +220,11 @@
   "%1$d pistes sur %2$d|many": "المسارات: %1$d من %2$d",
   "cases à vider : %s|two": "خانتان يجب إفراغهما: %s",
   "cases à vider : %s|few": "خانات يجب إفراغها: %s",
-  "cases à vider : %s|many": "خانات يجب إفراغها: %s"
+  "cases à vider : %s|many": "خانات يجب إفراغها: %s",
+  "Il manque %d pads dans ta prise : leurs fichiers sont illisibles.|two": "ينقص بادان من تسجيلك: لا يمكن قراءة ملفيهما.",
+  "Il manque %d pads dans ta prise : leurs fichiers sont illisibles.|few": "تنقص %d بادات من تسجيلك: لا يمكن قراءة ملفاتها.",
+  "Il manque %d pads dans ta prise : leurs fichiers sont illisibles.|many": "ينقص %d بادًا من تسجيلك: لا يمكن قراءة ملفاتها.",
+  "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.|two": "ينقص تسجيلان قديمان: لم يعد ملفاهما على الهاتف.",
+  "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.|few": "تنقص %d تسجيلات قديمة: لم تعد ملفاتها على الهاتف.",
+  "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.|many": "ينقص %d تسجيلًا قديمًا: لم تعد ملفاتها على الهاتف."
 }

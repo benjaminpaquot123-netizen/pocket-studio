@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.C18t13RemixMorceauBougeTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-25T00:51:04.989Z" hostname="vm" time="7.488">
+  <properties/>
+  <testcase name="aPartLengthenedBeforeWhileSingingKeepsTheVoiceOnItsPart" classname="com.pocketstudio.app.C18t13RemixMorceauBougeTest" time="1.61"/>
+  <testcase name="control_aPartInsertedOnceTheTakeIsPlacedMovesTheVoiceWithItsPart" classname="com.pocketstudio.app.C18t13RemixMorceauBougeTest" time="1.499"/>
+  <testcase name="aPartInsertedBeforeWhileSingingKeepsTheVoiceOnItsPart" classname="com.pocketstudio.app.C18t13RemixMorceauBougeTest" time="1.464"/>
+  <testcase name="control_theSongUntouchedTheVoiceIsOnItsPart" classname="com.pocketstudio.app.C18t13RemixMorceauBougeTest" time="1.456"/>
+  <testcase name="aPartRemovedBeforeWhileSingingKeepsTheVoiceOnItsPart" classname="com.pocketstudio.app.C18t13RemixMorceauBougeTest" time="1.452"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before C18t13RemixMorceauBougeTest.aPartLengthenedBeforeWhileSingingKeepsTheVoiceOnItsPart
+BenchPristine: Compose's state pump revived before C18t13RemixMorceauBougeTest.control_aPartInsertedOnceTheTakeIsPlacedMovesTheVoiceWithItsPart
+BenchPristine: Compose's state pump revived before C18t13RemixMorceauBougeTest.aPartInsertedBeforeWhileSingingKeepsTheVoiceOnItsPart
+BenchPristine: Compose's state pump revived before C18t13RemixMorceauBougeTest.control_theSongUntouchedTheVoiceIsOnItsPart
+BenchPristine: Compose's state pump revived before C18t13RemixMorceauBougeTest.aPartRemovedBeforeWhileSingingKeepsTheVoiceOnItsPart
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -6,13 +6,16 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.audioPlays
 import com.pocketstudio.model.copySceneWithVoicesTo
 import com.pocketstudio.model.duplicateSongPart
 import com.pocketstudio.model.firstEmptyScene
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.sceneSteps
 import com.pocketstudio.model.sceneTitle
 import com.pocketstudio.model.insertSongPart
 import com.pocketstudio.model.moveSongPart
+import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.removeSongPart
 import com.pocketstudio.model.renameScene
 import com.pocketstudio.model.songEndPlace
@@ -24,11 +27,65 @@ import com.pocketstudio.model.switchScene
 import com.pocketstudio.model.withSongRepeats
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlin.math.ceil
 
 // Places of the song. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
-/** Scene [scene] added at the end of the song (before its « Fin », which stays last: tour 11, G4). */
-internal fun RhythmViewModel.addSongPartBody(scene: Int) = insertSongPart(project.value.songEndPlace(), scene)
+/**
+ * Scene [scene] added at the end of the song (before its « Fin », which stays last: tour 11, G4). V1-028: a voice
+ * recorded over it is heard whole: the part comes with the passes the voice needs, unless the song has it whole
+ * already. No song yet and another part asked for: the part shown, with its voice, stays first.
+ */
+internal fun RhythmViewModel.addSongPartBody(scene: Int) {
+    val p = project.value
+    val sungFirst = p.scene.takeIf { p.song.isEmpty() && it != scene && p.voicePasses(it) > 0 }
+    val passes = p.voicePasses(scene)
+    if (sungFirst == null && passes <= 1) insertSongPart(p.songEndPlace(), scene)
+    else insertParts(p.songEndPlace()) { q, at ->
+        val first = if (sungFirst == null) q else q.withPasses(at, sungFirst, q.voicePasses(sungFirst))
+        first.withPasses(at + first.song.size - q.song.size, scene, passes)
+    }
+}
+
+/** Passes of scene [scene] that let every voice recorded over it be heard whole (0: none, or all heard whole in the song already). */
+private fun Project.voicePasses(scene: Int): Int {
+    val steps = sceneSteps(scene).coerceAtLeast(1)
+    return audioTracks.maxOfOrNull { t ->
+        val clip = t.clip?.takeIf { it.once && !it.song && it.belongsTo(scene) } ?: return@maxOfOrNull 0
+        val need = clip.start + clip.steps(tempoBpm) + clip.offsetMs / 1000.0 * tempoBpm / 15.0
+        if (hearsWhole(t.id, need)) 0 else ceil(need / steps - 0.001).toInt().coerceAtLeast(1)
+    } ?: 0
+}
+
+/** The song plays audio track [id] for [need] steps without a cut: in one part, or in parts that carry it on. */
+private fun Project.hearsWhole(id: Int, need: Double): Boolean {
+    var heard = 0
+    return song.any { part ->
+        val from = part.fromBars(SongPart.audio(id)) * stepsPerBar
+        heard = if (!audioPlays(id, part) || (from > 0 && from != heard)) 0 else from + partSteps(part)
+        heard >= need - 0.01
+    }
+}
+
+/** Scene [scene] at place [at], played [passes] times (once at least); past a part's longest, the next ones carry the voices on. */
+private fun Project.withPasses(at: Int, scene: Int, passes: Int): Project {
+    val bars = (sceneSteps(scene) / stepsPerBar).coerceAtLeast(1)
+    var p = this
+    var done = 0
+    while (done < passes.coerceAtLeast(1)) {
+        val place = at + p.song.size - song.size
+        val next = p.insertSongPart(place, scene)
+        if (next.song == p.song) break  // the song is full
+        val n = (passes - done).coerceIn(1, SongPart.MAX_REPEATS)
+        p = next.withSongRepeats(place, n)
+        if (done > 0) {
+            val carried = p.audioTracks.filter { t -> t.clip?.let { it.once && !it.song && it.belongsTo(scene) } == true }.associate { SongPart.audio(it.id) to done * bars }
+            p = p.copy(song = p.song.mapIndexed { i, part -> if (i == place) part.copy(from = part.from + carried) else part })
+        }
+        done += n
+    }
+    return p
+}
 
 /**
  * Audit ultra round 1, n° 24 (seat B b: « seulement A », no way to a part B in the Mode simple): a new part at
@@ -101,7 +158,10 @@ internal fun RhythmViewModel.freshPartName(p: Project, target: Int): String {
 }
 
 /** Scene [scene] played once at place [at] of the song (one undo step). */
-internal fun RhythmViewModel.insertSongPartBody(at: Int, scene: Int) {
+internal fun RhythmViewModel.insertSongPartBody(at: Int, scene: Int) = insertParts(at) { p, place -> p.insertSongPart(place, scene) }
+
+/** The parts [insert] puts at place [at] of the song, in one undo step; the export and the play head follow. */
+private fun RhythmViewModel.insertParts(at: Int, insert: (Project, Int) -> Project) {
     if (heldByVoiceTake()) return
     if (project.value.song.size >= SongPart.MAX_PARTS) {
         _notice.value = tr("Le morceau a déjà %d parties : retires-en une pour en ajouter une autre.", SongPart.MAX_PARTS)
@@ -110,11 +170,12 @@ internal fun RhythmViewModel.insertSongPartBody(at: Int, scene: Int) {
     val place = at.coerceIn(0, project.value.song.size)
     val following = songPlaying()
     val before = project.value.song
-    session.edit { it.insertSongPart(place, scene) }
+    session.edit { insert(it, place) }
     if (project.value.song == before) return  // refused (a scene no longer there): nothing moved
-    followExportPart(before) { k -> songIndexAfterInsert(k, place) }
+    val added = project.value.song.size - before.size
+    followExportPart(before) { k -> (1..added).fold(k) { i, _ -> songIndexAfterInsert(i, place) } }
     // Playing: the part on now keeps playing; one inserted right after it comes next.
-    if (following) followSongEdit { i, explicit -> songIndexAfterInsert(i, place, explicit) }
+    if (following) followSongEdit { i, explicit -> (1..added).fold(i) { k, _ -> songIndexAfterInsert(k, place, explicit) } }
 }
 
 internal fun RhythmViewModel.dismissDoneBody() {

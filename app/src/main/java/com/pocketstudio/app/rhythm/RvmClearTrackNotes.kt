@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.map
  * follow ([com.pocketstudio.model.LinkedNotes]), in the engine too.
  */
 internal fun RhythmViewModel.editTrackNotes(key: String?, id: Int, transform: (NoteClip) -> NoteClip) {
+    val root = sampledRoot(id)
     session.edit(key) { p ->
         if (p.instrumentTracks.none { it.id == id }) p
         else com.pocketstudio.model.LinkedNotes.sync(p, p.withTrack(p.track(id).let { it.copy(notes = transform(it.notes)) }.sanitized()), id)
@@ -23,7 +24,18 @@ internal fun RhythmViewModel.editTrackNotes(key: String?, id: Int, transform: (N
         pushNotes(project.value.track(it).notes, it)
         followRoots(it)
     }
+    // V1-084: the notes moved the sound's own root note ([com.pocketstudio.model.withFittedSampleRoots]): said, never silently.
+    val now = sampledRoot(id)
+    if (root != null && now != null && now != root) {
+        val english = com.pocketstudio.app.settings.SettingsStore.state.value.englishNotes
+        _notice.value = tr("La note d'origine du son passe à %s, pour suivre tes notes.", com.pocketstudio.model.RootNote.name(now, english))
+    }
 }
+
+/** The root note of the sound track [id] plays, when it is a recorded one. */
+private fun RhythmViewModel.sampledRoot(id: Int): Float? =
+    project.value.instrumentTracks.firstOrNull { it.id == id }
+        ?.takeIf { it.engine == com.pocketstudio.model.InstrumentTrack.ENGINE_SAMPLED && it.sampled.file != null }?.sampled?.root
 
 /** Empties track [id]'s notes in the scene shown (one undo step), whichever track is open. */
 internal fun RhythmViewModel.clearTrackNotesBody(id: Int) {

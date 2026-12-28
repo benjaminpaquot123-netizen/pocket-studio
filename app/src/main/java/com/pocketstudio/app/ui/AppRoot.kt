@@ -13,6 +13,7 @@ import com.pocketstudio.ui.ScaledBottomSheet
 import com.pocketstudio.ui.ScaledDialog
 import com.pocketstudio.ui.settleIn
 
+import com.pocketstudio.model.startBarsHeard
 import com.pocketstudio.model.guide.guideTracks
 import com.pocketstudio.model.partMarks
 import com.pocketstudio.model.i18n.tr
@@ -4530,6 +4531,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                         scene = project.scene,
                                         sceneTitles = project.allScenes.indices.map { project.sceneTitle(it) },
                                         partStarts = project.song.indices.map { project.songStepOf(it) },
+                                        startBars = { project.startBarsHeard(it) },
                                         monitor = settings.monitorVoice,
                                         aloneTrack = project.audioTracks.firstOrNull { t ->
                                             takesAlone?.target == com.pocketstudio.app.rhythm.AloneTarget.ofSongKey(com.pocketstudio.model.SongPart.audio(t.id))

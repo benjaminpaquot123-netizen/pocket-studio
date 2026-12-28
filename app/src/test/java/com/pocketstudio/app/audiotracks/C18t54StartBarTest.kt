@@ -14,6 +14,7 @@ import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.audioSpans
+import com.pocketstudio.model.startBarsHeard
 import com.pocketstudio.model.withAudioTrack
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertTrue
@@ -39,7 +40,7 @@ class C18t54StartBarTest {
     fun noStartBarSilencesTheTake() {
         val project = mutableStateOf(Project(song = listOf(SongPart(0, repeats = 4)), audioTracks = listOf(AudioTrack(0, "Voix", clip = clip(1, 2.0)))))
         show(
-            { project.value.let { AudioTracksUi(it.audioTracks, stepsPerBar = it.stepsPerBar, tempoBpm = it.tempoBpm) } },
+            { project.value.let { AudioTracksUi(it.audioTracks, stepsPerBar = it.stepsPerBar, tempoBpm = it.tempoBpm, startBars = { id -> it.startBarsHeard(id) }) } },
             AudioTracksActions(setStart = { id, bar ->
                 val t = project.value.audioTracks.first { it.id == id }
                 project.value = project.value.withAudioTrack(t.copy(clip = t.clip!!.copy(start = (bar - 1) * project.value.stepsPerBar)))

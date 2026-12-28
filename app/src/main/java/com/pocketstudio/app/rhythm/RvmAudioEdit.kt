@@ -6,6 +6,7 @@ import com.pocketstudio.app.audiotracks.offTempo
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.RhythmViewModel.UserMessage
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.startBarsHeard
 import com.pocketstudio.model.AudioClip
 import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.i18n.tr
@@ -19,8 +20,8 @@ import kotlinx.coroutines.withContext
 
 // Edit the sound of an audio clip. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
-/** The clip starts on bar [bar] (1 = the first). */
-internal fun RhythmViewModel.setAudioStartBody(id: Int, bar: Int) = editClip(id) { it.copy(start = (bar - 1) * project.value.stepsPerBar) }
+/** The clip starts on bar [bar] (1 = the first); C18-morceau-20: never one where it is heard nowhere. */
+internal fun RhythmViewModel.setAudioStartBody(id: Int, bar: Int) = if (bar !in project.value.startBarsHeard(id)) Unit else editClip(id) { it.copy(start = (bar - 1) * project.value.stepsPerBar) }
 
 /** Clip edits: a new sound file each time, so Annuler brings the previous one back. [change]: what else moves on the clip. */
 internal fun RhythmViewModel.editClipAudio(id: Int, label: String, change: (AudioClip) -> AudioClip = { it }, transform: (Pcm) -> Pcm) {

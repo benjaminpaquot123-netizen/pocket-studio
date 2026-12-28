@@ -125,6 +125,8 @@ class AudioTracksUi(
     val aloneTrack: Int? = null,
     /** Lot C02, CMA-86: the track to bring into sight as the page opens (touched in « Mon morceau »), or null. */
     val shownTrack: Int? = null,
+    /** Lot C18T-54, C18-morceau-20: the bars track [id]'s clip can start on and still be heard, or null (all of them). */
+    val startBars: (id: Int) -> Set<Int>? = { null },
 )
 
 class AudioTracksActions(
@@ -803,8 +805,9 @@ private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: andro
     } else {
         Text(tr("Commence à la mesure"), style = MaterialTheme.typography.bodyMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fadingHorizontalScroll()) {
+            val heard = ui.startBars(id)
             (1..8).forEach { bar ->
-                FilterChip(selected = clip.start == (bar - 1) * per, onClick = { actions.setStart(id, bar) }, label = { Text("$bar") }, colors = chip)
+                FilterChip(selected = clip.start == (bar - 1) * per, enabled = heard == null || bar in heard, onClick = { actions.setStart(id, bar) }, label = { Text("$bar") }, colors = chip)
             }
         }
         Text(tr("Elle rejoue"), style = MaterialTheme.typography.bodyMedium)

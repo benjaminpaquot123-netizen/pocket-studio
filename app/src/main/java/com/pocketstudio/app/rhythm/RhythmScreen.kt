@@ -1797,7 +1797,7 @@ internal fun PadSoundCard(project: Project, selected: Int, ui: PadSoundUi, actio
                 )
                 // These act on the selected pad: nothing while it is not the card's (C18-rythme-444).
                 PadSampleControls(sample, info.seconds, project.tempoBpm, { key, change -> if (selectedNow == lane) actions.editSample(key, change) })
-                OutlinedButton(onClick = actions.openSlicer, modifier = Modifier.fillMaxWidth().testTag("open_slicer")) {
+                OutlinedButton(onClick = { actions.dismissSampleError(); actions.openSlicer() }, modifier = Modifier.fillMaxWidth().testTag("open_slicer")) {
                     Icon(Icons.Filled.ContentCut, contentDescription = null); Text(tr(" Découper en tranches"))
                 }
             }

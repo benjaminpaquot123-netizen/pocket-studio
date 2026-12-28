@@ -6200,7 +6200,7 @@ internal fun KeptSynthSounds(vm: RhythmViewModel, track: String, done: () -> Uni
                 Text("→ $to", style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.widthIn(max = 140.dp))
             }
         }
-        kept.synth.forEachIndexed { i, s -> row(s.name, track, "library_kept_synth_$i") { vm.applySynthFavorite(i) } }
+        kept.synth.forEachIndexed { i, s -> row(s.name, track, "library_kept_synth_$i") { vm.sayOnlyAChange { vm.applySynthFavorite(i) } } }
         kept.plaits.forEachIndexed { i, s ->
             row(s.name, track, "library_kept_plaits_$i") {
                 val engine = com.pocketstudio.model.InstrumentTrack.ENGINE_PLAITS
@@ -6208,12 +6208,12 @@ internal fun KeptSynthSounds(vm: RhythmViewModel, track: String, done: () -> Uni
                 val playsIt = shown().engine == engine && shown().instrument == null
                 // The track may play another engine or an instrument: the sound first, then the engine that plays it,
                 // unless the sound was refused (its effects past the limit): the track then keeps its own.
-                vm.applyPlaitsFavorite(i, confirmed = !playsIt)
+                vm.sayOnlyAChange { vm.applyPlaitsFavorite(i, confirmed = !playsIt) }
                 if (!playsIt && shown().plaits.sanitized() == s.sound.sanitized()) vm.selectSynthEngine(engine)
             }
         }
         kept.acid.forEachIndexed { i, s ->
-            row(s.name, acid, "library_kept_acid_$i") { vm.applyAcidFavorite(i) }
+            row(s.name, acid, "library_kept_acid_$i") { vm.sayOnlyAChange { vm.applyAcidFavorite(i) } }
         }
     }
 }

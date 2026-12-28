@@ -3,11 +3,55 @@ package com.pocketstudio.app.rhythm
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.AutomationLane
+import com.pocketstudio.model.EffectType
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.insertAt
+import com.pocketstudio.model.track
 
 // Automation curves: edit. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
+
+/** The master's fader once no curve moves it (Engine::kMaster's rest): the mix at its full level. */
+private const val MASTER_REST = 0.8f
+
+/** The lane's drawing in use says nothing: its setting is the knob's alone. */
+private fun AutomationLane.drawsNothing(scene: Int): Boolean = when (mode) {
+    AutomationLane.SONG -> songValues
+    AutomationLane.PER_SCENE -> sceneValues[scene].orEmpty()
+    else -> values
+}.all { it == null }
+
+/**
+ * A curve on [target] no longer says anything: the engine, left where the curve last put it, goes back to what the knob
+ * shows (C18-rythme-247). Beside [pushMixer], which gives back the strips' settings. A setting under a finger is the finger's.
+ */
+private fun RhythmViewModel.giveKnobBack(target: AutoTarget) {
+    if (!NativeEngine.isAvailable || target.pack() in liveHeld) return
+    val p = project.value
+    val i = target.param
+    when (target.kind) {
+        AutoTarget.VOLUME -> if (target.isMasterVolume) NativeEngine.setChannelVolume(target.ch, MASTER_REST)
+        AutoTarget.ACID -> (_liveAcid.value[i] ?: p.acid.sound.values().getOrNull(i))?.let { NativeEngine.setAcidParam(i, it) }
+        AutoTarget.SYNTH -> target.track?.let { NativeEngine.setSynthParam(i, p.track(it).synth.get(i), it) }
+        AutoTarget.PLAITS -> target.track?.let { id -> p.track(id).plaits.engineValues().getOrNull(i)?.let { NativeEngine.setPlaitsParam(i, it, id) } }
+        // The momentary controls of a strip (its kills, its chopper, its throws) rest at 0.
+        AutoTarget.MACRO -> if (i >= com.pocketstudio.model.Macros.COUNT) NativeEngine.setMacro(target.ch, i, 0f)
+        AutoTarget.LIVE -> when {
+            i == AutoTarget.LIVE_REVERB_RETURN || i == AutoTarget.LIVE_ECHO_RETURN ->
+                NativeEngine.setBusReturn(i - AutoTarget.LIVE_REVERB_RETURN, _liveReturns.value[i - AutoTarget.LIVE_REVERB_RETURN] * 2f)
+            i in AutoTarget.LIVE_GESTURES && !AutoTarget.isTrigger(i) -> enginePerformance(i, livePerf[i])
+        }
+    }
+}
+
+/** The knob of lane [index] heard again when the lane's drawing is empty; [mixerToo]: the strips' settings were not pushed yet. */
+private fun RhythmViewModel.giveKnobBackIfEmpty(index: Int, mixerToo: Boolean) {
+    val lane = project.value.automation.getOrNull(index) ?: return
+    if (!NativeEngine.isAvailable || !lane.drawsNothing(project.value.scene)) return
+    if (mixerToo) pushMixer()
+    giveKnobBack(lane.target)
+}
 
 /**
  * Audit 06: loop lane [index] over [steps] from the part's start (the whole part), or over the
@@ -20,6 +64,7 @@ internal fun RhythmViewModel.setAutomationLoopStepsBody(index: Int, steps: Int) 
     session.edit { p -> p.copy(automation = p.automation.mapIndexed { i, l -> if (i == index) l.copy(loopSteps = want) else l }) }
     pushAutomation()
     pushMixer()
+    giveKnobBackIfEmpty(index, mixerToo = false)
 }
 
 /** Clip kind of lane [index]: loop, per scene or the whole song. */
@@ -35,16 +80,18 @@ internal fun RhythmViewModel.setAutomationModeBody(index: Int, mode: Int) {
     }
     pushAutomation()
     pushMixer()
+    giveKnobBackIfEmpty(index, mixerToo = false)
 }
 
 /** The song curve: [value] on bar [bar] (null erases; a curve with a point per beat: its bar's first beat). */
 internal fun RhythmViewModel.setAutomationSongPointBody(index: Int, bar: Int, value: Float?) {
-    if (index !in project.value.automation.indices) return
+    val was = project.value.automation.getOrNull(index) ?: return
     session.edit("auto-song-$index") { p ->
         p.copy(automation = p.automation.mapIndexed { i, l -> if (i == index) l.withSongPoint(bar * l.pointsPerBar(p.beatsPerBar), value) else l })
     }
     // Only this lane (a finger drag sends many points).
     if (NativeEngine.isAvailable) pushSongCurve(project.value, index, project.value.automation[index])
+    if (!was.drawsNothing(project.value.scene)) giveKnobBackIfEmpty(index, mixerToo = true)
 }
 
 /**
@@ -52,11 +99,12 @@ internal fun RhythmViewModel.setAutomationSongPointBody(index: Int, bar: Int, va
  * with the same [key] merged; the lane's points stay where they always were (same fields).
  */
 internal fun RhythmViewModel.editAutomationLaneBody(index: Int, key: String?, transform: (AutomationLane, Project) -> AutomationLane) {
-    if (index !in project.value.automation.indices) return
+    val was = project.value.automation.getOrNull(index) ?: return
     session.edit(key) { p -> p.copy(automation = p.automation.mapIndexed { i, l -> if (i == index) transform(l, p).sanitized() else l }) }
     val lane = project.value.automation.getOrNull(index) ?: return
     if (!NativeEngine.isAvailable) return
     if (lane.mode == AutomationLane.SONG) pushSongCurve(project.value, index, lane) else pushAutomation()
+    if (!was.drawsNothing(project.value.scene)) giveKnobBackIfEmpty(index, mixerToo = true)
 }
 
 internal fun RhythmViewModel.addAutomationBody(target: AutoTarget) {
@@ -69,11 +117,30 @@ internal fun RhythmViewModel.addAutomationBody(target: AutoTarget) {
 }
 
 internal fun RhythmViewModel.removeAutomationBody(index: Int) {
-    val before = project.value.automation
+    endTutoDemoShown()  // the project itself first: « Annuler » must not hold the picture of « Montre-moi »
+    val was = project.value
+    val depth = session.undoDepth
+    val before = was.automation
+    val target = before.getOrNull(index)?.target
     session.edit { p -> p.copy(automation = p.automation.filterIndexed { i, _ -> i != index }) }
+    if (target != null && broughtBySweep(target)) {
+        // One step with the curve: « Annuler » brings both back.
+        setInsertType(target.ch, target.slot, EffectType.NONE)
+        session.commitQuietEdits(was, depth)
+    }
     pushAutomation()
     pushMixer(project.value)  // back to the static settings
+    target?.let(this::giveKnobBack)
     if (project.value.automation != before) saidDone(tr("Courbe retirée."))  // T17-40
+}
+
+/** The filter [target] moved is the one « Filtre (balayage) » put, untouched since, and no other curve moves it: it goes with its curve (C18-rythme-420). */
+private fun RhythmViewModel.broughtBySweep(target: AutoTarget): Boolean {
+    if (target.kind != AutoTarget.INSERT_PARAM) return false
+    val put = curveMemory.sweptFilters[target.ch to target.slot] ?: return false
+    val p = project.value
+    return p.mixer.insertAt(target.ch, target.slot) == put &&
+        p.automation.none { it.target.kind == AutoTarget.INSERT_PARAM && it.target.ch == target.ch && it.target.slot == target.slot }
 }
 
 /** « Vider »: the drawing shown goes (the loop's, the part's or the song's), the lane's settings and its other drawings stay (C18-morceau-12). */
@@ -82,6 +149,7 @@ internal fun RhythmViewModel.clearAutomationBody(index: Int) {
     session.edit { p -> p.copy(automation = p.automation.mapIndexed { i, l -> if (i == index) l.emptied(p.scene) else l }) }
     pushAutomation()
     pushMixer(project.value)
+    giveKnobBackIfEmpty(index, mixerToo = false)
     if (project.value.automation == before) return
     // T17-40: said with « Annuler », over the screen: the lane's sheet (opened from a knob) would hide both.
     closeAutomateLane()
@@ -90,11 +158,12 @@ internal fun RhythmViewModel.clearAutomationBody(index: Int) {
 
 /** Drawing: [value] 0..1 on [step] (null erases). Consecutive strokes merge into one undo step. */
 internal fun RhythmViewModel.setAutomationPointBody(index: Int, step: Int, value: Float?) {
-    if (index !in project.value.automation.indices) return
+    val was = project.value.automation.getOrNull(index) ?: return
     session.edit("auto-$index") { p -> p.copy(automation = p.automation.mapIndexed { i, l -> if (i == index) l.withPoint(step, value, p.scene) else l }) }
     val mode = project.value.automation[index].mode
     if (NativeEngine.isAvailable && mode != AutomationLane.SONG && !(mode == AutomationLane.PER_SCENE && editsWait)) {
         NativeEngine.setAutomationPoint(index, step, value?.coerceIn(0f, 1f))
+        if (!was.drawsNothing(project.value.scene)) giveKnobBackIfEmpty(index, mixerToo = true)
     }
 }
 

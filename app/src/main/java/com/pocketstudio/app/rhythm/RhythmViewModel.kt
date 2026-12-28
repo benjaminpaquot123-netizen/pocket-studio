@@ -620,6 +620,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** True when the app opened on no project because the last one crashed it twice as it opened. */
     val rescued: Boolean get() = opened.rescued
 
+    internal val curveMemory = CurveMemory()
     val session: ProjectSession = ProjectSession(
         id = projectId,
         initial = opened.project,
@@ -629,7 +630,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // Lot 1: no project open (the last one deleted): a blank one in memory, never written.
         // REV-L680: nor over a project that could be neither read nor moved aside.
         persist = opened.writable && !com.pocketstudio.app.projects.CurrentProject.isNone(projectId),
-    ).apply { beforeChange = { endTutoDemoShown() } }
+    ).apply { beforeChange = { endTutoDemoShown(); curveMemory.seen(session.project.value) } }
     val project: StateFlow<Project> = session.project
 
     /**
@@ -2834,7 +2835,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // A target chosen after the export (the file aims at another) is a plain step: Annuler takes it back to the
         // export's own target, never further than that step.
         val e = _export.value
-        val fresh = e.files.isNotEmpty() && !e.staleFor(before)
+        val fresh = e.files.isNotEmpty() && !e.staleFor(before) && e.files.none { it.extension == "mid" }  // a MIDI file aims at no loudness (C18-rythme-321)
         val choice = com.pocketstudio.model.LoudnessTargets.choiceOf(before.mixer)
         val sameTarget = choice == e.targetChoice &&
             (choice != com.pocketstudio.model.TargetChoice.FREE || before.mixer.pro?.targetLufs?.toDouble() == e.targetLufs)

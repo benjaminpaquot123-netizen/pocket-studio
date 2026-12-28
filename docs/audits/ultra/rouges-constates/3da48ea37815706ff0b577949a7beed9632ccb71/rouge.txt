@@ -1,0 +1,3 @@
+parent: 8c43d17e45566e18e1ee603435669d61ca3dc24c
+test: C18t03TravauxCroisesTest#leavingThePageStopsThePieceHeard
+rejoué : 2026-12-24, worktree jetable détaché à 8c43d17e4, gradle-file.sh : « java.lang.AssertionError: the piece still sounds once the page is left » ; vert.xml : le même test sur 3da48ea37

@@ -1,0 +1,3 @@
+parent: 57b512b009637ed100c29ba6551c20abf23b4081
+test: C18t59SceneChordsTest#aSlowStrumPlaysEveryNoteOfAShortChord
+rejoué : 2026-12-24, worktree jetable détaché à 57b512b00, gradle-file.sh : « java.lang.AssertionError: expected:<[60, 64, 67]> but was:<[60, 64]> » ; vert.xml : le même test sur 3baeff071

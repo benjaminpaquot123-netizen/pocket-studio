@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.ui.C18t43GuideTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-25T08:59:26.131Z" hostname="vm" time="12.122">
+  <properties/>
+  <testcase name="theBubbleWaitsForMeAndGoesWithThePage" classname="com.pocketstudio.app.ui.C18t43GuideTest" time="7.052"/>
+  <testcase name="aPadsSheetOverTheKeysOffersMyPacks" classname="com.pocketstudio.app.ui.C18t43GuideTest" time="1.057"/>
+  <testcase name="closingAPadsSheetLeavesMeInTheKeys" classname="com.pocketstudio.app.ui.C18t43GuideTest" time="0.802"/>
+  <testcase name="theBubbleLeavesTheMicrophonesButtonsFree" classname="com.pocketstudio.app.ui.C18t43GuideTest" time="0.695"/>
+  <testcase name="askedTwiceTheControlIsLitTwice" classname="com.pocketstudio.app.ui.C18t43GuideTest" time="1.461"/>
+  <testcase name="theLightComesBackWhileIWork" classname="com.pocketstudio.app.ui.C18t43GuideTest" time="0.97"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before C18t43GuideTest.aPadsSheetOverTheKeysOffersMyPacks
+BenchPristine: Compose's state pump revived before C18t43GuideTest.closingAPadsSheetLeavesMeInTheKeys
+BenchPristine: Compose's state pump revived before C18t43GuideTest.theBubbleLeavesTheMicrophonesButtonsFree
+BenchPristine: Compose's state pump revived before C18t43GuideTest.askedTwiceTheControlIsLitTwice
+BenchPristine: Compose's state pump revived before C18t43GuideTest.theLightComesBackWhileIWork
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

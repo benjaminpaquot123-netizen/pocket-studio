@@ -12,6 +12,14 @@ import com.pocketstudio.model.tuto.TutoCourse
 import com.pocketstudio.model.tuto.TutoLevel
 import com.pocketstudio.model.tuto.TutoProgress
 import com.pocketstudio.model.tuto.TutoTarget
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.yield
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -63,6 +71,9 @@ class C18t56PliTest {
         // The gesture: the two faders the step names, moved.
         h.vm.session.edit { it.copy(mixer = it.mixer.copy(channels = it.mixer.channels.map { c -> c.copy(volume = c.volume * 0.6f) })) }
         settle(4000)
+        // The look answers from Dispatchers.Default, in real time: on a loaded machine it comes after [settle]'s own clock.
+        val end = System.currentTimeMillis() + 30_000
+        while (!has("tuto_next_folded") && System.currentTimeMillis() < end) { Thread.sleep(20); settle(50) }
         assertTrue("the step is ticked", has("tuto_next_folded"))
         compose.onNodeWithTag("tuto_next_folded").performClick()
         settle(2500)
@@ -74,4 +85,27 @@ class C18t56PliTest {
 
     @Test
     fun apresUnOngletToucheLEtapeSuivanteSOuvre() = nextStepOpens { compose.onNodeWithTag("tab_Mix").performClick() }
+
+    /** Packet 52: the look that ticks the step runs on Dispatchers.Default, in real time; its threads are kept busy, as on a loaded machine. */
+    @Test
+    fun sousChargeLEtapeSuivanteSOuvreAussi() {
+        val busy = Job()
+        try {
+            nextStepOpens {
+                val scope = CoroutineScope(Dispatchers.Default + busy)
+                repeat(2 * Runtime.getRuntime().availableProcessors().coerceAtLeast(2)) {
+                    scope.launch {
+                        while (isActive) {
+                            val until = System.nanoTime() + 300_000_000L
+                            while (System.nanoTime() < until) Unit
+                            yield()
+                        }
+                    }
+                }
+                compose.onNodeWithTag("tuto_do").performClick()
+            }
+        } finally {
+            runBlocking { busy.cancelAndJoin() }
+        }
+    }
 }

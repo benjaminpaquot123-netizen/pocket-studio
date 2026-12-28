@@ -1,0 +1,6 @@
+Test neuf joué sur l'ancien code (le juge ne solde pas ce dossier : le test est né dans le commit de réparation).
+réparation : cec0fa6859d75b66586c92c0bcff5210cf429d4a
+ancien code : fe528a8a6dba3786c0079b546fe1ccd664f6bb5f, avec le seul fichier de test pris dans la réparation, dans une copie jetable
+joué le : 2026-12-25
+rouges là : C18t42LisibleTest#theLargestLettersKeepTheTitleWhole
+sur la tête du paquet : vert, dans les classes jouées sur 2dd2b81549 ou e8c885a283

@@ -1,0 +1,3 @@
+parent: cc1809db5f43886bbb8c2daee01600a1452a4625
+test: KoreanRegisterTest#noSpaceBeforeAParticleAfterASymbol
+rejoué : 2026-12-25, worktree jetable détaché à cc1809db5, gradle-file.sh : « java.lang.AssertionError: a space before a particle: − raccourcit, + allonge. − gris : la partie joue déjà une seule fois ou une mesure.=− で短く、+ で長く。− が灰色：パートはすでに1回だけ、または1小節です。 » ; vert.xml : le même test sur 124d3fda2

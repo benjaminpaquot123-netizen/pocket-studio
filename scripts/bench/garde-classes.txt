@@ -30,3 +30,5 @@ com.pocketstudio.app.acid.Tour11SAcidHeaderTest
 *.RepPadliveCoucheTest
 *.Oracles1215Test
 *.T4PadNamesClearOfFxTest
+*.GestureBudgetTest
+*.Zone3Round2Test

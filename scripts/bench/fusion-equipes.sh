@@ -192,7 +192,10 @@ for zone in "${zones[@]}"; do
   [ -z "$touched" ] || { echo "$zone: the branch touches the portal's traces: $touched: not merged." >&2; exit 3; }
   # Socle du banc, point 2: a lot writes its decisions in docs/decisions/<tour-N>-<zone>.md only (never in
   # docs/DECISIONS.md, which the portal alone extends, nor in another lot's file).
-  decisions="$(differ "$base" "eq/$tour-$zone" docs/DECISIONS.md docs/decisions | grep -vxF "docs/decisions/$tour-$zone.md" | tr '\n' ' ' || true)"
+  decisions="$(differ "$base" "eq/$tour-$zone" docs/DECISIONS.md docs/decisions | grep -vxF "docs/decisions/$tour-$zone.md" || true)"
+  # (A lot built on another brings that lot's file, untouched: decisions-empilees.sh, the pre-flight's own rule too.)
+  if [ -n "$decisions" ] && kept="$(scripts/bench/decisions-empilees.sh "$base" "eq/$tour-$zone" <<< "$decisions" 2> /dev/null)"; then decisions="$kept"; fi
+  decisions="$(tr '\n' ' ' <<< "$decisions" | sed 's/^ *$//')"
   if from_paquet 2 && [ -n "$decisions" ]; then echo "$zone: decisions written outside docs/decisions/$tour-$zone.md (docs/DECISIONS.md or another lot's file): $decisions: not merged." >&2; exit 3; fi
   # Socle du banc (review, moyen 3): only the main discussion moves the batch, when it opens one.
   moved_batch="$(differ "$base" "eq/$tour-$zone" scripts/bench/portail-paquet.txt)"

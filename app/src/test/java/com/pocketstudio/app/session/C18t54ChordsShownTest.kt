@@ -26,6 +26,7 @@ import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.Scale
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.ui.PocketStudioTheme
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -115,6 +116,19 @@ class C18t54ChordsShownTest {
         onSong = true
         compose.waitForIdle()
         compose.onNodeWithTag("song_chords").assertIsNotDisplayed()
+    }
+
+    /** The chords the song already has, applied again: said too, never a sheet that closes without a word. */
+    @Test
+    fun theSameChordsAppliedAgainAreSaid() {
+        val vm = shown()
+        touch("song_progression_Sad")
+        touch("song_chords_apply")
+        val written = vm.project.value
+        vm.tryProgression(com.pocketstudio.model.Progression.Sad)
+        vm.applyChords()
+        assertEquals("control: the same song", written, vm.project.value)
+        assertEquals("Accords du morceau : déjà en place", vm.notice.value)
     }
 
     /** Witness: chords given up move nothing. */

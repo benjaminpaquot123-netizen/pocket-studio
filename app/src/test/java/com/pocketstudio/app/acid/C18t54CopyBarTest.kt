@@ -79,6 +79,15 @@ class C18t54CopyBarTest {
         assertEquals(null, vm.notice.value)
     }
 
+    /** Another message, not read yet, stays. */
+    @Test
+    fun aCopyLeavesTheOtherMessages() {
+        val vm = twoBars(filled = false)
+        vm._notice.value = "La prise s'est arrêtée"
+        vm.copyAcidPage(0, 1)
+        assertEquals("La prise s'est arrêtée", vm.notice.value)
+    }
+
     @Test
     fun copyingShowsTheBarCopiedTo() {
         compose.setContent {

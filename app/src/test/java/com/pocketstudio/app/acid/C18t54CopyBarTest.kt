@@ -59,4 +59,23 @@ class C18t54CopyBarTest {
         vm.undo()
         assertEquals("« Annuler » gives it back", before, vm.project.value.acid)
     }
+
+    @Test
+    fun copyingOnAnEmptyBarSaysItIsCopied() {
+        val vm = twoBars(filled = false)
+        vm.copyAcidPage(0, 1)
+        val said = vm.done.value
+        assertNotNull("nothing says the bar is copied", said)
+        assertFalse("nothing was replaced: $said", said!!.contains("remplacé"))
+    }
+
+    @Test
+    fun copyingShowsTheBarCopiedTo() {
+        compose.setContent {
+            PocketStudioTheme { AcidScreen(AcidPattern(length = 32), playing = false, currentStep = -1, selected = 0, actions = AcidActions()) }
+        }
+        compose.onNodeWithTag("acid_copy_page").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("acid_page_1").assertIsSelected()
+    }
 }

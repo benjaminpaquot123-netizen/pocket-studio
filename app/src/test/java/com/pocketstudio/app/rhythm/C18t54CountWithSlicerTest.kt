@@ -25,16 +25,18 @@ class C18t54CountWithSlicerTest {
 
     private var cancelled = 0
 
-    private fun shown(task: SampleTask) {
+    private var dismissed = 0
+
+    private fun shown(task: SampleTask, slicer: Boolean = true) {
         val project = Project().let { p ->
             p.copy(drums = p.drums.copy(lanes = p.drums.lanes.mapIndexed { i, l -> if (i == 0) l.copy(sample = PadSample("a.wav", "Klaxon")) else l }))
         }
         compose.setContent {
             PocketStudioTheme {
                 RhythmScreen(project = project, transport = TransportUi(selectedPad = 0), live = { LiveUi() }, canUndo = false, canRedo = false,
-                    actions = RhythmActions(cancelResample = { cancelled++ }),
+                    actions = RhythmActions(cancelResample = { cancelled++ }, dismissSampleError = { dismissed++ }),
                     padSound = PadSoundUi(info = mapOf("a.wav" to SampleInfo(1.0, FloatArray(256) { 0.3f })),
-                        task = task, slicer = SlicerUi("a.wav")))
+                        task = task, slicer = if (slicer) SlicerUi("a.wav") else null))
             }
         }
         compose.waitForIdle()
@@ -53,5 +55,14 @@ class C18t54CountWithSlicerTest {
     fun aTakeThatFailsIsSaidWithTheSlicerOpen() {
         shown(SampleTask.Failed("Rien n'a été entendu"))
         compose.onNodeWithText("Rien n'a été entendu", substring = true).performScrollTo().assertIsDisplayed()
+    }
+
+    /** A failure read before « Découper en tranches » does not follow into the slicer. */
+    @Test
+    fun aFailureReadBeforeIsGoneOnceTheSlicerOpens() {
+        shown(SampleTask.Failed("Rien n'a été entendu"), slicer = false)
+        compose.onNodeWithTag("edit_sample").performScrollTo().performClick()
+        compose.onNodeWithTag("open_slicer").performScrollTo().performClick()
+        assertEquals(1, dismissed)
     }
 }

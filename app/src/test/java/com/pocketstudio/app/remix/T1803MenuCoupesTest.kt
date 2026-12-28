@@ -45,4 +45,24 @@ class T1803MenuCoupesTest {
             assertEquals(phrases.map { it.first to it.last + 1 }, board.store.pieces("a").map { it.start to it.end }.sortedBy { it.first })
         }
     }
+
+    /** ↶ takes the choice back alone: the end pulled just before stays where it was pulled. */
+    @Test
+    fun oneUndoTakesBackThePhrasesChosenAndNotTheEndPulledBefore() {
+        val board = WorkshopTestKit.ShelfBoard(tmp.newFolder("shelf"))
+        val phrases = listOf(0L until 2 * BAR, 2 * BAR until 4 * BAR)
+        val model = CutModel("a", FRAMES, 120.0, 0.0, SongCuts("a", emptyList()), {}, mode = AutoCut.Selection, shelf = board.store, title = "Chanson A")
+            .also { it.stem = VOCALS_STEM }
+        model.firstCuts(AutoCut.Phrases, 0L, FRAMES, phrases)
+        model.ensureSpan()
+        compose.setContent { T1803Kit.Screen(board, model, 800, 1f, 411) }
+        compose.runOnIdle { model.setSpanEdge(end = true, at = 3 * BAR) }
+        compose.onNodeWithTag("cut_auto").performScrollTo().performClick()
+        compose.onNodeWithTag("cut_auto_${AutoCut.entries.indexOf(AutoCut.Phrases)}").performClick()
+        compose.runOnIdle {
+            model.undo()
+            assertEquals("back in « Un bout »", AutoCut.Selection, model.mode)
+            assertEquals("the end pulled stays", 3 * BAR, model.span?.end)
+        }
+    }
 }

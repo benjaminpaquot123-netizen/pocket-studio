@@ -17,18 +17,22 @@ internal fun RhythmViewModel.setAcidBarsBody(bars: Int) {
     sendSongPlaces()
 }
 
+/** « déjà pareilles » as last said: the next copy takes it away. */
+private var sameBarsSaid: String? = null
+
 /** Copies bar [from] onto bar [to] (0-based), the usual way to build a longer line. */
 internal fun RhythmViewModel.copyAcidPageBody(from: Int, to: Int) {
     val before = project.value
     val filled = before.acid.steps.drop(to * before.stepsPerBar).take(before.stepsPerBar).any { it.gate }
     session.edit { p -> p.copy(acid = p.acid.copyPage(from, to, p.stepsPerBar)) }
     if (project.value.acid == before.acid) {
-        _notice.value = tr("Les mesures %1\$d et %2\$d sont déjà pareilles : rien n'a changé.", from + 1, to + 1)
+        sameBarsSaid = tr("Les mesures %1\$d et %2\$d sont déjà pareilles : rien n'a changé.", from + 1, to + 1)
+        _notice.value = sameBarsSaid
         return
     }
     pushAcid(project.value.acid)
-    // « déjà pareilles » said before is no longer true beside the copy.
-    _notice.value = null
+    // « déjà pareilles » said before is no longer true beside the copy; any other message stays.
+    sameBarsSaid?.let { _notice.compareAndSet(it, null) }
     // V1-051, V1-154: said, with « Annuler »; a bar already filled is named as replaced.
     saidDone(
         if (filled) tr("La mesure %1\$d était remplie : elle est remplacée par la mesure %2\$d.", to + 1, from + 1)

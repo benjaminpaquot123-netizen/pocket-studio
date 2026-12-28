@@ -7,6 +7,7 @@ import com.pocketstudio.app.library.PackStore
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.model.MultiInstruments
 import com.pocketstudio.model.track
+import com.pocketstudio.model.viewOfTrack
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -46,5 +47,29 @@ class C18t54SameSoundTest {
         vm.useMultiInstrument(piano.pack, piano.name, piano.fallback, 0)
         assertNull("the sound in place is announced as new: ${vm.done.value}", vm.done.value)
         assertEquals(before.track(0), vm.project.value.track(0))
+    }
+
+    /** The synth's, Plaits' and kept sounds of the list, as its tiles call them. */
+    @Test
+    fun theListsSoundInPlaceTouchedAgainAnnouncesNothing() {
+        val vm = screens.open { RhythmViewModel(app) }
+        vm.selectTrack(0)
+        fun list() = com.pocketstudio.app.ui.trackSoundBrowser(vm, vm.project.value.viewOfTrack(0), vm.favorites.value)
+        fun twice(what: String, touch: () -> Unit) {
+            touch()
+            assertTrue("control: $what is said once", vm.done.value.orEmpty().isNotEmpty())
+            vm.dismissDone()
+            val before = vm.project.value
+            touch()
+            assertNull("$what in place is announced as new: ${vm.done.value}", vm.done.value)
+            assertEquals(before, vm.project.value)
+        }
+        twice("a synth sound") { list().pick(3) }
+        vm.saveSynthFavorite("Gardé A")
+        vm.dismissDone()
+        list().pick(5)
+        twice("a kept synth sound") { list().pickFavorite(0) }
+        vm.applyPlaits(com.pocketstudio.model.SoundLibrary.PLAITS[0].sound, "Autre")
+        twice("a Plaits sound") { list().pick(2) }
     }
 }

@@ -119,6 +119,8 @@ class C18t43ShellTest {
         tap("tab_simple_Rythme")
         tap("top_record")
         tap("record_choice_mic")
+        // V1-079: « Je touche Micro : je choisis d'abord l'endroit du morceau, puis je lance l'enregistrement. »
+        tap("record_place_go")
         if (h.vm.audioRecording.value != null) compose.runOnIdle { h.vm.stopAudioRecording() }
         assertTrue(shell.reached(10_000) { shell.has("audio_tracks") && h.vm.audioRecording.value == null })
         shell.idle(600)

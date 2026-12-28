@@ -3325,6 +3325,7 @@ fun AppRoot() {
                     pads = { trail.leave(here(), AppTab.Rythme); go(AppTab.Rythme); rhythmVm.recordTake(com.pocketstudio.app.record.TakeSource.PADS) },
                     mic = { openVoice(); startMicTake() },
                     dismiss = { recordChoice = false },
+                    vm = rhythmVm,
                     first = if (tab in RECORD_BAR_TABS) takeSourceOf(tab) else null,
                     acid = if (tab == AppTab.Acide) ({ rhythmVm.recordTake(com.pocketstudio.app.record.TakeSource.ACID) }) else null,
                 )

@@ -1,7 +1,13 @@
 package com.pocketstudio.app.rhythm
 
+import androidx.lifecycle.viewModelScope
+import com.pocketstudio.app.export.ExportRun
 import com.pocketstudio.app.rhythm.RhythmViewModel.Renamed
+import com.pocketstudio.model.i18n.tr
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 // Project name and what follows a rename. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
@@ -15,6 +21,10 @@ internal class ShareKept {
     var rename: Rename? = null
     /** The name typed for the share going on. */
     var typed: SharedName? = null
+    /** The name typed before going to the video, read by [renameForShareBody]. */
+    var typedForVideo: SharedName? = null
+    /** Waits for the end of the video the project was renamed for ([renameForShareBody]). */
+    var video: Job? = null
     /** The name a cancelled share (or a trip to the video) hands back to the page or the sheet, which takes it. */
     val back = MutableStateFlow<SharedName?>(null)
 }
@@ -22,12 +32,17 @@ internal class ShareKept {
 /** The share going on is cancelled: the song has its name of before again (no undo step), the page what was typed. */
 internal fun RhythmViewModel.giveShareNameBack() {
     val r = shareKept.rename
+    val typed = shareKept.typed
     shareKept.rename = null
+    shareKept.typed = null
+    giveNameBack(r, typed)
+}
+
+private fun RhythmViewModel.giveNameBack(r: ShareKept.Rename?, typed: SharedName?) {
     if (r != null && r.projectId == projectId && project.value.name == r.name) {
         session.editEverywhere { if (it.name == r.name) it.copy(name = r.old) else it }
     }
-    shareKept.typed?.let { shareKept.back.value = it }
-    shareKept.typed = null
+    typed?.let { shareKept.back.value = it }
 }
 
 /** Renames the open project (one undo step). */
@@ -44,7 +59,28 @@ internal fun RhythmViewModel.renameProjectBody(name: String) {
 internal fun RhythmViewModel.renameForShareBody(name: String) {
     renameProject(name)
     shareTakesRename(name.trim().take(com.pocketstudio.model.ProjectCatalog.MAX_NAME))
+    val r = shareKept.rename
+    val typed = shareKept.typedForVideo
     shareKept.rename = null  // the video's: no share's « Annuler » gives a name from before it back
+    shareKept.typedForVideo = null
+    if (r != null) shareKept.video = viewModelScope.launch { giveBackIfTheVideoIsCancelled(r, typed) }
+}
+
+/**
+ * V2-041: the video [r] was given for, cancelled (from its sheet or the notification), gives the name back. Made, or
+ * the song worked on before it starts, it gives nothing back; failed, its next try still counts. [ExportRun] says the
+ * end: no text when cancelled.
+ */
+private suspend fun RhythmViewModel.giveBackIfTheVideoIsCancelled(r: ShareKept.Rename, typed: SharedName?) {
+    val step = session.undoTop
+    val failed = tr("La vidéo n'a pas pu être faite : %s", "\u0000").substringBefore("\u0000")
+    while (true) {
+        ExportRun.state.first { it != null && videoBusy }
+        if (r.projectId != projectId || project.value.name != r.name || session.undoTop !== step) return
+        ExportRun.state.first { it == null }
+        val ended = ExportRun.ended ?: return giveNameBack(r, typed)
+        if (failed.isEmpty() || !ended.startsWith(failed)) return
+    }
 }
 
 /**
@@ -52,6 +88,7 @@ internal fun RhythmViewModel.renameForShareBody(name: String) {
  * under that name at once: that rename is part of the sharing, no undo step. One made by hand before stays a step.
  */
 internal fun RhythmViewModel.shareTakesRename(title: String?) {
+    shareKept.video?.cancel()  // another sharing: the video of before has nothing to give back any more
     // A share going on (« Partager » touched twice) keeps what it would give back.
     if (!exportJobLive && !shareWaiting) shareKept.rename = null
     val r = renamed ?: return

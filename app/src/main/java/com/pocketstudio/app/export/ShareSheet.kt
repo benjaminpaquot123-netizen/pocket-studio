@@ -1283,7 +1283,10 @@ fun ShareSheetRoute(
             video = {
                 val clean = name.trim()
                 // T12-81: this rename is part of the sharing too, no undo step of its own.
-                if (renameOn && shareRenamesProject(project.name, clean)) rhythmVm.renameForShare(clean)
+                if (renameOn && shareRenamesProject(project.name, clean)) {
+                    rhythmVm.shareKept.typedForVideo = typed
+                    rhythmVm.renameForShare(clean)
+                }
                 // The project's own name shows by itself; one it did not take waits for the way back.
                 rhythmVm.shareKept.back.value = typed?.takeIf { rhythmVm.project.value.name != clean }
                 edited = null

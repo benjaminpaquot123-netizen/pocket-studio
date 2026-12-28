@@ -227,6 +227,10 @@ internal fun RhythmViewModel.exportWavBody() {
     startExport(cardExportSettings(project.value), share = false)
 }
 
+/** V1-246: the Mode simple has no « Structure »: its song area is « Mon morceau ». */
+private fun RhythmViewModel.emptySongError(): String =
+    if (simpleMode()) tr("Le morceau est vide : ajoute des parties dans « Mon morceau ».") else tr("Le morceau est vide : ajoute des parties dans Structure.")
+
 /** Renders with [settings] (the card's, or « Partager mon morceau »'s with [share]). */
 internal fun RhythmViewModel.startExport(settings: ExportUi, share: Boolean) {
     if (!NativeEngine.isAvailable || stillEnding(share) || running != null || exportJobLive) return
@@ -248,7 +252,7 @@ internal fun RhythmViewModel.startExport(settings: ExportUi, share: Boolean) {
     val shown = _export.value.copy(sharing = share)
     val song = settings.what == ExportWhat.Song || (settings.what == ExportWhat.Stems && p.song.isNotEmpty())
     if (settings.what == ExportWhat.Song && p.song.isEmpty()) {
-        _export.value = shown.copy(error = tr("Le morceau est vide : ajoute des parties dans Structure."), files = emptyList())
+        _export.value = shown.copy(error = emptySongError(), files = emptyList())
         return
     }
     // One length for every export path (song, part or selection, loop; fade or tail): ExportSpan.

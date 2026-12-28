@@ -79,6 +79,13 @@ internal fun RhythmViewModel.setRemixFollowTempoBody(on: Boolean) {
     editRemix(null) { it.copy(followTempo = on) }
 }
 
+/** The song whose absence from the device each open project was told of (main thread only). */
+private val absenceSaid = java.util.WeakHashMap<RhythmViewModel, String>()
+
+/** The user waits for the song being read: a ▶, a cut of one of its tracks ([whenSongRead]) or a file made. */
+private fun RhythmViewModel.songAskedFor(): Boolean =
+    playWhenStemsReady || exportHold != null || (_sampleTask.value as? SampleTask.Busy)?.message == tr("Chargement des pistes…")
+
 /** Reads the stems into the engine's memory (seconds, worker thread), then plays them along. */
 internal fun RhythmViewModel.loadStems(id: String) {
     val app = getApplication<Application>()
@@ -101,8 +108,10 @@ internal fun RhythmViewModel.loadStems(id: String) {
         if (loaded == null) {
             if (wanted.setId == id) {
                 AppLog.add("Remix : pistes de « ${wanted.name} » introuvables ou illisibles")
+                val asked = songAskedFor()
                 stemsLoadEnded(loaded = false)
-                _notice.value = tr("Les pistes de « %s » ne sont plus sur l'appareil (ou la mémoire manque). Sépare à nouveau le morceau.", wanted.name)
+                // C18-rythme-162: said once; every scene change reads it again, and says it no more.
+                if (absenceSaid.put(this@loadStems, id) != id || asked) _notice.value = tr("Les pistes de « %s » ne sont plus sur l'appareil (ou la mémoire manque). Sépare à nouveau le morceau.", wanted.name)
             }
             return@launch
         }
@@ -114,6 +123,7 @@ internal fun RhythmViewModel.loadStems(id: String) {
         val old = stems
         stems = loaded
         stemsId = id
+        absenceSaid.remove(this@loadStems)
         remixSeconds.value = loaded.frames.toDouble() / OfflineExport.SAMPLE_RATE
         // A project saved before the remix kept its length learns it (not an undo step).
         if (wanted.seconds <= 0) session.editQuietly { p -> if (p.remix.setId == id) p.copy(remix = p.remix.copy(seconds = remixSeconds.value)) else p }
@@ -146,6 +156,7 @@ internal fun RhythmViewModel.clearRemixBody() {
     // A ▶ waiting for this song has nothing to wait for any more, nor to start with the next one (C18-remix-180).
     if (playWhenStemsReady) cancelPlayWhenStemsReady()
     dropStretched()
+    absenceSaid.remove(this)
     session.edit("remix") { p -> p.copy(remix = Remix()) }
     StemStore.pin(getApplication(), null)
     pushRemix()

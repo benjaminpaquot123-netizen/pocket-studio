@@ -1,6 +1,7 @@
 package com.pocketstudio.app.rhythm
 
 import com.pocketstudio.model.AcidPattern
+import com.pocketstudio.model.i18n.tr
 
 // 303: bars and pages. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
@@ -18,6 +19,17 @@ internal fun RhythmViewModel.setAcidBarsBody(bars: Int) {
 
 /** Copies bar [from] onto bar [to] (0-based), the usual way to build a longer line. */
 internal fun RhythmViewModel.copyAcidPageBody(from: Int, to: Int) {
+    val before = project.value
+    val filled = before.acid.steps.drop(to * before.stepsPerBar).take(before.stepsPerBar).any { it.gate }
     session.edit { p -> p.copy(acid = p.acid.copyPage(from, to, p.stepsPerBar)) }
+    if (project.value.acid == before.acid) {
+        _notice.value = tr("Les mesures %1\$d et %2\$d sont déjà pareilles : rien n'a changé.", from + 1, to + 1)
+        return
+    }
     pushAcid(project.value.acid)
+    // V1-051, V1-154: said, with « Annuler »; a bar already filled is named as replaced.
+    saidDone(
+        if (filled) tr("La mesure %1\$d était remplie : elle est remplacée par la mesure %2\$d.", to + 1, from + 1)
+        else tr("Mesure %1\$d copiée dans la mesure %2\$d.", from + 1, to + 1),
+    )
 }

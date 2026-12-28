@@ -41,7 +41,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -122,8 +121,11 @@ fun songChordsUi(p: Project, tried: RhythmViewModel.ChordTry?, english: Boolean)
     )
 }
 
-/** Counts the « Appliquer à tout le morceau » of this run: [SongChordsStrip] comes into view at each one (V1-133). */
-private var chordsApplied by mutableIntStateOf(0)
+/**
+ * « Appliquer à tout le morceau » touched and not shown yet: [SongChordsStrip] comes into view, at once on the song's
+ * page, or when it opens next (the notes page applies chords too, V1-133).
+ */
+private var chordsToShow by mutableStateOf(false)
 
 /** « Accords du morceau » over the screen, wired to [vm]; closing it without « Appliquer » gives the song back. */
 @Composable
@@ -136,7 +138,7 @@ fun SongChordsRoute(vm: RhythmViewModel, close: () -> Unit) {
         ui,
         SongChordsActions(
             tryProgression = vm::tryProgression, tryChord = vm::tryChord, setFollow = vm::setFollowsChords,
-            apply = { vm.applyChords(); close(); chordsApplied++ }, cancel = { vm.cancelChords(); close() },
+            apply = { vm.applyChords(); close(); chordsToShow = true }, cancel = { vm.cancelChords(); close() },
         ),
         close = { vm.cancelChords(); close() },
     )
@@ -272,8 +274,12 @@ internal fun SongChordsStrip(parts: List<Pair<String, List<String>>>, sizes: Lis
     val shape = RoundedCornerShape(12.dp)
     // V1-133: the chords just applied are shown, wherever the page was left.
     val inView = remember { BringIntoViewRequester() }
-    val seen = remember { chordsApplied }
-    LaunchedEffect(chordsApplied) { if (chordsApplied != seen) inView.bringIntoView() }
+    LaunchedEffect(chordsToShow) {
+        if (chordsToShow) {
+            inView.bringIntoView()
+            chordsToShow = false
+        }
+    }
     Column(
         Modifier.fillMaxWidth().bringIntoViewRequester(inView).background(Neon.Surface, shape).border(1.dp, Neon.Outline, shape)
             .clickable(role = Role.Button, onClickLabel = tr("Accords du morceau"), onClick = open).padding(10.dp).testTag("song_chords"),

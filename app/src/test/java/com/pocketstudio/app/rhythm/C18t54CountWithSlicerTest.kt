@@ -23,23 +23,35 @@ import org.robolectric.annotation.Config
 class C18t54CountWithSlicerTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
-    @Test
-    fun theCountShowsWithTheSlicerOpen() {
+    private var cancelled = 0
+
+    private fun shown(task: SampleTask) {
         val project = Project().let { p ->
             p.copy(drums = p.drums.copy(lanes = p.drums.lanes.mapIndexed { i, l -> if (i == 0) l.copy(sample = PadSample("a.wav", "Klaxon")) else l }))
         }
-        var cancelled = 0
         compose.setContent {
             PocketStudioTheme {
                 RhythmScreen(project = project, transport = TransportUi(selectedPad = 0), live = { LiveUi() }, canUndo = false, canRedo = false,
                     actions = RhythmActions(cancelResample = { cancelled++ }),
                     padSound = PadSoundUi(info = mapOf("a.wav" to SampleInfo(1.0, FloatArray(256) { 0.3f })),
-                        task = SampleTask.Busy("La prise commence dans 3…", cancellable = true), slicer = SlicerUi("a.wav")))
+                        task = task, slicer = SlicerUi("a.wav")))
             }
         }
         compose.waitForIdle()
+    }
+
+    @Test
+    fun theCountShowsWithTheSlicerOpen() {
+        shown(SampleTask.Busy("La prise commence dans 3…", cancellable = true))
         compose.onNodeWithText("La prise commence dans 3…").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("resample_cancel").performScrollTo().performClick()
         assertEquals(1, cancelled)
+    }
+
+    /** A take where nothing was heard says so there too. */
+    @Test
+    fun aTakeThatFailsIsSaidWithTheSlicerOpen() {
+        shown(SampleTask.Failed("Rien n'a été entendu"))
+        compose.onNodeWithText("Rien n'a été entendu", substring = true).performScrollTo().assertIsDisplayed()
     }
 }

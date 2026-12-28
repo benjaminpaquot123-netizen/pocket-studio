@@ -49,6 +49,16 @@ class C18t54TakeTest {
     }
 
     @Test
+    fun theTakeJustKeptIsListenedToWithoutScrolling() {
+        val asked = ArrayList<Int>()
+        keep(AudioTracksActions(playFrom = { asked += it }))
+        assertEquals(1, compose.onAllNodesWithTag("audio_play_from_0").fetchSemanticsNodes().size)
+        compose.onNodeWithTag("audio_play_from_0").assertIsDisplayed()
+        compose.onNodeWithTag("audio_play_from_0").performClick()
+        assertEquals(listOf(0), asked)
+    }
+
+    @Test
     fun theTakeJustKeptSaysHowToSetItBackOnTheBeat() {
         keep(AudioTracksActions())
         compose.onNodeWithTag("audio_kept_retime_0").assertIsDisplayed()

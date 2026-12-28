@@ -1767,6 +1767,8 @@ internal fun PadSoundCard(project: Project, selected: Int, ui: PadSoundUi, actio
         if (sample != null && info != null && slicer != null) {
             // C18T-64, C18-rythme-230: a take can be stopped with the slicer open too.
             (ui.task as? SampleTask.Recording)?.let { TakeRunning(it, actions) }
+            // V1-197: and its count seen, with « Annuler ».
+            (ui.task as? SampleTask.Busy)?.takeIf { it.cancellable }?.let { TaskBusy(it, color, actions) }
             SlicerPanel(slicer, info, lane, color, actions)
             return@NeonCard
         }

@@ -60,3 +60,10 @@ corrige: V1-035 | gravité: moyen
 - Vu à côté, laissé : à 360 dp et 130 %, la durée sur la tuile d'un bout est coupée (« 0:0 » pour « 0:04 »), déjà là avant (`PieceTile`, marge de fin de 44 dp).
 - Le commit de fusion `144e984f0d` porte une ligne « Co-Authored-By » qui nomme un modèle, contre la fiche ; pas d'amend permis, il reste. Les suivants n'en ont pas.
 - Rien vu sur un téléphone.
+
+## Ajouté après la relecture neuve (textes seuls, aucun code changé)
+Relecture de `bfc1b2160e` : 0 bloquant, 0 grave. Ses constats, vérifiés dans le code, non réparés :
+- V2-090 et V2-046, téléphone couché (620 dp de large au moins, moins de 560 dp de haut) : les envois et « Mettre à jour aussi » restent en bas de la colonne de droite, qui défile, comme avant le lot (`sendsPinned` exclut `wide`). Non mesuré : les deux phrases ne sont tentées que téléphone debout.
+- V2-045, bout remis dans le Live après « Mettre à jour aussi » : l'écran dit encore que le Live garde l'ancien, à tort. Seule une arrivée dans le morceau est reconnue (`spanUse`). Quand des pads venaient d'être mis à jour, la phrase disparaissait avant ce lot : dans ce cas, c'est nouveau.
+- « Début ici » ou « Fin ici » touché sans que la barre bouge ne compte pas comme un choix : en texte ordinaire sur un écran court, les envois restent alors dans ce qui défile.
+- « moyen », dans les lignes `corrige:`, est le mot du barème de l'outil pour une gêne.

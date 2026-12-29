@@ -69,11 +69,12 @@ Aucun texte neuf : `t18_11.json` reste vide dans les 14 langues. Choix et retour
 - Sur f10e668282 : garde transverse VERT, 48 classes, 757 tests, 0 rouge, dont 27 sautés, 15 min.
 - Sur f10e668282 : `selftest.sh` vert, 401 verts, 0 rouge, 0 en quarantaine, 168 sautés.
 - Captures regardées en entier : Structure avec les boucles (à l'arrêt, morceau en lecture, avec solo, avec solo et « ⟳ »), à 360 dp en 100 % et 130 %, et à 800 dp ; Live pendant un export. Avant cela, sur 9b4aa52e85 : la découpe, Mix avec solo et export, « Plus », l'enregistrement des pads.
+- Sur 78af0335d6 : `scripts/bench/tuto-sweep.sh`, parce que `RhythmScreen.kt` est un fichier partagé avec le tuto : 0 chapitre bloqué, 0 grave, 31 finitions déjà connues, aucune neuve. C'est le robot : aucun débutant n'a rejoué le tuto, et la partie écran ne joue que le chapitre 3 de Techno.
 - `:project-model:test` : pas lancé, aucun catalogue ni code du modèle n'a changé.
 
 tests: T1811CutTest, T1811CutTurnTest, T1811BarsTest, GestureBudgetTest, ArchitectureRulesTest
 
-fichiers: app/src/main/java/com/pocketstudio/app/remix/CutModel.kt, app/src/main/java/com/pocketstudio/app/remix/CutScreen.kt, app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt, app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootLivePage.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootRecord.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootTabRemix.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootThumbBar.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootTopBar.kt, app/src/main/java/com/pocketstudio/app/ui/AppSpaces.kt, app/src/main/java/com/pocketstudio/app/ui/PlayStrip.kt, app/src/main/java/com/pocketstudio/app/ui/ThumbBar.kt, app/src/main/java/com/pocketstudio/app/ui/TopBar.kt, app/src/main/java/com/pocketstudio/app/ui/UnderTopBar.kt, app/src/test/java/com/pocketstudio/app/ArchitectureRulesTest.kt, app/src/test/java/com/pocketstudio/app/remix/T1811CutTest.kt, app/src/test/java/com/pocketstudio/app/remix/T1811CutTurnTest.kt, app/src/test/java/com/pocketstudio/app/ui/GestureBudgetTest.kt, app/src/test/java/com/pocketstudio/app/ui/T1811BarsTest.kt, docs/decisions/t18-11.md, docs/audits/ultra/t18-11-rapport.md
+fichiers: app/src/main/java/com/pocketstudio/app/remix/CutModel.kt, app/src/main/java/com/pocketstudio/app/remix/CutScreen.kt, app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt, app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootLivePage.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootRecord.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootTabRemix.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootThumbBar.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootTopBar.kt, app/src/main/java/com/pocketstudio/app/ui/AppSpaces.kt, app/src/main/java/com/pocketstudio/app/ui/PlayStrip.kt, app/src/main/java/com/pocketstudio/app/ui/ThumbBar.kt, app/src/main/java/com/pocketstudio/app/ui/TopBar.kt, app/src/main/java/com/pocketstudio/app/ui/UnderTopBar.kt, app/src/test/java/com/pocketstudio/app/ArchitectureRulesTest.kt, app/src/test/java/com/pocketstudio/app/remix/T1811CutTest.kt, app/src/test/java/com/pocketstudio/app/remix/T1811CutTurnTest.kt, app/src/test/java/com/pocketstudio/app/ui/GestureBudgetTest.kt, app/src/test/java/com/pocketstudio/app/ui/T1811BarsTest.kt, docs/decisions/t18-11.md, docs/audits/ultra/t18-11-rapport.md, docs/audits/ultra/sieges/t18/controle/tuto-sweep-t18-11/rapport.md, docs/audits/ultra/sieges/t18/controle/tuto-sweep-t18-11/comptes.txt, docs/audits/ultra/sieges/t18/controle/tuto-sweep-t18-11/validation.tsv, docs/audits/ultra/sieges/t18/controle/tuto-sweep-t18-11/text.tsv, docs/audits/ultra/sieges/t18/controle/tuto-sweep-t18-11/screen.tsv
 
 chemin: Découper la chanson, « Annuler » et « Rétablir » | test: T1811CutTest#undoAtTheThumbTakesTheLastCutBackAndRedoGivesItAgain
 chemin: Découper la chanson, coupes et tempo mêlés | test: T1811CutTest#cutsAndTheTempoGoBackOneByOneAndComeAgain
@@ -90,12 +91,16 @@ chemin: Enregistrer › Les pads | test: T1811BarsTest#thePadsChosenToRecordStan
 chemin: Barre du haut, pendant un export | test: T1811BarsTest#theFilesBeingMadeAreSaidAtTheTopOfEveryTab
 chemin: Page « Plus », sous un tuto | test: T1811BarsTest#plusSaysThereIsMoreBelow
 
-corrige: V2-020 | gravité: gêne
-corrige: V1-110 | gravité: gêne
-corrige: V2-137 | gravité: gêne
-corrige: V2-111 | gravité: gêne
-corrige: V2-009 | gravité: gêne
-corrige: V2-004 | gravité: gêne
-corrige: V2-024 | gravité: gêne
-corrige: V2-028 | gravité: gêne
-corrige: V2-013 | gravité: gêne
+controle: tuto-sweep-t18-11 | code testé: 78af0335d6 | bloqués: 0 | graves neufs: 0
+
+La fiche dit « gêne » ; le pré-vol ne connaît que bloquant, grave, moyen et mineur : « moyen », comme les autres lots T18.
+
+corrige: V2-020 | gravité: moyen
+corrige: V1-110 | gravité: moyen
+corrige: V2-137 | gravité: moyen
+corrige: V2-111 | gravité: moyen
+corrige: V2-009 | gravité: moyen
+corrige: V2-004 | gravité: moyen
+corrige: V2-024 | gravité: moyen
+corrige: V2-028 | gravité: moyen
+corrige: V2-013 | gravité: moyen

@@ -284,7 +284,8 @@ class P34PlayedTakeTest {
         val samples = File(app.filesDir, "projects/$id/samples")
         samples.deleteRecursively()
         samples.writeText("full")
-        assertTrue(vm.padLive.played.placeOnPad())
+        // The phone can answer within the tap: the take waits again before another one is armed, so once more.
+        do assertTrue(vm.padLive.played.placeOnPad()) while (vm.padLive.played.ui.value is PlayedTakeUi.Done)
         start(vm, bars = 3)
         settle()
         assertTrue("said: ${vm.padLive.played.message.value} ${vm.notice.value}", listOfNotNull(vm.padLive.played.message.value, vm.notice.value).any { it.startsWith("Ta prise est gardée") })

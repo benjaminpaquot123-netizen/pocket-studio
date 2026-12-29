@@ -119,7 +119,8 @@ class PlayedTake(private val vm: RhythmViewModel) {
         others += KeptTake.again(vm.projectId)
         nextWaiting()
         // S-t1801-1: the phone ended the app meanwhile, or the take was still running when its project closed.
-        if (KeptTake.ending(vm.projectId) || folder.isDirectory) vm.viewModelScope.launch {
+        // Dispatchers.Main: never in the middle of the opening, however fast the phone answers.
+        if (KeptTake.ending(vm.projectId) || folder.isDirectory) vm.viewModelScope.launch(Dispatchers.Main) {
             val written = withContext(Dispatchers.IO) {
                 ClosingSaves.awaitIdleBlocking(10_000)
                 KeptTake.read(folder, vm.projectId)

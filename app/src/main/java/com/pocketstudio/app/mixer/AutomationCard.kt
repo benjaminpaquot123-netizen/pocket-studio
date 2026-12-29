@@ -542,6 +542,9 @@ internal fun LaneBlock(
             if (f != null) { { f().toFloat() } } else { { ui.currentStep.toFloat() } }
         }
     }
+    // P-02 (V2-342): the curve as it was before « Lisser », until the next change; back to it (« Annuler »): nothing to say.
+    var smoothedFrom by remember(i, lane.target, lane.mode, ui.scene) { mutableStateOf<AutomationLane?>(null) }
+    val smoothed = smoothedFrom != null && smoothedFrom != lane
     val (owner, ownerColor) = laneOwner(lane.target, strips)
     val tint = ownerColor ?: if (lane.target.kind == AutoTarget.BUS_PARAM) Neon.Magenta else Neon.Cyan
     Column(
@@ -563,15 +566,12 @@ internal fun LaneBlock(
                 TrackChip(owner, tint, "auto_track_$i")
                 Text(targetShortName(lane.target, channels, master, strips), style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
-            TextButton(onClick = { actions.clear(i) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(tr("Vider")) }
+            TextButton(onClick = { smoothedFrom = null; actions.clear(i) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(tr("Vider")) }
             IconButton(onClick = { actions.remove(i) }) { Icon(Icons.Filled.Delete, contentDescription = tr("Supprimer")) }
         }
         // P-02 (V2-344): the curve as it was when the finger came on the dial: a slide moves all of it from there.
         val shown by rememberUpdatedState(lane)
         var slideFrom by remember { mutableStateOf(lane) }
-        // P-02 (V2-342): the curve as it was before « Lisser », until the next gesture; back to it (« Annuler »): nothing to say.
-        var smoothedFrom by remember(i, lane.target, lane.mode, ui.scene) { mutableStateOf<AutomationLane?>(null) }
-        val smoothed = smoothedFrom != null && smoothedFrom != lane
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             // Its value as it plays (stopped: at the start), the way its knob would show it.
             LaneDial(
@@ -625,9 +625,9 @@ internal fun LaneBlock(
             ) {
                 Text(tr("Pour : %s", laneOwner(lane.target, strips).first), Modifier.testTag("auto_len_for_$i"),
                     style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary)
-                FilterChip(selected = !own, onClick = { loopSteps(i, 0) }, label = { Text(drumLoop) },
+                FilterChip(selected = !own, onClick = { smoothedFrom = null; loopSteps(i, 0) }, label = { Text(drumLoop) },
                     modifier = Modifier.testTag("auto_len_drums_$i"))
-                FilterChip(selected = own, onClick = { loopSteps(i, maxOf(part, ui.steps)) }, label = { Text(tr("Sur toute la partie · %s", length(if (own) lane.loopSteps else maxOf(part, ui.steps)))) },
+                FilterChip(selected = own, onClick = { smoothedFrom = null; loopSteps(i, maxOf(part, ui.steps)) }, label = { Text(tr("Sur toute la partie · %s", length(if (own) lane.loopSteps else maxOf(part, ui.steps)))) },
                     modifier = Modifier.testTag("auto_len_part_$i"))
             }
         }
@@ -637,9 +637,9 @@ internal fun LaneBlock(
         val resolution = actions.setResolution
         if (song && resolution != null) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                FilterChip(selected = !lane.songPerBeat, onClick = { resolution(i, false) }, label = { Text(tr("1 point par mesure")) },
+                FilterChip(selected = !lane.songPerBeat, onClick = { smoothedFrom = null; resolution(i, false) }, label = { Text(tr("1 point par mesure")) },
                     modifier = Modifier.testTag("auto_res_bar_$i"))
-                FilterChip(selected = lane.songPerBeat, onClick = { resolution(i, true) }, label = { Text(if (quarter) tr("1 point par temps (¼ de mesure)") else tr("1 point par temps")) },
+                FilterChip(selected = lane.songPerBeat, onClick = { smoothedFrom = null; resolution(i, true) }, label = { Text(if (quarter) tr("1 point par temps (¼ de mesure)") else tr("1 point par temps")) },
                     modifier = Modifier.testTag("auto_res_beat_$i"))
             }
         }

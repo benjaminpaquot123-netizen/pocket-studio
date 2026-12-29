@@ -170,8 +170,8 @@ internal fun RhythmViewModel.makeStemBoardHost(): com.pocketstudio.app.remix.Ste
             // Step 4f: a loop of the song (cut at [bpm]) follows the project's tempo, as a library loop.
             val follows = bpm > 0.0 && seconds >= com.pocketstudio.model.AutoTempo.MIN_LOOP_SECONDS && com.pocketstudio.model.AutoTempo.canFit(bpm, p.tempoBpm)
             // Remix audit 1215, X7: the workshop piece's colour, kept by the pad.
-            val clip = if (follows) LiveClip(sample.file, sample.name, LivePads.beatsFor(seconds, bpm), bpm = bpm, color = color)
-            else LiveClip(sample.file, sample.name, LivePads.beatsFor(seconds, p.tempoBpm), color = color)
+            val clip = if (follows) LiveClip(sample.file, sample.name, LivePads.beatsFor(seconds, bpm, p.beatsPerBar), bpm = bpm, color = color)
+            else LiveClip(sample.file, sample.name, LivePads.beatsFor(seconds, p.tempoBpm, p.beatsPerBar), color = color)
             p.copy(live = p.live.copy(size = size).with(pad, clip.onPadOf(old).let { if (update && old != null) it.copy(oneShot = old.oneShot) else it }))
         }
         pushLive()

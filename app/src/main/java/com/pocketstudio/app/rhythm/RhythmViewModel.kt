@@ -475,6 +475,8 @@ data class ExportUi(
                     // Tour 6, seat A c (E2): the volume the NEXT file aims at (« Streaming », « Club », « Auto ») is no change of the
                     // song: choosing it called the song « changé depuis cet export ».
                     mixer = withoutTarget(q.mixer),
+                    // C18-rythme-393: nor how it is listened to, nor how the Live shows it (no export reads them).
+                    loopPart = false, songLoops = false, liveQuantum = 1, liveQuantumFine = 0, liveRows = 0,
                 )
             }.hashCode()
 

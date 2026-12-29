@@ -622,7 +622,7 @@ class StemBoardRouter(
         val now = host.project().tempoBpm
         val follows = bpm > 0 && seconds >= com.pocketstudio.model.AutoTempo.MIN_LOOP_SECONDS && com.pocketstudio.model.AutoTempo.canFit(bpm, now)
         val tempo = if (follows) bpm else now
-        return cutAtTheBar(seconds, tempo, LivePads.beatsFor(seconds, tempo))
+        return cutAtTheBar(seconds, tempo, LivePads.beatsFor(seconds, tempo, host.project().beatsPerBar))
     }
 
     // --- Remix audit 1215, lot 4 (W6-W9): the workshop's dock ------------------------------------------
@@ -772,6 +772,7 @@ class StemBoardRouter(
      * state is left alone (the chooser shows its own notice).
      */
     fun pieceSound(sel: StemSelection, ready: (Pcm, Double) -> Unit, failed: (String) -> Unit) {
+        if (host.busy()) return failed(tr("Patiente un instant, un son est en cours de préparation."))
         scope.launch {
             val said = try {
                 var bpm = 0.0
@@ -1031,8 +1032,8 @@ class StemBoardRouter(
         val p = host.project()
         val free = StemRouting.freePads(p)
         if (free.isEmpty()) return say(
-            if (simpleMode()) tr("Tous les pads ont déjà un son : vide un pad dans Rythme, puis recommence.")
-            else tr("Tous les pads ont déjà un son : vide un pad dans Batterie, puis recommence."),
+            if (simpleMode()) tr("Pads 9 à 16 tous pris : dans Rythme, vide un de ces pads (son et coups, partout).")
+            else tr("Pads 9 à 16 tous pris : dans Batterie, vide un de ces pads (son et coups, partout)."),
         )
         val french = StemRouting.stemFrench(stem)
         val first = StemRouting.nextNumber(p.drums.lanes.mapNotNull { it.sample?.name }, french)

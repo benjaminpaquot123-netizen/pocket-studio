@@ -1,4 +1,11 @@
 {
   "Mettre « %s » sur les 16 pads de la Batterie": "Daj „%s” na 16 padów Perkusji",
-  "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "Weź go z biblioteki, z pliku albo z pada przez „Graj ten sampel na klawiaturze” w Perkusji."
+  "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "Weź go z biblioteki, z pliku albo z pada przez „Graj ten sampel na klawiaturze” w Perkusji.",
+  "La boucle est pleine (%d notes) : efface des notes pour en ajouter.": "Pętla jest pełna (%d nut): usuń kilka nut, aby dodać nowe.",
+  "Le fichier MIDI n'est pas entré en entier.": "Plik MIDI nie wszedł w całości.",
+  "Notes en trop : %d.": "Nuty ponad miarę: %d.",
+  "Canaux sans piste libre : %d.": "Kanały bez wolnej ścieżki: %d.",
+  "Notes de batterie sans pad : %d.": "Nuty perkusji bez padu: %d.",
+  "Pads 9 à 16 tous pris : dans Rythme, vide un de ces pads (son et coups, partout).": "Pady 9–16 są zajęte: wyczyść jeden z nich w zakładce Rytm (dźwięk i uderzenia, wszędzie).",
+  "Pads 9 à 16 tous pris : dans Batterie, vide un de ces pads (son et coups, partout).": "Pady 9–16 są zajęte: wyczyść jeden z nich w Perkusji (dźwięk i uderzenia, wszędzie)."
 }

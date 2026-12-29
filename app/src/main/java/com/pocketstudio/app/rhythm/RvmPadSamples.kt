@@ -7,6 +7,7 @@ import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.RhythmViewModel.UserMessage
 import com.pocketstudio.model.Hit
+import com.pocketstudio.model.LiveCells
 import com.pocketstudio.model.i18n.tr
 
 // Import and record a pad sound. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
@@ -46,6 +47,10 @@ internal fun RhythmViewModel.sayFileCut(pcm: Pcm) {
 
 internal fun RhythmViewModel.stopRecordingBody() {
     recorder?.stop()
+    if (visible) return
+    // C18-rythme-260: the app is left (AppRoot, ON_STOP): « Au micro » and an audio cell of the Live hear nothing more.
+    stopNoteRecording()
+    if (_cellRecording.value?.let { LiveCells.kindOf(it.key) } == LiveCells.Kind.AUDIO) endCellRecording(launch = false)
 }
 
 /** Back to the kit's own sound for the selected pad (undo brings the sample back). */

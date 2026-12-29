@@ -156,6 +156,9 @@ data class NoteClip(
     /** Notes the clip can still take before [MAX_NOTES] (the ones hidden past its end count). */
     val room: Int get() = (MAX_NOTES - notes.size - hidden.size).coerceAtLeast(0)
 
+    /** Whether every note of [added] fits: one played again at the same place and pitch takes no room ([merged]). */
+    fun hasRoomFor(added: List<Note>): Boolean = added.count { a -> notes.none { it.start == a.start && it.pitch == a.pitch } } <= room
+
     fun add(note: Note) = copy(notes = placed(notes, note)).sanitized()
 
     fun remove(note: Note) = copy(notes = notes - note)

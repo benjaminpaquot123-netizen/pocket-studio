@@ -333,6 +333,25 @@ class RepRestesNotesRollTest {
         assertEquals("the notes are back", notes, clip.notes)
     }
 
+    /** p01a-D3: the same with notes played on the keys (their place as played follows the loop's length), and onto notes a shorter loop had hidden. */
+    @Test
+    fun playedNotesAndHiddenOnesCountWhenTheLoopGrows() {
+        val notes = (0..3).map { Note(it * 16 * t, 4 * t, 72 + it, played = if (it == 1) 64 * t - 5 else it * 16 * t + 3) }
+        clip = NoteClip(64, notes).sanitized()
+        roll(clip.notes.filter { it.pitch in 73..74 }.toSet())
+        click("sel_duplicate")
+        assertEquals("witness: the loop", 80, clip.steps)
+        assertTrue("played: ${said()}", "Il y avait déjà des notes ici" in said().orEmpty())
+        val phrase = listOf(Note(0, 4 * t, 72), Note(8 * t, 4 * t, 74))
+        clip = NoteClip(16, phrase, hidden = listOf(Note(20 * t, 4 * t, 79)))
+        trackKey = 2
+        idle()
+        click("roll_bar_0")
+        click("sel_duplicate")
+        assertEquals("witness: the hidden note is back", 5, clip.notes.size)
+        assertTrue("hidden: ${said()}", "Il y avait déjà des notes ici" in said().orEmpty())
+    }
+
     /** p01a-D3: the same at the longest loop: what found no place is said, and the notes under the copy too. */
     @Test
     fun aCopyCutByTheLongestLoopThatLandsOnNotesSaysBoth() {

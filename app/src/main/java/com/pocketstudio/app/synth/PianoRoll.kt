@@ -591,9 +591,13 @@ fun PianoRoll(
         val copied = NoteEdits.duplicate(clip, chosen, barTicks, wholeBar).let { if (it.selection.isEmpty()) it else laidDown(clip, it) }
         sayPlace(copied)
         // Lot REP-RESTES-NOTES (p01a-D3): a bar, or a whole passage, copied onto other notes: both stay, and it is said.
-        if (said == null && landsOnOthers(clip, chosen, copied.selection, barTicks.takeIf { wholeBar })) {
+        // After what [sayPlace] says of the loop, if anything; the notes a longer loop shows again count as well.
+        val shown = clip.copy(notes = clip.notes + clip.hidden.filter { it.start < copied.clip.ticks })
+        if (landsOnOthers(shown, chosen, copied.selection, barTicks.takeIf { wholeBar })) {
             val (before, bars) = clip to barNotes
-            said = RollSaid(tr("Il y avait déjà des notes ici : la copie s'y ajoute."), copied.clip.sanitized(), news = true,
+            val place = said
+            said = RollSaid(listOfNotNull(place?.words, tr("Il y avait déjà des notes ici : la copie s'y ajoute.")).joinToString(" "),
+                copied.clip.sanitized(), longer = place?.longer == true, news = place?.news != false,
                 undo = { apply(NoteEdits.Result(before, chosen), null); barNotes = bars })
         }
         if (copied.selection.isNotEmpty()) apply(copied, null)

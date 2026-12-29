@@ -73,7 +73,8 @@ class T1815RemixTest {
             togglePlay = { done += "project"; playing = !playing },
             playAll = { done += "listen" }, pause = { done += "pause" },
             stemToLive = { _, _ -> cut = RemixCutUi(-1, "« Voix » est sur le pad live 3.", null, 0.0, FloatArray(0)) },
-            stemToPad = { _, _ -> cut = RemixCutUi(9, "« Voix » remplace « Clap » sur le pad 10.", PadSample("x.wav", "Voix"), 2.0, FloatArray(64) { 0.5f }) },
+            stemToPad = { _, _ -> ask = PadAsk(9, "Clap") }, dismissPadAsk = { ask = null },
+            confirmPad = { _ -> ask = null; cut = RemixCutUi(9, "« Voix » remplace « Clap » sur le pad 10.", PadSample("x.wav", "Voix"), 2.0, FloatArray(64) { 0.5f }) },
             board = board,
         )
         val frames = 48_000L * 60
@@ -122,6 +123,8 @@ class T1815RemixTest {
         show()
         compose.onNodeWithTag(button).performScrollTo().performClick()
         compose.waitForIdle()
+        if (ask != null) compose.onNodeWithTag("pad_pick_9").performClick()
+        compose.waitForIdle()
         compose.onNodeWithTag("remix_cut_message", useUnmergedTree = true).assertIsDisplayed().assertTextEquals(words)
         val gap = (boundsOf("remix_cut_message").top - boundsOf(button).bottom) / compose.density.density
         assertTrue("the answer is $gap dp under the button", gap in 0f..80f)
@@ -129,6 +132,20 @@ class T1815RemixTest {
 
     @Test
     fun aTrackSentToTheLiveIsAnsweredBesideItsButton() = saidBeside("stem_live_${Remix.SHOWN_ORDER.first()}", "« Voix » est sur le pad live 3.")
+
+    /** The answer about one track never moves under another: not while its pad is being asked, nor once « Annuler » is touched. */
+    @Test
+    fun anAnswerStaysUnderItsOwnTrack() {
+        saidBeside("stem_live_${Remix.SHOWN_ORDER.first()}", "« Voix » est sur le pad live 3.")
+        val other = "stem_pad_${Remix.SHOWN_ORDER[1]}"
+        compose.onNodeWithTag(other).performScrollTo().performClick()
+        compose.waitForIdle()
+        assertTrue("asked", ask != null)
+        assertTrue("under its own track, asked", boundsOf("remix_cut_message").top < boundsOf(other).top)
+        compose.runOnIdle { ask = null }
+        compose.waitForIdle()
+        assertTrue("under its own track, cancelled", boundsOf("remix_cut_message").top < boundsOf(other).top)
+    }
 
     @Test
     fun theSoundReplacedIsSaidBesideTheButton() = saidBeside("stem_pad_${Remix.SHOWN_ORDER.first()}", "« Voix » remplace « Clap » sur le pad 10.")

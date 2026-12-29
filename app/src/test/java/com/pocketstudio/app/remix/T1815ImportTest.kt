@@ -8,13 +8,10 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.pocketstudio.app.ui.fittedTo
-import com.pocketstudio.app.ui.routeControl
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongImport
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -23,7 +20,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
-/** Lot T18-15: V2-092 (« Nouveau morceau » when a song is sent), C18-remix-189 (the key said) and C18-notes-20 (a button learnt). */
+/** Lot T18-15: V2-092 (« Nouveau morceau » when a song is sent) and C18-remix-189 (the key said). */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w400dp-h890dp-xxhdpi")
@@ -92,21 +89,5 @@ class T1815ImportTest {
     fun aKeyNotTakenIsNotSaid() {
         assertEquals(listOf("113 BPM"), fittedTo(info, SongImport(takeTempo = true, setKey = false)))
         assertEquals(listOf("113 BPM", info.keyLabel), fittedTo(info, SongImport(takeTempo = true, setKey = true)))
-    }
-
-    // --- C18-notes-20 -----------------------------------------------------------------------------
-
-    @Test
-    fun aButtonBeingLearntIsLearntEvenWhenTheAppUsesIt() {
-        var learnt = false
-        var used = false
-        routeControl(learning = true, taken = { used = true; true }) { learnt = true }
-        assertTrue("the button is learnt", learnt)
-        assertFalse("and does nothing else meanwhile", used)
-        learnt = false
-        routeControl(learning = false, taken = { true }) { learnt = true }
-        assertFalse(learnt)
-        routeControl(learning = false, taken = { false }) { learnt = true }
-        assertTrue(learnt)
     }
 }

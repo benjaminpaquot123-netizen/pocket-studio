@@ -169,4 +169,18 @@ class T1815StemToLiveTest {
         vm.undo()
         waitUntil("the page still says « ${vm.remixCut.value?.message} »") { vm.project.value.live.at(2) == null && vm.remixCut.value == null }
     }
+
+    /** No pad left: said, and the answer about the track sent before leaves. */
+    @Test
+    fun withEveryPadTakenTheAnswerBeforeLeaves() {
+        val vm = ready()
+        withSong(vm)
+        vm.stemToLive(0, 2)
+        landed(vm)
+        assertEquals(said, vm.remixCut.value?.message)
+        vm.session.edit { p -> (3 until 16).fold(p) { q, i -> q.copy(live = q.live.with(i, LiveClip("$i.wav", "$i"))) } }
+        vm.stemToLive(1, 2)
+        assertTrue(vm.sampleTask.value is SampleTask.Failed)
+        assertEquals(null, vm.remixCut.value)
+    }
 }

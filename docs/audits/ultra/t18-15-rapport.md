@@ -39,6 +39,7 @@ Branche `eq/t18-15`, partie de dd0573e048. L'intégration y est fusionnée ; ell
 - Garde transverse sur b1d634a3db : verte, 48 classes, 757 tests, 0 rouge.
 - Self-test du banc sur b1d634a3db : vert, 401 verts, 0 rouge, 168 sautés.
 - Relecture neuve, trois passages : 0 bloquant, 0 grave (`t18-15-relecture.md`).
+- Pré-vol (`pre-vol.sh t18 15`, depuis l'intégration) : les refus qui restent (décisions d'autres lots, fichiers hors liste, `engine/`) viennent des bases fusionnées dans dd0573e048 et pas encore entrées ; le lot n'a touché aucun de ces fichiers.
 - Pas joué : `:app:testDebugUnitTest` en entier (c'est la CI du paquet), le téléphone, un vrai clavier MIDI.
 
 tests: *T1815*
@@ -63,13 +64,13 @@ chemin: Potards, « Apprendre » avec un bouton déjà pris | test: T1815MidiLea
 chemin: Atelier, choisir un pad | test: T1815WorkshopTest#thePadsToChooseAreWholeOnTheReferencePhone
 chemin: Atelier, bout posé dans un autre morceau | test: T1815WorkshopTest#insideTheAppAPiecePutInAnotherSongSaysItsNameToo
 chemin: Atelier, rester appuyé sur un bout | test: T1815WorkshopTest#aHeldPieceLiftsBeforeTheFingerMovesAndTheHelpSaysItCanBeCarried
-corrige: V2-042 | gravité: gêne
-corrige: V2-051 | gravité: gêne
-corrige: V2-058 | gravité: gêne
-corrige: V2-008 | gravité: gêne
-corrige: V2-092 | gravité: gêne
-corrige: V2-124 | gravité: gêne
-corrige: V2-048 | gravité: gêne
-corrige: C18-remix-189 | gravité: gêne
-corrige: C18-notes-20 | gravité: gêne
+corrige: V2-042 | gravité: mineur
+corrige: V2-051 | gravité: mineur
+corrige: V2-058 | gravité: mineur
+corrige: V2-008 | gravité: mineur
+corrige: V2-092 | gravité: mineur
+corrige: V2-124 | gravité: mineur
+corrige: V2-048 | gravité: mineur
+corrige: C18-remix-189 | gravité: mineur
+corrige: C18-notes-20 | gravité: mineur
 ne corrige pas: V2-060 : déjà fait, deux tests verts d'emblée

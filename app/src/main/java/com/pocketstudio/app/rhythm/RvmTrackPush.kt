@@ -141,13 +141,6 @@ internal fun RhythmViewModel.pushLayersChange(id: Int, before: List<com.pocketst
     now.forEachIndexed { k, l ->
         val was = before[k]
         if (l == was) return@forEachIndexed
-        if (l.sound != was.sound) {
-            pushLayer(p, id, k, l)
-            pushInstrument(p)
-            loadTrackFonts()
-            loadMultiBanks()
-            return@forEachIndexed
-        }
         val ch = NativeEngine.layerChannel(id, k)
         if (l.low != was.low) NativeEngine.setLayer(id, k, NativeEngine.LAYER_LOW, l.low.toFloat())
         if (l.high != was.high) NativeEngine.setLayer(id, k, NativeEngine.LAYER_HIGH, l.high.toFloat())

@@ -168,7 +168,8 @@ internal fun RhythmViewModel.stopAloneBody() {
     releaseAlone(a)
     if (a.resume && songGoesOnAfterAlone(songUnderAlone.remove(this))) return
     // Stopping syncs the engine with the project (its mixer included); otherwise the mixer alone.
-    if (_transport.value.playing && !a.resume) return toggleTransport()
+    // Begun from silence, the loop stops; a song asked for since is no longer that loop: it goes on.
+    if (_transport.value.playing && !a.resume && !songAsked()) return toggleTransport()
     if (!NativeEngine.isAvailable) return
     // The part's loop goes on: outside the song again, as before the song's take was heard alone (take or song deleted since, or not).
     if (inSong) NativeEngine.leaveSong()

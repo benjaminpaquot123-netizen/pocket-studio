@@ -530,7 +530,8 @@ object MidiFile {
         // bars included (whole bars of this project), and nothing moves.
         val known = content.steps?.let { it.coerceAtMost(maxSteps + 1) + perBar - 1 }?.let { it / perBar * perBar }
             ?.takeIf { it <= maxSteps && all.all { n -> n.start < (maxSteps + if (n.channel >= DRUM_CHANNEL) LATE_STEPS else 0) * step } }
-        val origin = if (known != null || all.isEmpty()) 0 else barOf(all)
+        // A longer song starts there too, and is cut at its end.
+        val origin = if (all.isEmpty() || content.steps != null && all.minOf { it.start } < maxSteps * step) 0 else barOf(all)
         // A part that only enters after the longest loop would be empty: it starts on its own bar instead.
         fun originOf(part: List<MidiNote>) = if (known != null || part.minOf { it.start } - origin < maxSteps * step) origin else barOf(part)
         val drumFirst = if (drumHits.isEmpty()) 0 else originOf(drumHits)

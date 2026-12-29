@@ -3,6 +3,7 @@ package com.pocketstudio.app.nav
 import android.app.Application
 import android.os.Looper
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -26,6 +27,8 @@ import com.pocketstudio.model.audioPlays
 import com.pocketstudio.model.cellHasContent
 import com.pocketstudio.model.guide.GuideTrack
 import com.pocketstudio.model.instrumentTracks
+import com.pocketstudio.model.renameScene
+import com.pocketstudio.model.sceneTitle
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -140,5 +143,18 @@ class T1816ReuseMotifCasesTest {
         val after = vm.project.value.song
         assertEquals("the pass that played it began again", before[1], after[1])
         assertTrue(after[2].plays(bass) && after[2].sceneFor(bass) == motif)
+    }
+
+    /** Two parts are called « Drop » and one plays the pattern already: the other is still told apart, by its letter. */
+    @Test
+    fun aPartOfASharedNameKeepsItsLetter() {
+        val p = song()
+        val bass = SongPart.inst(p.instrumentTracks.first { it.name == "Basse" }.id)
+        val motif = p.song.first { p.cellHasContent(bass, it.scene) }.scene
+        val part = p.song.first { it.scene != motif }.scene
+        sheet(p.copy(song = listOf(SongPart(motif), SongPart(part))).renameScene(motif, "Drop").renameScene(part, "Drop"), bass)
+        tap("track_sheet_reuse")
+        val name = compose.onNodeWithTag("track_sheet_reuse_$part").fetchSemanticsNode().config[SemanticsProperties.Text].first().text
+        assertEquals(vm.project.value.sceneTitle(part), name)
     }
 }

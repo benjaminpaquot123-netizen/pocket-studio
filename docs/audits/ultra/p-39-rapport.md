@@ -7,7 +7,7 @@ Branche `eq/p-39`, base `416929e213` (tête de `eq/t18-06`), puis fusion de l'in
 | Défaut | Phrase | État |
 |---|---|---|
 | S-51-2 | Une brique de la chanson reçoit mes notes : son nom dit ce qu'elle joue. | tenté |
-| S-n6-2 | J'ai lancé exprès le passage d'une autre brique pendant ma prise : la nouvelle case Remix ne le remplace pas. | en partie : tant que l'appli reste ouverte |
+| S-n6-2 | J'ai lancé exprès le passage d'une autre brique pendant ma prise : la nouvelle case Remix ne le remplace pas. | en partie : tant que l'appli reste ouverte et qu'aucune ancienne version n'est remise |
 | S-26-1 | Le nom d'un cri s'affiche sans guillemets en trop, aussi dans mes anciens morceaux. | en partie : les noms sont bons, trois phrases hors de mes fichiers doublent encore |
 | S-41-4 | Une prise est armée et je touche « ■ Tout » : elle est annulée, elle ne part pas ensuite sur du silence. | tenté |
 | S-47b-1 | J'applique un mixage de style : le conseil sur « Tout remettre » ne se répète pas pour rien. | tenté |
@@ -45,7 +45,9 @@ Verts d'emblée (« déjà fait » ou voisins gardés) : `05e72b9933`.
 - S-47b-1 : le conseil est encore dit une fois après un mixage de style ; il ne se répète plus tant que les réglages n'ont pas bougé. Rien ne dit si un envoi vient du style ou de la main.
 - S-rvm-1 : le message vient quand l'autre son a fini, pas pendant : les deux partagent la même ligne.
 - S-n6-2, limite : l'appli retient un couple de briques, pas une partie. Si le morceau a déjà une partie « Variation » faite des deux mêmes briques, et qu'une prise à la suite relance exprès ce passage, cette ancienne partie garde aussi l'ancien passage quand la case change.
+- S-n6-2, autres limites (lues dans le code, pas jouées) : une ancienne version remise par « Versions du morceau » oublie aussi le passage lancé, même sans fermer l'appli (`restoreVersion` ne remet pas `liveTake`) ; et des briques de même nom, ou sans nom, déplacées entre elles peuvent être prises l'une pour l'autre.
 - S-41-4, ordre inverse : « ■ Tout », puis ● avant la ligne d'arrêt : la prise est aussi annulée, sans message ; le bouton revient au repos. Avant, elle continuait sur du silence. Aucun test ne joue cet ordre.
+- S-41-4, cas théorique (lu, pas joué) : « ■ Fin » touché dans le très court instant où la prise commence et où « ■ Tout » arrive sur la même ligne : la prise peut encore être écrite.
 - « corrige: » de S-n6-2 et de N-restesa-1 : en partie seulement (tableau ci-dessus).
 - S-41-4 : une prise qui a déjà de la musique continue après « ■ Tout » (V1-112, inchangé).
 - Anciens tests changés, tous deux du lot F60 et dans `project-model` : `F60HindiWizardWordsTest` et `F60bTextsTest#theSnareStepTitleHasItsOwnKeyInEveryLanguage` exigeaient « स्नेयर » ou aucune lettre latine dans l'assistant. Phrase qui les remplace : « En hindi, les textes et le tuto écrivent « Snare » comme sur le pad (le mode Simple garde son mot). » Seul ce mot est permis en plus. Je ne les ai vus rouges qu'à la passe entière de `:project-model:test`, après mon vert.
@@ -57,7 +59,7 @@ Verts d'emblée (« déjà fait » ou voisins gardés) : `05e72b9933`.
 - `garde-transverse.sh` : verte, 48 classes, 757 tests (rejouée sur le code final).
 - `P39*` et 64 anciennes classes de test des fichiers touchés : 582 tests, 1 rouge hérité (`L22PadLiveTempoTest#theFirstLoopOnAPadSaysItsTempoInPadLiveAndTheBarMovesIt`, dans la liste du chef).
 - Après la correction de la prise à la suite : `P39*` et les tests voisins des cases Remix et des prises, 175 tests, 0 rouge. Les 64 anciennes classes et `:project-model:test` datent d'avant cette correction, qui ne touche que `LiveRemixCells.kt`.
-- `selftest.sh` : vert sur `cc17ef2c57` : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, tous connus du banc.
+- `selftest.sh` : vert sur `37f5a60475` (code final) : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, tous connus du banc.
 
 ## Tests
 tests: *P39*

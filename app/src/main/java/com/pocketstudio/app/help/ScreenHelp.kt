@@ -94,7 +94,9 @@ object ScreenHelp {
     )
     val CUT_SEND: Help get() = Help(
         tr("Mettre les bouts sur…"),
-        tr("Coche les bouts que tu veux, puis mets-les : « Sur un pad » (un par pad), « Dans le morceau » ou « Dans le Live ». Chaque bout coupé est déjà rangé dans l'atelier."),
+        tr("Coche les bouts que tu veux, puis mets-les : « Sur un pad » (un par pad), « Dans le morceau » ou « Dans le Live ». Chaque bout coupé est déjà rangé dans l'atelier.") +
+            // V2-048: the workshop's own gesture, said nowhere.
+            " " + tr("Dans l'atelier, reste appuyé sur un bout pour le soulever, puis glisse-le où tu veux."),
     )
 
     // --- Master pro and the file ---

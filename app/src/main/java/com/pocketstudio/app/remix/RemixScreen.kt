@@ -385,6 +385,7 @@ fun RemixScreen(
                 cutAgain = null
             },
             first = asked.ifEmpty { null }, projectSong = project,
+            openSong = if (ui.home) null else (actions.board as? OpenSong)?.openSong(),
             onCut = {
                 workshopOpen = null
                 cutAgain = null

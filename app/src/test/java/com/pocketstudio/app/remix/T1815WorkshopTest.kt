@@ -119,13 +119,13 @@ class T1815WorkshopTest {
         WorkshopTestKit.seed(board.store, "a", "Chanson A", 2)
         val set = WorkshopTestKit.song(tmp.newFolder("stems"), "a", "Chanson A")
         compose.setContent { PocketStudioTheme { Box(Modifier.fillMaxSize()) { WorkshopScreen(board, listOf(set), onClose = {}) } } }
+        val hint = compose.onNodeWithTag("workshop_dock_hint", useUnmergedTree = true).fetchSemanticsNode()
+            .config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString(" ") { it.text }
         val tile = "workshop_tile_${board.store.pieces("a").first().id}"
         compose.onNodeWithTag(tile).performScrollTo().performTouchInput { down(center + Offset(1f, 0f)) }
         compose.mainClock.advanceTimeBy(800)
         compose.onNodeWithTag("workshop_lifted").assertExists()
         compose.onNodeWithTag(tile).performTouchInput { up() }
-        val hint = compose.onNodeWithTag("workshop_dock_hint", useUnmergedTree = true).fetchSemanticsNode()
-            .config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString(" ") { it.text }
         val asked = "reste appuyé"
         assertTrue("the workshop's own line: $hint", asked in hint)
         assertTrue("the help of « Mettre les bouts sur… »: ${ScreenHelp.CUT_SEND.text}", asked in ScreenHelp.CUT_SEND.text)

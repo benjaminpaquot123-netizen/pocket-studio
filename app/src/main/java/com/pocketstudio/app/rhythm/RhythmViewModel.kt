@@ -1964,6 +1964,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             com.pocketstudio.app.guide.EnginePcmPlayer(viewModelScope),
         ).also {
             stemBoardMade = it
+            it.songId = projectId
             // A2: the workshop's shelf is read from its file once; read here, off the screen's thread, before the cut screen asks.
             viewModelScope.launch(Dispatchers.IO) { runCatching { com.pocketstudio.app.remix.CutShelfStore.of(getApplication()) } }
         }

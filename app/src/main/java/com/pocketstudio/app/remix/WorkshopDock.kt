@@ -5,6 +5,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -119,7 +123,7 @@ internal fun WorkshopDock(
         val said = work.busy ?: work.message
         if (said != null) DockBanner(said, work.landed.takeIf { work.busy == null }, onUndo = actions::undoLast, onGo = onGo)
         Text(
-            if (chosenName == null) tr("Touche un bout pour l'écouter, puis choisis où le mettre.") else tr("Où mettre « %s » ?", chosenName),
+            if (chosenName == null) tr("Touche un bout pour l'écouter, puis choisis où le mettre.") + " " + tr("Ou reste appuyé dessus, et glisse-le.") else tr("Où mettre « %s » ?", chosenName),
             style = MaterialTheme.typography.bodyMedium, color = if (chosenName == null) Neon.TextSecondary else MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.testTag("workshop_dock_hint"),
         )
@@ -201,8 +205,14 @@ private fun DockTarget(t: DockTargetSpec, enabled: Boolean, open: Boolean, lit: 
 /** W6: the 16 live pads, four by four (a taken one shows what it holds), and « Le premier pad libre ». */
 @Composable
 private fun DockPads(pads: List<String?>, drag: WorkshopDrag?, onPad: (Int) -> Unit, onFirst: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(tr("Sur quel pad ?"), style = MaterialTheme.typography.titleSmall)
+    // V2-008: where the dock is still too short for them, it scrolls to the pads (not under a finger carrying a piece).
+    val sight = remember { BringIntoViewRequester() }
+    LaunchedEffect(Unit) {
+        withFrameNanos { }
+        if (drag?.piece == null) sight.bringIntoView()
+    }
+    Text(tr("Sur quel pad ?"), style = MaterialTheme.typography.titleSmall)
+    Column(Modifier.bringIntoViewRequester(sight), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         pads.indices.chunked(4).forEach { four ->
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 four.forEach { i ->
@@ -231,6 +241,8 @@ private fun DockPads(pads: List<String?>, drag: WorkshopDrag?, onPad: (Int) -> U
                 repeat(4 - four.size) { Spacer(Modifier.weight(1f)) }
             }
         }
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         // C18-remix-48: with the 16 pads taken there is no free one: the button rests, and the line says what to do.
         val free = pads.any { it == null }
         if (!free) {

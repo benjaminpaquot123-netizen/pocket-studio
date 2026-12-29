@@ -21,20 +21,15 @@ void letGo(Voice& v, int declick) {
 }
 
 // Whether what is left of `s` past the song's end is a frozen track's tail: « Geler la piste » leaves a whole number of
-// seconds there, eight at most, and past the first one it ends in silence (Freeze.withoutSilence): a recording does both
-// only by chance (P-33, S-86-8). The song ends inside a block (256 frames at most), all of it still to play here.
+// seconds there, eight at most, and past the first one its last value says how many (Freeze.TAIL_MARK, far under what is
+// heard): neither a recording nor a song made shorter since passes for one (P-33, S-86-8). The song ends inside a block (256 frames at most), all of it still to play here.
 // A clip moved by `offset` frames has that much more left.
-// Bounded: the audio thread calls it.
 bool frozenTail(const Sample& s, int64_t pos, int offset, int declick) {
     const int64_t second = int64_t{declick} * 200;  // the declick lasts 5 ms
     const int64_t left = s.frames() - pos - offset, seconds = (left + 64) / second;
     if (seconds < 1 || seconds > 8 || left - seconds * second > 256 + 64) return false;
     if (seconds == 1) return true;
-    const int ch = s.channels();
-    for (int64_t i = std::max<int64_t>(0, s.frames() - declick / 5) * ch; i < s.frames() * ch; ++i) {
-        if (std::fabs(s.data()[i]) >= 0.001f) return false;
-    }
-    return true;
+    return s.data()[s.frames() * s.channels() - 1] == static_cast<float>(seconds) / 1048576.0f;
 }
 }  // namespace
 

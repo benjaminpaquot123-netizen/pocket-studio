@@ -23,11 +23,14 @@ object Freeze {
     /** The frozen sound of a song of [seconds] is kept (and rendered) in mono. */
     fun mono(seconds: Double): Boolean = seconds > STEREO_SECONDS
 
-    /** The longest a frozen sound goes on after the song (the engine knows it by its whole number of seconds: AudioTracks.cpp). */
+    /** The longest a frozen sound goes on after the song (a whole number of seconds: AudioTracks.cpp). */
     const val MAX_TAIL_SECONDS = 8
 
     /** Under this (-60 dB) the end of a last note is over. */
     private const val SILENCE = 0.001f
+
+    /** The last value of a frozen sound is its seconds after the song times this (-100 dB): the engine reads it (AudioTracks.cpp). */
+    private const val TAIL_MARK = 1f / 1048576f
 
     /** Past this, the end is kept in full: a sound of minutes held twice would run a phone out of memory. */
     private const val TRIMMED_SONG_SECONDS = 60
@@ -45,13 +48,14 @@ object Freeze {
         val long = frames > TRIMMED_SONG_SECONDS.toLong() * rate
         var last = data.size - 1
         while (last >= song && kotlin.math.abs(data[last]) < SILENCE) last--
-        // 10 ms of silence at least after it: what the engine knows the tail by.
+        // 10 ms of silence at least after it.
         val seconds = if (long) MAX_TAIL_SECONDS else ((last - song + second + second / 100) / second).toInt().coerceIn(1, MAX_TAIL_SECONDS)
         val out = if (long) data else data.copyOf((song + seconds.toLong() * second).toInt())
         if (seconds == MAX_TAIL_SECONDS) {
             val from = out.size - second
             for (i in from until out.size) out[i] *= (out.size - 1 - i) / channels / rate.toFloat()
         }
+        for (c in 1..channels) out[out.size - c] = seconds * TAIL_MARK
         return out
     }
 

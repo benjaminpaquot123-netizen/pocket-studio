@@ -102,6 +102,22 @@ class P02CurvesTest {
     }
 
     @Test
+    fun smoothingASecondCurveSaysSoUnderItsGrid() {
+        val second = AutoTarget(AutoTarget.PAN, 0)
+        lanes = listOf(drawn(), drawn().copy(target = second))
+        card()
+        val grid = compose.onNodeWithTag("lane_${second.pack()}")
+        compose.onNodeWithTag("auto_smooth_1").performScrollTo()
+        compose.waitForIdle()
+        val before = grid.getUnclippedBoundsInRoot()
+        compose.onNodeWithTag("auto_smooth_1").performClick()
+        compose.waitForIdle()
+        val word = compose.onNodeWithTag("auto_smoothed_1", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        assertEquals("the grid moved", before, grid.getUnclippedBoundsInRoot())
+        assertTrue("the word is not under the grid", word.top >= before.bottom)
+    }
+
+    @Test
     fun everyBarNumberAndTheWordPartAreWhole() = whole(1f)
 
     @Test

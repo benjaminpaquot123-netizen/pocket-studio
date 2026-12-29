@@ -555,7 +555,7 @@ fun CutScreen(
                             Column(Modifier.padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 StemChips(model) { note = null; actions.stop() }
                                 AutoRow(model, finding, onUndo = ::takeBack, onAuto = { pick(it) })
-                                if (model.single) { SpanRow(model, actions, work, heardLine, onSet = ::letGo); SpanUses(model, shelfNow, actions); SpanUpdate(model, shelfNow, actions); SpanHint() } else {
+                                if (model.single) { SpanRow(model, actions, work, heardLine, onSet = ::letGo); SpanUses(model, shelfNow, actions); SpanHint() } else {
                                     ToolRow(model, actions, heardLine) { note = it }
                                     PieceList(model, actions, work, Modifier.heightIn(max = 240.dp))
                                 }
@@ -644,7 +644,7 @@ private class HeardLine(private val model: CutModel, private val work: State<Ste
 }
 
 /** V1-120: where « Voir » goes for what is said now: the song, the Live or the kit's pads; null: nowhere to go. */
-private fun whereToSee(actions: StemBoardActions, now: StemBoardState, song: (() -> Unit)?, live: (() -> Unit)?, drums: (() -> Unit)?): (() -> Unit)? = when {
+internal fun whereToSee(actions: StemBoardActions, now: StemBoardState, song: (() -> Unit)?, live: (() -> Unit)?, drums: (() -> Unit)?): (() -> Unit)? = when {
     now.placed != null -> song
     now.landed?.kind == Landing.Kind.PAD || now.landed?.kind == Landing.Kind.LIVE -> live
     actions.router()?.tellsOfDrums(now.message) == true -> drums
@@ -1148,12 +1148,12 @@ private fun spanUse(model: CutModel, shelf: com.pocketstudio.model.CutShelf, act
     // whatever the pads play since.
     val kept = piece.uses.filterNot { it.kind == PieceUse.PAD && it.pad >= 0 }.associateBy { "$key/${it.kind}/${it.part}" }
     val here = CutVisits.PadBounds(emptySet(), sp.start, sp.end)
-    // Put there again, from the workshop: the part plays the piece as it is now.
+    // Put there again, from the workshop: the part (or the Remix cell) plays the piece as it is now.
     val work = actions.state.collectAsState()
     val put by remember(work) { derivedStateOf { work.value.landed } }
     val landed = put?.takeIf {
-        it.kind == Landing.Kind.TRACK && it.sel.setId == model.setId && it.sel.stem == model.stem && it.sel.startFrame == sp.start && it.sel.endFrame == sp.end
-    }?.let { "$key/${PieceUse.TRACK}/${it.part}" }
+        it.kind != Landing.Kind.PAD && it.sel.setId == model.setId && it.sel.stem == model.stem && it.sel.startFrame == sp.start && it.sel.endFrame == sp.end
+    }?.let { if (it.kind == Landing.Kind.LIVE) "$key/${PieceUse.LIVE}/" else "$key/${PieceUse.TRACK}/${it.part}" }
     androidx.compose.runtime.SideEffect {
         val now = base.copy(pads = pads.toSet())
         if (known[key] != now) known[key] = now

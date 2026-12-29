@@ -64,7 +64,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Downloading
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -650,7 +649,7 @@ private fun ExportLine(percent: Int, modifier: Modifier) {
 /** V2-028: how far the files are, in the place of « ✓ Sauvegardé » under the song's name while they are made. */
 @Composable
 private fun ExportWord(percent: Int) = Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("top_export_word")) {
-    Icon(Icons.Filled.Downloading, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(14.dp))
+    Icon(Icons.Filled.Share, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(14.dp))
     Text(
         "$percent %", style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Bold), color = Neon.Cyan,
         maxLines = 1, softWrap = false, modifier = Modifier.padding(start = 2.dp),

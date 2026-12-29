@@ -127,4 +127,11 @@ class P38MidiImportTest {
         assertTrue(vm.project.value.track(id).notes.notes.isEmpty())
         assertEquals(listOf(60), vm.project.value.synthNotes.notes.map { it.pitch })
     }
+
+    /** S-t1804-5: « J'importe un MIDI : le nombre de notes annoncé compte aussi deux coups tombés sur le même pas. » */
+    @Test
+    fun twoHitsOnOneStepAreBothCounted() {
+        val said = open(Project()).said(midi(*hats(0, 96, 100, 192)))
+        assertTrue("said: « $said »", "4 notes" in said)
+    }
 }

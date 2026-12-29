@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.CloudDownload
 import com.pocketstudio.ui.LinkRow
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledTonalButton
@@ -124,6 +125,8 @@ class LibraryActions(
     val toggleFavorite: (SoundRef) -> Unit = {},
     /** Audit ultra round 1, n° 3: « Découper « Boys » »: the Remix's cut screen of that song (the library closes). */
     val cutSong: (String) -> Unit = {},
+    /** T18-17, V2-099: a downloaded pack's whole kit on the pads (null: opened for a pad of the Live or a track). */
+    val useKit: ((String) -> Unit)? = null,
 )
 
 /**
@@ -155,6 +158,11 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
             val scope = androidx.compose.runtime.rememberCoroutineScope()
             // Audit ultra round 1, n° 12: a pack's « Voir ses sons » puts its name in the search.
             var searchAsked by rememberSaveable { mutableStateOf<String?>(null) }
+            // T18-17, V2-065: asked again for the same pack, it answers again; the list then goes to the sounds' card.
+            var searchTurn by rememberSaveable { mutableIntStateOf(0) }
+            var soundsAt by remember { mutableIntStateOf(0) }
+            val folds = com.pocketstudio.ui.LocalFoldStore.current
+            val arrived = rememberArrivedPacks(ui.packs)
             // DIALOG-16 (lot F10): a notice (a sound not ready, a pack's error) floats over the bottom of the list, always
             // seen, and never pushes the families and the sounds down while a finger is on them.
             // C18-fichiers-15 and 19: so is what went wrong with the user's own sounds, until the library is left.
@@ -180,7 +188,7 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                     // New packs or richer versions published: one touch brings them all.
                     AllPacksNews(ui, actions)
                     // Without its pack, a style has one or two kicks to offer: the pack is proposed first.
-                    StylePackOffer(ui, actions)
+                    StylePackOffer(ui, actions, if (newsAtTop) emptySet() else arrived)
                 }
                 if (newsAtTop) news()
                 // Audit ultra round 1, n° 3 (two testers looked here for their song's voice): the songs separated
@@ -222,8 +230,9 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                             }
                     }
                 }
-                NeonCard(modifier = Modifier.testTag("library_sounds")) {
-                    SectionLabel(tr("Sons"), foldKey = "Sons de la bibliothèque")
+                val elsewhere = remember(shelves, ui.mine, ui.favorites, ui.packs.installed) { favoriteFamiliesElsewhere(kind, ui, shelves) }
+                NeonCard(modifier = Modifier.testTag("library_sounds").onGloballyPositioned { soundsAt = it.positionInParent().y.toInt() }) {
+                    SectionLabel(tr("Sons"), foldKey = SOUNDS_FOLD)
                     ShelfBrowser(
                         ShelfBrowserUi(
                             shelves, kind, recents = ui.recents, favorites = ui.favorites, playing = ui.playing, tag = "library",
@@ -240,9 +249,10 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                                 val ids = some.mapNotNull { (it.ref as? SoundRef.Mine)?.id }.toSet()
                                 MySoundsCard(mine.filter { it.id in ids }, null, ui, actions)
                             },
-                            search = { q -> librarySearch(q, ui, shelves) },
-                            searchMore = { q -> PackOffers(q, ui, actions) }, morePacks = ui.packs.toDownload.isNotEmpty(),
-                            searchAsked = searchAsked,
+                            search = { q -> librarySearch(q, ui, shelves, kind) },
+                            searchMore = { q -> PackOffers(q, ui, actions, arrived) }, morePacks = ui.packs.toDownload.isNotEmpty(),
+                            searchAsked = searchAsked, searchKey = "library", searchTurn = searchTurn,
+                            favoritesElsewhere = elsewhere,
                             kindOf = { o -> soundKind(o.ref, ui.mine) },
                             pieces = ui.pieces,
                         ),
@@ -263,10 +273,12 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 }
                 if (!newsAtTop) news()
-                PackList(ui, actions, show = { name ->
-                    // Audit ultra round 1, n° 12: a pack on the phone shows its sounds (the search, at the top).
+                PackList(ui, actions, arrived, show = { name ->
+                    // Audit ultra round 1, n° 12: a pack on the phone shows its sounds (the search, under the eyes).
                     searchAsked = name
-                    scope.launch { scroll.animateScrollTo(0) }
+                    searchTurn++
+                    folds.setFolded(SOUNDS_FOLD, false)
+                    scope.launch { scroll.animateScrollTo(soundsAt) }
                 })
             }
             notice?.let {
@@ -283,6 +295,46 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
     }
 }
 
+/** What the sounds' card is remembered folded by. */
+private const val SOUNDS_FOLD = "Sons de la bibliothèque"
+
+/**
+ * T18-17, V2-064: the packs seen downloading on this screen and now on the phone, while « C'est prêt » is said: it is
+ * then also said where « Télécharger » was touched.
+ */
+@Composable
+private fun rememberArrivedPacks(packs: PacksUi): Set<String> {
+    var seen by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
+    val new = packs.downloading.keys - seen.toSet()
+    LaunchedEffect(new) { if (new.isNotEmpty()) seen = ArrayList(seen + new) }
+    if (packs.readyNote == null) return emptySet()
+    return packs.installed.map { it.id }.filter { it in seen && it !in packs.downloading }.toSet()
+}
+
+/** The green « C'est prêt » of one pack, where its « Télécharger » was. */
+@Composable
+private fun PackReadyLine(name: String, tag: String) =
+    ReadyLine(tr("C'est prêt : le pack « %s » est sur ton téléphone.", packShown(name)), Modifier.testTag(tag))
+
+/**
+ * T18-17, V2-142: the other families that hold a favourite this one cannot show, by their shown names. A favourite whose
+ * pack is gone from the phone is in no family.
+ */
+private fun favoriteFamiliesElsewhere(kind: String, ui: LibraryUi, shelves: List<SoundShelf>): List<String> {
+    val shown = (shelves.flatMap { it.all }.map { keyOf(it.ref) } + ui.mine.map { keyOf(SoundRef.Mine(it.id)) }).toSet()
+    val families = ui.favorites.filter { it !in shown }.mapNotNull { key ->
+        val id = key.substringAfter(':')
+        when (key.substringBefore(':')) {
+            "pack" -> ui.packs.installed.firstOrNull { it.id == id.substringBefore('/') }
+                ?.sounds?.firstOrNull { it.file == id.substringAfter('/') }?.kind
+            "party" -> com.pocketstudio.model.PartySounds.byId(id)?.kind
+            "kit" -> StarterWizard.Role.entries.firstOrNull { id.toIntOrNull() in it.builtIn }?.packKind
+            else -> null
+        }
+    }
+    return SoundPacks.KIND_LABELS.filterKeys { it != kind && it in families }.values.map { tr(it) }
+}
+
 /**
  * C18T-N9, V1-150: the sound as « Poser » hands it over: one of the app's keeps where it comes from in its name (the pad
  * then says it in the interface's language, as its tile does); one of the user's keeps its own name.
@@ -296,17 +348,18 @@ internal fun SoundOption.asPlaced(): SoundOption =
  * away: the packs not on the phone whose name holds the words, each with its « Télécharger ».
  */
 @Composable
-private fun PackOffers(query: String, ui: LibraryUi, actions: LibraryActions) {
+private fun PackOffers(query: String, ui: LibraryUi, actions: LibraryActions, arrived: Set<String>) {
     val words = com.pocketstudio.model.PackSearch.fold(query).split(' ').filter { it.isNotBlank() }
     if (words.isEmpty()) return
     val index = (ui.packs.index as? IndexState.Ready)?.index ?: return
     val offers = index.packs.filter { entry ->
-        ui.packs.installed.none { it.id == entry.id } &&
+        (entry.id in arrived || ui.packs.installed.none { it.id == entry.id }) &&
             words.all { w -> listOf(entry.name, tr(entry.name), entry.id).any { w in com.pocketstudio.model.PackSearch.fold(it) } }
     }
     if (offers.isEmpty()) return
     Text(tr("À télécharger pour « %s » :", query), style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("library_offers"))
     offers.forEach { entry ->
+        if (entry.id in arrived) return@forEach PackReadyLine(entry.name, "library_offer_ready_${entry.id}")
         val progress = ui.packs.downloading[entry.id]
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -517,12 +570,12 @@ internal fun styleOfProject(name: String): String? =
  * them all (the library otherwise offers only the kit's one or two sounds of a kind).
  */
 @Composable
-private fun StylePackOffer(ui: LibraryUi, actions: LibraryActions) {
+private fun StylePackOffer(ui: LibraryUi, actions: LibraryActions, arrived: Set<String>) {
     val style = ui.styleId?.let(StarterWizard::style) ?: return
     val index = (ui.packs.index as? IndexState.Ready)?.index ?: return
-    val missing = style.packs.mapNotNull { id -> index.packs.firstOrNull { it.id == id } }
-        .filter { e -> ui.packs.installed.none { it.id == e.id } }
-    if (missing.isEmpty()) return
+    val ofStyle = style.packs.mapNotNull { id -> index.packs.firstOrNull { it.id == id } }
+    val missing = ofStyle.filter { e -> ui.packs.installed.none { it.id == e.id } }
+    if (missing.isEmpty()) return ofStyle.filter { it.id in arrived }.forEach { PackReadyLine(it.name, "library_style_ready_${it.id}") }
     val downloading = missing.mapNotNull { ui.packs.downloading[it.id] }
     NeonCard(accent = Neon.Cyan, modifier = Modifier.testTag("library_style_packs")) {
         SectionLabel(tr("Les vrais sons du style"))
@@ -543,7 +596,7 @@ private fun StylePackOffer(ui: LibraryUi, actions: LibraryActions) {
 
 /** Every pack of the index: installed (its size, delete), downloading, or to download. */
 @Composable
-private fun PackList(ui: LibraryUi, actions: LibraryActions, show: (String) -> Unit = {}) {
+private fun PackList(ui: LibraryUi, actions: LibraryActions, arrived: Set<String>, show: (String) -> Unit = {}) {
     val packs = ui.packs
     var deleting by rememberSaveable { mutableStateOf<String?>(null) }
     // The confirmation of « Tout télécharger » (null: closed).
@@ -598,6 +651,8 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, show: (String) -> U
                             }
                         }
                     }
+                    // T18-17, V2-064: said again where « Télécharger » was just touched.
+                    if (entry.id in arrived) PackReadyLine(entry.name, "library_ready_${entry.id}")
                     // Audit ultra round 1, n° 12: a pack downloaded was nowhere to be found (« Supprimer » only).
                     // Tour 10, mo27: what opens its sounds is a link row (rule 12), under the pack's line.
                     if (installed && progress == null && !(outdated && packs.queue == null)) {
@@ -605,6 +660,7 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, show: (String) -> U
                             tr("Voir ses sons"), onClick = { show(entry.name) },
                             modifier = Modifier.testTag("library_show_${entry.id}"), icon = Icons.Filled.LibraryMusic,
                         )
+                        PackKitLink(entry.id, entry.name, packs, actions.useKit)
                     }
                 }
                 // Some packs' sounds come out of Stable Audio Open: its licence asks for the mention.
@@ -635,6 +691,16 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, show: (String) -> U
             dismissButton = { TextButton(onClick = { deleting = null }) { Text(tr("Annuler")) } },
         )
     }
+}
+
+/** T18-17, V2-099: a pack with drums goes whole on the pads in one touch, as « Kit ▾ » does in the drums. */
+@Composable
+private fun PackKitLink(id: String, name: String, packs: PacksUi, useKit: ((String) -> Unit)?) {
+    if (useKit == null || packs.installed.none { it.id == id && com.pocketstudio.model.PackKits.hasDrums(it) }) return
+    LinkRow(
+        tr("Mettre les sons du kit %s sur les pads", packShown(name)), onClick = { useKit(id) },
+        modifier = Modifier.testTag("library_kit_$id"), icon = Icons.Filled.GridView,
+    )
 }
 
 private fun mb(bytes: Long) = when {
@@ -723,9 +789,10 @@ private fun DownloadAllDialog(ui: LibraryUi, complete: Boolean, onDismiss: () ->
 
 /**
  * The sounds that match [query]: the user's own (name or family), the party sounds, then the
- * downloaded packs' (name, tags, kind, pack), to hear and place.
+ * downloaded packs' (name, tags, kind, pack), to hear and place. T18-17, V2-108: those of the family open, [kind], come
+ * first, in the same order (the built-in kit's in [shelves] are all of it).
  */
-internal fun librarySearch(query: String, ui: LibraryUi, shelves: List<SoundShelf> = emptyList()): List<SoundOption> {
+internal fun librarySearch(query: String, ui: LibraryUi, shelves: List<SoundShelf> = emptyList(), kind: String? = null): List<SoundOption> {
     val q = query.trim().lowercase()
     if (q.isEmpty()) return emptyList()
     val mine = ui.mine.filter { matches(it, query) }.map { SoundOption(SoundRef.Mine(it.id), it.name) }
@@ -737,7 +804,8 @@ internal fun librarySearch(query: String, ui: LibraryUi, shelves: List<SoundShel
         .map { SoundOption(SoundRef.Party(it.id), it.name) }
     val packs = com.pocketstudio.model.PackSearch.find(query, ui.packs.installed)
         .map { hit -> SoundOption(SoundRef.Pack(hit.pack.id, hit.sound), "${hit.sound.name} · ${hit.pack.name}") }
-    return mine + kit + party + packs
+    val found = mine + kit + party + packs
+    return if (kind == null) found else found.sortedBy { it.ref !is SoundRef.Kit && soundKind(it.ref, ui.mine) != kind }
 }
 
 /**

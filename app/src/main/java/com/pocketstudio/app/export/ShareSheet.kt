@@ -76,6 +76,9 @@ import com.pocketstudio.app.mixer.StripInfo
 import com.pocketstudio.app.rhythm.ExportFormat
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.rhythm.SharedName
+import com.pocketstudio.app.rhythm.renameForSharing
+import com.pocketstudio.app.rhythm.shareNotStartedGivesBack
+import com.pocketstudio.app.rhythm.sharingNow
 import com.pocketstudio.app.rhythm.stripSounds
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.DefaultNames
@@ -1243,15 +1246,16 @@ fun ShareSheetRoute(
             renameProject = { renameChoice = it },
             setFormat = { picked = it; prefs.choose(it) },
             share = {
-                if (export.running || ExportRun.state.value != null) {
+                if (rhythmVm.sharingNow() || ExportRun.state.value != null) {
                     Toast.makeText(context, tr("Un partage est déjà en cours : attends qu'il finisse."), Toast.LENGTH_SHORT).show()
                 } else {
                     val clean = name.trim()
-                    if (renameOn && shareRenamesProject(project.name, clean)) rhythmVm.renameProject(clean)
+                    if (renameOn && shareRenamesProject(project.name, clean)) rhythmVm.renameForSharing(clean)
                     rhythmVm.shareKept.typed = typed
                     edited = null
                     if (!page) close()
                     rhythmVm.shareSong(format, title = clean)
+                    rhythmVm.shareNotStartedGivesBack()
                 }
             },
             listen = { if (project.song.isNotEmpty()) rhythmVm.toggleSong() else rhythmVm.togglePlay() },

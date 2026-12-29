@@ -286,7 +286,7 @@ class P03NomTest {
         assertEquals("Mon projet 1", vm.project.value.name)
         shown = true
         nameShown("Mon tube")
-        compose.onNodeWithTag("share_renames").performScrollTo().assertTextContains("Mon projet 1", substring = true)
+        compose.onNodeWithTag("share_renames", useUnmergedTree = true).performScrollTo().assertTextContains("Mon projet 1", substring = true)
         // A later share without a name, cancelled, brings nothing old back.
         type("Autre titre")
         NativeEngine.sink = Held()

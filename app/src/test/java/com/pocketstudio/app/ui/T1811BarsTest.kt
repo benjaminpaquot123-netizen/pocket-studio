@@ -180,6 +180,14 @@ class T1811BarsTest {
         assertTrue("gone once the files are made", !shell.has("top_export"))
     }
 
+    /** V2-013: « Pendant un tuto, j'ouvre « Plus » : je vois « Aide », ou un signe qu'il y a une suite. » The tuto's card takes half the page. */
+    @Test
+    fun plusSaysThereIsMoreBelow() = plusShort(260)
+
+    /** The same under a tuto's card that leaves more room. */
+    @Test
+    fun plusSaysThereIsMoreBelowUnderASmallCard() = plusShort(380)
+
     private fun plusShort(height: Int) {
         val icon = AppTab.Outils.icon
         val entries = (1..11).map { PlusEntry("e$it", icon, "Entrée $it", "Une ligne") {} } + PlusEntry("help", icon, "Aide", "Les réponses") {}

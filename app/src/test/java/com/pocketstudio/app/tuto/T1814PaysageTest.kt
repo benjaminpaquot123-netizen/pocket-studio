@@ -34,7 +34,8 @@ import java.time.Duration
  * V2-101 « Je touche « Lire la suite » en paysage et je lis toute la consigne » ;
  * V2-157 « J'arrive à « Regarde la carte » : je vois la carte des parties sans rien toucher. » ;
  * V2-154 « Je touche « Montre-moi » : le doigt fait le geste sur le bon bouton, et je le vois. » ;
- * seat a, G1: the dotted notes of the piano roll over the folded panel, their track just made.
+ * seat a, G1: the dotted notes of the piano roll over the folded panel, their track just made ;
+ * second seat a, G2: the fader the mix step asks for, over the panel, and the finger on it.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -184,6 +185,57 @@ class T1814PaysageTest {
         if (!has("tuto_show") && !has("tuto_show_folded")) click("tuto_fold")
         click(if (has("tuto_show")) "tuto_show" else "tuto_show_folded")
         assertTrue("two rows of notes at least while « Montre-moi » writes them (${rowsInSight()} px)", rowsInSight() >= 80f)
+    }
+
+    /** Second seat a, G2: the strip's name was over the panel, the fader to lower under it. */
+    private fun fader(letters: Float) {
+        at("levels", TutoLevel.Pro, letters)
+        if (!has("tuto_do")) click("tuto_fold")
+        click("tuto_do")
+        repeat(20) { tick() }
+        wholeOverThePanel("volume_5", "letters $letters, after « Y aller »")
+    }
+
+    @Test fun theVolumeToLowerIsOverTheFoldedPanel() = fader(1f)
+    @Test fun theVolumeToLowerIsOverTheFoldedPanelInLargeLetters() = fader(1.3f)
+
+    @Config(qualifiers = "w800dp-h320dp-land-xhdpi")
+    @Test fun theVolumeToLowerIsOverTheFoldedPanelAndTheFeedbackStrip() = fader(1f)
+
+    /** « Montre-moi » on the mix step: the finger slides on the fader, not on mute and solo above it. */
+    private fun onTheFader() {
+        at("levels", TutoLevel.Pro, 1f)
+        if (!has("tuto_show") && !has("tuto_show_folded")) click("tuto_fold")
+        compose.onAllNodesWithTag(if (has("tuto_show")) "tuto_show" else "tuto_show_folded").onFirst().performClick()
+        var seen = 0
+        repeat(60) {
+            tick()
+            val tip = nodes("tuto_finger_tip").firstOrNull() ?: return@repeat
+            seen++
+            val at = tip.positionInRoot + androidx.compose.ui.geometry.Offset(tip.size.width * 0.35f, tip.size.height * 0.08f)
+            val fader = nodes("volume_5").first().boundsInRoot
+            assertTrue("the finger at $at is on the fader $fader", fader.inflate(2f).contains(at) && at.y < panelTop())
+        }
+        assertTrue("the finger is seen", seen > 0)
+    }
+
+    @Test fun theFingerSlidesOnTheFader() = onTheFader()
+
+    @Config(qualifiers = "w800dp-h320dp-land-xhdpi")
+    @Test fun theFingerSlidesOnTheFaderOverTheFeedbackStrip() = onTheFader()
+
+    /** Second seat a, screens 155 to 157: « Accords » lowered, the line still asked for « Accords ». */
+    @Test fun theLineGoesOnToTheNextVolume() {
+        at("levels", TutoLevel.Pro, 1f)
+        if (!has("tuto_do")) click("tuto_fold")
+        click("tuto_do")
+        assertEquals(5, TutoHints.stripNamed?.first)
+        compose.runOnIdle { h.vm.session.edit { it.copy(mixer = it.mixer.copy(channels = it.mixer.channels.mapIndexed { i, c -> if (i == 5) c.copy(volume = c.volume * 0.7f) else c })) } }
+        repeat(30) { tick() }
+        val next = TutoHints.stripNamed
+        assertTrue("the next volume is named: $next", next != null && next.first != 5)
+        assertTrue("the line names it", compose.onAllNodes(androidx.compose.ui.test.hasText(next!!.second, substring = true) and
+            androidx.compose.ui.test.hasAnyAncestor(androidx.compose.ui.test.hasTestTag("tuto_panel")), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
     }
 
     /** Seat a, screen 93: the words of the chapter's last step cut through their letters (a feedback strip under the panel). */

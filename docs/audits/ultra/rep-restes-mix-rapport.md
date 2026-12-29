@@ -37,6 +37,7 @@ Sur l'appli non modifiée (premiers rouges) : 29 tests neufs joués, 15 rouges, 
 - **S-60-1, effets posés par l'appli hors de l'assistant** : la marque ne vaut que pour l'assistant, comme le dit la fiche. Changer de kit (`StudioDrums.kt`) ou remettre un son gardé pose des effets sans marque : la question vient alors sans que rien ait été réglé à la main. C'était déjà le cas avant ce lot.
 - **S-60-1, branchement** : le panneau des effets s'ouvre aussi hors du Mix ; il lit alors les courbes du morceau ouvert par `SongCurves` (`QuickFx.kt`), que `RhythmViewModel` remplit. Plus simple serait un paramètre de `quickFxActions` dans `ui/AppRootMix.kt`, hors de la liste du lot.
 - **C18-rythme-420, limite** : un filtre posé par une courbe avant ce lot, dans un projet déjà enregistré, reste quand on enlève la courbe : rien ne dit d'où il vient, et on ne retire pas un effet sur un doute.
+- **C18-rythme-420, reste ouvert (mineur, relecture)** : « Copier cette chaîne sur… » du Guide (`GuideActions.kt:551` et `:599`) et la reprise d'un son gardé (`SoundLibrary.kt:23`) copient la marque du filtre avec lui. Si la piste d'arrivée avait déjà sa courbe sur un filtre au même emplacement, retirer cette courbe enlève aussi le filtre copié ; « Annuler » le rend. Fichiers hors de la liste ; ligne voulue : `copy(bySweep = false)` sur les effets copiés vers une autre piste.
 - **Anciens projets** : ils s'ouvrent sans perte, un test par champ (`aProjectWithoutTheAssistantsMarkOpensWhole`, `aProjectWithoutTheSweepsMarkOpensWhole`). Les champs ne s'écrivent que s'ils servent, et ne changent ni l'empreinte d'une piste gelée ni celle des étapes du Guide.
 - **V2-382** : le carré des effets du Mix avait le même défaut (il rendait la valeur de départ) ; corrigé aussi.
 - **Point 6, cause** : depuis T18-05, la carte « Volume général » passe avant l'entrée des courbes (V1-122), ce qui pousse celle-ci sous la barre du Guide. Voulu ; le test gardait l'ancienne phrase.
@@ -48,7 +49,8 @@ Sur l'appli non modifiée (premiers rouges) : 29 tests neufs joués, 15 rouges, 
 ## Vérifications
 - Au dernier code : `:project-model:test` en entier, une cinquantaine de classes voisines et les tests du lot : 2797 joués, 0 rouge, 2 sautés.
 - À `c2cc6867ec`, non rejoués depuis : six classes `CaptureMatrix*`, `SpacesTest`, `*TracksTest`, `*TrackSheet*`, `*StarterWizard*`, `*WizardAcid*`, `C18t23PisteLieeTest` : 0 rouge.
-- `garde-transverse.sh` et `selftest.sh` : joués sur le commit de ce rapport, résultat ajouté ensuite.
+- `garde-transverse.sh` : VERT, 48 classes, 757 tests (14 min), sur `6db1261365`.
+- `selftest.sh` : joué sur le commit de ce rapport, résultat ajouté ensuite.
 
 ## Tests
 tests: *RepRestesMix*Test *LevelWordsTest *Tour7MixEntryAboveGuideTest

@@ -84,6 +84,19 @@ class RepRestesPlancheAnciensBoutsTest {
         compose.onNodeWithTag("workshop_older_a").performScrollTo().assertTextContains("1", substring = true)
     }
 
+    /** Named or coloured by the user, an old piece is one of their own again, also once the app starts again. */
+    @Test
+    fun anOldPieceNamedOrColouredComesBackWithTheOthers() {
+        val board = oldShelf()
+        val (_, one, two) = board.store.pieces("a").sortedBy { it.start }
+        board.store.rename("a", one.id, "Mon refrain")
+        board.store.recolor("a", two.id, two.color + 1)
+        val again = WorkshopTestKit.ShelfBoard(File(tmp.root, "shelf"))
+        show(again)
+        listOf(one, two).forEach { tiles(it, 1) }
+        compose.onNodeWithTag("workshop_older_a").assertDoesNotExist()
+    }
+
     /** What is made from now on is in sight, on this shelf and on a new one, also once the app starts again. */
     @Test
     fun thePiecesMadeSinceAreInSight() {

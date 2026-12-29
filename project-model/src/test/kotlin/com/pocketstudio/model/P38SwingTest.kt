@@ -107,4 +107,15 @@ class P38SwingTest {
         for (ticks in files) assertEquals("$ticks", 0.0 to false, hats(ticks).let { it.project.swing to it.swingLeft })
         assertEquals(listOf(0, 2, 4, 6, 7), P38Midi.run { hats(listOf(0, 48, 96, 144, 168, 172, 176, 180, 184, 188)).project.on(5) })
     }
+
+    /** A plain beat, eighths on the hats, a kick and a snare on a few sixteenths, played by hand with a swing: it is said. */
+    @Test
+    fun aSwingPlayedByHandOnAFewNotesIsSaid() {
+        val hats = listOf(0, 49, 96, 145, 192, 241, 288, 337).map { P38Midi.hit(it, 42) }
+        val snare = listOf(96, 288, 370).map { P38Midi.hit(it, 38) }
+        for (kick in listOf(listOf(0, 79, 192, 273), listOf(0, 31, 79, 192, 224, 273), listOf(0, 80, 192))) {
+            val imported = P38Midi.foreign(*(hats + snare + kick.map { P38Midi.hit(it) }).toTypedArray(), into = Project(swing = 0.2))
+            assertEquals("$kick", 0.2 to true, imported.project.swing to imported.swingLeft)
+        }
+    }
 }

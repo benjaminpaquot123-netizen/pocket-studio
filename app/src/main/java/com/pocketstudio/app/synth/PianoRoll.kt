@@ -2321,11 +2321,17 @@ private fun TutoNotesLeft(
     val count = left.size
     // The bar at the middle of the screen (the one the eye is on); Tour 6 lot 1 (N5): the bar of the next dotted note when it
     // is in sight (« Je le fais » put the last note of bar 2 near the left edge, the line said « mesure 3/8 »).
-    // Lot P-01 (V1-258): every dotted note written, the bar of the cross in sight.
-    val bar by remember(stepPx, barSteps, bars, left, crosses) {
+    // Lot P-01 (V1-258): every dotted note written, the bar of the cross in sight, its row too.
+    val bar by remember(stepPx, barSteps, bars, left, crosses, rowPx, high, vScroll, sight) {
         androidx.compose.runtime.derivedStateOf {
             fun x(n: Note) = n.start / TICK.toFloat() * stepPx
-            val next = left.ifEmpty { crosses }.firstOrNull { x(it) >= hScroll.value && x(it) < hScroll.value + hScroll.viewportSize }
+            fun inTime(n: Note) = x(n) >= hScroll.value && x(n) < hScroll.value + hScroll.viewportSize
+            val next = left.firstOrNull(::inTime) ?: if (left.isNotEmpty()) null else {
+                val top = (vScroll?.value ?: 0) + (sight?.start ?: 0f)
+                val bottom = (vScroll?.value ?: 0) + (sight?.endInclusive ?: (vScroll?.viewportSize ?: 0).toFloat())
+                val near = crosses.filter(::inTime)
+                near.firstOrNull { (high - it.pitch + 0.5f) * rowPx in top..bottom } ?: near.firstOrNull()
+            }
             if (next != null && barSteps > 0) (next.start / TICK / barSteps).coerceIn(0, bars - 1) + 1
             else ((hScroll.value + hScroll.viewportSize / 2f) / (stepPx * barSteps)).toInt().coerceIn(0, bars - 1) + 1
         }

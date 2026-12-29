@@ -1,0 +1,158 @@
+package com.pocketstudio.app.tuto
+
+import android.os.Looper
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
+import com.pocketstudio.app.learn.SpotChecks
+import com.pocketstudio.app.nav.AppHarness
+import com.pocketstudio.model.tuto.TutoChecks
+import com.pocketstudio.model.tuto.TutoCourse
+import com.pocketstudio.model.tuto.TutoLevel
+import com.pocketstudio.model.tuto.TutoProgress
+import com.pocketstudio.model.tuto.TutoTarget
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.time.Duration
+
+/**
+ * T18-14, the tutorial on a phone lying down (800 × 360 dp), in the whole app. One root: the panel was told it had no
+ * bound there, so nothing made room for anything.
+ * V2-102 « Je vois en paysage les cases à remplir au-dessus du panneau replié » ;
+ * V2-101 « Je touche « Lire la suite » en paysage et je lis toute la consigne » ;
+ * V2-157 « J'arrive à « Regarde la carte » : je vois la carte des parties sans rien toucher. » ;
+ * V2-154 « Je touche « Montre-moi » : le doigt fait le geste sur le bon bouton, et je le vois. ».
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w800dp-h360dp-land-xhdpi")
+class T1814PaysageTest {
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+    private val h = AppHarness(compose)
+
+    @After fun end() {
+        SpotChecks.log = null
+        TutoTestHooks.kitOffer = true
+        TutoHints.reset()
+        h.finish()
+        RuntimeEnvironment.setFontScale(1f)
+    }
+
+    private fun nodes(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes()
+    private fun has(tag: String) = nodes(tag).isNotEmpty()
+    private fun tick() {
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
+        compose.mainClock.advanceTimeBy(100)
+        compose.waitForIdle()
+    }
+    private fun click(tag: String) {
+        compose.onAllNodesWithTag(tag).onFirst().performClick()
+        repeat(20) { tick() }
+    }
+
+    /** The techno course at [current], every step before it done in the song. */
+    private fun at(current: String, level: TutoLevel, letters: Float) {
+        RuntimeEnvironment.setFontScale(letters)
+        TutoTestHooks.kitOffer = false
+        val target = TutoTarget.of("techno")!!
+        val done = TutoCourse.of("techno")!!.chaptersFor(level).flatMap { it.steps }.takeWhile { it.id != current }
+        h.start(simple = level == TutoLevel.Facile, build = {
+            var p = target.blank()
+            for (s in done) if (!TutoChecks.done(s, p, target)) p = TutoChecks.show(s, p, target) ?: p
+            session.edit { p }
+            PrefsTutoStore(h.app).save(projectId, TutoProgress("techno", level, done = done.map { it.id }.toSet(), current = current))
+        })
+        repeat(20) { tick() }
+    }
+
+    private fun panelTop() = nodes("tuto_panel").first().boundsInRoot.top
+
+    /** Each node [tag] in sight, whole, over the panel. */
+    private fun wholeOverThePanel(tag: String, name: String) {
+        val top = panelTop()
+        val all = nodes(tag)
+        assertTrue("$name: $tag is there", all.isNotEmpty())
+        val cut = all.filter { it.boundsInRoot.height < it.size.height - 1 || it.boundsInRoot.width < it.size.width - 1 || it.boundsInRoot.bottom > top + 1 }
+        assertEquals("$name: every $tag whole over the panel (top $top)", emptyList<Rect>(), cut.map { it.boundsInRoot })
+    }
+
+    private fun foldedCells(letters: Float) {
+        at("kick_do", TutoLevel.Pro, letters)
+        click("tuto_do")
+        assertEquals("letters $letters: the four cells of the bar", 4, nodes("tuto_hint").size)
+        wholeOverThePanel("tuto_hint", "letters $letters")
+    }
+
+    @Test fun theCellsToFillAreOverTheFoldedPanel() = foldedCells(1f)
+    @Test fun theCellsToFillAreOverTheFoldedPanelInLargeLetters() = foldedCells(1.3f)
+
+    private fun wholeInstruction(letters: Float) {
+        at("kick_do", TutoLevel.Pro, letters)
+        // Pressed for room the panel opens on its line alone: « Déplier » first.
+        if (!has("tuto_text")) click("tuto_fold")
+        if (has("tuto_text_more")) click("tuto_text_more")
+        val text = nodes("tuto_text").first()
+        assertTrue("letters $letters: the instruction is whole: ${text.boundsInRoot} of ${text.size}",
+            text.boundsInRoot.height >= text.size.height - 1 && text.size.height > 0)
+        val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+        text.config[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action!!.invoke(layouts)
+        assertTrue("letters $letters: no line left out", !layouts.first().hasVisualOverflow)
+    }
+
+    @Test fun readOnShowsTheWholeInstruction() = wholeInstruction(1f)
+    @Test fun readOnShowsTheWholeInstructionInLargeLetters() = wholeInstruction(1.3f)
+    @Test fun readOnShowsTheWholeInstructionInTheLargestLetters() = wholeInstruction(2f)
+
+    private fun map(letters: Float) {
+        at("brick", TutoLevel.Facile, letters)
+        val blocks = (0..20).mapNotNull { nodes("tuto_map_block_$it").firstOrNull() }
+        assertEquals("letters $letters: every part of the map", tutoMap("techno").size, blocks.size)
+        // Given no height, the map still laid its parts out, one on the other, under what follows.
+        val box = nodes("tuto_map").first().boundsInRoot
+        assertTrue("letters $letters: the map has its room: $box", box.height > 0f && blocks.all { box.contains(it.boundsInRoot.center) })
+        val words = blocks + (0..20).mapNotNull { nodes("tuto_map_name_$it").firstOrNull() }
+        val cut = words.filter { it.size.height <= 0 || it.boundsInRoot.height < it.size.height - 1 || it.boundsInRoot.width < it.size.width - 1 }
+        assertEquals("letters $letters: the map is whole, nothing touched", emptyList<Rect>(), cut.map { it.boundsInRoot })
+    }
+
+    @Test fun theMapShowsWithNothingTouched() = map(1f)
+    @Test fun theMapShowsWithNothingTouchedInLargeLetters() = map(1.3f)
+    @Test fun theMapShowsWithNothingTouchedInTheLargestLetters() = map(2f)
+
+    /** « Montre-moi » on [step]: the finger comes, always over the panel, on one of [places]. */
+    private fun finger(step: String, letters: Float, vararg places: String) {
+        at(step, TutoLevel.Pro, letters)
+        if (!has("tuto_show") && !has("tuto_show_folded")) click("tuto_fold")
+        SpotChecks.log = mutableListOf()
+        compose.onAllNodesWithTag(if (has("tuto_show")) "tuto_show" else "tuto_show_folded").onFirst().performClick()
+        var seen = 0
+        repeat(60) {
+            tick()
+            val tip = nodes("tuto_finger_tip").firstOrNull() ?: return@repeat
+            seen++
+            val p = tip.positionInRoot
+            assertTrue("$step, letters $letters: the finger at $p is over the panel (${panelTop()})", p.y < panelTop())
+        }
+        assertTrue("$step, letters $letters: the finger is seen", seen > 0)
+        val asked = SpotChecks.log.orEmpty()
+        assertTrue("$step, letters $letters: on ${places.toList()}: $asked", asked.isNotEmpty() && asked.all { it.first.first() in places && it.second == null })
+    }
+
+    @Test fun theFingerTouchesTheCells() = finger("kick_do", 1f, "step_cells")
+    @Test fun theFingerDragsTheSoundsKnob() = finger("bass_cutoff", 1f, "synth_knob_8")
+    @Test fun theFingerDragsTheSoundsKnobInLargeLetters() = finger("bass_cutoff", 1.3f, "synth_knob_8")
+    @Test fun theFingerDragsTheLeadsKnobs() = finger("lead_knobs", 1f, "synth_knob_8", "synth_knob_9")
+    @Test fun theFingerDragsTheVolume() = finger("levels", 1f, "console_strip_5")
+}

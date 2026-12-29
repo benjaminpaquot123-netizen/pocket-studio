@@ -124,6 +124,25 @@ class P41MidiTest {
         assertEquals("written until the last key goes", 6 * t, written.maxOf { it.second + it.third })
     }
 
+    /** The keyboard unplugged with two keys on one note: the take hears both go, so the note ends there. */
+    @Test
+    fun allNotesOffEndsBothKeysOfOneNote() {
+        NativeEngine.sink = Ear()
+        val midi = MidiViewModel(app)
+        midi.harmony = Harmony(0, Scale.Major, lock = true)
+        val ends = ArrayList<Int>()
+        val scope = CoroutineScope(Dispatchers.Unconfined)
+        scope.launch { midi.commands.collect { c -> if (c is MidiCommand.Note && !c.on) ends += c.pitch } }
+        try {
+            midi.send(0x90, 60, 100)
+            midi.send(0x90, 61, 100)
+            midi.send(0xB0, 123, 0)
+            assertEquals(listOf(60, 60), ends)
+        } finally {
+            scope.cancel()
+        }
+    }
+
     // --- S-40-3: « J'apprends un bouton du contrôleur : relâcher ce bouton ne déclenche rien. »
 
     private fun learnt(note: Int, asPad: Boolean): List<MidiCommand> {

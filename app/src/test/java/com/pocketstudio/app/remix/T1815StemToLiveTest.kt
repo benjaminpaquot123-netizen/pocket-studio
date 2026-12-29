@@ -5,6 +5,7 @@ import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.rhythm.SampleTask
+import com.pocketstudio.app.rhythm.cutToPad
 import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
 import com.pocketstudio.engine.NativeEngine
@@ -182,5 +183,20 @@ class T1815StemToLiveTest {
         vm.stemToLive(1, 2)
         assertTrue(vm.sampleTask.value is SampleTask.Failed)
         assertEquals(null, vm.remixCut.value)
+    }
+
+    /** The song is still being read: the answer about the track sent before does not wait under the new one. */
+    @Test
+    fun whileTheSongIsReadTheAnswerBeforeLeaves() {
+        for (send in listOf<(RhythmViewModel) -> Unit>({ it.stemToLive(1, 2) }, { it.cutToPad(1, 2, 5) })) {
+            val vm = ready()
+            withSong(vm)
+            vm.stemToLive(0, 2)
+            landed(vm)
+            assertEquals(said, vm.remixCut.value?.message)
+            vm.stemsId = "another"
+            send(vm)
+            assertEquals(null, vm.remixCut.value)
+        }
     }
 }

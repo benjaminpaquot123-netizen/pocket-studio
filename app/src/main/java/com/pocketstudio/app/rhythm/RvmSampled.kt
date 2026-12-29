@@ -105,6 +105,7 @@ internal fun RhythmViewModel.soundOnKeys(pcm: Pcm, name: String, kind: String?, 
                     ),
                 )
             }
+            soundChosenOn(id)
             AppLog.add("Piste ${id + 1} : « $name » au clavier, note d'origine ${root?.let { "%.2f".format(it) } ?: "inconnue (Do 3)"}")
             pushInstrument()
             pushSampled(id = id)

@@ -4,6 +4,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -135,5 +136,16 @@ class T1808EnergySaidTest {
         assertEquals(p.song, vm.project.value.song)
         assertTrue("« ${vm.notice.value} »", "24" in vm.notice.value.orEmpty())
         assertEquals(null, vm.done.value)
+    }
+
+    /** V2-158: « Je choisis une énergie impossible : la feuille me dit tout de suite pourquoi. » (no scroll needed, even lying down) */
+    @Test
+    @Config(qualifiers = "w780dp-h360dp-land")
+    fun theReasonIsOnTheScreenWhenThePhoneLiesDown() {
+        show(Project(drums = DrumPattern(steps = 16).toggle(0, 0)).sanitized().copy(song = listOf(SongPart(0))).sanitized())
+        repeat(2) {
+            touch("part_energy_1")
+            compose.onNodeWithTag("part_sheet_done").assertIsDisplayed()
+        }
     }
 }

@@ -151,4 +151,12 @@ class P38MidiImportTest {
         val said = open(Project()).said(midi(*hats(*IntArray(16) { it * 24 + it % 3 })))
         assertFalse("said: « $said »", "swing" in said)
     }
+
+    /** S-58-6, repaired before this lot: « Des notes de 808 qui n'ont pas trouvé de place à l'import me sont annoncées. » */
+    @Test
+    fun theNotesWithoutATrackAreSaid() {
+        val full = generateSequence(Project()) { it.addTrack("x") }.last()
+        val said = open(full).said(midi(Played(0, 60, 0), Played(10, 36, 0), Played(10, 36, 96)))
+        assertTrue("said: « $said »", tr("Canaux sans piste libre : %d.", 1) in said)
+    }
 }

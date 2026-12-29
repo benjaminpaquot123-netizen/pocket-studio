@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.C18t79AccordsEssayesTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-25T11:54:07.537Z" hostname="vm" time="12.951">
+  <properties/>
+  <testcase name="theSongMovesOnWhenItAlreadyPlayed" classname="com.pocketstudio.app.rhythm.C18t79AccordsEssayesTest" time="6.904"/>
+  <testcase name="theSongMovesOnAfterASecondTry" classname="com.pocketstudio.app.rhythm.C18t79AccordsEssayesTest" time="1.377"/>
+  <testcase name="theSoundLandedDuringTheTryStays" classname="com.pocketstudio.app.rhythm.C18t79AccordsEssayesTest" time="0.319"/>
+  <testcase name="chordsOnlyTriedAreNotSavedWhenTheSongMovesOn" classname="com.pocketstudio.app.rhythm.C18t79AccordsEssayesTest" time="1.457"/>
+  <testcase name="control_theSongMovesOnAfterOneTry" classname="com.pocketstudio.app.rhythm.C18t79AccordsEssayesTest" time="1.338"/>
+  <testcase name="undoNeverBringsBackRefusedChords" classname="com.pocketstudio.app.rhythm.C18t79AccordsEssayesTest" time="0.088"/>
+  <testcase name="control_theSoundPlacedBeforeTheTryStays" classname="com.pocketstudio.app.rhythm.C18t79AccordsEssayesTest" time="0.27"/>
+  <testcase name="control_chordsOnlyTriedAreNotSaved" classname="com.pocketstudio.app.rhythm.C18t79AccordsEssayesTest" time="0.078"/>
+  <testcase name="theSongMovesOnAfterTheChordsAreRefused" classname="com.pocketstudio.app.rhythm.C18t79AccordsEssayesTest" time="0.237"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

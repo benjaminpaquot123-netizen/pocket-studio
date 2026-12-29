@@ -2,6 +2,7 @@ package com.pocketstudio.app.record
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
@@ -13,12 +14,18 @@ import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Piano
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -30,13 +37,17 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.pocketstudio.app.rhythm.RecordTarget
+import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.settings.SettingsStore
 import com.pocketstudio.app.settings.observedSettings
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.sceneTitle
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.ScaledAlertDialog
 import com.pocketstudio.ui.WholeWordsText
 import com.pocketstudio.ui.fadingVerticalEdges
+import com.pocketstudio.ui.pillColors
 
 /**
  * Audit ultra round 1 (n° 30, seats A d, C c): the top bar's ● where nothing is played (Mon
@@ -50,8 +61,14 @@ import com.pocketstudio.ui.fadingVerticalEdges
 @Composable
 fun RecordChoiceDialog(
     keys: () -> Unit, pads: () -> Unit, mic: () -> Unit, dismiss: () -> Unit,
-    first: TakeSource? = null, acid: (() -> Unit)? = null,
+    first: TakeSource? = null, acid: (() -> Unit)? = null, vm: RhythmViewModel? = null,
 ) {
+    // V1-079: with a song, the microphone first asks where in it the take goes.
+    var placing by rememberSaveable { mutableStateOf(false) }
+    if (placing && vm != null) {
+        RecordPlaceDialog(vm, start = { dismiss(); mic() }, dismiss = dismiss)
+        return
+    }
     ScaledAlertDialog(
         onDismissRequest = dismiss,
         title = { Text(tr("Que veux-tu enregistrer ?")) },
@@ -60,7 +77,9 @@ fun RecordChoiceDialog(
             val scroll = rememberScrollState()
             Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("record_choice").fadingVerticalEdges(scroll).verticalScroll(scroll)) {
                 val micChoice: @Composable () -> Unit = {
-                    Choice(Icons.Filled.Mic, tr("Le micro : ta voix, une guitare, un instrument"), "record_choice_mic") { dismiss(); mic() }
+                    Choice(Icons.Filled.Mic, tr("Le micro : ta voix, une guitare, un instrument"), "record_choice_mic") {
+                        if (vm != null && vm.project.value.song.isNotEmpty()) placing = true else { dismiss(); mic() }
+                    }
                 }
                 val keysChoice: @Composable () -> Unit = {
                     Choice(Icons.Filled.Piano, tr("Une mélodie au clavier"), "record_choice_keys") { dismiss(); keys() }
@@ -83,6 +102,51 @@ fun RecordChoiceDialog(
             }
         },
         confirmButton = { TextButton(onClick = dismiss, modifier = Modifier.testTag("record_choice_cancel")) { Text(tr("Annuler")) } },
+    )
+}
+
+/** Where the microphone's take goes (V1-079): the part shown or a place in the song, then « Enregistrer ». The choice stays on « Ma voix ». */
+@Composable
+private fun RecordPlaceDialog(vm: RhythmViewModel, start: () -> Unit, dismiss: () -> Unit) {
+    val p by vm.project.collectAsState()
+    val given by vm.recordTarget.collectAsState()
+    var song by rememberSaveable { mutableStateOf(given.song) }
+    var from by rememberSaveable { mutableStateOf(given.fromPart.coerceIn(0, p.song.lastIndex.coerceAtLeast(0))) }
+    val chip = pillColors()
+    val sceneTitle = p.sceneTitle(p.scene)
+    ScaledAlertDialog(
+        onDismissRequest = dismiss,
+        title = { Text(tr("Où va ta prise")) },
+        text = {
+            val scroll = rememberScrollState()
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("record_place").fadingVerticalEdges(scroll).verticalScroll(scroll)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    FilterChip(selected = !song, onClick = { song = false }, label = { Text(tr("La partie %s", sceneTitle)) }, colors = chip, modifier = Modifier.testTag("record_place_scene"))
+                    FilterChip(selected = song, onClick = { song = true }, label = { Text(tr("Tout le morceau")) }, colors = chip, modifier = Modifier.testTag("record_place_song"))
+                }
+                if (song) {
+                    Text(tr("À partir de la partie"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        p.song.forEachIndexed { i, part ->
+                            FilterChip(
+                                selected = from == i, onClick = { from = i }, label = { Text("${i + 1}. ${p.sceneTitle(part.scene)}") },
+                                colors = chip, modifier = Modifier.testTag("record_place_part_$i"),
+                            )
+                        }
+                    }
+                }
+                Text(
+                    if (song) tr("Le morceau démarre après le décompte ; ta prise se pose à sa place dans le morceau et joue une seule fois.")
+                    else tr("La partie %s tourne en boucle ; ta prise joue une fois à chaque passage de cette partie.", sceneTitle),
+                    style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+                )
+                CountInChoice()
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { vm.setRecordTarget(RecordTarget(song, from)); start() }, modifier = Modifier.testTag("record_place_go")) { Text(tr("Enregistrer")) }
+        },
+        dismissButton = { TextButton(onClick = dismiss, modifier = Modifier.testTag("record_place_cancel")) { Text(tr("Annuler")) } },
     )
 }
 

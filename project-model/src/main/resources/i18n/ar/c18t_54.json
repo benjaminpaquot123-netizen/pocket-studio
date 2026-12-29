@@ -1,1 +1,9 @@
-{}
+{
+  "La mesure %1$d était remplie : elle est remplacée par la mesure %2$d.": "كانت المازورة %1$d ممتلئة: حلّت محلها المازورة %2$d.",
+  "La note d'origine du son passe à %s, pour suivre tes notes.": "تصبح النوتة الجذر للصوت %s لتتبع نوتاتك.",
+  "La prise commence dans %d…": "يبدأ التسجيل خلال %d…",
+  "Les mesures %1$d et %2$d sont déjà pareilles : rien n'a changé.": "المازورتان %1$d و%2$d متطابقتان بالفعل: لم يتغير شيء.",
+  "Mesure %1$d copiée dans la mesure %2$d.": "نُسخت المازورة %1$d إلى المازورة %2$d.",
+  "Pas en rythme ? Décale la prise": "ليس على الإيقاع؟ أزِح التسجيل",
+  "Ta prise est sur le pad %d.": "تسجيلك على الباد %d."
+}

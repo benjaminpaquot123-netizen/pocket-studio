@@ -36,8 +36,10 @@ internal fun RhythmViewModel.auditionFxBody(ch: Int, presetId: String?) {
     _auditioning.value = preset?.let { ch to it.id }
     pushHeard(ch, heard)
     // DIALOG-05: the song stopped, holding plays it so the ambience is heard; letting go stops it again.
+    // C18-rythme-236: not while the Remix song loads: this ▶ would wait for it and start it once let go, or call off the
+    // user's own ▶ that waits.
     if (preset != null) {
-        if (!_transport.value.playing) {
+        if (!_transport.value.playing && !remixStillLoading()) {
             togglePlay()
             auditionStartedPlay = true
         }
@@ -49,8 +51,10 @@ internal fun RhythmViewModel.auditionFxBody(ch: Int, presetId: String?) {
 
 internal fun RhythmViewModel.pushHeard(ch: Int, heard: com.pocketstudio.model.Channel) {
     if (!NativeEngine.isAvailable) return
-    if (Mixer.isPad(ch) && !heard.routesPad()) {
+    // C18-rythme-246 and 417: with its meter shown, a pad keeps its own strip, given back what is saved below.
+    if (Mixer.isPad(ch) && !heard.routesPad() && !metered(ch - Mixer.FIRST_PAD)) {
         NativeEngine.setPadStrip(ch - Mixer.FIRST_PAD, false)
+        applyAlone()  // heard alone, it keeps its own strip too
         return
     }
     pushInserts(ch, heard.inserts)
@@ -59,7 +63,7 @@ internal fun RhythmViewModel.pushHeard(ch: Int, heard: com.pocketstudio.model.Ch
     if (Mixer.isPad(ch)) {
         NativeEngine.setChannelVolume(ch, heard.volume)
         NativeEngine.setChannelPan(ch, heard.pan)
-        NativeEngine.setChannelMute(ch, heard.mute)
+        NativeEngine.setChannelMute(ch, heard.mute && _alone.value?.target?.pads?.contains(ch - Mixer.FIRST_PAD) != true)
         NativeEngine.setPadStrip(ch - Mixer.FIRST_PAD, true)
     }
 }

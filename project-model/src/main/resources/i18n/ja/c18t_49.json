@@ -1,1 +1,4 @@
-{}
+{
+  "Une copie d'avant la dernière séance la garde encore : elle se libère quand tu modifies ce morceau à une prochaine séance, ou quand tu le supprimes et vides la corbeille.": "前回のセッション前のコピーがまだこの曲を使っています。次回以降のセッションでそのプロジェクトを変更するか、削除してゴミ箱を空にすると解放されます。",
+  "La séparation annulée finit de s'arrêter : « %s » passe juste après.": "キャンセルした分離を停止しています。「%s」はその直後に始まります。"
+}

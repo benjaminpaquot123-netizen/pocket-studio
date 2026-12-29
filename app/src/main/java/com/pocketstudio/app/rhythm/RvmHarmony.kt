@@ -32,14 +32,14 @@ internal fun RhythmViewModel.setHarmonyBody(harmony: Harmony) {
 
 internal fun RhythmViewModel.applyProgressionBody(progression: Progression) {
     val h = project.value.harmony
-    editNotes { it.withProgression(progression, h).asWritten() }
+    editNotes { it.withProgression(progression, h, barSteps = project.value.stepsPerBar).asWritten() }
     AppLog.add("Progression ${progression.label}")
 }
 
 /** The progression's roots as a bass line (eighth notes, in the bass) on the selected track. */
 internal fun RhythmViewModel.applyBassLineBody(progression: Progression) {
     val h = project.value.harmony
-    editNotes { it.withBassLine(progression.degrees, h).asWritten() }
+    editNotes { it.withBassLine(progression.degrees, h, barSteps = project.value.stepsPerBar).asWritten() }
     AppLog.add("Ligne de basse ${progression.label}")
 }
 
@@ -48,7 +48,7 @@ internal fun RhythmViewModel.applyArpeggioBody(progression: Progression) {
     val h = project.value.harmony
     editNotes {
         it.copy(performance = it.performance.copy(arp = ArpMode.UpDown, arpRate = NoteClip.TICKS_PER_STEP))
-            .withChords(progression.degrees, h, octaveRoot = 72, velocity = 0.7f)
+            .withChords(progression.degrees, h, octaveRoot = 72, velocity = 0.7f, barSteps = project.value.stepsPerBar)
     }
     AppLog.add("Arpège ${progression.label}")
 }

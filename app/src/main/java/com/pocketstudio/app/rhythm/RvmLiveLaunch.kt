@@ -64,7 +64,7 @@ internal fun RhythmViewModel.leaveSongForLive() {
 
 /** [mask]'s slots take [scene]'s part (staged now) or stop (-1) on the next launch line. */
 internal fun RhythmViewModel.armSlots(mask: Int, scene: Int) {
-    stopAllArmed = false
+    if (scene >= 0) stopAllArmed = false  // C18-live-17: a stop more leaves « ■ Tout » as it is
     val p = project.value
     if (NativeEngine.isAvailable) {
         if (scene >= 0) {
@@ -173,6 +173,12 @@ internal fun RhythmViewModel.onLaunched(slot: Int, scene: Int, step: Int) {
     // « ■ Tout » (4A): its last block stopped on the line, the transport stops there too.
     if (stopAllArmed && !g.hasPending) {
         stopAllArmed = false
+        // V1-112: the music is cut, the pads and the effects that sound on their own with it, and the take goes on (« ■ Fin » ends it).
+        if (_take.value.running) {
+            stopLive()
+            liveEffectsToRest()
+            return
+        }
         AppLog.add("■ Tout : tout est arrêté, la lecture aussi")
         toggleTransport(songStep = aloneSongStep())
     }

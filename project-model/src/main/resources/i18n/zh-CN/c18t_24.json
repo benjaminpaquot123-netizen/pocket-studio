@@ -1,1 +1,4 @@
-{}
+{
+  "La chanson du remix n'est pas dans le .zip : il faudra la séparer à nouveau.": "混音用的歌曲不在 .zip 里：需要重新分离。",
+  "« %s » quitte l'appareil. Dans tes projets, les pistes qui l'utilisent joueront leur son de synthé tant que tu ne l'as pas retéléchargé.": "“%s”将从设备上移除。在你的项目里，使用它的音轨会用合成器音色演奏，直到你重新下载。"
+}

@@ -72,7 +72,9 @@ class CutShelfStore internal constructor(
     private fun ensureLoaded() {
         if (loaded) return
         val read = file.load()
-        olderUntil = olderMark(read)
+        // Taken back from its backup, the shelf shows everything it saved: nothing is put away this time.
+        val last = olderMark(read)
+        olderUntil = if (file.health == ShelfHealth.Sound) last else -1L
         state.value = read
         loaded = true
         readFlow.value = file.health

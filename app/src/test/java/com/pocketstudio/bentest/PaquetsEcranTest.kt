@@ -122,6 +122,40 @@ class PaquetsEcranTest {
         compose.onNodeWithTag("bentest_paquet_1_fait").assertExists()
     }
 
+    /** The robot's timed questions: Benjamin is told to stay before they start, and while they run (relecture M2). */
+    @Test
+    fun theTimedQuestionsAreAnnouncedBeforeTheyStart() {
+        val ids = listOf("sortie_change", "economie_energie", "oreille_2_house")
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, ids)))
+        compose.setContent { e.Ecran() }
+        toucher("bentest_paquet_1")
+        assertEquals("nothing starts by itself", emptyList<Pair<Int, List<String>>>(), e.joues)
+        compose.onNodeWithTag("bentest_presence_phrase").assertTextContains("Reste près du téléphone", substring = true)
+        photo("reste-pres")
+        toucher("bentest_lancer")
+        assertEquals(listOf(1 to ids), e.joues)
+        e.etat = Robot.Etat(running = true, paquet = 1, step = "Changer de sortie", numero = 1, total = 3, presence = true)
+        compose.waitForIdle()
+        compose.onNodeWithTag("bentest_consigne").assertTextContains("Reste près du téléphone", substring = true)
+        photo("en-cours-reste-pres")
+        e.etat = e.etat.copy(presence = false)
+        compose.waitForIdle()
+        compose.onNodeWithTag("bentest_consigne").assertTextContains("Pose le téléphone", substring = true)
+    }
+
+    /** A report that cannot be read says so: never « Aucun paquet vert » over green packs (relecture m4). */
+    @Test
+    fun aBrokenReportIsNotSaidToBeEmpty() {
+        val e = EssaiPaquets(tous, EssaiPaquets.tout(tous[0].ids)).apply { panne = true }
+        compose.setContent { e.Ecran() }
+        compose.onNodeWithTag("bentest_generer_rapport").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("bentest_rapport_vide").assertDoesNotExist()
+        compose.onNodeWithTag("bentest_rapport_erreur").assertExists()
+        compose.onNodeWithTag("bentest_rapport_ok").performClick()
+        assertEquals(0, e.envois)
+    }
+
     /** The report says what leaves before it leaves; « Annuler » sends nothing. */
     @Test
     fun theReportSaysWhatLeavesBeforeSending() {

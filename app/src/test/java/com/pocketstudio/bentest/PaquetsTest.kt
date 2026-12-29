@@ -151,6 +151,15 @@ class PaquetsTest {
         assertNotNull(main[aussiMain])
     }
 
+    /** Benjamin away when the ear's « retour » question came: « passé », never a ❌ he did not say (relecture M1). */
+    @Test
+    fun aQuestionLeftWithoutAnAnswerIsNeverACross() {
+        val id = "oreille_8_retour"
+        val (notes, _) = reporter(carnet(Triple(Carnet.DEBUT, id, ""), Triple(Carnet.ECHEC, id, "pas de réponse"), Triple(Carnet.FINI, "", "")), listOf(id))
+        assertEquals(Recette.Reponse.PASSE, notes[id]?.reponse)
+        assertEquals("pas de réponse à temps", notes[id]?.texte)
+    }
+
     // The order of a pack: the robot, what it waits for, the questions.
 
     @Test
@@ -166,6 +175,15 @@ class PaquetsTest {
         assertEquals("prepared, it is played", listOf(remix), Paquets.aJouer(ids, notes, emptySet(), emptySet()))
         assertEquals(main, Paquets.prochaine(ids, notes, emptySet()))
         assertNull(Paquets.prochaine(ids, notes + (main to Recette.Note(Recette.Reponse.PASSE)), emptySet()))
+    }
+
+    /** The robot's timed questions wait for Benjamin to say he is there: never asked to an empty room (relecture M2). */
+    @Test
+    fun theTimedQuestionsWaitForBenjaminToBeThere() {
+        val minutees = PaquetsListe.TOUS.flatMap { it.ids }.filter { it.startsWith("oreille_") || it == "sortie_change" || it == "economie_energie" }
+        assertEquals(10, minutees.size)
+        assertEquals(emptyList<String>(), minutees.filter { Paquets.besoin(it)?.name != "PRESENCE" })
+        assertEquals(emptyList<String>(), Paquets.aJouer(minutees, emptyMap(), emptySet(), Paquets.Besoin.entries.toSet()))
     }
 
     // On the disk, and the report.
@@ -216,5 +234,43 @@ class PaquetsTest {
             assertTrue(md, md.contains("## Paquet 1") && md.contains("## Paquet 3") && !md.contains("## Paquet 2"))
             deux.ids.forEach { assertFalse(it, md.contains("`$it`")) }
         }
+    }
+
+    private fun lireZip(nom: String): String = ZipFile(Robot.writeReport(app)!!.zip).use { z -> z.getInputStream(z.getEntry(nom)).readBytes().toString(Charsets.UTF_8) }
+
+    /** An answer given on another version says so, or a ❌ since repaired would look like today's (relecture M3). */
+    @Test
+    fun anAnswerOfAnotherVersionSaysWhichOne() {
+        val p = PaquetsListe.TOUS[0]
+        val avant = Recette.Carnet(File(Robot.dir(app), "paquets.tsv"), "1.2.3")
+        avant.noter(p.ids[0], Recette.Reponse.NON, "bloqué")
+        avant.noter(p.ids[1], Recette.Reponse.OUI)
+        p.ids.drop(2).forEach { Robot.repondre(app, it, Recette.Reponse.OUI) }
+        val md = lireZip("rapport.md")
+        assertTrue(md, md.contains("- 2 réponses données sur la version 1.2.3"))
+        assertEquals("under ❌ and in its pack", 2, md.lines().count { it.contains("`${p.ids[0]}`") && it.endsWith("(bloqué) [version 1.2.3]") })
+        assertEquals(3, md.lines().count { it.endsWith("[version 1.2.3]") })
+        val tsv = lireZip("reponses.tsv").trim().lines()
+        assertEquals("version", tsv[0].split('\t').last())
+        assertEquals(listOf("1.2.3", "1.2.3", BenTestVersion.NOM), tsv.subList(1, 4).map { it.split('\t').last() })
+    }
+
+    /** « Le refaire »: the first try's lines and pictures do not come back beside the new answers (relecture m3). */
+    @Test
+    fun aPackDoneAgainLeavesItsFirstTryBehind() {
+        val p = PaquetsListe.TOUS[0]
+        val id = p.ids.first { !Paquets.pourBenjamin(it) }
+        val c = Robot.carnet(app)
+        c.nouveauPassage(BenTestVersion.NOM)
+        c.add(Carnet.DEBUT, id, ""); c.add(Carnet.ECHEC, id, "premier essai")
+        val photo = File(Robot.dir(app), "captures/echec-$id.png").apply { parentFile?.mkdirs(); writeText("x") }
+        Robot.refaire(app, p)
+        assertFalse(photo.exists())
+        c.nouveauPassage(BenTestVersion.NOM)
+        c.add(Carnet.DEBUT, id, ""); c.add(Carnet.REUSSI, id, "second essai")
+        repondreTout(1)
+        val lignes = lireZip("carnet.tsv")
+        assertTrue(lignes, lignes.contains("second essai"))
+        assertFalse(lignes, lignes.contains("premier essai"))
     }
 }

@@ -39,6 +39,9 @@ internal class EssaiPaquets(
     val refaits = mutableListOf<Int>()
     var envois = 0
 
+    /** The report cannot be read (a disk error). */
+    var panne = false
+
     fun note(id: String) = reponses.notes[id]
 
     val actions = BenTestActions(
@@ -47,6 +50,7 @@ internal class EssaiPaquets(
         repondre = { id, r, texte -> reponses = reponses.copy(notes = reponses.notes + (id to Recette.Note(r, texte))) },
         refaire = { refaits += it.numero },
         annonce = {
+            check(!panne) { "disque" }
             val verts = Paquets.verts(reponses.notes, paquets)
             Paquets.annonce(verts)?.let { Robot.Annonce(it, Paquets.avancement(verts.flatMap { p -> p.ids }, reponses.notes).detail(), 0) }
         },

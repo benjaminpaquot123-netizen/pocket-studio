@@ -58,6 +58,8 @@ import kotlin.concurrent.thread
 object Robot {
     data class Etat(
         val running: Boolean = false,
+        /** This run asks Benjamin timed questions: he must stay near the phone ([Paquets.Besoin.PRESENCE]). */
+        val presence: Boolean = false,
         /** The step being done, as Benjamin reads it. */
         val step: String? = null,
         /** A question waiting for Benjamin's answer. */

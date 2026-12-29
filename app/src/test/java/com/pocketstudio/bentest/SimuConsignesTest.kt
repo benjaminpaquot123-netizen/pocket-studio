@@ -207,6 +207,8 @@ class SimuConsignesTest {
             poser()
             println("SIMU CMA-75 ${if (sens < 0) "monte" else "descend"} de $dp dp : $avant ; pendant $pas ; après ${volume()}")
             assertTrue("$dp dp, sens $sens : $avant devient ${volume()}", if (sens < 0) volume() > avant else volume() < avant)
+            // The sentence's half centimetre: under the finger, not only once it is up, and by small steps.
+            if (dp == 24f) assertTrue("ne suit pas le doigt : $pas", (listOf(avant) + pas).distinct().size >= 3 && pas.last() != avant)
             assertTrue("$dp dp : un saut", kotlin.math.abs(volume() - avant) < 0.25f)
         }
         photo("c-CMA-75")
@@ -322,7 +324,9 @@ class SimuConsignesTest {
         touche("Changer le son")
         photo("c-CMA-39-sons")
         assertTrue("« Supersaw » sous les yeux à l'ouverture de la liste", boutons("Supersaw").isNotEmpty())
-        boutonsAvecTag("Supersaw")
+        // The robot touches the same tile (its tag is a number: said here when the list moves).
+        val tuile = boutons("Supersaw").first().config.getOrNull(SemanticsProperties.TestTag)
+        assertTrue("le robot touche $tuile", "tap=$tuile;" in RecetteRobot.RECETTES.getValue("CMA-39"))
         touche("Supersaw")
         photo("c-CMA-39-choisi")
         println("SIMU CMA-39 après le choix : ${lu().takeLast(12)}")

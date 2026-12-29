@@ -12,6 +12,7 @@ import androidx.compose.ui.test.click
 import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
@@ -93,7 +94,7 @@ class PaquetsEcranTest {
         main.forEachIndexed { i, id ->
             compose.onNodeWithTag("bentest_question_compteur").assertTextContains("Question ${i + 1} sur 3", substring = true)
             compose.onNodeWithTag("bentest_geste").assertTextContains(Paquets.controle(id)!!.geste, substring = true)
-            listOf("bentest_oui", "bentest_non", "bentest_passer").forEach { compose.onNodeWithTag(it).performScrollTo().assertHeightIsAtLeast(56.dp) }
+            listOf("bentest_oui", "bentest_non", "bentest_passer").forEach { compose.onNodeWithTag(it).assertIsDisplayed().assertHeightIsAtLeast(56.dp) }
             if (i == 0) photo("controle")
             toucher(listOf("bentest_oui", "bentest_non", "bentest_passer")[i])
         }
@@ -207,8 +208,27 @@ class PaquetsEcranTest {
         photo("accueil-grand-texte")
         toucher("bentest_paquet_1")
         photo("controle-grand-texte")
-        listOf("bentest_oui", "bentest_non", "bentest_passer", "bentest_retour").forEach { compose.onNodeWithTag(it).performScrollTo().assertIsDisplayed() }
+        // The answers stay under the words that scroll: in sight before, and after the last button is reached.
+        val reponses = listOf("bentest_oui", "bentest_non", "bentest_passer")
+        reponses.forEach { compose.onNodeWithTag(it).assertIsDisplayed() }
+        listOf("bentest_studio", "bentest_retour").forEach { compose.onNodeWithTag(it).performScrollTo().assertIsDisplayed() }
+        reponses.forEach { compose.onNodeWithTag(it).assertIsDisplayed() }
         photo("controle-grand-texte-bas")
+    }
+
+    /** The biggest text on the smallest screen: the answers whole, and room left to read the check. */
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-xxhdpi")
+    fun theBiggestTextLeavesRoomForTheWords() {
+        RuntimeEnvironment.setFontScale(2f)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, listOf("CMA-47"))))
+        compose.setContent { e.Ecran() }
+        toucher("bentest_paquet_1")
+        photo("controle-police-200")
+        val haut = compose.onNodeWithTag("bentest_oui").fetchSemanticsNode().boundsInRoot.top
+        assertTrue("les réponses mangent l'écran : elles commencent à $haut", haut > compose.onRoot().fetchSemanticsNode().size.height / 2)
+        val geste = compose.onNodeWithTag("bentest_geste").performScrollTo().fetchSemanticsNode().boundsInRoot
+        assertTrue("la consigne se lit au-dessus", geste.height > 0 && geste.bottom <= haut)
     }
 
     /** Retour de la simulation, D1 (grave): two quick touches on an answer went on to the next check, answered without being read. */

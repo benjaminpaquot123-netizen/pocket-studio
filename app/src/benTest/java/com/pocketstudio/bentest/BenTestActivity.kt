@@ -15,12 +15,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -28,6 +29,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -41,8 +43,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -55,6 +57,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -64,15 +68,13 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.pocketstudio.app.AppInfo
 import com.pocketstudio.app.MainActivity
 import com.pocketstudio.ui.LocalFolding
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.NeonCard
 import com.pocketstudio.ui.PocketStudioTheme
 import com.pocketstudio.ui.SectionLabel
-import com.pocketstudio.app.AppInfo
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -295,8 +297,11 @@ fun BenTestScreen(
     BackHandler(enabled = paquet != null && !etat.running) { ouvert = null }
     // Each screen opens at its top.
     val defile = androidx.compose.runtime.key(etat.running, etat.question, paquet?.numero, paquet?.let { Paquets.prochaine(it.ids, notes, aLaMain) }) { rememberScrollState() }
-    val accueil = etat.question == null && !etat.running && paquet == null
+    val question = etat.question
+    val accueil = question == null && !etat.running && paquet == null
     val controle = paquet?.takeIf { !etat.running }?.let { Paquets.prochaine(it.ids, notes, aLaMain) to Paquets.aPreparer(it.ids, notes, aLaMain, manque)?.first }
+    // The check whose answer is awaited, when nothing else comes before it in the pack.
+    val aRepondre = controle?.first?.takeIf { controle.second == null && Paquets.aJouer(paquet.ids, notes, aLaMain, manque).isEmpty() }
     // The home behind a window that opens or closes counts as a new screen too.
     var fenetres by remember { mutableIntStateOf(0) }
     val ecran = listOf(etat.running, etat.question, paquet?.numero, controle, fenetres)
@@ -306,9 +311,8 @@ fun BenTestScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(BenTestVersion.TITRE, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_titre"))
-        val question = etat.question
         when {
-            question != null -> QuestionRobot(question, actions.answer)
+            question != null -> Text(question, style = MaterialTheme.typography.titleLarge, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_question"))
             etat.running -> EnCours(etat, paquets.firstOrNull { it.numero == etat.paquet }, notes, actions.arreter)
             paquet != null -> PaquetOuvert(paquet, reponses, manque, chansonsRemix, actions, retour = { ouvert = null })
             else -> Accueil(paquets, notes, granted, actions, fenetre = { fenetres++ }, toucher = { p ->
@@ -318,23 +322,32 @@ fun BenTestScreen(
         }
     }
         // Always in sight at the bottom, whatever the length of the packs' list (its own scroll: a very big text stays reachable).
+        // The answers too: whole on the screen at every question, only the words above them scroll.
+        when {
+            question != null -> BarreReponses(oui = { actions.answer(true) }, non = { actions.answer(false) })
+            aRepondre != null -> BarreReponses(
+                oui = { actions.repondre(aRepondre, Recette.Reponse.OUI, "") },
+                non = { actions.repondre(aRepondre, Recette.Reponse.NON, "") },
+                passer = { actions.repondre(aRepondre, Recette.Reponse.PASSE, "") },
+            )
+        }
         if (accueil) Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) { BoutonRapport(actions) { fenetres++ } }
     }
 }
 
-/** A question the robot itself asks (yes or no). */
+/** The answers to the question on screen, under it and never scrolled away; [passer] only for a check of the pack. */
 @Composable
-private fun QuestionRobot(question: String, answer: (Boolean) -> Unit) {
-    Text(question, style = MaterialTheme.typography.titleLarge, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_question"))
-    OuiNon(oui = { answer(true) }, non = { answer(false) })
-}
-
-@Composable
-private fun OuiNon(oui: () -> Unit, non: () -> Unit) {
-    // Same height for both, even when a big text needs more lines in one of them.
-    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Button(onClick = oui, modifier = Modifier.heightIn(min = GROS).fillMaxHeight().weight(1f).testTag("bentest_oui")) { Text("✅ Ça marche", textAlign = TextAlign.Center) }
-        Button(onClick = non, modifier = Modifier.heightIn(min = GROS).fillMaxHeight().weight(1f).testTag("bentest_non")) { Text("❌ Ça ne marche pas", textAlign = TextAlign.Center) }
+private fun BarreReponses(oui: () -> Unit, non: () -> Unit, passer: (() -> Unit)? = null) {
+    // A thin side padding: in a very big text, no word of a button is cut in two.
+    val marges = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
+    HorizontalDivider(color = Neon.SurfaceHigh)
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Same height for both, even when a big text needs more lines in one of them.
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Button(onClick = oui, contentPadding = marges, modifier = Modifier.heightIn(min = GROS).fillMaxHeight().weight(1f).testTag("bentest_oui")) { Text("✅ Ça marche", textAlign = TextAlign.Center) }
+            Button(onClick = non, contentPadding = marges, modifier = Modifier.heightIn(min = GROS).fillMaxHeight().weight(1f).testTag("bentest_non")) { Text("❌ Ça ne marche pas", textAlign = TextAlign.Center) }
+        }
+        if (passer != null) OutlinedButton(onClick = passer, modifier = Modifier.fillMaxWidth().heightIn(min = GROS).testTag("bentest_passer")) { Text("Passer") }
     }
 }
 
@@ -424,7 +437,7 @@ private fun Preparation(p: PaquetsListe.Paquet, besoin: Paquets.Besoin, ids: Lis
     ) { Text(if (ids.size == 1) "Passer ce contrôle" else "Passer ces $n", textAlign = TextAlign.Center) }
 }
 
-/** One question at a time: the gesture, what should happen, ✅ ❌ or « Passer », kept after each touch. */
+/** One question at a time: the gesture and what should happen; its answers are in [BarreReponses], under it. */
 @Composable
 private fun Question(p: PaquetsListe.Paquet, id: String, reponses: Robot.Reponses, actions: BenTestActions) {
     val c = Paquets.controle(id) ?: return
@@ -442,11 +455,6 @@ private fun Question(p: PaquetsListe.Paquet, id: String, reponses: Robot.Reponse
         Text("Le robot ne peut pas juger : $it" + if (c.enAttente && "en attente" !in it) " (en attente de ses valeurs)" else "", color = Neon.TextSecondary, modifier = Modifier.testTag("bentest_raison"))
     }
     OutlinedButton(onClick = actions.studio, modifier = Modifier.fillMaxWidth().heightIn(min = GROS).testTag("bentest_studio")) { Text("Ouvrir BenStudio pour essayer", textAlign = TextAlign.Center) }
-    OuiNon(
-        oui = { actions.repondre(id, Recette.Reponse.OUI, "") },
-        non = { actions.repondre(id, Recette.Reponse.NON, "") },
-    )
-    OutlinedButton(onClick = { actions.repondre(id, Recette.Reponse.PASSE, "") }, modifier = Modifier.fillMaxWidth().heightIn(min = GROS).testTag("bentest_passer")) { Text("Passer") }
 }
 
 /** The home: the permissions still missing, the packs, and one « Générer le rapport ». */

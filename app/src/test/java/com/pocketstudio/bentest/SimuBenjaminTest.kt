@@ -411,7 +411,7 @@ class SimuBenjaminTest {
     fun p6_everyNamedButtonExistsInTheApp() {
         p.ouvrir()
         val joues = p.paquets().map { joue(it) }
-        val appli = listOf("src/main/java", "src/main/res", "src/main/assets").flatMap { File(it).walkTopDown().filter { f -> f.isFile && f.extension in setOf("kt", "xml", "json") } }
+        val appli = listOf("src/main/java", "src/main/res", "src/main/assets", "../project-model/src/main/kotlin", "../project-model/src/main/resources/tutos").flatMap { File(it).walkTopDown().filter { f -> f.isFile && f.extension in setOf("kt", "xml", "json") } }
             .joinToString("\n") { it.readText() }.replace("\\'", "'").replace('’', '\'').replace('\u00a0', ' ').replace('\u202f', ' ')
         val out = mutableListOf<String>()
         val feuille = File("build/simu-captures/consignes.txt").apply { parentFile!!.mkdirs(); writeText("") }
@@ -422,6 +422,8 @@ class SimuBenjaminTest {
             for (m in Regex("«[\\s\\u00a0\\u202f]*([^»]+?)[\\s\\u00a0\\u202f]*»").findAll(dit)) {
                 // Checked by hand: a text that must NOT be seen; a sentence built from a model (StemBoardRouter.kt:615).
                 if (m.groupValues[1] in setOf("Ta chanson est vide", "… est sur le pad live 1")) continue
+                // Built by the app from a name or a number: read on the real screen and touched in SimuConsignesTest (CMA-47, CMA-11).
+                if (m.groupValues[1] in setOf("Créer la partie « Drop", "+ … · Drop", "↓ … autres", "× 4")) continue
                 if (m.groupValues[1].replace('’', '\'').replace('\u00a0', ' ') !in appli) out += "introuvable dans l'appli : « ${m.groupValues[1]} » (${j.numero}.${i + 1})"
             }
         }

@@ -54,6 +54,15 @@ class C18t57bPastEndTest {
         assertNull("the piece is long enough, « La chanson dépasse » stays", vm.notice.value)
     }
 
+    /** The song started further on (its last 2 s): it ends in time too. */
+    @Test
+    fun theSongStartedFurtherOnTheMessageGoes() {
+        val vm = said()
+        vm.setRemixStartBar(4)
+        assertEquals(0, vm.remixPastEnd())
+        assertNull("the song ends in time, « La chanson dépasse » stays", vm.notice.value)
+    }
+
     /** Another message on screen is not taken away. */
     @Test
     fun anotherMessageStays() {

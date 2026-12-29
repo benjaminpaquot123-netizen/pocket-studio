@@ -61,9 +61,13 @@ class C18t57bLeaveLiveTest {
         vm.leaveLiveEndingTake()
         idle(1_000)
         val on = vm.padLive.played.ui.value is PlayedTakeUi.Recording
-        vm.padLive.played.cancel()
-        idle()
         assertFalse("Pad Live is closed and the take still records", on)
+        // Kept, not thrown away: it ends as a take pressed « stop » does.
+        val kept = System.currentTimeMillis() + 30_000
+        while (vm.padLive.played.ui.value !is PlayedTakeUi.Done) {
+            check(System.currentTimeMillis() < kept) { "the take is not kept: ${vm.padLive.played.ui.value}" }
+            idle(20); Thread.sleep(5)
+        }
     }
 
     /** Nothing being recorded: leaving says nothing and starts nothing. */

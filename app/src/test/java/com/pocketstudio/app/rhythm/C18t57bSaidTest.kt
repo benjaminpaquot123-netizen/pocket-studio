@@ -8,6 +8,8 @@ import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.DefaultNames
+import com.pocketstudio.model.LiveClip
+import com.pocketstudio.model.LivePads
 import com.pocketstudio.model.SoundLibrary
 import com.pocketstudio.model.TrackKind
 import org.junit.After
@@ -88,6 +90,27 @@ class C18t57bSaidTest {
     /** Pad Live's other pages name their pads « B1 ». */
     @Test
     fun aSoundPutOnAnotherPageSaysWhichPad() = assertEquals("« Voix » est sur le pad B1.", placed(com.pocketstudio.model.LivePads.MAX, "Voix"))
+
+    /** A made sound sent with « Pad live »: the app chooses the pad, so it says which one. */
+    @Test
+    fun aMadeSoundSentToTheLiveSaysItsPad() {
+        vm.session.edit { p -> p.copy(live = p.live.with(0, LiveClip("a.wav", "A")).with(1, LiveClip("b.wav", "B"))) }
+        vm.placeOnLive(tone(), "Voix")
+        waitUntil("the sound never came") { vm.project.value.live.at(2) != null && vm.sampleTask.value == SampleTask.Idle }
+        idle(100)
+        assertEquals("« Voix » est sur le pad live 3.", vm.done.value)
+    }
+
+    /** Every pad taken: nothing is put, nothing is said to be. */
+    @Test
+    fun noFreePadNothingIsSaidToBeThere() {
+        vm.session.edit { p -> (0 until LivePads.MAX).fold(p) { q, i -> q.copy(live = q.live.with(i, LiveClip("a.wav", "A"))) } }
+        val before = vm.done.value
+        vm.placeOnLive(tone(), "Voix")
+        idle(500)
+        assertTrue("${vm.sampleTask.value}", vm.sampleTask.value is SampleTask.Failed)
+        assertEquals(before, vm.done.value)
+    }
 
     @Test
     fun aRandomSoundIsNamedAtOnce() {

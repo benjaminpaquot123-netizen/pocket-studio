@@ -2,6 +2,7 @@ package com.pocketstudio.model
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import java.util.Random
 import kotlin.math.abs
 
 /** S-91-3: « J'importe un MIDI swingué : le swing du projet suit, ou l'appli me dit qu'il n'a pas changé. » */
@@ -117,5 +118,47 @@ class P38SwingTest {
             val imported = P38Midi.foreign(*(hats + snare + kick.map { P38Midi.hit(it) }).toTypedArray(), into = Project(swing = 0.2))
             assertEquals("$kick", 0.2 to true, imported.project.swing to imported.swingLeft)
         }
+    }
+
+    /** S-91-1: hard swing by hand, all of it a little early, or late: every sixteenth keeps its step. */
+    @Test
+    fun aHardSwingPlayedEarlyOrLateKeepsItsSteps() {
+        val early = listOf(379, 414, 426, 462, 475, 511, 521, 557, 571, 606, 621, 655, 667, 702, 715, 751)
+        val uneven = listOf(0, 1, -1, 0, 1, 0, 0, -1, 0, 1, -1, 0, 0, -1, 1, 0)
+        val files = listOf(early) + listOf(8 to 5, 10 to 4, 10 to 5, 14 to -4, 14 to -8, 16 to -5).map { (late, off) ->
+            uneven.mapIndexed { s, by -> 384 + s * 24 + off + by + if (s % 2 == 1) late else 0 }
+        }
+        for (ticks in files) {
+            val imported = hats(ticks)
+            assertEquals("$ticks", (0..15).toList() to true, P38Midi.run { imported.project.on(5) } to imported.swingLeft)
+        }
+    }
+
+    /** S-91-1: a plain beat swung hard by hand keeps its steps, few sixteenths or not. */
+    @Test
+    fun aPlainBeatSwungHardByHandKeepsItsSteps() {
+        val hats = listOf(0, 49, 96, 145, 192, 241, 288, 337).map { P38Midi.hit(it, 42) }
+        for (late in 8..12) {
+            val kick = listOf(0, 72 + late + 1, 192, 264 + late - 1).map { P38Midi.hit(it) }
+            val snare = listOf(96, 288, 360 + late).map { P38Midi.hit(it, 38) }
+            val imported = P38Midi.foreign(*(hats + snare + kick).toTypedArray())
+            assertEquals("late by $late", listOf(0, 3, 8, 11) to listOf(4, 12, 15), P38Midi.run { imported.project.on(0) to imported.project.on(MidiFile.padFor(38)!!) })
+        }
+    }
+
+    /** Straight, played by an uneven hand, early or late: the steps are right, and no swing is made up. */
+    @Test
+    fun aStraightBeatPlayedByHandIsNotSwung() {
+        val hand = Random(38)
+        var said = 0
+        repeat(150) { n ->
+            val steps = (0..15).filter { hand.nextInt(100) < 25 }.toSet() + 0
+            fun played(step: Int) = 384 + step * 24 + listOf(0, -4, 4)[n % 3] + Math.round(hand.nextGaussian() * 2).toInt().coerceIn(-5, 5)
+            val hits = (0..15 step 2).map { P38Midi.hit(played(it), 42) } + steps.map { P38Midi.hit(played(it)) }
+            val imported = P38Midi.foreign(*hits.toTypedArray())
+            assertEquals("${hits.map { it.start }}", steps.sorted(), P38Midi.run { imported.project.on(0) })
+            if (imported.swingLeft || imported.project.swing > 0) said++
+        }
+        assertEquals("said for $said of 150", true, said <= 3)
     }
 }

@@ -583,8 +583,8 @@ private fun SongPart.playsMotif(key: String, motif: Int) = plays(key) && sceneFo
 /** The song's parts, each once in the song's order, where track [key] does not play scene [motif]'s pattern everywhere yet. */
 internal fun Project.reuseTargets(key: String, motif: Int): List<ReuseTarget> =
     song.filterNot { it.playsMotif(key, motif) }.map { it.scene }.distinct().let { scenes ->
-        val twins = scenes.groupingBy { shownPart(it) }.eachCount()
-        // Two parts of one name: their letters tell them apart.
+        val twins = song.map { it.scene }.distinct().groupingBy { shownPart(it) }.eachCount()
+        // Two parts of the song with one name, offered or not: their letters tell them apart.
         scenes.map { ReuseTarget(it, shownPart(it).takeIf { n -> twins[n] == 1 } ?: sceneTitle(it)) }
     }
 

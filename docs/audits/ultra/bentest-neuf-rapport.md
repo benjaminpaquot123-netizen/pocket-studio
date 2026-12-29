@@ -115,7 +115,7 @@ corrige: O2 | gravité: mineur | rejeu: PaquetsEcranTest#oneCheckIsNotSaidAsMany
 - `cma11_*` : l'attente porte sur les envois sans défiler et sur la pastille, plus sur la liste visible d'emblée.
 - `cma75_smallSlide` : vérifie en plus que le curseur bouge pendant le geste.
 - `p6_isPasserSeen*` : comptait seulement ; échoue maintenant dès une réponse coupée.
-- `p6_everyNamedButtonExistsInTheApp` et `PaquetsTest#everyOrderSaysWhatToDoWithNamesTheAppHas` cherchent aussi dans les cours et dans les deux fichiers des styles et des sons (lus en entier). Quatre libellés que l'appli compose (« Créer la partie « Drop », « + … · Drop », « ↓ … autres », « × 4 ») sont exceptés dans les deux : `SimuConsignesTest` les lit ou les touche à l'écran.
+- `p6_everyNamedButtonExistsInTheApp` et `PaquetsTest#everyOrderSaysWhatToDoWithNamesTheAppHas` cherchent aussi dans les cours et dans trois fichiers de noms (styles, sons, mots du mode Simple), lus en entier. Quatre libellés que l'appli compose (« Créer la partie « Drop », « + … · Drop », « ↓ … autres », « × 4 ») sont exceptés dans les deux : `SimuConsignesTest` les lit ou les touche à l'écran.
 
 ## Corrigé sans test
 

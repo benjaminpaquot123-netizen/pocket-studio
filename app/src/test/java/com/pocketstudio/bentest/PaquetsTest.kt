@@ -328,7 +328,7 @@ class PaquetsTest {
         val appli = listOf("src/main/java", "src/main/res", "src/main/assets", "../project-model/src/main/resources/tutos").map(::File)
             .onEach { assertTrue("$it not found", it.isDirectory) }
             .flatMap { d -> d.walkTopDown().filter { it.isFile && it.extension in setOf("kt", "xml", "json") } }
-            .plus(listOf("SoundLibrary.kt", "StyleRecipes.kt").map { File("../project-model/src/main/kotlin/com/pocketstudio/model/$it") })
+            .plus(listOf("SoundLibrary.kt", "StyleRecipes.kt", "i18n/I18n.kt").map { File("../project-model/src/main/kotlin/com/pocketstudio/model/$it") })
             .joinToString("\n") { plat(it.readText()) }
         // A text that must NOT be seen; a sentence built from a model (StemBoardRouter.kt).
         val aPart = setOf("Ta chanson est vide", "… est sur le pad live 1",

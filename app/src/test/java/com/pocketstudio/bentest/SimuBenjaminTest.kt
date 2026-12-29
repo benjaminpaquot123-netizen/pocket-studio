@@ -411,7 +411,7 @@ class SimuBenjaminTest {
     fun p6_everyNamedButtonExistsInTheApp() {
         p.ouvrir()
         val joues = p.paquets().map { joue(it) }
-        val appli = listOf("src/main/java", "src/main/res", "src/main/assets", "../project-model/src/main/kotlin/com/pocketstudio/model/SoundLibrary.kt", "../project-model/src/main/kotlin/com/pocketstudio/model/StyleRecipes.kt", "../project-model/src/main/resources/tutos").flatMap { File(it).walkTopDown().filter { f -> f.isFile && f.extension in setOf("kt", "xml", "json") } }
+        val appli = listOf("src/main/java", "src/main/res", "src/main/assets", "../project-model/src/main/kotlin/com/pocketstudio/model/SoundLibrary.kt", "../project-model/src/main/kotlin/com/pocketstudio/model/StyleRecipes.kt", "../project-model/src/main/kotlin/com/pocketstudio/model/i18n/I18n.kt", "../project-model/src/main/resources/tutos").flatMap { File(it).walkTopDown().filter { f -> f.isFile && f.extension in setOf("kt", "xml", "json") } }
             .joinToString("\n") { it.readText() }.replace("\\'", "'").replace('’', '\'').replace('\u00a0', ' ').replace('\u202f', ' ')
         val out = mutableListOf<String>()
         val feuille = File("build/simu-captures/consignes.txt").apply { parentFile!!.mkdirs(); writeText("") }

@@ -23,10 +23,11 @@ void letGo(Voice& v, int declick) {
 // Whether what is left of `s` past the song's end is a frozen track's tail: « Geler la piste » leaves a whole number of
 // seconds there, eight at most, and past the first one it ends in silence (Freeze.withoutSilence): a recording does both
 // only by chance (P-33, S-86-8). The song ends inside a block (256 frames at most), all of it still to play here.
+// A clip moved by `offset` frames has that much more left.
 // Bounded: the audio thread calls it.
-bool frozenTail(const Sample& s, int64_t pos, int declick) {
+bool frozenTail(const Sample& s, int64_t pos, int offset, int declick) {
     const int64_t second = int64_t{declick} * 200;  // the declick lasts 5 ms
-    const int64_t left = s.frames() - pos, seconds = (left + 64) / second;
+    const int64_t left = s.frames() - pos - offset, seconds = (left + 64) / second;
     if (seconds < 1 || seconds > 8 || left - seconds * second > 256 + 64) return false;
     if (seconds == 1) return true;
     const int ch = s.channels();
@@ -245,7 +246,7 @@ void AudioTracks::stop(bool songEnds) {
     for (auto& t : tracks_) {
         // A frozen track's last note goes on to its end, as the live track does; a recording that runs on past the song is
         // cut there. One already ringing goes on (the app says « stop » in its turn).
-        const bool tail = songEnds && t.song && t.voice.sample && (t.ringing || (t.on && t.start == 0 && frozenTail(*t.voice.sample, t.voice.pos, declick_)));
+        const bool tail = songEnds && t.song && t.voice.sample && (t.ringing || (t.on && t.start == 0 && frozenTail(*t.voice.sample, t.voice.pos, t.offset, declick_)));
         // The passes already fading go on to their end: cut, the one that just started over clicked.
         t.ringing = tail;
         if (!tail) letGo(t.voice, declick_);

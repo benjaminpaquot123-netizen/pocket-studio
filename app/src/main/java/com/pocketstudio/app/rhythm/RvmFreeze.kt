@@ -72,9 +72,11 @@ internal fun RhythmViewModel.freezeTrackBody(id: Int) {
         try {
             // Its multizone instrument still being read: the frozen sound would be the synth stand-in.
             // S-81-3: nor the track's next instrument, when another is chosen meanwhile: the one it had stays in memory.
-            val whole = holdingSounds(p, id) {
+            val whole = holdingSounds(p) {
                 val job = finishOrRelease(Dispatchers.IO, OfflineExport::close) { OfflineExport() }!!
                 try {
+                    // Right before the render takes them: nothing can close them in between.
+                    openBanksOf(p, id)
                     describe(job, rendered, song = true, soloChannel = InstrumentTrack.mixerChannel(id), limited = false, masterFx = false)
                     withContext(Dispatchers.Default) {
                         if (mono) job.renderToArrayMono(frames, FREEZE_TAIL) else job.renderToArray(frames, FREEZE_TAIL)
@@ -137,7 +139,7 @@ private fun RhythmViewModel.noSongToFreeze(): String =
  * Every sound read, then [render], with the instruments and sounds [p] has kept in memory until it is over, whatever
  * the project plays by then. An export begun meanwhile keeps its own hold, and gives everything back itself.
  */
-private suspend fun <T> RhythmViewModel.holdingSounds(p: Project, id: Int, render: suspend () -> T): T {
+private suspend fun <T> RhythmViewModel.holdingSounds(p: Project, render: suspend () -> T): T {
     val hold = ExportHold(p)
     if (exportHold == null) exportHold = hold
     try {
@@ -147,7 +149,6 @@ private suspend fun <T> RhythmViewModel.holdingSounds(p: Project, id: Int, rende
             exportHold = hold
             awaitSoundsLoaded()
         }
-        openBanksOf(p, id)
         return render()
     } finally {
         if (exportHold === hold) afterRender()

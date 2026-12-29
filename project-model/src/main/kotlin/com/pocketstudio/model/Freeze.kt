@@ -29,20 +29,25 @@ object Freeze {
     /** Under this (-60 dB) the end of a last note is over. */
     private const val SILENCE = 0.001f
 
+    /** Past this, the end is kept in full: a sound of minutes held twice would run a phone out of memory. */
+    private const val TRIMMED_SONG_SECONDS = 60
+
     /**
      * [data] (interleaved, [frames] of song at [rate] then [MAX_TAIL_SECONDS]) without the silence at its end: the last
      * note's ring stays whole, up to the next whole second (one at least), and always ends in silence: one longer than
-     * that goes down over its last second. A sound of another length is left as it is.
+     * that goes down over its last second. A long song keeps them all ([data] itself, changed in place).
+     * A sound of another length is left as it is.
      */
     fun withoutSilence(data: FloatArray, frames: Long, channels: Int, rate: Int): FloatArray {
         if (data.size.toLong() != (frames + MAX_TAIL_SECONDS.toLong() * rate) * channels) return data
         val song = frames * channels
         val second = rate * channels
+        val long = frames > TRIMMED_SONG_SECONDS.toLong() * rate
         var last = data.size - 1
         while (last >= song && kotlin.math.abs(data[last]) < SILENCE) last--
         // 10 ms of silence at least after it: what the engine knows the tail by.
-        val seconds = ((last - song + second + second / 100) / second).toInt().coerceIn(1, MAX_TAIL_SECONDS)
-        val out = data.copyOf((song + seconds.toLong() * second).toInt())
+        val seconds = if (long) MAX_TAIL_SECONDS else ((last - song + second + second / 100) / second).toInt().coerceIn(1, MAX_TAIL_SECONDS)
+        val out = if (long) data else data.copyOf((song + seconds.toLong() * second).toInt())
         if (seconds == MAX_TAIL_SECONDS) {
             val from = out.size - second
             for (i in from until out.size) out[i] *= (out.size - 1 - i) / channels / rate.toFloat()

@@ -560,28 +560,29 @@ fun PianoRoll(
         if (words.news) { kotlinx.coroutines.delay(8_000); said = null }
     }
     // Lot REP-RESTES-NOTES (p01a-D1): the scale locked, a note touched out of it lands beside the finger: said, with the way
-    // to have it there, once the note is written. Held until then, with the time it starts at.
+    // to have it there, once the note is written (at once when it was there already). Held for the touch's own time only.
     val english = com.pocketstudio.app.settings.englishNotes()
-    val awaited = remember(trackKey, trackName) { arrayOfNulls<Pair<String, Int>>(1) }
+    val awaited = remember(trackKey, trackName) { arrayOfNulls<Pair<String, (Note) -> Boolean>>(1) }
+    val awaitedScope = androidx.compose.runtime.rememberCoroutineScope()
     LaunchedEffect(clip) {
-        val (words, start) = awaited[0] ?: return@LaunchedEffect
+        val (words, isIt) = awaited[0] ?: return@LaunchedEffect
         awaited[0] = null
-        if (clip.notes.any { it.start == start }) said = RollSaid(words, clip, news = true)
+        if (clip.notes.any(isIt)) said = RollSaid(words, clip, news = true)
     }
     val writtenAt: (Int, Int, Int) -> Unit = { start, touched, put ->
-        awaited[0] = if (touched == put) null else tr(
+        val isIt: (Note) -> Boolean = { it.start == start && it.pitch == put }
+        val words = if (touched == put) null else tr(
             "%1\$s n'est pas dans la gamme : ta note est posée sur %2\$s. « Verrouiller la gamme » éteint, elle reste où tu touches.",
             keyedName(touched, english, harmony), keyedName(put, english, harmony),
-        ) to start
+        ) to isIt
+        awaited[0] = words
+        if (words != null) {
+            if (clip.notes.any(isIt)) said = RollSaid(words.first, clip, news = true)
+            awaitedScope.launch { kotlinx.coroutines.delay(500); if (awaited[0] === words) awaited[0] = null }
+        }
     }
-    // p01a-D5: « Accords » on, a touch beside the tutorial's dotted notes writes nothing (SONS-29): it is answered.
+    // p01a-D5: a touch beside the tutorial's dotted notes that writes nothing (« Accords » on, SONS-29; a written note) is answered.
     val besideDotted: () -> Unit = { said = RollSaid(tr("Rien à poser ici : touche les notes en pointillé."), clip, news = true) }
-    // p01a-D2: every note taken away in one touch: said, « Annuler (défaire) » beside the words.
-    val clearAll: () -> Unit = {
-        val before = clip
-        said = RollSaid(tr("Notes effacées : %d", before.notes.size), before.cleared(), undo = { actions.replaceClip(before, null) })
-        actions.clear()
-    }
     // The notes last chosen by a bar's number (V2-072: that bar is copied as a whole one).
     var barNotes by remember(trackKey, trackName) { mutableStateOf(emptySet<Note>()) }
     val duplicate: (Set<Note>) -> Unit = { chosen ->
@@ -867,7 +868,7 @@ fun PianoRoll(
                                 if (clip.anyMovedInTime) {
                                     TextButton(onClick = actions.asPlayed, modifier = Modifier.testTag("notes_as_played")) { Text(tr("Comme joué")) }
                                 }
-                                TextButton(onClick = clearAll, enabled = clip.notes.isNotEmpty(), modifier = Modifier.testTag("clear_notes")) { Text(tr("Effacer")) }
+                                TextButton(onClick = actions.clear, enabled = clip.notes.isNotEmpty()) { Text(tr("Effacer")) }
                                 if (board != null) Copied(board)
                             }
                         }
@@ -982,16 +983,18 @@ private class RollSaid(
 /**
  * Lot REP-RESTES-NOTES (p01a-D3): [copy], the copy of [chosen], lies where [clip] had other notes. Only for a whole passage
  * (nothing else was between its notes): one voice copied beside the others is meant to join them. [barTicks]: whole bars
- * were copied, their silences count too (null: from the copy's first note to its last one's end).
+ * were copied, their silences count too (null: from the copy's first note to its last one's end). A note begun before the
+ * place and still held there counts, unless it was held over the notes copied as well.
  */
 internal fun landsOnOthers(clip: NoteClip, chosen: Set<Note>, copy: Set<Note>, barTicks: Int?): Boolean {
     // One note alone copied beside others is seen at once, as if written there (C18T-61): nothing to say.
     if (copy.isEmpty() || chosen.isEmpty() || (barTicks == null && chosen.size < 2)) return false
     val others = clip.notes.filterNot { it in chosen }
-    if (others.any { it.start in chosen.minOf { n -> n.start } until chosen.maxOf { n -> n.end } }) return false
+    val (first, last) = chosen.minOf { it.start } to chosen.maxOf { it.end }
+    if (others.any { it.start in first until last }) return false
     val from = copy.minOf { it.start }.let { if (barTicks == null) it else it / barTicks * barTicks }
     val to = copy.maxOf { it.end }.let { if (barTicks == null) it else (it + barTicks - 1) / barTicks * barTicks }
-    return others.any { it.start in from until to }
+    return others.any { it.start < to && it.end > from && !(it.start < last && it.end > first) }
 }
 
 /** Lot C18T-18 (V1-208): the last « Mettre les notes dans la gamme » of [HarmonyPanel], for the roll above it to light the notes moved. */
@@ -1385,7 +1388,7 @@ private fun Grid(
         if (placed && key == placedFor && hintTop != null && rows != null && early != null) {
             // Placed with rows still moving: once more with the steady ones, unless the user has scrolled the roll since.
             placedEarly = null
-            if (vScroll.value == early) {
+            if (vScroll.value == early && !hintsInSight(rows)) {
                 vScroll.scrollTo(placeHints(rows))
             }
         }
@@ -1647,14 +1650,15 @@ private fun Grid(
                         contentDescription = tr("Grille des notes : %s", trCount(clip.notes.size, "1 note", "%d notes"))
                         if (!locked) customActions = rollAccessibleActions(clip.notes, english, actions, harmony)
                     }
-                    .pointerInput(clip, newLength, harmony, chordMode, selectMode, selection, grid, stepPx, locked, hints) {
+                    .pointerInput(clip, newLength, harmony, chordMode, selectMode, selection, grid, stepPx, rowPx, locked, hints) {
                         fun pitchAt(y: Float) = (high - (y / rowPx).toInt()).coerceIn(low, high)
                         fun tickAt(x: Float) = (x / stepPx * TICK).toInt().coerceIn(0, clip.ticks - 1)
                         // F17 (SONS-15): a note's right edge is a finger's width wide, inside it and just past its end.
                         val edgePx = maxOf(stepPx * 0.35f, 14.dp.toPx())
-                        // Lot REP-RESTES-NOTES (S-18-2): a grid step thinner than the finger's reach: the note follows from
-                        // where that reach is passed, one step after the other (it left at once by several).
-                        fun along(dx: Float) = if (grid / TICK.toFloat() * stepPx >= slop) dx else dx - dx.coerceIn(-slop, slop)
+                        // Lot REP-RESTES-NOTES (S-18-2): a grid step (or a row) thinner than the finger's reach: the note follows
+                        // from where that reach is passed, one step after the other (it left at once by several).
+                        fun past(d: Float, step: Float) = if (step >= slop) d else d - d.coerceIn(-slop, slop)
+                        fun along(dx: Float) = past(dx, grid / TICK.toFloat() * stepPx)
                         awaitEachGesture {
                             val down = awaitFirstDown(requireUnconsumed = false)
                             if (locked) return@awaitEachGesture  // a frozen track: scrolls only
@@ -1704,7 +1708,7 @@ private fun Grid(
                                     val dy = change.position.y - down.position.y
                                     if (!moved && (abs(dx) > slop || abs(dy) > slop)) moved = true
                                     if (moved) {
-                                        delta = snap((along(dx) / stepPx * TICK).roundToInt()).coerceIn(across) to (-(dy / rowPx).roundToInt()).coerceIn(upDown)
+                                        delta = snap((along(dx) / stepPx * TICK).roundToInt()).coerceIn(across) to (-(past(dy, rowPx) / rowPx).roundToInt()).coerceIn(upDown)
                                         groupMove = delta
                                     }
                                     change.consume()
@@ -1855,7 +1859,7 @@ private fun Grid(
                                         // Lot C18T-18 (C18-notes-02, C18-notes-03): straight up, the note keeps its exact time (played a
                                         // hair late, it jumped onto the grid); straight aside, its pitch (out of the scale, it changed key).
                                         val aside = abs(dx) >= slop && abs(along(dx)) >= grid / TICK.toFloat() * stepPx / 2f
-                                        val up = -(dy / rowPx).roundToInt()
+                                        val up = -(past(dy, rowPx) / rowPx).roundToInt()
                                         note.copy(
                                             start = if (aside) snap((note.start + along(dx) / stepPx * TICK).roundToInt()).coerceIn(0, clip.ticks - grid) else note.start,
                                             pitch = if (up != 0) harmony.snap((note.pitch + up).coerceIn(low, high)) else note.pitch,
@@ -1885,7 +1889,7 @@ private fun Grid(
                                 keepStill -> tutoTapTarget(tickAt(down.position.x), pitchAt(down.position.y), tutoLeft)?.let { dotted ->
                                     val chord = dottedTouch(dotted, hints, clip, chordMode)
                                     writeDotted(chord, clip, actions, hearNow)
-                                }
+                                } ?: besideDotted()
                                 // T16-05 (lot PIANO-TOUCHER): with the pencil and nothing chosen, a touch takes the note
                                 // away (FL Studio Mobile's way; « Annuler » brings it back). Notes already chosen (a long
                                 // press): a touch still adds or drops a note from the choice.

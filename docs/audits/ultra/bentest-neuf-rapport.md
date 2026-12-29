@@ -71,7 +71,7 @@ T1 à T4 viennent de la relecture des retours de la simulation. T1, tenté (aucu
 `PaquetsTest#everyOrderSaysWhatToDoWithNamesTheAppHas` prouve que chaque nom existe dans le code de l'appli, pas qu'il se voit à l'écran ni que le chemin est le bon : cela est vérifié à la lecture. CMA-91 vaut pour un téléphone tenu droit ; couché, « Partager » est une icône en haut. Sans le délai d'une demi-seconde, ✅, ❌ et « Passer » rougissent chacun (essai fait puis retiré).
 
 - D1 : chaque nouvel écran ignore les touchers pendant une demi-seconde. Les tests joués en vrai double toucher l'étaient sur ✅, ❌ et « Passer ».
-- D2 : 10 consignes réécrites (CMA-11, 16, 17, 37, 39, 47, 75, 91, 99 et LP-62). `recette.hi.json` n'a pas bougé : `recette.json` et lui ne contiennent aucune de ces consignes (seulement tel-10 à tel-20).
+- D2 : 10 consignes réécrites (CMA-11, 16, 17, 37, 39, 47, 75, 91, 99 et LP-62). Le test cité prouve les noms seulement ; les chemins sont vérifiés à la lecture (voir T1). `recette.hi.json` n'a pas bougé : `recette.json` et lui ne contiennent aucune de ces consignes (seulement tel-10 à tel-20).
 - Simulation (`SimuBenjaminTest`, `SimuPiloteTest` de 40c8502a4), jouée ici sans la modifier ni la commiter : 21 tests, 0 rouge.
 - `check-apk.sh` : prouvé sur une fausse APK et de faux outils Android, jamais sur une vraie APK.
 
@@ -82,9 +82,9 @@ T1 à T4 viennent de la relecture des retours de la simulation. T1, tenté (aucu
 
 ## Vérifié
 
-- Tout ce qui suit a été joué sur la même tête, 84b928aa4 (seuls des textes changent après).
+- Tout ce qui suit a été joué sur la même tête, 84b928aa4, sauf précision (seuls des textes changent après).
 - Famille BenStudio Test entière (`com.pocketstudio.bentest.*` et `BenchRecetteTest`) : 648 tests, 0 rouge, 1 sauté (`BenchRecetteTest#drive`, un siège, sauté hors d'un tour de sièges).
-- Tests de la simulation (`SimuBenjaminTest`, `SimuPiloteTest`), copiés tels quels le temps du rejeu puis retirés, avec les classes touchées : 68 tests, 0 rouge.
+- Tests de la simulation (`SimuBenjaminTest`, `SimuPiloteTest`), copiés tels quels le temps du rejeu puis retirés, avec les classes touchées : 68 tests, 0 rouge (joués juste avant ce commit, sur le même contenu).
 - `scripts/bench/garde-transverse.sh` : 48 classes, 757 tests, verte.
 - `scripts/bench/selftest.sh` : vert, 401 verts, 0 rouge, 168 sautés (aucun saut refusé par le self-test).
 - Compilation : Kotlin debug avec `-PbenTest`, réussie. Aucune APK construite, numéro de version inchangé.

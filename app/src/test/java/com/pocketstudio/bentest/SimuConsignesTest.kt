@@ -48,6 +48,7 @@ import com.pocketstudio.ui.PocketStudioTheme
 import java.io.File
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -326,6 +327,8 @@ class SimuConsignesTest {
         assertTrue("« Supersaw » sous les yeux à l'ouverture de la liste", boutons("Supersaw").isNotEmpty())
         // The robot touches the same tile (its tag is a number: said here when the list moves).
         val tuile = boutons("Supersaw").first().config.getOrNull(SemanticsProperties.TestTag)
+        assertTrue("sans ce son dans la liste, le robot demande au lieu de dire ❌", "grissans=^$tuile$" in RecetteRobot.RECETTES.getValue("CMA-39"))
+        assertTrue("sans ce son dans la liste, la consigne dit quoi faire", "s'il n'est pas dans la liste" in texteDe("CMA-39"))
         assertTrue("le robot touche $tuile", "tap=$tuile;" in RecetteRobot.RECETTES.getValue("CMA-39"))
         touche("Supersaw")
         photo("c-CMA-39-choisi")
@@ -420,6 +423,13 @@ class SimuConsignesTest {
         touche("Le geste du filtre")
         patiente(5)
         photo("c-CMA-47-etape")
+        // The robot takes the same way and reads the same step, then leaves the curve to Benjamin (grey, never red).
+        val robot = RecetteRobot.RECETTES.getValue("CMA-47").split(';')
+        val vus = compose.onAllNodes(hasTestTag("tuto_text"), useUnmergedTree = true).fetchSemanticsNodes().flatMap { mots(it) }.joinToString(" ")
+        assertTrue("le robot prend « Pro », comme la consigne : $robot", "tapsi=tuto_level_pro" in robot && robot.none { "tuto_level_easy" in it })
+        assertTrue(robot.toString(), "tap=tuto_chapter_8" in robot && robot.last().startsWith("grissans=^jamais$~"))
+        for (op in robot.filter { it.startsWith("texte=tuto_text~") }) assertTrue("le robot lit « ${op.substringAfter('~')} » ; vu : $vus", Regex(op.substringAfter('~')).containsMatchIn(vus))
+        for (op in robot.filter { it.startsWith("paslit=") }) assertFalse(op, voit(op.substringAfter('=')))
         touche("Créer la partie « Drop »")
         patiente(5)
         touche("Structure")

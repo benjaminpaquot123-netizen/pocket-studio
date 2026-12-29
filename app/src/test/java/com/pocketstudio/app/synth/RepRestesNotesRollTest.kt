@@ -1,0 +1,436 @@
+package com.pocketstudio.app.synth
+
+import android.os.Looper
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasAnyChild
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.dp
+import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.learn.LocalSpots
+import com.pocketstudio.app.learn.SpotRegistry
+import com.pocketstudio.app.settings.KeyLayout
+import com.pocketstudio.app.settings.SettingsStore
+import com.pocketstudio.app.tuto.TutoHints
+import com.pocketstudio.model.Harmony
+import com.pocketstudio.model.Note
+import com.pocketstudio.model.NoteClip
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.Scale
+import com.pocketstudio.model.i18n.I18n
+import com.pocketstudio.model.i18n.Lang
+import com.pocketstudio.model.i18n.percent
+import com.pocketstudio.ui.Neon
+import com.pocketstudio.ui.PocketStudioTheme
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import com.pocketstudio.model.NoteEdits
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.swipe
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.assertIsDisplayed
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.time.Duration
+
+/** Lot REP-RESTES-NOTES, the notes' grid: one test (or more) per sentence of its sheet. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w360dp-h780dp-port-hdpi")
+class RepRestesNotesRollTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @Before
+    fun fresh() = TutoHints.reset()
+
+    @After
+    fun tidy() {
+        SettingsStore.forgetForTests()
+        TutoHints.reset()
+    }
+
+    private val t = NoteClip.TICKS_PER_STEP
+    private var clip by mutableStateOf(NoteClip(16))
+    private var harmony by mutableStateOf(Harmony())
+    private var hints by mutableStateOf<List<Note>>(emptyList())
+    private var away by mutableStateOf(false)
+    private var track by mutableStateOf<String?>(null)
+    private var trackKey by mutableStateOf<Any?>(null)
+    private val density get() = compose.density.density
+
+    private val actions = PianoRollActions(
+        // As the app does (RhythmViewModel).
+        add = { clip = clip.add(it) },
+        remove = { clip = clip.remove(it) },
+        change = { old, new -> clip = clip.replace(old, if (new.start != old.start) new.copy(played = null) else new) },
+        replaceClip = { c, _ -> clip = c.sanitized() },
+        setSteps = { clip = clip.withSteps(it) },
+        setHarmony = { harmony = it },
+        clear = { clip = clip.cleared() },
+        addChord = { start, length, pitch -> clip = listOf(0, 4, 7).fold(clip) { c, up -> c.add(Note(start, length, pitch + up)) } },
+    )
+
+    private fun idle() = repeat(8) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(60)); compose.mainClock.advanceTimeBy(120); compose.waitForIdle() }
+    private fun count(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().size
+    private fun node(tag: String) = compose.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode()
+    private fun bounds(tag: String) = node(tag).boundsInRoot
+    private fun click(tag: String) { compose.onNodeWithTag(tag).performScrollTo().performClick(); idle() }
+
+    /** Every word on the screen, joined. */
+    private fun words(): String = compose.onAllNodes(isRoot(), useUnmergedTree = true).fetchSemanticsNodes().joinToString(" | ") { root ->
+        val out = ArrayList<String>()
+        fun walk(n: androidx.compose.ui.semantics.SemanticsNode) {
+            n.config.getOrNull(SemanticsProperties.Text)?.forEach { out += it.text }
+            n.children.forEach(::walk)
+        }
+        walk(root)
+        out.joinToString(" | ")
+    }
+
+    private fun shot(name: String) {
+        val dir = System.getenv("PS_SHOTS") ?: return
+        val file = java.io.File(dir, "restes-notes-$name.png").apply { parentFile?.mkdirs() }
+        file.outputStream().use { compose.onAllNodes(isRoot())[0].captureToImage().asAndroidBitmap().compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    /** The page between the app's bars (56 dp above, 120 dp under), as SynthScreen is shown by the app. */
+    private fun screen(spots: SpotRegistry? = null) {
+        SettingsStore.update(ApplicationProvider.getApplicationContext()) { it.copy(keyLayout = KeyLayout.TwoOctaves) }
+        compose.setContent {
+            PocketStudioTheme {
+                val pages = rememberSaveableStateHolder()
+                CompositionLocalProvider(LocalSpots provides spots) {
+                    if (!away) pages.SaveableStateProvider("synth") {
+                        Column(Modifier.fillMaxSize().padding(top = 56.dp, bottom = 120.dp)) {
+                            SynthScreen(Project().synth, 4, SynthActions(), notes = NotesUi(clip, emptyList(), -1, actions, harmony, hints = hints, trackName = track), startWithNotes = true)
+                        }
+                    }
+                }
+            }
+        }
+        idle()
+    }
+
+    /** The grid and the scale's panel, scrolled together as in the app. */
+    private fun roll(selection: Set<Note> = emptySet(), panel: Boolean = false) {
+        compose.setContent {
+            PocketStudioTheme {
+                Surface(color = Neon.Background) {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        PianoRoll(clip, emptyList(), -1, actions, initialSelection = selection, harmony = harmony, hints = hints, trackName = track, trackKey = trackKey)
+                        if (panel) HarmonyPanel(harmony, clip, actions)
+                    }
+                }
+            }
+        }
+        idle()
+    }
+
+    private fun assertRowsInSight(pitches: List<Int>, floor: Float = Float.MAX_VALUE) {
+        val view = bounds("roll_view")
+        val bottom = minOf(view.bottom, floor)
+        for (p in pitches) {
+            val key = node("roll_key_$p")
+            val top = key.positionInRoot.y
+            assertTrue("row $p: $top..${top + key.size.height} in ${view.top}..$bottom", top >= view.top - 1f && top + key.size.height <= bottom + 1f)
+        }
+    }
+
+    private fun assertTranslated(words: String) {
+        val missing = Lang.entries.filter { it != Lang.FR && I18n.table(it)[words].isNullOrBlank() }
+        assertTrue("« $words » not translated in $missing", missing.isEmpty())
+    }
+
+    /** Where the grid draws [step] (its middle) on the row of [pitch]. */
+    private fun at(step: Float, pitch: Int): Offset {
+        val key = bounds("roll_key_$pitch")
+        val grid = bounds("piano_roll")
+        assertTrue("witness: the row $pitch is in sight", key.height > 0f)
+        return Offset(grid.width / clip.steps * step, key.center.y - grid.top)
+    }
+
+    private fun touch(step: Float, pitch: Int) {
+        val where = at(step, pitch)
+        compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput { down(where); advanceEventTime(60); up() }
+        idle()
+    }
+
+    private fun hold(step: Float, pitch: Int) {
+        val where = at(step, pitch)
+        compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput { longClick(where, durationMillis = 900) }
+        idle()
+    }
+
+    private fun clickWords(words: String) { compose.onNodeWithText(words).performScrollTo().performClick(); idle() }
+
+    /** The words said over the grid (null: none). */
+    private fun said(): String? = if (count("paste_no_room") == 0) null else node("paste_no_room").config[SemanticsProperties.Text].joinToString { it.text }
+
+    private val cMajor = Harmony(root = 0, scale = Scale.Major, lock = true)
+
+    /** S-61-1: « Je colle une mesure sur la suivante : une note tenue de la première qui déborde reste entière. » */
+    @Test
+    fun aNoteHeldFromTheBarBeforeStaysWhole() {
+        val held = Note(12 * t, 8 * t, 60)
+        val bar = 16 * t
+        clip = NoteClip(32, listOf(Note(0, 2 * t, 60), held, Note(bar + 2 * t, 2 * t, 60)))
+        val board = NoteEdits.toClipboard(setOf(clip.notes.first()), bar)!!
+        val r = pasteReplacing(clip, board, 1, bar)
+        assertTrue("the held note is whole: ${r.clip.notes}", held in r.clip.notes)
+        assertTrue("the copy is there: ${r.clip.notes}", r.clip.notes.any { it.start == bar && it.pitch == 60 })
+    }
+
+    /** p01a-D1: « Gamme verrouillée, je touche une case hors gamme : la note se pose là où je touche, ou l'appli me dit où elle l'a mise et pourquoi. » */
+    @Test
+    fun aTouchOutOfTheScaleSaysWhereTheNoteWent() {
+        harmony = cMajor
+        roll()
+        touch(2.5f, 73)
+        val put = clip.notes.single().pitch
+        assertTrue("witness: the scale moved the note", put != 73)
+        shot("hors-gamme")
+        val words = said()
+        assertTrue("said: $words", words != null && words.contains(keyedName(73, false, harmony)) && words.contains(keyedName(put, false, harmony)))
+        touch(6.5f, 72)
+        assertEquals("a note of the scale: nothing to say", null, said())
+    }
+
+    /** S-18-2: the far-out drag of a note straight up keeps its time, and the end of a note goes step by step too. */
+    @Test
+    fun farOutTheEndOfANoteGoesByOneStep() {
+        clip = NoteClip(128, listOf(Note(32 * t, 24 * t, 72)))
+        roll()
+        repeat(8) { if (compose.onNodeWithTag("zoom_out").fetchSemanticsNode().config.getOrNull(SemanticsProperties.Disabled) == null) click("zoom_out") }
+        val stepPx = bounds("piano_roll").width / clip.steps
+        val from = at(55.5f, 72)
+        compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput {
+            down(from)
+            val reach = viewConfiguration.touchSlop + stepPx
+            for (i in 1..12) moveTo(from + Offset(reach * i / 12, 0f))
+            up()
+        }
+        idle()
+        assertEquals(listOf(32 to 25), clip.notes.map { it.start / t to it.length / t })
+    }
+
+    /** The same for a note drawn, and with « Accords ». */
+    @Test
+    fun aNoteDrawnOrAChordOutOfTheScaleSaysItToo() {
+        harmony = cMajor
+        roll()
+        val (a, b) = at(2.5f, 73) to at(7.5f, 73)
+        compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput { swipe(a, b, 600) }
+        idle()
+        assertEquals("witness: one note drawn", 1, clip.notes.size)
+        assertTrue("a note drawn: ${said()}", said() != null)
+        click("chord_mode")
+        touch(10.5f, 73)
+        assertEquals("witness: a chord", 4, clip.notes.size)
+        assertTrue("a chord: ${said()}", said() != null)
+    }
+
+    /** p01a-D2: « « Effacer » ne vide pas toutes mes notes sans que je le sache : une question, ou un message avec « Annuler » bien visible. » */
+    @Test
+    fun effacerSaysItAndGivesTheNotesBack() {
+        val mine = listOf(Note(0, 2 * t, 72), Note(4 * t, 2 * t, 74))
+        clip = NoteClip(16, mine)
+        roll()
+        clickWords("Effacer")
+        assertEquals("witness: cleared", 0, clip.notes.size)
+        shot("effacer")
+        assertEquals("Notes effacées : 2", said())
+        compose.onNodeWithTag("said_undo").assertIsDisplayed().performClick()
+        idle()
+        assertEquals(mine, clip.notes)
+        assertEquals("nothing more to say", null, said())
+    }
+
+    /** p01a-D3: « « Dupliquer » sur une mesure déjà remplie : la copie ne s'empile pas en silence. » */
+    @Test
+    fun dupliquerOnAFilledBarSaysIt() {
+        val first = Note(0, 4 * t, 72)
+        clip = NoteClip(32, listOf(first, Note(16 * t, 4 * t, 76)))
+        roll()
+        click("roll_bar_0")
+        click("sel_duplicate")
+        assertEquals("witness: the copy is there", 3, clip.notes.size)
+        shot("dupliquer")
+        assertTrue("said: ${said()}", said() != null)
+        compose.onNodeWithTag("said_undo").performClick()
+        idle()
+        assertEquals(2, clip.notes.size)
+    }
+
+    /** D3: a copy in an empty place has nothing to say. */
+    @Test
+    fun dupliquerInAnEmptyPlaceSaysNothing() {
+        clip = NoteClip(32, listOf(Note(0, 4 * t, 72)))
+        roll()
+        click("roll_bar_0")
+        click("sel_duplicate")
+        assertEquals("witness: the copy is there", 2, clip.notes.size)
+        assertEquals(null, said())
+    }
+
+    /** p01a-D5: « Pendant le chapitre 5 du tuto, je touche à côté de la case demandée : j'ai une réponse. » */
+    @Test
+    fun aTouchBesideTheDottedChordsIsAnswered() {
+        hints = listOf(Note(0, 4 * t, 72), Note(0, 4 * t, 76), Note(0, 4 * t, 79))
+        TutoHints.active = true
+        TutoHints.step = "a"
+        roll()
+        if (compose.onNodeWithTag("chord_mode").fetchSemanticsNode().config.getOrNull(SemanticsProperties.Selected) != true) click("chord_mode")
+        val before = bounds("piano_roll")
+        touch(10.5f, 74)
+        assertEquals("no stray note (SONS-29)", 0, clip.notes.size)
+        shot("a-cote")
+        assertTrue("said: ${said()}", said() != null)
+        assertEquals("the grid does not move under the finger", before, bounds("piano_roll"))
+        touch(1.5f, 72)
+        assertEquals("witness: the dotted chord is written", 3, clip.notes.size)
+        assertEquals("the words are over", null, said())
+    }
+
+    /** S-18-2: « Piano roll très dézoomé : je peux glisser une note d'un ou deux pas. » */
+    @Test
+    fun farOutANoteDragsByOneOrTwoSteps() {
+        val note = Note(32 * t, 8 * t, 72)
+        for (steps in 1..2) {
+            clip = NoteClip(128, listOf(note))
+            if (steps == 1) { roll(); repeat(8) { if (compose.onNodeWithTag("zoom_out").fetchSemanticsNode().config.getOrNull(SemanticsProperties.Disabled) == null) click("zoom_out") } }
+            idle()
+            val stepPx = bounds("piano_roll").width / clip.steps
+            assertTrue("witness: a step is thinner than the finger's reach: ${stepPx / density} dp", stepPx / density < 4f)
+            val from = at(35f, 72)
+            compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput {
+                down(from)
+                // As a finger does: a few pixels at a time, to where the note is where it is wanted.
+                val reach = viewConfiguration.touchSlop + steps * stepPx
+                for (i in 1..12) moveTo(from + Offset(reach * i / 12, 0f))
+                up()
+            }
+            idle()
+            assertEquals("$steps step(s)", 32 + steps, clip.notes.single().start / t)
+        }
+    }
+
+    /** S-18-3: « J'ouvre ou je tourne le piano roll avec « Sélectionner » actif : la grille ne saute pas quand je quitte le choix. » */
+    @Test
+    fun openedWithAChoiceTheGridStaysWhenItEnds() {
+        clip = NoteClip(16, listOf(Note(0, 2 * t, 72)))
+        roll(selection = clip.notes.toSet())
+        val before = bounds("roll_view").top
+        click("mode_draw")
+        assertEquals("witness: nothing chosen", 0, count("sel_delete"))
+        assertEquals(before, bounds("roll_view").top, 1f)
+    }
+
+    /** The same on a tablet, its groups on two lines. */
+    @Test
+    @Config(qualifiers = "w800dp-h1280dp-port-hdpi")
+    fun openedWithAChoiceTheGridStaysOnATabletToo() = openedWithAChoiceTheGridStaysWhenItEnds()
+
+    /** S-18-4: « Je passe à une autre piste du même nom : la mesure touchée n'est pas celle de la piste d'avant. » */
+    @Test
+    fun anotherTrackOfTheSameNameForgetsTheBarTouched() {
+        clip = NoteClip(64, listOf(Note(0, 2 * t, 72)))
+        track = "Synthé"
+        trackKey = 1
+        roll()
+        click("roll_bar_0")
+        click("sel_copy")
+        click("roll_bar_2")
+        assertTrue("witness: ${words()}", words().contains("Coller mes. 3"))
+        trackKey = 2
+        idle()
+        assertTrue("the bar after the copied one, not the one touched on the other track: ${words()}", words().contains("Coller mes. 2"))
+    }
+
+    /** N-48-1: « J'ai choisi plusieurs notes et j'ouvre le menu de l'une : « Force » les règle toutes, ou dit qu'elle ne règle que celle-ci. » */
+    @Test
+    fun forceSaysItIsThisNotesOnly() {
+        clip = NoteClip(16, listOf(Note(0, 2 * t, 72), Note(6 * t, 2 * t, 74)))
+        roll(selection = clip.notes.toSet())
+        hold(7f, 74)
+        assertEquals("witness: the menu", 1, count("roll_note_menu"))
+        shot("force")
+        assertTrue("said: ${words()}", words().contains("Force de cette note"))
+    }
+
+    /** N-48-1: one note alone: « Force » as before. */
+    @Test
+    fun forceOfALoneNoteKeepsItsShortName() {
+        clip = NoteClip(16, listOf(Note(0, 2 * t, 72)))
+        roll()
+        hold(1f, 72)
+        assertEquals("witness: the menu", 1, count("roll_note_menu"))
+        assertTrue(!words().contains("Force de cette note"))
+    }
+
+    /** p01a-D6: « La vue ne descend pas vers des notes très graves en laissant sortir celles que je regarde. » */
+    @Test
+    @Config(qualifiers = "w411dp-h910dp-port-hdpi") // the octave and a few rows more, as on the seat's phone
+    fun aStepThatBeginsKeepsTheDottedNotesInSight() {
+        // The seat's bass line: Mi1 four times, Si1, Mi2.
+        val line = listOf(40, 40, 40, 40, 47, 52)
+        hints = line.mapIndexed { i, p -> Note(i * 2 * t, 2 * t, p) }
+        clip = NoteClip(16, hints)
+        track = "Basse"
+        TutoHints.step = "a"
+        screen()
+        TutoHints.step = "b"
+        idle()
+        shot("graves")
+        assertRowsInSight(listOf(40, 47, 52))
+    }
+
+    /** Every new sentence, in the fourteen languages. */
+    @Test
+    fun theNewWordsAreTranslated() {
+        listOf(
+            "%1\$s n'est pas dans la gamme : ta note est posée sur %2\$s. « Verrouiller la gamme » éteint, elle reste où tu touches.",
+            "Il y avait déjà des notes ici : la copie s'y ajoute.",
+            "Rien à poser ici : touche les notes en pointillé.",
+            "Force de cette note",
+            "Notes effacées : %d",
+            "Annuler (défaire)",
+        ).forEach(::assertTranslated)
+    }
+}

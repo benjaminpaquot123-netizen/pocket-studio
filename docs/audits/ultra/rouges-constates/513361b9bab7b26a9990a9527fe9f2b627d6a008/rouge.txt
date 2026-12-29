@@ -1,3 +1,0 @@
-parent: aefb8c3d86970bdccb09304c23e654ac4bd9546a
-test: C18tN12MetreTest#theHiddenBarOfAGrownLoopChangedByHandWaitsWhole
-rejoué : 2026-12-25, worktree jetable détaché à aefb8c3d8, gradle-file.sh : « java.lang.AssertionError: the hit of the hidden bar is lost expected:<[0, 13, 16, 29]> but was:<[0, 13, 16, 24, 27]> » ; vert.xml : le même test sur 513361b9b

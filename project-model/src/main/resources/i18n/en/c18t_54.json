@@ -1,9 +1,0 @@
-{
-  "La mesure %1$d était remplie : elle est remplacée par la mesure %2$d.": "Bar %1$d was filled: it is replaced by bar %2$d.",
-  "La note d'origine du son passe à %s, pour suivre tes notes.": "The sound's root note is now %s, to follow your notes.",
-  "La prise commence dans %d…": "The take starts in %d…",
-  "Les mesures %1$d et %2$d sont déjà pareilles : rien n'a changé.": "Bars %1$d and %2$d are already the same: nothing changed.",
-  "Mesure %1$d copiée dans la mesure %2$d.": "Bar %1$d copied to bar %2$d.",
-  "Pas en rythme ? Décale la prise": "Not in time? Shift the take",
-  "Ta prise est sur le pad %d.": "Your take is on pad %d."
-}

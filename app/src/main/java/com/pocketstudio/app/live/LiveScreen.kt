@@ -1419,6 +1419,15 @@ private fun LiveGrid(
         var firstLoopH by remember { mutableStateOf(48.dp) }
         val cellH = ((innerH - (if (topLine) topRow + gap else 0.dp) - (if (firstLoop) firstLoopH + gap else 0.dp) - header - stopH - gap * (shown + 2)) / shown).coerceAtLeast(if (dense) ROW_MIN_DENSE else if (firstLoop) ROW_MIN_BUBBLE else ROW_MIN_H)
         val look = CellLook(clock, cellW.value, cellH.value, gap.value)
+        // V2-012: the cell being recorded comes into view, and again when a panel, or the phone turned, changes the room.
+        val recording = marks.recording
+        LaunchedEffect(recording, cellW, cellH, v.viewportSize, v.maxValue, h.viewportSize, h.maxValue) {
+            if (recording == null) return@LaunchedEffect
+            with(density) {
+                v.showWhole(scenes.indexOf(recording.scene), cellH.toPx(), gap.toPx())
+                h.showWhole(columns.indexOfFirst { it.key == recording.key }, cellW.toPx(), gap.toPx())
+            }
+        }
         Column(Modifier.padding(horizontal = GRID_PAD_H, vertical = GRID_PAD_V).testTag("live_grid"), verticalArrangement = Arrangement.spacedBy(gap)) {
             // Tour 9 L11 (N3, Arabic at 200 %: « Lancer à » and « Cases » cut in a fixed 42 dp row): « Cases » goes under
             // « Lancer à » when both do not fit side by side, and the row is as tall as its words.
@@ -1497,6 +1506,13 @@ private fun LiveGrid(
             }
         }
     }
+}
+
+/** Scrolls so that the cell at [index] ([size] px, [gap] px apart) is in the middle, when it is not whole in view. */
+private suspend fun androidx.compose.foundation.ScrollState.showWhole(index: Int, size: Float, gap: Float) {
+    if (index < 0 || viewportSize <= 0) return
+    val start = index * (size + gap)
+    if (start < value || start + size > value + viewportSize) scrollTo((start - (viewportSize - size) / 2).toInt().coerceIn(0, maxValue))
 }
 
 /** V1-009: whether the first loop's word was closed (kept on the phone, so it never comes back). */

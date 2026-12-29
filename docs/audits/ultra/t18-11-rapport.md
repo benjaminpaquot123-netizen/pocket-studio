@@ -57,19 +57,20 @@ Aucun texte neuf : `t18_11.json` reste vide dans les 14 langues. Choix et retour
 - V2-004 et V2-024 : testés à 780 dp de haut seulement, V2-004 en Mode simple seulement (en Mode Pro, le bouton du bout est « Partager »).
 - Sous 400 dp de large, le solo n'est plus qu'une icône dans la bande : le nom de la piste ne s'y lit plus.
 - Sur Pad Live et les pads en grand, le trait d'avancement n'a pas de test à lui : le même code est prouvé au Live et sur la découpe.
-- V2-024 : si l'écran Rythme ne s'affiche pas après « Les pads », la page se place à la visite suivante seulement. Lu dans le code, pas joué.
+- V2-024 : si l'écran Rythme ne s'affiche pas après « Les pads », la page se place à la visite suivante seulement. Lu dans le code, pas joué. Cette visite peut tomber pendant une étape de tuto.
+- V2-024 sous un tuto : « Enregistrer › Les pads » y fait aussi défiler la page, alors que le défilement voisin de `RhythmScreen.kt` s'en abstient sous le panneau du tuto. La grille demandée par l'étape peut sortir de la vue. Aucune étape trouvée ne demande ce geste ; ni testé, ni joué par le robot.
 - `SoloBanner` reste dans `PlayStrip.kt` : l'appli ne l'appelle plus, quatre anciens tests l'affichent encore. À retirer avec eux.
 - Page « Plus » défilée jusqu'au bout : un vide de 56 dp au plus sous la dernière entrée, place de la pastille.
 - Rien n'a été vu sur un téléphone.
 
 ## Mesuré
 
-- Sur 56630e409d (dernier code de l'appli) : tous les tests qui touchent la découpe, avec les deux parcours REMIX de 17 min : 604 tests, 1 rouge, `ArchitectureRulesTest#oneUndoPath`, traité plus haut ; vert ensuite, avec les `T1811*` (26 tests, 0 rouge).
+- Sur 56630e409d (dernier code de l'appli) : tous les tests qui touchent la découpe, avec les deux parcours REMIX de 17 min : 604 tests, dont 139 sautés, 1 rouge, `ArchitectureRulesTest#oneUndoPath`, traité plus haut ; vert ensuite, avec les `T1811*` (26 tests, 0 rouge).
 - Sur 01d2cf79f0 : bandeau, barre du haut, Live, `ScreenshotTest`, `BenchSelfTest` : 304 tests, 0 rouge. Seul `CutModel.kt` a changé depuis dans l'appli.
 - Sur f10e668282 : garde transverse VERT, 48 classes, 757 tests, 0 rouge, dont 27 sautés, 15 min.
 - Sur f10e668282 : `selftest.sh` vert, 401 verts, 0 rouge, 0 en quarantaine, 168 sautés.
 - Captures regardées en entier : Structure avec les boucles (à l'arrêt, morceau en lecture, avec solo, avec solo et « ⟳ »), à 360 dp en 100 % et 130 %, et à 800 dp ; Live pendant un export. Avant cela, sur 9b4aa52e85 : la découpe, Mix avec solo et export, « Plus », l'enregistrement des pads.
-- Sur 78af0335d6 : `scripts/bench/tuto-sweep.sh`, parce que `RhythmScreen.kt` est un fichier partagé avec le tuto : 0 chapitre bloqué, 0 grave, 31 finitions déjà connues, aucune neuve. C'est le robot : aucun débutant n'a rejoué le tuto, et la partie écran ne joue que le chapitre 3 de Techno.
+- Sur 78af0335d6 : `scripts/bench/tuto-sweep.sh`, parce que `RhythmScreen.kt` est un fichier partagé avec le tuto : 0 chapitre bloqué, 0 grave, 31 finitions déjà connues, aucune neuve. C'est le robot : aucun débutant n'a rejoué le tuto, et seule la partie écran affiche `RhythmScreen` : 32 vues du chapitre 3 de Techno, téléphone 360 et pliable ; ni tablette, ni couché, ni enregistrement. Ce balayage prouve donc peu sur V2-024.
 - `:project-model:test` : pas lancé, aucun catalogue ni code du modèle n'a changé.
 
 tests: T1811CutTest, T1811CutTurnTest, T1811BarsTest, GestureBudgetTest, ArchitectureRulesTest

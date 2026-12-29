@@ -29,6 +29,13 @@ class P01DuplicateTest {
         assertEquals("less than a bar between the two", listOf(40, 52), starts(r))
     }
 
+    /** Second fresh review: nor is a last note that would lose a whole beat. */
+    @Test
+    fun aLastNoteLosesNoWholeBeat() {
+        val phrase = listOf(Note(8 * t, 4 * t, 60), Note(20 * t, 8 * t, 60))
+        assertEquals(listOf(40, 52), starts(NoteEdits.duplicate(NoteClip(steps = 64, notes = phrase), phrase.toSet(), bar)))
+    }
+
     /** The bars chosen by their numbers stay whole bars: two of them, two bars later. */
     @Test
     fun barsChosenByTheirNumbersStillMoveAsBars() {

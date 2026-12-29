@@ -263,6 +263,29 @@ class P01RollTest {
         assertTrue("« $named »", named.endsWith("mesure 2/2"))
     }
 
+    /** Second fresh review, V1-258: a cross at the same time but above or under the rows in sight is not the one named. */
+    @Test
+    fun theLineNamesTheCrossWhoseRowIsInSight() {
+        val asked = Note(0, 2 * t, 72)
+        val hidden = Note(14 * t, 2 * t, 30)
+        val cross = Note(17 * t, 2 * t, 73)
+        clip = NoteClip(32, listOf(asked, hidden, cross))
+        hints = listOf(asked)
+        TutoHints.active = true
+        TutoHints.step = "p01"
+        TutoHints.strays = 0 to listOf(hidden, cross)
+        roll()
+        val stepPx = node("piano_roll").size.width / 32f
+        compose.onNode(hasScrollAction() and hasAnyChild(hasTestTag("piano_roll")), useUnmergedTree = true)
+            .performSemanticsAction(SemanticsActions.ScrollBy) { it(4 * stepPx, 0f) }
+        idle()
+        val view = bounds("roll_view")
+        val top = node("roll_key_30").positionInRoot.y
+        assertTrue("witness: the low cross is out of sight ($top in $view)", top >= view.bottom)
+        val named = node("tuto_roll_where").config[SemanticsProperties.Text].joinToString { it.text }
+        assertTrue("« $named »", named.endsWith("mesure 2/2"))
+    }
+
     /** V2-254: « Je vois qu'il y a d'autres boutons à faire défiler. »: a chevron at the cut end of the row, gone at its end. */
     @Test
     fun theToolRowShowsThatMoreButtonsWait() {

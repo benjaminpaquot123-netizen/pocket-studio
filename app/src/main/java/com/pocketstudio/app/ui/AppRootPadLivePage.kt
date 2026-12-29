@@ -11,6 +11,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.zIndex
 import com.pocketstudio.app.padlive.LocalChallengeTempo
+import com.pocketstudio.app.padlive.LocalPadSoundChoice
 import kotlinx.coroutines.launch
 
 // Pad Live over the studio. Out of AppRoot.kt (lot decoupe-approot).
@@ -26,6 +27,8 @@ internal fun BoxScope.PadLivePage(shell: Shell) {
     val stopAndSave = shell.stopAndSave
     val goHome = shell.goHome
     var livePick by shell.livePickState
+    val showLibrary by shell.showLibraryState
+    val libraryPad by shell.libraryPadState
     var fxChannel by shell.fxChannelState
     var fxFromPadLive by shell.fxFromPadLiveState
     val noProject = shell.noProject
@@ -39,7 +42,10 @@ internal fun BoxScope.PadLivePage(shell: Shell) {
     // Pad Live (n° 25) over the studio, as an app of its own; « Que veux-tu faire ? » stays above it.
     if (showPadLive && !noProject) {
         Box(Modifier.fillMaxSize().zIndex(3f)) {
-            CompositionLocalProvider(LocalChallengeTempo provides rhythmVm.padLive.challenge::tempoBy) {
+            // T18-13, V2-091: « Changer le son » of a pad is open (its list, or the library it led to); « Enregistrer ma voix »
+            // still counts until it has left Pad Live, so that no sheet opens on the way.
+            val choosing = livePick >= 0 || (showLibrary && libraryPad >= 0) || shell.asks.voice
+            CompositionLocalProvider(LocalChallengeTempo provides rhythmVm.padLive.challenge::tempoBy, LocalPadSoundChoice provides choosing) {
                 com.pocketstudio.app.padlive.PadLiveRoute(
                     rhythmVm, lifecycleOwner,
                     close = {

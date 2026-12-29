@@ -744,6 +744,16 @@ suspend fun revealTargets(registry: SpotRegistry, targets: List<String>): Boolea
 private const val REVEAL_SETTLE_MS = 400L
 
 /**
+ * T18-14, V2-154: what the finger may point at in [rect], the tuto's panel covering all from [coverTop] down: the part over
+ * the panel, or null when the place (its cell [cell]) is under it. On the panel, the finger showed the wrong button.
+ */
+internal fun overThePanel(rect: Rect, coverTop: Float, cell: Int?, perBar: Int): Rect? = when {
+    rect.bottom <= coverTop -> rect
+    cell != null -> rect.takeIf { com.pocketstudio.app.tuto.fingerAt(rect, cell, perBar).y < coverTop }
+    else -> Rect(rect.left, rect.top, rect.right, coverTop).takeIf { it.height >= rect.height / 3f }
+}
+
+/**
  * n° 20: « Montre-moi »'s finger over the first of [targets] on the screen ([com.pocketstudio.app.tuto.TutoFinger]),
  * one touch per [gesture]; each gesture's place is checked for the tests ([SpotChecks]): seen, not under the panel.
  */
@@ -756,7 +766,7 @@ fun SpotFingerOverlay(registry: SpotRegistry, targets: List<String>, gesture: In
     var origin by remember { mutableStateOf(Offset.Zero) }
     androidx.compose.runtime.LaunchedEffect(gesture, targets) { if (gesture > 0) SpotChecks.record(registry, targets) }
     registry.version.intValue
-    val target = targets.firstNotNullOfOrNull { registry.find(it) }?.translate(-origin.x, -origin.y)
+    val target = targets.firstNotNullOfOrNull { registry.find(it) }?.let { overThePanel(it, registry.coverTop, cell, perBar) }?.translate(-origin.x, -origin.y)
     Box(Modifier.fillMaxSize().onGloballyPositioned { origin = it.boundsInWindow().topLeft }) {
         com.pocketstudio.app.tuto.TutoFinger(target, gesture, cell, perBar, drag = drag)
     }

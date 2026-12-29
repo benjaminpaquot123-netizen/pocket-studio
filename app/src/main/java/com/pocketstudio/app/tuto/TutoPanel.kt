@@ -292,7 +292,7 @@ object TutoHints {
      * one « Copier » on the screen, beside the motif it copies.
      */
     var copyInSight by mutableIntStateOf(0)
-    /** The top of the tutorial's panel in the window (no panel, or beside the screen in landscape: none). */
+    /** The top of the tutorial's panel in the window (no panel: none). */
     var panelTop by androidx.compose.runtime.mutableFloatStateOf(Float.MAX_VALUE)
     /**
      * Lot TUTO-3, TUTOB-29 (Arabic at 200 % on a 360 dp phone): the bottom of the step grid's first row in the window
@@ -1001,8 +1001,11 @@ fun TutoPanel(
     // Tour 9 (portal, L13): the kit offer come late over a height held, taken again twice already, and the instruction
     // still without a whole line: the panel's head goes ([kitShed]), the panel staying where it is (TutoKitUnderFinger).
     var kitShed by remember(step.id, ui.open, ui.progress.level, kit != null, readAll) { mutableIntStateOf(0) }
-    val shedHeld = if (reading) shed else whyShed
-    val shedAt = if (reading) shed else maxOf(whyShed, kitShed)
+    // T18-14, V2-157 (a phone on its side, large text): the map of parts had no room and was left out, on the very step that
+    // says to look at it. The panel lets go for it the same way: its head, « Pourquoi ? » and the kit offer, then a row.
+    var mapShed by remember(step.id, ui.open, ui.progress.level, readAll, room, density.fontScale) { mutableIntStateOf(0) }
+    val shedHeld = if (reading) shed else maxOf(whyShed, mapShed)
+    val shedAt = if (reading) shed else maxOf(whyShed, kitShed, mapShed)
     // Tour 11 (TUTO-G4, G5, V4, D06b; sweep: fr, de, ja on 360 dp at 100 and 130 %, a foldable at 200 %): with cells to
     // touch on the grid in sight, the open panel (406 dp at 100 % with the kit offer) covered every row of them. Measured
     // over the screen's least room ([TUTO_SCREEN_LEAST], unscaled: the cells keep their size), it lets go one stage at a
@@ -1326,6 +1329,7 @@ fun TutoPanel(
                 whyButton = with(density) { MaterialTheme.typography.labelLarge.lineHeight.roundToPx() },
                 mapLeast = with(density) { (MaterialTheme.typography.bodyLarge.lineHeight * 1.5f).roundToPx() },
                 moreRoom = if (moreHeight > 0) moreHeight else with(density) { TutoReadability.MORE_DP.dp.roundToPx() },
+                mapShort = if (!reading && !(whyOpen && why != null)) { { if (mapShed == shedAt && mapShed < 3) mapShed++ } } else null,
                 whyShort = if (!reading && whyOpen && why != null) { { if (whyShed < 3) whyShed++ } } else null,
             ) {
             Box {
@@ -1436,7 +1440,7 @@ fun TutoPanel(
 private fun WordsRoom(
     modifier: Modifier, holding: Boolean, most: androidx.compose.ui.unit.Dp, least: Int, mapRoom: Boolean = false, starved: () -> Unit,
     short: (() -> Unit)? = null, whyLeaves: Int = 0, whyMin: Int = 0, whyShort: (() -> Unit)? = null, kitShort: ((Int) -> Unit)? = null,
-    whyButton: Int = 0, mapLeast: Int = 0, moreRoom: Int = 0, content: @Composable () -> Unit,
+    whyButton: Int = 0, mapLeast: Int = 0, moreRoom: Int = 0, mapShort: (() -> Unit)? = null, content: @Composable () -> Unit,
 ) {
     androidx.compose.ui.layout.Layout(content, modifier) { ms, c ->
         val gap = 6.dp.roundToPx()
@@ -1463,7 +1467,7 @@ private fun WordsRoom(
             if (rest[i].layoutId == MAP_ROOM && bounded) {
                 // The map is whole in what it is given ([SongMap] leaves out what does not fit, all of it when its parts do not).
                 val left = maxOf(c.maxHeight - (fixed - more) - maxOf(more, moreRoom + gap) - mapped - (if (why) whyButton + gap else 0), 0)
-                sized[i] = rest[i].measure(wide.copy(maxHeight = left)).also { if (it.height > 0) fixed += it.height + gap }
+                sized[i] = rest[i].measure(wide.copy(maxHeight = left)).also { if (it.height > 0) fixed += it.height + gap else mapShort?.invoke() }
                 continue
             }
             val left = if (bounded) maxOf(c.maxHeight - fixed - (if (rest[i].layoutId == WHY_ROOM && least > 0) minOf(least, whyLeaves) else 0), 0) else androidx.compose.ui.unit.Constraints.Infinity
@@ -2363,6 +2367,32 @@ private fun partColors(labels: List<String>): Map<String, Color> {
 }
 
 /**
+ * The least width of each block of [SongMap] in [room]: its share of the bars. T18-14, V2-157 (a phone on its side): one
+ * short part a little wider than its share (« Montée », 4 bars) sent « Fin » alone to a second line, and the map no longer
+ * held in the panel. When the blocks' words all fit side by side, the longer parts give what the short ones lack.
+ */
+@Composable
+private fun mapShares(blocks: List<TutoMapBlock>, room: androidx.compose.ui.unit.Dp, measurer: androidx.compose.ui.text.TextMeasurer): List<androidx.compose.ui.unit.Dp> {
+    val style = MaterialTheme.typography.labelSmall
+    val density = LocalDensity.current
+    val names = blocks.map { Scene.shownLabel(it.label) }
+    return remember(blocks, names, room, density, style) {
+        val total = blocks.sumOf { it.bars }.coerceAtLeast(1)
+        val plain = blocks.map { (room * (it.bars.toFloat() / total)).coerceAtLeast(0.dp) }
+        // One dp more than the words and their padding: the widths are rounded to whole pixels, one by one.
+        val needs = blocks.mapIndexed { i, b ->
+            with(density) { listOf(names[i], "${b.bars}").maxOf { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width }.toDp() } + 9.dp
+        }
+        val need = needs.fold(0.dp) { a, w -> a + w }
+        if (need > room || needs.indices.all { needs[it] <= plain[it] }) return@remember plain
+        val over = plain.indices.map { (plain[it] - needs[it]).coerceAtLeast(0.dp) }
+        val spare = over.fold(0.dp) { a, w -> a + w }
+        val part = if (spare > 0.dp) (room - need) / spare else 0f
+        needs.indices.map { needs[it] + over[it] * part }
+    }
+}
+
+/**
  * The song's map: one block per part, as wide as its bars (its name and bars in it when they fit,
  * never cut to « M » or « Br »), the energy curve above (how many of its bricks play), every part's
  * name under it. [focus]: the part the step is about, lit (the others dimmed); null: all alike.
@@ -2405,11 +2435,12 @@ fun SongMap(blocks: List<TutoMapBlock>, modifier: Modifier = Modifier, focus: St
         androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
             val gap = 2.dp
             val room = maxWidth
+            val shares = mapShares(blocks, room - gap * (blocks.size - 1), measurer)
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap), verticalArrangement = Arrangement.spacedBy(gap)) {
                 blocks.forEachIndexed { i, b ->
                     val c = colours.getValue(b.label)
                     val on = lit(b)
-                    val share = ((room - gap * (blocks.size - 1)) * (b.bars.toFloat() / total)).coerceAtLeast(0.dp)
+                    val share = shares[i]
                     Column(
                         Modifier.widthIn(min = minOf(share, room), max = room).heightIn(min = 44.dp).clip(RoundedCornerShape(6.dp))
                             .background(c.copy(alpha = if (focus != null && on) 0.6f else if (on) 0.3f else 0.12f))

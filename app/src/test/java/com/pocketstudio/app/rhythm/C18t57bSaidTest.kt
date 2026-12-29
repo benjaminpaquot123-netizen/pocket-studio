@@ -1,6 +1,9 @@
 package com.pocketstudio.app.rhythm
 
 import android.app.Application
+import android.media.AudioFormat
+import android.media.MediaFormat
+import android.net.Uri
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.audio.Pcm
@@ -22,6 +25,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.shadows.ShadowMediaCodec
+import org.robolectric.shadows.ShadowMediaExtractor
+import org.robolectric.shadows.util.DataSource
 import java.io.File
 import java.time.Duration
 
@@ -60,6 +66,7 @@ class C18t57bSaidTest {
     fun tearDown() {
         ClosingSaves.awaitIdleBlocking(15_000)
         NativeEngine.sink = null
+        ShadowMediaCodec.clearCodecs()
     }
 
     private fun idle(ms: Long) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
@@ -99,6 +106,34 @@ class C18t57bSaidTest {
         waitUntil("the sound never came") { vm.project.value.live.at(2) != null && vm.sampleTask.value == SampleTask.Idle }
         idle(100)
         assertEquals("« Voix » est sur le pad live 3.", vm.done.value)
+    }
+
+    /** A file of the phone put on a pad. */
+    @Test
+    fun aFileOfThePhonePutOnALivePadSaysItsPad() {
+        vm.importLive(4, soundFile())
+        waitUntil("the file never came: ${vm.sampleTask.value}") { vm.project.value.live.at(4) != null && vm.sampleTask.value == SampleTask.Idle }
+        idle(100)
+        val name = DefaultNames.shownSample(vm.project.value.live.at(4)!!.name)
+        assertEquals("« $name » est sur le pad live 5.", vm.done.value)
+    }
+
+    /** Two seconds of sound in a file the decoder can read. */
+    private fun soundFile(): Uri {
+        val pass = ShadowMediaCodec.CodecConfig.Codec { input, output ->
+            val n = minOf(input.remaining(), output.remaining())
+            output.put(input.duplicate().also { it.limit(it.position() + n) })
+            input.position(input.position() + n)
+        }
+        ShadowMediaCodec.addDecoder(MediaFormat.MIMETYPE_AUDIO_AAC, ShadowMediaCodec.CodecConfig(16 * 1024, 16 * 1024, pass))
+        val file = File(app.cacheDir, "c18-57b.m4a").apply { writeBytes(ByteArray(16)) }
+        val format = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, 8_000, 1).apply {
+            setLong(MediaFormat.KEY_DURATION, 2_000_000L)
+            setInteger(MediaFormat.KEY_PCM_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
+        }
+        val data = ByteArray(32_000) { if (it % 2 == 1 && (it / 50) % 2 == 0) 0x40 else 0 }
+        ShadowMediaExtractor.addTrack(DataSource.toDataSource(app, Uri.fromFile(file), null), format, data)
+        return Uri.fromFile(file)
     }
 
     /** Every pad taken: nothing is put, nothing is said to be. */

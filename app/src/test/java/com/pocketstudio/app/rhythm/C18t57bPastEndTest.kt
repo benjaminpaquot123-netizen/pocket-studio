@@ -63,6 +63,18 @@ class C18t57bPastEndTest {
         assertNull("the song ends in time, « La chanson dépasse » stays", vm.notice.value)
     }
 
+    /** The song (its last 2 s) brought back from the piece's end to its start. */
+    @Test
+    fun theSongPlacedEarlierTheMessageGoes() {
+        val vm = said()
+        vm.setRemixAt(24)
+        vm.setRemixStartBar(4)
+        assertNotNull("2 s from the third second still go past the end", vm.notice.value)
+        vm.setRemixAt(0)
+        assertEquals(0, vm.remixPastEnd())
+        assertNull("the song ends in time, « La chanson dépasse » stays", vm.notice.value)
+    }
+
     /** Another message on screen is not taken away. */
     @Test
     fun anotherMessageStays() {

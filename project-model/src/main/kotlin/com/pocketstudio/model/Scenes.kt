@@ -880,14 +880,21 @@ fun Project.insertSongPart(at: Int, scene: Int): Project {
  * V2-055: song part [source] put again at place [at] of the song, as it is set (its length, its energy: silenced tracks,
  * own choices). [length] false: one pass of its scene only. It never carries on a voice begun in another part.
  * After [source] it takes its curves too; before it, they (and the takes placed there) stay with the first one: [followArrangement].
+ * [source] cut in pieces (its crash's bar, its fill's) comes back whole, in one piece on its own drums: [partCutAt].
  */
 fun Project.insertSongPartLike(at: Int, source: Int, length: Boolean = true): Project {
-    val like = song.getOrNull(source) ?: return this
-    if (song.size >= SongPart.MAX_PARTS) return this
+    if (source !in song.indices || song.size >= SongPart.MAX_PARTS) return this
     val i = at.coerceIn(0, song.size)
-    val part = like.copy(from = emptyMap()).let { if (length) it else it.copy(repeats = 1, bars = null) }
+    val cut = partCutAt(source)
+    val body = cut.firstOrNull { !isDrumBrick(song[it]) } ?: source
+    val whole = partToFollow(body).copy(from = emptyMap())
+    val part = when {
+        !length -> whole.copy(repeats = 1, bars = null)
+        cut.count() == 1 -> whole
+        else -> whole.lasting(cut.sumOf { partBars(it) }, sceneSteps(whole.scene) / stepsPerBar)
+    }
     return copy(song = song.take(i) + part + song.drop(i))
-        .followArrangement(this, song.indices.toList().let { it.take(i) + source.takeIf { s -> i > s } + it.drop(i) })
+        .followArrangement(this, song.indices.toList().let { it.take(i) + body.takeIf { s -> i > s } + it.drop(i) })
 }
 
 /** V2-033: song parts [range] (the pieces of one part) played again together, right after the last one; all of them or none. */

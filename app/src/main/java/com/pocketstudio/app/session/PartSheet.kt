@@ -97,6 +97,7 @@ import com.pocketstudio.model.withPartBars
 import com.pocketstudio.model.addPartBars
 import com.pocketstudio.model.doublePart
 import com.pocketstudio.model.energyKeepsASound
+import com.pocketstudio.model.energyLacksAScene
 import com.pocketstudio.model.withCouplet
 import com.pocketstudio.model.PartIntents
 import com.pocketstudio.model.allScenes
@@ -168,6 +169,7 @@ private fun Project.withEnergyReached(index: Int, level: Int): Project = when {
 private fun Project.energyReason(index: Int, level: Int): String = when {
     level >= 4 -> tr("l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.", Scene.MAX)
     level == 3 -> tr("l'énergie 3 demande une batterie, en plus de la 808 seule.")
+    energyLacksAScene(index, level) -> tr("l'énergie 2 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.", Scene.MAX)
     level == 2 && withPartEnergy(index, level).partEnergy(index) <= 2 -> tr("l'énergie 2 garde la basse, et cette partie n'a pas de basse.")
     level == 2 -> tr("l'énergie 2 coupe la batterie, et rien d'autre ne joue dans cette partie.")
     else -> tr("l'énergie 1 coupe la batterie et la basse, et rien d'autre ne joue dans cette partie.")

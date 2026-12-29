@@ -241,7 +241,7 @@ fun Project.partBars(index: Int): Int = (partSteps(song[index]) / stepsPerBar).c
 private fun withoutLayer(label: String): String = label.removeSuffix(Scene.ENERGY_SUFFIX).removeSuffix(PartIntents.BASS_808_SUFFIX)
 
 /** True when [part]'s drums play a one-bar « Fill » or « Crash » scene (« Fill + » at energy 4, « Fill 808 » at 2): a piece cut from a part, not its loop. */
-private fun Project.isDrumBrick(part: SongPart): Boolean {
+internal fun Project.isDrumBrick(part: SongPart): Boolean {
     val drums = part.play[SongPart.DRUMS]?.let { allScenes.getOrNull(it) }?.takeIf { it.drums.steps <= stepsPerBar } ?: return false
     return withoutLayer(drums.label).let { it == PartIntents.FILL_LABEL || it == DrumArrangement.CRASH_LABEL }
 }
@@ -287,6 +287,13 @@ fun Project.partToFollow(index: Int): SongPart {
         from = part.from - SongPart.DRUMS,
         muted = if (body.plays(SongPart.DRUMS)) part.muted - SongPart.DRUMS else part.muted + SongPart.DRUMS,
     )
+}
+
+/** The pieces of its scene that part [index] was cut into, from [index] on: each carries on from the one before (a fill, « Couper la partie »). */
+fun Project.partCutAt(index: Int): IntRange {
+    var last = index
+    while (song.getOrNull(last + 1)?.let { next -> next.scene == song[index].scene && next.from.values.any { it > 0 } } == true) last++
+    return index..last
 }
 
 /** What [part] plays that belongs to a scene and is not copied with it: its takes and its passage of the song, each with its scene. */
@@ -721,6 +728,15 @@ fun Project.withPartEnergy(index: Int, level: Int): Project = partEnergyOf(index
  */
 fun Project.energyKeepsASound(index: Int, level: Int): Boolean = partEnergyOf(index, level).second
 
+/** V2-158: « 2 » would leave the 808 of part [index]'s drums alone, but the scene of its own it needs is not there: they are all taken. */
+fun Project.energyLacksAScene(index: Int, level: Int): Boolean {
+    val part = song.getOrNull(index) ?: return false
+    val now = part.play[SongPart.DRUMS]
+    val base = if (now != null && layerSuffix(now) != null) energyBase(now, part.scene) else part.sceneFor(SongPart.DRUMS)
+    val lanes = allScenes.getOrNull(base)?.drums?.lanes ?: return false
+    return level == 2 && padsOf(PadVoice.BASS_808).any { lanes.getOrNull(it)?.hits?.isNotEmpty() == true } && with808Alone(base) == null
+}
+
 /** The pieces of the part of the song piece [index] belongs to (« Drop », « Drop 2 », its crash bar), itself included. */
 fun Project.partPieces(index: Int): IntRange = songSections().firstOrNull { index in it } ?: IntRange.EMPTY
 
@@ -753,7 +769,8 @@ private fun Project.partEnergyOf(index: Int, level: Int): Pair<Project, Boolean>
     }
     var keptASound = false
     var muted = silent + (part.muted intersect kept)
-    if (muted.isNotEmpty() && partHeard(part) && !partHeard(part.copy(muted = muted))) {
+    // V2-158: a recording heard over the part is enough: it is not silent without its drums.
+    if (muted.isNotEmpty() && partHeard(part) && !partHeard(part.copy(muted = muted)) && !recordingHeard(index)) {
         // What a silent part gets back first: its voice, else its bass, else its drums.
         val back = (others + bass + SongPart.DRUMS).firstOrNull { it in muted && partHeard(part.copy(muted = muted - it)) }
         if (back != null) { muted = muted - back; keptASound = true }
@@ -880,12 +897,16 @@ fun Project.doublePart(index: Int): Project =
  */
 fun Project.withPartBars(index: Int, bars: Int): Project {
     val part = song.getOrNull(index) ?: return this
-    val n = bars.coerceIn(1, SongPart.MAX_BARS)
-    val sceneBars = (sceneSteps(part.scene) / stepsPerBar).coerceAtLeast(1)
-    val next = if (part.from.isEmpty() && n % sceneBars == 0 && n / sceneBars <= SongPart.MAX_REPEATS) part.copy(bars = null, repeats = n / sceneBars)
-    else part.copy(bars = n, repeats = 1)
+    val next = part.lasting(bars, sceneSteps(part.scene) / stepsPerBar)
     if (next == part) return this
     return editPart(index) { next }.followArrangement(this, song.indices.toList())
+}
+
+/** This part lasting [bars] bars: whole passes of its scene ([sceneBars] bars) when they fall right. */
+internal fun SongPart.lasting(bars: Int, sceneBars: Int): SongPart {
+    val n = bars.coerceIn(1, SongPart.MAX_BARS)
+    val pass = sceneBars.coerceAtLeast(1)
+    return if (from.isEmpty() && n % pass == 0 && n / pass <= SongPart.MAX_REPEATS) copy(bars = null, repeats = n / pass) else copy(bars = n, repeats = 1)
 }
 
 /** « Allonger » / « Raccourcir »: part [index] one pass of its scene longer ([by] = 1) or shorter (-1). */

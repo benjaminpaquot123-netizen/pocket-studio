@@ -2,6 +2,7 @@
   "Tes changements valent pour un seul passage de %2$s.": "你的更改只对 %2$s 的一次播放有效。",
   "Tes changements valent pour les %1$d passages de %2$s.": "你的更改对 %2$s 的全部 %1$d 次播放都有效。",
   "l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "能量 4 需要自己的变体，而 %d 个段落都已占用。清空一个再继续。",
+  "l'énergie 2 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "能量 2 需要自己的变体，而 %d 个段落都已占用。清空一个再继续。",
   "l'énergie 3 demande une batterie, en plus de la 808 seule.": "能量 3 需要鼓，只有 808 不够。",
   "l'énergie 2 garde la basse, et cette partie n'a pas de basse.": "能量 2 保留贝斯，而这个段落没有贝斯。",
   "l'énergie 2 coupe la batterie, et rien d'autre ne joue dans cette partie.": "能量 2 会静音鼓，而这个段落没有其他声音。",

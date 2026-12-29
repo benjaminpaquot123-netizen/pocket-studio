@@ -1207,7 +1207,7 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
             // V2-068: the true name of each piece, in the order they play (« C · Refrain, G · Refrain 2 »).
             val names = section.map { ui.title(ui.song[it].scene) }.distinct()
             if (names.any { it != ui.title(scene) }) Text(names.joinToString(", "), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary,
-                maxLines = 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.testTag("song_section_names_${section.first}"))
+                modifier = Modifier.testTag("song_section_names_${section.first}"))
             com.pocketstudio.ui.FitText(
                 // What the touch does, and how many pieces (always 2 or more: no counted word, no plural to get wrong).
                 barsLabel(bars).replace(' ', '\u00A0') + "  ·  " + (if (open) tr("Cacher les bouts") else tr("Voir les bouts")) + " (${section.count()})" + when {

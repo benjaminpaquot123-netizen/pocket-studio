@@ -30,16 +30,17 @@ internal fun RhythmViewModel.partIntentBody(index: Int, intent: com.pocketstudio
         if (times > 1) _done.value = trCount(times, "Tes changements valent pour un seul passage de %2\$s.", "Tes changements valent pour les %1\$d passages de %2\$s.", times, p.sceneTitle(part.scene))
         return
     }
+    // Before the guard below: held only by a voice's take, as the copy of a simple part is.
+    if (intent == com.pocketstudio.app.session.PartIntent.DuplicateWhole) {
+        if (intent.applyTo(p, index) == p) _notice.value = intent.refusal(p, index) else duplicateWholePartBody(index)
+        return
+    }
     if (_recording.value || _audioRecording.value != null || _takeSaving.value || performanceTaking) {
         partIntentRefused = tr("Arrête d'abord l'enregistrement pour transformer une partie.")
         _notice.value = partIntentRefused
         return
     }
     if (intent is com.pocketstudio.app.session.PartIntent.Energy && p.partEnergy(index) == intent.level) return
-    if (intent == com.pocketstudio.app.session.PartIntent.DuplicateWhole) {
-        if (intent.applyTo(p, index) == p) _notice.value = intent.refusal(p, index) else duplicateWholePartBody(index)
-        return
-    }
     val title = p.sceneTitle(part.scene)
     val heard = sceneHeard()
     session.edit { intent.applyTo(it, index) }

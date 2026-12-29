@@ -2,6 +2,7 @@
   "Tes changements valent pour un seul passage de %2$s.": "تسري تغييراتك على مرور واحد فقط من %2$s.",
   "Tes changements valent pour les %1$d passages de %2$s.": "تسري تغييراتك على كل مرات %2$s (العدد: %1$d).",
   "l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "تحتاج الطاقة 4 إلى نسخة خاصة بها، وكل الأجزاء مشغولة (العدد: %d). أفرغ واحدًا للمتابعة.",
+  "l'énergie 2 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "تحتاج الطاقة 2 إلى نسخة خاصة بها، وكل الأجزاء مشغولة (العدد: %d). أفرغ واحدًا للمتابعة.",
   "l'énergie 3 demande une batterie, en plus de la 808 seule.": "تحتاج الطاقة 3 إلى طبول، وليس إلى 808 وحده.",
   "l'énergie 2 garde la basse, et cette partie n'a pas de basse.": "تُبقي الطاقة 2 على الباص، ولا يوجد باص في هذا الجزء.",
   "l'énergie 2 coupe la batterie, et rien d'autre ne joue dans cette partie.": "تكتم الطاقة 2 الطبول، ولا شيء آخر يعزف في هذا الجزء.",

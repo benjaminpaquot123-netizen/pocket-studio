@@ -2,6 +2,7 @@
   "Tes changements valent pour un seul passage de %2$s.": "変更は %2$s の1回だけに反映されます。",
   "Tes changements valent pour les %1$d passages de %2$s.": "変更は %2$s の %1$d 回すべてに反映されます。",
   "l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "エネルギー4には専用のバリエーションが必要ですが、%d 個のパートが全部使用中です。続けるには1つ空にしてね。",
+  "l'énergie 2 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "エネルギー2には専用のバリエーションが必要ですが、%d 個のパートが全部使用中です。続けるには1つ空にしてね。",
   "l'énergie 3 demande une batterie, en plus de la 808 seule.": "エネルギー3には808だけでなくドラムが必要です。",
   "l'énergie 2 garde la basse, et cette partie n'a pas de basse.": "エネルギー2はベースを残しますが、このパートにはベースがありません。",
   "l'énergie 2 coupe la batterie, et rien d'autre ne joue dans cette partie.": "エネルギー2はドラムを消しますが、このパートではほかに何も鳴っていません。",

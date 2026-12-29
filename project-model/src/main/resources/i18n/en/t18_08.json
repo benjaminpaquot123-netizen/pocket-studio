@@ -2,6 +2,7 @@
   "Tes changements valent pour un seul passage de %2$s.": "Your changes apply to a single pass of %2$s.",
   "Tes changements valent pour les %1$d passages de %2$s.": "Your changes apply to all %1$d passes of %2$s.",
   "l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "energy 4 needs a variation of its own, and the %d parts are taken. Empty one to go on.",
+  "l'énergie 2 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "energy 2 needs a variation of its own, and the %d parts are taken. Empty one to go on.",
   "l'énergie 3 demande une batterie, en plus de la 808 seule.": "energy 3 needs drums, more than the 808 alone.",
   "l'énergie 2 garde la basse, et cette partie n'a pas de basse.": "energy 2 keeps the bass, and this part has no bass.",
   "l'énergie 2 coupe la batterie, et rien d'autre ne joue dans cette partie.": "energy 2 mutes the drums, and nothing else plays in this part.",

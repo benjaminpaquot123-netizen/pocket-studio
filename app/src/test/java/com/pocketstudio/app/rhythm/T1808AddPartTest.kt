@@ -195,4 +195,17 @@ class T1808AddPartTest {
         val q = vm.project.value
         assertEquals(listOf(20, 1, 20), q.song.indices.map { q.partBars(it) })
     }
+
+    /** V2-055, the same when the very long part was cut after its first bar, as a crash cuts it. */
+    @Test
+    fun aVeryLongPartCutByACrashComesInOnePart() {
+        val clip = AudioClip("voix.wav", "Voix", seconds = 6.0, scene = 1, once = true)
+        val song = listOf(SongPart(1), SongPart(1, bars = 31, from = mapOf(SongPart.audio(0) to 1)), SongPart(0))
+        val vm = screens.t1808Model(t1808Project(song).copy(tempoBpm = 120.0, audioTracks = listOf(AudioTrack(0, "Voix", clip = clip))).sanitized())
+        vm.togglePartTrack(0, SongPart.audio(0))
+        vm.togglePartTrack(1, SongPart.audio(0))
+        vm.addSongPart(1)
+        val q = vm.project.value
+        assertEquals(listOf(1, 31, 1, 32), q.song.indices.map { q.partBars(it) })
+    }
 }

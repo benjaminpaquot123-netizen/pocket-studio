@@ -498,8 +498,9 @@ object MidiFile {
     fun importCounted(project: Project, file: Content): Imported {
         // Another program's file: its own swing, else the project's when that is the one its notes were played with.
         val own = swingTicks(project)
-        val played = Swung.of(file.notes)
-        val swing = file.swingTicks ?: played?.exact ?: own.takeIf { it >= LEAST_LATE && Swung.isBy(it, file.notes) }
+        val telling = Swung.telling(file.notes)
+        val played = Swung.of(telling)
+        val swing = file.swingTicks ?: played?.exact ?: own.takeIf { it >= LEAST_LATE && Swung.isBy(it, telling) }
         // Played by hand, no two notes alike: how late, for the drums' steps, but no setting of the project.
         val byHand = if (swing == null) played?.byHand else null
         val content = if (swing == null || swing == 0) file else file.copy(notes = unswung(file.notes, swing, file.swingTicks != null))
@@ -605,7 +606,7 @@ object MidiFile {
             })
         }
         val padless = content.notes.count { it.channel == DRUM_CHANNEL && padFor(it.pitch) == null }
-        return Imported(p.sanitized(), LeftOut(cut, channels.size - melodic.size, padless), landed, swing == null && (byHand != null || played?.unsure == true || Swung.eighths(file.notes)))
+        return Imported(p.sanitized(), LeftOut(cut, channels.size - melodic.size, padless), landed, swing == null && (byHand != null || played?.unsure == true || Swung.eighths(telling)))
     }
 
     /**
@@ -688,7 +689,7 @@ object MidiFile {
     /**
      * How another program's file swings its sixteenths: [exact], the odd ones late by that many ticks,
      * by the grid, every note on its place or a tick aside; else [byHand], about that late;
-     * else perhaps, [unsure], too few notes telling.
+     * else perhaps so, [unsure], too few notes telling.
      */
     private class Swung(val exact: Int?, val byHand: Int?, val unsure: Boolean = false) {
         companion object {
@@ -698,8 +699,22 @@ object MidiFile {
             /** How far a note is from its pair of sixteenths, a hair before it included. */
             private fun MidiNote.into() = (start + HAIR_TICKS) % PAIR - HAIR_TICKS
 
+            /** The part a note is of, and the pair of sixteenths it is in. */
+            private fun line(n: MidiNote) = if (n.channel == DRUM_CHANNEL) n.pitch else -1 - n.channel
+            private fun pair(n: MidiNote) = (n.start + HAIR_TICKS) / PAIR
+
             /** The notes between two eighths, then those on them. */
             private fun split(notes: List<MidiNote>) = notes.partition { it.into() > HAIR_TICKS + 1 }
+
+            /** The [notes] without the hits a roll repeats, up to half a step after another of its drum and off the eighths. */
+            fun telling(notes: List<MidiNote>): List<MidiNote> {
+                val last = HashMap<Int, Int>()
+                return notes.sortedBy { it.start }.filter { n ->
+                    if (n.channel != DRUM_CHANNEL) return@filter true
+                    val before = last.put(n.pitch, n.start)
+                    before == null || n.start == before || n.start - before > STEP / 2 || abs(n.into()) <= LEAST_LATE
+                }
+            }
 
             /** The swing of [notes]; null when they are straight, in triplets, or too few to tell. */
             fun of(notes: List<MidiNote>): Swung? {
@@ -708,8 +723,8 @@ object MidiFile {
                 val mode = odd.groupingBy { it.into() - STEP }.eachCount().maxByOrNull { it.value }!!.key
                 if (mode in LEAST_LATE..MOST_LATE && isBy(mode, notes, all = true)) return when {
                     sure(odd, even, mode) -> Swung(mode, null)
-                    // Later, it may be a 1/32 or a grace note.
-                    odd.size > 1 && mode < STEP / 2 - 1 -> Swung(null, null, unsure = true)
+                    // Later, they may be 1/32 or grace notes, when each has the note it leads to.
+                    odd.size > 1 && (mode < STEP / 2 - 1 || !leading(odd, even)) -> Swung(null, mode, unsure = true)
                     else -> null
                 }
                 if (odd.size < SWUNG_HITS) return null
@@ -734,11 +749,9 @@ object MidiFile {
              * sixteenth late is also the place of a 1/32, an ornament: only a run of them is a swing.
              */
             private fun sure(odd: List<MidiNote>, even: List<MidiNote>, late: Int): Boolean {
-                fun line(n: MidiNote) = if (n.channel == DRUM_CHANNEL) n.pitch else -1 - n.channel
-                fun pair(n: MidiNote) = (n.start + HAIR_TICKS) / PAIR
                 val evens = even.map { line(it) to pair(it) }.toSet()
                 val odds = odd.map { line(it) to pair(it) }.toSet()
-                return odd.count { n ->
+                return odd.distinctBy { line(it) to pair(it) }.count { n ->
                     val at = pair(n)
                     fun on(pair: Int) = line(n) to pair in evens
                     when {
@@ -748,10 +761,21 @@ object MidiFile {
                 } >= SWUNG_HITS
             }
 
+            /** Whether each of the [odd] notes, the last aside, leads to one of the [even] ones of its line; a line without any tells nothing. */
+            private fun leading(odd: List<MidiNote>, even: List<MidiNote>): Boolean {
+                val evens = even.map { line(it) to pair(it) }.toSet()
+                val lines = even.map(::line).toSet()
+                val last = odd.maxOf(::pair)
+                return odd.all { pair(it) == last || line(it) !in lines || line(it) to pair(it) + 1 in evens }
+            }
+
             /** Whether it is the eighths that swing, which the app has no setting for: the off-beats late, nothing much before them. */
             fun eighths(notes: List<MidiNote>): Boolean {
                 val beat = 2 * PAIR
-                val into = notes.map { (it.start + HAIR_TICKS) % beat - HAIR_TICKS }
+                val played = notes.map { (it.start + HAIR_TICKS) % beat - HAIR_TICKS }
+                // All of it late as a whole does not swing.
+                val behind = played.filter { it <= HAIR_TICKS }.sorted().let { if (it.isEmpty()) 0 else it[it.size / 2].coerceAtLeast(0) }
+                val into = played.map { it - behind }
                 val late = into.filter { it in STEP + STEP / 2..3 * STEP }.map { it - PAIR }.sorted()
                 val before = into.count { it in HAIR_TICKS + 1 until STEP + STEP / 2 }
                 val after = into.count { it > 3 * STEP }

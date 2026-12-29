@@ -35,21 +35,30 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerId
+import androidx.compose.ui.input.pointer.changedToDown
+import androidx.compose.ui.input.pointer.changedToUp
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -93,6 +102,13 @@ class BenTestActivity : ComponentActivity() {
                     refresh++
                     if (EcouteMicro.reponseMicro()) Robot.microEnAttente?.let { (n, ids) -> Robot.jouer(application, n, ids) }
                 }
+                val askAll = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { dit ->
+                    refresh++
+                    // Refused for good, Android shows nothing any more: the way that is left, said.
+                    if (dit.any { (p, oui) -> !oui && !shouldShowRequestPermissionRationale(p) }) {
+                        Toast.makeText(this, "Si la fenêtre ne revient plus : réglages du téléphone, Applications, BenStudio Test, Autorisations.", Toast.LENGTH_LONG).show()
+                    }
+                }
                 val granted = remember(refresh) { PERMISSIONS.map { (p, label) -> Triple(p, label, autorise(p)) } }
                 // REMIX-PRET: the separated songs, read again each time this screen comes back (from the Remix too).
                 var chansons by remember { mutableStateOf(emptyList<String>()) }
@@ -106,7 +122,7 @@ class BenTestActivity : ComponentActivity() {
                     etat = etat,
                     granted = granted,
                     actions = BenTestActions(
-                        allow = { p -> ask.launch(p) },
+                        allow = { askAll.launch(PERMISSIONS.map { it.first }.filterNot(::autorise).toTypedArray()) },
                         jouer = { n, ids -> Robot.jouer(application, n, ids) },
                         jouerMicro = { n, ids ->
                             Robot.microEnAttente = n to ids
@@ -173,12 +189,13 @@ class BenTestActivity : ComponentActivity() {
 
     companion object {
         /** What the robot cannot accept by itself: the microphone (it listens to the phone, later steps) and the notifications. */
-        val PERMISSIONS = listOf(Manifest.permission.RECORD_AUDIO to "Autoriser le micro", Manifest.permission.POST_NOTIFICATIONS to "Autoriser les notifications")
+        val PERMISSIONS = listOf(Manifest.permission.RECORD_AUDIO to "le micro", Manifest.permission.POST_NOTIFICATIONS to "les notifications")
     }
 }
 
 class BenTestActions(
-    val allow: (String) -> Unit = {},
+    /** Every permission still missing, asked in one go. */
+    val allow: () -> Unit = {},
     /** The pack's number and the checks the robot plays now. */
     val jouer: (Int, List<String>) -> Unit = { _, _ -> },
     /** The same for the microphone's checks, once their sentence is read: the microphone asked for if needed. */
@@ -203,7 +220,57 @@ class BenTestActions(
 
 private val GROS = 56.dp
 
-/** The screen, from [etat] and [reponses] alone ([granted]: each permission, its button's words, given or not). */
+/** How long a new screen takes no touch: the second touch of a double one falls within it, a check read first does not. */
+private const val REPIT_NS = 500_000_000L
+
+/**
+ * D1 (grave) of the simulation: two quick touches on « ✅ Ça marche » answered two checks, the second unread. Each time
+ * [ecran] changes, the touches of the next half second go nowhere, nor does a finger down since the screen before, whenever
+ * it is lifted. TalkBack's own activation is no touch: it always goes through.
+ */
+@Composable
+private fun Modifier.unToucherParEcran(ecran: Any): Modifier {
+    val pret = remember(ecran) { mutableStateOf(false) }
+    LaunchedEffect(ecran) {
+        val debut = withFrameNanos { it }
+        while (withFrameNanos { it } - debut < REPIT_NS) Unit
+        pret.value = true
+    }
+    val courant by rememberUpdatedState(pret)
+    return pointerInput(Unit) {
+        awaitPointerEventScope {
+            // The screen each finger was put down on.
+            val poses = mutableMapOf<PointerId, Any>()
+            while (true) {
+                val e = awaitPointerEvent(PointerEventPass.Initial)
+                e.changes.forEach {
+                    if (it.changedToDown()) {
+                        poses[it.id] = courant
+                        if (!courant.value) it.consume()
+                    } else if (it.changedToUp() && (poses.remove(it.id) !== courant || !courant.value)) it.consume()
+                }
+            }
+        }
+    }
+}
+
+/** A window over the home, under the same rule as a screen; its buttons or « Retour » shut it, never a touch beside it. [bouge]: it opens, or it closes. */
+@Composable
+private fun Fenetre(
+    bouge: () -> Unit, fermer: () -> Unit, titre: String, confirmer: @Composable () -> Unit,
+    renoncer: (@Composable () -> Unit)? = null, texte: @Composable () -> Unit,
+) {
+    DisposableEffect(Unit) {
+        bouge()
+        onDispose { bouge() }
+    }
+    AlertDialog(
+        onDismissRequest = fermer, title = { Text(titre) }, text = texte, confirmButton = confirmer, dismissButton = renoncer,
+        modifier = Modifier.unToucherParEcran(titre), properties = DialogProperties(dismissOnClickOutside = false),
+    )
+}
+
+/** The screen, from [etat] and [reponses] alone ([granted]: each permission, its words, given or not). */
 @Composable
 fun BenTestScreen(
     etat: Robot.Etat, granted: List<Triple<String, String, Boolean>>, actions: BenTestActions,
@@ -229,7 +296,11 @@ fun BenTestScreen(
     // Each screen opens at its top.
     val defile = androidx.compose.runtime.key(etat.running, etat.question, paquet?.numero, paquet?.let { Paquets.prochaine(it.ids, notes, aLaMain) }) { rememberScrollState() }
     val accueil = etat.question == null && !etat.running && paquet == null
-    Column(Modifier.fillMaxSize().background(Neon.Background).safeDrawingPadding()) {
+    val controle = paquet?.takeIf { !etat.running }?.let { Paquets.prochaine(it.ids, notes, aLaMain) to Paquets.aPreparer(it.ids, notes, aLaMain, manque)?.first }
+    // The home behind a window that opens or closes counts as a new screen too.
+    var fenetres by remember { mutableIntStateOf(0) }
+    val ecran = listOf(etat.running, etat.question, paquet?.numero, controle, fenetres)
+    Column(Modifier.fillMaxSize().background(Neon.Background).safeDrawingPadding().unToucherParEcran(ecran)) {
     Column(
         Modifier.weight(1f).fillMaxWidth().verticalScroll(defile).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -240,14 +311,14 @@ fun BenTestScreen(
             question != null -> QuestionRobot(question, actions.answer)
             etat.running -> EnCours(etat, paquets.firstOrNull { it.numero == etat.paquet }, notes, actions.arreter)
             paquet != null -> PaquetOuvert(paquet, reponses, manque, chansonsRemix, actions, retour = { ouvert = null })
-            else -> Accueil(paquets, notes, granted, actions, toucher = { p ->
+            else -> Accueil(paquets, notes, granted, actions, fenetre = { fenetres++ }, toucher = { p ->
                 ouvert = p.numero
                 Paquets.aJouer(p.ids, notes, aLaMain, manque).takeIf { it.isNotEmpty() }?.let { actions.jouer(p.numero, it) }
             })
         }
     }
         // Always in sight at the bottom, whatever the length of the packs' list (its own scroll: a very big text stays reachable).
-        if (accueil) Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) { BoutonRapport(actions) }
+        if (accueil) Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) { BoutonRapport(actions) { fenetres++ } }
     }
 }
 
@@ -350,7 +421,7 @@ private fun Preparation(p: PaquetsListe.Paquet, besoin: Paquets.Besoin, ids: Lis
     OutlinedButton(
         onClick = { ids.forEach { actions.repondre(it, Recette.Reponse.PASSE, Paquets.raisonPasse(besoin)) } },
         modifier = Modifier.fillMaxWidth().heightIn(min = GROS).testTag("bentest_preparation_passer"),
-    ) { Text("Passer ces $n", textAlign = TextAlign.Center) }
+    ) { Text(if (ids.size == 1) "Passer ce contrôle" else "Passer ces $n", textAlign = TextAlign.Center) }
 }
 
 /** One question at a time: the gesture, what should happen, ✅ ❌ or « Passer », kept after each touch. */
@@ -382,25 +453,25 @@ private fun Question(p: PaquetsListe.Paquet, id: String, reponses: Robot.Reponse
 @Composable
 private fun Accueil(
     paquets: List<PaquetsListe.Paquet>, notes: Map<String, Recette.Note>, granted: List<Triple<String, String, Boolean>>, actions: BenTestActions,
-    toucher: (PaquetsListe.Paquet) -> Unit,
+    fenetre: () -> Unit, toucher: (PaquetsListe.Paquet) -> Unit,
 ) {
     var aRefaire by remember { mutableStateOf<PaquetsListe.Paquet?>(null) }
     Text("Touche un paquet : le robot le joue, puis il te pose ses questions.", color = Neon.TextSecondary)
-    granted.filterNot { it.third }.forEach { (permission, label, _) ->
-        OutlinedButton(onClick = { actions.allow(permission) }, modifier = Modifier.fillMaxWidth().heightIn(min = GROS).testTag("bentest_allow_$permission")) { Text(label) }
+    granted.filterNot { it.third }.takeIf { it.isNotEmpty() }?.let { manquantes ->
+        OutlinedButton(onClick = actions.allow, modifier = Modifier.fillMaxWidth().heightIn(min = GROS).testTag("bentest_allow_micro_notifications")) {
+            Text("Autoriser " + manquantes.joinToString(" et ") { it.second }, textAlign = TextAlign.Center)
+        }
     }
     paquets.forEach { p ->
         val a = Paquets.avancement(p.ids, notes)
         CartePaquet(p, a) { if (a.fini) aRefaire = p else toucher(p) }
     }
     aRefaire?.let { p ->
-        AlertDialog(
-            onDismissRequest = { aRefaire = null },
-            title = { Text("Le paquet ${p.numero} est fait") },
-            text = { Text("Le refaire efface ses ${p.ids.size} réponses. Les autres paquets ne bougent pas.") },
-            confirmButton = { TextButton(onClick = { aRefaire = null; actions.refaire(p) }, modifier = Modifier.testTag("bentest_refaire")) { Text("Le refaire") } },
-            dismissButton = { TextButton(onClick = { aRefaire = null }, modifier = Modifier.testTag("bentest_garder")) { Text("Le garder") } },
-        )
+        Fenetre(
+            fenetre, fermer = { aRefaire = null }, titre = "Le paquet ${p.numero} est fait",
+            confirmer = { TextButton(onClick = { aRefaire = null; actions.refaire(p) }, modifier = Modifier.testTag("bentest_refaire")) { Text("Le refaire") } },
+            renoncer = { TextButton(onClick = { aRefaire = null }, modifier = Modifier.testTag("bentest_garder")) { Text("Le garder") } },
+        ) { Text("Le refaire efface ses ${p.ids.size} réponses. Les autres paquets ne bougent pas.") }
     }
 }
 
@@ -425,7 +496,7 @@ private fun CartePaquet(p: PaquetsListe.Paquet, a: Paquets.Avancement, toucher: 
 
 /** « Générer le rapport »: what goes is said first; nothing green, nothing made. */
 @Composable
-private fun BoutonRapport(actions: BenTestActions) {
+private fun BoutonRapport(actions: BenTestActions, fenetre: () -> Unit) {
     var demande by remember { mutableStateOf(false) }
     var lu by remember { mutableStateOf(false) }
     var annonce by remember { mutableStateOf<Robot.Annonce?>(null) }
@@ -442,26 +513,22 @@ private fun BoutonRapport(actions: BenTestActions) {
     Button(onClick = { demande = true }, modifier = Modifier.fillMaxWidth().heightIn(min = GROS).testTag("bentest_generer_rapport")) { Text("Générer le rapport") }
     if (!lu) return
     val a = annonce
-    if (a == null) AlertDialog(
-        onDismissRequest = ::fermer,
-        title = { Text(if (erreur) "Rapport illisible" else "Aucun paquet vert") },
-        text = {
-            if (erreur) Text("Le téléphone n'a pas pu lire tes réponses. Ferme l'appli, rouvre-la, puis réessaie.", modifier = Modifier.testTag("bentest_rapport_erreur"))
-            else Text("Le rapport ne prend que les paquets finis. Finis-en un, puis reviens ici.", modifier = Modifier.testTag("bentest_rapport_vide"))
-        },
-        confirmButton = { TextButton(onClick = ::fermer, modifier = Modifier.testTag("bentest_rapport_ok")) { Text("OK") } },
-    ) else AlertDialog(
-        onDismissRequest = ::fermer,
-        title = { Text("Ce qui part") },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(a.texte, style = MaterialTheme.typography.titleMedium, modifier = Modifier.testTag("bentest_rapport_annonce"))
-                if (a.detail.isNotBlank()) Text(a.detail)
-                if (a.extraits > 0) Text("Avec ${Paquets.pluriel(a.extraits, "extrait")} de 2 s du micro, autour d'un problème entendu.", modifier = Modifier.testTag("bentest_extraits"))
-                Text("Les paquets pas finis n'y sont pas.")
-            }
-        },
-        confirmButton = { TextButton(onClick = { fermer(); actions.send() }, modifier = Modifier.testTag("bentest_rapport_envoyer")) { Text("Envoyer") } },
-        dismissButton = { TextButton(onClick = ::fermer, modifier = Modifier.testTag("bentest_rapport_annuler")) { Text("Annuler") } },
-    )
+    if (a == null) Fenetre(
+        fenetre, ::fermer, if (erreur) "Rapport illisible" else "Aucun paquet vert",
+        confirmer = { TextButton(onClick = ::fermer, modifier = Modifier.testTag("bentest_rapport_ok")) { Text("OK") } },
+    ) {
+        if (erreur) Text("Le téléphone n'a pas pu lire tes réponses. Ferme l'appli, rouvre-la, puis réessaie.", modifier = Modifier.testTag("bentest_rapport_erreur"))
+        else Text("Le rapport ne prend que les paquets finis. Finis-en un, puis reviens ici.", modifier = Modifier.testTag("bentest_rapport_vide"))
+    } else Fenetre(
+        fenetre, ::fermer, "Ce qui part",
+        confirmer = { TextButton(onClick = { fermer(); actions.send() }, modifier = Modifier.testTag("bentest_rapport_envoyer")) { Text("Envoyer") } },
+        renoncer = { TextButton(onClick = ::fermer, modifier = Modifier.testTag("bentest_rapport_annuler")) { Text("Annuler") } },
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(a.texte, style = MaterialTheme.typography.titleMedium, modifier = Modifier.testTag("bentest_rapport_annonce"))
+            if (a.detail.isNotBlank()) Text(a.detail)
+            if (a.extraits > 0) Text("Avec ${Paquets.pluriel(a.extraits, "extrait")} de 2 s du micro, autour d'un problème entendu.", modifier = Modifier.testTag("bentest_extraits"))
+            Text("Les paquets pas finis n'y sont pas.")
+        }
+    }
 }

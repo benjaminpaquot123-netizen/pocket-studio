@@ -1,6 +1,6 @@
 # Lot BENTEST-NEUF : relecture neuve
 
-relu : 993707499069c91f5d98f4500bb3f0e03adcd705
+Relu : 13532e372b726e17a86d43824ecfc1c462b1b466
 
 Relecteur : un sous-agent qui n'a pas écrit le lot, en lecture seule, en cinq passes (le lot entier, puis chaque correction). Il n'a lancé aucun test : les résultats de tests sont ceux de l'équipe, dans `bentest-neuf-rapport.md`.
 
@@ -15,9 +15,17 @@ Relecteur : un sous-agent qui n'a pas écrit le lot, en lecture seule, en cinq p
 - m5 (mineur) : code sans bouton, gardé exprès (`docs/decisions/bentest-neuf.md`).
 - Quatre erreurs de textes dans le rapport et les preuves (mineures), dont neuf réussites de la v26 oubliées. Rectifiées et recomptées par git.
 
+## Retours de la simulation, relus en quatre passes de plus
+
+- CMA-11 (moyen) : la consigne sautait une étape, puis citait « Coupes : », un mot que seul TalkBack dit. Réécrite deux fois.
+- Fenêtres (moyen) : un double toucher traversait la fenêtre qui s'ouvre ou se ferme. Corrigé avec test.
+- Mineurs : doigt resté posé, toucher à côté d'une fenêtre (corrigés avec test) ; LP-62, CMA-91, message des réglages (corrigés à la lecture) ; phrases du rapport trop sûres d'elles (rectifiées).
+- `scripts/bentest/check-apk.sh`, resté ouvert à la première relecture, attend maintenant l'accueil neuf.
+
 ## Reste ouvert
 
-- Moyen, hors de la liste du lot : `scripts/bentest/check-apk.sh:53` exige quatre étiquettes disparues. À adapter avant la prochaine APK.
+- Aucun test ne prouve les chemins des consignes, seulement que les noms existent dans le code. CMA-11 n'a pas été vérifié sur un petit écran.
+
 - Mineur : `ChansonsRemix.kt:27`, « (importe-la…) » au singulier pour deux chansons.
 - Rien n'a été vu sur un vrai téléphone.
 

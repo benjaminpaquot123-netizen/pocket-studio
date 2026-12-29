@@ -1,14 +1,20 @@
 package com.pocketstudio.bentest
 
+import android.Manifest
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import org.junit.Assert.assertEquals
@@ -203,5 +209,166 @@ class PaquetsEcranTest {
         photo("controle-grand-texte")
         listOf("bentest_oui", "bentest_non", "bentest_passer", "bentest_retour").forEach { compose.onNodeWithTag(it).performScrollTo().assertIsDisplayed() }
         photo("controle-grand-texte-bas")
+    }
+
+    /** Retour de la simulation, D1 (grave): two quick touches on an answer went on to the next check, answered without being read. */
+    @Test
+    fun aDoubleTouchAnswersTheCheckOnScreenOnly() = doubleToucher("bentest_oui")
+
+    @Test
+    fun aDoubleTouchOnNoAnswersTheCheckOnScreenOnly() = doubleToucher("bentest_non")
+
+    @Test
+    fun aDoubleTouchOnSkipAnswersTheCheckOnScreenOnly() = doubleToucher("bentest_passer")
+
+    private fun doubleToucher(bouton: String) {
+        val main = EssaiPaquets.MAIN.take(3)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, main)))
+        compose.setContent { e.Ecran() }
+        toucher("bentest_paquet_1")
+        deuxTouchers(bouton, bouton)
+        assertEquals("$bouton touched twice", setOf(main[0]), e.reponses.notes.keys)
+        compose.onNodeWithTag("bentest_geste").assertTextContains(Paquets.controle(main[1])!!.geste)
+        // Read, then touched as usual.
+        compose.onNodeWithTag(bouton).performScrollTo().performTouchInput { click() }
+        compose.waitForIdle()
+        assertEquals("$bouton touched once the next check is read", main.take(2).toSet(), e.reponses.notes.keys)
+    }
+
+    /** The same on the last check: the home that comes up does not take the second touch (a pack opened, a report asked for). */
+    @Test
+    fun aDoubleTouchOnTheLastCheckOpensNothingAtHome() {
+        val main = EssaiPaquets.MAIN.take(4)
+        val e = EssaiPaquets((0..3).map { EssaiPaquets.paquet(it + 1, listOf(main[it])) })
+        compose.setContent { e.Ecran() }
+        toucher("bentest_paquet_1")
+        compose.onNodeWithTag("bentest_passer").performScrollTo().performTouchInput { doubleClick() }
+        compose.waitForIdle()
+        compose.onNodeWithTag("bentest_paquet_1_fait").assertExists()
+        compose.onNodeWithTag("bentest_geste").assertDoesNotExist()
+        compose.onNodeWithTag("bentest_rapport_envoyer").assertDoesNotExist()
+        compose.onNodeWithTag("bentest_paquet_2").performScrollTo().performTouchInput { click() }
+        compose.waitForIdle()
+        compose.onNodeWithTag("bentest_geste").assertTextContains(Paquets.controle(main[1])!!.geste)
+    }
+
+    /** A finger down since before the next check came up, lifted long after: it answers nothing. */
+    @Test
+    fun aFingerDownSinceTheCheckBeforeAnswersNothing() {
+        val main = EssaiPaquets.MAIN.take(3)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, main)))
+        compose.setContent { e.Ecran() }
+        toucher("bentest_paquet_1")
+        compose.onNodeWithTag("bentest_passer").performScrollTo().performTouchInput { down(center) }
+        compose.runOnIdle { e.actions.repondre(main[0], Recette.Reponse.OUI, "") }
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.onNodeWithTag("bentest_passer").performTouchInput { up() }
+        compose.waitForIdle()
+        assertEquals(setOf(main[0]), e.reponses.notes.keys)
+    }
+
+    /** Two touches [ecart] ms apart, the clock held between them. */
+    private fun deuxTouchers(premier: String, second: String, ecart: Long = 200) {
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag(premier).performTouchInput { click() }
+        repeat((ecart / 16).toInt()) { compose.mainClock.advanceTimeByFrame(); compose.runOnIdle { } }
+        compose.onNodeWithTag(second).performTouchInput { click() }
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+    }
+
+    /** A window that opens under the finger takes no second touch: « Le refaire » erases fifty answers. */
+    @Test
+    fun aWindowTakesNoTouchAsItOpens() {
+        val main = EssaiPaquets.MAIN.take(1)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, main)), EssaiPaquets.tout(main))
+        compose.setContent { e.Ecran() }
+        for ((ouvre, bouton) in listOf("bentest_paquet_1" to "bentest_refaire", "bentest_generer_rapport" to "bentest_rapport_envoyer")) {
+            deuxTouchers(ouvre, bouton)
+            assertEquals("$bouton touched as it opens", 0, e.refaits.size + e.envois)
+            compose.onNodeWithTag(bouton).performTouchInput { click() }
+            compose.waitForIdle()
+            assertEquals("$bouton once read", 1, e.refaits.size + e.envois)
+            e.refaits.clear()
+        }
+    }
+
+    /** A second touch beside a window does not shut it before it is read; its own buttons do. */
+    @Test
+    fun aTouchBesideAWindowLeavesItOpen() {
+        val main = EssaiPaquets.MAIN.take(1)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, main)), EssaiPaquets.tout(main))
+        compose.setContent { e.Ecran() }
+        for ((ouvre, ferme) in listOf("bentest_paquet_1" to "bentest_garder", "bentest_generer_rapport" to "bentest_rapport_annuler")) {
+            compose.onNodeWithTag(ouvre).performTouchInput { click() }
+            compose.waitForIdle()
+            compose.runOnUiThread {
+                val fenetre = org.robolectric.shadows.ShadowDialog.getLatestDialog()
+                for (geste in listOf(android.view.MotionEvent.ACTION_DOWN, android.view.MotionEvent.ACTION_UP)) {
+                    val m = android.view.MotionEvent.obtain(0, 10, geste, -200f, -200f, 0)
+                    fenetre.dispatchTouchEvent(m)
+                    m.recycle()
+                }
+            }
+            compose.waitForIdle()
+            compose.onNodeWithTag(ferme).performTouchInput { click() }
+            compose.waitForIdle()
+            compose.onNodeWithTag(ferme).assertDoesNotExist()
+        }
+    }
+
+    /** A window just closed leaves no touch to what is under it. */
+    @Test
+    fun aWindowClosedLeavesNoTouchToTheHome() {
+        val main = EssaiPaquets.MAIN.take(2)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, main.take(1)), EssaiPaquets.paquet(2, main.drop(1))), EssaiPaquets.tout(main.take(1)))
+        compose.setContent { e.Ecran() }
+        for ((ouvre, ferme) in listOf("bentest_paquet_1" to "bentest_garder", "bentest_generer_rapport" to "bentest_rapport_annuler")) {
+            compose.onNodeWithTag(ouvre).performTouchInput { click() }
+            deuxTouchers(ferme, "bentest_paquet_2")
+            compose.onNodeWithTag(ferme).assertDoesNotExist()
+            compose.onNodeWithTag("bentest_geste").assertDoesNotExist()
+        }
+        toucher("bentest_paquet_2")
+        compose.onNodeWithTag("bentest_geste").assertExists()
+    }
+
+
+    /** Retour de la simulation, point 3: the microphone and the notifications asked for by one button, gone once given. */
+    @Test
+    fun oneButtonAsksForWhatIsMissing() {
+        var demandes = 0
+        fun droits(micro: Boolean, notif: Boolean) = BenTestActivity.PERMISSIONS.map { (p, mots) -> Triple(p, mots, if (p == Manifest.permission.RECORD_AUDIO) micro else notif) }
+        var droits by androidx.compose.runtime.mutableStateOf(droits(micro = false, notif = false))
+        compose.setContent { com.pocketstudio.ui.PocketStudioTheme { BenTestScreen(Robot.Etat(), droits, BenTestActions(allow = { demandes++ }), paquets = tous) } }
+        val tag = "bentest_allow_micro_notifications"
+        compose.onNodeWithTag(tag).assertTextEquals("Autoriser le micro et les notifications").assertHeightIsAtLeast(56.dp)
+        compose.onNodeWithTag("bentest_allow_${Manifest.permission.RECORD_AUDIO}").assertDoesNotExist()
+        compose.onNodeWithTag("bentest_allow_${Manifest.permission.POST_NOTIFICATIONS}").assertDoesNotExist()
+        photo("accueil-autorisations")
+        toucher(tag)
+        assertEquals(1, demandes)
+        droits = droits(micro = true, notif = false)
+        compose.onNodeWithTag(tag).assertTextEquals("Autoriser les notifications")
+        droits = droits(micro = false, notif = true)
+        compose.onNodeWithTag(tag).assertTextEquals("Autoriser le micro")
+        droits = droits(micro = true, notif = true)
+        compose.onNodeWithTag(tag).assertDoesNotExist()
+        compose.seulementLesPaquets()
+    }
+
+    /** Retour de la simulation, point 4: « Passer ces 1 contrôle ». */
+    @Test
+    fun oneCheckIsNotSaidAsMany() {
+        val ids = ScenariosRemix.LISTE.map { it.id }
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, ids.take(1)), EssaiPaquets.paquet(2, ids.drop(1).take(2))))
+        compose.setContent { e.Ecran() }
+        toucher("bentest_paquet_1")
+        compose.onNodeWithTag("bentest_preparation_passer").assertTextEquals("Passer ce contrôle")
+        photo("preparation-un-seul")
+        toucher("bentest_preparation_passer")
+        toucher("bentest_paquet_2")
+        compose.onNodeWithTag("bentest_preparation_passer").assertTextEquals("Passer ces 2 contrôles")
     }
 }

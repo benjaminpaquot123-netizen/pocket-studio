@@ -45,6 +45,11 @@ internal fun RhythmViewModel.toggleRecordBody(notes: Boolean) {
                 project.value.sceneSteps(into) != before.sceneSteps(into)
         }
     }
+    // « ▶ le morceau » without a song plays one pass: the take goes on past its end (C18-rythme-401).
+    if (_transport.value.playing && aloneEndWatch != null) {
+        dropAloneEnd()
+        if (NativeEngine.isAvailable) NativeEngine.armSceneSwap(-1)
+    }
     recordBefore = project.value
     recordDepth = session.undoDepth
     heldNotes.clear()
@@ -99,10 +104,14 @@ internal fun RhythmViewModel.dismissTakeLoopBody() {
     _takeLoopSong.value = false
 }
 
-internal fun RhythmViewModel.stopRecordingTake() {
-    // Keys still down when the take ends keep the length they have so far.
+/** Keys still down when the take ends (or the music starts over under it) keep the length they have so far. */
+internal fun RhythmViewModel.endHeldNotes() {
     sustained.clear()
     heldNotes.keys.toList().forEach { writeNoteOff(it) }
+}
+
+internal fun RhythmViewModel.stopRecordingTake() {
+    endHeldNotes()
     if (takeSpreads) spreadMelody()
     _recording.value = false
     liveCountInJob?.cancel()

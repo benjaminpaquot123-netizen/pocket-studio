@@ -1,6 +1,6 @@
 # P-05 : rapport (Projets : noms, zip, rangement)
 
-Branche `eq/p-05`, base `416929e213` (T18-06 finie, paquet 52 compris), puis l'intégration `9586e71eec` (textes seulement, sans conflit). Dernier code : `404be13575`.
+Branche `eq/p-05`, base `416929e213` (T18-06 finie, paquet 52 compris), puis l'intégration `9586e71eec` (textes seulement, sans conflit). Puis les zones de textes du chef (`ba13e4e6f9`, repris en `f68c183081`). Dernier code : `63a2bb4eb5`.
 État : six points tentés, un en partie (C18-fichiers-31), quatre déjà faits. Aucun bloqué.
 
 ## Phrases d'acceptation et état
@@ -25,6 +25,8 @@ f0921116b1 vert: P05NamesTest#aCopyOfACopyKeepsWholeWordsAndClosedParentheses an
 c9093bdf83 vert: P05NamesTest#theCutSparesTheLastWordsSigns, a name all in one parenthesis stays closed and a copy's name is free as shown
 e16d3d2f1d rouge: P05ProjectsTest#aNameWithoutWordsGetsNoStrayParenthesis and #theNameTypedOfTheSongReplacedStaysAsTyped
 404be13575 vert: P05ProjectsTest#aNameWithoutWordsGetsNoStrayParenthesis and #theNameTypedOfTheSongReplacedStaysAsTyped
+c02fd035e9 rouge: P05NamesTest#parenthesesInsideOneAnotherAreAllClosed
+63a2bb4eb5 vert: P05NamesTest#parenthesesInsideOneAnotherAreAllClosed
 ```
 - `c9093bdf83` ajoute deux détails de V1-127 (nom tout entier dans une parenthèse, nom de copie libre tel qu'affiché). Ces deux contrôles ont été écrits avec leur correction : pas de rouge à eux.
 - `404be13575` porte aussi `P05NamesTest#aParenthesisAfterSignsIsNeverLeftOpenNorInvented`, constaté rouge pendant la réparation (une première version plantait quand la coupe tombait sur la parenthèse), jamais commité rouge.
@@ -39,23 +41,24 @@ e16d3d2f1d rouge: P05ProjectsTest#aNameWithoutWordsGetsNoStrayParenthesis and #t
 - `app/src/main/java/com/pocketstudio/app/export/ShareSong.kt:85` : `return clean.takeWhole(ProjectCatalog.MAX_NAME)`
 - `app/src/main/java/com/pocketstudio/app/rhythm/RvmProjectName.kt:50` (P-03) : `val clean = name.trim().takeWhole(com.pocketstudio.model.ProjectCatalog.MAX_NAME)`
 - `app/src/main/java/com/pocketstudio/app/rhythm/RvmProjectName.kt:61` (P-03) : `shareTakesRename(name.trim().takeWhole(com.pocketstudio.model.ProjectCatalog.MAX_NAME))`
-- Autres coupes simples, même remède (`take(` devient `takeWhole(`), relevées par recherche, pas suivies jusqu'à l'écran : `rhythm/RvmKeptSounds.kt:277`, `rhythm/RvmKeptNames.kt:37`, `remix/RemixFromHome.kt:82`, `remix/StemBoardRouter.kt:334`, `:348`, `:880`, et dans `project-model` `SoundLibrary.kt:266-268`, `:278`, `CutShelf.kt:437`, `:482`. Le défaut n'est fini qu'avec elles.
+- Autres coupes simples, même remède (`take(` devient `takeWhole(`), relevées par recherche, pas suivies jusqu'à l'écran : `rhythm/RvmKeptSounds.kt:277`, `rhythm/RvmKeptNames.kt:37`, `remix/RemixFromHome.kt:82`, `remix/StemBoardRouter.kt:334`, `:348`, `:880`, et dans `project-model` `SoundLibrary.kt:266-268`, `:278`, `CutShelf.kt:437`, `:482`, `Layers.kt:96`, `:229`, `MultiInstruments.kt:110`, `SoundPacks.kt:95`, `:97`, `AutoTempo.kt:11`, et `padlive/PerfShare.kt:238`. Il peut en rester d'autres. Le défaut n'est fini qu'avec elles.
 
 ## À savoir
 - Une première relecture neuve, sur `77a9768a13`, a trouvé huit mineurs, aucun grave. Réparés depuis : la parenthèse fermante jamais ouverte (« -----…) »), le nom tapé égal à celui du morceau remplacé, la voix sans test, ce rapport. Non pris : un morceau rendu par la corbeille ou par « Annuler » peut reprendre un nom déjà repris ; « Mon projet 1 » importé une deuxième fois devient « Mon projet 1 2 » ; l'export MIDI (`MidiFile.kt:100`) écrit le nom français de la piste avec la marque invisible, neuve sur ces pistes.
+- Une deuxième relecture neuve, sur `f29cfb8d90` : 0 bloquant, 0 grave, sept mineurs. Réparé depuis : deux parenthèses l'une dans l'autre, une seule refermée. Ajoutées plus haut : des coupes simples oubliées. Non pris, en plus de ceux ci-dessus : une parenthèse jamais fermée tôt dans le nom fait perdre la suite (« A :( une longue phrase… » copié devient « A… (copie) ») ; une piste gelée garde le nom de la langue du moment (`rhythm/RvmFreeze.kt:56`, interdit), alors qu'il était toujours en français avant ce lot.
 - C18-rythme-302 : les pistes créées avant ce lot n'ont pas la marque de l'appli et gardent leur nom français. Rien ne dit qui les a nommées.
 - C18-remix-149 : si le .zip n'a pas lui-même la chanson entière, celle du téléphone reste. Un son coupé en route mais non vide n'est vu que si un autre fichier de la chanson manque (la carte s'écrit en dernier). Prouvé sur des fichiers, pas à l'écoute.
 - C18-parcours-08 : le nom tapé pour un morceau neuf prend aussi « … 2 » s'il est déjà pris.
-- Aucun texte neuf, aucun catalogue touché, aucune clé orpheline. Aucun écran changé, donc aucune capture regardée. Pas essayé sur un téléphone.
+- Aucun texte neuf, aucune clé orpheline ; les seuls catalogues ajoutés sont les zones vides `p_01` à `p_40` du chef. Aucun écran changé, donc aucune capture regardée. Pas essayé sur un téléphone.
 - Ancien test changé : `ProjectCatalogTest#zipRoundTripKeepsTheProjectAndItsSounds` attend « Voyage 2 » : « Dans Mes projets, chaque morceau que l'appli ajoute a un nom à lui. »
 - `C18t24ParcoursTest#aZipMadeFromShareSaysTheSoundItLacks` : rouge une fois (attente de 15 s dépassée) quand 258 tests tournaient avec ceux de `project-model` ; vert trois fois sur trois seul, puis vert dans les deux séries suivantes. Pas rejoué sur la base : instable, cause non prouvée.
 - Gravité : « moyen » sur les lignes « corrige: », le mot que le pré-vol accepte.
 
 ## Vérifications
-- Sur `404be13575` : `:project-model:test` en entier, P05 et sept anciennes classes des fichiers touchés : 0 rouge.
+- Sur `63a2bb4eb5` : `:project-model:test` en entier, P05 et sept anciennes classes des fichiers touchés : 0 rouge.
 - Avant le dernier détail de V1-127 : P05 et une quarantaine d'anciennes classes (258 tests), 1 rouge, celui ci-dessus.
-- `garde-transverse.sh` : verte sur `404be13575`, 48 classes, 757 tests.
-- `selftest.sh` : vert sur `404be13575`, 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, tous connus.
+- `garde-transverse.sh` : verte sur `63a2bb4eb5`, 48 classes, 757 tests.
+- `selftest.sh` : vert sur `63a2bb4eb5`, 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, tous connus.
 - Pré-vol `p 05` (le nom `petites p-05` cherche une branche qui n'existe pas) : son résultat est dans le message de fin. La base `416929e213` (T18-06) n'est pas encore entrée : le pré-vol compte aussi les fichiers des lots de dessous (`engine/`, `i18n/`, écrans), que ce lot n'a pas touchés.
 
 ## Tests

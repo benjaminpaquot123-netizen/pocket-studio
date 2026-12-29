@@ -1,1 +1,8 @@
-{}
+{
+  "Ta prise s'est arrêtée avec le projet « %s » : elle t'y attend dans Pad Live.": "Tu toma se detuvo con el proyecto “%s”: te espera allí, en Pad Live.",
+  "Ta prise s'est arrêtée avec le projet « %s » : trop courte, elle n'est pas gardée.": "Tu toma se detuvo con el proyecto “%s”: era demasiado corta y no se guardó.",
+  "La prise qui attendait s'est arrêtée avec le projet « %s ».": "La toma que esperaba se detuvo con el proyecto “%s”.",
+  "Ton défi s'est arrêté avec le projet « %s ».": "Tu reto se detuvo con el proyecto “%s”.",
+  "Ta perf s'est arrêtée avec le projet « %s » : elle y est gardée.": "Tu actuación se detuvo con el proyecto “%s”: está guardada allí.",
+  "Ta prise n'est pas perdue : elle t'attend dans Pad Live, projet « %s ».": "Tu toma no se ha perdido: te espera en Pad Live, proyecto “%s”."
+}

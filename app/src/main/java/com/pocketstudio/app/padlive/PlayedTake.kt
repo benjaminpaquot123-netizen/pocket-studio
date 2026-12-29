@@ -1,6 +1,7 @@
 package com.pocketstudio.app.padlive
 
 import androidx.lifecycle.viewModelScope
+import com.pocketstudio.app.audio.FloatWav
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.ClosingSaves
@@ -23,7 +24,9 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 import java.io.IOException
+import java.util.Properties
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.abs
 import kotlin.math.ceil
@@ -95,24 +98,61 @@ class PlayedTake(private val vm: RhythmViewModel) {
     /** The engine's buffer armed or recording (0: none); whoever takes it out frees it, once. */
     private val handle = AtomicLong(0L)
     private var job: Job? = null
-    /** The take recorded, waiting for its place, and the tempo it was played at. */
-    private var take: Pcm? = null
-    private var takeBpm = 0.0
-    private var takeBeats = 4
+    /** The take recorded, waiting for its place, with the tempo it was played at. */
+    private var take: KeptTake? = null
+
+    /** S-05-2: takes in no pad and no brick while another one is armed, recording or waiting: each comes back in turn. */
+    private val others = ArrayDeque<KeptTake>()
 
     /** T18-01: a take on its way to a pad or a brick: in none yet, no longer waiting. Kept until it is there. */
     private class Placing(val take: KeptTake, val name: String)
     private var placing: Placing? = null
 
+    /** S-t1801-1: where the takes of this project wait on the phone. */
+    private val folder get() = File(vm.store.folder(vm.projectId), KeptTake.FOLDER)
+
     init {
         // The take left behind when this project was closed waits again.
-        KeptTake.again(vm.projectId)?.let { k ->
-            take = k.pcm
-            takeBpm = k.bpm
-            takeBeats = k.beats
-            if (k.cut) _unwritten.value = tr("Elle n'est encore nulle part : sans place, elle est perdue.")
-            _ui.value = PlayedTakeUi.Done(k.bars)
+        others += KeptTake.again(vm.projectId)
+        nextWaiting()
+        // S-t1801-1: the phone ended the app meanwhile, or the take was still running when its project closed.
+        if (KeptTake.ending(vm.projectId) || folder.isDirectory) vm.viewModelScope.launch {
+            val found = withContext(Dispatchers.IO) {
+                ClosingSaves.awaitIdleBlocking(10_000)
+                KeptTake.again(vm.projectId) + KeptTake.read(folder, vm.projectId)
+            }
+            val here = (others + listOfNotNull(take, placing?.take)).mapTo(HashSet()) { it.id }
+            val names = namesUsed()
+            for (k in found.filter { here.add(it.id) }) if (k.name != null && k.name in names) forget(k) else others += k
+            nextWaiting()
         }
+        // S-n10-7: what the project just closed ended with it.
+        KeptTake.lastWord(vm.projectId)?.let { said -> vm._notice.value = listOfNotNull(vm._notice.value, said).joinToString("\n\n") }
+    }
+
+    /** [k] waits for its place, as its sheet shows it. */
+    private fun waits(k: KeptTake) {
+        take = k
+        _unwritten.value = if (k.cut) k.why ?: tr("Elle n'est encore nulle part : sans place, elle est perdue.") else null
+        _ui.value = PlayedTakeUi.Done(k.bars)
+    }
+
+    /** Nothing armed and nothing waiting: a take set aside is asked about again. */
+    private fun nextWaiting() {
+        if (take == null && _ui.value == PlayedTakeUi.Ready) others.removeFirstOrNull()?.let(::waits)
+    }
+
+    /** S-t1801-1: [k] written on the phone, away from the screen. */
+    private fun write(k: KeptTake) {
+        val dir = folder
+        ClosingSaves.launch { k.write(dir) }
+    }
+
+    /** [k] placed, thrown away or replaced: it does not come back. Placed ([saved]), only once the project that holds it is written. */
+    private fun forget(k: KeptTake, saved: Boolean = false) {
+        val dir = folder
+        if (!saved) k.gone = true
+        ClosingSaves.launch { if (!saved || vm.session.flush()) k.erase(dir) }
     }
 
     /** What became of a take placed from Pad Live ([here]): said there, or on the screen one went to meanwhile. */
@@ -191,16 +231,20 @@ class PlayedTake(private val vm: RhythmViewModel) {
     private var armedSeconds = MAX_SECONDS
     private var armedBar = 0.0
 
-    /** V1-098: the limit was said for this take. */
-    private var limitSaid = false
+    /** V1-098: the limit was said for this take: the bars said, and what a bar lasted then (S-05-3). */
+    private var limitSaid: Pair<Int, Double>? = null
 
     /** V1-098: the take is about to reach what it can hold: the player hears it before the stop. */
     private fun sayLimit() {
         val barSeconds = count.barSeconds
-        val left = minOf((count.maxBars - count.bars) * barSeconds, minOf(MAX_SECONDS, armedSeconds) - count.seconds)
-        if (limitSaid || left > maxOf(LIMIT_NOTICE_SECONDS, barSeconds)) return
-        limitSaid = true
+        // S-05-3: the engine stops at the seconds asked, a second more than the bars need: a whole bar may fit in it.
+        val left = minOf((count.maxBars - count.bars) * barSeconds, armedSeconds - count.seconds)
+        val said = limitSaid
+        // Said once, and again when the tempo moved since: the bars said would be wrong.
+        if (if (said == null) left > maxOf(LIMIT_NOTICE_SECONDS, barSeconds) else said.second == barSeconds) return
         val bars = floor(count.bars + left / barSeconds + SLACK_SECONDS / barSeconds).toInt().coerceIn(1, count.maxBars)
+        limitSaid = bars to barSeconds
+        if (said?.first == bars) return
         _message.value = tr("La prise s'arrête bientôt (mesures au plus : %d).", bars)
     }
 
@@ -273,9 +317,8 @@ class PlayedTake(private val vm: RhythmViewModel) {
     private fun barsBegun(): Int = ceil(count.bars - SLACK_SECONDS / count.barSeconds).toInt().coerceIn(1, count.maxBars)
 
     private fun arm() {
-        take = null
         count = newCount()
-        limitSaid = false
+        limitSaid = null
         val seconds = ceil(minOf(MAX_SECONDS.toDouble(), count.maxBars * count.barSeconds)).toInt() + 1
         armedSeconds = seconds
         armedBar = count.barSeconds
@@ -284,6 +327,9 @@ class PlayedTake(private val vm: RhythmViewModel) {
             _message.value = tr("Pas assez de mémoire pour enregistrer : ferme d'autres applis et réessaie.")
             return
         }
+        // The take waiting is replaced, once the new one can be recorded.
+        take?.let { forget(it) }
+        take = null
         handle.set(h)
         _ui.value = PlayedTakeUi.Armed
         AppLog.add("Pad Live : enregistrer ce que je joue (armé, $seconds s au plus)")
@@ -321,23 +367,28 @@ class PlayedTake(private val vm: RhythmViewModel) {
         if (!handle.compareAndSet(h, 0L)) return
         // Freed even when the screen closes meanwhile (the buffer is native: nothing else would free it).
         val data = withContext(NonCancellable + Dispatchers.IO) { source.finish(h) } ?: FloatArray(0)
-        count.heard(data.size / 2L, vm.project.value.tempoBpm)
-        // Whole bars only: a bar begun and not finished would leave a hole in the loop (C18-live-78).
-        val bars = count.wholeBars()
-        if (bars < 1) {
+        val k = keptOf(vm.projectId, count, data, vm.project.value.tempoBpm)
+        if (k == null) {
             _ui.value = PlayedTakeUi.Ready
             _message.value = tr("Trop court : joue au moins une mesure.")
+            nextWaiting()
             return
         }
+        waits(k)
+        write(k)
+        val (bars, bpm) = k.bars to k.bpm
+        AppLog.add("Pad Live : prise de $bars mesures à ${"%.1f".format(bpm)} BPM")
+    }
+
+    /** The whole bars of [data] as a take of [project] ([bpm]: the tempo at its end); null: not one bar. */
+    private fun keptOf(project: String, count: BarCount, data: FloatArray, bpm: Double): KeptTake? {
+        count.heard(data.size / 2L, bpm)
+        // Whole bars only: a bar begun and not finished would leave a hole in the loop (C18-live-78).
+        val bars = count.wholeBars()
+        if (bars < 1) return null
         // Ended by the buffer's size, it stops anywhere: cut on the last bar line.
         val frames = count.frameOf(bars)
-        val bpm = count.tempoFor(bars, frames)
-        take = Pcm(data.copyOf(frames * 2), 2, ResampleSource.RATE)
-        takeBpm = bpm
-        takeBeats = count.beatsPerBar
-        _unwritten.value = null
-        _ui.value = PlayedTakeUi.Done(bars)
-        AppLog.add("Pad Live : prise de $bars mesures à ${"%.1f".format(bpm)} BPM")
+        return KeptTake(project, Pcm(data.copyOf(frames * 2), 2, ResampleSource.RATE), bars, count.tempoFor(bars, frames), count.beatsPerBar)
     }
 
     /** Armed and nothing heard yet, or the take thrown away: back to ready. */
@@ -346,26 +397,62 @@ class PlayedTake(private val vm: RhythmViewModel) {
         job = null
         val h = handle.getAndSet(0L)
         if (h != 0L) vm.viewModelScope.launch(NonCancellable + Dispatchers.IO) { source.finish(h) }
+        take?.let { forget(it) }
         take = null
         _ui.value = PlayedTakeUi.Ready
         hintDone()
+        nextWaiting()
     }
 
     /**
-     * The project closes ([RhythmViewModel.onCleared]): a take armed or recording is ended and its
-     * engine buffer (up to ~23 MB, native) freed away from the screen's scope, which is gone. One already recorded is kept ([KeptTake]).
+     * The project closes ([RhythmViewModel.onCleared]): a take armed or recording is ended and its engine buffer (up to
+     * ~23 MB, native) freed away from the screen's scope, which is gone. Its whole bars, and a take already recorded, are
+     * kept ([KeptTake]); what ended is said on the next project opened (S-n10-7).
      */
     fun release() {
         job?.cancel()
         job = null
+        val project = vm.projectId
+        val dir = folder
         val h = handle.getAndSet(0L)
-        if (h != 0L) ClosingSaves.launch { source.finish(h) }
+        val at = count
+        val bpm = vm.project.value.tempoBpm
+        val recording = _ui.value is PlayedTakeUi.Recording || _ui.value == PlayedTakeUi.Ending
         // T18-01: the take waiting for its place, or cut on its way there, waits for this project to open again.
-        val bars = (_ui.value as? PlayedTakeUi.Done)?.bars
-        val waiting = take?.let { pcm -> bars?.let { KeptTake(vm.projectId, pcm, it, takeBpm, takeBeats, cut = _unwritten.value != null) } }
-        (waiting ?: placing?.takeIf { it.name !in namesUsed() }?.take)?.let(KeptTake::keep)
+        val left = listOfNotNull(take, placing?.takeIf { it.name !in namesUsed() }?.take) + others
+        left.forEach { KeptTake.keep(it); write(it) }
+        KeptTake.closed(project, vm.project.value.name, wordAtClose(h != 0L && recording, at.wholeBars() >= 1, left.isNotEmpty()))
+        if (h != 0L) {
+            KeptTake.end(project)
+            ClosingSaves.launch {
+                try {
+                    val data = source.finish(h)
+                    // S-t1801-1: closed in the middle of the take, its whole bars wait for this project.
+                    if (recording && data != null) keptOf(project, at, data, bpm)?.let { KeptTake.keep(it); it.write(dir) }
+                } finally {
+                    KeptTake.ended(project)
+                }
+            }
+        }
         take = null
         placing = null
+        others.clear()
+    }
+
+    /** S-n10-7: what ends with the project (%s: its name), null when nothing was running; [ClosedWord.elsewhere]: nothing to say in the project itself. */
+    private fun wordAtClose(recording: Boolean, bar: Boolean, left: Boolean): ClosedWord? {
+        val challenge = vm.padLive.challenge.ui.value
+        val perf = vm.take.value
+        return when {
+            recording && bar -> ClosedWord(tr("Ta prise s'est arrêtée avec le projet « %s » : elle t'y attend dans Pad Live."))
+            recording -> ClosedWord(tr("Ta prise s'est arrêtée avec le projet « %s » : trop courte, elle n'est pas gardée."))
+            _ui.value == PlayedTakeUi.Armed || perf is com.pocketstudio.app.live.TakeUi.Armed -> ClosedWord(tr("La prise qui attendait s'est arrêtée avec le projet « %s »."))
+            challenge is ChallengeUi.Listening || challenge is ChallengeUi.YourTurn -> ClosedWord(tr("Ton défi s'est arrêté avec le projet « %s »."))
+            // Opened again, its project says itself that the take is in the song.
+            perf is com.pocketstudio.app.live.TakeUi.Recording -> ClosedWord(tr("Ta perf s'est arrêtée avec le projet « %s » : elle y est gardée."), elsewhere = true)
+            left -> ClosedWord(tr("Ta prise n'est pas perdue : elle t'attend dans Pad Live, projet « %s »."), elsewhere = true)
+            else -> null
+        }
     }
 
     /** The first empty pad of the page shown (else of any page), or null: every pad is taken. */
@@ -396,23 +483,37 @@ class PlayedTake(private val vm: RhythmViewModel) {
         return names
     }
 
-    /** Gives the take [pcm] of [bars] bars back when it could not be placed, unless another one took its place, and says why. */
-    private fun keeper(pcm: Pcm, bars: Int, here: Boolean): (String) -> Unit {
-        val bpm = takeBpm
-        val beats = takeBeats
-        return { why ->
-            placing = null
-            if (take == null && _ui.value == PlayedTakeUi.Ready) {
-                take = pcm
-                takeBpm = bpm
-                takeBeats = beats
-                _unwritten.value = why
-                _ui.value = PlayedTakeUi.Done(bars)
-                say(why, here)
-            } else {
-                say(tr("Le fichier n'a pas pu être créé."), here)
-            }
-        }
+    /**
+     * Gives the take [k] back when it could not be placed, and says why. S-05-2: another one armed or waiting since, it
+     * comes back after that one.
+     */
+    private fun keeper(k: KeptTake, here: Boolean): (String) -> Unit = { why ->
+        placing = null
+        k.name = null
+        k.cut = true
+        k.why = why
+        write(k)
+        others.addFirst(k)
+        nextWaiting()
+        say(why, here)
+    }
+
+    /** [k] goes to a pad or a brick under [name]: closed on the way, it waits again unless the project has that name. */
+    private fun leaves(k: KeptTake, name: String) {
+        k.cut = true
+        k.why = null
+        k.name = name
+        placing = Placing(k, name)
+        take = null
+        _ui.value = PlayedTakeUi.Ready
+        write(k)
+    }
+
+    /** [k] is on its pad or in its brick. */
+    private fun placed(k: KeptTake) {
+        placing = null
+        forget(k, saved = true)
+        nextWaiting()
     }
 
     /**
@@ -420,7 +521,8 @@ class PlayedTake(private val vm: RhythmViewModel) {
      * on: one undo step. False: no empty pad (the take waits).
      */
     fun placeOnPad(pad: Int? = null): Boolean {
-        val pcm = take ?: return false
+        val k = take ?: return false
+        val pcm = k.pcm
         val target = pad ?: emptyPad()
         if (target == null || vm.project.value.live.at(target) != null) {
             _message.value = tr("Aucun pad vide : vide un pad, ou mets la prise dans une brique.")
@@ -428,13 +530,11 @@ class PlayedTake(private val vm: RhythmViewModel) {
         }
         val bars = (_ui.value as? PlayedTakeUi.Done)?.bars ?: return false
         val name = takeName()
-        val bpm = takeBpm
-        val beats = (bars * takeBeats).coerceIn(1, LivePads.MAX_BEATS)
+        val bpm = k.bpm
+        val beats = (bars * k.beats).coerceIn(1, LivePads.MAX_BEATS)
         val here = vm.padLive.shown
-        val back = keeper(pcm, bars, here)
-        placing = Placing(KeptTake(vm.projectId, pcm, bars, bpm, takeBeats, cut = true), name)
-        take = null
-        _ui.value = PlayedTakeUi.Ready
+        val back = keeper(k, here)
+        leaves(k, name)
         vm.viewModelScope.launch {
             // C18-live-75: a full phone cannot write it: said, and the take waits again.
             val (sample, prepared) = try {
@@ -451,7 +551,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
             }
             vm.padSamples.register(prepared)
             vm.session.edit { q -> q.copy(live = q.live.withAt(target, LiveClip(sample.file, name, beats, oneShot = false, bpm = bpm).sanitized())) }
-            placing = null
+            placed(k)
             vm.pushLive()
             val said = tr("Ta prise est sur le pad %1\$s%2\$d.", PadLive.PAGE_NAMES[PadLive.pageOf(target)], target % PadLive.PAGE_SIZE + 1)
             say(said, here)
@@ -465,15 +565,16 @@ class PlayedTake(private val vm: RhythmViewModel) {
 
     /** The take in a brick of the Live grid (the scene shown, on a free audio track): one undo step. */
     fun placeInBrick(): Boolean {
-        val pcm = take ?: return false
+        val k = take ?: return false
+        val pcm = k.pcm
         val bars = (_ui.value as? PlayedTakeUi.Done)?.bars ?: return false
         val p = vm.project.value
         val name = takeName()
         val before = p.audioTracks.mapNotNull { it.clip?.file }.toSet()
         // C18-live-95: its bars as they were played, 3, 5 or 7 of them too (in bars of the song now).
-        val beats = bars * takeBeats
+        val beats = bars * k.beats
         val whole = (beats / p.beatsPerBar).takeIf { beats % p.beatsPerBar == 0 }
-        if (!vm.placeInCell(com.pocketstudio.model.SongPart.audio(-1), p.scene, pcm, name, known = takeBpm, bars = whole)) {
+        if (!vm.placeInCell(com.pocketstudio.model.SongPart.audio(-1), p.scene, pcm, name, known = k.bpm, bars = whole)) {
             // C18-live-74: another sound is being made: said, the take waits.
             if (vm.sampleTask.value.let { it is SampleTask.Busy || it is SampleTask.Recording }) {
                 _message.value = tr("Un autre son se prépare : attends qu'il finisse, ta prise est toujours là.")
@@ -481,10 +582,8 @@ class PlayedTake(private val vm: RhythmViewModel) {
             return false
         }
         val here = vm.padLive.shown
-        val back = keeper(pcm, bars, here)
-        placing = Placing(KeptTake(vm.projectId, pcm, bars, takeBpm, takeBeats, cut = true), name)
-        take = null
-        _ui.value = PlayedTakeUi.Ready
+        val back = keeper(k, here)
+        leaves(k, name)
         val said = tr("Ta prise est dans une brique du Live (Plus › Briques).")
         // C18-live-74: said once it is there, never before (every brick may be taken).
         vm.viewModelScope.launch {
@@ -498,7 +597,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
             }
             val file = vm.project.value.audioTracks.mapNotNull { it.clip }.firstOrNull { it.name == name && it.file !in before }?.file
                 ?: return@launch back(unwrittenWords())
-            placing = null
+            placed(k)
             say(said, here)
             // LP-40-SUITE: undone (or emptied), the take is in no brick: its word goes with it.
             combine(vm.project, _message, vm._notice) { q, shown, notice -> (shown != said && notice != said) || q.audioTracks.none { it.clip != null && it.clip?.file == file } }.first { it }
@@ -508,7 +607,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
     }
 
     /** Tests: the take waiting for its place. */
-    internal val takeForTest: Pcm? get() = take
+    internal val takeForTest: Pcm? get() = take?.pcm
 
     companion object {
         /** A take lasts at most this many bars, and this many seconds. */
@@ -524,21 +623,111 @@ class PlayedTake(private val vm: RhythmViewModel) {
     }
 }
 
+/** What a project closed has to say on the next one ([PlayedTake.release]); [elsewhere]: not when it is that same project. */
+internal class ClosedWord(val words: String, val elsewhere: Boolean = false)
+
 /**
  * T18-01 (V2-136, and Pad Live left while a take is being placed): a take [PlayedTake] had, in no pad and no brick yet, when
- * its [project] was closed. Found again when that project opens, as long as the app runs: one take at most, the last one (its
- * sound takes up to ~23 MB), in no file. Main thread only. [cut]: it was being placed, or could not be.
+ * its [project] was closed. S-t1801-1: it is written on the phone too, in its project's own folder, so it is found again
+ * when that project opens after the app was closed, whatever was recorded in another one. [cut]: it was being placed (under
+ * [name], as long as it is on its way), or could not be ([why]).
  */
-internal class KeptTake(val project: String, val pcm: Pcm, val bars: Int, val bpm: Double, val beats: Int, val cut: Boolean) {
-    companion object {
-        private var kept: KeptTake? = null
+internal class KeptTake(
+    val project: String, val pcm: Pcm, val bars: Int, val bpm: Double, val beats: Int, @Volatile var cut: Boolean = false,
+    @Volatile var name: String? = null, val id: String = java.util.UUID.randomUUID().toString(),
+) {
+    @Volatile var why: String? = null
+    /** Placed, thrown away or replaced: no file of it is written any more. */
+    @Volatile var gone = false
+    @Volatile private var onPhone = false
 
-        fun keep(take: KeptTake) {
-            kept = take
+    /** Off the main thread. The sound once, then what it is, written last: a take cut in between is not read. */
+    fun write(dir: File) = synchronized(files) {
+        // The project itself is gone (thrown away meanwhile): never made again.
+        if (gone || dir.parentFile?.isDirectory != true) return
+        try {
+            dir.mkdirs()
+            if (!onPhone) FloatWav.write(File(dir, "$id.wav"), pcm)
+            val about = Properties().apply {
+                setProperty("bars", "$bars"); setProperty("bpm", "$bpm"); setProperty("beats", "$beats"); setProperty("cut", "$cut")
+                name?.let { setProperty("name", it) }
+            }
+            val part = File(dir, "$id.part")
+            part.outputStream().use { about.store(it, null); it.fd.sync() }
+            if (!part.renameTo(File(dir, "$id$ABOUT"))) throw IOException("rename")
+            onPhone = true
+        } catch (e: IOException) {
+            // A full phone: it stays in memory, as long as the app runs.
+            AppLog.add("Pad Live : prise en attente non écrite (${e.message})")
+            if (!onPhone) dir.listFiles { f -> f.name.startsWith(id) }?.forEach { it.delete() }
+            Unit
+        }
+    }
+
+    fun erase(dir: File): Unit = synchronized(files) {
+        gone = true
+        File(dir, "$id$ABOUT").delete()
+        dir.listFiles { f -> f.name.startsWith(id) }?.forEach { it.delete() }
+        dir.delete()  // only when empty: another take waits in it otherwise
+    }
+
+    companion object {
+        /** In the project's folder, beside its sounds. */
+        const val FOLDER = "take"
+        private const val ABOUT = ".take"
+        private val files = Any()
+
+        /** By project, while the app runs. */
+        private val kept = HashMap<String, List<KeptTake>>()
+        /** The projects closed whose take is still being ended. */
+        private val endings = HashMap<String, Int>()
+
+        fun keep(take: KeptTake) = synchronized(kept) {
+            // Up to ~23 MB each: the sound of another project, once on the phone, leaves the memory.
+            for (other in kept.keys.filter { it != take.project }) {
+                val rest = kept.getValue(other).filterNot { it.onPhone }
+                if (rest.isEmpty()) kept.remove(other) else kept[other] = rest
+            }
+            kept[take.project] = kept[take.project].orEmpty() + take
         }
 
-        /** The take of [project], once: it is the new page's from now on. */
-        fun again(project: String): KeptTake? = kept?.takeIf { it.project == project }?.also { kept = null }
+        /** The takes of [project], once: they are the new page's from now on. */
+        fun again(project: String): List<KeptTake> = synchronized(kept) { kept.remove(project).orEmpty() }
+
+        fun end(project: String) = synchronized(endings) { endings[project] = (endings[project] ?: 0) + 1 }
+        fun ended(project: String) = synchronized(endings) { endings[project] = (endings[project] ?: 1) - 1 }
+        fun ending(project: String): Boolean = synchronized(endings) { (endings[project] ?: 0) > 0 }
+
+        /** The takes of [project] waiting in [dir], oldest first; off the main thread. */
+        fun read(dir: File, project: String): List<KeptTake> = synchronized(files) {
+            dir.listFiles { f -> f.name.endsWith(ABOUT) }.orEmpty().sortedBy { it.lastModified() }.mapNotNull { f ->
+                try {
+                    val about = Properties().apply { f.inputStream().use(::load) }
+                    val id = f.name.removeSuffix(ABOUT)
+                    KeptTake(
+                        project, FloatWav.read(File(dir, "$id.wav")), about.getProperty("bars").toInt(), about.getProperty("bpm").toDouble(),
+                        about.getProperty("beats").toInt(), about.getProperty("cut").toBoolean(), about.getProperty("name"), id,
+                    ).also { it.onPhone = true }
+                } catch (e: Exception) {
+                    AppLog.add("Pad Live : prise en attente illisible (${e.message ?: e.javaClass.simpleName})")
+                    null
+                } catch (e: OutOfMemoryError) {
+                    AppLog.add("Pad Live : prise en attente trop lourde pour la mémoire")
+                    null
+                }
+            }
+        }
+
+        private var last: Triple<String, String, ClosedWord>? = null
+
+        /** The project [project], called [name], closed: [word] waits for the next one opened. Main thread, as [lastWord]. */
+        fun closed(project: String, name: String, word: ClosedWord?) {
+            last = word?.let { Triple(project, name, it) }
+        }
+
+        /** What the project closed last has to say on [project], once. */
+        fun lastWord(project: String): String? = last?.also { last = null }
+            ?.takeIf { (from, _, word) -> from != project || !word.elsewhere }?.let { (_, name, word) -> word.words.format(name) }
     }
 }
 

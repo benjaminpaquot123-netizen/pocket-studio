@@ -1,1 +1,8 @@
-{}
+{
+  "Ta prise s'est arrêtée avec le projet « %s » : elle t'y attend dans Pad Live.": "Kaydın “%s” projesiyle birlikte durdu: orada, Pad Live'da seni bekliyor.",
+  "Ta prise s'est arrêtée avec le projet « %s » : trop courte, elle n'est pas gardée.": "Kaydın “%s” projesiyle birlikte durdu: çok kısaydı, saklanmadı.",
+  "La prise qui attendait s'est arrêtée avec le projet « %s ».": "Bekleyen kayıt “%s” projesiyle birlikte durdu.",
+  "Ton défi s'est arrêté avec le projet « %s ».": "Meydan okuman “%s” projesiyle birlikte durdu.",
+  "Ta perf s'est arrêtée avec le projet « %s » : elle y est gardée.": "Performansın “%s” projesiyle birlikte durdu: orada saklandı.",
+  "Ta prise n'est pas perdue : elle t'attend dans Pad Live, projet « %s ».": "Kaydın kaybolmadı: Pad Live'da seni bekliyor, proje “%s”."
+}

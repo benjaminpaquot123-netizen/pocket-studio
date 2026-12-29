@@ -538,7 +538,7 @@ object MidiFile {
         // A part that only enters after the longest loop would be empty: it starts on its own bar instead.
         fun originOf(part: List<MidiNote>) = if (known != null || part.minOf { it.start } - origin < maxSteps * step) origin else barOf(part)
         val drumFirst = if (drumHits.isEmpty()) 0 else originOf(drumHits)
-        val drumsOn = stepsOfHits(drumHits, drumFirst, swing, byHand ?: 0, 0, content.hitSteps)
+        val drumsOn = stepsOfHits(drumHits, drumFirst, swing, byHand ?: 0, if (byHand != null) played?.ahead ?: 0 else 0, content.hitSteps)
         val drumSteps = if (drumHits.isEmpty()) 0 else barsOfHits(drumsOn, drumFirst, perBar, swing) * perBar
         // The loop holds the start of every note, and its end but for a tail, a beat or
         // a quarter of the loop (a slide into the loop's start, a last chord let ring).

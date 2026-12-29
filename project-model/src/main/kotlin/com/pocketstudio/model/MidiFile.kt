@@ -663,7 +663,9 @@ object MidiFile {
             for (t in ticks) if (pitch to t !in steps) {
                 // As near to two steps: the one the swing does not move.
                 val s = (t / step..t / step + 1).minWith(compareBy({ abs(t - it * step - if (it % 2 == 1) late else 0) }, { if (swing == null) -it else it % 2 }))
-                val roll = if (swing == null && abs(t - s * step) > HAIR_TICKS) emptySet() else rollFrom(t, step - if (s % 2 == 1) late else 0, exact = swing == 0, holes = swing == null, ticks)
+                // A hit on the next step is that one's.
+                val near = if (swing == null) ticks.headSet((s + 1) * step - 1) else ticks
+                val roll = if (swing == null && abs(t - s * step) > HAIR_TICKS) emptySet() else rollFrom(t, step - if (s % 2 == 1) late else 0, exact = swing == 0, holes = swing == null, near)
                 for (hit in roll + t) steps.putIfAbsent(pitch to hit, s)
             }
         }

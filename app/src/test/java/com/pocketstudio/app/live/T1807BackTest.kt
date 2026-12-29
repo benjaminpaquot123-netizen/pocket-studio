@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import com.pocketstudio.app.session.LivePadsActions
 import com.pocketstudio.app.session.LivePadsUi
 import com.pocketstudio.model.LiveClip
@@ -85,5 +86,17 @@ class T1807BackTest {
         assertNull(editing)
         goBack()
         assertEquals(1, left)
+    }
+
+    /** The settings folded away with the panel: nothing of them on the screen, so back does not spend itself on them. */
+    @Test
+    fun settingsOutOfSightCostNoBack() {
+        show()
+        compose.runOnUiThread { editing = 0 }
+        compose.waitForIdle()
+        compose.onNodeWithTag("live_panel_fold").performClick()
+        compose.onNodeWithTag("live_panel").assertDoesNotExist()
+        goBack()
+        assertEquals("back leaves at once", 1, left)
     }
 }

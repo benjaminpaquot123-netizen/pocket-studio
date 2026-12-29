@@ -215,7 +215,8 @@ class C18tN8MasterProTest {
         project.value = Project(mixer = Mixer(pro = MasterPro(reference = "p~9.wav", referenceName = "B", referenceLufs = -8f)))
         controller.attach()
         until("said") { controller.live.value.error != null }
-        assertEquals("Impossible de lire ce morceau.", controller.live.value.error)
+        // S-n8-4 (P-37): « Un fichier de référence illisible : le message dit qu'il s'agit de la référence. »
+        assertEquals("Impossible de lire ce fichier de référence.", controller.live.value.error)
         assertTrue("nothing in the engine", sink.references.last().isNaN())
         assertEquals("the master is heard, not a silence", NativeEngine.LISTEN_MASTER, controller.live.value.listen)
         // « Annuler »: the readable one is heard again, and nothing is said any more.

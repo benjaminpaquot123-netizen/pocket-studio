@@ -42,7 +42,8 @@ class RepMixMuteWordTest {
     @Test
     fun theWordSaysWhatATouchDoes() {
         assertEquals("Couper", MuteSolo.muteCaption(false))
-        assertEquals("Activer", MuteSolo.muteCaption(true))
+        // S-mix-4 (P-37): « … le bouton qui la rend dit « Remettre », pas « Activer ». »
+        assertEquals("Remettre", MuteSolo.muteCaption(true))
     }
 
     @Test
@@ -50,7 +51,7 @@ class RepMixMuteWordTest {
         for (l in Lang.entries) {
             I18n.lang = l
             assertNotEquals(l.code, MuteSolo.muteCaption(false), MuteSolo.muteCaption(true))
-            if (l != Lang.FR) assertNotEquals("${l.code}: not translated", "Activer", MuteSolo.muteCaption(true))
+            if (l != Lang.FR) assertNotEquals("${l.code}: not translated", "Remettre", MuteSolo.muteCaption(true))
         }
     }
 

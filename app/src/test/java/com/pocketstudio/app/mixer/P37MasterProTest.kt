@@ -1,17 +1,21 @@
 package com.pocketstudio.app.mixer
 
 import android.app.Application
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
@@ -42,6 +46,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import java.io.File
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
@@ -50,6 +55,7 @@ import kotlin.coroutines.CoroutineContext
 /** Lot P-37: the master's reference song, and the word of a full master. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w411dp-h891dp")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 class P37MasterProTest {
     @get:Rule val compose = createComposeRule()
 
@@ -121,7 +127,7 @@ class P37MasterProTest {
 
     private fun panel(c: MasterProController) {
         compose.setContent {
-            PocketStudioTheme { Column(Modifier.verticalScroll(rememberScrollState())) { MasterProPanel(MasterProActions(c)) } }
+            PocketStudioTheme { Column(Modifier.background(com.pocketstudio.ui.Neon.Background).verticalScroll(rememberScrollState())) { MasterProPanel(MasterProActions(c, c.live)) } }
         }
         compose.onNodeWithTag("master_pro").performClick()
         compose.waitForIdle()
@@ -138,6 +144,10 @@ class P37MasterProTest {
         compose.onNodeWithTag("pro_chain").performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("pro_chain_full").performScrollTo().assertIsDisplayed()
+        File("build/p37").mkdirs()
+        File("build/p37/master-plein.png").outputStream().use {
+            compose.onRoot().captureToImage().asAndroidBitmap().compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
+        }
     }
 
     /** S-n8-3: « … n'en joue jamais une d'un autre projet »: the next project opens its panel before the first one closes. */

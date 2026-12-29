@@ -41,9 +41,15 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.changedToDown
+import androidx.compose.ui.input.pointer.changedToUp
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -93,6 +99,13 @@ class BenTestActivity : ComponentActivity() {
                     refresh++
                     if (EcouteMicro.reponseMicro()) Robot.microEnAttente?.let { (n, ids) -> Robot.jouer(application, n, ids) }
                 }
+                val askAll = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { dit ->
+                    refresh++
+                    // Refused for good, Android shows nothing any more: the way that is left, said.
+                    if (dit.any { (p, oui) -> !oui && !shouldShowRequestPermissionRationale(p) }) {
+                        Toast.makeText(this, "Pour l'autoriser plus tard : réglages du téléphone, Applications, BenStudio Test, Autorisations.", Toast.LENGTH_LONG).show()
+                    }
+                }
                 val granted = remember(refresh) { PERMISSIONS.map { (p, label) -> Triple(p, label, autorise(p)) } }
                 // REMIX-PRET: the separated songs, read again each time this screen comes back (from the Remix too).
                 var chansons by remember { mutableStateOf(emptyList<String>()) }
@@ -106,7 +119,7 @@ class BenTestActivity : ComponentActivity() {
                     etat = etat,
                     granted = granted,
                     actions = BenTestActions(
-                        allow = { p -> ask.launch(p) },
+                        allow = { askAll.launch(PERMISSIONS.map { it.first }.filterNot(::autorise).toTypedArray()) },
                         jouer = { n, ids -> Robot.jouer(application, n, ids) },
                         jouerMicro = { n, ids ->
                             Robot.microEnAttente = n to ids
@@ -173,12 +186,13 @@ class BenTestActivity : ComponentActivity() {
 
     companion object {
         /** What the robot cannot accept by itself: the microphone (it listens to the phone, later steps) and the notifications. */
-        val PERMISSIONS = listOf(Manifest.permission.RECORD_AUDIO to "Autoriser le micro", Manifest.permission.POST_NOTIFICATIONS to "Autoriser les notifications")
+        val PERMISSIONS = listOf(Manifest.permission.RECORD_AUDIO to "le micro", Manifest.permission.POST_NOTIFICATIONS to "les notifications")
     }
 }
 
 class BenTestActions(
-    val allow: (String) -> Unit = {},
+    /** Every permission still missing, asked in one go. */
+    val allow: () -> Unit = {},
     /** The pack's number and the checks the robot plays now. */
     val jouer: (Int, List<String>) -> Unit = { _, _ -> },
     /** The same for the microphone's checks, once their sentence is read: the microphone asked for if needed. */
@@ -203,7 +217,34 @@ class BenTestActions(
 
 private val GROS = 56.dp
 
-/** The screen, from [etat] and [reponses] alone ([granted]: each permission, its button's words, given or not). */
+/** How long a new screen takes no touch: the second touch of a double one falls within it, a check read first does not. */
+private const val REPIT_NS = 500_000_000L
+
+/**
+ * D1 (grave) of the simulation: two quick touches on « ✅ Ça marche » answered two checks, the second unread. Each time
+ * [ecran] changes, the touches of the next half second go nowhere, a finger already down included. TalkBack's own
+ * activation is no touch: it always goes through.
+ */
+@Composable
+private fun Modifier.unToucherParEcran(ecran: Any): Modifier {
+    val pret = remember(ecran) { mutableStateOf(false) }
+    LaunchedEffect(ecran) {
+        val debut = withFrameNanos { it }
+        while (withFrameNanos { it } - debut < REPIT_NS) Unit
+        pret.value = true
+    }
+    val courant by rememberUpdatedState(pret)
+    return pointerInput(Unit) {
+        awaitPointerEventScope {
+            while (true) {
+                val e = awaitPointerEvent(PointerEventPass.Initial)
+                if (!courant.value) e.changes.forEach { if (it.changedToDown() || it.changedToUp()) it.consume() }
+            }
+        }
+    }
+}
+
+/** The screen, from [etat] and [reponses] alone ([granted]: each permission, its words, given or not). */
 @Composable
 fun BenTestScreen(
     etat: Robot.Etat, granted: List<Triple<String, String, Boolean>>, actions: BenTestActions,
@@ -229,7 +270,9 @@ fun BenTestScreen(
     // Each screen opens at its top.
     val defile = androidx.compose.runtime.key(etat.running, etat.question, paquet?.numero, paquet?.let { Paquets.prochaine(it.ids, notes, aLaMain) }) { rememberScrollState() }
     val accueil = etat.question == null && !etat.running && paquet == null
-    Column(Modifier.fillMaxSize().background(Neon.Background).safeDrawingPadding()) {
+    val controle = paquet?.takeIf { !etat.running }?.let { Paquets.prochaine(it.ids, notes, aLaMain) to Paquets.aPreparer(it.ids, notes, aLaMain, manque)?.first }
+    val ecran = listOf(etat.running, etat.question, paquet?.numero, controle)
+    Column(Modifier.fillMaxSize().background(Neon.Background).safeDrawingPadding().unToucherParEcran(ecran)) {
     Column(
         Modifier.weight(1f).fillMaxWidth().verticalScroll(defile).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -350,7 +393,7 @@ private fun Preparation(p: PaquetsListe.Paquet, besoin: Paquets.Besoin, ids: Lis
     OutlinedButton(
         onClick = { ids.forEach { actions.repondre(it, Recette.Reponse.PASSE, Paquets.raisonPasse(besoin)) } },
         modifier = Modifier.fillMaxWidth().heightIn(min = GROS).testTag("bentest_preparation_passer"),
-    ) { Text("Passer ces $n", textAlign = TextAlign.Center) }
+    ) { Text(if (ids.size == 1) "Passer ce contrôle" else "Passer ces $n", textAlign = TextAlign.Center) }
 }
 
 /** One question at a time: the gesture, what should happen, ✅ ❌ or « Passer », kept after each touch. */
@@ -386,8 +429,10 @@ private fun Accueil(
 ) {
     var aRefaire by remember { mutableStateOf<PaquetsListe.Paquet?>(null) }
     Text("Touche un paquet : le robot le joue, puis il te pose ses questions.", color = Neon.TextSecondary)
-    granted.filterNot { it.third }.forEach { (permission, label, _) ->
-        OutlinedButton(onClick = { actions.allow(permission) }, modifier = Modifier.fillMaxWidth().heightIn(min = GROS).testTag("bentest_allow_$permission")) { Text(label) }
+    granted.filterNot { it.third }.takeIf { it.isNotEmpty() }?.let { manquantes ->
+        OutlinedButton(onClick = actions.allow, modifier = Modifier.fillMaxWidth().heightIn(min = GROS).testTag("bentest_allow_micro_notifications")) {
+            Text("Autoriser " + manquantes.joinToString(" et ") { it.second }, textAlign = TextAlign.Center)
+        }
     }
     paquets.forEach { p ->
         val a = Paquets.avancement(p.ids, notes)

@@ -342,3 +342,4 @@ Format : `- [ ] AAAA-MM-JJ · écran / capture · ce que dit Benjamin` ; `- [x]`
 - [ ] 2026-12-29 : Benjamin : « En parallèle j'aimerai que benstudio test fasse peaux neuve. Tu lance une discussion qui supprime de l'App tout ce qu'on est sur que c'est ok. Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. Et quand on clique en bas sur générer rapport il prend uniquement les vert. Et en plus une autre discussion qui simule le test dans l'application pour être sûr que ça marche du premier cou » → lots BENTEST-NEUF et BENTEST-SIMU.
 - [ ] 2026-12-29 : Benjamin : « Go pour compiler mais ça sera quand tout sera réparer. Comme ça tu prépare au fur et a mesure ».
 - [ ] 2026-12-29 : « Passe à 3 discussions en tout. Trouve le bon compromis. Laisse les se fermer » (plafond noté dans DECISIONS, en vigueur)
+- [ ] 2026-12-29 : « News compteur plus rappelle fable si deux fois la même rouge » (compteur donné, rappel écrit dans REGLES-CHEF)

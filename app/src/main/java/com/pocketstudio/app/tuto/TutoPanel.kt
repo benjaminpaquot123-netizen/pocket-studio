@@ -348,6 +348,31 @@ object TutoHints {
 /** C18T-29, V1-021: the hits a step wants soft and still loud, by pad, and [all]: every one softened, one undo step. */
 class TutoSoften(val cells: Map<Int, Set<Int>>, val all: () -> Unit)
 
+/** T18-14, V1-023: the hits of [project] the step shown wants softer ([TutoHints.soften]), by pad; empty: none, or no tutorial. */
+@Composable
+internal fun tutoLoudHits(project: com.pocketstudio.model.Project): Map<Int, Set<Int>> {
+    val soften = TutoHints.soften.takeIf { TutoHints.active }
+    return androidx.compose.runtime.remember(project, soften, TutoHints.step) { soften?.invoke(project)?.cells.orEmpty() }
+}
+
+/**
+ * T18-14, V1-023: a hit the step wants softer, dotted over the hit itself (its pad's colour fills the cell: dark dots under
+ * white ones, seen on any of them). [ring]: the one to begin with, ringed as a cell to touch.
+ */
+@Composable
+internal fun TutoSoftenCell(ring: Boolean = false) {
+    Canvas(Modifier.fillMaxSize().padding(3.dp).testTag("tuto_soften")) {
+        val r = androidx.compose.ui.geometry.CornerRadius(6.dp.toPx())
+        val w = 2.5.dp.toPx()
+        drawRoundRect(Color(0xFF1E2023), cornerRadius = r, style = Stroke(width = w + 1.5.dp.toPx()))
+        drawRoundRect(
+            Color.White, cornerRadius = r,
+            style = Stroke(width = w, pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx()))),
+        )
+    }
+    if (ring) TutoCellRing()
+}
+
 /** Lot TUTO-RESTES, S-g18: armed by « Y aller » ([TutoHints.refocusAfterFold]); see [TutoHints.panelTop]. */
 @Composable
 fun TutoRefocusAfterFold() {
@@ -2700,18 +2725,22 @@ fun TutoHintCell(color: Color, ring: Boolean = false) {
             style = Stroke(width = 2.5.dp.toPx(), pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx()))),
         )
     }
-    if (ring) {
-        val pulse = rememberTutoRingPulse()
-        val amber = Neon.Amber
-        Canvas(Modifier.fillMaxSize().testTag("tuto_hint_ring")) {
-            val w = 3.dp.toPx()
-            val r = androidx.compose.ui.geometry.CornerRadius(7.dp.toPx())
-            drawRoundRect(amber.copy(alpha = 0.22f * (1f - pulse.value)), cornerRadius = r)
-            drawRoundRect(
-                amber.copy(alpha = 0.95f - 0.4f * pulse.value), Offset(w / 2, w / 2),
-                androidx.compose.ui.geometry.Size(size.width - w, size.height - w), r, style = Stroke(w),
-            )
-        }
+    if (ring) TutoCellRing()
+}
+
+/** The pulsing amber ring of the cell to touch next. */
+@Composable
+private fun TutoCellRing() {
+    val pulse = rememberTutoRingPulse()
+    val amber = Neon.Amber
+    Canvas(Modifier.fillMaxSize().testTag("tuto_hint_ring")) {
+        val w = 3.dp.toPx()
+        val r = androidx.compose.ui.geometry.CornerRadius(7.dp.toPx())
+        drawRoundRect(amber.copy(alpha = 0.22f * (1f - pulse.value)), cornerRadius = r)
+        drawRoundRect(
+            amber.copy(alpha = 0.95f - 0.4f * pulse.value), Offset(w / 2, w / 2),
+            androidx.compose.ui.geometry.Size(size.width - w, size.height - w), r, style = Stroke(w),
+        )
     }
 }
 

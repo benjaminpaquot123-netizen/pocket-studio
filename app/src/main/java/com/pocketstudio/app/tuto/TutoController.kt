@@ -638,8 +638,15 @@ class TutoController(
             else -> hint(p.drums.steps)?.let { (lane, cells) ->
                 val hits = p.drums.lanes.getOrNull(lane)?.hits?.keys.orEmpty()
                 cells.filter { it < p.drums.steps && it !in hits }.minOrNull()?.let { plain.copy(pad = lane, bar = it / p.stepsPerBar.coerceAtLeast(1)) }
-            } ?: if (c.startsWith("changed:drums:")) plain.copy(bar = namedBar(s, p)) else plain
+            } ?: toSoften(s, p, plain) ?: if (c.startsWith("changed:drums:")) plain.copy(bar = namedBar(s, p)) else plain
         }
+    }
+
+    /** T18-14, V1-023: every cell hit but some too loud: the pad and the bar of the first one to soften; null: none. */
+    private fun toSoften(s: TutoStep, p: Project, plain: TutoGo): TutoGo? {
+        val loud = target?.let { TutoChecks.loudToSoften(s, p, it) }.orEmpty()
+        val (pad, cells) = (loud.entries.firstOrNull { it.key == plain.pad } ?: loud.entries.minByOrNull { it.key }) ?: return null
+        return plain.copy(pad = pad, bar = cells.min() / p.stepsPerBar.coerceAtLeast(1))
     }
 
     /**

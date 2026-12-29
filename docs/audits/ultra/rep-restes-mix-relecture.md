@@ -5,7 +5,7 @@ relu : 7a16a73eef
 Deux relecteurs neufs, en lecture seule, sans test lancé : le premier sur c2cc6867ec, le second sur 7a16a73eef, le dernier code (rien que des textes depuis).
 
 ## Premier temps (c2cc6867ec) : 0 bloquant, 1 grave
-1. grave : hors du Mix (effets sous un son, fenêtre « Effets »), une courbe dessinée à la main sur un effet de l'assistant partait sans question. Réparé (rouge b56622a2fa, vert 7a16a73eef).
+1. Grave, **corrigé** (rouge b56622a2fa, vert 7a16a73eef) : hors du Mix (effets sous un son, fenêtre « Effets »), une courbe dessinée à la main sur un effet de l'assistant partait sans question. 
 2. moyen, soupçonné, d'avant ce lot, reste ouvert : les effets posés par l'appli hors de l'assistant (changement de kit, son gardé) font poser la question. Dit dans le rapport.
 3. mineur : l'empreinte des courbes oubliait `songOnly`. Réparé (7a16a73eef).
 4. mineur, choix gardé : la phrase de S23 est sous les volumes ; sur un petit écran il faut défiler.

@@ -1,9 +1,6 @@
 {
-  "La mesure %1$d était remplie : elle est remplacée par la mesure %2$d.": "Takt %1$d war belegt: Er wird durch Takt %2$d ersetzt.",
   "La note d'origine du son passe à %s, pour suivre tes notes.": "Der Originalton des Sounds ist jetzt %s, passend zu deinen Noten.",
   "La prise commence dans %d…": "Der Take beginnt in %d…",
-  "Les mesures %1$d et %2$d sont déjà pareilles : rien n'a changé.": "Die Takte %1$d und %2$d sind schon gleich: Nichts hat sich geändert.",
-  "Mesure %1$d copiée dans la mesure %2$d.": "Takt %1$d in Takt %2$d kopiert.",
   "Pas en rythme ? Décale la prise": "Nicht im Rhythmus? Verschiebe den Take",
   "Ta prise est sur le pad %d.": "Dein Take liegt auf Pad %d."
 }

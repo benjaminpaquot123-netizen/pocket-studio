@@ -48,9 +48,10 @@ import kotlinx.coroutines.flow.map
 /**
  * The editors' « Partie : C · Drop » line above [content] (given the modifier that fills the rest):
  * what part is edited, and whether it loops or the song plays (see [partHeader]).
+ * [keepsNotePlace] (Audio, CMA-89): upright, the place of the note is kept, so « Enregistrer » stays under the finger as ▶ brings one.
  */
 @Composable
-internal fun WithPartHeader(vm: RhythmViewModel, simple: Boolean, shown: Boolean = true, chipSaysPart: Boolean = false, content: @Composable (Modifier) -> Unit) {
+internal fun WithPartHeader(vm: RhythmViewModel, simple: Boolean, shown: Boolean = true, chipSaysPart: Boolean = false, keepsNotePlace: Boolean = false, content: @Composable (Modifier) -> Unit) {
     val project by vm.project.collectAsStateWithLifecycle()
     val transport by vm.transport.collectAsStateWithLifecycle()
     val sessionUi by vm.sessionUi.collectAsStateWithLifecycle()
@@ -58,10 +59,12 @@ internal fun WithPartHeader(vm: RhythmViewModel, simple: Boolean, shown: Boolean
     val armed by vm.loopArmedBySelf.collectAsStateWithLifecycle()
     val header = partHeader(project, transport.playing, transport.playing && sessionUi.songIndex >= 0, loopPart, armed, waiting = sessionUi.pending)
     // T17-124: the note that only explains the part's name; it never makes the line show by itself.
-    val said = if (header.note == null) header.copy(note = partNameSaid(project.sceneLabel(project.scene))) else header
+    val nameSaid = partNameSaid(project.sceneLabel(project.scene))
+    val said = if (header.note == null) header.copy(note = nameSaid) else header
     // Lying down, the part's name alone is already in the top bar (its scene chip): the line is
     // shown only when it has something more to say, and the editor keeps its height.
     val lying = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    val kept = if (keepsNotePlace && !lying) partPlayNotes() + listOfNotNull(nameSaid) else emptyList()
     Column(Modifier.fillMaxSize()) {
         // Audit final (20 M16): the Mode simple's top bar has no part chip; the part is chosen here.
         // [chipSaysPart]: the top bar's part chip is there too, upright as well; the line only for its note.
@@ -69,9 +72,9 @@ internal fun WithPartHeader(vm: RhythmViewModel, simple: Boolean, shown: Boolean
             if (simple && !lying) PartHeader(
                 said, parts = project.allScenes.indices.map { project.sceneTitle(it) }, current = project.scene, pick = vm::selectScene,
                 // DIALOG-35: under « + Nouvelle partie vide » (the part shown is empty), a really empty part, not a copy.
-                newPart = { vm.newSongPart(copy = !header.empty) },
+                newPart = { vm.newSongPart(copy = !header.empty) }, keepPlaceOf = kept,
             )
-            else PartHeader(said)
+            else PartHeader(said, keepPlaceOf = kept)
         }
         // T12-35: the ☆ of the ready-made sounds, in the editors' browsers.
         val fill = Modifier.weight(1f)

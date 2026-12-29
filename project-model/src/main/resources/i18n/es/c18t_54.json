@@ -1,9 +1,6 @@
 {
-  "La mesure %1$d était remplie : elle est remplacée par la mesure %2$d.": "El compás %1$d estaba lleno: lo reemplaza el compás %2$d.",
   "La note d'origine du son passe à %s, pour suivre tes notes.": "La nota original del sonido pasa a %s, para seguir tus notas.",
   "La prise commence dans %d…": "La toma empieza en %d…",
-  "Les mesures %1$d et %2$d sont déjà pareilles : rien n'a changé.": "Los compases %1$d y %2$d ya son iguales: no ha cambiado nada.",
-  "Mesure %1$d copiée dans la mesure %2$d.": "Compás %1$d copiado en el compás %2$d.",
   "Pas en rythme ? Décale la prise": "¿Fuera de ritmo? Desplaza la toma",
   "Ta prise est sur le pad %d.": "Tu toma está en el pad %d."
 }

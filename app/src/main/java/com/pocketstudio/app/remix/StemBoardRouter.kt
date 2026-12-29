@@ -567,8 +567,12 @@ class StemBoardRouter(
     /** The file live pad [pad] plays, "" for none. */
     internal fun livePadFile(pad: Int): String = host.project().live.at(pad)?.file.orEmpty()
 
-    private fun pieceOf(sel: StemSelection) =
-        host.cutShelf()?.pieces(sel.setId, sel.stem)?.firstOrNull { it.start == sel.startFrame && it.end == sel.endFrame }
+    /** Every workshop piece with the bounds of [sel]: a duplicated one has a twin. */
+    private fun twinsOf(sel: StemSelection): List<com.pocketstudio.model.ShelfPiece> =
+        host.cutShelf()?.pieces(sel.setId, sel.stem)?.filter { it.start == sel.startFrame && it.end == sel.endFrame }.orEmpty()
+
+    /** The workshop piece [sel] is: the very one it was taken from (C18-remix-35), else the first with its bounds. */
+    private fun pieceOf(sel: StemSelection) = twinsOf(sel).let { twins -> twins.firstOrNull { it.id == sel.piece } ?: twins.firstOrNull() }
 
     /** What the shelf keeps of a piece just put on live pad [pad], the sound it holds with it. */
     private fun padUse(sel: StemSelection, pad: Int) =
@@ -593,8 +597,7 @@ class StemBoardRouter(
      * the pad, the cell or the clip it lands on wears it; 0 when it is no piece of the shelf.
      */
     private fun colorOf(sel: StemSelection): Int =
-        host.cutShelf()?.pieces(sel.setId, sel.stem)
-            ?.firstOrNull { it.start == sel.startFrame && it.end == sel.endFrame }
+        pieceOf(sel)
             ?.color?.takeIf { it in 1..com.pocketstudio.model.CutShelf.COLORS }
             // A passage that followed from another track is a piece there once landed: the colour it will have.
             ?: if (host.cutShelf()?.expected?.let { it.setId == sel.setId && it.stem == sel.stem && it.startFrame == sel.startFrame && it.endFrame == sel.endFrame } == true) sel.stem + 1 else 0
@@ -604,8 +607,7 @@ class StemBoardRouter(
      * free among [taken], [max] letters at most; null when it is no piece of the shelf.
      */
     private fun pieceName(sel: StemSelection, taken: List<String>, max: Int = com.pocketstudio.model.MySounds.MAX_NAME): String? {
-        val name = host.cutShelf()?.pieces(sel.setId, sel.stem)
-            ?.firstOrNull { it.start == sel.startFrame && it.end == sel.endFrame }?.name?.takeIf { it.isNotBlank() } ?: return null
+        val name = pieceOf(sel)?.name?.takeIf { it.isNotBlank() } ?: return null
         if (name !in taken && name.length <= max) return name
         val free = com.pocketstudio.model.MySounds.freeName(name, taken)
         if (free.length <= max) return free
@@ -667,6 +669,8 @@ class StemBoardRouter(
         val step: Any?,
         val uses: List<com.pocketstudio.model.PieceUse>,
         val onLivePads: Map<Int, Pair<StemSelection, String>>,
+        /** V2-045: the bounds its place was known to play before it ([CutVisits.landedAt]). */
+        val bounds: Map<String, CutVisits.PadBounds?>,
     )
 
     /**
@@ -692,13 +696,17 @@ class StemBoardRouter(
             Landing.Kind.TRACK -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.TRACK, part = landing.part)
             Landing.Kind.LIVE -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.LIVE)
         }
-        val put = Put(sel, use, host.lastStep(), usesOf(sel), known)
+        val put = Put(sel, use, host.lastStep(), usesOf(sel), known, playsNow(sel, use))
         host.cutShelf()?.land(sel)
         host.cutShelf()?.use(sel.setId, sel.stem, sel.startFrame, sel.endFrame, use)
         arrived(sel)
         puts = together?.apply { add(put) }?.toList() ?: listOf(put)
         _state.update { it.copy(landed = landing) }
     }
+
+    /** V2-045: a track or a Remix cell given [sel] plays it as it is now (a pad's bounds follow its sound: [CutVisits]). */
+    private fun playsNow(sel: StemSelection, use: com.pocketstudio.model.PieceUse): Map<String, CutVisits.PadBounds?> =
+        if (use.kind == com.pocketstudio.model.PieceUse.PAD) emptyMap() else CutVisits.landedAt(this, sel, use.kind, use.part, twinsOf(sel).map { it.id })
 
     override fun livePads(): List<String?> {
         val live = host.project().live
@@ -742,7 +750,7 @@ class StemBoardRouter(
 
     /** What the shelf says of [sel]'s piece, each pad with the sound it was given; of twins, only what they all say. */
     private fun usesOf(sel: StemSelection): List<com.pocketstudio.model.PieceUse> {
-        val twins = host.cutShelf()?.pieces(sel.setId, sel.stem)?.filter { it.start == sel.startFrame && it.end == sel.endFrame }.orEmpty()
+        val twins = twinsOf(sel)
         val piece = twins.firstOrNull() ?: return emptyList()
         return piece.uses.filter { use -> twins.all { use in it.uses } }
             .map { if (it.kind == com.pocketstudio.model.PieceUse.PAD) it.of(piece.padFiles[it.pad].orEmpty(), piece.padCuts[it.pad]) else it }
@@ -753,6 +761,7 @@ class StemBoardRouter(
         val sel = put.sel
         onLivePads.clear()
         onLivePads.putAll(put.onLivePads)
+        CutVisits.given(this, put.bounds)
         val shelf = host.cutShelf() ?: return
         if (put.use !in put.uses) shelf.unuse(sel.setId, sel.stem, sel.startFrame, sel.endFrame, put.use)
         put.uses.forEach { shelf.use(sel.setId, sel.stem, sel.startFrame, sel.endFrame, it) }
@@ -894,11 +903,10 @@ class StemBoardRouter(
                     // C18-remix-14: each piece is marked as one sent alone, with the part its own place is in.
                     for (sel in pieces) {
                         val after = (sel.startFrame - pieces.first().startFrame) * ratio / StemSelection.SAMPLE_RATE
+                        val use = com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.TRACK, part = partAt(p, step + Math.round(after * p.tempoBpm / 15.0).toInt()))
                         host.cutShelf()?.land(sel)
-                        host.cutShelf()?.use(
-                            sel.setId, sel.stem, sel.startFrame, sel.endFrame,
-                            com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.TRACK, part = partAt(p, step + Math.round(after * p.tempoBpm / 15.0).toInt())),
-                        )
+                        host.cutShelf()?.use(sel.setId, sel.stem, sel.startFrame, sel.endFrame, use)
+                        playsNow(sel, use)
                     }
                     StemRouting.piecesSaid(p, pieces.size, DefaultNames.shown(name), step, own = step == StemRouting.stepOf(p, pieces.first()))
                 }

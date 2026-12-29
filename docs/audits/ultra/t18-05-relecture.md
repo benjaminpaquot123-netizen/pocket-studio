@@ -1,6 +1,6 @@
 # Relecture neuve : lot T18-05
 
-relu : d9dcc07a130854bf26e607807d36a3db17935982
+relu : 9e17e870c774d2fc0aa05ba366da78b62db695de
 
 Relecture du code, des tests, des textes et des captures, contre 5b1bf5b190. Rien n'a été lancé (ni Gradle, ni téléphone). Les zones t18_01 à t18_18 et leur déclaration dans `I18n.kt` sont hors relecture.
 
@@ -61,5 +61,14 @@ Relecture du code, des tests, des textes et des captures, contre 5b1bf5b190. Rie
 - Les trois chemins du constat 1 : suivis dans le code, pas joués à l'écran.
 - Captures non regardées : 640 sans courbe, 780 avec Guide, remix 780 avec Guide, V2-133 à 360 avec Guide, V2-133 à 411.
 - Aucun essai sur téléphone ni sur tablette.
+
+## Relecture neuve pour le paquet 53 (2026-12-29)
+Relecture d'un sous-agent neuf, par lecture seule (aucun test joué). Tête relue `9e17e870c7` : le lot avec T18-04 fusionné dessous.
+- Textes : comparaison par script de tous les JSON des 14 langues avec la base et les deux parents, 0 écart ; `t18_04.json` 9 clés et `t18_05.json` 4 clés partout.
+- Kotlin : un seul fichier touché des deux côtés, `I18n.kt:236`, mêmes lignes présentes une seule fois ; aucune retouche cachée.
+- Moyen : le rapport (ligne 3) dit « intégration déjà dedans », ce n'est plus vrai (185 commits de plus), et ne dit pas l'empilement sur T18-04. Fusion d'essai avec l'intégration : sans conflit.
+- Moyen : ses résultats (garde, modèle, self-test) datent d'avant la fusion ; à rejouer sur la tête fusionnée, avec les deux classes T1805.
+- Petit : `SimpleMix.kt:308`, « Les ambiances… sont en Pro » reste inexact.
+- Petit : `AutomationCard.kt:445`, le refus d'enregistrer dépend du mode de la courbe, pas du volume.
 
 Verdict : 0 bloquant, 0 grave

@@ -1,0 +1,39 @@
+package com.pocketstudio.model
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+/** S-91-3: « J'importe un MIDI swingué : le swing du projet suit, ou l'appli me dit qu'il n'a pas changé. » */
+class P38SwingTest {
+    private val hats = P38Midi.beat(5 to P38Midi.line(*IntArray(16) { it }))
+
+    @Test
+    fun theProjectTakesTheSwingOfAnAppsFile() {
+        for (swing in listOf(0.0, 0.17, 0.55, 0.75))
+            assertEquals(swing, P38Midi.back(Project(swing = swing, drums = hats), into = Project(swing = 0.4)).swing, 1e-3)
+    }
+
+    /** A sixteenth-note shuffle quantised in another program: hats at 0, 32, 48, 80… */
+    private fun shuffle(late: Int) = (0 until 16).map { it * 24 + if (it % 2 == 1) late else 0 }
+
+    @Test
+    fun theProjectTakesTheSwingOfAnotherProgramsBeat() {
+        val p = P38Midi.foreign(*shuffle(8).map { P38Midi.hit(it, 42) }.toTypedArray()).project
+        assertEquals(8 / 24.0, p.swing, 1e-3)
+        assertEquals((0..15).toList(), P38Midi.run { p.on(5) })
+    }
+
+    @Test
+    fun aSwungMelodyComesOnTheGridWithItsSwing() {
+        val p = P38Midi.foreign(*shuffle(12).mapIndexed { i, t -> P38Midi.note(t, 60 + i % 5, 10) }.toTypedArray()).project
+        assertEquals(0.5, p.swing, 1e-3)
+        assertEquals((0..15).map { it * 24 }, P38Midi.run { p.synthNotes.places() })
+    }
+
+    /** Green controls: straight, in triplets or in 1/32, there is no swing to take. */
+    @Test
+    fun control_aFileWithoutSwingLeavesTheProjects() {
+        val files = mapOf("straight" to (0 until 16).map { it * 24 }, "triplets" to (0 until 12).map { it * 32 }, "1/32" to (0 until 32).map { it * 12 })
+        for ((what, ticks) in files) assertEquals(what, 0.2, P38Midi.foreign(*ticks.map { P38Midi.hit(it, 42) }.toTypedArray(), into = Project(swing = 0.2)).project.swing, 1e-9)
+    }
+}

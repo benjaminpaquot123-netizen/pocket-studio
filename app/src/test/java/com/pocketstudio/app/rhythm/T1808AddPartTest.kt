@@ -200,7 +200,7 @@ class T1808AddPartTest {
     @Test
     fun aVeryLongPartCutByACrashComesInOnePart() {
         val clip = AudioClip("voix.wav", "Voix", seconds = 6.0, scene = 1, once = true)
-        val song = listOf(SongPart(1), SongPart(1, bars = 31, from = mapOf(SongPart.audio(0) to 1)), SongPart(0))
+        val song = listOf(SongPart(1), SongPart(1, bars = 31, from = mapOf(SongPart.DRUMS to 1, SongPart.inst(0) to 1)), SongPart(0))
         val vm = screens.t1808Model(t1808Project(song).copy(tempoBpm = 120.0, audioTracks = listOf(AudioTrack(0, "Voix", clip = clip))).sanitized())
         vm.togglePartTrack(0, SongPart.audio(0))
         vm.togglePartTrack(1, SongPart.audio(0))

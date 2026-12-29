@@ -18,6 +18,7 @@ import com.pocketstudio.model.insertSongPart
 import com.pocketstudio.model.insertSongPartLike
 import com.pocketstudio.model.moveSongPart
 import com.pocketstudio.model.partBars
+import com.pocketstudio.model.partCutAt
 import com.pocketstudio.model.partCutBars
 import com.pocketstudio.model.partPieces
 import com.pocketstudio.model.partSteps
@@ -98,7 +99,7 @@ private fun Project.withPasses(at: Int, scene: Int, asked: Int): Project {
     val bars = (sceneSteps(scene) / stepsPerBar).coerceAtLeast(1)
     val passes = if (like < 0) asked else maxOf(asked, (partCutBars(like) + bars - 1) / bars)
     // Beside a first one longer than sixteen passes: in one part, as that one is.
-    val most = if (like >= 0 && partBars(like) > SongPart.MAX_REPEATS * bars) SongPart.MAX_BARS / bars else SongPart.MAX_REPEATS
+    val most = if (like >= 0 && partCutAt(like).maxOf { partBars(it) } > SongPart.MAX_REPEATS * bars) SongPart.MAX_BARS / bars else SongPart.MAX_REPEATS
     var p = this
     var done = 0
     while (done < passes.coerceAtLeast(1)) {

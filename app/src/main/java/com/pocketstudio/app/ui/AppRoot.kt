@@ -308,6 +308,7 @@ fun AppRoot() {
     AsksOver(kept)
     TempoOverCut(kept)
     PadLivePage(kept)
+    ExportOver(kept)
     // Over everything of the studio: « Que veux-tu faire ? ».
     launchChooser()
     }

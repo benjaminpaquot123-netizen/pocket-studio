@@ -165,8 +165,10 @@ internal fun ColumnScope.TopRow(shell: Shell) {
             partPlaying = plays.part, songPlaying = plays.song,
             // No thumb's bar: « ▶ le morceau » up here too.
             songButton = !thumbBarUp,
-            // V2-028: on « Partager » itself the page shows it already, larger; the bar says it on every tab.
-            exporting = making?.let { (it.fraction * 100).toInt().coerceIn(0, 100) },
+            // V2-028: on « Partager » itself the page shows it already, larger; the bar says it on every tab. Under Pad Live
+            // the bar is covered: [ExportOver] says it over the pads.
+            exporting = making?.takeIf { !shell.showPadLiveState.value }?.let { (it.fraction * 100).toInt().coerceIn(0, 100) },
+            exportingWhat = making?.title,
         ),
         TopBarActions(
             projects = { showProjects = true }, rename = { renamingProject = true },
@@ -217,7 +219,7 @@ internal fun ColumnScope.LinesUnderTopBar(shell: Shell) {
     val pendingCrash by shell.pendingCrashState
     val saveError by shell.saveErrorState
     // --- as it was in AppRoot()
-    // The tempo, where the song is and « ⟳ Partie », the solo banner; the tempo sheet.
+    // The tempo, where the song is and « ⟳ Partie », the « Solo » chip; the tempo sheet.
     UnderTopBar(
         rhythmVm, tempoOpen = tempoSheetOpen, setTempoOpen = { tempoSheetOpen = it },
         renaming = false, closeRename = {},

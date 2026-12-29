@@ -1,6 +1,18 @@
 # Relecture neuve : lot C18T-26
 
-relu : f818d1db125eae9a1c78b4d1da235ad9668f5eb4
+relu : d54b796fc465abbc79121da1474f1045ae9d20bb
+
+## Relecture à la porte du paquet 50
+Tête d54b796fc4, comparée à l'intégration 61c819afe5, entièrement contenue. Lecture seule : aucun test joué par cette relecture.
+- Fusion d'absorption refaite à blanc : résultat identique. Aucun marqueur de conflit, 91 zones de textes, chacune une fois.
+- Catalogues des 14 langues : fichiers valides, aucune clé en double, aucune phrase perdue, vidée ou changée face à l'intégration. Les 8 phrases par langue disparues du lot ont été retirées par l'intégration ; plus aucun code ne s'en sert.
+- Code de l'appli et du modèle relu en entier (bouton Auto, Pad Live, modes des pads) : rien du travail de l'intégration n'est défait, rien n'est ajouté deux fois, aucune clé de texte manquante.
+- Détail : « Annuler » ne remet pas la marque d'un coup tenu, gardée en mémoire seulement (déjà noté avant).
+- Détail : les anciennes feuilles du Live règlent la durée par un autre chemin que le nouveau (déjà noté avant).
+- Liste des fichiers exacte, hors rapport et relecture. Aucun secret, son ni lien symbolique repéré.
+
+## Relecture d'avant l'absorption
+relu alors sur f818d1db125eae9a1c78b4d1da235ad9668f5eb4
 
 ## Relecture à la porte du paquet 50
 
@@ -140,6 +152,8 @@ Justes : défaut 12 ; noms des tests et des classes, chemins, autres fichiers ; 
 Non vérifiés, faute de sortie retrouvée : les totaux 677, 1152 et 656 tests, les rouges comptés par correction (seulement cohérents avec les tests ajoutés) et les valeurs mesurées sur le ClipLauncher (le programme existe, pas sa sortie).
 
 Relu dans le rapport commité (cd87835f) : les quatre points sont **tenus**. Ce commit n'ajoute que le rapport ; le code est celui de 0cf629ea.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict d'alors : 0 bloquant, 0 grave
 

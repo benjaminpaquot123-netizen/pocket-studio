@@ -84,6 +84,7 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
         var lost = 0
         val read = store.loadMirror(id) { lost = it.size } ?: return null
         val takes = read.takesNotIn(store.folder(id))
+        val sounds = lost
         lost += takes.size
         val copy = read.withoutSounds(takes)
         AppLog.add("Projet repris de sa copie, sons absents : $lost")
@@ -92,10 +93,10 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
         else AppLog.add("Fichiers abîmés pas gardés à côté : copie pas écrite")
         val name = com.pocketstudio.model.DefaultNames.shown(copy.name)
         val back = when {
-            lost > 0 -> ProjectOpening.restoredNotice(1)
+            sounds > 0 -> ProjectOpening.restoredNotice(1)
             damaged -> tr("« %s » était abîmé : il est revenu, repris de sa dernière sauvegarde.", name)
             else -> tr("« %s » est revenu dans tes morceaux.", name)
-        }
+        } + if (sounds == 0 && takes.isNotEmpty()) " " + ProjectOpening.takesGoneNotice(takes.size) else ""
         val opened = withWaitingLiveTake(withWaitingTakes(copy))
         notice = listOfNotNull(back, notice).joinToString(" ")
         return opened
@@ -215,6 +216,9 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
             val clips = pads.clipList()
             val sounds = padSoundsOf(pads.pads, clips) { com.pocketstudio.app.audio.FloatWav.read(java.io.File(samples, it)) }
             if (sounds.isEmpty()) throw java.io.IOException("sounds of the pads not found")
+            // One pad among others that cannot be read: the rest is kept, and this is said.
+            val missing = pads.pads.distinct().count { clips.getOrNull(it) != null } - sounds.size
+            if (missing > 0) lost(com.pocketstudio.model.i18n.trCount(missing, "Il manque un pad dans ta prise : son fichier est illisible.", "Il manque %d pads dans ta prise : leurs fichiers sont illisibles."))
             // Null: nothing to hear (a pad struck on the take's very end).
             val pcm = com.pocketstudio.app.audio.PadBounce.render(pads.spans.map { it.span() }, clips, sounds, pads.start, pads.end, pads.bpm) ?: return p
             val file = "${java.util.UUID.randomUUID().toString().take(12)}.wav"
@@ -260,6 +264,7 @@ object ProjectOpening {
      */
     suspend fun prepare(context: Context): OpenedProject {
         val app = context.applicationContext
+        val leaving = Leaving.watch(app)
         val opened = withContext(Dispatchers.IO) {
             // Waited for off the main thread (CI 242, ForegroundSoundTest): on the main dispatcher these waits' clock is the
             // main looper's, which a test (Robolectric, a paused looper) or a stalled frame may never move: the opening
@@ -268,7 +273,7 @@ object ProjectOpening {
             if (!ClosingSaves.awaitIdle(WAIT_MS)) AppLog.add("Ouverture : une sauvegarde s'écrit encore")
             val restored = restoreFromBackupOnce(app)
             val id = CurrentProject.get(app)
-            if (!CurrentProject.isNone(id) && markOpening(app, id) > RESCUE_AFTER) {
+            if (!CurrentProject.isNone(id) && (leaving?.marking { markOpening(app, id) } ?: markOpening(app, id)) > RESCUE_AFTER) {
                 AppLog.add("Ouverture sautée : le projet a fermé l'appli deux fois")
                 clearMark(app)
                 CurrentProject.set(app, CurrentProject.NONE)
@@ -309,6 +314,82 @@ object ProjectOpening {
     /** The screens have run a moment on the project opened: no crash at its opening. */
     fun settled(context: Context) = clearMark(context.applicationContext)
 
+    /**
+     * C18-parcours-14: the app put behind while a song is still read (« Ouverture du projet… », none of its screens there
+     * yet for [SettledOnceShown]) did not crash: that opening alone is not counted. The ones before it, that closed by
+     * themselves, still are.
+     */
+    private class Leaving(private val app: android.app.Application) : android.app.Application.ActivityLifecycleCallbacks {
+        private var marked = false
+        private var left = false
+
+        /** The mark written by [mark], and taken back at once when the app was left before it. */
+        fun marking(mark: () -> Int): Int = synchronized(LOCK) {
+            mark().also { marked = true; if (left) takeBack() }
+        }
+
+        override fun onActivityStopped(activity: android.app.Activity) {
+            if (activity.isChangingConfigurations) return
+            synchronized(LOCK) {
+                if (current !== this) return
+                left = true
+                if (marked) takeBack()
+            }
+        }
+
+        private fun takeBack() {
+            end()
+            val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val tries = prefs.getInt(KEY_TRIES, 0) - 1
+            // Synchronous: the app may be swiped away right after.
+            if (tries > 0) prefs.edit().putInt(KEY_TRIES, tries).commit() else clearMark(app)
+        }
+
+        override fun onActivityCreated(activity: android.app.Activity, state: android.os.Bundle?) = Unit
+        override fun onActivityStarted(activity: android.app.Activity) = Unit
+        override fun onActivityResumed(activity: android.app.Activity) = Unit
+        override fun onActivityPaused(activity: android.app.Activity) = Unit
+        override fun onActivitySaveInstanceState(activity: android.app.Activity, state: android.os.Bundle) = Unit
+        override fun onActivityDestroyed(activity: android.app.Activity) = Unit
+
+        companion object {
+            private val LOCK = Any()
+            private var current: Leaving? = null
+
+            /** The opening that starts now, in place of the one before. */
+            fun watch(context: Context): Leaving? = synchronized(LOCK) {
+                end()
+                (context as? android.app.Application)?.let { app -> Leaving(app).also { current = it; app.registerActivityLifecycleCallbacks(it) } }
+            }
+
+            /** Nothing left to take back: the song's screens ran, or it was left. */
+            fun end() = synchronized(LOCK) {
+                current?.let { it.app.unregisterActivityLifecycleCallbacks(it) }
+                current = null
+            }
+        }
+    }
+
+    /**
+     * The screens ran on the project opened: a moment, or until its user leaves them (C18-parcours-14: the app put
+     * behind before that moment did not crash either; twice so and the song was taken for one that closes the app).
+     */
+    @androidx.compose.runtime.Composable
+    fun SettledOnceShown(key: Any) {
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val life = androidx.lifecycle.compose.LocalLifecycleOwner.current
+        androidx.compose.runtime.LaunchedEffect(key) {
+            androidx.compose.runtime.withFrameNanos { }
+            kotlinx.coroutines.delay(3000)
+            settled(context)
+        }
+        androidx.compose.runtime.DisposableEffect(key, life) {
+            val leaving = androidx.lifecycle.LifecycleEventObserver { _, e -> if (e == androidx.lifecycle.Lifecycle.Event.ON_STOP) settled(context) }
+            life.lifecycle.addObserver(leaving)
+            onDispose { life.lifecycle.removeObserver(leaving) }
+        }
+    }
+
     /** Notes one more opening of [id]; returns how many in a row never settled, this one included. */
     internal fun markOpening(context: Context, id: String): Int {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -319,6 +400,7 @@ object ProjectOpening {
     }
 
     private fun clearMark(context: Context) {
+        Leaving.end()
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(KEY_ID).remove(KEY_TRIES).commit()
     }
 
@@ -331,6 +413,11 @@ object ProjectOpening {
     /** What a phone set up again says once, at its first opening ([restoreFromBackupOnce] brought [n] projects back). */
     fun restoredNotice(n: Int): String =
         tr("Morceaux retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.", n)
+
+    /** A song back from its copy with everything that plays: only [n] of its older takes are not on the phone any more. */
+    fun takesGoneNotice(n: Int): String = com.pocketstudio.model.i18n.trCount(
+        n, "Une ancienne prise manque : son fichier n'est plus sur le téléphone.", "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.",
+    )
 
     /**
      * Returns how many projects came back (0: none, or already done on this install). C18-fichiers-14: one that could not

@@ -14,6 +14,8 @@ import fnmatch, glob, os, re, sys, shutil, subprocess, tempfile
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 PLAN = os.path.join(ROOT, "docs/audits/ultra/PLAN-REPARATIONS.md")
 HOT = ["app/ui/AppRoot.kt", "app/ui/AppSpaces.kt", "TopBar.kt", "Spaces.kt", "RhythmViewModel.kt", "i18n/I18n.kt"]
+# RhythmViewModel.kt's functions live by zone in rhythm/Rvm*.kt (C18T-RVM): each of them is a hot file too.
+HOT += sorted(os.path.basename(f) for f in glob.glob(os.path.join(ROOT, "app/src/main/java/com/pocketstudio/app/rhythm/Rvm*.kt")))
 # Written by the red commits the card asks to cherry-pick.
 TO_COME = {"BoardAnswerInSightTest.kt", "BenchShareMenuPicksTest.kt"}
 

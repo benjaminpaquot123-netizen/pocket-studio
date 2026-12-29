@@ -17,7 +17,13 @@ class Tour11NoTechWordTest {
         "ui/ModeChoice.kt", "ui/RenameProjectBar.kt", "projects/NewProjectPage.kt", "export/ShareSheet.kt",
         "onboarding/LaunchChoice.kt", "onboarding/Welcome.kt", "remix/RemixFromHome.kt", "padlive/PlayedTakeSheet.kt",
         "rhythm/RhythmViewModel.kt", "library/WizardScreen.kt",
-    )
+    ) + viewModelParts()
+
+    /** RhythmViewModel's functions live by zone in rhythm/Rvm*.kt (C18T-RVM): read as the class itself is. */
+    private fun viewModelParts(): List<String> =
+        File(app + "rhythm").listFiles().orEmpty().map { it.name }.filter { it.startsWith("Rvm") && it.endsWith(".kt") }.sorted().map { "rhythm/$it" }
+            .also { check(it.size > 100) { "RhythmViewModel's parts not found: $it" } }
+
     private val call = Regex("""(?<![A-Za-z0-9_])tr\(\s*"((?:[^"\\]|\\.)*)"""")
     private val bad = Regex("""(?i)projet|export|renvoy""")
 

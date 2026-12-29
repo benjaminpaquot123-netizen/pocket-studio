@@ -106,6 +106,8 @@ fun RetoursHost(show: Boolean, content: @Composable () -> Unit) {
     val view = LocalView.current
     LaunchedEffect(Unit) { Retours.attach(context) }
     var note by remember { mutableStateOf<NoteDraft?>(null) }
+    // T18-01, V1-085: the words of the note being written, kept here so that a touch beside the sheet does not lose them.
+    var words by rememberSaveable { mutableStateOf("") }
     val consent = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         if (r.resultCode == Activity.RESULT_OK && r.data != null) RetoursService.start(context, r.resultCode, r.data)
         else Retours.recordingEnded(tr("L'enregistrement de l'écran a été refusé."))
@@ -151,7 +153,8 @@ fun RetoursHost(show: Boolean, content: @Composable () -> Unit) {
         }
         note?.let { draft ->
             RetoursNoteSheet(
-                save = { text -> Retours.addNote(text, draft.shot); note = null; Retours.message.value = tr("Note enregistrée") },
+                text = words, edit = { words = it },
+                save = { text -> Retours.addNote(text, draft.shot); note = null; words = ""; Retours.message.value = tr("Note enregistrée") },
                 cancel = { note = null },
             )
         }
@@ -281,10 +284,10 @@ private fun BubbleButton(symbol: String, label: String, description: String, tag
     }
 }
 
-/** ✎ Note: a few words (the keyboard's microphone dictates), saved with the screen, the tutorial's step and a screenshot. */
+/** ✎ Note: a few words (the keyboard's microphone dictates), saved with the screen, the tutorial's step and a screenshot.
+ * [text] is its host's: closed without saving, the note is found again as it was. */
 @Composable
-fun RetoursNoteSheet(save: (String) -> Unit, cancel: () -> Unit) {
-    var text by rememberSaveable { mutableStateOf("") }
+fun RetoursNoteSheet(text: String, edit: (String) -> Unit, save: (String) -> Unit, cancel: () -> Unit) {
     val focus = remember { FocusRequester() }
     // Audit ultra round 1, n° 26 (seat F d): Retour closes the note only (it closed the studio behind it).
     androidx.activity.compose.BackHandler(onBack = cancel)
@@ -298,7 +301,7 @@ fun RetoursNoteSheet(save: (String) -> Unit, cancel: () -> Unit) {
                 val where = listOf(Retours.screen, Retours.tuto).filter { it.isNotEmpty() }.joinToString(" · ")
                 if (where.isNotEmpty()) Text(where, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 2)
                 OutlinedTextField(
-                    value = text, onValueChange = { text = it }, label = { Text(tr("Ta note")) }, minLines = 3,
+                    value = text, onValueChange = edit, label = { Text(tr("Ta note")) }, minLines = 3,
                     modifier = Modifier.fillMaxWidth().focusRequester(focus).testTag("retours_note_text"),
                 )
                 Text(tr("Astuce : le micro du clavier permet de dicter. Une capture de l'écran est jointe."),

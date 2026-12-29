@@ -4,6 +4,7 @@ package com.pocketstudio.app.session
 
 import com.pocketstudio.ui.pressScale
 import com.pocketstudio.model.i18n.inSentence
+import com.pocketstudio.ui.ScaledAlertDialog
 import com.pocketstudio.ui.ScaledBottomSheet
 import com.pocketstudio.ui.ScaledDropdownMenu
 
@@ -31,12 +32,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -133,10 +137,34 @@ fun SongChordsRoute(vm: RhythmViewModel, close: () -> Unit) {
 
 @Composable
 fun SongChordsSheet(ui: SongChordsUi, actions: SongChordsActions, close: () -> Unit) {
-    val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("song_chords_sheet")) {
+    // V2-002: left (« retour », a touch beside, a swipe) while other chords are heard, it stays and asks what to do with them.
+    var asking by remember { mutableStateOf(false) }
+    val trying by rememberUpdatedState(ui.trying)
+    val state = rememberModalBottomSheetState(
+        skipPartiallyExpanded = true,
+        confirmValueChange = { to -> (to != SheetValue.Hidden || !trying).also { if (!it) asking = true } },
+    )
+    if (asking && ui.trying) ChordsTriedDialog(keep = actions.apply, drop = actions.cancel, stay = { asking = false })
+    ScaledBottomSheet(onDismissRequest = { if (trying) asking = true else close() }, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("song_chords_sheet")) {
         SongChordsContent(ui, actions)
     }
+}
+
+/** The chords being tried are not in the song yet: kept (one step to undo), or the old ones back; beside: still trying. */
+@Composable
+private fun ChordsTriedDialog(keep: () -> Unit, drop: () -> Unit, stay: () -> Unit) {
+    ScaledAlertDialog(
+        onDismissRequest = stay,
+        modifier = Modifier.testTag("song_chords_ask"),
+        title = { Text(tr("Accords du morceau")) },
+        text = { Text(tr("Tu écoutes les nouveaux accords. « Appliquer » les garde (une étape à annuler), « Annuler » remet ceux d'avant.")) },
+        confirmButton = {
+            TextButton(onClick = keep, modifier = Modifier.heightIn(min = 48.dp).testTag("song_chords_ask_keep")) { Text(tr("Appliquer à tout le morceau")) }
+        },
+        dismissButton = {
+            TextButton(onClick = drop, modifier = Modifier.heightIn(min = 48.dp).testTag("song_chords_ask_drop")) { Text(tr("Annuler")) }
+        },
+    )
 }
 
 /** The sheet's body (drawn alone in the screenshots). */

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.remix.C18t46RefusedSendTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-25T03:10:43.540Z" hostname="vm" time="0.496">
+  <properties/>
+  <testcase name="aSilentPieceRefusedIsNotSaidToBeOnAPad" classname="com.pocketstudio.app.remix.C18t46RefusedSendTest" time="0.493"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before C18t46RefusedSendTest.aSilentPieceRefusedIsNotSaidToBeOnAPad
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

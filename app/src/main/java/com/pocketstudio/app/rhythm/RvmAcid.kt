@@ -1,0 +1,128 @@
+package com.pocketstudio.app.rhythm
+
+import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.AcidPattern
+import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.AcidSound
+import com.pocketstudio.model.AcidStep
+import com.pocketstudio.model.AutoTarget
+import com.pocketstudio.model.LiveSlots
+import com.pocketstudio.model.SongPart
+import com.pocketstudio.model.SoundLibrary
+import com.pocketstudio.model.i18n.tr
+
+// 303: sound and steps. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
+
+internal fun RhythmViewModel.applyAcidSoundBody(sound: AcidSound) {
+    session.edit { p -> p.copy(acid = p.acid.copy(sound = sound.sanitized())) }
+    if (NativeEngine.isAvailable) project.value.acid.sound.values().forEachIndexed { i, v -> NativeEngine.setAcidParam(i, v) }
+}
+
+internal fun RhythmViewModel.randomAcidBody() = applyAcidSound(SoundLibrary.randomAcid(acidRandomForTest ?: kotlin.random.Random.Default, keep = project.value.acid.sound))
+
+internal fun RhythmViewModel.selectAcidStepBody(step: Int) {
+    _selectedAcidStep.value = step
+}
+
+internal fun RhythmViewModel.generateAcidBody() {
+    val before = project.value.acid
+    // In the song's key (and with its style's feel), as the assistant's generator: no wrong note.
+    session.edit { com.pocketstudio.model.WizardAcid.generatedIn(it) }
+    pushAcid(project.value.acid)
+    // T17-42: a line was written there: said replaced, with « Annuler ».
+    if (before.steps.take(before.length).any { it.gate } && project.value.acid != before) saidDone(tr("Nouveau pattern : il remplace l'ancien."))
+}
+
+/** The step set under the grid, always one of the line shown (C18-rythme-240): a shorter line come meanwhile puts it back on the first. */
+private fun RhythmViewModel.selectedOnLine(): Int {
+    if (_selectedAcidStep.value >= project.value.acid.length) _selectedAcidStep.value = 0
+    return _selectedAcidStep.value
+}
+
+internal fun RhythmViewModel.editAcidStepBody(transform: (AcidStep) -> AcidStep) {
+    val index = selectedOnLine()
+    session.edit { p -> p.copy(acid = p.acid.withStep(index, transform(p.acid.steps[index]))) }
+    if (NativeEngine.isAvailable && !waitsFor(LiveSlots.ACID)) NativeEngine.setAcidStep(index, project.value.acid.steps[index].pack())
+}
+
+internal fun RhythmViewModel.toggleAcidLockBody() {
+    val index = selectedOnLine()
+    session.edit { p ->
+        val locked = p.acid.locked.let { if (index in it) it - index else it + index }
+        p.copy(acid = p.acid.copy(locked = locked))
+    }
+}
+
+/** A finger on 303 knob [index] or off it: while held, its automation lane lets the finger play it (see [holdSetting]). */
+internal fun RhythmViewModel.holdAcidKnobBody(index: Int, held: Boolean) {
+    if (index in AutoTarget.ACID_PARAMS) holdSetting(AutoTarget.acid(index), held)
+}
+
+/**
+ * Touch take-over: while a finger holds the control of [target] (a 303 knob now; a fader or an
+ * effect's knob later, the Live screen's big controls), no automation lane writes that setting
+ * in the engine, so the gesture is heard during the song; let go, the lanes drive it again from
+ * the next step. While recording, the gesture is still written into its lane ([recordAutomation]).
+ */
+internal fun RhythmViewModel.holdSettingBody(target: AutoTarget, held: Boolean) {
+    if (!target.isValid) return
+    val changed = if (held) heldSettings.add(target) else heldSettings.remove(target)
+    if (!changed || !NativeEngine.isAvailable) return
+    if (held) NativeEngine.setAutomationHold(target.pack(), true) else releaseHold(target.pack())
+}
+
+internal fun RhythmViewModel.shiftAcidRootBody(semitones: Int) {
+    session.edit { p -> p.copy(acid = p.acid.copy(root = p.acid.root + semitones)) }
+    if (NativeEngine.isAvailable) NativeEngine.setAcidRoot(project.value.acid.root)
+}
+
+internal fun RhythmViewModel.setAcidDensityBody(density: Float) {
+    session.edit("acid-density") { p -> p.copy(acid = p.acid.copy(density = density)) }
+}
+
+/** The step the card shows: [selected], or the first one when the line on screen is shorter (another part shown while playing). */
+internal fun stepOnLine(selected: Int, line: AcidPattern): Int = if (selected < line.length) selected else 0
+
+/**
+ * All parts share the root: when it goes to the engine while another part than the one shown plays, that part's
+ * line, written around the same root (« Générer », « Annuler », « Rétablir »), goes with it.
+ */
+private fun RhythmViewModel.sendHeardLine() {
+    val p = project.value
+    val scene = sceneOfSlot(p, LiveSlots.ACID)?.takeIf { it in p.allScenes.indices } ?: return  // a part taken away: its last notes go on
+    val part = playingPart()?.takeIf { scene == it.scene || scene == it.sceneFor(SongPart.ACID) }
+    val line = if (part != null) viewOf(p, part.scene, part).acid else viewOf(p, scene, null).acid
+    NativeEngine.setAcidLength(line.length)
+    line.steps.forEachIndexed { i, s -> NativeEngine.setAcidStep(i, s.pack()) }
+}
+
+/**
+ * The 303 cell waiting for its launch line in the Live: its notes are sent again as they are written now. [stagedFrom]
+ * stays as it was: the part shown is still sent whole at its launch, its curves with it. A part of the song or a scene
+ * chosen since took the only waiting place of the engine: its line is not touched ([restageIfEditingUpcoming] sees to it).
+ */
+private fun RhythmViewModel.restageWaitingLine() {
+    if (pushingPart || NativeEngine.isCapturing || stagedFrom[LiveSlots.ACID] == null || somethingWaits()) return
+    val p = project.value
+    val scene = _liveGrid.value?.slot(LiveSlots.ACID)?.pending?.takeIf { it in p.allScenes.indices } ?: return
+    val line = viewOf(p, scene, null).acid
+    NativeEngine.setStaging(true)
+    NativeEngine.setAcidLength(line.length)
+    line.steps.forEachIndexed { i, s -> NativeEngine.setAcidStep(i, s.pack()) }
+    NativeEngine.setStaging(false)
+}
+
+/** The acid line to the engine: its notes (unless [editsWait]), root and knobs ([keep]: knobs left as they are). */
+internal fun RhythmViewModel.pushAcid(acid: AcidPattern, keep: Set<Int> = emptySet()) {
+    selectedOnLine()
+    if (!NativeEngine.isAvailable) return
+    // Another scene plays (staying on this one during the song): only the sound goes now.
+    val notes = !waitsFor(LiveSlots.ACID)
+    if (notes) NativeEngine.setAcidLength(acid.length)
+    NativeEngine.setAcidRoot(acid.root)
+    if (notes) acid.steps.forEachIndexed { i, s -> NativeEngine.setAcidStep(i, s.pack()) } else sendHeardLine()
+    restageWaitingLine()
+    // The knobs moved on the Live page stay where the fingers left them (until Stop).
+    val moved = if (NativeEngine.isCapturing) emptyMap() else _liveAcid.value
+    acid.sound.values().forEachIndexed { i, v -> if (i !in keep) NativeEngine.setAcidParam(i, moved[i] ?: v) }
+}

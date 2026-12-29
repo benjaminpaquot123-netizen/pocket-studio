@@ -42,7 +42,6 @@
   "Lancer la ligne": "पंक्ति शुरू करो",
   "Arrêter la ligne %d": "पंक्ति %d रोकें",
   "Lancer la ligne %d à la mesure": "पंक्ति %d को बार पर शुरू करो",
-  "Prêt : ça part à la mesure": "तैयार: बार पर शुरू होगा",
   "1 mesure · touche pour finir": "1 बार · खत्म करने के लिए टैप करो",
   "%d mesures · touche pour finir": "%d बार · खत्म करने के लिए टैप करो",
   "Ça finit à la mesure…": "बार पर खत्म होगा…",
@@ -113,7 +112,5 @@
   "À taper : %s": "टैप करो: %s",
   "À revoir : %s": "दोबारा देखो: %s",
   "coup %1$d (%2$s)": "चोट %1$d (%2$s)",
-  "à taper maintenant": "अभी टैप करो",
-  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ प्रोजेक्ट का संगीत और जले हुए पैड बजाता है। किसी पैड को शुरू करने के लिए उसे छुएँ।",
-  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: प्रोजेक्ट का संगीत और जले हुए पैड ताल में शुरू करता है। ■ सब कुछ रोक देता है।"
+  "à taper maintenant": "अभी टैप करो"
 }

@@ -2,5 +2,10 @@
   "Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.": "तुम्हारे फ़ेवरेट भर गए हैं (%d): नया जोड़ने के लिए एक ☆ हटाओ।",
   "Il faut une connexion internet pour télécharger un instrument réel.": "असली इंस्ट्रूमेंट डाउनलोड करने के लिए इंटरनेट कनेक्शन चाहिए।",
   "Arrêter le téléchargement": "डाउनलोड रोको",
-  "Connexion internet nécessaire": "इंटरनेट कनेक्शन चाहिए"
+  "Connexion internet nécessaire": "इंटरनेट कनेक्शन चाहिए",
+  "Il manque un pad dans ta prise : son fichier est illisible.": "तुम्हारी टेक में एक पैड नहीं है: उसकी फ़ाइल पढ़ी नहीं जा सकती।",
+  "Il manque %d pads dans ta prise : leurs fichiers sont illisibles.": "तुम्हारी टेक में %d पैड नहीं हैं: उनकी फ़ाइलें पढ़ी नहीं जा सकतीं।",
+  "Une ancienne prise manque : son fichier n'est plus sur le téléphone.": "एक पुरानी टेक नहीं है: उसकी फ़ाइल अब फ़ोन पर नहीं है।",
+  "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.": "%d पुरानी टेक नहीं हैं: उनकी फ़ाइलें अब फ़ोन पर नहीं हैं।",
+  "La prise qui attendait est annulée : retouche « Enregistrer ce que je joue » pour la relancer.": "जो टेक इंतज़ार कर रही थी वह रद्द हो गई: उसे फिर शुरू करने के लिए “जो बजा रहा हूँ, रिकॉर्ड करो” दोबारा छुओ।"
 }

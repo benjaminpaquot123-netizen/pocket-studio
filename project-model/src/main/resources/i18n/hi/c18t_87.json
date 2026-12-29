@@ -1,1 +1,5 @@
-{}
+{
+  "« %s » dépasse 64 Mo : retire ce son du pack, puis réessaie.": "“%s” 64 MB से बड़ा है: इस साउंड को पैक से हटाओ, फिर दोबारा कोशिश करो।",
+  "Pas assez de pads pour tout le pack. Sons laissés de côté : %d.": "पूरे पैक के लिए पैड कम हैं। छूटे हुए साउंड: %d।",
+  "Fait : kit %1$s. Ta basse 808 reste sur le pad %2$d.": "हो गया: किट %1$s। तुम्हारा 808 बेस पैड %2$d पर ही रहेगा।"
+}

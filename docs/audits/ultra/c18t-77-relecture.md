@@ -1,4 +1,4 @@
-relu : 1ab6dba75d363adbbd73835a5b3cc732956f87a7
+relu : d6320a8208200a43ed92f71fd9b730b63daf03b0
 
 # Relecture neuve : lot C18T-77
 
@@ -34,5 +34,19 @@ Après cette première lecture : seuls le rapport et les décisions ont changé 
 - Pas vérifié : le fond des lots 11 et 15, le rendu à l'écran.
 
 Après cette seconde lecture : seul le rapport a changé, aucun code.
+
+## Retour du 2026-12-24 (6f3fe263 à b0a8da54), troisième relecteur, neuf
+- Cause exacte ; changer les trois tests est légitime (demandé mot pour mot par 416), aucun défaut de l'appli masqué ; tests pas affaiblis ; comptes de touchers justes ; aucun fichier de l'appli touché.
+- Mineurs : le retrait antérieur `53ad2823aa` était tu, le titre et la ligne « fichiers: » incomplets, le dossier « Mélodies » de la première piste fixé en dur par aucun test. Tous dits depuis dans le rapport.
+- Pas vérifié : les tests n'ont pas été rejoués par le relecteur.
+
+Après cette troisième lecture : seuls le rapport et les décisions ont changé, aucun code ni test.
+
+## Fusion de C18T-57A (00cd644ba), quatrième relecteur, neuf
+- Fusion exacte, rien de perdu ; dans `RemixScreen.kt`, les deux corrections vont ensemble dans les ordres suivis ; `cutClosed()` appelé deux fois est sans danger.
+- Mineur, déjà là avant la fusion, non rejoué : la même chanson redécoupée après « Accueil » et un retour par un autre onglet (l. 357, 369-370). Dit dans le rapport.
+- Mineur, théorique : une chanson demandée absente de la liste à l'ouverture laisserait l'ancien plateau jusqu'à la prochaine ouverture (l. 357, 362).
+
+Après cette quatrième lecture : seul le rapport a changé, aucun code ni test.
 
 Verdict : 0 bloquant, 0 grave

@@ -3,7 +3,6 @@
   "Copier ces %d notes": "Diese %d Noten kopieren",
   "Supprimer la note": "Note löschen",
   "Supprimer ces %d notes": "Diese %d Noten löschen",
-  "Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "Kästchen antippen: Note hinzufügen. Note antippen: entfernen. Lang drücken: ihr Menü (kopieren, löschen…). Ziehen: verschieben, am Ende: verlängern. Zahlen oben: ein ganzer Takt. Untere Leiste: ziehen, um die Velocity einzustellen.",
   "%s demi-ton": "%s Halbton",
   "Régler le son (filtre, enveloppe…)": "Klang einstellen (Filter, Hüllkurve…)",
   "Un passe-bas à %s : il garde le grave et adoucit l'aigu.": "Ein Tiefpass bei %s: Er behält die Tiefen und macht die Höhen weicher.",

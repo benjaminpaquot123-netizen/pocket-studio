@@ -1,1 +1,4 @@
-{}
+{
+  "La chanson du remix n'est pas dans le .zip : il faudra la séparer à nouveau.": "리믹스의 곡이 .zip에 없어요. 다시 분리해야 해요.",
+  "« %s » quitte l'appareil. Dans tes projets, les pistes qui l'utilisent joueront leur son de synthé tant que tu ne l'as pas retéléchargé.": "“%s”이(가) 기기에서 지워져요. 프로젝트에서 이 악기를 쓰는 트랙은 다시 받을 때까지 신스 사운드로 재생돼요."
+}

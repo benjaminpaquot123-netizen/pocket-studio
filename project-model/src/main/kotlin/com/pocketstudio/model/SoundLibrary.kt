@@ -6,10 +6,11 @@ import kotlin.random.Random
 
 /**
  * A ready-made or saved sound: [category] groups it in the browser. A kept one (« Garder ce son ») also keeps
- * [fx], the effects of its track then (audit ultra round 1, n° 35): they come back with it.
+ * [fx], the effects of its track then (audit ultra round 1, n° 35): they come back with it. [dry]: kept from a
+ * track known to have no effect (C18-rythme-151): it comes back without any; false on a sound kept before this mark.
  */
 @Serializable
-data class NamedSound<T>(val name: String, val category: String, val sound: T, val fx: Channel? = null)
+data class NamedSound<T>(val name: String, val category: String, val sound: T, val fx: Channel? = null, val dry: Boolean = false)
 
 /**
  * n° 35: the effects a kept sound brings with it: its track's effects, sends and quick controls (its volume
@@ -203,6 +204,12 @@ object SoundLibrary {
             ?: SYNTH_V3.firstOrNull { it.sound.identity() == wanted }?.name?.takeIf { name -> among.any { it.name == name } }
             ?: SYNTH_V2.firstOrNull { it.sound.identity() == wanted }?.name?.takeIf { name -> among.any { it.name == name } }
             ?: among.firstOrNull { it.sound.identity().toneless() == wanted.toneless() }?.name
+    }
+
+    /** The name of the sound [patch] plays, of the library or of [kept]: a kept one only when nothing at all was changed (C18-rythme-128). */
+    fun synthShown(patch: SynthPatch, kept: List<NamedSound<SynthPatch>>): String? {
+        val wanted = patch.sanitized()
+        return (SYNTH + kept).firstOrNull { it.sound.sanitized() == wanted }?.name ?: synthNameOf(patch)
     }
 
     /** The library family (« Leads », « Nappes », « Pluck »…) of the synth sound [patch] plays, null when it is none of them. */

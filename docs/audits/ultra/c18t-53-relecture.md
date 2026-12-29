@@ -1,6 +1,6 @@
 # Relecture C18T-53
 
-relu : a0b79045bf09c8f93ce26ddad9deeea1d794424f
+relu : b76de5ebba26798d92edd19bb03c663ec700f90a
 
 ## Méthode
 
@@ -72,5 +72,21 @@ Non vérifié :
 - que chaque test rouge l'était bien à son commit ;
 - les captures d'écran ;
 - un vrai téléphone.
+
+## Relecture neuve de la fusion af000d4551 (intégration, paquet 49 entré), 2026-12-24
+
+Relecteur neuf, lecture par git seulement (`git show`, `git diff`, `git merge-tree`). Aucun test, aucune compilation, aucune capture. Parents : 82e012ba8b (lot) et 245d32ff8b (intégration).
+
+- **Résolution à la main** : un seul conflit, dans `PadLiveScreen.kt` : `padWithRoom` et `SOUNDS_LAND_MS`, mêmes déclarations des deux côtés, dans l'ordre inverse. La tête les garde une fois chacune (`:554`, `:557`). Le reste de la tête est identique à la fusion automatique, rejouée à part. Rien de perdu ni d'inventé.
+- **Fichiers du lot** : les 29 fichiers de la ligne « fichiers: » sont identiques à la tête du lot avant la fusion, `PianoRoll.kt` et le tuto compris. La fusion ne change aucun Kotlin de production. Hors textes et docs, elle apporte six fichiers (`ScenariosTour10.kt`, `GuideViewModelTest.kt`, `garde-classes.txt`, `garde-integration.sh`, `lots-ouverts.sh` et son test).
+- **Catalogues** : 3184 JSON valides, sans doublon ni valeur vide ; 11 clés retirées volontairement d'un côté ou de l'autre (8 par la purge 4662f976fc, 3 par le lot), aucune encore demandée par l'appli ; `I18n.kt` : 227 catalogues, sans doublon ; `c18t_53.json` : 7 clés, les mêmes dans les 14 langues, toutes utilisées.
+
+Constats apportés par la fusion : aucun. Existants avant :
+1. **Mineur** : « Presque fini ! » (`en/tuto.json:116` et les 13 autres langues) n'est plus utilisée que dans des commentaires de tests ; `I18nCatalogTest#noTranslationIsLeftUnused` devrait donc rester rouge à la tête (non lancé). À retirer avant la CI du paquet.
+2. **Mineur** (texte) : « Rouges hérités » du rapport compte 14 clés orphelines et deux rouges d'`Oracles1215Test` ; ce compte date d'avant la fusion, à remesurer.
+
+Non vérifié : compilation, tests, garde transverse et captures sur la tête fusionnée ; le fond des lots empilés (31, 51, 55, 60, 62, 64, 66, 70) et leurs fusions antérieures à a0b79045bf ; le contenu de `lots-ouverts.sh`.
+
+`relu` passe de a0b79045bf à b76de5ebba : code relu à af000d4551 ; ensuite, seuls le rapport et les dossiers des sièges ont changé.
 
 Verdict : 0 bloquant, 0 grave

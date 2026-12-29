@@ -226,6 +226,16 @@ internal fun LaunchWatch(gate: LaunchGate, vm: com.pocketstudio.app.rhythm.Rhyth
     }
 }
 
+/** Whether [project] is a « Mon premier morceau » with cards left to decide, as the Guide reads them ([guideUi]). */
+private fun firstSongGoesOn(project: com.pocketstudio.model.Project, guideUi: com.pocketstudio.app.guide.GuideUi): Boolean =
+    com.pocketstudio.model.guide.GuideStart.firstSongUnderWay(project) { id ->
+        // A card that does not apply to this song (no style: no « Change un son ») counts as settled.
+        if (guideUi.loading) project.guide.statusOf(id).settled else guideUi.cards[id]?.status?.settled ?: true
+    }
+
+/** C18T-56, V1-050: « Reprendre Mon premier morceau » goes on in the open song; false: it begins one. */
+internal fun firstSongGoesOn(vm: com.pocketstudio.app.rhythm.RhythmViewModel): Boolean = firstSongGoesOn(vm.project.value, vm.guide.ui.value)
+
 /**
  * The screen itself while [show], drawn in the app's own window over the studio (see [LaunchChoice]
  * with inline): it is already there under the opening's logo, which then simply fades off it.
@@ -246,10 +256,7 @@ internal fun LaunchChooser(
     val now = androidx.compose.runtime.remember { System.currentTimeMillis() }
     // « Reprendre Mon premier morceau » while its cards are not all decided (the Guide's reading of them, G5 review).
     val guideUi by vm.guide.ui.collectAsStateWithLifecycle()
-    val firstSong = com.pocketstudio.model.guide.GuideStart.firstSongUnderWay(project) { id ->
-        // A card that does not apply to this song (no style: no « Change un son ») counts as settled.
-        if (guideUi.loading) project.guide.statusOf(id).settled else guideUi.cards[id]?.status?.settled ?: true
-    }
+    val firstSong = firstSongGoesOn(project, guideUi)
     // Lot F24, DIALOG-30: « Continuer » says this project's own mode; a mode chosen for a new song then given up
     // (the global one) is the next song's, not this one's.
     val context = androidx.compose.ui.platform.LocalContext.current

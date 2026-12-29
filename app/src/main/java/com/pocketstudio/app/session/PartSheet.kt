@@ -75,6 +75,7 @@ import com.pocketstudio.model.fadeIn
 import com.pocketstudio.model.fadeOut
 import com.pocketstudio.model.fillAtEnd
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.model.insertSongPart
 import com.pocketstudio.model.partToFollow
 import com.pocketstudio.model.endsOnFill
@@ -196,7 +197,11 @@ fun PartIntent.refusal(project: Project? = null, index: Int = 0): String = when 
     PartIntent.FadeIn, PartIntent.FadeOut -> when {
         // C18T-69 (C18-rythme-428): the notice knows no project; the sheet's own line names the one reason.
         project == null -> tr("Rien n'a changé : le fondu est déjà là, les courbes sont toutes prises, ou le morceau est trop long.")
-        !project.fadeReaches(index) -> tr("Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau.", project.curveBars)
+        !project.fadeReaches(index) -> trCount(
+            project.curveBars,
+            "Rien n'a changé : un fondu se pose dans la première mesure du morceau.",
+            "Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau.",
+        )
         // The volume has its curve: only the same fade changes nothing.
         project.automation.any { it.target == AutoTarget.masterVolume() } ->
             tr("Rien n'a changé : le fondu est déjà là.")
@@ -206,7 +211,11 @@ fun PartIntent.refusal(project: Project? = null, index: Int = 0): String = when 
     PartIntent.Ending -> when {
         project == null -> tr("Rien n'a changé : les 16 courbes sont prises, il n'y a plus de place, ou le morceau est trop long.")
         project.songBars + PartIntents.BARS > project.curveBars ->
-            tr("Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau.", project.curveBars)
+            trCount(
+                project.curveBars,
+                "Rien n'a changé : un fondu se pose dans la première mesure du morceau.",
+                "Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau.",
+            )
         project.automation.size >= AutomationLane.MAX_LANES && project.automation.none { it.target == AutoTarget.masterVolume() } ->
             tr("Rien n'a changé : les 16 courbes sont prises. Retires-en une dans Mix.")
         else -> noRoom()

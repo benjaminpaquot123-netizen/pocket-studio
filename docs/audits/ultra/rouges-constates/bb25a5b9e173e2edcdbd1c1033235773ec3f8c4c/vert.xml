@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.live.C18tN6LiveRemixTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-25T08:40:39.118Z" hostname="vm" time="8.115">
+  <properties/>
+  <testcase name="controlAPassageLaunchedInATakeStays" classname="com.pocketstudio.app.live.C18tN6LiveRemixTest" time="5.38"/>
+  <testcase name="theCellPutOnTheFirstPartMadeItsOwnIsTheOnePlayed" classname="com.pocketstudio.app.live.C18tN6LiveRemixTest" time="0.679"/>
+  <testcase name="controlAnotherPassageInTheSameCellMovesNothing" classname="com.pocketstudio.app.live.C18tN6LiveRemixTest" time="0.694"/>
+  <testcase name="theCellPutOnAVariationIsTheOnePlayed" classname="com.pocketstudio.app.live.C18tN6LiveRemixTest" time="0.807"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,6 +1,23 @@
 # Relecture neuve : lot C18T-44
 
-relu : 1fa9b289de760d765f37df314ee851b1a91a862b
+relu : 16822ffac4c05ddee526565d3d79c004cac0545b
+
+## Relecture à la porte du paquet 50
+
+- Tête lue : 16822ffac4, contre 61c819afe5. Lecture seule, aucun test joué.
+- **Le lot 74 n'est pas dans cette branche**, contrairement à la consigne : 30 commits manquent, dont tous ceux de son code. Sa réunion avec le 44 n'est donc pas jugée ; un essai de fusion à blanc ne donne aucun conflit de texte, rien de plus.
+- Fusion d'absorption refaite à blanc : aucun conflit, résultat identique. Depuis l'ancienne relecture : son compte rendu et cette fusion, rien d'autre.
+- Lots portés : 68, 69, 70, 80, 31, 60, 62, 75 entiers ; du 66, tout le code, sans sa dernière fusion. `ci.yml` et `PadLiveScreen.kt` sont identiques à la tête du paquet ; `padWithRoom` et `SOUNDS_LAND_MS` y sont une seule fois.
+- Textes : catalogues valides, 91 zones une fois chacune, aucune phrase perdue ni vide ; les textes ajoutés trouvés dans le code sont dans toutes les langues.
+- Code propre au lot relu : numéro de version, « Quoi de neuf » traduit, reprise du tuto en tête, pastille du mode, rail, pavé du tempo. Aucun bloquant ni grave trouvé.
+- **Rouge prévu si le 44 passe sans le 26 ou le 43** : `RepT17PadliveStillPadsTest#thePadsOnlyGrowWhilePlusFolds` est encore là ; le lot 31 l'annonce rouge et c'est le 26 (porté par le 43) qui l'enlève. À mettre dans le même train.
+- Gêne : l'annonce « Nouvelle version 0.… » (AppRoot.kt:4782) garde l'ancien numéro, alors que les réglages disent v37.7. Le rapport le dit.
+- Gêne : près de la pastille, un nom de morceau long peut rétrécir ou disparaître. Le rapport le dit.
+- Détail : la liste des nouvelles traduites est à refaire à chaque version, sinon le texte reste en français.
+- « fichiers: » correspond aux fichiers du lot. Aucun secret, audio, nom interdit ni lien symbolique trouvé.
+
+## Relecture d'avant l'absorption
+relu alors sur 1fa9b289de760d765f37df314ee851b1a91a862b
 
 ## Relecture à la porte du paquet 50
 
@@ -66,6 +83,8 @@ Les fichiers touchés sont ceux de la liste du rapport. Ni secret, ni audio, ni 
 - A. **Mineur, prouvé par calcul**, de ce lot, ouvert. `TopBar.kt` (400 et 409) : la pastille est jugée avec 2 dp de plus que ce qui est dessiné. Entre 504 et 519 dp de rangée utile, « A · Couplet » peut devenir « A » et ↶ ↷ apparaître. Aucun bouton ne se perd. Dit dans le rapport.
 - B. **Mineur, prouvé par lecture**, trou de test, ouvert. `C18t44RailLangTest` joue sept noms sans « Structure » ni « Live », dans des cases de 51 dp ; les cases de 40 à 44 dp ne sont jouées qu'en français. Dit dans le rapport.
 - C. **Mineur, prouvé par calcul**, aspect, mécanisme ancien, ouvert. Police à 200 % : « Mix » est écrit plus gros que « Mon morceau » dans le même rail. Dit dans le rapport.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict d'alors : 0 bloquant, 0 grave
 

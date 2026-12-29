@@ -1,4 +1,11 @@
 {
   "Mettre « %s » sur les 16 pads de la Batterie": "“%s”를 드럼의 16패드에 넣기",
-  "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "라이브러리, 파일, 또는 드럼에서 “이 샘플을 건반으로 연주”로 패드에서 가져오세요."
+  "Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.": "라이브러리, 파일, 또는 드럼에서 “이 샘플을 건반으로 연주”로 패드에서 가져오세요.",
+  "La boucle est pleine (%d notes) : efface des notes pour en ajouter.": "루프가 가득 찼어요(노트 %d개). 노트를 지우면 새로 추가할 수 있어요.",
+  "Le fichier MIDI n'est pas entré en entier.": "MIDI 파일이 전부 들어오지는 않았어요.",
+  "Notes en trop : %d.": "남는 노트: %d.",
+  "Canaux sans piste libre : %d.": "빈 트랙이 없는 채널: %d.",
+  "Notes de batterie sans pad : %d.": "패드가 없는 드럼 노트: %d.",
+  "Pads 9 à 16 tous pris : dans Rythme, vide un de ces pads (son et coups, partout).": "패드 9~16을 모두 쓰고 있어요. 리듬에서 그중 하나를 비우세요(사운드와 히트, 모든 파트에서).",
+  "Pads 9 à 16 tous pris : dans Batterie, vide un de ces pads (son et coups, partout).": "패드 9~16을 모두 쓰고 있어요. 드럼에서 그중 하나를 비우세요(사운드와 히트, 모든 파트에서)."
 }

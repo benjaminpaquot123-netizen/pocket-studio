@@ -75,6 +75,7 @@ import com.pocketstudio.app.mixer.LIMITER_METER
 import com.pocketstudio.app.mixer.StripInfo
 import com.pocketstudio.app.rhythm.ExportFormat
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.app.rhythm.SharedName
 import com.pocketstudio.app.rhythm.stripSounds
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.DefaultNames
@@ -569,9 +570,11 @@ fun ShareSheetContent(
             // Tour 9 (base-rouges2): the switch row is 48 dp tall; under the name it pushed « Longueur de la boucle » out of
             // a small phone's sight (« partager » took a scroll, budget 3 touches, G1). It sits under the loop's length now;
             // the label of the name field above still says whether the project is renamed.
+            // V2-040: one line whole or not at all (the pinned formats cut it in two); once another name is typed, it comes
+            // right under that name, before what is only read.
             val renameRow: @Composable () -> Unit = {
                 Row(
-                    Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                    Modifier.layoutId(WHOLE_LINE).fillMaxWidth().heightIn(min = 48.dp)
                         .toggleable(value = ui.renameProject, role = Role.Switch, onValueChange = actions.renameProject)
                         .testTag("share_rename_project"),
                     verticalAlignment = Alignment.CenterVertically,
@@ -586,7 +589,8 @@ fun ShareSheetContent(
                     Switch(checked = ui.renameProject, onCheckedChange = null, modifier = Modifier.padding(start = 8.dp))
                 }
             }
-            if (!canRename) sentence?.invoke(Modifier)
+            val nameTyped = canRename && ui.name.trim() != initialShareName(ui.projectName.orEmpty())
+            if (!canRename) sentence?.invoke(Modifier) else if (nameTyped) renameRow()
             if (cramped) FormatChips(ui, actions, simple)
             // How long it lasts, and one last listen (the saturation is checked while it plays).
             // Tour 8, R (seat 3a #64): one line whole or not at all; the edge cut it under the clock (hi, 130 %) and
@@ -680,7 +684,7 @@ fun ShareSheetContent(
                     }
                 }
             }
-            if (canRename) renameRow()
+            if (canRename && !nameTyped) renameRow()
             // Audit ultra round 3 (n° 10, seats A d 3, F b 26): the target chosen here, where the song leaves (it was only
             // said, « se règle dans Mix », and only once set there). The same setting as Mix's. Pro keeps it above the checks.
             // Tour 7 lot 5 D3: the same plain target chips in both modes (Pro's LUFS stay in Mix and under « détails »).
@@ -1194,6 +1198,17 @@ fun ShareSheetRoute(
     // Tour 9, F122: « Renommer aussi le projet », per project. F09, DIALOG-65: untouched, it follows the field: on
     // once a name is typed, off while the field shows the suggestion (the project keeps « Mon projet 1 »).
     var renameChoice by rememberSaveable(rhythmVm.projectId) { mutableStateOf<Boolean?>(null) }
+    // V2-129: a share cancelled, or a trip to the video, gives back the name typed for it, on the page as in the sheet opened again.
+    val back by rhythmVm.shareKept.back.collectAsStateWithLifecycle()
+    LaunchedEffect(back, rhythmVm.projectId) {
+        val kept = back ?: return@LaunchedEffect
+        if (kept.projectId == rhythmVm.projectId) {
+            edited = kept.name
+            renameChoice = kept.renameChoice
+        }
+        rhythmVm.shareKept.back.value = null
+    }
+    val typed = edited?.let { SharedName(rhythmVm.projectId, it, renameChoice) }
     val renameOn = shareRenameOn(renameChoice, typed = edited != null)
     val name = edited ?: initialShareName(project.name)
     // T5-8MES: the length Mix shows and sends (the default loop until one is picked), not a second count of its own.
@@ -1233,6 +1248,7 @@ fun ShareSheetRoute(
                 } else {
                     val clean = name.trim()
                     if (renameOn && shareRenamesProject(project.name, clean)) rhythmVm.renameProject(clean)
+                    rhythmVm.shareKept.typed = typed
                     edited = null
                     if (!page) close()
                     rhythmVm.shareSong(format, title = clean)
@@ -1267,7 +1283,12 @@ fun ShareSheetRoute(
             video = {
                 val clean = name.trim()
                 // T12-81: this rename is part of the sharing too, no undo step of its own.
-                if (renameOn && shareRenamesProject(project.name, clean)) rhythmVm.renameForShare(clean)
+                if (renameOn && shareRenamesProject(project.name, clean)) {
+                    rhythmVm.shareKept.typedForVideo = typed
+                    rhythmVm.renameForShare(clean)
+                }
+                // The project's own name shows by itself; one it did not take waits for the way back.
+                rhythmVm.shareKept.back.value = typed?.takeIf { rhythmVm.project.value.name != clean }
                 edited = null
                 if (!page) close()
                 video()

@@ -1,1 +1,7 @@
-{}
+{
+  "Partage annulé.": "Sharing cancelled.",
+  "La courbe de l'effet remplacé part aussi (Annuler la rend).": "The replaced effect's curve goes too (Undo brings it back).",
+  "Les courbes des effets remplacés partent aussi (Annuler les rend).": "The replaced effects' curves go too (Undo brings them back).",
+  "Ambiance posée : la courbe de l'effet remplacé est partie.": "Ambience set: the replaced effect's curve is gone.",
+  "Ambiance posée : les courbes des effets remplacés sont parties.": "Ambience set: the replaced effects' curves are gone."
+}

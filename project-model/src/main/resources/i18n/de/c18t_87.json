@@ -1,1 +1,5 @@
-{}
+{
+  "« %s » dépasse 64 Mo : retire ce son du pack, puis réessaie.": "„%s“ ist größer als 64 MB: Nimm diesen Sound aus dem Pack und versuch es noch mal.",
+  "Pas assez de pads pour tout le pack. Sons laissés de côté : %d.": "Nicht genug Pads für das ganze Pack. Weggelassene Sounds: %d.",
+  "Fait : kit %1$s. Ta basse 808 reste sur le pad %2$d.": "Erledigt: Kit %1$s. Dein 808-Bass bleibt auf Pad %2$d."
+}

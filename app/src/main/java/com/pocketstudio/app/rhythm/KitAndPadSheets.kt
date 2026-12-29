@@ -33,6 +33,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -63,6 +64,10 @@ data class KitChoice(val id: String, val name: String, val group: Int) {
         const val BUILT_IN = 0
         const val GM = 1
         const val PACK = 2
+        /** Not a kit: why the bank's kits are not listed ([name]), said in the sheet. */
+        const val NOTE = 3
+        /** Sent once by the sheet as it opens, in place of a kit: the bank on the phone is to be read for its kits. */
+        const val LOOK = "look:bank"
     }
 }
 
@@ -148,6 +153,7 @@ internal fun KitChip(name: String, onClick: () -> Unit, modifier: Modifier = Mod
 internal fun KitSheet(current: String, kits: List<KitChoice>, choose: (String) -> Unit, close: () -> Unit, chosenId: String? = null) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("kit_sheet")) {
+        LaunchedEffect(Unit) { if (kits.none { it.group == KitChoice.GM || it.group == KitChoice.NOTE }) choose(KitChoice.LOOK) }
         KitSheetContent(current, kits, { close(); choose(it) }, close, chosenId)
     }
 }
@@ -179,7 +185,9 @@ fun KitSheetContent(current: String, kits: List<KitChoice>, choose: (String) -> 
     val marked = chosenId ?: (
         kits.firstOrNull { it.name == current }
             // Its name as the pads keep it, or as a project saved before keeps it; two packs that read the same: neither is marked.
-            ?: kits.singleOrNull { DefaultNames.kitPad(it.name, 0).substringBefore(" · ") == current || wholeWords(it.name.take(KIT_NAME_KEPT)) == current }
+            ?: kits.singleOrNull { DefaultNames.kitPad(it.name, 0).substringBefore(" · ") == current || wholeWords(it.name.take(KIT_NAME_KEPT)) == current ||
+                // In another language the chip shows the pads' name translated.
+                DefaultNames.shownSample(DefaultNames.kitPad(it.name, 0)).substringBefore(" · ") == current }
         )?.id
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         val narrow = narrowSheet()
@@ -219,7 +227,11 @@ fun KitSheetContent(current: String, kits: List<KitChoice>, choose: (String) -> 
                 if (!narrow && list.size % 2 == 1) Spacer(Modifier.weight(1f))
             }
         }
-        if (kits.none { it.group != KitChoice.BUILT_IN }) {
+        // C18-rythme-287: the bank on the phone that does not open says why, instead of the advice to download it.
+        val note = kits.firstOrNull { it.group == KitChoice.NOTE }
+        if (note != null) {
+            Text(note.name, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("kit_sheet_note"))
+        } else if (kits.none { it.group != KitChoice.BUILT_IN }) {
             Text(
                 // C18T-65, C18-rythme-288: the Mode simple has no Sons tab.
                 if (com.pocketstudio.app.settings.SettingsStore.state.collectAsState().value.simpleMode) {
@@ -296,7 +308,22 @@ class PadSheetActions(
     val setLayerFrom: (index: Int, from: Int) -> Unit = { _, _ -> },
     /** « Son d'origine » touched: the message of a file that could not be read goes away (C18T-65). */
     val clearError: () -> Unit = {},
+    /** V1-090: the pad's sound on an empty live pad; what it says (under way, done, refused) goes to the function given. Null: no button. */
+    val toLive: (((String) -> Unit) -> Unit)? = null,
 )
+
+/** V1-090: sends drum pad N's sound to an empty live pad and tells what happens; null: nowhere to send it. */
+internal val LocalPadToLive = androidx.compose.runtime.staticCompositionLocalOf<((Int, (String) -> Unit) -> Unit)?> { null }
+
+/** V1-090: « Dans le Live », and what came of it just under. */
+@Composable
+private fun PadToLive(lane: Int, send: ((String) -> Unit) -> Unit) {
+    var said by androidx.compose.runtime.saveable.rememberSaveable(lane) { androidx.compose.runtime.mutableStateOf<String?>(null) }
+    OutlinedButton(onClick = { send { said = it } }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("pad_to_live")) {
+        Text(tr("Dans le Live"))
+    }
+    said?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("pad_to_live_said")) }
+}
 
 /** A pad held: its sheet (another sound in one touch, its volume and pan, cut it). */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -304,6 +331,7 @@ class PadSheetActions(
 internal fun PadSheet(ui: PadSheetUi, actions: PadSheetActions, close: () -> Unit) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     HoldAlone(true, actions.holdAlone)
+    val toLive = LocalPadToLive.current
     ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("pad_sheet")) {
         PadSheetContent(
             ui,
@@ -313,6 +341,7 @@ internal fun PadSheet(ui: PadSheetUi, actions: PadSheetActions, close: () -> Uni
                 setVolume = actions.setVolume, setPan = actions.setPan, toggleMute = actions.toggleMute, panDone = actions.panDone,
                 listenAlone = actions.listenAlone,
                 addLayer = actions.addLayer, removeLayer = actions.removeLayer, setLayerFrom = actions.setLayerFrom, clearError = actions.clearError,
+                toLive = toLive?.let { send -> { said -> send(ui.lane, said) } },
             ),
             close,
         )
@@ -369,6 +398,7 @@ fun PadSheetContent(ui: PadSheetUi, actions: PadSheetActions, close: () -> Unit)
             label = { Text(if (ui.muted) tr("Pad coupé : touche pour l'entendre") else tr("Couper ce pad")) },
             modifier = Modifier.heightIn(min = 48.dp).testTag("pad_mute"),
         )
+        actions.toLive?.let { PadToLive(ui.lane, it) }
         if (ui.pro && ui.hasSample) PadLayers(ui, actions)
     }
 }

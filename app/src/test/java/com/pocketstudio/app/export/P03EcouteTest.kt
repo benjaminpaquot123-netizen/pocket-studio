@@ -9,7 +9,6 @@ import androidx.compose.ui.test.performClick
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.ui.PocketStudioTheme
-import java.io.FileNotFoundException
 import java.io.IOException
 import org.junit.After
 import org.junit.Before
@@ -48,6 +47,21 @@ class P03EcouteTest {
         compose.waitForIdle()
     }
 
+    /** The file is still on the phone (MediaStore opens it). */
+    private fun thereIsAFile() {
+        val file = java.io.File.createTempFile("p03", ".m4a").apply { deleteOnExit() }
+        org.robolectric.shadows.ShadowContentResolver.registerProviderInternal("media", object : android.content.ContentProvider() {
+            override fun onCreate() = true
+            override fun openFile(uri: Uri, mode: String): android.os.ParcelFileDescriptor =
+                android.os.ParcelFileDescriptor.open(file, android.os.ParcelFileDescriptor.MODE_READ_ONLY)
+            override fun query(uri: Uri, p: Array<String>?, s: String?, a: Array<String>?, o: String?): android.database.Cursor? = null
+            override fun getType(uri: Uri): String = "audio/mp4"
+            override fun insert(uri: Uri, values: android.content.ContentValues?): Uri? = null
+            override fun delete(uri: Uri, s: String?, a: Array<String>?) = 0
+            override fun update(uri: Uri, values: android.content.ContentValues?, s: String?, a: Array<String>?) = 0
+        })
+    }
+
     private fun says(why: String) = compose.onNodeWithTag("my_exports_listen_failed").assertTextEquals("L'écoute n'a pas pu démarrer. $why")
 
     @Test
@@ -58,15 +72,17 @@ class P03EcouteTest {
         says("Un appel ou une autre appli utilise le son : réessaie après.")
     }
 
+    /** As the phone does it: the player only says « bad », whatever kept it from the file; the file itself is gone. */
     @Test
     fun aFileGoneIsSaid() {
-        ShadowMediaPlayer.addException(source, FileNotFoundException("gone"))
+        ShadowMediaPlayer.addException(source, IOException("bad"))
         listen()
         says("Ce fichier n'est plus sur le téléphone.")
     }
 
     @Test
     fun aFileThatCannotBeReadIsSaid() {
+        thereIsAFile()
         ShadowMediaPlayer.addException(source, IOException("bad"))
         listen()
         says("Son illisible.")
@@ -74,6 +90,7 @@ class P03EcouteTest {
 
     @Test
     fun aPlayerErrorIsSaid() {
+        thereIsAFile()
         ShadowMediaPlayer.addMediaInfo(source, ShadowMediaPlayer.MediaInfo(5_000, 0))
         var player: android.media.MediaPlayer? = null
         ShadowMediaPlayer.setCreateListener { p, _ -> player = p }

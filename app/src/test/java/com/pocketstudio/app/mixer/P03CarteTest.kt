@@ -178,4 +178,18 @@ class P03CarteTest {
         touch("export_range_from_less")
         assertEquals(41 to 42, ui.pro.fromBar to ui.pro.toBar)
     }
+
+    // V2-413: bars chosen, then the song made shorter: the lines, the choice and the button say the same bar, and « − » moves it.
+    @Test
+    fun theBarsStayInAShorterSong() {
+        card(ExportUi(what = ExportWhat.Song, format = ExportFormat.Wav, songBars = 20, pro = ExportOptions(fromBar = 36, toBar = 42)))
+        touch("export_advanced"); touch("export_final")
+        compose.onNodeWithTag("export").assertTextEquals("Créer le fichier de la mesure 20")
+        val said = shown()
+        assertTrue(said, "Début : mesure 20" in said && "Fin : mesure 20" in said)
+        assertFalse(said, "36" in said || "42" in said)
+        compose.onNodeWithTag("export_range_from_more").assertIsNotEnabled()
+        touch("export_range_from_less")
+        assertEquals(19 to 20, ui.pro.fromBar to ui.pro.toBar)
+    }
 }

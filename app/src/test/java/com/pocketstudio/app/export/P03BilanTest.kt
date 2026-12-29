@@ -130,6 +130,16 @@ class P03BilanTest {
         assertFalse(said, lowers(said))
     }
 
+    /** V2-198 on the share sheet, before the file is made: under the target, the reason and what to do. */
+    @Test
+    fun theShareSheetSaysWhatToDoToo() {
+        for (whole in listOf(true, false)) {
+            val said = shareShortLine(lufs = -12.0, targetLufs = -9.0, lossDb = 6.0, wholeSong = whole).orEmpty()
+            assertTrue(said, said.contains(TargetReach.why()))
+            assertTrue(said, said.endsWith("Pour t'en approcher : baisse un peu les graves."))
+        }
+    }
+
     /** V2-199: « Je lis le volume avant de partager : je vois le mot « visé », ou la valeur mesurée. » */
     @Test
     fun theVolumeBeforeSharingSaysItIsAimedAt() {

@@ -273,6 +273,40 @@ class P03NomTest {
         assertEquals("Mon projet 1", vm.project.value.name)
     }
 
+    /** M-06-2: renamed by hand first, then a share that fails, the app writing on its own meanwhile: the name comes back. */
+    @Test
+    fun anAutomaticWriteDuringAShareGivesTheHandGivenNameBack() {
+        val vm = open("Autre")
+        vm.renameProject("Mon projet 1")
+        idle(1_000)
+        show(vm, page = true)
+        type("Mon tube")
+        shareIt()
+        vm.session.editEverywhere { it.copy(padLive = it.padLive.copy(page = 1)) }
+        result = ExportResult.IoError
+        shareOver(vm)
+        assertEquals("Mon projet 1", vm.project.value.name)
+        vm.undo()
+        assertEquals("Autre", vm.project.value.name)
+    }
+
+    /** M-06-3: the same, the project's very first name being the one shared. */
+    @Test
+    fun anAutomaticWriteNeverTakesTheFirstNameEither() {
+        val vm = open("Mon tube")
+        vm.renameProject("Mon projet 1")
+        idle(1_000)
+        show(vm, page = true)
+        type("Mon tube")
+        shareIt()
+        vm.session.editEverywhere { it.copy(padLive = it.padLive.copy(page = 1)) }
+        result = ExportResult.IoError
+        shareOver(vm)
+        assertEquals("Mon projet 1", vm.project.value.name)
+        vm.undo()
+        assertEquals("the name chosen by hand", "Mon tube", vm.project.value.name)
+    }
+
     /** M-06-5: the share never started: the song keeps its real name, said on the sheet, and nothing waits for a later share. */
     @Test
     fun aShareThatNeverStartedShowsTheRealName() {

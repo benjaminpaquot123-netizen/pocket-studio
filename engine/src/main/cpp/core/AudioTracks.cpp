@@ -22,7 +22,8 @@ void letGo(Voice& v, int declick) {
 
 // Whether what is left of `s` past the song's end is a frozen track's tail: « Geler la piste » leaves a whole number of
 // seconds there, eight at most, and past the first one its last value says how many (Freeze.TAIL_MARK, far under what is
-// heard): neither a recording nor a song made shorter since passes for one (P-33, S-86-8). The song ends inside a block (256 frames at most), all of it still to play here.
+// heard): neither a recording nor a song made shorter since passes for one (P-33, S-86-8). The song ends inside a block
+// (256 frames at most), all of it still to play here.
 // A clip moved by `offset` frames has that much more left.
 bool frozenTail(const Sample& s, int64_t pos, int offset, int declick) {
     const int64_t second = int64_t{declick} * 200;  // the declick lasts 5 ms

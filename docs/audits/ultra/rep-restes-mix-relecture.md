@@ -2,6 +2,8 @@
 
 relu : e30ad45aba8031d8468223eaceaa86bebf27ec56
 
+**À refaire** : `eq/rep-etage-1` a été fusionné après cette relecture (`06b7a99571`). Tout ce qui suit, verdict compris, vaut pour la tête d'avant la fusion.
+
 Deux relecteurs neufs, en lecture seule, sans test lancé : le premier sur c2cc6867ec, le second sur 7a16a73eef (le dernier code), puis sur les textes changés depuis, jusqu'au commit ci-dessus.
 
 ## Premier temps (c2cc6867ec) : 0 bloquant, 1 grave

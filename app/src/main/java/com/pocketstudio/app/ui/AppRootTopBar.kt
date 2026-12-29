@@ -122,8 +122,7 @@ internal fun ColumnScope.TopRow(shell: Shell) {
     // --- as it was in AppRoot()
     val topProject by rhythmVm.project.collectAsStateWithLifecycle()
     val topTransport by rhythmVm.transport.collectAsStateWithLifecycle()
-    val topUndo by rhythmVm.session.canUndo.collectAsStateWithLifecycle()
-    val topRedo by rhythmVm.session.canRedo.collectAsStateWithLifecycle()
+    val history = barHistory(rhythmVm, context)
     val topRecording by rhythmVm.recording.collectAsStateWithLifecycle()
     val topRecordInto by rhythmVm.recordInto.collectAsStateWithLifecycle()
     val topTake by rhythmVm.audioRecording.collectAsStateWithLifecycle()
@@ -142,7 +141,7 @@ internal fun ColumnScope.TopRow(shell: Shell) {
     Box(Modifier.onSizeChanged { topRowHeight = it.height }) {
     TopBar(
         TopBarUi(
-            com.pocketstudio.model.DefaultNames.shown(topProject.name), topTransport.playing, topUndo && undoable, topRedo && undoable, topRecording || topTake != null,
+            com.pocketstudio.model.DefaultNames.shown(topProject.name), topTransport.playing, history.canUndo && undoable, history.canRedo && undoable, topRecording || topTake != null,
             micTake = micMode,
             recordLabel = recordLabelOf(tab, micMode, topRecording || topTake != null),
             // The Audio tracks screen records on the scene shown: it can be changed from there.
@@ -151,11 +150,11 @@ internal fun ColumnScope.TopRow(shell: Shell) {
             // Lying down the editors' header gives its line to the editor: the chip stays there.
             scene = if ((!simple || landscape) && (tab in SCENE_TABS || (tab == AppTab.Audio && audioPage == 0))) sceneChip(topProject) else null,
             // Audit ultra round 1 (n° 26): the Mode simple too, once ↶ was used (« Rétablir » was nowhere).
-            redo = !simple || (topRedo && undoable),
+            redo = !simple || (history.canRedo && undoable),
             mode = simple,
             // Relecture tour 1 (intégration): no thumb's bar (the Guide's panel open on a phone under 820 dp):
             // « Rétablir » keeps its place here, in Simple as in Pro, once there is something to redo.
-            redoFirst = !thumbBarUp && topRedo && undoable,
+            redoFirst = !thumbBarUp && history.canRedo && undoable,
             // Audit ultra round 2 (n° 15): the Mode simple's ↶ at the thumb only, its room to the name and « Sauvegardé ».
             undo = !(simple && thumbBarUp),
             // Report 0.22.1: the thumb's bar has ↶ and ↷: up here ↶ only beside ↷.
@@ -168,8 +167,8 @@ internal fun ColumnScope.TopRow(shell: Shell) {
         ),
         TopBarActions(
             projects = { showProjects = true }, rename = { renamingProject = true },
-            undo = { undoAndSay(rhythmVm, context, "↶ Annuler") },
-            redo = { com.pocketstudio.app.report.Journal.action("↷ Rétablir"); rhythmVm.redo() },
+            undo = history.undo,
+            redo = history.redo,
             togglePlay = rhythmVm::togglePart,
             playSong = rhythmVm::toggleWholeSong,
             toggleRecord = {

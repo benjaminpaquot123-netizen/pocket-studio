@@ -131,8 +131,12 @@ fun rememberCutModel(ui: StemBoardUi, actions: StemBoardActions): CutModel {
 internal fun openCutModel(ui: StemBoardUi, actions: StemBoardActions): CutModel {
     val last = CutVisits.last(actions, ui.setId)
     var opened: CutModel? = null
+    var told = 0
     val save: (com.pocketstudio.model.SongCuts) -> Unit = { cuts ->
+        val mine = CutHand.lastWasACut(ui.setId)
         actions.saveCuts(cuts)
+        // V2-020: the last thing done is this cut (what the screen writes by itself changes nothing to that).
+        opened?.let { if (it.gesture != told || mine) CutHand.cutMade(ui.setId); told = it.gesture }
         opened?.let { CutVisits.keepPast(actions, ui.setId, it.past()) }
     }
     return CutModel(ui.setId, ui.frames, ui.bpm, ui.firstBeat, actions.savedCuts(ui.setId, ui.frames), save, mode = last?.first ?: AutoCut.Selection, shelf = actions.cutShelf(), title = ui.name)
@@ -141,6 +145,55 @@ internal fun openCutModel(ui: StemBoardUi, actions: StemBoardActions): CutModel 
             last?.second?.let { m.stem = it }
             CutVisits.past(actions, ui.setId)?.let(m::recall)
         }
+}
+
+/**
+ * T18-11, V2-020: « Je touche « Annuler » après une coupe : cette coupe est défaite, et « Rétablir » la remet. » The
+ * bars' ↶ and ↷ act on the cut screen while it is open and the last thing done was done there. A gesture on the song
+ * since then (a tempo, a piece sent) is a newer step of the project: they take that one back first, as everywhere.
+ */
+internal object CutHand {
+    /** The cut screen shown. */
+    class Open(val model: CutModel, val undo: () -> Unit, val redo: () -> Unit)
+
+    /** The project's own steps: the last one's identity (null: none), whether one can be redone. */
+    class Song(val lastStep: () -> Any?, val canRedo: () -> Boolean)
+
+    /** The project's step on top as the last cut was made (a weak hold: no old project kept), and whether it had one to redo. */
+    private class Mark(val setId: String, val step: java.lang.ref.WeakReference<Any>?, val couldRedo: Boolean)
+
+    var open by androidx.compose.runtime.mutableStateOf<Open?>(null)
+    var song: Song? = null
+    private var mark by androidx.compose.runtime.mutableStateOf<Mark?>(null)
+
+    fun cutMade(setId: String) {
+        val song = song ?: return
+        mark = Mark(setId, song.lastStep()?.let { java.lang.ref.WeakReference(it) }, song.canRedo())
+    }
+
+    fun lastWasACut(setId: String): Boolean {
+        val m = mark?.takeIf { it.setId == setId } ?: return false
+        val top = (song ?: return false).lastStep()
+        return if (m.step == null) top == null else top != null && m.step.get() === top
+    }
+
+    private fun mine(): Open? = open?.takeIf { lastWasACut(it.model.setId) }
+
+    /** What ↶ acts on: the cut screen (its own ↶ may have nothing left: greyed, never a step of the song nobody sees), or null, the song. */
+    fun forUndo(): Open? = mine()
+
+    /** What ↷ acts on: a step of the song taken back since the last cut comes first. */
+    fun forRedo(): Open? = mine()?.takeIf { it.model.canRedo && (mark?.couldRedo == true || song?.canRedo?.invoke() != true) }
+}
+
+/** V2-020: the cut screen's gestures are told from the song's by [vm]'s own steps, while the Remix page is shown. */
+@Composable
+internal fun CutHandSong(session: com.pocketstudio.model.ProjectSession) {
+    androidx.compose.runtime.DisposableEffect(session) {
+        val here = CutHand.Song({ session.undoTop }, { session.canRedo.value })
+        CutHand.song = here
+        onDispose { if (CutHand.song === here) CutHand.song = null }
+    }
 }
 
 /** The order of the stem chips: the voice first, as on the mockup. */
@@ -360,6 +413,19 @@ fun CutScreen(
         val shown = model.stem
         model.undo()
         if (model.stem != shown) actions.stop()
+    }
+
+    /** V2-020, « Rétablir » at the thumb: as [takeBack], the other way. */
+    fun giveAgain() {
+        note = null
+        val shown = model.stem
+        model.redo()
+        if (model.stem != shown) actions.stop()
+    }
+    androidx.compose.runtime.DisposableEffect(model, actions) {
+        val here = CutHand.Open(model, ::takeBack, ::giveAgain)
+        CutHand.open = here
+        onDispose { if (CutHand.open === here) CutHand.open = null }
     }
 
     /** The « Coupes » menu: « Un bout », or the pieces of [mode] (made again, unless they are what « Un bout » left). */

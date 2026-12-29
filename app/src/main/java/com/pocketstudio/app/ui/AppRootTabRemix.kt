@@ -61,6 +61,7 @@ internal fun ColumnScope.RemixPage(shell: Shell, structureView: @Composable (Boo
     val remixMemoryNever by remixVm.memoryNever.collectAsStateWithLifecycle()
     // The free memory changes: read again each time the Remix page is shown.
     LaunchedEffect(Unit) { remixVm.checkMemory() }
+    com.pocketstudio.app.remix.CutHandSong(rhythmVm.session)
     // « Écouter » belongs to this page: leaving it stops the song (audit 02 M6),
     // never mixed into the project played elsewhere. Turning the phone keeps it.
     DisposableEffect(Unit) {

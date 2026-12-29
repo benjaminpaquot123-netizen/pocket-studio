@@ -64,6 +64,32 @@ internal fun ThumbProjectsButton(onClick: () -> Unit) {
     }
 }
 
+/** What the bars' ↶ and ↷ do now. */
+internal class BarHistory(val canUndo: Boolean, val canRedo: Boolean, val undo: () -> Unit, val redo: () -> Unit)
+
+/** T18-11, V2-020: the song's ↶ and ↷ (both bars), or the cut screen's while the last thing done was a cut there. */
+@Composable
+internal fun barHistory(vm: com.pocketstudio.app.rhythm.RhythmViewModel, context: android.content.Context): BarHistory {
+    val songUndo by vm.session.canUndo.collectAsStateWithLifecycle()
+    val songRedo by vm.session.canRedo.collectAsStateWithLifecycle()
+    // Read so that a gesture on the song is seen here: whose turn it is goes by its last step.
+    val project by vm.project.collectAsStateWithLifecycle()
+    val hand = com.pocketstudio.app.remix.CutHand
+    val cut = androidx.compose.runtime.key(project) { hand.forUndo() }
+    return BarHistory(
+        canUndo = cut?.model?.canUndo ?: songUndo,
+        canRedo = songRedo || hand.forRedo() != null,
+        undo = {
+            hand.forUndo()?.let { com.pocketstudio.app.report.Journal.action("↶ Annuler"); it.undo() }
+                ?: undoAndSay(vm, context, "↶ Annuler")
+        },
+        redo = {
+            com.pocketstudio.app.report.Journal.action("↷ Rétablir")
+            hand.forRedo()?.redo?.invoke() ?: vm.redo()
+        },
+    )
+}
+
 /** Tour 12, S-g10: from this window height (dp) up, the notes' grid leaves the thumb's bar where it is (an upright tablet). */
 internal const val NOTES_KEEP_THUMB_BAR_DP = 900
 
@@ -138,8 +164,7 @@ internal fun ColumnScope.ThumbBarLine(shell: Shell, guidePill: Boolean) {
     if (thumbBarUp) {
         val thumbProject by rhythmVm.project.collectAsStateWithLifecycle()
         val thumbTransport by rhythmVm.transport.collectAsStateWithLifecycle()
-        val thumbUndo by rhythmVm.session.canUndo.collectAsStateWithLifecycle()
-        val thumbRedo by rhythmVm.session.canRedo.collectAsStateWithLifecycle()
+        val history = barHistory(rhythmVm, context)
         val thumbRecording by rhythmVm.recording.collectAsStateWithLifecycle()
         val thumbTake by rhythmVm.audioRecording.collectAsStateWithLifecycle()
         val thumbSaving by rhythmVm.takeSaving.collectAsStateWithLifecycle()
@@ -157,13 +182,13 @@ internal fun ColumnScope.ThumbBarLine(shell: Shell, guidePill: Boolean) {
         Box(Modifier.weight(1f)) {
         ThumbBar(
             ThumbBarUi(
-                playing = thumbTransport.playing, canUndo = thumbUndo && thumbUndoable, canRedo = thumbRedo && thumbUndoable,
+                playing = thumbTransport.playing, canUndo = history.canUndo && thumbUndoable, canRedo = history.canRedo && thumbUndoable,
                 tempoBpm = thumbProject.tempoBpm.roundToInt(), redoAlways = !simple,
                 songPlaying = namedPlays(thumbTransport.playing, thumbLoopPart, thumbProject.song.isNotEmpty(), thumbRecording || thumbTake != null).song,
             ),
             ThumbBarActions(
-                undo = { undoAndSay(rhythmVm, context, "↶ Annuler") },
-                redo = { com.pocketstudio.app.report.Journal.action("↷ Rétablir"); rhythmVm.redo() },
+                undo = history.undo,
+                redo = history.redo,
                 togglePlay = rhythmVm::toggleWholeSong,
                 tempo = { tempoSheetOpen = true },
                 more = simpleMore,

@@ -438,10 +438,17 @@ fun LiveScreen(
     val copyTarget = LiveCell.read(copyInto)
     // C18-live-37: Retour closes what is open first (registered after the page's own Retour, so it comes before it).
     if (androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current != null) {
-        androidx.activity.compose.BackHandler(enabled = menu != null || full != null || remixMenu != null || copyTarget != null) {
+        val padOpen = pads?.editing != null
+        // V2-049: a pad's settings and the pads' panel too (a tablet's pads always stand beside the grid).
+        val folds = panelOpen && tab == LivePanelTab.Pads && !(expanded && pads != null)
+        androidx.activity.compose.BackHandler(enabled = menu != null || full != null || remixMenu != null || copyTarget != null || padOpen || folds) {
             if (menu != null || full != null || remixMenu != null) {
                 menuCell = null; fullMenu = null; remixMenu = null
-            } else copyInto = null
+            } else if (copyTarget != null) copyInto = null
+            else {
+                if (padOpen) padsActions.edit(null)
+                if (folds) panelOpen = false
+            }
         }
     }
     val trackName: (String) -> String = { key -> columns.firstOrNull { it.key == key }?.name ?: if (key == SongPart.ACID) tr("Acid 303") else "" }

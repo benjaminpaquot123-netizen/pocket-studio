@@ -28,4 +28,20 @@ class P38RollTest {
 
     /** The hit of the next step is not the roll's last one. */
     @Test fun aRollLeavesTheNextStepItsHit() = assertEquals(listOf(1, 2), kick(27, 29, 32, 34, 37, 40, 42, 45, 48))
+
+    /** Played by hand, one hat a step but for a roll: the hit after it, early, stays on its own. */
+    @Test fun aRollByHandLeavesTheNextStepItsEarlyHit() {
+        val rolls = mapOf(6 to listOf(145, 149, 157, 163, 166), 17 to listOf(406, 412, 417, 422, 426, 430), 1 to listOf(26, 32, 38, 45))
+        for ((at, ticks) in rolls) {
+            val hats = (0 until 32).filter { it != at && it != at + 1 }.map { it * 24 } + ticks
+            assertEquals("the roll on $at", (0 until 32).toList(), kick(*hats.toIntArray()))
+        }
+    }
+
+    /** The hats swing by eight ticks: a roll on an odd sixteenth starts late, and is shorter. */
+    @Test fun aRollOnASwungSixteenthStaysOnItsStep() {
+        val hats = (0 until 16).filter { it != 7 }.map { it * 24 + if (it % 2 == 1) 8 else 0 } + listOf(176, 181, 186)
+        assertEquals((0 until 16).toList(), kick(*hats.toIntArray()))
+        assertEquals("with few hats", listOf(0, 3, 7, 8, 11, 13), kick(0, 80, 176, 181, 186, 192, 272, 320))
+    }
 }

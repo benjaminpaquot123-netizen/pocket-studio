@@ -58,6 +58,10 @@ class T1818CutKeysTest {
         h.vm.renameTrack(h.trackId("Lead"), "Mienne")
         compose.waitForIdle()
         val song = h.vm.project.value
+        // As the Remix page tells them apart (rememberCutHandSong).
+        CutHand.song = h.vm.session.let { s ->
+            CutHand.Song({ s.undoTop }, { s.undoDepth }, { s.canRedo.value }, { true }, h.vm::undo, h.vm::redo, {}, { 0 })
+        }
         val model = cut()
         val before = model.cuts
         compose.runOnUiThread { model.cutHere(48_000L * 5) }

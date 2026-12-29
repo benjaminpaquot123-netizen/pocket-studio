@@ -11,6 +11,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Piano
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Tune
@@ -56,12 +57,12 @@ import com.pocketstudio.ui.pillColors
  * microphone was only « Enregistrer ma voix » in ⋮. The count-in is chosen right there.
  * Round 2 (n° 21, seat B b, a guitarist on Rythme: the ● recorded the pads only): asked on every tab,
  * the microphone always offered; on the 303, its knobs ([acid]). SONS-73: one fixed order on every tab
- * (micro, clavier, pads, then the 303); [first] no longer reorders them.
+ * (micro, clavier, pads, then the 303); [first] no longer reorders them. T18-18: [import], last, sings a melody into notes.
  */
 @Composable
 fun RecordChoiceDialog(
     keys: () -> Unit, pads: () -> Unit, mic: () -> Unit, dismiss: () -> Unit,
-    first: TakeSource? = null, acid: (() -> Unit)? = null, vm: RhythmViewModel? = null,
+    first: TakeSource? = null, acid: (() -> Unit)? = null, vm: RhythmViewModel? = null, import: (() -> Unit)? = null,
 ) {
     // V1-079: with a song, the microphone first asks where in it the take goes.
     var placing by rememberSaveable { mutableStateOf(false) }
@@ -98,6 +99,8 @@ fun RecordChoiceDialog(
                         RecordChoiceItem.ACID -> acidChoice()
                     }
                 }
+                // T18-18, V2-062: a melody hummed becomes the track's notes: it was looked for here, never found.
+                if (import != null) Choice(Icons.Filled.MusicNote, tr("Chanter une mélodie : %s", tr("Importer des notes")), "record_choice_import") { dismiss(); import() }
                 CountInChoice()
             }
         },

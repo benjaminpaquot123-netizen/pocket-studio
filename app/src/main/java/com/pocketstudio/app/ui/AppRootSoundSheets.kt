@@ -43,7 +43,7 @@ internal fun KitAndAcidSheets(shell: Shell) {
         when {
             key == com.pocketstudio.model.SongPart.DRUMS -> { rhythmVm.refreshPacks(); kitSheetOpen = true }
             key == com.pocketstudio.model.SongPart.ACID -> acidSheetOpen = true
-            key.startsWith("inst:") -> key.removePrefix("inst:").toIntOrNull()?.let { rhythmVm.selectTrack(it); soundChooserTrack = it }
+            key.startsWith("inst:") -> key.removePrefix("inst:").toIntOrNull()?.let { SoundsOfATrack.ask(); rhythmVm.selectTrack(it); soundChooserTrack = it }
             key.startsWith("audio:") -> { trail.leave(here(), AppTab.Audio); audioShown = key.removePrefix("audio:").toIntOrNull(); go(AppTab.Audio); audioPage = 0 }
         }
     }

@@ -236,6 +236,29 @@ fun SynthScreen(
             notesSeen = notesRequest
         }
     }
+    // T18-18, V2-132: « Une mélodie au clavier » asked from the Notes: the keys come back, in sight before the first bar.
+    val keysRequester = remember { BringIntoViewRequester() }
+    LaunchedEffect(KeysInView.asked) {
+        if (!KeysInView.take()) return@LaunchedEffect
+        pickMode(false)
+        // The keys' page is laid out first.
+        kotlinx.coroutines.delay(120)
+        keysRequester.bringIntoView()
+    }
+    // V2-062: ● leads to « Importer des notes »: the Notes, that card open and at the page's top.
+    val importRequester = remember { BringIntoViewRequester() }
+    var importAsked by remember { mutableStateOf(false) }
+    val folds = com.pocketstudio.ui.LocalFoldStore.current
+    LaunchedEffect(NotesImportInView.asked) {
+        if (!NotesImportInView.take()) return@LaunchedEffect
+        folds.setFolded(IMPORT_FOLD, false)
+        showNotes = true
+        importAsked = true
+    }
+    // V2-027: the Notes page's own place (a new one each time that page opens, as before), read by the foot too.
+    val notesScroll = rememberSaveable(showNotes, saver = androidx.compose.foundation.ScrollState.Saver) { androidx.compose.foundation.ScrollState(0) }
+    val topAway = with(LocalDensity.current) { TOP_AWAY.toPx() }
+    val farDown by remember(notesScroll, topAway) { androidx.compose.runtime.derivedStateOf { notesScroll.value > topAway } }
     var chordKeys by rememberSaveable { mutableStateOf(false) }
     var chordPads by rememberSaveable { mutableStateOf(false) }
     // The keyboard layout and the note names are the user's, for every project.
@@ -265,7 +288,7 @@ fun SynthScreen(
         val top = c.positionInWindow().y
         return minOf(top + c.size.height, box[1]) - maxOf(top, box[0])
     }
-    val trackKeyboard = Modifier.onGloballyPositioned {
+    val trackKeyboard = Modifier.bringIntoViewRequester(keysRequester).onGloballyPositioned {
         keyboardInView = seen(it) >= it.size.height * 0.5f
         keyboardAbove = it.positionInWindow().y < box[0]
     }
@@ -335,7 +358,7 @@ fun SynthScreen(
         Box(Modifier.weight(1f).fillMaxWidth()) {
         if (notes != null && showNotes) {
             Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(if (landscape) 8.dp else 12.dp),
+                Modifier.fillMaxSize().verticalScroll(notesScroll).padding(if (landscape) 8.dp else 12.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 tracks?.takeIf { it.showBar }?.let { TrackBar(it) }
@@ -368,20 +391,34 @@ fun SynthScreen(
                 }
                 // Not under the tutorial (it places its own marks), nor where the whole page has the room.
                 val toGrid = !landscape && !tabletUpright && !dotted && !com.pocketstudio.app.tuto.TutoHints.active
+                // T18-18, V2-134: how much of the page the tools above the grid take.
+                val rollAt = remember { floatArrayOf(0f, 0f) }
+                val gridSeen = with(LocalDensity.current) { GRID_SEEN.toPx() }
+                val numbersRow = with(LocalDensity.current) { 38.dp.toPx() }
                 LaunchedEffect(gridAsked) {
                     if (!gridAsked) return@LaunchedEffect
                     if (toGrid) {
                         kotlinx.coroutines.delay(120)
                         // A page high from the first row of tools: that row comes to the page's top.
-                        rollTools.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, box[1] - box[0]))
+                        // On a short page those rows left one line of notes in sight: the grid itself then, its bars' numbers first.
+                        val page = box[1] - box[0]
+                        val left = page - (rollAt[1] - rollAt[0]) - numbersRow
+                        val first = if (left < minOf(gridSeen, page / 2)) rollRequester else rollTools
+                        first.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, page))
                     }
                     gridAsked = false
+                }
+                LaunchedEffect(importAsked) {
+                    if (!importAsked) return@LaunchedEffect
+                    kotlinx.coroutines.delay(120)
+                    importRequester.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, box[1] - box[0]))
+                    importAsked = false
                 }
                 NeonCard {
                     rollState.SaveableStateProvider("roll") {
                     PianoRoll(
                         notes.clip, notes.ghosts, notes.playStep, notes.actions,
-                        modifier = Modifier.bringIntoViewRequester(rollTools),
+                        modifier = Modifier.bringIntoViewRequester(rollTools).onGloballyPositioned { rollAt[0] = it.positionInWindow().y },
                         gridHeight = rollHeight,
                         frameAllAsked = notesAsked, framed = { notesAsked = false },
                         harmony = notes.harmony,
@@ -399,7 +436,8 @@ fun SynthScreen(
                         stepsPerBar = notes.stepsPerBar,
                         playStepOf = notes.playStepOf,
                         hints = notes.hints,
-                        gridModifier = Modifier.bringIntoViewRequester(rollRequester).onSizeChanged { rollTall = it.height },
+                        gridModifier = Modifier.bringIntoViewRequester(rollRequester).onSizeChanged { rollTall = it.height }
+                            .onGloballyPositioned { rollAt[1] = it.positionInWindow().y },
                         trackName = notes.trackName,
                         copyMotif = notes.copyMotif,
                         trackKey = tracks?.selected,
@@ -418,7 +456,7 @@ fun SynthScreen(
                         else PlayKeys(keyLayout, octave, uprightOctaves, harmony, english, keyOn, keyOff, 120.dp, tag = "notes_keyboard_keys", keyTag = "notes_key")
                     }
                 }
-                transcribe?.let { TranscribeCard(it) }
+                transcribe?.let { Box(Modifier.bringIntoViewRequester(importRequester)) { TranscribeCard(it) } }
                 NeonCard(modifier = Modifier.bringIntoViewRequester(harmonyRequester).onGloballyPositioned {
                     // Read against the whole box, not the page the foot shortens: the foot cannot hide and show itself in turn.
                     harmonyBelow = it.positionInWindow().y > box[1] - harmonyFoot
@@ -557,12 +595,21 @@ fun SynthScreen(
         // C18T-04 (V1-176): the grid fills the page, that card is under it: a foot leads there while it is still below. At the
         // foot, not above the grid's tools: the grid keeps its place. Not under the tutorial (it leads by itself), nor on a phone
         // lying down (the page is too short).
-        if (notes != null && showNotes && harmonyBelow && (!landscape || screenHigh >= TALL_LANDSCAPE) && !com.pocketstudio.app.tuto.TutoHints.active) {
-            androidx.compose.material3.TextButton(
+        val feet = notes != null && showNotes && !com.pocketstudio.app.tuto.TutoHints.active
+        val toHarmony = feet && harmonyBelow && (!landscape || screenHigh >= TALL_LANDSCAPE)
+        // T18-18, V2-027: past that card (the sound's settings, on a phone lying down too), the same foot leads back to the
+        // page's top. Both ways at once on a page the grid fills: it takes the finger's drags, nothing else shows the way up.
+        val toTop = feet && farDown && (!harmonyBelow || !landscape && screenHigh < SHORT_PAGE)
+        if (toHarmony || toTop) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            if (toTop) androidx.compose.material3.TextButton(
+                onClick = { scope.launch { notesScroll.animateScrollTo(0) } },
+                modifier = Modifier.weight(1f).heightIn(min = 40.dp).testTag("synth_to_top"),
+            ) { Text(tr("Haut de la page") + " ↑", textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
+            if (toHarmony) androidx.compose.material3.TextButton(
                 // A page high: the card's top comes to the page's top.
                 onClick = { scope.launch { harmonyRequester.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, box[1] - box[0])) } },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 40.dp).testTag("synth_to_harmony"),
-            ) { Text(tr("Gamme et accords") + " ↓") }
+                modifier = Modifier.weight(1f).heightIn(min = 40.dp).testTag("synth_to_harmony"),
+            ) { Text(tr("Gamme et accords") + " ↓", textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
         }
         // Testers (lot « tuto 4 »): it opened by itself over the settings the tutorial rings; while the tutorial
         // runs, its panel has the bottom of the screen (the keyboard stays in « Clavier »).
@@ -805,6 +852,33 @@ internal val TABLET_WIDTH = 600.dp
 /** Lying down, a keyboard at least this wide shows three octaves (narrower: two, keys still wide enough for a finger). */
 private val LANDSCAPE_THREE_OCTAVES = 600.dp
 
+/** T18-18, V2-134: the grid to be seen at a touch on « Notes » (half the page on a page shorter than twice this). */
+private val GRID_SEEN = 200.dp
+
+/** V2-134: on a page shorter than this, the grid asked for fills it, its tools above. */
+private val SHORT_PAGE = 430.dp
+
+/** V2-027: scrolled past this, the Notes page's top (its switch) is out of sight. */
+private val TOP_AWAY = 120.dp
+
+/** The fold of « Importer des notes » ([TranscribeCard]). */
+private const val IMPORT_FOLD = "Importer des notes"
+
+/** Something another screen asks this page to show, once per request (as the pads' [com.pocketstudio.app.rhythm.PadsInView]). */
+internal class ShowOnce {
+    var asked by androidx.compose.runtime.mutableIntStateOf(0)
+        private set
+    private var done = 0
+    fun ask() { asked++ }
+    fun take(): Boolean = (asked != done).also { done = asked }
+}
+
+/** T18-18, V2-132: a melody recorded on the keys: the keys in sight. */
+internal val KeysInView = ShowOnce()
+
+/** T18-18, V2-062: a melody sung or picked: « Importer des notes » in sight. */
+internal val NotesImportInView = ShowOnce()
+
 /**
  * SONS-38 (F17): the key the « Gamme » keys play, set right there (its root, then its scale): the
  * same harmony as « Gamme et accords » in Notes, so the chords and the notes' grid follow it. A root
@@ -832,6 +906,11 @@ private fun KeyChooser(harmony: Harmony, english: Boolean, onHarmony: (Harmony) 
             label = { Text(tr("Verrouiller la gamme")) }, colors = colors, modifier = Modifier.testTag("key_lock"),
             leadingIcon = { androidx.compose.material3.Icon(if (harmony.lock) Icons.Filled.Lock else Icons.Filled.LockOpen, contentDescription = null) })
     }
+    // T18-18, V2-057: said here too, as in « Gamme et accords ».
+    if (harmony.scale != Scale.Off) Text(
+        tr("Changer de gamme ne déplace pas les notes déjà posées."),
+        style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("key_scale_keeps_notes"),
+    )
     if (harmony.scale != Scale.Off && !harmony.lock) Text(
         tr("Verrou éteint : sur les autres claviers, toutes les notes jouent."),
         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,

@@ -3,6 +3,7 @@ package com.pocketstudio.app.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.NonRestartableComposable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -11,6 +12,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pocketstudio.app.guide.reuseMotif
+import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.track
 import kotlinx.coroutines.flow.first
 
@@ -46,10 +48,7 @@ internal fun TrackSheets(shell: Shell) {
             },
         )
     }
-    layersTrack?.let { track -> com.pocketstudio.app.sounds.PresetStars { com.pocketstudio.app.guide.LayersEditorRoute(rhythmVm, track, close = { layersTrack = null }) } }
-    soundChooserTrack?.let { track ->
-        SoundChooserSheet(rhythmVm, track, close = { soundChooserTrack = null }, real = realInstrumentsUi(rhythmVm, libraryVm, track) { soundChooserTrack = null })
-    }
+    TrackOnLoan(shell)
     // Phase 37: « Accords du morceau » (Morceau, Gamme et accords) and a knob's « Automatiser ».
     if (songChordsOpen) com.pocketstudio.app.session.SongChordsRoute(rhythmVm, close = { songChordsOpen = false })
     val automateTarget by rhythmVm.automateTarget.collectAsStateWithLifecycle()
@@ -83,4 +82,42 @@ internal fun TrackSettingsState(shell: Shell) {
     val keptFavoritesState = rhythmVm.favorites.collectAsStateWithLifecycle()
     val keptFavorites by keptFavoritesState
     shell.keptFavoritesState = keptFavoritesState
+}
+
+/** The sounds asked from a track's own name, not by the Guide (whose panel may be open under it). */
+internal object SoundsOfATrack {
+    private var asked = false
+    fun ask() { asked = true }
+    fun take(): Boolean = asked.also { asked = false }
+}
+
+/**
+ * « Changer le son » and « Couches » of the track asked. T18-18, V2-135: opened for another track they choose that track,
+ * so closed they give the user's own back, wherever they were opened from (a track's sheet, its ⋮, its name in Structure).
+ * The Guide's own steps alone keep their track chosen: it goes on with it.
+ */
+@Composable
+private fun TrackOnLoan(shell: Shell) {
+    val vm = shell.rhythmVm
+    var sounds by shell.soundChooserTrackState
+    var layers by shell.layersTrackState
+    val guideOpen by shell.guideOpenState
+    val sheet by shell.trackSheetKeyState
+    val chosen = vm.selectedTrack.collectAsStateWithLifecycle().value
+    // The track chosen while nothing was open for another one.
+    var mine by rememberSaveable { mutableIntStateOf(chosen) }
+    val track = layers ?: sounds
+    if (track == null) {
+        SideEffect { mine = chosen }
+        return
+    }
+    val byGuide = rememberSaveable(track) { !SoundsOfATrack.take() && guideOpen && sheet == null }
+    val giveBack = {
+        // Not a track gone meanwhile, nor over another one chosen since.
+        val back = mine
+        if (!byGuide && back != track && vm.selectedTrack.value == track && vm.project.value.instrumentTracks.any { it.id == back }) vm.selectTrack(back)
+    }
+    layers?.let { com.pocketstudio.app.sounds.PresetStars { com.pocketstudio.app.guide.LayersEditorRoute(vm, it, close = { layers = null; giveBack() }) } }
+    val close = { sounds = null; giveBack() }
+    sounds?.let { SoundChooserSheet(vm, it, close = close, real = realInstrumentsUi(vm, shell.libraryVm, it, close)) }
 }

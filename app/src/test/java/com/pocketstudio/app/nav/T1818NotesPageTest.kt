@@ -122,8 +122,8 @@ class T1818NotesPageTest {
         var down = 0
         var last = Float.NaN
         while (down < 40) {
-            // By the page's edge, past the grid's own drags: how one gets there does not matter here.
-            compose.onRoot().performTouchInput { swipe(Offset(4f, height * 0.75f), Offset(4f, height * 0.25f), durationMillis = 180) }
+            // By the page's edge, above the foot, past the grid's own drags: how one gets there does not matter here.
+            compose.onRoot().performTouchInput { swipe(Offset(4f, height * 0.65f), Offset(4f, height * 0.3f), durationMillis = 180) }
             idle()
             down++
             val y = compose.onNodeWithTag("synth_to_sound").fetchSemanticsNode().positionInRoot.y

@@ -52,7 +52,7 @@ ad3aeaf6f3 rouge: an opened part still loops when touched, a voice's part joins 
 - Captures regardées en entier, non commitées : accords, boucle, glissé et grille courte après le premier vert ; Guide replié et ouvert, courbe ouverte et « Pistes hautes » sur le code final. Sur une page très courte (420 dp), « Pistes hautes » ne montre que deux pistes, sans bouton posé dessus. Pas essayé sur un téléphone.
 
 ## Vérifications
-- Sur `4a1794f911` (code final) : `*T1809*`, `*T1808*` et les anciens tests des parties, du morceau, des accords et de la ligne du temps, 346 joués, 0 rouge ; `:project-model:test` entier vert (17) ; garde transverse verte (48 classes, 757 tests) ; self-test vert (401 verts, 0 rouge, 0 en quarantaine, 168 sautés).
+- Sur `4a1794f911` (code final) : `*T1809*`, `*T1808*` et les anciens tests des parties, du morceau, des accords et de la ligne du temps, 346 joués, 0 rouge ; `:project-model:test` entier vert (2465) ; garde transverse verte (48 classes, 757 tests) ; self-test vert (401 verts, 0 rouge, 0 en quarantaine, 168 sautés).
 - Relectures : trois passes, dans `t18-09-relecture.md`.
 - Les rouges hérités nommés par le chef n'ont pas été cherchés ni réparés.
 

@@ -135,3 +135,14 @@ Moteur d'avant le lot (`a72f2c9eab`), tests du commit rouge `303e3e0be8`, par le
   diffère forcément, d'où « lost », puis le refus.
 - Pas contourné. Autre chemin possible, au choix du chef : empiler le lot sur la tête du paquet (une seule base) et le
   faire relire à neuf ; non essayé.
+
+## 10. Les 19 lots sont entrés (2026-12-29)
+
+- Accord du chef : fusion ordinaire du paquet (18 lots) dans `eq/rep-decoupe-approot` (`ce56fbd034`), relecture neuve
+  (0 bloquant, 0 grave, 3 gênes), porte large code 0. `fusion-equipes.sh` n'est pas touché : son défaut (§ 9) reste à
+  réparer, il reviendra dès que deux bases communes se contredisent.
+- **Tête du vrai étage : `92f40c1d25`, 19 lots sur 19.** Hors `docs/`, le code du lot empilé est identique à celui de
+  l'essai `df090a5f7e` (`git diff --stat` vide).
+- Tests ciblés du lot sur la fusion : 11 classes, 63 tests, 0 rouge, 0 sauté. `approot-identique.py` : identique, self-test bon.
+- Gêne de la relecture : le balayage du tuto du lot date de `6aa4e2f23e`, avant REP-RESTES-PLANCHE. Rejoué sur ce code, résultat ci-dessous quand il est fini.
+- Les morceaux joués à 18 lots (`prevol-modele`, `prevol-garde`, verts) sont périmés ; tous rejoués à 19.

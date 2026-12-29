@@ -1,0 +1,112 @@
+package com.pocketstudio.app.ui
+
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.unit.dp
+import com.pocketstudio.app.export.ExportRun
+import com.pocketstudio.app.nav.AppHarness
+import com.pocketstudio.app.nav.Tour6Shell
+import com.pocketstudio.app.nav.songWithTracks
+import com.pocketstudio.model.LiveClip
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.Scene
+import com.pocketstudio.model.SongPart
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowToast
+
+/** Lot T18-11, the app's bars and pages on a phone of 360 × 780 dp, through the whole app: one test per phrase. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w360dp-h780dp")
+class T1811BarsTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private val h = AppHarness(compose)
+    private val shell = Tour6Shell(compose)
+
+    @Before
+    fun quiet() = ShadowToast.reset()
+
+    @After
+    fun end() {
+        ExportRun.end(null)
+        h.finish()
+    }
+
+    private fun tap(tag: String) {
+        shell.tap(tag)
+        shell.idle(400)
+    }
+
+    private fun bounds(tag: String) = requireNotNull(shell.bounds(tag)) { "$tag is not on the screen" }
+
+    /** Three parts, « Intro » and « Refrain » in the song, « Pont » not placed in it yet. */
+    private fun threeParts(p: Project): Project = p.copy(
+        scenes = listOf(Scene(label = "Intro"), Scene(label = "Refrain"), Scene(label = "Pont")),
+        song = listOf(SongPart(0, 2), SongPart(1, 2)),
+    ).sanitized()
+
+    /** V2-137: « Au Live, je touche ▶ : la partie qui joue est celle que l'écran annonçait. » */
+    @Test
+    fun theLiveSaysThePartItsPlayWillPlay() {
+        h.start { songWithTracks(); session.edit { threeParts(it) }; selectScene(2) }
+        tap("tab_Live")
+        assertEquals("« Pont » is the part shown", 2, h.vm.project.value.scene)
+        val said = shell.textOf("top_position")
+        assertTrue("▶ here plays « Pont », the strip says « $said »", "Pont" in said && "Intro" !in said)
+        // A part of the song: ▶ here loops it from its own first bar, not from the song's third.
+        h.vm.selectScene(1)
+        shell.idle(400)
+        val placed = shell.textOf("top_position")
+        assertTrue("▶ here loops « Refrain » alone, the strip says « $placed »", "Refrain" in placed && "3/4" !in placed)
+    }
+
+    private fun pads(): List<SemanticsNode> = shell.nodes().filter { Tour6Shell.tagOf(it)?.matches(Regex("pad_\\d+")) == true }
+
+    private fun padsWhole(): Boolean {
+        val top = bounds("top_bar").bottom
+        val foot = bounds("thumb_bar").top
+        val all = pads()
+        return all.size >= 8 && all.all { n -> Tour6Shell.whole(n).let { it.top >= top - 0.5f && it.bottom <= foot + 0.5f } && n.boundsInRoot.height >= Tour6Shell.whole(n).height - 1f }
+    }
+
+    private fun scrollToTheFoot() {
+        repeat(12) {
+            compose.runOnUiThread {
+                shell.nodes().mapNotNull { it.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) { null } }
+                    .forEach { it.action?.invoke(0f, 900f) }
+            }
+            shell.idle(300)
+        }
+    }
+
+    private fun plusShort(height: Int) {
+        val icon = AppTab.Outils.icon
+        val entries = (1..11).map { PlusEntry("e$it", icon, "Entrée $it", "Une ligne") {} } + PlusEntry("help", icon, "Aide", "Les réponses") {}
+        compose.setContent {
+            com.pocketstudio.ui.PocketStudioTheme {
+                androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.size(360.dp, height.dp)) {
+                    PlusSpace(entries, page = null, open = {}, back = {}, widePage = ToolPage.entries.first(), leave = {}, tiles = true) {}
+                }
+            }
+        }
+        shell.idle(400)
+        val help = shell.nodes().first { Tour6Shell.tagOf(it) == "plus_help" }
+        val whole = help.boundsInRoot.height >= Tour6Shell.whole(help).height - 1f
+        assertTrue("« Aide » is out of sight (${Tour6Shell.whole(help)}) and nothing says there is more", whole || shell.has("scroll_hint"))
+    }
+}
+

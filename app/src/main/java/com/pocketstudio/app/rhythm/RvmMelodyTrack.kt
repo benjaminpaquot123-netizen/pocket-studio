@@ -3,8 +3,10 @@ package com.pocketstudio.app.rhythm
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.SampledPatch
+import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.instrumentTracks
+import com.pocketstudio.model.sceneView
 import com.pocketstudio.model.track
 import kotlinx.coroutines.flow.first
 
@@ -40,6 +42,11 @@ internal fun RhythmViewModel.simpleMelodyTrackBody(): Int? {
     val like = chosen ?: p.instrumentTracks.lastOrNull { isMelodyName(it.name) }?.id
     val style = com.pocketstudio.app.library.styleOfProject(p.name)?.let(com.pocketstudio.model.StarterWizard::style)
     val next = com.pocketstudio.model.SimpleMelody.add(p, like, style) ?: run {
+        // V2-056: no room for one more, but the melody shown is empty in every part: the take goes there, nothing is covered.
+        if (chosen != null && p.allScenes.indices.all { s -> p.sceneView(s).track(chosen).notes.notes.isEmpty() }) {
+            selectTrack(chosen)
+            return chosen
+        }
         _notice.value = tr("Huit pistes d'instruments au maximum : supprime-en une pour en ajouter une autre.")
         return null
     }

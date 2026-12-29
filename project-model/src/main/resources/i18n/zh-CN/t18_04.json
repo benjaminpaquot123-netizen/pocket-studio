@@ -1,0 +1,11 @@
+{
+  "Prise annulée. Ce que tu avais supprimé ensuite est revenu.": "录音已撤销。之后删除的内容也回来了。",
+  "D'autres changements ont suivi : utilise ↶ en haut pour revenir en arrière pas à pas.": "之后还有其他改动：用顶部的 ↶ 一步步回退。",
+  "La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.": "之前在另一处的录音不再播放：它保存在这条音轨的“录音”里。",
+  "Fichier MIDI ajouté : %1$s (%2$s).": "已添加 MIDI 文件：%1$s（%2$s）。",
+  "Version supprimée.": "版本已删除。",
+  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "鼓组“%s”已放到打击垫上：去 鼓 看看（可撤销）。",
+  "le swing": "摇摆",
+  "la mesure": "拍号",
+  "l'automation": "自动化"
+}

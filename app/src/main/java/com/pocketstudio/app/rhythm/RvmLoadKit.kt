@@ -54,7 +54,11 @@ internal fun RhythmViewModel.loadKitBody(kit: Preset, whole: Boolean) {
             if (NativeEngine.isAvailable) NativeEngine.triggerPad(0, 0.9f)
             if (whole) return@launch
             android.widget.Toast.makeText(
-                getApplication(), tr("Kit « %s » sur les pads : va dans Rythme (Annuler possible).", tr(kit.name)), android.widget.Toast.LENGTH_LONG,
+                getApplication(),
+                // C18-rythme-239: the page of the pads is named as the mode shows it.
+                if (simpleMode()) tr("Kit « %s » sur les pads : va dans Rythme (Annuler possible).", tr(kit.name))
+                else tr("Kit « %s » sur les pads : va dans Batterie (Annuler possible).", tr(kit.name)),
+                android.widget.Toast.LENGTH_LONG,
             ).show()
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e

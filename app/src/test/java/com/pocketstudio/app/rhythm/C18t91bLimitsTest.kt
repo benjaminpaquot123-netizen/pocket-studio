@@ -20,7 +20,6 @@ import kotlin.math.exp
 import kotlin.math.sin
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -141,11 +140,13 @@ class C18t91bLimitsTest {
         assertTrue("what was left out: ${vm.notice.value}", tr("Canaux sans piste libre : %d.", 1) in vm.notice.value.orEmpty())
     }
 
+    /** T18-04, V2-123: « J'importe un fichier MIDI : un message dit combien de notes sont entrées et sur quelle piste. » (it used to say nothing). */
     @Test
-    fun control_aShortMidiFileArrivesWholeWithoutAWord() {
+    fun control_aShortMidiFileArrivesWholeAndIsCounted() {
         val vm = imported(oneNoteABar(listOf(2)), song = true)
         assertEquals(2, vm.project.value.synthNotes.notes.size)
-        assertNull(vm.notice.value)
+        val said = vm.notice.value.orEmpty()
+        assertTrue("said: « $said »", "2 notes" in said && tr("Le fichier MIDI n'est pas entré en entier.") !in said)
     }
 
     /** Part A holds 16 bars (32 s) of a 20 s song: part B starts after its end. */

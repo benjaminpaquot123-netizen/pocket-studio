@@ -17,8 +17,7 @@ import com.pocketstudio.model.DefaultNames
 /**
  * Right under the top bar, on every tab, from the open project: the rename bar when shown alone ([renaming];
  * in the app, AppRoot puts it at the bottom, SEA-63), the play strip (tempo, position, « ⟳ Partie ») and, while
- * a track is soloed, the solo banner (landscape, where every strip costs a share of a short
- * screen: a « Solo » chip in the play strip instead); and the tempo sheet the tempo opens
+ * a track is soloed, its « Solo » chip; and the tempo sheet the tempo opens
  * ([tempoOpen]). [rename]: what renaming does (the app also saves at once and refreshes « Mes projets »).
  */
 @Composable

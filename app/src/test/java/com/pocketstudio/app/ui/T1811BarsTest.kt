@@ -108,11 +108,16 @@ class T1811BarsTest {
         assertTrue("the pads can be stopped", shell.has("top_pads_stop"))
         assertTrue("the loops are named: « ${shell.textOf("top_pads_names")} »", "Kick" in shell.textOf("top_pads_names"))
         assertTrue("the part playing keeps its name: « ${shell.textOf("top_position")} »", "Intro" in shell.textOf("top_position"))
-        assertReadable("top_pads_names", shell.textOf("top_pads_names").trim())
+        assertReadable("top_pads", shell.textOf("top_pads_names").trim())
         h.vm.toggleSolo(0)
         shell.idle(600)
         assertTrue("a solo on: « ${shell.textOf("top_pads_names")} »", "Kick" in shell.textOf("top_pads_names"))
         assertTrue("and the part: « ${shell.textOf("top_position")} »", "Intro" in shell.textOf("top_position"))
+        // « ⟳ » on too, the most the strip can hold.
+        h.vm.setLoopPart(true)
+        shell.idle(600)
+        assertReadable("top_pads", shell.textOf("top_pads_names").trim())
+        assertReadable("top_position", "Intro")
     }
 
     /** V2-111, the words of the loops at a phone's largest letters: whole in a tall script too, beside the song playing or not. */

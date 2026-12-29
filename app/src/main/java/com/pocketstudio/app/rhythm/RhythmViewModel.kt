@@ -760,7 +760,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun clearLive(pad: Int) { clearLiveBody(pad) }
 
-    fun importLive(pad: Int, uri: Uri) = importLiveBody(pad, uri)
+    fun importLive(pad: Int, uri: Uri) { importLiveBody(pad, uri); sayingOnLivePad(pad) }
 
     fun liveFromDrumPad(pad: Int, drumPad: Int) { liveFromDrumPadBody(pad, drumPad) }
 

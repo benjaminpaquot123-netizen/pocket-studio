@@ -1,0 +1,1101 @@
+#0 SIEGE lang=fr device=phoneLand font=100 mode=pro theme=- fresh=non gestes.max=200 lit=oui main=both amenee=tuto:techno:2
+#0 PREMIER ECRAN reel_s=7.4 simule_s=2.4 jvm_s=15.5 travail=non vide=non attente_s=0.0
+#0 AMENEE tuto:techno:2
+#0 AMENEE > touche 910 298 (launch_learn)
+#0 AMENEE > touche 880 333 (mode_card_pro)
+#0 AMENEE > touche 600 376 (tuto_style_techno)
+#0 AMENEE chapitres 1 à 1 construits dans le projet
+#0 AMENEE > touche 1056 48 (tuto_chapters)
+#0 AMENEE > touche 600 480 (tuto_quit)
+#0 AMENEE > touche 300 444 (tuto_resume)
+#0 AMENEE chapitres 1 à 1 cochés (4 étapes)
+#0 AMENEE > touche 1056 90 (tuto_chapters)
+#0 AMENEE > touche 600 238 (tuto_chapter_1)
+#0 AMENEE prête (tuto_panel/tab_Sons)
+#1 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE def70f3d2b | project=p-5d574dd0 tuto=techno/Pro active=true step=ready done=4 chapters=1 playing=false
+#1 SON Son : rien ne joue.
+#1 LAYOUT OVERLAP « Le kick et le grondement » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 9 dp)
+#1 LAYOUT OVERLAP « Chapitre 2/16 · Étape 1/4 · Pro » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 18 dp)
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 LAYOUT TARGET « ▸ Pourquoi ? » 772 x 20 dp (touch 772 x 48)
+#1 > touche 600 348
+#1 DOIGT tuto_mark «   J'ai compris »
+#2 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 1c154b5b4f | project=p-5d574dd0 tuto=techno/Pro active=true step=kick_hear done=5 chapters=1 playing=false
+#2 SON Son : rien ne joue.
+#2 LAYOUT OVERLAP « Chapitre 2/16 · Étape 2/4 · Pro » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 9 dp)
+#2 LAYOUT OVERLAP « Chapitres » over the touchable « Jouer cette partie Jouer cette partie » (9 x 8 dp)
+#2 LAYOUT OVERLAP « Chapitres » over the touchable « Jouer le morceau Jouer le morceau » (45 x 8 dp)
+#2 LAYOUT OVERLAP « Écoute le kick de la techno, seul : un coup sec et grave sur chaque temps. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 16 dp)
+#2 > touche 542 258
+#2 DOIGT tuto_kit_download « Mettre les sons du kit Techno sur les pa »
+#3 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 978e880fab | project=p-5d574dd0 tuto=techno/Pro active=true step=kick_hear done=5 chapters=1 playing=false
+#3 SON Son : rien ne joue.
+#3 > touche 600 348
+#3 DOIGT tuto_listen «  Écouter l'exemple »
+#4 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE c4255a3cf0 | project=p-5d574dd0 tuto=techno/Pro active=true step=kick_hear done=5 chapters=1 playing=false
+#4 SON Son : l'exemple du tuto joue (encore 3 s).
+#4 > attends 4
+#5 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 2bf32093ed | project=p-5d574dd0 tuto=techno/Pro active=true step=kick_hear done=6 chapters=1 playing=false
+#5 SON Son : rien ne joue.
+#5 LAYOUT OVERLAP « Écoute le kick de la techno, seul : un coup sec et grave sur chaque temps. » over the touchable « Tempo : 132 BPM Changer le tempo » (51 x 16 dp)
+#5 > touche 1105 432
+#5 DOIGT tuto_next « Suivant  »
+#6 ROUTE tab_Sons | MODE pro | EMPREINTE 234e4072db | project=p-5d574dd0 tuto=techno/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#6 SON Son : rien ne joue.
+#6 LAYOUT CONTRAST « Kick studio » 4.37:1 (needs 4.5:1, 14 sp)
+#6 LAYOUT CONTRAST « Kick studio · Encore 4 cases en pointillé ici » 1.89:1 (needs 3.0:1, 14 sp)
+#6 > touche 528 291
+#6 DOIGT tuto_folded_text « À toi : sur le pad « Kick studio », touc »
+#7 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 1779cda3cc | project=p-5d574dd0 tuto=techno/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#7 SON Son : rien ne joue.
+#7 LAYOUT OVERLAP « Chapitre 2/16 · Étape 3/4 · Pro » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 9 dp)
+#7 LAYOUT OVERLAP « À toi : sur le pad « Kick studio », touche les cases en pointillé : le four-on-the-floor, un kick par temps. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 16 dp)
+#7 > touche 600 195
+#7 DOIGT tuto_text_more « Lire la suite »
+#8 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE f52c8d56ca | project=p-5d574dd0 tuto=techno/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#8 SON Son : rien ne joue.
+#8 LAYOUT OVERLAP « À toi : sur le pad « Kick studio », touche les cases en pointillé : le four-on-the-floor, un kick par temps. » over the touchable « Mode Pro. Toucher pour changer de mode.  » (48 x 18 dp)
+#8 LAYOUT OVERLAP « À toi : sur le pad « Kick studio », touche les cases en pointillé : le four-on-the-floor, un kick par temps. » over the touchable « Partie en cours : A. Toucher pour change » (48 x 12 dp)
+#8 LAYOUT OVERLAP « À toi : sur le pad « Kick studio », touche les cases en pointillé : le four-on-the-floor, un kick par temps. » over the touchable « Jouer cette partie Jouer cette partie » (58 x 18 dp)
+#8 LAYOUT OVERLAP « À toi : sur le pad « Kick studio », touche les cases en pointillé : le four-on-the-floor, un kick par temps. » over the touchable « Jouer le morceau Jouer le morceau » (43 x 18 dp)
+#8 LAYOUT OVERLAP « À toi : sur le pad « Kick studio », touche les cases en pointillé : le four-on-the-floor, un kick par temps. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 30 dp)
+#8 LAYOUT OVERLAP « ▸ Pourquoi ? » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 12 dp)
+#8 > touche 600 267
+#8 DOIGT tuto_do «   Y aller »
+#9 ROUTE tab_Sons | MODE pro | EMPREINTE c2125c9c55 | project=p-5d574dd0 tuto=techno/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#9 SON Son : rien ne joue.
+#9 LAYOUT CONTRAST « 1 » 2.44:1 (needs 4.5:1, 12 sp)
+#9 LAYOUT CONTRAST « 2 » 3.82:1 (needs 4.5:1, 12 sp)
+#9 LAYOUT CONTRAST « 3 » 3.67:1 (needs 4.5:1, 12 sp)
+#9 LAYOUT CONTRAST « 4 » 3.35:1 (needs 4.5:1, 12 sp)
+#9 LAYOUT CONTRAST « 5 » 4.10:1 (needs 4.5:1, 12 sp)
+#9 LAYOUT CONTRAST « 6 » 3.67:1 (needs 4.5:1, 12 sp)
+#9 LAYOUT CONTRAST « 7 » 3.77:1 (needs 4.5:1, 12 sp)
+#9 LAYOUT CONTRAST « 8 » 3.67:1 (needs 4.5:1, 12 sp)
+#9 > touche 719 248
+#9 DOIGT step_0 « Kick studio, Pas 1 »
+#10 ROUTE tab_Sons | MODE pro | EMPREINTE 262487881e | project=p-5d574dd0 tuto=techno/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#10 SON Son : rien ne joue.
+#10 LAYOUT CONTRAST « 1 » 4.10:1 (needs 4.5:1, 12 sp)
+#10 LAYOUT CONTRAST « 1 » 1.84:1 (needs 4.5:1, 12 sp)
+#10 LAYOUT CONTRAST « 5 » 3.80:1 (needs 4.5:1, 12 sp)
+#10 > touche 954 249
+#10 DOIGT step_4 « Kick studio, Pas 5 »
+#11 ROUTE tab_Sons | MODE pro | EMPREINTE eb98c3ac59 | project=p-5d574dd0 tuto=techno/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#11 SON Son : rien ne joue.
+#11 LAYOUT CONTRAST « 1 » 2.66:1 (needs 4.5:1, 12 sp)
+#11 > touche 719 320
+#11 DOIGT step_8 « Kick studio, Pas 9 »
+#12 ROUTE tab_Sons | MODE pro | EMPREINTE dbd10655e8 | project=p-5d574dd0 tuto=techno/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#12 SON Son : rien ne joue.
+#12 LAYOUT CONTRAST « 1 » 2.77:1 (needs 4.5:1, 12 sp)
+#12 > touche 564 432
+#12 DOIGT tuto_folded_text « À toi : sur le pad « Kick studio », touc »
+#13 ROUTE tuto_panel | MODE pro | EMPREINTE 3d3d9a23eb | project=p-5d574dd0 tuto=techno/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « Chapitres » over the touchable « Jouer cette partie Jouer cette partie » (9 x 16 dp)
+#13 LAYOUT OVERLAP « Chapitres » over the touchable « Jouer le morceau Jouer le morceau » (45 x 16 dp)
+#13 LAYOUT OVERLAP « À toi : sur le pad « Kick studio », touche les cases en pointillé : le four-on-the-floor, un kick par temps. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 24 dp)
+#13 > touche 892 351
+#13 DOIGT tuto_show «  Montre-moi »
+#14 ROUTE tab_Sons | MODE pro | EMPREINTE 4f863ff1d2 | project=p-5d574dd0 tuto=techno/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#14 SON Son : rien ne joue.
+#14 LAYOUT CONTRAST « Arrêter » 3.91:1 (needs 4.5:1, 14 sp)
+#14 > attends 1
+#15 ROUTE tab_Sons | MODE pro | EMPREINTE 9195ef3ad3 | project=p-5d574dd0 tuto=techno/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#15 SON Son : le pad « Kick studio » sonne.
+#15 > attends 3
+#16 ROUTE tab_Sons | MODE pro | EMPREINTE 57d12332f4 | project=p-5d574dd0 tuto=techno/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#16 SON Son : rien ne joue.
+#16 > touche 954 321
+#16 DOIGT step_12 « Kick studio, Pas 13 »
+#17 ROUTE tab_Sons | MODE pro | EMPREINTE 652a38c978 | project=p-5d574dd0 tuto=techno/Pro active=true step=kick_do done=7 chapters=1 playing=false
+#17 SON Son : rien ne joue.
+#17 > attends 2
+#18 ROUTE tab_Sons | MODE pro | EMPREINTE 652a38c978 | project=p-5d574dd0 tuto=techno/Pro active=true step=kick_do done=7 chapters=1 playing=false
+#18 SON Son : rien ne joue.
+#18 > touche 564 432
+#18 DOIGT tuto_next_folded « Réussi »
+#19 ROUTE tab_Sons | MODE pro | EMPREINTE c2e9b5dabe | project=p-5d574dd0 tuto=techno/Pro active=true step=rumble_do done=7 chapters=1 playing=false
+#19 SON Son : rien ne joue.
+#19 LAYOUT CONTRAST « Rumble · Encore 4 cases en pointillé ici » 1.95:1 (needs 3.0:1, 14 sp)
+#19 > touche 528 291
+#19 DOIGT tuto_folded_text « À toi : sur le pad « Rumble », pose un c »
+#20 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 0c521d8815 | project=p-5d574dd0 tuto=techno/Pro active=true step=rumble_do done=7 chapters=1 playing=false
+#20 SON Son : rien ne joue.
+#20 LAYOUT OVERLAP « Chapitre 2/16 · Étape 4/4 · Pro » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 9 dp)
+#20 LAYOUT OVERLAP « À toi : sur le pad « Rumble », pose un coup sur chaque temps : un second kick long, noyé de réverbe et saturé, filtré sous 200 Hz, que la pompe baisse à chaque kick. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 16 dp)
+#20 LAYOUT OVERLAP « À toi : sur le pad « Rumble », pose un coup sur chaque temps : un second kick long, noyé de réverbe et saturé, filtré sous 200 Hz, que la pompe baisse à chaque kick. » over the touchable « Étiqueter l'écran » (33 x 16 dp)
+#20 > touche 1105 195
+#20 DOIGT tuto_text_more « Lire la suite »
+#21 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 739e84ad91 | project=p-5d574dd0 tuto=techno/Pro active=true step=rumble_do done=7 chapters=1 playing=false
+#21 SON Son : rien ne joue.
+#21 LAYOUT OVERLAP « À toi : sur le pad « Rumble », pose un coup sur chaque temps : un second kick long, noyé de réverbe et saturé, filtré sous 200 Hz, que la pompe baisse à chaque kick. » over the touchable « Mode Pro. Toucher pour changer de mode.  » (48 x 18 dp)
+#21 LAYOUT OVERLAP « À toi : sur le pad « Rumble », pose un coup sur chaque temps : un second kick long, noyé de réverbe et saturé, filtré sous 200 Hz, que la pompe baisse à chaque kick. » over the touchable « Partie en cours : A. Toucher pour change » (48 x 12 dp)
+#21 LAYOUT OVERLAP « À toi : sur le pad « Rumble », pose un coup sur chaque temps : un second kick long, noyé de réverbe et saturé, filtré sous 200 Hz, que la pompe baisse à chaque kick. » over the touchable « Jouer cette partie Jouer cette partie » (58 x 18 dp)
+#21 LAYOUT OVERLAP « À toi : sur le pad « Rumble », pose un coup sur chaque temps : un second kick long, noyé de réverbe et saturé, filtré sous 200 Hz, que la pompe baisse à chaque kick. » over the touchable « Jouer le morceau Jouer le morceau » (57 x 18 dp)
+#21 LAYOUT OVERLAP « À toi : sur le pad « Rumble », pose un coup sur chaque temps : un second kick long, noyé de réverbe et saturé, filtré sous 200 Hz, que la pompe baisse à chaque kick. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 30 dp)
+#21 LAYOUT OVERLAP « À toi : sur le pad « Rumble », pose un coup sur chaque temps : un second kick long, noyé de réverbe et saturé, filtré sous 200 Hz, que la pompe baisse à chaque kick. » over the touchable « Étiqueter l'écran » (33 x 30 dp)
+#21 > touche 600 267
+#21 DOIGT tuto_do «   Y aller »
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE 21706576af | project=p-5d574dd0 tuto=techno/Pro active=true step=rumble_do done=7 chapters=1 playing=false
+#22 SON Son : rien ne joue.
+#22 LAYOUT CONTRAST « Rumble » 4.09:1 (needs 4.5:1, 14 sp)
+#22 LAYOUT CONTRAST « 1 » 2.36:1 (needs 4.5:1, 12 sp)
+#22 LAYOUT CONTRAST « 5 » 3.82:1 (needs 4.5:1, 12 sp)
+#22 > touche 719 248
+#22 DOIGT step_0 « Rumble, Pas 1 »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE 2cad481043 | project=p-5d574dd0 tuto=techno/Pro active=true step=rumble_do done=7 chapters=1 playing=false
+#23 SON Son : rien ne joue.
+#23 LAYOUT CONTRAST « 1 » 1.68:1 (needs 4.5:1, 12 sp)
+#23 LAYOUT CONTRAST « 5 » 3.71:1 (needs 4.5:1, 12 sp)
+#23 > touche 954 249
+#23 DOIGT step_4 « Rumble, Pas 5 »
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE 6af03fc976 | project=p-5d574dd0 tuto=techno/Pro active=true step=rumble_do done=7 chapters=1 playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « 1 » 2.52:1 (needs 4.5:1, 12 sp)
+#24 > touche 719 320
+#24 DOIGT step_8 « Rumble, Pas 9 »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE 560ba1f4e7 | project=p-5d574dd0 tuto=techno/Pro active=true step=rumble_do done=7 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « 1 » 2.57:1 (needs 4.5:1, 12 sp)
+#25 LAYOUT CONTRAST « 5 » 4.34:1 (needs 4.5:1, 12 sp)
+#25 > touche 954 321
+#25 DOIGT step_12 « Rumble, Pas 13 »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE 1fd4c14fe7 | project=p-5d574dd0 tuto=techno/Pro active=true step=rumble_do done=8 chapters=1,2 playing=false
+#26 SON Son : rien ne joue.
+#26 > touche 564 432
+#26 DOIGT tuto_chapter_end_folded « Bravo, chapitre fini ! »
+#27 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE e1a0db55eb | project=p-5d574dd0 tuto=techno/Pro active=true step=rumble_do done=8 chapters=1,2 playing=false
+#27 SON Son : rien ne joue.
+#27 LAYOUT CUT « 16 pads » lines cut (taller than its box) + drawn past its parent's edge (down, 10 dp shown of 16)
+#27 LAYOUT CUT « Micro » lines cut (taller than its box) + drawn past its parent's edge (down, 10 dp shown of 16)
+#27 LAYOUT CUT « Séparer » lines cut (taller than its box) + drawn past its parent's edge (down, 10 dp shown of 16)
+#27 LAYOUT CUT «  Piste » drawn past its parent's edge (down, 14 dp shown of 20)
+#27 > touche 283 432
+#27 DOIGT tuto_play_mine «  Écouter mon morceau »
+#28 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE e6fafd638c | project=p-5d574dd0 tuto=techno/Pro active=true step=rumble_do done=8 chapters=1,2 playing=true
+#28 SON Son : la musique du projet joue en boucle.
+#28 > touche 946 432
+#28 DOIGT tuto_next_big « Chapitre suivant  »
+#29 ROUTE tab_Sons | MODE pro | EMPREINTE e0344368dc | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=true
+#29 SON Son : la musique du projet joue en boucle.
+#29 LAYOUT CONTRAST « Clap · Encore 3 cases en pointillé ici » 2.04:1 (needs 3.0:1, 14 sp)
+#29 > touche 600 366
+#29 DOIGT tuto_do «   Y aller »
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE 39abbe5aeb | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=true
+#30 SON Son : la musique du projet joue en boucle.
+#30 LAYOUT CONTRAST « Clap » 3.98:1 (needs 4.5:1, 14 sp)
+#30 LAYOUT CONTRAST « 1 » 2.31:1 (needs 4.5:1, 12 sp)
+#30 > touche 564 432
+#30 DOIGT tuto_folded_text « À toi : sur le pad « Clap », pose les te »
+#31 ROUTE tab_Sons | MODE pro | EMPREINTE 21452481c8 | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=true
+#31 SON Son : la musique du projet joue en boucle.
+#31 > touche 892 351
+#31 DOIGT tuto_do «   Y aller »
+#32 ROUTE tab_Sons | MODE pro | EMPREINTE 6e50e8f88e | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=true
+#32 SON Son : la musique du projet joue en boucle.
+#32 LAYOUT CONTRAST « 1 » 2.79:1 (needs 4.5:1, 12 sp)
+#32 > attends 1
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE 6e50e8f88e | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=true
+#33 SON Son : la musique du projet joue en boucle.
+#33 > attends 1
+#34 ROUTE tab_Sons | MODE pro | EMPREINTE 6e50e8f88e | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=true
+#34 SON Son : la musique du projet joue en boucle.
+#34 > touche 564 432
+#34 DOIGT tuto_folded_text « À toi : sur le pad « Clap », pose les te »
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE 3a3085abbc | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=true
+#35 SON Son : la musique du projet joue en boucle.
+#35 > touche 528 291
+#35 DOIGT tuto_folded_text « À toi : sur le pad « Clap », pose les te »
+#36 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 1e54ad0395 | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=true
+#36 SON Son : la musique du projet joue en boucle.
+#36 LAYOUT OVERLAP « Chapitre 3/16 · Étape 1/1 · Pro » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 9 dp)
+#36 LAYOUT OVERLAP « Chapitre 3/16 · Étape 1/1 · Pro » over the touchable « Jouer depuis une partie » (93 x 9 dp)
+#36 LAYOUT OVERLAP « Chapitres » over the touchable « Arrêter Arrêter » (9 x 8 dp)
+#36 LAYOUT OVERLAP « Chapitres » over the touchable « Arrêter Arrêter » (45 x 8 dp)
+#36 LAYOUT OVERLAP « À toi : sur le pad « Clap », pose les temps 2 et 4, puis un fantôme : appui long sur la dernière case, puis « Force », « Doux ». » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 16 dp)
+#36 LAYOUT OVERLAP « À toi : sur le pad « Clap », pose les temps 2 et 4, puis un fantôme : appui long sur la dernière case, puis « Force », « Doux ». » over the touchable « Jouer depuis une partie » (141 x 16 dp)
+#36 LAYOUT OVERLAP « À toi : sur le pad « Clap », pose les temps 2 et 4, puis un fantôme : appui long sur la dernière case, puis « Force », « Doux ». » over the touchable « Étiqueter l'écran » (17 x 16 dp)
+#36 > touche 892 351
+#36 DOIGT tuto_show «  Montre-moi »
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE 938113bde1 | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=false
+#37 SON Son : rien ne joue.
+#37 > attends 1
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE 0317d04977 | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=false
+#38 SON Son : le pad « Clap » sonne (2 coups).
+#38 > attends 1
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE b93fd81434 | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=false
+#39 SON Son : le pad « Clap » sonne.
+#39 > attends 1
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE 21a83cfe92 | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=false
+#40 SON Son : rien ne joue.
+#40 > attends 2
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE a590179fbf | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=false
+#41 SON Son : rien ne joue.
+#41 > touche 954 249
+#41 DOIGT step_4 « Clap, Pas 5 »
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE 1f0273db13 | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=false
+#42 SON Son : rien ne joue.
+#42 > touche 954 321
+#42 DOIGT step_12 « Clap, Pas 13 »
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE 5341fc4e7d | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=false
+#43 SON Son : rien ne joue.
+#43 LAYOUT CONTRAST « 5 » 4.38:1 (needs 4.5:1, 12 sp)
+#43 > appui-long 1131 321
+#43 DOIGT step_15 « Clap, Pas 16 »
+#44 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE da2daeb7c1 | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=8 chapters=1,2 playing=false
+#44 SON Son : rien ne joue.
+#44 > touche 864 132
+#44 DOIGT roll_force_2 « Doux »
+#45 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE fe73fd8c88 | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=9 chapters=1,2,3 playing=false
+#45 SON Son : rien ne joue.
+#45 > touche 1104 54
+#45 DOIGT top_song « Jouer le morceau »
+#46 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 8f2e189a1a | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=9 chapters=1,2,3 playing=true
+#46 SON Son : la musique du projet joue en boucle.
+#46 > touche 283 432
+#46 DOIGT tuto_play_mine «  Arrêter »
+#47 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 8e25e4fb23 | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=9 chapters=1,2,3 playing=true
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 1056 186
+#47 DOIGT tuto_chapters « Chapitres »
+#48 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 6b2fae04db | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=9 chapters=1,2,3 playing=true
+#48 SON Son : la musique du projet joue en boucle.
+#48 LAYOUT CONTRAST « 1 » 3.63:1 (needs 4.5:1, 16 sp)
+#48 LAYOUT CONTRAST « 2 » 3.63:1 (needs 4.5:1, 16 sp)
+#48 LAYOUT CONTRAST « 4 » 3.63:1 (needs 4.5:1, 16 sp)
+#48 LAYOUT CONTRAST « 5 » 3.63:1 (needs 4.5:1, 16 sp)
+#48 > glisse 600 440 600 100
+#48 DOIGT tuto_chapter_4 « 5 »
+#49 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 47d411f639 | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=9 chapters=1,2,3 playing=true
+#49 SON Son : la musique du projet joue en boucle.
+#49 LAYOUT CONTRAST « 6 » 3.63:1 (needs 4.5:1, 16 sp)
+#49 LAYOUT CONTRAST « 7 » 3.63:1 (needs 4.5:1, 16 sp)
+#49 LAYOUT CONTRAST « 8 » 3.63:1 (needs 4.5:1, 16 sp)
+#49 LAYOUT CONTRAST « 9 » 3.63:1 (needs 4.5:1, 16 sp)
+#49 > glisse 600 440 600 60
+#49 DOIGT tuto_chapter_8 « 9 »
+#50 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 19f6c9d7c1 | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=9 chapters=1,2,3 playing=true
+#50 SON Son : la musique du projet joue en boucle.
+#50 LAYOUT CONTRAST « 10 » 3.63:1 (needs 4.5:1, 16 sp)
+#50 LAYOUT CONTRAST « 11 » 3.63:1 (needs 4.5:1, 16 sp)
+#50 LAYOUT CONTRAST « 12 » 3.63:1 (needs 4.5:1, 16 sp)
+#50 LAYOUT CONTRAST « 13 » 3.63:1 (needs 4.5:1, 16 sp)
+#50 LAYOUT CONTRAST « 14 » 3.06:1 (needs 4.5:1, 16 sp)
+#50 LAYOUT CONTRAST « Le mix » 4.43:1 (needs 4.5:1, 16 sp)
+#50 LAYOUT CONTRAST « 0/3 » 3.91:1 (needs 4.5:1, 16 sp)
+#50 > glisse 600 440 600 60
+#50 DOIGT tuto_chapter_12 « 13 »
+#51 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 5fe506de8f | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=9 chapters=1,2,3 playing=true
+#51 SON Son : la musique du projet joue en boucle.
+#51 LAYOUT CONTRAST « 14 » 3.63:1 (needs 4.5:1, 16 sp)
+#51 LAYOUT CONTRAST « 15 » 3.63:1 (needs 4.5:1, 16 sp)
+#51 LAYOUT CONTRAST « 16 » 3.63:1 (needs 4.5:1, 16 sp)
+#51 > glisse 600 440 600 160
+#51 DOIGT tuto_restart «  Recommencer le tuto (nouveau morceau vi »
+#52 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 65e4dfb361 | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=9 chapters=1,2,3 playing=true
+#52 SON Son : la musique du projet joue en boucle.
+#52 > touche 1140 60
+#52 DOIGT dans:tuto_chapter_list
+#53 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 8e25e4fb23 | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=9 chapters=1,2,3 playing=true
+#53 SON Son : la musique du projet joue en boucle.
+#53 > touche 283 432
+#53 DOIGT tuto_play_mine «  Arrêter »
+#54 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE fe73fd8c88 | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=9 chapters=1,2,3 playing=false
+#54 SON Son : rien ne joue.
+#54 > touche 1076 42
+#54 DOIGT top_song « Jouer le morceau »
+#55 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 8f2e189a1a | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=9 chapters=1,2,3 playing=true
+#55 SON Son : la musique du projet joue en boucle.
+#55 > touche 283 432
+#55 DOIGT tuto_play_mine «  Écouter mon morceau »
+#56 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 8e25e4fb23 | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=9 chapters=1,2,3 playing=true
+#56 SON Son : la musique du projet joue en boucle.
+#56 > touche 283 432
+#56 DOIGT tuto_play_mine «  Arrêter »
+#57 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE fe73fd8c88 | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=9 chapters=1,2,3 playing=false
+#57 SON Son : rien ne joue.
+#57 > touche 1056 186
+#57 DOIGT tuto_chapters « Chapitres »
+#58 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 3092005cc2 | project=p-5d574dd0 tuto=techno/Pro active=true step=clap_do done=9 chapters=1,2,3 playing=false
+#58 SON Son : rien ne joue.
+#58 > touche 600 468
+#58 DOIGT tuto_chapter_4 « 5 »
+#59 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 3a9cf7e541 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_hear done=9 chapters=1,2,3 playing=false
+#59 SON Son : rien ne joue.
+#59 LAYOUT OVERLAP « La basse » over the touchable « Tempo : 132 BPM Changer le tempo » (61 x 13 dp)
+#59 > touche 600 348
+#59 DOIGT tuto_listen «  Écouter l'exemple »
+#60 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 99f2a13175 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_hear done=9 chapters=1,2,3 playing=false
+#60 SON Son : l'exemple du tuto joue (encore 3 s).
+#60 > touche 1105 432
+#60 DOIGT tuto_next « Suivant  »
+#61 ROUTE tuto_panel | MODE pro | EMPREINTE b98ddd81cc | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#61 SON Son : rien ne joue.
+#61 LAYOUT OVERLAP « À toi : crée la piste Basse (avec sa pompe déjà posée), puis écris la mesure 1 dans le piano roll : deux doubles croches entre chaque kick, toutes sur Fa. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 24 dp)
+#61 LAYOUT OVERLAP « À toi : crée la piste Basse (avec sa pompe déjà posée), puis écris la mesure 1 dans le piano roll : deux doubles croches entre chaque kick, toutes sur Fa. » over the touchable « Étiqueter l'écran » (37 x 24 dp)
+#61 > touche 1105 180
+#61 DOIGT tuto_text_more « Lire la suite »
+#62 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE f4262a2d43 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#62 SON Son : rien ne joue.
+#62 LAYOUT OVERLAP « À toi : crée la piste Basse (avec sa pompe déjà posée), puis écris la mesure 1 dans le piano roll : deux doubles croches entre chaque kick, toutes sur Fa. » over the touchable « Mode Pro. Toucher pour changer de mode.  » (48 x 18 dp)
+#62 LAYOUT OVERLAP « À toi : crée la piste Basse (avec sa pompe déjà posée), puis écris la mesure 1 dans le piano roll : deux doubles croches entre chaque kick, toutes sur Fa. » over the touchable « Partie en cours : A. Toucher pour change » (48 x 12 dp)
+#62 LAYOUT OVERLAP « À toi : crée la piste Basse (avec sa pompe déjà posée), puis écris la mesure 1 dans le piano roll : deux doubles croches entre chaque kick, toutes sur Fa. » over the touchable « Jouer cette partie Jouer cette partie » (58 x 18 dp)
+#62 LAYOUT OVERLAP « À toi : crée la piste Basse (avec sa pompe déjà posée), puis écris la mesure 1 dans le piano roll : deux doubles croches entre chaque kick, toutes sur Fa. » over the touchable « Jouer le morceau Jouer le morceau » (57 x 18 dp)
+#62 LAYOUT OVERLAP « À toi : crée la piste Basse (avec sa pompe déjà posée), puis écris la mesure 1 dans le piano roll : deux doubles croches entre chaque kick, toutes sur Fa. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 30 dp)
+#62 LAYOUT OVERLAP « À toi : crée la piste Basse (avec sa pompe déjà posée), puis écris la mesure 1 dans le piano roll : deux doubles croches entre chaque kick, toutes sur Fa. » over the touchable « Étiqueter l'écran » (37 x 30 dp)
+#62 > touche 600 267
+#62 DOIGT tuto_need «   Créer la piste Basse »
+#63 ROUTE tab_Sons | MODE pro | EMPREINTE 87cafda319 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#63 SON Son : rien ne joue.
+#63 LAYOUT TARGET « Mi1 Jouer » 36 x 20 dp (touch 48 x 48)
+#63 LAYOUT TARGET « Mi♭1 Jouer » 36 x 20 dp (touch 48 x 48)
+#63 > touche 564 432
+#63 DOIGT tuto_folded_text « À toi : crée la piste Basse (avec sa pom »
+#64 ROUTE tuto_panel | MODE pro | EMPREINTE 9cfc05957b | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#64 SON Son : rien ne joue.
+#64 > touche 892 351
+#64 DOIGT tuto_show «  Montre-moi »
+#65 ROUTE tab_Sons | MODE pro | EMPREINTE 862b0f482a | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#65 SON Son : rien ne joue.
+#65 LAYOUT TARGET « Sol♭1 Jouer » 36 x 20 dp (touch 48 x 48)
+#65 LAYOUT TARGET « Fa1 Jouer » 36 x 20 dp (touch 48 x 48)
+#65 > attends 1
+#66 ROUTE tab_Sons | MODE pro | EMPREINTE 7cfa92bd12 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#66 SON Son : 1 note du synthé.
+#66 > attends 1
+#67 ROUTE tab_Sons | MODE pro | EMPREINTE 76b68e74c5 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#67 SON Son : 1 note du synthé.
+#67 > attends 2
+#68 ROUTE tab_Sons | MODE pro | EMPREINTE f6a4fe62ba | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#68 SON Son : 2 notes du synthé.
+#68 > attends 2
+#69 ROUTE tab_Sons | MODE pro | EMPREINTE 7b1679e90d | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#69 SON Son : 2 notes du synthé.
+#69 > attends 3
+#70 ROUTE tab_Sons | MODE pro | EMPREINTE 126e165822 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#70 SON Son : 2 notes du synthé.
+#70 > attends 2
+#71 ROUTE tab_Sons | MODE pro | EMPREINTE 475eb03351 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#71 SON Son : rien ne joue.
+#71 > touche 277 294
+#71 DOIGT rien
+#72 ROUTE tab_Sons | MODE pro | EMPREINTE 7be7082de2 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#72 SON Son : rien ne joue.
+#72 > touche 322 294
+#72 DOIGT rien
+#73 ROUTE tab_Sons | MODE pro | EMPREINTE 8fd7931514 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#73 SON Son : 1 note du synthé.
+#73 > touche 1025 432
+#73 DOIGT tuto_demo_do «  Je le fais »
+#74 ROUTE tab_Sons | MODE pro | EMPREINTE fc2efa7088 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#74 SON Son : rien ne joue.
+#74 > touche 277 279
+#74 DOIGT rien
+#75 ROUTE tab_Sons | MODE pro | EMPREINTE c7ace489c6 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#75 SON Son : 1 note du synthé.
+#75 > touche 457 294
+#75 DOIGT rien
+#76 ROUTE tab_Sons | MODE pro | EMPREINTE 2e060e42d4 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#76 SON Son : 1 note du synthé.
+#76 > touche 502 294
+#76 DOIGT rien
+#77 ROUTE tab_Sons | MODE pro | EMPREINTE 850a2ac6e4 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#77 SON Son : 1 note du synthé.
+#77 > touche 637 294
+#77 DOIGT rien
+#78 ROUTE tab_Sons | MODE pro | EMPREINTE cb427aad24 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#78 SON Son : 1 note du synthé.
+#78 > touche 682 294
+#78 DOIGT rien
+#79 ROUTE tab_Sons | MODE pro | EMPREINTE 6ab419555f | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#79 SON Son : 1 note du synthé.
+#79 > touche 817 294
+#79 DOIGT rien
+#80 ROUTE tab_Sons | MODE pro | EMPREINTE a66e0eaf43 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=10 chapters=1,2,3 playing=false
+#80 SON Son : 1 note du synthé.
+#80 > touche 862 294
+#80 DOIGT rien
+#81 ROUTE tab_Sons | MODE pro | EMPREINTE 5341916a57 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_do done=11 chapters=1,2,3 playing=false
+#81 SON Son : 1 note du synthé.
+#81 > touche 564 432
+#81 DOIGT tuto_next_folded « Réussi »
+#82 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE a2d4c71f38 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#82 SON Son : rien ne joue.
+#82 LAYOUT OVERLAP « Chapitre 5/16 · Étape 3/5 · 1/2 · Pro » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 18 dp)
+#82 LAYOUT OVERLAP « À toi : touche « Copier sur les mesures suivantes ». » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 6 dp)
+#82 > touche 80 201
+#82 DOIGT tuto_why « ▸ Pourquoi ? »
+#83 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE fbbaf223c4 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#83 SON Son : rien ne joue.
+#83 LAYOUT CUT « Effets » drawn past its parent's edge (down, 4 dp shown of 20)
+#83 LAYOUT CUT «  Piste » drawn past its parent's edge (down, 4 dp shown of 20)
+#83 LAYOUT TARGET « Batterie 16 pads » 89 x 20 dp (touch 89 x 48)
+#83 LAYOUT TARGET « Voix Micro » 74 x 20 dp (touch 74 x 48)
+#83 LAYOUT TARGET « Remix Séparer » 87 x 20 dp (touch 87 x 48)
+#83 LAYOUT TARGET « Options de Basse Basse Plaits » 97 x 20 dp (touch 97 x 48)
+#83 LAYOUT TARGET « Changer le son de Basse Son » 68 x 20 dp (touch 68 x 48)
+#83 LAYOUT TARGET « Effets » 89 x 20 dp (touch 89 x 48)
+#83 LAYOUT TARGET « Piste » 105 x 20 dp (touch 105 x 48)
+#83 LAYOUT TARGET « ▾ Pourquoi ? » 772 x 20 dp (touch 772 x 48)
+#83 > touche 80 201
+#83 DOIGT rien (texte « À toi : touche « Copier sur les mesures  »)
+#84 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE fbbaf223c4 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#84 SON Son : rien ne joue.
+#84 > touche 892 351
+#84 DOIGT tuto_need «   Copier sur les mesures suivantes »
+#85 ROUTE tab_Sons | MODE pro | EMPREINTE fb767d2508 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#85 SON Son : rien ne joue.
+#85 LAYOUT TARGET « Fa2 Jouer » 36 x 7 dp (touch 48 x 48)
+#85 LAYOUT TARGET « Mi2 Jouer » 36 x 7 dp (touch 48 x 48)
+#85 LAYOUT TARGET « Mi♭2 Jouer » 36 x 7 dp (touch 48 x 48)
+#85 LAYOUT TARGET « Ré2 Jouer » 36 x 7 dp (touch 48 x 48)
+#85 LAYOUT TARGET « Ré♭2 Jouer » 36 x 7 dp (touch 48 x 48)
+#85 LAYOUT TARGET « Do2 Jouer » 36 x 7 dp (touch 48 x 48)
+#85 LAYOUT TARGET « Si1 Jouer » 36 x 7 dp (touch 48 x 48)
+#85 LAYOUT TARGET « Si♭1 Jouer » 36 x 7 dp (touch 48 x 48)
+#85 LAYOUT TARGET « La1 Jouer » 36 x 7 dp (touch 48 x 48)
+#85 LAYOUT TARGET « La♭1 Jouer » 36 x 7 dp (touch 48 x 48)
+#85 LAYOUT TARGET « Sol1 Jouer » 36 x 7 dp (touch 48 x 48)
+#85 LAYOUT TARGET « Sol♭1 Jouer » 36 x 7 dp (touch 48 x 48)
+#85 > attends 1
+#86 ROUTE tab_Sons | MODE pro | EMPREINTE fb767d2508 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#86 SON Son : rien ne joue.
+#86 > touche 755 42
+#86 DOIGT top_undo
+#87 ROUTE tab_Sons | MODE pro | EMPREINTE 1408c23971 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#87 SON Son : rien ne joue.
+#87 > touche 1143 432
+#87 DOIGT tuto_fold
+#88 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE b6f7844041 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#88 SON Son : rien ne joue.
+#88 > touche 80 252
+#88 DOIGT tuto_why « ▾ Pourquoi ? »
+#89 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE a2d4c71f38 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#89 SON Son : rien ne joue.
+#89 > touche 892 351
+#89 DOIGT tuto_show «  Montre-moi »
+#90 ROUTE tab_Sons | MODE pro | EMPREINTE 62150e2d9c | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#90 SON Son : rien ne joue.
+#90 LAYOUT TARGET « Fa1 Jouer » 36 x 7 dp (touch 48 x 48)
+#90 LAYOUT TARGET « Mi1 Jouer » 36 x 7 dp (touch 48 x 48)
+#90 LAYOUT TARGET « Mi♭1 Jouer » 36 x 7 dp (touch 48 x 48)
+#90 LAYOUT TARGET « Ré1 Jouer » 36 x 7 dp (touch 48 x 48)
+#90 LAYOUT TARGET « Ré♭1 Jouer » 36 x 7 dp (touch 48 x 48)
+#90 LAYOUT TARGET « Do1 Jouer » 36 x 7 dp (touch 48 x 48)
+#90 LAYOUT TARGET « Si0 Jouer » 36 x 7 dp (touch 48 x 48)
+#90 > attends 1
+#91 ROUTE tab_Sons | MODE pro | EMPREINTE 1f5945b360 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#91 SON Son : 1 note du synthé.
+#91 > attends 1
+#92 ROUTE tab_Sons | MODE pro | EMPREINTE 5bf6206297 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#92 SON Son : 1 note du synthé.
+#92 > attends 2
+#93 ROUTE tab_Sons | MODE pro | EMPREINTE 34164e6af5 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#93 SON Son : 2 notes du synthé.
+#93 > attends 2
+#94 ROUTE tab_Sons | MODE pro | EMPREINTE 86238dc22e | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#94 SON Son : 2 notes du synthé.
+#94 > attends 1
+#95 ROUTE tab_Sons | MODE pro | EMPREINTE 54d359225b | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#95 SON Son : 1 note du synthé.
+#95 > attends 1
+#96 ROUTE tab_Sons | MODE pro | EMPREINTE be5d343652 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#96 SON Son : 1 note du synthé.
+#96 > attends 1
+#97 ROUTE tab_Sons | MODE pro | EMPREINTE 5f5b635b14 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#97 SON Son : rien ne joue.
+#97 > attends 1
+#98 ROUTE tab_Sons | MODE pro | EMPREINTE 5f5b635b14 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#98 SON Son : rien ne joue.
+#98 > attends 2
+#99 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE a2d4c71f38 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#99 SON Son : rien ne joue.
+#99 > touche 600 267
+#99 DOIGT tuto_need «   Copier sur les mesures suivantes »
+#100 ROUTE tab_Sons | MODE pro | EMPREINTE bb3ff77043 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#100 SON Son : rien ne joue.
+#100 > touche 564 432
+#100 DOIGT tuto_folded_text « À toi : « Copier sur les mesures suivant »
+#101 ROUTE tuto_panel | MODE pro | EMPREINTE 1a5a50c11d | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#101 SON Son : rien ne joue.
+#101 LAYOUT OVERLAP « À toi : « Copier sur les mesures suivantes », puis écris la mesure 4 : Fa♯ (la seconde mineure) et le Fa de l'octave au-dessus pour fermer la phrase. « Copier » encore. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 24 dp)
+#101 LAYOUT OVERLAP « À toi : « Copier sur les mesures suivantes », puis écris la mesure 4 : Fa♯ (la seconde mineure) et le Fa de l'octave au-dessus pour fermer la phrase. « Copier » encore. » over the touchable « Étiqueter l'écran » (39 x 24 dp)
+#101 > touche 892 351
+#101 DOIGT tuto_show «  Montre-moi »
+#102 ROUTE tab_Sons | MODE pro | EMPREINTE d20a801e5c | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#102 SON Son : 1 note du synthé.
+#102 > attends 3
+#103 ROUTE tab_Sons | MODE pro | EMPREINTE 78340412fb | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#103 SON Son : 5 notes du synthé.
+#103 > attends 3
+#104 ROUTE tab_Sons | MODE pro | EMPREINTE 57117fdbe3 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#104 SON Son : 5 notes du synthé.
+#104 > attends 1
+#105 ROUTE tab_Sons | MODE pro | EMPREINTE bd0ffcadf2 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#105 SON Son : 3 notes du synthé.
+#105 > attends 1
+#106 ROUTE tab_Sons | MODE pro | EMPREINTE 48210bf3f2 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#106 SON Son : 2 notes du synthé.
+#106 > attends 1
+#107 ROUTE tab_Sons | MODE pro | EMPREINTE 7602189a65 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#107 SON Son : rien ne joue.
+#107 > attends 1
+#108 ROUTE tab_Sons | MODE pro | EMPREINTE 7602189a65 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#108 SON Son : rien ne joue.
+#108 > attends 2
+#109 ROUTE tab_Sons | MODE pro | EMPREINTE bb3ff77043 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#109 SON Son : rien ne joue.
+#109 > touche 817 354
+#109 DOIGT rien
+#110 ROUTE tab_Sons | MODE pro | EMPREINTE 63cf1abeca | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#110 SON Son : 1 note du synthé.
+#110 > touche 1143 432
+#110 DOIGT tuto_fold
+#111 ROUTE tuto_panel | MODE pro | EMPREINTE 1a5a50c11d | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#111 SON Son : rien ne joue.
+#111 > touche 1105 180
+#111 DOIGT tuto_text_more « Lire la suite »
+#112 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 8e58200d2e | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#112 SON Son : rien ne joue.
+#112 LAYOUT OVERLAP « À toi : « Copier sur les mesures suivantes », puis écris la mesure 4 : Fa♯ (la seconde mineure) et le Fa de l'octave au-dessus pour fermer la phrase. « Copier » encore. » over the touchable « Mode Pro. Toucher pour changer de mode.  » (48 x 18 dp)
+#112 LAYOUT OVERLAP « À toi : « Copier sur les mesures suivantes », puis écris la mesure 4 : Fa♯ (la seconde mineure) et le Fa de l'octave au-dessus pour fermer la phrase. « Copier » encore. » over the touchable « Partie en cours : A. Toucher pour change » (48 x 12 dp)
+#112 LAYOUT OVERLAP « À toi : « Copier sur les mesures suivantes », puis écris la mesure 4 : Fa♯ (la seconde mineure) et le Fa de l'octave au-dessus pour fermer la phrase. « Copier » encore. » over the touchable « Jouer cette partie Jouer cette partie » (58 x 18 dp)
+#112 LAYOUT OVERLAP « À toi : « Copier sur les mesures suivantes », puis écris la mesure 4 : Fa♯ (la seconde mineure) et le Fa de l'octave au-dessus pour fermer la phrase. « Copier » encore. » over the touchable « Jouer le morceau Jouer le morceau » (57 x 18 dp)
+#112 LAYOUT OVERLAP « À toi : « Copier sur les mesures suivantes », puis écris la mesure 4 : Fa♯ (la seconde mineure) et le Fa de l'octave au-dessus pour fermer la phrase. « Copier » encore. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 30 dp)
+#112 LAYOUT OVERLAP « À toi : « Copier sur les mesures suivantes », puis écris la mesure 4 : Fa♯ (la seconde mineure) et le Fa de l'octave au-dessus pour fermer la phrase. « Copier » encore. » over the touchable « Étiqueter l'écran » (39 x 30 dp)
+#112 > touche 1105 195
+#112 DOIGT tuto_text_less « Réduire »
+#113 ROUTE tuto_panel | MODE pro | EMPREINTE 1a5a50c11d | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#113 SON Son : rien ne joue.
+#113 > touche 892 351
+#113 DOIGT tuto_show «  Montre-moi »
+#114 ROUTE tab_Sons | MODE pro | EMPREINTE d20a801e5c | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#114 SON Son : 1 note du synthé.
+#114 > attends 2
+#115 ROUTE tab_Sons | MODE pro | EMPREINTE 30dd5d6583 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#115 SON Son : 3 notes du synthé.
+#115 > attends 1
+#116 ROUTE tab_Sons | MODE pro | EMPREINTE 1ccaeb4f0f | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#116 SON Son : 3 notes du synthé.
+#116 > attends 5
+#117 ROUTE tab_Sons | MODE pro | EMPREINTE 2b0e82c1e2 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#117 SON Son : 8 notes du synthé.
+#117 > attends 5
+#118 ROUTE tab_Sons | MODE pro | EMPREINTE 9ff2934a4a | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#118 SON Son : 1 note du synthé.
+#118 LAYOUT TARGET « Si2 Jouer » 36 x 7 dp (touch 48 x 48)
+#118 LAYOUT TARGET « Si♭2 Jouer » 36 x 7 dp (touch 48 x 48)
+#118 LAYOUT TARGET « La2 Jouer » 36 x 7 dp (touch 48 x 48)
+#118 LAYOUT TARGET « La♭2 Jouer » 36 x 7 dp (touch 48 x 48)
+#118 LAYOUT TARGET « Sol2 Jouer » 36 x 7 dp (touch 48 x 48)
+#118 LAYOUT TARGET « Sol♭2 Jouer » 36 x 7 dp (touch 48 x 48)
+#118 > touche 1143 432
+#118 DOIGT tuto_fold
+#119 ROUTE tuto_panel | MODE pro | EMPREINTE 1a5a50c11d | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#119 SON Son : rien ne joue.
+#119 > touche 307 351
+#119 DOIGT tuto_listen «  Écouter l'exemple »
+#120 ROUTE tuto_panel | MODE pro | EMPREINTE 9baa1c2cb5 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#120 SON Son : l'exemple du tuto joue (encore 3 s).
+#120 > touche 307 351
+#120 DOIGT tuto_listen «  Arrêter l'écoute »
+#121 ROUTE tuto_panel | MODE pro | EMPREINTE 1a5a50c11d | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#121 SON Son : rien ne joue.
+#121 > touche 1105 180
+#121 DOIGT tuto_text_more « Lire la suite »
+#122 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 8e58200d2e | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#122 SON Son : rien ne joue.
+#122 > touche 892 351
+#122 DOIGT tuto_show «  Montre-moi »
+#123 ROUTE tab_Sons | MODE pro | EMPREINTE d20a801e5c | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#123 SON Son : 1 note du synthé.
+#123 > attends 3
+#124 ROUTE tab_Sons | MODE pro | EMPREINTE 78340412fb | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#124 SON Son : 5 notes du synthé.
+#124 > attends 2
+#125 ROUTE tab_Sons | MODE pro | EMPREINTE 5b71584bce | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#125 SON Son : 4 notes du synthé.
+#125 > attends 2
+#126 ROUTE tab_Sons | MODE pro | EMPREINTE b7c3d6dff6 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#126 SON Son : 4 notes du synthé.
+#126 > attends 2
+#127 ROUTE tab_Sons | MODE pro | EMPREINTE 9525a10393 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#127 SON Son : 2 notes du synthé.
+#127 > attends 4
+#128 ROUTE tab_Sons | MODE pro | EMPREINTE cb1fef040a | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#128 SON Son : rien ne joue.
+#128 > touche 862 293
+#128 DOIGT rien
+#129 ROUTE tab_Sons | MODE pro | EMPREINTE 891f6ecbb7 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=11 chapters=1,2,3 playing=false
+#129 SON Son : 1 note du synthé.
+#129 > touche 564 432
+#129 DOIGT tuto_need_folded « Copier sur les mesures suivantes »
+#130 ROUTE tab_Sons | MODE pro | EMPREINTE 4233309101 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_end done=12 chapters=1,2,3 playing=false
+#130 SON Son : rien ne joue.
+#130 > touche 564 432
+#130 DOIGT tuto_next_folded « Réussi »
+#131 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 187ca57193 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_cutoff done=12 chapters=1,2,3 playing=false
+#131 SON Son : rien ne joue.
+#131 LAYOUT CUT « 16 pads » drawn past its parent's edge (down, 12 dp shown of 16)
+#131 LAYOUT CUT « Micro » drawn past its parent's edge (down, 12 dp shown of 16)
+#131 LAYOUT CUT « Séparer » drawn past its parent's edge (down, 12 dp shown of 16)
+#131 LAYOUT CUT « Plaits » drawn past its parent's edge (down, 12 dp shown of 16)
+#131 LAYOUT CUT « Effets » drawn past its parent's edge (down, 16 dp shown of 20)
+#131 LAYOUT CUT «  Piste » drawn past its parent's edge (down, 16 dp shown of 20)
+#131 LAYOUT CUT « À toi : touche « Régler le son de la piste ↓ » : ce bouton est tout en haut de la page des notes, juste sous « Clavier » et « Notes » (fais défiler la page vers le haut pour le voir). La page descend jusqu'au son de la piste. Monte la « Coupure » d'au moins 15. La basse s'ouvre et devient plus mordante. » ellipsized (« … »)
+#131 > touche 528 264
+#131 DOIGT tuto_folded_text « À toi : touche « Régler le son de la pis »
+#132 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 6a3f79df0d | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_cutoff done=12 chapters=1,2,3 playing=false
+#132 SON Son : rien ne joue.
+#132 LAYOUT OVERLAP « Chapitre 5/16 · Étape 4/5 · Pro » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 9 dp)
+#132 LAYOUT OVERLAP « À toi : touche « Régler le son de la piste ↓ » : ce bouton est tout en haut de la page des notes, juste sous « Clavier » et « Notes » (fais défiler la page vers le haut pour le voir). La page descend jusqu'au son de la piste. Monte la « Coupure » d'au moins 15. La basse s'ouvre et devient plus mordante. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 16 dp)
+#132 LAYOUT OVERLAP « À toi : touche « Régler le son de la piste ↓ » : ce bouton est tout en haut de la page des notes, juste sous « Clavier » et « Notes » (fais défiler la page vers le haut pour le voir). La page descend jusqu'au son de la piste. Monte la « Coupure » d'au moins 15. La basse s'ouvre et devient plus mordante. » over the touchable « Étiqueter l'écran » (34 x 16 dp)
+#132 > touche 1105 180
+#132 DOIGT tuto_text_more « Lire la suite »
+#133 ROUTE tuto_panel | MODE pro | EMPREINTE a7332d0e48 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_cutoff done=12 chapters=1,2,3 playing=false
+#133 SON Son : rien ne joue.
+#133 LAYOUT OVERLAP « À toi : touche « Régler le son de la piste ↓ » : ce bouton est tout en haut de la page des notes, juste sous « Clavier » et « Notes » (fais défiler la page vers le haut pour le voir). La page descend jusqu'au son de la piste. Monte la « Coupure » d'au moins 15. La basse s'ouvre et devient plus mordante. » over the touchable « Mode Pro. Toucher pour changer de mode.  » (48 x 44 dp)
+#133 LAYOUT OVERLAP « À toi : touche « Régler le son de la piste ↓ » : ce bouton est tout en haut de la page des notes, juste sous « Clavier » et « Notes » (fais défiler la page vers le haut pour le voir). La page descend jusqu'au son de la piste. Monte la « Coupure » d'au moins 15. La basse s'ouvre et devient plus mordante. » over the touchable « Partie en cours : A. Toucher pour change » (48 x 36 dp)
+#133 LAYOUT OVERLAP « À toi : touche « Régler le son de la piste ↓ » : ce bouton est tout en haut de la page des notes, juste sous « Clavier » et « Notes » (fais défiler la page vers le haut pour le voir). La page descend jusqu'au son de la piste. Monte la « Coupure » d'au moins 15. La basse s'ouvre et devient plus mordante. » over the touchable « Jouer cette partie Jouer cette partie » (58 x 44 dp)
+#133 LAYOUT OVERLAP « À toi : touche « Régler le son de la piste ↓ » : ce bouton est tout en haut de la page des notes, juste sous « Clavier » et « Notes » (fais défiler la page vers le haut pour le voir). La page descend jusqu'au son de la piste. Monte la « Coupure » d'au moins 15. La basse s'ouvre et devient plus mordante. » over the touchable « Jouer le morceau Jouer le morceau » (57 x 44 dp)
+#133 LAYOUT OVERLAP « À toi : touche « Régler le son de la piste ↓ » : ce bouton est tout en haut de la page des notes, juste sous « Clavier » et « Notes » (fais défiler la page vers le haut pour le voir). La page descend jusqu'au son de la piste. Monte la « Coupure » d'au moins 15. La basse s'ouvre et devient plus mordante. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 28 dp)
+#133 LAYOUT OVERLAP « À toi : touche « Régler le son de la piste ↓ » : ce bouton est tout en haut de la page des notes, juste sous « Clavier » et « Notes » (fais défiler la page vers le haut pour le voir). La page descend jusqu'au son de la piste. Monte la « Coupure » d'au moins 15. La basse s'ouvre et devient plus mordante. » over the touchable « Étiqueter l'écran » (34 x 28 dp)
+#133 LAYOUT OVERLAP « Coupure : encore +15 » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 14 dp)
+#133 > touche 1105 219
+#133 DOIGT tuto_text_more « Lire la suite »
+#134 ROUTE tuto_panel | MODE pro | EMPREINTE 831b2c9609 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_cutoff done=12 chapters=1,2,3 playing=false
+#134 SON Son : rien ne joue.
+#134 LAYOUT OVERLAP « À toi : touche « Régler le son de la piste ↓ » : ce bouton est tout en haut de la page des notes, juste sous « Clavier » et « Notes » (fais défiler la page vers le haut pour le voir). La page descend jusqu'au son de la piste. Monte la « Coupure » d'au moins 15. La basse s'ouvre et devient plus mordante. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 20 dp)
+#134 LAYOUT OVERLAP « À toi : touche « Régler le son de la piste ↓ » : ce bouton est tout en haut de la page des notes, juste sous « Clavier » et « Notes » (fais défiler la page vers le haut pour le voir). La page descend jusqu'au son de la piste. Monte la « Coupure » d'au moins 15. La basse s'ouvre et devient plus mordante. » over the touchable « Étiqueter l'écran » (34 x 20 dp)
+#134 LAYOUT OVERLAP « Coupure : encore +15 » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 20 dp)
+#134 > touche 600 348
+#134 DOIGT tuto_do «   Y aller »
+#135 ROUTE tab_Sons | MODE pro | EMPREINTE fbe4941a85 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_cutoff done=12 chapters=1,2,3 playing=false
+#135 SON Son : rien ne joue.
+#135 LAYOUT CONTRAST « 35 » 3.53:1 (needs 4.5:1, 14 sp)
+#135 LAYOUT LABEL « plaits_knob_2 » long press without text nor description
+#135 LAYOUT LABEL « plaits_knob_3 » long press without text nor description
+#135 > touche 1143 432
+#135 DOIGT tuto_fold
+#136 ROUTE tuto_panel | MODE pro | EMPREINTE dffcb79edc | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_cutoff done=12 chapters=1,2,3 playing=false
+#136 SON Son : rien ne joue.
+#136 LAYOUT OVERLAP « À toi : touche « Régler le son de la piste ↓ » : ce bouton est tout en haut de la page des notes, juste sous « Clavier » et « Notes » (fais défiler la page vers le haut pour le voir). La page descend jusqu'au son de la piste. Monte la « Coupure » d'au moins 15. La basse s'ouvre et devient plus mordante. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 24 dp)
+#136 LAYOUT OVERLAP « À toi : touche « Régler le son de la piste ↓ » : ce bouton est tout en haut de la page des notes, juste sous « Clavier » et « Notes » (fais défiler la page vers le haut pour le voir). La page descend jusqu'au son de la piste. Monte la « Coupure » d'au moins 15. La basse s'ouvre et devient plus mordante. » over the touchable « Étiqueter l'écran » (34 x 24 dp)
+#136 > touche 1105 276
+#136 DOIGT tuto_do «   Y aller »
+#137 ROUTE tab_Sons | MODE pro | EMPREINTE 848b9f8b13 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_cutoff done=12 chapters=1,2,3 playing=false
+#137 SON Son : rien ne joue.
+#137 > touche 1143 432
+#137 DOIGT tuto_fold
+#138 ROUTE tuto_panel | MODE pro | EMPREINTE dffcb79edc | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_cutoff done=12 chapters=1,2,3 playing=false
+#138 SON Son : rien ne joue.
+#138 > touche 892 351
+#138 DOIGT tuto_show «  Montre-moi »
+#139 ROUTE tab_Sons | MODE pro | EMPREINTE 1aa9c11e00 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_cutoff done=12 chapters=1,2,3 playing=false
+#139 SON Son : rien ne joue.
+#139 > attends 1
+#140 ROUTE tab_Sons | MODE pro | EMPREINTE 56239b4196 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_cutoff done=12 chapters=1,2,3 playing=false
+#140 SON Son : rien ne joue.
+#140 > attends 1
+#141 ROUTE tab_Sons | MODE pro | EMPREINTE 56239b4196 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_cutoff done=12 chapters=1,2,3 playing=false
+#141 SON Son : rien ne joue.
+#141 > attends 3
+#142 ROUTE tab_Sons | MODE pro | EMPREINTE 207be2e280 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_cutoff done=12 chapters=1,2,3 playing=false
+#142 SON Son : rien ne joue.
+#142 > glisse 513 321 760 321
+#142 DOIGT plaits_param_2 « Coupure »
+#143 ROUTE tab_Sons | MODE pro | EMPREINTE 23270a0649 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_cutoff done=13 chapters=1,2,3 playing=false
+#143 SON Son : rien ne joue.
+#143 > touche 564 432
+#143 DOIGT tuto_next_folded « Réussi »
+#144 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE ac68226283 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_pump done=13 chapters=1,2,3 playing=false
+#144 SON Son : rien ne joue.
+#144 LAYOUT OVERLAP « Chapitre 5/16 · Étape 5/5 · Pro » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 9 dp)
+#144 LAYOUT OVERLAP « À toi : dans Mix, mets l'effet « Pompe » sur la piste Basse : elle se baisse à chaque kick, et le kick passe devant. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 16 dp)
+#144 LAYOUT OVERLAP « À toi : dans Mix, mets l'effet « Pompe » sur la piste Basse : elle se baisse à chaque kick, et le kick passe devant. » over the touchable « Étiqueter l'écran » (8 x 16 dp)
+#144 > touche 892 351
+#144 DOIGT tuto_show «  Montre-moi »
+#145 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE 914f4a9af9 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_pump done=13 chapters=1,2,3 playing=false
+#145 SON Son : rien ne joue.
+#145 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#145 LAYOUT CONTRAST « 1. Pompe » 3.75:1 (needs 4.5:1, 14 sp)
+#145 LAYOUT CONTRAST «   Ajouter un effet » 3.44:1 (needs 4.5:1, 14 sp)
+#145 LAYOUT CONTRAST « Favoris » 1.60:1 (needs 4.5:1, 14 sp)
+#145 LAYOUT CONTRAST « Ambiance » 1.60:1 (needs 4.5:1, 14 sp)
+#145 LAYOUT CONTRAST « Couleur » 1.60:1 (needs 4.5:1, 14 sp)
+#145 LAYOUT CONTRAST « Saleté » 1.60:1 (needs 4.5:1, 14 sp)
+#145 LAYOUT CONTRAST « Mouvement » 1.60:1 (needs 4.5:1, 14 sp)
+#145 > attends 1
+#146 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE 914f4a9af9 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_pump done=13 chapters=1,2,3 playing=false
+#146 SON Son : rien ne joue.
+#146 > attends 4
+#147 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE 6e7381bce9 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_pump done=13 chapters=1,2,3 playing=false
+#147 SON Son : rien ne joue.
+#147 LAYOUT CONTRAST « Ambiance » 2.74:1 (needs 4.5:1, 14 sp)
+#147 LAYOUT CONTRAST « Couleur » 2.87:1 (needs 4.5:1, 14 sp)
+#147 LAYOUT CONTRAST « Saleté » 2.87:1 (needs 4.5:1, 14 sp)
+#147 LAYOUT CONTRAST « Mouvement » 2.87:1 (needs 4.5:1, 14 sp)
+#147 LAYOUT CONTRAST « Fermer » 3.64:1 (needs 4.5:1, 14 sp)
+#147 > touche 600 213
+#147 DOIGT fx_add_2 «   Ajouter un effet »
+#148 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE 32087288dd | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_pump done=13 chapters=1,2,3 playing=false
+#148 SON Son : rien ne joue.
+#148 LAYOUT CONTRAST « Bitcrusher » 3.34:1 (needs 4.5:1, 14 sp)
+#148 LAYOUT CONTRAST « EQ paramétrique » 2.87:1 (needs 4.5:1, 14 sp)
+#148 > glisse 600 400 600 150
+#148 DOIGT rien
+#149 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE 32087288dd | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_pump done=13 chapters=1,2,3 playing=false
+#149 SON Son : rien ne joue.
+#149 > glisse 560 306 560 130
+#149 DOIGT rien
+#150 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE 996be51377 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_pump done=13 chapters=1,2,3 playing=false
+#150 SON Son : rien ne joue.
+#150 LAYOUT CONTRAST « Filtres & mouvement » 2.58:1 (needs 4.5:1, 14 sp)
+#150 LAYOUT CONTRAST « Filtre » 1.60:1 (needs 4.5:1, 14 sp)
+#150 LAYOUT CONTRAST « Flanger » 1.60:1 (needs 4.5:1, 14 sp)
+#150 LAYOUT CONTRAST « Phaser » 1.60:1 (needs 4.5:1, 14 sp)
+#150 LAYOUT CONTRAST « Trémolo » 1.60:1 (needs 4.5:1, 14 sp)
+#150 > glisse 560 350 560 80
+#150 DOIGT rien
+#151 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE 325dc1845d | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_pump done=13 chapters=1,2,3 playing=false
+#151 SON Son : rien ne joue.
+#151 LAYOUT CONTRAST « Phaser » 1.34:1 (needs 4.5:1, 14 sp)
+#151 LAYOUT CONTRAST « Trémolo » 1.34:1 (needs 4.5:1, 14 sp)
+#151 LAYOUT CONTRAST « Wah-wah » 3.98:1 (needs 4.5:1, 14 sp)
+#151 LAYOUT CONTRAST « Auto-pan » 3.64:1 (needs 4.5:1, 14 sp)
+#151 LAYOUT CONTRAST « Élargisseur » 1.21:1 (needs 4.5:1, 14 sp)
+#151 LAYOUT CONTRAST « Écho ping-pong » 3.21:1 (needs 4.5:1, 14 sp)
+#151 LAYOUT CONTRAST « Réverbe » 3.58:1 (needs 4.5:1, 14 sp)
+#151 > glisse 560 360 560 110
+#151 DOIGT rien
+#152 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE a583daadc1 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_pump done=13 chapters=1,2,3 playing=false
+#152 SON Son : rien ne joue.
+#152 LAYOUT CONTRAST « Compresseur » 2.64:1 (needs 4.5:1, 14 sp)
+#152 LAYOUT CONTRAST « Pompe » 3.79:1 (needs 4.5:1, 14 sp)
+#152 LAYOUT CONTRAST « Noise gate » 3.79:1 (needs 4.5:1, 14 sp)
+#152 > touche 464 216
+#152 DOIGT fx_pick_2_PUMP « Pompe »
+#153 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 57e15dfdce | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_pump done=14 chapters=1,2,3,5 playing=false
+#153 SON Son : rien ne joue.
+#153 > touche 974 468
+#153 DOIGT fx_close « Fermer »
+#154 ROUTE tab_Mix | MODE pro | EMPREINTE b8b5dfcfef | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_pump done=14 chapters=1,2,3,5 playing=false
+#154 SON Son : rien ne joue.
+#154 > touche 564 432
+#154 DOIGT tuto_chapter_end_folded « Bravo, chapitre fini ! »
+#155 ROUTE tuto_panel/tab_Mix | MODE pro | EMPREINTE 05775e8f8a | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_pump done=14 chapters=1,2,3,5 playing=false
+#155 SON Son : rien ne joue.
+#155 LAYOUT CONTRAST « ? » 3.92:1 (needs 4.5:1, 12 sp)
+#155 > touche 1056 243
+#155 DOIGT tuto_chapters « Chapitres »
+#156 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 5b980b9935 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_pump done=14 chapters=1,2,3,5 playing=false
+#156 SON Son : rien ne joue.
+#156 LAYOUT CONTRAST « 3 » 3.63:1 (needs 4.5:1, 16 sp)
+#156 > glisse 600 440 600 100
+#156 DOIGT tuto_chapter_4 « 5 »
+#157 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE ec07c0f529 | project=p-5d574dd0 tuto=techno/Pro active=true step=bass_pump done=14 chapters=1,2,3,5 playing=false
+#157 SON Son : rien ne joue.
+#157 > touche 600 464
+#157 DOIGT tuto_chapter_8 « 9 »
+#158 ROUTE tuto_panel/tab_Mix | MODE pro | EMPREINTE 9d21e03684 | project=p-5d574dd0 tuto=techno/Pro active=true step=brick done=14 chapters=1,2,3,5 playing=false
+#158 SON Son : rien ne joue.
+#158 LAYOUT OVERLAP « Intro » over « Énergie » (19 x 10 dp)
+#158 LAYOUT OVERLAP « Intro » over «  Intro 2 » (12 x 12 dp)
+#158 LAYOUT OVERLAP « Intro » over «  Drop » (3 x 12 dp)
+#158 LAYOUT OVERLAP « Intro » over «  Break » (8 x 12 dp)
+#158 LAYOUT OVERLAP « Intro » over «  Montée » (19 x 12 dp)
+#158 LAYOUT OVERLAP « Intro » over «  Drop 2 » (15 x 12 dp)
+#158 LAYOUT OVERLAP « Intro » over « Chaque nombre : la durée de la partie en mesures. » (31 x 12 dp)
+#158 LAYOUT OVERLAP « Intro 2 » over « Chaque nombre : la durée de la partie en mesures. » (43 x 12 dp)
+#158 LAYOUT OVERLAP « Drop » over « Chaque nombre : la durée de la partie en mesures. » (31 x 12 dp)
+#158 LAYOUT OVERLAP « Énergie » over «  Intro » (31 x 16 dp)
+#158 LAYOUT OVERLAP « Énergie » over «  Intro 2 » (42 x 16 dp)
+#158 LAYOUT OVERLAP « Énergie » over «  Drop » (33 x 16 dp)
+#158 LAYOUT OVERLAP « Énergie » over «  Break » (38 x 16 dp)
+#158 LAYOUT OVERLAP « Énergie » over «  Montée » (49 x 16 dp)
+#158 LAYOUT OVERLAP « Énergie » over «  Drop 2 » (45 x 16 dp)
+#158 LAYOUT OVERLAP « Énergie » over «  Fin » (22 x 16 dp)
+#158 LAYOUT OVERLAP « Énergie » over « Chaque nombre : la durée de la partie en mesures. » (49 x 16 dp)
+#158 LAYOUT OVERLAP «  Intro » over «  Intro 2 » (31 x 18 dp)
+#158 LAYOUT OVERLAP «  Intro » over «  Drop » (31 x 18 dp)
+#158 LAYOUT OVERLAP «  Intro » over «  Break » (31 x 18 dp)
+#158 LAYOUT OVERLAP «  Intro » over «  Montée » (31 x 18 dp)
+#158 LAYOUT OVERLAP «  Intro » over «  Drop 2 » (31 x 18 dp)
+#158 LAYOUT OVERLAP «  Intro » over «  Fin » (22 x 18 dp)
+#158 LAYOUT OVERLAP «  Intro » over « Chaque nombre : la durée de la partie en mesures. » (31 x 18 dp)
+#158 LAYOUT OVERLAP «  Intro 2 » over «  Drop » (33 x 18 dp)
+#158 LAYOUT OVERLAP «  Intro 2 » over «  Break » (38 x 18 dp)
+#158 LAYOUT OVERLAP «  Intro 2 » over «  Montée » (42 x 18 dp)
+#158 LAYOUT OVERLAP «  Intro 2 » over «  Drop 2 » (42 x 18 dp)
+#158 LAYOUT OVERLAP «  Intro 2 » over «  Fin » (22 x 18 dp)
+#158 LAYOUT OVERLAP «  Intro 2 » over « Chaque nombre : la durée de la partie en mesures. » (42 x 18 dp)
+#158 LAYOUT OVERLAP «  Drop » over «  Break » (33 x 18 dp)
+#158 LAYOUT OVERLAP «  Drop » over «  Montée » (33 x 18 dp)
+#158 LAYOUT OVERLAP «  Drop » over «  Drop 2 » (33 x 18 dp)
+#158 LAYOUT OVERLAP «  Drop » over «  Fin » (22 x 18 dp)
+#158 LAYOUT OVERLAP «  Drop » over « Chaque nombre : la durée de la partie en mesures. » (33 x 18 dp)
+#158 LAYOUT OVERLAP «  Break » over «  Montée » (38 x 18 dp)
+#158 LAYOUT OVERLAP «  Break » over «  Drop 2 » (38 x 18 dp)
+#158 LAYOUT OVERLAP «  Break » over «  Fin » (22 x 18 dp)
+#158 LAYOUT OVERLAP «  Break » over « Chaque nombre : la durée de la partie en mesures. » (38 x 18 dp)
+#158 LAYOUT OVERLAP «  Montée » over «  Drop 2 » (45 x 18 dp)
+#158 LAYOUT OVERLAP «  Montée » over «  Fin » (22 x 18 dp)
+#158 LAYOUT OVERLAP «  Montée » over « Chaque nombre : la durée de la partie en mesures. » (49 x 18 dp)
+#158 LAYOUT OVERLAP «  Drop 2 » over «  Fin » (22 x 18 dp)
+#158 LAYOUT OVERLAP «  Drop 2 » over « Chaque nombre : la durée de la partie en mesures. » (45 x 18 dp)
+#158 LAYOUT OVERLAP «  Fin » over « Chaque nombre : la durée de la partie en mesures. » (22 x 18 dp)
+#158 LAYOUT OVERLAP « Une brique, c'est la boucle d'un seul instrument (le kick, la basse). Une partie, ce sont plusieurs briques qui jouent ensemble. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 24 dp)
+#158 LAYOUT CONTRAST « 16 » 3.85:1 (needs 4.5:1, 12 sp)
+#158 LAYOUT CONTRAST « 12 » 4.28:1 (needs 4.5:1, 12 sp)
+#158 LAYOUT CONTRAST « 4 » 3.56:1 (needs 4.5:1, 12 sp)
+#158 LAYOUT CONTRAST « 16 » 4.08:1 (needs 4.5:1, 12 sp)
+#158 LAYOUT CONTRAST «  Intro » 2.82:1 (needs 4.5:1, 13 sp)
+#158 LAYOUT CONTRAST «  Drop » 2.82:1 (needs 4.5:1, 13 sp)
+#158 LAYOUT CONTRAST «  Fin » 2.82:1 (needs 4.5:1, 13 sp)
+#158 > touche 600 348
+#158 DOIGT tuto_mark «   J'ai compris »
+#159 ROUTE tuto_panel/tab_Mix | MODE pro | EMPREINTE 851173fc5a | project=p-5d574dd0 tuto=techno/Pro active=true step=map_intro done=15 chapters=1,2,3,5 playing=false
+#159 SON Son : rien ne joue.
+#159 LAYOUT OVERLAP « Sauvegardé » over « Écoute l'Intro : la batterie seule, sans clap ni basse. » (73 x 3 dp)
+#159 LAYOUT OVERLAP « Intro » over «  Intro » (3 x 12 dp)
+#159 LAYOUT OVERLAP « Énergie » over «  Intro » (33 x 16 dp)
+#159 LAYOUT OVERLAP «  Intro » over «  Intro 2 » (33 x 18 dp)
+#159 LAYOUT OVERLAP «  Intro » over «  Drop » (33 x 18 dp)
+#159 LAYOUT OVERLAP «  Intro » over «  Break » (33 x 18 dp)
+#159 LAYOUT OVERLAP «  Intro » over «  Montée » (33 x 18 dp)
+#159 LAYOUT OVERLAP «  Intro » over «  Drop 2 » (33 x 18 dp)
+#159 LAYOUT OVERLAP « Écoute l'Intro : la batterie seule, sans clap ni basse. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 16 dp)
+#159 LAYOUT OVERLAP « ▸ Pourquoi ? » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 20 dp)
+#159 LAYOUT CONTRAST « Intro » 4.15:1 (needs 4.5:1, 12 sp)
+#159 LAYOUT CONTRAST « 16 » 2.79:1 (needs 4.5:1, 12 sp)
+#159 LAYOUT CONTRAST « Énergie » 4.15:1 (needs 4.5:1, 12 sp)
+#159 LAYOUT CONTRAST «  Intro » 2.66:1 (needs 4.5:1, 13 sp)
+#159 LAYOUT CONTRAST «  Intro 2 » 4.15:1 (needs 4.5:1, 13 sp)
+#159 LAYOUT CONTRAST «  Drop » 2.66:1 (needs 4.5:1, 13 sp)
+#159 LAYOUT CONTRAST «  Break » 3.73:1 (needs 4.5:1, 13 sp)
+#159 LAYOUT CONTRAST «  Montée » 4.15:1 (needs 4.5:1, 13 sp)
+#159 LAYOUT CONTRAST «  Drop 2 » 4.15:1 (needs 4.5:1, 13 sp)
+#159 LAYOUT CONTRAST «  Fin » 1.76:1 (needs 4.5:1, 13 sp)
+#159 > touche 613 432
+#159 DOIGT tuto_chapters « Chapitres »
+#160 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 54edda50c8 | project=p-5d574dd0 tuto=techno/Pro active=true step=map_intro done=15 chapters=1,2,3,5 playing=false
+#160 SON Son : rien ne joue.
+#160 LAYOUT CONTRAST « 12 » 1.71:1 (needs 4.5:1, 16 sp)
+#160 LAYOUT CONTRAST « Les transitions : les passages entre les parties » 1.77:1 (needs 4.5:1, 16 sp)
+#160 LAYOUT CONTRAST « 0/3 » 1.96:1 (needs 4.5:1, 16 sp)
+#160 > glisse 600 440 600 60
+#160 DOIGT tuto_chapter_10 « 11 »
+#161 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 58ac9fe77e | project=p-5d574dd0 tuto=techno/Pro active=true step=map_intro done=15 chapters=1,2,3,5 playing=false
+#161 SON Son : rien ne joue.
+#161 > touche 600 307
+#161 DOIGT tuto_chapter_13 « 14 »
+#162 ROUTE tuto_panel/tab_Mix | MODE pro | EMPREINTE de801788d8 | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=15 chapters=1,2,3,5 playing=false
+#162 SON Son : rien ne joue.
+#162 LAYOUT OVERLAP « Le mix » over the touchable « Tempo : 132 BPM Changer le tempo » (45 x 7 dp)
+#162 LAYOUT OVERLAP « Chapitre 14/16 · Étape 1/3 · 1/2 · Pro » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 18 dp)
+#162 > touche 800 465
+#162 DOIGT rien
+#163 ROUTE tuto_panel/tab_Mix | MODE pro | EMPREINTE de801788d8 | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=15 chapters=1,2,3,5 playing=false
+#163 SON Son : rien ne joue.
+#163 > touche 210 348
+#163 DOIGT tuto_need «   Poser ce qui manque »
+#164 ROUTE tab_Mix | MODE pro | EMPREINTE 83346ea7a9 | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=37 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#164 SON Son : rien ne joue.
+#164 > attends 2
+#165 ROUTE tab_Mix | MODE pro | EMPREINTE 83346ea7a9 | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=37 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#165 SON Son : rien ne joue.
+#165 > touche 564 432
+#165 DOIGT tuto_folded_text « Posé : Charley, Charley ouvert, Rim, Cym »
+#166 ROUTE tuto_panel | MODE pro | EMPREINTE 0def2b8620 | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=37 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#166 SON Son : rien ne joue.
+#166 LAYOUT OVERLAP « Posé : Charley, Charley ouvert, Rim, Cymbale, Accords, Mélodie, Kick studio, Rumble, Clap, Basse. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 20 dp)
+#166 LAYOUT OVERLAP « Posé : Charley, Charley ouvert, Rim, Cymbale, Accords, Mélodie, Kick studio, Rumble, Clap, Basse. » over the touchable « Jouer depuis une partie » (157 x 20 dp)
+#166 LAYOUT OVERLAP « Posé : Charley, Charley ouvert, Rim, Cymbale, Accords, Mélodie, Kick studio, Rumble, Clap, Basse. » over the touchable « Boucler la partie au lieu de jouer le mo » (22 x 20 dp)
+#166 > touche 600 267
+#166 DOIGT tuto_do «   Y aller »
+#167 ROUTE tab_Mix | MODE pro | EMPREINTE c7400939c7 | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=37 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#167 SON Son : rien ne joue.
+#167 > touche 1143 432
+#167 DOIGT tuto_fold
+#168 ROUTE tuto_panel | MODE pro | EMPREINTE d0f3181bac | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=37 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#168 SON Son : rien ne joue.
+#168 LAYOUT OVERLAP « Glisse vers le bas le curseur entouré : « Accords ». » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 20 dp)
+#168 LAYOUT OVERLAP « Glisse vers le bas le curseur entouré : « Accords ». » over the touchable « Jouer depuis une partie » (157 x 20 dp)
+#168 > touche 892 351
+#168 DOIGT tuto_show «  Montre-moi »
+#169 ROUTE tab_Mix | MODE pro | EMPREINTE a005079401 | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=37 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#169 SON Son : rien ne joue.
+#169 > attends 1
+#170 ROUTE tab_Mix | MODE pro | EMPREINTE 7f4a4ae288 | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=37 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#170 SON Son : rien ne joue.
+#170 > attends 1
+#171 ROUTE tab_Mix | MODE pro | EMPREINTE 7f4a4ae288 | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=37 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#171 SON Son : rien ne joue.
+#171 > attends 1
+#172 ROUTE tab_Mix | MODE pro | EMPREINTE 7c37ddb602 | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=37 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#172 SON Son : rien ne joue.
+#172 > attends 2
+#173 ROUTE tab_Mix | MODE pro | EMPREINTE 7c37ddb602 | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=37 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#173 SON Son : rien ne joue.
+#173 > glisse 546 270 546 284
+#173 DOIGT volume_5 « Volume de Accords »
+#174 ROUTE tab_Mix | MODE pro | EMPREINTE 416343605a | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=37 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#174 SON Son : rien ne joue.
+#174 > attends 1
+#175 ROUTE tab_Mix | MODE pro | EMPREINTE 646801b50c | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=37 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#175 SON Son : rien ne joue.
+#175 > touche 1025 432
+#175 DOIGT tuto_demo_do «  Je le fais »
+#176 ROUTE tab_Mix | MODE pro | EMPREINTE b443ee6d28 | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=37 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#176 SON Son : rien ne joue.
+#176 > touche 1143 432
+#176 DOIGT tuto_fold
+#177 ROUTE tuto_panel | MODE pro | EMPREINTE 4ebe5f9884 | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=37 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#177 SON Son : rien ne joue.
+#177 LAYOUT OVERLAP « Glisse vers le bas le curseur entouré : « Mélodie ». » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 20 dp)
+#177 LAYOUT OVERLAP « Glisse vers le bas le curseur entouré : « Mélodie ». » over the touchable « Jouer depuis une partie » (157 x 20 dp)
+#177 > touche 600 183
+#177 DOIGT tuto_text_more « Lire la suite »
+#178 ROUTE tuto_panel | MODE pro | EMPREINTE ef8b866670 | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=37 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#178 SON Son : rien ne joue.
+#178 LAYOUT OVERLAP « À toi : dans Mix, baisse d'environ 2 dB le curseur de la piste « Accords », puis celui de la piste « Mélodie ». » over the touchable « Mode Pro. Toucher pour changer de mode.  » (48 x 18 dp)
+#178 LAYOUT OVERLAP « À toi : dans Mix, baisse d'environ 2 dB le curseur de la piste « Accords », puis celui de la piste « Mélodie ». » over the touchable « Jouer cette partie Jouer cette partie » (58 x 18 dp)
+#178 LAYOUT OVERLAP « À toi : dans Mix, baisse d'environ 2 dB le curseur de la piste « Accords », puis celui de la piste « Mélodie ». » over the touchable « Jouer le morceau Jouer le morceau » (41 x 18 dp)
+#178 LAYOUT OVERLAP « À toi : dans Mix, baisse d'environ 2 dB le curseur de la piste « Accords », puis celui de la piste « Mélodie ». » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 30 dp)
+#178 LAYOUT OVERLAP « À toi : dans Mix, baisse d'environ 2 dB le curseur de la piste « Accords », puis celui de la piste « Mélodie ». » over the touchable « Jouer depuis une partie » (157 x 30 dp)
+#178 LAYOUT OVERLAP « À toi : dans Mix, baisse d'environ 2 dB le curseur de la piste « Accords », puis celui de la piste « Mélodie ». » over the touchable « Boucler la partie au lieu de jouer le mo » (87 x 30 dp)
+#178 > touche 600 267
+#178 DOIGT tuto_do «   Y aller »
+#179 ROUTE tab_Mix | MODE pro | EMPREINTE 646801b50c | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=37 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#179 SON Son : rien ne joue.
+#179 > glisse 546 270 546 284
+#179 DOIGT volume_6 « Volume de Mélodie »
+#180 ROUTE tab_Mix | MODE pro | EMPREINTE e7c525cc22 | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=38 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#180 SON Son : rien ne joue.
+#180 > attends 1
+#181 ROUTE tab_Mix | MODE pro | EMPREINTE e7c525cc22 | project=p-5d574dd0 tuto=techno/Pro active=true step=levels done=38 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#181 SON Son : rien ne joue.
+#181 > touche 564 432
+#181 DOIGT tuto_next_folded « Réussi »
+#182 ROUTE tuto_panel/tab_Mix | MODE pro | EMPREINTE ad430a84b8 | project=p-5d574dd0 tuto=techno/Pro active=true step=meters done=38 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#182 SON Son : rien ne joue.
+#182 LAYOUT OVERLAP « Le mix » over the touchable « Tempo : 132 BPM Changer le tempo » (45 x 20 dp)
+#182 LAYOUT OVERLAP « Chapitre 14/16 · Étape 2/3 · Pro » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 15 dp)
+#182 LAYOUT OVERLAP « Chapitre 14/16 · Étape 2/3 · Pro » over the touchable « Jouer depuis une partie » (103 x 15 dp)
+#182 LAYOUT OVERLAP « Chapitres » over the touchable « Boucler la partie au lieu de jouer le mo » (63 x 14 dp)
+#182 > touche 892 351
+#182 DOIGT tuto_mark «   J'ai compris »
+#183 ROUTE tuto_panel | MODE pro | EMPREINTE 21df0b0716 | project=p-5d574dd0 tuto=techno/Pro active=true step=buses done=39 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#183 SON Son : rien ne joue.
+#183 LAYOUT OVERLAP « Repères pour équilibrer : le kick devant tout, le rumble et la basse juste dessous, le clap présent, le stab et le riff quelques dB derrière. Compare au morceau d'exemple. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 24 dp)
+#183 LAYOUT OVERLAP « Repères pour équilibrer : le kick devant tout, le rumble et la basse juste dessous, le clap présent, le stab et le riff quelques dB derrière. Compare au morceau d'exemple. » over the touchable « Jouer depuis une partie » (157 x 24 dp)
+#183 LAYOUT OVERLAP « Repères pour équilibrer : le kick devant tout, le rumble et la basse juste dessous, le clap présent, le stab et le riff quelques dB derrière. Compare au morceau d'exemple. » over the touchable « Boucler la partie au lieu de jouer le mo » (97 x 24 dp)
+#183 LAYOUT OVERLAP « Repères pour équilibrer : le kick devant tout, le rumble et la basse juste dessous, le clap présent, le stab et le riff quelques dB derrière. Compare au morceau d'exemple. » over the touchable « Étiqueter l'écran » (19 x 24 dp)
+#183 > attends 1
+#184 ROUTE tuto_panel | MODE pro | EMPREINTE 21df0b0716 | project=p-5d574dd0 tuto=techno/Pro active=true step=buses done=39 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#184 SON Son : rien ne joue.
+#184 > attends 3
+#185 ROUTE tuto_panel | MODE pro | EMPREINTE 21df0b0716 | project=p-5d574dd0 tuto=techno/Pro active=true step=buses done=39 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#185 SON Son : rien ne joue.
+#185 > touche 1056 48
+#185 DOIGT tuto_chapters « Chapitres »
+#186 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE fbd0722232 | project=p-5d574dd0 tuto=techno/Pro active=true step=buses done=39 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#186 SON Son : rien ne joue.
+#186 LAYOUT CONTRAST « Revenir en Simple » 2.12:1 (needs 4.5:1, 14 sp)
+#186 > touche 1140 60
+#186 DOIGT dans:tuto_chapter_list
+#187 ROUTE tuto_panel | MODE pro | EMPREINTE 21df0b0716 | project=p-5d574dd0 tuto=techno/Pro active=true step=buses done=39 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#187 SON Son : rien ne joue.
+#187 > touche 1056 48
+#187 DOIGT tuto_chapters « Chapitres »
+#188 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE fbd0722232 | project=p-5d574dd0 tuto=techno/Pro active=true step=buses done=39 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#188 SON Son : rien ne joue.
+#188 > glisse 600 100 600 420
+#188 DOIGT rien
+#189 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE fbd0722232 | project=p-5d574dd0 tuto=techno/Pro active=true step=buses done=39 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#189 SON Son : rien ne joue.
+#189 > glisse 600 170 600 450
+#189 DOIGT tuto_chapter_12 « 13 »
+#190 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 0699b863d1 | project=p-5d574dd0 tuto=techno/Pro active=true step=buses done=39 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#190 SON Son : rien ne joue.
+#190 LAYOUT CONTRAST « 9 » 1.44:1 (needs 4.5:1, 16 sp)
+#190 LAYOUT CONTRAST « Comprendre les parties » 1.44:1 (needs 4.5:1, 16 sp)
+#190 LAYOUT CONTRAST « 8/9 » 1.44:1 (needs 4.5:1, 16 sp)
+#190 LAYOUT CONTRAST « Le mix » 2.66:1 (needs 4.5:1, 16 sp)
+#190 > touche 600 200
+#190 DOIGT tuto_chapter_9 « 10 »
+#191 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 14c87a6a52 | project=p-5d574dd0 tuto=techno/Pro active=true step=make_intro done=39 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#191 SON Son : rien ne joue.
+#191 LAYOUT CUT « Ligne du temps » drawn past its parent's edge (down, 16 dp shown of 20)
+#191 LAYOUT CUT « Parties » drawn past its parent's edge (down, 16 dp shown of 20)
+#191 LAYOUT TARGET « Ligne du temps » 135 x 16 dp (touch 135 x 48)
+#191 LAYOUT TARGET « Parties » 79 x 16 dp (touch 79 x 48)
+#191 > touche 1056 228
+#191 DOIGT tuto_chapters « Chapitres »
+#192 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 22f0179b3c | project=p-5d574dd0 tuto=techno/Pro active=true step=make_intro done=39 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#192 SON Son : rien ne joue.
+#192 > touche 600 139
+#192 DOIGT tuto_chapter_8 « 9 »
+#193 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 9d43e6e326 | project=p-5d574dd0 tuto=techno/Pro active=true step=map_phrases done=39 chapters=1,2,3,4,5,6,8,10,11,12,13 playing=false
+#193 SON Son : rien ne joue.
+#193 LAYOUT OVERLAP « Sauvegardé » over « Regarde la carte : chaque case est une partie, avec sa durée en mesures. La courbe montre l'énergie. » (73 x 3 dp)
+#193 LAYOUT OVERLAP « cette partie » over « Regarde la carte : chaque case est une partie, avec sa durée en mesures. La courbe montre l'énergie. » (55 x 8 dp)
+#193 LAYOUT OVERLAP « le morceau » over « Regarde la carte : chaque case est une partie, avec sa durée en mesures. La courbe montre l'énergie. » (54 x 8 dp)
+#193 LAYOUT OVERLAP « Intro » over « Regarde la carte : chaque case est une partie, avec sa durée en mesures. La courbe montre l'énergie. » (33 x 9 dp)
+#193 LAYOUT OVERLAP « Regarde la carte : chaque case est une partie, avec sa durée en mesures. La courbe montre l'énergie. » over the touchable « Mode Pro. Toucher pour changer de mode.  » (48 x 8 dp)
+#193 LAYOUT OVERLAP « Regarde la carte : chaque case est une partie, avec sa durée en mesures. La courbe montre l'énergie. » over the touchable « Jouer cette partie Jouer cette partie » (58 x 8 dp)
+#193 LAYOUT OVERLAP « Regarde la carte : chaque case est une partie, avec sa durée en mesures. La courbe montre l'énergie. » over the touchable « Jouer le morceau Jouer le morceau » (57 x 8 dp)
+#193 LAYOUT OVERLAP « Regarde la carte : chaque case est une partie, avec sa durée en mesures. La courbe montre l'énergie. » over the touchable « Tempo : 132 BPM Changer le tempo » (77 x 16 dp)
+#193 LAYOUT OVERLAP « Regarde la carte : chaque case est une partie, avec sa durée en mesures. La courbe montre l'énergie. » over the touchable « Jouer depuis une partie » (157 x 16 dp)
+#193 LAYOUT OVERLAP « Regarde la carte : chaque case est une partie, avec sa durée en mesures. La courbe montre l'énergie. » over the touchable « Boucler la partie au lieu de jouer le mo » (97 x 16 dp)
+#193 LAYOUT OVERLAP « Regarde la carte : chaque case est une partie, avec sa durée en mesures. La courbe montre l'énergie. » over the touchable « Étiqueter l'écran » (38 x 16 dp)
+#193 LAYOUT CONTRAST « le morceau » 2.74:1 (needs 4.5:1, 11 sp)
+#193 > touche 1105 432
+#193 DOIGT tuto_next « Suivant  »
+#194 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE b1bcc39ddb | project=p-5d574dd0 tuto=techno/Pro active=true step=map_phrases done=40 chapters=1,2,3,4,5,6,8,9,10,11,12,13 playing=false
+#194 SON Son : rien ne joue.
+#194 LAYOUT OVERLAP « Bravo, chapitre fini ! » over the touchable « Tempo : 132 BPM Changer le tempo » (31 x 20 dp)
+#194 LAYOUT OVERLAP « Bravo, chapitre fini ! » over the touchable « Jouer depuis une partie » (101 x 20 dp)
+#194 LAYOUT OVERLAP « Écoute ton morceau tel qu'il est maintenant, puis passe au chapitre suivant : « Construis tes parties ». » over the touchable « Tempo : 132 BPM Changer le tempo » (31 x 18 dp)
+#194 LAYOUT OVERLAP « Écoute ton morceau tel qu'il est maintenant, puis passe au chapitre suivant : « Construis tes parties ». » over the touchable « Jouer depuis une partie » (157 x 18 dp)
+#194 LAYOUT OVERLAP « Écoute ton morceau tel qu'il est maintenant, puis passe au chapitre suivant : « Construis tes parties ». » over the touchable « Boucler la partie au lieu de jouer le mo » (30 x 18 dp)
+#194 > touche 107 432
+#194 DOIGT tuto_prev «  Précédent »
+#195 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 5fe93dd763 | project=p-5d574dd0 tuto=techno/Pro active=true step=map_fin done=40 chapters=1,2,3,4,5,6,8,9,10,11,12,13 playing=false
+#195 SON Son : rien ne joue.
+#195 LAYOUT OVERLAP « Intro » over the touchable « Tempo : 132 BPM Changer le tempo » (31 x 12 dp)
+#195 LAYOUT OVERLAP « Intro 2 » over the touchable « Jouer depuis une partie » (43 x 12 dp)
+#195 LAYOUT OVERLAP « Fin » over the touchable « Boucler la partie au lieu de jouer le mo » (9 x 12 dp)
+#195 LAYOUT OVERLAP « Fin » over the touchable « Étiqueter l'écran » (5 x 12 dp)
+#195 LAYOUT OVERLAP « Énergie » over the touchable « Tempo : 132 BPM Changer le tempo » (49 x 16 dp)
+#195 LAYOUT OVERLAP «  Intro » over the touchable « Tempo : 132 BPM Changer le tempo » (31 x 18 dp)
+#195 LAYOUT OVERLAP «  Intro 2 » over the touchable « Tempo : 132 BPM Changer le tempo » (42 x 18 dp)
+#195 LAYOUT OVERLAP «  Drop » over the touchable « Tempo : 132 BPM Changer le tempo » (33 x 18 dp)
+#195 LAYOUT OVERLAP «  Break » over the touchable « Tempo : 132 BPM Changer le tempo » (38 x 18 dp)
+#195 LAYOUT OVERLAP «  Montée » over the touchable « Tempo : 132 BPM Changer le tempo » (49 x 18 dp)
+#195 LAYOUT OVERLAP «  Drop 2 » over the touchable « Tempo : 132 BPM Changer le tempo » (45 x 18 dp)
+#195 LAYOUT OVERLAP «  Fin » over the touchable « Tempo : 132 BPM Changer le tempo » (22 x 18 dp)
+#195 > touche 613 432
+#195 DOIGT tuto_chapters « Chapitres »
+#196 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 4cae6cd6ea | project=p-5d574dd0 tuto=techno/Pro active=true step=map_fin done=40 chapters=1,2,3,4,5,6,8,9,10,11,12,13 playing=false
+#196 SON Son : rien ne joue.
+#196 > touche 1140 60
+#196 DOIGT dans:tuto_chapter_list
+#197 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 5fe93dd763 | project=p-5d574dd0 tuto=techno/Pro active=true step=map_fin done=40 chapters=1,2,3,4,5,6,8,9,10,11,12,13 playing=false
+#197 SON Son : rien ne joue.
+#197 > touche 1105 432
+#197 DOIGT tuto_next « Suivant  »
+#198 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 4d522e95e0 | project=p-5d574dd0 tuto=techno/Pro active=true step=map_phrases done=41 chapters=1,2,3,4,5,6,8,9,10,11,12,13 playing=false
+#198 SON Son : rien ne joue.
+#198 LAYOUT CUT « Ligne du temps » lines cut (taller than its box) + drawn past its parent's edge (down, 8 dp shown of 20)
+#198 LAYOUT CUT « Parties » lines cut (taller than its box) + drawn past its parent's edge (down, 8 dp shown of 20)
+#198 LAYOUT TARGET « Ligne du temps » 135 x 8 dp (touch 135 x 48)
+#198 LAYOUT TARGET « Parties » 79 x 8 dp (touch 79 x 48)
+#198 > attends 1
+#199 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 4d522e95e0 | project=p-5d574dd0 tuto=techno/Pro active=true step=map_phrases done=41 chapters=1,2,3,4,5,6,8,9,10,11,12,13 playing=false
+#199 SON Son : rien ne joue.
+#199 > fin
+#199 BENCH-VERDICT ok where=seat.fin
+#199 FIN : fin

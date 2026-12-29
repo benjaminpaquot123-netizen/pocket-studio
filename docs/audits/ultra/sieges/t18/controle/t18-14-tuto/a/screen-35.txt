@@ -1,0 +1,42 @@
+Écran 35 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 289,42
+texte « Pro » @ 605,42
+bouton « A » ▾ @ 680,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ■ « cette partie » @ 978,42
+bouton ■ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 252,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » @ 60,180
+onglet « Sons » (touches de piano) [coupé, sélectionné] @ 60,228
+onglet « Batterie 16 pads » [sélectionné] @ 201,180
+onglet « Voix Micro » @ 335,180
+onglet « Remix Séparer » @ 465,180
+bouton + «  Piste » @ 618,180
+image ▾ @ 0,0
+bouton « Kick studio » [coupé] @ 198,243
+bouton « Kick 2 » [coupé] @ 328,243
+bouton « Caisse » [coupé] @ 459,243
+bouton « Rumble FX » [coupé] @ 590,243
+bouton « 1 1 » [coupé, état « vide »] @ 719,234
+bouton « 2 » [coupé, état « vide »] @ 777,234
+bouton « 3 » [coupé, état « vide »] @ 836,234
+bouton « 4 » [coupé, état « vide »] @ 895,234
+bouton « 2 5 » [coupé, état « vide, en pointillé : à toucher »] @ 954,234
+bouton « 6 » [coupé, état « vide »] @ 1013,234
+bouton « 7 » [coupé, état « vide »] @ 1072,234
+bouton « 8 » [coupé, état « vide »] @ 1131,234
+icône « À toi : sur le pad « Clap », pose les temps 2 et 4, puis un fantôme : appui long sur la dernière case, puis « Force », « Doux ». Lire » ⌃ @ 528,291
+icône ⌃ @ 1071,291
+icône ⌄ @ 1143,291
+bouton (doigt qui touche) «   Y aller » @ 600,366
+icône ← «  Précédent » @ 107,441
+icône « Suivant  » → @ 1105,441
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

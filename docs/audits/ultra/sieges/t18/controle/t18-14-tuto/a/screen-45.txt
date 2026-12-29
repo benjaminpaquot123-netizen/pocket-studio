@@ -1,0 +1,27 @@
+Écran 45 (1200x540)
+image ▾ @ 0,0
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 289,42
+texte « Pro » @ 605,42
+bouton « A » ▾ @ 680,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 1155,114
+texte « Le clap Chapitre 3/16 · Fait · Pro » @ 513,186
+icône (liste) « Chapitres » @ 1056,186
+icône ⌄ @ 1143,186
+image (coupe) @ 57,290
+texte « Bravo, chapitre fini ! » @ 194,276
+texte « Écoute ton morceau tel qu'il est maintenant, puis passe au chapitre suivant : « Charleys et percussions ». » @ 566,304
+icône ← « Précédent » @ 60,432
+bouton ▶ «  Écouter mon morceau » @ 283,432
+bouton ▶ «  Écouter l'exemple » @ 643,432
+bouton « Chapitre suivant  » → @ 946,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

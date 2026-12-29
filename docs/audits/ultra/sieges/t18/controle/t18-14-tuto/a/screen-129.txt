@@ -1,0 +1,44 @@
+Écran 129 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 289,42
+texte « Pro » @ 605,42
+bouton « A » ▾ @ 680,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » @ 60,180
+onglet (touches de piano) « Sons » [sélectionné] @ 60,240
+onglet (curseurs) « Mix » @ 60,300
+onglet « Live » (neuf points) [coupé] @ 60,345
+onglet « Batterie 16 pads » @ 199,183
+onglet « Voix Micro » @ 330,183
+onglet « Remix Séparer » @ 460,183
+bouton « Basse Plaits » ⋮ @ 608,183
+icône ♪ « Son » @ 741,183
+bouton « Effets » @ 867,183
+bouton + «  Piste » @ 1021,183
+dessin « Si2 » @ 183,227
+dessin « Si♭2 » @ 183,238
+dessin « La2 » @ 183,249
+dessin « La♭2 » @ 183,260
+dessin « Sol2 » @ 183,271
+dessin « Sol♭2 » @ 183,282
+dessin « Fa2 » @ 183,293
+dessin « Mi2 » @ 183,304
+dessin « Mi♭2 » @ 183,315
+dessin « Ré2 » @ 183,326
+dessin « Ré♭2 » @ 183,337
+dessin « Do2 » @ 183,348
+dessin « Si1 » @ 183,359
+dessin « Si♭1 » [coupé] @ 183,365
+dessin « Grille des notes : 32 notes » [coupé] @ 687,294
+bouton « Copier sur les mesures suivantes » → @ 564,432
+icône ⌃ @ 1143,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

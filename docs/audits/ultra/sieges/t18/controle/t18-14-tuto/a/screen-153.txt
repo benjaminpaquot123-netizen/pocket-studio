@@ -1,0 +1,20 @@
+Écran 153 (1200x540)
+— au-dessus : dialogue —
+image (rond coché) @ 491,48
+texte « Bravo, c'est réussi ! » @ 620,48
+— dessous —
+texte « Effets · Basse » @ 287,60
+bouton « 1. Pompe » [sélectionné] @ 456,144
+icône ⏻ @ 777,144
+icône ⌃ [désactivé] @ 849,144
+icône ⌄ [désactivé] @ 921,144
+icône ✕ @ 993,144
+texte « Profondeur » @ 572,201
+texte « 70 % » @ 1001,201
+curseur [état « 70 % », à 70 %, poignée @ 763,252] @ 600,252
+texte « Relâche » @ 560,303
+texte « 135 ms » @ 989,303
+curseur [état « 135 ms », à 40 %, poignée @ 518,354] @ 600,354
+texte « Déclenche » [coupé] @ 527,393
+texte « Grosse caisse » [coupé] @ 956,394
+texte « Fermer » @ 974,468

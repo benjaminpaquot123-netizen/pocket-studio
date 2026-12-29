@@ -1,0 +1,19 @@
+siege	geste	attente	vu
+b	1	-	controle/t18-14-tuto/b : 2 gestes en un seul appel : cmd-1.txt, cmd-2.txt
+b	16	-	controle/t18-14-tuto/b : 2 gestes en un seul appel : cmd-16.txt, cmd-17.txt
+b	24	-	controle/t18-14-tuto/b : 2 gestes en un seul appel : cmd-24.txt, cmd-25.txt
+b	52	-	controle/t18-14-tuto/b : 2 gestes en un seul appel : cmd-52.txt, cmd-53.txt
+b	56	-	controle/t18-14-tuto/b : 2 gestes en un seul appel : cmd-56.txt, cmd-58.txt
+b	59	-	controle/t18-14-tuto/b : 2 gestes en un seul appel : cmd-59.txt, cmd-60.txt
+b	82	-	controle/t18-14-tuto/b : 2 gestes en un seul appel : cmd-82.txt, cmd-84.txt
+b	85	-	controle/t18-14-tuto/b : 6 gestes en un seul appel : cmd-85.txt, cmd-86.txt, cmd-87.txt, cmd-88.txt, cmd-89.txt, cmd-90.txt
+b	91	-	controle/t18-14-tuto/b : 2 gestes en un seul appel : cmd-91.txt, cmd-92.txt
+b	104	-	controle/t18-14-tuto/b : 2 gestes en un seul appel : cmd-104.txt, cmd-105.txt
+b	109	-	controle/t18-14-tuto/b : 2 gestes en un seul appel : cmd-109.txt, cmd-110.txt
+b	111	-	controle/t18-14-tuto/b : 2 gestes en un seul appel : cmd-111.txt, cmd-112.txt
+b	113	-	controle/t18-14-tuto/b : 2 gestes en un seul appel : cmd-113.txt, cmd-114.txt
+b	132	-	controle/t18-14-tuto/b : 2 gestes en un seul appel : cmd-132.txt, cmd-133.txt
+b	146	-	controle/t18-14-tuto/b : 2 gestes en un seul appel : cmd-146.txt, cmd-147.txt
+b	150	-	controle/t18-14-tuto/b : 5 gestes en un seul appel : cmd-150.txt, cmd-151.txt, cmd-152.txt, cmd-153.txt, cmd-154.txt
+b	155	-	controle/t18-14-tuto/b : 3 gestes en un seul appel : cmd-155.txt, cmd-156.txt, cmd-157.txt
+b	158	-	controle/t18-14-tuto/b : 5 gestes en un seul appel : cmd-158.txt, cmd-159.txt, cmd-160.txt, cmd-161.txt, cmd-162.txt

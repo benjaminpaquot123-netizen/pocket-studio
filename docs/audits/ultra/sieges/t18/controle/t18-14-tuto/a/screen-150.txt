@@ -1,0 +1,19 @@
+Écran 150 (1200x540)
+texte « Effets · Basse » @ 287,60
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » [coupé] @ 449,113
+texte « Distorsion & couleur » @ 276,142
+bouton + « Égaliseur » @ 256,202
+bouton + « Saturation » @ 440,202
+bouton + « Bitcrusher » @ 629,202
+bouton + « EQ paramétrique » @ 850,202
+bouton + « Vieux vinyle » @ 270,277
+bouton + « Talkie-walkie » @ 485,277
+bouton + « Distorsion » @ 690,277
+bouton + « Basse audible » @ 897,277
+texte « Filtres & mouvement » @ 276,337
+bouton + « Chorus » [coupé] @ 245,384
+bouton + « Filtre » [coupé] @ 390,384
+bouton + « Flanger » [coupé] @ 537,384
+bouton + « Phaser » [coupé] @ 693,384
+bouton + « Trémolo » [coupé] @ 854,384
+texte « Fermer » @ 974,468

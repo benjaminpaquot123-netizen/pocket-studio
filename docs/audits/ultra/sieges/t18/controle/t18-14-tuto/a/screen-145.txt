@@ -1,0 +1,18 @@
+Écran 145 (1200x540)
+texte « Effets · Basse » @ 287,60
+texte « Effets en place : 1 sur 8 » @ 289,123
+bouton « 1. Pompe » @ 456,180
+icône ⏻ @ 777,180
+icône ⌃ [désactivé] @ 849,180
+icône ⌄ [désactivé] @ 921,180
+icône ✕ @ 993,180
+bouton + «   Ajouter un effet » @ 600,258
+texte « Ambiances toutes prêtes » @ 299,331
+bouton « ? » @ 448,330
+bouton « Pour : Basse » [coupé, sélectionné] @ 260,386
+bouton ★ « Favoris » [coupé] @ 432,386
+bouton « Ambiance » [coupé] @ 591,386
+bouton « Couleur » [coupé] @ 742,386
+bouton « Saleté » [coupé] @ 872,386
+bouton « Mouvement » [coupé] @ 983,386
+texte « Fermer » @ 974,468

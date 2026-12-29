@@ -1,0 +1,20 @@
+Écran 194 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 328,42
+texte « Pro » @ 683,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+image (coupe) @ 57,107
+texte « Bravo, chapitre fini ! » @ 194,93
+texte « Écoute ton morceau tel qu'il est maintenant, puis passe au chapitre suivant : « Construis tes parties ». » @ 550,121
+bouton ▶ «  Écouter mon morceau » @ 600,351
+icône ← «  Précédent » @ 107,432
+icône (liste) « Chapitres » @ 894,432
+bouton « Chapitre suivant  » → @ 1060,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

@@ -1,0 +1,30 @@
+Écran 199 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 328,42
+texte « Pro » @ 683,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 73,114
+icône « Intro départ mes. 1/128 » ▾ @ 263,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 1037,114
+bouton « ? » @ 1155,114
+onglet « Structure » (ligne brisée et points) [coupé, sélectionné] @ 60,156
+onglet « Ligne du temps » @ 245,162
+onglet « Parties » [sélectionné] @ 406,162
+texte « Comprendre les parties Chapitre 9/16 · Fait · Pro » @ 513,216
+icône (liste) « Chapitres » @ 1056,216
+icône ⌄ @ 1143,216
+image (coupe) @ 57,333
+texte « Bravo, chapitre fini ! » @ 194,306
+texte « Tu as déjà fait cette étape. » @ 211,334
+texte « Exemple passé sans l'écouter. » @ 228,361
+icône ← « Précédent » @ 60,432
+bouton ▶ «  Écouter mon morceau » @ 373,432
+bouton « Chapitre suivant  » → @ 766,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

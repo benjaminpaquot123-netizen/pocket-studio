@@ -1,0 +1,17 @@
+Écran 151 (1200x540)
+texte « Effets · Basse » @ 287,60
+bouton + « Chorus » @ 245,139
+bouton + « Filtre » @ 390,139
+bouton + « Flanger » @ 537,139
+bouton + « Phaser » @ 693,139
+bouton + « Trémolo » @ 854,139
+bouton + « Wah-wah » @ 257,214
+bouton + « Auto-pan » @ 437,214
+bouton + « Wobble » @ 607,214
+texte « Espace » @ 209,274
+bouton + « Élargisseur » @ 266,334
+bouton + « Écho » @ 432,334
+bouton + « Écho ping-pong » @ 623,334
+bouton + « Réverbe » @ 829,334
+texte « Dynamique » [coupé] @ 230,387
+texte « Fermer » @ 974,468

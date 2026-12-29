@@ -84,6 +84,14 @@ Sur le code final 229b05d3 :
 - Siège p01a (sous-agent neuf, 170 écrans) : chapitres 5, 6 et 7 finis, 0 bloqué, 0 grave.
 - `scripts/bench/selftest.sh` : vert, 341 verts, 0 rouge, 108 sautés.
 
+## Pré-vol
+
+- `pre-vol.sh petites p-01` et `rep p-01` cherchent `eq/petites-p-01` et `eq/rep-p-01`, qui n'existent pas. Seul `p 01` donne `eq/p-01` : c'est lui qui a été joué, `--avant-relecture`, depuis la tête de l'intégration (43f7b904b1).
+- Il accepte le rapport, les corrections et la fusion (aucun conflit), et reste RECALÉ sur trois points, qui ne viennent pas des corrections :
+  1. le siège est cherché dans `sieges/p/controle/p01a` ; il est dans `sieges/petites/controle/p01a`, comme la fiche le demande. Joué directement avec `tour:petites`, `rapport-zone.py --tuto` l'accepte ;
+  2. fichiers hors de la liste : ce sont ceux de `eq/t18-10` (70d285cd, pas encore dans l'intégration) et les catalogues de zone posés sur consigne du chef avec leur ligne dans `I18n.kt`. Comparée à la fusion de `eq/t18-10` et de l'intégration, la branche ne change, hors de ces catalogues, que les fichiers de la ligne « fichiers: » et des textes de `docs/` ;
+  3. `eq/p-01` et `eq/p-02` touchent les mêmes catalogues (`synth.json`) : ce lot n'y a rien changé, cela vient de cette même base.
+
 ## Clés orphelines
 
 Aucune clé retirée. Deux clés neuves, toutes deux lues, dans `p_01.json`, 14 langues.

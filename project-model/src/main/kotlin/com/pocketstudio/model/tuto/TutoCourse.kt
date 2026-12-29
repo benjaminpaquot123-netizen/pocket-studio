@@ -268,6 +268,12 @@ data class TutoProgress(
      * ([encode]), so an entry without it was saved before the cut ([decode] counts its pieces then).
      */
     val pieces: Int = PIECES,
+    /**
+     * C18T-56, V1-115: what the tutorial knows beyond its ticks, kept while it is closed: whose hits are on the shared
+     * pads, and the share made of a song that held nothing (null: none). As saved; the open tutorial has the live ones.
+     */
+    val memory: TutoMemory = TutoMemory(),
+    val emptyShare: com.pocketstudio.model.guide.GuideCardState? = null,
 ) {
     fun encode(): String = json.encodeToString(serializer(), this)
 

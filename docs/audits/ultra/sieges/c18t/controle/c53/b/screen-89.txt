@@ -1,0 +1,48 @@
+Écran 89 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+icône (liste) « Chapitres » @ 444,156
+texte « Comprendre les parties Chapitre 5/9 · Étape 3/5 · Facile » @ 207,156
+icône ⌄ @ 531,156
+texte « Écoute le Drop : tout joue, la 303 s'ouvre et crie. 909, 808, 707, 303 : des machines à rythmes et à basse des années 80, célèbres ; l'appli a leurs sons. » @ 294,309
+texte « • Drop : le moment fort du morceau, quand tout revient d'un coup. » @ 294,435
+texte « • 303 : une petite machine à basse, son son qui couine et grogne fait l'acid. » @ 294,492
+texte « Énergie » @ 58,540
+texte « Intro » @ 65,633
+texte « 16 » @ 65,657
+texte « Groove » @ 157,633
+texte « 16 » @ 157,657
+texte « Drop » @ 249,633
+texte « 16 » @ 249,657
+texte « Break » @ 342,633
+texte « 16 » @ 341,657
+texte « Drop » @ 433,633
+texte « 16 » @ 433,657
+texte « Fin » @ 65,702
+texte « 16 » @ 65,726
+texte «  Intro » @ 60,763
+texte «  Groove » @ 150,763
+texte «  Drop » @ 242,763
+texte «  Break » @ 328,763
+texte «  Fin » @ 405,763
+texte « Chaque nombre : la durée de la partie en mesures. » @ 251,793
+texte « ▸ Pourquoi ? » @ 294,831
+bouton ■ «  Arrêter l'écoute » @ 294,894
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 120 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

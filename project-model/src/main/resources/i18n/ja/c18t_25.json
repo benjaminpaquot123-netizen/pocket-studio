@@ -1,6 +1,6 @@
 {
   "Rien n'a changé : le fondu est déjà là.": "変更なし：フェードはもう入っています。",
-  "Rien n'a changé : le fondu est déjà là, ou les 16 courbes sont prises.": "変更なし：フェードがもう入っているか、16本のカーブが全部使用中です。",
   "Énergie %1$d sur tout « %2$s »": "「%2$s」全体をエネルギー%1$dに",
-  "Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau.": "変更なし：フェードは曲の最初の%d小節に入れられます。"
+  "Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau.": "変更なし：フェードは曲の最初の%d小節に入れられます。",
+  "Rien n'a changé : un fondu se pose dans la première mesure du morceau.": "変更なし：フェードは曲の最初の小節に入れられます。"
 }

@@ -42,7 +42,6 @@
   "Lancer la ligne": "行をスタート",
   "Arrêter la ligne %d": "%d 行目を停止",
   "Lancer la ligne %d à la mesure": "%d 行目を小節頭でスタート",
-  "Prêt : ça part à la mesure": "準備完了: 小節頭でスタート",
   "1 mesure · touche pour finir": "1小節 · タップで終了",
   "%d mesures · touche pour finir": "%d 小節 · タップで終了",
   "Ça finit à la mesure…": "小節頭で終わります…",
@@ -113,7 +112,5 @@
   "À taper : %s": "たたくパッド：%s",
   "À revoir : %s": "見直し：%s",
   "coup %1$d (%2$s)": "%1$d打目（%2$s）",
-  "à taper maintenant": "今たたく",
-  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶はプロジェクトの音楽と点灯中のパッドを再生します。パッドをタッチすると始まります。",
-  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶：プロジェクトの音楽と点灯中のパッドをリズムに合わせて再生します。■ですべて停止します。"
+  "à taper maintenant": "今たたく"
 }

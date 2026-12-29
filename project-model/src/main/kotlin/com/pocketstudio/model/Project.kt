@@ -378,7 +378,7 @@ data class DrumPattern(
         fun List<DrumLane>.within(range: IntRange) = map { lane -> lane.hits.filterKeys { it in range } }
         // Grown over what the signature left out, and nothing changed there since.
         val grown = metreBefore?.takeIf { it.under.isNotEmpty() && lanes.within(it.past) == it.over }
-        val metre = grown ?: metreBefore?.takeIf { it.under.isEmpty() && it.now >= steps }
+        val metre = grown ?: metreBefore?.takeIf { it.under.isNotEmpty() || it.now >= steps }
         if (n < steps) {
             if (grown == null || n > grown.now) return copy(steps = n, metreBefore = metre)
             return copy(
@@ -388,7 +388,7 @@ data class DrumPattern(
             )
         }
         val old = steps.coerceAtLeast(1)
-        val leftOut = if (metre != null && grown == null && metre.now < n) metre.leftOut else IntRange.EMPTY
+        val leftOut = if (metre != null && metre.under.isEmpty() && metre.now < n) metre.leftOut else IntRange.EMPTY
         // The stretches past the old end with a hit kept there: left as they are.
         val kept = lanes.flatMapTo(HashSet()) { lane -> lane.hits.keys.filter { it in old until n && it !in leftOut }.map { it / old } }
         val longer = lanes.map { lane ->
@@ -398,6 +398,7 @@ data class DrumPattern(
         val memory = when {
             metre == null || n <= metre.now -> metre
             metre.leftOut.isEmpty() -> null
+            grown == null && metre.under.isNotEmpty() -> metre
             else -> metre.copy(under = if (grown == null) lanes.within(metre.past) else grown.under, over = longer.within(metre.past))
         }
         return copy(steps = n, lanes = longer, metreBefore = memory)

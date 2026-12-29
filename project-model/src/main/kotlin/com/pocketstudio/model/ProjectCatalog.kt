@@ -96,7 +96,7 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
                 val aside = File(File(store.folder(id), RETIRED), sound)
                 if (!to.exists() && aside.isFile) aside.copyTo(to)
             }
-            store.save(copy, before.copy(name = name.take(MAX_NAME)).sanitized().anOrdinarySong())
+            store.save(copy, before.copy(name = name.takeWhole(MAX_NAME)).sanitized().anOrdinarySong())
         } catch (e: Exception) {
             store.folder(copy).deleteRecursively()
             throw if (e is IOException) e else IOException(tr("copie impossible"), e)
@@ -129,7 +129,7 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         try {
             val samples = File(store.folder(id), SAMPLES)
             if (samples.isDirectory) samples.copyRecursively(File(store.folder(copy), SAMPLES), overwrite = true)
-            store.save(copy, source.copy(name = name.take(MAX_NAME)).anOrdinarySong())
+            store.save(copy, source.copy(name = name.takeWhole(MAX_NAME)).anOrdinarySong())
         } catch (e: Exception) {
             // A half-copied folder (storage full…) would show up as a broken project: remove it.
             store.folder(copy).deleteRecursively()
@@ -149,7 +149,7 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
     @Throws(IOException::class)
     fun rename(id: String, name: String) {
         val p = store.load(id) ?: throw IOException(tr("projet introuvable"))
-        store.save(id, p.copy(name = name.take(MAX_NAME)))
+        store.save(id, p.copy(name = name.takeWhole(MAX_NAME)))
     }
 
     /** Moves the project to the trash; returns the trash entry to [restore] it. */
@@ -215,16 +215,18 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
     /**
      * C18-fichiers-35: the project [id], which nothing can read, written again from its compact copy ([ProjectStore.loadMirror]);
      * its damaged files stay beside. Its name and how many sounds the copy could not bring back; null, nothing changed:
-     * no whole copy, or no room.
+     * no whole copy, or no room. [onlyTakes]: nothing that plays is missing, only that many older takes.
      */
-    fun repairFromCopy(id: String): Pair<String, Int>? {
+    fun repairFromCopy(id: String, onlyTakes: (Int) -> Unit = {}): Pair<String, Int>? {
         var lost = 0
         val read = store.loadMirror(id) { lost = it.size } ?: return null
         val takes = read.takesNotIn(store.folder(id))
+        val sounds = lost
         lost += takes.size
         val copy = read.withoutSounds(takes)
         if (!store.keepUnreadable(id)) return null
         return runCatching { store.save(id, oneLiveOnly(id, copy)) }.map { copy.name to lost }.getOrNull()
+            ?.also { if (sounds == 0 && takes.isNotEmpty()) onlyTakes(takes.size) }
     }
 
     /** A copy for the cloud backup of each project that has none (saved before the copies existed). */
@@ -414,7 +416,7 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
             val read = (project ?: throw IOException(tr("ce .zip n'est pas un projet BenStudio"))).sanitized()
             val missing = read.sampleFiles.filterNot { File(dir, "$SAMPLES/$it").isFile }.toSet() + read.takesNotIn(dir)
             // A name as long as the file allows (a crafted .zip) is cut as a rename would.
-            val p = (if (missing.isEmpty()) read else read.withoutSounds(missing)).let { if (it.name.length > MAX_NAME) it.copy(name = it.name.take(MAX_NAME)) else it }
+            val p = (if (missing.isEmpty()) read else read.withoutSounds(missing)).let { if (it.name.length > MAX_NAME) it.copy(name = it.name.takeWhole(MAX_NAME)) else it }
             store.save(id, oneLiveOnly(id, p))
             moveStems(stemsIn, p.remix.setId)
             return ImportedProject(id, missing.size)
@@ -457,7 +459,7 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         val base = name.replace(COPY_SUFFIX, "").trimEnd()
         return generateSequence(1) { it + 1 }.map { n ->
             val suffix = if (n == 1) " (copie)" else " (copie $n)"
-            base.take(MAX_NAME - suffix.length).trimEnd() + suffix
+            base.takeWhole(MAX_NAME - suffix.length).trimEnd() + suffix
         }.first { it !in names }
     }
 
@@ -465,7 +467,7 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
     fun freeName(name: String): String {
         val names = list().map { DefaultNames.shown(it.name) }.toSet()
         if (DefaultNames.shown(name) !in names) return name
-        val base = name.take(MAX_NAME - 4)
+        val base = name.takeWhole(MAX_NAME - 4)
         return generateSequence(2) { it + 1 }.map { "$base $it" }.first { DefaultNames.shown(it) !in names }
     }
 
@@ -512,7 +514,7 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         fun isBeforeSession(name: String): Boolean = name.endsWith(DefaultNames.BEFORE_SESSION.removePrefix("%s"))
 
         /** The name of « the version before the session » of a project named [name] (see [DefaultNames]). */
-        fun beforeSessionName(name: String): String = DefaultNames.BEFORE_SESSION.format(name.take(MAX_NAME - 20))
+        fun beforeSessionName(name: String): String = DefaultNames.BEFORE_SESSION.format(name.takeWhole(MAX_NAME - 20))
         private val SET_ID = Regex("\"setId\"\\s*:\\s*\"([^\"]+)\"")
     }
 }

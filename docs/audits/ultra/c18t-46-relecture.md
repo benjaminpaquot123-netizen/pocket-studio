@@ -1,6 +1,6 @@
 # Relecture neuve du lot C18T-46
 
-relu : b5ef05943362358526023c52d66835a31da5f500
+relu : eb5e1671baff4db3e90573930e72eb2da52cbbab
 
 Deux relecteurs neufs, lecture seule, aucun test lancé : le premier a lu `139c323a3..73291983d` en entier, le second `73291983d..b5ef05943` en détail puis l'ensemble du code de l'appli. Chemins : `app/src/main/java/com/pocketstudio/app/remix/`.
 
@@ -31,5 +31,7 @@ Deux relecteurs neufs, lecture seule, aucun test lancé : le premier a lu `139c3
 - Arrêt par ▶ après « Boucle », rappels tardifs après `stop()`, « Boucle » pendant le chargement, lecture ratée.
 - Gestes : la direction se décide une fois ; un pincement rend les coupes, les coches et ↶.
 - Aucun test sauté ajouté ; `CutLocalNoteScrollTest` : une seule méthode adaptée, plus un sélecteur et des imports. Aucun fichier hors liste.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de b5ef059433 à eb5e1671ba. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-46-rapport.md`).
 
 Verdict : 0 bloquant, 0 grave

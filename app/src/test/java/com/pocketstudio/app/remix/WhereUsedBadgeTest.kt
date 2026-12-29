@@ -23,6 +23,8 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * Remix audit 1215, W9: « Chaque vignette dit où le bout sert : « Pad 5 », « Live », « Refrain ». »
  * A piece put somewhere looked the same as one never used: the shelf did not know.
+ * Since C18T-55 (V1-213: « Je lis un message sur un pad : il précise « pad du Live » ou « pad de Batterie ». ») the
+ * badge says « Pad 5 du Live »: a cut piece always goes on a pad of the Live.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

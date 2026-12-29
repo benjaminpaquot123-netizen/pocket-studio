@@ -1,4 +1,4 @@
-relu : 06980ab6c535f5eaba252adc0e8853e8c7ba562e
+relu : c6e084c89db69e8fa84aaf6f9a080142c49b22ec
 
 **Qui relit** : un sous-agent relecteur, qui n'a pas écrit le code, en lecture seule, sans lancer de test. Premier passage sur 9200b299 (tout le code du lot), second sur 06980ab6c (deux textes, aucun code changé).
 
@@ -12,5 +12,7 @@ relu : 06980ab6c535f5eaba252adc0e8853e8c7ba562e
 Pour le testeur neuf : V1-231, V1-213 et C18-langues-29 se jugent avec les restes ci-dessus ; ils ne sont pas tenus partout.
 
 Non vérifié par le relecteur : les comptes de tests, pris dans les journaux de l'équipe. `I18nCatalogTest#noTranslationIsLeftUnused` reste rouge (clés orphelines) : à régler avant la CI du paquet.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de 06980ab6c5 à c6e084c89d. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-55-rapport.md`).
 
 Verdict : 0 bloquant, 0 grave

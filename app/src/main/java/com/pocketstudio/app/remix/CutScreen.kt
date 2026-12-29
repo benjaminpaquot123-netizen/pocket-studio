@@ -906,8 +906,16 @@ private fun Menu(icon: ImageVector, label: String, value: String, tag: String, o
 private fun refusalText(why: CutRefusal?): String? = when (why) {
     null -> null
     CutRefusal.Gap -> tr("Pas de bout sous la ligne orange : touche la courbe sur un bout.")
-    CutRefusal.Full -> tr("Cette piste a déjà %d bouts, le maximum : enlève un bout pour couper encore.", com.pocketstudio.model.Cuts.MAX_PIECES)
-    CutRefusal.TooMany -> tr("Trop de bouts : une piste en garde %d au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.", com.pocketstudio.model.Cuts.MAX_PIECES)
+    CutRefusal.Full -> trCount(
+        com.pocketstudio.model.Cuts.MAX_PIECES,
+        "Cette piste a déjà 1 bout, le maximum : enlève-le pour couper encore.",
+        "Cette piste a déjà %d bouts, le maximum : enlève un bout pour couper encore.",
+    )
+    CutRefusal.TooMany -> trCount(
+        com.pocketstudio.model.Cuts.MAX_PIECES,
+        "Trop de bouts : une piste en garde 1 au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.",
+        "Trop de bouts : une piste en garde %d au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.",
+    )
     CutRefusal.Edge -> tr("La ligne orange est trop près du bord du bout : éloigne-la un peu.")
     CutRefusal.NoRoom -> tr("Pas la place pour une boucle d'un temps entre les bouts voisins.")
 }
@@ -916,7 +924,12 @@ private fun refusalText(why: CutRefusal?): String? = when (why) {
 private fun stopText(mode: AutoCut, found: List<LongRange>, to: Long): String? =
     if (mode != AutoCut.Bars) null
     else com.pocketstudio.model.Cuts.barsStop(found, to)?.let {
-        tr("Coupé jusqu'à %1\$s seulement : une piste garde %2\$d bouts au plus.", boardClock(it).substringBefore('.'), com.pocketstudio.model.Cuts.MAX_PIECES)
+        trCount(
+            com.pocketstudio.model.Cuts.MAX_PIECES,
+            "Coupé jusqu'à %1\$s seulement : une piste garde 1 bout au plus.",
+            "Coupé jusqu'à %1\$s seulement : une piste garde %2\$d bouts au plus.",
+            boardClock(it).substringBefore('.'), com.pocketstudio.model.Cuts.MAX_PIECES,
+        )
     }
 
 /** « Couper ici » (the main action, orange), « Début », « Fin », « Enlever », « Boucle »; [onSay]: why one did nothing. */
@@ -1209,10 +1222,16 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
         actions.sendPieces(those, dest)
         model.sent(those)
     }
+    fun copy(those: List<StemSelection>) {
+        CutVisits.sentToPads(actions, those)
+        CutVisits.sending(actions)
+        CutVisits.sendCopies(actions, those)
+        model.sent(those)
+    }
     again?.let { those ->
         PadsAgainDialog(
             several = those.size > 1,
-            onSend = { again = null; CutVisits.sentToPads(actions, those); send(those, StemDestination.Pad()) },
+            onSend = { again = null; copy(those) },
             onDismiss = { again = null },
         )
     }
@@ -1251,7 +1270,8 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
             // Audit remix 1215, W5: the same three words, in the same order, here and on the board. No « Garder »:
             // every piece cut is already on the workshop's shelf.
             Send(Icons.Filled.GridView, tr("Sur un pad"), "cut_to_pads", enabled, main = true) {
-                if (CutVisits.onPads(actions, sels)) again = sels
+                // V2-001: no pad for a copy: said at once, not promised by the question.
+                if (CutVisits.onPads(actions, sels)) { if (CutVisits.roomForCopies(actions)) again = sels else copy(sels) }
                 else { CutVisits.sentToPads(actions, sels); send(sels, StemDestination.Pad()) }
             }
             Send(Icons.Filled.ViewDay, tr("Dans le morceau"), "cut_to_track", enabled) {

@@ -23,7 +23,6 @@
   "Enregistre ta voix, une guitare, des claquements de mains… par-dessus ta musique, ou ajoute un fichier son.": "在你的音乐上录人声、吉他、拍手…或者添加一个声音文件。",
   "Enregistrement : %.1f s": "录音中：%.1f 秒",
   "Enregistrer sur": "录到",
-  "Enregistrée à %1$d BPM, le morceau est à %2$d BPM : elle ne tombe plus pile sur le temps.": "录制时是 %1$d BPM，现在歌曲是 %2$d BPM：它不再正好卡在拍子上。",
   "Fermer": "关闭",
   "Fichier son": "声音文件",
   "Fondu au début": "淡入",

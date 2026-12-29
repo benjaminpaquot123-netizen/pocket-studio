@@ -1,0 +1,45 @@
+Écran 140 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 130  BPM » @ 73,114
+icône « Drop mes. 33/96 » ▾ @ 228,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+titre « COURBES » @ 195,179
+bouton « ? » @ 208,179
+bouton ● « Enregistrer » @ 447,179
+texte « Fais bouger un réglage tout seul : choisis-le, puis dessine sa courbe (au doigt, ou une ligne en deux touches). » @ 294,267
+bouton + «  Automatiser un réglage » @ 218,356
+bouton (vagues) «  Ce qui joue » @ 152,437
+texte « Nouvelle courbe : dessine-la ci-dessous. » @ 266,512
+texte « Vider » @ 404,572
+texte « Acid 303 » @ 130,555
+icône (poubelle) @ 498,572
+texte « 303 Coupure » @ 120,592
+texte « Ouvre et ferme le filtre de la 303 : le « wiou » de l'acide. » @ 402,650
+bouton (curseurs) «  Voir le potard » @ 175,728
+bouton « Boucle » @ 114,808
+bouton « Par partie » [sélectionné] @ 257,808
+bouton « Morceau » @ 409,808
+icône (liste) « Chapitres » @ 444,879
+texte « Les boutons qui tournent Chapitre 8/10 · Étape 2/2 · 2/2 · Pro » @ 207,879
+icône ⌃ @ 531,879
+icône « À toi : fais de même dans le Drop : une coupure qui monte du début à la fin, la 303 crie de plus en plus. Lire » ⌃ @ 294,978
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ▶ « le morceau » @ 335,1062
+texte « 130 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

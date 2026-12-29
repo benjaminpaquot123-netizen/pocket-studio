@@ -2,5 +2,10 @@
   "Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.": "Favoritmu penuh (%d): hapus satu ☆ untuk menambah yang lain.",
   "Il faut une connexion internet pour télécharger un instrument réel.": "Perlu koneksi internet untuk mengunduh instrumen asli.",
   "Arrêter le téléchargement": "Hentikan unduhan",
-  "Connexion internet nécessaire": "Perlu koneksi internet"
+  "Connexion internet nécessaire": "Perlu koneksi internet",
+  "Il manque un pad dans ta prise : son fichier est illisible.": "Satu pad hilang dari rekamanmu: filenya tidak bisa dibaca.",
+  "Il manque %d pads dans ta prise : leurs fichiers sont illisibles.": "%d pad hilang dari rekamanmu: filenya tidak bisa dibaca.",
+  "Une ancienne prise manque : son fichier n'est plus sur le téléphone.": "Satu rekaman lama hilang: filenya tidak ada lagi di ponsel.",
+  "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.": "%d rekaman lama hilang: filenya tidak ada lagi di ponsel.",
+  "La prise qui attendait est annulée : retouche « Enregistrer ce que je joue » pour la relancer.": "Rekaman yang menunggu dibatalkan: ketuk lagi “Rekam yang aku mainkan” untuk memulainya lagi."
 }

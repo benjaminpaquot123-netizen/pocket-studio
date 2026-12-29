@@ -83,7 +83,8 @@ internal fun PlayedButton(state: PlayedTakeUi, press: () -> Unit, modifier: Modi
 internal val LocalTakeUnwritten = staticCompositionLocalOf<String?> { null }
 
 /** The take recorded: on an empty pad ([emptyPad], « A12 »; null: none free), in a brick of the Live, or thrown away.
- * T17-01: back, a touch beside or a swipe down never throws it away: the sheet stays and asks; only « Jeter la prise » does. */
+ * T17-01: back, a touch beside or a swipe down never throws it away: the sheet stays and asks.
+ * T18-01, V2-081: « Jeter la prise » asks the same question; only « Jeter la prise » under it throws it away. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun PlayedTakeSheet(bars: Int, emptyPad: String?, actions: PadLiveActions) {
@@ -114,14 +115,14 @@ internal fun PlayedTakeSheet(bars: Int, emptyPad: String?, actions: PadLiveActio
             OutlinedButton(onClick = actions.placeInBrick, modifier = Modifier.fillMaxWidth().testTag("padlive_take_brick")) {
                 Text(tr("Dans une brique du Live"))
             }
-            TextButton(onClick = actions.dropTake, modifier = Modifier.fillMaxWidth().testTag("padlive_take_drop")) {
+            TextButton(onClick = { asking = true }, modifier = Modifier.fillMaxWidth().testTag("padlive_take_drop")) {
                 Text(tr("Jeter la prise"), color = Neon.TextSecondary)
             }
         }
     }
 }
 
-/** Closing the sheet: the take is nowhere yet, so it asks before losing it. */
+/** Closing the sheet, or « Jeter la prise »: the take is nowhere yet, so it asks before losing it. */
 @Composable
 private fun KeepTheTake(stay: () -> Unit, drop: () -> Unit) {
     Text(

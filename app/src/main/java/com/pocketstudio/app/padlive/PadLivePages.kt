@@ -512,6 +512,8 @@ internal class TakeUndo {
             ?: return lastTold?.takeIf { sameStep(it.first, ui.song?.undoKey()) }?.second ?: ui.perfSeconds
         val parts = before.parts
         val after = parts == null || now == null || now.size > parts.size && now.subList(0, parts.size) == parts
+        // Its own parts, counted alone: two lengths each cut to the second would be one second off.
+        if (after && parts != null && now != null) return perfSeconds(ui.song!!.let { it.copy(song = now.subList(parts.size, now.size)) })
         return (ui.perfSeconds - before.seconds).takeIf { after && it > 0 } ?: ui.perfSeconds
     }
 

@@ -226,6 +226,13 @@ data class AutomationLane(
         return if (mode == PER_SCENE) copy(sceneValues = sceneValues + (scene to updated)) else copy(values = updated)
     }
 
+    /** Emptied of the drawing scene [scene] shows (the loop's, the part's or the song's): its settings and its other drawings stay. */
+    fun emptied(scene: Int): AutomationLane = when (mode) {
+        SONG -> copy(songValues = emptyList(), songJumps = emptyList())
+        PER_SCENE -> copy(sceneValues = sceneValues + (scene to List(STEPS) { null }))
+        else -> copy(values = List(STEPS) { null })
+    }
+
     /** The song curve's point [index] (a bar, or a beat when [songPerBeat]; null erases, its jump too). */
     fun withSongPoint(index: Int, value: Float?): AutomationLane {
         if (index !in 0 until maxSongPoints) return this

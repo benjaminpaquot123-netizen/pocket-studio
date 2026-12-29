@@ -16,7 +16,7 @@ class C18t76aFavorisTest {
 
     /** [kept] sounds starred before, then the kit's sound 3 starred: the list before, the list after. */
     private fun starredOneMore(kept: Int): Pair<List<String>, List<String>> {
-        val before = (1..kept).map { "pack:mine/s$it" }
+        val before = (1..kept).map { "mine:s$it" }
         val prefs = SoundLibraryViewModel::class.java.getDeclaredMethod("marksPrefs").also { it.isAccessible = true }
         (prefs.invoke(SoundLibraryViewModel(app)) as android.content.SharedPreferences).edit().putString("favorites", SoundMarks.write(before)).commit()
         val vm = SoundLibraryViewModel(app)

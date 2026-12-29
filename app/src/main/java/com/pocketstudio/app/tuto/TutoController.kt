@@ -1155,8 +1155,9 @@ class TutoController(
     private var nextStripJob: Job? = null
 
     /**
-     * T18-14 (second seat a): « Accords » lowered, the line and the ring still asked for « Accords ». Once the fader rests
-     * ([STRIP_NEXT_MS]), they go on to the next one the step asks for.
+     * T18-14 (second seat a): « Accords » lowered, the line still asked for « Accords ». Once the fader rests
+     * ([STRIP_NEXT_MS]), it goes on to the next one the step asks for. The words only: the page, the tab and the ring stay
+     * where they are (fresh review: the page left under the finger, the Mix came back over another tab); « Y aller » goes there.
      */
     private fun nextStrip(p: Project) {
         nextStripJob?.cancel()
@@ -1172,7 +1173,6 @@ class TutoController(
             val u = _ui.value ?: return@launch
             // The user has not asked for that fader (another line shows): nothing moves.
             if (u.made != com.pocketstudio.model.i18n.tr(LOWER_STRIP, name)) return@launch
-            _goes.tryEmit(go)
             TutoHints.stripNamed = ch to named
             _ui.value = u.copy(made = com.pocketstudio.model.i18n.tr(LOWER_STRIP, named))
         }
@@ -1348,6 +1348,8 @@ class TutoController(
         val kept = _ui.value
         val same = kept != null && !moved
         val need = target?.let { TutoPlay.button(step, project.value, it, base(), saved.level) }
+        // T18-14 (fresh review): read again as long as it is finished; at the other level, with steps left, it is a course to do.
+        val rereading = !atEnd && kept?.rereading == true && list.all { c -> c.steps.all { saved.settled(it, c) } }
         _ui.value = TutoUi(
             saved, list, chapter, list[chapter].steps.indexOf(step), open = if (same && !atEnd) kept!!.open else !userFolded || atEnd, bravo = bravo || (same && kept!!.bravo),
             preparing = same && kept!!.preparing, playing = same && kept!!.playing, failed = same && kept!!.failed,
@@ -1357,11 +1359,11 @@ class TutoController(
             soon = if (same) kept!!.soon else null,
             // N20: a step reached done (ticked earlier, by the project or by the user) is said « Déjà fait ».
             // T18-14, V2-159: in a finished course read again, the step's words, not « Déjà fait » in their place.
-            already = if (same) kept!!.already else step.id in saved.done && kept?.rereading != true,
+            already = if (same) kept!!.already else step.id in saved.done && !rereading,
             note = noteFor(step, project.value), tooMany = tooManyFor(step, project.value), noEnding = noEndingFor(step, project.value),
             shown = if (same) kept!!.shown else null, handed = if (same) kept!!.handed else null,
             byUser = step.id !in heldBySong,
-            rereading = !atEnd && kept?.rereading == true,
+            rereading = rereading,
         )
         // L28 (SEA-09): « Touche une partie, puis sous « Longueur » »: the song's frame goes on the part, not on its ▶.
         TutoHints.partLength = step.check == "song:phrases"

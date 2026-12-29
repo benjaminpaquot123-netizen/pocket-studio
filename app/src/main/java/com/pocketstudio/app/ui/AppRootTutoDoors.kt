@@ -71,6 +71,7 @@ internal fun TutoDoors(shell: Shell) {
                 // name (testers, lot « tuto 4 »: the first strip, the drums', was ringed for the « Accords »).
                 g.strip != null -> {
                     com.pocketstudio.app.tuto.TutoHints.strip = g.strip
+                    com.pocketstudio.app.tuto.TutoHints.stripAsked++
                     go(AppTab.Mixeur)
                     val ids = listOf(if (simpleNow) "mix_strip_${g.strip}" else "console_strip_${g.strip}")
                     if (g.spot) tutoSpot = ids else tutoReveal = RevealAsk(ids)

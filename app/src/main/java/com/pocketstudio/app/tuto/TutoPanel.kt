@@ -209,6 +209,8 @@ object TutoHints {
     var focusSeen = 0
     /** The [focus] a touch on the roll's line asked (it may go to a hidden note); any other one comes from the step. */
     var focusTouched = -1
+    /** T18-14: how many times a step's fader was asked for (« Y aller »): the same one asked twice comes twice. */
+    var stripAsked by mutableIntStateOf(0)
     var demo by mutableStateOf(false)
     /** T18-14, V2-098: the kit's card has stayed on the panel long enough to be seen (it may be left out for the cells). */
     var kitSeen by mutableStateOf(false)
@@ -1449,7 +1451,9 @@ fun TutoPanel(
             if (why != null && whyPinned && ((shedAt < 2 && cellShed < 1) || whyOpen) && (!ui.bravo || whyOpen)) Why(why, whyOpen, Modifier.layoutId(WHY_ROOM)) { whyOpen = !whyOpen; held = 0 }
             // Its room kept while the words scroll at all (shown or not, nothing moves when the end is reached).
             // Reading (D14), only once the panel has let all it could go and the words still do not fit: they page on.
-            if (scrolls && !fits && (!reading || shedAt >= 3 || wordsShed >= 2)) MoreWords(words.canScrollForward, Modifier.layoutId(MORE_ROOM).onSizeChanged { moreHeight = it.height }) {
+            // T18-14, p01a-D13: the definitions folded, what is left may fit: the button stays, or nothing leads back to them.
+            val folded = examplesFolded && !readAll && kit == null && ui.demo == null && !ui.bravo && alreadyWords(ui) == null && !warned && copyWords == null && momentWords(ui) == null
+            if (((scrolls && !fits) || folded) && (!reading || shedAt >= 3 || wordsShed >= 2)) MoreWords(words.canScrollForward || folded, Modifier.layoutId(MORE_ROOM).onSizeChanged { moreHeight = it.height }) {
                 // The first touch unfolds the whole instruction; where the screen is too short for it, the next ones page on.
                 if (!readAll) readAll = true
                 else {
@@ -2560,7 +2564,7 @@ fun TutoChapterList(ui: TutoUi, goTo: (Int) -> Unit, setLevel: (TutoLevel) -> Un
             Text(tr("Tuto de A à Z"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             IconButton(onClick = close) { Icon(Icons.Filled.Close, contentDescription = tr("Fermer")) }
         }
-        val lying = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < WHY_PINNED_SCREEN
+        val lying = androidx.compose.ui.platform.LocalConfiguration.current.let { it.screenHeightDp < WHY_PINNED_SCREEN && it.screenWidthDp > it.screenHeightDp }
         val scroll = rememberScrollState()
         // The played chapter's top and bottom in the list, then the room's height (px).
         var now by remember { mutableStateOf<Pair<Int, Int>?>(null) }

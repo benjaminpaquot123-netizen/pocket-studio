@@ -743,6 +743,8 @@ suspend fun revealTargets(registry: SpotRegistry, targets: List<String>): Boolea
 
 /** A scroll into view takes this long at most. */
 private const val REVEAL_SETTLE_MS = 400L
+/** T18-14: a page this near (px) where it was put has not been moved since. */
+private const val PAGE_REST_PX = 2f
 
 /**
  * T18-14, V2-154: what the finger may point at in [rect], the tuto's panel covering all from [coverTop] down: the part over
@@ -759,25 +761,36 @@ internal fun overThePanel(rect: Rect, coverTop: Float, cell: Int?, perBar: Int):
  * The strip is taller than the room over the tutorial's panel on a phone lying down: its name showed, its fader did not.
  */
 internal fun stripFader(view: android.view.View, spot: String): androidx.compose.ui.semantics.SemanticsNode? {
+    val ch = spot.substringAfterLast('_').toIntOrNull() ?: return null
     val tag = when {
-        spot.startsWith("console_strip_") -> "volume_"
-        spot.startsWith("mix_strip_") -> "mix_fader_"
+        spot.startsWith("console_strip_") -> "volume_$ch"
+        // The Mode simple's drums, opened: a pad's row has a fader of its own.
+        spot.startsWith("mix_strip_") -> if (com.pocketstudio.model.Mixer.isPad(ch)) "mix_pad_fader_${ch - com.pocketstudio.model.Mixer.FIRST_PAD}" else "mix_fader_$ch"
         else -> return null
-    } + spot.substringAfterLast('_')
+    }
     fun find(node: androidx.compose.ui.semantics.SemanticsNode): androidx.compose.ui.semantics.SemanticsNode? =
         if (node.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag) == tag) node else node.children.firstNotNullOfOrNull(::find)
     return (view as? androidx.compose.ui.node.RootForTest)?.semanticsOwner?.unmergedRootSemanticsNode?.let(::find)
 }
 
-/** [stripFader] brought whole over the tutorial's panel, its foot on the panel's top, by what is missing only. */
-internal fun faderOverThePanel(view: android.view.View, registry: SpotRegistry, spot: String) {
-    val fader = stripFader(view, spot) ?: return
-    val missing = fader.positionInWindow.y + fader.size.height - registry.coverTop
-    if (missing <= 0f) return
+/**
+ * [stripFader] brought whole over the tutorial's panel, its foot on the panel's top, by what is missing only (taller than the
+ * room, its top at the page's). [put]: where this left the page the last time, null when it is asked for anew: moved since
+ * by the user, the page stays where they put it. Gives where the page is left; null: no such fader here.
+ */
+internal fun faderOverThePanel(view: android.view.View, registry: SpotRegistry, spot: String, put: Float?): Float? {
+    val fader = stripFader(view, spot) ?: return null
     val page = generateSequence(fader.parent) { it.parent }.firstOrNull {
         it.config.contains(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange) && it.config.contains(androidx.compose.ui.semantics.SemanticsActions.ScrollBy)
-    } ?: return
+    } ?: return null
+    val range = page.config[androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange]
+    val at = range.value()
+    // The room changed may have pushed the page back from its own end: not the user's doing.
+    if (put != null && kotlin.math.abs(at - minOf(put, range.maxValue())) > PAGE_REST_PX) return put
+    val missing = (fader.positionInWindow.y + fader.size.height - registry.coverTop).coerceAtMost(fader.positionInWindow.y - page.boundsInWindow.top)
+    if (missing <= 0f) return at
     page.config[androidx.compose.ui.semantics.SemanticsActions.ScrollBy].action?.invoke(0f, missing)
+    return minOf(at + missing, range.maxValue())
 }
 
 /**

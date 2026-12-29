@@ -282,6 +282,7 @@ private fun TutoRollOverThePanel(spots: com.pocketstudio.app.learn.SpotRegistry)
 /**
  * T18-14, V2-154 (second seat a, G2): after each bringing of the mix step (its start, « Y aller », « Montre-moi », the panel's
  * height changed), the fader to lower whole over the panel, not its strip's name alone. With room for both nothing moves.
+ * Fresh review: at a change of the panel's height alone, a page the user moved since stays where they put it.
  */
 @Composable
 private fun TutoFaderOverThePanel(spots: com.pocketstudio.app.learn.SpotRegistry, reveal: RevealAsk?, demo: Boolean) {
@@ -289,11 +290,15 @@ private fun TutoFaderOverThePanel(spots: com.pocketstudio.app.learn.SpotRegistry
     val view = androidx.compose.ui.platform.LocalView.current
     val panelAt = if (hints.panelTop == Float.MAX_VALUE) -1 else (hints.panelTop / 16f).toInt()
     val strip = hints.strip
-    LaunchedEffect(hints.step, strip, reveal, demo, panelAt) {
+    // Where the page was put for this asking (px); a new step, strip, « Y aller » or « Montre-moi » asks anew.
+    val put = remember(hints.step, strip, hints.stripAsked, reveal, demo) { floatArrayOf(Float.NaN) }
+    LaunchedEffect(hints.step, strip, hints.stripAsked, reveal, demo, panelAt) {
         // A bringing under way: this runs again at its end ([reveal] back to null).
         if (strip == null || panelAt < 0 || reveal != null) return@LaunchedEffect
         delay(FADER_BROUGHT_MS)
-        for (spot in listOf("console_strip_$strip", "mix_strip_$strip")) com.pocketstudio.app.learn.faderOverThePanel(view, spots, spot)
+        listOf("console_strip_$strip", "mix_strip_$strip").firstNotNullOfOrNull {
+            com.pocketstudio.app.learn.faderOverThePanel(view, spots, it, put[0].takeUnless(Float::isNaN))
+        }?.let { put[0] = it }
     }
 }
 
@@ -307,9 +312,10 @@ private fun TutoDemoFollowsItsBars(writing: Boolean, demo: Boolean, project: com
     val view = androidx.compose.ui.platform.LocalView.current
     val seen = remember { DemoBars() }
     LaunchedEffect(writing, demo, project) {
-        val now = (listOf(project.track(0)) + project.tracks).map { it.notes }
-        val was = seen.notes
-        seen.notes = now
+        val before = seen.project
+        seen.project = project
+        // Fresh review: nothing is read, of the song nor of the screen, at each notch of a fader outside a showing.
+        if (!demo && !seen.begun) return@LaunchedEffect
         val axis = rollAxis(view)
         if (!demo) {
             val put = seen.put
@@ -323,9 +329,11 @@ private fun TutoDemoFollowsItsBars(writing: Boolean, demo: Boolean, project: com
             seen.from = axis?.at
         }
         if (!writing) return@LaunchedEffect
-        val (clip, note) = now.withIndex().firstNotNullOfOrNull { (i, c) ->
-            val before = was.getOrNull(i)?.notes.orEmpty().toSet()
-            c.notes.filter { it !in before }.minByOrNull { it.start }?.let { c to it }
+        fun lines(p: com.pocketstudio.model.Project) = (listOf(p.track(0)) + p.tracks).map { it.notes }
+        val was = before?.let(::lines).orEmpty()
+        val (clip, note) = lines(project).withIndex().firstNotNullOfOrNull { (i, c) ->
+            val held = was.getOrNull(i)?.notes.orEmpty().toSet()
+            c.notes.filter { it !in held }.minByOrNull { it.start }?.let { c to it }
         } ?: return@LaunchedEffect
         // The roll laid out with this frame's notes.
         androidx.compose.runtime.withFrameNanos { }
@@ -341,10 +349,10 @@ private fun TutoDemoFollowsItsBars(writing: Boolean, demo: Boolean, project: com
     }
 }
 
-/** What « Montre-moi » last had written ([notes]), whether it is on ([begun]), where the roll was then ([from], null when it was
+/** The song last seen ([project]: what « Montre-moi » wrote since is what differs), whether it is on ([begun]), where the roll was then ([from], null when it was
  * not on screen: it stays on the bars just written) and where it was put ([put]). */
 private class DemoBars {
-    var notes: List<com.pocketstudio.model.NoteClip> = emptyList()
+    var project: com.pocketstudio.model.Project? = null
     var begun = false
     var from: Float? = null
     var put: Float? = null

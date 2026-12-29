@@ -82,9 +82,18 @@ internal fun RhythmViewModel.fillLiveStarterBody(make: suspend (Double) -> Map<I
     }
 }
 
-/** T12-56: why Pad Live opens without its ready pads; a sound being loaded or recorded keeps its own message. */
+/** T12-56: why Pad Live opens without its ready pads; a sound being loaded or recorded keeps its own message, and this one is said right after (S-rvm-1). */
 internal fun RhythmViewModel.sayLiveStarterFailed() {
-    if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return
+    if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) {
+        val failed = liveStarterJob
+        viewModelScope.launch {
+            // Idle: neither its own words cut short, nor another failure hidden.
+            _sampleTask.first { it is SampleTask.Idle }
+            // Asked again meanwhile: the new try has its own end to tell.
+            if (liveStarterJob === failed) sayLiveStarterFailed()
+        }
+        return
+    }
     _sampleTask.value = SampleTask.Failed(tr("Les pads prêts à jouer n'ont pas pu être préparés : pose tes sons, ou rouvre Pad Live pour réessayer.")).also { liveStarterFailure = it }
 }
 

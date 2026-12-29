@@ -2,8 +2,11 @@ package com.pocketstudio.app.rhythm
 
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.EffectType
+import com.pocketstudio.model.Insert
 import com.pocketstudio.model.Macros
 import com.pocketstudio.model.i18n.tr
+import java.util.WeakHashMap
+import kotlin.math.abs
 
 // Reset of the live effects. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
@@ -14,7 +17,11 @@ import com.pocketstudio.model.i18n.tr
  */
 internal fun RhythmViewModel.liveResetAllBody() {
     liveEffectsToRest()
-    if (tracksSetApart()) _notice.value = tr("Les effets du Live sont remis. Les réglages des pistes (Égaliseur, Brillant, Espace) restent : ils sont dans Mix.")
+    val apart = tracksSetApart()
+    // S-47b-1: said once for the same settings, and again only when they have moved.
+    if (apart == adviceSaidFor[this]) return
+    adviceSaidFor[this] = apart
+    if (apart.isNotEmpty()) _notice.value = tr("Les effets du Live sont remis. Les réglages des pistes (Égaliseur, Brillant, Espace) restent : ils sont dans Mix.")
 }
 
 /** The reset itself, without a word: « Tout remettre » and « Tout couper ». */
@@ -63,10 +70,18 @@ private fun RhythmViewModel.forgetPressesWaiting() {
 }
 
 /** A track has an equaliser, a knob or a send of its own: « Tout remettre » leaves them (V1-113). */
-private fun RhythmViewModel.tracksSetApart(): Boolean = project.value.mixer.channels.any { c ->
-    c.inserts.any { it.effect == EffectType.PARAM_EQ } || c.sends.any { it > 0f } ||
-        c.macros.withIndex().any { (i, v) -> v != (Macros.DEFAULTS.getOrNull(i) ?: 0f) }
+private fun RhythmViewModel.tracksSetApart(): List<Any> = project.value.mixer.channels.flatMapIndexed { ch, c ->
+    val eq = c.inserts.filter { it.effect == EffectType.PARAM_EQ && !it.bypass && !it.flatEq() }.map { it.params }
+    val sends = c.sends.takeIf { s -> s.any { it > 0f } }
+    val macros = c.macros.takeIf { m -> m.withIndex().any { (i, v) -> v != (Macros.DEFAULTS.getOrNull(i) ?: 0f) } }
+    if (eq.isEmpty() && sends == null && macros == null) emptyList() else listOf(listOf(ch, eq, sends, macros))
 }
+
+/** An equaliser that changes nothing: no gain and no low cut. */
+private fun Insert.flatEq(): Boolean = abs((params.getOrNull(1) ?: 0.5f) - 0.5f) < 0.005f && (params.getOrNull(3) ?: 0f) < 0.01f
+
+/** The settings [liveResetAllBody] last gave its advice for, per open project (main thread only). */
+private val adviceSaidFor = WeakHashMap<RhythmViewModel, List<Any>>()
 
 /** Leaving the page would put back something left on, cut (M) or moved (the 303): said by [RhythmViewModel.leaveLive] (V1-057). */
 internal fun RhythmViewModel.liveLeftOn(): Boolean {

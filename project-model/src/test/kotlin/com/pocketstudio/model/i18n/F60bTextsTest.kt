@@ -46,7 +46,9 @@ class F60bTextsTest {
             assertTrue("$lang has no « $title »", I18n.table(lang).containsKey(title))
         }
         val hindi = inLang(Lang.HI, title)
-        assertTrue(hindi, hindi.none { it in 'A'..'Z' || it in 'a'..'z' })
+        // P-39 (N-restesa-1) replaces « no Latin letter » for the pad's name only:
+        // « En hindi, les textes et le tuto écrivent « Snare » comme sur le pad (le mode Simple garde son mot). »
+        assertTrue(hindi, hindi.replace("Snare", "").none { it in 'A'..'Z' || it in 'a'..'z' })
     }
 
     /** Japanese « Fréquence »: the export's and the Studio's sample rate each have their own key, well translated. */

@@ -148,18 +148,26 @@ object DefaultNames {
         val start = text.takeWhole(max - 1)
         val words = if (text[start.length].isWhitespace()) start else start.substringBeforeLast(' ', "")
         closed(words).ifEmpty { closed(start) }.ifEmpty { null }?.let { return "$it…" }
-        // Signs only, or all of it in one parenthesis: its first words, closed again when it was open.
-        val inside = text.takeWhole(max - 2).trimEnd()
-        val kept = inside.substringBeforeLast(' ', inside)
-        val open = kept.firstOrNull { it in "(（" } ?: return "$kept…"
-        return kept + "…" + (if (open == '（') "）" else ")")
+        // Signs only, or all of it in parentheses: its first words, every parenthesis left open closed again.
+        var inside = start.trimEnd()
+        while (true) {
+            val kept = inside.substringBeforeLast(' ', inside)
+            val name = "$kept…" + leftOpen(kept).asReversed().joinToString("") { if (kept[it] == '（') "）" else ")" }
+            if (name.length <= max || inside.isEmpty()) return name
+            inside = inside.takeWhole(inside.length - 1)
+        }
     }
 
     /** [cut] without the parenthesis its end left open, nor what joined it to the words that are gone. */
     private fun closed(cut: String): String {
+        return cut.substring(0, leftOpen(cut).firstOrNull() ?: cut.length).trimEnd { it.isWhitespace() || it in ",;:.-–—_/·&+…«([" }
+    }
+
+    /** Where the parentheses [text] opens and never closes stand, in order. */
+    private fun leftOpen(text: String): List<Int> {
         val open = ArrayDeque<Int>()
-        cut.forEachIndexed { i, c -> if (c in "(（") open.addLast(i) else if (c in ")）") open.removeLastOrNull() }
-        return cut.substring(0, open.firstOrNull() ?: cut.length).trimEnd { it.isWhitespace() || it in ",;:.-–—_/·&+…«([" }
+        text.forEachIndexed { i, c -> if (c in "(（") open.addLast(i) else if (c in ")）") open.removeLastOrNull() }
+        return open
     }
 
     /** « Nuit (copie 2) », the only form [ProjectCatalog.copyName] saves for a second copy. */

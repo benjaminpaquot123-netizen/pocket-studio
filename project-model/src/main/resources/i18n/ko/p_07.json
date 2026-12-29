@@ -1,5 +1,6 @@
 {
   "%s : bien plus fort que la partie calme.": "%s: 조용한 파트보다 훨씬 커요.",
+  "%s : pas plus fort que la partie calme.": "%s: 조용한 파트보다 크지 않아요.",
   "%s : à peine plus fort que la partie calme.": "%s: 조용한 파트보다 거의 크지 않아요.",
   "Aucun repère pour le volume final : il peut être trop fort ou trop faible.": "최종 볼륨의 기준이 없어요: 너무 크거나 작을 수 있어요.",
   "Baisser le volume final": "최종 볼륨 낮추기",
@@ -8,6 +9,7 @@
   "Le grave n'est pas enlevé sur : %s.": "저음을 덜어내지 않은 트랙: %s.",
   "Le morceau sature : il est trop fort et grésille.": "곡이 클리핑돼요: 너무 커서 지직거려요.",
   "Le volume final suit un repère.": "최종 볼륨이 기준을 따르고 있어요.",
+  "Les pistes se rapprochent de leur place. Touche encore « %s » pour finir.": "트랙이 제자리에 가까워지고 있어요. 끝내려면 “%s”를 한 번 더 누르세요.",
   "Lui rendre son volume": "원래 볼륨으로 되돌리기",
   "On n'entend presque plus « %s ».": "“%s” 소리가 거의 들리지 않아요.",
   "Sur un téléphone, la basse ne s'entend presque plus.": "휴대폰에서는 베이스가 거의 들리지 않아요.",

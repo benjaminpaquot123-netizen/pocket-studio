@@ -1,5 +1,6 @@
 {
   "%s : bien plus fort que la partie calme.": "%s: sakin bölümden çok daha güçlü.",
+  "%s : pas plus fort que la partie calme.": "%s: sakin bölümden daha güçlü değil.",
   "%s : à peine plus fort que la partie calme.": "%s: sakin bölümden ancak biraz daha güçlü.",
   "Aucun repère pour le volume final : il peut être trop fort ou trop faible.": "Son ses düzeyi için hedef yok: çok yüksek ya da çok düşük olabilir.",
   "Baisser le volume final": "Son ses düzeyini kıs",
@@ -8,6 +9,7 @@
   "Le grave n'est pas enlevé sur : %s.": "Şunlarda baslar kesilmedi: %s.",
   "Le morceau sature : il est trop fort et grésille.": "Şarkı patlıyor: sesi çok yüksek ve cızırdıyor.",
   "Le volume final suit un repère.": "Son ses düzeyi bir hedefi izliyor.",
+  "Les pistes se rapprochent de leur place. Touche encore « %s » pour finir.": "Kanallar yerlerine yaklaşıyor. Bitirmek için “%s” seçeneğine bir kez daha dokun.",
   "Lui rendre son volume": "Sesini geri ver",
   "On n'entend presque plus « %s ».": "“%s” artık neredeyse duyulmuyor.",
   "Sur un téléphone, la basse ne s'entend presque plus.": "Telefonda bas artık neredeyse duyulmuyor.",

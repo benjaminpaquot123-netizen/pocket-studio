@@ -47,6 +47,7 @@ object MixTips {
             off.entries.sortedWith(compareByDescending<Map.Entry<String, Float>> { e -> facts.trackOf(e.key)?.role in bassRoles && e.value > 0f }.thenByDescending { abs(it.value) })
                 .firstOrNull()?.let { (key, offset) ->
                     val t = facts.trackOf(key) ?: return@let
+                    if (lowered(p, facts, t)) return@let tips.plusAssign(lowTip(p, t))
                     val db = -offset.coerceIn(-GuideLevels.MAX_MOVE_DB, GuideLevels.MAX_MOVE_DB)
                     tips += tip(p, "level:$key", t, db, kickPlays && t.role in bassRoles)
                 }
@@ -62,9 +63,7 @@ object MixTips {
         // Testers (lot « tuto 5 »): only a track that plays (« Rim couvre les autres » for a pad never touched).
         heard.firstOrNull { t -> facts.song.plays(t.key) && db(p.mixer.channels[t.channel].volume) >= HOT_DB && overStart(p, t.channel) > 0.5f }?.let { t -> tips += tip(p, "hot:${t.key}", t, -HOT_DB, bass = false) }
         // V2-419: lowered by far (put to zero or muted: on purpose, no tip). The button gives its starting level back.
-        heard.firstOrNull { t -> facts.song.plays(t.key) && p.mixer.channels[t.channel].volume.let { v -> v > 0f && db(v) <= LOW_DB } && overStart(p, t.channel) <= LOW_DB / 2 }?.let { t ->
-            tips += MixTip("low:${t.key}", tr("On n'entend presque plus « %s ».", p.shownName(t)), tr("Lui rendre son volume"), t.channel, -overStart(p, t.channel))
-        }
+        heard.firstOrNull { t -> lowered(p, facts, t) }?.let { t -> tips += lowTip(p, t) }
         return tips.distinctBy { it.ch.takeIf { ch -> ch >= 0 } ?: it.id }
     }
 
@@ -94,6 +93,14 @@ object MixTips {
     /** [t] is not muted, nor (a pad) the drums it goes through: a silent track covers nothing (C18-rythme-430). */
     private fun audible(p: Project, t: GuideTrack): Boolean =
         p.mixer.channels.getOrNull(t.channel)?.mute != true && !(t.key.startsWith("pad:") && p.mixer.channels.getOrNull(0)?.mute == true)
+
+    /** V2-419: [t] plays, its fader so low that it is hardly heard, far under its starting level. */
+    private fun lowered(p: Project, facts: GuideFacts, t: GuideTrack): Boolean =
+        t.channel in 0 until Mixer.CHANNELS && facts.song.plays(t.key) && p.mixer.channels[t.channel].volume.let { v -> v > 0f && db(v) <= LOW_DB } &&
+            overStart(p, t.channel) <= LOW_DB / 2
+
+    private fun lowTip(p: Project, t: GuideTrack): MixTip =
+        MixTip("low:${t.key}", tr("On n'entend presque plus « %s ».", p.shownName(t)), tr("Lui rendre son volume"), t.channel, -overStart(p, t.channel))
 
     private fun overStart(p: Project, ch: Int): Float = db(p.mixer.channels[ch].volume) - db(p.mixer.startVolume(ch))
 

@@ -1,5 +1,6 @@
 {
   "%s : bien plus fort que la partie calme.": "%s: शांत हिस्से से काफ़ी तेज़।",
+  "%s : pas plus fort que la partie calme.": "%s: शांत हिस्से से तेज़ नहीं।",
   "%s : à peine plus fort que la partie calme.": "%s: शांत हिस्से से बस ज़रा सा तेज़।",
   "Aucun repère pour le volume final : il peut être trop fort ou trop faible.": "आख़िरी आवाज़ का कोई पैमाना नहीं: वह बहुत तेज़ या बहुत धीमी हो सकती है।",
   "Baisser le volume final": "आख़िरी आवाज़ कम करो",
@@ -8,6 +9,7 @@
   "Le grave n'est pas enlevé sur : %s.": "इन पर नीचे की आवाज़ नहीं हटाई गई: %s।",
   "Le morceau sature : il est trop fort et grésille.": "गाना फट रहा है: आवाज़ बहुत तेज़ है और चरचराती है।",
   "Le volume final suit un repère.": "आख़िरी आवाज़ एक पैमाने के हिसाब से है।",
+  "Les pistes se rapprochent de leur place. Touche encore « %s » pour finir.": "ट्रैक अपनी जगह के पास आ रहे हैं। पूरा करने के लिए “%s” को फिर से छुओ।",
   "Lui rendre son volume": "इसकी आवाज़ लौटाओ",
   "On n'entend presque plus « %s ».": "“%s” अब लगभग सुनाई नहीं देता।",
   "Sur un téléphone, la basse ne s'entend presque plus.": "फ़ोन पर बेस अब लगभग सुनाई नहीं देता।",

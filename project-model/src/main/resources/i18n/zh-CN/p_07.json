@@ -1,5 +1,6 @@
 {
   "%s : bien plus fort que la partie calme.": "%s：比安静的部分响得多。",
+  "%s : pas plus fort que la partie calme.": "%s：并不比安静的部分响。",
   "%s : à peine plus fort que la partie calme.": "%s：只比安静的部分响一点点。",
   "Aucun repère pour le volume final : il peut être trop fort ou trop faible.": "最终音量没有参考标准：可能太大或太小。",
   "Baisser le volume final": "降低最终音量",
@@ -8,6 +9,7 @@
   "Le grave n'est pas enlevé sur : %s.": "这些音轨没有去掉低音：%s。",
   "Le morceau sature : il est trop fort et grésille.": "歌曲削波了：音量太大，有杂音。",
   "Le volume final suit un repère.": "最终音量有参考标准。",
+  "Les pistes se rapprochent de leur place. Touche encore « %s » pour finir.": "各音轨正在接近自己的位置。再点一次“%s”即可完成。",
   "Lui rendre son volume": "恢复它的音量",
   "On n'entend presque plus « %s ».": "“%s”几乎听不见了。",
   "Sur un téléphone, la basse ne s'entend presque plus.": "在手机上，贝斯几乎听不见了。",

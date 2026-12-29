@@ -321,11 +321,19 @@ class GuideViewModel(
                 doneOn = Done("$cardId/$optionId", report, markOf(cardId))
                 after?.invoke()
             },
-            done = done, overtaken = { _notices.tryEmit(changedWords()) },
+            done = { p -> openedWords(p, cardId, optionId) ?: done }, overtaken = { _notices.tryEmit(changedWords()) },
         ) { GuideActions.tryApply(it, cardId, optionId, clock()) }
 
     /** Why a choice asked for was not made: the song changed while the Guide listened to it or wrote it. */
     private fun changedWords(): String = tr("Le morceau vient de changer : touche encore une fois ton choix.")
+
+    /** V2-386: what is said when the choice leaves its step to do (a track still away from its place): the same touch again. */
+    private suspend fun openedWords(p: Project, cardId: String, optionId: String): String? {
+        val card = cardOf(cardId) ?: return null
+        val option = GuideActions.optionOf(p, card, optionId) ?: return null
+        if (!withContext(worker) { com.pocketstudio.model.guide.GuideAnalyzer.reopened(p, card) }) return null
+        return tr("Les pistes se rapprochent de leur place. Touche encore « %s » pour finir.", option.labelFor(report?.simple ?: false))
+    }
 
     /** What choice [option] is answered with. T17-63: the one named « C'est fait » is not repeated (« C'est fait : C'est fait. »). */
     private fun doneWords(option: com.pocketstudio.model.guide.GuideProposal): String {
@@ -486,12 +494,12 @@ class GuideViewModel(
      * problem it gives is said ([notices]); [onEdited] gets the project from before the step.
      */
     private fun edit(cardId: String, what: String, done: String? = null, transform: (Project) -> GuideOutcome) {
-        editing(cardId, what, done = done, transform = transform)
+        editing(cardId, what, done = done?.let { words -> { words } }, transform = transform)
     }
 
     /** [edit], followed: [after] once the step is written, [overtaken] when another change passed before it (nothing written). */
     private fun editing(
-        cardId: String, what: String, after: (suspend () -> Unit)? = null, done: String? = null, overtaken: () -> Unit = {},
+        cardId: String, what: String, after: (suspend () -> Unit)? = null, done: (suspend (Project) -> String)? = null, overtaken: () -> Unit = {},
         transform: (Project) -> GuideOutcome,
     ): Job =
         scope.launch {
@@ -511,7 +519,7 @@ class GuideViewModel(
             // T17-62: the step passed over for want of anything to change: its problem is said, nothing was done.
             if (out.problem != null) return@launch
             onEdited(now)
-            done?.let(said)
+            done?.let { said(it(out.project)) }
             edits++
             after?.invoke()
         }

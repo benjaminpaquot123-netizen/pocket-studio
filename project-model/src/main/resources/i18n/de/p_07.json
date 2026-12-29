@@ -1,5 +1,6 @@
 {
   "%s : bien plus fort que la partie calme.": "%s: deutlich lauter als der ruhige Teil.",
+  "%s : pas plus fort que la partie calme.": "%s: nicht lauter als der ruhige Teil.",
   "%s : à peine plus fort que la partie calme.": "%s: kaum lauter als der ruhige Teil.",
   "Aucun repère pour le volume final : il peut être trop fort ou trop faible.": "Kein Richtwert für die Endlautstärke: Sie kann zu laut oder zu leise sein.",
   "Baisser le volume final": "Endlautstärke senken",
@@ -8,6 +9,7 @@
   "Le grave n'est pas enlevé sur : %s.": "Die Tiefen sind nicht entfernt bei: %s.",
   "Le morceau sature : il est trop fort et grésille.": "Der Song übersteuert: Er ist zu laut und knistert.",
   "Le volume final suit un repère.": "Die Endlautstärke folgt einem Richtwert.",
+  "Les pistes se rapprochent de leur place. Touche encore « %s » pour finir.": "Die Spuren kommen ihrem Platz näher. Tippe noch einmal auf „%s“, um fertig zu werden.",
   "Lui rendre son volume": "Lautstärke zurückgeben",
   "On n'entend presque plus « %s ».": "„%s“ ist kaum noch zu hören.",
   "Sur un téléphone, la basse ne s'entend presque plus.": "Auf einem Handy ist der Bass kaum noch zu hören.",

@@ -1,5 +1,6 @@
 {
   "%s : bien plus fort que la partie calme.": "%s: much louder than the calm part.",
+  "%s : pas plus fort que la partie calme.": "%s: no louder than the calm part.",
   "%s : à peine plus fort que la partie calme.": "%s: hardly louder than the calm part.",
   "Aucun repère pour le volume final : il peut être trop fort ou trop faible.": "No target for the final volume: it may be too loud or too quiet.",
   "Baisser le volume final": "Lower the final volume",
@@ -8,6 +9,7 @@
   "Le grave n'est pas enlevé sur : %s.": "The low end is not removed on: %s.",
   "Le morceau sature : il est trop fort et grésille.": "The song clips: it is too loud and crackles.",
   "Le volume final suit un repère.": "The final volume follows a target.",
+  "Les pistes se rapprochent de leur place. Touche encore « %s » pour finir.": "The tracks are getting closer to their place. Tap “%s” again to finish.",
   "Lui rendre son volume": "Give it its volume back",
   "On n'entend presque plus « %s ».": "“%s” can hardly be heard any more.",
   "Sur un téléphone, la basse ne s'entend presque plus.": "On a phone, the bass can hardly be heard any more.",

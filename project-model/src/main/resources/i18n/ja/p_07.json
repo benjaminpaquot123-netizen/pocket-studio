@@ -1,5 +1,6 @@
 {
   "%s : bien plus fort que la partie calme.": "%s：静かなパートよりずっと大きいです。",
+  "%s : pas plus fort que la partie calme.": "%s：静かなパートより大きくありません。",
   "%s : à peine plus fort que la partie calme.": "%s：静かなパートとほとんど同じ大きさです。",
   "Aucun repère pour le volume final : il peut être trop fort ou trop faible.": "最終の音量に目安がありません：大きすぎたり小さすぎたりするかもしれません。",
   "Baisser le volume final": "最終の音量を下げる",
@@ -8,6 +9,7 @@
   "Le grave n'est pas enlevé sur : %s.": "低音がカットされていないトラック：%s。",
   "Le morceau sature : il est trop fort et grésille.": "曲が音割れしています：音が大きすぎてノイズが出ます。",
   "Le volume final suit un repère.": "最終の音量は目安に合わせてあります。",
+  "Les pistes se rapprochent de leur place. Touche encore « %s » pour finir.": "トラックがちょうどいい位置に近づいています。仕上げるには「%s」をもう一度タップしてください。",
   "Lui rendre son volume": "元の音量に戻す",
   "On n'entend presque plus « %s ».": "「%s」がほとんど聞こえません。",
   "Sur un téléphone, la basse ne s'entend presque plus.": "スマホだと、ベースがほとんど聞こえません。",

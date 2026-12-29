@@ -1,5 +1,6 @@
 {
   "%s : bien plus fort que la partie calme.": "%s: mucho más fuerte que la parte tranquila.",
+  "%s : pas plus fort que la partie calme.": "%s: no más fuerte que la parte tranquila.",
   "%s : à peine plus fort que la partie calme.": "%s: apenas más fuerte que la parte tranquila.",
   "Aucun repère pour le volume final : il peut être trop fort ou trop faible.": "Sin referencia para el volumen final: puede quedar demasiado fuerte o demasiado bajo.",
   "Baisser le volume final": "Bajar el volumen final",
@@ -8,6 +9,7 @@
   "Le grave n'est pas enlevé sur : %s.": "No se han quitado los graves en: %s.",
   "Le morceau sature : il est trop fort et grésille.": "La canción satura: está demasiado fuerte y chisporrotea.",
   "Le volume final suit un repère.": "El volumen final sigue una referencia.",
+  "Les pistes se rapprochent de leur place. Touche encore « %s » pour finir.": "Las pistas se acercan a su lugar. Toca “%s” otra vez para terminar.",
   "Lui rendre son volume": "Devolverle su volumen",
   "On n'entend presque plus « %s ».": "“%s” casi no se oye.",
   "Sur un téléphone, la basse ne s'entend presque plus.": "En un teléfono, el bajo casi no se oye.",

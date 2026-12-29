@@ -1,5 +1,6 @@
 {
   "%s : bien plus fort que la partie calme.": "%s: veel luider dan het rustige deel.",
+  "%s : pas plus fort que la partie calme.": "%s: niet luider dan het rustige deel.",
   "%s : à peine plus fort que la partie calme.": "%s: nauwelijks luider dan het rustige deel.",
   "Aucun repère pour le volume final : il peut être trop fort ou trop faible.": "Geen richtpunt voor het eindvolume: het kan te luid of te zacht zijn.",
   "Baisser le volume final": "Het eindvolume verlagen",
@@ -8,6 +9,7 @@
   "Le grave n'est pas enlevé sur : %s.": "Het laag is niet weggehaald op: %s.",
   "Le morceau sature : il est trop fort et grésille.": "Het nummer oversturt: het is te luid en kraakt.",
   "Le volume final suit un repère.": "Het eindvolume volgt een richtpunt.",
+  "Les pistes se rapprochent de leur place. Touche encore « %s » pour finir.": "De sporen komen dichter bij hun plek. Tik nog eens op ‘%s’ om af te ronden.",
   "Lui rendre son volume": "Zijn volume teruggeven",
   "On n'entend presque plus « %s ».": "‘%s’ is bijna niet meer te horen.",
   "Sur un téléphone, la basse ne s'entend presque plus.": "Op een telefoon hoor je de bas bijna niet meer.",

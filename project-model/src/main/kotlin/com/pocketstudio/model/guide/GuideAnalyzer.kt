@@ -209,6 +209,10 @@ object GuideAnalyzer {
         c.id == BALANCE && state.cards[c.id]?.option == BALANCE_OPTION && facts.fresh != null && !facts.holds("balanced", c.target) &&
             GuideMoves.balance(facts.project) != facts.project
 
+    /** [card] said done in [p] but shown still to do ([stillAway]): a choice made on it now counts. */
+    fun reopened(p: Project, card: GuideCard): Boolean =
+        card.id == BALANCE && p.guide.statusOf(card.id) == GuideStatus.DONE && stillAway(card, GuideFacts.of(p), p.guide)
+
     private const val BALANCE = "mix.balance"
     private const val BALANCE_OPTION = "balance"
 
@@ -472,6 +476,7 @@ class GuideFacts private constructor(
             fact("loudness.contrast", if (d < CONTRAST_DB) GuideSeverity.WARN else GuideSeverity.INFO,
                 when {
                     !simple -> tr("%1\$s − Break : %2\$s dB (4 au moins).", peakWord, LoudnessTargets.format(d.toDouble()))
+                    d < 0.5f -> tr("%s : pas plus fort que la partie calme.", peakWord.replaceFirstChar(Char::uppercase))
                     d < CONTRAST_DB -> tr("%s : à peine plus fort que la partie calme.", peakWord.replaceFirstChar(Char::uppercase))
                     else -> tr("%s : bien plus fort que la partie calme.", peakWord.replaceFirstChar(Char::uppercase))
                 }, values = listOf(d))

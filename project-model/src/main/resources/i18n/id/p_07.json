@@ -1,5 +1,6 @@
 {
   "%s : bien plus fort que la partie calme.": "%s: jauh lebih keras dari bagian tenang.",
+  "%s : pas plus fort que la partie calme.": "%s: tidak lebih keras dari bagian tenang.",
   "%s : à peine plus fort que la partie calme.": "%s: hampir tidak lebih keras dari bagian tenang.",
   "Aucun repère pour le volume final : il peut être trop fort ou trop faible.": "Tidak ada patokan untuk volume akhir: bisa terlalu keras atau terlalu pelan.",
   "Baisser le volume final": "Turunkan volume akhir",
@@ -8,6 +9,7 @@
   "Le grave n'est pas enlevé sur : %s.": "Nada rendah belum dibuang di: %s.",
   "Le morceau sature : il est trop fort et grésille.": "Lagunya clipping: terlalu keras dan kresek-kresek.",
   "Le volume final suit un repère.": "Volume akhir mengikuti patokan.",
+  "Les pistes se rapprochent de leur place. Touche encore « %s » pour finir.": "Trek makin dekat ke tempatnya. Sentuh “%s” sekali lagi untuk menyelesaikan.",
   "Lui rendre son volume": "Kembalikan volumenya",
   "On n'entend presque plus « %s ».": "“%s” hampir tidak terdengar lagi.",
   "Sur un téléphone, la basse ne s'entend presque plus.": "Di ponsel, bass hampir tidak terdengar lagi.",

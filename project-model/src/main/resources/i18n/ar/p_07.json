@@ -1,5 +1,6 @@
 {
   "%s : bien plus fort que la partie calme.": "%s: أعلى بكثير من الجزء الهادئ.",
+  "%s : pas plus fort que la partie calme.": "%s: ليس أعلى من الجزء الهادئ.",
   "%s : à peine plus fort que la partie calme.": "%s: بالكاد أعلى من الجزء الهادئ.",
   "Aucun repère pour le volume final : il peut être trop fort ou trop faible.": "لا مرجع لمستوى الصوت النهائي: قد يكون عاليًا جدًا أو منخفضًا جدًا.",
   "Baisser le volume final": "خفض مستوى الصوت النهائي",
@@ -8,6 +9,7 @@
   "Le grave n'est pas enlevé sur : %s.": "لم تُزَل الترددات المنخفضة من: %s.",
   "Le morceau sature : il est trop fort et grésille.": "الأغنية مشوّشة: صوتها عالٍ جدًا ويطقطق.",
   "Le volume final suit un repère.": "مستوى الصوت النهائي يتبع مرجعًا.",
+  "Les pistes se rapprochent de leur place. Touche encore « %s » pour finir.": "المسارات تقترب من مكانها. المس «%s» مرة أخرى للإنهاء.",
   "Lui rendre son volume": "أعد إليه مستوى صوته",
   "On n'entend presque plus « %s ».": "بالكاد يُسمع «%s».",
   "Sur un téléphone, la basse ne s'entend presque plus.": "على الهاتف، بالكاد يُسمع الباص.",

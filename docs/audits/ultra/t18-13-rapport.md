@@ -63,6 +63,11 @@ fichiers: app/src/main/java/com/pocketstudio/app/live/LiveFx.kt, app/src/main/ja
 - Le ralenti du défi et un − / + du tempo général touché pendant le défi ne se séparent pas : le tempo choisi au général est gardé tel quel (113, défi à 103, général − : le morceau reste à 102).
 - Une boucle de l'atelier posée sur un pad en « Coup » devient un « Coup », sans un mot : c'est la première moitié de la phrase V2-144.
 - En gros caractères (130 %) sur 360 × 740, la ligne de portée descend le pavé « Espace » d'une ligne : il faut défiler pour le toucher en entier.
+- Pavé « Espace » du morceau, cadenas ouvert : « Lâche : tout revient » remplace « Deux touchers : comme au mix ». Un réglage posé cadenas fermé reste après l'avoir rouvert.
+- Changer de projet pendant un défi ralenti : non testé par ce lot.
+- V2-047, passage Morceau → Live : le panneau n'est pas vidé, exprès (une pièce posée depuis le morceau ouvre celui de son pad). La relecture y voyait un reste possible. À la lecture, aucun geste n'y mène : dans Morceau, la carte des pads ne se dessine que si `!arrangeOnly && !simple`, et le seul appel de `SessionScreen` (`AppRootTabMorceau.kt`) passe toujours l'un ou l'autre.
+
+Pré-vol : la fiche dit `pre-vol.sh 18 t18-13`, qui cherche une branche `eq/18-t18-13` ; l'appel qui trouve ce lot est `pre-vol.sh t18 13`.
 
 ## Textes
 Aucun texte neuf : « Tout le morceau », « Piste : %s » et « Lâche : tout revient » étaient déjà dans les 14 langues. Les `t18_13.json` posés d'avance restent vides.

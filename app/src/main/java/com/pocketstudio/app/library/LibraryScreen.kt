@@ -358,7 +358,7 @@ private fun PackOffers(query: String, ui: LibraryUi, actions: LibraryActions, ar
             words.all { w -> listOf(entry.name, tr(entry.name), entry.id).any { w in com.pocketstudio.model.PackSearch.fold(it) } }
     }
     if (offers.isEmpty()) return
-    Text(tr("À télécharger pour « %s » :", query), style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("library_offers"))
+    if (offers.any { it.id !in arrived }) Text(tr("À télécharger pour « %s » :", query), style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("library_offers"))
     offers.forEach { entry ->
         if (entry.id in arrived) return@forEach PackReadyLine(entry.name, "library_offer_ready_${entry.id}")
         val progress = ui.packs.downloading[entry.id]

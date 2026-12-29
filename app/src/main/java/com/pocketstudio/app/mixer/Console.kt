@@ -462,6 +462,8 @@ private fun StripSheet(
                 )
                 TextButton(onClick = close, modifier = Modifier.testTag("strip_sheet_close")) { Text(tr("Fermer")) }
             }
+            // P-02 (V2-313): over what scrolls, so it never leaves the screen.
+            RecordingLight(Modifier.padding(horizontal = 16.dp).padding(bottom = 6.dp).testTag("strip_sheet_recording"))
         },
     ) {
         Column(
@@ -514,7 +516,7 @@ private fun StripSheet(
                 }
             }
             Text(tr("Effets"), style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("effects_$index"))
-            androidx.compose.runtime.CompositionLocalProvider(LocalFxTrackName provides name) { EffectsBox(index, c, actions) }
+            androidx.compose.runtime.CompositionLocalProvider(LocalFxTrackName provides name, LocalRecordingSaid provides true) { EffectsBox(index, c, actions) }
         }
     }
 }
@@ -567,6 +569,8 @@ private fun PadSheet(channels: List<Channel>, actions: MixerActions, padNames: (
                 )
                 TextButton(onClick = close, modifier = Modifier.testTag("pad_sheet_close")) { Text(tr("Fermer")) }
             }
+            // P-02 (V2-313): over what scrolls, so it never leaves the screen.
+            RecordingLight(Modifier.padding(horizontal = 16.dp).padding(bottom = 6.dp).testTag("pad_sheet_recording"))
         },
     ) {
         Column(
@@ -596,7 +600,7 @@ private fun PadSheet(channels: List<Channel>, actions: MixerActions, padNames: (
             val ch = com.pocketstudio.model.Mixer.padChannel(lane)
             Text(tr("Effets · %s", tr("pad %1\$d (%2\$s)", lane + 1, besidePad(lane))), style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("pad_sheet_title"))
             androidx.compose.runtime.key(lane) {
-                androidx.compose.runtime.CompositionLocalProvider(LocalFxTrackName provides padNames(lane)) { EffectsBox(ch, channels.getOrElse(ch) { Channel() }, actions) }
+                androidx.compose.runtime.CompositionLocalProvider(LocalFxTrackName provides padNames(lane), LocalRecordingSaid provides true) { EffectsBox(ch, channels.getOrElse(ch) { Channel() }, actions) }
             }
         }
     }

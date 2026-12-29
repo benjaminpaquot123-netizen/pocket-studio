@@ -72,10 +72,8 @@ import com.pocketstudio.ui.pillColors
 @Composable
 fun EffectsBox(ch: Int, channel: Channel, actions: MixerActions, compact: Boolean = false, more: (() -> Unit)? = null) {
     Column(Modifier.fillMaxWidth().testTag("effects_box_$ch"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        // P-02 (V2-313): the sheet covers the mixer's own recording light, and a knob turned here is written too.
-        if (PlayedCurves.ui?.recording == true) {
-            Text(tr("● Enregistrement"), Modifier.testTag("fx_recording_$ch"), style = MaterialTheme.typography.labelLarge, color = Neon.RedText)
-        }
+        // P-02 (V2-313): a sheet that says it over what scrolls is not said twice.
+        if (!LocalRecordingSaid.current) RecordingLight(Modifier.testTag("fx_recording_$ch"))
         // DIALOG-08: the tutorial's send step stays in sight over its panel, and says when it is done.
         if (!compact) com.pocketstudio.app.tuto.TutoSendCard(ch)
         InsertChain(ch, channel.inserts, actions, alsoSet = channel.alsoSet(), moved = channel.movedMacros())
@@ -91,6 +89,17 @@ fun EffectsBox(ch: Int, channel: Channel, actions: MixerActions, compact: Boolea
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }
         }
+    }
+}
+
+/** True where the sheet around the effects already shows [RecordingLight] in its head. */
+internal val LocalRecordingSaid = androidx.compose.runtime.compositionLocalOf { false }
+
+/** P-02 (V2-313): the sheet covers the mixer's own recording light, and a knob turned there is written too. */
+@Composable
+internal fun RecordingLight(modifier: Modifier = Modifier) {
+    if (PlayedCurves.ui?.recording == true) {
+        Text(tr("● Enregistrement"), modifier, style = MaterialTheme.typography.labelLarge, color = Neon.RedText)
     }
 }
 

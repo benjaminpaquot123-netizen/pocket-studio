@@ -761,10 +761,6 @@ internal object AutoStylePacks {
 }
 
 /**
- * [style]'s packs (its machines, its melodic sources, its own pack) in the catalogue and not on the
- * phone; the machine of line [first] first (the Acidcore kick's Gabber, then the TR-909).
- */
-/**
  * V2-189: why [role]'s line keeps the built-in sound advised to it while the style's pack is there: that sound is the
  * style's own choice, or the pack has none for the line. Null: no such pack, or a sound chosen by hand.
  */
@@ -782,6 +778,10 @@ private fun builtInReason(
     }
 }
 
+/**
+ * [style]'s packs (its machines, its melodic sources, its own pack) in the catalogue and not on the
+ * phone; the machine of line [first] first (the Acidcore kick's Gabber, then the TR-909).
+ */
 internal fun missingStylePacks(style: StarterWizard.Style, catalogue: List<PackEntry>, installed: List<PackManifest>, first: StarterWizard.Role? = null): List<PackEntry> {
     val machine = first?.let { style.kit[it] }
     return style.packs.sortedBy { if (it == machine) 0 else 1 }
@@ -1083,7 +1083,7 @@ private fun SummaryStep(ui: WizardUi, style: StarterWizard.Style, installed: Lis
         }
         if (added.isNotEmpty()) Column(Modifier.testTag("wizard_summary_added")) {
             Text(tr("Pistes ajoutées pour ce style"))
-            Text(added.joinToString(", "), style = MaterialTheme.typography.bodySmall)
+            Text(added.joinToString(com.pocketstudio.model.i18n.listComma()), style = MaterialTheme.typography.bodySmall)
         }
     }
     Text(

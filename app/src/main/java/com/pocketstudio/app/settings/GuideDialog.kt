@@ -50,7 +50,7 @@ val GUIDE_PAGES: List<GuidePage> get() = listOf(
         tr("Les commandes du morceau"),
         listOf(
             tr("📁 Le nom du morceau : touche-le pour ouvrir, créer ou partager tes morceaux."),
-            tr("↶ ↷ Annuler et rétablir, juste au-dessus des onglets ; écran couché ou tablette : tout en haut. On peut toujours revenir en arrière."),
+            tr("↶ ↷ Annuler et rétablir, juste au-dessus des onglets ; écran couché : tout en haut. On peut toujours revenir en arrière."),
             tr("● Enregistrer : ce que tu joues (clavier, pads, clavier MIDI) s'écrit en rythme."),
             tr("« ▶ le morceau », à côté de ↶ ↷, joue tout le morceau. « ▶ cette partie », tout en haut, joue en boucle la partie ouverte."),
             tr("Touche le tempo pour le changer, garde le doigt sur le nom du morceau pour le renommer."),

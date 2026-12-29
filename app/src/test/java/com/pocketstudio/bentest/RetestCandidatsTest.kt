@@ -1,14 +1,7 @@
 package com.pocketstudio.bentest
 
 import androidx.activity.ComponentActivity
-import androidx.compose.ui.test.assertIsOff
-import androidx.compose.ui.test.assertIsOn
-import androidx.compose.ui.test.assertTextEquals
-import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -79,30 +72,10 @@ class RetestCandidatsTest {
         assertEquals("Charge", c["jouer_arreter_10"]!!.groupe)
     }
 
+    /** Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. ») replaces the checklist to tick (theScreenPutsTheTickedFirstAndHasItsButtons): the home holds only the packs and the report. */
     @Test
-    fun theScreenPutsTheTickedFirstAndHasItsButtons() {
-        val candidats = listOf(
-            Robot.Candidat("latence", "Latence", Feu.VERT, false, "Autres"),
-            Robot.Candidat("style_house", "Style house", Feu.ROUGE, true, "Styles"),
-            Robot.Candidat("jouer_arreter_10", "10 fois jouer", null, true, "Charge"),
-        )
-        var launched: Set<String>? = null
-        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(startRetest = { launched = it }), candidats) }
-        compose.onNodeWithTag("bentest_autres").performScrollTo().performClick()
-        compose.onNodeWithTag("bentest_retest").performScrollTo().performClick()
-        compose.onNodeWithTag("bentest_retest_lancer").assertTextEquals("Lancer les 2 cochées")
-        compose.onNodeWithTag("bentest_retest_style_house").assertIsOn()
-        compose.onNodeWithTag("bentest_retest_latence").assertIsOff()
-        // Ticked first: the red and the new test above the green.
-        val top = { tag: String -> compose.onNodeWithTag(tag).getBoundsInRoot().top }
-        assertTrue(top("bentest_retest_style_house") < top("bentest_retest_latence"))
-        assertTrue(top("bentest_retest_jouer_arreter_10") < top("bentest_retest_latence"))
-        compose.onNodeWithTag("bentest_retest_tout").performClick()
-        compose.onNodeWithTag("bentest_retest_lancer").assertTextEquals("Lancer les 3 cochées")
-        compose.onNodeWithTag("bentest_retest_rien").performClick()
-        compose.onNodeWithTag("bentest_retest_lancer").assertTextEquals("Lancer les 0 cochées")
-        compose.onNodeWithTag("bentest_retest_jouer_arreter_10").performScrollTo().performClick()
-        compose.onNodeWithTag("bentest_retest_lancer").performScrollTo().performClick()
-        assertEquals(setOf("jouer_arreter_10"), launched)
+    fun theChecklistLeftTheHome() {
+        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions()) }
+        compose.seulementLesPaquets()
     }
 }

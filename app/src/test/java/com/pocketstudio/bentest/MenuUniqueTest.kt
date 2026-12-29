@@ -1,9 +1,6 @@
 package com.pocketstudio.bentest
 
 import androidx.activity.ComponentActivity
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertTextContains
@@ -15,16 +12,12 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import java.io.File
 
 /**
  * Lot C « BenStudio Test final » (promise 2026-12-08, docs/PROMESSES.md): one menu at the entry, the reprise totale's
@@ -56,78 +49,75 @@ class MenuUniqueTest {
         assertTrue(compose.onAllNodesWithText("Envoyer le rapport", substring = true).fetchSemanticsNodes().isEmpty())
     }
 
-    /** D1: one menu at the entry: v23, the recette's parts, the robot's tests once each, no old menu (folded or not). */
+    /** D1, Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): one menu at the entry, and it is the packs. */
     @Test
     fun oneMenuAtTheEntry() {
         compose.setContent { BenTestScreen(Robot.Etat(joues = 3), emptyList(), BenTestActions()) }
         compose.onNodeWithTag("bentest_titre").assertTextContains(BenTestVersion.TITRE)
-        compose.onNodeWithTag("bentest_recette").assertExists()
-        Recette.parties().indices.forEach { compose.onNodeWithTag("bentest_recette_partie_${it + 1}").assertExists() }
-        // Lot BOUTONS-V37 folds « Autres tests » again (it replaces MENU-TEST-1215's M1, no fold): unfolded, still one menu.
-        unSeulMenu()
-        compose.onNodeWithTag("bentest_autres").performScrollTo().performClick()
+        compose.seulementLesPaquets()
         unSeulMenu()
     }
 
-    /** D4: « Générer le rapport » is the only report button, in every state (running, a part over, a verdict, stopped). */
+    /** D4, Lot BENTEST-NEUF (Benjamin, 2026-12-29: « quand on clique en bas sur générer rapport il prend uniquement les vert »): one report button, on the home, whatever happened before; while the robot plays, only its pack is there. */
     @Test
     fun oneReportButtonInEveryState() {
-        var sent = 0
-        var etat by mutableStateOf(Robot.Etat(running = true, step = "Test 5", numero = 5, total = 30))
-        compose.setContent { BenTestScreen(etat, emptyList(), BenTestActions(send = { sent++ })) }
-        for (e in listOf(
-            Robot.Etat(running = true, step = "Test 5", numero = 5, total = 30),
+        val e = EssaiPaquets(PaquetsListe.TOUS, EssaiPaquets.tout(PaquetsListe.TOUS[1].ids))
+        compose.setContent { e.Ecran() }
+        for (etat in listOf(
             Robot.Etat(partieFinie = "Partie 1 sur 8 finie", joues = 30, passage = Robot.TOUT),
             Robot.Etat(verdict = "5 verts, 0 orange, 0 rouge", passage = Robot.TOUT),
             Robot.Etat(interrompu = "Test 84", joues = 83, passage = Robot.TOUT),
             Robot.Etat(),
         )) {
-            etat = e
+            e.etat = etat
             compose.waitForIdle()
             unSeulMenu()
             compose.onNodeWithTag("bentest_generer_rapport").performScrollTo().performClick()
+            compose.waitForIdle()
+            compose.onNodeWithTag("bentest_rapport_envoyer").performClick()
+            compose.waitForIdle()
         }
-        assertEquals(5, sent)
+        assertEquals(4, e.envois)
+        e.etat = Robot.Etat(running = true, step = "Test 5", numero = 5, total = 30, paquet = 1)
+        compose.waitForIdle()
+        compose.onNodeWithTag("bentest_generer_rapport").assertDoesNotExist()
+        compose.onNodeWithTag("bentest_arreter").assertExists()
     }
 
-    /**
-     * D2 and D3 on the screen: a part opens on its first control not done; ✅ goes to the next; « Retour au menu » keeps it.
-     * Lot H, H2 replaces « the next control » with « the next control Benjamin judges »: the robot's own are skipped.
-     */
+    /** D2 and D3, Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): a pack opens on its first question not answered; ✅, ❌ and « Passer » go to the next; the way back keeps them. */
     @Test
     fun aPartShowsTheGestureAndWhatShouldHappen() {
-        val p1 = Recette.parties()[0].filterNot { RecetteRobot.automatique(it) }
-        val notes = mutableMapOf<String, Recette.Note>(p1[0].id to Recette.Note(Recette.Reponse.OUI))
-        var vues by mutableStateOf(notes.toMap())
-        compose.setContent {
-            BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(noter = { id, r -> notes[id] = Recette.Note(r); vues = notes.toMap() }), notes = vues)
-        }
-        compose.onNodeWithTag("bentest_recette_partie_1").assertTextContains("1 sur 50 faits", substring = true)
-        compose.onNodeWithTag("bentest_recette_partie_1").performScrollTo().performClick()
-        compose.onNodeWithTag("bentest_recette_geste").assertTextContains(p1[1].geste, substring = true)
-        compose.onNodeWithTag("bentest_recette_attendu").assertTextContains(p1[1].attendu, substring = true)
-        compose.onNodeWithTag("bentest_recette_oui").performClick()
-        assertEquals(Recette.Reponse.OUI, notes[p1[1].id]?.reponse)
-        compose.onNodeWithTag("bentest_recette_geste").assertTextContains(p1[2].geste, substring = true)
-        compose.onNodeWithTag("bentest_recette_non").performClick()
-        assertEquals(Recette.Reponse.NON, notes[p1[2].id]?.reponse)
-        compose.onNodeWithTag("bentest_recette_passer").performClick()
-        assertEquals(Recette.Reponse.PASSE, notes[p1[3].id]?.reponse)
-        compose.onNodeWithTag("bentest_recette_retour").performScrollTo().performClick()
-        compose.onNodeWithTag("bentest_recette_partie_1").assertTextContains("4 sur 50 faits", substring = true)
+        val main = EssaiPaquets.MAIN.take(6)
+        fun geste(i: Int) = compose.onNodeWithTag("bentest_geste").assertTextContains(Paquets.controle(main[i])!!.geste, substring = true)
+        fun toucher(tag: String) = compose.onNodeWithTag(tag).performScrollTo().performClick()
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, main)), EssaiPaquets.tout(main.take(1)))
+        compose.setContent { e.Ecran() }
+        compose.onNodeWithTag("bentest_paquet_1_avancement").assertTextContains("1 sur 6", substring = true)
+        toucher("bentest_paquet_1")
+        geste(1)
+        compose.onNodeWithTag("bentest_attendu").assertTextContains(Paquets.controle(main[1])!!.attendu, substring = true)
+        toucher("bentest_oui")
+        geste(2)
+        toucher("bentest_non")
+        geste(3)
+        toucher("bentest_passer")
+        geste(4)
+        assertEquals(
+            listOf(Recette.Reponse.OUI, Recette.Reponse.NON, Recette.Reponse.PASSE),
+            main.subList(1, 4).map { e.note(it)?.reponse },
+        )
+        toucher("bentest_retour")
+        compose.onNodeWithTag("bentest_paquet_1_avancement").assertTextContains("4 sur 6", substring = true)
         compose.onNodeWithTag("bentest_generer_rapport").assertExists()
     }
 
-    /** D2: a waiting gêne says so. */
+    /** D2: a control still waiting for its values says so when it is asked by hand. */
     @Test
     fun aWaitingControlIsMarked() {
-        val parties = Recette.parties()
-        val i = parties.indexOfFirst { p -> p.any { it.enAttente } }
-        val p = parties[i]
-        val notes = p.takeWhile { !it.enAttente }.associate { it.id to Recette.Note(Recette.Reponse.OUI) }
-        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(), notes = notes) }
-        compose.onNodeWithTag("bentest_recette_partie_${i + 1}").performScrollTo().performClick()
-        compose.onNodeWithTag("bentest_recette_en_attente").assertTextContains("en attente", substring = true)
-        assertNotNull(p.first { it.enAttente })
+        val c = RecetteReprise.CONTROLES.first { it.enAttente && !RecetteRobot.automatique(it) }
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, listOf(c.id))))
+        compose.setContent { e.Ecran() }
+        compose.onNodeWithTag("bentest_paquet_1").performScrollTo().performClick()
+        compose.onNodeWithTag("bentest_raison").assertTextContains("en attente", substring = true)
     }
 }

@@ -42,6 +42,9 @@ class RepRobotRapportTest {
         assertEquals(Reprise.TELEPHONE_FERME, Reprise.raisonSortie(13, 0, "SwipeUpClean"))
     }
 
+    /** A check of the first pack. */
+    private val essai = PaquetsListe.TOUS[0].ids.first { !Paquets.pourBenjamin(it) }
+
     /** The robot's own screen opens (not in the debug manifest: built by hand). */
     private fun demarre() {
         Robolectric.buildActivity(BenTestActivity::class.java).use { it.setup() }
@@ -51,13 +54,15 @@ class RepRobotRapportTest {
     private fun rapport(fin: String?, entre: () -> Unit = {}): String {
         // The first start of a version wipes the old results, once: not what is looked at here.
         Robot.nettoyerUneFois(app)
-        Robot.carnet(app).add(Carnet.DEBUT, "s")
-        if (fin == Carnet.REUSSI) Robot.carnet(app).add(fin, "s", "ok")
+        Robot.carnet(app).add(Carnet.DEBUT, essai)
+        if (fin == Carnet.REUSSI) Robot.carnet(app).add(fin, essai, "ok")
         journal.writeText("12:00 ouvre « Ma chanson.mp3 »\n12:00 Piste supprimée : Titre perso\n12:00 Packs installés : Marque perso\n12:00 Pack marque-perso : mémoire insuffisante\n12:00 Piste gelée : Titre perso, 3.0 s\n12:00 2 packs installés ; 1 n'a pas pu venir (Marque perso)\n12:01 le dernier geste avant l'arret\n")
         demarre()
-        if (fin == Carnet.PLANTAGE) Robot.carnet(app).add(fin, "s", "plantage (exception Java)")
+        if (fin == Carnet.PLANTAGE) Robot.carnet(app).add(fin, essai, "plantage (exception Java)")
         entre()
-        return ZipFile(Robot.writeReport(app).zip).use { z -> z.getInputStream(z.getEntry("rapport.md")).readBytes().toString(Charsets.UTF_8) }
+        // Lot BENTEST-NEUF (Benjamin, 2026-12-29: « quand on clique en bas sur générer rapport il prend uniquement les vert »): its pack is finished, the crash is its ❌.
+        PaquetsListe.TOUS[0].ids.forEach { Robot.repondre(app, it, if (it == essai && fin == Carnet.PLANTAGE) Recette.Reponse.NON else Recette.Reponse.OUI) }
+        return ZipFile(Robot.writeReport(app)!!.zip).use { z -> z.getInputStream(z.getEntry("rapport.md")).readBytes().toString(Charsets.UTF_8) }
     }
 
     @Test

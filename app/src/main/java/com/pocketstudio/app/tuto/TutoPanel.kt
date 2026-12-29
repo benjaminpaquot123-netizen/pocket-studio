@@ -1,6 +1,7 @@
 package com.pocketstudio.app.tuto
 
 import androidx.compose.animation.animateContentSize
+import com.pocketstudio.ui.fadingVerticalEdges
 import com.pocketstudio.ui.scrollHintItem
 import com.pocketstudio.model.i18n.inSentence
 import com.pocketstudio.model.tuto.TutoNeed
@@ -1031,6 +1032,9 @@ fun TutoPanel(
     // T18-14, V2-157 (a phone on its side, large text): the map of parts had no room and was left out, on the very step that
     // says to look at it. The panel lets go for it the same way: its head, « Pourquoi ? » and the kit offer, then a row.
     var mapShed by remember(step.id, ui.open, ui.progress.level, readAll, room, density.fontScale) { mutableIntStateOf(0) }
+    // The height the panel was offered when it let go for the map (px): offered more, it starts again whole, and the map
+    // comes back (T9S3MapComesBackTest: « elle revient dès qu'il y a la place »; the height held stayed the small room's).
+    val mapOffer = remember(step.id, ui.open, ui.progress.level, readAll, room, density.fontScale) { intArrayOf(0) }
     val shedHeld = if (reading) shed else maxOf(whyShed, mapShed)
     val shedAt = if (reading) shed else maxOf(whyShed, kitShed, mapShed)
     // Tour 11 (TUTO-G4, G5, V4, D06b; sweep: fr, de, ja on 360 dp at 100 and 130 %, a foldable at 200 %): with cells to
@@ -1178,6 +1182,11 @@ fun TutoPanel(
             // T14-TUTO-4 (sweep, techno ch. 3, German at 200 % on a foldable): the whole words read on rose over every
             // cell to touch. With cells in sight, reading stops at their least room: the panel sheds as it reads (D14).
             Modifier.then(if (reading) Modifier.heightIn(max = if (cellGuard) minOf(reach, with(density) { cellPx.toDp() }) else reach) else Modifier)
+                .layout { m, c ->
+                    if (c.hasBoundedHeight && c.maxHeight > mapOffer[0]) { if (mapShed > 0) mapShed = 0; mapOffer[0] = c.maxHeight }
+                    val p = m.measure(c)
+                    layout(p.width, p.height) { p.place(0, 0) }
+                }
                 .then(if (holding) Modifier.height(with(density) { held.toDp() }) else Modifier)
                 .onSizeChanged {
                     if (!compact && it.height > 0) fullHeight = it.height
@@ -2525,7 +2534,11 @@ fun SongMap(blocks: List<TutoMapBlock>, modifier: Modifier = Modifier, focus: St
     }
 }
 
-/** The chapters, each with its steps done; one touch goes there. « Passer en Pro », « Quitter le tuto ». */
+/**
+ * The chapters, each with its steps done; one touch goes there. « Passer en Pro », « Quitter le tuto ».
+ * T18-14 (seat a, screen 154): opened on the chapter being played, its edges fading where more waits; on its side, a phone
+ * has the buttons at the end of the list (they left the room of two chapters of sixteen).
+ */
 @Composable
 fun TutoChapterList(ui: TutoUi, goTo: (Int) -> Unit, setLevel: (TutoLevel) -> Unit, quit: () -> Unit, close: () -> Unit, restart: () -> Unit = {}) {
     Column(Modifier.fillMaxSize().padding(16.dp).testTag("tuto_chapter_list"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -2533,7 +2546,20 @@ fun TutoChapterList(ui: TutoUi, goTo: (Int) -> Unit, setLevel: (TutoLevel) -> Un
             Text(tr("Tuto de A à Z"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             IconButton(onClick = close) { Icon(Icons.Filled.Close, contentDescription = tr("Fermer")) }
         }
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        val lying = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < WHY_PINNED_SCREEN
+        val scroll = rememberScrollState()
+        // The played chapter's top and bottom in the list, then the room's height (px).
+        var now by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+        var room by remember { mutableIntStateOf(0) }
+        LaunchedEffect(now != null && room > 0) {
+            val (top, bottom) = now ?: return@LaunchedEffect
+            // Past the room's bottom: brought to it, the chapter before it on top. A finished course has none: from the first one.
+            if (!ui.finished && room > 0 && bottom > room) scroll.scrollTo(top - minOf(bottom - top, (room - (bottom - top)).coerceAtLeast(0)))
+        }
+        Column(
+            Modifier.weight(1f).onSizeChanged { room = it.height }.fadingVerticalEdges(scroll, 16.dp).verticalScroll(scroll),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
             ui.chapters.forEachIndexed { i, c ->
                 // Tour 6 (T9): counted as the panel counts them (in Pro an example not heard holds nothing back).
                 // C18T-29, V1-008: « settled » is what the end waits for: a chapter not begun (its Pro examples alone, not
@@ -2542,7 +2568,9 @@ fun TutoChapterList(ui: TutoUi, goTo: (Int) -> Unit, setLevel: (TutoLevel) -> Un
                 val count = if (begun) c.steps.count(ui::settled) else 0
                 val whole = count == c.steps.size
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(if (i == ui.chapter) Neon.Cyan.copy(alpha = 0.16f) else Neon.SurfaceHigh)
+                    Modifier.fillMaxWidth()
+                        .then(if (i == ui.chapter) Modifier.onPlaced { p -> val y = p.positionInParent().y.toInt(); now = y to y + p.size.height } else Modifier)
+                        .clip(RoundedCornerShape(12.dp)).background(if (i == ui.chapter) Neon.Cyan.copy(alpha = 0.16f) else Neon.SurfaceHigh)
                         .clickable { goTo(i) }.padding(12.dp).testTag("tuto_chapter_$i"),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -2561,24 +2589,31 @@ fun TutoChapterList(ui: TutoUi, goTo: (Int) -> Unit, setLevel: (TutoLevel) -> Un
                     else Text("$count/${c.steps.size}", color = Neon.TextSecondary)
                 }
             }
+            if (lying) TutoListButtons(ui, setLevel, restart, quit)
         }
-        if (ui.progress.level == TutoLevel.Facile) {
-            Button(onClick = { setLevel(TutoLevel.Pro) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_to_pro")) {
-                Text(tr("Continuer en Pro (tous les outils)"))
-            }
-        } else {
-            OutlinedButton(onClick = { setLevel(TutoLevel.Facile) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_to_easy")) {
-                Text(tr("Revenir en Simple"))
-            }
+        if (!lying) TutoListButtons(ui, setLevel, restart, quit)
+    }
+}
+
+/** The buttons of [TutoChapterList], in its column. */
+@Composable
+private fun TutoListButtons(ui: TutoUi, setLevel: (TutoLevel) -> Unit, restart: () -> Unit, quit: () -> Unit) {
+    if (ui.progress.level == TutoLevel.Facile) {
+        Button(onClick = { setLevel(TutoLevel.Pro) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_to_pro")) {
+            Text(tr("Continuer en Pro (tous les outils)"))
         }
-        // Owner (2026-10-28, 2A): start again from an empty song, the same style and level (this one is kept).
-        OutlinedButton(onClick = restart, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_restart")) {
-            Icon(Icons.Filled.Replay, contentDescription = null, modifier = Modifier.size(18.dp))
-            Text(" " + tr("Recommencer le tuto (nouveau morceau vide)"))
+    } else {
+        OutlinedButton(onClick = { setLevel(TutoLevel.Facile) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_to_easy")) {
+            Text(tr("Revenir en Simple"))
         }
-        TextButton(onClick = quit, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_quit")) {
-            Text(tr("Quitter le tuto (tu pourras le reprendre)"), color = Neon.TextSecondary)
-        }
+    }
+    // Owner (2026-10-28, 2A): start again from an empty song, the same style and level (this one is kept).
+    OutlinedButton(onClick = restart, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_restart")) {
+        Icon(Icons.Filled.Replay, contentDescription = null, modifier = Modifier.size(18.dp))
+        Text(" " + tr("Recommencer le tuto (nouveau morceau vide)"))
+    }
+    TextButton(onClick = quit, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_quit")) {
+        Text(tr("Quitter le tuto (tu pourras le reprendre)"), color = Neon.TextSecondary)
     }
 }
 

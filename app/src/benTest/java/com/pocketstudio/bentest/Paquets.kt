@@ -206,13 +206,14 @@ object Paquets {
     /** The version [n] was given on when it is not [version]. */
     private fun autreVersion(n: Recette.Note, version: String): String? = (n.version ?: "?").takeIf { it != version }
 
-    /** The lines of [ids] in the last run each was played in: a pack done again leaves its first try behind. */
+    /**
+     * The lines of [ids], less what each wrote before its pack was done again ([Carnet.REFAIT]). A test the app's death
+     * cut then played in a later run keeps both: the cut one is the trace of the crash.
+     */
     fun derniersEssais(toutes: List<Carnet.Ligne>, ids: Set<String>): List<Carnet.Ligne> {
-        var run = 0
-        val runs = toutes.map { if (it.kind == Carnet.PASSAGE) ++run else run }
-        val dernier = HashMap<String, Int>()
-        toutes.forEachIndexed { i, l -> if (l.kind == Carnet.DEBUT) dernier[l.step] = runs[i] }
-        return toutes.filterIndexed { i, l -> l.step in ids && runs[i] >= (dernier[l.step] ?: 0) }
+        val refait = HashMap<String, Int>()
+        toutes.forEachIndexed { i, l -> if (l.kind == Carnet.REFAIT) l.text.split(' ').forEach { refait[it] = i } }
+        return toutes.filterIndexed { i, l -> l.step in ids && i > (refait[l.step] ?: -1) }
     }
 
     /** The check a picture or a sound of the robot belongs to, null for none of the packs. */

@@ -185,6 +185,7 @@ object Robot {
         runCatching { paquet.ids.forEach { if (it in notes.lire()) notes.effacer(it); if (it in main.lire()) main.effacer(it) } }
         listOf(captures(context), sons(context)).flatMap { it.listFiles()?.toList().orEmpty() }
             .forEach { if (Paquets.proprietaire(it) in paquet.ids) it.delete() }
+        runCatching { carnet(context).add(Carnet.REFAIT, "paquet", paquet.ids.joinToString(" ")) }
         // The logbook's run is over with: read again, it would give the old answers back.
         if (passage(context) == PAQUET) runCatching { carnet(context).nouveauPassage(BenTestVersion.NOM); Retest.ecrireChoix(retestFile(context), emptySet()) }
         runCatching { _reponses.value = Reponses(notes.lire(), main.lire().mapValues { it.value.texte }) }
@@ -619,6 +620,8 @@ object Robot {
     data class Annonce(val texte: String, val detail: String, val extraits: Int)
 
     fun annonce(context: Context): Annonce? {
+        // Unreadable answers are an error to say, never « no green pack » ([synchroniser] keeps quiet about them).
+        reponsesPaquets(context).lire()
         synchroniser(context)
         val notes = _reponses.value.notes
         val verts = Paquets.verts(notes)

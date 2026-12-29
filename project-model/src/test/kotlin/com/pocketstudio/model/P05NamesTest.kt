@@ -95,6 +95,17 @@ class P05NamesTest {
         }
     }
 
+    /** V1-127: a name all in parentheses, another one inside: every one the cut leaves open is closed. */
+    @Test
+    fun parenthesesInsideOneAnotherAreAllClosed() {
+        assertEquals("(Live version longue (remix…)) (copie)", catalog.copyName("(Live version longue (remix été) 2019)"))
+        for (depth in 1..60) {
+            val copy = catalog.copyName("(".repeat(depth) + "la version longue de l'été dernier" + ")".repeat(depth))
+            assertTrue("$depth: $copy", copy.length <= ProjectCatalog.MAX_NAME)
+            assertEquals("$depth: $copy", copy.count { it == '(' }, copy.count { it == ')' })
+        }
+    }
+
     /** V1-153: the second copy reads in the app's language, in each of them; the saved name stays French. */
     @Test
     fun theSecondCopyIsSaidInTheAppsLanguage() {

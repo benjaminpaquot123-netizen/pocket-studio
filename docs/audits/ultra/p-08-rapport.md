@@ -11,24 +11,24 @@ fichiers: app/src/main/java/com/pocketstudio/app/rhythm/RvmLiveDrive.kt app/src/
 ## Défauts : 17 corrigés, 2 déjà faits, 1 non pris
 
 corrige: S-61-2 | gravité: moyen
-corrige: C18-remix-42 | gravité: détail
-corrige: C18-remix-45 | gravité: détail
-corrige: C18-remix-46 | gravité: détail
-corrige: C18-remix-104 | gravité: détail
-corrige: C18-rythme-396 | gravité: détail
-corrige: C18-rythme-110 | gravité: détail
-corrige: S-80-5 | gravité: détail
-corrige: S-80-7 | gravité: détail
-corrige: S-81-4 | gravité: détail
-corrige: S-82-1 | gravité: détail
-corrige: S-91-6 | gravité: détail
-corrige: S-91-9 | gravité: détail
-corrige: S-prises-2 | gravité: détail
-corrige: S-35-2 | gravité: détail
-corrige: S-67-5 | gravité: détail
+corrige: C18-remix-42 | gravité: mineur
+corrige: C18-remix-45 | gravité: mineur
+corrige: C18-remix-46 | gravité: mineur
+corrige: C18-remix-104 | gravité: mineur
+corrige: C18-rythme-396 | gravité: mineur
+corrige: C18-rythme-110 | gravité: mineur
+corrige: S-80-5 | gravité: mineur
+corrige: S-80-7 | gravité: mineur
+corrige: S-81-4 | gravité: mineur
+corrige: S-82-1 | gravité: mineur
+corrige: S-91-6 | gravité: mineur
+corrige: S-91-9 | gravité: mineur
+corrige: S-prises-2 | gravité: mineur
+corrige: S-35-2 | gravité: mineur
+corrige: S-67-5 | gravité: mineur
 corrige: N-23-1 | gravité: moyen
 
-La gravité « détail » est la mienne quand la fiche n'en donnait pas : à reprendre du tri.
+La gravité « mineur » (« détail » du tri) est la mienne quand la fiche n'en donnait pas : à reprendre du tri.
 
 - S-61-2 : « Je touche « Refaire » ou « Enlever » sur une prise faite dans une seconde partie : les notes d'avant y reviennent. »
 - C18-remix-42 : « Le nombre de notes annoncé pour ma prise est celui que je retrouve sur la piste. »

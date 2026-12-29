@@ -3,6 +3,7 @@ package com.pocketstudio.app.rhythm
 import android.app.Application
 import android.net.Uri
 import com.pocketstudio.app.audio.AudioDecoder
+import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.RhythmViewModel.UserMessage
 import com.pocketstudio.model.Hit
@@ -28,8 +29,19 @@ internal fun RhythmViewModel.importSampleBody(uri: Uri) {
             throw UserMessage(tr("Ce fichier n'a pas pu être lu (%s).", e.message ?: tr("format inconnu")))
         }
         AppLog.add("Import « $name » : ${pcm.channels} canal(aux), ${pcm.sampleRate} Hz, ${"%.1f".format(pcm.seconds)} s")
-        padSamples.add(pcm, name)
+        padSamples.add(pcm, name).also { sayFileCut(pcm) }
     }
+}
+
+/** Whether [pcm], read by [AudioDecoder.decode], is only the start of its file. */
+internal fun isFileCut(pcm: Pcm): Boolean = pcm.seconds >= AudioDecoder.MAX_SECONDS - 0.5
+
+/** What is said then, as on an audio track. */
+internal fun fileCutWords(): String = tr("Ce fichier dure plus de %d minutes : seul le début est gardé.", AudioDecoder.MAX_SECONDS / 60)
+
+/** C18-rythme-406: a file too long for a pad or the keyboard: only its start is kept, and it is said. */
+internal fun RhythmViewModel.sayFileCut(pcm: Pcm) {
+    if (isFileCut(pcm)) _notice.value = fileCutWords()
 }
 
 internal fun RhythmViewModel.stopRecordingBody() {

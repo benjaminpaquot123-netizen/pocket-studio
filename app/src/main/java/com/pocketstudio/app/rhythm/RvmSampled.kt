@@ -167,7 +167,7 @@ internal fun RhythmViewModel.importTrackSoundBody(uri: Uri) {
             return@launch
         }
         AppLog.add("Son au clavier importé « $name » : ${"%.1f".format(pcm.seconds)} s")
-        soundOnKeys(pcm.withoutTail(), name, null, id, life)
+        if (soundOnKeys(pcm.withoutTail(), name, null, id, life)) sayFileCut(pcm)
     }
 }
 

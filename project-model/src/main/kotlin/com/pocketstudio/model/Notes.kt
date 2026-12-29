@@ -226,21 +226,22 @@ data class NoteClip(
     val anyMovedInTime: Boolean get() = notes.any { it.played != null }
 
     /**
-     * Replaces the whole clip with [progression] in [harmony]: one chord per bar, 4 bars, the
+     * Replaces the whole clip with [progression] in [harmony]: one chord per bar of [barSteps], 4 bars, the
      * scale's own chords ([Harmony.progressionDegree]).
      */
-    fun withProgression(progression: Progression, harmony: Harmony, octaveRoot: Int = 48): NoteClip =
-        withChords(progression.degrees, harmony, octaveRoot)
+    fun withProgression(progression: Progression, harmony: Harmony, octaveRoot: Int = 48, barSteps: Int = 16): NoteClip =
+        withChords(progression.degrees, harmony, octaveRoot, barSteps = barSteps)
 
     /**
      * A bass line: each chord's root (one chord per bar on the scale [degrees]) in the bass, on
-     * [pattern] (one character per step: 'X' strong, 'x' medium, 'o' soft, '.' nothing); each note
+     * [pattern] (one character per step of a bar of 4/4: 'X' strong, 'x' medium, 'o' soft, '.' nothing); each note
      * lasts until the next one (two beats at most). A diminished or augmented degree plays its
      * closest major or minor chord's root ([Harmony.progressionDegree]), as [withChords] does.
      */
-    fun withBassLine(degrees: List<Int>, harmony: Harmony, pattern: String = "X.x.X.x.X.x.X.x.", octaveRoot: Int = 36): NoteClip {
-        val hits = pattern.take(16).mapIndexedNotNull { i, c ->
-            when (c) {
+    fun withBassLine(degrees: List<Int>, harmony: Harmony, pattern: String = "X.x.X.x.X.x.X.x.", octaveRoot: Int = 36, barSteps: Int = 16): NoteClip {
+        val hits = (0 until barSteps).mapNotNull { i ->
+            // One beat pattern for a bar of 4/4: a shorter bar takes its start, a longer one goes on from it.
+            when (pattern.getOrNull(i % 16)) {
                 'X' -> i to 0.9f
                 'x' -> i to 0.75f
                 'o' -> i to 0.6f
@@ -250,12 +251,12 @@ data class NoteClip(
         val notes = degrees.flatMapIndexed { bar, degree ->
             val pitch = harmony.degreeRoot(harmony.progressionDegree(degree), octaveRoot)
             hits.mapIndexed { i, (step, velocity) ->
-                val next = hits.getOrNull(i + 1)?.first ?: 16
-                Note((bar * 16 + step) * TICKS_PER_STEP, (next - step).coerceIn(1, 8) * TICKS_PER_STEP, pitch, velocity)
+                val next = hits.getOrNull(i + 1)?.first ?: barSteps
+                Note((bar * barSteps + step) * TICKS_PER_STEP, (next - step).coerceIn(1, 8) * TICKS_PER_STEP, pitch, velocity)
             }
         }
         // A new clip: notes hidden by an earlier shortening do not come back inside it.
-        return copy(steps = 16 * degrees.size.coerceAtLeast(1), notes = notes, hidden = emptyList()).sanitized()
+        return copy(steps = barSteps * degrees.size.coerceAtLeast(1), notes = notes, hidden = emptyList()).sanitized()
     }
 
     /**
@@ -263,12 +264,12 @@ data class NoteClip(
      * seven-note scale ([Scale.parent]: the minor pentatonic and the blues take the minor's,
      * « Libre » the major's), a diminished or augmented one replaced ([Harmony.progressionDegree]).
      */
-    fun withChords(degrees: List<Int>, harmony: Harmony, octaveRoot: Int = 48, velocity: Float = 0.8f): NoteClip {
-        val bar = 16 * TICKS_PER_STEP
+    fun withChords(degrees: List<Int>, harmony: Harmony, octaveRoot: Int = 48, velocity: Float = 0.8f, barSteps: Int = 16): NoteClip {
+        val bar = barSteps * TICKS_PER_STEP
         val chords = degrees.flatMapIndexed { i, degree ->
             harmony.chord(harmony.degreeRoot(harmony.progressionDegree(degree), octaveRoot)).map { Note(i * bar, bar, it, velocity) }
         }
-        return copy(steps = 16 * degrees.size.coerceAtLeast(1), notes = chords, hidden = emptyList()).sanitized()
+        return copy(steps = barSteps * degrees.size.coerceAtLeast(1), notes = chords, hidden = emptyList()).sanitized()
     }
 
     companion object {

@@ -1,7 +1,7 @@
 # P-03 : rapport (Exporter et partager, petits défauts)
 
-Branche `eq/p-03`, base `416929e213` (tête finie de `eq/t18-06`, paquet 52 compris ; aucune fusion). Dernier code : `02e95f2fa5`.
-État : 17 points tentés, 2 déjà faits (verts d'emblée, test en preuve), aucun bloqué. Deux lignes et une preuve voulues hors de mes fichiers : « Non pris ».
+Branche `eq/p-03`, base `416929e213` (tête finie de `eq/t18-06`, paquet 52 compris ; aucune fusion). Dernier code : `02e95f2fa5`, plus les zones de textes `90676c6965`.
+État : 17 points tentés, 2 déjà faits (verts d'emblée, test en preuve), aucun bloqué. Une ligne et une preuve voulues hors de mes fichiers : « Non pris ».
 
 ## Phrases d'acceptation et état
 | Défaut | Phrase | État |
@@ -47,9 +47,7 @@ fed27d77be vert: remonter la liste garde la feuille de partage (V1-170), P03Glis
 ```
 
 ## Non pris (fichiers interdits)
-1. **Les 14 langues ne se chargent pas encore.** `project-model/src/main/kotlin/com/pocketstudio/model/i18n/I18n.kt`, ligne 237 (`AREAS`), après `"t18_18",`, ajouter mot pour mot : `"p_03",`
-   Les autres (`"p_01"`, `"p_02"`, `"p_04"` à `"p_07"`) s'ajoutent quand leurs fichiers entrent, pas avant : une zone déclarée sans ses fichiers rend `LangTest#everyLanguageHasItsCatalogAndANativeName` rouge (essayé).
-   Tant qu'elle manque, les textes neufs du lot s'affichent en français dans les 13 autres langues, et les contrôles de textes manquants sont rouges.
+1. ~~La ligne « p_03 » d'`I18n.kt`~~ : réglé. Le commit `ba13e4e6f9` de `eq/p-zones` (demandé par le chef) est repris ici, `90676c6965`, avec mes `p_03.json` gardés. Les textes neufs se chargent dans les 14 langues.
 2. `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`, lignes 2913 et 2914 : `internal class Renamed(...)` et `internal var renamed: Renamed?` ne servent plus à rien ; à retirer (`renames` sert toujours).
 3. **Une preuve à ranger, sinon le portail compte un écart de plus.** `5f7a6ca84a` est un « vert » sans commit « rouge » : le rouge était un test ancien (`ScreenScanTest`), vu par la garde transverse. Le juge du chantier dit 1 228 pour 1 227 à la base. La preuve va dans `docs/audits/ultra/rouges-constates/`, hors de mes fichiers ; elle est à la fin de ce rapport (« Preuve à ranger »). Essayé dans une copie jetable : avec elle, 1 227.
 
@@ -62,13 +60,14 @@ fed27d77be vert: remonter la liste garde la feuille de partage (V1-170), P03Glis
 - Anciens tests ajustés : `Lot6UiShareLevelTest` (mot « visé », phrase de V2-199) ; `RepRvmExportTest` (il passe par le chemin de « Partager », phrase de M-06-6) ; `L19ShareShortLineTest` (la raison et le geste, phrase de V2-198).
 - Une première relecture a trouvé un grave de ma main (M-06-2 : après un renommage à la main, une écriture automatique empêchait le retour du nom) et quatre points plus légers, corrigés ensuite (rouge `9550c6b050`, vert `02e95f2fa5`) : premier nom du projet, geste absent de la feuille de partage, fichier disparu jamais reconnu sur un vrai téléphone, mesures au-delà d'un morceau raccourci.
 - Restes légers, non traités : dans un seul geste, descendre la liste puis remonter peut encore fermer la feuille (V1-170) ; une grande police ou une autre langue peut encore déplacer un peu « Piste par piste » (V2-306) ; retoucher ou renommer le morceau pendant un partage qui échoue, juste après un « Annuler », peut encore tromper le retour du nom (M-06-2, 3 : la fenêtre du partage couvre l'écran, cas déduit, jamais vu).
+- Mineurs de la seconde relecture, laissés, tous déduits du code : mémoire pleine pendant un partage, le nom du partage reste (`RvmExport.kt:570`) ; cible libre vers −22 LUFS, le verdict et le conseil peuvent diverger (V2-215, `ExportBilan.kt:89`) ; « 10 s de plus au maximum » ne compte pas le « Silence de fin » d'Avancé (V2-227, `MixerScreen.kt:1086`) ; la raison d'une écoute ratée ouvre le fichier sur le fil principal (`MyExports.kt:302`).
 - Rien n'a été essayé sur un vrai téléphone ; l'écoute (V2-414) est testée avec un lecteur simulé.
 
 ## Vérifications
-- `scripts/bench/garde-transverse.sh` entière sur `02e95f2fa5` : 48 classes de l'appli, 757 tests, vertes ; **sortie 1, une ligne rouge : langues** (`:project-model:test` : `KoreanRegisterTest`, `I18nCatalogTest`), faute de la ligne « Non pris » n° 1.
-- Avec `"p_03",` posée dans ma copie puis retirée (jamais commitée), `:project-model:test` entier sur les mêmes textes : 2 460 tests, 0 rouge.
-- Tests du lot et voisins (`*P03* *L19* *T12*Share* *Lot6UiShare* *RepRvmExport* *MyExports*`), avec cette même ligne locale : 73 tests, 0 rouge ; avant les corrections de la relecture, 5 rouges, les 5 tests neufs.
-- `scripts/bench/selftest.sh` sur `b462794ec4` (même code que `02e95f2fa5`) : vert, 401 verts, 0 rouge, 168 sautés.
+- `scripts/bench/garde-transverse.sh` entière sur `90676c6965` : 48 classes, 757 tests, tout vert, sortie 0. (Avant la reprise des zones, sur `02e95f2fa5`, elle était rouge sur les seules langues.)
+- `:project-model:test` entier sur `90676c6965` : 2460 tests, 0 rouge.
+- Tests du lot et voisins (`*P03* *L19* *T12*Share* *Lot6UiShare* *RepRvmExport* *MyExports*`) (joués sur `02e95f2fa5`, avec la ligne `"p_03",` posée localement) : 73 tests, 0 rouge ; avant les corrections de la relecture, 5 rouges, les 5 tests neufs.
+- `scripts/bench/selftest.sh` sur `b462794ec4` (même code que `02e95f2fa5`) : vert, 401 verts, 0 rouge, 168 sautés. Pas rejoué après la reprise des zones (cinq lignes de liste et des catalogues vides).
 - Juge du chantier (`verifie-chantier.py`) : base 1 227, branche 1 228, branche avec la preuve de « Non pris » n° 3 : 1 227.
 - Pré-vol : `petites p-03` et `rep p-03` sont refusés, car le script cherche les branches `eq/petites-p-03` et `eq/rep-p-03`. Avec `p 03`, il trouve cette branche et ses fichiers : `scripts/bench/pre-vol.sh p 03`.
 

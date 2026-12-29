@@ -33,6 +33,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -90,7 +91,12 @@ class SeparationService : Service() {
                     .apply { acquire(4 * 60 * 60 * 1000L) }
                 launchPass(Pass(JOB_GENERATION)) { pass, before ->
                     val end = try {
-                        before?.join()
+                        if (before != null) {
+                            // Shown on its way from now on, so it can be cancelled while it waits.
+                            GenerationJob.set(ModelDownload.Running(0f))
+                            before.join()
+                            if (pass.cancelled.get()) throw CancellationException()
+                        }
                         downloadGeneration(pass)
                         ModelDownload.Idle
                     } catch (_: VerifiedDownload.CancelledException) {
@@ -167,6 +173,7 @@ class SeparationService : Service() {
                     SeparationJob.markRunning(this@SeparationService, name, uri.toString())
                 }
                 if (before != null) {
+                    if (intent.action != ACTION_SEPARATE) SeparationJob.set(SeparationState.DownloadingModel(0f))
                     // S-30-1: the pass Android stopped still winds down: one model at a time in memory, and the wait is said.
                     _waiting.value = before.kind == JOB_SEPARATION
                     notifyWait(before.kind == JOB_SEPARATION, intent)
@@ -197,7 +204,8 @@ class SeparationService : Service() {
                 AppLog.add("Séparation : ${e.javaClass.simpleName} ${e.message}")
                 SeparationState.Failed(tr("Ce fichier n'a pas pu être lu (%s).", e.javaClass.simpleName))
             } finally {
-                if (pass === current) SeparationJob.clearRunning(this@SeparationService)
+                // The marker is the running separation's: only another one started since keeps it.
+                if (pass === current || current?.kind != JOB_SEPARATION) SeparationJob.clearRunning(this@SeparationService)
                 // The same song asked for again keeps its access.
                 if (uri != null && uri != next?.data && (pass === current || uri != current?.uri)) {
                     runCatching { contentResolver.releasePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
@@ -227,7 +235,8 @@ class SeparationService : Service() {
         @Volatile var over = false
         val ended get() = over || job?.isCompleted ?: true
 
-        suspend fun join() { job?.join() }
+        /** Waits for its end even when the service of the one waiting is destroyed: the next one must not start beside it. */
+        suspend fun join() = withContext(NonCancellable) { job?.join() }
 
         fun run(scope: CoroutineScope, block: suspend () -> Unit) {
             job = scope.launch { block() }.also { it.invokeOnCompletion { job = null } }

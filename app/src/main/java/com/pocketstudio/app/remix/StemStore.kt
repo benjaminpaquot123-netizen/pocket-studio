@@ -7,6 +7,7 @@ import com.pocketstudio.model.ProjectStore
 import com.pocketstudio.model.ShelfHealth
 import com.pocketstudio.separation.Demucs
 import com.pocketstudio.model.i18n.tr
+import kotlin.concurrent.thread
 import org.json.JSONObject
 import java.io.File
 
@@ -59,7 +60,7 @@ object StemStore {
     /** Blocking (reads the projects that changed since last time): call it off the main thread. */
     fun list(context: Context): List<StemSet> {
         val users = runCatching { users(context) }.getOrDefault(emptyMap())
-        return root(context).listFiles().orEmpty().mapNotNull(::read).map(::withFinerTempo).sortedByDescending { it.createdAt }
+        return root(context).listFiles().orEmpty().mapNotNull(::read).also(::refineBehind).sortedByDescending { it.createdAt }
             .map { it.copy(usedBy = users[it.id].orEmpty()) }
     }
 
@@ -99,19 +100,32 @@ object StemStore {
         if (!NativeEngine.isNative) null else NativeEngine.analyzeTempo(drums.absolutePath).let { it[0].toDouble() to it[2].toDouble() }
     }
 
+    /** S-28a-3: the songs of an older app get their finer tempo behind the list, which never waits: the next reading has it. */
+    private fun refineBehind(sets: List<StemSet>) {
+        val old = sets.filter { analysisOf(it.dir) < ANALYSIS }
+        if (old.isNotEmpty()) thread(isDaemon = true, name = "stem-tempo") { old.forEach(::withFinerTempo) }
+    }
+
     /**
-     * S-28a-3: [set] with the tempo of today's analysis when an older app wrote it: done once (a few seconds a song),
-     * then kept with the song. No tempo found: the old one stays. Blocking.
+     * [set] with the tempo of today's analysis when an older app wrote it: done once (a few seconds a song), then kept
+     * with the song. No tempo found: the old one stays. Blocking, but never under the lock [pin] takes on the main thread.
      */
-    @Synchronized
     internal fun withFinerTempo(set: StemSet): StemSet {
         if (analysisOf(set.dir) >= ANALYSIS) return set
-        val (bpm, first) = runCatching { tempoOf(set.stem("drums")) }.getOrNull() ?: return set
-        // Read again: the song may have been used or renamed meanwhile.
-        val now = read(set.dir) ?: return set
-        val finer = if (bpm > 0) now.copy(info = now.info.copy(bpm = bpm, firstBeat = first)) else now
-        return runCatching { write(finer, ANALYSIS) }.getOrDefault(finer)
+        synchronized(analysing) {
+            if (analysisOf(set.dir) >= ANALYSIS) return read(set.dir) ?: set
+            val (bpm, first) = runCatching { tempoOf(set.stem("drums")) }.getOrNull() ?: return set
+            return synchronized(this) {
+                // Read again: the song may have been used, renamed or removed meanwhile.
+                val now = read(set.dir) ?: return set
+                val finer = if (bpm > 0) now.copy(info = now.info.copy(bpm = bpm, firstBeat = first)) else now
+                runCatching { write(finer, ANALYSIS) }.getOrDefault(finer)
+            }
+        }
     }
+
+    /** One tempo analysis at a time. */
+    private val analysing = Any()
 
     private fun analysisOf(dir: File) = runCatching { JSONObject(File(dir, META).readText()).optInt("analysis", 1) }.getOrDefault(1)
 
@@ -131,6 +145,7 @@ object StemStore {
     }
 
     /** Marks [dir] complete: the meta file is written last, so a half-written folder never lists. */
+    @Synchronized
     fun commit(dir: File, name: String, seconds: Double, info: SongInfo): StemSet =
         write(StemSet(dir, name, seconds, System.currentTimeMillis(), info), ANALYSIS)
 
@@ -147,8 +162,12 @@ object StemStore {
     }
 
     /** Marks [set] as just used, so pruning keeps it. */
-    fun touch(set: StemSet): StemSet =
-        runCatching { write(set.copy(createdAt = System.currentTimeMillis()), analysisOf(set.dir)) }.getOrDefault(set)
+    @Synchronized
+    fun touch(set: StemSet): StemSet {
+        // The tempo on disk: a finer one may have come since [set] was read.
+        val used = set.copy(createdAt = System.currentTimeMillis(), info = read(set.dir)?.info ?: set.info)
+        return runCatching { write(used, analysisOf(set.dir)) }.getOrDefault(set)
+    }
 
     /**
      * The set the open project plays along, maybe not saved yet (never pruned). Several are kept (a project

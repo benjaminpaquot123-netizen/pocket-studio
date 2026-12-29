@@ -1,6 +1,7 @@
 package com.pocketstudio.model
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertSame
 import org.junit.Test
 
 /** Lot P-33: a track frozen by an older version, and the tail a frozen sound keeps. */
@@ -47,5 +48,31 @@ class P33FreezeTest {
         val p = Project(synthNotes = NoteClip(16, listOf(Note(0, 24, 60))), song = listOf(SongPart(0))).sanitized().strip(inst) { it.copy(mute = true) }
         val f = Freeze.frozen(p, 0, "gel.wav", 3.0, "Gel")!!
         assertEquals(false to false, Freeze.unfrozen(f.strip(AudioTrack.mixerChannel(f.ice)) { it.copy(mute = false) }, 0).switches())
+    }
+
+    /** A song of [song] frames at 100 frames a second whose last note rings for [ring] frames more, as the freeze renders it. */
+    private fun rendered(song: Int, ring: Int, channels: Int) =
+        FloatArray((song + Freeze.MAX_TAIL_SECONDS * 100) * channels) { if (it < (song + ring) * channels) 0.5f else 0f }
+
+    /** S-86-8: the last note whole, up to a whole second, ended in silence. */
+    @Test
+    fun theEndOfTheLastNoteIsKeptAndTheSilenceAfterItIsNot() {
+        for (ch in 1..2) for ((ring, seconds) in listOf(0 to 1, 50 to 1, 150 to 2, 200 to 3, 800 to 8)) {
+            val out = Freeze.withoutSilence(rendered(1000, ring, ch), 1000, ch, 100)
+            assertEquals("$ch, $ring", (1000 + seconds * 100) * ch, out.size)
+            assertEquals("$ch, $ring", 0f, out.last(), 0f)
+            if (seconds < 8) for (i in 0 until (1000 + ring) * ch) assertEquals("$ch, $ring, $i", 0.5f, out[i], 0f)
+        }
+    }
+
+    /** A long song's sound is never held twice: a phone short of memory refused to freeze it. */
+    @Test
+    fun aLongSongIsNotCopied() {
+        for (ring in listOf(0, 150, 800)) {
+            val whole = rendered(6100, ring, 1)
+            val out = Freeze.withoutSilence(whole, 6100, 1, 100)
+            assertSame("$ring", whole, out)
+            assertEquals("$ring", 0f, out.last(), 0f)
+        }
     }
 }

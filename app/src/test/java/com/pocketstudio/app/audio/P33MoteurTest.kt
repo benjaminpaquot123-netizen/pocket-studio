@@ -41,6 +41,11 @@ class P33MoteurTest {
         for (left in listOf(48000, 96000, 384000)) assertEquals("$left", 1.0, of("song_end_$left"), 0.0)
     }
 
+    /** « Décaler » moves its end too, by 300 ms at most. */
+    @Test fun aFrozenTrackMovedALittleRingsOnToo() {
+        for (by in listOf(-14400, -240, 480, 14400)) assertEquals("$by", 1.0, of("song_end_moved_$by"), 0.0)
+    }
+
     @Test fun anOrdinaryRecordingStopsWithTheSong() {
         for (left in listOf(12000, 30000, 57600, 140000, 432000)) assertEquals("$left", 0.0, of("song_end_$left"), 0.0)
         assertEquals("one that starts after the song does", 0.0, of("song_end_late"), 0.0)
@@ -217,6 +222,15 @@ class P33MoteurTest {
                 g.a.stop(true);
                 g.free(2000);
                 std::printf("song_end_%d %d\n", left, int(g.a.playing(0)));
+            }
+            for (int by : {-14400, -240, 480, 14400}) {  // a frozen track moved
+                V d(48000 + 2 * R, 0.3f);
+                std::fill(d.end() - 480, d.end(), 0.0f);
+                Rig g(d, true, 0, by, 0);
+                g.steps(0, 8);
+                g.a.stop(true);
+                g.free(2000);
+                std::printf("song_end_moved_%d %d\n", by, int(g.a.playing(0)));
             }
             {   // a recording that goes on for whole seconds by chance, still singing at its end
                 Rig g(V(48000 + 96000, 0.3f), true, 0, 0, 0);

@@ -127,6 +127,7 @@ class P08VolumeLiveTest {
         val counted = sink.exports
         vm.chooseLoudnessTarget(TargetChoice.FREE, -14f)
         waitUntil("the gain was not looked for again") { sink.exports > counted }
+        estimate(vm)  // ended before the engine's stand-in goes
     }
 
     /** C18-rythme-396. */

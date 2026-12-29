@@ -110,6 +110,7 @@ corrige: O2 | gravité: mineur | rejeu: PaquetsEcranTest#oneCheckIsNotSaidAsMany
 
 ### Tests de la simulation qui ont suivi
 
+- Le commit 41c334bc0 est entré avec `cma39_recordWithTheSoundIChose` rouge (la consigne disait « Leads », l'écran dit « Mélodies ») ; corrigé au commit suivant, 1f0359a49.
 - `cma39_recordMarimba` devient `cma39_recordWithTheSoundIChose` : même parcours, son de la nouvelle consigne, et le son de la piste enregistrée est vérifié en plus.
 - `cma47_filterCurve` suit le nouveau chemin ; le même test avec les chapitres faits est ajouté.
 - `cma11_*` : l'attente porte sur les envois sans défiler et sur la pastille, plus sur la liste visible d'emblée.
@@ -124,9 +125,9 @@ corrige: O2 | gravité: mineur | rejeu: PaquetsEcranTest#oneCheckIsNotSaidAsMany
 
 ## Vérifié
 
-- Tout ce qui suit a été joué sur la même tête, 84b928aa4, sauf précision (seuls des textes changent après).
-- Famille BenStudio Test entière (`com.pocketstudio.bentest.*` et `BenchRecetteTest`) : 648 tests, 0 rouge, 1 sauté (`BenchRecetteTest#drive`, un siège, sauté hors d'un tour de sièges).
-- Tests de la simulation (`SimuBenjaminTest`, `SimuPiloteTest`), copiés tels quels le temps du rejeu puis retirés, avec les classes touchées : 68 tests, 0 rouge (joués juste avant ce commit, sur le même contenu).
+- Tout ce qui suit a été joué sur la même tête, 1f0359a49 (seuls des textes changent après).
+- Famille BenStudio Test entière (`com.pocketstudio.bentest.*` et `BenchRecetteTest`) : 689 tests, 0 rouge, 1 sauté (`BenchRecetteTest#drive`, un siège, sauté hors d'un tour de sièges).
+- Les tests de la simulation (`SimuBenjaminTest`, `SimuConsignesTest`, `SimuPiloteTest`) sont dans la branche et dans ce compte.
 - `scripts/bench/garde-transverse.sh` : 48 classes, 757 tests, verte.
 - `scripts/bench/selftest.sh` : vert, 401 verts, 0 rouge, 168 sautés (aucun saut refusé par le self-test).
 - Compilation : Kotlin debug avec `-PbenTest`, réussie. Aucune APK construite, numéro de version inchangé.

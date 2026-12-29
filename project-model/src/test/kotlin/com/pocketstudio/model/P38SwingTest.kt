@@ -36,4 +36,39 @@ class P38SwingTest {
         val files = mapOf("straight" to (0 until 16).map { it * 24 }, "triplets" to (0 until 12).map { it * 32 }, "1/32" to (0 until 32).map { it * 12 })
         for ((what, ticks) in files) assertEquals(what, 0.2, P38Midi.foreign(*ticks.map { P38Midi.hit(it, 42) }.toTypedArray(), into = Project(swing = 0.2)).project.swing, 1e-9)
     }
+
+    private fun hats(ticks: List<Int>, into: Project = Project()) = P38Midi.foreign(*ticks.map { P38Midi.hit(it, 42) }.toTypedArray(), into = into)
+
+    /** The light swings of a drum machine, 54 to 58 %: two to four ticks. */
+    @Test
+    fun aLightSwingIsTakenToo() {
+        for (late in 2..4) {
+            val p = hats(shuffle(late)).project
+            assertEquals("late by $late", late / 24.0, p.swing, 1e-3)
+            assertEquals("late by $late", (0..15).toList(), P38Midi.run { p.on(5) })
+        }
+    }
+
+    /** The app swings sixteenths only: swung eighths, in triplets or lighter, change nothing, and it is said. */
+    @Test
+    fun swungEighthsAreSaid() {
+        for (late in listOf(4, 8, 16)) {
+            val imported = hats((0 until 8).map { it * 48 + if (it % 2 == 1) late else 0 }, Project(swing = 0.2))
+            assertEquals("late by $late", 0.2 to true, imported.project.swing to imported.swingLeft)
+        }
+    }
+
+    /** One 1/32 a bar is an ornament, not a swing: the other tracks of the project keep theirs. */
+    @Test
+    fun anOrnamentIsNoSwing() {
+        val notes = (0 until 4).flatMap { bar -> (0 until 4).map { P38Midi.hit(bar * 384 + it * 96) } + P38Midi.hit(bar * 384 + 36, 38) }
+        val imported = P38Midi.foreign(*notes.toTypedArray())
+        assertEquals(0.0 to false, imported.project.swing to imported.swingLeft)
+    }
+
+    /** Green control: nor are straight eighths, sixteenths or triplets something to be told. */
+    @Test
+    fun control_aStraightFileSaysNothing() {
+        for (ticks in listOf((0 until 8).map { it * 48 }, (0 until 16).map { it * 24 }, (0 until 12).map { it * 32 })) assertEquals(false, hats(ticks).swingLeft)
+    }
 }

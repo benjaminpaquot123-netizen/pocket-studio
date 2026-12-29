@@ -273,4 +273,43 @@ class PaquetsTest {
         assertTrue(lignes, lignes.contains("second essai"))
         assertFalse(lignes, lignes.contains("premier essai"))
     }
+
+    /** The app died in a check, another pack was played, the check then went well: its cut start stays in the report (relecture 2). */
+    @Test
+    fun aCheckCutThenPlayedAgainKeepsTheTraceOfTheCut() {
+        val id = PaquetsListe.TOUS[0].ids.first { !Paquets.pourBenjamin(it) }
+        val c = Robot.carnet(app)
+        c.nouveauPassage(BenTestVersion.NOM)
+        c.add(Carnet.DEBUT, id, "essai coupé")
+        c.nouveauPassage(BenTestVersion.NOM)
+        c.nouveauPassage(BenTestVersion.NOM)
+        c.add(Carnet.DEBUT, id, "essai fini"); c.add(Carnet.REUSSI, id, "bon")
+        repondreTout(1)
+        val lignes = lireZip("carnet.tsv")
+        assertTrue(lignes, lignes.contains("essai coupé") && lignes.contains("essai fini"))
+    }
+
+    /** A pack done again whose check is then passed: the first try's failure is not shown beside « passé » (relecture 2). */
+    @Test
+    fun aPackDoneAgainThenPassedShowsNoOldFailure() {
+        val p = PaquetsListe.TOUS[0]
+        val id = p.ids.first { !Paquets.pourBenjamin(it) }
+        val c = Robot.carnet(app)
+        c.nouveauPassage(BenTestVersion.NOM)
+        c.add(Carnet.DEBUT, id, ""); c.add(Carnet.ECHEC, id, "premier essai")
+        Robot.refaire(app, p)
+        repondreTout(1, mapOf(id to Recette.Reponse.PASSE))
+        val lignes = lireZip("carnet.tsv")
+        assertFalse(lignes, lignes.contains("premier essai"))
+    }
+
+    /** Answers the phone cannot read are an error, never « no green pack » (relecture 2). */
+    @Test
+    fun unreadableAnswersAreAnErrorNotAnEmptyReport() {
+        val fichier = File(Robot.dir(app), "paquets.tsv").apply { parentFile?.mkdirs() }
+        // A file that is there and whose reading fails (read at its start, the process' memory is an I/O error).
+        java.nio.file.Files.createSymbolicLink(fichier.toPath(), java.nio.file.Paths.get("/proc/self/mem"))
+        assertTrue(fichier.isFile)
+        assertTrue(runCatching { Robot.annonce(app) }.exceptionOrNull() is java.io.IOException)
+    }
 }

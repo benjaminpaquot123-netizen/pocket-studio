@@ -206,4 +206,21 @@ class P38SwingTest {
             assertEquals("$said of 200 said at $off", true, said <= 24)
         }
     }
+
+    /** S-91-3: one part swung on the grid, the others straight: no setting does that, and it is said. */
+    @Test
+    fun aSwungPartOverStraightOnesIsSaid() {
+        val kicks = listOf(0, 3, 7, 8, 11).map { P38Midi.hit(it * 24) }
+        val straight = (0 until 16).map { P38Midi.hit(it * 24, 42) }
+        for (late in 4..8) {
+            fun at(s: Int) = s * 24 + if (s % 2 == 1) late else 0
+            val hats = (0 until 16).map { P38Midi.hit(at(it), 42) }
+            val melody = (0 until 16).map { P38Midi.note(at(it), 60 + it % 5, 12) }
+            for (file in listOf(hats + kicks, straight + melody)) {
+                val imported = P38Midi.foreign(*file.toTypedArray())
+                assertEquals("$late", true to 0.0, imported.swingLeft to imported.project.swing)
+            }
+        }
+        assertEquals("straight", false, P38Midi.foreign(*(straight + kicks).toTypedArray()).swingLeft)
+    }
 }

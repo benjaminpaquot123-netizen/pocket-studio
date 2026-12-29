@@ -438,7 +438,8 @@ fun LiveScreen(
     val copyTarget = LiveCell.read(copyInto)
     // C18-live-37: Retour closes what is open first (registered after the page's own Retour, so it comes before it).
     if (androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current != null) {
-        val padOpen = pads?.editing != null
+        // Settings folded away, or behind another tab, are not on the screen: they cost no Retour.
+        val padOpen = pads?.editing != null && panelOpen && tab == LivePanelTab.Pads
         // V2-049: a pad's settings and the pads' panel too (a tablet's pads always stand beside the grid).
         val folds = panelOpen && tab == LivePanelTab.Pads && !(expanded && pads != null)
         androidx.activity.compose.BackHandler(enabled = menu != null || full != null || remixMenu != null || copyTarget != null || padOpen || folds) {

@@ -14,6 +14,7 @@ import com.pocketstudio.model.longFxLimitNotice
 import com.pocketstudio.model.longFxOverLimit
 import com.pocketstudio.model.track
 import com.pocketstudio.model.withKeptFx
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -190,16 +191,17 @@ internal fun RhythmViewModel.editFavorites(said: String? = null, transform: (Fav
     rememberGiven(keptNames(_favorites.value) - keptNames(next))
     _favorites.value = next
     val before = _notice.value
+    val done = CompletableDeferred<Boolean>()
+    favoritesWritten[this] = done
     val kept = said?.takeIf { next.run { synth.size + plaits.size + acid.size } > had }
     viewModelScope.launch(Dispatchers.IO) {
         // One write at a time, always of the latest list: an older one can never land last.
         favoritesWriter.withLock {
             runCatching { favoritesFile.save(_favorites.value) }.onSuccess {
-                if (kept != null) viewModelScope.launch(Dispatchers.Main) {
-                    // What was said while it was being written (an « Annuler » offered) is not covered.
-                    if (_notice.value.let { it == null || it == before }) _notice.value = kept
-                }
+                done.complete(true)
+                if (kept != null) viewModelScope.launch(Dispatchers.Main) { sayKept(kept, before) }
             }.onFailure {
+                done.complete(false)
                 AppLog.add("Favoris non enregistrés : ${it.message}")
                 // C18-fichiers-36: « Son gardé » is no longer true (unreadable favourites, never written over, included).
                 viewModelScope.launch(Dispatchers.Main) {
@@ -208,6 +210,19 @@ internal fun RhythmViewModel.editFavorites(said: String? = null, transform: (Fav
             }
         }
     }
+}
+
+/** The last write of the favourites, by view model: true once they are on the phone, false when they could not be. */
+private val favoritesWritten = java.util.WeakHashMap<RhythmViewModel, CompletableDeferred<Boolean>>()
+
+/** The last « gardé » said, by view model: the next one may take its place. */
+private val keptLastSaid = java.util.WeakHashMap<RhythmViewModel, String>()
+
+/** [kept], unless something else than [before] or an earlier « gardé » was said while it was being written (an « Annuler » offered). */
+private fun RhythmViewModel.sayKept(kept: String, before: String?) {
+    if (_notice.value.let { it != null && it != before && it != keptLastSaid[this] }) return
+    keptLastSaid[this] = kept
+    _notice.value = kept
 }
 
 internal fun <T> RhythmViewModel.addFavorite(list: List<T>, said: String, add: () -> Favorites) {
@@ -236,9 +251,14 @@ private val favoritesBackSaid = java.util.WeakHashMap<RhythmViewModel, String>()
 
 /** [said], with « Annuler » giving back what the favourites were [before]. */
 internal fun RhythmViewModel.offerFavoritesBack(before: Favorites, said: String) {
-    favoritesDelete = before to _favorites.value
+    val after = _favorites.value
+    favoritesDelete = before to after
     favoritesBackSaid[this] = said
-    _notice.value = said
+    val writing = favoritesWritten[this]
+    // The same names with another sound: « Remplacer », which says « gardé », so only once it is written (S-21-5).
+    if (writing == null || before == after || keptNames(before) != keptNames(after)) { _notice.value = said; return }
+    val was = _notice.value
+    viewModelScope.launch(Dispatchers.Main) { if (writing.await()) sayKept(said, was) }
 }
 
 /** « Annuler » is shown with [said] only when it undoes what [said] tells (C18-rythme-135). */

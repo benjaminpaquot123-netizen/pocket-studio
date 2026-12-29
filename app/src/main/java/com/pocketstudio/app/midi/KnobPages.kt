@@ -212,7 +212,8 @@ object KnobPages {
         val base = slots(screen, p, track, strips, faders)
         if (overrides.isEmpty()) return base
         val all = candidates(screen, p, track, strips, faders)
-        val standIns = standIns(screen, p, track, base, overrides, all)
+        // A choice made for another track's sound is not on this page.
+        val standIns = standIns(screen, p, track, base, overrides.filterValues { key -> all.any { it.target.key == key } }, all)
         return List(maxOf(base.size, (overrides.keys.maxOrNull() ?: -1) + 1).coerceAtMost(SLOTS)) { i ->
             overrides[i]?.let { key -> all.firstOrNull { it.target.key == key } } ?: standIns[i] ?: base.getOrNull(i) ?: KnobSlot(KnobTarget(AutoTarget(AutoTarget.VOLUME, 0)), tr("Volume"))
         }

@@ -74,8 +74,10 @@ suspend fun RhythmViewModel.savedWithTake(id: String, late: (String) -> Unit = :
         stemBoard.state.first { it.busy == null }
     } != null
     val written = com.pocketstudio.app.rhythm.TakeVault.app.awaitIdle(LANDING_MS)
+    // Landed while the takes were still being written: the copy has it.
+    val whole = landed || (!takeSaving.value && stemBoard.state.value.busy == null)
     val saved = flushNow()
-    if (saved && !(landed && written)) late(tr("Une pièce de Remix ou une prise n'avait pas fini de se poser : la copie part sans elle."))
+    if (saved && !(whole && written)) late(tr("Une pièce de Remix ou une prise n'avait pas fini de se poser : la copie part sans elle."))
     return saved
 }
 

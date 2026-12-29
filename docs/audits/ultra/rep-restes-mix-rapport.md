@@ -51,6 +51,7 @@ Sur l'appli non modifiée (premiers rouges) : 29 tests neufs joués, 15 rouges, 
 - Au dernier code : six classes `CaptureMatrix*`, `SpacesTest`, `*TracksTest`, `*TrackSheet*`, `*StarterWizard*`, `*WizardAcid*`, `C18t23PisteLieeTest` : 550 joués, 0 rouge.
 - `garde-transverse.sh` : VERT, 48 classes, 757 tests (14 min), sur `6db1261365`.
 - `selftest.sh` : vert sur `770be76d4e` (seuls des textes ont changé depuis) : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, tous connus.
+- `pre-vol.sh rep restes-mix`, joué depuis `eda73f2c51` : un seul refus restant, « fichier(s) hors de la liste », et seulement pour les fichiers de `eq/p-02` et `eq/p-37` fusionnés avant le lot (vérifié : `git diff 6c63ab14e2` ne rend que les fichiers de la liste ci-dessous et les textes du lot). Il tombera quand ces deux lots seront entrés.
 
 ## Tests
 tests: *RepRestesMix*Test *LevelWordsTest *Tour7MixEntryAboveGuideTest

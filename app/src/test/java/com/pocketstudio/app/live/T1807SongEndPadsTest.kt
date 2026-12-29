@@ -69,4 +69,11 @@ class T1807SongEndPadsTest {
 
     @Test
     fun aShortSoundIsNoLoop() = assertNull(ended(oneShot = true, sounding = setOf(0)))
+
+    /** One part played once, no song written: the word speaks of no song. */
+    @Test
+    fun withoutASongNoSongIsNamed() {
+        val said = ended(oneShot = false, sounding = setOf(0)).orEmpty()
+        assertFalse("said: « $said »", "morceau" in said)
+    }
 }

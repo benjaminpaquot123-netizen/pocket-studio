@@ -82,10 +82,11 @@ T1 à T4 viennent de la relecture des retours de la simulation. T1, tenté (aucu
 
 ## Vérifié
 
-- Famille BenStudio Test entière (`com.pocketstudio.bentest.*` et `BenchRecetteTest`) sur 6a7804a5e : 631 tests, 0 rouge, 1 sauté (`BenchRecetteTest#drive`, un siège, sauté hors d'un tour de sièges).
-- Après la dernière correction (R1 à R3) : les classes touchées seulement, 54 tests, puis 29 après le dernier test ajouté, 0 rouge. La famille entière n'a pas été rejouée.
-- `scripts/bench/garde-transverse.sh` sur 46bda949f : 48 classes, 757 tests, verte.
-- `scripts/bench/selftest.sh` sur 71ae57a6a : vert, 401 verts, 0 rouge, 168 sautés (aucun saut refusé par le self-test).
+- Tout ce qui suit a été joué sur la même tête, 84b928aa4 (seuls des textes changent après).
+- Famille BenStudio Test entière (`com.pocketstudio.bentest.*` et `BenchRecetteTest`) : 648 tests, 0 rouge, 1 sauté (`BenchRecetteTest#drive`, un siège, sauté hors d'un tour de sièges).
+- Tests de la simulation (`SimuBenjaminTest`, `SimuPiloteTest`), copiés tels quels le temps du rejeu puis retirés, avec les classes touchées : 68 tests, 0 rouge.
+- `scripts/bench/garde-transverse.sh` : 48 classes, 757 tests, verte.
+- `scripts/bench/selftest.sh` : vert, 401 verts, 0 rouge, 168 sautés (aucun saut refusé par le self-test).
 - Compilation : Kotlin debug avec `-PbenTest`, réussie. Aucune APK construite, numéro de version inchangé.
 - Captures regardées en entier : `docs/audits/ultra/bentest-neuf-captures/`.
 

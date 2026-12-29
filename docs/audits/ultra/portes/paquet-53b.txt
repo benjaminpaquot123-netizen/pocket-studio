@@ -300,3 +300,5 @@ filtre: t18 02 *T1802EmptyStyleTest
 filtre: t18 02 *T1802LateListTest
 filtre: t18 02 *T1802NewNameTest
 filtre: t18 02 *OnboardingUiTest
+zone: t18 06 05745e0bba6fafa4d06b005972158b362414bab2
+filtre: t18 06 *T1806*

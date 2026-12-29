@@ -164,6 +164,8 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
             var soundsAt by remember { mutableIntStateOf(0) }
             val folds = com.pocketstudio.ui.LocalFoldStore.current
             val arrived = rememberArrivedPacks(ui.packs)
+            // T18-17, V2-064: the packs asked for under a search, and its words: their sounds enter it under the offers.
+            val asked = remember { androidx.compose.runtime.mutableStateMapOf<String, String>() }
             // DIALOG-16 (lot F10): a notice (a sound not ready, a pack's error) floats over the bottom of the list, always
             // seen, and never pushes the families and the sounds down while a finger is on them.
             // C18-fichiers-15 and 19: so is what went wrong with the user's own sounds, until the library is left.
@@ -250,8 +252,9 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                                 val ids = some.mapNotNull { (it.ref as? SoundRef.Mine)?.id }.toSet()
                                 MySoundsCard(mine.filter { it.id in ids }, null, ui, actions)
                             },
-                            search = { q -> librarySearch(q, ui, shelves, kind) },
-                            searchMore = { q -> PackOffers(q, ui, actions, arrived) }, morePacks = ui.packs.toDownload.isNotEmpty(),
+                            search = { q -> librarySearch(q, ui, shelves, kind, ofPack = searchAsked) },
+                            searchMore = { q -> PackOffers(q, ui, actions, arrived) { asked[it] = q } },
+                            searchLate = asked.toMap(), morePacks = ui.packs.toDownload.isNotEmpty(),
                             searchAsked = searchAsked, searchKey = "library", searchTurn = searchTurn,
                             favoritesElsewhere = elsewhere,
                             kindOf = { o -> soundKind(o.ref, ui.mine) },
@@ -276,6 +279,7 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                 if (!newsAtTop) news()
                 PackList(ui, actions, arrived, show = { name ->
                     // Audit ultra round 1, n° 12: a pack on the phone shows its sounds (the search, under the eyes).
+                    asked.clear()
                     searchAsked = name
                     searchTurn++
                     folds.setFolded(SOUNDS_FOLD, false)
@@ -349,7 +353,7 @@ internal fun SoundOption.asPlaced(): SoundOption =
  * away: the packs not on the phone whose name holds the words, each with its « Télécharger ».
  */
 @Composable
-private fun PackOffers(query: String, ui: LibraryUi, actions: LibraryActions, arrived: Set<String>) {
+private fun PackOffers(query: String, ui: LibraryUi, actions: LibraryActions, arrived: Set<String>, asked: (String) -> Unit) {
     val words = com.pocketstudio.model.PackSearch.fold(query).split(' ').filter { it.isNotBlank() }
     if (words.isEmpty()) return
     val index = (ui.packs.index as? IndexState.Ready)?.index ?: return
@@ -369,7 +373,7 @@ private fun PackOffers(query: String, ui: LibraryUi, actions: LibraryActions, ar
                 if (progress != null) LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth(), color = Neon.Cyan)
             }
             if (progress == null) {
-                OutlinedButton(onClick = { actions.download(entry.id) }, modifier = Modifier.testTag("library_offer_${entry.id}")) { Text(tr("Télécharger")) }
+                OutlinedButton(onClick = { asked(entry.id); actions.download(entry.id) }, modifier = Modifier.testTag("library_offer_${entry.id}")) { Text(tr("Télécharger")) }
             }
         }
     }
@@ -791,9 +795,11 @@ private fun DownloadAllDialog(ui: LibraryUi, complete: Boolean, onDismiss: () ->
 /**
  * The sounds that match [query]: the user's own (name or family), the party sounds, then the
  * downloaded packs' (name, tags, kind, pack), to hear and place. T18-17, V2-108: those of the family open, [kind], come
- * first, in the same order (the built-in kit's in [shelves] are all of it).
+ * first (the built-in kit's in [shelves] are all of it), a pack of this very name before the others; V2-065: when that
+ * pack was asked for ([ofPack], « Voir ses sons »), all its sounds come before anything else. Nothing is cut here: the
+ * browser shows the first ones, so none may be left out before they are sorted.
  */
-internal fun librarySearch(query: String, ui: LibraryUi, shelves: List<SoundShelf> = emptyList(), kind: String? = null): List<SoundOption> {
+internal fun librarySearch(query: String, ui: LibraryUi, shelves: List<SoundShelf> = emptyList(), kind: String? = null, ofPack: String? = null): List<SoundOption> {
     val q = query.trim().lowercase()
     if (q.isEmpty()) return emptyList()
     val mine = ui.mine.filter { matches(it, query) }.map { SoundOption(SoundRef.Mine(it.id), it.name) }
@@ -803,10 +809,20 @@ internal fun librarySearch(query: String, ui: LibraryUi, shelves: List<SoundShel
     val party = com.pocketstudio.model.PartySounds.ALL
         .filter { s -> listOf(s.name, s.group, com.pocketstudio.model.PartySounds.FAMILY).any { nameFound(query, it) } }
         .map { SoundOption(SoundRef.Party(it.id), it.name) }
-    val packs = com.pocketstudio.model.PackSearch.find(query, ui.packs.installed)
+    val packs = com.pocketstudio.model.PackSearch.find(query, ui.packs.installed, limit = Int.MAX_VALUE)
         .map { hit -> SoundOption(SoundRef.Pack(hit.pack.id, hit.sound), "${hit.sound.name} · ${hit.pack.name}") }
     val found = mine + kit + party + packs
-    return if (kind == null) found else found.sortedBy { it.ref !is SoundRef.Kit && soundKind(it.ref, ui.mine) != kind }
+    val words = com.pocketstudio.model.PackSearch.fold(query)
+    val named = ui.packs.installed.filter { com.pocketstudio.model.PackSearch.fold(it.name) == words }.map { it.id }.toSet()
+    val wanted = ofPack != null && com.pocketstudio.model.PackSearch.fold(ofPack) == words
+    fun ofNamed(o: SoundOption) = (o.ref as? SoundRef.Pack)?.let { it.packId in named } ?: false
+    return found.sortedWith(
+        compareBy(
+            { wanted && !ofNamed(it) },
+            { kind != null && it.ref !is SoundRef.Kit && soundKind(it.ref, ui.mine) != kind },
+            { it.ref is SoundRef.Pack && !ofNamed(it) },
+        ),
+    )
 }
 
 /**

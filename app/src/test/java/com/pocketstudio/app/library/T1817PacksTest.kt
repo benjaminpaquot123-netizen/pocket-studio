@@ -163,6 +163,8 @@ class T1817PacksTest {
     /** V2-064: the sounds that arrive do not push « C'est prêt » away from the finger. */
     @Test
     fun readyStaysUnderTheFingerWhenItsSoundsEnterTheSearch() {
+        // Another pack is still to come: the card of the news over the search does not leave meanwhile.
+        packs = packs.copy(index = IndexState.Ready(PackIndex(entries + PackEntry("autre", "Autre", "9.zip", "sha", 1_000_000L))))
         library(actions = LibraryActions(download = { id -> packs = packs.copy(downloading = mapOf(id to 0.5f)) }))
         search("Essai")
         compose.onNodeWithTag("library_offer_pack8").performScrollTo()

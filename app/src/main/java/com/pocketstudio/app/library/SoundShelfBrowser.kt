@@ -291,6 +291,8 @@ class ShelfBrowserUi(
     val mineContentOf: (@Composable (List<SoundOption>) -> Unit)? = null,
     /** Audit ultra round 1, n° 11: under the search's sounds, what else answers the words (packs to download). */
     val searchMore: (@Composable (String) -> Unit)? = null,
+    /** T18-17, V2-064: packs asked for under a search (id → its words): in that search their sounds go under [searchMore]. */
+    val searchLate: Map<String, String> = emptyMap(),
     /** T17-117: whether packs are still to come under the search: a search with no hit speaks of them only then. */
     val morePacks: Boolean = false,
     /** Audit ultra round 1, n° 12: words put in the search from outside (a pack's « Voir ses sons »), each new one once. */
@@ -463,12 +465,16 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 when {
                     here.isEmpty() && searching && ui.search != null -> {
-                        val hits = remember(query, ui.search) { ui.search.invoke(query.trim()).take(60) }
-                        if (hits.isEmpty()) Text(if (ui.morePacks) tr("Aucun son trouvé : essaie un autre mot, ou télécharge d'autres packs ci-dessous.") else tr("Aucun son trouvé : essaie un autre mot."),
+                        val (late, hits) = remember(query, ui.search, ui.searchLate) {
+                            ui.search.invoke(query.trim()).partition { o -> (o.ref as? SoundRef.Pack)?.let { ui.searchLate[it.packId] } == query.trim() }
+                                .let { (late, now) -> late.take(60) to now.take(60) }
+                        }
+                        if (hits.isEmpty() && late.isEmpty()) Text(if (ui.morePacks) tr("Aucun son trouvé : essaie un autre mot, ou télécharge d'autres packs ci-dessous.") else tr("Aucun son trouvé : essaie un autre mot."),
                             style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
                         val fromSearch = ShelfBrowserActions(actions.preview, actions.chooseResult ?: actions.choose, actions.toggleFavorite, actions.remove)
                         Sounds(hits, ui, fromSearch, favoriteKeys, "${ui.tag}_result")
                         ui.searchMore?.invoke(query.trim())
+                        if (late.isNotEmpty()) Sounds(late, ui, fromSearch, favoriteKeys, "${ui.tag}_late")
                     }
                     here.isEmpty() -> {
                         // Remix audit 1215, X2: the pieces cut in the workshop first, before « Récents ».
@@ -479,13 +485,7 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
                         if (recents.isNotEmpty()) FolderRow(RECENTS, tr("Récents"), recents.size, "${ui.tag}_recents") { go(RECENTS) }
                         if (favorites.isNotEmpty()) FolderRow(FAVORITES, tr("Favoris"), favorites.size, "${ui.tag}_favorites") { go(FAVORITES) }
                         // T18-17, V2-142: a favourite of another family is not lost, it is there.
-                        if (ui.favoritesElsewhere.isNotEmpty()) {
-                            Text(
-                                tr("Favoris dans d'autres familles : %s.", ui.favoritesElsewhere.joinToString(listComma())),
-                                style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
-                                modifier = Modifier.testTag("${ui.tag}_favorites_elsewhere"),
-                            )
-                        }
+                        FavoritesElsewhere(ui)
                         if (!ui.mine.isNullOrEmpty()) FolderRow(MINE, ui.mineTitle ?: tr("Ma bibliothèque"), ui.mine.size, "${ui.tag}_shelf_mine") { go(MINE) }
                         ui.shelves.forEach { s -> FolderRow(s.title, shelfTitle(s.title), s.count, "${ui.tag}_folder_${s.id}") { go(s.id) } }
                         // DIALOG-84 (lot BIBLIO-2): said only where the tiles have a ☆ (T12-35: the ready-made synth sounds too).
@@ -506,6 +506,7 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
                             ).joinToString(" › ")
                         }
                         Header(title, "${ui.tag}_back") { go(parent) }
+                        if (here == FAVORITES || here == MINE) FavoritesElsewhere(ui)
                         val filed = mineFiled
                         when {
                             here == RECENTS -> Sounds(recents, ui, actions, favoriteKeys, "${ui.tag}_sound")
@@ -530,6 +531,17 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
             }
         }
     }
+}
+
+/** T18-17, V2-142: the other families that hold a favourite, if any. */
+@Composable
+private fun FavoritesElsewhere(ui: ShelfBrowserUi) {
+    if (ui.favoritesElsewhere.isEmpty()) return
+    Text(
+        tr("Favoris dans d'autres familles : %s.", ui.favoritesElsewhere.joinToString(listComma())),
+        style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+        modifier = Modifier.testTag("${ui.tag}_favorites_elsewhere"),
+    )
 }
 
 /** Some of « Ma bibliothèque »'s sounds: as its caller shows them ([ShelfBrowserUi.mineContentOf]), else as tiles. */

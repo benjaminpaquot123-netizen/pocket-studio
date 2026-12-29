@@ -50,7 +50,7 @@ chemin: Question, police 200 %, téléphone | test: SimuBenjaminTest#p6_isPasser
 chemin: Question, le texte garde de la place en police 200 % | test: PaquetsEcranTest#theBiggestTextLeavesRoomForTheWords
 chemin: Consigne CMA-47 suivie sur un morceau vide | test: SimuConsignesTest#cma47_filterCurve
 chemin: Consigne CMA-47 suivie, chapitres 1 à 8 faits | test: SimuConsignesTest#cma47_filterCurveAfterTheChaptersBefore
-chemin: Consigne CMA-39 suivie jusqu'au son rejoué | test: SimuConsignesTest#cma39_recordWithTheSoundIChose
+chemin: Consigne CMA-39 suivie jusqu'à la prise gardée | test: SimuConsignesTest#cma39_recordWithTheSoundIChose
 
 ## Trouvé par la relecture neuve et corrigé dans ce lot
 
@@ -96,7 +96,7 @@ corrige: O2 | gravité: mineur | rejeu: PaquetsEcranTest#oneCheckIsNotSaidAsMany
 
 - **CMA-47 : c'est la consigne.** L'étape se valide quand le Drop est rangé dans le morceau et fait 8 mesures. Prouvé dans deux états : morceau vide, et chapitres 1 à 8 faits (là, l'ancienne consigne marchait déjà). La nouvelle dit de ranger le Drop.
 - **CMA-39 : c'est la consigne.** « Marimba » n'existe que sur une piste d'un autre synthé ; la recherche ne parcourt que la liste de la piste ouverte (`AppRoot.kt:5785-5825`), comme prévu par le code. La nouvelle consigne prend « Supersaw », suivie jusqu'à la prise gardée : trois notes sur une piste neuve, avec ce son. Le test simule l'horloge et la lecture : il prouve les notes et le son de la piste, pas ce qu'on entend.
-- **Le robot suit les mêmes consignes** (trouvé par la relecture neuve). CMA-47 (R4) : il ouvrait le cours en Facile, où cette étape n'existe pas, et aurait mis un faux ❌ ; il prend Pro. CMA-39 (R5) : si la piste ouverte n'a pas « Supersaw », il rend la main au lieu de dire ❌, et la consigne dit de toucher « Passer ».
+- **Le robot suit les mêmes consignes** (trouvé par la relecture neuve). CMA-47 (R4) : il ouvrait le cours en Facile, où cette étape n'existe pas, et aurait mis un faux ❌ ; il prend Pro. CMA-39 (R5) : si « Supersaw » n'est pas à l'écran quand la liste s'ouvre, il rend la main au lieu de dire ❌, et la consigne dit de toucher « Passer ».
 - **CMA-11** : la consigne dit ce qu'on voit aux trois tailles : les trois envois sans défiler, et la pastille « ↓ … autres » si elle est là.
 - **Réponses** (P1) : bouton coupé sur 0 question sur 126, dans les quatre cas (360×640, 392×852, et chacun en police 200 %). Avant : « Passer » coupé 75 fois sur petit écran, 1 fois sur le téléphone, et 126 fois en police 200 %.
 - **O2** était déjà corrigé au tour d'avant.
@@ -115,7 +115,7 @@ corrige: O2 | gravité: mineur | rejeu: PaquetsEcranTest#oneCheckIsNotSaidAsMany
 - `cma11_*` : l'attente porte sur les envois sans défiler et sur la pastille, plus sur la liste visible d'emblée.
 - `cma75_smallSlide` : vérifie en plus que le curseur bouge pendant le geste.
 - `p6_isPasserSeen*` : comptait seulement ; échoue maintenant dès une réponse coupée.
-- `p6_everyNamedButtonExistsInTheApp` et `PaquetsTest#everyOrderSaysWhatToDoWithNamesTheAppHas` cherchent aussi dans les cours, les noms de styles et les noms de sons. Quatre libellés que l'appli compose (« Créer la partie « Drop », « + … · Drop », « ↓ … autres », « × 4 ») sont exceptés ici : `SimuConsignesTest` les lit ou les touche à l'écran.
+- `p6_everyNamedButtonExistsInTheApp` et `PaquetsTest#everyOrderSaysWhatToDoWithNamesTheAppHas` cherchent aussi dans les cours et dans les deux fichiers des styles et des sons (lus en entier). Quatre libellés que l'appli compose (« Créer la partie « Drop », « + … · Drop », « ↓ … autres », « × 4 ») sont exceptés dans les deux : `SimuConsignesTest` les lit ou les touche à l'écran.
 
 ## Corrigé sans test
 

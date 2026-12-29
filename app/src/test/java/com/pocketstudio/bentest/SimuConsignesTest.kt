@@ -325,6 +325,7 @@ class SimuConsignesTest {
         touche("Changer le son")
         photo("c-CMA-39-sons")
         assertTrue("« Supersaw » sous les yeux à l'ouverture de la liste", boutons("Supersaw").isNotEmpty())
+        assertTrue("« Leads » est le dossier que nomme la consigne ; vu : ${lu()}", boutons("Leads").isNotEmpty() && "« Leads »" in texteDe("CMA-39"))
         // The robot touches the same tile (its tag is a number: said here when the list moves).
         val tuile = boutons("Supersaw").first().config.getOrNull(SemanticsProperties.TestTag)
         assertTrue("sans ce son dans la liste, le robot demande au lieu de dire ❌", "grissans=^$tuile$" in RecetteRobot.RECETTES.getValue("CMA-39"))

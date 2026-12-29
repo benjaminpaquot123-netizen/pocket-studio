@@ -333,7 +333,7 @@ class PaquetsTest {
         // A text that must NOT be seen; a sentence built from a model (StemBoardRouter.kt).
         val aPart = setOf("Ta chanson est vide", "… est sur le pad live 1",
             // Built by the app from a name or a number: touched or read on the real screen in SimuConsignesTest (CMA-47, CMA-11).
-            "+ … · Drop", "↓ … autres")
+            "Créer la partie « Drop", "+ … · Drop", "↓ … autres", "× 4")
         val fautes = PaquetsListe.TOUS.flatMap { it.ids }.flatMap { id ->
             // The robot hands any of them over when it cannot judge.
             val c = Paquets.controle(id) ?: return@flatMap emptyList()

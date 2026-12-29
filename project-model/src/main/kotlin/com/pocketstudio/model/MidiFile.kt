@@ -738,7 +738,8 @@ object MidiFile {
              * near to a straight beat, one hand's own unevenness aside, or when too many are near neither.
              */
             private fun played(notes: List<MidiNote>): Swung? {
-                val places = IntArray(PAIR).also { all -> notes.forEach { all[it.start % PAIR]++ } }
+                // A hit at the very start may have been cut there: it tells no place.
+                val places = IntArray(PAIR).also { all -> notes.filter { it.start > 0 }.forEach { all[it.start % PAIR]++ } }
                 fun off(place: Int, at: Int) = Math.floorMod(place - at + STEP, PAIR).let { abs(it - STEP) }
                 fun cost(at: Int, late: Int) = places.indices.sumOf { places[it] * minOf(off(it, at), off(it, at + STEP + late)) }
                 val (at, late) = (-MOST_EARLY..MOST_EARLY).flatMap { at -> (0..MOST_LATE).map { at to it } }
@@ -747,8 +748,8 @@ object MidiFile {
                 val moved = notes.map { it.copy(start = it.start - at + PAIR) }
                 val (odd, even) = moved.partition { off(it.start, STEP + late) < off(it.start, 0) }
                 if (odd.isEmpty() || even.isEmpty()) return null
-                val uneven = cost(at, late).toDouble() / notes.size
-                val straight = (-MOST_EARLY..MOST_EARLY).minOf { cost(it, 0) }
+                val uneven = cost(at, late).toDouble() / places.sum()
+                val straight = (1 - STEP / 2 until STEP / 2).minOf { cost(it, 0) }
                 if (straight < NEARER * cost(at, late) + 1) return null
                 // Very late, they are near the next eighth, as a straight one played early is.
                 val sure = late >= UNEVEN * maxOf(uneven, 1.0) * sqrt(1.0 / odd.size + 1.0 / even.size) &&
@@ -758,7 +759,7 @@ object MidiFile {
                     odd.size >= SWUNG_HITS && sure(odd, even, late) -> Swung(null, late, ahead = -at)
                     late < STEP / 2 - 1 || !leading(odd, even) ->
                         // So few of them are only moved when the straight steps are far.
-                        if (at + late >= FAR) Swung(null, late, unsure = true, ahead = -at) else Swung(null, null, unsure = true)
+                        if (at + late in FAR until STEP && late <= FEW_LATE) Swung(null, late, unsure = true, ahead = -at) else Swung(null, null, unsure = true)
                     else -> null
                 }
             }
@@ -886,6 +887,9 @@ object MidiFile {
 
     /** By how many times a hand's own unevenness its late sixteenths are apart from the eighths after them. */
     private const val APART = 7
+
+    /** The latest that few swung sixteenths are, in ticks: later, they are as likely an uneven hand's straight eighths. */
+    private const val FEW_LATE = NoteClip.TICKS_PER_STEP * 2 / 3
 
     /** From that late, a sixteenth is about as near to the step after its own. */
     private const val FAR = 10

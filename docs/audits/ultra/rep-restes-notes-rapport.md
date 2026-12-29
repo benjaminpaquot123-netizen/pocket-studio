@@ -104,7 +104,12 @@ Aucun.
 
 ## Pré-vol
 
-Joué sur le commit de ce rapport ; résultat ajouté au commit suivant.
+- `pre-vol.sh --avant-relecture rep restes-notes`, joué depuis la tête de l'intégration (8230cdbdb4) sur la branche à 5c69505565 : rapport, corrections, siège de contrôle et fusion sans conflit acceptés. RECALÉ sur trois points, tous dus aux bases (dd0573e048 et `eq/p-01`), pas encore dans l'intégration :
+  1. décisions d'autres lots (c18t, t18, rep-decoupe-approot) ;
+  2. fichiers hors de la liste : ceux de ces bases ;
+  3. `engine/` sans « mesure avant » : ce lot n'y change aucun fichier.
+- Preuve : `git diff --name-only 3c3d2f7a70 HEAD` (depuis la fusion de P-01) ne montre, hors textes de l'intégration, que les fichiers de la ligne « fichiers: ».
+- Joué depuis la branche elle-même, il dit PRÊT, mais il se compare alors à lui-même : ce résultat ne compte pas.
 
 ## Clés orphelines
 

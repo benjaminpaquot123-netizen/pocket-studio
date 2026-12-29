@@ -32,7 +32,7 @@ Les tests vérifient des résultats réels (place des notes, rangées entières 
 ## Siège de contrôle
 - **13 chapitres, 0 bloqué : exact** (lu). `mesures.json` : réussie, 40 étapes, 13 chapitres sur 13, pas de plantage ; écran 160 : « Tuto fini : bravo ! ».
 - **« Corrigé » du siège** : écrans 166, 170-172, 178-179, 181-182, 186 et 188 conformes (lu). Pour V2-072, le nombre de notes (36 puis 42) concorde ; la place de la copie n'est pas vérifiée à l'image.
-- **Grave du chapitre 12 : ancien, preuve solide mais incomplète.**
+- **Ancienneté du défaut classé grave au chapitre 12 : défaut ancien, non corrigé, hors du lot T18-10 ; preuve solide mais incomplète (pas rejoué sur la base).**
   - Écrans 149-153 conformes au rapport (lu) : Mélodie à −5, la carte la redemande ; « Lire » puis « Y aller » amènent « Accords ».
   - c36 a (écrans 146-149) et c36 b (écran 57) décrivent le même symptôme, sur « Accords » (lu).
   - `54c709c7` est bien ancêtre de la base ; le dossier `tuto` est identique entre la base et HEAD (lu).

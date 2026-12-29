@@ -694,7 +694,8 @@ object MidiFile {
                 if (mode in LEAST_LATE..MOST_LATE && isBy(mode, notes, all = true)) return if (sure(odd, even, mode)) Swung(mode, null) else null
                 val late = odd.map { it.into() - STEP }.sorted()[odd.size / 2]
                 val straight = if (even.isEmpty()) 0 else even.map { it.into() }.sorted()[even.size / 2]
-                val swings = late - straight >= HAND_LATE && late in HAND_LATE..MOST_LATE && straight < HAIR_TICKS &&
+                // Nearly two sixteenths apart, they are one group played early, a hair before its place on both sides.
+                val swings = late - straight in HAND_LATE..MOST_LATE + 1 && late in HAND_LATE..MOST_LATE && straight < HAIR_TICKS &&
                     odd.count { it.into() - STEP - straight >= LEAST_LATE } * 4 >= odd.size * 3
                 return if (swings && sure(odd, even, late)) Swung(null, late) else null
             }
@@ -752,6 +753,8 @@ object MidiFile {
             val due = (1 until n).map { begin + it * length / n }.filter { it > t }.distinct()
             // One hit each: two of the roll are never the same one.
             val found = due.mapNotNull { d -> (if (exact) listOf(d) else listOf(d, d - 1, d + 1)).firstOrNull { it > t && it in ticks } }.toSet()
+            // By hand, two hits alone are a roll only from the step itself: else they are two sixteenths.
+            if (holes && n == 2 && minOf(begin.mod(NoteClip.TICKS_PER_STEP), (-begin).mod(NoteClip.TICKS_PER_STEP)) > 1) continue
             val whole = found.size == due.size || holes && due.size >= 3 && found.size == due.size - 1 && found.any { abs(it - due.last()) <= 1 }
             if (whole && found.size > best.size) best = found
         }

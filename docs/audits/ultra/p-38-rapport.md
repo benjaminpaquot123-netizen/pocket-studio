@@ -1,6 +1,6 @@
 # P-38 : rapport (import et export MIDI, partage sans limiteur)
 
-Branche `eq/p-38`, base `416929e213` (contient le paquet 52), une fusion de l'intégration : `0d9a47372a`. Dernier code : `498bd7abad` ; après lui, des textes.
+Branche `eq/p-38`, base `416929e213` (contient le paquet 52), une fusion de l'intégration : `0d9a47372a`. Dernier code : `956af90956` ; après lui, des textes.
 État : neuf points tentés, un en partie (S-55-1 : la case est dans des fichiers interdits à ce lot), quatre « déjà fait » prouvés par test.
 
 ## Phrases d'acceptation et état
@@ -78,6 +78,10 @@ fe2d63f914 rouge: S-91-1 a straight beat ahead or of few notes keeps its steps (
 d0c9f2d6dd rouge: S-91-3 straight eighths played late are not said swung (P38SwingTest#straightEighthsWellBehindAreNotSaidSwung)
 fedb017414 vert: S-91-1 a straight beat ahead or of few notes keeps its steps (P38SwingTest#aStraightBeatWellAheadKeepsItsSteps, #aFewStraightNotesByHandKeepTheirSteps)
 498bd7abad vert: S-91-3 straight eighths played late are not said swung (P38SwingTest#straightEighthsWellBehindAreNotSaidSwung)
+b9bf217ec4 rouge: S-91-1 a hard swung pickup keeps its step (P38EarlyTest#aHardSwungPickupKeepsItsStep)
+d4cc0829e1 rouge: S-91-3 one swung part over straight ones is said (P38SwingTest#aSwungPartOverStraightOnesIsSaid)
+5beaddc81d vert: S-91-1 a hard swung pickup keeps its step (P38EarlyTest#aHardSwungPickupKeepsItsStep)
+956af90956 vert: S-91-3 one swung part over straight ones is said (P38SwingTest#aSwungPartOverStraightOnesIsSaid)
 ```
 
 ## S-55-1 : lignes voulues ailleurs
@@ -110,6 +114,8 @@ fedb017414 vert: S-91-1 a straight beat ahead or of few notes keeps its steps (P
 - Un rythme droit joué à la main, en avance ou en retard de 4 au plus : 0 fichier faux jusqu'à un écart type de 2, au plus 11 % à 3 (comme avant) ; un message de swing de trop dans 1 % des fichiers au plus à 2, 2 % à 3.
 - Le même, décalé en bloc de 8 à 11 vingt-quatrièmes (presque un demi-pas) : des coups peuvent changer de case, autant qu'avant ces réparations, car le pas le plus proche n'est plus le bon (avec un écart type de 1 : 6 % au plus à 9 en avance, 18 % à 10 ; 13 % à 9 en retard, 66 % à 10).
 - Cinq notes droites seulement, écart type de 2, en avance de 4 à 6 : 1 % de fichiers faux, mais le message de swing y paraît à tort dans 9 à 14 % des cas. Des croches droites en retard de 6 à 8 : dans 4 à 7 % des cas (28 à 36 % avant).
+- Un coup d'élan sur la dernière double croche avant la barre garde sa case ; avec un swing dur il tombait sur le premier temps, sans être compté. À la main, avec un charleston en doubles croches : 0 fichier faux jusqu'au retard de 14 (écart type de 1), 4 sur 200 au plus si tout est aussi en avance. Au retard de 16, ou à 12 et plus avec un écart type de 2, il peut encore passer sur le premier temps.
+- Un seul instrument swingué sur la grille, les autres droits : l'appli dit que le swing n'a pas changé. Le même joué à la main peut passer sans message (de 45 à 68 fichiers sur 300 au retard de 8) ; aucun coup ne change de case.
 - Un swing dur dont le rythme n'a que deux doubles croches swinguées entre encore droit et sans message dans environ 7 cas sur 10, comme avant : rien ne le distingue de notes d'ornement.
 - Indécidable : deux triples croches isolées ou plus, chacune à mi-chemin et sans note qui la suive, s'écrivent comme un swing dur de peu de notes : l'appli dit alors que le swing n'a pas changé, même si le fichier est droit. De même, des croches de charleston avec une triple croche avant chaque temps s'écrivent exactement comme des doubles croches swinguées à 75 %.
 - Un jeu à la main très lâche (écart type de plus de 2) et en avance d'au moins 6 vingt-quatrièmes peut encore se tromper de case.
@@ -120,7 +126,7 @@ fedb017414 vert: S-91-1 a straight beat ahead or of few notes keeps its steps (P
 - Deux coups du même pad au même instant reviennent avec la même force, la plus grande.
 - S-79-3 : la source (`c18t-79-rapport.md:117`) parle d'un projet réimporté avec ses briques, pas de MIDI ; pris ici comme du MIDI, selon la fiche. Son premier test est passé au vert avec le code de S-58-3.
 - Tests verts d'emblée, gardés comme témoins : `P38RollTest#aRollOnASwungSixteenthStaysOnItsStep` et tout `P38MidiJourneyTest`, écrit après le code.
-- Cinq relectures neuves en cours de route : 3 graves sur `0d9a47372a`, 1 sur `b9c10a7ce8`, 0 sur `7d32a32877` (cinq moyens), 1 grave et trois moyens sur `4427d4b6a0`, 0 grave et deux moyens sur `53222d6900` ; tout est réparé, sauf les limites dites ici.
+- Six relectures neuves en cours de route : 3 graves sur `0d9a47372a`, 1 sur `b9c10a7ce8`, 0 sur `7d32a32877` (cinq moyens), 1 grave et trois moyens sur `4427d4b6a0`, 0 grave et deux moyens sur `53222d6900`, 0 grave et deux moyens sur `9db6a4c808` ; tout est réparé, sauf les limites dites ici.
 - Textes : `p_38.json`, une phrase, 14 langues, traductions non relues par des locuteurs. Aucune clé orpheline.
 - Anciens tests : aucun retiré, aucun changé.
 - Gravité : le pré-vol n'accepte que bloquant, grave, moyen ou mineur ; toutes les lignes « corrige: » disent « moyen ». Pas essayé sur un téléphone ni avec un vrai logiciel de musique : les fichiers « d'ailleurs » sont fabriqués par les tests.

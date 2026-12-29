@@ -58,7 +58,7 @@ chemin: Accueil, retour depuis les missions | test: C18t07CreationsTest#backFrom
 chemin: Accueil, croix de l'assistant | test: C18t07CreationsTest#theCrossOfTheAssistantGivesTheHomeScreenBack
 chemin: Remix ouvert par la notification de la séparation | test: C18t30NotificationGenererTest#theSeparationsNotificationOpensTheRemixPage
 
-mesure avant: base `6e72810763`, 692 classes de l'appli demandées : 4 374 tests, 3 rouges, 759 sautés.
+mesure avant: base `6e72810763`, 665 classes de l'appli : 4 374 tests, 3 rouges, 759 sautés.
 mesure après: `6aa4e2f23e`, les mêmes : 4 374 tests, 2 rouges, 759 sautés ; un seul résultat change, `ArchitectureRulesTest#oneSoundBrowser`, de rouge à vert.
 
 controle: tuto-sweep | code testé: 6aa4e2f23e | bloqués: 0 | graves neufs: 0
@@ -90,7 +90,8 @@ Aucun.
 Aucune neuve : aucun texte ne change.
 
 ## Tests joués
-- Avant et après, les mêmes 692 classes de l'appli (tous les écrans que la racine ouvre, dont les 48 classes de la garde transverse) : comparées test par test.
+- Avant et après, les mêmes 665 classes de l'appli (dont les 48 de la garde transverse) : comparées test par test.
+- Après seulement, 19 classes de plus, oubliées au premier passage (nom mal écrit dans la liste, vu par la relecture) : les six `CaptureMatrix*`, `TutoJourneyPart1Test` à `Part3Test`, `GlossaryTest`, `HumanLucasBugsTest`, `Lot6PadKeptBandTest`, `PadLive1PartyTakeTest`, `PadLiveTouchCountTest`, `ProjectsSafetyTest`, `RepPadliveCoucheTest`, `Tour10MotsTest`, `Tour5BloquantsTest`, `Tour9L5bTutoWordsTest`. 604 tests, 0 rouge, 2 sautés (deux sièges, qui ne jouent que dans un tour de sièges).
 - `:project-model:test` entier, après seulement : 2 466 tests, 0 rouge, 1 sauté.
 
 - Balayage du tuto (`tuto-sweep.sh`) : 1 927 étapes, 15 langues, 0 chapitre bloqué, 0 grave.

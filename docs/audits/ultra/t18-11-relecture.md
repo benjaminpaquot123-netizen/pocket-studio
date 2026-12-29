@@ -1,8 +1,8 @@
 # Relecture neuve du lot T18-11
 
-relu : 2c4bdec2a6514361e14a22393d66c916f77236b8
+relu : 2570e24493ec5773184b38969072b6ed77785773
 
-Par un sous-agent neuf, en lecture seule, contre la base dd0573e0486699721a60c29436e915b310329999 : le code de l'appli à 56630e409d, puis la suite. Rien lancé, aucun écran joué. Depuis le sha relu, seul le rapport a changé, pour les constats 3, 4 et 5 et les 27 tests sautés de la garde.
+Par un sous-agent neuf, en lecture seule, contre la base dd0573e0486699721a60c29436e915b310329999 : le code de l'appli à 56630e409d, puis la suite. Rien lancé, aucun écran joué. Cette première relecture allait jusqu'à 2c4bdec2a6. Un second sous-agent neuf a relu la suite jusqu'au sha ci-dessus : le rapport et le dossier du balayage du tuto, rien hors de `docs/`.
 
 ## Les neuf phrases, à la lecture
 
@@ -26,5 +26,14 @@ Aucun fichier interdit touché, rien dans `engine/`, aucun nom de modèle dans l
 ## Pas pu vérifier
 
 Les chiffres 604, 304 et ceux du selftest ; que chaque « rouge » l'était vraiment ; les captures, le son, un vrai téléphone ; V2-024 couché ou en grandes lettres.
+
+## Seconde relecture (2c4bdec2a6 à 2570e24493)
+
+- A. Moyen, supposé, écrit au rapport, ni corrigé ni testé. `RhythmScreen.kt:345-349` : « Enregistrer › Les pads » pendant un tuto fait aussi défiler la page, alors que le défilement voisin s'en abstient sous le panneau du tuto. La grille demandée par l'étape peut sortir de la vue. Aucune étape trouvée ne demande ce geste.
+- B. Détail, supposé, écrit : une demande non servie peut déplacer la page pendant une étape de tuto ultérieure.
+- C. Détail, prouvé, écrit : seules les 32 vues de la partie écran du robot affichent `RhythmScreen` ; le balayage prouve peu sur V2-024.
+- D. Détail, prouvé : 139 des 604 tests étaient sautés (écrit) ; les sautés des 304 tests n'ont pas été relevés.
+- E. Détail, prouvé, antérieur au lot : `tuto-sweep.sh` peut cacher un échec de Gradle (`|| true`) ; sans effet ici, les 32 fichiers écran existent.
+- Justes : les tsv sont identiques à ceux de `sieges/rep/controle/tuto-sweep/` ; « moyen » suit l'usage des lots T18 ; la ligne « fichiers: » est exacte.
 
 Verdict : 0 bloquant, 0 grave

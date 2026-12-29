@@ -123,6 +123,24 @@ class T1811BarsTest {
         assertTrue("its end too: ${at.mapValues { it.value.right }}", rights.max() - rights.min() < 1f)
     }
 
+    /**
+     * V2-024: « Je choisis les pads pour enregistrer : ils sont visibles en entier, sans défiler, avant la fin du
+     * décompte. » The Rythme page was left scrolled down to its foot.
+     */
+    @Test
+    fun thePadsChosenToRecordStandWholeOnTheScreen() {
+        h.start(simple = true) { songWithTracks() }
+        tap("tab_simple_Rythme")
+        scrollToTheFoot()
+        assertTrue("the page is scrolled, the pads out of sight", !padsWhole())
+        tap("tab_simple_Morceau")
+        tap("top_record")
+        tap("record_choice_pads")
+        assertTrue("the take starts", shell.reached(5_000) { h.vm.recording.value })
+        shell.idle(600)
+        assertTrue("the pads stand whole: ${pads().map { Tour6Shell.whole(it) }}, bar at ${bounds("thumb_bar").top}", padsWhole())
+    }
+
     private fun pads(): List<SemanticsNode> = shell.nodes().filter { Tour6Shell.tagOf(it)?.matches(Regex("pad_\\d+")) == true }
 
     private fun padsWhole(): Boolean {

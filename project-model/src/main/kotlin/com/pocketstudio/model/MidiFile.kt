@@ -521,20 +521,23 @@ object MidiFile {
     }
 
     /**
-     * Each of the [hits] with its step from [first] on: the nearest. In a file of this app, whose
-     * [swing] is known, the odd sixteenths are late by it, and a roll's hits are on the step of its first one.
+     * Each of the [hits] with its step from [first] on: the nearest, and the step of its first one for
+     * a roll's. In a file of this app, whose [swing] is known, the odd sixteenths are late by it. In
+     * another program's, a roll starts on a step, a hair aside: from anywhere else, two hits near
+     * each other are as likely played by hand.
      */
     private fun stepsOfHits(hits: List<MidiNote>, first: Int, swing: Int?): List<Pair<MidiNote, Int>> {
         val step = NoteClip.TICKS_PER_STEP
         fun at(n: MidiNote) = (n.start - first).coerceAtLeast(0)
-        if (swing == null) return hits.map { it to (at(it).toDouble() / step).roundToInt() }
+        val late = swing ?: 0
         val steps = HashMap<Pair<Int, Int>, Int>()  // by drum and tick
         for ((pitch, ofDrum) in hits.groupBy { it.pitch }) {
             val ticks = ofDrum.map(::at).toSortedSet()
             for (t in ticks) if (pitch to t !in steps) {
                 // As near to two steps: the one the swing does not move.
-                val s = (t / step..t / step + 1).minWith(compareBy({ abs(t - it * step - if (it % 2 == 1) swing else 0) }, { it % 2 }))
-                for (hit in rollFrom(t, step - if (s % 2 == 1) swing else 0, exact = swing == 0, ticks) + t) steps.putIfAbsent(pitch to hit, s)
+                val s = (t / step..t / step + 1).minWith(compareBy({ abs(t - it * step - if (it % 2 == 1) late else 0) }, { if (swing == null) -it else it % 2 }))
+                val roll = if (swing == null && abs(t - s * step) > HAIR_TICKS) emptySet() else rollFrom(t, step - if (s % 2 == 1) late else 0, exact = swing == 0, ticks)
+                for (hit in roll + t) steps.putIfAbsent(pitch to hit, s)
             }
         }
         return hits.map { it to steps.getValue(it.pitch to at(it)) }
@@ -566,7 +569,8 @@ object MidiFile {
             val at = (n.start - first).coerceAtLeast(0)
             val line = s * step
             if (swing != null) return@maxOf (if (line - at > HAIR_TICKS) at / step else s) / perBar
-            if (line - at !in 1..HAIR_TICKS || s % perBar != 0) return@maxOf at / step / perBar
+            if (line - at !in 1..HAIR_TICKS || s % perBar != 0) return@maxOf minOf(at / step, s) / perBar
+            // A roll's hits are on their first one's step, but for those too uneven to be told.
             val endsARoll = hits.any { it.pitch == n.pitch && n.start - it.start in 1..ROLL_GAP_TICKS }
             (if (endsARoll) at else line) / step / perBar
         } + 1

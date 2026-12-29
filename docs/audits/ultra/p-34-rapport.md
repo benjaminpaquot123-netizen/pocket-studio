@@ -1,6 +1,6 @@
 # P-34 : rapport (Pad Live : prises, partage et pads tenus)
 
-Branche `eq/p-34`, base `dd0573e048` (contient `eq/t18-06` et le paquet 52, `78733ee77a`). Dernier code : `4fd4359ef0`.
+Branche `eq/p-34`, base `dd0573e048` (contient `eq/t18-06` et le paquet 52, `78733ee77a`). Dernier code de l'appli : `d3ea97e3dd`.
 État : 23 points : 21 tentés, 1 « déjà fait », 1 en partie (N-02-3 à la réouverture du projet).
 
 ## Phrases d'acceptation et état
@@ -43,7 +43,7 @@ d794fde6a5 vert: pads live, partage de perf dit au bon moment, effet tenu avec T
 e22945870f rouge: P-34 a bar sung again follows the part heard and the voice reversed
 4fd4359ef0 vert: P-34 a bar sung again follows the part heard and the voice reversed
 ```
-- `P34PlayedTakeTest` 14 tests, 11 rouges avant ; `P34PadLiveUndoTest` 8, 6 ; `P34PadsTest` 9, 8 ; `P34PerfShareTest`, `P34HeldFxTest` et `P34ControllerTest` 13, 9 vrais rouges (un dixième venait d'un test mal nettoyé) ; `P34MicroTakesTest` 6, 4. Les verts d'emblée sont des témoins, sauf S-padlive-11.
+- `P34PlayedTakeTest` 17 tests, 11 rouges avant ; `P34PadLiveUndoTest` 9, 6 ; `P34PadsTest` 9, 8 ; `P34PerfShareTest`, `P34HeldFxTest` et `P34ControllerTest` 13, 9 vrais rouges (un dixième venait d'un test mal nettoyé) ; `P34MicroTakesTest` 6, 4. Les verts d'emblée sont des témoins, sauf S-padlive-11.
 - Changé dans un commit vert : le nettoyage de `P34ControllerTest` et la mesure de largeur de `P34HeldFxTest`.
 
 ## Déjà fait
@@ -71,6 +71,7 @@ e22945870f rouge: P-34 a bar sung again follows the part heard and the voice rev
 ## Vérifications
 - Sur `d3ea97e3dd` (dernier code du lot) : `padlive.*`, `*P34*`, `*T1801*`, `*T1804*`, `*Tour11PadLiveVerdicts*` : 868 tests, 2 rouges, tous deux hérités et nommés par la fiche du chef (`C18t20LiveRetourTest#noAudioTrackLeftWhenThePadsAreWrittenIsSaid`, `L22PadLiveTempoTest#theFirstLoopOnAPadSaysItsTempoInPadLiveAndTheBarMovesIt`). Garde transverse : VERT (48 classes, 757 tests). Self-test : vert (401 verts, 0 rouge, 0 en quarantaine, 168 sautés, les sièges).
 - Sur `4fd4359ef0`, pas rejoués depuis : `midi.*`, `*C18t02*`, `*C18t77*`, `*L19*`, `*Video*`, les six `CaptureMatrix*` (passage de 1457 tests, les 2 mêmes rouges) ; `P34MicroTakesTest` et ses voisins (249 tests, 0 rouge) ; `:project-model:test` en entier, vert. Depuis, seuls `PlayedTake.kt`, `PadLiveController.kt` et deux tests du lot ont changé.
+- Après `d3ea97e3dd`, seul `P34PlayedTakeTest` a changé (deux tests ne prouvaient plus rien, la lecture n'y commençait pas) : rouges sans leurs corrections, retirées exprès, puis `*P34*`, `*PadLiveTakeTest*`, `*T1801*` : 82 tests, 0 rouge.
 - Captures regardées en entier, non commitées : Pad Live avec le filtre puis le roulement laissés allumés (français, anglais, arabe), et le filtre sous un doigt, à 360 dp. Phrases entières.
 - Pas vérifié : le son à l'oreille et un vrai TalkBack sur un téléphone.
 
@@ -83,6 +84,7 @@ e22945870f rouge: P-34 a bar sung again follows the part heard and the voice rev
 - Course trouvée par un passage rouge (`PadLiveTakeTest#cutEverythingEndsTheTakeLikeItsButton`) : la réponse du disque pouvait tomber en pleine ouverture. Mesuré par une sonde non commitée : 1 ouverture sur 400 avant, 0 sur 400 après. Pas de test gardé : la course est trop rare pour rougir à coup sûr.
 - `P34PlayedTakeTest#aTakeNotWrittenWhileAnotherIsArmedIsNotLost` était instable, par sa faute : il supposait que l'échec d'écriture arrive après le geste (faux 25 fois sur 400). Le test accepte maintenant les deux ordres ; l'appli n'a pas changé sur ce point.
 - **Laissé** : la phrase de l'effet laissé allumé se reconnaît à la position exacte donnée au lecteur d'écran (`SPOKEN_ACROSS`). Un doigt posé pile là la lit jusqu'à son premier mouvement. Le régler demande `PadLiveScreen.kt`, interdit à ce lot.
+- **Laissé**, trouvé à la lecture : si un autre projet se ferme pendant que les prises de celui-ci sont relues (fermeture de plus de 10 s), une prise peut n'apparaître qu'à l'ouverture suivante. Son fichier reste ; rien n'est perdu.
 
 ## Vu en passant, hors du lot
 - Sur un téléphone haut, le tempo du bas (« − 124 BPM + ») se dessine par-dessus le panneau d'un effet tenu, avec un doigt comme avec TalkBack ; ce lot n'y a pas touché. `PadLiveScreen.kt` (interdit), ligne 432, voulu : `if (reach && held.kind == null) PadLiveReachTempo(ui, actions) else if (reach) Spacer(Modifier.height(NOTES_ROOM - 8.dp))`.

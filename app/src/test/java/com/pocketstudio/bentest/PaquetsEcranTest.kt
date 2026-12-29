@@ -247,6 +247,64 @@ class PaquetsEcranTest {
         compose.onNodeWithTag("bentest_geste").assertTextContains(Paquets.controle(main[1])!!.geste)
     }
 
+    /** A finger down since before the next check came up, lifted long after: it answers nothing. */
+    @Test
+    fun aFingerDownSinceTheCheckBeforeAnswersNothing() {
+        val main = EssaiPaquets.MAIN.take(3)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, main)))
+        compose.setContent { e.Ecran() }
+        toucher("bentest_paquet_1")
+        compose.onNodeWithTag("bentest_passer").performScrollTo().performTouchInput { down(center) }
+        compose.runOnIdle { e.actions.repondre(main[0], Recette.Reponse.OUI, "") }
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.onNodeWithTag("bentest_passer").performTouchInput { up() }
+        compose.waitForIdle()
+        assertEquals(setOf(main[0]), e.reponses.notes.keys)
+    }
+
+    /** Two touches [ecart] ms apart, the clock held between them. */
+    private fun deuxTouchers(premier: String, second: String, ecart: Long = 200) {
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag(premier).performTouchInput { click() }
+        repeat((ecart / 16).toInt()) { compose.mainClock.advanceTimeByFrame(); compose.runOnIdle { } }
+        compose.onNodeWithTag(second).performTouchInput { click() }
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+    }
+
+    /** A window that opens under the finger takes no second touch: « Le refaire » erases fifty answers. */
+    @Test
+    fun aWindowTakesNoTouchAsItOpens() {
+        val main = EssaiPaquets.MAIN.take(1)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, main)), EssaiPaquets.tout(main))
+        compose.setContent { e.Ecran() }
+        for ((ouvre, bouton) in listOf("bentest_paquet_1" to "bentest_refaire", "bentest_generer_rapport" to "bentest_rapport_envoyer")) {
+            deuxTouchers(ouvre, bouton)
+            assertEquals("$bouton touched as it opens", 0, e.refaits.size + e.envois)
+            compose.onNodeWithTag(bouton).performTouchInput { click() }
+            compose.waitForIdle()
+            assertEquals("$bouton once read", 1, e.refaits.size + e.envois)
+            e.refaits.clear()
+        }
+    }
+
+    /** A window just closed leaves no touch to what is under it. */
+    @Test
+    fun aWindowClosedLeavesNoTouchToTheHome() {
+        val main = EssaiPaquets.MAIN.take(2)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, main.take(1)), EssaiPaquets.paquet(2, main.drop(1))), EssaiPaquets.tout(main.take(1)))
+        compose.setContent { e.Ecran() }
+        for ((ouvre, ferme) in listOf("bentest_paquet_1" to "bentest_garder", "bentest_generer_rapport" to "bentest_rapport_annuler")) {
+            compose.onNodeWithTag(ouvre).performTouchInput { click() }
+            deuxTouchers(ferme, "bentest_paquet_2")
+            compose.onNodeWithTag(ferme).assertDoesNotExist()
+            compose.onNodeWithTag("bentest_geste").assertDoesNotExist()
+        }
+        toucher("bentest_paquet_2")
+        compose.onNodeWithTag("bentest_geste").assertExists()
+    }
+
     private var essai by androidx.compose.runtime.mutableStateOf<EssaiPaquets?>(null)
 
     /** Retour de la simulation, point 3: the microphone and the notifications asked for by one button, gone once given. */

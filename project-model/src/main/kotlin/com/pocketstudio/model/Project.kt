@@ -906,17 +906,26 @@ data class Mixer(
      * song made by hand, every strip at 0 dB). Left out of the file when empty.
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val startVolumes: List<Float> = emptyList(),
+    /** V2-010: the « Sortie » ([masterDb]) as the assistant left the song, kept with [startVolumes] (null: see [startMaster]). */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val startMasterDb: Float? = null,
     /** Lot E (« Master pro »): the pro master's settings (null: none touched, the master as before). Left out of the file when null. */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val pro: MasterPro? = null,
 ) {
     /** Strip [ch]'s volume as the assistant left it (0 dB without one). */
     fun startVolume(ch: Int): Float = startVolumes.getOrNull(ch) ?: DEFAULT_VOLUME
 
-    /** The volumes as they are now kept as the assistant's ([startVolume]). */
-    fun withStartVolumes(): Mixer = copy(startVolumes = channels.map { it.volume })
+    /**
+     * V2-010: the « Sortie » the song started with: the assistant's, or a new project's. The assistant's songs saved
+     * before it was kept have [startVolumes] alone: theirs is the assistant's usual one.
+     */
+    val startMaster: Float get() = startMasterDb ?: if (startVolumes.isEmpty()) NEW_PROJECT_DB else WizardMix.MASTER_DB
 
-    /** Every strip's volume back to the assistant's (the master's index left alone). */
-    fun atStartVolumes(): Mixer = copy(channels = channels.mapIndexed { i, c -> if (i == MASTER) c else c.copy(volume = startVolume(i)) })
+    /** The volumes as they are now kept as the assistant's ([startVolume], [startMaster]); a gain of 0 dB becomes a new project's ([asNewProject]). */
+    fun withStartVolumes(): Mixer = copy(startVolumes = channels.map { it.volume }, startMasterDb = if (masterDb == 0f) NEW_PROJECT_DB else masterDb)
+
+    /** Every strip's volume and the « Sortie » back to the start's (the master's index in [channels] left alone). */
+    fun atStartVolumes(): Mixer =
+        copy(channels = channels.mapIndexed { i, c -> if (i == MASTER) c else c.copy(volume = startVolume(i)) }, masterDb = startMaster)
 
     /** [masterDb] as a linear gain, for the engine. */
     val masterGain: Float get() = Math.pow(10.0, masterDb / 20.0).toFloat()
@@ -943,6 +952,7 @@ data class Mixer(
         sidechainKey = sidechainKey.takeIf { it in 0 until CHANNELS && it != MASTER } ?: -1,
         musicBus = musicBus?.sanitized(),
         startVolumes = startVolumes.take(CHANNELS).map { v -> v.takeIf { it.isFinite() }?.coerceIn(0f, 1f) ?: DEFAULT_VOLUME },
+        startMasterDb = startMasterDb?.takeIf { it.isFinite() }?.coerceIn(MASTER_MIN_DB, MASTER_MAX_DB),
         pro = pro?.sanitized()?.takeUnless { it.isDefault },
     )
 

@@ -1,1 +1,6 @@
-{}
+{
+  "Un volume, lui, s'enregistre en écoutant tout le morceau.": "音量は、曲全体を聴きながら記録します。",
+  "Les ambiances d'effets toutes prêtes sont en Pro.": "すぐ使えるエフェクトの雰囲気は Pro にあります。",
+  "La dernière place est prise : l'effet ajouté va à la première place libre.": "最後の場所は使用中です。追加したエフェクトは最初の空いている場所に入ります。",
+  "Pose le doigt sur le point et glisse pour triturer le son en direct. Deux touchers : retour au son de départ.": "点に指を置いてすべらせ、音をライブでいじろう。ダブルタップで元の音に戻ります。"
+}

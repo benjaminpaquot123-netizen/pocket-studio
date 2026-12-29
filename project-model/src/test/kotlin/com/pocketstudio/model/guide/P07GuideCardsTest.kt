@@ -186,6 +186,10 @@ class P07GuideCardsTest {
         val low = measured(at(jump, pad.channel, GuideLevels.faderOf(-50f)), mapOf(kick to -10f, pad.key to -60f))
         assertNotNull("measured, and away", GuideFacts.of(low).list.firstOrNull { it.id == "mix.levels" })
         assertEquals(listOf("On n'entend presque plus « Nappe »."), MixTips.of(low).map { it.text })
+        // The kick, which the other tracks are measured against: its own tip first, not theirs.
+        val kickTrack = jump.guideTracks().first { it.key == kick }
+        val lowKick = measured(at(jump, kickTrack.channel, GuideLevels.faderOf(-50f)), mapOf(kick to -60f, pad.key to -19f))
+        assertEquals("low:$kick", MixTips.of(lowKick).first().id)
     }
 
     @Test

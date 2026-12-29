@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
 import com.pocketstudio.ui.PocketStudioTheme
 import com.pocketstudio.model.PackEntry
 import com.pocketstudio.model.PackIndex
@@ -100,6 +101,21 @@ class T1817PacksTest {
             lines.any { it.height > 0f && it.top >= 0f && it.bottom <= height && it.top - row.bottom < 200.dp() && row.top - it.bottom < 200.dp() },
         )
         assertEquals("V2-064 : les autres packs ne disent rien", null, node("library_ready_pack7"))
+    }
+
+    /** V2-064: in the search's offers too, and nothing is then left « À télécharger » above it. */
+    @Test
+    fun readyIsReadInTheSearchsOffersToo() {
+        library()
+        compose.onNodeWithTag("library_search").performScrollTo()
+        compose.onNodeWithTag("library_search").performTextReplacement("Essai 8")
+        compose.onNodeWithTag("library_offer_pack8").performScrollTo()
+        packs = packs.copy(downloading = mapOf("pack8" to 0.5f))
+        compose.waitForIdle()
+        packs = packs.copy(downloading = emptyMap(), installed = (1..8).map(::pack), readyNote = "C'est prêt : le pack « Essai 8 » est sur ton téléphone.")
+        compose.waitForIdle()
+        assertTrue("V2-064 : « C'est prêt » là où était « Télécharger »", node("library_offer_ready_pack8") != null)
+        assertTrue("V2-064 : plus rien « à télécharger » au-dessus", node("library_offers") == null)
     }
 
     /** V2-070: the head says where the sound chosen will go, in its largest words after the title. */

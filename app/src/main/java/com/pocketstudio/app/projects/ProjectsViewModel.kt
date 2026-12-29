@@ -230,7 +230,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         // P-g12: the name typed in « Nom du morceau » first (never twice the same name in the list).
         val typed = NewProjectName.take()
         val named = when {
-            typed != null -> project.copy(name = catalog.freeName(typed))
+            typed != null -> project.copy(name = catalog.freeName(typed, ignoring = replacing))
             project.name.isBlank() || project.name == Project().name -> project.copy(name = catalog.nextName(ignoring = replacing))
             // C18-parcours-08: a second « Remix » is « Remix 2 », as a second example is.
             else -> project.copy(name = catalog.freeName(project.name, ignoring = replacing))

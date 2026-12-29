@@ -84,6 +84,17 @@ class P05NamesTest {
         assertTrue(catalog.copyName("(".repeat(60)).length <= ProjectCatalog.MAX_NAME)
     }
 
+    /** V1-127: signs before the parenthesis, wherever the cut falls: never one closed that was not open, none left open. */
+    @Test
+    fun aParenthesisAfterSignsIsNeverLeftOpenNorInvented() {
+        for (signs in 0..60) for ((open, close) in listOf("(" to ")", " (" to ")", "（" to "）")) {
+            val copy = catalog.copyName("-".repeat(signs) + open + "la version longue de l'été" + close)
+            assertTrue("$signs: $copy", copy.length <= ProjectCatalog.MAX_NAME)
+            assertEquals("$signs: $copy", copy.count { it == '(' }, copy.count { it == ')' })
+            assertEquals("$signs: $copy", copy.count { it == '（' }, copy.count { it == '）' })
+        }
+    }
+
     /** V1-153: the second copy reads in the app's language, in each of them; the saved name stays French. */
     @Test
     fun theSecondCopyIsSaidInTheAppsLanguage() {

@@ -148,9 +148,11 @@ object DefaultNames {
         val start = text.takeWhole(max - 1)
         val words = if (text[start.length].isWhitespace()) start else start.substringBeforeLast(' ', "")
         closed(words).ifEmpty { closed(start) }.ifEmpty { null }?.let { return "$it…" }
-        // All of it is in one parenthesis: its first words, closed again.
+        // Signs only, or all of it in one parenthesis: its first words, closed again when it was open.
         val inside = text.takeWhole(max - 2).trimEnd()
-        return inside.substringBeforeLast(' ', inside) + "…" + (if (text.first() == '（') "）" else ")")
+        val kept = inside.substringBeforeLast(' ', inside)
+        val open = kept.firstOrNull { it in "(（" } ?: return "$kept…"
+        return kept + "…" + (if (open == '（') "）" else ")")
     }
 
     /** [cut] without the parenthesis its end left open, nor what joined it to the words that are gone. */

@@ -418,7 +418,8 @@ object MidiFile {
      * sixteenth, a swung hit or a roll on the step that plays it), every other channel into the piano
      * roll. All of them start on the bar of the file's first event and share one loop of whole bars of
      * the project's time signature (16 bars of 4/4 at most), so the parts stay in time with each other
-     * and none comes back sooner than in the file. A drum note no pad plays is as if it were not there.
+     * and none comes back sooner than in the file. A file of this app comes back at its own place, on
+     * its own length ([Content.steps]), when that is a loop. A drum note no pad plays is as if it were not there.
      * The tempo follows the file when it has one.
      */
     fun importCounted(project: Project, file: Content): Imported {

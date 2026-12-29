@@ -68,4 +68,6 @@ Tête lue la première fois : 33ca37ff8cbb382e73419d33778d3ade2a2f111a
 
 Suite donnée : le fichier `alone` était un journal jetable, supprimé, jamais commité.
 
+Depuis la tête relue : rapport et relecture seulement, aucun code.
+
 Verdict : 0 bloquant, 0 grave

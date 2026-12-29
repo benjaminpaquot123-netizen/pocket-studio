@@ -3,6 +3,7 @@ package com.pocketstudio.app.mixer
 import android.app.Application
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -20,6 +21,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -170,6 +172,32 @@ class P02EffectsTest {
         PlayedCurves.ui = AutomationUi(recording = false)
         compose.waitForIdle()
         assertEquals(0, compose.onAllNodesWithText(tr("● Enregistrement")).fetchSemanticsNodes().size)
+    }
+
+    /** The strip's sheet and the pads' one: the light is there as they open, and still there down at the effects. */
+    @Test
+    fun theRecordingLightStaysWhenTheSheetScrolls() {
+        PlayedCurves.ui = AutomationUi(recording = true)
+        compose.setContent {
+            PocketStudioTheme { Box(Modifier.fillMaxSize()) { Console(BASIC_STRIPS, Project().mixer.channels, { FloatArray(64) }, MixerActions(quick = quick), emptyMap(), {}, {}) } }
+        }
+        compose.waitForIdle()
+        fun light(where: String) {
+            assertEquals(where, 1, compose.onAllNodesWithText(tr("● Enregistrement")).fetchSemanticsNodes().size)
+            compose.onNodeWithText(tr("● Enregistrement")).assertIsDisplayed()
+        }
+        compose.onNodeWithTag("strip_0").performTouchInput { click(Offset(centerX, 4f * density)) }
+        compose.waitForIdle()
+        light("the strip's sheet as it opens")
+        compose.onNodeWithTag("send_0_0").performScrollTo()
+        compose.waitForIdle()
+        light("the strip's sheet at its foot")
+        compose.onNodeWithTag("strip_pads_0").performScrollTo().performClick()
+        compose.waitForIdle()
+        light("the pads' sheet as it opens")
+        compose.onNodeWithTag("send_${Mixer.padChannel(0)}_0").performScrollTo()
+        compose.waitForIdle()
+        light("the pads' sheet at its foot")
     }
 
     @Test

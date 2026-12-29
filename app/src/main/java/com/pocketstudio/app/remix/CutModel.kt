@@ -339,16 +339,15 @@ class CutModel(
         private set
     val canRedo: Boolean get() = redoCount > 0
 
-    /** V2-020: the user's gestures so far (a cut, a move, ↶, ↷): the bars tell the last one made here from the song's ([CutHand]). */
-    internal var gesture = 0
-        private set
-
-    /** V2-020: where the last step of ↶, and the next of ↷, stand among the project's own ([CutHand]). */
-    internal val lastMark: CutMark? get() = history.lastOrNull()?.mark
-    internal val nextMark: CutMark? get() = future.lastOrNull()?.mark
+    /**
+     * V2-020: where the last step of ↶, and the next of ↷, stand among the project's own ([CutHand]). The bars that read
+     * them are drawn again at each step, even one that leaves the project alone (a song of the library cut apart).
+     */
+    internal val lastMark: CutMark? get() = if (undoCount == 0 || unmarked) null else history.lastOrNull()?.mark
+    internal val nextMark: CutMark? get() = if (redoCount == 0) null else future.lastOrNull()?.mark
 
     /** A step was just made (or made again) and nobody has told where it stands yet. */
-    internal var unmarked = false
+    internal var unmarked by mutableStateOf(false)
         private set
 
     internal fun markLast(mark: CutMark?) {
@@ -504,7 +503,6 @@ class CutModel(
         undoCount = history.size
         future.clear()
         redoCount = 0
-        gesture++
         unmarked = true
     }
 
@@ -861,7 +859,6 @@ class CutModel(
             undoCount = history.size
             future.addAll(redoBefore)
             redoCount = future.size
-            gesture--
             unmarked = false
             cuts = was.cuts
             follow = was.follow
@@ -929,7 +926,6 @@ class CutModel(
 
     /** The stem of [step] as it was, in view (see [undo]). */
     private fun back(step: Step) {
-        gesture++
         refused = null
         val before = step.cuts
         val followed = step.follow

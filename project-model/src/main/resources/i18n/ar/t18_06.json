@@ -1,1 +1,7 @@
-{}
+{
+  "Partage annulé.": "أُلغيت المشاركة.",
+  "La courbe de l'effet remplacé part aussi (Annuler la rend).": "منحنى المؤثر المستبدَل يُحذف أيضًا (التراجع يعيده).",
+  "Les courbes des effets remplacés partent aussi (Annuler les rend).": "منحنيات المؤثرات المستبدَلة تُحذف أيضًا (التراجع يعيدها).",
+  "Ambiance posée : la courbe de l'effet remplacé est partie.": "وُضع الجو: حُذف منحنى المؤثر المستبدَل.",
+  "Ambiance posée : les courbes des effets remplacés sont parties.": "وُضع الجو: حُذفت منحنيات المؤثرات المستبدَلة."
+}

@@ -107,11 +107,12 @@ internal fun RhythmViewModel.editAutomationLaneBody(index: Int, key: String?, tr
     if (!was.drawsNothing(project.value.scene)) giveKnobBackIfEmpty(index, mixerToo = true)
 }
 
-internal fun RhythmViewModel.addAutomationBody(target: AutoTarget) {
+/** A new curve on [target], over the whole part; [loopSteps]: its own length, 0 the drums' ([AutomationLane.loopSteps]). */
+internal fun RhythmViewModel.addAutomationBody(target: AutoTarget, loopSteps: Int = 0) {
     if (!target.isValid || project.value.automation.size >= AutomationLane.MAX_LANES || project.value.automation.any { it.target == target }) return
     // A volume is moved along the song (louder at the start, a fade at the end), not every loop.
     val song = target.kind == AutoTarget.VOLUME && project.value.song.isNotEmpty()
-    val lane = if (song) AutomationLane(target, mode = AutomationLane.SONG) else AutomationLane(target)
+    val lane = if (song) AutomationLane(target, mode = AutomationLane.SONG) else AutomationLane(target, loopSteps = loopSteps)
     session.edit { p -> p.copy(automation = p.automation + lane) }
     pushAutomation()
 }

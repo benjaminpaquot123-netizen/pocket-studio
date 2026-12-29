@@ -47,10 +47,10 @@ internal fun RhythmViewModel.unmuteChannelsBody(chs: List<Int>) {
 
 // --- Mode simple « Mix » ------------------------------------------------------------------
 
-/** « ↺ Tout à zéro »: every strip back to the assistant's level (0 dB in a song made by hand), one undo step. */
+/** « ↺ Tout à zéro »: every strip back to the assistant's level (0 dB in a song made by hand), the « Sortie » to its start too (V2-010), one undo step. */
 internal fun RhythmViewModel.resetMixLevelsBody() {
     val p = project.value
-    if (p.mixer.atStartVolumes().channels == p.mixer.channels) return
+    if (p.mixer.atStartVolumes() == p.mixer) return
     session.edit { it.copy(mixer = it.mixer.atStartVolumes()) }
     pushMixer()
     saidDone(tr("Volumes remis au départ."))  // T17-41

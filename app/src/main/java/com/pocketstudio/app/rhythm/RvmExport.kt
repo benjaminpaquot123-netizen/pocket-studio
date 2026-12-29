@@ -227,6 +227,10 @@ internal fun RhythmViewModel.exportWavBody() {
     startExport(cardExportSettings(project.value), share = false)
 }
 
+/** V1-246: the Mode simple has no « Structure »: its song area is « Mon morceau ». */
+private fun RhythmViewModel.emptySongError(): String =
+    if (simpleMode()) tr("Le morceau est vide : ajoute des parties dans « Mon morceau ».") else tr("Le morceau est vide : ajoute des parties dans Structure.")
+
 /** Renders with [settings] (the card's, or « Partager mon morceau »'s with [share]). */
 internal fun RhythmViewModel.startExport(settings: ExportUi, share: Boolean) {
     if (!NativeEngine.isAvailable || stillEnding(share) || running != null || exportJobLive) return
@@ -248,7 +252,7 @@ internal fun RhythmViewModel.startExport(settings: ExportUi, share: Boolean) {
     val shown = _export.value.copy(sharing = share)
     val song = settings.what == ExportWhat.Song || (settings.what == ExportWhat.Stems && p.song.isNotEmpty())
     if (settings.what == ExportWhat.Song && p.song.isEmpty()) {
-        _export.value = shown.copy(error = tr("Le morceau est vide : ajoute des parties dans Structure."), files = emptyList())
+        _export.value = shown.copy(error = emptySongError(), files = emptyList())
         return
     }
     // One length for every export path (song, part or selection, loop; fade or tail): ExportSpan.
@@ -401,8 +405,8 @@ internal fun RhythmViewModel.startExport(settings: ExportUi, share: Boolean) {
                     seconds = report?.seconds ?: measured?.second
                     proReport = report
                     loss = report?.takeIf { it.driveDb != 0.0 }?.lossDb
-                    // S5: the live target settles on the drive the whole song needed.
-                    report?.takeIf { p.mixVersion >= Project.MIX_V2 && it.loudLufs != null && settings.what == ExportWhat.Song }
+                    // S5: the live target settles on the drive the whole song needed (C18-rythme-83: never on one part's).
+                    report?.takeIf { p.mixVersion >= Project.MIX_V2 && it.loudLufs != null && settings.what == ExportWhat.Song && !settings.pro.ranged }
                         ?.let {
                             liveDriveAim = loudnessAim(p)
                             if (liveDriveAim == loudnessAim(project.value)) giveKnownDrive(p, it.driveDb.toFloat(), knownLevelOf(p, it))
@@ -580,6 +584,9 @@ internal fun RhythmViewModel.startExport(settings: ExportUi, share: Boolean) {
             exportHold?.end()
             padSamples.hold(emptyList(), p.tempoBpm)
             afterRender()
+            // Over, and not cancelled (that gave them back already): the name given stays, the one typed has served.
+            shareKept.rename = null
+            shareKept.typed = null
             exportCancelled = false
             exportJob = null
             com.pocketstudio.app.export.ExportRun.end(ending)
@@ -588,6 +595,8 @@ internal fun RhythmViewModel.startExport(settings: ExportUi, share: Boolean) {
 }
 
 internal fun RhythmViewModel.cancelExportBody() {
+    // V2-044: a share stopped is said; Mix's own export, or nothing left to stop, is not one.
+    val share = _export.value.sharing && (_export.value.running || exportJobLive || shareWaiting)
     exportCancelled = true
     running?.cancel()
     // Lot 1: whatever step it is in (waiting for the sounds, between two steps), the export stops now.
@@ -596,4 +605,8 @@ internal fun RhythmViewModel.cancelExportBody() {
     // (its files deleted, no share menu). A run with no job left (it died) is let go too.
     _export.value = if (!exportJobLive && !_takeSaving.value) _export.value.copy(running = false, stage = null, sharing = false)
     else _export.value.copy(sharing = false)
+    if (share) {
+        giveShareNameBack()
+        _notice.value = tr("Partage annulé.")
+    }
 }

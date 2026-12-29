@@ -11,6 +11,7 @@ import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.partAtStep
 import com.pocketstudio.model.insertAt
 import com.pocketstudio.model.partSpans
+import com.pocketstudio.model.sceneSteps
 import com.pocketstudio.model.settingOf
 import com.pocketstudio.model.i18n.tr
 
@@ -124,6 +125,17 @@ private fun RhythmViewModel.drumLoopStep(target: AutoTarget): Int {
 }
 
 /**
+ * V2-116: the length of the curve a gesture makes: the part heard's (the song's at [songStep], else the one on screen)
+ * where it is longer than its drums, up to what a curve holds; 0 = the drums' length, as before.
+ */
+private fun RhythmViewModel.gestureLoopSteps(songStep: Int): Int {
+    val p = project.value
+    val heard = p.song.getOrNull(p.partAtStep(songStep))?.scene ?: p.scene
+    val drums = p.allScenes.getOrNull(heard)?.drums?.steps ?: return 0
+    return p.sceneSteps(heard).coerceAtMost(AutomationLane.STEPS).takeIf { it > drums } ?: 0
+}
+
+/**
  * A gesture on [target] recorded at pattern [step] (song lanes: on the bar of [songStep], the
  * engine's song position): into its lane, made when there is none yet.
  */
@@ -135,7 +147,7 @@ internal fun RhythmViewModel.recordGestureBody(target: AutoTarget, value: Float,
             sayOnce(tr("%d réglages bougent déjà : retires-en un dans Mix pour en automatiser un autre.", AutomationLane.MAX_LANES))
             return
         }
-        addAutomation(target)
+        addAutomationBody(target, gestureLoopSteps(songStep))
         index = project.value.automation.indexOfFirst { it.target == target }
     }
     // A song curve records on the bar the song is at.

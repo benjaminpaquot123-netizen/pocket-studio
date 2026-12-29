@@ -54,12 +54,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.analysis.drawSpectrumBackdrop
 import com.pocketstudio.app.help.Glossary
+import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.Channel
 import com.pocketstudio.model.FxPresets
 import com.pocketstudio.model.Macros
 import com.pocketstudio.model.SoundKind
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.matchingFx
+import com.pocketstudio.model.withFx
 import com.pocketstudio.ui.HelpDot
 import com.pocketstudio.ui.Knob
 import com.pocketstudio.ui.KnobColors
@@ -113,9 +115,16 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
     // C18-rythme-390: an ambience puts its own reverb and echo too, so a send above zero asks as well. Nothing in the
     // project tells a send set by hand from one the assistant put: the question is asked for both, its words fit both.
     val sendsSet = current == null && channel.sends.any { it > 0f }
+    // V2-030: the curves drawn on an effect the ambience [id] replaces leave with it (Project.withoutStaleInsertLanes): said before.
+    val curvesGone: (String) -> Int = { id ->
+        val after = FxPresets.byId(id)?.let(channel::withFx)
+        if (after == null) 0 else PlayedCurves.ui?.lanes.orEmpty().count { (t) ->
+            t.kind == AutoTarget.INSERT_PARAM && t.ch == ch && channel.inserts.getOrNull(t.slot)?.type != after.inserts.getOrNull(t.slot)?.type
+        }
+    }
     // C18-rythme-391: the ambience already lit, touched again, is left as it is (put again, it lost the parts ticked for it).
     val choose: (String) -> Unit = { id ->
-        if (id != current?.id) { if (effectsSet || sendsSet) pending = id else actions.applyFx(ch, id) }
+        if (id != current?.id) { if (effectsSet || sendsSet || curvesGone(id) > 0) pending = id else actions.applyFx(ch, id) }
     }
     pending?.let { id ->
         com.pocketstudio.ui.ScaledAlertDialog(
@@ -123,8 +132,15 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
             modifier = Modifier.testTag("fx_overwrite"),
             title = { Text(tr("Remplacer tes effets ?")) },
             text = {
-                Text(if (effectsSet) tr("Cette ambiance remplace les effets que tu as réglés sur cette piste.")
-                else tr("Cette ambiance remplace la réverbe et l'écho de cette piste."))
+                Text(listOfNotNull(
+                    if (effectsSet) tr("Cette ambiance remplace les effets que tu as réglés sur cette piste.")
+                    else if (sendsSet) tr("Cette ambiance remplace la réverbe et l'écho de cette piste.") else null,
+                    when (curvesGone(id)) {
+                        0 -> null
+                        1 -> tr("La courbe de l'effet remplacé part aussi (Annuler la rend).")
+                        else -> tr("Les courbes des effets remplacés partent aussi (Annuler les rend).")
+                    },
+                ).joinToString(" "))
             },
             confirmButton = {
                 TextButton(onClick = { pending = null; actions.applyFx(ch, id) }, modifier = Modifier.testTag("fx_overwrite_ok")) { Text(tr("Remplacer")) }

@@ -16,4 +16,6 @@ Deux relectures par des sous-agents neufs, en lecture seule, sans lancer de test
 
 Tous sont laissés et écrits au rapport, « Laissé, à trier », avec fichier et lignes.
 
+Après cette relecture, seuls le rapport et les décisions ont bougé (mots du portail, chemin de S-67-5).
+
 Verdict : 0 bloquant, 0 grave

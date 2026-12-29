@@ -1709,6 +1709,8 @@ private fun Grid(
                                 var moved = false
                                 var drawnAside = false
                                 var drawnUp = false
+                                var dx = 0f
+                                var dy = 0f
                                 var delta = 0 to 0
                                 // The block stops at the loop's ends and the keyboard's: its notes keep their gaps.
                                 val moving = if (found in selection) selection else setOf(found)
@@ -1719,9 +1721,9 @@ private fun Grid(
                                     // A second finger: a pinch (É8), the selection stays where it was.
                                     if (event.changes.count { it.pressed } > 1) { groupMove = null; return@awaitEachGesture }
                                     val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                                    val dx = change.position.x - down.position.x
-                                    val dy = change.position.y - down.position.y
-                                    // Read when the finger lifts too: moved quickly, then held still, it sends nothing more.
+                                    if (change.pressed) { dx = change.position.x - down.position.x; dy = change.position.y - down.position.y }
+                                    // Read when the finger lifts too (moved quickly, then held still, it sends nothing more), from
+                                    // where it last moved: the view may have scrolled under it since.
                                     if (!moved && leaves(dx, dy, change.uptimeMillis - down.uptimeMillis)) moved = true
                                     if (moved) {
                                         if (abs(dx) > slop && abs(dx) >= abs(dy)) drawnAside = true
@@ -1863,16 +1865,18 @@ private fun Grid(
                             var wentAside = false
                             var drawnAside = false
                             var drawnUp = false
+                            var dx = 0f
+                            var dy = 0f
                             var result = note
                             while (true) {
                                 val event = awaitPointerEvent()
                                 // A second finger: a pinch (É8), the note stays where it was.
                                 if (event.changes.count { it.pressed } > 1) { drag = null; return@awaitEachGesture }
                                 val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                                val dx = change.position.x - down.position.x
-                                val dy = change.position.y - down.position.y
+                                if (change.pressed) { dx = change.position.x - down.position.x; dy = change.position.y - down.position.y }
                                 // The tutorial waits for a dotted note: the usual reach, a touch there is for writing it. The
-                                // end of a note only goes aside. Read when the finger lifts too (moved quickly, then held still).
+                                // end of a note only goes aside. Read when the finger lifts too (moved quickly, then held still),
+                                // from where it last moved: the view may have scrolled under it since.
                                 val heldMs = if (keepStill) 0L else change.uptimeMillis - down.uptimeMillis
                                 if (!moved && (leaves(dx, dy, 0L) || leaves(dx, if (nearEnd) 0f else dy, heldMs))) moved = true
                                 if (moved) {

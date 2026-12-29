@@ -217,5 +217,8 @@ class T1814PanneauTest {
                 if (nodes("tuto_text").isEmpty()) click("tuto_fold")
             }
         }
+        // Folded, they are one touch away: never gone.
+        if (nodes("wizard_plain_words").isEmpty()) click("tuto_text_more")
+        assertTrue("« Lire la suite » shows the definitions", nodes("wizard_plain_words").any { it.size.height > 0 })
     }
 }

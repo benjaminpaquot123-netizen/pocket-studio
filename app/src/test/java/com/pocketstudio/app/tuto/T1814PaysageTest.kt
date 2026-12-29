@@ -3,6 +3,7 @@ package com.pocketstudio.app.tuto
 import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
@@ -65,16 +66,16 @@ class T1814PaysageTest {
     }
 
     /** The techno course at [current], every step before it done in the song. */
-    private fun at(current: String, level: TutoLevel, letters: Float) {
+    private fun at(current: String, level: TutoLevel, letters: Float, style: String = "techno") {
         RuntimeEnvironment.setFontScale(letters)
         TutoTestHooks.kitOffer = false
-        val target = TutoTarget.of("techno")!!
-        val done = TutoCourse.of("techno")!!.chaptersFor(level).flatMap { it.steps }.takeWhile { it.id != current }
+        val target = TutoTarget.of(style)!!
+        val done = TutoCourse.of(style)!!.chaptersFor(level).flatMap { it.steps }.takeWhile { it.id != current }
         h.start(simple = level == TutoLevel.Facile, build = {
             var p = target.blank()
             for (s in done) if (!TutoChecks.done(s, p, target)) p = TutoChecks.show(s, p, target) ?: p
             session.edit { p }
-            PrefsTutoStore(h.app).save(projectId, TutoProgress("techno", level, done = done.map { it.id }.toSet(), current = current))
+            PrefsTutoStore(h.app).save(projectId, TutoProgress(style, level, done = done.map { it.id }.toSet(), current = current))
         })
         repeat(20) { tick() }
     }
@@ -236,6 +237,84 @@ class T1814PaysageTest {
         assertTrue("the next volume is named: $next", next != null && next.first != 5)
         assertTrue("the line names it", compose.onAllNodes(androidx.compose.ui.test.hasText(next!!.second, substring = true) and
             androidx.compose.ui.test.hasAnyAncestor(androidx.compose.ui.test.hasTestTag("tuto_panel")), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+    }
+
+    private fun lower(ch: Int) = compose.runOnIdle { h.vm.session.edit { it.copy(mixer = it.mixer.copy(channels = it.mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(volume = c.volume * 0.7f) else c })) } }
+
+    /** The mixer's page: what scrolls up and down around the fader [tag]. */
+    private fun page(tag: String) = generateSequence(nodes(tag).first().parent) { it.parent }.first {
+        it.config.contains(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange) && it.config.contains(androidx.compose.ui.semantics.SemanticsActions.ScrollBy)
+    }
+    private fun pageAt(tag: String) = page(tag).config[androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange].value()
+
+    /** Fresh review, 1: a volume lowered, the page went by itself to the next one, the finger maybe still down. */
+    @Test fun theLineGoingOnLeavesThePageWhereItIs() {
+        at("levels", TutoLevel.Pro, 1f)
+        if (!has("tuto_do")) click("tuto_fold")
+        click("tuto_do")
+        repeat(30) { tick() }
+        lower(5)
+        repeat(8) { tick() }
+        val here = pageAt("volume_5")
+        val strip = TutoHints.strip
+        repeat(25) { tick() }
+        assertTrue("the line went on", TutoHints.stripNamed?.first != 5)
+        assertEquals("the page did not move", here, pageAt("volume_5"), 1f)
+        assertEquals("nor anything ringed anew", strip, TutoHints.strip)
+        assertTrue("no ring comes by itself", !has("tuto_spot_said"))
+    }
+
+    /** Fresh review, 1: the tab changed right after the volume, the tutorial brought the Mix back. */
+    @Test fun theLineGoingOnDoesNotBringTheMixBack() {
+        at("levels", TutoLevel.Pro, 1f)
+        if (!has("tuto_do")) click("tuto_fold")
+        click("tuto_do")
+        lower(5)
+        tick()
+        val away = compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("another tab") { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag)?.startsWith("tab_") == true && it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Selected) == false })
+        away.onFirst().performClick()
+        repeat(5) { tick() }
+        assertTrue("the Mix is left", !has("volume_5"))
+        repeat(30) { tick() }
+        assertTrue("the Mix does not come back by itself", !has("volume_5"))
+    }
+
+    /** Fresh review, 2: the page moved by the user, then the panel folded or unfolded: it stays where they put it. */
+    @Test fun thePageMovedByTheUserStaysWhenThePanelChanges() {
+        at("levels", TutoLevel.Pro, 1f)
+        if (!has("tuto_do")) click("tuto_fold")
+        click("tuto_do")
+        repeat(30) { tick() }
+        assertTrue("the page came down to the fader", pageAt("volume_5") > 20f)
+        compose.runOnIdle { page("volume_5").config[androidx.compose.ui.semantics.SemanticsActions.ScrollBy].action!!.invoke(0f, -pageAt("volume_5")) }
+        repeat(10) { tick() }
+        assertEquals("moved back up", 0f, pageAt("volume_5"), 1f)
+        click("tuto_fold")
+        repeat(10) { tick() }
+        assertEquals("the panel unfolded", 0f, pageAt("volume_5"), 1f)
+        // Asked again, it comes again.
+        click("tuto_do")
+        repeat(20) { tick() }
+        wholeOverThePanel("volume_5", "« Y aller » again")
+    }
+
+    /** Fresh review, 5: a pad's volume in the Mode simple's Mix (« baisse le Clap ») was not found. */
+    @Test fun thePadsVolumeIsOverTheFoldedPanel() {
+        at("levels", TutoLevel.Facile, 1f, "acid_techno")
+        if (!has("tuto_do")) click("tuto_fold")
+        click("tuto_do")
+        lower(TutoHints.strip!!)
+        repeat(20) { tick() }
+        if (!has("tuto_do")) click("tuto_fold")
+        click("tuto_do")
+        repeat(20) { tick() }
+        val ch = TutoHints.strip!!
+        assertTrue("the next one is a pad: $ch", com.pocketstudio.model.Mixer.isPad(ch))
+        val tag = "mix_pad_fader_${ch - com.pocketstudio.model.Mixer.padChannel(0)}"
+        wholeOverThePanel(tag, "the Clap's volume")
+        // What the page is brought to and « Montre-moi »'s finger slides on: its fader, not its whole strip.
+        val view = nodes(tag).first().root as android.view.View
+        assertEquals(tag, com.pocketstudio.app.learn.stripFader(view, "mix_strip_$ch")?.config?.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag))
     }
 
     /** Second seat a, screens 92 to 95: « Montre-moi » wrote bars 2 to 4 out of sight, the roll left on bar 1. */

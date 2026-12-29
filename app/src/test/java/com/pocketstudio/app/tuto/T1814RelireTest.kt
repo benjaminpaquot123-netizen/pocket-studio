@@ -93,4 +93,18 @@ class T1814RelireTest {
             assertTrue("$style $level: past the last step, the end's card", c.ui.value!!.endShown && c.ui.value!!.open)
         }
     }
+
+    /** Fresh review, 10: another level opened while reading again, not finished there: it is no reading again. */
+    @Test
+    fun anotherLevelNotFinishedIsNotReadAgain() {
+        val c = finished("techno", TutoLevel.Facile)
+        c.goTo(0)
+        idle()
+        assertTrue(c.ui.value!!.rereading)
+        c.setLevel(TutoLevel.Pro)
+        idle()
+        val u = c.ui.value!!
+        assertFalse("Pro has steps left", u.finished)
+        assertFalse("nothing is read again there", u.rereading)
+    }
 }

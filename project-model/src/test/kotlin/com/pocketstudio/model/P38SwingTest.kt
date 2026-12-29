@@ -161,4 +161,36 @@ class P38SwingTest {
         }
         assertEquals("said for $said of 150", true, said <= 3)
     }
+
+    /** The steps of the kick, of the snare and of the hats once a file of these ticks is imported, and whether a swing is said. */
+    private fun beat(kick: List<Int>, snare: List<Int>, hats: List<Int> = emptyList()): Pair<List<List<Int>>, Boolean> {
+        val hits = kick.map { P38Midi.hit(it) } + snare.map { P38Midi.hit(it, 38) } + hats.map { P38Midi.hit(it, 42) }
+        val imported = P38Midi.foreign(*hits.toTypedArray())
+        return P38Midi.run { listOf(36, 38, 42).map { imported.project.on(MidiFile.padFor(it)!!) } } to imported.swingLeft
+    }
+
+    /** S-91-1: a straight beat, all of it well ahead: every hit keeps its step, the first ones cut by the file's start or not. */
+    @Test
+    fun aStraightBeatWellAheadKeepsItsSteps() {
+        val eighths = (0..15 step 2).toList()
+        for (ahead in 6..10) for (start in listOf(0, 384)) {
+            fun played(steps: List<Int>) = steps.map { (start + it * 24 - ahead).coerceAtLeast(0) }
+            val said = beat(played(listOf(0, 7, 8)), played(listOf(4, 12)), played(eighths))
+            assertEquals("$ahead ahead from $start", listOf(listOf(0, 7, 8), listOf(4, 12), eighths) to false, said)
+        }
+    }
+
+    /** S-91-1: five straight notes by an uneven hand, late or ahead as a whole: too few to move their steps. */
+    @Test
+    fun aFewStraightNotesByHandKeepTheirSteps() {
+        assertEquals(listOf(listOf(0, 6, 8), listOf(4, 12)), beat(listOf(389, 535, 578), listOf(482, 680)).first.take(2))
+        val hand = Random(38)
+        for (off in listOf(-6, -4, 4)) {
+            val wrong = (1..200).count {
+                fun played(vararg steps: Int) = steps.map { 384 + it * 24 + off + Math.round(hand.nextGaussian() * 2).toInt() }
+                beat(played(0, 6, 8), played(4, 12)).first.take(2) != listOf(listOf(0, 6, 8), listOf(4, 12))
+            }
+            assertEquals("$wrong of 200 wrong at $off", true, wrong <= 6)
+        }
+    }
 }

@@ -181,3 +181,17 @@ Tri fait par script sur l'historique, puis à la main pour (c). Limite : le scri
 - **Toujours ouverts, non réparés par ce paquet** : C18-remix-35 et C18-rythme-423 (tests retirés par `a9fe88c` et `be57cc6`).
 - Pas encore joués : une partie des rejeux de (b), et les tests neufs de `23cc847`, `5ccf7e0`, `2522f0e`, `3d4cfef`, `b96f668` sur l'ancien code. Ils se jouent pendant la CI ; un vrai rouge y vaut un rouge de pré-vol.
 - `prevol-controles` : **rouge** sur `8023f37264`, un seul test, `test_porte_large.py` `Sentence2.test_traces_stopped_by_the_keyboard_or_a_closed_terminal_start_again_alone` (0 au lieu de 129). Cause : le lancement, pas le paquet. TRAIN-A l'avait lancé sous `nohup`, qui fait ignorer le signal HUP à tout ce qu'il démarre ; ce test vérifie l'arrêt sur HUP. Preuve, même commit, ce test seul : vert sans `nohup`, rouge avec. Rejoué sans `nohup`, sans toucher au test. **Règle proposée** : ne jamais lancer un morceau de la porte sous `nohup`.
+
+## Clôture : CI et rejeux, 2026-12-25 (15:15Z), écrite sur `eq/paquet-52-preuves`
+
+Cette branche ne porte que des documents. L'entrée vise `78733ee77ac67602548a89b56eef3e93e8193913` exactement ; ces preuves se rangent après elle.
+
+- **CI 1246 (run 51773250762) verte sur `78733ee77`, 24 travaux sur 24.** 871 captures périmées (la fiche disait 859), elles ne bloquent pas. Aucun lot décroché.
+- **Rejeux finis, aucun vrai rouge** : aucun test vert avant une réparation et rouge après elle.
+- Vrai juge : 1192 écarts sur l'intégration de départ, **1219** sur `78733ee77`, **1194** avec les preuves de cette branche.
+- **Des 174 : 50 prouvés, 124 non prouvés, 0 rouge.** 25 étaient prouvés sur la tête du paquet, 25 le sont en plus ici. Les 124 : 105 de (b), 16 de (c), 3 de (d).
+- Rejoués sans rouge sur le parent, donc **non prouvés** : `28257ea` `98a35d6` `7297aa2` `feefdfb` `e9773e7` `b33bca7` `4dae2bf` `20c5cca` `8adbcd6` `d80d04e` `ffe807f` `76555e9` `c0b3b61` `217f9d5` `8810f21` `2d15b27` `ff0b2ed` `21a936c` `a87a7d5` `04a3eff`, et avant la CI `2522f0e` `3d4cfef` `5e4309a` `7c0dbe5` `b96f668`.
+- Rouge vu puis vert, mais refusé par le juge : `b86eca8` (`C18t43ShellTest#aTrackThatRecordsIsNotDeletedWithoutAQuestion`) et `062333f` (1 test). Ils restent dans les non prouvés.
+- `e71e068` : son parent ne compile pas (`AppRoot.kt:2530`), pas prouvable par ce chemin.
+- Tests neufs joués sur l'ancien code : rouges pour `23cc847` (3) et `b96f668` (1), rangés dans `rouges-constates/`, que le juge ne solde pas ; **pas de rouge** pour `5ccf7e0`, `2522f0e` et `3d4cfef`, dont les tests ne montrent donc pas le défaut.
+- Toujours ouverts, non réparés par ce paquet : C18-remix-35 et C18-rythme-423. Arabe et polonais pas relus par un natif.

@@ -1,0 +1,3 @@
+parent: 4ae2f32e21cef0d9b0a2b03765d77f42feba1ca0
+test: C18t23RefairePisteTest#redoRecordsOnTheTrackOfTheTake
+rejoué : 2026-12-25, worktree jetable détaché à 4ae2f32e2, gradle-file.sh : « java.lang.AssertionError: the new take is not on the first one's track, it went to the other ([67], before []) expected:<[67]> but was:<[]> » ; vert.xml : le même test sur 13d59b5b5

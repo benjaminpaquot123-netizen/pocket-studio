@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.C18t23LiveNoteTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-25T11:20:04.908Z" hostname="vm" time="0.483">
+  <properties/>
+  <testcase name="aKeyHeldOverALaunchStaysInItsBrick" classname="com.pocketstudio.app.rhythm.C18t23LiveNoteTest" time="0.254"/>
+  <testcase name="aKeyHeldGoesInItsBrick" classname="com.pocketstudio.app.rhythm.C18t23LiveNoteTest" time="0.226"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

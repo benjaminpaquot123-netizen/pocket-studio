@@ -97,8 +97,8 @@ class RepRestesFilOnePassTest {
 
     private fun idle(ms: Long) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
 
-    /** The bars played (at most 6) by one pass of the part open, one bar long, [gesture] made in its middle. */
-    private fun barsPlayed(gesture: (RhythmViewModel) -> Unit): Int {
+    /** The bars played (at most 6) by one pass of the part open, one bar long unless [before] changes it, [gesture] made in its first bar. */
+    private fun barsPlayed(before: (RhythmViewModel) -> Unit = {}, gesture: (RhythmViewModel) -> Unit): Int {
         File(app.filesDir, "projects").deleteRecursively()
         NativeEngine.sink = engine
         val vm = RhythmViewModel(app)
@@ -106,6 +106,7 @@ class RepRestesFilOnePassTest {
         idle(100)
         vm.toggleHit(0, 0)
         vm.setSongLoops(false)
+        before(vm)
         vm.toggleWholeSong()
         assertTrue("it plays", vm.transport.value.playing)
         idle(1_000)
@@ -131,6 +132,31 @@ class RepRestesFilOnePassTest {
         it.addNote(com.pocketstudio.model.Note(0, 24, 60))
         it.setNoteClipSteps(32)
         assertEquals("the part is two bars long", 32, it.project.value.sceneSteps(it.project.value.scene))
+    })
+
+    /** A part of one bar and one of four, the part [last] picked last: « Annuler » shows the other one again. */
+    private fun twoParts(vm: RhythmViewModel, last: Int) {
+        vm.duplicateScene()
+        vm.setDrumBars(4)
+        vm.selectScene(1 - last)
+        vm.selectScene(last)
+        assertEquals("no song", 0, vm.project.value.song.size)
+        assertEquals(listOf(16, 64), listOf(0, 1).map { vm.project.value.sceneSteps(it) })
+        assertEquals(last, vm.project.value.scene)
+    }
+
+    /** « Annuler » the choice of the part, while it plays: the part heard still plays whole, and only once. */
+    @Test
+    fun undoingThePickOfALongPartPlaysItWhole() = assertEquals(4, barsPlayed({ twoParts(it, last = 1) }) { it.undo() })
+
+    @Test
+    fun undoingThePickOfAShortPartStopsAtItsEnd() = assertEquals(1, barsPlayed({ twoParts(it, last = 0) }) { it.undo() })
+
+    /** The same, then the length of the part heard changes: the end still follows that part. */
+    @Test
+    fun aLengthChangedAfterTheUndoIsFollowed() = assertEquals(2, barsPlayed({ twoParts(it, last = 1) }) {
+        it.undo()
+        it.setDrumBars(2)
     })
 
     private companion object {

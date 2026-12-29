@@ -1,0 +1,16 @@
+{
+  "Ses crêtes sont déjà trop hautes pour monter jusqu'à la cible.": "I suoi picchi sono già troppo alti per salire fino all'obiettivo.",
+  "Pour t'en approcher : baisse un peu les graves, puis refais le fichier.": "Per avvicinarti: abbassa un po' i bassi, poi rifai il file.",
+  "Le M4A est un peu baissé pour ne pas grésiller : choisis WAV pour t'approcher de la cible.": "L'M4A è un po' più basso per non gracchiare: scegli WAV per avvicinarti all'obiettivo.",
+  "Le mix est trop doux pour atteindre la cible : monte le volume général, puis refais le fichier.": "Il mix è troppo debole per raggiungere l'obiettivo: alza il volume generale, poi rifai il file.",
+  "Volume visé : %1$s, %2$s": "Volume obiettivo: %1$s, %2$s",
+  "Après la dernière mesure, le fichier laisse le son s'éteindre : 10 s de plus au maximum.": "Dopo l'ultima battuta, il file lascia spegnere il suono: al massimo 10 s in più.",
+  "Le fondu baisse le son à la fin : la boucle ne s'enchaînera pas. Pour qu'elle tourne, choisis « Aucun ».": "Il fade out abbassa il suono alla fine: il loop non si ripeterà senza stacchi. Per farlo girare, scegli “Nessuno”.",
+  "Piste par piste, il n'y a pas de fondu de fin.": "Traccia per traccia non c'è fade out.",
+  "Le rapport mesure le morceau entier : il n'y en a pas piste par piste.": "Il rapporto misura il brano intero: traccia per traccia non c'è.",
+  "Créer le fichier des mesures %1$d à %2$d": "Crea il file delle battute da %1$d a %2$d",
+  "Créer le fichier de la mesure %d": "Crea il file della battuta %d",
+  "Créer le fichier de la partie %d": "Crea il file della parte %d",
+  "Un appel ou une autre appli utilise le son : réessaie après.": "Una chiamata o un'altra app sta usando l'audio: riprova dopo.",
+  "Ce fichier n'est plus sur le téléphone.": "Questo file non è più sul telefono."
+}

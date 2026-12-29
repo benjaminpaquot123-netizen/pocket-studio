@@ -1,0 +1,16 @@
+{
+  "Ses crêtes sont déjà trop hautes pour monter jusqu'à la cible.": "Szczyty są już zbyt wysokie, żeby podnieść głośność do celu.",
+  "Pour t'en approcher : baisse un peu les graves, puis refais le fichier.": "Żeby się zbliżyć: ścisz trochę basy, a potem utwórz plik ponownie.",
+  "Le M4A est un peu baissé pour ne pas grésiller : choisis WAV pour t'approcher de la cible.": "M4A jest trochę ściszony, żeby nie trzeszczał: wybierz WAV, żeby zbliżyć się do celu.",
+  "Le mix est trop doux pour atteindre la cible : monte le volume général, puis refais le fichier.": "Miks jest za cichy, żeby osiągnąć cel: podnieś głośność główną, a potem utwórz plik ponownie.",
+  "Volume visé : %1$s, %2$s": "Głośność docelowa: %1$s, %2$s",
+  "Après la dernière mesure, le fichier laisse le son s'éteindre : 10 s de plus au maximum.": "Po ostatnim takcie plik pozwala dźwiękowi wybrzmieć: najwyżej 10 s więcej.",
+  "Le fondu baisse le son à la fin : la boucle ne s'enchaînera pas. Pour qu'elle tourne, choisis « Aucun ».": "Fade-out ścisza dźwięk na końcu: pętla nie połączy się płynnie. Żeby się zapętlała, wybierz „Brak”.",
+  "Piste par piste, il n'y a pas de fondu de fin.": "Ścieżka po ścieżce nie ma fade-outu.",
+  "Le rapport mesure le morceau entier : il n'y en a pas piste par piste.": "Raport mierzy cały utwór: ścieżka po ścieżce go nie ma.",
+  "Créer le fichier des mesures %1$d à %2$d": "Utwórz plik: takty od %1$d do %2$d",
+  "Créer le fichier de la mesure %d": "Utwórz plik: takt %d",
+  "Créer le fichier de la partie %d": "Utwórz plik: część %d",
+  "Un appel ou une autre appli utilise le son : réessaie après.": "Rozmowa albo inna aplikacja używa dźwięku: spróbuj ponownie później.",
+  "Ce fichier n'est plus sur le téléphone.": "Tego pliku nie ma już w telefonie."
+}

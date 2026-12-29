@@ -482,7 +482,7 @@ object MidiFile {
      */
     fun importCounted(project: Project, file: Content): Imported {
         val swing = file.swingTicks ?: swingOf(file.notes)
-        val content = swing?.takeIf { it > 0 }?.let { late -> file.copy(notes = file.notes.map { if (it.channel == DRUM_CHANNEL) it else unswung(it, late) }) } ?: file
+        val content = if (swing == null || swing == 0) file else file.copy(notes = unswung(file.notes, swing, file.swingTicks != null))
         val step = NoteClip.TICKS_PER_STEP
         val channels = content.notes.filter { it.channel != DRUM_CHANNEL }.groupBy { it.channel }.toSortedMap()
         // One channel per instrument track: the first channel on the first track, the others on new
@@ -574,16 +574,34 @@ object MidiFile {
         return Imported(p.sanitized(), LeftOut(cut, channels.size - melodic.size, padless))
     }
 
-    /** [n] of a file of this app back on the grid: [export] had put its odd sixteenths [late] and squeezed them. */
-    private fun unswung(n: MidiNote, late: Int): MidiNote {
+    /**
+     * The [notes] of the instruments back on the grid, in a file whose odd sixteenths are [late]: the
+     * [app]'s own had been squeezed after it. A note before the swung place was put there in another
+     * program: it stays where it is, and with it those of its key on that sixteenth, which would
+     * otherwise be moved onto it. The 808 of a pad alone may be there in the app's file, played early.
+     */
+    private fun unswung(notes: List<MidiNote>, late: Int, app: Boolean): List<MidiNote> {
         val step = NoteClip.TICKS_PER_STEP
+        fun odd(t: Int) = t / step % 2 == 1
+        // A tick aside, another program's rounding, is on it.
+        fun early(t: Int) = odd(t) && t % step < late - 1
         fun back(t: Int): Int {
+            if (!odd(t)) return t
             val into = t % step
-            if (t / step % 2 == 0) return t
             return t - into + ((into - late).coerceAtLeast(0) * step / (step - late).toDouble()).roundToInt()
         }
-        val start = back(n.start)
-        return n.copy(start = start, length = (back(n.start + n.length) - start).coerceAtLeast(1))
+        val (drums, melodic) = notes.partition { it.channel == DRUM_CHANNEL }
+        return drums + melodic.groupBy { Triple(it.channel, it.pitch, it.start / step) }.flatMap { (key, same) ->
+            val own = app && key.first > DRUM_CHANNEL
+            val starts = same.map { it.start }.distinct()
+            val kept = if (own) starts.map(::back).distinct().size < starts.size else starts.any(::early)
+            same.map { n ->
+                val start = if (kept) n.start else back(n.start)
+                val end = n.start + n.length
+                val until = if (early(end) && !own || kept && end / step == n.start / step) end else back(end)
+                n.copy(start = start, length = (until - start).coerceAtLeast(1))
+            }
+        }
     }
 
     /** A drum note of a file on a [step] of the pattern, [sure] when the file says so. */

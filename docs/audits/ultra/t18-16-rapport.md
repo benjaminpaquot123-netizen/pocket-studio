@@ -8,7 +8,7 @@ Choix : `docs/decisions/t18-16.md`.
 |---|---|---|---|
 | V2-138 | gêne | tenté | T1816ReuseMotifTest#theMotifIsInThePartChosen ; #aPartWhereTheTrackIsSilentPlaysIt |
 | V2-119 | gêne | tenté | T1816RetirerTest#retirerStaysInTheTracksEffects |
-| V1-050 | gêne | déjà fait (C18T-56) | T1816ReprendreEtapeTest, vert d'emblée ; sans rien de commencé : GuideStartTest, C18t56ReprendreTest |
+| V1-050 | gêne | déjà fait (C18T-56) | T1816ReprendreEtapeTest, vert d'emblée ; les deux moitiés : #itGoesOnAt… (son, mélodie, arrangement), #withNoFirstSongBegunNothingSaysReprendre, #withNoSongAtAllThereIsNoContinuer |
 | V2-096 | gêne | tenté | T1816LayersBackTest#backInTheSoundsShowsTheLayers |
 | V2-114 | gêne | tenté | T1816ClavierGammeTest#theKeyboardIsInTheSongsKey ; #aSongWithoutAKeyLeavesTheKeyboardAsItIs (garde) |
 | V1-066 | gêne | déjà fait | T1816LaSuiteTest, vert d'emblée (Simple, et Pro en grand texte) |
@@ -40,8 +40,9 @@ corrige: V2-114 | gravité: moyen
 corrige: V1-066 | gravité: moyen
 
 ## Vérifications
-- T1816 (11 tests) verts, avec les anciens tests des fichiers touchés : TrackSheetTest, GuideStagesPanelTest, GuideAuditTest, LaunchFlowTest, GuideStartTest, L31GuideSpotTest, C18t43GuideTest, C18t56ReprendreTest, Tour6GuideCoversTest, RepGuideScreenTest, Tour6GuideCoquilleLookTest, Tour7GuideTargetInPanelTest, C18t08GuidePanelTest, L31GuideMelodyInReachTest, RepGuideMacrosSheetTest, RepRestesASendsTest, Tour10CouleursLookTest, ArchitectureRulesTest. Aucun ancien test changé.
+- T1816 (13 tests) verts, avec les anciens tests des fichiers touchés : TrackSheetTest, GuideStagesPanelTest, GuideAuditTest, LaunchFlowTest, GuideStartTest, L31GuideSpotTest, C18t43GuideTest, C18t56ReprendreTest, Tour6GuideCoversTest, RepGuideScreenTest, Tour6GuideCoquilleLookTest, Tour7GuideTargetInPanelTest, C18t08GuidePanelTest, L31GuideMelodyInReachTest, RepGuideMacrosSheetTest, RepRestesASendsTest, Tour10CouleursLookTest, ArchitectureRulesTest. Aucun ancien test changé.
 - Captures regardées en entier (400 x 890), non commitées : liste des parties, parties du morceau après le choix, liste des effets après « Retirer », clavier en « Gamme ». La première montrait « « inst:0 » rejoue dans… » : corrigé et testé.
+- Garde transverse : VERT, 48 classes, 757 tests.
 - Aucun texte neuf, donc aucun catalogue écrit.
 - Pas entendu sur un téléphone : pendant la lecture, le motif réutilisé s'entend au prochain passage de la partie ; les tests tournent sans moteur audio.
 

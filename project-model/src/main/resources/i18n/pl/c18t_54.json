@@ -1,9 +1,0 @@
-{
-  "La mesure %1$d était remplie : elle est remplacée par la mesure %2$d.": "Takt %1$d był zapełniony: zastąpił go takt %2$d.",
-  "La note d'origine du son passe à %s, pour suivre tes notes.": "Nuta bazowa dźwięku to teraz %s, zgodnie z twoimi nutami.",
-  "La prise commence dans %d…": "Nagranie zacznie się za %d…",
-  "Les mesures %1$d et %2$d sont déjà pareilles : rien n'a changé.": "Takty %1$d i %2$d są już takie same: nic się nie zmieniło.",
-  "Mesure %1$d copiée dans la mesure %2$d.": "Takt %1$d skopiowano do taktu %2$d.",
-  "Pas en rythme ? Décale la prise": "Nie w rytmie? Przesuń nagranie",
-  "Ta prise est sur le pad %d.": "Twoje nagranie jest na padzie %d."
-}

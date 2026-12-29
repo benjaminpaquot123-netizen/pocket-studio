@@ -1,6 +1,0 @@
-{
-  "Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "Kästchen antippen: Note hinzufügen. Note antippen: entfernen. Lang drücken: ihr Menü (Velocity, kopieren, löschen…). Ziehen: verschieben, am Ende: verlängern. Zahlen oben: ein ganzer Takt. Untere Leiste: ziehen, um die Velocity einzustellen.",
-  "Appui long : plus fort ou plus doux.": "Lang drücken: lauter oder leiser.",
-  "Verrou éteint : le clavier joue aussi les notes hors de la gamme.": "Sperre aus: Die Tastatur spielt auch Noten außerhalb der Tonleiter.",
-  "Verrou éteint : sur les autres claviers, toutes les notes jouent.": "Sperre aus: Auf den anderen Tastaturen spielen alle Noten."
-}

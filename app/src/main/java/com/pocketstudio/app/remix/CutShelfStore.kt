@@ -29,7 +29,7 @@ import java.util.concurrent.TimeUnit
  * only the piece removed last can be put back, by the workshop's « Annuler » ([lastRemoved], [putBack]).
  */
 class CutShelfStore internal constructor(
-    dir: File,
+    private val dir: File,
     private val io: Executor = Executor { it.run() },
     private val clock: () -> Long = System::currentTimeMillis,
     private val words: ShelfWords = WORDS,
@@ -45,15 +45,35 @@ class CutShelfStore internal constructor(
     private val readFlow = MutableStateFlow<ShelfHealth?>(null)
     @Volatile private var loaded = false
 
+    /** V1-035: when the last piece of an earlier version was made (-1: there was none); before the read below, which sets it. */
+    @Volatile private var olderUntil = -1L
+
     init {
         io.execute { ensureLoaded() }
     }
+
+    /**
+     * V1-035: noted once, beside the shelf, the first time a version that puts them away reads it; the pieces themselves
+     * are never touched. Not written (the phone is full): noted at a next start, meanwhile nothing more is put away.
+     */
+    private fun olderMark(read: CutShelf): Long {
+        val mark = File(dir, OLDER_MARK)
+        runCatching { mark.readText().trim().toLong() }.getOrNull()?.let { return it }
+        val last = read.songs.flatMap { it.pieces }.maxOfOrNull { it.createdAt } ?: -1L
+        runCatching { dir.mkdirs(); mark.writeText("$last") }
+        return last
+    }
+
+    /** V1-035: [p] was cut by an earlier version, by no one's hand, and serves nowhere: the workshop puts it under the others. */
+    fun older(p: com.pocketstudio.model.ShelfPiece): Boolean = p.createdAt <= olderUntil && p.uses.isEmpty() && !p.free
 
     /** The shelf read from the phone, once (the first caller reads it; the others wait for that read). */
     @Synchronized
     private fun ensureLoaded() {
         if (loaded) return
-        state.value = file.load()
+        val read = file.load()
+        olderUntil = olderMark(read)
+        state.value = read
         loaded = true
         readFlow.value = file.health
     }
@@ -335,6 +355,9 @@ class CutShelfStore internal constructor(
         )
 
         private const val FOLDER = "atelier"
+
+        /** V1-035: beside the shelf's own files: when the last piece of an earlier version was made ([olderMark]). */
+        private const val OLDER_MARK = "older-until"
         private var shared: CutShelfStore? = null
         private var sharedDir: File? = null
         private var writer: ExecutorService? = null

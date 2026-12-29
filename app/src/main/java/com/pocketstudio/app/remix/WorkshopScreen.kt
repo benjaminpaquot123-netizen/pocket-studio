@@ -205,6 +205,8 @@ fun WorkshopScreen(
                 val unfolded = sorting || shownOpen == id
                 WorkshopSong(
                     song, set, pieces, unfolded, work.playing, chosen = picked?.second?.id, drag = drag, compact = half,
+                    // V1-035: looked for, a piece is shown wherever it is.
+                    older = if (sorting || store == null) emptyList() else pieces.filter(store::older),
                     onLift = { p -> chosen = p.id },
                     // C18-remix-148: while sorting every song found is open: the title folds nothing, now or later.
                     onFold = if (sorting) null else { -> open = if (shownOpen == id) FOLDED else id },
@@ -422,6 +424,8 @@ private fun WorkshopSong(
     drag: WorkshopDrag,
     /** The half sheet: the count sits beside the song's name, its line goes to the pieces (lot REMIX-SON-V377, D3). */
     compact: Boolean = false,
+    /** V1-035: those of [pieces] an earlier version cut and that serve nowhere: under the others, folded. */
+    older: List<ShelfPiece> = emptyList(),
     onLift: (ShelfPiece) -> Unit,
     /** Null: the title is not a button (while sorting). */
     onFold: (() -> Unit)?,
@@ -460,8 +464,8 @@ private fun WorkshopSong(
             }
         }
         if (unfolded) {
-            Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                pieces.chunked(2).forEach { two ->
+            val rows: @Composable (List<ShelfPiece>) -> Unit = { shown ->
+                shown.chunked(2).forEach { two ->
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         two.forEach { p ->
                             val heard = playing != null && playing.setId == id && playing.stem == p.stem && playing.startFrame == p.start && playing.endFrame == p.end
@@ -469,6 +473,24 @@ private fun WorkshopSong(
                         }
                         if (two.size == 1) Spacer(Modifier.weight(1f))
                     }
+                }
+            }
+            var olderOpen by rememberSaveable(id) { mutableStateOf(false) }
+            // The piece chosen never leaves the eyes: taken back from the only place it served, it goes under the others.
+            val chosenOlder = older.any { it.id == chosen }
+            LaunchedEffect(chosenOlder) { if (chosenOlder) olderOpen = true }
+            Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                rows(pieces - older.toSet())
+                if (older.isNotEmpty()) {
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(8.dp))
+                            .clickable(role = Role.Button) { olderOpen = !olderOpen }.testTag("workshop_older_$id"),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(if (olderOpen) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, contentDescription = null, tint = Neon.TextSecondary)
+                        Text(" " + tr("Anciens bouts pas encore posés : %d", older.size), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
+                    }
+                    if (olderOpen) rows(older)
                 }
             }
         }

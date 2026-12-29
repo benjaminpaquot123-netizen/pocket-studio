@@ -71,6 +71,7 @@ class T1811CutTest {
 
     @After
     fun end() {
+        com.pocketstudio.app.export.ExportRun.end(null)
         h.finish()
         NativeEngine.sink = null
         StemStore.dirFor(h.app, OTHER).parentFile?.deleteRecursively()
@@ -185,6 +186,85 @@ class T1811CutTest {
         assertTrue("the cut screen is still open", shown("cut_screen"))
         touch("thumb_redo")
         assertEquals("« Rétablir » gives the cut again", cut, kept())
+    }
+
+    /** « Couper ici » at [share] of the curve, or a little further where a piece already starts. */
+    private fun cutAt(share: Float) {
+        val before = kept()
+        for (at in listOf(share, share + 0.04f, share + 0.08f, share + 0.12f)) {
+            cutOnceAt(at)
+            if (kept() != before) return
+        }
+    }
+
+    private fun cutOnceAt(share: Float) {
+        compose.onNodeWithTag("cut_wave", useUnmergedTree = true).performTouchInput { click(androidx.compose.ui.geometry.Offset(width * share, height * 0.6f)) }
+        compose.mainClock.advanceTimeBy(800)
+        tap("cut_here")
+    }
+
+    private fun tempo(by: Int) {
+        h.vm.session.edit { it.copy(tempoBpm = it.tempoBpm + by) }
+        compose.mainClock.advanceTimeBy(800)
+        compose.waitForIdle()
+    }
+
+    /** V2-020: a cut taken back stays so: « Annuler » again, the cut screen closed, never brings it back. */
+    @Test
+    fun aCutTakenBackDoesNotComeBackOnceTheScreenIsClosed() {
+        cutOpen()
+        cutAt(0.43f)
+        val first = kept()
+        cutAt(0.7f)
+        assertTrue("a second cut", kept() != first)
+        touch("thumb_undo")
+        assertEquals("« Annuler » takes the second cut back", first, kept())
+        back()
+        assertTrue("the cut screen is closed", !shown("cut_screen"))
+        touch("thumb_undo")
+        assertTrue("« Annuler » never adds a piece", kept().sumOf { it.pieces.size } <= first.sumOf { it.pieces.size })
+    }
+
+    /** V2-020: cuts and gestures on the song, one after the other: « Annuler » takes each back from the last to the first, « Rétablir » the other way. */
+    @Test
+    fun cutsAndTheTempoGoBackOneByOneAndComeAgain() {
+        cutOpen()
+        val states = mutableListOf(kept() to h.vm.project.value.tempoBpm)
+        fun note() { states += kept() to h.vm.project.value.tempoBpm }
+        cutAt(0.43f); note()
+        tempo(7); note()
+        cutAt(0.7f); note()
+        tempo(5); note()
+        assertEquals("four gestures", 5, states.distinct().size)
+        for (i in states.size - 2 downTo 0) {
+            touch("thumb_undo")
+            assertEquals("« Annuler », back to step $i", states[i], kept() to h.vm.project.value.tempoBpm)
+            assertTrue("the cut screen is still open", shown("cut_screen"))
+        }
+        for (i in 1 until states.size) {
+            touch("thumb_redo")
+            assertEquals("« Rétablir », on to step $i", states[i], kept() to h.vm.project.value.tempoBpm)
+            assertTrue("the cut screen is still open", shown("cut_screen"))
+        }
+        for (i in states.size - 2 downTo 0) {
+            touch("thumb_undo")
+            assertEquals("« Annuler » once more, back to step $i", states[i], kept() to h.vm.project.value.tempoBpm)
+        }
+    }
+
+    /** V2-028: the files being made are said at the top of the cut screen too, whose top bar is away. */
+    @Test
+    fun theFilesBeingMadeAreSaidOverTheCut() {
+        cutOpen()
+        com.pocketstudio.app.export.ExportRun.begin(h.app, "Mon morceau") {}
+        com.pocketstudio.app.export.ExportRun.progress(0.4f, null)
+        compose.mainClock.advanceTimeBy(800)
+        compose.waitForIdle()
+        assertTrue("a sign over the cut", shown("top_export"))
+        assertTrue("it says how far: ${said("top_export")}", "40" in said("top_export"))
+        com.pocketstudio.app.export.ExportRun.end(null)
+        compose.waitForIdle()
+        assertTrue("gone once the files are made", !shown("top_export"))
     }
 
     /** V1-110: the tempo's sheet opens over the cut, at once. */

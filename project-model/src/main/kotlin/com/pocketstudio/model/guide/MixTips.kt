@@ -14,7 +14,8 @@ data class MixTip(val id: String, val text: String, val fix: String, val ch: Int
 /**
  * The Mode simple's mix tips, the most urgent first (only the first one shows): the output
  * clipping, a solo left on, a track measured out of its place by the Guide (the bass against the
- * kick first), then, unmeasured, a bass pushed over the assistant's level or a fader pushed near the top.
+ * kick first), then, unmeasured, a bass pushed over the assistant's level, a fader pushed near the top
+ * or a track that plays lowered until it is nearly silent (V2-419; at zero, it is meant).
  */
 object MixTips {
     /** A fader this high (dB) is « presque à fond » (the top is about +3.9 dB). */
@@ -22,6 +23,9 @@ object MixTips {
 
     /** The bass this much over the assistant's level (dB) gets in the kick's way. */
     const val BASS_OVER_DB = 2f
+
+    /** A track this low (dB) is hardly heard any more. */
+    const val LOW_DB = -30f
 
     /** What the « Ça sature » tip takes off the master (dB). */
     const val CLIP_STEP_DB = 3f
@@ -57,6 +61,10 @@ object MixTips {
         }
         // Testers (lot « tuto 5 »): only a track that plays (« Rim couvre les autres » for a pad never touched).
         heard.firstOrNull { t -> facts.song.plays(t.key) && db(p.mixer.channels[t.channel].volume) >= HOT_DB && overStart(p, t.channel) > 0.5f }?.let { t -> tips += tip(p, "hot:${t.key}", t, -HOT_DB, bass = false) }
+        // V2-419: lowered by far (put to zero or muted: on purpose, no tip). The button gives its starting level back.
+        heard.firstOrNull { t -> facts.song.plays(t.key) && p.mixer.channels[t.channel].volume.let { v -> v > 0f && db(v) <= LOW_DB } && overStart(p, t.channel) <= LOW_DB / 2 }?.let { t ->
+            tips += MixTip("low:${t.key}", tr("On n'entend presque plus « %s ».", p.shownName(t)), tr("Lui rendre son volume"), t.channel, -overStart(p, t.channel))
+        }
         return tips.distinctBy { it.ch.takeIf { ch -> ch >= 0 } ?: it.id }
     }
 

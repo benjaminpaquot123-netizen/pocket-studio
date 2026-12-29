@@ -46,11 +46,38 @@ REP-DECOUPE-APPROOT ni dans REP-RESTES-PLANCHE).
 ## 4. `garde-classes.txt`
 Rapports des 19 lots cherchés : aucun ne note de classe « à ajouter ». Rien ajouté.
 
-## 5. Assemblé hors de la porte large, et pourquoi
-Répétition des portes dans un clone jetable, arrêtée après deux refus sur deux. `c18t 86` et `c18t 41` se bloquent l'un l'autre (deux lots ouverts sur
-`rhythm/RhythmViewModel.kt`) et 86 touche `engine/` sans ligne « mesure avant: ». En sortir demande de bouger des branches de lots, ce que la
-fiche interdit. Donc deux fusions git ordinaires, le « moins de têtes possible » de la fiche :
-- `1c736c3d75` : REP-DECOUPE-APPROOT ; `df090a5f7e` : REP-RESTES-PLANCHE. Aucun conflit. Les 19 têtes sont ancêtres de la tête ; `4b11f8c02d` ne l'est pas.
-- Code identique à l'arbre prévu `74ec7ca8d1` (seul ce document diffère).
-- **Ce que cela n'apporte pas** : pas de fiche de porte, pas de traces du portail pour ces lots, pas de rejeux joués par la porte. Le pré-vol est
-  donc celui de la fiche (garde transverse, `:project-model:test`, classes de `garde-classes.txt`, contrôles rapides).
+## 5. L'essai et le vrai étage
+**L'essai : `df090a5f7e`, sur `eq/paquet-53`.** Assemblé hors de la porte large, par deux fusions à la main (`1c736c3d75` REP-DECOUPE-APPROOT, `df090a5f7e`
+REP-RESTES-PLANCHE), parce que la porte refusait 86 et 41 l'un par l'autre. Le chef a tranché le 2026-12-29 : c'est un essai, il sert à voir les
+conflits et les rouges, il n'entre pas et n'a pas de CI (même refus que le 2026-12-23 : « pas d'entrée à la main, on empile puis on passe la porte »).
+Code identique à l'arbre prévu `74ec7ca8d1` ; les 19 têtes y sont, `4b11f8c02d` n'y est pas.
+
+**Le vrai étage : `eq/paquet-53b`**, depuis l'intégration, par la porte large. Le chef autorise à faire avancer les branches des 19 lots, par fusion
+seulement. Empilement retenu, répété dans un clone jetable (l'arbre final a le même code que l'essai) :
+- C18T : 24 (avec 76B) entre en premier ; 88 sur 24 et 41 ; 91b et 89 sur 88 ; 83 sur 89 ; 84 et 49 sur 83 et 91b ; 54 sur 49 et 84 ; 86 sur 84.
+- T18 : 04, 05 sur 04, 02 sur 05, 06 sur 02, 10 sur 06. Seuls conflits : des `t18_NN.json` vides d'un côté, remplis de l'autre ; le rempli est gardé.
+- 41, 28b, T18-03, REP-RESTES-PLANCHE et REP-DECOUPE-APPROOT ne reçoivent aucun lot dessous.
+- Rapports complétés (code inchangé) : 24 (tests et fichiers du 76B), 88 (ses tests), T18-04 et REP-DECOUPE-APPROOT (zones de textes), 86 (mesure, § 7).
+- Relectures neuves demandées par la porte : 24, 88, 86, T18-02, T18-03, T18-04, T18-05, REP-DECOUPE-APPROOT, puis T18-10 après son siège.
+
+**Bloqué, dit au chef : T18-10** touche la zone du tuto (`synth/PianoRoll.kt`) sans siège de contrôle (prévu par DECISIONS du 2026-12-24, jamais joué).
+REP-DECOUPE-APPROOT le contient et attend avec lui. Les 17 autres n'attendent pas.
+
+## 6. Ce que l'essai a montré (`df090a5f7e`)
+- Contrôles rapides, les deux parties : verts. Garde transverse : verte, 48 classes, 757 tests, 19 min. `:project-model:test` entier : vert.
+- Rouges hérités, joués sur cette tête (22 tests, 5 rouges, 1 sauté) :
+
+| Test | Sur la tête | Ce que dit le journal |
+|---|---|---|
+| `CountWordsTest#aCountedWordGoesThroughThePluralRule` | ROUGE | des mots comptés hors de la règle des pluriels, dont `rhythm/RvmNotes.kt:51` |
+| `Cma89RecordStaysPutTest#recordStaysUnderTheFingerAsTheMusicStarts` | ROUGE | attendu 280.0, eu 316.0 ; `ui/PartHeader.kt:134-136` d'après EN-COURS |
+| `Tour7MixEntryAboveGuideTest#phoneAt100` | ROUGE | `automation_entry_open` coupé par la barre du Guide (954) ; fichier fautif pas établi |
+| `C18t20LiveRetourTest#noAudioTrackLeftWhenThePadsAreWrittenIsSaid` | ROUGE | dit « Les pads live de ta prise sont sur la piste audio « Voix » » au lieu de « pistes toutes prises » ; réaligné dans `a51409a32b`, hors étage |
+| `L22PadLiveTempoTest#theFirstLoopOnAPad…` | ROUGE | attendu 120.0, eu 114.0 ; réaligné dans `a51409a32b`, hors étage |
+| `C18t24ParcoursTest` (zip) | VERT, 3 sur 3 | n'est plus rouge |
+
+## 7. Mesure du moteur avant le lot 86 (faite après coup, 2026-12-29)
+Moteur d'avant le lot (`a72f2c9eab`), tests du commit rouge `303e3e0be8`, par leur nom exact : 6 tests rouges, 5 témoins `control…` verts.
+- 377, de 50 à 300 ms après la fin du morceau : piste vivante 0,1886, piste gelée 0,0000.
+- 453 et 454, mesures 1 à 4 : 0,116 0,114 0,108 0,108 (attendu sous 0,001 à la 4e) ; témoins 0,000.
+- 427, mesures 6 et 13 : boucle de 8 mesures 0,0965 puis 0,0000 ; boucle de 16 mesures 0,0965 puis 0,0954.

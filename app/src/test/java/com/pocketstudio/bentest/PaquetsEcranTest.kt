@@ -294,6 +294,30 @@ class PaquetsEcranTest {
         }
     }
 
+    /** A second touch beside a window does not shut it before it is read; its own buttons do. */
+    @Test
+    fun aTouchBesideAWindowLeavesItOpen() {
+        val main = EssaiPaquets.MAIN.take(1)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, main)), EssaiPaquets.tout(main))
+        compose.setContent { e.Ecran() }
+        for ((ouvre, ferme) in listOf("bentest_paquet_1" to "bentest_garder", "bentest_generer_rapport" to "bentest_rapport_annuler")) {
+            compose.onNodeWithTag(ouvre).performTouchInput { click() }
+            compose.waitForIdle()
+            compose.runOnUiThread {
+                val fenetre = org.robolectric.shadows.ShadowDialog.getLatestDialog()
+                for (geste in listOf(android.view.MotionEvent.ACTION_DOWN, android.view.MotionEvent.ACTION_UP)) {
+                    val m = android.view.MotionEvent.obtain(0, 10, geste, -200f, -200f, 0)
+                    fenetre.dispatchTouchEvent(m)
+                    m.recycle()
+                }
+            }
+            compose.waitForIdle()
+            compose.onNodeWithTag(ferme).performTouchInput { click() }
+            compose.waitForIdle()
+            compose.onNodeWithTag(ferme).assertDoesNotExist()
+        }
+    }
+
     /** A window just closed leaves no touch to what is under it. */
     @Test
     fun aWindowClosedLeavesNoTouchToTheHome() {

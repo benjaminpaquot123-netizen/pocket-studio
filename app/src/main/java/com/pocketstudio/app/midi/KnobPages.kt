@@ -212,9 +212,28 @@ object KnobPages {
         val base = slots(screen, p, track, strips, faders)
         if (overrides.isEmpty()) return base
         val all = candidates(screen, p, track, strips, faders)
+        val standIns = standIns(screen, p, track, base, overrides)
         return List(maxOf(base.size, (overrides.keys.maxOrNull() ?: -1) + 1).coerceAtMost(SLOTS)) { i ->
-            overrides[i]?.let { key -> all.firstOrNull { it.target.key == key } } ?: base.getOrNull(i) ?: KnobSlot(KnobTarget(AutoTarget(AutoTarget.VOLUME, 0)), tr("Volume"))
+            overrides[i]?.let { key -> all.firstOrNull { it.target.key == key } } ?: standIns[i] ?: base.getOrNull(i) ?: KnobSlot(KnobTarget(AutoTarget(AutoTarget.VOLUME, 0)), tr("Volume"))
         }
+    }
+
+    /**
+     * S-n8-6: the pan and the reverb send standing in for the two settings a Plaits model does not hear ([plaits]) are
+     * not on two knobs when the user had put them on another one: the first setting of the track's strip no knob has.
+     */
+    private fun standIns(screen: KnobScreen, p: Project, track: Int, base: List<KnobSlot>, overrides: Map<Int, Long>): Map<Int, KnobSlot> {
+        val t = p.track(track)
+        if (screen != KnobScreen.Synthe || t.engine != 1 || t.plaits.model !in OWN_DECAY_MODELS) return emptyMap()
+        val taken = overrides.values + base.map { it.target.key }
+        val free = strip(InstrumentTrack.mixerChannel(track)).filter { it.target.key !in taken }.iterator()
+        val out = HashMap<Int, KnobSlot>()
+        for (param in OWN_DECAY_KNOBS) {
+            val i = param - 1
+            if (i in overrides || base[i].target.key !in overrides.values || !free.hasNext()) continue
+            out[i] = free.next()
+        }
+        return out
     }
 
     /** Where [t]'s setting is now, 0..1, as its knob on screen shows it. */

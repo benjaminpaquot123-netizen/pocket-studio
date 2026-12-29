@@ -212,7 +212,11 @@ class P39LiveTest {
         waitFor("the set given up") { !vm.liveStarting.value }
         pass()
         assertEquals("the other sound keeps its own message", busy, vm.sampleTask.value)
-        assertTrue("nothing said: ${vm.notice.value}", "pads prêts" in vm.notice.value.orEmpty())
+        // Pad Live shows the sound's line, then the failure in the same place (PadLiveRoute: Busy, then Failed).
+        vm._sampleTask.value = SampleTask.Idle
+        pass()
+        val said = vm.sampleTask.value
+        assertTrue("nothing said: $said", "pads prêts" in (said as? SampleTask.Failed)?.message.orEmpty())
     }
 
     // C18-rythme-277: « → Live » on a full grid.

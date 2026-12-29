@@ -66,12 +66,12 @@ class T1809LigneDuTempsTest {
     private fun song(parts: Int = 2) = Project(drums = DrumPattern().toggle(0, 0)).sanitized().copySceneTo(1)
         .let { p -> p.copy(song = List(parts) { SongPart(it % 2, 1) }).sanitized() }
 
-    private fun render(p: Project = song(), height: Int = 560, actions: TimelineActions = TimelineActions()) = compose.setContent {
+    private fun render(p: Project = song(), height: Int = 560, actions: TimelineActions = TimelineActions(), shownRows: List<TimelineRow> = rows) = compose.setContent {
         var loop by remember { mutableStateOf<IntRange?>(null) }
         PocketStudioTheme {
             Box(Modifier.fillMaxWidth().height(height.dp)) {
                 TimelineScreen(
-                    TimelineUi(p, rows = rows, loop = loop),
+                    TimelineUi(p, rows = shownRows, loop = loop),
                     TimelineActions(setLoop = { loop = it }, partIntent = actions.partIntent, movePart = actions.movePart, togglePartTrack = actions.togglePartTrack),
                     barDp = 40.dp, embedded = true, lead = { StructureSwitch(parts = false) {} }, expand = {},
                 )
@@ -160,6 +160,15 @@ class T1809LigneDuTempsTest {
             b.bottom <= bottom && buttons.none { z -> z.top < b.bottom && z.bottom > b.top }
         }
         assertTrue("$free tracks free of the buttons ($buttons)", free >= 3)
+    }
+
+    /** V2-153, three tracks in all on a tall grid: they stop above the zoom instead of stretching under it. */
+    @Test
+    fun threeTracksStayAboveTheZoom() {
+        render(height = 420, shownRows = rows.take(3))
+        val top = compose.onNodeWithTag("timeline_zoom_in").getUnclippedBoundsInRoot().top
+        val last = compose.onNodeWithTag("timeline_header_${rows[2].key}").getUnclippedBoundsInRoot()
+        assertTrue("the third track (${last.bottom}) ends above the zoom ($top)", last.bottom <= top)
     }
 
     /** The rest of C18T-54: a « Montée avant » refused leaves the sheet on its part. */

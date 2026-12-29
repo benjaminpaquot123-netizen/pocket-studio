@@ -6,6 +6,8 @@ import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.human.BenchEngine
 import com.pocketstudio.app.projects.CurrentProject
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.AudioClip
+import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.Harmony
 import com.pocketstudio.model.Note
 import com.pocketstudio.model.NoteClip
@@ -90,6 +92,17 @@ class T1809MorceauVideTest {
         assertEquals("one step takes it all back", emptyList<Int>(), vm.project.value.song.map { it.scene })
     }
 
+    /** V2-014: a part holding only a voice (nothing on its grids) is a part written too. */
+    @Test
+    fun aPartWithOnlyAVoiceComesIntoTheSongToo() {
+        val p = parts(3, emptyList())
+        val voice = AudioTrack(0, "Voix", clip = AudioClip("voix.wav", "Voix", seconds = 2.0, scene = 2))
+        val vm = open(p.copy(scenes = p.scenes.take(2) + Scene("C"), audioTracks = listOf(voice)))
+        vm.newSongPart(copy = true)
+        idle(100)
+        assertEquals("A, B, the voice's part, then the copy", listOf(0, 1, 2, 3), vm.project.value.song.map { it.scene })
+    }
+
     /** V2-086: « Le morceau est vide, je touche ▶ « Morceau » : un message dit que c'est la partie ouverte qui joue. » */
     @Test
     fun theSongButtonOnAnEmptySongSaysThePartPlays() {
@@ -157,6 +170,22 @@ class T1809MorceauVideTest {
         assertTrue("the screen follows the song again next time", vm.followSong.value)
     }
 
+    /** V2-032: the part opened, a hit touched in it: it loops under the fingers at once, as when the screens follow. */
+    @Test
+    fun aHitInThePartOpenedLoopsIt() {
+        val vm = open(parts(3, listOf(0, 1, 2)))
+        vm.toggleWholeSong()
+        waitUntil("the song never plays") { vm.transport.value.playing && vm.sessionUi.value.songIndex == 0 }
+        idle(200)
+        vm.showSceneToEdit(2)
+        idle(100)
+        assertFalse("opening it loops nothing", vm.loopPart.value)
+        vm.toggleHit(1, 6)
+        idle(100)
+        assertTrue("« ⟳ Partie » is on", vm.loopPart.value)
+        waitUntil("C is never heard") { vm.sceneHeard() == 2 }
+    }
+
     /** V2-106: « Je touche « Nouvelle partie vide » : un message me dit comment l'ajouter au morceau. » */
     @Test
     fun aNewEmptyPartSaysHowToAddItToTheSong() {
@@ -206,6 +235,20 @@ class T1809MorceauVideTest {
         vm.tryChord(2, 1, 4)
         waitUntil("A never ends") { vm.sessionUi.value.songIndex != 0 }
         assertEquals("C comes next", 2, vm.sessionUi.value.songIndex)
+    }
+
+    /** V2-078: a chord of B, then one of A (heard now) before the bar line: A goes on, B is not brought in. */
+    @Test
+    fun backToThePartHeardBeforeTheBarLineKeepsIt() {
+        val vm = open(parts(2, listOf(0, 1)))
+        vm.togglePart()
+        waitUntil("the part never plays") { vm.transport.value.playing }
+        idle(200)
+        vm.tryChord(1, 0, 3)
+        idle(20)
+        assertEquals("A is still heard", 0, vm.sceneHeard())
+        vm.tryChord(0, 1, 4)
+        repeat(60) { idle(100); assertEquals("A is the part heard", 0, vm.sceneHeard()) }
     }
 
     /** V2-078, « ⟳ Partie » on A: the part whose chords change takes over. */

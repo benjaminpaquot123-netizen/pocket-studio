@@ -74,6 +74,26 @@ class T1811BarsTest {
         assertTrue("▶ here loops « Refrain » alone, the strip says « $placed »", "Refrain" in placed && "3/4" !in placed)
     }
 
+    /** V2-111: « Des boucles de pads jouent, je vais dans Structure : la bande les nomme avec un bouton pour les arrêter. » */
+    @Test
+    fun structureNamesTheLoopsOfThePadsAndStopsThem() {
+        h.start {
+            songWithTracks()
+            session.edit { p -> p.copy(live = p.live.withAt(0, LiveClip("a.wav", "Kick", 4)).withAt(1, LiveClip("b.wav", "Nappe", 4)).withAt(2, LiveClip("c.wav", "Clap", 4, oneShot = true))) }
+        }
+        var stopped = 0
+        h.vm.liveStoppedForTest = { stopped++ }
+        tap("tab_Structure")
+        assertTrue("nothing said while no loop plays", !shell.has("top_pads"))
+        h.vm._liveStates.value = List(h.vm.liveStates.value.size) { if (it < 3) 2 else 0 }
+        shell.idle(400)
+        val said = shell.textOf("top_pads")
+        assertTrue("the strip names the loops: « $said »", "Kick" in said && "Nappe" in said)
+        assertTrue("a sound played once is no loop: « $said »", "Clap" !in said)
+        tap("top_pads_stop")
+        assertEquals("the button stops the pads", 1, stopped)
+    }
+
     private fun pads(): List<SemanticsNode> = shell.nodes().filter { Tour6Shell.tagOf(it)?.matches(Regex("pad_\\d+")) == true }
 
     private fun padsWhole(): Boolean {

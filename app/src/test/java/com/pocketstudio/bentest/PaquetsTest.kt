@@ -281,12 +281,20 @@ class PaquetsTest {
         val c = Robot.carnet(app)
         c.nouveauPassage(BenTestVersion.NOM)
         c.add(Carnet.DEBUT, id, "essai coupé")
+        val garde = File(tmp.root, "journal.txt")
+        Reprise.garderJournal(garde, c.lines()) { "avant la coupure" }
         c.nouveauPassage(BenTestVersion.NOM)
         c.nouveauPassage(BenTestVersion.NOM)
         c.add(Carnet.DEBUT, id, "essai fini"); c.add(Carnet.REUSSI, id, "bon")
         repondreTout(1)
         val lignes = lireZip("carnet.tsv")
         assertTrue(lignes, lignes.contains("essai coupé") && lignes.contains("essai fini"))
+        val dAvant = Rapport.journalDAvant
+        try {
+            Rapport.journalDAvant = { Reprise.journalGarde(garde, it) }
+            val md = lireZip("rapport.md")
+            assertTrue(md, md.contains("avant la coupure"))
+        } finally { Rapport.journalDAvant = dAvant }
     }
 
     /** A pack done again whose check is then passed: the first try's failure is not shown beside « passé » (relecture 2). */

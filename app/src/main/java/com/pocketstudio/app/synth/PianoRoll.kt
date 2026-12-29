@@ -1662,14 +1662,18 @@ private fun Grid(
                         val edgePx = maxOf(stepPx * 0.35f, 14.dp.toPx())
                         // Lot REP-RESTES-NOTES (S-18-2): a grid step (or a row) thinner than the finger's usual reach: a held
                         // finger drags the note from under a step on (at the usual reach it had left by several at once, and a
-                        // shorter drag, taken for a touch, erased the note). A brief touch keeps the usual reach.
-                        val fine = 2.dp.toPx()
+                        // shorter drag, taken for a touch, erased the note). A brief touch keeps the usual reach, and so does
+                        // the way the finger only drifts: a note drawn straight up keeps its exact time.
                         val gridPx = grid / TICK.toFloat() * stepPx
-                        fun reach(step: Float) = if (step >= slop) slop else maxOf(fine, step * 0.75f)
-                        fun past(d: Float, step: Float) = if (step >= fine) d else d - d.coerceIn(-fine, fine)
-                        fun along(dx: Float) = past(dx, gridPx)
+                        fun reach(step: Float) = if (step >= slop) slop else maxOf(2.dp.toPx(), step * 0.75f)
+                        fun past(d: Float, step: Float) = if (step >= slop) d else d - d.coerceIn(-slop, slop)
+                        // The finger's way along the notes and across the rows ([fine]: from the small reach on).
+                        fun along(dx: Float, dy: Float, fine: Boolean) =
+                            if (fine && (abs(dx) >= abs(dy) || abs(dy) <= reach(rowPx))) dx else past(dx, gridPx)
+                        fun across(dx: Float, dy: Float, fine: Boolean) =
+                            if (fine && (abs(dy) >= abs(dx) || abs(dx) <= reach(gridPx))) dy else past(dy, rowPx)
                         fun leaves(dx: Float, dy: Float, heldMs: Long) = abs(dx) > slop || abs(dy) > slop ||
-                            (heldMs >= 150 && (abs(dx) > reach(gridPx) || abs(dy) > reach(rowPx)))
+                            (heldMs >= 200 && (abs(dx) > reach(gridPx) || abs(dy) > reach(rowPx)))
                         awaitEachGesture {
                             val down = awaitFirstDown(requireUnconsumed = false)
                             if (locked) return@awaitEachGesture  // a frozen track: scrolls only
@@ -1707,21 +1711,22 @@ private fun Grid(
                                 var delta = 0 to 0
                                 // The block stops at the loop's ends and the keyboard's: its notes keep their gaps.
                                 val moving = if (found in selection) selection else setOf(found)
-                                val across = NoteEdits.shiftRange(clip, moving)
+                                val aside = NoteEdits.shiftRange(clip, moving)
                                 val upDown = NoteEdits.transposeRange(moving)
                                 while (true) {
                                     val event = awaitPointerEvent()
                                     // A second finger: a pinch (É8), the selection stays where it was.
                                     if (event.changes.count { it.pressed } > 1) { groupMove = null; return@awaitEachGesture }
                                     val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                                    if (!change.pressed) break
                                     val dx = change.position.x - down.position.x
                                     val dy = change.position.y - down.position.y
+                                    // Read when the finger lifts too: moved quickly, then held still, it sends nothing more.
                                     if (!moved && leaves(dx, dy, change.uptimeMillis - down.uptimeMillis)) moved = true
                                     if (moved) {
-                                        delta = snap((along(dx) / stepPx * TICK).roundToInt()).coerceIn(across) to (-(past(dy, rowPx) / rowPx).roundToInt()).coerceIn(upDown)
+                                        delta = snap((along(dx, dy, true) / stepPx * TICK).roundToInt()).coerceIn(aside) to (-(across(dx, dy, true) / rowPx).roundToInt()).coerceIn(upDown)
                                         groupMove = delta
                                     }
+                                    if (!change.pressed) break
                                     change.consume()
                                 }
                                 groupMove = null
@@ -1780,13 +1785,13 @@ private fun Grid(
                                     if (!change.pressed) break
                                     val dx = change.position.x - down.position.x
                                     val dy = change.position.y - down.position.y
-                                    if (how == 0 && (abs(dx) > slop || abs(dy) > slop || (edge != null && leaves(dx, 0f, change.uptimeMillis - down.uptimeMillis)))) {
+                                    if (how == 0 && (abs(dx) > slop || abs(dy) > slop)) {
                                         if (abs(dy) > abs(dx)) return@awaitEachGesture  // up or down: the roll scrolls
                                         how = if (edge != null) 1 else 2
                                     }
                                     if (how == 0) continue
                                     val next = if (edge != null && how == 1) {
-                                        val len = snap((edge.end + along(dx) / stepPx * TICK).roundToInt()) - edge.start
+                                        val len = snap((edge.end + past(dx, gridPx) / stepPx * TICK).roundToInt()) - edge.start
                                         edge.copy(length = len.coerceIn(minOf(grid, edge.length), NoteClip.MAX_TICKS))
                                     } else Note(startTick, drawnLength(startTick, tickAt(change.position.x), grid, clip.ticks), pitch)
                                     result = next
@@ -1851,34 +1856,40 @@ private fun Grid(
                             down.consume()
                             val nearEnd = onRightEdge(down.position.x, note.start / TICK.toFloat() * stepPx, note.end / TICK.toFloat() * stepPx, edgePx)
                             var moved = false
+                            // Steps thinner than the reach: once gone aside, the note follows back to the first step too.
+                            var wentAside = false
                             var result = note
                             while (true) {
                                 val event = awaitPointerEvent()
                                 // A second finger: a pinch (É8), the note stays where it was.
                                 if (event.changes.count { it.pressed } > 1) { drag = null; return@awaitEachGesture }
                                 val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                                if (!change.pressed) break
                                 val dx = change.position.x - down.position.x
                                 val dy = change.position.y - down.position.y
-                                // The tutorial waits for a dotted note: the usual reach, a touch there is for writing it.
-                                if (!moved && leaves(dx, dy, if (keepStill) 0L else change.uptimeMillis - down.uptimeMillis)) moved = true
+                                // The tutorial waits for a dotted note: the usual reach, a touch there is for writing it. The
+                                // end of a note only goes aside. Read when the finger lifts too (moved quickly, then held still).
+                                val heldMs = if (keepStill) 0L else change.uptimeMillis - down.uptimeMillis
+                                if (!moved && (leaves(dx, dy, 0L) || leaves(dx, if (nearEnd) 0f else dy, heldMs))) moved = true
                                 if (moved) {
                                     result = if (nearEnd) {
                                         // The end goes onto the grid chosen (« Grille »), a grid step at the shortest.
-                                        val len = snap((note.end + along(dx) / stepPx * TICK).roundToInt()) - note.start
+                                        val len = snap((note.end + along(dx, 0f, !keepStill) / stepPx * TICK).roundToInt()) - note.start
                                         note.copy(length = len.coerceIn(minOf(grid, note.length), NoteClip.MAX_TICKS))
                                     } else {
                                         // Lot C18T-18 (C18-notes-02, C18-notes-03): straight up, the note keeps its exact time (played a
                                         // hair late, it jumped onto the grid); straight aside, its pitch (out of the scale, it changed key).
-                                        val aside = abs(dx) >= reach(gridPx) && abs(along(dx)) >= gridPx / 2f
-                                        val up = -(past(dy, rowPx) / rowPx).roundToInt()
+                                        val way = along(dx, dy, !keepStill)
+                                        if (abs(dx) >= reach(gridPx)) wentAside = true
+                                        val aside = (abs(dx) >= reach(gridPx) || (wentAside && gridPx < slop)) && abs(way) >= gridPx / 2f
+                                        val up = -(across(dx, dy, !keepStill) / rowPx).roundToInt()
                                         note.copy(
-                                            start = if (aside) snap((note.start + along(dx) / stepPx * TICK).roundToInt()).coerceIn(0, clip.ticks - grid) else note.start,
+                                            start = if (aside) snap((note.start + way / stepPx * TICK).roundToInt()).coerceIn(0, clip.ticks - grid) else note.start,
                                             pitch = if (up != 0) harmony.snap((note.pitch + up).coerceIn(low, high)) else note.pitch,
                                         )
                                     }
                                     drag = note to result
                                 }
+                                if (!change.pressed) break
                                 change.consume()
                             }
                             drag = null

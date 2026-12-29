@@ -102,6 +102,7 @@ import com.pocketstudio.model.withCouplet
 import com.pocketstudio.model.PartIntents
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.withPartEnergy
+import com.pocketstudio.model.partHeard
 import com.pocketstudio.model.partPieces
 import com.pocketstudio.model.duplicateSongParts
 import com.pocketstudio.model.sectionScene
@@ -162,6 +163,8 @@ fun PartIntent.applyTo(p: Project, index: Int): Project = when (this) {
 private fun Project.withEnergyReached(index: Int, level: Int): Project = when {
     // « 2 » is the basses: a sound kept there is never one of them (an empty 303 reads as a bass all the same).
     level == 2 && partEnergy(index) != 2 && energyKeepsASound(index, level) -> this
+    // Nor is a recording: with no bass to hear, « 2 » changes nothing (V2-158).
+    level == 2 && partEnergy(index) != 2 && withPartEnergy(index, level).let { q -> !q.partHeard(q.song[index]) } -> this
     else -> withPartEnergy(index, level).takeIf { q -> q.partEnergy(index).let { it == level || (it > level && it < partEnergy(index)) } } ?: this
 }
 

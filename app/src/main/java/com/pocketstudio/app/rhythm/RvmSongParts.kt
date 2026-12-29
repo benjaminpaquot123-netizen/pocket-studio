@@ -96,6 +96,8 @@ private fun Project.withPasses(at: Int, scene: Int, asked: Int): Project {
     if (like >= 0 && asked == 0) return insertSongPartLike(at, like, length = voices.isEmpty())
     val bars = (sceneSteps(scene) / stepsPerBar).coerceAtLeast(1)
     val passes = if (like < 0) asked else maxOf(asked, (partCutBars(like) + bars - 1) / bars)
+    // As long as the first one: in one part, as that one is.
+    val most = if (passes > asked) SongPart.MAX_BARS / bars else SongPart.MAX_REPEATS
     var p = this
     var done = 0
     while (done < passes.coerceAtLeast(1)) {
@@ -105,8 +107,8 @@ private fun Project.withPasses(at: Int, scene: Int, asked: Int): Project {
         else p.insertSongPartLike(place, if (at <= like) like + place - at else like, length = false)
             .let { q -> if (q.song == p.song) q else q.copy(song = q.song.mapIndexed { i, part -> if (i == place) part.copy(muted = part.muted - voices, play = part.play - voices) else part }) }
         if (next.song == p.song) break  // the song is full
-        val n = (passes - done).coerceIn(1, SongPart.MAX_REPEATS)
-        p = next.withSongRepeats(place, n)
+        val n = (passes - done).coerceIn(1, most.coerceAtLeast(1))
+        p = next.withPartBars(place, n * bars)
         if (done > 0) {
             val carried = voices.associateWith { done * bars }
             p = p.copy(song = p.song.mapIndexed { i, part -> if (i == place) part.copy(from = part.from + carried) else part })

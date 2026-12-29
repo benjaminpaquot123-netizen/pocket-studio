@@ -165,6 +165,15 @@ class T1811CutTest {
         assertEquals("and « Annuler » takes it back once more", before, kept())
     }
 
+    /** V1-110: the tempo's sheet opens over the cut, at once. */
+    @Test
+    fun theTempoSheetOpensOverTheCut() {
+        cutOpen()
+        touch("thumb_tempo")
+        assertTrue("the tempo's sheet is there", shown("tempo_sheet"))
+        assertTrue("over the cut, still open", shown("cut_screen"))
+    }
+
     private fun said(tag: String): String {
         val out = StringBuilder()
         fun walk(n: androidx.compose.ui.semantics.SemanticsNode) {

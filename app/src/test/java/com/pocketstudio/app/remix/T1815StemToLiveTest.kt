@@ -194,9 +194,17 @@ class T1815StemToLiveTest {
             vm.stemToLive(0, 2)
             landed(vm)
             assertEquals(said, vm.remixCut.value?.message)
-            vm.stemsId = "another"
+            // The song as while its files are read: not there yet, its reading under way.
+            val read = vm.stemsId
+            val reading = kotlinx.coroutines.Job()
+            vm.stemsId = null
+            vm.stemsJob = reading
             send(vm)
-            assertEquals(null, vm.remixCut.value)
+            val shown = vm.remixCut.value
+            vm.stemsId = read
+            vm.stemsJob = null
+            reading.complete()
+            assertEquals(null, shown)
         }
     }
 }

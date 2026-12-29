@@ -10,9 +10,11 @@ import com.pocketstudio.model.Note
 import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.addTrack
+import com.pocketstudio.model.copySceneTo
 import com.pocketstudio.model.partBars
 import com.pocketstudio.model.partEnergy
 import com.pocketstudio.model.partSteps
+import com.pocketstudio.model.renameScene
 import com.pocketstudio.model.track
 import com.pocketstudio.model.withTrack
 import org.junit.After
@@ -76,5 +78,64 @@ class T1808AddPartTest {
         val vm = screens.t1808Model(t1808Project(emptyList()).copy(tempoBpm = 120.0, audioTracks = listOf(AudioTrack(0, "Boucle", clip = clip))).sanitized())
         vm.addSongPart(0)
         assertEquals(48, vm.project.value.let { it.partSteps(it.song[0]) })
+    }
+
+    /** V2-055, the part's first bar cut from it by the assistant (its cymbal): the whole part comes, on its own drums. */
+    @Test
+    fun aPartCutByItsCrashIsAddedWhole() {
+        val p = t1808Project(emptyList()).copySceneTo(3).renameScene(3, "Crash")
+        val inst = SongPart.inst(0)
+        val vm = screens.t1808Model(p.copy(song = listOf(SongPart(1, bars = 1, play = mapOf(SongPart.DRUMS to 3)), SongPart(1, bars = 7, from = mapOf(SongPart.DRUMS to 1, inst to 1)), SongPart(0))).sanitized())
+        vm.addSongPart(1)
+        val q = vm.project.value
+        assertEquals(4, q.song.size)
+        assertEquals("the length of the whole", 8, q.partBars(3))
+        assertEquals("its own drums, not the crash's", 1, q.song[3].sceneFor(SongPart.DRUMS))
+    }
+
+    /** V2-055, a fill at its end: the length the row says. */
+    @Test
+    fun aPartWithAFillIsAddedWhole() {
+        val vm = screens.t1808Model(t1808Project(listOf(SongPart(1, 4), SongPart(0))))
+        vm.partIntent(0, PartIntent.Fill)
+        assertEquals("cut in two", 3, vm.project.value.song.size)
+        vm.addSongPart(1)
+        assertEquals(4, vm.project.value.partBars(3))
+        // The one added is a part of its own: the next one is no longer for it.
+        vm.addSongPart(1)
+        assertEquals(4, vm.project.value.partBars(4))
+    }
+
+    /** V2-055, a voice cut short in the first: the new part lets it be heard whole, at the energy of the first. */
+    @Test
+    fun aPartWhoseVoiceIsCutKeepsItsEnergy() {
+        val clip = AudioClip("voix.wav", "Voix", seconds = 6.0, scene = 1, once = true)
+        val p = t1808Project(listOf(SongPart(1), SongPart(0))).copy(tempoBpm = 120.0, audioTracks = listOf(AudioTrack(0, "Voix", clip = clip))).sanitized()
+        val vm = screens.t1808Model(p)
+        vm.partIntent(0, PartIntent.Energy(4))
+        vm.addSongPart(1)
+        val q = vm.project.value
+        assertEquals("the voice is heard whole", 3, q.partBars(2))
+        assertEquals("the energy", 4, q.partEnergy(2))
+    }
+
+    /** V2-079: a new part made as a copy lasts as long as the loop copied with it. */
+    @Test
+    fun aNewPartCopiedLastsAsLongAsItsLoop() {
+        val clip = AudioClip("loop.wav", "Boucle", seconds = 6.0, loopSteps = 48, scene = 0)
+        val vm = screens.t1808Model(t1808Project(emptyList()).copy(tempoBpm = 120.0, audioTracks = listOf(AudioTrack(0, "Boucle", clip = clip))).sanitized())
+        vm.newSongPart(copy = true)
+        val q = vm.project.value
+        assertEquals("the part shown, then its copy", listOf(3, 3), q.song.indices.map { q.partBars(it) })
+    }
+
+    /** V2-033: notes being recorded hold back neither the copy of a simple part nor that of a folded one. */
+    @Test
+    fun aFoldedPartIsCopiedWhileNotesAreRecorded() {
+        val vm = screens.t1808Model(t1808Project(listOf(SongPart(1), SongPart(2), SongPart(0))))
+        vm._recording.value = true
+        vm.partIntent(0, PartIntent.DuplicateWhole)
+        vm._recording.value = false
+        assertEquals(listOf(1, 2, 1, 2, 0), vm.project.value.song.map { it.scene })
     }
 }

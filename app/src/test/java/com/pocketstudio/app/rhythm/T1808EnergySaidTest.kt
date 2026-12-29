@@ -15,9 +15,12 @@ import com.pocketstudio.app.session.PartIntent
 import com.pocketstudio.app.session.PartSheet
 import com.pocketstudio.app.session.partSheetUi
 import com.pocketstudio.app.session.t1808Model
+import com.pocketstudio.model.AudioClip
+import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.DrumPattern
 import com.pocketstudio.model.Note
 import com.pocketstudio.model.NoteClip
+import com.pocketstudio.model.PadVoice
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
@@ -147,5 +150,22 @@ class T1808EnergySaidTest {
             touch("part_energy_1")
             compose.onNodeWithTag("part_sheet_done").assertIsDisplayed()
         }
+    }
+
+    /** V2-158: the 808 of a pad is a bass: what lacks is a free part to play it alone. */
+    @Test
+    fun energyTwoOnAn808WithEveryPartTakenSaysSo() {
+        val p = drumsOnly.copy(padVoices = mapOf(1 to PadVoice(PadVoice.BASS_808))).sanitized()
+        refused(p.copy(scenes = p.allScenes + List(Scene.MAX - 1) { i -> p.allScenes[0].copy(label = "S$i") }).sanitized(), 2, "24")
+    }
+
+    /** V2-158: a recorded loop plays on its own: the energy 1 is not refused as if nothing else played. */
+    @Test
+    fun energyOneOnDrumsAndARecordingLeavesTheRecording() {
+        val clip = AudioClip("loop.wav", "Boucle", seconds = 2.0, loopSteps = 16, scene = 0)
+        val vm = show(drumsOnly.copy(tempoBpm = 120.0, audioTracks = listOf(AudioTrack(0, "Boucle", clip = clip))).sanitized())
+        val line = touch("part_energy_1")
+        assertTrue("« $line »", "Fait : énergie 1" in line)
+        assertEquals(1, vm.project.value.partEnergy(0))
     }
 }

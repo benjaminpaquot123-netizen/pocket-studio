@@ -490,6 +490,17 @@ class RepRestesNotesRollTest {
         assertEquals("the held note is whole again", before, clip.notes)
     }
 
+    /** p01a-D3: a copy the notes already there cut short is said too. */
+    @Test
+    fun aCopyCutShortByTheNotesThereIsSaid() {
+        clip = NoteClip(64, listOf(Note(0, 32 * t, 60), Note(0, 32 * t, 64)) + listOf(60, 64, 67).map { Note(48 * t, 4 * t, it) })
+        roll()
+        click("roll_bar_0")
+        click("sel_duplicate")
+        assertEquals("witness: cut at the filled bar", listOf(48 * t, 48 * t), clip.notes.filter { it.start == 32 * t }.map { it.end })
+        assertTrue("said: ${said()}", "Il y avait déjà des notes ici" in said().orEmpty())
+    }
+
     /** p01a-D3: a copy changed (an octave up) and copied again onto the next filled bar says it as well. */
     @Test
     fun aCopyChangedThenCopiedAgainSaysIt() {

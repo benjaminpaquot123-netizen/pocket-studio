@@ -364,6 +364,13 @@ private fun barWords(kind: Int, bar: Int, bars: Int): String = when (kind) {
     else -> "$bar/$bars"
 }
 
+/**
+ * T18-11, V2-137: the word under the name (« en boucle », « départ »). No line height of its own: a fixed one stays as tall
+ * while the letters get smaller, so in Arabic at 200 % the auto size went down to a dot of 1 sp to make it fit.
+ */
+@Composable
+private fun underNameStyle() = MaterialTheme.typography.labelSmall.copy(lineHeight = androidx.compose.ui.unit.TextUnit.Unspecified)
+
 /** How many times the bar's words were measured (lot L17, FIX-TE2: a bar change must not measure them again). */
 @androidx.annotation.VisibleForTesting internal var barsMeasured = 0
 
@@ -421,7 +428,7 @@ private fun PositionLabel(ui: PlayStripUi, actions: PlayStripActions, modifier: 
                         // C12 (tour 13, compo simple, screen 109): ▶ « cette partie » looped with only a small icon to say it.
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                tr("en boucle"), style = MaterialTheme.typography.labelSmall, color = color, maxLines = 1, softWrap = false,
+                                tr("en boucle"), style = underNameStyle(), color = color, maxLines = 1, softWrap = false,
                                 // T18-11: under a tall script's name at 200 % ~31 dp are left: the word gets smaller before it is cut.
                                 autoSize = com.pocketstudio.ui.WholeWordsAutoSize(BAR_LEAST_SP.sp, MaterialTheme.typography.labelSmall.fontSize),
                                 modifier = Modifier.padding(end = 4.dp).testTag("top_position_loop_word"),
@@ -433,7 +440,7 @@ private fun PositionLabel(ui: PlayStripUi, actions: PlayStripActions, modifier: 
                         // both stay whole at a big text size.
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                tr("départ"), style = MaterialTheme.typography.labelSmall, color = color, maxLines = 1, softWrap = false,
+                                tr("départ"), style = underNameStyle(), color = color, maxLines = 1, softWrap = false,
                                 autoSize = com.pocketstudio.ui.WholeWordsAutoSize(BAR_LEAST_SP.sp, MaterialTheme.typography.labelSmall.fontSize),
                                 modifier = Modifier.weight(1f, fill = false).padding(end = 4.dp).testTag("top_position_start_word"),
                             )
@@ -488,7 +495,7 @@ private fun PadLoops(names: List<String>, stop: () -> Unit, modifier: Modifier, 
                 autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, MaterialTheme.typography.labelLarge.fontSize),
             )
             Text(
-                tr("en boucle"), style = MaterialTheme.typography.labelSmall, color = Neon.Acid, maxLines = 1, softWrap = false,
+                tr("en boucle"), style = underNameStyle(), color = Neon.Acid, maxLines = 1, softWrap = false,
                 autoSize = com.pocketstudio.ui.WholeWordsAutoSize(BAR_LEAST_SP.sp, MaterialTheme.typography.labelSmall.fontSize),
             )
         }

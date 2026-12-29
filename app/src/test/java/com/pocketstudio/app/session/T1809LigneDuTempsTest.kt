@@ -123,8 +123,7 @@ class T1809LigneDuTempsTest {
         assertTrue("where to move it", shown("sur un drapeau, déplacer la partie"))
     }
 
-    @Test
-    fun control_slidingALongSongOnlyScrolls() {
+    private fun slideLongSong() {
         render(song(40))
         compose.onNodeWithTag("timeline_grid").performTouchInput {
             down(Offset(200.dp.toPx(), 20.dp.toPx()))
@@ -132,7 +131,21 @@ class T1809LigneDuTempsTest {
             up()
         }
         compose.waitForIdle()
-        assertTrue("a scroll says nothing", !shown("sur un drapeau, déplacer la partie"))
+    }
+
+    /** V2-147: on a long song the same slide scrolls: where to move a part is said the first time. */
+    @Test
+    fun theFirstSlideOfALongSongSaysItToo() {
+        timelineScrollSaid = false
+        slideLongSong()
+        assertTrue("the first scroll says it", shown("sur un drapeau, déplacer la partie"))
+    }
+
+    @Test
+    fun control_slidingALongSongOnlyScrolls() {
+        timelineScrollSaid = true
+        slideLongSong()
+        assertTrue("a scroll says nothing more", !shown("sur un drapeau, déplacer la partie"))
     }
 
     /** V2-153: « J'ouvre la ligne du temps avec le Guide : je vois au moins trois pistes sans bouton posé dessus. » */
@@ -172,7 +185,7 @@ class T1809LigneDuTempsTest {
         val chords = NoteClip(64, (0 until 4).flatMap { bar -> listOf(60, 64, 67).map { Note(bar * 384, 96, it) } })
         val base = Project(harmony = Harmony(0, Scale.Major), synthNotes = chords, synthFollowChords = true)
         val p = base.copy(
-            scenes = listOf(Scene("Couplet", synthNotes = chords), Scene("Refrain", synthNotes = chords), Scene("Pont", synthNotes = chords)),
+            scenes = listOf(Scene(label = "Couplet", synthNotes = chords), Scene(label = "Refrain", synthNotes = chords), Scene(label = "Pont", synthNotes = chords)),
             song = listOf(SongPart(0), SongPart(1), SongPart(2)),
         )
         val before = songChordsUi(p, null, english = false)
@@ -183,7 +196,7 @@ class T1809LigneDuTempsTest {
         ui = after
         compose.waitForIdle()
         shot("t1809-accords")
-        assertTrue("the two others are named", shown("anciens accords : Couplet, Pont"))
+        assertTrue("the two others are named", shown("anciens accords : A · Couplet, C · Pont"))
         ui = songChordsUi(p, RhythmViewModel.ChordTry((0..2).associateWith { listOf(3, 0, 0, 0) }), english = false)
         compose.waitForIdle()
         assertTrue("all changed: nobody keeps anything", !shown("anciens accords"))

@@ -1,1 +1,6 @@
-{}
+{
+  "Le morceau est vide : c'est la partie « %s » qui joue.": "Il brano è vuoto: sta suonando la parte “%s”.",
+  "« %s » est prête, vide. Pour l'ajouter au morceau : « Mon morceau ».": "“%s” è pronta, vuota. Per aggiungerla al brano: “Il mio brano”.",
+  "« %s » est prête, vide. Pour l'ajouter au morceau : Structure › Parties.": "“%s” è pronta, vuota. Per aggiungerla al brano: Struttura › Parti.",
+  "Toujours avec les anciens accords : %s.": "Ancora con i vecchi accordi: %s."
+}

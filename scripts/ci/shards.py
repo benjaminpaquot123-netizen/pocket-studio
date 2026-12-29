@@ -192,6 +192,7 @@ KNOWN_SKIPS = {
     "com.pocketstudio.app.retours.RetoursClearOfControlsTest": 1,
     "com.pocketstudio.app.rhythm.RhythmHeadTutoTest": 1,  # 2026-12-03 RHYTHM-TETE seat test, human.dir only
     "com.pocketstudio.app.session.T13DoneBarSparesMenuTest": 1,
+    "com.pocketstudio.app.session.T1809GuideTimelineTest": 1,  # 2026-12-29, T18-09: seat, assumeTrue(ps.human.dir), measured 1
     "com.pocketstudio.app.session.T9S4AddButtonsStayTest": 1,
     "com.pocketstudio.app.session.Tour8NewPartShownTest": 1,
     "com.pocketstudio.app.session.Tour8RepeatsHelpTest": 1,

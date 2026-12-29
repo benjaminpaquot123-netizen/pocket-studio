@@ -170,7 +170,38 @@ internal fun RhythmViewModel.tryChordBody(scene: Int, bar: Int, degree: Int) {
     val bars = com.pocketstudio.model.ChordTrack.bars(p, scene)
     if (bar !in 0 until bars || chords.isEmpty()) return
     val full = List(bars) { chords[it % chords.size] }.toMutableList().also { it[bar] = Math.floorMod(degree, 7) }
-    tryChords(ChordTry(current?.chords.orEmpty() + (scene to full), current?.follows.orEmpty(), null))
+    val next = ChordTry(current?.chords.orEmpty() + (scene to full), current?.follows.orEmpty(), null)
+    // V2-078: the part whose chord changes is the one heard. Stopped, the song starts on it; the start chosen stays.
+    val from = _playFrom.value
+    val place = project.value.song.indexOfFirst { it.scene == scene }
+    if (!_transport.value.playing && place >= 0 && project.value.song.getOrNull(playFromNow())?.scene != scene) _playFrom.value = place
+    tryChords(next)
+    _playFrom.value = from
+    if (_chordTry.value === next) hearPartTried(scene)
+}
+
+/** V2-078: playing another part, the music goes on to scene [scene]: its next place in the song, or its loop. */
+private fun RhythmViewModel.hearPartTried(scene: Int) {
+    if (!NativeEngine.isAvailable || !_transport.value.playing || sceneHeard() == scene) return
+    val ui = _sessionUi.value
+    val song = project.value.song
+    if (ui.pending == scene || song.getOrNull(ui.queued)?.scene == scene) return
+    if (songPlaying() && !_loopPart.value) {
+        val places = song.indices.filter { song[it].scene == scene }
+        val place = places.firstOrNull { it > ui.songIndex } ?: places.firstOrNull() ?: return
+        // What « Jouer depuis… » says is the user's own choice.
+        val from = _playFrom.value
+        val chosen = playFromChosen
+        val byEditing = playFromByEditing
+        playSongPart(place)
+        _playFrom.value = from
+        playFromChosen = chosen
+        playFromByEditing = byEditing
+        return
+    }
+    partLoopRow = -1
+    _sessionUi.value = SessionUi(pending = scene)
+    stageScene(scene, 0)
 }
 
 /** Track [id] follows the song's chords ([on]) or keeps its notes: tried with the chords when some are, else one undo step. */

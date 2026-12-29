@@ -42,13 +42,13 @@ class T1809GuideTimelineTest : HumanTester("t1809-guide-timeline") {
         useUnmergedTree = true,
     ).fetchSemanticsNodes(atLeastOneRootRequired = false)
         .map { BenchWindows.drawnBounds(it, ApplicationProvider.getApplicationContext<android.app.Application>().resources.displayMetrics) }
-        .filter { it.height() > 0 && it.width() > 0 }
+        .filter { it.height > 0 && it.width > 0 }
 
     /** The tracks shown whole (56 dp) with no zoom button at their height. */
     private fun freeTracks(): Int {
         val buttons = bounds("timeline_zoom_") + bounds("timeline_fit")
         val whole = 55 * ApplicationProvider.getApplicationContext<android.app.Application>().resources.displayMetrics.density
-        return bounds("timeline_header_").count { t -> t.height() >= whole && buttons.none { it.top < t.bottom && it.bottom > t.top } }
+        return bounds("timeline_header_").count { t -> t.height >= whole && buttons.none { it.top < t.bottom && it.bottom > t.top } }
     }
 
     @Test

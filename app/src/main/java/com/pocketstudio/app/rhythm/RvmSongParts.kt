@@ -140,8 +140,10 @@ internal fun RhythmViewModel.newSongPartBody(copy: Boolean, at: Int?) {
     }
     // Lot 6, U28 (seat F a #8): no song yet, the part shown loops alone: it becomes the song's first part, the new
     // one comes after it (B alone, then « + A » after it, was the song the other way round). An empty part stays out.
-    val first = p.scene.takeIf { p.song.isEmpty() && p.allScenes.getOrNull(it)?.isEmpty == false }
-    val place = if (first != null) 1 else (at ?: p.songEndPlace()).coerceIn(0, p.song.size)
+    // V2-014: every other part written comes along, in the parts' order (A was left out of « B, C »).
+    val written = if (p.song.isEmpty()) p.allScenes.indices.filter { !p.allScenes[it].isEmpty } else emptyList()
+    val writtenSong = written.fold(p) { r, scene -> r.insertAsLongAsItsLoops(r.song.size, scene) }.song
+    val place = if (written.isNotEmpty()) writtenSong.size else (at ?: p.songEndPlace()).coerceIn(0, p.song.size)
     val following = songPlaying()
     val newPart: (Int) -> Int? = { k -> songIndexAfterInsert(k, place) }
     // The new scene made (a copy, or an empty one) and placed in the song while it is the one shown (an empty scene
@@ -150,7 +152,7 @@ internal fun RhythmViewModel.newSongPartBody(copy: Boolean, at: Int?) {
     // bare letter), so the part list and the timeline read « C · Pont » and not two « Refrain ».
     val name = if (copy) null else freshPartName(p, target)
     fun made(q: Project): Project = (if (copy) q.copySceneWithVoicesTo(target) else q)
-        .let { r -> if (first != null) r.insertAsLongAsItsLoops(0, first) else r }
+        .let { r -> if (written.isNotEmpty()) r.copy(song = writtenSong) else r }
         .switchScene(target).insertAsLongAsItsLoops(place, target)
         .let { r -> if (name != null) r.renameScene(target, name) else r }
         .switchScene(q.scene)
@@ -332,12 +334,17 @@ internal fun RhythmViewModel.splitSongPartBody(index: Int, atBar: Int) {
 
 /**
  * The timeline's « Ouvrir dans … »: shows scene [index] to edit it. The song playing goes on
- * (its edits wait for that scene's turn, as when staying on a scene); else as [selectScene].
+ * (its edits wait for that scene's turn, as when staying on a scene) and the screens stay on that part until
+ * another one is chosen or « Suivre » is on again (V2-032; stopped, they follow the next ▶); else as [selectScene].
  */
 internal fun RhythmViewModel.showSceneToEditBody(index: Int) {
     if (index !in project.value.allScenes.indices) return
     if (songPlaying()) {
         if (index != project.value.scene) session.editQuietly { it.switchScene(index) }
+        if (_followSong.value) {
+            _followSong.value = false
+            followOffForNewPart = true
+        }
         return
     }
     selectScene(index)

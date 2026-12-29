@@ -117,3 +117,21 @@ Moteur d'avant le lot (`a72f2c9eab`), tests du commit rouge `303e3e0be8`, par le
 - À prouver par rejeu (test rouge sur le parent, vert sur le vert) : `00fe5228b8` (T18-02, solde aussi le rouge `4c203dbcc7`), `6c231bb05d`, `76e4201ac4`, `6d49b6c736`, `3e1092086f`, `9951fed0cf` (T18-05, avec le rouge `dc637b96a9`), `439bd26208` (T18-02), `701ef2c5b9` (REP-RESTES-PLANCHE).
 - Pas prouvables par ce chemin : `4dbf3b945c` (un ancien test aligné, aucun code), `6d55bbaaca` (une traduction en hindi).
 - `8c5937aac5` (rouge de C18-remix-35) reste compté : son vert `15c8194256` a soldé l'ancien rouge du même test. Le test existe et sera joué ici.
+
+## 9. T18-10 entré ; REP-DECOUPE-APPROOT refusé à tort par la porte (2026-12-29)
+
+- **T18-10 entré** : tête du paquet `b778fb081d`, 18 lots sur 19. Au premier essai, refus juste : trois filtres du
+  rapport nommaient des fichiers, pas des classes (`F49SettingsRoomTest`, `L25SynthRollTest`,
+  `Tour6TutoSoundButtonInSightTest`). Remplacés par les huit classes concrètes de ces fichiers (`4a71e2094f`), relu à
+  neuf : 0 bloquant, 0 grave. Deux gênes à trier : « Dupliquer » une note tenue entre une et deux mesures pose la copie
+  sur l'original (`NoteEdits.kt:114`) ; bande de grille parfois vide pendant le tuto, carte ouverte (`PianoRoll.kt:1269`).
+- **REP-DECOUPE-APPROOT, refus exact** : « decoupe-approot: changed after the review (dce5d9df42…) : » suivi de 70
+  fichiers `i18n/<langue>/t18_02, 04, 05, 06, 10.json`, « not merged ».
+- **Preuve que le refus est faux** : `git diff --name-only dce5d9df42 origin/eq/rep-decoupe-approot` ne rend que la
+  relecture ; pour les cinq fichiers, comparés en arabe, relu = paquet au bit près ; `git merge-tree` du paquet et du lot rend 0.
+- **Cause** : `scripts/bench/fusion-equipes.sh:51-63` (`common_base`). Le paquet et le lot ont six bases communes ;
+  l'outil les fusionne deux à deux et accepte le code 1 de `git merge-tree` (`-le 1`), donc un arbre avec marqueurs de
+  conflit. La base fabriquée en porte dans 70 fichiers (add/add : `{}` d'un côté, les textes de l'autre). Le lot en
+  diffère forcément, d'où « lost », puis le refus.
+- Pas contourné. Autre chemin possible, au choix du chef : empiler le lot sur la tête du paquet (une seule base) et le
+  faire relire à neuf ; non essayé.

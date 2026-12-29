@@ -208,6 +208,23 @@ internal class SimuPilote(private val compose: ComposeTestRule, private val ecra
     fun toucher(tag: String) { viser(tag).performTouchInput { click() }; poser() }
     fun toucherDeuxFois(tag: String) { viser(tag).performTouchInput { doubleClick() }; poser() }
 
+    /** Two touches at the same place of the glass, [ecart] ms apart: the second lands on whatever the first one brought. */
+    fun toucherDeuxFois(tag: String, ecart: Long) {
+        val ou = viser(tag).fetchSemanticsNode().boundsInRoot.center
+        val auto = compose.mainClock.autoAdvance
+        compose.mainClock.autoAdvance = false
+        repeat(2) {
+            compose.onAllNodes(isRoot())[0].performTouchInput { down(ou); advanceEventTime(40); up() }
+            compose.mainClock.advanceTimeBy(ecart)
+        }
+        compose.mainClock.autoAdvance = auto
+        poser()
+    }
+
+    /** [tag] is entirely on the glass as the screen stands, without a scroll. */
+    fun enVue(tag: String): Boolean = compose.onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes()
+        .any { it.boundsInRoot.height >= it.size.height - 1 && it.boundsInRoot.height > 0 }
+
     /** Leaves whatever stands between two screens (« Commencer », « Bravo »…): a named button, else Back. */
     private fun jusqua(quoi: String, but: () -> Boolean) {
         repeat(4) {

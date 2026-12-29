@@ -263,6 +263,58 @@ class SimuBenjaminTest {
         assertEquals("un double toucher", ordre[1], p.controle())
     }
 
+    /** The same with ❌ and « Passer », slow and quick double touches; and on a pack and the report button of the home. */
+    @Test
+    fun p5_aDoubleTouchElsewhereDoesOneThing() {
+        p.ouvrir()
+        val defauts = mutableListOf<String>()
+        // One touch, then a double one: both must lead to the same screen, with nothing answered.
+        for (n in listOf(1, 4)) for (ecart in listOf(80L, 200L, 350L, 450L)) {
+            val vus = listOf(false, true).map { double ->
+                if (double) p.toucherDeuxFois("bentest_paquet_$n", ecart) else p.toucher("bentest_paquet_$n")
+                p.photo("5-paquet-$n-" + if (double) "double" else "simple")
+                if (Robot.reponsesPaquets(p.app).lire().isNotEmpty()) defauts += "paquet $n : une réponse écrite"
+                p.textes().filterNot { it.startsWith("Test ") || it.startsWith("Étape : ") }.also { p.fermer(); Robot.dir(p.app).deleteRecursively(); p.ouvrir() }
+            }
+            println("SIMU paquet $n à $ecart ms : simple ${vus[0]} ; double ${vus[1]}")
+            if (vus[0] != vus[1]) defauts += "paquet $n à $ecart ms : le double toucher mène ailleurs : ${vus[1]}"
+        }
+        robot.joue(1) { SimuRobot.Dit.A_LA_MAIN }
+        p.entrer(1)
+        for (ecart in listOf(80L, 200L, 350L, 450L)) for (tag in listOf(OUI, NON, PASSER)) {
+            val id = robot.demande(1)
+            val avant = Robot.reponsesPaquets(p.app).lire().keys
+            p.toucherDeuxFois(tag, ecart)
+            val ecrits = Robot.reponsesPaquets(p.app).lire().keys - avant
+            println("SIMU double toucher $tag à $ecart ms : demandé $id, écrit $ecrits")
+            if (ecrits != setOf(id)) defauts += "$tag à $ecart ms : demandé $id, écrit $ecrits"
+        }
+        p.accueil()
+        p.toucherDeuxFois(SimuPilote.RAPPORT, 120)
+        p.photo("5-double-rapport")
+        println("SIMU double toucher sur le rapport : ${p.textes()}")
+        rien(defauts)
+    }
+
+    /** Can he miss « Passer »? Where it stands on a 360 × 640 and a 392 × 852 screen, before any scroll, at every question of pack [n]. */
+    private fun passerSousLesYeux(nom: String) {
+        p.ouvrir()
+        var total = 0; var caches = 0; var non = 0
+        for (n in p.paquets()) joue(n, chaque = {
+            total++
+            if (!p.enVue(PASSER)) { caches++; if (caches == 1) p.photo("6-passer-$nom") }
+            if (!p.enVue(OUI) || !p.enVue(NON)) non++
+        }, reponses = { PASSER }, police = true)
+        println("SIMU « Passer » $nom : hors de l'écran sans défiler à $caches question(s) sur $total ; ✅ ou ❌ hors de l'écran à $non")
+        assertTrue("aucune question vue", total > 0)
+    }
+
+    @Test fun p6_isPasserSeenOnASmallScreen() = passerSousLesYeux("petit")
+
+    @Test
+    @Config(qualifiers = "w392dp-h852dp")
+    fun p6_isPasserSeenOnThePhone() = passerSousLesYeux("telephone")
+
     @Test
     fun p5_bigTextKeepsEveryButtonInReach() {
         RuntimeEnvironment.setFontScale(2f)

@@ -71,4 +71,11 @@ class P38SwingTest {
     fun control_aStraightFileSaysNothing() {
         for (ticks in listOf((0 until 8).map { it * 48 }, (0 until 16).map { it * 24 }, (0 until 12).map { it * 32 })) assertEquals(false, hats(ticks).swingLeft)
     }
+
+    /** Two or three swung notes are too few to take a swing from: it is said. */
+    @Test
+    fun aSwingOfFewNotesIsSaid() {
+        for (ticks in listOf(listOf(0, 78, 96, 222, 270, 288), listOf(0, 80, 96, 192, 224, 272, 320, 384)))
+            assertEquals("$ticks", true, P38Midi.foreign(*ticks.map { P38Midi.note(it, length = 8) }.toTypedArray(), into = Project(swing = 0.5)).swingLeft)
+    }
 }

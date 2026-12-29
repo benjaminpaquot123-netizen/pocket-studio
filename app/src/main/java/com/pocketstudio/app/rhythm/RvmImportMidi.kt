@@ -56,7 +56,7 @@ internal fun RhythmViewModel.importMidiBody(uri: Uri) {
                 // V2-123: the notes really in, and the tracks they went to (one per channel, then the drums).
                 val melodies = content.notes.any { it.channel != com.pocketstudio.model.MidiFile.DRUM_CHANNEL }
                 val added = read.tracks.filter { t -> p.tracks.none { it.id == t.id } }
-                val hits = if (content.notes.size > leftOut.drumsWithoutPad && content.notes.any { it.channel == com.pocketstudio.model.MidiFile.DRUM_CHANNEL && com.pocketstudio.model.MidiFile.padFor(it.pitch) != null }) read.drums.lanes.sumOf { it.hits.size } else 0
+                val hits = imported.drumHits  // S-t1804-5: two on one step are two notes of the file
                 came = (if (melodies) read.synthNotes.notes.size else 0) + added.sumOf { it.notes.notes.size } + hits
                 where = listOfNotNull(p.track(onto).name.takeIf { melodies }) + added.map { it.name } + listOfNotNull("Batterie".takeIf { hits > 0 })
                 // The melody goes on the track shown (AIL-01): the first one keeps its notes.

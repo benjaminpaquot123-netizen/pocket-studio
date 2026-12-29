@@ -1,4 +1,4 @@
-relu : 0900365ed5aa005e843b092148c775b3585c4921
+relu : dce5d9df42097c363dd245bb5c69343b077eb166
 
 # Relecture neuve : REP-DECOUPE-APPROOT
 
@@ -44,5 +44,13 @@ Neuve, au deuxième passage :
 - Les tailles `javap` du rapport.
 - Le tableau contre les fiches : sondé, pas refait en entier.
 - Aucun test ni compilation lancé par la relecture ; aucune capture regardée.
+
+## Relecture neuve pour le paquet 53 (2026-12-29)
+Relecture d'un sous-agent neuf, par lecture seule (aucun test joué). Tête relue `dce5d9df42` ; depuis `0900365ed5`, seul le rapport a changé.
+- Zones de textes : `6e72810763` (p_01 à p_40) et `0e2774a85d` (t18_01 à t18_18), déclarées et présentes dans les 14 langues. Classes et méthodes nommées présentes.
+- Découpe : l'ancien `AppRoot.kt` comparé aux 66 fichiers, aucune ligne perdue, 96 morceaux dans l'ordre d'origine ; les 12 déclarations publiques le restent.
+- Petit : « fichiers: » ne nomme pas `docs/audits/ultra/prep-reparations/verifie-fiches.py` (changé par `3f1c9dfd83`), ni les fichiers des 17 lots portés dessous, dont le code n'est pas relu ici.
+- Petit, déjà écrit : la barre du haut se redessine plus souvent, coût non mesuré à part ; un écran mis de côté juste avant la mise à jour rouvre une fois à son état de départ.
+- Petit : `CutSurvivesModeSwitchTest.kt:31`, commentaires qui citent d'anciennes lignes.
 
 Verdict : 0 bloquant, 0 grave

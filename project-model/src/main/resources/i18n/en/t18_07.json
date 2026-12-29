@@ -1,1 +1,10 @@
-{}
+{
+  "Le morceau écrit par la prise sera effacé.": "The song the take wrote will be erased.",
+  "Les parties ajoutées par la prise seront effacées.": "The parts the take added will be erased.",
+  "Ses pads, sur la piste audio « %s », aussi.": "Its pads, on the audio track “%s”, too.",
+  "Fait : case vidée (%1$s, brique %2$s).": "Done: cell cleared (%1$s, block %2$s).",
+  "Cette case ne peut pas garder ce son : il est dans la colonne « %s ».": "This cell can't hold that sound: it is in the “%s” column.",
+  "Le morceau est fini : les boucles de tes pads s'arrêtent avec lui.": "The song is over: your pads' loops stop with it.",
+  "● joue la brique %s et t'enregistre.": "● plays block %s and records you.",
+  "● joue %s": "● plays %s"
+}

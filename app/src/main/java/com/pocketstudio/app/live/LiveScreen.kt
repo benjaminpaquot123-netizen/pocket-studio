@@ -128,6 +128,7 @@ import com.pocketstudio.app.session.LivePadsCard
 import com.pocketstudio.app.session.LivePadsUi
 import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.DefaultNames
+import com.pocketstudio.model.songStepOf
 import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.LiveDivision
@@ -953,7 +954,7 @@ private fun takeNote(): String = tr("Enregistré sans le bouton M (muet). Break 
  * [steady] (the Live page, tools folded): from ● to « ■ Arrêter » the line keeps one height, so ● never moves the grid under
  * the finger (Lot F12, CMA-103); lying down it then shows the choice before ● too. When that height
  * would cost more than a tenth of the room left (and more than 72 dp) (small screen, big letters), the line keeps its own.
- * Annuler asks first: it wipes the song the take wrote and its « Pads live » track (Lot F12, LP-22).
+ * Annuler asks first: it wipes the song the take wrote and its pads (Lot F12, LP-22), and names only what goes (V2-083).
  */
 @Composable
 internal fun TakeBanner(
@@ -965,7 +966,7 @@ internal fun TakeBanner(
     var confirmUndo by remember { mutableStateOf(false) }
     val askUndo = { confirmUndo = true }
     if (confirmUndo && take is TakeUi.Done && ui.takeUndoable) {
-        UndoTakeDialog(undo = { confirmUndo = false; actions.undoTake() }, keep = { confirmUndo = false })
+        UndoTakeDialog(takeUndoWords(ui.project, take), undo = { confirmUndo = false; actions.undoTake() }, keep = { confirmUndo = false })
     } else if (confirmUndo) confirmUndo = false
     if (!steady) {
         if (take is TakeUi.Ready && (parts == 0 || !showReady)) return
@@ -999,12 +1000,22 @@ internal fun TakeBanner(
     }
 }
 
+/** V2-083: what really goes with the take: the song or only the parts it added, and its pads where it kept some. */
+internal fun takeUndoWords(p: Project, take: TakeUi.Done): String {
+    val song = if (take.firstPart > 0) tr("Les parties ajoutées par la prise seront effacées.") else tr("Le morceau écrit par la prise sera effacé.")
+    // The pads kept by this take, not by one before it: their sound starts where its first part does.
+    val pads = p.padLive.take?.let { kept -> p.audioTracks.firstOrNull { it.id == kept.track } }?.takeIf { t ->
+        t.clip?.let { it.song && it.name == DefaultNames.PADS_LIVE && it.start == p.songStepOf(take.firstPart) } == true
+    } ?: return song
+    return song + " " + tr("Ses pads, sur la piste audio « %s », aussi.", DefaultNames.shown(pads.name))
+}
+
 @Composable
-private fun UndoTakeDialog(undo: () -> Unit, keep: () -> Unit) {
+private fun UndoTakeDialog(words: String, undo: () -> Unit, keep: () -> Unit) {
     ScaledAlertDialog(
         onDismissRequest = keep,
         title = { Text(tr("Annuler la prise ?")) },
-        text = { Text(tr("Le morceau écrit par la prise et sa piste « Pads live » seront effacés.")) },
+        text = { Text(words) },
         confirmButton = { TextButton(onClick = undo, modifier = Modifier.testTag("live_take_undo_confirm")) { Text(tr("Effacer")) } },
         dismissButton = { TextButton(onClick = keep, modifier = Modifier.testTag("live_take_undo_keep")) { Text(tr("Garder")) } },
         modifier = Modifier.testTag("live_take_undo_dialog"),

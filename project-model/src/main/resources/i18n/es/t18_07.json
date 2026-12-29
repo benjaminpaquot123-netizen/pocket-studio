@@ -1,1 +1,10 @@
-{}
+{
+  "Le morceau écrit par la prise sera effacé.": "Se borrará la canción escrita por la toma.",
+  "Les parties ajoutées par la prise seront effacées.": "Se borrarán las partes añadidas por la toma.",
+  "Ses pads, sur la piste audio « %s », aussi.": "Sus pads, en la pista de audio “%s”, también.",
+  "Fait : case vidée (%1$s, brique %2$s).": "Hecho: casilla vaciada (%1$s, bloque %2$s).",
+  "Cette case ne peut pas garder ce son : il est dans la colonne « %s ».": "Esta casilla no puede guardar ese sonido: está en la columna “%s”.",
+  "Le morceau est fini : les boucles de tes pads s'arrêtent avec lui.": "La canción ha terminado: los bucles de tus pads se detienen con ella.",
+  "● joue la brique %s et t'enregistre.": "● toca el bloque %s y te graba.",
+  "● joue %s": "● toca %s"
+}

@@ -452,21 +452,40 @@ class RepRestesNotesRollTest {
         assertEquals(null, said())
     }
 
-    /** p01a-D3: a passage of several notes says it too; one voice copied between the others', or one note alone, does not. */
+    /** p01a-D3: several notes copied onto others say it, whatever lies between them; one note alone does not (C18T-61). */
     @Test
-    fun onlyAWholePassageCopiedOntoOthersIsSaid() {
+    fun severalNotesCopiedOntoOthersAreSaid() {
+        val bar = 16 * t
         val passage = listOf(Note(0, 4 * t, 60), Note(4 * t, 4 * t, 62))
         val after = Note(8 * t, 4 * t, 72)
-        val copy = passage.map { it.copy(start = it.start + 8 * t) }.toSet()
-        assertTrue("a passage", landsOnOthers(NoteClip(16, passage + after), passage.toSet(), copy, null))
-        val between = Note(2 * t, 2 * t, 72)
-        assertTrue("a passage", isPassage(NoteClip(16, passage + after), passage.toSet(), null))
-        assertEquals("one voice", false, isPassage(NoteClip(16, passage + after + between), passage.toSet(), null))
-        assertEquals("one note", false, isPassage(NoteClip(16, passage + after), setOf(passage[0]), null))
+        fun onto(ticks: Int, vararg others: Note, chosen: List<Note> = passage) =
+            landsOnOthers(NoteClip(64, chosen + others), chosen.toSet(), chosen.map { it.copy(start = it.start + ticks) }.toSet(), bar)
+        assertTrue("a passage", onto(8 * t, after))
+        assertTrue("a voice among others", onto(8 * t, after, Note(2 * t, 2 * t, 72)))
+        assertEquals("an empty place", false, onto(8 * t))
         // A long note begun before the place still sounds there; one held over both places is under the passage already.
-        assertTrue("onto a held note", landsOnOthers(NoteClip(16, passage + Note(8 * t, 6 * t, 72)), passage.toSet(), passage.map { it.copy(start = it.start + 9 * t) }.toSet(), null))
-        val under = passage.map { it.copy(start = it.start + 2 * t) }
-        assertEquals("one note held under both", false, landsOnOthers(NoteClip(32, under + Note(0, 32 * t, 48)), under.toSet(), under.map { it.copy(start = it.start + 8 * t) }.toSet(), null))
+        assertTrue("onto a held note", onto(9 * t, Note(8 * t, 6 * t, 72)))
+        assertEquals("one note held under both", false, onto(8 * t, Note(0, 32 * t, 48), chosen = passage.map { it.copy(start = it.start + 2 * t) }))
+        // Copied by bars: the silences of those bars count; the part of a bar before a passage across the line does not.
+        assertTrue("in the bar's silence", onto(bar, Note(29 * t, 2 * t, 70)))
+        val across = passage.map { it.copy(start = it.start + 12 * t) }
+        assertEquals("before a passage across the bar line", false, onto(bar, Note(22 * t, 2 * t, 70), chosen = across))
+        assertTrue("a held note chosen with the bar", onto(2 * bar, Note(2 * t, 2 * t, 72), Note(40 * t, 2 * t, 76), chosen = listOf(Note(0, 20 * t, 48), Note(20 * t, 2 * t, 62))))
+    }
+
+    /** p01a-D3: a copy changed (an octave up) and copied again onto the next filled bar says it as well. */
+    @Test
+    fun aCopyChangedThenCopiedAgainSaysIt() {
+        val notes = (0..2).flatMap { listOf(Note(it * 16 * t, 4 * t, 60 + it), Note((it * 16 + 8) * t, 4 * t, 64 + it)) }
+        clip = NoteClip(64, notes)
+        roll()
+        click("roll_bar_0")
+        click("sel_duplicate")
+        click("sel_up")
+        assertEquals("witness: moved up", null, said())
+        click("sel_duplicate")
+        assertEquals("witness: two copies", 10, clip.notes.size)
+        assertTrue("said: ${said()}", "Il y avait déjà des notes ici" in said().orEmpty())
     }
 
     /** p01a-D3: a bar whose last note runs into the next one is copied onto that one's notes: said; into an empty bar: not. */

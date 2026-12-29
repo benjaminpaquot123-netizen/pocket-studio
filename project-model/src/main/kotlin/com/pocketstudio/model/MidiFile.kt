@@ -610,7 +610,7 @@ object MidiFile {
             })
         }
         val padless = content.notes.count { it.channel == DRUM_CHANNEL && padFor(it.pitch) == null }
-        return Imported(p.sanitized(), LeftOut(cut, channels.size - melodic.size, padless), landed, swing == null && (byHand != null || played?.unsure == true || Swung.eighths(telling)))
+        return Imported(p.sanitized(), LeftOut(cut, channels.size - melodic.size, padless), landed, swing == null && (byHand != null || played?.unsure == true || Swung.eighths(telling) || Swung.inPart(telling)))
     }
 
     /**
@@ -799,6 +799,9 @@ object MidiFile {
                 val last = odd.maxOf(::pair)
                 return odd.all { pair(it) == last || line(it) !in lines || line(it) to pair(it) + 1 in evens }
             }
+
+            /** Whether one part of [notes] swings by the grid, whatever the others do. */
+            fun inPart(notes: List<MidiNote>): Boolean = notes.groupBy(::line).values.any { of(it)?.exact != null }
 
             /** Whether it is the eighths that swing, which the app has no setting for: the off-beats late, nothing much before them. */
             fun eighths(notes: List<MidiNote>): Boolean {

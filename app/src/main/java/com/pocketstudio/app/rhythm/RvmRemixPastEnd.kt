@@ -36,7 +36,10 @@ internal fun RhythmViewModel.sayRemixPastEnd() {
     }
 }
 
-internal fun RhythmViewModel.setRemixStartBarBody(bar: Int) = editRemix("remix-start") { it.copy(startBar = bar.coerceIn(0, it.lastStartBar(remixSecondsNow()))) }
+internal fun RhythmViewModel.setRemixStartBarBody(bar: Int) {
+    editRemix("remix-start") { it.copy(startBar = bar.coerceIn(0, it.lastStartBar(remixSecondsNow()))) }
+    dropPastEndNotice()
+}
 
 /**
  * C18-remix-17: the last bar of the song that still has something to play, the song [seconds] long (or as long as its

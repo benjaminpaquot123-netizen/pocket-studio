@@ -985,7 +985,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun placeOnPad(pcm: Pcm, name: String, oneShot: Boolean = false): Boolean = placeOnPadBody(pcm, name, oneShot)
 
-    fun placeOnLive(pcm: Pcm, name: String) { placeOnLiveBody(pcm, name) }
+    fun placeOnLive(pcm: Pcm, name: String) = sayingFreeLivePad { placeOnLiveBody(pcm, name) }
 
     internal var liveStarterJob: kotlinx.coroutines.Job? = null
 
@@ -1948,7 +1948,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun playCut() { playCutBody() }
 
-    fun stemToLive(stem: Int, bars: Int) { stemToLiveBody(stem, bars) }
+    fun stemToLive(stem: Int, bars: Int) = sayingFreeLivePad { stemToLiveBody(stem, bars) }
 
     // --- Stem board (Remix « tableau des pistes », B3): where a stretch of a stem goes ------------
 

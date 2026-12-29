@@ -48,6 +48,14 @@ internal fun RhythmViewModel.placeOnLivePadBody(pad: Int, pcm: Pcm, name: String
     return true
 }
 
+/** V1-269: [place] puts a sound on the first free live pad, the app's own choice: which one is said once it is there. */
+internal fun RhythmViewModel.sayingFreeLivePad(place: () -> Unit) {
+    val pad = if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) -1
+    else project.value.live.clips.indexOfFirst { it == null }
+    place()
+    if (pad >= 0) onceOnLivePad(pad) { saidDone(tr("« %1\$s » est sur le pad live %2\$d.", DefaultNames.shownSample(it.name), pad + 1)) }
+}
+
 /** [then] with the sound on live pad [pad], once the work just begun ([sampleJob]) has put it there; never when it failed. */
 internal fun RhythmViewModel.onceOnLivePad(pad: Int, then: (LiveClip) -> Unit) {
     viewModelScope.launch {

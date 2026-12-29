@@ -36,7 +36,10 @@ internal fun RhythmViewModel.setRemixStartAtBody(fraction: Float) {
  * Where the song comes in, in the project's song (a sixteenth from its start): its voice on
  * the drop. Heard there from the next ▶. One undo step for a drag.
  */
-internal fun RhythmViewModel.setRemixAtBody(step: Int) = editRemix("remix-at") { it.copy(atStep = step.coerceIn(0, Remix.MAX_AT_STEP)) }
+internal fun RhythmViewModel.setRemixAtBody(step: Int) {
+    editRemix("remix-at") { it.copy(atStep = step.coerceIn(0, Remix.MAX_AT_STEP)) }
+    dropPastEndNotice()
+}
 
 // Step 5b: the song's stems edited in the Structure, on the bars (song step [step], a bar's
 // start), each an undo step; the stems' files are never changed.

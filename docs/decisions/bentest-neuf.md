@@ -2,7 +2,7 @@
 
 Demande de Benjamin (2026-12-29) : « j'aimerai que benstudio test fasse peaux neuve. […] Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. Et quand on clique en bas sur générer rapport il prend uniquement les vert. »
 
-- **Aucun contrôle retiré comme « sûr »** : 82 contrôles ont une réussite retrouvée sur son téléphone, mais le code de chacun a changé depuis. La fiche demande les deux conditions. Retirés : 24 doublons seulement, écrits dans `docs/audits/ultra/bentest-neuf-retires.tsv`. Les 86 déjà sortis avant ce lot (`PASSES_V23`, `VERTS_ROBOT_V23`) restent sortis. Retour arrière : remettre l'id dans `PaquetsListe.kt`.
+- **Aucun contrôle retiré comme « sûr »** : 91 contrôles ont réussi au moins une fois sur son téléphone (dont 9 annulés par un échec ou un signalement ensuite, et 3 douteux), mais le code de chacun a changé depuis. La fiche demande les deux conditions. Retirés : 24 doublons seulement, écrits dans `docs/audits/ultra/bentest-neuf-retires.tsv`. Les 86 déjà sortis avant ce lot (`PASSES_V23`, `VERTS_ROBOT_V23`) restent sortis. Retour arrière : remettre l'id dans `PaquetsListe.kt`.
 - **Toucher un paquet joue d'abord le robot**, puis demande ce qu'il lui faut (chansons d'exemple, grande police, sa présence, micro), puis pose les questions. Raison : Benjamin peut poser le téléphone, et ses questions viennent d'un bloc.
 - **« Passer ces N contrôles »** sur chaque préparation : sans cela un paquet ne pourrait jamais devenir vert sans ses chansons d'exemple. Un passé reste écrit « passé », avec sa raison, dans le rapport.
 - **Un contrôle que le robot n'a pas su juger devient une question**, jamais un ✅ d'office.

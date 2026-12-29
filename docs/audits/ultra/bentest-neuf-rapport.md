@@ -6,7 +6,7 @@ Base : 63a5f050a. Branche : `eq/bentest-neuf`. Tout est « tenté » : rien n'a 
 
 - L'accueil de BenStudio Test montre 7 paquets et un seul bouton, « Générer le rapport ». Les anciens menus sont partis.
 - 6 paquets de 50 contrôles et un dernier de 45 : 345 contrôles. Avant : 369, dont 24 doublons retirés.
-- Aucun contrôle n'est retiré comme « déjà sûr ». Les 82 réussites que je peux relier à un nom portent toutes sur du code modifié depuis : la règle de la fiche demande alors de les garder. Détail : `bentest-neuf-retires.tsv` et `bentest-neuf-preuves.tsv`.
+- Aucun contrôle n'est retiré comme « déjà sûr ». 91 contrôles ont réussi au moins une fois sur le téléphone de Benjamin, dont 9 annulés depuis (échec ou signalement ensuite) et 3 douteux ; tous portent sur du code modifié depuis : la règle de la fiche demande alors de les garder. Détail : `bentest-neuf-retires.tsv` et `bentest-neuf-preuves.tsv`.
 - 86 contrôles réussis étaient déjà sortis de l'appli avant ce lot. Ils n'y reviennent pas.
 
 tests: *BoutonMicroTest *BoutonsV37Test *InAppDriverTest *LotHBenTestTest *MenuTest1215Test *MenuUniqueTest *MenusV19Test *MoteurSeul2Test *MoteurSeul3Test *MoteurSeulTest *PaquetsEcranTest *PaquetsTest *PastilleTest *PreparerChansonsTest *ProgrammeV23Test *RecetteRepriseTest *RepRobotPoliceTest *RepRobotRapportTest *RetestApresEclairTest *RetestCandidatsTest *ScenariosRemixDureeTest *ScenariosRemixTest *V17BenTestTest
@@ -71,12 +71,12 @@ corrige: R3 | gravité: mineur | rejeu: PaquetsTest#unreadableAnswersAreAnErrorN
 
 ## Pour le chef, avant la prochaine compilation
 
-`scripts/bentest/check-apk.sh` (lignes 53 à 55, hors de ma liste) exige encore `bentest_controler`, `bentest_autres`, `bentest_reste` et `bentest_pourquoi`. L'accueil neuf ne les a plus : le script refusera l'APK tant qu'il n'attend pas `bentest_generer_rapport` et les `bentest_paquet_N` à la place.
+`scripts/bentest/check-apk.sh` (lignes 53 à 55, hors de ma liste) exige encore `bentest_controler`, `bentest_autres`, `bentest_reste` et `bentest_pourquoi`. L'accueil neuf ne les a plus : le script refusera l'APK tant qu'il n'attend pas `bentest_generer_rapport` à la place. Ne pas y mettre `bentest_paquet_1` : le numéro est ajouté pendant l'exécution, donc ce mot entier n'est sans doute pas dans l'APK (déduit du code, pas vérifié).
 
 ## Limites
 
 - Rien n'a été vu sur un vrai téléphone.
-- Les rapports des v35 et v36 ne sont pas dans le dépôt. Les 82 réussites de la v34 et les 18 de la v26 n'y sont pas nommées : impossible de les relier à un contrôle.
+- Les rapports des v35 et v36 ne sont pas dans le dépôt. Les 82 réussites de la v34 n'y sont pas nommées : impossible de les relier à un contrôle. Les 18 de la v26 le sont, et sont toutes dans les preuves.
 - La v32 (4048211ee) n'est pas un ancêtre de la branche : son code est comparé depuis eae946c59.
 - Un seul signalement de Benjamin est à la fois réparé et constaté sur son téléphone : SEA-72.
 - La variante release n'est pas compilée : `:app:checkReleaseSigning` la refuse sans demande datée de Benjamin. Seul le Kotlin debug avec `-PbenTest` l'est.

@@ -1,7 +1,7 @@
 # BenStudio Test, peau neuve (2026-12-29) : contrôles retirés, avec la preuve
 # Avant : 369 contrôles. Retirés comme déjà sûrs : 0. Doublons retirés : 24. Après : 345 contrôles, 7 paquets.
 # 0 « sûr » : chaque réussite constatée sur le téléphone porte sur un code modifié depuis (détail, date et commits : bentest-neuf-preuves.tsv).
-# Déjà sortis avant ce lot et pas remis : 86 contrôles (Robot.PASSES_V23, 74, et Robot.VERTS_ROBOT_V23, 12).
+# Déjà sortis avant ce lot et pas remis : 86 contrôles (Scenarios.PASSES_V23, 74, et Scenarios.VERTS_ROBOT_V23, 12).
 retiré	raison	contrôle gardé à la place	preuve
 export	doublon	export_m4a	export_m4a fait la même exportation et relit le fichier
 question	doublon	oreille_2_house	même question à l'oreille, sur le même genre de morceau

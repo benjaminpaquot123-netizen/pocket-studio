@@ -131,7 +131,7 @@ internal fun RhythmViewModel.pushLayersChange(id: Int, before: List<com.pocketst
     val p = project.value
     val now = p.layersOf(id)
     // Fewer or moved layers: the whole stack again (each layer's strip takes its place).
-    if (now.size != before.size || now.indices.any { now[it].sound != before[it].sound && now[it].role != before[it].role }) {
+    if (now.size != before.size || now.indices.any { now[it].sound != before[it].sound || now[it].role != before[it].role }) {
         pushLayers(p, id)
         pushInstrument(p)
         loadTrackFonts()

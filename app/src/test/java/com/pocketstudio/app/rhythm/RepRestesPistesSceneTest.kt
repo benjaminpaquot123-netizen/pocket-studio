@@ -48,7 +48,7 @@ class RepRestesPistesSceneTest : RepRestesPistesBase() {
         vm.duplicateScene()
         pass()
         assertEquals(0, voicesOf(vm, 1))
-        assertEquals(tr("La copie n'a pas la voix : les huit pistes audio sont prises."), vm.notice.value)
+        assertEquals(tr("La copie n'a pas l'enregistrement : les huit pistes audio sont déjà occupées."), vm.notice.value)
         end(vm)
     }
 

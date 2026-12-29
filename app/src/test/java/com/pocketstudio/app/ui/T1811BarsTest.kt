@@ -94,6 +94,27 @@ class T1811BarsTest {
         assertEquals("the button stops the pads", 1, stopped)
     }
 
+    /** V2-111, the song playing too, on a narrow phone, a solo on: the loops keep their names beside their ■, the part its own. */
+    @Test
+    fun theLoopsOfThePadsAreNamedWhileTheSongPlays() {
+        h.start {
+            songWithTracks()
+            session.edit { p -> threeParts(p).let { it.copy(live = it.live.withAt(0, LiveClip("a.wav", "Kick", 4)).withAt(1, LiveClip("b.wav", "Nappe", 4))) } }
+        }
+        tap("tab_Structure")
+        h.vm._transport.value = h.vm.transport.value.copy(playing = true)
+        h.vm._liveStates.value = List(h.vm.liveStates.value.size) { if (it < 2) 2 else 0 }
+        shell.idle(400)
+        assertTrue("the pads can be stopped", shell.has("top_pads_stop"))
+        assertTrue("the loops are named: « ${shell.textOf("top_pads_names")} »", "Kick" in shell.textOf("top_pads_names"))
+        assertTrue("the part playing keeps its name: « ${shell.textOf("top_position")} »", "Intro" in shell.textOf("top_position"))
+        assertReadable("top_pads_names", shell.textOf("top_pads_names").trim())
+        h.vm.toggleSolo(0)
+        shell.idle(600)
+        assertTrue("a solo on: « ${shell.textOf("top_pads_names")} »", "Kick" in shell.textOf("top_pads_names"))
+        assertTrue("and the part: « ${shell.textOf("top_position")} »", "Intro" in shell.textOf("top_position"))
+    }
+
     /** V2-111, the words of the loops at a phone's largest letters: whole in a tall script too, beside the song playing or not. */
     @Test
     @Config(qualifiers = "w360dp-h780dp-xxhdpi", fontScale = 2f)
@@ -222,6 +243,22 @@ class T1811BarsTest {
         ExportRun.progress(0.7f, null)
         shell.idle(400)
         assertTrue("it moves on: « ${shell.textOf("top_export")} »", "70" in shell.textOf("top_export"))
+        ExportRun.end(null)
+        shell.idle(400)
+        assertTrue("gone once the files are made", !shell.has("top_export"))
+    }
+
+    /** V2-028, the Live page has its own bar: the sign stands over it too. */
+    @Test
+    fun theFilesBeingMadeAreSaidOverTheLive() {
+        h.start { songWithTracks() }
+        ExportRun.begin(h.app, "Mon morceau") {}
+        ExportRun.progress(0.4f, null)
+        for (tab in listOf("tab_Live", "tab_Structure", "tab_Live")) {
+            tap(tab)
+            assertEquals("one sign on $tab", 1, shell.nodes().count { Tour6Shell.tagOf(it) == "top_export" })
+            assertTrue("it says how far on $tab: « ${shell.textOf("top_export")} »", "40" in shell.textOf("top_export"))
+        }
         ExportRun.end(null)
         shell.idle(400)
         assertTrue("gone once the files are made", !shell.has("top_export"))

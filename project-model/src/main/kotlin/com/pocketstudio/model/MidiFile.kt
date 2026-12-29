@@ -802,7 +802,7 @@ object MidiFile {
                 val beat = 2 * PAIR
                 val played = notes.map { (it.start + HAIR_TICKS) % beat - HAIR_TICKS }
                 // All of it late as a whole does not swing.
-                val behind = played.filter { it <= HAIR_TICKS }.sorted().let { if (it.isEmpty()) 0 else it[it.size / 2].coerceAtLeast(0) }
+                val behind = played.filter { it < STEP / 2 - 1 }.sorted().let { if (it.isEmpty()) 0 else it[it.size / 2].coerceAtLeast(0) }
                 val into = played.map { it - behind }
                 val late = into.filter { it in STEP + STEP / 2..3 * STEP }.map { it - PAIR }.sorted()
                 val before = into.count { it in HAIR_TICKS + 1 until STEP + STEP / 2 }

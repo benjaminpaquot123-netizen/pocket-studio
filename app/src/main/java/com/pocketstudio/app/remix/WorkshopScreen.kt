@@ -184,7 +184,7 @@ fun WorkshopScreen(
     fun hear(id: String, p: ShelfPiece) {
         // C18-remix-168: while a piece is carried it stays the one chosen, whatever another finger touches.
         if (drag.piece == null) chosen = p.id
-        if (heard(id, p)) actions.stop() else actions.play(StemSelection(id, p.stem, p.start, p.end))
+        if (heard(id, p)) actions.stop() else actions.play(StemSelection(id, p.stem, p.start, p.end, piece = p.id))
     }
     val shelfPart: @Composable ColumnScope.() -> Unit = {
         if (!half) WorkshopFinder(filter, query, onFilter = { filter = it }, onQuery = { query = it })
@@ -246,11 +246,14 @@ fun WorkshopScreen(
                 return@Column
             }
             val dock = @Composable { m: Modifier ->
-                WorkshopDock(
-                    actions, work, picked?.let { (id, p) -> StemSelection(id, p.stem, p.start, p.end) },
-                    picked?.second?.name?.ifBlank { tr("Bout") }, stacked = wide, onGo = onGo, modifier = m, drag = drag,
-                    panelState = panel, askingState = asking,
-                )
+                // C18-remix-35: twins are equal stretches: without the key the targets would still send the one chosen before.
+                androidx.compose.runtime.key(picked?.second?.id) {
+                    WorkshopDock(
+                        actions, work, picked?.let { (id, p) -> StemSelection(id, p.stem, p.start, p.end, piece = p.id) },
+                        picked?.second?.name?.ifBlank { tr("Bout") }, stacked = wide, onGo = onGo, modifier = m, drag = drag,
+                        panelState = panel, askingState = asking,
+                    )
+                }
             }
             WorkshopEdgeScroll(drag, dockScroll)
             val seen = Modifier.onGloballyPositioned { drag.panel = it.boundsInRoot() }

@@ -166,7 +166,7 @@ class GenerateViewModel(app: Application) : AndroidViewModel(app) {
                 }
             }
             _state.value = outcome?.let { GenerateState.Failed(it) } ?: GenerateState.Idle
-            if (outcome == null && _result.value != null && !cancelled.get() && visible) play()
+            if (outcome == null && _result.value != null && !cancelled.get()) playWhenDone()
         }
     }
 
@@ -227,6 +227,11 @@ class GenerateViewModel(app: Application) : AndroidViewModel(app) {
         if (!focusHeld) return
         focusHeld = false
         audio?.abandonAudioFocusRequest(focus)
+    }
+
+    /** A sound just finished plays by itself, on its page only. */
+    internal fun playWhenDone() {
+        if (visible) play()
     }
 
     /** Plays the result on its own, outside the project (Android's player, not the engine). */

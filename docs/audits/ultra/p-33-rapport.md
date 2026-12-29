@@ -86,7 +86,7 @@ f4419e6c5f rouge: a frozen track cut at its start rings on (S-86-8; P33MoteurTes
 - `selftest.sh` : vert sur `f12ce319b5` (401 verts, 0 rouge, 0 en quarantaine, 168 sautés).
 
 ## Tests
-Dans `project-model` : `P33TakesTest` (S-02-1, N-02-1, S-74-9, S-55-2) et `P33FreezeTest` (S-74-11 ; S-86-8, la queue gardée et la mémoire).
+Dans `project-model` (hors des lignes « chemin » plus bas, réservées à l'appli) : `C18t74AudioTest#aPassageSungAgainHasItsOwnName` (S-55-2), `P33TakesTest` (S-02-1, N-02-1, S-74-9, S-55-2) et `P33FreezeTest` (S-74-11 ; S-86-8, la queue gardée et la mémoire).
 
 tests: *P33* *TakeLoopTest *TakeVaultTest
 fichiers: app/src/main/java/com/pocketstudio/app/rhythm/RvmFreeze.kt, app/src/main/java/com/pocketstudio/app/synth/TakeLoop.kt, app/src/test/java/com/pocketstudio/app/audio/P33MoteurTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/P33CoupsRejouesTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/P33GelTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/TakeVaultTest.kt, app/src/test/java/com/pocketstudio/app/synth/P33TakeLoopTest.kt, app/src/test/java/com/pocketstudio/app/synth/TakeLoopTest.kt, docs/decisions/p-33.md, engine/src/main/cpp/core/AudioTracks.cpp, project-model/src/main/kotlin/com/pocketstudio/model/Freeze.kt, project-model/src/main/kotlin/com/pocketstudio/model/Takes.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t02TakesTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/P33FreezeTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/P33TakesTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/TakesTest.kt
@@ -108,7 +108,6 @@ chemin: Geler, la fin d'un long morceau | test: P33GelTest#aLongSongKeepsOnlyThe
 chemin: Geler, kick changé pendant le gel | test: P33GelTest#aKickMovedDuringTheFreezeIsSaid
 chemin: Enregistrer sur une boucle raccourcie | test: P33TakeLoopTest#theTakeOverAShortenedLoopHasNoGap
 chemin: Prise de coups rejoués, partie montrée | test: P33CoupsRejouesTest#theScreenShowsThePartWhoseHitsWerePlayedAgain
-chemin: Audio, un passage refait, son nom | test: C18t74AudioTest#aPassageSungAgainHasItsOwnName
 chemin: Mode simple, ligne du temps vide | test: C18tN7StructureTest#theEmptyTimelineNamesTheSimpleTab
 chemin: Mode simple, page voix | test: C18t92SongTabNameTest#theModeSimpleNamesItsOwnTab
 chemin: Mode simple, Mix | test: C18t16MixerTest#theSimpleModeNamesItsOwnTab

@@ -6,8 +6,10 @@ import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import com.github.takahirom.roborazzi.captureRoboImage
 import com.pocketstudio.app.remix.WorkshopTestKit.BAR
 import com.pocketstudio.model.PieceUse
 import com.pocketstudio.ui.PocketStudioTheme
@@ -62,7 +64,9 @@ class RepRestesPlancheAnciensBoutsTest {
         tiles(placed, 1)
         listOf(one, two).forEach { tiles(it, 0) }
         compose.onNodeWithTag("workshop_older_a").performScrollTo().assertTextContains("2", substring = true)
+        compose.onRoot().captureRoboImage("build/rep-restes-planche/atelier_range.png")
         compose.onNodeWithTag("workshop_older_a").performClick()
+        compose.onRoot().captureRoboImage("build/rep-restes-planche/atelier_ouvert.png")
         listOf(placed, one, two).forEach { compose.onNodeWithTag("workshop_tile_${it.id}").performScrollTo().assertIsDisplayed() }
         assertEquals("nothing is lost", 3, board.store.pieces("a").size)
     }

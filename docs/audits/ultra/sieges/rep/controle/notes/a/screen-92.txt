@@ -13,47 +13,46 @@ bouton « Mélodie Pluck » ⋮ @ 357,186
 icône ♪ « Son » @ 501,186
 icône → @ 570,186
 texte « Partie : A » @ 67,249
-bouton « ⬚ Sélectionner » [coupé] @ 96,307
-bouton « Tout voir » @ 230,307
-texte « − » @ 415,307
-texte « + » @ 502,307
-texte «   Zoom » @ 340,307
-texte « Tout » @ 142,388
-texte « Aucune » @ 247,388
-texte « ▲ ½ ton » @ 368,388
-texte « ▼ ½ ton » @ 489,388
-texte « 1 note » @ 69,388
-texte « Copier » @ 94,469
-texte « Coller mes. 4 » @ 236,469
-texte « Dupliquer » [coupé] @ 363,469
-texte « Supprimer » @ 473,469
-texte « mes. » @ 69,526
-bouton « 1 » @ 124,538
-bouton « 2 » @ 180,538
-bouton « 3 » @ 236,538
-bouton « 4 » @ 292,538
-bouton « 5 » @ 348,538
-bouton « 6 » @ 404,538
-bouton « 7 » @ 460,538
-bouton « 8 » @ 516,538
-dessin « Mi4 » @ 69,586
-dessin « Ré♯4 » @ 69,616
-dessin « Ré4 » @ 69,646
-dessin « Do♯4 » @ 69,676
-texte « Do4 » @ 69,706
-dessin « Si3 » @ 69,736
-dessin « La♯3 » @ 69,766
-dessin « La3 » @ 69,796
-dessin « Sol♯3 » @ 69,826
-dessin « Sol3 » @ 69,856
-dessin « Fa♯3 » [coupé] @ 69,876
-dessin « Grille des notes : 38 notes » [coupé] @ 321,726
+texte « Régler le son de la piste ↓ » [coupé] @ 170,286
+bouton ● «  Enregistrer ma mélodie » @ 174,366
+icône (chronomètre) «  1 » @ 386,366
+icône (horloge et flèche) @ 478,366
+bouton « ? » @ 548,366
+bouton « ⬚ Sélectionner » [coupé, sélectionné] @ 96,483
+bouton « Tout voir » @ 230,483
+texte « − » @ 415,483
+texte « + » @ 502,483
+texte «   Zoom » @ 340,483
+texte « Tout » @ 216,564
+texte « Aucune » [désactivé] @ 321,564
+texte « ▲ ½ ton » [désactivé] @ 442,564
+texte « ▼ ½ ton » [désactivé, coupé] @ 526,564
+texte « Rien de choisi » @ 106,564
+texte « Copier » [désactivé] @ 94,645
+texte « Coller mes. 8 » [désactivé] @ 236,645
+texte « Dupliquer » [désactivé, coupé] @ 363,645
+texte « Supprimer » [désactivé] @ 473,645
+texte « mes. » @ 69,702
+bouton « 1 » @ 124,714
+bouton « 2 » @ 180,714
+bouton « 3 » @ 236,714
+bouton « 4 » @ 292,714
+bouton « 5 » @ 348,714
+bouton « 6 » @ 404,714
+bouton « 7 » @ 460,714
+bouton « 8 » @ 516,714
+dessin « Ré4 » @ 69,762
+dessin « Do♯4 » @ 69,792
+texte « Do4 » @ 69,822
+dessin « Si3 » @ 69,852
+dessin « La♯3 » [coupé] @ 69,874
+dessin « Grille des notes : 37 notes » [coupé] @ 321,814
 texte « Gamme et accords ↓ » @ 294,918
 texte « Reprendre le tuto » @ 147,990
 texte « Recommencer le tuto » @ 441,990
 icône (dossier ouvert) « Morceaux » @ 49,1062
 icône ↶ « Annuler » @ 147,1062
-icône ↷ « Rétablir » [désactivé] @ 237,1062
+icône ↷ « Rétablir » @ 237,1062
 bouton ▶ « le morceau » @ 335,1062
 texte « 116 Tempo » @ 438,1062
 icône (trois points reliés) « Partager » @ 534,1062

@@ -26,7 +26,6 @@ dessin « Fa2 » @ 69,757
 dessin « Mi2 » @ 69,787
 dessin « Ré♯2 » @ 69,816
 dessin « Grille des notes : 3 notes » [12 en pointillé, pointillé @ 194,787, pointillé @ 194,667, pointillé @ 194,577, pointillé @ 278,787, pointillé @ 278,667, pointillé @ 278,577, pointillé @ 391,787, pointillé @ 391,667, pointillé @ 391,577, pointillé @ 475,787, pointillé @ 475,667, pointillé @ 475,577, coupé] @ 321,682
-texte « Rien à poser ici : touche les notes en pointillé. » @ 321,573
 icône (liste) « Chapitres » @ 444,879
 texte « Les 4 accords Chapitre 5/15 · Étape 2/3 · 2/2 · Facile » @ 207,879
 icône ⌃ @ 531,879

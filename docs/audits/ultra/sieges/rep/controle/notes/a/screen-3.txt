@@ -15,18 +15,17 @@ bouton « Clap FX » @ 84,366
 bouton « Charley G 30 » @ 224,366
 bouton « Charley ouvert D 30 » @ 364,366
 bouton « Tom grave » @ 504,366
-bouton « Tom médium D 45 » [coupé] @ 84,447
-bouton « Tom aigu » [coupé] @ 224,447
-bouton « Rim D 50 » [coupé] @ 364,447
-bouton « Cowbell » [coupé] @ 504,447
-texte « Les 4 accords Chapitre 5/15 · Étape 2/3 · 1/2 · Facile » @ 207,528
-icône (liste) « Chapitres » @ 444,528
-icône ⌄ @ 531,528
-texte « À toi : touche « Créer la piste Accords ». » @ 252,609
-texte « ▸ Pourquoi ? » @ 294,651
-bouton ⊕ «   Créer la piste Accords » @ 294,813
-bouton ▶ «  Écouter l'exemple » @ 154,897
-bouton (œil) «  Montre-moi » @ 433,897
+bouton « Tom médium D 45 » [coupé] @ 84,451
+bouton « Tom aigu » [coupé] @ 224,451
+bouton « Rim D 50 » [coupé] @ 364,451
+bouton « Cowbell » [coupé] @ 504,451
+icône (liste) « Chapitres » @ 444,537
+texte « Les 4 accords Chapitre 5/15 · Étape 1/3 · Facile » @ 207,537
+icône ⌄ @ 531,537
+texte « Écoute les accords au piano : de petits coups qui sautillent et laissent de la place à la voix. » @ 294,636
+texte « • Accord : plusieurs notes jouées ensemble. » @ 221,694
+texte « ▸ Pourquoi ? » @ 294,732
+bouton ■ «  Arrêter l'écoute » @ 294,894
 icône ← «  Précédent » @ 107,978
 icône « Suivant  » → @ 493,978
 icône ↶ « Annuler » @ 69,1062

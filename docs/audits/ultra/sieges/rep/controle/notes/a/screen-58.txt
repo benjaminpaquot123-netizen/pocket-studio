@@ -13,37 +13,29 @@ bouton « Mélodie Pluck » ⋮ @ 357,186
 icône ♪ « Son » @ 501,186
 icône → @ 570,186
 texte « Partie : A » @ 67,249
-bouton ● «  Enregistrer ma mélodie » [coupé] @ 174,275
-icône (chronomètre) «  1 » [coupé] @ 386,275
-icône (horloge et flèche) [coupé] @ 478,272
-bouton « ⬚ Sélectionner » [coupé] @ 96,355
-bouton « Tout voir » @ 230,355
-texte « − » @ 415,355
-texte « + » @ 502,355
-texte «   Zoom » @ 340,355
-texte « Tout » @ 156,436
-texte « Aucune » @ 261,436
-texte « ▲ ½ ton » @ 382,436
-texte « ▼ ½ ton » [coupé] @ 496,436
-texte « 6 notes » @ 76,436
-texte « Copier » @ 94,517
-texte « Coller mes. 1 » [désactivé] @ 234,517
-texte « Dupliquer » [coupé] @ 361,517
-texte « Supprimer » @ 473,517
-texte « mes. » @ 69,574
-bouton « 1 » @ 321,586
-dessin « Mi4 » @ 69,634
-dessin « Ré♯4 » @ 69,664
-dessin « Ré4 » @ 69,694
-dessin « Do♯4 » @ 69,724
-texte « Do4 » @ 69,754
-dessin « Si3 » @ 69,784
-dessin « La♯3 » @ 69,814
-dessin « La3 » @ 69,844
-dessin « Sol♯3 » [coupé] @ 69,870
-dessin « Grille des notes : 43 notes » [coupé] @ 321,750
-texte « Il y avait déjà des notes ici : la copie s'y ajoute. » @ 262,667
-texte « Annuler » @ 466,667
+texte « Copier » @ 94,309
+texte « Coller mes. 1 » [désactivé] @ 234,309
+texte « Dupliquer » [coupé] @ 361,309
+texte « Supprimer » @ 473,309
+texte « mes. » @ 69,366
+bouton « 1 » @ 321,378
+dessin « Ré4 » @ 69,426
+dessin « Do♯4 » @ 69,456
+texte « Do4 » @ 69,486
+dessin « Si3 » @ 69,516
+dessin « La♯3 » @ 69,546
+dessin « La3 » @ 69,576
+dessin « Sol♯3 » @ 69,606
+dessin « Sol3 » @ 69,636
+dessin « Fa♯3 » @ 69,666
+dessin « Fa3 » @ 69,696
+dessin « Mi3 » @ 69,726
+dessin « Ré♯3 » @ 69,756
+dessin « Ré3 » @ 69,786
+dessin « Do♯3 » @ 69,816
+texte « Do3 » @ 69,846
+dessin « Si2 » [coupé] @ 69,871
+dessin « Grille des notes : 43 notes » [coupé] @ 321,646
 texte « Gamme et accords ↓ » @ 294,918
 texte « Reprendre le tuto » @ 147,990
 texte « Recommencer le tuto » @ 441,990

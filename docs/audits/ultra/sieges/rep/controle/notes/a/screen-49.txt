@@ -13,32 +13,15 @@ bouton « Mélodie Pluck » ⋮ @ 357,186
 icône ♪ « Son » @ 501,186
 icône → @ 570,186
 texte « Partie : A » @ 67,249
-texte « − » [coupé] @ 157,277
-icône ▾ « 8 mes. » [coupé] @ 255,277
-texte « + » [coupé] @ 353,277
-bouton « 1/16 » [coupé] @ 507,274
-texte « En rythme 50 % » [coupé] @ 480,335
-bouton « Accords » @ 109,335
-bouton « Basse en fantôme » @ 296,335
-texte « mes. » @ 69,392
-bouton « 1 » @ 321,404
-dessin « Mi4 » @ 69,452
-dessin « Ré♯4 » @ 69,482
-dessin « Ré4 » @ 69,512
-dessin « Do♯4 » @ 69,542
-texte « Do4 » @ 69,572
-dessin « Si3 » @ 69,602
-dessin « La♯3 » @ 69,632
-dessin « La3 » @ 69,662
-dessin « Sol♯3 » @ 69,692
-dessin « Sol3 » @ 69,722
-dessin « Fa♯3 » @ 69,752
-dessin « Fa3 » @ 69,782
-dessin « Mi3 » @ 69,812
-dessin « Ré♯3 » @ 69,842
-dessin « Ré3 » [coupé] @ 69,869
-dessin « Grille des notes : 36 notes » [coupé] @ 321,659
-texte « Gamme et accords ↓ » @ 294,918
+texte « Touche une case : ajoute une note. Touche une note : l'enlève ; si elle est choisie, il faut deux touches : « Aucune », puis la note. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force. » @ 294,344
+titre « IMPORTER DES NOTES » @ 182,500
+texte « Chante, siffle ou joue une mélodie (ou choisis un enregistrement, ou un fichier MIDI) : ses notes remplacent celles du piano roll. Annuler les ramène. » @ 294,570
+bouton (micro) «   Au micro » @ 165,659
+bouton (feuille et flèche) «   Un son » @ 423,659
+bouton (feuille et flèche) «   Un fichier MIDI (.mid) » @ 294,743
+titre « GAMME ET ACCORDS » @ 196,863
+bouton « ? » @ 329,863
+bouton « Accords du morceau (toutes les parties) » [coupé] @ 294,928
 texte « Reprendre le tuto » @ 147,990
 texte « Recommencer le tuto » @ 441,990
 icône (dossier ouvert) « Morceaux » @ 49,1062

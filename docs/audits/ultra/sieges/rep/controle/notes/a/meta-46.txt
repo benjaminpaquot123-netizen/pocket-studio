@@ -1,2 +1,2 @@
-route=dialogue:mode_switch
+route=synth/tab_Sons
 nouvelle=1

@@ -13,39 +13,42 @@ bouton « Mélodie Pluck » ⋮ @ 357,186
 icône ♪ « Son » @ 501,186
 icône → @ 570,186
 texte « Partie : A » @ 67,249
-texte « Tout » @ 156,320
-texte « Aucune » @ 261,320
-texte « ▲ ½ ton » @ 382,320
-texte « ▼ ½ ton » [coupé] @ 496,320
-texte « 6 notes » @ 76,320
-texte « Copier » @ 94,401
-texte « Coller mes. 4 » @ 236,401
-texte « Dupliquer » [coupé] @ 363,401
-texte « Supprimer » @ 473,401
-texte « mes. » @ 69,458
-bouton « 1 » [coupé] @ 138,470
-bouton « 2 » @ 283,470
-bouton « 3 » [coupé] @ 465,470
-dessin « Mi4 » @ 69,518
-dessin « Ré♯4 » @ 69,548
-dessin « Ré4 » @ 69,578
-dessin « Do♯4 » @ 69,608
-texte « Do4 » @ 69,638
-dessin « Si3 » @ 69,668
-dessin « La♯3 » @ 69,698
-dessin « La3 » @ 69,728
-dessin « Sol♯3 » @ 69,758
-dessin « Sol3 » @ 69,788
-dessin « Fa♯3 » @ 69,818
-dessin « Fa3 » @ 69,848
-dessin « Mi3 » [coupé] @ 69,872
-dessin « Grille des notes : 39 notes » [coupé] @ 321,692
+texte « Copier » @ 94,321
+texte « Coller mes. 8 » [désactivé] @ 236,321
+texte « Dupliquer » [coupé] @ 363,321
+texte « Supprimer » @ 473,321
+texte « mes. » @ 69,378
+bouton « 1 » @ 124,390
+bouton « 2 » @ 180,390
+bouton « 3 » @ 236,390
+bouton « 4 » @ 292,390
+bouton « 5 » @ 348,390
+bouton « 6 » @ 404,390
+bouton « 7 » @ 460,390
+bouton « 8 » @ 516,390
+dessin « Ré4 » @ 69,438
+dessin « Do♯4 » @ 69,468
+texte « Do4 » @ 69,498
+dessin « Si3 » @ 69,528
+dessin « La♯3 » @ 69,558
+dessin « La3 » @ 69,588
+dessin « Sol♯3 » @ 69,618
+dessin « Sol3 » @ 69,648
+dessin « Fa♯3 » @ 69,678
+dessin « Fa3 » @ 69,708
+dessin « Mi3 » @ 69,738
+dessin « Ré♯3 » @ 69,768
+dessin « Ré3 » @ 69,798
+dessin « Do♯3 » @ 69,828
+texte « Do3 » @ 69,858
+dessin « Si2 » [coupé] @ 69,877
+dessin « Grille des notes : 37 notes » [coupé] @ 321,652
 texte « Gamme et accords ↓ » @ 294,918
 texte « Reprendre le tuto » @ 147,990
 texte « Recommencer le tuto » @ 441,990
 icône (dossier ouvert) « Morceaux » @ 49,1062
 icône ↶ « Annuler » @ 147,1062
-icône ↷ « Rétablir » [désactivé] @ 237,1062
+icône ↷ « Rétablir » @ 237,1062
 bouton ▶ « le morceau » @ 335,1062
 texte « 116 Tempo » @ 438,1062
 icône (trois points reliés) « Partager » @ 534,1062

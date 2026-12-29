@@ -12,7 +12,7 @@ icône « Partie : A » ▾ @ 82,264
 texte « En rythme 50 % » [coupé] @ 480,351
 bouton « Accords » [sélectionné] @ 109,351
 bouton « Basse en fantôme » @ 296,351
-bouton « Accords · mesure 1/8 Accords en pointillé à toucher : 4 » @ 294,432
+bouton « Accords · mesure 1/8 Accords en pointillé à toucher : 5 » @ 294,432
 texte « mes. » @ 69,489
 bouton « 1 » @ 321,501
 texte « Do3 » @ 69,548
@@ -25,7 +25,7 @@ dessin « Fa♯2 » @ 69,727
 dessin « Fa2 » @ 69,757
 dessin « Mi2 » @ 69,787
 dessin « Ré♯2 » @ 69,816
-dessin « Grille des notes : 3 notes » [12 en pointillé, pointillé @ 194,787, pointillé @ 194,667, pointillé @ 194,577, pointillé @ 278,787, pointillé @ 278,667, pointillé @ 278,577, pointillé @ 391,787, pointillé @ 391,667, pointillé @ 391,577, pointillé @ 475,787, pointillé @ 475,667, pointillé @ 475,577, coupé] @ 321,682
+dessin « Grille des notes : 0 note » [15 en pointillé, pointillé @ 110,787, pointillé @ 110,667, pointillé @ 110,577, pointillé @ 194,787, pointillé @ 194,667, pointillé @ 194,577, pointillé @ 278,787, pointillé @ 278,667, pointillé @ 278,577, pointillé @ 391,787, pointillé @ 391,667, pointillé @ 391,577, pointillé @ 475,787, pointillé @ 475,667, pointillé @ 475,577, coupé] @ 321,682
 icône (liste) « Chapitres » @ 444,879
 texte « Les 4 accords Chapitre 5/15 · Étape 2/3 · 2/2 · Facile » @ 207,879
 icône ⌃ @ 531,879

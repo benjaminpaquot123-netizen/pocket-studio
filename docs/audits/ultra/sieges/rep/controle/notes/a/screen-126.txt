@@ -7,51 +7,51 @@ bouton ▶ « cette partie » @ 535,42
 bouton « 116  BPM » @ 73,114
 bouton « ? » @ 543,114
 icône ← @ 18,186
-bouton « Accords Piano électrique » ⋮ @ 156,186
-icône ♪ « Son » @ 336,186
-bouton « Basse ronde » @ 449,186
-bouton « Mélodie Pluck » [coupé] @ 532,186
+bouton « Accords Piano électrique » [coupé] @ 92,186
+bouton « Basse ronde » ⋮ @ 231,186
+icône ♪ « Son » @ 364,186
+bouton « Mélodie Pluck » @ 487,186
 icône → @ 570,186
 texte « Partie : A » @ 67,249
-bouton « ⬚ Sélectionner » [coupé] @ 96,297
-bouton « Tout voir » @ 230,297
-texte «   Zoom » @ 340,297
-texte « − » @ 415,298
-texte « + » @ 502,298
-texte « − » @ 157,378
-icône « 8 mes. » ▾ @ 255,378
-texte « + » @ 353,378
-bouton « 1/16 » [coupé] @ 507,378
-texte « Boucle » @ 73,378
-texte «   Note » @ 433,378
-bouton « Accords » @ 109,459
-bouton « Basse en fantôme » [coupé] @ 277,459
-texte « Coller mes. 2 » @ 460,459
-texte « mes. » @ 69,516
-bouton « 2 » [coupé] @ 122,528
-bouton « 3 » @ 193,528
-bouton « 4 » @ 277,528
-bouton « 5 » @ 361,528
-bouton « 6 » @ 445,528
-bouton « 7 » [coupé] @ 517,528
-dessin « Do♯3 » @ 69,576
-texte « Do3 » @ 69,606
-dessin « Si2 » @ 69,636
-dessin « La♯2 » @ 69,666
-dessin « La2 » @ 69,696
-dessin « Sol♯2 » @ 69,726
-dessin « Sol2 » @ 69,756
-dessin « Fa♯2 » @ 69,786
-dessin « Fa2 » @ 69,816
-dessin « Mi2 » @ 69,846
-dessin « Ré♯2 » [coupé] @ 69,871
-dessin « Grille des notes : 120 notes » [coupé] @ 321,721
+bouton « ✏ Dessiner » [sélectionné] @ 126,300
+bouton « ⬚ Sélectionner » @ 319,300
+bouton « Tout voir » [coupé] @ 487,300
+texte « − » @ 157,381
+icône « 8 mes. » ▾ @ 255,381
+texte « + » @ 353,381
+bouton « 1/16 » [coupé] @ 507,381
+texte « Boucle » @ 73,381
+texte «   Note » @ 433,381
+bouton « Accords » @ 109,462
+bouton « Basse en fantôme » [coupé] @ 277,462
+texte « Coller mes. 2 » @ 460,462
+texte « mes. » @ 69,519
+bouton « 1 » @ 124,531
+bouton « 2 » @ 180,531
+bouton « 3 » @ 236,531
+bouton « 4 » @ 292,531
+bouton « 5 » @ 348,531
+bouton « 6 » @ 404,531
+bouton « 7 » @ 460,531
+bouton « 8 » @ 516,531
+dessin « Si1 » @ 69,579
+dessin « La♯1 » @ 69,609
+dessin « La1 » @ 69,639
+dessin « Sol♯1 » @ 69,669
+dessin « Sol1 » @ 69,699
+dessin « Fa♯1 » @ 69,729
+dessin « Fa1 » @ 69,759
+dessin « Mi1 » @ 69,789
+dessin « Ré♯1 » @ 69,819
+dessin « Ré1 » @ 69,849
+dessin « Do♯1 » [coupé] @ 69,873
+dessin « Grille des notes : 48 notes » [coupé] @ 321,723
 texte « Gamme et accords ↓ » @ 294,918
 texte « Reprendre le tuto » @ 147,990
 texte « Recommencer le tuto » @ 441,990
 icône (dossier ouvert) « Morceaux » @ 49,1062
 icône ↶ « Annuler » @ 147,1062
-icône ↷ « Rétablir » @ 237,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
 bouton ▶ « le morceau » @ 335,1062
 texte « 116 Tempo » @ 438,1062
 icône (trois points reliés) « Partager » @ 534,1062

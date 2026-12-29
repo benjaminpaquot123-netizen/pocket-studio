@@ -1,1 +1,1 @@
-appui-long 279 676
+glisse 80 300 500 300

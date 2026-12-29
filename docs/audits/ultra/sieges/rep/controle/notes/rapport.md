@@ -1,57 +1,59 @@
 # Siège de contrôle : REP-RESTES-NOTES (chapitres 5, 6 et 7 du tuto Pop, puis la grille des notes)
 
-code testé : e723c11c5b508feec155a2d77cde692d6433addd
+code testé : 4eb72bc08c2891edddeffd4c5fc935bdb5381bc5
 joué par : sous-agent neuf
 
-siege: notes | profil: debutant-pop | lang: fr | device: 588x1278 | font: 100 | mode: simple (chapitres), pro (grille, dès l'écran 47)
-mission: tuto Pop chapitres 5, 6, 7, puis essais dans la grille des notes (a à j) | buts: atteints (147 écrans) ; le banc écrit « partielle » car il compte les 15 chapitres du tuto, je n'en avais que trois à jouer
+siege: notes | profil: debutant-pop | lang: fr | device: 588x1278 | font: 100 | mode: simple jusqu'à l'écran 45, Pro ensuite
+mission: tuto Pop chapitres 5 à 7, puis essais a. à j. dans la grille des notes | buts: partiels selon la mesure du banc (tout le tuto : 7 chapitres sur 15, sans Bravo) ; chapitres 5 à 7 demandés et essais a. à j. tous joués (149 écrans)
 chapitres:
-- 5 (les 4 accords) : fini, écran 13
-- 6 (la basse) : fini, écran 25
-- 7 (la mélodie) : fini, écran 42 (exemple passé sans l'écouter)
+- 5 : fini, écran 13
+- 6 : fini, écran 25
+- 7 : fini, écran 42
 hesitations:
-- écran 6 : je touche un accord déjà posé, on me répond « Rien à poser ici : touche les notes en pointillé. »
-- écrans 28-32 : la consigne repliée dit « Exemple passé sans l'écouter. Lire », pas ce qu'il faut faire ; seule la bande « Encore N notes en pointillé à toucher » guide
-- écran 34 : phrase coupée (« Lire la suite »), pointillés minuscules
-- écran 102 : je veux encadrer des notes en glissant vers le bas, c'est la page qui défile
-- écran 115 et 133-135 : « Humaniser » est tout au bout d'une rangée à faire glisser deux ou trois fois
+- écran 17 : 6 pointillés, mais le halo est sur le dernier (Si1), pas sur le premier ; pareil écran 34 (halo sur le 2e).
+- écran 28 : carte repliée, elle ne montre que « Exemple passé sans l'écouter. Lire » ; la consigne de toucher les notes est cachée.
+- écran 47 : en passant en Pro la vue remonte en haut, la grille n'est plus à l'écran.
+- écran 65 : « Effacer » est caché au bout d'une rangée à faire glisser ; écran 136 : « Humaniser » aussi.
+- écran 86 : la barre dit « Coller mes. 8 » alors que la note choisie est en mes. 6 ; pareil écran 98 (choix en mes. 2).
+- écran 92 : en « Sélectionner », tirer un cadre vers le bas fait défiler la page, rien n'est choisi, sans explication.
+- écran 101 : retoucher « Sélectionner » ne le quitte pas ; il faut « Dessiner », hors de vue à gauche.
+- écrans 139 à 142 : « Zoom + » ne suit pas la note choisie, elle sort de la vue.
 abandon: non
-incidents-banc: aucun. Maladresses à moi, annulées : écrans 48, 69, 103, 123
+incidents-banc: aucun (une image refusée écran 35, plafond d'images)
 defauts:
-- D1 | écrans 90, 98 (images 97, 102) | une note glissée vers une ligne hors gamme (Do♯4 vers Ré4) reste à sa place sans aucun message, alors que toucher une case hors gamme est très bien expliqué | gravite moyen
-- D2 | écrans 74, 103 | « Coller mes. » sur une mesure déjà remplie ajoute les notes aux anciennes sans le dire (38 -> 39, 38 -> 44), alors que « Dupliquer » prévient (58). Annuler marche | gravite moyen
-- D3 | écrans 78-82, 104, 117, 122, 126-127 | la mesure verte et « Coller mes. N » désignent une mesure que je n'ai jamais touchée : après Annuler (4 au lieu de 3), sur l'autre piste (2), et elle passe de 2 à 5 en zoomant | gravite moyen
-- D4 | écran 24 (reste vrai au 25) | chapitre 6, après « Étape suivante » : 4 des 6 notes posées (les Mi1) sortent de vue derrière le panneau | gravite moyen
-- D5 | écran 12 | chapitre 5, après « Étape suivante » : le panneau grandit, la note du bas (Mi2) des accords posés sort de vue | gravite mineur
-- D6 | écrans 28-32 | chapitre 7 : la consigne repliée ne donne pas l'instruction | gravite moyen
-- D7 | écrans 34-39 | chapitre 7, mesure 2 : lignes de 9 px au lieu de 20, noms des touches disparus ; « Y aller » n'agrandit pas. J'ai posé les 4 notes du premier coup | gravite moyen
-- D8 | écran 41 | chapitre 7, dernière étape : le panneau cache toute la grille | gravite mineur
-- D9 | écrans 84, 87 | « Zoom − » n'est jamais grisé ; au maximum, il ne fait rien et ne dit rien | gravite mineur
-- D10 | écran 89 | dézoomé, une note prise par son bord droit et tirée de 2 lignes ne bouge pas, sans un mot ; prise au milieu, ça marche (93) | gravite mineur
-- D11 | écran 136 | premier « Humaniser » : rien de visible, aucun message ; je ne sais pas si ça a marché | gravite mineur
-- D12 | écrans 118, 121 | retour sur la piste Mélodie : la grille est à une autre hauteur (Do♯4 en haut au lieu de Mi4) | gravite mineur
-- D13 | écran 60 | supprimer 6 notes choisies : aucun message, alors qu'« Effacer » en montre un. Annuler marche | gravite mineur
-- D14 | écran 102 | « Sélectionner » : glisser vers le bas pour encadrer fait défiler la page, sans explication | gravite mineur
-- D15 | écrans 54-57 | le message « pas dans la gamme » couvre le haut de la grille pendant plusieurs gestes | gravite mineur
+- D1 | écrans 78 à 80 | dézoomé au plus, une note longue (22 px) prise en son milieu et glissée d'un pas (3,5 px) ne se déplace pas : elle s'allonge d'un pas, sans rien dire. Prise à son bord gauche, elle se déplace (81) | gravite moyen
+- D2 | écrans 109 et 110 | une seule mesure copiée ; après « Coller mes. 4 » le bouton propose mes. 6, puis mes. 8 : une mesure sautée à chaque collage | gravite moyen
+- D3 | écran 109 | « Coller » sur une mesure déjà remplie ajoute par-dessus sans aucun message, alors que « Dupliquer » le dit | gravite moyen
+- D4 | écrans 126 à 128 | en changeant de piste, la mes. 2 est allumée en vert sur Basse et Accords où je n'ai rien touché ; rien n'est pourtant choisi | gravite moyen
+- D5 | écran 67 | « Effacer » enlève les 37 notes de la piste sans demander et sans dire que c'est toute la piste (« Annuler » est là) | gravite moyen
+- D6 | écrans 24 et 12 | après « Étape suivante », la carte agrandie cache des notes : ch. 6, 2 notes sur 6 restent en vue ; ch. 5, la rangée du bas des accords est cachée | gravite moyen
+- D7 | écran 41 | ch. 7 étape 4 (facultative) : la carte cache toute la grille | gravite mineur
+- D8 | écran 34 | ch. 7 mesure 2 : lignes de 20 à 9 px, pointillés très minces ; encore 9 px après « Y aller » (35) | gravite moyen
+- D9 | écran 51 | page défilée, le début du message de gamme est coupé en haut (entier écran 52) | gravite mineur
+- D10 | écran 83 | note montée d'une ligne sur une hauteur hors gamme : elle reste où elle était, sans explication | gravite mineur
+- D11 | écrans 54 à 57 | « Il y avait déjà des notes ici » : la vue reste sur la mes. 1 et la mesure n'est pas nommée | gravite mineur
+- D12 | écrans 137, 147 à 149 | « Humaniser » ne dit rien ; dézoomé, on ne voit pas s'il a agi | gravite mineur
+- D13 | écran 59 | après le « Annuler » du message, la flèche ↶ remet la copie (44 notes) : déroutant | gravite mineur
 points demandés:
-- à côté de la case (ch. 5) : une ligne au-dessus, l'accord se pose quand même (5) ; deux lignes au-dessus, rien n'est posé et « Rien à poser ici : touche les notes en pointillé. » (7). Rien perdu.
-- notes en vue (ch. 5 à 7) : perdues de vue en partie aux écrans 12 et 24, cachées par le panneau à l'écran 41 ; les pointillés à toucher étaient tous en vue aux écrans 17, 28 et 34.
-- a. (54-57) oui, où et pourquoi : « Do4 n'est pas dans la gamme : ta note est posée sur Si3. « Verrouiller la gamme » éteint, elle reste où tu touches. » Le verrou était déjà allumé. En glissant : aucun message (D1).
-- b. (62-64) pas prévenu avant ; un seul message après, « Notes effacées : 37 », avec « Annuler ». Annulé : 37 notes revenues.
-- c. (57-59) oui, c'est dit : « Il y avait déjà des notes ici : la copie s'y ajoute. » avec « Annuler ». 37 -> 43, annulé -> 37. La mesure 2 qui reçoit la copie n'est pas en vue.
-- d. (69-77, image 76) la note tenue, qui débordait de 5 pas dans la mesure 3, reste entière après le collage en mesure 3. Mais collage sans avertissement (D2).
-- e. au plus large, 8 mesures, 56 px par mesure, donc 3,5 px par pas (83-84). Un pas (4 px) : arrivée 1 pas à droite, même ligne (85, image 87). Deux pas (7 px) : exactement 2 pas, même ligne (88, image 91). Monter de 2 lignes, prise au milieu : Do♯4 -> Ré♯4 (93, image 97) ; d'une ligne : Ré♯4 -> Mi4 (99, image 102) ; d'une ligne vers Ré4, hors gamme : ne bouge pas (90, 98). Aucune note disparue en glissant. Appui long : le menu s'ouvre (91). Simple touche : la note est enlevée sans message (96), Annuler la rend (97) ; si une autre note est choisie, elle s'ajoute au choix (94).
-- f. (106-112) la ligne dit « Force de cette note 59 % », puis « Copier ces 3 notes », « Dupliquer », « Supprimer ces 3 notes ». Groupe glissé de 7 px : les 3 notes arrivent 2 pas plus loin, même hauteur (image 112).
-- g. (132-139) oui : Si2 seul choisi, après 4 « Humaniser » les trois notes de l'accord ont bougé ensemble de 2 px à gauche (images 136 et 139). Après un seul, rien de visible.
-- h. non, la grille ne saute pas : dézoomé (115 -> 116) et zoomé au maximum (141 -> 142), mêmes positions. La sélection est oubliée sans un mot.
-- i. assez clair : toucher une case vide enlève le choix, sans rien poser. En Sélectionner, « Rien de choisi » s'affiche (140). En Dessiner, après un appui long, la barre du choix disparaît sans message (145) ; c'est la touche suivante qui pose une note (146, annulée 147).
-- j. (116-122) la mesure touchée (6, puis 7) en Mélodie n'est pas marquée sur Accords. Mais une autre mesure, que je n'ai pas touchée, y est verte (mes. 2), et au retour en Mélodie c'est la 4 (D3).
+- tuto, à côté : écran 6, Fa♯2 touché -> « Rien à poser ici : touche les notes en pointillé. », rien n'est posé. Clair.
+- tuto, notes en vue : pendant la pose, tout reste en vue (7 à 11, 18 à 23, 29 à 33). Après « Étape suivante », non : ch. 6 écran 24 (2 sur 6), ch. 5 écran 12 (2 rangées sur 3).
+- a. écran 51 : Sol3 touché -> posé sur Fa♯3, « Sol3 n'est pas dans la gamme : ta note est posée sur Fa♯3. « Verrouiller la gamme » éteint, elle reste où tu touches. » Où et pourquoi sont dits (voir D9).
+- b. écran 67 : pas prévenu avant ; un seul message, « Notes effacées : 37 » avec « Annuler ». Annulé écran 68 : 37 notes revenues.
+- c. écran 54 : dit (« Il y avait déjà des notes ici : la copie s'y ajoute. ») ; bouton du message écran 55 : 43 -> 37 notes. Deux fois de suite (56, 57) : dit à chaque fois. Dernière mesure (77) : « La boucle s'est allongée pour que tout y tienne : 9 mesures. », sans bouton « Annuler » ; ↶ remet tout (78). Deux notes choisies : dans la mes. 2 déjà remplie (99), dit par l'appli, recouvrement non vérifié à l'image, annulé (100) ; vers un endroit vide (118), rien n'est dit : bien.
+- d. écrans 105 à 109 : note de la mes. 3 allongée au-delà de la barre, mes. 1 collée en mes. 4 : la note tenue reste entière (voir D2, D3).
+- e. dézoom au plus écran 74 : mesure 56 px, 1 pas = 3,5 px. Un pas : note courte exacte (82), note longue prise au milieu allongée (79, D1). Deux pas : exact, pas 7 -> 9, même hauteur (81). Une ligne plus haut (Fa3, hors gamme) : ne bouge pas (83). Deux lignes : Fa♯3, même pas (84). Aucune note disparue. Appui long : menu ouvert, « Force 59 % », copier, dupliquer, supprimer (85). Simple touche : la note choisie se désélectionne (87), la touche suivante la supprime (88) ; annulé (89).
+- f. écran 96 : « Force de cette note 59 % », puis « Copier ces 2 notes », « Supprimer ces 2 notes » : clair. Groupe glissé de deux pas dézoomé (98) : les deux notes avancent de 2 pas exactement.
+- g. écrans 145 et 149 : une note choisie sur trois, trois touches sur « Humaniser » : les trois notes de l'accord ont avancé ensemble (bord gauche x 202 -> 197). L'accord reste ensemble. Une première touche au bord du bouton (137) n'a rien changé de visible.
+- h. écran 104 (et 121) : en sortant par « Dessiner », la grille ne saute pas, lignes et mesures aux mêmes places ; à l'entrée non plus (91, 115).
+- i. « Sélectionner » : case vide -> « Rien de choisi », rien n'est posé (119) : clair. « Dessiner » avec une mesure choisie : la 1re touche ailleurs désélectionne seulement, aucune note posée, aucun mot (124) : on peut croire que la touche a raté.
+- j. mes. 5 choisie sur Mélodie (125) : elle n'est pas marquée sur Basse (126), ni au retour (127) ; mais la mes. 2 est verte sur chaque piste (D4).
 bloqués : 0
 graves neufs : 0
-limites: rien écouté (le banc écrit seulement ce qui joue) ; exemple du chapitre 7 passé ; « Humaniser » mesuré au pixel, sur un seul accord ; message de « Humaniser » cherché seulement dans le texte et les images ; un seul téléphone, police 100 ; chapitres 8 à 15 non joués ; « Dupliquer » du menu à plusieurs notes non essayé
+limites: son jamais écouté à l'oreille (seulement « Son : … » rendu par l'outil) ; pas de lecture lancée pour entendre « Humaniser » ; « Coller » d'une note de même hauteur sur la note tenue pas essayé ; mesure de boucle suivante de D2 constatée avec la seule mes. 1 copiée ; hors mode Pro, essais a. à j. non joués ; positions lues au pixel sur les images, à 1 ou 2 px près.
 
 note du correcteur, après lecture des écrans (les constats ci-dessus sont ceux du testeur) :
-- D4 (écran 24) : la grille n'a pas défilé, sa première ligne reste Fa2. Le panneau de l'étape suivante est plus haut : il reste environ 11 lignes en vue, et le motif en demande 13 (de Mi2 à Mi1). Les six notes ne peuvent pas tenir ensemble à cette hauteur de ligne.
-- D1 (écrans 90, 98) : un glissement, pas une touche ; la phrase de p01a-D1 parle de la touche. Laissé, écrit aux restes du rapport.
-- D10 (écran 89) : la note était prise par son bord droit, qui règle sa longueur ; un geste droit vers le haut n'y change rien.
+- D1 (écrans 78 à 80) : la moitié droite d'une petite note est son bord, qui l'allonge (règle F17, SONS-15, d'avant ce lot). Prise par sa moitié gauche, la même note se glisse. Laissé, écrit aux restes du rapport.
+- D10 (écran 83) : un glissement, pas une touche ; la phrase de p01a-D1 parle de la touche. Laissé, écrit aux restes.
+- D6 (écran 24) : la grille n'a pas défilé, le panneau de l'étape suivante est plus haut (fichiers du tuto, hors du lot).
+- `incidents-lot.tsv` : le « fichier écrit hors des sièges » est le rapport du lot, complété par le correcteur pendant que le testeur jouait. Aucun fichier de l'appli ni du banc n'a changé.
 - « joué par » : le sous-agent n'avait ni le code ni le rapport du lot, seulement la mission et la liste des points à essayer.

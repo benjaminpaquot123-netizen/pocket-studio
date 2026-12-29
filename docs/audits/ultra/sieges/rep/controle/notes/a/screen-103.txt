@@ -13,39 +13,39 @@ bouton « Mélodie Pluck » ⋮ @ 357,186
 icône ♪ « Son » @ 501,186
 icône → @ 570,186
 texte « Partie : A » @ 67,249
-texte « Régler le son de la piste ↓ » [coupé] @ 170,287
-bouton ● «  Enregistrer ma mélodie » @ 174,368
-icône (chronomètre) «  1 » @ 386,368
-icône (horloge et flèche) @ 478,368
-bouton « ? » @ 548,368
-bouton « ✏ Dessiner » [coupé] @ 106,485
-bouton « ⬚ Sélectionner » [sélectionné] @ 279,485
-bouton « Tout voir » @ 458,485
-texte «   Zoom » [coupé] @ 541,485
-texte « Tout » @ 156,566
-texte « Aucune » @ 261,566
-texte « ▲ ½ ton » @ 382,566
-texte « ▼ ½ ton » [coupé] @ 496,566
-texte « 6 notes » @ 76,566
-texte « Copier » @ 94,647
-texte « Coller mes. 6 » @ 236,647
-texte « Dupliquer » [coupé] @ 363,647
-texte « Supprimer » @ 473,647
-texte « mes. » @ 69,704
-bouton « 1 » @ 124,716
-bouton « 2 » @ 180,716
-bouton « 3 » @ 236,716
-bouton « 4 » @ 292,716
-bouton « 5 » @ 348,716
-bouton « 6 » @ 404,716
-bouton « 7 » @ 460,716
-bouton « 8 » @ 516,716
-dessin « Mi4 » @ 69,764
-dessin « Ré♯4 » @ 69,794
-dessin « Ré4 » @ 69,824
-dessin « Do♯4 » @ 69,854
-texte « Do4 » [coupé] @ 69,875
-dessin « Grille des notes : 44 notes » [coupé] @ 321,815
+bouton « ✏ Dessiner » @ 126,300
+bouton « ⬚ Sélectionner » [sélectionné] @ 319,300
+bouton « Tout voir » [coupé] @ 487,300
+texte « Tout » @ 156,381
+texte « Aucune » @ 261,381
+texte « ▲ ½ ton » @ 382,381
+texte « ▼ ½ ton » [coupé] @ 496,381
+texte « 2 notes » @ 76,381
+texte « Copier » @ 94,462
+texte « Coller mes. 8 » [désactivé] @ 236,462
+texte « Dupliquer » [coupé] @ 363,462
+texte « Supprimer » @ 473,462
+texte « mes. » @ 69,519
+bouton « 1 » @ 124,531
+bouton « 2 » @ 180,531
+bouton « 3 » @ 236,531
+bouton « 4 » @ 292,531
+bouton « 5 » @ 348,531
+bouton « 6 » @ 404,531
+bouton « 7 » @ 460,531
+bouton « 8 » @ 516,531
+dessin « Ré4 » @ 69,579
+dessin « Do♯4 » @ 69,609
+texte « Do4 » @ 69,639
+dessin « Si3 » @ 69,669
+dessin « La♯3 » @ 69,699
+dessin « La3 » @ 69,729
+dessin « Sol♯3 » @ 69,759
+dessin « Sol3 » @ 69,789
+dessin « Fa♯3 » @ 69,819
+dessin « Fa3 » @ 69,849
+dessin « Mi3 » [coupé] @ 69,873
+dessin « Grille des notes : 37 notes » [coupé] @ 321,723
 texte « Gamme et accords ↓ » @ 294,918
 texte « Reprendre le tuto » @ 147,990
 texte « Recommencer le tuto » @ 441,990

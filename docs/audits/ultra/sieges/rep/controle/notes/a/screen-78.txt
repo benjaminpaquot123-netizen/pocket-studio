@@ -13,36 +13,35 @@ bouton « Mélodie Pluck » ⋮ @ 357,186
 icône ♪ « Son » @ 501,186
 icône → @ 570,186
 texte « Partie : A » @ 67,249
-bouton « ⬚ Sélectionner » [coupé] @ 96,307
-bouton « Tout voir » @ 230,307
-texte « − » @ 415,307
-texte « + » @ 502,307
-texte «   Zoom » @ 340,307
-texte « Tout » @ 155,388
-texte « Aucune » @ 260,388
-texte « ▲ ½ ton » @ 381,388
-texte « ▼ ½ ton » [coupé] @ 495,388
-texte « 5 notes » @ 75,388
-texte « Copier » @ 94,469
-texte « Coller mes. 4 » @ 236,469
-texte « Dupliquer » [coupé] @ 363,469
-texte « Supprimer » @ 473,469
-texte « mes. » @ 69,526
-bouton « 1 » [coupé] @ 138,538
-bouton « 2 » @ 283,538
-bouton « 3 » [coupé] @ 465,538
-dessin « Mi4 » @ 69,586
-dessin « Ré♯4 » @ 69,616
-dessin « Ré4 » @ 69,646
-dessin « Do♯4 » @ 69,676
-texte « Do4 » @ 69,706
-dessin « Si3 » @ 69,736
-dessin « La♯3 » @ 69,766
-dessin « La3 » @ 69,796
-dessin « Sol♯3 » @ 69,826
-dessin « Sol3 » @ 69,856
-dessin « Fa♯3 » [coupé] @ 69,876
-dessin « Grille des notes : 38 notes » [coupé] @ 321,726
+bouton « Accords » @ 109,321
+bouton « Basse en fantôme » @ 296,321
+texte « En rythme 50 % » [coupé] @ 480,321
+texte « mes. » @ 69,378
+bouton « 1 » @ 124,390
+bouton « 2 » @ 180,390
+bouton « 3 » @ 236,390
+bouton « 4 » @ 292,390
+bouton « 5 » @ 348,390
+bouton « 6 » @ 404,390
+bouton « 7 » @ 460,390
+bouton « 8 » @ 516,390
+dessin « Ré4 » @ 69,438
+dessin « Do♯4 » @ 69,468
+texte « Do4 » @ 69,498
+dessin « Si3 » @ 69,528
+dessin « La♯3 » @ 69,558
+dessin « La3 » @ 69,588
+dessin « Sol♯3 » @ 69,618
+dessin « Sol3 » @ 69,648
+dessin « Fa♯3 » @ 69,678
+dessin « Fa3 » @ 69,708
+dessin « Mi3 » @ 69,738
+dessin « Ré♯3 » @ 69,768
+dessin « Ré3 » @ 69,798
+dessin « Do♯3 » @ 69,828
+texte « Do3 » @ 69,858
+dessin « Si2 » [coupé] @ 69,877
+dessin « Grille des notes : 37 notes » [coupé] @ 321,652
 texte « Gamme et accords ↓ » @ 294,918
 texte « Reprendre le tuto » @ 147,990
 texte « Recommencer le tuto » @ 441,990

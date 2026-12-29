@@ -13,37 +13,31 @@ bouton « Mélodie Pluck » ⋮ @ 357,186
 icône ♪ « Son » @ 501,186
 icône → @ 570,186
 texte « Partie : A » @ 67,249
-bouton ● «  Enregistrer ma mélodie » [coupé] @ 174,275
-icône (chronomètre) «  1 » [coupé] @ 386,275
-icône (horloge et flèche) [coupé] @ 478,272
-bouton « ⬚ Sélectionner » [coupé] @ 96,355
-bouton « Tout voir » @ 230,355
-texte « − » @ 415,355
-texte « + » @ 502,355
-texte «   Zoom » @ 340,355
-texte « − » @ 157,436
-icône « 8 mes. » ▾ @ 255,436
-texte « + » @ 353,436
-bouton « 1/16 » [coupé] @ 507,436
-texte « Boucle » @ 73,436
-texte «   Note » @ 433,436
-bouton « Basse en fantôme » [coupé] @ 61,517
-texte « En rythme 50 % » @ 183,517
-texte « 100 % » @ 336,517
-bouton « ? » @ 411,517
-texte « Effacer » @ 491,517
-texte « mes. » @ 69,574
-bouton « 1 » @ 321,586
-dessin « Mi4 » @ 69,634
-dessin « Ré♯4 » @ 69,664
-dessin « Ré4 » @ 69,694
-dessin « Do♯4 » @ 69,724
-texte « Do4 » @ 69,754
-dessin « Si3 » @ 69,784
-dessin « La♯3 » @ 69,814
-dessin « La3 » @ 69,844
-dessin « Sol♯3 » [coupé] @ 69,870
-dessin « Grille des notes : 37 notes » [coupé] @ 321,750
+texte « Régler le son de la piste ↓ » [coupé] @ 170,287
+bouton ● «  Enregistrer ma mélodie » @ 174,368
+icône (chronomètre) «  1 » @ 386,368
+icône (horloge et flèche) @ 478,368
+bouton « ? » @ 548,368
+bouton « ✏ Dessiner » [sélectionné] @ 126,485
+bouton « ⬚ Sélectionner » @ 319,485
+bouton « Tout voir » [coupé] @ 487,485
+texte « − » @ 157,566
+icône « 8 mes. » ▾ @ 255,566
+texte « + » @ 353,566
+texte « Boucle » @ 73,566
+texte «   Note » @ 433,566
+bouton « 1/16 » [coupé] @ 507,566
+bouton « Accords » @ 109,647
+bouton « Basse en fantôme » @ 296,647
+texte « En rythme 50 % » [coupé] @ 480,647
+texte « mes. » @ 69,704
+bouton « 1 » @ 321,716
+dessin « Ré4 » @ 69,764
+dessin « Do♯4 » @ 69,794
+texte « Do4 » @ 69,824
+dessin « Si3 » @ 69,854
+dessin « La♯3 » [coupé] @ 69,875
+dessin « Grille des notes : 37 notes » [coupé] @ 321,815
 texte « Gamme et accords ↓ » @ 294,918
 texte « Reprendre le tuto » @ 147,990
 texte « Recommencer le tuto » @ 441,990

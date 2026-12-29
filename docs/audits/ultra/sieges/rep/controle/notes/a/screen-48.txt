@@ -13,29 +13,33 @@ bouton « Mélodie Pluck » ⋮ @ 357,186
 icône ♪ « Son » @ 501,186
 icône → @ 570,186
 texte « Partie : A » @ 67,249
-bouton « Clavier » @ 78,324
-bouton « Notes » [sélectionné] @ 203,324
-icône (poubelle et traits) «  Vider » @ 508,324
-texte « Régler le son de la piste ↓ » @ 170,411
-bouton ● «  Enregistrer ma mélodie » @ 174,504
-icône (chronomètre) «  1 » @ 386,504
-icône (horloge et flèche) @ 478,504
-bouton « ? » @ 548,504
-bouton « ✏ Dessiner » [sélectionné] @ 126,621
-bouton « ⬚ Sélectionner » @ 319,621
-bouton « Tout voir » [coupé] @ 487,621
-texte « − » @ 157,702
-icône « 8 mes. » ▾ @ 255,702
-texte « + » @ 353,702
-bouton « 1/16 » [coupé] @ 507,702
-texte « Boucle » @ 73,702
-texte «   Note » @ 433,702
-texte « En rythme 50 % » [coupé] @ 480,783
-bouton « Accords » @ 109,783
-bouton « Basse en fantôme » @ 296,783
-texte « mes. » @ 69,840
-bouton « 1 » @ 321,852
-texte « Gamme et accords ↓ » @ 294,918
+titre « GAMME ET ACCORDS » @ 196,315
+bouton « ? » @ 329,315
+bouton « Accords du morceau (toutes les parties) » @ 294,385
+texte « Fa♯ mineure » @ 249,469
+texte « Si majeure » @ 411,469
+texte « Sol♯ mineure » [coupé] @ 519,469
+texte « Deviner » @ 78,469
+bouton « Libre » @ 218,553
+bouton « Majeure » [sélectionné] @ 344,553
+bouton « Mineure » @ 482,553
+texte « Gamme » @ 78,553
+texte « Verrouiller la gamme » @ 143,623
+bouton « ? » @ 266,622
+texte « Le clavier, les pads d'accords et le MIDI ne jouent que les notes de la gamme : pas de fausse note. » @ 255,684
+bouton [allumé] @ 507,663
+bouton « Do » @ 207,773
+bouton « Do♯ » @ 300,773
+bouton « Ré » @ 391,773
+bouton « Mi♭ » @ 479,773
+bouton « Mi » [coupé, sélectionné] @ 537,773
+texte « Tonique » @ 79,773
+texte « Changer de gamme ne déplace pas les notes déjà posées. » @ 294,848
+bouton « I–V–vi–IV » [sélectionné] @ 275,923
+bouton « vi–IV–I–V » @ 428,923
+bouton « ii–V–I–I » [coupé] @ 527,923
+texte « Progression » @ 96,923
+bouton « ? » @ 172,923
 texte « Reprendre le tuto » @ 147,990
 texte « Recommencer le tuto » @ 441,990
 icône (dossier ouvert) « Morceaux » @ 49,1062

@@ -13,41 +13,45 @@ bouton « Basse ronde » @ 449,186
 bouton « Mélodie Pluck » [coupé] @ 532,186
 icône → @ 570,186
 texte « Partie : A » @ 67,249
-bouton « ⬚ Sélectionner » [coupé] @ 96,297
-bouton « Tout voir » @ 230,297
-texte «   Zoom » @ 340,297
-texte « − » @ 415,298
-texte « + » @ 502,298
-texte « − » @ 157,378
-icône « 8 mes. » ▾ @ 255,378
-texte « + » @ 353,378
-bouton « 1/16 » [coupé] @ 507,378
-texte « Boucle » @ 73,378
-texte «   Note » @ 433,378
-bouton « Accords » @ 109,459
-bouton « Basse en fantôme » [coupé] @ 277,459
-texte « Coller mes. 5 » @ 460,459
-texte « mes. » @ 69,516
-bouton « 4 » [coupé] @ 205,528
-bouton « 5 » [coupé] @ 432,528
-dessin « Do♯3 » @ 69,576
-texte « Do3 » @ 69,606
-dessin « Si2 » @ 69,636
-dessin « La♯2 » @ 69,666
-dessin « La2 » @ 69,696
-dessin « Sol♯2 » @ 69,726
-dessin « Sol2 » @ 69,756
-dessin « Fa♯2 » @ 69,786
-dessin « Fa2 » @ 69,816
-dessin « Mi2 » @ 69,846
-dessin « Ré♯2 » [coupé] @ 69,871
-dessin « Grille des notes : 120 notes » [coupé] @ 321,721
+bouton « ✏ Dessiner » @ 126,300
+bouton « ⬚ Sélectionner » [sélectionné] @ 319,300
+bouton « Tout voir » [coupé] @ 487,300
+texte « Tout » @ 142,381
+texte « Aucune » @ 247,381
+texte « ▲ ½ ton » @ 368,381
+texte « ▼ ½ ton » @ 489,381
+texte « 1 note » @ 69,381
+texte « Copier » @ 94,462
+texte « Coller mes. 2 » @ 236,462
+texte « Dupliquer » [coupé] @ 363,462
+texte « Supprimer » @ 473,462
+texte « mes. » @ 69,519
+bouton « 1 » @ 124,531
+bouton « 2 » @ 180,531
+bouton « 3 » @ 236,531
+bouton « 4 » @ 292,531
+bouton « 5 » @ 348,531
+bouton « 6 » @ 404,531
+bouton « 7 » @ 460,531
+bouton « 8 » @ 516,531
+dessin « Do♯3 » @ 69,579
+texte « Do3 » @ 69,609
+dessin « Si2 » @ 69,639
+dessin « La♯2 » @ 69,669
+dessin « La2 » @ 69,699
+dessin « Sol♯2 » @ 69,729
+dessin « Sol2 » @ 69,759
+dessin « Fa♯2 » @ 69,789
+dessin « Fa2 » @ 69,819
+dessin « Mi2 » @ 69,849
+dessin « Ré♯2 » [coupé] @ 69,873
+dessin « Grille des notes : 120 notes » [coupé] @ 321,723
 texte « Gamme et accords ↓ » @ 294,918
 texte « Reprendre le tuto » @ 147,990
 texte « Recommencer le tuto » @ 441,990
 icône (dossier ouvert) « Morceaux » @ 49,1062
 icône ↶ « Annuler » @ 147,1062
-icône ↷ « Rétablir » @ 237,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
 bouton ▶ « le morceau » @ 335,1062
 texte « 116 Tempo » @ 438,1062
 icône (trois points reliés) « Partager » @ 534,1062

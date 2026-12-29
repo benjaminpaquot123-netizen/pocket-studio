@@ -1,2 +1,2 @@
-route=synth/tab_simple_Clavier
+route=dialogue:mode_switch
 nouvelle=1

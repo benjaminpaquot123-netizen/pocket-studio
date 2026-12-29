@@ -1,2 +1,2 @@
-route=dialogue:roll_note_menu
-nouvelle=1
+route=synth/tab_Sons
+nouvelle=0

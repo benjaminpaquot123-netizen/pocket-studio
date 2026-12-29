@@ -13,46 +13,45 @@ bouton « Mélodie Pluck » ⋮ @ 357,186
 icône ♪ « Son » @ 501,186
 icône → @ 570,186
 texte « Partie : A » @ 67,249
-bouton « ✏ Dessiner » [coupé] @ 106,297
-bouton « ⬚ Sélectionner » [sélectionné] @ 279,297
-bouton « Tout voir » @ 458,297
-texte «   Zoom » [coupé] @ 541,297
-texte « Tout » @ 156,378
-texte « Aucune » @ 261,378
-texte « ▲ ½ ton » @ 382,378
-texte « ▼ ½ ton » [coupé] @ 496,378
-texte « 3 notes » @ 76,378
-texte « Copier » @ 94,459
-texte « Coller mes. 6 » @ 236,459
-texte « Dupliquer » [coupé] @ 363,459
-texte « Supprimer » @ 473,459
-texte « mes. » @ 69,516
-bouton « 1 » @ 124,528
-bouton « 2 » @ 180,528
-bouton « 3 » @ 236,528
-bouton « 4 » @ 292,528
-bouton « 5 » @ 348,528
-bouton « 6 » @ 404,528
-bouton « 7 » @ 460,528
-bouton « 8 » @ 516,528
-dessin « Mi4 » @ 69,576
-dessin « Ré♯4 » @ 69,606
-dessin « Ré4 » @ 69,636
-dessin « Do♯4 » @ 69,666
-texte « Do4 » @ 69,696
-dessin « Si3 » @ 69,726
-dessin « La♯3 » @ 69,756
-dessin « La3 » @ 69,786
-dessin « Sol♯3 » @ 69,816
-dessin « Sol3 » @ 69,846
-dessin « Fa♯3 » [coupé] @ 69,871
-dessin « Grille des notes : 38 notes » [coupé] @ 321,721
+bouton « ✏ Dessiner » [sélectionné] @ 126,300
+bouton « ⬚ Sélectionner » @ 319,300
+bouton « Tout voir » [coupé] @ 487,300
+texte « Tout » @ 156,381
+texte « Aucune » @ 261,381
+texte « ▲ ½ ton » @ 382,381
+texte « ▼ ½ ton » [coupé] @ 496,381
+texte « 6 notes » @ 76,381
+texte « Copier » @ 94,462
+texte « Coller mes. 8 » @ 236,462
+texte « Dupliquer » [coupé] @ 363,462
+texte « Supprimer » @ 473,462
+texte « mes. » @ 69,519
+bouton « 1 » @ 124,531
+bouton « 2 » @ 180,531
+bouton « 3 » @ 236,531
+bouton « 4 » @ 292,531
+bouton « 5 » @ 348,531
+bouton « 6 » @ 404,531
+bouton « 7 » @ 460,531
+bouton « 8 » @ 516,531
+dessin « Ré4 » @ 69,579
+dessin « Do♯4 » @ 69,609
+texte « Do4 » @ 69,639
+dessin « Si3 » @ 69,669
+dessin « La♯3 » @ 69,699
+dessin « La3 » @ 69,729
+dessin « Sol♯3 » @ 69,759
+dessin « Sol3 » @ 69,789
+dessin « Fa♯3 » @ 69,819
+dessin « Fa3 » @ 69,849
+dessin « Mi3 » [coupé] @ 69,873
+dessin « Grille des notes : 49 notes » [coupé] @ 321,723
 texte « Gamme et accords ↓ » @ 294,918
 texte « Reprendre le tuto » @ 147,990
 texte « Recommencer le tuto » @ 441,990
 icône (dossier ouvert) « Morceaux » @ 49,1062
 icône ↶ « Annuler » @ 147,1062
-icône ↷ « Rétablir » @ 237,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
 bouton ▶ « le morceau » @ 335,1062
 texte « 116 Tempo » @ 438,1062
 icône (trois points reliés) « Partager » @ 534,1062

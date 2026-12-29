@@ -108,7 +108,37 @@ internal fun TutoKit(shell: Shell) {
             tuto.setKit(com.pocketstudio.model.tuto.TutoProgress.KIT_BUILT_IN)
         }
     }
+    TutoKitAgain(tuto, tutoKitUi, (tutoPacks.index as? com.pocketstudio.app.library.IndexState.Ready)?.index?.packs) { tutoKitAsked = false; tutoKitFirstStep = null }
     // « Recommencer le tuto » (owner, 2A): a new empty project, the same style and level; this one is kept.
     val restartTuto: () -> Unit = { tuto.saved?.let { startTuto(it.style, it.level, true) } }
     shell.restartTuto = restartTuto
+}
+
+/**
+ * Lot T18-14, V2-098: the ready step says « sa carte te le propose plus loin » even once the card was put away (« Plus
+ * tard », chapter 1), and it never came back. Going on from there asks again, once: the kit is undecided on the step
+ * reached, « Plus tard » or the next « Suivant » puts the card away as the first time. Nothing done yet: not asked again,
+ * a kit on the phone would go on the pads by itself ([com.pocketstudio.model.tuto.TutoKit.fresh]). [asking]: what an earlier
+ * answer left (the kit asked for, the card's first step) is forgotten.
+ */
+@Composable
+private fun TutoKitAgain(tuto: com.pocketstudio.app.tuto.TutoController, ui: com.pocketstudio.app.tuto.TutoUi?, index: List<com.pocketstudio.model.PackEntry>?, asking: () -> Unit) {
+    val style = ui?.progress?.style
+    // The place of the ready step (« chapter/step ») left behind without its card, to say on the next step forward.
+    var said by rememberSaveable(style) { mutableStateOf<Int?>(null) }
+    val steps = ui?.chapters?.flatMap { it.steps }.orEmpty()
+    val at = steps.indexOfFirst { it.id == ui?.current?.id }
+    val target = remember(style) { style?.let { com.pocketstudio.model.tuto.TutoTarget.of(it) } }
+    val ready = ui?.current?.id == "ready"
+    val away = ui != null && target != null && com.pocketstudio.app.tuto.TutoTestHooks.kitOffer &&
+        ui.progress.kit == com.pocketstudio.model.tuto.TutoProgress.KIT_BUILT_IN && ui.progress.done.isNotEmpty() &&
+        com.pocketstudio.model.tuto.TutoKit.away(target, ui.progress, index)
+    LaunchedEffect(at, away) {
+        val from = said
+        if (ready) said = if (away) at else null
+        else if (from != null && at > from) {
+            said = null
+            if (away) { asking(); tuto.setKit("") }
+        }
+    }
 }

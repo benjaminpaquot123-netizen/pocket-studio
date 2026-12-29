@@ -100,25 +100,47 @@ class T1814PanneauTest {
         assertTrue("chapter 1 touched: its step is not shown", nodes("tuto_text").isNotEmpty())
         assertTrue("chapter 1 touched: the end's card stays", nodes("tuto_finished").isEmpty())
         val first = saved().current
-        click("tuto_next")
+        click("tuto_next_big")
         assertTrue("« Suivant » shows the next step", nodes("tuto_text").isNotEmpty() && saved().current != first)
     }
 
     @Test
-    fun theKitsCardLeftForLaterIsBackAfterTheReadyStep() {
-        for (style in listOf("techno")) {
-            catalogue(style)
-            open(style) { ids -> TutoProgress(style, TutoLevel.Facile, done = ids.takeWhile { it != "ready" }.toSet(), current = "ready", kit = TutoProgress.KIT_BUILT_IN) }
-            assertTrue("$style: the ready step says where the card is", nodes("tuto_text").isNotEmpty() && nodes("tuto_kit").isEmpty())
-            click("tuto_next")
-            assertTrue("$style: left the ready step", saved().current != "ready")
-            assertTrue("$style, ${saved().current}: « plus loin », no card", nodes("tuto_kit").isNotEmpty())
-            click("tuto_kit_later")
-            assertTrue("$style: « Plus tard » puts it away", nodes("tuto_kit").isEmpty())
-            assertEquals(TutoProgress.KIT_BUILT_IN, saved().kit)
-            click("tuto_previous")
-            assertEquals("ready", saved().current)
-        }
+    fun theKitsCardLeftForLaterIsBackAfterTheReadyStep() = backAfterReady("techno")
+
+    /** Most styles go from the ready step to a pattern to write: the card shares the panel with the cells. */
+    @Test
+    fun theKitsCardIsBackOverAPatternToWriteToo() = backAfterReady("house")
+
+    private fun backAfterReady(style: String) {
+        catalogue(style)
+        open(style) { ids -> TutoProgress(style, TutoLevel.Facile, done = ids.takeWhile { it != "ready" }.toSet(), current = "ready", kit = TutoProgress.KIT_BUILT_IN) }
+        assertTrue("$style: the ready step says where the card is", nodes("tuto_text").isNotEmpty() && nodes("tuto_kit").isEmpty())
+        click("tuto_next")
+        assertTrue("$style: left the ready step", saved().current != "ready")
+        assertTrue("$style, ${saved().current}: « plus loin », no card", nodes("tuto_kit").isNotEmpty())
+        click("tuto_kit_later")
+        assertTrue("$style: « Plus tard » puts it away", nodes("tuto_kit").isEmpty())
+        assertEquals(TutoProgress.KIT_BUILT_IN, saved().kit)
+        click("tuto_prev")
+        assertEquals("ready", saved().current)
+    }
+
+    /** The card put away on the ready step's own chapter, by hand, then met again after it. */
+    @Test
+    fun theKitsCardPutAwayJustBeforeTheReadyStepIsBackToo() {
+        catalogue("techno")
+        open("techno") { ids -> TutoProgress("techno", TutoLevel.Facile, done = ids.takeWhile { it != "ready" }.toSet(), current = ids[ids.indexOf("ready") - 1]) }
+        assertTrue("the card on the step before", nodes("tuto_kit").isNotEmpty())
+        click("tuto_kit_later")
+        assertTrue(nodes("tuto_kit").isEmpty())
+        click("tuto_next_big")
+        assertEquals("ready", saved().current)
+        click("tuto_next")
+        assertTrue("${saved().current}: « plus loin », no card", saved().current != "ready" && nodes("tuto_kit").isNotEmpty())
+        click("tuto_next")
+        click("tuto_next")
+        assertTrue("${saved().current}: gone on without an answer, the card stays", nodes("tuto_kit").isEmpty())
+        assertEquals(TutoProgress.KIT_BUILT_IN, saved().kit)
     }
 
     @Test

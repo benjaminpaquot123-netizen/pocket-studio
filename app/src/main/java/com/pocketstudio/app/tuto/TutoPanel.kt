@@ -976,7 +976,7 @@ fun TutoPanel(
     val beat = com.pocketstudio.app.guide.rememberGuideBeat(animated = !reducedMotion)
     val density = LocalDensity.current
     // The unfolded panel's height, taken once for its step and then held (0: not taken yet).
-    val end = ui.atEnd || ui.finished
+    val end = ui.endShown
     // Replay t6-ha19-cases-panneau (100 %, panel open on the kick step): the cells to touch on the grid shown keep
     // their two rows above the panel; the words scroll (« Lire la suite ») in a lower room (the height taken again).
     // The same for a step on the track's sound (knobs named) with « Régler le son de la piste ↓ » on the screen (H5, H7).
@@ -1113,7 +1113,9 @@ fun TutoPanel(
         val rest = (words.maxValue + words.viewportSize - examplesHeight - gapPx).coerceAtLeast(0)
         val restLines = maxOf(1, kotlin.math.ceil(rest / lineHeight).toInt())
         val keep = TutoReadability.layout(room, rest.toFloat() / restLines, restLines, 0, 0, examplesHeight + gapPx, more)
-        if (!keep.examples) examplesFolded = true
+        // T18-14, p01a-D13: whole or folded, never cut: [room] counts the button's place too, and kept them under words
+        // that scroll (« Mesure : un tour du rythme… » cut by the fold). « Lire la suite » brings them back.
+        if (!keep.examples || words.maxValue > 0) examplesFolded = true
     }
     // Tour 9 F009: kept at the step's validation (« Bravo »): a reason opened stays open until the user closes it.
     val why = (step.why ?: chapter.why.takeIf { it.isNotEmpty() }).takeIf { ui.demo == null && !warned }
@@ -1693,7 +1695,7 @@ internal fun alreadyWords(ui: TutoUi): String? {
 @Composable
 private fun TutoUi.chapterDoneNext(): String? {
     val c = chapters[chapter]
-    if (current.id !in progress.done || chapter >= chapters.lastIndex || finished || atEnd) return null
+    if (current.id !in progress.done || chapter >= chapters.lastIndex || endShown) return null
     // Tour 6 (N23): its « Bravo » on a step before the last one, the others done: the chapter's end all the same.
     if (step != c.steps.lastIndex && !chapterEndEarly) return null
     // Audit ultra round 3, n° 30 (seats A c, E b): « Bravo, chapitre fini ! » while the chapters' list said 2/3 (the
@@ -1781,7 +1783,7 @@ private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (
             if (ui.demo == TutoDemoPhase.FADING && ui.current.spot.isNotEmpty()) DoChip(actions.doIt)
             else TextButton(onClick = actions.stopDemo, modifier = Modifier.testTag("tuto_show")) { Text(tr("Arrêter"), maxLines = 1) }
         }
-        ui.atEnd || ui.finished -> Row(
+        ui.endShown -> Row(
             line.background(Neon.Acid.copy(alpha = 0.14f)).border(1.dp, Neon.Acid, shape).clickable(onClick = actions.toggle).padding(horizontal = 10.dp).testTag("tuto_end_folded"),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -1924,7 +1926,7 @@ private fun primaryOf(ui: TutoUi, mineFirst: Boolean, asUndone: Boolean = false)
     val s = ui.current
     return when {
         // A step done that stays shown (an example heard to its end): on to the next one.
-        !asUndone && s.id in ui.progress.done && !ui.finished -> Primary.NEXT
+        !asUndone && s.id in ui.progress.done && !ui.endShown -> Primary.NEXT
         ui.need != null -> Primary.NEED
         s.spot.isNotEmpty() -> Primary.DO
         s.manual -> Primary.MARK
@@ -1949,7 +1951,7 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
     // « Suivant → » keeps its own place (no taller « Étape suivante » pushing the rows up). A step already done on
     // arrival shows its way on alone; so does one with « Bravo » (a listening step never ticks with it).
     val arrivedDone = remember(step.id) { step.id in ui.progress.done }
-    val kept = if (!copyOnScreen && !arrivedDone && !ui.finished && !ui.bravo && step.id in ui.progress.done)
+    val kept = if (!copyOnScreen && !arrivedDone && !ui.endShown && !ui.bravo && step.id in ui.progress.done)
         primaryOf(ui, mineFirst, asUndone = true).takeIf { it == Primary.LISTEN || it == Primary.MINE } else null
     val primary = kept ?: if (copyOnScreen) Primary.NONE else primaryOf(ui, mineFirst).let { if (goInSight && it == Primary.DO && step.spot != TutoController.KEY_SPOT) Primary.NONE else it }
     val wayOnBig = primary == Primary.NEXT

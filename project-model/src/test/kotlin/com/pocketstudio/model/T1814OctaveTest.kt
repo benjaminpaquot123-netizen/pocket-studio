@@ -3,6 +3,7 @@ package com.pocketstudio.model
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.tuto.TutoChecks
 import com.pocketstudio.model.tuto.TutoCourse
 import com.pocketstudio.model.tuto.TutoLevel
 import com.pocketstudio.model.tuto.TutoTarget
@@ -40,11 +41,10 @@ class T1814OctaveTest {
     fun everyNoteNamedWithItsOctaveIsOneOfTheLine() {
         assertTrue("the words are read", said.size >= 9)
         val wrong = said.flatMap { s ->
-            val song = TutoTarget.of(s.style)!!.song
-            // The bass track, the one the words are about: the song's lowest (the chords also play notes an octave up).
-            val tracks = song.allScenes.flatMap { sc -> sc.trackNotes.entries.map { it.key to it.value } + listOfNotNull(sc.synthNotes?.let { 0 to it }) }
-                .groupBy({ it.first }, { it.second.notes.map { n -> n.pitch } }).mapValues { it.value.flatten().toSet() }.filterValues { it.isNotEmpty() }
-            val played = tracks.values.minBy { it.min() }
+            // The line the course has written, as « Montre-moi » writes it (the 808 too, a pad in the example song).
+            val target = TutoTarget.of(s.style)!!
+            val played = TutoCourse.of(s.style)!!.chapters.flatMap { it.steps }.filter { it.check == "notes:bass" }
+                .flatMap { TutoChecks.lineOf(it, target).orEmpty() }.map { it.pitch }.toSet()
             // Grime: the sub an octave under the line, said as such.
             french.findAll(s.words).map(::midi).filter { it !in played && !("sub" in s.words && it + 12 in played) }.map { "${s.style}/${s.step}: $it" }.toList()
         }

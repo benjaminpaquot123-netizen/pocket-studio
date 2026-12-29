@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -145,6 +147,7 @@ internal fun ColumnScope.TutoLine(shell: Shell) {
             names = { com.pocketstudio.app.tuto.tutoPadNames(it, tutoProject) },
         )
     } else if (tuto.resumable && !showLive && !showLivePads && !showTimeline && !com.pocketstudio.app.remix.cutOnScreen.value) {
+        AcidWhere(tuto.saved?.style, tutoProject, simple = shell.simple)
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             // Tour 9 F019: a tutorial finished has nothing to resume (« Recommencer » only).
             if (!com.pocketstudio.app.tuto.tutoCourseFinished(tuto.saved)) TextButton(onClick = tuto::resume, modifier = Modifier.weight(1f).heightIn(min = 40.dp).testTag("tuto_resume")) {
@@ -155,4 +158,21 @@ internal fun ColumnScope.TutoLine(shell: Shell) {
             }
         }
     }
+}
+
+/**
+ * Lot T18-14, V2-097: « Acid 303 » is among the sounds as long as an acid course runs; the course quit before its line is
+ * written, the chip goes (no song without a 303 shows it) without a word. The way back to it, until the 303 plays.
+ */
+@Composable
+private fun AcidWhere(style: String?, project: com.pocketstudio.model.Project, simple: Boolean) {
+    val acid = remember(style) {
+        style?.let { com.pocketstudio.model.tuto.TutoCourse.of(it) }?.chapters.orEmpty().any { c -> c.steps.any { "acid" in it.check } }
+    }
+    if (!acid || acidPlays(project)) return
+    Text(
+        tr("L'Acid 303 t'attend dans « %s » : touche « + Piste », puis « Acid 303 ».", if (simple) tr("Clavier") else tr("Sons")),
+        style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp).testTag("tuto_acid_where"),
+    )
 }

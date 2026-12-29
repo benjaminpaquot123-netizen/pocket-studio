@@ -200,6 +200,8 @@ data class TutoUi(
     val byUser: Boolean = false,
     /** C18T-N11: the warning [made] says when « Suivant » came too soon ([tooSoon]), whatever the language since. */
     val soon: TutoSoon? = null,
+    /** T18-14, V2-159: the course is finished and a chapter of it was opened from « Chapitres »: its steps show, not the end's card. */
+    val rereading: Boolean = false,
 ) {
     val current: TutoStep get() = chapters[chapter].steps[step]
     val total: Int get() = chapters.sumOf { it.steps.size }
@@ -229,8 +231,8 @@ data class TutoUi(
         chapters[chapter].steps.drop(step + 1).all { it.id in progress.done }
     val finished: Boolean get() = left.isEmpty()
 
-    /** The end's card is on the panel. */
-    val endShown: Boolean get() = atEnd || finished
+    /** The end's card is on the panel: past the last step, or a finished course opened (not one being read again). */
+    val endShown: Boolean get() = atEnd || (finished && !rereading)
 
     /** Where step [s] is: (chapter, step) indices. */
     fun placeOf(s: TutoStep): Pair<Int, Int> = chapters.indexOfFirst { s in it.steps }.let { c -> c to (chapters.getOrNull(c)?.steps?.indexOf(s) ?: 0) }
@@ -490,7 +492,7 @@ class TutoController(
             edit { switchScene(part) }
         }
         save(u.progress.copy(current = s.id))
-        _ui.value = _ui.value?.copy(atEnd = false)
+        _ui.value = _ui.value?.let { it.copy(atEnd = false, rereading = it.finished, already = it.already && !it.finished) }
         nextShown = null
         TutoHints.arrivals++
         // Tour 11, B2 (seat Bd, « ir até lá »): the step chosen became current and the screen stayed where it was (on
@@ -554,7 +556,7 @@ class TutoController(
         }
         // « Suivant » on the last step: the end (what is left to do, or « Bravo »), never back to the start.
         if (by > 0 && at == flat.lastIndex) {
-            _ui.value = u.copy(atEnd = true, open = true, bravo = false)
+            _ui.value = u.copy(atEnd = true, open = true, bravo = false, rereading = false)
             return
         }
         val i = (at + by).coerceIn(0, flat.lastIndex)
@@ -1327,10 +1329,12 @@ class TutoController(
             atEnd = atEnd || (same && kept!!.atEnd), made = if (same) kept!!.made.takeUnless { kept.tooSoon && kept.progress.level != saved.level } else null,
             soon = if (same) kept!!.soon else null,
             // N20: a step reached done (ticked earlier, by the project or by the user) is said « Déjà fait ».
-            already = if (same) kept!!.already else step.id in saved.done,
+            // T18-14, V2-159: in a finished course read again, the step's words, not « Déjà fait » in their place.
+            already = if (same) kept!!.already else step.id in saved.done && kept?.rereading != true,
             note = noteFor(step, project.value), tooMany = tooManyFor(step, project.value), noEnding = noEndingFor(step, project.value),
             shown = if (same) kept!!.shown else null, handed = if (same) kept!!.handed else null,
             byUser = step.id !in heldBySong,
+            rereading = !atEnd && kept?.rereading == true,
         )
         // L28 (SEA-09): « Touche une partie, puis sous « Longueur » »: the song's frame goes on the part, not on its ▶.
         TutoHints.partLength = step.check == "song:phrases"

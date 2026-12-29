@@ -1,6 +1,6 @@
 # T18-17 : rapport
 
-Branche `eq/t18-17`, partie de `dd0573e04` ; intégration `ccr-80af1a1b-mn0wec` fusionnée le 2026-12-29 (deux fichiers de docs, sans conflit). Code final : `aa28fab290`. Les neuf points sont « tentés » : un testeur neuf doit encore les constater.
+Branche `eq/t18-17`, partie de `dd0573e04` ; intégration `ccr-80af1a1b-mn0wec` fusionnée le 2026-12-29 (docs seulement, sans conflit). Code final : `aa28fab290`. Les neuf points sont « tentés » : un testeur neuf doit encore les constater.
 
 ## Ce qui change
 - V1-104 : dans la bibliothèque, Retour remonte du dossier d'un pack ou d'un style à la liste des dossiers, même quand ce dossier s'est ouvert tout seul ; une recherche remplie se vide d'abord. « Favoris », « Récents » et « Ma bibliothèque » ouverts tout seuls se quittent toujours d'un seul retour (T17-21).
@@ -31,6 +31,7 @@ Une première relecture neuve (sur `112b6ffc64`) a trouvé deux graves, tous deu
 - Recherche : tous les sons sont lus et triés à chaque lettre, au lieu de s'arrêter à 60 trouvailles. Pas mesuré sur un téléphone avec beaucoup de packs.
 - Déjà ainsi avant : après « Voir ses sons », un écran recréé (rotation) remet le nom du pack à la place du mot tapé depuis.
 - Aucun essai sur un vrai téléphone.
+- Gravité : la fiche dit « gêne » pour les neuf ; le pré-vol n’accepte pas ce mot, les lignes « corrige: » disent donc « moyen », comme T18-05 et T18-06.
 
 tests: *T1817BrowserTest, *T1817PacksTest, *T1817KitTest, *T1817NamesTest
 fichiers: app/src/main/java/com/pocketstudio/app/library/LibraryScreen.kt, app/src/main/java/com/pocketstudio/app/library/SoundShelfBrowser.kt, app/src/main/java/com/pocketstudio/app/projects/ProjectsScreen.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootLibrary.kt, app/src/test/java/com/pocketstudio/app/library/T1817BrowserTest.kt, app/src/test/java/com/pocketstudio/app/library/T1817PacksTest.kt, app/src/test/java/com/pocketstudio/app/projects/T1817NamesTest.kt, app/src/test/java/com/pocketstudio/app/ui/T1817KitTest.kt, project-model/src/main/resources/i18n/*/t18_17.json, docs/decisions/t18-17.md
@@ -49,12 +50,12 @@ chemin: Bibliothèque, kit d'un pack sur les pads | test: T1817KitTest#oneButton
 chemin: Bibliothèque, en-tête | test: T1817PacksTest#theHeadSaysWhereTheSoundWillGo
 chemin: Mes projets, noms longs | test: T1817NamesTest#theEndOfTheLongestNameIsReadInTheList
 chemin: Mes projets, corbeille, noms longs | test: T1817NamesTest#theEndOfTheLongestNameIsReadInTheBin
-corrige: V1-104 | gravité: gêne
-corrige: V2-141 | gravité: gêne
-corrige: V2-108 | gravité: gêne
-corrige: V2-142 | gravité: gêne
-corrige: V2-065 | gravité: gêne
-corrige: V2-064 | gravité: gêne
-corrige: V2-099 | gravité: gêne
-corrige: V2-070 | gravité: gêne
-corrige: V1-018 | gravité: gêne
+corrige: V1-104 | gravité: moyen
+corrige: V2-141 | gravité: moyen
+corrige: V2-108 | gravité: moyen
+corrige: V2-142 | gravité: moyen
+corrige: V2-065 | gravité: moyen
+corrige: V2-064 | gravité: moyen
+corrige: V2-099 | gravité: moyen
+corrige: V2-070 | gravité: moyen
+corrige: V1-018 | gravité: moyen

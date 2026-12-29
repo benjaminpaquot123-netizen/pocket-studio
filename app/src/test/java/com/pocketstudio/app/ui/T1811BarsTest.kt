@@ -94,6 +94,22 @@ class T1811BarsTest {
         assertEquals("the button stops the pads", 1, stopped)
     }
 
+    /** V2-009: « Je mets un solo : les boutons des pistes restent en place. » */
+    @Test
+    fun aSoloLeavesTheTracksWhereTheyAre() {
+        h.start(simple = true) { songWithTracks() }
+        tap("tab_simple_Morceau")
+        val before = bounds("simple_tracks").top
+        h.vm.toggleSolo(0)
+        shell.idle(600)
+        assertTrue("the solo is on", soloedTracks(h.vm.project.value).isNotEmpty())
+        assertEquals("the tracks did not move", before, bounds("simple_tracks").top, 0.5f)
+        val chip = shell.nodes().firstOrNull { Tour6Shell.tagOf(it) == "solo_chip" }
+        assertNotNull("the solo is said in the strip", chip)
+        tap("solo_chip")
+        assertTrue("one touch turns it off", soloedTracks(h.vm.project.value).isEmpty())
+    }
+
     private fun pads(): List<SemanticsNode> = shell.nodes().filter { Tour6Shell.tagOf(it)?.matches(Regex("pad_\\d+")) == true }
 
     private fun padsWhole(): Boolean {

@@ -106,3 +106,14 @@ Moteur d'avant le lot (`a72f2c9eab`), tests du commit rouge `303e3e0be8`, par le
 - 377, de 50 à 300 ms après la fin du morceau : piste vivante 0,1886, piste gelée 0,0000.
 - 453 et 454, mesures 1 à 4 : 0,116 0,114 0,108 0,108 (attendu sous 0,001 à la 4e) ; témoins 0,000.
 - 427, mesures 6 et 13 : boucle de 8 mesures 0,0965 puis 0,0000 ; boucle de 16 mesures 0,0965 puis 0,0954.
+
+## 8. Vrai étage : `eq/paquet-53b`
+- 2026-12-29, 13:19Z : les **17 lots** sont entrés par `porte-paquet.sh --large`, un appel par niveau d'empilement, tête `ac538158c0` (base `ee27d113a6`). Aucun conflit, aucun refus sauf un, logique : 91b demandé avant que 88, qu'il empile, soit entré.
+- Pas dedans : T18-10 (siège de contrôle en cours) et REP-DECOUPE-APPROOT (empilé sur lui).
+- Morceaux, sur `ac538158c0` : `prevol-modele` **vert** (546 s). Les autres suivent.
+
+### Dette du juge
+- Compté par `verifie-chantier.py`, même résumé de self-test : base `ee27d113a6` **1214**, tête `ac538158c0` **1243**. Des 30 écarts neufs, 17 sont « fusion sans trace du portail » (le morceau `traces` les solde) ; un ancien est soldé (`c3a7589ba7`, C18-remix-35, resté ouvert au paquet 52). Attendu après les traces : 1226, soit **+12**.
+- À prouver par rejeu (test rouge sur le parent, vert sur le vert) : `00fe5228b8` (T18-02, solde aussi le rouge `4c203dbcc7`), `6c231bb05d`, `76e4201ac4`, `6d49b6c736`, `3e1092086f`, `9951fed0cf` (T18-05, avec le rouge `dc637b96a9`), `439bd26208` (T18-02), `701ef2c5b9` (REP-RESTES-PLANCHE).
+- Pas prouvables par ce chemin : `4dbf3b945c` (un ancien test aligné, aucun code), `6d55bbaaca` (une traduction en hindi).
+- `8c5937aac5` (rouge de C18-remix-35) reste compté : son vert `15c8194256` a soldé l'ancien rouge du même test. Le test existe et sera joué ici.

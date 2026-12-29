@@ -267,6 +267,8 @@ class P04AssistantTest {
             assertTrue("↶ ↷: $lines", lines.any { "↶ ↷" in it && "au-dessus des onglets" in it && "tout en haut" in it })
             assertTrue("▶: $lines", lines.any { "« ▶ le morceau »" in it && "tout le morceau" in it && "« ▶ cette partie »" in it && "en boucle" in it })
             assertFalse("↶ ↷ and ▶ are not in the top bar", pages.any { "barre du haut" in it.title && it.lines.any { l -> "↶" in l } })
+            // Fresh review: a tablet held upright keeps ↶ ↷ above the tabs (AppRoot, thumbBarUp): only the screen sideways moves them.
+            assertFalse("↶ ↷ on a tablet: $lines", lines.any { "↶ ↷" in it && "tablette" in it })
         }
         val plan = wizard("house").plan
         val song = songGuide("House", plan, inKey = true, song = "").flatMap { it.lines }

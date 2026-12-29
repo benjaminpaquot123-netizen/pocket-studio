@@ -113,4 +113,19 @@ class P38EarlyTest {
         val imported = played(*(0 until 31).map { it * 24 }.toIntArray(), 743, 757)
         assertEquals(32 to 33, imported.project.drums.steps to imported.drumHits)
     }
+
+    /** A pickup on the last sixteenth of a bar, swung hard: it stays there, and the file starts on its bar. */
+    @Test
+    fun aHardSwungPickupKeepsItsStep() {
+        for (late in 4..16) for (pitch in listOf(36, 38)) {
+            val hats = (16 until 48).map { P38Midi.hit(it * 24 + if (it % 2 == 1) late else 0, 42) }
+            val kicks = listOf(16, 24, 32, 40).map { P38Midi.hit(it * 24) }
+            val imported = P38Midi.foreign(P38Midi.hit(15 * 24 + late, pitch), *(kicks + hats).toTypedArray())
+            P38Midi.run {
+                assertEquals("$late", (if (pitch == 36) listOf(15) else emptyList()) + listOf(16, 24, 32, 40), imported.project.on(0))
+                if (pitch == 38) assertEquals("$late", listOf(15), imported.project.on(MidiFile.padFor(38)!!))
+            }
+            assertEquals("$late", 48, imported.project.drums.steps)
+        }
+    }
 }

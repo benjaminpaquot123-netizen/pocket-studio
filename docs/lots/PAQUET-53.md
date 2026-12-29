@@ -204,3 +204,8 @@ Relevé des horodatages des rapports JUnit de `filtres` (548 classes, une seule 
 
 - `eq/rep-restes-mix` `da91f6d525` contient désormais `f7fd195354` (vérifié ici : ancêtre). Porte large relancée sur REP-ETAGE-1 : code 0, fusion `4c109c4de7`, fiche `fe86f946af`, poussée. REP-RESTES-MIX n'entre pas : étage 2.
 - Le code change (`8936ea8c5d`) : tous les morceaux se rejouent, dans l'ordre `filtres`, `prevol-classes`, `prevol-garde`, `prevol-modele`, `rejeux-1`, puis `traces`, puis la fusion des textes de l'intégration, puis `prevol-controles`.
+- `filtres` : **ROUGE** (1510 s, 552 classes, 3431 tests, 1 rouge) : `journey.T1802NewNameTest#anEmptySongThenTheAssistantProposesANewName`, 40,2 s. Extrait : « java.lang.AssertionError: home: not in time » (`T1802NewNameTest.kt:102`, appelé par `home()` ligne 145, depuis la ligne 212). Après le morceau vide créé, six « Retour » puis 40 s d'attente ne ramènent pas à l'accueil ; l'écran resté affiché est la page Rythme.
+  - C'est un des deux tests à surveiller, mais **pas la même méthode** : à la grande suite de la base, l'équipe avait vu rouge `rightAfterAColdStartTheNameIsNew`, verte ici.
+  - `C18t32RetourAssistantTest` : vert. Les 4 rouges de `92f40c1d25` sont verts ; la capture n'est plus réécrite, l'atelier reste propre.
+  - Rang 105 sur 552 ; les cinq classes jouées juste avant : `C18t07StockagePleinTest`, `C18t24ParcoursTest`, `C18t32RetourAssistantTest`, `C18t49QuitteViteTest`, `OldScreensLikeLiveTest`. L'ordre entier est gardé cette fois.
+- Les morceaux suivants tournent ; `traces` attend `filtres` vert, donc pas de CI en l'état.

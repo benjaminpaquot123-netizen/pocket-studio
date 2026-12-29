@@ -24,6 +24,7 @@ Branche `eq/t18-15`, partie de dd0573e048, plus `eq/c18t-57b` (085988e96f, fusio
 
 ## À savoir
 - V2-092 : le choix et le bouton sont prouvés sur la feuille ; la création elle-même (`makeSongWith`) reprend le chemin de l'accueil et n'a pas de test à elle dans l'appli entière.
+- V2-042, limite (détail) : quand le morceau joue, la carte montre « Arrêter », mais son horloge ne tourne pas et ses interrupteurs ne s'allument pas (TalkBack peut dire « À l'arrêt ») : ils ne suivent que l'écoute seule.
 - C18-notes-20 : prouvé sur la fonction que l'appli appelle (`controllerMoved`), avec un faux récepteur, pas avec un clavier MIDI branché. La pédale apprise n'a pas de test. La molette ou la pédale apprise fait les deux : elle joue toujours les notes, et règle ce qu'on lui a appris.
 - V2-051, limite (gêne) : un double envoi rapide, pour « → Live » comme pour « → Pad ». Toucher une autre piste pendant l'envoi de la première (moins d'une seconde) n'envoie rien, mais la réponse de la première s'affiche sous la seconde. Pour l'éviter, la page doit savoir qu'un envoi est en cours : à passer depuis `ui/AppRootTabRemix.kt` (lot T18-11).
 - V2-051 : un envoi refusé (16 pads pris, passage trop long, chanson illisible) fait partir la carte du son précédent ; ce son reste sur son pad.
@@ -38,7 +39,7 @@ Branche `eq/t18-15`, partie de dd0573e048, plus `eq/c18t-57b` (085988e96f, fusio
 - `:project-model:test` en entier, avant les retouches (seules deux phrases, ja et zh-CN, ont changé depuis) : 3 003 tests, 0 rouge.
 - Garde transverse sur b1d634a3db : verte, 48 classes, 757 tests, 0 rouge.
 - Self-test du banc sur b1d634a3db : vert, 401 verts, 0 rouge, 168 sautés.
-- Relecture neuve, trois passages : 0 bloquant, 0 grave (`t18-15-relecture.md`).
+- Relecture neuve, trois passages sur le code et un sur les textes : 0 bloquant, 0 grave (`t18-15-relecture.md`).
 - Pré-vol (`pre-vol.sh t18 15`, depuis l'intégration) : les refus qui restent (décisions d'autres lots, fichiers hors liste, `engine/`) viennent des lots sur lesquels celui-ci est empilé (base dd0573e048 et fusion de `eq/c18t-57b`), pas encore entrés ; aucun commit propre au lot n'a touché ces fichiers. « gêne » de la fiche s'écrit « moyen » dans les lignes « corrige: » (mot du portail).
 - Pas joué : `:app:testDebugUnitTest` en entier (c'est la CI du paquet), le téléphone, un vrai clavier MIDI.
 

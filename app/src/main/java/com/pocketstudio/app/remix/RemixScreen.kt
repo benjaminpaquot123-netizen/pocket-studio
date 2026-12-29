@@ -426,7 +426,7 @@ fun RemixScreen(
                 cutTicks.filter { it in pieces }.forEach { cut.choosePieceAt(it.first) }
                 cutTicks = emptyList()
             }
-            androidx.compose.runtime.CompositionLocalProvider(LocalPlayedPads provides { actions.board.router()?.playedPads().orEmpty() }) { CutScreen(
+            androidx.compose.runtime.CompositionLocalProvider(LocalPlayedPads provides remember(actions.board) { { actions.board.router()?.playedPads().orEmpty() } }) { CutScreen(
                 board, actions.board,
                 model = cut,
                 onClose = { cutOpen = false; actions.cutClosed(); cutBack?.let { workshopOpen = it }; cutBack = null },
@@ -915,6 +915,8 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
     val r = ui.remix
     // V2-051, V2-058: the part whose « → Pad » or « → Live » was touched last: the answer is under its buttons (null: at the end).
     var sent by rememberSaveable(r.setId) { mutableStateOf<Int?>(null) }
+    // « → Pad » asks which pad first: the answer moves under this part once a pad is picked, not before.
+    var asking by rememberSaveable(r.setId) { mutableStateOf<Int?>(null) }
     // Brought into sight only when it answers a touch, never when the page opens on an old one.
     var asked by remember { mutableStateOf(false) }
     NeonCard(modifier = Modifier.testTag("remix_project")) {
@@ -1041,7 +1043,7 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 StemDot(i)
                 Text(StemStore.label(Demucs.STEMS[i]), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
-                TextButton(onClick = { sent = i; asked = true; actions.stemToPad(i, ui.padBars) }, modifier = Modifier.testTag("stem_pad_$i")) { Text("→ Pad") }
+                TextButton(onClick = { asking = i; actions.stemToPad(i, ui.padBars) }, modifier = Modifier.testTag("stem_pad_$i")) { Text("→ Pad") }
                 TextButton(onClick = { sent = i; asked = true; actions.stemToLive(i, ui.padBars) }, modifier = Modifier.testTag("stem_live_$i")) { Text("→ Live") }
             }
             if (sent == i) PadAnswer(ui, actions, follow = asked)
@@ -1085,7 +1087,7 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
     // Audit ultra round 1, n° 2: no pad free: the user picks it (never « replace the selected pad? »).
     ui.padAsk?.let { ask ->
         androidx.compose.runtime.CompositionLocalProvider(LocalPlayedPads provides { actions.board.router()?.playedPads().orEmpty() }) {
-            PadPickDialog(ask.names.ifEmpty { List(16) { if (it == ask.lane) ask.name else "" } }, actions.confirmPad, actions.dismissPadAsk)
+            PadPickDialog(ask.names.ifEmpty { List(16) { if (it == ask.lane) ask.name else "" } }, { sent = asking; asked = true; actions.confirmPad(it) }, actions.dismissPadAsk)
         }
     }
 }

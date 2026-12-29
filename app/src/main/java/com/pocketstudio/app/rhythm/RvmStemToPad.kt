@@ -69,6 +69,7 @@ internal fun RhythmViewModel.whenSongRead(then: () -> Unit) {
 internal fun RhythmViewModel.cutToPad(stem: Int, bars: Int, lane: Int) {
     if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return
     val source = songStems() ?: return whenSongRead { cutToPad(stem, bars, lane) }
+    _remixCut.value = null  // the answer about the sound sent before
     val r = project.value.remix
     val count = r.barFrames(OfflineExport.SAMPLE_RATE) * bars
     if (count <= 0) return
@@ -78,7 +79,6 @@ internal fun RhythmViewModel.cutToPad(stem: Int, bars: Int, lane: Int) {
     }
     val french = STEM_LABELS.getOrElse(stem) { "Piste" }
     val name = RemixVoice.cutName(project.value, french)
-    _remixCut.value = null
     // Audit ultra round 2, zone 1, n° 5: the drum sound the cut takes the place of, said with it.
     val replaced = padName(project.value, lane)
     sampleJob(tr("%s vers le pad…", tr(STEM_LABELS.getOrElse(stem) { "Piste" })), lane = lane, done = { cutDone(lane, replaced) }) {

@@ -21,6 +21,7 @@ import kotlinx.coroutines.withContext
 internal fun RhythmViewModel.stemToLiveBody(stem: Int, bars: Int) {
     if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return
     val source = songStems() ?: return whenSongRead { stemToLiveBody(stem, bars) }
+    _remixCut.value = null  // the answer about the sound sent before
     val pad = project.value.live.clips.indexOfFirst { it == null }
     if (pad < 0) {
         _sampleTask.value = SampleTask.Failed(tr("Les 16 pads live sont pris : vides-en un dans Live › Pads."))
@@ -35,7 +36,6 @@ internal fun RhythmViewModel.stemToLiveBody(stem: Int, bars: Int) {
     }
     val label = tr(STEM_LABELS.getOrElse(stem) { "Piste" })
     if (project.value.live.size <= pad) setLiveSize(LivePads.SIZES.first { it > pad })
-    _remixCut.value = null
     _sampleTask.value = SampleTask.Busy(tr("%1\$s vers le pad live %2\$d…", label, pad + 1), false)
     viewModelScope.launch {
         try {

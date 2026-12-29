@@ -9,7 +9,7 @@
 | 3 | C18-rythme-451 | Un tempo essayé puis remis ne laisse rien à annuler. | tenté | `RepRestesFilTempoTest#aTempoTriedThenPutBackLeavesNothingToUndo` |
 | 4 | C18-rythme-429 | Une version reprise garde son fondu, même avec seize courbes prises. | tenté | `RepRestesFilVersionTest#aVersionTakenBackHasItsFadeWithTheSixteenCurvesTaken` (modèle) |
 | 5 | C18-rythme-316 | Une boucle partie toute seule n'est plus là à la réouverture du projet. | tenté | `RepRestesFilLoopTest#aLoopThatWentOnByItselfIsNotThereWhenTheProjectIsOpenedAgain` |
-| 6 | C18-rythme-319 | « Recommencer » choisi pendant le passage unique s'entend ; une partie rallongée se joue en entier. | tenté, limite plus bas | `RepRestesFilLoopTest#startOverChosenDuringTheSinglePassIsHeard`, `RepRestesFilOnePassTest#onePassOfAPartMadeLongerPlaysItWhole` |
+| 6 | C18-rythme-319 | « Recommencer » choisi pendant le passage unique s'entend ; une partie rallongée se joue en entier. | tenté | `RepRestesFilLoopTest#startOverChosenDuringTheSinglePassIsHeard`, `RepRestesFilOnePassTest#onePassOfAPartMadeLongerPlaysItWhole`, `#onePassOfAPartMadeLongerByItsNotesPlaysItWhole` |
 | 7 | C18-rythme-405 | Une partie reprise n'est plus le départ. | tenté | `RepRestesFilStartTest#aPartTakenBackIsNoLongerTheStart` |
 | 8 | V2-056, reste | Une prise de mélodie sur la première piste joue aussi dans les autres parties. | tenté | `RepRestesFilTakeTest#aMelodyTakeOnTheFirstTrackPlaysInTheOtherParts` |
 | 9 | L22PadLiveTempoTest | rouge hérité | recalé, vert | tempo changé à la main après la boucle, puis « Annuler » du bandeau : l'ancien test attendait 120 ; la phrase de C18-rythme-314 « le bandeau ne peut plus reprendre ce choix » (`c18t-86-rapport.md`) le remplace : 114. Un test neuf garde le retour à 120 quand rien n'a été réglé à la main |
@@ -44,17 +44,19 @@ corrige: V2-056 | gravité: moyen
 - V2-056 : `09a3980ae4` puis `149ac8554b`.
 - 451 et 314 : `0743a3d651` puis `2884586d94` et `2362afc08b` (une seule voie d'annulation).
 - 316 et 319 : `c1a78d1342` puis `fde1889aa1`.
+- 319, après une première relecture (longueur donnée par les notes, « Arrêter » remis pendant une prise, choix fait juste après la fin) : `fde246169f` puis `de4b9ca7b7`.
 - 405 : `8b52a8d951` puis `b665d9b1d3`.
 - V2-066 : `beab9049eb` puis `d4276e3766`.
 - Points 9 et 10 : `98064b69c8`.
 
 ## Laissé
 - **Point 11, `Cma89RecordStaysPutTest`** : ▶ sur une partie allume sa boucle (`RvmTogglePlay.kt:122`), donc `app/src/main/java/com/pocketstudio/app/ui/PartHeader.kt:134-136` ajoute sa ligne « En boucle (⟳ Boucler)… » : l'en-tête grandit de 36 px et REC descend d'autant sous le doigt. Ligne voulue, non essayée : garder toujours la place de cette ligne (le même texte, invisible quand `ui.note` est vide). Une note sur deux lignes ferait encore bouger la page.
-- **319, limite** : l'allongement est suivi depuis les fichiers permis. Les autres façons de rallonger une partie, dans des fichiers interdits, n'ont pas été vérifiées.
+- **429, limite** : à seize courbes, ramener une version retire la dernière dessinée des autres courbes, sans le dire. ↶ la rend ; ramener l'autre version ne rend que sa part de morceau. Laissé : il faut plus de seize courbes en tout, et le dire demande une phrase neuve en 14 langues et un choix de design.
+- **V2-066, limite** : la phrase de la feuille conseille ↶, qui ne fait rien tant que la prise tourne ; il marche dès qu'elle est finie. Laissé : phrase déjà traduite, réutilisée.
 - **Rouges hérités, hors de la fiche** : `ArchitectureRulesTest#oneSoundBrowser` et `CountWordsTest#aCountedWordGoesThroughThePluralRule` (phrases comptées de `RvmNotes.kt:51`, `RvmNoteTakes.kt:114`, `RvmAcidPages.kt:29,38,39`). Aucun ne nomme un fichier du lot.
 
-## Vérifications (sur la tête fusionnée `b6da5d8b73`)
-- Tests neufs et 184 classes voisines (tempo, boucle, écoute, morceau, Live, lots 80 à 99) : verts. `:project-model:test` en entier : vert.
+## Vérifications (sur le dernier code, `de4b9ca7b7`)
+- Tests neufs et 184 classes voisines (tempo, boucle, écoute, morceau, Live, lots 80 à 99) : verts. `:project-model:test` en entier : vert sur `b6da5d8b73` (modèle inchangé depuis).
 - `scripts/bench/garde-transverse.sh` : vert, 48 classes, 757 tests. `scripts/bench/selftest.sh` : vert, 401 verts, 0 rouge, 168 sautés connus.
 - Avant la fusion de l'intégration seulement : les 94 anciennes classes qui touchent au code changé ; un seul rouge, `oneSoundBrowser`, hérité.
 - Feuille des versions avec la phrase neuve, regardée à 360 dp en français, allemand et arabe : rien de coupé (l'arabe sans l'écran en miroir). Rien écouté, rien essayé sur un téléphone.

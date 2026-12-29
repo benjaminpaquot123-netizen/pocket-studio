@@ -19,4 +19,10 @@ class P38RollTest {
     /** Green control: two hits a step apart, one of them early, are two hits. */
     @Test fun control_twoHitsStayTwo() = assertEquals(listOf(3, 4), kick(72, 89))
     @Test fun control_twoPadsAreNotARoll() = assertEquals(listOf(1), P38Midi.run { foreign(hit(0), hit(16, 38)).project.on(2) })
+
+    /** A roll with a hit missing is still one: none of it on the next step. */
+    @Test fun aRollWithAHoleStaysOnItsStep() {
+        assertEquals(listOf(0, 8), kick(0, 12, 18, 192))
+        assertEquals(listOf(0, 8), kick(0, 6, 18, 192))
+    }
 }

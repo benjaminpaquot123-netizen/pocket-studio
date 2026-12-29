@@ -238,6 +238,52 @@ class T1814PaysageTest {
             androidx.compose.ui.test.hasAnyAncestor(androidx.compose.ui.test.hasTestTag("tuto_panel")), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
     }
 
+    /** Second seat a, screens 92 to 95: « Montre-moi » wrote bars 2 to 4 out of sight, the roll left on bar 1. */
+    @Test fun theBarWrittenIsInSight() {
+        at("bass_end", TutoLevel.Pro, 1f)
+        if (!has("tuto_show") && !has("tuto_show_folded")) click("tuto_fold")
+        compose.onAllNodesWithTag(if (has("tuto_show")) "tuto_show" else "tuto_show_folded").onFirst().performClick()
+        val whole = mutableSetOf<Int>()
+        repeat(150) {
+            tick()
+            if (has("tuto_finger_tip") || TutoHints.demo) (0..3).forEach { b ->
+                val bar = nodes("roll_bar_$b").firstOrNull() ?: return@forEach
+                if (bar.boundsInRoot.width >= bar.size.width - 2) whole += b
+            }
+        }
+        assertTrue("« Montre-moi » is over", !TutoHints.demo)
+        assertEquals("the bars seen whole while they are written", setOf(0, 1, 3), whole.intersect(setOf(0, 1, 3)))
+        val first = nodes("roll_bar_0").first()
+        assertTrue("then the roll is back where it was: ${first.boundsInRoot}", first.boundsInRoot.width >= first.size.width - 2)
+    }
+
+    /** Second seat a, screen 134: « Le mix » opened from « Chapitres » in a new song: three rows of buttons, not a line of the instruction. */
+    private fun needs(letters: Float) {
+        RuntimeEnvironment.setFontScale(letters)
+        TutoTestHooks.kitOffer = false
+        val first = TutoCourse.of("techno")!!.chaptersFor(TutoLevel.Pro).first { c -> c.steps.any { it.id == "levels" } }.steps.first().id
+        h.start(simple = false, build = {
+            session.edit { TutoTarget.of("techno")!!.blank() }
+            PrefsTutoStore(h.app).save(projectId, TutoProgress("techno", TutoLevel.Pro, done = emptySet(), current = first))
+        })
+        repeat(20) { tick() }
+        if (!has("tuto_text")) click("tuto_fold")
+        assertTrue("what is missing is said", has("tuto_need_course") && has("tuto_need") && has("tuto_need_goto"))
+        val text = nodes("tuto_text").first()
+        val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+        text.config[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action!!.invoke(layouts)
+        val line = layouts.first().getLineBottom(0) - layouts.first().getLineTop(0)
+        assertTrue("letters $letters: a line of the instruction at least: ${text.boundsInRoot}, a line is $line", text.boundsInRoot.height >= line - 1)
+        for (tag in listOf("tuto_need", "tuto_need_goto")) nodes(tag).first().let {
+            assertTrue("letters $letters: $tag whole: ${it.boundsInRoot} of ${it.size}", it.boundsInRoot.height >= it.size.height - 1)
+        }
+    }
+
+    @Test fun whatIsMissingLeavesRoomForTheInstruction() = needs(1f)
+    @Config(qualifiers = "w800dp-h320dp-land-xhdpi")
+    @Test fun whatIsMissingLeavesRoomForTheInstructionOverTheFeedbackStrip() = needs(1f)
+    @Test fun whatIsMissingLeavesRoomForTheInstructionInLargeLetters() = needs(1.3f)
+
     /** Seat a, screen 93: the words of the chapter's last step cut through their letters (a feedback strip under the panel). */
     @Config(qualifiers = "w800dp-h320dp-land-xhdpi")
     @Test fun theLastWordsOfTheChapterAreNotCutThroughTheirLetters() {

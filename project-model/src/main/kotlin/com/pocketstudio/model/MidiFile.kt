@@ -456,7 +456,7 @@ object MidiFile {
             tick = Math.addExact(tick, r.varLen())
             val pitch = r.u8()
             val steps = List(r.u8()) { (tick / NoteClip.TICKS_PER_STEP + r.u8() - STEP_ZERO).coerceAtLeast(0) }
-            if (steps.isNotEmpty()) out[tick to pitch] = steps
+            if (steps.size in 1..MOST_HITS) out[tick to pitch] = steps
         }
         out
     } catch (_: IOException) {
@@ -514,8 +514,10 @@ object MidiFile {
         // A first note a hair before a bar line is on it: its bar is the one it starts, not the one it ends.
         // A drum hit is on a step, the nearest: half of one before the line. In a file of this app it is known.
         val app = file.swingTicks != null
+        // All of it played ahead, the melodies are as far before the line as the drums.
+        val pushed = !app && content.notes.count { (it.start + step / 2) % step - step / 2 <= -HAIR_TICKS } * 4 >= content.notes.size * 3
         fun home(n: MidiNote) = when {
-            n.channel != DRUM_CHANNEL -> n.start + HAIR_TICKS
+            n.channel != DRUM_CHANNEL -> n.start + if (pushed) step / 2 else HAIR_TICKS
             else -> content.hitSteps[n.start to n.pitch]?.let { it.min() * step } ?: (n.start + if (app) HAIR_TICKS else step / 2)
         }
         fun barOf(notes: List<MidiNote>) = notes.minOf(::home) / barTicks * barTicks
@@ -533,7 +535,7 @@ object MidiFile {
         fun originOf(part: List<MidiNote>) = if (known != null || part.minOf { it.start } - origin < maxSteps * step) origin else barOf(part)
         val drumFirst = if (drumHits.isEmpty()) 0 else originOf(drumHits)
         val drumsOn = stepsOfHits(drumHits, drumFirst, swing, byHand ?: 0, content.hitSteps)
-        val drumSteps = if (drumHits.isEmpty()) 0 else drumsOn.maxOf { barsOfHit(it, drumsOn, drumFirst, perBar, swing) } * perBar
+        val drumSteps = if (drumHits.isEmpty()) 0 else barsOfHits(drumsOn, drumFirst, perBar, swing) * perBar
         // The loop holds the start of every note, and its end but for a tail, a beat or
         // a quarter of the loop (a slide into the loop's start, a last chord let ring).
         fun holds(steps: Int) = steps >= drumSteps && melodic.all { (channel, part) ->
@@ -756,24 +758,27 @@ object MidiFile {
         return best
     }
 
-    /** How many bars of [perBar] steps from [first] on hold [hit], one of [all]. */
-    private fun barsOfHit(hit: OnStep, all: List<OnStep>, first: Int, perBar: Int, swing: Int?): Int {
+    /** How many bars of [perBar] steps from [first] on hold [hits]. */
+    private fun barsOfHits(hits: List<OnStep>, first: Int, perBar: Int, swing: Int?): Int {
         val step = NoteClip.TICKS_PER_STEP
-        val (n, s, sure) = hit
-        val at = (n.start - first).coerceAtLeast(0)
-        val before = s * step - at
+        val ticks = hits.map { it.note.pitch to it.note.start }.toSet()
+        val taken = hits.map { padFor(it.note.pitch) to it.step }.toSet()
         // A hit a hair before a bar line is on it, and the loop holds that bar too. Earlier than that it
         // stays on the last step, unless its pad already plays there: it would be lost. The end of a
         // roll belongs to the bar it is in and adds none.
-        val onStep = when {
-            sure -> s
-            swing != null -> if (before > HAIR_TICKS) at / step else s
-            before <= 0 || s % perBar != 0 -> minOf(at / step, s)
-            all.any { it.note.pitch == n.pitch && n.start - it.note.start in 1..ROLL_GAP_TICKS } -> at / step
-            before <= HAIR_TICKS || all.any { it.step == s - 1 && padFor(it.note.pitch) == padFor(n.pitch) } -> s
-            else -> at / step
+        return hits.distinct().maxOf { (n, s, sure) ->
+            val at = (n.start - first).coerceAtLeast(0)
+            val before = s * step - at
+            val onStep = when {
+                sure -> s
+                swing != null -> if (before > HAIR_TICKS) at / step else s
+                before <= 0 || s % perBar != 0 -> minOf(at / step, s)
+                (1..ROLL_GAP_TICKS).any { n.pitch to n.start - it in ticks } -> at / step
+                before <= HAIR_TICKS || padFor(n.pitch) to s - 1 in taken -> s
+                else -> at / step
+            }
+            onStep / perBar + 1
         }
-        return onStep / perBar + 1
     }
 
     /** How far a slide's note goes over the next one ([acidNotes]). */

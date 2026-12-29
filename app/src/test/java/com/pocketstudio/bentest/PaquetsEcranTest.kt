@@ -1,14 +1,20 @@
 package com.pocketstudio.bentest
 
+import android.Manifest
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import org.junit.Assert.assertEquals
@@ -203,5 +209,80 @@ class PaquetsEcranTest {
         photo("controle-grand-texte")
         listOf("bentest_oui", "bentest_non", "bentest_passer", "bentest_retour").forEach { compose.onNodeWithTag(it).performScrollTo().assertIsDisplayed() }
         photo("controle-grand-texte-bas")
+    }
+
+    /** Retour de la simulation, D1 (grave): two quick touches on an answer went on to the next check, answered without being read. */
+    @Test
+    fun aDoubleTouchAnswersTheCheckOnScreenOnly() {
+        for (bouton in listOf("bentest_oui", "bentest_non", "bentest_passer")) {
+            val main = EssaiPaquets.MAIN.take(3)
+            essai = EssaiPaquets(listOf(EssaiPaquets.paquet(1, main)))
+            if (bouton == "bentest_oui") compose.setContent { androidx.compose.runtime.key(essai) { essai!!.Ecran() } }
+            toucher("bentest_paquet_1")
+            compose.onNodeWithTag(bouton).performScrollTo().performTouchInput { doubleClick() }
+            compose.waitForIdle()
+            assertEquals("$bouton touched twice", setOf(main[0]), essai!!.reponses.notes.keys)
+            compose.onNodeWithTag("bentest_geste").assertTextContains(Paquets.controle(main[1])!!.geste)
+            // Read, then touched as usual.
+            compose.onNodeWithTag(bouton).performScrollTo().performTouchInput { click() }
+            compose.waitForIdle()
+            assertEquals("$bouton touched once the next check is read", main.take(2).toSet(), essai!!.reponses.notes.keys)
+        }
+    }
+
+    /** The same on the last check: the home that comes up does not take the second touch (a pack opened, a report asked for). */
+    @Test
+    fun aDoubleTouchOnTheLastCheckOpensNothingAtHome() {
+        val main = EssaiPaquets.MAIN.take(4)
+        val e = EssaiPaquets((0..3).map { EssaiPaquets.paquet(it + 1, listOf(main[it])) })
+        compose.setContent { e.Ecran() }
+        toucher("bentest_paquet_1")
+        compose.onNodeWithTag("bentest_passer").performScrollTo().performTouchInput { doubleClick() }
+        compose.waitForIdle()
+        compose.onNodeWithTag("bentest_paquet_1_fait").assertExists()
+        compose.onNodeWithTag("bentest_geste").assertDoesNotExist()
+        compose.onNodeWithTag("bentest_rapport_envoyer").assertDoesNotExist()
+        compose.onNodeWithTag("bentest_paquet_2").performScrollTo().performTouchInput { click() }
+        compose.waitForIdle()
+        compose.onNodeWithTag("bentest_geste").assertTextContains(Paquets.controle(main[1])!!.geste)
+    }
+
+    private var essai by androidx.compose.runtime.mutableStateOf<EssaiPaquets?>(null)
+
+    /** Retour de la simulation, point 3: the microphone and the notifications asked for by one button, gone once given. */
+    @Test
+    fun oneButtonAsksForWhatIsMissing() {
+        var demandes = 0
+        fun droits(micro: Boolean, notif: Boolean) = BenTestActivity.PERMISSIONS.map { (p, mots) -> Triple(p, mots, if (p == Manifest.permission.RECORD_AUDIO) micro else notif) }
+        var droits by androidx.compose.runtime.mutableStateOf(droits(micro = false, notif = false))
+        compose.setContent { com.pocketstudio.ui.PocketStudioTheme { BenTestScreen(Robot.Etat(), droits, BenTestActions(allow = { demandes++ }), paquets = tous) } }
+        val tag = "bentest_allow_micro_notifications"
+        compose.onNodeWithTag(tag).assertTextEquals("Autoriser le micro et les notifications").assertHeightIsAtLeast(56.dp)
+        compose.onNodeWithTag("bentest_allow_${Manifest.permission.RECORD_AUDIO}").assertDoesNotExist()
+        compose.onNodeWithTag("bentest_allow_${Manifest.permission.POST_NOTIFICATIONS}").assertDoesNotExist()
+        photo("accueil-autorisations")
+        toucher(tag)
+        assertEquals(1, demandes)
+        droits = droits(micro = true, notif = false)
+        compose.onNodeWithTag(tag).assertTextEquals("Autoriser les notifications")
+        droits = droits(micro = false, notif = true)
+        compose.onNodeWithTag(tag).assertTextEquals("Autoriser le micro")
+        droits = droits(micro = true, notif = true)
+        compose.onNodeWithTag(tag).assertDoesNotExist()
+        compose.seulementLesPaquets()
+    }
+
+    /** Retour de la simulation, point 4: « Passer ces 1 contrôle ». */
+    @Test
+    fun oneCheckIsNotSaidAsMany() {
+        val ids = ScenariosRemix.LISTE.map { it.id }
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, ids.take(1)), EssaiPaquets.paquet(2, ids.drop(1).take(2))))
+        compose.setContent { e.Ecran() }
+        toucher("bentest_paquet_1")
+        compose.onNodeWithTag("bentest_preparation_passer").assertTextEquals("Passer ce contrôle")
+        photo("preparation-un-seul")
+        toucher("bentest_preparation_passer")
+        toucher("bentest_paquet_2")
+        compose.onNodeWithTag("bentest_preparation_passer").assertTextEquals("Passer ces 2 contrôles")
     }
 }

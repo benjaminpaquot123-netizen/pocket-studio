@@ -320,4 +320,24 @@ class PaquetsTest {
         assertTrue(fichier.isFile)
         assertTrue(runCatching { Robot.annonce(app) }.exceptionOrNull() is java.io.IOException)
     }
+
+    /** Retour de la simulation, D2: an order that cannot be followed (« Va dans « Mix » et regarde », a button the app does not have) is no order. */
+    @Test
+    fun everyOrderSaysWhatToDoWithNamesTheAppHas() {
+        fun plat(s: String) = s.replace("\\'", "'").replace('’', '\'').replace('\u00a0', ' ').replace('\u202f', ' ')
+        val appli = listOf("src/main/java", "src/main/res", "src/main/assets", "../project-model/src/main/resources/tutos").map(::File)
+            .onEach { assertTrue("$it not found", it.isDirectory) }
+            .flatMap { d -> d.walkTopDown().filter { it.isFile && it.extension in setOf("kt", "xml", "json") } }
+            .joinToString("\n") { plat(it.readText()) }
+        // A text that must NOT be seen; a sentence built from a model (StemBoardRouter.kt).
+        val aPart = setOf("Ta chanson est vide", "… est sur le pad live 1")
+        val fautes = PaquetsListe.TOUS.flatMap { it.ids }.flatMap { id ->
+            // The robot hands any of them over when it cannot judge.
+            val c = Paquets.controle(id) ?: return@flatMap emptyList()
+            val dit = plat("${c.geste} ${c.attendu}")
+            listOfNotNull("$id: vague".takeIf { Regex("Va dans « [^»]+ » et regarde").containsMatchIn(dit) }) +
+                Regex("«\\s*([^»]+?)\\s*»").findAll(dit).map { it.groupValues[1] }.filter { it !in aPart && it !in appli }.map { "$id: « $it » is not in the app" }
+        }
+        assertEquals(emptyList<String>(), fautes)
+    }
 }

@@ -25,6 +25,7 @@ import com.pocketstudio.model.remixCellOf
 import com.pocketstudio.model.sceneSteps
 import com.pocketstudio.model.sceneView
 import com.pocketstudio.model.songNextIndexLooped
+import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.songStepOf
 import com.pocketstudio.model.switchScene
 import com.pocketstudio.model.track
@@ -247,11 +248,15 @@ internal fun RhythmViewModel.onSceneSwapped() {
 /** The engine stopped on the song's last bar line: the app stops too (a microphone take is kept). */
 internal fun RhythmViewModel.songEnded() {
     AppLog.add("Fin du morceau")
+    // V2-080: the pads' loops keep to the music, and stop with it: said, where one was playing.
+    val loops = padsSoundingNow().any { project.value.live.at(it)?.oneShot == false }
+    val said = _notice.value
     if (_audioRecording.value != null) stopAudioRecording()
     else if (_transport.value.playing) toggleTransport()
     // Played to its end: ▶ starts it from the top again.
     _playFrom.value = 0
     playFromChosen = -1
+    if (loops && _notice.value === said) _notice.value = tr("Le morceau est fini : les boucles de tes pads s'arrêtent avec lui.")
 }
 
 /** The steps of its loop grid slot [slot] had already played when the part heard began on [scene] (« Fill à la fin »: 3 bars). */

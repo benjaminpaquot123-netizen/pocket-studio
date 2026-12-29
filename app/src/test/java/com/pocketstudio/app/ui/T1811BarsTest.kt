@@ -111,13 +111,28 @@ class T1811BarsTest {
         val cut = com.pocketstudio.app.audit.LayoutScan.scan(compose, density, setOf(com.pocketstudio.app.audit.LayoutScan.Kind.CUT))
             .map { it.toString() }.filter { "تكرار" in it || "إيقاع" in it }
         assertTrue("cut in the strip ($strip): $cut", cut.isEmpty())
-        // The strip's own box: a line drawn past it lies over the page, which no clip shows as a cut.
-        val drawn = compose.onAllNodes(androidx.compose.ui.test.hasText("تكرار") and androidx.compose.ui.test.hasAnyAncestor(androidx.compose.ui.test.hasTestTag("top_pads")), useUnmergedTree = true)
+        assertReadable("top_pads", "تكرار")
+    }
+
+    /** V2-137, the words of the part said at the largest letters, in a tall script: whole is not enough, they must be read too. */
+    @Test
+    @Config(qualifiers = "w800dp-h1280dp-hdpi", fontScale = 2f)
+    fun thePartOfTheLiveIsReadInArabicWithBigLetters() {
+        h.start(lang = com.pocketstudio.model.i18n.Lang.AR) { songWithTracks(); session.edit { threeParts(it) }; selectScene(2) }
+        assertReadable("top_position", com.pocketstudio.model.i18n.tr("départ"))
+        tap("tab_Live")
+        assertReadable("top_position", "تكرار")
+    }
+
+    /** [word], under [tag], drawn with letters of [LETTER_READ] dp wide at least: an auto size may shrink a word to a dot to make it « fit ». */
+    private fun assertReadable(tag: String, word: String) {
+        val node = compose.onAllNodes(androidx.compose.ui.test.hasText(word) and androidx.compose.ui.test.hasAnyAncestor(androidx.compose.ui.test.hasTestTag(tag)), useUnmergedTree = true)
             .fetchSemanticsNodes().single()
-        val lines = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
-        drawn.config[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action!!.invoke(lines)
-        val foot = drawn.positionInRoot.y + lines.single().multiParagraph.height
-        assertTrue("« تكرار » ends at $foot, the strip at ${strip.bottom}", foot <= strip.bottom + 1f)
+        val drawn = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+        node.config[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action!!.invoke(drawn)
+        // The width drawn, not the style asked: an auto size leaves the style as it was.
+        val each = drawn.single().multiParagraph.maxIntrinsicWidth / compose.activity.resources.displayMetrics.density / word.length
+        assertTrue("« $word » in $tag is drawn with letters $each dp wide", each >= LETTER_READ)
     }
 
     /** V2-009: « Je mets un solo : les boutons des pistes restent en place. » */
@@ -235,5 +250,9 @@ class T1811BarsTest {
         val whole = help.boundsInRoot.height >= Tour6Shell.whole(help).height - 1f
         assertTrue("« Aide » is out of sight (${Tour6Shell.whole(help)}) and nothing says there is more", whole || shell.has("scroll_hint"))
     }
-}
 
+    private companion object {
+        /** The mean width of a letter of an 8 dp Arabic word, the least this app draws. */
+        const val LETTER_READ = 3f
+    }
+}

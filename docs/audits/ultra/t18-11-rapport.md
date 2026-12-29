@@ -14,6 +14,8 @@ Branche `eq/t18-11`, partie de dd0573e0486699721a60c29436e915b310329999, qui con
 | V2-028, la création des fichiers dite en haut | tenté | T1811BarsTest#theFilesBeingMadeAreSaidAtTheTopOfEveryTab, #theFilesBeingMadeAreSaidOverTheLive ; T1811CutTest#theFilesBeingMadeAreSaidOverTheCut |
 | V2-013, « Plus » annonce sa suite | tenté | T1811BarsTest#plusSaysThereIsMoreBelow, #plusSaysThereIsMoreBelowUnderASmallCard |
 
+Sans rouge à eux : `#aTempoChangedAfterTheCutIsTakenBackFirst`, ajouté après le vert de V2-020, et `#aCutOfALibrarySongIsTakenBackAtTheThumbToo`, vert d'emblée.
+
 ## Ce qui change
 
 - Écran de découpe : ↶ et ↷ des barres défont et remettent la dernière coupe. Un geste plus récent sur le morceau s'annule d'abord, puis la coupe, un par un. Une coupe défaite ne revient pas quand on ferme l'écran.
@@ -32,7 +34,7 @@ Aucun texte neuf : `t18_11.json` reste vide dans les 14 langues. Choix et retour
 
 `GestureBudgetTest` : la bande `solo_banner` y devient la pastille `solo_chip`, au nom de la phrase V2-009 « Je mets un solo : les boutons des pistes restent en place. »
 
-`ArchitectureRulesTest#oneUndoPath` : sa liste des fichiers qui savent annuler gagne `CutScreen.kt`, au nom de la phrase V2-020 « Je touche « Annuler » après une coupe : cette coupe est défaite, et « Rétablir » la remet. » `CutHand` y donne la main à l'un des deux historiques permis et n'en garde aucun lui-même ; le test le vérifie maintenant. Il était rouge depuis le lot, vu au dernier passage seulement, quand la liste des tests de la découpe a été élargie.
+`ArchitectureRulesTest#oneUndoPath` : sa liste des fichiers qui savent annuler gagne `CutScreen.kt`, au nom de la phrase V2-020 « Je touche « Annuler » après une coupe : cette coupe est défaite, et « Rétablir » la remet. » `CutHand` y donne la main à l'un des deux historiques permis et n'en garde aucun lui-même ; le test y refuse maintenant les listes d'étapes usuelles (`ArrayDeque`, `mutableListOf`, `mutableStateListOf`), pas toutes les façons d'en écrire une. Il était rouge depuis le lot, vu au dernier passage seulement, quand la liste des tests de la découpe a été élargie.
 
 ## Trouvé en route
 
@@ -55,6 +57,7 @@ Aucun texte neuf : `t18_11.json` reste vide dans les 14 langues. Choix et retour
 - V2-004 et V2-024 : testés à 780 dp de haut seulement, V2-004 en Mode simple seulement (en Mode Pro, le bouton du bout est « Partager »).
 - Sous 400 dp de large, le solo n'est plus qu'une icône dans la bande : le nom de la piste ne s'y lit plus.
 - Sur Pad Live et les pads en grand, le trait d'avancement n'a pas de test à lui : le même code est prouvé au Live et sur la découpe.
+- V2-024 : si l'écran Rythme ne s'affiche pas après « Les pads », la page se place à la visite suivante seulement. Lu dans le code, pas joué.
 - `SoloBanner` reste dans `PlayStrip.kt` : l'appli ne l'appelle plus, quatre anciens tests l'affichent encore. À retirer avec eux.
 - Page « Plus » défilée jusqu'au bout : un vide de 56 dp au plus sous la dernière entrée, place de la pastille.
 - Rien n'a été vu sur un téléphone.
@@ -63,7 +66,7 @@ Aucun texte neuf : `t18_11.json` reste vide dans les 14 langues. Choix et retour
 
 - Sur 56630e409d (dernier code de l'appli) : tous les tests qui touchent la découpe, avec les deux parcours REMIX de 17 min : 604 tests, 1 rouge, `ArchitectureRulesTest#oneUndoPath`, traité plus haut ; vert ensuite, avec les `T1811*` (26 tests, 0 rouge).
 - Sur 01d2cf79f0 : bandeau, barre du haut, Live, `ScreenshotTest`, `BenchSelfTest` : 304 tests, 0 rouge. Seul `CutModel.kt` a changé depuis dans l'appli.
-- Sur f10e668282 : garde transverse VERT, 48 classes, 757 tests, 15 min.
+- Sur f10e668282 : garde transverse VERT, 48 classes, 757 tests, 0 rouge, dont 27 sautés, 15 min.
 - Sur f10e668282 : `selftest.sh` vert, 401 verts, 0 rouge, 0 en quarantaine, 168 sautés.
 - Captures regardées en entier : Structure avec les boucles (à l'arrêt, morceau en lecture, avec solo, avec solo et « ⟳ »), à 360 dp en 100 % et 130 %, et à 800 dp ; Live pendant un export. Avant cela, sur 9b4aa52e85 : la découpe, Mix avec solo et export, « Plus », l'enregistrement des pads.
 - `:project-model:test` : pas lancé, aucun catalogue ni code du modèle n'a changé.

@@ -3,12 +3,18 @@ package com.pocketstudio.app
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.remix.SongInfo
+import com.pocketstudio.app.remix.StemSet
 import com.pocketstudio.app.remix.StemStore
 import com.pocketstudio.separation.Demucs
 import java.io.File
+import java.util.concurrent.Callable
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -18,7 +24,7 @@ import org.robolectric.RobolectricTestRunner
 class P35StemTempoTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
     private val real = StemStore.tempoOf
-    private var analyses = 0
+    @Volatile private var analyses = 0
 
     @After
     fun tearDown() {
@@ -40,11 +46,41 @@ class P35StemTempoTest {
         StemStore.tempoOf = { drums -> assertEquals("drums.wav", drums.name); analyses++; bpm to first }
     }
 
+    /** The song as the list reads it, once the analysis behind the list has [come]. */
+    private fun finerSet(come: (StemSet) -> Boolean): StemSet {
+        val until = System.currentTimeMillis() + 10_000
+        while (true) {
+            val set = StemStore.list(app).single()
+            if (come(set)) return set
+            assertTrue("the finer tempo never came: $set", System.currentTimeMillis() < until)
+            Thread.sleep(10)
+        }
+    }
+
+    /** The first opening shows the songs at once, and a project opened meanwhile never waits for the analysis. */
+    @Test
+    fun theAnalysisHoldsUpNothing() {
+        val dir = oldSong()
+        val started = CountDownLatch(1)
+        val letGo = CountDownLatch(1)
+        StemStore.tempoOf = { started.countDown(); letGo.await(10, TimeUnit.SECONDS); 124.37 to 0.215 }
+        try {
+            val first = Executors.newSingleThreadExecutor().submit(Callable { StemStore.list(app).single().name })
+            assertEquals("Vieille", first.get(5, TimeUnit.SECONDS))
+            assertTrue(started.await(5, TimeUnit.SECONDS))
+            Executors.newSingleThreadExecutor().submit { StemStore.pin(app, null) }.get(5, TimeUnit.SECONDS)
+            StemStore.touch(StemStore.read(dir)!!.copy(name = "Autre nom"))
+        } finally {
+            letGo.countDown()
+        }
+        assertEquals("Autre nom", finerSet { it.info.bpm == 124.37 }.name)
+    }
+
     @Test
     fun aSongAnalysedBeforeGetsTheFinerTempoOnce() {
         oldSong()
         finds(124.37, 0.215)
-        val set = StemStore.list(app).single()
+        val set = finerSet { it.info.bpm == 124.37 }
         assertEquals(SongInfo(124.37, 0.215, 9, true), set.info)
         assertEquals("its place in the list moved", 1_000L, set.createdAt)
         assertEquals(124.37, StemStore.list(app).single().info.bpm, 0.0)
@@ -57,7 +93,7 @@ class P35StemTempoTest {
         val dir = oldSong()
         finds(0.0, 0.0)
         StemStore.touch(StemStore.read(dir)!!)
-        assertEquals(124.0, StemStore.list(app).single().info.bpm, 0.0)
+        assertEquals(124.0, finerSet { "analysis" in File(dir, "stems.json").readText() }.info.bpm, 0.0)
         assertEquals(1, analyses)
         StemStore.commit(dir, "Neuve", 60.0, SongInfo(bpm = 90.0))
         assertEquals(90.0, StemStore.list(app).single().info.bpm, 0.0)

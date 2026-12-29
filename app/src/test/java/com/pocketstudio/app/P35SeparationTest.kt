@@ -159,6 +159,30 @@ class P35SeparationTest {
         newService()
     }
 
+    /** The sound model's download asked for while the old separation stops: shown, cancellable, and no lost song is left behind. */
+    @Test
+    fun aDownloadWaitingForTheOldSeparationIsShownAndCancelled() {
+        ask("lente")
+        val service = newService()
+        waitUntil("the old song was never read") { work.reading.count == 0L }
+        service.get().onTimeout(1, 0)
+        GenerationJob.set(ModelDownload.Idle)
+        try {
+            SeparationService.downloadGenerationModel(app)
+            service.withIntent(shadowOf(app).nextStartedService).startCommand(0, 2)
+            waitUntil("the wait is not shown") { GenerationJob.download.value is ModelDownload.Running }
+            SeparationService.cancelGenerationDownload(app)
+            service.withIntent(shadowOf(app).nextStartedService).startCommand(0, 3)
+            work.letGo.countDown()
+            waitUntil("the cancelled download never ended") { GenerationJob.download.value == ModelDownload.Idle }
+            SeparationJob.set(SeparationState.Idle)
+            SeparationJob.recover(app)
+            assertEquals("a song is said cut off at the next start", SeparationState.Idle, SeparationJob.state.value)
+        } finally {
+            GenerationJob.set(ModelDownload.Idle)
+        }
+    }
+
     private fun choose(song: String): StemSet {
         SeparationJob.set(SeparationState.Idle)
         ask(song)

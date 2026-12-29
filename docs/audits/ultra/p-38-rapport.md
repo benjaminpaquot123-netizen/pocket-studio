@@ -1,6 +1,6 @@
 # P-38 : rapport (import et export MIDI, partage sans limiteur)
 
-Branche `eq/p-38`, base `416929e213` (contient le paquet 52), une fusion de l'intégration : `0d9a47372a`. Dernier code : `b953c6daf9` ; après lui, des textes.
+Branche `eq/p-38`, base `416929e213` (contient le paquet 52), une fusion de l'intégration : `0d9a47372a`. Dernier code : `498bd7abad` ; après lui, des textes.
 État : neuf points tentés, un en partie (S-55-1 : la case est dans des fichiers interdits à ce lot), quatre « déjà fait » prouvés par test.
 
 ## Phrases d'acceptation et état
@@ -74,6 +74,10 @@ f69f13944d vert: S-91-3 a hard, sparse or rolled swing is taken or said, a strai
 0f34382d15 rouge: S-91-1 a hard swing played by hand keeps its steps (P38SwingTest#aHardSwingPlayedEarlyOrLateKeepsItsSteps, #aPlainBeatSwungHardByHandKeepsItsSteps)
 4b59b52c21 vert: S-91-3 a swing played by hand on a few notes is said (P38SwingTest#aSwingPlayedByHandOnAFewNotesIsSaid)
 b953c6daf9 vert: S-91-1 a hard swing played by hand keeps its steps (P38SwingTest#aHardSwingPlayedEarlyOrLateKeepsItsSteps, #aPlainBeatSwungHardByHandKeepsItsSteps)
+fe2d63f914 rouge: S-91-1 a straight beat ahead or of few notes keeps its steps (P38SwingTest#aStraightBeatWellAheadKeepsItsSteps, #aFewStraightNotesByHandKeepTheirSteps)
+d0c9f2d6dd rouge: S-91-3 straight eighths played late are not said swung (P38SwingTest#straightEighthsWellBehindAreNotSaidSwung)
+fedb017414 vert: S-91-1 a straight beat ahead or of few notes keeps its steps (P38SwingTest#aStraightBeatWellAheadKeepsItsSteps, #aFewStraightNotesByHandKeepTheirSteps)
+498bd7abad vert: S-91-3 straight eighths played late are not said swung (P38SwingTest#straightEighthsWellBehindAreNotSaidSwung)
 ```
 
 ## S-55-1 : lignes voulues ailleurs
@@ -99,12 +103,15 @@ b953c6daf9 vert: S-91-1 a hard swing played by hand keeps its steps (P38SwingTes
 - Un fichier de l'appli re-swingué ailleurs, qui a gardé nos marques, est lu avec le swing écrit dans les marques.
 - Un import de batterie seule change aussi le tempo et le swing du projet, donc le jeu des pistes déjà là.
 - Roulements joués à la main : avec un écart type de 1 vingt-quatrième de pas, aucun faux sur 400 fichiers tirés au sort par cas ; à 1,5, de 0 à 7 ; à 2, de 1 à 17. Un coup de trop va alors sur le pas voisin, ou ajoute une mesure.
-- Swing joué à la main, mesuré sur des fichiers tirés au sort (écart type de 1 vingt-quatrième de pas, retards de 4 à 16, en avance ou en retard d'un bloc). Part des fichiers dont au moins un coup change de case, avant la dernière réparation puis maintenant :
+- Swing joué à la main, mesuré sur des fichiers tirés au sort (écart type de 1 vingt-quatrième de pas, retards de 4 à 16, en avance ou en retard d'un bloc). Part des fichiers dont au moins un coup change de case, avant les deux dernières réparations puis maintenant :
   - swing doux (4 à 10) : peu de doubles croches 13 puis 1 % (pire cas 9 %), nombre moyen 17 puis 0,5 % (pire cas 3 %), charleston en doubles croches 14 puis 0 % ;
-  - swing dur (12 à 16) : 48 puis 22 % (pire cas 61 %), 59 puis 12 % (pire cas 47 %), 54 puis 5 % (pire cas 64 %, le retard de 16 joué en plus 5 en retard).
+  - swing dur (12 à 16) : 48 puis 24 % (pire cas 65 %), 59 puis 15 % (pire cas 52 %), 54 puis 7 % (pire cas 70 %, le retard de 16 joué en plus 5 en retard).
 - Dans les mêmes fichiers, un swing doux passe encore sans message dans 7 % des cas quand il y a peu de doubles croches (pire cas 23 %, au retard de 4), 4 % en nombre moyen et 0,2 % avec un charleston en doubles croches ; avant : 80, 86 et 44 %. Un swing dur : 37, 18 et 4 % ; avant : 82, 92 et 34 %. Ce qui reste, surtout : deux ou trois notes qui annoncent chacune la suivante s'écrivent comme des ornements.
-- Un rythme droit joué à la main ne perd rien par rapport à avant cette réparation : 0 fichier faux jusqu'à un écart type de 2, au plus 11 % à 3 (comme avant) ; un message de swing de trop dans 2 % des fichiers au plus à 2, 5 % à 3.
-- Indécidable : des croches de charleston avec une triple croche avant chaque temps s'écrivent exactement comme des doubles croches swinguées à 75 %.
+- Un rythme droit joué à la main, en avance ou en retard de 4 au plus : 0 fichier faux jusqu'à un écart type de 2, au plus 11 % à 3 (comme avant) ; un message de swing de trop dans 1 % des fichiers au plus à 2, 2 % à 3.
+- Le même, décalé en bloc de 8 à 11 vingt-quatrièmes (presque un demi-pas) : des coups peuvent changer de case, autant qu'avant ces réparations, car le pas le plus proche n'est plus le bon (avec un écart type de 1 : 6 % au plus à 9 en avance, 18 % à 10 ; 13 % à 9 en retard, 66 % à 10).
+- Cinq notes droites seulement, écart type de 2, en avance de 4 à 6 : 1 % de fichiers faux, mais le message de swing y paraît à tort dans 9 à 14 % des cas. Des croches droites en retard de 6 à 8 : dans 4 à 7 % des cas (28 à 36 % avant).
+- Un swing dur dont le rythme n'a que deux doubles croches swinguées entre encore droit et sans message dans environ 7 cas sur 10, comme avant : rien ne le distingue de notes d'ornement.
+- Indécidable : deux triples croches isolées ou plus, chacune à mi-chemin et sans note qui la suive, s'écrivent comme un swing dur de peu de notes : l'appli dit alors que le swing n'a pas changé, même si le fichier est droit. De même, des croches de charleston avec une triple croche avant chaque temps s'écrivent exactement comme des doubles croches swinguées à 75 %.
 - Un jeu à la main très lâche (écart type de plus de 2) et en avance d'au moins 6 vingt-quatrièmes peut encore se tromper de case.
 - Un coup joué de 6 à 8 vingt-quatrièmes avant la barre, sur un pad qui joue déjà le dernier pas, ajoute une mesure : aucun coup n'est perdu.
 - Une mélodie seule jouée à la main, en avance d'environ 5 vingt-quatrièmes, peut encore gagner une mesure : 10 fichiers sur 60 en jeu droit (16 avant la dernière réparation), 21 sur 60 avec un swing de 8 (21 avant).
@@ -113,7 +120,7 @@ b953c6daf9 vert: S-91-1 a hard swing played by hand keeps its steps (P38SwingTes
 - Deux coups du même pad au même instant reviennent avec la même force, la plus grande.
 - S-79-3 : la source (`c18t-79-rapport.md:117`) parle d'un projet réimporté avec ses briques, pas de MIDI ; pris ici comme du MIDI, selon la fiche. Son premier test est passé au vert avec le code de S-58-3.
 - Tests verts d'emblée, gardés comme témoins : `P38RollTest#aRollOnASwungSixteenthStaysOnItsStep` et tout `P38MidiJourneyTest`, écrit après le code.
-- Quatre relectures neuves en cours de route : 3 graves sur `0d9a47372a`, 1 sur `b9c10a7ce8`, 0 sur `7d32a32877` (cinq moyens), 1 grave et trois moyens sur `4427d4b6a0` ; tout est réparé, sauf les limites dites ici.
+- Cinq relectures neuves en cours de route : 3 graves sur `0d9a47372a`, 1 sur `b9c10a7ce8`, 0 sur `7d32a32877` (cinq moyens), 1 grave et trois moyens sur `4427d4b6a0`, 0 grave et deux moyens sur `53222d6900` ; tout est réparé, sauf les limites dites ici.
 - Textes : `p_38.json`, une phrase, 14 langues, traductions non relues par des locuteurs. Aucune clé orpheline.
 - Anciens tests : aucun retiré, aucun changé.
 - Gravité : le pré-vol n'accepte que bloquant, grave, moyen ou mineur ; toutes les lignes « corrige: » disent « moyen ». Pas essayé sur un téléphone ni avec un vrai logiciel de musique : les fichiers « d'ailleurs » sont fabriqués par les tests.

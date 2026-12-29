@@ -142,7 +142,7 @@ class P38MidiImportTest {
         val late = listOf(7, 10, 8, 12, 9, 11, 6, 10)
         val said = vm.said(midi(*hats(*IntArray(16) { it * 24 + if (it % 2 == 1) late[it / 2] else it % 3 })))
         assertEquals(0.2, vm.project.value.swing, 1e-9)
-        assertTrue("said: « $said »", tr("Le swing du projet n'a pas changé.") in said)
+        assertTrue("said: « $said »", tr("Le swing du morceau n'a pas changé.") in said)
     }
 
     /** Green control: nothing about the swing for a file without one. */

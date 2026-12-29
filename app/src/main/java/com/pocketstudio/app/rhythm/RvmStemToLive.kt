@@ -20,8 +20,8 @@ import kotlinx.coroutines.withContext
 /** [bars] bars of one stem onto the first empty live pad: switch the parts on and off in time. */
 internal fun RhythmViewModel.stemToLiveBody(stem: Int, bars: Int) {
     if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return
-    val source = songStems() ?: return whenSongRead { stemToLiveBody(stem, bars) }
     _remixCut.value = null  // the answer about the sound sent before
+    val source = songStems() ?: return whenSongRead { stemToLiveBody(stem, bars) }
     val pad = project.value.live.clips.indexOfFirst { it == null }
     if (pad < 0) {
         _sampleTask.value = SampleTask.Failed(tr("Les 16 pads live sont pris : vides-en un dans Live › Pads."))

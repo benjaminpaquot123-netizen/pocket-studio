@@ -68,8 +68,8 @@ internal fun RhythmViewModel.whenSongRead(then: () -> Unit) {
 
 internal fun RhythmViewModel.cutToPad(stem: Int, bars: Int, lane: Int) {
     if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return
-    val source = songStems() ?: return whenSongRead { cutToPad(stem, bars, lane) }
     _remixCut.value = null  // the answer about the sound sent before
+    val source = songStems() ?: return whenSongRead { cutToPad(stem, bars, lane) }
     val r = project.value.remix
     val count = r.barFrames(OfflineExport.SAMPLE_RATE) * bars
     if (count <= 0) return

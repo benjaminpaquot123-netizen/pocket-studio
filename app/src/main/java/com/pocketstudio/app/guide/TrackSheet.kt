@@ -58,6 +58,7 @@ import com.pocketstudio.app.rhythm.saidDone
 import com.pocketstudio.app.rhythm.stageSongPart
 import com.pocketstudio.app.sounds.SoundBrowser
 import com.pocketstudio.app.sounds.SoundBrowserUi
+import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.cellHasContent
 import com.pocketstudio.model.CurveShape
 import com.pocketstudio.model.DefaultNames
@@ -525,7 +526,7 @@ internal fun TrackSheetRoute(
     val targets = sheetTargets(project, tracks, key)
     val partKey = GuideTrack.partKey(key)
     // T18-16: « ce motif », the scene it is written in, and the parts that do not play it yet.
-    val motif = remember(project, partKey) { partKey?.let { project.motifScene(it) } }
+    val motif = remember(project, key) { project.motifScene(key) }
     val reuseIn = remember(project, partKey, motif) { if (partKey == null || motif == null) emptyList() else project.reuseTargets(partKey, motif) }
     val aloneTarget = remember(key) { com.pocketstudio.app.rhythm.AloneTarget.ofKey(key) }
     val alone by vm.alone.collectAsStateWithLifecycle()
@@ -563,9 +564,19 @@ internal fun TrackSheetRoute(
 /** A part « Réutiliser ce motif » can put the pattern in: its scene, wherever the song plays it, and its [name]. */
 class ReuseTarget(val scene: Int, val name: String)
 
-/** The scene track [key]'s pattern is taken from: the one shown when it holds one, else its first in the song; null: none. */
-internal fun Project.motifScene(key: String): Int? =
-    scene.takeIf { cellHasContent(key, it) } ?: song.firstOrNull { it.plays(key) && cellHasContent(key, it.sceneFor(key)) }?.sceneFor(key)
+/**
+ * The scene the pattern of the sheet's track is taken from ([key], a Guide key: a pad's is the drums where that pad
+ * plays): the one shown when it holds one, else its first in the song; null: none, nor for a take that is not one
+ * part's own (laid on the song, or heard in every part: another scene would change nothing).
+ */
+internal fun Project.motifScene(key: String): Int? {
+    val part = GuideTrack.partKey(key) ?: return null
+    if (part.startsWith("audio:") && audioTracks.firstOrNull { SongPart.audio(it.id) == part }?.clip.let { it == null || it.song || it.scene == null }) return null
+    val pad = key.takeIf { it.startsWith("pad:") }?.removePrefix("pad:")?.toIntOrNull()
+    fun holds(scene: Int) = cellHasContent(part, scene) &&
+        (pad == null || allScenes[scene].drums.let { d -> d.lanes.getOrNull(pad)?.hits?.keys?.any { it < d.steps } == true })
+    return scene.takeIf(::holds) ?: song.firstOrNull { it.plays(part) && holds(it.sceneFor(part)) }?.sceneFor(part)
+}
 
 private fun SongPart.playsMotif(key: String, motif: Int) = plays(key) && sceneFor(key) == motif
 
@@ -580,9 +591,9 @@ internal fun Project.reuseTargets(key: String, motif: Int): List<ReuseTarget> =
 /** A part by its section's name (« Drop »), else its scene's letter. */
 private fun Project.shownPart(scene: Int): String = sceneLabel(scene).takeIf(String::isNotBlank)?.let(com.pocketstudio.model.Scene::shownLabel) ?: sceneTitle(scene)
 
-/** Track [key] plays scene [motif]'s pattern in every part [part] of the song, on where it was silent; no pattern is written over. */
+/** Track [key] plays scene [motif]'s pattern in every part [part] of the song, on where it was silent; no pattern is written over, a pass that plays it already stays as it is. */
 internal fun Project.withMotifIn(key: String, motif: Int, part: Int): Project =
-    song.indices.filter { song[it].scene == part }.fold(this) { p, i ->
+    song.indices.filter { song[it].scene == part && !song[it].playsMotif(key, motif) }.fold(this) { p, i ->
         p.withPartScene(i, key, motif).let { if (it.song[i].plays(key)) it else it.togglePartTrack(i, key) }
     }
 
@@ -595,7 +606,7 @@ internal fun RhythmViewModel.reuseMotif(key: String, motif: Int, part: Int) {
     val before = project.value
     session.edit { it.withMotifIn(key, motif, part).sanitized() }
     if (project.value.song == before.song) return
-    saidDone(tr("« %1\$s » rejoue dans « %2\$s ».", motifTrackName(key), project.value.sceneTitle(part)))
+    saidDone(tr("« %1\$s » rejoue dans « %2\$s ».", motifTrackName(key), before.reuseTargets(key, motif).firstOrNull { it.scene == part }?.name ?: before.sceneTitle(part)))
     if (com.pocketstudio.engine.NativeEngine.isAvailable && transport.value.playing && sessionUi.value.songIndex >= 0) stageSongPart()
 }
 

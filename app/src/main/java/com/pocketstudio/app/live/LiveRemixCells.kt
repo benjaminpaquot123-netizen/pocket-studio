@@ -250,7 +250,7 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
             val toName = (scene > 0 || scene != p.scene) && brick.isEmpty && brick.label.isBlank()
             val before = p.remix.cell(scene)
             val given = labelOf(before?.name ?: p.remix.name.ifBlank { tr("Chanson") })
-            val toRename = brick.label.isNotBlank() && brick.label == given && brick.label != label && (before != null || brick.isEmpty)
+            val toRename = brick.label.isNotBlank() && brick.label == given && brick.label != label
             if (grown.size == all.size && !toName && !toRename) return p
             val named = if (toName || toRename) grown.mapIndexed { i, s -> if (i == scene) s.copy(label = label) else s } else grown
             return p.copy(scenes = named)

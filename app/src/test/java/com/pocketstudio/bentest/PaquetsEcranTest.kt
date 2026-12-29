@@ -213,21 +213,26 @@ class PaquetsEcranTest {
 
     /** Retour de la simulation, D1 (grave): two quick touches on an answer went on to the next check, answered without being read. */
     @Test
-    fun aDoubleTouchAnswersTheCheckOnScreenOnly() {
-        for (bouton in listOf("bentest_oui", "bentest_non", "bentest_passer")) {
-            val main = EssaiPaquets.MAIN.take(3)
-            essai = EssaiPaquets(listOf(EssaiPaquets.paquet(1, main)))
-            if (bouton == "bentest_oui") compose.setContent { androidx.compose.runtime.key(essai) { essai!!.Ecran() } }
-            toucher("bentest_paquet_1")
-            compose.onNodeWithTag(bouton).performScrollTo().performTouchInput { doubleClick() }
-            compose.waitForIdle()
-            assertEquals("$bouton touched twice", setOf(main[0]), essai!!.reponses.notes.keys)
-            compose.onNodeWithTag("bentest_geste").assertTextContains(Paquets.controle(main[1])!!.geste)
-            // Read, then touched as usual.
-            compose.onNodeWithTag(bouton).performScrollTo().performTouchInput { click() }
-            compose.waitForIdle()
-            assertEquals("$bouton touched once the next check is read", main.take(2).toSet(), essai!!.reponses.notes.keys)
-        }
+    fun aDoubleTouchAnswersTheCheckOnScreenOnly() = doubleToucher("bentest_oui")
+
+    @Test
+    fun aDoubleTouchOnNoAnswersTheCheckOnScreenOnly() = doubleToucher("bentest_non")
+
+    @Test
+    fun aDoubleTouchOnSkipAnswersTheCheckOnScreenOnly() = doubleToucher("bentest_passer")
+
+    private fun doubleToucher(bouton: String) {
+        val main = EssaiPaquets.MAIN.take(3)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, main)))
+        compose.setContent { e.Ecran() }
+        toucher("bentest_paquet_1")
+        deuxTouchers(bouton, bouton)
+        assertEquals("$bouton touched twice", setOf(main[0]), e.reponses.notes.keys)
+        compose.onNodeWithTag("bentest_geste").assertTextContains(Paquets.controle(main[1])!!.geste)
+        // Read, then touched as usual.
+        compose.onNodeWithTag(bouton).performScrollTo().performTouchInput { click() }
+        compose.waitForIdle()
+        assertEquals("$bouton touched once the next check is read", main.take(2).toSet(), e.reponses.notes.keys)
     }
 
     /** The same on the last check: the home that comes up does not take the second touch (a pack opened, a report asked for). */
@@ -305,7 +310,6 @@ class PaquetsEcranTest {
         compose.onNodeWithTag("bentest_geste").assertExists()
     }
 
-    private var essai by androidx.compose.runtime.mutableStateOf<EssaiPaquets?>(null)
 
     /** Retour de la simulation, point 3: the microphone and the notifications asked for by one button, gone once given. */
     @Test

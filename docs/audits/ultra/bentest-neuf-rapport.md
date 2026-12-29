@@ -40,6 +40,8 @@ chemin: Préparation, « Passer ce contrôle » | test: PaquetsEcranTest#oneChec
 chemin: Contrôle de l'APK, accueil neuf accepté | test: CheckApkTest#theNewHomeGoesThrough
 chemin: Contrôle de l'APK, sans bouton du rapport refusé | test: CheckApkTest#aHomeWithoutItsReportButtonIsRefused
 chemin: Contrôle de l'APK, ancien menu refusé | test: CheckApkTest#aMenuOfBeforeIsRefused
+chemin: Fenêtre qui s'ouvre sous le doigt | test: PaquetsEcranTest#aWindowTakesNoTouchAsItOpens
+chemin: Fenêtre refermée, accueil dessous | test: PaquetsEcranTest#aWindowClosedLeavesNoTouchToTheHome
 
 ## Trouvé par la relecture neuve et corrigé dans ce lot
 
@@ -60,6 +62,13 @@ corrige: D2 | gravité: moyen | rejeu: PaquetsTest#everyOrderSaysWhatToDoWithNam
 corrige: S3 | gravité: mineur | rejeu: PaquetsEcranTest#oneButtonAsksForWhatIsMissing
 corrige: S4 | gravité: mineur | rejeu: PaquetsEcranTest#oneCheckIsNotSaidAsMany
 corrige: S5 | gravité: moyen | rejeu: CheckApkTest#theNewHomeGoesThrough
+corrige: T1 | gravité: moyen | rejeu: PaquetsTest#everyOrderSaysWhatToDoWithNamesTheAppHas
+corrige: T2 | gravité: moyen | rejeu: PaquetsEcranTest#aWindowTakesNoTouchAsItOpens
+corrige: T3 | gravité: mineur | rejeu: PaquetsEcranTest#aFingerDownSinceTheCheckBeforeAnswersNothing
+
+T1 à T3 viennent de la relecture des retours de la simulation. T1 : CMA-11 (« Tes bouts » n'apparaît qu'après « Coupes : » puis « Phrases »), LP-62 (« Clavier MIDI ») et CMA-91 (« Partager », en bas). T2 : les fenêtres suivent la même règle qu'un écran, en s'ouvrant comme en se fermant. T3 : un doigt posé sur l'écran d'avant ne répond à rien.
+
+Le test de T1 prouve que chaque nom existe dans l'appli, pas que le chemin est le bon : les chemins sont vérifiés à la lecture du code, il n'était pas rouge avant. Sans le délai d'une demi-seconde, ✅, ❌ et « Passer » rougissent chacun (essai fait puis retiré).
 
 - D1 : chaque nouvel écran ignore les touchers pendant une demi-seconde. Les tests joués en vrai double toucher l'étaient sur ✅, ❌ et « Passer ».
 - D2 : 10 consignes réécrites (CMA-11, 16, 17, 37, 39, 47, 75, 91, 99 et LP-62). `recette.hi.json` n'a pas bougé : `recette.json` et lui ne contiennent aucune de ces consignes (seulement tel-10 à tel-20).

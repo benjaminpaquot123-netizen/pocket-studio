@@ -1,0 +1,66 @@
+Écran 104 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 116  BPM » @ 73,114
+bouton « ? » @ 543,114
+icône ← @ 18,186
+bouton « Accords Piano électrique » [coupé] @ 92,186
+bouton « Basse ronde » @ 211,186
+bouton « Mélodie Pluck » ⋮ @ 357,186
+icône ♪ « Son » @ 501,186
+icône → @ 570,186
+texte « Partie : A » @ 67,249
+texte « Régler le son de la piste ↓ » [coupé] @ 170,287
+bouton ● «  Enregistrer ma mélodie » @ 174,368
+icône (chronomètre) «  1 » @ 386,368
+icône (horloge et flèche) @ 478,368
+bouton « ? » @ 548,368
+bouton « ✏ Dessiner » [coupé] @ 106,485
+bouton « ⬚ Sélectionner » [sélectionné] @ 279,485
+bouton « Tout voir » @ 458,485
+texte «   Zoom » [coupé] @ 541,485
+texte « Tout » @ 216,566
+texte « Aucune » [désactivé] @ 321,566
+texte « ▲ ½ ton » [désactivé] @ 442,566
+texte « ▼ ½ ton » [désactivé, coupé] @ 526,566
+texte « Rien de choisi » @ 106,566
+texte « Copier » [désactivé] @ 94,647
+texte « Coller mes. 6 » @ 236,647
+texte « Dupliquer » [désactivé, coupé] @ 363,647
+texte « Supprimer » [désactivé] @ 473,647
+texte « mes. » @ 69,704
+bouton « 1 » @ 124,716
+bouton « 2 » @ 180,716
+bouton « 3 » @ 236,716
+bouton « 4 » @ 292,716
+bouton « 5 » @ 348,716
+bouton « 6 » @ 404,716
+bouton « 7 » @ 460,716
+bouton « 8 » @ 516,716
+dessin « Mi4 » @ 69,764
+dessin « Ré♯4 » @ 69,794
+dessin « Ré4 » @ 69,824
+dessin « Do♯4 » @ 69,854
+texte « Do4 » [coupé] @ 69,875
+dessin « Grille des notes : 38 notes » [coupé] @ 321,815
+texte « Gamme et accords ↓ » @ 294,918
+texte « Reprendre le tuto » @ 147,990
+texte « Recommencer le tuto » @ 441,990
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » @ 237,1062
+bouton ▶ « le morceau » @ 335,1062
+texte « 116 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

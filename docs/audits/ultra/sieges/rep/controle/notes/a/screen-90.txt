@@ -1,0 +1,68 @@
+Écran 90 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 116  BPM » @ 73,114
+bouton « ? » @ 543,114
+icône ← @ 18,186
+bouton « Accords Piano électrique » [coupé] @ 92,186
+bouton « Basse ronde » @ 211,186
+bouton « Mélodie Pluck » ⋮ @ 357,186
+icône ♪ « Son » @ 501,186
+icône → @ 570,186
+texte « Partie : A » @ 67,249
+bouton « ⬚ Sélectionner » [coupé] @ 96,307
+bouton « Tout voir » @ 230,307
+texte « − » @ 415,307
+texte « + » @ 502,307
+texte «   Zoom » @ 340,307
+texte « − » @ 157,388
+icône « 8 mes. » ▾ @ 255,388
+texte « + » @ 353,388
+texte « Boucle » @ 73,388
+texte «   Note » @ 433,388
+bouton « 1/16 » [coupé] @ 507,388
+bouton « Accords » @ 109,469
+bouton « Basse en fantôme » [coupé] @ 276,469
+texte « Coller mes. 4 » @ 459,469
+texte « mes. » @ 69,526
+bouton « 1 » @ 124,538
+bouton « 2 » @ 180,538
+bouton « 3 » @ 236,538
+bouton « 4 » @ 292,538
+bouton « 5 » @ 348,538
+bouton « 6 » @ 404,538
+bouton « 7 » @ 460,538
+bouton « 8 » @ 516,538
+dessin « Mi4 » @ 69,586
+dessin « Ré♯4 » @ 69,616
+dessin « Ré4 » @ 69,646
+dessin « Do♯4 » @ 69,676
+texte « Do4 » @ 69,706
+dessin « Si3 » @ 69,736
+dessin « La♯3 » @ 69,766
+dessin « La3 » @ 69,796
+dessin « Sol♯3 » @ 69,826
+dessin « Sol3 » @ 69,856
+dessin « Fa♯3 » [coupé] @ 69,876
+dessin « Grille des notes : 38 notes » [coupé] @ 321,726
+texte « Gamme et accords ↓ » @ 294,918
+texte « Reprendre le tuto » @ 147,990
+texte « Recommencer le tuto » @ 441,990
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ▶ « le morceau » @ 335,1062
+texte « 116 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -1,0 +1,7 @@
+Écran 143 (588x1278)
+texte « Force » @ 214,665
+texte « 76 % » @ 379,662
+curseur [état « 76 % », à 74 %, poignée @ 320,716] @ 242,716
+texte « Copier la note » @ 242,788
+texte « Dupliquer » @ 242,860
+texte « Supprimer la note » @ 242,932

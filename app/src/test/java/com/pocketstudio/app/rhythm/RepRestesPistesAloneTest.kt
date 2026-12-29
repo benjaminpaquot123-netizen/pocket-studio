@@ -135,4 +135,19 @@ class RepRestesPistesAloneTest : RepRestesPistesBase() {
 
     @Test
     fun control_theTracksOwnButtonLeavesItAlone() = bassAlone().let { it.toggleSolo(bass); stillAlone(it) }
+
+    /** « Je vide le morceau pendant l'écoute seule de sa prise, puis je l'arrête : la boucle repart hors du morceau. » */
+    @Test
+    fun aSongEmptiedMeanwhileIsLeft() {
+        val vm = aloneFromALoop()
+        repeat(vm.project.value.song.size) { vm.removeSongPart(0) }
+        assertTrue(vm.project.value.song.isEmpty())
+        pass(500)
+        assertTrue("still the take's place", sink.inSong)
+        vm.stopAlone()
+        pass()
+        assertTrue("the loop goes on", sink.playing)
+        assertFalse("the loop keeps the song's place", sink.inSong)
+        end(vm)
+    }
 }

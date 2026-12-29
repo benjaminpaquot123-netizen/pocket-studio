@@ -22,12 +22,13 @@ Branche `eq/p-07`, base `416929e213` (lot T18-06), puis une fusion de l'intégra
 Preuves des « déjà fait », vertes d'emblée : V1-179 `P07GuideSaidTest#changingASoundTicksTheStepAndTheNextOneShows` ; V1-184 `P07GuideCardsTest#theFirstPartIsIntroAndTheOtherComesAfterAsIntro2` ; V2-384 `P07GuideSaidTest#aStepSkippedIsSaidSkippedNeverDone` ; C18-tuto-07 `P07GuideSaidTest#aChoiceTouchedTwiceIsMadeAndSaidOnce`.
 
 ## Rouge puis vert
+Entre parenthèses : les tests du commit ; de `5b879c98dc` à `b46abf3acd`, ces noms sont ajoutés ici et ne sont pas dans le titre du commit.
 ```
 3316f0cdcc rouge: the Guide's cards and tips (P07GuideCardsTest#theVolumesStepIsNotDoneWhileATrackIsStillAway and the class)
 73a902a769 rouge: what the Guide answers (P07GuideSaidTest#keepingTheTempoIsSaidWithTheSongsOwnTempo, #plusTardIsSaidPutOffNotDone, P07WhatPlaysIntroTest#rowsWithoutTheirButtonAreNotPromisedOne)
 9d061eb6a3 vert: what the Guide answers (P07GuideSaidTest#keepingTheTempoIsSaidWithTheSongsOwnTempo, #plusTardIsSaidPutOffNotDone, P07WhatPlaysIntroTest#rowsWithoutTheirButtonAreNotPromisedOne)
 4b23e78207 vert: the Guide's cards and tips (P07GuideCardsTest#theVolumesStepIsNotDoneWhileATrackIsStillAway and the class)
-372dda3483 Merge branch 'ccr-80af1a1b-mn0wec' of https://github.com/benjaminpaquot123-netizen/pocket-studio into eq/p-07
+372dda3483 Merge
 d035fc637d test: the fake measure follows the fader (V2-386, « L’étape des volumes est dite faite : aucune piste n’est « pas à sa place » dessous. »)
 5b879c98dc rouge: P-07 the volumes' step kept after placing, and the review's words (P07GuideCardsTest#keepingTheVolumesEndsTheStepStillOpenAfterPlacing, #aTrackLoweredToMinusFiftyIsSaidNearlySilentOnceMeasuredToo, #aDropNoLouderThanTheCalmPartIsSaidSo, P07GuideSaidTest#placingThatLeavesATrackAwayAsksForOneMoreTouch)
 15c8ddfd7e vert: P-07 the volumes' step kept after placing, and the review's words (P07GuideCardsTest#keepingTheVolumesEndsTheStepStillOpenAfterPlacing, #aTrackLoweredToMinusFiftyIsSaidNearlySilentOnceMeasuredToo, #aDropNoLouderThanTheCalmPartIsSaidSo, P07GuideSaidTest#placingThatLeavesATrackAwayAsksForOneMoreTouch)

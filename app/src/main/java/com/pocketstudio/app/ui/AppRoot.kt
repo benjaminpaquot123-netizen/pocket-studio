@@ -306,6 +306,7 @@ fun AppRoot() {
     LabelsOver(kept)
     PadLearningEnds(kept)
     AsksOver(kept)
+    TempoOverCut(kept)
     PadLivePage(kept)
     // Over everything of the studio: « Que veux-tu faire ? ».
     launchChooser()

@@ -130,8 +130,16 @@ internal fun RhythmViewModel.placeMicTake(key: String, scene: Int, take: Pcm, st
         // C18-live-92: on another track when this one was taken meanwhile: that is the one heard.
         val landed = audioLandedIn(before, key, scene)
         cellChanged(landed, scene)
+        sayWhereItLanded(key, landed)
         if (launch && _transport.value.playing && _audioRecording.value == null) launchPad(landed, scene)
     }
+}
+
+/** V2-011: a sound that could not stay in cell ([key]) says in which column it is ([landed], see [audioLandedIn]). */
+private fun RhythmViewModel.sayWhereItLanded(key: String, landed: String) {
+    if (landed == key) return
+    val name = com.pocketstudio.app.live.liveColumnsOf(project.value).firstOrNull { it.key == landed }?.name ?: return
+    _notice.value = tr("Cette case ne peut pas garder ce son : il est dans la colonne « %s ».", name)
 }
 
 /** The audio track that got a sound for cell ([key], [scene]) since [before] (see [withAudioInCell]: maybe not the one touched). */
@@ -231,7 +239,9 @@ internal fun RhythmViewModel.copyCellBody(fromKey: String, fromScene: Int, toKey
     AppLog.add("Live : case $fromKey ${Scene.NAMES.getOrElse(fromScene) { "?" }} copiée sur $toKey ${Scene.NAMES.getOrElse(toScene) { "?" }}")
     val audio = LiveCells.kindOf(toKey) == LiveCells.Kind.AUDIO
     if (audio) { pushMixer(); pushAudio() }
-    cellChanged(if (audio) audioLandedIn(before, toKey, toScene) else toKey, toScene)
+    val landed = if (audio) audioLandedIn(before, toKey, toScene) else toKey
+    cellChanged(landed, toScene)
+    sayWhereItLanded(toKey, landed)
     return true
 }
 
@@ -288,7 +298,9 @@ internal fun RhythmViewModel.placeInCellBody(key: String, scene: Int, pcm: Pcm, 
         if (lead != null) tempoLed(lead, p.tempoBpm)
         pushMixer()
         pushAudio()
-        restageCell(audioLandedIn(p, key, scene), scene)
+        val landed = audioLandedIn(p, key, scene)
+        restageCell(landed, scene)
+        sayWhereItLanded(key, landed)
         pruneSounds()
     }
     return true

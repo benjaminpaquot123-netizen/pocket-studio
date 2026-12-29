@@ -12,7 +12,7 @@ Branche `eq/p-05`, base `416929e213` (T18-06 finie, paquet 52 compris), puis l'i
 | C18-remix-149 | J'importe ma sauvegarde avec sa chanson : la chanson joue, même si le téléphone en gardait un reste incomplet. | tenté |
 | C18-parcours-08 | Dans Mes projets, chaque morceau que l'appli ajoute a un nom à lui. | tenté |
 | C18-fichiers-30 | Un envoi raté rend la place qu'il a prise. | tenté |
-| C18-fichiers-31 | Un nom raccourci ne montre jamais de signe cassé. | en partie : trois fichiers interdits, lignes voulues plus bas |
+| C18-fichiers-31 | Un nom raccourci ne montre jamais de signe cassé. | en partie : fichiers interdits, lignes voulues plus bas |
 | C18-fichiers-02 | La copie s'ouvre dans le même mode que le morceau. | déjà fait : `P05ProjectsTest#theCopyOpensInTheModeOfItsSong` |
 | C18-fichiers-26 | L'appli dit en français que le téléphone est plein. | déjà fait : `P05ProjectsTest#aFullPhoneIsSaidInFrench` |
 | V2-361 | Appli en anglais, l'accueil montre le nom du projet en anglais. | déjà fait : `P05ProjectsTest#theHomeSaysTheProjectsNameInEnglish` |
@@ -36,8 +36,11 @@ c9093bdf83 vert: P05NamesTest#theCutSparesTheLastWordsSigns, a name all in one p
 - `app/src/main/java/com/pocketstudio/app/export/ShareSong.kt:85` : `return clean.takeWhole(ProjectCatalog.MAX_NAME)`
 - `app/src/main/java/com/pocketstudio/app/rhythm/RvmProjectName.kt:50` (P-03) : `val clean = name.trim().takeWhole(com.pocketstudio.model.ProjectCatalog.MAX_NAME)`
 - `app/src/main/java/com/pocketstudio/app/rhythm/RvmProjectName.kt:61` (P-03) : `shareTakesRename(name.trim().takeWhole(com.pocketstudio.model.ProjectCatalog.MAX_NAME))`
+- Autres coupes simples, même remède (`take(` devient `takeWhole(`), relevées par recherche, pas suivies jusqu'à l'écran : `rhythm/RvmKeptSounds.kt:277`, `rhythm/RvmKeptNames.kt:37`, `remix/RemixFromHome.kt:82`, `remix/StemBoardRouter.kt:334`, `:348`, `:880`, et dans `project-model` `SoundLibrary.kt:266-268`, `:278`, `CutShelf.kt:437`, `:482`. Le défaut n'est fini qu'avec elles.
 
 ## À savoir
+- Mineurs trouvés par la relecture neuve, non pris : un morceau rendu par la corbeille ou par « Annuler » peut reprendre un nom déjà repris ; « Mon projet 1 » importé une deuxième fois devient « Mon projet 1 2 » ; un nom tapé égal à celui du morceau remplacé prend « 2 » ; un nom sans parenthèse ni espace peut finir par « …) » ; l'export MIDI (`MidiFile.kt:100`) écrit le nom français de la piste avec la marque invisible, neuve sur ces pistes.
+- C18-rythme-302 : le test joue la basse seulement ; la voix passe par le même code, sans test à elle.
 - C18-rythme-302 : les pistes créées avant ce lot n'ont pas la marque de l'appli et gardent leur nom français. Rien ne dit qui les a nommées.
 - C18-remix-149 : si le .zip n'a pas lui-même la chanson entière, celle du téléphone reste. Un son coupé en route mais non vide n'est vu que si un autre fichier de la chanson manque (la carte s'écrit en dernier). Prouvé sur des fichiers, pas à l'écoute.
 - C18-parcours-08 : le nom tapé pour un morceau neuf prend aussi « … 2 » s'il est déjà pris.
@@ -49,7 +52,7 @@ c9093bdf83 vert: P05NamesTest#theCutSparesTheLastWordsSigns, a name all in one p
 ## Vérifications
 - Sur `c9093bdf83` : `:project-model:test` en entier, P05 et sept anciennes classes des fichiers touchés : 0 rouge.
 - Avant le dernier détail de V1-127 : P05 et une quarantaine d'anciennes classes (258 tests), 1 rouge, celui ci-dessus.
-- `garde-transverse.sh` : verte, 48 classes, 757 tests, jouée avant la fusion et avant ce dernier détail (`DefaultNames.kt` et `ProjectCatalog.kt` ont changé depuis).
+- `garde-transverse.sh` : verte, 48 classes, 757 tests, sur `77a9768a13` (même code que `c9093bdf83`).
 - `selftest.sh` : vert sur `c9093bdf83`, 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, tous connus.
 
 ## Tests

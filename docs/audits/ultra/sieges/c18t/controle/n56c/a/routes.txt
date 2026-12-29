@@ -1,0 +1,18 @@
+tab_Sons
+dialogue:tuto_chapter_list
+tuto_panel/tab_Mix
+console/tab_Mix
+dialogue:tempo_sheet
+dialogue:tuto_key_sheet
+tab_Structure
+tuto_panel/tab_Structure
+dialogue:share_sheet
+dialogue:automation_picker
+automation/tab_Mix
+dialogue:what_plays
+dialogue:my_exports
+dialogue:play_from_menu
+dialogue:scene_menu
+dialogue:share_progress
+dialogue:« Partager mon morceau · Mon-mor »
+dialogue:share_bilan

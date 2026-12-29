@@ -35,11 +35,21 @@ class C18t25PartSheetTest {
         assertEquals(tr("Rien n'a changé : le fondu est déjà là."), line)
     }
 
-    /** A fade past the bars a curve can hold: no curve is lacking, so « the 16 curves are taken » is not said. */
+    /**
+     * C18T-69 (C18-rythme-428): « Un fondu va au bout de sa partie, même après la mesure 256 ; au-delà de ce qu'une courbe sait
+     * tenir (1024 mesures en 4/4), la fiche donne cette limite. » Past bar 256 the fade is made and said done; past the last
+     * bar of a curve nothing changes, and no curve is lacking: « the 16 curves are taken » is not said.
+     */
     @Test
     fun aFadeTooFarInTheSongIsNotSaidToLackACurve() {
-        val p = song(1, 1, 8).let { it.copy(song = listOf(it.song[0].copy(bars = 128), it.song[1].copy(bars = 128), it.song[2])) }
-        val line = said(p, 2, PartIntent.FadeOut).orEmpty()
+        val far = song(1, 1, 8).let { it.copy(song = listOf(it.song[0].copy(bars = 128), it.song[1].copy(bars = 128), it.song[2])) }
+        assertEquals("the fade is made", 1, PartIntent.FadeOut.applyTo(far, 2).automation.size)
+        val done = said(far, 2, PartIntent.FadeOut).orEmpty()
+        assertTrue("said done: $done", done.startsWith("Fait"))
+
+        val tooFar = song(1).let { it.copy(song = List(9) { _ -> it.song[0].copy(bars = 128) }) }
+        assertEquals("nothing changes", tooFar, PartIntent.FadeOut.applyTo(tooFar, 8))
+        val line = said(tooFar, 8, PartIntent.FadeOut).orEmpty()
         assertTrue("a refusal is said: $line", line.startsWith("Rien n'a changé"))
         assertFalse("said: $line", line.contains("16 courbes"))
     }

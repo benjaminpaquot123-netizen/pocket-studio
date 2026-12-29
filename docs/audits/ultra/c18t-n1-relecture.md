@@ -1,6 +1,22 @@
-relu : 211d349c6634459c9492404d50f021231ae29135
+# Relecture neuve : lot C18T-n1
 
-# Relecture neuve du lot C18T-N1 (2026-12-24)
+relu : abcba5c1ec43ab24edc3a3c0b8ff9970a89ab59f
+
+## Relecture à la porte du paquet 50
+Tête abcba5c1ec, comparée à l'intégration 61c819afe5, entièrement contenue. Lecture seule : aucun test joué par cette relecture.
+- Fusions refaites à blanc : identiques. Aucun marqueur, 91 zones de textes une fois chacune, 14 catalogues valides, rien de perdu ni en double.
+- Porte tout le code du 37 (et du 55) ; il ne lui manque que des textes de suivi de la tête finale du 37. Les constats du 37 valent donc aussi ici, dont les trois traductions inutilisées qui doivent rougir I18nCatalogTest si elles ne sont pas purgées à l'assemblage.
+- Code propre au lot (moteur seul : lancers, frein, prise décalée) relu en entier : ni allocation, ni verrou, ni journal, ni appel vers Kotlin dans le thread audio ; la recherche de silence lit au plus 5 ms de son.
+- Gêne la plus sérieuse, due au lot : une prise décalée dont le son commence dans la première milliseconde et monte en douceur sort plus faible pendant 5 ms (2,6 à 4,9 dB selon le rapport, non remesuré). Une prise non décalée ne change pas.
+- Gêne : après ▶ redonné pendant un effet de fin, la musique revient au bout du temps qui restait, pas forcément sur une barre. Choix noté dans les décisions ; avant, elle restait muette longtemps.
+- Gêne : avec du swing, un lancer relancé peut durer un peu plus ou un peu moins d'un temps ; « Tout remettre » juste après un second frein peut encore claquer.
+- Détail : sans grille, un frein touché puis lâché dans les 10 ms qui suivent un autre peut ne pas partir (il attend la fin du fondu).
+- Détail : dans le rapport, la gravité diffère entre le tableau (gêne, détail) et les lignes « corrige » (moyen, mineur).
+- Depuis l'ancienne relecture, rien n'a changé hors textes et fusion de l'intégration.
+- Aucun secret, son ni lien symbolique repéré.
+
+## Relecture d'avant l'absorption
+relu alors sur 211d349c6634459c9492404d50f021231ae29135
 
 Relecteur neuf, sans part dans le code. Lu : le diff du moteur entre `9d25d425ee` et `76d6c29ba5`. Sondes compilées dans une copie, contre l'ancien et le nouveau moteur. Deux relectures avaient eu lieu avant, sur `9c9787a92c` et `ba456baef0` : leurs constats et leur suite sont dans le rapport du lot.
 
@@ -29,5 +45,7 @@ Relecteur neuf, sans part dans le code. Lu : le diff du moteur entre `9d25d425ee
 Conseil : le lot peut entrer ; le moyen se règle à part.
 
 Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de 76d6c29ba5 à 211d349c66. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-n1-rapport.md`, `c18t-n1.md`).
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

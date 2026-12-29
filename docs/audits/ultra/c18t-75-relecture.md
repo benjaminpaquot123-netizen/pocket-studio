@@ -1,4 +1,4 @@
-relu : 61e1921ffc4fbd67659456fa4f6f717141264a1d
+relu : cda66a05d5b4eb29e45a6a2381b8c20dc4d577e0
 
 # Relecture neuve du lot C18T-75
 
@@ -16,5 +16,7 @@ Vérifié sans défaut trouvé : appelants de `SynthScreen` et de l'écran Acid,
 Non vérifié : le rendu réel à l'écran ; une couche en solo ou à volume zéro pour « Modul. ».
 
 Par défaut : C18-rythme-53, 54, 218, 179, 345, 426 tenus ; 229 tenu tant que l'écran vit ; 381 tenu ; AIL-48 « déjà fait » confirmé.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de 61e1921ffc à cda66a05d5. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-75-rapport.md`).
 
 Verdict : 0 bloquant, 0 grave

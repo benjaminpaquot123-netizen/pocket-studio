@@ -115,7 +115,7 @@ fun Remix.stemClipFrames(stem: Int, rate: Int): LongArray? {
 
 /** Seconds of the song's timeline one project sixteenth lasts (shorter when the song follows a slower tempo). */
 fun Project.remixSecondsPerStep(): Double =
-    if (tempoBpm > 0) 15.0 / tempoBpm / remix.stretchFor(tempoBpm) else 0.0
+    if (tempoBpm > 0) 15.0 / tempoBpm / remix.heardStretchFor(tempoBpm) else 0.0
 
 /** The song's timeline second heard on the project's song step [step] (as placed by [Remix.atStep]). */
 fun Project.remixTimeAtStep(step: Int): Double =

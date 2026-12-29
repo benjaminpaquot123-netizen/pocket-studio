@@ -56,11 +56,11 @@ class C18t43NoticeTest {
         h.start()
         shell.tap("tab_Sons")
         shell.idle(600)
-        say(tr("Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie %s. « Annuler » la retire.", "Intro"))
+        say(tr("Mélodie écrite : 8 mesures dans la tonalité du morceau, dans la partie %s. « Annuler » la retire.", "Intro"))
         assertEquals(emptyList<String>(), under("notice"))
         shell.tap("sons_Acide")
         shell.idle(600)
-        say(tr("Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie %s. « Annuler » la retire.", "Intro"))
+        say(tr("Mélodie écrite : 8 mesures dans la tonalité du morceau, dans la partie %s. « Annuler » la retire.", "Intro"))
         assertEquals(emptyList<String>(), under("notice"))
         assertTrue("the generator is there", shell.has("acid_generate"))
     }

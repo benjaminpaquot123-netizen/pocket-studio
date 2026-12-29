@@ -1,6 +1,22 @@
-relu : 27c2330772e9af868fc33cf2b2197c4923f19576
-
 # Relecture neuve : lot C18T-22
+
+relu : 0b4328dc472a8a55297f0751e6aa0508d4c98c33
+
+## Relecture à la porte du paquet 50
+
+Tête lue : 0b4328dc47, contre a63c85360b. Lecture seule : aucun test joué, rien compilé.
+
+- Fusions : les cinq (paquet, 60, 62, 68, 69) refaites avec `git merge-tree`. Un seul conflit, `PadLiveScreen.kt` : `SOUNDS_LAND_MS` et `padWithRoom` y sont déclarés une seule fois chacun. Hors conflit, chaque résultat est exactement la fusion propre des deux parents.
+- Travail des autres lots : les sept fichiers de code du lot et ses tests n'ont pas bougé depuis sa tête relue (683b919140). Rien n'y est défait.
+- Textes : JSON valides, aucune clé en double, aucune clé française absente d'une langue ; 91 zones une fois chacune ; aucun marqueur de conflit. Le lot n'ajoute aucun texte.
+- Code propre au lot : les fonctions appelées existent encore ; les champs neufs des versions sont facultatifs, donc les anciens projets se relisent. Moteur audio non touché.
+- Gêne, neuve (lue, non rejouée) : `Performance.kt`, `writeTake`. Un effet relâché, puis retouché et relâché dans le tout dernier temps d'une prise : « allumé » s'écrit juste après la fin, et le dernier « éteint » est jeté. L'effet peut rester allumé si le morceau continue après la prise. Avant le lot, ce cas finissait éteint. Rare.
+- Gênes déjà écrites au rapport : vider la case d'un son joué partout, avec trois briques ou plus, le retire de toutes ; `withoutSounds` ne nettoie pas les versions.
+- Depuis « relu » (27c2330772), hors fusions : seule la relecture a été ajoutée. « fichiers: » correspond au diff du lot.
+- Dépôt public : ni secret, ni audio, ni lien symbolique vu ; noms de sons inventés dans les tests.
+
+## Relecture d'avant l'absorption
+relu alors sur 27c2330772e9af868fc33cf2b2197c4923f19576
 
 Faite par un relecteur neuf, en lecture seule, en deux passages : le lot à f2f9cd8e7, puis la correction `f2f9cd8e7..6dc139c4a` et le rapport (83f736728). Le commit nommé en tête ajoute seulement les retouches de texte demandées au second passage (deux commentaires de test, une phrase des décisions, une ligne du rapport) ; le relecteur ne les a pas relues. « Réglé » veut dire : tenu à la lecture du code et des tests, pas constaté par un testeur.
 
@@ -21,5 +37,7 @@ Faite par un relecteur neuf, en lecture seule, en deux passages : le lot à f2f9
 ## Self-test et garde transverse (joués par l'équipe)
 - `scripts/bench/selftest.sh` sur 83f736728 : 401 verts, 0 rouge, 168 sautés. Il a fini après le second passage : le relecteur n'en a pas lu le résultat. Depuis, seuls des textes et deux commentaires de test ont changé ; `C18t22VersionModelTest` rejoué, vert.
 - `scripts/bench/garde-transverse.sh` sur 6dc139c4a : 48 classes, 757 tests, verts ; sa partie « langues » est rouge (code 1) à cause du seul `I18nCatalogTest.noTranslationIsLeftUnused` : 14 clés, toutes héritées, aucune née de ce lot.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

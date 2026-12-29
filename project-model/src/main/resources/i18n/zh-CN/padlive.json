@@ -42,7 +42,6 @@
   "Lancer la ligne": "启动这一行",
   "Arrêter la ligne %d": "停止第 %d 行",
   "Lancer la ligne %d à la mesure": "在小节处启动第 %d 行",
-  "Prêt : ça part à la mesure": "准备好了：在小节处开始",
   "1 mesure · touche pour finir": "1 小节 · 点按结束",
   "%d mesures · touche pour finir": "%d 小节 · 点按结束",
   "Ça finit à la mesure…": "在小节处结束…",
@@ -113,7 +112,5 @@
   "À taper : %s": "要敲的打击垫：%s",
   "À revoir : %s": "再练：%s",
   "coup %1$d (%2$s)": "第%1$d下（%2$s）",
-  "à taper maintenant": "现在敲",
-  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ 播放项目的音乐和亮起的打击垫。触摸一个打击垫即可启动它。",
-  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶：按节拍开始播放项目的音乐和亮起的打击垫。■ 停止全部。"
+  "à taper maintenant": "现在敲"
 }

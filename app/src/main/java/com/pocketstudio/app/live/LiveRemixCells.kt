@@ -17,6 +17,7 @@ import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.variedFrom
+import com.pocketstudio.model.newScene
 import com.pocketstudio.model.withScene
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -219,12 +220,12 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
 
     companion object {
         /**
-         * C18T-N6: the song once brick [scene] gets its first cell. « Variation » keeps the passage of the brick a part came
+         * C18T-N6: the song once brick [scene] gets a cell, its first one or another (C18T-N12: a project saved before
+         * that repair has its cell already, and still played the old one). « Variation » keeps the passage of the brick a part came
          * from (`play["remix"]`): that old cell went on playing, unlit, under the one just put here. A passage launched from a
          * brick of another kind in a take is the user's choice: it stays.
          */
         internal fun songHearing(p: Project, scene: Int): List<SongPart> {
-            if (p.remix.cell(scene) != null) return p.song
             return p.song.map { part ->
                 val old = part.play[SongPart.REMIX]
                 if (part.scene != scene || old == null || !p.variedFrom(scene, old)) part else part.withScene(SongPart.REMIX, scene)
@@ -286,7 +287,7 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
 
         /** [p]'s bricks, with empty ones added until brick [scene] exists. */
         private fun grownTo(p: Project, scene: Int): List<Scene> =
-            p.allScenes.let { all -> all + List((scene + 1 - all.size).coerceAtLeast(0)) { Scene() } }
+            p.allScenes.let { all -> all + List((scene + 1 - all.size).coerceAtLeast(0)) { p.newScene() } }
 
         /** [name] as a brick's name: one line, not too long. */
         private fun labelOf(name: String) = name.replace(Regex("\\s+"), " ").trim().take(Scene.MAX_LABEL)

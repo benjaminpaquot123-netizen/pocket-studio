@@ -115,7 +115,8 @@ class C18tN3TelechargementTest {
         vm.next()
         assertEquals("on the next page", "", said)
         vm.back()
-        assertEquals("back", "", said)
+        // C18T-N10: the message waits on the page where it failed.
+        assertTrue("back on its page: $said", "Pack a" in said && "Pack b" in said)
     }
 
     @Test

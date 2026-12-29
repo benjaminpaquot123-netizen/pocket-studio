@@ -130,5 +130,21 @@
   "Il sert à %d endroits|few": "Używany w %d miejscach",
   "Il sert à %d endroits|many": "Używany w %d miejscach",
   "%d bouts rangés dans l'atelier|few": "%d kawałki odłożone do warsztatu",
-  "%d bouts rangés dans l'atelier|many": "%d kawałków odłożonych do warsztatu"
+  "%d bouts rangés dans l'atelier|many": "%d kawałków odłożonych do warsztatu",
+  "Cette piste a déjà %d bouts, le maximum : enlève un bout pour couper encore.|few": "Ta ścieżka ma już %d kawałki, czyli maksimum: usuń kawałek, aby ciąć dalej.",
+  "Cette piste a déjà %d bouts, le maximum : enlève un bout pour couper encore.|many": "Ta ścieżka ma już %d kawałków, czyli maksimum: usuń kawałek, aby ciąć dalej.",
+  "Trop de bouts : une piste en garde %d au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.|few": "Za dużo kawałków: ścieżka mieści najwyżej %d. Nic się nie zmieniło. Usuń kawałki albo przybliż krótszy fragment.",
+  "Trop de bouts : une piste en garde %d au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.|many": "Za dużo kawałków: ścieżka mieści najwyżej %d. Nic się nie zmieniło. Usuń kawałki albo przybliż krótszy fragment.",
+  "Coupé jusqu'à %1$s seulement : une piste garde %2$d bouts au plus.|few": "Pocięto tylko do %1$s: ścieżka mieści najwyżej %2$d kawałki.",
+  "Coupé jusqu'à %1$s seulement : une piste garde %2$d bouts au plus.|many": "Pocięto tylko do %1$s: ścieżka mieści najwyżej %2$d kawałków.",
+  "Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau.|few": "Nic się nie zmieniło: wyciszenie mieści się w pierwszych %d taktach utworu.",
+  "Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau.|many": "Nic się nie zmieniło: wyciszenie mieści się w pierwszych %d taktach utworu.",
+  "Plus de brique libre pour les %d derniers bouts.|few": "Brak wolnych bloków na ostatnie %d kawałki.",
+  "Plus de brique libre pour les %d derniers bouts.|many": "Brak wolnych bloków na ostatnich %d kawałków.",
+  "Transposée de %s demi-tons.|few": "Transponowana o %s półtony.",
+  "Transposée de %s demi-tons.|many": "Transponowana o %s półtonów.",
+  "%1$d pistes sur %2$d|few": "Ścieżki: %1$d z %2$d",
+  "%1$d pistes sur %2$d|many": "Ścieżki: %1$d z %2$d",
+  "cases à vider : %s|few": "pola do opróżnienia: %s",
+  "cases à vider : %s|many": "pola do opróżnienia: %s"
 }

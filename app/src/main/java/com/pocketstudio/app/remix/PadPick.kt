@@ -241,6 +241,14 @@ internal object CutVisits {
      */
     fun onPads(actions: StemBoardActions, sels: List<StemSelection>): Boolean = router(actions)?.let { board -> sels.any(board::isOnPad) } ?: sent(actions, sels)
 
+    /** V2-001: whether a copy of a piece already on a pad has a pad to go on (another board than the project's: said by it). */
+    fun roomForCopies(actions: StemBoardActions): Boolean = router(actions)?.roomForCopies() != false
+
+    /** V2-001: « Envoyer encore »: [sels] on other pads, those they are on kept. */
+    fun sendCopies(actions: StemBoardActions, sels: List<StemSelection>) {
+        router(actions)?.sendCopies(sels) ?: actions.sendPieces(sels, StemDestination.Pad())
+    }
+
     private fun sent(actions: StemBoardActions, sels: List<StemSelection>): Boolean = of(actions)?.onPads?.let { pads -> sels.any { same(it) in pads } } == true
 
     fun sentToPads(actions: StemBoardActions, sels: List<StemSelection>) {

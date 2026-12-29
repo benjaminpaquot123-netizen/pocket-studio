@@ -4,5 +4,8 @@
   "Trop de bouts : une piste en garde %d au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.": "Zu viele Stücke: eine Spur behält höchstens %d. Nichts wurde geändert. Entferne Stücke oder zoome auf eine kürzere Stelle.",
   "La ligne orange est trop près du bord du bout : éloigne-la un peu.": "Die orange Linie ist zu nah am Rand des Stücks: schieb sie ein wenig weg.",
   "Pas la place pour une boucle d'un temps entre les bouts voisins.": "Kein Platz für einen Loop von einem Schlag zwischen den Stücken daneben.",
-  "Coupé jusqu'à %1$s seulement : une piste garde %2$d bouts au plus.": "Nur bis %1$s geschnitten: eine Spur behält höchstens %2$d Stücke."
+  "Coupé jusqu'à %1$s seulement : une piste garde %2$d bouts au plus.": "Nur bis %1$s geschnitten: eine Spur behält höchstens %2$d Stücke.",
+  "Cette piste a déjà 1 bout, le maximum : enlève-le pour couper encore.": "Diese Spur hat schon 1 Stück, das Maximum: entferne es, um weiter zu schneiden.",
+  "Trop de bouts : une piste en garde 1 au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.": "Zu viele Stücke: eine Spur behält höchstens 1. Nichts wurde geändert. Entferne Stücke oder zoome auf eine kürzere Stelle.",
+  "Coupé jusqu'à %1$s seulement : une piste garde 1 bout au plus.": "Nur bis %1$s geschnitten: eine Spur behält höchstens 1 Stück."
 }

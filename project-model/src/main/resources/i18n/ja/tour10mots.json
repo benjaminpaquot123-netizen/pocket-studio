@@ -20,6 +20,5 @@
   "Aucun morceau pour l'instant": "まだ曲がありません",
   "Commence un morceau, ou ramène un morceau partagé depuis un autre téléphone.": "曲を始めるか、ほかの端末からシェアされた曲を読み込もう。",
   "Importer un morceau": "曲を読み込む",
-  "Mode de ce morceau": "この曲のモード",
-  "Reprendre ton morceau sur un autre appareil : « Partager » › « Sauvegarder le morceau en .zip » (un .zip avec tous ses sons), puis, sur l'autre appareil, Mes projets › « Importer un morceau (.zip) ».": "別の端末で曲を続けるには：「シェア」›「曲を .zip で保存」（すべての音が入った .zip）、そのあと別の端末でマイプロジェクト ›「曲を読み込む（.zip）」。"
+  "Mode de ce morceau": "この曲のモード"
 }

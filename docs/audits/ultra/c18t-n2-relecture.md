@@ -1,6 +1,19 @@
 # Relecture neuve : lot C18T-n2
 
-relu : 479b21335d3d094ba57cc0af9edde47b9d3f530a
+relu : d96a6464fe9c2bab04ff1da360e093808c6a3fce
+
+## Relecture à la porte du paquet 50
+Tête d96a6464fe, comparée à l'intégration 61c819afe5, entièrement contenue. Lecture seule : aucun test joué par cette relecture.
+- Fusion d'absorption refaite à blanc : identique. Aucun marqueur, 91 zones de textes une fois chacune, 14 catalogues valides, rien de perdu ni en double.
+- Lots portés 11 et 55 : tous leurs commits de code et de textes sont là, aucune déclaration doublée. Code Kotlin changé relu, passages en mesures autres que 4/4 compris.
+- Gêne la plus sérieuse : import validé pendant « Je cherche les parties… ». La feuille compte sur des briques et n'annonce aucune coupe. S'il n'y a pas assez de briques ou de parties, la chanson entre sans briques ; au-delà de 256 mesures, sa fin est coupée. Rare, annulable, chanson gardée entière, et un message après l'import signale en principe le dépassement : classé gêne, pas grave.
+- Incomplet, annoncé par le lot : « coupée » sur un pad du mélange simple est dessiné, mais AppRoot.kt ne le branche pas ; on ne le voit donc pas dans l'appli. Rien ne régresse. AIL-46 n'est pas pris.
+- Détail : deux variables du même nom dans la feuille d'import (simple avertissement).
+- Détail : la liste des fichiers du rapport oublie ceux des lots portés (InstrumentPanel.kt, GuideActions.kt, c18t_55.json, tests du 11 et du 55).
+- Aucun secret, son ni lien symbolique repéré.
+
+## Relecture d'avant l'absorption
+relu alors sur 479b21335d3d094ba57cc0af9edde47b9d3f530a
 
 ## Relecture à la porte du paquet 50
 
@@ -30,6 +43,8 @@ relu alors sur c2e641286f79cbefab92a8343b9942179ae0f563
 8. Mineur, AIL-43 : un nom vidé puis validé donne toujours le nom automatique. Lecture à confirmer par le chef.
 
 Non vérifié par le relecteur : les comptes de tests, pris dans les journaux de l'équipe ; l'accordeur, simulé sur une copie en Python, jamais au micro ; le contenu de `PadLiveScreen.kt`, venu de l'intégration.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict d'alors : 0 bloquant, 0 grave
 

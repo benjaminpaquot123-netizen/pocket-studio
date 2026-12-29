@@ -42,7 +42,6 @@
   "Lancer la ligne": "شغّل الصف",
   "Arrêter la ligne %d": "أوقف الصف %d",
   "Lancer la ligne %d à la mesure": "شغّل الصف %d عند بداية المازورة",
-  "Prêt : ça part à la mesure": "جاهز: يبدأ عند المازورة",
   "1 mesure · touche pour finir": "مازورة واحدة · المس للإنهاء",
   "%d mesures · touche pour finir": "%d مازورات · المس للإنهاء",
   "Ça finit à la mesure…": "ينتهي عند المازورة…",
@@ -113,7 +112,5 @@
   "À taper : %s": "انقر على: %s",
   "À revoir : %s": "راجع: %s",
   "coup %1$d (%2$s)": "الضربة %1$d (%2$s)",
-  "à taper maintenant": "انقر عليه الآن",
-  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ يشغّل موسيقى المشروع والوسادات المضاءة. المس وسادة لتشغيلها.",
-  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: يبدأ موسيقى المشروع والوسادات المضاءة، على الإيقاع. ■ يوقف كل شيء."
+  "à taper maintenant": "انقر عليه الآن"
 }

@@ -170,15 +170,15 @@ class C18tN6LiveRemixTest {
         assertEquals(0, heard(vm))
     }
 
-    /** Control: a cell changed for another passage moves nothing in the song. */
+    /** C18T-N12 (« Un projet enregistré avant la réparation profite aussi de la bonne écoute du morceau. ») replaces « moves nothing ». */
     @Test
-    fun controlAnotherPassageInTheSameCellMovesNothing() {
+    fun anotherPassageInTheSameCellIsTheOnePlayed() {
         val vm = remixed(listOf("Drop", "Drop 2"), SongPart(1, 4))
         put(vm, 1)
         vm.session.edit { q -> q.copy(song = listOf(SongPart(1, 4, play = mapOf(SongPart.REMIX to 0)))) }
         vm.liveRemix.choose(1, 0, 1, 2)
         waitUntil("the other passage") { vm.project.value.remix.cell(1)?.stem == 0 && vm.liveRemix.busy.value == null }
-        assertEquals(0, heard(vm))
+        assertEquals(1, heard(vm))
     }
 
     /** With C18T-69 the first part made its own keeps its name, the brick it came from is « Intro 2 »: the new cell is the one played. */

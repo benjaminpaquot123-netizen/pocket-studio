@@ -152,6 +152,11 @@ data class AudioClip(
      * Left out of the file when null.
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val instead: PlayedInstead? = null,
+    /**
+     * C18-live-16: a clip of every scene ([scene] null) stays silent in these ones (its cell emptied there).
+     * Left out of the file when empty.
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val notIn: Set<Int> = emptySet(),
 ) {
     /** It is stretched to the project's tempo. */
     val follows: Boolean get() = fit && !song && bpm > 0.0
@@ -182,10 +187,11 @@ data class AudioClip(
         nudgeMs = nudgeMs?.takeIf { it.isFinite() }?.coerceIn(-MAX_OFFSET_MS, MAX_OFFSET_MS),
         take = take.coerceIn(0, MAX_TAKE_NUMBER),
         color = color.takeIf { it in 1..CutShelf.COLORS } ?: 0,
+        notIn = if (song || scene != null) emptySet() else notIn.filter { it in 0 until Scene.MAX }.toSet(),
     )
 
     /** It sounds in the parts of [scene] (a song clip: wherever the song is). */
-    fun belongsTo(scene: Int): Boolean = song || this.scene == null || this.scene == scene
+    fun belongsTo(scene: Int): Boolean = song || (if (this.scene == null) scene !in notIn else this.scene == scene)
 
     /**
      * The clip once the first [cutSeconds] of its sound are cut (« Garder la sélection »): what
@@ -248,7 +254,13 @@ data class AudioClip(
     fun startBar(stepsPerBar: Int): Int = start / stepsPerBar.coerceAtLeast(1) + 1
 
     companion object {
-        const val MAX_START = 1023
+        /**
+         * The last step a clip outside the song may start on: what the engine loops on at most, less one. A piece
+         * of bar 80 of the song keeps its bar (C18-remix-119; it was 1023, the end of bar 64).
+         */
+        const val MAX_START = 4095
+        /** The first step of the last bar a clip outside the song may start on, in [stepsPerBar]: that bar is heard whole. */
+        fun lastBarStart(stepsPerBar: Int): Int = stepsPerBar.coerceAtLeast(1).let { (ENGINE_MAX_LOOP / it - 1) * it }
         /** A take's number at most ([take]). */
         const val MAX_TAKE_NUMBER = 9999
         /** A song clip may start anywhere in the longest song (256 bars of 7/4). */

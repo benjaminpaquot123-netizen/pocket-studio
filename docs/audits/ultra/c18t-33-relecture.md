@@ -1,6 +1,22 @@
-relu : ac7fecc53468bc5da83033fe75154fa26f9cda09
+# Relecture neuve : lot C18T-33
 
-# Relecture neuve : lot C18T-33 (Remix : écouter, découper, supprimer)
+relu : 71b4199fadfd633f326461b7f959859de11eefe4
+
+## Relecture à la porte du paquet 50
+Tête relue : 71b4199fad, comparée à P 61c819afe5. Lecture seule, aucun test joué.
+- Fusion d'absorption refaite à blanc : même arbre (4d85678cb8), aucun marqueur de conflit, rien de P défait.
+- Lot posé sur 51 (déjà dans P) et sur le code relu de 55 (3e5a6f781c) et de 80 (5fb5cf8e73) : fichiers portés identiques, rien de perdu ni de doublé. Les têtes actuelles de 55 et 80 n'ont en plus que des notes et la fusion de P ; petit conflit de notes possible à l'entrée.
+- Code propre relu (`RemixScreen`, `RemixViewModel`, `StemStore`, `WorkshopScreen`) : le son est rendu au téléphone à l'arrêt et à la fermeture ; une chanson encore utilisée ne se supprime pas.
+- Textes : les 7 phrases neuves servent et sont trouvées en anglais, allemand et arabe ; aucune perdue, vidée ou doublée.
+- Gêne : un téléchargement relancé qui échoue à l'identique reste armé ; « Écouter » refusé par le téléphone ne dit rien.
+- Gêne : la découpe en cours se perd à la rotation et n'est pas vidée si la chanson disparaît ; toucher le bord droit laisse la chanson en un trait.
+- Détail : le refus « joue dans… » reste jusqu'au prochain toucher ; un petit fichier est lu sur le fil principal.
+- Détail : la ligne « fichiers: » du 2026-12-24 semble ne citer que les textes, pas le code porté de 55 et 80.
+- Depuis l'ancienne relecture (ac7fecc534) : des notes et la fusion, pas de code propre au lot.
+- Aucun secret, audio, nom de chanson, de pack ou de vendeur, ni lien symbolique vu dans le diff.
+
+## Relecture d'avant l'absorption
+relu alors sur ac7fecc53468bc5da83033fe75154fa26f9cda09
 
 Lecture seule : aucun test lancé, aucun fichier modifié par le relecteur. « Tenu » veut dire : tenu à la lecture du code, pas constaté sur un téléphone.
 Relus : le lot à 0c11bcd04, les retouches 3d4cfef65 puis 2522f0e96, enfin la fusion 74c3a878b et le rapport. R = `app/src/main/java/com/pocketstudio/app/remix`.
@@ -45,5 +61,7 @@ Tenus :
 Le comportement réel sur téléphone (focus face à une autre appli, casque) ; la finesse des traductions ar, hi, ja, ko, zh-CN.
 
 Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de dfafde554a à ac7fecc534. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-33-rapport.md`).
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

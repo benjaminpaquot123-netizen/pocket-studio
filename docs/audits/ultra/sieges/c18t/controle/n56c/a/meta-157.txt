@@ -1,0 +1,2 @@
+route=dialogue:scene_menu
+nouvelle=0

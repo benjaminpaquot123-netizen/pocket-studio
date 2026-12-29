@@ -2,5 +2,10 @@
   "Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.": "مفضّلاتك ممتلئة (%d): أزِل ☆ لإضافة أخرى.",
   "Il faut une connexion internet pour télécharger un instrument réel.": "تحتاج إلى اتصال بالإنترنت لتنزيل آلة حقيقية.",
   "Arrêter le téléchargement": "إيقاف التنزيل",
-  "Connexion internet nécessaire": "يلزم اتصال بالإنترنت"
+  "Connexion internet nécessaire": "يلزم اتصال بالإنترنت",
+  "Il manque un pad dans ta prise : son fichier est illisible.": "ينقص باد واحد من تسجيلك: لا يمكن قراءة ملفه.",
+  "Il manque %d pads dans ta prise : leurs fichiers sont illisibles.": "بادات ناقصة من تسجيلك: %d. لا يمكن قراءة ملفاتها.",
+  "Une ancienne prise manque : son fichier n'est plus sur le téléphone.": "ينقص تسجيل قديم: لم يعد ملفه على الهاتف.",
+  "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.": "تسجيلات قديمة ناقصة: %d. لم تعد ملفاتها على الهاتف.",
+  "La prise qui attendait est annulée : retouche « Enregistrer ce que je joue » pour la relancer.": "أُلغي التسجيل الذي كان ينتظر: المس «سجّل ما أعزفه» مرة أخرى لإعادة تشغيله."
 }

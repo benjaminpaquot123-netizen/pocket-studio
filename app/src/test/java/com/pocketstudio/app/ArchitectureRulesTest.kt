@@ -32,7 +32,7 @@ class ArchitectureRulesTest {
             setOf(
                 "SoundShelfBrowser.kt/ShelfBrowser", "SoundBrowser.kt/SoundBrowser", "InstrumentPanel.kt/Browser", "TrackSheet.kt/SoundPicker",
                 // Builders of SoundBrowser's state (not screens).
-                "AppRoot.kt/trackSoundBrowser", "AppRoot.kt/acidSoundBrowser",
+                "AppRootSounds.kt/trackSoundBrowser", "AppRootSounds.kt/acidSoundBrowser",
             ),
             names,
         )

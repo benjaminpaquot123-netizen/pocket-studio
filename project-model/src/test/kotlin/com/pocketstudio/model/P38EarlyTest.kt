@@ -106,4 +106,11 @@ class P38EarlyTest {
             assertEquals("$ticks", (0..15).toList(), P38Midi.run { played(*played).project.on(0) })
         }
     }
+
+    /** Two hits near each other on the very last step, by hand: no bar of music is added for the second. */
+    @Test
+    fun aLooseRollOnTheLastStepAddsNoBar() {
+        val imported = played(*(0 until 31).map { it * 24 }.toIntArray(), 743, 757)
+        assertEquals(32 to 33, imported.project.drums.steps to imported.drumHits)
+    }
 }

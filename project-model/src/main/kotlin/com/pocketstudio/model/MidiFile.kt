@@ -787,12 +787,15 @@ object MidiFile {
                 swing != null -> if (before > HAIR_TICKS) at / step else s
                 before <= 0 || s % perBar != 0 -> minOf(at / step, s)
                 (1..ROLL_GAP_TICKS).any { n.pitch to n.start - it in ticks } -> at / step
-                before <= HAIR_TICKS || padFor(n.pitch) to s - 1 in taken -> s
+                before <= HAIR_TICKS || before <= MOST_EARLY && padFor(n.pitch) to s - 1 in taken -> s
                 else -> at / step
             }
             onStep / perBar + 1
         }
     }
+
+    /** Played ahead of a bar line by more than that, a hit is as likely the end of the bar before. */
+    private const val MOST_EARLY = NoteClip.TICKS_PER_STEP / 3
 
     /** How far a slide's note goes over the next one ([acidNotes]). */
     private const val SLIDE_TICKS = NoteClip.TICKS_PER_STEP / 4

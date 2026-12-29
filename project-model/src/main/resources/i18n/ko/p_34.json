@@ -4,5 +4,6 @@
   "La prise qui attendait s'est arrêtée avec le projet « %s ».": "프로젝트 “%s”를 닫아서 기다리던 테이크가 멈췄어요.",
   "Ton défi s'est arrêté avec le projet « %s ».": "프로젝트 “%s”를 닫아서 도전이 멈췄어요.",
   "Ta perf s'est arrêtée avec le projet « %s » : elle y est gardée.": "프로젝트 “%s”를 닫아서 공연이 멈췄어요: 그 프로젝트에 저장돼 있어요.",
-  "Ta prise n'est pas perdue : elle t'attend dans Pad Live, projet « %s ».": "테이크는 사라지지 않았어요: 프로젝트 “%s”의 Pad Live에서 기다리고 있어요."
+  "Ta prise n'est pas perdue : elle t'attend dans Pad Live, projet « %s ».": "테이크는 사라지지 않았어요: 프로젝트 “%s”의 Pad Live에서 기다리고 있어요.",
+  "Touche encore : tout revient": "다시 터치: 모두 돌아와요"
 }

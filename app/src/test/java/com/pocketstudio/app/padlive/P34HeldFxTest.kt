@@ -113,7 +113,10 @@ class P34HeldFxTest {
             if (l != Lang.FR) assertTrue("$l: ${tr(AGAIN)}", tr(AGAIN) != AGAIN)
             val said = ArrayList<TextLayoutResult>()
             compose.onNodeWithText(tr(AGAIN), useUnmergedTree = true).fetchSemanticsNode().config.getOrNull(SemanticsActions.GetTextLayoutResult)!!.action!!(said)
-            assertTrue("$l: ${tr(AGAIN)} cut", !said.single().hasVisualOverflow)
+            said.single().let { r ->
+                // (didOverflowWidth is no help here: see PadLiveSceneTest.)
+                assertTrue("$l: ${tr(AGAIN)} cut", r.lineCount == 1 && r.getLineRight(0) - r.getLineLeft(0) <= r.size.width + 1f)
+            }
             said.clear()
             compose.onNodeWithTag("padlive_held_title", useUnmergedTree = true).fetchSemanticsNode().config.getOrNull(SemanticsActions.GetTextLayoutResult)!!.action!!(said)
             assertTrue("$l: the title cut", !said.single().hasVisualOverflow)

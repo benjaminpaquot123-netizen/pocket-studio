@@ -4,5 +4,6 @@
   "La prise qui attendait s'est arrêtée avec le projet « %s ».": "プロジェクト「%s」を閉じたので、待機中のテイクが止まりました。",
   "Ton défi s'est arrêté avec le projet « %s ».": "プロジェクト「%s」を閉じたので、チャレンジが止まりました。",
   "Ta perf s'est arrêtée avec le projet « %s » : elle y est gardée.": "プロジェクト「%s」を閉じたのでパフォーマンスが止まりました。そのプロジェクトに残っています。",
-  "Ta prise n'est pas perdue : elle t'attend dans Pad Live, projet « %s ».": "テイクは失われていません。プロジェクト「%s」の Pad Live で待っています。"
+  "Ta prise n'est pas perdue : elle t'attend dans Pad Live, projet « %s ».": "テイクは失われていません。プロジェクト「%s」の Pad Live で待っています。",
+  "Touche encore : tout revient": "もう一度タッチ：元に戻る"
 }

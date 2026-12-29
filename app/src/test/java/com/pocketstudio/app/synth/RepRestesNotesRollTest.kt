@@ -453,6 +453,80 @@ class RepRestesNotesRollTest {
         }
     }
 
+    /** The grid as far out as it goes, [length] steps, one note at step 32; the width of a step, in pixels. */
+    private fun farOut(length: Int, vararg others: Note, chosen: Boolean = false): Float {
+        clip = NoteClip(length, listOf(Note(32 * t + 3, 8 * t, 72)) + others)
+        roll(selection = if (chosen) clip.notes.toSet() else emptySet())
+        repeat(10) { if (compose.onNodeWithTag("zoom_out").fetchSemanticsNode().config.getOrNull(SemanticsProperties.Disabled) == null) click("zoom_out") }
+        return bounds("piano_roll").width / clip.steps
+    }
+
+    private fun drag(from: Offset, by: Offset, eventMs: Long = 30, stillMs: Long = 0) {
+        compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput {
+            down(from)
+            for (i in 1..12) moveTo(from + by * (i / 12f), eventMs)
+            if (stillMs > 0) advanceEventTime(stillMs)
+            up()
+        }
+        idle()
+    }
+
+    /** S-18-2: straight up with a finger that drifts a little aside, far out: the note keeps its exact time. */
+    @Test
+    fun farOutANoteDrawnUpKeepsItsTime() {
+        farOut(128)
+        val rowPx = bounds("roll_key_72").height
+        drag(at(35f, 72), Offset(3.5f * density, -5 * rowPx))
+        assertEquals(listOf(32 * t + 3 to 77), clip.notes.map { it.start to it.pitch })
+    }
+
+    /** The same for a chosen group; and aside, by two steps. */
+    @Test
+    fun farOutAGroupFollowsTheFingerToo() {
+        val stepPx = farOut(128, Note(48 * t, 8 * t, 74), chosen = true)
+        val rowPx = bounds("roll_key_72").height
+        drag(at(35f, 72), Offset(3.5f * density, -2 * rowPx))
+        assertEquals("up", listOf(32 * t + 3 to 74, 48 * t to 76), clip.notes.map { it.start to it.pitch })
+        drag(at(35f, 74), Offset(2 * stepPx, 0f))
+        assertEquals("aside", listOf(34 * t + 3 to 74, 50 * t to 76), clip.notes.map { it.start to it.pitch })
+    }
+
+    /** S-18-2: a short quick drag, then the finger still before it lifts: a drag, not a touch. */
+    @Test
+    fun farOutAQuickDragThenAStillFingerMovesTheNote() {
+        val stepPx = farOut(128)
+        drag(at(35f, 72), Offset(2 * stepPx, 0f), eventMs = 8, stillMs = 250)
+        assertEquals(listOf(34), clip.notes.map { it.start / t })
+    }
+
+    /** S-18-2: the longest loop, steps thinner still: drawn out until the note moves, then back to the step wanted. */
+    @Test
+    fun farOutOnTheLongestLoopTheNoteStopsOnEveryStep() {
+        for (steps in 1..2) {
+            val stepPx = if (steps == 1) farOut(256) else bounds("piano_roll").width / clip.steps
+            clip = NoteClip(256, listOf(Note(32 * t, 8 * t, 72)))
+            idle()
+            val from = at(35f, 72)
+            compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput {
+                down(from)
+                for (i in 1..12) moveTo(from + Offset(4 * stepPx * i / 12, 0f), 30)
+                for (i in 1..12) moveTo(from + Offset((4 - (4 - steps) * i / 12f) * stepPx, 0f), 30)
+                up()
+            }
+            idle()
+            assertEquals("$steps step(s)", listOf(32 + steps), clip.notes.map { it.start / t })
+        }
+    }
+
+    /** A long press held still, or nearly, opens the note's menu far out as well. */
+    @Test
+    fun farOutALongPressOpensTheMenu() {
+        farOut(128)
+        drag(at(35f, 72), Offset(1f * density, 1f * density), eventMs = 50)
+        assertEquals(1, count("roll_note_menu"))
+        assertEquals(1, clip.notes.size)
+    }
+
     /** S-18-2: a brief touch whose finger rolls a little is still a touch: it takes the note away, it does not move it. */
     @Test
     fun farOutABriefTouchIsStillATouch() {

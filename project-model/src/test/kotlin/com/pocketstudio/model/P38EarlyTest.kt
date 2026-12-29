@@ -86,4 +86,24 @@ class P38EarlyTest {
     fun aHugeFileIsReadQuickly() {
         assertEquals(16, P38Midi.foreign(*Array(150_000) { P38Midi.hit(if (it == 0) 0 else 384 - 8, 36 + it % 3) }).project.drums.steps)
     }
+
+    /** Straight eighths played some five ticks early: no hard swing, whatever side of a hair each hit is on. */
+    @Test
+    fun straightEighthsPlayedEarlyStayOnTheirSteps() {
+        val hats = listOf(379, 427, 475, 522, 571, 618, 667, 714, 763, 811, 859, 906, 955, 1003, 1052, 1100)
+        val kicks = listOf(379, 571, 764, 955)
+        val p = P38Midi.foreign(*(hats.map { P38Midi.hit(it, 42) } + kicks.map { P38Midi.hit(it) }).toTypedArray()).project
+        assertEquals((0 until 32 step 2).toList(), P38Midi.run { p.on(5) })
+        assertEquals(listOf(0, 8, 16, 24), P38Midi.run { p.on(0) })
+        assertEquals(32, p.drums.steps)
+    }
+
+    /** Sixteenths played loosely: two of them near each other are no roll. */
+    @Test
+    fun looseSixteenthsKeepEveryStep() {
+        for ((step, ticks) in listOf(5 to (125 to 136), 4 to (98 to 109), 4 to (98 to 110))) {
+            val played = IntArray(16) { if (it == step) ticks.first else if (it == step + 1) ticks.second else it * 24 }
+            assertEquals("$ticks", (0..15).toList(), P38Midi.run { played(*played).project.on(0) })
+        }
+    }
 }

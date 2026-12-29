@@ -125,6 +125,37 @@ class T1814PanneauTest {
         assertEquals("ready", saved().current)
     }
 
+    /** As seat b reached it: the chapter chosen in « Chapitres », in Pro, « J'ai compris » on the ready step. */
+    @Test
+    fun theKitsCardIsBackOnceTheReadyStepIsUnderstood() = understood(TutoProgress.KIT_BUILT_IN, chapterOne = true)
+
+    @Test
+    fun theKitsCardNeverAnsweredIsThereOnceTheReadyStepIsUnderstood() = understood("", chapterOne = true)
+
+    /** « Chapitres » touched at once: nothing done yet when the ready step says it. */
+    @Test
+    fun theKitsCardIsBackWithNothingDoneBefore() = understood(TutoProgress.KIT_BUILT_IN, chapterOne = false)
+
+    private fun understood(kit: String, chapterOne: Boolean) {
+        catalogue("boom_bap")
+        open("boom_bap", TutoLevel.Pro) { ids -> TutoProgress("boom_bap", TutoLevel.Pro, done = if (chapterOne) ids.takeWhile { it != "ready" }.toSet() else emptySet(), current = ids.first(), kit = kit) }
+        click("tuto_chapters")
+        click("tuto_chapter_1")
+        assertEquals("ready", saved().current)
+        assertTrue(nodes("tuto_kit").isEmpty())
+        click("tuto_mark")
+        assertTrue(saved().current != "ready")
+        // Where the cells to fill leave the panel no room for the card, it waits for the first step that has some.
+        val passed = mutableListOf<String>()
+        while (nodes("tuto_kit").isEmpty() && passed.size < 8) { passed += saved().current; click("tuto_next") }
+        assertTrue("$passed: « plus loin », no card", nodes("tuto_kit").isNotEmpty())
+        click("tuto_kit_later")
+        assertTrue("« Plus tard » puts it away", nodes("tuto_kit").isEmpty())
+        assertEquals(TutoProgress.KIT_BUILT_IN, saved().kit)
+        click("tuto_next")
+        assertTrue("it does not come back by itself", nodes("tuto_kit").isEmpty())
+    }
+
     /** The card put away on the ready step's own chapter, by hand, then met again after it. */
     @Test
     fun theKitsCardPutAwayJustBeforeTheReadyStepIsBackToo() {

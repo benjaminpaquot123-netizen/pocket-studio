@@ -110,7 +110,7 @@ class KeptSoundTest {
         val kept = vm.favorites.value.synth.last()
         assertEquals("Ma basse", kept.name)
         assertEquals("its effects kept with it", EffectType.COMPRESSOR, kept.fx?.inserts?.first()?.effect)
-        // Lot P-41, S-21-5: « Quand mon son n'a pas pu être écrit, je ne lis jamais « gardé » » : said once it is written.
+        // Lot P-41, S-21-5: « Je garde un son et l'écriture rate : je ne lis pas « gardé » d'abord. » Said once it is written.
         waitUntil("kept, said with its effects") { vm.notice.value?.contains("avec ses effets") == true }
         // The same again: said, nothing new.
         val count = vm.favorites.value.synth.size

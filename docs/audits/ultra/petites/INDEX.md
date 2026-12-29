@@ -1,20 +1,20 @@
 # Petits défauts connus : l’index (2026-12-29)
 
-**1559 lignes, une par défaut lu ; rien n’est retiré.** 68 fiches, P-01 à P-68.
+**1561 lignes, une par défaut lu ; rien n’est retiré.** 68 fiches, P-01 à P-68.
 
 | Où il est rangé | Nombre |
 |---|---|
-| Dans une fiche, à réparer | 1041 |
+| Dans une fiche, à réparer | 1043 |
 | Dans une fiche, « déjà fait ? », à prouver par un test | 156 |
 | Dans une fiche, doublon d’un autre défaut (l’état dit lequel) | 10 |
 | Dans une fiche pour mémoire, à ne pas faire (décision citée) | 4 |
-| **Total dans les fiches** | **1211** |
+| **Total dans les fiches** | **1213** |
 | Doublon rangé ici seulement : la fiche est celle de l’original | 10 |
 | Confié à un lot ouvert ou à une fiche T18 (C18T-54 : 5, C18T-57 : 5, REP-RESTES-PISTES : 8, REP-RESTES-PLANCHE : 4, T18-07 : 1, T18-16 : 1, T18-18 : 1) | 25 |
 | Déjà tenté par un lot de la reprise : à rejouer par un testeur neuf | 313 |
-| **Total** | **1559** |
+| **Total** | **1561** |
 
-- Provenance : 717 défauts des tours 18 et d’avant (`DETAILS.md`, fiches C18T) ; 68 restes des lots T18-01 à 06 et des restes moyens (R-…, M-…, AIL-…, et autres) ; 774 petits restes écrits dans les rapports et relectures des lots finis (S-<lot>-<rang>, et N-<lot>-<rang> pour ceux de la deuxième lecture, rapports entiers).
+- Provenance : 717 défauts des tours 18 et d’avant (`DETAILS.md`, fiches C18T) ; 68 restes des lots T18-01 à 06 et des restes moyens (R-…, M-…, AIL-…, et autres) ; 776 petits restes écrits dans les rapports et relectures des lots finis (S-<lot>-<rang>, et N-<lot>-<rang> pour ceux de la deuxième lecture, rapports entiers).
 - « Tenté » n’est pas « corrigé » (`CLAUDE.md`, méthode d’audit) : le correcteur l’a dit fait, aucun testeur neuf ne l’a encore vu. Quand ce lot a laissé un reste, le reste a sa propre ligne (R-… ou S-…).
 - Les états sont lus dans le code (`eq/t18-06` 416929e21 ; `eq/t18-03`, `eq/t18-10` et `eq/t18-02` pour leurs écrans) ; aucun test n’a été lancé. Un « à réparer » dont le test est vert d’emblée devient « déjà fait ».
 - « Où » d’un défaut confié ou tenté est l’endroit noté par le testeur : les vieilles lignes n’y valent plus.
@@ -363,7 +363,7 @@
 | N-02-4 | Rien à l'écran : l'appli fermée entre l'écriture du son recousu et la sauvegarde ne laisse pas un fichier son en trop. | Takes.kt et reprise des prises en attente à l’ouverture (PendingTakes) | à réparer | P-44 |
 | N-05-1 | J'ouvre une nouvelle perf pendant que les pistes de l'ancienne s'écrivent : sa feuille ne montre pas l'avancement de l'ancienne. | PerfShare.kt shareStems, état commun aux deux perfs | à réparer | P-34 |
 | N-5-08-1 | Je renomme la piste audio qui porte la batterie de ma chanson : le Guide sait toujours que j’ai un rythme et ne m’en redemande pas un. | GuideStart.kt songDrums : reconnue si le nom de la piste ou celui du son commence par « Batterie » | déjà fait ? à prouver par un test | P-61 |
-| N-5-36-1 | Musique arrêtée, « Suivre » allumé, une mesure choisie qui n’existe plus : je touche une case et « Suivre » reste allumé. | RhythmScreen.kt holdBar : « barNow != chosenBar » est vrai aussi quand la mesure choisie a disparu, « Suivre » s’éteint | à réparer | P-61 |
+| N-5-36-1 | Musique arrêtée, « Suivre » allumé, une mesure choisie qui n’existe plus : je touche une case et « Suivre » reste allumé. | RhythmScreen.kt holdBar : « barNow != chosenBar » est vrai aussi quand la mesure choisie a disparu, « Suivre » s’éteint | à réparer | P-52 |
 | N-5-53-1 | À la fin du tuto, je lis une seule fois combien d’étapes il me reste. | TutoPanel.kt : « Il te reste %d étapes » dans la ligne de fin et de nouveau au-dessus de la liste des étapes | à réparer | P-65 |
 | N-5-barres-1 | J’annule la suppression du morceau ouvert et l’écran se refait au même instant (langue, thème) : le morceau se rouvre quand même. | ProjectsScreen.kt : « stale » (remember) prend la réouverture demandée pour une ancienne quand l’écran est recréé | à réparer | P-43 |
 | N-5-partage-1 | En arabe, « 84 BPM » se lit dans le bon ordre aussi hors du partage : Mes projets, assistant, MIDI. | ProjectsScreen, WizardScreen, MidiScreen écrivent « … BPM » sans wholeFigures (TextDirection.kt) | à réparer | P-43 |
@@ -408,16 +408,18 @@
 | N-approot-4 | Avant ma toute première prise de voix, je peux choisir « La partie » ou « Tout le morceau ». | AudioTracksScreen.kt : sans piste audio, la carte n'a que « Enregistrer », pas TargetCard | à réparer | P-51 |
 | N-approot-5 | Avec TalkBack, la moitié grisée « Mon morceau » d'un morceau vide est annoncée comme pas encore disponible. | AppSpaces.kt, structure_switch : grisée à l'œil, sans état dit à TalkBack | à réparer | P-60 |
 | N-approot-6 | Je touche la notification de séparation pendant que Pad Live est ouvert : je vois la page Remix, pas Pad Live par-dessus. | AppRoot.kt, LaunchedEffect(remixAsked) : ferme « Mes projets » mais laisse showPadLive | à réparer | P-59 |
+| N-barres-1 | Rien à l’écran : les vieilles phrases « projet » que plus rien n’affiche sont retirées. | FrenchWords.kt et catalogues ; L34WordsTest.kt lit ces phrases | à réparer | P-66 |
 | N-graves-1 | Je commence le geste retour pendant la création de la vidéo (Android 14 et plus) : le panneau reprend sa taille entière. | VideoSheet.kt, confirmValueChange qui refuse la fermeture | à réparer | P-59 |
 | N-mix-1 | Pendant un export, toutes les explications de la carte se replient, et « Annuler » ne fait pas redescendre la suite. | MixerScreen.kt ExportCard : seule « Piste par piste » se replie | à réparer | P-03 |
 | N-n1-1 | Une prise coupée net ne claque pas à sa fin. | AudioTracks.cpp, fin de lecture d'une prise sans descente | à réparer | P-33 |
+| N-n3-1 | J'envoie une piste de ma chanson sur un pad live et son nom porte déjà des guillemets : le message ne les double pas. | StemBoardRouter.kt, message « est sur le pad live » (l. 645) : shownSample sans bareName | à réparer | P-52 |
 | N-n10-1 | J'ouvre un morceau repris de sa copie où il manque un son et une ancienne prise : les deux me sont dits. | ProjectOpening.kt, fromCopy : takesGoneNotice seulement si sounds == 0 | à réparer | P-44 |
 | N-n11-1 | Au tuto de la 303, la note en trop est dans une autre partie : l'appli me dit laquelle ouvrir, au lieu de me parler d'une case barrée que je ne vois pas. | TutoChecks.kt acidToEmpty (partie montrée) et acidToFix (toutes les parties) ; TutoController.kt acidFixText | à réparer | P-64 |
 | N-n11-2 | Au tuto de la 303, j'écris en mesure 2 alors qu'une case barrée attend en mesure 1 : la grille ne saute pas à chaque note, et « Suivre » reste. | AcidScreen.kt, LaunchedEffect(erase, acid.steps, hints) | à réparer | P-62 |
 | N-padlive-1 | Je renomme un pad live : sa couleur et son icône ne changent pas. | LivePadsFullScreen.kt, familyOf et looksOf lisent la famille dans le nom ; PadLiveController.rename | à réparer | P-55 |
 | N-padlive-2 | Je baisse le tempo pendant un essai du défi : la ligne « Joué à … BPM » reste tant que le défi joue à son tempo. | Challenge.kt, padlive_challenge_why : la condition compare le tempo du projet, pas celui de l'essai (c.bpm) | à réparer | P-20 |
 | N-padlive-couche-1 | Un nom à trait d'union (« Acid-303-Loop ») n'est jamais coupé au milieu d'un mot, sur aucun écran. | FitText.kt WholeWordsAutoSize.getFontSize : la recherche par moitiés se trompe avec un trait d'union | à réparer | P-40 |
-| N-restesa-1 | En hindi, les textes et le tuto écrivent « Snare » comme sur le pad (le mode Simple garde son mot). | i18n/hi : « स्नेयर » reste dans huit fichiers | à réparer | P-42 |
+| N-restesa-1 | En hindi, les textes et le tuto écrivent « Snare » comme sur le pad (le mode Simple garde son mot). | i18n/hi : « स्नेयर » reste dans huit fichiers | à réparer | P-39 |
 | N-restesb-1 | Dans un morceau en 3/4, une boucle de trois temps se dit « 1 mes. » sur la carte des pads de la Session et du Live, comme dans Pad Live, et les longueurs proposées comptent en mesures de trois temps. | AppRoot.kt, les deux appels LivePadsUi( : beatsPerBar pas donné, 4 par défaut (LivePadsCard.kt) | à réparer | P-59 |
 | N-retour-1 | Je reviens de Pad Live à l'accueil et je touche tout de suite « Continuer » : c'est mon dernier morceau qui s'ouvre, pas Pad Live. | AppRoot.kt (l. 1067), songAfterPadLive n'est ouvert qu'après l'enregistrement | à réparer | P-60 |
 | N-synthe-1 | En Do♯ majeur, la touche du piano roll et la grille donnent le même nom à la note (« Si♯ », pas « Do3 »). | PianoRoll.kt, nom des touches Do : NoteNames.withOctave sans la gamme | à réparer | P-63 |
@@ -434,8 +436,8 @@
 | N-tuto4-1 | L'étape se coche pendant que je regarde une autre partie : le « Bravo » reste un bravo ; et si je retouche « Je le fais » dans la bonne partie, « Ce geste se fait dans la partie… » s'en va. | TutoController.kt elsewhere ; TutoPanel.kt, Bravo | à réparer | P-64 |
 | N-tuto4-2 | Page Live, musique arrêtée : « départ » nomme la partie que ▶ de cette page va jouer. | UnderTopBar.kt, PositionStrip | à réparer | P-58 |
 | N-tuto4-3 | En turc, les tutos ne disent plus « Sürgünün altında » pour ce qui est sous le curseur. | tr/tuto_moments, tuto_autres, tuto_hiphop, tuto_bass, tuto_techno (Tour9L5bTutoWordsTest) | à réparer | P-68 |
-| N-tuto-3-1 | Je lis le tuto en turc, hindi ou espagnol : pas de « %16 swing » répété, « de chaque couplet » est bien accordé, « casilla » a son vrai singulier. | Traductions tr « %16 swing », hi « हर मुखड़ा से », es « casilla(s) » | à réparer | P-39 |
-| N-tuto-3-2 | Je lis le numéro du temps même sur un coup très doux ; sur un petit écran les deux numéros d'une case ne se touchent pas ; en arabe à 200 % la case 1 garde sa flèche. | RhythmScreen.kt, numéros dans les cases de la grille (repère « 1 → », l. 1964 et suivantes) | à réparer | P-52 |
+| N-tuto-3-1 | Je lis le tuto en turc, hindi ou espagnol : pas de « %16 swing » répété, « de chaque couplet » est bien accordé, « casilla » a son vrai singulier. | Traductions tr « %16 swing », hi « हर मुखड़ा से », es « casilla(s) » | à réparer | P-68 |
+| N-tuto-3-2 | Je lis le numéro du temps même sur un coup très doux ; sur un petit écran les deux numéros d'une case ne se touchent pas ; en arabe à 200 % la case 1 garde sa flèche. | RhythmScreen.kt, numéros dans les cases de la grille (repère « 1 → », l. 1964 et suivantes) | à réparer | P-61 |
 | R-10-bas | Je reviens sur « Grille des notes » : même mes notes les plus graves sont au-dessus du bord. | PianoRoll.kt openTop : la dernière place possible ignore le bas de la grille coupé par la page | à réparer | P-01 |
 | R-10-boucle1 | Boucle d'une mesure : « Dupliquer » allonge la boucle et pose la copie, comme « Coller ». | PianoRoll.kt bouton « Dupliquer » : dit d'allonger la boucle au lieu de le faire ; « Coller » le fait | à réparer | P-01 |
 | R-10-cheval | Je duplique une phrase à cheval sur une barre : la copie suit, sans mesure vide entre les deux. | NoteEdits.kt duplicate : une phrase qui touche deux mesures saute deux mesures | à réparer | P-01 |
@@ -945,7 +947,7 @@
 | S-accueil-1 | J'ouvre une démo : la ligne dit que le nom vient de la démo, et un morceau de style porte le nom affiché. | ProjectsViewModel.kt, nom donné à l'ouverture d'un style ou d'une démo | à réparer | P-43 |
 | S-accueil-2 | Je reviens à l'accueil après un arrêt de l'appli ou un changement de projet dans Pad Live : la page est à la même hauteur. | LaunchChoice.kt HomeHeight : hauteur en mémoire seule, remise à 0 en partant | à réparer | P-58 |
 | S-accueil-3 | Je garde un second son réglé à la main : le nom du premier ne m'est pas proposé. | SynthScreen.kt, nom proposé à « Garder ce son » | à réparer | P-13 |
-| S-acid-1 | Petit écran, texte à 200 % : le titre « Ligne de basse » tient sur une ligne en français, espagnol, portugais et italien. | Components.kt, SectionLabel ; titre de la ligne dans AcidScreen.kt | à réparer | P-10 |
+| S-acid-1 | Petit écran, texte à 200 % : le titre « Ligne de basse » tient sur une ligne en français, espagnol, portugais et italien. | Components.kt, SectionLabel seul | à réparer | P-10 |
 | S-aide-1 | J'ouvre l'aide de l'écran : les étiquettes viennent sans à-coup, près de leur bouton, jamais sur la barre du Guide ni un mot coupé sans tiret. | ScreenHelp : placement des étiquettes sur le fil d'affichage, distance sans borne | à réparer | P-16 |
 | S-aide-2 | Le bouton de la courbe, le Guide et la liste des essais (recette) emploient les mêmes mots (« Ouvrir l’écran du réglage »). | AutomationCard.kt « Voir le réglage », montré « Montrer le bouton » par FrenchWords.kt ; recette.json ligne 28 cite encore « Voir le réglage » | à réparer | P-66 |
 | S-annuler-1 | Une fiche est ouverte (piste ou pad) : je vois le message et son « Annuler » sans la fermer. | TrackSheet.kt SheetNotice ne montre pas vm.done ; KitAndPadSheets.kt PadSheet n'a aucun message, c'est AppRoot.kt GuidePadSheet qui l'alimente | à réparer | P-60 |
@@ -967,7 +969,7 @@
 | S-barres-2 | Allemand, texte à 200 % : « Akkord-Pads » n'est pas coupé en deux dans la page Clavier. | SynthScreen.kt, puce « Pads d'accords » | à réparer | P-13 |
 | S-barres-3 | J'annule, je quitte « Mes projets » et j'y reviens vite : aucun morceau ne s'ouvre tout seul. | ProjectsScreen.kt et ProjectsViewModel.kt, restauration en cours | à réparer | P-43 |
 | S-barres-4 | Je n'ai fait aucune copie : aucun morceau en double n'apparaît dans « Mes projets ». | ProjectsViewModel.kt, ProjectCatalog.kt : geste créateur inconnu | à réparer | P-43 |
-| S-barres-5 | Code mort : les textes de licences et les vieilles phrases « projet » que plus rien n'affiche sont retirés. | strings.xml licenses_title, licenses_intro, licenses_back ; FrenchWords.kt | à réparer | P-40 |
+| S-barres-5 | Rien à l’écran : les textes de licences que plus rien n’affiche sont retirés. | strings.xml licenses_title, licenses_intro, licenses_back | à réparer | P-40 |
 | S-base2-1 | La note du code sur la feuille d'import de chanson dit ce qu'elle fait aujourd'hui. | SongImportSheet (l. 259), commentaire périmé | à réparer | P-50 |
 | S-coupe-1 | Je lance la case Remix : elle montre qu'elle attend la mesure, et ne repasse pas de « prête » à « vide » après l'envoi au Live. | LiveScreen.kt, case de la grille (remixEmpty, attente de la mesure) : aucun chemin de « prête » à « vide » trouvé à la lecture | à réparer | P-46 |
 | S-coupe-2 | Un envoi refusé depuis une piste que je regardais seulement n'y pose rien. | CutModel.kt sent | à réparer | P-49 |

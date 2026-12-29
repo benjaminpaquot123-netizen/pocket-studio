@@ -1,6 +1,6 @@
 # Ordre des fiches P (2026-12-29)
 
-68 fiches, 1211 défauts. Compteur et liste complète : `INDEX.md`.
+68 fiches, 1213 défauts. Compteur et liste complète : `INDEX.md`.
 
 ## 1. Libres tout de suite, toutes ensemble (21 fiches, 365 défauts)
 Aucun fichier de code en commun entre elles, ni avec les lots ouverts (C18T-54, REP-RESTES-PLANCHE, REP-RESTES-PISTES, T18-07), ni avec les fiches T18-08, 09, 11 à 18, ni avec C18T-57. Ordre conseillé : les restes les plus gênants d’abord.
@@ -26,8 +26,8 @@ Aucun fichier de code en commun entre elles, ni avec les lots ouverts (C18T-54, 
 | P-09 | Kits, pads et sons importés | 16 |
 | P-10 | Petites pièces communes | 20 |
 | P-40 | Petits écrans : bienvenue, défi, Guide, journal | 20 |
-| P-42 | Kits, roulements et coupe de parties | 12 |
-| P-68 | Mots et traductions | 16 |
+| P-42 | Kits, roulements et coupe de parties | 11 |
+| P-68 | Mots et traductions | 17 |
 
 - Base : P-01 fusionne `eq/t18-10`, P-04 et P-41 `eq/t18-02` et `eq/t18-06`, les autres `eq/t18-06`.
 - Les fichiers des lots ouverts sont lus dans leurs fiches et dans leurs branches poussées au 2026-12-29 (`eq/rep-restes-pistes` ff9669abb, `eq/rep-restes-planche` 003d5be13). Si l’un d’eux touche un fichier de plus, chercher son nom dans les fiches P avant d’ouvrir.
@@ -59,9 +59,9 @@ Une fiche s’ouvre quand chaque lot des deux dernières colonnes a dit « fini 
 | P-16 | Aide, barres du haut et du bas | 19 | 4 | C18T-54, T18-15, T18-18 | P-24, P-58 |
 | P-30 | Mesures, parties et prises | 20 | 4 | C18T-54, T18-15 | P-25, P-26, P-38, P-47 |
 | P-46 | Live : la grille à l’écran | 15 | 4 | T18-07 | P-20, P-47 |
-| P-52 | Garder un jeu, enregistrer, écouter seul | 16 | 4 | C18T-54, C18T-57, REP-RESTES-PISTES, REP-RESTES-PLANCHE, T18-15 | P-24, P-25, P-26, P-47, P-48 |
+| P-52 | Garder un jeu, enregistrer, écouter seul | 17 | 4 | C18T-54, C18T-57, REP-RESTES-PISTES, REP-RESTES-PLANCHE, T18-15 | P-24, P-25, P-26, P-47, P-48 |
 | P-56 | Pad Live : l’écran | 18 | 4 | C18T-54, C18T-57, REP-RESTES-PLANCHE, T18-15, T18-18 | P-17, P-20, P-23, P-26, P-35 |
-| P-66 | Mix : courbes et mode simple | 11 | 4 | aucun | P-20, P-25 |
+| P-66 | Mix : courbes et mode simple | 12 | 4 | aucun | P-20, P-25 |
 | P-19 | Écran Live | 19 | 5 | C18T-54, C18T-57, T18-13 | P-46, P-52, P-56 |
 | P-29 | Tuto : les cours | 19 | 5 | C18T-54, C18T-57, T18-15, T18-18 | P-11, P-56 |
 | P-43 | Mes projets, Mes sons, partage | 20 | 5 | C18T-54, REP-RESTES-PLANCHE, T18-15, T18-17 | P-31, P-37, P-38, P-46, P-52, P-56 |
@@ -249,6 +249,7 @@ Vérifié par script : chaque paire est ordonnée par les colonnes « Attend »,
 | `PM/Tracks.kt` | P-58 → P-63 |
 | `PM/guide/GuideActions.kt` | P-40 → P-21 |
 | `PM/guide/GuideTracks.kt` | P-40 → P-29 |
+| `PM/i18n/FrenchWords.kt` | P-40 → P-66 |
 | `PM/tuto/TutoChecks.kt` | P-14 → P-29 → P-28 → P-64 |
 | `RS/tutos/acid_techno.json` | P-65 → P-29 |
 | `RS/tutos/detroit.json` | P-65 → P-29 |

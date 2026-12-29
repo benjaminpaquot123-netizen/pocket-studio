@@ -542,9 +542,9 @@ internal fun LaneBlock(
             if (f != null) { { f().toFloat() } } else { { ui.currentStep.toFloat() } }
         }
     }
-    // P-02 (V2-342): the curve as it was before « Lisser », until the next change; back to it (« Annuler »): nothing to say.
-    var smoothedFrom by remember(i, lane.target, lane.mode, ui.scene) { mutableStateOf<AutomationLane?>(null) }
-    val smoothed = smoothedFrom != null && smoothedFrom != lane
+    // P-02 (V2-342): the curve « Lisser » made. Said smoothed only while the curve is that very one: any change, a take or « Annuler » ends it.
+    var smoothedTo by remember(i, lane.target, if (lane.mode == AutomationLane.PER_SCENE) ui.scene else -1) { mutableStateOf<AutomationLane?>(null) }
+    val smoothed = smoothedTo == lane
     val (owner, ownerColor) = laneOwner(lane.target, strips)
     val tint = ownerColor ?: if (lane.target.kind == AutoTarget.BUS_PARAM) Neon.Magenta else Neon.Cyan
     Column(
@@ -566,7 +566,7 @@ internal fun LaneBlock(
                 TrackChip(owner, tint, "auto_track_$i")
                 Text(targetShortName(lane.target, channels, master, strips), style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
-            TextButton(onClick = { smoothedFrom = null; actions.clear(i) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(tr("Vider")) }
+            TextButton(onClick = { actions.clear(i) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(tr("Vider")) }
             IconButton(onClick = { actions.remove(i) }) { Icon(Icons.Filled.Delete, contentDescription = tr("Supprimer")) }
         }
         // P-02 (V2-344): the curve as it was when the finger came on the dial: a slide moves all of it from there.
@@ -580,10 +580,9 @@ internal fun LaneBlock(
                 color = tint, tag = "auto_dial_$i",
                 label = targetShortName(lane.target, channels, master, strips),
                 still = { laneValueAt(song, values, curve, count, -1f) },
-                hold = { slideFrom = shown; smoothedFrom = null },
+                hold = { slideFrom = shown },
                 slide = { by -> val from = slideFrom; actions.edit(i, "auto-dial-$i") { l, p -> l.slidFrom(from, by, p, count) } },
                 put = { v ->
-                    smoothedFrom = null
                     val from = laneValueAt(song, values, curve, count, -1f)
                     actions.edit(i, "auto-dial-$i") { l, p -> l.slidFrom(lane, v - (from ?: p.settingOf(l.target)), p, count) }
                 },
@@ -625,9 +624,9 @@ internal fun LaneBlock(
             ) {
                 Text(tr("Pour : %s", laneOwner(lane.target, strips).first), Modifier.testTag("auto_len_for_$i"),
                     style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary)
-                FilterChip(selected = !own, onClick = { smoothedFrom = null; loopSteps(i, 0) }, label = { Text(drumLoop) },
+                FilterChip(selected = !own, onClick = { loopSteps(i, 0) }, label = { Text(drumLoop) },
                     modifier = Modifier.testTag("auto_len_drums_$i"))
-                FilterChip(selected = own, onClick = { smoothedFrom = null; loopSteps(i, maxOf(part, ui.steps)) }, label = { Text(tr("Sur toute la partie · %s", length(if (own) lane.loopSteps else maxOf(part, ui.steps)))) },
+                FilterChip(selected = own, onClick = { loopSteps(i, maxOf(part, ui.steps)) }, label = { Text(tr("Sur toute la partie · %s", length(if (own) lane.loopSteps else maxOf(part, ui.steps)))) },
                     modifier = Modifier.testTag("auto_len_part_$i"))
             }
         }
@@ -637,9 +636,9 @@ internal fun LaneBlock(
         val resolution = actions.setResolution
         if (song && resolution != null) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                FilterChip(selected = !lane.songPerBeat, onClick = { smoothedFrom = null; resolution(i, false) }, label = { Text(tr("1 point par mesure")) },
+                FilterChip(selected = !lane.songPerBeat, onClick = { resolution(i, false) }, label = { Text(tr("1 point par mesure")) },
                     modifier = Modifier.testTag("auto_res_bar_$i"))
-                FilterChip(selected = lane.songPerBeat, onClick = { smoothedFrom = null; resolution(i, true) }, label = { Text(if (quarter) tr("1 point par temps (¼ de mesure)") else tr("1 point par temps")) },
+                FilterChip(selected = lane.songPerBeat, onClick = { resolution(i, true) }, label = { Text(if (quarter) tr("1 point par temps (¼ de mesure)") else tr("1 point par temps")) },
                     modifier = Modifier.testTag("auto_res_beat_$i"))
             }
         }
@@ -671,7 +670,7 @@ internal fun LaneBlock(
             }
         }
         LaneTools(
-            i, tool, { chosenTool = it; smoothedFrom = null }, zoom,
+            i, tool, { chosenTool = it; smoothedTo = null }, zoom, // Another tool: its own help comes back.
             zoomBy = { up ->
                 val z = ZOOMS[(ZOOMS.indexOf(zoom) + if (up) 1 else -1).coerceIn(0, ZOOMS.lastIndex)]
                 zoom = z
@@ -683,8 +682,11 @@ internal fun LaneBlock(
             },
             smoothed = smoothed,
             smooth = {
-                smoothedFrom = lane
-                actions.edit(i, null) { l, p -> if (l.mode == AutomationLane.SONG) l.withSongSmoothed() else l.withStepsSmoothed(p.scene) }
+                actions.edit(i, null) { l, p ->
+                    val made = (if (l.mode == AutomationLane.SONG) l.withSongSmoothed() else l.withStepsSmoothed(p.scene)).sanitized()
+                    smoothedTo = made.takeIf { it != l }
+                    made
+                }
             },
         )
         Column(Modifier.bringIntoViewRequester(grid), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -696,7 +698,6 @@ internal fun LaneBlock(
                     beat = if (song) perBar else 4, bar = if (song) perBar * 4 else ui.stepsPerBar,
                     playhead = playhead, tool = tool,
                     onPoint = { u, v ->
-                        smoothedFrom = null
                         when {
                             !song -> actions.setPoint(i, u, v)
                             perBar == 1 -> actions.setSongPoint(i, u, v)
@@ -704,11 +705,9 @@ internal fun LaneBlock(
                         }
                     },
                     onLine = { a, va, b, vb ->
-                        smoothedFrom = null
                         actions.edit(i, null) { l, p -> if (l.mode == AutomationLane.SONG) l.withSongLine(a, va, b, vb) else l.withStepLine(a, va, b, vb, p.scene) }
                     },
                     onZone = { a, b, v ->
-                        smoothedFrom = null
                         // Around the zone the curve keeps what it was (the setting itself where it had none).
                         actions.edit(i, null) { l, p -> if (l.mode == AutomationLane.SONG) l.withSongZone(a, b, v, p.settingOf(l.target), count) else l }
                     },

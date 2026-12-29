@@ -65,8 +65,10 @@ chemin: Grille, boucle raccourcie et pleine | test: P08GarderTest#aFullLoopSaysI
 chemin: Clavier, prise dans une boucle presque pleine | test: P08GarderTest#aLoopFullAfterFourKeysTooEarlyIsStillSaid
 chemin: Clavier, jouer, essayer une touche ou ●, « Garder » | test: P08GarderTest#aKeyTriedAfterwardsLeavesThePhraseToKeep
 chemin: Clavier, piste gelée, « Garder » | test: P08GarderTest#keepingOnAFrozenTrackIsRefusedAndSaid
-chemin: Clavier et Live, plus de 512 notes | test: P08LastNotesTest#whatWasJustPlayedKeepsItsLastNotes
+chemin: Clavier et Live, plus de 512 notes | test: P08GarderTest#aLoopFullAfterFourKeysTooEarlyIsStillSaid
 chemin: Carte de la prise ouverte, « Geler » | test: P08PriseTest#aTakeOnATrackFrozenSinceSaysToUnfreezeIt
+
+S-67-5 : ce test d'appli couvre « me dit que c'est plein » ; « garde mes dernières notes » est prouvé dans project-model par P08LastNotesTest#whatWasJustPlayedKeepsItsLastNotes, que le portail ne sait pas lire ici.
 
 ## Déjà faits (test vert d'emblée)
 

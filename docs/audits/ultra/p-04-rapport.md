@@ -1,6 +1,6 @@
 # P-04 : rapport (assistant de création, 16 petits défauts)
 
-Branche `eq/p-04`, partie de `416929e21`, `eq/t18-02` (`e77317e08`) fusionnée au départ, intégration (`9586e71ee`) fusionnée en `23c0dd4a3`. Rouges : `3a2ecefa3`, `95404564a`. Verts : `2badf6520`, `f4482de19`. Quatorze points « tentés » (un testeur neuf doit encore les constater), un « déjà fait », un « non pris ».
+Branche `eq/p-04`, partie de `416929e21`, `eq/t18-02` (`e77317e08`) fusionnée au départ, intégration (`9586e71ee`) fusionnée en `23c0dd4a3`. Rouges : `3a2ecefa3`, `95404564a`. Verts : `2badf6520`, `f4482de19`. Après la première relecture : rouge `8b3ec3bfa`, vert `c67104009`. Quatorze points « tentés » (un testeur neuf doit encore les constater), un « déjà fait », un « non pris ».
 
 - Tentés : V2-186, V2-187, V2-188, V2-406, V2-409, V2-189, V2-211, V2-408, V2-221, V2-326, V2-405, V2-327, V1-175, V2-225.
 - Déjà fait : V1-125.
@@ -21,6 +21,8 @@ Branche `eq/p-04`, partie de `416929e21`, `eq/t18-02` (`e77317e08`) fusionnée a
 - V1-175 : Gabber n'est plus « le plus rapide de tous », mais « parmi les plus rapides ».
 - V2-225 : le nom d'un style n'est plus coupé, de la taille normale au texte à 200 %.
 
+- Après la première relecture : la visite ne dit plus que ↶ et ↷ sont en haut sur une tablette (c'est faux quand elle est debout) ; la liste des pistes ajoutées prend la virgule de la langue ; un commentaire remis au-dessus de sa fonction.
+
 ## Déjà fait
 - V1-125 : `C18t43ShellTest#theVisitSaysTheMenuWhereItIsWithWhatItHolds`, vert d'emblée.
 
@@ -39,11 +41,15 @@ Le marimba : une phrase de deux mesures en question-réponse sur la pentatonique
 - V2-211, V2-408 et V1-175 se prouvent dans `P04ModelTest` (module `project-model`), que les lignes « chemin: » ne peuvent pas citer.
 - Tests du lot : verts. Au départ, 11 rouges dans `P04AssistantTest` ; `theButtonsAreWhereTheVisitSays` et `…InPro` sont des contrôles, verts d'emblée.
 - Anciennes classes des fichiers touchés : vertes, sauf `ArchitectureRulesTest#oneSoundBrowser`, hérité (il cite `AppRoot.kt`).
-- `:project-model:test` entier : 2464 tests, 0 échec. `garde-transverse.sh` : verte (48 classes, 757 tests).
-- `selftest.sh` : vert, 401 verts, 0 rouge, 168 sautés, joué sur `1de1c1037`.
+- `:project-model:test` entier : 2464 tests, 0 échec. `garde-transverse.sh` : verte (48 classes, 757 tests). Les deux rejoués entiers sur `c67104009`.
+- `selftest.sh` : vert, 401 verts, 0 rouge, 168 sautés, joué sur `1de1c1037` ; pas rejoué après les trois retouches de `c67104009`.
 - Captures regardées en entier, thème sombre, français, 360 dp : styles (texte normal et 130 %), carte ouverte, basse coupée, étape du kick, résumé, 303, visite rapide. Pas commitées.
 
 ## Ce qui n'est pas vert, et reste
+- V2-189 : seules les lignes de batterie disent pourquoi elles gardent un son intégré, comme le demande le « Où » de la fiche. Les étapes basse, accords et mélodie ne le disent pas. Et la phrase dit « le pack de ce style » même quand seul le pack de la machine de la ligne est là.
+- V2-221 : prouvé à 360 × 780, texte normal ; pas en écran couché avec un très grand texte.
+- V2-187 : avec « Celui du style », aucun motif n'est écrit.
+- La visite dit encore « écran couché ou tablette : tout en haut » pour ⤴ (« Pour partager ») : phrase d'avant ce lot, gardée par `RepBarresGuideTest`, hors de la liste. À vérifier sur une tablette debout.
 - `ArchitectureRulesTest#oneSoundBrowser`, hérité.
 - Les phrases de V2-189 n'ont pas été vues sur une capture, seulement lues par le test.
 - V2-405 : le nouveau bouton est en haut de la carte du son ; tout en bas de cette carte, il peut encore sortir de l'écran.

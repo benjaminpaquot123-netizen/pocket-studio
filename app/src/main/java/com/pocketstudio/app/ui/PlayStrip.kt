@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.requiredHeightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.widthIn
@@ -36,6 +37,7 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Repeat
+import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -145,7 +147,7 @@ class PlayStripUi(
     val position: () -> PlayPosition?,
     /** The song's parts, named as « Jouer depuis… » lists them. */
     val parts: List<String> = emptyList(),
-    /** The tracks soloed, when the strip says it itself (landscape: no room for [SoloBanner] under it). */
+    /** The tracks soloed: the strip says it itself (V2-009: [SoloBanner] under it pushed the page down). */
     val soloed: List<String> = emptyList(),
     /** Phase 36: the « ? » that labels the screen, lit while the labels show (null: no « ? » here). */
     val helpOn: Boolean? = null,
@@ -153,6 +155,8 @@ class PlayStripUi(
     val loopChip: Boolean = true,
     /** Lot 4d: false where the page shows the tempo itself (the Live page's bar). */
     val showTempo: Boolean = true,
+    /** V2-111: the names of the pads' loops sounding: said with a ■ that stops them (empty: nothing). */
+    val padLoops: List<String> = emptyList(),
 )
 
 class PlayStripActions(
@@ -171,6 +175,8 @@ class PlayStripActions(
     val toggleHelp: () -> Unit = {},
     /** A long press on « ? »: « Signaler un bug » (null: none). */
     val reportBug: (() -> Unit)? = null,
+    /** V2-111: the ■ beside the pads' loops: every pad stops. */
+    val stopPads: () -> Unit = {},
 )
 
 /**
@@ -230,7 +236,9 @@ fun PlayStrip(ui: PlayStripUi, actions: PlayStripActions) = BoxWithConstraints(
         } else if (ui.showTempo) {
             TempoButton(ui.tempoBpm, actions.openTempo, tempoStacked)
         }
-        PositionLabel(ui, actions, Modifier.weight(1f), arrow = room >= NARROW_BELOW)
+        // V2-111: the pads' loops alone take the place of where ▶ would start; with the song, both stand side by side.
+        if (ui.playing || ui.padLoops.isEmpty()) PositionLabel(ui, actions, Modifier.weight(1f), arrow = room >= NARROW_BELOW && ui.padLoops.isEmpty())
+        if (ui.padLoops.isNotEmpty()) PadLoops(ui.padLoops, actions.stopPads, if (ui.playing) Modifier.weight(1f, fill = false) else Modifier.weight(1f), named = !ui.playing || room >= COMPACT_BELOW)
         if (ui.soloed.isNotEmpty()) SoloChip(ui.soloed, actions.clearSolos, iconOnly = soloIconOnly)
         if (loop) LoopPartChip(ui.loopPart, actions.setLoopPart, iconOnly = loopIconOnly)
         ui.helpOn?.let { on -> HelpLabelsButton(on, actions.toggleHelp, actions.reportBug) }
@@ -458,6 +466,36 @@ private fun PositionLabel(ui: PlayStripUi, actions: PlayStripActions, modifier: 
                     },
                     modifier = Modifier.testTag("play_from_$i"),
                 )
+            }
+        }
+    }
+}
+
+/**
+ * V2-111: « Kick, Nappe » « en boucle » and a ■: the pads' loops still sounding after the Live page is left, and one touch
+ * to stop them. [named] false (the song plays too, on a narrow strip): the ■ alone, the names said by TalkBack.
+ */
+@Composable
+private fun PadLoops(names: List<String>, stop: () -> Unit, modifier: Modifier, named: Boolean) {
+    val list = shortList(names)
+    Row(modifier.testTag("top_pads"), verticalAlignment = Alignment.CenterVertically) {
+        if (named) Column(Modifier.weight(1f, fill = false).padding(start = 6.dp)) {
+            Text(
+                list, style = MaterialTheme.typography.labelLarge.copy(lineHeight = 16.sp), fontWeight = FontWeight.Bold, color = Neon.Acid,
+                maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
+                autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, MaterialTheme.typography.labelLarge.fontSize),
+            )
+            Text(tr("en boucle"), style = MaterialTheme.typography.labelSmall, color = Neon.Acid, maxLines = 1, softWrap = false)
+        }
+        val said = tr("Arrêter « %s »", names.joinToString(", "))
+        Box(
+            Modifier.requiredSize(TOUCH_HEIGHT).clip(RoundedCornerShape(12.dp))
+                .clickable(role = Role.Button, onClickLabel = said, onClick = stop)
+                .semantics { contentDescription = said }.testTag("top_pads_stop"),
+            contentAlignment = Alignment.Center,
+        ) {
+            Box(Modifier.size(CHIP_HEIGHT).clip(RoundedCornerShape(10.dp)).background(Neon.Acid), contentAlignment = Alignment.Center) {
+                Icon(Icons.Filled.Stop, contentDescription = null, tint = Neon.OnAccent, modifier = Modifier.size(20.dp))
             }
         }
     }

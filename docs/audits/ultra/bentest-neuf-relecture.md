@@ -1,6 +1,6 @@
 # Lot BENTEST-NEUF : relecture neuve
 
-Relu : 13532e372b726e17a86d43824ecfc1c462b1b466
+Relu : f64544d2044369e4b5686371202959c2c050a360
 
 Relecteur : un sous-agent qui n'a pas écrit le lot, en lecture seule, en cinq passes (le lot entier, puis chaque correction). Il n'a lancé aucun test : les résultats de tests sont ceux de l'équipe, dans `bentest-neuf-rapport.md`.
 
@@ -22,9 +22,18 @@ Relecteur : un sous-agent qui n'a pas écrit le lot, en lecture seule, en cinq p
 - Mineurs : doigt resté posé, toucher à côté d'une fenêtre (corrigés avec test) ; LP-62, CMA-91, message des réglages (corrigés à la lecture) ; phrases du rapport trop sûres d'elles (rectifiées).
 - `scripts/bentest/check-apk.sh`, resté ouvert à la première relecture, attend maintenant l'accueil neuf.
 
+## Phase C de la simulation, relue en trois passes
+
+- CMA-47, le robot (grave) **corrigé** : il ouvrait le cours en Facile, où l'étape n'existe pas, et aurait mis un faux ❌. Il prend Pro ; un test compare le scénario à l'écran.
+- CMA-39 (mineur) : si « Supersaw » n'est pas à l'écran, le robot rend la main, et la consigne nomme le dossier « Mélodies » puis « Passer ».
+- Mineurs corrigés : recherche des noms trop large, libellés composés exceptés dans un seul des deux tests, deux phrases du rapport plus fortes que leur preuve.
+- Les chiffres et la phrase d'historique ajoutés au rapport après la dernière passe viennent des journaux de l'équipe ; le relecteur ne les a pas revus.
+
 ## Reste ouvert
 
-- Aucun test ne prouve les chemins des consignes, seulement que les noms existent dans le code. CMA-11 n'a pas été vérifié sur un petit écran.
+- CMA-11, 39, 47 et 75 sont suivies à l'écran par un test. Les autres consignes : les noms existent dans l'appli, leur chemin n'est pas prouvé ici.
+- Les scénarios robot de CMA-39 et CMA-47 n'ont pas été joués par le robot sur un téléphone.
+- Mineur, estimé : téléphone couché et police 200 %, la barre de réponses prend plus de la moitié de la hauteur.
 
 - Mineur : `ChansonsRemix.kt:27`, « (importe-la…) » au singulier pour deux chansons.
 - Rien n'a été vu sur un vrai téléphone.

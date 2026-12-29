@@ -16,7 +16,9 @@ import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.cellHasContent
+import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.instrumentTracks
+import com.pocketstudio.model.sceneTitle
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -101,6 +103,7 @@ class T1816ReuseMotifTest {
         tap("track_sheet_reuse_$part")
         await("the pattern in the part") { heardIn(part, key, motif) }
         val after = h.vm.project.value
+        assertEquals("the track is not said by its name", tr("« %1\$s » rejoue dans « %2\$s ».", "Basse", after.sceneTitle(part)), h.vm.done.value)
         assertEquals("another track or part moved", before.song.filter { it.scene != part }, after.song.filter { it.scene != part })
         assertEquals("a pattern was written over", before.allScenes, after.allScenes)
         assertTrue("the song's parts show it", shown("session"))

@@ -85,6 +85,7 @@ import com.pocketstudio.model.i18n.percent
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.ui.fadingEdges
+import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.layersOf
 import com.pocketstudio.model.sceneLabel
 import com.pocketstudio.model.sceneTitle
@@ -585,12 +586,16 @@ internal fun Project.withMotifIn(key: String, motif: Int, part: Int): Project =
         p.withPartScene(i, key, motif).let { if (it.song[i].plays(key)) it else it.togglePartTrack(i, key) }
     }
 
+/** Track [key]'s name; the first instrument track too, which [liveColumnName] says « inst:0 ». */
+private fun RhythmViewModel.motifTrackName(key: String): String =
+    project.value.instrumentTracks.firstOrNull { SongPart.inst(it.id) == key }?.let { DefaultNames.shown(it.name) } ?: liveColumnName(project.value, key)
+
 /** « Réutiliser ce motif dans une autre partie »: one step back, said with « Annuler », heard from the part's next turn. */
 internal fun RhythmViewModel.reuseMotif(key: String, motif: Int, part: Int) {
     val before = project.value
     session.edit { it.withMotifIn(key, motif, part).sanitized() }
     if (project.value.song == before.song) return
-    saidDone(tr("« %1\$s » rejoue dans « %2\$s ».", liveColumnName(project.value, key), project.value.sceneTitle(part)))
+    saidDone(tr("« %1\$s » rejoue dans « %2\$s ».", motifTrackName(key), project.value.sceneTitle(part)))
     if (com.pocketstudio.engine.NativeEngine.isAvailable && transport.value.playing && sessionUi.value.songIndex >= 0) stageSongPart()
 }
 

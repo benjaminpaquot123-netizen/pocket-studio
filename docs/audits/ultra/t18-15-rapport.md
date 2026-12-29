@@ -39,11 +39,11 @@ Branche `eq/t18-15`, partie de dd0573e048. L'intégration y est fusionnée ; ell
 - Garde transverse sur b1d634a3db : verte, 48 classes, 757 tests, 0 rouge.
 - Self-test du banc sur b1d634a3db : vert, 401 verts, 0 rouge, 168 sautés.
 - Relecture neuve, trois passages : 0 bloquant, 0 grave (`t18-15-relecture.md`).
-- Pré-vol (`pre-vol.sh t18 15`, depuis l'intégration) : les refus qui restent (décisions d'autres lots, fichiers hors liste, `engine/`) viennent des bases fusionnées dans dd0573e048 et pas encore entrées ; le lot n'a touché aucun de ces fichiers.
+- Pré-vol (`pre-vol.sh t18 15`, depuis l'intégration) : les refus qui restent (décisions d'autres lots, fichiers hors liste, `engine/`) viennent des lots sur lesquels celui-ci est empilé (base dd0573e048 et fusion de `eq/c18t-57b`), pas encore entrés ; aucun commit propre au lot n'a touché ces fichiers. « gêne » de la fiche s'écrit « moyen » dans les lignes « corrige: » (mot du portail).
 - Pas joué : `:app:testDebugUnitTest` en entier (c'est la CI du paquet), le téléphone, un vrai clavier MIDI.
 
 tests: *T1815*
-fichiers: app/src/main/java/com/pocketstudio/app/help/ScreenHelp.kt, app/src/main/java/com/pocketstudio/app/remix/PadPick.kt, app/src/main/java/com/pocketstudio/app/remix/RemixScreen.kt, app/src/main/java/com/pocketstudio/app/remix/SongImportSheet.kt, app/src/main/java/com/pocketstudio/app/remix/StemBoardRouter.kt, app/src/main/java/com/pocketstudio/app/remix/WorkshopDock.kt, app/src/main/java/com/pocketstudio/app/remix/WorkshopPieceSheet.kt, app/src/main/java/com/pocketstudio/app/remix/WorkshopScreen.kt, app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmStemToLive.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmStemToPad.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootMidi.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootRemix.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootRemixOpen.kt, project-model/src/main/kotlin/com/pocketstudio/model/CutShelf.kt, project-model/src/main/resources/i18n/ar/t18_15.json, project-model/src/main/resources/i18n/de/t18_15.json, project-model/src/main/resources/i18n/en/t18_15.json, project-model/src/main/resources/i18n/es/t18_15.json, project-model/src/main/resources/i18n/hi/t18_15.json, project-model/src/main/resources/i18n/id/t18_15.json, project-model/src/main/resources/i18n/it/t18_15.json, project-model/src/main/resources/i18n/ja/t18_15.json, project-model/src/main/resources/i18n/ko/t18_15.json, project-model/src/main/resources/i18n/nl/t18_15.json, project-model/src/main/resources/i18n/pl/t18_15.json, project-model/src/main/resources/i18n/pt-BR/t18_15.json, project-model/src/main/resources/i18n/tr/t18_15.json, project-model/src/main/resources/i18n/zh-CN/t18_15.json
+fichiers: app/src/main/java/com/pocketstudio/app/help/ScreenHelp.kt, app/src/main/java/com/pocketstudio/app/remix/PadPick.kt, app/src/main/java/com/pocketstudio/app/remix/RemixScreen.kt, app/src/main/java/com/pocketstudio/app/remix/SongImportSheet.kt, app/src/main/java/com/pocketstudio/app/remix/StemBoardRouter.kt, app/src/main/java/com/pocketstudio/app/remix/WorkshopDock.kt, app/src/main/java/com/pocketstudio/app/remix/WorkshopPieceSheet.kt, app/src/main/java/com/pocketstudio/app/remix/WorkshopScreen.kt, app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmStemToLive.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmStemToPad.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootMidi.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootRemix.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootRemixOpen.kt, project-model/src/main/kotlin/com/pocketstudio/model/CutShelf.kt, project-model/src/main/resources/i18n/ar/t18_15.json, project-model/src/main/resources/i18n/de/t18_15.json, project-model/src/main/resources/i18n/en/t18_15.json, project-model/src/main/resources/i18n/es/t18_15.json, project-model/src/main/resources/i18n/hi/t18_15.json, project-model/src/main/resources/i18n/id/t18_15.json, project-model/src/main/resources/i18n/it/t18_15.json, project-model/src/main/resources/i18n/ja/t18_15.json, project-model/src/main/resources/i18n/ko/t18_15.json, project-model/src/main/resources/i18n/nl/t18_15.json, project-model/src/main/resources/i18n/pl/t18_15.json, project-model/src/main/resources/i18n/pt-BR/t18_15.json, project-model/src/main/resources/i18n/tr/t18_15.json, project-model/src/main/resources/i18n/zh-CN/t18_15.json, app/src/test/java/com/pocketstudio/app/remix/T1815ImportTest.kt, app/src/test/java/com/pocketstudio/app/remix/T1815MidiLearnTest.kt, app/src/test/java/com/pocketstudio/app/remix/T1815RemixTest.kt, app/src/test/java/com/pocketstudio/app/remix/T1815StemToLiveTest.kt, app/src/test/java/com/pocketstudio/app/remix/T1815WorkshopTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/T1815PieceSongTest.kt
 chemin: Remix, chanson du morceau qui joue, sa carte | test: T1815RemixTest#theSongPlayingInTheProjectIsStoppedFromItsCard
 chemin: Remix, « → Live », message sous la piste | test: T1815RemixTest#aTrackSentToTheLiveIsAnsweredBesideItsButton
 chemin: Remix, « → Live », pad nommé par l'appli | test: T1815StemToLiveTest#aTrackSentToTheLiveIsSaidOnTheRemixPage
@@ -64,13 +64,13 @@ chemin: Potards, « Apprendre » avec un bouton déjà pris | test: T1815MidiLea
 chemin: Atelier, choisir un pad | test: T1815WorkshopTest#thePadsToChooseAreWholeOnTheReferencePhone
 chemin: Atelier, bout posé dans un autre morceau | test: T1815WorkshopTest#insideTheAppAPiecePutInAnotherSongSaysItsNameToo
 chemin: Atelier, rester appuyé sur un bout | test: T1815WorkshopTest#aHeldPieceLiftsBeforeTheFingerMovesAndTheHelpSaysItCanBeCarried
-corrige: V2-042 | gravité: mineur
-corrige: V2-051 | gravité: mineur
-corrige: V2-058 | gravité: mineur
-corrige: V2-008 | gravité: mineur
-corrige: V2-092 | gravité: mineur
-corrige: V2-124 | gravité: mineur
-corrige: V2-048 | gravité: mineur
-corrige: C18-remix-189 | gravité: mineur
-corrige: C18-notes-20 | gravité: mineur
+corrige: V2-042 | gravité: moyen
+corrige: V2-051 | gravité: moyen
+corrige: V2-058 | gravité: moyen
+corrige: V2-008 | gravité: moyen
+corrige: V2-092 | gravité: moyen
+corrige: V2-124 | gravité: moyen
+corrige: V2-048 | gravité: moyen
+corrige: C18-remix-189 | gravité: moyen
+corrige: C18-notes-20 | gravité: moyen
 ne corrige pas: V2-060 : déjà fait, deux tests verts d'emblée

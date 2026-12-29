@@ -111,7 +111,7 @@ internal fun RhythmViewModel.cutDone(lane: Int, replaced: String) {
 internal fun RhythmViewModel.watchCutCard() {
     viewModelScope.launch {
         _remixCut.collectLatest { card ->
-            fun file() = card?.let { project.value.drums.lanes.getOrNull(it.lane)?.sample?.file }
+            fun file() = card?.let { if (it.live >= 0) project.value.live.at(it.live)?.file else project.value.drums.lanes.getOrNull(it.lane)?.sample?.file }
             if (card == null) return@collectLatest
             val own = file()
             project.first { file() != own }
@@ -122,12 +122,12 @@ internal fun RhythmViewModel.watchCutCard() {
 
 /** The last cut's start, end and fades ([remixCut]'s pad), one undo step per drag. */
 internal fun RhythmViewModel.editCutBody(key: String?, transform: (PadSample) -> PadSample) {
-    val lane = _remixCut.value?.lane ?: return
+    val lane = _remixCut.value?.lane?.takeIf { it >= 0 } ?: return
     editPadSampleOf(lane, key, transform)
 }
 
 /** Plays the last cut once, as its pad does. */
 internal fun RhythmViewModel.playCutBody() {
-    val lane = _remixCut.value?.lane ?: return
+    val lane = _remixCut.value?.lane?.takeIf { it >= 0 } ?: return
     if (NativeEngine.isAvailable) NativeEngine.triggerPad(lane, 0.9f)
 }

@@ -8,15 +8,21 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,10 +41,12 @@ import com.pocketstudio.ui.ScaledAlertDialog
 /**
  * Audit ultra round 1, n° 2: no pad is free for a piece of the song (the kit's first eight are
  * never taken unasked): the 16 pads as the drums show them, the one touched takes it (its sound
- * is replaced, « Annuler » puts it back), « Annuler » here sends nothing.
+ * is replaced, « Annuler » puts it back), « Annuler » here sends nothing. V2-058: the pads the beat
+ * plays ([LocalPlayedPads]) carry a note, said under the title.
  */
 @Composable
 fun PadPickDialog(names: List<String>, onPick: (Int) -> Unit, onDismiss: () -> Unit) {
+    val played = LocalPlayedPads.current()
     ScaledAlertDialog(
         onDismissRequest = onDismiss,
         // Audit ultra round 3, zone 1, n° 4: asked before every drum sound covered (a « free » kit pad holds a Tom médium too).
@@ -50,12 +58,17 @@ fun PadPickDialog(names: List<String>, onPick: (Int) -> Unit, onDismiss: () -> U
                     tr("Le son du pad touché est remplacé (la flèche retour le remet)."),
                     style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
                 )
+                if (played.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    PlayedMark()
+                    Text(tr("Ton rythme joue ces pads."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                }
                 for (row in 0 until 4) {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         for (col in 0 until 4) {
                             val lane = row * 4 + col
                             val name = names.getOrElse(lane) { "" }
-                            val said = tr("Pad %1\$d : %2\$s", lane + 1, name)
+                            val mine = lane in played
+                            val said = if (mine) tr("Pad %1\$d : %2\$s, joué par ton rythme", lane + 1, name) else tr("Pad %1\$d : %2\$s", lane + 1, name)
                             Column(
                                 Modifier.weight(1f).heightIn(min = 52.dp).clip(RoundedCornerShape(10.dp))
                                     .background(DrumKitInfo.colors[lane].copy(alpha = 0.28f))
@@ -65,7 +78,10 @@ fun PadPickDialog(names: List<String>, onPick: (Int) -> Unit, onDismiss: () -> U
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.Center,
                             ) {
-                                Text("${lane + 1}", style = MaterialTheme.typography.labelLarge, color = Neon.TextPrimary)
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text("${lane + 1}", style = MaterialTheme.typography.labelLarge, color = Neon.TextPrimary)
+                                    if (mine) PlayedMark(Modifier.testTag("pad_pick_played_$lane"))
+                                }
                                 Text(
                                     name, style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary,
                                     maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
@@ -83,10 +99,20 @@ fun PadPickDialog(names: List<String>, onPick: (Int) -> Unit, onDismiss: () -> U
     )
 }
 
+/** V2-058: the pads the open song's beat plays, for a pad choice shown by a page that does not know the song. */
+val LocalPlayedPads = staticCompositionLocalOf<() -> Set<Int>> { { emptySet() } }
+
+/** The note on a pad the beat plays (the pad's own words say it to TalkBack). */
+@Composable
+private fun PlayedMark(modifier: Modifier = Modifier) =
+    Icon(Icons.Filled.MusicNote, contentDescription = null, tint = Neon.Acid, modifier = modifier.size(14.dp))
+
 /** The board's question ([StemBoardState.pick]), wherever the board's pieces are sent from. */
 @Composable
 fun PadPickHost(state: StemBoardState, actions: StemBoardActions) {
-    state.pick?.let { pick -> PadPickDialog(pick.names, actions::pickPad, actions::dismissPick) }
+    state.pick?.let { pick ->
+        CompositionLocalProvider(LocalPlayedPads provides { actions.router()?.playedPads().orEmpty() }) { PadPickDialog(pick.names, actions::pickPad, actions::dismissPick) }
+    }
 }
 
 /**

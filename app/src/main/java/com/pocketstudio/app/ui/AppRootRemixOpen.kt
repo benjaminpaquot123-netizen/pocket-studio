@@ -92,6 +92,11 @@ internal fun RemixOpening(shell: Shell) {
                 if (songImportFromHome) remixHomeAgain = true
                 songImportFromHome = false
             },
+            // V2-092: from the song's own Remix page only (the home screen's just asked which song it goes into).
+            toNew = {
+                songImport = null
+                makeSongWith(shell, set, heard)
+            }.takeIf { !songImportFromHome },
         )
     }
     // A song separated from « Que veux-tu faire ? » for this project (« Dans un projet existant »): in its Remix now.
@@ -110,6 +115,17 @@ internal fun RemixOpening(shell: Shell) {
     }
 }
 
+/** V2-092: a new song made with [set], as the home Remix page makes one, opened on its Remix; the open song is kept. */
+private fun makeSongWith(shell: Shell, set: com.pocketstudio.app.remix.StemSet, heard: List<Boolean>?) {
+    val made = com.pocketstudio.app.remix.RemixFromHome.projectFor(set, com.pocketstudio.app.remix.RemixWay.Build, heard)
+    shell.projectsVm.create(made, emptyMap()) { id ->
+        shell.launch.settled()
+        shell.openRemix()  // kept across the rebuild the new project brings
+        shell.tabAskedState.value = true
+        shell.openProject(id)
+    }
+}
+
 /** What the project took from the song put in it, for « Morceau calé : … ». */
 internal fun fittedTo(info: com.pocketstudio.app.remix.SongInfo, choice: com.pocketstudio.model.SongImport): List<String> =
-    listOfNotNull(info.bpm.takeIf { it > 0 }?.let { "%.0f BPM".format(it) }, info.keyLabel)
+    listOfNotNull(info.bpm.takeIf { it > 0 }?.let { "%.0f BPM".format(it) }, info.keyLabel.takeIf { choice.setKey })

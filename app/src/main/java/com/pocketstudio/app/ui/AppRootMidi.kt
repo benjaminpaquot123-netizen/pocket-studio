@@ -145,5 +145,5 @@ internal fun PadLearningEnds(shell: Shell) {
 
 /** A controller's knob, fader or button moved: [taken] by the notes' own use of it (pedal, wheel), else to the [knobs]. */
 internal fun routeControl(learning: Boolean, taken: () -> Boolean, knobs: () -> Unit) {
-    if (!taken()) knobs()
+    if (learning || !taken()) knobs()
 }

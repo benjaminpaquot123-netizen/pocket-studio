@@ -83,7 +83,7 @@ fun rememberPiecesFolder(actions: StemBoardActions, tag: String, put: (StemSelec
     val shelf by store.shelf.collectAsState()
     val songs = shelf.songs.filter { it.pieces.isNotEmpty() }.sortedByDescending { it.updatedAt }
     val count = songs.sumOf { it.pieces.size }
-    val openSong = (actions as? OpenSong)?.openSong()
+    val openSong = actions.router()?.openSong()
     if (count <= 0) return null
     return PiecesFolderUi(count) {
         val work by actions.state.collectAsState()

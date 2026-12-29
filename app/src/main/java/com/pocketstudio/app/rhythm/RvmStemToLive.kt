@@ -5,8 +5,10 @@ import com.pocketstudio.app.audio.AudioDecoder
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.RhythmViewModel.Companion.STEM_LABELS
+import com.pocketstudio.app.rhythm.RhythmViewModel.RemixCut
 import com.pocketstudio.app.rhythm.RhythmViewModel.UserMessage
 import com.pocketstudio.engine.OfflineExport
+import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.LivePads
 import com.pocketstudio.model.i18n.tr
 import kotlinx.coroutines.Dispatchers
@@ -33,6 +35,7 @@ internal fun RhythmViewModel.stemToLiveBody(stem: Int, bars: Int) {
     }
     val label = tr(STEM_LABELS.getOrElse(stem) { "Piste" })
     if (project.value.live.size <= pad) setLiveSize(LivePads.SIZES.first { it > pad })
+    _remixCut.value = null
     _sampleTask.value = SampleTask.Busy(tr("%1\$s vers le pad live %2\$d…", label, pad + 1), false)
     viewModelScope.launch {
         try {
@@ -41,9 +44,13 @@ internal fun RhythmViewModel.stemToLiveBody(stem: Int, bars: Int) {
             // C18-remix-94: the way of the stem board, so the loop follows the project's tempo wherever it is sent from.
             stemBoardHost.putOnLivePad(
                 Pcm(audio, 2, OfflineExport.SAMPLE_RATE),
-                com.pocketstudio.model.DefaultNames.stemPad(STEM_LABELS.getOrElse(stem) { "Piste" }, r.name),  // French, shown translated
+                DefaultNames.stemPad(STEM_LABELS.getOrElse(stem) { "Piste" }, r.name),  // French, shown translated
                 pad, r.songBpm,
             )
+            // V2-051: said on the Remix page too, beside the button touched.
+            project.value.live.at(pad)?.let {
+                _remixCut.value = RemixCut(-1, tr("« %1\$s » est sur le pad live %2\$d.", DefaultNames.shownSample(it.name), pad + 1), live = pad)
+            }
             _sampleTask.value = SampleTask.Idle
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e

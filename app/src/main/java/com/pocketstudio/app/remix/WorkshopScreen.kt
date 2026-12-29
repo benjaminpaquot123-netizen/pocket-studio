@@ -129,7 +129,7 @@ fun WorkshopScreen(
     /** X3: the half sheet over the song (« Mes bouts »): no search, no filters, ✕ to put it away. */
     half: Boolean = false,
     /** V2-124: the song open behind the workshop; null from the home, where no song is. */
-    openSong: PieceSong? = (actions as? OpenSong)?.openSong(),
+    openSong: PieceSong? = actions.router()?.openSong(),
 ) {
     // C18-remix-34: the button that stops the piece leaves with the page, so the piece stops too.
     val leave = {

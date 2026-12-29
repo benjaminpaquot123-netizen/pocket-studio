@@ -48,11 +48,6 @@ interface StemSource {
 /** One cut for a drum pad: [pcm] onto pad [lane] (0..15), named [name] (French, shown translated). */
 class PadCut(val lane: Int, val pcm: Pcm, val name: String)
 
-/** V2-124: the song open now, for the places a piece serves in: those of another song say its name. */
-interface OpenSong {
-    fun openSong(): com.pocketstudio.model.PieceSong
-}
-
 /**
  * What [StemBoardRouter] needs of the app (the drum machine's ViewModel in the app, a stand-in in
  * the tests). Every « put » is one undo step and never changes the project's tempo nor its key.
@@ -149,11 +144,18 @@ class StemBoardRouter(
     private val host: StemBoardHost,
     private val edits: StemEdits,
     private val player: GuideListenPlayer,
-) : StemBoardActions, OpenSong {
+) : StemBoardActions {
     /** The open project's identity ("" when nothing gives it, as in the tests). */
     internal var songId: String = ""
 
-    override fun openSong() = com.pocketstudio.model.PieceSong(songId, host.project().name)
+    /** The open song, as a piece put in it keeps it (V2-124). */
+    fun openSong() = com.pocketstudio.model.PieceSong(songId, host.project().name)
+
+    /** V2-058: the drum pads the open song's beat plays, in any of its parts. */
+    internal fun playedPads(): Set<Int> = host.project().let { p ->
+        val beats = p.scenes.filterIndexed { i, _ -> i != p.scene }.map { it.drums } + p.drums
+        beats.flatMapTo(HashSet()) { d -> d.lanes.indices.filter { d.lanes[it].hits.isNotEmpty() } }
+    }
 
     private val _state = MutableStateFlow(StemBoardState())
     override val state: StateFlow<StemBoardState> = _state.asStateFlow()

@@ -48,9 +48,9 @@ Sur l'appli non modifiée (premiers rouges) : 29 tests neufs joués, 15 rouges, 
 
 ## Vérifications
 - Au dernier code : `:project-model:test` en entier, une cinquantaine de classes voisines et les tests du lot : 2797 joués, 0 rouge, 2 sautés.
-- À `c2cc6867ec`, non rejoués depuis : six classes `CaptureMatrix*`, `SpacesTest`, `*TracksTest`, `*TrackSheet*`, `*StarterWizard*`, `*WizardAcid*`, `C18t23PisteLieeTest` : 0 rouge.
+- Au dernier code : six classes `CaptureMatrix*`, `SpacesTest`, `*TracksTest`, `*TrackSheet*`, `*StarterWizard*`, `*WizardAcid*`, `C18t23PisteLieeTest` : 550 joués, 0 rouge.
 - `garde-transverse.sh` : VERT, 48 classes, 757 tests (14 min), sur `6db1261365`.
-- `selftest.sh` : joué sur le commit de ce rapport, résultat ajouté ensuite.
+- `selftest.sh` : vert sur `770be76d4e` (seuls des textes ont changé depuis) : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, tous connus.
 
 ## Tests
 tests: *RepRestesMix*Test *LevelWordsTest *Tour7MixEntryAboveGuideTest

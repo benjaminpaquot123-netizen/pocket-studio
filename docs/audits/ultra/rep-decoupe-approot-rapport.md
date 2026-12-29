@@ -22,9 +22,9 @@ Lot technique : rien ne change pour l'utilisateur, sauf la réparation du test r
 
 | Mesure (`javap`, classes debug, taille du code de la méthode) | Avant | Après |
 |---|---|---|
-| `AppRoot()` | 64 018 octets | 1 586 octets |
-| plus gros morceau tiré d'elle (contenu des onglets avant ; onglet Rythme après) | 29 412 octets | 8 830 octets |
-| marge avant la limite de 65 535 octets par méthode | 1 517 octets | 63 949 octets |
+| `AppRoot()` | 64 018 octets | 1 642 octets |
+| plus gros morceau tiré d'elle (contenu des onglets avant ; onglet Rythme après) | 29 412 octets | 10 080 octets |
+| marge avant la limite de 65 535 octets par méthode | 1 517 octets | 63 893 octets |
 
 Ce qu'il faut savoir pour écrire dans ces fichiers :
 - `AppRootShell.kt` porte les noms que les morceaux partagent. Un morceau commence par les reprendre (`val tab by shell.tabState`), jusqu'au repère `// --- as it was in AppRoot()` ; ensuite, c'est le code d'avant, mot pour mot.

@@ -366,6 +366,8 @@ class ShelfBrowserActions(
     val toggleFavorite: (SoundOption) -> Unit = {},
     /** A ✕ on the sounds it may remove (null: none), e.g. a kept synth sound. */
     val remove: ((SoundOption) -> Unit)? = null,
+    /** C18-rythme-380: a result of the search chosen, where it is not the same as a sound chosen in its folder; null: [choose]. */
+    val chooseResult: ((SoundOption) -> Unit)? = null,
 )
 
 /**
@@ -453,7 +455,8 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
                         val hits = remember(query, ui.search) { ui.search.invoke(query.trim()).take(60) }
                         if (hits.isEmpty()) Text(if (ui.morePacks) tr("Aucun son trouvé : essaie un autre mot, ou télécharge d'autres packs ci-dessous.") else tr("Aucun son trouvé : essaie un autre mot."),
                             style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
-                        Sounds(hits, ui, actions, favoriteKeys, "${ui.tag}_result")
+                        val fromSearch = ShelfBrowserActions(actions.preview, actions.chooseResult ?: actions.choose, actions.toggleFavorite, actions.remove)
+                        Sounds(hits, ui, fromSearch, favoriteKeys, "${ui.tag}_result")
                         ui.searchMore?.invoke(query.trim())
                     }
                     here.isEmpty() -> {

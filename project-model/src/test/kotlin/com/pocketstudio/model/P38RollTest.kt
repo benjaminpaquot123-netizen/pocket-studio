@@ -25,4 +25,7 @@ class P38RollTest {
         assertEquals(listOf(0, 8), kick(0, 12, 18, 192))
         assertEquals(listOf(0, 8), kick(0, 6, 18, 192))
     }
+
+    /** The hit of the next step is not the roll's last one. */
+    @Test fun aRollLeavesTheNextStepItsHit() = assertEquals(listOf(1, 2), kick(27, 29, 32, 34, 37, 40, 42, 45, 48))
 }

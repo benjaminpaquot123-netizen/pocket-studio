@@ -1,6 +1,7 @@
 #include "AudioTracks.h"
 
 #include <cmath>
+#include <cstdlib>
 
 namespace ps {
 
@@ -38,16 +39,16 @@ int markedSeconds(const Sample& s) {
     return std::fabs(seconds - static_cast<float>(whole)) < 0.001f ? whole : 0;
 }
 
-// Whether what is left of `s` past the song's end is a frozen track's tail: « Geler la piste » leaves a whole number of
-// seconds there, eight at most, and past the first one its end says how many (markedSeconds): neither a recording nor a
-// song made shorter since passes for one (P-33, S-86-8). The song ends inside a block (256 frames at most), all of it
-// still to play here.
-// A clip moved by `offset` frames has that much more left.
-bool frozenTail(const Sample& s, int64_t pos, int offset, int declick) {
+// Whether what is left of `s` past the song's end is a frozen track's tail (P-33, S-86-8). « Geler la piste » says at the
+// end of the sound how many seconds it left there (markedSeconds): half a second around that many, wherever the clip
+// starts (cut at its start, the rest of the cut is in `offset`); a song made shorter since is a bar away at least.
+// A sound frozen before that has no mark: one second, from the song's start. The song ends inside a block (256 frames at
+// most), all of it still to play here. A clip moved by `offset` frames has that much more left.
+bool frozenTail(const Sample& s, int64_t pos, int start, int offset, int declick) {
     const int64_t second = int64_t{declick} * 200;  // the declick lasts 5 ms
-    const int64_t left = s.frames() - pos - offset, seconds = (left + 64) / second;
-    if (seconds < 1 || seconds > 8 || left - seconds * second > 256 + 64) return false;
-    return seconds == 1 || markedSeconds(s) == seconds;
+    const int64_t left = s.frames() - pos - offset;
+    if (const int seconds = markedSeconds(s)) return std::llabs(left - seconds * second) < second / 2;
+    return start == 0 && left >= second - 64 && left <= second + 256 + 64;
 }
 }  // namespace
 
@@ -259,7 +260,7 @@ void AudioTracks::stop(bool songEnds) {
     for (auto& t : tracks_) {
         // A frozen track's last note goes on to its end, as the live track does; a recording that runs on past the song is
         // cut there. One already ringing goes on (the app says « stop » in its turn).
-        const bool tail = songEnds && t.song && t.voice.sample && (t.ringing || (t.on && t.start == 0 && frozenTail(*t.voice.sample, t.voice.pos, t.offset, declick_)));
+        const bool tail = songEnds && t.song && t.voice.sample && (t.ringing || (t.on && frozenTail(*t.voice.sample, t.voice.pos, t.start, t.offset, declick_)));
         // The passes already fading go on to their end: cut, the one that just started over clicked.
         t.ringing = tail;
         if (!tail) letGo(t.voice, declick_);

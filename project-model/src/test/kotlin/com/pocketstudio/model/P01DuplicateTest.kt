@@ -20,6 +20,15 @@ class P01DuplicateTest {
         assertEquals("each note keeps its place in its bar", listOf(28, 36), starts(NoteEdits.duplicate(NoteClip(steps = 64, notes = short), short.toSet(), bar)))
     }
 
+    /** Fresh review: a last note held long over the bar line is not cut by the copy: it waits for the next bar. */
+    @Test
+    fun aLongNoteHeldAtTheEndKeepsItsLength() {
+        val phrase = listOf(Note(8 * t, 4 * t, 60), Note(20 * t, 12 * t, 60))
+        val r = NoteEdits.duplicate(NoteClip(steps = 64, notes = phrase), phrase.toSet(), bar)
+        assertEquals("the phrase itself", phrase, r.clip.notes.filter { it.start < 32 * t }.sortedBy { it.start }.map { it.copy(played = null) })
+        assertEquals("less than a bar between the two", listOf(40, 52), starts(r))
+    }
+
     /** The bars chosen by their numbers stay whole bars: two of them, two bars later. */
     @Test
     fun barsChosenByTheirNumbersStillMoveAsBars() {

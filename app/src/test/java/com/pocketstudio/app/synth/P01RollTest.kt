@@ -86,6 +86,7 @@ class P01RollTest {
     private var harmony by mutableStateOf(Harmony())
     private var hints by mutableStateOf<List<Note>>(emptyList())
     private var away by mutableStateOf(false)
+    private var track by mutableStateOf<String?>(null)
     private val density get() = compose.density.density
 
     private val actions = PianoRollActions(
@@ -130,7 +131,7 @@ class P01RollTest {
                 CompositionLocalProvider(LocalSpots provides spots) {
                     if (!away) pages.SaveableStateProvider("synth") {
                         Column(Modifier.fillMaxSize().padding(top = 56.dp, bottom = 120.dp)) {
-                            SynthScreen(Project().synth, 4, SynthActions(), notes = NotesUi(clip, emptyList(), -1, actions, harmony, hints = hints), startWithNotes = true)
+                            SynthScreen(Project().synth, 4, SynthActions(), notes = NotesUi(clip, emptyList(), -1, actions, harmony, hints = hints, trackName = track), startWithNotes = true)
                         }
                     }
                 }
@@ -186,6 +187,17 @@ class P01RollTest {
         assertRowsInSight(pitches)
     }
 
+    /** Fresh review, R-10-toutvoir: notes very far apart: the last row is not pushed out by rounding the rows up. */
+    @Test
+    fun toutVoirCutsNoNoteVeryFarApart() {
+        val pitches = listOf(36, 60, 93)
+        clip = NoteClip(16, pitches.mapIndexed { i, p -> Note(i * 4 * t, 2 * t, p) })
+        screen()
+        compose.onNodeWithTag("roll_fit").performClick()
+        idle()
+        assertRowsInSight(pitches)
+    }
+
     /** R-10-bas: « Je reviens sur « Grille des notes » : même mes notes les plus graves sont au-dessus du bord. » */
     @Test
     fun myLowestNotesAreAboveTheEdgeWhenIComeBack() {
@@ -198,6 +210,19 @@ class P01RollTest {
         away = false
         idle()
         shot("bas")
+        assertRowsInSight(pitches)
+    }
+
+    /** Fresh review, R-10-bas: the grid already shown, another track's low notes are above the edge too. */
+    @Test
+    fun anotherTracksLowNotesAreAboveTheEdge() {
+        clip = NoteClip(16, listOf(Note(0, 2 * t, 72)))
+        track = "Un"
+        screen()
+        val pitches = listOf(24, 25, 26, 27)
+        clip = NoteClip(16, pitches.mapIndexed { i, p -> Note(i * 4 * t, 2 * t, p) })
+        track = "Deux"
+        idle()
         assertRowsInSight(pitches)
     }
 
@@ -317,6 +342,24 @@ class P01RollTest {
         idle()
         assertEquals("witness: the loop", 16, clip.steps)
         assertHiddenSaid(1)
+    }
+
+    /** Fresh review, V2-376: one « + » that does not bring them all back says how many still wait. */
+    @Test
+    fun oneMoreBarSaysWhatIsStillHidden() {
+        clip = NoteClip(64, listOf(Note(0, 2 * t, 72), Note(20 * t, 2 * t, 74), Note(52 * t, 2 * t, 76)))
+        roll()
+        compose.onNodeWithTag("loop_bars", useUnmergedTree = true).performScrollTo().performClick()
+        idle()
+        compose.onNodeWithTag("loop_bars_1", useUnmergedTree = true).performClick()
+        idle()
+        assertHiddenSaid(2)
+        click("loop_plus")
+        assertHiddenSaid(1)
+        click("loop_plus")
+        click("loop_plus")
+        assertEquals("witness: the loop", 64, clip.steps)
+        assertTrue(words(), "cachée" !in words())
     }
 
     /** V2-376, the other way: nothing hidden, nothing said. */

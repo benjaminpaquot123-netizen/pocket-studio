@@ -62,13 +62,13 @@ corrige: D2 | gravité: moyen | rejeu: PaquetsTest#everyOrderSaysWhatToDoWithNam
 corrige: S3 | gravité: mineur | rejeu: PaquetsEcranTest#oneButtonAsksForWhatIsMissing
 corrige: S4 | gravité: mineur | rejeu: PaquetsEcranTest#oneCheckIsNotSaidAsMany
 corrige: S5 | gravité: moyen | rejeu: CheckApkTest#theNewHomeGoesThrough
-corrige: T1 | gravité: moyen | rejeu: PaquetsTest#everyOrderSaysWhatToDoWithNamesTheAppHas
 corrige: T2 | gravité: moyen | rejeu: PaquetsEcranTest#aWindowTakesNoTouchAsItOpens
 corrige: T3 | gravité: mineur | rejeu: PaquetsEcranTest#aFingerDownSinceTheCheckBeforeAnswersNothing
+corrige: T4 | gravité: mineur | rejeu: PaquetsEcranTest#aTouchBesideAWindowLeavesItOpen
 
-T1 à T3 viennent de la relecture des retours de la simulation. T1 : CMA-11 (« Tes bouts » n'apparaît qu'après « Coupes : » puis « Phrases »), LP-62 (« Clavier MIDI ») et CMA-91 (« Partager », en bas). T2 : les fenêtres suivent la même règle qu'un écran, en s'ouvrant comme en se fermant. T3 : un doigt posé sur l'écran d'avant ne répond à rien.
+T1 à T4 viennent de la relecture des retours de la simulation. T1, tenté (aucun test ne le prouve) : CMA-11 (« Tes bouts » n'apparaît qu'après le menu aux ciseaux puis « Phrases » ; « Coupes : » n'est dit qu'à TalkBack), LP-62 (« Clavier MIDI ») et CMA-91 (« Partager », en bas). T2 : les fenêtres suivent la même règle qu'un écran, en s'ouvrant comme en se fermant. T3 : un doigt posé sur l'écran d'avant ne répond à rien. T4 : un toucher à côté d'une fenêtre ne la referme plus.
 
-Le test de T1 prouve que chaque nom existe dans l'appli, pas que le chemin est le bon : les chemins sont vérifiés à la lecture du code, il n'était pas rouge avant. Sans le délai d'une demi-seconde, ✅, ❌ et « Passer » rougissent chacun (essai fait puis retiré).
+`PaquetsTest#everyOrderSaysWhatToDoWithNamesTheAppHas` prouve que chaque nom existe dans le code de l'appli, pas qu'il se voit à l'écran ni que le chemin est le bon : cela est vérifié à la lecture. CMA-91 vaut pour un téléphone tenu droit ; couché, « Partager » est une icône en haut. Sans le délai d'une demi-seconde, ✅, ❌ et « Passer » rougissent chacun (essai fait puis retiré).
 
 - D1 : chaque nouvel écran ignore les touchers pendant une demi-seconde. Les tests joués en vrai double toucher l'étaient sur ✅, ❌ et « Passer ».
 - D2 : 10 consignes réécrites (CMA-11, 16, 17, 37, 39, 47, 75, 91, 99 et LP-62). `recette.hi.json` n'a pas bougé : `recette.json` et lui ne contiennent aucune de ces consignes (seulement tel-10 à tel-20).

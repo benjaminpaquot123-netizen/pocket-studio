@@ -58,6 +58,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -253,7 +254,7 @@ private fun Modifier.unToucherParEcran(ecran: Any): Modifier {
     }
 }
 
-/** A window over the home, under the same rule as a screen; [bouge]: it opens, or it closes. */
+/** A window over the home, under the same rule as a screen; its buttons or « Retour » shut it, never a touch beside it. [bouge]: it opens, or it closes. */
 @Composable
 private fun Fenetre(
     bouge: () -> Unit, fermer: () -> Unit, titre: String, confirmer: @Composable () -> Unit,
@@ -265,7 +266,7 @@ private fun Fenetre(
     }
     AlertDialog(
         onDismissRequest = fermer, title = { Text(titre) }, text = texte, confirmButton = confirmer, dismissButton = renoncer,
-        modifier = Modifier.unToucherParEcran(titre),
+        modifier = Modifier.unToucherParEcran(titre), properties = DialogProperties(dismissOnClickOutside = false),
     )
 }
 

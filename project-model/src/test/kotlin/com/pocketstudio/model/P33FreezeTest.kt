@@ -60,7 +60,7 @@ class P33FreezeTest {
         for (ch in 1..2) for ((ring, seconds) in listOf(0 to 1, 50 to 1, 150 to 2, 200 to 3, 800 to 8)) {
             val out = Freeze.withoutSilence(rendered(1000, ring, ch), 1000, ch, 100)
             assertEquals("$ch, $ring", (1000 + seconds * 100) * ch, out.size)
-            assertEquals("$ch, $ring", 0f, out.last(), 0f)
+            for (c in 1..ch) assertEquals("$ch, $ring: the engine knows the tail by it", seconds / 1048576f, out[out.size - c], 0f)
             if (seconds < 8) for (i in 0 until (1000 + ring) * ch) assertEquals("$ch, $ring, $i", 0.5f, out[i], 0f)
         }
     }
@@ -72,7 +72,7 @@ class P33FreezeTest {
             val whole = rendered(6100, ring, 1)
             val out = Freeze.withoutSilence(whole, 6100, 1, 100)
             assertSame("$ring", whole, out)
-            assertEquals("$ring", 0f, out.last(), 0f)
+            assertEquals("$ring", 8 / 1048576f, out.last(), 0f)
         }
     }
 }

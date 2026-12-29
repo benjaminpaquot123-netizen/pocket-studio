@@ -36,9 +36,14 @@ class P33MoteurTest {
         for (n in listOf(23999, 23998)) assertTrue("$n: ${of("loop_seam_$n")}", of("loop_seam_$n") < 0.01)
     }
 
-    /** What « Geler la piste » leaves after the song: a whole number of seconds, eight at most, ended in silence past the first. */
+    /** What « Geler la piste » leaves after the song: a whole number of seconds, eight at most, told by its last value. */
     @Test fun aFrozenTracksLongTailRingsOnAfterTheSong() {
         for (left in listOf(48000, 96000, 384000)) assertEquals("$left", 1.0, of("song_end_$left"), 0.0)
+    }
+
+    /** Frozen, then the song made shorter: the bars taken off never come back after its end. */
+    @Test fun aSongMadeShorterAfterTheFreezeStopsAtItsEnd() {
+        for (left in listOf(96000, 144000, 384000)) assertEquals("$left", 0.0, of("song_end_shorter_$left"), 0.0)
     }
 
     /** « Décaler » moves its end too, by 300 ms at most. */
@@ -49,6 +54,7 @@ class P33MoteurTest {
     @Test fun anOrdinaryRecordingStopsWithTheSong() {
         for (left in listOf(12000, 30000, 57600, 140000, 432000)) assertEquals("$left", 0.0, of("song_end_$left"), 0.0)
         assertEquals("one that starts after the song does", 0.0, of("song_end_late"), 0.0)
+        assertEquals("one that ends in silence after whole seconds", 0.0, of("song_end_quiet"), 0.0)
         assertEquals("one still singing whole seconds after the song", 0.0, of("song_end_loud"), 0.0)
     }
 
@@ -151,6 +157,11 @@ class P33MoteurTest {
             }
             return v;
         }
+        // As « Geler la piste » ends a sound that goes on `seconds` after the song (Freeze.withoutSilence).
+        void frozen(V& d, int seconds) {
+            std::fill(d.end() - 480, d.end(), 0.0f);
+            d.back() = float(seconds) / 1048576.0f;
+        }
         int main() {
             double w = 0;
             // A few frames after the new start, the file itself beginning there or the room's noise before it.
@@ -212,8 +223,7 @@ class P33MoteurTest {
             // The song's end: song of 8 steps; what is left of the clip then rings on, or is cut.
             for (int left : {48000, 96000, 384000, 12000, 30000, 57600, 140000, 432000}) {
                 V d(48000 + left, 0.3f);
-                // « Geler la piste » ends a tail of several seconds in silence.
-                if (left > R && left % R == 0) std::fill(d.end() - 480, d.end(), 0.0f);
+                if (left > R && left % R == 0) frozen(d, left / R);
                 Rig g(d, true, 0, 0, 0);
                 g.steps(0, 8);
                 g.a.stop(true);
@@ -225,12 +235,23 @@ class P33MoteurTest {
             }
             for (int by : {-14400, -240, 480, 14400}) {  // a frozen track moved
                 V d(48000 + 2 * R, 0.3f);
-                std::fill(d.end() - 480, d.end(), 0.0f);
+                frozen(d, 2);
                 Rig g(d, true, 0, by, 0);
                 g.steps(0, 8);
                 g.a.stop(true);
                 g.free(2000);
                 std::printf("song_end_moved_%d %d\n", by, int(g.a.playing(0)));
+            }
+            for (int left : {96000, 144000, 384000, 0}) {  // frozen with a second after the song, made shorter since; 0: a recording
+                V d(48000 + (left > 0 ? left : 96000), 0.3f);
+                frozen(d, 1);
+                if (left == 0) d.back() = 0.0f;
+                Rig g(d, true, 0, 0, 0);
+                g.steps(0, 8);
+                g.a.stop(true);
+                g.free(2000);
+                if (left > 0) std::printf("song_end_shorter_%d %d\n", left, int(g.a.playing(0)));
+                else std::printf("song_end_quiet %d\n", int(g.a.playing(0)));
             }
             {   // a recording that goes on for whole seconds by chance, still singing at its end
                 Rig g(V(48000 + 96000, 0.3f), true, 0, 0, 0);

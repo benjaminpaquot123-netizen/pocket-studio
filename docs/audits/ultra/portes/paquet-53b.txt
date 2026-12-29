@@ -96,3 +96,13 @@ filtre: c18t 89 *C18t89VersionDuringTakeTest
 filtre: c18t 89 *C18t89KeptAcidTest
 filtre: c18t 89 *C18t89MelodyOnTrackOneTest
 filtre: c18t 89 *C18t89LimitsTest
+zone: c18t 83 d154ba14d72509f1326d0e5ff1d4a4bdfdae3457
+filtre: c18t 83 C18t83DepuisPriseTest
+filtre: c18t 83 C18t83QuitteTest
+filtre: c18t 83 C18t83OublisTest
+filtre: c18t 83 C18t83DrapeauxTest
+filtre: c18t 83 C18t83MorceauSeulTest
+filtre: c18t 83 C18t83DepartMorceauTest
+filtre: c18t 83 C18t83CaseAttenteTest
+filtre: c18t 83 C18t83PriseDecompteTest
+filtre: c18t 83 C18t83PartieAttendueTest

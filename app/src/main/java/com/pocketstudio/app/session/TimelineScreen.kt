@@ -123,6 +123,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -300,6 +301,8 @@ private val BAND_H = 30.dp
 private val BARS_H = 24.dp
 private val RULER_H = BAND_H + BARS_H
 internal val ROW_MIN = 56.dp
+/** The floating zoom, lying along the grid's bottom, with its margins. */
+private val ZOOM_ROOM = 74.dp
 internal val ROW_MAX = 132.dp
 internal val ROW_TALL_MIN = 96.dp
 internal val ROW_TALL_MAX = 200.dp
@@ -722,7 +725,10 @@ fun TimelineScreen(
         // V2-153: upright, the zoom lies along the grid's bottom; a grid cut short (the Guide open) has no line to
         // spare for it, so it goes on the tool line.
         val floatingRoom = com.pocketstudio.app.remix.LocalFloatingRoom.current
-        val zoomOnLine = !landscape && maxHeight < (if (embedded) 52.dp else 108.dp) + RULER_H + ROW_MIN * 3 + 74.dp + floatingRoom
+        var underH by remember { mutableStateOf(0.dp) }
+        val chrome = if (embedded) 52.dp else 108.dp + (if (immersive) 0.dp else underH)
+        val zoomOnLine = !landscape && maxHeight < chrome + RULER_H + ROW_MIN * 3 + ZOOM_ROOM + floatingRoom
+        val zoomFloats = !landscape && !zoomOnLine
         val setLoop: (IntRange?) -> Unit = { gestureSaid = if (it != null) gestureSaid + 1 else 0; actions.setLoop(it) }
         val zoom: @Composable () -> Unit = { ZoomIcons(view, scroller, p.songBars, minPx, maxPx, zoomAnchor) }
         val tools: @Composable (Modifier, Boolean) -> Unit = { m, withHelp ->
@@ -759,7 +765,10 @@ fun TimelineScreen(
                 tools(Modifier.fillMaxWidth().background(lerp(Neon.Surface, Color.Black, 0.18f)), true)
             }
             // Full screen is for the clips: the strip gives way there.
-            if (under != null && !immersive && !embedded) under()
+            if (under != null && !immersive && !embedded) {
+                val density = LocalDensity.current
+                Column(Modifier.onSizeChanged { underH = with(density) { it.height.toDp() } }) { under() }
+            }
             copySaid?.takeIf { it.first == p.song.size }?.let { (_, text) ->
                 Text(
                     text, style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary,
@@ -783,8 +792,8 @@ fun TimelineScreen(
                 return@Column
             }
             Box(Modifier.fillMaxWidth().weight(1f)) {
-                TimelineBody(ui, actions, view, scroller, showLanes, tallRows, headerW, minPx, maxPx, roomy, Modifier.fillMaxSize())
-                if (!landscape && !zoomOnLine) {
+                TimelineBody(ui, actions, view, scroller, showLanes, tallRows, headerW, minPx, maxPx, roomy, if (zoomFloats) ZOOM_ROOM + floatingRoom else 0.dp, Modifier.fillMaxSize())
+                if (zoomFloats) {
                     // Narrow: the zoom floats over the grid's corner, always in reach (on its right in
                     // Arabic too: the grid stays left to right, its track names on the left), lying down over
                     // one line (upright it hid three tracks, V2-153).
@@ -1056,7 +1065,7 @@ private fun timelinePalette(): TimelinePalette {
 @Composable
 private fun TimelineBody(
     ui: TimelineUi, actions: TimelineActions, view: TimelineView, scroller: TimelineScroller, showLanes: Boolean, tall: Boolean,
-    headerW: Dp, minPx: Float, maxPx: Float, roomy: Boolean, modifier: Modifier,
+    headerW: Dp, minPx: Float, maxPx: Float, roomy: Boolean, zoomRoom: Dp, modifier: Modifier,
 ) = com.pocketstudio.ui.LeftToRight {
     val p = ui.project
     val spans = remember(p) { p.partSpans }
@@ -1073,7 +1082,9 @@ private fun TimelineBody(
     val colors = timelinePalette()
     val density = LocalDensity.current
     BoxWithConstraints(modifier) {
-        val rowH = timelineRowHeight(maxHeight - RULER_H - 2.dp, lines.count { it.row != null }, lines.count { it.lane != null }, tall, roomy)
+        val tracks = lines.count { it.row != null }
+        // V2-153: three tracks or fewer stretch down to the floating zoom, not under it.
+        val rowH = timelineRowHeight(maxHeight - RULER_H - 2.dp - (if (tracks <= 3) zoomRoom else 0.dp), tracks, lines.count { it.lane != null }, tall, roomy)
         val lineHeights = remember(lines, rowH, density) { FloatArray(lines.size) { with(density) { lines[it].height(rowH).toPx() } } }
         val lineTops = remember(lineHeights) { FloatArray(lineHeights.size).also { t -> for (i in 1 until t.size) t[i] = t[i - 1] + lineHeights[i - 1] } }
         val totalHeight = lines.fold(0.dp) { a, l -> a + l.height(rowH) }

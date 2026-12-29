@@ -141,7 +141,9 @@ internal fun RhythmViewModel.newSongPartBody(copy: Boolean, at: Int?) {
     // Lot 6, U28 (seat F a #8): no song yet, the part shown loops alone: it becomes the song's first part, the new
     // one comes after it (B alone, then « + A » after it, was the song the other way round). An empty part stays out.
     // V2-014: every other part written comes along, in the parts' order (A was left out of « B, C »).
-    val written = if (p.song.isEmpty()) p.allScenes.indices.filter { !p.allScenes[it].isEmpty } else emptyList()
+    // A part holding only a voice or a loop recorded is written too.
+    val recorded = p.audioTracks.mapNotNull { t -> t.clip?.takeIf { !it.song }?.scene }.toSet()
+    val written = if (p.song.isEmpty()) p.allScenes.indices.filter { !p.allScenes[it].isEmpty || it in recorded } else emptyList()
     val writtenSong = written.fold(p) { r, scene -> r.insertAsLongAsItsLoops(r.song.size, scene) }.song
     val place = if (written.isNotEmpty()) writtenSong.size else (at ?: p.songEndPlace()).coerceIn(0, p.song.size)
     val following = songPlaying()
@@ -168,6 +170,7 @@ internal fun RhythmViewModel.newSongPartBody(copy: Boolean, at: Int?) {
             _followSong.value = false
             followOffForNewPart = true
         }
+        openedToEdit = false
         followEditedScene(target)
         syncEngine()
         return
@@ -344,6 +347,7 @@ internal fun RhythmViewModel.showSceneToEditBody(index: Int) {
         if (_followSong.value) {
             _followSong.value = false
             followOffForNewPart = true
+            openedToEdit = true
         }
         return
     }

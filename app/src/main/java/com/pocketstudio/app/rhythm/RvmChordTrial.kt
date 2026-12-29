@@ -116,6 +116,7 @@ internal fun RhythmViewModel.endChordTrial() {
     chordCandidate = null
     chordFrom = null
     chordsTakenBack = null
+    chordPartCalled = -1
     holdChordTrial(false)
     _chordTry.value = null
 }
@@ -182,13 +183,17 @@ internal fun RhythmViewModel.tryChordBody(scene: Int, bar: Int, degree: Int) {
 
 /** V2-078: playing another part, the music goes on to scene [scene]: its next place in the song, or its loop. */
 private fun RhythmViewModel.hearPartTried(scene: Int) {
-    if (!NativeEngine.isAvailable || !_transport.value.playing || sceneHeard() == scene) return
+    if (!NativeEngine.isAvailable || !_transport.value.playing) return
     val ui = _sessionUi.value
     val song = project.value.song
+    // The part heard: nothing to do, unless the try before called for another one that still waits for its bar.
+    val called = chordPartCalled
+    chordPartCalled = scene
+    if (sceneHeard() == scene && (called < 0 || called == scene || ui.pending != called && song.getOrNull(ui.queued)?.scene != called)) return
     if (ui.pending == scene || song.getOrNull(ui.queued)?.scene == scene) return
     if (songPlaying() && !_loopPart.value) {
         val places = song.indices.filter { song[it].scene == scene }
-        val place = places.firstOrNull { it > ui.songIndex } ?: places.firstOrNull() ?: return
+        val place = places.firstOrNull { it == ui.songIndex } ?: places.firstOrNull { it > ui.songIndex } ?: places.firstOrNull() ?: return
         // What « Jouer depuis… » says is the user's own choice.
         val from = _playFrom.value
         val chosen = playFromChosen

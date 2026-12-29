@@ -79,7 +79,7 @@ internal fun RhythmViewModel.importMidiBody(uri: Uri) {
                 leftOut.channels.takeIf { it > 0 }?.let { tr("Canaux sans piste libre : %d.", it) },
                 leftOut.drumsWithoutPad.takeIf { it > 0 }?.let { tr("Notes de batterie sans pad : %d.", it) },
                 // S-91-3: played by hand, its swing is no setting of the project.
-                if (swingLeft) tr("Le swing du projet n'a pas changé.") else null,
+                if (swingLeft) tr("Le swing du morceau n'a pas changé.") else null,
             ).joinToString(" ").ifEmpty { null }
             if (!listening()) _transcription.value = SampleTask.Idle
         } catch (e: Exception) {

@@ -877,7 +877,7 @@ private fun TimeAxis(song: Boolean, first: Int, visible: Int, perBar: Int, modif
             val wide = with(density) { measurer.measure(label, style, softWrap = false, maxLines = 1).size.width.toDp() }
             val x = minOf(maxWidth * ((unit - first).toFloat() / visible.coerceAtLeast(1)) + 2.dp, maxWidth - wide).coerceAtLeast(0.dp)
             if (x >= free) {
-                free = x + wide + 2.dp
+                free = x + wide + 6.dp
                 Text(label, Modifier.offset(x = x), style = style, color = Neon.TextSecondary, maxLines = 1, softWrap = false)
             }
         }
@@ -891,7 +891,7 @@ private fun TimeAxis(song: Boolean, first: Int, visible: Int, perBar: Int, modif
 @Composable
 private fun PartAxis(parts: List<Pair<Int, String>>, first: Int, visible: Int, perBar: Int, modifier: Modifier) {
     val lineColor = Neon.Magenta
-    androidx.compose.foundation.layout.BoxWithConstraints(modifier.height(20.dp)) {
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier.heightIn(min = 20.dp)) {
         val shown = visible.coerceAtLeast(1)
         val per = perBar.coerceAtLeast(1)
         parts.forEachIndexed { k, (bar, name) ->
@@ -900,7 +900,7 @@ private fun PartAxis(parts: List<Pair<Int, String>>, first: Int, visible: Int, p
             if (until <= first || from >= first + shown) return@forEachIndexed
             val x = ((from - first).coerceAtLeast(0).toFloat() / shown)
             val w = ((minOf(until, first + shown) - maxOf(from, first)).toFloat() / shown).coerceAtLeast(0f)
-            Row(Modifier.offset(x = maxWidth * x).width(maxWidth * w).height(20.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.offset(x = maxWidth * x).width(maxWidth * w).heightIn(min = 20.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.width(2.dp).height(16.dp).background(lineColor))
                 Text(name, Modifier.padding(start = 2.dp), style = MaterialTheme.typography.labelSmall, color = Neon.TextPrimary,
                     maxLines = 1, overflow = TextOverflow.Ellipsis)

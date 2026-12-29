@@ -55,6 +55,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.analysis.drawSpectrumBackdrop
 import com.pocketstudio.app.help.Glossary
 import com.pocketstudio.model.AutoTarget
@@ -421,10 +422,10 @@ internal fun XyLabelled(top: String, left: String, bottom: String, right: String
         }
         pad()
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.Top) {
-            // P-02 (V2-383): each end whole in big text, on several lines rather than cut.
-            Text(left, Modifier.weight(1f), style = style, color = color)
-            Text(bottom, Modifier.weight(1f).padding(horizontal = 6.dp), style = style, color = color, textAlign = TextAlign.Center)
-            Text(right, Modifier.weight(1f), style = style, color = color, textAlign = TextAlign.End)
+            // P-02 (V2-383): each end whole in big text, on several lines rather than cut, a word never split.
+            com.pocketstudio.ui.FitText(left, Modifier.weight(1f), style, color, maxLines = 3, min = 7.sp)
+            com.pocketstudio.ui.FitText(bottom, Modifier.weight(1f).padding(horizontal = 6.dp), style, color, maxLines = 3, min = 7.sp, textAlign = TextAlign.Center)
+            com.pocketstudio.ui.FitText(right, Modifier.weight(1f), style, color, maxLines = 3, min = 7.sp, textAlign = TextAlign.End)
         }
     }
 }

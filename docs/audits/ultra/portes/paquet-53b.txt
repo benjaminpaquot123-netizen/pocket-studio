@@ -106,3 +106,15 @@ filtre: c18t 83 C18t83DepartMorceauTest
 filtre: c18t 83 C18t83CaseAttenteTest
 filtre: c18t 83 C18t83PriseDecompteTest
 filtre: c18t 83 C18t83PartieAttendueTest
+zone: t18 04 3cc8ebd7f65e6e0e9c76c86c0f60b45c16b27e7c
+filtre: t18 04 *T1804UndoSaysAllTest
+filtre: t18 04 *T1804TakeUndoAfterDropTest
+filtre: t18 04 *T1804MelodyEightTracksTest
+filtre: t18 04 *T1804RetakeElsewhereTest
+filtre: t18 04 *T1804VersionDroppedTest
+filtre: t18 04 *T1804RecordInSightTest
+filtre: t18 04 *T1804MidiSaidTest
+filtre: t18 04 *T1804PageNamedTest
+filtre: t18 04 *T1804FullLoopSaidTest
+filtre: t18 04 *C18t91bFullClipTest
+filtre: t18 04 *C18t91bLimitsTest

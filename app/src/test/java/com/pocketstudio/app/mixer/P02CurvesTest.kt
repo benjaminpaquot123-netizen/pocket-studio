@@ -115,6 +115,28 @@ class P02CurvesTest {
     }
 
     @Test
+    fun undoneTwiceTheCurveIsNoLongerSaidSmoothed() {
+        val before = lanes
+        lanes = listOf(drawn())
+        val drawn = lanes
+        card()
+        compose.onNodeWithTag("auto_smooth_0").performScrollTo().performClick()
+        compose.waitForIdle()
+        val smoothed = lanes
+        compose.onNodeWithTag("auto_smoothed_0", useUnmergedTree = true).assertExists()
+        // « Annuler » once takes the smoothing back, twice the stroke before it.
+        for (back in listOf(drawn, before)) {
+            lanes = back
+            compose.waitForIdle()
+            compose.onNodeWithTag("auto_smoothed_0", useUnmergedTree = true).assertDoesNotExist()
+        }
+        // Done again, it is said again.
+        lanes = smoothed
+        compose.waitForIdle()
+        compose.onNodeWithTag("auto_smoothed_0", useUnmergedTree = true).assertExists()
+    }
+
+    @Test
     fun smoothingASecondCurveSaysSoUnderItsGrid() {
         val second = AutoTarget(AutoTarget.PAN, 0)
         lanes = listOf(drawn(), drawn().copy(target = second))

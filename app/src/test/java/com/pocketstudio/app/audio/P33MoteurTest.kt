@@ -36,7 +36,7 @@ class P33MoteurTest {
         for (n in listOf(23999, 23998)) assertTrue("$n: ${of("loop_seam_$n")}", of("loop_seam_$n") < 0.01)
     }
 
-    /** What « Geler la piste » leaves after the song: a whole number of seconds, eight at most, told by its last value. */
+    /** What « Geler la piste » leaves after the song: a whole number of seconds, eight at most, told by its last frames. */
     @Test fun aFrozenTracksLongTailRingsOnAfterTheSong() {
         for (left in listOf(48000, 96000, 384000)) assertEquals("$left", 1.0, of("song_end_$left"), 0.0)
     }
@@ -46,7 +46,7 @@ class P33MoteurTest {
         for (left in listOf(96000, 144000, 384000)) assertEquals("$left", 0.0, of("song_end_shorter_$left"), 0.0)
     }
 
-    /** « Décaler » moves its end too, by 300 ms at most. */
+    /** « Normaliser » on a frozen sound: its last note still goes on. */
     @Test fun aFrozenTrackMadeLouderRingsOnToo() {
         for (seconds in listOf(2, 8)) for (gain in listOf(37, 310)) assertEquals("$seconds s, $gain %", 1.0, of("song_end_louder_${seconds}_$gain"), 0.0)
     }
@@ -56,6 +56,12 @@ class P33MoteurTest {
         for (seconds in listOf(1, 2, 8)) assertEquals("$seconds", 0.15, of("song_end_faded_$seconds"), 0.01)
     }
 
+    /** « Garder la sélection » from further in: whole eighths go into its start, the rest into its place. */
+    @Test fun aFrozenTrackCutAtItsStartRingsOnToo() {
+        for (cut in listOf(4800, 12000, 16000)) assertEquals("$cut", 1.0, of("song_end_cut_$cut"), 0.0)
+    }
+
+    /** « Décaler » moves its end too, by 300 ms at most. */
     @Test fun aFrozenTrackMovedALittleRingsOnToo() {
         for (by in listOf(-14400, -240, 480, 14400)) assertEquals("$by", 1.0, of("song_end_moved_$by"), 0.0)
     }
@@ -251,6 +257,16 @@ class P33MoteurTest {
                 g.a.stop(true);
                 g.free(2000);
                 std::printf("song_end_moved_%d %d\n", by, int(g.a.playing(0)));
+            }
+            for (int cut : {4800, 12000, 16000}) {  // the start of a frozen track cut off (AudioClip.afterCutStart)
+                V d(size_t(48000 + 3 * R - cut), 0.3f);
+                frozen(d, 3);
+                const int eighths = int(std::lround(cut / 12000.0));
+                Rig g(d, true, eighths * 2, cut - eighths * 12000, 0);
+                g.steps(0, 8);
+                g.a.stop(true);
+                g.free(2000);
+                std::printf("song_end_cut_%d %d\n", cut, int(g.a.playing(0)));
             }
             for (int left : {96000, 144000, 384000, 0}) {  // frozen with a second after the song, made shorter since; 0: a recording
                 V d(48000 + (left > 0 ? left : 96000), 0.3f);

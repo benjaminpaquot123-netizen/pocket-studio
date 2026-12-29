@@ -140,6 +140,7 @@ class TakesTest {
         PendingTakes.write(folder, take)
         PendingTakes.write(folder, take.copy(file = "missing.wav"))  // its sound never made it: ignored
         assertEquals(listOf(take), PendingTakes.read(folder))
+        // P-33, S-02-7: « `withTakes`, qui ne sert qu'aux tests, disparaît, et les tests passent par le chemin de l'ouverture. »
         val p = PendingTakes.read(folder).fold(Project()) { p, t -> p.withWaitingTake(t) }
         assertEquals("abc.wav", p.audioTracks.single().clip?.file)
         assertTrue("abc.wav" in p.sampleFiles)

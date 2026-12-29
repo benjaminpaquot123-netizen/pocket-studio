@@ -97,6 +97,7 @@ class C18t02TakesTest {
     fun aWaitingTakeIsNeverDroppedByANewerOne() {
         val p = song(AudioTrack(1, "V", clip = voice(0, file = "newer.wav").copy(take = 3)))
         val late = PendingTake(1, "late.wav", "Prise", 4.0, 120.0, song = true, replaces = "gone.wav")
+        // P-33, S-02-7: « `withTakes`, qui ne sert qu'aux tests, disparaît, et les tests passent par le chemin de l'ouverture. »
         val t = p.withWaitingTake(late).audioTracks.single()
         assertEquals("newer.wav", t.clip?.file)
         assertEquals(listOf("late.wav"), t.otherTakes.map { it.file })

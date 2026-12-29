@@ -112,9 +112,9 @@ class T1817BrowserTest {
         ),
     )
 
-    private fun chosen(kind: String = "kick", favorites: List<String> = emptyList()) = LibraryUi(
+    private fun chosen(kind: String = "kick", favorites: List<String> = emptyList(), mine: List<com.pocketstudio.model.MySound> = emptyList()) = LibraryUi(
         PacksUi(IndexState.Ready(PackIndex(emptyList())), installed = listOf(pack)),
-        target = if (kind == "kick") "le pad 1 (Kick)" else "le pad 2 (Snare)", startKind = kind, favorites = favorites,
+        target = if (kind == "kick") "le pad 1 (Kick)" else "le pad 2 (Snare)", startKind = kind, favorites = favorites, mine = mine,
     )
 
     private fun library(ui: LibraryUi = chosen()) = compose.setContent { PocketStudioTheme { LibraryScreen(ui, LibraryActions()) } }
@@ -161,6 +161,14 @@ class T1817BrowserTest {
         family("snare")
         compose.onAllNodes(hasText("Favoris dans d'autres familles", substring = true)).assertCountEquals(0)
         assertTrue("V2-142 : dans sa famille, le dossier « Favoris » est là", there("library_favorites"))
+    }
+
+    /** V2-142: said too when the library opens by itself on the user's own sounds of the family. */
+    @Test
+    fun aFavouriteOfAnotherFamilyIsSaidOverMyOwnSoundsToo() {
+        library(chosen(favorites = listOf("pack:t1817/s1.flac"), mine = listOf(com.pocketstudio.model.MySound("m1", "Le mien", "kick", "m1.wav"))))
+        assertTrue("mise en place : ouvert sur mes sons", !there("library_search"))
+        compose.onAllNodes(hasText("Favoris dans d'autres familles", substring = true)).assertCountEquals(1)
     }
 
     /** A favourite whose pack is gone is nowhere: nothing is said of it. */

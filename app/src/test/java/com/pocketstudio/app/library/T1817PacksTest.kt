@@ -43,7 +43,30 @@ class T1817PacksTest {
     private var packs by mutableStateOf(PacksUi(IndexState.Ready(PackIndex(entries)), installed = (1..7).map(::pack)))
     private val songs = (1..6).map { "s$it" to "Morceau $it" }
 
-    private fun library() = compose.setContent { PocketStudioTheme { LibraryScreen(LibraryUi(packs, target = "le pad 1 (Kick)", startKind = "kick", songs = songs), LibraryActions()) } }
+    private fun library(kind: String = "kick", actions: LibraryActions = LibraryActions()) =
+        compose.setContent { PocketStudioTheme { LibraryScreen(LibraryUi(packs, target = "le pad 1 (Kick)", startKind = kind, songs = songs), actions) } }
+
+    /** The texts read in the tile [i] of the results. */
+    private fun result(i: Int): List<String> {
+        val out = mutableListOf<String>()
+        fun walk(n: SemanticsNode) {
+            n.config.getOrNull(SemanticsProperties.Text)?.forEach { out += it.text }
+            n.children.forEach(::walk)
+        }
+        node("library_result_$i")?.let(::walk)
+        return out
+    }
+
+    private fun search(words: String) {
+        compose.onNodeWithTag("library_search").performScrollTo()
+        compose.onNodeWithTag("library_search").performTextReplacement(words)
+        compose.waitForIdle()
+    }
+
+    private fun big(id: String, name: String, vararg sounds: Pair<String, Int>) = PackManifest(
+        id, name, "Batterie",
+        sounds = sounds.flatMap { (kind, n) -> (1..n).map { PackSound("$kind$it.flac", kind, "$kind $id $it") } },
+    )
 
     private fun node(tag: String): SemanticsNode? = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()
 
@@ -116,6 +139,43 @@ class T1817PacksTest {
         compose.waitForIdle()
         assertTrue("V2-064 : « C'est prêt » là où était « Télécharger »", node("library_offer_ready_pack8") != null)
         assertTrue("V2-064 : plus rien « à télécharger » au-dessus", node("library_offers") == null)
+    }
+
+    /** V2-065: a pack whose name is also in larger packs' names shows its own sounds first, whatever the family open. */
+    @Test
+    fun seeItsSoundsShowsThisPackBeforeThoseWhoseNameHoldsItsName() {
+        packs = PacksUi(IndexState.Ready(PackIndex(listOf("abri" to "Abri zinc", "own" to "Zinc").map { PackEntry(it.first, it.second, "z.zip", "sha", 1_000_000L) })), installed = listOf(big("abri", "Abri zinc", "kick" to 70), big("own", "Zinc", "snare" to 3)))
+        library()
+        touch("library_show_own")
+        assertTrue("V2-065 : les sons de « Zinc » d'abord : ${result(0)}", result(0).any { "own" in it })
+    }
+
+    /** V2-141 and V2-108: the family's sounds are found however many others hold the word. */
+    @Test
+    fun theFamilysSoundsAreNotCutByTheOthers() {
+        packs = packs.copy(installed = listOf(big("long", "Zinc long", "kick" to 70, "snare" to 9)))
+        library("snare")
+        search("zinc")
+        val first = (0..8).map(::result)
+        assertTrue("V2-108 : les 9 caisses claires d'abord : $first", first.all { r -> r.any { it.startsWith("snare") } })
+    }
+
+    /** V2-064: the sounds that arrive do not push « C'est prêt » away from the finger. */
+    @Test
+    fun readyStaysUnderTheFingerWhenItsSoundsEnterTheSearch() {
+        library(actions = LibraryActions(download = { id -> packs = packs.copy(downloading = mapOf(id to 0.5f)) }))
+        search("Essai")
+        compose.onNodeWithTag("library_offer_pack8").performScrollTo()
+        val finger = node("library_offer_pack8")!!.boundsInRoot
+        compose.onNodeWithTag("library_offer_pack8").performClick()
+        compose.waitForIdle()
+        packs = packs.copy(downloading = emptyMap(), installed = (1..7).map(::pack) + big("pack8", "Essai 8", "kick" to 40), readyNote = READY)
+        compose.waitForIdle()
+        val line = node("library_offer_ready_pack8")!!.boundsInRoot
+        assertTrue("V2-064 : « C'est prêt » près du doigt ($finger) : $line",
+            line.height > 0f && line.top >= 0f && line.bottom <= height && kotlin.math.abs(line.top - finger.top) < 120.dp())
+        val sounds = compose.onAllNodes(hasText("kick pack8 1", substring = true), useUnmergedTree = true).fetchSemanticsNodes()
+        assertTrue("V2-064 : ses sons sont trouvés, sous la ligne", sounds.isNotEmpty() && sounds.all { it.positionInRoot.y > line.top })
     }
 
     /** V2-070: the head says where the sound chosen will go, in its largest words after the title. */

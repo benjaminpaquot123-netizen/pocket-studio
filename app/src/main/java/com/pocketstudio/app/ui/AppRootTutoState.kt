@@ -204,6 +204,7 @@ internal fun TutoFollows(shell: Shell) {
     LaunchedEffect(tutoUi?.current?.id) { com.pocketstudio.app.tuto.TutoHints.swing = tuto.swingAim() }
     TutoGridHints(tuto, tutoUi, rhythmVm)
     TutoRollOverThePanel(spots)
+    TutoFaderOverThePanel(spots, tutoReveal, tutoUi?.demo != null)
     // Testers (lot « tuto 3 »): a new step's control brought into view when it is on the screen shown (the
     // grid was all under the panel), without a ring nor another screen.
     LaunchedEffect(tutoUi?.current?.id) {
@@ -276,6 +277,27 @@ private fun TutoRollOverThePanel(spots: com.pocketstudio.app.learn.SpotRegistry)
         if (up > 1f) page.config[androidx.compose.ui.semantics.SemanticsActions.ScrollBy].action?.invoke(0f, up)
     }
 }
+
+/**
+ * T18-14, V2-154 (second seat a, G2): after each bringing of the mix step (its start, « Y aller », « Montre-moi », the panel's
+ * height changed), the fader to lower whole over the panel, not its strip's name alone. With room for both nothing moves.
+ */
+@Composable
+private fun TutoFaderOverThePanel(spots: com.pocketstudio.app.learn.SpotRegistry, reveal: RevealAsk?, demo: Boolean) {
+    val hints = com.pocketstudio.app.tuto.TutoHints
+    val view = androidx.compose.ui.platform.LocalView.current
+    val panelAt = if (hints.panelTop == Float.MAX_VALUE) -1 else (hints.panelTop / 16f).toInt()
+    val strip = hints.strip
+    LaunchedEffect(hints.step, strip, reveal, demo, panelAt) {
+        // A bringing under way: this runs again at its end ([reveal] back to null).
+        if (strip == null || panelAt < 0 || reveal != null) return@LaunchedEffect
+        delay(FADER_BROUGHT_MS)
+        for (spot in listOf("console_strip_$strip", "mix_strip_$strip")) com.pocketstudio.app.learn.faderOverThePanel(view, spots, spot)
+    }
+}
+
+/** The ring's own bringing done. */
+private const val FADER_BROUGHT_MS = 500L
 
 /** Two rows of the piano roll. */
 private val ROLL_ROWS_LEAST = androidx.compose.ui.unit.Dp(40f)

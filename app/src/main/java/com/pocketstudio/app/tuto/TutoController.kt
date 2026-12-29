@@ -1149,6 +1149,33 @@ class TutoController(
         TutoHints.acid = acidHints(p)
         TutoHints.erase = toErase(p)
         TutoHints.sendNote = sendNote(p)
+        nextStrip(p)
+    }
+
+    private var nextStripJob: Job? = null
+
+    /**
+     * T18-14 (second seat a): « Accords » lowered, the line and the ring still asked for « Accords ». Once the fader rests
+     * ([STRIP_NEXT_MS]), they go on to the next one the step asks for.
+     */
+    private fun nextStrip(p: Project) {
+        nextStripJob?.cancel()
+        val (was, name) = TutoHints.stripNamed ?: return
+        fun next(q: Project): TutoGo? = _ui.value?.takeIf { it.demo == null && it.current.id !in it.progress.done }
+            ?.let { goFor(it.current, q, spot = true) }?.takeIf { it.strip != null && it.strip != was }
+        if (next(p) == null) return
+        nextStripJob = own.launch {
+            delay(STRIP_NEXT_MS)
+            val go = next(project.value) ?: return@launch
+            val ch = go.strip ?: return@launch
+            val named = stripName(project.value, ch).takeIf { it != "?" } ?: return@launch
+            val u = _ui.value ?: return@launch
+            // The user has not asked for that fader (another line shows): nothing moves.
+            if (u.made != com.pocketstudio.model.i18n.tr(LOWER_STRIP, name)) return@launch
+            _goes.tryEmit(go)
+            TutoHints.stripNamed = ch to named
+            _ui.value = u.copy(made = com.pocketstudio.model.i18n.tr(LOWER_STRIP, named))
+        }
     }
 
     /** C18T-N11: the 303 line the current step asks for, written at once (one « Annuler »): the step ticks. */
@@ -1653,6 +1680,9 @@ class TutoController(
 
         /** The hints [TutoPanel] translates when shown (MIN-5): kept in French in [TutoUi.made]. */
         internal val SOFT_HINTS = setOf(SOFT_LEFT, SOFT_NOTES_LEFT, SOFT_CELLS_LEFT, SOFT_CHORD_LEFT)
+
+        /** The fader at rest before the line goes on to the next one. */
+        private const val STRIP_NEXT_MS = 800L
 
         /** « Je le fais » on a volumes step: the ringed fader, named, and the gesture to make. */
         internal const val LOWER_STRIP = "Glisse vers le bas le curseur entouré : « %s »."

@@ -46,6 +46,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.i18n.tr
@@ -754,6 +755,32 @@ internal fun overThePanel(rect: Rect, coverTop: Float, cell: Int?, perBar: Int):
 }
 
 /**
+ * T18-14, V2-154 (second seat a, G2): the fader of the mixer's strip [spot] rings (« console_strip_5 »), in [view]'s semantics.
+ * The strip is taller than the room over the tutorial's panel on a phone lying down: its name showed, its fader did not.
+ */
+internal fun stripFader(view: android.view.View, spot: String): androidx.compose.ui.semantics.SemanticsNode? {
+    val tag = when {
+        spot.startsWith("console_strip_") -> "volume_"
+        spot.startsWith("mix_strip_") -> "mix_fader_"
+        else -> return null
+    } + spot.substringAfterLast('_')
+    fun find(node: androidx.compose.ui.semantics.SemanticsNode): androidx.compose.ui.semantics.SemanticsNode? =
+        if (node.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag) == tag) node else node.children.firstNotNullOfOrNull(::find)
+    return (view as? androidx.compose.ui.node.RootForTest)?.semanticsOwner?.unmergedRootSemanticsNode?.let(::find)
+}
+
+/** [stripFader] brought whole over the tutorial's panel, its foot on the panel's top, by what is missing only. */
+internal fun faderOverThePanel(view: android.view.View, registry: SpotRegistry, spot: String) {
+    val fader = stripFader(view, spot) ?: return
+    val missing = fader.positionInWindow.y + fader.size.height - registry.coverTop
+    if (missing <= 0f) return
+    val page = generateSequence(fader.parent) { it.parent }.firstOrNull {
+        it.config.contains(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange) && it.config.contains(androidx.compose.ui.semantics.SemanticsActions.ScrollBy)
+    } ?: return
+    page.config[androidx.compose.ui.semantics.SemanticsActions.ScrollBy].action?.invoke(0f, missing)
+}
+
+/**
  * n° 20: « Montre-moi »'s finger over the first of [targets] on the screen ([com.pocketstudio.app.tuto.TutoFinger]),
  * one touch per [gesture]; each gesture's place is checked for the tests ([SpotChecks]): seen, not under the panel.
  */
@@ -766,7 +793,8 @@ fun SpotFingerOverlay(registry: SpotRegistry, targets: List<String>, gesture: In
     var origin by remember { mutableStateOf(Offset.Zero) }
     androidx.compose.runtime.LaunchedEffect(gesture, targets) { if (gesture > 0) SpotChecks.record(registry, targets) }
     registry.version.intValue
-    val target = targets.firstNotNullOfOrNull { registry.find(it) }?.let { overThePanel(it, registry.coverTop, cell, perBar) }?.translate(-origin.x, -origin.y)
+    val view = androidx.compose.ui.platform.LocalView.current
+    val target = targets.firstNotNullOfOrNull { id -> registry.find(id)?.let { stripFader(view, id)?.boundsInWindow?.takeIf { f -> f.height > 0f } ?: it } }?.let { overThePanel(it, registry.coverTop, cell, perBar) }?.translate(-origin.x, -origin.y)
     Box(Modifier.fillMaxSize().onGloballyPositioned { origin = it.boundsInWindow().topLeft }) {
         com.pocketstudio.app.tuto.TutoFinger(target, gesture, cell, perBar, drag = drag)
     }

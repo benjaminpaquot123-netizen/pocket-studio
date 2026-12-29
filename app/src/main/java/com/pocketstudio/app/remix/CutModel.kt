@@ -329,7 +329,7 @@ class CutModel(
     val auto: AutoCut get() = cuts.of(stem)?.auto?.let { a -> AutoCut.entries.firstOrNull { it.name == a && it != AutoCut.Selection } } ?: defaultAuto(stem)
 
     /** C18-remix-07: a step remembers the stem it was made on: undoing it only touches that one, in view. */
-    private class Step(val cuts: SongCuts, val follow: Follow?, val stem: Int, val mode: AutoCut, val aside: String? = null)
+    private class Step(val cuts: SongCuts, val follow: Follow?, val stem: Int, val mode: AutoCut, val aside: String? = null, var mark: CutMark? = null)
 
     private val history = ArrayDeque<Step>()
 
@@ -342,6 +342,26 @@ class CutModel(
     /** V2-020: the user's gestures so far (a cut, a move, ↶, ↷): the bars tell the last one made here from the song's ([CutHand]). */
     internal var gesture = 0
         private set
+
+    /** V2-020: where the last step of ↶, and the next of ↷, stand among the project's own ([CutHand]). */
+    internal val lastMark: CutMark? get() = history.lastOrNull()?.mark
+    internal val nextMark: CutMark? get() = future.lastOrNull()?.mark
+
+    /** A step was just made (or made again) and nobody has told where it stands yet. */
+    internal var unmarked = false
+        private set
+
+    internal fun markLast(mark: CutMark?) {
+        history.lastOrNull()?.mark = mark
+        unmarked = false
+    }
+
+    /** A gesture on the song came since ↶: « Rétablir » has nothing of the cut's any more. */
+    internal fun forgetRedo() {
+        future.clear()
+        redoCount = 0
+    }
+
     var undoCount by mutableIntStateOf(0)
         private set
     val canUndo: Boolean get() = undoCount > 0
@@ -485,6 +505,7 @@ class CutModel(
         future.clear()
         redoCount = 0
         gesture++
+        unmarked = true
     }
 
     /** The ticks follow the pieces: a new piece is ticked when most of it was a ticked piece. */
@@ -841,6 +862,7 @@ class CutModel(
             future.addAll(redoBefore)
             redoCount = future.size
             gesture--
+            unmarked = false
             cuts = was.cuts
             follow = was.follow
             // What [settle] set aside in the workshop is its track's again, as [undo] does.
@@ -886,7 +908,7 @@ class CutModel(
         val step = history.removeLastOrNull() ?: return
         undoCount = history.size
         val aside = step.cuts.of(step.stem)?.span?.id?.takeIf { it in setAside }
-        future.addLast(Step(cuts, following(), step.stem, mode, aside))
+        future.addLast(Step(cuts, following(), step.stem, mode, aside, step.mark))
         redoCount = future.size
         back(step)
     }
@@ -897,6 +919,7 @@ class CutModel(
         redoCount = future.size
         history.addLast(Step(cuts, following(), step.stem, mode))
         undoCount = history.size
+        unmarked = true
         step.aside?.let {
             shelf?.free(setId, it)
             setAside += it

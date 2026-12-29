@@ -75,17 +75,17 @@ internal fun barHistory(vm: com.pocketstudio.app.rhythm.RhythmViewModel, context
     // Read so that a gesture on the song is seen here: whose turn it is goes by its last step.
     val project by vm.project.collectAsStateWithLifecycle()
     val hand = com.pocketstudio.app.remix.CutHand
-    val cut = androidx.compose.runtime.key(project) { hand.forUndo() }
+    val (cutUndo, cutRedo) = androidx.compose.runtime.key(project) { hand.undoIsCut() to hand.redoIsCut() }
     return BarHistory(
-        canUndo = cut?.model?.canUndo ?: songUndo,
-        canRedo = songRedo || hand.forRedo() != null,
+        canUndo = cutUndo || songUndo,
+        canRedo = cutRedo || songRedo,
         undo = {
-            hand.forUndo()?.let { com.pocketstudio.app.report.Journal.action("↶ Annuler"); it.undo() }
-                ?: undoAndSay(vm, context, "↶ Annuler")
+            if (hand.undo()) com.pocketstudio.app.report.Journal.action("↶ Annuler")
+            else hand.songStep { undoAndSay(vm, context, "↶ Annuler") }
         },
         redo = {
             com.pocketstudio.app.report.Journal.action("↷ Rétablir")
-            hand.forRedo()?.redo?.invoke() ?: vm.redo()
+            if (!hand.redo()) hand.songStep(vm::redo)
         },
     )
 }

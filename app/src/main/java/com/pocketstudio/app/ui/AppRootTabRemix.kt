@@ -61,7 +61,7 @@ internal fun ColumnScope.RemixPage(shell: Shell, structureView: @Composable (Boo
     val remixMemoryNever by remixVm.memoryNever.collectAsStateWithLifecycle()
     // The free memory changes: read again each time the Remix page is shown.
     LaunchedEffect(Unit) { remixVm.checkMemory() }
-    com.pocketstudio.app.remix.CutHandSong(rhythmVm.session)
+    val cutHand = com.pocketstudio.app.remix.rememberCutHandSong(rhythmVm)
     // « Écouter » belongs to this page: leaving it stops the song (audit 02 M6),
     // never mixed into the project played elsewhere. Turning the phone keeps it.
     DisposableEffect(Unit) {
@@ -105,9 +105,12 @@ internal fun ColumnScope.RemixPage(shell: Shell, structureView: @Composable (Boo
     // CMA-13: « Annuler » or « Rétablir » changed the song's cuts: the cut screen (which reads them only
     // when it opens) opens again on them, never showing a piece the project no longer has.
     val cutsBack by rhythmVm.cutsBack.collectAsStateWithLifecycle()
+    // V2-020: unless the open cut screen took its own cut back with the project's step: it shows them already.
+    val cutsShown = remember { intArrayOf(cutsBack) }
+    if (cutsBack != cutHand.followed) cutsShown[0] = cutsBack
     var cutsSeen by remember { mutableIntStateOf(cutsBack) }
     val visitKey = remixVisit(studioVisit, stemBoard)
-    androidx.compose.runtime.key(cutsBack, visitKey) {
+    androidx.compose.runtime.key(cutsShown[0], visitKey) {
     RemixScreen(
         RemixUi(
             modelInstalled, remixState, sets, preview,
@@ -214,8 +217,8 @@ internal fun ColumnScope.RemixPage(shell: Shell, structureView: @Composable (Boo
             }
             structureView(simple, null)
         },
-        cutAsked = libraryCutAsk ?: project.remix.setId?.takeIf { cutsBack != cutsSeen },
-        cutAskHandled = { libraryCutAsk = null; cutsSeen = cutsBack },
+        cutAsked = libraryCutAsk ?: project.remix.setId?.takeIf { cutsShown[0] != cutsSeen },
+        cutAskHandled = { libraryCutAsk = null; cutsSeen = cutsShown[0] },
     )
     }
 }

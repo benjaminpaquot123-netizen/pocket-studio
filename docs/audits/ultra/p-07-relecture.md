@@ -1,8 +1,8 @@
 # Relecture neuve : lot P-07
 
-relu : 852ab1866574553f7c0bc3534b37d00d42730291
+relu : 054ac63d865e8363a8b6fae1d02dc5f11351a6c1
 
-Relu : `git diff 416929e213 4b23e78207`, `git diff 372dda3483 70ebe0a24d`, `git diff 70ebe0a24d ae8f679f19` puis les corrections `git diff ae8f679f19 86db3516e4`, `git diff 86db3516e4 6276fd7d42`, `git diff 6276fd7d42 b46abf3acd`, enfin `git diff b46abf3acd 2aad5eb101` et `git diff 2aad5eb101 852ab18665` (le rapport seul), le code autour et les appelants, `docs/decisions/p-07.md` et le rapport du lot. Les guides JSON sont contrôlés par échantillon et contre `scripts/guides/make_guides.py`. Lecture seule : aucun test, compilation, capture ni moteur lancé ; les journaux des tests du lot sont lus, pas rejoués. Les constats viennent de la lecture du code, pas d'un essai.
+Relu : `git diff 416929e213 4b23e78207`, `git diff 372dda3483 70ebe0a24d`, `git diff 70ebe0a24d ae8f679f19` puis les corrections `git diff ae8f679f19 86db3516e4`, `git diff 86db3516e4 6276fd7d42`, `git diff 6276fd7d42 b46abf3acd`, enfin `git diff b46abf3acd 2aad5eb101` et `git diff 2aad5eb101 852ab18665` (le rapport seul), et `git diff 852ab18665 054ac63d86` (le rapport et cette relecture), le code autour et les appelants, `docs/decisions/p-07.md` et le rapport du lot. Les guides JSON sont contrôlés par échantillon et contre `scripts/guides/make_guides.py`. Lecture seule : aucun test, compilation, capture ni moteur lancé ; les journaux des tests du lot sont lus, pas rejoués. Les constats viennent de la lecture du code, pas d'un essai.
 
 ## Constats
 
@@ -10,18 +10,18 @@ Constats restants : aucun. Les constats 1 à 6 sont réparés.
 
 Les scénarios des constats 1 à 4 décrivent le code d'avant les corrections (`ae8f679f19`). L'état est celui de la tête relue, constaté par lecture du code.
 
-1. **Grave : V2-386, « Ça sonne déjà juste » ne fait rien quand l'étape des volumes s'est rouverte.**
+1. Grave, **corrigé** (b46abf3acd). V2-386, « Ça sonne déjà juste » ne fait rien quand l'étape des volumes s'est rouverte.
    - Code : `project-model/src/main/kotlin/com/pocketstudio/model/guide/GuideAnalyzer.kt:197` (l'étape redevient « à faire » à l'affichage, mais reste « faite » dans le projet) ; `GuideActions.kt:138` (un choix qui ne modifie rien est ignoré si l'étape est « faite » dans le projet) ; `app/src/main/java/com/pocketstudio/app/guide/GuideViewModel.kt:503` (projet inchangé : sortie sans message).
    - Scénario : une piste mesurée est à plus de 9 dB de sa place. Je touche « Placer chaque piste pour moi » : elle bouge de 6 dB, l'étape reste à faire. Je touche « Ça sonne déjà juste » : aucun message, l'étape reste là et « Pas à leur place » aussi. Même effet si une mesure plus tardive rouvre une étape faite par ce bouton.
    - **État : réparé.** `GuideActions.kt`, hors des fichiers permis, est rendu à l'identique de `416929e213`. Le choix est maintenant fait sur le morceau tel que l'écran le montre : `GuideAnalyzer.asShown` enlève l'état « faite » d'une étape rouverte, et `GuideViewModel.write` applique le choix dessus. « Ça sonne déjà juste » ferme l'étape, les volumes ne bougent pas, « Pas à leur place » disparaît. Un second « Ça sonne déjà juste » ne change rien : l'étape est alors gardée à l'oreille, donc plus rouverte. Les autres cartes gardent leur règle.
    - Tests : `P07GuideSaidTest#placingThatLeavesATrackAwayAsksForOneMoreTouch` joue l'enchaînement par le vrai chemin de l'appli ; par lecture, rouge si `write` n'appelle pas `asShown`. `P07GuideCardsTest#keepingTheVolumesEndsTheStepStillOpenAfterPlacing` appelle `asShown` lui-même : il prouve la règle, pas son branchement.
 
-2. **Mineur : V2-386, le message dit « C'est fait » alors que l'étape reste à faire.**
+2. Mineur, **corrigé** (15c8ddfd7e, puis b46abf3acd). V2-386, le message dit « C'est fait » alors que l'étape reste à faire.
    - Code : `GuideViewModel.kt`, `doneWords`.
    - Scénario : même piste. Après « Placer chaque piste pour moi », l'appli dit « C'est fait : Placer chaque piste pour moi. », et la même étape reste affichée. Rien ne dit qu'il faut toucher encore une fois.
    - **État : réparé.** L'appli dit « Les pistes se rapprochent de leur place. Touche encore « Placer chaque piste pour moi » pour finir. » (`openedWords`). « C'est fait » reste dit quand l'étape est vraiment faite. La seconde touche est bien prise.
 
-3. **Mineur : V2-419, la phrase promise peut être remplacée par un autre conseil.**
+3. Mineur, **corrigé** (15c8ddfd7e, puis 6276fd7d42 pour le kick). V2-419, la phrase promise peut être remplacée par un autre conseil.
    - Code : `project-model/src/main/kotlin/com/pocketstudio/model/guide/MixTips.kt`, conseil `level:` avant `low:`, puis `distinctBy` par piste ; un seul conseil s'affiche (`app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt`, `SimpleMixTab`, `firstOrNull()`).
    - Scénario : la piste est à −50 et le Guide a mesuré le morceau depuis. Si cette piste a un niveau mesuré, l'onglet Mix dit qu'elle se perd dans le mix et propose de la monter de 6 dB au plus, au lieu de « On n'entend presque plus » et « Lui rendre son volume ». Il faut alors plusieurs touches.
    - Même défaut pour le kick, vu à la relecture précédente : il est la référence des mesures (`GuideMoves.kt:48-53`). Le kick à −50 puis mesuré, les autres pistes passaient pour trop fortes, et l'appli proposait de les baisser.
@@ -29,16 +29,16 @@ Les scénarios des constats 1 à 4 décrivent le code d'avant les corrections (`
    - Test : `P07GuideCardsTest#aTrackLoweredToMinusFiftyIsSaidNearlySilentOnceMeasuredToo` joue la nappe et le kick ; par lecture, le cas du kick est rouge sans la correction.
    - Conséquence assumée, pas un défaut : tant qu'une piste reste baissée exprès à −30 dB ou moins (et 15 dB sous son départ), son conseil cache ceux des mesures et des volumes. La décision écrite annonce cet ordre pour les mesures.
 
-4. **Mineur : V2-387, une phrase Simple fausse quand le Drop n'est pas plus fort que le Break.**
+4. Mineur, **corrigé** (15c8ddfd7e). V2-387, une phrase Simple fausse quand le Drop n'est pas plus fort que le Break.
    - Code : `GuideAnalyzer.kt:475`, un seul texte pour tout écart sous 4 dB.
    - Scénario : le Drop est aussi fort que la partie calme, ou moins fort. La carte dit quand même « à peine plus fort que la partie calme. ». Le Mode pro montre le vrai chiffre.
    - **État : réparé.** Sous 0,5 dB d'écart, la carte dit « pas plus fort que la partie calme. » ; de 0,5 à 4 dB, « à peine plus fort ». Test : `P07GuideCardsTest#aDropNoLouderThanTheCalmPartIsSaidSo`.
 
-5. **Mineur : le rapport du lot ne suivait pas les corrections.**
+5. Mineur, **corrigé** (2aad5eb101). Le rapport du lot ne suivait pas les corrections.
    - À `b46abf3acd`, `docs/audits/ultra/p-07-rapport.md` disait 22 clés par langue (il y en a 24), donnait l'ancien ordre des conseils et ne citait ni les commits des corrections ni leurs tests.
    - **État : réparé** en `2aad5eb101`. Les 24 clés, l'ordre des conseils, les commits des corrections et leurs tests y sont, et l'écart sur `GuideActions.kt` est dit.
 
-6. **Mineur : la liste des commits du rapport n'était pas tout à fait celle de l'historique.**
+6. Mineur, **corrigé** (852ab18665). La liste des commits du rapport n'était pas tout à fait celle de l'historique.
    - À `2aad5eb101`, dans « Rouge puis vert », la ligne de `372dda3483` recopiait l'adresse du dépôt, avec un nom de compte. Cinq lignes, de `5b879c98dc` à `b46abf3acd`, portaient des noms de tests absents des vrais titres des commits.
    - **État : réparé** en `852ab18665`. La ligne dit seulement « Merge », et une phrase annonce que ces noms de tests sont ajoutés dans le rapport.
 
@@ -65,7 +65,8 @@ Les scénarios des constats 1 à 4 décrivent le code d'avant les corrections (`
 
 - Rapport contre journaux : la garde transverse est verte (48 classes, 757 tests) ; le self-test est vert (401 verts, 0 rouge, 0 en quarantaine, 168 sautés) ; les tests de l'appli donnent 420 tests, 76 sautés, 1 rouge. `:project-model:test` a bien tourné en entier, sans rouge (2 472 tests, 1 sauté). Les 20 tests `P07` sont verts.
 - Le seul rouge, `Tour7MixEntryAboveGuideTest#phoneAt100`, sort aussi dans le journal de la base : même erreur, même ligne (69). Le lot ne touche pas ce test.
-- Les journaux ne nomment pas le commit joué. Leurs heures tombent après `b46abf3acd` et avant `2aad5eb101`, ce qui va avec le rapport ; depuis, seul le rapport a changé.
+- Chemins du rapport (`054ac63d86`) : les 12 tests du modèle sont passés dans une liste à part, avec les mêmes phrases et les mêmes noms ; les 8 lignes « chemin: » restantes nomment des tests de l'appli. Les 20 tests existent.
+- Les journaux ne nomment pas le commit joué. Leurs heures tombent après `b46abf3acd` et avant `2aad5eb101`, ce qui va avec le rapport ; depuis, seuls le rapport et cette relecture ont changé.
 
 ## Non vérifiable ici
 

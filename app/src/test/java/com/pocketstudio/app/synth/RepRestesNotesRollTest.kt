@@ -91,6 +91,7 @@ class RepRestesNotesRollTest {
     private var clip by mutableStateOf(NoteClip(16))
     private var harmony by mutableStateOf(Harmony())
     private var hints by mutableStateOf<List<Note>>(emptyList())
+    private var underPage by mutableStateOf(120)
     private var away by mutableStateOf(false)
     private var track by mutableStateOf<String?>(null)
     private var trackKey by mutableStateOf<Any?>(null)
@@ -139,7 +140,7 @@ class RepRestesNotesRollTest {
                 val pages = rememberSaveableStateHolder()
                 CompositionLocalProvider(LocalSpots provides spots) {
                     if (!away) pages.SaveableStateProvider("synth") {
-                        Column(Modifier.fillMaxSize().padding(top = 56.dp, bottom = 120.dp)) {
+                        Column(Modifier.fillMaxSize().padding(top = 56.dp, bottom = underPage.dp)) {
                             SynthScreen(Project().synth, 4, SynthActions(), notes = NotesUi(clip, emptyList(), -1, actions, harmony, hints = hints, trackName = track), startWithNotes = true)
                         }
                     }
@@ -233,7 +234,7 @@ class RepRestesNotesRollTest {
         assertEquals("a note of the scale: nothing to say", null, said())
     }
 
-    /** S-18-2: the far-out drag of a note straight up keeps its time, and the end of a note goes step by step too. */
+    /** S-18-2: the end of a note goes step by step too. */
     @Test
     fun farOutTheEndOfANoteGoesByOneStep() {
         clip = NoteClip(128, listOf(Note(32 * t, 24 * t, 72)))
@@ -243,8 +244,7 @@ class RepRestesNotesRollTest {
         val from = at(55.5f, 72)
         compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput {
             down(from)
-            val reach = viewConfiguration.touchSlop + stepPx
-            for (i in 1..12) moveTo(from + Offset(reach * i / 12, 0f))
+            for (i in 1..12) moveTo(from + Offset(stepPx * i / 12, 0f), 30)
             up()
         }
         idle()
@@ -423,8 +423,7 @@ class RepRestesNotesRollTest {
             val from = at(8f, 72)
             compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput {
                 down(from)
-                val reach = viewConfiguration.touchSlop + rows * rowPx
-                for (i in 1..12) moveTo(from - Offset(0f, reach * i / 12))
+                for (i in 1..12) moveTo(from - Offset(0f, rows * rowPx * i / 12), 30)
                 up()
             }
             idle()
@@ -436,7 +435,7 @@ class RepRestesNotesRollTest {
     @Test
     fun farOutANoteDragsByOneOrTwoSteps() {
         val note = Note(32 * t, 8 * t, 72)
-        for (steps in 1..2) {
+        for (steps in listOf(1, 2, 6)) {
             clip = NoteClip(128, listOf(note))
             if (steps == 1) { roll(); repeat(8) { if (compose.onNodeWithTag("zoom_out").fetchSemanticsNode().config.getOrNull(SemanticsProperties.Disabled) == null) click("zoom_out") } }
             idle()
@@ -445,14 +444,30 @@ class RepRestesNotesRollTest {
             val from = at(35f, 72)
             compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput {
                 down(from)
-                // As a finger does: a few pixels at a time, to where the note is where it is wanted.
-                val reach = viewConfiguration.touchSlop + steps * stepPx
-                for (i in 1..12) moveTo(from + Offset(reach * i / 12, 0f))
+                // As the control seat did: from the note to where it is wanted, no further.
+                for (i in 1..12) moveTo(from + Offset(steps * stepPx * i / 12, 0f), 30)
                 up()
             }
             idle()
             assertEquals("$steps step(s)", 32 + steps, clip.notes.single().start / t)
         }
+    }
+
+    /** S-18-2: a brief touch whose finger rolls a little is still a touch: it takes the note away, it does not move it. */
+    @Test
+    fun farOutABriefTouchIsStillATouch() {
+        clip = NoteClip(128, listOf(Note(32 * t, 8 * t, 72)))
+        roll()
+        repeat(8) { if (compose.onNodeWithTag("zoom_out").fetchSemanticsNode().config.getOrNull(SemanticsProperties.Disabled) == null) click("zoom_out") }
+        val stepPx = bounds("piano_roll").width / clip.steps
+        val from = at(35f, 72)
+        compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput {
+            down(from)
+            for (i in 1..4) moveTo(from + Offset(stepPx * i / 4, 0f), 20)
+            up()
+        }
+        idle()
+        assertEquals("the touch took it away", emptyList<Note>(), clip.notes)
     }
 
     /** S-18-3: « J'ouvre ou je tourne le piano roll avec « Sélectionner » actif : la grille ne saute pas quand je quitte le choix. » */
@@ -523,6 +538,25 @@ class RepRestesNotesRollTest {
         idle()
         shot("graves")
         assertRowsInSight(listOf(40, 47, 52))
+    }
+
+    /** p01a-D6, the control seat (chapter 6): every dotted note written, the next step begins with fewer rows in sight. */
+    @Test
+    @Config(qualifiers = "w411dp-h910dp-port-hdpi")
+    fun aStepWithNothingLeftToTouchLeavesTheViewAlone() {
+        val line = listOf(40, 40, 40, 40, 47, 52)
+        hints = line.mapIndexed { i, p -> Note(i * 2 * t, 2 * t, p) }
+        clip = NoteClip(16, hints)
+        track = "Basse"
+        TutoHints.step = "a"
+        screen()
+        val before = node("roll_key_52").positionInRoot.y - bounds("roll_view").top
+        assertRowsInSight(listOf(47, 52))
+        underPage = 330
+        idle()
+        TutoHints.step = "b"
+        idle()
+        assertEquals("the rows looked at did not move", before, node("roll_key_52").positionInRoot.y - bounds("roll_view").top, 1f)
     }
 
     /** Every new sentence, in the fourteen languages. */

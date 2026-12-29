@@ -53,8 +53,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pocketstudio.app.learn.spot
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.app.rhythm.liveColumnName
+import com.pocketstudio.app.rhythm.saidDone
+import com.pocketstudio.app.rhythm.stageSongPart
 import com.pocketstudio.app.sounds.SoundBrowser
 import com.pocketstudio.app.sounds.SoundBrowserUi
+import com.pocketstudio.model.cellHasContent
 import com.pocketstudio.model.CurveShape
 import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.Favorites
@@ -75,6 +79,7 @@ import com.pocketstudio.model.guide.guideText
 import com.pocketstudio.model.guide.guideTracks
 import com.pocketstudio.model.guide.shownName
 import com.pocketstudio.model.Macros
+import com.pocketstudio.model.Project
 import com.pocketstudio.model.i18n.listComma
 import com.pocketstudio.model.i18n.percent
 import com.pocketstudio.model.i18n.tr
@@ -83,7 +88,10 @@ import com.pocketstudio.ui.fadingEdges
 import com.pocketstudio.model.layersOf
 import com.pocketstudio.model.sceneLabel
 import com.pocketstudio.model.sceneTitle
+import com.pocketstudio.model.SongPart
+import com.pocketstudio.model.togglePartTrack
 import com.pocketstudio.model.track
+import com.pocketstudio.model.withPartScene
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.NeonCard
 import com.pocketstudio.ui.ProSlider
@@ -108,8 +116,8 @@ class TrackSheetActions(
     val togglePart: ((Int) -> Unit)? = null,
     /** « Garder ce son dans mes favoris ». */
     val favorite: (() -> Unit)? = null,
-    /** « Réutiliser ce motif ailleurs »: Structure's parts. */
-    val reuse: (() -> Unit)? = null,
+    /** « Réutiliser ce motif dans une autre partie »: the part (a scene, see [reuseTargets]) that plays it too. */
+    val reuse: ((Int) -> Unit)? = null,
     /** « Copier cette chaîne sur… » track (key). */
     val copyTo: (String) -> Unit = {},
     /** « Ramener » a line of the history (its group id). */
@@ -140,6 +148,8 @@ fun TrackSheet(
     notice: String?,
     actions: TrackSheetActions,
     now: Long = System.currentTimeMillis(),
+    /** The parts « Réutiliser ce motif dans une autre partie » offers. */
+    reuseIn: List<ReuseTarget> = emptyList(),
     /** The Guide has not read the song yet. */
     loading: Boolean = sheet == null,
     /** The track is heard alone in a loop now. */
@@ -173,7 +183,7 @@ fun TrackSheet(
                     WhenColumn(sheet, partNames, actions)
                     ChainColumn(sheet, actions)
                     OftenColumn(sheet)
-                    ElsewhereColumn(targets, actions)
+                    ElsewhereColumn(targets, reuseIn, actions)
                     HistoryColumn(sheet.lines, now, actions.revert)
                 }
             }
@@ -375,11 +385,11 @@ private fun OftenColumn(sheet: GuideSheet) {
 
 /** « Ailleurs ? »: keep the sound, reuse the pattern, copy the chain onto another track. */
 @Composable
-private fun ElsewhereColumn(targets: List<SheetTarget>, actions: TrackSheetActions) {
+private fun ElsewhereColumn(targets: List<SheetTarget>, reuseIn: List<ReuseTarget>, actions: TrackSheetActions) {
     NeonCard(Modifier.testTag("track_sheet_elsewhere")) {
         SectionLabel(tr("Ailleurs ?"), foldKey = "sheet.elsewhere")
         actions.favorite?.let { SheetLink(tr("Garder ce son dans mes favoris"), "track_sheet_favorite", it) }
-        actions.reuse?.let { SheetLink(tr("Réutiliser ce motif dans une autre partie"), "track_sheet_reuse", it) }
+        actions.reuse?.let { ReuseMotifLink(reuseIn, it) }
         if (targets.isNotEmpty()) {
             var open by remember { mutableStateOf(false) }
             Box {
@@ -389,6 +399,20 @@ private fun ElsewhereColumn(targets: List<SheetTarget>, actions: TrackSheetActio
                         DropdownMenuItem(text = { Text(t.name) }, onClick = { open = false; actions.copyTo(t.key) }, modifier = Modifier.testTag("track_sheet_copy_${t.key}"))
                     }
                 }
+            }
+        }
+    }
+}
+
+/** « Réutiliser ce motif dans une autre partie » (T18-16, V2-138): its parts under it, a touch and the pattern is in it. */
+@Composable
+private fun ReuseMotifLink(parts: List<ReuseTarget>, pick: (Int) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        SheetLink(tr("Réutiliser ce motif dans une autre partie"), "track_sheet_reuse") { open = true }
+        ScaledDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            parts.forEach { t ->
+                DropdownMenuItem(text = { Text(t.name) }, onClick = { open = false; pick(t.scene) }, modifier = Modifier.testTag("track_sheet_reuse_${t.scene}"))
             }
         }
     }
@@ -478,7 +502,7 @@ internal fun TrackSheetRoute(
     changeSound: (Int) -> Unit,
     layers: (Int) -> Unit,
     effects: (Int) -> Unit,
-    reuse: () -> Unit,
+    reuse: (from: Int, to: Int) -> Unit,
 ) {
     val project by vm.project.collectAsStateWithLifecycle()
     val guide by vm.guide.ui.collectAsStateWithLifecycle()
@@ -495,10 +519,13 @@ internal fun TrackSheetRoute(
     }
     val inst = key.removePrefix("inst:").toIntOrNull()?.takeIf { key.startsWith("inst:") }
     // Each part by its section's name (« Drop »), else its scene's letter.
-    val partNames = remember(project) { project.song.map { project.sceneLabel(it.scene).takeIf(String::isNotBlank)?.let(com.pocketstudio.model.Scene::shownLabel) ?: project.sceneTitle(it.scene) } }
+    val partNames = remember(project) { project.song.map { project.shownPart(it.scene) } }
     // The chain goes to a track of the same family ([sheetTargets]).
     val targets = sheetTargets(project, tracks, key)
     val partKey = GuideTrack.partKey(key)
+    // T18-16: « ce motif », the scene it is written in, and the parts that do not play it yet.
+    val motif = remember(project, partKey) { partKey?.let { project.motifScene(it) } }
+    val reuseIn = remember(project, partKey, motif) { if (partKey == null || motif == null) emptyList() else project.reuseTargets(partKey, motif) }
     val aloneTarget = remember(key) { com.pocketstudio.app.rhythm.AloneTarget.ofKey(key) }
     val alone by vm.alone.collectAsStateWithLifecycle()
     // The sheet keeps « Écouter seule » going (its sound changed from here is heard in the loop).
@@ -512,6 +539,7 @@ internal fun TrackSheetRoute(
         },
         partNames = partNames,
         targets = targets,
+        reuseIn = reuseIn,
         notice = guideNotice ?: notice,
         loading = guide.loading,
         alone = alone?.target == aloneTarget,
@@ -522,13 +550,48 @@ internal fun TrackSheetRoute(
             effects = { effects(track.channel) },
             togglePart = partKey?.takeIf { project.song.isNotEmpty() }?.let { k -> { i: Int -> vm.togglePartTrack(i, k) } },
             favorite = inst?.takeIf { project.track(it).let { t -> t.instrument == null && t.engine <= InstrumentTrack.ENGINE_PLAITS } }?.let { id -> { vm.saveFavoriteOf(id) } },
-            reuse = if (project.song.isNotEmpty() && partKey != null) reuse else null,
+            reuse = motif?.takeIf { reuseIn.isNotEmpty() }?.let { from -> { to: Int -> reuse(from, to) } },
             copyTo = { to -> vm.copyChain(key, to) },
             revert = { id -> vm.guide.revert(id) },
             dismissNotice = { guideNotice = null; vm.dismissNotice() },
             listenAlone = if (aloneTarget.isEmpty) null else ({ vm.toggleAlone(aloneTarget) }),
         ),
     )
+}
+
+/** A part « Réutiliser ce motif » can put the pattern in: its scene, wherever the song plays it, and its [name]. */
+class ReuseTarget(val scene: Int, val name: String)
+
+/** The scene track [key]'s pattern is taken from: the one shown when it holds one, else its first in the song; null: none. */
+internal fun Project.motifScene(key: String): Int? =
+    scene.takeIf { cellHasContent(key, it) } ?: song.firstOrNull { it.plays(key) && cellHasContent(key, it.sceneFor(key)) }?.sceneFor(key)
+
+private fun SongPart.playsMotif(key: String, motif: Int) = plays(key) && sceneFor(key) == motif
+
+/** The song's parts, each once in the song's order, where track [key] does not play scene [motif]'s pattern everywhere yet. */
+internal fun Project.reuseTargets(key: String, motif: Int): List<ReuseTarget> =
+    song.filterNot { it.playsMotif(key, motif) }.map { it.scene }.distinct().let { scenes ->
+        val twins = scenes.groupingBy { shownPart(it) }.eachCount()
+        // Two parts of one name: their letters tell them apart.
+        scenes.map { ReuseTarget(it, shownPart(it).takeIf { n -> twins[n] == 1 } ?: sceneTitle(it)) }
+    }
+
+/** A part by its section's name (« Drop »), else its scene's letter. */
+private fun Project.shownPart(scene: Int): String = sceneLabel(scene).takeIf(String::isNotBlank)?.let(com.pocketstudio.model.Scene::shownLabel) ?: sceneTitle(scene)
+
+/** Track [key] plays scene [motif]'s pattern in every part [part] of the song, on where it was silent; no pattern is written over. */
+internal fun Project.withMotifIn(key: String, motif: Int, part: Int): Project =
+    song.indices.filter { song[it].scene == part }.fold(this) { p, i ->
+        p.withPartScene(i, key, motif).let { if (it.song[i].plays(key)) it else it.togglePartTrack(i, key) }
+    }
+
+/** « Réutiliser ce motif dans une autre partie »: one step back, said with « Annuler », heard from the part's next turn. */
+internal fun RhythmViewModel.reuseMotif(key: String, motif: Int, part: Int) {
+    val before = project.value
+    session.edit { it.withMotifIn(key, motif, part).sanitized() }
+    if (project.value.song == before.song) return
+    saidDone(tr("« %1\$s » rejoue dans « %2\$s ».", liveColumnName(project.value, key), project.value.sceneTitle(part)))
+    if (com.pocketstudio.engine.NativeEngine.isAvailable && transport.value.playing && sessionUi.value.songIndex >= 0) stageSongPart()
 }
 
 // --- Les couches (§3.4, G3) ----------------------------------------------------------------------------

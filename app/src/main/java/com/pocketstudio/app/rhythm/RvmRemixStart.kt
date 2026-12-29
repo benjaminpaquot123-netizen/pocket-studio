@@ -61,10 +61,12 @@ internal fun RhythmViewModel.lengthenSongForRemixBody() {
     // Fresh review (grave): the engine may already hold the song's end for the part playing; the parts added
     // after it are staged as « + » does ([insertSongPart]); the part on now keeps playing.
     if (following && project.value.song != before) followSongEdit { i, _ -> i }
+    dropPastEndNotice()
 }
 
 /** Chantier 10: « Couper la chanson à la fin »: the remix's stems end with the song (a short fade); one undo step. */
 internal fun RhythmViewModel.cutRemixAtSongEndBody() {
     session.edit { it.withRemixCutAtSongEnd() }
     pushRemix()
+    dropPastEndNotice()
 }

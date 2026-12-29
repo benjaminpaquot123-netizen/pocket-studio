@@ -1,7 +1,9 @@
 package com.pocketstudio.app.rhythm
 
+import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.Remix
+import com.pocketstudio.model.heardEnd
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.remixEndBars
 import com.pocketstudio.model.remixOverrunSeconds
@@ -34,4 +36,22 @@ internal fun RhythmViewModel.sayRemixPastEnd() {
     }
 }
 
-internal fun RhythmViewModel.setRemixStartBarBody(bar: Int) = editRemix("remix-start") { it.copy(startBar = bar.coerceIn(0, Remix.MAX_START_BAR)) }
+internal fun RhythmViewModel.setRemixStartBarBody(bar: Int) = editRemix("remix-start") { it.copy(startBar = bar.coerceIn(0, it.lastStartBar(remixSecondsNow()))) }
+
+/**
+ * C18-remix-17: the last bar of the song that still has something to play, the song [seconds] long (or as long as its
+ * last piece, once cut); any bar when its length or its tempo is not known.
+ */
+internal fun Remix.lastStartBar(seconds: Double): Int {
+    val rate = OfflineExport.SAMPLE_RATE
+    val bar = barFrames(rate)
+    if (bar <= 0 || seconds <= 0) return Remix.MAX_START_BAR
+    val end = heardEnd(seconds).takeIf { it > 0 } ?: seconds
+    val left = Math.round(end * rate) - Math.round(firstBeat * rate)
+    return ((left - 1).coerceAtLeast(0) / bar).toInt().coerceAtMost(Remix.MAX_START_BAR)
+}
+
+/** V1-037: « La chanson dépasse… » goes once the song ends in time. */
+internal fun RhythmViewModel.dropPastEndNotice() {
+    if (_notice.value != null && _notice.value == _noticeLengthen.value && remixPastEnd() <= 0) dismissNotice()
+}

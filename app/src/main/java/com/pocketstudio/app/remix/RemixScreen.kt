@@ -76,6 +76,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import com.pocketstudio.app.rhythm.StemOverview
+import com.pocketstudio.app.rhythm.lastStartBar
 import com.pocketstudio.model.Remix
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.separation.Demucs
@@ -1010,7 +1011,9 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
             IconButton(onClick = { actions.setStartBar(r.startBar - 1) }, enabled = r.startBar > 0, modifier = Modifier.testTag("remix_bar_prev")) {
                 Icon(Icons.Filled.Remove, contentDescription = tr("Mesure précédente"))
             }
-            IconButton(onClick = { actions.setStartBar(r.startBar + 1) }, modifier = Modifier.testTag("remix_bar_next")) {
+            // C18-remix-17: no further than the song's last bar.
+            val last = r.lastStartBar(r.seconds.takeIf { it > 0 } ?: ui.overview?.let { it.frames / 48_000.0 } ?: 0.0)
+            IconButton(onClick = { actions.setStartBar(r.startBar + 1) }, enabled = r.startBar < last, modifier = Modifier.testTag("remix_bar_next")) {
                 Icon(Icons.Filled.Add, contentDescription = tr("Mesure suivante"))
             }
         }

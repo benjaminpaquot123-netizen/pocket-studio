@@ -1,5 +1,6 @@
 package com.pocketstudio.app.ui
 
+import com.pocketstudio.app.library.asPlaced
 import com.pocketstudio.app.report.isStorageFull
 import com.pocketstudio.app.report.forUser
 import androidx.compose.ui.text.style.TextOverflow
@@ -516,6 +517,12 @@ private fun leavePadLive(rhythmVm: RhythmViewModel) {
     rhythmVm.leaveLiveEndingTake()
 }
 
+/**
+ * C18T-76B, V1-150: the name a sound of the library takes on a pad: one of the app's shows in the interface's language
+ * ([com.pocketstudio.app.library.asPlaced]), one of the user's keeps its own.
+ */
+private fun libraryName(option: com.pocketstudio.app.library.SoundOption): String = option.asPlaced().name.substringBefore(" · ")
+
 /** A pad's sheet asked for by the Guide, over the page one is on (as RhythmScreen shows it over the grid). */
 @Composable
 private fun GuidePadSheet(lane: Int, simple: Boolean, rhythmVm: RhythmViewModel, libraryVm: com.pocketstudio.app.library.SoundLibraryViewModel, toLibrary: () -> Unit, close: () -> Unit) {
@@ -530,7 +537,7 @@ private fun GuidePadSheet(lane: Int, simple: Boolean, rhythmVm: RhythmViewModel,
         rhythmVm.selectPad(lane)
         rhythmVm.dismissSampleError()
         libraryVm.use(option.ref) { pcm ->
-            if (!done(pcm, option.name.substringBefore(" · "))) libraryVm.notice(tr("Un son est encore en train d'être posé ou enregistré : réessaie dans un instant."))
+            if (!done(pcm, libraryName(option))) libraryVm.notice(tr("Un son est encore en train d'être posé ou enregistré : réessaie dans un instant."))
         }
     }
     val target = alone?.target
@@ -3928,7 +3935,7 @@ fun AppRoot() {
                                         padSoundOptions(lane, packsOnPhone).getOrNull(i)?.let { option ->
                                             rhythmVm.dismissSampleError()
                                             libraryVm.use(option.ref) { pcm ->
-                                                if (!rhythmVm.placeOnPad(pcm, option.name.substringBefore(" · "), oneShot = true)) {
+                                                if (!rhythmVm.placeOnPad(pcm, libraryName(option), oneShot = true)) {
                                                     libraryVm.notice(tr("Un son est encore en train d'être posé ou enregistré : réessaie dans un instant."))
                                                 }
                                             }
@@ -3938,7 +3945,7 @@ fun AppRoot() {
                                         padSoundOptions(lane, packsOnPhone).getOrNull(i)?.let { option ->
                                             rhythmVm.dismissSampleError()
                                             libraryVm.use(option.ref) { pcm ->
-                                                if (!rhythmVm.addPadLayer(lane, pcm, option.name.substringBefore(" · "))) {
+                                                if (!rhythmVm.addPadLayer(lane, pcm, libraryName(option))) {
                                                     libraryVm.notice(tr("Un son est encore en train d'être posé ou enregistré : réessaie dans un instant."))
                                                 }
                                             }
@@ -4830,7 +4837,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                         ),
                                         com.pocketstudio.app.midi.LearnUi(
                                             mappings = project.midiMap.map { it.controller to controlLabel(it.target, project, strips) },
-                                            targets = learnTargets(project, strips).map { controlLabel(it, project, strips) to it },
+                                            targets = learnTargets(project, strips, rhythmVm.selectedTrack.collectAsStateWithLifecycle().value).map { controlLabel(it, project, strips) to it },
                                             waiting = learning?.let { controlLabel(it, project, strips) },
                                             learn = { rhythmVm.learn(it as? com.pocketstudio.model.AutoTarget) },
                                             remove = rhythmVm::removeMapping,
@@ -5366,11 +5373,16 @@ internal fun heardPeaks(ov: com.pocketstudio.app.rhythm.StemOverview, stem: Int,
     return if (first >= all.size) null else all.copyOfRange(first, all.size)
 }
 
-/** Settings a MIDI knob can move: the instrument's sound, live effects, tempo, then the mixer. */
-fun learnTargets(p: Project, strips: List<com.pocketstudio.app.mixer.StripInfo>): List<com.pocketstudio.model.AutoTarget> {
+/**
+ * Settings a MIDI knob can move: the instrument's sound, live effects, tempo, then the mixer. C18T-76B: a model [track]
+ * plays that does not hear « Déclin » nor « Couleur » is not offered them, as on its page of knobs ([KnobPages]).
+ */
+fun learnTargets(p: Project, strips: List<com.pocketstudio.app.mixer.StripInfo>, track: Int): List<com.pocketstudio.model.AutoTarget> {
     val t = com.pocketstudio.model.MidiMapping
+    val heard = if (p.track(track).engine != 1) null else com.pocketstudio.app.midi.KnobPages.slots(com.pocketstudio.app.midi.KnobScreen.Synthe, p, track, strips)
+        .map { it.target.target }.filter { it.kind == com.pocketstudio.model.AutoTarget.PLAITS }.map { it.param }
     return com.pocketstudio.app.synth.SYNTH_LABELS.map { (index, _) -> com.pocketstudio.model.AutoTarget(t.SYNTH, param = index) } +
-        (1..com.pocketstudio.model.PlaitsPatch.PARAMS.size).map { com.pocketstudio.model.AutoTarget(t.PLAITS, param = it) } +
+        (1..com.pocketstudio.model.PlaitsPatch.PARAMS.size).filter { heard == null || it in heard }.map { com.pocketstudio.model.AutoTarget(t.PLAITS, param = it) } +
         listOf(0, 1).map { com.pocketstudio.model.AutoTarget(t.PERFORMANCE, param = it) } +
         com.pocketstudio.model.AutoTarget(t.TEMPO) +
         com.pocketstudio.app.mixer.automationTargets(p.mixer.channels, p.mixer.master, strips)
@@ -5805,7 +5817,7 @@ private fun trackSoundBrowser(vm: RhythmViewModel, project: com.pocketstudio.mod
             family = track?.let { com.pocketstudio.app.sounds.familyOfTrack(it) },
             describe = { (it.sound as? PlaitsPatch)?.let(SoundLooks::describe) },
             saveNamed = { vm.savePlaitsFavorite(it) }, nextName = com.pocketstudio.model.Favorites.nextName(favorites.plaits.map { it.name }),
-            keptAs = vm.keptPlaitsName(), rename = vm::renamePlaitsFavorite,
+            keptAs = vm.keptPlaitsName(), rename = vm::renamePlaitsFavorite, owner = track?.id,
         )
     } else {
         SoundBrowserUi(
@@ -5823,7 +5835,7 @@ private fun trackSoundBrowser(vm: RhythmViewModel, project: com.pocketstudio.mod
             // Lot C10 (SONS-47): « Piste 2 » (its name says no family) opens on its notes' family, never the basses.
             family = track?.let { com.pocketstudio.app.sounds.familyOfTrack(it) },
             saveNamed = { vm.saveSynthFavorite(it) }, nextName = com.pocketstudio.model.Favorites.nextName(favorites.synth.map { it.name }),
-            keptAs = vm.keptSynthName(), rename = vm::renameSynthFavorite,
+            keptAs = vm.keptSynthName(), rename = vm::renameSynthFavorite, owner = track?.id,
         )
     }
 
@@ -6468,7 +6480,7 @@ private fun LivePadSoundPick(
         now?.let { n ->
             (com.pocketstudio.app.library.libraryChoices(kind, packsUi.installed, styleId).flatMap { it.options } +
                 mine.map { com.pocketstudio.app.library.SoundOption(com.pocketstudio.app.library.SoundRef.Mine(it.id), it.name) })
-                .firstOrNull { o -> o.name.substringBefore(" · ") == n || o.name == n }?.ref
+                .firstOrNull { o -> libraryName(o) == n || o.name.substringBefore(" · ") == n || o.name == n }?.ref
         }
     }
     ScaledDialog(onDismissRequest = close, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
@@ -6518,7 +6530,7 @@ private fun LivePadSoundPick(
                                 libraryVm.markUsed(option.ref)
                                 libraryVm.use(option.ref) { pcm ->
                                     val own = (option.ref as? com.pocketstudio.app.library.SoundRef.Mine)?.let { r -> mySounds.firstOrNull { it.id == r.id } }
-                                    val name = own?.name ?: option.name.substringBefore(" · ")
+                                    val name = own?.name ?: libraryName(option)
                                     val hit = com.pocketstudio.model.AutoTempo.isHit(
                                         option.ref is com.pocketstudio.app.library.SoundRef.Kit || option.ref is com.pocketstudio.app.library.SoundRef.Party,
                                         own?.kind ?: (option.ref as? com.pocketstudio.app.library.SoundRef.Pack)?.sound?.kind,

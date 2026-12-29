@@ -214,6 +214,7 @@ class P35SeparationTest {
             service.withIntent(shadowOf(app).nextStartedService).startCommand(0, 3)
             val said = shown(service)
             line.close()
+            silent.close()
             assertTrue(said, "Le téléchargement annulé finit de s'arrêter : « Neuve » passe juste après." in said)
             waitUntil("the song never had its turn") { SeparationJob.state.value is SeparationState.Done }
         } finally {

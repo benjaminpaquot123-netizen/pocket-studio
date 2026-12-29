@@ -45,3 +45,12 @@ REP-DECOUPE-APPROOT ni dans REP-RESTES-PLANCHE).
 
 ## 4. `garde-classes.txt`
 Rapports des 19 lots cherchés : aucun ne note de classe « à ajouter ». Rien ajouté.
+
+## 5. Assemblé hors de la porte large, et pourquoi
+Répétition des portes dans un clone jetable, arrêtée après deux refus sur deux. `c18t 86` et `c18t 41` se bloquent l'un l'autre (deux lots ouverts sur
+`rhythm/RhythmViewModel.kt`) et 86 touche `engine/` sans ligne « mesure avant: ». En sortir demande de bouger des branches de lots, ce que la
+fiche interdit. Donc deux fusions git ordinaires, le « moins de têtes possible » de la fiche :
+- `1c736c3d75` : REP-DECOUPE-APPROOT ; `df090a5f7e` : REP-RESTES-PLANCHE. Aucun conflit. Les 19 têtes sont ancêtres de la tête ; `4b11f8c02d` ne l'est pas.
+- Code identique à l'arbre prévu `74ec7ca8d1` (seul ce document diffère).
+- **Ce que cela n'apporte pas** : pas de fiche de porte, pas de traces du portail pour ces lots, pas de rejeux joués par la porte. Le pré-vol est
+  donc celui de la fiche (garde transverse, `:project-model:test`, classes de `garde-classes.txt`, contrôles rapides).

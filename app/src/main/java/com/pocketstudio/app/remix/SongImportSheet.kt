@@ -60,6 +60,8 @@ import com.pocketstudio.ui.ScaledAlertDialog
 fun SongImportSheet(
     set: StemSet, project: Project, sections: suspend () -> List<SongSection>,
     put: (SongImport, List<SongSection>) -> Unit, cancel: () -> Unit,
+    /** V2-092: « Nouveau morceau », a new song made with this one, the open project untouched; null: not offered. */
+    toNew: (() -> Unit)? = null,
 ) {
     val info = set.info
     var choice by remember(set.id) { mutableStateOf(SongImport.defaults(project, songBeats(set))) }

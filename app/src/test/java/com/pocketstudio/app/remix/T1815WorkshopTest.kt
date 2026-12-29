@@ -70,6 +70,27 @@ class T1815WorkshopTest {
             .assertTextEquals("Pad 2 du Live · Refrain (Matin) · Pad 5 du Live (Matin)")
     }
 
+    /** The app gives the workshop the board behind [beforePlay]. */
+    @Test
+    fun insideTheAppAPiecePutInAnotherSongSaysItsNameToo() {
+        val store = CutShelfStore(tmp.newFolder("shelf"))
+        WorkshopTestKit.seed(store, "a", "Chanson A", 2)
+        val piece = store.pieces("a").first()
+        val host = WorkshopTestKit.RouterHost(WorkshopTestKit.project("zz").copy(name = "Matin"), store)
+        val router = StemBoardRouter(scope, host, WorkshopTestKit.Edits(), WorkshopTestKit.Player())
+        val sel = StemSelection("a", piece.stem, piece.start, piece.end)
+        router.send(sel, StemDestination.LivePad(4))
+        router.send(sel, StemDestination.Track(atStep = 64))
+        // Another song is opened: the piece serves there too.
+        host.p = WorkshopTestKit.project("zz").copy(name = "Soir")
+        router.send(sel, StemDestination.LivePad(1))
+        val set = WorkshopTestKit.song(tmp.newFolder("stems"), "a", "Chanson A")
+        compose.setContent { PocketStudioTheme { WorkshopScreen(router.beforePlay {}, listOf(set), onClose = {}) } }
+        // The open song needs no name; the others say theirs.
+        compose.onNodeWithTag("workshop_badge_${piece.id}", useUnmergedTree = true).performScrollTo()
+            .assertTextEquals("Pad 2 du Live · Refrain (Matin) · Pad 5 du Live (Matin)")
+    }
+
     // --- V2-008 -----------------------------------------------------------------------------------
 
     /** Where [tag] is laid out, whole: not clipped by what scrolls over it. */

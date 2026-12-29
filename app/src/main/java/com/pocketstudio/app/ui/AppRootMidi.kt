@@ -50,7 +50,7 @@ internal fun MidiIn(shell: Shell) {
                 MidiCommand.Stop -> rhythmVm.stop()
                 is MidiCommand.Tempo -> rhythmVm.followClockTempo(c.bpm)
                 is MidiCommand.Note -> rhythmVm.midiNote(c.channel, c.pitch, c.velocity, c.on)
-                is MidiCommand.Control -> if (!rhythmVm.midiControl(c.channel, c.controller, c.value)) {
+                is MidiCommand.Control -> routeControl(knobsVm.learningControl.value != null, { rhythmVm.midiControl(c.channel, c.controller, c.value) }) {
                     val m = midiVm.state.value
                     knobsVm.control(c.controller, c.value, m.controller?.name ?: m.sources.firstOrNull { it.id == m.connected }?.name, c.channel)
                 }
@@ -141,4 +141,9 @@ internal fun PadLearningEnds(shell: Shell) {
     val toolPage by shell.toolPageState
     // --- as it was in AppRoot()
     EndPadLearning(tab == AppTab.Outils && toolPage == ToolPage.Midi && !showPadLive && !showLive && !showProjects, midiVm)
+}
+
+/** A controller's knob, fader or button moved: [taken] by the notes' own use of it (pedal, wheel), else to the [knobs]. */
+internal fun routeControl(learning: Boolean, taken: () -> Boolean, knobs: () -> Unit) {
+    if (!taken()) knobs()
 }

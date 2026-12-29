@@ -79,7 +79,7 @@ internal fun RemixOpening(shell: Shell) {
                 songImport = null
                 songImportFromHome = false
                 val adopted = rhythmVm.useSong(set, heard, choice, parts)
-                val what = listOfNotNull(set.info.bpm.takeIf { it > 0 }?.let { "%.0f BPM".format(it) }, set.info.keyLabel)
+                val what = fittedTo(set.info, choice)
                 val said = when {
                     !adopted -> tr("Ton morceau garde son tempo (%s) : la chanson s'y cale, sans changer de hauteur.", "%.0f BPM".format(rhythmVm.project.value.tempoBpm))
                     what.isNotEmpty() -> tr("Morceau calé : %s", what.joinToString(", "))
@@ -109,3 +109,7 @@ internal fun RemixOpening(shell: Shell) {
         }
     }
 }
+
+/** What the project took from the song put in it, for « Morceau calé : … ». */
+internal fun fittedTo(info: com.pocketstudio.app.remix.SongInfo, choice: com.pocketstudio.model.SongImport): List<String> =
+    listOfNotNull(info.bpm.takeIf { it > 0 }?.let { "%.0f BPM".format(it) }, info.keyLabel)

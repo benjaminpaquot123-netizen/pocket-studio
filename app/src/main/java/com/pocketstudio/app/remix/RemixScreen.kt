@@ -221,6 +221,8 @@ class RemixActions(
     val seeSong: () -> Unit = {},
     /** Remix audit 1215, W8: « Aller aux pads » / « Aller au Live » after a piece left the workshop: the Live. */
     val openLive: () -> Unit = {},
+    /** V1-120: « Voir » after a piece put on a drum pad from the cut: the kit's pads. */
+    val openDrums: () -> Unit = {},
 )
 
 /**
@@ -426,6 +428,8 @@ fun RemixScreen(
                 model = cut,
                 onClose = { cutOpen = false; actions.cutClosed(); cutBack?.let { workshopOpen = it }; cutBack = null },
                 onSee = actions.seeSong,
+                onLive = actions.openLive,
+                onDrums = actions.openDrums,
                 onWorkshop = {
                     cutTicks = cut.chosen.mapNotNull { cut.pieces.getOrNull(it) }.map { it.start until it.end }
                     cutOpen = false
@@ -644,6 +648,16 @@ private fun RemixThumbRow(ui: RemixUi, pick: () -> Unit, download: () -> Unit, c
 @Composable
 private fun thumbWords() = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, MaterialTheme.typography.labelLarge.fontSize)
 
+/** V1-078: another song put in the project: the page goes back to its top, where that song's card and title are. */
+@Composable
+private fun TopOnNewSong(song: String?, vararg columns: androidx.compose.foundation.ScrollState) {
+    var shown by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(song) }
+    androidx.compose.runtime.LaunchedEffect(song) {
+        if (song != null && song != shown) columns.forEach { it.scrollTo(0) }
+        shown = song
+    }
+}
+
 @Composable
 private fun RemixPanes(
     ui: RemixUi, actions: RemixActions, openBoard: () -> Unit, openCut: () -> Unit, cutSong: (StemSet) -> Unit, cutFor: String?,
@@ -687,12 +701,14 @@ private fun RemixPanes(
     }
     val startThenTail: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = { start(); tail?.invoke() }
     val phoneScroll = rememberScrollState()
+    val leftScroll = rememberScrollState()
+    TopOnNewSong(ui.remix.setId.takeIf { !ui.home }, phoneScroll, leftScroll)
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
         val lying = com.pocketstudio.ui.twoPanes(maxWidth, maxHeight)
         val height = maxHeight
         @Composable
-        fun centred(m: Modifier, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
-            Column(m.verticalScroll(rememberScrollState())) {
+        fun centred(m: Modifier, scroll: androidx.compose.foundation.ScrollState, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+            Column(m.verticalScroll(scroll)) {
                 Column(
                     Modifier.fillMaxWidth().heightIn(min = height).padding(horizontal = 6.dp, vertical = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically), content = content,
@@ -700,10 +716,10 @@ private fun RemixPanes(
             }
         }
         when {
-            ui.sets.isEmpty() && lying -> com.pocketstudio.ui.ReadingWidth { centred(Modifier.fillMaxSize().padding(horizontal = 6.dp), startThenTail) }
+            ui.sets.isEmpty() && lying -> com.pocketstudio.ui.ReadingWidth { centred(Modifier.fillMaxSize().padding(horizontal = 6.dp), leftScroll, startThenTail) }
             lying -> Row(Modifier.fillMaxSize().padding(horizontal = 6.dp)) {
-                centred(Modifier.weight(1f).fillMaxHeight(), startThenTail)
-                centred(Modifier.weight(1f).fillMaxHeight(), cards)
+                centred(Modifier.weight(1f).fillMaxHeight(), leftScroll, startThenTail)
+                centred(Modifier.weight(1f).fillMaxHeight(), rememberScrollState(), cards)
             }
             // REV-89 (L23): one column and one scroll, with or without songs: the first song no longer swaps the
             // column for a new one back at its top.
@@ -744,7 +760,12 @@ private fun RemixStart(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit
                 s.progress, actions.cancel,
             )
             // REMIX-R, CMA-19: one bar from the reading to the tempo, only forward ([SeparationBar]).
-            is SeparationState.Decoding -> Progress(tr("Lecture de « %s »…", s.name), SeparationBar.fraction(s), actions.cancel)
+            is SeparationState.Decoding -> Progress(
+                // C18-remix-15: chosen right after « Annuler », the song waits for the cancelled one to stop.
+                if (SeparationService.waiting.collectAsState().value) tr("La séparation annulée finit de s'arrêter : « %s » passe juste après.", s.name)
+                else tr("Lecture de « %s »…", s.name),
+                SeparationBar.fraction(s), actions.cancel,
+            )
             is SeparationState.Separating -> {
                 // Lot remix-1214, B3: the four stems appear while the model works.
                 SeparationAnim(s.progress)
@@ -1208,17 +1229,21 @@ private fun pageCovered(root: android.view.View): Boolean {
 
 /** What to do for each project playing [song]: [users] by saved name (the bin's say so), plus the open one when [open]. */
 private fun songInUse(song: String, users: List<String>, open: Boolean): String {
-    val binned = users.count { it.endsWith(tr(" (corbeille)")) }
-    val alive = users.size - binned + if (open) 1 else 0
+    // C18-remix-89: the version kept from before the last session holds the song after « Retirer du morceau »: not asked again.
+    val before = tr("Copie d'avant la dernière séance")
+    val held = users.count { before in it }
+    val binned = users.count { before !in it && it.endsWith(tr(" (corbeille)")) }
+    val alive = users.size - held - binned + if (open) 1 else 0
     val names = (listOfNotNull(tr("le morceau ouvert").takeIf { open }) + users.map { tr("« %s »", com.pocketstudio.model.DefaultNames.shown(it)) })
         .distinct().joinToString(", ")
-    if (alive == 1 && binned == 0) {
+    if (alive == 1 && binned == 0 && held == 0) {
         return tr("« %s » joue dans %s. Retire-le d'abord de ce morceau (« Retirer du morceau ») pour pouvoir le supprimer.", song, names)
     }
     return listOfNotNull(
         tr("« %s » joue dans %s.", song, names),
         tr("Pour pouvoir la supprimer, ouvre chaque morceau et touche « Retirer du morceau ».").takeIf { alive > 0 },
         tr("Pour un morceau de la corbeille : restaure-le et retires-en la chanson, ou vide la corbeille.").takeIf { binned > 0 },
+        tr("Une copie d'avant la dernière séance la garde encore : elle se libère quand tu modifies ce morceau à une prochaine séance, ou quand tu le supprimes et vides la corbeille.").takeIf { held > 0 },
     ).joinToString(" ")
 }
 

@@ -203,6 +203,9 @@ fun CutScreen(
     onSee: (() -> Unit)? = null,
     /** Remix audit 1215, W2: « Voir » after « 4 bouts rangés dans l'atelier » (null: no button). */
     onWorkshop: (() -> Unit)? = null,
+    /** V1-120: « Voir » after a piece on a live pad or in the Live (the Live), on a drum pad (the kit's pads); null: no button. */
+    onLive: (() -> Unit)? = null,
+    onDrums: (() -> Unit)? = null,
 ) {
     androidx.activity.compose.BackHandler(onBack = { actions.stop(); onClose() })
     val levels = remember(ui.setId, ui.frames, ui.peaks) { BoardPeaks(Demucs.STEMS.size) }
@@ -216,7 +219,8 @@ fun CutScreen(
     // Remix code 1215, R1: « Un bout » is let go only once it really arrived somewhere.
     val arrived by remember(work) { derivedStateOf { work.value.arrived } }
     LaunchedEffect(arrived) { arrived?.let { model.arrived(it.sel); CutVisits.arrived(actions, it) } }
-    val see = remember(work, onSee) { derivedStateOf { onSee != null && work.value.placed != null } }
+    val seeOf = remember(actions, onSee, onLive, onDrums) { { now: StemBoardState -> whereToSee(actions, now, onSee, onLive, onDrums) } }
+    val see = remember(work, seeOf) { derivedStateOf { seeOf(work.value) != null } }
     val scope = rememberCoroutineScope()
     var finding by remember { mutableStateOf(false) }
     // C18-remix-09: one search at a time, the last one asked for.
@@ -545,7 +549,7 @@ fun CutScreen(
                     SendBar(model, actions, work)
                 }
             }
-            SaidOver(said, reading, actions, work, note, onSee, shelved, onWorkshop, dismissShelved = { shelved = null }) { note = null }
+            SaidOver(said, reading, actions, work, note, seeOf, shelved, onWorkshop, dismissShelved = { shelved = null }) { note = null }
         }
     }
 }
@@ -595,6 +599,14 @@ private class HeardLine(private val model: CutModel, private val work: State<Ste
     }
 }
 
+/** V1-120: where « Voir » goes for what is said now: the song, the Live or the kit's pads; null: nowhere to go. */
+private fun whereToSee(actions: StemBoardActions, now: StemBoardState, song: (() -> Unit)?, live: (() -> Unit)?, drums: (() -> Unit)?): (() -> Unit)? = when {
+    now.placed != null -> song
+    now.landed?.kind == Landing.Kind.PAD || now.landed?.kind == Landing.Kind.LIVE -> live
+    actions.router()?.tellsOfDrums(now.message) == true -> drums
+    else -> null
+}
+
 /**
  * V1-099: the message (the work under way, a refusal, where a send went), or « 4 bouts rangés dans l'atelier », laid
  * over what is only read above the curve (the overview, the instruction), then over the curve itself when the text is
@@ -602,12 +614,13 @@ private class HeardLine(private val model: CutModel, private val work: State<Ste
  */
 @Composable
 private fun SaidOver(
-    place: SaidPlace, reading: androidx.compose.foundation.ScrollState, actions: StemBoardActions, work: State<StemBoardState>, note: String?, onSee: (() -> Unit)?,
+    place: SaidPlace, reading: androidx.compose.foundation.ScrollState, actions: StemBoardActions, work: State<StemBoardState>, note: String?, seeOf: (StemBoardState) -> (() -> Unit)?,
     shelved: Int?, onWorkshop: (() -> Unit)?, dismissShelved: () -> Unit, dismissNote: () -> Unit,
 ) {
     val busy by remember(work) { derivedStateOf { work.value.busy } }
     val message by remember(work) { derivedStateOf { work.value.message } }
-    val placed by remember(work) { derivedStateOf { work.value.placed != null } }
+    // Not redrawn at every step of what plays: only when there is somewhere to go, or not any more.
+    val go by remember(work, seeOf) { derivedStateOf { seeOf(work.value) } }
     val said = busy ?: note ?: message
     // Remix audit 1215, W2: « 4 bouts rangés dans l'atelier · Voir », when nothing else is being said.
     val kept = shelved?.takeIf { said == null && onWorkshop != null }
@@ -630,9 +643,10 @@ private fun SaidOver(
     ) {
         if (said != null) {
             Text(said, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.weight(1f).verticalScroll(reading).padding(vertical = 6.dp).testTag("cut_message"))
-            // Remix audit 1215, P8: « Voir » after « Sur une piste » (the next touch clears [placed] first: never read it here).
-            if (busy == null && note == null && placed && onSee != null) {
-                TextButton(onClick = { dismissNote(); actions.dismissMessage(); onSee() }, modifier = Modifier.testTag("cut_message_see")) { Text(tr("Voir")) }
+            // Remix audit 1215, P8: « Voir » after « Sur une piste » (the touch clears the message first: where it goes is read before).
+            if (busy == null && note == null && go != null) {
+                val there = go ?: {}
+                TextButton(onClick = { dismissNote(); actions.dismissMessage(); there() }, modifier = Modifier.testTag("cut_message_see")) { Text(tr("Voir")) }
             }
             if (busy == null) TextButton(onClick = { dismissNote(); actions.dismissMessage() }, modifier = Modifier.testTag("cut_message_ok")) { Text(tr("OK")) }
         } else if (kept != null && onWorkshop != null) {

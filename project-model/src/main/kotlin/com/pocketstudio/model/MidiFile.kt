@@ -7,6 +7,7 @@ import java.util.SortedSet
 import kotlin.math.abs
 import kotlin.math.pow
 import kotlin.math.roundToInt
+import kotlin.math.sqrt
 
 /** A note of a MIDI file: [start] and [length] in sixteenths × [NoteClip.TICKS_PER_STEP] ticks. */
 data class MidiNote(val channel: Int, val pitch: Int, val start: Int, val length: Int, val velocity: Int)
@@ -537,7 +538,7 @@ object MidiFile {
         // A part that only enters after the longest loop would be empty: it starts on its own bar instead.
         fun originOf(part: List<MidiNote>) = if (known != null || part.minOf { it.start } - origin < maxSteps * step) origin else barOf(part)
         val drumFirst = if (drumHits.isEmpty()) 0 else originOf(drumHits)
-        val drumsOn = stepsOfHits(drumHits, drumFirst, swing, byHand ?: 0, content.hitSteps)
+        val drumsOn = stepsOfHits(drumHits, drumFirst, swing, byHand ?: 0, 0, content.hitSteps)
         val drumSteps = if (drumHits.isEmpty()) 0 else barsOfHits(drumsOn, drumFirst, perBar, swing) * perBar
         // The loop holds the start of every note, and its end but for a tail, a beat or
         // a quarter of the loop (a slide into the loop's start, a last chord let ring).
@@ -652,13 +653,15 @@ object MidiFile {
      * Each of the [hits] with its step from [first] on: the one a file of this app tells ([told], by
      * tick and drum; two hits of a drum on one instant are one note there, on two steps), else the
      * nearest, and the step of its first one for a roll's. The odd sixteenths are late by the
-     * [swing], when it is known, else by about [byHand]. When it is not, a roll starts on a step, a hair
-     * aside: from anywhere else, two hits near each other are as likely played by hand.
+     * [swing], when it is known, else by about [byHand], every hit [ahead] of the beat (after it,
+     * below zero). When the swing is not known, a roll starts on a step, a hair aside: from anywhere
+     * else, two hits near each other are as likely played by hand.
      */
-    private fun stepsOfHits(hits: List<MidiNote>, first: Int, swing: Int?, byHand: Int, told: Map<Pair<Int, Int>, List<Int>>): List<OnStep> {
+    private fun stepsOfHits(hits: List<MidiNote>, first: Int, swing: Int?, byHand: Int, ahead: Int, told: Map<Pair<Int, Int>, List<Int>>): List<OnStep> {
         val step = NoteClip.TICKS_PER_STEP
         fun at(n: MidiNote) = (n.start - first).coerceAtLeast(0)
         val late = swing ?: byHand
+        fun place(s: Int) = s * step - ahead + if (s % 2 == 1) late else 0
         val (known, others) = hits.partition { it.start to it.pitch in told }
         val steps = HashMap<Pair<Int, Int>, Int>()  // by drum and tick
         for ((pitch, ofDrum) in others.groupBy { it.pitch }) {
@@ -666,11 +669,11 @@ object MidiFile {
             val rolled = HashSet<Int>()
             for (t in ticks) if (pitch to t !in steps) {
                 // As near to two steps: the one the swing does not move.
-                val s = (t / step..t / step + 1).minWith(compareBy({ abs(t - it * step - if (it % 2 == 1) late else 0) }, { if (swing == null) -it else it % 2 }))
+                val s = (((t + minOf(ahead, 0)) / step).coerceAtLeast(0)..(t + maxOf(ahead, 0)) / step + 1).minWith(compareBy({ abs(t - place(it)) }, { if (swing == null) -it else it % 2 }))
                 // By hand, a step has one roll, and the only hit near the next step is that one's.
-                val near = if (swing == null) ticks.headSet(nextHit(ticks, (s + 1) * step + if (s % 2 == 0) late else 0)) else ticks
+                val near = if (swing == null) ticks.headSet(nextHit(ticks, place(s + 1))) else ticks
                 val shorter = step - if (s % 2 == 1) late else 0
-                val aside = abs(t - s * step - if (s % 2 == 1) late else 0)
+                val aside = abs(t - place(s))
                 val alone = swing == null && (aside > HAIR_TICKS || !rolled.add(s))
                 val fast = if (alone || swing != null) emptySet() else rollFrom(t, shorter, exact = true, holes = false, pairs = false, ticks.headSet((s + 1) * step - 1))
                 val roll = when {
@@ -688,10 +691,10 @@ object MidiFile {
 
     /**
      * How another program's file swings its sixteenths: [exact], the odd ones late by that many ticks,
-     * by the grid, every note on its place or a tick aside; else [byHand], about that late;
-     * else perhaps so, [unsure], too few notes telling.
+     * by the grid, every note on its place or a tick aside; else [byHand], about that late, all of it
+     * played [ahead] of the beat, or after it; else perhaps so, [unsure], too few notes telling.
      */
-    private class Swung(val exact: Int?, val byHand: Int?, val unsure: Boolean = false) {
+    private class Swung(val exact: Int?, val byHand: Int?, val unsure: Boolean = false, val ahead: Int = 0) {
         companion object {
             private const val STEP = NoteClip.TICKS_PER_STEP
             private const val PAIR = 2 * STEP
@@ -719,21 +722,45 @@ object MidiFile {
             /** The swing of [notes]; null when they are straight, in triplets, or too few to tell. */
             fun of(notes: List<MidiNote>): Swung? {
                 val (odd, even) = split(notes)
-                if (odd.isEmpty()) return null
-                val mode = odd.groupingBy { it.into() - STEP }.eachCount().maxByOrNull { it.value }!!.key
+                val mode = odd.groupingBy { it.into() - STEP }.eachCount().maxByOrNull { it.value }?.key ?: return null
                 if (mode in LEAST_LATE..MOST_LATE && isBy(mode, notes, all = true)) return when {
                     sure(odd, even, mode) -> Swung(mode, null)
                     // Later, they may be 1/32 or grace notes, when each has the note it leads to.
-                    odd.size > 1 && (mode < STEP / 2 - 1 || !leading(odd, even)) -> Swung(null, mode, unsure = true)
+                    mode < STEP / 2 - 1 || !leading(odd, even) -> Swung(null, mode.takeIf { odd.size > 1 }, unsure = true)
                     else -> null
                 }
-                if (odd.size < SWUNG_HITS) return null
-                val late = odd.map { it.into() - STEP }.sorted()[odd.size / 2]
-                val straight = if (even.isEmpty()) 0 else even.map { it.into() }.sorted()[even.size / 2]
-                // Nearly two sixteenths apart, they are one group played early, a hair before its place on both sides.
-                val swings = late - straight in HAND_LATE..MOST_LATE + 1 && late in HAND_LATE..MOST_LATE && straight < HAIR_TICKS &&
-                    odd.count { it.into() - STEP - straight >= LEAST_LATE } * 4 >= odd.size * 3
-                return if (swings && sure(odd, even, late)) Swung(null, late) else null
+                return played(notes)
+            }
+
+            /**
+             * The swing of [notes] played by hand: where its eighths are, ahead of the beat or after it, and
+             * how late its sixteenths, both as near as can be to all of the notes. None when these are as
+             * near to a straight beat, one hand's own unevenness aside, or when too many are near neither.
+             */
+            private fun played(notes: List<MidiNote>): Swung? {
+                val places = IntArray(PAIR).also { all -> notes.forEach { all[it.start % PAIR]++ } }
+                fun off(place: Int, at: Int) = Math.floorMod(place - at + STEP, PAIR).let { abs(it - STEP) }
+                fun cost(at: Int, late: Int) = places.indices.sumOf { places[it] * minOf(off(it, at), off(it, at + STEP + late)) }
+                val (at, late) = (-MOST_EARLY..MOST_EARLY).flatMap { at -> (0..MOST_LATE).map { at to it } }
+                    .minWith(compareBy({ (at, late) -> cost(at, late) }, { (_, late) -> late }, { (at, _) -> abs(at) }))
+                if (late < HAND_LATE) return null
+                val moved = notes.map { it.copy(start = it.start - at + PAIR) }
+                val (odd, even) = moved.partition { off(it.start, STEP + late) < off(it.start, 0) }
+                if (odd.isEmpty() || even.isEmpty()) return null
+                val uneven = cost(at, late).toDouble() / notes.size
+                val straight = (-MOST_EARLY..MOST_EARLY).minOf { cost(it, 0) }
+                if (straight < NEARER * cost(at, late) + 1) return null
+                // Very late, they are near the next eighth, as a straight one played early is.
+                val sure = late >= UNEVEN * maxOf(uneven, 1.0) * sqrt(1.0 / odd.size + 1.0 / even.size) &&
+                    STEP - late >= APART * uneven
+                if (!sure || odd.count { off(it.start, STEP + late) <= HAIR_TICKS } * 4 < odd.size * 3) return null
+                return when {
+                    odd.size >= SWUNG_HITS && sure(odd, even, late) -> Swung(null, late, ahead = -at)
+                    late < STEP / 2 - 1 || !leading(odd, even) ->
+                        // So few of them are only moved when the straight steps are far.
+                        if (at + late >= FAR) Swung(null, late, unsure = true, ahead = -at) else Swung(null, null, unsure = true)
+                    else -> null
+                }
             }
 
             /** Whether [notes] are on the grid swung by [late], a tick aside: [all] of them, or three quarters of the odd ones. */
@@ -850,6 +877,18 @@ object MidiFile {
 
     /** The lightest swing by hand told from uneven playing, in ticks. */
     private const val HAND_LATE = 3
+
+    /** By how many times a hand's own unevenness a swing is told from it. */
+    private const val UNEVEN = 2.5
+
+    /** How many times nearer to its notes than a straight beat a swing by hand is. */
+    private const val NEARER = 1.3
+
+    /** By how many times a hand's own unevenness its late sixteenths are apart from the eighths after them. */
+    private const val APART = 7
+
+    /** From that late, a sixteenth is about as near to the step after its own. */
+    private const val FAR = 10
 
     /** How many swung notes make a swing. */
     private const val SWUNG_HITS = 4

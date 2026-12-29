@@ -183,6 +183,8 @@ object Robot {
         val notes = reponsesPaquets(context)
         val main = aLaMain(context)
         runCatching { paquet.ids.forEach { if (it in notes.lire()) notes.effacer(it); if (it in main.lire()) main.effacer(it) } }
+        listOf(captures(context), sons(context)).flatMap { it.listFiles()?.toList().orEmpty() }
+            .forEach { if (Paquets.proprietaire(it) in paquet.ids) it.delete() }
         // The logbook's run is over with: read again, it would give the old answers back.
         if (passage(context) == PAQUET) runCatching { carnet(context).nouveauPassage(BenTestVersion.NOM); Retest.ecrireChoix(retestFile(context), emptySet()) }
         runCatching { _reponses.value = Reponses(notes.lire(), main.lire().mapValues { it.value.texte }) }
@@ -206,6 +208,10 @@ object Robot {
 
     @Volatile
     private var arret = false
+
+    /** The pack and the checks that wait for the microphone's permission (kept here: the screen may be made again meanwhile). */
+    @Volatile
+    var microEnAttente: Pair<Int, List<String>>? = null
 
     /** « Arrêter après ce contrôle »: the run stops before the next one; the pack goes on from there later. */
     fun arreter() { arret = true }
@@ -397,16 +403,19 @@ object Robot {
     fun start(app: Application, passage: String? = null, retest: Set<String>? = null, paquet: String? = null) {
         if (_etat.value.running) return
         if (passage != null) runCatching {
-            dir(app).mkdirs(); passageFile(app).writeText(passage)
+            dir(app).mkdirs()
+            // Robot R1 (D2): a button of the menu begins a new run; a pick-up ([passage] null) stays in the same one.
+            // Before the files that name the run: the app dead in between never reads the old run's end as the new one's.
+            carnet(app).nouveauPassage(BenTestVersion.NOM)
+            passageFile(app).writeText(passage)
             if (paquet != null) paquetFile(app).writeText(paquet)
             if (retest != null) Retest.ecrireChoix(retestFile(app), retest) else retestFile(app).delete()
-            // Robot R1 (D2): a button of the menu begins a new run; a pick-up ([passage] null) stays in the same one.
-            carnet(app).nouveauPassage(BenTestVersion.NOM)
         }
         val which = passage(app)
         val numero = if (which == PAQUET) numeroPaquet(app) else null
         arret = false
-        _etat.value = Etat(running = true, passage = which, paquet = numero)
+        val presence = numero != null && retest(app).orEmpty().any { Paquets.besoin(it) == Paquets.Besoin.PRESENCE }
+        _etat.value = Etat(running = true, presence = presence, passage = which, paquet = numero)
         val tracker = Tracker.install(app)
         tracker.keepScreenOn = true
         val sorties = Sorties(carnet(app), ramener = { bringStudioBack(app, tracker) })
@@ -644,15 +653,15 @@ object Robot {
         if (verts.isEmpty()) return null
         val ids = verts.flatMap { it.ids }.toSet()
         val about = about(context)
-        val lines = runCatching { carnet(context).toutes() }.getOrDefault(emptyList()).filter { it.step in ids }
+        val lines = Paquets.derniersEssais(runCatching { carnet(context).toutes() }.getOrDefault(emptyList()), ids)
         val titres = runCatching { etapesPaquets(context).associate { it.name to it.label } }.getOrDefault(emptyMap())
         val texts = buildList {
             // Always sendable: a part that cannot be written says so, the others go.
             fun part(name: String, text: () -> String?) = runCatching(text).fold({ t -> t?.let { add(name to it) } }, { add(name to "illisible : $it") })
             part("rapport.md") { Paquets.rapport(verts, notes, about, runCatching { Rapport.journalDAvant(lines) }.getOrDefault("")) { id -> Paquets.controle(id)?.geste ?: titres[id] ?: id } }
             part("reponses.tsv") {
-                "paquet\tcontrole\treponse\tremarque\n" + verts.joinToString("") { p ->
-                    p.ids.joinToString("") { id -> notes.getValue(id).let { n -> "${p.numero}\t$id\t${n.reponse.code}\t${n.texte}\n" } }
+                "paquet\tcontrole\treponse\tremarque\tversion\n" + verts.joinToString("") { p ->
+                    p.ids.joinToString("") { id -> notes.getValue(id).let { n -> "${p.numero}\t$id\t${n.reponse.code}\t${n.texte}\t${n.version ?: "?"}\n" } }
                 }
             }
             part("mesures.json") { Rapport.json(lines, about) }

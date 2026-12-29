@@ -46,14 +46,18 @@ object Paquets {
     fun questions(ids: List<String>, aLaMain: Set<String>): List<String> = ids.filter { pourBenjamin(it) || it in aLaMain }
 
     /** What some checks need from Benjamin before the robot can play them. */
-    enum class Besoin { REMIX, POLICE, MICRO }
+    enum class Besoin { REMIX, POLICE, PRESENCE, MICRO }
 
     private val POLICE by lazy { Scenarios.TOUTES.filter { ScenariosTour10.demandeGrandePolice(it) }.map { it.id }.toSet() }
+
+    /** The robot's steps that ask Benjamin something and wait a short time for his answer. */
+    private fun questionMinutee(id: String) = id.startsWith("oreille_") || id == Epreuves.SORTIE || id == Epreuves.ECO
 
     fun besoin(id: String): Besoin? = when {
         id in REMIX -> Besoin.REMIX
         id.startsWith("micro_") -> Besoin.MICRO
         id in POLICE -> Besoin.POLICE
+        questionMinutee(id) -> Besoin.PRESENCE
         else -> null
     }
 
@@ -75,11 +79,13 @@ object Paquets {
     data class Avis(val reponse: Recette.Reponse, val texte: String, val nonJuge: Boolean = false)
 
     private val FINS = setOf(Carnet.REUSSI, Carnet.ECHEC, Carnet.PLANTAGE)
+    private const val SANS_REPONSE = "pas de réponse"
     const val PAS_JOUE = "le robot ne l'a pas joué"
     /** Why a check Benjamin chose not to prepare is « passé ». */
     fun raisonPasse(b: Besoin) = when (b) {
         Besoin.REMIX -> "les 2 chansons du Remix n'étaient pas prêtes"
         Besoin.POLICE -> "la grande police n'était pas réglée"
+        Besoin.PRESENCE -> "questions du robot pas faites"
         Besoin.MICRO -> "écoute au micro pas faite"
     }
 
@@ -99,9 +105,11 @@ object Paquets {
                 Verdict.OUI -> Avis(Recette.Reponse.OUI, r.commentaire)
                 Verdict.NON -> Avis(Recette.Reponse.NON, r.commentaire)
                 Verdict.PASSEE -> Avis(Recette.Reponse.PASSE, r.commentaire)
-                Verdict.SANS_REPONSE -> Avis(Recette.Reponse.PASSE, "pas de réponse à temps")
+                Verdict.SANS_REPONSE -> Avis(Recette.Reponse.PASSE, "$SANS_REPONSE à temps")
             }
         }
+        // « retour » ends without an answer line of its own: nobody answered, nothing is broken.
+        if (fin.kind == Carnet.ECHEC && questionMinutee(id) && SANS_REPONSE in fin.text) return Avis(Recette.Reponse.PASSE, "$SANS_REPONSE à temps")
         val feu = Rapport.feux(lines, listOf(Etape(id, id, 0) { "" })).getValue(id) ?: return null
         val pourquoi = Reprise.enFrancais(
             if (fin.kind != Carnet.REUSSI) fin.text
@@ -165,16 +173,20 @@ object Paquets {
     fun pluriel(n: Int, mot: String) = "$n $mot" + if (n > 1) "s" else ""
 
     /** The report's text: the green packs only, the ❌ first, then every answer of each pack. */
-    fun rapport(verts: List<PaquetsListe.Paquet>, notes: Map<String, Recette.Note>, about: List<Pair<String, String>>, journal: String = "", titre: (String) -> String): String = buildString {
+    fun rapport(verts: List<PaquetsListe.Paquet>, notes: Map<String, Recette.Note>, about: List<Pair<String, String>>, journal: String = "", version: String = BenTestVersion.NOM, titre: (String) -> String): String = buildString {
         appendLine("# Rapport BenStudio Test\n")
         about.forEach { (k, v) -> appendLine("- $k : $v") }
         appendLine("- Envoyé : ${annonce(verts) ?: "rien"}")
-        appendLine("- En tout : ${avancement(verts.flatMap { it.ids }, notes).detail()}\n")
+        appendLine("- En tout : ${avancement(verts.flatMap { it.ids }, notes).detail()}")
+        // An answer outlives a fix of the same version number: it says which one it was given on.
+        verts.flatMap { it.ids }.mapNotNull { autreVersion(notes.getValue(it), version) }.groupingBy { it }.eachCount()
+            .forEach { (v, n) -> appendLine("- ${pluriel(n, "réponse")} ${if (n > 1) "données" else "donnée"} sur la version $v") }
+        appendLine()
         fun ligne(id: String): String {
             val n = notes.getValue(id)
             val signe = when (n.reponse) { Recette.Reponse.OUI -> "✅"; Recette.Reponse.NON -> "❌"; Recette.Reponse.PASSE -> "passé" }
             val attendu = controle(id)?.let { " → ${it.attendu}" }.orEmpty()
-            return "- $signe `$id` ${titre(id)}$attendu" + if (n.texte.isBlank()) "" else " (${n.texte})"
+            return "- $signe `$id` ${titre(id)}$attendu" + (if (n.texte.isBlank()) "" else " (${n.texte})") + autreVersion(n, version)?.let { " [version $it]" }.orEmpty()
         }
         val rates = verts.flatMap { it.ids }.filter { notes[it]?.reponse == Recette.Reponse.NON }
         if (rates.isNotEmpty()) {
@@ -189,6 +201,18 @@ object Paquets {
         }
         // L-B4b: a crash in one of these packs brings what the app was doing before it stopped.
         if (journal.isNotBlank()) appendLine("## ${Rapport.JOURNAL_TITRE}\n\n```\n${journal.trim()}\n```")
+    }
+
+    /** The version [n] was given on when it is not [version]. */
+    private fun autreVersion(n: Recette.Note, version: String): String? = (n.version ?: "?").takeIf { it != version }
+
+    /** The lines of [ids] in the last run each was played in: a pack done again leaves its first try behind. */
+    fun derniersEssais(toutes: List<Carnet.Ligne>, ids: Set<String>): List<Carnet.Ligne> {
+        var run = 0
+        val runs = toutes.map { if (it.kind == Carnet.PASSAGE) ++run else run }
+        val dernier = HashMap<String, Int>()
+        toutes.forEachIndexed { i, l -> if (l.kind == Carnet.DEBUT) dernier[l.step] = runs[i] }
+        return toutes.filterIndexed { i, l -> l.step in ids && runs[i] >= (dernier[l.step] ?: 0) }
     }
 
     /** The check a picture or a sound of the robot belongs to, null for none of the packs. */

@@ -3,7 +3,7 @@
 Demande de Benjamin (2026-12-29) : « j'aimerai que benstudio test fasse peaux neuve. […] Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. Et quand on clique en bas sur générer rapport il prend uniquement les vert. »
 
 - **Aucun contrôle retiré comme « sûr »** : 82 contrôles ont une réussite retrouvée sur son téléphone, mais le code de chacun a changé depuis. La fiche demande les deux conditions. Retirés : 24 doublons seulement, écrits dans `docs/audits/ultra/bentest-neuf-retires.tsv`. Les 86 déjà sortis avant ce lot (`PASSES_V23`, `VERTS_ROBOT_V23`) restent sortis. Retour arrière : remettre l'id dans `PaquetsListe.kt`.
-- **Toucher un paquet joue d'abord le robot**, puis demande ce qu'il lui faut (chansons d'exemple, grande police, micro), puis pose les questions. Raison : Benjamin peut poser le téléphone, et ses questions viennent d'un bloc.
+- **Toucher un paquet joue d'abord le robot**, puis demande ce qu'il lui faut (chansons d'exemple, grande police, sa présence, micro), puis pose les questions. Raison : Benjamin peut poser le téléphone, et ses questions viennent d'un bloc.
 - **« Passer ces N contrôles »** sur chaque préparation : sans cela un paquet ne pourrait jamais devenir vert sans ses chansons d'exemple. Un passé reste écrit « passé », avec sa raison, dans le rapport.
 - **Un contrôle que le robot n'a pas su juger devient une question**, jamais un ✅ d'office.
 - **La réponse de Benjamin gagne toujours** : un nouveau passage du robot ne la remplace pas.
@@ -12,3 +12,6 @@ Demande de Benjamin (2026-12-29) : « j'aimerai que benstudio test fasse peaux n
 - **Journal d'un plantage** : joint au rapport seulement si le contrôle interrompu appartient à un paquet vert, puisque le rapport « prend uniquement les vert ». Retour arrière : le joindre toujours, dans `Robot.writeReport`.
 - **« Moteur seul », l'essai éclair, le retest et la liste à la main n'ont plus de bouton.** Leurs fichiers restent, car des tests et des contrôles des paquets s'en servent. Retour arrière : remettre leur carte dans `BenTestActivity.kt`.
 - **Un nouveau numéro de version efface les réponses**, comme avant (2026-12-15) : à envoyer avant d'installer la version suivante.
+- **Les 10 contrôles où le robot pose une question minutée attendent « Je suis là, on y va »** (relecture M2). Raison : l'écran disait de poser le téléphone, et les questions passaient toutes seules. Restée sans réponse, une question est « passée », jamais ❌ (M1). Retour arrière : retirer `PRESENCE` de `manque` dans `BenTestActivity.kt`.
+- **Une réponse donnée sur une autre version le dit dans le rapport** (M3), au lieu d'être effacée : Benjamin ne perd pas son travail pour une correction du même numéro.
+- **Code sans bouton gardé** (`Robot.candidats`, `Robot.retourMenu`, `Retest.controlerPuisDecouvrir`, `aRecontroler`, `texteControler`, `versionMoteurSeul`, `Recette.rapport`) : leurs tests s'en servent, et la carte peut revenir. Retour arrière : les retirer avec leurs tests dans un lot à part.

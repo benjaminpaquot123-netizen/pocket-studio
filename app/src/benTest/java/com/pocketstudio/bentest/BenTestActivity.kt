@@ -91,7 +91,7 @@ class BenTestActivity : ComponentActivity() {
                 // The microphone's checks wait for its answer; refused, they are « passées ».
                 val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
                     refresh++
-                    if (EcouteMicro.reponseMicro()) microEnAttente?.let { (n, ids) -> Robot.jouer(application, n, ids) }
+                    if (EcouteMicro.reponseMicro()) Robot.microEnAttente?.let { (n, ids) -> Robot.jouer(application, n, ids) }
                 }
                 val granted = remember(refresh) { PERMISSIONS.map { (p, label) -> Triple(p, label, autorise(p)) } }
                 // REMIX-PRET: the separated songs, read again each time this screen comes back (from the Remix too).
@@ -109,7 +109,7 @@ class BenTestActivity : ComponentActivity() {
                         allow = { p -> ask.launch(p) },
                         jouer = { n, ids -> Robot.jouer(application, n, ids) },
                         jouerMicro = { n, ids ->
-                            microEnAttente = n to ids
+                            Robot.microEnAttente = n to ids
                             EcouteMicro.demarrer(
                                 autorise = autorise(Manifest.permission.RECORD_AUDIO),
                                 demander = { ask.launch(Manifest.permission.RECORD_AUDIO) },
@@ -122,7 +122,7 @@ class BenTestActivity : ComponentActivity() {
                         preparerRemix = { ChansonsRemix.ouvrir(this) },
                         studio = { startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)) },
                         answer = Robot::answer,
-                        annonce = { withContext(Dispatchers.IO) { runCatching { Robot.annonce(this@BenTestActivity) }.getOrNull() } },
+                        annonce = { withContext(Dispatchers.IO) { Robot.annonce(this@BenTestActivity) } },
                         send = ::send,
                     ),
                     reponses = reponses,
@@ -131,9 +131,6 @@ class BenTestActivity : ComponentActivity() {
             }
         }
     }
-
-    /** The pack and the checks that wait for the microphone's answer. */
-    private var microEnAttente: Pair<Int, List<String>>? = null
 
     private fun autorise(p: String) = ContextCompat.checkSelfPermission(this, p) == PackageManager.PERMISSION_GRANTED
 
@@ -198,7 +195,7 @@ class BenTestActions(
     val studio: () -> Unit = {},
     /** Benjamin's answer to the robot's own question. */
     val answer: (Boolean) -> Unit = {},
-    /** What the report would hold, null when no pack is green. */
+    /** What the report would hold, null when no pack is green; it throws when it cannot be read. */
     val annonce: suspend () -> Robot.Annonce? = { null },
     /** The report sent, once announced. */
     val send: () -> Unit = {},
@@ -221,6 +218,7 @@ fun BenTestScreen(
     val aLaMain = reponses.aLaMain.keys
     val manque = buildSet {
         add(Paquets.Besoin.MICRO)
+        add(Paquets.Besoin.PRESENCE)
         if (!ChansonsRemix.pretes(chansonsRemix)) add(Paquets.Besoin.REMIX)
         if (LocalDensity.current.fontScale < ScenariosTour10.GRANDE_POLICE) add(Paquets.Besoin.POLICE)
     }
@@ -273,7 +271,11 @@ private fun OuiNon(oui: () -> Unit, non: () -> Unit) {
 @Composable
 private fun EnCours(etat: Robot.Etat, paquet: PaquetsListe.Paquet?, notes: Map<String, Recette.Note>, arreter: () -> Unit) {
     paquet?.let { TitrePaquet(it, notes) }
-    Text("Le robot travaille… Pose le téléphone, il revient ici tout seul.", color = Neon.TextPrimary)
+    Text(
+        if (etat.presence) "Le robot travaille… Reste près du téléphone, il va te poser des questions."
+        else "Le robot travaille… Pose le téléphone, il revient ici tout seul.",
+        color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_consigne"),
+    )
     if (etat.total > 0) {
         Text("Test ${etat.numero} sur ${etat.total}", style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_compteur"))
         LinearProgressIndicator(progress = { etat.numero.toFloat() / etat.total }, modifier = Modifier.fillMaxWidth().testTag("bentest_compteur_barre"), color = Neon.Cyan, trackColor = Neon.SurfaceHigh, drawStopIndicator = {})
@@ -333,6 +335,13 @@ private fun Preparation(p: PaquetsListe.Paquet, besoin: Paquets.Besoin, ids: Lis
                 Scenarios.TOUTES.filter { it.id in ids }.joinToString("\n") { "• " + Scenarios.phrase(Scenarios.clair(it.label)) },
             color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_police"),
         )
+        Paquets.Besoin.PRESENCE -> {
+            Text(
+                "Il reste $n à faire à deux. Reste près du téléphone : le robot joue, puis te demande un geste ou ce que tu entends. Tu as environ une minute pour répondre à chaque fois.",
+                color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_presence_phrase"),
+            )
+            Button(onClick = { actions.jouer(p.numero, ids) }, modifier = Modifier.fillMaxWidth().heightIn(min = GROS).testTag("bentest_lancer")) { Text("Je suis là, on y va") }
+        }
         Paquets.Besoin.MICRO -> {
             Text(EcouteMicro.PHRASE, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_micro_phrase"))
             Button(onClick = { actions.jouerMicro(p.numero, ids) }, modifier = Modifier.fillMaxWidth().heightIn(min = GROS).testTag("bentest_lancer")) { Text("Commencer l'écoute") }
@@ -420,8 +429,14 @@ private fun BoutonRapport(actions: BenTestActions) {
     var demande by remember { mutableStateOf(false) }
     var lu by remember { mutableStateOf(false) }
     var annonce by remember { mutableStateOf<Robot.Annonce?>(null) }
+    var erreur by remember { mutableStateOf(false) }
     LaunchedEffect(demande) {
-        if (demande) { annonce = actions.annonce(); lu = true }
+        if (demande) {
+            val r = runCatching { actions.annonce() }
+            annonce = r.getOrNull()
+            erreur = r.isFailure
+            lu = true
+        }
     }
     fun fermer() { demande = false; lu = false }
     Button(onClick = { demande = true }, modifier = Modifier.fillMaxWidth().heightIn(min = GROS).testTag("bentest_generer_rapport")) { Text("Générer le rapport") }
@@ -429,8 +444,11 @@ private fun BoutonRapport(actions: BenTestActions) {
     val a = annonce
     if (a == null) AlertDialog(
         onDismissRequest = ::fermer,
-        title = { Text("Aucun paquet vert") },
-        text = { Text("Le rapport ne prend que les paquets finis. Finis-en un, puis reviens ici.", modifier = Modifier.testTag("bentest_rapport_vide")) },
+        title = { Text(if (erreur) "Rapport illisible" else "Aucun paquet vert") },
+        text = {
+            if (erreur) Text("Le téléphone n'a pas pu lire tes réponses. Ferme l'appli, rouvre-la, puis réessaie.", modifier = Modifier.testTag("bentest_rapport_erreur"))
+            else Text("Le rapport ne prend que les paquets finis. Finis-en un, puis reviens ici.", modifier = Modifier.testTag("bentest_rapport_vide"))
+        },
         confirmButton = { TextButton(onClick = ::fermer, modifier = Modifier.testTag("bentest_rapport_ok")) { Text("OK") } },
     ) else AlertDialog(
         onDismissRequest = ::fermer,

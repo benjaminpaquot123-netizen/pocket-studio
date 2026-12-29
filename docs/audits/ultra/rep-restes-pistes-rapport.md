@@ -9,7 +9,7 @@
 | 2 | relecture 84, gêne 2 | Une autre prise choisie pendant l'écoute seule s'entend tout de suite. | tenté | `RepRestesPistesAloneTest#anotherTakeChosenIsHeardAtItsOwnPlace` |
 | 2 | trouvé en route | Morceau vidé pendant l'écoute seule : la boucle reprend normalement ensuite. | tenté | `RepRestesPistesAloneTest#aSongEmptiedMeanwhileIsLeft` |
 | 3 | S06 | Une boucle pleine est dite, même après quatre touches jouées trop tôt. | tenté | `RepRestesPistesTakeTest#theFullLoopIsSaidAfterFourKeysTooEarly` |
-| 4 | V2-056 | À huit pistes, ma mélodie jouée sur ma propre piste s'entend aussi dans les autres parties. | tenté | `RepRestesPistesTakeTest#aMelodyTakeOnMyOwnTrackPlaysInTheOtherParts` |
+| 4 | V2-056 | À huit pistes, ma mélodie jouée sur ma propre piste ajoutée (la première piste : laissée, voir plus bas) s'entend aussi dans les autres parties. | tenté | `RepRestesPistesTakeTest#aMelodyTakeOnMyOwnTrackPlaysInTheOtherParts` |
 | 5 | V2-066, reste | ✕ d'une version pendant une prise, puis « Annuler ». | laissé, hors liste | ligne plus bas |
 | 6 | S23 | Un volume qui suit une courbe me le dit en Mode simple. | laissé, hors liste | ligne plus bas |
 | 7 | AIL-13 | Une brique dupliquée garde sa voix ; sinon l'appli le dit. | tenté | `RepRestesPistesSceneTest#aBrickDuplicatedKeepsItsVoice`, `#aBrickDuplicatedWhilePlayingKeepsItsVoiceToo`, `#aVoiceThatFindsNoTrackIsSaid` |
@@ -42,9 +42,9 @@ corrige: S06 | gravité: moyen
 corrige: V2-056 | gravité: moyen
 corrige: AIL-13 | gravité: moyen
 corrige: C18-rythme-420 | gravité: moyen
-corrige: C18-rythme-191 | gravité: détail
-corrige: C18-rythme-193 | gravité: détail
-corrige: C18-rythme-243 | gravité: détail
+corrige: C18-rythme-191 | gravité: mineur
+corrige: C18-rythme-193 | gravité: mineur
+corrige: C18-rythme-243 | gravité: mineur
 
 ## Rouge puis vert
 - 1 : `b52f85a0e5` puis `f53acf3a23`. 2, 191, 243 : `687d3a1f51` puis `029792c2a8`. Morceau vidé : `62d784eac4` puis `ff9669abb7`. 3 et 4 : `3cea39fe9c` puis `ebeb33a113`. 7 : `a21508aa1f` puis `69fc208c41`. 193 : `da8f838194` puis `41679488a1`. 9 : `cc6f170dbb` puis `4841d944a8`.

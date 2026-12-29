@@ -127,6 +127,7 @@ fun AppRoot() {
     ThumbBarShown(shell)
     GuideFolds(shell)
     GuideGoes(shell)
+    GuideSignsItsSounds(shell)
     GuideWords(shell)
     TutoDoors(shell)
     BackGesture(shell)

@@ -84,11 +84,27 @@ internal fun TrackSettingsState(shell: Shell) {
     shell.keptFavoritesState = keptFavoritesState
 }
 
-/** The sounds asked from a track's own name, not by the Guide (whose panel may be open under it). */
-internal object SoundsOfATrack {
-    private var asked = false
-    fun ask() { asked = true }
-    fun take(): Boolean = asked.also { asked = false }
+/** « Changer le son » or « Couches » opened by the Guide (or a tuto's step), not by the user's hand. */
+private object SoundsForTheGuide {
+    var opened = false
+    fun take(): Boolean = opened.also { opened = false }
+}
+
+/**
+ * T18-18, V2-135: the Guide signs the sounds it opens itself. Whatever else opens them (a track's sheet, its ⋮, its name in
+ * Structure) is the user's hand, the Guide's panel open under it or not.
+ */
+@Composable
+@NonRestartableComposable
+internal fun GuideSignsItsSounds(shell: Shell) {
+    val go = shell.guideGo
+    val sounds = shell.soundChooserTrackState
+    val layers = shell.layersTrackState
+    shell.guideGo = { step ->
+        val before = sounds.value to layers.value
+        go(step)
+        SoundsForTheGuide.opened = (sounds.value to layers.value) != before
+    }
 }
 
 /**
@@ -101,8 +117,6 @@ private fun TrackOnLoan(shell: Shell) {
     val vm = shell.rhythmVm
     var sounds by shell.soundChooserTrackState
     var layers by shell.layersTrackState
-    val guideOpen by shell.guideOpenState
-    val sheet by shell.trackSheetKeyState
     val chosen = vm.selectedTrack.collectAsStateWithLifecycle().value
     // The track chosen while nothing was open for another one.
     var mine by rememberSaveable { mutableIntStateOf(chosen) }
@@ -111,7 +125,7 @@ private fun TrackOnLoan(shell: Shell) {
         SideEffect { mine = chosen }
         return
     }
-    val byGuide = rememberSaveable(track) { !SoundsOfATrack.take() && guideOpen && sheet == null }
+    val byGuide = rememberSaveable(track) { SoundsForTheGuide.take() }
     val giveBack = {
         // Not a track gone meanwhile, nor over another one chosen since.
         val back = mine

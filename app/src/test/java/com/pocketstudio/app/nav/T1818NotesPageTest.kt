@@ -91,6 +91,7 @@ class T1818NotesPageTest {
         val page = with(compose.density) { compose.onNodeWithTag("synth").fetchSemanticsNode().boundsInRoot.height.toDp() }
         // Enough: ten rows of notes on a common phone, at least half of the page on a short one.
         assertTrue("$name: only $high of grid in sight, in a page of $page", high >= minOf(200.dp, page / 2))
+        if (name.startsWith("land")) assertTrue("$name: no way back to the tools", shown("synth_to_top"))
         val before = notes()
         // The middle of what is seen of the grid, with the tool given.
         val at = grid.boundsInRoot.size.let { Offset(it.width / 2, it.height / 2) }

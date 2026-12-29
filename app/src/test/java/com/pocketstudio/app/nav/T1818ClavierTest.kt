@@ -345,6 +345,6 @@ class T1818ClavierTest {
         shot("live.png")
         val pad = (0 until 16).first { h.vm.project.value.live.at(it)?.file == "loop.wav" }
         assertEquals("« Boucle » est sur le pad live ${pad + 1}.", h.vm.done.value?.toString())
-        compose.onNodeWithTag("done_bar").assertExists()
+        assertTrue("the word is not seen", compose.onNodeWithTag("done_bar").isDisplayed())
     }
 }

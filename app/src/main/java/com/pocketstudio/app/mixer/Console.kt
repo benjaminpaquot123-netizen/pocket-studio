@@ -1,6 +1,7 @@
 package com.pocketstudio.app.mixer
 
 
+import com.pocketstudio.model.activeFx
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -268,10 +269,10 @@ private fun ConsoleStrip(info: StripInfo, c: Channel, meter: () -> Float, action
                 c.volume, { actions.setVolume(index, it) }, muted, tr("Volume de %s", name), "volume_$index", height = faderHeight,
                 modifier = if (first) Modifier.spot("console_fader", tr("Glisse : volume")) else Modifier,
             )
-            Text(faderDb(c.volume).replace(" dB", ""), style = MonoStyle.copy(fontSize = 12.sp), color = Neon.Cyan, maxLines = 1)
+            // P-02 (V2-165): the number with its unit, smaller in big text rather than cut.
+            com.pocketstudio.ui.FitText(faderDb(c.volume), style = MonoStyle.copy(fontSize = 12.sp), color = Neon.Cyan, min = 7.sp)
             // L02 (DIALOG-87): an ambience made of quick controls only (« Sous l'eau ») counts too, one per control moved.
-            val active = c.inserts.count { it.effect != com.pocketstudio.model.EffectType.NONE } +
-                com.pocketstudio.model.Macros.sanitized(c.macros).withIndex().count { (i, v) -> kotlin.math.abs(v - com.pocketstudio.model.Macros.DEFAULTS[i]) > 0.01f }
+            val active = c.activeFx()
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (active > 0) {
                     // S-g11 (seat Ac): the effects badge opens the strip's effects, as its name does. Seen at least

@@ -66,12 +66,12 @@ class T1809LigneDuTempsTest {
     private fun song(parts: Int = 2) = Project(drums = DrumPattern().toggle(0, 0)).sanitized().copySceneTo(1)
         .let { p -> p.copy(song = List(parts) { SongPart(it % 2, 1) }).sanitized() }
 
-    private fun render(p: Project = song(), height: Int = 560, actions: TimelineActions = TimelineActions(), shownRows: List<TimelineRow> = rows) = compose.setContent {
+    private fun render(p: Project = song(), height: Int = 560, actions: TimelineActions = TimelineActions(), shownRows: List<TimelineRow> = rows, lanes: List<TimelineLane> = emptyList()) = compose.setContent {
         var loop by remember { mutableStateOf<IntRange?>(null) }
         PocketStudioTheme {
             Box(Modifier.fillMaxWidth().height(height.dp)) {
                 TimelineScreen(
-                    TimelineUi(p, rows = shownRows, loop = loop),
+                    TimelineUi(p, rows = shownRows, lanes = lanes, loop = loop),
                     TimelineActions(setLoop = { loop = it }, partIntent = actions.partIntent, movePart = actions.movePart, togglePartTrack = actions.togglePartTrack),
                     barDp = 40.dp, embedded = true, lead = { StructureSwitch(parts = false) {} }, expand = {},
                 )
@@ -170,6 +170,32 @@ class T1809LigneDuTempsTest {
         val last = compose.onNodeWithTag("timeline_header_${rows[2].key}").getUnclippedBoundsInRoot()
         assertTrue("the third track (${last.bottom}) ends above the zoom ($top)", last.bottom <= top)
     }
+
+    /** V2-153 with a curve open under the first track, or « Pistes hautes »: the zoom stays off the first three. */
+    private fun threeFree(height: Int, shownRows: List<TimelineRow>, lanes: List<TimelineLane> = emptyList(), tall: Boolean = false) {
+        render(height = height, shownRows = shownRows, lanes = lanes)
+        if (tall) {
+            compose.onNodeWithTag("timeline_height").performScrollTo().performClick()
+            compose.waitForIdle()
+        }
+        val zoom = compose.onNodeWithTag("timeline_zoom_in").getUnclippedBoundsInRoot()
+        val third = compose.onNodeWithTag("timeline_header_${shownRows[2].key}").getUnclippedBoundsInRoot()
+        assertTrue("the third track (${third.top} to ${third.bottom}) is off the zoom ($zoom)", third.bottom <= zoom.top || zoom.bottom <= third.top)
+    }
+
+    private val curve = listOf(TimelineLane(0, SongPart.DRUMS, "Volume"))
+
+    @Test
+    fun aCurveOpenKeepsThreeTracksFree() = threeFree(370, rows.take(3), curve)
+
+    @Test
+    fun aCurveOpenOnALongerListKeepsThreeTracksFree() = threeFree(420, rows, curve)
+
+    @Test
+    fun tallTracksKeepThreeFree() = threeFree(420, rows.take(3), tall = true)
+
+    @Test
+    fun tallTracksOnATallGridKeepThreeFree() = threeFree(560, rows, tall = true)
 
     /** The rest of C18T-54: a « Montée avant » refused leaves the sheet on its part. */
     private fun buildUp(refused: Boolean): Boolean {

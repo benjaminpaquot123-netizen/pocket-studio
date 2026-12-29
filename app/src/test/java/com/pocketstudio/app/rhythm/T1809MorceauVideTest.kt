@@ -186,6 +186,37 @@ class T1809MorceauVideTest {
         waitUntil("C is never heard") { vm.sceneHeard() == 2 }
     }
 
+    /** V2-032: the same after an empty part was added (« Suivre » already off): the part opened then loops when touched. */
+    @Test
+    fun aPartOpenedAfterANewOneLoopsWhenTouched() {
+        val vm = open(parts(3, listOf(0, 1, 2)))
+        vm.toggleWholeSong()
+        waitUntil("the song never plays") { vm.transport.value.playing && vm.sessionUi.value.songIndex == 0 }
+        vm.newSongPart(copy = false)
+        idle(100)
+        vm.toggleHit(1, 2)
+        idle(100)
+        assertFalse("the new part is not looped (DIALOG-35)", vm.loopPart.value)
+        vm.showSceneToEdit(2)
+        idle(100)
+        vm.toggleHit(1, 6)
+        idle(100)
+        assertTrue("« ⟳ Partie » is on", vm.loopPart.value)
+    }
+
+    /** V2-032: a part opened, then an empty one put before the part playing: the song still knows where it is. */
+    @Test
+    fun aPartPutBeforeTheOnePlayingKeepsItsPlace() {
+        val vm = open(parts(3, listOf(0, 1, 2)))
+        vm.toggleWholeSong()
+        waitUntil("the song never plays") { vm.transport.value.playing && vm.sessionUi.value.songIndex == 0 }
+        vm.showSceneToEdit(2)
+        vm.newSongPart(copy = false, at = 0)
+        assertEquals("A is the second part now", 1, vm.sessionUi.value.songIndex)
+        waitUntil("A never ends") { vm.sessionUi.value.songIndex != 1 }
+        assertEquals("B follows A", 2, vm.sessionUi.value.songIndex)
+    }
+
     /** V2-106: « Je touche « Nouvelle partie vide » : un message me dit comment l'ajouter au morceau. » */
     @Test
     fun aNewEmptyPartSaysHowToAddItToTheSong() {
@@ -249,6 +280,23 @@ class T1809MorceauVideTest {
         assertEquals("A is still heard", 0, vm.sceneHeard())
         vm.tryChord(0, 1, 4)
         repeat(60) { idle(100); assertEquals("A is the part heard", 0, vm.sceneHeard()) }
+    }
+
+    /** V2-078: the part called has had its turn, the song is on A again: a chord of A does not play A twice. */
+    @Test
+    fun aChordOfThePartHeardLeavesTheSongGoOn() {
+        val vm = open(parts(2, listOf(0, 1)))
+        vm.toggleWholeSong()
+        waitUntil("the song never plays") { vm.transport.value.playing && vm.sessionUi.value.songIndex == 0 }
+        idle(100)
+        vm.tryChord(1, 0, 3)
+        waitUntil("B is never heard") { vm.sessionUi.value.songIndex == 1 }
+        vm.playSongPart(0)
+        waitUntil("A never comes back") { vm.sessionUi.value.songIndex == 0 && vm.sessionUi.value.pending == 1 }
+        vm.tryChord(0, 0, 4)
+        idle(20)
+        assertEquals("nothing is queued", -1, vm.sessionUi.value.queued)
+        assertEquals("B still comes next", 1, vm.sessionUi.value.pending)
     }
 
     /** V2-078, « ⟳ Partie » on A: the part whose chords change takes over. */

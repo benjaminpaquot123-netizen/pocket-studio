@@ -31,7 +31,6 @@ Les verts de V1-121, V1-101 et V1-079 sont des tranches d'un même travail, déc
 - Deuxième relecture (sur 5e6ebd51b8), 0 bloquant, 0 grave, deux points réparés :
   - V1-133 : les accords appliqués depuis la page des notes n'étaient pas montrés en revenant sur Morceau. Rouge c038a11a66, vert 8c080245eb : `C18t54ChordsShownTest#theChordsAppliedFromAnotherPageAreShownOnceBackOnTheSong`.
   - V1-197 : le décompte ne se voyait pas quand le découpeur était ouvert. Rouge 69d36c0e1c, vert e517007fee : `C18t54CountWithSlicerTest#theCountShowsWithTheSlicerOpen`.
-
 - Relectures suivantes (0 bloquant, 0 grave à chaque fois), points réparés, tête du code 414cf544ec :
   - V1-133 : des accords appliqués il y a longtemps ne font plus défiler Morceau (rouge 7433d6c005, vert 9a2a60f42d ; cinq minutes au plus) ; les mêmes accords appliqués encore se disent « déjà en place » (b2ce261295, 1e09267e04) ; ce mot part au « Fait » suivant (08cfd9d850, 629d513d38), sans emporter un autre message (08ce180375, 173b63d0ba).
   - V1-197 : découpeur ouvert, une prise ratée dit pourquoi (7aa7abefcd, 400120b294), et un échec déjà lu part quand il s'ouvre (c2af14c4ac, 68348fad87).
@@ -54,13 +53,11 @@ Les verts de V1-121, V1-101 et V1-079 sont des tranches d'un même travail, déc
 
 ## Ce qui n'est pas vert
 
-Brouillon, pause du chef le 2026-12-28 : self-test INTERROMPU, à rejouer en entier ; `:project-model:test` à rejouer ; relecture à écrire ; pré-vol à passer.
-
-Rouges hérités, rejoués sur e7846a9319 : `Cma89RecordStaysPutTest#recordStaysUnderTheFingerAsTheMusicStarts` et `C18t20LiveRetourTest#noAudioTrackLeftWhenThePadsAreWrittenIsSaid`. Hérité selon la fiche : `I18nCatalogTest#noTranslationIsLeftUnused` (trois clés de `tuto_house.json`).
+Rouges hérités, rejoués sur e7846a9319 : `Cma89RecordStaysPutTest#recordStaysUnderTheFingerAsTheMusicStarts` et `C18t20LiveRetourTest#noAudioTrackLeftWhenThePadsAreWrittenIsSaid`. `I18nCatalogTest#noTranslationIsLeftUnused`, annoncé rouge par la fiche, est vert sur la tête finale.
 
 ## Mesuré
 
-- `scripts/bench/garde-transverse.sh` sur 414cf544ec : verte, 48 classes, 757 tests, 27 sautés, 16 min.
+- Sur 1209936ddb (code de 414cf544ec, intégration à jour) : `scripts/bench/garde-transverse.sh` verte, 48 classes, 757 tests ; `scripts/bench/selftest.sh` vert, 401 verts, 0 rouge, 0 en quarantaine, 168 sautés ; `:project-model:test` vert, 2460 tests, 1 sauté, rejoué sans cache sur 54f78bf547.
 - `*C18t54*`, `*Chords*`, `*ChordCard*`, `*Acid*` sur 414cf544ec : verts.
 - Classes du Live et `CaptureMatrix*` sur 66f88db34f : 722 tests, un seul rouge, hérité (`C18t20LiveRetourTest`). Classes voisines sur ec356739e2 : 372 tests, le même seul rouge.
 

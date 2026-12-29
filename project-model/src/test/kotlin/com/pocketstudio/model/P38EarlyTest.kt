@@ -61,4 +61,29 @@ class P38EarlyTest {
     /** Green control: alone there, it adds no bar. */
     @Test
     fun control_aHitPushedAtTheEndAddsNoBar() = assertEquals(16, played(0, 384 - 8).project.drums.steps)
+
+    /** The bass pushed with the drums: no bar for the push alone either. */
+    @Test
+    fun aBassPushedWithTheDrumsHasNoEmptyBar() {
+        val ticks = (0 until 4).map { 384 + it * 96 - 9 }
+        val p = P38Midi.foreign(*(ticks.map { P38Midi.hit(it) } + ticks.map { P38Midi.note(it, 36, 20) }).toTypedArray()).project
+        assertEquals(16 to 16, p.drums.steps to p.synthNotes.steps)
+        assertEquals(listOf(0, 4, 8, 12), P38Midi.run { p.on(0) })
+        assertEquals(listOf(0, 87, 183, 279), P38Midi.run { p.synthNotes.places() })
+    }
+
+    /** Swung very hard by hand, no two alike: each hat on its step, and the swing not taken is said. */
+    @Test
+    fun aVeryLateSwingByHandKeepsEveryHit() {
+        val late = listOf(13, 17, 15, 14, 16, 13, 17, 15)
+        val imported = P38Midi.foreign(*(0 until 16).map { P38Midi.hit(it * 24 + if (it % 2 == 1) late[it / 2] else it / 2 % 3, 42) }.toTypedArray())
+        assertEquals((0..15).toList(), P38Midi.run { imported.project.on(5) })
+        assertEquals(true, imported.swingLeft)
+    }
+
+    /** A file of very many hits just before a bar line is read in no time. */
+    @Test(timeout = 10_000)
+    fun aHugeFileIsReadQuickly() {
+        assertEquals(16, P38Midi.foreign(*Array(150_000) { P38Midi.hit(if (it == 0) 0 else 384 - 8, 36 + it % 3) }).project.drums.steps)
+    }
 }

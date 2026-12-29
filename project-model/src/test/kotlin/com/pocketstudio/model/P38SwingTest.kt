@@ -2,6 +2,7 @@ package com.pocketstudio.model
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import kotlin.math.abs
 
 /** S-91-3: « J'importe un MIDI swingué : le swing du projet suit, ou l'appli me dit qu'il n'a pas changé. » */
 class P38SwingTest {
@@ -77,5 +78,33 @@ class P38SwingTest {
     fun aSwingOfFewNotesIsSaid() {
         for (ticks in listOf(listOf(0, 78, 96, 222, 270, 288), listOf(0, 80, 96, 192, 224, 272, 320, 384)))
             assertEquals("$ticks", true, P38Midi.foreign(*ticks.map { P38Midi.note(it, length = 8) }.toTypedArray(), into = Project(swing = 0.5)).swingLeft)
+    }
+
+    /** Few notes around the swung ones, a hard swing: taken, or said. */
+    @Test
+    fun aHardSwingOfASparseBeatIsSaid() {
+        for (late in 11..18) {
+            val ticks = listOf(0, 24 + late, 48, 72 + late, 96, 192, 216 + late, 264 + late, 288, 360 + late)
+            val imported = hats(ticks)
+            assertEquals("late by $late", true, imported.swingLeft || abs(imported.project.swing - late / 24.0) < 1e-3)
+            assertEquals("late by $late", listOf(0, 1, 2, 3, 4, 8, 9, 11, 12, 15), P38Midi.run { imported.project.on(5) })
+        }
+    }
+
+    /** Rolls in a swung beat do not hide its swing. */
+    @Test
+    fun aSwungBeatWithRollsGivesItsSwing() {
+        val bar = shuffle(8)
+        for (roll in listOf((288..372 step 12).toList(), listOf(288, 296, 304, 320, 328, 336, 344, 352, 368)))
+            assertEquals("$roll", 8 / 24.0, hats(bar + (bar.filter { it < 288 } + roll).map { it + 384 }).project.swing, 1e-3)
+    }
+
+    /** Straight, but late as a whole, or with a fast roll on an odd sixteenth: nothing swings, nothing is said. */
+    @Test
+    fun aStraightFileLateOrWithARollSaysNothing() {
+        val eighths = (0 until 16).map { it * 48 }
+        val files = listOf(eighths.map { it + 4 }, eighths.map { it + 5 }, (0 until 8).map { it * 48 } + listOf(360, 364, 368, 372, 376, 380))
+        for (ticks in files) assertEquals("$ticks", 0.0 to false, hats(ticks).let { it.project.swing to it.swingLeft })
+        assertEquals(listOf(0, 2, 4, 6, 7), P38Midi.run { hats(listOf(0, 48, 96, 144, 168, 172, 176, 180, 184, 188)).project.on(5) })
     }
 }

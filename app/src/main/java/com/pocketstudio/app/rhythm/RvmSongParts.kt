@@ -17,6 +17,7 @@ import com.pocketstudio.model.sceneTitle
 import com.pocketstudio.model.insertSongPart
 import com.pocketstudio.model.insertSongPartLike
 import com.pocketstudio.model.moveSongPart
+import com.pocketstudio.model.partCutBars
 import com.pocketstudio.model.partPieces
 import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.removeSongPart
@@ -27,6 +28,7 @@ import com.pocketstudio.model.songIndexAfterMove
 import com.pocketstudio.model.songIndexAfterRemoval
 import com.pocketstudio.model.splitSongPart
 import com.pocketstudio.model.switchScene
+import com.pocketstudio.model.withPartBars
 import com.pocketstudio.model.withSongRepeats
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -74,7 +76,7 @@ private fun Project.newPartPasses(scene: Int): Int {
 
 /** V2-079: scene [scene] at place [at], one part that lasts as long as what it loops or sings ([newPartPasses]). */
 private fun Project.insertAsLongAsItsLoops(at: Int, scene: Int): Project =
-    insertSongPart(at, scene).withSongRepeats(at, newPartPasses(scene).coerceIn(1, SongPart.MAX_REPEATS))
+    insertSongPart(at, scene).let { if (it.song == song) it else it.withPartBars(at, newPartPasses(scene).coerceAtLeast(1) * (sceneSteps(scene) / stepsPerBar).coerceAtLeast(1)) }
 
 /** The song plays audio track [id] for [need] steps without a cut: in one part, or in parts that carry it on. */
 private fun Project.hearsWhole(id: Int, need: Double): Boolean {
@@ -86,13 +88,14 @@ private fun Project.hearsWhole(id: Int, need: Double): Boolean {
     }
 }
 
-/** Scene [scene] at place [at], played [passes] times (once at least; 0: as its first part in the song); past a part's longest, the next ones carry the voices on. V2-055: set as that first part whatever [passes]. */
-private fun Project.withPasses(at: Int, scene: Int, passes: Int): Project {
+/** Scene [scene] at place [at], played [asked] times (once at least; 0: as its first part in the song); past a part's longest, the next ones carry the voices on. V2-055: set as that first part whatever [asked], and never shorter than it. */
+private fun Project.withPasses(at: Int, scene: Int, asked: Int): Project {
     // V2-055: a part the song has already comes back as its first one is set; its voice heard whole there needs no more than a pass.
     val like = song.indexOfFirst { it.scene == scene }
     val voices = audioTracks.filter { t -> t.clip?.let { it.once && !it.song && it.belongsTo(scene) } == true }.map { SongPart.audio(it.id) }.toSet()
-    if (like >= 0 && passes == 0) return insertSongPartLike(at, like, length = voices.isEmpty())
+    if (like >= 0 && asked == 0) return insertSongPartLike(at, like, length = voices.isEmpty())
     val bars = (sceneSteps(scene) / stepsPerBar).coerceAtLeast(1)
+    val passes = if (like < 0) asked else maxOf(asked, (partCutBars(like) + bars - 1) / bars)
     var p = this
     var done = 0
     while (done < passes.coerceAtLeast(1)) {

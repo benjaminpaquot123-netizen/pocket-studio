@@ -157,8 +157,9 @@ class T1808AddPartTest {
     @Test
     fun aPartLongerThanItsSilentVoiceKeepsItsLength() {
         val clip = AudioClip("voix.wav", "Voix", seconds = 6.0, scene = 1, once = true)
-        val first = SongPart(1, 8, muted = setOf(SongPart.audio(0)))
-        val vm = screens.t1808Model(t1808Project(listOf(first, SongPart(0))).copy(tempoBpm = 120.0, audioTracks = listOf(AudioTrack(0, "Voix", clip = clip))).sanitized())
+        val vm = screens.t1808Model(t1808Project(listOf(SongPart(1, 8), SongPart(0))).copy(tempoBpm = 120.0, audioTracks = listOf(AudioTrack(0, "Voix", clip = clip))).sanitized())
+        vm.togglePartTrack(0, SongPart.audio(0))
+        assertTrue(SongPart.audio(0) in vm.project.value.song[0].muted)
         vm.addSongPart(1)
         assertEquals(8, vm.project.value.partBars(2))
     }

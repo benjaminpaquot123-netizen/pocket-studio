@@ -887,11 +887,12 @@ fun Project.insertSongPartLike(at: Int, source: Int, length: Boolean = true): Pr
     val i = at.coerceIn(0, song.size)
     val cut = partCutAt(source)
     val body = cut.firstOrNull { !isDrumBrick(song[it]) } ?: source
-    val whole = partToFollow(body).copy(from = emptyMap())
+    // Only a crash or a fill gives its drums back: a fill made a part of its own keeps those written in it.
+    val whole = (if (isDrumBrick(song[body])) partToFollow(body) else song[body]).copy(from = emptyMap())
     val part = when {
         !length -> whole.copy(repeats = 1, bars = null)
         cut.count() == 1 -> whole
-        else -> whole.lasting(cut.sumOf { partBars(it) }, sceneSteps(whole.scene) / stepsPerBar)
+        else -> whole.lasting(partCutBars(source), sceneSteps(whole.scene) / stepsPerBar)
     }
     return copy(song = song.take(i) + part + song.drop(i))
         .followArrangement(this, song.indices.toList().let { it.take(i) + body.takeIf { s -> i > s } + it.drop(i) })

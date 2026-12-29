@@ -296,6 +296,9 @@ fun Project.partCutAt(index: Int): IntRange {
     return index..last
 }
 
+/** Bars of part [index] and of the pieces cut from it ([partCutAt]). */
+fun Project.partCutBars(index: Int): Int = partCutAt(index).sumOf { partBars(it) }
+
 /** What [part] plays that belongs to a scene and is not copied with it: its takes and its passage of the song, each with its scene. */
 private fun Project.heldByScene(part: SongPart): Map<String, Int> {
     val takes = audioTracks.filter { t -> t.clip?.let { !it.song && it.scene != null && it.belongsTo(part.sceneFor(SongPart.audio(t.id))) } == true }
@@ -769,8 +772,8 @@ private fun Project.partEnergyOf(index: Int, level: Int): Pair<Project, Boolean>
     }
     var keptASound = false
     var muted = silent + (part.muted intersect kept)
-    // V2-158: a recording heard over the part is enough: it is not silent without its drums.
-    if (muted.isNotEmpty() && partHeard(part) && !partHeard(part.copy(muted = muted)) && !recordingHeard(index)) {
+    // V2-158: « 1 » with a recording heard over the part: it is not silent without its drums (« 2 » still asks for a bass).
+    if (muted.isNotEmpty() && partHeard(part) && !partHeard(part.copy(muted = muted)) && !(l == 1 && recordingHeard(index))) {
         // What a silent part gets back first: its voice, else its bass, else its drums.
         val back = (others + bass + SongPart.DRUMS).firstOrNull { it in muted && partHeard(part.copy(muted = muted - it)) }
         if (back != null) { muted = muted - back; keptASound = true }

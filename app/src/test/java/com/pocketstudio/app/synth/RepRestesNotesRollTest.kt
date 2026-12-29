@@ -342,6 +342,31 @@ class RepRestesNotesRollTest {
         assertEquals("one note held under both", false, landsOnOthers(NoteClip(32, under + Note(0, 32 * t, 48)), under.toSet(), under.map { it.copy(start = it.start + 8 * t) }.toSet(), null))
     }
 
+    /** p01a-D3: a bar whose last note runs into the next one is copied onto that one's notes: said; into an empty bar: not. */
+    @Test
+    fun aBarThatRunsOverTheNextOneSaysIt() {
+        val bar = 16 * t
+        val long = Note(12 * t, 8 * t, 72)
+        fun said(vararg others: Note) = landsOnOthers(NoteClip(48, listOf(long) + others), setOf(long), setOf(long.copy(start = 28 * t)), bar)
+        assertTrue("begun under the long note", said(Note(18 * t, 2 * t, 76)))
+        assertEquals("nothing there", false, said())
+        assertEquals("a note further than the copy's end", false, said(Note(40 * t, 2 * t, 76)))
+        assertTrue("a note under the copy's end", said(Note(34 * t, 2 * t, 76)))
+    }
+
+    /** p01a-D1: from an empty track to another empty one, the first touch out of the scale is answered as well. */
+    @Test
+    fun theFirstTouchOnAnotherEmptyTrackIsAnswered() {
+        harmony = cMajor
+        trackKey = 1
+        roll()
+        trackKey = 2
+        idle()
+        touch(2.5f, 73)
+        assertEquals("witness: written", 1, clip.notes.size)
+        assertTrue("said: ${said()}", said() != null)
+    }
+
     /** p01a-D5: « Pendant le chapitre 5 du tuto, je touche à côté de la case demandée : j'ai une réponse. » */
     @Test
     fun aTouchBesideTheDottedChordsIsAnswered() {

@@ -131,7 +131,12 @@ Toutes sur 10ac1d1b42 (code final) :
 
 ## Pré-vol
 
-Avant relecture : à venir dans ce fichier au commit suivant.
+`pre-vol.sh --avant-relecture t18 14`, joué depuis la tête de l'intégration (e071d3bcb1) sur b6995c4ae3 : **RECALÉ, 2 refus, tous deux dus aux bases** (elles ne sont pas encore dans l'intégration) :
+
+- fichiers hors de la liste : 1 404 fichiers de `eq/rep-restes-notes`, `eq/t18-11` et `eq/p-39`. Aucun commit propre au lot n'en touche un seul, et les huit fusions de la branche sont automatiques, sans retouche (`git show --remerge-diff` vide).
+- `engine/` sans « mesure avant » : même cause ; aucun commit du lot ne touche au moteur.
+
+Le reste est « ok » : rapport accepté, sièges du tuto acceptés, fusion sans conflit, `shards.py selftest` et `policy`. À rejouer quand les bases seront entrées.
 
 ## Clés orphelines
 

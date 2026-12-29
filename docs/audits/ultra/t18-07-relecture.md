@@ -9,7 +9,7 @@ Abréviation : `app/…` = `app/src/main/java/com/pocketstudio/app/…`.
 
 ## Constats
 
-1. **Grave, réparé (V2-011)** : une prise de pads mise « dans une brique » recevait « Cette case ne peut pas garder ce son… » alors qu'aucune case n'était touchée (`app/rhythm/RvmLiveCells.kt`, clé factice `audio(-1)` de `app/padlive/PlayedTake.kt:476`). Rouge `039dc5f512`, vert `3de4736f71`.
+1. **Grave (V2-011)**, **corrigé** : une prise de pads mise « dans une brique » recevait « Cette case ne peut pas garder ce son… » alors qu'aucune case n'était touchée (`app/rhythm/RvmLiveCells.kt`, clé factice `audio(-1)` de `app/padlive/PlayedTake.kt:476`). Rouge `039dc5f512`, vert `3de4736f71`.
 2. **Moyen, ouvert, limite écrite (V2-036)** : l'écran ne nomme pas la partie que ● va jouer quand le panneau est ouvert avec un morceau vide ou téléphone couché, sur un petit écran à grandes lettres (morceau vide ou couché), ou tant que la ligne « Morceau écrit » est là (TalkBack se tait aussi dans ce dernier cas, `app/live/LiveScreen.kt:936-941`). Le rapport dit « en partie » ; son « outils repliés seulement » est approximatif : debout, panneau ouvert et morceau écrit, la ligne s'affiche.
 3. **Mineur, réparé (V2-049)** : des réglages de pad repliés mangeaient un retour sans rien montrer. Rouge `e8de155179`, vert `8ee0b3261d`. Le cas de l'autre onglet tient à la même condition, sans test.
 4. **Mineur, réparé (V2-080)** : « Le morceau est fini » se disait sans morceau. Rouge `d8b495a636`, vert `5929cadc27`. Reste : une boucle qui attend encore sa ligne compte comme sonnante.

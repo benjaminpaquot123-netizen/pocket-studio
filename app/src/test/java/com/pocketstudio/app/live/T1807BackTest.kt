@@ -54,21 +54,21 @@ class T1807BackTest {
         show()
         compose.runOnUiThread { editing = 0 }
         compose.waitForIdle()
-        compose.onNodeWithTag("live_panel_fold").assertIsDisplayed()
+        compose.onNodeWithTag("live_panel").assertIsDisplayed()
         goBack()
         assertEquals("still in the Live", 0, left)
         assertNull(editing)
-        compose.onNodeWithTag("live_panel_fold").assertDoesNotExist()
+        compose.onNodeWithTag("live_panel").assertDoesNotExist()
         goBack()
         assertEquals("nothing open any more: back leaves", 1, left)
     }
 
     @Test
-    fun backFoldsAnOpenPanelFirst() {
-        show(LivePanelTab.Effets)
+    fun backFoldsThePadsPanelFirst() {
+        show(LivePanelTab.Pads)
         goBack()
         assertEquals("still in the Live", 0, left)
-        compose.onNodeWithTag("live_panel_fold").assertDoesNotExist()
+        compose.onNodeWithTag("live_panel").assertDoesNotExist()
         goBack()
         assertEquals(1, left)
     }

@@ -329,9 +329,16 @@ class GuideViewModel(
 
     /** What choice [option] is answered with. T17-63: the one named « C'est fait » is not repeated (« C'est fait : C'est fait. »). */
     private fun doneWords(option: com.pocketstudio.model.guide.GuideProposal): String {
-        val label = option.labelFor(report?.simple ?: false)
+        // V2-191: « Plus tard » does nothing to the song: it is put off, not done.
+        if (option.action.type == com.pocketstudio.model.guide.GuideAction.LATER) return tr("Mis de côté : tu y reviendras plus tard.")
+        val label = withTempo(option.labelFor(report?.simple ?: false), session.project.value)
         return if (label == tr("C'est fait")) tr("C'est fait.") else tr("C'est fait : %s.", label)
     }
+
+    /** Audit final, V2-190: the generic parcours says the song's own tempo (« {bpm} » in its texts), on its cards and once done. */
+    private fun withTempo(text: String, p: Project): String =
+        if ("{bpm}" !in text) text
+        else text.replace("{bpm}", if (p.tempoBpm % 1.0 == 0.0) p.tempoBpm.toInt().toString() else com.pocketstudio.model.LoudnessTargets.format(p.tempoBpm))
 
     /** The song's measures are those of the song as it is. */
     private suspend fun measured(): Boolean = withContext(worker) { isFresh(session.project.value) }
@@ -525,9 +532,7 @@ class GuideViewModel(
     /** [levels]: the tracks' levels were measured on the song as it is (G4 review: the balance is heard only then). */
     private fun uiOf(r: GuideReport, p: Project, full: GuideReport? = null, now: Long = 0L, levels: Boolean = false): GuideUi {
         val undoable = p.guide.history.filter { !it.reverted }.map { it.card }.toSet()
-        // Audit final: the generic parcours says the song's own tempo (« {bpm} » in its texts).
-        val bpm = if (p.tempoBpm % 1.0 == 0.0) p.tempoBpm.toInt().toString() else com.pocketstudio.model.LoudnessTargets.format(p.tempoBpm)
-        fun said(text: String) = if ("{bpm}" in text) text.replace("{bpm}", bpm) else text
+        fun said(text: String) = withTempo(text, p)
         fun option(card: GuideCard, o: GuideProposal) = GuideOptionUi(
             o.id, said(o.labelFor(r.simple)), said(o.whyFor(r.simple)), o.valueFor(r.simple)?.let { said(it) },
             o.action.spot.takeIf { o.action.type == com.pocketstudio.model.guide.GuideAction.OPEN }, p.guide.refusals.any { it.card == card.id && it.option == o.id },

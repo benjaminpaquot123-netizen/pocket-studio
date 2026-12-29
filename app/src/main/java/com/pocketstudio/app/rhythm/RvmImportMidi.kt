@@ -21,6 +21,9 @@ import kotlinx.coroutines.withContext
 internal fun RhythmViewModel.importMidiBody(uri: Uri) {
     val app = getApplication<Application>()
     val onto = track  // the one shown when asked, whatever is touched while the file is read
+    val key = TrackLives.instrument(onto)
+    val life = trackLives.of(key)
+    val wasThere = stillThere(key, life)  // the first one, deleted long ago, still takes the notes
     viewModelScope.launch {
         try {
             val content = withContext(Dispatchers.IO) {
@@ -39,6 +42,8 @@ internal fun RhythmViewModel.importMidiBody(uri: Uri) {
             }
             if (content.notes.isEmpty()) throw UserMessage(tr("Aucune note dans ce fichier MIDI."))
             val drumsOnly = content.notes.all { it.channel == com.pocketstudio.model.MidiFile.DRUM_CHANNEL }
+            // S-21-2: its track deleted meanwhile, or its number given to another: said, nothing lands.
+            if (!drumsOnly && wasThere && !stillThere(key, life)) throw UserMessage(tr("La piste a été supprimée entre-temps : rien n'a changé."))
             // C18-rythme-46: a frozen track keeps its notes for « Dégeler »; a file of drums alone goes to the pads.
             if (!drumsOnly && refusedFrozen(onto, tr("Piste gelée : « Dégeler » pour modifier ses notes."))) return@launch
             var leftOut = com.pocketstudio.model.MidiFile.LeftOut()

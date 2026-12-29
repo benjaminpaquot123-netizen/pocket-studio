@@ -51,8 +51,12 @@ class T1814OctaveTest {
         assertEquals(emptyList<String>(), wrong)
     }
 
-    /** The notes with their octave a translation names: solfège (Do3 = 60) or letters (C4 = 60; German's H and B). */
-    private fun named(words: String, german: Boolean): Set<Int> {
+    /**
+     * The notes with their octave a translation names: solfège (Do3 = 60) or letters (C4 = 60; German's H and B). Arabic
+     * writes its flats in solfège with the letters' octave (« مي♭1 » beside « G1 », Tour9TutoL5aNotesTest).
+     */
+    private fun named(said: String, german: Boolean): Set<Int> {
+        val words = said.replace("مي♭", "E♭").replace("سي♭", "B♭")
         val solfege = mapOf("Dó" to "Do", "Re" to "Ré", "Fá" to "Fa", "Lá" to "La")
         val letters = "CDEFGAB".map { it.toString() }.zip(steps.keys).toMap() + ("H" to "Si")
         return Regex("""(?<![A-Za-zÀ-ž])(Do|Dó|Ré|Re|Mi|Fa|Fá|Sol|La|Lá|Si|[A-H])([♯♭]?)(-?\d)(?!\d)""").findAll(words).map { m ->

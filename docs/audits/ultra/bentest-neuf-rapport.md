@@ -90,10 +90,13 @@ corrige: R1 | gravité: grave | rejeu impossible : le banc de rejeu pilote BenSt
 corrige: R2 | gravité: grave | rejeu impossible : le banc de rejeu pilote BenStudio, pas les consignes de BenStudio Test ; la preuve est SimuConsignesTest#cma39_recordWithTheSoundIChose, rouge avant et vert après
 corrige: R3 | gravité: mineur | rejeu: SimuConsignesTest#cma11_cutSmallScreen
 corrige: P1 | gravité: moyen | rejeu: SimuBenjaminTest#p6_isPasserSeenOnASmallScreen
+corrige: R4 | gravité: grave | rejeu impossible : le banc de rejeu pilote BenStudio, pas le robot de BenStudio Test ; la preuve est SimuConsignesTest#cma47_filterCurve, rouge avant et vert après
+corrige: R5 | gravité: mineur | rejeu: SimuConsignesTest#cma39_recordWithTheSoundIChose
 corrige: O2 | gravité: mineur | rejeu: PaquetsEcranTest#oneCheckIsNotSaidAsMany
 
 - **CMA-47 : c'est la consigne.** L'étape se valide quand le Drop est rangé dans le morceau et fait 8 mesures. Prouvé dans deux états : morceau vide, et chapitres 1 à 8 faits (là, l'ancienne consigne marchait déjà). La nouvelle dit de ranger le Drop.
-- **CMA-39 : c'est la consigne.** « Marimba » n'existe que sur une piste d'un autre synthé ; la recherche ne parcourt que la liste de la piste ouverte (`AppRoot.kt:5785-5825`), comme prévu par le code. La nouvelle consigne prend « Supersaw », jouée jusqu'au bout : trois notes sur une piste neuve, avec ce son.
+- **CMA-39 : c'est la consigne.** « Marimba » n'existe que sur une piste d'un autre synthé ; la recherche ne parcourt que la liste de la piste ouverte (`AppRoot.kt:5785-5825`), comme prévu par le code. La nouvelle consigne prend « Supersaw », suivie jusqu'à la prise gardée : trois notes sur une piste neuve, avec ce son. Le test simule l'horloge et la lecture : il prouve les notes et le son de la piste, pas ce qu'on entend.
+- **Le robot suit les mêmes consignes** (trouvé par la relecture neuve). CMA-47 (R4) : il ouvrait le cours en Facile, où cette étape n'existe pas, et aurait mis un faux ❌ ; il prend Pro. CMA-39 (R5) : si la piste ouverte n'a pas « Supersaw », il rend la main au lieu de dire ❌, et la consigne dit de toucher « Passer ».
 - **CMA-11** : la consigne dit ce qu'on voit aux trois tailles : les trois envois sans défiler, et la pastille « ↓ … autres » si elle est là.
 - **Réponses** (P1) : bouton coupé sur 0 question sur 126, dans les quatre cas (360×640, 392×852, et chacun en police 200 %). Avant : « Passer » coupé 75 fois sur petit écran, 1 fois sur le téléphone, et 126 fois en police 200 %.
 - **O2** était déjà corrigé au tour d'avant.
@@ -112,7 +115,7 @@ corrige: O2 | gravité: mineur | rejeu: PaquetsEcranTest#oneCheckIsNotSaidAsMany
 - `cma11_*` : l'attente porte sur les envois sans défiler et sur la pastille, plus sur la liste visible d'emblée.
 - `cma75_smallSlide` : vérifie en plus que le curseur bouge pendant le geste.
 - `p6_isPasserSeen*` : comptait seulement ; échoue maintenant dès une réponse coupée.
-- `p6_everyNamedButtonExistsInTheApp` cherche aussi dans les cours et les sons (`project-model`). Quatre libellés que l'appli compose (« Créer la partie « Drop », « + … · Drop », « ↓ … autres », « × 4 ») sont exceptés ici : `SimuConsignesTest` les lit ou les touche à l'écran.
+- `p6_everyNamedButtonExistsInTheApp` et `PaquetsTest#everyOrderSaysWhatToDoWithNamesTheAppHas` cherchent aussi dans les cours, les noms de styles et les noms de sons. Quatre libellés que l'appli compose (« Créer la partie « Drop », « + … · Drop », « ↓ … autres », « × 4 ») sont exceptés ici : `SimuConsignesTest` les lit ou les touche à l'écran.
 
 ## Corrigé sans test
 
@@ -146,6 +149,8 @@ fichiers: app/src/benTest/, app/src/test/java/com/pocketstudio/bentest/, app/src
 
 ## Limites
 
+- Les scénarios robot de CMA-39 et CMA-47 sont comparés à l'écran par un test, pas joués par le robot sur un téléphone.
+- Téléphone couché et police 200 % : la barre de réponses prend plus de la moitié de la hauteur (estimé, pas mesuré) ; la question se lit en défilant.
 - Rien n'a été vu sur un vrai téléphone : ni la demande groupée du micro et des notifications, ni le délai d'une demi-seconde.
 - Autorisation refusée pour de bon : un message dit d'aller dans les réglages du téléphone. Lu, sans test à lui.
 - La simulation note aussi (O3) des mots techniques sur l'écran de question (« Coquille (AppRoot) », « non mesuré ») : pas demandé, pas touché.

@@ -1,6 +1,6 @@
 # P-05 : rapport (Projets : noms, zip, rangement)
 
-Branche `eq/p-05`, base `416929e213` (T18-06 finie, paquet 52 compris), puis l'intégration `9586e71eec` (textes seulement, sans conflit). Dernier code : `c9093bdf83`.
+Branche `eq/p-05`, base `416929e213` (T18-06 finie, paquet 52 compris), puis l'intégration `9586e71eec` (textes seulement, sans conflit). Dernier code : `404be13575`.
 État : six points tentés, un en partie (C18-fichiers-31), quatre déjà faits. Aucun bloqué.
 
 ## Phrases d'acceptation et état
@@ -23,8 +23,11 @@ Branche `eq/p-05`, base `416929e213` (T18-06 finie, paquet 52 compris), puis l'i
 069138c08c rouge: P05NamesTest#aCopyOfACopyKeepsWholeWordsAndClosedParentheses and the names, .zip and tidying of the songs list
 f0921116b1 vert: P05NamesTest#aCopyOfACopyKeepsWholeWordsAndClosedParentheses and the names, .zip and tidying of the songs list
 c9093bdf83 vert: P05NamesTest#theCutSparesTheLastWordsSigns, a name all in one parenthesis stays closed and a copy's name is free as shown
+e16d3d2f1d rouge: P05ProjectsTest#aNameWithoutWordsGetsNoStrayParenthesis and #theNameTypedOfTheSongReplacedStaysAsTyped
+404be13575 vert: P05ProjectsTest#aNameWithoutWordsGetsNoStrayParenthesis and #theNameTypedOfTheSongReplacedStaysAsTyped
 ```
-- Le dernier « vert » ajoute deux détails de V1-127 (nom tout entier dans une parenthèse, nom de copie libre tel qu'affiché). Ces deux contrôles ont été écrits avec leur correction : pas de rouge à eux.
+- `c9093bdf83` ajoute deux détails de V1-127 (nom tout entier dans une parenthèse, nom de copie libre tel qu'affiché). Ces deux contrôles ont été écrits avec leur correction : pas de rouge à eux.
+- `404be13575` porte aussi `P05NamesTest#aParenthesisAfterSignsIsNeverLeftOpenNorInvented`, constaté rouge pendant la réparation (une première version plantait quand la coupe tombait sur la parenthèse), jamais commité rouge.
 - `P05NamesTest#anImportedDefaultNameIsFreeAsShown`, `P05ProjectsTest#aZipImportedTwiceGivesTwoNames`, `P05ZipSongTest#aSongMissingATrackIsRepairedByTheZip` et `#aSongWithAnEmptyTrackIsRepairedByTheZip` étaient rouges aussi avant la correction.
 
 ## À faire dans des fichiers interdits (C18-fichiers-31)
@@ -39,8 +42,7 @@ c9093bdf83 vert: P05NamesTest#theCutSparesTheLastWordsSigns, a name all in one p
 - Autres coupes simples, même remède (`take(` devient `takeWhole(`), relevées par recherche, pas suivies jusqu'à l'écran : `rhythm/RvmKeptSounds.kt:277`, `rhythm/RvmKeptNames.kt:37`, `remix/RemixFromHome.kt:82`, `remix/StemBoardRouter.kt:334`, `:348`, `:880`, et dans `project-model` `SoundLibrary.kt:266-268`, `:278`, `CutShelf.kt:437`, `:482`. Le défaut n'est fini qu'avec elles.
 
 ## À savoir
-- Mineurs trouvés par la relecture neuve, non pris : un morceau rendu par la corbeille ou par « Annuler » peut reprendre un nom déjà repris ; « Mon projet 1 » importé une deuxième fois devient « Mon projet 1 2 » ; un nom tapé égal à celui du morceau remplacé prend « 2 » ; un nom sans parenthèse ni espace peut finir par « …) » ; l'export MIDI (`MidiFile.kt:100`) écrit le nom français de la piste avec la marque invisible, neuve sur ces pistes.
-- C18-rythme-302 : le test joue la basse seulement ; la voix passe par le même code, sans test à elle.
+- Une première relecture neuve, sur `77a9768a13`, a trouvé huit mineurs, aucun grave. Réparés depuis : la parenthèse fermante jamais ouverte (« -----…) »), le nom tapé égal à celui du morceau remplacé, la voix sans test, ce rapport. Non pris : un morceau rendu par la corbeille ou par « Annuler » peut reprendre un nom déjà repris ; « Mon projet 1 » importé une deuxième fois devient « Mon projet 1 2 » ; l'export MIDI (`MidiFile.kt:100`) écrit le nom français de la piste avec la marque invisible, neuve sur ces pistes.
 - C18-rythme-302 : les pistes créées avant ce lot n'ont pas la marque de l'appli et gardent leur nom français. Rien ne dit qui les a nommées.
 - C18-remix-149 : si le .zip n'a pas lui-même la chanson entière, celle du téléphone reste. Un son coupé en route mais non vide n'est vu que si un autre fichier de la chanson manque (la carte s'écrit en dernier). Prouvé sur des fichiers, pas à l'écoute.
 - C18-parcours-08 : le nom tapé pour un morceau neuf prend aussi « … 2 » s'il est déjà pris.
@@ -50,26 +52,29 @@ c9093bdf83 vert: P05NamesTest#theCutSparesTheLastWordsSigns, a name all in one p
 - Gravité : « moyen » sur les lignes « corrige: », le mot que le pré-vol accepte.
 
 ## Vérifications
-- Sur `c9093bdf83` : `:project-model:test` en entier, P05 et sept anciennes classes des fichiers touchés : 0 rouge.
+- Sur `404be13575` : `:project-model:test` en entier, P05 et sept anciennes classes des fichiers touchés : 0 rouge.
 - Avant le dernier détail de V1-127 : P05 et une quarantaine d'anciennes classes (258 tests), 1 rouge, celui ci-dessus.
-- `garde-transverse.sh` : verte, 48 classes, 757 tests, sur `77a9768a13` (même code que `c9093bdf83`).
-- `selftest.sh` : vert sur `c9093bdf83`, 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, tous connus.
+- `garde-transverse.sh` : verte sur `404be13575`, 48 classes, 757 tests.
+- `selftest.sh` : vert sur `404be13575`, 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, tous connus.
+- Pré-vol `p 05` (le nom `petites p-05` cherche une branche qui n'existe pas) : son résultat est dans le message de fin. La base `416929e213` (T18-06) n'est pas encore entrée : le pré-vol compte aussi les fichiers des lots de dessous (`engine/`, `i18n/`, écrans), que ce lot n'a pas touchés.
 
 ## Tests
 tests: *P05*
 fichiers: app/src/main/java/com/pocketstudio/app/projects/ProjectsViewModel.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmStemToNotes.kt, project-model/src/main/kotlin/com/pocketstudio/model/DefaultNames.kt, project-model/src/main/kotlin/com/pocketstudio/model/MySounds.kt, project-model/src/main/kotlin/com/pocketstudio/model/ProjectCatalog.kt
-chemin: Mes projets, copie d'une copie | test: P05NamesTest#aCopyOfACopyKeepsWholeWordsAndClosedParentheses
-chemin: Mes projets, version d'avant la séance, puis sa copie | test: P05NamesTest#aCopyOfTheVersionBeforeTheSessionSaysBoth
-chemin: Mes projets, nom déjà pris | test: P05NamesTest#aNumberedNameKeepsWholeWordsAndClosedParentheses
-chemin: Mes projets, deuxième copie, autres langues | test: P05NamesTest#theSecondCopyIsSaidInTheAppsLanguage
+chemin: Mes projets, copie d'une copie | test: P05ProjectsTest#aCopyOfACopyFromTheListKeepsItsWords
+chemin: Mes projets, version d'avant la séance, puis sa copie | test: P05ProjectsTest#aCopyOfTheVersionBeforeTheSessionFromTheListSaysBoth
+chemin: Mes projets, nom sans mots, copié | test: P05ProjectsTest#aNameWithoutWordsGetsNoStrayParenthesis
+chemin: Mes projets, deuxième copie, autres langues | test: P05ProjectsTest#theSecondCopyFromTheListReadsInPolish
 chemin: Mes projets, .zip importé deux fois | test: P05ProjectsTest#aZipImportedTwiceGivesTwoNames
 chemin: Accueil et Mes projets, morceau ajouté par l'appli | test: P05ProjectsTest#eachSongTheAppAddsHasANameOfItsOwn
 chemin: Mes projets, morceau remplacé | test: P05ProjectsTest#theSongReplacedGivesItsNameBack
+chemin: Nouveau morceau, nom tapé, morceau remplacé | test: P05ProjectsTest#theNameTypedOfTheSongReplacedStaysAsTyped
 chemin: Mes projets, sauvegarde en .zip ratée | test: P05ProjectsTest#aFailedZipLeavesNothingBehind
 chemin: Mes projets, morceau illisible envoyé, envoi raté | test: P05ProjectsTest#aFailedRawZipLeavesNothingBehind
 chemin: Nouveau morceau, nom trop long | test: P05ProjectsTest#aShortenedNameForANewSongNeverShowsABrokenSign
-chemin: Mes sons, nom gardé trop long | test: P05NamesTest#aKeptSoundsShortenedNameNeverShowsABrokenSign
+chemin: Mes sons, nom gardé trop long | test: P05ProjectsTest#aSoundKeptInTheLibraryNeverShowsABrokenSign
 chemin: Remix, la basse en notes, nom de la piste | test: P05TrackNameTest#theTrackOfTheBassInNotesIsTranslated
+chemin: Remix, la voix en notes, nom de la piste | test: P05TrackNameTest#theTrackOfTheVoiceInNotesIsTranslated
 chemin: Mes projets, .zip avec sa chanson, reste incomplet | test: P05ZipSongTest#aSongWithoutItsCardIsRepairedByTheZip
 corrige: V1-127 | gravité: moyen
 corrige: V1-153 | gravité: moyen

@@ -309,6 +309,18 @@ class RepRestesNotesRollTest {
         assertEquals(null, said())
     }
 
+    /** p01a-D3: a passage of several notes says it too; one voice copied between the others', or one note alone, does not. */
+    @Test
+    fun onlyAWholePassageCopiedOntoOthersIsSaid() {
+        val passage = listOf(Note(0, 4 * t, 60), Note(4 * t, 4 * t, 62))
+        val after = Note(8 * t, 4 * t, 72)
+        val copy = passage.map { it.copy(start = it.start + 8 * t) }.toSet()
+        assertTrue("a passage", landsOnOthers(NoteClip(16, passage + after), passage.toSet(), copy, null))
+        val between = Note(2 * t, 2 * t, 72)
+        assertEquals("one voice", false, landsOnOthers(NoteClip(16, passage + after + between), passage.toSet(), copy, null))
+        assertEquals("one note", false, landsOnOthers(NoteClip(16, passage + after), setOf(passage[0]), setOf(passage[0].copy(start = 8 * t)), null))
+    }
+
     /** p01a-D5: « Pendant le chapitre 5 du tuto, je touche à côté de la case demandée : j'ai une réponse. » */
     @Test
     fun aTouchBesideTheDottedChordsIsAnswered() {

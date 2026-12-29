@@ -235,12 +235,13 @@ internal fun spotsOf(group: Set<Note>, edit: (Note) -> NoteEdits.Result): Set<Pa
 
 /**
  * Lot F47 (SONS-43): [board] pasted on [bar], in the place of the notes there it would overlap (same pitch): never one
- * on top of the other (the tester got overlapping notes). Undone in one touch like any paste.
+ * on top of the other (the tester got overlapping notes). Undone in one touch like any paste. Lot REP-RESTES-NOTES
+ * (S-61-1): a note held from before the bar stays whole, it is not one of the bar's (the pasted one takes over in it).
  */
 internal fun pasteReplacing(clip: NoteClip, board: com.pocketstudio.model.NoteClipboard, bar: Int, barTicks: Int): NoteEdits.Result {
     val at = bar.coerceAtLeast(0) * barTicks
     val kept = clip.notes.filterNot { n -> board.notes.any { p ->
-        n.pitch == p.pitch && n.start < at + p.start + p.length && at + p.start < n.end } }
+        n.pitch == p.pitch && n.start >= at && n.start < at + p.start + p.length && at + p.start < n.end } }
     return NoteEdits.pasteOnBar(if (kept.size == clip.notes.size) clip else clip.copy(notes = kept), board, bar, barTicks)
 }
 
@@ -504,11 +505,14 @@ fun PianoRoll(
     // Lot C18T-18 (V1-014): the bar touched above the grid (-1: none since the last copy or paste): « Coller » goes there
     // while it is in sight, even with notes on it, even while playing. Another track: asked again.
     var askedBar by rememberSaveable(trackName) { mutableIntStateOf(-1) }
-    // Lot C18T-48: also when the track changed while « Clavier » was shown (the grid's state is kept over it).
-    var askedOn by rememberSaveable { mutableStateOf(trackName) }
-    if (askedOn != trackName) { askedOn = trackName; askedBar = -1 }
     var localBoard by remember { mutableStateOf<com.pocketstudio.model.NoteClipboard?>(null) }
     val board = clipboard ?: localBoard
+    // Lot REP-RESTES-NOTES (S-18-4): two tracks may have the same name. The bar touched is this track's own; the one after
+    // the notes copied stays offered on the next track.
+    val shownTrack = "$trackKey|$trackName"
+    // Lot C18T-48: also when the track changed while « Clavier » was shown (the grid's state is kept over it).
+    var askedOn by rememberSaveable { mutableStateOf(shownTrack) }
+    if (askedOn != shownTrack) { askedOn = shownTrack; askedBar = -1; targetBar = board?.let { it.fromBar + it.bars } ?: 0 }
     val copyNotes: (com.pocketstudio.model.NoteClipboard) -> Unit = { b ->
         localBoard = b
         actions.copyNotes(b)
@@ -529,7 +533,7 @@ fun PianoRoll(
     }
     // Lot C18T-18 (V1-013, C18-notes-06, C18-notes-07): what a paste or a copy did, said over the grid's top until the
     // notes or the loop change again.
-    var said by remember(trackName) { mutableStateOf<RollSaid?>(null) }
+    var said by remember(trackKey, trackName) { mutableStateOf<RollSaid?>(null) }
     val sayPlace: (NoteEdits.Result) -> Unit = { r ->
         val now = (if (r.selection.isEmpty()) clip else r.clip).sanitized()
         said = when {
@@ -555,6 +559,29 @@ fun PianoRoll(
         // Only news: it leaves the notes under it after the time to read it.
         if (words.news) { kotlinx.coroutines.delay(8_000); said = null }
     }
+    // Lot REP-RESTES-NOTES (p01a-D1): the scale locked, a note touched out of it lands beside the finger: said, with the way
+    // to have it there, once the note is written. Held until then, with the time it starts at.
+    val english = com.pocketstudio.app.settings.englishNotes()
+    val awaited = remember(trackKey, trackName) { arrayOfNulls<Pair<String, Int>>(1) }
+    LaunchedEffect(clip) {
+        val (words, start) = awaited[0] ?: return@LaunchedEffect
+        awaited[0] = null
+        if (clip.notes.any { it.start == start }) said = RollSaid(words, clip, news = true)
+    }
+    val writtenAt: (Int, Int, Int) -> Unit = { start, touched, put ->
+        awaited[0] = if (touched == put) null else tr(
+            "%1\$s n'est pas dans la gamme : ta note est posée sur %2\$s. « Verrouiller la gamme » éteint, elle reste où tu touches.",
+            keyedName(touched, english, harmony), keyedName(put, english, harmony),
+        ) to start
+    }
+    // p01a-D5: « Accords » on, a touch beside the tutorial's dotted notes writes nothing (SONS-29): it is answered.
+    val besideDotted: () -> Unit = { said = RollSaid(tr("Rien à poser ici : touche les notes en pointillé."), clip, news = true) }
+    // p01a-D2: every note taken away in one touch: said, « Annuler (défaire) » beside the words.
+    val clearAll: () -> Unit = {
+        val before = clip
+        said = RollSaid(tr("Notes effacées : %d", before.notes.size), before.cleared(), undo = { actions.replaceClip(before, null) })
+        actions.clear()
+    }
     // The notes last chosen by a bar's number (V2-072: that bar is copied as a whole one).
     var barNotes by remember(trackKey, trackName) { mutableStateOf(emptySet<Note>()) }
     val duplicate: (Set<Note>) -> Unit = { chosen ->
@@ -562,6 +589,12 @@ fun PianoRoll(
         val wholeBar = chosen.isNotEmpty() && chosen == barNotes
         val copied = NoteEdits.duplicate(clip, chosen, barTicks, wholeBar).let { if (it.selection.isEmpty()) it else laidDown(clip, it) }
         sayPlace(copied)
+        // Lot REP-RESTES-NOTES (p01a-D3): a bar, or a whole passage, copied onto other notes: both stay, and it is said.
+        if (said == null && landsOnOthers(clip, chosen, copied.selection, barTicks.takeIf { wholeBar })) {
+            val (before, bars) = clip to barNotes
+            said = RollSaid(tr("Il y avait déjà des notes ici : la copie s'y ajoute."), copied.clip.sanitized(), news = true,
+                undo = { apply(NoteEdits.Result(before, chosen), null); barNotes = bars })
+        }
         if (copied.selection.isNotEmpty()) apply(copied, null)
         // The copy of a whole bar is one too: « Dupliquer » again goes on to the bar after.
         if (wholeBar && copied.selection.isNotEmpty()) barNotes = copied.selection
@@ -776,17 +809,23 @@ fun PianoRoll(
             val density = LocalDensity.current
             var toolsTall by remember(viewWidth, density) { mutableIntStateOf(0) }
             var groupsTall by remember(viewWidth, density) { mutableIntStateOf(0) }
-            Column(
-                Modifier.heightIn(min = if (choosing) with(density) { toolsTall.toDp() } else 0.dp).onSizeChanged { if (!choosing) toolsTall = it.height },
+            // Lot REP-RESTES-NOTES (S-18-3): opened or turned with a choice, those heights were never read and the grid jumped
+            // when the choice ended: the other tools are laid out first, for one frame.
+            val choiceTools = choosing && toolsTall > 0
+            androidx.compose.runtime.key(viewWidth, density) { Column(
+                Modifier.heightIn(min = if (choiceTools) with(density) { toolsTall.toDp() } else 0.dp).onSizeChanged { if (!choiceTools) toolsTall = it.height },
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 // A tablet's groups on two lines leave room for them on one line, beside the chosen notes' own.
                 val groupsStay = tablet && with(density) { groupsTall.toDp() } >= 80.dp
-                if (choosing) {
-                    if (groupsStay) ToolRow(false) { loop(); noteLengths(); grids() }
-                    ToolRow(false, spacing = 2.dp) {
-                        SelectionMoves(clip, selection, grid, select = { selection = it }, raise = raise, apply = apply)
-                        if (!groupsStay) { grids(); noteLengths() }
+                if (choiceTools) {
+                    // As close together as the groups' two lines (S-18-3: 4 dp more, the grid moved when the choice ended).
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        if (groupsStay) ToolRow(false) { loop(); noteLengths(); grids() }
+                        ToolRow(false, spacing = 2.dp) {
+                            SelectionMoves(clip, selection, grid, select = { selection = it }, raise = raise, apply = apply)
+                            if (!groupsStay) { grids(); noteLengths() }
+                        }
                     }
                 } else if (tablet) {
                     // A tablet: whole groups wrap (never a lone « 1/32 » on its line).
@@ -807,7 +846,7 @@ fun PianoRoll(
                 // Lot C18T-18 (V1-247): « Supprimer » (or « Coller ») stays whole at the row's end, the other tools scroll beside it.
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.weight(1f)) {
-                        if (choosing) ToolRow(false, spacing = 2.dp) {
+                        if (choiceTools) ToolRow(false, spacing = 2.dp) {
                             SelectionEdits(clip, selection, grid, copy = { NoteEdits.toClipboard(selection, barTicks)?.let(copyNotes) },
                                 paste = pasteButton, duplicate = { duplicate(selection) }, apply = apply)
                             if (!groupsStay) loop()
@@ -828,12 +867,12 @@ fun PianoRoll(
                                 if (clip.anyMovedInTime) {
                                     TextButton(onClick = actions.asPlayed, modifier = Modifier.testTag("notes_as_played")) { Text(tr("Comme joué")) }
                                 }
-                                TextButton(onClick = actions.clear, enabled = clip.notes.isNotEmpty()) { Text(tr("Effacer")) }
+                                TextButton(onClick = clearAll, enabled = clip.notes.isNotEmpty(), modifier = Modifier.testTag("clear_notes")) { Text(tr("Effacer")) }
                                 if (board != null) Copied(board)
                             }
                         }
                     }
-                    if (choosing) {
+                    if (choiceTools) {
                         // It scrolls by itself only if very big letters make it wider than the screen.
                         Box(Modifier.horizontalScroll(rememberScrollState())) {
                             TextButton(onClick = { apply(NoteEdits.delete(clip, selection), null) }, enabled = selection.isNotEmpty(), modifier = Modifier.testTag("sel_delete")) {
@@ -842,7 +881,7 @@ fun PianoRoll(
                         }
                     } else if (board != null) pasteButton()
                 }
-            }
+            } }
             // « Tuto de A à Z » (testers, lot « tuto 3 »): how many dotted notes are left, and which way when none is in sight;
             // one line the whole step (the grid never moves under a finger), a touch shows the next one.
             // Testers (lot « tuto 5 »): the tutorial's line, the bar numbers and the grid brought into view together
@@ -907,12 +946,12 @@ fun PianoRoll(
                         rowHeight = rowHeight, keysWidth = keysWidth, allNames = tablet, keyOn = keyOn, keyOff = keyOff,
                         locked = frozen, barSteps = barSteps, hints = hints, zoomBy = zoomBy, fitAll = fitAll, vScroll = rollV, sight = rollSight,
                         copyNotes = { chosen -> NoteEdits.toClipboard(chosen, barTicks)?.let(copyNotes) }, duplicate = duplicate, hear = hear,
-                        trackName = trackName, zoomAnchor = zoomAnchor,
+                        trackName = trackName, zoomAnchor = zoomAnchor, writtenAt = writtenAt, besideDotted = besideDotted,
                     )
                     // Over the grid's first rows, never pushing it; a finger on the words reaches the grid under them.
                     said?.takeIf { it.isAbout(clip) }?.let { words ->
                         SaidOverRoll(words, Modifier.align(Alignment.TopEnd).padding(start = keysWidth),
-                            longer = { resize(loopBars(clip.steps, barSteps, 1)) })
+                            undone = { said = null }, longer = { resize(loopBars(clip.steps, barSteps, 1)) })
                     }
                 }
             }
@@ -930,10 +969,29 @@ fun PianoRoll(
 }
 
 /** What a paste or a copy did, said while the roll shows the notes it left ([clip]). [longer]: a longer loop makes room; [news]: gone by itself. */
-private class RollSaid(val words: String, private val clip: NoteClip, val longer: Boolean = false, val news: Boolean = false) {
+private class RollSaid(
+    val words: String, private val clip: NoteClip, val longer: Boolean = false, val news: Boolean = false,
+    /** What « Annuler (défaire) » beside the words does (null: no such button). */
+    val undo: (() -> Unit)? = null,
+) {
     /** Its notes were on the screen once: other notes after them, the words are over. */
     var shown = false
     fun isAbout(now: NoteClip) = now.steps == clip.steps && now.notes == clip.notes
+}
+
+/**
+ * Lot REP-RESTES-NOTES (p01a-D3): [copy], the copy of [chosen], lies where [clip] had other notes. Only for a whole passage
+ * (nothing else was between its notes): one voice copied beside the others is meant to join them. [barTicks]: whole bars
+ * were copied, their silences count too (null: from the copy's first note to its last one's end).
+ */
+internal fun landsOnOthers(clip: NoteClip, chosen: Set<Note>, copy: Set<Note>, barTicks: Int?): Boolean {
+    // One note alone copied beside others is seen at once, as if written there (C18T-61): nothing to say.
+    if (copy.isEmpty() || chosen.isEmpty() || (barTicks == null && chosen.size < 2)) return false
+    val others = clip.notes.filterNot { it in chosen }
+    if (others.any { it.start in chosen.minOf { n -> n.start } until chosen.maxOf { n -> n.end } }) return false
+    val from = copy.minOf { it.start }.let { if (barTicks == null) it else it / barTicks * barTicks }
+    val to = copy.maxOf { it.end }.let { if (barTicks == null) it else (it + barTicks - 1) / barTicks * barTicks }
+    return others.any { it.start in from until to }
 }
 
 /** Lot C18T-18 (V1-208): the last « Mettre les notes dans la gamme » of [HarmonyPanel], for the roll above it to light the notes moved. */
@@ -954,7 +1012,7 @@ internal fun scrollToSee(now: Float, top: Float, bottom: Float, seen: ClosedFloa
 
 /** [said] over the top of the roll, with « + » for the loop when that makes room. */
 @Composable
-private fun SaidOverRoll(said: RollSaid, modifier: Modifier, longer: () -> Unit) {
+private fun SaidOverRoll(said: RollSaid, modifier: Modifier, undone: () -> Unit, longer: () -> Unit) {
     Row(
         modifier.padding(4.dp).background(Neon.SurfaceHigh, androidx.compose.foundation.shape.RoundedCornerShape(8.dp)).padding(horizontal = 10.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -962,6 +1020,7 @@ private fun SaidOverRoll(said: RollSaid, modifier: Modifier, longer: () -> Unit)
         Text(said.words, Modifier.weight(1f, fill = false).testTag("paste_no_room").semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite },
             style = MaterialTheme.typography.bodySmall, color = Neon.Amber)
         if (said.longer) TextButton(onClick = longer, modifier = Modifier.testTag("said_loop_plus").named(tr("Boucle plus longue"))) { Text(tr("Boucle") + " +", maxLines = 1, softWrap = false) }
+        said.undo?.let { undo -> TextButton(onClick = { undo(); undone() }, modifier = Modifier.testTag("said_undo")) { Text(tr("Annuler (défaire)"), maxLines = 1, softWrap = false) } }
     }
 }
 
@@ -1195,6 +1254,10 @@ private fun Grid(
     duplicate: (Set<Note>) -> Unit = {},
     /** The place the next zoom keeps where it is: step, its x in sight, row, its y in sight (pixels). */
     zoomAnchor: androidx.compose.runtime.MutableState<FloatArray?> = remember { mutableStateOf(null) },
+    /** Before a note is written by a touch: its start, the pitch touched, the pitch the locked scale gives (p01a-D1). */
+    writtenAt: (Int, Int, Int) -> Unit = { _, _, _ -> },
+    /** A touch beside the tutorial's dotted notes that writes nothing (p01a-D5). */
+    besideDotted: () -> Unit = {},
     /** The track shown (P-g5: a bass opens low, another track shown is placed again). */
     trackName: String? = null,
     /** Tour 11, N22: a chord written in one edit, heard (null: silent). */
@@ -1304,6 +1367,17 @@ private fun Grid(
         }
         vScroll.scrollTo(to)
     }
+    // Lot REP-RESTES-NOTES (p01a-D6: « La vue ne descend pas vers des notes très graves en laissant sortir celles que je
+    // regarde. »): the scroll that shows every row of the dotted notes when they fit in [seen], else their middle one.
+    val placeHints: (ClosedFloatingPointRange<Float>) -> Int = { seen ->
+        val pitches = hints.map { it.pitch }.sorted()
+        val fits = (pitches.last() - pitches.first() + 1) * rowPx <= seen.endInclusive - seen.start
+        val middle = if (fits) (pitches.first() + pitches.last()) / 2f else pitches[pitches.size / 2].coerceIn(low, high).toFloat()
+        placeRows(((high - middle) * rowPx + rowPx / 2 - (seen.start + seen.endInclusive) / 2), seen)
+    }
+    val hintsInSight: (ClosedFloatingPointRange<Float>) -> Boolean = { seen ->
+        hints.all { (high - it.pitch) * rowPx - vScroll.value >= seen.start && (high - it.pitch + 1) * rowPx - vScroll.value <= seen.endInclusive }
+    }
     LaunchedEffect(step, hintTop != null, inSight != null, steady != null, placedTrack) {
         val key = if (hintTop != null) step ?: "" else null
         val rows = steady
@@ -1312,9 +1386,7 @@ private fun Grid(
             // Placed with rows still moving: once more with the steady ones, unless the user has scrolled the roll since.
             placedEarly = null
             if (vScroll.value == early) {
-                val pitches = hints.map { it.pitch }.sorted()
-                val middle = pitches[pitches.size / 2].coerceIn(low, high)
-                vScroll.scrollTo(placeRows(((high - middle) * rowPx + rowPx / 2 - (rows.start + rows.endInclusive) / 2), rows))
+                vScroll.scrollTo(placeHints(rows))
             }
         }
         // Lot T18-10 (V2-131): the same without dotted notes: placed by the grid's height, then by the rows the page shows.
@@ -1328,9 +1400,8 @@ private fun Grid(
             val seen = sight?.value
             if (hintTop != null && sight != null && seen == null) return@LaunchedEffect
             if (hintTop != null && seen != null) {
-                val pitches = hints.map { it.pitch }.sorted()
-                val middle = pitches[pitches.size / 2].coerceIn(low, high)
-                vScroll.scrollTo(placeRows(((high - middle) * rowPx + rowPx / 2 - (seen.start + seen.endInclusive) / 2), seen))
+                // Lot REP-RESTES-NOTES (p01a-D6): already all in sight, the rows looked at do not move.
+                if (!placed || !hintsInSight(seen)) vScroll.scrollTo(placeHints(seen))
                 if (step != null && com.pocketstudio.app.tuto.TutoHints.active) left.firstOrNull()?.let { first ->
                     val barPx = barSteps * stepPx
                     hScroll.scrollTo(((first.start / TICK) / barSteps * barPx).roundToInt().coerceAtLeast(0))
@@ -1581,6 +1652,9 @@ private fun Grid(
                         fun tickAt(x: Float) = (x / stepPx * TICK).toInt().coerceIn(0, clip.ticks - 1)
                         // F17 (SONS-15): a note's right edge is a finger's width wide, inside it and just past its end.
                         val edgePx = maxOf(stepPx * 0.35f, 14.dp.toPx())
+                        // Lot REP-RESTES-NOTES (S-18-2): a grid step thinner than the finger's reach: the note follows from
+                        // where that reach is passed, one step after the other (it left at once by several).
+                        fun along(dx: Float) = if (grid / TICK.toFloat() * stepPx >= slop) dx else dx - dx.coerceIn(-slop, slop)
                         awaitEachGesture {
                             val down = awaitFirstDown(requireUnconsumed = false)
                             if (locked) return@awaitEachGesture  // a frozen track: scrolls only
@@ -1630,7 +1704,7 @@ private fun Grid(
                                     val dy = change.position.y - down.position.y
                                     if (!moved && (abs(dx) > slop || abs(dy) > slop)) moved = true
                                     if (moved) {
-                                        delta = snap((dx / stepPx * TICK).roundToInt()).coerceIn(across) to (-(dy / rowPx).roundToInt()).coerceIn(upDown)
+                                        delta = snap((along(dx) / stepPx * TICK).roundToInt()).coerceIn(across) to (-(dy / rowPx).roundToInt()).coerceIn(upDown)
                                         groupMove = delta
                                     }
                                     change.consume()
@@ -1697,7 +1771,7 @@ private fun Grid(
                                     }
                                     if (how == 0) continue
                                     val next = if (edge != null && how == 1) {
-                                        val len = snap((edge.end + dx / stepPx * TICK).roundToInt()) - edge.start
+                                        val len = snap((edge.end + along(dx) / stepPx * TICK).roundToInt()) - edge.start
                                         edge.copy(length = len.coerceIn(minOf(grid, edge.length), NoteClip.MAX_TICKS))
                                     } else Note(startTick, drawnLength(startTick, tickAt(change.position.x), grid, clip.ticks), pitch)
                                     result = next
@@ -1709,6 +1783,7 @@ private fun Grid(
                                 if (how != 0) {
                                     if (how == 1 && edge != null) { if (done != null && done != edge) actions.change(edge, done) }
                                     else if (done != null) {
+                                        writtenAt(done.start, pitchAt(down.position.y), pitch)
                                         if (chordMode) actions.addChord(done.start, done.length, done.pitch) else actions.add(done)
                                     }
                                     return@awaitEachGesture
@@ -1716,6 +1791,7 @@ private fun Grid(
                                 // Not moved: a touch, as below.
                                 val up = currentEvent.changes.firstOrNull { it.id == down.id } ?: return@awaitEachGesture
                                 if ((up.position - down.position).getDistance() < slop) {
+                                    writtenAt(startTick, pitchAt(down.position.y), pitch)
                                     if (chordMode) actions.addChord(startTick, newLength, pitch) else actions.add(Note(startTick, newLength, pitch))
                                 }
                                 return@awaitEachGesture
@@ -1736,12 +1812,13 @@ private fun Grid(
                                     // SONS-29 (seat t9-27): while the tutorial still waits for dotted notes and « Accords » is on,
                                     // a touch far from all of them writes no stray chord. Without « Accords », the touch is the
                                     // user's own single note and still reaches the grid (HumanLucasBugsTest, double tap).
-                                    if (dotted == null && waiting.isNotEmpty() && chordMode) return@awaitEachGesture
+                                    if (dotted == null && waiting.isNotEmpty() && chordMode) { besideDotted(); return@awaitEachGesture }
                                     val start = tick / grid * grid
                                     val pitch = harmony.snap(pitchAt(down.position.y))
                                     // A dotted note of the tutorial touched: written as it is (its length, its place); with
                                     // « Accords » on, its whole dotted chord at once, one undo step (testers, lot « tuto 5 »: one note).
                                     val chord = dotted?.let { dottedTouch(it, hints, clip, chordMode) }.orEmpty()
+                                    if (dotted == null) writtenAt(start, pitchAt(down.position.y), pitch)
                                     if (chord.size > 1) actions.replaceClip(chord.fold(clip) { c, n -> c.add(n) }, null)
                                     else if (dotted != null) actions.add(dotted)
                                     else if (chordMode) actions.addChord(start, newLength, pitch) else actions.add(Note(start, newLength, pitch))
@@ -1772,15 +1849,15 @@ private fun Grid(
                                 if (moved) {
                                     result = if (nearEnd) {
                                         // The end goes onto the grid chosen (« Grille »), a grid step at the shortest.
-                                        val len = snap((note.end + dx / stepPx * TICK).roundToInt()) - note.start
+                                        val len = snap((note.end + along(dx) / stepPx * TICK).roundToInt()) - note.start
                                         note.copy(length = len.coerceIn(minOf(grid, note.length), NoteClip.MAX_TICKS))
                                     } else {
                                         // Lot C18T-18 (C18-notes-02, C18-notes-03): straight up, the note keeps its exact time (played a
                                         // hair late, it jumped onto the grid); straight aside, its pitch (out of the scale, it changed key).
-                                        val aside = abs(dx) >= maxOf(slop, grid / TICK.toFloat() * stepPx / 2f)
+                                        val aside = abs(dx) >= slop && abs(along(dx)) >= grid / TICK.toFloat() * stepPx / 2f
                                         val up = -(dy / rowPx).roundToInt()
                                         note.copy(
-                                            start = if (aside) snap((note.start + dx / stepPx * TICK).roundToInt()).coerceIn(0, clip.ticks - grid) else note.start,
+                                            start = if (aside) snap((note.start + along(dx) / stepPx * TICK).roundToInt()).coerceIn(0, clip.ticks - grid) else note.start,
                                             pitch = if (up != 0) harmony.snap((note.pitch + up).coerceIn(low, high)) else note.pitch,
                                         )
                                     }
@@ -1924,8 +2001,10 @@ private fun Grid(
                         // Lot C18T-48 (V1-025, V1-016): the note's strength first, as the visit says of a long press; in the
                         // menu's own window, over the tutorial's card, the lane under the grid may stay out of sight.
                         val force = com.pocketstudio.model.i18n.percent((n.velocity * 100).roundToInt())
+                        val forceName = if (chosen.size > 1) tr("Force de cette note") else tr("Force")
                         Row(Modifier.width(244.dp).padding(horizontal = 12.dp)) {
-                            Text(tr("Force"), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary)
+                            // Lot REP-RESTES-NOTES (N-48-1): several notes chosen, the strength is this one's alone: said.
+                            Text(forceName, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary)
                             Text(force, style = com.pocketstudio.ui.MonoStyle, color = Neon.Cyan)
                         }
                         com.pocketstudio.ui.ProSlider(
@@ -1937,7 +2016,7 @@ private fun Grid(
                                 apply(NoteEdits.Result(r.clip, if (n in selection) selection - n + r.selection else selection), "force-${n.start}-${n.pitch}")
                                 menu = n.copy(velocity = v.coerceIn(0.05f, 1f)) to at
                             },
-                            label = tr("Force"), valueText = force,
+                            label = forceName, valueText = force,
                             modifier = Modifier.padding(horizontal = 12.dp).width(220.dp).testTag("roll_note_force"),
                         )
                         androidx.compose.material3.DropdownMenuItem(

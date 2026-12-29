@@ -1,4 +1,8 @@
 {
   "1 note cachée : elle revient avec « + ».": "1 nota escondida: ela volta com “+”.",
-  "%d notes cachées : elles reviennent avec « + ».": "%d notas escondidas: elas voltam com “+”."
+  "%d notes cachées : elles reviennent avec « + ».": "%d notas escondidas: elas voltam com “+”.",
+  "%1$s n'est pas dans la gamme : ta note est posée sur %2$s. « Verrouiller la gamme » éteint, elle reste où tu touches.": "%1$s não está na escala: sua nota ficou em %2$s. Com “Travar a escala” desligado, ela fica onde você toca.",
+  "Il y avait déjà des notes ici : la copie s'y ajoute.": "Já havia notas aqui: a cópia se junta a elas.",
+  "Rien à poser ici : touche les notes en pointillé.": "Nada para colocar aqui: toque nas notas pontilhadas.",
+  "Force de cette note": "Intensidade desta nota"
 }

@@ -393,11 +393,14 @@ class RepRestesNotesRollTest {
     @Test
     fun aBarChosenInAFrameIsAWholeBarAndTheSameNotesAreNotSaid() {
         val bar = listOf(Note(0, 4 * t, 60), Note(8 * t, 4 * t, 62))
-        clip = NoteClip(32, bar + Note(29 * t, 2 * t, 70))
+        clip = NoteClip(48, bar + Note(29 * t, 2 * t, 70) + Note(45 * t, 2 * t, 71))
         roll(bar.toSet())
         click("sel_duplicate")
-        assertEquals("witness: the copy is there", 5, clip.notes.size)
+        assertEquals("witness: the copy is there", 6, clip.notes.size)
         assertTrue("in its silence: ${said()}", "Il y avait déjà des notes ici" in said().orEmpty())
+        click("sel_duplicate")
+        assertEquals("witness: the second copy is there", 8, clip.notes.size)
+        assertTrue("and again: ${said()}", "Il y avait déjà des notes ici" in said().orEmpty())
         clip = NoteClip(32, bar + bar.map { it.copy(start = it.start + 16 * t) })
         trackKey = 2
         idle()
@@ -457,8 +460,9 @@ class RepRestesNotesRollTest {
         val copy = passage.map { it.copy(start = it.start + 8 * t) }.toSet()
         assertTrue("a passage", landsOnOthers(NoteClip(16, passage + after), passage.toSet(), copy, null))
         val between = Note(2 * t, 2 * t, 72)
-        assertEquals("one voice", false, landsOnOthers(NoteClip(16, passage + after + between), passage.toSet(), copy, null))
-        assertEquals("one note", false, landsOnOthers(NoteClip(16, passage + after), setOf(passage[0]), setOf(passage[0].copy(start = 8 * t)), null))
+        assertTrue("a passage", isPassage(NoteClip(16, passage + after), passage.toSet(), null))
+        assertEquals("one voice", false, isPassage(NoteClip(16, passage + after + between), passage.toSet(), null))
+        assertEquals("one note", false, isPassage(NoteClip(16, passage + after), setOf(passage[0]), null))
         // A long note begun before the place still sounds there; one held over both places is under the passage already.
         assertTrue("onto a held note", landsOnOthers(NoteClip(16, passage + Note(8 * t, 6 * t, 72)), passage.toSet(), passage.map { it.copy(start = it.start + 9 * t) }.toSet(), null))
         val under = passage.map { it.copy(start = it.start + 2 * t) }

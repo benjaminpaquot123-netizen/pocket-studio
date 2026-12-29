@@ -585,6 +585,10 @@ fun PianoRoll(
     val besideDotted: () -> Unit = { said = RollSaid(tr("Rien à poser ici : touche les notes en pointillé."), clip, news = true) }
     // The notes last chosen by a bar's number (V2-072: that bar is copied as a whole one).
     var barNotes by remember(trackKey, trackName) { mutableStateOf(emptySet<Note>()) }
+    // The last copy of a whole passage: « Dupliquer » again copies that passage, whatever notes it lies among.
+    var passageNotes by remember(trackKey, trackName) { mutableStateOf(emptySet<Note>()) }
+    // Whether that passage was whole bars.
+    var passageBars by remember(trackKey, trackName) { mutableStateOf(false) }
     val duplicate: (Set<Note>) -> Unit = { chosen ->
         // What is said is about the notes as they are laid down (a copy may shorten a note of its pitch, or be shortened).
         val wholeBar = chosen.isNotEmpty() && chosen == barNotes
@@ -593,14 +597,26 @@ fun PianoRoll(
         // Lot REP-RESTES-NOTES (p01a-D3): a bar, or a whole passage, copied onto other notes: both stay, and it is said.
         // After what [sayPlace] says of the loop, if anything; the notes a longer loop shows again count as well.
         val shown = clip.copy(notes = clip.notes + clip.hidden.filter { it.start < copied.clip.ticks })
-        if (landsOnOthers(shown, chosen, copied.selection, barTicks.takeIf { wholeBar })) {
-            val (before, bars) = clip to barNotes
+        val again = chosen == passageNotes
+        val passage = again || isPassage(clip, chosen, barTicks.takeIf { wholeBar })
+        val byBars = wholeBar || (again && passageBars) || areWholeBars(clip, chosen, copied.selection, barTicks)
+        if (passage && landsOnOthers(shown, chosen, copied.selection, barTicks.takeIf { byBars })) {
+            val (before, bars, last) = Triple(clip, barNotes, passageNotes)
+            val lastBars = passageBars
             val place = said
             said = RollSaid(listOfNotNull(place?.words, tr("Il y avait déjà des notes ici : la copie s'y ajoute.")).joinToString(" "),
                 copied.clip.sanitized(), longer = place?.longer == true, news = place?.news != false,
-                undo = { apply(NoteEdits.Result(before, chosen), null); barNotes = bars })
+                undo = {
+                    // The notes and the loop as they were; what else was set since (the arpeggio) stays.
+                    apply(NoteEdits.Result(clipNow.copy(steps = before.steps, notes = before.notes, hidden = before.hidden), chosen), null)
+                    barNotes = bars
+                    passageNotes = last
+                    passageBars = lastBars
+                })
         }
         if (copied.selection.isNotEmpty()) apply(copied, null)
+        passageNotes = if (passage) copied.selection else emptySet()
+        passageBars = byBars
         // The copy of a whole bar is one too: « Dupliquer » again goes on to the bar after.
         if (wholeBar && copied.selection.isNotEmpty()) barNotes = copied.selection
     }
@@ -984,24 +1000,43 @@ private class RollSaid(
     fun isAbout(now: NoteClip) = now.steps == clip.steps && now.notes == clip.notes
 }
 
+/** Where [notes] begin and end; whole bars ([barTicks] long) go from their first line to their last one, wherever the notes end. */
+private fun stretch(notes: Set<Note>, barTicks: Int?): IntRange =
+    if (barTicks == null) notes.minOf { it.start } until notes.maxOf { it.end }
+    else notes.minOf { it.start } / barTicks * barTicks until (notes.maxOf { it.start } / barTicks + 1) * barTicks
+
 /**
- * Lot REP-RESTES-NOTES (p01a-D3): [copy], the copy of [chosen], lies where [clip] had other notes. Only for a whole passage
- * (nothing else was between its notes): one voice copied beside the others is meant to join them. [barTicks]: whole bars
- * were copied, their silences count too (null: from the copy's first note to its last one's end). A note begun before the
- * place and still held there counts, unless it was held over the notes copied as well.
+ * Lot REP-RESTES-NOTES (p01a-D3): [chosen] is a whole passage of [clip]: nothing else is between its notes. One voice copied
+ * beside the others is meant to join them; one note alone is seen at once, as if written there (C18T-61). [barTicks]: whole
+ * bars chosen by their number.
+ */
+internal fun isPassage(clip: NoteClip, chosen: Set<Note>, barTicks: Int?): Boolean = when {
+    chosen.isEmpty() -> false
+    barTicks != null -> true
+    else -> chosen.size >= 2 && stretch(chosen, null).let { on -> clip.notes.none { it.start in on && it !in chosen } }
+}
+
+/** [chosen], several notes, are all those of their bars, copied ([copy]) a number of bars later: bars chosen in a frame. */
+private fun areWholeBars(clip: NoteClip, chosen: Set<Note>, copy: Set<Note>, barTicks: Int): Boolean {
+    if (chosen.size < 2 || copy.isEmpty() || (copy.minOf { it.start } - chosen.minOf { it.start }) % barTicks != 0) return false
+    val on = stretch(chosen, barTicks)
+    return clip.notes.none { it.start in on && it !in chosen }
+}
+
+/**
+ * Lot REP-RESTES-NOTES (p01a-D3): [copy], the copy of the passage [chosen] ([isPassage]), lies where [clip] had other notes.
+ * [barTicks]: whole bars were copied, their silences count too (null: from the copy's first note to its last one's end). A
+ * note begun before the place and still held there counts, unless it was held over the notes copied as well. A copy that
+ * falls note for note on the same ones adds nothing.
  */
 internal fun landsOnOthers(clip: NoteClip, chosen: Set<Note>, copy: Set<Note>, barTicks: Int?): Boolean {
-    // One note alone copied beside others is seen at once, as if written there (C18T-61): nothing to say.
-    if (copy.isEmpty() || chosen.isEmpty() || (barTicks == null && chosen.size < 2)) return false
-    val others = clip.notes.filterNot { it in chosen }
-    // Whole bars go from their first line to their last one, wherever their notes end.
-    fun from(notes: Set<Note>) = notes.minOf { it.start }.let { if (barTicks == null) it else it / barTicks * barTicks }
-    fun barsEnd(notes: Set<Note>) = if (barTicks == null) notes.maxOf { it.end } else (notes.maxOf { it.start } / barTicks + 1) * barTicks
-    val (first, last) = from(chosen) to barsEnd(chosen)
-    if (others.any { it.start in first until last }) return false
-    val from = from(copy)
-    val to = maxOf(barsEnd(copy), copy.maxOf { it.end })
-    return others.any { it.start < to && it.end > from && !(it.start < last && it.end > first) }
+    if (copy.isEmpty() || chosen.isEmpty()) return false
+    val there = clip.notes.mapTo(HashSet()) { it.start to it.pitch }
+    if (copy.all { (it.start to it.pitch) in there }) return false
+    val source = stretch(chosen, barTicks)
+    val from = stretch(copy, barTicks).first
+    val to = maxOf(stretch(copy, barTicks).last + 1, copy.maxOf { it.end })
+    return clip.notes.any { it !in chosen && it.start < to && it.end > from && !(it.start <= source.last && it.end > source.first) }
 }
 
 /** Lot C18T-18 (V1-208): the last « Mettre les notes dans la gamme » of [HarmonyPanel], for the roll above it to light the notes moved. */

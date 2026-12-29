@@ -53,6 +53,18 @@ class P35EmptyTrackTest {
         assertFalse("the part goes on", vm.loopPart.value)
     }
 
+    /** The other way: a melody take makes its own empty track, and the sound must still come to the part shown for it. */
+    @Test fun aTakeOnANewTrackStillBringsTheSoundToThePartShown() {
+        val vm = playing()
+        vm.showSceneToEdit(1)
+        idle(100)
+        vm.recordMelodyTake()
+        idle(300)
+        assertTrue("the part shown comes", vm.loopPart.value)
+        vm.recordMelodyTake()
+        idle(100)
+    }
+
     private fun playing(): RhythmViewModel {
         val two = Project().let { it.copy(drums = it.drums.toggle(0, 0)) }
             .switchScene(1).let { it.copy(drums = it.drums.toggle(0, 4)) }

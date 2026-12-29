@@ -221,6 +221,43 @@ class P35SeparationTest {
         assertTrue(said, "La séparation annulée finit de s'arrêter : « Neuve » passe juste après." in said)
     }
 
+    /** The song waiting for a cancelled download is given up from the notification, or by Android: nothing is said to be read any more. */
+    @Test
+    fun aSongGivenUpWhileItWaitsForTheDownloadIsNoLongerShown() {
+        givenUpWhileWaiting { service ->
+            SeparationService.cancel(app)
+            service.withIntent(shadowOf(app).nextStartedService).startCommand(0, 4)
+        }
+        assertEquals(SeparationState.Idle, SeparationJob.state.value)
+        givenUpWhileWaiting { it.get().onTimeout(1, 0) }
+        assertTrue("${SeparationJob.state.value}", SeparationJob.state.value is SeparationState.Failed)
+    }
+
+    private fun givenUpWhileWaiting(giveUp: (ServiceController<SeparationService>) -> Unit) {
+        @Suppress("UNCHECKED_CAST") val specs = GenerationModel.SPECS as MutableList<VerifiedFile>
+        val first = specs[0]
+        val silent = ServerSocket(0)
+        specs[0] = VerifiedFile("http://127.0.0.1:${silent.localPort}/${first.fileName}", first.fileName, "0", 50_000L)
+        try {
+            SeparationService.downloadGenerationModel(app)
+            val service = newService()
+            val line = silent.accept()
+            SeparationService.cancelGenerationDownload(app)
+            service.withIntent(shadowOf(app).nextStartedService).startCommand(0, 2)
+            ask("Neuve")
+            service.withIntent(shadowOf(app).nextStartedService).startCommand(0, 3)
+            assertTrue("the song waits", SeparationJob.state.value.busy)
+            giveUp(service)
+            line.close()
+            silent.close()
+            waitUntil("the download never ended") { shadowOf(service.get()).isStoppedBySelf }
+        } finally {
+            silent.close()
+            specs[0] = first
+            GenerationJob.set(ModelDownload.Idle)
+        }
+    }
+
     @Test
     fun theWaitForACancelledDownloadSaysWhy() {
         @Suppress("UNCHECKED_CAST") val specs = GenerationModel.SPECS as MutableList<VerifiedFile>

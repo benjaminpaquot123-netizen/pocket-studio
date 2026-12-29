@@ -1,9 +1,12 @@
 package com.pocketstudio.bentest
 
 import android.Manifest
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performScrollTo
 import com.pocketstudio.bentest.SimuPilote.Companion.NON
 import com.pocketstudio.bentest.SimuPilote.Companion.OUI
 import com.pocketstudio.bentest.SimuPilote.Companion.PASSER
@@ -355,15 +358,20 @@ class SimuBenjaminTest {
             total++
             val id = robot.demande(n)
             reponsesEntieres("en haut", id)
-            if (mots.all(p::enVue)) {
+            // Something lies below: a word of the question cut, or anything else the words' area can still scroll to.
+            val reste = compose.onAllNodes(hasScrollAction()).onFirst().fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].maxValue() > 0f
+            if (mots.all(p::enVue) && !reste) {
                 if (p.la(signe)) defauts += "$id : le signe est là alors que tout est à l'écran"
             } else {
                 dessous++
                 if (!p.enVue(signe)) { defauts += "$id : du texte sous le pli, aucun signe"; if (defauts.size == 1) p.photo("e-suite-sans-signe-$nom") }
                 else if (dessous == 1) p.photo("e-suite-$nom")
-                compose.onNodeWithTag("bentest_studio", useUnmergedTree = true).performScrollTo()
+                // A thumb that slides to the very end of the words (the first scrolling area: the answers' bar has its own).
+                val zone = compose.onAllNodes(hasScrollAction()).onFirst()
+                zone.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 100_000f) }
                 p.poser()
-                if (!p.enVue("bentest_studio")) defauts += "$id : le bas de la question ne se rejoint pas"
+                val bas = zone.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].let { it.value() >= it.maxValue() }
+                if (!bas || !p.enVue("bentest_studio")) defauts += "$id : le bas de la question ne se rejoint pas"
                 if (p.la(signe)) defauts += "$id : le signe reste alors que je suis en bas"
                 if (dessous == 1) p.photo("e-suite-en-bas-$nom")
                 reponsesEntieres("en bas", id)

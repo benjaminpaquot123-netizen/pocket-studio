@@ -122,6 +122,12 @@ class SimuConsignesTest {
 
     /** The window in front: a sheet, a menu or a dialog when there is one, else the app's page. */
     private fun devant(): androidx.compose.ui.test.SemanticsNodeInteraction {
+        // A window that closes between the count and the look (a sheet whose touch opens another song): looked at again.
+        repeat(5) { val d = devantLa(); if (runCatching { d.fetchSemanticsNode() }.isSuccess) return d; compose.waitForIdle() }
+        return devantLa()
+    }
+
+    private fun devantLa(): androidx.compose.ui.test.SemanticsNodeInteraction {
         val roots = compose.onAllNodes(isRoot())
         val tous = roots.fetchSemanticsNodes()
         fun tient(n: SemanticsNode): Boolean = mots(n).any { it == "Jouer le morceau" } || n.children.any(::tient)
@@ -586,6 +592,7 @@ class SimuConsignesTest {
     /** After a touch that may open another song: the app rebuilds its activity on it; as MainActivity does, it is shown again. */
     private fun surLeMorceau(avant: String?): String? {
         repeat(20) { Thread.sleep(100); runCatching { poser() } }
+        println("SIMU morceau : $avant -> ${morceau()}")
         if (morceau() != avant) compose.activityRule.scenario.onActivity { it.setContent { PocketStudioTheme { LearnLayer { AppRoot() } } } }
         patiente()
         return morceau()
@@ -602,7 +609,7 @@ class SimuConsignesTest {
         photo("e-CMA-47-$nom-chapitres")
         touche(recommencer)
         val vide = surLeMorceau(cours)
-        assertTrue("« Recommencer » ouvre un autre morceau, vide", vide != cours && h.vm.project.value.song.isEmpty())
+        assertTrue("« Recommencer » ouvre un autre morceau, au chapitre 1 ; vu : ${lu()}", vide != cours && lu().any { "Chapitre 1/12" in it })
         touche("Chapitres")
         boutonsAvecTag("geste du filtre")
         touche("Le geste du filtre")

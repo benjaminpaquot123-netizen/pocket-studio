@@ -68,6 +68,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.pocketstudio.ui.ScrollHintBox
+import com.pocketstudio.ui.rememberScrollHint
 import com.pocketstudio.app.AppInfo
 import com.pocketstudio.app.MainActivity
 import com.pocketstudio.ui.LocalFolding
@@ -306,8 +308,11 @@ fun BenTestScreen(
     var fenetres by remember { mutableIntStateOf(0) }
     val ecran = listOf(etat.running, etat.question, paquet?.numero, controle, fenetres)
     Column(Modifier.fillMaxSize().background(Neon.Background).safeDrawingPadding().unToucherParEcran(ecran)) {
+    // A question's words under fixed answers: the fold says when more lies below ("↓ La suite"), and stops saying it at the bottom.
+    val suite = question != null || aRepondre != null
+    val mots: @Composable (Modifier) -> Unit = { m ->
     Column(
-        Modifier.weight(1f).fillMaxWidth().verticalScroll(defile).padding(16.dp),
+        m.verticalScroll(defile).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(BenTestVersion.TITRE, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_titre"))
@@ -321,6 +326,9 @@ fun BenTestScreen(
             })
         }
     }
+    }
+    if (suite) ScrollHintBox(rememberScrollHint(defile), Modifier.weight(1f).fillMaxWidth(), bottom = 4.dp) { mots(Modifier.fillMaxSize()) }
+    else mots(Modifier.weight(1f).fillMaxWidth())
         // Always in sight at the bottom, whatever the length of the packs' list (its own scroll: a very big text stays reachable).
         // The answers too: whole on the screen at every question, only the words above them scroll.
         when {

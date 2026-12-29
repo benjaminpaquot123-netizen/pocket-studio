@@ -231,7 +231,34 @@ class GenerateViewModel(app: Application) : AndroidViewModel(app) {
 
     /** A sound just finished plays by itself, on its page only. */
     internal fun playWhenDone() {
-        if (visible) play()
+        if (visible && !away) play()
+    }
+
+    // C18-remix-177: the app left (another one in front), a preview stops and a sound just made waits for its ▶.
+    private var away = false
+    private val screens = object : android.app.Application.ActivityLifecycleCallbacks {
+        private val started = mutableSetOf<android.app.Activity>()
+        override fun onActivityStarted(activity: android.app.Activity) {
+            started += activity
+            away = false
+        }
+
+        override fun onActivityStopped(activity: android.app.Activity) {
+            started -= activity
+            if (started.isNotEmpty() || activity.isChangingConfigurations) return
+            away = true
+            stopPreview()
+        }
+
+        override fun onActivityCreated(activity: android.app.Activity, state: android.os.Bundle?) = Unit
+        override fun onActivityResumed(activity: android.app.Activity) = Unit
+        override fun onActivityPaused(activity: android.app.Activity) = Unit
+        override fun onActivitySaveInstanceState(activity: android.app.Activity, state: android.os.Bundle) = Unit
+        override fun onActivityDestroyed(activity: android.app.Activity) = Unit
+    }
+
+    init {
+        app.registerActivityLifecycleCallbacks(screens)
     }
 
     /** Plays the result on its own, outside the project (Android's player, not the engine). */
@@ -255,6 +282,7 @@ class GenerateViewModel(app: Application) : AndroidViewModel(app) {
 
     override fun onCleared() {
         cancelled.set(true)
+        getApplication<Application>().unregisterActivityLifecycleCallbacks(screens)
         stopPreview()
     }
 

@@ -34,6 +34,15 @@ internal fun RhythmViewModel.addTrackOfBody(kind: com.pocketstudio.model.TrackKi
     pushMixer()
     pushAutomation()
     selectTrack(id)
-    if (write) _notice.value = tr("Mélodie écrite : 8 mesures dans la tonalité du morceau, dans la partie %s. « Annuler » la retire.", project.value.sceneTitle(project.value.scene))
+    if (write) _notice.value = tr("Mélodie écrite : 8 mesures dans la tonalité du morceau, dans la partie %s. « Annuler » la retire.", project.value.sceneTitle(project.value.scene)).also { melodySaid = it to id }
     AppLog.add("Piste ajoutée : ${project.value.track(id).name}${if (write) " (mélodie écrite)" else ""}")
+}
+
+/** V1-076: the written melody taken back (its track is gone), « Mélodie écrite… » goes with it. */
+internal fun RhythmViewModel.dropMelodyNotice() {
+    val (said, id) = melodySaid ?: return
+    val p = project.value
+    if (if (id == 0) !p.firstTrackDeleted else p.tracks.any { it.id == id }) return
+    melodySaid = null
+    if (_notice.value == said) dismissNotice()
 }

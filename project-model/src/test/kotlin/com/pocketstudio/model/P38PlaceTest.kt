@@ -38,4 +38,12 @@ class P38PlaceTest {
     @Test
     fun control_anotherProgramsPartStartsOnItsBar() =
         assertEquals(listOf(0, 96), P38Midi.run { foreign(note(384), note(480)).project.synthNotes.places() })
+
+    /** Past sixteen bars, the longest loop, the song is cut at its end, not at its start. */
+    @Test
+    fun aPartOfALongSongComesBackOnItsBar() {
+        fun long(vararg notes: MidiNote) = MidiFile.importInto(Project(), MidiFile.Content(notes.toList(), 120.0, 0, 20 * 16))
+        assertEquals(listOf(384, 768), P38Midi.run { long(note(384), note(768)).synthNotes.places() })
+        assertEquals(listOf(16), P38Midi.run { long(hit(384)).on(0) })
+    }
 }

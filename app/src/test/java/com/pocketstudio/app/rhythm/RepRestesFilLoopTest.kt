@@ -196,4 +196,26 @@ class RepRestesFilLoopTest {
         onePass { it.setSongLoops(true); it.setSongLoops(false) }
         assertTrue(synchronized(sink.ends) { sink.ends.isNotEmpty() })
     }
+
+    /** C18-rythme-401 holds: « Arrêter » chosen back during a take arms no end under it. */
+    @Test
+    fun stopChosenBackDuringATakeDoesNotCutIt() {
+        val vm = onePass { it.setSongLoops(true) }
+        vm.toggleRecord()
+        pass(100)
+        assertTrue("the take goes on", vm.recording.value)
+        vm.setSongLoops(false)
+        pass(100)
+        assertTrue("the music would stop under the take", synchronized(sink.ends) { sink.ends.isEmpty() })
+    }
+
+    /** The engine has just stopped at the end of the pass, the app has not seen it yet: the music is over. */
+    @Test
+    fun startOverChosenJustAfterTheEndLeavesNoSilentPlayback() {
+        val vm = onePass { }
+        sink.swaps++
+        vm.setSongLoops(true)
+        pass(300)
+        assertFalse("the app shows a music that the engine ended", vm.transport.value.playing)
+    }
 }

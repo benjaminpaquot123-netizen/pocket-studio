@@ -7,6 +7,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.sceneSteps
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -123,6 +124,14 @@ class RepRestesFilOnePassTest {
 
     @Test
     fun onePassOfAPartMadeFourBarsPlaysThemAll() = assertEquals(4, barsPlayed { it.setDrumBars(4) })
+
+    /** Made longer by its notes, not by its drums: the pass follows the part whatever its length comes from. */
+    @Test
+    fun onePassOfAPartMadeLongerByItsNotesPlaysItWhole() = assertEquals(2, barsPlayed {
+        it.addNote(com.pocketstudio.model.Note(0, 24, 60))
+        it.setNoteClipSteps(32)
+        assertEquals("the part is two bars long", 32, it.project.value.sceneSteps(it.project.value.scene))
+    })
 
     private companion object {
         const val CMD_SET_TRANSPORT = 5

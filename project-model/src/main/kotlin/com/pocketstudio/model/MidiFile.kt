@@ -515,13 +515,16 @@ object MidiFile {
         val perBar = project.stepsPerBar
         val barTicks = perBar * step
         // A first note a hair before a bar line is on it: its bar is the one it starts, not the one it ends.
-        // A drum hit is on a step, the nearest: half of one before the line. In a file of this app it is known.
+        // A drum hit is on a step, the nearest: half of one before the line, less when the last step swings.
+        // In a file of this app it is known.
         val app = file.swingTicks != null
         // All of it played ahead, the melodies are as far before the line as the drums.
         val pushed = !app && content.notes.count { (it.start + step / 2) % step - step / 2 <= -HAIR_TICKS } * 4 >= content.notes.size * 3
+        val ahead = if (byHand != null) played?.ahead ?: 0 else 0
+        val toLine = (step - (swing ?: byHand ?: 0)) / 2 + ahead
         fun home(n: MidiNote) = when {
             n.channel != DRUM_CHANNEL -> n.start + if (pushed) step / 2 else HAIR_TICKS
-            else -> content.hitSteps[n.start to n.pitch]?.let { it.min() * step } ?: (n.start + if (app) HAIR_TICKS else step / 2)
+            else -> content.hitSteps[n.start to n.pitch]?.let { it.min() * step } ?: (n.start + if (app) HAIR_TICKS else toLine).coerceAtLeast(0)
         }
         fun barOf(notes: List<MidiNote>) = notes.minOf(::home) / barTicks * barTicks
         // One, two, four… bars (as the piano roll's lengths), else as many whole bars as fit.
@@ -538,7 +541,7 @@ object MidiFile {
         // A part that only enters after the longest loop would be empty: it starts on its own bar instead.
         fun originOf(part: List<MidiNote>) = if (known != null || part.minOf { it.start } - origin < maxSteps * step) origin else barOf(part)
         val drumFirst = if (drumHits.isEmpty()) 0 else originOf(drumHits)
-        val drumsOn = stepsOfHits(drumHits, drumFirst, swing, byHand ?: 0, if (byHand != null) played?.ahead ?: 0 else 0, content.hitSteps)
+        val drumsOn = stepsOfHits(drumHits, drumFirst, swing, byHand ?: 0, ahead, content.hitSteps)
         val drumSteps = if (drumHits.isEmpty()) 0 else barsOfHits(drumsOn, drumFirst, perBar, swing) * perBar
         // The loop holds the start of every note, and its end but for a tail, a beat or
         // a quarter of the loop (a slide into the loop's start, a last chord let ring).

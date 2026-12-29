@@ -1,6 +1,6 @@
 # Relecture neuve : lot P-02
 
-relu : 428c4baa307440df77574b6a9f4024eb88c34705
+relu : beaa173a683017f1ff7659953fcbd72845147740
 
 Cinq relectures par des lecteurs neufs, l'une après l'autre, en lecture seule (aucun test rejoué par eux). Ce fichier, écrit par l'équipe, résume leurs constats.
 
@@ -10,7 +10,9 @@ Cinq relectures par des lecteurs neufs, l'une après l'autre, en lecture seule (
 4. Tête `7ce95af0de` : rapport et décisions face au code et à la fiche.
 5. `7ce95af0de..79d9cdb39b` : le voyant dans l'en-tête des fiches. C'est le dernier code.
 
-Non relu par un lecteur neuf : le commit `428c4baa30`, textes seuls (rapport et décisions), qui applique les constats des relectures 4 et 5.
+Venus après la cinquième relecture, non relus par un lecteur neuf :
+- `428c4baa30` et `beaa173a68`, textes seuls (rapport et décisions) ;
+- `ce9b5489f4`, commit des zones de textes d'un autre lot, repris tel quel : l'équipe a vérifié qu'il n'ajoute que la liste des zones et des fichiers vides.
 
 Abréviation : `mixer/…` = `app/src/main/java/com/pocketstudio/app/mixer/…`.
 
@@ -37,7 +39,7 @@ Abréviation : `mixer/…` = `app/src/main/java/com/pocketstudio/app/mixer/…`.
 
 ## Vérifié sans rien trouver
 
-- Les 17 phrases sont celles de la fiche ; tous les fichiers sont permis ; aucun ancien test changé ; les commits « rouge » ne touchent que des tests.
+- Les 17 phrases sont celles de la fiche ; tous les fichiers sont permis (avant le commit des zones, demandé par le chef) ; aucun ancien test changé ; les commits « rouge » ne touchent que des tests.
 - Les textes neufs existent dans les 14 langues ; la clé retirée n'est plus citée.
 - Aucun secret, audio, nom de chanson, lien d'Artifact ni nom de modèle.
 - Le voyant n'est jamais doublé dans les deux fiches ; les autres appels d'`EffectsBox` ne changent pas.

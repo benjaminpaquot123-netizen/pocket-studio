@@ -1,1 +1,16 @@
-{}
+{
+  "Tes changements valent pour un seul passage de %2$s.": "तुम्हारे बदलाव %2$s की सिर्फ़ एक बारी पर लागू हैं।",
+  "Tes changements valent pour les %1$d passages de %2$s.": "तुम्हारे बदलाव %2$s की सभी %1$d बारियों पर लागू हैं।",
+  "l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "एनर्जी 4 को अपना अलग वेरिएशन चाहिए, और सभी %d पार्ट भरे हैं। आगे बढ़ने के लिए एक खाली करो।",
+  "l'énergie 3 demande une batterie, en plus de la 808 seule.": "एनर्जी 3 को सिर्फ़ 808 नहीं, ड्रम भी चाहिए।",
+  "l'énergie 2 garde la basse, et cette partie n'a pas de basse.": "एनर्जी 2 बेस को रखती है, और इस पार्ट में बेस नहीं है।",
+  "l'énergie 2 coupe la batterie, et rien d'autre ne joue dans cette partie.": "एनर्जी 2 ड्रम को म्यूट करती है, और इस पार्ट में और कुछ नहीं बजता।",
+  "l'énergie 1 coupe la batterie et la basse, et rien d'autre ne joue dans cette partie.": "एनर्जी 1 ड्रम और बेस को म्यूट करती है, और इस पार्ट में और कुछ नहीं बजता।",
+  "1 bout n'a pas pu suivre : %2$s": "1 टुकड़ा साथ नहीं आ सका: %2$s",
+  "%1$d bouts n'ont pas pu suivre : %2$s": "%1$d टुकड़े साथ नहीं आ सके: %2$s",
+  "Rien n'a changé : %s": "कुछ नहीं बदला: %s",
+  "Il n'y a plus la place de copier ce bout : %2$d parties au plus dans le morceau. Retires-en pour continuer.": "इस टुकड़े को कॉपी करने की जगह नहीं बची: गाने में ज़्यादा से ज़्यादा %2$d पार्ट। आगे बढ़ने के लिए कुछ हटाओ।",
+  "Il n'y a plus la place de copier ces %1$d bouts : %2$d parties au plus dans le morceau. Retires-en pour continuer.": "इन %1$d टुकड़ों को कॉपी करने की जगह नहीं बची: गाने में ज़्यादा से ज़्यादा %2$d पार्ट। आगे बढ़ने के लिए कुछ हटाओ।",
+  "Tu règles le bout %1$d sur %2$d : %3$s.": "तुम टुकड़ा %1$d / %2$d सेट कर रहे हो: %3$s।",
+  "« Monter », « Descendre » et « Dupliquer » prennent toute la partie.": "“ऊपर ले जाओ”, “नीचे ले जाओ” और “डुप्लिकेट” पूरे पार्ट पर लागू होते हैं।"
+}

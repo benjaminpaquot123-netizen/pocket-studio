@@ -1,1 +1,16 @@
-{}
+{
+  "Tes changements valent pour un seul passage de %2$s.": "Perubahanmu berlaku untuk satu putaran %2$s saja.",
+  "Tes changements valent pour les %1$d passages de %2$s.": "Perubahanmu berlaku untuk semua %1$d putaran %2$s.",
+  "l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "energi 4 butuh variasi sendiri, dan %d bagian sudah terpakai. Kosongkan satu untuk melanjutkan.",
+  "l'énergie 3 demande une batterie, en plus de la 808 seule.": "energi 3 butuh drum, lebih dari 808 saja.",
+  "l'énergie 2 garde la basse, et cette partie n'a pas de basse.": "energi 2 mempertahankan bas, dan bagian ini tidak punya bas.",
+  "l'énergie 2 coupe la batterie, et rien d'autre ne joue dans cette partie.": "energi 2 membisukan drum, dan tidak ada lagi yang berbunyi di bagian ini.",
+  "l'énergie 1 coupe la batterie et la basse, et rien d'autre ne joue dans cette partie.": "energi 1 membisukan drum dan bas, dan tidak ada lagi yang berbunyi di bagian ini.",
+  "1 bout n'a pas pu suivre : %2$s": "1 potongan tidak bisa mengikuti: %2$s",
+  "%1$d bouts n'ont pas pu suivre : %2$s": "%1$d potongan tidak bisa mengikuti: %2$s",
+  "Rien n'a changé : %s": "Tidak ada yang berubah: %s",
+  "Il n'y a plus la place de copier ce bout : %2$d parties au plus dans le morceau. Retires-en pour continuer.": "Tidak ada tempat lagi untuk menyalin potongan ini: paling banyak %2$d bagian dalam lagu. Hapus beberapa untuk melanjutkan.",
+  "Il n'y a plus la place de copier ces %1$d bouts : %2$d parties au plus dans le morceau. Retires-en pour continuer.": "Tidak ada tempat lagi untuk menyalin %1$d potongan ini: paling banyak %2$d bagian dalam lagu. Hapus beberapa untuk melanjutkan.",
+  "Tu règles le bout %1$d sur %2$d : %3$s.": "Kamu mengatur potongan %1$d dari %2$d: %3$s.",
+  "« Monter », « Descendre » et « Dupliquer » prennent toute la partie.": "“Naikkan”, “Turunkan” dan “Duplikat” membawa seluruh bagian."
+}

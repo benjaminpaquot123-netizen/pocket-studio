@@ -876,6 +876,29 @@ fun Project.insertSongPart(at: Int, scene: Int): Project {
         .followArrangement(this, song.indices.toList().let { it.take(i) + null + it.drop(i) })
 }
 
+/**
+ * V2-055: song part [source] put again at place [at] of the song, as it is set (its length, its energy: silenced tracks,
+ * own choices). [length] false: one pass of its scene only. It never carries on a voice begun in another part.
+ * After [source] it takes its curves too; before it, they (and the takes placed there) stay with the first one: [followArrangement].
+ */
+fun Project.insertSongPartLike(at: Int, source: Int, length: Boolean = true): Project {
+    val like = song.getOrNull(source) ?: return this
+    if (song.size >= SongPart.MAX_PARTS) return this
+    val i = at.coerceIn(0, song.size)
+    val part = like.copy(from = emptyMap()).let { if (length) it else it.copy(repeats = 1, bars = null) }
+    return copy(song = song.take(i) + part + song.drop(i))
+        .followArrangement(this, song.indices.toList().let { it.take(i) + source.takeIf { s -> i > s } + it.drop(i) })
+}
+
+/** V2-033: song parts [range] (the pieces of one part) played again together, right after the last one; all of them or none. */
+fun Project.duplicateSongParts(range: IntRange): Project {
+    if (range.isEmpty() || range.first !in song.indices || range.last !in song.indices) return this
+    if (song.size + range.count() > SongPart.MAX_PARTS) return this
+    val at = range.last + 1
+    return copy(song = song.take(at) + song.slice(range) + song.drop(at))
+        .followArrangement(this, song.indices.toList().let { it.take(at) + range.toList() + it.drop(at) })
+}
+
 /** Song part [index] played again right after itself (same scene, repeats and silenced tracks). */
 fun Project.duplicateSongPart(index: Int): Project {
     if (song.size >= SongPart.MAX_PARTS || index !in song.indices) return this

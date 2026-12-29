@@ -1,1 +1,16 @@
-{}
+{
+  "Tes changements valent pour un seul passage de %2$s.": "Your changes apply to a single pass of %2$s.",
+  "Tes changements valent pour les %1$d passages de %2$s.": "Your changes apply to all %1$d passes of %2$s.",
+  "l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "energy 4 needs a variation of its own, and the %d parts are taken. Empty one to go on.",
+  "l'énergie 3 demande une batterie, en plus de la 808 seule.": "energy 3 needs drums, more than the 808 alone.",
+  "l'énergie 2 garde la basse, et cette partie n'a pas de basse.": "energy 2 keeps the bass, and this part has no bass.",
+  "l'énergie 2 coupe la batterie, et rien d'autre ne joue dans cette partie.": "energy 2 mutes the drums, and nothing else plays in this part.",
+  "l'énergie 1 coupe la batterie et la basse, et rien d'autre ne joue dans cette partie.": "energy 1 mutes the drums and the bass, and nothing else plays in this part.",
+  "1 bout n'a pas pu suivre : %2$s": "1 piece could not follow: %2$s",
+  "%1$d bouts n'ont pas pu suivre : %2$s": "%1$d pieces could not follow: %2$s",
+  "Rien n'a changé : %s": "Nothing changed: %s",
+  "Il n'y a plus la place de copier ce bout : %2$d parties au plus dans le morceau. Retires-en pour continuer.": "No room left to copy this piece: %2$d parts at most in the song. Remove some to go on.",
+  "Il n'y a plus la place de copier ces %1$d bouts : %2$d parties au plus dans le morceau. Retires-en pour continuer.": "No room left to copy these %1$d pieces: %2$d parts at most in the song. Remove some to go on.",
+  "Tu règles le bout %1$d sur %2$d : %3$s.": "You are setting piece %1$d of %2$d: %3$s.",
+  "« Monter », « Descendre » et « Dupliquer » prennent toute la partie.": "“Move up”, “Move down” and “Duplicate” take the whole part."
+}

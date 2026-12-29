@@ -121,6 +121,16 @@ class T1808GroupSheetTest {
         assertEquals(song.take(3) + song[2] + song.drop(3), vm.project.value.song)
     }
 
+    /** V2-033: no room for all its pieces: why, never half a copy. */
+    @Test
+    fun aPartWithNoRoomForAllItsPiecesIsNotHalfCopied() {
+        val full = List(SongPart.MAX_PARTS - 4) { SongPart(0, 1 + it % 2) } + song.subList(1, 4)
+        val vm = screens.t1808Model(t1808Project(full))
+        vm.partIntent(full.size - 3, PartIntent.DuplicateWhole)
+        assertEquals("nothing half done", full, vm.project.value.song)
+        assertTrue("${vm.notice.value}", "3 bouts" in vm.notice.value.orEmpty())
+    }
+
     /** V2-107: « J'ouvre le ⋮ d'un groupe replié : la fiche dit quel bout elle règle. » */
     @Test
     fun theSheetOfAFoldedPartSaysWhichPieceItSets() {

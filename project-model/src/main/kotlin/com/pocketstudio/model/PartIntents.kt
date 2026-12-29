@@ -724,9 +724,6 @@ fun Project.energyKeepsASound(index: Int, level: Int): Boolean = partEnergyOf(in
 /** The pieces of the part of the song piece [index] belongs to (« Drop », « Drop 2 », its crash bar), itself included. */
 fun Project.partPieces(index: Int): IntRange = songSections().firstOrNull { index in it } ?: IntRange.EMPTY
 
-/** « Énergie » [level] on every piece of the part that piece [index] belongs to ([partPieces]). */
-fun Project.withWholePartEnergy(index: Int, level: Int): Project = partPieces(index).fold(this) { p, i -> p.withPartEnergy(i, level) }
-
 /** Something sounds in [part]: a drum hit, a 303 note or a track's note (audio tracks aside). */
 fun Project.partHeard(part: SongPart): Boolean {
     val v = partView(part)

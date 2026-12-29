@@ -1,1 +1,16 @@
-{}
+{
+  "Tes changements valent pour un seul passage de %2$s.": "変更は %2$s の1回だけに反映されます。",
+  "Tes changements valent pour les %1$d passages de %2$s.": "変更は %2$s の %1$d 回すべてに反映されます。",
+  "l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "エネルギー4には専用のバリエーションが必要ですが、%d 個のパートが全部使用中です。続けるには1つ空にしてね。",
+  "l'énergie 3 demande une batterie, en plus de la 808 seule.": "エネルギー3には808だけでなくドラムが必要です。",
+  "l'énergie 2 garde la basse, et cette partie n'a pas de basse.": "エネルギー2はベースを残しますが、このパートにはベースがありません。",
+  "l'énergie 2 coupe la batterie, et rien d'autre ne joue dans cette partie.": "エネルギー2はドラムを消しますが、このパートではほかに何も鳴っていません。",
+  "l'énergie 1 coupe la batterie et la basse, et rien d'autre ne joue dans cette partie.": "エネルギー1はドラムとベースを消しますが、このパートではほかに何も鳴っていません。",
+  "1 bout n'a pas pu suivre : %2$s": "1個のかけらは変えられませんでした：%2$s",
+  "%1$d bouts n'ont pas pu suivre : %2$s": "%1$d 個のかけらは変えられませんでした：%2$s",
+  "Rien n'a changé : %s": "変更なし：%s",
+  "Il n'y a plus la place de copier ce bout : %2$d parties au plus dans le morceau. Retires-en pour continuer.": "このかけらを複製する空きがありません：曲のパートは最大 %2$d 個です。続けるにはいくつか外してね。",
+  "Il n'y a plus la place de copier ces %1$d bouts : %2$d parties au plus dans le morceau. Retires-en pour continuer.": "この %1$d 個のかけらを複製する空きがありません：曲のパートは最大 %2$d 個です。続けるにはいくつか外してね。",
+  "Tu règles le bout %1$d sur %2$d : %3$s.": "設定中のかけら：%1$d / %2$d、%3$s。",
+  "« Monter », « Descendre » et « Dupliquer » prennent toute la partie.": "「上へ移動」「下へ移動」「複製」はパート全体に効きます。"
+}

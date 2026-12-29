@@ -97,7 +97,19 @@ class T1808EnergySaidTest {
     fun energyTwoWithoutABassSaysThereIsNone() = refused(withTrackOf("Lead", 72), 2, "pas de basse")
 
     @Test
-    fun energyOneWithTheBassAloneSaysItWouldBeSilent() = refused(withTrackOf("Basse", 36), 1, "basse")
+    fun energyOneWithTheBassAloneSaysItWouldBeSilent() {
+        // The drums go, the bass stays (GestureBudgetTest#energyIsTwoGestures): said as the energy 2 it is, and why not 1.
+        val vm = show(withTrackOf("Basse", 36))
+        val line = touch("part_energy_1")
+        assertEquals(2, vm.project.value.partEnergy(0))
+        assertTrue("« $line »", "énergie 2" in line && "énergie 1 coupe la batterie et la basse" in line)
+        assertEquals("the bar says the same", line, vm.done.value)
+        // Nothing more to take away: refused, and why.
+        val calm = vm.project.value
+        val again = touch("part_energy_1")
+        assertEquals(calm, vm.project.value)
+        assertTrue("« $again »", "Fait" !in again && "énergie 1 coupe la batterie et la basse" in again)
+    }
 
     /** The levels it can have still say « Fait », and the one already lit says nothing (C18T-69). */
     @Test

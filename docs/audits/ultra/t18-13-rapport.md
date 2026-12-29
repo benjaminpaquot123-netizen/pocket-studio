@@ -61,13 +61,14 @@ fichiers: app/src/main/java/com/pocketstudio/app/live/LiveFx.kt, app/src/main/ja
 - Appli arrêtée par le téléphone pendant un défi ralenti : le morceau garde le tempo ralenti, le tempo d'avant n'étant gardé qu'en mémoire.
 - Une modification faite pendant le défi ralenti, puis « Annuler » après la fermeture : l'étape retrouvée peut porter le tempo ralenti.
 - Le ralenti du défi et un − / + du tempo général touché pendant le défi ne se séparent pas : le tempo choisi au général est gardé tel quel (113, défi à 103, général − : le morceau reste à 102).
-- Une boucle de l'atelier posée sur un pad en « Coup » devient un « Coup », sans un mot : c'est la première moitié de la phrase V2-144.
+- Une boucle de l'atelier posée sur un pad en « Coup » devient un « Coup », sans un mot : c'est la première moitié de la phrase V2-144. Ce chemin-là n'a pas de test dans ce lot.
 - En gros caractères (130 %) sur 360 × 740, la ligne de portée descend le pavé « Espace » d'une ligne : il faut défiler pour le toucher en entier.
-- Pavé « Espace » du morceau, cadenas ouvert : « Lâche : tout revient » remplace « Deux touchers : comme au mix ». Un réglage posé cadenas fermé reste après l'avoir rouvert.
-- Changer de projet pendant un défi ralenti : non testé par ce lot.
-- V2-047, passage Morceau → Live : le panneau n'est pas vidé, exprès (une pièce posée depuis le morceau ouvre celui de son pad). La relecture y voyait un reste possible. À la lecture, aucun geste n'y mène : dans Morceau, la carte des pads ne se dessine que si `!arrangeOnly && !simple`, et le seul appel de `SessionScreen` (`AppRootTabMorceau.kt`) passe toujours l'un ou l'autre.
+- Pavé « Espace » du morceau, cadenas ouvert : « Lâche : tout revient » remplace « Deux touchers : comme au mix », alors que ce geste marche encore. Un réglage posé cadenas fermé reste après l'avoir rouvert.
+- Changer de projet pendant un défi ralenti : non testé par ce lot ; aucun geste trouvé qui y mène sans passer par ←, qui rend le tempo. Si un autre chemin existait, le tempo ralenti serait enregistré avec le projet quitté.
+- V2-047, passage Morceau → Live : le panneau n'est pas vidé, exprès (une pièce posée depuis le morceau s'en sert pour amener la page des pads, qui le referme aussitôt et laisse le pad choisi). La relecture y voyait un reste possible. À la lecture, aucun geste n'y mène : dans Morceau, la carte des pads ne se dessine que si `!arrangeOnly && !simple`, et le seul appel de `SessionScreen` (`AppRootTabMorceau.kt`) passe toujours l'un ou l'autre.
+- V2-091 : non vérifié si la feuille de réglages rouverte couvre, le temps qu'il s'affiche, le message qui dit sur quel pad le son est posé.
 
-Pré-vol : la fiche dit `pre-vol.sh 18 t18-13`, qui cherche une branche `eq/18-t18-13` ; l'appel qui trouve ce lot est `pre-vol.sh t18 13`.
+Pré-vol : la fiche dit `pre-vol.sh 18 t18-13`, qui cherche une branche `eq/18-t18-13` ; l'appel qui trouve ce lot est `pre-vol.sh t18 13`. Joué depuis la tête de l'intégration (`d232e691d7`), il dit RECALÉ à cause des bases fusionnées seulement : `CutScreen.kt` partagé avec T18-11, `engine/` sans mesure, et 1 436 fichiers hors liste, dont aucun n'est touché par un commit de ce lot (comparé commit par commit). Fusion avec l'intégration sans conflit.
 
 ## Textes
 Aucun texte neuf : « Tout le morceau », « Piste : %s » et « Lâche : tout revient » étaient déjà dans les 14 langues. Les `t18_13.json` posés d'avance restent vides.

@@ -1418,7 +1418,9 @@ private fun LiveGrid(
     // A touch that only stops a fling launches nothing (see launchOnPress).
     val scrolling = remember(h, v) { { h.isScrollInProgress || v.isScrollInProgress } }
     androidx.compose.runtime.CompositionLocalProvider(LocalGridScrolling provides scrolling) {
-        val header = if (compact) HEADER_COMPACT else HEADER_HEIGHT
+        // V2-037: lying down, the heads are a little taller: a long name reads there on two lines, at the size of the others.
+        val lying = androidx.compose.ui.platform.LocalConfiguration.current.let { it.screenWidthDp > it.screenHeightDp }
+        val header = if (!compact) HEADER_HEIGHT else if (lying) HEADER_LYING else HEADER_COMPACT
         val stopH = if (compact) 44.dp else 48.dp
         val top = 48.dp
         // Tour 9 L11 (N3): the row over the grid as tall as it really is (two lines at a big text size).
@@ -2250,9 +2252,10 @@ private fun FoldButton(sideways: Boolean, fold: () -> Unit) {
     }
 }
 
-/** The grid's column headers: the track's colour, its name, then a 48 dp M (lying down: [HEADER_COMPACT]). */
+/** The grid's column headers: the track's colour, its name, then a 48 dp M (small room: [HEADER_COMPACT], lying down: [HEADER_LYING]). */
 private val HEADER_HEIGHT = 80.dp
 private val HEADER_COMPACT = 56.dp
+private val HEADER_LYING = 64.dp
 /** The › « autres pistes » and the strip kept for it. */
 private val MORE_W = 24.dp
 

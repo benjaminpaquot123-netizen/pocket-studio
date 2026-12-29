@@ -124,6 +124,9 @@ class P02CurvesTest {
         val word = compose.onNodeWithText(tr("partie"), useUnmergedTree = true).fetchSemanticsNode()
         val l = layout(word)
         assertTrue("« partie » is cut", !l.hasVisualOverflow && l.getLineEnd(0, true) == tr("partie").length)
+        val letters = compose.onNodeWithTag("auto_parts_0").fetchSemanticsNode().children.filter { it.config.getOrNull(SemanticsProperties.Text) != null }
+        assertTrue("no part", letters.isNotEmpty())
+        letters.forEach { n -> assertTrue("« ${n.config[SemanticsProperties.Text].first().text} » is cut", !layout(n).hasVisualOverflow) }
     }
 
     private fun slideTheDial(dy: Float) {

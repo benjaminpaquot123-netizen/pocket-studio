@@ -273,7 +273,10 @@ class P02EffectsTest {
             val out = mutableListOf<TextLayoutResult>()
             node.config[SemanticsActions.GetTextLayoutResult].action!!(out)
             val l = out.first()
-            l.layoutInput.text.text.takeIf { l.hasVisualOverflow || (0 until l.lineCount).any { k -> l.isLineEllipsized(k) } }
+            l.layoutInput.text.text.takeIf { l.hasVisualOverflow || (0 until l.lineCount).any { k ->
+                // A word is never cut in two either (« Sombr / e »).
+                l.isLineEllipsized(k) || (k > 0 && !it[l.getLineStart(k) - 1].isWhitespace())
+            } }
         }
         assertTrue("cut: $cut", cut.isEmpty())
     }

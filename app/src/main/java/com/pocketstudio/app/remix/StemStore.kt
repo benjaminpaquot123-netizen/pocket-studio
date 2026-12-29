@@ -59,7 +59,7 @@ object StemStore {
     /** Blocking (reads the projects that changed since last time): call it off the main thread. */
     fun list(context: Context): List<StemSet> {
         val users = runCatching { users(context) }.getOrDefault(emptyMap())
-        return root(context).listFiles().orEmpty().mapNotNull(::read).sortedByDescending { it.createdAt }
+        return root(context).listFiles().orEmpty().mapNotNull(::read).map(::withFinerTempo).sortedByDescending { it.createdAt }
             .map { it.copy(usedBy = users[it.id].orEmpty()) }
     }
 
@@ -99,6 +99,22 @@ object StemStore {
         if (!NativeEngine.isNative) null else NativeEngine.analyzeTempo(drums.absolutePath).let { it[0].toDouble() to it[2].toDouble() }
     }
 
+    /**
+     * S-28a-3: [set] with the tempo of today's analysis when an older app wrote it: done once (a few seconds a song),
+     * then kept with the song. No tempo found: the old one stays. Blocking.
+     */
+    @Synchronized
+    internal fun withFinerTempo(set: StemSet): StemSet {
+        if (analysisOf(set.dir) >= ANALYSIS) return set
+        val (bpm, first) = runCatching { tempoOf(set.stem("drums")) }.getOrNull() ?: return set
+        // Read again: the song may have been used or renamed meanwhile.
+        val now = read(set.dir) ?: return set
+        val finer = if (bpm > 0) now.copy(info = now.info.copy(bpm = bpm, firstBeat = first)) else now
+        return runCatching { write(finer, ANALYSIS) }.getOrDefault(finer)
+    }
+
+    private fun analysisOf(dir: File) = runCatching { JSONObject(File(dir, META).readText()).optInt("analysis", 1) }.getOrDefault(1)
+
     fun read(dir: File): StemSet? {
         val meta = File(dir, META)
         if (!dir.isDirectory || !meta.isFile || Demucs.STEMS.any { !File(dir, "$it.wav").isFile }) return null
@@ -115,20 +131,24 @@ object StemStore {
     }
 
     /** Marks [dir] complete: the meta file is written last, so a half-written folder never lists. */
-    fun commit(dir: File, name: String, seconds: Double, info: SongInfo): StemSet {
-        val set = StemSet(dir, name, seconds, System.currentTimeMillis(), info)
-        val tmp = File(dir, "$META.tmp")
+    fun commit(dir: File, name: String, seconds: Double, info: SongInfo): StemSet =
+        write(StemSet(dir, name, seconds, System.currentTimeMillis(), info), ANALYSIS)
+
+    private fun write(set: StemSet, analysis: Int): StemSet {
+        val info = set.info
+        val tmp = File(set.dir, "$META.tmp")
         tmp.writeText(
-            JSONObject().put("name", name).put("seconds", seconds).put("createdAt", set.createdAt)
+            JSONObject().put("name", set.name).put("seconds", set.seconds).put("createdAt", set.createdAt)
                 .put("bpm", info.bpm).put("firstBeat", info.firstBeat).put("root", info.root ?: -1).put("minor", info.minor)
-                .toString(),
+                .put("analysis", analysis).toString(),
         )
-        if (!tmp.renameTo(File(dir, META))) throw java.io.IOException(tr("écriture impossible"))
+        if (!tmp.renameTo(File(set.dir, META))) throw java.io.IOException(tr("écriture impossible"))
         return set
     }
 
     /** Marks [set] as just used, so pruning keeps it. */
-    fun touch(set: StemSet): StemSet = runCatching { commit(set.dir, set.name, set.seconds, set.info) }.getOrDefault(set)
+    fun touch(set: StemSet): StemSet =
+        runCatching { write(set.copy(createdAt = System.currentTimeMillis()), analysisOf(set.dir)) }.getOrDefault(set)
 
     /**
      * The set the open project plays along, maybe not saved yet (never pruned). Several are kept (a project
@@ -166,8 +186,8 @@ object StemStore {
         return users.keys + pins(context).map { it.first }
     }
 
-    /** Removes broken folders and everything beyond the [KEEP] most recent sets, except the sets in use. */
-    fun prune(context: Context) {
+    /** Removes broken folders and everything beyond the [KEEP] most recent sets, except the sets in use and those named [spared]. */
+    fun prune(context: Context, spared: String? = null) {
         // Projects unreadable as a whole (storage error): delete nothing rather than a song in use.
         val used = inUse(context) ?: return
         // A song that still has pieces in the workshop keeps its stems: a piece without its sound is no piece.
@@ -175,7 +195,8 @@ object StemStore {
         // those are: in doubt, delete nothing. The purge is only housekeeping, it can wait for a sound list.
         val shelf = CutShelfStore.of(context)
         if (shelf.health != ShelfHealth.Sound) return
-        prune(root(context), used + shelf.songsWithPieces())
+        val named = if (spared == null) emptyList() else root(context).listFiles().orEmpty().mapNotNull(::read).filter { it.name == spared }.map { it.id }
+        prune(root(context), used + shelf.songsWithPieces() + named)
     }
 
     internal fun prune(root: File, inUse: Set<String>) {
@@ -209,6 +230,8 @@ object StemStore {
     }
 
     private const val META = "stems.json"
+    /** The version of the analysis that [commit] writes; a file without one is older. */
+    private const val ANALYSIS = 2
     const val PIN_HOURS = 24L
 }
 

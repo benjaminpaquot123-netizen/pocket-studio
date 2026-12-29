@@ -229,6 +229,9 @@ data class TutoUi(
         chapters[chapter].steps.drop(step + 1).all { it.id in progress.done }
     val finished: Boolean get() = left.isEmpty()
 
+    /** The end's card is on the panel. */
+    val endShown: Boolean get() = atEnd || finished
+
     /** Where step [s] is: (chapter, step) indices. */
     fun placeOf(s: TutoStep): Pair<Int, Int> = chapters.indexOfFirst { s in it.steps }.let { c -> c to (chapters.getOrNull(c)?.steps?.indexOf(s) ?: 0) }
 

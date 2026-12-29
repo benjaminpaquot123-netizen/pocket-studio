@@ -152,6 +152,18 @@ class P41SonsGardesTest {
         assertEquals("said before: $said", emptyList<String>(), said.filter { "n'ont pas pu être écrits" !in it })
     }
 
+    /** A kept 303 sound taken out: said at once with its « Annuler », it is no « Remplacer ». */
+    @Test
+    fun aKept303SoundTakenOutIsSaidAtOnce() {
+        saidAsIKeep { vm ->
+            vm.saveAcidFavorite("Mon acide")
+            wait(40)
+            vm.deleteAcidFavorite(0)
+            assertEquals("Favori « Mon acide » supprimé.", vm.notice.value)
+            assertTrue("« Annuler » comes with it", vm.favoritesBackWith(vm.notice.value))
+        }
+    }
+
     /** Two sounds kept one after the other, faster than they are written: the second is told too. */
     @Test
     fun theSecondOfTwoSoundsKeptQuicklyIsToldToo() {

@@ -2,6 +2,17 @@
 
 Branche `eq/bentest-cma47`, base 7d06064b64d6bddf672262f3fb15aa5024fafd8e. Rien n'est dit « corrigé » ici : tout est « tenté », jusqu'à ce qu'un testeur neuf le constate.
 
+## Tests du lot et chemins (pour le pré-vol)
+
+tests: *SimuConsignesTest *SimuBenjaminTest *RecetteRepriseTest *PaquetsTest
+
+chemin: CMA-47, consigne suivie depuis un tuto déjà avancé | test: SimuConsignesTest#cma47_fromHomeAcrossTheGraph
+chemin: CMA-47, même consigne depuis un morceau vide | test: SimuConsignesTest#cma47_filterCurve
+chemin: Écran d'une question, signe « ↓ La suite », 360×640 | test: SimuBenjaminTest#p7_moreBelowIsSaidOnASmallScreen
+chemin: Écran d'une question, signe « ↓ La suite », 360×640 à 200 % | test: SimuBenjaminTest#p7_moreBelowIsSaidOnASmallScreenInBigText
+chemin: Écran d'une question, signe « ↓ La suite », 392×852 | test: SimuBenjaminTest#p7_moreBelowIsSaidOnThePhone
+chemin: Écran d'une question, signe « ↓ La suite », 392×852 à 200 % | test: SimuBenjaminTest#p7_moreBelowIsSaidOnThePhoneInBigText
+
 ## Rouge de départ (constaté avant d'écrire)
 
 - `SimuConsignesTest.cma47*` sur la base : `cma47_fromHomeAcrossTheGraph` rouge (« la courbe est dessinée et l'étape ne se valide pas, alors que rien ne dit où sont les mesures du Drop »), les autres verts.

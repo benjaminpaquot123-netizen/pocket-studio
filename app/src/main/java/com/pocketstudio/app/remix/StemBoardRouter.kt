@@ -1226,7 +1226,7 @@ object StemRouting {
         val r = p.remix
         if (r.setId != sel.setId || p.tempoBpm <= 0) return 0
         val rate = StemSelection.SAMPLE_RATE
-        val seconds = (sel.startFrame - r.startFrame(rate)).toDouble() / rate * r.stretchFor(p.tempoBpm)
+        val seconds = (sel.startFrame - r.startFrame(rate)).toDouble() / rate * r.heardStretchFor(p.tempoBpm)
         return (r.atStep + Math.round(seconds * p.tempoBpm / 15.0)).coerceAtLeast(0L).toInt()  // a sixteenth = 15/bpm s
     }
 

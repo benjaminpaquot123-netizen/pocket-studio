@@ -16,6 +16,8 @@ internal fun RhythmViewModel.togglePlayBody() {
     // A few lines a minute at most: what ▶ found, for a bug report saying « ▶ does nothing ».
     AppLog.add(if (_transport.value.playing) "■ (arrêt)" else "▶ (moteur ${if (NativeEngine.isNative) "natif, pas ${NativeEngine.currentStep()}" else if (NativeEngine.isAvailable) "de test" else "absent"})")
     if (_transport.value.playing) {
+        // ● started while a ▶ waited for the song: this ■ is the last word (C18-remix-180).
+        if (playWhenStemsReady) cancelPlayWhenStemsReady()
         toggleTransport(songStep = aloneSongStep())
         if (followOffForNewPart && !_transport.value.playing) { followOffForNewPart = false; _followSong.value = true }
     } else if (playWhenStemsReady && remixStillLoading()) {

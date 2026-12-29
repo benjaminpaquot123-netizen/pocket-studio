@@ -4,13 +4,17 @@ import android.app.Application
 import android.net.Uri
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.audio.Pcm
+import com.pocketstudio.app.library.MySoundLibrary
 import com.pocketstudio.app.onboarding.launchUi
 import com.pocketstudio.app.settings.ProjectModes
+import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectCatalog
 import com.pocketstudio.model.ProjectInfo
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -86,6 +90,70 @@ class P05ProjectsTest {
         assertEquals(setOf("Nuit", "Nuit 2"), projectCatalog(app).list().map { it.name }.toSet())
     }
 
+    private fun shown() = projectCatalog(app).list().map { DefaultNames.shown(it.name) }
+
+    /** Copies the song named [name] from the list; the name of the copy as saved. */
+    private fun copied(vm: ProjectsViewModel, name: String): String {
+        val catalog = projectCatalog(app)
+        val before = catalog.list().map { it.id }.toSet()
+        vm.duplicate(catalog.list().first { it.name == name })
+        waitFor("the copy of $name") { catalog.list().size == before.size + 1 }
+        return catalog.list().first { it.id !in before }.name
+    }
+
+    /** V1-127: a copy of a copy, from the list. */
+    @Test
+    fun aCopyOfACopyFromTheListKeepsItsWords() {
+        val vm = ProjectsViewModel(app)
+        projectCatalog(app).create(Project(name = "Une chanson (version longue de l'été)"))
+        val first = copied(vm, "Une chanson (version longue de l'été)")
+        assertEquals("Une chanson… (copie)", first)
+        assertEquals("Une chanson… (copie 2)", copied(vm, first))
+    }
+
+    /** V1-127: « La version d'avant la séance », then its copy. */
+    @Test
+    fun aCopyOfTheVersionBeforeTheSessionFromTheListSaysBoth() {
+        val vm = ProjectsViewModel(app)
+        val catalog = projectCatalog(app)
+        val id = catalog.create(Project(name = "Une chanson (version longue de l'été)"))
+        catalog.store.keepOpening(id)
+        vm.restoreOpening(catalog.info(id)!!)
+        waitFor("the version of before") { catalog.list().size == 2 }
+        val before = catalog.list().first { it.id != id }.name
+        assertEquals("Une chanson… (avant la séance)", before)
+        assertEquals("Une chanson… (avant la séance) (copie)", copied(vm, before))
+    }
+
+    /** V1-127: a name with no parenthesis gets none but the copy's. */
+    @Test
+    fun aNameWithoutWordsGetsNoStrayParenthesis() {
+        val name = "-".repeat(ProjectCatalog.MAX_NAME)
+        projectCatalog(app).create(Project(name = name))
+        val copy = copied(ProjectsViewModel(app), name)
+        assertEquals(copy, 1, copy.count { it == ')' })
+        assertTrue(copy, copy.endsWith("… (copie)"))
+    }
+
+    /** V1-153: the app in Polish, the second copy. */
+    @Test
+    fun theSecondCopyFromTheListReadsInPolish() {
+        I18n.lang = Lang.PL
+        val vm = ProjectsViewModel(app)
+        projectCatalog(app).create(Project(name = "Nuit"))
+        repeat(2) { copied(vm, "Nuit") }
+        assertEquals(setOf("Nuit", "Nuit (kopia)", "Nuit (kopia 2)"), shown().toSet())
+    }
+
+    /** C18-parcours-08: the name typed is the one of the song about to go to the trash. */
+    @Test
+    fun theNameTypedOfTheSongReplacedStaysAsTyped() {
+        val vm = ProjectsViewModel(app)
+        val first = made(vm, Project(name = "Remix"))
+        NewProjectName.ask("Remix")
+        assertEquals("Remix", nameOf(made(vm, Project(), replacing = first)))
+    }
+
     private fun gone() = ProjectInfo("p-gone", "Nuit", 0, 120.0, 1, 1, false)
 
     private fun left() = exports.listFiles().orEmpty().map { it.name }
@@ -129,6 +197,17 @@ class P05ProjectsTest {
         assertEquals("a".repeat(ProjectCatalog.MAX_NAME - 1), NewProjectName.take())
         NewProjectName.ask("a".repeat(ProjectCatalog.MAX_NAME - 2) + "\uD83C\uDFB5")
         assertEquals("a".repeat(ProjectCatalog.MAX_NAME - 2) + "\uD83C\uDFB5", NewProjectName.take())
+    }
+
+    /** C18-fichiers-31: the name of a sound kept in the library, cut on an emoji. */
+    @Test
+    fun aSoundKeptInTheLibraryNeverShowsABrokenSign() {
+        for (n in 34..41) {
+            val name = "a".repeat(n) + "\uD83C\uDFB5".repeat(6)
+            val pcm = Pcm(FloatArray(9_600) { 0.2f }, 2, 48_000)
+            val kept = runBlocking { MySoundLibrary.keep(app, pcm, name, "kick") }.name
+            assertTrue("$n: $kept", kept.isNotEmpty() && kept.replace("\uD83C\uDFB5", "").none { it.isSurrogate() })
+        }
     }
 
     /** C18-fichiers-02: « La version d'avant la séance » opens in the mode of its song, whichever it is. */

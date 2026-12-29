@@ -102,11 +102,11 @@ class P05TrackNameTest {
     }
 
     /** The name of the track « en notes » makes from [song], as saved and read again. */
-    private fun trackOf(song: String): String {
+    private fun trackOf(song: String, voice: Boolean = false): String {
         val vm = open(Project(tempoBpm = 120.0, scenes = listOf(Scene("A")), scene = 0, song = listOf(SongPart(0))).sanitized())
         withSong(vm, song)
         val before = vm.project.value.tracks.size
-        vm.bassToNotes(false)
+        if (voice) vm.voiceToNotes() else vm.bassToNotes(false)
         waitUntil({ "no track: ${vm.sampleTask.value} ${vm.notice.value}" }) { vm.project.value.tracks.size > before }
         return ProjectJson.decode(ProjectJson.encode(vm.project.value)).sanitized().tracks.last().name
     }
@@ -115,6 +115,12 @@ class P05TrackNameTest {
     fun theTrackOfTheBassInNotesIsTranslated() {
         I18n.lang = Lang.EN
         assertEquals("${tr("Basse")} · Ma chanson", DefaultNames.shown(trackOf("Ma chanson")))
+    }
+
+    @Test
+    fun theTrackOfTheVoiceInNotesIsTranslated() {
+        I18n.lang = Lang.EN
+        assertEquals("${tr("Voix")} · Ma chanson", DefaultNames.shown(trackOf("Ma chanson", voice = true)))
     }
 
     @Test

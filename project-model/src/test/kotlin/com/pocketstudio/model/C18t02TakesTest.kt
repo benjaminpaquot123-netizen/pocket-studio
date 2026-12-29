@@ -64,8 +64,10 @@ class C18t02TakesTest {
 
     @Test
     fun aLoopHoldsTheBarAddedBeforeIt() {
-        val old = AudioClip("a.wav", "a", 2.0, start = 8, loopSteps = 16, bpm = 120.0)
-        val c = song(AudioTrack(1, "V", clip = old)).withPassage(punched(old), old, "w.wav", 3.0, 1.0).audioTracks.single().clip!!
+        // P-33, N-02-1 (« Je refais la première mesure d'une boucle qui commence au milieu d'une mesure : elle garde sa longueur,
+        // et ses tours restent au même écart »): only a whole bar put before the loop makes it longer, no longer the start of its own bar.
+        val old = AudioClip("a.wav", "a", 2.0, start = 16, loopSteps = 16, bpm = 120.0)
+        val c = song(AudioTrack(1, "V", clip = old)).withPassage(punched(old), old, "w.wav", 4.0, 2.0).audioTracks.single().clip!!
         assertEquals(0, c.start)
         assertEquals(32, c.loopSteps)
     }
@@ -95,11 +97,11 @@ class C18t02TakesTest {
     fun aWaitingTakeIsNeverDroppedByANewerOne() {
         val p = song(AudioTrack(1, "V", clip = voice(0, file = "newer.wav").copy(take = 3)))
         val late = PendingTake(1, "late.wav", "Prise", 4.0, 120.0, song = true, replaces = "gone.wav")
-        val t = p.withTakes(listOf(late)).audioTracks.single()
+        val t = p.withWaitingTake(late).audioTracks.single()
         assertEquals("newer.wav", t.clip?.file)
         assertEquals(listOf("late.wav"), t.otherTakes.map { it.file })
         assertEquals("a number no other take has", 4, t.otherTakes.single().take)
-        assertEquals("read twice, once in the takes", t, p.withTakes(listOf(late, late)).audioTracks.single())
+        assertEquals("read twice, once in the takes", t, p.withWaitingTake(late).withWaitingTake(late).audioTracks.single())
     }
 
     @Test

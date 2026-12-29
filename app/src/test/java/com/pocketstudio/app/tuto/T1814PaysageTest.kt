@@ -172,6 +172,12 @@ class T1814PaysageTest {
     @Test fun theDottedNotesAreOverTheFoldedPanel() = notes(1f)
     @Test fun theDottedNotesAreOverTheFoldedPanelInLargeLetters() = notes(1.3f)
 
+    /** As in the seat: the app over the feedback strip (some 40 dp), not one row was in sight. */
+    @Config(qualifiers = "w800dp-h320dp-land-xhdpi")
+    @Test fun theDottedNotesAreOverTheFoldedPanelAndTheFeedbackStrip() {
+        notes(1f)
+    }
+
     @Test fun theNotesWriteThemselvesInSight() {
         at("bass_do", TutoLevel.Pro, 1f)
         click(if (has("tuto_need")) "tuto_need" else "tuto_need_folded")

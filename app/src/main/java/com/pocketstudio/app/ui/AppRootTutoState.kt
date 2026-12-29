@@ -15,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.getOrNull
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.pocketstudio.app.settings.SettingsStore
@@ -202,6 +203,7 @@ internal fun TutoFollows(shell: Shell) {
     LaunchedEffect(tutoUi?.current?.id) { com.pocketstudio.app.tuto.TutoHints.step = tutoUi?.current?.id }
     LaunchedEffect(tutoUi?.current?.id) { com.pocketstudio.app.tuto.TutoHints.swing = tuto.swingAim() }
     TutoGridHints(tuto, tutoUi, rhythmVm)
+    TutoRollOverThePanel(spots)
     // Testers (lot « tuto 3 »): a new step's control brought into view when it is on the screen shown (the
     // grid was all under the panel), without a ring nor another screen.
     LaunchedEffect(tutoUi?.current?.id) {
@@ -242,3 +244,41 @@ internal fun TutoFollows(shell: Shell) {
         }
     }
 }
+
+/**
+ * T18-14, V2-154 (seat a, G1: a phone lying down): the piano roll's own bringing puts the tutorial's line, the bar numbers
+ * and the rows over the panel, in that order; with no room for the three the line took it all, the dotted notes stayed
+ * under the panel. After it (each step, « Je le fais », the panel's height changed), with fewer than [ROLL_ROWS_LEAST] in
+ * sight, the page goes on up to the bar numbers. Whatever has room for its rows does not move.
+ */
+@Composable
+private fun TutoRollOverThePanel(spots: com.pocketstudio.app.learn.SpotRegistry) {
+    val hints = com.pocketstudio.app.tuto.TutoHints
+    val view = androidx.compose.ui.platform.LocalView.current
+    val least = with(androidx.compose.ui.platform.LocalDensity.current) { ROLL_ROWS_LEAST.toPx() }
+    val panelAt = if (hints.panelTop == Float.MAX_VALUE) -1 else (hints.panelTop / 16f).toInt()
+    LaunchedEffect(hints.step, hints.rollInSight, hints.focus, panelAt) {
+        if (!hints.rollInSight || panelAt < 0) return@LaunchedEffect
+        val root = (view as? androidx.compose.ui.node.RootForTest)?.semanticsOwner ?: return@LaunchedEffect
+        delay(ROLL_BROUGHT_MS)
+        fun all(node: androidx.compose.ui.semantics.SemanticsNode): Sequence<androidx.compose.ui.semantics.SemanticsNode> =
+            sequence { yield(node); node.children.forEach { yieldAll(all(it)) } }
+        val nodes = all(root.unmergedRootSemanticsNode).toList()
+        fun tagged(tag: String) = nodes.firstOrNull { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag) == tag }
+        val rows = tagged("roll_view") ?: return@LaunchedEffect
+        val bars = tagged("roll_bar_0") ?: return@LaunchedEffect
+        if (spots.coverTop - rows.positionInWindow.y >= least) return@LaunchedEffect
+        // The page they scroll in, and what of it is above the bar numbers.
+        val page = generateSequence(bars.parent) { it.parent }.firstOrNull {
+            it.config.contains(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange) && it.config.contains(androidx.compose.ui.semantics.SemanticsActions.ScrollBy)
+        } ?: return@LaunchedEffect
+        val up = bars.positionInWindow.y - page.boundsInWindow.top
+        if (up > 1f) page.config[androidx.compose.ui.semantics.SemanticsActions.ScrollBy].action?.invoke(0f, up)
+    }
+}
+
+/** Two rows of the piano roll. */
+private val ROLL_ROWS_LEAST = androidx.compose.ui.unit.Dp(40f)
+
+/** The roll's own bringing asked (200 ms) and done. */
+private const val ROLL_BROUGHT_MS = 700L

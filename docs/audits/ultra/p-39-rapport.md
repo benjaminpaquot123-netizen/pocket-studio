@@ -29,6 +29,8 @@ c8650ddb3d vert: Live, noms, prise armee, conseil, pads prets et un seul retour 
 6322724759 vert: l'echec des pads prets se lit une fois l'autre son pret (P39LiveTest#theReadyPadsFailureIsSaidWhileAnotherSoundLoads)
 51bd361cc4 vert: le passage lance dans une prise reste sous la nouvelle case (P39LiveRemixTest#thePassageLaunchedInTheTakeStaysUnderTheNewCell)
 8465699712 vert: la caisse claire s'ecrit Snare en hindi (P39NamesTest#theSnareIsWrittenSnareInHindi)
+d9fa239aba rouge: P-39, a take put after the song once a new version is undone (P39LiveRemixTest#thePassageLaunchedInTheTakeStaysOnceANewVersionIsUndone)
+1324204074 vert: P-39, a take put after the song once a new version is undone (P39LiveRemixTest#thePassageLaunchedInTheTakeStaysOnceANewVersionIsUndone)
 ```
 Verts d'emblée (« déjà fait » ou voisins gardés) : `05e72b9933`.
 
@@ -42,6 +44,9 @@ Verts d'emblée (« déjà fait » ou voisins gardés) : `05e72b9933`.
 - S-51-2 : une brique avec des notes et sans nom reste sans nom, comme avant.
 - S-47b-1 : le conseil est encore dit une fois après un mixage de style ; il ne se répète plus tant que les réglages n'ont pas bougé. Rien ne dit si un envoi vient du style ou de la main.
 - S-rvm-1 : le message vient quand l'autre son a fini, pas pendant : les deux partagent la même ligne.
+- S-n6-2, limite : l'appli retient un couple de briques, pas une partie. Si le morceau a déjà une partie « Variation » faite des deux mêmes briques, et qu'une prise à la suite relance exprès ce passage, cette ancienne partie garde aussi l'ancien passage quand la case change.
+- S-41-4, ordre inverse : « ■ Tout », puis ● avant la ligne d'arrêt : la prise est aussi annulée, sans message ; le bouton revient au repos. Avant, elle continuait sur du silence. Aucun test ne joue cet ordre.
+- « corrige: » de S-n6-2 et de N-restesa-1 : en partie seulement (tableau ci-dessus).
 - S-41-4 : une prise qui a déjà de la musique continue après « ■ Tout » (V1-112, inchangé).
 - Anciens tests changés, tous deux du lot F60 et dans `project-model` : `F60HindiWizardWordsTest` et `F60bTextsTest#theSnareStepTitleHasItsOwnKeyInEveryLanguage` exigeaient « स्नेयर » ou aucune lettre latine dans l'assistant. Phrase qui les remplace : « En hindi, les textes et le tuto écrivent « Snare » comme sur le pad (le mode Simple garde son mot). » Seul ce mot est permis en plus. Je ne les ai vus rouges qu'à la passe entière de `:project-model:test`, après mon vert.
 - Hindi : textes non relus par un locuteur.
@@ -49,9 +54,10 @@ Verts d'emblée (« déjà fait » ou voisins gardés) : `05e72b9933`.
 
 ## Vérifications
 - `:project-model:test` en entier : 2463 tests, 0 rouge.
-- `garde-transverse.sh` : verte, 48 classes, 757 tests (après la fusion de l'intégration ; depuis, seuls deux anciens tests, un test P39 et des documents ont changé).
+- `garde-transverse.sh` : verte, 48 classes, 757 tests (rejouée sur le code final).
 - `P39*` et 64 anciennes classes de test des fichiers touchés : 582 tests, 1 rouge hérité (`L22PadLiveTempoTest#theFirstLoopOnAPadSaysItsTempoInPadLiveAndTheBarMovesIt`, dans la liste du chef).
-- `selftest.sh` : EN_ATTENTE
+- Après la correction de la prise à la suite : `P39*` et les tests voisins des cases Remix et des prises, 175 tests, 0 rouge. Les 64 anciennes classes et `:project-model:test` datent d'avant cette correction, qui ne touche que `LiveRemixCells.kt`.
+- `selftest.sh` : vert sur `cc17ef2c57` : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, tous connus du banc.
 
 ## Tests
 tests: *P39*
@@ -70,6 +76,7 @@ chemin: Pad Live, les pads prêts échouent pendant un autre son | test: P39Live
 chemin: « → Live », grille pleine, un ↶ | test: P39LiveTest#oneUndoTakesTheSoundAndTheBiggerGridBack
 chemin: « → Live », grille pleine, le son échoue | test: P39LiveTest#aSoundThatFailsLeavesTheGridAlone
 chemin: Live › Notes, touche tenue en quittant | test: P39LiveNotesTest#aKeyHeldAsLiveNotesIsLeftEndsInWhatIsKept
+chemin: Live, nouvelle version annulée, prise à la suite, nouvelle case Remix | test: P39LiveRemixTest#thePassageLaunchedInTheTakeStaysOnceANewVersionIsUndone
 chemin: Live, passage dans la case d'une variation | test: P39LiveRemixTest#aPassagePutInAVariationsCellIsHeardInItsPart
 chemin: Live, passage dans la variation d'une prise | test: P39LiveRemixTest#aPassagePutInTheVariationOfATakesPartIsHeard
 chemin: Live, ancien projet, case Remix changée | test: P39LiveRemixTest#aProjectKeptWithTheOldCellIsRepairedWhenTheCellChanges

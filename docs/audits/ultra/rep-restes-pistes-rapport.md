@@ -65,6 +65,12 @@ corrige: C18-rythme-243 | gravité: détail
 
 ## Vérifications
 - `:project-model:test` en entier : 2 460 verts. Un rouge trouvé en route était le mien (« pad » en lettres latines dans la phrase arabe), réparé dans `1f885071d7`.
-- Garde transverse sur la tête fusionnée : verte (48 classes, 757 tests). `shards.py policy` et `selftest` : verts.
-- Tests ciblés et anciens tests des fichiers touchés sur la tête fusionnée : 764 lancés, 204 sautés (sièges), 1 rouge, déjà là au départ : `L22PadLiveTempoTest#theFirstLoopOnAPadSaysItsTempoInPadLiveAndTheBarMovesIt`, rejoué sur `416929e213`, même échec (120 attendu, 114 obtenu). Il attend que la bannière reprenne un tempo changé depuis, ce que la phrase de C18-rythme-314 (lot 86, `42130b9353`) interdit. À recaler par le lot qui tient ce fichier ; hors liste ici.
+- Self-test du banc sur `1536652e75` : vert (401 verts, 0 rouge, 168 sautés).
+- Garde transverse sur `1536652e75` : verte (48 classes, 757 tests). `shards.py policy` et `selftest` : verts.
+- Tests ciblés et anciens tests des fichiers touchés sur la tête fusionnée, avant la réparation ci-dessous (après elle : `*RepRestesPistes*`, `*C18t84*`, `*C18t86*`, `*AloneListen*`, `*Layer*`, verts) : 764 lancés, 204 sautés (sièges), 1 rouge, déjà là au départ : `L22PadLiveTempoTest#theFirstLoopOnAPadSaysItsTempoInPadLiveAndTheBarMovesIt`, rejoué sur `416929e213`, même échec (120 attendu, 114 obtenu). Il attend que la bannière reprenne un tempo changé depuis, ce que la phrase de C18-rythme-314 (lot 86, `42130b9353`) interdit. À recaler par le lot qui tient ce fichier ; hors liste ici.
 - Écrans : les deux phrases neuves regardées sur l'écran entier (360 dp) en français, allemand et arabe : rien de coupé, ▶ et les onglets restent libres. Pas de son écouté : seules les commandes envoyées au moteur sont vérifiées.
+
+## Après la première relecture
+- Écoute seule d'une prise commencée musique arrêtée, partie du morceau lancée, écoute éteinte : le morceau demandé s'arrêtait. Rouge `cadc00628c`, vert `1536652e75`. Le test couvre la partie en attente de sa mesure, pas le morceau déjà en cours.
+- Bloc devenu inutile retiré de `RvmTrackPush.kt` (un son changé passe par l'envoi complet, plus haut).
+- V2-056, laissé : quand la mélodie prise est la **première** piste (huit pistes, son choisi à la main, vide partout), la prise s'y écrit mais ne joue pas dans les autres parties. `SimpleMelody.spread` (`project-model`, hors liste) ne connaît que les pistes ajoutées (`p.tracks`) ; il lui faudrait `p.instrumentTracks`, et la même chose à `RvmRecordNotes.kt:24`. Déjà là avant le lot, cas rare. V2-056 n'est donc tenté que pour les pistes ajoutées.

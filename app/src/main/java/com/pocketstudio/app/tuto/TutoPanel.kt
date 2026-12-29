@@ -1977,6 +1977,8 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
     val big = Modifier.fillMaxWidth().heightIn(min = 52.dp)
     val filled = ButtonDefaults.buttonColors(containerColor = Neon.Cyan, contentColor = Neon.OnAccent)
     val chapterEnd = ui.chapterDoneNext() != null
+    val lyingDown = androidx.compose.ui.platform.LocalConfiguration.current.let { it.screenHeightDp < WHY_PINNED_SCREEN && it.screenWidthDp > it.screenHeightDp }
+    val listenBeside = lyingDown && primary == Primary.NEED && ui.need is TutoNeed.Course && step.listen.isNotEmpty() && LocalDensity.current.fontScale < TUTO_LINE_BIG_FONT
     val primaryButton: @Composable () -> Unit = { when (primary) {
         // Tour 9 F004/F005 (seats t9-12, t9-74, t9-39, t9-40): the step done has one way on, in « Suivant → »'s own place
         // (bottom, at the end): the finger aimed at « Suivant » when the example ended now finds « Étape suivante → »,
@@ -1997,14 +1999,26 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
                 Text(tr("Il n'y a pas de partie « %s » dans ton morceau : cette étape se fait dedans.", Scene.shownLabel(part.label)),
                     style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("tuto_need_why"))
             }
-            Button(onClick = actions.need, enabled = ui.demo == null, colors = filled, modifier = big.testTag("tuto_need")) {
-                Icon(Icons.Filled.AddCircle, contentDescription = null, modifier = Modifier.size(20.dp))
-                Text("  " + needLabel(ui.need!!, ui.progress.style), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+            val lay: @Composable (Modifier) -> Unit = { m ->
+                Button(onClick = actions.need, enabled = ui.demo == null, colors = filled, modifier = m.heightIn(min = 52.dp).testTag("tuto_need")) {
+                    Icon(Icons.Filled.AddCircle, contentDescription = null, modifier = Modifier.size(20.dp))
+                    Text("  " + needLabel(ui.need!!, ui.progress.style), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                }
             }
-            if (course != null) {
-                TextButton(onClick = { actions.goTo(course.chapter - 1, 0) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_need_goto")) {
+            val goThere: @Composable (Modifier) -> Unit = { m ->
+                if (course != null) TextButton(onClick = { actions.goTo(course.chapter - 1, 0) }, modifier = m.heightIn(min = 48.dp).testTag("tuto_need_goto")) {
                     Text(tr("Aller au chapitre %d", course.chapter), textAlign = TextAlign.Center)
                 }
+            }
+            // T18-14 (second seat a, screen 134): on a phone lying down the two ways share a row, the example with them, and
+            // the instruction has the rows saved.
+            if (course != null && lyingDown) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                lay(Modifier.weight(1f))
+                goThere(Modifier.weight(1f))
+                if (listenBeside && !few) OutlinedButton(onClick = actions.listen, contentPadding = SECONDARY_PADDING, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("tuto_listen")) { ListenContent(ui, busy) }
+            } else {
+                lay(Modifier.fillMaxWidth())
+                goThere(Modifier.fillMaxWidth())
             }
         }
         Primary.DO -> Button(onClick = actions.doIt, enabled = ui.demo == null, colors = filled, modifier = big.testTag("tuto_do")) {
@@ -2052,7 +2066,7 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
                 }
             }
         }
-        if (step.listen.isNotEmpty() && primary != Primary.LISTEN) {
+        if (step.listen.isNotEmpty() && primary != Primary.LISTEN && !listenBeside) {
             words += if (busy) tr("Arrêter l'écoute") else tr("Écouter l'exemple")
             add {
                 OutlinedButton(onClick = actions.listen, contentPadding = SECONDARY_PADDING, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("tuto_listen")) { ListenContent(ui, busy, shared) }

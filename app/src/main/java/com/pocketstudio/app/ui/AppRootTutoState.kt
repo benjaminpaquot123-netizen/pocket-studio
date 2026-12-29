@@ -205,6 +205,7 @@ internal fun TutoFollows(shell: Shell) {
     TutoGridHints(tuto, tutoUi, rhythmVm)
     TutoRollOverThePanel(spots)
     TutoFaderOverThePanel(spots, tutoReveal, tutoUi?.demo != null)
+    TutoDemoFollowsItsBars(tutoUi?.demo == com.pocketstudio.app.tuto.TutoDemoPhase.SHOWING, tutoUi?.demo != null, tutoProject)
     // Testers (lot « tuto 3 »): a new step's control brought into view when it is on the screen shown (the
     // grid was all under the panel), without a ring nor another screen.
     LaunchedEffect(tutoUi?.current?.id) {
@@ -295,6 +296,82 @@ private fun TutoFaderOverThePanel(spots: com.pocketstudio.app.learn.SpotRegistry
         for (spot in listOf("console_strip_$strip", "mix_strip_$strip")) com.pocketstudio.app.learn.faderOverThePanel(view, spots, spot)
     }
 }
+
+/**
+ * T18-14 (second seat a, screens 92 to 95): « Montre-moi » wrote bars 2 to 4 out of sight, the piano roll left on bar 1. While
+ * it writes, the bar of the first note just written comes when it is not whole in sight; at its end the roll goes back
+ * where it was, unless the user's finger moved it. The rows never move.
+ */
+@Composable
+private fun TutoDemoFollowsItsBars(writing: Boolean, demo: Boolean, project: com.pocketstudio.model.Project) {
+    val view = androidx.compose.ui.platform.LocalView.current
+    val seen = remember { DemoBars() }
+    LaunchedEffect(writing, demo, project) {
+        val now = (listOf(project.track(0)) + project.tracks).map { it.notes }
+        val was = seen.notes
+        seen.notes = now
+        val axis = rollAxis(view)
+        if (!demo) {
+            val put = seen.put
+            if (axis != null && put != null && kotlin.math.abs(axis.at - put) <= ROLL_REST_PX) seen.from?.let(axis::to)
+            seen.put = null
+            seen.begun = false
+            return@LaunchedEffect
+        }
+        if (!seen.begun) {
+            seen.begun = true
+            seen.from = axis?.at
+        }
+        if (!writing) return@LaunchedEffect
+        val (clip, note) = now.withIndex().firstNotNullOfOrNull { (i, c) ->
+            val before = was.getOrNull(i)?.notes.orEmpty().toSet()
+            c.notes.filter { it !in before }.minByOrNull { it.start }?.let { c to it }
+        } ?: return@LaunchedEffect
+        // The roll laid out with this frame's notes.
+        androidx.compose.runtime.withFrameNanos { }
+        val roll = tagged(view, "piano_roll") ?: return@LaunchedEffect
+        val shown = rollAxis(view) ?: return@LaunchedEffect
+        val bar = project.stepsPerBar.coerceAtLeast(1) * roll.size.width / clip.steps.coerceAtLeast(1).toFloat()
+        val left = note.start / com.pocketstudio.model.NoteClip.TICKS_PER_STEP / project.stepsPerBar.coerceAtLeast(1) * bar
+        // Asked already, the roll still on its way there.
+        val rest = seen.put ?: shown.at
+        if (left >= rest - ROLL_REST_PX && left + bar <= rest + shown.wide + ROLL_REST_PX) return@LaunchedEffect
+        seen.put = left.coerceAtMost(shown.max)
+        shown.to(left)
+    }
+}
+
+/** What « Montre-moi » last had written ([notes]), whether it is on ([begun]), where the roll was then ([from], null when it was
+ * not on screen: it stays on the bars just written) and where it was put ([put]). */
+private class DemoBars {
+    var notes: List<com.pocketstudio.model.NoteClip> = emptyList()
+    var begun = false
+    var from: Float? = null
+    var put: Float? = null
+}
+
+/** The piano roll's sideways scroll on screen, read and moved by semantics (its state is the roll's own). */
+private class RollAxis(private val node: androidx.compose.ui.semantics.SemanticsNode, range: androidx.compose.ui.semantics.ScrollAxisRange) {
+    val at = range.value()
+    val max = range.maxValue()
+    val wide = node.size.width
+    fun to(px: Float) {
+        node.config.getOrNull(androidx.compose.ui.semantics.SemanticsActions.ScrollBy)?.action?.invoke(px - at, 0f)
+    }
+}
+
+private fun rollAxis(view: android.view.View): RollAxis? = generateSequence(tagged(view, "piano_roll")) { it.parent }
+    .firstNotNullOfOrNull { n -> n.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.HorizontalScrollAxisRange)?.let { RollAxis(n, it) } }
+
+/** The first node [tag] of [view]'s semantics. */
+private fun tagged(view: android.view.View, tag: String): androidx.compose.ui.semantics.SemanticsNode? {
+    fun find(node: androidx.compose.ui.semantics.SemanticsNode): androidx.compose.ui.semantics.SemanticsNode? =
+        if (node.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag) == tag) node else node.children.firstNotNullOfOrNull(::find)
+    return (view as? androidx.compose.ui.node.RootForTest)?.semanticsOwner?.unmergedRootSemanticsNode?.let(::find)
+}
+
+/** A scroll asked by semantics rests this close to where it was asked. */
+private const val ROLL_REST_PX = 2f
 
 /** The ring's own bringing done. */
 private const val FADER_BROUGHT_MS = 500L

@@ -241,20 +241,30 @@ class T1814PaysageTest {
     /** Second seat a, screens 92 to 95: « Montre-moi » wrote bars 2 to 4 out of sight, the roll left on bar 1. */
     @Test fun theBarWrittenIsInSight() {
         at("bass_end", TutoLevel.Pro, 1f)
+        // As in the seat (screen 86): « Copier sur les mesures suivantes » first, then « Montre-moi ».
+        if (!has("tuto_need")) click("tuto_fold")
+        click("tuto_need")
+        repeat(20) { tick() }
+        // The bars of the roll, of 960 px each, whole in what is shown of it.
+        fun left() = nodes("piano_roll").first().positionInRoot.x
+        fun inSight() = nodes("piano_roll").firstOrNull()?.let { roll ->
+            (0..3).filter { b -> left() + b * 960 >= roll.boundsInRoot.left - 2 && left() + (b + 1) * 960 <= roll.boundsInRoot.right + 2 }
+        }.orEmpty()
+        if (!has("tuto_do")) click("tuto_fold")
+        click("tuto_do")
+        repeat(20) { tick() }
+        assertEquals(64 * 120, nodes("piano_roll").first().size.width)
+        val from = left()
         if (!has("tuto_show") && !has("tuto_show_folded")) click("tuto_fold")
         compose.onAllNodesWithTag(if (has("tuto_show")) "tuto_show" else "tuto_show_folded").onFirst().performClick()
         val whole = mutableSetOf<Int>()
         repeat(150) {
             tick()
-            if (has("tuto_finger_tip") || TutoHints.demo) (0..3).forEach { b ->
-                val bar = nodes("roll_bar_$b").firstOrNull() ?: return@forEach
-                if (bar.boundsInRoot.width >= bar.size.width - 2) whole += b
-            }
+            if (TutoHints.demo) whole += inSight()
         }
         assertTrue("« Montre-moi » is over", !TutoHints.demo)
-        assertEquals("the bars seen whole while they are written", setOf(0, 1, 3), whole.intersect(setOf(0, 1, 3)))
-        val first = nodes("roll_bar_0").first()
-        assertTrue("then the roll is back where it was: ${first.boundsInRoot}", first.boundsInRoot.width >= first.size.width - 2)
+        assertEquals("the bars seen whole while they are written", setOf(0, 1, 2, 3), whole)
+        assertEquals("then the roll is back where it was", from, left(), 2f)
     }
 
     /** Second seat a, screen 134: « Le mix » opened from « Chapitres » in a new song: three rows of buttons, not a line of the instruction. */

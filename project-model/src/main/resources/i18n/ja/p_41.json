@@ -1,1 +1,6 @@
-{}
+{
+  "Annulation…": "キャンセル中…",
+  "Sons du pack qui ne sont pas sur les pads : %d.": "パッドに入っていないパックの音: %d。",
+  "Plus de %1$d minutes : seul le début est gardé (%2$s).": "%1$d 分を超えています: 最初の部分だけを残しました (%2$s)。",
+  "Une pièce de Remix ou une prise n'avait pas fini de se poser : la copie part sans elle.": "Remix のパーツか録音の配置がまだ終わっていませんでした。コピーには入っていません。"
+}

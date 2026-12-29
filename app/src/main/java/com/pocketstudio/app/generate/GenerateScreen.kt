@@ -30,6 +30,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -109,6 +111,9 @@ fun generateExamples(bpm: Int): List<Pair<String, String>> = listOf(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun GenerateScreen(ui: GenerateUi, actions: GenerateActions) {
+    // S-10-4: the questions outlive a turn of the phone, which puts the cards elsewhere; each goes with what it is about.
+    val askDiscard = rememberSaveable(ui.result) { mutableStateOf(false) }
+    val askRemove = rememberSaveable(ui.installed, ui.state.busy) { mutableStateOf(false) }
     val main: @Composable () -> Unit = { if (!ui.installed) ModelCard(ui, actions) else PromptCard(ui, actions) }
     // REV-89 (L23): one scroll for the phone's column, kept when the sound arrives (it was a new column, back at its top).
     val scroll = rememberScrollState()
@@ -119,8 +124,8 @@ fun GenerateScreen(ui: GenerateUi, actions: GenerateActions) {
                 spacing = 12.dp,
                 first = { main() },
                 second = {
-                    ResultCard(ui, actions)
-                    GenerateFooter(ui, actions)
+                    ResultCard(ui, actions, askDiscard)
+                    GenerateFooter(ui, actions, askRemove)
                 },
             )
         } else {
@@ -130,8 +135,8 @@ fun GenerateScreen(ui: GenerateUi, actions: GenerateActions) {
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     main()
-                    if (ui.result != null) ResultCard(ui, actions)
-                    GenerateFooter(ui, actions)
+                    if (ui.result != null) ResultCard(ui, actions, askDiscard)
+                    GenerateFooter(ui, actions, askRemove)
                 }
             }
         }
@@ -140,7 +145,7 @@ fun GenerateScreen(ui: GenerateUi, actions: GenerateActions) {
 
 /** The credit of the model, and the way to remove it. */
 @Composable
-private fun GenerateFooter(ui: GenerateUi, actions: GenerateActions) {
+private fun GenerateFooter(ui: GenerateUi, actions: GenerateActions, asked: MutableState<Boolean>) {
     Text(
         "Powered by Stability AI · Stable Audio Open Small, " + tr("licence Stability AI Community.") + " " +
             tr("Le son est créé sur l'appareil, sans internet."),
@@ -148,9 +153,9 @@ private fun GenerateFooter(ui: GenerateUi, actions: GenerateActions) {
         modifier = Modifier.testTag("generate_credit"),
     )
     if (ui.installed) {
-        val busy = ui.state is GenerateState.Running || ui.state is GenerateState.Checking
+        val busy = ui.state.busy
         // Lot C18T-10, C18-remix-18: a download this big does not go at one touch.
-        var ask by remember { mutableStateOf(false) }
+        var ask by asked
         TextButton(onClick = { ask = true }, enabled = !busy, modifier = Modifier.testTag("generate_remove")) {
             Text(tr("Supprimer le modèle (libère %s)", GenerationModel.SIZE_LABEL), color = Neon.TextSecondary)
         }
@@ -199,7 +204,7 @@ private fun ModelCard(ui: GenerateUi, actions: GenerateActions) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PromptCard(ui: GenerateUi, actions: GenerateActions) {
-    val busy = ui.state is GenerateState.Running || ui.state is GenerateState.Checking
+    val busy = ui.state.busy
     NeonCard(modifier = Modifier.testTag("generate_prompt_card")) {
         SectionLabel(tr("Décris le son"), foldKey = "Décris le son")
         OutlinedTextField(
@@ -228,6 +233,10 @@ private fun PromptCard(ui: GenerateUi, actions: GenerateActions) {
                 LinearProgressIndicator(Modifier.fillMaxWidth().padding(vertical = 4.dp), color = Neon.Cyan)
                 OutlinedButton(onClick = actions.cancel, modifier = Modifier.fillMaxWidth().testTag("generate_cancel")) { Text(tr("Annuler")) }
             }
+            is GenerateState.Cancelling -> {
+                Text(tr("Annulation…"), modifier = Modifier.testTag("generate_cancelling"))
+                LinearProgressIndicator(Modifier.fillMaxWidth().padding(vertical = 4.dp), color = Neon.Cyan)
+            }
             is GenerateState.Running -> {
                 Text(tr("Création du son… %d %%", (s.progress * 100).roundToInt()), modifier = Modifier.testTag("generate_progress"))
                 LinearProgressIndicator(progress = { s.progress }, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), color = Neon.Magenta)
@@ -248,7 +257,7 @@ private fun PromptCard(ui: GenerateUi, actions: GenerateActions) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ResultCard(ui: GenerateUi, actions: GenerateActions) {
+private fun ResultCard(ui: GenerateUi, actions: GenerateActions, asked: MutableState<Boolean>) {
     NeonCard(modifier = Modifier.testTag("generate_result")) {
         SectionLabel(tr("Résultat : %s", ui.result), color = Neon.Magenta, foldKey = "Résultat")
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -266,7 +275,7 @@ private fun ResultCard(ui: GenerateUi, actions: GenerateActions) {
         }
         ui.placeTask?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary) }
         // Lot C18T-10, C18-remix-19: a sound made is never made twice the same, it does not go at one touch.
-        var ask by remember { mutableStateOf(false) }
+        var ask by asked
         TextButton(onClick = { ask = true }, modifier = Modifier.testTag("generate_discard")) { Text(tr("Jeter ce son")) }
         if (ask) {
             ScaledAlertDialog(

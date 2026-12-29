@@ -10,6 +10,8 @@ import com.pocketstudio.model.DrumPattern
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
+import com.pocketstudio.model.i18n.I18n
+import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertEquals
@@ -20,6 +22,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 /** V2-036: « À l'arrêt, avant de toucher ●, l'écran dit que la partie affichée va jouer. » */
 @RunWith(RobolectricTestRunner::class)
@@ -74,4 +77,41 @@ class T1807ArmSaysTest {
     @Test
     @Config(qualifiers = "w360dp-h640dp-xxhdpi", fontScale = 2f)
     fun withASongInVeryBigText() = assertTrue("● joue" in line(song))
+
+    /** The words said cost the choices nothing: they stand as they do while the music plays, in every language. */
+    private fun choicesKeepTheirPlace() {
+        var lang by mutableStateOf(Lang.FR)
+        compose.setContent {
+            androidx.compose.runtime.key(lang) { PocketStudioTheme { LiveScreen(LiveScreenUi(song, playing = playing), LiveActions()) } }
+        }
+        try {
+            val moved = Lang.entries.mapNotNull { l ->
+                val seen = listOf(true, false).map { p ->
+                    compose.runOnUiThread { I18n.lang = l; lang = l; playing = p }
+                    compose.waitForIdle()
+                    val a = compose.onNodeWithTag("live_take_append").fetchSemanticsNode()
+                    val r = compose.onNodeWithTag("live_take_replace").fetchSemanticsNode()
+                    (a.positionInRoot.y == r.positionInRoot.y) to (a.size.width - a.boundsInRoot.width > 1f)
+                }
+                "$l: playing ${seen[0]}, stopped ${seen[1]} (on one line, cut)".takeIf { seen[0] != seen[1] }
+            }
+            assertTrue(moved.joinToString("\n"), moved.isEmpty())
+        } finally {
+            I18n.lang = Lang.FR
+        }
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    @Config(qualifiers = "w360dp-h640dp-xxhdpi")
+    fun theChoicesKeepTheirPlace() = choicesKeepTheirPlace()
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun theChoicesKeepTheirPlaceOnABiggerPhone() = choicesKeepTheirPlace()
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    @Config(qualifiers = "w780dp-h360dp-land-xxhdpi")
+    fun theChoicesKeepTheirPlaceLyingDown() = choicesKeepTheirPlace()
 }

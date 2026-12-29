@@ -840,7 +840,7 @@ private fun LiveTopBar(
             } else play()
             Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { LiveTempo(p.tempoBpm, actions) }
             Counter(ui, padsOn)
-            RecordButton(ui.take, actions.record)
+            RecordButton(ui.take, recordPlays(ui, long = true), actions.record)
         }
     }
     Row(
@@ -913,7 +913,18 @@ private fun Modifier.overhang(by: androidx.compose.ui.unit.Dp) = layout { measur
  * recording (« ■ Arrêter »), writing.
  */
 @Composable
-internal fun RecordButton(take: TakeUi, record: () -> Unit) {
+internal fun RecordButton(take: TakeUi, record: () -> Unit) = RecordButton(take, null, record)
+
+/** V2-036: what ● starts with, music stopped (it plays the brick shown at once); null while the music plays. */
+private fun recordPlays(ui: LiveScreenUi, long: Boolean): String? {
+    if (ui.playing) return null
+    val brick = Scene.NAMES.getOrElse(ui.project.scene) { "?" }
+    return if (long) tr("● joue la brique %s et t'enregistre.", brick) else tr("● joue %s", brick)
+}
+
+/** [plays]: what it starts with, said to TalkBack while the take is not begun (V2-036). */
+@Composable
+private fun RecordButton(take: TakeUi, plays: String?, record: () -> Unit) {
     val blink = rememberBlink(take is TakeUi.Armed, low = 0.25f, periodMs = 400)
     val label = when (take) {
         is TakeUi.Armed -> tr("Prêt")
@@ -925,6 +936,7 @@ internal fun RecordButton(take: TakeUi, record: () -> Unit) {
     val description = when (take) {
         is TakeUi.Armed -> tr("Annuler la prise")
         is TakeUi.Recording -> tr("Finir la prise et écrire le morceau")
+        is TakeUi.Ready -> tr("Enregistrer la performance") + plays?.let { " · " + it.removePrefix("● ") }.orEmpty()
         else -> tr("Enregistrer la performance")
     }
     Column(
@@ -1114,7 +1126,7 @@ private fun TakeRow(
                 }
             }
             TakeUi.Ready -> if (parts == 0) {
-                TakeText(tr("Touche ● pour enregistrer ta prise."), ghost, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = lines, rolling = inline)
+                TakeText(recordPlays(ui, long = true) ?: tr("Touche ● pour enregistrer ta prise."), ghost, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = lines, rolling = inline)
             } else TakeChoices(ui, actions, armed = false, openVersions, ghost, inline)
             // Ready or armed: where the take goes, while it can still change.
             else -> TakeChoices(ui, actions, armed = true, openVersions, ghost, inline)
@@ -1184,13 +1196,15 @@ private fun RowScope.TakeChoices(ui: LiveScreenUi, actions: LiveActions, armed: 
     // open panel leaves row F whole.
     if (!armed && !inline && ui.project.song.isNotEmpty() && LocalDensity.current.fontScale >= VERY_BIG_TEXT) {
         Column(Modifier.weight(1f)) {
-            TakeText(tr("La prise :"), ghost, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1)
+            TakeText(recordPlays(ui, long = false) ?: tr("La prise :"), ghost, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1)
             TakeChoicesFlow(ui, actions, armed, openVersions, ghost, Modifier)
         }
         return
     }
+    // V2-036: music stopped, the label says first what ● plays; on one line it says only that, the choices stay whole.
+    val label = listOfNotNull(recordPlays(ui, long = false), tr("La prise :")).let { if (inline) it.first() else it.joinToString("\n") }
     TakeText(
-        if (armed) tr("Prêt : l'enregistrement part au prochain lancement.") else tr("La prise :"), ghost,
+        if (armed) tr("Prêt : l'enregistrement part au prochain lancement.") else label, ghost,
         if (armed) Modifier.weight(1f, fill = false) else Modifier, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         maxLines = if (inline) 1 else 2, rolling = inline,
     )

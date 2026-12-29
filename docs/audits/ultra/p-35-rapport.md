@@ -69,3 +69,4 @@ chemin: Onde, second doigt pendant le défilement | test: P35WaveformTest#aSecon
 - `P35*`, `Tour4AppProofTest`, `C18t30*`, `C18t49*`, `C18t28a*`, `SeparationService*`, `StemStore*`, `Generation*` : verts sur 1d7e03a8b1.
 - `:project-model:test` en entier : 2 468 tests, aucun rouge (modèle et textes inchangés depuis).
 - `scripts/bench/garde-transverse.sh` : VERT (48 classes, 757 tests), rejouée sur 1d7e03a8b1.
+- `scripts/bench/selftest.sh` : vert sur 42699ccb9b (401 verts, 0 rouge, 168 sautés).

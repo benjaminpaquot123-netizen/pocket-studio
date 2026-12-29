@@ -39,6 +39,18 @@ class RepRestesMixJsonTest {
         assertEquals(EffectType.FILTER, opened.mixer.channels[0].inserts[0].effect)
     }
 
+    /** The marks change nothing heard: neither a frozen track nor a step of the Guide goes out of date with them. */
+    @Test
+    fun theMarksLeaveTheSavedPrintsAlone() {
+        assertEquals(Insert.of(EffectType.FILTER).hashCode(), Insert.SWEPT.hashCode())
+        assertEquals(Insert.of(EffectType.FILTER).toString(), Insert.SWEPT.toString())
+        assertEquals(Channel().toString(), Channel(fxMade = 5L).toString())
+        // Every other field is in the text: one added later is not forgotten.
+        fun fields(d: kotlinx.serialization.descriptors.SerialDescriptor) = (0 until d.elementsCount).map(d::getElementName)
+        for (f in fields(Channel.serializer().descriptor) - "fxMade") assertTrue(f, "$f=" in Channel().toString())
+        for (f in fields(Insert.serializer().descriptor) - "bySweep") assertTrue(f, "$f=" in Insert().toString())
+    }
+
     /** A project that never met either writes neither: its file is the one of before. */
     @Test
     fun control_anEmptyProjectWritesNeither() {

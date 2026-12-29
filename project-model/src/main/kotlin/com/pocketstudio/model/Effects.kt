@@ -14,6 +14,8 @@ import kotlin.math.roundToInt
  * [bypass]: kept with its settings but not heard (the engine gets an empty slot).
  * [scenes]: the scenes (song sections) it plays in, by index; null: all of them (« Tout »).
  * Elsewhere the engine lets the sound through it untouched, switching at the scene change.
+ * [bySweep]: the filter « Filtre (balayage) » put for its curve, untouched since: it goes with its last curve
+ * (C18-rythme-420). A hand on it (its settings, its switch, its scenes) takes the mark off.
  */
 @OptIn(ExperimentalSerializationApi::class)
 @Serializable
@@ -22,6 +24,7 @@ data class Insert(
     val params: List<Float> = EffectType.NONE.defaults,
     val bypass: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val scenes: Set<Int>? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val bySweep: Boolean = false,
 ) {
     val effect: EffectType get() = EffectType.of(type)
 
@@ -39,11 +42,20 @@ data class Insert(
         val p = t.upgraded(params).take(EffectType.PARAMS)
             .map { v -> v.takeIf { it.isFinite() }?.coerceIn(0f, 1f) ?: 0.5f }
         val s = if (t == EffectType.NONE) null else scenes?.filter { it in 0 until Scene.MAX }?.sorted()?.toSet()
-        return Insert(t.ordinal, p, bypass && t != EffectType.NONE, s)
+        return Insert(t.ordinal, p, bypass && t != EffectType.NONE, s, bySweep && t == EffectType.FILTER)
     }
+
+    // The mark changes nothing heard: a saved print of an effect (the Guide's steps, a frozen track) stays the one of
+    // before the mark.
+    override fun hashCode(): Int = 31 * (31 * (31 * type + params.hashCode()) + bypass.hashCode()) + (scenes?.hashCode() ?: 0)
+
+    override fun toString(): String = "Insert(type=$type, params=$params, bypass=$bypass, scenes=$scenes)"
 
     companion object {
         fun of(type: EffectType) = Insert(type.ordinal, type.defaults)
+
+        /** The filter « Filtre (balayage) » puts, as it leaves it. */
+        val SWEPT = of(EffectType.FILTER).copy(bySweep = true)
     }
 }
 
@@ -567,9 +579,17 @@ val Mixer.insertScenes: Set<Int> get() =
 fun Project.withInsertScenes(ch: Int, slot: Int, scenes: Set<Int>?): Project {
     val list = insertsOf(ch)
     val ins = list.getOrNull(slot)?.takeIf { it.effect != EffectType.NONE } ?: return this
-    val edited = list.toMutableList().also { it[slot] = ins.copy(scenes = scenes?.filter { s -> s in 0 until Scene.MAX }?.sorted()?.toSet()) }
+    val edited = list.toMutableList().also { it[slot] = ins.copy(scenes = scenes?.filter { s -> s in 0 until Scene.MAX }?.sorted()?.toSet(), bySweep = false) }
     return copy(mixer = if (ch == Mixer.MASTER) mixer.copy(master = edited) else mixer.copy(
         channels = mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(inserts = edited) else c },
+    ))
+}
+
+/** Effect [slot] of strip [ch] with the sweep's mark on it or not ([Insert.bySweep]). */
+fun Project.withSweepMark(ch: Int, slot: Int, on: Boolean): Project {
+    fun marked(list: List<Insert>) = list.mapIndexed { i, ins -> if (i == slot && ins.effect == EffectType.FILTER) ins.copy(bySweep = on) else ins }
+    return copy(mixer = if (ch == Mixer.MASTER) mixer.copy(master = marked(mixer.master)) else mixer.copy(
+        channels = mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(inserts = marked(c.inserts)) else c },
     ))
 }
 
@@ -594,3 +614,31 @@ fun Project.withInsertsSwapped(ch: Int, a: Int, b: Int): Project {
     val midi = midiMap.map { m -> m.target.swapped().let { t -> if (t == m.target) m else m.copy(target = t) } }
     return copy(mixer = mixed, automation = lanes, midiMap = midi)
 }
+
+/**
+ * S-60-1: the print of this strip's effects (its inserts, sends and quick controls) and of the curves of [lanes] on its
+ * inserts, one half each. The assistant leaves it in [Channel.fxMade]: as long as it reads the same, nobody set these
+ * effects by hand. The volume, the balance and the strip's place are no part of it. Lists of numbers only: their hash
+ * is the same on every phone.
+ */
+fun Channel.fxPrint(ch: Int, lanes: List<AutomationLane>): Long = (effectsPrint().toLong() shl 32) or (curvesPrint(ch, lanes).toLong() and 0xffffffffL)
+
+private fun Channel.effectsPrint(): Int =
+    listOf(inserts.map { listOf(it.type, it.params, it.bypass, it.scenes?.sorted()) }, sends, macros).hashCode()
+
+private fun curvesPrint(ch: Int, lanes: List<AutomationLane>): Int = lanes
+    .filter { it.target.kind == AutoTarget.INSERT_PARAM && it.target.ch == ch }
+    .sortedWith(compareBy({ it.target.slot }, { it.target.param }))
+    .map { l -> listOf(l.target.slot, l.target.param, l.mode, l.values, l.sceneValues, l.songValues, l.songPerBeat, l.hold, l.songJumps, l.loopSteps) }
+    .hashCode()
+
+/** Its effects are the assistant's, none set by hand since (a project saved before the mark: nobody knows, so no). */
+val Channel.fxByAssistant: Boolean get() = fxMade != 0L && (fxMade shr 32).toInt() == effectsPrint()
+
+/** The same for the curves of [lanes] on its effects. */
+fun Channel.curvesByAssistant(ch: Int, lanes: List<AutomationLane>): Boolean = fxMade != 0L && fxMade.toInt() == curvesPrint(ch, lanes)
+
+/** The assistant's last touch: every strip it gave effects says they are its own ([Channel.fxMade]). */
+internal fun Project.withFxMadeMarks(): Project = copy(mixer = mixer.copy(channels = mixer.channels.mapIndexed { ch, c ->
+    if (c.activeFx() == 0 && c.sends.none { it > 0f }) c else c.copy(fxMade = c.fxPrint(ch, automation))
+}))

@@ -328,9 +328,12 @@ class PaquetsTest {
         val appli = listOf("src/main/java", "src/main/res", "src/main/assets", "../project-model/src/main/resources/tutos").map(::File)
             .onEach { assertTrue("$it not found", it.isDirectory) }
             .flatMap { d -> d.walkTopDown().filter { it.isFile && it.extension in setOf("kt", "xml", "json") } }
+            .plus(listOf("SoundLibrary.kt", "StyleRecipes.kt").map { File("../project-model/src/main/kotlin/com/pocketstudio/model/$it") })
             .joinToString("\n") { plat(it.readText()) }
         // A text that must NOT be seen; a sentence built from a model (StemBoardRouter.kt).
-        val aPart = setOf("Ta chanson est vide", "… est sur le pad live 1")
+        val aPart = setOf("Ta chanson est vide", "… est sur le pad live 1",
+            // Built by the app from a name or a number: touched or read on the real screen in SimuConsignesTest (CMA-47, CMA-11).
+            "+ … · Drop", "↓ … autres")
         val fautes = PaquetsListe.TOUS.flatMap { it.ids }.flatMap { id ->
             // The robot hands any of them over when it cannot judge.
             val c = Paquets.controle(id) ?: return@flatMap emptyList()

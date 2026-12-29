@@ -5,6 +5,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.sceneSteps
 import kotlinx.coroutines.launch
 
@@ -63,9 +65,8 @@ internal fun RhythmViewModel.endAloneAfterOnePass(steps: Int) {
     aloneEndWatch?.cancel()
     passHeld.remove(this)?.cancel()
     var watched = project.value
-    val scene = watched.scene
     val seen = NativeEngine.sceneSwaps()
-    passArmed[this] = PassArmed(watched.sceneSteps(scene), seen)
+    passArmed[this] = PassArmed(heardSteps(watched), seen)
     NativeEngine.armSongEnd(steps)
     partPlaysOnce = true
     aloneEndWatch = viewModelScope.launch {
@@ -79,7 +80,7 @@ internal fun RhythmViewModel.endAloneAfterOnePass(steps: Int) {
             val now = project.value
             if (now !== watched) {
                 watched = now
-                if (now.scene == scene) followSinglePass()
+                followSinglePass()
             }
             kotlinx.coroutines.delay(40)
         }
@@ -89,6 +90,9 @@ internal fun RhythmViewModel.endAloneAfterOnePass(steps: Int) {
 
 /** A single pass when its end was last armed: the length of its part, in [steps], and the engine's [swaps] then. */
 private class PassArmed(val steps: Int, val swaps: Int)
+
+/** The length of the part heard: « Annuler » may show another one for a moment. */
+private fun RhythmViewModel.heardSteps(p: Project): Int = p.sceneSteps(heardScene?.takeIf { it in p.allScenes.indices } ?: p.scene)
 
 /** The last one armed (main thread only). */
 private val passArmed = java.util.WeakHashMap<RhythmViewModel, PassArmed>()
@@ -107,7 +111,7 @@ internal fun RhythmViewModel.followSinglePass() {
     if (p.song.isNotEmpty() || !_transport.value.playing || !NativeEngine.isAvailable) return
     // The engine has just ended it, the watch is about to say so: nothing left to follow.
     if (!held && NativeEngine.sceneSwaps() != passArmed[this]?.swaps) return
-    val steps = p.sceneSteps(p.scene)
+    val steps = heardSteps(p)
     if (p.songLoops) {
         if (held) return
         partPlaysOnce = false

@@ -24,7 +24,7 @@ internal fun FilesPicked(shell: Shell) {
     var permissionHelp by shell.permissionHelpState
     val askNotifications = shell.askNotifications
     // --- as it was in AppRoot()
-    val pickPadSound = rememberPadSoundPicker(rhythmVm)
+    val pickPadSound = rememberPadFileImport(rhythmVm)
     shell.pickPadSound = pickPadSound
     val pickKeyboardSound = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) rhythmVm.importTrackSound(uri)

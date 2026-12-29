@@ -20,6 +20,8 @@ import subprocess
 import sys
 
 BASE = "8c4c15c7476149096ff680f86202de59145dfdbd"
+# The one name the lot changed on purpose (ArchitectureRulesTest#oneSoundBrowser).
+RENAMED = ("rememberPadSoundPicker", "rememberPadFileImport")
 UI = "app/src/main/java/com/pocketstudio/app/ui"
 MARK = "// --- as it was in AppRoot()"
 CALL = re.compile(r"^(?P<pre>AppTab\.Outils -> |val (?P<ret>\w+) = )?(?P<fn>[A-Z]\w*)\((?:shell|kept)(?P<args>(?:, \w+)*)\)$")
@@ -224,7 +226,7 @@ def read(folder):
 def main():
     top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True, check=True).stdout.strip()
     folder = sys.argv[sys.argv.index("--dir") + 1] if "--dir" in sys.argv else os.path.join(top, UI)
-    old = subprocess.run(["git", "-C", top, "show", f"{BASE}:{UI}/AppRoot.kt"], capture_output=True, text=True, check=True).stdout
+    old = subprocess.run(["git", "-C", top, "show", f"{BASE}:{UI}/AppRoot.kt"], capture_output=True, text=True, check=True).stdout.replace(*RENAMED)
     files = read(folder)
     bad, parts, plain, lines = compare(old, files)
     if "selftest" in sys.argv:
@@ -249,7 +251,7 @@ def main():
         return
     if bad:
         sys.exit("NOT the same:\n" + "\n".join(bad))
-    print(f"the same: {plain} declarations beside AppRoot(), {parts} parts put back in its {lines} lines, {len(files)} files")
+    print(f"the same (but {RENAMED[0]} now {RENAMED[1]}): {plain} declarations beside AppRoot(), {parts} parts put back in its {lines} lines, {len(files)} files")
 
 
 def drop(text):

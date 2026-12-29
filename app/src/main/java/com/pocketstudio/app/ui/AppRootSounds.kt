@@ -330,7 +330,7 @@ internal class SoundOpener(
  * Android may close the app meanwhile, and the pad selected is then the first one again.
  */
 @Composable
-internal fun rememberPadSoundPicker(vm: RhythmViewModel): () -> Unit {
+internal fun rememberPadFileImport(vm: RhythmViewModel): () -> Unit {
     var pad by rememberSaveable { mutableIntStateOf(-1) }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {

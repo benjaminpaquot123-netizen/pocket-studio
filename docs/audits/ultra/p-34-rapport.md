@@ -43,7 +43,7 @@ d794fde6a5 vert: pads live, partage de perf dit au bon moment, effet tenu avec T
 e22945870f rouge: P-34 a bar sung again follows the part heard and the voice reversed
 4fd4359ef0 vert: P-34 a bar sung again follows the part heard and the voice reversed
 ```
-- `P34PlayedTakeTest` 17 tests, 11 rouges avant ; `P34PadLiveUndoTest` 9, 6 ; `P34PadsTest` 9, 8 ; `P34PerfShareTest`, `P34HeldFxTest` et `P34ControllerTest` 13, 9 vrais rouges (un dixième venait d'un test mal nettoyé) ; `P34MicroTakesTest` 6, 4. Les verts d'emblée sont des témoins, sauf S-padlive-11.
+- `P34PlayedTakeTest` 17 tests, 14 rouges avant ; `P34PadLiveUndoTest` 9, 7 ; `P34PadsTest` 9, 8 ; `P34PerfShareTest`, `P34HeldFxTest` et `P34ControllerTest` 13, 9 vrais rouges (un dixième venait d'un test mal nettoyé) ; `P34MicroTakesTest` 6, 4. Les verts d'emblée sont des témoins, sauf S-padlive-11.
 - Changé dans un commit vert : le nettoyage de `P34ControllerTest` et la mesure de largeur de `P34HeldFxTest`.
 
 ## Déjà fait

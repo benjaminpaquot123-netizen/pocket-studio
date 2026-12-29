@@ -616,6 +616,9 @@ e71e0685cc « vert: a passage of a frozen track is refused before the microphone
 aae8d11cba « vert: put back in order the lines the split of the commits moved (V2-0 » : vert sans rouge du même test avant lui
 1bb74ab6f9 « vert: opening « Notes » leaves the page and a fresh zoom alone (V2-143 » : vert sans rouge du même test avant lui
 701ef2c5b9 « vert: a shelf taken back from its backup shows every piece (V1-035, Wo » : vert sans rouge du même test avant lui
+4bf5114982 « vert: the audio tracks are full when the refusal is checked (C18t20Liv » : vert sans rouge du même test avant lui
+cabc5d9fa1 « vert: undo after a tempo change keeps the loop's tempo (L22PadLiveTemp » : vert sans rouge du même test avant lui
+b77d711e49 « vert: the Mix entry above the Guide, as its lot words it (Tour7MixEntr » : vert sans rouge du même test avant lui
 4288b942a8 « rouge: mo4-esp, technical words on the Plus page » : rouge sans vert du même test après lui
 a83f65fdaf « rouge: selftest does not run test_release_demandee nor place test_pre_ » : rouge sans vert du même test après lui
 a6888aab63 « rouge: N13 map energy curve runs against its blocks right to left » : rouge sans vert du même test après lui
@@ -1034,6 +1037,7 @@ dc637b96a9 « rouge: T18-05 the Mix's eight points » : rouge sans vert du même
 9b7bb765de « rouge: the help says to hold the finger before the box (V2-145) » : rouge sans vert du même test après lui
 5218ce96c8 « rouge: the help says a chosen note takes two touches (V2-095) » : rouge sans vert du même test après lui
 8c5937aac5 « rouge: a duplicated piece gives the pad its own colour (C18-remix-35,  » : rouge sans vert du même test après lui
+4c109c4de7 « Merge team etage-1 of rep (audit ultra) » : fusion sans trace du portail
 d6307d5fae « Merge team decoupe-approot of rep (audit ultra) » : fusion sans trace du portail
 f3a09c4121 « Merge team 10 of t18 (audit ultra) » : fusion sans trace du portail
 08e93745e1 « Merge team restes-planche of rep (audit ultra) » : fusion sans trace du portail
@@ -1229,4 +1233,4 @@ d656ce34a4 « Merge team paquet-t2 (tutorial T2, CI 46781144780 green) » : fusi
 9fee269afd « Merge team paquet-p2c (L4 shell, tour 10) » : fusion sans trace du portail
 e57e378037 « Merge team paquet-projets (project stability, tour 10) » : fusion sans trace du portail
 270 écarts écrits comme voulus dans scripts/bench/juge-ecarts-voulus.tsv (134 bouchés à la main, 136 gardés avec leur raison)
-chantier : 1230 écarts
+chantier : 1234 écarts

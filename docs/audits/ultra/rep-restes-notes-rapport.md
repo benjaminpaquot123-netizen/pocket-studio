@@ -115,7 +115,7 @@ Aucun.
 
 ## Pré-vol
 
-- `pre-vol.sh --avant-relecture rep restes-notes`, joué depuis la tête de l'intégration (8230cdbdb4) sur la branche à 5c69505565 : rapport, corrections, siège de contrôle et fusion sans conflit acceptés. RECALÉ sur trois points, tous dus aux bases (dd0573e048 et `eq/p-01`), pas encore dans l'intégration :
+- `pre-vol.sh --avant-relecture rep restes-notes`, joué depuis la tête de l'intégration (758927e850) sur la branche à 9a83898c9e : rapport, corrections, siège de contrôle et fusion sans conflit acceptés. RECALÉ sur trois points, tous dus aux bases (dd0573e048 et `eq/p-01`), pas encore dans l'intégration :
   1. décisions d'autres lots (c18t, t18, rep-decoupe-approot) ;
   2. fichiers hors de la liste : ceux de ces bases ;
   3. `engine/` sans « mesure avant » : ce lot n'y change aucun fichier.

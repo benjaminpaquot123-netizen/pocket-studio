@@ -103,7 +103,7 @@ object MidiFile {
         } + drums.filter { it.is808 }.groupBy { it.lane }.toSortedMap().entries.mapIndexed { i, (lane, line) ->
             // Channels 11 to 16 (index 10..15), which no track takes; past six 808 pads, the last is shared.
             val channel = minOf(DRUM_CHANNEL + 1 + i, 15)
-            noteTrack(project.padVoices.getValue(lane).name, channel, BASS_PROGRAM, line808(project, lane, line, at))
+            noteTrack(project.padVoices.getValue(lane).name, channel, BASS_PROGRAM, line808(project, lane, line))
         } + noteTrack(tr("Batterie"), DRUM_CHANNEL, null, drums.filterNot { it.is808 }.map { h ->
             MidiNote(DRUM_CHANNEL, PAD_NOTES[h.lane], h.start, h.length, h.velocity)
         })
@@ -220,16 +220,17 @@ object MidiFile {
 
     /**
      * The 808 line of the pad [lane] as notes: its tune (the engine's own when not set) and each
-     * hit's semitones, one note at a time, held as long as the voice rings.
+     * hit's semitones, one note at a time, held as long as the voice rings: the last one past
+     * the end of the piece, as it is heard.
      */
-    private fun line808(project: Project, lane: Int, hits: List<PadHit>, end: Int): List<MidiNote> {
+    private fun line808(project: Project, lane: Int, hits: List<PadHit>): List<MidiNote> {
         val voice = project.padVoices.getValue(lane)
         val tune = voice.param(PadVoice.TUNE) ?: DEFAULT_808_TUNE
         val rings = ((voice.param(PadVoice.DECAY) ?: DEFAULT_808_DECAY) * PPQ * project.tempoBpm / 60).roundToInt().coerceAtLeast(1)
         // Two hits moved onto one tick: the later one is heard, as in the engine.
         val line = hits.sortedBy { it.start }.associateBy { it.start }.values.toList()
         return line.mapIndexed { i, h ->
-            val length = minOf(rings, (line.getOrNull(i + 1)?.start ?: end) - h.start).coerceAtLeast(1)
+            val length = minOf(rings, line.getOrNull(i + 1)?.let { it.start - h.start } ?: rings).coerceAtLeast(1)
             MidiNote(0, (tune + h.pitch).coerceIn(12f, 72f).roundToInt(), h.start, length, h.velocity)
         }
     }
@@ -462,12 +463,19 @@ object MidiFile {
         var cut = 0  // notes past the loop or the clip's room
         melodic.entries.forEachIndexed { i, (channel, group) ->
             val first = originOf(group)
-            val notes = group.filter { it.start - first < steps * step }.map {
+            val end = steps * step
+            // The 808 of a pad, in a file of this app: its last note rings past the end of the piece. In the
+            // loop it ends there, but for a hit on the very last step or late past it, heard whole.
+            val rings = known != null && channel > DRUM_CHANNEL
+            val inside = group.filter { it.start - first < end + if (rings) LATE_STEPS * step else 0 }
+            val notes = inside.map {
                 val early = (first - it.start).coerceAtLeast(0)
-                Note(it.start - first + early, (it.length - early).coerceAtLeast(1), it.pitch, it.velocity / 127f)
+                val start = (it.start - first + early).coerceAtMost(end - 1)
+                val length = (it.length - early).coerceAtLeast(1)
+                Note(start, if (rings && start <= end - step) minOf(length, end - start) else length, it.pitch, it.velocity / 127f)
             }
             // Two notes on one start and pitch are one: only the others missing are left out.
-            fun cutFrom(clip: NoteClip) = group.count { it.start - first >= steps * step } + notes.distinctBy { it.start to it.pitch }.size - clip.notes.size
+            fun cutFrom(clip: NoteClip) = group.size - inside.size + notes.distinctBy { it.start to it.pitch }.size - clip.notes.size
             if (i == 0) {
                 // The old track's arpeggio or strum is not the file's: its notes play as written.
                 p = p.copy(synthNotes = p.synthNotes.copy(steps = steps, notes = notes, hidden = emptyList(), performance = Performance()).sanitized())

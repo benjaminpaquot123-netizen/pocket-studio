@@ -1,6 +1,6 @@
 # C18T-88 : relecture neuve
 
-relu : 27529bd77d526a41f7352274c2ffced512130c11
+relu : 88884b83be2fa2e7eea60d2cd3378339598f1c4a
 
 Six relectures, chacune par un sous-agent neuf, par lecture du code seulement. « Réparé » ou « corrigé » veut dire ici : test rouge, correction, test vert ; pas encore constaté par un testeur neuf.
 
@@ -34,5 +34,13 @@ Six relectures, chacune par un sous-agent neuf, par lecture du code seulement. �
 ## Pas vérifié
 
 Rien n'a été écouté ni joué sur un téléphone. Les relecteurs n'ont lancé aucun test. Les tests de la fusion venus de 74 n'ont pas été relus en entier.
+
+## Relecture neuve pour le paquet 53 (2026-12-29)
+Relecture d'un sous-agent neuf, par lecture seule (aucun test joué). Tête relue `88884b83be` : le lot avec C18T-24 (`20deea038b`) et C18T-41 (`6248806098`) fusionnés dessous.
+- Les deux fusions sont identiques à une fusion automatique refaite : ni conflit, ni retouche, rien de perdu ni doublé. `AppRoot.kt` est le seul fichier de code touché par 24 et 88, en zones distinctes. Aucune clé de texte ne manque dans les 14 langues.
+- Rapport : « fichiers: » couvre le code, les textes et les tests des commits propres ; tests nommés présents.
+- Petit : le rapport ne dit pas ces deux fusions ; son « code testé `27529bd77d` » ne couvre pas l'assemblage avec 24, que le pré-vol du paquet doit prouver.
+- Petit : `AppRoot()` frôle les 64 Ko par méthode ; à confirmer par la compilation.
+- Moyen, déjà déclaré « en partie » : C18-rythme-178 reste à 4 temps dans `RvmStemBoard.kt:162` et `StemBoardRouter.kt:625`.
 
 Verdict : 0 bloquant, 0 grave

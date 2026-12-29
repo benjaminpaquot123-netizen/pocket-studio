@@ -123,6 +123,7 @@ internal fun ColumnScope.TopRow(shell: Shell) {
     val topProject by rhythmVm.project.collectAsStateWithLifecycle()
     val topTransport by rhythmVm.transport.collectAsStateWithLifecycle()
     val history = barHistory(rhythmVm, context)
+    val making by com.pocketstudio.app.export.ExportRun.state.collectAsStateWithLifecycle()
     val topRecording by rhythmVm.recording.collectAsStateWithLifecycle()
     val topRecordInto by rhythmVm.recordInto.collectAsStateWithLifecycle()
     val topTake by rhythmVm.audioRecording.collectAsStateWithLifecycle()
@@ -164,6 +165,8 @@ internal fun ColumnScope.TopRow(shell: Shell) {
             partPlaying = plays.part, songPlaying = plays.song,
             // No thumb's bar: « ▶ le morceau » up here too.
             songButton = !thumbBarUp,
+            // V2-028: on « Partager » itself the page shows it already, larger; the bar says it on every tab.
+            exporting = making?.let { (it.fraction * 100).toInt().coerceIn(0, 100) },
         ),
         TopBarActions(
             projects = { showProjects = true }, rename = { renamingProject = true },

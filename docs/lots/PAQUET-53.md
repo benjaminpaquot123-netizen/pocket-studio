@@ -146,3 +146,5 @@ Moteur d'avant le lot (`a72f2c9eab`), tests du commit rouge `303e3e0be8`, par le
 - Tests ciblés du lot sur la fusion : 11 classes, 63 tests, 0 rouge, 0 sauté. `approot-identique.py` : identique, self-test bon.
 - Gêne de la relecture : le balayage du tuto du lot date de `6aa4e2f23e`, avant REP-RESTES-PLANCHE. Rejoué sur ce code, résultat ci-dessous quand il est fini.
 - Les morceaux joués à 18 lots (`prevol-modele`, `prevol-garde`, verts) sont périmés ; tous rejoués à 19.
+- Morceaux sur `92f40c1d25` : `prevol-classes` vert (1567 s), `prevol-garde` vert (1099 s), `prevol-modele` vert (403 s).
+- Balayage du tuto rejoué sur ce code : 0 bloqué, 0 grave, 31 finitions, mêmes comptes que celui du lot. Gêne levée.

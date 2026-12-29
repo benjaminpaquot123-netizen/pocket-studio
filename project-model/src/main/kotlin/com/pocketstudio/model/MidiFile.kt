@@ -643,7 +643,7 @@ object MidiFile {
             for (t in ticks) if (pitch to t !in steps) {
                 // As near to two steps: the one the swing does not move.
                 val s = (t / step..t / step + 1).minWith(compareBy({ abs(t - it * step - if (it % 2 == 1) late else 0) }, { if (swing == null) -it else it % 2 }))
-                val roll = if (swing == null && abs(t - s * step) > HAIR_TICKS) emptySet() else rollFrom(t, step - if (s % 2 == 1) late else 0, exact = swing == 0, ticks)
+                val roll = if (swing == null && abs(t - s * step) > HAIR_TICKS) emptySet() else rollFrom(t, step - if (s % 2 == 1) late else 0, exact = swing == 0, holes = swing == null, ticks)
                 for (hit in roll + t) steps.putIfAbsent(pitch to hit, s)
             }
         }
@@ -676,15 +676,17 @@ object MidiFile {
      * The other hits, among one drum's [ticks], of the roll [export] writes from [t] on: evenly over
      * the [length] of its step, all of them there, so that a hit played early after it is not one of
      * them. None for a hit alone. At the start of the file, which cuts a roll played early, it may
-     * have begun before. Not [exact]: a tick aside, the swing's length being rounded.
+     * have begun before. Not [exact]: a tick aside, the swing's length being rounded. With [holes], one
+     * of its hits may be missing, but the last.
      */
-    private fun rollFrom(t: Int, length: Int, exact: Boolean, ticks: Set<Int>): Set<Int> {
+    private fun rollFrom(t: Int, length: Int, exact: Boolean, holes: Boolean, ticks: Set<Int>): Set<Int> {
         var best = emptySet<Int>()
         for (begin in t downTo if (t == 0) -NoteClip.TICKS_PER_STEP / 2 else t) for (n in DrumPattern.MAX_REPEATS downTo 2) {
             val due = (1 until n).map { begin + it * length / n }.filter { it > t }.distinct()
             // One hit each: two of the roll are never the same one.
             val found = due.mapNotNull { d -> (if (exact) listOf(d) else listOf(d, d - 1, d + 1)).firstOrNull { it > t && it in ticks } }.toSet()
-            if (found.size == due.size && found.size > best.size) best = found
+            val whole = found.size == due.size || holes && due.size >= 3 && found.size == due.size - 1 && found.any { abs(it - due.last()) <= 1 }
+            if (whole && found.size > best.size) best = found
         }
         return best
     }

@@ -165,6 +165,28 @@ class T1811CutTest {
         assertEquals("and « Annuler » takes it back once more", before, kept())
     }
 
+    /** V2-020: a gesture on the song after the cut is the last one: « Annuler » takes it back first, then the cut. */
+    @Test
+    fun aTempoChangedAfterTheCutIsTakenBackFirst() {
+        cutOpen()
+        val before = kept()
+        compose.onNodeWithTag("cut_wave", useUnmergedTree = true).performTouchInput { click(androidx.compose.ui.geometry.Offset(width * 0.43f, height * 0.6f)) }
+        compose.mainClock.advanceTimeBy(800)
+        tap("cut_here")
+        val cut = kept()
+        val bpm = h.vm.project.value.tempoBpm
+        h.vm.session.edit { it.copy(tempoBpm = bpm + 7) }
+        compose.mainClock.advanceTimeBy(800)
+        touch("thumb_undo")
+        assertEquals("the tempo first", bpm, h.vm.project.value.tempoBpm, 0.01)
+        assertEquals("the cut still there", cut, kept())
+        touch("thumb_undo")
+        assertEquals("then the cut", before, kept())
+        assertTrue("the cut screen is still open", shown("cut_screen"))
+        touch("thumb_redo")
+        assertEquals("« Rétablir » gives the cut again", cut, kept())
+    }
+
     /** V1-110: the tempo's sheet opens over the cut, at once. */
     @Test
     fun theTempoSheetOpensOverTheCut() {

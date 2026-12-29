@@ -139,6 +139,12 @@ class T1811BarsTest {
         assertTrue("the take starts", shell.reached(5_000) { h.vm.recording.value })
         shell.idle(600)
         assertTrue("the pads stand whole: ${pads().map { Tour6Shell.whole(it) }}, bar at ${bounds("thumb_bar").top}", padsWhole())
+        // The page fades over 28 dp under « Partie : A » once scrolled: the top row stood in it, whole but dimmed.
+        val clear = pads().minOf { Tour6Shell.whole(it).top } - bounds("part_header").bottom
+        // The pads' page is the scrolled one that holds them; back at its very top nothing fades.
+        val scrolled = generateSequence(pads().first()) { it.parent }
+            .firstNotNullOf { it.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange) { null } }.value()
+        assertTrue("the top row stands clear of the fade: $clear, the page scrolled by $scrolled", scrolled == 0f || clear >= 27.5f)
     }
 
     private fun pads(): List<SemanticsNode> = shell.nodes().filter { Tour6Shell.tagOf(it)?.matches(Regex("pad_\\d+")) == true }

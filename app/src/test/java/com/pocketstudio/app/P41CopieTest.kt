@@ -27,6 +27,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.shadows.ShadowToast
 import java.time.Duration
 
 /** Lot P-41, S-07-5: a copy or a .zip made while a Remix piece still lands has it, or says that it goes without it. */
@@ -86,6 +87,8 @@ class P41CopieTest {
         until("the copy never went on") { done() != null }
         assertEquals("the song itself is written", true, done())
         assertEquals(LATE, vm.notice.value)
+        // « Mes projets » and the home page cover the studio's line of messages: it is said over them too.
+        assertEquals("seen where the copy is made", LATE, ShadowToast.getTextOfLatestToast())
     }
 
     @Test

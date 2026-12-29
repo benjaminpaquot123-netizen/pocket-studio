@@ -10,7 +10,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.projects.CurrentProject
 import com.pocketstudio.app.rhythm.LibraryState
@@ -20,6 +22,7 @@ import com.pocketstudio.model.SampledPatch
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -114,6 +117,26 @@ class P41InstrumentTest {
         compose.waitForIdle()
         tap("sampled_glide")
         assertEquals("the time I had set", 0.3f, patch.glide, 0.001f)
+    }
+
+    /** « Annuler » switches the glide off, not its own pill: the time set on the slider comes back all the same. */
+    @Test
+    fun aGlideSwitchedOffByUndoComesBackAtTheTimeISet() {
+        CurrentProject.set(app, "p41-soir")
+        var patch by mutableStateOf(SampledPatch(file = "x.wav", name = "808", glide = 0.1f))
+        compose.setContent {
+            PocketStudioTheme {
+                Column { InstrumentPanel(InstrumentUi(LibraryState.Missing, null, synthEngine = 2, sampled = patch, editSampled = { _, t -> patch = t(patch) }), 1) }
+            }
+        }
+        compose.onNodeWithTag("sampled_glide_time").performSemanticsAction(SemanticsActions.SetProgress) { it(0.6f) }
+        compose.waitForIdle()
+        val set = patch.glide
+        assertTrue("witness: the slider moved: $set", set > 0.15f)
+        patch = patch.copy(glide = 0f)  // « Annuler »
+        compose.waitForIdle()
+        tap("sampled_glide")
+        assertEquals("the time I had set", set, patch.glide, 0.001f)
     }
 
     /** Another project, its first track and a sound of the same file name (a copy): its own time, the screen never left. */

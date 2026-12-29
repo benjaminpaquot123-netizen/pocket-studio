@@ -176,6 +176,20 @@ class P41MidiTest {
         assertEquals("and nothing asked of the sound", emptyList<Int>(), heard)
     }
 
+    /** Two keyboards: the note held on one is pressed on the other to be learnt; the held one still ends. */
+    @Test
+    fun aNoteHeldBeforeEndsEvenPressedAgainToBeLearnt() {
+        NativeEngine.sink = Ear()
+        val midi = MidiViewModel(app)
+        midi.send(0x90, 72, 100)
+        midi.learnPads(true)
+        midi.send(0x90, 72, 100)
+        midi.send(0x80, 72, 0)
+        midi.send(0x80, 72, 0)
+        midi.learnPads(false)
+        assertEquals("the note never stuck", listOf(72, -72), heard)
+    }
+
     /** Control: a key pressed after the learning plays and stops. */
     @Test
     fun control_theNextTouchPlays() {
@@ -210,6 +224,25 @@ class P41MidiTest {
             val keys = synthe(p, choice.mapValues { it.value.key }).map { it.target.key }
             assertEquals("$choice: a setting on two knobs", keys.distinct(), keys)
             choice.forEach { (i, target) -> assertEquals("the user's choice stays", target.key, keys[i]) }
+        }
+    }
+
+    /** The same on the tracks' strips and on the Mixeur of a controller with faders; the setting displaced takes the other's place. */
+    @Test
+    fun noPageOffersPanOrReverbTwice() {
+        val p = project(21)
+        val strips = mixerStrips(p)
+        fun keys(screen: KnobScreen, o: Map<Int, Long>, faders: Int) = KnobPages.resolved(screen, p, 0, strips, o, faders).map { it.target.key }
+        for ((screen, faders) in listOf(KnobScreen.Piste to 0, KnobScreen.Rythme to 0, KnobScreen.Mixeur to 8)) {
+            val base = keys(screen, emptyMap(), faders)
+            val twice = base.indices.filter { KnobTarget.of(base[it]).target.kind in setOf(AutoTarget.PAN, AutoTarget.SEND) }
+            assertTrue("witness: $screen has them", twice.size >= 2)
+            for (at in twice) for (i in base.indices) if (i != at) {
+                val got = keys(screen, mapOf(i to base[at]), faders)
+                assertEquals("$screen, knob $i on ${base[at]}: a setting on two knobs", got.distinct(), got)
+                assertEquals("the user's choice stays", base[at], got[i])
+                assertEquals("the displaced setting is still there", base.toSet(), got.toSet())
+            }
         }
     }
 

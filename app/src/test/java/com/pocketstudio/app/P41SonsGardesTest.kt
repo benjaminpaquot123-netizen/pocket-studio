@@ -76,7 +76,7 @@ class P41SonsGardesTest {
     private fun wait(turns: Int) = repeat(turns) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50)); Thread.sleep(10) }
 
     /** Everything said from the touch on « Garder ». */
-    private fun saidAsIKeep(): List<String> {
+    private fun saidAsIKeep(meanwhile: (RhythmViewModel) -> Unit = {}): List<String> {
         val id = "p41-${System.nanoTime()}"
         ProjectStore(File(app.filesDir, "projects")).save(id, Project(name = "Nuit").addTrack("Lead")!!)
         CurrentProject.set(app, id)
@@ -90,6 +90,7 @@ class P41SonsGardesTest {
             ear.launch { vm.notice.collect { if (it != null) said += it } }
             said.clear()
             vm.saveSynthFavorite("Mon lead")
+            meanwhile(vm)
             wait(40)
         } finally {
             ear.cancel()
@@ -112,6 +113,14 @@ class P41SonsGardesTest {
         val said = saidAsIKeep()
         assertTrue("on the phone", "Mon lead" in favorites.readText())
         assertTrue("said: $said", said.any { "Mon lead" in it })
+    }
+
+    /** What was said while the sound was being written stays: « gardé » comes late and never covers it. */
+    @Test
+    fun aWordSaidMeanwhileIsNotCoveredByKept() {
+        val said = saidAsIKeep { it._notice.value = "Autre chose" }
+        assertTrue("on the phone", "Mon lead" in favorites.readText())
+        assertEquals(listOf("Autre chose"), said)
     }
 
     private fun keep(name: String): File = runBlocking {

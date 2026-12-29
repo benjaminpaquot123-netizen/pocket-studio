@@ -1,5 +1,0 @@
-tab_Sons
-tuto_panel/tab_Sons
-dialogue:roll_menu
-dialogue:tuto_chapter_list
-synth/tab_Sons

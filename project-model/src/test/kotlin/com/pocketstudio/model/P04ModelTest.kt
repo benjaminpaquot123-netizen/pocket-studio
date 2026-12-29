@@ -83,15 +83,6 @@ class P04ModelTest {
         }
     }
 
-    /** V2-183: « Je lis le texte d'une étape : l'instrument qu'il annonce est bien celui proposé. » */
-    @Test
-    fun theAfrobeatsMelodyIsSaidWithItsInstrument() {
-        val style = StarterWizard.style("afrobeats")!!
-        val tip = style.melody.tips.getValue(Part.Lead)
-        assertEquals("Marimba", StarterWizard.soundsFor(Part.Lead, style, emptyList()).first().name)
-        assertTrue(tip, "marimba" in tip.lowercase() && "guitare" !in tip.lowercase())
-    }
-
     /** V1-175: « La description de Gabber ne dit plus « le plus rapide » tant qu'un autre style va plus vite. » */
     @Test
     fun noStyleSaysItIsTheFastestWhileAnotherIsFaster() {

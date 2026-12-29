@@ -1090,7 +1090,8 @@ internal fun sectionsIntro(plan: StarterWizard.ScenePlan): String = when {
 private fun SceneBadge(scenes: Set<Int>, plan: StarterWizard.ScenePlan, style: StarterWizard.Style, inVariant: (com.pocketstudio.model.SongShape.Content) -> Boolean) {
     val played = StarterWizard.sectionsPlayed(style, plan, scenes, inVariant)
     if (played.isEmpty()) return
-    val all = scenes.size == plan.count || played.size == StarterWizard.songSectionTitles(style, plan).distinct().size
+    // V2-408: the « Fin » is written over one of these sections, not one a line is put in.
+    val all = scenes.size == plan.count || played.size == StarterWizard.songSectionTitles(style, plan).distinct().count { it != com.pocketstudio.model.Scene.sectionName("Fin") }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.testTag("wizard_scene_badge")) {
         // Remix testers (Sarah): « A C » meant nothing in the Mode simple; the line says the parts' names.
         if (!com.pocketstudio.app.settings.observedSettings().simpleMode) scenes.sorted().filter { plan.title(it) in played }.forEach { SceneLetter(it) }

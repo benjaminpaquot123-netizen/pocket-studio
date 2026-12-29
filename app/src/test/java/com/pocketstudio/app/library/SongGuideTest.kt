@@ -102,7 +102,8 @@ class SongGuideTest {
         assertTrue(clubPages.flatMap { it.lines }.none { it.contains("ligne 303") })
         val withAcid = StarterWizard.planFor(house, house.lines.map { it.role }.toSet(), setOf(StarterWizard.Part.Bass, StarterWizard.Part.Pad), true)
         assertTrue(songGuide("House", withAcid, inKey = true, acid = true).flatMap { it.lines }.any { it.startsWith("Acide : ta ligne 303 joue dans Groove et Drop.") })
-        assertTrue(songSummary(house, club).startsWith("Intro → Groove → Montée → Drop → Break → Montée → Drop → Fin"))
+        // P-04, V2-408 « Le plan de mon morceau est celui du résumé. »: the song plays its Intro again, then its « Fin ».
+        assertTrue(songSummary(house, club).startsWith("Intro → Groove → Montée → Drop → Break → Montée → Drop → Intro → Fin"))
     }
 
     @Test

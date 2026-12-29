@@ -44,12 +44,11 @@ private fun SongGuideRecipe.pages(): List<GuidePage>? {
 
 /**
  * "Intro → Couplet → Pré-refrain → Refrain → … → Fin : environ 3 min 10." (a variant of a section counts
- * as it; the Intro played again at the end is said « Fin », not « Intro »).
+ * as it). V2-408: the sections of the song itself, its last one as the song names it.
  */
 fun songSummary(style: StarterWizard.Style, plan: StarterWizard.ScenePlan): String {
     val seconds = StarterWizard.songSeconds(style, plan)
-    val titles = StarterWizard.songSectionTitles(style, plan).toMutableList()
-    if (titles.size > 1 && titles.last() == titles.first()) titles[titles.lastIndex] = com.pocketstudio.model.Scene.sectionName("Fin")
+    val titles = StarterWizard.songSectionTitles(style, plan)
     return tr("%1\$s : environ %2\$s.", titles.joinToString(" ${com.pocketstudio.model.i18n.sequenceArrow()} "), duration(seconds))
 }
 

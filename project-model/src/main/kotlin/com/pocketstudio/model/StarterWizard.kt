@@ -171,6 +171,12 @@ object StarterWizard {
             /** DIALOG-117: a rap verse whose chords play (a boom bap's, a lo-fi's) never says « sans accords ». */
             const val VERSE_ROLE_WITH_CHORDS = "la place de la voix : kick, basse et mélodie, avec les accords"
 
+            /** V2-211: what a section is for without naming a track, when one its usual words name does not play there. */
+            const val GROOVE_ROLE_PLAIN = "le groove s'installe"
+            const val VERSE_ROLE_PLAIN = "la place de la voix"
+            const val BUILD_ROLE_PLAIN = "la tension monte"
+            const val BREAK_ROLE_PLAIN = "une pause avant la suite"
+
             /** The section a song (not club music) has in place of the Break: the Pont, without kick nor bass. */
             const val BRIDGE_LABEL = "Pont"
 
@@ -1965,13 +1971,31 @@ object StarterWizard {
         /** [role] in French: one of the form's roles, [SongForm.BREAK_ROLE] or the variants with or without the bass (a variant: its section's). */
         fun roleKey(index: Int): String {
             if (index >= count) return variants.getOrNull(index - count)?.let { roleKey(it.base.coerceIn(0, count - 1)) } ?: form.roles[0]
-            fun bassIn(i: Int) = i in parts[Part.Bass].orEmpty() || i in lines[Role.Bass808].orEmpty()
-            val bass = Part.Bass in parts || Role.Bass808 in lines
-            return when {
-                index == 3 -> if (bass && bassIn(3)) SongForm.BREAK_ROLE_WITH_BASS else SongForm.BREAK_ROLE
-                form == SongForm.Club && index == 1 && bass && !bassIn(1) -> SongForm.GROOVE_ROLE_NO_BASS
-                form == SongForm.Rap && index == 1 && 1 in parts[Part.Pad].orEmpty() -> SongForm.VERSE_ROLE_WITH_CHORDS
-                else -> form.roles[index]
+            fun line(vararg roles: Role) = roles.any { index in lines[it].orEmpty() }
+            fun part(part: Part) = index in parts[part].orEmpty()
+            val kick = line(Role.Kick)
+            val bass = part(Part.Bass) || line(Role.Bass808)
+            // V2-211: the words name a track only where it plays; else the section says what it is for, no more.
+            return when (index) {
+                0 -> when (form) {
+                    SongForm.Club -> form.roles[0].takeIf { lines.values.any { 0 in it } }
+                    SongForm.Rave -> form.roles[0].takeIf { 0 in acid }
+                    SongForm.Build -> if (lines.values.none { 0 in it }) null else if (part(Part.Pad)) form.roles[0] else SongForm.Club.roles[0]
+                    else -> form.roles[0]
+                } ?: SongForm.Song.roles[0]
+                1 -> when (form) {
+                    SongForm.Rave -> form.roles[1].takeIf { kick && line(Role.Hat, Role.OpenHat) } ?: SongForm.GROOVE_ROLE_PLAIN
+                    SongForm.Build -> form.roles[1].takeIf { !kick && !bass && rollLine == Role.Snare } ?: SongForm.BUILD_ROLE_PLAIN
+                    SongForm.Rap -> if (!kick || !bass || !part(Part.Lead)) SongForm.VERSE_ROLE_PLAIN
+                    else if (part(Part.Pad)) SongForm.VERSE_ROLE_WITH_CHORDS else form.roles[1]
+                    else -> when {
+                        bass -> form.roles[1]
+                        form == SongForm.Club && (2 in parts[Part.Bass].orEmpty() || 2 in lines[Role.Bass808].orEmpty()) -> SongForm.GROOVE_ROLE_NO_BASS
+                        else -> SongForm.GROOVE_ROLE_PLAIN
+                    }
+                }
+                2 -> if (form != SongForm.Build || (kick && bass)) form.roles[2] else SongForm.Club.roles[2]
+                else -> if (kick) SongForm.BREAK_ROLE_PLAIN else if (bass) SongForm.BREAK_ROLE_WITH_BASS else SongForm.BREAK_ROLE
             }
         }
 
@@ -2336,10 +2360,8 @@ object StarterWizard {
     private fun sectionLabel(plan: ScenePlan, scene: Int): String? {
         val labels = plan.sceneLabels
         val label = labels.getOrNull(scene) ?: return null
-        // The assistant's « Fin » (LOT-COMPO-MODELE-1) plays the Intro again: one section with the outro, which
-        // the summary then says « Fin » (it was « Drop → Intro → Fin »).
-        return if (label == PartIntents.ENDING_LABEL && "Intro" in labels) "Intro"
-        else Regex("""^(.+) \d+$""").matchEntire(label)?.groupValues?.get(1)?.takeIf { it in labels } ?: label
+        // V2-408: the « Fin » is a part of its own in the song (LOT-COMPO-MODELE-1), so it is one here too.
+        return Regex("""^(.+) \d+$""").matchEntire(label)?.groupValues?.get(1)?.takeIf { it in labels } ?: label
     }
 
     /**

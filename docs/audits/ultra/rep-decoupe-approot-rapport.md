@@ -61,6 +61,8 @@ chemin: Remix ouvert par la notification de la séparation | test: C18t30Notific
 mesure avant: base `6e72810763`, 692 classes de l'appli demandées : 4 374 tests, 3 rouges, 759 sautés.
 mesure après: `6aa4e2f23e`, les mêmes : 4 374 tests, 2 rouges, 759 sautés ; un seul résultat change, `ArchitectureRulesTest#oneSoundBrowser`, de rouge à vert.
 
+controle: tuto-sweep | code testé: 6aa4e2f23e | bloqués: 0 | graves neufs: 0
+
 ## Anciens tests et outils changés
 - `RestesAAppRootSongWordTest`, `AppRootZipSenderTest`, `BoardSongHeadTest` : lisent tous les `AppRoot*.kt` au lieu du seul `AppRoot.kt`, et exigent d'en trouver plus de 50. Même règle, plus de fichiers.
 - `ArchitectureRulesTest` et `I18nCatalogTest` : les entrées qui nommaient `AppRoot.kt` nomment le fichier où le code est parti.
@@ -90,6 +92,9 @@ Aucune neuve : aucun texte ne change.
 ## Tests joués
 - Avant et après, les mêmes 692 classes de l'appli (tous les écrans que la racine ouvre, dont les 48 classes de la garde transverse) : comparées test par test.
 - `:project-model:test` entier, après seulement : 2 466 tests, 0 rouge, 1 sauté.
+
+- Balayage du tuto (`tuto-sweep.sh`) : 1 927 étapes, 15 langues, 0 chapitre bloqué, 0 grave.
+- Garde transverse : 48 classes, 757 tests, verte. Self-test du banc : vert.
 
 ## Ce qui n'est pas vert
 Deux rouges déjà là avant la découpe, avec les mêmes tests sur la base : `C18t24ParcoursTest#aZipMadeFromShareSaysTheSoundItLacks` et `Cma89RecordStaysPutTest#recordStaysUnderTheFingerAsTheMusicStarts`. Non touchés.

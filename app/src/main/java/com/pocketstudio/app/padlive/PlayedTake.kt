@@ -104,6 +104,9 @@ class PlayedTake(private val vm: RhythmViewModel) {
     /** S-05-2: takes in no pad and no brick while another one is armed, recording or waiting: each comes back in turn. */
     private val others = ArrayDeque<KeptTake>()
 
+    /** The takes placed or thrown away on this page: one still being read from the phone is not shown again. */
+    private val over = HashSet<String>()
+
     /** T18-01: a take on its way to a pad or a brick: in none yet, no longer waiting. Kept until it is there. */
     private class Placing(val take: KeptTake, val name: String)
     private var placing: Placing? = null
@@ -123,7 +126,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
             }
             // Those in memory are taken here, where nothing can cut in: one the phone could not write is nowhere else.
             val found = KeptTake.again(vm.projectId) + written
-            val here = (others + listOfNotNull(take, placing?.take)).mapTo(HashSet()) { it.id }
+            val here = (others + listOfNotNull(take, placing?.take)).mapTo(HashSet(over)) { it.id }
             val names = namesUsed()
             for (k in found.filter { here.add(it.id) }) if (k.name != null && k.name in names) forget(k) else others += k
             nextWaiting()
@@ -154,6 +157,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
     private fun forget(k: KeptTake, saved: Boolean = false) {
         val dir = folder
         if (!saved) k.gone = true
+        over += k.id
         ClosingSaves.launch { if (!saved || vm.session.flush()) k.erase(dir) }
     }
 

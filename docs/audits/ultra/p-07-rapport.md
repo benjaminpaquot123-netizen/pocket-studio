@@ -39,6 +39,7 @@ d035fc637d test: the fake measure follows the fader (V2-386, « L’étape des v
 - V2-419 : seuil à −30 dB, avec au moins 15 dB perdus depuis le volume de départ. Rien pour une piste à zéro ou coupée. Le conseil passe après les autres ; un seul conseil se voit à la fois.
 - Hors de la lettre de la fiche : les 14 `guide.json`. Le script écrit lui-même l'anglais et le néerlandais ; la clé « Un détail qui ne vient que de toi. », morte depuis V2-390, est retirée partout.
 - Textes : `p_07.json`, 14 langues, 22 clés, traductions non relues par des locuteurs.
+- Zones de textes : à la demande du chef, le commit commun `ba13e4e6f9` (zones `p_01` à `p_40`, fichiers vides) est repris en `da7ddf2d40`. Il remplace la ligne « p_07 » de ce lot dans `I18n.kt` ; les 14 `p_07.json` de ce lot sont gardés.
 - Gravité : le pré-vol n'accepte pas « gêne » ; les lignes « corrige: » disent donc « moyen », comme T18-06.
 - Captures regardées, non commitées : cartes « Ta touche à toi », « Gauche, droite, centre » et « Le morceau sature », et « Ce qui joue », en Simple, à 360 dp. Rendues hors de leur page, pas dans l'appli entière ; pas essayé sur un téléphone.
 
@@ -47,6 +48,7 @@ d035fc637d test: the fake measure follows the fader (V2-386, « L’étape des v
 - `*P07*` : 0 rouge. Anciens tests des fichiers touchés sur `372dda3483` : 290 tests, 41 sautés, 1 rouge (l'ancien test ci-dessus) ; sa classe est verte sur `d035fc637d`.
 - `garde-transverse.sh` : verte sur `372dda3483`, 48 classes, 757 tests ; seul un test a changé depuis.
 - `selftest.sh` : vert sur `d035fc637d` : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, tous connus du banc.
+- Après la reprise des zones (`da7ddf2d40`) : `*P07*`, `*I18n*` et `*ModelTexts*` de `project-model`, 0 rouge. La garde transverse et le self-test n'ont pas été rejoués depuis.
 
 ## Tests
 tests: *P07*

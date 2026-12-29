@@ -150,4 +150,33 @@ class RepRestesPistesAloneTest : RepRestesPistesBase() {
         assertFalse("the loop keeps the song's place", sink.inSong)
         end(vm)
     }
+
+    /** « … le morceau continue », the take heard alone from silence too: the song was asked for since. */
+    @Test
+    fun theSongAskedForMeanwhileGoesOnWhenTheTakeWasBegunFromSilence() {
+        val vm = open(voice())
+        vm.listenToTakesAlone(0)
+        pass(500)
+        assertTrue(sink.playing)
+        vm.playSongPart(1)
+        pass(500)
+        vm.stopAlone()
+        pass()
+        assertTrue("the song asked for was stopped", sink.playing)
+        assertTrue("the song was left", sink.inSong)
+        end(vm)
+    }
+
+    /** Begun from silence and nothing asked for since: the loop stops, as before. */
+    @Test
+    fun control_aTakeBegunFromSilenceStops() {
+        val vm = open(voice())
+        vm.listenToTakesAlone(0)
+        pass(500)
+        assertTrue(sink.playing)
+        vm.stopAlone()
+        pass()
+        assertFalse(sink.playing)
+        end(vm)
+    }
 }

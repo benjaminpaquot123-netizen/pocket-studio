@@ -476,7 +476,7 @@ class RepRestesNotesRollTest {
     /** p01a-D3: a copy changed (an octave up) and copied again onto the next filled bar says it as well. */
     @Test
     fun aCopyChangedThenCopiedAgainSaysIt() {
-        val notes = (0..2).flatMap { listOf(Note(it * 16 * t, 4 * t, 60 + it), Note((it * 16 + 8) * t, 4 * t, 64 + it)) }
+        val notes = (0..2).flatMap { listOf(Note(it * 16 * t, 4 * t, 60 + 3 * it), Note((it * 16 + 8) * t, 4 * t, 64 + 3 * it)) }
         clip = NoteClip(64, notes)
         roll()
         click("roll_bar_0")

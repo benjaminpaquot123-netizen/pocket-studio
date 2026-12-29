@@ -256,7 +256,7 @@ internal fun RhythmViewModel.songEnded() {
     // Played to its end: ▶ starts it from the top again.
     _playFrom.value = 0
     playFromChosen = -1
-    if (loops && _notice.value === said) _notice.value = tr("Le morceau est fini : les boucles de tes pads s'arrêtent avec lui.")
+    if (loops && _notice.value === said) _notice.value = tr("La musique s'arrête : les boucles de tes pads aussi.")
 }
 
 /** The steps of its loop grid slot [slot] had already played when the part heard began on [scene] (« Fill à la fin »: 3 bars). */

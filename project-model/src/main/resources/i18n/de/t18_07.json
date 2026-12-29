@@ -4,7 +4,7 @@
   "Ses pads, sur la piste audio « %s », aussi.": "Seine Pads auf der Audiospur „%s“ auch.",
   "Fait : case vidée (%1$s, brique %2$s).": "Erledigt: Feld geleert (%1$s, Baustein %2$s).",
   "Cette case ne peut pas garder ce son : il est dans la colonne « %s ».": "Dieses Feld kann den Sound nicht aufnehmen: Er liegt in der Spalte „%s“.",
-  "Le morceau est fini : les boucles de tes pads s'arrêtent avec lui.": "Der Song ist zu Ende: Die Loops deiner Pads stoppen mit ihm.",
+  "La musique s'arrête : les boucles de tes pads aussi.": "Die Musik stoppt: die Loops deiner Pads auch.",
   "● joue la brique %s et t'enregistre.": "● spielt Baustein %s und nimmt dich auf.",
   "● joue %s": "● ab %s"
 }

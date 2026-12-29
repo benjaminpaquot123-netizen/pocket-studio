@@ -4,7 +4,7 @@
   "Ses pads, sur la piste audio « %s », aussi.": "Anche i suoi pad, sulla traccia audio “%s”.",
   "Fait : case vidée (%1$s, brique %2$s).": "Fatto: casella svuotata (%1$s, blocco %2$s).",
   "Cette case ne peut pas garder ce son : il est dans la colonne « %s ».": "Questa casella non può tenere quel suono: è nella colonna “%s”.",
-  "Le morceau est fini : les boucles de tes pads s'arrêtent avec lui.": "Il brano è finito: i loop dei tuoi pad si fermano con lui.",
+  "La musique s'arrête : les boucles de tes pads aussi.": "La musica si ferma: anche i loop dei tuoi pad.",
   "● joue la brique %s et t'enregistre.": "● suona il blocco %s e ti registra.",
   "● joue %s": "● suona %s"
 }

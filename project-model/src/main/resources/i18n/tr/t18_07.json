@@ -4,7 +4,7 @@
   "Ses pads, sur la piste audio « %s », aussi.": "“%s” ses kanalındaki pad'leri de.",
   "Fait : case vidée (%1$s, brique %2$s).": "Tamam: kutu temizlendi (%1$s, %2$s bloğu).",
   "Cette case ne peut pas garder ce son : il est dans la colonne « %s ».": "Bu kutu o sesi tutamıyor: ses “%s” sütununda.",
-  "Le morceau est fini : les boucles de tes pads s'arrêtent avec lui.": "Şarkı bitti: pad'lerinin döngüleri de onunla duruyor.",
+  "La musique s'arrête : les boucles de tes pads aussi.": "Müzik duruyor: pad'lerinin döngüleri de.",
   "● joue la brique %s et t'enregistre.": "● %s bloğunu çalar ve seni kaydeder.",
   "● joue %s": "● %s çalar"
 }

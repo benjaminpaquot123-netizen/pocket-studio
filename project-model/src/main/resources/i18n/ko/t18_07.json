@@ -4,7 +4,7 @@
   "Ses pads, sur la piste audio « %s », aussi.": "오디오 트랙 “%s”의 패드도 지워져요.",
   "Fait : case vidée (%1$s, brique %2$s).": "완료: 칸을 비웠어요 (%1$s, 블록 %2$s).",
   "Cette case ne peut pas garder ce son : il est dans la colonne « %s ».": "이 칸에는 그 소리를 둘 수 없어요: “%s” 열에 있어요.",
-  "Le morceau est fini : les boucles de tes pads s'arrêtent avec lui.": "곡이 끝났어요: 패드 루프도 함께 멈춰요.",
+  "La musique s'arrête : les boucles de tes pads aussi.": "음악이 멈춰요: 패드 루프도 함께 멈춰요.",
   "● joue la brique %s et t'enregistre.": "● 블록 %s을(를) 재생하며 녹음해요.",
   "● joue %s": "● %s 재생"
 }

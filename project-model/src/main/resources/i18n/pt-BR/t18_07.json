@@ -4,7 +4,7 @@
   "Ses pads, sur la piste audio « %s », aussi.": "Os pads dela, na faixa de áudio “%s”, também.",
   "Fait : case vidée (%1$s, brique %2$s).": "Feito: casa limpa (%1$s, bloco %2$s).",
   "Cette case ne peut pas garder ce son : il est dans la colonne « %s ».": "Esta casa não pode guardar esse som: ele está na coluna “%s”.",
-  "Le morceau est fini : les boucles de tes pads s'arrêtent avec lui.": "A música acabou: os loops dos seus pads param com ela.",
+  "La musique s'arrête : les boucles de tes pads aussi.": "A música para: os loops dos seus pads também.",
   "● joue la brique %s et t'enregistre.": "● toca o bloco %s e grava você.",
   "● joue %s": "● toca %s"
 }

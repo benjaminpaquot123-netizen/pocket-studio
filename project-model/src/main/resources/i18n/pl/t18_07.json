@@ -4,7 +4,7 @@
   "Ses pads, sur la piste audio « %s », aussi.": "Jego pady na ścieżce audio „%s” też.",
   "Fait : case vidée (%1$s, brique %2$s).": "Gotowe: pole wyczyszczone (%1$s, klocek %2$s).",
   "Cette case ne peut pas garder ce son : il est dans la colonne « %s ».": "To pole nie może trzymać tego dźwięku: jest w kolumnie „%s”.",
-  "Le morceau est fini : les boucles de tes pads s'arrêtent avec lui.": "Utwór się skończył: pętle twoich padów zatrzymują się razem z nim.",
+  "La musique s'arrête : les boucles de tes pads aussi.": "Muzyka się zatrzymuje: pętle twoich padów też.",
   "● joue la brique %s et t'enregistre.": "● gra klocek %s i cię nagrywa.",
   "● joue %s": "● gra %s"
 }

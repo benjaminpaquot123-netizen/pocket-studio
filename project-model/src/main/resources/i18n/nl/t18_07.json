@@ -4,7 +4,7 @@
   "Ses pads, sur la piste audio « %s », aussi.": "Zijn pads, op het audiospoor “%s”, ook.",
   "Fait : case vidée (%1$s, brique %2$s).": "Klaar: vak leeggemaakt (%1$s, blok %2$s).",
   "Cette case ne peut pas garder ce son : il est dans la colonne « %s ».": "Dit vak kan dat geluid niet bewaren: het staat in de kolom “%s”.",
-  "Le morceau est fini : les boucles de tes pads s'arrêtent avec lui.": "Het nummer is afgelopen: de loops van je pads stoppen mee.",
+  "La musique s'arrête : les boucles de tes pads aussi.": "De muziek stopt: de loops van je pads ook.",
   "● joue la brique %s et t'enregistre.": "● speelt blok %s en neemt je op.",
   "● joue %s": "● speelt %s"
 }

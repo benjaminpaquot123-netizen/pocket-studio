@@ -4,7 +4,7 @@
   "Ses pads, sur la piste audio « %s », aussi.": "音频轨“%s”上的打击垫也会删除。",
   "Fait : case vidée (%1$s, brique %2$s).": "完成：格子已清空（%1$s，积木 %2$s）。",
   "Cette case ne peut pas garder ce son : il est dans la colonne « %s ».": "这个格子放不下这个声音：它在“%s”列。",
-  "Le morceau est fini : les boucles de tes pads s'arrêtent avec lui.": "歌曲结束了：打击垫的循环也随之停止。",
+  "La musique s'arrête : les boucles de tes pads aussi.": "音乐停止了：打击垫的循环也停止了。",
   "● joue la brique %s et t'enregistre.": "● 播放积木 %s 并录制你的演奏。",
   "● joue %s": "● 播放 %s"
 }

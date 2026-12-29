@@ -4,7 +4,7 @@
   "Ses pads, sur la piste audio « %s », aussi.": "オーディオトラック「%s」のパッドも消去されます。",
   "Fait : case vidée (%1$s, brique %2$s).": "完了：マスを空にしました（%1$s、ブロック %2$s）。",
   "Cette case ne peut pas garder ce son : il est dans la colonne « %s ».": "このマスにはその音を置けません：「%s」の列に入りました。",
-  "Le morceau est fini : les boucles de tes pads s'arrêtent avec lui.": "曲が終わりました：パッドのループも一緒に止まります。",
+  "La musique s'arrête : les boucles de tes pads aussi.": "音楽が止まります：パッドのループも止まります。",
   "● joue la brique %s et t'enregistre.": "● ブロック %s を再生して録音するよ。",
   "● joue %s": "● %s を再生"
 }

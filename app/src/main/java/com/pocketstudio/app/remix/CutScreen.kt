@@ -427,6 +427,9 @@ fun CutScreen(
             // title, the menus and the chips took: the menus go down with what scrolls. Shorter still for its text ([squeezed]),
             // the overview goes down too and the sends keep their words alone; on a short phone ([capped]) the words of the
             // tiles, the tools and the sends stop at 130 %, as the app's bars do.
+            // V2-046, V2-090: lying down, the sends (and « Mettre à jour aussi ») stay in view, the tools scroll above them. In a
+            // short room or in large text they keep their words alone, no larger than the bars' (130 %).
+            val low = wide && (maxHeight < 360.dp || fontScale > 1.29f)
             val cramped = !wide && fontScale > 1.29f && maxHeight < 800.dp
             val squeezed = cramped && maxHeight < 560.dp * (fontScale / 1.3f).coerceAtLeast(1f)
             val capped = cramped && maxHeight < 560.dp
@@ -551,8 +554,11 @@ fun CutScreen(
                 if (wide) {
                     Row(Modifier.weight(1f).padding(start = 12.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         curve(Modifier.weight(1f).padding(bottom = 12.dp))
-                        Column(Modifier.width(360.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(top = 8.dp)) {
-                            Column(Modifier.padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Column(Modifier.width(360.dp).fillMaxHeight()) {
+                            Column(
+                                Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, top = 8.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
                                 StemChips(model) { note = null; actions.stop() }
                                 AutoRow(model, finding, onUndo = ::takeBack, onAuto = { pick(it) })
                                 if (model.single) { SpanRow(model, actions, work, heardLine, onSet = ::letGo); SpanUses(model, shelfNow, actions); SpanHint() } else {
@@ -560,7 +566,11 @@ fun CutScreen(
                                     PieceList(model, actions, work, Modifier.heightIn(max = 240.dp))
                                 }
                             }
-                            SendBar(model, actions, work)
+                            CappedText(true) {
+                                SendBar(model, actions, work, if (low) Modifier.padding(horizontal = 12.dp, vertical = 4.dp) else Modifier.padding(12.dp), squeezed = low) {
+                                    SpanUpdate(model, shelfNow, actions)
+                                }
+                            }
                         }
                     }
                 } else if (cramped || model.single) {

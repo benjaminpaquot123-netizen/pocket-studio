@@ -8,10 +8,12 @@ import java.io.File
 
 /**
  * Lot F60 (DIALOG-122, DIALOG-130): when the assistant is in Hindi, its sentences say the trade's words in Hindi
- * letters (« किक », « स्नेयर », « शेकर »…), never « Kick », « Snare », « groove », « Verses » or « Choruses »; the
+ * letters (« किक », « शेकर »…), never « Kick », « groove », « Verses » or « Choruses »; the
  * snare, the bar and the groove are explained with everyday words. Only names stay as written: a style (« house »,
  * « UK garage »), a person (« MJ Cole »), a machine (« TB-303 »). The pads' own names (« Snare » in the Mode pro)
  * are not sentences and keep their convention (SimpleWordsNonLatinTest.theModeProKeepsTheTradesWords).
+ * The snare is the exception since lot P-39 (N-restesa-1), whose sentence replaces « स्नेयर » asked for here before:
+ * « En hindi, les textes et le tuto écrivent « Snare » comme sur le pad (le mode Simple garde son mot). »
  */
 class F60HindiWizardWordsTest {
     @After
@@ -35,6 +37,8 @@ class F60HindiWizardWordsTest {
         "Blinding Lights", "Stranger Things", "Amen", "TikTok",
         // Units, decades, chord names.
         "BPM", "70s", "80s", "90s", "Bm", "F#",
+        // The pad's own name, as on the pad (P-39, N-restesa-1).
+        "Snare",
     ).sortedByDescending { it.length }
 
     /** A chord or note name alone (« G », « D », « A »). */
@@ -71,9 +75,9 @@ class F60HindiWizardWordsTest {
     fun theSnareTheBarAndTheGrooveAreExplainedWithEverydayWords() {
         I18n.lang = Lang.HI
         val wrong = ArrayList<String>()
-        // The snare's step: what it sounds like, in Hindi letters, without the trade's « groove ».
+        // The snare's step: its pad's name (P-39, N-restesa-1), what it sounds like, without the trade's « groove ».
         tr("Elle répond au kick, souvent sur les temps 2 et 4 : c'est elle qui donne l'élan.").let {
-            if (!it.contains("स्नेयर") || !it.contains("चटाक") || it.contains("ग्रूव")) wrong += "snare step: « $it »"
+            if (!it.contains("Snare") || !it.contains("चटाक") || it.contains("ग्रूव")) wrong += "snare step: « $it »"
         }
         // « Par mesure »: the bar is said as a count of four.
         listOf(

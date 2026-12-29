@@ -5,12 +5,16 @@ import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.model.i18n.tr
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Lot P-39: the snare's name in Hindi (N-restesa-1), a shout's name with one pair of quotes (S-26-1). */
 class P39NamesTest {
     @After
-    fun french() { I18n.lang = Lang.FR }
+    fun french() {
+        I18n.everyday = false
+        I18n.lang = Lang.FR
+    }
 
     private val zones = listOf("model.json", "f60b.json", "ultra3z5.json")
 
@@ -22,6 +26,17 @@ class P39NamesTest {
         assertEquals("${left.size} left", emptyList<String>(), left)
         I18n.lang = Lang.HI
         assertEquals("Snare ड्रम", tr("Caisse claire (snare)"))
+    }
+
+    /** « le mode Simple garde son mot »: the same texts still say it in Hindi letters there. */
+    @Test
+    fun theSimpleModeKeepsItsWordForTheSnare() {
+        I18n.lang = Lang.HI
+        I18n.everyday = true
+        for (fr in listOf("Caisse claire (snare)", "Elle répond au kick, souvent sur les temps 2 et 4 : c'est elle qui donne l'élan.")) {
+            val said = tr(fr)
+            assertTrue(said, "स्नेयर" in said && "Snare" !in said)
+        }
     }
 
     /** Also the names old projects kept: the starter's pads, the party sounds and Pad Live's packs, in every language. */

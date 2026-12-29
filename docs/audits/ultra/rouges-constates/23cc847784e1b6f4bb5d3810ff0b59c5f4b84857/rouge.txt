@@ -1,0 +1,6 @@
+Test neuf joué sur l'ancien code (le juge ne solde pas ce dossier : le test est né dans le commit de réparation).
+réparation : 23cc847784e1b6f4bb5d3810ff0b59c5f4b84857
+ancien code : b72237d532023784a2a60502618ee2b7f3ac1414, avec les seuls fichiers de test pris dans la réparation, dans une copie jetable
+joué le : 2026-12-25
+rouges là : C18tN9NamesTest#aKitNameOfEighteenLettersReadsAsAnOlderSongs, C18t65KitTest#aKitNameOfOneWordSavedCutSaysItGoesOn, C18t65KitTest#aKitNameSavedCutIsNotCutInTheMiddleOfAWord
+sur la tête du paquet : vert, dans la CI 1246 (78733ee77)

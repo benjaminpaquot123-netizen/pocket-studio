@@ -1,0 +1,6 @@
+Test neuf joué sur l'ancien code (le juge ne solde pas ce dossier : le test est né dans le commit de réparation).
+réparation : b96f668b2415ec02dbe74cf4d3743938504a13d3
+ancien code : e8d774b97fe01e95705c8a6ff286663074d32db6, avec les seuls fichiers de test pris dans la réparation, dans une copie jetable
+joué le : 2026-12-25
+rouges là : C18t40ReportTest#theCauseAfterAFileStaysReadable
+sur la tête du paquet : vert, dans la CI 1246 (78733ee77)

@@ -1,1 +1,4 @@
-{}
+{
+  "La chanson du remix n'est pas dans le .zip : il faudra la séparer à nouveau.": "リミックスの曲は .zip に入っていません。もう一度分離する必要があります。",
+  "« %s » quitte l'appareil. Dans tes projets, les pistes qui l'utilisent joueront leur son de synthé tant que tu ne l'as pas retéléchargé.": "「%s」がデバイスから消えます。プロジェクトで使っているトラックは、もう一度ダウンロードするまでシンセの音で鳴ります。"
+}

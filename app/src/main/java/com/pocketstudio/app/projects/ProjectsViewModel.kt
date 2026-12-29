@@ -383,8 +383,8 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
     /** The project and its sounds as a .zip in the export folder; [then] gets the file (to share it). [saveFirst]: see [duplicate]. */
     fun exportZip(info: ProjectInfo, saveFirst: suspend () -> Boolean = { true }, then: (SavedZip) -> Unit) = exportZip(info.id, info.name, saveFirst, then = then)
 
-    /** A project's .zip as [exportZip] made it: the [file] to give to Android's share menu, and whether its copy is in Documents › BenStudio ([kept]). */
-    data class SavedZip(val file: File, val kept: Boolean)
+    /** A project's .zip as [exportZip] made it: the [file] to give to Android's share menu, and whether its copy is in Documents › BenStudio ([kept]), and what the song names that is not in it, said ([lacks]: nothing when whole). */
+    data class SavedZip(val file: File, val kept: Boolean, val lacks: List<String> = emptyList())
 
     /**
      * [exportZip] by the project's [id] and [name] (audit ultra round 3, n° 13: from « Prêt à partager ? », the open project).
@@ -399,12 +399,21 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         val file = com.pocketstudio.app.export.WavExporter.newFile(app, com.pocketstudio.model.DefaultNames.shown(name).ifBlank { "morceau" })
             .let { File(it.parentFile, it.name.removeSuffix(".wav") + ".pocketstudio.zip") }
         val missing = file.outputStream().use { catalog.exportZip(id, it) }
-        AppLog.add("Projet exporté : ${file.length() / 1024} Ko, sons absents : $missing")
-        if (missing > 0) say(tr("Sons du morceau absents de l'appareil : %d. Le .zip part sans eux.", missing))
+        val songMissing = catalog.songMissing(id)
+        AppLog.add("Projet exporté : ${file.length() / 1024} Ko, sons absents : $missing, chanson absente : $songMissing")
+        // C18-fichiers-05, C18-parcours-05: also said by the sender, where the .zip was asked for.
+        val lacks = listOfNotNull(
+            if (missing > 0) tr("Sons du morceau absents de l'appareil : %d. Le .zip part sans eux.", missing) else null,
+            if (songMissing) noSongInZip() else null,
+        )
+        if (lacks.isNotEmpty()) say(lacks.joinToString(" "))
         val kept = com.pocketstudio.app.export.WavExporter.copyToDocuments(app, file, "application/zip")
         AppLog.add("Projet exporté : copie dans Documents › BenStudio : $kept")
-        withContext(Dispatchers.Main) { then(SavedZip(file, kept)) }
+        withContext(Dispatchers.Main) { then(SavedZip(file, kept, lacks)) }
     }
+
+    /** A remix whose separated song is on no side of the .zip (C18-fichiers-05 when it leaves, 06 when it arrives). */
+    private fun noSongInZip() = tr("La chanson du remix n'est pas dans le .zip : il faudra la séparer à nouveau.")
 
     /**
      * A project the app cannot read, its folder as it is (files and sounds, nothing decoded) as a
@@ -424,15 +433,18 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
      * séance) »), its sounds copied: the project itself is not touched.
      */
     fun restoreOpening(info: ProjectInfo) = io(tr("Copie du morceau")) {
-        val name = ProjectCatalog.beforeSessionName(info.name)
-        val copy = catalog.restoreOpening(info.id, name)
+        // C18-fichiers-28: a project that cannot be read has no name of its own any more: its older version's.
+        val song = if (info.unreadable) catalog.store.loadOpening(info.id)?.name ?: info.name else info.name
+        val copy = catalog.restoreOpening(info.id, ProjectCatalog.beforeSessionName(song))
         ProjectModes.copy(getApplication(), info.id, copy)
         // C18-tuto-09: its tutorial too, without the ticks of what that older version does not hold.
         val tutos = com.pocketstudio.app.tuto.PrefsTutoStore(getApplication())
         val older = catalog.store.load(copy)
         if (older != null) tutos.load(info.id)?.let { t ->
-            tutos.save(copy, com.pocketstudio.model.tuto.TutoPlay.heldBy(t, catalog.store.load(info.id), older))
+            tutos.save(copy, com.pocketstudio.model.tuto.TutoPlay.heldBy(t, runCatching { catalog.store.load(info.id) }.getOrNull(), older))
         }
+        // The name it was given: numbered when there was already one (AIL-33).
+        val name = older?.name ?: ProjectCatalog.beforeSessionName(song)
         AppLog.add("Version d'avant la séance copiée")
         _state.update { it.copy(message = tr("Copie faite : « %s ». Touche-la pour l'ouvrir.", com.pocketstudio.model.DefaultNames.shown(name)), messageOk = true, messageAbout = copy) }
         refreshNow()
@@ -443,12 +455,13 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         val app = getApplication<Application>()
         val stream = app.contentResolver.openInputStream(uri) ?: throw java.io.IOException(tr("fichier introuvable"))
         val imported = stream.use { catalog.importZip(it) }
-        AppLog.add("Projet importé, sons absents : ${imported.missingSounds}")
+        AppLog.add("Projet importé, sons absents : ${imported.missingSounds}, chanson absente : ${imported.songMissing}")
         val name = catalog.info(imported.id)?.name?.let { com.pocketstudio.model.DefaultNames.shown(it) }
-        val whole = imported.missingSounds == 0
+        val soundsWhole = imported.missingSounds == 0
         // Imported all the same: a sound missing from the .zip no longer refuses the whole project.
-        val message = if (whole) tr("Morceau importé : « %s ». Touche-le pour l'ouvrir.", name) else tr("Morceau importé : « %s ». Sons absents du .zip, laissés de côté : %d.", name, imported.missingSounds)
-        _state.update { it.copy(message = message, messageOk = whole, messageAbout = imported.id) }
+        val message = if (soundsWhole) tr("Morceau importé : « %s ». Touche-le pour l'ouvrir.", name) else tr("Morceau importé : « %s ». Sons absents du .zip, laissés de côté : %d.", name, imported.missingSounds)
+        val said = if (imported.songMissing) message + " " + noSongInZip() else message
+        _state.update { it.copy(message = said, messageOk = soundsWhole && !imported.songMissing, messageAbout = imported.id) }
         refreshNow()
     }
 
@@ -506,14 +519,22 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
      */
     private fun repaired(listed: List<ProjectInfo>): List<ProjectInfo> {
         val open = CurrentProject.get(getApplication())
-        val back = listed.filter { it.unreadable && it.id != open }.mapNotNull { info -> catalog.repairFromCopy(info.id)?.let { info.id to it } }
+        // C18T-76B, point 6 of N10: the songs that only lack older takes, and how many.
+        val takesOnly = HashMap<String, Int>()
+        val back = listed.filter { it.unreadable && it.id != open }
+            .mapNotNull { info -> catalog.repairFromCopy(info.id) { n -> takesOnly[info.id] = n }?.let { info.id to it } }
         if (back.isEmpty()) return listed
         AppLog.add("Morceaux repris de leur copie : ${back.size}")
         val names = back.map { (_, song) ->
             tr("« %s » était abîmé : il est revenu, repris de sa dernière sauvegarde.", com.pocketstudio.model.DefaultNames.shown(song.first))
         }
-        val lost = back.count { (_, song) -> song.second > 0 }
-        RepairedSongs.keep(getApplication(), (names + listOfNotNull(if (lost > 0) com.pocketstudio.app.rhythm.ProjectOpening.restoredNotice(lost) else null)).joinToString(" "), back.first().first)
+        val lost = back.count { (id, song) -> song.second > 0 && id !in takesOnly }
+        val takes = takesOnly.values.sum()
+        val said = names + listOfNotNull(
+            if (lost > 0) com.pocketstudio.app.rhythm.ProjectOpening.restoredNotice(lost) else null,
+            if (takes > 0) com.pocketstudio.app.rhythm.ProjectOpening.takesGoneNotice(takes) else null,
+        )
+        RepairedSongs.keep(getApplication(), said.joinToString(" "), back.first().first)
         return catalog.list()
     }
 

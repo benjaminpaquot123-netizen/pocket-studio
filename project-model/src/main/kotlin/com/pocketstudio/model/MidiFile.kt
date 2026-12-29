@@ -91,6 +91,9 @@ object MidiFile {
             meta(0, 0x7F, SWING_MARK + late.toByte())
             // How long the piece is: its last bars may be silent, its first ones too.
             meta(0, 0x7F, LENGTH_MARK + int32(at / NoteClip.TICKS_PER_STEP))
+            // The swing itself: a whole number of ticks is it only nearly.
+            val swing = project.swing.takeIf { it.isFinite() } ?: 0.0
+            meta(0, 0x7F, EXACT_SWING_MARK + int32((swing * SWING_UNIT).roundToInt()))
             // The steps of the drum hits heard off them: pushed, pulled or in a roll, nothing in the
             // ticks tells an early hit from the late one of the step before.
             hitsMap(drums.filterNot { it.is808 }, late)?.let { meta(0, 0x7F, HITS_MARK + it) }
@@ -343,11 +346,12 @@ object MidiFile {
     /**
      * What a MIDI file holds: its notes (ticks rescaled to ours), its first tempo, if any, and, in
      * a file of this app ([export]), how late its odd sixteenths are, in ticks (null: another program's
-     * file), how many sixteenths it lasts, [steps], and the steps of its drum hits that are off
+     * file) and the [swing] of its project, how many sixteenths it lasts, [steps], and the steps of its drum hits that are off
      * them, [hitSteps], by tick and drum note.
      */
     data class Content(
         val notes: List<MidiNote>, val tempoBpm: Double?, val swingTicks: Int? = null, val steps: Int? = null,
+        val swing: Double? = null,
         val hitSteps: Map<Pair<Int, Int>, List<Int>> = emptyMap(),
     )
 
@@ -356,6 +360,10 @@ object MidiFile {
 
     /** The same before the length of the piece in sixteenths, on four bytes. */
     private val LENGTH_MARK = mark("PSlength")
+
+    /** The same before the swing of the project, in [SWING_UNIT]ths, on four bytes. */
+    private val EXACT_SWING_MARK = mark("PSexact")
+    private const val SWING_UNIT = 10_000
 
     /** The same before the steps of the drum hits ([hitsMap]). */
     private val HITS_MARK = mark("PShits")
@@ -380,6 +388,7 @@ object MidiFile {
         var tempo: Double? = null
         var swing: Int? = null
         var steps: Int? = null
+        var exact: Double? = null
         var hitSteps = emptyMap<Pair<Int, Int>, List<Int>>()
         repeat(tracks) {
             if (r.remaining < 8) return@repeat
@@ -404,6 +413,7 @@ object MidiFile {
                         val said = ByteArray(len) { r.u8().toByte() }
                         said.after(SWING_MARK)?.takeIf { it.size == 1 }?.let { swing = it[0].toInt().coerceIn(0, NoteClip.TICKS_PER_STEP - 1) }
                         said.after(LENGTH_MARK)?.takeIf { it.size == 4 }?.let { steps = Reader(it).int32().takeIf { n -> n > 0 } }
+                        said.after(EXACT_SWING_MARK)?.takeIf { it.size == 4 }?.let { exact = Reader(it).int32() / SWING_UNIT.toDouble() }
                         said.after(HITS_MARK)?.let { hitSteps = readHits(it) }
                     } else r.skip(len)
                     continue
@@ -434,7 +444,7 @@ object MidiFile {
             }
             r.pos = end
         }
-        return Content(notes.sortedWith(compareBy({ it.start }, { it.pitch })), tempo, swing, steps, hitSteps)
+        return Content(notes.sortedWith(compareBy({ it.start }, { it.pitch })), tempo, swing, steps, exact, hitSteps)
     }
 
     /** What [hitsMap] wrote; nothing of it when it is damaged. */
@@ -465,8 +475,12 @@ object MidiFile {
         val any: Boolean get() = notes > 0 || channels > 0 || drumsWithoutPad > 0
     }
 
-    /** A project with a file's notes in it, and what of the file was [leftOut], to be told. */
-    data class Imported(val project: Project, val leftOut: LeftOut)
+    /**
+     * A project with a file's notes in it, and what is to be told: what of the file was [leftOut], how
+     * many of its drum notes came in, [drumHits], those sharing a step too, and whether it swings by
+     * hand, no two notes alike, [swingLeft]: the project keeps its own swing then.
+     */
+    data class Imported(val project: Project, val leftOut: LeftOut, val drumHits: Int = 0, val swingLeft: Boolean = false)
 
     /** [importCounted], the project alone. */
     fun importInto(project: Project, content: Content): Project = importCounted(project, content).project
@@ -555,6 +569,7 @@ object MidiFile {
                 cut += cutFrom(clip)
             }
         }
+        var landed = 0  // drum hits, those sharing a step too
         if (drumHits.isNotEmpty()) {
             // Each pad over the whole pattern: a loop of its own, kept, would cut the file's hits.
             val lanes = p.drums.lanes.map { it.copy(hits = emptyMap(), length = 0) }.toMutableList()
@@ -562,6 +577,7 @@ object MidiFile {
                 val lane = padFor(n.pitch) ?: return@forEach
                 val hits = lanes[lane].hits
                 if (s >= steps && (sure || n.start - drumFirst >= steps * step)) { cut++; return@forEach }
+                landed++
                 // A hit only rounded past the loop's end stays on its last step; several on one step: the loudest is heard.
                 val at = s.coerceAtMost(steps - 1)
                 val velocity = maxOf(n.velocity / 127f, hits[at]?.velocity ?: 0f)
@@ -570,8 +586,10 @@ object MidiFile {
             p = p.copy(drums = p.drums.copy(steps = steps, lanes = lanes))
         }
         content.tempoBpm?.let { p = p.copy(tempoBpm = it) }
+        // Its notes are back on the grid: without its swing, they would no longer be played as they were.
+        swing?.let { p = p.copy(swing = content.swing?.takeIf { exact -> app && abs(exact * step - it) <= 1 } ?: (it / step.toDouble())) }
         val padless = content.notes.count { it.channel == DRUM_CHANNEL && padFor(it.pitch) == null }
-        return Imported(p.sanitized(), LeftOut(cut, channels.size - melodic.size, padless))
+        return Imported(p.sanitized(), LeftOut(cut, channels.size - melodic.size, padless), landed, swing == null && swungByHand(file.notes))
     }
 
     /**
@@ -669,6 +687,16 @@ object MidiFile {
             if (found.size == due.size && found.size > best.size) best = found
         }
         return best
+    }
+
+    /** Whether [notes] of another program swing with no grid to tell by how much: most odd sixteenths late, the even ones not. */
+    private fun swungByHand(notes: List<MidiNote>): Boolean {
+        val step = NoteClip.TICKS_PER_STEP
+        val (odd, even) = notes.map { it.start to (it.start + step / 2) / step }.partition { (_, line) -> line % 2 == 1 }
+        val late = odd.map { (t, line) -> t - line * step }.sorted()
+        val straight = even.map { (t, line) -> t - line * step }.sorted()
+        return late.size >= SWUNG_HITS && late[late.size / 2] >= HAIR_TICKS && late.count { it >= HAIR_TICKS } * 4 >= late.size * 3 &&
+            (straight.isEmpty() || straight[straight.size / 2] < HAIR_TICKS)
     }
 
     /** How many bars of [perBar] steps from [first] on hold [hit], one of [all]. */

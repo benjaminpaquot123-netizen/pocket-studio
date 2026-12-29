@@ -33,7 +33,8 @@ import java.time.Duration
  * V2-102 « Je vois en paysage les cases à remplir au-dessus du panneau replié » ;
  * V2-101 « Je touche « Lire la suite » en paysage et je lis toute la consigne » ;
  * V2-157 « J'arrive à « Regarde la carte » : je vois la carte des parties sans rien toucher. » ;
- * V2-154 « Je touche « Montre-moi » : le doigt fait le geste sur le bon bouton, et je le vois. ».
+ * V2-154 « Je touche « Montre-moi » : le doigt fait le geste sur le bon bouton, et je le vois. » ;
+ * seat a, G1: the dotted notes of the piano roll over the folded panel, their track just made.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -155,4 +156,27 @@ class T1814PaysageTest {
     @Test fun theFingerDragsTheSoundsKnobInLargeLetters() = finger("bass_cutoff", 1.3f, "synth_knob_8")
     @Test fun theFingerDragsTheLeadsKnobs() = finger("lead_knobs", 1f, "synth_knob_8", "synth_knob_9")
     @Test fun theFingerDragsTheVolume() = finger("levels", 1f, "console_strip_5")
+
+    /** The rows of the piano roll in sight over the panel, in pixels (one is 20 dp: 40 px). */
+    private fun rowsInSight(): Float = nodes("roll_view").firstOrNull()?.boundsInRoot
+        ?.let { (minOf(it.bottom, panelTop()) - it.top).coerceAtLeast(0f) } ?: 0f
+
+    private fun notes(letters: Float) {
+        at("bass_do", TutoLevel.Pro, letters)
+        click(if (has("tuto_need")) "tuto_need" else "tuto_need_folded")
+        if (has("tuto_do")) click("tuto_do")
+        repeat(10) { tick() }
+        assertTrue("letters $letters: two rows of notes at least over the panel (${rowsInSight()} px)", rowsInSight() >= 80f)
+    }
+
+    @Test fun theDottedNotesAreOverTheFoldedPanel() = notes(1f)
+    @Test fun theDottedNotesAreOverTheFoldedPanelInLargeLetters() = notes(1.3f)
+
+    @Test fun theNotesWriteThemselvesInSight() {
+        at("bass_do", TutoLevel.Pro, 1f)
+        click(if (has("tuto_need")) "tuto_need" else "tuto_need_folded")
+        if (!has("tuto_show") && !has("tuto_show_folded")) click("tuto_fold")
+        click(if (has("tuto_show")) "tuto_show" else "tuto_show_folded")
+        assertTrue("two rows of notes at least while « Montre-moi » writes them (${rowsInSight()} px)", rowsInSight() >= 80f)
+    }
 }

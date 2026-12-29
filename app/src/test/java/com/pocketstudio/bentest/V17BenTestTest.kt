@@ -4,7 +4,6 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import org.junit.Assert.assertEquals
@@ -127,7 +126,7 @@ class V17EcranTest {
     @get:Rule
     val tmp = TemporaryFolder()
 
-    /** V1: v16's logbook read by v17 (nothing empties it): the home counts what was played and offers to go on. */
+    /** V1: v16's logbook read by v17 (nothing empties it). Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): the pack says how far it went and goes on from there. */
     @Test
     fun theHomeCountsTheTestsAlreadyPlayed() {
         val carnet = Carnet(File(tmp.root, "carnet.tsv"))
@@ -136,49 +135,54 @@ class V17EcranTest {
         carnet.add(Carnet.DEBUT, "t84")
         val point = Progression.de(Carnet(File(tmp.root, "carnet.tsv")).lines(), steps)
         assertEquals("partiel : 83 joués sur 240", point.partiel())
-        compose.setContent { BenTestScreen(Robot.Etat(interrompu = point.label, joues = point.joues, passage = Robot.TOUT), emptyList(), BenTestActions()) }
-        compose.onNodeWithTag("bentest_joues").assertTextEquals("83 tests déjà joués")
-        compose.onNodeWithTag("bentest_reprendre").assertExists()
-        // Lot C (MenuUniqueTest.oneReportButtonInEveryState): was bentest_envoyer_maintenant.
-        compose.onNodeWithTag("bentest_generer_rapport").assertExists()
+        val ids = EssaiPaquets.ROBOT.take(50)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, ids)), EssaiPaquets.tout(ids.take(23)))
+        compose.setContent { e.Ecran() }
+        compose.onNodeWithTag("bentest_paquet_1_avancement").assertTextEquals("23 sur 50")
+        compose.onNodeWithTag("bentest_paquet_1_fait").assertDoesNotExist()
+        compose.onNodeWithTag("bentest_paquet_1").performScrollTo().performClick()
+        assertEquals(listOf(1 to ids.drop(23)), e.joues)
     }
 
-    /** V2: the report can go during a run, the run going on. */
+    /** V2, Lot BENTEST-NEUF (Benjamin, 2026-12-29: « quand on clique en bas sur générer rapport il prend uniquement les vert »): a run can be stopped after its check, the report is then one touch away. */
     @Test
-    fun theReportCanBeSentDuringARun() {
-        var sent = 0
-        compose.setContent { BenTestScreen(Robot.Etat(running = true, step = "Test 5", numero = 5, total = 30), emptyList(), BenTestActions(send = { sent++ })) }
-        // Lot C (MenuUniqueTest.oneReportButtonInEveryState): was bentest_envoyer_maintenant.
-        compose.onNodeWithTag("bentest_generer_rapport").performScrollTo().performClick()
-        assertEquals(1, sent)
+    fun aRunCanBeStoppedToSendTheReport() {
+        var stop = 0
+        compose.setContent { BenTestScreen(Robot.Etat(running = true, step = "Test 5", numero = 5, total = 30, paquet = 1), emptyList(), BenTestActions(arreter = { stop++ })) }
+        compose.onNodeWithTag("bentest_arreter").performScrollTo().performClick()
+        assertEquals(1, stop)
+        compose.onNodeWithTag("bentest_arret_demande").assertExists()
     }
 
-    /** V3: between two parts, the report (lot C: the one « Générer le rapport », was bentest_envoyer_partie) and the next part. */
+    /** V3, Lot BENTEST-NEUF (Benjamin, 2026-12-29: « quand on clique en bas sur générer rapport il prend uniquement les vert »): a pack over, the home offers its report and the next pack; the pack not over does not go. */
     @Test
     fun aPartOverOffersItsReportAndTheNextPart() {
-        var sent = 0
-        var resumed = 0
-        compose.setContent { BenTestScreen(Robot.Etat(partieFinie = "Partie 1 sur 8 finie", joues = 30, passage = Robot.TOUT), emptyList(), BenTestActions(send = { sent++ }, resume = { resumed++ })) }
-        compose.onNodeWithTag("bentest_partie_finie").assertTextEquals("Partie 1 sur 8 finie")
+        val (un, deux) = EssaiPaquets.ROBOT.take(100).chunked(50)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, un), EssaiPaquets.paquet(2, deux)), EssaiPaquets.tout(un + deux.take(3)))
+        compose.setContent { e.Ecran() }
         compose.onNodeWithTag("bentest_generer_rapport").performScrollTo().performClick()
-        compose.onNodeWithTag("bentest_partie_suivante").performClick()
-        assertEquals(1 to 1, sent to resumed)
-        compose.onNodeWithTag("bentest_tout").assertDoesNotExist()
+        compose.waitForIdle()
+        compose.onNodeWithTag("bentest_rapport_annonce").assertTextEquals("1 paquet vert, 50 contrôles")
+        assertEquals("nothing sent before « Envoyer »", 0, e.envois)
+        compose.onNodeWithTag("bentest_rapport_envoyer").performClick()
+        assertEquals(1, e.envois)
+        compose.onNodeWithTag("bentest_paquet_2").performScrollTo().performClick()
+        assertEquals(listOf(2 to deux.drop(3)), e.joues)
     }
 
-    /** V5: « Tout recommencer » asks first; Annuler keeps everything. */
+    /** V5, Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): doing a green pack again asks first; « Le garder » keeps everything. */
     @Test
     fun startingOverAsksFirst() {
-        var resets = 0
-        compose.setContent { BenTestScreen(Robot.Etat(interrompu = "Test 84", joues = 83, passage = Robot.TOUT), emptyList(), BenTestActions(reset = { resets++ })) }
-        compose.onNodeWithTag("bentest_recommencer").performClick()
-        compose.onNodeWithText("Tout effacer ?").assertExists()
-        compose.onNodeWithText("Les tests déjà joués seront perdus.").assertExists()
-        compose.onNodeWithTag("bentest_annuler").performClick()
-        assertEquals(0, resets)
-        compose.onNodeWithText("Tout effacer ?").assertDoesNotExist()
-        compose.onNodeWithTag("bentest_recommencer").performClick()
-        compose.onNodeWithTag("bentest_effacer").performClick()
-        assertEquals(1, resets)
+        val ids = EssaiPaquets.ROBOT.take(3)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, ids)), EssaiPaquets.tout(ids))
+        compose.setContent { e.Ecran() }
+        compose.onNodeWithTag("bentest_paquet_1").performScrollTo().performClick()
+        compose.onNodeWithTag("bentest_garder").performClick()
+        assertTrue(e.refaits.isEmpty() && e.joues.isEmpty())
+        compose.onNodeWithTag("bentest_refaire").assertDoesNotExist()
+        compose.onNodeWithTag("bentest_paquet_1_fait").assertExists()
+        compose.onNodeWithTag("bentest_paquet_1").performScrollTo().performClick()
+        compose.onNodeWithTag("bentest_refaire").performClick()
+        assertEquals(listOf(1), e.refaits)
     }
 }

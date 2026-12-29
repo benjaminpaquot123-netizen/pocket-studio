@@ -96,6 +96,18 @@ class QuickFxActions(
 )
 
 /**
+ * The open song, for the curves an ambience takes with it: the panel also opens where no mixer shows (under a sound,
+ * the « Effets » window), and [PlayedCurves] is empty there. Left by the open song's view model, taken back when it goes.
+ */
+internal object SongCurves {
+    @Volatile var song: kotlinx.coroutines.flow.StateFlow<com.pocketstudio.model.Project>? = null
+
+    /** The curves of the song strip [ch] is in, as [channel]: the mixer's when it shows, else the open song's. */
+    fun of(ch: Int, channel: Channel): List<com.pocketstudio.model.AutomationLane> =
+        PlayedCurves.ui?.lanes ?: song?.value?.takeIf { it.mixer.channels.getOrNull(ch) == channel }?.automation.orEmpty()
+}
+
+/**
  * Sound play for one track, no technical knobs: ready-made effects named after what they sound
  * like (those that suit [kind] first), then, unless [compact], a pad XY to sweep two of the
  * track's macros at once and the four macros as big knobs.
@@ -136,17 +148,15 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
     // V2-030: the curves drawn on an effect the ambience [id] replaces leave with it (Project.withoutStaleInsertLanes): said before.
     val curvesGone: (String) -> Int = { id ->
         val after = FxPresets.byId(id)?.let(channel::withFx)
-        if (after == null) 0 else PlayedCurves.ui?.lanes.orEmpty().count { (t) ->
+        if (after == null) 0 else SongCurves.of(ch, channel).count { (t) ->
             t.kind == AutoTarget.INSERT_PARAM && t.ch == ch && channel.inserts.getOrNull(t.slot)?.type != after.inserts.getOrNull(t.slot)?.type
         }
     }
     // S-60-1: what the assistant put and nobody touched since goes without a question, its curves too (Channel.fxMade).
-    val lanes = PlayedCurves.ui?.lanes.orEmpty()
     val byHand = remember(channel) { !channel.fxByAssistant }
-    val curvesByHand = remember(channel, lanes) { !channel.curvesByAssistant(ch, lanes) }
     // C18-rythme-391: the ambience already lit, touched again, is left as it is (put again, it lost the parts ticked for it).
     val choose: (String) -> Unit = { id ->
-        if (id != current?.id) { if ((current == null && byHand && (effectsSet || sendsSet)) || (curvesByHand && curvesGone(id) > 0)) pending = id else put(id) }
+        if (id != current?.id) { if ((current == null && byHand && (effectsSet || sendsSet)) || (curvesGone(id) > 0 && !channel.curvesByAssistant(ch, SongCurves.of(ch, channel)))) pending = id else put(id) }
     }
     pending?.let { id ->
         com.pocketstudio.ui.ScaledAlertDialog(

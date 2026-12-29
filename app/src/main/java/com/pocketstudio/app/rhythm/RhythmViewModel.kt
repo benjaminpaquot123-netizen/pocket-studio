@@ -633,7 +633,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // REV-L680: nor over a project that could be neither read nor moved aside.
         persist = opened.writable && !com.pocketstudio.app.projects.CurrentProject.isNone(projectId),
     ).apply { beforeChange = { endTutoDemoShown(); curveMemory.seen(session.project.value) } }
-    val project: StateFlow<Project> = session.project
+    val project: StateFlow<Project> = session.project.also { com.pocketstudio.app.mixer.SongCurves.song = it }
 
     /**
      * The Guide (docs/PLAN-GUIDE.md): its analysis follows the project (debounced, off the main
@@ -3157,6 +3157,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun cancelExport() { cancelExportBody() }
 
     override fun onCleared() {
+        if (com.pocketstudio.app.mixer.SongCurves.song === project) com.pocketstudio.app.mixer.SongCurves.song = null
         sharePrefs.unregisterOnSharedPreferenceChangeListener(sharedFormatListener)
         liveRemix.close()
         stemBoardMade?.stop()  // the stretch heard alone goes with the screen

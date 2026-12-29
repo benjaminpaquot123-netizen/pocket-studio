@@ -629,7 +629,7 @@ private fun Channel.effectsPrint(): Int =
 private fun curvesPrint(ch: Int, lanes: List<AutomationLane>): Int = lanes
     .filter { it.target.kind == AutoTarget.INSERT_PARAM && it.target.ch == ch }
     .sortedWith(compareBy({ it.target.slot }, { it.target.param }))
-    .map { l -> listOf(l.target.slot, l.target.param, l.mode, l.values, l.sceneValues, l.songValues, l.songPerBeat, l.hold, l.songJumps, l.loopSteps) }
+    .map { l -> listOf(l.target.slot, l.target.param, l.mode, l.values, l.sceneValues, l.songValues, l.songPerBeat, l.hold, l.songJumps, l.loopSteps, l.songOnly) }
     .hashCode()
 
 /** Its effects are the assistant's, none set by hand since (a project saved before the mark: nobody knows, so no). */

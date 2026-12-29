@@ -80,6 +80,8 @@ class P05NamesTest {
         val emoji = "Ma belle soirée d'été avec \uD83C\uDFB5 toute la bande"
         assertEquals("Ma belle soirée d'été avec \uD83C\uDFB5… (copie)", catalog.copyName(emoji))
         assertEquals("Nuit (copie)", catalog.copyName("Nuit"))
+        assertWhole("(La toute première version de la chanson d'été)", catalog.copyName("(La toute première version de la chanson d'été)"), "copie")
+        assertTrue(catalog.copyName("(".repeat(60)).length <= ProjectCatalog.MAX_NAME)
     }
 
     /** V1-153: the second copy reads in the app's language, in each of them; the saved name stays French. */
@@ -99,6 +101,14 @@ class P05NamesTest {
         I18n.lang = Lang.PL
         assertEquals("Nuit (kopia 2)", DefaultNames.shown(second))
         assertEquals("a default name is translated too", "${DefaultNames.shown("Nouveau projet")} (kopia 3)", DefaultNames.shown("Nouveau projet (copie 3)"))
+    }
+
+    /** A copy's name is free as the list shows it: « Nuit (copy) » typed by the user counts in English. */
+    @Test
+    fun aCopysNameIsFreeAsShown() {
+        I18n.lang = Lang.EN
+        catalog.create(Project(name = "Nuit (copy)"))
+        assertEquals("Nuit (copie 2)", catalog.copyName("Nuit"))
     }
 
     private fun zipOf(name: String): ByteArray {

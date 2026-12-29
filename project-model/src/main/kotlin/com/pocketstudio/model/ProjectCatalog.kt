@@ -495,12 +495,12 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
      * copy; the name is shortened to keep the word whole within [MAX_NAME] (« … (copie) (copie) » was cut to « (copie) »).
      */
     fun copyName(name: String): String {
-        val names = list().map { it.name }.toSet()
+        val names = list().map { DefaultNames.shown(it.name) }.toSet()
         val base = name.replace(COPY_SUFFIX, "").trimEnd()
         return generateSequence(1) { it + 1 }.map { n ->
             val suffix = if (n == 1) " (copie)" else " (copie $n)"
             shorter(base, MAX_NAME - suffix.length) + suffix
-        }.first { it !in names }
+        }.first { DefaultNames.shown(it) !in names }
     }
 
     /** [name], a [beforeSessionName], or the same with the first free number: the song's name gives way, never the words after it. */

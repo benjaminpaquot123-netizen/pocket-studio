@@ -238,10 +238,15 @@ internal fun RhythmViewModel.copyCellBody(fromKey: String, fromScene: Int, toKey
 /** Owner (2026-11-04): « Vider la case » of a full cell of the Live grid (one undo step). */
 internal fun RhythmViewModel.clearCellBody(key: String, scene: Int) {
     if (project.value.withClearedCell(key, scene) == null) return
+    val before = session.undoTop
+    // Its column's name now: an audio track left empty may lose it.
+    val column = com.pocketstudio.app.live.liveColumnsOf(project.value).firstOrNull { it.key == key }?.name.orEmpty()
     session.edit { q -> q.withClearedCell(key, scene) ?: q }
     AppLog.add("Live : case $key ${Scene.NAMES.getOrElse(scene) { "?" }} vidée")
     if (LiveCells.kindOf(key) == LiveCells.Kind.AUDIO) { pushMixer(); pushAudio() }
     cellChanged(key, scene)
+    // V2-005: said on the Live itself, with its « Annuler ».
+    sayDone(tr("Fait : case vidée (%1\$s, brique %2\$s).", column, Scene.NAMES.getOrElse(scene) { "?" }), before)
 }
 
 /**

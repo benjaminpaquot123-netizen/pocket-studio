@@ -12,7 +12,10 @@ import com.pocketstudio.model.ProjectStore
 import com.pocketstudio.app.rhythm.ClosingSaves
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.PadLive
+import com.pocketstudio.model.i18n.I18n
+import com.pocketstudio.model.i18n.Lang
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -165,6 +168,29 @@ class P34PlayedTakeTest {
         assertEquals(PlayedTakeUi.Ready, back.padLive.played.ui.value)
     }
 
+    /** The phone is full, and the project is closed again before its take is back on the screen: it is only in memory. */
+    @Test
+    fun aTakeNotWrittenIsNotLostWhenItsProjectIsClosedAgainAtOnce() {
+        val vm = open(id)
+        val full = File(app.filesDir, "projects/$id/take")
+        full.deleteRecursively()
+        full.writeText("full")
+        val end = java.util.concurrent.CountDownLatch(1)
+        val recorder = Recorder(frames(vm, 2))
+        vm.padLive.played.sourceForTest = object : ResampleSource by recorder {
+            override fun finish(handle: Long): FloatArray { end.await(); return recorder.finish(handle) }
+        }
+        vm.padLive.played.press()
+        recorder.state = 1
+        waitFor("recording") { vm.padLive.played.ui.value is PlayedTakeUi.Recording }
+        store.clear()
+        page(id)
+        end.countDown()
+        ClosingSaves.awaitIdleBlocking(10_000)
+        Thread.sleep(500)  // what was found is on its way to the screen
+        isBack(open(id))
+    }
+
     // --- S-n10-7 and N-57a-2: what the project just closed did is said --------------------------------------------------
 
     private fun saidAfter(which: String): String {
@@ -213,6 +239,20 @@ class P34PlayedTakeTest {
         assertTrue(saidAfter(project()).contains("Ta prise n'est pas perdue"))
         // Back in its project it is there to see: nothing more to say.
         assertEquals("", saidAfter(id))
+    }
+
+    /** The project's name is said as the rest of the app shows it. */
+    @Test
+    fun theProjectClosedIsNamedInMyLanguage() {
+        ProjectStore(File(app.filesDir, "projects")).save(id, PadLive.newProject().copy(name = "Nouveau projet").sanitized())
+        I18n.lang = Lang.EN
+        try {
+            record(open(id))
+            val said = saidAfter(project())
+            assertTrue(said, said.contains(DefaultNames.shown("Nouveau projet")) && "Nouveau projet" !in said)
+        } finally {
+            I18n.lang = Lang.FR
+        }
     }
 
     /** Witness: nothing was playing, nothing is said. */

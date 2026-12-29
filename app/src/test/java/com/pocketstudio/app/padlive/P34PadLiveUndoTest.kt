@@ -26,6 +26,7 @@ import com.pocketstudio.model.ProjectStore
 import com.pocketstudio.model.addAudioTrack
 import com.pocketstudio.model.withPadsTrack
 import com.pocketstudio.ui.PocketStudioTheme
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -275,5 +276,20 @@ class P34PadLiveUndoTest {
         vm.dismissPerformance()
         androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
         assertNull(offered(again("p34-closed"), "p34-closed"))
+    }
+
+    /** Closed with ✕ once its project was opened again, the app still running. */
+    @Test
+    fun aPerfClosedInItsProjectOpenedAgainDoesNotComeBack() {
+        val id = "p34-reopened"
+        val first = perf(id)
+        repeat(20) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50)); Thread.sleep(5) }
+        ClosingSaves.awaitIdleBlocking(10_000)
+        first.viewModelScope.cancel()
+        CurrentProject.set(app, id)
+        assertNotNull("offered again", offered(RhythmViewModel(app), id))
+        KeptPerf.forget(id)  // its ✕
+        androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+        assertNull(offered(again(id), id))
     }
 }

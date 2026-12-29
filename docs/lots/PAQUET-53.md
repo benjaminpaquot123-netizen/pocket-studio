@@ -165,3 +165,14 @@ Tampon rouge poussé sur `eq/porte/paquet-53b/filtres`. 548 classes, 3423 tests 
 - `prevol-controles` : un premier passage coupé par mon délai de 580 s, sans verdict ; relancé, avec `rejeux-1`, pour donner une liste entière.
 - Suite : `prevol-controles` **vert** (625 s), `rejeux-1` **vert** (2730 s). Sur `92f40c1d25`, `filtres` est donc le seul morceau rouge ; `traces` n'est pas joué, il attend `filtres`.
 - État : arrêté là, aucune CI lancée. Reprise : le lot de réparation des 4 tests et de la capture entre dans `eq/paquet-53b` par la porte large, puis tous les morceaux se rejouent (le code change), `filtres` d'abord ; `traces` et `prevol-controles` en dernier. Dette du juge à recompter à ce moment (dernier compte fait à 17 lots, § 9 et suivants).
+
+### Pour refaire les deux échecs capricieux
+
+Relevé des horodatages des rapports JUnit de `filtres` (548 classes, une seule JVM : `maxParallelForks` ne vaut que pour les sièges, pas de `forkEvery` dans `app/build.gradle.kts`). Les classes, dans l'ordre joué :
+
+- `C18t24ParcoursTest` : 100e classe jouée. Juste avant : `C18t75InstrumentPanelTest`, `C18t76bInstrumentsTest`, `C18tN10InstrumentsTest`, `C18t07CreationsTest` (16,6 s), `C18t07StockagePleinTest` (17,2 s). La classe a duré 17,1 s : le test a épuisé son attente de 15 s.
+- `C18t49AllerVoirTest` : 239e classe jouée. Juste avant : `C18t42AnnulerTest`, `C18t42LisibleTest`, `C18t42MorceauTest`, `C18t46MoveAndUndoTest`, `C18t46RetouchBarsTest`. La classe a duré 7,7 s.
+- Limite : je n'ai que ces cinq voisines. La liste complète des classes d'avant n'a pas été gardée (rapports écrasés par `rejeux-1`). Rejouer les cinq voisines peut ne pas suffire ; le chemin sûr est le morceau entier : `bash scripts/bench/entree-paquet.sh --morceau filtres eq/paquet-53b` (environ 1750 s), puis copier `app/build/test-results/testDebugUnitTest/` avant tout autre Gradle.
+- Piste, non vérifiée : `C18t07StockagePleinTest` précède immédiatement `C18t24ParcoursTest`, et les deux touchent au stockage.
+- `traces` : pas jouable, `entree-paquet.sh:851` exige `filtres` vert sur ce code. Ses éventuels rouges restent donc inconnus.
+- Autres rouges à prévoir en CI complète, mesurés sur l'essai `df090a5f7e` (même étage, § des hérités), absents de `filtres` : `CountWordsTest`, `Tour7MixEntryAboveGuideTest#phoneAt100`, `L22PadLiveTempoTest#theFirstLoopOnAPad…`. Attendu rouge mais non joué : `I18nCatalogTest#noTranslationIsLeftUnused`.

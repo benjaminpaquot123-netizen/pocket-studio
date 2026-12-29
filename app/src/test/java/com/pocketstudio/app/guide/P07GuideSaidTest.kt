@@ -12,8 +12,13 @@ import com.pocketstudio.model.PadSample
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.guide.GuideLibrary
+import com.pocketstudio.model.guide.GuideLevels
+import com.pocketstudio.model.guide.GuideMeasures
+import com.pocketstudio.model.guide.GuideRoles
+import com.pocketstudio.model.guide.GuideSignatures
 import com.pocketstudio.model.guide.GuideStart
 import com.pocketstudio.model.guide.GuideStatus
+import com.pocketstudio.model.guide.guideTracks
 import com.pocketstudio.model.track
 import com.pocketstudio.model.withTrack
 import com.pocketstudio.ui.PocketStudioTheme
@@ -60,10 +65,10 @@ class P07GuideSaidTest {
 
     private lateinit var vm: RhythmViewModel
 
-    private fun guideOn(p: Project): GuideViewModel {
+    private fun guideOn(p: Project, measurer: (suspend (Project) -> GuideMeasures?)? = null): GuideViewModel {
         File(app.filesDir, "projects").deleteRecursively()
         vm = RhythmViewModel(app).also { it.session.edit { p } }
-        return GuideViewModel(vm.session, scope, said = { said += it })
+        return GuideViewModel(vm.session, scope, measurer = measurer, said = { said += it })
             .also { g -> await("analysis") { !g.ui.value.loading && g.ui.value.cards.isNotEmpty() } }
     }
 
@@ -129,5 +134,27 @@ class P07GuideSaidTest {
         idle(1_500)
         assertEquals("$said", 1, said.size)
         assertEquals(1, guide.edits)
+    }
+
+    /** V2-386, read again: a track still away after « Placer »: not said done, the next touch is asked for; « Ça sonne déjà juste » ends it. */
+    @Test
+    fun placingThatLeavesATrackAwayAsksForOneMoreTouch() {
+        val p = song("jump_up")
+        val tracks = p.guideTracks()
+        val kick = tracks.first { it.role == GuideRoles.KICK }.key
+        val pad = tracks.first { it.name == "Nappe" }
+        val start = p.mixer.channels[pad.channel].volume
+        val guide = guideOn(p) { q ->
+            val heard = -5f + GuideLevels.faderDb(q.mixer.channels[pad.channel].volume) - GuideLevels.faderDb(start)
+            GuideMeasures(at = 1L, tracks = mapOf(kick to -10f, pad.key to heard), signature = GuideSignatures.sound(q))
+        }
+        guide.apply("mix.balance", "balance")
+        await("placed and measured again") { said.isNotEmpty() && guide.measureCount == 2 && guide.ui.value.measured }
+        assertEquals(GuideStatus.TODO, guide.ui.value.cards["mix.balance"]?.status)
+        assertEquals(listOf("Les pistes se rapprochent de leur place. Touche encore « Placer chaque piste pour moi » pour finir."), said)
+        guide.apply("mix.balance", "keep")
+        await("kept") { guide.ui.value.cards["mix.balance"]?.status == GuideStatus.DONE }
+        assertEquals("$said", 2, said.size)
+        assertEquals("C'est fait : Ça sonne déjà juste.", said.last())
     }
 }

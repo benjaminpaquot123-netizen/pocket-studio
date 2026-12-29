@@ -70,6 +70,19 @@ class P07GuideCardsTest {
         assertNull(GuideAnalyzer.analyze(GuideActions.apply(flat, "mix.balance", "keep", 1000L)).fact("mix.faders_flat"))
     }
 
+    /** Read again: the step still open after « Placer », « Ça sonne déjà juste » ends it (its touch did nothing). */
+    @Test
+    fun keepingTheVolumesEndsTheStepStillOpenAfterPlacing() {
+        val once = GuideActions.apply(padOver(10f), "mix.balance", "balance", 1000L)
+        assertFalse(GuideAnalyzer.analyze(once).status("mix.balance")!!.status.done)
+        val kept = GuideActions.apply(once, "mix.balance", "keep", 2000L)
+        val r = GuideAnalyzer.analyze(kept)
+        assertTrue(r.status("mix.balance")!!.status.done)
+        assertNull(r.fact("mix.levels"))
+        assertEquals("the faders stay", once.mixer, kept.mixer)
+        assertTrue("a second touch is no new change", GuideActions.apply(kept, "mix.balance", "keep", 3000L) === kept)
+    }
+
     /** A fader at its end cannot come closer: the step is not held open for ever. */
     @Test
     fun aTrackTheFaderCannotBringBackDoesNotHoldTheStep() {
@@ -125,6 +138,16 @@ class P07GuideCardsTest {
         for (t in listOf(alert.titleFor(true), alert.whyFor(true)) + alert.proposals.flatMap { listOf(it.labelFor(true), it.whyFor(true)) }) assertNull(t, technical.find(t))
     }
 
+    /** Read again: a Drop no louder than the Break is not said « à peine plus fort ». */
+    @Test
+    fun aDropNoLouderThanTheCalmPartIsSaidSo() {
+        val peak = GuideSection.Kind.PEAK.name
+        val brk = GuideSection.Kind.BREAK.name
+        fun said(peakLufs: Float) = GuideAnalyzer.analyze(measured(jump, sections = mapOf(peak to peakLufs, brk to -10f)), simple = true).fact("loudness.contrast")!!.text
+        for (l in listOf(-10f, -12f)) assertTrue(said(l), said(l).endsWith(" : pas plus fort que la partie calme."))
+        assertTrue(said(-8f), said(-8f).endsWith(" : à peine plus fort que la partie calme."))
+    }
+
     // --- V2-390 ---
 
     @Test
@@ -153,6 +176,16 @@ class P07GuideCardsTest {
         assertEquals("On n'entend presque plus « Nappe ».", tip.text)
         assertEquals("Lui rendre son volume", tip.fix)
         assertEquals(jump.mixer.channels[pad.channel].volume, MixTips.apply(low, tip).mixer.channels[pad.channel].volume, 0.001f)
+    }
+
+    /** Read again: the same words once the Guide has measured the song. */
+    @Test
+    fun aTrackLoweredToMinusFiftyIsSaidNearlySilentOnceMeasuredToo() {
+        val pad = jump.guideTracks().first { it.name == "Nappe" }
+        val kick = jump.guideTracks().first { it.role == GuideRoles.KICK }.key
+        val low = measured(at(jump, pad.channel, GuideLevels.faderOf(-50f)), mapOf(kick to -10f, pad.key to -60f))
+        assertNotNull("measured, and away", GuideFacts.of(low).list.firstOrNull { it.id == "mix.levels" })
+        assertEquals(listOf("On n'entend presque plus « Nappe »."), MixTips.of(low).map { it.text })
     }
 
     @Test

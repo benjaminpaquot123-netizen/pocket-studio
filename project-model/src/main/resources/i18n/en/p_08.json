@@ -1,1 +1,4 @@
-{}
+{
+  "Ta prise a changé la force de ce qui était déjà dans la grille.": "Your take changed how hard the hits already in the grid play.",
+  "La boucle est pleine (%d notes), et des notes cachées après sa fin comptent aussi : allonge la boucle pour les voir et les effacer.": "The loop is full (%d notes), and notes hidden past its end count too: make the loop longer to see them and delete them."
+}

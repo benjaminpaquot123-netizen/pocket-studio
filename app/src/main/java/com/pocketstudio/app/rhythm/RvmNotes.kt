@@ -47,10 +47,24 @@ internal fun RhythmViewModel.addNoteBody(note: Note) {
 internal fun RhythmViewModel.refusedFull(added: List<Note>): Boolean {
     val p = project.value
     if (com.pocketstudio.model.Freeze.isFrozen(p, track) || p.track(track).notes.hasRoomFor(added)) return false
-    if (_recording.value) takeDropped { "clip full: ${added.size} notes not added" }
-    else _notice.value = tr("La boucle est pleine (%d notes) : efface des notes pour en ajouter.", NoteClip.MAX_NOTES)
+    val clip = p.track(track).notes
+    if (_recording.value) takeFull(clip, "${added.size} notes") else _notice.value = fullWords(clip.hidden.isNotEmpty())
     return true
 }
+
+/** A loop is full: S-91-6, when notes it hides ([hidden]) count too, they are said (what is seen is not 512 notes). */
+internal fun fullWords(hidden: Boolean): String =
+    if (hidden) tr("La boucle est pleine (%d notes), et des notes cachées après sa fin comptent aussi : allonge la boucle pour les voir et les effacer.", NoteClip.MAX_NOTES)
+    else tr("La boucle est pleine (%d notes) : efface des notes pour en ajouter.", NoteClip.MAX_NOTES)
+
+/** [what] had no room in [clip] during a take. S-91-9: once in its report for sure, however much was left out before it: the take's end says it. */
+internal fun RhythmViewModel.takeFull(clip: NoteClip, what: String) {
+    val why = "$what: clip full" + if (clip.hidden.isEmpty()) "" else HIDDEN_COUNT
+    if (_noteTake.value != null && _recording.value && takeDrops.none { "clip full" in it }) takeDrops += why else takeDropped { why }
+}
+
+/** In a take's report: the full loop hides some of its notes. */
+internal const val HIDDEN_COUNT = " (hidden notes)"
 
 internal fun RhythmViewModel.removeNoteBody(note: Note) = editNotes { it.remove(note) }
 

@@ -1,1 +1,4 @@
-{}
+{
+  "Ta prise a changé la force de ce qui était déjà dans la grille.": "तुम्हारे टेक ने ग्रिड में पहले से मौजूद चीज़ों की ताकत बदल दी।",
+  "La boucle est pleine (%d notes), et des notes cachées après sa fin comptent aussi : allonge la boucle pour les voir et les effacer.": "लूप भर गया है (%d नोट), और उसके अंत के बाद छिपे नोट भी गिने जाते हैं: उन्हें देखने और मिटाने के लिए लूप लंबा करो।"
+}

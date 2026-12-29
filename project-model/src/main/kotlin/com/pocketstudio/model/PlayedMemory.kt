@@ -32,6 +32,14 @@ class PlayedMemory(val capacity: Int = 2048) {
     /** Keys up on their track (as the app names them) that the sustain pedal still holds: their notes end with it. */
     val pedalled = HashSet<Long>()
 
+    /** Where each key was last pressed, on the clock of [epoch] (NaN: not on this one, or its note is written). */
+    val downAt = DoubleArray(128) { Double.NaN }
+
+    /** What was played on tracks that are gone, by the track itself (its number may come back on another one). */
+    private class Aside(val owner: Any, val events: List<Event>)
+    private class Event(val pitch: Int, val velocity: Float, val start: Double, val end: Double, val line: Double, val epoch: Int, val playing: Boolean)
+    private val aside = ArrayList<Aside>()
+
     /** The clock the next events count on; see [newEpoch]. */
     var epoch = 0
         private set
@@ -44,6 +52,7 @@ class PlayedMemory(val capacity: Int = 2048) {
     fun newEpoch(playing: Boolean, at: Double = Double.NaN) {
         epoch++
         epochPlaying = playing
+        downAt.fill(Double.NaN)
         // Keys held across the change end there (their end is unknown on the new clock).
         for (i in 0 until count) {
             val k = slot(i)
@@ -63,12 +72,42 @@ class PlayedMemory(val capacity: Int = 2048) {
     val lastAt: Double get() = if (isEmptyNow) Double.NaN else start[slot(count - 1)]
 
     /** Forgets the [keys], the [pads], or both; the others stay, in their order. */
-    fun clear(keys: Boolean = true, pads: Boolean = true) = drop { k -> if (kind[k] == NOTE) keys else pads }
+    fun clear(keys: Boolean = true, pads: Boolean = true) {
+        if (keys) aside.clear()
+        drop { k -> if (kind[k] == NOTE) keys else pads }
+    }
 
-    /** Forgets the notes of instrument track [id] (deleted: its number may come back on a new one). True when other notes are left. */
-    fun forgetTrack(id: Int): Boolean {
+    /**
+     * Forgets the notes of instrument track [id] (deleted: its number may come back on a new one); those of [owner], the
+     * track itself, are put aside for [giveBack]. True when other notes are left.
+     */
+    fun forgetTrack(id: Int, owner: Any? = null): Boolean {
+        val its = if (owner == null) emptyList() else (0 until count).map { slot(it) }.filter { kind[it] == NOTE && track[it] == id }.map { k ->
+            Event(pitch[k], velocity[k], start[k], if (end[k].isNaN()) start[k] + MIN_NOTE_STEPS else end[k], lineOf[k], epochOf[k], playingOf[k])
+        }
+        if (owner != null && its.isNotEmpty()) {
+            aside += Aside(owner, its)
+            if (aside.size > MAX_ASIDE) aside.removeAt(0)
+        }
         drop { k -> kind[k] == NOTE && track[k] == id }
         return (0 until count).any { kind[slot(it)] == NOTE }
+    }
+
+    /** Track [id] is back and it is [owner], the very one that had gone: its notes too, in the order they were played. True when there were some. */
+    fun giveBack(id: Int, owner: Any): Boolean {
+        val its = aside.filter { it.owner === owner }
+        if (its.isEmpty()) return false
+        aside.removeAll(its)
+        // Every event is written again, oldest first: the ring keeps the last ones when there are too many.
+        class Kept(val kind: Byte, val track: Int, val event: Event)
+        val now = (0 until count).map { slot(it) }.map { k ->
+            Kept(kind[k], track[k], Event(pitch[k], velocity[k], start[k], end[k], lineOf[k], epochOf[k], playingOf[k]))
+        }
+        val all = (its.flatMap { a -> a.events.map { Kept(NOTE, id, it) } } + now).sortedWith(compareBy({ it.event.epoch }, { it.event.start }))
+        head = 0
+        count = 0
+        all.forEach { it.event.let { e -> push(it.kind, it.track, e.pitch, e.velocity, e.start, e.end, e.line, e.epoch, e.playing) } }
+        return true
     }
 
     private inline fun drop(gone: (Int) -> Boolean) {
@@ -95,7 +134,7 @@ class PlayedMemory(val capacity: Int = 2048) {
 
     private fun slot(i: Int): Int = Math.floorMod(head - count + i, capacity)
 
-    private fun push(k: Byte, t: Int, p: Int, v: Float, at: Double, until: Double, line: Double) {
+    private fun push(k: Byte, t: Int, p: Int, v: Float, at: Double, until: Double, line: Double, on: Int = epoch, playing: Boolean = epochPlaying) {
         kind[head] = k
         track[head] = t
         pitch[head] = p
@@ -103,8 +142,8 @@ class PlayedMemory(val capacity: Int = 2048) {
         start[head] = at
         end[head] = until
         lineOf[head] = line
-        epochOf[head] = epoch
-        playingOf[head] = epochPlaying
+        epochOf[head] = on
+        playingOf[head] = playing
         head = (head + 1) % capacity
         if (count < capacity) count++
     }
@@ -141,6 +180,7 @@ class PlayedMemory(val capacity: Int = 2048) {
      * the bar of its first event to the bar of its last. On the wall clock (stopped) the bars are
      * the player's own: the first note starts the first bar. Played over more than [bars] bars, the
      * oldest notes leave, never the last ones. Keys still held end at [now].
+     * S-prises-2: a key or a pad tried alone long after (or on another clock) does not hide what was played before it.
      */
     data class Capture(val notes: List<KeptNote>, val hits: List<KeptHit>, val firstBar: Int, val bars: Int, val playing: Boolean) {
         val isEmpty: Boolean get() = notes.isEmpty() && hits.isEmpty()
@@ -151,15 +191,17 @@ class PlayedMemory(val capacity: Int = 2048) {
         @Suppress("NAME_SHADOWING") val bars = bars.coerceAtLeast(1)
         val bar = stepsPerBar.coerceAtLeast(1).toDouble()
         fun wanted(k: Int) = if (kind[k] == NOTE) keys else pads
-        val lastOne = (count - 1 downTo 0).firstOrNull { wanted(slot(it)) }?.let { slot(it) }
-            ?: return Capture(emptyList(), emptyList(), 0, 0, epochPlaying)
-        val clock = epochOf[lastOne]
+        val events = (0 until count).map { slot(it) }.filter { wanted(it) }
+        if (events.isEmpty()) return Capture(emptyList(), emptyList(), 0, 0, epochPlaying)
+        fun firstLineOf(last: Int) = (floor(start[last] / bar) - (bars - 1)) * bar
+        fun with(k: Int, last: Int) = epochOf[k] == epochOf[last] && start[k] <= start[last] &&
+            if (playingOf[last]) start[k] >= firstLineOf(last) - EARLY_STEPS else start[k] > start[last] - bars * bar
+        // Only neighbours can be together: the events are in the order they were played.
+        val lastOne = events.indices.reversed().firstOrNull { it > 0 && with(events[it - 1], events[it]) }?.let { events[it] } ?: events.last()
         val onMusic = playingOf[lastOne]
         val last = start[lastOne]
         // On the transport: the bar of the last event and the ones before it, up to [bars] in all.
-        val firstLine = (floor(last / bar) - (bars - 1)) * bar
-        fun recent(at: Double) = at <= last && if (onMusic) at >= firstLine - EARLY_STEPS else at > last - bars * bar
-        fun taken(k: Int) = epochOf[k] == clock && recent(start[k]) && wanted(k)
+        fun taken(k: Int) = with(k, lastOne) && wanted(k)
         var first = last
         for (i in 0 until count) {
             val k = slot(i)
@@ -194,6 +236,8 @@ class PlayedMemory(val capacity: Int = 2048) {
         const val EARLY_STEPS = 0.5
         /** Bars kept by « Garder ce que je viens de jouer ». */
         const val BARS = 8
+        /** Gone tracks whose notes are put aside. */
+        private const val MAX_ASIDE = 8
     }
 }
 
@@ -219,9 +263,9 @@ fun NoteClip.withCaptured(capture: PlayedMemory.Capture, id: Int, stepsPerBar: I
     val loopBars = (steps / bar).coerceAtLeast(1)
     val shift = if (capture.playing) Math.floorMod(firstBar, loopBars) * bar else 0
     val ticks = steps * NoteClip.TICKS_PER_STEP
-    // Never more than the clip can take: past it the clean-up would drop notes already there.
+    // Never more than the clip can take (the last ones played): past it the clean-up would drop notes already there.
     val room = (NoteClip.MAX_NOTES - notes.size - hidden.size).coerceAtLeast(0)
-    val added = mine.take(room).map { n ->
+    val added = mine.takeLast(room).map { n ->
         val start = Math.floorMod(((n.start + shift) * NoteClip.TICKS_PER_STEP).roundToInt(), ticks)
         Note(start, (n.length * NoteClip.TICKS_PER_STEP).roundToInt().coerceIn(1, NoteClip.MAX_TICKS), n.pitch, n.velocity)
     }

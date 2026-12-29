@@ -28,28 +28,32 @@ internal fun RhythmViewModel.writeNoteOff(pitch: Int) {
     val ticks = clipTicks(id, scene)
     val step = NoteClip.TICKS_PER_STEP
     // Released after a part change into another scene: held to its loop's end.
-    val end = recordAt(LiveSlots.INST + id) { clipTicks(id, it) }?.let { (s, t) -> if (s == scene) t else ticks } ?: start + step
+    val up = recordAt(LiveSlots.INST + id) { clipTicks(id, it) }
+    val end = up?.let { (s, t) -> if (s == scene) t else ticks } ?: start + step
+    // C18-remix-46: held a whole turn of the loop or more: the place alone would only give what is past it.
+    val turned = up?.first == scene && playedClock() - played.downAt[pitch] >= ticks.toDouble() / step
+    played.downAt[pitch] = Double.NaN
     // Kept where it was played (« Remettre en rythme » puts it on the sixteenths afterwards,
     // without losing that); the length too (at least half a sixteenth). The same key played
     // again on a later pass of the loop (within half a sixteenth) replaces the one before.
     val at = Math.floorMod(start, ticks)
-    val length = maxOf(step / 2, Math.floorMod(end - start, ticks).let { if (it == 0 && end != start) ticks else it })
+    val length = if (turned) ticks else maxOf(step / 2, Math.floorMod(end - start, ticks).let { if (it == 0 && end != start) ticks else it })
     // As the clean-up of the clip leaves it: « Refaire » finds it again by what it is.
     val note = Note(at, minOf(length, NoteClip.MAX_TICKS), pitch, velocity.coerceIn(0.05f, 1f))
     val near = { n: Note -> n.pitch == pitch && kotlin.math.abs(n.playedStart - at).let { d -> minOf(d, ticks - d) } < step / 2 }
     // C18-rythme-39: a full loop keeps every note it has; the one played is left out (nothing is said while a take runs).
     val clip = project.value.sceneView(scene).track(id).notes
     if (clip.room == 0 && clip.notes.none(near)) {
-        takeDropped { "key $pitch: clip full" }
+        takeFull(clip, "key $pitch")
         return
     }
+    val gone = clip.notes.filter(near)
     // Notes there before the take that this one replaces: kept aside for « Refaire » (not the take's own).
     if (_noteTake.value != null) {
         val key = scene to id
         val mine = takeNotes[key].orEmpty()
-        val replaced = project.value.sceneView(scene).track(id).notes.notes.filter { near(it) && it !in mine }
+        val replaced = gone.filter { it !in mine }
         if (replaced.isNotEmpty()) takeReplaced[key] = takeReplaced[key].orEmpty() + replaced
-        val gone = project.value.sceneView(scene).track(id).notes.notes.filter(near)
         takeGestures += TakeGesture.Key(scene, id, note, gone, replaced)
     }
     session.editQuietly { p ->
@@ -58,6 +62,6 @@ internal fun RhythmViewModel.writeNoteOff(pitch: Int) {
             q.withTrack(t.copy(notes = t.notes.copy(notes = t.notes.notes.filterNot(near) + note).sanitized()))
         }
     }
-    noteTaken(scene, id, note)
+    noteTaken(scene, id, note, gone)
     if (playsNow(LiveSlots.INST + id, scene)) pushNotesNow(project.value.sceneView(scene).track(id).notes, id)
 }

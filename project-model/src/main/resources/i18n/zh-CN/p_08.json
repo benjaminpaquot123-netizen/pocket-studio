@@ -1,1 +1,4 @@
-{}
+{
+  "Ta prise a changé la force de ce qui était déjà dans la grille.": "这次录音改变了网格里已有打击的力度。",
+  "La boucle est pleine (%d notes), et des notes cachées après sa fin comptent aussi : allonge la boucle pour les voir et les effacer.": "循环已满（%d 个音符），结尾之后隐藏的音符也算在内：把循环拉长，就能看到并删除它们。"
+}

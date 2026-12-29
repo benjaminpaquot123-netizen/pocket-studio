@@ -1,1 +1,4 @@
-{}
+{
+  "Ta prise a changé la force de ce qui était déjà dans la grille.": "이번 테이크로 그리드에 이미 있던 것의 세기가 바뀌었어요.",
+  "La boucle est pleine (%d notes), et des notes cachées après sa fin comptent aussi : allonge la boucle pour les voir et les effacer.": "루프가 가득 찼어요(노트 %d개). 끝 뒤에 숨은 노트도 포함돼요. 루프를 늘리면 보고 지울 수 있어요."
+}

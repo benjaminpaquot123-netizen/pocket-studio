@@ -1,1 +1,4 @@
-{}
+{
+  "Ta prise a changé la force de ce qui était déjà dans la grille.": "Kaydın, ızgarada zaten olanların gücünü değiştirdi.",
+  "La boucle est pleine (%d notes), et des notes cachées après sa fin comptent aussi : allonge la boucle pour les voir et les effacer.": "Döngü dolu (%d nota) ve sonundan sonra gizli kalan notalar da sayılıyor: onları görüp silmek için döngüyü uzat."
+}

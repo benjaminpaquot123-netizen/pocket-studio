@@ -113,7 +113,9 @@ internal fun RhythmViewModel.takeEnded(before: Project?) {
     AppLog.add(report)
     // C18-rythme-S06: a note that had no room in a full loop is said, once the take is over.
     val full = takeDrops.any { "clip full" in it }
-    if (full) _notice.value = tr("La boucle est pleine (%d notes) : efface des notes pour en ajouter.", com.pocketstudio.model.NoteClip.MAX_NOTES)
+    if (full) _notice.value = fullWords(takeDrops.any { HIDDEN_COUNT in it })
+    // S-80-7: a hit played again where one was: only its strength shows it.
+    else if (takeChangedStrength()) _notice.value = tr("Ta prise a changé la force de ce qui était déjà dans la grille.")
     if (notes == 0 && takeHitCount() == 0 && !moves) {
         // Nothing played: no card to answer, a short line where the take was (not a window).
         _noteTake.value = null
@@ -139,6 +141,13 @@ internal fun RhythmViewModel.takeEnded(before: Project?) {
 /** C18-remix-41: the hits the take wrote, those played again over hits already there too (their strength is the take's). */
 internal fun RhythmViewModel.takeHitCount(): Int = takeHits.size + takeReplacedHits.size
 
+/** The take played a hit again with another strength than the one it found there. */
+private fun RhythmViewModel.takeChangedStrength(): Boolean = takeReplacedHits.any { (where, old) ->
+    val (scene, lane, step) = where
+    val now = if (scene in project.value.allScenes.indices) project.value.sceneView(scene).drums.lanes.getOrNull(lane)?.hits?.get(step) else null
+    now != null && now.velocity != old.velocity
+}
+
 /** The tracks of [p] on screen, as [trackLives] names them (the first one, hidden, is not there). */
 internal fun RhythmViewModel.trackKeys(p: Project): Set<String> =
     p.instrumentTracks.filterNot { it.id == 0 && p.firstTrackDeleted }.map { TrackLives.instrument(it.id) }.toSet() +
@@ -150,16 +159,25 @@ internal fun RhythmViewModel.stillThere(key: String, life: Long): Boolean = trac
 /** The tracks of [before] that are no longer there (↶, ↷, a version put back). */
 internal fun RhythmViewModel.forgetGoneTracks(before: Project) {
     val left = project.value.instrumentTracks.map { it.id }
-    before.instrumentTracks.forEach { if (it.id !in left) forgetPlayedOn(it.id) }
+    before.instrumentTracks.forEach { if (it.id !in left) forgetPlayedOn(it.id, before.ownerOf(it.id)) }
+    // S-80-5: the very track that had gone is back: what was played on it can be kept again.
+    val there = before.instrumentTracks.map { it.id }
+    project.value.tracks.forEach { t ->
+        if (t.id !in there && played.giveBack(t.id, t)) nowToKeep(keys = true, pads = _canKeepPads.value)
+    }
     trackLives.moved(trackKeys(before), trackKeys(project.value))
 }
+
+/** Whose the notes played on track [id] are: the track itself, not its number (null: the first one, only ever emptied). */
+private fun Project.ownerOf(id: Int): Any? = tracks.firstOrNull { it.id == id }
 
 /**
  * Track [id] goes: its number may come back on a new track, so nothing played on it is kept for later
  * (« Garder », and the take's « Refaire » or « Enlever »). The take keeps what it wrote elsewhere.
+ * What [owner] had played on it is only put aside: ↶ ↷ may bring that very track back ([forgetGoneTracks]).
  */
-internal fun RhythmViewModel.forgetPlayedOn(id: Int) {
-    nowToKeep(keys = played.forgetTrack(id) && _canKeepKeys.value, pads = _canKeepPads.value)
+internal fun RhythmViewModel.forgetPlayedOn(id: Int, owner: Any? = project.value.ownerOf(id)) {
+    nowToKeep(keys = played.forgetTrack(id, owner) && _canKeepKeys.value, pads = _canKeepPads.value)
     heldNotes.values.removeAll { it.track == id }
     takeReplaced.keys.removeAll { it.second == id }
     takeGestures.removeAll { it is TakeGesture.Key && it.id == id }

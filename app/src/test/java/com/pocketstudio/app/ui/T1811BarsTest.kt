@@ -110,6 +110,19 @@ class T1811BarsTest {
         assertTrue("one touch turns it off", soloedTracks(h.vm.project.value).isEmpty())
     }
 
+    /** V2-004: « « Plus » est au même endroit dans tous les onglets. » */
+    @Test
+    fun plusKeepsItsPlaceInEveryTab() {
+        h.start(simple = true) { songWithTracks() }
+        val tabs = shell.nodes().mapNotNull(Tour6Shell::tagOf).filter { it.startsWith("tab_simple_") }.distinct()
+        assertTrue("the tabs: $tabs", tabs.size >= 3)
+        val at = tabs.associateWith { tap(it); bounds("thumb_more") }
+        val lefts = at.values.map { it.left }
+        assertTrue("« Plus » moves from a tab to another: ${at.mapValues { it.value.left }}", lefts.max() - lefts.min() < 1f)
+        val rights = at.values.map { it.right }
+        assertTrue("its end too: ${at.mapValues { it.value.right }}", rights.max() - rights.min() < 1f)
+    }
+
     private fun pads(): List<SemanticsNode> = shell.nodes().filter { Tour6Shell.tagOf(it)?.matches(Regex("pad_\\d+")) == true }
 
     private fun padsWhole(): Boolean {

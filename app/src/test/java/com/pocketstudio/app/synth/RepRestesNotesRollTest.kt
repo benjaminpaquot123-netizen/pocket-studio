@@ -29,6 +29,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.pinch
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
@@ -266,20 +267,36 @@ class RepRestesNotesRollTest {
         assertTrue("a chord: ${said()}", said() != null)
     }
 
-    /** p01a-D2: « « Effacer » ne vide pas toutes mes notes sans que je le sache : une question, ou un message avec « Annuler » bien visible. » */
+    /**
+     * p01a-D2: « « Effacer » ne vide pas toutes mes notes sans que je le sache : une question, ou un message avec « Annuler » bien visible. »
+     * The app says it already, over its top bar (T17-39, RepT17AnnulerRougesTest): the grid does not say it a second time, with a
+     * second « Annuler » that would write the notes into the part shown by then.
+     */
     @Test
-    fun effacerSaysItAndGivesTheNotesBack() {
-        val mine = listOf(Note(0, 2 * t, 72), Note(4 * t, 2 * t, 74))
-        clip = NoteClip(16, mine)
+    fun effacerIsNotSaidTwice() {
+        clip = NoteClip(16, listOf(Note(0, 2 * t, 72), Note(4 * t, 2 * t, 74)))
         roll()
         clickWords("Effacer")
         assertEquals("witness: cleared", 0, clip.notes.size)
-        shot("effacer")
-        assertEquals("Notes effacées : 2", said())
-        compose.onNodeWithTag("said_undo").assertIsDisplayed().performClick()
+        assertEquals(null, said())
+    }
+
+    /** p01a-D1: a touch that writes nothing new (the note is there already) is answered at once, never at a later change. */
+    @Test
+    fun theScalesWordsNeverComeLate() {
+        harmony = cMajor
+        roll()
+        touch(2.5f, 73)
+        val put = clip.notes.single()
+        clip = NoteClip(16, listOf(put.copy(length = 4 * t)))
         idle()
-        assertEquals(mine, clip.notes)
-        assertEquals("nothing more to say", null, said())
+        assertEquals("witness: the first words are over", null, said())
+        touch(put.start / t + 0.5f, 73)
+        assertEquals("witness: nothing new", 1, clip.notes.size)
+        assertTrue("said at once: ${said()}", said() != null)
+        clip = clip.add(Note(12 * t, 2 * t, 72))
+        idle()
+        assertEquals("another change: nothing about the touch before", null, said())
     }
 
     /** p01a-D3: « « Dupliquer » sur une mesure déjà remplie : la copie ne s'empile pas en silence. » */
@@ -319,6 +336,10 @@ class RepRestesNotesRollTest {
         val between = Note(2 * t, 2 * t, 72)
         assertEquals("one voice", false, landsOnOthers(NoteClip(16, passage + after + between), passage.toSet(), copy, null))
         assertEquals("one note", false, landsOnOthers(NoteClip(16, passage + after), setOf(passage[0]), setOf(passage[0].copy(start = 8 * t)), null))
+        // A long note begun before the place still sounds there; one held over both places is under the passage already.
+        assertTrue("onto a held note", landsOnOthers(NoteClip(16, passage + Note(8 * t, 6 * t, 72)), passage.toSet(), passage.map { it.copy(start = it.start + 9 * t) }.toSet(), null))
+        val under = passage.map { it.copy(start = it.start + 2 * t) }
+        assertEquals("one note held under both", false, landsOnOthers(NoteClip(32, under + Note(0, 32 * t, 48)), under.toSet(), under.map { it.copy(start = it.start + 8 * t) }.toSet(), null))
     }
 
     /** p01a-D5: « Pendant le chapitre 5 du tuto, je touche à côté de la case demandée : j'ai une réponse. » */
@@ -338,6 +359,52 @@ class RepRestesNotesRollTest {
         touch(1.5f, 72)
         assertEquals("witness: the dotted chord is written", 3, clip.notes.size)
         assertEquals("the words are over", null, said())
+    }
+
+    /** p01a-D5: a note already written, far from the dotted ones, answers too. */
+    @Test
+    fun aTouchOnAWrittenNoteBesideTheDottedOnesIsAnswered() {
+        hints = listOf(Note(0, 4 * t, 72), Note(0, 4 * t, 76))
+        clip = NoteClip(16, listOf(Note(10 * t, 2 * t, 74)))
+        TutoHints.active = true
+        TutoHints.step = "a"
+        roll()
+        touch(11f, 74)
+        assertEquals("the note stays", 1, clip.notes.size)
+        assertTrue("said: ${said()}", said() != null)
+    }
+
+    /** S-18-2, up and down: rows thinner than the finger's reach: the note goes by one or two rows as well. */
+    @Test
+    @Config(qualifiers = "w411dp-h910dp-port-xhdpi") // the thinnest row is a whole number of pixels
+    fun farOutANoteGoesUpByOneOrTwoRows() {
+        clip = NoteClip(16, listOf(Note(4 * t, 8 * t, 72)))
+        roll()
+        repeat(4) {
+            compose.onNodeWithTag("roll_view", useUnmergedTree = true).performTouchInput {
+                val x = width / 2f
+                pinch(Offset(x, height * 0.1f), Offset(x, height * 0.4f), Offset(x, height * 0.9f), Offset(x, height * 0.6f), 300)
+            }
+            idle()
+        }
+        // The rows pinched thinner, nothing else changed: a touch is still read on the row under the finger.
+        touch(2.5f, 79)
+        assertEquals(listOf(72, 79), clip.notes.map { it.pitch }.sorted())
+        for (rows in 1..2) {
+            clip = NoteClip(16, listOf(Note(4 * t, 8 * t, 72)))
+            idle()
+            val rowPx = bounds("roll_key_72").height
+            assertTrue("witness: a row is thinner than the finger's reach: ${rowPx / density} dp", rowPx / density < 7.5f)
+            val from = at(8f, 72)
+            compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput {
+                down(from)
+                val reach = viewConfiguration.touchSlop + rows * rowPx
+                for (i in 1..12) moveTo(from - Offset(0f, reach * i / 12))
+                up()
+            }
+            idle()
+            assertEquals("$rows row(s)", 72 + rows, clip.notes.single().pitch)
+        }
     }
 
     /** S-18-2: « Piano roll très dézoomé : je peux glisser une note d'un ou deux pas. » */

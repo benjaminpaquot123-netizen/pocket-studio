@@ -106,6 +106,23 @@ class P03CarteTest {
         }
     }
 
+    // V2-306, on a narrow phone (seen on a capture): « 32 bits flottants » took a second line above the chip.
+    @Test
+    @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
+    @Config(qualifiers = "w360dp-h2600dp-xhdpi")
+    fun trackByTrackStaysInPlaceOnANarrowPhone() {
+        card(ExportUi(what = ExportWhat.Song, format = ExportFormat.Wav, fade = ExportFade.Long, songBars = 16))
+        touch("export_advanced")
+        for (limited in listOf(true, false)) for (from in listOf("export_what_Song", "export_what_Loop")) {
+            ui = ui.copy(noLimiter = !limited)
+            touch(from)
+            val before = top("export_what_Stems")
+            touch("export_what_Stems")
+            assertEquals("$from, limiter $limited", before, top("export_what_Stems"), 0.5f)
+            touch("export_what_Stems")
+        }
+    }
+
     // V2-306, no song yet: the tracks last as long as the loop, whose length stays to be chosen.
     @Test
     fun trackByTrackOfALoopKeepsItsLength() {

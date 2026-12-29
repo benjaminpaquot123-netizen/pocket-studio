@@ -1,4 +1,4 @@
-relu : dce5d9df42097c363dd245bb5c69343b077eb166
+relu : ce56fbd03415dddcfe721aada8e421897153bf7e
 
 # Relecture neuve : REP-DECOUPE-APPROOT
 
@@ -52,5 +52,41 @@ Relecture d'un sous-agent neuf, par lecture seule (aucun test joué). Tête relu
 - Petit : « fichiers: » ne nomme pas `docs/audits/ultra/prep-reparations/verifie-fiches.py` (changé par `3f1c9dfd83`), ni les fichiers des 17 lots portés dessous, dont le code n'est pas relu ici.
 - Petit, déjà écrit : la barre du haut se redessine plus souvent, coût non mesuré à part ; un écran mis de côté juste avant la mise à jour rouvre une fois à son état de départ.
 - Petit : `CutSurvivesModeSwitchTest.kt:31`, commentaires qui citent d'anciennes lignes.
+
+## Relecture neuve pour le paquet 53 (2026-12-29)
+Tête relue : `ce56fbd03415dddcfe721aada8e421897153bf7e`.
+
+Compte : 0 bloquant, 0 grave, 3 gênes, 3 détails.
+
+## Ce qui a été vérifié
+1. **Lignes d'AppRoot.kt : rien de perdu, doublé ou changé sans explication.** `AppRoot.kt` du paquet est le même fichier, octet pour octet, que celui d'où part la découpe (`6e72810763`) : aucun des 18 lots ne l'a changé après. Mes scripts (`lines.py`, `pair.py`, `order.py`) replacent les 6 355 lignes non vides hors imports dans les 66 fichiers, par suites de lignes. Écarts, tous expliqués :
+   - 124 lignes « var x by … » écrites en deux (`xState`, puis `by xState`) ;
+   - `rememberPadSoundPicker` devenu `rememberPadFileImport` (sa déclaration et son appel) ;
+   - `tracksUiOf` qui reçoit `shell` (sa déclaration et deux appels) ; « AppTab.Outils -> PlusSpace( » coupé en deux ;
+   - en plus : reprises et poses de noms, `Shell`, en-têtes et appels des morceaux, repères, commentaires, `return guidePill`.
+   - imports : 12 perdus, tous sans usage dans un code identique ; 12 ajoutés, pour les types de `Shell` et les en-têtes.
+   Le script du lot, rejoué ici : identique, 96 morceaux dans l'ordre ; ses cinq fautes plantées sont vues.
+2. **Les 18 lots : rien de perdu.** Comparaison à trois sur tous les fichiers, avec les six bases communes : aucun fichier mélangé, aucune version laissée tomber. Hors `AppRoot*.kt`, la tête est le paquet plus les seuls changements du lot.
+   - `I18n.kt` : seulement `p_01` à `p_40` ajoutés à la liste. `C18t89KeptAcidTest` : seulement le nom de la classe (`AppRootSoundsKt`).
+   - `ArchitectureRulesTest` : noms de fichiers, plus une vérification neuve ; règle non affaiblie. `BoardSongHeadTest` : lit les 66 fichiers.
+   - JSON : 560 fichiers `p_NN.json` (40 fois 14 langues), tous vides (`{}`) : des places réservées, un fichier par petit lot à venir. Tous les JSON se lisent ; les textes chargés sont identiques à ceux du paquet, clé par clé, dans les 14 langues. Deux fichiers n'ont pas les mêmes clés partout (`plurals.json`, `mots_simples.json`) : déjà ainsi dans le paquet.
+   - Le reste : rapport, décisions, relecture, balayage, `approot-identique.py`, `pret.sh`, `verifie-fiches.py` (ses 10 tests passent).
+3. **Signatures : toujours bonnes.** Le code balayé (`6aa4e2f23e`) contenait déjà 17 lots et les `Rvm*.kt` ; dossiers `ui/` et `rhythm/` identiques depuis. Seul REP-RESTES-PLANCHE est arrivé après : 9 fichiers de l'appli, plus `SongSections.kt`. Les fonctions qu'appellent les morceaux (`RemixScreen`, `StemBoardUi`) gardent leur forme ; les autres changements sont internes ou ajoutés avec une valeur par défaut.
+4. **Tests qui lisent la source.** `BoardSongHeadTest`, `RestesAAppRootSongWordTest` et `AppRootZipSenderTest` lisent tous les morceaux et en exigent plus de 50. `ArchitectureRulesTest` et `I18nCatalogTest` nomment les bons fichiers. Aucun autre test ni script ne lit le seul `AppRoot.kt`.
+
+## Constats
+- **Gêne 1, balayage du tuto plus ancien que la tête** (`docs/audits/ultra/rep-decoupe-approot-rapport.md`, ligne « controle: ») : joué sur `6aa4e2f23e`, il n'a pas vu REP-RESTES-PLANCHE :
+  `remix/` (CutScreen, CutShelfStore, PadPick, RemixScreen, StemBoard, StemBoardRouter, StemBoardScreen, WorkshopPieceSheet, WorkshopScreen), `SongSections.kt` et `c18t_49.json` dans 14 langues. Le code du tuto n'a pas bougé et la découpe a été vue entière. « 0 bloqué, 0 grave » vaut donc pour `6aa4e2f23e`, pas pour cette tête. À rejouer sur la tête, ou à écrire tel quel.
+  Même à jour, sa partie écran n'ouvre qu'un chapitre (`tuto:techno:3`, `Tour9TutoSweepScreenTest.kt`) en 5 langues ; ses 1 927 étapes sont jouées sur le projet, sans écran. Il ne prouve rien sur la planche ni la découpe de chanson.
+- **Gêne 2, barre du haut redessinée plus souvent** (`AppRoot.kt:140`, `kept(shell)`, et `AppRootTopBar.kt`) : écrit dans le rapport, coût non mesuré à part. « Sans changement de comportement » est vrai pour l'affichage, pas pour ce travail en plus.
+- **Gêne 3, état d'écran perdu une fois à la mise à jour** (`docs/decisions/rep-decoupe-approot.md`, dernière ligne) : un écran mis de côté par Android juste avant rouvre à son départ. Écrit par le lot ; projets non touchés.
+- **Détail 1** : `CutSurvivesModeSwitchTest.kt:31-32` cite des lignes d'`AppRoot.kt` disparues.
+- **Détail 2** : la ligne « fichiers: » du rapport oublie `docs/audits/ultra/prep-reparations/verifie-fiches.py`.
+- **Détail 3** : `docs/audits/ultra/rep-decoupe-approot-relecture.md:1` dit « relu : dce5d9df42 » : elle ne couvre pas la fusion.
+
+## Ce que cette relecture n'a pas vu
+- Rien n'a été compilé ni joué sur cette tête (sauf deux petits scripts Python) : la compilation est déduite des signatures. Aucune capture regardée.
+- Le fond des 18 lots n'est pas relu, seulement leur présence. Les redessins et les tailles `javap` ne sont pas remesurés.
+- Les deux rouges anciens du rapport (`C18t24ParcoursTest#aZipMadeFromShareSaysTheSoundItLacks`, `Cma89RecordStaysPutTest`) : état sur cette tête inconnu.
 
 Verdict : 0 bloquant, 0 grave

@@ -184,4 +184,15 @@ class T1808AddPartTest {
         val q = vm.project.value
         assertEquals(listOf(32, 1, 32), q.song.indices.map { q.partBars(it) })
     }
+
+    /** V2-055, the same when the part is just as long as its silent voice. */
+    @Test
+    fun aPartJustAsLongAsItsSilentVoiceComesInOnePart() {
+        val clip = AudioClip("voix.wav", "Voix", seconds = 40.0, scene = 1, once = true)
+        val vm = screens.t1808Model(t1808Project(listOf(SongPart(1, bars = 20), SongPart(0))).copy(tempoBpm = 120.0, audioTracks = listOf(AudioTrack(0, "Voix", clip = clip))).sanitized())
+        vm.togglePartTrack(0, SongPart.audio(0))
+        vm.addSongPart(1)
+        val q = vm.project.value
+        assertEquals(listOf(20, 1, 20), q.song.indices.map { q.partBars(it) })
+    }
 }

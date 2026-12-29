@@ -65,6 +65,9 @@ REP-DECOUPE-APPROOT le contient et attend avec lui. Les 17 autres n'attendent pa
 
 ## 6. Ce que l'essai a montré (`df090a5f7e`)
 - Contrôles rapides, les deux parties : verts. Garde transverse : verte, 48 classes, 757 tests, 19 min. `:project-model:test` entier : vert.
+- Classes de `garde-classes.txt` : vertes, 28 classes, 732 tests, 0 rouge, 5 sautés d'origine, 26 min 37. **Le pré-vol de l'essai est donc vert** ;
+  aucun des cinq rouges hérités du tableau n'est dans ses classes, mais la CI complète, elle, les jouera.
+- Relectures neuves reçues le 2026-12-29 : 24, 88, 86, T18-03, T18-04, T18-05, REP-DECOUPE-APPROOT, toutes 0 bloquant, 0 grave (T18-02 en cours).
 - Rouges hérités, joués sur cette tête (22 tests, 5 rouges, 1 sauté) :
 
 | Test | Sur la tête | Ce que dit le journal |

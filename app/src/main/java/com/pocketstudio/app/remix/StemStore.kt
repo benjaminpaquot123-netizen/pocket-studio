@@ -2,6 +2,7 @@ package com.pocketstudio.app.remix
 
 import android.content.Context
 import com.pocketstudio.app.projects.projectCatalog
+import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.ProjectStore
 import com.pocketstudio.model.ShelfHealth
 import com.pocketstudio.separation.Demucs
@@ -92,6 +93,11 @@ object StemStore {
 
     /** The clock of the pins (tests move it). */
     internal var now: () -> Long = System::currentTimeMillis
+
+    /** The tempo and first beat of a drums stem, null when this device cannot tell (a test swaps in a stand-in). Blocking. */
+    internal var tempoOf: (File) -> Pair<Double, Double>? = { drums ->
+        if (!NativeEngine.isNative) null else NativeEngine.analyzeTempo(drums.absolutePath).let { it[0].toDouble() to it[2].toDouble() }
+    }
 
     fun read(dir: File): StemSet? {
         val meta = File(dir, META)

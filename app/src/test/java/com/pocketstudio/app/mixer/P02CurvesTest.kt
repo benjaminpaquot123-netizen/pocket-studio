@@ -64,6 +64,7 @@ class P02CurvesTest {
     private val actions = AutomationActions(
         setPoint = { i, u, v -> lanes = lanes.mapIndexed { k, l -> if (k == i) l.withPoint(u, v, 0) else l } },
         edit = { i, _, t -> lanes = lanes.mapIndexed { k, l -> if (k == i) t(l, Project()) else l } },
+        clear = { i -> lanes = lanes.mapIndexed { k, l -> if (k == i) l.copy(values = emptyList()) else l } },
         setMode = { i, m -> lanes = lanes.mapIndexed { k, l -> if (k == i) l.copy(mode = m) else l } },
     )
 
@@ -99,6 +100,18 @@ class P02CurvesTest {
         assertNotEquals(was, lanes[0].values)
         compose.onNodeWithText(tr("Toute la courbe est lissée. « Annuler » la remet comme avant.")).assertExists()
         assertEquals("the grid moved", before, grid.getUnclippedBoundsInRoot())
+    }
+
+    @Test
+    fun aCurveEmptiedAfterSmoothingIsNoLongerSaidSmoothed() {
+        lanes = listOf(drawn())
+        card()
+        compose.onNodeWithTag("auto_smooth_0").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("auto_smoothed_0", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText(tr("Vider")).performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("auto_smoothed_0", useUnmergedTree = true).assertDoesNotExist()
     }
 
     @Test

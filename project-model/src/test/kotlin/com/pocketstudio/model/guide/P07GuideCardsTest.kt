@@ -75,12 +75,13 @@ class P07GuideCardsTest {
     fun keepingTheVolumesEndsTheStepStillOpenAfterPlacing() {
         val once = GuideActions.apply(padOver(10f), "mix.balance", "balance", 1000L)
         assertFalse(GuideAnalyzer.analyze(once).status("mix.balance")!!.status.done)
-        val kept = GuideActions.apply(once, "mix.balance", "keep", 2000L)
+        fun keep(p: Project, at: Long) = GuideActions.apply(GuideAnalyzer.asShown(p, GuideActions.cardOf(p, "mix.balance")!!), "mix.balance", "keep", at)
+        val kept = keep(once, 2000L)
         val r = GuideAnalyzer.analyze(kept)
         assertTrue(r.status("mix.balance")!!.status.done)
         assertNull(r.fact("mix.levels"))
         assertEquals("the faders stay", once.mixer, kept.mixer)
-        assertTrue("a second touch is no new change", GuideActions.apply(kept, "mix.balance", "keep", 3000L) === kept)
+        assertTrue("a second touch is no new change", keep(kept, 3000L) === kept)
     }
 
     /** A fader at its end cannot come closer: the step is not held open for ever. */

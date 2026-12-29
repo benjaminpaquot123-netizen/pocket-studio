@@ -314,24 +314,34 @@ class GuideViewModel(
     private fun markOf(cardId: String): Any = session.project.value.guide.let { g -> g.statusOf(cardId) to g.history.filter { it.card == cardId && !it.reverted }.map { it.id } }
 
     /** Option [optionId] of [cardId] written in the song; the song changed under it: said, never dropped (C18-tuto-06). */
-    private fun write(cardId: String, optionId: String, done: String, after: (suspend () -> Unit)? = null): Job =
-        editing(
+    private fun write(cardId: String, optionId: String, done: String, after: (suspend () -> Unit)? = null): Job {
+        // Worked out with the choice, not after it: said as soon as the song has it.
+        var words = done
+        return editing(
             cardId, "apply:$optionId",
             after = {
                 doneOn = Done("$cardId/$optionId", report, markOf(cardId))
                 after?.invoke()
             },
-            done = { p -> openedWords(p, cardId, optionId) ?: done }, overtaken = { _notices.tryEmit(changedWords()) },
-        ) { GuideActions.tryApply(it, cardId, optionId, clock()) }
+            done = { words }, overtaken = { _notices.tryEmit(changedWords()) },
+        ) { p ->
+            // V2-386: a step shown still to do takes its choice, even once said done.
+            val shown = GuideActions.cardOf(p, cardId)?.let { com.pocketstudio.model.guide.GuideAnalyzer.asShown(p, it) } ?: p
+            GuideActions.tryApply(shown, cardId, optionId, clock()).let { out ->
+                words = openedWords(out.project, cardId, optionId) ?: done
+                if (out.project === shown) out.copy(project = p) else out
+            }
+        }
+    }
 
     /** Why a choice asked for was not made: the song changed while the Guide listened to it or wrote it. */
     private fun changedWords(): String = tr("Le morceau vient de changer : touche encore une fois ton choix.")
 
     /** V2-386: what is said when the choice leaves its step to do (a track still away from its place): the same touch again. */
-    private suspend fun openedWords(p: Project, cardId: String, optionId: String): String? {
-        val card = cardOf(cardId) ?: return null
+    private fun openedWords(p: Project, cardId: String, optionId: String): String? {
+        val card = GuideActions.cardOf(p, cardId) ?: return null
         val option = GuideActions.optionOf(p, card, optionId) ?: return null
-        if (!withContext(worker) { com.pocketstudio.model.guide.GuideAnalyzer.reopened(p, card) }) return null
+        if (!com.pocketstudio.model.guide.GuideAnalyzer.reopened(p, card)) return null
         return tr("Les pistes se rapprochent de leur place. Touche encore « %s » pour finir.", option.labelFor(report?.simple ?: false))
     }
 
@@ -499,7 +509,7 @@ class GuideViewModel(
 
     /** [edit], followed: [after] once the step is written, [overtaken] when another change passed before it (nothing written). */
     private fun editing(
-        cardId: String, what: String, after: (suspend () -> Unit)? = null, done: (suspend (Project) -> String)? = null, overtaken: () -> Unit = {},
+        cardId: String, what: String, after: (suspend () -> Unit)? = null, done: (() -> String)? = null, overtaken: () -> Unit = {},
         transform: (Project) -> GuideOutcome,
     ): Job =
         scope.launch {
@@ -519,7 +529,7 @@ class GuideViewModel(
             // T17-62: the step passed over for want of anything to change: its problem is said, nothing was done.
             if (out.problem != null) return@launch
             onEdited(now)
-            done?.let { said(it(out.project)) }
+            done?.let { said(it()) }
             edits++
             after?.invoke()
         }

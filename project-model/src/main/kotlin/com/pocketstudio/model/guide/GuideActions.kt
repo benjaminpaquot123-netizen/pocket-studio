@@ -135,7 +135,7 @@ object GuideActions {
         if (action.type == GuideAction.LATER) return GuideOutcome(later(p, card.id, at, parcours))
         // Revue neuve (MOYEN 1): an option that changes nothing on a card already decided from the Guide (a
         // second tap on « Garder » before the panel moves on) is no new change, undo step nor save.
-        if (!action.edits && action.type != GuideAction.REFUSE && !isAlert(card.id) && p.guide.statusOf(card.id) == GuideStatus.DONE && !GuideAnalyzer.reopened(p, card)) return GuideOutcome(p)
+        if (!action.edits && action.type != GuideAction.REFUSE && !isAlert(card.id) && p.guide.statusOf(card.id) == GuideStatus.DONE) return GuideOutcome(p)
         val keys = if (isAlert(card.id)) GuideFacts.of(p).list.firstOrNull { it.id == card.id.removePrefix("alert.") }?.tracks else null
         val edited = if (action.edits) perform(p, card, action, keys) ?: return GuideOutcome(p, tr("Plus de place pour une courbe : le morceau en a déjà 16.")) else p
         if (action.edits && edited == p) return nothingToChange(p, card, option, at, parcours)

@@ -209,9 +209,13 @@ object GuideAnalyzer {
         c.id == BALANCE && state.cards[c.id]?.option == BALANCE_OPTION && facts.fresh != null && !facts.holds("balanced", c.target) &&
             GuideMoves.balance(facts.project) != facts.project
 
-    /** [card] said done in [p] but shown still to do ([stillAway]): a choice made on it now counts. */
+    /** [card] said done in [p] but shown still to do ([stillAway]). */
     fun reopened(p: Project, card: GuideCard): Boolean =
         card.id == BALANCE && p.guide.statusOf(card.id) == GuideStatus.DONE && stillAway(card, GuideFacts.of(p), p.guide)
+
+    /** [p] with [card] still to do when it is shown so ([reopened]): what a choice is made on, or it would be let go as already done. */
+    fun asShown(p: Project, card: GuideCard): Project =
+        if (reopened(p, card)) p.copy(guide = p.guide.copy(cards = p.guide.cards - card.id)) else p
 
     private const val BALANCE = "mix.balance"
     private const val BALANCE_OPTION = "balance"

@@ -307,6 +307,20 @@ class SimuBenjaminTest {
         }, reponses = { PASSER }, police = true)
         println("SIMU « Passer » $nom : hors de l'écran sans défiler à $caches question(s) sur $total ; ✅ ou ❌ hors de l'écran à $non")
         assertTrue("aucune question vue", total > 0)
+        assertEquals("questions sur $total avec « Passer », ✅ ou ❌ coupé, sans défiler", 0 to 0, caches to non)
+    }
+
+    @Test
+    fun p6_isPasserSeenOnASmallScreenInBigText() {
+        RuntimeEnvironment.setFontScale(2f)
+        passerSousLesYeux("petit-grand-texte")
+    }
+
+    @Test
+    @Config(qualifiers = "w392dp-h852dp")
+    fun p6_isPasserSeenOnThePhoneInBigText() {
+        RuntimeEnvironment.setFontScale(2f)
+        passerSousLesYeux("telephone-grand-texte")
     }
 
     @Test fun p6_isPasserSeenOnASmallScreen() = passerSousLesYeux("petit")

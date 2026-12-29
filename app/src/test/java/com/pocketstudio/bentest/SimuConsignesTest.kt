@@ -1,11 +1,8 @@
 package com.pocketstudio.bentest
 
-import com.pocketstudio.ui.PocketStudioTheme
-import com.pocketstudio.app.ui.AppRoot
-import com.pocketstudio.app.learn.LearnLayer
-import androidx.activity.compose.setContent
 import android.graphics.Bitmap
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.SemanticsActions
@@ -17,22 +14,38 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isRoot
-import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
+import com.pocketstudio.app.learn.LearnLayer
 import com.pocketstudio.app.nav.AppHarness
 import com.pocketstudio.app.nav.appViewModelsOfThisTest
 import com.pocketstudio.app.remix.SongInfo
 import com.pocketstudio.app.remix.StemSet
 import com.pocketstudio.app.remix.StemStore
+import com.pocketstudio.app.tuto.PrefsTutoStore
+import com.pocketstudio.app.ui.AppRoot
 import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.SoundLibrary
+import com.pocketstudio.model.instrumentTracks
+import com.pocketstudio.model.tuto.TutoChecks
+import com.pocketstudio.model.tuto.TutoCourse
+import com.pocketstudio.model.tuto.TutoLevel
+import com.pocketstudio.model.tuto.TutoProgress
+import com.pocketstudio.model.tuto.TutoStep
+import com.pocketstudio.model.tuto.TutoTarget
+import com.pocketstudio.ui.PocketStudioTheme
+import java.io.File
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -43,7 +56,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.io.File
 
 /**
  * BENTEST-SIMU, phase C: the rewritten instructions, followed to the letter in the real BenStudio (its AppRoot, no sound
@@ -275,13 +287,21 @@ class SimuConsignesTest {
         repeat(3) { Thread.sleep(300); poser() }
         photo("c-CMA-11-$nom-phrases")
         bornes("CMA-11 $nom", "cut_")
-        val arrivee = voit("TES BOUTS")
+        // What the sentence promises on arrival, no scroll: the three ways out, whole.
+        for (envoi in listOf("Sur un pad", "Dans le morceau", "Dans le Live")) assertTrue("« $envoi » sans le chercher ; vu : ${lu()}", voit(envoi))
+        dit("CMA-11", "Phrases", "Sur un pad", "Dans le morceau", "Dans le Live", "↓ … autres")
+        assertTrue("« Tes bouts » n'est promis que s'il est là", voit("TES BOUTS") || "« Tes bouts »" !in texteDe("CMA-11"))
         val pastille = boutons("↓").isNotEmpty()
+        println("SIMU CMA-11 $nom : « Tes bouts » à l'arrivée = ${voit("TES BOUTS")}, pastille = $pastille")
+        assertTrue("la pastille « ↓ … autres », ou la liste déjà là", pastille || voit("Voix 1"))
         if (pastille) { touche("↓"); repeat(3) { Thread.sleep(200); poser() }; photo("c-CMA-11-$nom-pastille") }
-        println("SIMU CMA-11 $nom : « Tes bouts » à l'arrivée = $arrivee, pastille = $pastille, après la pastille = ${voit("TES BOUTS")}")
-        bornes("CMA-11 $nom après", "cut_count")
-        assertTrue("« Tes bouts » et leur liste, sans les chercher", arrivee)
+        assertTrue("la liste des bouts ; vu : ${lu()}", voit("Voix 1") && voit("Voix 2"))
     }
+
+    private fun texteDe(id: String) = RecetteReprise.CONTROLES.single { it.id == id }.let { it.geste + " " + it.attendu }
+
+    /** The control's own words name every button the test touches: the walk and the sentence never part again. */
+    private fun dit(id: String, vararg mots: String) = mots.forEach { assertTrue("la consigne $id ne dit pas « $it »", "« $it" in texteDe(id)) }
 
     @Test fun cma11_cut() = decoupe("grand")
 
@@ -293,93 +313,158 @@ class SimuConsignesTest {
     @Config(sdk = [36], qualifiers = "w392dp-h852dp-xhdpi")
     fun cma11_cutReferencePhone() = decoupe("reference")
 
+    /** The sentence said « Marimba », which no list of the Mode simple's melody track holds: it names a sound that is there. */
     @Test
-    fun cma39_recordMarimba() {
+    fun cma39_recordWithTheSoundIChose() {
+        dit("CMA-39", "Clavier", "Changer le son", "Supersaw", "Enregistrer ma mélodie", "Une mélodie au clavier")
         h.start(simple = true)
         touche("Clavier")
         touche("Changer le son")
         photo("c-CMA-39-sons")
-        val direct = boutons("Marimba").isNotEmpty()
-        println("SIMU CMA-39 : « Marimba » sous les yeux à l'ouverture = $direct")
-        compose.onNode(SemanticsMatcher("retour") { "Dossier précédent" in mots(it) }).performTouchInput { click() }
-        poser()
-        photo("c-CMA-39-dossiers")
-        // Every folder of the sheet, to its end, then the search.
-        val trouve = mutableListOf<String>()
-        for (dossier in listOf("Basses", "Mélodies", "Nappes", "Son court", "Claviers", "Effets")) {
-            touche(dossier)
-            var g = 0
-            while (boutons("Marimba").isEmpty() && g < 8) { glisser(); g++ }
-            println("SIMU CMA-39 dossier « $dossier » : Marimba = ${boutons("Marimba").isNotEmpty()}")
-            if (boutons("Marimba").isNotEmpty()) trouve += dossier
-            var retour = 0
-            while (boutons("Dossier précédent").isEmpty() && retour < 14) {
-                devant().performTouchInput { swipe(Offset(width * 0.5f, height * 0.50f), Offset(width * 0.5f, height * 0.64f), 400) }
-                poser(); retour++
-            }
-            touche("Dossier précédent")
-            poser()
+        assertTrue("« Supersaw » sous les yeux à l'ouverture de la liste", boutons("Supersaw").isNotEmpty())
+        boutonsAvecTag("Supersaw")
+        touche("Supersaw")
+        photo("c-CMA-39-choisi")
+        println("SIMU CMA-39 après le choix : ${lu().takeLast(12)}")
+        if (boutons("Fermer").isNotEmpty()) touche("Fermer")
+        val avant = h.vm.project.value.instrumentTracks.associate { it.id to it.notes.notes.size }
+        h.vm.playingForTest = true; horloge(1.0)
+        remonte("Enregistrer ma mélodie")
+        photo("c-CMA-39-avant-prise")
+        touche("Enregistrer ma mélodie")
+        if (boutons("Une mélodie au clavier").isNotEmpty()) touche("Une mélodie au clavier")
+        photo("c-CMA-39-prise")
+        var at = 1.0
+        val harmonie = h.vm.project.value.harmony
+        val touches = compose.onAllNodes(SemanticsMatcher("keys") { n -> n.config.getOrNull(SemanticsProperties.TestTag)?.removePrefix("key_")?.toIntOrNull()?.let { harmonie.inScale(it) } == true }, useUnmergedTree = true)
+            .fetchSemanticsNodes().map { it.config[SemanticsProperties.TestTag] }.take(3)
+        assertEquals("trois touches à jouer", 3, touches.size)
+        for (t in touches) {
+            compose.onNodeWithTag(t, useUnmergedTree = true).performTouchInput { down(center) }
+            at += 1.5; horloge(at)
+            compose.onNodeWithTag(t, useUnmergedTree = true).performTouchInput { up() }
+            compose.waitForIdle()
+            at += 1.0; horloge(at)
         }
-        compose.onNode(hasSetTextAction()).performTextInput("Marimba")
+        compose.onNodeWithTag("record_stop", useUnmergedTree = true).performTouchInput { click() }
         poser()
-        val sous = lu().filter { "arimba" in it || "Aucun" in it || "Rien" in it }
-        println("SIMU CMA-39 recherche « Marimba » : $sous")
-        photo("c-CMA-39-recherche")
-        assertTrue("« Marimba » : à l'ouverture = $direct, dossiers = $trouve, recherche = $sous", direct)
+        photo("c-CMA-39-fin")
+        if (compose.onAllNodes(hasTestTag("take_keep"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) compose.onNodeWithTag("take_keep", useUnmergedTree = true).performClick()
+        h.vm.playingForTest = false
+        poser()
+        photo("c-CMA-39-gardee")
+        val p = h.vm.project.value
+        val prises = p.instrumentTracks.filter { it.notes.notes.size > (avant[it.id] ?: 0) }
+        println("SIMU CMA-39 prise : ${prises.map { it.name + " " + it.notes.notes.size }} ; écran ${lu()}")
+        assertEquals("la prise est sur une seule piste", 1, prises.size)
+        // What plays again: the notes, and the sound chosen, on the track that holds them.
+        assertEquals("trois notes gardées", 3, prises.single().notes.notes.size - (avant[prises.single().id] ?: 0))
+        assertEquals("la prise rejoue avec le son choisi", "Supersaw", SoundLibrary.synthNameOf(prises.single().synth))
+        assertTrue("l'écran nomme le son choisi", compose.onAllNodes(hasTestTag("simple_sound_name"), useUnmergedTree = true).fetchSemanticsNodes().any { "Supersaw" in mots(it) })
     }
 
+    private fun horloge(at: Double) { h.vm.recordPositionForTest = at; h.vm.playedClockForTest = at }
+
+    /** The finger back towards the top of the page, until [mot] shows. */
+    private fun remonte(mot: String) {
+        var g = 0
+        while (boutons(mot).isEmpty() && g++ < 8) { devant().performTouchInput { swipe(Offset(width * 0.5f, height * 0.40f), Offset(width * 0.5f, height * 0.62f), 400) }; poser() }
+    }
+
+    /** Up to the middle, down again, over [de]..[a] of the width the graph shows. */
+    private fun tracer(de: Float, a: Float) {
+        val g = compose.onAllNodes(SemanticsMatcher("curve") { n -> n.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("song_lane_") == true }, useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()?.boundsInWindow
+        assertTrue("le graphe à l'écran", g != null)
+        fun x(k: Int) = g!!.left + g.width * (de + (a - de) * k / 20f)
+        fun y(k: Int) = g!!.top + g.height * (if (k <= 10) 0.8f - 0.06f * k else 0.2f + 0.06f * (k - 10))
+        devant().performTouchInput { down(Offset(x(0), y(0))); for (k in 1..20) { advanceEventTime(30); moveTo(Offset(x(k), y(k))) }; up() }
+        patiente()
+    }
+
+    private fun patiente(fois: Int = 20) = repeat(fois) { Thread.sleep(100); poser() }
+
+    private val reglages = listOf("Automatiser un réglage", "Acid 303", "Coupure", "Morceau")
+
+    /** The end of the sentence, the same from every start: the curve's sheet, the curve, « Bravo ». */
+    private fun courbe(nom: String, de: Float) {
+        if (boutons("Y aller").isEmpty()) touche("Déplier")
+        assertTrue("l'étape nomme le Drop ; vu : ${lu()}", lu().any { "Coupure" in it && "Drop" in it })
+        touche("Y aller")
+        for (mot in reglages) touche(mot)
+        glisser()
+        photo("c-CMA-47-$nom-graphe")
+        tracer(de, 0.97f)
+        photo("c-CMA-47-$nom-courbe")
+        if (boutons("Déplier").isNotEmpty()) touche("Déplier")
+        photo("c-CMA-47-$nom-fini")
+        assertTrue("l'étape se valide ; vu : ${lu()}", voit("Bravo, c'est réussi"))
+    }
+
+    /** From the home, on a new song: the sentence as it is written. */
     @Test
     fun cma47_filterCurve() {
+        dit("CMA-47", "J'apprends", "Pro", "Acid techno", "Chapitres", "Le geste du filtre", "Créer la partie", "Structure", "Parties", "Déplier", "Y aller", *reglages.toTypedArray())
         h.start(launchChoice = true)
-        touche("J'apprends")
-        photo("c-CMA-47-niveau")
-        touche("Pro")
-        photo("c-CMA-47-styles")
-        touche("Acid techno")
+        touche("J'apprends"); touche("Pro"); touche("Acid techno")
         repeat(20) { Thread.sleep(100); runCatching { poser() } }
         // The app rebuilds its activity on the new song; as MainActivity does, it shows the app again.
         compose.activityRule.scenario.onActivity { it.setContent { PocketStudioTheme { LearnLayer { AppRoot() } } } }
-        repeat(20) { Thread.sleep(100); poser() }
-        photo("c-CMA-47-tuto")
+        patiente()
         touche("Chapitres")
         photo("c-CMA-47-chapitres")
+        boutonsAvecTag("geste du filtre")
         touche("Le geste du filtre")
-        repeat(5) { Thread.sleep(100); poser() }
-        photo("c-CMA-47-chapitre")
-        var pas = 0
-        while (lu().none { "automatise la « Coupure »" in it } && pas < 6) { touche("Suivant"); pas++; println("SIMU CMA-47 étape +$pas : ${lu().filter { "Étape" in it || it.length > 60 }}") }
+        patiente(5)
         photo("c-CMA-47-etape")
-        val yAller = boutons("Y aller").isNotEmpty()
-        val sansDrop = lu().any { "Il n'y a pas de partie « Drop »" in it }
-        println("SIMU CMA-47 à l'étape : « Y aller » = $yAller, partie manquante annoncée = $sansDrop")
-        if (sansDrop) { touche("Créer la partie « Drop »"); repeat(5) { Thread.sleep(100); poser() }; photo("c-CMA-47-drop") }
-        if (boutons("Déplier").isNotEmpty()) { touche("Déplier"); photo("c-CMA-47-deplie") }
-        println("SIMU CMA-47 ensuite : « Y aller » = ${boutons("Y aller").isNotEmpty()}")
-        if (boutons("Y aller").isNotEmpty()) touche("Y aller")
-        repeat(5) { Thread.sleep(100); poser() }
-        photo("c-CMA-47-y-aller")
-        for (mot in listOf("Automatiser un réglage", "Acid 303", "Coupure", "Morceau")) {
-            val la = runCatching { touche(mot) }
-            photo("c-CMA-47-$mot")
-            println("SIMU CMA-47 consigne « $mot » = ${la.isSuccess}")
-            if (la.isFailure) break
-        }
-        // The finger's stroke: up to the middle, down again, over the whole width the graph shows.
-        val dp = compose.activity.resources.displayMetrics.density
-        fun graphe() = compose.onAllNodes(SemanticsMatcher("curve") { n -> n.config.getOrNull(SemanticsProperties.TestTag)?.let { it.startsWith("song_lane_") } == true }, useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()?.boundsInWindow
-        println("SIMU CMA-47 graphe : ${graphe()}")
-        glisser()
-        photo("c-CMA-47-graphe")
-        graphe()?.let { g ->
-            fun y(part: Float) = g.top + (g.height) * part
-            devant().performTouchInput { down(Offset(g.left + 8 * dp, y(0.8f))); for (k in 1..20) { advanceEventTime(30); moveTo(Offset(g.left + 8 * dp + (g.width - 16 * dp) * k / 20f, y(if (k <= 10) 0.8f - 0.06f * k else 0.2f + 0.06f * (k - 10)))) }; up() }
+        touche("Créer la partie « Drop »")
+        patiente(5)
+        touche("Structure")
+        patiente(5)
+        touche("Parties")
+        val ajout = boutons("+").map { mots(it).joinToString(" ") }.filter { "· Drop" in it }
+        assertTrue("« + … · Drop » ; vu : $ajout", ajout.isNotEmpty())
+        touche("· Drop")
+        photo("c-CMA-47-drop-range")
+        repeat(3) {
+            val plus = compose.onAllNodes(SemanticsMatcher("plus") { "Une fois de plus" in mots(it) })
+            plus[plus.fetchSemanticsNodes().lastIndex].performTouchInput { click() }
             poser()
         }
-        repeat(5) { Thread.sleep(100); poser() }
-        photo("c-CMA-47-courbe")
-        if (boutons("Déplier").isNotEmpty()) touche("Déplier")
-        photo("c-CMA-47-apres-courbe")
-        assertTrue("à l'arrivée par le chemin écrit : « Y aller » = $yAller, « pas de partie Drop » = $sansDrop", yAller && !sansDrop)
+        assertTrue("« × 4 » sur la ligne du Drop ; vu : ${lu()}", voit("× 4"))
+        photo("c-CMA-47-drop-quatre")
+        courbe("neuf", 0.03f)
+    }
+
+    /** With chapters 1 to 8 done before, the sentence's detour by « Créer la partie » never shows: « Y aller » at once. */
+    @Test
+    fun cma47_filterCurveAfterTheChaptersBefore() {
+        val steps = TutoCourse.of("acid_techno")!!.chaptersFor(TutoLevel.Pro).flatMap { it.steps }
+        val p = avantLeFiltre(steps)
+        h.start(simple = false, build = {
+            session.edit { p }
+            PrefsTutoStore(h.app).save(projectId, TutoProgress("acid_techno", TutoLevel.Pro, current = "filter", done = steps.takeWhile { it.id != "filter" }.map { it.id }.toSet()))
+        })
+        patiente(10)
+        photo("c-CMA-47-avance-etape")
+        assertTrue("rien à créer", boutons("Créer la partie").isEmpty())
+        courbe("avance", 0.515f)
+    }
+
+    /** The song the course's own steps make, up to the filter's. */
+    private fun avantLeFiltre(steps: List<TutoStep>): Project {
+        val target = TutoTarget.of("acid_techno")!!
+        var p = target.blank()
+        for (s in steps.takeWhile { it.id != "filter" }) {
+            if (s.listening) continue
+            var n = 0
+            while (!TutoChecks.done(s, p, target, null) && n++ < 9) {
+                val need = TutoChecks.need(s, p, target, null)
+                val q = need?.let { TutoChecks.fulfil(it, s, p, target)?.first } ?: TutoChecks.show(s, p, target) ?: break
+                if (q == p) break
+                p = q
+            }
+        }
+        return p
     }
 
     /** No sound; the song's stems are read (64 s, a breath every 4 s). */

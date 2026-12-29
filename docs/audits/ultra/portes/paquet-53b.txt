@@ -415,3 +415,15 @@ filtre: t18 10 *.TutoScreenTest
 filtre: t18 10 *.TutoSightHintTest
 filtre: t18 10 *.V36SimpleRollTest
 filtre: t18 10 *.WriteScreenshotTest
+zone: rep decoupe-approot d6307d5fae79ace8874920de9d7ded51a636a1d5
+filtre: rep decoupe-approot ArchitectureRulesTest
+filtre: rep decoupe-approot BoardSongHeadTest
+filtre: rep decoupe-approot RestesAAppRootSongWordTest
+filtre: rep decoupe-approot C18t89KeptAcidTest
+filtre: rep decoupe-approot AppRootZipSenderTest
+filtre: rep decoupe-approot PlayingRecomposeTest
+filtre: rep decoupe-approot FrameBudget1215Test
+filtre: rep decoupe-approot C18t07CreationsTest
+filtre: rep decoupe-approot C18t30NotificationGenererTest
+filtre: rep decoupe-approot RepT17RetourRougesTest
+filtre: rep decoupe-approot GuideJourneyTest

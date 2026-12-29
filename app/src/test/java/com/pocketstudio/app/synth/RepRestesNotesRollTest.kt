@@ -518,6 +518,36 @@ class RepRestesNotesRollTest {
         }
     }
 
+    /** Drawn aside first, then up further than aside: the note stays under the finger. */
+    @Test
+    fun farOutANoteDrawnAsideThenUpStaysUnderTheFinger() {
+        farOut(128)
+        drawAsideThenUp()
+        assertEquals(listOf(42 * t to 75), clip.notes.map { it.start to it.pitch })
+    }
+
+    /** The same for a chosen group. */
+    @Test
+    fun farOutAGroupDrawnAsideThenUpStaysUnderTheFinger() {
+        farOut(128, Note(48 * t, 8 * t, 74), chosen = true)
+        drawAsideThenUp()
+        assertEquals(listOf(42 * t + 3 to 75, 58 * t to 77), clip.notes.map { it.start to it.pitch })
+    }
+
+    /** From the note at step 32: ten steps aside, then three rows up. */
+    private fun drawAsideThenUp() {
+        val aside = 10 * bounds("piano_roll").width / clip.steps
+        val rise = -3 * bounds("roll_key_72").height
+        val from = at(35f, 72)
+        compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput {
+            down(from)
+            for (i in 1..12) moveTo(from + Offset(aside * i / 12, 0f), 30)
+            for (i in 1..12) moveTo(from + Offset(aside, rise * i / 12), 30)
+            up()
+        }
+        idle()
+    }
+
     /** A long press held still, or nearly, opens the note's menu far out as well. */
     @Test
     fun farOutALongPressOpensTheMenu() {

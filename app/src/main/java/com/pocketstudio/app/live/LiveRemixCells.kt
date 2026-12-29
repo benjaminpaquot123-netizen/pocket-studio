@@ -67,10 +67,11 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
     private fun followTakes() {
         if (takesFollowed != null) return
         takesFollowed = vm.viewModelScope.launch(Dispatchers.Main) {
-            var last = ""
+            var before = ""  // the take the song held when this one began: not always the last one written (a new version undone)
             vm.take.collect { take ->
-                if (take !is TakeUi.Done) return@collect
                 val p = vm.project.value
+                if (take.running) before = p.liveTake
+                if (take !is TakeUi.Done) return@collect
                 if (p.liveTake.isEmpty()) return@collect
                 val names = p.allScenes.map { it.label }
                 val written = p.song.drop(take.firstPart).take(take.parts).mapNotNull { part ->
@@ -78,8 +79,7 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
                     Launched(part.scene, from, names[part.scene], names[from])
                 }.toSet()
                 // A take put after the song: the parts of the one before are still there.
-                launchedBy[p.liveTake] = if (take.firstPart > 0) written + launchedBy[last].orEmpty() else written
-                last = p.liveTake
+                launchedBy[p.liveTake] = if (take.firstPart > 0) written + launchedBy[before].orEmpty() else written
             }
         }
     }

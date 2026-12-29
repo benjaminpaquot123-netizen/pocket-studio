@@ -732,6 +732,8 @@ class SimpleTrack(
     val pads: List<SimplePad> = emptyList(),
     /** Owner (2026-11-04): its sheet offers « Supprimer la piste » (every track but the Batterie). */
     val deletable: Boolean = false,
+    /** S23: a curve moves its volume while the song plays: said beside its fader. */
+    val volumeCurve: Boolean = false,
 )
 
 class SimpleTracksActions(
@@ -871,6 +873,8 @@ private fun SimpleTrackSheet(t: SimpleTrack, alone: Boolean, actions: SimpleTrac
                 Text(com.pocketstudio.app.mixer.faderWords(t.volume), style = MonoStyle, color = Neon.Cyan)
             }
             ProSlider(value = t.volume, onValueChange = { actions.setVolume(t.ch, it) }, label = tr("Volume de %s", t.name), valueText = com.pocketstudio.app.mixer.faderWords(t.volume), modifier = Modifier.testTag("simple_track_volume"))
+            // S23: in the words the Mode complet says it with (ControlSpot).
+            if (t.volumeCurve) Text(tr("Une courbe fait bouger ce réglage pendant la lecture."), style = MaterialTheme.typography.labelMedium, color = Neon.Amber, modifier = Modifier.testTag("simple_track_curve"))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 // « Écouter seule » plays at once (the loop of the part, the track alone): no ▶ to find first.
                 com.pocketstudio.app.rhythm.AloneButton(alone, tr("Écouter seule"), t.name, "simple_track_solo") { actions.listenAlone(t.key) }

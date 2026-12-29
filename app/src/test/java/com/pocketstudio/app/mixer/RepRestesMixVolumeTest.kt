@@ -2,6 +2,7 @@ package com.pocketstudio.app.mixer
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -63,26 +64,23 @@ class RepRestesMixVolumeTest {
 
     private fun said() = compose.onAllNodes(hasText(sentence, substring = true), useUnmergedTree = true)
 
-    /** The strip whose volume follows a curve says so under its fader, the others say nothing; « Tout remettre à normal » says it too. */
+    /** Said once, right under the volumes, naming the tracks it speaks of and no other. */
     @Test
     fun aVolumeThatFollowsACurveSaysSo() {
         mix(acidTechnoSong().copy(automation = listOf(curve(1))))
-        saidIn("mix_strip_1").assertCountEquals(1)
-        saidIn("mix_strip_0").assertCountEquals(0)
-        said().assertCountEquals(2)
-        val all = said().fetchSemanticsNodes().map { it.boundsInRoot }
-        val fader = compose.onNodeWithTag("mix_fader_1").fetchSemanticsNode().boundsInRoot
-        val reset = compose.onNodeWithTag("mix_reset").fetchSemanticsNode().boundsInRoot
-        assertTrue("not under the fader", all.any { it.top >= fader.bottom - 1f })
-        assertTrue("not beside « Tout remettre à normal »", all.any { it.top >= reset.bottom - 1f && it.top - reset.bottom < 40f && it.bottom < fader.top })
-        // The page's line names the track it speaks of.
-        compose.onAllNodes(hasText("Acid 303", substring = true) and hasText(sentence, substring = true), useUnmergedTree = true).assertCountEquals(1)
+        said().assertCountEquals(1)
+        said()[0].assertIsDisplayed()
+        val note = said().fetchSemanticsNodes().single()
+        assertTrue("not under the volumes", note.boundsInRoot.top >= compose.onNodeWithTag("mix_strip_1").fetchSemanticsNode().boundsInRoot.bottom - 1f)
+        val text = note.config[androidx.compose.ui.semantics.SemanticsProperties.Text].joinToString("")
+        assertTrue(text, text.startsWith("Acid 303 :"))
     }
 
     @Test
     fun theDrumsVolumeSaysItToo() {
-        mix(acidTechnoSong().copy(automation = listOf(curve(0))))
-        saidIn("mix_strip_0").assertCountEquals(1)
+        mix(acidTechnoSong().copy(automation = listOf(curve(0), curve(1))))
+        val text = said().fetchSemanticsNodes().single().config[androidx.compose.ui.semantics.SemanticsProperties.Text].joinToString("")
+        assertTrue(text, text.startsWith("Batterie, Acid 303 :"))
     }
 
     /** Nothing said for no curve, a curve with no point drawn, or a curve on another setting. */

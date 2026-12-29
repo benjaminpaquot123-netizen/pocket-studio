@@ -116,6 +116,15 @@ internal fun LaidAudioTracks(p: Project, open: (Int) -> Unit) {
 /** The project's Acid 303 plays somewhere (a step on in one of its parts): its row is shown. */
 internal fun acidPlays(p: Project): Boolean = p.allScenes.any { s -> s.acid.steps.take(s.acid.length.coerceAtLeast(0)).any { it.gate } }
 
+/** S23: a curve moves the volume of strip [ch] somewhere in the song (one with nothing drawn moves nothing). */
+private fun Project.volumeFollowsACurve(ch: Int): Boolean = automation.any { l ->
+    l.target.kind == com.pocketstudio.model.AutoTarget.VOLUME && l.target.ch == ch && when (l.mode) {
+        com.pocketstudio.model.AutomationLane.SONG -> l.songValues
+        com.pocketstudio.model.AutomationLane.PER_SCENE -> l.sceneValues.values.flatten()
+        else -> l.values
+    }.any { it != null }
+}
+
 /**
  * « Mes pistes » of the Mode simple: the drums, the acid when it plays (always at the [mix]), every instrument and
  * audio track, in everyday words, each with its mixer channel.
@@ -125,7 +134,7 @@ internal fun simpleTracks(p: Project, hideFirst: Boolean = false, mix: Boolean =
     fun track(key: String, ch: Int, name: String, color: Color, pads: List<SimplePad> = emptyList()): SimpleTrack {
         val c = channels.getOrNull(ch) ?: com.pocketstudio.model.Channel()
         // Every track can go but the Batterie (docs/DECISIONS.md, 2026-11-04).
-        return SimpleTrack(key, ch, name, color, c.volume, c.mute, c.solo, pads, deletable = key != com.pocketstudio.model.SongPart.DRUMS)
+        return SimpleTrack(key, ch, name, color, c.volume, c.mute, c.solo, pads, deletable = key != com.pocketstudio.model.SongPart.DRUMS, volumeCurve = p.volumeFollowsACurve(ch))
     }
     val acidPlays = acidPlays(p)
     // The drums' own sounds (the pads with hits), each heard alone from the Batterie's line.

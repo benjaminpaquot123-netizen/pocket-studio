@@ -294,3 +294,9 @@ filtre: t18 03 *Workshop*
 filtre: t18 03 *Retouch*
 filtre: t18 03 *Undo*
 filtre: t18 03 *CutModel*
+zone: t18 02 30096494c08b865d4cc7408800f072a5e4db6b6c
+filtre: t18 02 *T1802AssistantTest
+filtre: t18 02 *T1802EmptyStyleTest
+filtre: t18 02 *T1802LateListTest
+filtre: t18 02 *T1802NewNameTest
+filtre: t18 02 *OnboardingUiTest

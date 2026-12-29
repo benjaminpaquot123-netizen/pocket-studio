@@ -1,1 +1,9 @@
-{}
+{
+  "La mesure %1$d était remplie : elle est remplacée par la mesure %2$d.": "Maat %1$d was gevuld: hij is vervangen door maat %2$d.",
+  "La note d'origine du son passe à %s, pour suivre tes notes.": "De grondtoon van het geluid wordt %s, om je noten te volgen.",
+  "La prise commence dans %d…": "De opname begint over %d…",
+  "Les mesures %1$d et %2$d sont déjà pareilles : rien n'a changé.": "Maat %1$d en %2$d zijn al gelijk: er is niets veranderd.",
+  "Mesure %1$d copiée dans la mesure %2$d.": "Maat %1$d gekopieerd naar maat %2$d.",
+  "Pas en rythme ? Décale la prise": "Niet in de maat? Verschuif de opname",
+  "Ta prise est sur le pad %d.": "Je opname staat op pad %d."
+}

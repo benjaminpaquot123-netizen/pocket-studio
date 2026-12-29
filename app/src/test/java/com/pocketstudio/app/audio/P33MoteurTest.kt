@@ -47,6 +47,15 @@ class P33MoteurTest {
     }
 
     /** « Décaler » moves its end too, by 300 ms at most. */
+    @Test fun aFrozenTrackMadeLouderRingsOnToo() {
+        for (seconds in listOf(2, 8)) for (gain in listOf(37, 310)) assertEquals("$seconds s, $gain %", 1.0, of("song_end_louder_${seconds}_$gain"), 0.0)
+    }
+
+    /** « Fondu à la fin » is heard over the song's end, however long the tail: over one second after it, as ever. */
+    @Test fun aFrozenTracksFadeIsHeardAtTheSongsEnd() {
+        for (seconds in listOf(1, 2, 8)) assertEquals("$seconds", 0.15, of("song_end_faded_$seconds"), 0.01)
+    }
+
     @Test fun aFrozenTrackMovedALittleRingsOnToo() {
         for (by in listOf(-14400, -240, 480, 14400)) assertEquals("$by", 1.0, of("song_end_moved_$by"), 0.0)
     }
@@ -160,7 +169,8 @@ class P33MoteurTest {
         // As « Geler la piste » ends a sound that goes on `seconds` after the song (Freeze.withoutSilence).
         void frozen(V& d, int seconds) {
             std::fill(d.end() - 480, d.end(), 0.0f);
-            d.back() = float(seconds) / 1048576.0f;
+            const int mark[] = {3, 1, 4, 1, 5, 9, 2, 6, seconds};
+            for (int i = 0; i < 9; ++i) d[d.size() - 9 + size_t(i)] = float(mark[i]) / 4194304.0f;
         }
         int main() {
             double w = 0;
@@ -245,13 +255,31 @@ class P33MoteurTest {
             for (int left : {96000, 144000, 384000, 0}) {  // frozen with a second after the song, made shorter since; 0: a recording
                 V d(48000 + (left > 0 ? left : 96000), 0.3f);
                 frozen(d, 1);
-                if (left == 0) d.back() = 0.0f;
+                if (left == 0) std::fill(d.end() - 480, d.end(), 0.0f);
                 Rig g(d, true, 0, 0, 0);
                 g.steps(0, 8);
                 g.a.stop(true);
                 g.free(2000);
                 if (left > 0) std::printf("song_end_shorter_%d %d\n", left, int(g.a.playing(0)));
                 else std::printf("song_end_quiet %d\n", int(g.a.playing(0)));
+            }
+            for (int seconds : {2, 8}) for (float gain : {0.37f, 3.1f}) {  // « Normaliser » on a frozen sound
+                V d(48000 + size_t(seconds * R), 0.3f);
+                frozen(d, seconds);
+                for (float& x : d) x *= gain;
+                Rig g(d, true, 0, 0, 0);
+                g.steps(0, 8);
+                g.a.stop(true);
+                g.free(2000);
+                std::printf("song_end_louder_%d_%d %d\n", seconds, int(gain * 100), int(g.a.playing(0)));
+            }
+            for (int seconds : {1, 2, 8}) {  // « Fondu à la fin », 2 s: how loud the song's end is
+                V d(48000 + size_t(seconds * R), 0.3f);
+                frozen(d, seconds);
+                Rig g(d, true, 0, 0, 0);
+                g.a.setParam(0, AudioTracks::FadeOut, 96000);
+                g.steps(0, 8);
+                std::printf("song_end_faded_%d %.3f\n", seconds, g.out[47990]);
             }
             {   // a recording that goes on for whole seconds by chance, still singing at its end
                 Rig g(V(48000 + 96000, 0.3f), true, 0, 0, 0);

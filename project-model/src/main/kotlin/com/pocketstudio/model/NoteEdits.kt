@@ -104,15 +104,25 @@ object NoteEdits {
     /**
      * A copy of the selection right after it. Lot T18-10 (V2-072: « Je duplique ma phrase d'une mesure et elle repart sur
      * la mesure 2. »): longer than half a bar, or chosen as a [wholeBar] by its number, it is a phrase of whole bars
-     * ([barTicks] long) and starts again as many bars later, each note where it was in its bar.
+     * ([barTicks] long) and starts again as many bars later, each note where it was in its bar. Lot P-01 (R-10-cheval): as
+     * many as it lasts, not as many as it touches: across a bar line, no empty bar before the copy. (R-10-boucle1) The loop
+     * grows by whole bars for the copy, as [pasteOnBar] does.
      */
     fun duplicate(clip: NoteClip, selection: Set<Note>, barTicks: Int = 0, wholeBar: Boolean = false): Result {
         if (selection.isEmpty()) return Result(clip, selection)
         val first = selection.minOf { it.start }
         val end = selection.maxOf { it.end }
-        val phrase = barTicks > 0 && (wholeBar || end - first > barTicks / 2)
-        val span = if (phrase) (toClipboard(selection, barTicks)?.bars ?: 1) * barTicks else roundUp(end - first, NoteClip.TICKS_PER_STEP)
-        return laid(clip, selection.map { it.copy(start = it.start + span, played = null) })
+        val last = selection.maxOf { it.start }
+        val span = when {
+            wholeBar && barTicks > 0 -> (toClipboard(selection, barTicks)?.bars ?: 1) * barTicks
+            // The bars its starts need; a last note held past them counts whole bars only.
+            barTicks > 0 && end - first > barTicks / 2 -> maxOf((last - first) / barTicks + 1, (end - first) / barTicks) * barTicks
+            else -> roundUp(end - first, NoteClip.TICKS_PER_STEP)
+        }
+        val copy = selection.map { it.copy(start = it.start + span, played = null) }
+        if (barTicks <= 0) return laid(clip, copy)
+        val needed = maxOf((last + span) / barTicks + 1, (end + span) / barTicks) * barTicks
+        return laid(if (needed > clip.ticks) grownTo(clip, needed, barTicks) else clip, copy)
     }
 
     /**
@@ -175,13 +185,15 @@ object NoteEdits {
     fun pasteOnBar(clip: NoteClip, board: NoteClipboard, bar: Int, barTicks: Int): Result {
         val at = bar.coerceAtLeast(0) * barTicks
         val needed = at + board.bars * barTicks
-        val grown = if (needed > clip.ticks) {
-            // Whole bars of the time signature ([barTicks]): 12 steps a bar in 3/4, never rounded to 4/4's 16.
-            val bar = (barTicks / NoteClip.TICKS_PER_STEP).coerceAtLeast(1)
-            val steps = ((needed / NoteClip.TICKS_PER_STEP + bar - 1) / bar * bar).coerceAtMost(NoteClip.MAX_STEPS / bar * bar)
-            clip.withSteps(maxOf(clip.steps, steps))
-        } else clip
+        val grown = if (needed > clip.ticks) grownTo(clip, needed, barTicks) else clip
         return paste(grown, board.notes, at)
+    }
+
+    /** The loop long enough for [needed] ticks, in whole bars of the time signature ([barTicks]): 12 steps a bar in 3/4, never rounded to 4/4's 16. */
+    private fun grownTo(clip: NoteClip, needed: Int, barTicks: Int): NoteClip {
+        val bar = (barTicks / NoteClip.TICKS_PER_STEP).coerceAtLeast(1)
+        val steps = ((needed / NoteClip.TICKS_PER_STEP + bar - 1) / bar * bar).coerceAtMost(NoteClip.MAX_STEPS / bar * bar)
+        return clip.withSteps(maxOf(clip.steps, steps))
     }
 
     /** Notes whose start is in [fromTick, toTick) and pitch in [low, high]: a rectangle drawn on the grid. */

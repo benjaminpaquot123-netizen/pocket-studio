@@ -541,10 +541,18 @@ fun PianoRoll(
             else -> null
         }
     }
+    // Lot P-01 (V2-376): a shorter loop says the notes it hides, « + » beside the words.
+    val resize: (Int) -> Unit = { steps ->
+        val now = clip.withSteps(steps)
+        if (now.hidden.size > clip.hidden.size) said = RollSaid(
+            trCount(now.hidden.size, "1 note cachée : elle revient avec « + ».", "%d notes cachées : elles reviennent avec « + »."), now, longer = true, news = true,
+        )
+        actions.setSteps(steps)
+    }
     LaunchedEffect(clip, said) {
         val words = said ?: return@LaunchedEffect
         if (words.isAbout(clip)) words.shown = true else if (words.shown) said = null
-        // Only news, nothing to do: it leaves the notes under it after the time to read it.
+        // Only news: it leaves the notes under it after the time to read it.
         if (words.news) { kotlinx.coroutines.delay(8_000); said = null }
     }
     // The notes last chosen by a bar's number (V2-072: that bar is copied as a whole one).
@@ -644,8 +652,10 @@ fun PianoRoll(
                     val row = rollSight.value?.let { with(density) { rowToFrame(pitches, it.start.toDp().value, it.endInclusive.toDp().value, gridHeight.value)
                         // A whole number of pixels, never rounded up: many rows would pass the edge.
                         ?.let { dp -> maxOf(MIN_ROW, kotlin.math.floor(dp.dp.toPx() + 0.01f).toDp().value) } } }
-                    rowDp = row ?: (gridHeight.value / span).coerceIn(MIN_ROW, MAX_ROW)
-                    if (row == null && bring && !tutoOn) scope.launch { rollBring.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, rollBoxTall.toFloat())) }
+                    // Lot P-01 (R-10-toutvoir): rows too thin to be named in the part in sight too: the whole grid comes up.
+                    val lift = bring && !tutoOn && (row == null || row < NAMED_ROW)
+                    rowDp = row.takeUnless { lift } ?: (gridHeight.value / span).coerceIn(MIN_ROW, MAX_ROW)
+                    if (lift) scope.launch { rollBring.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, rollBoxTall.toFloat())) }
                     zoomAnchor.value = null
                     fitAll++
                 }
@@ -693,7 +703,7 @@ fun PianoRoll(
                 // Phase 37: any number of whole bars, 1 to 16. Audit final: bars of the time signature (12 steps in 3/4).
                 Text(tr("Boucle"), style = MaterialTheme.typography.bodySmall)
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(onClick = { actions.setSteps(loopBars(clip.steps, barSteps, -1)) }, enabled = clip.steps > barSteps, modifier = Modifier.testTag("loop_minus").named(tr("Boucle plus courte"))) { Text("−") }
+                    TextButton(onClick = { resize(loopBars(clip.steps, barSteps, -1)) }, enabled = clip.steps > barSteps, modifier = Modifier.testTag("loop_minus").named(tr("Boucle plus courte"))) { Text("−") }
                     // SONS-39: from 1 to 16 bars was fifteen touches on « + »: the number itself opens the usual lengths.
                     var lengths by remember { mutableStateOf(false) }
                     Box {
@@ -706,7 +716,7 @@ fun PianoRoll(
                             LOOP_LENGTHS.filter { it * barSteps <= NoteClip.MAX_STEPS }.forEach { bars ->
                                 androidx.compose.material3.DropdownMenuItem(
                                     text = { Text(trCount(bars, "1 mesure", "%d mesures"), color = if (bars * barSteps == clip.steps) Neon.Cyan else Color.Unspecified) },
-                                    onClick = { lengths = false; actions.setSteps(bars * barSteps) },
+                                    onClick = { lengths = false; resize(bars * barSteps) },
                                     modifier = Modifier.testTag("loop_bars_$bars"),
                                 )
                             }
@@ -827,7 +837,7 @@ fun PianoRoll(
                         // It scrolls by itself only if very big letters make it wider than the screen.
                         Box(Modifier.horizontalScroll(rememberScrollState())) {
                             TextButton(onClick = { apply(NoteEdits.delete(clip, selection), null) }, enabled = selection.isNotEmpty(), modifier = Modifier.testTag("sel_delete")) {
-                                Text(tr("Supprimer"), color = if (selection.isNotEmpty()) Neon.Red else Neon.TextSecondary, maxLines = 1, softWrap = false)
+                                Text(tr("Supprimer"), color = if (selection.isNotEmpty()) Neon.Red else Color.Unspecified, maxLines = 1, softWrap = false)
                             }
                         }
                     } else if (board != null) pasteButton()
@@ -871,6 +881,7 @@ fun PianoRoll(
                     val strays = if (strayKeys.isEmpty()) 0 else clip.notes.count { (it.pitch to it.start) in strayKeys }
                     TutoNotesLeft(
                         dottedLeft(hints, clip.notes), hScroll, stepWidth, barSteps, strays = strays,
+                        crosses = clip.notes.filter { (it.pitch to it.start) in strayKeys }.sortedBy { it.start },
                         bars = ((clip.steps + barSteps - 1) / barSteps).coerceAtLeast(1), trackName = trackName, copy = copyMotif,
                         vScroll = rollV, rowHeight = rowHeight, high = maxOf(HIGH, clip.notes.maxOfOrNull { it.pitch } ?: HIGH),
                         low = minOf(LOW, clip.notes.minOfOrNull { it.pitch } ?: LOW),
@@ -1078,34 +1089,57 @@ private fun VelocityLane(
     val lineColor = Neon.Outline.copy(alpha = 0.55f)
     // Latest values for the gesture without restarting it on every edit.
     val current by androidx.compose.runtime.rememberUpdatedState(clip to selection)
+    // Lot P-01 (V2-400): the strength just set, read under « Force », away from the finger; gone a little after it.
+    var set by remember { mutableStateOf<Float?>(null) }
+    var held by remember { mutableStateOf(false) }
+    LaunchedEffect(set, held) {
+        if (set == null || held) return@LaunchedEffect
+        kotlinx.coroutines.delay(4_000)
+        set = null
+    }
     Row(Modifier.fillMaxWidth().height(56.dp)) {
         // The same word as the Rhythm tool and the glossary ("Force", "Velocity", "Kracht"), shrunk to fit the keys' width.
-        Box(Modifier.width(keysWidth).padding(horizontal = 1.dp), contentAlignment = Alignment.Center) {
+        Column(Modifier.width(keysWidth).padding(horizontal = 1.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             val label = MaterialTheme.typography.labelSmall
             androidx.compose.foundation.text.BasicText(
                 tr("Force"), style = label.copy(color = Neon.TextSecondary, letterSpacing = 0.sp), maxLines = 1,
                 autoSize = com.pocketstudio.ui.WholeWordsAutoSize(5.sp, label.fontSize),
             )
+            set?.let { v ->
+                androidx.compose.foundation.text.BasicText(
+                    com.pocketstudio.model.i18n.percent((v * 100).roundToInt()),
+                    Modifier.testTag("velocity_value").semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite },
+                    style = label.copy(color = Neon.TextPrimary, letterSpacing = 0.sp), maxLines = 1,
+                    autoSize = com.pocketstudio.ui.WholeWordsAutoSize(5.sp, label.fontSize),
+                )
+            }
         }
         Box(Modifier.weight(1f).horizontalScroll(hScroll)) {
             Canvas(
                 Modifier.size(stepWidth * clip.steps, 56.dp).testTag("velocity_lane").pointerInput(stepPx) {
                     awaitEachGesture {
                         var change = awaitFirstDown()
+                        // Lot P-01 (V2-426): the first note met says whose strengths this finger sets: the chosen ones', or the others'.
+                        var ofChosen: Boolean? = null
                         while (true) {
                             val (c, sel) = current
                             val tick = (change.position.x / stepPx * TICK).toInt()
                             val v = (1f - change.position.y / size.height).coerceIn(0.05f, 1f)
-                            // Notes starting in the touched sixteenth (only the selected ones when there is a selection).
-                            val targets = c.notes.filter { tick / TICK == it.start / TICK && (sel.isEmpty() || it in sel) }.toSet()
+                            // Notes starting in the touched sixteenth.
+                            val here = c.notes.filter { tick / TICK == it.start / TICK }
+                            if (ofChosen == null && here.isNotEmpty()) ofChosen = here.any { it in sel }
+                            val targets = here.filter { (it in sel) == ofChosen }.toSet()
                             if (targets.isNotEmpty()) {
+                                set = v
+                                held = true
                                 val r = NoteEdits.setVelocity(c, targets, v)
-                                apply(NoteEdits.Result(r.clip, if (sel.isEmpty()) sel else (sel - targets) + r.selection), "vel-lane")
+                                apply(NoteEdits.Result(r.clip, if (ofChosen == true) (sel - targets) + r.selection else sel), "vel-lane")
                             }
                             change.consume()
                             val event = awaitPointerEvent()
                             change = event.changes.firstOrNull { it.pressed } ?: break
                         }
+                        held = false
                     }
                 },
             ) {
@@ -1252,6 +1286,10 @@ private fun Grid(
     }
     // Where the placement below left the roll before its rows in sight were steady (null: nothing to place again).
     var placedEarly by remember { mutableStateOf<Int?>(null) }
+    var view by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
+    // Lot P-01 (R-10-bas): room under the lowest row (pixels), when the page hides the grid's bottom and the lowest notes
+    // could not be scrolled above its edge.
+    var under by remember { mutableFloatStateOf(0f) }
     LaunchedEffect(step, hintTop != null, inSight != null, steady != null, placedTrack) {
         val key = if (hintTop != null) step ?: "" else null
         val rows = steady
@@ -1267,8 +1305,18 @@ private fun Grid(
         }
         // Lot T18-10 (V2-131): the same without dotted notes: placed by the grid's height, then by the rows the page shows.
         if (placed && key == null && rows != null && early != null) {
+            if (vScroll.value == early) {
+                val to = ((high - openTop(rows.endInclusive - rows.start)) * rowPx - rows.start).roundToInt().coerceAtLeast(0)
+                val most = vScroll.maxValue
+                if (most != Int.MAX_VALUE && to > most && view.height > 0) {
+                    under = minOf((to - most).toFloat(), (view.height - rows.endInclusive).coerceAtLeast(0f))
+                    // Laid out with that room first.
+                    androidx.compose.runtime.withFrameNanos { }
+                    androidx.compose.runtime.withFrameNanos { }
+                }
+                vScroll.scrollTo(to)
+            }
             placedEarly = null
-            if (vScroll.value == early) vScroll.scrollTo(((high - openTop(rows.endInclusive - rows.start)) * rowPx - rows.start).roundToInt().coerceAtLeast(0))
         }
         if (!placed || (key != null && key != placedFor)) {
             // Tour 6 lot 1 (T4): the dotted notes' middle row in the middle of the rows really in sight (above the
@@ -1293,7 +1341,6 @@ private fun Grid(
         if (key != null) placedFor = key
         placed = true
     }
-    var view by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
     // C18T-53, V1-266: the last dotted note of a bar just written, the next one in another bar out of sight: that bar
     // comes (along the time only, the rows stay). After any other note the grid does not move under the finger.
     var leftBefore by remember(step, placedTrack) { mutableStateOf(left) }
@@ -1453,7 +1500,9 @@ private fun Grid(
     // Testers (lot « tuto 4 »): the keys and the grid each scrolled with the same state, and the keys' labels
     // (« Do3 / Do2 ») jumped an octave while the grid stayed: one vertical scroll now carries both.
     val keysPx = with(density) { keysWidth.roundToPx() }
-    val covered = if (com.pocketstudio.app.tuto.TutoHints.active && hints.isNotEmpty() && inSight != null && view.height > 0) (view.height - inSight.endInclusive).coerceAtLeast(0f) else 0f
+    val covered = if (com.pocketstudio.app.tuto.TutoHints.active && hints.isNotEmpty() && inSight != null && view.height > 0) (view.height - inSight.endInclusive).coerceAtLeast(0f)
+        // Never more than what the page hides: none once the whole grid is in sight.
+        else if (inSight != null && view.height > 0) under.coerceAtMost((view.height - inSight.endInclusive).coerceAtLeast(0f)) else under
     val spots = com.pocketstudio.app.learn.LocalSpots.current
     Row(
         Modifier.fillMaxWidth().height(height)
@@ -2098,11 +2147,15 @@ fun HarmonyPanel(harmony: Harmony, clip: NoteClip, actions: PianoRollActions, to
         // Lot C18T-18 (V1-208: « Je ramène les notes dans la gamme : les notes déplacées s'allument et la page reste en place. »):
         // the roll lights them, and the button's place stays (said done) until these notes or the scale change.
         var fit by remember(harmony) { mutableStateOf<NoteClip?>(null) }
+        // Lot P-01 (V2-410): which notes, and where each went (« Do♯4 → Ré4 »).
+        var moved by remember(harmony) { mutableStateOf<List<Pair<Int, Int>>>(emptyList()) }
         var tall by remember(harmony) { mutableIntStateOf(0) }
         androidx.compose.runtime.DisposableEffect(Unit) { onDispose { JustFitted.last = null } }
         if (outside == 0 && fit != null && fit?.notes == notes) {
             TextButton(onClick = {}, enabled = false, modifier = Modifier.testTag("fit_done").heightIn(min = with(LocalDensity.current) { tall.toDp() })) {
-                Text(tr("Notes mises dans la gamme."))
+                val named = moved.take(3).joinToString(", ") { (from, to) -> "${keyedName(from, english, harmony)} → ${keyedName(to, english, harmony)}" }
+                Text(tr("Notes mises dans la gamme.") + " " + named + if (moved.size > 3) "…" else "", color = Neon.TextPrimary,
+                    modifier = Modifier.semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
             }
         }
         if (outside > 0) {
@@ -2110,6 +2163,7 @@ fun HarmonyPanel(harmony: Harmony, clip: NoteClip, actions: PianoRollActions, to
                 onClick = {
                     val done = NoteEdits.fitToScale(clip, harmony)
                     fit = done
+                    moved = notes.filterNot { harmony.inScale(it.pitch) }.sortedBy { it.start }.map { it.pitch to harmony.snap(it.pitch) }.distinct()
                     JustFitted.last = JustFitted.Fit(done, notes.filterNot { harmony.inScale(it.pitch) }.mapTo(HashSet()) { it.start to harmony.snap(it.pitch) })
                     actions.replaceClip(done, null)
                 },
@@ -2224,6 +2278,8 @@ private fun TutoNotesLeft(
     chords: Boolean = false,
     /** Tour 11, B1: the wrong notes written beside the dotted ones (said once they are all written, « Copier » held back). */
     strays: Int = 0,
+    /** Those wrong notes (drawn with a cross), in time. */
+    crosses: List<Note> = emptyList(),
 ) {
     val copy = copy.takeIf { strays == 0 }
     val stepPx = with(LocalDensity.current) { stepWidth.toPx() }
@@ -2259,10 +2315,11 @@ private fun TutoNotesLeft(
     val count = left.size
     // The bar at the middle of the screen (the one the eye is on); Tour 6 lot 1 (N5): the bar of the next dotted note when it
     // is in sight (« Je le fais » put the last note of bar 2 near the left edge, the line said « mesure 3/8 »).
-    val bar by remember(stepPx, barSteps, bars, left) {
+    // Lot P-01 (V1-258): every dotted note written, the bar of the cross in sight.
+    val bar by remember(stepPx, barSteps, bars, left, crosses) {
         androidx.compose.runtime.derivedStateOf {
             fun x(n: Note) = n.start / TICK.toFloat() * stepPx
-            val next = left.firstOrNull { x(it) >= hScroll.value && x(it) < hScroll.value + hScroll.viewportSize }
+            val next = left.ifEmpty { crosses }.firstOrNull { x(it) >= hScroll.value && x(it) < hScroll.value + hScroll.viewportSize }
             if (next != null && barSteps > 0) (next.start / TICK / barSteps).coerceIn(0, bars - 1) + 1
             else ((hScroll.value + hScroll.viewportSize / 2f) / (stepPx * barSteps)).toInt().coerceIn(0, bars - 1) + 1
         }

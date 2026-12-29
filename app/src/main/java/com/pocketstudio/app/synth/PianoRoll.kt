@@ -992,12 +992,11 @@ private class RollSaid(
 /**
  * Lot REP-RESTES-NOTES (p01a-D3): [copy], the copy of [chosen], lies where [clip] had other notes: from its first note to its
  * last one's end, and over the whole of its bars ([barTicks] long), silences too, when it is bars copied a number of bars
- * later. A note begun before the place and still held there counts, unless it was held over the notes copied as well.
+ * later. A note begun before the place and still held there counts.
  */
 internal fun landsOnOthers(clip: NoteClip, chosen: Set<Note>, copy: Set<Note>, barTicks: Int): Boolean {
     if (copy.isEmpty() || chosen.isEmpty()) return false
     val first = chosen.minOf { it.start }
-    val end = chosen.maxOf { it.end }
     var from = copy.minOf { it.start }
     var to = copy.maxOf { it.end }
     // Bars for bars: not when the copy starts again in a bar the notes copied are in (across a bar line, or a short one).
@@ -1005,7 +1004,7 @@ internal fun landsOnOthers(clip: NoteClip, chosen: Set<Note>, copy: Set<Note>, b
         from = from / barTicks * barTicks
         to = maxOf(to, (copy.maxOf { it.start } / barTicks + 1) * barTicks)
     }
-    return clip.notes.any { it !in chosen && it.start < to && it.end > from && (it.start >= from || it.start >= end || it.end <= first) }
+    return clip.notes.any { it !in chosen && it.start < to && it.end > from }
 }
 
 /** Lot C18T-18 (V1-208): the last « Mettre les notes dans la gamme » of [HarmonyPanel], for the roll above it to light the notes moved. */

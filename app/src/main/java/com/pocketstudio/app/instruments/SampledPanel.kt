@@ -3,6 +3,7 @@ package com.pocketstudio.app.instruments
 import com.pocketstudio.ui.pressScale
 import com.pocketstudio.model.i18n.tr
 
+import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -23,16 +24,17 @@ import com.pocketstudio.ui.ProSlider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.help.Glossary
+import com.pocketstudio.app.projects.CurrentProject
 import com.pocketstudio.model.RootNote
 import com.pocketstudio.model.SampledPatch
 import com.pocketstudio.ui.HelpDot
@@ -48,7 +50,24 @@ private val SOURCE_PADDING = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
 
 /** The glide time of each track's sound (« track|file »), to give it back when « Glisse (808) » comes on again. */
 @Composable
-internal fun rememberGlides(): MutableMap<String, Float> = rememberSaveable { HashMap<String, Float>() }
+internal fun rememberGlides(): MutableMap<String, Float> {
+    val context = LocalContext.current.applicationContext
+    return remember(context) { Glides(context) }
+}
+
+/** On the phone, by project (N-1-75-1): there after the app was closed, and never given to another project. */
+private class Glides(private val context: Context) : AbstractMutableMap<String, Float>() {
+    private val prefs = context.getSharedPreferences("glides", Context.MODE_PRIVATE)
+    private fun own(key: String) = "${CurrentProject.get(context)}|$key"
+
+    override fun get(key: String): Float? = own(key).let { if (prefs.contains(it)) prefs.getFloat(it, 0f) else null }
+    override fun containsKey(key: String) = prefs.contains(own(key))
+    override fun put(key: String, value: Float): Float? = get(key).also { prefs.edit().putFloat(own(key), value).apply() }
+
+    /** This project's, a copy: the panel only reads and puts one at a time. */
+    override val entries: MutableSet<MutableMap.MutableEntry<String, Float>>
+        get() = own("").let { mine -> prefs.all.filterKeys { it.startsWith(mine) }.map { (k, v) -> k.removePrefix(mine) to v as Float }.toMap(HashMap()).entries }
+}
 
 /**
  * The track plays a sound across the keys: which sound, its note, glide, loop and envelope. [glides]: the times set

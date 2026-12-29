@@ -106,7 +106,7 @@ class PadLiveController(private val vm: RhythmViewModel) {
      */
     fun midiPad(index: Int, down: Boolean, velocity: Float = 1f) {
         if (index !in 0 until PadLive.PAGE_SIZE) return
-        val before = held.remove(index)
+        val before = held.remove(index)?.also { fingers -= it }
         val pad = PadLive.pad(vm.project.value.padLive.shownPage, index)
         if (!down) return touch(before ?: pad, false, velocity)
         if (before != null && before != pad) touch(before, false)
@@ -138,7 +138,10 @@ class PadLiveController(private val vm: RhythmViewModel) {
      */
     fun touch(pad: Int, down: Boolean, velocity: Float = 1f) {
         val pads = vm.project.value.live
+        val again = if (down) !fingers.add(pad) else !fingers.remove(pad)
         val clip = pads.at(pad) ?: return
+        // S-50-7: a second finger on a hit held that waits for its beat: the touch would take it back.
+        if (down && again && PadLive.modeOf(clip) == PadMode.SHOT && vm.transport.value.playing && waits(pad)) return
         if (down) challenge.tapped(pad)
         val sounding = vm.padsSoundingNow()
         // Lot F15, LP-36: an armed take starts on a bar line that sounds; a « coup » alone, nothing playing, never makes one.
@@ -188,6 +191,12 @@ class PadLiveController(private val vm: RhythmViewModel) {
         if (vm.transport.value.playing) play() else if (loopsSound()) vm.cutEverything() else return false
         return true
     }
+
+    /** The pads a finger (or a controller's key) is on. */
+    private val fingers = HashSet<Int>()
+
+    private fun waits(pad: Int): Boolean =
+        NativeEngine.isAvailable && IntArray(NativeEngine.LIVE_PADS).also(NativeEngine::clipStatesNow).getOrNull(pad) == 1
 
     /** The engine's pads: 0 off, 1 waiting for its line, 2 playing (without an engine: as [RhythmViewModel.padsSoundingNow] says, playing). */
     private fun padStates(): IntArray {
@@ -293,15 +302,14 @@ class PadLiveController(private val vm: RhythmViewModel) {
         vm.editLive(pad, "padlive-name-$pad") { it.copy(name = kept) }
     }
 
-    /** C18-live-58: each pad's sound and its length as a loop, kept while it is tried as a « coup ». */
-    private val lengths = HashMap<Int, Pair<String, Int>>()
-
-    /** The pads whose « coup » (its sound's file) was made « tenir »: one beat, not a length anyone chose. */
-    private val heldHits = HashMap<Int, String>()
+    /** C18-live-58, S-26-3: each pad's length as a loop, kept while it is a « coup » or held, and once the app is closed. */
+    private val lengths = PadLengths(vm)
 
     /** The sheet's length: [beats] chosen for pad [pad]; one beat touched there is a choice, « Boucle » keeps it. */
     fun setBeats(pad: Int, beats: Int) {
-        if (beats == 1) heldHits.remove(pad)
+        val clip = vm.project.value.live.at(pad)
+        // Held, a longer one is read on the pad itself: « Annuler » takes it back with the pad.
+        if (clip != null && (beats == 1 || PadLive.modeOf(clip) == PadMode.LOOP)) lengths.keep(pad, clip.file, beats)
         vm.setLiveBeats(pad, beats)
     }
 
@@ -311,18 +319,17 @@ class PadLiveController(private val vm: RhythmViewModel) {
         // A held pad sounds only under a finger: leaving « tenir », or becoming it (C18-live-64), it stops first.
         if ((clip.hold || mode == PadMode.HOLD) && pad in vm.padsSoundingNow()) cut(pad)
         val bar = vm.project.value.beatsPerBar
-        val heldHit = clip.hold && clip.beats == 1 && heldHits[pad] == clip.file
-        val known = lengths[pad]?.takeIf { it.first == clip.file }?.second
-        when {
-            mode == PadMode.SHOT -> if (!heldHit) lengths[pad] = clip.file to clip.beats
-            mode == PadMode.HOLD && clip.oneShot && known == null -> heldHits[pad] = clip.file
-        }
+        val was = PadLive.modeOf(clip)
+        val known = lengths.of(pad, clip.file)
+        // Held for more than one beat, or a loop: the length it shows. One beat held may come from a « coup ».
+        val length = if (was == PadMode.LOOP || was == PadMode.HOLD && (clip.beats > 1 || known == null)) clip.beats else known
+        lengths.keep(pad, clip.file, length ?: PadLengths.A_BAR)
         vm.editLive(pad) {
             val made = PadLive.withMode(it, mode, bar)
             when {
-                mode == PadMode.SHOT -> made
-                clip.oneShot && known != null -> made.copy(beats = known)
-                heldHit -> made.copy(beats = bar)
+                mode == PadMode.SHOT || length == null -> made
+                length != PadLengths.A_BAR -> made.copy(beats = length)
+                mode == PadMode.LOOP -> made.copy(beats = bar)
                 else -> made
             }
         }
@@ -335,13 +342,17 @@ class PadLiveController(private val vm: RhythmViewModel) {
      * one undo step (the page's sounds before come back with « Annuler »). [fete]: the ready-to-play
      * set ([LiveStarter], « Fête »), made by the sound library.
      */
-    fun loadPack(id: String, quiet: Boolean = false, fete: suspend (Double) -> Map<Int, Pair<Pcm, Int>>) {
+    fun loadPack(id: String, quiet: Boolean = false, fete: suspend (Double) -> Map<Int, Pair<Pcm, Int>>) =
+        loadPack(id, quiet, vm.project.value.padLive.shownPage, fete)
+
+    private fun loadPack(id: String, quiet: Boolean, page: Int, fete: suspend (Double) -> Map<Int, Pair<Pcm, Int>>) {
         val pack = PadLive.pack(id) ?: return
         // Relecture tour 1, M3: a pack touched while a page fills on its own is taken (that filling
         // stops), never dropped; one touched while another of the user's is made waits for nothing.
         val before = packJob?.takeIf { it.isActive }
         if (before != null && (quiet || !packQuiet)) return
-        val page = vm.project.value.padLive.shownPage
+        // S-26-4: the page whose filling stops for this pack is filled after it.
+        filling?.takeIf { before != null && it != page }?.let { toFill.getOrPut(it) { fete } }
         packQuiet = quiet
         filling = page.takeIf { quiet }
         // A page filled on its own does not take away the words of the pack that failed before it.
@@ -398,10 +409,13 @@ class PadLiveController(private val vm: RhythmViewModel) {
             }
         }
         packJob = job
-        // C18-live-49: a page opened meanwhile gets its own pack now.
+        // C18-live-49, S-26-4: the pages opened meanwhile get their own pack now, the one shown first.
         job.invokeOnCompletion {
             vm.viewModelScope.launch {
-                if (packJob === job) toFill?.let { fete -> toFill = null; fillShownPage(fete) }
+                while (packJob === job && toFill.isNotEmpty()) {
+                    val next = vm.project.value.padLive.shownPage.takeIf { it in toFill } ?: toFill.keys.first()
+                    toFill.remove(next)?.let { fillPage(next, it) }
+                }
             }
         }
     }
@@ -409,8 +423,8 @@ class PadLiveController(private val vm: RhythmViewModel) {
     /** The page the pack being made fills on its own (null: a pack the user chose). */
     private var filling: Int? = null
 
-    /** The page shown asked for its pack while another one was made ([fillShownPage]): asked again after it. */
-    private var toFill: (suspend (Double) -> Map<Int, Pair<Pcm, Int>>)? = null
+    /** The pages that asked for their pack while another one was made ([fillShownPage]): asked again after it, even left. */
+    private val toFill = LinkedHashMap<Int, suspend (Double) -> Map<Int, Pair<Pcm, Int>>>()
 
     private val _said = MutableStateFlow<String?>(null)
     /** C18-live-50: a pack that could not be loaded, for the screen's message line (null: nothing to say). */
@@ -430,16 +444,17 @@ class PadLiveController(private val vm: RhythmViewModel) {
      * page B to D shown empty for the first time gets its pack ([PadLive.FIRST_PACKS]), not an undo
      * step. A page the user emptied keeps its pack's name: it is not filled again.
      */
-    fun fillShownPage(fete: suspend (Double) -> Map<Int, Pair<Pcm, Int>>) {
+    fun fillShownPage(fete: suspend (Double) -> Map<Int, Pair<Pcm, Int>>) = fillPage(vm.project.value.padLive.shownPage, fete)
+
+    private fun fillPage(page: Int, fete: suspend (Double) -> Map<Int, Pair<Pcm, Int>>) {
         val p = vm.project.value
-        val page = p.padLive.shownPage
         if (!p.padLive.home || page == 0 || PadLive.filled(p.live, page) > 0 || p.padLive.packOf(page).isNotEmpty()) return
         if (packJob?.isActive == true) {
             // Back on the page being filled: its pack is on its way.
-            toFill = fete.takeIf { filling != page }
+            if (filling != page) toFill[page] = fete
             return
         }
-        PadLive.FIRST_PACKS.getOrNull(page)?.let { loadPack(it, quiet = true, fete = fete) }
+        PadLive.FIRST_PACKS.getOrNull(page)?.let { loadPack(it, quiet = true, page = page, fete = fete) }
     }
 
     /**
@@ -528,6 +543,71 @@ private class PerfOnPhone(private val vm: RhythmViewModel) {
     private fun erase() = ClosingSaves.launch {
         file.delete()
         file.parentFile?.delete()  // only when empty: a take waits in it otherwise
+    }
+}
+
+/**
+ * C18-live-58, S-26-3: the length « Boucle » gives back to each pad, kept while it is a « coup » or held. The loops seen
+ * tell it (« Annuler » brings back the pads of before, so their lengths too), and it is noted beside the project's sounds.
+ */
+private class PadLengths(private val vm: RhythmViewModel) {
+    private val file = File(File(vm.store.folder(vm.projectId), KeptTake.FOLDER), "lengths.txt")
+    private val known = HashMap<Int, Pair<String, Int>>()
+
+    /** The pads whose length is on the phone: those whose mode or length was changed. */
+    private val noted = HashSet<Int>()
+
+    /** The last lines to write, whichever write comes last. */
+    @Volatile private var lines = ""
+
+    init {
+        if (file.isFile) try {
+            file.readLines().map { it.split(' ', limit = 3) }.forEach { (pad, beats, sound) -> known[pad.toInt()] = sound to beats.toInt(); noted += pad.toInt() }
+        } catch (e: Exception) {
+            AppLog.add("Pad Live : longueurs des pads illisibles (${e.message ?: e.javaClass.simpleName})")
+        }
+        vm.viewModelScope.launch(Dispatchers.Main) {
+            var seen: LivePads? = null
+            vm.project.collect { p ->
+                if (p.live === seen) return@collect
+                seen = p.live
+                p.live.all.forEachIndexed { pad, clip ->
+                    if (clip == null || PadLive.modeOf(clip) != PadMode.LOOP) return@forEachIndexed
+                    val length = clip.file to clip.beats
+                    if (known.put(pad, length) != length && pad in noted) note()
+                }
+            }
+        }
+    }
+
+    /** Pad [pad]'s length as a loop with the sound [sound] ([A_BAR]: a « coup » nobody gave a length; null: never seen). */
+    fun of(pad: Int, sound: String): Int? = known[pad]?.takeIf { it.first == sound }?.second
+
+    fun keep(pad: Int, sound: String, beats: Int) {
+        known[pad] = sound to beats
+        noted += pad
+        note()
+    }
+
+    private fun note() {
+        val live = vm.project.value.live
+        lines = noted.mapNotNull { i -> known[i]?.takeIf { live.at(i)?.file == it.first }?.let { "$i ${it.second} ${it.first}" } }.joinToString("\n")
+        ClosingSaves.launch { write() }
+    }
+
+    @Synchronized private fun write() {
+        val dir = file.parentFile
+        // The project itself is gone (thrown away meanwhile): never made again.
+        if (dir?.parentFile?.isDirectory == true) try {
+            dir.mkdirs()
+            file.writeText(lines)
+        } catch (e: java.io.IOException) {
+            AppLog.add("Pad Live : longueurs des pads pas notées (${e.message ?: e.javaClass.simpleName})")
+        }
+    }
+
+    companion object {
+        const val A_BAR = 0
     }
 }
 

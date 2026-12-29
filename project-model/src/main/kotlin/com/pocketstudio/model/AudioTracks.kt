@@ -429,6 +429,21 @@ fun Project.forgetTake(id: Int, index: Int): Project {
 }
 
 /**
+ * The start bars (1..[bars]) where the clip of track [id], placed in its part, is heard somewhere in the song
+ * (C18-morceau-20). Not heard in the song wherever it starts, or no song: the bars of its own scene.
+ */
+fun Project.startBarsHeard(id: Int, bars: Int = 8): Set<Int> {
+    val track = audioTracks.firstOrNull { it.id == id } ?: return emptySet()
+    val clip = track.clip ?: return emptySet()
+    val all = 1..bars
+    val inSong = all.filter { bar ->
+        withAudioTrack(track.copy(clip = clip.copy(start = (bar - 1) * stepsPerBar))).audioSpans(id).any { it.isNotEmpty() }
+    }
+    val own = sceneSteps(clip.scene ?: scene)
+    return inSong.ifEmpty { all.filter { (it - 1) * stepsPerBar < own } }.toSet()
+}
+
+/**
  * Where audio track [id] is heard in each song part: for each part, the stretches (fractions
  * 0..1 of the part) where its clip sounds (empty: silent there, switched off or not its scene).
  */

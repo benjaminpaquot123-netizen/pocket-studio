@@ -1,1 +1,9 @@
-{}
+{
+  "La mesure %1$d était remplie : elle est remplacée par la mesure %2$d.": "%1$d마디는 채워져 있었어요: %2$d마디로 바뀌었어요.",
+  "La note d'origine du son passe à %s, pour suivre tes notes.": "노트에 맞춰 소리의 원래 음이 %s(으)로 바뀌어요.",
+  "La prise commence dans %d…": "테이크 시작까지 %d…",
+  "Les mesures %1$d et %2$d sont déjà pareilles : rien n'a changé.": "%1$d마디와 %2$d마디는 이미 같아요: 바뀐 것이 없어요.",
+  "Mesure %1$d copiée dans la mesure %2$d.": "%1$d마디를 %2$d마디에 복사했어요.",
+  "Pas en rythme ? Décale la prise": "박자가 안 맞나요? 테이크를 옮기세요",
+  "Ta prise est sur le pad %d.": "테이크가 패드 %d에 있어요."
+}

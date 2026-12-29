@@ -148,3 +148,18 @@ Moteur d'avant le lot (`a72f2c9eab`), tests du commit rouge `303e3e0be8`, par le
 - Les morceaux joués à 18 lots (`prevol-modele`, `prevol-garde`, verts) sont périmés ; tous rejoués à 19.
 - Morceaux sur `92f40c1d25` : `prevol-classes` vert (1567 s), `prevol-garde` vert (1099 s), `prevol-modele` vert (403 s).
 - Balayage du tuto rejoué sur ce code : 0 bloqué, 0 grave, 31 finitions, mêmes comptes que celui du lot. Gêne levée.
+
+## 11. `filtres` rouge sur `92f40c1d25` : pas de CI
+
+Tampon rouge poussé sur `eq/porte/paquet-53b/filtres`. 548 classes, 3423 tests joués, 4 rouges :
+
+| Test | Verdict | Constat |
+|---|---|---|
+| `Cma89RecordStaysPutTest#recordStaysUnderTheFingerAsTheMusicStarts` | rouge stable, hérité (§ des hérités) | « Enregistrer » à 316.0 |
+| `C18t20LiveRetourTest#noAudioTrackLeftWhenThePadsAreWrittenIsSaid` | rouge stable, hérité | réaligné dans `a51409a32b`, qui n'est pas dans ce paquet |
+| `C18t24ParcoursTest#aZipMadeFromShareSaysTheSoundItLacks` | rouge ici, vert seul (2 passages sur 2, même code) | la phrase attendue n'est pas vue en 15 s (`C18t24ParcoursTest.kt:71`) ; cause non établie |
+| `C18t49AllerVoirTest#seeAfterTheVoiceOnALivePadShowsThatPad` | rouge ici, vert seul (2 passages sur 2, même code) | aucun pad live ne porte le morceau, message vide (`C18t49AllerVoirTest.kt:118`) ; absent de l'intégration, donc amené par un lot du paquet ; cause non établie |
+
+- Les deux derniers ne sont pas soldés par « vert seul » : ils restent rouges dans la grande suite, seul endroit où la porte les juge.
+- `Tour10EditionRollHintTest` a réécrit `app/screenshots/tour10/roll_360_200_fr.png` : la capture commitée est ancienne. Rendu actuel, police à 200 % : « Simple » beaucoup plus gros, « le morceau » et « Tempo » plus petits, « + P » plus coupé à droite. Fichier remis tel que commité ; à juger puis réenregistrer par un lot. Tant qu'il est périmé, il salit l'atelier : les trois morceaux suivants ont été refusés pour ça.
+- `prevol-controles` : un premier passage coupé par mon délai de 580 s, sans verdict ; relancé, avec `rejeux-1`, pour donner une liste entière.

@@ -252,4 +252,72 @@ class P08PriseTest {
         assertEquals("as played", said, vm.notice.value)
         assertEquals(notes, vm.project.value.track(1).notes)
     }
+
+    /** C18-remix-46: ■ with the key still down (a call taking the sound does the same). */
+    @Test
+    fun aKeyStillHeldAtStopKeepsTheLengthHeard() {
+        val vm = vm()
+        vm.recordTake(TakeSource.KEYS)
+        val steps = vm.project.value.synthNotes.steps
+        vm.at(0.0); vm.synthNoteOn(60, 0.8f)
+        vm.at(steps + 4.0)
+        vm.togglePlay()
+        assertEquals(steps * NoteClip.TICKS_PER_STEP, vm.melody.single().length)
+    }
+
+    /** C18-remix-46: held less than a turn at ■, its length is the one heard. */
+    @Test
+    fun aKeyHeldThreeStepsAtStopLastsThreeSteps() {
+        val vm = vm()
+        vm.recordTake(TakeSource.KEYS)
+        vm.at(1.0); vm.synthNoteOn(60, 0.8f)
+        vm.at(4.0)
+        vm.togglePlay()
+        assertEquals(3 * NoteClip.TICKS_PER_STEP, vm.melody.single().length)
+    }
+
+    /** C18-remix-46: struck again by another chord while held: each of the two has its own length. */
+    @Test
+    fun aHeldKeyStruckAgainIsNotWrittenShort() {
+        val vm = vm()
+        vm.recordTake(TakeSource.KEYS)
+        val steps = vm.project.value.synthNotes.steps
+        vm.at(0.0); vm.synthNoteOn(60, 0.8f)
+        vm.at(steps + 4.0); vm.synthNoteOn(60, 0.8f)
+        assertEquals(steps * NoteClip.TICKS_PER_STEP, vm.melody.single().length)
+        vm.at(2.0 * steps + 8.0); vm.synthNoteOff(60); vm.synthNoteOff(60)
+        vm.recordTake(TakeSource.KEYS)
+        assertEquals(listOf(0, 4 * NoteClip.TICKS_PER_STEP), vm.melody.map { it.start }.sorted())
+        assertTrue("both a whole turn: ${vm.melody}", vm.melody.all { it.length == steps * NoteClip.TICKS_PER_STEP })
+    }
+
+    /** C18-remix-45: the note the two made, changed since: « Comme joué » still brings the other one back. */
+    @Test
+    fun asPlayedAfterItsStrengthChangedBringsBackTheOtherNote() {
+        val vm = vm()
+        vm.take { vm.key(3.6, 4.0); vm.key(4.4, 5.0) }
+        val played = vm.melody.map { it.start }
+        vm.takeInTime(1f)
+        val one = vm.melody.single()
+        vm.changeNote(one, one.copy(velocity = 0.3f))
+        vm.takeAsPlayed()
+        assertEquals(played, vm.melody.map { it.start })
+        assertEquals("the strength chosen stays", 1, vm.melody.count { it.velocity == 0.3f })
+    }
+
+    /** C18-remix-45: so does the note there before the take. */
+    @Test
+    fun asPlayedAfterItsStrengthChangedBringsBackTheNoteCovered() {
+        val old = Note(4 * NoteClip.TICKS_PER_STEP, 24, 60)
+        val vm = vm { it.copy(synthNotes = it.synthNotes.copy(notes = listOf(old))) }
+        vm.take { vm.key(3.4, 3.9) }
+        val before = vm.melody.size
+        vm.takeInTime(1f)
+        assertEquals("covered", before - 1, vm.melody.size)
+        val one = vm.melody.first { it.played != null }
+        vm.changeNote(one, one.copy(velocity = 0.3f))
+        vm.takeAsPlayed()
+        assertTrue("${vm.melody}", old in vm.melody)
+        assertEquals(before, vm.melody.size)
+    }
 }

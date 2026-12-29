@@ -343,3 +343,4 @@ Format : `- [ ] AAAA-MM-JJ · écran / capture · ce que dit Benjamin` ; `- [x]`
 - [ ] 2026-12-29 : Benjamin : « Go pour compiler mais ça sera quand tout sera réparer. Comme ça tu prépare au fur et a mesure ».
 - [ ] 2026-12-29 : « Passe à 3 discussions en tout. Trouve le bon compromis. Laisse les se fermer » (plafond noté dans DECISIONS, en vigueur)
 - [ ] 2026-12-29 : « News compteur plus rappelle fable si deux fois la même rouge » (compteur donné, rappel écrit dans REGLES-CHEF)
+- [ ] 2026-12-29 : « Nouvelle règle. Le compteur prend comme base le premier de ce matin » (écrit dans REGLES-CHEF, base 8h16)

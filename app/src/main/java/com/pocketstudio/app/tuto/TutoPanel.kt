@@ -1329,7 +1329,9 @@ fun TutoPanel(
             // Only where « Pourquoi ? » is pinned: a phone on its side has its panel as before (its buttons were cut).
             // Tour 9 F009: « Pourquoi ? » opened is pinned too, its reason right under it (on a phone on its side as well).
             val whyPinned = pinned || (whyOpen && why != null)
-            val lineAndHalf = if (whyPinned) with(density) { (MaterialTheme.typography.bodyLarge.lineHeight * 1.5f).roundToPx() } else 0
+            val lineAndHalf = if (whyPinned) with(density) { (MaterialTheme.typography.bodyLarge.lineHeight * 1.5f).roundToPx() }
+                // T18-14 (seat a, screen 93): on its side, one whole line at least: « Lire la suite » left half of one, cut through its letters.
+                else with(density) { MaterialTheme.typography.bodyLarge.lineHeight.roundToPx() }
             // Tour 7 P6/P7 bloc 0b (CI 353): « Lire la suite » over the cells to touch gives back the whole instruction, the
             // kit offer pinned under it or not (its card came once the packs' index was read and took the words' room):
             // there, the words' least room is their whole height, as far as the screen lets it.

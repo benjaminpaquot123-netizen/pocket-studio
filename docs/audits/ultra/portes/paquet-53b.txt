@@ -65,3 +65,15 @@ filtre: c18t 28b C18t28bCalageRateTest
 filtre: c18t 28b C18t28bAttenteTest
 filtre: c18t 28b C18t28bEnvoiCalageTest
 filtre: c18t 28b C18t28bCaseSuivanteTest
+zone: c18t 88 d860ecc27fc6a28bccc4e530627cd6627b8709c1
+filtre: c18t 88 *C18t88PadsTest
+filtre: c18t 88 *C18t88OndeTest
+filtre: c18t 88 *C18t88EcrireTest
+filtre: c18t 88 *C18t88ValseTest
+filtre: c18t 88 *C18t88PasTest
+filtre: c18t 88 *C18t88TropLongTest
+filtre: c18t 88 *C18t88AcidMesureTest
+filtre: c18t 88 *C18t88LongueVoixTest
+filtre: c18t 88 *C18t88FichierChoisiTest
+filtre: c18t 88 *C18t88PasMontreTest
+filtre: c18t 88 *C18t43NoticeTest

@@ -132,7 +132,7 @@ internal fun ExportOptionsPanel(export: com.pocketstudio.app.rhythm.ExportUi, ha
     val open = openState.value
     com.pocketstudio.ui.WithHelp(
         com.pocketstudio.app.help.ScreenHelp.FINAL_FILE,
-        about = listOf("export_final", "export_rate_*", "export_bits_*", "export_shaping", "export_range_*", "export_fade_in_*", "export_trim", "export_end_silence_*",
+        about = listOf("export_final", "export_rate_*", "export_bits_*", "export_shaping", "export_range_*", "export_fade_*", "export_trim", "export_end_silence_*",
             "export_artist", "export_cover", "export_report"),
     ) {
         // Chantier 2 (G4): a fold of its own (it opens in place), its rate and bits said on it, a changed one in orange.

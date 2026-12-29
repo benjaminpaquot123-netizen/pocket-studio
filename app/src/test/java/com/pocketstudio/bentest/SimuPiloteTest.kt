@@ -83,6 +83,12 @@ internal class SimuPilote(private val compose: ComposeTestRule, private val ecra
     lateinit var controleur: ActivityController<out ComponentActivity>
     private var micro = 0
 
+    /** What the end of the process makes the app forget (its memory): done at each opening, before the screen is made. */
+    var oubli: () -> Unit = {}
+
+    /** Called on each preparation screen met on the way into a pack, before « Passer ces N contrôles » is touched. */
+    var prepare: () -> Unit = {}
+
     init {
         // FileProvider keeps the folders of the first application of the process: each test here is another phone.
         androidx.core.content.FileProvider::class.java.declaredFields
@@ -93,6 +99,7 @@ internal class SimuPilote(private val compose: ComposeTestRule, private val ecra
     // --- Opening, closing ---------------------------------------------------------------------------------------
 
     fun ouvrir() {
+        oubli()
         controleur = Robolectric.buildActivity(ecran).setup()
         poser()
     }
@@ -109,8 +116,10 @@ internal class SimuPilote(private val compose: ComposeTestRule, private val ecra
         val garde = File(app.cacheDir, "simu-disque").apply { deleteRecursively() }
         app.filesDir.copyRecursively(garde)
         fermer()
+        val dates = garde.walkTopDown().filter { it.isFile }.map { it.relativeTo(garde).path }.toList().associateWith { File(app.filesDir, it).lastModified() }
         app.filesDir.listFiles()!!.forEach { it.deleteRecursively() }
         garde.copyRecursively(app.filesDir, overwrite = true)
+        dates.forEach { (chemin, date) -> if (date > 0) File(app.filesDir, chemin).setLastModified(date) }
         garde.deleteRecursively()
         ouvrir()
     }
@@ -177,7 +186,13 @@ internal class SimuPilote(private val compose: ComposeTestRule, private val ecra
 
     fun photo(nom: String) {
         val f = File("build/simu-captures/$nom.png").apply { parentFile!!.mkdirs() }
-        f.outputStream().use { compose.onAllNodes(isRoot()).onFirst().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+        f.outputStream().use { compose.onAllNodes(isRoot())[0].captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+        // A dialog is a window of its own (captureToImage would show the screen under it): its view, drawn apart.
+        val d = org.robolectric.shadows.ShadowDialog.getLatestDialog()?.takeIf { it.isShowing }?.window?.decorView ?: return
+        if (d.width == 0 || d.height == 0) return
+        val image = Bitmap.createBitmap(d.width, d.height, Bitmap.Config.ARGB_8888)
+        compose.runOnUiThread { d.draw(android.graphics.Canvas(image)) }
+        File(f.path.removeSuffix(".png") + "-fenetre.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
     // --- Hands --------------------------------------------------------------------------------------------------
@@ -206,17 +221,21 @@ internal class SimuPilote(private val compose: ComposeTestRule, private val ecra
         assertTrue("jamais arrivé : $quoi ; vu : ${textes()}", but())
     }
 
-    fun entrer(n: Int) {
+    /** Touches pack [n]; false when it was finished on the way (nothing left to ask). */
+    fun entrer(n: Int): Boolean {
         assertTrue("pas de paquet $n", trouve("bentest_paquet_$n"))
         toucher("bentest_paquet_$n")
-        repeat(3) {
-            if (enPaquet()) return
+        repeat(6) {
+            if (enPaquet()) return@repeat
+            if (la(PREPARATION)) { prepare(); toucher(PREPARATION); return@repeat }
             val b = compose.onAllNodes(hasClickAction()).fetchSemanticsNodes().firstOrNull { DEBUT.containsMatchIn(mots(it).joinToString(" ")) } ?: return@repeat
             compose.runOnUiThread { b.config.getOrNull(SemanticsActions.OnClick)?.action?.invoke() }
             poser()
         }
+        if (!enPaquet()) { accueil(); if (vert(n)) return false }
         assertTrue("le paquet $n ne s'ouvre pas ; vu : ${textes()}", enPaquet())
         for (t in listOf(NON, PASSER)) assertTrue("pas de « $t » dans le paquet $n", trouve(t))
+        return true
     }
 
     /** The control on the screen, without the counters. */
@@ -226,8 +245,8 @@ internal class SimuPilote(private val compose: ComposeTestRule, private val ecra
 
     /** Plays pack [n] from the control it stands on: [reponses] gives the answer by step; [arret] stops after that many. */
     fun jouer(n: Int, arret: Int = Int.MAX_VALUE, chaque: (Int) -> Unit = {}, reponses: (Int) -> String = { OUI }): Joue {
-        entrer(n)
         val vus = mutableListOf<Vu>()
+        if (!entrer(n)) return Joue(n, vus)
         while (enPaquet()) {
             if (vus.size == arret) { vus += Vu(controle(), null); break }
             assertTrue("le paquet $n a plus de 50 contrôles", vus.size < 50)
@@ -238,7 +257,6 @@ internal class SimuPilote(private val compose: ComposeTestRule, private val ecra
             toucher(r)
             if (enPaquet()) assertTrue("paquet $n, contrôle ${vus.size} : « $r » ne fait rien ; vu : $avant", textes() != avant)
         }
-        assertTrue("paquet $n : aucun contrôle", vus.isNotEmpty())
         if (arret == Int.MAX_VALUE) accueil()
         return Joue(n, vus)
     }
@@ -252,6 +270,17 @@ internal class SimuPilote(private val compose: ComposeTestRule, private val ecra
         ShadowToast.reset()
         val avant = textes()
         toucher(RAPPORT)
+        // The app counts on another thread, then opens its window: never judged before it is there.
+        val pret = System.nanoTime() + 20_000_000_000L
+        while (!la(VIDE) && !la(ENVOYER) && textes() == avant && System.nanoTime() < pret && shadowOf(controleur.get()).peekNextStartedActivity() == null) { Thread.sleep(20); poser() }
+        annonce = textesDe(ANNONCE)
+        if (la(VIDE)) {
+            message = listOf(textesDe(VIDE))
+            photo("4-rapport-vide")
+            toucher(VIDE_OK)
+            return null
+        }
+        if (la(ENVOYER)) { photo("4-rapport-annonce"); toucher(ENVOYER) }
         val fin = System.nanoTime() + 20_000_000_000L
         while (System.nanoTime() < fin) {
             poser()
@@ -265,6 +294,9 @@ internal class SimuPilote(private val compose: ComposeTestRule, private val ecra
     }
 
     var message: List<String> = emptyList()
+
+    /** What the app says will go, before it goes. */
+    var annonce: String = ""
 
     class Rapport(val nom: String, val entrees: Map<String, String>, val noms: List<String>) {
         val tout get() = entrees.values.joinToString("\n")
@@ -328,6 +360,11 @@ internal class SimuPilote(private val compose: ComposeTestRule, private val ecra
         const val NON = "bentest_non"
         const val PASSER = "bentest_passer"
         const val RAPPORT = "bentest_generer_rapport"
+        const val PREPARATION = "bentest_preparation_passer"
+        private const val ANNONCE = "bentest_rapport_annonce"
+        private const val ENVOYER = "bentest_rapport_envoyer"
+        private const val VIDE = "bentest_rapport_vide"
+        private const val VIDE_OK = "bentest_rapport_ok"
         val COMPTEUR = Regex("\\d+\\s*(/|sur|de)\\s*\\d+|\\d+\\s*%")
         private val DEBUT = Regex("commencer|reprendre|continuer|c'est parti|ouvrir", RegexOption.IGNORE_CASE)
         private val PASSAGE = Regex("retour|accueil|paquets|terminer|fermer|d'accord|^ok$|menu", RegexOption.IGNORE_CASE)

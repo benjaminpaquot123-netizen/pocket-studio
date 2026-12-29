@@ -3,6 +3,8 @@ package com.pocketstudio.app.remix
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -250,6 +252,40 @@ class T1811CutTest {
             touch("thumb_undo")
             assertEquals("« Annuler » once more, back to step $i", states[i], kept() to h.vm.project.value.tempoBpm)
         }
+    }
+
+    /** V2-020: a song of the library cut apart leaves the project alone; its cuts go back by the bar all the same. */
+    @Test
+    fun aCutOfALibrarySongIsTakenBackAtTheThumbToo() {
+        val mine = song(MINE, "Boys")
+        song(OTHER, "Autre")
+        h.start(simple = true, launchChoice = true, build = { useSong(mine) })
+        androidx.lifecycle.ViewModelProvider(com.pocketstudio.app.projects.AppViewModels.of(h.app))[RemixViewModel::class.java].refreshSets()
+        tap("launch_continue")
+        tap("thumb_more")
+        tap("plus_library")
+        tap("library_cut_$OTHER")
+        h.awaitTag("cut_screen")
+        tap("cut_auto")
+        tap("cut_auto_${com.pocketstudio.model.AutoCut.Bars.ordinal}")
+        h.awaitTag("cut_here")
+        // Every step so far goes back: the bar's ↶ is off before the cut.
+        repeat(20) { if (h.vm.session.canUndo.value || CutHand.undoIsCut()) touch("thumb_undo") }
+        assertTrue("nothing of the project's to take back", !h.vm.session.canUndo.value)
+        compose.onNodeWithTag("thumb_undo", useUnmergedTree = true).assertIsNotEnabled()
+        fun pieces() = CutHand.open!!.model.pieces.size
+        val before = pieces()
+        cutOnceAt(0.43f)
+        assertEquals("the cut is made", before + 1, pieces())
+        compose.onNodeWithTag("thumb_undo", useUnmergedTree = true).assertIsEnabled()
+        touch("thumb_undo")
+        assertEquals("« Annuler » takes the cut back", before, pieces())
+        compose.onNodeWithTag("thumb_redo", useUnmergedTree = true).assertIsEnabled()
+        touch("thumb_redo")
+        assertEquals("« Rétablir » gives the cut again", before + 1, pieces())
+        touch("thumb_undo")
+        assertEquals("and « Annuler » takes it back once more", before, pieces())
+        assertTrue("the cut screen is still open", shown("cut_screen"))
     }
 
     /** V2-028: the files being made are said at the top of the cut screen too, whose top bar is away. */

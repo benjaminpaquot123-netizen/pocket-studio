@@ -191,6 +191,44 @@ class P39LiveRemixTest {
         vm.stop()
     }
 
+    /** A whole take of row [row] alone, played with its own passage, put after the song when [append]. */
+    private fun plainTake(vm: RhythmViewModel, row: Int, append: Boolean) {
+        NativeEngine.sink = null
+        vm.setTakeAppend(append)
+        vm.togglePlay()
+        vm.takeClockForTest = 5
+        vm.togglePerformance()
+        vm.launchRow(row)
+        for (k in 0 until LiveSlots.COUNT) vm.liveLaunchedForTest(k, row, 16)
+        vm.takeClockForTest = 16; vm.tickPerformance()
+        assertTrue("recording: ${vm.take.value}", vm.take.value is TakeUi.Recording)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))  // as on the phone: the screen sees the take run
+        vm.takeClockForTest = 52; vm.tickPerformance()
+        vm.togglePerformance()
+        waitUntil("the take written: ${vm.take.value}") { vm.take.value is TakeUi.Done }
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
+        NativeEngine.sink = sink
+        vm.stop()
+    }
+
+    /** A new version undone, then a take put after the song: the choice made in the take the song holds is still known. */
+    @Test
+    fun thePassageLaunchedInTheTakeStaysOnceANewVersionIsUndone() {
+        val vm = taken()
+        vm.stop()
+        val first = vm.project.value.liveTake
+        plainTake(vm, 0, append = false)
+        assertTrue("control: a new version", vm.project.value.liveTake != first)
+        var undos = 0
+        while (vm.project.value.liveTake != first && undos++ < 5) vm.undo()
+        assertEquals("control: the first take is back", first, vm.project.value.liveTake)
+        plainTake(vm, 0, append = true)
+        assertTrue("control: put after the song", vm.project.value.song.any { it.scene == 1 } && vm.project.value.liveTake != first)
+        put(vm, 1)
+        assertEquals("the passage launched in the first take", listOf(0), vm.project.value.song.filter { it.scene == 1 }.map { it.sceneFor(SongPart.REMIX) }.distinct())
+        vm.stop()
+    }
+
     /** S-68-1: « Variation » of a part, a passage put in the variation's own cell: that one is heard in the part. */
     @Test
     fun aPassagePutInAVariationsCellIsHeardInItsPart() {

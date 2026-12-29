@@ -1,19 +1,27 @@
 package com.pocketstudio.app.rhythm
 
+import androidx.lifecycle.viewModelScope
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.RhythmViewModel.LiveTempo
+import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.LivePads
 import com.pocketstudio.model.i18n.tr
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 // Put a sound on one live pad. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
-/** Live pad [pad] gets the sound of drum pad [drumPad] (the same file, nothing copied). */
+/** Live pad [pad] gets the sound of drum pad [drumPad] (the same file, nothing copied), as it is heard there: its pitch, its way, its volume (C18-live-99). */
 internal fun RhythmViewModel.liveFromDrumPadBody(pad: Int, drumPad: Int) {
     val s = project.value.drums.lanes.getOrNull(drumPad)?.sample ?: return
     val seconds = padSamples.info.value[s.file]?.seconds ?: 0.0
-    session.edit { p -> p.copy(live = p.live.with(pad, LiveClip(s.file, s.name, LivePads.beatsFor(seconds, p.tempoBpm, p.beatsPerBar)).onPadOf(p.live.at(pad)))) }
+    session.edit { p ->
+        val clip = LiveClip(s.file, s.name, LivePads.beatsFor(seconds, p.tempoBpm, p.beatsPerBar)).onPadOf(p.live.at(pad))
+        p.copy(live = p.live.with(pad, clip.copy(pitch = s.pitch.roundToInt(), reverse = s.reverse, gain = s.gain).sanitized()))
+    }
     pushLive()
 }
 
@@ -32,5 +40,17 @@ internal fun RhythmViewModel.placeOnLivePadBody(pad: Int, pcm: Pcm, name: String
     AppLog.add("Pad live $shown : « $name » de la bibliothèque")
     val busy = if (paged) tr("Pose du son sur le pad %s…", shown) else tr("Pose du son sur le pad live %d…", pad + 1)
     sampleJob(busy, live = pad, liveTempo = LiveTempo(known, oneShot, shot = paged && oneShot)) { padSamples.add(pcm, name) }
+    // V1-269: which pad it is on, said once it is there (it may be out of sight).
+    onceOnLivePad(pad) {
+        val said = DefaultNames.shownSample(name)
+        saidDone(if (paged) tr("« %1\$s » est sur le pad %2\$s.", said, shown) else tr("« %1\$s » est sur le pad live %2\$d.", said, pad + 1))
+    }
     return true
+}
+
+/** [then] with the sound on live pad [pad], once the work just begun ([sampleJob]) has put it there; never when it failed. */
+internal fun RhythmViewModel.onceOnLivePad(pad: Int, then: (LiveClip) -> Unit) {
+    viewModelScope.launch {
+        if (sampleTask.first { it == SampleTask.Idle || it is SampleTask.Failed } == SampleTask.Idle) project.value.live.at(pad)?.let(then)
+    }
 }

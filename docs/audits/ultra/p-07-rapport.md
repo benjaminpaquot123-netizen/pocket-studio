@@ -66,21 +66,24 @@ chemin: Guide, « Plus tard » | test: P07GuideSaidTest#plusTardIsSaidPutOffNotD
 chemin: Guide, « Sauter » | test: P07GuideSaidTest#aStepSkippedIsSaidSkippedNeverDone
 chemin: Guide, « Change un son » | test: P07GuideSaidTest#changingASoundTicksTheStepAndTheNextOneShows
 chemin: Guide, un choix touché deux fois | test: P07GuideSaidTest#aChoiceTouchedTwiceIsMadeAndSaidOnce
-chemin: Guide, « Gauche, droite, centre » | test: P07GuideCardsTest#placingComesBeforeKeepingThePlaces
-chemin: Guide, volumes placés pour moi, une piste encore loin | test: P07GuideCardsTest#theVolumesStepIsNotDoneWhileATrackIsStillAway
 chemin: Guide, « Placer chaque piste pour moi », une piste encore loin : le message | test: P07GuideSaidTest#placingThatLeavesATrackAwayAsksForOneMoreTouch
-chemin: Guide, « Ça sonne déjà juste » après « Placer » | test: P07GuideCardsTest#keepingTheVolumesEndsTheStepStillOpenAfterPlacing
-chemin: Guide en Simple, Drop pas plus fort que le Break | test: P07GuideCardsTest#aDropNoLouderThanTheCalmPartIsSaidSo
-chemin: Mix en Simple, piste ou kick à −50, morceau mesuré | test: P07GuideCardsTest#aTrackLoweredToMinusFiftyIsSaidNearlySilentOnceMeasuredToo
-chemin: Guide, volumes gardés à l'oreille | test: P07GuideCardsTest#keepingTheVolumesLeavesNoTrackOutOfPlaceUnderTheStep
-chemin: Guide, volume déjà au bout | test: P07GuideCardsTest#aTrackTheFaderCannotBringBackDoesNotHoldTheStep
-chemin: Guide en Simple, constats du mix | test: P07GuideCardsTest#aSimpleCardsFactsHaveNoTechnicalWord
-chemin: Guide, « Ta touche à toi » | test: P07GuideCardsTest#myOwnTouchSaysWhatToDoAndWhatAFillIs
-chemin: Mix en Simple, piste à −50 | test: P07GuideCardsTest#aTrackLoweredToMinusFiftyIsSaidNearlySilent
-chemin: Mix en Simple, piste à zéro ou coupée | test: P07GuideCardsTest#aTrackPutToZeroOrMutedOnPurposeIsNoTip
-chemin: Mon morceau, première partie rendue unique | test: P07GuideCardsTest#theFirstPartIsIntroAndTheOtherComesAfterAsIntro2
 chemin: « Ce qui joue » en Simple | test: P07WhatPlaysIntroTest#rowsWithoutTheirButtonAreNotPromisedOne
 chemin: « Ce qui joue », toutes les lignes ont leur bouton | test: P07WhatPlaysIntroTest#everyRowWithItsButtonKeepsThePromise
+
+Prouvés par un test du modèle (`project-model/src/test`), pas de l'appli, donc hors de la liste des chemins :
+
+- Guide, « Gauche, droite, centre » : `P07GuideCardsTest#placingComesBeforeKeepingThePlaces`
+- Guide, volumes placés pour moi, une piste encore loin : `P07GuideCardsTest#theVolumesStepIsNotDoneWhileATrackIsStillAway`
+- Guide, « Ça sonne déjà juste » après « Placer » : `P07GuideCardsTest#keepingTheVolumesEndsTheStepStillOpenAfterPlacing`
+- Guide en Simple, Drop pas plus fort que le Break : `P07GuideCardsTest#aDropNoLouderThanTheCalmPartIsSaidSo`
+- Mix en Simple, piste ou kick à −50, morceau mesuré : `P07GuideCardsTest#aTrackLoweredToMinusFiftyIsSaidNearlySilentOnceMeasuredToo`
+- Guide, volumes gardés à l'oreille : `P07GuideCardsTest#keepingTheVolumesLeavesNoTrackOutOfPlaceUnderTheStep`
+- Guide, volume déjà au bout : `P07GuideCardsTest#aTrackTheFaderCannotBringBackDoesNotHoldTheStep`
+- Guide en Simple, constats du mix : `P07GuideCardsTest#aSimpleCardsFactsHaveNoTechnicalWord`
+- Guide, « Ta touche à toi » : `P07GuideCardsTest#myOwnTouchSaysWhatToDoAndWhatAFillIs`
+- Mix en Simple, piste à −50 : `P07GuideCardsTest#aTrackLoweredToMinusFiftyIsSaidNearlySilent`
+- Mix en Simple, piste à zéro ou coupée : `P07GuideCardsTest#aTrackPutToZeroOrMutedOnPurposeIsNoTip`
+- Mon morceau, première partie rendue unique : `P07GuideCardsTest#theFirstPartIsIntroAndTheOtherComesAfterAsIntro2`
 corrige: V2-190 | gravité: moyen
 corrige: V2-191 | gravité: moyen
 corrige: V2-281 | gravité: moyen

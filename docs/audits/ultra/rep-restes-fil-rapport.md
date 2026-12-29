@@ -45,6 +45,7 @@ corrige: V2-056 | gravité: moyen
 - 451 et 314 : `0743a3d651` puis `2884586d94` et `2362afc08b` (une seule voie d'annulation).
 - 316 et 319 : `c1a78d1342` puis `fde1889aa1`.
 - 319, après une première relecture (longueur donnée par les notes, « Arrêter » remis pendant une prise, choix fait juste après la fin) : `fde246169f` puis `de4b9ca7b7`.
+- 319, après la deuxième relecture (« Annuler » le choix d'une partie pendant que l'autre joue) : `84c9b1ad31` puis `8a414c1072`.
 - 405 : `8b52a8d951` puis `b665d9b1d3`.
 - V2-066 : `beab9049eb` puis `d4276e3766`.
 - Points 9 et 10 : `98064b69c8`.
@@ -55,7 +56,7 @@ corrige: V2-056 | gravité: moyen
 - **V2-066, limite** : la phrase de la feuille conseille ↶, qui ne fait rien tant que la prise tourne ; il marche dès qu'elle est finie. Laissé : phrase déjà traduite, réutilisée.
 - **Rouges hérités, hors de la fiche** : `ArchitectureRulesTest#oneSoundBrowser` et `CountWordsTest#aCountedWordGoesThroughThePluralRule` (phrases comptées de `RvmNotes.kt:51`, `RvmNoteTakes.kt:114`, `RvmAcidPages.kt:29,38,39`). Aucun ne nomme un fichier du lot.
 
-## Vérifications (sur le dernier code, `de4b9ca7b7`)
+## Vérifications (sur le dernier code, `8a414c1072`)
 - Tests neufs et 184 classes voisines (tempo, boucle, écoute, morceau, Live, lots 80 à 99) : verts. `:project-model:test` en entier : vert sur `b6da5d8b73` (modèle inchangé depuis).
 - `scripts/bench/garde-transverse.sh` : vert, 48 classes, 757 tests. `scripts/bench/selftest.sh` : vert, 401 verts, 0 rouge, 168 sautés connus.
 - Avant la fusion de l'intégration seulement : les 94 anciennes classes qui touchent au code changé ; un seul rouge, `oneSoundBrowser`, hérité.

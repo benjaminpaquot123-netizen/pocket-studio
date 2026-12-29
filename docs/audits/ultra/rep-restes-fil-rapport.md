@@ -59,3 +59,4 @@ corrige: V2-056 | gravité: moyen
 - Avant la fusion de l'intégration seulement : les 94 anciennes classes qui touchent au code changé ; un seul rouge, `oneSoundBrowser`, hérité.
 - Feuille des versions avec la phrase neuve, regardée à 360 dp en français, allemand et arabe : rien de coupé (l'arabe sans l'écran en miroir). Rien écouté, rien essayé sur un téléphone.
 - Pas verts : `Cma89RecordStaysPutTest`, `ArchitectureRulesTest#oneSoundBrowser`, `CountWordsTest`.
+- Pré-vol depuis un atelier posé sur l'intégration (`1ea3e8fe25`) : se fusionne sans conflit, mais RECALÉ sur deux lignes, « fichiers hors de la liste » et « touche engine/ ». Les deux viennent des lots de base empilés (REP-RESTES-PISTES, C18T-54), pas encore dans l'intégration : les commits propres à ce lot ne touchent que la liste « fichiers: » et ses deux textes, et rien dans `engine/`.

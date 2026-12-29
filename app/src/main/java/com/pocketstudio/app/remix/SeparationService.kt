@@ -80,7 +80,8 @@ class SeparationService : Service() {
         when (intent?.action) {
             ACTION_CANCEL -> if (cancelApplies(if (running) currentJob else null, intent.getStringExtra(EXTRA_JOB))) {
                 pass?.cancelled?.set(true)
-                dropNext()
+                // The pass ending is the generator's: it says nothing of the song that waited behind it.
+                if (dropNext() && runningJob == JOB_GENERATION) SeparationJob.set(SeparationState.Idle)
                 if (!running) finish()
             }
             ACTION_DOWNLOAD_GENERATION -> if (!running) {
@@ -94,6 +95,7 @@ class SeparationService : Service() {
                         if (before != null) {
                             // Shown on its way from now on, so it can be cancelled while it waits.
                             GenerationJob.set(ModelDownload.Running(0f))
+                            notifyWait(before.kind == JOB_SEPARATION, intent)
                             before.join()
                             if (pass.cancelled.get()) throw CancellationException()
                         }
@@ -251,11 +253,13 @@ class SeparationService : Service() {
         next.run(scope) { block(next, before) }
     }
 
-    /** The song waiting for its turn is given up (« Annuler », or Android stops the service). */
-    private fun dropNext() {
+    /** The song waiting for its turn is given up (« Annuler », or Android stops the service). True when there was one. */
+    private fun dropNext(): Boolean {
+        val dropped = next != null
         next?.data?.let { runCatching { contentResolver.releasePersistableUriPermission(it, Intent.FLAG_GRANT_READ_URI_PERMISSION) } }
         next = null
         _waiting.value = false
+        return dropped
     }
 
     /** A job ended: the one asked for meanwhile starts, or the service stops. */
@@ -281,8 +285,9 @@ class SeparationService : Service() {
         // Before the stop itself: the pass reads it to know what came is to be kept, and what to say.
         pass?.stopped = why
         pass?.cancelled?.set(true)
-        dropNext()
-        if (generation) GenerationJob.set(ModelDownload.Failed(why)) else SeparationJob.set(SeparationState.Failed(why))
+        val dropped = dropNext()
+        if (generation) GenerationJob.set(ModelDownload.Failed(why))
+        if (!generation || dropped) SeparationJob.set(SeparationState.Failed(why))
         finish()
     }
 
@@ -327,7 +332,7 @@ class SeparationService : Service() {
         val specs = GenerationModel.SPECS
         VerifiedDownload.checkRoom(specs.map { it to GenerationModel.file(this, it) }, filesDir.usableSpace)
         var done = 0L
-        GenerationJob.set(ModelDownload.Running(0f))
+        if (speaks(pass)) GenerationJob.set(ModelDownload.Running(0f))
         for (spec in specs) {
             val target = GenerationModel.file(this, spec)
             if (target.length() != spec.sizeBytes) {

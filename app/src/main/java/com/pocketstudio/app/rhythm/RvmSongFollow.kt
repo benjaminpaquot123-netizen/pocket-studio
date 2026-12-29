@@ -59,12 +59,14 @@ internal fun RhythmViewModel.lengthsOf(p: Project) = listOf(p.allScenes.indices.
 
 /**
  * S-85-1: a track without a note, added or taken away, changes nothing heard in the part: the edit is counted as seen
- * before [loopOnEdit] looks at it, so the song goes on. Runs on every edit, just before it.
+ * before [loopOnEdit] looks at it, so the song goes on. Runs on every edit, just before it. Only while the part shown
+ * is the one heard: a take on a melody of its own makes such a track, and must still bring the sound to the part shown.
  */
 private fun RhythmViewModel.skipEmptyTracks() {
     val before = lastEdited
     val now = project.value
     if (before === now || before.tracks.size == now.tracks.size) return
+    if (now.song.getOrNull(_sessionUi.value.songIndex)?.scene != now.scene) return
     fun Project.without(other: Project): Project {
         val ids = other.tracks.map { it.id }.toSet()
         return copy(tracks = tracks.filter { it.id in ids || it.notes.notes.isNotEmpty() })

@@ -102,7 +102,8 @@ object StemStore {
 
     /** S-28a-3: the songs of an older app get their finer tempo behind the list, which never waits: the next reading has it. */
     private fun refineBehind(sets: List<StemSet>) {
-        val old = sets.filter { analysisOf(it.dir) < ANALYSIS }
+        // Asked once each while the app lives: a full phone keeps no result, and must not start over at every reading.
+        val old = sets.filter { analysisOf(it.dir) < ANALYSIS && asked.add(it.dir.path) }
         if (old.isNotEmpty()) thread(isDaemon = true, name = "stem-tempo") { old.forEach(::withFinerTempo) }
     }
 
@@ -123,6 +124,9 @@ object StemStore {
             }
         }
     }
+
+    /** The songs [refineBehind] has already had analysed, by folder. */
+    private val asked = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
 
     /** One tempo analysis at a time. */
     private val analysing = Any()

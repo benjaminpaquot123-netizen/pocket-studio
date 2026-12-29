@@ -350,7 +350,7 @@ internal fun durationText(seconds: Double): String {
  * The file was written without the limiter. Its bits say it, not the chip, which may be touched after the export:
  * a WAV is in 32-bit float for that reason alone, unless its bits were picked by hand (then the chip is all there is).
  */
-private fun madeWithoutLimiter(export: ExportUi): Boolean =
+internal fun madeWithoutLimiter(export: ExportUi): Boolean =
     export.writtenFormat == com.pocketstudio.app.rhythm.ExportFormat.Wav && (if (export.pro.bits == null) export.writtenBits == 32 else export.noLimiter)
 
 /**

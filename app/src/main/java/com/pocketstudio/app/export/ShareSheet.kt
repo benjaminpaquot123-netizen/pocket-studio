@@ -639,8 +639,11 @@ fun ShareSheetContent(
                     var details by rememberSaveable { mutableStateOf(false) }
                     // Tour 6, control seat Ac-3 (screen 45): beside a sentence on two lines, « détails ? » read in its middle
                     // (« comme la musique de détails ? club »): the sentence whole, then « détails » and its « ? » under it.
+                    // V2-199: a file not made yet has no volume of its own: the figure is the one aimed at, and says so.
+                    val figure = String.format(com.pocketstudio.model.i18n.I18n.lang.locale, "%.1f", lufs).replace('-', '−')
+                    val words = shareLevelWords(lufs, ui.exportLufs?.let { ui.target?.choice })
                     Text(
-                        shareSigned(tr("Volume : %s, %s", String.format(com.pocketstudio.model.i18n.I18n.lang.locale, "%.1f", lufs).replace('-', '−'), shareLevelWords(lufs, ui.exportLufs?.let { ui.target?.choice }))),
+                        shareSigned(if (ui.exportLufs != null) tr("Volume visé : %1\$s, %2\$s", figure, words) else tr("Volume : %s, %s", figure, words)),
                         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.fillMaxWidth().testTag("share_loudness"),
                     )
                     // T17-82: without a volume aimed at, the figure is what was heard since ▶, not the file's: it says so.

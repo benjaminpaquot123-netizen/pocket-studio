@@ -168,6 +168,18 @@ class P34PlayedTakeTest {
         assertEquals(PlayedTakeUi.Ready, back.padLive.played.ui.value)
     }
 
+    /** Thrown away while the phone still looks for the takes of the project just opened. */
+    @Test
+    fun aTakeThrownAwayAsItsProjectOpensDoesNotComeBack() {
+        record(open(id))
+        val back = open(id)
+        assertEquals(PlayedTakeUi.Done(2), back.padLive.played.ui.value)
+        Thread.sleep(500)  // read, on its way to the screen
+        back.padLive.played.cancel()
+        settle()
+        assertEquals(PlayedTakeUi.Ready, back.padLive.played.ui.value)
+    }
+
     /** The phone is full, and the project is closed again before its take is back on the screen: it is only in memory. */
     @Test
     fun aTakeNotWrittenIsNotLostWhenItsProjectIsClosedAgainAtOnce() {

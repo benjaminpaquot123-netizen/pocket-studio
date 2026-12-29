@@ -456,7 +456,7 @@ class SimuConsignesTest {
             PrefsTutoStore(h.app).save(projectId, TutoProgress("acid_techno", TutoLevel.Pro, current = "filter", done = steps.takeWhile { it.id != "filter" }.map { it.id }.toSet()))
         })
         patiente(10)
-        consigne("avance")
+        consigne("avance", repris = true)
     }
 
     /** How wide of the Drop's bars a finger may go, and what the app says of where those bars are: measured, not judged. */
@@ -599,12 +599,14 @@ class SimuConsignesTest {
     }
 
     /** CMA-47 from its first word to its last, the same touches whatever song the course was in: someone who only reads. */
-    private fun consigne(nom: String) {
+    private fun consigne(nom: String, repris: Boolean = false) {
         val recommencer = "Recommencer le tuto (nouveau morceau vide)"
         dit("CMA-47", "J'apprends", "Pro", "Acid techno", "Chapitres", recommencer, "Le geste du filtre", "Créer la partie", "Structure", "Parties", "Déplier", "Y aller", *reglages.toTypedArray())
         val depart = morceau()
         touche("J'apprends"); touche("Pro"); touche("Acid techno")
         val cours = surLeMorceau(depart)
+        // The start under test is the one played: a course under way is taken up in its own song, never swapped for a new one.
+        if (repris) assertEquals("le tuto reprend dans le morceau déjà avancé", depart, cours)
         touche("Chapitres")
         photo("e-CMA-47-$nom-chapitres")
         touche(recommencer)

@@ -174,4 +174,15 @@ class T1808EnergySaidTest {
         val clip = AudioClip("loop.wav", "Boucle", seconds = 2.0, loopSteps = 16, scene = 0)
         refused(drumsOnly.copy(tempoBpm = 120.0, audioTracks = listOf(AudioTrack(0, "Boucle", clip = clip))).sanitized(), 2, "pas de basse")
     }
+
+    /** V2-158: « 1 » then « 2 »: with nothing but the recording left, « 2 » is not said done either. */
+    @Test
+    fun energyTwoAfterOneOnARecordingSaysThereIsNoBass() {
+        val clip = AudioClip("loop.wav", "Boucle", seconds = 2.0, loopSteps = 16, scene = 0)
+        val vm = show(drumsOnly.copy(tempoBpm = 120.0, audioTracks = listOf(AudioTrack(0, "Boucle", clip = clip))).sanitized())
+        touch("part_energy_1")
+        val line = touch("part_energy_2")
+        assertTrue("« $line »", "pas de basse" in line)
+        assertEquals(1, vm.project.value.partEnergy(0))
+    }
 }

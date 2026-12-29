@@ -173,4 +173,15 @@ class T1808AddPartTest {
         val q = vm.project.value
         assertEquals(listOf(20, 20), q.song.indices.map { q.partBars(it) })
     }
+
+    /** V2-055, a first part longer than sixteen passes, its voice silent: one part as long, not two. */
+    @Test
+    fun aVeryLongPartWithASilentVoiceComesInOnePart() {
+        val clip = AudioClip("voix.wav", "Voix", seconds = 6.0, scene = 1, once = true)
+        val vm = screens.t1808Model(t1808Project(listOf(SongPart(1, bars = 32), SongPart(0))).copy(tempoBpm = 120.0, audioTracks = listOf(AudioTrack(0, "Voix", clip = clip))).sanitized())
+        vm.togglePartTrack(0, SongPart.audio(0))
+        vm.addSongPart(1)
+        val q = vm.project.value
+        assertEquals(listOf(32, 1, 32), q.song.indices.map { q.partBars(it) })
+    }
 }

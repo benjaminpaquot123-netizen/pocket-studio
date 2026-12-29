@@ -150,6 +150,20 @@ class P37MasterProTest {
         }
     }
 
+    /** S-16-6: the answer belongs to that touch: room made, then the master filled again, nothing was asked since. */
+    @Test
+    fun aMasterFilledAgainLaterIsNotSaidByItself() {
+        fun with(n: Int) = Project().let { p -> p.copy(mixer = p.mixer.copy(master = List(p.mixer.master.size) { if (it < n) Insert.of(EffectType.CHORUS) else Insert() })) }
+        val all = Project().mixer.master.size
+        val project = MutableStateFlow(with(all))
+        panel(controller(project, "again"))
+        compose.onNodeWithTag("pro_chain").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertTrue("the touch is answered", shown("pro_chain_full"))
+        for (n in listOf(all - 1, all)) { project.value = with(n); compose.waitForIdle() }
+        assertTrue("warned again though nothing was asked since", !shown("pro_chain_full"))
+    }
+
     /** S-n8-3: « … n'en joue jamais une d'un autre projet »: the next project opens its panel before the first one closes. */
     @Test
     fun anotherProjectsReferenceIsOutWhileThisOnesIsRead() {

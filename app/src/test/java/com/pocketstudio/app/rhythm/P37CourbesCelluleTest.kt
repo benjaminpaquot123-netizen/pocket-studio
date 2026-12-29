@@ -10,6 +10,7 @@ import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.AutomationLane
 import com.pocketstudio.model.LiveSlots
+import com.pocketstudio.model.Mixer
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
 import com.pocketstudio.model.Scene
@@ -69,12 +70,12 @@ class P37CourbesCelluleTest {
             AutomationLane(AutoTarget(AutoTarget.PAN, ch), mode = AutomationLane.PER_SCENE, sceneValues = mapOf(0 to flat(a), 1 to flat(b)))
         return base.copy(
             drums = drums, scenes = listOf(Scene("A", drums = drums), Scene("B", drums = drums)), song = listOf(SongPart(0), SongPart(1)),
-            automation = listOf(lane(0, 0.2f, 0.9f), lane(2, 0.3f, 0.8f)),
+            automation = listOf(lane(0, 0.2f, 0.9f), lane(2, 0.3f, 0.8f), lane(Mixer.MASTER, 0.4f, 0.7f)),
         )
     }
 
-    /** Part A plays, an edit is made in it, then the drums' cell of part B waits for its launch line. */
-    private fun cellWaiting(): RhythmViewModel {
+    /** Part A plays and an edit is made in it. */
+    private fun playing(): RhythmViewModel {
         NativeEngine.sink = engine
         val id = "p37-cellule-${System.nanoTime()}"
         File(app.filesDir, "projects").deleteRecursively()
@@ -90,6 +91,12 @@ class P37CourbesCelluleTest {
         idle(100)
         assertTrue("the music plays", vm.transport.value.playing)
         vm.toggleHit(1, 2)
+        return vm
+    }
+
+    /** … then the drums' cell of part B waits for its launch line. */
+    private fun cellWaiting(): RhythmViewModel {
+        val vm = playing()
         vm.launchPad(SongPart.DRUMS, 1)
         assertEquals("the cell waits", 1, vm.liveGrid.value?.slot(LiveSlots.DRUMS)?.pending)
         assertEquals("its curve waits with it", 0.9f, engine.waiting[0])
@@ -102,6 +109,7 @@ class P37CourbesCelluleTest {
         assertEquals("the drums playing keep theirs", 0.2f, engine.playing[0])
         assertEquals("the first track, that nobody launched, keeps its own", 0.3f, engine.playing[1])
         assertEquals("nothing waits for the first track", null, engine.waiting[1])
+        assertEquals("nor for the master", null, engine.waiting[2])
     }
 
     @Test
@@ -117,6 +125,19 @@ class P37CourbesCelluleTest {
         val vm = cellWaiting()
         vm.addAutomation(AutoTarget(AutoTarget.PAN, 1))
         stillWaits(vm)
+    }
+
+    /** The whole row of part B waits: the master's curve comes with it, as well as every track's. */
+    @Test
+    fun undoingWhileARowWaitsLeavesTheMastersCurveToo() {
+        val vm = playing()
+        vm.launchRow(1)
+        assertEquals("the row waits", 1, vm.liveGrid.value?.pendingRow)
+        assertEquals("the curves wait with it", mapOf(0 to 0.9f, 1 to 0.8f, 2 to 0.7f), engine.waiting.toMap())
+        vm.undo()
+        assertEquals("the row still waits", 1, vm.liveGrid.value?.pendingRow)
+        assertEquals("the waiting row lost curves", mapOf(0 to 0.9f, 1 to 0.8f, 2 to 0.7f), engine.waiting.toMap())
+        assertEquals("the master playing keeps its own", 0.4f, engine.playing[2])
     }
 
     private companion object {

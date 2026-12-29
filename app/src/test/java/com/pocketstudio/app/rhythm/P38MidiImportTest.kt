@@ -1,0 +1,130 @@
+package com.pocketstudio.app.rhythm
+
+import android.app.Application
+import android.net.Uri
+import android.os.Looper
+import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.human.BenchEngine
+import com.pocketstudio.app.projects.CurrentProject
+import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.Note
+import com.pocketstudio.model.NoteClip
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.ProjectStore
+import com.pocketstudio.model.addTrack
+import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.track
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import java.io.ByteArrayOutputStream
+import java.io.File
+import java.time.Duration
+
+/** What importing another program's MIDI file says, and where its notes go (S-21-2, S-t1804-5, S-91-3, S-58-6). */
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w392dp-h852dp-xhdpi")
+class P38MidiImportTest {
+    private val app: Application = ApplicationProvider.getApplicationContext()
+
+    @After
+    fun tearDown() {
+        NativeEngine.sink = null
+        CurrentProject.set(app, RhythmViewModel.PROJECT_ID)
+    }
+
+    private fun pass(ms: Long) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
+
+    private fun waitUntil(what: String, check: () -> Boolean) {
+        val until = System.currentTimeMillis() + 30_000
+        while (!check()) {
+            assertTrue(what, System.currentTimeMillis() < until)
+            pass(20)
+            Thread.sleep(5)
+        }
+    }
+
+    private fun open(p: Project): RhythmViewModel {
+        val id = "p38-${System.nanoTime()}"
+        ProjectStore(File(app.filesDir, "projects")).save(id, p.copy(name = id))
+        CurrentProject.set(app, id)
+        NativeEngine.sink = BenchEngine()
+        val vm = RhythmViewModel(app)
+        waitUntil("the project never opened") { vm.project.value.name == id }
+        return vm
+    }
+
+    private class Played(val channel: Int, val pitch: Int, val tick: Int)
+
+    /** A file of another program: one track, 96 ticks a beat, each note 6 ticks long. */
+    private fun midi(vararg notes: Played): Uri {
+        val body = ByteArrayOutputStream()
+        var last = 0
+        notes.flatMap { listOf(Triple(it.tick, 0x90 or it.channel, it.pitch), Triple(it.tick + 6, 0x80 or it.channel, it.pitch)) }
+            .sortedWith(compareBy({ it.first }, { it.second })).forEach { (tick, status, pitch) ->
+                val delta = tick - last
+                last = tick
+                if (delta > 127) body.write(0x80 or (delta shr 7))
+                body.write(delta and 0x7F)
+                body.write(status); body.write(pitch); body.write(100)
+            }
+        body.write(byteArrayOf(0, 0xFF.toByte(), 0x2F, 0))
+        val track = body.toByteArray()
+        val file = File(app.cacheDir, "p38.mid")
+        file.writeBytes(
+            "MThd".toByteArray() + byteArrayOf(0, 0, 0, 6, 0, 0, 0, 1, 0, 96) +
+                "MTrk".toByteArray() + byteArrayOf(0, 0, (track.size shr 8).toByte(), track.size.toByte()) + track,
+        )
+        return Uri.fromFile(file)
+    }
+
+    private fun hats(vararg ticks: Int) = ticks.map { Played(9, 42, it) }.toTypedArray()
+
+    private fun RhythmViewModel.said(uri: Uri): String {
+        val before = project.value
+        importMidi(uri)
+        waitUntil("nothing was imported") { project.value != before }
+        pass(200)
+        return listOfNotNull(done.value, notice.value).joinToString(" ")
+    }
+
+    /** S-21-2: « Je supprime la piste visée pendant un import MIDI : les notes ne vont pas sur une autre piste. » */
+    @Test
+    fun theTrackDeletedMeanwhileTakesNoOther() {
+        val two = Project(synthNotes = NoteClip(16, listOf(Note(0, 96, 60)))).addTrack("Deux")!!
+        val vm = open(two)
+        val id = two.tracks.single().id
+        vm.selectTrack(id)
+        vm.importMidi(midi(Played(0, 72, 0), Played(0, 74, 96)))
+        vm.deleteTrack(id)
+        val left = vm.project.value
+        val gone = tr("La piste a été supprimée entre-temps : rien n'a changé.")
+        waitUntil("nothing was said") { vm.notice.value != null }
+        pass(200)
+        assertEquals(gone, vm.notice.value)
+        assertEquals(left, vm.project.value)
+    }
+
+    /** S-21-2: its number given to a new track meanwhile, that one is not the track asked for either. */
+    @Test
+    fun aNewTrackUnderItsNumberTakesNothing() {
+        val two = Project(synthNotes = NoteClip(16, listOf(Note(0, 96, 60)))).addTrack("Deux")!!
+        val vm = open(two)
+        val id = two.tracks.single().id
+        vm.selectTrack(id)
+        vm.importMidi(midi(Played(0, 72, 0), Played(0, 74, 96)))
+        vm.deleteTrack(id)
+        vm.addTrack()
+        assertEquals("the case needs the same number", id, vm.project.value.tracks.single().id)
+        waitUntil("the track gone was never said") { vm.notice.value == tr("La piste a été supprimée entre-temps : rien n'a changé.") }
+        pass(200)
+        assertTrue(vm.project.value.track(id).notes.notes.isEmpty())
+        assertEquals(listOf(60), vm.project.value.synthNotes.notes.map { it.pitch })
+    }
+}

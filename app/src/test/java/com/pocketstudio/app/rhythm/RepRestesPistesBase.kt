@@ -21,6 +21,9 @@ abstract class RepRestesPistesBase {
         var from: Int? = null
         var inSong = false
         var mark: Pair<Int, Int>? = null
+        /** Curve points sent to what plays now (those of the part waiting are not kept). */
+        val points = ArrayList<Float>()
+        private var staging = false
         val playing get() = strips.playing
         fun heardPad(lane: Int) = strips.heardPad(lane)
         fun heardTrack(ch: Int) = strips.heardTrack(ch)
@@ -31,6 +34,8 @@ abstract class RepRestesPistesBase {
             }
             if (target == 0L && type == 75) mark = (a to value.toInt()).takeIf { a > 0 }  // CMD_MARK_SONG
             if (target == 0L && type == 40 && a < 0 && b == 3) inSong = false  // CMD_ARM_SCENE_SWAP, out of the song
+            if (target == 0L && type == 39) staging = value > 0.5f  // CMD_STAGING
+            if (target == 0L && type == 38 && !staging) points += value  // CMD_AUTOMATION_POINT
             strips.post(target, type, value, a, b)
         }
     }

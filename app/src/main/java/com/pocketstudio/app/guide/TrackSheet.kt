@@ -578,6 +578,8 @@ fun LayersEditor(ui: LayersEditorUi, actions: LayersEditorActions) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var picking by remember { mutableStateOf<Picking?>(null) }
     ScaledBottomSheet(onDismissRequest = actions.close, sheetState = state, containerColor = Neon.Background, modifier = Modifier.testTag("layers_editor")) {
+        // T18-16, V2-096: Retour in a layer's sounds goes back to the layers, not out of the sheet.
+        androidx.activity.compose.BackHandler(enabled = picking != null) { picking = null }
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
             Column(
                 Modifier.widthIn(max = 720.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp),

@@ -765,6 +765,21 @@ object StarterWizard {
     ): Project =
         build(style, sounds, mood, parts, acid, chosenAcid, audibleBass = true, extras = extras).let { it.copy(mixer = it.mixer.withStartVolumes()) }
 
+    /**
+     * V2-409: the tracks [build] adds by itself to those of [parts] (their saved names, in the song's order): the sub, the
+     * counter-melody, the voice, the riser… and the loop of the style's pack ([withLoop]: that pack is on the phone).
+     * Only those that play.
+     */
+    fun addedTracks(
+        style: Style, roles: Set<Role>, mood: Mood?, parts: Map<Part, PartSound>, acid: Boolean, chosenAcid: AcidPattern?, withLoop: Boolean,
+    ): List<String> {
+        val extras = Extras(loop = if (withLoop) LoopSound("loop", "loop", 1.0, style.bpm) else null)
+        val song = build(style, roles.associateWith { null }, mood, parts, acid, chosenAcid, extras)
+        val playing = song.tracks.filter { t -> t.notes.notes.isNotEmpty() || song.scenes.any { s -> !s.trackNotes[t.id]?.notes.isNullOrEmpty() } }
+        val named = parts.map { (part, sound) -> trackName(part, sound, style) }.toSet()
+        return (playing.map { it.name } + song.audioTracks.map { it.name }).filter { it.isNotBlank() && it !in named }.distinct()
+    }
+
     /** [build], with [audibleBass] false: the song as it is before [WizardMix.withAudibleBass] (BassesTest compares the two). */
     internal fun build(
         recipe: Style, sounds: Map<Role, PadSample?>, mood: Mood?, parts: Map<Part, PartSound>, acid: Boolean, chosenAcid: AcidPattern?,

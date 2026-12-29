@@ -120,7 +120,7 @@ private fun pagesOf(
         GuidePage(
             tr("Écouter et changer"),
             listOfNotNull(
-                tr("▶ joue tout le morceau, de l'Intro à la fin, sur tous les écrans. Pour écouter en boucle la partie affichée, touche « ⟳ Boucler », juste sous ▶."),
+                tr("« ▶ le morceau », à côté de ↶ ↷, joue tout le morceau. « ▶ cette partie », tout en haut, joue en boucle la partie ouverte."),
                 song.takeIf { it.isNotBlank() },
                 tr("Le morceau : touche une partie (Intro, Couplet ou Refrain) pour l'afficher, la renommer ou la dupliquer pour en faire un Pont ou une Fin."),
             ),

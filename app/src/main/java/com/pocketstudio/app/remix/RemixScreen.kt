@@ -454,7 +454,7 @@ fun RemixScreen(
             if (actions.board.state.value.playing != null) actions.board.stop()
             CutVisits.dropBoardView(actions.board)
             boardOpen = false
-        }, onSee = actions.seeSong, onLive = actions.openLive, onCut = { stem ->
+        }, onSee = actions.seeSong, onLive = actions.openLive, onDrums = actions.openDrums, onCut = { stem ->
             if (stem >= 0) CutVisits.keep(actions.board, board.setId, CutVisits.last(actions.board, board.setId)?.first ?: com.pocketstudio.model.AutoCut.Selection, stem)
             cutOpen = true
         })

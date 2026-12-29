@@ -37,6 +37,8 @@ import java.util.concurrent.atomic.AtomicInteger
 
 /** Lot P-41: a bank left gives its memory back, whatever was going on (S-81-5); a bank refused is said once (S-82-4). */
 @RunWith(RobolectricTestRunner::class)
+// A sandbox of its own: NativeEngine is an object, it keeps the shadow of the first class that used it (T1804PageNamedTest).
+@Config(instrumentedPackages = ["com.pocketstudio.p41"])
 class P41BanquesTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
 
@@ -167,7 +169,7 @@ class P41BanquesTest {
         waitUntil("the bank never began to open") { Fonts.loading.count == 0L }
         vm.viewModelScope.cancel()
         Fonts.gate!!.countDown()
-        waitUntil("opened and never given back: ${Fonts.opened.get()} opened, ${Fonts.closed.get()} closed") { Fonts.opened.get() == 1 && Fonts.closed.get() == 1 }
+        waitUntil("the bank opened is never given back") { Fonts.opened.get() == 1 && Fonts.closed.get() == 1 }
     }
 
     @Test

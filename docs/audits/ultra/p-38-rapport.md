@@ -138,8 +138,9 @@ d4cc0829e1 rouge: S-91-3 one swung part over straight ones is said (P38SwingTest
 
 ## Vérifications
 - Sur `01fd9da962` : `:project-model:test` en entier, tout `P38*` de l'appli et les 15 anciennes classes MIDI et partage (`C18t58MidiRound`, `T1804MidiSaid`, `C18t21MidiTrack`, `F36ExportMidi`, `F16MidiImport`, `F30ShareName`, `L20Midi`, `C18t91bAudioFiles`, `C18t86MidiAnnuler`, `C18t91aMidiUndo`, `C18t91bLimits`, `C18t81Export`, `C18t81Audio`, `ShareSheetTest`, `ShareSongTest`) : 0 rouge.
-- `garde-transverse.sh` : un rouge à nous au premier passage (`Tour11NoTechWordTest`, le mot « projet » dans la phrase du swing), réparé par `01fd9da962` ; rejouée en entier : en cours.
-- `selftest.sh` : en cours.
+- `garde-transverse.sh` : un rouge à nous au premier passage (`Tour11NoTechWordTest`, le mot « projet » dans la phrase du swing), réparé par `01fd9da962` ; rejouée en entier sur ce commit : verte, 48 classes, 757 tests.
+- `selftest.sh` : vert sur `eab56e0f32` (même code que `01fd9da962`) : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, tous connus du banc.
+- `pre-vol.sh --avant-relecture p 38` : PRÊT.
 
 ## Tests
 tests: *P38*

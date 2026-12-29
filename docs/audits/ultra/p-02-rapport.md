@@ -69,6 +69,7 @@ f437edacc1 vert: undone twice, a curve is no longer said smoothed (P-02)
 - `:project-model:test` en entier (avant la correction de trois mots en hindi, japonais et néerlandais ; les tests de langues ont été rejoués après par la garde) : 2460 tests, 1 rouge (`everyTextHasItsTranslations`, ci-dessus), 1 sauté.
 - `garde-transverse.sh` sur `f437edacc1` : appli verte, 48 classes, 757 tests ; partie langues rouge pour la même seule raison, donc sortie 1.
 - `selftest.sh` en entier sur `f437edacc1` : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, sortie 0.
+- Pré-vol : `petites p-02` et `rep p-02` sont refusés, car l'outil cherche `eq/<tour>-<zone>` ; le nom juste pour cette branche est `pre-vol.sh p 02`.
 
 ## Tests
 tests: *P02*

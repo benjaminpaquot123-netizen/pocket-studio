@@ -1,6 +1,6 @@
 # P-07 : rapport (Guide : conseils et cartes)
 
-Branche `eq/p-07`, base `416929e213` (lot T18-06), puis une fusion de l'intégration (`89f331558c`). Dernier code : `4b23e78207`, fusionné dans `372dda3483` ; dernier test : `d035fc637d`.
+Branche `eq/p-07`, base `416929e213` (lot T18-06), puis une fusion de l'intégration (`89f331558c`). Dernier code et dernier test : `b46abf3acd`.
 État : huit points tentés, quatre « déjà fait » prouvés. Aucun en partie, aucun bloqué.
 
 ## Phrases d'acceptation et état
@@ -29,26 +29,33 @@ Preuves des « déjà fait », vertes d'emblée : V1-179 `P07GuideSaidTest#chang
 4b23e78207 vert: the Guide's cards and tips (P07GuideCardsTest#theVolumesStepIsNotDoneWhileATrackIsStillAway and the class)
 372dda3483 Merge branch 'ccr-80af1a1b-mn0wec' of https://github.com/benjaminpaquot123-netizen/pocket-studio into eq/p-07
 d035fc637d test: the fake measure follows the fader (V2-386, « L’étape des volumes est dite faite : aucune piste n’est « pas à sa place » dessous. »)
+5b879c98dc rouge: P-07 the volumes' step kept after placing, and the review's words (P07GuideCardsTest#keepingTheVolumesEndsTheStepStillOpenAfterPlacing, #aTrackLoweredToMinusFiftyIsSaidNearlySilentOnceMeasuredToo, #aDropNoLouderThanTheCalmPartIsSaidSo, P07GuideSaidTest#placingThatLeavesATrackAwayAsksForOneMoreTouch)
+15c8ddfd7e vert: P-07 the volumes' step kept after placing, and the review's words (P07GuideCardsTest#keepingTheVolumesEndsTheStepStillOpenAfterPlacing, #aTrackLoweredToMinusFiftyIsSaidNearlySilentOnceMeasuredToo, #aDropNoLouderThanTheCalmPartIsSaidSo, P07GuideSaidTest#placingThatLeavesATrackAwayAsksForOneMoreTouch)
+4dfffa1086 rouge: P-07 the kick lowered to minus fifty, once measured (P07GuideCardsTest#aTrackLoweredToMinusFiftyIsSaidNearlySilentOnceMeasuredToo)
+6276fd7d42 vert: P-07 the kick lowered to minus fifty, once measured (P07GuideCardsTest#aTrackLoweredToMinusFiftyIsSaidNearlySilentOnceMeasuredToo)
+b46abf3acd vert: P-07 the volumes' step kept after placing, within the lot's files (P07GuideCardsTest#keepingTheVolumesEndsTheStepStillOpenAfterPlacing, P07GuideSaidTest#placingThatLeavesATrackAwayAsksForOneMoreTouch)
 ```
 
 ## À savoir
 - Ancien test modifié : `GuideViewModelTest#theEffectsAreListedAndTheBalanceIsMeasuredFirst`. Il est devenu rouge avec V2-386 : son faux mesureur rendait toujours le même niveau, même une fois le volume baissé, donc la piste restait loin de sa place. Le niveau suit maintenant le volume. Aucune assertion n'a changé. Phrase : « L’étape des volumes est dite faite : aucune piste n’est « pas à sa place » dessous. »
 - V2-386 : une étape faite par « Placer chaque piste pour moi » se rouvre si une mesure neuve trouve une piste loin de sa place et que le bouton peut encore la rapprocher. Si le volume est au bout, ou gardé à l'oreille, l'étape est faite et le constat disparaît.
+- V2-386, après la relecture : si une piste est encore loin, l'appli demande de toucher encore « Placer chaque piste pour moi » au lieu de dire « C'est fait » ; « Ça sonne déjà juste » termine l'étape (ce bouton ne faisait rien, sans message).
+- Écart de fichier, réparé : `15c8ddfd7e` changeait une ligne de `GuideActions.kt`, qui n'est pas dans la fiche. `b46abf3acd` rend ce fichier identique à la base et fait la même réparation dans `GuideAnalyzer.kt` et `GuideViewModel.kt`. L'historique garde les deux commits.
 - V2-387 : les constats du mix et l'alerte « Le morceau sature ». Le test cherche dB, dBTP, LUFS, mono, stéréo, master, fader, balance, crête et coupe-bas sur tous les styles de l'assistant. « Réverbe » et « écho » ne sont pas dans cette liste.
 - V2-256 : aucun bouton ajouté en Simple, c'est voulu.
-- V2-419 : seuil à −30 dB, avec au moins 15 dB perdus depuis le volume de départ. Rien pour une piste à zéro ou coupée. Le conseil passe après les autres ; un seul conseil se voit à la fois.
+- V2-419 : seuil à −30 dB, avec au moins 15 dB perdus depuis le volume de départ. Rien pour une piste à zéro ou coupée. Le conseil passe après « Ça sature » et le solo oublié, avant ceux tirés des mesures et des volumes ; un seul conseil se voit à la fois, donc une piste laissée exprès très basse cache les suivants.
 - Hors de la lettre de la fiche : les 14 `guide.json`. Le script écrit lui-même l'anglais et le néerlandais ; la clé « Un détail qui ne vient que de toi. », morte depuis V2-390, est retirée partout.
-- Textes : `p_07.json`, 14 langues, 22 clés, traductions non relues par des locuteurs.
+- Textes : `p_07.json`, 14 langues, 24 clés, traductions non relues par des locuteurs.
 - Zones de textes : à la demande du chef, le commit commun `ba13e4e6f9` (zones `p_01` à `p_40`, fichiers vides) est repris en `da7ddf2d40`. Il remplace la ligne « p_07 » de ce lot dans `I18n.kt` ; les 14 `p_07.json` de ce lot sont gardés.
 - Gravité : le pré-vol n'accepte pas « gêne » ; les lignes « corrige: » disent donc « moyen », comme T18-06.
 - Captures regardées, non commitées : cartes « Ta touche à toi », « Gauche, droite, centre » et « Le morceau sature », et « Ce qui joue », en Simple, à 360 dp. Rendues hors de leur page, pas dans l'appli entière ; pas essayé sur un téléphone.
 
 ## Vérifications
-- `:project-model:test` en entier sur `d035fc637d` : 0 rouge.
-- `*P07*` : 0 rouge. Anciens tests des fichiers touchés sur `372dda3483` : 290 tests, 41 sautés, 1 rouge (l'ancien test ci-dessus) ; sa classe est verte sur `d035fc637d`.
-- `garde-transverse.sh` : verte sur `372dda3483`, 48 classes, 757 tests ; seul un test a changé depuis.
-- `selftest.sh` : vert sur `d035fc637d` : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, tous connus du banc.
-- Après la reprise des zones (`da7ddf2d40`) : `*P07*`, `*I18n*` et `*ModelTexts*` de `project-model`, 0 rouge. La garde transverse et le self-test n'ont pas été rejoués depuis.
+Tout est joué sur `b46abf3acd`, sauf mention contraire ; seuls des textes de `docs/` ont changé depuis.
+- `:project-model:test` en entier : 0 rouge.
+- `garde-transverse.sh` : verte, 48 classes, 757 tests.
+- `*P07*` et anciens tests du Guide, des conseils de mix et de « Ce qui joue » (appli) : 420 tests, 76 sautés, 1 rouge : `Tour7MixEntryAboveGuideTest#phoneAt100`. Ce rouge existait avant le lot : même échec, même ligne, sur la base `416929e213`. Pas touché.
+- `selftest.sh` : vert, 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, tous connus du banc.
 
 ## Tests
 tests: *P07*
@@ -60,6 +67,10 @@ chemin: Guide, « Change un son » | test: P07GuideSaidTest#changingASoundTicksT
 chemin: Guide, un choix touché deux fois | test: P07GuideSaidTest#aChoiceTouchedTwiceIsMadeAndSaidOnce
 chemin: Guide, « Gauche, droite, centre » | test: P07GuideCardsTest#placingComesBeforeKeepingThePlaces
 chemin: Guide, volumes placés pour moi, une piste encore loin | test: P07GuideCardsTest#theVolumesStepIsNotDoneWhileATrackIsStillAway
+chemin: Guide, « Placer chaque piste pour moi », une piste encore loin : le message | test: P07GuideSaidTest#placingThatLeavesATrackAwayAsksForOneMoreTouch
+chemin: Guide, « Ça sonne déjà juste » après « Placer » | test: P07GuideCardsTest#keepingTheVolumesEndsTheStepStillOpenAfterPlacing
+chemin: Guide en Simple, Drop pas plus fort que le Break | test: P07GuideCardsTest#aDropNoLouderThanTheCalmPartIsSaidSo
+chemin: Mix en Simple, piste ou kick à −50, morceau mesuré | test: P07GuideCardsTest#aTrackLoweredToMinusFiftyIsSaidNearlySilentOnceMeasuredToo
 chemin: Guide, volumes gardés à l'oreille | test: P07GuideCardsTest#keepingTheVolumesLeavesNoTrackOutOfPlaceUnderTheStep
 chemin: Guide, volume déjà au bout | test: P07GuideCardsTest#aTrackTheFaderCannotBringBackDoesNotHoldTheStep
 chemin: Guide en Simple, constats du mix | test: P07GuideCardsTest#aSimpleCardsFactsHaveNoTechnicalWord

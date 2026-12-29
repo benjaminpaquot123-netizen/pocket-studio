@@ -94,6 +94,32 @@ class T1811BarsTest {
         assertEquals("the button stops the pads", 1, stopped)
     }
 
+    /** V2-111, the words of the loops at a phone's largest letters: whole in a tall script too, beside the song playing or not. */
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-xxhdpi", fontScale = 2f)
+    fun theLoopsOfThePadsReadWholeInArabicWithBigLetters() {
+        h.start(lang = com.pocketstudio.model.i18n.Lang.AR) {
+            songWithTracks()
+            session.edit { p -> p.copy(live = p.live.withAt(0, LiveClip("a.wav", "إيقاع", 4)).withAt(1, LiveClip("b.wav", "لحن", 4))) }
+        }
+        tap("tab_Structure")
+        h.vm._liveStates.value = List(h.vm.liveStates.value.size) { if (it < 2) 2 else 0 }
+        shell.idle(400)
+        assertTrue("the loops are said", shell.has("top_pads"))
+        val density = compose.activity.resources.displayMetrics.density
+        val strip = bounds("play_strip")
+        val cut = com.pocketstudio.app.audit.LayoutScan.scan(compose, density, setOf(com.pocketstudio.app.audit.LayoutScan.Kind.CUT))
+            .map { it.toString() }.filter { "تكرار" in it || "إيقاع" in it }
+        assertTrue("cut in the strip ($strip): $cut", cut.isEmpty())
+        // The strip's own box: a line drawn past it lies over the page, which no clip shows as a cut.
+        val drawn = compose.onAllNodes(androidx.compose.ui.test.hasText("تكرار") and androidx.compose.ui.test.hasAnyAncestor(androidx.compose.ui.test.hasTestTag("top_pads")), useUnmergedTree = true)
+            .fetchSemanticsNodes().single()
+        val lines = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+        drawn.config[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action!!.invoke(lines)
+        val foot = drawn.positionInRoot.y + lines.single().multiParagraph.height
+        assertTrue("« تكرار » ends at $foot, the strip at ${strip.bottom}", foot <= strip.bottom + 1f)
+    }
+
     /** V2-009: « Je mets un solo : les boutons des pistes restent en place. » */
     @Test
     fun aSoloLeavesTheTracksWhereTheyAre() {

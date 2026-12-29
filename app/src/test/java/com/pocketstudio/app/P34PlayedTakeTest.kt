@@ -173,6 +173,7 @@ class P34PlayedTakeTest {
     fun aTakeThrownAwayAsItsProjectOpensDoesNotComeBack() {
         record(open(id))
         val back = open(id)
+        shadowOf(Looper.getMainLooper()).idle()  // the reading begins
         assertEquals(PlayedTakeUi.Done(2), back.padLive.played.ui.value)
         Thread.sleep(500)  // read, on its way to the screen
         back.padLive.played.cancel()
@@ -197,6 +198,7 @@ class P34PlayedTakeTest {
         waitFor("recording") { vm.padLive.played.ui.value is PlayedTakeUi.Recording }
         store.clear()
         page(id)
+        shadowOf(Looper.getMainLooper()).idle()  // the reading begins
         end.countDown()
         ClosingSaves.awaitIdleBlocking(10_000)
         Thread.sleep(500)  // what was found is on its way to the screen

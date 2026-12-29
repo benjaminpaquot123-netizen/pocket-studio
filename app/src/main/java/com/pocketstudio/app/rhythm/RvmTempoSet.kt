@@ -74,7 +74,7 @@ private fun RhythmViewModel.sheetTempo(bpm: Double) {
         }
         tempoBeforeSheet[this] == bpm -> {
             val back = project.value.copy(tempoBpm = bpm)
-            session.undo()
+            stepBack()
             // A gesture that comes back to where it started leaves no step, nor anything to redo.
             session.edit(SHEET_TEMPO_BACK) { it.copy(tempoBpm = before) }
             session.edit(SHEET_TEMPO_BACK) { it.copy(tempoBpm = bpm) }

@@ -1,0 +1,29 @@
+# BenStudio Test, peau neuve (2026-12-29) : contrôles retirés, avec la preuve
+# Avant : 369 contrôles. Retirés comme déjà sûrs : 0. Doublons retirés : 24. Après : 345 contrôles, 7 paquets.
+# 0 « sûr » : chaque réussite constatée sur le téléphone porte sur un code modifié depuis (détail, date et commits : bentest-neuf-preuves.tsv).
+# Déjà sortis avant ce lot et pas remis : 86 contrôles (Robot.PASSES_V23, 74, et Robot.VERTS_ROBOT_V23, 12).
+retiré	raison	contrôle gardé à la place	preuve
+export	doublon	export_m4a	export_m4a fait la même exportation et relit le fichier
+question	doublon	oreille_2_house	même question à l'oreille, sur le même genre de morceau
+images	doublon	v12_p1_lumieres_images	même mesure (fonction images), la v12 dit aussi si la lecture jouait
+p1_lumieres_images	doublon	v12_p1_lumieres_images	même mesure (fonction images), la v12 dit aussi si la lecture jouait
+p1_effet_freq_shift	doublon	v12_p1_effet_freq_shift	même action effet:FREQ_SHIFT, même attendu
+p1_export_lecture_3x	doublon	v12_p1_export_lecture_3x	mêmes trois exports acid, la v12 mesure en plus chaque fichier
+p1_partie_retirer	doublon	v12_p1_annuler_retablir_partie	même geste (retirer puis annuler), la v12 vérifie aussi rétablir
+jouer_arreter_10	doublon	t10_fix_son_1	t10_fix_son_1 joue la même répétition et refuse en plus tout décrochage
+t10_confirme_jouer_arreter_20	doublon	t10_pro_jouer_arreter_50	même geste, 50 fois au lieu de 20
+tempo_lecture	doublon	t10_moyen_tempo_jouer	même geste (tempo changé en jouant), décrochages refusés en plus
+rotation_lecture	doublon	t10_moyen_paysage_jouer	même geste (tourner en jouant), décrochages refusés en plus
+t10_curieux_aide	doublon	t10_motive_aide_retour	ouvre la même page, puis Retour en plus
+p2_aide_curieux	doublon	t10_motive_aide_retour	même geste, même attendu
+t10_moyen_retour_partage	doublon	t10_pro_retour_chaine	première moitié du même enchaînement
+t10_fix_f131	doublon	t10_pro_retour_chaine	seconde moitié du même enchaînement
+t10_fix_mo9	doublon	t10_pro_mots_partout	mêmes mots, mais sur tous les onglets
+t10_fix_t10_cpu_jungle	doublon	t10_pro_charge_jungle_30s	même style, 30 s de charge au lieu de 8
+t10_fix_t10_cpu_reggaeton	doublon	t10_pro_charge_reggaeton_paysage	même style, 15 s de charge au lieu de 8, et téléphone couché
+v15_fix_son_v15_jungle	doublon	t10_pro_charge_jungle_30s	même style joué sans trou, avec la charge mesurée en plus
+v15_fix_son_v15_phonk	doublon	t10_fix_t10_cpu_phonk	même style joué sans trou, avec la charge mesurée en plus
+v15_fix_son_v15_liquid_dnb	doublon	t10_fix_t10_cpu_liquid_dnb	même style joué sans trou, avec la charge mesurée en plus
+v15_fix_son_v15_deep_house	doublon	t10_fix_t10_cpu_deep_house	même style joué sans trou, avec la charge mesurée en plus
+v15_fix_son_v15_grime	doublon	t10_fix_t10_cpu_grime	même style joué sans trou, avec la charge mesurée en plus
+v15_fix_son_v15_reggaeton	doublon	t10_pro_charge_reggaeton_paysage	même style joué sans trou, avec la charge mesurée en plus

@@ -24,7 +24,10 @@ object Paquets {
         ).joinToString(", ")
     }
 
-    fun avancement(ids: List<String>, notes: Map<String, Recette.Note>): Avancement { return Avancement(ids.size, 0, 0, 0) }
+    fun avancement(ids: List<String>, notes: Map<String, Recette.Note>): Avancement {
+        val n = ids.mapNotNull { notes[it] }
+        return Avancement(ids.size, n.size, n.count { it.reponse == Recette.Reponse.NON }, n.count { it.reponse == Recette.Reponse.PASSE })
+    }
 
     private val PAR_ID by lazy { RecetteReprise.CONTROLES.associateBy { it.id } }
     private val REMIX by lazy { ScenariosRemix.LISTE.map { it.id }.toSet() }
@@ -36,10 +39,11 @@ object Paquets {
     fun pourBenjamin(id: String): Boolean = id in PAR_ID
 
     /** What the robot still has to play, in the pack's order; [aLaMain]: what it could not judge, asked by hand. */
-    fun resteRobot(ids: List<String>, notes: Map<String, Recette.Note>, aLaMain: Set<String>): List<String> = emptyList()
+    fun resteRobot(ids: List<String>, notes: Map<String, Recette.Note>, aLaMain: Set<String>): List<String> =
+        ids.filter { !pourBenjamin(it) && it !in notes && it !in aLaMain }
 
     /** The checks of the pack asked of Benjamin, answered or not. */
-    fun questions(ids: List<String>, aLaMain: Set<String>): List<String> = emptyList()
+    fun questions(ids: List<String>, aLaMain: Set<String>): List<String> = ids.filter { pourBenjamin(it) || it in aLaMain }
 
     /** What some checks need from Benjamin before the robot can play them. */
     enum class Besoin { REMIX, POLICE, MICRO }
@@ -54,10 +58,14 @@ object Paquets {
     }
 
     /** What a touch on the pack plays now: everything the robot has left but what waits for one of [manque]. */
-    fun aJouer(ids: List<String>, notes: Map<String, Recette.Note>, aLaMain: Set<String>, manque: Set<Besoin>): List<String> = emptyList()
+    fun aJouer(ids: List<String>, notes: Map<String, Recette.Note>, aLaMain: Set<String>, manque: Set<Besoin>): List<String> =
+        resteRobot(ids, notes, aLaMain).filter { besoin(it) !in manque }
 
     /** The first thing to prepare for what is left, and the checks waiting for it; null when nothing waits. */
-    fun aPreparer(ids: List<String>, notes: Map<String, Recette.Note>, aLaMain: Set<String>, manque: Set<Besoin>): Pair<Besoin, List<String>>? { return null }
+    fun aPreparer(ids: List<String>, notes: Map<String, Recette.Note>, aLaMain: Set<String>, manque: Set<Besoin>): Pair<Besoin, List<String>>? {
+        val reste = resteRobot(ids, notes, aLaMain).groupBy(::besoin)
+        return Besoin.entries.firstOrNull { it in manque && it in reste }?.let { it to reste.getValue(it) }
+    }
 
     /** The next question for Benjamin, null when none is left. */
     fun prochaine(ids: List<String>, notes: Map<String, Recette.Note>, aLaMain: Set<String>): String? =
@@ -118,7 +126,15 @@ object Paquets {
      * robot could not judge goes to [aLaMain] when Benjamin can judge it himself, else it is « passé » with its reason:
      * a pack whose run is over can always become green.
      */
-    fun reporter(lines: List<Carnet.Ligne>, ids: List<String>, notes: Recette.Carnet, aLaMain: Recette.Carnet) {  }
+    fun reporter(lines: List<Carnet.Ligne>, ids: List<String>, notes: Recette.Carnet, aLaMain: Recette.Carnet) {
+        val fini = lines.any { it.kind == Carnet.FINI }
+        val deja = notes.lire().keys + aLaMain.lire().keys
+        ids.filter { it !in deja && !pourBenjamin(it) }.forEach { id ->
+            val v = verdict(lines, id, fini) ?: if (fini) Avis(Recette.Reponse.PASSE, PAS_JOUE, nonJuge = true) else return@forEach
+            if (v.nonJuge && controle(id) != null) aLaMain.noter(id, Recette.Reponse.PASSE, v.texte)
+            else notes.noter(id, v.reponse, if (v.nonJuge) "le robot n'a pas pu juger : ${v.texte}" else v.texte)
+        }
+    }
 
     /** The robot's steps for the pack's [ids], with the steps they need first (the opening, the microphone's measures). */
     fun etapes(offertes: List<Etape>, ids: Set<String>): List<Etape> {
@@ -141,12 +157,39 @@ object Paquets {
         paquets.filter { avancement(it.ids, notes).fini }
 
     /** « 3 paquets verts, 150 contrôles », null when none is green. */
-    fun annonce(verts: List<PaquetsListe.Paquet>): String? { return null }
+    fun annonce(verts: List<PaquetsListe.Paquet>): String? {
+        if (verts.isEmpty()) return null
+        return pluriel(verts.size, "paquet") + " " + (if (verts.size > 1) "verts" else "vert") + ", " + pluriel(verts.sumOf { it.ids.size }, "contrôle")
+    }
 
     fun pluriel(n: Int, mot: String) = "$n $mot" + if (n > 1) "s" else ""
 
     /** The report's text: the green packs only, the ❌ first, then every answer of each pack. */
-    fun rapport(verts: List<PaquetsListe.Paquet>, notes: Map<String, Recette.Note>, about: List<Pair<String, String>>, journal: String = "", titre: (String) -> String): String = ""
+    fun rapport(verts: List<PaquetsListe.Paquet>, notes: Map<String, Recette.Note>, about: List<Pair<String, String>>, journal: String = "", titre: (String) -> String): String = buildString {
+        appendLine("# Rapport BenStudio Test\n")
+        about.forEach { (k, v) -> appendLine("- $k : $v") }
+        appendLine("- Envoyé : ${annonce(verts) ?: "rien"}")
+        appendLine("- En tout : ${avancement(verts.flatMap { it.ids }, notes).detail()}\n")
+        fun ligne(id: String): String {
+            val n = notes.getValue(id)
+            val signe = when (n.reponse) { Recette.Reponse.OUI -> "✅"; Recette.Reponse.NON -> "❌"; Recette.Reponse.PASSE -> "passé" }
+            val attendu = controle(id)?.let { " → ${it.attendu}" }.orEmpty()
+            return "- $signe `$id` ${titre(id)}$attendu" + if (n.texte.isBlank()) "" else " (${n.texte})"
+        }
+        val rates = verts.flatMap { it.ids }.filter { notes[it]?.reponse == Recette.Reponse.NON }
+        if (rates.isNotEmpty()) {
+            appendLine("## ❌ Ce qui ne marche pas\n")
+            rates.forEach { appendLine(ligne(it)) }
+            appendLine()
+        }
+        verts.forEach { p ->
+            appendLine("## Paquet ${p.numero} : ${p.sujet} (${avancement(p.ids, notes).detail()})\n")
+            p.ids.forEach { appendLine(ligne(it)) }
+            appendLine()
+        }
+        // L-B4b: a crash in one of these packs brings what the app was doing before it stopped.
+        if (journal.isNotBlank()) appendLine("## ${Rapport.JOURNAL_TITRE}\n\n```\n${journal.trim()}\n```")
+    }
 
     /** The check a picture or a sound of the robot belongs to, null for none of the packs. */
     fun proprietaire(file: File, paquets: List<PaquetsListe.Paquet> = PaquetsListe.TOUS): String? {

@@ -986,7 +986,7 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     tempoLine(r.followTempo, r.songBpm, ui.projectBpm),
-                    style = MaterialTheme.typography.bodySmall, color = if (r.followTempo) Neon.TextSecondary else Neon.Amber,
+                    style = MaterialTheme.typography.bodySmall, color = if (songFits(r.followTempo, r.songBpm, ui.projectBpm)) Neon.TextSecondary else Neon.Amber,
                     modifier = Modifier.weight(1f),
                 )
                 // Remix testers (Mehdi): the switch had no name until it was on.
@@ -1487,9 +1487,13 @@ private fun Waveform(peaks: FloatArray, playhead: Float, start: Float, dimmed: B
 
 
 
+/** Whether the song really is fitted to the project's tempo: asked for, and the two not too far apart (C18-remix-125). */
+internal fun songFits(followTempo: Boolean, songBpm: Double, projectBpm: Double): Boolean =
+    followTempo && (projectBpm <= 0 || songBpm / projectBpm in 0.5..2.0)
+
 /** The line under a song in the project: its tempo against the song's (G-7); too far apart, it is not fitted (C18-remix-125). */
 internal fun tempoLine(followTempo: Boolean, songBpm: Double, projectBpm: Double): String =
-    if (followTempo && (projectBpm <= 0 || songBpm / projectBpm in 0.5..2.0)) tr("La chanson (%s BPM) se cale sur le tempo de ton morceau (%s BPM), sans changer de hauteur.", bpm(songBpm), bpm(projectBpm))
+    if (songFits(followTempo, songBpm, projectBpm)) tr("La chanson (%s BPM) se cale sur le tempo de ton morceau (%s BPM), sans changer de hauteur.", bpm(songBpm), bpm(projectBpm))
     else tr("Ton morceau est à %s BPM, la chanson à %s BPM : les pistes gardent leur vitesse et se décalent.", bpm(projectBpm), bpm(songBpm))
 
 /** A tempo as people say it: « 120 », or « 120,5 » with the language's decimal mark. */

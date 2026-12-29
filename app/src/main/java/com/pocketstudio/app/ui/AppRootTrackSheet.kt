@@ -109,7 +109,8 @@ internal fun GuideSignsItsSounds(shell: Shell) {
 
 /**
  * « Changer le son » and « Couches » of the track asked. T18-18, V2-135: opened for another track they choose that track,
- * so closed they give the user's own back, wherever they were opened from (a track's sheet, its ⋮, its name in Structure).
+ * so closed they give the user's own back (from its name in Structure, or its sheet opened without choosing it). Not after a
+ * long touch on its chip: that touch chooses the track before its menu opens (TrackBar), it is the user's own by then.
  * The Guide's own steps alone keep their track chosen: it goes on with it.
  */
 @Composable
@@ -122,7 +123,10 @@ private fun TrackOnLoan(shell: Shell) {
     var mine by rememberSaveable { mutableIntStateOf(chosen) }
     val track = layers ?: sounds
     if (track == null) {
-        SideEffect { mine = chosen }
+        SideEffect {
+            mine = chosen
+            SoundsForTheGuide.opened = false // Never left for the next sounds, opened by hand.
+        }
         return
     }
     val byGuide = rememberSaveable(track) { SoundsForTheGuide.take() }

@@ -194,24 +194,27 @@ class T1818ClavierTest {
 
     // V2-135 ---------------------------------------------------------------------------------------
 
-    private fun sheetOf() {
-        h.start { session.edit { song("jump_up") } }
+    /** By the finger all along: my Lead chosen at the Clavier, then the Basse's name in Structure (the seat's own way). */
+    private fun soundsOfAnotherTrack(guide: Boolean = false) {
+        h.start(simple = true) { session.edit { song("jump_up").copy(name = "Mien") } }
         await("the Guide has read the song") { !h.vm.guide.ui.value.loading && h.vm.guide.ui.value.next != null }
-        h.vm.selectTrack(h.trackId("Lead"))
-        tap("tab_Sons")
-        compose.onNodeWithTag("track_${bass()}").performScrollTo().performTouchInput { longClick() }
+        tap("tab_simple_Clavier")
+        compose.onNodeWithTag("track_${h.trackId("Lead")}").performScrollTo().performClick()
         idle()
-        tap("track_menu_sheet")
-        await("the track's sheet") { shown("track_sheet_title") }
-        h.vm.selectTrack(h.trackId("Lead"))
-        tap("track_sheet_change_sound")
+        tap("tab_simple_Morceau")
+        assertEquals("my track", h.trackId("Lead"), h.vm.selectedTrack.value)
+        if (guide) {
+            if (!shown("guide_panel")) tap("guide_bar")
+            await("the Guide's panel") { shown("guide_panel") }
+        }
+        compose.onNodeWithTag("simple_track_inst:${bass()}").performScrollTo().performClick()
         await("the sounds") { shown("sound_chooser") }
+        assertEquals("the sounds are the Basse's", bass(), h.vm.selectedTrack.value)
     }
 
     @Test
     fun closingAnotherTracksSoundsGivesMyTrackBack() {
-        sheetOf()
-        assertEquals("the sounds are the Basse's", bass(), h.vm.selectedTrack.value)
+        soundsOfAnotherTrack()
         tap("sound_chooser_close")
         await("the sounds are closed") { !shown("sound_chooser") }
         assertEquals("my track is no longer the one chosen", h.trackId("Lead"), h.vm.selectedTrack.value)
@@ -220,7 +223,7 @@ class T1818ClavierTest {
     /** A sound taken there goes on that track, and mine is still mine after. */
     @Test
     fun aSoundTakenThereGoesOnThatTrackAndMineIsGivenBack() {
-        sheetOf()
+        soundsOfAnotherTrack()
         val basse = track(bass())
         val lead = track(h.trackId("Lead"))
         // The Clavier under the sheet has the same button for its own track.
@@ -235,22 +238,10 @@ class T1818ClavierTest {
         assertEquals(h.trackId("Lead"), h.vm.selectedTrack.value)
     }
 
-    /** The Guide's panel open under it, the sounds asked from the track's own ⋮ are still that track's, not the Guide's step. */
+    /** The Guide's panel open under it, the sounds asked from the track's name are still that track's, not the Guide's step. */
     @Test
     fun closingAnotherTracksSoundsGivesMyTrackBackWithTheGuideOpen() {
-        h.start { session.edit { song("jump_up") } }
-        await("the Guide has read the song") { !h.vm.guide.ui.value.loading && h.vm.guide.ui.value.next != null }
-        tap("tab_Sons")
-        tap("track_${h.trackId("Lead")}")
-        if (!shown("guide_panel")) tap("guide_bar")
-        await("the Guide's panel") { shown("guide_panel") }
-        compose.onNodeWithTag("track_${bass()}").performScrollTo().performTouchInput { longClick() }
-        idle()
-        h.vm.selectTrack(h.trackId("Lead"))
-        idle()
-        tap("track_menu_sound")
-        await("the sounds") { shown("sound_chooser") }
-        assertEquals(bass(), h.vm.selectedTrack.value)
+        soundsOfAnotherTrack(guide = true)
         tap("sound_chooser_close")
         await("the sounds are closed") { !shown("sound_chooser") }
         assertTrue("the Guide was not open under them", shown("guide_panel"))

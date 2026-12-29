@@ -256,7 +256,8 @@ internal fun RhythmViewModel.offerFavoritesBack(before: Favorites, said: String)
     favoritesBackSaid[this] = said
     val writing = favoritesWritten[this]
     // The same names with another sound: « Remplacer », which says « gardé », so only once it is written (S-21-5).
-    if (writing == null || before == after || keptNames(before) != keptNames(after)) { _notice.value = said; return }
+    fun names(f: Favorites) = listOf(f.synth.map { it.name }, f.plaits.map { it.name }, f.acid.map { it.name })
+    if (writing == null || before == after || names(before) != names(after)) { _notice.value = said; return }
     val was = _notice.value
     viewModelScope.launch(Dispatchers.Main) { if (writing.await()) sayKept(said, was) }
 }

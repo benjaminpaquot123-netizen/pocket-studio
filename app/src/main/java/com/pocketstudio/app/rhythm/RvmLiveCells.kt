@@ -137,7 +137,8 @@ internal fun RhythmViewModel.placeMicTake(key: String, scene: Int, take: Pcm, st
 
 /** V2-011: a sound that could not stay in cell ([key]) says in which column it is ([landed], see [audioLandedIn]). */
 private fun RhythmViewModel.sayWhereItLanded(key: String, landed: String) {
-    if (landed == key) return
+    // audio(-1): any free track was asked for (a pads' take put in a brick), no cell was touched.
+    if (landed == key || key == SongPart.audio(-1)) return
     val name = com.pocketstudio.app.live.liveColumnsOf(project.value).firstOrNull { it.key == landed }?.name ?: return
     _notice.value = tr("Cette case ne peut pas garder ce son : il est dans la colonne « %s ».", name)
 }

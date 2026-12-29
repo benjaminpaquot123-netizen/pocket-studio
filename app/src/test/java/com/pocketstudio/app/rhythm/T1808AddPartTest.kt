@@ -19,6 +19,7 @@ import com.pocketstudio.model.track
 import com.pocketstudio.model.withTrack
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -137,5 +138,38 @@ class T1808AddPartTest {
         vm.partIntent(0, PartIntent.DuplicateWhole)
         vm._recording.value = false
         assertEquals(listOf(1, 2, 1, 2, 0), vm.project.value.song.map { it.scene })
+    }
+    /** V2-055, a fill made a part of its own (« Variation »): added again, it plays the drums written in it. */
+    @Test
+    fun aFillMadeItsOwnKeepsItsDrumsWhenAdded() {
+        val vm = screens.t1808Model(t1808Project(listOf(SongPart(1, 4), SongPart(0))))
+        vm.partIntent(0, PartIntent.Fill)
+        vm.partIntent(1, PartIntent.Variation)
+        val own = vm.project.value.song[1]
+        assertTrue("a scene of its own", own.scene != 1)
+        vm.addSongPart(own.scene)
+        val q = vm.project.value
+        assertEquals(own.sceneFor(SongPart.DRUMS), q.song.last().sceneFor(SongPart.DRUMS))
+        assertEquals(q.partBars(1), q.partBars(q.song.lastIndex))
+    }
+
+    /** V2-055, a voice silenced in a first part longer than it: the new part is as long as that first one. */
+    @Test
+    fun aPartLongerThanItsSilentVoiceKeepsItsLength() {
+        val clip = AudioClip("voix.wav", "Voix", seconds = 6.0, scene = 1, once = true)
+        val first = SongPart(1, 8, muted = setOf(SongPart.audio(0)))
+        val vm = screens.t1808Model(t1808Project(listOf(first, SongPart(0))).copy(tempoBpm = 120.0, audioTracks = listOf(AudioTrack(0, "Voix", clip = clip))).sanitized())
+        vm.addSongPart(1)
+        assertEquals(8, vm.project.value.partBars(2))
+    }
+
+    /** V2-079: a loop longer than a part's sixteen passes is not cut either in a part made as a copy. */
+    @Test
+    fun aNewPartCopiedHoldsAVeryLongLoop() {
+        val clip = AudioClip("loop.wav", "Boucle", seconds = 40.0, loopSteps = 320, scene = 0)
+        val vm = screens.t1808Model(t1808Project(emptyList()).copy(tempoBpm = 120.0, audioTracks = listOf(AudioTrack(0, "Boucle", clip = clip))).sanitized())
+        vm.newSongPart(copy = true)
+        val q = vm.project.value
+        assertEquals(listOf(20, 20), q.song.indices.map { q.partBars(it) })
     }
 }

@@ -168,4 +168,10 @@ class T1808EnergySaidTest {
         assertTrue("« $line »", "Fait : énergie 1" in line)
         assertEquals(1, vm.project.value.partEnergy(0))
     }
+    /** V2-158: a recording is not a bass: « 2 » is refused, and the reason does not deny what plays. */
+    @Test
+    fun energyTwoOnDrumsAndARecordingSaysThereIsNoBass() {
+        val clip = AudioClip("loop.wav", "Boucle", seconds = 2.0, loopSteps = 16, scene = 0)
+        refused(drumsOnly.copy(tempoBpm = 120.0, audioTracks = listOf(AudioTrack(0, "Boucle", clip = clip))).sanitized(), 2, "pas de basse")
+    }
 }

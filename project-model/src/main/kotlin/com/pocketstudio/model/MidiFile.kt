@@ -495,7 +495,12 @@ object MidiFile {
      * The tempo follows the file when it has one.
      */
     fun importCounted(project: Project, file: Content): Imported {
-        val swing = file.swingTicks ?: swingOf(file.notes)
+        // Another program's file: its own swing, else the project's when that is the one its notes were played with.
+        val own = swingTicks(project)
+        val played = Swung.of(file.notes)
+        val swing = file.swingTicks ?: played?.exact ?: own.takeIf { it >= LEAST_LATE && Swung.isBy(it, file.notes) }
+        // Played by hand, no two notes alike: how late, for the drums' steps, but no setting of the project.
+        val byHand = if (swing == null) played?.byHand else null
         val content = if (swing == null || swing == 0) file else file.copy(notes = unswung(file.notes, swing, file.swingTicks != null))
         val step = NoteClip.TICKS_PER_STEP
         val channels = content.notes.filter { it.channel != DRUM_CHANNEL }.groupBy { it.channel }.toSortedMap()
@@ -527,7 +532,7 @@ object MidiFile {
         // A part that only enters after the longest loop would be empty: it starts on its own bar instead.
         fun originOf(part: List<MidiNote>) = if (known != null || part.minOf { it.start } - origin < maxSteps * step) origin else barOf(part)
         val drumFirst = if (drumHits.isEmpty()) 0 else originOf(drumHits)
-        val drumsOn = stepsOfHits(drumHits, drumFirst, swing, content.hitSteps)
+        val drumsOn = stepsOfHits(drumHits, drumFirst, swing, byHand ?: 0, content.hitSteps)
         val drumSteps = if (drumHits.isEmpty()) 0 else drumsOn.maxOf { barsOfHit(it, drumsOn, drumFirst, perBar, swing) } * perBar
         // The loop holds the start of every note, and its end but for a tail, a beat or
         // a quarter of the loop (a slide into the loop's start, a last chord let ring).
@@ -587,9 +592,16 @@ object MidiFile {
         }
         content.tempoBpm?.let { p = p.copy(tempoBpm = it) }
         // Its notes are back on the grid: without its swing, they would no longer be played as they were.
-        swing?.let { p = p.copy(swing = content.swing?.takeIf { exact -> app && abs(exact * step - it) <= 1 } ?: (it / step.toDouble())) }
+        // To a tick, another program's rounding, the project's own swing is the file's.
+        swing?.let {
+            p = p.copy(swing = when {
+                app -> content.swing?.takeIf { exact -> abs(exact * step - it) <= 1 } ?: (it / step.toDouble())
+                it > 0 && abs(own - it) <= 1 -> project.swing
+                else -> it / step.toDouble()
+            })
+        }
         val padless = content.notes.count { it.channel == DRUM_CHANNEL && padFor(it.pitch) == null }
-        return Imported(p.sanitized(), LeftOut(cut, channels.size - melodic.size, padless), landed, swing == null && swungByHand(file.notes))
+        return Imported(p.sanitized(), LeftOut(cut, channels.size - melodic.size, padless), landed, swing == null && (byHand != null || Swung.eighths(file.notes)))
     }
 
     /**
@@ -629,13 +641,13 @@ object MidiFile {
      * Each of the [hits] with its step from [first] on: the one a file of this app tells ([told], by
      * tick and drum; two hits of a drum on one instant are one note there, on two steps), else the
      * nearest, and the step of its first one for a roll's. The odd sixteenths are late by the
-     * [swing], when it is known. When it is not, a roll starts on a step, a hair aside: from anywhere
-     * else, two hits near each other are as likely played by hand.
+     * [swing], when it is known, else by about [byHand]. When it is not, a roll starts on a step, a hair
+     * aside: from anywhere else, two hits near each other are as likely played by hand.
      */
-    private fun stepsOfHits(hits: List<MidiNote>, first: Int, swing: Int?, told: Map<Pair<Int, Int>, List<Int>>): List<OnStep> {
+    private fun stepsOfHits(hits: List<MidiNote>, first: Int, swing: Int?, byHand: Int, told: Map<Pair<Int, Int>, List<Int>>): List<OnStep> {
         val step = NoteClip.TICKS_PER_STEP
         fun at(n: MidiNote) = (n.start - first).coerceAtLeast(0)
-        val late = swing ?: 0
+        val late = swing ?: byHand
         val (known, others) = hits.partition { it.start to it.pitch in told }
         val steps = HashMap<Pair<Int, Int>, Int>()  // by drum and tick
         for ((pitch, ofDrum) in others.groupBy { it.pitch }) {
@@ -652,23 +664,70 @@ object MidiFile {
     }
 
     /**
-     * How late the odd sixteenths of another program's file are, in ticks, when it was swung there by
-     * the grid: every note on an even sixteenth, or that late after an odd one, a tick aside, and at
-     * least [SWUNG_HITS] that are no doubt swung. Null for any other: straight, in triplets, played by hand.
+     * How another program's file swings its sixteenths: [exact], the odd ones late by that many ticks,
+     * by the grid, every note on its place or a tick aside; else [byHand], about that late.
      */
-    private fun swingOf(notes: List<MidiNote>): Int? {
-        val step = NoteClip.TICKS_PER_STEP
-        val pair = 2 * step
-        val (even, odd) = notes.partition { (it.start + 1) % pair <= 2 }
-        val late = odd.groupingBy { it.start % pair - step }.eachCount().maxByOrNull { it.value }?.key ?: return null
-        if (late !in HAIR_TICKS..MOST_LATE || odd.any { abs(it.start % pair - step - late) > 1 }) return null
-        val lines = even.map { Triple(it.channel, it.pitch, (it.start + 1) / pair) }.toSet()
-        // Between two of its own it is their middle one; before the next one alone, very late, it may be its grace note.
-        return late.takeIf {
-            odd.count { n ->
-                val at = n.start / pair
-                Triple(n.channel, n.pitch, at) in lines || late <= step / 2 && Triple(n.channel, n.pitch, at + 1) !in lines
-            } >= SWUNG_HITS
+    private class Swung(val exact: Int?, val byHand: Int?) {
+        companion object {
+            private const val STEP = NoteClip.TICKS_PER_STEP
+            private const val PAIR = 2 * STEP
+
+            /** How far a note is from its pair of sixteenths, a hair before it included. */
+            private fun MidiNote.into() = (start + HAIR_TICKS) % PAIR - HAIR_TICKS
+
+            /** The notes between two eighths, then those on them. */
+            private fun split(notes: List<MidiNote>) = notes.partition { it.into() > HAIR_TICKS + 1 }
+
+            /** The swing of [notes]; null when they are straight, in triplets, or too few to tell. */
+            fun of(notes: List<MidiNote>): Swung? {
+                val (odd, even) = split(notes)
+                if (odd.size < SWUNG_HITS) return null
+                val mode = odd.groupingBy { it.into() - STEP }.eachCount().maxByOrNull { it.value }!!.key
+                if (mode in LEAST_LATE..MOST_LATE && isBy(mode, notes, all = true)) return if (sure(odd, even, mode)) Swung(mode, null) else null
+                val late = odd.map { it.into() - STEP }.sorted()[odd.size / 2]
+                val straight = if (even.isEmpty()) 0 else even.map { it.into() }.sorted()[even.size / 2]
+                val swings = late - straight >= HAND_LATE && late in HAND_LATE..MOST_LATE && straight < HAIR_TICKS &&
+                    odd.count { it.into() - STEP - straight >= LEAST_LATE } * 4 >= odd.size * 3
+                return if (swings && sure(odd, even, late)) Swung(null, late) else null
+            }
+
+            /** Whether [notes] are on the grid swung by [late], a tick aside: [all] of them, or three quarters of the odd ones. */
+            fun isBy(late: Int, notes: List<MidiNote>, all: Boolean = false): Boolean {
+                val (odd, even) = split(notes)
+                val on = odd.count { abs(it.into() - STEP - late) <= 1 }
+                return if (all) on == odd.size && even.all { abs(it.into()) <= 1 } else on > 0 && on * 4 >= odd.size * 3
+            }
+
+            /**
+             * Whether enough of the [odd] notes are no doubt swung. Between two [even] ones of its line it
+             * is their middle one; before the next one alone, very late, it may be its grace note. Half a
+             * sixteenth late is also the place of a 1/32, an ornament: only a run of them is a swing.
+             */
+            private fun sure(odd: List<MidiNote>, even: List<MidiNote>, late: Int): Boolean {
+                fun line(n: MidiNote) = if (n.channel == DRUM_CHANNEL) n.pitch else -1 - n.channel
+                fun pair(n: MidiNote) = (n.start + HAIR_TICKS) / PAIR
+                val evens = even.map { line(it) to pair(it) }.toSet()
+                val odds = odd.map { line(it) to pair(it) }.toSet()
+                return odd.count { n ->
+                    val at = pair(n)
+                    fun on(pair: Int) = line(n) to pair in evens
+                    when {
+                        abs(late - STEP / 2) <= 1 -> on(at) && (line(n) to at - 1 in odds || line(n) to at + 1 in odds)
+                        else -> on(at) || late < STEP / 2 && !on(at + 1)
+                    }
+                } >= SWUNG_HITS
+            }
+
+            /** Whether it is the eighths that swing, which the app has no setting for: the off-beats late, nothing much before them. */
+            fun eighths(notes: List<MidiNote>): Boolean {
+                val beat = 2 * PAIR
+                val into = notes.map { (it.start + HAIR_TICKS) % beat - HAIR_TICKS }
+                val late = into.filter { it in STEP + STEP / 2..3 * STEP }.map { it - PAIR }.sorted()
+                val before = into.count { it in HAIR_TICKS + 1 until STEP + STEP / 2 }
+                val after = into.count { it > 3 * STEP }
+                return late.size >= SWUNG_HITS && late[late.size / 2] in HAND_LATE until STEP - 1 &&
+                    late.count { it in LEAST_LATE until STEP - 1 } * 4 >= late.size * 3 && (before + after) * 4 <= late.size
+            }
         }
     }
 
@@ -689,16 +748,6 @@ object MidiFile {
             if (whole && found.size > best.size) best = found
         }
         return best
-    }
-
-    /** Whether [notes] of another program swing with no grid to tell by how much: most odd sixteenths late, the even ones not. */
-    private fun swungByHand(notes: List<MidiNote>): Boolean {
-        val step = NoteClip.TICKS_PER_STEP
-        val (odd, even) = notes.map { it.start to (it.start + step / 2) / step }.partition { (_, line) -> line % 2 == 1 }
-        val late = odd.map { (t, line) -> t - line * step }.sorted()
-        val straight = even.map { (t, line) -> t - line * step }.sorted()
-        return late.size >= SWUNG_HITS && late[late.size / 2] >= HAIR_TICKS && late.count { it >= HAIR_TICKS } * 4 >= late.size * 3 &&
-            (straight.isEmpty() || straight[straight.size / 2] < HAIR_TICKS)
     }
 
     /** How many bars of [perBar] steps from [first] on hold [hit], one of [all]. */
@@ -729,6 +778,12 @@ object MidiFile {
 
     /** The latest a swung sixteenth is, in ticks: the app's own most, [Project.swing] at three quarters. */
     private const val MOST_LATE = NoteClip.TICKS_PER_STEP * 3 / 4
+
+    /** The lightest swing there is, in ticks: under it, another program's rounding. */
+    private const val LEAST_LATE = 2
+
+    /** The lightest swing by hand told from uneven playing, in ticks. */
+    private const val HAND_LATE = 3
 
     /** How many swung notes make a swing. */
     private const val SWUNG_HITS = 4

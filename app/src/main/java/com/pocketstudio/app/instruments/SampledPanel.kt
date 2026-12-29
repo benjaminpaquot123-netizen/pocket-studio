@@ -153,7 +153,10 @@ internal fun SampledPanel(ui: InstrumentUi, glides: MutableMap<String, Float> = 
         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
     )
     if (s.glide > 0f) {
-        Seconds(tr("Temps de glisse"), s.glide, 0.01f..0.5f, "sampled_glide_time") { v -> ui.editSampled("glide") { it.copy(glide = v) } }
+        Seconds(tr("Temps de glisse"), s.glide, 0.01f..0.5f, "sampled_glide_time") { v ->
+            glides[glideKey] = v  // here too: « Annuler » may be what switches it off
+            ui.editSampled("glide") { it.copy(glide = v) }
+        }
     }
     Seconds(tr("Attaque"), s.attack, 0f..1f, "sampled_attack") { v -> ui.editSampled("attack") { it.copy(attack = v) } }
     Seconds(tr("Relâchement"), s.release, 0f..2f, "sampled_release") { v -> ui.editSampled("release") { it.copy(release = v) } }

@@ -111,7 +111,7 @@ internal fun RhythmViewModel.readBank(bank: com.pocketstudio.app.instruments.Ban
 /** The banks said to be too big for the memory, by project; one that opens later may be said again. */
 private val refusalsSaid = java.util.WeakHashMap<RhythmViewModel, HashSet<String>>()
 
-/** S-82-4: a bank refused is said once a project, however often the app looks at it again. */
+/** S-82-4: a bank refused is said once each time the project is opened, however often the app looks at it again. */
 private fun RhythmViewModel.sayBankRefused(id: String, why: String) {
     if (synchronized(refusalsSaid) { refusalsSaid.getOrPut(this) { HashSet() }.add("$projectId|$id") }) _notice.value = why
 }

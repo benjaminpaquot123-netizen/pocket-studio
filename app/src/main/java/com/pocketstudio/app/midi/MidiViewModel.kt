@@ -476,7 +476,8 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
         override fun noteOn(channel: Int, note: Int, velocity: Int) {
             if (padLearning) {
                 // Its own release says nothing either, even once the learning is over (S-40-3).
-                synchronized(held) { downAs[downIndex(channel, note)] = LEARNT }
+                // Already down (another keyboard): it stays what it was, its release still has to end it.
+                synchronized(held) { downIndex(channel, note).let { if (downAs[it] == UP) downAs[it] = LEARNT } }
                 _commands.tryEmit(MidiCommand.PadLearnt(com.pocketstudio.model.midi.Controllers.packPad(channel, note)))
                 monitor(tr("Note %1\$s · canal %2\$d", noteLabel(note), channel + 1))
                 return

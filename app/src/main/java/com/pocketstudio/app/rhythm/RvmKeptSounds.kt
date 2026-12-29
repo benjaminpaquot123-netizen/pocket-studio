@@ -189,12 +189,16 @@ internal fun RhythmViewModel.editFavorites(said: String? = null, transform: (Fav
     // C18-rythme-169: a sound deleted or renamed still counts as the name the app gave its tracks.
     rememberGiven(keptNames(_favorites.value) - keptNames(next))
     _favorites.value = next
+    val before = _notice.value
     val kept = said?.takeIf { next.run { synth.size + plaits.size + acid.size } > had }
     viewModelScope.launch(Dispatchers.IO) {
         // One write at a time, always of the latest list: an older one can never land last.
         favoritesWriter.withLock {
             runCatching { favoritesFile.save(_favorites.value) }.onSuccess {
-                if (kept != null) viewModelScope.launch(Dispatchers.Main) { _notice.value = kept }
+                if (kept != null) viewModelScope.launch(Dispatchers.Main) {
+                    // What was said while it was being written (an « Annuler » offered) is not covered.
+                    if (_notice.value.let { it == null || it == before }) _notice.value = kept
+                }
             }.onFailure {
                 AppLog.add("Favoris non enregistrés : ${it.message}")
                 // C18-fichiers-36: « Son gardé » is no longer true (unreadable favourites, never written over, included).

@@ -54,13 +54,19 @@ class ProjectZipSender internal constructor(
     }
 }
 
+/** Over the page the copy is asked from too: « Mes projets » covers the studio's line of messages. */
+private fun RhythmViewModel.sayLate(why: String) {
+    _notice.value = why
+    Toast.makeText(getApplication<android.app.Application>(), why, Toast.LENGTH_LONG).show()
+}
+
 /**
  * Project [id] as it is about to be copied or packed: the open one written with everything in it. C18-remix-199: a
  * microphone take in progress is stopped and kept on its track first, a take just stopped lands there, and a Remix
  * piece being placed too; else the copy (or the .zip) went out without it. False: it could not be written.
  * [late]: told what the copy goes without when a piece or a take has not landed after [LANDING_MS] (S-07-5: it left without a word).
  */
-suspend fun RhythmViewModel.savedWithTake(id: String, late: (String) -> Unit = { _notice.value = it }): Boolean {
+suspend fun RhythmViewModel.savedWithTake(id: String, late: (String) -> Unit = ::sayLate): Boolean {
     if (id != projectId) return true
     keepTake()
     val landed = withTimeoutOrNull(LANDING_MS) {

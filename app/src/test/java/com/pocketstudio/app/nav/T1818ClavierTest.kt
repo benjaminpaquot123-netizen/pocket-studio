@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextContains
@@ -122,12 +123,55 @@ class T1818ClavierTest {
         assertEquals(TakeSource.KEYS, h.vm.noteTake.value?.source)
         shot("keys-$simple.png")
         assertFalse("still on the notes", shown("piano_roll"))
-        assertTrue("no keyboard on the screen", listOf("keyboard", "scale_keys").any { shown(it) && compose.onNodeWithTag(it).isDisplayed() })
+        wholeInSight("keyboard", "scale_keys")
+    }
+
+    /** One of [tags] on the screen, whole (a strip of it is not a keyboard). */
+    private fun wholeInSight(vararg tags: String) {
+        val seen = tags.filter { shown(it) }.map { t -> compose.onNodeWithTag(t).fetchSemanticsNode().let { Triple(t, it.boundsInRoot.height, it.size.height) } }
+        assertTrue("no whole keyboard on the screen: $seen", seen.any { (_, sight, whole) -> whole > 0 && sight >= whole * 0.95f })
     }
 
     @Test fun aMelodyOnTheKeysAskedFromTheNotesShowsTheKeys() = theKeysAreThere(simple = false)
 
     @Test fun aMelodyOnTheKeysAskedFromTheNotesShowsTheKeysInTheModeSimple() = theKeysAreThere(simple = true)
+
+    /** The keyboard's card folded one day: asked for, it opens. */
+    @Test
+    fun aMelodyOnTheKeysOpensTheKeyboardFoldedBefore() {
+        h.start(simple = true) { session.edit { song("house") } }
+        tap("tab_simple_Clavier")
+        // By its title, as a finger does.
+        compose.onNode(
+            androidx.compose.ui.test.SemanticsMatcher("folds") { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsActions.OnClick)?.label == "Replier" } and
+                androidx.compose.ui.test.hasAnyDescendant(androidx.compose.ui.test.hasText("CLAVIER")),
+            useUnmergedTree = true,
+        ).performScrollTo().performClick()
+        idle()
+        assertTrue("the keyboard is folded", listOf("keyboard", "scale_keys").filter { shown(it) }.none { compose.onNodeWithTag(it).isDisplayed() })
+        tap("mode_notes")
+        h.vm.playingForTest = true
+        tap("top_record")
+        tap("record_choice_keys")
+        wholeInSight("keyboard", "scale_keys")
+    }
+
+    /** An upright tablet has a keyboard under the notes, there to record while they are seen: they stay. */
+    @Test @Config(qualifiers = "w800dp-h1280dp")
+    fun onAnUprightTabletTheNotesStayWithTheirKeyboard() {
+        h.start { session.edit { song("jump_up") } }
+        tap("tab_Sons")
+        tap("track_${h.trackId("Lead")}")
+        tap("mode_notes")
+        assertTrue("the notes' own keyboard", shown("notes_keyboard"))
+        h.vm.playingForTest = true
+        tap("top_record")
+        tap("record_choice_keys")
+        assertEquals(TakeSource.KEYS, h.vm.noteTake.value?.source)
+        shot("keys-tablet.png")
+        assertTrue("the notes are gone", shown("piano_roll"))
+        wholeInSight("notes_keyboard")
+    }
 
     /** Asked from elsewhere, the notes being the view left open there. */
     @Test
@@ -189,6 +233,49 @@ class T1818ClavierTest {
         assertNotEquals("the Basse has the sound drawn", listOf(basse.synth, basse.plaits), track(basse.id).let { listOf(it.synth, it.plaits) })
         assertEquals("the Lead's own sound moved", lead, track(lead.id))
         assertEquals(h.trackId("Lead"), h.vm.selectedTrack.value)
+    }
+
+    /** The Guide's panel open under it, the sounds asked from the track's own ⋮ are still that track's, not the Guide's step. */
+    @Test
+    fun closingAnotherTracksSoundsGivesMyTrackBackWithTheGuideOpen() {
+        h.start { session.edit { song("jump_up") } }
+        await("the Guide has read the song") { !h.vm.guide.ui.value.loading && h.vm.guide.ui.value.next != null }
+        tap("tab_Sons")
+        tap("track_${h.trackId("Lead")}")
+        if (!shown("guide_panel")) tap("guide_bar")
+        await("the Guide's panel") { shown("guide_panel") }
+        compose.onNodeWithTag("track_${bass()}").performScrollTo().performTouchInput { longClick() }
+        idle()
+        h.vm.selectTrack(h.trackId("Lead"))
+        idle()
+        tap("track_menu_sound")
+        await("the sounds") { shown("sound_chooser") }
+        assertEquals(bass(), h.vm.selectedTrack.value)
+        tap("sound_chooser_close")
+        await("the sounds are closed") { !shown("sound_chooser") }
+        assertTrue("the Guide was not open under them", shown("guide_panel"))
+        assertEquals("my track is no longer the one chosen", h.trackId("Lead"), h.vm.selectedTrack.value)
+    }
+
+    /** The witness: the Guide's own step keeps the track it chose, its card goes on with it. */
+    @Test
+    fun theGuidesOwnSoundsKeepItsTrack() {
+        h.start(simple = true) { session.edit { song("jump_up").copy(name = "Mien") } }
+        await("the Guide has read the song") { !h.vm.guide.ui.value.loading && h.vm.guide.ui.value.next != null }
+        tap("tab_simple_Clavier")
+        h.vm.selectTrack(bass())
+        idle()
+        // As « Voir le réglage » of a card does, whichever card this song has first.
+        @Suppress("UNCHECKED_CAST")
+        val opens = h.vm.guide.javaClass.getDeclaredField("_opens").apply { isAccessible = true }.get(h.vm.guide)
+            as kotlinx.coroutines.flow.MutableSharedFlow<com.pocketstudio.app.guide.GuideOpen>
+        opens.tryEmit(com.pocketstudio.app.guide.GuideOpen("sounds.main", "song"))
+        await("the sounds") { shown("sound_chooser") }
+        val its = h.vm.selectedTrack.value
+        assertNotEquals("the Guide asks for another track than mine", bass(), its)
+        tap("sound_chooser_close")
+        await("the sounds are closed") { !shown("sound_chooser") }
+        assertEquals("the Guide lost its track", its, h.vm.selectedTrack.value)
     }
 
     // V2-057 ---------------------------------------------------------------------------------------

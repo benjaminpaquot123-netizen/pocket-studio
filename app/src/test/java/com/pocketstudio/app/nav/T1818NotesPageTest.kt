@@ -109,6 +109,33 @@ class T1818NotesPageTest {
     @Test @Config(qualifiers = "w360dp-h640dp")
     fun theGridTakesANoteAtOnceOnASmallPhoneInTheModeSimple() = noteFits("small-simple", simple = true)
 
+    @Test @Config(qualifiers = "w890dp-h400dp-land")
+    fun theGridTakesANoteAtOnceLyingDown() = noteFits("land", simple = false)
+
+    @Test @Config(qualifiers = "w640dp-h360dp-land")
+    fun theGridTakesANoteAtOnceOnASmallPhoneLyingDown() = noteFits("land-small", simple = false)
+
+    @Test @Config(qualifiers = "w640dp-h360dp-land")
+    fun theGridTakesANoteAtOnceOnASmallPhoneLyingDownInTheModeSimple() = noteFits("land-small-simple", simple = true)
+
+    /** Lying down, the page is short: the foot does not take its room besides the keyboard that follows. */
+    @Test @Config(qualifiers = "w890dp-h400dp-land")
+    fun theFootLeavesTheSettingsTheirRoomLyingDown() {
+        toNotes(simple = false)
+        compose.onNodeWithTag("synth_to_sound").performScrollTo().performClick()
+        idle()
+        shot("land-settings.png")
+        val open = shown("float_keyboard_fold")
+        println("T1818 lying down: keyboard open $open, foot ${shown("synth_to_top")}")
+        assertTrue("the foot stands on top of the keyboard that follows", !(open && shown("synth_to_top")))
+        if (open) compose.onNodeWithTag("float_keyboard_fold").performClick()
+        idle()
+        assertTrue("the keyboard folded, no way back up", shown("synth_to_top"))
+        compose.onNodeWithTag("synth_to_top").performClick()
+        idle()
+        assertTrue("the page's top is there", atTop())
+    }
+
     private fun drag(from: Float, to: Float) {
         compose.onRoot().performTouchInput { swipe(Offset(centerX, height * from), Offset(centerX, height * to), durationMillis = 180) }
         idle()

@@ -1,6 +1,6 @@
 # P-38 : rapport (import et export MIDI, partage sans limiteur)
 
-Branche `eq/p-38`, base `416929e213` (contient le paquet 52), une fusion de l'intégration : `0d9a47372a`. Dernier code : `956af90956` ; après lui, des textes.
+Branche `eq/p-38`, base `416929e213` (contient le paquet 52), une fusion de l'intégration : `0d9a47372a`. Dernier code : `01fd9da962` ; après lui, des textes.
 État : neuf points tentés, un en partie (S-55-1 : la case est dans des fichiers interdits à ce lot), quatre « déjà fait » prouvés par test.
 
 ## Phrases d'acceptation et état
@@ -82,6 +82,8 @@ b9bf217ec4 rouge: S-91-1 a hard swung pickup keeps its step (P38EarlyTest#aHardS
 d4cc0829e1 rouge: S-91-3 one swung part over straight ones is said (P38SwingTest#aSwungPartOverStraightOnesIsSaid)
 5beaddc81d vert: S-91-1 a hard swung pickup keeps its step (P38EarlyTest#aHardSwungPickupKeepsItsStep)
 956af90956 vert: S-91-3 one swung part over straight ones is said (P38SwingTest#aSwungPartOverStraightOnesIsSaid)
+61f36b0e72 rouge: S-91-3 the swing message says morceau, never projet (P38MidiImportTest, Tour11NoTechWordTest)
+01fd9da962 vert: S-91-3 the swing message says morceau, never projet (P38MidiImportTest, Tour11NoTechWordTest)
 ```
 
 ## S-55-1 : lignes voulues ailleurs
@@ -135,8 +137,8 @@ d4cc0829e1 rouge: S-91-3 one swung part over straight ones is said (P38SwingTest
 - Gravité : le pré-vol n'accepte que bloquant, grave, moyen ou mineur ; toutes les lignes « corrige: » disent « moyen ». Pas essayé sur un téléphone ni avec un vrai logiciel de musique : les fichiers « d'ailleurs » sont fabriqués par les tests.
 
 ## Vérifications
-- Sur `5fc060e41b` (même code que `f69f13944d`) : `:project-model:test` en entier, tout `P38*` de l'appli et les 15 anciennes classes MIDI et partage (`C18t58MidiRound`, `T1804MidiSaid`, `C18t21MidiTrack`, `F36ExportMidi`, `F16MidiImport`, `F30ShareName`, `L20Midi`, `C18t91bAudioFiles`, `C18t86MidiAnnuler`, `C18t91aMidiUndo`, `C18t91bLimits`, `C18t81Export`, `C18t81Audio`, `ShareSheetTest`, `ShareSongTest`) : 0 rouge.
-- `garde-transverse.sh` : en cours.
+- Sur `01fd9da962` : `:project-model:test` en entier, tout `P38*` de l'appli et les 15 anciennes classes MIDI et partage (`C18t58MidiRound`, `T1804MidiSaid`, `C18t21MidiTrack`, `F36ExportMidi`, `F16MidiImport`, `F30ShareName`, `L20Midi`, `C18t91bAudioFiles`, `C18t86MidiAnnuler`, `C18t91aMidiUndo`, `C18t91bLimits`, `C18t81Export`, `C18t81Audio`, `ShareSheetTest`, `ShareSongTest`) : 0 rouge.
+- `garde-transverse.sh` : un rouge à nous au premier passage (`Tour11NoTechWordTest`, le mot « projet » dans la phrase du swing), réparé par `01fd9da962` ; rejouée en entier : en cours.
 - `selftest.sh` : en cours.
 
 ## Tests

@@ -301,6 +301,175 @@ class SimuConsignesTest {
         assertTrue("la liste des bouts ; vu : ${lu()}", voit("Voix 1") && voit("Voix 2"))
     }
 
+    // --- Phase D: the same sentences, with nothing but what the screen says -----------------------------------------------
+
+    /** The whole button under the eyes: neither cut by its parents nor under another window's edge. */
+    private fun entier(mot: String): Boolean = boutons(mot).firstOrNull()?.let { it.boundsInWindow.height >= it.size.height - 1 && it.boundsInWindow.width >= it.size.width - 1 && it.size.height > 0 } == true
+
+    /** CMA-75 to the letter: half a centimetre up, then down, the finger never lifted. */
+    @Test
+    fun cma75_oneGestureWithoutLifting() {
+        h.start(simple = true)
+        com.pocketstudio.app.human.BenchPhoneTouch.apply(compose.activity)
+        touche("Mix")
+        val rail = compose.onNodeWithTag("mix_fader_0", useUnmergedTree = true)
+        fun volume() = h.vm.project.value.mixer.channels[0].volume
+        val depart = volume()
+        rail.performTouchInput { down(Offset(centerX, 6f * density + (1f - depart) * (height - 12f * density))) }
+        val lus = mutableListOf(depart)
+        // 5 mm = 31.5 dp, in steps of half a millimetre.
+        for (sens in listOf(-1, 1)) repeat(10) {
+            rail.performTouchInput { advanceEventTime(40); moveBy(Offset(0f, sens * 3.15f * density)) }
+            poser(); lus += volume()
+        }
+        photo("d-CMA-75-doigt-pose")
+        rail.performTouchInput { up() }
+        poser()
+        println("SIMU D CMA-75 d'un seul geste, tous les 0,5 mm : $lus")
+        val monte = lus.subList(0, 11); val descend = lus.subList(10, 21)
+        assertTrue("après 2 mm le curseur a bougé : $monte", monte[4] > monte[0])
+        assertTrue("il monte par petits pas, d'un bout à l'autre : $monte", monte.zipWithNext().all { (a, b) -> b >= a } && monte.distinct().size >= 4)
+        assertTrue("il redescend par petits pas : $descend", descend.zipWithNext().all { (a, b) -> b <= a } && descend.distinct().size >= 4)
+        assertTrue("il redescend sans lever le doigt, dans les 2 mm : $descend", descend[4] < descend[0])
+        assertTrue("aucun saut : $lus", lus.zipWithNext().all { (a, b) -> kotlin.math.abs(a - b) < 0.08f })
+    }
+
+    /** CMA-39 with the words alone: no button found by its tag, no sheet closed that the sentence does not name. */
+    @Test
+    fun cma39_byTheWordsAlone() {
+        h.start(simple = true)
+        touche("Clavier"); touche("Changer le son"); touche("Supersaw")
+        println("SIMU D CMA-39 « Fermer » à l'écran après le choix : ${boutons("Fermer").size}")
+        photo("d-CMA-39-choisi")
+        val avant = h.vm.project.value.instrumentTracks.associate { it.id to it.notes.notes.size }
+        h.vm.playingForTest = true; horloge(1.0)
+        remonte("Enregistrer ma mélodie")
+        assertTrue("« Enregistrer ma mélodie » en remontant dans la page", entier("Enregistrer ma mélodie"))
+        touche("Enregistrer ma mélodie")
+        if (boutons("Une mélodie au clavier").isNotEmpty()) touche("Une mélodie au clavier")
+        var at = 1.0
+        for (note in listOf("Do 3", "Mi 3", "Sol 3")) {
+            val n = compose.onNode(SemanticsMatcher(note) { it.id == boutonsOuTouches(note) }, useUnmergedTree = true)
+            n.performTouchInput { down(Offset(centerX, height * 0.85f)) }
+            at += 1.5; horloge(at)
+            n.performTouchInput { up() }
+            compose.waitForIdle(); at += 1.0; horloge(at)
+        }
+        assertTrue("« Arrêter » sous les yeux", entier("Arrêter"))
+        touche("Arrêter")
+        photo("d-CMA-39-arrete")
+        println("SIMU D CMA-39 après l'arrêt : « Garder » ${entier("Garder")}, « Jouer cette partie » ${entier("Jouer cette partie")}")
+        // Benjamin stops and listens again: with the take still on its card, then once it is kept.
+        fun prise() = h.vm.project.value.instrumentTracks.filter { it.notes.notes.size > (avant[it.id] ?: 0) }.map { it.name + " " + it.notes.notes.size + " " + SoundLibrary.synthNameOf(it.synth) }
+        val sansGarder = prise()
+        h.vm.playingForTest = false; poser()
+        touche("Garder")
+        val gardee = prise()
+        photo("d-CMA-39-gardee")
+        println("SIMU D CMA-39 notes avant « Garder » : $sansGarder ; après : $gardee")
+        assertEquals("une seule piste tient la prise : $gardee", 1, gardee.size)
+        assertTrue("$gardee", gardee.single().endsWith("3 Supersaw"))
+        assertEquals("réécouter sans toucher « Garder » joue la même prise", gardee, sansGarder)
+    }
+
+    private fun boutonsOuTouches(note: String): Int = compose.onAllNodes(SemanticsMatcher(note) { n -> mots(n).any { propre(it) == note } }, useUnmergedTree = true).fetchSemanticsNodes().first().id
+
+    private fun envoisEntiers(nom: String) {
+        val c = chanson()
+        h.start(build = { useSong(c) })
+        touche("Sons"); touche("Essai"); touche("Découper la chanson")
+        var attente = 0
+        while (boutons("Un bout").isEmpty() && attente++ < 200) { Thread.sleep(50); poser() }
+        assertTrue("les deux menus entiers à l'ouverture", entier("Un bout") && entier("Au temps"))
+        touche("Un bout"); touche("Phrases")
+        repeat(3) { Thread.sleep(300); poser() }
+        val coupes = listOf("Sur un pad", "Dans le morceau", "Dans le Live").filter { !entier(it) }
+        println("SIMU D CMA-11 $nom : envois coupés $coupes, pastille entière ${entier("↓")}")
+        assertEquals("envois coupés", emptyList<String>(), coupes)
+        assertTrue("la pastille entière", entier("↓"))
+    }
+
+    @Test fun cma11_wholeSendButtons() = envoisEntiers("grand")
+    @Test @Config(sdk = [36], qualifiers = "w360dp-h640dp-xhdpi") fun cma11_wholeSendButtonsSmall() = envoisEntiers("petit")
+    @Test @Config(sdk = [36], qualifiers = "w392dp-h852dp-xhdpi") fun cma11_wholeSendButtonsReference() = envoisEntiers("reference")
+
+    /** CMA-47 from the home, the course under way with chapters 1 to 8 done: the written path, then the graph as it opens. */
+    private fun avanceDepuisAccueil(nom: String) {
+        val steps = TutoCourse.of("acid_techno")!!.chaptersFor(TutoLevel.Pro).flatMap { it.steps }
+        val p = avantLeFiltre(steps)
+        h.start(simple = false, launchChoice = true, build = {
+            session.edit { p }
+            PrefsTutoStore(h.app).save(projectId, TutoProgress("acid_techno", TutoLevel.Pro, current = "filter", done = steps.takeWhile { it.id != "filter" }.map { it.id }.toSet()))
+        })
+        val id = h.vm.projectId
+        patiente(10)
+        touche("J'apprends"); touche("Pro"); touche("Acid techno")
+        patiente()
+        assertEquals("le tuto reprend dans le même morceau", id, com.pocketstudio.app.projects.CurrentProject.get(h.app))
+        touche("Chapitres"); touche("Le geste du filtre")
+        patiente(5)
+        photo("d-CMA-47-$nom-etape")
+        println("SIMU D CMA-47 $nom : « Créer la partie » ${boutons("Créer la partie").size}")
+        assertTrue("rien à créer", boutons("Créer la partie").isEmpty())
+        if (boutons("Y aller").isEmpty()) touche("Déplier")
+        println("SIMU D CMA-47 $nom consigne du tuto : ${lu().filter { "Drop" in it || "mesure" in it }}")
+        touche("Y aller")
+        for (mot in reglages) touche(mot)
+        glisser(); glisser()
+        photo("d-CMA-47-$nom-graphe")
+        println("SIMU D CMA-47 $nom, ce qui situe le Drop près du graphe : ${lu().filter { "Drop" in it || "mes." in it }}")
+    }
+
+    private fun reussi(): Boolean {
+        if (voit("Bravo, c'est réussi") || voit("Réussi")) return true
+        if (boutons("Déplier").isNotEmpty()) touche("Déplier")
+        val oui = voit("Bravo, c'est réussi") || voit("Réussi")
+        if (!oui) println("SIMU D CMA-47 pas réussi, le tuto dit : ${lu().filter { it.length > 25 }}")
+        return oui
+    }
+
+    /** The bars of the Drop, read where the app says them. */
+    @Test
+    fun cma47_fromHomeOnTheDropBars() {
+        avanceDepuisAccueil("bonnes-mesures")
+        tracer(0.515f, 0.97f)
+        photo("d-CMA-47-bonnes-mesures-courbe")
+        assertTrue("l'étape se valide ; vu : ${lu()}", reussi())
+    }
+
+    /** Someone who draws up then down across the graph that is shown: fine only if the screen or the sentence says which bars are the Drop's. */
+    @Test
+    fun cma47_fromHomeAcrossTheGraph() {
+        avanceDepuisAccueil("a-l-oeil")
+        val situe = lu().any { "Drop" in it && Regex("\\d").containsMatchIn(it.replace("303", "")) } || Regex("mesures? \\d|moitié droite").containsMatchIn(texteDe("CMA-47"))
+        tracer(0.03f, 0.97f)
+        photo("d-CMA-47-a-l-oeil-courbe")
+        val ok = reussi()
+        photo("d-CMA-47-a-l-oeil-fin")
+        println("SIMU D CMA-47 trait sur tout le graphe montré : validé = $ok ; les mesures du Drop sont dites quelque part = $situe")
+        assertTrue("la courbe est dessinée et l'étape ne se valide pas, alors que rien ne dit où sont les mesures du Drop", ok || situe)
+    }
+
+    /** How wide of the Drop's bars a finger may go, and what the app says of where those bars are: measured, not judged. */
+    @Test
+    fun cma47_howFarFromTheDropBars() {
+        avanceDepuisAccueil("tolerance")
+        val step = TutoCourse.of("acid_techno")!!.chaptersFor(TutoLevel.Pro).flatMap { it.steps }.first { it.id == "filter" }
+        val target = TutoTarget.of("acid_techno")!!
+        val avant = h.vm.project.value
+        assertFalse("pas faite avant le trait", TutoChecks.done(step, avant, target, null))
+        val vus = listOf(0.5f to 1f, 0.515f to 0.97f, 0.45f to 1f, 0.4f to 1f, 0.3f to 1f, 0.55f to 0.95f, 0.6f to 0.9f, 0.7f to 0.85f, 0.03f to 0.5f, 0.03f to 0.97f).map { (de, a) ->
+            tracer(de, a)
+            val ok = TutoChecks.done(step, h.vm.project.value, target, null)
+            h.vm.session.edit { avant }; poser()
+            "${(de * 64).toInt() + 1} à ${(a * 64).toInt()} : ${if (ok) "validé" else "refusé"}"
+        }
+        println("SIMU D CMA-47 mesures dessinées, sur 1 à 64 montrées : $vus")
+        touche("Structure")
+        photo("d-CMA-47-structure")
+        println("SIMU D CMA-47 l'onglet Structure dit : ${lu().filter { "Drop" in it || "mes" in it }}")
+    }
+
     private fun texteDe(id: String) = RecetteReprise.CONTROLES.single { it.id == id }.let { it.geste + " " + it.attendu }
 
     /** The control's own words name every button the test touches: the walk and the sentence never part again. */

@@ -299,13 +299,17 @@ class SimuBenjaminTest {
     /** Can he miss « Passer »? Where it stands on a 360 × 640 and a 392 × 852 screen, before any scroll, at every question of pack [n]. */
     private fun passerSousLesYeux(nom: String) {
         p.ouvrir()
-        var total = 0; var caches = 0; var non = 0
+        var total = 0; var caches = 0; var non = 0; var mots = 0; var essai = 0
         for (n in p.paquets()) joue(n, chaque = {
             total++
             if (!p.enVue(PASSER)) { caches++; if (caches == 1) p.photo("6-passer-$nom") }
             if (!p.enVue(OUI) || !p.enVue(NON)) non++
+            // The answers have the bottom of the screen for themselves: what is left under the fold is counted, not judged.
+            if (!p.enVue("bentest_geste") || !p.enVue("bentest_attendu")) { mots++; if (mots == 1) p.photo("d-mots-sous-le-pli-$nom") }
+            if (!p.enVue("bentest_studio")) essai++
         }, reponses = { PASSER }, police = true)
         println("SIMU « Passer » $nom : hors de l'écran sans défiler à $caches question(s) sur $total ; ✅ ou ❌ hors de l'écran à $non")
+        println("SIMU D $nom : consigne pas entière sans défiler à $mots question(s) sur $total ; « Ouvrir BenStudio pour essayer » pas entier à $essai")
         assertTrue("aucune question vue", total > 0)
         assertEquals("questions sur $total avec « Passer », ✅ ou ❌ coupé, sans défiler", 0 to 0, caches to non)
     }
@@ -322,6 +326,11 @@ class SimuBenjaminTest {
         RuntimeEnvironment.setFontScale(2f)
         passerSousLesYeux("telephone-grand-texte")
     }
+
+    /** The phone lying down: not in the fiche's sizes, so only a cut answer is a fault. */
+    @Test
+    @Config(qualifiers = "w852dp-h392dp-land")
+    fun p6_isPasserSeenLyingDown() = passerSousLesYeux("couche")
 
     @Test fun p6_isPasserSeenOnASmallScreen() = passerSousLesYeux("petit")
 

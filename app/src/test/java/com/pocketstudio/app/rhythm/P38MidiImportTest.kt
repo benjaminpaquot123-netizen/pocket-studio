@@ -134,4 +134,21 @@ class P38MidiImportTest {
         val said = open(Project()).said(midi(*hats(0, 96, 100, 192)))
         assertTrue("said: « $said »", "4 notes" in said)
     }
+
+    /** S-91-3: « J'importe un MIDI swingué : le swing du projet suit, ou l'appli me dit qu'il n'a pas changé. » Played by hand, never twice as late. */
+    @Test
+    fun aSwingPlayedByHandIsSaidNotTaken() {
+        val vm = open(Project(swing = 0.2))
+        val late = listOf(7, 10, 8, 12, 9, 11, 6, 10)
+        val said = vm.said(midi(*hats(*IntArray(16) { it * 24 + if (it % 2 == 1) late[it / 2] else it % 3 })))
+        assertEquals(0.2, vm.project.value.swing, 1e-9)
+        assertTrue("said: « $said »", tr("Le swing du projet n'a pas changé.") in said)
+    }
+
+    /** Green control: nothing about the swing for a file without one. */
+    @Test
+    fun control_nothingIsSaidOfTheSwingOfAStraightBeat() {
+        val said = open(Project()).said(midi(*hats(*IntArray(16) { it * 24 + it % 3 })))
+        assertFalse("said: « $said »", "swing" in said)
+    }
 }

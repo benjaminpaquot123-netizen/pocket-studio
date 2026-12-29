@@ -74,8 +74,29 @@ object MySoundLibrary {
     private fun unlisted(s: MySoundStore, listed: List<MySound>, before: Long): Set<String> {
         val named = listed.map { it.file }.toSet()
         val files = s.dir.listFiles().orEmpty().filter { it.isFile && it.name.endsWith(".wav") && it.name !in named && it.lastModified() < before }
-        return if (files.isEmpty()) emptySet() else files.filter { it !in readNow.value }.map { it.name }.toSet().let { if (it.isEmpty()) it else it - told(s.dir) }
+        val lost = files.filter { it !in readNow.value }.map { it.name }.toSet()
+        if (lost.isEmpty()) return lost
+        // S-n3-6: a take cut short before it was listed is no kept sound: a list read in part still names those it had.
+        val once = everNamed(s.dir)
+        return (if (once == null) lost else lost.filter { it in once }.toSet()) - told(s.dir)
     }
+
+    /**
+     * The sound files the lists of [dir] name (the one in use and those put aside), the entries they refuse included.
+     * null when that cannot be known (no list, one damaged, an entry without a usable name): any file may be a kept sound.
+     */
+    private fun everNamed(dir: File): Set<String>? = runCatching {
+        val lists = dir.listFiles().orEmpty().filter { it.name.startsWith("index-") && it.name.endsWith(".json") } + File(dir, MySoundStore.INDEX)
+        lists.flatMap { list ->
+            val sounds = org.json.JSONObject(list.readText()).getJSONArray("sounds")
+            (0 until sounds.length()).flatMap { i ->
+                val sound = sounds.getJSONObject(i)
+                listOf(sound.optString("id"), sound.optString("file").removeSuffix(".wav")).filter { NAME.matches(it) }.ifEmpty { return null }
+            }
+        }.map { "$it.wav" }.toSet()
+    }.getOrNull()
+
+    private val NAME = Regex("[0-9A-Za-z_-]+")
 
     private fun told(dir: File): Set<String> = runCatching { File(dir, TOLD).readLines().toSet() }.getOrDefault(emptySet())
 

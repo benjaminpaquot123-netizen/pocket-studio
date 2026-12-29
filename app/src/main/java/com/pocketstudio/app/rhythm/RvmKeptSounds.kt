@@ -61,8 +61,7 @@ internal fun RhythmViewModel.keepSynthSoundBody(id: Int, name: String?) {
     keptSynthName(id)?.let { markedDry(id, plaits = false); _notice.value = tr("Ce son est déjà dans tes favoris : « %s ».", it); return }
     val f = _favorites.value
     val named = keptNameFrom(name, f.synth.map { it.name }, "synth", id) ?: return
-    addFavorite(f.synth) { f.copy(synth = f.synth + NamedSound(named, SoundCategories.FAVORITES, project.value.track(id).synth.sanitized(), keptFxOf(id), dry = keptFxOf(id) == null)) }
-    if (_favorites.value.synth.size > f.synth.size) _notice.value = keptSaid(named, keptFxOf(id) != null)
+    addFavorite(f.synth, keptSaid(named, keptFxOf(id) != null)) { f.copy(synth = f.synth + NamedSound(named, SoundCategories.FAVORITES, project.value.track(id).synth.sanitized(), keptFxOf(id), dry = keptFxOf(id) == null)) }
 }
 
 /** « Garder ce son » for track [id]'s Plaits sound, as [keepSynthSound]. */
@@ -71,8 +70,7 @@ internal fun RhythmViewModel.keepPlaitsSoundBody(id: Int, name: String?) {
     keptPlaitsName(id)?.let { markedDry(id, plaits = true); _notice.value = tr("Ce son est déjà dans tes favoris : « %s ».", it); return }
     val f = _favorites.value
     val named = keptNameFrom(name, f.plaits.map { it.name }, "plaits", id) ?: return
-    addFavorite(f.plaits) { f.copy(plaits = f.plaits + NamedSound(named, SoundCategories.FAVORITES, project.value.track(id).plaits, keptFxOf(id), dry = keptFxOf(id) == null)) }
-    if (_favorites.value.plaits.size > f.plaits.size) _notice.value = keptSaid(named, keptFxOf(id) != null)
+    addFavorite(f.plaits, keptSaid(named, keptFxOf(id) != null)) { f.copy(plaits = f.plaits + NamedSound(named, SoundCategories.FAVORITES, project.value.track(id).plaits, keptFxOf(id), dry = keptFxOf(id) == null)) }
 }
 
 /** « Garder ce son » for the acid's sound, as [keepSynthSound] (its effects stay on its own strip). */
@@ -80,8 +78,7 @@ internal fun RhythmViewModel.keepAcidSoundBody(name: String?) {
     keptAcidName()?.let { _notice.value = tr("Ce son est déjà dans tes favoris : « %s ».", it); return }
     val f = _favorites.value
     val named = keptNameFrom(name, f.acid.map { it.name }, "acid", -1) ?: return
-    addFavorite(f.acid) { f.copy(acid = f.acid + NamedSound(named, SoundCategories.FAVORITES, project.value.acid.sound)) }
-    if (_favorites.value.acid.size > f.acid.size) _notice.value = keptSaid(named, false)
+    addFavorite(f.acid, keptSaid(named, false)) { f.copy(acid = f.acid + NamedSound(named, SoundCategories.FAVORITES, project.value.acid.sound)) }
 }
 
 /** « Renommer » kept sound [i] of [list] ([kind]: "synth", "plaits", "acid"): said when the name is taken or blank. */
@@ -185,18 +182,22 @@ internal fun RhythmViewModel.applyPlaitsFavoriteBody(i: Int, confirmed: Boolean)
     saidDone(tr("Nouveau son : %s", k.name))
 }
 
-internal fun RhythmViewModel.editFavorites(transform: (Favorites) -> Favorites) {
+/** [said]: told once a sound more is on the phone, never before (S-21-5: « gardé » was read first, then that it was not). */
+internal fun RhythmViewModel.editFavorites(said: String? = null, transform: (Favorites) -> Favorites) {
+    val had = _favorites.value.run { synth.size + plaits.size + acid.size }
     val next = transform(_favorites.value).sanitized()
     // C18-rythme-169: a sound deleted or renamed still counts as the name the app gave its tracks.
     rememberGiven(keptNames(_favorites.value) - keptNames(next))
     _favorites.value = next
+    val kept = said?.takeIf { next.run { synth.size + plaits.size + acid.size } > had }
     viewModelScope.launch(Dispatchers.IO) {
         // One write at a time, always of the latest list: an older one can never land last.
         favoritesWriter.withLock {
-            runCatching { favoritesFile.save(_favorites.value) }.onFailure {
+            runCatching { favoritesFile.save(_favorites.value) }.onSuccess {
+                if (kept != null) viewModelScope.launch(Dispatchers.Main) { _notice.value = kept }
+            }.onFailure {
                 AppLog.add("Favoris non enregistrés : ${it.message}")
                 // C18-fichiers-36: « Son gardé » is no longer true (unreadable favourites, never written over, included).
-                // Said after the « gardé » of the touch that asked for it, however fast the write failed.
                 viewModelScope.launch(Dispatchers.Main) {
                     _notice.value = tr("Tes favoris n'ont pas pu être écrits sur le téléphone (la place manque peut-être) : ils seront perdus à la fermeture de l'appli.")
                 }
@@ -205,13 +206,13 @@ internal fun RhythmViewModel.editFavorites(transform: (Favorites) -> Favorites) 
     }
 }
 
-internal fun <T> RhythmViewModel.addFavorite(list: List<T>, add: () -> Favorites) {
+internal fun <T> RhythmViewModel.addFavorite(list: List<T>, said: String, add: () -> Favorites) {
     if (list.size >= Favorites.MAX) {
         _notice.value = tr("Tu as déjà %d favoris de ce son : supprime-en un pour en garder un nouveau.", Favorites.MAX)
         return
     }
     favoritesBackSaid.remove(this)  // what is said next is of this sound, the same words as before included
-    editFavorites { add() }
+    editFavorites(said) { add() }
 }
 
 internal fun RhythmViewModel.saveSynthFavoriteBody(name: String?) = keepSynthSound(track, name)
@@ -222,7 +223,7 @@ internal fun RhythmViewModel.saveAcidFavoriteBody(name: String?) = keepAcidSound
 
 internal fun RhythmViewModel.deleteFavorite(name: String, transform: (Favorites) -> Favorites) {
     val before = _favorites.value
-    editFavorites(transform)
+    editFavorites(transform = transform)
     offerFavoritesBack(before, tr("Favori « %s » supprimé.", name))
 }
 

@@ -121,4 +121,44 @@ class T1813PadLivePathsTest {
         shell.idle(1_500)
         assertTrue("still playing once back", h.vm.transport.value.playing)
     }
+
+    /** V2-091: « Je reviens de « Changer le son » : je retrouve les réglages du même pad. » By « Fermer ». */
+    @Test
+    fun backFromChangerLeSonTheSamePadsSettingsAreOpen() {
+        padLive()
+        changeSound()
+        shell.tap("padlive_pick_close")
+        assertTrue(shell.reached(5_000) { !shell.has("padlive_pick") })
+        assertTrue("the settings are back", shell.reached(5_000) { shell.has("padlive_settings") })
+        assertTrue("of the same pad: ${shell.textOf("padlive_settings")}", "Coup $pad" in shell.textOf("padlive_settings"))
+        shell.idle(600)
+        assertTrue("they stay", shell.has("padlive_settings"))
+    }
+
+    /** V2-091, once another sound is placed; the pad keeps « Coup » (V2-144). */
+    @Test
+    fun aSoundPlacedByChangerLeSonShowsTheSamePadsSettings() {
+        padLive()
+        changeSound()
+        mySounds()
+        shell.tap("padlive_pick_sound_use_1")
+        assertTrue("placed", shell.reached(20_000) { h.vm.project.value.live.at(pad)?.name != "Coup $pad" && !shell.has("padlive_pick") })
+        assertTrue("the settings are back", shell.reached(5_000) { shell.has("padlive_settings") })
+        assertTrue("still a hit", h.vm.project.value.live.at(pad)!!.oneShot)
+    }
+
+    /** V2-091: an empty pad filled by its « + » opens no settings. */
+    @Test
+    fun anEmptyPadFilledOpensNoSettings() {
+        padLive()
+        compose.runOnIdle { h.vm.clearLive(pad) }
+        shell.idle(300)
+        shell.tap("padlive_pad_$pad")
+        assertTrue("the chooser opens", shell.reached(10_000) { shell.has("padlive_pick") })
+        mySounds()
+        shell.tap("padlive_pick_sound_use_0")
+        assertTrue("placed", shell.reached(20_000) { h.vm.project.value.live.at(pad) != null && !shell.has("padlive_pick") })
+        shell.idle(1_000)
+        assertFalse(shell.has("padlive_settings"))
+    }
 }

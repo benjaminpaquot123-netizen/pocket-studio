@@ -142,7 +142,8 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     com.pocketstudio.ui.WholeWordsText(ui.title ?: tr("Bibliothèque de sons"), style = MaterialTheme.typography.titleLarge, modifier = Modifier.testTag("library_title"))
-                    Text(tr("Pour %s", ui.target), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                    // T18-17, V2-070: where the sound will go, as easy to read as the title.
+                    com.pocketstudio.ui.WholeWordsText(tr("Pour %s", ui.target), style = MaterialTheme.typography.titleMedium, color = Neon.Cyan, modifier = Modifier.testTag("library_target"))
                 }
                 // The song's Play/Stop, as discreet as in the top bar: stop it to hear the sounds alone.
                 IconButton(onClick = actions.togglePlay, modifier = Modifier.testTag("library_play")) {

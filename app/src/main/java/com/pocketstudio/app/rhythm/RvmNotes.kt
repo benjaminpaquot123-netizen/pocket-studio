@@ -6,6 +6,7 @@ import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Note
 import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.model.sceneTitle
 import com.pocketstudio.model.track
 import kotlinx.coroutines.launch
@@ -53,9 +54,11 @@ internal fun RhythmViewModel.refusedFull(added: List<Note>): Boolean {
 }
 
 /** A loop is full: S-91-6, when notes it hides ([hidden]) count too, they are said (what is seen is not 512 notes). */
-internal fun fullWords(hidden: Boolean): String =
-    if (hidden) tr("La boucle est pleine (%d notes), et des notes cachées après sa fin comptent aussi : allonge la boucle pour les voir et les effacer.", NoteClip.MAX_NOTES)
-    else tr("La boucle est pleine (%d notes) : efface des notes pour en ajouter.", NoteClip.MAX_NOTES)
+internal fun fullWords(hidden: Boolean): String {
+    val most = trCount(NoteClip.MAX_NOTES, "1 note", "%d notes")
+    return if (hidden) tr("La boucle est pleine (%s), et des notes cachées après sa fin comptent aussi : allonge la boucle pour les voir et les effacer.", most)
+    else tr("La boucle est pleine (%s) : efface des notes pour en ajouter.", most)
+}
 
 /** [what] had no room in [clip] during a take. S-91-9: once in its report for sure, however much was left out before it: the take's end says it. */
 internal fun RhythmViewModel.takeFull(clip: NoteClip, what: String) {

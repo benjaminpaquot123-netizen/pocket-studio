@@ -158,7 +158,7 @@ class P08GarderTest {
     /** 502 of the notes wait past the loop's end. */
     private val hiddenFull get() = full.withSteps(16).also { assertEquals(512, it.notes.size + it.hidden.size) }
 
-    private val hiddenWords get() = tr("La boucle est pleine (%d notes), et des notes cachées après sa fin comptent aussi : allonge la boucle pour les voir et les effacer.", NoteClip.MAX_NOTES)
+    private val hiddenWords get() = tr("La boucle est pleine (%s), et des notes cachées après sa fin comptent aussi : allonge la boucle pour les voir et les effacer.", "512 notes")
 
     /** S-91-6. */
     @Test
@@ -180,7 +180,7 @@ class P08GarderTest {
     fun control_aFullLoopWithNothingHiddenKeepsItsWords() {
         val vm = vm { it.copy(synthNotes = full) }
         vm.addNote(Note(0, 24, 72))
-        assertEquals(tr("La boucle est pleine (%d notes) : efface des notes pour en ajouter.", NoteClip.MAX_NOTES), vm.notice.value)
+        assertEquals(tr("La boucle est pleine (%s) : efface des notes pour en ajouter.", "512 notes"), vm.notice.value)
     }
 
     /** S-91-9: four keys in the count-in filled the take's report. */
@@ -191,7 +191,7 @@ class P08GarderTest {
             repeat(4) { vm.key(-6.0 + it, -5.5 + it, 72) }
             vm.key(3.0, 6.0, 72)
         }
-        assertEquals(tr("La boucle est pleine (%d notes) : efface des notes pour en ajouter.", NoteClip.MAX_NOTES), vm.notice.value)
+        assertEquals(tr("La boucle est pleine (%s) : efface des notes pour en ajouter.", "512 notes"), vm.notice.value)
     }
 
     /** C18-rythme-110. */

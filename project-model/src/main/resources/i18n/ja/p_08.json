@@ -1,4 +1,5 @@
 {
   "Ta prise a changé la force de ce qui était déjà dans la grille.": "このテイクで、もうグリッドにあったヒットの強さが変わったよ。",
-  "La boucle est pleine (%d notes), et des notes cachées après sa fin comptent aussi : allonge la boucle pour les voir et les effacer.": "ループがいっぱいです(%d音)。終わりの先に隠れている音も数に入ります。ループを長くすると、見て消せます。"
+  "La boucle est pleine (%s) : efface des notes pour en ajouter.": "ループがいっぱいです(%s)。音を消すと新しく追加できます。",
+  "La boucle est pleine (%s), et des notes cachées après sa fin comptent aussi : allonge la boucle pour les voir et les effacer.": "ループがいっぱいです(%s)。終わりの先に隠れている音も数に入ります。ループを長くすると、見て消せます。"
 }

@@ -45,6 +45,8 @@ class Cma89RecordStaysPutTest {
         tap("tab_simple_Rythme")
         tap("top_record")
         tap("record_choice_mic")
+        // V1-079: « Je touche Micro : je choisis d'abord l'endroit du morceau, puis je lance l'enregistrement. »
+        tap("record_place_go")
         assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasTestTag("audio_record_0")).fetchSemanticsNodes().isNotEmpty())
         val before = recordTop()
         compose.mainClock.autoAdvance = false

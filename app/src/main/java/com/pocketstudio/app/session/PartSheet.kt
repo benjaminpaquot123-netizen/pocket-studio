@@ -2,6 +2,7 @@
 
 package com.pocketstudio.app.session
 
+import com.pocketstudio.app.rhythm.partIntentRefused
 import com.pocketstudio.ui.ScaledBottomSheet
 
 import androidx.compose.foundation.layout.Arrangement
@@ -380,7 +381,10 @@ fun PartSheet(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () -> Unit
             val next = intent.sheetIndexAfter(project, ui.index)
             saidAt = intent.saidIn(project, ui.index, ui)?.let { next to it }
             ownChange = project?.let { next to intent.applyTo(it, ui.index).song.size }
+            partIntentRefused = null
             onIntent(intent)
+            // C18-morceau-10: refused (a take is being recorded): said in the sheet, never « Fait ».
+            partIntentRefused?.let { saidAt = next to it }
         }, close, more?.let { m ->
             PartMoreActions(
                 whatPlays = { close(); m.whatPlays() },

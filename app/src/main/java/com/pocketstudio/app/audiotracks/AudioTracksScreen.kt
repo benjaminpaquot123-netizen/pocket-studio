@@ -83,6 +83,7 @@ import com.pocketstudio.ui.NeonCard
 import com.pocketstudio.ui.SectionLabel
 import com.pocketstudio.ui.TrackColors
 import com.pocketstudio.ui.trackColor
+import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.tr
@@ -124,6 +125,8 @@ class AudioTracksUi(
     val aloneTrack: Int? = null,
     /** Lot C02, CMA-86: the track to bring into sight as the page opens (touched in « Mon morceau »), or null. */
     val shownTrack: Int? = null,
+    /** Lot C18T-54, C18-morceau-20: the bars track [id]'s clip can start on and still be heard, or null (all of them). */
+    val startBars: (id: Int) -> Set<Int>? = { null },
 )
 
 class AudioTracksActions(
@@ -715,12 +718,16 @@ private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: andro
     var rangeStart by rememberSaveable(clip.file) { mutableStateOf(0f) }
     var rangeEnd by rememberSaveable(clip.file) { mutableStateOf(1f) }
     val range = rangeStart..rangeEnd
+    val justKept = keptOn != null && ui.recording == null
+    val retimeInSight = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     Column(Modifier.fillMaxWidth().bringIntoViewRequester(inSight), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         if (keptOn != null) Text(
             tr("Ta prise est gardée sur la piste « %s ».", keptOn), style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.testTag("audio_kept_$id").semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite },
         )
         Text(takeLabel(clip, number, decimals = 1), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+        if (justKept) JustKept(id, playFrom = { actions.playFrom(id) }, retime = { scope.launch { retimeInSight.bringIntoView() } })
     }
     if (clip.tempoDiffers(ui.tempoBpm)) {
         Text(
@@ -798,8 +805,9 @@ private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: andro
     } else {
         Text(tr("Commence à la mesure"), style = MaterialTheme.typography.bodyMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fadingHorizontalScroll()) {
+            val heard = ui.startBars(id)
             (1..8).forEach { bar ->
-                FilterChip(selected = clip.start == (bar - 1) * per, onClick = { actions.setStart(id, bar) }, label = { Text("$bar") }, colors = chip)
+                FilterChip(selected = clip.start == (bar - 1) * per, enabled = heard == null || bar in heard, onClick = { actions.setStart(id, bar) }, label = { Text("$bar") }, colors = chip)
             }
         }
         Text(tr("Elle rejoue"), style = MaterialTheme.typography.bodyMedium)
@@ -811,7 +819,7 @@ private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: andro
             }
         }
     }
-    if (ui.songParts.isNotEmpty() && ui.recording == null) {
+    if (ui.songParts.isNotEmpty() && ui.recording == null && !justKept) {
         OutlinedButton(onClick = { actions.playFrom(id) }, modifier = Modifier.testTag("audio_play_from_$id")) { Text(tr("▶ Depuis ma prise")) }
     }
     PunchRow(id, clip, ui, actions)
@@ -823,6 +831,7 @@ private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: andro
     LabeledSlider(tr("Fondu à la fin"), secondsText(clip.fadeOut, 2), clip.fadeOut / 2f) { actions.setFadeOut(id, it * 2f) }
     // « Décaler la prise »: a fine nudge (5 ms) or a big one (50 ms, a Bluetooth delay) when
     // the voice is early or late; a touch on the value puts it back to 0.
+    Column(Modifier.bringIntoViewRequester(retimeInSight), verticalArrangement = Arrangement.spacedBy(4.dp)) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(tr("Décaler la prise"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
         Text(
@@ -843,6 +852,16 @@ private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: andro
             contentPadding = NUDGE_PADDING, modifier = Modifier.weight(1f).testTag("audio_much_later_$id")) { Text("+50", maxLines = 1, softWrap = false) }
     }
     Text(tr("« − » : plus tôt, « + » : plus tard (en millisecondes)."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+    }
+}
+
+/** The take just kept: heard at once (V1-101), and set back on the beat when the voice is early or late (V1-121: « Décaler la prise »). */
+@Composable
+private fun JustKept(id: Int, playFrom: () -> Unit, retime: () -> Unit) {
+    OutlinedButton(onClick = playFrom, modifier = Modifier.fillMaxWidth().testTag("audio_play_from_$id")) { Text(tr("▶ Depuis ma prise")) }
+    androidx.compose.material3.TextButton(onClick = retime, modifier = Modifier.fillMaxWidth().testTag("audio_kept_retime_$id")) {
+        Text(tr("Pas en rythme ? Décale la prise"))
+    }
 }
 
 /** Tour 10, mo23: below this width « Nouvelle prise » and « Fichier son » stand one under the other. */

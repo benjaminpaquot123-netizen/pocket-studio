@@ -241,10 +241,15 @@ fun BenTestScreen(
         when {
             question != null -> QuestionRobot(question, actions.answer)
             etat.running -> EnCours(etat, paquets.firstOrNull { it.numero == etat.paquet }, notes, actions.arreter)
-            else -> Unit
+            paquet != null -> PaquetOuvert(paquet, reponses, manque, chansonsRemix, actions, retour = { ouvert = null })
+            else -> Accueil(paquets, notes, granted, actions, toucher = { p ->
+                ouvert = p.numero
+                Paquets.aJouer(p.ids, notes, aLaMain, manque).takeIf { it.isNotEmpty() }?.let { actions.jouer(p.numero, it) }
+            })
         }
     }
         // Always in sight at the bottom, whatever the length of the packs' list (its own scroll: a very big text stays reachable).
+        if (accueil) Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) { BoutonRapport(actions) }
     }
 }
 

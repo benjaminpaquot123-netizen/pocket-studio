@@ -98,4 +98,15 @@ class T1807PlacedWhereTest {
         val asked = SongPart.audio(where.id) == SongPart.audio(b)
         assertEquals("said: ${vm.notice.value}", !asked, where.name in vm.notice.value.orEmpty())
     }
+
+    /** A pads' take put « dans une brique » asks for any free audio track (audio(-1)): no cell was touched, nothing to say. */
+    @Test
+    fun aTakePutInAnyFreeColumnSaysNothing() {
+        com.pocketstudio.engine.NativeEngine.sink = com.pocketstudio.app.human.BenchEngine()
+        val vm = open(kick)
+        assertTrue(vm.placeInCell(SongPart.audio(-1), 1, tone, "Ma prise"))
+        until("the take never reached a cell") { vm.project.value.audioTracks.any { it.clip != null } }
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(200))
+        assertNull(vm.notice.value)
+    }
 }

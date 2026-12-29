@@ -10,7 +10,7 @@ Lot technique : rien ne change pour l'utilisateur, sauf la réparation du test r
 - Morceaux d'`AppRoot()` : chacun devient une fonction de son fichier, corps recopié mot pour mot. L'état partagé passe par un
   objet `Shell` (refait à chaque passage d'`AppRoot()`) ; en tête de chaque fonction, les noms utilisés sont repris en variables
   locales, le corps ne change donc pas d'un caractère. Les fonctions portent `@NonRestartableComposable` : une lecture d'état y
-  redessine exactement ce qu'elle redessinait avant (même portée qu'un code écrit sur place).
+  redessine la même portée qu'un code écrit sur place. Une exception, dans « Restes mineurs » : la barre du haut.
 - Pourquoi l'objet `Shell` et pas des paramètres : un lot qui a besoin d'un état de plus ajoute une ligne dans son fichier, sans
   revenir dans `AppRoot.kt`.
 - Coupures choisies d'après les fiches en attente : accueil, projets, bibliothèque, import de chanson, sons, Pad Live, Live,
@@ -28,7 +28,7 @@ Lot technique : rien ne change pour l'utilisateur, sauf la réparation du test r
 
 Ce qu'il faut savoir pour écrire dans ces fichiers :
 - `AppRootShell.kt` porte les noms que les morceaux partagent. Un morceau commence par les reprendre (`val tab by shell.tabState`), jusqu'au repère `// --- as it was in AppRoot()` ; ensuite, c'est le code d'avant, mot pour mot.
-- Un morceau ne voit que ce qui est déclaré au-dessus de lui dans `AppRoot()`, comme avant. Lire un nom trop tôt arrête l'appli à l'ouverture, avec un message clair : aucun lot ne peut le rater, le moindre test d'écran le voit.
+- Un morceau ne voit que ce qui est déclaré au-dessus de lui dans `AppRoot()`, comme avant. Lire un nom trop tôt arrête l'appli à l'ouverture, avec un message clair : tout test qui affiche ce morceau le voit.
 - Un état de plus pour un seul morceau : dans son fichier, rien d'autre. Un état partagé entre deux morceaux : une ligne de plus dans `AppRootShell.kt`, le seul petit fichier où deux lots peuvent se croiser.
 - Ne pas garder `shell` dans une lambda : la reprendre en tête, comme les voisins. Sinon un écran se redessinerait trop souvent (`FrameBudget1215Test`, `PlayingRecomposeTest`).
 
@@ -37,8 +37,62 @@ Ce qu'il faut savoir pour écrire dans ces fichiers :
 - 142 déclarations à côté d'`AppRoot()` : chacune présente une seule fois, identique ;
 - 96 morceaux recollés : les 4 140 lignes d'`AppRoot()`, dans le même ordre, identiques (seuls le retrait et les lignes vides sont libres) ;
 - ce que la découpe ajoute ne dit que des noms : chaque nom est posé une seule fois, juste après sa déclaration, et repris sous le même nom ; aucun n'est caché par un autre.
+- seule différence admise : `rememberPadSoundPicker` s'appelle `rememberPadFileImport`.
 - Contrôle du script (`selftest`) : cinq fautes plantées (valeur changée, ligne perdue, morceau appelé deux fois, deux morceaux échangés, un nom pris pour un autre), cinq vues.
 - Ce que le script ne voit pas : quand l'écran se redessine. C'est le travail de `FrameBudget1215Test` et `PlayingRecomposeTest`.
+
+## Le rouge réparé
+`ArchitectureRulesTest#oneSoundBrowser` : `rememberPadSoundPicker` n'est pas un choix de sons, il ouvre seulement les fichiers du téléphone pour le pad. Il s'appelle maintenant `rememberPadFileImport` : c'est le seul mot du code qui change. La liste des choix de sons n'est pas élargie ; le test dit en plus que cet accès aux fichiers est unique et porte ce nom.
+
+Aucune ligne « corrige » : aucun défaut vu par l'utilisateur n'est réparé ici.
+
+tests: ArchitectureRulesTest, BoardSongHeadTest, RestesAAppRootSongWordTest, C18t89KeptAcidTest, AppRootZipSenderTest, PlayingRecomposeTest, FrameBudget1215Test, C18t07CreationsTest, C18t30NotificationGenererTest, RepT17RetourRougesTest, GuideJourneyTest
+
+fichiers: app/src/main/java/com/pocketstudio/app/ui/AppRoot*.kt, app/src/test/java/com/pocketstudio/app/ArchitectureRulesTest.kt, app/src/test/java/com/pocketstudio/app/remix/BoardSongHeadTest.kt, app/src/test/java/com/pocketstudio/app/restes/RestesAAppRootSongWordTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/C18t89KeptAcidTest.kt, app/src/test/java/com/pocketstudio/app/ui/AppRootZipSenderTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/i18n/I18nCatalogTest.kt, scripts/bench/approot-identique.py, scripts/bench/pret.sh
+
+chemin: Ma bibliothèque, retour vers « Changer le son » | test: RepT17RetourRougesTest#t17_20_backFromTheLibraryGivesChangeTheSoundBack
+chemin: Pad Live, flèche de retour vers Mes projets | test: RepT17RetourRougesTest#t17_08_theArrowOfPadLiveGivesMyProjectsBack
+chemin: Ligne du temps, retour depuis les notes d'un bloc | test: RepT17RetourRougesTest#t17_09_backFromTheNotesOfABlockGivesTheTimelineBack
+chemin: Le Guide, du premier morceau à l'export | test: GuideJourneyTest#aFirstSongFollowedThroughTheGuideToTheExportThenResumedThreeDaysLater
+chemin: Accueil, retour depuis les missions | test: C18t07CreationsTest#backFromMissionsGivesTheHomeScreenBack
+chemin: Accueil, croix de l'assistant | test: C18t07CreationsTest#theCrossOfTheAssistantGivesTheHomeScreenBack
+chemin: Remix ouvert par la notification de la séparation | test: C18t30NotificationGenererTest#theSeparationsNotificationOpensTheRemixPage
+
+mesure avant: base `6e72810763`, 692 classes de l'appli demandées : 4 374 tests, 3 rouges, 759 sautés.
+mesure après: `6aa4e2f23e`, les mêmes : 4 374 tests, 2 rouges, 759 sautés ; un seul résultat change, `ArchitectureRulesTest#oneSoundBrowser`, de rouge à vert.
+
+## Anciens tests et outils changés
+- `RestesAAppRootSongWordTest`, `AppRootZipSenderTest`, `BoardSongHeadTest` : lisent tous les `AppRoot*.kt` au lieu du seul `AppRoot.kt`, et exigent d'en trouver plus de 50. Même règle, plus de fichiers.
+- `ArchitectureRulesTest` et `I18nCatalogTest` : les entrées qui nommaient `AppRoot.kt` nomment le fichier où le code est parti.
+- `C18t89KeptAcidTest` : appelle sa fonction dans `AppRootSoundsKt`.
+- `pret.sh` (niveau 3) et `verifie-fiches.py` (fichiers partagés) : `AppRoot*.kt` comptent comme `AppRoot.kt`.
+- `approot-identique.py` n'est pas dans les contrôles rapides : il n'a de sens que jusqu'au premier lot qui change ces fichiers.
+
+## Déjà faits
+Aucun.
+
+## Non pris
+Aucun.
+
+## Trouvé en route
+- C18T-57B : aucune fiche trouvée dans `docs/lots/` ; sa ligne du tableau n'a pas pu être remplie.
+
+## Restes mineurs
+- Barre du haut : quand toute la racine se rejoue (par exemple à la partie suivante pendant la lecture), son code se rejoue aussi, même si elle ne montre rien de neuf. Cause : `simpleTracksActions` et `guideActions` sont des objets neufs à chaque passage de la racine, et `kept(shell)` les compare. L'affichage est le même ; le coût n'est pas mesuré à part. À reprendre dans un lot de vitesse : retenir ces deux objets.
+- `CutSurvivesModeSwitchTest.kt:32` : un commentaire cite encore `AppRoot.kt:2723`, ligne disparue.
+- Clés de `rememberSaveable` : voir `docs/decisions/rep-decoupe-approot.md`.
+- `AppRootShell.kt` : 249 noms. C'est long, mais chacun est une ligne simple.
+- Les fiches P-15, P-26 et P-29 disent encore « `AppRoot()` est presque à la taille maximale ». C'est fini, et leurs « fichiers permis » nomment `AppRoot.kt` : à remplacer par les fichiers du tableau.
+
+## Clés orphelines
+Aucune neuve : aucun texte ne change.
+
+## Tests joués
+- Avant et après, les mêmes 692 classes de l'appli (tous les écrans que la racine ouvre, dont les 48 classes de la garde transverse) : comparées test par test.
+- `:project-model:test` entier, après seulement : 2 466 tests, 0 rouge, 1 sauté.
+
+## Ce qui n'est pas vert
+Deux rouges déjà là avant la découpe, avec les mêmes tests sur la base : `C18t24ParcoursTest#aZipMadeFromShareSaysTheSoundItLacks` et `Cma89RecordStaysPutTest#recordStaysUnderTheFingerAsTheMusicStarts`. Non touchés.
 
 ## Qui touche quoi
 | Fichier | Contenu | Lots en attente qui le touchent |
@@ -80,3 +134,10 @@ Ce qu'il faut savoir pour écrire dans ces fichiers :
 | `AppRootTutoOpen.kt` | le tuto ouvert, recommencé | P-26 |
 | `AppRootTuto.kt`, `AppRootTutoState.kt`, `AppRootTutoKit.kt`, `AppRootTutoDoors.kt` | le reste du tuto | P-29, T18-14 |
 | `AppRootMix.kt`, `AppRootMidi.kt`, `AppRootEngine.kt`, `AppRootModels.kt`, `AppRootPhone.kt`, `AppRootBack.kt`, `AppRootSheetsOpen.kt` | mixeur, MIDI, moteur, retour, versions, journal | aucun |
+
+Partages restants entre deux lots en attente (d'après les fiches ; chaque correcteur vérifie avant d'ouvrir) :
+- T18-11 : `AppRootTabRemix.kt` avec T18-13 ; `AppRootTopBar.kt` et `AppRootRecord.kt` avec T18-18 ; `AppRootProjects.kt` et `AppRootProjectsPage.kt` avec P-26 ;
+- T18-16 : `AppRootTrackSheet.kt` avec T18-18 et sans doute P-26 ; `AppRootGuide.kt` et `AppRootGuideGo.kt` avec P-26 ;
+- P-26 : `AppRootHomeChoices.kt` avec T18-15 ; `AppRootSoundSheets.kt` et `AppRootTracks.kt` avec T18-18 ;
+- Tuto (`AppRootTuto*.kt`) : T18-14, P-29 et P-26, une seule zone, un lot à la fois ;
+- À surveiller : `AppRootLibrary.kt` (T18-13 et P-15 peuvent y passer) ; `AppRootShell.kt` si un lot ajoute un état partagé.

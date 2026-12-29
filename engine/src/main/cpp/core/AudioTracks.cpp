@@ -20,17 +20,34 @@ void letGo(Voice& v, int declick) {
     }
 }
 
+// The seconds a frozen track goes on after its song, as its last frames say them (Freeze.TAIL_MARK, far under what is
+// heard), 0 for any other sound. By their ratios: a frozen sound made louder or softer still says them.
+int markedSeconds(const Sample& s) {
+    constexpr int kMark[] = {3, 1, 4, 1, 5, 9, 2, 6}, kCount = 8;
+    if (s.frames() <= kCount) return 0;
+    const int64_t step = s.channels();
+    const float* d = s.data() + (s.frames() - 1 - kCount) * step;
+    const float unit = d[step];
+    if (unit == 0.0f) return 0;
+    for (int i = 0; i < kCount; ++i) {
+        if (!(std::fabs(d[i * step] / unit - static_cast<float>(kMark[i])) < 0.001f)) return 0;
+    }
+    const float seconds = d[kCount * step] / unit;
+    if (!(seconds > 0.5f && seconds < 8.5f)) return 0;
+    const int whole = static_cast<int>(seconds + 0.5f);
+    return std::fabs(seconds - static_cast<float>(whole)) < 0.001f ? whole : 0;
+}
+
 // Whether what is left of `s` past the song's end is a frozen track's tail: « Geler la piste » leaves a whole number of
-// seconds there, eight at most, and past the first one its last value says how many (Freeze.TAIL_MARK, far under what is
-// heard): neither a recording nor a song made shorter since passes for one (P-33, S-86-8). The song ends inside a block
-// (256 frames at most), all of it still to play here.
+// seconds there, eight at most, and past the first one its end says how many (markedSeconds): neither a recording nor a
+// song made shorter since passes for one (P-33, S-86-8). The song ends inside a block (256 frames at most), all of it
+// still to play here.
 // A clip moved by `offset` frames has that much more left.
 bool frozenTail(const Sample& s, int64_t pos, int offset, int declick) {
     const int64_t second = int64_t{declick} * 200;  // the declick lasts 5 ms
     const int64_t left = s.frames() - pos - offset, seconds = (left + 64) / second;
     if (seconds < 1 || seconds > 8 || left - seconds * second > 256 + 64) return false;
-    if (seconds == 1) return true;
-    return s.data()[s.frames() * s.channels() - 1] == static_cast<float>(seconds) / 1048576.0f;
+    return seconds == 1 || markedSeconds(s) == seconds;
 }
 }  // namespace
 
@@ -272,7 +289,11 @@ void AudioTracks::play(const Track& t, Voice& v, float& l, float& r) {
     float g = t.gain * t.level;
     if (past > 0) g *= 1.0f - static_cast<float>(past) / static_cast<float>(declick_);
     if (t.fadeIn > 0 && pos < t.fadeIn) g *= static_cast<float>(pos) / static_cast<float>(t.fadeIn);
-    if (t.fadeOut > 0 && frames - pos < t.fadeOut) g *= static_cast<float>(frames - pos) / static_cast<float>(t.fadeOut);
+    if (t.fadeOut > 0 && frames - pos < t.fadeOut + int64_t{declick_} * 1400) {
+        // A frozen track fades to a second after its song, however long its tail: heard at the song's end (P-33, S-86-8).
+        const int64_t left = frames - pos - int64_t{std::max(0, markedSeconds(*v.sample) - 1)} * declick_ * 200;
+        if (left < t.fadeOut) g *= static_cast<float>(std::max<int64_t>(0, left)) / static_cast<float>(t.fadeOut);
+    }
     if (v.fade > 0) {
         g *= static_cast<float>(v.fade) / static_cast<float>(declick_);
         if (--v.fade == 0) {

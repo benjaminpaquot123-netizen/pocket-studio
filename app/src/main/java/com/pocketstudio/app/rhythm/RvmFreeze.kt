@@ -72,18 +72,24 @@ internal fun RhythmViewModel.freezeTrackBody(id: Int) {
         try {
             // Its multizone instrument still being read: the frozen sound would be the synth stand-in.
             // S-81-3: nor the track's next instrument, when another is chosen meanwhile: the one it had stays in memory.
-            val whole = holdingSounds(p) {
+            suspend fun render(tail: Long): FloatArray {
                 val job = finishOrRelease(Dispatchers.IO, OfflineExport::close) { OfflineExport() }!!
-                try {
+                return try {
                     // Right before the render takes them: nothing can close them in between.
                     openBanksOf(p, id)
                     describe(job, rendered, song = true, soloChannel = InstrumentTrack.mixerChannel(id), limited = false, masterFx = false)
                     withContext(Dispatchers.Default) {
-                        if (mono) job.renderToArrayMono(frames, FREEZE_TAIL) else job.renderToArray(frames, FREEZE_TAIL)
+                        if (mono) job.renderToArrayMono(frames, tail) else job.renderToArray(frames, tail)
                     }
                 } finally {
                     withContext(NonCancellable + Dispatchers.Main) { job.close() }
                 }
+            }
+            // S-86-8: past a minute, eight seconds of nothing are not kept: rendered again without them, the first sound
+            // let go before (both at once would run a phone out of memory).
+            val whole = holdingSounds(p) {
+                render(FREEZE_TAIL).takeUnless { com.pocketstudio.model.Freeze.endsWithinASecond(it, frames, if (mono) 1 else 2, OfflineExport.SAMPLE_RATE) }
+                    ?: render(OfflineExport.SAMPLE_RATE.toLong())
             }
             if (whole.isEmpty()) throw UserMessage(tr("Le rendu a été interrompu."))
             // S-86-8: the last note rings to its end; the silence after it is not kept.

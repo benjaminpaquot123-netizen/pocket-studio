@@ -154,9 +154,9 @@ class P33GelTest {
         assertTrue("the frozen sound is the stand-in synth", zoneRendered(changed = true) != null)
 
     /** Seconds the frozen sound goes on past the song, when the track's last note rings for [rings]. */
-    private fun tail(rings: Double, repeats: Int = 1): Double {
+    private fun tail(rings: Double, parts: Int = 1): Double {
         engine = Engine(rings)
-        val clip = open(change = { it.copy(song = listOf(SongPart(0, repeats = repeats))) }).freeze().clip!!
+        val clip = open(change = { it.copy(song = List(parts) { SongPart(0) }) }).freeze().clip!!
         return clip.seconds - engine.song / 48_000.0
     }
 
@@ -169,8 +169,8 @@ class P33GelTest {
     /** Past a minute, not eight seconds of nothing after every song (« Inverser » put them in front). */
     @Test
     fun aLongSongKeepsOnlyTheTailThatRings() {
-        assertEquals("its last note over", 1.0, tail(0.3, repeats = 60), 1e-6)
-        assertEquals("its last note ringing", 8.0, tail(3.4, repeats = 60), 1e-6)
+        assertEquals("its last note over", 1.0, tail(0.3, parts = 60), 1e-6)
+        assertEquals("its last note ringing", 8.0, tail(3.4, parts = 60), 1e-6)
     }
 
     @Test

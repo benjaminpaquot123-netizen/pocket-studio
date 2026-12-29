@@ -246,6 +246,19 @@ class P41MidiTest {
         }
     }
 
+    /** A choice made for another track's sound is not on this page: the setting of its knob stays there, and nowhere else. */
+    @Test
+    fun aChoiceOfAnotherTrackMakesNoSettingTwice() {
+        val p = Project()
+        val strips = mixerStrips(p)
+        val other = KnobTarget(AutoTarget.synth(5, 3)).key
+        val base = KnobPages.resolved(KnobScreen.Piste, p, 0, strips, emptyMap()).map { it.target.key }
+        assertTrue("witness: not offered here", KnobPages.candidates(KnobScreen.Piste, p, 0, strips).none { it.target.key == other })
+        val got = KnobPages.resolved(KnobScreen.Piste, p, 0, strips, mapOf(0 to other, 4 to pan.key)).map { it.target.key }
+        assertEquals(got.distinct(), got)
+        assertEquals(base.toSet(), got.toSet())
+    }
+
     /** Controls: the other knobs keep their place; the replaced knob set by the user is left as chosen. */
     @Test
     fun control_theOtherKnobsKeepTheirPlace() {

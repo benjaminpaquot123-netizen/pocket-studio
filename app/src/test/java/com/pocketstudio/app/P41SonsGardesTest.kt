@@ -123,6 +123,43 @@ class P41SonsGardesTest {
         assertEquals(listOf("Autre chose"), said)
     }
 
+    /** Another sound on the track shown. */
+    private fun other(vm: RhythmViewModel) = vm.session.edit { p ->
+        val t = p.track(vm.selectedTrack.value)
+        p.withTrack(t.copy(synth = t.synth.with(com.pocketstudio.model.SynthPatch.CUTOFF, 0.123f)))
+    }
+
+    /** « Remplacer » a kept sound: the same, « gardé » only once it is written. */
+    @Test
+    fun aSoundReplacedThatCouldNotBeWrittenIsNeverSaidKept() {
+        val said = ArrayList<String>()
+        saidAsIKeep { vm ->
+            wait(40)
+            favorites.delete()
+            blocked.mkdirs()
+            File(blocked, "x").writeText("in the way")
+            other(vm)
+            val ear = CoroutineScope(Dispatchers.Unconfined)
+            ear.launch { vm.notice.collect { if (it != null) said += it } }
+            vm.saveSynthFavorite("Mon lead")
+            assertTrue("witness: « Remplacer » is offered", vm.keptNameClash.value != null)
+            said.clear()
+            vm.resolveKeptNameClash("Mon lead")
+            wait(40)
+            ear.cancel()
+        }
+        assertTrue("said: $said", said.any { "n'ont pas pu être écrits" in it })
+        assertEquals("said before: $said", emptyList<String>(), said.filter { "n'ont pas pu être écrits" !in it })
+    }
+
+    /** Two sounds kept one after the other, faster than they are written: the second is told too. */
+    @Test
+    fun theSecondOfTwoSoundsKeptQuicklyIsToldToo() {
+        val said = saidAsIKeep { other(it); it.saveSynthFavorite("Mon autre lead") }
+        assertTrue("on the phone", "Mon autre lead" in favorites.readText())
+        assertTrue("said: $said", said.any { "Mon autre lead" in it })
+    }
+
     private fun keep(name: String): File = runBlocking {
         File(dir, MySoundLibrary.keep(app, Pcm(FloatArray(960), 2, 48_000), name, "vocal").file)
     }

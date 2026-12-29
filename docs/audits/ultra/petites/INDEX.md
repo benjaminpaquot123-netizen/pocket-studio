@@ -1,20 +1,20 @@
 # Petits défauts connus : l’index (2026-12-29)
 
-**1470 lignes, une par défaut lu ; rien n’est retiré.** 68 fiches, P-01 à P-68.
+**1515 lignes, une par défaut lu ; rien n’est retiré.** 68 fiches, P-01 à P-68.
 
 | Où il est rangé | Nombre |
 |---|---|
-| Dans une fiche, à réparer | 958 |
-| Dans une fiche, « déjà fait ? », à prouver par un test | 150 |
+| Dans une fiche, à réparer | 1002 |
+| Dans une fiche, « déjà fait ? », à prouver par un test | 151 |
 | Dans une fiche, doublon d’un autre défaut (l’état dit lequel) | 10 |
 | Dans une fiche pour mémoire, à ne pas faire (décision citée) | 4 |
-| **Total dans les fiches** | **1122** |
+| **Total dans les fiches** | **1167** |
 | Doublon rangé ici seulement : la fiche est celle de l’original | 10 |
 | Confié à un lot ouvert ou à une fiche T18 (C18T-54 : 5, C18T-57 : 5, REP-RESTES-PISTES : 8, REP-RESTES-PLANCHE : 4, T18-07 : 1, T18-16 : 1, T18-18 : 1) | 25 |
 | Déjà tenté par un lot de la reprise : à rejouer par un testeur neuf | 313 |
-| **Total** | **1470** |
+| **Total** | **1515** |
 
-- Provenance : 717 défauts des tours 18 et d’avant (`DETAILS.md`, fiches C18T) ; 68 restes des lots T18-01 à 06 et des restes moyens (R-…, M-…, AIL-…, et autres) ; 685 petits restes écrits dans les rapports et relectures des lots finis (S-<lot>-<rang>).
+- Provenance : 717 défauts des tours 18 et d’avant (`DETAILS.md`, fiches C18T) ; 68 restes des lots T18-01 à 06 et des restes moyens (R-…, M-…, AIL-…, et autres) ; 730 petits restes écrits dans les rapports et relectures des lots finis (S-<lot>-<rang>, et N-<lot>-<rang> pour ceux de la deuxième lecture, rapports entiers).
 - « Tenté » n’est pas « corrigé » (`CLAUDE.md`, méthode d’audit) : le correcteur l’a dit fait, aucun testeur neuf ne l’a encore vu. Quand ce lot a laissé un reste, le reste a sa propre ligne (R-… ou S-…).
 - Les états sont lus dans le code (`eq/t18-06` 416929e21 ; `eq/t18-03`, `eq/t18-10` et `eq/t18-02` pour leurs écrans) ; aucun test n’a été lancé. Un « à réparer » dont le test est vert d’emblée devient « déjà fait ».
 - « Où » d’un défaut confié ou tenté est l’endroit noté par le testeur : les vieilles lignes n’y valent plus.
@@ -324,7 +324,7 @@
 | C18-rythme-437 | Un fichier qui n'est pas une archive est annoncé comme tel ; une vraie archive sans son garde « Aucun son ». | A/rhythm/ZipPack.kt:41-46 : zipException avalée, lecture au fil sans aucune entrée : liste vide, dite « Aucun son ». Le message « pas un .zip lisible » existe… | déjà fait ? à prouver par un test : tenté par C18T-62 | aucune : le testeur neuf du tour suivant le rejoue |
 | C18-rythme-440 | Une partie capturée sur un pad sonne comme la même partie exportée. | RvmResample : capture refaite par le lot 85 | déjà fait ? à prouver par un test | P-09 |
 | C18-rythme-441 | Je capture le morceau : la capture attend que l'instrument soit chargé. | RvmResample.kt resampleSongBody : n'appelle pas awaitSoundsLoaded | à réparer | P-09 |
-| C18-rythme-444 | Je tiens un pad au son importé alors qu'un autre est choisi : ses curseurs règlent bien le pad tenu. | AppRoot editSample = editPadSample vise le pad choisi ; editPadSampleOf(lane…) existe ; ligne voulue dans c18t-87-rapport | à réparer | P-26 |
+| C18-rythme-444 | Je tiens un pad au son importé alors qu'un autre est choisi : ses curseurs règlent bien le pad tenu, et « Importer », « Micro », « .zip », « Dossier », « Découper en tranches » et « Revenir au son… » n'agissent jamais sur l'autre pad. | RhythmScreen.kt, carte « Son du pad » (lane = held ?: selected) : la garde selectedNow == lane n'est que sur editSample | à réparer | P-26 |
 | C18-rythme-446 | Je choisis « Bulle » sur la 303, je rouvre le projet : elle joue au même volume. | PM/ProjectJson.kt:31-35 ; PM/SoundLibrary.kt:181 : À la lecture, tout volume 0.7 (OLD_LEVEL) est pris pour l'ancien défaut et recalé. « Bulle » a pour volume… | déjà fait ? à prouver par un test : tenté par C18T-62 | aucune : le testeur neuf du tour suivant le rejoue |
 | C18-rythme-451 | Un tempo essayé puis remis comme avant dans la feuille ne laisse rien à annuler. | RVM:11238-11247; PM/History.kt:62 : setSheetTempo garde son étape même quand le tempo est revenu à sa valeur de départ. La première valeur ouvre une étape, la… | confié à REP-RESTES-PISTES | REP-RESTES-PISTES |
 | C18-rythme-453 | Une courbe « Sur toute la partie » continue là où elle en était quand la partie est coupée ou finit par un fill. | RvmAutomationRecord partCurveStep et moteur (lot 86) | déjà fait ? à prouver par un test | P-25 |
@@ -347,6 +347,51 @@
 | M-06-6 | Je touche deux fois vite : mon morceau n'est renommé qu'une fois, avec le bon nom. | RvmProjectName.kt : 300 ms d'attente entre renameProject et shareTakesRename | à réparer | P-03 |
 | M-06-7 | Un partage échoué me laisse le nom que j'avais tapé dans la feuille. | ShareSheet.kt : un nom tapé mais pas encore pris n'est pas rendu après l'échec | à réparer | P-03 |
 | M-06-8 | Pendant un partage, le geste retour fait la même chose que ✕. | ShareSheet.kt : V2-044 réparé par T18-06, le geste retour n'est joué par aucun test | déjà fait ? à prouver par un test | P-03 |
+| N-1-22-1 | J'enregistre une perf, je relâche un effet puis je le retouche un instant dans le tout dernier temps : il ne reste pas allumé dans la suite du morceau. | Performance.kt writeTake : « allumé » s'écrit à lastBeat + 1, le dernier « éteint » tombe à lastBeat + 2 et est jeté | à réparer | P-07 |
+| N-1-32-1 | Je demande un pack pendant « Tout télécharger » : dès qu'il arrive, « Dans la file d'attente » ne le nomme plus ; si c'était une mise à jour, elle se fait ou l'appli me dit que non. | SoundLibraryViewModel.kt : waiting n'est vidé qu'à la fin de la file ; next écarte tout pack déjà installé, sans le dire | à réparer | P-45 |
+| N-1-32-2 | Je choisis un style pendant « Tout télécharger » : aucun message d'attente que je n'ai pas demandé ne s'affiche. | WizardScreen.kt, AutoStylePacks.take appelle download ; SoundLibraryViewModel.kt startPack écrit la phrase de file | à réparer | P-04 |
+| N-1-32-3 | Je débranche le casque pendant que ma toute première écoute se prépare : l'extrait ne part pas sur le haut-parleur. | SoundLibraryViewModel.kt startPreview : listenForUnplugging n'est appelé qu'une fois la lecture partie | à réparer | P-45 |
+| N-1-42-1 | En polonais, « Annulé, bouts retirés : 2. » n'a qu'un deux-points ; et la limite d'un bout s'écrit pareil pour un pad, un instrument, la bibliothèque et le Live. | c18t_42.json (pl) ; StemBoardRouter.kt, message « Trop long pour… » : « 120 secondes » pour le pad, « 120 s » ailleurs | à réparer | P-52 |
+| N-1-62-1 | Je choisis « Bulle » sur la 303, je bouge un autre bouton sans rien écrire, je rouvre le projet : le volume n'a pas changé. | ProjectJson.kt quietUnusedAcid : readyMade compare tout le son ; un bouton bougé et 0,7 redescend au volume d'usine | à réparer | P-11 |
+| N-1-62-2 | Je fais défiler la page depuis l'onde et un second doigt se pose : la page garde le geste, l'onde ne zoome pas. | Waveform.kt detectWaveGestures : deux doigts donnent toujours le geste à l'onde, même après un défilement commencé | à réparer | P-35 |
+| N-1-75-1 | Je règle la glisse d'un 808, je l'éteins, puis je ferme l'appli ou j'ouvre un autre projet : en la rallumant, je retrouve le temps de ce projet, jamais celui d'un autre. | SampledPanel.kt rememberGlides et glideKey : gardé avec l'écran, clé « piste/fichier » sans le projet ; une glisse coupée par « Annuler » n'est pas retenue | à réparer | P-41 |
+| N-1-75-2 | Sur l'Acid, je règle un son à la main, je change d'onglet et je reviens : la liste montre le même dossier ; si j'ouvre un autre projet, elle ne garde pas celui de l'ancien. | AcidScreen.kt (l. 529) et SynthScreen.kt steadyFamily : simple remember(ui.family), sans le projet | à réparer | P-62 |
+| N-1-75-3 | Mon son ou mon vrai instrument n'est pas chargé et le synthé de secours joue : « Modul. » reste là et agit. | SynthScreen.kt modulates (deux fonctions) : regarde le son choisi, pas le son chargé | à réparer | P-62 |
+| N-02-1 | Je refais la première mesure d'une boucle qui commence au milieu d'une mesure : elle garde sa longueur, et ses tours restent au même écart. | Takes.kt, passage refait sur une boucle (once = false) | à réparer | P-33 |
+| N-02-2 | L'appli me rend ma dernière prise à l'ouverture : le message dit où elle est vraiment, sur sa piste ou dans « Prises ». | ProjectOpening.kt, « Ta dernière prise a été gardée : elle est sur sa piste audio. » | à réparer | P-44 |
+| N-02-3 | J'inverse ma voix pendant que je refais une de ses mesures : la mesure refaite est à l'endroit voulu, inversée comme le reste. | Takes.kt, son recousu ; sens de lecture lu au départ du chant | à réparer | P-33 |
+| N-02-4 | Rien à l'écran : l'appli fermée entre l'écriture du son recousu et la sauvegarde ne laisse pas un fichier son en trop. | Takes.kt et reprise des prises en attente à l’ouverture (PendingTakes) | à réparer | P-44 |
+| N-09-1 | Dans « Un bout », je déplace un bord, je change d'outil et de piste, je reviens : ↶ montre ce qu'il défait. | CutModel.kt undo ; `step.follow` ajouté depuis la relecture | déjà fait ? à prouver par un test | P-22 |
+| N-20-1 | Je joue mes pads live depuis un contrôleur, hors de l'écran Pad Live : un pad coupe les autres de son groupe, comme à l'écran. | AutoKnobsVm.kt appelle toggleLive ; la coupure de groupe (PadLive.choked) n'est que dans PadLiveController | à réparer | P-34 |
+| N-20-2 | Je change la longueur d'une boucle live pendant ma prise : la prise gardée joue la nouvelle longueur à partir de là. | LivePadTake.spans : le pad garde le réglage pris au toucher ; RvmPerformancePads.padsPlayed | à réparer | P-57 |
+| N-20-3 | Je change un réglage d'un son de la page pendant qu'un pack se prépare : ce réglage n'est pas perdu sans un mot. | PadLiveController.kt, pose d’un pack sur la page | à réparer | P-34 |
+| N-21-1 | Je pose un son de pack sur un pad déjà occupé : le pad joue le nouveau son avec ses réglages à lui. | PadLiveController.kt, pose d’un son sur un pad | déjà fait ? à prouver par un test | P-55 |
+| N-23-1 | Je gèle la piste alors que la carte de ma prise est encore ouverte : « Remettre en rythme » et « Comme joué » ne changent rien et me disent de dégeler. | RvmNoteTakes.kt, takeInTimeBody et takeAsPlayedBody : aucun refusedFrozen (redoTakeBody l'a déjà) | à réparer | P-08 |
+| N-34-1 | J'ouvre « Mes projets » en grands caractères : la liste de mes morceaux garde au moins la moitié de l'écran. | ProjectsScreen.kt, halvesFit : les deux gros boutons repassent l'un sous l'autre | à réparer | P-43 |
+| N-47b-1 | En italien et en hindi, le message « Le Drop arrive : ce bruit ne part pas » se lit bien : « Toccalo di nuovo dopo » en italien, aucun mot anglais en hindi. | c18t_47.json : « Ritoccalo dopo » (it) et « यह Noise » (hi) | à réparer | P-68 |
+| N-48-1 | J'ai choisi plusieurs notes et j'ouvre le menu de l'une : « Force » les règle toutes, ou dit qu'elle ne règle que celle-ci. | PianoRoll.kt, menu d'une note : setVelocity(clip, setOf(n), v), alors que Copier et Supprimer disent « ces 3 notes » | à réparer | P-01 |
+| N-48-2 | Mode Simple, lecture d'écran : sur un pas de la 303 déjà accentué, l'appui long s'annonce « Moins fort ». | AcidScreen.kt, AcidStepCell : onLongClickLabel toujours « Plus fort » | à réparer | P-62 |
+| N-48-3 | En grandes lettres, les signes des cases de la 303 restent lisibles. | AcidScreen.kt, AcidStepCell : CellText peut rétrécir jusqu'à 5 sp | à réparer | P-62 |
+| N-48-4 | Clavier en disposition « Gamme », verrou éteint : la phrase sous le verrou dit ce que ce clavier joue vraiment. | PianoRoll.kt, sous « Verrouiller la gamme » : « le clavier joue aussi les notes hors de la gamme », faux dans cette disposition | à réparer | P-63 |
+| N-49-1 | J'envoie un son du kit au Live : il sonne comme dans mon morceau, même si le morceau garde un ancien kit. | SoundLibraryViewModel.kt, kitVoice : toujours KIT_V3 | à réparer | P-45 |
+| N-52-1 | J'ai deux morceaux du même nom : « joue déjà cette chanson » n'est écrit que sous celui qui la joue vraiment. | RemixFromHome.kt (l. 163) : compare p.name à usedBy, une liste de noms | à réparer | P-43 |
+| N-83-1 | La partie A joue, je touche B, puis « Nouvelle prise » sur la carte d'une piste : ma prise ne prend pas la place de celle de A sans me le dire. | AppRoot.kt, record de AudioTracksActions : appelle recordAudio directement, sans passer par trackForMicTake | à réparer | P-59 |
+| N-84-1 | Je change le son d'une couche écoutée seule : la puce « Écouter seule » et ce qu'on entend disent la même chose. | RvmTrackPush.kt pushLayersChange (l. 134) : && au lieu de // entre le son et le rôle | à réparer | P-52 |
+| N-84-2 | Pendant que j'écoute une prise seule, j'en choisis une autre de la même piste : je l'entends tout de suite, sans silence. | RvmAlone.kt, SongLoop (l. 108-120), relance de la boucle à la place de la nouvelle prise ; cause exacte à confirmer | à réparer | P-52 |
+| N-87-1 | J'ouvre « Kit ▾ » pendant que la banque d'instruments se télécharge : la feuille dit que ça arrive, au lieu de me conseiller de la télécharger. | RvmChooseKit.kt, kitChoicesBody : rien pour LibraryState.Downloading | à réparer | P-61 |
+| N-87-2 | Mon import de sons s'arrête faute de place ou de mémoire : l'appli me dit aussi combien de sons n'ont pas été posés. | RvmPackImport.kt : « Sons laissés de côté » n'est dit que si stopped == null | à réparer | P-41 |
+| N-approot-1 | Je touche un son de « Favoris », puis je fais Retour sur mon téléphone : je remonte d'un dossier, la page ne se ferme pas. | SoundBrowser.kt, stateKey (tag, start, left) : le choix change start, et SoundShelfBrowser repart avec moved = false | à réparer | P-15 |
+| N-approot-2 | J'étoile un son tout fait puis je le garde : il n'est qu'une fois dans « Favoris ». | SoundBrowser.kt, mine = kept + starred, sans ôter les doubles | à réparer | P-58 |
+| N-approot-3 | J'ouvre « Sons de synthé gardés » dans Ma bibliothèque : les sons que j'ai étoilés y sont aussi. | AppRoot.kt KeptSynthSounds : ne liste que les sons gardés | à réparer | P-60 |
+| N-approot-4 | Avant ma toute première prise de voix, je peux choisir « La partie » ou « Tout le morceau ». | AudioTracksScreen.kt : sans piste audio, la carte n'a que « Enregistrer », pas TargetCard | à réparer | P-51 |
+| N-approot-5 | Avec TalkBack, la moitié grisée « Mon morceau » d'un morceau vide est annoncée comme pas encore disponible. | AppSpaces.kt, structure_switch : grisée à l'œil, sans état dit à TalkBack | à réparer | P-60 |
+| N-approot-6 | Je touche la notification de séparation pendant que Pad Live est ouvert : je vois la page Remix, pas Pad Live par-dessus. | AppRoot.kt, LaunchedEffect(remixAsked) : ferme « Mes projets » mais laisse showPadLive | à réparer | P-59 |
+| N-n10-1 | J'ouvre un morceau repris de sa copie où il manque un son et une ancienne prise : les deux me sont dits. | ProjectOpening.kt, fromCopy : takesGoneNotice seulement si sounds == 0 | à réparer | P-44 |
+| N-padlive-1 | Je renomme un pad live : sa couleur et son icône ne changent pas. | LivePadsFullScreen.kt, familyOf et looksOf lisent la famille dans le nom ; PadLiveController.rename | à réparer | P-55 |
+| N-padlive-2 | Je baisse le tempo pendant un essai du défi : la ligne « Joué à … BPM » reste tant que le défi joue à son tempo. | Challenge.kt, padlive_challenge_why : la condition compare le tempo du projet, pas celui de l'essai (c.bpm) | à réparer | P-20 |
+| N-tuto4-1 | L'étape se coche pendant que je regarde une autre partie : le « Bravo » reste un bravo ; et si je retouche « Je le fais » dans la bonne partie, « Ce geste se fait dans la partie… » s'en va. | TutoController.kt elsewhere ; TutoPanel.kt, Bravo | à réparer | P-64 |
+| N-tuto4-2 | Page Live, musique arrêtée : « départ » nomme la partie que ▶ de cette page va jouer. | UnderTopBar.kt, PositionStrip | à réparer | P-58 |
+| N-tuto4-3 | En turc, les tutos ne disent plus « Sürgünün altında » pour ce qui est sous le curseur. | tr/tuto_moments, tuto_autres, tuto_hiphop, tuto_bass, tuto_techno (Tour9L5bTutoWordsTest) | à réparer | P-68 |
 | R-10-bas | Je reviens sur « Grille des notes » : même mes notes les plus graves sont au-dessus du bord. | PianoRoll.kt openTop : la dernière place possible ignore le bas de la grille coupé par la page | à réparer | P-01 |
 | R-10-boucle1 | Boucle d'une mesure : « Dupliquer » allonge la boucle et pose la copie, comme « Coller ». | PianoRoll.kt bouton « Dupliquer » : dit d'allonger la boucle au lieu de le faire ; « Coller » le fait | à réparer | P-01 |
 | R-10-cheval | Je duplique une phrase à cheval sur une barre : la copie suit, sans mesure vide entre les deux. | NoteEdits.kt duplicate : une phrase qui touche deux mesures saute deux mesures | à réparer | P-01 |
@@ -483,7 +528,7 @@
 | S-25-1 | « Drop 1 » est suivi d'un fill venu de « Drop 2 » : je peux encore toucher « Fill à la fin ». | PartIntents.kt, fill déjà là reconnu par la racine du nom | à réparer | P-18 |
 | S-25-2 | Ma chanson est posée sur le Drop, je retire le début puis j'ajoute une partie devant : la chanson suit le Drop. | Arrangement.kt, chanson posée à 0 | doublon de S-n3-1 | celle de S-n3-1 : P-10 |
 | S-25-3 | Le Refrain devient la première partie : une voix partie un peu en avance reste calée. | Arrangement.kt, voix en avance ramenée à 0 | à réparer | P-55 |
-| S-25-4 | J'applique une énergie « sur tout » : le message nomme toute la partie, et le bouton propose le niveau que j'ai choisi. | PartSheet.kt, message et niveau relu | à réparer | P-18 |
+| S-25-4 | J'applique une énergie « sur tout » : le message nomme toute la partie et la variante « + » créée, et le bouton propose le niveau que j'ai choisi. | RvmPartIntent.kt (titre du message, doneText) ; PartSheet.kt, niveau relu | à réparer | P-53 |
 | S-25-5 | J'ajoute une montée après la seconde moitié d'une partie coupée : la boucle continue au lieu de repartir du début. | PartIntents.kt, montée | à réparer | P-18 |
 | S-25-6 | Un fondu ou un effet de partie est refusé : le message dit la vraie raison, une seule. | RvmPartIntent.kt refusal() sans le projet ; PartIntents.kt | à réparer | P-53 |
 | S-25-7 | En italien, polonais, turc et arabe, « fondu » se dit avec un seul mot partout. | Textes it, pl, tr, ar : « fondu » traduit de plusieurs façons dans c18t_25, c18t_69, audio, mixer, masterpro, parts | à réparer | P-68 |
@@ -667,7 +712,7 @@
 | S-59-3 | Quand je change de style ou d'accords avec l'assistant, la 303, la mélodie, la 808 et la basse faites à la main suivent les accords, ou l'appli dit qu'elle n'y touche pas. | StarterWizard, 303 Epic vers House, mélodie à peine à côté, 808 manuelle, basse d'une seule note | à réparer | P-44 |
 | S-60-1 | Je change d'ambiance d'effets ou je touche « Aucun » : l'appli ne me demande confirmation que si j'ai réglé des effets moi-même. | EffectsPanel, question avant remplacement ; marque des effets de l'assistant absente | à réparer | P-37 |
 | S-60-2 | Un son nommé « Basson » n'est pas pris pour une basse : les ambiances conseillées lui vont. | SoundKind.ofName (FxPresets.kt) | déjà fait ? à prouver par un test | P-67 |
-| S-60-3 | Un son nommé « Kick 808 » est reconnu comme un kick par le Guide, pas comme une basse. | GuideTracks, « 808 » dans le nom (l. 133) | à réparer | P-40 |
+| S-60-3 | J'ai un kick nommé « Kick 808 », ou un clap, une « Grosse caisse » ou un « BD 01 » posé sur la piste « Kick 2 » en trap, drill, phonk, jersey ou reggaeton : le Guide ne le prend jamais pour la basse. | GuideTracks.kt secondKickIsBass : « 808 » dit toujours basse ; en style à 808, tout nom sans « kick » ni « drum » aussi | à réparer | P-40 |
 | S-61-1 | Je colle une mesure sur la suivante : une note tenue de la première qui déborde reste entière. | pasteReplacing (PianoRoll.kt) retire toute note qui touche une note collée | à réparer | P-01 |
 | S-61-2 | Je touche « Refaire » ou « Enlever » sur une prise faite dans une seconde partie : les notes d'avant y reviennent. | RhythmViewModel.removeTake | à réparer | P-08 |
 | S-61-3 | Un mouvement de bouton très bref s'annule en un seul appui. | RvmAutomationRecord, pas d'annulation du geste | à réparer | P-25 |
@@ -690,7 +735,7 @@
 | S-65-5 | Sur un petit écran, je vois sans défiler la phrase qui dit qu'un kit est illisible. | KitAndPadSheets, message de la feuille des kits | à réparer | P-61 |
 | S-65-6 | Un pad coupé m'est dit une seule fois. | KitAndPadSheets et RhythmScreen, mention du pad coupé | à réparer | P-61 |
 | S-65-7 | J'ai retouché la 808 : la tuile de mon kit reste marquée. | KitAndPadSheets, tuile marquée | à réparer | P-61 |
-| S-66-1 | Je choisis un pack au nom long : les pads gardent des mots entiers. | PadSamples, takeWhole | déjà fait ? à prouver par un test | P-42 |
+| S-66-1 | Mon kit a un nom de 24 à 43 lettres : je le lis en entier dans le nom de ses pads. | DefaultNames.kt, KIT_ROOM (40) et kitPad ; PadSample.MAX_NAME vaut déjà 60 | à réparer | P-05 |
 | S-66-2 | Dans un vieux projet, le nom du kit ne s'affiche pas coupé au milieu d'un mot. | KitAndPadSheets, nom du kit | à réparer | P-61 |
 | S-66-3 | Je lis « Clap est sur le pad 5 », sans que le numéro soit répété. | placeOnPadBody (RvmPlaceOnPad.kt, l. 19) : besideItsNumber n'y est pas appelé | à réparer | P-62 |
 | S-66-4 | Les noms donnés par l'appli (« Sélection Reggaeton », « Reste 1 ») s'affichent dans ma langue. | DefaultNames et WhatPlays, noms composés non reconnus | à réparer | P-58 |
@@ -856,7 +901,7 @@
 | S-accueil-1 | J'ouvre une démo : la ligne dit que le nom vient de la démo, et un morceau de style porte le nom affiché. | ProjectsViewModel.kt, nom donné à l'ouverture d'un style ou d'une démo | à réparer | P-43 |
 | S-accueil-2 | Je reviens à l'accueil après un arrêt de l'appli ou un changement de projet dans Pad Live : la page est à la même hauteur. | LaunchChoice.kt HomeHeight : hauteur en mémoire seule, remise à 0 en partant | à réparer | P-58 |
 | S-accueil-3 | Je garde un second son réglé à la main : le nom du premier ne m'est pas proposé. | SynthScreen.kt, nom proposé à « Garder ce son » | à réparer | P-13 |
-| S-acid-1 | Petit écran, texte à 200 % : le titre « Ligne de basse » tient sur une ligne en français, espagnol, portugais et italien. | AcidScreen.kt, titre de la ligne | à réparer | P-11 |
+| S-acid-1 | Petit écran, texte à 200 % : le titre « Ligne de basse » tient sur une ligne en français, espagnol, portugais et italien. | Components.kt, SectionLabel ; titre de la ligne dans AcidScreen.kt | à réparer | P-10 |
 | S-aide-1 | J'ouvre l'aide de l'écran : les étiquettes viennent sans à-coup, près de leur bouton, jamais sur la barre du Guide ni un mot coupé sans tiret. | ScreenHelp : placement des étiquettes sur le fil d'affichage, distance sans borne | à réparer | P-16 |
 | S-aide-2 | Le bouton de la courbe et le Guide emploient les mêmes mots (« Ouvrir l'écran du réglage »). | AutomationCard.kt « Voir le réglage » | à réparer | P-66 |
 | S-annuler-1 | Une fiche est ouverte (piste ou pad) : je vois le message et son « Annuler » sans la fermer. | TrackSheet.kt SheetNotice ne montre pas vm.done ; KitAndPadSheets.kt PadSheet n'a aucun message, c'est AppRoot.kt GuidePadSheet qui l'alimente | à réparer | P-60 |
@@ -917,12 +962,12 @@
 | S-n1-4 | Je relance un « Lancer » avec du swing ou un nouveau tempo : il dure le temps choisi. | Mixer.cpp, vers la l. 1268 | à réparer | P-36 |
 | S-n2-1 | Une partie plus courte qui joue la batterie d'une autre : la description dit la boucle qu'on entend vraiment. | WhatActs.kt : longueur prise sur la partie, pas sur la batterie empruntée | à réparer | P-40 |
 | S-n2-2 | L'accordeur lit la bonne octave quand la note grave est faible ou qu'un grave parasite traîne dessous. | Spectrum.kt, choix de l'octave (seuil du cinquième) | à réparer | P-35 |
-| S-n2-3 | J'importe une chanson pendant « Je cherche les parties… » : l'appli me dit s'il manque des briques, et combien en vider. | SongImportSheet.kt : place comptée avant la fin de l'analyse ; dit « une » brique ; une brique vide mais nommée compte comme prise | à réparer | P-54 |
+| S-n2-3 | J'importe une chanson pendant « Je cherche les parties… » : l'appli me dit s'il manque des briques et combien en vider, et, si la chanson entre sans briques, que sa fin sera coupée au-delà de 256 mesures. | SongImportSheet.kt importNotes : avec les briques demandées, longueur comptée sans limite (Long.MAX_VALUE), donc aucune coupe annoncée | à réparer | P-54 |
 | S-n2-4 | En polonais et en arabe, « Plus de brique libre pour les 3 derniers bouts. » est bien accordé au nombre. | Formes plurielles pl et ar de « Plus de brique libre pour les %d derniers bouts. » (trCount dans StemBoardRouter.kt et SongImportSheet.kt) | à réparer | P-68 |
 | S-n2-5 | Je coupe un pad live : le Mix du mode Simple le montre « coupé », TalkBack aussi. | AppRoot.kt, onglet SimpleMixTab : padMutes déjà transmis | déjà fait ? à prouver par un test | P-60 |
 | S-n3-1 | Ma chanson est posée sur le Drop, je retire ce qui précède puis j'ajoute une partie devant : elle reste sur le Drop. | Remix.kt atStep : 0 veut dire « posée au début » et « jamais posée » ; Arrangement.kt teste atStep > 0 pour suivre ; posé par RvmRemixStart.kt setRemixAtBody | à réparer | P-10 |
 | S-n3-2 | Un téléchargement a raté, je fais Suivant puis Retour : le message d'erreur est encore là. | SoundLibraryViewModel.kt turnPage efface le message | à réparer | P-31 |
-| S-n3-3 | Un son dont le nom porte déjà des guillemets n'est pas montré avec des guillemets doublés. | LibraryScreen.kt (questions « quitte ta bibliothèque », « quitte l'appareil ») et Pad Live | à réparer | P-56 |
+| S-n3-3 | J'envoie au Live un son dont le nom porte déjà des guillemets : le message ne les double pas. | AppRoot.kt, message « est sur le pad live » : padName sans bareName ; LibraryScreen.kt est déjà réglé | à réparer | P-59 |
 | S-n3-4 | Je ferme la bibliothèque juste quand un message d'erreur arrive, ou l'appli est tuée juste après : je le lis une fois, ni zéro ni deux. | MySoundLibrary.kt troubleRead et LibraryScreen.kt : lu et écrit à la fermeture, sur le fil de l'écran | à réparer | P-44 |
 | S-n3-5 | TalkBack annonce la recherche de style avec des mots accordés. | WizardScreen.kt : « Chercher un style, ouvert » | à réparer | P-45 |
 | S-n3-6 | Un enregistrement interrompu n'est pas compté parmi mes sons gardés quand ma liste n'a été lue qu'en partie. | MySoundLibrary.kt : compte des sons à la lecture partielle | à réparer | P-41 |
@@ -930,7 +975,7 @@
 | S-n4-2 | Je pose un son proposé par le Guide : il se pose, ou l'appli dit pourquoi elle ne peut pas. | AppRoot.kt GuidePadSheet : déjà en place | déjà fait ? à prouver par un test | P-59 |
 | S-n4-3 | Un son manquant que seule une version gardée nomme est signalé comme les autres. | Project.kt sampleFiles : ne compte pas versionSampleFiles | à réparer | P-44 |
 | S-n4-4 | Une chanson au tempo trop loin du projet : les briques créées durent autant que la chanson, et l'appli ne dit pas « la chanson s'y cale ». | SongSections.kt sectionBounds : stretchFor sans borne (heardStretchFor existe) ; AppRoot.kt : avis « garde son tempo » affiché trop tôt | à réparer | P-60 |
-| S-n4-5 | La chanson est trop loin du tempo : l'avis de dépassement dit la durée qu'on entend. | RemixOverrun.kt, StemEdits.kt et StemBoardRouter.kt passent par heardStretchFor | déjà fait ? à prouver par un test | P-35 |
+| S-n4-5 | La chanson est trop loin du tempo : les messages disent la durée qu'on entend, aussi « Ta boucle devient un morceau aussi long que la chanson (0:53) ». | RemixOverrun.kt et Remix.kt passent par heardStretchFor ; RvmUseSong.kt (l. 82) lit la longueur qui en sort | déjà fait ? à prouver par un test | P-35 |
 | S-n4-6 | « Faire des briques » : la longueur annoncée est celle de la partie créée, aussi à 3 temps, au-delà de 256 mesures et pour un passage qui déborde la fin. | SongImportSheet.kt, longueur et coupure annoncées, face à withSongSections | à réparer | P-50 |
 | S-n5-1 | Un basson grave qui joue la mélodie peut être proposé comme piste de mélodie. | GuideNav.kt mainTrackOf (highEnough) et recordTrackOf : écarté par ses notes graves | à réparer | P-45 |
 | S-n5-2 | Une piste de basson nommée en polonais, turc, chinois ou japonais n'est pas prise pour une basse. | TrackRoles.kt isBassoonName : « Fagoty », « Fagotten », « Fagotlar », « Fagottsolo », « 大管 », « 低音管 », « バスーン » manquent | à réparer | P-10 |
@@ -1027,7 +1072,7 @@
 | S-t17sons-1 | Les accords du piano roll s'écrivent comme sur les pads d'accords. | PianoRoll.kt, chiffres romains | à réparer | P-63 |
 | S-t17sons-2 | Fiche d'un pad : la liste « Son » écrit « Sélection Hard » dans ma langue. | KitAndPadSheets.kt, noms de la liste ; soundShown et packShown existent | à réparer | P-61 |
 | S-t17sons-3 | Un ancien morceau ouvert en anglais montre les noms de ses pads en anglais. | Nom français enregistré avec le pad | à réparer | P-58 |
-| S-t1801-1 | L'appli est fermée par le téléphone, ou je ferme le projet en pleine prise : ma prise m'attend au retour. | PlayedTake.kt KeptTake : une seule prise, en mémoire du processus, jamais sur disque ; une prise encore en cours est jetée à la fermeture | à réparer | P-34 |
+| S-t1801-1 | L'appli est fermée par le téléphone, ou je ferme le projet en pleine prise : ma prise m'attend au retour, et une prise d'un autre projet ne l'efface pas sans me le dire. | PlayedTake.kt KeptTake : une seule prise, en mémoire du processus, jamais sur disque ; une prise encore en cours est jetée à la fermeture | à réparer | P-34 |
 | S-t1801-2 | Je pose deux fois de suite puis je quitte : les deux restent ; une perf finie dans la page Live m'est proposée au retour. | PlayedTake.kt : un seul champ placing, le second placement efface le premier ; PadLiveRoute.kt ne note la perf (KeptPerf.note) que pendant que Pad Live est affiché | à réparer | P-57 |
 | S-t1801-3 | « Annuler » ne recouvre jamais un « Fermer » dans le Live, la Ligne du temps et les pads en plein écran. | AppRoot.kt : place de DoneBar en bas (padding(end = 56.dp)) | à réparer | P-60 |
 | S-t1803-1 | Découpe, téléphone couché : les boutons d'envoi sont visibles sans défiler. | CutScreen.kt, colonne de droite | à réparer | P-48 |

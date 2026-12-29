@@ -1,2 +1,0 @@
-route=dialogue:new_project
-nouvelle=0

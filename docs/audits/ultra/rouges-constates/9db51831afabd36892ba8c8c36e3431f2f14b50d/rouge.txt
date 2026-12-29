@@ -1,3 +1,0 @@
-parent: 04251789cb66f91873bebe9190ae9a0c157205e6
-test: C18t31LivePackTest#aPackOfOnePadChosenAgainIsOfferedBack
-rejoué : 2026-12-25, worktree jetable détaché à 04251789c, gradle-file.sh : « java.lang.AssertionError: expected:<techno> but was:<null> » ; vert.xml : le même test sur 9db51831a

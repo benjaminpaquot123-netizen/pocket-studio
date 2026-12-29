@@ -1,3 +1,0 @@
-source=docs/audits/ultra/sieges/tour-6/lotE/c
-rejeu.n=17
-rejeu.attendu=Pince para ampliar

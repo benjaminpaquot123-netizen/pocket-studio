@@ -1,0 +1,9 @@
+paquet: eq/paquet-53b
+morceau: filtres
+tete: 92f40c1d253b0b5f68ba84673acd8b9bb77e7358
+code: 3ba887274481d4d2bdde9798b452b3bd01932dd1
+verdict: rouge
+fichier: joue.txt fb626d4790f0a7d49112b47aba82438a09d848325a7c6cc751b06c3fb2622f39
+fichier: journal.txt 2eafb52cc420fea47de1af1cdf93076447df5a3307c38162532560b93050c78d
+date: 2026-12-29T16:09:27Z
+sceau: 8231df505bd2a3932efd3f9418a20e9f5ffb1a86ef872cf40147127ef0ac7396

@@ -1,5 +1,0 @@
-{
-  "« %s » dépasse 64 Mo : retire ce son du pack, puis réessaie.": "“%s” 사운드가 64 MB를 넘어요. 팩에서 빼고 다시 시도하세요.",
-  "Pas assez de pads pour tout le pack. Sons laissés de côté : %d.": "팩 전체를 넣기에는 패드가 부족해요. 넣지 못한 사운드: %d개.",
-  "Fait : kit %1$s. Ta basse 808 reste sur le pad %2$d.": "완료: %1$s 킷. 808 베이스는 패드 %2$d에 그대로 있어요."
-}

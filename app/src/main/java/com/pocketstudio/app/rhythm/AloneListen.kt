@@ -34,6 +34,7 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.firstTrackDeleted
 import com.pocketstudio.model.guide.GuideTrack
 import com.pocketstudio.model.guide.guideTracks
 import com.pocketstudio.model.i18n.tr
@@ -63,21 +64,31 @@ data class AloneTarget(val pads: Set<Int> = emptySet(), val channels: Set<Int> =
         }
         val order = listOf(p.scene) + scenes.indices
         if (pads.isEmpty() && parts.isNotEmpty()) {
-            val written = order.filter { i -> scenes.getOrNull(i)?.let { s -> parts.any { hasNotes(s, it) } } == true }
+            val written = order.filter { i -> scenes.getOrNull(i)?.let { s -> parts.any { hasNotes(p, i, s, it) } } == true }
             (written.firstOrNull(::plays) ?: written.firstOrNull())?.let { return it }
         }
         return order.firstOrNull(::plays) ?: p.scene
     }
 
-    /** Whether the track of song key [key] has something to play in [s] (an audio track: the song alone says so). */
-    private fun hasNotes(s: Scene, key: String): Boolean = when {
+    /** Every track heard alone was deleted from [p] (C18-rythme-125): nothing is left to hear. */
+    internal fun goneFrom(p: Project): Boolean = pads.isEmpty() && parts.isNotEmpty() && parts.all { key ->
+        when {
+            key == "inst:0" -> p.firstTrackDeleted
+            key.startsWith("inst:") -> p.tracks.none { "inst:${it.id}" == key }
+            key.startsWith("audio:") -> p.audioTracks.none { "audio:${it.id}" == key }
+            else -> false
+        }
+    }
+
+    /** Whether the track of song key [key] has something to play in [s], scene [scene] of [p] (C18-rythme-126: a take, in the parts it belongs to). */
+    private fun hasNotes(p: Project, scene: Int, s: Scene, key: String): Boolean = when {
         key == SongPart.DRUMS -> s.drums.lanes.any { lane -> lane.hits.keys.any { it < s.drums.steps } }
         key == SongPart.ACID -> s.acid.steps.take(s.acid.length).any { it.gate }
         key.startsWith("inst:") -> {
             val id = key.removePrefix("inst:").toIntOrNull()
             (if (id == 0) s.synthNotes else s.trackNotes[id])?.notes?.isNotEmpty() == true
         }
-        else -> true
+        else -> p.audioTracks.firstOrNull { SongPart.audio(it.id) == key }?.clip?.belongsTo(scene) != false
     }
 
     companion object {

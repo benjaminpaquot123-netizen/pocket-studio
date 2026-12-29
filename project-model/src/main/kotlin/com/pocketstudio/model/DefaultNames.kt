@@ -98,6 +98,16 @@ object DefaultNames {
     fun stemPad(stem: String, song: String): String = "$stem$JOIN$song".takeWhole(40)
 
     /**
+     * C18-rythme-302: the track made from the [stem] part ("Basse", "Voix") of the song [song], « Basse · Ma chanson ». Its
+     * saved name ends with the mark of the app's own names ([FROM_LIBRARY]), so [shown] says it in the interface's language
+     * while a « Basse · live » the user typed stays as it is. Two characters are left for the number of a copy (« … 2 »).
+     */
+    fun stemTrack(stem: String, song: String): String {
+        val first = stem + JOIN
+        return first + wholeWords(song, InstrumentTrack.MAX_NAME - 2 - FROM_LIBRARY.length - first.length) + FROM_LIBRARY
+    }
+
+    /**
      * REV-98: the name an older version gave a pad cut from the stem of [song] (« Batterie Da Funk »,
      * no dot) as [stemPad] writes it today; null for any other name (« Batterie live » stays).
      */
@@ -128,13 +138,27 @@ object DefaultNames {
      */
     fun ofLibrary(fr: String): String = if (isDefault(fr) || fr == StarterWizard.RIDE_NAME) fr else fr + FROM_LIBRARY
 
-    /** [text] in at most [max] characters: whole, or its first words and « … » (one word too long: its first letters). */
-    private fun wholeWords(text: String, max: Int): String {
+    /**
+     * [text] in at most [max] characters: whole, or its first words and « … » (one word too long: its first letters).
+     * V1-127: a parenthesis the cut would leave open goes with its words; a sign that belongs to the last word (Hindi's
+     * vowels, an emoji) stays.
+     */
+    internal fun wholeWords(text: String, max: Int): String {
         if (text.length <= max) return text
         val start = text.takeWhole(max - 1)
         val words = if (text[start.length].isWhitespace()) start else start.substringBeforeLast(' ', "")
-        return words.trimEnd { !it.isLetterOrDigit() && it != ')' }.ifEmpty { start.trimEnd() } + "…"
+        return closed(words).ifEmpty { closed(start) }.ifEmpty { start.trimEnd() } + "…"
     }
+
+    /** [cut] without the parenthesis its end left open, nor what joined it to the words that are gone. */
+    private fun closed(cut: String): String {
+        val open = ArrayDeque<Int>()
+        cut.forEachIndexed { i, c -> if (c in "(（") open.addLast(i) else if (c in ")）") open.removeLastOrNull() }
+        return cut.substring(0, open.firstOrNull() ?: cut.length).trimEnd { it.isWhitespace() || it in ",;:.-–—_/·&+…«([" }
+    }
+
+    /** « Nuit (copie 2) », the only form [ProjectCatalog.copyName] saves for a second copy. */
+    private val numberedCopy = Regex("""^(.+) \(copie (\d{1,6})\)$""")
 
     /** The translations (in every language) of the whole names, back to their French. */
     private val fromTranslation: Map<String, String> by lazy {
@@ -184,12 +208,19 @@ object DefaultNames {
     /** [name] in the interface's language when the app gave it, else as it is; the same in both modes (DIALOG-24). */
     fun shown(name: String): String {
         // Said as the library's tile says it.
-        if (name.endsWith(FROM_LIBRARY)) return name.removeSuffix(FROM_LIBRARY).let { fr -> tr(fr) }
+        if (name.endsWith(FROM_LIBRARY)) {
+            val fr = name.removeSuffix(FROM_LIBRARY)
+            // C18-rythme-302: « Basse · Ma chanson » ([stemTrack]), the song's name as it is.
+            val first = fr.substringBefore(JOIN)
+            return if (first in STEMS && first != fr) tr(first) + fr.removePrefix(first) else tr(fr)
+        }
         if (name in EXACT) return I18n.named(name)
         RENAMED[name]?.let { return I18n.named(it) }
         fromTranslation[name]?.let { return I18n.named(it) }
         numbered.forEach { (re, fr) -> re.matchEntire(name)?.groupValues?.get(1)?.toIntOrNull()?.let { return tr(fr, it) } }
         timed.forEach { (re, fr) -> re.matchEntire(name)?.let { return tr(fr, it.groupValues[1]) } }
+        // V1-153: the number goes inside the parenthesis of « (copie) », as each language writes it.
+        numberedCopy.matchEntire(name)?.destructured?.let { (base, n) -> return tr(COPY, shown(base)).let { it.dropLast(1) + " $n" + it.last() } }
         copies.forEach { (re, fr) -> re.matchEntire(name)?.let { return tr(fr, shown(it.groupValues[1])) } }
         // Lot C18T-66 (C18-rythme-304): a frozen track, saved in the language of that moment.
         if (name.startsWith(FROZEN)) {

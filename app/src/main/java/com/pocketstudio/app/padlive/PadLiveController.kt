@@ -2,12 +2,15 @@ package com.pocketstudio.app.padlive
 
 import android.app.Application
 import android.net.Uri
+import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.viewModelScope
 import com.pocketstudio.app.audio.AudioDecoder
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.audio.finishOrRelease
 import com.pocketstudio.app.library.SoundLibraryViewModel
 import com.pocketstudio.app.report.AppLog
+import com.pocketstudio.app.live.TakeUi
+import com.pocketstudio.app.rhythm.ClosingSaves
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.engine.OfflineExport
@@ -19,6 +22,7 @@ import com.pocketstudio.model.PadLive
 import com.pocketstudio.model.PadMode
 import com.pocketstudio.model.PadTouch
 import com.pocketstudio.model.PartySounds
+import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.cellHasContent
@@ -33,6 +37,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -70,6 +75,9 @@ class PadLiveController(private val vm: RhythmViewModel) {
 
     /** Lot B3: « Partager ma perf » (the sound, the pads one file each). */
     val perf = PerfShare(vm)
+
+    /** S-50-4: the last performance, found again once the app was started again. */
+    private val lastPerf = PerfOnPhone(vm)
 
     /** Pad Live is on the screen (set by its route): a controller's pads play its pads. */
     @Volatile var shown: Boolean = false
@@ -449,6 +457,77 @@ class PadLiveController(private val vm: RhythmViewModel) {
         record()
         // « Fin » (LP-09): the set is over, so the playback and the pads stop with it.
         if (take is com.pocketstudio.app.live.TakeUi.Recording && !vm.take.value.running) vm.cutEverything()
+    }
+}
+
+/**
+ * S-50-4: the performance [KeptPerf] offers again, noted on the phone too (its place in the song, and the song it is the
+ * one of): it is still there, with its own length, once the app was started again. ✕ or another take ends it.
+ */
+private class PerfOnPhone(private val vm: RhythmViewModel) {
+    private val file = File(File(vm.store.folder(vm.projectId), KeptTake.FOLDER), "perf.txt")
+    private var closing: Job? = null
+
+    init {
+        val song = vm.project.value.song
+        if (file.isFile && KeptPerf.follow(vm.projectId, TakeUi.Ready, song) == null) {
+            val done = read(song)
+            if (done == null) erase() else {
+                KeptPerf.note(vm.projectId, done, song)
+                untilClosed(song)
+            }
+        }
+        // Not at once: this is made while its project is still being opened.
+        vm.viewModelScope.launch(Dispatchers.Main) {
+            vm.take.collect { take ->
+                if (take is TakeUi.Done) {
+                    val now = vm.project.value.song
+                    KeptPerf.note(vm.projectId, take, now)
+                    write(take, now)
+                    untilClosed(now)
+                } else if (take.running) {
+                    closing?.cancel()
+                    erase()
+                }
+            }
+        }
+    }
+
+    private fun untilClosed(song: List<SongPart>) {
+        closing?.cancel()
+        closing = vm.viewModelScope.launch(Dispatchers.Main) {
+            snapshotFlow { KeptPerf.follow(vm.projectId, TakeUi.Ready, song) }.first { it == null }
+            erase()
+        }
+    }
+
+    private fun keyOf(song: List<SongPart>): String {
+        val said = song.joinToString("\n") { "${it.scene} ${it.repeats} ${it.muted.sorted()} ${it.play.toSortedMap()} ${it.from.toSortedMap()} ${it.bars}" }
+        return java.security.MessageDigest.getInstance("SHA-256").digest(said.toByteArray()).joinToString("") { "%02x".format(java.util.Locale.ROOT, it) }
+    }
+
+    private fun read(song: List<SongPart>): TakeUi.Done? = try {
+        val said = file.readText().split(' ')
+        if (said.last() != keyOf(song)) null else TakeUi.Done(said[0].toInt(), said[1].toInt(), said[2].toInt())
+    } catch (e: Exception) {
+        AppLog.add("Pad Live : dernière perf illisible (${e.message ?: e.javaClass.simpleName})")
+        null
+    }
+
+    private fun write(done: TakeUi.Done, song: List<SongPart>) = ClosingSaves.launch {
+        val dir = file.parentFile
+        // The project itself is gone (thrown away meanwhile): never made again.
+        if (dir?.parentFile?.isDirectory == true) try {
+            dir.mkdirs()
+            file.writeText("${done.parts} ${done.settings} ${done.firstPart} ${keyOf(song)}")
+        } catch (e: java.io.IOException) {
+            AppLog.add("Pad Live : dernière perf pas notée (${e.message ?: e.javaClass.simpleName})")
+        }
+    }
+
+    private fun erase() = ClosingSaves.launch {
+        file.delete()
+        file.parentFile?.delete()  // only when empty: a take waits in it otherwise
     }
 }
 

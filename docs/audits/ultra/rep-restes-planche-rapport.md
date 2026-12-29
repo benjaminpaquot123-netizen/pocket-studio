@@ -3,7 +3,8 @@
 État : « tenté », jamais « corrigé » (un testeur neuf doit le constater). Branche `eq/rep-restes-planche`, partie de `737f119eb2` (tête finie de T18-03, qui contient déjà `78733ee77a`).
 Rouges : `e875c822f2`, `fa8d2e6afc`, `8c5937aac5`, `7d0291d875`, `120a06effd`, `e35a3210af`. Verts : `795d45d49b`, `a073784b60`, `15c8194256`, `4d0c592d6d`, `dcdb1005d7`, `003d5be13f`.
 Un ancien test est passé au rouge pendant le lot (WorkshopLostSaysTest#aBrokenListTakenBackFromItsBackupIsSaidSoWithItsPieces : une étagère revenue de sa copie cachait ses bouts) ; vert `701ef2c5b9`.
-Joués : les 26 tests du lot ; `:project-model:test` en entier ; 214 anciennes classes des fichiers touchés (1 334 tests, 414 sautés, le seul rouge est celui réparé ci-dessus). La garde transverse et l'auto-test du banc : résultat dans le commit suivant de ce rapport.
+Une première relecture a trouvé 0 bloquant, 0 grave et un moyen dû au lot (un vieux bout renommé restait rangé avec les anciens) : rouge `cd2a4a373b`, vert `9fd3feba21`.
+Joués : les 27 tests du lot ; `:project-model:test` en entier ; 214 anciennes classes des fichiers touchés (1 334 tests, 414 sautés, le seul rouge est celui réparé ci-dessus), jouées avant les deux dernières réparations de l'étagère ; après elles : les tests du lot, `*Workshop*`, `*CutShelf*`, `*C18t14*`, la garde transverse (48 classes, 757 tests, VERT) et l'auto-test du banc (sur `9fd3feba21` : vert, 401 verts, 0 rouge, 168 sautés).
 Captures regardées en entier : la découpe téléphone couché (100, 130 et 200 %, avec et sans « Mettre à jour aussi »), l'atelier avec les anciens bouts repliés puis ouverts.
 
 | Défaut | Gravité | État | Preuve |
@@ -34,6 +35,8 @@ La fiche dit « C18-rythme-54 et 143 (lot 28B) » : le lot 28B nomme C18-**remix
 ## Ce qui n'est pas vert ou reste
 
 - V2-045 : après une fermeture de l'appli, les bornes données à chaque endroit sont oubliées ; il faudrait que le modèle du projet les retienne (hors liste). Le ↶ du projet (pas « Annuler » du message) ne remet pas non plus ces bornes.
+- « Dans le morceau » ajoute une piste sans retirer l'ancienne (déjà là avant ce lot) : un bout changé puis reposé dans la même partie joue avec l'ancien son. À trancher : remplacer, ou le dire.
+- V2-045 : un endroit est reconnu par le nom de la partie, pas par le projet : deux projets avec un « Refrain » du même bout se confondent (déjà là avant ce lot).
 - V1-035 : « Mes bouts », dans le choix d'un son, montre encore les anciens bouts avec les autres (`SoundBrowser.kt`, interdit).
 
 tests: --tests '*RepRestesPlanche*' --tests '*T1803*' --tests '*StemBoard*' --tests '*Workshop*' --tests '*CutShelf*' --tests '*C18t14*' --tests '*C18t33*' --tests '*C18t49*' --tests '*C18t28b*' --tests '*CutScreen*' --tests '*CutBout*'

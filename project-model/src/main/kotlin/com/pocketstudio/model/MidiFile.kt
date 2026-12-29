@@ -3,6 +3,7 @@ package com.pocketstudio.model
 import com.pocketstudio.model.i18n.tr
 import java.io.ByteArrayOutputStream
 import java.io.IOException
+import java.util.SortedSet
 import kotlin.math.abs
 import kotlin.math.pow
 import kotlin.math.roundToInt
@@ -661,12 +662,22 @@ object MidiFile {
         val steps = HashMap<Pair<Int, Int>, Int>()  // by drum and tick
         for ((pitch, ofDrum) in others.groupBy { it.pitch }) {
             val ticks = ofDrum.map(::at).toSortedSet()
+            val rolled = HashSet<Int>()
             for (t in ticks) if (pitch to t !in steps) {
                 // As near to two steps: the one the swing does not move.
                 val s = (t / step..t / step + 1).minWith(compareBy({ abs(t - it * step - if (it % 2 == 1) late else 0) }, { if (swing == null) -it else it % 2 }))
-                // A hit on the next step is that one's.
-                val near = if (swing == null) ticks.headSet((s + 1) * step - 1) else ticks
-                val roll = if (swing == null && abs(t - s * step) > HAIR_TICKS) emptySet() else rollFrom(t, step - if (s % 2 == 1) late else 0, exact = swing == 0, holes = swing == null, near)
+                // By hand, a step has one roll, and the only hit near the next step is that one's.
+                val near = if (swing == null) ticks.headSet(nextHit(ticks, (s + 1) * step + if (s % 2 == 0) late else 0)) else ticks
+                val shorter = step - if (s % 2 == 1) late else 0
+                val aside = abs(t - s * step - if (s % 2 == 1) late else 0)
+                val alone = swing == null && (aside > HAIR_TICKS || !rolled.add(s))
+                val fast = if (alone || swing != null) emptySet() else rollFrom(t, shorter, exact = true, holes = false, pairs = false, ticks.headSet((s + 1) * step - 1))
+                val roll = when {
+                    alone -> emptySet()
+                    // So fast and even that its last hit is near the next step for good.
+                    fast.any { it !in near } -> fast
+                    else -> rollFrom(t, shorter, exact = swing == 0, holes = swing == null, pairs = swing != null || aside <= 1, near)
+                }
                 for (hit in roll + t) steps.putIfAbsent(pitch to hit, s)
             }
         }
@@ -750,21 +761,25 @@ object MidiFile {
         }
     }
 
+    /** Where a roll must stop, among one drum's [ticks], for the step at [place] to keep its own hit, on it or a hair before. */
+    private fun nextHit(ticks: SortedSet<Int>, place: Int): Int =
+        ticks.subSet(place - HAIR_TICKS / 2 - 1, place + HAIR_TICKS + 1).minByOrNull { abs(it - place) }?.coerceAtMost(place - 1) ?: (place - 1)
+
     /**
      * The other hits, among one drum's [ticks], of the roll [export] writes from [t] on: evenly over
      * the [length] of its step, all of them there, so that a hit played early after it is not one of
      * them. None for a hit alone. At the start of the file, which cuts a roll played early, it may
      * have begun before. Not [exact]: a tick aside, the swing's length being rounded. With [holes], one
-     * of its hits may be missing, but the last.
+     * of its hits may be missing, but the last. Two hits alone are a roll only with [pairs]: by hand,
+     * away from the step itself, they are two sixteenths.
      */
-    private fun rollFrom(t: Int, length: Int, exact: Boolean, holes: Boolean, ticks: Set<Int>): Set<Int> {
+    private fun rollFrom(t: Int, length: Int, exact: Boolean, holes: Boolean, pairs: Boolean, ticks: Set<Int>): Set<Int> {
         var best = emptySet<Int>()
         for (begin in t downTo if (t == 0) -NoteClip.TICKS_PER_STEP / 2 else t) for (n in DrumPattern.MAX_REPEATS downTo 2) {
             val due = (1 until n).map { begin + it * length / n }.filter { it > t }.distinct()
             // One hit each: two of the roll are never the same one.
             val found = due.mapNotNull { d -> (if (exact) listOf(d) else listOf(d, d - 1, d + 1)).firstOrNull { it > t && it in ticks } }.toSet()
-            // By hand, two hits alone are a roll only from the step itself: else they are two sixteenths.
-            if (holes && n == 2 && minOf(begin.mod(NoteClip.TICKS_PER_STEP), (-begin).mod(NoteClip.TICKS_PER_STEP)) > 1) continue
+            if (n == 2 && !pairs) continue
             val whole = found.size == due.size || holes && due.size >= 3 && found.size == due.size - 1 && found.any { abs(it - due.last()) <= 1 }
             if (whole && found.size > best.size) best = found
         }

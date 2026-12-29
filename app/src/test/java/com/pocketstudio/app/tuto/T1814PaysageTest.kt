@@ -185,4 +185,16 @@ class T1814PaysageTest {
         click(if (has("tuto_show")) "tuto_show" else "tuto_show_folded")
         assertTrue("two rows of notes at least while « Montre-moi » writes them (${rowsInSight()} px)", rowsInSight() >= 80f)
     }
+
+    /** Seat a, screen 93: the words of the chapter's last step cut through their letters (a feedback strip under the panel). */
+    @Config(qualifiers = "w800dp-h320dp-land-xhdpi")
+    @Test fun theLastWordsOfTheChapterAreNotCutThroughTheirLetters() {
+        at("drums_hear", TutoLevel.Pro, 1f)
+        if (!has("tuto_text")) click("tuto_fold")
+        for (touch in listOf("tuto_play_mine", "tuto_listen")) {
+            click(touch)
+            val line = (nodes("tuto_made") + nodes("tuto_text")).first { it.boundsInRoot.height > 0f }
+            assertTrue("after $touch: a whole line in sight: ${line.boundsInRoot} of ${line.size}", line.boundsInRoot.height >= line.size.height - 1)
+        }
+    }
 }

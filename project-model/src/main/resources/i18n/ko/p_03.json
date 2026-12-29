@@ -3,7 +3,7 @@
   "Pour t'en approcher : baisse un peu les graves, puis refais le fichier.": "더 가까워지려면 저음을 조금 줄이고 파일을 다시 만드세요.",
   "Le M4A est un peu baissé pour ne pas grésiller : choisis WAV pour t'approcher de la cible.": "M4A는 지직거리지 않도록 소리를 조금 낮춰요. 목표에 가까워지려면 WAV를 고르세요.",
   "Le mix est trop doux pour atteindre la cible : monte le volume général, puis refais le fichier.": "믹스가 너무 작아서 목표에 닿지 않아요. 마스터 볼륨을 올리고 파일을 다시 만드세요.",
-  "Volume visé : %1$s, %2$s": "목표 볼륨: %1$s, %2$s",
+  "Volume visé : %1$s, %2$s": "목표 음량: %1$s, %2$s",
   "Après la dernière mesure, le fichier laisse le son s'éteindre : 10 s de plus au maximum.": "마지막 마디 뒤에 소리가 사라질 때까지 파일이 이어져요. 최대 10초 더 길어요.",
   "Le fondu baisse le son à la fin : la boucle ne s'enchaînera pas. Pour qu'elle tourne, choisis « Aucun ».": "페이드가 끝에서 소리를 줄여서 루프가 이어지지 않아요. 계속 돌리려면 “없음”을(를) 고르세요.",
   "Piste par piste, il n'y a pas de fondu de fin.": "트랙별 파일에는 페이드 아웃이 없어요.",
@@ -12,5 +12,6 @@
   "Créer le fichier de la mesure %d": "%d번째 마디 파일 만들기",
   "Créer le fichier de la partie %d": "%d번 파트 파일 만들기",
   "Un appel ou une autre appli utilise le son : réessaie après.": "통화나 다른 앱이 소리를 쓰고 있어요. 나중에 다시 해 보세요.",
-  "Ce fichier n'est plus sur le téléphone.": "이 파일은 이제 휴대폰에 없어요."
+  "Ce fichier n'est plus sur le téléphone.": "이 파일은 이제 휴대폰에 없어요.",
+  "Pour t'en approcher : baisse un peu les graves.": "더 가까워지려면 저음을 조금 줄이세요."
 }

@@ -171,20 +171,22 @@ internal fun ExportOptionsPanel(export: com.pocketstudio.app.rhythm.ExportUi, ha
         )
     }
     if (hasSong && export.what != com.pocketstudio.app.rhythm.ExportWhat.Loop) {
+        // V2-413: held to the song, as the file is (the song may have been made shorter since).
+        val lastBar = if (export.songBars > 0) export.songBars else Int.MAX_VALUE
+        val from = (o.fromBar ?: 1).coerceIn(1, lastBar)
+        val to = (o.toBar ?: from).coerceIn(from, lastBar)
         androidx.compose.material3.Text(tr("Plage exportée"), style = title)
         row {
             chip(!o.ranged, tr("Tout le morceau"), "export_range_all") { set(o.copy(part = null, fromBar = null, toBar = null)) }
             chip(o.part != null, if (o.part != null) tr("Partie %d", o.part + 1) else tr("Une partie"), "export_range_part") {
                 set(o.copy(part = ((o.part ?: -1) + 1).takeIf { it < export.parts } ?: 0, fromBar = null, toBar = null))
             }
-            chip(o.fromBar != null, if (o.fromBar != null) tr("Mesures %1\$d à %2\$d", o.fromBar, o.toBar ?: o.fromBar) else tr("Une sélection"), "export_range_bars") {
+            chip(o.fromBar != null, if (o.fromBar != null) tr("Mesures %1\$d à %2\$d", from, to) else tr("Une sélection"), "export_range_bars") {
                 set(o.copy(part = null, fromBar = o.fromBar ?: 1, toBar = o.toBar ?: minOf(8, export.songBars.coerceAtLeast(1))))
             }
         }
         if (o.fromBar != null) {
             val total = export.songBars.coerceAtLeast(1).toFloat()
-            val from = o.fromBar
-            val to = o.toBar ?: from
             val setFrom = { f: Int -> set(o.copy(fromBar = f, toBar = maxOf(f, to))) }
             val setTo = { t: Int -> set(o.copy(toBar = t)) }
             BarLine(tr("Début : mesure %d", from), from, 1..total.toInt(), enabled, "export_range_from", setFrom)

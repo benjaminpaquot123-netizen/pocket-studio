@@ -373,10 +373,13 @@ data class ShareSheetUi(
  */
 internal fun shareShortLine(lufs: Double?, targetLufs: Double?, lossDb: Double?, wholeSong: Boolean): String? {
     if (targetLufs == null || lossDb == null) return null
-    if (wholeSong) return TargetReach.short(targetLufs, lufs, null, lossDb)?.let { TargetReach.words(it, targetLufs) + " " + TargetReach.why() }
+    if (wholeSong) return TargetReach.short(targetLufs, lufs, null, lossDb)?.let { TargetReach.words(it, targetLufs) + " " + whyAndWhatToDo() }
     // The Drop's target: at the Drop's cap (as [TargetReach.short] reads it, 0.5 LU from it), the Drop stays under.
-    return TargetReach.why().takeIf { lossDb >= TargetReach.CAP_DROP - 0.5 }
+    return whyAndWhatToDo().takeIf { lossDb >= TargetReach.CAP_DROP - 0.5 }
 }
+
+/** Lot P-03, V2-198: under the target, the reason and what to do; no file made yet, none to make again. */
+private fun whyAndWhatToDo(): String = TargetReach.why() + " " + tr("Pour t'en approcher : baisse un peu les graves.")
 
 /**
  * Lot 6, U2: what the file of [p] aims at (its one loudness target), in LUFS; null without a target. Lot CAPTURES-SUITE,

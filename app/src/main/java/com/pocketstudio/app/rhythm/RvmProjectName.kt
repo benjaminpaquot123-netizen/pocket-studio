@@ -65,16 +65,18 @@ private fun RhythmViewModel.giveNameBack(r: ShareKept.Rename?, typed: SharedName
 }
 
 /**
- * M-06-3: which steps of [now] bear the name the share gave, not one chosen by hand. A step made since follows the one
- * under it; one that changes nothing is a change of name the share made empty: it was the share's.
+ * M-06-3: which steps of [now] bear the name the share gave, not one chosen by hand. As many steps as when it was given:
+ * each is still the same one, whatever the app wrote in it on its own since (M-06-2). Else, a step made since follows the
+ * one under it when that one bears the name too; one that changes nothing is a change of name the share made empty: its own.
  */
 private fun sharedSteps(now: List<Project>, r: ShareKept.Rename): List<Boolean> {
     val shared = ArrayList<Boolean>(now.size)
     now.forEachIndexed { i, p ->
         val under = now.getOrNull(i - 1)
         shared += p.name == r.name && when {
-            p == r.steps.getOrNull(i) -> i !in r.byHand
-            under == null || under == p -> true
+            now.size == r.steps.size || p == r.steps.getOrNull(i) -> i !in r.byHand
+            under == p -> true
+            under?.name != r.name -> i !in r.byHand
             else -> shared[i - 1]
         }
     }

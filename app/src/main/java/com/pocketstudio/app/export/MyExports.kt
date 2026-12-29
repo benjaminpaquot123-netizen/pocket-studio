@@ -292,10 +292,20 @@ private class FileEar(private val context: Context) {
             p.setAudioAttributes(sound)
             p.setOnPreparedListener { it.start() }
             p.setOnCompletionListener { stop() }
-            p.setOnErrorListener { _, _, _ -> stop(); failed = tr("Son illisible."); true }
+            p.setOnErrorListener { _, _, _ -> stop(); failed = whyUnread(uri); true }
             p.setDataSource(context, uri)
             p.prepareAsync()
-        }.onFailure { stop(); failed = if (it is java.io.FileNotFoundException) tr("Ce fichier n'est plus sur le téléphone.") else tr("Son illisible.") }
+        }.onFailure { stop(); failed = whyUnread(uri) }
+    }
+
+    /** V2-414: the player never says a file is gone (Android hides why it could not open it): asked of the file itself. */
+    private fun whyUnread(uri: Uri): String = try {
+        context.contentResolver.openAssetFileDescriptor(uri, "r")?.close()
+        tr("Son illisible.")
+    } catch (_: java.io.FileNotFoundException) {
+        tr("Ce fichier n'est plus sur le téléphone.")
+    } catch (_: Exception) {
+        tr("Son illisible.")
     }
 
     fun stop() {

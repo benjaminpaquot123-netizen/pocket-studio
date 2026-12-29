@@ -176,3 +176,26 @@ Relevé des horodatages des rapports JUnit de `filtres` (548 classes, une seule 
 - Piste, non vérifiée : `C18t07StockagePleinTest` précède immédiatement `C18t24ParcoursTest`, et les deux touchent au stockage.
 - `traces` : pas jouable, `entree-paquet.sh:851` exige `filtres` vert sur ce code. Ses éventuels rouges restent donc inconnus.
 - Autres rouges à prévoir en CI complète, mesurés sur l'essai `df090a5f7e` (même étage, § des hérités), absents de `filtres` : `CountWordsTest`, `Tour7MixEntryAboveGuideTest#phoneAt100`, `L22PadLiveTempoTest#theFirstLoopOnAPad…`. Attendu rouge mais non joué : `I18nCatalogTest#noTranslationIsLeftUnused`.
+
+## 12. REP-ETAGE-1 refusé par la porte : bloqué (2026-12-29)
+
+- Commande : `porte-paquet.sh --large eq/paquet-53b rep etage-1`, sur `eq/rep-etage-1` `f7fd195354`. Code 2, **rien fusionné** : `eq/paquet-53b` est toujours à `92f40c1d25`. Aucun morceau rejoué (pas de nouvelle tête), aucune CI lancée.
+- Refus exact : « RECALÉ  deux lots ouverts touchent « app/src/main/java/com/pocketstudio/app/ui/AppRootTracks.kt » : eq/rep-etage-1 et eq/rep-restes-mix ; un fichier = un seul lot ouvert, le second attend l'entrée du premier », puis « PRÉ-VOL : RECALÉ (1 à corriger, 8 à voir). » et « REFUSÉ : PRÉ-VOL pas PRÊT (ci-dessus). » Les 8 « à voir » ne bloquent pas.
+- Cause : l'ordre décidé par le chef (REP-ETAGE-1 maintenant, `eq/rep-restes-mix` à l'étage 2) ne se déclare nulle part. `lots-ouverts.sh` n'admet que : un lot empilé sur la tête de l'autre, des changements identiques, ou une branche abandonnée. `eq/rep-restes-mix` n'est pas abandonnée : l'inscrire comme telle serait faux.
+- Voie propre, essayée à blanc dans un clone jetable (rien de poussé) : `eq/rep-restes-mix` (`26ad8424f5`) fusionne la tête `f7fd195354` de `eq/rep-etage-1`. Fusion sans conflit ; `lots-ouverts.sh rep --base 92f40c1d25 --branche eq/rep-etage-1` passe du code 1 au code 0 (« aucun fichier commun entre les 5 lot(s) ouvert(s) de rep »). Le résultat fusionné n'a été ni compilé ni testé. Cette branche n'est pas à la discussion de paquet : c'est à son équipe, ou au chef de l'autoriser.
+
+### Juge recompté (clone complet, même résumé de self-test ; la fusion de REP-ETAGE-1 est simulée dans le clone)
+
+| Tête | Écarts | dont « fusion sans trace » neuves | Attendu après `traces` |
+|---|---|---|---|
+| intégration `905dcb0cff` | 1214 | – | – |
+| paquet `92f40c1d25` | 1250 | 19 | 1231 (+17) |
+| paquet + REP-ETAGE-1 | 1254 | 20 | 1234 (+20) |
+
+- Le compte de l'équipe (1231 → 1234) est confirmé, avec les mêmes trois verts : `4bf5114982`, `cabc5d9fa1`, `b77d711e49`.
+- Écarts neufs face à l'intégration, hors traces (21, moins `c3a7589ba7` soldé) :
+  - verts sans rouge : `00fe5228b8`, `1bb74ab6f9`, `3e1092086f`, `439bd26208`, `4bf5114982`, `4dbf3b945c`, `6c231bb05d`, `6d49b6c736`, `6d55bbaaca`, `701ef2c5b9`, `76e4201ac4`, `953c6d68da`, `9951fed0cf`, `aae8d11cba`, `b77d711e49`, `cabc5d9fa1` ;
+  - rouges sans vert : `4c203dbcc7`, `5218ce96c8`, `8c5937aac5`, `9b7bb765de`, `dc637b96a9`.
+- Neufs depuis le compte du § 8 (17 lots), hors REP-ETAGE-1 : `1bb74ab6f9`, `953c6d68da`, `aae8d11cba`, `5218ce96c8`, `9b7bb765de`.
+- La porte s'est arrêtée au pré-vol : son avis sur le juge n'est **pas connu**, un second refus reste possible.
+- Reprise : même commande dès que `eq/rep-restes-mix` contient `f7fd195354`, puis tous les morceaux, `filtres` d'abord.

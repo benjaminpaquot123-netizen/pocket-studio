@@ -1,9 +1,9 @@
-relu : 5ccdd74b8f7694b48d3555efdf14ca2910af5529
+relu : 0900365ed5aa005e843b092148c775b3585c4921
 
 # Relecture neuve : REP-DECOUPE-APPROOT
 
 ## Ce qui a été lu, et comment
-Trois passages, en lecture seule. Le premier a relu le code et les tests à `6aa4e2f23e` (base `8c4c15c747`). Le deuxième a relu `3fe36e665c` : depuis, seuls le rapport et les décisions du lot ont changé (`git diff --stat`), le code est le même. Le troisième relit cette tête : seules trois lignes du rapport ont changé depuis `3fe36e665c` (`git diff`).
+Quatre passages, en lecture seule. Le premier a relu le code et les tests à `6aa4e2f23e` (base `8c4c15c747`). Le deuxième a relu `3fe36e665c` : depuis, seuls le rapport et les décisions du lot ont changé (`git diff --stat`), le code est le même. Le troisième a relu `5ccdd74b8f` : seules trois lignes du rapport ont changé depuis `3fe36e665c` (`git diff`). Le quatrième relit cette tête : seuls cette relecture et le dossier du balayage du tuto ont été ajoutés.
 
 Premier passage :
 - **Code déplacé** : mon propre script recolle les 95 morceaux, `kept` et `tracksUiOf` à leur place et compare ligne à ligne avec l'ancien `AppRoot()`, commentaires compris (retrait et lignes vides libres). Rien de perdu, doublé, changé ni déplacé. Ce qui reste en écart est expliqué : reprises et poses de noms, `Shell`, `tracksUiOf` sortie en fonction à part (corps comparé seul : identique). À côté d'`AppRoot()` : rien de perdu.
@@ -24,6 +24,8 @@ Deuxième passage, chiffres du rapport comparés aux fichiers de résultats, rec
 - **Tableau** : 66 fichiers, chacun nommé une fois.
 
 Troisième passage : les 19 classes manquantes ont tourné sur le code découpé. Recompté : 19 classes, 604 tests, 0 rouge, 2 sautés (un dans `HumanLucasBugsTest`, un dans `Tour5BloquantsTest`). Les lignes changées du rapport disent exactement cela.
+
+Quatrième passage, dossier `sieges/rep/controle/tuto-sweep/` : ses quatre fichiers de résultats sont ceux du balayage, octet pour octet ; mêmes 31 finitions que le balayage du 2026-12-25, quatre textes coupés étant 36 pixels plus bas ; la partie écran rejouée avant la découpe rend les mêmes 18 lignes, donc cet écart ne vient pas d'elle. Son `rapport.md` dit exactement cela.
 
 ## Trouvailles
 Du premier passage :

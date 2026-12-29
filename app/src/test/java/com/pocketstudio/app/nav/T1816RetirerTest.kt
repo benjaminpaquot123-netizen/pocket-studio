@@ -81,13 +81,13 @@ class T1816RetirerTest {
         tap("guide_fx_track_inst:$bass")
         tap("guide_fx_toggle_" + GuideActions.effectOff("inst:$bass", slot))
         await("retired") { insert(slot).bypass }
-        await("read again") { !h.vm.guide.ui.value.loading }
+        val back = GuideActions.effectOn("inst:$bass", slot)
+        await("read again") { h.vm.guide.ui.value.cards["fx.review"]?.effects.orEmpty().any { it.option == back } }
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
         compose.waitForIdle()
         assertTrue("« Retirer » left the list of the effects", shown("guide_card_fx.review"))
-        val back = "guide_fx_toggle_" + GuideActions.effectOn("inst:$bass", slot)
-        assertTrue("the track's effects folded", shown(back))
-        tap(back)
+        assertTrue("the track's effects folded", shown("guide_fx_toggle_$back"))
+        tap("guide_fx_toggle_$back")
         await("back") { !insert(slot).bypass }
         assertTrue("« Le remettre » left the list", shown("guide_card_fx.review"))
     }

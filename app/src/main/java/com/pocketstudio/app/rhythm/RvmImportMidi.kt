@@ -48,10 +48,12 @@ internal fun RhythmViewModel.importMidiBody(uri: Uri) {
             if (!drumsOnly && refusedFrozen(onto, tr("Piste gelée : « Dégeler » pour modifier ses notes."))) return@launch
             var leftOut = com.pocketstudio.model.MidiFile.LeftOut()
             var came = 0
+            var swingLeft = false
             var where = emptyList<String>()
             session.edit { p ->
                 val imported = com.pocketstudio.model.MidiFile.importCounted(p, content)
                 leftOut = imported.leftOut
+                swingLeft = imported.swingLeft
                 val read = imported.project
                 // V2-123: the notes really in, and the tracks they went to (one per channel, then the drums).
                 val melodies = content.notes.any { it.channel != com.pocketstudio.model.MidiFile.DRUM_CHANNEL }
@@ -76,6 +78,8 @@ internal fun RhythmViewModel.importMidiBody(uri: Uri) {
                 leftOut.notes.takeIf { it > 0 }?.let { tr("Notes en trop : %d.", it) },
                 leftOut.channels.takeIf { it > 0 }?.let { tr("Canaux sans piste libre : %d.", it) },
                 leftOut.drumsWithoutPad.takeIf { it > 0 }?.let { tr("Notes de batterie sans pad : %d.", it) },
+                // S-91-3: played by hand, its swing is no setting of the project.
+                if (swingLeft) tr("Le swing du projet n'a pas changé.") else null,
             ).joinToString(" ").ifEmpty { null }
             if (!listening()) _transcription.value = SampleTask.Idle
         } catch (e: Exception) {

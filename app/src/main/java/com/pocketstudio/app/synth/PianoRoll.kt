@@ -990,10 +990,13 @@ internal fun landsOnOthers(clip: NoteClip, chosen: Set<Note>, copy: Set<Note>, b
     // One note alone copied beside others is seen at once, as if written there (C18T-61): nothing to say.
     if (copy.isEmpty() || chosen.isEmpty() || (barTicks == null && chosen.size < 2)) return false
     val others = clip.notes.filterNot { it in chosen }
-    val (first, last) = chosen.minOf { it.start } to chosen.maxOf { it.end }
+    // Whole bars go from their first line to their last one, wherever their notes end.
+    fun from(notes: Set<Note>) = notes.minOf { it.start }.let { if (barTicks == null) it else it / barTicks * barTicks }
+    fun barsEnd(notes: Set<Note>) = if (barTicks == null) notes.maxOf { it.end } else (notes.maxOf { it.start } / barTicks + 1) * barTicks
+    val (first, last) = from(chosen) to barsEnd(chosen)
     if (others.any { it.start in first until last }) return false
-    val from = copy.minOf { it.start }.let { if (barTicks == null) it else it / barTicks * barTicks }
-    val to = copy.maxOf { it.end }.let { if (barTicks == null) it else (it + barTicks - 1) / barTicks * barTicks }
+    val from = from(copy)
+    val to = maxOf(barsEnd(copy), copy.maxOf { it.end })
     return others.any { it.start < to && it.end > from && !(it.start < last && it.end > first) }
 }
 

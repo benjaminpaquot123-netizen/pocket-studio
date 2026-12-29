@@ -1452,8 +1452,9 @@ fun TutoPanel(
             // Its room kept while the words scroll at all (shown or not, nothing moves when the end is reached).
             // Reading (D14), only once the panel has let all it could go and the words still do not fit: they page on.
             // T18-14, p01a-D13: the definitions folded, what is left may fit: the button stays, or nothing leads back to them.
+            // Not where its row would cut the instruction over the cells ([fits], V1-129): there the instruction whole comes first.
             val folded = examplesFolded && !readAll && kit == null && ui.demo == null && !ui.bravo && alreadyWords(ui) == null && !warned && copyWords == null && momentWords(ui) == null
-            if (((scrolls && !fits) || folded) && (!reading || shedAt >= 3 || wordsShed >= 2)) MoreWords(words.canScrollForward || folded, Modifier.layoutId(MORE_ROOM).onSizeChanged { moreHeight = it.height }) {
+            if ((scrolls || folded) && !fits && (!reading || shedAt >= 3 || wordsShed >= 2)) MoreWords(words.canScrollForward || folded, Modifier.layoutId(MORE_ROOM).onSizeChanged { moreHeight = it.height }) {
                 // The first touch unfolds the whole instruction; where the screen is too short for it, the next ones page on.
                 if (!readAll) readAll = true
                 else {

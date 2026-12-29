@@ -1406,13 +1406,15 @@ private fun Grid(
             val seen = sight?.value
             if (hintTop != null && sight != null && seen == null) return@LaunchedEffect
             if (hintTop != null && seen != null) {
-                // Lot REP-RESTES-NOTES (p01a-D6): already all in sight, the rows looked at do not move.
-                if (!placed || !hintsInSight(seen)) vScroll.scrollTo(placeHints(seen))
+                // Lot REP-RESTES-NOTES (p01a-D6): already all in sight, or all written (« Copier » is asked for, with a taller
+                // panel under the grid): the rows looked at do not move.
+                val still = placed && (left.isEmpty() || hintsInSight(seen))
+                if (!still) vScroll.scrollTo(placeHints(seen))
                 if (step != null && com.pocketstudio.app.tuto.TutoHints.active) left.firstOrNull()?.let { first ->
                     val barPx = barSteps * stepPx
                     hScroll.scrollTo(((first.start / TICK) / barSteps * barPx).roundToInt().coerceAtLeast(0))
                 }
-                placedEarly = if (steady == null) vScroll.value else null
+                placedEarly = if (steady == null && !(still && left.isEmpty())) vScroll.value else null
             } else {
                 val span = seen?.let { it.endInclusive - it.start } ?: with(density) { height.toPx() }
                 vScroll.scrollTo(((high - (hintTop ?: openTop(span))) * rowPx - (seen?.start ?: 0f)).roundToInt().coerceAtLeast(0))
@@ -1658,10 +1660,16 @@ private fun Grid(
                         fun tickAt(x: Float) = (x / stepPx * TICK).toInt().coerceIn(0, clip.ticks - 1)
                         // F17 (SONS-15): a note's right edge is a finger's width wide, inside it and just past its end.
                         val edgePx = maxOf(stepPx * 0.35f, 14.dp.toPx())
-                        // Lot REP-RESTES-NOTES (S-18-2): a grid step (or a row) thinner than the finger's reach: the note follows
-                        // from where that reach is passed, one step after the other (it left at once by several).
-                        fun past(d: Float, step: Float) = if (step >= slop) d else d - d.coerceIn(-slop, slop)
-                        fun along(dx: Float) = past(dx, grid / TICK.toFloat() * stepPx)
+                        // Lot REP-RESTES-NOTES (S-18-2): a grid step (or a row) thinner than the finger's usual reach: a held
+                        // finger drags the note from under a step on (at the usual reach it had left by several at once, and a
+                        // shorter drag, taken for a touch, erased the note). A brief touch keeps the usual reach.
+                        val fine = 2.dp.toPx()
+                        val gridPx = grid / TICK.toFloat() * stepPx
+                        fun reach(step: Float) = if (step >= slop) slop else maxOf(fine, step * 0.75f)
+                        fun past(d: Float, step: Float) = if (step >= fine) d else d - d.coerceIn(-fine, fine)
+                        fun along(dx: Float) = past(dx, gridPx)
+                        fun leaves(dx: Float, dy: Float, heldMs: Long) = abs(dx) > slop || abs(dy) > slop ||
+                            (heldMs >= 150 && (abs(dx) > reach(gridPx) || abs(dy) > reach(rowPx)))
                         awaitEachGesture {
                             val down = awaitFirstDown(requireUnconsumed = false)
                             if (locked) return@awaitEachGesture  // a frozen track: scrolls only
@@ -1709,7 +1717,7 @@ private fun Grid(
                                     if (!change.pressed) break
                                     val dx = change.position.x - down.position.x
                                     val dy = change.position.y - down.position.y
-                                    if (!moved && (abs(dx) > slop || abs(dy) > slop)) moved = true
+                                    if (!moved && leaves(dx, dy, change.uptimeMillis - down.uptimeMillis)) moved = true
                                     if (moved) {
                                         delta = snap((along(dx) / stepPx * TICK).roundToInt()).coerceIn(across) to (-(past(dy, rowPx) / rowPx).roundToInt()).coerceIn(upDown)
                                         groupMove = delta
@@ -1772,7 +1780,7 @@ private fun Grid(
                                     if (!change.pressed) break
                                     val dx = change.position.x - down.position.x
                                     val dy = change.position.y - down.position.y
-                                    if (how == 0 && (abs(dx) > slop || abs(dy) > slop)) {
+                                    if (how == 0 && (abs(dx) > slop || abs(dy) > slop || (edge != null && leaves(dx, 0f, change.uptimeMillis - down.uptimeMillis)))) {
                                         if (abs(dy) > abs(dx)) return@awaitEachGesture  // up or down: the roll scrolls
                                         how = if (edge != null) 1 else 2
                                     }
@@ -1852,7 +1860,8 @@ private fun Grid(
                                 if (!change.pressed) break
                                 val dx = change.position.x - down.position.x
                                 val dy = change.position.y - down.position.y
-                                if (!moved && (abs(dx) > slop || abs(dy) > slop)) moved = true
+                                // The tutorial waits for a dotted note: the usual reach, a touch there is for writing it.
+                                if (!moved && leaves(dx, dy, if (keepStill) 0L else change.uptimeMillis - down.uptimeMillis)) moved = true
                                 if (moved) {
                                     result = if (nearEnd) {
                                         // The end goes onto the grid chosen (« Grille »), a grid step at the shortest.
@@ -1861,7 +1870,7 @@ private fun Grid(
                                     } else {
                                         // Lot C18T-18 (C18-notes-02, C18-notes-03): straight up, the note keeps its exact time (played a
                                         // hair late, it jumped onto the grid); straight aside, its pitch (out of the scale, it changed key).
-                                        val aside = abs(dx) >= slop && abs(along(dx)) >= grid / TICK.toFloat() * stepPx / 2f
+                                        val aside = abs(dx) >= reach(gridPx) && abs(along(dx)) >= gridPx / 2f
                                         val up = -(past(dy, rowPx) / rowPx).roundToInt()
                                         note.copy(
                                             start = if (aside) snap((note.start + along(dx) / stepPx * TICK).roundToInt()).coerceIn(0, clip.ticks - grid) else note.start,

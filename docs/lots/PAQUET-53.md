@@ -204,8 +204,31 @@ Relevé des horodatages des rapports JUnit de `filtres` (548 classes, une seule 
 
 - `eq/rep-restes-mix` `da91f6d525` contient désormais `f7fd195354` (vérifié ici : ancêtre). Porte large relancée sur REP-ETAGE-1 : code 0, fusion `4c109c4de7`, fiche `fe86f946af`, poussée. REP-RESTES-MIX n'entre pas : étage 2.
 - Le code change (`8936ea8c5d`) : tous les morceaux se rejouent, dans l'ordre `filtres`, `prevol-classes`, `prevol-garde`, `prevol-modele`, `rejeux-1`, puis `traces`, puis la fusion des textes de l'intégration, puis `prevol-controles`.
-- `filtres` : **ROUGE** (1510 s, 552 classes, 3431 tests, 1 rouge) : `journey.T1802NewNameTest#anEmptySongThenTheAssistantProposesANewName`, 40,2 s. Extrait : « java.lang.AssertionError: home: not in time » (`T1802NewNameTest.kt:102`, appelé par `home()` ligne 145, depuis la ligne 212). Après le morceau vide créé, six « Retour » puis 40 s d'attente ne ramènent pas à l'accueil ; l'écran resté affiché est la page Rythme.
+- `filtres` : **ROUGE** (1510 s, 552 classes, 3431 tests, 1 rouge) : `journey.T1802NewNameTest#anEmptySongThenTheAssistantProposesANewName`, 40,2 s. Extrait : « java.lang.AssertionError: home: not in time » (`T1802NewNameTest.kt:102`, appelé par `home()` ligne 145, depuis la ligne 212). C'est le premier retour à l'accueil du test, juste après `started()` (« Mon projet 1 ») : six « Retour » puis 40 s d'attente n'y ramènent pas ; l'écran resté affiché est la page Rythme.
   - C'est un des deux tests à surveiller, mais **pas la même méthode** : à la grande suite de la base, l'équipe avait vu rouge `rightAfterAColdStartTheNameIsNew`, verte ici.
   - `C18t32RetourAssistantTest` : vert. Les 4 rouges de `92f40c1d25` sont verts ; la capture n'est plus réécrite, l'atelier reste propre.
   - Rang 105 sur 552 ; les cinq classes jouées juste avant : `C18t07StockagePleinTest`, `C18t24ParcoursTest`, `C18t32RetourAssistantTest`, `C18t49QuitteViteTest`, `OldScreensLikeLiveTest`. L'ordre entier est gardé cette fois.
 - Les morceaux suivants tournent ; `traces` attend `filtres` vert, donc pas de CI en l'état.
+- Bilan des morceaux sur `fe86f946af` : `prevol-classes` vert (940 s), `prevol-garde` vert (886 s), `prevol-modele` vert (280 s), `rejeux-1` vert (2046 s), `filtres` ROUGE. `traces` pas jouable (exige `filtres` vert) ; `prevol-controles` pas joué (dernier, après `traces` et les textes de l'intégration). **Aucune CI lancée.**
+
+### Les deux tests surveillés : reproductibles, pas du hasard
+
+Rejeux sur le même code, atelier à part, une seule JVM :
+
+| Essai | Résultat |
+|---|---|
+| `T1802NewNameTest` seul | vert, 2 fois sur 2 |
+| derrière ses 5 voisines | vert, 1 fois sur 1 |
+| les 105 premières classes de `filtres`, 1er passage | ROUGE : `T1802NewNameTest#rightAfterAColdStartTheNameIsNew` (40,2 s) |
+| les 105 premières classes, 2e passage | ROUGE : `T1802NewNameTest#fromTheHomeScreenTheNextNameIsNew` (40,2 s) et `C18t32RetourAssistantTest#theAssistantIsStillThereAfterAKill` (0,2 s) |
+
+- Deux autres passages (seul, et derrière les voisines) ont été resservis par le cache de Gradle : pas comptés. Pour rejouer vraiment, il faut `--rerun`.
+- `T1802NewNameTest` rougit donc 3 fois sur 3 derrière cette suite (morceau compris), jamais sans elle ; la méthode touchée change. Toujours « home: not in time ».
+- `C18t32RetourAssistantTest`, extrait : « the assistant I was in is gone, without a word: [Ouverture du projet…, Mode retours, …] ». Rouge 1 fois sur 3 derrière la suite.
+- Piste, non vérifiée : quelque chose laissé par une classe jouée plus tôt. La classe en cause n'est pas isolée. On ne sait pas non plus si un vrai téléphone peut connaître la même panne.
+- Refaire (8 à 9 min) : `cd <atelier> && bash scripts/bench/gradle-file.sh :app:testDebugUnitTest --rerun $(sed 's/^/--tests /' docs/lots/PAQUET-53-suite-t1802.txt)` ; la liste est sur `eq/paquet-53`.
+
+### Suite
+
+- Juge sur la vraie tête : 1254, soit **1234 attendus** après `traces`, contre 1214 à l'intégration. Aucun refus du juge rencontré : `traces` n'a pas pu être joué.
+- Il faut un lot de réparation sur ces deux tests, puis la porte large et tous les morceaux. Rejouer `filtres` jusqu'à un vert de chance ne serait pas une preuve.

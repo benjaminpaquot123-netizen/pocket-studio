@@ -63,11 +63,33 @@ seulement. Empilement retenu, répété dans un clone jetable (l'arbre final a l
 **Bloqué, dit au chef : T18-10** touche la zone du tuto (`synth/PianoRoll.kt`) sans siège de contrôle (prévu par DECISIONS du 2026-12-24, jamais joué).
 REP-DECOUPE-APPROOT le contient et attend avec lui. Les 17 autres n'attendent pas.
 
+**Têtes empilées et poussées (2026-12-29), dans l'ordre d'entrée**, par fusion seulement. Répétées dans un clone sur `ee27d113a6` : 17 fusions sans
+conflit, 17 pré-vols « PRÊT ».
+1. `eq/c18t-24` `a63e9050825c5cb85091f1f3ac52d49fe411ea08`
+2. `eq/c18t-41` `6248806098f89812b96b6c4e05e066e38dd9dba7`
+3. `eq/c18t-28b` `f217b1ab565e2eebfbc4b3f12ef23cf950825108`
+4. `eq/c18t-88` `944322502ffa74ed9278ec1aae00d2e22925f4fb`
+5. `eq/c18t-91b` `0c87bb4094da82781cc8dbaa5bbc9c00497d9c1e`
+6. `eq/c18t-89` `29be94d5840d6924f695fbbf7f94d1a84b589c74`
+7. `eq/c18t-83` `f651e6dead0aa100ab161a2d379ff27928516777`
+8. `eq/t18-04` `541e2b3ea791320592089b1d2f9c43e1fff63c01`
+9. `eq/c18t-49` `502eb29e10b5ab41b922467bf8ee3edc505a4cb0`
+10. `eq/c18t-84` `bc89df1f66de02c977e4f7b5743b79a98ee2b67b`
+11. `eq/c18t-86` `1630ccace67b841895c875584efabbabd714597c`
+12. `eq/c18t-54` `f0fe0b0ff8c90fd85126b4e49b909aa793b8dfe3`
+13. `eq/t18-05` `2e466fd4f5e86d80c308e7dfee31d97069417801`
+14. `eq/t18-03` `c2af5c8444674cedaec553ff1ae4c28d0f4a12f7`
+15. `eq/t18-02` `75e21c08c031d85cfa025b4ce2ac51d84b9946e0`
+16. `eq/t18-06` `2118c1e2eea107bd98279ce95454e41e8823a52f`
+17. `eq/rep-restes-planche` `1391ddccc0324c2b59f75c9c263867b32120327a`
+
+T18-10 n'est pas avancé : son siège `t1810c` se joue sur `eq/t18-10` ; il s'empile sur T18-06 après, puis REP-DECOUPE-APPROOT entre avec lui.
+
 ## 6. Ce que l'essai a montré (`df090a5f7e`)
 - Contrôles rapides, les deux parties : verts. Garde transverse : verte, 48 classes, 757 tests, 19 min. `:project-model:test` entier : vert.
 - Classes de `garde-classes.txt` : vertes, 28 classes, 732 tests, 0 rouge, 5 sautés d'origine, 26 min 37. **Le pré-vol de l'essai est donc vert** ;
   aucun des cinq rouges hérités du tableau n'est dans ses classes, mais la CI complète, elle, les jouera.
-- Relectures neuves reçues le 2026-12-29 : 24, 88, 86, T18-03, T18-04, T18-05, REP-DECOUPE-APPROOT, toutes 0 bloquant, 0 grave (T18-02 en cours).
+- Relectures neuves reçues le 2026-12-29 : 24, 88, 86, T18-03, T18-04, T18-05, REP-DECOUPE-APPROOT, T18-02, toutes 0 bloquant, 0 grave.
 - Rouges hérités, joués sur cette tête (22 tests, 5 rouges, 1 sauté) :
 
 | Test | Sur la tête | Ce que dit le journal |

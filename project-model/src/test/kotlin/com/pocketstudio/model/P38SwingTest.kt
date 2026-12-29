@@ -193,4 +193,17 @@ class P38SwingTest {
             assertEquals("$wrong of 200 wrong at $off", true, wrong <= 6)
         }
     }
+
+    /** S-91-3: straight eighths by hand, all of them late: no swing is made up, a few files aside. */
+    @Test
+    fun straightEighthsWellBehindAreNotSaidSwung() {
+        val hand = Random(38)
+        for (off in 6..8) {
+            val said = (1..200).count {
+                fun played(steps: Iterable<Int>) = steps.map { 384 + it * 24 + off + Math.round(hand.nextGaussian() * 2).toInt() }
+                beat(played(listOf(0, 8)), played(listOf(4, 12)), played(0..15 step 2)).second
+            }
+            assertEquals("$said of 200 said at $off", true, said <= 24)
+        }
+    }
 }

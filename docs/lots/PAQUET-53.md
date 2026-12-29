@@ -199,3 +199,8 @@ Relevé des horodatages des rapports JUnit de `filtres` (548 classes, une seule 
 - Neufs depuis le compte du § 8 (17 lots), hors REP-ETAGE-1 : `1bb74ab6f9`, `953c6d68da`, `aae8d11cba`, `5218ce96c8`, `9b7bb765de`.
 - La porte s'est arrêtée au pré-vol : son avis sur le juge n'est **pas connu**, un second refus reste possible.
 - Reprise : même commande dès que `eq/rep-restes-mix` contient `f7fd195354`, puis tous les morceaux, `filtres` d'abord.
+
+## 13. REP-ETAGE-1 entré : 20 lots, tête `fe86f946af` (2026-12-29)
+
+- `eq/rep-restes-mix` `da91f6d525` contient désormais `f7fd195354` (vérifié ici : ancêtre). Porte large relancée sur REP-ETAGE-1 : code 0, fusion `4c109c4de7`, fiche `fe86f946af`, poussée. REP-RESTES-MIX n'entre pas : étage 2.
+- Le code change (`8936ea8c5d`) : tous les morceaux se rejouent, dans l'ordre `filtres`, `prevol-classes`, `prevol-garde`, `prevol-modele`, `rejeux-1`, puis `traces`, puis la fusion des textes de l'intégration, puis `prevol-controles`.

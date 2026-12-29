@@ -1,6 +1,6 @@
 # T18-15 : rapport (page Remix et atelier)
 
-Branche `eq/t18-15`, partie de dd0573e048. L'intégration y est fusionnée ; elle n'a apporté que des textes.
+Branche `eq/t18-15`, partie de dd0573e048, plus `eq/c18t-57b` (085988e96f, fusionnée par 5274d6617a : 66 fichiers hors docs, absents de dd0573e048). Le lot entre donc avec `eq/c18t-57b` ou après elle. L'intégration y est aussi fusionnée (3ad4c51050) ; elle n'a apporté que des textes.
 État : neuf points tentés, un « déjà fait ». « Tenté » : rien n'a été vu sur un téléphone.
 
 ## Phrases d'acceptation et état
@@ -24,10 +24,10 @@ Branche `eq/t18-15`, partie de dd0573e048. L'intégration y est fusionnée ; ell
 
 ## À savoir
 - V2-092 : le choix et le bouton sont prouvés sur la feuille ; la création elle-même (`makeSongWith`) reprend le chemin de l'accueil et n'a pas de test à elle dans l'appli entière.
-- C18-notes-20 : prouvé sur le vrai chemin du geste dans l'appli, pas avec un clavier MIDI branché. La molette ou la pédale apprise fait les deux : elle joue toujours les notes, et règle ce qu'on lui a appris.
-- V2-051, limite : un double envoi rapide. Toucher une autre piste pendant l'envoi de la première (moins d'une seconde) n'envoie rien, mais la réponse de la première s'affiche sous la seconde. Pour l'éviter, la page doit savoir qu'un envoi est en cours : à passer depuis `ui/AppRootTabRemix.kt` (lot T18-11).
+- C18-notes-20 : prouvé sur la fonction que l'appli appelle (`controllerMoved`), avec un faux récepteur, pas avec un clavier MIDI branché. La pédale apprise n'a pas de test. La molette ou la pédale apprise fait les deux : elle joue toujours les notes, et règle ce qu'on lui a appris.
+- V2-051, limite (gêne) : un double envoi rapide, pour « → Live » comme pour « → Pad ». Toucher une autre piste pendant l'envoi de la première (moins d'une seconde) n'envoie rien, mais la réponse de la première s'affiche sous la seconde. Pour l'éviter, la page doit savoir qu'un envoi est en cours : à passer depuis `ui/AppRootTabRemix.kt` (lot T18-11).
 - V2-051 : un envoi refusé (16 pads pris, passage trop long, chanson illisible) fait partir la carte du son précédent ; ce son reste sur son pad.
-- C18-notes-20 : l'ancien réglage quitté n'est pas annoncé, et il revient avec « Annuler ». Si la pédale est apprise en la relâchant pendant une prise, la prise n'entend pas ce relâchement (rare).
+- C18-notes-20 : l'ancien réglage quitté n'est pas annoncé, et il revient avec « Annuler » : le bouton appris n'agit alors plus. De même dans un autre morceau qui utilise ce bouton : l'ancien réglage de ce morceau y gagne. Si la pédale est apprise en la relâchant pendant une prise, la prise n'entend pas ce relâchement (rare).
 - Mots anciens de l'atelier en japonais et en chinois dans `atelier.json`, `restes.json` et `textes.json` : hors de ce lot.
 - V2-051 : le bandeau du haut (« … est sur le pad live 3. ») reste ; la même phrase est maintenant aussi près du bouton.
 - Rouge puis vert : 6552290d0b puis 2cc497629f (atelier), be78acfddf puis 88af8f7793 (page Remix, feuille d'envoi, MIDI), 5b27aa6f9f puis 503fbd672d (retouches après la relecture neuve), f90f923ff6 puis b1d634a3db (chanson en cours de lecture). Le test du commit 075adf5429 bouclait à cause de son montage : c'est f90f923ff6 qui prouve ce rouge.

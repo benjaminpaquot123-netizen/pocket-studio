@@ -1492,7 +1492,7 @@ private fun LiveGrid(
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
-                StopButton(tr("■ Tout"), Modifier.size(sceneWidth, stopH), waiting = false, blink, "live_stop_all", { ledger.press("all", null) { actions.press(null, -1) } }, { ledger.retract("all", null) { actions.retract(null) } }, { ledger.release("all") }, stop = actions.stopAll)
+                StopButton(tr("■ Tout"), Modifier.size(sceneWidth, stopH), waiting = ui.playing && ui.grid?.stopsAll == true, blink, "live_stop_all", { ledger.press("all", null) { actions.press(null, -1) } }, { ledger.retract("all", null) { actions.retract(null) } }, { ledger.release("all") }, stop = actions.stopAll)
                 ScrolledRow(h, gap, gutter) {
                     columns.forEach { c ->
                         val slot = LiveSlots.of(c.key) ?: return@forEach
@@ -1951,6 +1951,10 @@ private fun RecMark(clock: GridClock) {
     }
 }
 
+/** V2-035: everything waits for its stop (« ■ Tout » keeps to the music): no track goes on, none starts. */
+private val LiveState.stopsAll: Boolean
+    get() = slots.any { it.pending == -1 } && slots.all { it.pending == -1 || (it.playing < 0 && it.pending == null) }
+
 @Composable
 private fun StopButton(label: String, modifier: Modifier, waiting: Boolean, blink: State<Float>, tag: String, press: () -> Boolean, retract: () -> Unit, release: () -> Unit, track: String = "", stop: () -> Unit) {
     Box(
@@ -1967,7 +1971,10 @@ private fun StopButton(label: String, modifier: Modifier, waiting: Boolean, blin
                 else -> null
             })
             // C18-live-44: with its track's name, as the cells (« Batterie · … »).
-            .semantics { if (label == "■") contentDescription = tr("Arrêter la piste") + " · " + track },
+            .semantics {
+                if (label == "■") contentDescription = tr("Arrêter la piste") + " · " + track
+                if (waiting) stateDescription = tr("en attente")
+            },
         contentAlignment = Alignment.Center,
     ) {
         // « ■ Tout » in a narrow scene column (six tracks on a phone): smaller, never cut.

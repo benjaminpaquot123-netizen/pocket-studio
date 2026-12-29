@@ -607,29 +607,35 @@ object MidiFile {
     /**
      * The [notes] of the instruments back on the grid, in a file whose odd sixteenths are [late]: the
      * [app]'s own had been squeezed after it. A note before the swung place was put there in another
-     * program: it stays where it is, and with it those of its key on that sixteenth, which would
-     * otherwise be moved onto it. The 808 of a pad alone may be there in the app's file, played early.
+     * program. Nothing the app plays sounds between the straight place of an odd sixteenth and its
+     * swung one: it goes to the nearer end of that hole, still before the next note of its key. The
+     * 808 of a pad alone may be there in the app's own file, played early: it is on the sixteenth.
      */
     private fun unswung(notes: List<MidiNote>, late: Int, app: Boolean): List<MidiNote> {
         val step = NoteClip.TICKS_PER_STEP
-        fun odd(t: Int) = t / step % 2 == 1
-        // A tick aside, another program's rounding, is on it.
-        fun early(t: Int) = odd(t) && t % step < late - 1
-        fun back(t: Int): Int {
-            if (!odd(t)) return t
+        fun back(t: Int, pad: Boolean): Int {
             val into = t % step
-            return t - into + ((into - late).coerceAtLeast(0) * step / (step - late).toDouble()).roundToInt()
+            return when {
+                t / step % 2 == 0 -> t
+                // A tick aside, another program's rounding, is on it.
+                into >= late - 1 || pad -> t - into + ((into - late).coerceAtLeast(0) * step / (step - late).toDouble()).roundToInt()
+                into + 1 <= late - into -> t - into - 1
+                else -> t - into
+            }
         }
         val (drums, melodic) = notes.partition { it.channel == DRUM_CHANNEL }
-        return drums + melodic.groupBy { Triple(it.channel, it.pitch, it.start / step) }.flatMap { (key, same) ->
-            val own = app && key.first > DRUM_CHANNEL
-            val starts = same.map { it.start }.distinct()
-            val kept = if (own) starts.map(::back).distinct().size < starts.size else starts.any(::early)
+        return drums + melodic.groupBy { it.channel to it.pitch }.flatMap { (key, same) ->
+            val pad = app && key.first > DRUM_CHANNEL
+            // From the last to the first: two notes of the file stay two, in their order.
+            val starts = HashMap<Int, Int>()
+            var next = Int.MAX_VALUE
+            same.map { it.start }.distinct().sortedDescending().forEach { t ->
+                next = minOf(back(t, pad), next - 1).coerceAtLeast(0)
+                starts[t] = next
+            }
             same.map { n ->
-                val start = if (kept) n.start else back(n.start)
-                val end = n.start + n.length
-                val until = if (early(end) && !own || kept && end / step == n.start / step) end else back(end)
-                n.copy(start = start, length = (until - start).coerceAtLeast(1))
+                val start = starts.getValue(n.start)
+                n.copy(start = start, length = (back(n.start + n.length, pad) - start).coerceAtLeast(1))
             }
         }
     }

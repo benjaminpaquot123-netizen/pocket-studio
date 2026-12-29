@@ -29,7 +29,7 @@ import java.util.concurrent.TimeUnit
  * only the piece removed last can be put back, by the workshop's « Annuler » ([lastRemoved], [putBack]).
  */
 class CutShelfStore internal constructor(
-    dir: File,
+    private val dir: File,
     private val io: Executor = Executor { it.run() },
     private val clock: () -> Long = System::currentTimeMillis,
     private val words: ShelfWords = WORDS,
@@ -45,15 +45,40 @@ class CutShelfStore internal constructor(
     private val readFlow = MutableStateFlow<ShelfHealth?>(null)
     @Volatile private var loaded = false
 
+    /** V1-035: the pieces earlier versions left, each as it was then ([asLeft]); before the read below, which sets it. */
+    @Volatile private var leftBefore = emptySet<String>()
+
     init {
         io.execute { ensureLoaded() }
     }
+
+    /**
+     * V1-035: noted once, beside the shelf, the first time a version that puts them away reads it; the pieces themselves
+     * are never touched. Not written (the phone is full): noted at a next start.
+     */
+    private fun olderMark(read: CutShelf): Set<String> {
+        val mark = File(dir, OLDER_MARK)
+        runCatching { mark.readLines() }.getOrNull()?.let { return it.toSet() }
+        val left = read.songs.flatMap { it.pieces }.mapTo(LinkedHashSet(), ::asLeft)
+        runCatching { dir.mkdirs(); mark.writeText(left.joinToString("\n")) }
+        return left
+    }
+
+    /** What the user can change of [p], on one line: named, coloured or moved since, it is no longer the same. */
+    private fun asLeft(p: ShelfPiece): String = "${p.id} ${p.start} ${p.end} ${p.loop} ${p.color} ${p.name.replace(Regex("\\R"), " ")}"
+
+    /** V1-035: [p] was left by an earlier version, serves nowhere and was not touched since: the workshop puts it under the others. */
+    fun older(p: ShelfPiece): Boolean = p.uses.isEmpty() && !p.free && asLeft(p) in leftBefore
 
     /** The shelf read from the phone, once (the first caller reads it; the others wait for that read). */
     @Synchronized
     private fun ensureLoaded() {
         if (loaded) return
-        state.value = file.load()
+        val read = file.load()
+        // Taken back from its backup, the shelf shows everything it saved: nothing is put away this time.
+        val left = olderMark(read)
+        leftBefore = if (file.health == ShelfHealth.Sound) left else emptySet()
+        state.value = read
         loaded = true
         readFlow.value = file.health
     }
@@ -335,6 +360,9 @@ class CutShelfStore internal constructor(
         )
 
         private const val FOLDER = "atelier"
+
+        /** V1-035: beside the shelf's own files: the pieces earlier versions left ([olderMark]). */
+        private const val OLDER_MARK = "older-pieces"
         private var shared: CutShelfStore? = null
         private var sharedDir: File? = null
         private var writer: ExecutorService? = null

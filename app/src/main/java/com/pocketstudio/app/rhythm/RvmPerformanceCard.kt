@@ -11,6 +11,7 @@ import com.pocketstudio.model.i18n.tr
  * page. Nothing the page set stays on ([leaveLive]).
  */
 internal fun RhythmViewModel.leaveLiveEndingTakeBody() {
+    padLive.played.endForCut()  // the take of what is played on the pads as well (C18-live-119)
     if (performanceTaking) {
         togglePerformance()
         if (_take.value is com.pocketstudio.app.live.TakeUi.Done && _notice.value == null) {

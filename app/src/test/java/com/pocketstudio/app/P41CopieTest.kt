@@ -111,6 +111,27 @@ class P41CopieTest {
         assertNull(vm.notice.value)
     }
 
+    /** The piece lands late, but while a take is still being written: the copy has it, nothing is missing. */
+    @Test
+    @Suppress("UNCHECKED_CAST")
+    fun aPieceThatLandsBeforeTheCopyIsMadeIsNotSaidMissing() {
+        val vault = com.pocketstudio.app.rhythm.TakeVault.app
+        val writing = vault.javaClass.getDeclaredField("_busy").apply { isAccessible = true }.get(vault) as MutableStateFlow<Int>
+        busy("Je pose…")
+        writing.update { it + 1 }
+        try {
+            val done = copy()
+            idle(35_000)
+            assertNull("the copy waits for the take", done())
+            busy(null)
+            writing.update { it - 1 }
+            until("the copy never went on") { done() != null }
+        } finally {
+            writing.value = 0
+        }
+        assertNull(vm.notice.value)
+    }
+
     private companion object {
         const val LATE = "Une pièce de Remix ou une prise n'avait pas fini de se poser : la copie part sans elle."
     }

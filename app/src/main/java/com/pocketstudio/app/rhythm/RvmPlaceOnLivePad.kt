@@ -46,7 +46,8 @@ internal fun RhythmViewModel.placeOnLivePadBody(pad: Int, pcm: Pcm, name: String
 }
 
 /** V1-269: which live pad the sound being put on [pad] is on, said once it is there; page B to D as Pad Live names it. */
-internal fun RhythmViewModel.sayingOnLivePad(pad: Int) = onceOnLivePad(pad) {
+internal fun RhythmViewModel.sayingOnLivePad(pad: Int, before: LiveClip? = null) = onceOnLivePad(pad) {
+    if (it == before) return@onceOnLivePad  // another work ended first: still the pad's old sound
     val said = DefaultNames.shownSample(it.name)
     saidDone(
         if (pad >= LivePads.MAX) tr("« %1\$s » est sur le pad %2\$s.", said, com.pocketstudio.app.padlive.padName(pad))

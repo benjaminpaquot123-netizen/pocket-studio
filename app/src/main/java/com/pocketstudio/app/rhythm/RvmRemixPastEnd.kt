@@ -1,5 +1,6 @@
 package com.pocketstudio.app.rhythm
 
+import androidx.lifecycle.viewModelScope
 import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.Remix
@@ -9,6 +10,8 @@ import com.pocketstudio.model.remixEndBars
 import com.pocketstudio.model.remixOverrunSeconds
 import com.pocketstudio.model.remixSteps
 import com.pocketstudio.model.sceneSteps
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 // Start bar of the song, and the message past its end. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
@@ -33,6 +36,11 @@ internal fun RhythmViewModel.sayRemixPastEnd() {
         else tr("La chanson dépasse la fin du morceau de %s : sa fin sera coupée.", clock)
         _notice.value = said
         _noticeLengthen.value = said
+        // V1-037: however the song comes to end in time (the Structure, the tempo, « Annuler »), the message goes.
+        viewModelScope.launch {
+            project.first { p -> _notice.value != said || remixPastEnd(p) <= 0 }
+            if (_notice.value == said) dropPastEndNotice()
+        }
     }
 }
 

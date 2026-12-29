@@ -73,10 +73,11 @@ internal fun RhythmViewModel.detectSlices() {
     val maxSlices = DrumPattern.PAD_COUNT - _transport.value.selectedPad
     sliceJob = viewModelScope.launch {
         kotlinx.coroutines.delay(150)  // a slider drag computes once, at the end
-        val onsets = withContext(Dispatchers.Default) { Slicer.attacksBeside(s.placed, maxSlices) { native.onsets(s.sensitivity, it).toList() } }
+        val same = Slicer.sameFor(native.frames / 48_000.0)
+        val onsets = withContext(Dispatchers.Default) { Slicer.attacksBeside(s.placed, maxSlices, same) { native.onsets(s.sensitivity, it).toList() } }
         val now = _slicer.value
         if (now != null && now.file == s.file && now.mode == SliceMode.Attacks) {
-            _slicer.value = now.copy(markers = Slicer.withPlaced(onsets, now.placed, maxSlices), busy = false)
+            _slicer.value = now.copy(markers = Slicer.withPlaced(onsets, now.placed, maxSlices, same), busy = false)
         }
     }
 }

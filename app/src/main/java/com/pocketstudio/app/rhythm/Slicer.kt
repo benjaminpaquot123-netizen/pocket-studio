@@ -49,9 +49,9 @@ object Slicer {
         }
     }
 
-    /** The attacks [found] with the cuts [placed] by hand, [max] at most: an attack on a placed cut is that cut. The cuts by hand all stay, only attacks give way. */
+    /** The attacks [found] with the cuts [placed] by hand, [max] at most: an attack on a placed cut (nearer than [same]) is that cut. The cuts by hand all stay, only attacks give way. */
     fun withPlaced(found: List<Float>, placed: List<Float>, max: Int, same: Float = SAME): List<Float> {
-        return (notPlaced(found, placed).take((max - placed.size).coerceAtLeast(1)) + placed).sorted()
+        return (notPlaced(found, placed, same).take((max - placed.size).coerceAtLeast(1)) + placed).sorted()
     }
 
     /**
@@ -63,7 +63,7 @@ object Slicer {
         var asked = max
         while (true) {
             val found = find(asked)
-            val over = notPlaced(found, placed).size - room
+            val over = notPlaced(found, placed, same).size - room
             if (over <= 0 || asked <= 1) return found
             asked = (minOf(asked, found.size) - over).coerceAtLeast(1)
         }
@@ -72,13 +72,14 @@ object Slicer {
     fun attacksBeside(placed: List<Float>, max: Int, find: (Int) -> List<Float>): List<Float> = attacksBeside(placed, max, SAME, find)
 
     /** The attacks [found] that no cut [placed] by hand is on (the start always counts). */
-    private fun notPlaced(found: List<Float>, placed: List<Float>) = found.filter { f -> f <= 0f || placed.none { abs(it - f) < SAME } }
+    private fun notPlaced(found: List<Float>, placed: List<Float>, same: Float) = found.filter { f -> f <= 0f || placed.none { abs(it - f) < same } }
 
-    /** [SAME] for a sound of [seconds]. */
-    fun sameFor(@Suppress("UNUSED_PARAMETER") seconds: Double): Float = SAME
+    /** How near two cuts are the same one in a sound of [seconds]: 20 ms at most (S-88-3: a share alone is 120 ms of a minute). */
+    fun sameFor(seconds: Double): Float = if (seconds > 0) minOf(SAME, (SAME_SECONDS / seconds).toFloat()) else SAME
 
-    /** Two cuts nearer than this are the same one. */
+    /** Two cuts nearer than this share of the sound are the same one, in a short sound. */
     private const val SAME = 0.002f
+    private const val SAME_SECONDS = 0.02
 
     /** Pads [firstPad]… each get one slice of [source]'s file; slices past the last pad are dropped. */
     fun toPads(source: PadSample, markers: List<Float>, firstPad: Int): List<Pair<Int, PadSample>> {

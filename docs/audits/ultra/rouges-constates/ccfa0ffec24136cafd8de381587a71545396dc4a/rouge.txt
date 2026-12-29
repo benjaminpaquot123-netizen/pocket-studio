@@ -1,0 +1,3 @@
+parent: d4ec58b93f07791f8af0b6eaffba49ef34efea14
+test: C18t35PisteGeleeTest#aTakeLeavesAFrozenTracksNotes
+rejoué : 2026-12-25, worktree jetable détaché à d4ec58b93, gradle-file.sh : « java.lang.AssertionError: notes changed under the frozen audio: the song does not play them expected:<[Note(start=0, length=48, pitch=40, velocity=0.85, played=null)]> but was:<[Note(start=0, length=4 » ; vert.xml : le même test sur ccfa0ffec

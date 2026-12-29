@@ -2,7 +2,7 @@
 
 relu : 9fd19cb3e0c5d7f20d2a0113391e2ce49c53a350
 
-Un sous-agent neuf, en lecture seule, le diff d'abord, le rapport ensuite. Après la relecture, aucun code changé : seulement ce fichier et la ligne « tests: » du rapport.
+Un sous-agent neuf, en lecture seule, le diff d'abord, le rapport ensuite. Après la relecture, aucun code changé : seulement ce fichier, et un aller-retour sur la ligne « tests: » du rapport, revenue à son texte relu.
 
 ## Constats
 
@@ -12,13 +12,13 @@ Un sous-agent neuf, en lecture seule, le diff d'abord, le rapport ensuite. Aprè
 - Phrase « La boucle est pleine… », détail, nouveau : deux mots différents pour « note » dans la même phrase en japonais, en arabe et en hindi.
 - `Tour7MixEntryAboveGuideTest.kt`, détail, nouveau : l'exigence est assouplie (à l'ouverture, seul le volume général doit être entier, les deux boutons après un défilement). Cela suit V1-122, mais la phrase entre guillemets du commentaire n'est pas le texte exact de `docs/decisions/t18-05.md:4`, et ce texte ne dit pas que D3 du tour 7 est abandonnée.
 - `RythmeHeaderBigTextTest.kt`, détail, nouveau : le commentaire dit aussi que la page commence juste dessous ; le test ne le vérifie pas.
-- Rapport, détail : la ligne « tests: » oubliait `ProjectSessionTwoThreadsTest` (ajouté depuis) ; la hauteur du blanc sur Audio à 200 % n'est pas donnée.
+- Rapport, détail : la ligne « tests: » ne cite pas `ProjectSessionTwoThreadsTest` (laissé : cette ligne ne porte que des classes de app/src/test, ce test est dans project-model) ; la hauteur du blanc sur Audio à 200 % n'est pas donnée.
 - Rien trouvé : interblocage, accès à l'historique hors verrou, place gardée ailleurs que sur Audio, note cachée lue ou touchable, ordre des nombres dans les 14 langues, test vidé ou sauté.
 
 ## Rouges constatés, rejoués par le relecteur
 
-rouge constaté : 61e7f470c5 : rejoué sur ee6ae49be5 : « « Enregistrer » moved as the music started », 316 au lieu de 280 ; vert sur 61e7f470c5
-rouge constaté : ee6ae49be5 : rejoué sur 7a45be2b7e : `aCountedWordGoesThroughThePluralRule` nomme `RvmNotes.kt:51`, `RvmAcidPages.kt:29`, `:38`, `:39` et `RvmNoteTakes.kt:114` ; vert sur ee6ae49be5
+rouge constaté : 61e7f470c54e66eb41f5379e25da2be5a2ed5ea8 : rejoué sur ee6ae49be59eb24a50b1762f40fd9665287f7d1a : « « Enregistrer » moved as the music started », 316 au lieu de 280 ; vert sur 61e7f470c5
+rouge constaté : ee6ae49be59eb24a50b1762f40fd9665287f7d1a : rejoué sur 7a45be2b7ed94400a4ba51fdc395ae57dd904780 : `aCountedWordGoesThroughThePluralRule` nomme `RvmNotes.kt:51`, `RvmAcidPages.kt:29`, `:38`, `:39` et `RvmNoteTakes.kt:114` ; vert sur ee6ae49be5
 
 ## Pas vérifié
 

@@ -485,12 +485,12 @@ private class PerfOnPhone(private val vm: RhythmViewModel) {
 
     init {
         val song = vm.project.value.song
-        if (file.isFile && KeptPerf.follow(vm.projectId, TakeUi.Ready, song) == null) {
-            val done = read(song)
-            if (done == null) erase() else {
-                KeptPerf.note(vm.projectId, done, song)
-                untilClosed(song)
-            }
+        if (file.isFile) {
+            // Still in memory when its project is opened again in the same run: its ✕ ends the file too.
+            val known = KeptPerf.follow(vm.projectId, TakeUi.Ready, song) != null
+            val done = if (known) null else read(song)
+            if (done != null) KeptPerf.note(vm.projectId, done, song)
+            if (known || done != null) untilClosed(song) else erase()
         }
         // Not at once: this is made while its project is still being opened.
         vm.viewModelScope.launch(Dispatchers.Main) {
@@ -533,16 +533,20 @@ private class PerfOnPhone(private val vm: RhythmViewModel) {
         val dir = file.parentFile
         // The project itself is gone (thrown away meanwhile): never made again.
         if (dir?.parentFile?.isDirectory == true) try {
-            dir.mkdirs()
-            file.writeText("${done.parts} ${done.settings} ${done.firstPart} ${keyOf(song)}")
+            KeptTake.alone {
+                dir.mkdirs()
+                file.writeText("${done.parts} ${done.settings} ${done.firstPart} ${keyOf(song)}")
+            }
         } catch (e: java.io.IOException) {
             AppLog.add("Pad Live : dernière perf pas notée (${e.message ?: e.javaClass.simpleName})")
         }
     }
 
     private fun erase() = ClosingSaves.launch {
-        file.delete()
-        file.parentFile?.delete()  // only when empty: a take waits in it otherwise
+        KeptTake.alone {
+            file.delete()
+            file.parentFile?.delete()  // only when empty: a take waits in it otherwise
+        }
     }
 }
 
@@ -599,8 +603,10 @@ private class PadLengths(private val vm: RhythmViewModel) {
         val dir = file.parentFile
         // The project itself is gone (thrown away meanwhile): never made again.
         if (dir?.parentFile?.isDirectory == true) try {
-            dir.mkdirs()
-            file.writeText(lines)
+            KeptTake.alone {
+                dir.mkdirs()
+                file.writeText(lines)
+            }
         } catch (e: java.io.IOException) {
             AppLog.add("Pad Live : longueurs des pads pas notées (${e.message ?: e.javaClass.simpleName})")
         }

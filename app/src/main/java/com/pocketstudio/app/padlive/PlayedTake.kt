@@ -117,10 +117,12 @@ class PlayedTake(private val vm: RhythmViewModel) {
         nextWaiting()
         // S-t1801-1: the phone ended the app meanwhile, or the take was still running when its project closed.
         if (KeptTake.ending(vm.projectId) || folder.isDirectory) vm.viewModelScope.launch {
-            val found = withContext(Dispatchers.IO) {
+            val written = withContext(Dispatchers.IO) {
                 ClosingSaves.awaitIdleBlocking(10_000)
-                KeptTake.again(vm.projectId) + KeptTake.read(folder, vm.projectId)
+                KeptTake.read(folder, vm.projectId)
             }
+            // Those in memory are taken here, where nothing can cut in: one the phone could not write is nowhere else.
+            val found = KeptTake.again(vm.projectId) + written
             val here = (others + listOfNotNull(take, placing?.take)).mapTo(HashSet()) { it.id }
             val names = namesUsed()
             for (k in found.filter { here.add(it.id) }) if (k.name != null && k.name in names) forget(k) else others += k
@@ -421,7 +423,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
         // T18-01: the take waiting for its place, or cut on its way there, waits for this project to open again.
         val left = listOfNotNull(take, placing?.takeIf { it.name !in namesUsed() }?.take) + others
         left.forEach { KeptTake.keep(it); write(it) }
-        KeptTake.closed(project, vm.project.value.name, wordAtClose(h != 0L && recording, at.wholeBars() >= 1, left.isNotEmpty()))
+        KeptTake.closed(project, com.pocketstudio.model.DefaultNames.shown(vm.project.value.name), wordAtClose(h != 0L && recording, at.wholeBars() >= 1, left.isNotEmpty()))
         if (h != 0L) {
             KeptTake.end(project)
             ClosingSaves.launch {
@@ -677,6 +679,9 @@ internal class KeptTake(
         private const val ABOUT = ".take"
         private val files = Any()
 
+        /** [work] on [FOLDER] with no take written or erased meanwhile (the folder goes when it is empty); off the main thread. */
+        fun <T> alone(work: () -> T): T = synchronized(files, work)
+
         /** By project, while the app runs. */
         private val kept = HashMap<String, List<KeptTake>>()
         /** The projects closed whose take is still being ended. */
@@ -700,7 +705,9 @@ internal class KeptTake(
 
         /** The takes of [project] waiting in [dir], oldest first; off the main thread. */
         fun read(dir: File, project: String): List<KeptTake> = synchronized(files) {
-            dir.listFiles { f -> f.name.endsWith(ABOUT) }.orEmpty().sortedBy { it.lastModified() }.mapNotNull { f ->
+            // In memory already: not a second time (up to ~23 MB each).
+            val here = synchronized(kept) { kept[project].orEmpty().mapTo(HashSet()) { it.id + ABOUT } }
+            dir.listFiles { f -> f.name.endsWith(ABOUT) && f.name !in here }.orEmpty().sortedBy { it.lastModified() }.mapNotNull { f ->
                 try {
                     val about = Properties().apply { f.inputStream().use(::load) }
                     val id = f.name.removeSuffix(ABOUT)

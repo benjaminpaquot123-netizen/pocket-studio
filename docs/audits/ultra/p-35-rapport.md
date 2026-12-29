@@ -40,6 +40,8 @@ chemin: Téléchargement du modèle de sons après une séparation arrêtée | t
 chemin: Accordeur, ronflement du secteur | test: P35TunerTest#aMainsHumAloneIsNoNote
 chemin: Accordeur, note grave faible | test: P35TunerTest#aNoteWithAWeakLowPartialIsNotSaidAnOctaveUp
 chemin: Rythme, piste vide ajoutée | test: P35EmptyTrackTest#anEmptyTrackAddedDoesNotLoopThePart
+chemin: Prise de mélodie sur une piste neuve, une autre partie montrée | test: P35EmptyTrackTest#aTakeOnANewTrackStillBringsTheSoundToThePartShown
+chemin: Chanson abandonnée pendant qu'elle attend un téléchargement annulé | test: P35SeparationTest#aSongGivenUpWhileItWaitsForTheDownloadIsNoLongerShown
 chemin: Découpe d'un long son | test: P35SlicerTest#inALongSoundAnAttackNearACutByHandIsFound
 chemin: Onde, second doigt pendant le défilement | test: P35WaveformTest#aSecondFingerDuringAPageScrollDoesNotZoomTheWave
 
@@ -54,12 +56,16 @@ chemin: Onde, second doigt pendant le défilement | test: P35WaveformTest#aSecon
 - Accordeur : un parasite hors secteur, exactement une octave sous la note, donne le même signal qu'une note grave faible ; il peut encore être lu une octave trop bas. Un ronflement très fort (environ un tiers de la note ou plus) peut aussi encore tromper.
 - S-30-3 : la chanson est reconnue à son nom ; un fichier renommé, téléphone plein, est encore séparé à nouveau.
 - S-28a-3 : la liste et tout ce qui lit une chanson pendant le calcul (quelques secondes par ancienne chanson, durée non mesurée sur un téléphone) montrent encore l'ancien tempo ; le nouveau vient à la lecture suivante. Pour l'avoir sans rouvrir : dans `RemixViewModel.kt` (hors liste), relire la liste quand le calcul finit.
+- S-28a-3 : une ancienne chanson choisie à nouveau attend ce calcul avant de s'ouvrir, sans annulation pendant ces secondes : voulu, elle s'ouvre ainsi avec le bon tempo.
+- S-85-1 : la correction vaut quand la partie montrée est celle qu'on entend. Si une autre partie est montrée, une piste vide ajoutée y amène encore le son, comme avant : une prise de mélodie en a besoin. Et quand c'est la même partie, la toute première prise sur une piste neuve ne fait plus boucler la partie : la chanson continue, comme pour une prise sur une mélodie déjà là (non couvert par un test).
 - S-88-3 : le calcul est testé (`Slicer`), pas son branchement dans `detectSlices()` : hors du téléphone, la recherche d'attaques native ne rend rien.
 - Écrans : aucune mise en page ne change ; la notification se lit par son test, pas par une capture.
 
 ## Vérifications
 
 - Rouge vu une fois, pas de ce lot : `C18t30NotificationGenererTest#theGenerationModelsNotificationDoesNotOpenTheRemixPage` (« no notification at all »). Course du test : le travail finit avant que la notification soit lue. Prouvé sur la base dd0573e048 en ralentissant `onStartCommand` de 0,5 s : même échec. Rejoué cinq fois sur ce lot : vert.
-- `P35*` : tout vert (8 classes de l'appli, 1 du modèle).
-- `:project-model:test` en entier : 2 468 tests, aucun rouge.
-- `scripts/bench/garde-transverse.sh` : VERT (48 classes, 757 tests), rejouée sur b4a55dd2d0.
+- Régression de ce lot, trouvée par le self-test et corrigée : `Tour4AppProofTest#aMelodyTakeAfterTheBarLineGoesToThePartShown` et `#aMelodyTakeAcrossTheBarLineKeepsItsThreeNotes`, rouges à cause de la première correction de S-85-1 (rouges 2 fois sur 2 ici, verts 2 fois sur 2 sur la base). Rouge 5a0f406757, vert 1d7e03a8b1.
+- Mineurs de la relecture corrigés au même moment : chanson abandonnée qui restait sur « Lecture de… », raison de l'attente aussi dite pour le modèle de sons, téléphone plein qui relançait l'analyse du tempo à chaque lecture de la liste. Le premier a son test ; les autres non. La raison dite est « annulée » même quand c'est Android qui a arrêté la séparation.
+- `P35*`, `Tour4AppProofTest`, `C18t30*`, `C18t49*`, `C18t28a*`, `SeparationService*`, `StemStore*`, `Generation*` : verts sur 1d7e03a8b1.
+- `:project-model:test` en entier : 2 468 tests, aucun rouge (modèle et textes inchangés depuis).
+- `scripts/bench/garde-transverse.sh` : VERT (48 classes, 757 tests), rejouée sur 1d7e03a8b1.

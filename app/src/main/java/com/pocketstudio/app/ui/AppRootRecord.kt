@@ -178,7 +178,7 @@ internal fun RecordChoiceAsked(shell: Shell) {
     if (recordChoice) {
         com.pocketstudio.app.record.RecordChoiceDialog(
             keys = { trail.leave(here(), AppTab.Synthe); go(AppTab.Synthe); if (simple) rhythmVm.recordMelodyTake() else rhythmVm.recordTake(com.pocketstudio.app.record.TakeSource.KEYS) },
-            pads = { trail.leave(here(), AppTab.Rythme); go(AppTab.Rythme); rhythmVm.recordTake(com.pocketstudio.app.record.TakeSource.PADS) },
+            pads = { trail.leave(here(), AppTab.Rythme); go(AppTab.Rythme); com.pocketstudio.app.rhythm.PadsInView.ask(); rhythmVm.recordTake(com.pocketstudio.app.record.TakeSource.PADS) },
             mic = { openVoice(); startMicTake() },
             dismiss = { recordChoice = false },
             vm = rhythmVm,

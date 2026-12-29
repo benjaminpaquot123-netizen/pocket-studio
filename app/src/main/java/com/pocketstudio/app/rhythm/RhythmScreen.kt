@@ -335,6 +335,9 @@ fun RhythmScreen(
     if (kitSheet) KitSheet(kit, kits, actions.chooseKit, close = { kitSheet = false }, chosenId = remember(project) { chosenKitId(project) })
     // The steps' card brought into view on demand (the next-step card's "Voir la grille").
     val gridRequester = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    // V2-024: « Enregistrer › Les pads »: the pads whole on the screen, whatever the page was left scrolled to.
+    val padsRequester = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    LaunchedEffect(PadsInView.asked) { if (PadsInView.take()) padsRequester.bringIntoView() }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val showGrid: () -> Unit = { scope.launch { gridRequester.bringIntoView() } }
     // Lot F22 (SONS-19): a pad played holds the grid's page (it turned with the playhead under the finger).
@@ -384,7 +387,9 @@ fun RhythmScreen(
         fadeTop = true,
         first = {
             header(showGrid)
-            PadGrid(project, transport.selectedPad, live, playPad, onHold = hold, kitBar = kitBar, fitHeight = fitPad)
+            Box(Modifier.bringIntoViewRequester(padsRequester)) {
+                PadGrid(project, transport.selectedPad, live, playPad, onHold = hold, kitBar = kitBar, fitHeight = fitPad)
+            }
             record?.invoke()
             GrooveCard(project, transport, actions, simple)
         },
@@ -395,7 +400,9 @@ fun RhythmScreen(
         // The phone keeps its order: the steps right under lower pads, the first row of cells on screen.
         phone = {
             header(showGrid)
-            PadGrid(project, transport.selectedPad, live, playPad, compact = true, onHold = hold, kitBar = phoneKitBar, fitHeight = fitPad ?: uprightPad)
+            Box(Modifier.bringIntoViewRequester(padsRequester)) {
+                PadGrid(project, transport.selectedPad, live, playPad, compact = true, onHold = hold, kitBar = phoneKitBar, fitHeight = fitPad ?: uprightPad)
+            }
             if (!recordBesideKit) record?.invoke()
             steps(cellMax, false)
             PadSoundCard(project, transport.selectedPad, padSound, actions, simple, settings = { sheetOf(transport.selectedPad) })
@@ -403,6 +410,20 @@ fun RhythmScreen(
         },
     )
     }
+}
+
+/** V2-024: « Enregistrer › Les pads » asks the page to show its pads whole; done once, as the page comes (or at once, already there). */
+internal object PadsInView {
+    var asked by androidx.compose.runtime.mutableIntStateOf(0)
+        private set
+    private var done = 0
+
+    fun ask() {
+        asked++
+    }
+
+    /** Whether the pads are still to show, answered once. */
+    fun take(): Boolean = (asked != done).also { done = asked }
 }
 
 /**

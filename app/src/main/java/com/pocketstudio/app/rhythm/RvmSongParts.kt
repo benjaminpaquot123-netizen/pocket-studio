@@ -165,8 +165,8 @@ internal fun RhythmViewModel.newSongPartBody(copy: Boolean, at: Int?) {
         followExportPart(p.song, map = newPart)
         // DIALOG-35: the song plays on and the editor goes onto the new part at once (no wait for the next bar,
         // « ⟳ Partie » stays off): the screens stay on it until « Suivre » is on again.
+        if (songOn && following) followSongEdit { i, explicit -> songIndexAfterInsert(i, place, explicit) }
         if (songOn && following && _followSong.value) {
-            followSongEdit { i, explicit -> songIndexAfterInsert(i, place, explicit) }
             _followSong.value = false
             followOffForNewPart = true
         }
@@ -347,8 +347,9 @@ internal fun RhythmViewModel.showSceneToEditBody(index: Int) {
         if (_followSong.value) {
             _followSong.value = false
             followOffForNewPart = true
-            openedToEdit = true
         }
+        // Not when « Suivre » was put off by hand.
+        openedToEdit = followOffForNewPart
         return
     }
     selectScene(index)

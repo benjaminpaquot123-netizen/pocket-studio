@@ -340,6 +340,12 @@ internal fun timelineLines(rows: List<TimelineRow>, lanes: List<TimelineLane>, s
     return out
 }
 
+/** How many curves are open above the third track's end (under the first two, V2-153). */
+private fun curvesInFirstTracks(lines: List<TimelineLine>): Int {
+    val third = lines.indices.filter { lines[it].row != null }.getOrNull(2) ?: lines.size
+    return lines.take(third).count { it.lane != null }
+}
+
 /**
  * The opening zoom (dp a bar): the whole song on the screen when it fits at a readable size (14 dp), else 20 dp a bar.
  * F04 (SEA-52): on an unfolded phone ([roomy]) the readable size drops to [MIN_BAR], so the room gained shows more
@@ -727,7 +733,10 @@ fun TimelineScreen(
         val floatingRoom = com.pocketstudio.app.remix.LocalFloatingRoom.current
         var underH by remember { mutableStateOf(0.dp) }
         val chrome = if (embedded) 52.dp else 108.dp + (if (immersive) 0.dp else underH)
-        val zoomOnLine = !landscape && maxHeight < chrome + RULER_H + ROW_MIN * 3 + ZOOM_ROOM + floatingRoom
+        val firstTracksMin = remember(ui.rows, ui.lanes, showLanes, tallRows) {
+            (if (tallRows) ROW_TALL_MIN else ROW_MIN) * 3 + LANE_H * curvesInFirstTracks(timelineLines(ui.rows, ui.lanes, showLanes))
+        }
+        val zoomOnLine = !landscape && maxHeight < chrome + RULER_H + firstTracksMin + ZOOM_ROOM + floatingRoom
         val zoomFloats = !landscape && !zoomOnLine
         val setLoop: (IntRange?) -> Unit = { gestureSaid = if (it != null) gestureSaid + 1 else 0; actions.setLoop(it) }
         val zoom: @Composable () -> Unit = { ZoomIcons(view, scroller, p.songBars, minPx, maxPx, zoomAnchor) }
@@ -1083,8 +1092,11 @@ private fun TimelineBody(
     val density = LocalDensity.current
     BoxWithConstraints(modifier) {
         val tracks = lines.count { it.row != null }
-        // V2-153: three tracks or fewer stretch down to the floating zoom, not under it.
-        val rowH = timelineRowHeight(maxHeight - RULER_H - 2.dp - (if (tracks <= 3) zoomRoom else 0.dp), tracks, lines.count { it.lane != null }, tall, roomy)
+        val available = maxHeight - RULER_H - 2.dp
+        // V2-153: the first three tracks stop above the floating zoom, they do not stretch under it.
+        val clear = (available - zoomRoom - LANE_H * curvesInFirstTracks(lines)) / tracks.coerceIn(1, 3)
+        val rowH = timelineRowHeight(available, tracks, lines.count { it.lane != null }, tall, roomy)
+            .let { if (zoomRoom > 0.dp) it.coerceAtMost(maxOf(clear, if (tall) ROW_TALL_MIN else ROW_MIN)) else it }
         val lineHeights = remember(lines, rowH, density) { FloatArray(lines.size) { with(density) { lines[it].height(rowH).toPx() } } }
         val lineTops = remember(lineHeights) { FloatArray(lineHeights.size).also { t -> for (i in 1 until t.size) t[i] = t[i - 1] + lineHeights[i - 1] } }
         val totalHeight = lines.fold(0.dp) { a, l -> a + l.height(rowH) }
@@ -1118,7 +1130,7 @@ private fun TimelineBody(
                 RulerCorner(headerW, colors)
                 TimelineRuler(ui, actions, view, spans, colors, Modifier.weight(1f).fillMaxHeight().clipToBounds().then(scrolls), pinch)
             }
-            Row(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState())) {
+            Row(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(bottom = zoomRoom)) {
                 Column(Modifier.width(headerW).zIndex(1f).background(colors.header)) {
                     lines.forEach { line ->
                         when {

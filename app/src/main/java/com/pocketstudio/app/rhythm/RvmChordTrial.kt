@@ -189,7 +189,9 @@ private fun RhythmViewModel.hearPartTried(scene: Int) {
     // The part heard: nothing to do, unless the try before called for another one that still waits for its bar.
     val called = chordPartCalled
     chordPartCalled = scene
-    if (sceneHeard() == scene && (called < 0 || called == scene || ui.pending != called && song.getOrNull(ui.queued)?.scene != called)) return
+    // (In the song, « pending » is only the part that follows: a part called for is the one queued.)
+    val waiting = if (ui.songIndex >= 0) song.getOrNull(ui.queued)?.scene else ui.pending
+    if (sceneHeard() == scene && (called < 0 || called == scene || waiting != called)) return
     if (ui.pending == scene || song.getOrNull(ui.queued)?.scene == scene) return
     if (songPlaying() && !_loopPart.value) {
         val places = song.indices.filter { song[it].scene == scene }

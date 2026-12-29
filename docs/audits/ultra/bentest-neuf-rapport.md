@@ -9,7 +9,7 @@ Base : 63a5f050a. Branche : `eq/bentest-neuf`. Tout est « tenté » : rien n'a 
 - Aucun contrôle n'est retiré comme « déjà sûr ». 91 contrôles ont réussi au moins une fois sur le téléphone de Benjamin, dont 9 annulés depuis (échec ou signalement ensuite) et 3 douteux ; tous portent sur du code modifié depuis : la règle de la fiche demande alors de les garder. Détail : `bentest-neuf-retires.tsv` et `bentest-neuf-preuves.tsv`.
 - 86 contrôles réussis étaient déjà sortis de l'appli avant ce lot. Ils n'y reviennent pas.
 
-tests: *BoutonMicroTest *BoutonsV37Test *CheckApkTest *InAppDriverTest *LotHBenTestTest *MenuTest1215Test *MenuUniqueTest *MenusV19Test *MoteurSeul2Test *MoteurSeul3Test *MoteurSeulTest *PaquetsEcranTest *PaquetsTest *PastilleTest *PreparerChansonsTest *ProgrammeV23Test *RecetteRepriseTest *RepRobotPoliceTest *RepRobotRapportTest *RetestApresEclairTest *RetestCandidatsTest *ScenariosRemixDureeTest *ScenariosRemixTest *V17BenTestTest
+tests: *BoutonMicroTest *BoutonsV37Test *CheckApkTest *InAppDriverTest *LotHBenTestTest *MenuTest1215Test *MenuUniqueTest *MenusV19Test *MoteurSeul2Test *MoteurSeul3Test *MoteurSeulTest *PaquetsEcranTest *PaquetsTest *PastilleTest *PreparerChansonsTest *ProgrammeV23Test *RecetteRepriseTest *RepRobotPoliceTest *RepRobotRapportTest *RetestApresEclairTest *RetestCandidatsTest *ScenariosRemixDureeTest *SimuBenjaminTest *SimuConsignesTest *SimuPiloteTest *ScenariosRemixTest *V17BenTestTest
 
 ## Chemins
 
@@ -43,6 +43,15 @@ chemin: Contrôle de l'APK, ancien menu refusé | test: CheckApkTest#aMenuOfBefo
 chemin: Fenêtre qui s'ouvre sous le doigt | test: PaquetsEcranTest#aWindowTakesNoTouchAsItOpens
 chemin: Fenêtre refermée, accueil dessous | test: PaquetsEcranTest#aWindowClosedLeavesNoTouchToTheHome
 
+chemin: Question, réponses entières sur petit écran | test: SimuBenjaminTest#p6_isPasserSeenOnASmallScreen
+chemin: Question, réponses entières sur le téléphone | test: SimuBenjaminTest#p6_isPasserSeenOnThePhone
+chemin: Question, police 200 %, petit écran | test: SimuBenjaminTest#p6_isPasserSeenOnASmallScreenInBigText
+chemin: Question, police 200 %, téléphone | test: SimuBenjaminTest#p6_isPasserSeenOnThePhoneInBigText
+chemin: Question, le texte garde de la place en police 200 % | test: PaquetsEcranTest#theBiggestTextLeavesRoomForTheWords
+chemin: Consigne CMA-47 suivie sur un morceau vide | test: SimuConsignesTest#cma47_filterCurve
+chemin: Consigne CMA-47 suivie, chapitres 1 à 8 faits | test: SimuConsignesTest#cma47_filterCurveAfterTheChaptersBefore
+chemin: Consigne CMA-39 suivie jusqu'au son rejoué | test: SimuConsignesTest#cma39_recordWithTheSoundIChose
+
 ## Trouvé par la relecture neuve et corrigé dans ce lot
 
 corrige: M1 | gravité: moyen | rejeu: PaquetsTest#aQuestionLeftWithoutAnAnswerIsNeverACross
@@ -74,6 +83,36 @@ T1 à T4 viennent de la relecture des retours de la simulation. T1, tenté (aucu
 - D2 : 10 consignes réécrites (CMA-11, 16, 17, 37, 39, 47, 75, 91, 99 et LP-62). Le test cité prouve les noms seulement ; les chemins sont vérifiés à la lecture (voir T1). `recette.hi.json` n'a pas bougé : `recette.json` et lui ne contiennent aucune de ces consignes (seulement tel-10 à tel-20).
 - Simulation (`SimuBenjaminTest`, `SimuPiloteTest` de 40c8502a4), jouée ici sans la modifier ni la commiter : 21 tests, 0 rouge.
 - `check-apk.sh` : prouvé sur une fausse APK et de faux outils Android, jamais sur une vraie APK.
+
+## Phase C de la simulation (demande du chef, 2026-12-29)
+
+corrige: R1 | gravité: grave | rejeu impossible : le banc de rejeu pilote BenStudio, pas les consignes de BenStudio Test ; la preuve est SimuConsignesTest#cma47_filterCurve, rouge avant et vert après
+corrige: R2 | gravité: grave | rejeu impossible : le banc de rejeu pilote BenStudio, pas les consignes de BenStudio Test ; la preuve est SimuConsignesTest#cma39_recordWithTheSoundIChose, rouge avant et vert après
+corrige: R3 | gravité: mineur | rejeu: SimuConsignesTest#cma11_cutSmallScreen
+corrige: P1 | gravité: moyen | rejeu: SimuBenjaminTest#p6_isPasserSeenOnASmallScreen
+corrige: O2 | gravité: mineur | rejeu: PaquetsEcranTest#oneCheckIsNotSaidAsMany
+
+- **CMA-47 : c'est la consigne.** L'étape se valide quand le Drop est rangé dans le morceau et fait 8 mesures. Prouvé dans deux états : morceau vide, et chapitres 1 à 8 faits (là, l'ancienne consigne marchait déjà). La nouvelle dit de ranger le Drop.
+- **CMA-39 : c'est la consigne.** « Marimba » n'existe que sur une piste d'un autre synthé ; la recherche ne parcourt que la liste de la piste ouverte (`AppRoot.kt:5785-5825`), comme prévu par le code. La nouvelle consigne prend « Supersaw », jouée jusqu'au bout : trois notes sur une piste neuve, avec ce son.
+- **CMA-11** : la consigne dit ce qu'on voit aux trois tailles : les trois envois sans défiler, et la pastille « ↓ … autres » si elle est là.
+- **Réponses** (P1) : bouton coupé sur 0 question sur 126, dans les quatre cas (360×640, 392×852, et chacun en police 200 %). Avant : « Passer » coupé 75 fois sur petit écran, 1 fois sur le téléphone, et 126 fois en police 200 %.
+- **O2** était déjà corrigé au tour d'avant.
+- **Autres consignes réécrites**, toutes suivies dans l'appli : CMA-75 corrigée (le curseur ne part qu'après un ou deux millimètres, puis avance par petits pas). CMA-16, 17, 37, 91, 99 et LP-62 : rien à changer.
+
+### Défaut d'appli trouvé, pas réparé (hors fiche)
+
+- Où : `project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoChecks.kt:1716` et `:2815`, `TutoKind.kt:633`.
+- Constat : « Le geste du filtre », ouvert depuis « Chapitres » sur un morceau vide, crée la partie « Drop » sans la ranger dans le morceau. L'étape ne dit ni de l'y ajouter ni de l'allonger, et ne se valide pas.
+- Phrase d'acceptation : « J'ouvre « Le geste du filtre » depuis « Chapitres » sur un morceau vide : l'appli me dit de ranger mes parties (ou les pose), et la courbe dessinée comme elle le dit valide l'étape. »
+
+### Tests de la simulation qui ont suivi
+
+- `cma39_recordMarimba` devient `cma39_recordWithTheSoundIChose` : même parcours, son de la nouvelle consigne, et le son de la piste enregistrée est vérifié en plus.
+- `cma47_filterCurve` suit le nouveau chemin ; le même test avec les chapitres faits est ajouté.
+- `cma11_*` : l'attente porte sur les envois sans défiler et sur la pastille, plus sur la liste visible d'emblée.
+- `cma75_smallSlide` : vérifie en plus que le curseur bouge pendant le geste.
+- `p6_isPasserSeen*` : comptait seulement ; échoue maintenant dès une réponse coupée.
+- `p6_everyNamedButtonExistsInTheApp` cherche aussi dans les cours et les sons (`project-model`). Quatre libellés que l'appli compose (« Créer la partie « Drop », « + … · Drop », « ↓ … autres », « × 4 ») sont exceptés ici : `SimuConsignesTest` les lit ou les touche à l'écran.
 
 ## Corrigé sans test
 

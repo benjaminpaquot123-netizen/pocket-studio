@@ -20,3 +20,6 @@ Demande de Benjamin (2026-12-29) : « j'aimerai que benstudio test fasse peaux n
 - **Un seul bouton demande tout ce qui manque** (micro et notifications) ; il nomme ce qui manque encore. Le micro d'un paquet reste demandé à part, au moment de l'écoute. Retour arrière : `Accueil` dans `BenTestActivity.kt`.
 - **`recette.hi.json` ne bouge pas** : aucune des consignes corrigées n'y est, elles sont dans `RecetteReprise.kt`, jamais traduites.
 - **`check-apk.sh` attend `bentest_generer_rapport`** et refuse les huit anciens menus. Prouvé par `CheckApkTest` sur une fausse APK.
+- **✅, ❌ et « Passer » dans une barre fixe en bas** ; seul le texte défile. En police 200 % sur petit écran, la barre prend près de la moitié de l'écran, mais aucune réponse n'est cachée. Retour arrière : `BarreReponses` dans `BenTestActivity.kt`.
+- **CMA-47 garde son chapitre 9 ouvert directement**, et la consigne dit de ranger le Drop dans le morceau. Raison : demander de finir huit chapitres avant serait trop long. Le robot ne sait pas dessiner la courbe : il laisse la question à Benjamin.
+- **CMA-39 se joue avec « Supersaw »** au lieu de « Marimba », absent de la liste de cette piste. Ce que le contrôle vérifie (le son choisi est celui enregistré) ne change pas.

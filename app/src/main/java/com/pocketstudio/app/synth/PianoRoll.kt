@@ -588,13 +588,14 @@ fun PianoRoll(
     val duplicate: (Set<Note>) -> Unit = { chosen ->
         // What is said is about the notes as they are laid down (a copy may shorten a note of its pitch, or be shortened).
         val wholeBar = chosen.isNotEmpty() && chosen == barNotes
-        val copied = NoteEdits.duplicate(clip, chosen, barTicks, wholeBar).let { if (it.selection.isEmpty()) it else laidDown(clip, it) }
+        val asked = NoteEdits.duplicate(clip, chosen, barTicks, wholeBar)
+        val copied = if (asked.selection.isEmpty()) asked else laidDown(clip, asked)
         sayPlace(copied)
         // Lot REP-RESTES-NOTES (p01a-D3): a bar, or several notes, copied onto others: both stay, and it is said, after what
         // [sayPlace] says of the loop, if anything. One note alone is seen at once, as if written there (C18T-61); a copy that
-        // falls on the very same notes adds nothing. The notes a longer loop shows again count as well.
+        // falls on the very same notes adds nothing. The notes a longer loop shows again count as well, and those that cut the copy short.
         val shown = clip.copy(steps = copied.clip.steps, notes = clip.notes + clip.hidden.filter { it.start < copied.clip.ticks }).sanitized()
-        if ((wholeBar || chosen.size > 1) && copied.clip.sanitized().notes != shown.notes && landsOnOthers(shown, chosen, copied.selection, barTicks)) {
+        if ((wholeBar || chosen.size > 1) && copied.clip.sanitized().notes != shown.notes && landsOnOthers(shown, chosen, asked.selection, barTicks)) {
             val (before, bars) = clip to barNotes
             val place = said
             said = RollSaid(listOfNotNull(place?.words, tr("Il y avait déjà des notes ici : la copie s'y ajoute.")).joinToString(" "),

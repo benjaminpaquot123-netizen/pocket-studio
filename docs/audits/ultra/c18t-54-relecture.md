@@ -6,7 +6,7 @@ Sept relecteurs neufs, en lecture seule, se sont suivis ; le dernier a relu tout
 
 ## Trouvé et réglé
 
-1. Bloquant (première relecture) : une prise posée sur « tout le morceau » ne pouvait plus commencer après la mesure 8. Réglé, 0a9e950979.
+1. Bloquant (première relecture) : une prise posée sur « tout le morceau » ne pouvait plus commencer après la mesure 8. **corrigé** dans 0a9e950979, constaté à la lecture par les relectures suivantes.
 2. Une partie insérée au milieu coupait la voix ; un son gardé retouché s'annonçait encore. Réglé, 0a9e950979.
 3. V1-133 : accords appliqués depuis la page des notes pas montrés (8c080245eb) ; application ancienne qui faisait défiler (9a2a60f42d) ; mêmes accords sans un mot (1e09267e04).
 4. V1-197 : décompte caché par le découpeur (e517007fee) ; échec d'une prise muet (400120b294), puis qui traînait (68348fad87).

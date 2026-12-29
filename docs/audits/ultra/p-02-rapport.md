@@ -1,6 +1,6 @@
 # P-02 : rapport (Mixer : effets, courbes, bandes)
 
-Branche `eq/p-02`, base `416929e213` (tête finie de `eq/t18-06`, qui contient le paquet 52). Aucune fusion. Dernier code : `f437edacc1`.
+Branche `eq/p-02`, base `416929e213` (tête finie de `eq/t18-06`, qui contient le paquet 52). Aucune fusion. Dernier code : `79d9cdb39b`.
 État : dix-sept points tentés. Aucun bloqué ; V2-313, V2-287 et V2-165 ont un reste hors liste (« À savoir »).
 
 ## Phrases d'acceptation et état
@@ -9,7 +9,7 @@ Branche `eq/p-02`, base `416929e213` (tête finie de `eq/t18-06`, qui contient l
 | V2-216 | Je regarde une tranche puis sa fiche : le nombre d'effets est le même. | tenté |
 | V2-248 | Le compte des effets tient compte de l'ambiance, ou dit qu'elle est à part. | tenté (il en tient compte) |
 | V2-255 | Éteindre la dernière partie ne me remet pas l'effet partout sans me le dire. | tenté |
-| V2-313 | J'enregistre et j'ouvre les effets d'une piste : un voyant d'enregistrement reste visible. | tenté depuis le Mix ; pas depuis Synthé ni Acide |
+| V2-313 | J'enregistre et j'ouvre les effets d'une piste : un voyant d'enregistrement reste visible. | tenté dans la fiche d'une tranche et celle des pads du Mix ; pas dans la fenêtre « Effets · nom », ni depuis Synthé ou Acide |
 | V2-380 | Je touche « Remplacer » : l'ambiance choisie reste à l'écran. | tenté |
 | V2-279 | Je lis dans la question tout ce qui va partir : effets, écho et courbe dessinée. | tenté |
 | V2-379 | Je n'ai réglé aucun effet : la question ne dit pas que je l'ai fait. | tenté |
@@ -40,20 +40,25 @@ fa658a1ff1 docs: P-02 decisions
 a3f8eefa0c rouge: undone twice, a curve is no longer said smoothed (P-02)
 f437edacc1 vert: undone twice, a curve is no longer said smoothed (P-02)
 26c4a038c4 docs: P-02 decisions, when the smoothed word goes
+dd6c4c7ad5 rouge: the recording light stays in sight when the effects' sheet scrolls (V2-313)
+79d9cdb39b vert: the recording light stays in sight when the effects' sheet scrolls (V2-313)
 ```
 - `38cfb35bc5` : 24 tests, 21 rouges. Verts d'emblée : `everyBarNumberAndTheWordPartAreWhole` (100 %), `anEffectPutByHandTakesNoAmbiencesName` et `theTracksNamesStayOverTheirFadersWhenAStepOpens` (garde-fous, pas des preuves de défaut).
 - `1de0d2e611` : trouvé en regardant les captures à 200 % : « Sombre » coupé en « Sombr / e » par notre premier correctif de V2-383, et les lettres des parties rognées en bas. Sa mesure des lettres était fausse (rouge aussi à 100 %) ; `023542df0a` la corrige : rouge à 200 % seulement (30 px pour une lettre de 48), vert avec `ccf90c0621`.
 - `620bf2f09c` puis `a3f8eefa0c` : trouvés par les relectures : le mot « lissée » restait après « Vider », puis revenait après deux « Annuler ». Il ne se lit plus que sur la courbe exacte que « Lisser » a faite.
+- `dd6c4c7ad5` : trouvé par la quatrième relecture : le voyant partait avec le défilement de la fiche. Il est maintenant dans son en-tête fixe, tranche et pads.
 - `82c90a8f50` : test de plus, vert d'emblée (le mot sous la grille d'une deuxième courbe).
 
 ## À savoir : ce qui reste hors liste
-- **À faire par le chef : `I18n.kt`** (interdit au lot), ajouter `"p_02",` dans `I18n.AREAS`. Sans cette ligne les 4 textes neufs restent en français dans les 13 autres langues, et `I18nCatalogTest#everyTextHasItsTranslations` est rouge (seul rouge de `:project-model:test`, et donc de la partie langues de la garde transverse). Essayé puis retiré : avec la ligne, tous les tests `*I18n*` sont verts.
+- **À faire par le chef : `I18n.kt`** (interdit au lot), ajouter `"p_02",` dans `I18n.AREAS`. Sans cette ligne les 4 textes neufs restent en français dans les 14 autres langues, et `I18nCatalogTest#everyTextHasItsTranslations` est rouge (seul rouge de `:project-model:test`, et donc de la partie langues de la garde transverse). Essayé puis retiré : avec la ligne, tous les tests `*I18n*` sont verts.
 - **V2-313** : `PlayedCurves` n'est posé que par `MixerScreen.kt` (vers la ligne 252, interdit). Depuis Synthé ou Acide, le voyant reste donc éteint. Ligne voulue : poser `PlayedCurves` au même niveau que ces écrans (`AppRoot.kt`).
+- **V2-313, fenêtre « Effets · nom »** (`AppRoot.kt`, vers 1306, interdit ; ouverte par « Voir le réglage » ou « Ce qui joue ») : le voyant y est en tête de ce qui défile, il peut donc sortir de l'écran. Ligne voulue : `RecordingLight()` dans le titre de la fenêtre et `LocalRecordingSaid provides true` autour d'`EffectsBox`.
+- **V2-313, place prise** : une ligne d'en-tête en plus pendant l'enregistrement ; téléphone couché avec police à 200 % : ni mesuré ni testé.
 - **V2-287** : ligne voulue dans le tuto (interdit) : l'étape qui demande « Morceau » vise le repère `auto_mode_song`. Le test prouve que le repère amène la puce à l'écran, pas que l'étape le fait.
 - **V2-165** : le Mix simple écrit encore « +3 » seul : `SimpleNoDecibelTest` y interdit « dB » et le mot vient de `levelWords` (`MixerScreen.kt`, interdit).
 - **V2-382, page Live** : `LiveFx.kt:918` (interdit) appelle `MacroKnobs` sans `defaults` : là, deux touchers rendent encore la valeur de départ, pas celle de l'ambiance. Ligne voulue : lui passer les mêmes `defaults` que `QuickFx.kt`.
 - **V2-342, limites** : « Lisser » une courbe déjà lisse, plate ou vide ne change rien et ne dit rien. Après avoir lissé la courbe 1 puis touché à la 2, la 1 dit encore « Annuler » alors que le premier « Annuler » défait la 2. Une partie ajoutée après coup, sans courbe à elle, pourrait lire « lissée » sur une grille vide (non vérifié). Le vrai enregistrement et le vrai « Annuler » ne sont pas joués par nos tests (simulés).
-- **V2-342, hindi et japonais** : l'aide voisine, ancienne, nomme encore « Annuler » autrement que le bouton.
+- **V2-342, hindi, japonais et néerlandais** : l'aide voisine, ancienne, nomme encore « Annuler » autrement que le bouton.
 - **V2-287** : plusieurs courbes posent le même repère ; le dernier placé gagne. À régler avec le tuto.
 - **V2-344** : un doigt posé sur le potard d'une courbe ne fait plus défiler la fiche.
 - **V2-343** : quand deux numéros se toucheraient (200 %), le second est omis ; ceux qui restent sont entiers.
@@ -64,11 +69,11 @@ f437edacc1 vert: undone twice, a curve is no longer said smoothed (P-02)
 - Captures regardées, non commitées : les écrans de 24 tests du lot, dont l'axe des mesures et le carré à 200 %. Vus par test seulement : le mot sous la grille d'une deuxième courbe. Pas essayé sur un téléphone, ni en arabe à l'écran.
 
 ## Vérifications
-- `*P02*` : 27 tests, 0 rouge.
+- `*P02*` : 28 tests, 0 rouge ; avec eux, sur `79d9cdb39b`, `*L02MixTest*`, `*Tour9MixFinishTest*`, `*C18t66PadSheetTest*`, `*EveryEffectStripSheetTest*`, `*F35MixTest*` : 0 rouge.
 - Anciens tests des fichiers touchés : 0 rouge avant `ccf90c0621` ; sur `f437edacc1`, rejoués seulement `*CurvesFind*`, `*AutomationFinish*`, `*HelpCoverage*`, `*Tour10Police*` : 0 rouge.
 - `:project-model:test` en entier (avant la correction de trois mots en hindi, japonais et néerlandais ; les tests de langues ont été rejoués après par la garde) : 2460 tests, 1 rouge (`everyTextHasItsTranslations`, ci-dessus), 1 sauté.
-- `garde-transverse.sh` sur `f437edacc1` : appli verte, 48 classes, 757 tests ; partie langues rouge pour la même seule raison, donc sortie 1.
-- `selftest.sh` en entier sur `f437edacc1` : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, sortie 0.
+- `garde-transverse.sh` sur `79d9cdb39b` : appli verte, 48 classes, 757 tests ; partie langues rouge pour la même seule raison, donc sortie 1.
+- `selftest.sh` en entier sur `79d9cdb39b` : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, sortie 0.
 - Pré-vol : `petites p-02` et `rep p-02` sont refusés, car l'outil cherche `eq/<tour>-<zone>` ; le nom juste pour cette branche est `pre-vol.sh p 02`.
 
 ## Tests
@@ -78,6 +83,7 @@ chemin: Effets d'une piste, compte de la tranche et de la fiche | test: P02Effec
 chemin: Effets d'une piste, réglages d'ambiance comptés | test: P02EffectsTest#theSheetCountsTheAmbiencesQuickControls
 chemin: Effets d'une piste, dernière partie éteinte | test: P02EffectsTest#theLastPartPutOutLeavesTheEffectNowhereAndSaysSo
 chemin: Effets d'une piste, voyant d'enregistrement | test: P02EffectsTest#theRecordingLightStaysOverATracksEffects
+chemin: Fiche de tranche et fiche des pads, voyant pendant le défilement | test: P02EffectsTest#theRecordingLightStaysWhenTheSheetScrolls
 chemin: Effets d'une piste, « Remplacer » | test: P02EffectsTest#theAmbienceChosenStaysOnScreenAfterReplacing
 chemin: Effets d'une piste, question avec écho et courbe | test: P02EffectsTest#theQuestionSaysEffectsEchoAndCurve
 chemin: Effets d'une piste, question sans effet réglé | test: P02EffectsTest#theQuestionNeverSaysISetTheEffects

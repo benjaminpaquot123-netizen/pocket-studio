@@ -36,7 +36,7 @@ class P33MoteurTest {
         for (n in listOf(23999, 23998)) assertTrue("$n: ${of("loop_seam_$n")}", of("loop_seam_$n") < 0.01)
     }
 
-    /** What « Geler la piste » leaves after the song: a whole number of seconds, eight at most. */
+    /** What « Geler la piste » leaves after the song: a whole number of seconds, eight at most, ended in silence past the first. */
     @Test fun aFrozenTracksLongTailRingsOnAfterTheSong() {
         for (left in listOf(48000, 96000, 384000)) assertEquals("$left", 1.0, of("song_end_$left"), 0.0)
     }
@@ -44,6 +44,7 @@ class P33MoteurTest {
     @Test fun anOrdinaryRecordingStopsWithTheSong() {
         for (left in listOf(12000, 30000, 57600, 140000, 432000)) assertEquals("$left", 0.0, of("song_end_$left"), 0.0)
         assertEquals("one that starts after the song does", 0.0, of("song_end_late"), 0.0)
+        assertEquals("one still singing whole seconds after the song", 0.0, of("song_end_loud"), 0.0)
     }
 
     private companion object {
@@ -205,7 +206,10 @@ class P33MoteurTest {
             }
             // The song's end: song of 8 steps; what is left of the clip then rings on, or is cut.
             for (int left : {48000, 96000, 384000, 12000, 30000, 57600, 140000, 432000}) {
-                Rig g(V(48000 + left, 0.3f), true, 0, 0, 0);
+                V d(48000 + left, 0.3f);
+                // « Geler la piste » ends a tail of several seconds in silence.
+                if (left > R && left % R == 0) std::fill(d.end() - 480, d.end(), 0.0f);
+                Rig g(d, true, 0, 0, 0);
                 g.steps(0, 8);
                 g.a.stop(true);
                 g.a.setOn(0, false);
@@ -213,6 +217,13 @@ class P33MoteurTest {
                 g.a.stop(true);
                 g.free(2000);
                 std::printf("song_end_%d %d\n", left, int(g.a.playing(0)));
+            }
+            {   // a recording that goes on for whole seconds by chance, still singing at its end
+                Rig g(V(48000 + 96000, 0.3f), true, 0, 0, 0);
+                g.steps(0, 8);
+                g.a.stop(true);
+                g.free(2000);
+                std::printf("song_end_loud %d\n", int(g.a.playing(0)));
             }
             for (int left : {48000}) {  // a recording that starts later than the song
                 Rig g(V(24000 + left, 0.3f), true, 4, 0, 0);

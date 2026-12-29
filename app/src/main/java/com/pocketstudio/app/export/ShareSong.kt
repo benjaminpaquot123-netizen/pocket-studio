@@ -23,12 +23,14 @@ object ShareSong {
      * heard, which end on bar [audioBars]), with a short fade; M4A (small, plays everywhere)
      * unless « Prêt à partager ? » asked for a WAV ([format]). [chosenBars]: the loop's length the user picked (in
      * « Prêt à partager ? » or in Mix, the same setting), which wins over the default (T5-8MES: 16 asked, 8 sent).
+     * [noLimiter]: « Sans limiteur » ticked, in a WAV only: its 32 bits keep what goes over, an M4A would clip it.
      */
     fun settings(hasSong: Boolean, sceneBars: Int, audioBars: Int = 0, format: ExportFormat = ExportFormat.M4a, chosenBars: Int? = null, noLimiter: Boolean = false): ExportUi = ExportUi(
         what = if (hasSong) ExportWhat.Song else ExportWhat.Loop, whatChosen = true,
         format = format,
         fade = ExportFade.Short, fadeChosen = true,
         bars = chosenBars ?: loopBars(sceneBars, audioBars), barsChosen = true,
+        noLimiter = noLimiter && format == ExportFormat.Wav,
     ).forScene(sceneBars, audioBars)
 
     /**

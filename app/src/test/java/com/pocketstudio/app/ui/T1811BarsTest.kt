@@ -160,6 +160,26 @@ class T1811BarsTest {
         }
     }
 
+    /** V2-028: « Je change d'onglet pendant la création des fichiers : un signe en haut montre qu'elle avance. » */
+    @Test
+    fun theFilesBeingMadeAreSaidAtTheTopOfEveryTab() {
+        h.start(simple = true) { songWithTracks() }
+        tap("tab_simple_Envoyer")
+        ExportRun.begin(h.app, "Mon morceau") {}
+        ExportRun.progress(0.4f, null)
+        tap("tab_simple_Morceau")
+        assertTrue("a sign at the top", shell.has("top_export"))
+        assertTrue("under the thumb's reach of the top bar", bounds("top_export").bottom <= bounds("simple_tracks").top)
+        val early = shell.textOf("top_export")
+        assertTrue("it says how far: « $early »", "40" in early)
+        ExportRun.progress(0.7f, null)
+        shell.idle(400)
+        assertTrue("it moves on: « ${shell.textOf("top_export")} »", "70" in shell.textOf("top_export"))
+        ExportRun.end(null)
+        shell.idle(400)
+        assertTrue("gone once the files are made", !shell.has("top_export"))
+    }
+
     private fun plusShort(height: Int) {
         val icon = AppTab.Outils.icon
         val entries = (1..11).map { PlusEntry("e$it", icon, "Entrée $it", "Une ligne") {} } + PlusEntry("help", icon, "Aide", "Les réponses") {}

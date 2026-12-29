@@ -1,7 +1,7 @@
 # P-03 : rapport (Exporter et partager, petits défauts)
 
 Branche `eq/p-03`, base `416929e213` (tête finie de `eq/t18-06`, paquet 52 compris ; aucune fusion). Dernier code : `02e95f2fa5`.
-État : 17 points tentés, 2 déjà faits (verts d'emblée, test en preuve), aucun bloqué. Deux lignes voulues hors de mes fichiers : « Non pris ».
+État : 17 points tentés, 2 déjà faits (verts d'emblée, test en preuve), aucun bloqué. Deux lignes et une preuve voulues hors de mes fichiers : « Non pris ».
 
 ## Phrases d'acceptation et état
 | Défaut | Phrase | État |
@@ -51,6 +51,7 @@ fed27d77be vert: remonter la liste garde la feuille de partage (V1-170), P03Glis
    Les autres (`"p_01"`, `"p_02"`, `"p_04"` à `"p_07"`) s'ajoutent quand leurs fichiers entrent, pas avant : une zone déclarée sans ses fichiers rend `LangTest#everyLanguageHasItsCatalogAndANativeName` rouge (essayé).
    Tant qu'elle manque, les textes neufs du lot s'affichent en français dans les 13 autres langues, et les contrôles de textes manquants sont rouges.
 2. `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`, lignes 2913 et 2914 : `internal class Renamed(...)` et `internal var renamed: Renamed?` ne servent plus à rien ; à retirer (`renames` sert toujours).
+3. **Une preuve à ranger, sinon le portail compte un écart de plus.** `5f7a6ca84a` est un « vert » sans commit « rouge » : le rouge était un test ancien (`ScreenScanTest`), vu par la garde transverse. Le juge du chantier dit 1 228 pour 1 227 à la base. La preuve va dans `docs/audits/ultra/rouges-constates/`, hors de mes fichiers ; elle est à la fin de ce rapport (« Preuve à ranger »). Essayé dans une copie jetable : avec elle, 1 227.
 
 ## À savoir
 - V1-170 : la feuille de la vidéo est construite pareil et n'est pas touchée (la phrase ne parle que du partage). À trier si on veut le même confort.
@@ -67,7 +68,9 @@ fed27d77be vert: remonter la liste garde la feuille de partage (V1-170), P03Glis
 - `scripts/bench/garde-transverse.sh` entière sur `02e95f2fa5` : 48 classes de l'appli, 757 tests, vertes ; **sortie 1, une ligne rouge : langues** (`:project-model:test` : `KoreanRegisterTest`, `I18nCatalogTest`), faute de la ligne « Non pris » n° 1.
 - Avec `"p_03",` posée dans ma copie puis retirée (jamais commitée), `:project-model:test` entier sur les mêmes textes : 2 460 tests, 0 rouge.
 - Tests du lot et voisins (`*P03* *L19* *T12*Share* *Lot6UiShare* *RepRvmExport* *MyExports*`), avec cette même ligne locale : 73 tests, 0 rouge ; avant les corrections de la relecture, 5 rouges, les 5 tests neufs.
-- Self-test : @@SELF@@
+- `scripts/bench/selftest.sh` sur `b462794ec4` (même code que `02e95f2fa5`) : vert, 401 verts, 0 rouge, 168 sautés.
+- Juge du chantier (`verifie-chantier.py`) : base 1 227, branche 1 228, branche avec la preuve de « Non pris » n° 3 : 1 227.
+- Pré-vol : `petites p-03` et `rep p-03` sont refusés, car le script cherche les branches `eq/petites-p-03` et `eq/rep-p-03`. Avec `p 03`, il trouve cette branche et ses fichiers : `scripts/bench/pre-vol.sh p 03`.
 
 ## Tests
 tests: *P03*
@@ -124,3 +127,39 @@ corrige: V2-307 | gravité: mineur
 corrige: V2-411 | gravité: mineur
 corrige: V2-413 | gravité: mineur
 corrige: V2-414 | gravité: mineur
+
+## Preuve à ranger
+Commande, depuis la racine du dépôt :
+`sed -n '/^~~~diff$/,/^~~~$/p' docs/audits/ultra/p-03-rapport.md | sed '1d;$d' | git apply --index`
+La relecture dit aussi « rouge constaté » pour ce commit, comme le portail le demande.
+~~~diff
+diff --git a/docs/audits/ultra/rouges-constates/5f7a6ca84a34734c453549eef609d465bf29b8b9/TEST-com.pocketstudio.app.audit.ScreenScanTest.xml b/docs/audits/ultra/rouges-constates/5f7a6ca84a34734c453549eef609d465bf29b8b9/TEST-com.pocketstudio.app.audit.ScreenScanTest.xml
+new file mode 100644
+index 0000000000..90a73a578d
+--- /dev/null
++++ b/docs/audits/ultra/rouges-constates/5f7a6ca84a34734c453549eef609d465bf29b8b9/TEST-com.pocketstudio.app.audit.ScreenScanTest.xml
+@@ -0,0 +1,6 @@
++<testsuite name="com.pocketstudio.app.audit.ScreenScanTest" tests="1" failures="1" timestamp="2026-12-29T03:43:08.201Z"><testcase name="census[ScreenshotTest.mixerExporting]" classname="com.pocketstudio.app.audit.ScreenScanTest" time="0.245">
++    <failure message="java.lang.AssertionError: ScreenshotTest.mixerExporting: more than accepted (HELP 12 &gt; 9)" type="java.lang.AssertionError">java.lang.AssertionError: ScreenshotTest.mixerExporting: more than accepted (HELP 12 &gt; 9); fix them, or accept them with a reason in src/test/resources/audit/recensement-acceptes.tsv:
++HELP export_advanced (touchable «  »)
++HELP export_fade_Long (touchable «  »)</failure>
++  </testcase>
++  </testsuite>
+diff --git a/docs/audits/ultra/rouges-constates/5f7a6ca84a34734c453549eef609d465bf29b8b9/rouge.txt b/docs/audits/ultra/rouges-constates/5f7a6ca84a34734c453549eef609d465bf29b8b9/rouge.txt
+new file mode 100644
+index 0000000000..5c76d9758e
+--- /dev/null
++++ b/docs/audits/ultra/rouges-constates/5f7a6ca84a34734c453549eef609d465bf29b8b9/rouge.txt
+@@ -0,0 +1,3 @@
++parent: 6469a434ca71213c27b19b6a5962c9a6798ba5f1
++test: ScreenScanTest#census[ScreenshotTest.mixerExporting]
++rejoué : 2026-12-29, copie jetable détachée au parent (rouge) puis au vert (vert.xml) ; XML réduits au seul test nommé
+diff --git a/docs/audits/ultra/rouges-constates/5f7a6ca84a34734c453549eef609d465bf29b8b9/vert.xml b/docs/audits/ultra/rouges-constates/5f7a6ca84a34734c453549eef609d465bf29b8b9/vert.xml
+new file mode 100644
+index 0000000000..4436f0d2a0
+--- /dev/null
++++ b/docs/audits/ultra/rouges-constates/5f7a6ca84a34734c453549eef609d465bf29b8b9/vert.xml
+@@ -0,0 +1,2 @@
++<testsuite name="com.pocketstudio.app.audit.ScreenScanTest" tests="1" failures="0" timestamp="2026-12-29T03:45:30.829Z"><testcase name="census[ScreenshotTest.mixerExporting]" classname="com.pocketstudio.app.audit.ScreenScanTest" time="0.217" />
++  </testsuite>
+~~~

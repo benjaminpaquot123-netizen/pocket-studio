@@ -603,7 +603,7 @@ object MidiFile {
             })
         }
         val padless = content.notes.count { it.channel == DRUM_CHANNEL && padFor(it.pitch) == null }
-        return Imported(p.sanitized(), LeftOut(cut, channels.size - melodic.size, padless), landed, swing == null && (byHand != null || Swung.eighths(file.notes)))
+        return Imported(p.sanitized(), LeftOut(cut, channels.size - melodic.size, padless), landed, swing == null && (byHand != null || played?.unsure == true || Swung.eighths(file.notes)))
     }
 
     /**
@@ -675,9 +675,10 @@ object MidiFile {
 
     /**
      * How another program's file swings its sixteenths: [exact], the odd ones late by that many ticks,
-     * by the grid, every note on its place or a tick aside; else [byHand], about that late.
+     * by the grid, every note on its place or a tick aside; else [byHand], about that late;
+     * else perhaps, [unsure], too few notes telling.
      */
-    private class Swung(val exact: Int?, val byHand: Int?) {
+    private class Swung(val exact: Int?, val byHand: Int?, val unsure: Boolean = false) {
         companion object {
             private const val STEP = NoteClip.TICKS_PER_STEP
             private const val PAIR = 2 * STEP
@@ -691,9 +692,15 @@ object MidiFile {
             /** The swing of [notes]; null when they are straight, in triplets, or too few to tell. */
             fun of(notes: List<MidiNote>): Swung? {
                 val (odd, even) = split(notes)
-                if (odd.size < SWUNG_HITS) return null
+                if (odd.isEmpty()) return null
                 val mode = odd.groupingBy { it.into() - STEP }.eachCount().maxByOrNull { it.value }!!.key
-                if (mode in LEAST_LATE..MOST_LATE && isBy(mode, notes, all = true)) return if (sure(odd, even, mode)) Swung(mode, null) else null
+                if (mode in LEAST_LATE..MOST_LATE && isBy(mode, notes, all = true)) return when {
+                    sure(odd, even, mode) -> Swung(mode, null)
+                    // Later, it may be a 1/32 or a grace note.
+                    odd.size > 1 && mode < STEP / 2 - 1 -> Swung(null, null, unsure = true)
+                    else -> null
+                }
+                if (odd.size < SWUNG_HITS) return null
                 val late = odd.map { it.into() - STEP }.sorted()[odd.size / 2]
                 val straight = if (even.isEmpty()) 0 else even.map { it.into() }.sorted()[even.size / 2]
                 // Nearly two sixteenths apart, they are one group played early, a hair before its place on both sides.

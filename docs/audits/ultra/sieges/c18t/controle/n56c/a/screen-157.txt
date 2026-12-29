@@ -1,9 +1,0 @@
-Écran 157 (588x1278)
-texte « Partie à modifier » @ 230,111
-texte « A · Drop » @ 272,168
-texte « B · Intro » @ 272,240
-texte « C · Groove » @ 272,312
-icône ✓ « D · Break » @ 272,384
-texte « E · Fin » @ 272,456
-icône + « Nouvelle partie vide » @ 272,530
-icône (crayon) « Renommer » @ 272,602

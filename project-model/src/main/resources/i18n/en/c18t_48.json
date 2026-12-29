@@ -1,6 +1,0 @@
-{
-  "Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "Tap a cell: adds a note. Tap a note: removes it. Long press: its menu (velocity, copy, delete…). Drag: moves, the end: lengthens. Numbers on top: a whole bar. Bottom lane: drag to set the velocity.",
-  "Appui long : plus fort ou plus doux.": "Long press: louder or softer.",
-  "Verrou éteint : le clavier joue aussi les notes hors de la gamme.": "Lock off: the keyboard also plays notes outside the scale.",
-  "Verrou éteint : sur les autres claviers, toutes les notes jouent.": "Lock off: on the other keyboards, every note plays."
-}

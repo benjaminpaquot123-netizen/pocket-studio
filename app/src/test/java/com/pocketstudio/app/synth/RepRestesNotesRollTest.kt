@@ -352,6 +352,77 @@ class RepRestesNotesRollTest {
         assertTrue("hidden: ${said()}", "Il y avait déjà des notes ici" in said().orEmpty())
     }
 
+    /** p01a-D3: « Dupliquer » pressed twice: the second copy lands on filled bar 3 and says it as the first did; a bar's number, or the notes chosen. */
+    @Test
+    fun dupliquerTwiceOnFilledBarsSaysItTwice() {
+        fun bars(first: Int) = (0..2).flatMap { listOf(Note(it * 16 * t, 4 * t, first + it), Note((it * 16 + 8) * t, 4 * t, first + 4 + it)) }
+        clip = NoteClip(64, bars(60))
+        roll()
+        click("roll_bar_0")
+        click("sel_duplicate")
+        assertTrue("bar, once: ${said()}", said() != null)
+        compose.onNodeWithTag("said_undo").performClick()
+        idle()
+        assertEquals(null, said())
+        click("sel_duplicate")
+        click("sel_duplicate")
+        assertEquals("witness: two copies", 10, clip.notes.size)
+        assertEquals("witness: the second one in bar 3", 4, clip.notes.count { it.start / t in 32..47 })
+        val before = clip.notes
+        assertTrue("bar, twice: ${said()}", "Il y avait déjà des notes ici" in said().orEmpty())
+        compose.onNodeWithTag("said_undo").performClick()
+        idle()
+        assertEquals("only the second one is undone", before.size - 2, clip.notes.size)
+    }
+
+    /** p01a-D3: the same with the notes chosen one by one or in a frame. */
+    @Test
+    fun aPassageDuplicatedTwiceOntoNotesSaysItTwice() {
+        // Two notes over a quarter of a bar: the copies go on by the passage's own length.
+        val passage = listOf(Note(0, 2 * t, 60), Note(2 * t, 2 * t, 62))
+        clip = NoteClip(16, passage + Note(5 * t, t, 70) + Note(9 * t, t, 71))
+        roll(passage.toSet())
+        click("sel_duplicate")
+        assertTrue("once: ${said()}", said() != null)
+        click("sel_duplicate")
+        assertEquals("witness: two copies", 8, clip.notes.size)
+        assertTrue("twice: ${said()}", "Il y avait déjà des notes ici" in said().orEmpty())
+    }
+
+    /** p01a-D3: every note of a bar chosen in a frame is that bar, its silences too; a bar copied onto the same notes adds nothing: not said. */
+    @Test
+    fun aBarChosenInAFrameIsAWholeBarAndTheSameNotesAreNotSaid() {
+        val bar = listOf(Note(0, 4 * t, 60), Note(8 * t, 4 * t, 62))
+        clip = NoteClip(32, bar + Note(29 * t, 2 * t, 70))
+        roll(bar.toSet())
+        click("sel_duplicate")
+        assertEquals("witness: the copy is there", 5, clip.notes.size)
+        assertTrue("in its silence: ${said()}", "Il y avait déjà des notes ici" in said().orEmpty())
+        clip = NoteClip(32, bar + bar.map { it.copy(start = it.start + 16 * t) })
+        trackKey = 2
+        idle()
+        click("roll_bar_0")
+        click("sel_duplicate")
+        assertEquals("witness: nothing added", 4, clip.notes.size)
+        assertEquals(null, said())
+    }
+
+    /** p01a-D3: « Annuler » beside the words takes the copy back, not the arpeggio set since. */
+    @Test
+    fun annulerOfTheCopyKeepsTheArpeggioSetSince() {
+        clip = NoteClip(32, listOf(Note(0, 4 * t, 72), Note(16 * t, 4 * t, 76)))
+        roll()
+        click("roll_bar_0")
+        click("sel_duplicate")
+        val set = clip.performance.copy(strum = 6)
+        clip = clip.copy(performance = set)
+        idle()
+        compose.onNodeWithTag("said_undo").performClick()
+        idle()
+        assertEquals(2, clip.notes.size)
+        assertEquals(set, clip.performance)
+    }
+
     /** p01a-D3: the same at the longest loop: what found no place is said, and the notes under the copy too. */
     @Test
     fun aCopyCutByTheLongestLoopThatLandsOnNotesSaysBoth() {

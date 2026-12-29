@@ -1,5 +1,6 @@
 package com.pocketstudio.app.ui
 
+import com.pocketstudio.app.library.asPlaced
 import com.pocketstudio.app.report.isStorageFull
 import com.pocketstudio.app.report.forUser
 import androidx.compose.ui.text.style.TextOverflow
@@ -166,12 +167,20 @@ import com.pocketstudio.app.mixer.MixerScreen
 import com.pocketstudio.app.latency.LatencyViewModel
 import com.pocketstudio.app.recette.RecetteScreen
 import com.pocketstudio.app.recette.RecetteViewModel
+import com.pocketstudio.app.rhythm.forgetWaitingPlay
 import com.pocketstudio.app.rhythm.PadSoundUi
+import com.pocketstudio.app.rhythm.redoBarsOfTake
 import com.pocketstudio.app.rhythm.refusedPassage
 import com.pocketstudio.app.rhythm.RhythmActions
 import com.pocketstudio.app.rhythm.RhythmScreen
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.rhythm.SampleTask
+import com.pocketstudio.app.rhythm.applyAcidFavorite
+import com.pocketstudio.app.rhythm.favoritesBackWith
+import com.pocketstudio.app.rhythm.restoreSongVersionOrSay
+import com.pocketstudio.app.rhythm.soundChosenOn
+import com.pocketstudio.app.rhythm.toggleSliceMarkerIn
+import com.pocketstudio.app.rhythm.trackForMicTake
 import com.pocketstudio.app.studio.StudioScreen
 import com.pocketstudio.app.synth.SynthActions
 import com.pocketstudio.app.synth.SynthScreen
@@ -508,6 +517,12 @@ private fun leavePadLive(rhythmVm: RhythmViewModel) {
     rhythmVm.leaveLiveEndingTake()
 }
 
+/**
+ * C18T-76B, V1-150: the name a sound of the library takes on a pad: one of the app's shows in the interface's language
+ * ([com.pocketstudio.app.library.asPlaced]), one of the user's keeps its own.
+ */
+private fun libraryName(option: com.pocketstudio.app.library.SoundOption): String = option.asPlaced().name.substringBefore(" · ")
+
 /** A pad's sheet asked for by the Guide, over the page one is on (as RhythmScreen shows it over the grid). */
 @Composable
 private fun GuidePadSheet(lane: Int, simple: Boolean, rhythmVm: RhythmViewModel, libraryVm: com.pocketstudio.app.library.SoundLibraryViewModel, toLibrary: () -> Unit, close: () -> Unit) {
@@ -522,7 +537,7 @@ private fun GuidePadSheet(lane: Int, simple: Boolean, rhythmVm: RhythmViewModel,
         rhythmVm.selectPad(lane)
         rhythmVm.dismissSampleError()
         libraryVm.use(option.ref) { pcm ->
-            if (!done(pcm, option.name.substringBefore(" · "))) libraryVm.notice(tr("Un son est encore en train d'être posé ou enregistré : réessaie dans un instant."))
+            if (!done(pcm, libraryName(option))) libraryVm.notice(tr("Un son est encore en train d'être posé ou enregistré : réessaie dans un instant."))
         }
     }
     val target = alone?.target
@@ -1712,6 +1727,7 @@ fun AppRoot() {
         rhythmVm.flush()
         // Turning the phone also stops the activity: the take, the held notes and the sound go on.
         if (context.findActivity()?.isChangingConfigurations == true) return@LifecycleEventEffect
+        rhythmVm.forgetWaitingPlay()
         latencyVm.cancel()
         // A sound being tried (the line looping with the beat) stops when the app is left.
         libraryVm.stopPreview()
@@ -1903,9 +1919,7 @@ fun AppRoot() {
     val notesMicPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) rhythmVm.recordNotes() else permissionHelp = MIC_REFUSED
     }
-    val pickAudio = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) rhythmVm.importSample(uri)
-    }
+    val pickPadSound = rememberPadSoundPicker(rhythmVm)
     val pickKeyboardSound = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) rhythmVm.importTrackSound(uri)
     }
@@ -1923,7 +1937,7 @@ fun AppRoot() {
         audioPunch = null
         when {
             !granted -> { permissionHelp = MIC_REFUSED; rhythmVm.micTakeRefused() }
-            punch != null -> rhythmVm.recordPunch(punch[0], punch[1], punch[2])
+            punch != null -> rhythmVm.redoBarsOfTake(punch[0], punch[1], punch[2])
             else -> rhythmVm.recordAudio(audioRecordTrack)
         }
     }
@@ -2102,7 +2116,7 @@ fun AppRoot() {
     }
     // A take of the microphone on its track (made when there is none), the permission asked first.
     val startMicTake: () -> Unit = {
-        rhythmVm.micTakeTrack()?.let { id ->
+        rhythmVm.trackForMicTake()?.let { id ->
             if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
                 rhythmVm.recordAudio(id)
             } else {
@@ -2226,7 +2240,7 @@ fun AppRoot() {
         com.pocketstudio.app.record.SongVersionsSheet(
             versionsProject,
             com.pocketstudio.app.record.SongVersionsActions(
-                restore = { songVersionsOpen = false; rhythmVm.restoreSongVersion(it) }, drop = rhythmVm::dropSongVersion, close = { songVersionsOpen = false },
+                restore = { songVersionsOpen = false; rhythmVm.restoreSongVersionOrSay(it) }, drop = rhythmVm::dropSongVersion, close = { songVersionsOpen = false },
             ),
         )
     }
@@ -3241,7 +3255,7 @@ fun AppRoot() {
             val micMode = (tab == AppTab.Audio && audioPage == 0) || topTake != null
             // Tour 5, chantier 4 (2B): which of the two ▶ shows ■, « ▶ cette partie » (the part looped) or « ▶ le morceau ».
             val topLoopPart by rhythmVm.loopPart.collectAsStateWithLifecycle()
-            val plays = namedPlays(topTransport.playing, topLoopPart, topProject.song.isNotEmpty())
+            val plays = namedPlays(topTransport.playing, topLoopPart, topProject.song.isNotEmpty(), topRecording || topTake != null)
             Box(Modifier.onSizeChanged { topRowHeight = it.height }) {
             TopBar(
                 TopBarUi(
@@ -3539,7 +3553,7 @@ fun AppRoot() {
                         ThumbBarUi(
                             playing = thumbTransport.playing, canUndo = thumbUndo && thumbUndoable, canRedo = thumbRedo && thumbUndoable,
                             tempoBpm = thumbProject.tempoBpm.roundToInt(), redoAlways = !simple,
-                            songPlaying = namedPlays(thumbTransport.playing, thumbLoopPart, thumbProject.song.isNotEmpty()).song,
+                            songPlaying = namedPlays(thumbTransport.playing, thumbLoopPart, thumbProject.song.isNotEmpty(), thumbRecording || thumbTake != null).song,
                         ),
                         ThumbBarActions(
                             undo = { undoAndSay(rhythmVm, context, "↶ Annuler") },
@@ -3883,7 +3897,7 @@ fun AppRoot() {
                                     setSwing = rhythmVm::setSwing,
                                     undo = { undoAndSay(rhythmVm, context) },
                                     redo = rhythmVm::redo,
-                                    importSample = { pickAudio.launch(arrayOf("audio/*")) },
+                                    importSample = pickPadSound,
                                     startRecording = {
                                         if (hasMic(context)) rhythmVm.startRecording()
                                         else recordPermission.launch(Manifest.permission.RECORD_AUDIO)
@@ -3897,7 +3911,7 @@ fun AppRoot() {
                                     setSliceMode = rhythmVm::setSliceMode,
                                     setSliceSensitivity = rhythmVm::setSliceSensitivity,
                                     setSliceGrid = rhythmVm::setSliceGrid,
-                                    toggleSliceMarker = rhythmVm::toggleSliceMarker,
+                                    toggleSliceMarker = rhythmVm::toggleSliceMarkerIn,
                                     applySlices = rhythmVm::applySlices,
                                     resampleSong = rhythmVm::resampleSong,
                                     cancelResample = rhythmVm::cancelResample,
@@ -3921,7 +3935,7 @@ fun AppRoot() {
                                         padSoundOptions(lane, packsOnPhone).getOrNull(i)?.let { option ->
                                             rhythmVm.dismissSampleError()
                                             libraryVm.use(option.ref) { pcm ->
-                                                if (!rhythmVm.placeOnPad(pcm, option.name.substringBefore(" · "), oneShot = true)) {
+                                                if (!rhythmVm.placeOnPad(pcm, libraryName(option), oneShot = true)) {
                                                     libraryVm.notice(tr("Un son est encore en train d'être posé ou enregistré : réessaie dans un instant."))
                                                 }
                                             }
@@ -3931,7 +3945,7 @@ fun AppRoot() {
                                         padSoundOptions(lane, packsOnPhone).getOrNull(i)?.let { option ->
                                             rhythmVm.dismissSampleError()
                                             libraryVm.use(option.ref) { pcm ->
-                                                if (!rhythmVm.addPadLayer(lane, pcm, option.name.substringBefore(" · "))) {
+                                                if (!rhythmVm.addPadLayer(lane, pcm, libraryName(option))) {
                                                     libraryVm.notice(tr("Un son est encore en train d'être posé ou enregistré : réessaie dans un instant."))
                                                 }
                                             }
@@ -3970,6 +3984,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                             WithLive(liveState) { live ->
                                                         AcidScreen(
                                 modifier = partModifier,
+                                stepsPerBar = project.stepsPerBar,
                                 simple = simple,
                                 record = {
                                     com.pocketstudio.app.record.RecordBar(
@@ -3983,7 +3998,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                 acid = project.acid,
                                 playing = transport.playing,
                                 currentStep = heardStep(rhythmVm, live, com.pocketstudio.model.LiveSlots.ACID),
-                                selected = selected,
+                                selected = com.pocketstudio.app.rhythm.stepOnLine(selected, project.acid),
                                 actions = AcidActions(
                                     togglePlay = rhythmVm::togglePlay,
                                     generate = rhythmVm::generateAcid,
@@ -4100,13 +4115,13 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                     open = rhythmVm::openLibrary,
                                     download = rhythmVm::downloadLibrary,
                                     cancel = rhythmVm::cancelLibraryDownload,
-                                    select = rhythmVm::selectInstrument,
+                                    select = { rhythmVm.selectInstrument(it); rhythmVm.soundChosenOn(rhythmVm.selectedTrack.value) },
                                     bankId = bankId,
                                     selectBank = rhythmVm::selectBank,
                                     loadKit = rhythmVm::loadKit,
                                     synthEngine = project.synthEngine,
                                     plaits = project.plaits,
-                                    selectEngine = rhythmVm::selectSynthEngine,
+                                    selectEngine = { rhythmVm.selectSynthEngine(it); rhythmVm.soundChosenOn(rhythmVm.selectedTrack.value) },
                                     setPlaitsModel = rhythmVm::setPlaitsModel,
                                     setPlaitsParam = rhythmVm::setPlaitsParam,
                                     sampled = project.sampled,
@@ -4556,7 +4571,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                         realign = rhythmVm::realignTake,
                                         punch = { id, from, to ->
                                             if (rhythmVm.refusedPassage(id)) { /* said on screen */ } else if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-                                                rhythmVm.recordPunch(id, from, to)
+                                                rhythmVm.redoBarsOfTake(id, from, to)
                                             } else {
                                                 audioPunch = "$id,$from,$to"
                                                 audioMicPermission.launch(Manifest.permission.RECORD_AUDIO)
@@ -4822,7 +4837,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                         ),
                                         com.pocketstudio.app.midi.LearnUi(
                                             mappings = project.midiMap.map { it.controller to controlLabel(it.target, project, strips) },
-                                            targets = learnTargets(project, strips).map { controlLabel(it, project, strips) to it },
+                                            targets = learnTargets(project, strips, rhythmVm.selectedTrack.collectAsStateWithLifecycle().value).map { controlLabel(it, project, strips) to it },
                                             waiting = learning?.let { controlLabel(it, project, strips) },
                                             learn = { rhythmVm.learn(it as? com.pocketstudio.model.AutoTarget) },
                                             remove = rhythmVm::removeMapping,
@@ -4949,7 +4964,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
         NoticePlace(overStage = showLive || showPadLive, bottomBarPx = bottomBarPx, takes = rhythmVm.take, spots = spots, asks = asks) {
             NoticeDialog(
                 text = text,
-                undoFavorite = rhythmVm.canUndoFavoriteDelete,
+                undoFavorite = rhythmVm.favoritesBackWith(notice),
                 lengthen = noticeLengthen == text,
                 onClose = {
                     pastEndSong?.let { if (it !in pastEndClosed) pastEndClosed = pastEndClosed + it }
@@ -5358,11 +5373,16 @@ internal fun heardPeaks(ov: com.pocketstudio.app.rhythm.StemOverview, stem: Int,
     return if (first >= all.size) null else all.copyOfRange(first, all.size)
 }
 
-/** Settings a MIDI knob can move: the instrument's sound, live effects, tempo, then the mixer. */
-fun learnTargets(p: Project, strips: List<com.pocketstudio.app.mixer.StripInfo>): List<com.pocketstudio.model.AutoTarget> {
+/**
+ * Settings a MIDI knob can move: the instrument's sound, live effects, tempo, then the mixer. C18T-76B: a model [track]
+ * plays that does not hear « Déclin » nor « Couleur » is not offered them, as on its page of knobs ([KnobPages]).
+ */
+fun learnTargets(p: Project, strips: List<com.pocketstudio.app.mixer.StripInfo>, track: Int): List<com.pocketstudio.model.AutoTarget> {
     val t = com.pocketstudio.model.MidiMapping
+    val heard = if (p.track(track).engine != 1) null else com.pocketstudio.app.midi.KnobPages.slots(com.pocketstudio.app.midi.KnobScreen.Synthe, p, track, strips)
+        .map { it.target.target }.filter { it.kind == com.pocketstudio.model.AutoTarget.PLAITS }.map { it.param }
     return com.pocketstudio.app.synth.SYNTH_LABELS.map { (index, _) -> com.pocketstudio.model.AutoTarget(t.SYNTH, param = index) } +
-        (1..com.pocketstudio.model.PlaitsPatch.PARAMS.size).map { com.pocketstudio.model.AutoTarget(t.PLAITS, param = it) } +
+        (1..com.pocketstudio.model.PlaitsPatch.PARAMS.size).filter { heard == null || it in heard }.map { com.pocketstudio.model.AutoTarget(t.PLAITS, param = it) } +
         listOf(0, 1).map { com.pocketstudio.model.AutoTarget(t.PERFORMANCE, param = it) } +
         com.pocketstudio.model.AutoTarget(t.TEMPO) +
         com.pocketstudio.app.mixer.automationTargets(p.mixer.channels, p.mixer.master, strips)
@@ -5416,7 +5436,7 @@ fun liveActionsOf(
     openTempo = openTempo,
     togglePlay = togglePlay,
     setQuantum = vm::setLiveQuantum,
-    restoreVersion = vm::restoreSongVersion,
+    restoreVersion = { vm.restoreSongVersionOrSay(it) },
     dropVersion = vm::dropSongVersion,
     noteOn = vm::liveNoteOn,
     noteOff = vm::liveNoteOff,
@@ -5556,7 +5576,7 @@ internal fun LivePadsRoute(
     if (versionsOpen) {
         com.pocketstudio.app.record.SongVersionsSheet(
             ui.project,
-            com.pocketstudio.app.record.SongVersionsActions(restore = { versionsOpen = false; vm.restoreSongVersion(it) }, drop = vm::dropSongVersion, close = { versionsOpen = false }),
+            com.pocketstudio.app.record.SongVersionsActions(restore = { versionsOpen = false; vm.restoreSongVersionOrSay(it) }, drop = vm::dropSongVersion, close = { versionsOpen = false }),
         )
     }
 }
@@ -5787,24 +5807,24 @@ private fun trackSoundBrowser(vm: RhythmViewModel, project: com.pocketstudio.mod
         SoundBrowserUi(
             SoundCategories.PLAITS, SoundLibrary.PLAITS, favorites.plaits,
             current = (SoundLibrary.PLAITS + favorites.plaits).firstOrNull { it.sound == project.plaits.copy(level = it.sound.level, gain = it.sound.gain) }?.name,
-            pick = { vm.applyPlaits(SoundLibrary.PLAITS[it].sound.copy(level = project.plaits.level), SoundLibrary.PLAITS[it].name); afterPick() },
+            pick = { vm.applyPlaits(SoundLibrary.PLAITS[it].sound.copy(level = project.plaits.level), SoundLibrary.PLAITS[it].name); vm.soundChosenOn(vm.selectedTrack.value); afterPick() },
             // Round 1, n° 35: a kept sound comes back with its effects, named, renamed, never kept twice.
             pickFavorite = { vm.applyPlaitsFavorite(it); afterPick() },
             deleteFavorite = vm::deletePlaitsFavorite,
-            random = vm::randomPlaits,
+            random = { vm.randomPlaits(); vm.soundChosenOn(vm.selectedTrack.value) },
             save = { vm.savePlaitsFavorite() },
             tag = "plaits_sounds",
             family = track?.let { com.pocketstudio.app.sounds.familyOfTrack(it) },
             describe = { (it.sound as? PlaitsPatch)?.let(SoundLooks::describe) },
             saveNamed = { vm.savePlaitsFavorite(it) }, nextName = com.pocketstudio.model.Favorites.nextName(favorites.plaits.map { it.name }),
-            keptAs = vm.keptPlaitsName(), rename = vm::renamePlaitsFavorite,
+            keptAs = vm.keptPlaitsName(), rename = vm::renamePlaitsFavorite, owner = track?.id,
         )
     } else {
         SoundBrowserUi(
             SoundCategories.SYNTH, SoundLibrary.SYNTH, favorites.synth,
             // T17-95: a real instrument, a sample or the 808 plays: the synth's patch under it (its fallback) is not ticked.
             current = if (project.synthEngine == com.pocketstudio.model.InstrumentTrack.ENGINE_SYNTH && project.instrument == null)
-                SoundLibrary.synthNameOf(project.synth, SoundLibrary.SYNTH + favorites.synth) else null,
+                SoundLibrary.synthShown(project.synth, favorites.synth) else null,
             pick = { vm.applySynthPreset(SoundLibrary.SYNTH[it].sound, name = SoundLibrary.SYNTH[it].name); afterPick() },
             pickFavorite = { vm.applySynthFavorite(it); afterPick() },
             deleteFavorite = vm::deleteSynthFavorite,
@@ -5815,7 +5835,7 @@ private fun trackSoundBrowser(vm: RhythmViewModel, project: com.pocketstudio.mod
             // Lot C10 (SONS-47): « Piste 2 » (its name says no family) opens on its notes' family, never the basses.
             family = track?.let { com.pocketstudio.app.sounds.familyOfTrack(it) },
             saveNamed = { vm.saveSynthFavorite(it) }, nextName = com.pocketstudio.model.Favorites.nextName(favorites.synth.map { it.name }),
-            keptAs = vm.keptSynthName(), rename = vm::renameSynthFavorite,
+            keptAs = vm.keptSynthName(), rename = vm::renameSynthFavorite, owner = track?.id,
         )
     }
 
@@ -5851,13 +5871,14 @@ internal fun realInstrumentsUi(
         pick = { e ->
             libraryVm.stopPreview()
             vm.useMultiInstrument(e.pack, e.name, e.fallback, track)
+            vm.soundChosenOn(track)
             // Lot 81: a frozen track keeps its sound (the note says why): nothing is downloaded for it.
             val taken = vm.project.value.track(track).let { it.engine == com.pocketstudio.model.InstrumentTrack.ENGINE_MULTI && it.multi.pack == e.pack }
             if (taken && packs.installed.none { it.id == e.pack }) libraryVm.downloadPack(e.pack) else close()
         },
         preview = { libraryVm.preview(com.pocketstudio.app.library.SoundRef.Instrument(it.pack)) },
         cancel = { libraryVm.cancelDownload(it.pack) },
-        use808 = { libraryVm.stopPreview(); vm.use808(track); close() },
+        use808 = { libraryVm.stopPreview(); vm.use808(track); vm.soundChosenOn(track); close() },
         is808 = t.engine == com.pocketstudio.model.InstrumentTrack.ENGINE_808,
         // C18T-56, V1-055: a ▶ or a download that fails is said here.
         message = packs.message,
@@ -5905,7 +5926,7 @@ private fun acidSoundBrowser(vm: RhythmViewModel, project: Project, favorites: c
     }?.name,
     // Tuning stays; the volume is the sound's calibrated one unless the user set their own.
     pick = { vm.applyAcidSound(SoundLibrary.withAcidPreset(SoundLibrary.ACID[it].sound, project.acid.sound)); afterPick() },
-    pickFavorite = { vm.applyAcidSound(favorites.acid[it].sound); afterPick() },
+    pickFavorite = { vm.applyAcidFavorite(it); afterPick() },
     deleteFavorite = vm::deleteAcidFavorite,
     random = vm::randomAcid,
     save = { vm.saveAcidFavorite() },
@@ -5948,7 +5969,7 @@ internal fun AcidSoundSheet(vm: RhythmViewModel, close: () -> Unit) {
 @Composable
 private fun FavoriteRemoved(vm: RhythmViewModel) {
     val notice by vm.notice.collectAsStateWithLifecycle()
-    val text = notice?.takeIf { vm.canUndoFavoriteDelete } ?: return
+    val text = notice?.takeIf(vm::favoritesBackWith) ?: return
     Row(Modifier.fillMaxWidth().background(Neon.SurfaceHigh).padding(start = 16.dp, end = 8.dp).testTag("sheet_favorite_removed"), verticalAlignment = Alignment.CenterVertically) {
         Text(text, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.weight(1f).padding(vertical = 8.dp))
         TextButton(onClick = vm::undoFavoriteDelete, modifier = Modifier.testTag("sheet_favorite_undo")) { Text(tr("Annuler"), color = Neon.TextPrimary) }
@@ -6110,10 +6131,7 @@ private fun KeptSynthSounds(vm: RhythmViewModel, track: String, done: () -> Unit
             }
         }
         kept.acid.forEachIndexed { i, s ->
-            row(s.name, acid, "library_kept_acid_$i") {
-                vm.applyAcidSound(s.sound)
-                Toast.makeText(context, tr("Nouveau son : %s", s.name), Toast.LENGTH_SHORT).show()
-            }
+            row(s.name, acid, "library_kept_acid_$i") { vm.applyAcidFavorite(i) }
         }
     }
 }
@@ -6256,9 +6274,9 @@ private const val PILL_ROOM_DP = 240f
 /** Which named ▶ shows ■ (tour 5, chantier 4): [part] « ▶ cette partie », [song] « ▶ le morceau ». */
 internal data class NamedPlays(val part: Boolean, val song: Boolean)
 
-/** Playing, the part looped ([loopPart]) or the song; without a song, the part is all there is to play: both show ■. */
-internal fun namedPlays(playing: Boolean, loopPart: Boolean, hasSong: Boolean) =
-    NamedPlays(part = playing && (loopPart || !hasSong), song = playing && (!loopPart || !hasSong))
+/** Playing, the part looped ([loopPart]) or the song; without a song, the part is all there is to play: both show ■; so do both during a take ([takeOn]), which either stops. */
+internal fun namedPlays(playing: Boolean, loopPart: Boolean, hasSong: Boolean, takeOn: Boolean = false) =
+    NamedPlays(part = playing && (loopPart || !hasSong || takeOn), song = playing && (!loopPart || !hasSong || takeOn))
 
 /** The thumb's bar is shown: the screen (dp as the interface draws them, whatever the text's size) tall enough for a page above it. */
 internal fun thumbBarFits(screenHeightDp: Int): Boolean = screenHeightDp >= THUMB_BAR_MIN_HEIGHT_DP
@@ -6462,7 +6480,7 @@ private fun LivePadSoundPick(
         now?.let { n ->
             (com.pocketstudio.app.library.libraryChoices(kind, packsUi.installed, styleId).flatMap { it.options } +
                 mine.map { com.pocketstudio.app.library.SoundOption(com.pocketstudio.app.library.SoundRef.Mine(it.id), it.name) })
-                .firstOrNull { o -> o.name.substringBefore(" · ") == n || o.name == n }?.ref
+                .firstOrNull { o -> libraryName(o) == n || o.name.substringBefore(" · ") == n || o.name == n }?.ref
         }
     }
     ScaledDialog(onDismissRequest = close, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
@@ -6512,7 +6530,7 @@ private fun LivePadSoundPick(
                                 libraryVm.markUsed(option.ref)
                                 libraryVm.use(option.ref) { pcm ->
                                     val own = (option.ref as? com.pocketstudio.app.library.SoundRef.Mine)?.let { r -> mySounds.firstOrNull { it.id == r.id } }
-                                    val name = own?.name ?: option.name.substringBefore(" · ")
+                                    val name = own?.name ?: libraryName(option)
                                     val hit = com.pocketstudio.model.AutoTempo.isHit(
                                         option.ref is com.pocketstudio.app.library.SoundRef.Kit || option.ref is com.pocketstudio.app.library.SoundRef.Party,
                                         own?.kind ?: (option.ref as? com.pocketstudio.app.library.SoundRef.Pack)?.sound?.kind,
@@ -6599,3 +6617,19 @@ private fun copyPart(vm: RhythmViewModel, keep: (Int, Int) -> Unit, copy: () -> 
 
 /** A reveal of the tuto's step: compared by identity, so the same list asked twice is two asks. */
 private class RevealAsk(val ids: List<String>)
+
+/**
+ * « Importer un son » on the pad selected: opens the phone's files. The pad waits on screen for its file (C18-rythme-461):
+ * Android may close the app meanwhile, and the pad selected is then the first one again.
+ */
+@Composable
+private fun rememberPadSoundPicker(vm: RhythmViewModel): () -> Unit {
+    var pad by rememberSaveable { mutableIntStateOf(-1) }
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            if (pad >= 0 && pad != vm.transport.value.selectedPad) vm.selectPad(pad)
+            vm.importSample(uri)
+        }
+    }
+    return { pad = vm.transport.value.selectedPad; pick.launch(arrayOf("audio/*")) }
+}

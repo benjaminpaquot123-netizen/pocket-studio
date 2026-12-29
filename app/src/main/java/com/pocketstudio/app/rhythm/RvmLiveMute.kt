@@ -5,6 +5,7 @@ import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.LiveSlots
+import com.pocketstudio.model.Mixer
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.i18n.tr
 import kotlinx.coroutines.flow.map
@@ -18,9 +19,18 @@ import kotlinx.coroutines.flow.map
  */
 internal fun RhythmViewModel.liveCutElsewhereBody(p: Project): Set<String> = (0 until LiveSlots.COUNT).mapNotNullTo(HashSet()) { slot ->
     val key = LiveSlots.key(slot)
-    val strip = liveChannel(key)?.let { p.mixer.channels.getOrNull(it) }?.mute == true
+    val strip = liveChannel(key)?.let { p.mixer.channels.getOrNull(it)?.mute == true || silencedBySolo(p, it) } == true
     val parts = slot == LiveSlots.REMIX && p.remix.setId != null && p.remix.stems.isNotEmpty() && p.remix.stems.all { it.mute }
     key.takeIf { strip || parts }
+}
+
+/** C18-live-25: strip [ch] silent because others are alone (the engine's rule, Mixer.cpp updateTargets: a soloed pad keeps the drums' strip on). */
+private fun silencedBySolo(p: Project, ch: Int): Boolean {
+    val channels = p.mixer.channels
+    if (channels.getOrNull(ch)?.solo != false) return false
+    val pads = channels.indices.any { Mixer.isPad(it) && channels[it].solo }
+    if (ch == 0 && pads) return false
+    return pads || channels.indices.any { !Mixer.isPad(it) && it != Mixer.MASTER && channels[it].solo }
 }
 
 /** M: track [key] silent at once, or heard again (not written in the project). */
@@ -37,14 +47,18 @@ internal fun RhythmViewModel.soundBackFromMix(key: String) {
     val ch = liveChannel(key) ?: return
     val before = project.value
     val strip = before.mixer.channels.getOrNull(ch)?.mute == true
+    // Silent because others are alone: those are no longer, as « Solo actif : tout désactiver ».
+    val solos = if (silencedBySolo(before, ch)) before.mixer.channels.indices.filter { before.mixer.channels[it].solo } else emptyList()
     val parts = LiveSlots.of(key) == LiveSlots.REMIX && before.remix.stems.all { it.mute }
     session.edit { p ->
         var q = p
         if (strip) q = q.copy(mixer = q.mixer.copy(channels = q.mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(mute = false) else c }))
+        if (solos.isNotEmpty()) q = q.copy(mixer = q.mixer.copy(channels = q.mixer.channels.map { if (it.solo) it.copy(solo = false) else it }))
         if (parts) q = q.copy(remix = q.remix.copy(stems = q.remix.stems.map { it.copy(mute = false) }))
         q
     }
     if (strip) pushStrip(ch, before.mixer.channels[ch])
+    solos.forEach { pushStrip(it, before.mixer.channels[it]) }
     if (parts) pushRemix()
     val name = if (LiveSlots.of(key) == LiveSlots.REMIX) before.remix.name.ifBlank { tr("Remix") } else liveColumnName(before, key)
     _notice.value = tr("« %s » était coupé dans Mix : il joue de nouveau.", name)

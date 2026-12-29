@@ -13,7 +13,7 @@ import com.pocketstudio.model.i18n.tr
 internal fun RhythmViewModel.liveFromDrumPadBody(pad: Int, drumPad: Int) {
     val s = project.value.drums.lanes.getOrNull(drumPad)?.sample ?: return
     val seconds = padSamples.info.value[s.file]?.seconds ?: 0.0
-    session.edit { p -> p.copy(live = p.live.with(pad, LiveClip(s.file, s.name, LivePads.beatsFor(seconds, p.tempoBpm)).onPadOf(p.live.at(pad)))) }
+    session.edit { p -> p.copy(live = p.live.with(pad, LiveClip(s.file, s.name, LivePads.beatsFor(seconds, p.tempoBpm, p.beatsPerBar)).onPadOf(p.live.at(pad)))) }
     pushLive()
 }
 

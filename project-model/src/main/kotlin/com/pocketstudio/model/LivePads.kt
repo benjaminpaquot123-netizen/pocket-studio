@@ -147,11 +147,16 @@ data class LivePads(
         /** Loop lengths offered, in beats (1 beat, 2 beats, then bars). */
         val BEATS = listOf(1, 2, 4, 8, 16, 32)
 
-        /** The loop length closest to a sound of [seconds] at [bpm]: a kick gives 1 beat, a 2-bar loop 8. */
-        fun beatsFor(seconds: Double, bpm: Double): Int {
+        /** [BEATS] in bars of [beatsPerBar]: 1 beat, 2 beats, then 1, 2, 4 and 8 bars (at most [MAX_BEATS]). */
+        fun beatsIn(beatsPerBar: Int): List<Int> =
+            if (beatsPerBar == 4) BEATS
+            else (listOf(1, 2) + listOf(1, 2, 4, 8).map { it * beatsPerBar }).filter { it in 1..MAX_BEATS }.distinct()
+
+        /** The loop length closest to a sound of [seconds] at [bpm], in bars of [beatsPerBar]: a kick gives 1 beat, a 2-bar loop 8 in 4/4. */
+        fun beatsFor(seconds: Double, bpm: Double, beatsPerBar: Int = 4): Int {
             val exact = seconds * bpm / 60.0
             if (!exact.isFinite() || exact <= 1.0) return 1
-            return BEATS.minBy { abs(ln(it / exact)) }
+            return beatsIn(beatsPerBar).minBy { abs(ln(it / exact)) }
         }
     }
 }

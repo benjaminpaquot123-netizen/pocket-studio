@@ -212,6 +212,16 @@ private fun RhythmViewModel.takeNotesIn(where: Pair<Int, Int>, clip: NoteClip): 
         val same = listOf(a.playedStart == b.playedStart, a.pitch == b.pitch, a.velocity == b.velocity).count { it }
         return if (a.length == b.length) (same + 1).takeIf { same >= 1 } ?: 0 else same.takeIf { it == 3 } ?: 0
     }
+    // C18-remix-45: changed where it is (its strength, its length): the one played there, the others it was made with as they were.
+    missing.entries.toList().forEach { (kept, own) ->
+        val i = fresh.firstOrNull { clip.notes[it].let { n -> n.start == kept.start && n.pitch == kept.pitch && n.played == kept.played && alike(kept, n) > 0 } } ?: return@forEach
+        val now = clip.notes[i]
+        val stood = own.firstOrNull { it.playedStart == kept.playedStart && it.velocity == kept.velocity } ?: own.first()
+        coveredBy(own).takeIf { it.isNotEmpty() }?.let { covered[this]?.put(now, it) }
+        found[i] = listOf(now) + own.filterNot { it === stood }
+        fresh -= i
+        missing -= kept
+    }
     // C18-remix-45: each note of the take on its own (put apart again by ↶), or those of one place as the one they made there.
     val wanted = missing.entries.flatMap { (kept, own) -> own.map { it to kept } + if (own.size > 1) listOf(kept to kept) else emptyList() }
     val pairs = wanted.indices.flatMap { m -> fresh.map { i -> Triple(m, i, alike(wanted[m].first, clip.notes[i])) } }.filter { it.third > 0 }
@@ -333,7 +343,7 @@ internal fun RhythmViewModel.redoTakeBody() {
         }
         val into = if (hasTrack(takeTrack)) takeTrack else track
         if (ui.source == com.pocketstudio.app.record.TakeSource.KEYS && refusedFrozen(into, tr("Piste gelée : « Dégeler » pour modifier ses notes."))) return
-    }
+    } else if (takeOnFrozen()) return  // N-23-1: « Enlever » would take the notes out from under the frozen sound
     removeTake()
     _noteTake.value = null
     // C18-remix-84: on the take's own track, even if another one was chosen since.

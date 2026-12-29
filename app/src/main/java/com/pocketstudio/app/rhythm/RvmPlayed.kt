@@ -70,6 +70,8 @@ private fun RhythmViewModel.loopLine(slot: Int): Double {
 internal fun RhythmViewModel.playedNoteOn(id: Int, pitch: Int, velocity: Float) {
     // Struck again while the pedal held it: the one before ends here.
     pedalUp { it == liveKey(id, pitch) }
+    // Another chord's key for the same note of the take: that one ends here, by the time it was pressed.
+    if (heldNotes[pitch]?.track == id) writeNoteOff(pitch)
     played.downAt[pitch and 127] = playedClock()  // how long it is held, for a take too
     if (takenElsewhere()) return
     played.noteOn(id, pitch, velocity, playedClock(), loopLine(LiveSlots.INST + id))

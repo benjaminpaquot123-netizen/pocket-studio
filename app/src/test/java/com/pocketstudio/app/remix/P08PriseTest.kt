@@ -310,7 +310,7 @@ class P08PriseTest {
     fun asPlayedAfterItsStrengthChangedBringsBackTheNoteCovered() {
         val old = Note(4 * NoteClip.TICKS_PER_STEP, 24, 60)
         val vm = vm { it.copy(synthNotes = it.synthNotes.copy(notes = listOf(old))) }
-        vm.take { vm.key(3.4, 3.9) }
+        vm.take { vm.key(3.5, 3.9) }
         val before = vm.melody.size
         vm.takeInTime(1f)
         assertEquals("covered", before - 1, vm.melody.size)
@@ -319,5 +319,21 @@ class P08PriseTest {
         vm.takeAsPlayed()
         assertTrue("${vm.melody}", old in vm.melody)
         assertEquals(before, vm.melody.size)
+    }
+
+    /** N-23-1: « Enlever », for what « Garder » put on a track frozen since. */
+    @Test
+    fun whatWasKeptOnATrackFrozenSinceIsNotTakenAway() {
+        val vm = vm { it.copy(tracks = listOf(InstrumentTrack(1, "Basse")), song = listOf(SongPart(0))) }
+        vm.selectTrack(1)
+        vm.key(1.0, 2.0)
+        vm.keepPlayed()
+        val notes = vm.project.value.track(1).notes
+        assertEquals("kept", 1, notes.notes.size)
+        vm.session.edit { p -> Freeze.frozen(p, 1, "p08.wav", 2.0, "Basse gelée")!! }
+        vm.redoTake()
+        assertEquals(tr("Piste gelée : « Dégeler » pour modifier ses notes."), vm.notice.value)
+        assertEquals(notes, vm.project.value.track(1).notes)
+        assertTrue("the card stays", vm.noteTake.value != null)
     }
 }

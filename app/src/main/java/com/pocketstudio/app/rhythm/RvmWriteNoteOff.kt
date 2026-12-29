@@ -10,6 +10,7 @@ import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.sceneView
 import com.pocketstudio.model.track
 import com.pocketstudio.model.withTrack
+import kotlin.math.roundToInt
 
 // End of a recorded note. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
@@ -29,10 +30,13 @@ internal fun RhythmViewModel.writeNoteOff(pitch: Int) {
     val step = NoteClip.TICKS_PER_STEP
     // Released after a part change into another scene: held to its loop's end.
     val up = recordAt(LiveSlots.INST + id) { clipTicks(id, it) }
-    val end = up?.let { (s, t) -> if (s == scene) t else ticks } ?: start + step
+    // ■ with the key still down: no place any more, but how long it was held is known.
+    val atStop = played.heldBefore[pitch].takeIf { up == null && it > 0.0 }?.let { (it * step).roundToInt().coerceIn(1, ticks) }
+    val end = up?.let { (s, t) -> if (s == scene) t else ticks } ?: (start + (atStop ?: step))
     // C18-remix-46: held a whole turn of the loop or more: the place alone would only give what is past it.
-    val turned = up?.first == scene && playedClock() - played.downAt[pitch] >= ticks.toDouble() / step
+    val turned = atStop == ticks || up?.first == scene && playedClock() - played.downAt[pitch] >= ticks.toDouble() / step
     played.downAt[pitch] = Double.NaN
+    played.heldBefore[pitch] = Double.NaN
     // Kept where it was played (« Remettre en rythme » puts it on the sixteenths afterwards,
     // without losing that); the length too (at least half a sixteenth). The same key played
     // again on a later pass of the loop (within half a sixteenth) replaces the one before.

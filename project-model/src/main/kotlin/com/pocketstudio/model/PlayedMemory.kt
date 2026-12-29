@@ -35,6 +35,9 @@ class PlayedMemory(val capacity: Int = 2048) {
     /** Where each key was last pressed, on the clock of [epoch] (NaN: not on this one, or its note is written). */
     val downAt = DoubleArray(128) { Double.NaN }
 
+    /** How long each key still down when the clock last changed had been held by then (NaN: it was up, or nobody knows). */
+    val heldBefore = DoubleArray(128) { Double.NaN }
+
     /** What was played on tracks that are gone, by the track itself (its number may come back on another one). */
     private class Aside(val owner: Any, val events: List<Event>)
     private class Event(val pitch: Int, val velocity: Float, val start: Double, val end: Double, val line: Double, val epoch: Int, val playing: Boolean)
@@ -52,6 +55,7 @@ class PlayedMemory(val capacity: Int = 2048) {
     fun newEpoch(playing: Boolean, at: Double = Double.NaN) {
         epoch++
         epochPlaying = playing
+        for (i in downAt.indices) heldBefore[i] = at - downAt[i]
         downAt.fill(Double.NaN)
         // Keys held across the change end there (their end is unknown on the new clock).
         for (i in 0 until count) {

@@ -33,8 +33,8 @@ corrige: p01a-D13 | gravité: mineur
 7. V2-159, « Mon tuto est fini : je touche le chapitre 1 et je revois ses étapes. » Il se rouvre à lire, consigne par consigne. Ouvrir un tuto fini montre toujours la carte de fin.
 8. V2-104, « Je vois les pointillés sur la note que la consigne nomme ». Dix consignes de sept tutos nommaient la bonne note une octave trop haut ; corrigées dans toutes les langues. La musique ne change pas.
 9. V2-098, « Je touche « Plus tard » et je retrouve la carte du kit là où le tuto l'annonce ». Elle revient juste après l'étape qui l'annonce ; si les cases à remplir ne lui laissent pas la place, à la première étape qui la montre vraiment (en boom bap Pro, `snare_late`). Le premier siège avait montré qu'elle ne revenait pas là : réparé ; le dernier siège debout la voit à l'étape 5 (écrans 54 à 61). Reste : voir « Restes ».
-10. V2-097, « Je quitte le tuto et l'onglet « Acid 303 » reste là, ou un mot me dit où le retrouver ». Un mot, en quittant : « L'Acid 303 t'attend dans « … » : touche « + Piste », puis « Acid 303 ». »
-11. p01a-D13, « La ligne « Mesure » se lit en entier. » Les définitions sont entières, ou repliées derrière « Lire la suite », jamais coupées.
+10. V2-097, « Je quitte le tuto et l'onglet « Acid 303 » reste là, ou un mot me dit où le retrouver ». Un mot, tant que le tuto quitté est à reprendre et que la 303 est vide : « L'Acid 303 t'attend dans « … » : touche « + Piste », puis « Acid 303 ». »
+11. p01a-D13, « La ligne « Mesure » se lit en entier. » Les définitions sont entières, ou repliées derrière « Lire la suite » (toujours là quand elles sont repliées), jamais coupées.
 
 Trouvés par les premiers sièges de contrôle et réparés dans le lot, rouge puis vert :
 
@@ -45,9 +45,18 @@ Trouvés par les premiers sièges de contrôle et réparés dans le lot, rouge p
 Trouvés par les seconds sièges (sur 8bd77d5884) et réparés dans le lot, rouge puis vert :
 
 - G2 (grave) : téléphone couché, chapitre « Le mix », le curseur « Accords » que la consigne nomme restait sous le panneau. La page descend seule jusqu'à lui, et le doigt de « Montre-moi » glisse sur lui.
-- Mix : « Accords » baissé, la consigne le demandait encore. Elle passe au volume suivant.
+- Mix : « Accords » baissé, la consigne le demandait encore. Elle passe au volume suivant, et « Y aller » y emmène ; la page ne bouge pas seule.
 - Téléphone couché, « Montre-moi » de la basse : les mesures 2 à 4 s'écrivaient hors de vue. Le piano roll suit la mesure qui s'écrit, puis revient où il était.
 - Téléphone couché, « Le mix » ouvert dans un morceau vide : trois étages de boutons chassaient la consigne. Ils tiennent sur une rangée.
+
+Trouvés par la première relecture neuve (sur fc946d09fd : 0 bloquant, 0 grave, 3 moyens, 10 mineurs) et réparés dans le lot, rouge puis vert :
+
+- Mix : la consigne passée au volume suivant tirait la page sous le doigt, et ramenait au Mix quand on était parti ailleurs. Seule la consigne avance.
+- Mix : la page défilée par l'utilisateur revenait à chaque changement de hauteur du panneau. Elle reste où il l'a mise.
+- Tuto fini relu, puis passé à l'autre niveau pas fini : il restait « à relire ». Il redevient un tuto à faire.
+- Définitions repliées et consigne entière : plus de bouton pour les lire. « Lire la suite » reste.
+- Mix simple, volume d'un pad (« Clap ») : son curseur n'était pas trouvé. Il l'est.
+- Sans test propre : téléphone debout mais court compté couché ; curseur plus haut que la place ; notes du morceau relues à chaque cran d'un curseur.
 
 ## Chemins
 
@@ -75,6 +84,11 @@ chemin: tuto couché, mix, curseur nommé, avec la barre des retours | test: T18
 chemin: tuto couché, mix, curseur nommé, « Montre-moi » | test: T1814PaysageTest#theFingerSlidesOnTheFader
 chemin: tuto couché, mix, avec la barre des retours | test: T1814PaysageTest#theFingerSlidesOnTheFaderOverTheFeedbackStrip
 chemin: tuto couché, mix, volume suivant | test: T1814PaysageTest#theLineGoesOnToTheNextVolume
+chemin: tuto couché, mix, page après le volume suivant | test: T1814PaysageTest#theLineGoingOnLeavesThePageWhereItIs
+chemin: tuto couché, autre onglet après le volume | test: T1814PaysageTest#theLineGoingOnDoesNotBringTheMixBack
+chemin: tuto couché, mix, page bougée par l'utilisateur | test: T1814PaysageTest#thePageMovedByTheUserStaysWhenThePanelChanges
+chemin: tuto couché, Mix simple, volume d'un pad | test: T1814PaysageTest#thePadsVolumeIsOverTheFoldedPanel
+chemin: tuto fini, l'autre niveau pas fini | test: T1814RelireTest#anotherLevelNotFinishedIsNotReadAgain
 chemin: tuto couché, « Montre-moi », mesures de la basse | test: T1814PaysageTest#theBarWrittenIsInSight
 chemin: tuto couché, « Poser ce qui manque » | test: T1814PaysageTest#whatIsMissingLeavesRoomForTheInstruction
 chemin: tuto couché, « Poser ce qui manque », avec la barre des retours | test: T1814PaysageTest#whatIsMissingLeavesRoomForTheInstructionOverTheFeedbackStrip
@@ -149,6 +163,12 @@ Dans ce que le lot a touché :
 - V2-098 : chapitre 2 rouvert par « Chapitres », la carte du kit se montre à l'étape 2 et non à la 5, et revient à chaque réouverture même après un second « Plus tard » (siège debout, 149, 158, 163).
 - V2-154 : à « Copier sur les mesures suivantes », partie 1/2, « Montre-moi » réécrit la mesure 1 au lieu de montrer la copie (siège couché, 90 à 98) ; la partie 2/2 montre bien les mesures 2 à 4.
 - V2-102 : à 200 % couché, les cases restent hors de vue ; « Précéden/t » et « Chapitre/s » se coupent sur deux lignes.
+- Piano roll, page défilée par l'utilisateur : quand le panneau change de hauteur et qu'il reste moins de 40 dp de rangées, elle se remet en place. `synth/PianoRoll.kt` (interdit) le faisait déjà avant le lot (l. 898 à 921).
+- V1-023 : l'anneau du coup à adoucir ne dit pas « appui long » ; la consigne, si (constat 8 de la relecture, choix de design).
+- V2-157 et V2-098 : si la carte des parties et l'offre du kit se disputent la même place, l'offre attend l'étape suivante (constat 9 de la relecture, possible, non observé).
+- p01a-D13 : quand la consigne remplit juste la place entre les cases et le panneau (kick, 130 %), « Lire la suite » n'est pas là et les définitions restent repliées : la consigne entière passe avant (V1-129, `C18t53TutoAppTest#theKicksWordsAndItsTwoRowsAreInSightAt130`).
+- Tests : ceux des pointillés mesurent des rangées, pas les pointillés un à un ; celui de la carte des parties ne dit rien de l'offre du kit (constat 7).
+- Le lien de session dans les messages de commit d'un dépôt public : au chef de trancher (constat 13).
 - V2-103 : l'étape ne dit pas quels coups restent à décaler (debout, 82 à 88).
 
 Vus par les sièges, hors des onze défauts, non traités (moyens) :

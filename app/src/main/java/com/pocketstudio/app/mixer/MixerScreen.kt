@@ -837,7 +837,7 @@ internal class WholeTitle {
  * What « Avancé » of the export card holds, said on it closed (chantier 2, G4): « Piste par piste · WAV · sans limiteur ·
  * 48 kHz · 24 bits », the format being the one chosen (lot REP-T17-MIX, T12-41: it said « FLAC » with WAV chosen) (the MIDI file is in sight above it, F36), a choice made (not the default one) marked to be drawn in orange.
  */
-internal fun advancedSummary(export: ExportUi): List<com.pocketstudio.ui.Hidden> {
+internal fun advancedSummary(export: ExportUi, open: Boolean = false): List<com.pocketstudio.ui.Hidden> {
     val stems = export.what == ExportWhat.Stems
     return listOfNotNull(
         com.pocketstudio.ui.Hidden(tr("Piste par piste"), stems),
@@ -845,7 +845,8 @@ internal fun advancedSummary(export: ExportUi): List<com.pocketstudio.ui.Hidden>
         if (stems) com.pocketstudio.ui.Hidden(tr("avec la sortie générale"), true).takeIf { export.stemsWithMaster }
         // Tour 11, G5: said only when the export really goes without it (M4A and FLAC keep it).
         else com.pocketstudio.ui.Hidden(tr("sans limiteur"), true).takeIf { !export.limited },
-        com.pocketstudio.ui.Hidden(com.pocketstudio.app.export.finalFileSummary(export), com.pocketstudio.app.export.finalFileChanged(export)),
+        // Lot P-03, V2-306: open, the « Fichier final » fold right under says it: twice, « 32 bits flottants » pushed the chips down.
+        if (open) null else com.pocketstudio.ui.Hidden(com.pocketstudio.app.export.finalFileSummary(export), com.pocketstudio.app.export.finalFileChanged(export)),
     )
 }
 
@@ -1010,6 +1011,7 @@ internal fun ExportCard(
         var plain by rememberSaveable { mutableStateOf(if (stems) (if (hasSong) ExportWhat.Song else ExportWhat.Loop) else export.what) }
         if (!stems && plain != export.what) plain = export.what
         val whatRoom = androidx.compose.runtime.remember { intArrayOf(0) }
+        val foldRoom = androidx.compose.runtime.remember { intArrayOf(0) }
         val endRoom = androidx.compose.runtime.remember { intArrayOf(0) }
         if (!stems || advanced) Text(
             when {
@@ -1088,8 +1090,8 @@ internal fun ExportCard(
         }
         // Advanced: separate tracks, FLAC, the file's final form. Open by itself when one is in use.
         // Chantier 2 (G4, recette tel-06): the shared fold, closed it says what it holds (a changed value in orange).
-        com.pocketstudio.ui.Disclosure(tr("Avancé"), advancedSummary(export), advanced, { advanced = !advanced },
-            Modifier.bringIntoViewRequester(title.requester).onGloballyPositioned { title.coords = it }.testTag("export_advanced"))
+        com.pocketstudio.ui.Disclosure(tr("Avancé"), advancedSummary(export, advanced), advanced, { advanced = !advanced },
+            Modifier.keepsHeight(foldRoom, stems && advanced).bringIntoViewRequester(title.requester).onGloballyPositioned { title.coords = it }.testTag("export_advanced"))
         val bitsChange = rememberBitsChange(export)
         if (advanced) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

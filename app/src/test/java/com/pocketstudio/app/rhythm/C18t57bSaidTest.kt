@@ -114,8 +114,18 @@ class C18t57bSaidTest {
         vm.importLive(4, soundFile())
         waitUntil("the file never came: ${vm.sampleTask.value}") { vm.project.value.live.at(4) != null && vm.sampleTask.value == SampleTask.Idle }
         idle(100)
-        val name = DefaultNames.shownSample(vm.project.value.live.at(4)!!.name)
-        assertEquals("« $name » est sur le pad live 5.", vm.done.value)
+        assertEquals("« c18-57b » est sur le pad live 5.", vm.done.value)
+    }
+
+    /** Two files at once: the first one there ends the work while the pad of the second still holds its old sound. */
+    @Test
+    fun anotherImportEndingFirstNeverNamesThePadsOldSound() {
+        vm.session.edit { p -> p.copy(live = p.live.with(4, LiveClip("a.wav", "Ancien"))) }
+        vm.importLive(4, soundFile())
+        vm._sampleTask.value = SampleTask.Idle  // the other file's end
+        val said = mutableSetOf<String?>()
+        waitUntil("the file never came: ${vm.sampleTask.value}") { said += vm.done.value; vm.project.value.live.at(4)?.name == "c18-57b" }
+        assertEquals("the old sound is said to be put", emptyList<String>(), said.filterNotNull().filter { "Ancien" in it })
     }
 
     /** Two seconds of sound in a file the decoder can read. */

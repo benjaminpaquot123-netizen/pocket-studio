@@ -75,6 +75,41 @@ class C18t57bPastEndTest {
         assertNull("the song ends in time, « La chanson dépasse » stays", vm.notice.value)
     }
 
+    /** The piece made longer in the Structure, then taken back: only what the song does now counts. */
+    @Test
+    fun aPartAddedInTheStructureTheMessageGoes() {
+        val vm = said()
+        vm.session.edit { it.copy(song = it.song + List(6) { SongPart(0) }) }
+        idle()
+        assertEquals(0, vm.remixPastEnd())
+        assertNull("the piece is long enough, « La chanson dépasse » stays", vm.notice.value)
+    }
+
+    /** A part added that is too short: the song still goes past the end, the message stays. */
+    @Test
+    fun aPieceStillTooShortKeepsTheMessage() {
+        val vm = said()
+        vm.session.edit { it.copy(song = it.song + SongPart(0)) }
+        idle()
+        assertNotNull("the song still goes past the end", vm.notice.value)
+    }
+
+    /** « Annuler » that brings the song back in time. */
+    @Test
+    fun theSongBroughtBackByUndoTheMessageGoes() {
+        val vm = said()
+        vm.dismissNotice()
+        vm.setRemixStartBar(4)
+        vm.session.edit { it.copy(remix = it.remix.copy(startBar = 0)) }
+        vm.sayRemixPastEnd()
+        idle()
+        assertNotNull(vm.notice.value)
+        vm.undo()
+        idle()
+        assertEquals(0, vm.remixPastEnd())
+        assertNull("the song ends in time again, « La chanson dépasse » stays", vm.notice.value)
+    }
+
     /** Another message on screen is not taken away. */
     @Test
     fun anotherMessageStays() {

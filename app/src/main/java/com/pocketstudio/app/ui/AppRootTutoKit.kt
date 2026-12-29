@@ -99,10 +99,12 @@ internal fun TutoKit(shell: Shell) {
     // hides the card (« sa carte te le propose plus loin »): leaving it is no answer, the card's first step is the next one.
     var tutoKitFirstStep by rememberSaveable(tutoKitStyle) { mutableStateOf<String?>(null) }
     val tutoKitStepNow = tutoKitUi?.let { "${it.chapter}/${it.current?.id?.takeIf { id -> id != "ready" } ?: return@let null}" }
-    LaunchedEffect(tutoKitStepNow, tutoKitCardUp) {
+    // Lot T18-14, V2-098: over cells to fill, the panel may leave the card out for room (the boom bap's first kick in Pro):
+    // a step gone by without it on screen is no answer, it waits for the first one that shows it ([TutoHints.kitSeen]).
+    LaunchedEffect(tutoKitStepNow, tutoKitCardUp, com.pocketstudio.app.tuto.TutoHints.kitSeen) {
         if (!tutoKitCardUp || tutoKitStepNow == null) return@LaunchedEffect
         val first = tutoKitFirstStep
-        if (first == null || first.substringBefore('/') != tutoKitStepNow.substringBefore('/')) tutoKitFirstStep = tutoKitStepNow
+        if (first == null || first.substringBefore('/') != tutoKitStepNow.substringBefore('/')) tutoKitFirstStep = tutoKitStepNow.takeIf { com.pocketstudio.app.tuto.TutoHints.kitSeen }
         else if (first != tutoKitStepNow && !tutoKitAsked) {
             tutoKitFailed = false
             tuto.setKit(com.pocketstudio.model.tuto.TutoProgress.KIT_BUILT_IN)
@@ -117,8 +119,9 @@ internal fun TutoKit(shell: Shell) {
 /**
  * Lot T18-14, V2-098: the ready step says « sa carte te le propose plus loin » even once the card was put away (« Plus
  * tard », chapter 1), and it never came back. Going on from there asks again, once: the kit is undecided on the step
- * reached, « Plus tard » or the next « Suivant » puts the card away as the first time. Nothing done yet: not asked again,
- * a kit on the phone would go on the pads by itself ([com.pocketstudio.model.tuto.TutoKit.fresh]). [asking]: what an earlier
+ * reached, « Plus tard » or the next « Suivant » puts the card away as the first time. Nothing done yet (« Chapitres » at
+ * once): asked from the first step done on, a kit on the phone would go on the pads by itself before
+ * ([com.pocketstudio.model.tuto.TutoKit.fresh]). [asking]: what an earlier
  * answer left (the kit asked for, the card's first step) is forgotten.
  */
 @Composable
@@ -131,12 +134,13 @@ private fun TutoKitAgain(tuto: com.pocketstudio.app.tuto.TutoController, ui: com
     val target = remember(style) { style?.let { com.pocketstudio.model.tuto.TutoTarget.of(it) } }
     val ready = ui?.current?.id == "ready"
     val away = ui != null && target != null && com.pocketstudio.app.tuto.TutoTestHooks.kitOffer &&
-        ui.progress.kit == com.pocketstudio.model.tuto.TutoProgress.KIT_BUILT_IN && ui.progress.done.isNotEmpty() &&
+        ui.progress.kit == com.pocketstudio.model.tuto.TutoProgress.KIT_BUILT_IN &&
         com.pocketstudio.model.tuto.TutoKit.away(target, ui.progress, index)
-    LaunchedEffect(at, away) {
+    val begun = ui?.progress?.done?.isNotEmpty() == true
+    LaunchedEffect(at, away, begun) {
         val from = said
         if (ready) said = if (away) at else null
-        else if (from != null && at > from) {
+        else if (from != null && at > from && (begun || !away)) {
             said = null
             if (away) { asking(); tuto.setKit("") }
         }

@@ -209,6 +209,8 @@ object TutoHints {
     /** The [focus] a touch on the roll's line asked (it may go to a hidden note); any other one comes from the step. */
     var focusTouched = -1
     var demo by mutableStateOf(false)
+    /** T18-14, V2-098: the kit's card has stayed on the panel long enough to be seen (it may be left out for the cells). */
+    var kitSeen by mutableStateOf(false)
     /** The hits a step asks to take away, by pad ([TutoChecks.toErase]): drawn crossed out. */
     var erase by mutableStateOf<Map<Int, Set<Int>>?>(null)
     /** The synth knobs a step names ([TutoGo.knobs]): dashed, the advanced ones unfolded. */
@@ -1426,6 +1428,8 @@ fun TutoPanel(
             // last of the scrolling words and the panel's cap cut it under « Pourquoi ? »).
             if (chapter.map && map.isNotEmpty() && ui.demo == null && !ui.bravo) Box(Modifier.layoutId(MAP_ROOM)) { SongMap(map, focus = mapFocus(step.listen)) }
             if (kitShown && kit != null) {
+                LaunchedEffect(step.id) { kotlinx.coroutines.delay(KIT_SEEN_MS); TutoHints.kitSeen = true }
+                androidx.compose.runtime.DisposableEffect(step.id) { onDispose { TutoHints.kitSeen = false } }
                 // Tour 9 F016: one child, known to [WordsRoom] (on a map step it never takes the map's room).
                 Box(Modifier.layoutId(KIT_ROOM).onSizeChanged { kitTall = it.height }) { CompositionLocalProvider(LocalKitPinned provides true) { kit() } }
             }
@@ -1528,6 +1532,9 @@ private fun WordsRoom(
 
 /** Tour 9 F016: the kit offer's place among [WordsRoom]'s pinned children. */
 private const val KIT_ROOM = "kit"
+
+/** T18-14, V2-098: how long the kit's card stays on the panel to count as seen (left out for the cells, it goes at once). */
+private const val KIT_SEEN_MS = 500L
 private const val MAP_ROOM = "map"
 
 /** « Lire la suite »'s place among [WordsRoom]'s pinned children (set aside in the map's room, there or not). */

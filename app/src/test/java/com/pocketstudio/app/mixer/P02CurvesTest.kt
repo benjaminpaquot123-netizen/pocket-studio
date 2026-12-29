@@ -126,7 +126,13 @@ class P02CurvesTest {
         assertTrue("« partie » is cut", !l.hasVisualOverflow && l.getLineEnd(0, true) == tr("partie").length)
         val letters = compose.onNodeWithTag("auto_parts_0").fetchSemanticsNode().children.filter { it.config.getOrNull(SemanticsProperties.Text) != null }
         assertTrue("no part", letters.isNotEmpty())
-        letters.forEach { n -> assertTrue("« ${n.config[SemanticsProperties.Text].first().text} » is cut", !layout(n).hasVisualOverflow) }
+        letters.forEach { n ->
+            // A simple text's own overflow flag compares with the room, not the drawn size: the measures are read instead.
+            val t = layout(n)
+            val name = n.config[SemanticsProperties.Text].first().text
+            assertTrue("« $name » is cut: ${n.size} for ${t.multiParagraph.maxIntrinsicWidth} x ${t.multiParagraph.height}",
+                !t.isLineEllipsized(0) && t.multiParagraph.height <= n.size.height + 1f && t.multiParagraph.maxIntrinsicWidth <= n.size.width + 1f)
+        }
     }
 
     private fun slideTheDial(dy: Float) {

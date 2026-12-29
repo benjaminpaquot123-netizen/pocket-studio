@@ -539,15 +539,17 @@ internal fun MasterProPanel(pro: MasterPro?, master: List<Insert>, monoBassHz: F
         ProSlider(value = p.attack, onValueChange = { c.setAttack((it * 20).roundToInt() / 20f) }, valueRange = 0.2f..1f, label = tr("Attaque"), valueText = tr("Attaque : %d %% du look-ahead", (p.attack * 100).roundToInt()), modifier = Modifier.testTag("pro_attack"))
         Text(releaseText(p.release), style = small)
         ProSlider(value = p.release, onValueChange = { c.setRelease((it * 4).roundToInt() / 4f) }, valueRange = 0.25f..4f, label = tr("Relâchement"), valueText = releaseText(p.release), modifier = Modifier.testTag("pro_release"))
+        val noRoom = MasterProController.noRoom(master)
         var asked by rememberSaveable(c) { mutableStateOf(false) }
-        OutlinedButton(onClick = { asked = true; c.putChain(actions.wake, actions.move) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("pro_chain")) {
+        LaunchedEffect(noRoom) { if (!noRoom) asked = false }  // room made: a master filled again later was not asked about
+        OutlinedButton(onClick = { c.putChain(actions.wake, actions.move); asked = MasterProController.noRoom(c.project.value.mixer.master) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("pro_chain")) {
             Text(tr("Mettre la chaîne pro (réglages dans « Effets »)"))
         }
         // V1-045: the touch is answered beside the button (the stages' lines stand higher, often off screen).
         if (shown == MasterProController.CHAIN && shown.all { MasterProController.inPlace(master, it) }) {
             Text(tr("La chaîne pro est en place."), style = small, color = Neon.Acid,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("pro_chain_state"))
-        } else if (asked && MasterProController.noRoom(master)) {  // S-16-6: no warning about a chain nobody asked for
+        } else if (asked && noRoom) {  // S-16-6: no warning about a chain nobody asked for
             Text(tr("Toutes les places sont prises : retire un effet dans « Effets » pour mettre la chaîne entière."), style = small, color = Neon.Amber,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("pro_chain_full"))
         }

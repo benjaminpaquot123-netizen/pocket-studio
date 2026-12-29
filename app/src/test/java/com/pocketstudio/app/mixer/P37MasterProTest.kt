@@ -224,8 +224,9 @@ class P37MasterProTest {
             File(dir, "a.wav").delete()
             val c = controller(referring("a.wav", -9f), "a")
             c.attach()
-            assertNotEquals(l.code, french, c.live.value.error)
-            assertTrue(l.code, !c.live.value.error.isNullOrBlank())
+            val said = org.json.JSONObject(File("../project-model/src/main/resources/i18n/${l.code}/p_37.json").readText()).getString(french)
+            assertNotEquals(l.code, french, said)
+            assertEquals(l.code, said, c.live.value.error)
         }
     }
 

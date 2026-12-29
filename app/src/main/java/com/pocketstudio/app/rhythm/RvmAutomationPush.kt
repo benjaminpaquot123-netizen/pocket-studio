@@ -38,12 +38,16 @@ internal fun RhythmViewModel.pushAutomation(p: Project = project.value) {
     sendAgainIfDropped(dropped)
 }
 
-/** S-88-6: the same for the Live grid's cells waiting on their own: their « Par partie » curves, all their steps, as [pushSlot] staged them. */
+/**
+ * S-88-6: the same for the Live grid's cells waiting on their own: their « Par partie » curves, all their steps, as
+ * [pushSlot] staged them; the master's and the buses' (no cell of theirs) wait with a whole row only.
+ */
 private fun RhythmViewModel.pushWaitingCellCurves(p: Project) {
     if (somethingWaits() || !_transport.value.playing || NativeEngine.isCapturing) return  // a whole part waits: it was given back its own
     val grid = _liveGrid.value ?: return
     val curves = p.automation.withIndex().mapNotNull { (i, lane) ->
-        val scene = laneSlot(lane.target)?.let { grid.slot(it)?.pending }?.takeIf { it in p.allScenes.indices }
+        val slot = laneSlot(lane.target)
+        val scene = (if (slot != null) grid.slot(slot).pending else grid.pendingRow)?.takeIf { it in p.allScenes.indices }
         if (lane.mode == AutomationLane.PER_SCENE && scene != null) i to lane.valuesFor(scene) else null
     }
     if (curves.isEmpty()) return

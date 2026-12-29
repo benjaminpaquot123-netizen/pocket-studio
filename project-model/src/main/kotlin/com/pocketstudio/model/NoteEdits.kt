@@ -106,19 +106,24 @@ object NoteEdits {
      * la mesure 2. »): longer than half a bar, or chosen as a [wholeBar] by its number, it is a phrase of whole bars
      * ([barTicks] long) and starts again as many bars later, each note where it was in its bar. Lot P-01 (R-10-cheval): as
      * many as it lasts, not as many as it touches: across a bar line, no empty bar before the copy. (R-10-boucle1) The loop
-     * grows by whole bars for the copy, as [pasteOnBar] does.
+     * grows by whole bars for the copy, as [pasteOnBar] does. A note held more than a beat where its copy would start is not
+     * cut: the copy waits for a bar more.
      */
     fun duplicate(clip: NoteClip, selection: Set<Note>, barTicks: Int = 0, wholeBar: Boolean = false): Result {
         if (selection.isEmpty()) return Result(clip, selection)
         val first = selection.minOf { it.start }
         val end = selection.maxOf { it.end }
         val last = selection.maxOf { it.start }
-        val span = when {
+        val near = when {
             wholeBar && barTicks > 0 -> (toClipboard(selection, barTicks)?.bars ?: 1) * barTicks
             // The bars its starts need; a last note held past them counts whole bars only.
             barTicks > 0 && end - first > barTicks / 2 -> maxOf((last - first) / barTicks + 1, (end - first) / barTicks) * barTicks
             else -> roundUp(end - first, NoteClip.TICKS_PER_STEP)
         }
+        var span = near
+        if (barTicks > 0) while (selection.any { n ->
+                selection.any { it.pitch == n.pitch && it.start + span > n.start && it.start + span + 4 * NoteClip.TICKS_PER_STEP < n.end }
+            }) span += barTicks
         val copy = selection.map { it.copy(start = it.start + span, played = null) }
         if (barTicks <= 0) return laid(clip, copy)
         val needed = maxOf((last + span) / barTicks + 1, (end + span) / barTicks) * barTicks

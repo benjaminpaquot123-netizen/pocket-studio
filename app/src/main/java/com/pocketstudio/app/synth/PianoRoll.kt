@@ -541,10 +541,10 @@ fun PianoRoll(
             else -> null
         }
     }
-    // Lot P-01 (V2-376): a shorter loop says the notes it hides, « + » beside the words.
+    // Lot P-01 (V2-376): a shorter loop says the notes it hides, « + » beside the words; a longer one, those still waiting.
     val resize: (Int) -> Unit = { steps ->
         val now = clip.withSteps(steps)
-        if (now.hidden.size > clip.hidden.size) said = RollSaid(
+        if (now.hidden.size > clip.hidden.size || (now.steps > clip.steps && now.hidden.isNotEmpty())) said = RollSaid(
             trCount(now.hidden.size, "1 note cachée : elle revient avec « + ».", "%d notes cachées : elles reviennent avec « + »."), now, longer = true, news = true,
         )
         actions.setSteps(steps)
@@ -649,12 +649,12 @@ fun PianoRoll(
                     // shows now, not in the whole grid's height (its bottom under the page's edge). Too few of them, the page
                     // brings the whole grid up instead, and the notes are framed again once it stands still. Never by itself when
                     // « Notes » opens (the tools left the screen: Coquille3SeatTest): only when « Tout voir » is touched.
-                    val row = rollSight.value?.let { with(density) { rowToFrame(pitches, it.start.toDp().value, it.endInclusive.toDp().value, gridHeight.value)
-                        // A whole number of pixels, never rounded up: many rows would pass the edge.
-                        ?.let { dp -> maxOf(MIN_ROW, kotlin.math.floor(dp.dp.toPx() + 0.01f).toDp().value) } } }
+                    // A whole number of pixels, never rounded up: many rows would pass the edge.
+                    val whole: (Float) -> Float = { dp -> with(density) { maxOf(MIN_ROW, kotlin.math.floor(dp.dp.toPx() + 0.01f).toDp().value) } }
+                    val row = rollSight.value?.let { with(density) { rowToFrame(pitches, it.start.toDp().value, it.endInclusive.toDp().value, gridHeight.value) } }?.let(whole)
                     // Lot P-01 (R-10-toutvoir): rows too thin to be named in the part in sight too: the whole grid comes up.
                     val lift = bring && !tutoOn && (row == null || row < NAMED_ROW)
-                    rowDp = row.takeUnless { lift } ?: (gridHeight.value / span).coerceIn(MIN_ROW, MAX_ROW)
+                    rowDp = row.takeUnless { lift } ?: whole((gridHeight.value / span).coerceIn(MIN_ROW, MAX_ROW))
                     if (lift) scope.launch { rollBring.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, rollBoxTall.toFloat())) }
                     zoomAnchor.value = null
                     fitAll++
@@ -722,7 +722,7 @@ fun PianoRoll(
                             }
                         }
                     }
-                    TextButton(onClick = { actions.setSteps(loopBars(clip.steps, barSteps, 1)) }, enabled = clip.steps + barSteps <= NoteClip.MAX_STEPS, modifier = Modifier.testTag("loop_plus").named(tr("Boucle plus longue"))) { Text("+") }
+                    TextButton(onClick = { resize(loopBars(clip.steps, barSteps, 1)) }, enabled = clip.steps + barSteps <= NoteClip.MAX_STEPS, modifier = Modifier.testTag("loop_plus").named(tr("Boucle plus longue"))) { Text("+") }
                 }
             }
             val noteLengths: @Composable () -> Unit = {
@@ -912,11 +912,11 @@ fun PianoRoll(
                     // Over the grid's first rows, never pushing it; a finger on the words reaches the grid under them.
                     said?.takeIf { it.isAbout(clip) }?.let { words ->
                         SaidOverRoll(words, Modifier.align(Alignment.TopEnd).padding(start = keysWidth),
-                            longer = { actions.setSteps(loopBars(clip.steps, barSteps, 1)) })
+                            longer = { resize(loopBars(clip.steps, barSteps, 1)) })
                     }
                 }
             }
-            VelocityLane(clip, selection, hScroll, stepWidth, apply, keysWidth)
+            androidx.compose.runtime.key(trackKey, trackName) { VelocityLane(clip, selection, hScroll, stepWidth, apply, keysWidth) }
             Text(
                 if (selectMode) tr("Touche des notes ou trace un cadre pour les choisir (cadre : tiens d'abord le doigt sur une case vide, puis glisse) ; glisse une note choisie pour tout déplacer. Couloir du bas : la force de chaque note.")
                 else tr("Touche une case : ajoute une note. Touche une note : l'enlève ; si elle est choisie, il faut deux touches : « Aucune », puis la note. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force."),
@@ -1121,25 +1121,28 @@ private fun VelocityLane(
                         var change = awaitFirstDown()
                         // Lot P-01 (V2-426): the first note met says whose strengths this finger sets: the chosen ones', or the others'.
                         var ofChosen: Boolean? = null
-                        while (true) {
-                            val (c, sel) = current
-                            val tick = (change.position.x / stepPx * TICK).toInt()
-                            val v = (1f - change.position.y / size.height).coerceIn(0.05f, 1f)
-                            // Notes starting in the touched sixteenth.
-                            val here = c.notes.filter { tick / TICK == it.start / TICK }
-                            if (ofChosen == null && here.isNotEmpty()) ofChosen = here.any { it in sel }
-                            val targets = here.filter { (it in sel) == ofChosen }.toSet()
-                            if (targets.isNotEmpty()) {
-                                set = v
-                                held = true
-                                val r = NoteEdits.setVelocity(c, targets, v)
-                                apply(NoteEdits.Result(r.clip, if (ofChosen == true) (sel - targets) + r.selection else sel), "vel-lane")
+                        try {
+                            while (true) {
+                                val (c, sel) = current
+                                val tick = (change.position.x / stepPx * TICK).toInt()
+                                val v = (1f - change.position.y / size.height).coerceIn(0.05f, 1f)
+                                // Notes starting in the touched sixteenth.
+                                val here = c.notes.filter { tick / TICK == it.start / TICK }
+                                if (ofChosen == null && here.isNotEmpty()) ofChosen = here.any { it in sel }
+                                val targets = here.filter { (it in sel) == ofChosen }.toSet()
+                                if (targets.isNotEmpty()) {
+                                    set = v
+                                    held = true
+                                    val r = NoteEdits.setVelocity(c, targets, v)
+                                    apply(NoteEdits.Result(r.clip, if (ofChosen == true) (sel - targets) + r.selection else sel), "vel-lane")
+                                }
+                                change.consume()
+                                val event = awaitPointerEvent()
+                                change = event.changes.firstOrNull { it.pressed } ?: break
                             }
-                            change.consume()
-                            val event = awaitPointerEvent()
-                            change = event.changes.firstOrNull { it.pressed } ?: break
+                        } finally {
+                            held = false
                         }
-                        held = false
                     }
                 },
             ) {
@@ -1290,6 +1293,17 @@ private fun Grid(
     // Lot P-01 (R-10-bas): room under the lowest row (pixels), when the page hides the grid's bottom and the lowest notes
     // could not be scrolled above its edge.
     var under by remember { mutableFloatStateOf(0f) }
+    val placeOpen: suspend (ClosedFloatingPointRange<Float>) -> Unit = { rows ->
+        val to = ((high - openTop(rows.endInclusive - rows.start)) * rowPx - rows.start).roundToInt().coerceAtLeast(0)
+        val most = vScroll.maxValue
+        if (most != Int.MAX_VALUE && to > most && view.height > 0) {
+            under = (under + to - most).coerceIn(0f, (view.height - rows.endInclusive).coerceAtLeast(0f))
+            // Laid out with that room first.
+            androidx.compose.runtime.withFrameNanos { }
+            androidx.compose.runtime.withFrameNanos { }
+        }
+        vScroll.scrollTo(to)
+    }
     LaunchedEffect(step, hintTop != null, inSight != null, steady != null, placedTrack) {
         val key = if (hintTop != null) step ?: "" else null
         val rows = steady
@@ -1305,17 +1319,7 @@ private fun Grid(
         }
         // Lot T18-10 (V2-131): the same without dotted notes: placed by the grid's height, then by the rows the page shows.
         if (placed && key == null && rows != null && early != null) {
-            if (vScroll.value == early) {
-                val to = ((high - openTop(rows.endInclusive - rows.start)) * rowPx - rows.start).roundToInt().coerceAtLeast(0)
-                val most = vScroll.maxValue
-                if (most != Int.MAX_VALUE && to > most && view.height > 0) {
-                    under = minOf((to - most).toFloat(), (view.height - rows.endInclusive).coerceAtLeast(0f))
-                    // Laid out with that room first.
-                    androidx.compose.runtime.withFrameNanos { }
-                    androidx.compose.runtime.withFrameNanos { }
-                }
-                vScroll.scrollTo(to)
-            }
+            if (vScroll.value == early) placeOpen(rows)
             placedEarly = null
         }
         if (!placed || (key != null && key != placedFor)) {
@@ -1336,6 +1340,8 @@ private fun Grid(
                 val span = seen?.let { it.endInclusive - it.start } ?: with(density) { height.toPx() }
                 vScroll.scrollTo(((high - (hintTop ?: openTop(span))) * rowPx - (seen?.start ?: 0f)).roundToInt().coerceAtLeast(0))
                 placedEarly = if (steady == null && hintTop == null) vScroll.value else null
+                // Another track's notes, the rows in sight known already: their lowest ones get their room too.
+                if (steady != null && hintTop == null && seen != null) placeOpen(seen)
             }
         }
         if (key != null) placedFor = key

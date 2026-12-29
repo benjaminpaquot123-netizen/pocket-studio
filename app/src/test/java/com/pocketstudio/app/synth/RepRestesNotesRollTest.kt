@@ -463,14 +463,31 @@ class RepRestesNotesRollTest {
         assertTrue("a passage", onto(8 * t, after))
         assertTrue("a voice among others", onto(8 * t, after, Note(2 * t, 2 * t, 72)))
         assertEquals("an empty place", false, onto(8 * t))
-        // A long note begun before the place still sounds there; one held over both places is under the passage already.
+        // A long note begun before the place still sounds there, held over the notes copied or not.
         assertTrue("onto a held note", onto(9 * t, Note(8 * t, 6 * t, 72)))
-        assertEquals("one note held under both", false, onto(8 * t, Note(0, 32 * t, 48), chosen = passage.map { it.copy(start = it.start + 2 * t) }))
+        assertTrue("one note held under both", onto(8 * t, Note(0, 32 * t, 48), chosen = passage.map { it.copy(start = it.start + 2 * t) }))
         // Copied by bars: the silences of those bars count; the part of a bar before a passage across the line does not.
         assertTrue("in the bar's silence", onto(bar, Note(29 * t, 2 * t, 70)))
         val across = passage.map { it.copy(start = it.start + 12 * t) }
         assertEquals("before a passage across the bar line", false, onto(bar, Note(22 * t, 2 * t, 70), chosen = across))
         assertTrue("a held note chosen with the bar", onto(2 * bar, Note(2 * t, 2 * t, 72), Note(40 * t, 2 * t, 76), chosen = listOf(Note(0, 20 * t, 48), Note(20 * t, 2 * t, 62))))
+    }
+
+    /** p01a-D3: a held note that fills the next bar is there already, even begun under the notes copied; and « Annuler » gives it back whole. */
+    @Test
+    fun aHeldNoteThatFillsTheNextBarIsSaid() {
+        val held = Note(20 * t, 28 * t, 60)
+        clip = NoteClip(64, listOf(Note(0, 4 * t, 60), Note(8 * t, 4 * t, 64), held))
+        roll()
+        click("roll_bar_0")
+        click("sel_duplicate")
+        assertTrue("the first copy: ${said()}", "Il y avait déjà des notes ici" in said().orEmpty())
+        val before = clip.notes
+        click("sel_duplicate")
+        assertTrue("the second copy: ${said()}", "Il y avait déjà des notes ici" in said().orEmpty())
+        compose.onNodeWithTag("said_undo").performClick()
+        idle()
+        assertEquals("the held note is whole again", before, clip.notes)
     }
 
     /** p01a-D3: a copy changed (an octave up) and copied again onto the next filled bar says it as well. */

@@ -1,9 +1,6 @@
 {
-  "La mesure %1$d était remplie : elle est remplacée par la mesure %2$d.": "%1$d 小節目には音が入っていたので、%2$d 小節目の内容に置き換えました。",
   "La note d'origine du son passe à %s, pour suivre tes notes.": "ノートに合わせて、音の元の音程が %s になりました。",
   "La prise commence dans %d…": "録音開始まで %d…",
-  "Les mesures %1$d et %2$d sont déjà pareilles : rien n'a changé.": "%1$d 小節目と %2$d 小節目はすでに同じです。何も変わっていません。",
-  "Mesure %1$d copiée dans la mesure %2$d.": "%1$d 小節目を %2$d 小節目にコピーしました。",
   "Pas en rythme ? Décale la prise": "リズムがずれている？テイクをずらす",
   "Ta prise est sur le pad %d.": "テイクはパッド %d にあります。"
 }

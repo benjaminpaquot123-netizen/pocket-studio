@@ -1,1 +1,6 @@
-{}
+{
+  "La boucle est pleine (%s) : efface des notes pour en ajouter.": "Pętla jest pełna (%s): usuń kilka nut, aby dodać nowe.",
+  "Mesure %1$d : copiée dans la mesure %2$d.": "Takt %1$d skopiowano do taktu %2$d.",
+  "Mesure %1$d : elle était remplie, elle est remplacée par la mesure %2$d.": "Takt %1$d był zapełniony: zastąpił go takt %2$d.",
+  "Mesures %1$d et %2$d : déjà pareilles, rien n'a changé.": "Takty %1$d i %2$d są już takie same: nic się nie zmieniło."
+}

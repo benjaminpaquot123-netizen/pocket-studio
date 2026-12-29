@@ -69,11 +69,20 @@ e22945870f rouge: P-34 a bar sung again follows the part heard and the voice rev
 - Retirée des 14 `mixer.json` : « Un export est déjà en cours : attends qu'il finisse. », qui ne sert plus. Aucune clé orpheline. Sept phrases neuves dans les 14 `p_34.json`.
 
 ## Vérifications
-- Sur `4fd4359ef0` : `*P34*`, tout `padlive.*` et `midi.*`, `*T1801*`, `*C18t02*`, `*C18t77*`, `*L19*`, `*Video*`, les six `CaptureMatrix*` : 1457 tests, 2 rouges, tous deux hérités et nommés par la fiche du chef (`C18t20LiveRetourTest#noAudioTrackLeftWhenThePadsAreWrittenIsSaid`, `L22PadLiveTempoTest#theFirstLoopOnAPadSaysItsTempoInPadLiveAndTheBarMovesIt`).
-- Micro : `P34MicroTakesTest` et ses voisins, 249 tests, 0 rouge. `:project-model:test` en entier : vert.
-- Garde transverse : VERT (48 classes, 757 tests). Self-test : vert (401 verts, 0 rouge, 0 en quarantaine, 168 sautés, les sièges).
+- Sur `d3ea97e3dd` (dernier code du lot) : `padlive.*`, `*P34*`, `*T1801*`, `*T1804*`, `*Tour11PadLiveVerdicts*` : 868 tests, 2 rouges, tous deux hérités et nommés par la fiche du chef (`C18t20LiveRetourTest#noAudioTrackLeftWhenThePadsAreWrittenIsSaid`, `L22PadLiveTempoTest#theFirstLoopOnAPadSaysItsTempoInPadLiveAndTheBarMovesIt`). Garde transverse : VERT (48 classes, 757 tests). Self-test : vert (401 verts, 0 rouge, 0 en quarantaine, 168 sautés, les sièges).
+- Sur `4fd4359ef0`, pas rejoués depuis : `midi.*`, `*C18t02*`, `*C18t77*`, `*L19*`, `*Video*`, les six `CaptureMatrix*` (passage de 1457 tests, les 2 mêmes rouges) ; `P34MicroTakesTest` et ses voisins (249 tests, 0 rouge) ; `:project-model:test` en entier, vert. Depuis, seuls `PlayedTake.kt`, `PadLiveController.kt` et deux tests du lot ont changé.
 - Captures regardées en entier, non commitées : Pad Live avec le filtre puis le roulement laissés allumés (français, anglais, arabe), et le filtre sous un doigt, à 360 dp. Phrases entières.
 - Pas vérifié : le son à l'oreille et un vrai TalkBack sur un téléphone.
+
+## Corrigé après la première relecture
+- La perf fermée au ✕ ne revient plus à la réouverture de son projet. Rouge puis vert : `P34PadLiveUndoTest#aPerfClosedInItsProjectOpenedAgainDoesNotComeBack`.
+- Le projet fermé est nommé dans la langue de l'appli. Rouge puis vert : `P34PlayedTakeTest#theProjectClosedIsNamedInMyLanguage`.
+- Téléphone plein, projet refermé aussitôt : la prise n'est plus perdue. Rouge puis vert : `P34PlayedTakeTest#aTakeNotWrittenIsNotLostWhenItsProjectIsClosedAgainAtOnce`.
+- Une prise jetée pendant que son projet s'ouvre ne revient plus. Rouge puis vert : `P34PlayedTakeTest#aTakeThrownAwayAsItsProjectOpensDoesNotComeBack`.
+- La perf, les longueurs et les prises n'écrivent plus en même temps dans `take/`. **Sans test rouge** : course trouvée à la lecture, jamais reproduite.
+- Course trouvée par un passage rouge (`PadLiveTakeTest#cutEverythingEndsTheTakeLikeItsButton`) : la réponse du disque pouvait tomber en pleine ouverture. Mesuré par une sonde non commitée : 1 ouverture sur 400 avant, 0 sur 400 après. Pas de test gardé : la course est trop rare pour rougir à coup sûr.
+- `P34PlayedTakeTest#aTakeNotWrittenWhileAnotherIsArmedIsNotLost` était instable, par sa faute : il supposait que l'échec d'écriture arrive après le geste (faux 25 fois sur 400). Le test accepte maintenant les deux ordres ; l'appli n'a pas changé sur ce point.
+- **Laissé** : la phrase de l'effet laissé allumé se reconnaît à la position exacte donnée au lecteur d'écran (`SPOKEN_ACROSS`). Un doigt posé pile là la lit jusqu'à son premier mouvement. Le régler demande `PadLiveScreen.kt`, interdit à ce lot.
 
 ## Vu en passant, hors du lot
 - Sur un téléphone haut, le tempo du bas (« − 124 BPM + ») se dessine par-dessus le panneau d'un effet tenu, avec un doigt comme avec TalkBack ; ce lot n'y a pas touché. `PadLiveScreen.kt` (interdit), ligne 432, voulu : `if (reach && held.kind == null) PadLiveReachTempo(ui, actions) else if (reach) Spacer(Modifier.height(NOTES_ROOM - 8.dp))`.
@@ -134,3 +143,7 @@ corrige: S-t1804-3 | gravité: mineur
 corrige: S-77-1 | gravité: mineur
 
 « corrige: » est le mot que lit le portail : ces points sont tentés, un testeur neuf doit les constater. Gravités : la fiche dit « petit défaut » ; « moyen » pour les trois prises perdues.
+chemin: Projet rouvert, perf fermée au ✕ | test: P34PadLiveUndoTest#aPerfClosedInItsProjectOpenedAgainDoesNotComeBack
+chemin: Projet refermé aussitôt, téléphone plein | test: P34PlayedTakeTest#aTakeNotWrittenIsNotLostWhenItsProjectIsClosedAgainAtOnce
+chemin: Projet rouvert, prise jetée aussitôt | test: P34PlayedTakeTest#aTakeThrownAwayAsItsProjectOpensDoesNotComeBack
+chemin: Projet fermé, son nom en anglais | test: P34PlayedTakeTest#theProjectClosedIsNamedInMyLanguage

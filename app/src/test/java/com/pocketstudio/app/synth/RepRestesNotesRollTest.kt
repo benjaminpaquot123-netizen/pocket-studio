@@ -315,6 +315,39 @@ class RepRestesNotesRollTest {
         assertEquals(2, clip.notes.size)
     }
 
+    /** p01a-D3: bars 2 and 3 of a full loop copied: the loop grows AND the copy joins the notes of bar 4: both are said, « Annuler » gives all back. */
+    @Test
+    fun aCopyThatMakesTheLoopLongerAndLandsOnNotesSaysBoth() {
+        val notes = (0..3).map { Note(it * 16 * t, 4 * t, 72 + it) }
+        clip = NoteClip(64, notes)
+        roll(setOf(notes[1], notes[2]))
+        click("sel_duplicate")
+        shot("dupliquer-allonge")
+        assertEquals("witness: the loop", 80, clip.steps)
+        assertEquals("witness: the copy is there", 6, clip.notes.size)
+        assertTrue("the notes under it: ${said()}", "Il y avait déjà des notes ici" in said().orEmpty())
+        assertTrue("the loop: ${said()}", "La boucle s'est allongée" in said().orEmpty())
+        compose.onNodeWithTag("said_undo").performClick()
+        idle()
+        assertEquals("the loop is back", 64, clip.steps)
+        assertEquals("the notes are back", notes, clip.notes)
+    }
+
+    /** p01a-D3: the same at the longest loop: what found no place is said, and the notes under the copy too. */
+    @Test
+    fun aCopyCutByTheLongestLoopThatLandsOnNotesSaysBoth() {
+        val notes = (13..15).map { Note(it * 16 * t, 4 * t, 60 + it) }
+        clip = NoteClip(NoteClip.MAX_STEPS, notes)
+        roll(setOf(notes[0], notes[1]))
+        click("sel_duplicate")
+        assertEquals("witness: one of two found a place", 4, clip.notes.size)
+        assertTrue("the notes under it: ${said()}", "Il y avait déjà des notes ici" in said().orEmpty())
+        assertTrue("no room: ${said()}", "Plus de place" in said().orEmpty())
+        compose.onNodeWithTag("said_undo").performClick()
+        idle()
+        assertEquals("the notes are back", notes, clip.notes)
+    }
+
     /** D3: a copy in an empty place has nothing to say. */
     @Test
     fun dupliquerInAnEmptyPlaceSaysNothing() {

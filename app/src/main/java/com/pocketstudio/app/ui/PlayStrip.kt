@@ -422,6 +422,8 @@ private fun PositionLabel(ui: PlayStripUi, actions: PlayStripActions, modifier: 
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
                                 tr("en boucle"), style = MaterialTheme.typography.labelSmall, color = color, maxLines = 1, softWrap = false,
+                                // T18-11: under a tall script's name at 200 % ~31 dp are left: the word gets smaller before it is cut.
+                                autoSize = com.pocketstudio.ui.WholeWordsAutoSize(BAR_LEAST_SP.sp, MaterialTheme.typography.labelSmall.fontSize),
                                 modifier = Modifier.padding(end = 4.dp).testTag("top_position_loop_word"),
                             )
                             Box(Modifier.weight(1f, fill = false)) { BarsFitting(pos.bar, pos.bars, color) }
@@ -485,7 +487,10 @@ private fun PadLoops(names: List<String>, stop: () -> Unit, modifier: Modifier, 
                 maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
                 autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, MaterialTheme.typography.labelLarge.fontSize),
             )
-            Text(tr("en boucle"), style = MaterialTheme.typography.labelSmall, color = Neon.Acid, maxLines = 1, softWrap = false)
+            Text(
+                tr("en boucle"), style = MaterialTheme.typography.labelSmall, color = Neon.Acid, maxLines = 1, softWrap = false,
+                autoSize = com.pocketstudio.ui.WholeWordsAutoSize(BAR_LEAST_SP.sp, MaterialTheme.typography.labelSmall.fontSize),
+            )
         }
         val said = tr("Arrêter « %s »", names.joinToString(", "))
         Box(

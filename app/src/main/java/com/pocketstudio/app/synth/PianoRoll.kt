@@ -1667,11 +1667,10 @@ private fun Grid(
                         val gridPx = grid / TICK.toFloat() * stepPx
                         fun reach(step: Float) = if (step >= slop) slop else maxOf(2.dp.toPx(), step * 0.75f)
                         fun past(d: Float, step: Float) = if (step >= slop) d else d - d.coerceIn(-slop, slop)
-                        // The finger's way along the notes and across the rows ([fine]: from the small reach on).
-                        fun along(dx: Float, dy: Float, fine: Boolean) =
-                            if (fine && (abs(dx) >= abs(dy) || abs(dy) <= reach(rowPx))) dx else past(dx, gridPx)
-                        fun across(dx: Float, dy: Float, fine: Boolean) =
-                            if (fine && (abs(dy) >= abs(dx) || abs(dx) <= reach(gridPx))) dy else past(dy, rowPx)
+                        // The finger's way along the notes, or across the rows: whole in the way it draws the note (and still so
+                        // when it turns: [drawn], kept for the gesture), less the usual reach where it only drifts.
+                        fun way(d: Float, other: Float, step: Float, otherStep: Float, drawn: Boolean) =
+                            if (drawn || abs(d) >= abs(other) || abs(other) <= reach(otherStep)) d else past(d, step)
                         fun leaves(dx: Float, dy: Float, heldMs: Long) = abs(dx) > slop || abs(dy) > slop ||
                             (heldMs >= 200 && (abs(dx) > reach(gridPx) || abs(dy) > reach(rowPx)))
                         awaitEachGesture {
@@ -1708,6 +1707,8 @@ private fun Grid(
                                 }
                                 down.consume()
                                 var moved = false
+                                var drawnAside = false
+                                var drawnUp = false
                                 var delta = 0 to 0
                                 // The block stops at the loop's ends and the keyboard's: its notes keep their gaps.
                                 val moving = if (found in selection) selection else setOf(found)
@@ -1723,7 +1724,9 @@ private fun Grid(
                                     // Read when the finger lifts too: moved quickly, then held still, it sends nothing more.
                                     if (!moved && leaves(dx, dy, change.uptimeMillis - down.uptimeMillis)) moved = true
                                     if (moved) {
-                                        delta = snap((along(dx, dy, true) / stepPx * TICK).roundToInt()).coerceIn(aside) to (-(across(dx, dy, true) / rowPx).roundToInt()).coerceIn(upDown)
+                                        if (abs(dx) > slop && abs(dx) >= abs(dy)) drawnAside = true
+                                        if (abs(dy) > slop && abs(dy) >= abs(dx)) drawnUp = true
+                                        delta = snap((way(dx, dy, gridPx, rowPx, drawnAside) / stepPx * TICK).roundToInt()).coerceIn(aside) to (-(way(dy, dx, rowPx, gridPx, drawnUp) / rowPx).roundToInt()).coerceIn(upDown)
                                         groupMove = delta
                                     }
                                     if (!change.pressed) break
@@ -1858,6 +1861,8 @@ private fun Grid(
                             var moved = false
                             // Steps thinner than the reach: once gone aside, the note follows back to the first step too.
                             var wentAside = false
+                            var drawnAside = false
+                            var drawnUp = false
                             var result = note
                             while (true) {
                                 val event = awaitPointerEvent()
@@ -1873,17 +1878,20 @@ private fun Grid(
                                 if (moved) {
                                     result = if (nearEnd) {
                                         // The end goes onto the grid chosen (« Grille »), a grid step at the shortest.
-                                        val len = snap((note.end + along(dx, 0f, !keepStill) / stepPx * TICK).roundToInt()) - note.start
+                                        val len = snap((note.end + (if (keepStill) past(dx, gridPx) else dx) / stepPx * TICK).roundToInt()) - note.start
                                         note.copy(length = len.coerceIn(minOf(grid, note.length), NoteClip.MAX_TICKS))
                                     } else {
                                         // Lot C18T-18 (C18-notes-02, C18-notes-03): straight up, the note keeps its exact time (played a
                                         // hair late, it jumped onto the grid); straight aside, its pitch (out of the scale, it changed key).
-                                        val way = along(dx, dy, !keepStill)
+                                        if (abs(dx) > slop && abs(dx) >= abs(dy)) drawnAside = true
+                                        if (abs(dy) > slop && abs(dy) >= abs(dx)) drawnUp = true
+                                        val wayX = if (keepStill) past(dx, gridPx) else way(dx, dy, gridPx, rowPx, drawnAside)
+                                        val wayY = if (keepStill) past(dy, rowPx) else way(dy, dx, rowPx, gridPx, drawnUp)
                                         if (abs(dx) >= reach(gridPx)) wentAside = true
-                                        val aside = (abs(dx) >= reach(gridPx) || (wentAside && gridPx < slop)) && abs(way) >= gridPx / 2f
-                                        val up = -(across(dx, dy, !keepStill) / rowPx).roundToInt()
+                                        val aside = (abs(dx) >= reach(gridPx) || (wentAside && gridPx < slop)) && abs(wayX) >= gridPx / 2f
+                                        val up = -(wayY / rowPx).roundToInt()
                                         note.copy(
-                                            start = if (aside) snap((note.start + way / stepPx * TICK).roundToInt()).coerceIn(0, clip.ticks - grid) else note.start,
+                                            start = if (aside) snap((note.start + wayX / stepPx * TICK).roundToInt()).coerceIn(0, clip.ticks - grid) else note.start,
                                             pitch = if (up != 0) harmony.snap((note.pitch + up).coerceIn(low, high)) else note.pitch,
                                         )
                                     }

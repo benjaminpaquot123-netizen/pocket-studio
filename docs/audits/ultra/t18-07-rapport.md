@@ -1,7 +1,7 @@
 # T18-07 : rapport (Live : cases, prise et pads)
 
 Branche `eq/t18-07`, base `416929e213` (tête finie de T18-06), aucune fusion. Dernier code : `5929cadc27`.
-État : neuf défauts tentés. Aucun en partie, aucun bloqué, aucun « déjà fait ». Le reste du lot 89 n'est pas pris (voir « À savoir »).
+État : neuf défauts tentés, dont V2-036 en partie (voir « À savoir »). Aucun bloqué, aucun « déjà fait ». Le reste du lot 89 n'est pas pris (voir « À savoir »).
 
 ## Phrases d'acceptation et état
 | Défaut | Phrase | État |
@@ -13,7 +13,7 @@ Branche `eq/t18-07`, base `416929e213` (tête finie de T18-06), aucune fusion. D
 | V2-012 | J'enregistre dans une case : elle reste visible jusqu'à la fin de la prise. | tenté |
 | V2-011 | Je pose un son dans une case : il est dans cette case, ou l'appli dit dans quelle colonne il va. | tenté |
 | V2-035 | Je touche « ■ Tout » pendant la musique : le bouton montre que l'arrêt attend, jusqu'à l'arrêt. | tenté (l'attente musicale reste) |
-| V2-036 | À l'arrêt, avant de toucher ●, l'écran dit que la partie affichée va jouer. | tenté |
+| V2-036 | À l'arrêt, avant de toucher ●, l'écran dit que la partie affichée va jouer. | tenté, en partie : outils repliés seulement |
 | V2-037 | Téléphone couché, le nom de chaque piste se lit en entier au-dessus de sa colonne. | tenté |
 
 ## Rouge puis vert
@@ -46,12 +46,12 @@ d8b495a636 rouge: V2-080 the word on the pads' loops names no song that is not t
 5929cadc27 vert: V2-080 the word on the pads' loops names no song that is not there (T1807SongEndPadsTest#withoutASongNoSongIsNamed)
 ```
 - Les six derniers viennent de la relecture neuve : une prise de pads mise « dans une brique » recevait un faux mot sur la colonne (grave) ; des réglages repliés mangeaient un retour ; « Le morceau est fini » se disait sans morceau.
-- V2-049 a deux commits rouges : le second corrige le test (`live_panel` au lieu de `live_panel_fold`, qui existe panneau ouvert ou non) et a été prouvé rouge sur l'ancien code.
+- V2-049 a deux commits rouges : le second corrige le test (`live_panel` au lieu de `live_panel_fold`, qui existe panneau ouvert ou non) vise l'onglet « Pads » au lieu d'« Effets » (portée réduite, voir plus bas), et a été prouvé rouge sur l'ancien code.
 - Le vert de V2-036 ajoute trois tests à `T1807ArmSaysTest` (`theChoicesKeepTheirPlace`, `…OnABiggerPhone`, `…LyingDown`). Ils ont trouvé une régression de ma première version : couché, « Ajouter à la suite » était coupé dans sept langues, et le choix passait à la ligne en portugais. Réparé avant le commit vert.
 
 ## À savoir
 - V2-036 : si le panneau du bas est ouvert et que le morceau est vide, ou couché avec un panneau ouvert, l'appli cache déjà la ligne de la prise : seul TalkBack dit alors ce que ● va jouer (sur le bouton).
-- V2-036, aussi : petit écran à grandes lettres (morceau vide ou couché), et tant que la ligne « Morceau écrit » est là avant un second ●.
+- V2-036, aussi : petit écran à grandes lettres (morceau vide ou couché), et tant que la ligne « Morceau écrit » est là avant un second ● (là, TalkBack ne le dit pas non plus).
 - V2-005 : pendant une prise, l'appli retire exprès toutes les lignes « Annuler » (`AppRoot.kt`, règle d'avant). Le test lit le mot dans le modèle de l'écran, pas la ligne dessinée.
 - V2-083 : annulée dans l'instant où la piste des pads s'écrit encore, la prise ne nomme pas ses pads.
 - V2-011 : deux colonnes de même nom ne se distinguent pas dans le mot.

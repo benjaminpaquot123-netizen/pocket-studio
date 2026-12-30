@@ -147,8 +147,11 @@ private fun noticeFoldsStrip(shell: Shell, letters: Float): Boolean {
     val saveError by shell.saveErrorState
     // « Tempo calé sur … · Annuler » is under the strip for a few seconds, and would fold with it.
     val tempoSaid by shell.rhythmVm.tempoSet.collectAsStateWithLifecycle()
+    // So is a take of notes from another page (« Arrêter », « Garder »), and « Rien n'a été joué » ([TakeStrip]).
+    val take by shell.rhythmVm.noteTake.collectAsStateWithLifecycle()
+    val takeEmpty by shell.rhythmVm.takeEmpty.collectAsStateWithLifecycle()
     return letters > BIGGEST_LETTERS && !shell.simple && !shell.landscape && tab == AppTab.Audio && crash == null && saveError == null &&
-        tempoSaid == null
+        tempoSaid == null && take == null && !takeEmpty
 }
 
 private const val BIGGEST_LETTERS = 2.2f

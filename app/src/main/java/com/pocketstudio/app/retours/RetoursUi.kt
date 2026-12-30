@@ -285,8 +285,11 @@ private fun BubbleButton(symbol: String, label: String, description: String, tag
 }
 
 /** V1-203 (lot P-06): the screen's name as the interface writes it ([Retours.screen] keeps the code's, for the reports). */
-private fun screenShown(name: String): String = name.split(" › ").joinToString(" › ") { part ->
-    com.pocketstudio.app.ui.AppTab.entries.firstOrNull { it.name == part }?.label
+private fun screenShown(name: String, simple: Boolean): String = name.split(" › ").joinToString(" › ") { part ->
+    com.pocketstudio.app.ui.AppTab.entries.firstOrNull { it.name == part }?.let { tab ->
+        // The Mode simple's tabs have their own words (« Clavier » for Synthé, « Mix » for Mixeur).
+        com.pocketstudio.app.ui.SimpleTab.of(tab)?.takeIf { simple }?.label ?: tab.label
+    }
         ?: com.pocketstudio.app.ui.ToolPage.entries.firstOrNull { it.name == part }?.label ?: part
 }
 
@@ -304,7 +307,7 @@ fun RetoursNoteSheet(text: String, edit: (String) -> Unit, save: (String) -> Uni
         ) {
             Column(Modifier.navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(tr("Écrire une note"), style = MaterialTheme.typography.titleMedium)
-                val where = listOf(screenShown(Retours.screen), Retours.tuto).filter { it.isNotEmpty() }.joinToString(" · ")
+                val where = listOf(screenShown(Retours.screen, com.pocketstudio.app.settings.observedSettings().simpleMode), Retours.tuto).filter { it.isNotEmpty() }.joinToString(" · ")
                 if (where.isNotEmpty()) Text(where, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 2)
                 OutlinedTextField(
                     value = text, onValueChange = edit, label = { Text(tr("Ta note")) }, minLines = 3,

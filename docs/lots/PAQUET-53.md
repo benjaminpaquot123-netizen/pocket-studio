@@ -258,3 +258,15 @@ Rejeux sur le même code, atelier à part, une seule JVM :
 - Un résumé refusé ajoute 20 lignes (19 gardes « pas vertes » et la ligne du refus) : c'est toute la différence entre 1234 attendu et 1214 lu. Les 21 écarts neufs du § 12 sont toujours là, `c3a7589ba7` est soldé, aucune fusion du paquet n'est sans trace. **Le paquet ajoute donc 20 écarts, comme prévu.**
 - `prevol-controles` : **VERT** (526 s) sur `c918cc9511`. Les 7 morceaux sont verts sur le même code (`61e3be1ebe37`), chacun joué une seule fois, tampons relus par la fonction de la porte. **Pré-vol vert.**
 - CI complète lancée sur `c918cc9511` : passage **1248** (`ci.yml`, à la main, puis `ci-attente.sh`, comme le dit la fiche ; pas `--large`, qui relancerait seul les jobs rouges).
+
+### CI 1248 : rouge (2026-12-30, `c918cc9511`, run 52685065534)
+
+- 20 jobs verts sur 22 : contrôles rapides, bancs 1/2 et 2/2, séparation, fumée sur émulateur, moteur (Linux et sanitizers), tous les bancs de son, APK de la CI, lots de tests 1 à 4 et 6 à 9. Rouge réel : « Unit tests (shard 5/9) ». « Build, unit tests, screenshots » est rouge par conséquence ; « Publish APK » sauté.
+- 18779 tests, 2538 classes, 2 rouges, aux deux essais : `C18t92SongTabNameTest#wholeAt200` et `#theLatencyTipIsWholeAt200`. Extrait : « Assert failed: The component with (Text + InputText + EditableText contains 'Mon morceau' (ignoreCase: false) as substring) && (hasAnyAncestorThat(TestTag = 'audio_target')) is not displayed! » (`C18t92SongTabNameTest.kt:67`).
+- Classe jouée seule (`--rerun`) : rouge sur `c918cc9511` (2 sur 8), verte sur la base `c1b5e25a85`. Vrai rouge : aucune relance de la CI.
+- Dichotomie, classe seule à chaque fois : vertes `d154ba14d7`, `3cc8ebd7f6` (t18-04), `30096494c0`, `f3a09c4121`, `d6307d5fae` ; rouge `4c109c4de7` (entrée de rep-etage-1). Dans ce lot : `61e7f470c5` rouge, son parent vert.
+- **Lot fautif : REP-ETAGE-1, commit `61e7f470c5`** (CMA-89, place gardée sous « Partie : A » sur la page Audio).
+- Cause mesurée (360 × 780, police 200 %, Mode simple, test jetable non commité) : l'en-tête passe de 40 à 160 dp, dont 112 dp de blanc pour une note qui n'est pas affichée. La liste `audio_tracks` a **0 dp** de haut, au repos comme en lecture : pistes, « Enregistrer » et carte « Enregistrer sur » sont tous invisibles. À 100 % : 256 dp ; à 130 % : 192 dp. Le message « Le moteur audio n'a pas démarré », propre au banc, prend 112 dp de plus sous la liste : sans lui la page ne serait pas à zéro, mais très courte (non mesuré).
+- Correction proposée, essayée en atelier jetable, non commitée : `AppRootTracks.kt`, `val kept = if (keepsNotePlace && !lying && LocalDensity.current.fontScale <= 1.3f) …`. À 200 % la liste revient à 120 dp au repos ; rien ne change à 100 et 130 %. `C18t92SongTabNameTest` 8/8, `Cma89RecordStaysPutTest`, `RythmeHeaderBigTextTest` verts.
+- Prix de cette correction : au-dessus de 130 %, la note pousse à nouveau la page quand la musique part (70 dp à 200 %, et la liste tombe à 50 dp). CMA-89 n'est alors tenu que jusqu'à 130 %.
+- `C18t92SongTabNameTest` est absente de `scripts/bench/garde-classes.txt` : à y entrer avec la réparation.

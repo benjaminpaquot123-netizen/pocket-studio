@@ -69,12 +69,12 @@ seats_of() { if [ "$1" = p ]; then echo petites; else echo "$1"; fi; }
 # one. Several (PREVOL-257: a lot built on another lot, which entered since: PAQUET-41.md), « git merge-base » names
 # only one, and the other lot's files read as this lot's own: the ancestors are merged in memory, as git's own merge
 # does for its base. A file they disagree on keeps its conflict marks there, so it still differs from the branch and
-# is still checked. A git that cannot merge in memory: the single ancestor, as before (stricter, never looser).
+# is still checked. git failing to put them together: refused, as the portal, never read against one of them alone.
 common_base() { # <head> <branch>
   local bases
   bases="$(git merge-base --all "$1" "$2")" || return 1
   # shellcheck disable=SC2086 # one word per base
-  joined $bases || git merge-base "$1" "$2"
+  joined $bases
 }
 # These commits merged in memory. (Dated as the newest of them, as the portal's: the same twice give the same text.)
 joined() { # <commit> [<commit> …]
@@ -84,7 +84,7 @@ joined() { # <commit> [<commit> …]
     rc=0
     tree="$(dry_merge "$one" "$next")" || rc=$?
     [ "$rc" -le 1 ] || return 1
-    day="@$(git show -s --format=%ct "$one" "$next" | sort -n | tail -1) +0000"
+    day="@$(git show -s --format=%ct "$one" "$next" | sort -n | tail -1) +0000" || return 1
     one="$(GIT_AUTHOR_NAME=pre-vol GIT_AUTHOR_EMAIL=pre-vol@localhost GIT_COMMITTER_NAME=pre-vol GIT_COMMITTER_EMAIL=pre-vol@localhost \
       GIT_AUTHOR_DATE="$day" GIT_COMMITTER_DATE="$day" git commit-tree "$(printf '%s\n' "$tree" | sed -n 1p)" -p "$one" -p "$next" -m "pre-vol: common base")" || return 1
   done
@@ -155,6 +155,7 @@ register_ok() { # <reviewed> <common base> <integration's> <branch's>
       for (l in seen) {
         o = n["o", l] + 0; b = n["b", l] + 0; t = n["t", l] + 0; have = n["l", l] + 0
         want = b && !o ? (t > b ? t - b : 0) : t
+        if (t == b) want = o # (the integration left it as it was: the lot decides)
         if (o && !b && o > t) want = o
         if (have != want && !(have == 0 && o && !b && !t && theirs[seen[l]] && own[seen[l]] == 1 && left[seen[l]] == 1 && both[seen[l]] == 1)) exit 1
       }
@@ -428,7 +429,11 @@ for zone in "$@"; do
       head="$real"
     fi
   fi
-  base="$(common_base "$head" "$branch")" || base="$branch"
+  if ! base="$(common_base "$head" "$branch")"; then
+    bad "la base commune de la branche et de l'intégration ne se calcule pas (git en panne, ou histoires sans lien)" \
+      "relancer ; si cela dure, « git merge-base --all » dit pourquoi"
+    base="$branch"
+  fi
   # Work left uncommitted in the team's workshop never reaches the portal.
   shop="$(git worktree list --porcelain | awk -v b="refs/heads/$branch" '$1 == "worktree" {w = $2} $1 == "branch" && $2 == b {print w}')"
   # (« T »: a file the workshop links, a linked submodule of engine/third_party/…, as in the integration's own check.)
@@ -448,8 +453,9 @@ for zone in "$@"; do
       bad "la relecture ne nomme pas le commit qu'elle a lu (ligne « relu : <sha> »${read_sha:+ ; « $read_sha » est inconnu ici})" "ajouter « relu : <sha du commit relu> » dans $review"
     else
       said=()
-      with_head="$(common_base "$read_sha" "$head")" || with_head=""
-      with_base="$(common_base "$read_sha" "$base")" || with_base=""
+      unread=0
+      with_head="$(common_base "$read_sha" "$head")" || { with_head=""; unread=1; }
+      with_base="$(common_base "$read_sha" "$base")" || { with_base=""; unread=1; }
       while IFS= read -r f; do
         [ -n "$f" ] && ! came_by_merge "$f" "$read_sha" "$base" "$branch" "$with_head" "$with_base" && said+=("$f")
       done < <(after_review "$read_sha" "$base" "$branch" | grep -vxF "$review" || true)
@@ -458,7 +464,10 @@ for zone in "$@"; do
         # (A file that is its very text is cleared, no other; git failing here: the reading file by file stands.)
         ! right="$(set_right "$read_sha" "$branch" "$replay" "$review" "$base" "$head" "${said[@]}")" || after="$right"
       fi
-      if [ -z "${after# }" ]; then
+      if [ "$unread" -eq 1 ]; then
+        bad "le commit relu ($(git rev-parse --short "$read_sha")) ne se compare pas à l'intégration (git en panne, ou histoires sans lien)" \
+          "relancer ; si cela dure, « git merge-base --all » dit pourquoi"
+      elif [ -z "${after# }" ]; then
         ok "relecture commitée, « relu : $(git rev-parse --short "$read_sha") », rien n'a changé depuis"
       else
         bad "changé après la relecture ($(git rev-parse --short "$read_sha")) :$after" \
@@ -665,9 +674,8 @@ for zone in "$@"; do
     if ! git merge-base --is-ancestor "$real" "$held"; then
       rc=0
       clash="$(dry_merge "$held" "$real")" || rc=$?
-      if [ "$rc" -eq 0 ]; then
-        head="$(joined "$held" "$real")" || head="$held"
-      else
+      if [ "$rc" -ne 0 ] || ! head="$(joined "$held" "$real")"; then
+        head="$held"
         bad "ce qui est ouvert ici ne se fusionne pas avec l'intégration ($integration, ${real:0:7}) : $(printf '%s\n' "$clash" | sed 1d | tr '\n' ' ')" \
           "fusionner $integration ici et régler le conflit, puis relancer : la suite est comparée à ce qui est ouvert, sans l'intégration"
       fi

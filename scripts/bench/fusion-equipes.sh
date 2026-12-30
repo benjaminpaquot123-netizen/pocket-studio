@@ -47,12 +47,13 @@ note() { [ ! -f scripts/bench/alerte-repetition.py ] || python3 -I scripts/bench
 # « git merge-base » names only one of them, and what the others hold reads as this lot's own. They are put together in
 # memory, as git's own merge does for its base. A text they disagree on keeps its conflict marks there: it differs
 # from the branch, so it is still checked (a binary, or a file one of them deleted, is one version whole: the merge
-# itself stops on it). A git that cannot do it in memory: the single ancestor (stricter, never looser).
+# itself stops on it). git failing to put them together: refused, never read against one of them alone (what the
+# others hold, undone since, would not be seen).
 common_base() { # <commit> <commit>
   local bases
   bases="$(git merge-base --all "$1" "$2")" || return 1
   # shellcheck disable=SC2086 # one word per base
-  joined $bases || git merge-base "$1" "$2"
+  joined $bases || { echo "git cannot put the common ancestors of $1 and $2 together: the gate stops here." >&2; return 1; }
 }
 # These commits put together in memory. (Dated as the newest of them, never of this minute: the marks of a clash name
 # the commit made just before, so the same commits put together twice would not be the same text.)
@@ -63,7 +64,7 @@ joined() { # <commit> [<commit> …]
     rc=0
     tree="$(git merge-tree --write-tree --name-only "$one" "$next" 2> /dev/null)" || rc=$?
     [ "$rc" -le 1 ] && [ -n "$tree" ] || return 1
-    day="@$(git show -s --format=%ct "$one" "$next" | sort -n | sed -n '$p') +0000"
+    day="@$(git show -s --format=%ct "$one" "$next" | sort -n | sed -n '$p') +0000" || return 1
     one="$(GIT_AUTHOR_NAME=portail GIT_AUTHOR_EMAIL=portail@localhost GIT_COMMITTER_NAME=portail GIT_COMMITTER_EMAIL=portail@localhost \
       GIT_AUTHOR_DATE="$day" GIT_COMMITTER_DATE="$day" git commit-tree "$(sed -n 1p <<< "$tree")" -p "$one" -p "$next" -m "portal: common base")" || return 1
   done
@@ -132,6 +133,7 @@ register_ok() { # <reviewed> <common base> <integration's> <branch's>
       for (l in seen) {
         o = n["o", l] + 0; b = n["b", l] + 0; t = n["t", l] + 0; have = n["l", l] + 0
         want = b && !o ? (t > b ? t - b : 0) : t
+        if (t == b) want = o # (the integration left it as it was: the lot decides)
         if (o && !b && o > t) want = o
         if (have != want && !(have == 0 && o && !b && !t && theirs[seen[l]] && own[seen[l]] == 1 && left[seen[l]] == 1 && both[seen[l]] == 1)) exit 1
       }

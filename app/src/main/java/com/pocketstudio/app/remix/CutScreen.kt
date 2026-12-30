@@ -705,12 +705,15 @@ fun CutScreen(
                   // No room for its 48 dp under the parts: no chip over them, the bottom's fade says more waits.
                   val chipHeight = with(androidx.compose.ui.platform.LocalDensity.current) { 48.dp.toPx() }
                   val room by remember(chipHeight) { derivedStateOf { said.chips.bottom + chipHeight <= minOf(said.curve.top, said.view.bottom) } }
-                  if (hint != null && hint.shown && !squeezed && (room || !bigText || cramped)) PiecesBelowChip(hint, scope, Modifier.layout { m, c ->
-                      val p = m.measure(c.copy(minWidth = 0, minHeight = 0))
-                      val x = (if (beside) (pinch.left - said.view.left).toInt() - 8.dp.roundToPx() else c.maxWidth) - p.width
-                      val y = minOf((said.curve.top - said.view.top).toInt() - 2.dp.roundToPx(), c.maxHeight) - p.height
-                      layout(c.maxWidth, c.maxHeight) { p.place(x, y) }
-                  })
+                  if (hint != null && hint.shown && !squeezed && (room || !bigText || cramped)) {
+                      PiecesBelowChip(hint, scope, Modifier.layout { m, c ->
+                          val p = m.measure(c.copy(minWidth = 0, minHeight = 0))
+                          val x = (if (beside) (pinch.left - said.view.left).toInt() - 8.dp.roundToPx() else c.maxWidth) - p.width
+                          val y = minOf((said.curve.top - said.view.top).toInt() - 2.dp.roundToPx(), c.maxHeight) - p.height
+                          layout(c.maxWidth, c.maxHeight) { p.place(x, y) }
+                      }.onGloballyPositioned { said.more = said.at(it) })
+                      androidx.compose.runtime.DisposableEffect(said) { onDispose { said.more = androidx.compose.ui.geometry.Rect.Zero } }
+                  }
                 }
                 if (wide) {
                     Row(Modifier.weight(1f).padding(start = 12.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -774,7 +777,34 @@ private class SaidPlace {
     /** The tiles, where tools come after them (a short screen in large text only). */
     var tiles by mutableStateOf(androidx.compose.ui.geometry.Rect.Zero)
 
+    /** « ↓ N autres » while it shows: a message leaves it seen and free to touch (REP-RESTES-ECRANS). */
+    var more by mutableStateOf(androidx.compose.ui.geometry.Rect.Zero)
+
     private val ceiling get() = maxOf(view.top, chips.bottom).toInt()
+
+    /**
+     * Where a message lies while « ↓ N autres » shows: beside it when its words hold there right above the curve, else
+     * over the whole width, above the chip when that holds, else under it, over the curve. [heightAt] is the message's
+     * height at a width, [leastWide] the width its longest word and its buttons ask for.
+     */
+    fun besideMore(gap: Int, leastWide: Int, heightAt: (Int) -> Int): androidx.compose.ui.unit.IntRect {
+        val left = curve.left.toInt()
+        val right = curve.right.toInt()
+        val before = more.left.toInt() - gap - left
+        val after = right - more.right.toInt() - gap
+        val wide = maxOf(before, after)
+        val foot = curve.top.toInt() - gap / 2
+        if (wide >= leastWide) {
+            val h = heightAt(wide)
+            val x = if (before >= after) left else right - after
+            if (h <= foot - ceiling) return androidx.compose.ui.unit.IntRect(x, foot - h, x + wide, foot)
+        }
+        val h = heightAt(right - left)
+        val over = more.top.toInt() - gap / 2
+        if (h <= over - ceiling) return androidx.compose.ui.unit.IntRect(left, over - h, right, over)
+        val under = more.bottom.toInt() + gap / 2
+        return androidx.compose.ui.unit.IntRect(left, under, right, minOf(under + h, maxOf(curve.bottom.toInt(), under + gap * 6)))
+    }
 
     /**
      * The top of a message [height] high: right above the curve, never over the chips nor out of the column. With the
@@ -846,6 +876,11 @@ private fun SaidOver(
         Modifier.layout { m, c ->
             val gap = 8.dp.roundToPx()
             val over = place.curve
+            if (place.more.height > 0f && over.width > 0f) {
+                val at = place.besideMore(gap, m.minIntrinsicWidth(androidx.compose.ui.unit.Constraints.Infinity)) { m.minIntrinsicHeight(it) }
+                val p = m.measure(androidx.compose.ui.unit.Constraints.fixed(at.width, at.height))
+                return@layout layout(c.maxWidth, c.maxHeight) { p.place(at.left, at.top) }
+            }
             val wide = if (over.width > 0) over.width.toInt() else c.maxWidth - 2 * gap
             val p = m.measure(androidx.compose.ui.unit.Constraints(minWidth = wide, maxWidth = wide, maxHeight = place.room(96.dp.roundToPx()).coerceAtMost(c.maxHeight)))
             layout(c.maxWidth, c.maxHeight) { p.place(if (over.width > 0) over.left.toInt() else gap, place.top(p.height, gap)) }
@@ -867,7 +902,7 @@ private fun SaidOver(
         } else if (kept != null && onWorkshop != null) {
             Text(
                 trCount(kept, "1 bout rangé dans l'atelier", "%d bouts rangés dans l'atelier"),
-                style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.weight(1f).padding(vertical = 6.dp).testTag("cut_shelved"),
+                style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.weight(1f).verticalScroll(reading).padding(vertical = 6.dp).testTag("cut_shelved"),
             )
             TextButton(onClick = { dismissShelved(); onWorkshop() }, modifier = Modifier.testTag("cut_shelved_see")) { Text(tr("Voir")) }
             TextButton(onClick = dismissShelved, modifier = Modifier.testTag("cut_shelved_ok")) { Text(tr("OK")) }

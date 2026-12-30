@@ -363,6 +363,104 @@ void testSongComesInOnTimeAfterATempoMovedInTheCountIn() {
     engine.collectGarbage();
 }
 
+struct Move { int at; int param; float value; };
+
+/** A low tone through the live effects alone (steps of 6000 frames), [moves] made on their frames: the biggest jump from [from] on. */
+float jumpThroughFx(const std::vector<Move>& moves, int from, int frames, float hz = 100.0f) {
+    constexpr int kStep = 6000, kBlock = 50;
+    ps::PerformanceFx fx;
+    fx.prepare(kRate);
+    fx.setStepFrames(kStep);
+    fx.setClock(true);
+    std::vector<float> l(static_cast<size_t>(frames));
+    for (size_t i = 0; i < l.size(); ++i) l[i] = 0.5f * std::sin(6.2831853f * hz * static_cast<float>(i) / kRate);
+    auto r = l;
+    for (int pos = 0; pos < frames; pos += kBlock) {
+        for (const auto& m : moves) {
+            if (m.at == pos) fx.setParam(m.param, m.value);
+        }
+        if (pos % kStep == 0) fx.onStep(0, pos / kStep, 16);
+        fx.process(l.data() + pos, r.data() + pos, kBlock);
+    }
+    return jumpIn(l, from, frames);
+}
+
+/** S-12-1. The brake let go and pressed again at once, twice: no jump, with the tape's restart or without, on the grid or not. */
+void testBrakePressedAgainRightAfterLettingGoDoesNotClick() {
+    using P = ps::PerformanceFx;
+    for (const float restart : {0.0f, 0.3f, 0.9f}) {
+        for (const float grid : {0.0f, 0.3f}) {
+            float worst = 0.0f;
+            int at = 0;
+            for (int gap = 50; gap <= 800; gap += 50) {
+                for (const int held : {300, 5950, 9050, 11900}) {
+                    for (const int press : {50, 150, 400}) {
+                        const int start = 24000, let = start + held, again = let + gap;
+                        const float j = jumpThroughFx({{0, P::BrakeLength, 0.6f}, {0, P::BrakeRestart, restart}, {0, P::Grid, grid}, {start, P::TapeStop, 1.0f},
+                            {let, P::TapeStop, 0.0f}, {again, P::TapeStop, 1.0f}, {again + press, P::TapeStop, 0.0f}, {again + 2 * press, P::TapeStop, 1.0f}}, start - 100, start + 24000);
+                        if (j > worst) worst = j, at = gap;
+                    }
+                }
+            }
+            std::printf("  restart %.1f, grid %.1f: worst jump %.4f, %d frames after\n", restart, grid, worst, at);
+            CHECK(worst < 0.03f);
+        }
+    }
+}
+
+/** S-n1-2. Two brakes that end an effect, « reset all » right after a brake, « reverse » as the tape catches up: no jump. */
+void testBrakesTooCloseToEachOtherDoNotClick() {
+    using P = ps::PerformanceFx;
+    float ends = 0.0f, all = 0.0f, back = 0.0f;
+    uint32_t seed = 12345;
+    const auto draw = [&](int below) {
+        seed = seed * 1664525u + 1013904223u;
+        return static_cast<int>((seed >> 8) % static_cast<uint32_t>(below)) * 50;
+    };
+    for (int k = 0; k < 300; ++k) {
+        const float hz = 80.0f + static_cast<float>(k % 40);
+        // Two short holds of the chopper, each ending in a brake.
+        std::vector<Move> m{{0, P::ReleaseMode, 0.6f}, {0, P::BrakeLength, 0.6f}, {0, P::BrakeRestart, k % 2 != 0 ? 0.9f : 0.0f}, {0, P::Grid, 0.0f}};
+        int at = 24000 + draw(60);
+        m.push_back({at, P::TapeStop, 1.0f});  // a tape well slowed down first
+        at += 3000 + draw(200);
+        m.push_back({at, P::TapeStop, 0.0f});
+        for (const int p : {+P::Chop, +P::Reverse, +P::HalfTime}) {
+            m.push_back({at, p, 1.0f});
+            at += 50 + draw(8);
+            m.push_back({at, p, 0.0f});
+            at += 50 + draw(8);
+        }
+        ends = std::max(ends, jumpThroughFx(m, 23000, 60000, hz));
+        // Brakes, then everything put back.
+        m.resize(4);
+        m[0].value = 0.0f;
+        m[1].value = k % 3 != 0 ? 0.9f : 0.6f;
+        at = 24000 + draw(60);
+        for (int i = 0; i < 2 + k % 2; ++i) {
+            m.push_back({at, P::TapeStop, 1.0f});
+            at += i == 0 ? 3000 + draw(200) : 50 + draw(4);
+            m.push_back({at, P::TapeStop, 0.0f});
+            at += 50 + draw(4);
+        }
+        if (k % 4 < 2) m.push_back({at, P::TapeStop, 1.0f});
+        at += 50 + draw(4);
+        m.push_back({at, P::ResetAll, 1.0f});
+        all = std::max(all, jumpThroughFx(m, 23000, 60000, hz));
+    }
+    // The tape let go, starting up again over a beat (24000 frames): « reverse » as it gets back to the music.
+    for (int let = 45050; let <= 48000; let += 350) {
+        for (int before = -100; before <= 1000; before += 50) {
+            back = std::max(back, jumpThroughFx({{0, P::BrakeLength, 0.9f}, {0, P::BrakeRestart, 0.9f}, {0, P::Grid, 0.0f}, {24000, P::TapeStop, 1.0f},
+                {let, P::TapeStop, 0.0f}, {let + 24000 - before, P::Reverse, 1.0f}}, let + 20000, let + 28000, 107.0f));
+        }
+    }
+    std::printf("  worst jump: brakes that end an effect %.4f, reset all %.4f, reverse as the tape gets back %.4f\n", ends, all, back);
+    CHECK(ends < 0.03f);
+    CHECK(all < 0.03f);
+    CHECK(back < 0.015f);
+}
+
 }  // namespace p36
 
 #define PS_P36_TESTS \
@@ -375,4 +473,6 @@ void testSongComesInOnTimeAfterATempoMovedInTheCountIn() {
     {"p36_song_on_an_odd_step_swings_with_the_beat", p36::testSongOnAnOddStepSwingsWithTheBeat}, \
     {"p36_song_comes_in_on_time_with_its_copy_just_before", p36::testSongComesInOnTimeWithItsCopyJustBefore}, \
     {"p36_song_comes_in_on_time_after_a_tempo_moved_in_the_count_in", p36::testSongComesInOnTimeAfterATempoMovedInTheCountIn}, \
+    {"p36_brake_pressed_again_right_after_letting_go_does_not_click", p36::testBrakePressedAgainRightAfterLettingGoDoesNotClick}, \
+    {"p36_brakes_too_close_to_each_other_do_not_click", p36::testBrakesTooCloseToEachOtherDoNotClick}, \
 

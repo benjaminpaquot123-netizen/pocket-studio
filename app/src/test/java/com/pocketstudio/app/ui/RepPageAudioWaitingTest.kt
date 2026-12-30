@@ -100,6 +100,10 @@ class RepPageAudioWaitingTest {
 
     @Test fun recordStaysWithBothAt130() = recordStays(1.3f, 1.3f)
 
+    @Test fun recordStaysWithASmallInterfaceAndTheTextAt150() = recordStays(1.5f, 0.85f)
+
+    @Test fun recordStaysWithASmallInterfaceAndTheTextAt200() = recordStays(2f, 0.85f)
+
     /** The page scrolled down to the last button: the note is read there too, and the page does not move. */
     @Test
     fun theNoteIsReadWhereverThePageIsScrolled() {

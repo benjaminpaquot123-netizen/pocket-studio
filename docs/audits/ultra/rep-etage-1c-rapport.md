@@ -22,7 +22,7 @@ corrige: REP-ETAGE-1C-1 | gravité: grave | rejeu impossible : défaut trouvé p
 | 1 | À 200 %, sur la page Audio du Mode simple, je vois la carte « Enregistrer sur » et le nom de l'onglet. | tenté : rouge avant, vert après |
 | 2 | À 100 % et 130 %, « Enregistrer » reste sous mon doigt quand la musique part. | tenu au départ de la musique, et aussi à 150 et 200 % ; une exception au-dessus de 130 %, voir « Ce qui n'est pas vert » |
 
-- Cause : la place gardée pour la plus longue note de lecture (CMA-89) grandit avec les lettres ; à 200 % elle ne laissait rien à la liste.
+- Cause : la place gardée pour la plus longue note de lecture (CMA-89) grandit avec les lettres ; à 200 %, au banc, avec le message du moteur, elle ne laissait rien à la liste.
 - Correction : au-dessus de 130 %, sur cette page tenue droite, la note que ▶ fait venir n'est ni affichée ni réservée.
 
 ## Mesuré (360 × 780 dp, avec le message « moteur audio » du banc)
@@ -34,7 +34,7 @@ corrige: REP-ETAGE-1C-1 | gravité: grave | rejeu impossible : défaut trouvé p
 | 150 % | 127 dp | 211 dp | non |
 | 200 % | 0 dp | 120 dp | non |
 
-Ces chiffres comptent le message « Le moteur audio n'a pas démarré », toujours là au banc et rare sur un téléphone. Sans lui (mesures du relecteur) : 301 → 385 dp à 150 %, 178 → 318 dp à 200 % ; la carte s'atteignait donc déjà en défilant. La page entièrement vide ne valait qu'avec ce message.
+Ces chiffres comptent le message « Le moteur audio n'a pas démarré », toujours là au banc et rare sur un téléphone. Sans lui (mesures du relecteur) : 301 → 385 dp à 150 %, 178 → 318 dp à 200 % ; en français et en allemand, la carte s'atteignait donc déjà en défilant. En français, la page entièrement vide ne valait qu'avec ce message ; en néerlandais, elle l'était aussi sans lui (0 → 108 dp).
 
 ## Joué
 

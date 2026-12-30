@@ -2,11 +2,18 @@ package com.pocketstudio.app.ui
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.content.res.Configuration
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pocketstudio.app.Metrics
@@ -53,8 +60,7 @@ internal fun ColumnScope.VoicePage(shell: Shell) {
     val recordTarget by rhythmVm.recordTarget.collectAsStateWithLifecycle()
     val takeSaving by rhythmVm.takeSaving.collectAsStateWithLifecycle()
     val takesAlone by rhythmVm.alone.collectAsStateWithLifecycle()
-WithPartHeader(rhythmVm, simple, keepsNotePlace = true) { partModifier ->
-    if (!simple) VoiceDotLine()
+    val tracks: @Composable (Modifier, (@Composable ColumnScope.() -> Unit)?) -> Unit = { partModifier, head ->
                                     AudioTracksScreen(
         AudioTracksUi(
             project.audioTracks, recording, info,
@@ -135,6 +141,28 @@ WithPartHeader(rhythmVm, simple, keepsNotePlace = true) { partModifier ->
             holdAlone = rhythmVm::holdAlone,
         ),
         modifier = partModifier,
+        head = head,
     )
     }
+    if (!voicePageScrollsWhole()) WithPartHeader(rhythmVm, simple, keepsNotePlace = true) { partModifier ->
+        if (!simple) VoiceDotLine()
+        tracks(partModifier, null)
+    } else Box(Modifier.fillMaxSize()) {
+        com.pocketstudio.app.sounds.PresetStars {
+            tracks(Modifier) {
+                PartHeaderLine(rhythmVm, simple, keepsNotePlace = true, waitingApart = true)
+                if (!simple) VoiceDotLine()
+            }
+        }
+        PartWaitingNote(rhythmVm, Modifier.align(Alignment.TopStart))
+    }
 }
+
+/**
+ * Lot REP-PAGE-AUDIO: upright, above 130 % of letters (the phone's times the app's), what stands over the tracks took the
+ * whole page and no « Enregistrer » could be reached: there it scrolls away with them.
+ */
+@Composable
+internal fun voicePageScrollsWhole(): Boolean =
+    LocalConfiguration.current.orientation != Configuration.ORIENTATION_LANDSCAPE &&
+        LocalDensity.current.fontScale * com.pocketstudio.ui.LocalUiScale.current > 1.31f

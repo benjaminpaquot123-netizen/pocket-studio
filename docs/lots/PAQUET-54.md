@@ -109,11 +109,21 @@ T18-14 garde un moyen déjà avoué, `TutoController.kt:1175`.
 ### T18-17 réparé, rentré par la porte (`ad453ed423`, fiche `a5197792a4`)
 - Tête `1016dcc7bf` (relecture 0/0). Le retour d'office aux familles ne vaut plus que dans la bibliothèque (`backToFolders`).
 - **V1-104 : partiel.** La bibliothèque est traitée ; le choix de son du pad du Live reste (`ui/AppRootPadLivePick.kt`, lot suivant, pas réparé ici).
-- Les tampons du tableau ci-dessus sont périmés : les sept morceaux se rejouent sur cette tête.
+- Le tableau ci-dessus est périmé. Rejoué sur le code réparé (`bf9a647d1d`) :
 
-## 8. Ce qui n'est pas vert
-`filtres` rouge (§ 7) ; `rejeux-1`, `traces` et `prevol-controles` pas joués ; les 18 traces pas posées ; pas de CI ; captures périmées pas comptées.
+| Morceau | Résultat |
+|---|---|
+| `filtres` | vert, 340 s (`T1816LayersBackTest` compris) |
+| `prevol-classes` | vert, 1056 s |
+| `prevol-garde` | vert, 1002 s (un premier passage coupé par une limite de temps de ma commande, sans verdict) |
+| `prevol-modele` | vert, 305 s |
+| `rejeux-1` | vert, 2428 s |
+| `traces` | vert, 1831 s : 19 traces posées (T18-17 est entré deux fois), tête `6c7a499274` |
+| `prevol-controles` | en dernier, sur la tête finale : son tampon est sur `eq/porte/paquet-54/prevol-controles` |
 
-## 9. Reprise
-Au réveil avec le sha « fini » de T18-17 : le vérifier, `porte-paquet.sh --large eq/paquet-54 t18 17`, les sept morceaux sur la tête finale (sans `nohup`),
-push, une seule CI complète, attente, verdict.
+- **Juge mesuré sur `6c7a499274` : 1189, l'égal de l'intégration.**
+- Textes de l'intégration `ee4f6df942` fusionnés ensuite (`DECISIONS.md`, `EN-COURS.md`), aucun conflit, aucun code.
+
+## 8. Suite
+Le résultat de `prevol-controles`, la CI, les captures périmées et ce qui n'est pas vert sont écrits sur la branche `eq/paquet-54-notes` :
+`prevol-controles` et la CI ne valent que sur la tête exacte, celle-ci ne bouge donc plus.

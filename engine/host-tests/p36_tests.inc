@@ -198,6 +198,60 @@ void testTapeStopLetGoIsNeverLouder() {
     CHECK(worst < 1.02f);
 }
 
+/**
+ * Two notes that touch on step [meets], swung, and the tempo moving at frame [at]: how far the first one's end is
+ * from the second one's start, in frames (> 0: they overlap, < 0: a hole).
+ */
+int64_t touchGap(int meets, int at, double from, double to, double swing) {
+    constexpr int kBlock = 32, kStep = ps::NoteTrack::kTicksPerStep;
+    ps::Sequencer sequencer;
+    sequencer.prepare(kRate);
+    sequencer.setTempo(from);
+    sequencer.setSwing(swing);
+    auto notes = std::make_unique<ps::NoteTrack>();
+    notes->setSteps(64);
+    notes->setNote(0, ps::NoteTrack::pack(0, meets * kStep, 57), 0.9f);
+    notes->setNote(1, ps::NoteTrack::pack(meets * kStep, 4 * kStep, 64), 0.9f);
+    notes->setCount(2);
+    struct Sink {
+        int64_t off = -1, on = -1;
+        int frame = 0;
+        void noteOn(int pitch, float, int offset) { if (pitch == 64) on = frame + offset; }
+        void noteOff(int pitch, int offset) { if (pitch == 57) off = frame + offset; }
+    } heard;
+    sequencer.start(0);
+    for (int frame = 0; frame < 6 * kRate && (heard.off < 0 || heard.on < 0); frame += kBlock) {
+        if (frame == at) sequencer.setTempo(to);
+        sequencer.advance(kBlock, [&](int offset, int step) { notes->onStep(offset, step, sequencer.samplesPerStep(), sequencer.swing()); });
+        heard.frame = frame;
+        notes->advance(kBlock, heard);
+    }
+    CHECK(heard.off >= 0 && heard.on >= 0);
+    return heard.off - heard.on;
+}
+
+/** S-19-3. The tempo moves while playing, with swing: two notes that touch neither overlap nor leave a hole. */
+void testTouchingNotesStayTogetherWhenASwungTempoMoves() {
+    for (const auto& [from, to] : {std::pair{120.0, 140.0}, {120.0, 240.0}, {140.0, 120.0}, {120.0, 60.0}, {60.0, 240.0}}) {
+        for (const double swing : {0.3, 0.6, 0.75}) {
+            int64_t over = 0, hole = 0;
+            int bad = 0, all = 0;
+            for (const int meets : {3, 4, 5}) {
+                for (int at = 0; at < 6 * 12000; at += 160) {
+                    const int64_t gap = touchGap(meets, at, from, to, swing);
+                    over = std::max(over, gap);
+                    hole = std::min(hole, gap);
+                    bad += std::abs(gap) > 2;
+                    ++all;
+                }
+            }
+            std::printf("  %.0f to %.0f BPM, swing %.2f: overlap %.1f ms, hole %.1f ms, %d places of %d\n", from, to, swing, static_cast<double>(over) / 48.0,
+                static_cast<double>(-hole) / 48.0, bad, all);
+            CHECK(bad == 0);
+        }
+    }
+}
+
 }  // namespace p36
 
 #define PS_P36_TESTS \
@@ -206,4 +260,5 @@ void testTapeStopLetGoIsNeverLouder() {
     {"p36_throw_restarted_at_a_new_tempo_lasts_its_beat", p36::testThrowRestartedAtANewTempoLastsItsBeat}, \
     {"p36_throw_goes_on_over_stop_and_a_count_in", p36::testThrowGoesOnOverStopAndACountIn}, \
     {"p36_tape_stop_let_go_is_never_louder", p36::testTapeStopLetGoIsNeverLouder}, \
+    {"p36_touching_notes_stay_together_when_a_swung_tempo_moves", p36::testTouchingNotesStayTogetherWhenASwungTempoMoves}, \
 

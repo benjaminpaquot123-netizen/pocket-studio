@@ -296,6 +296,8 @@ private fun TutoFaderOverThePanel(spots: com.pocketstudio.app.learn.SpotRegistry
         // A bringing under way: this runs again at its end ([reveal] back to null).
         if (strip == null || panelAt < 0 || reveal != null) return@LaunchedEffect
         delay(FADER_BROUGHT_MS)
+        // Third seat a, screens 104 to 121: the ring's own bringing, longer when the strip is far to the side, put the page back up after this.
+        while (spots.revealing > 0) delay(FADER_WAIT_MS)
         listOf("console_strip_$strip", "mix_strip_$strip").firstNotNullOfOrNull {
             com.pocketstudio.app.learn.faderOverThePanel(view, spots, it, put[0].takeUnless(Float::isNaN))
         }?.let { put[0] = it }
@@ -383,6 +385,9 @@ private const val ROLL_REST_PX = 2f
 
 /** The ring's own bringing done. */
 private const val FADER_BROUGHT_MS = 500L
+
+/** How often the end of the ring's bringing is looked for. */
+private const val FADER_WAIT_MS = 100L
 
 /** Two rows of the piano roll. */
 private val ROLL_ROWS_LEAST = androidx.compose.ui.unit.Dp(40f)

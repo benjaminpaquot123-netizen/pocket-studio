@@ -78,6 +78,9 @@ class SpotRegistry {
      */
     var coverTop: Float = Float.MAX_VALUE
 
+    /** T18-14, V2-154: how many [revealTargets] and [SpotNode.reveal] are still scrolling: whoever places the page after one waits for it. */
+    internal var revealing: Int = 0
+
     /** The window's height in pixels (0: not known yet). */
     var windowHeight: Float = 0f
 
@@ -236,6 +239,8 @@ internal class SpotNode(
      */
     fun reveal(below: Float = 0f, above: Float = 0f, near: Float = above) {
         if (isAttached) coroutineScope.launch {
+            val counted = registry
+            counted?.let { it.revealing++ }
             runCatching {
                 if (width > 0f && height > 0f) {
                     // Audit ultra round 1, n° 34 (seat A b, 200 %): the room asked for (what is above, the tuto's panel
@@ -293,6 +298,7 @@ internal class SpotNode(
                     }
                 } else bringIntoView()
             }
+            counted?.let { it.revealing-- }
         }
     }
 
@@ -730,15 +736,20 @@ suspend fun revealAndCheck(registry: SpotRegistry, targets: List<String>) {
  * lands on the knobs a step names this way.
  */
 suspend fun revealTargets(registry: SpotRegistry, targets: List<String>): Boolean {
-    var found = false
-    for (i in 0 until REVEAL_TRIES) {
-        if (registry.revealOrder(targets).any { registry.reveal(it) }) { found = true; break }
-        kotlinx.coroutines.delay(REVEAL_WAIT_MS)
+    registry.revealing++
+    try {
+        var found = false
+        for (i in 0 until REVEAL_TRIES) {
+            if (registry.revealOrder(targets).any { registry.reveal(it) }) { found = true; break }
+            kotlinx.coroutines.delay(REVEAL_WAIT_MS)
+        }
+        kotlinx.coroutines.delay(REVEAL_SETTLE_MS)
+        // A screen too short for what is over the target too (the cells' line, the tuto's panel unfolded): the target alone, it comes first.
+        if (found && registry.hidden(targets) != null && registry.revealOrder(targets).any { registry.reveal(it, withHead = false) }) kotlinx.coroutines.delay(REVEAL_SETTLE_MS)
+        return found
+    } finally {
+        registry.revealing--
     }
-    kotlinx.coroutines.delay(REVEAL_SETTLE_MS)
-    // A screen too short for what is over the target too (the cells' line, the tuto's panel unfolded): the target alone, it comes first.
-    if (found && registry.hidden(targets) != null && registry.revealOrder(targets).any { registry.reveal(it, withHead = false) }) kotlinx.coroutines.delay(REVEAL_SETTLE_MS)
-    return found
 }
 
 /** A scroll into view takes this long at most. */

@@ -51,6 +51,7 @@ internal suspend fun RhythmViewModel.putClip(id: Int, pcm: Pcm, name: String, li
         throw UserMessage(tr("La piste a été supprimée entre-temps : rien n'a changé."))
     }
     padSamples.register(prepared)
+    endTutoDemoShown()  // read from the project itself, never from « Montre-moi »
     val old = if (inPlace) project.value.audioTracks.firstOrNull { it.id == id }?.clip else null
     val clip = clipOf(sample, pcm).let { c ->
         if (old == null) c
@@ -79,14 +80,17 @@ private fun RhythmViewModel.clipOf(sample: PadSample, pcm: Pcm): AudioClip {
 /** C18-rythme-98: [pcm] on an audio track made for it, both in one undo step (on one left empty meanwhile, if any). */
 private suspend fun RhythmViewModel.putClipOnNewTrack(pcm: Pcm, name: String) {
     val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, name) }
+    endTutoDemoShown()  // the project itself, or « Montre-moi » would become it
     val now = project.value
-    val next = if (now.audioTracks.any { it.clip == null }) now else now.addAudioTrack()
+    // Not the empty track a take is being recorded on.
+    fun free(t: AudioTrack) = t.clip == null && t.id != _audioRecording.value?.track
+    val next = if (now.audioTracks.any(::free)) now else now.addAudioTrack()
     if (next == null) {
         prepared.native.close()
         throw UserMessage(noTrackLeft())
     }
     padSamples.register(prepared)
-    val made = next.audioTracks.first { t -> t.clip == null && (next === now || now.audioTracks.none { it.id == t.id }) }
+    val made = next.audioTracks.first { t -> free(t) && (next === now || now.audioTracks.none { it.id == t.id }) }
     session.edit { next.withAudioTrack(made.copy(clip = clipOf(sample, pcm))) }
     pushAudio()
     pushMixer()

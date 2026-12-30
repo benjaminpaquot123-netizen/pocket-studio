@@ -7,6 +7,7 @@ import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.RhythmViewModel.UserMessage
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.engine.OfflineExport
+import com.pocketstudio.model.Project
 import com.pocketstudio.model.i18n.tr
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
@@ -23,24 +24,30 @@ import kotlinx.coroutines.withContext
  */
 internal fun RhythmViewModel.resampleSongBody(bars: Int) {
     if (!NativeEngine.isAvailable || _sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return
-    val p = project.value
-    val frames = OfflineExport.framesFor(bars, p.tempoBpm, p.beatsPerBar)
-    if (frames > AudioDecoder.MAX_SECONDS * OfflineExport.SAMPLE_RATE) {
-        _sampleTask.value = SampleTask.Failed(tr("Trop long à ce tempo : choisis moins de mesures."))
+    fun length(p: Project) = OfflineExport.framesFor(bars, p.tempoBpm, p.beatsPerBar)
+        .takeIf { it <= AudioDecoder.MAX_SECONDS * OfflineExport.SAMPLE_RATE }
+    val tooLong = tr("Trop long à ce tempo : choisis moins de mesures.")
+    if (length(project.value) == null) {
+        _sampleTask.value = SampleTask.Failed(tooLong)
         return
     }
     val busy = tr("Enregistrement du morceau…")
     resampleCancelled = false
     sampleJob(busy, cancellable = true) {
         // C18-rythme-441: as an export, the instruments in first (no stand-in captured).
-        withContext(Dispatchers.Main) { awaitSoundsLoaded() }
+        // The project as it is then: its tempo may have changed meanwhile, and the length goes with it.
+        val p = withContext(Dispatchers.Main) {
+            awaitSoundsLoaded()
+            project.value
+        }
+        val frames = length(p) ?: throw UserMessage(tooLong)
         // A private engine costs tens of milliseconds to build: here, off the main thread (this
         // work runs on IO); described on the main thread, like every other command.
         val job = finishOrRelease(Dispatchers.IO, OfflineExport::close) { OfflineExport() }!!
         val data = try {
             withContext(Dispatchers.Main) {
                 // As the export of the same loop (C18-rythme-440): out of the song, its curves held where the part first plays.
-                describe(job, project.value, song = false, soloChannel = null)
+                describe(job, p, song = false, soloChannel = null)
                 resampling = job
             }
             kotlinx.coroutines.coroutineScope {

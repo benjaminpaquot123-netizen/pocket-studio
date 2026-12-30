@@ -29,8 +29,8 @@ internal fun RhythmViewModel.importAudioBody(id: Int, uri: Uri) {
             when {
                 pcm.frames >= AudioDecoder.TRACK_MAX_SECONDS.toLong() * pcm.sampleRate ->
                     _notice.value = tr("Ce fichier dure plus de %d minutes : seul le début est gardé.", AudioDecoder.TRACK_MAX_SECONDS / 60)
-                // A song clip plays once from its bar, whatever its length; a scene clip loops.
-                !clip.song && pcm.seconds > loopSeconds ->
+                // A song clip plays once from its bar, whatever its length; a scene clip loops, unless set to play once.
+                !clip.song && !clip.once && pcm.seconds > loopSeconds ->
                     _notice.value = tr("À ce tempo, « %1\$s » est trop long pour une boucle (mesures au plus : %2\$d) : choisis « Tout le morceau » pour qu'il joue en entier.", name, maxLoopSteps() / project.value.stepsPerBar)
             }
         }

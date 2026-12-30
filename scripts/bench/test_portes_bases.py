@@ -157,5 +157,111 @@ class SinceTheReview(Doors):
                     ["commun.txt"])
 
 
+class AlreadyIn(Doors):
+    """« déjà dans l'intégration »: only when the branch's head really is in the integration, wherever this is played."""
+    IN = "déjà dans l'intégration"
+    REAL = "se fusionne sans conflit"
+
+    def lots(self, clash_with=None):
+        """A reviewed lot that is not in the integration, which moved on since."""
+        self.start()
+        self.git("checkout", "-q", "-b", LOT)
+        self.lot()
+        self.git("checkout", "-q", "int")
+        self.integration_moves()
+        if clash_with:
+            self.write("commun.txt", self.read("commun.txt").replace("ligne 5\n", clash_with))
+            self.commit("the integration touches the lot's line")
+
+    def played(self, *args, name="int"):
+        return self.preflight(*args, PS_INTEGRATION=name)[1]
+
+    def test_from_the_lot_s_own_workshop_the_merge_is_really_tried(self):
+        self.lots()
+        self.git("checkout", "-q", LOT)
+        out = self.played()
+        self.assertNotIn(self.IN, out)
+        self.assertIn(self.REAL, out)
+        self.assertIn("1 commit(s) d'intégration que la branche n'a pas", out)
+        self.lots(clash_with="ligne 5 intégration\n")
+        self.git("checkout", "-q", LOT)
+        out = self.played()
+        self.assertNotIn(self.IN, out)
+        self.assertIn("conflit de fusion sur 1 fichier(s) : commun.txt", out)
+
+    def test_the_other_checks_are_real_too_from_the_lot_s_workshop(self):
+        self.lots()
+        self.git("checkout", "-q", LOT)
+        self.write("docs/decisions/tour-9-autre.md", "- pas à lui\n")
+        self.commit("writes another lot's decisions")
+        out = self.played()
+        self.assertIn("changé après la relecture (", out)
+        self.assertIn("docs/decisions/tour-9-autre.md", next(x for x in out.splitlines() if "décisions écrites ailleurs" in x))
+
+    def test_a_batch_that_holds_the_lot_is_not_the_integration(self):
+        self.lots()
+        self.git("checkout", "-q", "-b", "eq/paquet-1", "int")
+        self.merge(LOT)
+        out = self.played()
+        self.assertNotIn(self.IN, out)
+        self.assertIn(self.REAL, out)
+
+    def test_a_lot_given_after_the_one_built_on_it_is_not_in(self):
+        self.lots()
+        self.git("checkout", "-q", "-b", "eq/tour-9-haut", LOT)
+        self.write("app/haut.kt", "le lot du haut\n")
+        self.commit("the lot above")
+        self.git("checkout", "-q", "int")
+        out = self.played("tour-9", "haut", "z")
+        self.assertNotIn(self.IN, out)
+        self.assertEqual(out.count(self.REAL), 2, out)
+
+    def test_two_lots_from_one_s_workshop_still_collide(self):
+        """Played from the first lot's workshop, the second is tried on top of the integration AND the first."""
+        self.lots()
+        self.git("checkout", "-q", "-b", "eq/tour-9-y", "int")
+        self.write("app/mien.kt", "un autre texte\n")
+        self.commit("a lot that collides")
+        self.git("checkout", "-q", LOT)
+        out = self.played("tour-9", "z", "y")
+        self.assertNotIn(self.IN, out)
+        self.assertIn("conflit de fusion sur 1 fichier(s) : app/mien.kt", out)
+
+    def test_a_branch_really_in_is_said_in(self):
+        self.lots()
+        self.merge(LOT)
+        self.assertIn(self.IN, self.played())
+        self.git("checkout", "-q", LOT)
+        self.assertIn(self.IN, self.played(), "from the lot's workshop as well")
+
+    def test_the_integration_known_by_origin_alone(self):
+        self.lots()
+        self.git("update-ref", "refs/remotes/origin/ailleurs", "int")
+        self.git("checkout", "-q", LOT)
+        out = self.played(name="ailleurs")
+        self.assertNotIn(self.IN, out)
+        self.assertIn(self.REAL, out)
+        self.git("checkout", "-q", "int")
+        self.merge(LOT)
+        self.git("update-ref", "refs/remotes/origin/ailleurs", "int")
+        self.assertIn(self.IN, self.played(name="ailleurs"))
+
+    def test_an_old_local_copy_of_the_integration_is_not_believed(self):
+        """The local branch is behind origin's: origin's is the integration."""
+        self.lots()
+        self.git("branch", "vieille", "int")
+        self.merge(LOT)
+        self.git("update-ref", "refs/remotes/origin/vieille", "int")
+        self.assertIn(self.IN, self.played(name="vieille"))
+
+    def test_an_unknown_integration_is_a_refusal(self):
+        self.lots()
+        self.git("checkout", "-q", LOT)
+        code, out = self.preflight(PS_INTEGRATION="inconnue")
+        self.assertEqual(code, 1, out)
+        self.assertNotIn(self.IN, out)
+        self.assertIn("RECALÉ  l'intégration « inconnue » est introuvable", out)
+
+
 if __name__ == "__main__":
     unittest.main()

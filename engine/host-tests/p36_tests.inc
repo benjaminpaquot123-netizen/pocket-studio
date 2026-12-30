@@ -544,6 +544,121 @@ void testUnisonCurveIsTheSameWhateverTheBlock() {
     }
 }
 
+/** A soft held note through the effect [type] of its track. */
+std::unique_ptr<ps::Engine> heldThroughEffect(int type) {
+    using P = ps::Synth;
+    auto engine = std::make_unique<ps::Engine>(kRate);
+    const std::pair<int, float> soft[] = {{P::Osc1Wave, 0.0f}, {P::OscMix, 0.0f}, {P::Cutoff, 0.35f}, {P::Resonance, 0.0f}, {P::FilterEnvAmount, 0.0f},
+        {P::AmpSustain, 1.0f}, {P::NoiseLevel, 0.0f}, {P::Lfo1ToPitch, 0.0f}, {P::Lfo2ToCutoff, 0.0f}};
+    for (const auto& [knob, value] : soft) engine->post({C::SynthParam, value, knob});
+    engine->post({C::SetInsertType, 0.0f, 2 * ps::Mixer::kInserts, type});
+    return engine;
+}
+
+/** The biggest bend of the wave (its second difference) over its peak: a click stands out there. */
+float bendOf(const std::vector<float>& out) {
+    float worst = 0.0f;
+    for (size_t i = 4; i < out.size(); i += 2) worst = std::max(worst, std::fabs(out[i] - 2.0f * out[i - 2] + out[i - 4]));
+    return worst / std::max(1e-6f, peakOf(out));
+}
+
+struct Knob { const char* name; int type, param; };
+const Knob kKnobs[] = {{"equaliser, low cut", ps::InsertSlot::ParamEqFx, 3}, {"equaliser, highs", ps::InsertSlot::ParamEqFx, 2},
+    {"compressor, mix", ps::InsertSlot::Comp, 8}, {"filter, cutoff", ps::InsertSlot::Filter, 0}, {"saturation, mix", ps::InsertSlot::Saturation, 1},
+    {"distortion, level", ps::InsertSlot::DistortionFx, 3}, {"clipper, drive", ps::InsertSlot::ClipperFx, 0}, {"chorus, mix", ps::InsertSlot::Chorus, 3}};
+
+/** S-37-3. Play given under a held note, a curve's first point far from where the knob was: no click. */
+void testCurveThatStartsWithPlayDoesNotClick() {
+    for (const auto& k : kKnobs) {
+        float worst = 0.0f;
+        for (const float was : {0.0f, 1.0f}) {
+            const auto engine = heldThroughEffect(k.type);
+            const int slot = 2 * ps::Mixer::kInserts;
+            engine->post({C::SetInsertParam, was, slot, k.param});
+            engine->post({C::SetAutomationTarget, 0.0f, 0, ps::Automation::pack(ps::Automation::InsertParam, 2, 0, k.param)});
+            for (int i = 0; i < 16; ++i) engine->post({C::SetAutomationPoint, 1.0f - was, 0, i});
+            engine->post({C::SynthNoteOn, 0.9f, 45});
+            renderOut(*engine, kRate + 77);
+            engine->post({C::SetTransport, 1.0f});
+            worst = std::max(worst, bendOf(renderOut(*engine, 4800)));
+        }
+        std::printf("  %-20s bend at the start %.4f\n", k.name, worst);
+        CHECK(worst < 0.03f);
+    }
+}
+
+/** S-37-1. The same knobs turned by a finger, without any curve, in a few wide moves: no click. */
+void testKnobTurnedByAFingerDoesNotClick() {
+    for (const auto& k : kKnobs) {
+        const auto engine = heldThroughEffect(k.type);
+        const int slot = 2 * ps::Mixer::kInserts;
+        engine->post({C::SetInsertParam, 0.0f, slot, k.param});
+        engine->post({C::SynthNoteOn, 0.9f, 45});
+        renderOut(*engine, kRate + 77);
+        float worst = 0.0f;
+        for (const float v : {0.25f, 0.5f, 0.8f, 1.0f, 0.6f, 0.3f, 0.0f}) {
+            engine->post({C::SetInsertParam, v, slot, k.param});
+            worst = std::max(worst, bendOf(renderOut(*engine, 1024)));
+        }
+        std::printf("  %-20s bend under the finger %.4f\n", k.name, worst);
+        CHECK(worst < 0.03f);
+    }
+}
+
+/** Peak above 8 kHz, dB: two second-order high-passes in a row. */
+double hiss(const std::vector<float>& v) {
+    const double w0 = 6.283185307 * 8000.0 / kRate, c = std::cos(w0), al = std::sin(w0) / 1.41421356, a0 = 1.0 + al;
+    const double b0 = (1.0 + c) / 2.0 / a0, b1 = -(1.0 + c) / a0, a1 = -2.0 * c / a0, a2 = (1.0 - al) / a0;
+    double z[4] = {}, peak = 0.0;
+    for (size_t i = 0; i < v.size() / 2; ++i) {
+        double x = v[i * 2];
+        for (int k = 0; k < 2; ++k) {
+            const double y = b0 * x + z[k * 2];
+            z[k * 2] = b1 * x - a1 * y + z[k * 2 + 1];
+            z[k * 2 + 1] = b0 * x - a2 * y;
+            x = y;
+        }
+        if (i > 2000) peak = std::max(peak, std::fabs(x));
+    }
+    return 20.0 * std::log10(peak + 1e-9);
+}
+
+/** S-37-1. The pre-delay under a curve or a finger, and the shared effects' own knobs: no tick. */
+void testPreDelayAndSharedKnobsDoNotTick() {
+    const struct { const char* name; int bus, param; } knobs[] = {{"shared reverb, pre-delay", 0, 3}, {"shared reverb, width", 0, 2},
+        {"shared echo, feedback", 1, 1}, {"shared echo, ping-pong", 1, 2}, {"insert reverb, pre-delay", -1, 2}};
+    for (const auto& k : knobs) {
+        for (const bool curve : {true, false}) {
+            const auto engine = heldThroughEffect(k.bus < 0 ? +ps::InsertSlot::ReverbFx : +ps::InsertSlot::None);
+            const int slot = 2 * ps::Mixer::kInserts;
+            const auto turn = [&](float v) {
+                if (k.bus < 0) engine->post({C::SetInsertParam, v, slot, k.param});
+                else engine->post({C::SetBusParam, v, k.bus, k.param});
+            };
+            if (k.bus >= 0) engine->post({C::SetSend, 1.0f, 2, k.bus});
+            else engine->post({C::SetInsertParam, 1.0f, slot, 3});
+            turn(0.0f);
+            if (curve) {
+                engine->post({C::SetAutomationTarget, 0.0f, 0, k.bus < 0 ? ps::Automation::pack(ps::Automation::InsertParam, 2, 0, k.param)
+                                                                        : ps::Automation::pack(ps::Automation::BusParam, 0, k.bus, k.param)});
+                for (int i = 0; i < 16; ++i) engine->post({C::SetAutomationPoint, static_cast<float>(i < 8 ? i : 16 - i) / 8.0f, 0, i});
+            }
+            engine->post({C::SynthNoteOn, 0.9f, 45});
+            renderOut(*engine, 2 * kRate);
+            if (curve) engine->post({C::SetTransport, 1.0f});
+            std::vector<float> out;
+            for (int i = 0; i < 16; ++i) {
+                if (!curve) turn(static_cast<float>(i < 8 ? i : 16 - i) / 8.0f);
+                const auto part = renderOut(*engine, 6016);
+                out.insert(out.end(), part.begin(), part.end());
+            }
+            const double db = hiss(out);
+            std::printf("  %-25s %s: %.1f dB of ticks\n", k.name, curve ? "curve " : "finger", db);
+            CHECK(db < -55.0);
+        }
+    }
+}
+
 }  // namespace p36
 
 #define PS_P36_TESTS \
@@ -560,4 +675,7 @@ void testUnisonCurveIsTheSameWhateverTheBlock() {
     {"p36_brake_pressed_again_right_after_letting_go_does_not_click", p36::testBrakePressedAgainRightAfterLettingGoDoesNotClick}, \
     {"p36_brakes_too_close_to_each_other_do_not_click", p36::testBrakesTooCloseToEachOtherDoNotClick}, \
     {"p36_unison_curve_is_the_same_whatever_the_block", p36::testUnisonCurveIsTheSameWhateverTheBlock}, \
+    {"p36_curve_that_starts_with_play_does_not_click", p36::testCurveThatStartsWithPlayDoesNotClick}, \
+    {"p36_knob_turned_by_a_finger_does_not_click", p36::testKnobTurnedByAFingerDoesNotClick}, \
+    {"p36_pre_delay_and_shared_knobs_do_not_tick", p36::testPreDelayAndSharedKnobsDoNotTick}, \
 

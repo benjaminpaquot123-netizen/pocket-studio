@@ -50,7 +50,7 @@ mesure avant : freins rapprochés 0,3022 ; « Tout remettre » 0,1175 ; « Inver
 mesure après : 0,0102 ; 0,0095 ; 0,0094
 
 S-28a-1
-mesure avant : la chanson entre 74,7 ms avant le beat ; 149,7 ms avec un passage à 60 BPM en route
+mesure avant : la chanson entre 74,7 ms avant le beat, aussi avec un passage à 60 BPM en route ou un swing réglé en route
 mesure après : 0,3 ms
 
 S-28a-2
@@ -71,7 +71,7 @@ mesure après : 0,0125 ; 0,0009 ; 0,0013 ; 0,0012 ; 0,0026 ; 0,0061 ; 0,0034 ; 0
 
 S-37-1, réglage tourné au doigt, cassure
 mesure avant : coupe-bas 0,7564 ; compresseur 0,0421 ; filtre 0,0275 ; saturation 0,0076 ; distorsion 0,2142 ; clipper 0,3207 ; chorus 0,4298 ; aigus 0,0004
-mesure après : 0,0114 ; 0,0014 ; 0,0005 ; 0,0008 ; 0,0064 ; 0,0093 ; 0,0060 ; 0,0004
+mesure après : 0,0061 ; 0,0011 ; 0,0004 ; 0,0008 ; 0,0020 ; 0,0051 ; 0,0060 ; 0,0004
 
 S-37-1, tic (courbe, puis doigt)
 mesure avant : réverbe commune, pré-délai −33,6 et −34,0, largeur −64,9 et −37,8 ; écho commun, feedback −66,3 et −42,0, ping-pong −72,7 et −47,0 ; pré-délai de la réverbe d'une piste −42,6 et −42,9 ; forme du trémolo −49,3 et −59,2

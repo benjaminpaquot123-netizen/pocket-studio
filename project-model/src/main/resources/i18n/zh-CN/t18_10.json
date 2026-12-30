@@ -1,1 +1,4 @@
-{}
+{
+  "Touche des notes ou trace un cadre pour les choisir (cadre : tiens d'abord le doigt sur une case vide, puis glisse) ; glisse une note choisie pour tout déplacer. Couloir du bas : la force de chaque note.": "点音符或画框来选择（画框：先用手指按住一个空格，再拖动）；拖动一个选中的音符可以全部移动。底部一栏：每个音符的力度。",
+  "Touche une case : ajoute une note. Touche une note : l'enlève ; si elle est choisie, il faut deux touches : « Aucune », puis la note. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "点一格：添加音符。点一个音符：删除它；如果它已选中，要点两下：先点“无”，再点音符。长按：它的菜单（力度、复制、删除…）。拖动：移动，拖末端：拉长。顶部数字：选中整小节。底部一栏：拖动设置力度。"
+}

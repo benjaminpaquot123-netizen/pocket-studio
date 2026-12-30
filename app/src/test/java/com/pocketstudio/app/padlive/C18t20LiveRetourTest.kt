@@ -10,6 +10,7 @@ import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.AudioClip
 import com.pocketstudio.model.addAudioTrack
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.Project
@@ -245,7 +246,12 @@ class C18t20LiveRetourTest {
     @Test
     fun noAudioTrackLeftWhenThePadsAreWrittenIsSaid() {
         val vm = takeJustEnded(end = 816).vm
-        vm.session.edit { p -> generateSequence(p) { it.addAudioTrack("Voix") }.last() }
+        // None empty: « Avec huit pistes audio dont une vide, les pads d'une prise Live se posent sur la piste vide »
+        // (C18-rythme-79, docs/audits/ultra/c18t-91b-rapport.md). They were eight empty ones here before.
+        vm.session.edit { p ->
+            val full = generateSequence(p) { it.addAudioTrack("Voix") }.last()
+            full.copy(audioTracks = full.audioTracks.map { t -> if (t.clip != null) t else t.copy(clip = AudioClip("voix.wav", "Voix", seconds = 2.0, song = true)) })
+        }
         assertFalse("still being written", hasPads(vm.project.value))
         settle { vm.notice.value?.contains("pads live") == true }
         assertEquals("Les pistes audio sont toutes prises : les pads live de cette prise n'ont pas été gardés.", vm.notice.value)

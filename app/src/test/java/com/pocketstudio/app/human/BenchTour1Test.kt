@@ -76,6 +76,8 @@ class BenchTour1Test : HumanTester("tour-1") {
         act("attends 1")
         val vm = rhythm()!!
         vm.startRecording()
+        // V1-197: « Je touche le micro d'un pad : un décompte s'affiche » : three seconds before the microphone opens.
+        act("attends 4")
         // The recorder starts off the main thread: the voice is heard from its first read (the bench's clock jumps).
         val until = System.currentTimeMillis() + 10_000
         while (BenchMic.opened == 0 && System.currentTimeMillis() < until) Thread.sleep(10)

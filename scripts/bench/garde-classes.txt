@@ -38,3 +38,4 @@ com.pocketstudio.app.acid.Tour11SAcidHeaderTest
 *.RepPageAudioRemixHeadTest
 *.RepRestesEcransCutChipTest
 *.RepRestesEcransNoticeTest
+*.RepRestesEcransNoticeBarsTest

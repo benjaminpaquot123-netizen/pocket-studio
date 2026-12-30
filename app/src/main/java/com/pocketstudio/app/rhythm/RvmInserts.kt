@@ -10,6 +10,7 @@ import com.pocketstudio.model.FxPresets
 import com.pocketstudio.model.Insert
 import com.pocketstudio.model.Mixer
 import com.pocketstudio.model.Project
+import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.insertsOf
 import com.pocketstudio.model.withFx
 import com.pocketstudio.model.withInsertScenes
@@ -76,6 +77,9 @@ internal fun RhythmViewModel.applyFxBody(ch: Int, presetId: String) {
     if (longFxRefused(edit(project.value))) return
     session.edit(transform = edit)
     if (project.value.automation.size != lanes) pushAutomation()
+    // V2-030: the ambience took the replaced effects' curves with it: said, wherever it was put from.
+    val gone = lanes - project.value.automation.size
+    if (gone > 0) saidDone(if (gone == 1) tr("Ambiance posée : la courbe de l'effet remplacé est partie.") else tr("Ambiance posée : les courbes des effets remplacés sont parties."))
     if (NativeEngine.isAvailable) {
         val c = project.value.mixer.channels[ch]
         pushInserts(ch, c.inserts)

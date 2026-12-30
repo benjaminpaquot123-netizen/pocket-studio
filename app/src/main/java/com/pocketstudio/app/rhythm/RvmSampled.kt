@@ -105,6 +105,7 @@ internal fun RhythmViewModel.soundOnKeys(pcm: Pcm, name: String, kind: String?, 
                     ),
                 )
             }
+            soundChosenOn(id)
             AppLog.add("Piste ${id + 1} : « $name » au clavier, note d'origine ${root?.let { "%.2f".format(it) } ?: "inconnue (Do 3)"}")
             pushInstrument()
             pushSampled(id = id)
@@ -167,7 +168,7 @@ internal fun RhythmViewModel.importTrackSoundBody(uri: Uri) {
             return@launch
         }
         AppLog.add("Son au clavier importé « $name » : ${"%.1f".format(pcm.seconds)} s")
-        soundOnKeys(pcm.withoutTail(), name, null, id, life)
+        if (soundOnKeys(pcm.withoutTail(), name, null, id, life)) sayFileCut(pcm)
     }
 }
 

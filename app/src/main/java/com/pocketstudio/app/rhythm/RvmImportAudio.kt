@@ -33,6 +33,6 @@ internal fun RhythmViewModel.importAudioBody(id: Int, uri: Uri) {
             clip?.song != true && pcm.seconds > loopSeconds ->
                 _notice.value = tr("À ce tempo, une piste audio boucle au bout de 64 mesures : choisis « Tout le morceau » pour que « %s » joue en entier.", name)
         }
-        putClip(id, pcm, name, life)
+        putClip(id, pcm, name, life, keep = clip)
     }
 }

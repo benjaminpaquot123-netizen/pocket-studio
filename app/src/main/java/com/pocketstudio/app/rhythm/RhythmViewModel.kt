@@ -475,6 +475,8 @@ data class ExportUi(
                     // Tour 6, seat A c (E2): the volume the NEXT file aims at (« Streaming », « Club », « Auto ») is no change of the
                     // song: choosing it called the song « changé depuis cet export ».
                     mixer = withoutTarget(q.mixer),
+                    // C18-rythme-393: nor how it is listened to, nor how the Live shows it (no export reads them).
+                    loopPart = false, songLoops = false, liveQuantum = 1, liveQuantumFine = 0, liveRows = 0,
                 )
             }.hashCode()
 
@@ -618,6 +620,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** True when the app opened on no project because the last one crashed it twice as it opened. */
     val rescued: Boolean get() = opened.rescued
 
+    internal val curveMemory = CurveMemory()
     val session: ProjectSession = ProjectSession(
         id = projectId,
         initial = opened.project,
@@ -627,7 +630,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // Lot 1: no project open (the last one deleted): a blank one in memory, never written.
         // REV-L680: nor over a project that could be neither read nor moved aside.
         persist = opened.writable && !com.pocketstudio.app.projects.CurrentProject.isNone(projectId),
-    ).apply { beforeChange = { endTutoDemoShown() } }
+    ).apply { beforeChange = { endTutoDemoShown(); curveMemory.seen(session.project.value) } }
     val project: StateFlow<Project> = session.project
 
     /**
@@ -925,9 +928,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     internal var recordHandle = 0L
     internal var recordPoll: kotlinx.coroutines.Job? = null
 
-    /** Audio track [id] sounds in song [part] (null: scene [scene] alone); never the track being retaken (live only). */
+    /** Audio track [id] sounds in song [part] (null: scene [scene] alone, or a take of the song itself heard alone, C18-rythme-124); never the track being retaken (live only). */
     internal fun audioPlays(p: Project, id: Int, part: SongPart?, scene: Int): Boolean =
-        p.audioPlays(id, part, scene) && (NativeEngine.isCapturing || takeMuted != id)
+        (p.audioPlays(id, part, scene) || part == null && songTakeAlone(p, id)) && (NativeEngine.isCapturing || takeMuted != id)
 
     /** The audio track whose clip is silent while a new take is recorded on it (P3: no double voice). */
     internal var takeMuted: Int? = null
@@ -1431,10 +1434,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * The grid as it was before each finger's press that launched ([pressLive]), by what it
-     * pressed (a column's key, [ROW_PRESS] for a row or « ■ Tout »): a retract puts back what
-     * waited before that press, whatever another finger pressed since.
+     * pressed (a column's key, [ROW_PRESS] for a row or « ■ Tout »), the last press on top: a
+     * retract puts back what waited before that press, whatever another finger pressed since.
      */
-    internal val beforePress = HashMap<String, com.pocketstudio.model.LiveState>()
+    internal val beforePress = HashMap<String, ArrayDeque<BeforePress>>()
 
     fun pressLive(key: String?, scene: Int): Boolean = pressLiveBody(key, scene)
 
@@ -1673,6 +1676,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** [session.undoDepth] just after the last take was written (its undo step on top). */
     internal var performanceDoneDepth = -1
+    /** V2-082: the undo steps of the song versions dropped right after that take, oldest first ([canUndoPerformance]). */
+    internal val versionDropsAfterTake = ArrayList<Any?>()
+    /** V2-066: the undo step of the last song version dropped, taken back from its own sheet. */
+    internal var versionDropStep: Any? = null
+    /** That version, with its place in the list: brought back during a take, when [undo] waits. */
+    internal var versionDropped: Pair<Int, com.pocketstudio.model.SongVersion>? = null
     /** The id of the last take written ([Project.liveTake] while the song holds it). */
     internal var performanceDoneId = ""
 
@@ -2826,7 +2835,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // A target chosen after the export (the file aims at another) is a plain step: Annuler takes it back to the
         // export's own target, never further than that step.
         val e = _export.value
-        val fresh = e.files.isNotEmpty() && !e.staleFor(before)
+        val fresh = e.files.isNotEmpty() && !e.staleFor(before) && e.files.none { it.extension == "mid" }  // a MIDI file aims at no loudness (C18-rythme-321)
         val choice = com.pocketstudio.model.LoudnessTargets.choiceOf(before.mixer)
         val sameTarget = choice == e.targetChoice &&
             (choice != com.pocketstudio.model.TargetChoice.FREE || before.mixer.pro?.targetLufs?.toDouble() == e.targetLufs)
@@ -2904,6 +2913,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     internal class Renamed(val key: String, val old: String, val name: String, val step: Any?, val at: Long)
     internal var renamed: Renamed? = null
     internal var renames = 0
+    /** What the share going on gives back when it is cancelled (V2-041, V2-129). */
+    internal val shareKept = ShareKept()
 
     /** The studio voices last sent to the live engine (null: unknown, everything is sent). */
     internal var pushedVoices: Map<Int, PadVoice>? = null
@@ -3426,27 +3437,60 @@ internal fun userCutSetting(was: com.pocketstudio.model.SongCuts, now: com.pocke
 
 /**
  * CMA-45: what an undo took back, from the project [before] it to the one [after]: a few words for « Annulé : … »
- * (the most telling difference first; « la dernière action » when none is named).
+ * (V2-021: everything that changed, tempo and structure first; « la dernière action » when none is named).
  */
 internal fun undoneWhat(before: Project, after: Project): String {
     // T17-131: a line's or a track's notes without its sound, or a sound changed was said « les notes ».
     fun line(a: com.pocketstudio.model.AcidPattern) = a.copy(sound = com.pocketstudio.model.AcidSound())
-    fun notes(p: Project) = listOf(line(p.acid), p.synthNotes, p.tracks.map { it.id to it.notes }, p.scenes.map { listOf(line(it.acid), it.synthNotes, it.trackNotes) })
-    fun sounds(p: Project) = listOf(p.acid.sound, p.scenes.map { it.acid.sound }, p.synth, p.plaits, p.sampled, p.tracks.map { listOf(it.engine, it.synth, it.plaits, it.instrument, it.sampled, it.multi, it.voice808, it.layers) })
-    fun drums(p: Project) = listOf(p.drums, p.scenes.map { it.drums })
-    return when {
-        before.name != after.name -> tr("le nom du morceau")
-        before.tempoBpm != after.tempoBpm -> tr("le tempo")
-        before.scenes.map { it.chords } != after.scenes.map { it.chords } || before.harmony != after.harmony -> tr("les accords")
-        before.song != after.song || before.scenes.size != after.scenes.size -> tr("la structure du morceau")
-        drums(before) != drums(after) -> tr("la batterie")
-        before.audioTracks != after.audioTracks -> tr("les pistes audio")
-        notes(before) != notes(after) -> tr("les notes")
-        // The sound before the mix: a sound chosen may set its strip too.
-        sounds(before) != sounds(after) -> tr("le son")
-        before.mixer != after.mixer -> tr("le mixage")
-        else -> tr("la dernière action")
+    // What each part plays, the one shown included: its name, or another part shown in between, is not an edit.
+    fun parts(p: Project) = p.allScenes.indices.map { i ->
+        val s = if (i == p.scene) p.currentSceneContent() else p.allScenes[i]
+        s.copy(name = "", label = "", chordStarts = emptyMap(), ownHits = emptyMap(), trackNotes = s.trackNotes.filterValues { it.notes.isNotEmpty() })
     }
+    val was = parts(before)
+    val now = parts(after)
+    val moved = was != now && was.size == now.size && was.groupingBy { it }.eachCount() == now.groupingBy { it }.eachCount()
+    // Parts moved, copied or taken away are the structure alone: nothing in them was edited.
+    fun edited(what: (com.pocketstudio.model.Scene) -> Any?): Boolean {
+        val a = was.map(what)
+        val b = now.map(what)
+        return when {
+            moved -> false
+            a.size == b.size -> a != b
+            else -> { val more = if (a.size > b.size) a else b; (if (a.size > b.size) b else a).any { it !in more } }
+        }
+    }
+    val had = before.tracks.associateBy { it.id }
+    val has = after.tracks.associateBy { it.id }
+    fun sound(t: com.pocketstudio.model.InstrumentTrack) = listOf(t.engine, t.synth, t.plaits, t.instrument, t.sampled, t.multi, t.voice808, t.layers)
+    fun first(p: Project) = listOf(p.synth, p.plaits, p.sampled)
+    val sounds = had.keys.filter { id -> has[id]?.let { sound(it) != sound(had.getValue(id)) } == true }
+    val firstSound = first(before) != first(after)
+    val acidSound = edited { it.acid.sound }
+    val audio = (before.audioTracks + after.audioTracks).map { it.id }.distinct()
+        .filter { id -> before.audioTracks.firstOrNull { it.id == id } != after.audioTracks.firstOrNull { it.id == id } }
+    // A sound chosen, a track added or a first take may set its strip too: that strip is not a mix of its own.
+    val strips = (sounds + (had.keys + has.keys).filter { (it in had) != (it in has) }).map { com.pocketstudio.model.InstrumentTrack.mixerChannel(it) } +
+        audio.map { com.pocketstudio.model.AudioTrack.mixerChannel(it) } +
+        listOfNotNull(com.pocketstudio.model.InstrumentTrack.mixerChannel(0).takeIf { firstSound }, com.pocketstudio.model.AutoTarget.ACID_CHANNEL.takeIf { acidSound })
+    fun mix(p: Project) = p.mixer.copy(channels = p.mixer.channels.mapIndexed { i, c -> if (i in strips) com.pocketstudio.model.Channel() else c })
+    val all = listOfNotNull(
+        tr("le nom du morceau").takeIf { before.name != after.name },
+        tr("le tempo").takeIf { before.tempoBpm != after.tempoBpm },
+        tr("le swing").takeIf { before.swing != after.swing },
+        tr("la mesure").takeIf { before.beatsPerBar != after.beatsPerBar },
+        tr("les accords").takeIf { before.harmony != after.harmony || edited { it.chords } },
+        tr("la structure du morceau").takeIf { before.song != after.song || was.size != now.size || moved },
+        tr("la batterie").takeIf { edited { it.drums } },
+        tr("les pistes audio").takeIf { before.audioTracks != after.audioTracks },
+        tr("les notes").takeIf { had.keys != has.keys || edited { listOf(line(it.acid), it.synthNotes, it.trackNotes) } },
+        // The sound before the mix: a sound chosen may set its strip too.
+        tr("le son").takeIf { acidSound || firstSound || sounds.isNotEmpty() },
+        tr("le mixage").takeIf { mix(before) != mix(after) },
+        // A part copied, moved or taken away takes its curves along: that is the structure alone.
+        tr("l'automation").takeIf { !moved && was.size == now.size && before.automation != after.automation },
+    )
+    return if (all.isEmpty()) tr("la dernière action") else all.joinToString(com.pocketstudio.model.i18n.listComma())
 }
 
 /**

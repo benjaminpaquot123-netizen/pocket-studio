@@ -1,0 +1,11 @@
+{
+  "Prise annulée. Ce que tu avais supprimé ensuite est revenu.": "Nagranie cofnięte. To, co usunięto po nim, wróciło.",
+  "D'autres changements ont suivi : utilise ↶ en haut pour revenir en arrière pas à pas.": "Potem były inne zmiany: użyj ↶ u góry, żeby cofać krok po kroku.",
+  "La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.": "Poprzednie nagranie, w innym miejscu, już nie gra: zostaje w „Nagrania” tej ścieżki.",
+  "Fichier MIDI ajouté : %1$s (%2$s).": "Dodano plik MIDI: %1$s (%2$s).",
+  "Version supprimée.": "Wersja usunięta.",
+  "Kit « %s » sur les pads : va dans Batterie (Annuler possible).": "Zestaw „%s” na padach: przejdź do Perkusji (można cofnąć).",
+  "le swing": "swing",
+  "la mesure": "metrum",
+  "l'automation": "automatyka"
+}

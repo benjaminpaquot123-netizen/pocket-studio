@@ -2,10 +2,14 @@ package com.pocketstudio.app.rhythm
 
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.RhythmViewModel.PadsWriting
+import com.pocketstudio.model.AudioClip
 import com.pocketstudio.model.AudioTrack
+import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.LiveClip
+import com.pocketstudio.model.PadTakeRecord
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.withAudioTrack
 import com.pocketstudio.model.withPadsTrack
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.map
@@ -40,12 +44,12 @@ internal fun RhythmViewModel.followPadsWriting() {
 /**
  * The live pads the take played, as one sound on a new audio track « Pads live », a song clip
  * where the take begins in the song ([songStart]), in every undo and redo step the take is in:
- * they come and go with it. No free audio track: returned to be said, the take keeps the rest.
+ * they come and go with it. Eight audio tracks: on one that holds nothing (C18-rythme-79). None left: returned to be said, the take keeps the rest.
  */
 internal fun RhythmViewModel.bouncePerformancePads(spans: List<com.pocketstudio.model.LivePadTake.Span>, clips: List<LiveClip?>, start: Int, end: Int, songStart: Int): String? {
     if (spans.isEmpty()) return null
     val p = project.value
-    if (p.audioTracks.size >= AudioTrack.MAX) {
+    if (p.audioTracks.size >= AudioTrack.MAX && p.emptyAudioTrack() == null) {
         return tr("Les pistes audio sont toutes prises : les pads live de cette prise n'ont pas été gardés.")
     }
     val bpm = p.tempoBpm
@@ -73,7 +77,9 @@ internal fun RhythmViewModel.writePads(
         val record = com.pocketstudio.app.padlive.PerfExport.record(-1, spans, clips, start, end, bpm)
         // In every step the take is in (↶ and ↷ alike) and in what a take under way goes back to; never a step of its own.
         fun added(q: Project): Project? = writing.replacedIn(q.liveTake)?.let { replaced ->
-            q.withPadsTrack(sample.file, pcm.seconds, songStart, record, heard = !replaced, latest = q.liveTake == writing.takeId)
+            val latest = q.liveTake == writing.takeId
+            q.withPadsTrack(sample.file, pcm.seconds, songStart, record, heard = !replaced, latest = latest)
+                ?: q.withPadsOnEmptyTrack(sample.file, pcm.seconds, songStart, record, heard = !replaced, latest = latest)
         }
         padsWritings -= writing
         val room = added(project.value) != null
@@ -89,5 +95,18 @@ internal fun RhythmViewModel.writePads(
         pushAudio()
         pushMixer()
         AppLog.add("Live : pads gardés (${spans.size} passages, ${"%.1f".format(pcm.seconds)} s)")
-        if (lost == null) _notice.value = tr("Les pads live de ta prise sont sur la piste audio « %s ».", name)
+        val on = project.value.audioTracks.firstOrNull { t -> t.clip?.file == sample.file || t.otherTakes.any { it.file == sample.file } }?.name ?: name
+        if (lost == null) _notice.value = tr("Les pads live de ta prise sont sur la piste audio « %s ».", on)
     }
+
+/** C18-rythme-79: an audio track with nothing on it; one without kept takes first. Null: every track holds a sound. */
+private fun Project.emptyAudioTrack(): AudioTrack? =
+    audioTracks.filter { it.clip == null && it.frozenFrom == null }.let { free -> free.firstOrNull { it.otherTakes.isEmpty() } ?: free.firstOrNull() }
+
+/** [withPadsTrack] when no track can be added: the same sound on [emptyAudioTrack], whose kept takes stay. */
+private fun Project.withPadsOnEmptyTrack(file: String, seconds: Double, songStart: Int, pads: PadTakeRecord, heard: Boolean, latest: Boolean): Project? {
+    val track = emptyAudioTrack() ?: return null
+    val clip = AudioClip(file, DefaultNames.PADS_LIVE, seconds, start = songStart, song = true, bpm = pads.bpm)
+    val written = withAudioTrack(if (heard) track.copy(clip = clip) else track.copy(previous = clip, older = track.otherTakes))
+    return if (latest) written.copy(padLive = written.padLive.copy(take = pads.copy(track = track.id))) else written
+}

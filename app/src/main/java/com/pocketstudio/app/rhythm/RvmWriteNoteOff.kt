@@ -37,6 +37,12 @@ internal fun RhythmViewModel.writeNoteOff(pitch: Int) {
     // As the clean-up of the clip leaves it: « Refaire » finds it again by what it is.
     val note = Note(at, minOf(length, NoteClip.MAX_TICKS), pitch, velocity.coerceIn(0.05f, 1f))
     val near = { n: Note -> n.pitch == pitch && kotlin.math.abs(n.playedStart - at).let { d -> minOf(d, ticks - d) } < step / 2 }
+    // C18-rythme-39: a full loop keeps every note it has; the one played is left out (nothing is said while a take runs).
+    val clip = project.value.sceneView(scene).track(id).notes
+    if (clip.room == 0 && clip.notes.none(near)) {
+        takeDropped { "key $pitch: clip full" }
+        return
+    }
     // Notes there before the take that this one replaces: kept aside for « Refaire » (not the take's own).
     if (_noteTake.value != null) {
         val key = scene to id

@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -59,20 +60,28 @@ private fun headerOf(p: Project, playing: Boolean, songPlaying: Boolean, loopPar
         // ahead for the whole part (review G1, lot « bloquants »); a part picked then leaves the song mode first.
         playing && !songPlaying && waiting != null && waiting != p.scene && waiting in p.allScenes.indices ->
             PartHeaderUi(title, tr("%s arrive à la prochaine mesure…", p.sceneTitle(waiting)), loop = loopPart)
-        armedBySelf && playing -> PartHeaderUi(title, tr("Elle tourne en boucle pendant que tu la modifies. ⟳ Boucler, en haut, pour reprendre le morceau."), loop = true)
-        loopPart && hasSong -> PartHeaderUi(title, tr("En boucle (⟳ Boucler). ▶ joue cette partie seule."), loop = true)
-        songPlaying -> PartHeaderUi(title, tr("Le morceau joue : modifie cette partie et elle reste sous tes doigts, en boucle."))
+        armedBySelf && playing -> PartHeaderUi(title, loopingItselfNote(), loop = true)
+        loopPart && hasSong -> PartHeaderUi(title, loopingNote(), loop = true)
+        songPlaying -> PartHeaderUi(title, songPlaysNote())
         else -> PartHeaderUi(title)
     }
 }
+
+private fun loopingItselfNote() = tr("Elle tourne en boucle pendant que tu la modifies. ⟳ Boucler, en haut, pour reprendre le morceau.")
+private fun loopingNote() = tr("En boucle (⟳ Boucler). ▶ joue cette partie seule.")
+private fun songPlaysNote() = tr("Le morceau joue : modifie cette partie et elle reste sous tes doigts, en boucle.")
+
+/** The notes the music brings or takes away as it starts and stops (see [PartHeader], keepPlaceOf). */
+internal fun partPlayNotes(): List<String> = listOf(loopingItselfNote(), loopingNote(), songPlaysNote())
 
 /**
  * The editors' header: one line, the accent for the part's name; a short note under it when needed.
  * [parts] (the Mode simple, whose top bar has no part chip): a touch on the name lists the parts
  * to edit another ([pick]); [current] is the one shown.
+ * [keepPlaceOf]: the notes whose place is kept, shown or not: the page under the header then never moves as one comes.
  */
 @Composable
-fun PartHeader(ui: PartHeaderUi, modifier: Modifier = Modifier, parts: List<String>? = null, current: Int = 0, pick: (Int) -> Unit = {}, newPart: (() -> Unit)? = null) {
+fun PartHeader(ui: PartHeaderUi, modifier: Modifier = Modifier, parts: List<String>? = null, current: Int = 0, pick: (Int) -> Unit = {}, newPart: (() -> Unit)? = null, keepPlaceOf: List<String> = emptyList()) {
     var open by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
     // Audit ultra round 1, n° 24 (seat B b looked here for a part B): the menu also makes a new part, so it shows with one part too.
     val menu = parts != null && (parts.size > 1 || newPart != null)
@@ -131,9 +140,15 @@ fun PartHeader(ui: PartHeaderUi, modifier: Modifier = Modifier, parts: List<Stri
                 }
             }
         }
-        if (ui.note != null) {
-            // mo1 (tour 11): whole at a big text size (two lines then « … » before: « ⟳ Boucler » lost at 130 %).
-            Text(ui.note, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("part_header_note"))
+        androidx.compose.foundation.layout.Box {
+            // CMA-89: as high as the tallest of them, at this width and text size; neither seen nor read aloud.
+            for (kept in keepPlaceOf) {
+                Text(kept, style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color.Transparent, modifier = Modifier.clearAndSetSemantics { })
+            }
+            if (ui.note != null) {
+                // mo1 (tour 11): whole at a big text size (two lines then « … » before: « ⟳ Boucler » lost at 130 %).
+                Text(ui.note, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("part_header_note"))
+            }
         }
     }
 }

@@ -37,7 +37,8 @@ enum class CommandType : uint8_t {
     CancelLatencyTest,
     // Values below are part of the JNI contract (NativeEngine.kt): append only.
     SetTransport,     // value: 1 = play, 0 = stop; a = count-in bars; b = song step the first step is (started from a later part),
-                      // b < 0: a scene on its own, outside the song (no song position: song clips and curves wait)
+                      // b < 0: a scene on its own, outside the song (no song position: song clips and curves wait);
+                      // on a stop, b = 1: the song's own end (an export), where a frozen track's tail rings on
     SetTempo,         // value: BPM
     SetSwing,         // value: 0..0.75 of a 16th
     SetMetronome,     // value: 1 = on
@@ -752,8 +753,9 @@ private:
     bool muteApplied_ = false, muteWasOn_ = false;
     void restorePunchMute();
     Automation automation_;
-    // `local`: the step from the scene's start (loop curves with a length of their own).
-    void applyAutomation(int patternStep, int songStep, int offset, int local);
+    // The curves' value on the transport's [step] ([local]: the scene's), and their slide to the next one.
+    void applyAutomation(int step, int offset, int local);
+    void slideCurves(int step);
     std::array<std::atomic<float>, kScopeFrames> outScope_{}, micScope_{};
     SpscFloatRing tap_{kTapCapacity};
     std::atomic<bool> tapOn_{false};
@@ -818,7 +820,8 @@ private:
     bool inSong_ = true;       // the song plays (else a scene on its own: no song position)
     void leaveSongNow();
     // `at`: the output frame it happens on (-1: the callback's start, a command).
-    void stopTransport(int64_t at = -1);
+    void stopTransport(int64_t at = -1, bool songEnds = false);
+    bool songEnded_ = false;  // the song stopped the transport by itself; until the app's own stop, or the next start
     std::atomic<int> songStep_{-1};
     std::atomic<uint32_t> sceneSwaps_{0};
     // MarkSong: armed on a quantum (0: none), the song step it starts.
@@ -840,6 +843,20 @@ private:
         int tag = kRowTag;
     };
     std::array<SlotPlay, kSlots> slots_{};
+    // Where a curve is read: the drum loop's step, the song's (-1 outside it) and its track's.
+    struct CurveStep {
+        int pattern, song, local;
+    };
+    // Per slot (last: the master and the shared effects): the drums' loop its curves stay on when the drums start anew
+    // without it (a fill ending the part). steps 0: the drums' loop as it plays.
+    struct CurveClock {
+        int start = 0;
+        int steps = 0;
+    };
+    std::array<CurveClock, kSlots + 1> curveClocks_{};
+    int curveStart_ = 0;  // where the master's and shared effects' curves of the part's length count from
+    CurveStep curveStep(int32_t target, int step) const;
+    void keepCurveClock(int k, int step, int offset, bool drumsAnew);
     bool anyPending_ = false;
     std::array<std::atomic<int>, kSlots> slotTag_{}, slotPending_{}, slotStart_{};
     std::atomic<int> transportStep_{-1};

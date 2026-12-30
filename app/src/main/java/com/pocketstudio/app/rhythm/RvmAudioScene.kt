@@ -2,6 +2,8 @@ package com.pocketstudio.app.rhythm
 
 import com.pocketstudio.model.AudioClip
 import com.pocketstudio.model.Project
+import com.pocketstudio.model.SongPart
+import com.pocketstudio.model.audioPlays
 import com.pocketstudio.model.partAt
 import com.pocketstudio.model.songStepOf
 import kotlinx.coroutines.flow.first
@@ -12,18 +14,27 @@ internal fun RhythmViewModel.editClip(id: Int, key: String? = null, transform: (
     editAudio(id, key) { t -> t.copy(clip = t.clip?.let(transform)) }
 
 /**
- * Its start becomes a bar of the song (true: where the scene shown first plays in the song)
+ * Its start becomes a bar of the song (true: where the clip is first heard in the song)
  * or of the scene again (false: its first bar).
  */
 internal fun RhythmViewModel.setAudioSongBody(id: Int, song: Boolean) = editClip(id) { c ->
     if (c.song == song) return@editClip c
     val p = project.value
     val scene = c.scene ?: p.scene
-    val first = p.song.indexOfFirst { it.scene == scene }
+    val first = p.firstPartHeard(id, scene) { it.scene == scene }
     // Back to a scene clip: the scene of the part it started in, as far into it (C18-morceau-33).
     val part = if (!song) p.partAt(c.start) else -1
     val start = if (song) (if (first >= 0) p.songStepOf(first) else 0) + c.start else p.stepsInto(part, c.start)
     c.copy(song = song, start = start, scene = if (song) null else p.song.getOrNull(part)?.scene ?: p.scene)
+}
+
+/**
+ * The first song part where the clip of track [id] is heard ([scene]: while its track plays that scene), the track's
+ * own cuts and scenes counted (C18-rythme-213). Heard nowhere: the first part that [holds] it.
+ */
+internal fun Project.firstPartHeard(id: Int, scene: Int? = null, holds: (SongPart) -> Boolean): Int {
+    val heard = song.indexOfFirst { audioPlays(id, it) && (scene == null || it.sceneFor(SongPart.audio(id)) == scene) }
+    return if (heard >= 0) heard else song.indexOfFirst(holds)
 }
 
 /** A scene clip plays in the parts of [scene] only (null: in every part). */

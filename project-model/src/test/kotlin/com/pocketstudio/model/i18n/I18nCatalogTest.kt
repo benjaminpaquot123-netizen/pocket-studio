@@ -239,7 +239,7 @@ class I18nCatalogTest {
 
         /** Calls of tr() with a variable, each one's texts checked elsewhere (see the test above). */
         private val CHECKED_SOURCES = setOf(
-            "AppRoot.kt: com.pocketstudio.model.PlaitsPatch.PARAMS.getOrElse(target.param - 1) { \"réglage\" }",
+            "AppRootMix.kt: com.pocketstudio.model.PlaitsPatch.PARAMS.getOrElse(target.param - 1) { \"réglage\" }",
             "AutomationCard.kt: Buses.NAMES.getOrElse(t.slot) { \"?\" }",
             "AutomationCard.kt: Macros.NAMES[macro]",
             "AutomationCard.kt: effect.label",
@@ -351,7 +351,7 @@ class I18nCatalogTest {
             "LibraryScreen.kt: queue.current",
             "LibraryScreen.kt: hit.pack.name",
             "SoundLibraryViewModel.kt: SoundPacks.KIND_LABELS[kind] ?: kind",
-            "AppRoot.kt: com.pocketstudio.model.SoundPacks.KIND_LABELS.getValue(k)",  // a pack kind (SoundPacks.KIND_LABELS, checked by ModelTextsTest)
+            "AppRootPadLivePick.kt: com.pocketstudio.model.SoundPacks.KIND_LABELS.getValue(k)",  // a pack kind (SoundPacks.KIND_LABELS, checked by ModelTextsTest)
             "SoundLibraryViewModel.kt: SoundPacks.KIND_LABELS[role.packKind] ?: role.title",
             "SoundLibraryViewModel.kt: sound.name",
             "SoundLooks.kt: it",

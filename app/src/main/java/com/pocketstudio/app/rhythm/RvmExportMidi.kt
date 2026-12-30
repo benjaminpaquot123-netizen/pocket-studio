@@ -28,7 +28,7 @@ internal fun RhythmViewModel.exportMidiBody() {
             val music = withContext(Dispatchers.IO) { WavExporter.copyToMusic(app, file, "audio/midi") }
             // T5-ALERTE: the MIDI file is the song as it was when asked for (the WAV made before it kept its own mark: « a changé »).
             _export.value = _export.value.copy(files = listOf(file), savedInMusic = music, error = null, loudness = null, truePeakDb = null, seconds = null,
-                madeFrom = ExportUi.madeHash(p))
+                madeFrom = ExportUi.madeHash(p), targetLufs = null, targetChoice = com.pocketstudio.model.TargetChoice.OFF)
             AppLog.add("Export MIDI : ${file.length()} octets")
         } catch (e: Exception) {
             _export.value = _export.value.copy(error = tr("Le partage MIDI a échoué : %s", e.message))

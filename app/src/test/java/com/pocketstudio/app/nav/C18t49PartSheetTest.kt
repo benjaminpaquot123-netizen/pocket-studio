@@ -1,0 +1,61 @@
+package com.pocketstudio.app.nav
+
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import com.pocketstudio.model.Scene
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** C18-morceau-09: the part sheet opened from the list « Parties » behaves as the one of the timeline. */
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w411dp-h891dp")
+class C18t49PartSheetTest {
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+    private val h = AppHarness(compose)
+    private val shell = Tour6Shell(compose)
+
+    @After
+    fun end() = h.finish()
+
+    private fun openListSheet(part: Int) {
+        shell.tap("structure_parts")
+        shell.tap("part_menu_$part")
+        assertTrue("the part's sheet opens", shell.has("part_sheet"))
+    }
+
+    /** Every scene taken: « Break » cannot make its own, the app says « Rien n'a changé », the sheet must not say « Fait ». */
+    @Test
+    fun theListsSheetNeverSaysDoneWhenNothingChanged() {
+        h.start(simple = false) {
+            songWithTracks()
+            session.edit { p -> p.copy(scenes = List(Scene.MAX) { i -> p.scenes.getOrNull(i) ?: Scene(Scene.NAMES[i], p.scenes[0].drums, label = "P$i") }).sanitized() }
+        }
+        openListSheet(0)
+        val before = h.vm.project.value
+        shell.tap("part_break_4")
+        assertEquals("nothing could change", before.song, h.vm.project.value.song)
+        assertNotNull("the app says why", h.vm.notice.value)
+        assertFalse("the sheet says: ${shell.textOf("part_sheet_done")}", shell.textOf("part_sheet_done").startsWith("Fait"))
+    }
+
+    /** « Fill à la fin » from the list: the sheet stays on its part and says it, as from the timeline. */
+    @Test
+    fun theListsSheetStaysAfterAFill() {
+        h.start(simple = false) { songWithTracks(); session.edit { p -> p.copy(song = p.song.map { it.copy(repeats = 4) }).sanitized() } }
+        openListSheet(1)
+        val before = h.vm.project.value
+        shell.tap("part_fill")
+        assertNotEquals("the fill was not made", before, h.vm.project.value)
+        shell.idle(600)
+        assertTrue("the sheet closed under the finger", shell.has("part_sheet"))
+    }
+}

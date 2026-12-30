@@ -1286,6 +1286,10 @@ private:
     // C18T-N1: braked again while the tape is still heard: what it was doing fades out under the new brake.
     Tape oldTape_;
     float oldTapeMix_ = 0.0f;
+    // P-36: whatever the heads do when they change (three brakes within 10 ms, « reset all »), the sound goes on from
+    // the level it had: the difference fades out in 10 ms.
+    float lastTapeL_ = 0.0f, lastTapeR_ = 0.0f, settleL_ = 0.0f, settleR_ = 0.0f, settleMix_ = 0.0f;
+    bool settle_ = false;
     bool spinRunning_ = false, spinAuto_ = false;
     double spinPos_ = 0, spinT_ = 0, spinLen_ = 1;
     float spinMix_ = 0.0f;

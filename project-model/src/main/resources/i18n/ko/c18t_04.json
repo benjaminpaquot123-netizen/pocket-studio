@@ -1,4 +1,5 @@
 {
   "Mettre « %s » dans le morceau": "“%s” 곡에 넣기",
-  "Dessine la courbe entière sur « %1$s » : mesures %2$d à %3$d.": "곡선 전체를 “%1$s” 위에 그려요: %2$d~%3$d마디."
+  "Dessine la courbe entière sur « %1$s » : mesures %2$d à %3$d.": "곡선 전체를 “%1$s” 위에 그려요: %2$d~%3$d마디.",
+  "Touche « %1$s », puis dessine la courbe dans « %2$s ».": "“%1$s” 터치한 다음 “%2$s” 안에 곡선을 그려요."
 }

@@ -776,6 +776,7 @@ class TutoController(
     private fun curveNote(s: TutoStep, p: Project, t: TutoTarget): String? {
         val part = com.pocketstudio.model.Scene.shownLabel(s.part)
         TutoChecks.curveAway(s, p, t)?.let { return com.pocketstudio.model.i18n.tr("Dessine la courbe entière sur « %1\$s » : mesures %2\$d à %3\$d.", part, it.first, it.last) }
+        if (TutoChecks.curveOverSong(s, p, t)) return com.pocketstudio.model.i18n.tr("Touche « %1\$s », puis dessine la courbe dans « %2\$s ».", com.pocketstudio.model.i18n.tr("Par partie"), part)
         return if (TutoChecks.curveInOtherPart(s, p, t)) com.pocketstudio.model.i18n.tr(OTHER_PART, part) else null
     }
 

@@ -102,4 +102,24 @@ class RepFiltreModelTest {
         assertTrue("over the first alone", TutoChecks.done(s, drawn(twice, 0, 32, wave = true), t, null))
         assertFalse("rising all along", TutoChecks.done(s, drawn(twice, 0, 64, wave = false), t, null))
     }
+
+    /** Seat rep-filtre-tuto-2/a: techno's step wants the Drop's own loop; « Par partie » is said only while that loop is empty. */
+    @Test
+    fun aLoopCurveOverTheSongIsSentToPerPart() {
+        val t = TutoTarget.of("techno")!!
+        val s = step("techno", "filter")
+        var p = t.blank()
+        assertFalse("nothing drawn", TutoChecks.curveOverSong(s, p, t))
+        for (b in TutoCourse.of("techno")!!.chaptersFor(TutoLevel.Pro).flatMap { it.steps }.takeWhile { it.id != "filter" })
+            if (!TutoChecks.done(b, p, t)) p = TutoChecks.show(b, p, t) ?: p
+        val shown = TutoChecks.show(s, p, t)!!
+        val drop = TutoChecks.sceneLabelled(shown, "Drop")
+        val lane = shown.automation.first { l -> l.mode == AutomationLane.PER_SCENE && l.sceneValues[drop].orEmpty().any { it != null } }
+        val song = AutomationLane(lane.target, mode = AutomationLane.SONG, songValues = List(8) { 0.5f })
+        assertTrue("over the song", TutoChecks.curveOverSong(s, shown.copy(automation = listOf(song)), t))
+        assertFalse("ticked: nothing left to say", TutoChecks.curveOverSong(s, shown.copy(automation = listOf(song, lane)), t))
+        val flat = lane.copy(sceneValues = mapOf(drop to List(AutomationLane.STEPS) { 0.5f }))
+        assertFalse("in the Drop, its shape is what is wrong", TutoChecks.curveOverSong(s, shown.copy(automation = listOf(song, flat)), t))
+        assertFalse("not in another part either", TutoChecks.curveInOtherPart(s, shown.copy(automation = listOf(song, flat)), t))
+    }
 }

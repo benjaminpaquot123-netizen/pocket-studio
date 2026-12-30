@@ -1825,12 +1825,28 @@ object TutoChecks {
     }
 
     /** Whether [step]'s curve is drawn « Par partie » in other parts than its own, its own still empty. */
-    fun curveInOtherPart(step: TutoStep, p: Project, target: TutoTarget): Boolean {
-        if (!drawsOnSong(step) || done(step, p, target)) return false
-        val part = sceneLabelled(p, TutoKind.of(step.check).workPart(step, p) ?: return false)
-        val lanes = p.automation.filter { it.mode == AutomationLane.PER_SCENE && cutoffOf(p, it.target, step.target.ifEmpty { "pad" }) }
-        fun drawn(points: List<Float?>?) = points.orEmpty().any { it != null }
-        return part >= 0 && lanes.any { l -> l.sceneValues.values.any(::drawn) } && lanes.none { l -> drawn(l.sceneValues[part]) }
+    fun curveInOtherPart(step: TutoStep, p: Project, target: TutoTarget): Boolean =
+        !drawnInPart(step, p) && !done(step, p, target) && perPart(step, p).any { l -> l.sceneValues.values.any(::anyPoint) }
+
+    /**
+     * Whether [step] asks for its part's own loop (techno's « Par partie ») and its curve is drawn over the song, that
+     * loop still empty: the graph « Morceau » shows never ticks it.
+     */
+    fun curveOverSong(step: TutoStep, p: Project, target: TutoTarget): Boolean {
+        if ((TutoKind.of(step.check) as? Curve)?.shape != LOOP_SHAPE || drawnInPart(step, p) || done(step, p, target)) return false
+        return p.automation.any { it.mode == AutomationLane.SONG && cutoffOf(p, it.target, step.target.ifEmpty { "pad" }) && anyPoint(it.songValues) }
+    }
+
+    private fun anyPoint(points: List<Float?>?): Boolean = points.orEmpty().any { it != null }
+
+    /** The curves « Par partie » on [step]'s cutoff. */
+    private fun perPart(step: TutoStep, p: Project): List<AutomationLane> = if (TutoKind.of(step.check) !is Curve) emptyList() else
+        p.automation.filter { it.mode == AutomationLane.PER_SCENE && cutoffOf(p, it.target, step.target.ifEmpty { "pad" }) }
+
+    /** Whether [step]'s own part holds a curve « Par partie » already, or is not made yet (nowhere to send the user). */
+    private fun drawnInPart(step: TutoStep, p: Project): Boolean {
+        val part = sceneLabelled(p, TutoKind.of(step.check).workPart(step, p) ?: return true)
+        return part < 0 || perPart(step, p).any { l -> anyPoint(l.sceneValues[part]) }
     }
 
     /** [step] asks for a curve over a part of the song (not the one of a loop). */

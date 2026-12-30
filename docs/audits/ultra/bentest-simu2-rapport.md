@@ -11,9 +11,9 @@ Tests ajoutés : `app/src/test/java/com/pocketstudio/bentest/SimuCma47EtatsTest.
 | Morceau vide ; tuto avancé (chapitres 1 à 8 faits) (`SimuConsignesTest.cma47*`, 5 tests) | 411×860 | vert, « Bravo, c'est réussi » |
 | Cours fini, cours quitté, autre cours en route (`aCourseFinished`, `aCourseLeft`, `anotherCourseUnderWay`) | 392×852 | vert, « Bravo, c'est réussi », mais il faut remonter la page pour trouver « Morceau » (défaut S2-1) |
 | Morceau vide et tuto avancé, police à 200 % (`veryLargeText`, `veryLargeTextFromChapterNine`) | 392×852 | verts, avec 2 remontées chacun |
-| Morceau vide et tuto avancé, police à 200 % (`veryLargeTextSmall`, `veryLargeTextFromChapterNineSmall`) | 360×640 | **rouges** : la courbe dessinée n'est pas celle du doigt, l'étape ne se valide pas (défaut S2-2) |
+| Morceau vide et tuto avancé, police à 200 % (`veryLargeTextSmall`, `veryLargeTextFromChapterNineSmall`) | 360×640 | **rouges** : la courbe dessinée n'est pas celle du doigt, l'étape ne se valide pas (défaut S2-2). Depuis le tuto avancé, un doigt serait sans doute arrêté plus tôt : le robot touche un « Chapitres » de 5 dp de large (S2-3) |
 
-Un « vert » veut dire que l'étape se valide, pas que la courbe suit le doigt : elle ne le suit à aucune taille (S2-2).
+Un « vert » veut dire que l'étape se valide, pas que la courbe suit le doigt : elle ne le suit à aucune des tailles jouées (S2-2).
 
 `SimuConsignesTest` ne voyait pas S2-1 : son geste de toucher fait défiler tout seul jusqu'au bouton (`performScrollTo`), ce qu'un doigt ne fait pas. Les parcours ajoutés gardent cette aide pour un bouton déjà visible mais coupé ; pour « Morceau », ils comptent les remontées.
 
@@ -38,7 +38,7 @@ Signe « ↓ La suite » aux quatre tailles (`SimuBenjaminTest.p7_*`) : 4 verts 
 
 ### S2-3 (moyen, 360×640 à 200 % seulement) : « Chapitres » écrasé en très grande police sur un petit écran
 - Où : `app/src/main/java/com/pocketstudio/app/tuto/TutoPanel.kt:2095` et `:2099` (la rangée « Précédent / Chapitres / Suivant »).
-- Ce que Benjamin verrait : en 360×640 à 200 %, « Chapitres » n'est plus qu'une colonne de lettres minuscules de 5 dp de large, entre « Précédent » et « Suivant ». C'est le cas à l'étape du filtre, et aussi en ouvrant un tuto déjà au chapitre 9, là où la consigne commence par « Touche « Chapitres » » : il ne le trouverait sans doute pas.
+- Ce que Benjamin verrait : en 360×640 à 200 %, « Chapitres » n'est plus qu'une colonne de lettres minuscules de 5 dp de large, entre « Précédent » et « Suivant ». C'est le cas à l'étape du filtre, et aussi en ouvrant un tuto déjà au chapitre 9, là où la consigne demande « Chapitres » pour la première fois : il ne le trouverait sans doute pas. À l'étape du filtre, « Précédent » et « Suivant » sont aussi coupés en bas.
 - Tests rouges : `veryLargeTextFirstChaptersSmall`, `veryLargeTextChaptersAtTheStepSmall`. Verts en 392×852.
 - Acceptation : « En très grande police, je lis « Chapitres » en entier à chaque étape. »
 
@@ -59,7 +59,7 @@ Une seule compilation Gradle à la fois, trois processus de test côte à côte 
 - Compte vérifié contre le code : chaque classe de test du dossier a son fichier XML, aucune ne manque.
 - Après la relecture, 4 tests ont été ajoutés à `SimuCma47EtatsTest`, et des mesures imprimées. La famille entière n'a pas été rejouée ensuite : seul ce fichier de test a changé. Cette classe a été rejouée entière avec les deux premiers (18 tests, 9 rouges : les 8 mêmes et `veryLargeTextFromChapterNineSmall`) ; les deux derniers ont tourné à part (2 tests, 1 rouge : `veryLargeTextFirstChaptersSmall`).
 - **Total, tous tours réunis : 713 tests différents, 10 rouges, 0 sauté.**
-- Les 8 premiers rouges sont rouges dans chacun de leurs tours (trois au moins), donc pas « instables ». Les 2 derniers n'ont tourné qu'une fois chacun ; leurs mesures sont les mêmes que celles des autres tests du même cas.
+- Les 8 premiers rouges sont rouges dans chacun de leurs tours depuis que leur test est au point (trois au moins), donc pas « instables ». Les 2 derniers n'ont tourné qu'une fois chacun ; leurs mesures sont les mêmes que celles des autres tests du même cas.
 
 ## 4. Ce que le lot précédent n'avait pas joué
 

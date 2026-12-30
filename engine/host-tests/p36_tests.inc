@@ -14,10 +14,18 @@ std::vector<float> renderOut(ps::Engine& engine, int frames, int block = 256) {
     return out;
 }
 
-/** The loudest sample of [v] between two samples. */
-float peakOf(const std::vector<float>& v, size_t from = 0, size_t to = SIZE_MAX) {
+/** The loudest sample of [v]. */
+float peakOf(const std::vector<float>& v) {
     float p = 0.0f;
-    for (size_t i = from; i < std::min(to, v.size()); ++i) p = std::max(p, std::fabs(v[i]));
+    for (const float x : v) p = std::max(p, std::fabs(x));
+    return p;
+}
+
+/** The loudest sample of [v] between two samples. */
+float peakOf(const std::vector<float>& v, size_t from, size_t to) {
+    float p = 0.0f;
+    const auto size = static_cast<int>(std::min(to, v.size()));
+    for (int i = static_cast<int>(from); i < size; ++i) p = std::max(p, std::fabs(v[static_cast<size_t>(i)]));
     return p;
 }
 
@@ -189,7 +197,7 @@ void testTapeStopLetGoIsNeverLouder() {
                         pos += n;
                     }
                 }
-                here = std::max(here, peakOf(l, static_cast<size_t>(at)) / 0.5f);
+                here = std::max(here, peakOf(l, static_cast<size_t>(at), l.size()) / 0.5f);
             }
         }
         std::printf("  return %.2f: peak x%.3f\n", back, here);
@@ -812,6 +820,23 @@ void testTrackGivenBackAtOncePlaysNoRestOfItsNote() {
     std::filesystem::remove(path);
 }
 
+/** S-19-2. A strip emptied that still gets sound (another song in its place) is not left under its old effect. */
+void testStripEmptiedInUseLetsItsEffectGoAtOnce() {
+    ps::Engine engine(kRate);
+    const int ch = ps::trackChannel(1), slot = ch * ps::Mixer::kInserts;
+    engine.post({C::SetTrackOn, 1.0f, 1});
+    engine.post({C::SetInsertType, 0.0f, slot, ps::InsertSlot::Filter});
+    for (int p = 0; p < 4; ++p) engine.post({C::SetInsertParam, p == 3 ? 1.0f : 0.0f, slot, p});  // shut: near silence
+    engine.post({C::SynthNoteOn, 0.9f, 57 | (1 << 16)});
+    renderOut(engine, kRate);
+    engine.post({C::ClearInserts, 0.0f, ch});
+    const auto l = leftOf(renderOut(engine, kRate));
+    const float soon = levelBetween(l, 40, 60), settled = levelBetween(l, 900, 1000);
+    std::printf("  %.4f 40 ms after its filter is taken out, %.4f settled\n", soon, settled);
+    CHECK(settled > 0.02f);
+    CHECK(soon > settled * 0.8f);
+}
+
 }  // namespace p36
 
 #define PS_P36_TESTS \
@@ -835,4 +860,5 @@ void testTrackGivenBackAtOncePlaysNoRestOfItsNote() {
     {"p36_tail_of_a_removed_muted_track_stays_unheard", p36::testTailOfARemovedMutedTrackStaysUnheard}, \
     {"p36_tail_of_a_removed_layer_dies_away_softly", p36::testTailOfARemovedLayerDiesAwaySoftly}, \
     {"p36_track_given_back_at_once_plays_no_rest_of_its_note", p36::testTrackGivenBackAtOncePlaysNoRestOfItsNote}, \
+    {"p36_strip_emptied_in_use_lets_its_effect_go_at_once", p36::testStripEmptiedInUseLetsItsEffectGoAtOnce}, \
 

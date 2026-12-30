@@ -111,11 +111,15 @@ class P06BarrePriseTest {
         got.firstOrNull()
     }
 
+    /** Not [TextLayoutResult.hasVisualOverflow]: read from the semantics it compares a short word with the whole room it was offered. */
+    private fun tooBig(r: TextLayoutResult) = r.multiParagraph.didExceedMaxLines || r.multiParagraph.height > r.size.height + 1f ||
+        (0 until r.lineCount).any { r.getLineRight(it) - r.getLineLeft(it) > r.size.width + 1f }
+
     /** Every word of [root] whole: none cut in two, none lost, none in « … ». */
     private fun whole(root: String, where: String) = words(root).forEach { r ->
         val text = r.layoutInput.text.text
         if (com.pocketstudio.ui.splitsAWord(r, text)) wrong += "$where: « $text » is cut inside a word"
-        if (r.hasVisualOverflow || (r.lineCount > 0 && (r.isLineEllipsized(r.lineCount - 1) || r.getLineEnd(r.lineCount - 1) < text.length))) wrong += "$where: « $text » is not whole"
+        if (tooBig(r) || (r.lineCount > 0 && (r.isLineEllipsized(r.lineCount - 1) || r.getLineEnd(r.lineCount - 1) < text.length))) wrong += "$where: « $text » is not whole"
     }
 
     /** « Enregistrement » on one line, and nothing of the take cut. */

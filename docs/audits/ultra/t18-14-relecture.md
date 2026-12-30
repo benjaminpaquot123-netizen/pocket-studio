@@ -1,0 +1,35 @@
+# Relecture T18-14
+relu : 276c1a8a10b1a104cddf15cd54345e4ee99bc3d7
+
+Méthode : lecture seule du code propre au lot (aa65d93999..HEAD, premier parent, sans les fusions), des tests T1814* et TutoSocleTest, du rapport, des décisions et des deux rapports de sièges ; comparaison par script des textes des 14 langues ; affirmations relues dans les écrans texte. **Aucun test lancé** : « tenue par ses tests » veut dire que le test, lu, prouve la phrase ; son résultat vert est celui que dit le rapport. Les images des sièges ne sont pas commitées : non vues.
+
+## Constats
+1. **Moyen** (avoué, « Restes ») · `app/src/main/java/com/pocketstudio/app/tuto/TutoController.kt:1175`. Au mix, « Poser ce qui manque » écrit « Posé : … » ; « Accords » est baissé ; la suite automatique ne remplace que la ligne « Glisse vers le bas… », donc le panneau garde « Posé : … » et ne nomme pas « Mélodie » (couché, 107, 108). « Y aller » débloque (113). L'étape reste faisable.
+2. **Mineur, corrigé** dans 276c1a8a10 · `docs/audits/ultra/t18-14-rapport.md:153`. Le rapport ne disait pas que le banc a jugé les deux missions « partielles ». La ligne ajoutée est exacte, comparée aux deux `mesures.json` : couché, 39 étapes, 10 chapitres sur 16 ; debout, 19 étapes, 4 chapitres sur 13, comptés en Facile ; fin d'un tuto pas vue. Ce commit n'ajoute que cette ligne : le code relu est celui de a6e4da1ece.
+3. **Mineur** (fragilité, aucun cas observé) · `app/src/main/java/com/pocketstudio/app/ui/AppRootTutoState.kt:300`. L'attente « tant que l'anneau défile » n'a pas de durée limite. Les deux compteurs (`learn/Spotlight.kt:243-301` et `739-751`) redescendent aussi en cas d'annulation, et l'attente s'arrête quand l'étape change : pas de boucle trouvée. Un futur oubli de décompte laisserait seulement le curseur non placé.
+4. **Mineur** (avoué) · `app/src/main/java/com/pocketstudio/app/ui/AppRootTutoState.kt:262-281`. Piano roll défilé par l'utilisateur, puis panneau qui change de hauteur : s'il reste moins de 40 dp de rangées, la page se remet en place. `synth/PianoRoll.kt` le faisait déjà. Au mix, la page déplacée par l'utilisateur est respectée (`learn/Spotlight.kt`, `faderOverThePanel`).
+5. **Mineur** (tests seulement) · `app/src/main/java/com/pocketstudio/app/tuto/TutoPanel.kt:345`. `TutoHints.reset()` n'efface ni `stripAsked` (l. 213) ni `kitSeen` (l. 216). L'appli ne l'appelle pas et `kitSeen` se remet à faux en quittant l'étape (l. 1445) : seul un test pourrait hériter de l'état d'un autre.
+6. **Mineur** (avoué, au chef de trancher) · 37 commits sur 37 portent un lien de session privé dans un dépôt public. Aucun secret, mail ni nom de modèle trouvé dans les messages et les ajouts du lot ; aucun audio ni image.
+
+Cherché sans rien trouver : plantage, geste volé, projet modifié ou perdu, étape infranchissable ou réussie à tort. Langues : mêmes clés dans les 14 langues, aucun paramètre perdu, aucune valeur vide ou restée en français ; notes corrigées justes (dix consignes de sept tutos). Offset : la consigne, « Montre-moi » et le contrôle demandent les mêmes coups dans les quatre tutos concernés. Fichiers : hors de la liste du rapport, seulement lui-même et les pièces des sièges.
+
+## Phrases d'acceptation
+1. V2-102, cases en paysage : **en partie**. Tenue par ses tests à 100 et 130 % ; à 200 % les cases restent cachées (avoué).
+2. V2-101, consigne entière : **tenue** (tests à 100, 130, 200 % ; couché, 60, 61).
+3. V2-157, carte des parties : **tenue** (tests aux trois tailles ; couché, 69).
+4. V2-154, doigt de « Montre-moi » : **en partie**. Cases (couché, 8 à 10), « Coupure » (62 à 64), lead et volume (tests) ; pas de doigt sur le piano roll, « Reverb » ni « Tempo » (avoué).
+5. V1-023, case à adoucir : **tenue** (tests ; debout, 11, 14, 24, 25, 28, puis « Réussi » en 30).
+6. V2-103, chaque coup décalé : **tenue** (tests ; debout, consigne encore là en 51, 54, 61, « Réussi » en 63).
+7. V2-159, tuto fini relu : **tenue par ses tests seuls**, pas vue en siège.
+8. V2-104, pointillés sur la note nommée : **tenue** (test d'octave ; debout, Ré1 en 87). Les tests de vue mesurent des rangées, pas les pointillés (avoué).
+9. V2-098, carte du kit : **tenue par ses tests seuls** sur le code final ; catalogue injoignable en siège (avoué ; debout, 1, 2).
+10. V2-097, « Acid 303 » : **tenue par ses tests seuls**, pas vue en siège.
+11. p01a-D13, ligne « Mesure » : **tenue** (tests ; debout, 109, 113, 114). Réserve avouée : kick à 130 %, définitions repliées sans « Lire la suite ».
+
+## Affirmations vérifiées dans les écrans texte
+Couché, exactes : doigt sur les cases (8 à 10) ; « Quitter le tuto » au bout de la liste (31) ; « Exemple passé sans l'écouter. » à la place de la consigne (35, 37, 46) ; huit pointillés, grille vide (44) ; « Montre-moi » absent (60) puis revenu (61) ; « Coupure » de 65 à 35 (62, 64) ; carte (69) ; « Les effets » 0/2 (71) puis coché (100) ; consigne passée à « Mélodie » au premier passage (79 à 89), « Réussi » (90) ; « Déjà fait ! » (95) ; « Posé : … » (107, 108, 111), « Mélodie » après « Y aller » (113).
+Debout, exactes : pas de carte du kit (1, 2) ; « Encore 2 cases » (11, 13, 14, 24, 25), « Encore 1 case » (28) ; « Réussi » (30, 63, 90) ; Ré1 et Do1 au clavier (87, 92), Ré4, La3, Fa3 (98) ; passage en Simple vu en 102 ; « Lire la suite » et « Réduire » (108 à 114) ; « Reprendre le tuto » (125).
+Nombre d'écrans : 115 et 125, exact.
+Fausse : aucune trouvée. Incomplète : plus aucune ; le résumé des sièges l'était, il est complété (constat 2).
+
+Verdict : 0 bloquant, 0 grave

@@ -32,13 +32,19 @@ class ArchitectureRulesTest {
             setOf(
                 "SoundShelfBrowser.kt/ShelfBrowser", "SoundBrowser.kt/SoundBrowser", "InstrumentPanel.kt/Browser", "TrackSheet.kt/SoundPicker",
                 // Builders of SoundBrowser's state (not screens).
-                "AppRoot.kt/trackSoundBrowser", "AppRoot.kt/acidSoundBrowser",
+                "AppRootSounds.kt/trackSoundBrowser", "AppRootSounds.kt/acidSoundBrowser",
             ),
             names,
         )
         val shelfUsers = sources.filter { "ShelfBrowser(" in it.readText() }.map { it.name }.toSet()
         assertTrue("the library and the assistant's sound step use the shared browser: $shelfUsers",
             shelfUsers.containsAll(setOf("LibraryScreen.kt", "WizardScreen.kt")))
+        // What only opens the phone's files chooses no sound of ours: it is an import, and its name says so.
+        val openers = sources.flatMap { f ->
+            Regex("""\nfun |\n(?:internal|private) fun """).split(f.readText()).drop(1).filter { it.startsWith("remember") && "OpenDocument()" in it.substringBefore("\n}") }
+                .map { "${f.name}/${it.substringBefore('(')}" }
+        }.toSet()
+        assertEquals("the phone's files opened for a sound", setOf("AppRootSounds.kt/rememberPadFileImport"), openers)
     }
 
     /** One tempo control: the tempo sheet, opened the same way from the top bar, the Live and Pad Live. */

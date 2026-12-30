@@ -135,8 +135,8 @@ private fun Project.myBeat(): Int? = (listOf(0, scene) + allScenes.indices).firs
 
 /** The project's bars where each of [sections] starts, then the one where the song ends (the remix already put at the start). */
 private fun Project.sectionBounds(sections: List<SongSection>): List<Int> {
-    // Sixteenths of the project heard during one of the song's: 1 when the song follows the tempo.
-    val ratio = if (remix.songBpm > 0 && tempoBpm > 0) tempoBpm / remix.songBpm * remix.stretchFor(tempoBpm) else 1.0
+    // Sixteenths of the project heard during one of the song's: 1 when the song is really fitted to the tempo (C18-remix-125: too far apart, it is not).
+    val ratio = if (remix.songBpm > 0 && tempoBpm > 0) tempoBpm / remix.songBpm * remix.heardStretchFor(tempoBpm) else 1.0
     val perBar = stepsPerBar.coerceAtLeast(1)
     fun barAt(songBar: Int) = ((songBar - sections.first().fromBar) * 16 * ratio / perBar).roundToInt()
     val bounds = ArrayList<Int>()

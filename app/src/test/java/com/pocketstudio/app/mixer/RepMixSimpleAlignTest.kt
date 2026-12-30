@@ -33,7 +33,7 @@ class RepMixSimpleAlignTest {
     @Test
     fun everyColumnStartsAndEndsOnTheSameLines() {
         val song = acidTechnoSong()
-        // One track cut: its word is « Activer », the others' « Couper ».
+        // One track cut: its word is « Remettre », the others' « Couper ».
         val tracks = simpleTracks(song).mapIndexed { i, t -> if (i == 1) com.pocketstudio.app.ui.SimpleTrack(t.key, t.ch, t.name, t.color, t.volume, true, t.solo, t.pads, t.deletable) else t }
         val meters = FloatArray(NativeEngine.METERS)
         val loudness = FloatArray(NativeEngine.LOUDNESS) { NativeEngine.LOUDNESS_NONE }

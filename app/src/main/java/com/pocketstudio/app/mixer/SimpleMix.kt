@@ -1,5 +1,6 @@
 package com.pocketstudio.app.mixer
 
+import kotlinx.coroutines.flow.first
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -271,8 +272,13 @@ fun SimpleMixScreen(
         // Not while the tutorial runs: its own reveal brings in the control a step names (two requests cancel each other).
         // V2-133: lying down the page is a strip's height: it opens on the tracks' names with their faders, and comes back
         // to them. Upright too when a shorter page has the room for both; else the faders alone, as before.
-        androidx.compose.runtime.LaunchedEffect(shrunk, lying) {
-            if ((shrunk > 0 || lying) && !com.pocketstudio.app.tuto.TutoHints.active) with(density) {
+        // P-02 (V2-286): a step that names no strip reveals nothing here: the names come with their faders then too, as the
+        // Mix opens on that step (its page is short from the first frame, nothing shrank).
+        val tutorial = com.pocketstudio.app.tuto.TutoHints.active
+        val unnamed = tutorial && asked == null
+        androidx.compose.runtime.LaunchedEffect(shrunk, lying, unnamed) {
+            if (unnamed) androidx.compose.runtime.snapshotFlow { lastHeight }.first { it > 0 }
+            if (if (tutorial) unnamed else shrunk > 0 || lying) with(density) {
                 val foot = 12.dp + headH + FADER_H + 4.dp
                 val page = lastHeight.toDp()
                 // The names under the fade of the page's top edge, not in it.
@@ -554,6 +560,8 @@ private fun OutputStrip(masterDb: Float, meters: () -> FloatArray, words: () -> 
             masterPosition(masterDb), { setDb((masterDbAt(it) * 2f).let(Math::round) / 2f) }, { setDb(0f) }, { meters().getOrElse(Mixer.MASTER) { 0f } },
             tr("Volume de sortie"), db, "mix_out_fader", top = null, bottom = null, height = FADER_H,
         )
+        // P-02 (V2-417): its level is read as the tracks' are; how loud it plays stays said under it.
+        com.pocketstudio.ui.FitText(db, Modifier.testTag("mix_out_db"), style = MonoStyle.copy(fontSize = 12.sp), color = Neon.TextPrimary, min = 7.sp)
         OutputWordsText(words)
     }
 }

@@ -47,7 +47,16 @@ Par lecture du code seulement : aucun test, aucune compilation, aucune CI lancé
 
 - Les trois phrases signalées dans `decisions` et `rapport` (377, 247, 195) ont été reprises ensuite par l'équipe ; cette reprise de texte n'a pas été relue.
 
-relu : c8057abd96c8f8e35be3601336dabe5f8f401da6
+relu : 468a9145d0588eeabde6dfa352bd7096374e5ba9
 (code relu à `d1548c0407` ; ce commit n'y ajoute que le rapport et les décisions)
+
+## Relecture neuve pour le paquet 53 (2026-12-29)
+Relecture d'un sous-agent neuf, par lecture seule (aucun test joué). Tête relue `468a9145d0` : le lot avec la pile de C18T-84 fusionnée dessous. Le reste de la pile n'est pas relu en détail.
+- Fusion sans retouche à la main ; seul fichier de code touché des deux côtés : `RhythmViewModel.kt`, les ajouts des deux y sont, sans perte ni doublon ; appels compatibles à la lecture.
+- Thread audio : ni allocation, ni verrou, ni log, ni JNI ajouté dans le callback ; la fusion ne change aucun C++.
+- Mesure du moteur : 6 rouges et 5 témoins, comme dans `c18t_86_tests.inc` ; les chiffres échouent bien aux seuils ; « faite après coup » est dit.
+- Petit : les seuils de 377 et 427 ne sont pas cités ; le sixième rouge (`theSongsEndLetsAFrozenTrackRingLive`) est un oui ou non, sans chiffre.
+- Petit : les tests du rapport datent d'avant la fusion ; à prouver par le pré-vol du paquet.
+- Petit, déjà écrit : un enregistrement ordinaire à 1,25 s ou moins de sa fin sonne encore après la fin du morceau.
 
 Verdict : 0 bloquant, 0 grave

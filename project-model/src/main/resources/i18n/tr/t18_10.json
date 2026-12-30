@@ -1,1 +1,4 @@
-{}
+{
+  "Touche des notes ou trace un cadre pour les choisir (cadre : tiens d'abord le doigt sur une case vide, puis glisse) ; glisse une note choisie pour tout déplacer. Couloir du bas : la force de chaque note.": "Seçmek için notalara dokun ya da bir çerçeve çiz (çerçeve: önce parmağını boş bir kutuda basılı tut, sonra sürükle); hepsini taşımak için seçili bir notayı sürükle. Alt şerit: her notanın gücü.",
+  "Touche une case : ajoute une note. Touche une note : l'enlève ; si elle est choisie, il faut deux touches : « Aucune », puis la note. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "Bir kutuya dokun: nota ekler. Bir notaya dokun: siler; seçiliyse iki dokunuş gerekir: “Hiçbiri”, sonra nota. Uzun bas: menüsü (güç, kopyala, sil…). Sürükle: taşır, ucu: uzatır. Üstteki numaralar: tüm ölçü. Alt şerit: gücü ayarlamak için sürükle."
+}

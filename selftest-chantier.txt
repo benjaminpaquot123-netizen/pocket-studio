@@ -479,12 +479,8 @@ a6e78be90f « vert: TECHNO-FIN, TUTOA-20 (texts), TUTOA-66, TUTOA-49, T17-119, T
 4fe1380b07 « vert: the Fin that differs from the Intro says so; a roll cell keeps i » : vert sans rouge du même test avant lui
 22ec24165a « vert: Dutch answers take their « op », Italian kicks agree » : vert sans rouge du même test avant lui
 82e60366b7 « vert: the retro techno Intro names its zap; no number sits on a triple » : vert sans rouge du même test avant lui
-37b4ede8e3 « vert: L-T8 the dots stay until the note is long enough » : vert sans rouge du même test avant lui
 5f518bbd7f « vert: SONS-31-SUITE the note left by a move stays chosen » : vert sans rouge du même test avant lui
-2cfe6b972f « vert: SONS-39 one to sixteen bars in two touches, CMA-34 the roll's sp » : vert sans rouge du même test avant lui
 393302e22e « vert: T17-04 a 303 step touched shows its marks » : vert sans rouge du même test avant lui
-e5ad97798d « vert: T17-33 T17-73 T17-58 MISC-12 CMA-34 the synth's grid, settings,  » : vert sans rouge du même test avant lui
-d04c7857a0 « vert: SONS-45 the Sub sound's name in Chinese and Hindi » : vert sans rouge du même test avant lui
 ea6710f4bf « vert: ACCORDS-DE the German chord pads' word is proved whole at 200 % » : vert sans rouge du même test avant lui
 3769a7b794 « vert: the keys keep their room at 130 %, the zoom stays in reach after » : vert sans rouge du même test avant lui
 bb3272e37e « vert: the course robot reads a step before « C'est fait » (TUTO-DOUBLE » : vert sans rouge du même test avant lui
@@ -493,11 +489,7 @@ b2d04805c0 « vert: what stayed silent or out of reach around the app's root is 
 feae537e9d « vert: T12-35 a star on every ready-made synth sound » : vert sans rouge du même test avant lui
 b767b1ca1f « vert: LP-45-SUITE the Session card says a pad's length in Pad Live's w » : vert sans rouge du même test avant lui
 bad52d10e2 « vert: the first note or pad moves no key and no pad (T17-24) » : vert sans rouge du même test avant lui
-e69fc7bf21 « vert: the curve's grid stays under the finger and comes on screen when » : vert sans rouge du même test avant lui
-c45c254f56 « vert: the Mix page shows it goes on, play moves no fader (T17-35, T17- » : vert sans rouge du même test avant lui
-06e2d6a974 « vert: Ce qui bouge keeps the strip's sheet, Voir ses sons lists the so » : vert sans rouge du même test avant lui
 d84fdcb960 « vert: a laid curve is not said from Live, Qui joue où counts what is h » : vert sans rouge du même test avant lui
-53af8d8d05 « vert: Avancé says the chosen format, the stems' help says the part, th » : vert sans rouge du même test avant lui
 599dce03d1 « vert: the keys keep their room on a short screen, one hand reaches eve » : vert sans rouge du même test avant lui
 ba2eb1cff3 « vert: the Simple mix's faders stay whole above the Guide's open panel  » : vert sans rouge du même test avant lui
 ef59548298 « vert: Retour gives back the screen a button was touched on (T17-08 to  » : vert sans rouge du même test avant lui
@@ -507,7 +499,6 @@ ef59548298 « vert: Retour gives back the screen a button was touched on (T17-08
 44473c4a95 « vert: T17-88, T17-91, T17-124, T12-38 the neighbouring places say the  » : vert sans rouge du même test avant lui
 c23ea4625a « vert: T17-91 Italian quotes follow the catalogue » : vert sans rouge du même test avant lui
 53ad2823aa « vert: T17-118 the title only, the sheet opens where it did » : vert sans rouge du même test avant lui
-db2830417e « vert: V1-004 a brick whose drums are emptied keeps its Remix passage » : vert sans rouge du même test avant lui
 eaed022c5f « vert: V1-004 a brick there only for its passage stays, and an old proj » : vert sans rouge du même test avant lui
 2f0bf4f881 « vert: T17-132 only the copy says it is a copy » : vert sans rouge du même test avant lui
 15049eaf00 « vert: T17-91 a take kept is said whatever stopped it, T17-132 a duplic » : vert sans rouge du même test avant lui
@@ -604,18 +595,9 @@ e71e0685cc « vert: a passage of a frozen track is refused before the microphone
 60cb39890b « vert: V2-084 V2-126 the bar on one line keeps its title and small word » : vert sans rouge du même test avant lui
 08f349f989 « vert: remix points of lot C18T-52 (frozen track, far bar, notes in the » : vert sans rouge du même test avant lui
 6c231bb05d « vert: T18-05 the Mix's eight points, the general volume in sight (V1-1 » : vert sans rouge du même test avant lui
-76e4201ac4 « vert: T18-05 the Mix's eight points, names lying down and the vibes in » : vert sans rouge du même test avant lui
-6d49b6c736 « vert: T18-05 the Mix's eight points, the curves (V2-127, V2-128, V2-11 » : vert sans rouge du même test avant lui
-3e1092086f « vert: T18-05 the Mix's eight points, the last effect place (V2-074) » : vert sans rouge du même test avant lui
-9951fed0cf « vert: T18-05 the Mix's eight points, the pad's sentence (V2-029) » : vert sans rouge du même test avant lui
-6d55bbaaca « vert: T18-05 the Mix's eight points, everyday Hindi for the volume, an » : vert sans rouge du même test avant lui
 4dbf3b945c « vert: the assistant's cross, the old test takes the new rule (T18-02) » : vert sans rouge du même test avant lui
-439bd26208 « vert: the assistant says songs, not projects, when a pack goes (T18-02 » : vert sans rouge du même test avant lui
-00fe5228b8 « vert: folding a family stops both excerpts and starts none (T18-02) » : vert sans rouge du même test avant lui
 953c6d68da « vert: the help says to hold the finger, and two touches for a chosen n » : vert sans rouge du même test avant lui
 aae8d11cba « vert: put back in order the lines the split of the commits moved (V2-0 » : vert sans rouge du même test avant lui
-1bb74ab6f9 « vert: opening « Notes » leaves the page and a fresh zoom alone (V2-143 » : vert sans rouge du même test avant lui
-701ef2c5b9 « vert: a shelf taken back from its backup shows every piece (V1-035, Wo » : vert sans rouge du même test avant lui
 4bf5114982 « vert: the audio tracks are full when the refusal is checked (C18t20Liv » : vert sans rouge du même test avant lui
 cabc5d9fa1 « vert: undo after a tempo change keeps the loop's tempo (L22PadLiveTemp » : vert sans rouge du même test avant lui
 b77d711e49 « vert: the Mix entry above the Guide, as its lot words it (Tour7MixEntr » : vert sans rouge du même test avant lui
@@ -776,7 +758,6 @@ a88cd19c16 « rouge: SONS-53 a take out of Do4-Do5 is out of sight when Notes op
 57c94e2bba « rouge: SONS-36 the following keyboard opens by itself over the sound s » : rouge sans vert du même test après lui
 4941715f6c « rouge: CMA-16 one button per action on Remix » : rouge sans vert du même test après lui
 5c13b02b8c « rouge: LP-07 Arabic wizard leaves sound names in Latin letters » : rouge sans vert du même test après lui
-70ed951d2c « rouge: SEA-29 Hindi Simple mode writes English words in Devanagari » : rouge sans vert du même test après lui
 3ee23cd140 « rouge: LP-04 a style pack leaves loop pads empty » : rouge sans vert du même test après lui
 71f64fb79b « rouge: LP-47 the pack button beside the pages says no name » : rouge sans vert du même test après lui
 1cc60a046b « rouge: LP-05 the take's line moves and shrinks the pads on a short pho » : rouge sans vert du même test après lui
@@ -951,16 +932,12 @@ e4a77f1592 « rouge: T17-105, T17-100, T15-R5 what the board says » : rouge san
 e100555603 « rouge: SONS-01 acidcore names Fa# as the 303's keys » : rouge sans vert du même test après lui
 883e25f6ba « rouge: TECHNO-FIN, TUTOA-20, TUTOA-66, TUTOA-49, T17-119, T17-141, T17 » : rouge sans vert du même test après lui
 a4764f5104 « rouge: the retro techno Intro does not say its zap; a number sits on a » : rouge sans vert du même test après lui
-b03ed4fe3c « rouge: L-T8, SONS-31-SUITE, SONS-39, CMA-34 piano roll » : rouge sans vert du même test après lui
-8ca3e26f5e « rouge: T17-33, T17-73, T17-58, MISC-12, CMA-34 synth screen » : rouge sans vert du même test après lui
 67d13e4901 « rouge: T17-04 303 step marks (T10-Acid green from the start) » : rouge sans vert du même test après lui
-9b863d3e63 « rouge: SONS-45 sub bass name in zh-CN and hi » : rouge sans vert du même test après lui
 cd7c438d39 « rouge: the line of both takes flashes while Plus folds (placed, not on » : rouge sans vert du même test après lui
 3eb4feeabf « rouge: REP-APPROOT T12-01 T12-40 T17-49 T17-74 T17-50 T17-66 T17-75 T1 » : rouge sans vert du même test après lui
 ced83c3ca6 « rouge: REP-APPROOT reds, review fixes (T17-66 opened by its page, T12- » : rouge sans vert du même test après lui
 138f424558 « rouge: REP-APPROOT reds, T12-68 takes « la boucle passe de 1 à 4 mesur » : rouge sans vert du même test après lui
 4e1926d9f0 « rouge: LP-45-SUITE the Session card says a pad's length in other words » : rouge sans vert du même test après lui
-b9a38cbac0 « rouge: Mix, record bar, curves, export and What plays (T17-26, 32, 35, » : rouge sans vert du même test après lui
 683b3ac23a « rouge: REP-T17-RETOUR T17-08 09 10 11 12 13 14 15 16 20 59 79 22 72 » : rouge sans vert du même test après lui
 325e2178b7 « rouge: REP-T17-RETOUR reds, review fixes (T17-59 walked from « Mes pro » : rouge sans vert du même test après lui
 a3b47155f2 « rouge: REP-T17-RETOUR reds, second review (T17-59 waits for a song ope » : rouge sans vert du même test après lui
@@ -970,7 +947,6 @@ da18b3a5f1 « rouge: REP-T17-ANNULER reds, second review (T17-38 words, T17-57 f
 fe73bbc7fb « rouge: REP-T17-FEUILLES T17-118 T17-132 T17-88 T17-91 T17-95 T17-151 T » : rouge sans vert du même test après lui
 560c27626c « rouge: REP-T17-FEUILLES reds, review fixes (T17-132 without the memory » : rouge sans vert du même test après lui
 f3890da403 « rouge: V1-002 a swipe asks the sheet's owner of now » : rouge sans vert du même test après lui
-fb1d7ea5d4 « rouge: V1-004 a brick whose drums are emptied loses its Remix passage » : rouge sans vert du même test après lui
 1d26a6c392 « rouge: T17-91 a take stopped by the transport or from another audio pa » : rouge sans vert du même test après lui
 ed286c8f3b « rouge: the sounds' names, packs, search, badge, news and stars (REP-T1 » : rouge sans vert du même test après lui
 89b2889276 « rouge: LISTE-1 the projects list is told off the main thread to an unc » : rouge sans vert du même test après lui
@@ -1032,32 +1008,10 @@ a4a44ea286 « rouge: a note held by the pedal is kept as long as it was heard (C
 cc08fd3ea8 « rouge: V1-115 and V1-117, the tutorial's memory survives closing and i » : rouge sans vert du même test après lui
 8490bd96f4 « rouge: a loop redone to its last bar keeps its length » : rouge sans vert du même test après lui
 e7d97be842 « rouge: remix points of lot C18T-52 (frozen track, far bar, notes, pads » : rouge sans vert du même test après lui
-dc637b96a9 « rouge: T18-05 the Mix's eight points » : rouge sans vert du même test après lui
-4c203dbcc7 « rouge: folding a family starts the excerpt being prepared (T18-02) » : rouge sans vert du même test après lui
 9b7bb765de « rouge: the help says to hold the finger before the box (V2-145) » : rouge sans vert du même test après lui
 5218ce96c8 « rouge: the help says a chosen note takes two touches (V2-095) » : rouge sans vert du même test après lui
 8c5937aac5 « rouge: a duplicated piece gives the pad its own colour (C18-remix-35,  » : rouge sans vert du même test après lui
-6296be8525 « Merge team etage-1b of rep (audit ultra) » : fusion sans trace du portail
-4c109c4de7 « Merge team etage-1 of rep (audit ultra) » : fusion sans trace du portail
-d6307d5fae « Merge team decoupe-approot of rep (audit ultra) » : fusion sans trace du portail
-f3a09c4121 « Merge team 10 of t18 (audit ultra) » : fusion sans trace du portail
-08e93745e1 « Merge team restes-planche of rep (audit ultra) » : fusion sans trace du portail
-05745e0bba « Merge team 06 of t18 (audit ultra) » : fusion sans trace du portail
-30096494c0 « Merge team 02 of t18 (audit ultra) » : fusion sans trace du portail
-248f455e4f « Merge team 03 of t18 (audit ultra) » : fusion sans trace du portail
-0497b77f35 « Merge team 05 of t18 (audit ultra) » : fusion sans trace du portail
-89b295f8c2 « Merge team 86 of c18t (audit ultra) » : fusion sans trace du portail
-96dac51215 « Merge team 54 of c18t (audit ultra) » : fusion sans trace du portail
-6a0d6e048b « Merge team 84 of c18t (audit ultra) » : fusion sans trace du portail
-397f3d74c5 « Merge team 49 of c18t (audit ultra) » : fusion sans trace du portail
-3cc8ebd7f6 « Merge team 04 of t18 (audit ultra) » : fusion sans trace du portail
-d154ba14d7 « Merge team 83 of c18t (audit ultra) » : fusion sans trace du portail
-b078bdfaf5 « Merge team 89 of c18t (audit ultra) » : fusion sans trace du portail
-577cdafa25 « Merge team 91b of c18t (audit ultra) » : fusion sans trace du portail
-d860ecc27f « Merge team 88 of c18t (audit ultra) » : fusion sans trace du portail
-49e74868af « Merge team 28b of c18t (audit ultra) » : fusion sans trace du portail
-48afdd9011 « Merge team 41 of c18t (audit ultra) » : fusion sans trace du portail
-21661494fa « Merge team 24 of c18t (audit ultra) » : fusion sans trace du portail
+95b7e20f2f « Merge team etage-1c of rep (audit ultra) » : fusion sans trace du portail
 5f27c2c54b « Merge team tests of rep (audit ultra) » : fusion sans trace du portail
 8681637250 « Merge team paquet 26 (REMIX-CODE, MODE-1215, MENU-TEST-1215) [skip ci] » : fusion sans trace du portail
 0a4d97fb2d « Merge team paquet 25 (BANC-FILE-LENTE-1215) [skip ci] » : fusion sans trace du portail
@@ -1234,4 +1188,4 @@ d656ce34a4 « Merge team paquet-t2 (tutorial T2, CI 46781144780 green) » : fusi
 9fee269afd « Merge team paquet-p2c (L4 shell, tour 10) » : fusion sans trace du portail
 e57e378037 « Merge team paquet-projets (project stability, tour 10) » : fusion sans trace du portail
 270 écarts écrits comme voulus dans scripts/bench/juge-ecarts-voulus.tsv (134 bouchés à la main, 136 gardés avec leur raison)
-chantier : 1235 écarts
+chantier : 1189 écarts

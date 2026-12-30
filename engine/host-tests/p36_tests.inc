@@ -659,6 +659,159 @@ void testPreDelayAndSharedKnobsDoNotTick() {
     }
 }
 
+/** The loudest place of [l] between two times, in milliseconds. */
+float levelBetween(const std::vector<float>& l, int fromMs, int toMs) {
+    return peakOf(l, static_cast<size_t>(fromMs) * 48, static_cast<size_t>(toMs) * 48);
+}
+
+/** What the app sends when a track is removed: the track off, its strip emptied, its mute and solo let go. */
+void removeTrack(ps::Engine& engine, int track) {
+    const int ch = ps::trackChannel(track);
+    engine.post({C::SetTrackOn, 0.0f, track});
+    engine.post({C::ClearInserts, 0.0f, ch});
+    engine.post({C::SetChannelMute, 0.0f, ch});
+    engine.post({C::SetChannelSolo, 0.0f, ch});
+}
+
+/** S-19-2. A track is removed: the tail of its reverb or its echo dies away softly instead of being cut. */
+void testTailOfARemovedTrackDiesAwaySoftly() {
+    const int slot = ps::trackChannel(1) * ps::Mixer::kInserts;
+    for (const auto& [name, type] : {std::pair{"reverb", int{ps::InsertSlot::ReverbFx}}, {"echo", int{ps::InsertSlot::EchoFx}}}) {
+        ps::Engine engine(kRate);
+        engine.post({C::SetTrackOn, 1.0f, 1});
+        engine.post({C::SetInsertType, 0.0f, slot, type});
+        engine.post({C::SetInsertParam, 1.0f, slot, type == ps::InsertSlot::ReverbFx ? 2 : 3});  // all effect or nearly
+        engine.post({C::SynthNoteOn, 0.9f, 57 | (1 << 16)});
+        const auto before = leftOf(renderOut(engine, 2 * kRate));
+        removeTrack(engine, 1);
+        auto after = leftOf(renderOut(engine, 2 * kRate));
+        const float playing = levelBetween(before, 1950, 2000);
+        const float at40 = levelBetween(after, 30, 50), at150 = levelBetween(after, 140, 160), end = levelBetween(after, 1000, 2000);
+        after.insert(after.begin(), before.back());
+        const float natural = jumpIn(before, kRate, 2 * kRate), jump = jumpIn(after, 0, 2 * kRate);
+        // Given back with the same effect: nothing of the old tail.
+        engine.post({C::SetTrackOn, 1.0f, 1});
+        engine.post({C::SetInsertType, 0.0f, slot, type});
+        const float ghost = peakOf(renderOut(engine, kRate));
+        // Removed again while it sounds and given back 30 ms later, in the middle of the fade.
+        engine.post({C::SynthNoteOn, 0.9f, 57 | (1 << 16)});
+        const float again = peakOf(renderOut(engine, kRate));
+        removeTrack(engine, 1);
+        renderOut(engine, 1440, 48);
+        engine.post({C::SetTrackOn, 1.0f, 1});
+        engine.post({C::SetInsertType, 0.0f, slot, type});
+        const float quick = levelBetween(leftOf(renderOut(engine, 2 * kRate)), 30, 2000);
+        std::printf("  %s: %.4f playing, %.4f 40 ms after, %.4f 150 ms after, %.5f a second after, jump %.4f (its own %.4f), given back %.5f, 30 ms later %.5f\n",
+            name, playing, at40, at150, end, jump, natural, ghost, quick);
+        CHECK(playing > 0.02f);
+        CHECK(again > 0.02f);
+        CHECK(at40 > playing * 0.1f);  // -20 dB
+        CHECK(at150 < at40);
+        CHECK(end < 1e-4f);
+        CHECK(jump < natural * 2.0f);
+        CHECK(ghost < 1e-3f);
+        CHECK(quick < 1e-3f);
+    }
+}
+
+/** S-19-2. A muted track is removed: its mute goes with it, its tail stays unheard. */
+void testTailOfARemovedMutedTrackStaysUnheard() {
+    const int ch = ps::trackChannel(1), slot = ch * ps::Mixer::kInserts;
+    for (const bool soloed : {false, true}) {  // or another track alone, let go in the same breath
+        ps::Engine engine(kRate);
+        engine.post({C::SetTrackOn, 1.0f, 1});
+        engine.post({C::SetInsertType, 0.0f, slot, ps::InsertSlot::EchoFx});
+        engine.post({C::SetInsertParam, 1.0f, slot, 3});
+        if (soloed) engine.post({C::SetChannelSolo, 1.0f, 0});
+        else engine.post({C::SetChannelMute, 1.0f, ch});
+        engine.post({C::SynthNoteOn, 0.9f, 57 | (1 << 16)});
+        const float before = levelBetween(leftOf(renderOut(engine, 2 * kRate)), 500, 2000);
+        removeTrack(engine, 1);
+        if (soloed) engine.post({C::SetChannelSolo, 0.0f, 0});
+        const float after = peakOf(renderOut(engine, 2 * kRate));
+        std::printf("  %s: %.5f playing, %.5f once removed\n", soloed ? "another one alone" : "muted", before, after);
+        CHECK(before < 1e-3f);
+        CHECK(after < 1e-3f);
+    }
+}
+
+/** S-19-2. A layer with an echo is removed, alone or with its track: its tail dies away softly too. */
+void testTailOfARemovedLayerDiesAwaySoftly() {
+    const int ch = ps::Mixer::layerChannel(1, 0), slot = ch * ps::Mixer::kInserts;
+    for (const bool withTrack : {false, true}) {
+        ps::Engine engine(kRate);
+        engine.post({C::SetTrackOn, 1.0f, 1});
+        engine.post({C::SetLayer, 1.0f, ps::InstrumentTrack::LayerOn | (1 << 16)});
+        engine.post({C::SetLayerListen, 2.0f, 1});  // the layer alone
+        engine.post({C::SetInsertType, 0.0f, slot, ps::InsertSlot::EchoFx});
+        engine.post({C::SetInsertParam, 1.0f, slot, 3});
+        engine.post({C::SynthNoteOn, 0.9f, 57 | (1 << 16)});
+        const auto before = leftOf(renderOut(engine, 2 * kRate));
+        engine.post({C::SetLayer, 0.0f, ps::InstrumentTrack::LayerOn | (1 << 16)});
+        engine.post({C::ClearInserts, 0.0f, ch});
+        if (withTrack) removeTrack(engine, 1);
+        else engine.post({C::SynthNoteOff, 0.0f, 57 | (1 << 16)});
+        auto after = leftOf(renderOut(engine, 2 * kRate));
+        const float playing = levelBetween(before, 1950, 2000), at40 = levelBetween(after, 30, 50), at150 = levelBetween(after, 140, 160);
+        const float end = levelBetween(after, 1000, 2000);
+        after.insert(after.begin(), before.back());
+        const float natural = jumpIn(before, kRate, 2 * kRate), jump = jumpIn(after, 0, 2 * kRate);
+        std::printf("  layer removed %s: %.4f playing, %.4f 40 ms after, %.4f 150 ms after, %.5f a second after, jump %.4f (its own %.4f)\n",
+            withTrack ? "with its track" : "alone", playing, at40, at150, end, jump, natural);
+        CHECK(playing > 0.02f);
+        CHECK(at40 > playing * 0.1f);
+        CHECK(at150 < at40);
+        CHECK(end < 1e-4f);
+        CHECK(jump < natural * 2.0f);
+    }
+}
+
+/** S-19-2. A track removed and given back at once: no rest of its old note, whatever its sound. */
+void testTrackGivenBackAtOncePlaysNoRestOfItsNote() {
+    // The tests' sine, without its loop and with a release of 4 s.
+    auto bytes = tinySoundFont();
+    const std::vector<uint8_t> loop{54, 0, 1, 0, 53, 0, 0, 0}, release{38, 0, 0x60, 0x09, 53, 0, 0, 0};
+    const auto place = std::search(bytes.begin(), bytes.end(), loop.begin(), loop.end());
+    CHECK(place != bytes.end());
+    if (place == bytes.end()) return;
+    std::copy(release.begin(), release.end(), place);
+    const std::string path = (std::filesystem::temp_directory_path() / "ps_p36_release.sf2").string();
+    std::ofstream(path, std::ios::binary).write(reinterpret_cast<const char*>(bytes.data()), static_cast<std::streamsize>(bytes.size()));
+    tsf* master = ps::SoundFontPlayer::loadFile(path.c_str());
+    CHECK(master != nullptr);
+    if (!master) return;
+    for (const bool midi : {false, true}) {
+        for (const int waitMs : {10, 30, 200}) {
+            ps::Engine engine(kRate);
+            engine.post({C::SetTrackOn, 1.0f, 1});
+            if (midi) {
+                ps::Command install{C::SetInstrument, 0.0f, 1 << 16};
+                install.font = ps::SoundFontPlayer::makeInstance(master, kRate);
+                engine.post(install);
+            } else {
+                engine.post({C::SetSynthEngine, 0.0f, (1 << 16) | ps::InstrumentTrack::PlaitsSource});
+                engine.post({C::SetPlaitsParam, 1.0f, ps::PlaitsSynth::Release | (1 << 16)});
+            }
+            engine.post({C::SynthNoteOn, 0.9f, 69 | (1 << 16)});
+            const float playing = peakOf(renderOut(engine, kRate / 4));
+            removeTrack(engine, 1);
+            renderOut(engine, waitMs * 48, 48);
+            engine.post({C::SetTrackOn, 1.0f, 1});
+            // The output is 68 frames late (1.4 ms): what was already on its way out comes first.
+            const float ghost = levelBetween(leftOf(renderOut(engine, kRate)), 2, 1000);
+            engine.post({C::SynthNoteOn, 0.9f, 69 | (1 << 16)});
+            const float next = peakOf(renderOut(engine, kRate / 4));
+            std::printf("  %s, back after %d ms: %.4f playing, %.5f given back, next note %.4f\n", midi ? "General MIDI" : "Plaits", waitMs, playing, ghost, next);
+            CHECK(playing > 0.02f);
+            CHECK(ghost < 1e-3f);
+            CHECK(next > playing * 0.5f);
+            engine.collectGarbage();
+        }
+    }
+    ps::SoundFontPlayer::close(master);
+    std::filesystem::remove(path);
+}
+
 }  // namespace p36
 
 #define PS_P36_TESTS \
@@ -678,4 +831,8 @@ void testPreDelayAndSharedKnobsDoNotTick() {
     {"p36_curve_that_starts_with_play_does_not_click", p36::testCurveThatStartsWithPlayDoesNotClick}, \
     {"p36_knob_turned_by_a_finger_does_not_click", p36::testKnobTurnedByAFingerDoesNotClick}, \
     {"p36_pre_delay_and_shared_knobs_do_not_tick", p36::testPreDelayAndSharedKnobsDoNotTick}, \
+    {"p36_tail_of_a_removed_track_dies_away_softly", p36::testTailOfARemovedTrackDiesAwaySoftly}, \
+    {"p36_tail_of_a_removed_muted_track_stays_unheard", p36::testTailOfARemovedMutedTrackStaysUnheard}, \
+    {"p36_tail_of_a_removed_layer_dies_away_softly", p36::testTailOfARemovedLayerDiesAwaySoftly}, \
+    {"p36_track_given_back_at_once_plays_no_rest_of_its_note", p36::testTrackGivenBackAtOncePlaysNoRestOfItsNote}, \
 

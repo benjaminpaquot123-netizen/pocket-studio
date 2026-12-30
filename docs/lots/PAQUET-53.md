@@ -300,3 +300,29 @@ Restent dix lignes neuves, **non payables** par cette preuve :
 Calcul : 10 neuves, moins 2 anciennes fermées (`c3a7589ba7`, `70ed951d2c`) = +8. `70ed951d2c` (hindi, SEA-29) se ferme par contrecoup : la preuve de `6d55bbaaca` nomme le test que ce vieux rouge avait ajouté. Ce n'est pas une réparation nouvelle de ce vieux défaut, dont le vert est `92cf88c658`.
 
 À l'entrée, la relecture neuve doit écrire elle-même une ligne « rouge constaté : … » pour chacun des neuf verts (`docs/AIDE-FUSIONS-TESTS.md`, l. 56).
+
+## 15. REP-ETAGE-1C refusé par la porte, preuves posées (2026-12-30, en cours)
+
+**Entrée de 1C : bloquée.** `eq/rep-etage-1c` `f7a7d3c917` répare CI 1248 (`C18t92SongTabNameTest`). Relais fait : sa tête est fusionnée dans `eq/rep-restes-mix`, poussée `a3c3aae48c`, sans conflit ; tests ciblés 634 puis 99, 0 rouge (227 sautés par leurs propres conditions ; `TutoJourneyTest`, abstraite, n'a pas tourné : ses sous-classes n'étaient pas dans le filtre). Le pré-vol refuse encore, rejoué deux fois, la seconde avec `eq/rep-filtre` à `3619d98df5` :
+
+> RECALÉ  deux lots ouverts touchent « app/src/main/java/com/pocketstudio/app/ui/AppRootTracks.kt » : eq/rep-etage-1c et eq/rep-filtre
+
+Il manque la fusion de `a3c3aae48c` dans `eq/rep-filtre`, à faire par son équipe. Aucune fusion hors portail.
+
+**Preuves : posées** dans `1504667a1d`, documents seuls : les 9 du paquet et les 9 de REP-PREUVES-53. Relecture neuve des 9 premières : `docs/audits/ultra/paquet-53-preuves-relecture.md`, 0 bloquant, 0 grave, 2 constats légers ; lecture des XML et du code, rien de rejoué.
+
+**Juge mesuré** (`verifie-chantier.py`) :
+
+| Tête | Écarts | Résumé de self-test |
+|---|---|---|
+| intégration `e4f58ab1f5` | 1194 | accepté |
+| paquet avant les preuves `c918cc9511` | 1234, soit 1214 sans les 20 écarts d'un résumé refusé | d'un autre code |
+| paquet avec les preuves `1504667a1d` | **1188** | accepté (`2026-12-30-c18t-24`) |
+
+À remesurer après l'entrée de 1C.
+
+**Textes de l'intégration** : `e4f58ab1f5` est contenue dans le paquet.
+
+**Pas vert, pas fait** : CI 1248 rouge ; 1C pas entrée ; les sept morceaux à rejouer sur la tête finale ; CI complète pas lancée.
+
+**Restes ouverts de 1C** : un défaut grave hérité (taille d'interface 130 % et lettres 150 ou 200 % : la liste de la page Audio tombe à 0 dp) et son reste moyen.

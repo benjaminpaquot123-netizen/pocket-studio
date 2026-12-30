@@ -1,6 +1,8 @@
 # Relecture neuve : lot P-07
 
-relu : 054ac63d865e8363a8b6fae1d02dc5f11351a6c1
+relu : 96db8c8723d8fec2083325a7bbc2890df9019d06
+
+Avant le relais du paquet 54, le lot seul avait été relu sur 054ac63d865e8363a8b6fae1d02dc5f11351a6c1.
 
 Relu : `git diff 416929e213 4b23e78207`, `git diff 372dda3483 70ebe0a24d`, `git diff 70ebe0a24d ae8f679f19` puis les corrections `git diff ae8f679f19 86db3516e4`, `git diff 86db3516e4 6276fd7d42`, `git diff 6276fd7d42 b46abf3acd`, enfin `git diff b46abf3acd 2aad5eb101` et `git diff 2aad5eb101 852ab18665` (le rapport seul), et `git diff 852ab18665 054ac63d86` (le rapport et cette relecture), le code autour et les appelants, `docs/decisions/p-07.md` et le rapport du lot. Les guides JSON sont contrôlés par échantillon et contre `scripts/guides/make_guides.py`. Lecture seule : aucun test, compilation, capture ni moteur lancé ; les journaux des tests du lot sont lus, pas rejoués. Les constats viennent de la lecture du code, pas d'un essai.
 
@@ -77,5 +79,27 @@ Les scénarios des constats 1 à 4 décrivent le code d'avant les corrections (`
 - Le rendu sur un téléphone.
 - Les traductions : sens relu, sans locuteur natif.
 - Constat 3 : le niveau réel que le mesureur donne à une piste ou à un kick à −50.
+
+## Fusion de relais du paquet 54, relue par un relecteur neuf
+
+### p-07 : relecture de la fusion
+
+Lu : tête locale 96db8c8723, qui est la fusion (parents c5011ee288 et 2843982948). Aucun commit de rapport.
+
+#### Ce que j'ai lu et vu
+- Conflits : seulement des i18n de zone, bien résolus. Chaque fichier est identique à l'un des deux parents ; PROGRESS, DECISIONS, EN-COURS et les règles sont ceux de la pile, rien de perdu.
+- i18n : 14 langues, mêmes clés, aucun doublon. « Un détail qui ne vient que de toi. », ôté des 14 `guide.json`, n'est plus cité que dans le rapport du lot (`p-07-rapport.md:48`) : rien ne l'affiche plus.
+- Code lu : `GuideViewModel`, `WhatPlays`, `GuideAnalyzer`, `MixTips`, et `GuideViewModelTest`.
+- `GuideAnalyzer.kt:217` (`asShown`) n'est appelé que par `GuideViewModel.kt:329`. J'ai cherché un désaccord avec l'écoute avant/après (`GuideListen.kt:231`), qui appelle `tryApply` sans lui : `GuideActions.kt:138` n'arrête une étape déjà faite que pour un choix qui ne modifie rien, et « Placer chaque piste » modifie. L'écoute marche donc aussi sur l'étape rouverte.
+- `GuideViewModel.kt:332` : si rien ne change, le projet d'origine est rendu, l'étape « faite » n'est pas effacée.
+- Aucun lien symbolique, audio ni secret.
+
+#### Constats
+- Aucun.
+
+#### Pas vérifié
+- Aucun test joué, rien compilé : lecture seule. Les signatures ont été suivies par `git grep`, pas par un compilateur.
+- `guides/*.json` : seul le début de `alerts.json` a été lu. `make_guides.py` n'a pas été lu, ni comparé aux JSON qu'il produit.
+- `MixTipsTest` et `GuideAnalyzerTest` n'ont pas été ouverts.
 
 Verdict : 0 bloquant, 0 grave

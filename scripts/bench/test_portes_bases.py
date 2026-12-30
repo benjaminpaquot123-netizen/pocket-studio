@@ -265,6 +265,24 @@ class SinceTheReview(Doors):
                 with self.subTest(script=script, undone=last is not None):
                     self.assertEqual(sorted(changed), files)
 
+    def test_the_register_merged_by_hand_line_by_line(self):
+        """No replay: the lot's line may only go where the integration changed that very row too, never for a neighbour
+        with the same first cells; a line the integration wrote twice is no change of the lot's."""
+        rows = self.ROWS
+        again, mine = rows[7].replace("abc", "autre"), rows[7].replace("pas pris", "tenté")
+        ours, both = mine.replace("abc", "ours"), again.replace("pas pris", "tenté")
+        cases = (("another line of the same cells", rows, [*rows[:7], mine, rows[8]], [*rows, again], [*rows[:7], rows[8], again], True),
+                 ("the neighbour changed", [*rows, again], [*rows[:7], mine, rows[8], again], [*rows, ours], [*rows[:7], rows[8], ours], True),
+                 ("the other of its two", [*rows, again], [*rows[:7], mine, rows[8], both], [*rows[:7], ours, rows[8], again],
+                  [*rows[:7], ours, mine, rows[8]], True),
+                 ("the very row", rows, [*rows[:7], mine, rows[8]], [*rows[:7], ours, rows[8]], [*rows[:7], ours, rows[8]], False),
+                 ("written twice", rows, [*rows[:7], mine, rows[8]], [*rows, rows[7]], [*rows[:7], mine, rows[8], rows[7]], False))
+        for name, first, read, theirs, last, told in cases:
+            self.own(self.REGISTER, *("".join(x) for x in (first, read, theirs)), True, "".join(last), settled=True)
+            for script, changed in self.said(os.environ["PATH"]):
+                with self.subTest(name, script=script):
+                    self.assertEqual(self.REGISTER in changed, told, changed)
+
     def test_a_json_written_again_with_the_same_values_is_said(self):
         self.own("app/a.json", '{\n  "a": "1"\n}\n', '{\n  "a": "1",\n  "b": "2"\n}\n', '{\n  "a": "1"\n}\n', False,
                  '{\n  "b": "2",\n  "a": "1"\n}\n')

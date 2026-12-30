@@ -242,3 +242,17 @@ Rejeux sur le même code, atelier à part, une seule JVM :
 - `filtres` : **vert** (1716 s, 554 classes, 3438 tests, 0 rouge, 935 sautés), joué une seule fois, dans un atelier neuf. `T1802NewNameTest`, `C18t32RetourAssistantTest` et `RepEtage1bRetourOuvertureTest` : 4 tests chacun, 0 sauté, 0 rouge, dans la grande suite.
 - `prevol-classes` : **vert** (1086 s, 28 classes, 732 tests). `prevol-garde` : **vert** (1001 s, 50 classes, 774 tests).
 - `prevol-modele` : **vert** (305 s, 521 classes, 2471 tests). `rejeux-1` : **vert** (2284 s, self-test compris). Les cinq pièces ont été jouées une seule fois chacune sur `e5f181fc9c`. `traces` lancé.
+
+### `traces`, le juge et la tête finale (2026-12-30)
+
+- `traces` : **VERT** (2074 s), 21 lots sur 21, tête `143cf5fa6a`, poussée par la porte.
+- Textes de l'intégration `e4f58ab1f5` fusionnés : tête **`c918cc9511`**, 4 fichiers de `docs/` (`DECISIONS`, `REGLES-CHEF`, `RETOURS`, `EN-COURS`), aucun conflit, aucun code.
+- Juge sur `c918cc9511` : **1214 écarts, à ne pas comparer au 1214 de l'intégration** (les deux ne lisent pas le même résumé de self-test) :
+
+| Résumé de self-test lu | Intégration `e4f58ab1f5` | Paquet `c918cc9511` | Écart |
+|---|---|---|---|
+| ancien (T18-01, 2026-12-25) | 1194 | 1234 | trompeur : refusé côté paquet (autre code) |
+| neuf (REP-ETAGE-1B, 2026-12-30) | 1214 | 1214 | trompeur : refusé côté intégration (autre code) |
+| chacun le sien (résumé accepté) | 1194 | 1214 | **+20** |
+
+- Un résumé refusé ajoute 20 lignes (19 gardes « pas vertes » et la ligne du refus) : c'est toute la différence entre 1234 attendu et 1214 lu. Les 21 écarts neufs du § 12 sont toujours là, `c3a7589ba7` est soldé, aucune fusion du paquet n'est sans trace. **Le paquet ajoute donc 20 écarts, comme prévu.**

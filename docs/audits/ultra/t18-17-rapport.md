@@ -18,14 +18,14 @@ La remontée de V1-104 valait pour tous les écrans qui se servent du navigateur
 À savoir : aujourd'hui, la bibliothèque ne s'ouvre jamais toute seule dans le dossier d'un pack, seulement sur « Ma bibliothèque » ou sur la liste des dossiers. Ce que l'utilisateur y voit de V1-104, c'est la recherche remplie (« Voir ses sons », ou un mot tapé). Le choix d'un son pour un pad du Live, lui, s'ouvre tout seul dans un dossier de pack : il se ferme de nouveau d'un seul retour, comme avant ce lot.
 
 ## Relectures
-Une première relecture neuve (sur `112b6ffc64`) a trouvé deux graves, tous deux vrais, et deux manques : la recherche se coupait à 60 sons avant d'être triée (« Techno » caché par « Acid techno ») ; les sons d'un pack arrivé repoussaient « C'est prêt » loin du doigt ; la ligne des favoris manquait dans « Ma bibliothèque » ; la décision V1-104 ne nommait pas l'assistant ni le synthé. Rouge `4ee02a4b4c`, vert `aa28fab290`. La seconde, par un autre agent, est dans `t18-17-relecture.md`.
+Une première relecture neuve (sur `112b6ffc64`) a trouvé deux graves, tous deux vrais, et deux manques : la recherche se coupait à 60 sons avant d'être triée (« Techno » caché par « Acid techno ») ; les sons d'un pack arrivé repoussaient « C'est prêt » loin du doigt ; la ligne des favoris manquait dans « Ma bibliothèque » ; la décision V1-104 ne nommait pas l'assistant ni le synthé. Rouge `4ee02a4b4c`, vert `aa28fab290`. La seconde, par un autre agent, n'a trouvé ni bloquant ni grave. Celle de la réparation, par un troisième, est dans `t18-17-relecture.md`.
 
 ## Vérifié
 - Tests du lot : 19 sur 19 verts. Au départ, 13 rouges sur 14 (le quatorzième est un contrôle) ; les cinq ajoutés ensuite ont aussi été vus rouges avant leur correction.
-- Anciennes classes des écrans touchés, avec celles du lot : 222 tests joués, tous verts, sur le code final.
-- `:project-model:test` en entier : vert, sur `112b6ffc64` ; rien n'y a changé depuis.
-- `garde-transverse.sh` : verte (48 classes, 757 tests), sur le code final.
-- `selftest.sh` : vert, sur le code final (401 verts, 0 rouge, 168 sautés, tous connus du banc).
+- Avant la réparation (`aa28fab290`) : 222 tests des écrans touchés, garde transverse et self-test verts ; `:project-model:test` en entier vert sur `112b6ffc64`, pas rejoué depuis la fusion du paquet 54.
+- Réparation, sur `1a958fba37` : `T1816LayersBackTest` et toutes les classes `T1817*` ensemble, 23 sur 23 verts ; puis avec les autres appelants du navigateur (assistant, sons du synthé, pad du Live) et les anciennes classes des écrans touchés, 454 joués, tous verts.
+- `garde-transverse.sh` : verte (48 classes, 757 tests), sur `1a958fba37`.
+- `selftest.sh` : vert (401 verts, 0 rouge, 168 sautés), sur ce même code et les textes de ce commit, à cette ligne près.
 - Captures regardées, non commitées : bibliothèque à 360 dp, et à 320 dp avec la police à 1,3 (avant les corrections de la première relecture) ; liste des morceaux et corbeille à 320 dp, police 1,3, noms de 40 signes. Pas regardés : les autres langues, l'écran après ces corrections (les tests en mesurent les places).
 
 ## Ce qui n'est pas vert, et reste
@@ -35,7 +35,8 @@ Une première relecture neuve (sur `112b6ffc64`) a trouvé deux graves, tous deu
 - V2-099 : si le téléphone met plus de 5 s à relire un pack qui vient d'arriver, la bibliothèque se ferme et rien ne se pose, sans message.
 - V2-099 : le bouton du kit remplace les 16 pads, comme « Kit ▾ », sans question ; Annuler est prévu, pas testé depuis la bibliothèque.
 - Recherche : tous les sons sont lus et triés à chaque lettre, au lieu de s'arrêter à 60 trouvailles. Pas mesuré sur un téléphone avec beaucoup de packs.
-- Déjà ainsi avant : après « Voir ses sons », un écran recréé (rotation) remet le nom du pack à la place du mot tapé depuis.
+- Déjà ainsi avant : après « Voir ses sons », un écran recréé (rotation) remet le nom du pack à la place du mot tapé depuis, ou dans une recherche que Retour vient de vider.
+- V1-104 : carte « Sons » repliée avec une recherche remplie, le premier Retour vide la recherche cachée sans que rien ne bouge à l'écran ; il en faut un second pour sortir. Vu à la lecture, pas testé.
 - Aucun essai sur un vrai téléphone.
 - Gravité : la fiche dit « gêne » pour les neuf ; le pré-vol n’accepte pas ce mot, les lignes « corrige: » disent donc « moyen », comme T18-05 et T18-06.
 

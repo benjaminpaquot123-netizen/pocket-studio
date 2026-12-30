@@ -171,3 +171,20 @@ index c0979bc3a1..ee3f10e0fd 100644
 - CI rouge : le paquet n'entre pas. Juge 1189, égal à l'intégration (1188 lu par `ci-attente.sh`, qui compte autrement).
 - V1-104 partiel : le choix de son du pad du Live reste (`ui/AppRootPadLivePick.kt`, lot suivant).
 - Reprise : rentrer les réparations par la porte, remesurer le juge, rejouer les sept morceaux, puis une CI neuve.
+
+## 10. Les trois rouges de la CI 1250, réparés dans le paquet (accord du chef, compléments 5 et 6)
+| Rouge | Réparation | Preuve |
+|---|---|---|
+| `test_portes_bases.py` | la fusion du dépôt jouet porte sa propre identité ; stderr se lit dans l'échec. Cause lue : « Committer identity unknown … unable to auto-detect email address » (rc 128, HOME vide) | 35 sur 35 avec et sans identité git |
+| `CountWordsTest`, formes | 20 formes ajoutées (`pl` et `ar`, `plurals.json`) | rouge `f20ee3f08b`, vert `ac89308a56` |
+| `CountWordsTest`, règle | les deux phrases de l'énergie entrent dans `never1` : le nombre est `Scene.MAX` (24), jamais 1, comme les phrases voisines de la même limite | 2 sur 2 |
+| `L31GuideMelodyInReachTest` | **le test visait à côté, pas de défaut de l'appli** (voir dessous) | vert ; rouge si `stepInView.bringIntoView()` est retiré de `GuidePanel.kt` (atelier jetable) |
+
+- L31Guide : à 200 %, « Choisir ce style » était hors de l'écran. Le toucher tombait ailleurs et le test mesurait un projet vide. P-04 amène ce bouton
+  à l'écran : le vrai morceau Techno s'ouvre sur « Ton morceau est prêt ! », qui ne nomme aucun bouton. Le test va maintenant jusqu'à la carte du son et
+  exige « Le son de la mélodie », celui que sa fiche annonce. Mêmes exigences : entier, dans le panneau, à portée du pouce.
+- Ce que le test ne regarde plus : la carte « Ajoute une mélodie » d'un projet vide (« Ouvrir le clavier »), qu'il mesurait par accident.
+- Autres tests du banc changés par le paquet (`test_pre_vol.sh`, `test_release_demandee.sh`) : verts sans identité git.
+- Relecture neuve : 0 bloquant, 0 à corriger ; ses trois remarques (test L31Guide) sont prises.
+- Juge sur `c5c4ce1528` : **1189**.
+- Les sept morceaux du § 7 sont périmés : rejoués sur la tête réparée (résultats sur `eq/paquet-54-notes` et dans les tampons `eq/porte/paquet-54/…`).

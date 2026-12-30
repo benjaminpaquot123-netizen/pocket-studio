@@ -1,5 +1,6 @@
 package com.pocketstudio.app.record
 
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.layout.onSizeChanged
@@ -114,13 +115,15 @@ fun RecordBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifier = M
     // Lot REP-T17-MIX, T17-24: the count-in and the take stand as tall as « ● Enregistrer » and its second line did: the
     // keys under the bar do not rise under the fingers as the take starts.
     val screenWidth = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
-    var idleHeight by remember(compact, screenWidth) { mutableStateOf(0.dp) }
     val density = androidx.compose.ui.platform.LocalDensity.current
+    var idleHeight by remember(compact, screenWidth, density.fontScale, com.pocketstudio.ui.LocalUiScale.current, com.pocketstudio.model.i18n.I18n.lang) { mutableStateOf(0.dp) }
     when {
         take == null -> IdleBar(ui, actions, modifier.onSizeChanged { idleHeight = with(density) { it.height.toDp() } }, compact)
         take.phase == TakePhase.DONE -> DoneCard(take, ui.grew, actions, modifier)
-        // S-t17mix-1: the height the button had, to the dp; where it was never seen (the page opened during a take), its own.
-        else -> RunningBar(ui, take, actions, modifier, if (idleHeight > 0.dp) idleHeight else 56.dp * density.fontScale.coerceAtLeast(1f))
+        // S-t17mix-1: the height the button has, to the dp. Not known yet (the page opened, or the letters changed, during a
+        // take): the button takes its place for that one frame, neither seen nor said, and is measured.
+        idleHeight <= 0.dp -> IdleBar(ui, RecordBarActions(), modifier.alpha(0f).clearAndSetSemantics {}.onSizeChanged { idleHeight = with(density) { it.height.toDp() } }, compact)
+        else -> RunningBar(ui, take, actions, modifier, idleHeight)
     }
 }
 

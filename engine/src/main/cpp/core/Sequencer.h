@@ -55,13 +55,18 @@ public:
         if (!running()) return;
         const int64_t blockEnd = frame_ + numFrames;
         while (running()) {  // a step may stop the clock (the song's end): no step after it
-            const double eventFrame = gridFrame_ + (isOdd(nextStep_) ? swing_ * samplesPerStep() : 0.0);
+            // P-36: the tempo moved while an odd step waits: it waits as the notes ending on it do (the
+            // length in force), and what is left of it after its start lasts at the new tempo. Its place
+            // without the swing, for whoever counts from it, is a swing of the new length before.
+            const double late = isOdd(nextStep_) ? swing_ : 0.0;
+            const double eventFrame = gridFrame_ + late * stepLength_;
             const auto eventSample = static_cast<int64_t>(std::llround(eventFrame));
             if (eventSample >= blockEnd) break;
             const int offset = static_cast<int>(std::max<int64_t>(0, eventSample - frame_));
             onStep(offset, nextStep_);
-            stepLength_ = samplesPerStep();
-            gridFrame_ += stepLength_;
+            const double length = samplesPerStep();
+            gridFrame_ = eventFrame + (1.0 - late) * length;
+            stepLength_ = length;
             ++nextStep_;
         }
         frame_ = blockEnd;

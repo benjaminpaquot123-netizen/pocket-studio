@@ -12,17 +12,17 @@ namespace {
 // frames: on the first step of the new length, all that comes after it moves with the grid. The step's
 // last length is kept in the queue's last place, which push() leaves free.
 template <typename Queue>
-void followTempo(Queue& queue, int count, int offset, int step, double stepFrames, double swing) {
+void followTempo(Queue& queue, int count, int offset, double stepFrames) {
     if (!(stepFrames > 0.0) || !std::isfinite(stepFrames)) return;
     const double before = std::bit_cast<double>(queue.back().at);  // 0 before the first step
     queue.back().at = std::bit_cast<int64_t>(stepFrames);
     if (!(before > 0.0) || before == stepFrames) return;
-    const double late = (step & 1) != 0 && std::isfinite(swing) ? std::clamp(swing, 0.0, 1.0) * stepFrames : 0.0;
-    const double grid = offset - late;  // the step's place without the swing: it does not move
     for (int i = 0; i < count; ++i) {
         auto& p = queue[static_cast<size_t>(i)];
         if (p.at <= offset) continue;
-        const double at = grid + (static_cast<double>(p.at) - grid) * (stepFrames / before);
+        // P-36: the step itself does not move, late by the swing or not; what comes after it follows
+        // the new length, the end of an odd step included (Sequencer::advance).
+        const double at = offset + static_cast<double>(p.at - offset) * (stepFrames / before);
         if (p.velocity != 0.0f) {
             p.at = std::llround(at);
             continue;
@@ -61,7 +61,7 @@ void NoteTrack::push(int64_t at, int pitch, float velocity) {
 }
 
 void NoteTrack::onStep(int offset, int step, double samplesPerStep, double swing) {
-    followTempo(pending_, pendingCount_, offset, step, samplesPerStep, swing);
+    followTempo(pending_, pendingCount_, offset, samplesPerStep);
     if (step < 0 || count_ == 0) return;
     const int first = (step % steps_) * kTicksPerStep;
     const double perTick = samplesPerStep / kTicksPerStep;

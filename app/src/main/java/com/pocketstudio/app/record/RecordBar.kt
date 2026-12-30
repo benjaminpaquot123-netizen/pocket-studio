@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -57,6 +56,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.i18n.percent
 import com.pocketstudio.app.rhythm.keepTakeAndSay
@@ -119,7 +119,8 @@ fun RecordBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifier = M
     when {
         take == null -> IdleBar(ui, actions, modifier.onSizeChanged { idleHeight = with(density) { it.height.toDp() } }, compact)
         take.phase == TakePhase.DONE -> DoneCard(take, ui.grew, actions, modifier)
-        else -> RunningBar(ui, take, actions, modifier, maxOf(56.dp, idleHeight))
+        // S-t17mix-1: the height the button had, to the dp; where it was never seen (the page opened during a take), its own.
+        else -> RunningBar(ui, take, actions, modifier, if (idleHeight > 0.dp) idleHeight else 56.dp * density.fontScale.coerceAtLeast(1f))
     }
 }
 
@@ -309,69 +310,42 @@ private fun sharedWholeWordsSize(texts: List<Pair<String, androidx.compose.ui.te
     }
 }
 
+/**
+ * The count-in and the take, on one line exactly [height] high, the height « ● Enregistrer » had (C18T-35, AIL-27: the
+ * keys under the bar do not move under the fingers as the take starts). S-t17mix-1, lot P-06: at every size of letters
+ * and every width now, no longer from 115 % on only; its words get smaller before the bar grows.
+ */
 @Composable
 private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActions, modifier: Modifier, height: Dp) {
     val counting = take.phase == TakePhase.COUNT_IN
-    // T17-24: one height from the count-in to the last note, the tallest it has been.
-    var tallest by remember(androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp) { mutableStateOf(0.dp) }
-    val density = androidx.compose.ui.platform.LocalDensity.current
-    val counterAtStart = remember { androidx.compose.runtime.snapshots.Snapshot.withoutReadObservation { ui.counter() } } ?: ""
-    androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxWidth()) {
-        val frame = Modifier.fillMaxWidth().onSizeChanged { tallest = maxOf(tallest, with(density) { it.height.toDp() }) }.heightIn(min = maxOf(height, tallest))
-            .clip(RoundedCornerShape(16.dp)).background(Neon.Red.copy(alpha = 0.16f))
-            .padding(horizontal = 12.dp, vertical = 4.dp).testTag("record_running")
-        // C18T-35 (AIL-27): with bigger letters both shapes below stand taller than « ● Enregistrer » did.
-        val big = density.fontScale * com.pocketstudio.ui.LocalUiScale.current.coerceAtLeast(1f) >= com.pocketstudio.app.synth.BIG_LETTERS
-        if (big && lowTakeReads(take.source, counterAtStart, maxWidth, height)) LowTake(ui, take, actions, maxWidth, height)
-        else if (!wordsStayBeside(take, counterAtStart, maxWidth - 24.dp)) StackedTake(ui, take, actions, frame)
-        else Row(
-            frame,
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+    // 48 dp of « Arrêter » and « Annuler » first: on a low bar (lying down) no room above them.
+    val edge = ((height - 48.dp) / 2).coerceIn(0.dp, LOW_PAD / 2)
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val width = maxWidth
+        Row(
+            Modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(16.dp)).background(Neon.Red.copy(alpha = 0.16f))
+                .padding(horizontal = LOW_EDGE, vertical = edge).testTag("record_running"),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(LOW_GAP),
         ) {
             if (counting) {
-                // Big, where the eyes are: the beats left before the take.
-                Text(
-                    "${take.beatsLeft}", style = MaterialTheme.typography.displaySmall.copy(fontSize = 40.sp), color = Neon.Red,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.widthIn(min = 40.dp).testTag("record_count").semantics { liveRegion = LiveRegionMode.Polite },
-                )
-                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                    // The place of the take's three lines, blank (34 dp: its « Annuler » less this big figure): the bar does not grow as the take starts.
-                    Column(Modifier.padding(end = 34.dp).graphicsLayer { alpha = 0f }.clearAndSetSemantics {}) {
-                        Text(tr("Enregistrement"), style = MaterialTheme.typography.titleMedium)
-                        Text(ui.counter() ?: " ", style = MonoStyle, maxLines = 2)
-                        Text(take.copy(notes = 1).summary(), style = MaterialTheme.typography.bodySmall, maxLines = 2)
-                    }
-                    Column {
-                        CountInTitle()
-                        Text(tr("La prise commence après le décompte."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
-                    }
-                }
+                Text("${take.beatsLeft}", style = lowFigure(), color = Neon.Red, modifier = Modifier.testTag("record_count").semantics { liveRegion = LiveRegionMode.Polite })
+                CountInWords(lowCountInRoom(width), height - LOW_PAD, Modifier.weight(1f).height(height - LOW_PAD))
             } else {
                 RecDot()
-                Column(Modifier.weight(1f)) {
-                    Text(tr("Enregistrement"), style = MaterialTheme.typography.titleMedium, color = Neon.RedText)
-                    Counter(ui.counter)
-                    // Round 3, n° 37 (seat B b, TalkBack): each note kept is said and seen as it is played.
-                    if (take.notes > 0 || take.hits > 0) {
-                        Text(
-                            take.summary(), style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary, maxLines = 2,
-                            modifier = Modifier.testTag("record_kept").semantics { liveRegion = LiveRegionMode.Polite },
-                        )
-                    } else {
-                        // Its place, blank until the first note: the keys under the bar do not go down under the finger.
-                        Text(
-                            take.copy(notes = 1).summary(), style = MaterialTheme.typography.bodySmall, maxLines = 2,
-                            modifier = Modifier.graphicsLayer { alpha = 0f }.clearAndSetSemantics {},
-                        )
-                    }
-                }
-            }
-            if (!counting) {
+                TakeWords(ui, take, Modifier.weight(1f).height(height - LOW_PAD))
                 UndoLast(ui, actions)
             }
-            StopTake(actions)
+            Button(
+                onClick = actions.record,
+                colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.Black),
+                shape = RoundedCornerShape(14.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
+                modifier = Modifier.width(lowStopWidth()).fillMaxHeight().testTag("record_stop"),
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(Icons.Filled.Stop, contentDescription = null, Modifier.size(22.dp))
+                    Text(tr("Arrêter"), style = squareWord(androidx.compose.ui.platform.LocalDensity.current.fontScale), maxLines = 1, softWrap = false)
+                }
+            }
         }
     }
 }
@@ -387,23 +361,9 @@ private fun UndoLast(ui: RecordBarUi, actions: RecordBarActions) {
     }
 }
 
-@Composable
-private fun StopTake(actions: RecordBarActions) {
-    Button(
-        onClick = actions.record,
-        colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.Black),
-        contentPadding = ButtonDefaults.TextButtonContentPadding,
-        modifier = Modifier.heightIn(min = 48.dp).testTag("record_stop"),
-    ) {
-        Icon(Icons.Filled.Stop, contentDescription = null, Modifier.size(18.dp))
-        Text(" " + tr("Arrêter"), maxLines = 1)
-    }
-}
-
-/** [LowTake]'s room around its words: its edges, the dot, « Annuler », and the gaps between its four places. */
+/** [RunningBar]'s room around its words: its edges, and the gaps between its four places. */
 private val LOW_EDGE = 8.dp
 private val LOW_GAP = 6.dp
-private val LOW_DOT = 16.dp
 /** Above and under its words together. */
 private val LOW_PAD = 4.dp
 
@@ -420,26 +380,25 @@ private fun lowStopWidth(): Dp {
     return maxOf(48.dp, with(density) { word.toDp() } + 10.dp)
 }
 
-/** The big figure of the count-in in [LowTake]: up to 130 %, then its room goes to the words. */
+/** The big figure of the count-in in [RunningBar]: up to 130 %, then its room goes to the words. */
 @Composable
 private fun lowFigure() = MaterialTheme.typography.displaySmall.let {
     val less = minOf(1f, 1.3f / androidx.compose.ui.platform.LocalDensity.current.fontScale)
     it.copy(fontSize = 34.sp * less, lineHeight = 40.sp * less, fontWeight = FontWeight.Bold)
 }
 
-/** Whether a text reads whole, no word cut, in a room given its width, height and lines, at the smallest [WholeWordsText] makes it. */
-private typealias Reads = (text: String, style: androidx.compose.ui.text.TextStyle, width: Dp, height: Dp, lines: Int) -> Boolean
+/** Whether a text reads whole, no word cut, in a room given its width, height and lines, at the smallest [WholeWordsText] makes it ([scale] of its size). */
+private typealias Reads = (text: String, style: androidx.compose.ui.text.TextStyle, width: Dp, height: Dp, lines: Int, scale: Float) -> Boolean
 
 @Composable
 private fun wordsRead(): Reads {
     val density = androidx.compose.ui.platform.LocalDensity.current
     val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
     return remember(density, measurer) {
-        { text, style, width, height, lines ->
+        { text, style, width, height, lines, scale ->
             with(density) {
-                val shrink = 0.72f / (fontScale / 1.3f).coerceAtLeast(1f)
                 val r = measurer.measure(
-                    text, style.copy(fontSize = style.fontSize * shrink, lineHeight = style.lineHeight * shrink), maxLines = lines,
+                    text, style.copy(fontSize = style.fontSize * (scale / (fontScale / 1.3f).coerceAtLeast(1f))), maxLines = lines,
                     constraints = androidx.compose.ui.unit.Constraints(maxWidth = width.roundToPx().coerceAtLeast(1), maxHeight = height.roundToPx().coerceAtLeast(1)),
                 )
                 !r.hasVisualOverflow && !com.pocketstudio.ui.splitsAWord(r, text)
@@ -447,6 +406,9 @@ private fun wordsRead(): Reads {
         }
     }
 }
+
+/** Lines close together, and closer as the words get smaller: three of them stand in the button's height. */
+private fun androidx.compose.ui.text.TextStyle.tight() = copy(lineHeight = 1.15.em, letterSpacing = 0.sp)
 
 @Composable
 private fun lowFigureWidth(): Dp {
@@ -459,199 +421,76 @@ private fun lowFigureWidth(): Dp {
 @Composable
 private fun lowCountInRoom(width: Dp): Dp = width - LOW_EDGE * 2 - lowFigureWidth() - lowStopWidth() - LOW_GAP * 2
 
-/** Whether [LowTake]'s words read whole, count-in and take, in a bar [width] wide and [height] high. */
-@Composable
-private fun lowTakeReads(source: TakeSource, counterAtStart: String, width: Dp, height: Dp): Boolean {
-    val reads = wordsRead()
-    val type = MaterialTheme.typography
-    val beside = lowCountInRoom(width)
-    val inTake = width - LOW_EDGE * 2 - LOW_DOT - 48.dp - lowStopWidth() - LOW_GAP * 3
-    val title = tr("Décompte")
-    // The longest it gets: two figures each (« 88 notes · 88 coups »); the keys play notes only.
-    val kept = NoteTakeUi(source, TakePhase.RECORDING, notes = 88, hits = if (source == TakeSource.KEYS) 0 else 88).shortSummary()
-    return remember(reads, type, beside, inTake, title, kept, counterAtStart, height) {
-        val high = height - LOW_PAD
-        reads(counterAtStart, STACKED_COUNTER, inTake, high * LOW_COUNTER, 2) && reads(kept, type.bodySmall, inTake, high * (1f - LOW_COUNTER), 1) &&
-            reads(title, type.titleMedium, beside, high, 1)
-    }
-}
-
-/** The counter's share of [LowTake]'s height; what the take kept has the rest. */
-private const val LOW_COUNTER = 0.66f
-
 /** « Décompte »'s share of the height, over its sentence. */
 private const val LOW_TITLE = 0.42f
 
-/** « Décompte » and, where it reads, its sentence under it (else TalkBack alone says it: the figure and the word tell enough). */
+/** The smallest the words of the count-in, and those of the take (three lines), are made. */
+private const val COUNT_IN_LEAST = 0.72f
+private const val TAKE_LEAST = 0.5f
+
+/**
+ * « Décompte · Prêt ? » (V1-126; « Décompte » alone where the line has no room for both) and, where it reads, its sentence
+ * under it. S-barreprise-3: what is not written is said by TalkBack, « Prêt ? » always before the sentence.
+ */
 @Composable
-private fun LowCountIn(room: Dp, height: Dp, modifier: Modifier) {
-    val type = MaterialTheme.typography
-    val sentence = tr("La prise commence après le décompte.")
+private fun CountInWords(room: Dp, height: Dp, modifier: Modifier) {
     val title = tr("Décompte")
-    val reads = wordsRead()
-    val both = reads(title, type.titleMedium, room, height * LOW_TITLE, 1) && reads(sentence, type.bodySmall, room, height * (1f - LOW_TITLE), 2)
-    Column(modifier, verticalArrangement = Arrangement.Center) {
-        if (both) {
-            Box(Modifier.weight(LOW_TITLE), contentAlignment = Alignment.CenterStart) { WholeWordsText(title, style = type.titleMedium, maxLines = 1) }
-            Box(Modifier.weight(1f - LOW_TITLE), contentAlignment = Alignment.CenterStart) { WholeWordsText(sentence, style = type.bodySmall, color = Neon.TextSecondary) }
-        } else WholeWordsText(title, Modifier.semantics { contentDescription = "$title. $sentence" }, style = type.titleMedium, maxLines = 1)
-    }
-}
-
-/**
- * C18T-35 (AIL-27: with the app or the phone at 115 % and more, the count-in and the take stood 37 to 110 dp taller than
- * « ● Enregistrer » and pushed the keys down under the fingers as the take started): the same take on one line, exactly
- * [height] high, the height the bar had.
- */
-@Composable
-private fun LowTake(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActions, width: Dp, height: Dp) {
-    val counting = take.phase == TakePhase.COUNT_IN
-    val type = MaterialTheme.typography
-    val said = tr("Enregistrement")
-    Row(
-        Modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(16.dp)).background(Neon.Red.copy(alpha = 0.16f))
-            .padding(horizontal = LOW_EDGE, vertical = LOW_PAD / 2).testTag("record_running"),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(LOW_GAP),
-    ) {
-        if (counting) {
-            Text("${take.beatsLeft}", style = lowFigure(), color = Neon.Red, modifier = Modifier.testTag("record_count").semantics { liveRegion = LiveRegionMode.Polite })
-            LowCountIn(lowCountInRoom(width), height - LOW_PAD, Modifier.weight(1f).fillMaxHeight())
-        } else {
-            Box(Modifier.semantics { contentDescription = said }) { RecDot() }
-            Column(Modifier.weight(1f)) {
-                Box(Modifier.fillMaxWidth().weight(LOW_COUNTER), contentAlignment = Alignment.CenterStart) {
-                    val counter = ui.counter()
-                    if (counter != null) WholeWordsText(counter, Modifier.testTag("record_counter"), style = STACKED_COUNTER, color = Neon.TextPrimary)
-                    // No counter there: the title, where it reads (the dot says it else).
-                    else BoxWithConstraints { if (wordsRead()(said, type.titleMedium, maxWidth, maxHeight, 1)) WholeWordsText(said, Modifier.clearAndSetSemantics { }, style = type.titleMedium, maxLines = 1) }
-                }
-                // Its place kept until the first note.
-                Box(Modifier.fillMaxWidth().weight(1f - LOW_COUNTER), contentAlignment = Alignment.CenterStart) {
-                    val whole = take.summary()
-                    if (take.notes > 0 || take.hits > 0) WholeWordsText(
-                        take.shortSummary(), Modifier.testTag("record_kept").semantics { liveRegion = LiveRegionMode.Polite; contentDescription = whole },
-                        style = type.bodySmall, color = Neon.TextPrimary, maxLines = 1,
-                    )
-                }
-            }
-            UndoLast(ui, actions)
-        }
-        Button(
-            onClick = actions.record,
-            colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.Black),
-            shape = RoundedCornerShape(14.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
-            modifier = Modifier.width(lowStopWidth()).fillMaxHeight().testTag("record_stop"),
-        ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(Icons.Filled.Stop, contentDescription = null, Modifier.size(22.dp))
-                Text(tr("Arrêter"), style = squareWord(androidx.compose.ui.platform.LocalDensity.current.fontScale), maxLines = 1, softWrap = false)
-            }
-        }
-    }
-}
-
-/** V1-126: the figure's own name, then « Prêt ? » where the line has room for both (the bar does not grow for it). */
-@Composable
-private fun CountInTitle() = androidx.compose.foundation.layout.BoxWithConstraints {
-    val style = MaterialTheme.typography.titleMedium
-    val both = tr("Décompte") + " · " + tr("Prêt ?")
-    val fits = androidx.compose.ui.text.rememberTextMeasurer().measure(both, style, softWrap = false).size.width <= constraints.maxWidth
-    Text(if (fits) both else tr("Décompte"), style = style)
-}
-
-/**
- * Lot REP-BARRE-PRISE: whether the take's words stay beside its buttons in [width]: always under 150 %, and past it while
- * they read there (« Enregistrement » on one line, the count-in's sentence on three, the counter and what the take kept
- * on two, no word cut). The counter as the bar came: it changes with the parts, and the bar must not change its shape
- * during a take.
- */
-@Composable
-private fun wordsStayBeside(take: NoteTakeUi, counterAtStart: String, width: Dp): Boolean {
-    val density = androidx.compose.ui.platform.LocalDensity.current
-    if (density.fontScale < LARGE_TEXT) return true
-    val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
-    val type = MaterialTheme.typography
-    val title = tr("Enregistrement")
+    val ready = tr("Prêt ?")
+    val both = "$title · $ready"
     val sentence = tr("La prise commence après le décompte.")
-    val kept = take.copy(notes = 88, hits = 88).summary()
-    val stop = " " + tr("Arrêter")
-    return remember(width, density, type, title, sentence, kept, stop, counterAtStart) {
-        with(density) {
-            // « Arrêter » (its icon, 12 dp on each side), then the dot and « Annuler » or the count-in's figure, 10 dp between them.
-            val beside = width - measurer.measure(stop, type.labelLarge).size.width.toDp() - 18.dp - BUTTON_TEXT_ROOM - 10.dp
-            val figure = maxOf(40.dp, measurer.measure("4", type.displaySmall.copy(fontSize = 40.sp, fontWeight = FontWeight.Bold)).size.width.toDp())
-            fun reads(text: String, style: androidx.compose.ui.text.TextStyle, room: Dp, lines: Int): Boolean {
-                val r = measurer.measure(text, style, constraints = androidx.compose.ui.unit.Constraints(maxWidth = room.roundToPx().coerceAtLeast(1)))
-                return r.lineCount <= lines && !com.pocketstudio.ui.splitsAWord(r, text)
-            }
-            val inTake = beside - 16.dp - 48.dp - 20.dp
-            reads(title, type.titleMedium, inTake, 1) && reads(counterAtStart, MonoStyle, inTake, 2) && reads(kept, type.bodySmall, inTake, 2) &&
-                reads(sentence, type.bodySmall, beside - figure - 10.dp, 3)
+    val titles = MaterialTheme.typography.titleMedium.tight()
+    val small = MaterialTheme.typography.bodySmall.tight()
+    val reads = wordsRead()
+    val sentenceToo = reads(title, titles, room, height * LOW_TITLE, 1, COUNT_IN_LEAST) && reads(sentence, small, room, height * (1f - LOW_TITLE), 2, COUNT_IN_LEAST)
+    val high = if (sentenceToo) height * LOW_TITLE else height
+    val shown = if (reads(both, titles, room, high, 1, COUNT_IN_LEAST)) both else title
+    val said = "$title. $ready" + if (sentenceToo) "" else " $sentence"
+    Column(modifier, verticalArrangement = Arrangement.Center) {
+        Box(Modifier.weight(LOW_TITLE), contentAlignment = Alignment.CenterStart) {
+            WholeWordsText(shown, Modifier.semantics { contentDescription = said }, style = titles, maxLines = 1, minScale = COUNT_IN_LEAST)
+        }
+        if (sentenceToo) Box(Modifier.weight(1f - LOW_TITLE), contentAlignment = Alignment.CenterStart) {
+            WholeWordsText(sentence, style = small, color = Neon.TextSecondary, minScale = COUNT_IN_LEAST)
         }
     }
 }
 
-/** The counter's own line height said: [WholeWordsText] would take the taller one of the text around it. */
-private val STACKED_COUNTER = MonoStyle.copy(lineHeight = 17.sp, letterSpacing = 0.sp)
-
 /**
- * Lot REP-BARRE-PRISE: the take's bar where its words do not read beside its buttons (360 dp at 200 %: the count-in stood
- * 267 dp tall and pushed the bottom of the keys under the tabs): three lines, each as tall in the count-in as in the take,
- * so neither the keys under the bar nor « Arrêter » move.
+ * The take's three lines: « Enregistrement » in one piece (V2-240, R-35-130), where the take is, what it kept (its place
+ * blank until the first note). A counter too long for its line (S-barreprise-2: a very long part name) leaves its part's
+ * name to TalkBack and keeps its bars.
  */
 @Composable
-private fun StackedTake(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActions, modifier: Modifier) {
-    val counting = take.phase == TakePhase.COUNT_IN
-    val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+private fun TakeWords(ui: RecordBarUi, take: NoteTakeUi, modifier: Modifier) {
     val type = MaterialTheme.typography
-    val unseen = Modifier.graphicsLayer { alpha = 0f }.clearAndSetSemantics {}
-    // The figure is big already: it grows up to 130 %, then leaves its room to the words.
-    val figure = type.displaySmall.let {
-        val less = minOf(1f, 1.3f / fontScale)
-        it.copy(fontSize = 40.sp * less, lineHeight = it.lineHeight * less, fontWeight = FontWeight.Bold)
-    }
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)) {
-        Box(Modifier.fillMaxWidth().heightIn(min = 48.dp), contentAlignment = Alignment.CenterStart) {
-            // Its place kept, blank, during the take.
-            Row(if (counting) Modifier else unseen, horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    "${if (counting) take.beatsLeft else 4}", style = figure, color = Neon.Red,
-                    modifier = Modifier.widthIn(min = 40.dp).then(if (counting) Modifier.testTag("record_count").semantics { liveRegion = LiveRegionMode.Polite } else Modifier),
-                )
-                Text(tr("La prise commence après le décompte."), style = type.bodySmall, color = Neon.TextSecondary, modifier = Modifier.weight(1f))
-            }
-            if (counting) WholeWordsText(tr("Enregistrement"), unseen.padding(end = 84.dp), style = type.titleMedium, maxLines = 1)
-            else Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                RecDot()
-                WholeWordsText(tr("Enregistrement"), Modifier.weight(1f), style = type.titleMedium, color = Neon.RedText, maxLines = 1)
-                UndoLast(ui, actions)
-            }
+    val counter = ui.counter()
+    val counters = MonoStyle.tight()
+    val small = type.bodySmall.tight()
+    val reads = wordsRead()
+    val title = if (counter != null) 0.37f else 0.6f
+    val keptShare = if (counter != null) 0.29f else 0.4f
+    Column(modifier) {
+        Box(Modifier.fillMaxWidth().weight(title), contentAlignment = Alignment.CenterStart) {
+            WholeWordsText(tr("Enregistrement"), style = type.titleMedium.tight(), color = Neon.RedText, maxLines = 1, minScale = TAKE_LEAST)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                Text(" ", style = STACKED_COUNTER, minLines = 2, modifier = unseen)
-                WholeWordsText(tr("Décompte"), if (counting) Modifier else unseen, style = type.titleMedium, maxLines = 1)
-                ui.counter()?.let { WholeWordsText(it, if (counting) unseen else Modifier.testTag("record_counter"), style = STACKED_COUNTER, color = Neon.TextPrimary) }
-            }
-            StopTake(actions)
+        if (counter != null) BoxWithConstraints(Modifier.fillMaxWidth().weight(1f - title - keptShare), contentAlignment = Alignment.CenterStart) {
+            val whole = reads(counter, counters, maxWidth, maxHeight, 1, TAKE_LEAST)
+            WholeWordsText(
+                if (whole) counter else counter.substringAfterLast(" · "),
+                Modifier.testTag("record_counter").semantics { if (!whole) contentDescription = counter },
+                style = counters, color = Neon.TextPrimary, maxLines = 1, minScale = TAKE_LEAST,
+            )
         }
-        Box(contentAlignment = Alignment.CenterStart) {
-            // Its line kept at its full size (the words shrink, and their line with them): « Arrêter » does not move at a note.
-            Text(take.copy(notes = 88, hits = 88).summary(), style = type.bodySmall, maxLines = 1, softWrap = false, modifier = unseen)
+        BoxWithConstraints(Modifier.fillMaxWidth().weight(keptShare), contentAlignment = Alignment.CenterStart) {
             // Round 3, n° 37 (seat B b, TalkBack): each note kept is said and seen as it is played.
-            if (!counting && (take.notes > 0 || take.hits > 0)) WholeWordsText(
-                take.summary(), Modifier.testTag("record_kept").semantics { liveRegion = LiveRegionMode.Polite },
-                style = type.bodySmall, color = Neon.TextPrimary, maxLines = 1,
+            val kept = take.summary()
+            // « Ta prise : 3 notes » where it reads as well as the count-in's sentence, « 3 notes » else.
+            if (take.notes > 0 || take.hits > 0) WholeWordsText(
+                if (reads(kept, small, maxWidth, maxHeight, 1, COUNT_IN_LEAST)) kept else take.shortSummary(), Modifier.testTag("record_kept").semantics { liveRegion = LiveRegionMode.Polite; contentDescription = kept },
+                style = small, color = Neon.TextPrimary, maxLines = 1, minScale = TAKE_LEAST,
             )
         }
     }
-}
-
-/** The part and the bar, read where shown (it changes once a bar). */
-@Composable
-private fun Counter(counter: () -> String?) {
-    val text = counter() ?: return
-    Text(text, style = MonoStyle, color = Neon.TextPrimary, maxLines = 2, modifier = Modifier.testTag("record_counter"))
 }
 
 @Composable
@@ -687,29 +526,52 @@ private fun DoneCard(take: NoteTakeUi, grew: Pair<Int, Int>?, actions: RecordBar
         val unit = (maxWidth - 16.dp) / 3.3f
         val words = sharedWholeWordsSize(listOf(tr("Garder") to labels, tr("Refaire") to labels, tr("Enlever") to labels), unit - BUTTON_TEXT_ROOM, labels.fontSize.value * 0.72f)
         val inTimeWords = sharedWholeWordsSize(listOf("✓ " + tr("Remettre en rythme") to labels), unit * 1.3f - BUTTON_TEXT_ROOM, labels.fontSize.value * 0.72f)
-        val size = if (words != null && inTimeWords != null) minOf(words, inTimeWords).sp else androidx.compose.ui.unit.TextUnit.Unspecified
+        // Lot P-06 (360 dp at 200 % of text and 130 % of interface: « Gard/er », « Refa/ire », « Remettre en … »): the three on
+        // one line only while they read there; else « Remettre en rythme » under the two others, or each on its own line.
+        val inARow = words != null && inTimeWords != null
+        val floor = labels.fontSize.value * 0.72f
+        val longest = listOf(tr("Garder"), tr("Refaire"), tr("Enlever")).map { it to labels }
+        val halves = if (inARow) null else sharedWholeWordsSize(longest, (maxWidth - 8.dp) / 2 - BUTTON_TEXT_ROOM, floor)
+        val lines = if (inARow) null else sharedWholeWordsSize(longest + ("✓ " + tr("Remettre en rythme") to labels), maxWidth - BUTTON_TEXT_ROOM, floor)
+        val size = listOfNotNull(words.takeIf { inARow }, inTimeWords.takeIf { inARow }, halves, lines).minOrNull()?.sp ?: androidx.compose.ui.unit.TextUnit.Unspecified
         val style = labels.copy(fontSize = size)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Button(onClick = actions.keep, contentPadding = ButtonDefaults.TextButtonContentPadding, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("take_keep")) {
+        val keep: @Composable (Modifier) -> Unit = {
+            Button(onClick = actions.keep, contentPadding = ButtonDefaults.TextButtonContentPadding, modifier = it.heightIn(min = 48.dp).testTag("take_keep")) {
                 WholeWordsText(tr("Garder"), style = style, textAlign = TextAlign.Center)
             }
-            if (take.canPutInTime) {
-                val inTime = take.strength != null
-                OutlinedButton(
-                    onClick = { actions.inTime(1f) },
-                    // The way on: in the accent, filled once done.
-                    colors = if (inTime) ButtonDefaults.outlinedButtonColors(containerColor = Neon.Cyan.copy(alpha = 0.22f), contentColor = Neon.TextPrimary)
-                    else ButtonDefaults.outlinedButtonColors(contentColor = Neon.Cyan),
-                    contentPadding = ButtonDefaults.TextButtonContentPadding,
-                    modifier = Modifier.weight(1.3f).heightIn(min = 48.dp).testTag("take_in_time")
-                        .semantics { if (inTime) contentDescription = tr("Remise en rythme") },
-                ) {
-                    WholeWordsText((if (inTime) "✓ " else "") + tr("Remettre en rythme"), style = style, textAlign = TextAlign.Center)
-                }
+        }
+        val putInTime: @Composable (Modifier) -> Unit = {
+            val inTime = take.strength != null
+            OutlinedButton(
+                onClick = { actions.inTime(1f) },
+                // The way on: in the accent, filled once done.
+                colors = if (inTime) ButtonDefaults.outlinedButtonColors(containerColor = Neon.Cyan.copy(alpha = 0.22f), contentColor = Neon.TextPrimary)
+                else ButtonDefaults.outlinedButtonColors(contentColor = Neon.Cyan),
+                contentPadding = ButtonDefaults.TextButtonContentPadding,
+                modifier = it.heightIn(min = 48.dp).testTag("take_in_time")
+                    .semantics { if (inTime) contentDescription = tr("Remise en rythme") },
+            ) {
+                WholeWordsText((if (inTime) "✓ " else "") + tr("Remettre en rythme"), style = style, textAlign = TextAlign.Center)
             }
-            OutlinedButton(onClick = actions.redo, colors = ButtonDefaults.outlinedButtonColors(contentColor = Neon.TextPrimary), contentPadding = ButtonDefaults.TextButtonContentPadding, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("take_redo")) {
+        }
+        val redo: @Composable (Modifier) -> Unit = {
+            OutlinedButton(onClick = actions.redo, colors = ButtonDefaults.outlinedButtonColors(contentColor = Neon.TextPrimary), contentPadding = ButtonDefaults.TextButtonContentPadding, modifier = it.heightIn(min = 48.dp).testTag("take_redo")) {
                 WholeWordsText(if (take.source == TakeSource.CAPTURE) tr("Enlever") else tr("Refaire"), style = style, textAlign = TextAlign.Center)
             }
+        }
+        if (inARow) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            keep(Modifier.weight(1f))
+            if (take.canPutInTime) putInTime(Modifier.weight(1.3f))
+            redo(Modifier.weight(1f))
+        } else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (halves != null) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                keep(Modifier.weight(1f))
+                redo(Modifier.weight(1f))
+            } else {
+                keep(Modifier.fillMaxWidth())
+                redo(Modifier.fillMaxWidth())
+            }
+            if (take.canPutInTime) putInTime(Modifier.fillMaxWidth())
         }
         }
         if (take.tuned) {

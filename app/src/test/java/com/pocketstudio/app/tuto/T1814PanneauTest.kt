@@ -221,4 +221,56 @@ class T1814PanneauTest {
         if (nodes("wizard_plain_words").isEmpty()) click("tuto_text_more")
         assertTrue("« Lire la suite » shows the definitions", nodes("wizard_plain_words").any { it.size.height > 0 })
     }
+
+    /** Every line of the definitions as (key, top, bottom, seen height), in root pixels. */
+    private fun definitionLines(): List<Pair<String, Float>> = nodes("wizard_plain_words").flatMap { box ->
+        box.children.flatMap { n ->
+            val laid = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+            n.config[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action!!(laid)
+            val t = laid.single()
+            val seen = n.boundsInRoot
+            (0 until t.lineCount).map { l ->
+                val top = n.positionInRoot.y + t.getLineTop(l)
+                val bottom = n.positionInRoot.y + t.getLineBottom(l)
+                val shown = (minOf(bottom, seen.bottom) - maxOf(top, seen.top)).coerceAtLeast(0f)
+                "${t.layoutInput.text.take(12)}#$l" to shown / (bottom - top)
+            }
+        }
+    }
+
+    /** Seat « debout » of the lot (screens 135 to 141): « 2, 3, 4 » cut through its figures, three touches to the last word. */
+    @Test
+    @Config(qualifiers = "w392dp-h852dp-hdpi")
+    fun readingOnNeverCutsADefinition() = readOn()
+
+    /** The seat's room: the feedback bar under the app. */
+    @Test
+    @Config(qualifiers = "w392dp-h812dp-hdpi")
+    fun readingOnNeverCutsADefinitionOnTheSeatsScreen() = readOn()
+
+    private fun readOn() {
+        TutoTestHooks.kitOffer = false
+        open("boom_bap") { ids -> TutoProgress("boom_bap", TutoLevel.Facile, done = ids.takeWhile { it != "pad_do" }.toSet(), current = "pad_do") }
+        // As the seat did: the track made, then the cells in sight (« Y aller »), the panel under them.
+        for (tag in listOf("tuto_need", "tuto_do")) if (nodes(tag).isNotEmpty()) click(tag)
+        if (nodes("tuto_text").isEmpty()) click("tuto_fold")
+        val whole = mutableSetOf<String>()
+        val all = mutableSetOf<String>()
+        val cut = mutableListOf<String>()
+        var touches = 0
+        while (true) {
+            val now = definitionLines()
+            all += now.map { it.first }
+            whole += now.filter { it.second > 0.97f }.map { it.first }
+            cut += now.filter { it.second in 0.04f..0.97f }.map { "after $touches: ${it.first} ${it.second}" }
+            if (nodes("tuto_text_more").isEmpty() || touches >= 6) break
+            click("tuto_text_more")
+            touches++
+        }
+        println("T1814 pad_do touches=$touches lines=$all cut=$cut")
+        assertTrue("the step has definitions", all.isNotEmpty())
+        assertEquals("a line of the definitions cut", emptyList<String>(), cut)
+        assertEquals("every line read whole", all, whole)
+        assertTrue("$touches touches to read them all", touches <= 2)
+    }
 }

@@ -135,10 +135,14 @@ class C18t18RollTest {
         assertTrue("bar 5 is out of sight after Zoom +: $after in $view", after.width > 0f && after.left < view.right)
     }
 
-    /** The long press menu's « Dupliquer » with no room left says so, as the bar's own « Dupliquer » does. */
+    /**
+     * The long press menu's « Dupliquer » with no room left says so, as the bar's own « Dupliquer » does.
+     * Lot P-01, R-10-boucle1 (« Boucle d'une mesure : « Dupliquer » allonge la boucle et pose la copie, comme « Coller ». »):
+     * room is only missing in the longest loop.
+     */
     @Test
     fun theMenusDuplicateSaysThereIsNoRoom() {
-        show(listOf(Note(8 * t, 8 * t, 72)))
+        show(listOf(Note(0, NoteClip.MAX_STEPS * t, 72)), steps = NoteClip.MAX_STEPS)
         val where = at(10f)
         compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput { down(where) }
         compose.mainClock.advanceTimeBy(800)
@@ -151,11 +155,15 @@ class C18t18RollTest {
         assertTrue("nothing says why", said("Plus de place") > 0)
     }
 
-    /** « Plus de place : allonge la boucle »: once the loop is longer, the words go. */
+    /**
+     * « Plus de place »: once the loop has another length, the words go.
+     * Lot P-01, R-10-boucle1 (« Boucle d'une mesure : « Dupliquer » allonge la boucle et pose la copie, comme « Coller ». »):
+     * room is only missing in the longest loop.
+     */
     @Test
     fun plusDePlaceGoesOnceTheLoopIsLonger() {
-        val n = Note(8 * t, 8 * t, 72)
-        show(listOf(n), selection = setOf(n))
+        val n = Note((NoteClip.MAX_STEPS - 8) * t, 8 * t, 72)
+        show(listOf(n), selection = setOf(n), steps = NoteClip.MAX_STEPS)
         compose.onNodeWithTag("sel_duplicate").performScrollTo().performClick()
         idle()
         assertTrue("said at first", said("Plus de place") > 0)
@@ -420,11 +428,16 @@ class C18t18RollTest {
         assertEquals(start.toSet(), now().notes.toSet())
     }
 
-    /** Fresh review: a copy shortened by a note of its pitch, another one lost: the missing room is still said. */
+    /**
+     * Fresh review: a copy shortened by a note of its pitch, another one lost: the missing room is still said.
+     * Lot P-01, R-10-boucle1 (« Boucle d'une mesure : « Dupliquer » allonge la boucle et pose la copie, comme « Coller ». »):
+     * room is only missing in the longest loop.
+     */
     @Test
     fun aCopyLostBesideAShortenedOneIsSaid() {
-        val chosen = setOf(Note(4 * t, 4 * t, 72), Note(8 * t, 4 * t, 74))
-        show(chosen.toList() + Note(14 * t, 2 * t, 72), selection = chosen)
+        val bar = (NoteClip.MAX_STEPS - 16) * t
+        val chosen = setOf(Note(bar + 4 * t, 4 * t, 72), Note(bar + 8 * t, 4 * t, 74))
+        show(chosen.toList() + Note(bar + 14 * t, 2 * t, 72), selection = chosen, steps = NoteClip.MAX_STEPS)
         clickFar("sel_duplicate")
         assertEquals("one copy laid down, one lost", 4, clip.notes.size)
         assertTrue("nothing says why", said("Plus de place") > 0)

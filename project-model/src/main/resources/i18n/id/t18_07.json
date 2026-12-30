@@ -1,1 +1,10 @@
-{}
+{
+  "Le morceau écrit par la prise sera effacé.": "Lagu yang ditulis rekaman ini akan dihapus.",
+  "Les parties ajoutées par la prise seront effacées.": "Bagian yang ditambahkan rekaman ini akan dihapus.",
+  "Ses pads, sur la piste audio « %s », aussi.": "Pad-nya, di trek audio “%s”, juga.",
+  "Fait : case vidée (%1$s, brique %2$s).": "Selesai: kotak dikosongkan (%1$s, blok %2$s).",
+  "Cette case ne peut pas garder ce son : il est dans la colonne « %s ».": "Kotak ini tidak bisa menyimpan suara itu: suaranya ada di kolom “%s”.",
+  "La musique s'arrête : les boucles de tes pads aussi.": "Musik berhenti: loop pad-mu juga.",
+  "● joue la brique %s et t'enregistre.": "● memutar blok %s dan merekammu.",
+  "● joue %s": "● memutar %s"
+}

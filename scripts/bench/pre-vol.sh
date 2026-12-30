@@ -50,34 +50,129 @@ dry_merge() {
   return "$rc"
 }
 
+# The integration itself, whatever is checked out here: the local branch of that name when it holds origin's, else
+# origin's. (Played from a lot's own workshop, HEAD is the lot, which always « holds » itself.)
+integration="${PS_INTEGRATION:-ccr-80af1a1b-mn0wec}"
+integration_head() {
+  local here there
+  here="$(git rev-parse -q --verify "refs/heads/$integration^{commit}")"
+  there="$(git rev-parse -q --verify "refs/remotes/origin/$integration^{commit}")"
+  if [ -n "$here" ] && { [ -z "$there" ] || git merge-base --is-ancestor "$there" "$here"; }; then echo "$here"; return 0; fi
+  [ -n "$there" ] && echo "$there"
+}
+
+# Where the bench writes the control seats of a round: the small lots (« eq/p-<n> ») have theirs in sieges/petites/.
+# The portal's own rule (fusion-equipes.sh).
+seats_of() { if [ "$1" = p ]; then echo petites; else echo "$1"; fi; }
+
 # The commit a team's branch is compared with: what it and the integration both hold already. One common ancestor: that
 # one. Several (PREVOL-257: a lot built on another lot, which entered since: PAQUET-41.md), « git merge-base » names
 # only one, and the other lot's files read as this lot's own: the ancestors are merged in memory, as git's own merge
 # does for its base. A file they disagree on keeps its conflict marks there, so it still differs from the branch and
-# is still checked. A git that cannot merge in memory: the single ancestor, as before (stricter, never looser).
+# is still checked. git failing to put them together: refused, as the portal, never read against one of them alone.
 common_base() { # <head> <branch>
-  local bases one next tree rc
+  local bases
   bases="$(git merge-base --all "$1" "$2")" || return 1
-  one="$(printf '%s\n' "$bases" | head -1)"
-  for next in $(printf '%s\n' "$bases" | sed 1d); do
+  # shellcheck disable=SC2086 # one word per base
+  joined $bases
+}
+# These commits merged in memory. (Dated as the newest of them, as the portal's: the same twice give the same text.)
+joined() { # <commit> [<commit> …]
+  local one="$1" next tree rc day
+  shift
+  for next in "$@"; do
     rc=0
     tree="$(dry_merge "$one" "$next")" || rc=$?
-    [ "$rc" -le 1 ] || { git merge-base "$1" "$2"; return; }
+    [ "$rc" -le 1 ] || return 1
+    day="@$(git show -s --format=%ct "$one" "$next" | sort -n | tail -1) +0000" || return 1
     one="$(GIT_AUTHOR_NAME=pre-vol GIT_AUTHOR_EMAIL=pre-vol@localhost GIT_COMMITTER_NAME=pre-vol GIT_COMMITTER_EMAIL=pre-vol@localhost \
-      git commit-tree "$(printf '%s\n' "$tree" | head -1)" -p "$one" -p "$next" -m "pre-vol: common base")" || return 1
+      GIT_AUTHOR_DATE="$day" GIT_COMMITTER_DATE="$day" git commit-tree "$(printf '%s\n' "$tree" | sed -n 1p)" -p "$one" -p "$next" -m "pre-vol: common base")" || return 1
   done
   printf '%s\n' "$one"
 }
 
+# (The portal's « replayed » and « set_right », same rules.)
+# The commit read, with the integration's commits the team merged in since replayed on it in memory: the branch as it would
+# be had the team written nothing after its review. Fails (then the reading file by file alone decides) when a merge
+# does not replay without a conflict, or brings what the integration does not hold.
+replayed() { # <commit read> <branch> <head>
+  local one at commit parents list
+  one="$(git rev-parse "$1^{commit}")" || return 1
+  at="$one"
+  list="$(git rev-list --first-parent --reverse "$one..$2")" || return 1
+  for commit in $list; do
+    parents="$(git show -s --format=%P "$commit")"
+    [ "${parents%% *}" = "$at" ] || return 1
+    at="$commit"
+    [ "$parents" != "${parents#* }" ] || continue # the team's own commit: what it wrote is not replayed, so it shows
+    parents="${parents#* }"
+    [ "$parents" = "${parents#* }" ] && git merge-base --is-ancestor "$parents" "$3" || return 1
+    git merge-tree --write-tree "$one" "$parents" > /dev/null 2>&1 || return 1
+    one="$(joined "$one" "$parents")" || return 1
+  done
+  [ "$at" = "$(git rev-parse "$2^{commit}")" ] || return 1 # (every commit up to the branch's head was seen)
+  printf '%s\n' "$one"
+}
+# The files changed after the review, when the replay tells: every one the branch does not hold as the replay gives it, but
+# one it holds as the integration has it (as merged since, or today's) and that the team had not changed when it was read:
+# taken from there as it stands. (Nor has its change anywhere the merge put it, a file the integration renamed: the replay
+# holds the integration's own.) The reading file by file keeps all it refused, and the review itself is no change.
+set_right() { # <commit read> <branch> <replay> <review> <integration as merged since> <head> <file said changed>…
+  local read="$1" branch="$2" replay="$3" review="$4" f moved side mb whole
+  local sides=("$5" "$6")
+  shift 6
+  moved="$(git -c core.quotePath=false diff --no-renames --name-only "$replay" "$branch")" || return 1
+  while IFS= read -r f; do
+    [ -n "$f" ] && [ "$f" != "$review" ] || continue
+    if ! grep -qxF -- "$f" <<< "$(printf '%s\n' "$@")"; then
+      # (Boost mode: the tests look at the screenshots again after the merge.)
+      [ "${PS_JUGE_BOOST:-0}" != 1 ] || [ "${f##*.}" != png ] || continue
+      whole=0
+      [ "$(git ls-tree --full-tree "$replay" -- "$f")" != "$(git ls-tree --full-tree "${sides[0]}" -- "$f")" ] || for side in "${sides[@]}"; do
+        [ "$(git ls-tree --full-tree "$side" -- "$f")" = "$(git ls-tree --full-tree "$branch" -- "$f")" ] || continue
+        mb="$(common_base "$read" "$side")" && [ -n "$mb" ] || continue
+        [ "$(git ls-tree --full-tree "$mb" -- "$f")" != "$(git ls-tree --full-tree "$read" -- "$f")" ] || whole=1
+      done
+      [ "$whole" = 0 ] || continue
+    fi
+    printf ' %s' "$f"
+  done <<< "$moved"
+}
+# The register is a set of lines: is <branch's> what the reviewed copy and the integration's give together? All of the
+# integration's lines but those the reviewed lot had changed, all the lot's own, each as many times as written there, and
+# none beyond. Where both changed the same row, the integration's is enough: one line of these first four cells the lot
+# had changed into one other, and the integration has changed that very line too.
+register_ok() { # <reviewed> <common base> <integration's> <branch's>
+  awk -F '\t' '
+    { n[side, $0]++; seen[$0] = $1 FS $2 FS $3 FS $4 }
+    END {
+      for (l in seen) {
+        k = seen[l]
+        if (n["t", l] && !n["b", l]) theirs[k]++
+        if (n["o", l] && !n["b", l]) own[k]++
+        if (n["b", l] && !n["o", l]) { left[k]++; if (!n["t", l]) both[k]++ }
+      }
+      for (l in seen) {
+        o = n["o", l] + 0; b = n["b", l] + 0; t = n["t", l] + 0; have = n["l", l] + 0
+        want = b && !o ? (t > b ? t - b : 0) : t
+        if (t == b) want = o # (the integration left it as it was: the lot decides)
+        if (o && !b && o > t) want = o
+        if (have != want && !(have == 0 && o && !b && !t && theirs[seen[l]] && own[seen[l]] == 1 && left[seen[l]] == 1 && both[seen[l]] == 1)) exit 1
+      }
+    }' side=o "$1" side=b "$2" side=t "$3" side=l "$4"
+}
+
 # The files to look at after a review: what differs between the commit read and the branch, and what the integration
-# brought since (from the commit read to $base, the integration as the team last merged it) that the team had not
-# touched and that is not in the branch: a file dropped or put back during that merge is in neither side of the first list.
+# brought since (from the commit read to <base>, the integration as the team merged it since) and that is not in the
+# branch as the integration has it: a file dropped or put back during that merge is not in the first list. One the team had
+# changed too is there even when nothing is wrong: « came_by_merge » tells (the portal's list, file for file).
 after_review() { # <commit read> <base> <branch>
   local mb
   names() { git -c core.quotePath=false diff --no-renames --name-only "$@" | sort; }
-  names "$1" "$3"
-  mb="$(common_base "$1" "$2")" || return 0
-  comm -12 <(comm -23 <(names "$mb" "$2") <(names "$mb" "$1")) <(names "$2" "$3")
+  {
+    names "$1" "$3"
+    ! mb="$(common_base "$1" "$2")" || comm -12 <(names "$mb" "$2") <(names "$2" "$3")
+  } | sort -u
 }
 
 # Is this file, in the branch, what merging the integration into the reviewed commit gives? Then the team did not write
@@ -89,7 +184,7 @@ came_by_merge() ( # <file> <commit read> <base> <branch> <with head> <with base>
   # (mode and content; nothing when the file is not there)
   entry() { git ls-tree --full-tree "$1" -- "$2" | cut -f1; }
   read="$(entry "$2" "$1")"; now="$(entry "$4" "$1")"
-  # The integration's own version, today's or the one last merged, of a file the team had not changed when it was read:
+  # The integration's own version, today's or the one merged since, of a file the team had not changed when it was read:
   # brought by a merge. When the team had changed it, only a clean merge of both sides is (below): the integration's
   # text alone means that the reviewed change was undone since.
   for side in head base; do
@@ -109,9 +204,7 @@ came_by_merge() ( # <file> <commit read> <base> <branch> <with head> <with base>
   git show "$2:$1" > "$d/o"; git show "$3:$1" > "$d/t"; git show "$4:$1" > "$d/l"
   git show "$mb:$1" > "$d/b" 2>/dev/null || : > "$d/b"
   if [ "$1" = docs/audits/ultra/corrections.tsv ]; then
-    # (A set of lines: all of the integration's, and nothing beyond them and the reviewed ones.)
-    sort -u "$d/t" > "$d/ts"; sort -u "$d/o" "$d/t" > "$d/us"; sort -u "$d/l" > "$d/ls"
-    [ -z "$(comm -23 "$d/ts" "$d/ls")" ] && [ -z "$(comm -23 "$d/ls" "$d/us")" ] && exit 0
+    register_ok "$d/o" "$d/b" "$d/t" "$d/l" && exit 0
   elif [ "${1##*.}" = json ] && python3 -I scripts/bench/json-merge-ok.py "$d/o" "$d/b" "$d/t" "$d/l" 2>/dev/null; then exit 0
   elif git merge-file -p "$d/o" "$d/b" "$d/t" > "$d/m" 2>/dev/null && cmp -s "$d/m" "$d/l"; then exit 0; fi
   [ "${PS_JUGE_BOOST:-0}" = 1 ] && [ "${1##*.}" = png ] # (the tests look at the screenshots again after the merge)
@@ -321,7 +414,26 @@ for zone in "$@"; do
   review="docs/audits/ultra/$tour-$zone-relecture.md"
   echo "== $tour $zone ($branch)"
   git rev-parse -q --verify "$branch^{commit}" >/dev/null || { bad "la branche $branch n'existe pas ici"; continue; }
-  base="$(common_base "$head" "$branch")" || base="$branch"
+  # Held by what is checked out here, or by a lot given before it, is not « in the integration »: tried on the
+  # integration itself, else every check below would compare the branch with itself and find nothing.
+  held=""
+  if git merge-base --is-ancestor "$branch" "$head"; then
+    if ! real="$(integration_head)"; then
+      bad "l'intégration « $integration » est introuvable ici, et la branche est dans ce qui est ouvert (${head:0:7}) : rien ne peut être comparé" \
+        "git fetch origin $integration, puis relancer (PS_INTEGRATION nomme une autre intégration)"
+      continue
+    fi
+    if ! git merge-base --is-ancestor "$branch" "$real"; then
+      warn "ce qui est ouvert ici (${head:0:7}) contient la branche, l'intégration non : comparée à $integration (${real:0:7})"
+      held="$head"
+      head="$real"
+    fi
+  fi
+  if ! base="$(common_base "$head" "$branch")"; then
+    bad "la base commune de la branche et de l'intégration ne se calcule pas (git en panne, ou histoires sans lien)" \
+      "relancer ; si cela dure, « git merge-base --all » dit pourquoi"
+    base="$branch"
+  fi
   # Work left uncommitted in the team's workshop never reaches the portal.
   shop="$(git worktree list --porcelain | awk -v b="refs/heads/$branch" '$1 == "worktree" {w = $2} $1 == "branch" && $2 == b {print w}')"
   # (« T »: a file the workshop links, a linked submodule of engine/third_party/…, as in the integration's own check.)
@@ -340,13 +452,22 @@ for zone in "$@"; do
     if [ -z "$read_sha" ] || ! git cat-file -e "$read_sha^{commit}" 2>/dev/null; then
       bad "la relecture ne nomme pas le commit qu'elle a lu (ligne « relu : <sha> »${read_sha:+ ; « $read_sha » est inconnu ici})" "ajouter « relu : <sha du commit relu> » dans $review"
     else
-      after=""
-      with_head="$(common_base "$read_sha" "$head")" || with_head=""
-      with_base="$(common_base "$read_sha" "$base")" || with_base=""
+      said=()
+      unread=0
+      with_head="$(common_base "$read_sha" "$head")" || { with_head=""; unread=1; }
+      with_base="$(common_base "$read_sha" "$base")" || { with_base=""; unread=1; }
       while IFS= read -r f; do
-        [ -n "$f" ] && ! came_by_merge "$f" "$read_sha" "$base" "$branch" "$with_head" "$with_base" && after="$after $f"
+        [ -n "$f" ] && ! came_by_merge "$f" "$read_sha" "$base" "$branch" "$with_head" "$with_base" && said+=("$f")
       done < <(after_review "$read_sha" "$base" "$branch" | grep -vxF "$review" || true)
-      if [ -z "$after" ]; then
+      after=" ${said[*]-}"
+      if replay="$(replayed "$read_sha" "$branch" "$head")"; then
+        # (A file that is its very text is cleared, no other; git failing here: the reading file by file stands.)
+        ! right="$(set_right "$read_sha" "$branch" "$replay" "$review" "$base" "$head" "${said[@]}")" || after="$right"
+      fi
+      if [ "$unread" -eq 1 ]; then
+        bad "le commit relu ($(git rev-parse --short "$read_sha")) ne se compare pas à l'intégration (git en panne, ou histoires sans lien)" \
+          "relancer ; si cela dure, « git merge-base --all » dit pourquoi"
+      elif [ -z "${after# }" ]; then
         ok "relecture commitée, « relu : $(git rev-parse --short "$read_sha") », rien n'a changé depuis"
       else
         bad "changé après la relecture ($(git rev-parse --short "$read_sha")) :$after" \
@@ -406,14 +527,14 @@ for zone in "$@"; do
     fi
     # AUDIT-ULTRA §13.5, last point (from batch 7): a lot of the tutorial comes with its control seat
     # (rapport-zone.py --tuto). A lot outside the tutorial zone: not a word.
-    if why="$(python3 -I scripts/bench/rapport-zone.py --tuto "$branch" "$report" "base:$base" "tete:$head" "tour:$tour")"; then
+    if why="$(python3 -I scripts/bench/rapport-zone.py --tuto "$branch" "$report" "base:$base" "tete:$head" "tour:$(seats_of "$tour")")"; then
       [ -z "$why" ] || ok "tuto : le lot touche au tuto, siège(s) de contrôle acceptés (${why#tuto: })"
     elif [ "${PS_JUGE_BOOST:-}" = 1 ]; then
       ok "tuto : siège de contrôle reporté à la grande vérification de fin (PS_JUGE_BOOST, mode boost)"
     else
       while IFS= read -r line; do
         [ -z "$line" ] || rule_from 7 "lot du tuto sans son siège de contrôle : $line" \
-          "faire rejouer le tuto par un débutant neuf SUR CETTE BRANCHE, après le dernier commit qui change le tuto ; committer le dossier du siège (docs/audits/ultra/sieges/$tour/controle/<id>/, « code testé : <sha> » en tête de son rapport.md) et, dans $report, une ligne par siège : « controle: <id> | code testé: <sha> | bloqués: 0 | graves neufs: 0 » ; le tout AVANT la relecture"
+          "faire rejouer le tuto par un débutant neuf SUR CETTE BRANCHE, après le dernier commit qui change le tuto ; committer le dossier du siège (docs/audits/ultra/sieges/$(seats_of "$tour")/controle/<id>/ ou son sous-dossier <id>/<a-f>/, « code testé : <sha> » en tête de son rapport.md) et, dans $report, une ligne par siège : « controle: <id> | code testé: <sha> | bloqués: 0 | graves neufs: 0 » ; le tout AVANT la relecture"
       done <<< "$why"
     fi
   fi
@@ -545,6 +666,20 @@ for zone in "$@"; do
     # The next zone is tried on top of this one, as the portal does.
     head="$(GIT_AUTHOR_NAME=pre-vol GIT_AUTHOR_EMAIL=pre-vol@localhost GIT_COMMITTER_NAME=pre-vol GIT_COMMITTER_EMAIL=pre-vol@localhost \
       git commit-tree "$tree" -p "$head" -p "$branch" -m "pre-vol: $zone (in memory)")"
+  fi
+  # The next one is tried on all of what was open, as before, brought up to the integration when it was behind it: a lot
+  # tried earlier, or held by the batch open here, is never forgotten.
+  if [ -n "$held" ]; then
+    head="$held"
+    if ! git merge-base --is-ancestor "$real" "$held"; then
+      rc=0
+      clash="$(dry_merge "$held" "$real")" || rc=$?
+      if [ "$rc" -ne 0 ] || ! head="$(joined "$held" "$real")"; then
+        head="$held"
+        bad "ce qui est ouvert ici ne se fusionne pas avec l'intégration ($integration, ${real:0:7}) : $(printf '%s\n' "$clash" | sed 1d | tr '\n' ' ')" \
+          "fusionner $integration ici et régler le conflit, puis relancer : la suite est comparée à ce qui est ouvert, sans l'intégration"
+      fi
+    fi
   fi
 done
 # Repeated-failure alarm (Benjamin, 2026-11-02 and 2026-11-14): a chantier failing twice, or a defect coming back.

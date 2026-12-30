@@ -54,7 +54,17 @@ class C18t24ParcoursTest {
 
     /** C18-parcours-05: « Partager › Sauvegarder le morceau en .zip » of a song whose sound is gone from the phone: said, where it is asked. */
     @Test
-    fun aZipMadeFromShareSaysTheSoundItLacks() {
+    fun aZipMadeFromShareSaysTheSoundItLacks() = zipSaysTheSoundItLacks()
+
+    /**
+     * REP-ETAGE-1, point 3: the same again. A phone has one app per process, the tests have one per test in the same process:
+     * whichever of the two runs second is after a test that shared a file, as in the big suite (FileProvider kept that test's
+     * folders, « Le menu de partage n'a pas pu s'ouvrir » took the place of what is checked here).
+     */
+    @Test
+    fun aZipMadeFromShareAfterAnotherTestSharedSaysItToo() = zipSaysTheSoundItLacks()
+
+    private fun zipSaysTheSoundItLacks() {
         h.start { session.edit { p -> p.copy(name = "Nuit", drums = p.drums.withSample(0, PadSample("perdu.wav", "perdu"))) } }
         runBlocking { h.vm.flushNow() }
         assertTrue("perdu.wav" in projectCatalog(h.app).store.load(h.vm.projectId)!!.sampleFiles)

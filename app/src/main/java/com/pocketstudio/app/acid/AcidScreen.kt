@@ -303,8 +303,10 @@ private fun StepGrid(
                     )
                 }
                 FilterChip(selected = follow, onClick = { follow = !follow }, label = { Text(tr("Suivre")) }, colors = chipColors)
-                TextButton(onClick = { actions.copyPage(shown, (shown + 1) % pages) }, modifier = Modifier.testTag("acid_copy_page")) {
-                    Text(tr("Copier → %d", (shown + 1) % pages + 1))
+                // V1-154: the bar copied to is the one shown next.
+                val target = (shown + 1) % pages
+                TextButton(onClick = { actions.copyPage(shown, target); page = target; follow = false }, modifier = Modifier.testTag("acid_copy_page")) {
+                    Text(tr("Copier → %d", target + 1))
                 }
             }
         }

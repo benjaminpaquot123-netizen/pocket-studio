@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -49,6 +50,7 @@ import kotlinx.coroutines.flow.map
  * The editors' « Partie : C · Drop » line above [content] (given the modifier that fills the rest):
  * what part is edited, and whether it loops or the song plays (see [partHeader]).
  * [keepsNotePlace] (Audio, CMA-89): upright, the place of the note is kept, so « Enregistrer » stays under the finger as ▶ brings one.
+ * Above 130 % of text (REP-ETAGE-1C) that place would hide the tracks: there the notes ▶ brings are not shown, and none is kept.
  */
 @Composable
 internal fun WithPartHeader(vm: RhythmViewModel, simple: Boolean, shown: Boolean = true, chipSaysPart: Boolean = false, keepsNotePlace: Boolean = false, content: @Composable (Modifier) -> Unit) {
@@ -60,11 +62,14 @@ internal fun WithPartHeader(vm: RhythmViewModel, simple: Boolean, shown: Boolean
     val header = partHeader(project, transport.playing, transport.playing && sessionUi.songIndex >= 0, loopPart, armed, waiting = sessionUi.pending)
     // T17-124: the note that only explains the part's name; it never makes the line show by itself.
     val nameSaid = partNameSaid(project.sceneLabel(project.scene))
-    val said = if (header.note == null) header.copy(note = nameSaid) else header
     // Lying down, the part's name alone is already in the top bar (its scene chip): the line is
     // shown only when it has something more to say, and the editor keeps its height.
     val lying = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
-    val kept = if (keepsNotePlace && !lying) partPlayNotes() + listOfNotNull(nameSaid) else emptyList()
+    val still = keepsNotePlace && !lying
+    val bigText = LocalDensity.current.fontScale > 1.3f
+    val kept = if (still && !bigText) partPlayNotes() + listOfNotNull(nameSaid) else emptyList()
+    val quiet = still && bigText && header.note in partPlayNotes()
+    val said = if (header.note == null || quiet) header.copy(note = nameSaid) else header
     Column(Modifier.fillMaxSize()) {
         // Audit final (20 M16): the Mode simple's top bar has no part chip; the part is chosen here.
         // [chipSaysPart]: the top bar's part chip is there too, upright as well; the line only for its note.

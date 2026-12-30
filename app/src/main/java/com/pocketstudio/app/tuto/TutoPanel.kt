@@ -902,6 +902,7 @@ fun needLabel(need: TutoNeed, style: String? = null): String = when (need) {
     is TutoNeed.Copy -> tr("Copier sur les mesures suivantes")
     is TutoNeed.Course -> tr("Poser ce qui manque")
     is TutoNeed.PerPart -> tr("Par partie")
+    is TutoNeed.InSong -> tr("Mettre « %s » dans le morceau", Scene.shownLabel(need.label))
 }
 
 /**
@@ -1388,7 +1389,10 @@ fun TutoPanel(
                         ui.note?.let { lined(it, MaterialTheme.typography.bodyMedium, Neon.Amber, Modifier.testTag("tuto_note"), null) }
                     }
                     else -> {
-                        TutoController.shownMade(ui)?.let { lined(it, MaterialTheme.typography.bodyMedium, Neon.Acid, Modifier.testTag("tuto_made"), null) }
+                        // Lot REP-FILTRE: a line that only reports (« Posé : … ») is said after the instruction.
+                        val reports = TutoController.onlyReports(ui)
+                        val madeLine: @Composable () -> Unit = { TutoController.shownMade(ui)?.let { lined(it, MaterialTheme.typography.bodyMedium, Neon.Acid, Modifier.testTag("tuto_made"), null) } }
+                        if (!reports) madeLine()
                         if (ui.tempoLeft) lined(tr("À toi : règle-le maintenant."), MaterialTheme.typography.bodyMedium, Neon.Acid, Modifier.testTag("tuto_handed"), null)
                         // Tour 6 (N20): reached done, never touched: said, not left to look like a mistake.
                         val alreadySaid = alreadyWords(ui)
@@ -1411,6 +1415,7 @@ fun TutoPanel(
                                     })
                             }
                         }
+                        if (reports) madeLine()
                         if (!warned) ui.note?.let { lined(it, MaterialTheme.typography.bodyMedium, Neon.TextSecondary, Modifier.testTag("tuto_note"), null) }
                         // n° 37: in the Mode simple, each word of the trade of the step (kick, Drop, phrygienne…) said in plain words under it.
                         // Tour 9 T7: folded for room, they come back with the whole instruction (« Lire la suite »), unless the
@@ -1889,8 +1894,8 @@ private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (
             // Lot L01, TUTOA-29: what « Je le fais » left to do (« Glisse vers le bas le curseur entouré : … ») before the step's words.
             // C18T-53, V1-267: the strips done, counted (« 1 piste sur 2 »), come first: two lines hold little more.
             // V1-263: so does the part too many at the song's start; V1-199: the tempo « Montre-moi » left to set.
-            val count = (ui.tooMany?.let(::tooManyWords) ?: ui.note?.takeIf { ui.current.check.startsWith("send:") })?.let { "$it · " }.orEmpty()
-            Text(TutoController.shownMade(ui) ?: tr("À toi : règle-le maintenant.").takeIf { ui.tempoLeft } ?: copyWords ?: (count + tutoWords(ui, kitPending, names)), style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            val count = (ui.tooMany?.let(::tooManyWords) ?: ui.note?.takeIf { ui.current.check.startsWith("send:") || ui.current.check.startsWith("automation") })?.let { "$it · " }.orEmpty()
+            Text(TutoController.shownMade(ui).takeUnless { TutoController.onlyReports(ui) } ?: tr("À toi : règle-le maintenant.").takeIf { ui.tempoLeft } ?: copyWords ?: (count + tutoWords(ui, kitPending, names)), style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f))
             // CMA-70: the demonstration seen, the step still to do: « Je le fais » rather than « Lire » (the line still unfolds).
             if (ui.shown == ui.current.id && ui.current.spot.isNotEmpty()) DoChip(actions.doIt)
@@ -2148,6 +2153,7 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
     // FIX-T144 (CI 1013): with the head shed, the way to the chapters stands in the steps' row; the other buttons
     // then keep a row of their own, not to crowd it.
     val beside = primary == Primary.NEXT && !headGone && besideFits(words, nextWords)
+    val tightRow = headGone && !chaptersFit(if (wayOnBig) nextWords else null)
     // The step done's one way on, filled, at the row's end where « Suivant → » stands while the step is on.
     val nextBig: @Composable (Modifier) -> Unit = { m ->
         Button(
@@ -2175,7 +2181,10 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
             nextBig(Modifier.weight(1f, fill = false))
             return@Row
         }
-        TextButton(onClick = actions.previous, enabled = back && still, modifier = Modifier.heightIn(min = 44.dp).testTag("tuto_prev")) {
+        // Lot REP-FILTRE, S2-3 (200 %, 360 dp): the two ways in words left « Chapitres » 5 dp between them; the three then
+        // stand as arrows with their word under them.
+        if (tightRow) ArrowWithWord(Icons.AutoMirrored.Filled.ArrowBack, tr("Précédent"), "tuto_prev", back && still, actions.previous)
+        else TextButton(onClick = actions.previous, enabled = back && still, modifier = Modifier.heightIn(min = 44.dp).testTag("tuto_prev")) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
             Text(" " + tr("Précédent"), maxLines = 1)
         }
@@ -2190,7 +2199,8 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
         else Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
             if (headGone) ArrowWithWord(Icons.AutoMirrored.Filled.List, tr("Chapitres"), "tuto_chapters", still, actions.chapters, Neon.TextPrimary)
         }
-        if (!wayOnBig) TextButton(onClick = actions.next, enabled = still, modifier = Modifier.heightIn(min = 44.dp).testTag("tuto_next")) {
+        if (!wayOnBig && tightRow) ArrowWithWord(Icons.AutoMirrored.Filled.ArrowForward, tr("Suivant"), "tuto_next", still, actions.next)
+        else if (!wayOnBig) TextButton(onClick = actions.next, enabled = still, modifier = Modifier.heightIn(min = 44.dp).testTag("tuto_next")) {
             Text(tr("Suivant") + " ", maxLines = 1)
             Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
         }
@@ -2290,6 +2300,29 @@ private fun besideFits(words: List<String>, nextWords: String): Boolean {
             // Tour 9 (F014 under F004): the buttons and the way on share the row evenly (each weighs one): each fits its share.
             val share = room / (words.size + 1)
             (buttons + next).all { it <= share }
+        }
+    }
+}
+
+/**
+ * Lot REP-FILTRE, S2-3: whether « ← Précédent » and « Suivant → » in words (or the filled way on, [nextWords]) leave
+ * « Chapitres » its whole width ([ARROW_WORD_WIDTH]) between them.
+ */
+@Composable
+private fun chaptersFit(nextWords: String?): Boolean {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val style = MaterialTheme.typography.labelLarge
+    val density = LocalDensity.current
+    val width = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp
+    val prev = tr("Précédent")
+    val next = tr("Suivant")
+    return remember(prev, next, nextWords, style, density, width) {
+        fun px(text: String) = measurer.measure(text, style).size.width.toFloat()
+        with(density) {
+            // A text button: its words, its arrow (18 dp), its padding (12 dp each side); the filled one, its longest word.
+            val sides = px(" $prev") + (nextWords?.let { w -> w.split(' ', '\u00A0').maxOf { px(it) } } ?: px("$next ")) + ((18.dp + 24.dp) * 2).toPx()
+            // The panel's padding (14 dp each side); the gaps beside the filled way on (8 and 6 dp).
+            sides <= (width - 28.dp - ARROW_WORD_WIDTH - if (nextWords != null) 14.dp else 0.dp).toPx()
         }
     }
 }

@@ -640,7 +640,11 @@ internal class Curve(val shape: String) : TutoKind {
     /** Tour 14, G1: a curve drawn on a « Boucle » lane: « Par partie » moves it into the part (else the part, shown). */
     override fun requires(step: TutoStep, p: Project, target: TutoTarget): TutoNeed? {
         val label = partsOf(step).first()
-        return if (TutoChecks.loopToPart(p, step.target.ifEmpty { "pad" }, label, shape) != null) TutoNeed.PerPart(label) else super.requires(step, p, target)
+        val role = step.target.ifEmpty { "pad" }
+        if (TutoChecks.loopToPart(p, role, label, shape) != null) return TutoNeed.PerPart(label)
+        // Lot REP-FILTRE: a part played nowhere in the song has no bars to draw over (a curve « Par partie » needs none).
+        val perPart = p.automation.any { it.mode == AutomationLane.PER_SCENE && TutoChecks.cutoffOf(p, it.target, role) }
+        return if (shape != TutoChecks.LOOP_SHAPE && !perPart && TutoChecks.outOfSong(p, label)) TutoNeed.InSong(label) else super.requires(step, p, target)
     }
 
     /** N1 (tour 9, series 3): the loop curve is written on the step's part's own loop, so the show ends on that part, where it is drawn. */

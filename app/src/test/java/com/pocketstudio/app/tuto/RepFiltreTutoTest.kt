@@ -19,6 +19,7 @@ import com.pocketstudio.model.tuto.TutoLevel
 import com.pocketstudio.model.tuto.TutoProgress
 import com.pocketstudio.model.tuto.TutoTarget
 import com.pocketstudio.model.sceneLabel
+import com.pocketstudio.model.switchScene
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -89,7 +90,7 @@ class RepFiltreTutoTest {
         val (at, bars) = runs.take(k).sumOf { it.bars } to runs[k].bars
         val total = runs.sumOf { it.bars }
         assertTrue("the Drop is not the song's start: $at", at > 0)
-        start("acid_techno", "filter", p.copy(automation = listOf(AutomationLane(AutoTarget.acid(0), mode = AutomationLane.SONG, songValues = line(total)))))
+        start("acid_techno", "filter", p.switchScene(runs[k].scene).copy(automation = listOf(AutomationLane(AutoTarget.acid(0), mode = AutomationLane.SONG, songValues = line(total)))))
         val wanted = "sur « Drop » : mesures ${at + 1} à ${at + bars}"
         if (!has("tuto_text")) click("tuto_fold")
         assertTrue("unfolded: « $wanted »; read: ${words("tuto_panel")}", wanted in words("tuto_panel"))
@@ -107,16 +108,17 @@ class RepFiltreTutoTest {
         if (!has("tuto_text")) click("tuto_fold")
         assertTrue("« Poser ce qui manque »", has("tuto_need_course"))
         click("tuto_need")
-        val asked = "baisse un peu les curseurs"
+        // Which volume: the first strip to bring down, by its name.
+        val first = "baisse d'environ 2 dB le curseur de la piste « Accords »"
         fun unfolded() {
-            assertTrue("unfolded: the instruction; read: ${words("tuto_panel")}", asked in words("tuto_text"))
+            assertTrue("unfolded: the instruction; read: ${words("tuto_panel")}", first in words("tuto_text"))
             val text = nodes("tuto_text").first()
             assertTrue("its first line in sight: ${text.boundsInRoot} of ${text.size}", text.boundsInRoot.height >= minOf(40, text.size.height))
             nodes("tuto_made").firstOrNull()?.let { made ->
                 assertTrue("the report comes after the instruction: ${made.positionInRoot.y} / ${text.positionInRoot.y}", made.positionInRoot.y > text.positionInRoot.y)
             }
         }
-        fun folded() = assertTrue("folded: which volume; read: ${words("tuto_folded_text")}", asked in words("tuto_folded_text"))
+        fun folded() = assertTrue("folded: which volume; read: ${words("tuto_folded_text")}", first in words("tuto_folded_text"))
         if (has("tuto_text")) { unfolded(); click("tuto_fold"); folded() } else { folded(); click("tuto_fold"); unfolded() }
     }
 

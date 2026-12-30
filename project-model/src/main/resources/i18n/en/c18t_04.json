@@ -1,1 +1,4 @@
-{}
+{
+  "Mettre « %s » dans le morceau": "Put “%s” in the song",
+  "Dessine la courbe entière sur « %1$s » : mesures %2$d à %3$d.": "Draw the whole curve over “%1$s”: bars %2$d to %3$d."
+}

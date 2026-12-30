@@ -153,16 +153,31 @@ void Mixer::setInsertType(int ch, int slot, int type) {
     requestType(ch, slot, type);
 }
 
+bool Mixer::stripOpen(int ch) const {
+    const auto& s = strips_[static_cast<size_t>(ch)];
+    const auto open = [](const Smoother& g) { return g.current() > 1e-5f || g.target() > 1e-5f; };
+    return ch == kMaster || open(s.gainL) || open(s.gainR) || std::any_of(s.sendGain.begin(), s.sendGain.end(), open);
+}
+
 void Mixer::clearInserts(int ch) {
     if (ch < 0 || ch >= kChannels) return;
     for (int slot = 0; slot < kInserts; ++slot) {
         requestType(ch, slot, InsertSlot::None);
+        auto& sw = swaps_[static_cast<size_t>(ch)][static_cast<size_t>(slot)];
+        // Heard: what its echo or its reverb still holds fades out. Muted (the app lets the mute go next): gone at once.
+        if (sw.type == InsertSlot::None && !stripOpen(ch)) swapNow(ch, slot, InsertSlot::None, false);
+        sw.ringsOut = sw.type == InsertSlot::None;
         // An empty slot plays in every scene again.
         if (inserts_[static_cast<size_t>(ch)][static_cast<size_t>(slot)].type() == InsertSlot::None &&
             swaps_[static_cast<size_t>(ch)][static_cast<size_t>(slot)].type < 0) {
             gates_[static_cast<size_t>(ch)][static_cast<size_t>(slot)] = Gate{};
         }
     }
+}
+
+bool Mixer::ringsOut(int ch) const {
+    const auto& swaps = swaps_[static_cast<size_t>(ch)];
+    return std::any_of(swaps.begin(), swaps.end(), [](const Swap& sw) { return sw.type >= 0 && sw.ringsOut; });
 }
 
 void Mixer::finishSwaps(int ch) {
@@ -187,7 +202,10 @@ void Mixer::requestType(int ch, int slot, int type) {
     const int current = inserts_[static_cast<size_t>(ch)][static_cast<size_t>(slot)].type();
     if (sw.type >= 0) {
         // Still fading out: back to the effect in place (it fades in again), or another one waits.
-        if (type == current) {
+        if (sw.ringsOut && type != InsertSlot::None) {
+            // The strip is in use again: nothing of what it played before comes back, the effect starts anew.
+            sw.ringsOut = false;
+        } else if (type == current) {
             sw.type = -1;
             sw.mask = 0;
             afterInsertChange(ch);
@@ -216,6 +234,7 @@ void Mixer::swapNow(int ch, int slot, int type, bool fadeIn) {
     auto& s = inserts_[static_cast<size_t>(ch)][static_cast<size_t>(slot)];
     auto& sw = swaps_[static_cast<size_t>(ch)][static_cast<size_t>(slot)];
     const bool on = sw.type >= 0 ? sw.gateOn : true;
+    if (type == s.type()) s.reset();  // the same effect put back in an emptied strip
     s.setType(type);
     wake(ch, slot);
     // Another effect in the slot plays in every scene until a SetInsertOn says otherwise (the
@@ -227,6 +246,7 @@ void Mixer::swapNow(int ch, int slot, int type, bool fadeIn) {
         if (sw.mask & (1u << p)) s.setParam(p, sw.params[static_cast<size_t>(p)]);
     }
     sw.type = -1;
+    sw.ringsOut = false;
     sw.mask = 0;
     sw.fade = 1.0f;
     afterInsertChange(ch);
@@ -374,6 +394,8 @@ void Mixer::processInserts(int ch, float* l, float* r, int n, bool silent) {
             slot.missBeats(n);  // REV-71: its beats are not kept for when it plays again
             continue;
         }
+        // A strip emptied dies away in kRingOutMs, unless another effect waits for the memory it holds.
+        const float outStep = sw.ringsOut && !unitWaits_ ? gateStep_ * kGateMs / kRingOutMs : gateStep_;
         // Gliding in or out (a scene's « Joue dans », an effect swapped): the dry sound and the
         // effect's, crossfaded. An effect fading out for another one is swapped on the frame its
         // share reaches 0, and the new one glides in from there (the same whatever the blocks).
@@ -381,7 +403,7 @@ void Mixer::processInserts(int ch, float* l, float* r, int n, bool silent) {
             int to = n;
             bool ends = false;  // the old effect's share reaches 0 at `to`
             if (sw.type >= 0) {
-                const int left = std::max(1, static_cast<int>(std::ceil(sw.fade / gateStep_ - 1e-3f)));
+                const int left = std::max(1, static_cast<int>(std::ceil(sw.fade / outStep - 1e-3f)));
                 if (from + left <= n) {
                     to = from + left;
                     ends = true;
@@ -393,7 +415,7 @@ void Mixer::processInserts(int ch, float* l, float* r, int n, bool silent) {
             slot.setKey(chunkKey_ ? chunkKey_ + from : nullptr);
             slot.process(l + from, r + from, m);
             const float step = g.on ? gateStep_ : -gateStep_;
-            const float fadeStep = sw.type >= 0 ? -gateStep_ : gateStep_;
+            const float fadeStep = sw.type >= 0 ? -outStep : gateStep_;
             float mix = g.mix, fade = sw.fade;
             for (int i = 0; i < m; ++i) {
                 mix = std::clamp(mix + step, 0.0f, 1.0f);
@@ -764,7 +786,11 @@ void Mixer::processChunk(const float* const* channels, const float* const* right
         const bool pad = isPad(ch);
         auto& s = strips_[static_cast<size_t>(ch)];
         if (ch == kMaster) continue;  // the master's slot
-        if (!channels[ch]) {  // an unused track or pad
+        // A track just removed: its strip goes on, fed with silence, as long as its effects or its layers' ring out.
+        const int owner = stripTrack(ch);
+        const bool rings = !channels[ch] && (ringsOut(ch) || (owner >= 0 && (fedPre_[static_cast<size_t>(owner)] ||
+                                                                            fedPost_[static_cast<size_t>(owner)])));
+        if (!channels[ch] && !rings) {  // an unused track or pad
             stripLevel_[static_cast<size_t>(ch)] = 0.0f;
             finishSwaps(ch);  // not heard: an effect waiting goes in now
             // REV-71: a beat given for this block is not left waiting to fire in a later one.
@@ -772,8 +798,9 @@ void Mixer::processChunk(const float* const* channels, const float* const* right
             chops_[static_cast<size_t>(ch)].missBeat(n);
             continue;
         }
-        const float* inL = channels[ch] + offset;
-        const float* inR = rights && rights[ch] ? rights[ch] + offset : inL;
+        static constexpr std::array<float, kChunk> kSilence{};
+        const float* inL = rings ? kSilence.data() : channels[ch] + offset;
+        const float* inR = !rings && rights && rights[ch] ? rights[ch] + offset : inL;
         // A stray NaN must not get into the effects' state (it would stay there for good).
         // The same pass takes the block's peak (MOTEUR-CHARGE-2): every sample is finite now, so
         // it is blockPeak's answer, bit for bit, while nothing below adds to the strip.

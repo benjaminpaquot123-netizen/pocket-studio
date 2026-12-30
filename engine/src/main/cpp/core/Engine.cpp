@@ -41,13 +41,9 @@ void kickPumps(const Mixer& mixer, int offset) {
 }
 
 // C18T-19: a track switched off (deleted) is heard this much longer, fading out; then its voices are
-// dropped. Two sources can only be let go, not dropped (Plaits, a General MIDI instrument): they are
-// played out unheard, kRemovedDrainSpeed times faster, so that the track given back starts silent.
-// While a track is off, its first layerTail_ holds what is left of that for the track and its layers:
-// minus the frames, the fade first.
+// dropped, so that the track given back starts silent. While a track is off, its first layerTail_ holds
+// what is left of that fade for the track and its layers: minus the frames, minus kStillSilent's one.
 constexpr float kRemovedFadeMs = 10.0f;
-constexpr int kRemovedDrainSeconds = 20;
-constexpr int kRemovedDrainSpeed = 4;
 // layerTail_ of a track just silenced and not rendered since: switched off and on again in the same block (a
 // song load may do it many times), it has nothing to fade and nothing to drop. That work is not free.
 constexpr int kStillSilent = -1;
@@ -61,18 +57,8 @@ void silenceSound(InstrumentTrack& t, int sampleRate) {
     t.sampled.prepare(sampleRate);
     t.multi.prepare(sampleRate);
     t.bass808.prepare(sampleRate);
-}
-
-// The rest of a sound that can only be let go, played into `scratch`. False: nothing is left of it.
-bool drainSound(InstrumentTrack& t, float* scratch, int numFrames) {
-    float peak = 0.0f;
-    for (int pass = 0; pass < kRemovedDrainSpeed; ++pass) {
-        std::fill(scratch, scratch + numFrames, 0.0f);
-        t.plaits.render(scratch, numFrames);
-        t.instrument.render(scratch, numFrames);
-        for (int i = 0; i < numFrames; ++i) peak = std::max(peak, std::fabs(scratch[i]));
-    }
-    return t.plaits.activeVoices() > 0 || peak > 1e-6f;
+    t.plaits.drop();
+    t.instrument.drop();
 }
 
 }  // namespace
@@ -406,8 +392,10 @@ void Engine::applyCommand(const Command& command) {
                     t.notes.setCount(0);
                     t.staged.count = 0;
                     t.allNotesOff();
-                    // C18T-19: what sounds fades out instead of stopping dead (renderLayers).
-                    if (was && tails[0] != kStillSilent) tails[0] = -(removedFade(sampleRate_) + kRemovedDrainSeconds * sampleRate_);
+                    // C18T-19: what sounds fades out instead of stopping dead (renderLayers). Muted, it is dropped
+                    // at once: the app lets the mute go with the track, its last note must not come out.
+                    const int fade = mixer_.stripOpen(trackChannel(command.a)) ? removedFade(sampleRate_) : 1;
+                    if (was && tails[0] != kStillSilent) tails[0] = kStillSilent - fade;
                 } else if (!was && tails[0] != kStillSilent) {
                     // C18T-19: given back (undo): nothing of what it played before comes along.
                     silenceSound(t, sampleRate_);
@@ -1739,19 +1727,14 @@ void Engine::renderLayers(const float** channels, const float** rights, int numF
                 std::fill_n(&tail, kLayers, 0);
                 continue;
             }
-            const int fadeLeft = -tail - kRemovedDrainSeconds * sampleRate_;
+            const int fadeLeft = kStillSilent - tail;
             const float fadeFrames = static_cast<float>(removedFade(sampleRate_));
-            bool rest = false;
             for (int j = -1; j < kLayers; ++j) {
                 const auto i = static_cast<size_t>(k * kLayers + std::max(0, j));
                 if (j > 0 && layerTail_[i] <= 0) continue;  // not heard when the track went: nothing to fade
                 auto& sound = j < 0 ? t : (*layers_)[i];
                 float* left = j < 0 ? trackBuf_[static_cast<size_t>(k)].data() : (*layerL_)[i].data();
                 float* right = j < 0 ? trackBufR_[static_cast<size_t>(k)].data() : (*layerR_)[i].data();
-                if (fadeLeft <= 0) {
-                    rest = drainSound(sound, left, numFrames) || rest;
-                    continue;
-                }
                 std::fill(left, left + numFrames, 0.0f);
                 const bool stereo = sound.render(left, right, numFrames);
                 for (int f = 0; f < numFrames; ++f) {
@@ -1762,14 +1745,9 @@ void Engine::renderLayers(const float** channels, const float** rights, int numF
                 const int ch = j < 0 ? trackChannel(k) : Mixer::layerChannel(k, j);
                 channels[ch] = left;
                 rights[ch] = stereo ? right : nullptr;
-                if (fadeLeft <= numFrames) {
-                    silenceSound(sound, sampleRate_);
-                    // Plaits' own release would hold a rest for seconds: at its shortest (the app sends
-                    // every setting again with a track given back).
-                    sound.plaits.setParam(PlaitsSynth::Release, 0.0f);
-                }
+                if (fadeLeft <= numFrames) silenceSound(sound, sampleRate_);
             }
-            tail = fadeLeft > 0 || rest ? std::min(0, tail + (fadeLeft > 0 ? numFrames : kRemovedDrainSpeed * numFrames)) : 0;
+            tail = fadeLeft > numFrames ? tail + numFrames : 0;
             continue;
         }
         for (int j = 0; j < kLayers; ++j) {

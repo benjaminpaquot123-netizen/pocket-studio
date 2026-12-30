@@ -165,6 +165,7 @@ void PerformanceFx::recover() {
     std::fill(ringR_.begin(), ringR_.end(), 0.0f);
     std::fill(loopL_.begin(), loopL_.end(), 0.0f);
     std::fill(loopR_.begin(), loopR_.end(), 0.0f);
+    lastTapeL_ = lastTapeR_ = settleL_ = settleR_ = settleMix_ = 0.0f;
     echo_.reset();
     echoAlive_ = 0;
     isolator_.reset();

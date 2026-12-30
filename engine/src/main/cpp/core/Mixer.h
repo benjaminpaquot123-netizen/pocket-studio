@@ -84,7 +84,11 @@ public:
     void setInsertType(int ch, int slot, int type);
     // Every slot of `ch` emptied (a strip the app no longer uses: its pool units go back, after the
     // same fade when it sounds).
+    // Its echo and its reverb die away in this time (a track removed), if the strip is heard.
+    static constexpr float kRingOutMs = 400.0f;
     void clearInserts(int ch);
+    // Up to now the strip lets its sound out: not muted, not silenced by another one's solo, its fader up.
+    bool stripOpen(int ch) const;
     void setInsertParam(int ch, int slot, int param, float v);
     // The type a slot is fading out to put in (-1: none waiting). Tests.
     int pendingType(int ch, int slot) const { return swaps_[static_cast<size_t>(ch)][static_cast<size_t>(slot)].type; }
@@ -392,6 +396,7 @@ private:
         int type = -1;      // the type waiting for the old one to fade out (-1: none)
         float fade = 1.0f;  // the old effect's share (1 heard .. 0 gone)
         bool gateOn = true;  // « Joue dans » for the new effect (SetInsertOn sent meanwhile)
+        bool ringsOut = false;  // the strip emptied (clearInserts): its last tail dies away softly
         unsigned mask = 0;   // parameters sent meanwhile (bits), for the new effect
         std::array<float, InsertSlot::kParams> params{};
     };
@@ -402,6 +407,7 @@ private:
     static constexpr float kSilentLevel = 1e-4f;  // -80 dBFS
     void requestType(int ch, int slot, int type);
     void swapNow(int ch, int slot, int type, bool fadeIn);
+    bool ringsOut(int ch) const;  // emptied (clearInserts), its effects still dying away
     void finishSwaps(int ch);  // the strip is not heard: every effect waiting goes in now
     // --- The master chain (drive, clipper, limiter, meter): on the heap, about 100 kB.
     std::unique_ptr<MasterChain> chain_ = std::make_unique<MasterChain>();

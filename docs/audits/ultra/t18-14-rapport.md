@@ -150,6 +150,7 @@ Toutes sur dcb6eceb5f (code final) :
 - Deux sièges neufs, 0 bloqué, 0 grave neuf chacun.
   - Couché (techno, Pro, 115 écrans) : les dix phrases posées sont OUI, sauf une moitié : après « Poser ce qui manque », la consigne ne passe pas toute seule au volume suivant (voir « Restes »). « Montre-moi » sur les cases et sur « Coupure » est prouvé par le texte des écrans, pas par une image.
   - Debout (boom bap, Pro puis Simple, 125 écrans) : coup à adoucir, « Réussi », note nommée, « Chapitres » et définitions OUI ; carte du kit et « en avance » pas vues.
+  - Le banc juge les deux missions « partielles » : couché, 39 étapes et 10 chapitres sur 16 ; debout, 19 étapes et 4 chapitres sur 13, comptés en Facile (« Simple ») parce que le siège y a fini. Aucun des deux n'a vu la fin d'un tuto, « Bravo » compris.
 - Écarts des deux testeurs à la consigne d'un geste à la fois : couché, plusieurs envois doubles entre les écrans 5 et 17, dont deux touches de suite (16, 17) ; debout, un envoi double après l'écran 3, le second refusé. Dits dans leurs `rapport.md`.
 - Les tours de sièges d'avant ont trouvé G1, G2, puis le second volume du mix, tous réparés ; leurs pièces ne sont pas dans l'arbre final.
 - Pas joués en siège : V2-097 et V2-159 (tenus par leurs tests seuls), et les lettres à 130 et 200 % (tests seuls).

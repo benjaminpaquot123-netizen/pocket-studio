@@ -2390,3 +2390,4 @@
 - 2026-12-30 · lot « 17 » (t18) : 10 décision(s) dans `docs/decisions/t18-17.md`
 - 2026-12-30 · lot « 16 » (t18) : 9 décision(s) dans `docs/decisions/t18-16.md`
 - 2026-12-30 · lot « 08 » (t18) : 24 décision(s) dans `docs/decisions/t18-08.md`
+- 2026-12-30 · lot « 13 » (t18) : 6 décision(s) dans `docs/decisions/t18-13.md`

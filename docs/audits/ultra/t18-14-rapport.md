@@ -156,7 +156,7 @@ Toutes sur dcb6eceb5f (code final) :
 
 ## Pré-vol
 
-`pre-vol.sh --avant-relecture t18 14`, joué depuis la tête de l'intégration (e071d3bcb1) sur b6995c4ae3 : **RECALÉ, 2 refus, tous deux dus aux bases** (elles ne sont pas encore dans l'intégration) :
+`pre-vol.sh --avant-relecture t18 14`, joué depuis la tête de l'intégration (08eead6c61) sur 8ac5dc25fb : **RECALÉ, 2 refus, tous deux dus aux bases** (elles ne sont pas encore dans l'intégration) :
 
 - fichiers hors de la liste : 1 404 fichiers de `eq/rep-restes-notes`, `eq/t18-11` et `eq/p-39`. Aucun commit propre au lot n'en touche un seul, et les huit fusions de la branche sont automatiques, sans retouche (`git show --remerge-diff` vide).
 - `engine/` sans « mesure avant » : même cause ; aucun commit du lot ne touche au moteur.

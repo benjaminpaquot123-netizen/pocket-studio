@@ -1,71 +1,80 @@
-# REP-PAGE-AUDIO : rapport (en cours, bloqué sur un fichier)
+# REP-PAGE-AUDIO : la page Audio en très grandes lettres (rapport)
 
-Base : a3c3aae48c. Sur la base, 9 classes anciennes de la page jouées : 36 tests, 0 rouge.
+Base : a3c3aae48c7ac169fa8ba37f0ca0b5eba1f528d9 (tête d'`eq/rep-restes-mix`). Branche : `eq/rep-page-audio`. Code testé : 52fa2cbc953bd948455e4470edb7c4db939c86b7. La base contient le paquet 52 (78733ee77a). Tout est « tenté » (pas encore constaté par un testeur neuf). `engine/`, `project-model/` et les textes ne sont pas touchés.
 
-## Où on en est
-- Défaut 3 (moyen) : réparé, vert 10e2372b08. Au-dessus de 130 % de lettres (téléphone × interface), « … arrive à la prochaine mesure… » se pose par-dessus le haut de la page : rien ne descend. Avant : 56 dp à 150 %, 70 dp à 200 %. À 100 et 130 % : déjà vert, inchangé.
-- Défauts 1 (grave) et 2 (moyen) : test rouge écrit (`RepPageAudioReachTest`, 6 rouges sur 7 ; le français sous le message est déjà fait), pas encore corrigés : il manque l'accord pour un fichier.
+tests: *RepPageAudioReachTest *RepPageAudioWaitingTest *RepPageAudioRemixHeadTest *RepEtage1cAudioBigTextTest *Cma89RecordStaysPutTest *C18t92SongTabNameTest *RythmeHeaderBigTextTest *RepEtage1bRetourOuvertureTest *RemixFindableTest *RemixBothWaysTest *SimpleModeAuditTest
+fichiers: app/src/main/java/com/pocketstudio/app/ui/AppRootTabAudio.kt app/src/main/java/com/pocketstudio/app/ui/AppRootTabVoice.kt app/src/main/java/com/pocketstudio/app/ui/AppRootTracks.kt app/src/main/java/com/pocketstudio/app/ui/PartHeader.kt app/src/main/java/com/pocketstudio/app/audiotracks/AudioTracksScreen.kt app/src/test/java/com/pocketstudio/app/ui/RepPageAudioReachTest.kt app/src/test/java/com/pocketstudio/app/ui/RepPageAudioWaitingTest.kt app/src/test/java/com/pocketstudio/app/ui/RepPageAudioRemixHeadTest.kt scripts/bench/garde-classes.txt docs/lots/REP-PAGE-AUDIO.md docs/decisions/rep-page-audio.md
 
-## Ce qui bloque
-L'en-tête « ← Retour au morceau / Ma voix » (`SimpleAudioHead`, `app/src/main/java/com/pocketstudio/app/ui/AppRootTabAudio.kt:55-82`) se dessine avant ma page et prend toute la place : le titre, serré à côté du retour, s'écrit une lettre par ligne (253 dp de haut à 130 × 200 %). « Partie : A » défile déjà avec la page depuis 10e2372b08 ; cela ne suffit pas (32 dp restants à 130 × 150 %, 0 à 130 × 200 %).
+## Liste des chemins
 
-Lignes voulues, essayées puis retirées (la seconde partie est dans un fichier permis) :
+chemin: Audio, interface 130 %, lettres 150 %, carte et « Enregistrer » | test: RepPageAudioReachTest#trackReachedWithTheInterfaceAt130AndTheTextAt150
+chemin: Audio, interface 130 %, lettres 200 %, français | test: RepPageAudioReachTest#trackReachedWithTheInterfaceAt130AndTheTextAt200
+chemin: Audio, interface 130 %, lettres 200 %, allemand | test: RepPageAudioReachTest#trackReachedWithTheInterfaceAt130AndTheTextAt200InGerman
+chemin: Audio, interface 130 %, lettres 200 %, néerlandais | test: RepPageAudioReachTest#trackReachedWithTheInterfaceAt130AndTheTextAt200InDutch
+chemin: Audio, message du moteur, lettres 200 %, français | test: RepPageAudioReachTest#recordReachedUnderTheMessageInFrench
+chemin: Audio, message du moteur, lettres 200 %, allemand | test: RepPageAudioReachTest#recordReachedUnderTheMessageInGerman
+chemin: Audio, message du moteur, lettres 200 %, néerlandais | test: RepPageAudioReachTest#recordReachedUnderTheMessageInDutch
+chemin: Audio, message du moteur, interface 130 %, lettres 100 % | test: RepPageAudioReachTest#recordReachedUnderTheMessageWithTheInterfaceAt130
+chemin: Audio, message du moteur, interface 130 %, lettres 150 % | test: RepPageAudioReachTest#recordReachedUnderTheMessageWithTheInterfaceAt130AndTheTextAt150
+chemin: Audio, une autre partie attend, lettres 150 % | test: RepPageAudioWaitingTest#recordStaysAsAPartWaitsAt150
+chemin: Audio, une autre partie attend, lettres 200 % | test: RepPageAudioWaitingTest#recordStaysAsAPartWaitsAt200
+chemin: Audio, ▶ puis une autre partie, interface 130 % | test: RepPageAudioWaitingTest#recordStaysWithTheInterfaceAt130
+chemin: Audio, ▶ puis une autre partie, interface et lettres 130 % | test: RepPageAudioWaitingTest#recordStaysWithBothAt130
+chemin: Audio, page défilée, la phrase d'attente se lit | test: RepPageAudioWaitingTest#theNoteIsReadWhereverThePageIsScrolled
+chemin: Remix, Mode simple, en-tête à 100 % | test: RepPageAudioRemixHeadTest#atTheUsualSizeTheTitleStaysBesideTheWayBack
+chemin: Remix, Mode simple, en-tête à 130 % × 200 % | test: RepPageAudioRemixHeadTest#titleOnOneLineWithTheInterfaceAt130AndTheTextAt200
 
-```diff
-diff --git a/app/src/main/java/com/pocketstudio/app/ui/AppRootTabAudio.kt b/app/src/main/java/com/pocketstudio/app/ui/AppRootTabAudio.kt
-index 1b4116c84c..2aafb1cb33 100644
---- a/app/src/main/java/com/pocketstudio/app/ui/AppRootTabAudio.kt
-+++ b/app/src/main/java/com/pocketstudio/app/ui/AppRootTabAudio.kt
-@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
- import androidx.compose.foundation.layout.Box
- import androidx.compose.foundation.layout.Column
- import androidx.compose.foundation.layout.ColumnScope
-+import androidx.compose.foundation.layout.FlowRow
- import androidx.compose.foundation.layout.Row
- import androidx.compose.foundation.layout.fillMaxWidth
- import androidx.compose.foundation.layout.heightIn
-@@ -52,9 +53,11 @@ import kotlinx.coroutines.launch
- 
- @Composable
- @NonRestartableComposable
--internal fun ColumnScope.SimpleAudioHead(shell: Shell) {
-+internal fun ColumnScope.SimpleAudioHead(shell: Shell, inPage: Boolean = false) {
-     val trail = shell.trail
-     val audioPage by shell.audioPageState
-+    // Lot REP-PAGE-AUDIO: in very big letters « Ma voix » draws it itself, at the top of what scrolls.
-+    if (!inPage && audioPage == 0 && voicePageScrollsWhole()) return
-     val go = shell.go
-     val trailBack = shell.trailBack
-     val guideTakesBack = shell.guideTakesBack
-@@ -65,7 +68,8 @@ internal fun ColumnScope.SimpleAudioHead(shell: Shell) {
-     val backLabel = if (audioPage == 1) tr("Mon morceau") else trail.last?.label ?: tr("Accueil")
-     val audioBack = { if (audioPage == 1) { trail.clear(); go(AppTab.Morceau) } else trailBack() }
-     androidx.activity.compose.BackHandler(enabled = !guideTakesBack, onBack = audioBack)
--    Row(Modifier.fillMaxWidth().background(Neon.Surface).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-+    // The title goes under the way back when they do not fit side by side (one letter a line at 200 % before).
-+    FlowRow(Modifier.fillMaxWidth().background(Neon.Surface).padding(horizontal = 4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-         TextButton(onClick = audioBack, modifier = Modifier.heightIn(min = 48.dp).testTag("remix_back")) {
-             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
-             Text(" " + backLabel)
-diff --git a/app/src/main/java/com/pocketstudio/app/ui/AppRootTabVoice.kt b/app/src/main/java/com/pocketstudio/app/ui/AppRootTabVoice.kt
-index 1c8a504f18..00b06814ed 100644
---- a/app/src/main/java/com/pocketstudio/app/ui/AppRootTabVoice.kt
-+++ b/app/src/main/java/com/pocketstudio/app/ui/AppRootTabVoice.kt
-@@ -150,6 +150,7 @@ internal fun ColumnScope.VoicePage(shell: Shell) {
-     } else Box(Modifier.fillMaxSize()) {
-         com.pocketstudio.app.sounds.PresetStars {
-             tracks(Modifier) {
-+                if (simple) SimpleAudioHead(shell, inPage = true)
-                 PartHeaderLine(rhythmVm, simple, keepsNotePlace = true, waitingApart = true)
-                 if (!simple) VoiceDotLine()
-             }
-```
+## Défauts
 
-Avec elles : `RepPageAudioReachTest`, `RepPageAudioWaitingTest`, `SimpleModeAuditTest`, `RepEtage1cAudioBigTextTest`, `Cma89RecordStaysPutTest` : 28 tests, 0 rouge. Hauteur de la liste, message fermé, interface 130 % : 312 dp à 150 %, 253 dp à 200 % (fr, de, nl) ; avec le message, interface 100 %, lettres 200 % : 214 dp en allemand, 252 en français et néerlandais.
-Effet voisin : `FlowRow` sert aussi à l'en-tête du Remix du Mode simple ; quand le titre tient à côté du retour, rien ne change.
+corrige: REP-PAGE-AUDIO-1 | gravité: grave
+corrige: REP-PAGE-AUDIO-3 | gravité: moyen
+en partie: REP-PAGE-AUDIO-2 | gravité: moyen
 
-## Ce qui resterait hors du lot
-Interface 130 %, lettres 200 % ET message affiché : la barre du haut, le message et les barres du bas prennent tout, la page fait 0 dp jusqu'à « Compris ». De même à 130 % × 100 % avec le message (déjà ainsi sur la base).
+| Point | Phrase | État |
+|---|---|---|
+| 1 | Avec l'interface à 130 % et les lettres à 150 ou 200 %, je peux atteindre la carte de ma piste et « Enregistrer », et appuyer dessus. | tenté : rouge avant, vert après (message du moteur refermé) |
+| 2 | Même avec ce message, j'atteins « Enregistrer », dans toutes les langues. | **en partie** : vert en français (déjà vert au départ), allemand et néerlandais à 200 %, et avec l'interface à 130 % jusqu'à 150 % de lettres (français, plus allemand et néerlandais à 100 %). **Reste rouge : interface 130 % et lettres 200 %, message ouvert** |
+| 3 | Quand je choisis une autre partie pendant la lecture, « Enregistrer » reste sous mon doigt, et je lis quand même que la partie arrive à la prochaine mesure. | tenté : rouge avant, vert après |
 
-## Pas encore fait
-garde-transverse, self-test, captures finales, relecture neuve, pré-vol : après l'accord.
+- Cause des points 1 et 2 : le retour, le titre et « Partie : … » restaient au-dessus de la liste et prenaient toute la hauteur.
+- Correction : en très grand (lettres × interface au-dessus de 131 %, ou interface à 130 %), ils défilent avec la page. Rien n'est caché. Raisons : `docs/decisions/rep-page-audio.md`.
+- Trouvé en route et réparé : avec l'interface à 130 % et les lettres à 100 %, le message du moteur ne laissait déjà rien à la liste (0 dp).
+
+## Mesuré (360 × 780 dp, hauteur de la liste en dp ; « avant » : 10e2372b08, avant la correction des points 1 et 2)
+
+| Interface × lettres | Sans message, avant | après | Avec message, avant | après |
+|---|---|---|---|---|
+| 100 × 100 | 376 | 376 | 256 | 256 |
+| 100 × 130 | 326 | 326 | 192 | 192 |
+| 100 × 150 | 433 | 481 | 259 | 307 |
+| 100 × 200 français | 366 | 450 | 168 | 252 |
+| 100 × 200 allemand | 240 | 450 | 4 | 214 |
+| 100 × 200 néerlandais | 156 | 450 | 0 | 252 |
+| 130 × 100 | 168 | 363 | 0 | 181 |
+| 130 × 130 | 269 | 348 | 60 | 139 |
+| 130 × 150 | 42 | 312 | 0 | 85 |
+| 130 × 200 (les trois langues) | 0 | 253 | 0 | **0** |
+
+« Après » compte aussi l'en-tête, qui est maintenant dans la liste et défile.
+
+## Remix (Mode simple), même en-tête
+
+Écran entier comparé avant et après, au pixel : identique à l'interface 100 % (lettres 100, 130, 150, 200 %) et à 130 % (lettres 100, 130, 150 %). Seul 130 % × 200 % change : « Remix » se lisait en trois morceaux, il est maintenant entier sous « ← Mon morceau ».
+
+## Joué
+
+- Rouges puis verts, avec leur preuve dans `docs/audits/ultra/rouges-constates/` : `10e2372b08` (3 rouges sur 5), `f67513a8ef` (6 rouges sur 7, et 1 sur 4 pour l'en-tête du Remix), `52fa2cbc95` (3 rouges sur 13).
+- Tests du lot : 13 + 7 + 4, tous verts.
+- Les cinq classes de la fiche, les anciens tests du Remix (RemixFindableTest, RemixBothWaysTest, SimpleModeAuditTest) et ceux des écrans touchés, captures et carte de navigation comprises : 129 classes, 5900 tests, 0 rouge, dont 4695 qui se sautent d'eux-mêmes (variantes de langue, d'appareil et sièges) ; 1205 joués. Aucun ancien test changé.
+- `scripts/bench/garde-transverse.sh` : vert, 48 classes, 757 tests.
+- `scripts/bench/selftest.sh` : vert : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés (sauts connus).
+- Écrans entiers regardés à 100, 130, 150 et 200 % de lettres, interface 100 et 130 %, avec et sans message.
+
+## Ce qui n'est pas vert
+
+- **Point 2, moyen, en partie** : interface 130 %, lettres 200 %, message du moteur ouvert : la carte du message prend toute la page, la liste reste à 0 dp. « Compris » referme le message, et « Enregistrer » s'atteint alors. Pas réparable dans les fichiers de la fiche : c'est la hauteur de la carte. Fichier et ligne voulus : `app/src/main/java/com/pocketstudio/app/ui/AppRootNotices.kt`, dans `NoticeDialog` (vers la ligne 287), remplacer `.heightIn(max = 160.dp)` par `.heightIn(max = if (androidx.compose.ui.platform.LocalDensity.current.fontScale * com.pocketstudio.ui.LocalUiScale.current > 2.5f) 48.dp else 160.dp)`. Essayé ici puis annulé, jamais commité : « Enregistrer » s'atteint alors en français, allemand et néerlandais (64 dp ne suffit pas). Prix : la phrase se lit alors en la faisant défiler, une ligne à la fois ; et cette carte sert à tous les messages de l'appli.
+- Interface 130 %, lettres 100 ou 130 % : la place gardée pour la phrase de lecture laisse un vide au-dessus de la première carte ; à 130 × 130, « Enregistrer » demande de défiler, comme avant ce lot.
+- La phrase d'attente couvre le haut de la page pendant moins d'une mesure (voulu : elle ne pousse rien). Attente mise en scène dans les tests, pas jouée avec le vrai moteur.
+- « Dans toutes les langues » : prouvé en français, allemand et néerlandais seulement.
+- Hérités, non touchés : `ArchitectureRulesTest#oneSoundBrowser`, `I18nCatalogTest#noTranslationIsLeftUnused`.
+- Aucune CI lancée, aucun vrai téléphone, aucun testeur neuf.

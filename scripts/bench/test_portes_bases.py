@@ -4,6 +4,7 @@ same thing of the same lot. Both real scripts are played on toy repositories (te
 « controle » step; of the pre-flight, only the line on the point at stake is read (a toy has no Android SDK).
   python3 -I scripts/bench/test_portes_bases.py"""
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -539,5 +540,21 @@ class ControlSeat(Doors):
             self.turned_down("was played before the lot's last change", tour, f"{folder}/controle/s1a", spoil=again)
 
 
+def side_by_side(ways=4):
+    """Every test once, dealt out to <ways> processes: each plays the doors on a toy of its own. (The quick checks keep
+    each part under 8 minutes.) Red when one is red, or when the processes did not play every test."""
+    names = [f"{type(test).__name__}.{test._testMethodName}"
+             for case in unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__]) for test in case]
+    runs = [subprocess.Popen([sys.executable, "-I", os.path.abspath(__file__), *names[way::ways]], stderr=subprocess.PIPE,
+                             text=True) for way in range(ways)]
+    said = [run.communicate()[1] for run in runs]
+    sys.stderr.write("".join(said))
+    played = sum(int(n) for text in said for n in re.findall(r"^Ran (\d+) tests? in", text, re.M))
+    print(f"{played} tests played of {len(names)}")
+    return 0 if played == len(names) and not any(run.returncode for run in runs) else 1
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 1:
+        sys.exit(side_by_side())
     unittest.main()

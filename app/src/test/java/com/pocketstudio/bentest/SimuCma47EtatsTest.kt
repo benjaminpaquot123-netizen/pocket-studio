@@ -263,7 +263,6 @@ class SimuCma47EtatsTest {
         touche("Structure")
         patiente(5)
         touche("Parties")
-        touche("· Drop")
         repeat(3) {
             val plus = compose.onAllNodes(SemanticsMatcher("plus") { "Une fois de plus" in mots(it) })
             plus[plus.fetchSemanticsNodes().lastIndex].performTouchInput { click() }

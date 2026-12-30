@@ -630,9 +630,6 @@ class SimuConsignesTest {
         touche("Structure")
         patiente(5)
         touche("Parties")
-        val ajout = boutons("+").map { mots(it).joinToString(" ") }.filter { "· Drop" in it }
-        assertTrue("« + … · Drop » ; vu : $ajout", ajout.isNotEmpty())
-        touche("· Drop")
         photo("e-CMA-47-$nom-drop-range")
         repeat(3) {
             val plus = compose.onAllNodes(SemanticsMatcher("plus") { "Une fois de plus" in mots(it) })

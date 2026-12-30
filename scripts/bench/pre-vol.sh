@@ -96,10 +96,11 @@ joined() { # <commit> [<commit> …]
 # be had the team written nothing after its review. Fails (then the reading file by file alone decides) when a merge
 # does not replay without a conflict, or brings what the integration does not hold.
 replayed() { # <commit read> <branch> <head>
-  local one at commit parents
+  local one at commit parents list
   one="$(git rev-parse "$1^{commit}")" || return 1
   at="$one"
-  for commit in $(git rev-list --first-parent --reverse "$one..$2"); do
+  list="$(git rev-list --first-parent --reverse "$one..$2")" || return 1
+  for commit in $list; do
     parents="$(git show -s --format=%P "$commit")"
     [ "${parents%% *}" = "$at" ] || return 1
     at="$commit"
@@ -109,21 +110,49 @@ replayed() { # <commit read> <branch> <head>
     git merge-tree --write-tree "$one" "$parents" > /dev/null 2>&1 || return 1
     one="$(joined "$one" "$parents")" || return 1
   done
+  [ "$at" = "$(git rev-parse "$2^{commit}")" ] || return 1 # (every commit up to the branch's head was seen)
   printf '%s\n' "$one"
 }
-# The files said changed by the reading file by file, set right by the replay: one the branch holds as the replay gives it
-# was not written by the team; one where a merge put the team's own change (a file the integration renamed) and that is not
-# as the merge gave it was.
-set_right() { # <commit read> <branch> <replay> <integration as merged since> <file said changed>…
-  local read="$1" branch="$2" replay="$3" since="$4" f moved
-  shift 4
+# The files changed after the review, when the replay tells: every one the branch does not hold as the replay gives it, but
+# one it holds as the integration has it (as merged since, or today's) and that the team had not changed when it was read:
+# taken from there as it stands. (Nor has its change anywhere the merge put it, a file the integration renamed: the replay
+# holds the integration's own.) The reading file by file keeps all it refused, and the review itself is no change.
+set_right() { # <commit read> <branch> <replay> <review> <integration as merged since> <head> <file said changed>…
+  local read="$1" branch="$2" replay="$3" review="$4" f moved side mb whole
+  local sides=("$5" "$6")
+  shift 6
   moved="$(git -c core.quotePath=false diff --no-renames --name-only "$replay" "$branch")" || return 1
   while IFS= read -r f; do
-    [ -n "$f" ] || continue
-    if grep -qxF -- "$f" <<< "$(printf '%s\n' "$@")" \
-      || { git cat-file -e "$replay:$f" 2> /dev/null && ! git cat-file -e "$read:$f" 2> /dev/null \
-        && [ "$(git ls-tree "$replay" -- "$f")" != "$(git ls-tree "$since" -- "$f")" ]; }; then printf ' %s' "$f"; fi
+    [ -n "$f" ] && [ "$f" != "$review" ] || continue
+    if ! grep -qxF -- "$f" <<< "$(printf '%s\n' "$@")"; then
+      # (Boost mode: the tests look at the screenshots again after the merge.)
+      [ "${PS_JUGE_BOOST:-0}" != 1 ] || [ "${f##*.}" != png ] || continue
+      whole=0
+      [ "$(git ls-tree --full-tree "$replay" -- "$f")" != "$(git ls-tree --full-tree "${sides[0]}" -- "$f")" ] || for side in "${sides[@]}"; do
+        [ "$(git ls-tree --full-tree "$side" -- "$f")" = "$(git ls-tree --full-tree "$branch" -- "$f")" ] || continue
+        mb="$(common_base "$read" "$side")" && [ -n "$mb" ] || continue
+        [ "$(git ls-tree --full-tree "$mb" -- "$f")" != "$(git ls-tree --full-tree "$read" -- "$f")" ] || whole=1
+      done
+      [ "$whole" = 0 ] || continue
+    fi
+    printf ' %s' "$f"
   done <<< "$moved"
+}
+# The register is a set of lines: is <branch's> what the reviewed copy and the integration's give together? All of the
+# integration's lines but those the reviewed lot had changed, all the lot's own, each as many times as written there, and
+# none beyond. Where both changed the same row (its first four cells), the integration's is enough.
+register_ok() { # <reviewed> <common base> <integration's> <branch's>
+  awk -F '\t' '
+    { n[side, $0]++; seen[$0] = $1 FS $2 FS $3 FS $4 }
+    END {
+      for (l in seen) if (n["t", l] && !n["b", l]) moved[seen[l]] = 1
+      for (l in seen) {
+        o = n["o", l] + 0; b = n["b", l] + 0; t = n["t", l] + 0; have = n["l", l] + 0
+        want = b && !o ? 0 : t
+        if (o && !b && o > t) want = o
+        if (have != want && !(have == 0 && o && !b && !t && moved[seen[l]])) exit 1
+      }
+    }' side=o "$1" side=b "$2" side=t "$3" side=l "$4"
 }
 
 # The files to look at after a review: what differs between the commit read and the branch, and what the integration
@@ -168,9 +197,7 @@ came_by_merge() ( # <file> <commit read> <base> <branch> <with head> <with base>
   git show "$2:$1" > "$d/o"; git show "$3:$1" > "$d/t"; git show "$4:$1" > "$d/l"
   git show "$mb:$1" > "$d/b" 2>/dev/null || : > "$d/b"
   if [ "$1" = docs/audits/ultra/corrections.tsv ]; then
-    # (A set of lines: all of the integration's, and nothing beyond them and the reviewed ones.)
-    sort -u "$d/t" > "$d/ts"; sort -u "$d/o" "$d/t" > "$d/us"; sort -u "$d/l" > "$d/ls"
-    [ -z "$(comm -23 "$d/ts" "$d/ls")" ] && [ -z "$(comm -23 "$d/ls" "$d/us")" ] && exit 0
+    register_ok "$d/o" "$d/b" "$d/t" "$d/l" && exit 0
   elif [ "${1##*.}" = json ] && python3 -I scripts/bench/json-merge-ok.py "$d/o" "$d/b" "$d/t" "$d/l" 2>/dev/null; then exit 0
   elif git merge-file -p "$d/o" "$d/b" "$d/t" > "$d/m" 2>/dev/null && cmp -s "$d/m" "$d/l"; then exit 0; fi
   [ "${PS_JUGE_BOOST:-0}" = 1 ] && [ "${1##*.}" = png ] # (the tests look at the screenshots again after the merge)
@@ -422,8 +449,8 @@ for zone in "$@"; do
       done < <(after_review "$read_sha" "$base" "$branch" | grep -vxF "$review" || true)
       after=" ${said[*]-}"
       if replay="$(replayed "$read_sha" "$branch" "$head")"; then
-        # (It only clears a file that is its very text; git failing here: the reading file by file stands.)
-        ! right="$(set_right "$read_sha" "$branch" "$replay" "$base" "${said[@]}")" || after="$right"
+        # (A file that is its very text is cleared, no other; git failing here: the reading file by file stands.)
+        ! right="$(set_right "$read_sha" "$branch" "$replay" "$review" "$base" "$head" "${said[@]}")" || after="$right"
       fi
       if [ -z "${after# }" ]; then
         ok "relecture commitée, « relu : $(git rev-parse --short "$read_sha") », rien n'a changé depuis"

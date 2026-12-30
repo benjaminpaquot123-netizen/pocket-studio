@@ -1,0 +1,51 @@
+commit: d4b8683f5dcf33b4216b04c9f6e5fb2475deec4c
+rejoué : 2026-12-30, le même test sur d4b8683f5d : sa sortie, telle quelle
+
+engine_tests (scripts/host-tests.sh), commit d4b8683f5dcf33b4216b04c9f6e5fb2475deec4c
+$ engine_tests p36_throw_given_play_again_with_swing_lasts_its_beat
+  pressed at 1600, play again after 1600: 0.932 beat, alone 0.933
+  pressed at 1600, play again after 4800: 0.932 beat, alone 0.933
+  pressed at 1600, play again after 8000: 0.932 beat, alone 0.933
+  pressed at 1600, play again after 12800: 0.932 beat, alone 0.933
+  pressed at 6400, play again after 1600: 0.733 beat, alone 0.733
+  pressed at 6400, play again after 4800: 0.732 beat, alone 0.733
+  pressed at 6400, play again after 8000: 0.732 beat, alone 0.733
+  pressed at 6400, play again after 12800: 0.732 beat, alone 0.733
+  pressed at 9728, play again after 1600: 0.993 beat, alone 0.995
+  pressed at 9728, play again after 4800: 0.995 beat, alone 0.995
+  pressed at 9728, play again after 8000: 0.995 beat, alone 0.995
+  pressed at 9728, play again after 12800: 0.993 beat, alone 0.995
+  pressed at 13600, play again after 1600: 0.932 beat, alone 0.933
+  pressed at 13600, play again after 4800: 0.932 beat, alone 0.933
+  pressed at 13600, play again after 8000: 0.932 beat, alone 0.933
+  pressed at 13600, play again after 12800: 0.932 beat, alone 0.933
+  pressed at 22400, play again after 1600: 0.965 beat, alone 0.967
+  pressed at 22400, play again after 4800: 0.967 beat, alone 0.967
+  pressed at 22400, play again after 8000: 0.967 beat, alone 0.967
+  pressed at 22400, play again after 12800: 0.965 beat, alone 0.967
+[ OK ] p36_throw_given_play_again_with_swing_lasts_its_beat
+ALL PASSED (0 failures)
+exit code 0
+$ engine_tests p36_throw_goes_on_over_stop_and_a_count_in
+  stopped 0 frames, 0 bar(s) counted in: 22368 frames, alone 22400
+  stopped 0 frames, 1 bar(s) counted in: 22368 frames, alone 22400
+  stopped 0 frames, 2 bar(s) counted in: 22368 frames, alone 22400
+  stopped 320 frames, 0 bar(s) counted in: 22368 frames, alone 22400
+  stopped 320 frames, 1 bar(s) counted in: 22368 frames, alone 22400
+  stopped 320 frames, 2 bar(s) counted in: 22368 frames, alone 22400
+  stopped 4800 frames, 0 bar(s) counted in: 22368 frames, alone 22400
+  stopped 4800 frames, 1 bar(s) counted in: 22368 frames, alone 22400
+  stopped 4800 frames, 2 bar(s) counted in: 22368 frames, alone 22400
+[ OK ] p36_throw_goes_on_over_stop_and_a_count_in
+ALL PASSED (0 failures)
+exit code 0
+$ engine_tests p36_throw_restarted_at_a_new_tempo_lasts_its_beat
+  60 BPM after 1600 frames: 43168 frames, due 43200
+  60 BPM after 8000 frames: 36768 frames, due 36800
+  60 BPM after 12800 frames: 31968 frames, due 32000
+  240 BPM after 1600 frames: 11968 frames, due 12000
+  240 BPM after 8000 frames: 15168 frames, due 15200
+  240 BPM after 12800 frames: 17568 frames, due 17600
+[ OK ] p36_throw_restarted_at_a_new_tempo_lasts_its_beat
+ALL PASSED (0 failures)
+exit code 0

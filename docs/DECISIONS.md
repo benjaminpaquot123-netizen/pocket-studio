@@ -2363,3 +2363,4 @@
 - 2026-12-30 · lot « 10 » (t18) : 6 décision(s) dans `docs/decisions/t18-10.md`
 - 2026-12-30 · lot « restes-planche » (rep) : 6 décision(s) dans `docs/decisions/rep-restes-planche.md`
 - 2026-12-30 · lot « decoupe-approot » (rep) : 5 décision(s) dans `docs/decisions/rep-decoupe-approot.md`
+- 2026-12-30 · lot « etage-1 » (rep) : 5 décision(s) dans `docs/decisions/rep-etage-1.md`

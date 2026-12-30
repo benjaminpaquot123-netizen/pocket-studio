@@ -362,6 +362,41 @@ class P09KitsTest {
         assertEquals("gain, start", 0.3f to moved, now.gain to now.start)
     }
 
+    /** C18-rythme-60: « Une coupe posée pendant la recherche des attaques est gardée. », and one taken away stays away. */
+    @Test
+    fun theCutsTouchedDuringTheSearchStayAsLeft() {
+        val vm = open(Project().let { it.copy(drums = it.drums.withSample(0, PadSample("a.wav", "Boucle"))) }, "a.wav")
+        vm.selectPad(0)
+        vm.openSlicer()
+        waitUntil("the attacks never came") { !vm.slicer.value!!.busy }
+        vm.toggleSliceMarker(0.7f)
+        vm.setSliceSensitivity(0.8f)
+        assertTrue("control: searching", vm.slicer.value!!.busy)
+        vm.toggleSliceMarker(0.4f)
+        vm.toggleSliceMarker(0.7f)
+        waitUntil("the attacks never came back") { !vm.slicer.value!!.busy }
+        val cuts = vm.slicer.value!!.markers
+        assertTrue("the cut placed during the search is gone: $cuts", 0.4f in cuts)
+        assertTrue("the cut taken away during the search is back: $cuts", cuts.none { abs(it - 0.7f) < 0.01f })
+    }
+
+    /** C18-rythme-440: « Une partie capturée sur un pad sonne comme la même partie exportée. »: both engines are told the same. */
+    @Test
+    fun aCaptureIsToldWhatTheExportIs() {
+        val vm = open(Project().let { it.copy(drums = it.drums.toggle(0, 0).toggle(3, 6)) })
+        vm.setExportWhat(ExportWhat.Loop)
+        vm.exportWav()
+        waitUntil("nothing exported") { sink.renders().size == 1 }
+        pass(1_000)
+        vm.resampleSong(1)
+        waitUntil("nothing captured: ${vm.sampleTask.value}") { sink.renders().size == 2 }
+        val (export, capture) = sink.renders().map { r -> r.map { it.copy(target = 0) } }
+        assertTrue("control: something is told", export.size > 100)
+        assertEquals("told to the export only", emptyList<Cmd>(), (export - capture.toSet()).take(5))
+        assertEquals("told to the capture only", emptyList<Cmd>(), (capture - export.toSet()).take(5))
+        assertEquals("the same order", export, capture)
+    }
+
     private companion object {
         const val MARK = "P-09"
 

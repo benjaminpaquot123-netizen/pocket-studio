@@ -162,9 +162,10 @@ internal fun ColumnScope.VoicePage(shell: Shell) {
 /**
  * Lot REP-PAGE-AUDIO: upright, above 130 % of letters (the phone's times the app's), what stands over the tracks took the
  * whole page and no « Enregistrer » could be reached: there it scrolls away with them. With the interface at 130 % too,
- * whatever the letters: a message over the page left no room.
+ * whatever the letters: a message over the page left no room. And above 130 % of the phone's letters alone, in a small
+ * interface: [PartHeaderLine] keeps no place for a note there, so the part that waits must not push the page.
  */
 @Composable
 internal fun voicePageScrollsWhole(): Boolean =
     LocalConfiguration.current.orientation != Configuration.ORIENTATION_LANDSCAPE &&
-        com.pocketstudio.ui.LocalUiScale.current.let { it > 1.25f || LocalDensity.current.fontScale * it > 1.31f }
+        com.pocketstudio.ui.LocalUiScale.current.let { it > 1.25f || LocalDensity.current.fontScale.let { font -> font > 1.3f || font * it > 1.31f } }

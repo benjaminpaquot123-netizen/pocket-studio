@@ -1,15 +1,15 @@
 # P-06 : relecture neuve
 
-relu : 6438b7ebc63c3317b96f8030b5196ad4d9950d98
+relu : a9508f04cec92309176a7cde90341da8acc4f8d3
 
-Relecture par des sous-agents qui n'ont rien écrit du lot, en lecture seule (aucun test lancé par eux) : le lot sur `8d2ec06ab`, puis, par un relecteur neuf, le lot entier avec les corrections de la première relecture sur `e2a19d46f7c893bc3c24a25f7528ac0564406dfc`, puis le rapport jusqu'à la tête ci-dessus (un seul fichier ajouté, aucun code).
+Relecture par des sous-agents qui n'ont rien écrit du lot, en lecture seule (aucun test lancé par eux) : le lot sur `8d2ec06ab`, puis, par un relecteur neuf, le lot entier avec les corrections de la première relecture sur `e2a19d46f7c893bc3c24a25f7528ac0564406dfc`, puis le rapport sur `6438b7ebc`, puis le test `P06LexiqueTest` et le rapport jusqu'à la tête ci-dessus (aucun code de l'appli).
 
 ## Trouvés et réglés
 1. Moyen : en gros texte, les mots de la légende du spectre se coupaient (espagnol, portugais, allemand…), et le test ne le voyait pas. Réglé par `76fb4a85b`.
 2. Mineur : une page ouverte pendant une prise, ou des lettres agrandies pendant une prise, gardaient une hauteur de barre fausse. Réglé par `9f63115ff`.
 3. Mineur : en mode simple, la note disait le nom du mode Pro. Réglé par `3e42aaf80`.
 4. Mineur : des tests ne parcouraient pas les 14 langues. Élargis.
-5. Mineur : rien ne prouvait que `:project-model:test` avait joué les textes du dernier commit. Rejoué en entier sur la tête ci-dessus par le correcteur : 2595 tests, 0 rouge.
+5. Mineur : rien ne prouvait que `:project-model:test` avait joué les textes du dernier commit. Rejoué en entier sur `6438b7ebc` par le correcteur (rien de `project-model` n'a changé depuis) : 2595 tests, 0 rouge.
 
 ## Ouverts
 - Mineur : pendant la seule image où la barre se mesure (page ouverte ou lettres changées pendant une prise), le décompte et le « ? » de la copie invisible gardent leur clic (`RecordBar.kt:192` et `:195`). Un toucher pile à cet instant peut avancer le décompte d'un cran. La prise n'est pas touchée. Lu dans le code, non rejoué.
@@ -17,7 +17,8 @@ Relecture par des sous-agents qui n'ont rien écrit du lot, en lecture seule (au
 - Mineur : à très petite largeur, les petites lignes de la barre descendent vers 11 dp, et le nom de partie coupé n'est entier que pour TalkBack. Choix noté dans `docs/decisions/p-06.md`.
 - Les captures de référence des écrans touchés sont à refaire.
 - V2-276 n'est pas pris : sa ligne est dans `SynthScreen.kt`. La cause et les numéros de ligne donnés dans le rapport ont été contrôlés.
-- Non contrôlé par le relecteur : le rendu réel (aucune capture regardée par lui), la traduction polonaise de « tonalité », les totaux 573 et 471 du rapport (journaux sans total, XML remplacés depuis).
+- `P06LexiqueTest` ne joue que le français, à 360 dp et texte à 100 %, la page seule.
+- Non contrôlé par le relecteur : le sha joué par chaque journal, le rendu réel (aucune capture regardée par lui), la traduction polonaise de « tonalité », les totaux 573 et 471 du rapport (journaux sans total, XML remplacés depuis).
 
 ## Rouges constatés
 Rejoués par le correcteur, chaque commit parent sorti pour de bon, la classe entière jouée. Mêmes échecs que dans `rouges-constates/`.

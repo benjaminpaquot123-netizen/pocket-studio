@@ -50,6 +50,17 @@ dry_merge() {
   return "$rc"
 }
 
+# The integration itself, whatever is checked out here: the local branch of that name when it holds origin's, else
+# origin's. (Played from a lot's own workshop, HEAD is the lot, which always « holds » itself.)
+integration="${PS_INTEGRATION:-ccr-80af1a1b-mn0wec}"
+integration_head() {
+  local here there
+  here="$(git rev-parse -q --verify "refs/heads/$integration^{commit}")"
+  there="$(git rev-parse -q --verify "refs/remotes/origin/$integration^{commit}")"
+  if [ -n "$here" ] && { [ -z "$there" ] || git merge-base --is-ancestor "$there" "$here"; }; then echo "$here"; return 0; fi
+  [ -n "$there" ] && echo "$there"
+}
+
 # The commit a team's branch is compared with: what it and the integration both hold already. One common ancestor: that
 # one. Several (PREVOL-257: a lot built on another lot, which entered since: PAQUET-41.md), « git merge-base » names
 # only one, and the other lot's files read as this lot's own: the ancestors are merged in memory, as git's own merge
@@ -339,6 +350,21 @@ for zone in "$@"; do
   review="docs/audits/ultra/$tour-$zone-relecture.md"
   echo "== $tour $zone ($branch)"
   git rev-parse -q --verify "$branch^{commit}" >/dev/null || { bad "la branche $branch n'existe pas ici"; continue; }
+  # Held by what is checked out here, or by a lot given before it, is not « in the integration »: tried on the
+  # integration itself, else every check below would compare the branch with itself and find nothing.
+  held=""
+  if git merge-base --is-ancestor "$branch" "$head"; then
+    if ! real="$(integration_head)"; then
+      bad "l'intégration « $integration » est introuvable ici, et la branche est dans ce qui est ouvert (${head:0:7}) : rien ne peut être comparé" \
+        "git fetch origin $integration, puis relancer (PS_INTEGRATION nomme une autre intégration)"
+      continue
+    fi
+    if ! git merge-base --is-ancestor "$branch" "$real"; then
+      warn "ce qui est ouvert ici (${head:0:7}) contient la branche, l'intégration non : comparée à $integration (${real:0:7})"
+      held="$head"
+      head="$real"
+    fi
+  fi
   base="$(common_base "$head" "$branch")" || base="$branch"
   # Work left uncommitted in the team's workshop never reaches the portal.
   shop="$(git worktree list --porcelain | awk -v b="refs/heads/$branch" '$1 == "worktree" {w = $2} $1 == "branch" && $2 == b {print w}')"
@@ -565,6 +591,8 @@ for zone in "$@"; do
     head="$(GIT_AUTHOR_NAME=pre-vol GIT_AUTHOR_EMAIL=pre-vol@localhost GIT_COMMITTER_NAME=pre-vol GIT_COMMITTER_EMAIL=pre-vol@localhost \
       git commit-tree "$tree" -p "$head" -p "$branch" -m "pre-vol: $zone (in memory)")"
   fi
+  # What was open already holds the integration and this zone: the next one is tried on it, as before.
+  if [ -n "$held" ] && git merge-base --is-ancestor "$real" "$held"; then head="$held"; fi
 done
 # Repeated-failure alarm (Benjamin, 2026-11-02 and 2026-11-14): a chantier failing twice, or a defect coming back.
 while IFS= read -r line; do

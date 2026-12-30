@@ -207,6 +207,18 @@ class P09KitsTest {
         assertTrue("said: ${vm.notice.value}", vm.notice.value.orEmpty().startsWith("Plus de place"))
     }
 
+    /** C18-rythme-67: the « Couches » sheet is a window over the page: the page's notice alone was hidden behind it. */
+    @Test
+    fun noRoomForALayerIsSaidOverThePadSheet() {
+        val pad = PadSample("a.wav", "Caisse", layers = listOf(PadLayer("b.wav", "Fort", PadLayer.FROM_RANGE.last)))
+        val vm = open(Project().let { it.copy(drums = it.drums.withSample(0, pad)) }, "a.wav", "b.wav")
+        org.robolectric.shadows.ShadowToast.reset()
+        vm.addPadLayer(0, tone(), "Neuf")
+        pass(2_000)
+        val said = org.robolectric.shadows.ShadowToast.getTextOfLatestToast().orEmpty()
+        assertTrue("said over the windows: « $said »", said.startsWith("Plus de place"))
+    }
+
     /** C18-rythme-424: « J'importe un son long : le nombre de mesures annoncé est le vrai. » In 5/4 a loop holds 51 bars. */
     @Test
     fun theBarsSaidAreTheLongestLoops() {

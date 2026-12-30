@@ -150,6 +150,7 @@ internal fun ColumnScope.VoicePage(shell: Shell) {
     } else Box(Modifier.fillMaxSize()) {
         com.pocketstudio.app.sounds.PresetStars {
             tracks(Modifier) {
+                if (simple) SimpleAudioHead(shell, inPage = true)
                 PartHeaderLine(rhythmVm, simple, keepsNotePlace = true, waitingApart = true)
                 if (!simple) VoiceDotLine()
             }

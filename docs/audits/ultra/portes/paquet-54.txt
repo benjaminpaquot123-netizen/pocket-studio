@@ -13,3 +13,10 @@ filtre: p 01 *P01RollTest*
 filtre: p 01 *C18t18RollTest*
 zone: t18 07 d07c212fda9f048d6b0763a74ed5f416840e6c6c
 filtre: t18 07 *T1807*
+zone: rep restes-pistes 8b534cdc962327fb3047f0e523c1444fdbf7f3d9
+filtre: rep restes-pistes RepRestesPistesLayerTest
+filtre: rep restes-pistes RepRestesPistesAloneTest
+filtre: rep restes-pistes RepRestesPistesTakeTest
+filtre: rep restes-pistes RepRestesPistesSceneTest
+filtre: rep restes-pistes RepRestesPistesStemSoloTest
+filtre: rep restes-pistes RepRestesPistesCurveTest

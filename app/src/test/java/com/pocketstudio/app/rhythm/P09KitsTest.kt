@@ -8,6 +8,7 @@ import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.audio.FloatWav
 import com.pocketstudio.app.audio.Pcm
+import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.app.library.MySoundLibrary
 import com.pocketstudio.app.projects.CurrentProject
 import com.pocketstudio.engine.CommandSink
@@ -74,7 +75,11 @@ class P09KitsTest {
             keep(target)
             return ExportResult.Ok
         }
+        /** The length asked of the last capture. */
+        @Volatile var asked = 0L
+
         override fun exportRenderFloat(target: Long, frames: Long, tailFrames: Long): FloatArray {
+            asked = frames
             keep(target)
             return FloatArray(2 * 4800) { 0.1f * kotlin.math.sin(it * 0.05f) }
         }
@@ -402,5 +407,43 @@ class P09KitsTest {
 
         // engine/NativeEngine.kt, private there.
         const val CMD_SET_TEMPO = 6
+    }
+
+    /** The tempo changed while the capture waits: its length is the bars at the tempo captured. */
+    @Test
+    fun theTempoChangedWhileTheCaptureWaitsGivesItsLength() {
+        val vm = open(Project(tempoBpm = 120.0))
+        vm.holdMultiLoading("piano")
+        vm.resampleSong(1)
+        pass(500)
+        vm.setTempo(60.0)
+        vm.holdMultiLoading(null)
+        waitUntil("never captured: ${vm.sampleTask.value}") { sink.renders().size == 1 }
+        assertEquals("tempo captured", 60f, sink.renders()[0].last { it.type == CMD_SET_TEMPO }.value, 0.01f)
+        assertEquals("frames", OfflineExport.framesFor(1, 60.0, 4).toLong(), sink.asked)
+    }
+
+    /** « Montre-moi » begun while the sound arrives: the demonstration never becomes the project. */
+    @Test
+    fun aSoundLandingDuringTheDemonstrationLandsInTheProject() {
+        val vm = open(Project(tempoBpm = 120.0))
+        sink.gate = CountDownLatch(1)
+        vm.placeOnAudioTrack(tone(), "Vent")
+        waitUntil("the sound never came to the engine") { sink.held }
+        vm.tutoDemo(vm.project.value.copy(tempoBpm = 77.0))
+        sink.gate!!.countDown()
+        waitUntil("the sound was never placed") { vm.project.value.audioTracks.any { it.clip?.name == "Vent" } }
+        assertEquals("the project's tempo", 120.0, vm.project.value.tempoBpm, 0.0)
+    }
+
+    /** A clip played once per part never loops: a long file there is not said too long for a loop. */
+    @Test
+    fun aLongFileInPlaceOfAClipPlayedOnceIsNotSaidTooLongForALoop() {
+        val fast = Project(tempoBpm = 240.0)
+        val vm = open(withClip(clip.copy(once = true), fast), "a.wav")
+        vm.importAudio(vm.project.value.audioTracks[0].id, soundFile(70.0))
+        waitUntil("the file never landed: ${vm.sampleTask.value}") { vm.project.value.audioTracks[0].clip?.file != "a.wav" }
+        assertTrue("control: longer than the longest loop", vm.project.value.audioTracks[0].clip!!.seconds > vm.maxLoopSteps() * 15.0 / 240.0)
+        assertEquals("said", null, vm.notice.value)
     }
 }

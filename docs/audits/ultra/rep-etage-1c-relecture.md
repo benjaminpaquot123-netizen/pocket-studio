@@ -1,8 +1,8 @@
 # REP-ETAGE-1C : relecture neuve
 
-relu : e2e1db4d4af80ea28cbc8c9d51516bf1f33f2c27
+relu : aa1f16f7faf1b822f766e5e2b9eb3b669cfcc071
 
-Relecteur neuf, en lecture seule, sur la base 0602a7ba0c. Il a relu le code à `99f781e0ad`, rejoué les tests et sondé la page dans une copie jetable, puis relu les textes corrigés à `e2e1db4d4a`. Ses trois dernières corrections de texte (constat 2) sont entrées après ; aucun code n'a changé.
+Relecteur neuf, en lecture seule, sur la base 0602a7ba0c. Il a relu le code à `99f781e0ad`, rejoué les tests et sondé la page dans une copie jetable, puis relu les textes corrigés à `e2e1db4d4a` et à `aa1f16f7fa`. Aucun code n'a changé depuis `99f781e0ad`.
 
 rouge constaté : 4e6f16a56fd59ea33fa04cdca63078c9cc8f3d39 : rejoué sur d274daf9f994ef16d8768acd097d5475857fdb8a : C18t92SongTabNameTest, 8 tests, 2 échecs, « The component with (Text + InputText + EditableText contains 'Mon morceau' …) && (hasAnyAncestorThat(TestTag = 'audio_target')) is not displayed! »
 

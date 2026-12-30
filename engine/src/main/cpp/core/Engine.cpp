@@ -1576,7 +1576,6 @@ bool curveSlides(int type, int param) {
         case I::Saturation:
         case I::Chorus: return param < 4;
         case I::Filter:
-        case I::TremoloFx:
         case I::DistortionFx:
         case I::ReverbFx: return param != 2;
         case I::Pump: return param < 2;

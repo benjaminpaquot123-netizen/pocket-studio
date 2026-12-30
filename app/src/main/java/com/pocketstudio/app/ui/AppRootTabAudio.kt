@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -32,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
@@ -52,9 +54,11 @@ import kotlinx.coroutines.launch
 
 @Composable
 @NonRestartableComposable
-internal fun ColumnScope.SimpleAudioHead(shell: Shell) {
+internal fun ColumnScope.SimpleAudioHead(shell: Shell, inPage: Boolean = false) {
     val trail = shell.trail
     val audioPage by shell.audioPageState
+    // Lot REP-PAGE-AUDIO: in very big letters « Ma voix » draws it itself, at the top of what scrolls.
+    if (!inPage && audioPage == 0 && voicePageScrollsWhole()) return
     val go = shell.go
     val trailBack = shell.trailBack
     val guideTakesBack = shell.guideTakesBack
@@ -65,8 +69,15 @@ internal fun ColumnScope.SimpleAudioHead(shell: Shell) {
     val backLabel = if (audioPage == 1) tr("Mon morceau") else trail.last?.label ?: tr("Accueil")
     val audioBack = { if (audioPage == 1) { trail.clear(); go(AppTab.Morceau) } else trailBack() }
     androidx.activity.compose.BackHandler(enabled = !guideTakesBack, onBack = audioBack)
-    Row(Modifier.fillMaxWidth().background(Neon.Surface).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        TextButton(onClick = audioBack, modifier = Modifier.heightIn(min = 48.dp).testTag("remix_back")) {
+    // The title goes under the way back when they do not fit side by side (one letter a line at 200 % before), 12 dp from
+    // the edge as the page's words; the button stands 8 dp before that, as it always did.
+    val before = Modifier.layout { button, room ->
+        val out = 8.dp.roundToPx()
+        val placed = button.measure(room.copy(maxWidth = room.maxWidth + out))
+        layout(placed.width - out, placed.height) { placed.placeRelative(-out, 0) }
+    }
+    FlowRow(Modifier.fillMaxWidth().background(Neon.Surface).padding(start = 12.dp, end = 4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+        TextButton(onClick = audioBack, modifier = before.heightIn(min = 48.dp).testTag("remix_back")) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
             Text(" " + backLabel)
         }

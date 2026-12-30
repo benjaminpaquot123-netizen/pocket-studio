@@ -1,6 +1,7 @@
 package com.pocketstudio.app.ui
 
 import android.content.res.Configuration
+import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -24,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -48,38 +50,72 @@ import kotlinx.coroutines.flow.map
 /**
  * The editors' « Partie : C · Drop » line above [content] (given the modifier that fills the rest):
  * what part is edited, and whether it loops or the song plays (see [partHeader]).
- * [keepsNotePlace] (Audio, CMA-89): upright, the place of the note is kept, so « Enregistrer » stays under the finger as ▶ brings one.
  */
 @Composable
 internal fun WithPartHeader(vm: RhythmViewModel, simple: Boolean, shown: Boolean = true, chipSaysPart: Boolean = false, keepsNotePlace: Boolean = false, content: @Composable (Modifier) -> Unit) {
+    Column(Modifier.fillMaxSize()) {
+        PartHeaderLine(vm, simple, shown, chipSaysPart, keepsNotePlace)
+        // T12-35: the ☆ of the ready-made sounds, in the editors' browsers.
+        val fill = Modifier.weight(1f)
+        com.pocketstudio.app.sounds.PresetStars { content(fill) }
+    }
+}
+
+/**
+ * The line of [WithPartHeader] by itself, for a page that lets it scroll away (Audio in very big letters).
+ * [keepsNotePlace] (Audio, CMA-89): upright, the place of the note is kept, so « Enregistrer » stays under the finger as ▶ brings one.
+ * Above 130 % of text (REP-ETAGE-1C) that place would hide the tracks: there the notes ▶ brings are not shown, and none is kept.
+ * [waitingApart]: the part that waits is said by [PartWaitingNote], laid over the page, not here.
+ */
+@Composable
+internal fun PartHeaderLine(vm: RhythmViewModel, simple: Boolean, shown: Boolean = true, chipSaysPart: Boolean = false, keepsNotePlace: Boolean = false, waitingApart: Boolean = false) {
     val project by vm.project.collectAsStateWithLifecycle()
     val transport by vm.transport.collectAsStateWithLifecycle()
     val sessionUi by vm.sessionUi.collectAsStateWithLifecycle()
     val loopPart by vm.loopPart.collectAsStateWithLifecycle()
     val armed by vm.loopArmedBySelf.collectAsStateWithLifecycle()
-    val header = partHeader(project, transport.playing, transport.playing && sessionUi.songIndex >= 0, loopPart, armed, waiting = sessionUi.pending)
+    val waiting = if (waitingApart) null else sessionUi.pending
+    val header = partHeader(project, transport.playing, transport.playing && sessionUi.songIndex >= 0, loopPart, armed, waiting = waiting)
     // T17-124: the note that only explains the part's name; it never makes the line show by itself.
     val nameSaid = partNameSaid(project.sceneLabel(project.scene))
-    val said = if (header.note == null) header.copy(note = nameSaid) else header
     // Lying down, the part's name alone is already in the top bar (its scene chip): the line is
     // shown only when it has something more to say, and the editor keeps its height.
     val lying = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
-    val kept = if (keepsNotePlace && !lying) partPlayNotes() + listOfNotNull(nameSaid) else emptyList()
-    Column(Modifier.fillMaxSize()) {
-        // Audit final (20 M16): the Mode simple's top bar has no part chip; the part is chosen here.
-        // [chipSaysPart]: the top bar's part chip is there too, upright as well; the line only for its note.
-        if (shown && ((!lying && !chipSaysPart) || header.note != null)) {
-            if (simple && !lying) PartHeader(
-                said, parts = project.allScenes.indices.map { project.sceneTitle(it) }, current = project.scene, pick = vm::selectScene,
-                // DIALOG-35: under « + Nouvelle partie vide » (the part shown is empty), a really empty part, not a copy.
-                newPart = { vm.newSongPart(copy = !header.empty) }, keepPlaceOf = kept,
-            )
-            else PartHeader(said, keepPlaceOf = kept)
-        }
-        // T12-35: the ☆ of the ready-made sounds, in the editors' browsers.
-        val fill = Modifier.weight(1f)
-        com.pocketstudio.app.sounds.PresetStars { content(fill) }
+    val still = keepsNotePlace && !lying
+    val bigText = LocalDensity.current.fontScale > 1.3f
+    val kept = if (still && !bigText) partPlayNotes() + listOfNotNull(nameSaid) else emptyList()
+    val quiet = still && bigText && header.note in partPlayNotes()
+    // The waiting part laid over the page is read in place of the note here, as when both shared this line; its place stays.
+    val readApart = waitingApart && kept.isNotEmpty() &&
+        waitingNote(project, transport.playing, transport.playing && sessionUi.songIndex >= 0, sessionUi.pending) != null
+    val said = when {
+        readApart -> header.copy(note = null)
+        header.note == null || quiet -> header.copy(note = nameSaid)
+        else -> header
     }
+    // Audit final (20 M16): the Mode simple's top bar has no part chip; the part is chosen here.
+    // [chipSaysPart]: the top bar's part chip is there too, upright as well; the line only for its note.
+    if (shown && ((!lying && !chipSaysPart) || header.note != null)) {
+        if (simple && !lying) PartHeader(
+            said, parts = project.allScenes.indices.map { project.sceneTitle(it) }, current = project.scene, pick = vm::selectScene,
+            // DIALOG-35: under « + Nouvelle partie vide » (the part shown is empty), a really empty part, not a copy.
+            newPart = { vm.newSongPart(copy = !header.empty) }, keepPlaceOf = kept,
+        )
+        else PartHeader(said, keepPlaceOf = kept)
+    }
+}
+
+/** « Drop arrive à la prochaine mesure… » laid over the page's top: read wherever the page is scrolled, and it moves nothing. */
+@Composable
+internal fun PartWaitingNote(vm: RhythmViewModel, modifier: Modifier = Modifier) {
+    val project by vm.project.collectAsStateWithLifecycle()
+    val transport by vm.transport.collectAsStateWithLifecycle()
+    val sessionUi by vm.sessionUi.collectAsStateWithLifecycle()
+    val note = waitingNote(project, transport.playing, transport.playing && sessionUi.songIndex >= 0, sessionUi.pending) ?: return
+    Text(
+        note, style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary,
+        modifier = modifier.fillMaxWidth().background(Neon.Surface).padding(horizontal = 12.dp, vertical = 4.dp).testTag("part_header_note"),
+    )
 }
 
 /**

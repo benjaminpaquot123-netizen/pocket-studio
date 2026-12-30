@@ -427,3 +427,16 @@ filtre: rep decoupe-approot C18t07CreationsTest
 filtre: rep decoupe-approot C18t30NotificationGenererTest
 filtre: rep decoupe-approot RepT17RetourRougesTest
 filtre: rep decoupe-approot GuideJourneyTest
+zone: rep etage-1 4c109c4de765061826ca344997a03918d5597b46
+filtre: rep etage-1 *Cma89RecordStaysPutTest
+filtre: rep etage-1 *RythmeHeaderBigTextTest
+filtre: rep etage-1 *C18t20LiveRetourTest
+filtre: rep etage-1 *C18t24ParcoursTest
+filtre: rep etage-1 *C18t49AllerVoirTest
+filtre: rep etage-1 *Tour10EditionRollHintTest
+filtre: rep etage-1 *CountWordsTest
+filtre: rep etage-1 *Tour7MixEntryAboveGuideTest
+filtre: rep etage-1 *L22PadLiveTempoTest
+filtre: rep etage-1 *C18t54CopyBarTest
+filtre: rep etage-1 *C18t91bFullClipTest
+filtre: rep etage-1 *T1804FullLoopSaidTest

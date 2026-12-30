@@ -36,8 +36,9 @@ import kotlinx.coroutines.launch
 
 // Pad Live: its page, its microphone, the pads sent to it. Out of AppRoot.kt (lot decoupe-approot).
 
-/** C18-live-119: Pad Live left: the take of what is played ends and waits in its window, as ● would do, and the Live's own too. */
+/** C18-live-119: Pad Live left: the take of what is played ends and waits in its window, as ● would do, and the Live's own too. V2-093: so does the challenge's tempo. */
 internal fun leavePadLive(rhythmVm: RhythmViewModel) {
+    rhythmVm.padLive.challenge.giveTempoBack()
     rhythmVm.padLive.played.endForCut()
     rhythmVm.leaveLiveEndingTake()
 }

@@ -39,6 +39,8 @@ fi
 
 if part 1; then
   scripts/bench/pre-vol.sh --ci --rapide
+  # Lot « rep-banc-bases »: the portal and the pre-flight, really played: the review, the integration, the control seats.
+  python3 -I scripts/bench/test_portes_bases.py
 fi
 
 if part 2; then

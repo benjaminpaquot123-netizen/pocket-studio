@@ -53,6 +53,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import kotlinx.coroutines.launch
@@ -842,7 +843,7 @@ internal class WholeTitle {
  * What « Avancé » of the export card holds, said on it closed (chantier 2, G4): « Piste par piste · WAV · sans limiteur ·
  * 48 kHz · 24 bits », the format being the one chosen (lot REP-T17-MIX, T12-41: it said « FLAC » with WAV chosen) (the MIDI file is in sight above it, F36), a choice made (not the default one) marked to be drawn in orange.
  */
-internal fun advancedSummary(export: ExportUi): List<com.pocketstudio.ui.Hidden> {
+internal fun advancedSummary(export: ExportUi, open: Boolean = false): List<com.pocketstudio.ui.Hidden> {
     val stems = export.what == ExportWhat.Stems
     return listOfNotNull(
         com.pocketstudio.ui.Hidden(tr("Piste par piste"), stems),
@@ -850,7 +851,8 @@ internal fun advancedSummary(export: ExportUi): List<com.pocketstudio.ui.Hidden>
         if (stems) com.pocketstudio.ui.Hidden(tr("avec la sortie générale"), true).takeIf { export.stemsWithMaster }
         // Tour 11, G5: said only when the export really goes without it (M4A and FLAC keep it).
         else com.pocketstudio.ui.Hidden(tr("sans limiteur"), true).takeIf { !export.limited },
-        com.pocketstudio.ui.Hidden(com.pocketstudio.app.export.finalFileSummary(export), com.pocketstudio.app.export.finalFileChanged(export)),
+        // Lot P-03, V2-306: open, the « Fichier final » fold right under says it: twice, « 32 bits flottants » pushed the chips down.
+        if (open) null else com.pocketstudio.ui.Hidden(com.pocketstudio.app.export.finalFileSummary(export), com.pocketstudio.app.export.finalFileChanged(export)),
     )
 }
 
@@ -858,6 +860,40 @@ private fun formatName(format: ExportFormat): String = when (format) {
     ExportFormat.Wav -> "WAV"
     ExportFormat.Flac -> "FLAC"
     ExportFormat.M4a -> "M4A"
+}
+
+/** Lot P-03, V2-306: in [hold], never less high than it last was out of it ([room]). */
+private fun Modifier.keepsHeight(room: IntArray, hold: Boolean): Modifier = this.layout { measurable, constraints ->
+    val placed = measurable.measure(constraints)
+    if (!hold) room[0] = placed.height
+    layout(placed.width, if (hold) maxOf(placed.height, room[0]) else placed.height) { placed.placeRelative(0, 0) }
+}
+
+/** Lot P-03, V2-411: the button names the bars or the part it makes a file of (held to the song, as the file is). */
+private fun songFileButton(export: ExportUi, hasSong: Boolean): String {
+    val pro = export.pro
+    if (!hasSong || !pro.ranged) return tr("Créer le fichier du morceau")
+    pro.part?.let { return tr("Créer le fichier de la partie %d", it.coerceIn(0, maxOf(export.parts - 1, 0)) + 1) }
+    val last = export.songBars.takeIf { it > 0 } ?: Int.MAX_VALUE
+    val from = (pro.fromBar ?: 1).coerceIn(1, last)
+    val to = (pro.toBar ?: from).coerceIn(from, last)
+    return if (from == to) tr("Créer le fichier de la mesure %d", from) else tr("Créer le fichier des mesures %1\$d à %2\$d", from, to)
+}
+
+/** The bars a loop's file lasts, up to where the voice or the remix's song ends when that is longer than the scene. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun LoopLength(export: ExportUi, actions: MixerActions, colors: androidx.compose.material3.SelectableChipColors, enabled: Boolean) {
+    Text(tr("Longueur de la boucle"), style = MaterialTheme.typography.bodyMedium)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        val toTheEnd = export.audioBars.coerceAtMost(com.pocketstudio.app.rhythm.RhythmViewModel.MAX_LONG_EXPORT_BARS).takeIf { it > export.sceneBars }
+        (EXPORT_BARS + export.sceneBars + export.bars + listOfNotNull(toTheEnd)).distinct().sorted().forEach { bars ->
+            FilterChip(
+                selected = export.bars == bars, onClick = { actions.setExportBars(bars) }, enabled = enabled,
+                label = { Text(if (bars == 1) tr("1 mesure") else "$bars") }, colors = colors, modifier = Modifier.testTag("export_bars_$bars"),
+            )
+        }
+    }
 }
 
 /**
@@ -973,42 +1009,43 @@ internal fun ExportCard(
         val bars = com.pocketstudio.model.i18n.trCount(export.bars, "%d mesure", "%d mesures")
         // Read here, never inside the « when »: a state remembered in one of its branches crashed the card at the next choice.
         val simple = com.pocketstudio.app.settings.observedSettings().simpleMode
-        Text(
-            when (export.what) {
-                ExportWhat.Loop -> tr("La partie en cours, jouée sur %s.", bars)
-                // V1-246: the Mode simple calls that tab « Mon morceau ».
-                ExportWhat.Song -> if (simple) {
-                    if (hasSong) tr("Toutes les parties de « Mon morceau », dans l'ordre.") else tr("Le morceau est vide : ajoute des parties dans « Mon morceau ».")
-                } else if (hasSong) tr("Toutes les parties de Structure, dans l'ordre.") else tr("Le morceau est vide : ajoute des parties dans Structure.")
-                ExportWhat.Stems -> stemsHelp(export.format, hasSong, bars, (stemSkips as? com.pocketstudio.app.rhythm.StemPlan)?.made, export.pro)
-            },
-            style = MaterialTheme.typography.bodySmall, color = if (export.what == ExportWhat.Song && !hasSong) Neon.Amber else Neon.TextSecondary,
-        )
-        if (export.what == ExportWhat.Stems && stemSkips.isNotEmpty()) {
-            Text(tr("Sans fichier : %s.", stemSkips.joinToString(", ")), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
-                modifier = Modifier.testTag("export_stem_skips"))
-        }
-        // Chantier 1 (G1, recette tel-06: « le repli Avancé cache un réglage dont dépend l'export »): the loop's length right
-        // under the choice that needs it, never under « Avancé ». The same setting as « Prêt à partager ? »'s.
-        if (export.what == ExportWhat.Loop || (export.what == ExportWhat.Stems && !hasSong)) {
-            Text(tr("Longueur de la boucle"), style = MaterialTheme.typography.bodyMedium)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                // Up to where the voice or the remix's song ends, when that is longer than the scene.
-                val toTheEnd = export.audioBars.coerceAtMost(com.pocketstudio.app.rhythm.RhythmViewModel.MAX_LONG_EXPORT_BARS).takeIf { it > export.sceneBars }
-                (EXPORT_BARS + export.sceneBars + export.bars + listOfNotNull(toTheEnd)).distinct().sorted().forEach { bars ->
-                    FilterChip(
-                        selected = export.bars == bars,
-                        onClick = { actions.setExportBars(bars) },
-                        enabled = !export.running,
-                        label = { Text(if (bars == 1) tr("1 mesure") else "$bars") },
-                        colors = chipColors,
-                        modifier = Modifier.testTag("export_bars_$bars"),
-                    )
-                }
-            }
-        }
         // « Avancé » below: open by itself when a choice it holds is in use.
         var advanced by rememberSaveable { mutableStateOf(export.what == ExportWhat.Stems || export.format == ExportFormat.Flac) }
+        // Lot P-03, V2-306: what was chosen before « Piste par piste » (a chip of « Avancé », below). Its own lines stay above the
+        // chip, greyed, and what the tracks need comes under it: the chip never leaves the finger.
+        val stems = export.what == ExportWhat.Stems
+        var plain by rememberSaveable { mutableStateOf(if (stems) (if (hasSong) ExportWhat.Song else ExportWhat.Loop) else export.what) }
+        if (!stems && plain != export.what) plain = export.what
+        val whatRoom = androidx.compose.runtime.remember { intArrayOf(0) }
+        val foldRoom = androidx.compose.runtime.remember { intArrayOf(0) }
+        val endRoom = androidx.compose.runtime.remember { intArrayOf(0) }
+        if (!stems || advanced) Text(
+            when {
+                export.what == ExportWhat.Loop || (stems && !hasSong) -> tr("La partie en cours, jouée sur %s.", bars)
+                // V1-246: the Mode simple calls that tab « Mon morceau ».
+                simple -> if (hasSong) tr("Toutes les parties de « Mon morceau », dans l'ordre.") else tr("Le morceau est vide : ajoute des parties dans « Mon morceau ».")
+                else -> if (hasSong) tr("Toutes les parties de Structure, dans l'ordre.") else tr("Le morceau est vide : ajoute des parties dans Structure.")
+            },
+            style = MaterialTheme.typography.bodySmall, color = if (export.what == ExportWhat.Song && !hasSong) Neon.Amber else Neon.TextSecondary,
+            modifier = Modifier.keepsHeight(whatRoom, stems),
+        )
+        // Chantier 1 (G1, recette tel-06: « le repli Avancé cache un réglage dont dépend l'export »): the loop's length right
+        // under the choice that needs it, never under « Avancé ». The same setting as « Prêt à partager ? »'s.
+        val loopLength = @Composable { LoopLength(export, actions, chipColors, enabled = !export.running && (export.what == ExportWhat.Loop || !hasSong)) }
+        if (plain == ExportWhat.Loop) loopLength()
+        val stemLines = @Composable {
+            Text(
+                stemsHelp(export.format, hasSong, bars, (stemSkips as? com.pocketstudio.app.rhythm.StemPlan)?.made, export.pro),
+                style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+            )
+            if (stemSkips.isNotEmpty()) Text(
+                tr("Sans fichier : %s.", stemSkips.joinToString(", ")), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+                modifier = Modifier.testTag("export_stem_skips"),
+            )
+            Text(tr("Piste par piste, il n'y a pas de fondu de fin."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+            if (!hasSong && plain != ExportWhat.Loop) loopLength()
+        }
+        if (stems && !advanced) stemLines()
         WithHelp(Glossary.FORMATS) { Text(tr("Format"), style = MaterialTheme.typography.bodyMedium) }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf(ExportFormat.M4a to tr("M4A · pour partager"), ExportFormat.Wav to tr("WAV · qualité max")).forEach { (format, label) ->
@@ -1037,28 +1074,36 @@ internal fun ExportCard(
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
             )
         }
-        if (export.what != ExportWhat.Stems) {
-            Text(tr("Fondu de fin"), style = MaterialTheme.typography.bodyMedium)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                ExportFade.entries.forEach { fade ->
-                    FilterChip(
-                        selected = export.fade == fade, onClick = { actions.setExportFade(fade) }, enabled = !export.running,
-                        label = { Text(if (fade == ExportFade.None) fade.label else "${fade.label} (${tr("%d s", fade.seconds)})") },
-                        colors = chipColors, modifier = Modifier.testTag("export_fade_${fade.name}"),
-                    )
-                }
+        Text(tr("Fondu de fin"), style = MaterialTheme.typography.bodyMedium, color = if (stems) Neon.TextSecondary else Color.Unspecified)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            ExportFade.entries.forEach { fade ->
+                FilterChip(
+                    selected = export.fade == fade, onClick = { actions.setExportFade(fade) }, enabled = !export.running && !stems,
+                    label = { Text(if (fade == ExportFade.None) fade.label else "${fade.label} (${tr("%d s", fade.seconds)})") },
+                    colors = chipColors, modifier = Modifier.testTag("export_fade_${fade.name}"),
+                )
             }
+        }
+        // Lot P-03, V2-227 and V2-228: how a loop's file ends: the sound dying out after the last bar, or a fade that keeps it from looping.
+        if (plain == ExportWhat.Loop) {
+            val fades = !stems && export.fade != ExportFade.None
+            Text(
+                if (fades) tr("Le fondu baisse le son à la fin : la boucle ne s'enchaînera pas. Pour qu'elle tourne, choisis « Aucun ».")
+                else tr("Après la dernière mesure, le fichier laisse le son s'éteindre : 10 s de plus au maximum."),
+                style = MaterialTheme.typography.bodySmall, color = if (fades) Neon.Amber else Neon.TextSecondary,
+                modifier = Modifier.keepsHeight(endRoom, stems).testTag("export_loop_end"),
+            )
         }
         // Advanced: separate tracks, FLAC, the file's final form. Open by itself when one is in use.
         // Chantier 2 (G4, recette tel-06): the shared fold, closed it says what it holds (a changed value in orange).
-        com.pocketstudio.ui.Disclosure(tr("Avancé"), advancedSummary(export), advanced, { advanced = !advanced },
-            Modifier.bringIntoViewRequester(title.requester).onGloballyPositioned { title.coords = it }.testTag("export_advanced"))
+        com.pocketstudio.ui.Disclosure(tr("Avancé"), advancedSummary(export, advanced), advanced, { advanced = !advanced },
+            Modifier.keepsHeight(foldRoom, stems && advanced).bringIntoViewRequester(title.requester).onGloballyPositioned { title.coords = it }.testTag("export_advanced"))
         val bitsChange = rememberBitsChange(export)
         if (advanced) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 FilterChip(
                     selected = export.what == ExportWhat.Stems,
-                    onClick = { actions.setExportWhat(if (export.what == ExportWhat.Stems) (if (hasSong) ExportWhat.Song else ExportWhat.Loop) else ExportWhat.Stems) },
+                    onClick = { actions.setExportWhat(if (!stems) ExportWhat.Stems else if (hasSong) plain else ExportWhat.Loop) },
                     enabled = !export.running, label = { Text(tr("Piste par piste")) }, colors = chipColors, modifier = Modifier.testTag("export_what_Stems"),
                 )
                 HelpDot(Glossary.STEMS)
@@ -1087,6 +1132,7 @@ internal fun ExportCard(
                     )
                 }
             }
+            if (stems) stemLines()
             bitsChange?.let { (from, to) ->
                 Text(tr("Avec ce choix, l'export passe de %1\$s à %2\$s.", com.pocketstudio.app.export.bitsLabel(from), com.pocketstudio.app.export.bitsLabel(to)),
                     style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary, modifier = Modifier.testTag("export_bits_changed"))
@@ -1146,7 +1192,7 @@ internal fun ExportCard(
                     Text(
                         when (export.what) {
                             ExportWhat.Loop -> com.pocketstudio.model.i18n.trCount(export.bars, "Créer le fichier de %d mesure", "Créer le fichier de %d mesures")
-                            ExportWhat.Song -> tr("Créer le fichier du morceau")
+                            ExportWhat.Song -> songFileButton(export, hasSong)
                             ExportWhat.Stems -> tr("Créer un fichier par piste")
                         },
                     )

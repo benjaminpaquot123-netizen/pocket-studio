@@ -1,0 +1,22 @@
+fusion: 577cdafa25ee2d5d6e45613fe073ff2cb9f985f3
+branche: eq/c18t-91b
+tete: 0c87bb4094da82781cc8dbaa5bbc9c00497d9c1e
+relecture: docs/audits/ultra/c18t-91b-relecture.md
+relu: 188ca15d3f48c535a2b1b143b4d272caa13c2053
+filtres: *C18t91bBoardRouterTest *C18t91bRefusalInSightTest *C18t91bAudioFilesTest *C18t91bCopyCellTest *C18t91bExportStaysTest *C18t91bFullClipTest *C18t91bLimitsTest *C18t91bMicClosesTest *C18t91bPadsTakeTest *C18t91bSongTempoTest
+paquet: 24 41 28b 88 91b 89 83 49 84 54 86
+selftest commun: docs/audits/ultra/portail/2026-12-30-c18t-24
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

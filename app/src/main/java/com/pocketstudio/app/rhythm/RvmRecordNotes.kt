@@ -9,6 +9,7 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.sceneView
 import com.pocketstudio.model.switchScene
 import com.pocketstudio.model.track
@@ -21,7 +22,7 @@ import kotlinx.coroutines.flow.map
 internal fun RhythmViewModel.spreadMelody() {
     val id = com.pocketstudio.model.SimpleMelody.trackOf(project.value)
         // V2-056: the eight tracks taken, the take went on the user's own melody.
-        ?: track.takeIf { id -> project.value.tracks.any { it.id == id && isMelodyName(it.name) } } ?: return
+        ?: track.takeIf { id -> project.value.instrumentTracks.any { it.id == id && isMelodyName(it.name) } } ?: return
     val scenes = takeNotes.filter { (k, v) -> k.second == id && v.isNotEmpty() }.keys.map { it.first }.distinct()
     if (scenes.isEmpty()) return
     scenes.forEach { scene -> session.editQuietly { com.pocketstudio.model.SimpleMelody.spread(it, id, scene) } }

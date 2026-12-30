@@ -1,6 +1,8 @@
 # Relecture neuve : lot P-39
 
-relu : 421d6fb2f938ab38e8aa1096fe3a6486581bfb5c
+relu : 65c0079f142d035a94034942027e8cd1b59dabc4
+
+Avant le relais du paquet 54, le lot seul avait été relu sur 421d6fb2f938ab38e8aa1096fe3a6486581bfb5c.
 
 Depuis `37f5a60475` : **aucun code**. `git diff --stat` ne montre que deux fichiers de texte : `docs/audits/ultra/p-39-rapport.md` (commit `43f76ab6e7`) et une ligne sur T18-15 dans `docs/audits/ultra/EN-COURS.md`, venue de l'intégration (fusion `421d6fb2f9`). Ma lecture du code à `37f5a60475` vaut donc toujours.
 
@@ -32,5 +34,25 @@ Aucun constat neuf.
 
 **Non vérifié**
 - Je n'ai lancé aucun test (consigne). Les autres chiffres du rapport (2463, 757, 582 et 175 tests) n'ont pas changé et je n'en ai pas vu la preuve.
+
+## Fusion de relais du paquet 54, relue par un relecteur neuf
+
+### p-39 : relecture de la fusion posée sur eq/t18-13
+Tête lue : `65c0079f142d035a94034942027e8cd1b59dabc4` (parents `9b3133e996` et `994ba92724` (eq/t18-13, 16 lots))
+
+Lu et vu :
+- Fusion sans conflit ni retouche à la main (remerge-diff vide). Aucun fichier de code changé des deux côtés par des commits propres ; seul fichier mélangé : hi/model.json, où les apports des deux côtés sont là.
+- Parents conformes. Textes : JSON lisibles, aucune clé en double dans un fichier, mêmes clés d'une langue à l'autre dans les fichiers changés, chaque fichier inscrit une fois dans I18n.kt.
+- Format de projet `FORMAT_VERSION = 1` des deux côtés ; aucun lien symbolique, aucun fichier audio, aucun marqueur de conflit ; recherche de secrets par motifs (jetons, clés privées, mots de passe) dans les lignes ajoutées : rien.
+- Déclarations retirées ou changées d'un côté et noms employés de l'autre (par script, puis relus) : aucun appel cassé vu ; les paramètres ajoutés ont une valeur par défaut.
+- L'ancienne clé « La boucle est pleine (%d notes)… » (c18t_91.json, 14 langues) disparaît : le train l'a remplacée par « (%s) » dans c18t_02.json, et le code fusionné n'emploie plus que la nouvelle.
+- Dernière relecture du lot : `421d6fb2f9` ; après elle, seul son fichier de relecture est arrivé, aucun code.
+
+Constats :
+- bloquant : aucun ; grave : aucun ; mineur : aucun.
+
+À jouer avec attention : « स्नेयर » reste dans plusieurs fichiers hindi (mots_simples, tuto…) ; P39NamesTest, F60HindiWizardWordsTest et RestesAFoldTest en parlent.
+
+Pas vérifié : aucune compilation, aucun test, aucun Gradle ; la recherche d'appels cassés est textuelle, seul le compilateur la prouve ; le rendu des écrans et les captures ; model.json et mots_simples.json donnent des valeurs différentes à une même clé (ar, hi, ko, zh-CN) : probablement ancien, pas comparé à avant la fusion.
 
 Verdict : 0 bloquant, 0 grave

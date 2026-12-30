@@ -565,7 +565,7 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         var openCard by rememberSaveable { mutableStateOf(false) }
         // F38, DIALOG-38: what a « Dupliquer » made, said here (the sheet is gone), until the song changes again.
         var copySaid by remember { mutableStateOf<Pair<Int, String>?>(null) }
-        val copied: (Int) -> Unit = { i -> copySaid = (ui.song.size + 1) to copySaidText(ui.title(ui.song[i].scene)) }
+        val copied: (Int, String) -> Unit = { added, title -> copySaid = (ui.song.size + added) to copySaidText(title) }
         // Once the song has another length than the copy left it with, the message is forgotten (not shown again later).
         LaunchedEffect(ui.song.size) { if (copySaid?.first != ui.song.size) copySaid = null }
         val seen = HashMap<Int, Int>()
@@ -1126,7 +1126,7 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
 
 /** The sheet of part [i] (intentions, move, copy, remove); [close] when it is done or the part is gone. */
 @Composable
-private fun PartSheetHost(i: Int, part: SongPart, whole: Boolean, card: Boolean, ui: SessionScreenUi, actions: SessionActions, insertAfter: (Int) -> Unit, close: () -> Unit, rename: (Int) -> Unit, moved: (Int) -> Unit, copied: (Int) -> Unit = {}) {
+private fun PartSheetHost(i: Int, part: SongPart, whole: Boolean, card: Boolean, ui: SessionScreenUi, actions: SessionActions, insertAfter: (Int) -> Unit, close: () -> Unit, rename: (Int) -> Unit, moved: (Int) -> Unit, copied: (Int, String) -> Unit = { _, _ -> }) {
     val sheet = ui.sheet(i)
     if (sheet == null) {
         LaunchedEffect(Unit) { close() }
@@ -1137,17 +1137,25 @@ private fun PartSheetHost(i: Int, part: SongPart, whole: Boolean, card: Boolean,
     // V1-004: opened from the row of a part in several pieces, the sheet bears that row's name (« A · Intro », even when
     // the song starts with « Intro 2 ») and renames that part.
     val named = if (card && inPieces(ui.song, labels, i)) sectionScene(part.scene, labels) else part.scene
+    // V2-107: which piece the sheet sets. V2-033: the row of a whole part copies all of it.
+    val pieces = songSections(ui.song, labels).firstOrNull { i in it }?.takeIf { it.count() > 1 }
+    val copies = if (whole && pieces != null) pieces.count() else 1
+    val noCopy = ui.song.size + copies > SongPart.MAX_PARTS
+    val shown = sheet.copy(
+        title = if (named == part.scene) sheet.title else ui.title(named),
+        piece = pieces?.let { (i - it.first + 1) to it.count() }, pieceName = ui.title(part.scene), wholeMoves = whole && pieces != null,
+    )
     PartSheet(
         // L28 (SYNTH-4): « Toutes les N » opens the part's editor: the sheet goes, not left over it.
-        if (named == part.scene) sheet else sheet.copy(title = ui.title(named)), onIntent = { val next = it.sheetIndexAfter(ui.project(), i); actions.partIntent(i, it); if (it == PartIntent.EditAll) { close(); actions.openEditor(i) } else if (next != i) moved(next) }, close = close,
+        shown, onIntent = { val next = it.sheetIndexAfter(ui.project(), i); actions.partIntent(i, it); if (it == PartIntent.EditAll) { close(); actions.openEditor(i) } else if (next != i) moved(next) }, close = close,
         more = PartMoreActions(
             whatPlays = { actions.whatPlays(part.scene) },
             moveUp = songMoves(ui.song, labels, i, whole, up = true)?.let { m -> { m.moves.forEach { (from, to) -> actions.movePart(from, to) }; moved(m.at) } },
             moveDown = songMoves(ui.song, labels, i, whole, up = false)?.let { m -> { m.moves.forEach { (from, to) -> actions.movePart(from, to) }; moved(m.at) } },
-            duplicate = if (!full) ({ copied(i); actions.duplicatePart(i) }) else null,
+            duplicate = if (noCopy) null else ({ copied(copies, shown.title); if (copies > 1) actions.partIntent(i, PartIntent.DuplicateWhole) else actions.duplicatePart(i) }),
             insertAfter = if (!full) ({ insertAfter(i) }) else null,
             // F41-B (SEA-50): a greyed « Insérer après » / « Dupliquer » says why.
-            greyedWhy = if (full) tr("Le morceau a déjà %d parties : retires-en une pour en ajouter une autre.", SongPart.MAX_PARTS) else null,
+            greyedWhy = if (full) tr("Le morceau a déjà %d parties : retires-en une pour en ajouter une autre.", SongPart.MAX_PARTS) else if (noCopy) noRoomForPieces(copies) else null,
             remove = { actions.removePart(i) },
             rename = { rename(named) },
         ),
@@ -1186,7 +1194,9 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
         }
         Column(
             Modifier.weight(1f).heightIn(min = 56.dp).clip(shape)
-                .clickable(role = Role.Button, onClickLabel = if (open) tr("Cacher les bouts") else tr("Voir les bouts"), onClick = toggle)
+                // V2-043: held, the sheet of the part, as on a part's own row.
+                .combinedClickable(role = Role.Button, onClickLabel = if (open) tr("Cacher les bouts") else tr("Voir les bouts"),
+                    onLongClickLabel = tr("Variation, fill, break…"), onLongClick = openSheet, onClick = toggle)
                 .padding(start = 8.dp, end = 6.dp)
                 // T12-20-SUITE: the Guide's « touche une partie » lights this line when the parts are folded.
                 .spot("song_section_open_${section.first}").testTag("song_section_open_${section.first}"),
@@ -1194,6 +1204,10 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
         ) {
             // SEA-07 (MORCEAU-7): as a part's row, the name on one line (« F · Ritornello » broke in two at 200 %).
             com.pocketstudio.ui.FitText(ui.title(scene), style = PART_NAME_STYLE, min = PART_NAME_MIN, color = if (active) Neon.Magenta else Neon.TextPrimary)
+            // V2-068: the true name of each piece, in the order they play (« C · Refrain, G · Refrain 2 »).
+            val names = section.map { ui.title(ui.song[it].scene) }.distinct()
+            if (names.any { it != ui.title(scene) }) Text(names.joinToString(", "), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary,
+                modifier = Modifier.testTag("song_section_names_${section.first}"))
             com.pocketstudio.ui.FitText(
                 // What the touch does, and how many pieces (always 2 or more: no counted word, no plural to get wrong).
                 barsLabel(bars).replace(' ', '\u00A0') + "  ·  " + (if (open) tr("Cacher les bouts") else tr("Voir les bouts")) + " (${section.count()})" + when {

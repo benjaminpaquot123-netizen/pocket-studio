@@ -91,6 +91,8 @@ class GuidePanelActions(
     val apply: (card: String, option: String) -> Unit = { _, _ -> },
     /** « Voir le réglage »: option [option] of card [card] opens its screen; the card stays the one shown. */
     val open: (card: String, option: String) -> Unit = apply,
+    /** « Retirer » or « Le remettre » in « Voilà ce que j'ai mis »: applied; the list stays open (T18-16, V2-119). */
+    val toggleEffect: (card: String, option: String) -> Unit = apply,
     /** ▶ of an option: heard without then with it. */
     val listen: (card: String, option: String) -> Unit = { _, _ -> },
     val later: (card: String) -> Unit = {},
@@ -973,7 +975,7 @@ private fun EffectsList(card: String, effects: List<GuideFxUi>, listen: GuideLis
                             fx.why.isNotBlank() -> Text(fx.why, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                         }
                     }
-                    SmallAction(if (fx.off) tr("Le remettre") else tr("Retirer"), "guide_fx_toggle_${fx.option}") { actions.apply(card, fx.option) }
+                    SmallAction(if (fx.off) tr("Le remettre") else tr("Retirer"), "guide_fx_toggle_${fx.option}") { actions.toggleEffect(card, fx.option) }
                 }
             }
         }

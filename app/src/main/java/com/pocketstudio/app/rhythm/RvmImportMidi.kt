@@ -21,6 +21,9 @@ import kotlinx.coroutines.withContext
 internal fun RhythmViewModel.importMidiBody(uri: Uri) {
     val app = getApplication<Application>()
     val onto = track  // the one shown when asked, whatever is touched while the file is read
+    val key = TrackLives.instrument(onto)
+    val life = trackLives.of(key)
+    val wasThere = stillThere(key, life)  // the first one, deleted long ago, still takes the notes
     viewModelScope.launch {
         try {
             val content = withContext(Dispatchers.IO) {
@@ -39,19 +42,23 @@ internal fun RhythmViewModel.importMidiBody(uri: Uri) {
             }
             if (content.notes.isEmpty()) throw UserMessage(tr("Aucune note dans ce fichier MIDI."))
             val drumsOnly = content.notes.all { it.channel == com.pocketstudio.model.MidiFile.DRUM_CHANNEL }
+            // S-21-2: its track deleted meanwhile, or its number given to another: said, nothing lands.
+            if (!drumsOnly && wasThere && !stillThere(key, life)) throw UserMessage(tr("La piste a été supprimée entre-temps : rien n'a changé."))
             // C18-rythme-46: a frozen track keeps its notes for « Dégeler »; a file of drums alone goes to the pads.
             if (!drumsOnly && refusedFrozen(onto, tr("Piste gelée : « Dégeler » pour modifier ses notes."))) return@launch
             var leftOut = com.pocketstudio.model.MidiFile.LeftOut()
             var came = 0
+            var swingLeft = false
             var where = emptyList<String>()
             session.edit { p ->
                 val imported = com.pocketstudio.model.MidiFile.importCounted(p, content)
                 leftOut = imported.leftOut
+                swingLeft = imported.swingLeft
                 val read = imported.project
                 // V2-123: the notes really in, and the tracks they went to (one per channel, then the drums).
                 val melodies = content.notes.any { it.channel != com.pocketstudio.model.MidiFile.DRUM_CHANNEL }
                 val added = read.tracks.filter { t -> p.tracks.none { it.id == t.id } }
-                val hits = if (content.notes.size > leftOut.drumsWithoutPad && content.notes.any { it.channel == com.pocketstudio.model.MidiFile.DRUM_CHANNEL && com.pocketstudio.model.MidiFile.padFor(it.pitch) != null }) read.drums.lanes.sumOf { it.hits.size } else 0
+                val hits = imported.drumHits  // S-t1804-5: two on one step are two notes of the file
                 came = (if (melodies) read.synthNotes.notes.size else 0) + added.sumOf { it.notes.notes.size } + hits
                 where = listOfNotNull(p.track(onto).name.takeIf { melodies }) + added.map { it.name } + listOfNotNull("Batterie".takeIf { hits > 0 })
                 // The melody goes on the track shown (AIL-01): the first one keeps its notes.
@@ -71,6 +78,8 @@ internal fun RhythmViewModel.importMidiBody(uri: Uri) {
                 leftOut.notes.takeIf { it > 0 }?.let { tr("Notes en trop : %d.", it) },
                 leftOut.channels.takeIf { it > 0 }?.let { tr("Canaux sans piste libre : %d.", it) },
                 leftOut.drumsWithoutPad.takeIf { it > 0 }?.let { tr("Notes de batterie sans pad : %d.", it) },
+                // S-91-3: played by hand, its swing is no setting of the project.
+                if (swingLeft) tr("Le swing du morceau n'a pas changé.") else null,
             ).joinToString(" ").ifEmpty { null }
             if (!listening()) _transcription.value = SampleTask.Idle
         } catch (e: Exception) {

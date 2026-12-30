@@ -1,2 +1,0 @@
-Son : le morceau joue (partie « A ») ; les pads live 1, 3, 4 jouent en boucle.
-Les pads 2 jouent une fois.

@@ -1698,7 +1698,7 @@ void Engine::applyAutomation(int step, int offset, int local) {
                 const int track = trackOfChannel(ch);
                 if (track < 0) break;
                 auto& t = tracks_[static_cast<size_t>(track)];
-                if (kind == Automation::Synth && param < Synth::ParamCount) t.synth.automate(static_cast<Synth::Param>(param), v, offset);
+                if (kind == Automation::Synth && param < Synth::ParamCount) t.automateSynth(static_cast<Synth::Param>(param), v, offset);
                 // Plaits renders in 12-frame blocks: its knobs move from this block on (at most 5 ms early).
                 if (kind == Automation::Plaits && param < PlaitsSynth::ParamCount && param != PlaitsSynth::Model) {
                     t.plaits.setParam(static_cast<PlaitsSynth::Param>(param), v);

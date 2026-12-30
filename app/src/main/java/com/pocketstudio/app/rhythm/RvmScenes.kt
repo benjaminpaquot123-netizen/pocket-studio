@@ -6,7 +6,7 @@ import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.clearCurrentScene
-import com.pocketstudio.model.copySceneTo
+import com.pocketstudio.model.copySceneWithVoicesTo
 import com.pocketstudio.model.firstEmptyScene
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.longFxLimitNotice
@@ -98,6 +98,7 @@ internal fun RhythmViewModel.clearSceneBody() {
 internal fun RhythmViewModel.duplicateSceneBody() {
     if (pickChangesMusic() && heldByVoiceTake()) return
     // Relecture tour 1, M5: never onto a scene holding an audio take or played by the song.
+    val from = project.value.scene
     val target = project.value.firstEmptyScene()
     if (target == null) {
         _notice.value = tr("Les %d parties sont déjà prises : plus de place pour une copie.", Scene.MAX)
@@ -105,13 +106,24 @@ internal fun RhythmViewModel.duplicateSceneBody() {
     }
     if (!_transport.value.playing || !NativeEngine.isAvailable || (!_followSong.value && songPlaying())) {
         if (!_transport.value.playing || !NativeEngine.isAvailable) _sessionUi.value = SessionUi()
-        session.edit { it.copySceneTo(target).switchScene(target) }
+        session.edit { it.copySceneWithVoicesTo(target).switchScene(target) }
         syncEngine()
+        sayVoiceLeftOut(from, target)
         return
     }
     // Playing: the copy takes over at the next bar, and the screens follow it then (no second step).
-    session.edit { it.copySceneTo(target) }
+    session.edit { it.copySceneWithVoicesTo(target) }
+    // AIL-13: the copy's voice is on a track of its own, which the engine does not know yet.
+    pushMixer()
+    pushAudio()
     selectScene(target)
+    sayVoiceLeftOut(from, target)
+}
+
+/** AIL-13: a voice of scene [from] that found no audio track free for scene [to], its copy, is said. */
+private fun RhythmViewModel.sayVoiceLeftOut(from: Int, to: Int) {
+    fun voices(scene: Int) = project.value.audioTracks.count { t -> t.frozenFrom == null && t.clip?.let { !it.song && it.scene == scene } == true }
+    if (voices(to) < voices(from)) _notice.value = tr("La copie n'a pas l'enregistrement : les huit pistes audio sont déjà occupées.")
 }
 
 /** Time signature [beats]/4: the drum loop keeps its number of bars (up to 64 steps). */

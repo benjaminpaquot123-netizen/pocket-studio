@@ -28,10 +28,16 @@ internal class CurveMemory {
     /** The filters « Filtre (balayage) » put, as it left them, by strip and slot (C18-rythme-420). */
     val sweptFilters = HashMap<Pair<Int, Int>, Insert>()
 
-    /** [p] is about to change. A swept filter gone since is forgotten: one put there by hand later is not it. */
+    /**
+     * [p] is about to change. A filter without a curve there is one put by hand: the swept one is forgotten. Gone with
+     * its curve, it is not: « Annuler » and « Rétablir » bring both back at once.
+     */
     fun seen(p: Project) {
         before = p
-        sweptFilters.keys.removeAll { (ch, slot) -> p.mixer.insertAt(ch, slot)?.effect != com.pocketstudio.model.EffectType.FILTER }
+        sweptFilters.keys.removeAll { (ch, slot) ->
+            p.mixer.insertAt(ch, slot)?.effect == com.pocketstudio.model.EffectType.FILTER &&
+                p.automation.none { it.target.kind == AutoTarget.INSERT_PARAM && it.target.ch == ch && it.target.slot == slot }
+        }
     }
 }
 

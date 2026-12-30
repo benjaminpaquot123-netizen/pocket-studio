@@ -38,15 +38,15 @@ class T1817BrowserTest {
 
     private var closed = 0
 
-    /** A chooser of the kick's sounds, itself closed by back when the folders do not take it. */
-    private fun chooser(start: String?, search: ((String) -> List<SoundOption>)? = null) {
+    /** A chooser of the kick's sounds ([library]: the library's own), itself closed by back when the folders do not take it. */
+    private fun chooser(start: String?, library: Boolean = false, search: ((String) -> List<SoundOption>)? = null) {
         val shelves = shelvesOf(libraryChoices("kick", emptyList(), null), emptyList(), null, party = true)
         compose.setContent {
             PocketStudioTheme {
                 BackHandler { closed++ }
                 Column(Modifier.verticalScroll(rememberScrollState())) {
                     ShelfBrowser(
-                        ShelfBrowserUi(shelves, "kick", favorites = listOf("party:air_horn"), tag = "b", start = start, search = search),
+                        ShelfBrowserUi(shelves, "kick", favorites = listOf("party:air_horn"), tag = "b", start = start, search = search, backToFolders = library),
                         ShelfBrowserActions(),
                     )
                 }
@@ -79,7 +79,7 @@ class T1817BrowserTest {
 
     @Test
     fun backFromAPackOpenedByItselfShowsTheFoldersAgain() {
-        chooser(start = builtIn)
+        chooser(start = builtIn, library = true)
         assertTrue("mise en place : le dossier est ouvert", there("b_back"))
         back()
         assertEquals("V1-104 : le choix du son reste ouvert", 0, closed)
@@ -91,7 +91,7 @@ class T1817BrowserTest {
     @Test
     fun backWithASearchFilledShowsTheFoldersAgain() {
         val options = libraryChoices("kick", emptyList(), null).flatMap { it.options }
-        chooser(start = null, search = { q -> options.filter { q in it.name.lowercase() } })
+        chooser(start = null, library = true, search = { q -> options.filter { q in it.name.lowercase() } })
         compose.onNodeWithTag("b_search").performTextInput("kick")
         assertTrue("mise en place : des résultats", there("b_result_0") && !there("b_folder_$builtIn"))
         back()
@@ -99,6 +99,40 @@ class T1817BrowserTest {
         assertTrue("V1-104 : la liste des dossiers réapparaît", there("b_folder_$builtIn") && !there("b_result_0"))
         back()
         assertEquals("V1-104 : puis retour sort", 1, closed)
+    }
+
+    /** V2-096: a chooser that is not the library (a layer's sounds) gives back to its page at once. */
+    @Test
+    fun backElsewhereLeavesAPackOpenedByItself() {
+        chooser(start = builtIn)
+        assertTrue("mise en place : le dossier est ouvert", there("b_back"))
+        back()
+        assertEquals("V2-096 : hors de la bibliothèque, un retour rend la page d'avant", 1, closed)
+    }
+
+    @Test
+    fun backElsewhereLeavesASearchFilled() {
+        val options = libraryChoices("kick", emptyList(), null).flatMap { it.options }
+        chooser(start = null, search = { q -> options.filter { q in it.name.lowercase() } })
+        compose.onNodeWithTag("b_search").performTextInput("kick")
+        assertTrue("mise en place : des résultats", there("b_result_0"))
+        back()
+        assertEquals("V2-096 : hors de la bibliothèque, un retour rend la page d'avant", 1, closed)
+    }
+
+    /** V1-104 on the library's own screen: « Voir ses sons » fills the search, back shows the folders. */
+    @Test
+    fun backInTheLibraryAfterAPacksSoundsShowsTheFolders() {
+        val listed = PackIndex(listOf(com.pocketstudio.model.PackEntry("t1817", "Essai", "essai.zip", "sha", 1_000L, sounds = 3)))
+        val ui = LibraryUi(PacksUi(IndexState.Ready(listed), installed = listOf(pack)), target = "le pad 1 (Kick)", startKind = "kick")
+        compose.setContent { PocketStudioTheme { BackHandler { closed++ }; LibraryScreen(ui, LibraryActions()) } }
+        compose.onNodeWithTag("library_show_t1817").performScrollTo()
+        compose.onNodeWithTag("library_show_t1817").performClick()
+        compose.waitForIdle()
+        assertTrue("mise en place : les sons du pack", there("library_result_0"))
+        back()
+        assertEquals("V1-104 : la bibliothèque reste ouverte", 0, closed)
+        assertTrue("V1-104 : la liste des dossiers réapparaît", !there("library_result_0") && there("library_folder_$builtIn"))
     }
 
     // --- The library: V2-141, V2-108, V2-142 -------------------------------------------------------

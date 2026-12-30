@@ -310,6 +310,11 @@ class ShelfBrowserUi(
     val searchTurn: Int = 0,
     /** T18-17, V2-142: the other families that hold a favourite, by their shown names (empty: none, or not told here). */
     val favoritesElsewhere: List<String> = emptyList(),
+    /**
+     * T18-17, V1-104, the library only: back shows the folders again from a pack's folder opened by itself, or from a
+     * search filled. Elsewhere (a layer's sounds, V2-096) back gives the page before at once.
+     */
+    val backToFolders: Boolean = false,
 )
 
 /** Remix audit 1215, X2: « Mes bouts », the pieces cut in the workshop: how many, and what the open folder shows. */
@@ -410,9 +415,9 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
     var query by rememberSaveable(ui.searchKey) { mutableStateOf("") }
     // T18-17, V2-141: words typed are answered, whatever folder this family opens on.
     var at by rememberSaveable(ui.stateKey) { mutableStateOf(if (query.isBlank()) ui.start.orEmpty() else "") }
-    // T17-21: whether the user moved in the folders. On « Favoris », « Récents » or « Ma bibliothèque » opened by
-    // itself, the back gesture leaves the page (the « ‹ » still goes up). T18-17, V1-104: from a pack's or a style's
-    // folder it goes up to the families, even opened by itself.
+    // T17-21: whether the user moved in the folders. From a folder opened by itself the back gesture leaves the page (the
+    // « ‹ » still goes up). T18-17, V1-104: in the library ([ShelfBrowserUi.backToFolders]), a pack's or a style's folder
+    // goes up to the families even so; « Favoris », « Récents » and « Ma bibliothèque » still leave.
     var moved by rememberSaveable(ui.stateKey) { mutableStateOf(false) }
     val go: (String) -> Unit = { at = it; moved = true }
     // Lot SONS-1, V26-16 (a live pad's chooser only): a start that comes later (the packs read after opening) is
@@ -447,9 +452,9 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
     }
     if (gone) go(if (at.startsWith(MINE_FOLDER) && !ui.mine.isNullOrEmpty()) MINE else "")
     val parent = if (at.startsWith(MINE_FOLDER)) MINE else ui.shelves.firstOrNull { s -> s.children.any { it.id == at } }?.id.orEmpty()
-    BackHandler(enabled = at.isNotEmpty() && (moved || !at.startsWith("@"))) { go(parent) }
-    // T18-17, V1-104: a search filled hides the folders: back shows them again.
-    BackHandler(enabled = at.isEmpty() && ui.search != null && query.isNotBlank()) { query = "" }
+    BackHandler(enabled = at.isNotEmpty() && (moved || (ui.backToFolders && !at.startsWith("@")))) { go(parent) }
+    // T18-17, V1-104: a search filled hides the folders: in the library, back shows them again.
+    BackHandler(enabled = ui.backToFolders && at.isEmpty() && ui.search != null && query.isNotBlank()) { query = "" }
     Column(modifier.fillMaxWidth().testTag("${ui.tag}_browser"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (at.isEmpty() && ui.search != null) {
             val example = remember(ui.shelves, com.pocketstudio.model.i18n.I18n.lang, com.pocketstudio.model.i18n.I18n.everyday) { searchExample(ui.shelves, ui.search) }

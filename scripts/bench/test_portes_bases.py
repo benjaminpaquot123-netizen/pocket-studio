@@ -263,5 +263,93 @@ class AlreadyIn(Doors):
         self.assertIn("RECALÉ  l'intégration « inconnue » est introuvable", out)
 
 
+class ControlSeat(Doors):
+    """A lot of the tutorial comes with its control seat: read where the bench writes it, for each kind of lot."""
+
+    def seated(self, tour, folder, seat="s1a", named=None, spoil=None, tested=None):
+        """The lot eq/<tour>-01 with its seat in sieges/<folder>/…; what the portal and the pre-flight say of the seat:
+        [(script, "" when accepted, else the refusal)]."""
+        self.start()
+        self.git("checkout", "-q", "-b", f"eq/{tour}-01")
+        self.write("app/src/main/java/p/tuto/Lecon.kt", "une leçon\n")
+        sha = self.commit("the lesson")
+        if spoil:
+            spoil()
+        sha = tested(sha) if tested else sha
+        self.write(f"docs/audits/ultra/sieges/{folder}/rapport.md", f"# Siège\ncode testé : {sha}\nsiege: x\n\ntout va bien\n")
+        self.write(f"docs/audits/ultra/{tour}-01-rapport.md",
+                   "# Rapport\n\ntests: MienTest\nfichiers: app/src/main/java/p/tuto/Lecon.kt\nchemin: Mien | test: MienTest#itHolds\n"
+                   f"controle: {named or seat} | code testé: {sha} | bloqués: 0 | graves neufs: 0\n")
+        read = self.commit("the seat and the report")
+        self.write(f"docs/audits/ultra/{tour}-01-relecture.md", f"# Relecture\nrelu : {read}\n\nVerdict : 0 bloquant, 0 grave\n")
+        self.commit("the review")
+        self.git("checkout", "-q", "int")
+        r = subprocess.run(["bash", "scripts/bench/fusion-equipes.sh", tour, "01"], cwd=self.repo, capture_output=True, text=True,
+                           env=dict(os.environ, PS_JUGE_BOOST="", PS_PAQUET_ETAPE="controle", PS_PAQUET_LOT=tempfile.mkdtemp(dir=self.tmp)))
+        out = r.stdout + r.stderr
+        line = next((x for x in out.splitlines() if "without its control seat" in x), "")
+        self.assertEqual(r.returncode, 10 if line else 0, out)
+        said = [("fusion-equipes.sh", line)]
+        _, out = self.preflight(tour, "01")
+        self.at = next((x for x in out.splitlines() if "committer le dossier du siège" in x), "")
+        line = next((x for x in out.splitlines() if "lot du tuto sans son siège" in x), "")
+        self.assertNotEqual(bool(line), "siège(s) de contrôle acceptés" in out, out)
+        return said + [("pre-vol.sh", line)]
+
+    def accepted(self, *args, **kw):
+        for script, refusal in self.seated(*args, **kw):
+            with self.subTest(script=script, args=args):
+                self.assertEqual(refusal, "")
+
+    def turned_down(self, why, *args, **kw):
+        for script, refusal in self.seated(*args, **kw):
+            with self.subTest(script=script, args=args):
+                self.assertIn(why, refusal)
+
+    def test_the_seat_of_a_small_lot_is_found(self):
+        """« eq/p-<n> »: its seats are in sieges/petites/."""
+        self.accepted("p", "petites/controle/s1a/a")
+        self.accepted("p", "petites/controle/s1a")
+        self.accepted("p", "petites/controle/s1a/b", named="s1a/b")
+
+    def test_the_seat_of_a_t18_or_a_tour_lot_is_found(self):
+        self.accepted("t18", "t18/controle/s1a")
+        self.accepted("t18", "t18/controle/s1a/c")
+        self.accepted("tour-9", "tour-9/controle/s1a")
+
+    def test_the_folder_announced_is_the_one_read(self):
+        for tour, folder in (("p", "petites"), ("t18", "t18")):
+            self.seated(tour, "ailleurs/controle/s1a")
+            with self.subTest(tour=tour):
+                self.assertIn(f"docs/audits/ultra/sieges/{folder}/controle/<id>/", self.at)
+
+    def test_a_seat_that_is_not_there_is_refused(self):
+        self.turned_down("no report docs/audits/ultra/sieges/petites/controle/s1b/rapport.md", "p", "petites/controle/s1a", named="s1b")
+        self.turned_down("no report docs/audits/ultra/sieges/t18/controle/s1b/rapport.md", "t18", "t18/controle/s1a", named="s1b")
+
+    def test_a_seat_of_another_lot_is_refused(self):
+        """Another round's folder, or a seat that played another branch."""
+        self.turned_down("no report", "p", "t18/controle/s1a")
+        self.turned_down("no report", "p", "p/controle/s1a")
+        self.turned_down("no report", "t18", "petites/controle/s1a")
+
+        def other_branch(_):
+            here = self.git("rev-parse", "--abbrev-ref", "HEAD")
+            self.git("checkout", "-q", "-b", "autre", "int")
+            self.write("app/src/main/java/p/tuto/Lecon.kt", "une leçon\n")
+            sha = self.commit("another lot's lesson")
+            self.git("checkout", "-q", here)
+            return sha
+        for tour, folder in (("p", "petites"), ("t18", "t18")):
+            self.turned_down("is not an ancestor", tour, f"{folder}/controle/s1a", tested=other_branch)
+
+    def test_a_seat_older_than_the_last_lesson_is_refused(self):
+        def again():
+            self.write("app/src/main/java/p/tuto/Lecon.kt", "une leçon, retouchée\n")
+            self.commit("the lesson again")
+        for tour, folder in (("p", "petites"), ("t18", "t18")):
+            self.turned_down("was played before the lot's last change", tour, f"{folder}/controle/s1a", spoil=again)
+
+
 if __name__ == "__main__":
     unittest.main()

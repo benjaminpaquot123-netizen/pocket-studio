@@ -2346,3 +2346,4 @@
 - 2026-12-29 · Paquet 53, étage 1 : l'assemblage fait à la main après deux refus de la porte n'entre pas, il sert d'essai. Choix : empiler les lots par fusion (la fiche du chef l'interdisait, corrigée) et repasser la porte large. Raison : même refus tranché ainsi le 2026-12-23 (c18t-01/10) ; le pardon d'office couvre un raté, pas une fusion à la main voulue. Retour arrière : garder eq/paquet-53 comme référence de l'arbre attendu.
 - 2026-12-30 · lot « 24 » (c18t) : 8 décision(s) dans `docs/decisions/c18t-24.md`
 - 2026-12-30 · lot « 41 » (c18t) : 6 décision(s) dans `docs/decisions/c18t-41.md`
+- 2026-12-30 · lot « 28b » (c18t) : 7 décision(s) dans `docs/decisions/c18t-28b.md`

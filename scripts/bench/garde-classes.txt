@@ -33,3 +33,9 @@ com.pocketstudio.app.acid.Tour11SAcidHeaderTest
 *.GestureBudgetTest
 *.Zone3Round2Test
 *.C18t92SongTabNameTest
+*.RepPageAudioWaitingTest
+*.RepPageAudioReachTest
+*.RepPageAudioRemixHeadTest
+*.RepRestesEcransCutChipTest
+*.RepRestesEcransNoticeTest
+*.RepRestesEcransNoticeBarsTest

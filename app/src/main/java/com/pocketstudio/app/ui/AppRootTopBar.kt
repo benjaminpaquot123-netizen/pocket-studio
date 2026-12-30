@@ -220,13 +220,17 @@ internal fun ColumnScope.LinesUnderTopBar(shell: Shell) {
     val saveError by shell.saveErrorState
     // --- as it was in AppRoot()
     // The tempo, where the song is and « ⟳ Partie », the « Solo » chip; the tempo sheet.
-    UnderTopBar(
-        rhythmVm, tempoOpen = tempoSheetOpen, setTempoOpen = { tempoSheetOpen = it },
-        renaming = false, closeRename = {},
-        helpOn = helpLabels, toggleHelp = { helpLabels = !helpLabels },
-        reportBug = { reportBug("appui long sur « ? »") },
-        loopChip = !simple,
-    )
+    // Folded, it is measured and not placed: its sheets stay, and nothing of it is seen, touched or read aloud.
+    val folded = if (shell.asks.stripFolded) Modifier.layout { m, c -> m.measure(c).let { layout(it.width, 0) {} } } else Modifier
+    androidx.compose.foundation.layout.Column(folded) {
+        UnderTopBar(
+            rhythmVm, tempoOpen = tempoSheetOpen, setTempoOpen = { tempoSheetOpen = it },
+            renaming = false, closeRename = {},
+            helpOn = helpLabels, toggleHelp = { helpLabels = !helpLabels },
+            reportBug = { reportBug("appui long sur « ? »") },
+            loopChip = !simple,
+        )
+    }
     // After a crash, a discreet line rather than a window: the report opens with the crash in it.
     val crashText = pendingCrash
     if (crashText != null) {

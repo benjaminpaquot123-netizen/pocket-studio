@@ -52,3 +52,7 @@ filtre: t18 16 T1816ClavierGammeTest
 filtre: t18 16 T1816LaSuiteTest
 zone: t18 08 859380e527d52987091cd3556e39486122671807
 filtre: t18 08 *T1808*
+zone: p 33 09d5947b3ba74af7dab3a508ec3284b07f0c77b3
+filtre: p 33 *P33*
+filtre: p 33 *TakeLoopTest
+filtre: p 33 *TakeVaultTest

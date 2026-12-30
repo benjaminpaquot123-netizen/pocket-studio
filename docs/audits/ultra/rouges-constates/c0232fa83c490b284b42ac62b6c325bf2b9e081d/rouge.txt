@@ -1,0 +1,5 @@
+parent: 8aad7477ea5db475bfae3ada351621be0724be2c
+test: P06TonaliteTest#itsExampleIsOneTuneInTwoKeys
+rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de la base 942162519 sauf RecordBar.kt), test au contenu exact du commit rouge : « java.util.NoSuchElementException: Collection contains no element matching the predicate. » ; vert.xml : le même test, dans l'arbre qui porte toutes les corrections du lot
+test: P06TonaliteTest#lookingForTheKeyFindsItsDefinitionFirst
+rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de la base 942162519 sauf RecordBar.kt), test au contenu exact du commit rouge : « java.lang.AssertionError: « tonalité » expected:<key> but was:<null> » ; vert.xml : le même test, dans l'arbre qui porte toutes les corrections du lot

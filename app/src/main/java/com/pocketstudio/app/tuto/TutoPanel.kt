@@ -103,6 +103,7 @@ import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.getTextLayoutResult
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -657,7 +658,10 @@ private fun OneLineIfItFits(text: String, style: androidx.compose.ui.text.TextSt
     val drawn = remember(text, com.pocketstudio.model.i18n.I18n.lang) { glued(text) }
     androidx.compose.ui.layout.Layout(
         modifier = modifier
-            .semantics { this.text = androidx.compose.ui.text.AnnotatedString(text) }
+            .semantics {
+                this.text = androidx.compose.ui.text.AnnotatedString(text)
+                getTextLayoutResult { out -> laid[0]?.let(out::add) ?: false }
+            }
             .drawBehind { laid[0]?.let { r -> drawText(r) } },
     ) { _, constraints ->
         fun at(scale: Float) = measurer.measure(

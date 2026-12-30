@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
@@ -72,7 +73,8 @@ import kotlinx.coroutines.flow.map
  * take row is up there: under it when there is one ([takes] says when it comes and goes, [spots] where it is).
  */
 @Composable
-private fun NoticePlace(overStage: Boolean, bottomBarPx: Int, takes: kotlinx.coroutines.flow.StateFlow<com.pocketstudio.app.live.TakeUi>, spots: com.pocketstudio.app.learn.SpotRegistry, asks: ShellAsks, card: @Composable () -> Unit) {
+private fun NoticePlace(overStage: Boolean, bottomBarPx: Int, strip: IntRange?, takes: kotlinx.coroutines.flow.StateFlow<com.pocketstudio.app.live.TakeUi>, spots: com.pocketstudio.app.learn.SpotRegistry, asks: ShellAsks, card: @Composable () -> Unit) {
+    if (strip != null) return NoticeOnStrip(strip, asks, card)
     fun takeFoot() = spots.find("live_take")?.bottom ?: 0f
     val take by takes.collectAsStateWithLifecycle()
     var takeFootPx by remember { androidx.compose.runtime.mutableFloatStateOf(takeFoot()) }
@@ -92,12 +94,104 @@ private fun NoticePlace(overStage: Boolean, bottomBarPx: Int, takes: kotlinx.cor
     androidx.compose.runtime.DisposableEffect(overStage) { onDispose { asks.noticePx = 0 } }
 }
 
+/** The height the notice has when it lies on one line over the play strip; null: its card, above the thumb's bar. */
+private val LocalNoticeLine = androidx.compose.runtime.compositionLocalOf<androidx.compose.ui.unit.Dp?> { null }
+
+/**
+ * REP-RESTES-ECRANS: « Même avec ce message, j'atteins « Enregistrer ». » In very big letters the card took all the room
+ * the page had left between the bars: there it lies on one line over the play strip [strip] (pixels from the top), whose
+ * tempo the thumb's bar has too, and the page gives nothing up.
+ */
+@Composable
+private fun NoticeOnStrip(strip: IntRange, asks: ShellAsks, card: @Composable () -> Unit) {
+    val density = LocalDensity.current
+    androidx.compose.runtime.SideEffect { asks.noticePx = 0 }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { asks.stripFolded = false } }
+    Box(Modifier.fillMaxSize().padding(top = with(density) { strip.first.toDp() }).zIndex(4f), contentAlignment = Alignment.TopCenter) {
+        androidx.compose.runtime.CompositionLocalProvider(LocalNoticeLine provides with(density) { (strip.last - strip.first).toDp() }, content = card)
+    }
+}
+
+/** Where [NoticeOnStrip] lays the notice, or null: letters not that big, a [fix] offered with it, or no strip to lie on. */
+@Composable
+private fun noticeStrip(shell: Shell, fix: Boolean): IntRange? {
+    val barEnd by shell.topBarEndState
+    val rowTop by shell.topRowTopState
+    val rowHeight by shell.topRowHeightState
+    val density = LocalDensity.current
+    val letters = density.fontScale * com.pocketstudio.ui.LocalUiScale.current.coerceAtLeast(1f)
+    if (fix || letters <= VERY_BIG_LETTERS || rowHeight <= 0) return null
+    val top = rowTop + rowHeight
+    val folds = noticeFoldsStrip(shell, letters)
+    androidx.compose.runtime.SideEffect { shell.asks.stripFolded = folds }
+    if (folds) return top..top + with(density) { NOTICE_LINE_FOLDED.roundToPx() }
+    // Under the strip, the bar may say more (« Sauvegarde impossible… »): that stays seen.
+    val end = minOf(barEnd, top + with(density) { NOTICE_LINE_MOST.roundToPx() })
+    return (top..end).takeIf { end - top >= with(density) { NOTICE_LINE_LEAST.roundToPx() } }
+}
+
+/**
+ * In the biggest letters, the voice's page of the Mode complet has more bars than screen and its list no height at all:
+ * while the notice is there, the play strip folds, and the notice lies over the tracks' chips, which come up in its place.
+ */
+@Composable
+private fun noticeFoldsStrip(shell: Shell, letters: Float): Boolean {
+    val tab by shell.tabState
+    val crash by shell.pendingCrashState
+    val saveError by shell.saveErrorState
+    return letters > BIGGEST_LETTERS && !shell.simple && !shell.landscape && tab == AppTab.Audio && crash == null && saveError == null
+}
+
+private const val BIGGEST_LETTERS = 2.2f
+
+/** The phone's letters by the interface's size, from which the notice's card leaves the page no room. */
+private const val VERY_BIG_LETTERS = 1.6f
+private val NOTICE_LINE_LEAST = 48.dp
+private val NOTICE_LINE_MOST = 96.dp
+/** The height of the tracks' chips in the biggest letters: « ← Mon morceau », under them, stays whole. */
+private val NOTICE_LINE_FOLDED = 72.dp
+
+/** [content]'s letters at [most] times their usual size at most, the interface's size counted. */
+@Composable
+private fun LettersUpTo(most: Float, content: @Composable () -> Unit) {
+    val d = LocalDensity.current
+    val font = minOf(d.fontScale, most / com.pocketstudio.ui.LocalUiScale.current.coerceAtLeast(1f))
+    androidx.compose.runtime.CompositionLocalProvider(LocalDensity provides androidx.compose.ui.unit.Density(d.density, font), content = content)
+}
+
+/** The notice on one line [high]: its words, which slide, and « Compris » beside them. */
+@Composable
+private fun NoticeLine(text: String, high: androidx.compose.ui.unit.Dp, onClose: () -> Unit, modifier: Modifier) {
+    androidx.compose.material3.Surface(
+        modifier = modifier.fillMaxWidth().windowInsetsPadding(SIDE_INSETS).height(high).padding(horizontal = 4.dp).testTag("notice"),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp), color = Neon.SurfaceHigh, shadowElevation = 6.dp,
+    ) {
+        Row(Modifier.padding(start = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            LettersUpTo(1.6f) {
+                Text(
+                    text, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary,
+                    modifier = Modifier.weight(1f).verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(vertical = 6.dp),
+                )
+            }
+            LettersUpTo(1.6f) {
+                TextButton(
+                    onClick = onClose, colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = Neon.TextPrimary),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp),
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("notice_close"),
+                ) { Text(tr("Compris"), maxLines = 1, softWrap = false) }
+            }
+        }
+    }
+}
+
 /** What the studio's own small windows and messages are asked for (lot C18T-43), apart from the shell's one big function. */
 @androidx.compose.runtime.Stable
 internal class ShellAsks {
     /** The heights of the notice's card and of the Guide's bubble over the bars, in pixels (0: not there). */
     var noticePx by mutableIntStateOf(0)
     var bubblePx by mutableIntStateOf(0)
+    /** The play strip gives its room to the page while the notice is there ([noticeFoldsStrip]). */
+    var stripFolded by mutableStateOf(false)
     /** « Enregistrer ma voix » touched in Pad Live's choice of a sound. */
     var voice by mutableStateOf(false)
     /** The microphone track being recorded whose « Supprimer » was touched. */
@@ -274,6 +368,7 @@ internal fun NoticeDialog(
     modifier: Modifier = Modifier,
 ) {
     androidx.activity.compose.BackHandler(onBack = onClose)
+    LocalNoticeLine.current?.let { return NoticeLine(text, it, onClose, modifier) }
     androidx.compose.material3.Surface(
         modifier = modifier.fillMaxWidth().windowInsetsPadding(SIDE_INSETS).padding(horizontal = 12.dp, vertical = 8.dp).testTag("notice"),
         shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp), color = Neon.SurfaceHigh, shadowElevation = 6.dp,
@@ -491,7 +586,9 @@ internal fun BoxScope.NoticeOver(shell: Shell) {
     // CI 1224 (JourneyTest): under « Que veux-tu faire ? » (drawn in this window) or « Mes projets » the studio is
     // covered, and its message waits for it: the card took the touch on « Nouveau morceau ».
     notice?.takeIf { trackSheetKey == null && layersTrack == null && keptClash == null && !studioCovered && !showProjects && !pastEndQuiet }?.let { text ->
-        NoticePlace(overStage = showLive || showPadLive, bottomBarPx = bottomBarPx, takes = rhythmVm.take, spots = spots, asks = asks) {
+        val stage = showLive || showPadLive
+        val strip = noticeStrip(shell, fix = stage || noticeLengthen == text || rhythmVm.favoritesBackWith(notice))
+        NoticePlace(overStage = stage, bottomBarPx = bottomBarPx, strip = strip, takes = rhythmVm.take, spots = spots, asks = asks) {
             NoticeDialog(
                 text = text,
                 undoFavorite = rhythmVm.favoritesBackWith(notice),
@@ -530,8 +627,8 @@ internal fun BoxScope.AsksOver(shell: Shell) {
     ShellAsksHost(
         asks, rhythmVm, libraryVm, simple, onAcid = tab == AppTab.Acide, quiet = notice != null || studioCovered || showProjects,
         toVoice = { leavePadLive(rhythmVm); showPadLive = false; openVoice() }, toLibrary = { showLibrary = true },
-    ) { card -> NoticePlace(false, bottomBarPx, rhythmVm.take, spots, asks, card) }
+    ) { card -> NoticePlace(false, bottomBarPx, null, rhythmVm.take, spots, asks, card) }
     SoundNotRead(libraryVm, elsewhere = showLibrary || livePick >= 0 || showProjects)
     PacksReadAgain(rhythmVm, libraryVm)
-    SoundTakenNote(quiet = notice != null || studioCovered || showProjects || (asks.acidThere && tab == AppTab.Acide), generated = { generateVm.playing.value }) { card -> NoticePlace(showLive || showPadLive, bottomBarPx, rhythmVm.take, spots, asks, card) }
+    SoundTakenNote(quiet = notice != null || studioCovered || showProjects || (asks.acidThere && tab == AppTab.Acide), generated = { generateVm.playing.value }) { card -> NoticePlace(showLive || showPadLive, bottomBarPx, null, rhythmVm.take, spots, asks, card) }
 }

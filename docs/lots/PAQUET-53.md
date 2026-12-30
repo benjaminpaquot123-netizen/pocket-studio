@@ -303,7 +303,7 @@ Calcul : 10 neuves, moins 2 anciennes fermées (`c3a7589ba7`, `70ed951d2c`) = +8
 
 ## 15. REP-ETAGE-1C refusé par la porte, preuves posées (2026-12-30, en cours)
 
-**Entrée de 1C : bloquée.** `eq/rep-etage-1c` `f7a7d3c917` répare CI 1248 (`C18t92SongTabNameTest`). Relais fait : sa tête est fusionnée dans `eq/rep-restes-mix`, poussée `a3c3aae48c`, sans conflit ; tests ciblés 634 puis 99, 0 rouge (227 sautés par leurs propres conditions ; `TutoJourneyTest`, abstraite, n'a pas tourné : ses sous-classes n'étaient pas dans le filtre). Le pré-vol refuse encore, rejoué deux fois, la seconde avec `eq/rep-filtre` à `3619d98df5` :
+**Entrée de 1C : bloquée.** `eq/rep-etage-1c` `f7a7d3c917` répare CI 1248 (`C18t92SongTabNameTest`). Relais fait : sa tête est fusionnée dans `eq/rep-restes-mix`, poussée `a3c3aae48c`, sans conflit ; tests ciblés 634 puis 99, 0 rouge (227 sautés par leurs propres conditions ; les quatre sous-classes de `TutoJourneyTest`, abstraite, jouées ensuite : 75 tests, 0 rouge, 0 sauté). Le pré-vol refuse encore, rejoué deux fois, la seconde avec `eq/rep-filtre` à `3619d98df5` :
 
 > RECALÉ  deux lots ouverts touchent « app/src/main/java/com/pocketstudio/app/ui/AppRootTracks.kt » : eq/rep-etage-1c et eq/rep-filtre
 

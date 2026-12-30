@@ -239,3 +239,4 @@ Rejeux sur le même code, atelier à part, une seule JVM :
 - Les verts de `fe86f946af` sont périmés : toutes les pièces se rejouent, dans l'ordre `filtres`, `prevol-classes`, `prevol-garde`, `prevol-modele`, `rejeux-1`, puis `traces`, les textes de l'intégration, `prevol-controles`.
 - Une pièce Gradle à la fois : `gradle-file.sh` arrête les autres Gradle de la machine, et le self-test de `rejeux-1` occupe exprès tous les processeurs et refuse un Gradle voisin. Les jouer ensemble donnerait de faux rouges.
 - Fusion des textes de l'intégration (`08eead6c61`), essayée en mémoire : aucun conflit, 4 fichiers (`docs/DECISIONS.md`, `docs/REGLES-CHEF.md`, `docs/RETOURS.md`, `EN-COURS.md`), aucun code.
+- `filtres` : **vert** (1716 s, 554 classes, 3438 tests, 0 rouge, 935 sautés), joué une seule fois, dans un atelier neuf. `T1802NewNameTest`, `C18t32RetourAssistantTest` et `RepEtage1bRetourOuvertureTest` : 4 tests chacun, 0 sauté, 0 rouge, dans la grande suite.

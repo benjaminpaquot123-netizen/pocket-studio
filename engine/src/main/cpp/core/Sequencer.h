@@ -48,6 +48,21 @@ public:
     // it started with when the tempo changes, as advance() counts it. Running only.
     double position() const { return nextStep_ - (gridFrame_ - static_cast<double>(frame_)) / stepLength_; }
 
+    // P-36: frames from the next block's first one to `step` (a fraction: between two steps), where the
+    // hits of that step are, late by the swing as they are (the swing warps the inside of an odd step,
+    // as NoteTrack does); negative once it has gone by, counted in the length in force. Running only.
+    double framesTo(double step) const {
+        const double whole = std::floor(step + 1e-3);
+        const bool odd = std::fmod(std::fabs(whole), 2.0) > 0.5;
+        const double late = odd ? swing_ * (1.0 - std::max(0.0, step - whole)) : 0.0;
+        const double nextLate = isOdd(nextStep_) ? swing_ : 0.0;
+        const double toNext = gridFrame_ + nextLate * stepLength_ - static_cast<double>(frame_);
+        if (whole < nextStep_) return toNext + (step + late - nextStep_ - nextLate) * stepLength_;
+        return toNext + (step + late - nextStep_ - nextLate) * samplesPerStep();
+    }
+    // The length of the step in progress, in frames (a new tempo counts from the next one on).
+    double lengthInForce() const { return stepLength_; }
+
     // Calls onStep(frameOffsetInBlock, step) for every step that starts inside the next
     // `numFrames` frames, in order (until one of them stops the clock), then moves the clock forward.
     template <typename F>

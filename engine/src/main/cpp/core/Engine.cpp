@@ -212,7 +212,7 @@ void Engine::applyCommand(const Command& command) {
             const double oldStep = sequencer_.samplesPerStep();
             sequencer_.setTempo(command.value);
             // The song waiting for its bar still comes in with it.
-            if (sequencer_.running()) stems_.retime(lastTransport_ + 1, oldStep, sequencer_.samplesPerStep());
+            if (sequencer_.running()) stems_.retime(oldStep, sequencer_.samplesPerStep());
             // A loop refitted to this tempo may arrive in the same block: it is fitted to the new beat.
             clips_.setBeatFrames(sequencer_.samplesPerStep() * Sequencer::kStepsPerBeat);
             break;
@@ -585,7 +585,7 @@ void Engine::applyCommand(const Command& command) {
         }
         case CommandType::InstallStems:
             if (command.a == 1) preview_.install(command.stems);  // takes the reference
-            else if (sequencer_.running()) stems_.install(command.stems, sequencer_.position(), sequencer_.samplesPerStep());
+            else if (sequencer_.running()) stems_.install(command.stems, sequencer_.position(), sequencer_.samplesPerStep(), &sequencer_);
             else stems_.install(command.stems);
             break;
         case CommandType::SetStemParam:
@@ -1911,6 +1911,7 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
         rights[trackChannel(k)] = stereo ? bufR : nullptr;
     }
     renderLayers(channels, rights, numFrames);
+    stems_.follow(sequencer_, numFrames);
     stems_.render(stemsL, stemsR, numFrames);
     remixCells_.setStepFrames(sequencer_.samplesPerStep());
     remixCells_.render(stemsL, stemsR, numFrames);

@@ -1324,7 +1324,7 @@ tab_simple_Mix|mix_fader_5|incompris	nouveau	c18t
 tab_simple_Clavier|tuto_folded_text|incompris	nouveau	c18t	
 tab_simple_Mix|mix_fader_5|perdu	nouveau	c18t	
 tuto_panel/tab_simple_Morceau|tuto_do|affichage	nouveau	c18t	
-tuto_panel/tab_simple_Morceau|tuto_play_mine|incompris	nouveau	c18t	
+tuto_panel/tab_simple_Morceau|tuto_play_mine|incompris	nouveau	c18t,t18	
 tab_simple_Mix|tuto_do|incompris	nouveau	c18t	
 tab_simple_Rythme|tuto_chapter_next_folded|incompris	nouveau	c18t	
 dialogue:tuto_chapter_list|tuto_chapter_11|rien	nouveau	c18t	
@@ -1350,3 +1350,7 @@ tab_simple_Envoyer|bouton 120 @ 250 678|texte-faux	nouveau	c18t
 ?|etape 1/1 · 1/2|incompris	nouveau	c18t	
 ?|texte de l etape du chapitre 8|texte-faux	nouveau	c18t	
 tab_simple_Morceau|texte • break un moment plus calme le kick et la basse se taisent @ 294 723|incompris	nouveau	c18t	
+synth/tab_simple_Clavier|roll_bar_1|affichage	nouveau	t18	
+tab_simple_Mix|mix_fader_6|texte-faux	nouveau	t18	
+tab_simple_Clavier|tuto_roll_copy|affichage	nouveau	t18	
+tab_simple_Rythme|step_12|incompris	nouveau	t18	

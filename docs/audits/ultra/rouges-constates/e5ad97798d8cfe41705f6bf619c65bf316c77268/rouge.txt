@@ -1,0 +1,3 @@
+parent: 393302e22e65b5f6a62809199606bf73b0ec44af
+test: RepSyntheScreenTest#theOctaveIsWholeOnTheFloatingKeyboard
+rejoué : 2026-12-30, worktree jetable détaché à 393302e22, gradlew --rerun : « java.lang.AssertionError: « Clavier » is broken over lines expected:<1> but was:<3> » ; vert.xml : le même test sur e5ad97798

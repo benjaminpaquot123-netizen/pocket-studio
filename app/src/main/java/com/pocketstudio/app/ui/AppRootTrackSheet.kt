@@ -10,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.pocketstudio.app.guide.reuseMotif
 import com.pocketstudio.model.track
 import kotlinx.coroutines.flow.first
 
@@ -38,7 +39,11 @@ internal fun TrackSheets(shell: Shell) {
             changeSound = { id -> rhythmVm.selectTrack(id); soundChooserTrack = id },
             layers = { id -> rhythmVm.selectTrack(id); layersTrack = id },
             effects = { ch -> fxChannel = ch },
-            reuse = { trackSheetKey = null; partsView = true; navPrefs.partsView = true; trail.leave(here(), AppTab.Morceau); go(AppTab.Morceau) },
+            reuse = { from, to ->
+                // T18-16, V2-138: put in the part chosen, then the song's parts, where it shows.
+                com.pocketstudio.model.guide.GuideTrack.partKey(key)?.let { rhythmVm.reuseMotif(it, from, to) }
+                trackSheetKey = null; partsView = true; navPrefs.partsView = true; trail.leave(here(), AppTab.Morceau); go(AppTab.Morceau)
+            },
         )
     }
     layersTrack?.let { track -> com.pocketstudio.app.sounds.PresetStars { com.pocketstudio.app.guide.LayersEditorRoute(rhythmVm, track, close = { layersTrack = null }) } }

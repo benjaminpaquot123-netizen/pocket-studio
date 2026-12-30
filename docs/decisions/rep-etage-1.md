@@ -1,0 +1,7 @@
+# REP-ETAGE-1 : décisions
+
+- **Un verrou autour de l'historique du projet** (`ProjectSession`) : lire, calculer puis écrire se fait d'un seul tenant. Raison : la découpe écrit depuis un fil de travail pendant que l'écran écrit depuis un autre, et la seconde écriture effaçait la première. Écarté : allonger l'attente du test (la perte est réelle). Retour arrière : annuler `f5f5651c09`.
+- **Les dossiers de partage oubliés au départ de chaque test** (`AppHarness.start`), avec la fonction du banc qui existait déjà. Raison : un processus de test contient plusieurs applications, un téléphone une seule. L'appli n'est pas changée. Retour arrière : annuler `dd9d03882f`.
+- **La capture du piano roll à 200 % réenregistrée, sans changer l'écran** : chaque différence vient d'un lot fini qui l'a voulue (rapport, point 5).
+- **La place de la note de la partie n'est gardée que sur la page Audio** (paramètre `keepsNotePlace`, faux par défaut). Raison : essayée partout, à 200 % l'en-tête de Rythme passe au repos de 40 à 75 dp (360 × 780) et la page descend d'autant, pour un défaut de la seule page Audio. Prix : au repos, la page Audio garde un blanc sous « Partie : A ». Retour arrière : annuler `61e7f470c5`.
+- **Trois phrases de mesures réécrites (« Mesure 1 : … »), la boucle pleine en `%s` avec `trCount`** : textes dans `c18t_02.json`. Raison : la règle commune du pluriel, sans toucher `plurals.json` ni `I18n.kt`. Les 4 anciennes phrases sont retirées de `c18t_54.json` et `c18t_91.json`, avec l'accord du chef. Retour arrière : annuler `ee6ae49be5`.

@@ -9,4 +9,5 @@ internal fun RhythmViewModel.setDrumBarsBody(bars: Int) {
     session.edit { it.copy(drums = it.drums.withSteps(bars * it.stepsPerBar)) }
     if (NativeEngine.isAvailable) pushDrumPattern(project.value.drums)
     sendSongPlaces()
+    followSinglePass()
 }

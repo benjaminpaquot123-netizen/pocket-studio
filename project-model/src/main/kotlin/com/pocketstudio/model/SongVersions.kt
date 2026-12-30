@@ -244,7 +244,11 @@ internal fun Project.withSongCurvesOf(kept: List<AutomationLane>, effects: Map<S
     val added = byTarget.values.filter { k -> automation.none { it.target == k.target } }
         .map { k -> songOf(AutomationLane(k.target, hold = k.hold), k) }
         .filterNot { it.blank() }
-    return updated + added
+    // C18-rythme-429: every lane taken, the version's curves have the room (its fade out is the song's end): the last
+    // drawn of the curves it does not have leave it, no more of them than it takes.
+    var over = updated.size + added.size - AutomationLane.MAX_LANES
+    val room = updated.asReversed().filterNot { over > 0 && it.target !in byTarget && over-- > 0 }.asReversed()
+    return room + added
 }
 
 /** Version [index] forgotten. */

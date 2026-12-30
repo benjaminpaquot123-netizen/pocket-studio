@@ -1,9 +1,6 @@
 {
-  "La mesure %1$d était remplie : elle est remplacée par la mesure %2$d.": "बार %1$d भरा था: उसकी जगह बार %2$d आ गया।",
   "La note d'origine du son passe à %s, pour suivre tes notes.": "साउंड का रूट नोट अब %s है, ताकि वह तुम्हारे नोट्स के साथ चले।",
   "La prise commence dans %d…": "टेक %d में शुरू होगा…",
-  "Les mesures %1$d et %2$d sont déjà pareilles : rien n'a changé.": "बार %1$d और %2$d पहले से एक जैसे हैं: कुछ नहीं बदला।",
-  "Mesure %1$d copiée dans la mesure %2$d.": "बार %1$d, बार %2$d में कॉपी हुआ।",
   "Pas en rythme ? Décale la prise": "ताल में नहीं है? टेक को खिसकाओ",
   "Ta prise est sur le pad %d.": "तुम्हारा टेक पैड %d पर है।"
 }

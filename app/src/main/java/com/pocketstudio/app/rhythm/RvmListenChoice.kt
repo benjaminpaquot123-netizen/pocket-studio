@@ -7,20 +7,28 @@ import com.pocketstudio.model.switchScene
 
 // What is listened to: loop, part or song. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
-/** The project keeps « ⟳ Partie » as set (also after Annuler / Rétablir, which do not change it). */
+/**
+ * The project keeps « ⟳ Partie » as set by hand (also after Annuler / Rétablir, which do not change it). A loop that
+ * went on by itself (a part edited or shown while the song played) is of this session: not kept (C18-rythme-316).
+ */
 internal fun RhythmViewModel.keepListenChoice() {
     // Only while playing: taken off in silence, nothing plays on, and a part touched later is a choice.
     val cut = keepLoopChoice() && !_loopPart.value && _transport.value.playing
     if (cut) loopCutOn[this] = java.lang.ref.WeakReference(project.value) else loopCutOn.remove(this)
+    followSinglePass()
 }
 
-/** True when the project's « ⟳ Partie » changed. */
+/** True when « ⟳ Partie » changed, kept by the project or not. */
 private fun RhythmViewModel.keepLoopChoice(): Boolean {
     val loop = _loopPart.value
-    if (project.value.loopPart == loop) return false
-    session.editQuietly { it.copy(loopPart = loop) }
-    return true
+    val changed = (loopWas.put(this, loop) ?: project.value.loopPart) != loop
+    val kept = loop && !_loopArmedBySelf.value
+    if (project.value.loopPart != kept) session.editQuietly { it.copy(loopPart = kept) }
+    return changed
 }
+
+/** « ⟳ Partie » as last seen here, by itself or by hand (main thread only). */
+private val loopWas = java.util.WeakHashMap<RhythmViewModel, Boolean>()
 
 /** The project as « ⟳ Partie » turned off left it (main thread only): see [startPickedByLoopOff]. */
 private val loopCutOn = java.util.WeakHashMap<RhythmViewModel, java.lang.ref.WeakReference<Project>>()
@@ -46,6 +54,7 @@ internal fun RhythmViewModel.setFollowSongBody(follow: Boolean) {
 internal fun RhythmViewModel.setSongLoopsBody(loops: Boolean) {
     session.edit { it.copy(songLoops = loops) }
     if (songPlaying()) stageSongPart()
+    followSinglePass()
 }
 
 /**

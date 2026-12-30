@@ -1,3 +1,0 @@
-parent: 78e9ceb7f1bd9737bcccda54b109dad2408e8fe1
-test: C18t07CreationsTest#theCrossOfTheAssistantGivesTheHomeScreenBack
-rejoué : 2026-12-25, worktree jetable détaché à 78e9ceb7f, gradle-file.sh : « java.lang.AssertionError: the assistant's cross does not give the home screen back: [step_13, step_14, step_15, roll_tool, pan_tool, pitch_tool, velocity_tool, fill_1] » ; vert.xml : le même test sur 1e5601cb3

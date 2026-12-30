@@ -375,8 +375,11 @@ fun WhatPlaysContent(
     who: List<Pair<String, List<String>>> = emptyList(),
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        // V2-256: « Modifier » is promised only where every row has it (the Mode simple keeps some rows to read).
+        val rows = groups.flatMap { it.rows }
         Text(
-            tr("Tout ce qui agit sur le son : effets, envois, courbes qui bougent. « Modifier » t'emmène là où ça se règle."),
+            if (rows.isNotEmpty() && rows.all { canGo(it.where) }) tr("Tout ce qui agit sur le son : effets, envois, courbes qui bougent. « Modifier » t'emmène là où ça se règle.")
+            else tr("Tout ce qui agit sur le son : effets, envois, courbes qui bougent."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
         if (who.isNotEmpty()) {

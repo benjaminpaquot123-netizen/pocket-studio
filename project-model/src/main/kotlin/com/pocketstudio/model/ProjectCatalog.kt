@@ -435,7 +435,9 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
             val read = (project ?: throw IOException(tr("ce .zip n'est pas un projet BenStudio"))).sanitized()
             val missing = read.sampleFiles.filterNot { File(dir, "$SAMPLES/$it").isFile }.toSet() + read.takesNotIn(dir)
             // A name as long as the file allows (a crafted .zip) is cut as a rename would.
-            val p = (if (missing.isEmpty()) read else read.withoutSounds(missing)).let { if (it.name.length > MAX_NAME) it.copy(name = it.name.takeWhole(MAX_NAME)) else it }
+            val p = (if (missing.isEmpty()) read else read.withoutSounds(missing))
+                // C18-parcours-08: and never the name of a song already in the list.
+                .let { it.copy(name = if (it.name.isBlank()) nextName() else freeName(it.name.takeWhole(MAX_NAME))) }
             store.save(id, oneLiveOnly(id, p))
             moveStems(stemsIn, p.remix.setId)
             return ImportedProject(id, missing.size, songMissing = songMissing(p))
@@ -450,17 +452,36 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         }
     }
 
-    /** The imported remix's song into [stems], unless this phone already has it (the same song gives the same id). */
+    /**
+     * The imported remix's song into [stems], unless this phone already has it (the same song gives the same id).
+     * C18-remix-149: what the phone has may be only part of it (the app killed before its card was written, a track
+     * lost): the .zip's then takes its place whole, never file by file (two separations would be mixed).
+     */
     private fun moveStems(from: File, setId: String?) {
         val root = stems ?: return
         val set = File(from, setId?.takeIf { PadSample(it, "").isSafe } ?: return)
         if (!set.isDirectory) return
         val target = File(root, set.name)
-        if (target.exists()) return
         root.mkdirs()
+        if (target.exists()) {
+            if (!repairs(set, target)) return
+            // Set aside under a name no song has, put back if the .zip's cannot come.
+            val aside = File(root, ".${set.name}-incomplet")
+            aside.deleteRecursively()
+            if (!target.renameTo(aside)) return
+            if (set.renameTo(target)) aside.deleteRecursively() else aside.renameTo(target)
+            return
+        }
         // The same file system: a rename. A song that cannot move is not worth failing the import:
         // the Remix tab then says the song is not on the phone, as for an older .zip.
         set.renameTo(target)
+    }
+
+    /** Whether [set] (a .zip's song) holds a file that [there] (the phone's) lacks or has empty, and lacks none that [there] has. */
+    private fun repairs(set: File, there: File): Boolean {
+        fun files(dir: File) = dir.listFiles().orEmpty().filter { it.isFile && it.length() > 0 && (it.extension == "wav" || it.extension == "json") }.map { it.name }.toSet()
+        val (new, old) = files(set) to files(there)
+        return new.containsAll(old) && new.size > old.size
     }
 
     /** "Mon projet 3" (saved in French, see [DefaultNames]): the first free number among the existing names, in any language. */
@@ -474,12 +495,12 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
      * copy; the name is shortened to keep the word whole within [MAX_NAME] (« … (copie) (copie) » was cut to « (copie) »).
      */
     fun copyName(name: String): String {
-        val names = list().map { it.name }.toSet()
+        val names = list().map { DefaultNames.shown(it.name) }.toSet()
         val base = name.replace(COPY_SUFFIX, "").trimEnd()
         return generateSequence(1) { it + 1 }.map { n ->
             val suffix = if (n == 1) " (copie)" else " (copie $n)"
-            base.takeWhole(MAX_NAME - suffix.length).trimEnd() + suffix
-        }.first { it !in names }
+            shorter(base, MAX_NAME - suffix.length) + suffix
+        }.first { DefaultNames.shown(it) !in names }
     }
 
     /** [name], a [beforeSessionName], or the same with the first free number: the song's name gives way, never the words after it. */
@@ -490,15 +511,15 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         val base = name.replace(BEFORE_SUFFIX, "")
         return generateSequence(2) { it + 1 }.map { n ->
             val suffix = "$BEFORE_WORDS $n"
-            base.takeWhole(MAX_NAME - suffix.length).trimEnd() + suffix
+            shorter(base, MAX_NAME - suffix.length) + suffix
         }.first { DefaultNames.shown(it) !in names }
     }
 
-    /** [name], or « [name] 2 », « 3 »… when a project already has it (as shown): never two songs alike in the list. */
-    fun freeName(name: String): String {
-        val names = list().map { DefaultNames.shown(it.name) }.toSet()
+    /** [name], or « [name] 2 », « 3 »… when a project already has it (as shown): never two songs alike in the list. [ignoring]: a song about to go. */
+    fun freeName(name: String, ignoring: String? = null): String {
+        val names = list().filter { it.id != ignoring }.map { DefaultNames.shown(it.name) }.toSet()
         if (DefaultNames.shown(name) !in names) return name
-        val base = name.takeWhole(MAX_NAME - 4)
+        val base = shorter(name, MAX_NAME - 4)
         return generateSequence(2) { it + 1 }.map { "$base $it" }.first { DefaultNames.shown(it) !in names }
     }
 
@@ -552,8 +573,23 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         fun splitBeforeSession(name: String): Pair<String, Int?>? = BEFORE_SUFFIX.find(name)?.takeIf { it.range.first > 0 }
             ?.let { name.substring(0, it.range.first) to it.groupValues[1].toIntOrNull() }
 
+        /** The words the app ends a name with, one or several. */
+        private val OUR_WORDS = Regex("(?: \\(copie(?: \\d+)?\\)|" + Regex.escape(BEFORE_WORDS) + "(?: \\d+)?)+$")
+        /** The fewest letters of the song's own name worth keeping before them. */
+        private const val MIN_SONG = 8
+
+        /**
+         * [name] in at most [max] characters, its words whole (V1-127); the words the app ended it with (« (avant la
+         * séance) », « (copie) ») stay while the song keeps a few letters before them.
+         */
+        private fun shorter(name: String, max: Int): String {
+            val ours = if (name.length <= max) "" else OUR_WORDS.find(name)?.value.orEmpty()
+            return if (ours.length > max - MIN_SONG) DefaultNames.wholeWords(name, max)
+            else DefaultNames.wholeWords(name.removeSuffix(ours).trimEnd(), max - ours.length) + ours
+        }
+
         /** The name of « the version before the session » of a project named [name] (see [DefaultNames]). */
-        fun beforeSessionName(name: String): String = DefaultNames.BEFORE_SESSION.format(name.takeWhole(MAX_NAME - 20))
+        fun beforeSessionName(name: String): String = DefaultNames.BEFORE_SESSION.format(shorter(name, MAX_NAME - 20))
         private val SET_ID = Regex("\"setId\"\\s*:\\s*\"([^\"]+)\"")
     }
 }

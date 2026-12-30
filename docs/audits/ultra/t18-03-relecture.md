@@ -1,4 +1,4 @@
-relu : bfc1b2160e5b23f2eb4cffae3bb28faae9f7377e
+relu : 737f119eb2739bc675b2e8f72bf8f5861430a7d1
 
 # Relecture neuve : lot T18-03
 
@@ -32,5 +32,15 @@ Regardé, rien trouvé à redire :
 - Anciens tests : aucun affaibli. C18t39LookTest remplace des attentes en citant la phrase V1-035 et vérifie toujours l'annulation par une réouverture ; les trois autres sont plus stricts (visible sans défiler).
 
 Conseil : écrire l'exception du constat 1 et corriger la phrase du constat 3 dans les textes du lot ; les constats 1 et 2 peuvent aller dans un lot suivant.
+
+## Relecture neuve pour le paquet 53 (2026-12-29)
+Relecture d'un sous-agent neuf, par lecture seule (aucun test joué). Tête relue `737f119eb2` ; depuis `bfc1b2160e`, seuls trois textes ont changé.
+- Textes vrais face au code ; la ligne « fichiers: » couvre les 15 fichiers des commits propres ; les tests nommés existent ; les cinq points de l'ancienne relecture sont corrigés ou écrits dans les limites.
+- Moyen, déjà écrit au rapport : V2-045 n'est réparé qu'en partie. Un bout reposé dans la même partie reste dit « ancien » si la découpe rouvre après le message (6 s) ; le test ne couvre que le cas favorable.
+- Moyen, déjà écrit : même phrase fausse pour le Live, une régression du lot quand des pads venaient d'être mis à jour.
+- Moyen, déjà écrit : téléphone couché, V2-090 et V2-046 ne sont pas tenus (`CutScreen.kt:448`), aucun test T1803 ne joue cette position.
+- Petit : `docs/decisions/t18-03.md:4` dit « 620 dp de large au moins » sans « moins de 560 dp de haut ».
+- Petit, déjà écrit : après un geste annulé, `placedOn` n'est pas remis (`CutModel.kt:813`).
+- Ni prouvé ni écarté, à jouer par le testeur neuf : un trou possible dans les bouts après ↶ puis « Annuler » du projet.
 
 Verdict : 0 bloquant, 0 grave

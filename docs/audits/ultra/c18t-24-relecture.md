@@ -1,4 +1,4 @@
-relu : 72f0030359cfbba435a7508b0ab069c30d6c8f21
+relu : 20deea038bd68b33a09d9347a9bf50c1db553bf0
 
 # Relecture neuve : lot C18T-24
 
@@ -23,5 +23,14 @@ Faite par un relecteur neuf, en lecture seule, en trois passages : le lot à 965
 - `scripts/bench/selftest.sh` sur 43409241 : 401 verts, 0 rouge, 168 sautés. Depuis, seul le rapport a changé.
 - `scripts/bench/garde-transverse.sh` sur 43409241 : 48 classes, 757 tests, verts ; sa partie « langues » est rouge (code 1) à cause du seul `I18nCatalogTest.noTranslationIsLeftUnused`.
 - `:project-model:test` en entier sur 43409241 : 2412 tests, 1 rouge, ce même test : 17 clés, toutes héritées, aucune de `c18t_24.json`.
+
+## Relecture neuve pour le paquet 53 (2026-12-29)
+Relecture d'un sous-agent neuf, par lecture seule (aucun test joué). Tête relue `20deea038b` (les lots 24 et 76B). Depuis `72f0030359` : `AppRoot.kt`, `C18tN4ImportTempoTest.kt` et le rapport.
+- `AppRoot.kt` : ne change que par la fusion `11c22be494` (code de l'intégration, un seul conflit, un commentaire). Rien de perdu entre 24, 76B et l'intégration.
+- `C18tN4ImportTempoTest.kt` : identique à l'intégration ; quatre attentes changées par C18T-52 (la chanson entière dure), ni affaibli ni sauté.
+- Rapport : « fichiers: » couvre tout le code des commits propres ; classes et méthodes nommées présentes.
+- Petit : les « corrige: » propres au 76B (150, 167, 182, 344, 380) ne sont que dans `c18t-76b-rapport.md`.
+- Petit : les chiffres « Mesuré » datent d'avant les fusions ; aucun test noté sur la tête fusionnée.
+- Petit : taille de `AppRoot()` non remesurée après fusion (64 277 et 64 413 octets, limite 65 535) ; seule la compilation du pré-vol le prouvera.
 
 Verdict : 0 bloquant, 0 grave

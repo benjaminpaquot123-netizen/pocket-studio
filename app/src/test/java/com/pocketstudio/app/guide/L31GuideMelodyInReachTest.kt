@@ -66,7 +66,11 @@ class L31GuideMelodyInReachTest : HumanTester("l31-guide-melody") {
         if (node("guide_panel") == null) tap("guide_bar")
         // The real Techno song opens on « Ton morceau est prêt ! », which names no button: its first choice leads to the melody's sound.
         waitFor("the ready card") { node("guide_option_drop") != null }
-        repeat(6) { if (!shownWhole(node("guide_option_drop")!!) && centerOf("guide_card_below") != null) tap("guide_card_below") }
+        repeat(6) {
+            val more = listOf("guide_card_below", "guide_more_below").firstOrNull { centerOf(it) != null }
+            if (node("guide_option_drop")?.let(::shownWhole) == false && more != null) tap(more)
+        }
+        assertTrue("the first choice not in view\n" + screenLines().joinToString("\n"), node("guide_option_drop")?.let(::shownWhole) == true)
         tap("guide_option_drop")
         waitFor("the sound card") { node("guide_card_start.sound") != null }
         waitFor("a card naming a button") { opened() != null }
@@ -74,7 +78,8 @@ class L31GuideMelodyInReachTest : HumanTester("l31-guide-melody") {
         val m = ApplicationProvider.getApplicationContext<android.app.Application>().resources.displayMetrics
         val target = opened()
         assertNotNull("no named button\n" + screenLines().joinToString("\n"), target)
-        val b = BenchWindows.drawnBounds(target!!, m)
+        assertTrue("the card does not name the melody's sound", target!!.config[androidx.compose.ui.semantics.SemanticsProperties.TestTag] == "guide_open_melody")
+        val b = BenchWindows.drawnBounds(target, m)
         val floor = node("guide_more_below")?.let { BenchWindows.drawnBounds(it, m).top }
             ?: BenchWindows.drawnBounds(node("guide_panel")!!, m).bottom
         assertTrue(

@@ -79,17 +79,36 @@ T18-14 garde un moyen déjà avoué, `TutoController.kt:1175`.
 
 ## 6. Juge
 - Avec le résumé du self-test : intégration 1188. Sans (colonne du § 1) : intégration 1189, soit un de plus partout.
-- À la tête de FIL, 1216 = 1189 + 17 traces de portail (soldées par `traces`) + 2 (couple du § 2) + 8 (lots).
+- Avant les preuves, au bout des 18 entrées : 1217 = 1189 + 18 traces de portail (soldées par `traces`) + 2 (couple du § 2) + 8 (lots).
 - Les 8 : `023542df0a`, `bc4c591e3c`, `620bf2f09c` rouges ; `8e815507f6`, `32411faf26`, `b46abf3acd`, `c9093bdf83`, `5f7a6ca84a` verts.
-- Payables directement : `8e815507f6` (ferme aussi `620bf2f09c`) et `5f7a6ca84a`, soit 3. Les 7 autres sont **compensés, pas payés** : de vieilles
-  dettes de l'intégration, vraiment rejouées, comme au 53.
+- **Payés directement, 3** : `8e815507f6` (ferme aussi `620bf2f09c`) et `5f7a6ca84a`.
+- **Compensés, pas payés, 7** : de vieilles dettes de l'intégration, vraiment rejouées : `2a03e0a4fa`, `b767b1ca1f`, `5e4309a7cf` (2 chacune), `19cd164954` (1).
+- `f0ff96f95f` : rouge vraiment constaté, preuve rangée, mais le juge ne la compte pas : son vert change aussi un outil commun d'un fichier de test. Rien forcé.
+- `42655fb61a` rejoué, non rangé : l'échec du parent (« the Guide never came », 31 s) ne se distingue pas d'un délai.
+- Relecture neuve des preuves : `docs/audits/ultra/paquet-54-preuves-relecture.md`, 0 bloquant, 0 grave (sorties lues, tests non rejoués).
+- **Mesuré sur `a6322802d5` : 1207, soit 1189 une fois les 18 traces posées : le juge ne monte pas.** Calculé ainsi, à remesurer après `traces`.
 
-## 7. Pré-vol
-- `filtres` sur `dfaa0e6613` : **ROUGE**, 86 classes, 1 test : `T1816LayersBackTest#backInTheSoundsShowsTheLayers`, « the sounds are still there » (ligne 90).
+## 7. Pré-vol (dépistage : la réparation de T18-17 périmera ces tampons)
+| Morceau | Tête | Résultat |
+|---|---|---|
+| `filtres` | `dfaa0e6613` | **ROUGE**, 86 classes, 1 test |
+| `prevol-classes` | `382e2ec8b2` | vert, 1285 s |
+| `prevol-garde` | `382e2ec8b2` | vert, 1185 s |
+| `prevol-modele` | `382e2ec8b2` | vert, 326 s |
+| `rejeux-1`, `traces`, `prevol-controles` | | **pas joués** (les deux derniers exigent `filtres` vert ou la tête finale) |
+
+- Les trois classes à 200 % demandées par la fiche ont joué dans `prevol-classes`.
+- Le rouge : `T1816LayersBackTest#backInTheSoundsShowsTheLayers`, « the sounds are still there » (ligne 90).
 - Fautif mesuré : T18-17, V1-104, `SoundShelfBrowser.kt:450`. Ce navigateur sert aussi aux sons d'une couche (`TrackSheet.kt`, `layer_picker`) : Retour y
   remonte aux familles au lieu de rendre les couches (V2-096, T18-16). Ligne d'avant remise en atelier jetable : ce test vert, mais
   `T1817BrowserTest#backFromAPackOpenedByItselfShowsTheFoldersAgain` rouge. Correction d'appli : remontée au chef, rien de corrigé ici.
 - Le train ne l'avait pas vu : T18-17 n'en faisait pas partie.
+- Décision du chef : pas de décrochage. L'équipe de T18-17 répare dans `eq/t18-17` (elle fusionne la tête du paquet, remontée d'office limitée à la
+  bibliothèque, les deux tests verts), puis la zone rentre par la même porte.
 
 ## 8. Ce qui n'est pas vert
-`filtres` rouge (§ 7) ; les autres morceaux pas joués ; preuves pas toutes rejouées ni relues ; traces pas posées ; pas de CI.
+`filtres` rouge (§ 7) ; `rejeux-1`, `traces` et `prevol-controles` pas joués ; les 18 traces pas posées ; pas de CI ; captures périmées pas comptées.
+
+## 9. Reprise
+Au réveil avec le sha « fini » de T18-17 : le vérifier, `porte-paquet.sh --large eq/paquet-54 t18 17`, les sept morceaux sur la tête finale (sans `nohup`),
+push, une seule CI complète, attente, verdict.

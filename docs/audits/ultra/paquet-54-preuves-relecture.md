@@ -29,4 +29,21 @@ rouge constaté : b767b1ca1fc27f0d878ea4fb07fd7bfd04388a8d : rejoué sur 4e1926d
 rouge constaté : 5e4309a7cff390caecd5affb984bbbab5e6c40b6 : rejoué sur 669b9c58554139a769f93470f08f974f364d326d : la première partie, rendue indépendante puis déplacée en second, ne reconnaît plus son roulement (« its fill is no longer known », ligne 83) ; vert quand la règle suit l'ordre des scènes et non la place dans le morceau
 rouge constaté : f0ff96f95f6623f40368f5eff763ecb1fe8f5bd4 : rejoué sur 965266f7b269121cb3ffa005b7d510898b9a61ad : un pad vidé en 3 temps rejoue un coup au retour en 4 temps (« expected:<[]> but was:<[13]> », ligne 154) ; vert quand vider le pad efface aussi les coups mis de côté par le changement de mesure
 
+## Septième preuve
+relu : a6322802d50c68254da7e063165da6483217bcad
+
+Même méthode : les sorties déposées et le code des deux commits sont lus, rien n'est rejoué.
+
+- **Commit** : un seul parent, celui de `rouge.txt` ; un seul fichier changé, `SynthScreen.kt` (appli) ; il est dans l'histoire de la tête relue.
+- **Test** : `RepT17MixKeepTest#myFirstNoteMovesNoKeyInBigText` existe au parent et au vert, sans `@Ignore`, fichier identique (même empreinte git).
+- **XML** : au parent, 5 tests joués, lui seul échoue, sur son assertion de la ligne 53 ; dans `vert.xml`, les 5 passent, aucun sauté. Rouge à 16:56:42Z, vert à 16:57:42Z le 2026-12-30, après le commit vert (2026-12-23) et avant le rangement (17:08Z).
+- **Code** : au parent, seules les grandes lettres du téléphone remontent les touches ; le vert compte aussi la taille de l'interface de l'appli. Cela explique le passage au vert.
+- **Contenu** : ni secret, ni chemin personnel, ni nom de chanson trouvés.
+
+Réserves :
+1. **Léger** : le rouge tombe avant la première note, sur la place de la touche. Il prouve « touches sous les onglets à 130 % » (défaut décrit dans `c18t-10-rapport.md` et `c18t-92-rapport.md`), pas un déplacement des touches, dont parle le titre du commit. Que rien ne bouge à 130 % n'est montré que vert.
+2. **Note** : le commit fait aussi compter ensemble les lettres du téléphone et la taille de l'appli, et ignore une taille sous 100 % ; ce test ne joue que 130 % avec les lettres normales du téléphone.
+
+rouge constaté : 19cd164954a598eeed6567780b5bd23e25537b37 : rejoué sur 2d7a7ad01ce6b6638be2c2e6a0d4d4651a754d46 : à 130 % (taille de l'appli), la première touche du clavier n'a pas 48 dp visibles au-dessus des onglets (« key_60 is on screen, above the tabs », ligne 53) ; vert quand la taille de l'interface compte comme les grandes lettres du téléphone
+
 Verdict : 0 bloquant, 0 grave

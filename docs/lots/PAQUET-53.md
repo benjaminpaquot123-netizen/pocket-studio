@@ -270,3 +270,33 @@ Rejeux sur le même code, atelier à part, une seule JVM :
 - Correction proposée, essayée en atelier jetable, non commitée : `AppRootTracks.kt`, `val kept = if (keepsNotePlace && !lying && LocalDensity.current.fontScale <= 1.3f) …`. À 200 % la liste revient à 120 dp au repos ; rien ne change à 100 et 130 %. `C18t92SongTabNameTest` 8/8, `Cma89RecordStaysPutTest`, `RythmeHeaderBigTextTest` verts.
 - Prix de cette correction : au-dessus de 130 %, la note pousse à nouveau la page quand la musique part (70 dp à 200 %, et la liste tombe à 50 dp). CMA-89 n'est alors tenu que jusqu'à 130 %.
 - `C18t92SongTabNameTest` est absente de `scripts/bench/garde-classes.txt` : à y entrer avec la réparation.
+
+### Le juge : +20 trié, neuf preuves « rouge constaté » (2026-12-30)
+
+- Ligne de la porte, morceau `traces` : la première « 24: judge: 1214 écarts (previous portal trace: 1225, docs/audits/ultra/portail/2026-12-25-t18-01) », la dernière « etage-1b: judge: 1214 écarts (previous portal trace: 1215, docs/audits/ultra/portail/2026-12-30-rep-etage-1) ». `PS_JUGE_BOOST` n'était pas posé (absent de l'environnement et de la commande ; aucun « boost » dans le journal du morceau).
+- **Compte** : intégration 1194, paquet 1214, **paquet avec ces preuves 1202**, soit encore **+8**. Compté dans un atelier jetable sur `c918cc9511` plus les neuf dossiers, avec le résumé de self-test du paquet (accepté). Les preuves sont sur `eq/paquet-53`, pas sur `eq/paquet-53b` : il faut les y porter pour qu'elles comptent.
+- Chaque preuve : test joué sur le parent du vert (rouge), puis sur le vert (vert), `--rerun`, XML bruts de Gradle.
+
+| Vert | Parent | Test vu rouge puis vert |
+|---|---|---|
+| `00fe5228b8` | `4c203dbcc7` | `T1802AssistantTest#foldingAFamilyStopsTheExcerptAndTheOneBeingPrepared` (ferme aussi le rouge `4c203dbcc7`) |
+| `439bd26208` | `4dbf3b945c` | `Tour11NoTechWordTest#theseScreensSayMorceauAndPartager` |
+| `701ef2c5b9` | `003d5be13f` | `WorkshopLostSaysTest#aBrokenListTakenBackFromItsBackupIsSaidSoWithItsPieces` |
+| `76e4201ac4` | `6c231bb05d` | `T1805MixTest#v2_073_theSimpleMixSaysTheVibesAreInPro` (les preuves T18-05 ferment aussi le rouge `dc637b96a9`) |
+| `6d49b6c736` | `76e4201ac4` | `T1805MixTest#v2_127_aDoubleTouchBesideALoopPointTakesItAway` |
+| `3e1092086f` | `6d49b6c736` | `T1805MixTest#v2_074_theLastPlaceTakenThePickerNamesTheFirstFreeOne` |
+| `9951fed0cf` | `3e1092086f` | `T1805MixTest#v2_029_thePadsSentenceSaysToStartFromTheDot` |
+| `1bb74ab6f9` | `aae8d11cba` | `Coquille3SeatTest#p1_theZoomChosenAfterNotesStaysWhenTheGridComesBack` |
+| `6d55bbaaca` | `9951fed0cf` | `F58HindiSimpleTest#hindiSimpleModeSaysTheseWordsInEverydayHindi` |
+
+Restent dix lignes neuves, **non payables** par cette preuve :
+
+- `4bf5114982`, `4dbf3b945c`, `b77d711e49`, `cabc5d9fa1` : ne changent aucun fichier de l'appli, le juge exige une correction de code.
+- `6c231bb05d` : change `T1805MixInSightTest` hors des fonctions @Test simples, ce que la règle refuse quel que soit le test nommé.
+- `953c6d68da` et les rouges `9b7bb765de`, `5218ce96c8` qu'il devait fermer : ni son parent `d47f1a3ca8` ni lui ne compilent (`PianoRoll.kt:553`, `:561`, `:641`), aucun test ne peut y tourner.
+- `aae8d11cba` : son parent `953c6d68da` ne compile pas.
+- `8c5937aac5` (rouge) : son vert `15c8194256` ferme déjà le vieux rouge `c3a7589ba7`, même défaut ; un vert qui a fermé un rouge n'a pas sa preuve lue. Rejoué quand même (rouge sur `a073784b60`, vert sur `15c8194256`), preuve sans effet, donc non gardée.
+
+Calcul : 10 neuves, moins 2 anciennes fermées (`c3a7589ba7`, `70ed951d2c`) = +8. `70ed951d2c` (hindi, SEA-29) se ferme par contrecoup : la preuve de `6d55bbaaca` nomme le test que ce vieux rouge avait ajouté. Ce n'est pas une réparation nouvelle de ce vieux défaut, dont le vert est `92cf88c658`.
+
+À l'entrée, la relecture neuve doit écrire elle-même une ligne « rouge constaté : … » pour chacun des neuf verts (`docs/AIDE-FUSIONS-TESTS.md`, l. 56).

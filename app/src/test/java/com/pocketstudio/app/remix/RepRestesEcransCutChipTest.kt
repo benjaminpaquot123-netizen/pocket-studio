@@ -69,7 +69,8 @@ class RepRestesEcransCutChipTest {
         val said = box("cut_said")
         val chip = box("scroll_hint")
         assertFalse("the message $said covers « ↓ N autres » $chip", said.overlaps(chip))
-        assertEquals("« ↓ N autres » moved", chipBefore, chip)
+        // Its number may change with the cut (« ↓ 16 autres »), and its left edge with it: its place at the right does not.
+        assertEquals("« ↓ N autres » moved", listOf(chipBefore.top, chipBefore.right, chipBefore.bottom), listOf(chip.top, chip.right, chip.bottom))
         val frame = box("frame")
         assertTrue("the message $said is out of the screen $frame", said.left >= frame.left && said.right <= frame.right && said.top >= frame.top && said.bottom <= frame.bottom)
         assertEquals("something moved as the message came", before, tools.filter(::there).associateWith(::box))

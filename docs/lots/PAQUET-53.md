@@ -319,7 +319,7 @@ La porte a d'abord refusé deux fois (`AppRootTracks.kt` aussi touché par `eq/r
 
 Avant les preuves (`c918cc9511`) : 1234 avec un résumé refusé, qui ajoute 20 écarts, soit 1214.
 
-**Pré-vol : sept verts** (code `20bfb7e5c505`) : rejeux-1 2561 s, filtres 1476 s, prevol-garde 1069 s, prevol-modele 372 s, prevol-classes 1056 s, traces 95 s, prevol-controles 534 s sur `4521c664f5`. `C18t92SongTabNameTest` jouée : 8 tests, 0 rouge, 0 sauté.
+**Pré-vol : sept verts** (code `20bfb7e5c505`) : rejeux-1 2561 s, filtres 1476 s, prevol-garde 1061 s, prevol-modele 365 s, prevol-classes 1056 s, traces 95 s, prevol-controles 534 s sur `4521c664f5`. `C18t92SongTabNameTest` jouée : 8 tests, 0 rouge, 0 sauté.
 
 `prevol-controles` a d'abord été rouge (`test_porte_large.py`, `Sentence2.test_traces_stopped_by_the_keyboard_or_a_closed_terminal_start_again_alone`, « 0 != 129 »). Cause : le lancement avec `nohup`, qui fait ignorer le signal HUP que ce test envoie. Prouvé côte à côte sur le même code : vert sans `nohup`, rouge avec. Rejoué en entier sans `nohup` : vert. Ne jamais lancer un morceau avec `nohup`.
 

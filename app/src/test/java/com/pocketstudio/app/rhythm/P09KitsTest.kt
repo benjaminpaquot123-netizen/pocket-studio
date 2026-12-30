@@ -202,6 +202,97 @@ class P09KitsTest {
         assertTrue("said: ${vm.notice.value}", vm.notice.value.orEmpty().startsWith("Plus de place"))
     }
 
+    /** C18-rythme-424: « J'importe un son long : le nombre de mesures annoncé est le vrai. » In 5/4 a loop holds 51 bars. */
+    @Test
+    fun theBarsSaidAreTheLongestLoops() {
+        val vm = open(Project(tempoBpm = 200.0, beatsPerBar = 5).addAudioTrack()!!)
+        vm.importAudio(vm.project.value.audioTracks[0].id, soundFile(80.0))
+        waitUntil("the file never landed: ${vm.sampleTask.value}") { vm.project.value.audioTracks[0].clip != null }
+        val bars = vm.project.value.audioTracks[0].clip!!.loopSteps / vm.project.value.stepsPerBar
+        assertEquals("control: the loop's own bars", 51, bars)
+        val said = vm.notice.value.orEmpty()
+        assertTrue("said: $said", "51" in said && "64" !in said)
+    }
+
+    /** C18-rythme-98: « Un seul ↶ enlève le son et la piste audio créée pour lui. » */
+    @Test
+    fun oneUndoTakesTheSoundAndTheTrackMadeForIt() {
+        val vm = open(Project())
+        vm.placeOnAudioTrack(tone(), "Vent")
+        waitUntil("the sound was never placed") { vm.project.value.audioTracks.any { it.clip?.name == "Vent" } }
+        vm.undo()
+        assertEquals("audio tracks left", 0, vm.project.value.audioTracks.size)
+    }
+
+    /** The user's own change while the sound arrives keeps its own step. */
+    @Test
+    fun aChangeWhileTheSoundArrivesKeepsItsOwnStep() {
+        val vm = open(Project())
+        sink.gate = CountDownLatch(1)
+        vm.placeOnAudioTrack(tone(), "Vent")
+        waitUntil("the sound never came to the engine") { sink.held }
+        vm.selectPad(0)
+        vm.toggleStep(2)
+        sink.gate!!.countDown()
+        waitUntil("the sound was never placed") { vm.project.value.audioTracks.any { it.clip?.name == "Vent" } }
+        vm.undo()
+        assertEquals("audio tracks left", 0, vm.project.value.audioTracks.size)
+        assertEquals("the hit put meanwhile", 1, vm.project.value.drums.lanes[0].hits.size)
+    }
+
+    /** S-88-1: « Un fichier de presque deux minutes, pris en entier, n'est pas dit trop long. » */
+    @Test
+    fun aFileOfAlmostTwoMinutesIsNotSaidTooLong() {
+        assertTrue("control: cut at two minutes", isFileCut(Pcm(FloatArray(120 * 8_000), 1, 8_000)))
+        val vm = open(Project())
+        vm.selectPad(0)
+        vm.importSample(soundFile(119.7))
+        waitUntil("never landed: ${vm.sampleTask.value}") { vm.project.value.drums.lanes[0].sample != null && vm.sampleTask.value !is SampleTask.Busy }
+        assertFalse("said: ${vm.notice.value}", "seul le début" in vm.notice.value.orEmpty())
+    }
+
+    /** The same on an audio track, which holds five minutes. */
+    @Test
+    fun aFileOfAlmostFiveMinutesIsNotSaidTooLongOnATrack() {
+        val vm = open(Project().addAudioTrack()!!)
+        vm.importAudio(vm.project.value.audioTracks[0].id, soundFile(299.7))
+        waitUntil("never landed: ${vm.sampleTask.value}") { vm.project.value.audioTracks[0].clip != null }
+        assertFalse("said: ${vm.notice.value}", "seul le début" in vm.notice.value.orEmpty())
+    }
+
+    /** S-91-8: « Je remplace le fichier d'un clip de boucle ou de scène : son volume, ses fondus et sa scène restent. » */
+    @Test
+    fun aFileInPlaceOfALoopKeepsItsSettings() {
+        val two = Project(scenes = listOf(Scene("A", DrumPattern()), Scene("B", DrumPattern())), scene = 0)
+        for (old in listOf(clip.copy(scene = 1, start = 16, once = true), clip)) {
+            val vm = open(withClip(old.copy(gain = 0.4f, fadeIn = 0.2f, fadeOut = 0.3f), two), "a.wav")
+            vm.importAudio(vm.project.value.audioTracks[0].id, soundFile(1.0))
+            waitUntil("the file never landed: ${vm.sampleTask.value}") { vm.project.value.audioTracks[0].clip?.file != "a.wav" }
+            val now = vm.project.value.audioTracks[0].clip!!
+            assertEquals("gain, fades", listOf(0.4f, 0.2f, 0.3f), listOf(now.gain, now.fadeIn, now.fadeOut))
+            assertEquals("scene, start, once", listOf(old.scene, old.start, old.once), listOf(now.scene, now.start, now.once))
+        }
+    }
+
+    /** S-91-12: « Je déplace ou règle un clip pendant qu'un son arrive : mon réglage reste. » */
+    @Test
+    fun aSettingMadeWhileTheFileArrivesStays() {
+        val song = Project(song = List(4) { com.pocketstudio.model.SongPart(0) })
+        val vm = open(withClip(clip.copy(song = true, start = 16), song), "a.wav")
+        val id = vm.project.value.audioTracks[0].id
+        sink.gate = CountDownLatch(1)
+        vm.importAudio(id, soundFile(1.0))
+        waitUntil("the sound never came to the engine") { sink.held }
+        vm.setAudioGain(id, 0.3f)
+        vm.setAudioStart(id, 3)
+        val moved = vm.project.value.audioTracks[0].clip!!.start
+        assertTrue("control: moved", moved != 16)
+        sink.gate!!.countDown()
+        waitUntil("the file never landed: ${vm.sampleTask.value}") { vm.project.value.audioTracks[0].clip?.file != "a.wav" }
+        val now = vm.project.value.audioTracks[0].clip!!
+        assertEquals("gain, start", 0.3f to moved, now.gain to now.start)
+    }
+
     private companion object {
         const val MARK = "P-09"
 

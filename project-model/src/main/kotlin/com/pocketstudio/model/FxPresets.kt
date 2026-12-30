@@ -231,3 +231,55 @@ fun Channel.matchingFx(): FxPreset? {
         made.inserts == clean.inserts.map { it.copy(scenes = null) } && made.sends == clean.sends && made.macros == clean.macros
     }
 }
+
+/** How many quick controls (macros) this strip has away from rest: each one changes the sound, as an effect does. */
+fun Channel.movedMacros(): Int =
+    Macros.sanitized(macros).withIndex().count { (i, v) -> kotlin.math.abs(v - Macros.DEFAULTS[i]) > 0.01f }
+
+/** P-02 (V2-216, V2-248): what acts on this strip, the one count its badge and its sheet both say. */
+fun Channel.activeFx(): Int = inserts.count { it.effect != EffectType.NONE } + movedMacros()
+
+/** Settings moved at most for an ambience to be still that one, touched up. */
+private const val RETOUCHED_MOST = 3
+
+/**
+ * P-02 (V2-381): the ambience this strip's effects were made from, a few settings moved since; null when it is an exact
+ * one ([matchingFx]) or none at all. An ambience is known by the settings it moves away from rest: a chain put by hand,
+ * at its effects' own defaults, takes no ambience's name. [last]: the ambience the screen last saw here, kept as long as
+ * one of its settings is left, however many moved.
+ */
+fun Channel.retouchedFx(last: FxPreset? = null): FxPreset? {
+    if (matchingFx() != null) return null
+    val clean = sanitized()
+    if (last != null && last.id != FxPresets.NONE.id && FxLikeness.of(clean, last).kept > 0) return last
+    return FxPresets.ALL.map { it to FxLikeness.of(clean, it) }
+        .filter { (_, l) -> l.kept > l.moved && l.moved <= RETOUCHED_MOST }
+        .minWithOrNull(compareBy({ it.second.moved }, { it.second.distance }))?.first
+}
+
+/** An ambience beside a strip: its own settings (away from rest) still [kept], those [moved], and by how much in all. */
+private class FxLikeness(val kept: Int, val moved: Int, val distance: Float) {
+    companion object {
+        fun of(clean: Channel, preset: FxPreset): FxLikeness {
+            val made = clean.withFx(preset)
+            var kept = 0
+            var moved = 0
+            var distance = 0f
+            fun compare(asMade: Float, now: Float, rest: Float) {
+                if (asMade != now) { moved++; distance += kotlin.math.abs(asMade - now) } else if (asMade != rest) kept++
+            }
+            made.inserts.zip(clean.inserts).forEach { (a, b) ->
+                when {
+                    a.effect != b.effect -> { moved++; distance += 1f }
+                    a.effect != EffectType.NONE -> {
+                        a.effect.params.indices.forEach { k -> compare(a.params[k], b.params[k], a.effect.defaults[k]) }
+                        if (a.bypass != b.bypass) { moved++; distance += 1f }
+                    }
+                }
+            }
+            made.sends.zip(clean.sends).forEach { (a, b) -> compare(a, b, 0f) }
+            made.macros.zip(clean.macros).forEachIndexed { m, (a, b) -> compare(a, b, Macros.DEFAULTS[m]) }
+            return FxLikeness(kept, moved, distance)
+        }
+    }
+}

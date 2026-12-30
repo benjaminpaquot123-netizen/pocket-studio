@@ -1,0 +1,17 @@
+{
+  "Ses crêtes sont déjà trop hautes pour monter jusqu'à la cible.": "Puncaknya sudah terlalu tinggi untuk naik sampai target.",
+  "Pour t'en approcher : baisse un peu les graves, puis refais le fichier.": "Supaya lebih dekat: turunkan sedikit nada rendahnya, lalu buat ulang berkasnya.",
+  "Le M4A est un peu baissé pour ne pas grésiller : choisis WAV pour t'approcher de la cible.": "M4A sedikit dikecilkan supaya tidak berderak: pilih WAV untuk lebih dekat ke target.",
+  "Le mix est trop doux pour atteindre la cible : monte le volume général, puis refais le fichier.": "Mix terlalu pelan untuk mencapai target: naikkan volume master, lalu buat ulang berkasnya.",
+  "Volume visé : %1$s, %2$s": "Target loudness: %1$s, %2$s",
+  "Après la dernière mesure, le fichier laisse le son s'éteindre : 10 s de plus au maximum.": "Setelah birama terakhir, berkas membiarkan suaranya menghilang: paling lama tambah 10 dtk.",
+  "Le fondu baisse le son à la fin : la boucle ne s'enchaînera pas. Pour qu'elle tourne, choisis « Aucun ».": "Fade-out mengecilkan suara di akhir: loop tidak akan menyambung. Supaya berputar mulus, pilih “Tidak ada”.",
+  "Piste par piste, il n'y a pas de fondu de fin.": "Trek demi trek tidak punya fade-out.",
+  "Le rapport mesure le morceau entier : il n'y en a pas piste par piste.": "Laporan mengukur seluruh lagu: tidak ada laporan trek demi trek.",
+  "Créer le fichier des mesures %1$d à %2$d": "Buat berkas birama %1$d sampai %2$d",
+  "Créer le fichier de la mesure %d": "Buat berkas birama %d",
+  "Créer le fichier de la partie %d": "Buat berkas bagian %d",
+  "Un appel ou une autre appli utilise le son : réessaie après.": "Ada panggilan atau aplikasi lain yang memakai suara: coba lagi nanti.",
+  "Ce fichier n'est plus sur le téléphone.": "Berkas ini sudah tidak ada di ponsel.",
+  "Pour t'en approcher : baisse un peu les graves.": "Supaya lebih dekat: turunkan sedikit nada rendahnya."
+}

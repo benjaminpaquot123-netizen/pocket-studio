@@ -6,6 +6,7 @@ import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Note
 import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.model.sceneTitle
 import com.pocketstudio.model.track
 import kotlinx.coroutines.launch
@@ -48,9 +49,13 @@ internal fun RhythmViewModel.refusedFull(added: List<Note>): Boolean {
     val p = project.value
     if (com.pocketstudio.model.Freeze.isFrozen(p, track) || p.track(track).notes.hasRoomFor(added)) return false
     if (_recording.value) takeDropped { "clip full: ${added.size} notes not added" }
-    else _notice.value = tr("La boucle est pleine (%d notes) : efface des notes pour en ajouter.", NoteClip.MAX_NOTES)
+    else _notice.value = fullLoopSaid()
     return true
 }
+
+/** The loop holds no more notes: its limit, through the plural rule as every count. */
+internal fun fullLoopSaid(): String =
+    tr("La boucle est pleine (%s) : efface des notes pour en ajouter.", trCount(NoteClip.MAX_NOTES, "1 note", "%d notes"))
 
 internal fun RhythmViewModel.removeNoteBody(note: Note) = editNotes { it.remove(note) }
 

@@ -1,5 +1,6 @@
 package com.pocketstudio.app.remix
 
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -69,7 +70,8 @@ class RetouchAsksTest {
         compose.onNodeWithTag("cut_span_update").assertDoesNotExist()
 
         compose.runOnIdle { assertTrue(model.setSpanEdge(end = true, at = 5 * BAR)) }
-        compose.onNodeWithTag("cut_span_update").performScrollTo().assertTextContains("Mettre à jour aussi", substring = true)
+        // V2-046 (replaces the scroll to the button): « Je change un bout déjà posé : « Mettre à jour aussi » est visible sans défiler. »
+        compose.onNodeWithTag("cut_span_update").assertIsDisplayed().assertTextContains("Mettre à jour aussi", substring = true)
         // The song's track cannot be changed in place: said, not hidden.
         compose.onNodeWithTag("cut_span_uses").assertTextContains("Refrain garde l'ancien", substring = true)
         assertTrue("nothing sent before the ask", board.sent.isEmpty())

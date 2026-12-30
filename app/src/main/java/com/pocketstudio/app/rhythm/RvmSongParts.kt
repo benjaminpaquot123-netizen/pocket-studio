@@ -9,12 +9,18 @@ import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.audioPlays
 import com.pocketstudio.model.copySceneWithVoicesTo
 import com.pocketstudio.model.duplicateSongPart
+import com.pocketstudio.model.duplicateSongParts
 import com.pocketstudio.model.firstEmptyScene
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.sceneSteps
 import com.pocketstudio.model.sceneTitle
 import com.pocketstudio.model.insertSongPart
+import com.pocketstudio.model.insertSongPartLike
 import com.pocketstudio.model.moveSongPart
+import com.pocketstudio.model.partBars
+import com.pocketstudio.model.partCutAt
+import com.pocketstudio.model.partCutBars
+import com.pocketstudio.model.partPieces
 import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.removeSongPart
 import com.pocketstudio.model.renameScene
@@ -24,6 +30,7 @@ import com.pocketstudio.model.songIndexAfterMove
 import com.pocketstudio.model.songIndexAfterRemoval
 import com.pocketstudio.model.splitSongPart
 import com.pocketstudio.model.switchScene
+import com.pocketstudio.model.withPartBars
 import com.pocketstudio.model.withSongRepeats
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -39,7 +46,7 @@ import kotlin.math.ceil
 internal fun RhythmViewModel.addSongPartBody(scene: Int) {
     val p = project.value
     val sungFirst = p.scene.takeIf { p.song.isEmpty() && it != scene && p.voicePasses(it) > 0 }
-    val passes = p.voicePasses(scene)
+    val passes = p.newPartPasses(scene)
     if (sungFirst == null) insertSongPart(p.songEndPlace(), scene)
     else insertParts(p.songEndPlace()) { q, at ->
         val first = q.withPasses(at, sungFirst, q.voicePasses(sungFirst))
@@ -57,6 +64,22 @@ private fun Project.voicePasses(scene: Int): Int {
     } ?: 0
 }
 
+/**
+ * Passes a new part on scene [scene] takes: those its voices need, else (V2-079) those that let the longest loop of its
+ * own be heard once whole. A scene the song has already is set as its first part is ([withPasses]), not by its loops.
+ */
+private fun Project.newPartPasses(scene: Int): Int {
+    val sung = voicePasses(scene)
+    if (sung > 0 || song.any { it.scene == scene }) return sung
+    val steps = sceneSteps(scene).coerceAtLeast(1)
+    val loop = audioTracks.mapNotNull { t -> t.clip?.takeIf { !it.once && !it.song && it.scene == scene }?.loopSteps }.maxOrNull() ?: 0
+    return if (loop <= steps) 0 else (loop + steps - 1) / steps
+}
+
+/** V2-079: scene [scene] at place [at], one part that lasts as long as what it loops or sings ([newPartPasses]). */
+private fun Project.insertAsLongAsItsLoops(at: Int, scene: Int): Project =
+    insertSongPart(at, scene).let { if (it.song == song) it else it.withPartBars(at, newPartPasses(scene).coerceAtLeast(1) * (sceneSteps(scene) / stepsPerBar).coerceAtLeast(1)) }
+
 /** The song plays audio track [id] for [need] steps without a cut: in one part, or in parts that carry it on. */
 private fun Project.hearsWhole(id: Int, need: Double): Boolean {
     var heard = 0
@@ -67,19 +90,29 @@ private fun Project.hearsWhole(id: Int, need: Double): Boolean {
     }
 }
 
-/** Scene [scene] at place [at], played [passes] times (once at least); past a part's longest, the next ones carry the voices on. */
-private fun Project.withPasses(at: Int, scene: Int, passes: Int): Project {
+/** Scene [scene] at place [at], played [asked] times (once at least; 0: as its first part in the song); past a part's longest, the next ones carry the voices on. V2-055: set as that first part whatever [asked], and never shorter than it. */
+private fun Project.withPasses(at: Int, scene: Int, asked: Int): Project {
+    // V2-055: a part the song has already comes back as its first one is set; its voice heard whole there needs no more than a pass.
+    val like = song.indexOfFirst { it.scene == scene }
+    val voices = audioTracks.filter { t -> t.clip?.let { it.once && !it.song && it.belongsTo(scene) } == true }.map { SongPart.audio(it.id) }.toSet()
+    if (like >= 0 && asked == 0) return insertSongPartLike(at, like, length = voices.isEmpty())
     val bars = (sceneSteps(scene) / stepsPerBar).coerceAtLeast(1)
+    val passes = if (like < 0) asked else maxOf(asked, (partCutBars(like) + bars - 1) / bars)
+    // Beside a first one longer than sixteen passes: in one part, as that one is.
+    val most = if (like >= 0 && partCutAt(like).maxOf { partBars(it) } > SongPart.MAX_REPEATS * bars) SongPart.MAX_BARS / bars else SongPart.MAX_REPEATS
     var p = this
     var done = 0
     while (done < passes.coerceAtLeast(1)) {
         val place = at + p.song.size - song.size
-        val next = p.insertSongPart(place, scene)
+        // The voice cut or silent in the first one is heard whole here: only its own settings go.
+        val next = if (like < 0) p.insertSongPart(place, scene)
+        else p.insertSongPartLike(place, if (at <= like) like + place - at else like, length = false)
+            .let { q -> if (q.song == p.song) q else q.copy(song = q.song.mapIndexed { i, part -> if (i == place) part.copy(muted = part.muted - voices, play = part.play - voices) else part }) }
         if (next.song == p.song) break  // the song is full
-        val n = (passes - done).coerceIn(1, SongPart.MAX_REPEATS)
-        p = next.withSongRepeats(place, n)
+        val n = (passes - done).coerceIn(1, most.coerceAtLeast(1))
+        p = next.withPartBars(place, n * bars)
         if (done > 0) {
-            val carried = p.audioTracks.filter { t -> t.clip?.let { it.once && !it.song && it.belongsTo(scene) } == true }.associate { SongPart.audio(it.id) to done * bars }
+            val carried = voices.associateWith { done * bars }
             p = p.copy(song = p.song.mapIndexed { i, part -> if (i == place) part.copy(from = part.from + carried) else part })
         }
         done += n
@@ -117,8 +150,8 @@ internal fun RhythmViewModel.newSongPartBody(copy: Boolean, at: Int?) {
     // bare letter), so the part list and the timeline read « C · Pont » and not two « Refrain ».
     val name = if (copy) null else freshPartName(p, target)
     fun made(q: Project): Project = (if (copy) q.copySceneWithVoicesTo(target) else q)
-        .let { r -> if (first != null) r.insertSongPart(0, first) else r }
-        .switchScene(target).insertSongPart(place, target)
+        .let { r -> if (first != null) r.insertAsLongAsItsLoops(0, first) else r }
+        .switchScene(target).insertAsLongAsItsLoops(place, target)
         .let { r -> if (name != null) r.renameScene(target, name) else r }
         .switchScene(q.scene)
     val songOn = !copy && songPlaying()
@@ -157,8 +190,14 @@ internal fun RhythmViewModel.freshPartName(p: Project, target: Int): String {
     return usual.firstOrNull { it !in taken } ?: generateSequence(2) { it + 1 }.map { "Couplet $it" }.first { it !in taken }
 }
 
-/** Scene [scene] at place [at] of the song (one undo step), played once, or as often as its voice needs to be heard whole (V1-028). */
-internal fun RhythmViewModel.insertSongPartBody(at: Int, scene: Int) = insertParts(at) { p, place -> p.withPasses(place, scene, p.voicePasses(scene)) }
+/** Scene [scene] at place [at] of the song (one undo step), played as its first part is (V2-055), once, or as often as its voice or its loop needs to be heard whole (V1-028, V2-079). */
+internal fun RhythmViewModel.insertSongPartBody(at: Int, scene: Int) = insertParts(at) { p, place -> p.withPasses(place, scene, p.newPartPasses(scene)) }
+
+/** V2-033: every piece of the part that piece [index] belongs to, put again after its last one (one undo step). */
+internal fun RhythmViewModel.duplicateWholePartBody(index: Int) {
+    val pieces = project.value.partPieces(index)
+    if (!pieces.isEmpty()) insertParts(pieces.last + 1) { p, _ -> p.duplicateSongParts(pieces) }
+}
 
 /** The parts [insert] puts at place [at] of the song, in one undo step; the export and the play head follow. */
 private fun RhythmViewModel.insertParts(at: Int, insert: (Project, Int) -> Project) {

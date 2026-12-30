@@ -143,7 +143,8 @@ class RepRvmExportTest {
     fun aNameTypedWhenSharingLeavesUndoUnlit() {
         val vm = open()
         // What « Partager » does with a name typed (ShareSheet): the project renamed, then shared under that name.
-        vm.renameProject("Mon tube")
+        // Lot P-03, M-06-6: « Je touche deux fois vite : mon morceau n'est renommé qu'une fois, avec le bon nom. »
+        vm.renameForSharing("Mon tube")
         vm.shareSong(title = "Mon tube")
         assertEquals("Mon tube", vm.project.value.name)
         assertFalse("sharing lights no « Annuler »", vm.session.canUndo.value)
@@ -156,7 +157,7 @@ class RepRvmExportTest {
         val vm = open()
         vm.setTempo(91.0)
         val depth = vm.session.undoDepth
-        vm.renameProject("Mon tube")
+        vm.renameForSharing("Mon tube")  // P-03, M-06-6: as « Partager » does, whatever the time it takes
         vm.shareSong(title = "Mon tube")
         assertEquals(depth, vm.session.undoDepth)
         untilItRenders()

@@ -32,6 +32,8 @@ internal fun RhythmViewModel.resampleSongBody(bars: Int) {
     val busy = tr("Enregistrement du morceau…")
     resampleCancelled = false
     sampleJob(busy, cancellable = true) {
+        // C18-rythme-441: as an export, the instruments in first (no stand-in captured).
+        withContext(Dispatchers.Main) { awaitSoundsLoaded() }
         // A private engine costs tens of milliseconds to build: here, off the main thread (this
         // work runs on IO); described on the main thread, like every other command.
         val job = finishOrRelease(Dispatchers.IO, OfflineExport::close) { OfflineExport() }!!

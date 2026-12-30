@@ -314,24 +314,49 @@ class GuideViewModel(
     private fun markOf(cardId: String): Any = session.project.value.guide.let { g -> g.statusOf(cardId) to g.history.filter { it.card == cardId && !it.reverted }.map { it.id } }
 
     /** Option [optionId] of [cardId] written in the song; the song changed under it: said, never dropped (C18-tuto-06). */
-    private fun write(cardId: String, optionId: String, done: String, after: (suspend () -> Unit)? = null): Job =
-        editing(
+    private fun write(cardId: String, optionId: String, done: String, after: (suspend () -> Unit)? = null): Job {
+        // Worked out with the choice, not after it: said as soon as the song has it.
+        var words = done
+        return editing(
             cardId, "apply:$optionId",
             after = {
                 doneOn = Done("$cardId/$optionId", report, markOf(cardId))
                 after?.invoke()
             },
-            done = done, overtaken = { _notices.tryEmit(changedWords()) },
-        ) { GuideActions.tryApply(it, cardId, optionId, clock()) }
+            done = { words }, overtaken = { _notices.tryEmit(changedWords()) },
+        ) { p ->
+            // V2-386: a step shown still to do takes its choice, even once said done.
+            val shown = GuideActions.cardOf(p, cardId)?.let { com.pocketstudio.model.guide.GuideAnalyzer.asShown(p, it) } ?: p
+            GuideActions.tryApply(shown, cardId, optionId, clock()).let { out ->
+                words = openedWords(out.project, cardId, optionId) ?: done
+                if (out.project === shown) out.copy(project = p) else out
+            }
+        }
+    }
 
     /** Why a choice asked for was not made: the song changed while the Guide listened to it or wrote it. */
     private fun changedWords(): String = tr("Le morceau vient de changer : touche encore une fois ton choix.")
 
+    /** V2-386: what is said when the choice leaves its step to do (a track still away from its place): the same touch again. */
+    private fun openedWords(p: Project, cardId: String, optionId: String): String? {
+        val card = GuideActions.cardOf(p, cardId) ?: return null
+        val option = GuideActions.optionOf(p, card, optionId) ?: return null
+        if (!com.pocketstudio.model.guide.GuideAnalyzer.reopened(p, card)) return null
+        return tr("Les pistes se rapprochent de leur place. Touche encore « %s » pour finir.", option.labelFor(report?.simple ?: false))
+    }
+
     /** What choice [option] is answered with. T17-63: the one named « C'est fait » is not repeated (« C'est fait : C'est fait. »). */
     private fun doneWords(option: com.pocketstudio.model.guide.GuideProposal): String {
-        val label = option.labelFor(report?.simple ?: false)
+        // V2-191: « Plus tard » does nothing to the song: it is put off, not done.
+        if (option.action.type == com.pocketstudio.model.guide.GuideAction.LATER) return tr("Mis de côté : tu y reviendras plus tard.")
+        val label = withTempo(option.labelFor(report?.simple ?: false), session.project.value)
         return if (label == tr("C'est fait")) tr("C'est fait.") else tr("C'est fait : %s.", label)
     }
+
+    /** Audit final, V2-190: the generic parcours says the song's own tempo (« {bpm} » in its texts), on its cards and once done. */
+    private fun withTempo(text: String, p: Project): String =
+        if ("{bpm}" !in text) text
+        else text.replace("{bpm}", if (p.tempoBpm % 1.0 == 0.0) p.tempoBpm.toInt().toString() else com.pocketstudio.model.LoudnessTargets.format(p.tempoBpm))
 
     /** The song's measures are those of the song as it is. */
     private suspend fun measured(): Boolean = withContext(worker) { isFresh(session.project.value) }
@@ -479,12 +504,12 @@ class GuideViewModel(
      * problem it gives is said ([notices]); [onEdited] gets the project from before the step.
      */
     private fun edit(cardId: String, what: String, done: String? = null, transform: (Project) -> GuideOutcome) {
-        editing(cardId, what, done = done, transform = transform)
+        editing(cardId, what, done = done?.let { words -> { words } }, transform = transform)
     }
 
     /** [edit], followed: [after] once the step is written, [overtaken] when another change passed before it (nothing written). */
     private fun editing(
-        cardId: String, what: String, after: (suspend () -> Unit)? = null, done: String? = null, overtaken: () -> Unit = {},
+        cardId: String, what: String, after: (suspend () -> Unit)? = null, done: (() -> String)? = null, overtaken: () -> Unit = {},
         transform: (Project) -> GuideOutcome,
     ): Job =
         scope.launch {
@@ -504,7 +529,7 @@ class GuideViewModel(
             // T17-62: the step passed over for want of anything to change: its problem is said, nothing was done.
             if (out.problem != null) return@launch
             onEdited(now)
-            done?.let(said)
+            done?.let { said(it()) }
             edits++
             after?.invoke()
         }
@@ -525,9 +550,7 @@ class GuideViewModel(
     /** [levels]: the tracks' levels were measured on the song as it is (G4 review: the balance is heard only then). */
     private fun uiOf(r: GuideReport, p: Project, full: GuideReport? = null, now: Long = 0L, levels: Boolean = false): GuideUi {
         val undoable = p.guide.history.filter { !it.reverted }.map { it.card }.toSet()
-        // Audit final: the generic parcours says the song's own tempo (« {bpm} » in its texts).
-        val bpm = if (p.tempoBpm % 1.0 == 0.0) p.tempoBpm.toInt().toString() else com.pocketstudio.model.LoudnessTargets.format(p.tempoBpm)
-        fun said(text: String) = if ("{bpm}" in text) text.replace("{bpm}", bpm) else text
+        fun said(text: String) = withTempo(text, p)
         fun option(card: GuideCard, o: GuideProposal) = GuideOptionUi(
             o.id, said(o.labelFor(r.simple)), said(o.whyFor(r.simple)), o.valueFor(r.simple)?.let { said(it) },
             o.action.spot.takeIf { o.action.type == com.pocketstudio.model.guide.GuideAction.OPEN }, p.guide.refusals.any { it.card == card.id && it.option == o.id },

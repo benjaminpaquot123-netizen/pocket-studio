@@ -1,0 +1,22 @@
+fusion: 49e74868af882904a45bd8655642d50ea1da05ed
+branche: eq/c18t-28b
+tete: f217b1ab565e2eebfbc4b3f12ef23cf950825108
+relecture: docs/audits/ultra/c18t-28b-relecture.md
+relu: 6b76aad4d0015a7bac4b783f437b6dd22d3310de
+filtres: C18t28bEntreeTest C18t28bCalageTest C18t28bTempoLineTest C18t28bCalageRateTest C18t28bAttenteTest C18t28bEnvoiCalageTest C18t28bCaseSuivanteTest
+paquet: 24 41 28b 88 91b 89 83 49 84 54 86
+selftest commun: docs/audits/ultra/portail/2026-12-30-c18t-24
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

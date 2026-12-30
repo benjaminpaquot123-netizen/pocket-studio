@@ -1,49 +1,99 @@
 # Relecture neuve du lot T18-10
 
-relu : 4f9b7972b2da8854c7f229a925f0a6bc7e26625f
+relu : 4a71e2094fda7334da8921d21d68a9c9d7277488
 
-Relecture par lecture du code et calcul à la main. Aucun test lancé.
+Relecture par lecture du code et des papiers du siège de contrôle. Aucun test lancé. Remplace la relecture de 4f9b7972.
 
 ## Constats
+Tête relue : `b6a93aa48243c8df0b6d90c370d7517508ea4b9c`. Base : `5b1bf5b19`. Lecture seule, rien lancé. `PianoRoll.kt` = `app/src/main/java/com/pocketstudio/app/synth/PianoRoll.kt`.
 
-1. **Gêne (calculé)** : `PianoRoll.kt:329-337` et `:647-648`. « Tout voir » ne remonte la page que si les lignes tomberaient sous 5 dp. Avec un mince morceau de grille en vue, il écrase les notes au lieu de remonter la grille. Exemple : accords de 57 à 67 (13 lignes à montrer), 70 dp de grille en vue : lignes d'environ 5,4 dp, la page ne bouge pas. Toutes les notes tiennent, mais elles sont très fines à toucher, et cette hauteur reste quand on fait ensuite défiler la page.
+1. **Gêne** (lu) — `project-model/src/main/kotlin/com/pocketstudio/model/NoteEdits.kt`, `duplicate` : dans une boucle d'une mesure, une phrase de plus d'une demi-mesure vise la mesure 2, qui n'existe pas. Rien n'est copié ; l'appli affiche « Plus de place : allonge la boucle… » (`PianoRoll.kt`, `sayPlace`). Avant, une phrase plus courte que la mesure était copiée en partie. Déclaré dans « Points laissés ».
+2. **Gêne** (lu) — même fonction : la copie d'une phrase à cheval sur deux mesures avance de mesures entières et peut laisser un trou. Déclaré par le lot.
+3. **Gêne** (lu) — `PianoRoll.kt:647-648` : si les notes sont trop étalées pour la bande visible, « Tout voir » reprend l'ancien calcul (hauteur entière de la grille). Pendant le tuto, la page ne remonte pas (`!tutoOn`) : des notes peuvent rester cachées. Déclaré par le lot.
+4. **Détail** (lu) — `T1810RollTest.kt:248-270` : aucun essai de « Tout voir » ni d'ouverture de la grille avec la carte du tuto par-dessus.
+5. **Détail** (lu) — `PianoRoll.kt:430-432` : la longueur est rangée par numéro et nom de piste. Renommer une piste la remet à 1/8 (déclaré).
+6. **Détail** (lu) — papiers du siège : voir plus bas, l'argument « ancien » saute une étape.
 
-2. **Gêne (calculé)** : `PianoRoll.kt:1271` et `:1289`. Notes tout en bas du clavier, page qui coupe le bas de la grille : le défilement de la grille bute à sa fin. Exemple : grille de 380 dp, lignes de 20 dp, 300 dp en vue : la ligne la plus basse visible est 28 ; une basse sur 24 à 27 reste sous le bord au retour, et il faut faire défiler la page. V2-131 est donc fausse dans ce cas limité. `rowToFrame` connaît cette limite, `openTop` non. Le rapport n'en parle pas.
-
-3. **Gêne (calculé)** : `NoteEdits.kt:113-114`. Phrase à cheval sur une barre : des notes du pas 8 au pas 24 (une mesure de long, en 4/4) se copiaient au pas 24 ; elles se copient maintenant au pas 40, avec une mesure vide entre les deux. Le rapport le dit (« laisse un trou »), mais le classe en détail. Aucun test de `T1810DuplicateTest` ne couvre ce cas.
-
-4. **Gêne (lu)** : `PianoRoll.kt:555`, `NoteEdits.kt:115`. Boucle d'une seule mesure (la longueur par défaut selon le commentaire de `PianoRoll.kt:652`) : « Dupliquer » ne pose rien, l'appli dit d'allonger la boucle, puis il faut recommencer. « Coller », lui, allonge la boucle tout seul. Le rapport le dit.
-
-5. **Détail (lu)** : `PianoRoll.kt:660-675`. Le second cadrage n'est pas coupé pendant un tuto ; seule la remontée de la page l'est (`:648`). Le « Jamais pendant un tuto » du rapport n'est vrai que pour la page. Ce second contrôle mesure aussi `clipNow.notes` sans les notes en pointillés.
-
-6. **Détail (calculé)** : `PianoRoll.kt:646`. Le plancher de 5 dp peut être arrondi vers le haut : sur un écran à 1,5 pixel par dp, 7,5 devient 8 pixels. Avec des notes très écartées (environ 60 lignes ou plus), la plus basse peut être rognée. Le rapport prévient déjà pour les notes très écartées.
-
-7. **Détail (lu)** : `PianoRoll.kt:551-559`. La mesure choisie par son numéro reste en mémoire. Si elle n'a qu'une note, un appui long sur cette note puis « Dupliquer » la copie une mesure plus loin, et non juste derrière.
-
-8. **Détail (lu)** : `docs/decisions/t18-10.md`, V2-072, dit « une mesure suivante » sans dire que la copie part deux mesures plus loin quand des notes commencent dans deux mesures ; le rapport le dit.
-
-Points regardés sans défaut trouvé :
-- `openTop` : jamais de minimum au-dessus du maximum ; clip vide placé comme avant (76, ou 57 pour une basse) ; quand toute la mélodie tient dans les lignes vues, chaque branche la montre entière, sauf la limite du constat 2.
-- Second cadrage : une seule fois, pas de boucle, abandonné si l'on a zoomé entre-temps.
-- Duplication : en 3/4 la mesure compte 12 pas ; une dernière note qui dépasse un peu la barre n'ajoute pas de mesure ; un motif d'une demi-mesure ou moins se copie toujours juste derrière ; notes hors boucle comptées et dites. `T1810DuplicateTest`, relu, vérifie bien les trois premiers points.
-- Aide : 14 langues, deux phrases chacune, et le mot cité pour « Aucune » est celui du bouton dans chaque langue. `PianoRollRound2Test` ne change que la phrase attendue, avec V2-095 citée en commentaire.
-- « Aucune » avec l'outil « Dessiner » : le bouton vide le choix (`PianoRoll.kt:971`), et la touche suivante enlève la note, comme le dit l'aide.
+Rien trouvé sur : plantage (bornes de `openTop`, `PianoRoll.kt:1198-1214`, cohérentes, clip vide traité), perte de notes, thread audio (aucun fichier moteur touché).
+Traductions (lu) : `t18_10.json` a les 2 mêmes clés dans les 14 langues ; le mot cité pour « Aucune » est celui du bouton dans chacune. Les anciennes clés sont retirées de `c18t_48.json` et `synth.json`. Les 17 autres `t18_NN.json` sont vides.
 
 ## Verdict par phrase
+Tenue = d'après le code et les tests lus ; aucun test relancé.
+- **V2-121** (durée courte sur une autre piste) : tenue. Vue aussi par le siège (écrans 170-171).
+- **V2-146** (longueur gardée après le clavier) : tenue, déjà bonne avant le lot.
+- **V2-131** (notes visibles au retour sur la grille) : tenue hors tuto. Sous la carte du tuto, non (écrans 74 et 92), pour une cause extérieure au lot.
+- **V2-072** (la phrase dupliquée repart mesure 2) : tenue si la boucle a une mesure 2 (constat 1).
+- **V2-143** (« Tout voir ») : tenue dans les cas testés ; pas garantie si les notes sont très étalées ou pendant le tuto (constat 3).
+- **V2-145** (aide du cadre) : tenue, par l'aide seule ; un test montre que le geste décrit marche.
+- **V2-095** (aide des deux touches) : tenue, par l'aide seule ; un test montre que le geste décrit marche.
 
-- V2-121 : tenue (lu). V2-146 : tenue (lu) ; renommer la piste remet la longueur à 1/8, dit dans le rapport.
-- V2-131 : tenue quand la mélodie tient dans les lignes vues, sauf notes tout en bas du clavier sur une grille coupée (constat 2).
-- V2-072 : tenue si la boucle a au moins deux mesures et si la phrase dépasse une demi-mesure ou est choisie par son numéro (constats 3 et 4).
-- V2-143 : tenue dans les cas courants (constats 1 et 6).
-- V2-145 : tenue ; l'aide décrit le vrai geste (doigt tenu 0,3 s sur une case vide), geste inchangé.
-- V2-095 : tenue ; l'aide annonce les deux touches, geste inchangé.
+Les tests vérifient des résultats réels (place des notes, rangées entières visibles, texte exact et traduit). `PianoRollRound2Test` ne change que le texte d'aide remplacé, au nom de V2-095.
 
-Rapport et décisions : conformes au code sur ce que j'ai pu relire, sauf les imprécisions des constats 5 et 8 et l'oubli du constat 2.
+## Siège de contrôle
+- **13 chapitres, 0 bloqué : exact** (lu). `mesures.json` : réussie, 40 étapes, 13 chapitres sur 13, pas de plantage ; écran 160 : « Tuto fini : bravo ! ».
+- **« Corrigé » du siège** : écrans 166, 170-172, 178-179, 181-182, 186 et 188 conformes (lu). Pour V2-072, le nombre de notes (36 puis 42) concorde ; la place de la copie n'est pas vérifiée à l'image.
+- **Ancienneté du défaut classé grave au chapitre 12 : défaut ancien, non corrigé, hors du lot T18-10 ; preuve solide mais incomplète (pas rejoué sur la base).**
+  - Écrans 149-153 conformes au rapport (lu) : Mélodie à −5, la carte la redemande ; « Lire » puis « Y aller » amènent « Accords ».
+  - c36 a (écrans 146-149) et c36 b (écran 57) décrivent le même symptôme, sur « Accords » (lu).
+  - `54c709c7` est bien ancêtre de la base ; le dossier `tuto` est identique entre la base et HEAD (lu).
+  - Non dit par le siège : entre `54c709c7` et la base, ce dossier a changé (3 fichiers, +275 −99 : `TutoController.kt`, `TutoPanel.kt`, `TutoResume.kt`). Le symptôme n'a pas été rejoué sur la base.
+  - Le lot ne touche ni au tuto ni au Mix : rien dans son diff ne peut le créer. « Pas neuf » tient.
+- **Ligne « controle: » : vraie** (lu). Le code testé `6dff00539` est celui du siège, 0 bloqué, 0 grave neuf.
+- **Appli identique entre `6dff00539` et HEAD : oui** (lu). Diff vide sur `app`, `project-model`, `engine`, `scripts` ; seuls des fichiers de `docs/` changent.
+- **Écrans 74 et 92, bande vide : ne vient pas du cadrage de ce lot** (calculé, pas rejoué sur la base).
+  - Les rangées passent à 8 px, le minimum, à l'écran 66, au début d'une étape. À cet endroit le code qui les resserre est le pliage du tuto (`PianoRoll.kt:1351-1357`), identique à la base ; « Tout voir » n'a pas été touché avant l'écran 172.
+  - 85 rangées de 8 px = 680 px pour une grille de 380 dp (570 px) : elle ne défile que de 110 px. Elle est à fond : Si5, coupé, est la première rangée visible.
+  - La carte ne laisse voir que Si5 à Sol4 ; les notes sont plus bas. L'ancien placement aurait buté au même endroit.
+- **Limite avouée par le siège** : gestes envoyés en série et écrans lus en partie, surtout après le 60. La seconde lecture ajoutée compense en partie ; personne n'a rejoué.
 
 ## Non vérifié
+- Aucun test, aucune compilation, aucune CI lancés ; les « rouge puis vert » du lot ne sont pas rejoués.
+- Bande vide et grave du chapitre 12 : aucun rejeu sur la base.
+- `selftest-resume.txt` donne une empreinte de code (`2053ec8e…`, un arbre git, pas un commit) ; je ne l'ai pas rattachée à `6dff00539`.
+- Qualité fine des 14 traductions : lues vite, pas par un locuteur. Écrans du siège : une partie seulement, en texte.
 
-- Aucun test, garde, self-test ni balayage du tuto relancé : les chiffres du rapport, les « rouge puis vert » et les rouges hérités sont pris tels quels. Les commits « rouge » existent bien avant leurs « vert » dans l'historique.
-- Rien vu sur un écran ni sur un téléphone ; la part de grille réellement visible selon les appareils n'est pas mesurée.
-- Qualité des traductions par un locuteur ; clé orpheline de `ultra2z5.json`.
+## Relecture neuve pour le paquet 53 (2026-12-29)
+Tête relue : `78e216c9f70695185899b1dd48d37fa86f60ffeb`.
+
+0 bloquant, 0 grave, 2 gênes, 3 détails. Lecture seule : aucun test ni compilation lancés sur cette fusion.
+
+**Fusion : rien de perdu.** Comparaison à trois (base 5b1bf5b190) de tous les fichiers hors i18n : chacun est celui attendu. `PianoRoll.kt`, `NoteEdits.kt` et leurs tests sont ceux de 78f6844333 ; les lots du dessous n'y touchaient pas. Textes, clé par clé dans les 14 langues : aucun écart, JSON tous valides, 8 516 clés communes. Les 31 clés absentes ont été retirées exprès par un des deux côtés. Aucun doublon dans un fichier ; ceux d'un fichier à l'autre (139 à 165 selon la langue) existaient déjà, la fusion n'en ajoute aucun. `synth.json` réunit bien les retraits des deux côtés.
+
+**Code du lot : les six phrases d'acceptation sont servies**, sans plantage trouvé.
+
+- gêne, `NoteEdits.kt:114` : « Dupliquer » une note tenue entre une et deux mesures (ex. 1 mesure et demie depuis le premier temps) pose la copie une mesure plus loin, donc sur l'original encore tenu. À même hauteur, `laidOver` raccourcit l'original à une mesure ; à une autre hauteur, les deux se chevauchent. Avant le lot, la copie venait juste après la note. Aucune note supprimée, « Annuler » rend tout ; non dit dans le rapport, sans test.
+- gêne, `PianoRoll.kt:1269` : pendant le tuto, carte ouverte, la bande de grille visible peut être vide alors que la piste a des notes (siège, écrans 74 et 92, 48 et 40 notes). V2-131 n'est donc constaté que hors tuto ; cause non établie, l'étape n'en a pas besoin.
+- détail, `NoteEdits.kt:113` : une phrase de plus d'une demi-mesure à cheval sur une barre saute deux mesures et laisse un trou. Écrit au rapport.
+- détail, `PianoRoll.kt:431` : la longueur est rangée par numéro et nom de piste ; renommer la piste ou changer son rang la remet à 1/8. Le renommage est écrit au rapport, le rang non.
+- détail, `PianoRoll.kt:658` : le second cadrage de « Tout voir » attend jusqu'à 2 s ; une note écrite entre-temps peut y manquer. Écrit au rapport.
+
+**Accord avec les lots du dessous** : dans `Notes.kt`, ils ajoutent la mesure à 3 temps aux accords et à la basse écrits d'office ; `duplicate` reçoit la longueur de mesure du morceau, donc cela concorde. Rien d'incompatible vu.
+
+**Siège t1810c** : le code testé 6dff00539c a les mêmes `PianoRoll.kt`, `NoteEdits.kt`, `I18n.kt`, `t18_10.json` et `c18t_48.json` que cette tête, au bit près. Seul `synth.json` diffère : deux textes de la piste Mélodie (« 4 mesures »), retirés par un lot du dessous. Le rapport du siège dit bien 0 bloqué, 0 grave neuf, 13 chapitres sur 13, et un grave ancien (chapitre 12, « Mélodie » redemandée). Il avoue des écrans lus en partie et des gestes groupés ; une seconde lecture des écrans a suivi, sans rejeu.
+
+**Ce que ce siège n'a pas vu** : tout ce qui vient des lots du dessous, soit 242 fichiers de code. Notamment `RhythmViewModel.kt` découpé en fichiers `Rvm*.kt`, le tuto lui-même (`TutoController.kt`, `TutoPanel.kt`, `TutoChecks.kt`, `TutoCourse.kt`), le Mix, le Live, l'export, `AppRoot.kt` et le moteur audio. Il vaut pour la grille des notes, pas pour le tuto de la pile assemblée. Les tests du rapport datent eux aussi d'avant la fusion (9dafbae99) : c'est à la CI du paquet de juger l'ensemble.
+
+## Relecture neuve pour le paquet 53 (2026-12-29)
+Tête relue : `4a71e2094fda7334da8921d21d68a9c9d7277488`.
+
+0 bloquant, 0 grave, 2 gênes, 3 détails. Lecture seule : aucun test ni compilation lancés sur cette fusion.
+
+Depuis la fusion 78e216c9f7, cette tête ne change que deux papiers : ma relecture, recopiée mot pour mot, et la ligne « tests: » du rapport. Trois filtres qui ne visaient aucune classe y sont remplacés par les huit classes concrètes des mêmes trois fichiers ; aucune n'est oubliée, les deux classes abstraites restantes sont jouées par leurs filles.
+
+**Fusion : rien de perdu.** Comparaison à trois (base 5b1bf5b190) de tous les fichiers hors i18n : chacun est celui attendu. `PianoRoll.kt`, `NoteEdits.kt` et leurs tests sont ceux de 78f6844333 ; les lots du dessous n'y touchaient pas. Textes, clé par clé dans les 14 langues : aucun écart, JSON tous valides, 8 516 clés communes. Les 31 clés absentes ont été retirées exprès par un des deux côtés. Aucun doublon dans un fichier ; ceux d'un fichier à l'autre (139 à 165 selon la langue) existaient déjà, la fusion n'en ajoute aucun. `synth.json` réunit bien les retraits des deux côtés.
+
+**Code du lot : les six phrases d'acceptation sont servies**, sans plantage trouvé.
+
+- gêne, `NoteEdits.kt:114` : « Dupliquer » une note tenue entre une et deux mesures (ex. 1 mesure et demie depuis le premier temps) pose la copie une mesure plus loin, donc sur l'original encore tenu. À même hauteur, `laidOver` raccourcit l'original à une mesure ; à une autre hauteur, les deux se chevauchent. Avant le lot, la copie venait juste après la note. Aucune note supprimée, « Annuler » rend tout ; non dit dans le rapport, sans test.
+- gêne, `PianoRoll.kt:1269` : pendant le tuto, carte ouverte, la bande de grille visible peut être vide alors que la piste a des notes (siège, écrans 74 et 92, 48 et 40 notes). V2-131 n'est donc constaté que hors tuto ; cause non établie, l'étape n'en a pas besoin.
+- détail, `NoteEdits.kt:113` : une phrase de plus d'une demi-mesure à cheval sur une barre saute deux mesures et laisse un trou. Écrit au rapport.
+- détail, `PianoRoll.kt:431` : la longueur est rangée par numéro et nom de piste ; renommer la piste ou changer son rang la remet à 1/8. Le renommage est écrit au rapport, le rang non.
+- détail, `PianoRoll.kt:658` : le second cadrage de « Tout voir » attend jusqu'à 2 s ; une note écrite entre-temps peut y manquer. Écrit au rapport.
+
+**Accord avec les lots du dessous** : dans `Notes.kt`, ils ajoutent la mesure à 3 temps aux accords et à la basse écrits d'office ; `duplicate` reçoit la longueur de mesure du morceau, donc cela concorde. Rien d'incompatible vu.
+
+**Siège t1810c** : le code testé 6dff00539c a les mêmes `PianoRoll.kt`, `NoteEdits.kt`, `I18n.kt`, `t18_10.json` et `c18t_48.json` que cette tête, au bit près. Seul `synth.json` diffère : deux textes de la piste Mélodie (« 4 mesures »), retirés par un lot du dessous. Le rapport du siège dit bien 0 bloqué, 0 grave neuf, 13 chapitres sur 13, et un grave ancien (chapitre 12, « Mélodie » redemandée). Il avoue des écrans lus en partie et des gestes groupés ; une seconde lecture des écrans a suivi, sans rejeu.
+
+**Ce que ce siège n'a pas vu** : tout ce qui vient des lots du dessous, soit 242 fichiers de code. Notamment `RhythmViewModel.kt` découpé en fichiers `Rvm*.kt`, le tuto lui-même (`TutoController.kt`, `TutoPanel.kt`, `TutoChecks.kt`, `TutoCourse.kt`), le Mix, le Live, l'export, `AppRoot.kt` et le moteur audio. Il vaut pour la grille des notes, pas pour le tuto de la pile assemblée. Les tests du rapport datent eux aussi d'avant la fusion (9dafbae99) : c'est à la CI du paquet de juger l'ensemble.
 
 Verdict : 0 bloquant, 0 grave

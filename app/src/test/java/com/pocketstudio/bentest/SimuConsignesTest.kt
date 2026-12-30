@@ -18,6 +18,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -47,6 +48,7 @@ import com.pocketstudio.model.tuto.TutoTarget
 import com.pocketstudio.ui.PocketStudioTheme
 import java.io.File
 import org.junit.After
+import com.pocketstudio.model.sceneLabel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -631,12 +633,18 @@ class SimuConsignesTest {
         patiente(5)
         touche("Parties")
         photo("e-CMA-47-$nom-drop-range")
-        repeat(3) {
-            val plus = compose.onAllNodes(SemanticsMatcher("plus") { "Une fois de plus" in mots(it) })
-            plus[plus.fetchSemanticsNodes().lastIndex].performTouchInput { click() }
+        assertTrue("la consigne dit le geste avec son verbe", "touche trois fois le « + » de la ligne du Drop, pour lire « × 4 »" in texteDe("CMA-47"))
+        // The Drop's own row, and each touch counted: a « + » of another row, or a touch lost, says so at once.
+        val ligne = h.vm.project.value.song.lastIndex
+        assertEquals("la dernière ligne est celle du Drop", "Drop", h.vm.project.value.let { it.sceneLabel(it.song[ligne].scene) })
+        for (fois in 2..4) {
+            val menu = compose.onNodeWithTag("part_menu_$ligne").performScrollTo().fetchSemanticsNode().boundsInRoot
+            val plus = compose.onAllNodes(SemanticsMatcher("plus") { "Une fois de plus" in mots(it) && kotlin.math.abs(it.boundsInRoot.center.y - menu.center.y) < menu.height / 2 })
+            plus.assertCountEquals(1)
+            plus[0].performClick()
             poser()
+            assertEquals("« + » touché, « × $fois » sur la ligne du Drop", "× $fois", mots(compose.onNodeWithTag("part_repeats_$ligne", useUnmergedTree = true).fetchSemanticsNode()).map(::propre).joinToString())
         }
-        assertTrue("« × 4 » sur la ligne du Drop ; vu : ${lu()}", voit("× 4"))
         photo("e-CMA-47-$nom-drop-quatre")
         assertTrue("la consigne dit de dessiner sur tout le graphe", "sur tout le graphe" in texteDe("CMA-47"))
         courbe(nom, 0.03f)

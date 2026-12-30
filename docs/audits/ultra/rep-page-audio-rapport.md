@@ -26,7 +26,7 @@ chemin: Remix, Mode simple, en-tête à 130 % × 200 % | test: RepPageAudioRemix
 
 ## Défauts
 
-corrige: REP-PAGE-AUDIO-1 | gravité: grave
+corrige: REP-PAGE-AUDIO-1 | gravité: grave | rejeu impossible : un siège du banc n'a pas de réglage « Taille de l'interface » (SeatOptions.kt), et le banc comme le dossier rejeux/ sont hors de la fiche ; preuve par RepPageAudioReachTest rouge puis vert
 corrige: REP-PAGE-AUDIO-3 | gravité: moyen
 en partie: REP-PAGE-AUDIO-2 | gravité: moyen
 

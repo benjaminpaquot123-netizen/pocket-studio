@@ -300,3 +300,36 @@ Restent dix lignes neuves, **non payables** par cette preuve :
 Calcul : 10 neuves, moins 2 anciennes fermées (`c3a7589ba7`, `70ed951d2c`) = +8. `70ed951d2c` (hindi, SEA-29) se ferme par contrecoup : la preuve de `6d55bbaaca` nomme le test que ce vieux rouge avait ajouté. Ce n'est pas une réparation nouvelle de ce vieux défaut, dont le vert est `92cf88c658`.
 
 À l'entrée, la relecture neuve doit écrire elle-même une ligne « rouge constaté : … » pour chacun des neuf verts (`docs/AIDE-FUSIONS-TESTS.md`, l. 56).
+
+## 15. REP-ETAGE-1C entré, preuves posées : 22 lots, tête `4521c664f5`, CI 1249 verte (2026-12-30)
+
+**Entrées.** `eq/rep-etage-1c` `f7a7d3c917` par la porte large : fusion `95b7e20f2f`, fiche `23683d9f05`. Il répare CI 1248 (`C18t92SongTabNameTest`).
+
+La porte a d'abord refusé deux fois (`AppRootTracks.kt` aussi touché par `eq/rep-filtre`). Relais : 1C fusionnée dans `eq/rep-restes-mix` (`a3c3aae48c`, sans conflit), puis cette tête fusionnée par REP-FILTRE dans sa branche (`d5188d65dc`). Tests ciblés sur `a3c3aae48c` : 634, 99, puis les quatre sous-classes de `TutoJourneyTest` (75) : 0 rouge ; 227 sautés par leurs propres conditions. Aucune fusion hors portail.
+
+**Preuves** (`1504667a1d`, documents seuls) : les 9 du paquet et les 9 de REP-PREUVES-53. Relecture neuve des 9 premières : `docs/audits/ultra/paquet-53-preuves-relecture.md`, sur `eq/paquet-53b`, 0 bloquant, 0 grave, 2 constats légers ; lecture des XML et du code, rien de rejoué.
+
+**Juge mesuré** (`verifie-chantier.py`, résumé de self-test accepté) :
+
+| Tête | Écarts |
+|---|---|
+| intégration `e4f58ab1f5` | 1194 |
+| paquet avec les preuves `1504667a1d` | 1188 |
+| tête finale `4521c664f5` | **1188** |
+
+Avant les preuves (`c918cc9511`) : 1234 avec un résumé refusé, qui ajoute 20 écarts, soit 1214.
+
+**Pré-vol : sept verts** (code `20bfb7e5c505`) : rejeux-1 2561 s, filtres 1476 s, prevol-garde 1069 s, prevol-modele 372 s, prevol-classes 1056 s, traces 95 s, prevol-controles 534 s sur `4521c664f5`. `C18t92SongTabNameTest` jouée : 8 tests, 0 rouge, 0 sauté.
+
+`prevol-controles` a d'abord été rouge (`test_porte_large.py`, `Sentence2.test_traces_stopped_by_the_keyboard_or_a_closed_terminal_start_again_alone`, « 0 != 129 »). Cause : le lancement avec `nohup`, qui fait ignorer le signal HUP que ce test envoie. Prouvé côte à côte sur le même code : vert sans `nohup`, rouge avec. Rejoué en entier sans `nohup` : vert. Ne jamais lancer un morceau avec `nohup`.
+
+**CI 1249** (run 52749833368, complète, à la main, sur `4521c664f546f8fabb9a84b2388d3b52753bf55e`) : verte, 24 travaux sur 24, premier essai, aucun relancement.
+
+**Textes de l'intégration** : `e4f58ab1f5` est contenue dans le paquet, revérifié juste avant la CI.
+
+**Ce qui n'est pas vert** :
+
+- `ci-attente.sh` finit en code 1 pour un seul motif : 901 captures périmées (772 différentes, 129 sans référence), contre 871 au paquet 52 (CI 1246). Les 30 de plus n'ont pas été regardées. Précédent : paquet 49, entré avec 672 (`docs/DECISIONS.md`, 2026-12-23).
+- Hérité, grave, ouvert (dit par 1C) : taille d'interface 130 % et lettres 150 ou 200 %, la liste de la page Audio tombe à 0 dp ; son reste moyen est ouvert aussi.
+
+**Pour l'entrée** : la tête à entrer est `4521c664f5`. Ce § 15 est sur `eq/paquet-53`, pas sur `eq/paquet-53b` : `prevol-controles` ne vaut que sur la tête exacte. `eq/paquet-53b` garde donc un § 15 plus ancien (« refusé, en cours ») ; celui-ci le remplace.

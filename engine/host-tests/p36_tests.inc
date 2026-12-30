@@ -252,6 +252,117 @@ void testTouchingNotesStayTogetherWhenASwungTempoMoves() {
     }
 }
 
+ps::StemBundle* toneSong(double seconds, const ps::StemBundle* song = nullptr) {
+    std::vector<float> s(static_cast<size_t>(seconds * kRate) * 2);
+    for (size_t i = 0; i < s.size() / 2; ++i) s[i * 2] = s[i * 2 + 1] = 0.05f * std::cos(6.2831853f * 220.0f * static_cast<float>(i) / kRate);
+    return ps::StemBundle::fromFloat(std::vector<std::vector<float>>(4, s), song);
+}
+
+void installSong(ps::Engine& engine, ps::StemBundle* b) {
+    ps::Command c{C::InstallStems};
+    c.stems = b;
+    engine.post(c);
+}
+
+/** What happens to a song, or to a clip, laid on [step]: the frame each is first heard at, after play. */
+struct Entry {
+    float swing = 0.0f;
+    int step = 33, countIn = 0;
+    int tempoAt = -1;  // the frame where the tempo becomes [bpm]
+    float bpm = 120.0f;
+    int copyAt = -1;   // the frame where the copy for the new tempo comes (or the song itself, when [late])
+    bool late = false;
+    int swingAt = -1;  // the frame where the swing becomes 0.6
+};
+
+int heardAt(const Entry& e, bool clip) {
+    constexpr int kBlock = 32;
+    ps::Engine engine(kRate);
+    ps::StemBundle* song = nullptr;
+    if (clip) {
+        std::vector<float> d(static_cast<size_t>(kRate), 0.4f);
+        ps::Command c{C::InstallAudioClip, 0.0f, 0};
+        c.sample = ps::Sample::create(d.data(), kRate, 1, kRate, kRate);
+        engine.post(c);
+        engine.post({C::SetAudioClipParam, static_cast<float>(e.step), 0, ps::AudioTracks::Start});
+    } else {
+        song = toneSong(12.0);
+        if (!e.late) installSong(engine, song);
+        engine.post({C::SetStemStart, 0.0f, -6000 * e.step});
+    }
+    engine.post({C::SetSwing, e.swing});
+    engine.post({C::SetTempo, 120.0f});
+    engine.post({C::SetTransport, 1.0f, e.countIn});
+    int heard = -1;
+    for (int at = 0; at < kRate * 30 && heard < 0; at += kBlock) {
+        if (at == e.tempoAt) engine.post({C::SetTempo, e.bpm});
+        if (at == e.swingAt) engine.post({C::SetSwing, 0.6f});
+        if (at == e.copyAt && !clip) installSong(engine, e.late ? song : toneSong(12.0 * 120.0 / e.bpm, song));
+        const auto out = renderOut(engine, kBlock, kBlock);
+        // The count-in's clicks are over a step before the song at the latest.
+        const int first = e.countIn * 96000 * (e.tempoAt >= 0 && e.tempoAt < e.countIn * 96000 ? 0 : 1);
+        for (size_t i = 0; i < out.size() && heard < 0; i += 2) {
+            if (at >= first + 4096 && std::fabs(out[i]) > 0.01f) heard = at + static_cast<int>(i / 2);
+        }
+    }
+    engine.post({C::SetTransport, 0.0f});
+    renderOut(engine, kRate / 5, 96);
+    engine.collectGarbage();
+    return heard;
+}
+
+float entryGap(const char* name, const Entry& e) {
+    const int song = heardAt(e, false), clip = heardAt(e, true);
+    std::printf("  %-44s song %d, beat %d: %.1f ms\n", name, song, clip, (song - clip) / 48.0);
+    CHECK(song > 0 && clip > 0);
+    return std::fabs(static_cast<float>(song - clip)) / 48.0f;
+}
+
+/** S-28a-1. With swing, a song laid on an odd step comes in with the beat's hits of that step. */
+void testSongOnAnOddStepSwingsWithTheBeat() {
+    CHECK(entryGap("swing 0.6, step 33", {.swing = 0.6f}) < 4.0f);
+    CHECK(entryGap("swing 0.6, step 32", {.swing = 0.6f, .step = 32}) < 4.0f);
+    CHECK(entryGap("swing 0.6, step 1", {.swing = 0.6f, .step = 1}) < 4.0f);
+    CHECK(entryGap("swing 0.6, 60 BPM on the way", {.swing = 0.6f, .tempoAt = 51200, .bpm = 60.0f}) < 4.0f);
+    CHECK(entryGap("swing 0.6 set on the way", {.swingAt = 51200}) < 4.0f);
+    CHECK(entryGap("swing 0.6, the song late", {.swing = 0.6f, .copyAt = 51200, .late = true}) < 4.0f);
+}
+
+/** S-28a-2. The copy for a new tempo, or the song itself, arrives in the step where the tempo moved. */
+void testSongComesInOnTimeWithItsCopyJustBefore() {
+    // The step before the song's (31) starts at 186000: the tempo moves there, the copy comes at once.
+    CHECK(entryGap("60 BPM and its copy just before", {.step = 32, .tempoAt = 187200, .bpm = 60.0f, .copyAt = 187232}) < 4.0f);
+    CHECK(entryGap("240 BPM and its copy just before", {.step = 32, .tempoAt = 187200, .bpm = 240.0f, .copyAt = 187232}) < 4.0f);
+    CHECK(entryGap("60 BPM, the song late", {.step = 32, .tempoAt = 187200, .bpm = 60.0f, .copyAt = 187232, .late = true}) < 4.0f);
+}
+
+/** S-28a-2. The tempo moved during the count-in: the song still comes in on its step. */
+void testSongComesInOnTimeAfterATempoMovedInTheCountIn() {
+    const Entry slow{.step = 16, .countIn = 1, .tempoAt = 48000, .bpm = 60.0f};
+    // The count-in's clicks hide the first sounds: the song's own place, counted from the first step.
+    ps::Engine engine(kRate);
+    installSong(engine, toneSong(12.0));
+    engine.post({C::SetStemStart, 0.0f, -6000 * slow.step});
+    engine.post({C::SetTempo, 120.0f});
+    engine.post({C::SetTransport, 1.0f, slow.countIn});
+    renderOut(engine, slow.tempoAt, 32);
+    engine.post({C::SetTempo, slow.bpm});
+    int first = -1, heard = -1;
+    for (int at = slow.tempoAt; at < kRate * 20 && heard < 0; at += 32) {
+        const auto out = renderOut(engine, 32, 32);
+        if (first < 0) {
+            if (engine.transportStep() >= 0) first = at;
+        } else if (at > first + 9600 && peakOf(out) > 0.01f) {
+            heard = at;
+        }
+    }
+    std::printf("  step 0 at %d, the song %d frames later, due %d\n", first, heard - first, 12000 * slow.step);
+    CHECK(first > 0 && std::abs(heard - first - 12000 * slow.step) < 200);
+    engine.post({C::SetTransport, 0.0f});
+    renderOut(engine, kRate / 5);
+    engine.collectGarbage();
+}
+
 }  // namespace p36
 
 #define PS_P36_TESTS \
@@ -261,4 +372,7 @@ void testTouchingNotesStayTogetherWhenASwungTempoMoves() {
     {"p36_throw_goes_on_over_stop_and_a_count_in", p36::testThrowGoesOnOverStopAndACountIn}, \
     {"p36_tape_stop_let_go_is_never_louder", p36::testTapeStopLetGoIsNeverLouder}, \
     {"p36_touching_notes_stay_together_when_a_swung_tempo_moves", p36::testTouchingNotesStayTogetherWhenASwungTempoMoves}, \
+    {"p36_song_on_an_odd_step_swings_with_the_beat", p36::testSongOnAnOddStepSwingsWithTheBeat}, \
+    {"p36_song_comes_in_on_time_with_its_copy_just_before", p36::testSongComesInOnTimeWithItsCopyJustBefore}, \
+    {"p36_song_comes_in_on_time_after_a_tempo_moved_in_the_count_in", p36::testSongComesInOnTimeAfterATempoMovedInTheCountIn}, \
 

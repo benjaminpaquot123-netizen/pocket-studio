@@ -125,7 +125,8 @@ class C18t32RetourAssistantTest {
         // Used a moment first: an app gone within 3 s of its opening, twice, is taken for a song that crashes it (ProjectOpening).
         compose.mainClock.advanceTimeBy(4_000)
         scenario!!.onActivity { it.viewModelStore.clear(); it.recreate() }
-        await("rebuilt") { true }
+        // The song is read first (« Ouverture du projet… »), its screens come after: they are what is looked at.
+        await("opened again") { !shown("project_opening") && (shown("thumb_bar") || shown("wizard") || shown("launch") || shown("projects")) }
     }
 
     private fun launch() {
@@ -138,6 +139,16 @@ class C18t32RetourAssistantTest {
     fun theAssistantIsStillThereAfterAKill() {
         launch(); tap("welcome_guided"); if (shown("mode_card_simple")) tap("mode_card_simple")
         await("the assistant") { shown("wizard") }
+        killedAndReopened()
+        assertTrue("the assistant I was in is gone, without a word: ${texts().takeLast(12)}", shown("wizard") || shown("launch"))
+    }
+
+    /** The same, the song long to read as the app comes back (a phone under load): the assistant shows once it is read. */
+    @Test
+    fun theAssistantIsStillThereAfterAKillOnASlowOpening() {
+        launch(); tap("welcome_guided"); if (shown("mode_card_simple")) tap("mode_card_simple")
+        await("the assistant") { shown("wizard") }
+        com.pocketstudio.app.rhythm.ClosingSaves.launch { kotlinx.coroutines.delay(1_500) }  // the opening waits for it
         killedAndReopened()
         assertTrue("the assistant I was in is gone, without a word: ${texts().takeLast(12)}", shown("wizard") || shown("launch"))
     }

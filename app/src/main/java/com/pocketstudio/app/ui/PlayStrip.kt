@@ -122,7 +122,8 @@ fun playPosition(p: Project, playing: Boolean, songIndex: Int, bar: Int, playFro
                 next = queued.takeIf { it in song.indices && it != songIndex }?.let { partName(p, song[it].scene) },
             )
         }
-        playing -> PlayPosition(partName(p, p.scene), bar.coerceIn(0, sceneBars - 1) + 1, sceneBars, loop = true)
+        // V1-069: « ▶ le morceau » without a song, « À la fin : s'arrêter »: one pass, no loop.
+        playing -> PlayPosition(partName(p, p.scene), bar.coerceIn(0, sceneBars - 1) + 1, sceneBars, loop = !com.pocketstudio.app.rhythm.partPlaysOnce)
         song.isEmpty() -> null
         loopPart -> PlayPosition(partName(p, p.scene), 1, sceneBars, loop = true)
         else -> {

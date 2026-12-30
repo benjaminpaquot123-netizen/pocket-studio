@@ -112,14 +112,14 @@ class C18t39LookTest {
         idle()
         val again = cutScreen(vm, a)
         assertEquals("« Batterie » was only looked at, the cut screen opened again", emptySet<Pair<Long, Long>>(), onShelf(0))
-        // Then a touch on the drums: the pieces shown are the pieces kept, none more.
+        // Then a cut on the drums. V1-035 replaces « the pieces shown are the pieces kept »: « J'ouvre l'atelier : je n'y
+        // vois que les bouts que j'ai demandés. »
         again.mode = AutoCut.Bars
         again.stem = 0
         if (!again.cutYet) again.firstCuts(AutoCut.Bars, 0L, frames, (0L until 8L).map { it * 96_000L until (it + 1) * 96_000L })
         again.cursor = 48_000L
         assertTrue(again.cutHere())
-        val shown = (again.pieces + listOfNotNull(again.span)).map { it.start to it.end }.toSet()
-        assertEquals(shown, onShelf(0))
+        assertEquals(setOf(0L to 48_000L, 48_000L to 96_000L), onShelf(0))
     }
 
     @Test
@@ -145,7 +145,11 @@ class C18t39LookTest {
         again.undo()
         val back = again.cuts.of(voice.stem)!!.pieces.map { it.start to it.end }
         assertEquals(listOf(0L to 480_000L, 480_000L to frames), back)
-        assertEquals("the undo is kept", back, shelf().cutsOf("songA")!!.of(voice.stem)!!.pieces.map { it.start to it.end })
+        // V1-035: « J'ouvre l'atelier : je n'y vois que les bouts que j'ai demandés. » The phrases found by the screen are the
+        // project's alone: the undo is kept there, and takes the pieces cut by hand out of the workshop.
+        assertEquals("nothing asked for is left", emptySet<Pair<Long, Long>>(), onShelf(voice.stem))
+        idle()
+        assertEquals("the undo is kept", back, cutScreen(vm, a).cuts.of(voice.stem)!!.pieces.map { it.start to it.end })
     }
 
     /** « Un bout » of the voice, its « Fin » moved: the voice is the user's work. Gives the end it had. */
@@ -175,7 +179,9 @@ class C18t39LookTest {
         assertTrue("↶ is dark", again.canUndo)
         again.undo()
         assertEquals("the screen", was, again.cuts.of(voice)!!.span!!.end)
-        assertEquals("the workshop", was, shelf().cutsOf("songA")!!.of(voice)!!.span!!.end)
+        // V1-035: « J'ouvre l'atelier : je n'y vois que les bouts que j'ai demandés. » Back where the screen had placed it, the
+        // passage is no longer one of them.
+        assertEquals("the workshop", emptySet<Pair<Long, Long>>(), onShelf(voice))
         idle()
         assertEquals("the screen opened again", was, cutScreen(vm, a).cuts.of(voice)!!.span!!.end)
     }

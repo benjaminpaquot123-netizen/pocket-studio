@@ -774,7 +774,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
     ),
     Style(
         "gabber", "Gabber", "Techno", 175.0,
-        "Le hardcore de Rotterdam, le plus rapide de tous : un kick ultra-saturé qui fait aussi la basse, et des sirènes stridentes.",
+        "Le hardcore de Rotterdam, parmi les plus rapides : un kick ultra-saturé qui fait aussi la basse, et des sirènes stridentes.",
         listOf(
             Line(Role.Kick, "X...X...X...X...", "Le kick ultra-saturé tape chaque temps comme un marteau-piqueur. Le morceau est dans la note du kick : c'est lui qui joue la basse."),
             Line(Role.OpenHat, "..X...X...X...X.", "Le charley ouvert entre les coups donne le rebond typique du gabber."),

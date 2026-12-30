@@ -1,0 +1,22 @@
+fusion: 6a0d6e048b5dfcf2c1154a744c2cf33e3a7a1ca4
+branche: eq/c18t-84
+tete: bc89df1f66de02c977e4f7b5743b79a98ee2b67b
+relecture: docs/audits/ultra/c18t-84-relecture.md
+relu: 00f59cecfd0347bfecf1ef5c5203cb95275291e9
+filtres: C18t84AloneTest C18t84RemixCellTest C18t84AmbienceLoadTest C18t84EngineTest C18t84MeterTest
+paquet: 24 41 28b 88 91b 89 83 49 84 54 86
+selftest commun: docs/audits/ultra/portail/2026-12-30-c18t-24
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

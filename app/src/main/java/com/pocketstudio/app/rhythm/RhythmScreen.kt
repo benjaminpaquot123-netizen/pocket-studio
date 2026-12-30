@@ -1767,6 +1767,9 @@ internal fun PadSoundCard(project: Project, selected: Int, ui: PadSoundUi, actio
         if (sample != null && info != null && slicer != null) {
             // C18T-64, C18-rythme-230: a take can be stopped with the slicer open too.
             (ui.task as? SampleTask.Recording)?.let { TakeRunning(it, actions) }
+            // V1-197: and its count seen, with « Annuler », and why nothing was kept.
+            (ui.task as? SampleTask.Busy)?.takeIf { it.cancellable }?.let { TaskBusy(it, color, actions) }
+            (ui.task as? SampleTask.Failed)?.let { TaskFailed(it) }
             SlicerPanel(slicer, info, lane, color, actions)
             return@NeonCard
         }
@@ -1794,7 +1797,7 @@ internal fun PadSoundCard(project: Project, selected: Int, ui: PadSoundUi, actio
                 )
                 // These act on the selected pad: nothing while it is not the card's (C18-rythme-444).
                 PadSampleControls(sample, info.seconds, project.tempoBpm, { key, change -> if (selectedNow == lane) actions.editSample(key, change) })
-                OutlinedButton(onClick = actions.openSlicer, modifier = Modifier.fillMaxWidth().testTag("open_slicer")) {
+                OutlinedButton(onClick = { actions.dismissSampleError(); actions.openSlicer() }, modifier = Modifier.fillMaxWidth().testTag("open_slicer")) {
                     Icon(Icons.Filled.ContentCut, contentDescription = null); Text(tr(" Découper en tranches"))
                 }
             }

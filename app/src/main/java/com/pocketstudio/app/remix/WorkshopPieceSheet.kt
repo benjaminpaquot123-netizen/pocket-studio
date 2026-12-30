@@ -96,7 +96,7 @@ fun rememberPiecesFolder(actions: StemBoardActions, tag: String, put: (StemSelec
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp),
                 )
                 shelf.pieces(song.setId).forEach { p ->
-                    val sel = StemSelection(song.setId, p.stem, p.start, p.end)
+                    val sel = StemSelection(song.setId, p.stem, p.start, p.end, piece = p.id)
                     val heard = work.playing?.let { it.setId == sel.setId && it.stem == sel.stem && it.startFrame == sel.startFrame && it.endFrame == sel.endFrame } == true
                     PieceRow(p, heard, tag, onHear = { if (heard) actions.stop() else actions.play(sel) }, onPut = { put(sel, p) })
                 }

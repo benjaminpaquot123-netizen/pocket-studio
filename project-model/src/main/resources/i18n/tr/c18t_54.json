@@ -1,1 +1,6 @@
-{}
+{
+  "La note d'origine du son passe à %s, pour suivre tes notes.": "Sesin kök notası notalarına uymak için %s oldu.",
+  "La prise commence dans %d…": "Kayıt başlıyor: %d…",
+  "Pas en rythme ? Décale la prise": "Ritimde değil mi? Kaydı kaydır",
+  "Ta prise est sur le pad %d.": "Kaydın %d numaralı pad'de."
+}

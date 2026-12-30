@@ -1,0 +1,22 @@
+fusion: 21661494fa16e1fa1352cdfa2565aa13372472ba
+branche: eq/c18t-24
+tete: a63e9050825c5cb85091f1f3ac52d49fe411ea08
+relecture: docs/audits/ultra/c18t-24-relecture.md
+relu: 20deea038bd68b33a09d9347a9bf50c1db553bf0
+filtres: *.C18t33PoubelleTest *.StemStoreTest *.StemStorePinsTest *.ZipSavedLinesTest *.ZipSavedWindowTest *.Tour5AppProofTest *.ShareScreenshotTest *.NewProjectNameTest *.ZeroProjectsTest *.ProjectsSafetyTest *.RepAccueilNewSongTest *.RepAccueilNameBackTest *.RepBarresProjectsTest *.AppRootZipSenderTest *.C18tN4NameFieldTest *.C18tN9NamesTest *.MySoundZipTest *.C18t62NotAZipTest *.WeekInTheLifeTest *.C18t32RetourAssistantTest *.C18t07AssistantTest *.C18t07CreationsTest *.C18t07StockagePleinTest *.C18t07CopiePendantPriseTest *.Review3539AppTest *.PadLayersTest *.Dialog125DownloadedStyleSoundsTest *.WizardRideTest *.QuickCreateTest *.C18tN10NomsTest *.C18t24ProjetsTest *.C18t24LibraryTest *.C18t24ParcoursTest *.C18t76bInstrumentsTest *.C18t76bSearchStaysTest *.C18t76bLibraryNamesTest *.C18t76bRepairedTakesTest *.C18t76bLearnTargetsTest *.C18tAilleursMutedPadTest *.C18tN10InstrumentsTest *.C18tN8KnobPagesTest *.SoundBrowserCurrentTest
+paquet: 24 41 28b 88 91b 89 83 49 84 54 86
+selftest commun: docs/audits/ultra/portail/2026-12-30-c18t-24
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

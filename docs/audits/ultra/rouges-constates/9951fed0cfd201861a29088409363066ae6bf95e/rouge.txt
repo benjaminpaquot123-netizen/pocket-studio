@@ -1,3 +1,0 @@
-parent: 3e1092086f3b003f1b8698235bfb04d9b1977642
-test: T1805MixTest#v2_029_thePadsSentenceSaysToStartFromTheDot
-rejoué : 2026-12-30, worktree jetable détaché à 3e1092086f, gradle-file.sh : « no sentence with [point, glisse] in [Ambiances toutes prêtes, ?, Favoris, Ambiance, Couleur, Saleté, Mouvement, Rythme, Style :, Acide, Techno, DnB, Dubstep, House, Lo-fi, Sous l'eau, Grande cathédral… » ; vert.xml : le même test sur 9951fed0cf

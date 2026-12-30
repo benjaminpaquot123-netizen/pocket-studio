@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.C18t13LivePadsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-25T00:46:02.762Z" hostname="vm" time="8.329">
-  <properties/>
-  <testcase name="appAwayTheEngineNeverWaitsForever" classname="com.pocketstudio.app.C18t13LivePadsTest" time="6.842"/>
-  <testcase name="headphonesOutDuringATakeEndsTheTake" classname="com.pocketstudio.app.C18t13LivePadsTest" time="0.554"/>
-  <testcase name="appAwayTheEngineStopsOnceTheTakeIsOver" classname="com.pocketstudio.app.C18t13LivePadsTest" time="0.258"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

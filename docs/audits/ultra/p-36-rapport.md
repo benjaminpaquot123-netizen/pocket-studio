@@ -1,7 +1,7 @@
 # P-36 : rapport (moteur : lancers, freins, swing, effets)
 
 Branche `eq/p-36`, base `dd0573e048` (contient `eq/t18-06`), aucune fusion. Dernier code : `f8a0c82f54`.
-État : quatorze points ; treize tentés, un « déjà fait » (S-12-1). Aucun bloqué, aucun « non pris » parmi les quatorze ; des petits restes de S-37-1, laissés exprès ou trop faibles, sont listés avec leurs chiffres.
+État : quatorze points ; treize tentés, un « déjà fait » (S-12-1). Aucun bloqué, aucun « non pris » parmi les quatorze ; des petits restes de S-37-1, laissés exprès ou trop faibles, sont listés avec leurs chiffres, et six petits points de la relecture aussi.
 Tout est dans le moteur : aucun écran, aucun texte, aucune traduction ne change. Rien écouté sur un téléphone.
 
 ## Phrases d'acceptation et état
@@ -90,6 +90,15 @@ Balayage de tous les effets, quatre réglages chacun, et des effets communs : co
 - Scène changée pendant une courbe : cassure de 0,0104 au pire (coupe-bas). ■ au milieu d'une case : 0,0011 au pire ; le bouton reste entre deux points de la courbe, comme avant.
 - Le trémolo recommence son cycle à ▶ : existait sans courbe, non touché.
 
+## Petits points vus par la relecture neuve, laissés
+Mineurs, trouvés après les vérifications longues ; le code n'a pas été rouvert pour eux. Seul le premier est prouvé par un essai, les autres sont lus.
+- Un saut de courbe de toute la course part 5 ms avant la case et dure 10 ms : la case commence à 0,83 de la valeur et l'atteint 5 à 6 ms après. Ligne voulue : `Engine.cpp:1615`, partir 10 ms avant ; le commentaire « the step has its value » y est faux pour un grand saut.
+- S-12-2 et S-n1-3, tempo changé pendant le décompte après ■ : le « Lancer » finit à la durée de l'ancien tempo. Ligne voulue : `Mixer.cpp`, `throwsToFrames`, remettre le reste à l'échelle au changement de tempo.
+- Couche dont on vide les effets pendant qu'elle joue : elle peut garder l'ancien effet jusqu'à 400 ms (`bddf04d649` ne règle que les pistes). Ligne voulue : `Mixer.cpp:907`, compter aussi les couches.
+- Courbe « Unisson » d'une piste supprimée, puis Annuler : une vieille valeur peut tenir jusqu'au point suivant ; l'ancienne file faisait déjà pareil. Ligne voulue : `Engine.cpp:1697`, ne rien envoyer à une piste éteinte.
+- Glissés de 480 et 240 échantillons : 8 % plus longs à 44,1 kHz ; l'appli joue à 48 kHz.
+- Tests : `p36_tests.inc:164` annonce « Stopped for good, it ends » sans le vérifier. S-19-4 est prouvé par des tailles de bloc, pas par un export joué. Aucun des 22 tests ne joue une scène ni une boucle.
+
 ## Non pris, avec la ligne voulue
 - 303, tape très brève tombée dans le même bloc qu'une case jouée : la case remplace la tape (lu, non prouvé par un test ; un bloc, environ 5 ms). Ligne voulue : ouvrir `engine/src/main/cpp/core/AcidTrack.cpp` et `AcidTrack.h`, garder deux notes en attente au lieu d'une.
 - 808 sous 20 Hz, jouée à 20 Hz : `Track808.h`, hors liste ; choix écrit dans `docs/decisions/c18t-37.md`. Ligne voulue : aucune, sauf si Benjamin en veut.
@@ -137,7 +146,9 @@ f8a0c82f54 vert: S-37-1, the tremolo's shape glides like its other knobs
 - `scripts/host-tests.sh` sur `f8a0c82f54` : vert, les deux exécutables (« ALL PASSED (0 failures) »), dont les 22 tests P-36 et le contrôle « ni allocation ni verrou » du thread audio.
 - Les 22 tests P-36 sous détecteurs de mémoire et de comportements indéfinis (ASan et UBSan) : 22 verts, rien signalé.
 - `scripts/bench/garde-transverse.sh` : VERT, 48 classes, 757 tests.
-- `scripts/bench/selftest.sh` et `scripts/live-bench.sh` : en cours au moment de ce commit.
+- `scripts/bench/selftest.sh` sur `6216db76f8` (même code que `f8a0c82f54`) : vert, 401 verts, 0 rouge, 0 en quarantaine, 168 sautés, tous connus du banc.
+- `scripts/live-bench.sh` : 37 styles « ok », aucune alerte.
+- Rien écouté sur un téléphone ; charge du processeur du téléphone non mesurée.
 
 ## Tests
 tests: aucun : lot du moteur seul ; ses 22 tests sont ceux de `engine/host-tests/p36_tests.inc`, joués par `scripts/host-tests.sh`

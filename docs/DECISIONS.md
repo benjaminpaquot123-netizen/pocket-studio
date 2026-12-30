@@ -2377,3 +2377,4 @@
 - 2026-12-30 · lot « banc-bases » (rep) : 9 décision(s) dans `docs/decisions/rep-banc-bases.md`
 - 2026-12-30 · lot « restes-pistes » (rep) : 7 décision(s) dans `docs/decisions/rep-restes-pistes.md`
 - 2026-12-30 · lot « restes-fil » (rep) : 10 décision(s) dans `docs/decisions/rep-restes-fil.md`
+- 2026-12-30 · lot « 04 » (p) : 9 décision(s) dans `docs/decisions/p-04.md`

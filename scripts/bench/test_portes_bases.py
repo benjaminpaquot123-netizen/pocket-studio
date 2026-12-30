@@ -183,6 +183,64 @@ class SinceTheReview(Doors):
             with self.subTest(script=script):
                 self.assertIn("app/a.kt", changed)
 
+    REGISTER = "docs/audits/ultra/corrections.tsv"
+
+    def below(self, rel, first, theirs, ours, after):
+        """The lot is built on another one, which wrote in this shared file; the integration writes in it too and is merged
+        in after the review, without a clash; then the lot below enters."""
+        self.start()
+        self.write(rel, first)
+        self.commit("the shared file")
+        self.git("checkout", "-q", "-b", OTHER)
+        self.write(rel, theirs)
+        self.commit("the lot below")
+        self.git("checkout", "-q", "-b", LOT)
+        self.lot()
+        self.git("checkout", "-q", "int")
+        self.write(rel, ours)
+        self.commit("the integration")
+        self.git("checkout", "-q", LOT)
+        self.merge("int")
+        after()
+        self.git("checkout", "-q", "int")
+        self.merge(OTHER)
+
+    def test_a_line_of_the_register_undone_by_hand_is_said(self):
+        rows = [f"{n}\ttenté\n" for n in range(9)]
+        theirs, ours = list(rows), list(rows)
+        theirs[7], ours[1] = "7\tconstaté\n", "1\tconstaté\n"
+        for name, undone in (("lowered", [rows[0], ours[1], *rows[2:]]), ("dropped", [rows[0], ours[1], *rows[2:7], rows[8]])):
+            def act():
+                self.write(self.REGISTER, "".join(undone))
+                self.commit("undoes the lot below")
+            self.below(self.REGISTER, "".join(rows), "".join(theirs), "".join(ours), act)
+            for script, changed in self.said(os.environ["PATH"]):
+                with self.subTest(name, script=script):
+                    self.assertEqual(changed, [self.REGISTER])
+
+    def test_a_clash_settled_after_the_review_then_turned_over_is_said(self):
+        """A json both sides changed: the merge does not replay, the reading file by file still says it."""
+        self.start()
+        self.write("app/a.json", '{\n  "a": "0"\n}\n')
+        self.commit("the shared file")
+        self.git("checkout", "-q", "-b", OTHER)
+        self.write("app/a.json", '{\n  "a": "dessous"\n}\n')
+        self.commit("the lot below")
+        self.git("checkout", "-q", "-b", LOT)
+        self.lot()
+        self.git("checkout", "-q", "int")
+        self.write("app/a.json", '{\n  "a": "intégration"\n}\n')
+        self.commit("the integration")
+        self.git("checkout", "-q", LOT)
+        self.git("merge", "-q", "--no-ff", "-X", "ours", "-m", "takes the integration in", "int")
+        self.write("app/a.json", '{\n  "a": "intégration"\n}\n')
+        self.commit("turns it over")
+        self.git("checkout", "-q", "int")
+        self.git("merge", "-q", "--no-ff", "-X", "ours", "-m", "takes the lot below in", OTHER)
+        for script, changed in self.said(os.environ["PATH"]):
+            with self.subTest(script=script):
+                self.assertEqual(changed, ["app/a.json"])
+
     def renamed(self, after=None):
         """The integration renames a file the lot had changed; git merges it cleanly after the review."""
         self.start()
@@ -340,6 +398,22 @@ class AlreadyIn(Doors):
         self.commit("the integration writes it too")
         self.git("checkout", "-q", "eq/paquet-1")
         self.assertIn("RECALÉ  ce qui est ouvert ici ne se fusionne pas avec l'intégration", self.played())
+        self.git("checkout", "-q", "-b", "eq/tour-9-y", f"{LOT}~2")
+        self.write("app/col.kt", "le texte de l'intégration\n")
+        self.commit("lot y, as the integration has it")
+        self.git("checkout", "-q", "eq/paquet-1")
+        self.assertIn(self.COLLIDE, self.played("tour-9", "z", "y"), "the lot the batch holds is still there")
+
+    def test_the_integration_ahead_of_the_workshop_is_not_forgotten(self):
+        self.lots()
+        self.two_that_collide("y")
+        self.git("checkout", "-q", "-b", "eq/paquet-1", f"{LOT}~2")
+        self.merge(LOT)
+        self.git("checkout", "-q", "int")
+        self.write("app/col.kt", "le texte de l'intégration\n")
+        self.commit("the integration writes it too")
+        self.git("checkout", "-q", "eq/paquet-1")
+        self.assertIn(self.COLLIDE, self.played("tour-9", "z", "y"))
 
     def test_a_branch_really_in_is_said_in(self):
         self.lots()

@@ -18,6 +18,7 @@ import com.pocketstudio.model.tuto.TutoCourse
 import com.pocketstudio.model.tuto.TutoLevel
 import com.pocketstudio.model.tuto.TutoProgress
 import com.pocketstudio.model.tuto.TutoTarget
+import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.sceneLabel
 import com.pocketstudio.model.switchScene
 import org.junit.After
@@ -101,6 +102,33 @@ class RepFiltreTutoTest {
     @Test fun aCurveBesideTheDropSaysItsBars() = whereToDraw { List(8) { i -> 0.2f + 0.08f * (4 - kotlin.math.abs(4 - i)) } }
 
     @Test fun aCurveOverTheWholeSongSaysTheDropsBars() = whereToDraw { total -> List(total) { i -> 0.2f + 0.6f * (1f - kotlin.math.abs(2f * i / (total - 1f) - 1f)) } }
+
+    /** Techno's step asks for the Drop's own loop (« Par partie »); its curve drawn elsewhere, moved by [away], says where. */
+    private fun loopCurveElsewhere(wanted: String, away: (Project, AutomationLane) -> AutomationLane) {
+        val p = upTo("techno", "filter")
+        val step = TutoCourse.of("techno")!!.chaptersFor(TutoLevel.Pro).flatMap { it.steps }.first { it.id == "filter" }
+        val shown = TutoChecks.show(step, p, TutoTarget.of("techno")!!)!!
+        val lane = shown.automation.first { l -> l.mode == AutomationLane.PER_SCENE && l.sceneValues.values.any { v -> v.any { it != null } } }
+        val drop = shown.allScenes.indexOfFirst { it.label == "Drop" }
+        start("techno", "filter", shown.copy(automation = listOf(away(shown, lane))).switchScene(drop))
+        if (!has("tuto_text")) click("tuto_fold")
+        assertTrue("unfolded: « $wanted »; read: ${words("tuto_panel")}", wanted in words("tuto_panel"))
+        click("tuto_fold")
+        assertTrue("folded: « $wanted »; read: ${words("tuto_folded_text")}", wanted in words("tuto_folded_text"))
+    }
+
+    /** Seat rep-filtre-tuto-2/a, screen 279: drawn in « Morceau », nothing answered. */
+    private fun loopCurveOverTheSong() = loopCurveElsewhere("Touche « Par partie », puis dessine la courbe dans « Drop ».") { _, l ->
+        AutomationLane(l.target, mode = AutomationLane.SONG, songValues = List(8) { i -> 0.2f + 0.08f * i })
+    }
+
+    @Test fun aLoopCurveDrawnOverTheSongSaysPerPart() = loopCurveOverTheSong()
+    @Test @Config(qualifiers = "w800dp-h360dp-land-xhdpi") fun aLoopCurveDrawnOverTheSongSaysPerPartLyingDown() = loopCurveOverTheSong()
+
+    @Test fun aLoopCurveInAnotherPartSaysTheDrop() = loopCurveElsewhere("Ce geste se fait dans la partie « Drop ».") { p, l ->
+        val drop = p.allScenes.indexOfFirst { it.label == "Drop" }
+        l.copy(sceneValues = mapOf((if (drop == 0) 1 else 0) to l.sceneValues.getValue(drop)))
+    }
 
     private fun volumesRead(letters: Float) {
         RuntimeEnvironment.setFontScale(letters)

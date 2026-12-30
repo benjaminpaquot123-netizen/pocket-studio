@@ -44,4 +44,16 @@ class RepTuto6ModelTest {
             assertNull("$density: 8 bars of 10", away(10, 8, perBeat))
         }
     }
+
+    /** Minor: « Mettre « Drop » dans le morceau » stays while the curve « Par partie » is still empty (a curve just opened). */
+    @Test
+    fun anEmptyCurvePerPartKeepsTheWayIntoTheSong() {
+        val p = song(8).let { it.copy(song = it.song.take(1)) }
+        fun need(values: List<Float?>) = TutoPlay.button(step, p.copy(
+            automation = listOf(AutomationLane(AutoTarget.acid(0), mode = AutomationLane.PER_SCENE, sceneValues = mapOf(p.scene to values))),
+        ), target, null, TutoLevel.Pro)
+        assertEquals("an empty curve", TutoNeed.InSong("Drop"), need(emptyList()))
+        assertEquals("points taken off", TutoNeed.InSong("Drop"), need(List(16) { null }))
+        assertFalse("a curve drawn on the part needs no song", need(List(16) { 0.5f }) is TutoNeed.InSong)
+    }
 }

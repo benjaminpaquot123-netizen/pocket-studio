@@ -247,6 +247,14 @@ class SimuCma47EtatsTest {
     private fun graphe() = compose.onAllNodes(SemanticsMatcher("curve") { n -> n.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("song_lane_") == true }, useUnmergedTree = true)
         .fetchSemanticsNodes().firstOrNull()
 
+    /** The heights of what stands above the graph on the same page and changes with the first point. */
+    private fun auDessus(): String {
+        val d = compose.activity.resources.displayMetrics.density
+        return listOf("automation_entry", "automation_entry_open", "automation_entry_overview").joinToString { t ->
+            t + " " + compose.onAllNodes(hasTestTag(t), useUnmergedTree = true).fetchSemanticsNodes().map { (it.size.height / d).toInt() }
+        }
+    }
+
     /** « Créer la partie « Drop » » to the song's graph, whole on the screen and still empty. */
     private fun jusquAuGraphe(nom: String) {
         touche("Créer la partie « Drop »")
@@ -288,12 +296,14 @@ class SimuCma47EtatsTest {
     private fun jusquAuBravo(nom: String) {
         jusquAuGraphe(nom)
         val g = graphe()?.boundsInWindow
+        println("SIMU2 $nom hauteurs avant : ${auDessus()}")
         assertTrue("le graphe à l'écran ; vu : ${lu()}", g != null)
         println("SIMU2 $nom graphe : ${dp(g!!)}, taille ${graphe()!!.size}")
         fun x(k: Int) = g!!.left + g.width * (0.03f + 0.94f * k / 20f)
         fun y(k: Int) = g!!.top + g.height * (if (k <= 10) 0.8f - 0.06f * k else 0.2f + 0.06f * (k - 10))
         devant().performTouchInput { down(Offset(x(0), y(0))); for (k in 1..20) { advanceEventTime(30); moveTo(Offset(x(k), y(k))) }; up() }
         patiente()
+        println("SIMU2 $nom hauteurs après : ${auDessus()}")
         println("SIMU2 $nom graphe après le trait : ${graphe()?.let { dp(it.boundsInWindow) }}")
         photo("$nom-8b-trait")
         if (boutons("Déplier").isNotEmpty()) touche("Déplier")
@@ -313,6 +323,7 @@ class SimuCma47EtatsTest {
         jusquAuFiltre(nom, reprend = true)
         jusquAuGraphe(nom)
         val avant = graphe()!!.boundsInWindow
+        println("SIMU2 $nom hauteurs avant : ${auDessus()}")
         // One stroke, held half-way: what the finger still down has under it.
         devant().performTouchInput {
             down(Offset(avant.left + avant.width * 0.05f, avant.top + avant.height * 0.8f))
@@ -320,6 +331,7 @@ class SimuCma47EtatsTest {
         }
         poser()
         val pendant = graphe()!!.boundsInWindow
+        println("SIMU2 $nom hauteurs après : ${auDessus()}")
         photo("$nom-8c-doigt-pose")
         devant().performTouchInput { up() }
         println("SIMU2 doigt $nom : graphe ${dp(avant)} avant, ${dp(pendant)} doigt posé ; vu : ${lu()}")
@@ -398,15 +410,17 @@ class SimuCma47EtatsTest {
 
     // --- Very large text --------------------------------------------------------------------------------------------------------
 
-    private fun tresGrand(nom: String) {
+    private fun tresGrand(nom: String, avance: Boolean = false) {
         RuntimeEnvironment.setFontScale(2f)
-        ouvre()
-        jusquAuFiltre("grand-$nom", reprend = false) { sousLesYeux("très grande police, $nom, $it", "Chapitres") }
+        if (avance) ouvre(avantLeFiltre(), huitFaits) else ouvre()
+        jusquAuFiltre("grand-$nom", reprend = avance) { sousLesYeux("très grande police, $nom, $it", "Chapitres") }
         jusquAuBravo("grand-$nom")
     }
 
     @Test fun veryLargeText() = tresGrand("telephone")
     @Test @Config(sdk = [36], qualifiers = "w360dp-h640dp-xhdpi") fun veryLargeTextSmall() = tresGrand("petit")
+    @Test fun veryLargeTextFromChapterNine() = tresGrand("telephone-avance", avance = true)
+    @Test @Config(sdk = [36], qualifiers = "w360dp-h640dp-xhdpi") fun veryLargeTextFromChapterNineSmall() = tresGrand("petit-avance", avance = true)
 
     /** The way back to the chapters from the filter's step itself: whole, and wide enough for its word (48 dp, a finger). */
     private fun chapitresALEtape(nom: String) {
@@ -421,6 +435,21 @@ class SimuCma47EtatsTest {
 
     @Test fun veryLargeTextChaptersAtTheStep() = chapitresALEtape("telephone")
     @Test @Config(sdk = [36], qualifiers = "w360dp-h640dp-xhdpi") fun veryLargeTextChaptersAtTheStepSmall() = chapitresALEtape("petit")
+
+    /** The very first « Chapitres » of the instruction, asked for from a lesson already at chapter 9. */
+    private fun premierChapitres(nom: String) {
+        RuntimeEnvironment.setFontScale(2f)
+        ouvre(avantLeFiltre(), huitFaits)
+        touche("J'apprends"); touche("Pro"); touche("Acid techno")
+        surLeMorceau(morceau()!!)
+        val d = compose.activity.resources.displayMetrics.density
+        val b = boutons("Chapitres")
+        println("SIMU2 premier $nom « Chapitres » : ${b.map { dp(it.boundsInWindow) }}")
+        assertTrue("« Chapitres », que la consigne fait toucher, ne se lit pas ; vu : ${lu()}", b.any { entier(it) && it.boundsInWindow.width >= 48 * d - 1 })
+    }
+
+    @Test fun veryLargeTextFirstChapters() = premierChapitres("telephone")
+    @Test @Config(sdk = [36], qualifiers = "w360dp-h640dp-xhdpi") fun veryLargeTextFirstChaptersSmall() = premierChapitres("petit")
 
     // --- « Mes projets » ----------------------------------------------------------------------------------------------------------
 

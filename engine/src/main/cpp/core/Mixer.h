@@ -357,7 +357,8 @@ private:
     void processChunk(const float* const* channels, const float* const* rights, const float* direct, float* out, int n,
                       int outChannels, int offset);
     // The inserts of `ch` over l/r, each slot heard as far as its « Joue dans » gate lets it.
-    void processInserts(int ch, float* l, float* r, int n, bool silent);
+    // `fed`: the strip gets sound of its own (a removed track's gets none, a layer's only lets go).
+    void processInserts(int ch, float* l, float* r, int n, bool silent, bool fed);
     void applyGate(int ch, int slot, bool on);
     struct Gate {
         bool on = true;

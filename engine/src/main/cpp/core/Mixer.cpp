@@ -202,7 +202,7 @@ void Mixer::requestType(int ch, int slot, int type) {
     const int current = inserts_[static_cast<size_t>(ch)][static_cast<size_t>(slot)].type();
     if (sw.type >= 0) {
         // Still fading out: back to the effect in place (it fades in again), or another one waits.
-        if (sw.ringsOut && type != InsertSlot::None) {
+        if (sw.ringsOut) {
             // The strip is in use again: nothing of what it played before comes back, the effect starts anew.
             sw.ringsOut = false;
         } else if (type == current) {
@@ -359,7 +359,7 @@ bool allFinite(const float* l, const float* r, int n) {
 }
 }  // namespace
 
-void Mixer::processInserts(int ch, float* l, float* r, int n, bool silent) {
+void Mixer::processInserts(int ch, float* l, float* r, int n, bool silent, bool fed) {
     auto& strip = inserts_[static_cast<size_t>(ch)];
     auto& gates = gates_[static_cast<size_t>(ch)];
     auto& swaps = swaps_[static_cast<size_t>(ch)];
@@ -394,8 +394,10 @@ void Mixer::processInserts(int ch, float* l, float* r, int n, bool silent) {
             slot.missBeats(n);  // REV-71: its beats are not kept for when it plays again
             continue;
         }
-        // A strip emptied dies away in kRingOutMs, unless another effect waits for the memory it holds.
-        const float outStep = sw.ringsOut && !unitWaits_ ? gateStep_ * kGateMs / kRingOutMs : gateStep_;
+        // A strip emptied dies away in kRingOutMs, unless another effect waits for the memory it holds or
+        // the strip still gets sound of its own once a removed track would have faded out (20 ms).
+        const bool inUse = fed && sw.fade < 1.0f - 20.0f / kRingOutMs;
+        const float outStep = sw.ringsOut && !unitWaits_ && !inUse ? gateStep_ * kGateMs / kRingOutMs : gateStep_;
         // Gliding in or out (a scene's « Joue dans », an effect swapped): the dry sound and the
         // effect's, crossfaded. An effect fading out for another one is swapped on the frame its
         // share reaches 0, and the new one glides in from there (the same whatever the blocks).
@@ -860,7 +862,7 @@ void Mixer::processChunk(const float* const* channels, const float* const* right
             std::memcpy(&level, &copyPeak, sizeof level);
         }
         if (activeInserts_[static_cast<size_t>(ch)] > 0) {
-            processInserts(ch, chL_.data(), chR_.data(), n, level == 0.0f);
+            processInserts(ch, chL_.data(), chR_.data(), n, level == 0.0f, channels[ch] && !isLayer(ch) && level > 0.0f);
             level = std::max(level, blockPeak(chL_.data(), chR_.data(), n));
         }
         // The layers that pass the track's inserts by (a clean sub under a driven bass).
@@ -1072,7 +1074,7 @@ void Mixer::processChunk(const float* const* channels, const float* const* right
     }
     float masterLevel = blockPeak(mL_.data(), mR_.data(), n);
     if (activeInserts_[kMaster] > 0 && masterFxOn_) {
-        processInserts(kMaster, mL_.data(), mR_.data(), n, masterLevel == 0.0f);
+        processInserts(kMaster, mL_.data(), mR_.data(), n, masterLevel == 0.0f, true);
         masterLevel = std::max(masterLevel, blockPeak(mL_.data(), mR_.data(), n));
     } else {
         finishSwaps(kMaster);

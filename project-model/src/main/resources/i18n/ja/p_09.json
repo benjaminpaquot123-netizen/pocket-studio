@@ -1,4 +1,5 @@
 {
   "Coups effacés : %d": "消したヒット：%d",
-  "Plus de place au-dessus de la dernière couche : baisse-la pour en ajouter une autre.": "最後のレイヤーの上に空きがありません。下げると、もう1つ追加できます。"
+  "Plus de place au-dessus de la dernière couche : baisse-la pour en ajouter une autre.": "最後のレイヤーの上に空きがありません。下げると、もう1つ追加できます。",
+  "À ce tempo, « %1$s » est trop long pour une boucle (mesures au plus : %2$d) : choisis « Tout le morceau » pour qu'il joue en entier.": "このテンポでは「%1$s」はループには長すぎます（最大小節数：%2$d）。最後まで鳴らすには「曲全体」を選んでください。"
 }

@@ -35,7 +35,7 @@ internal fun RhythmViewModel.importSampleBody(uri: Uri) {
 }
 
 /** Whether [pcm], read by [AudioDecoder.decode], is only the start of its file. */
-internal fun isFileCut(pcm: Pcm): Boolean = pcm.seconds >= AudioDecoder.MAX_SECONDS - 0.5
+internal fun isFileCut(pcm: Pcm): Boolean = pcm.frames >= AudioDecoder.MAX_SECONDS.toLong() * pcm.sampleRate
 
 /** What is said then, as on an audio track. */
 internal fun fileCutWords(): String = tr("Ce fichier dure plus de %d minutes : seul le début est gardé.", AudioDecoder.MAX_SECONDS / 60)

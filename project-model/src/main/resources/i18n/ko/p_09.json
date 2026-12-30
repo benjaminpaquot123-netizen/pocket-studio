@@ -1,4 +1,5 @@
 {
   "Coups effacés : %d": "지운 히트: %d",
-  "Plus de place au-dessus de la dernière couche : baisse-la pour en ajouter une autre.": "마지막 레이어 위에 자리가 없어요: 낮추면 하나 더 추가할 수 있어요."
+  "Plus de place au-dessus de la dernière couche : baisse-la pour en ajouter une autre.": "마지막 레이어 위에 자리가 없어요: 낮추면 하나 더 추가할 수 있어요.",
+  "À ce tempo, « %1$s » est trop long pour une boucle (mesures au plus : %2$d) : choisis « Tout le morceau » pour qu'il joue en entier.": "이 템포에서 “%1$s”은(는) 루프로 쓰기에 너무 길어요(최대 마디 수: %2$d): 전부 재생하려면 “곡 전체”를 선택하세요."
 }

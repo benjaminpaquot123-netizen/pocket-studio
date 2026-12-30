@@ -1,4 +1,5 @@
 {
   "Coups effacés : %d": "Usunięte uderzenia: %d",
-  "Plus de place au-dessus de la dernière couche : baisse-la pour en ajouter une autre.": "Nie ma miejsca nad ostatnią warstwą: obniż ją, aby dodać kolejną."
+  "Plus de place au-dessus de la dernière couche : baisse-la pour en ajouter une autre.": "Nie ma miejsca nad ostatnią warstwą: obniż ją, aby dodać kolejną.",
+  "À ce tempo, « %1$s » est trop long pour une boucle (mesures au plus : %2$d) : choisis « Tout le morceau » pour qu'il joue en entier.": "W tym tempie „%1$s” jest za długie na pętlę (taktów najwyżej: %2$d): wybierz „Cały utwór”, aby zagrało w całości."
 }

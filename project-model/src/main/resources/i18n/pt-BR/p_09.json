@@ -1,4 +1,5 @@
 {
   "Coups effacés : %d": "Batidas apagadas: %d",
-  "Plus de place au-dessus de la dernière couche : baisse-la pour en ajouter une autre.": "Não há mais espaço acima da última camada: abaixe-a para adicionar outra."
+  "Plus de place au-dessus de la dernière couche : baisse-la pour en ajouter une autre.": "Não há mais espaço acima da última camada: abaixe-a para adicionar outra.",
+  "À ce tempo, « %1$s » est trop long pour une boucle (mesures au plus : %2$d) : choisis « Tout le morceau » pour qu'il joue en entier.": "Neste andamento, “%1$s” é longo demais para um loop (compassos no máximo: %2$d): escolha “A música inteira” para tocar por inteiro."
 }

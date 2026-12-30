@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.SemanticsActions
@@ -15,6 +16,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.model.i18n.tr
@@ -78,6 +80,35 @@ class P06LegendeTest {
                 if (middle !in zone) wrong += "$l × $f: « $word » at $middle, its zone is $zone"
                 if (r.lineCount > 1 || r.isLineEllipsized(0) || r.getLineRight(0) - r.getLineLeft(0) > r.size.width + 1f) wrong += "$l × $f: « $word » is cut"
             }
+        }
+        assertTrue("${wrong.size}:\n${wrong.take(20).joinToString("\n")}", wrong.isEmpty())
+    }
+
+    /** The legend stands in a card of the Mix, and in a bigger interface: no word of it loses an end, and the three are the same size. */
+    @Test
+    fun noWordIsCutInTheMixCard() {
+        val wrong = ArrayList<String>()
+        var font by mutableStateOf(1f)
+        var room by mutableStateOf(328)
+        compose.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, font), LocalLayoutDirection provides com.pocketstudio.ui.layoutDirectionOf(lang.rtl)) {
+                PocketStudioTheme { key(lang) { SpectrumView(FloatArray(40) { -20f - it }, Modifier.width(room.dp)) } }
+            }
+        }
+        for (w in listOf(328, 304, 221)) for (f in listOf(1f, 1.3f, 2f)) for (l in Lang.entries) {
+            I18n.lang = l
+            lang = l
+            font = f
+            room = w
+            compose.waitForIdle()
+            val seen = listOf(tr("Graves"), tr("Médiums"), tr("Aigus")).map { word ->
+                val got = ArrayList<TextLayoutResult>()
+                compose.onAllNodesWithText(word, useUnmergedTree = true).fetchSemanticsNodes().single().config[SemanticsActions.GetTextLayoutResult].action?.invoke(got)
+                got.single()
+            }
+            // The word's own width, before any limit: the layout read back is never wider than its place.
+            for (r in seen) if (r.multiParagraph.maxIntrinsicWidth > r.size.width + 0.5f) wrong += "$l, $w dp × $f: « ${r.layoutInput.text} » needs ${r.multiParagraph.maxIntrinsicWidth} px and has ${r.size.width}"
+            if (seen.map { it.layoutInput.style.fontSize.value }.toSet().size != 1) wrong += "$l, $w dp × $f: ${seen.map { it.layoutInput.style.fontSize }}"
         }
         assertTrue("${wrong.size}:\n${wrong.take(20).joinToString("\n")}", wrong.isEmpty())
     }

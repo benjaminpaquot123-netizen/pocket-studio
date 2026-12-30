@@ -142,6 +142,16 @@ class C18t32RetourAssistantTest {
         assertTrue("the assistant I was in is gone, without a word: ${texts().takeLast(12)}", shown("wizard") || shown("launch"))
     }
 
+    /** The same, the song long to read as the app comes back (a phone under load): the assistant shows once it is read. */
+    @Test
+    fun theAssistantIsStillThereAfterAKillOnASlowOpening() {
+        launch(); tap("welcome_guided"); if (shown("mode_card_simple")) tap("mode_card_simple")
+        await("the assistant") { shown("wizard") }
+        com.pocketstudio.app.rhythm.ClosingSaves.launch { kotlinx.coroutines.delay(1_500) }  // the opening waits for it
+        killedAndReopened()
+        assertTrue("the assistant I was in is gone, without a word: ${texts().takeLast(12)}", shown("wizard") || shown("launch"))
+    }
+
     /** The same, half way: the step, the style, the mood, the sounds and the length chosen are all found again. */
     @Test
     fun theAssistantComesBackAtTheSameStepWithMyChoices() {

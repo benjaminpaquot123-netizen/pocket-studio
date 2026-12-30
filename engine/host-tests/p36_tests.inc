@@ -515,6 +515,35 @@ void testBrakesTooCloseToEachOtherDoNotClick() {
     CHECK(back < 0.015f);
 }
 
+/** S-19-4. A curve on « Unison » changes the number of voices on its step, whatever the phone's audio block. */
+void testUnisonCurveIsTheSameWhateverTheBlock() {
+    using P = ps::Synth;
+    std::vector<float> first;
+    for (const int block : {64, 96, 192, 256, 480}) {
+        const auto held = std::make_unique<ps::Engine>(kRate);
+        ps::Engine& engine = *held;
+        softTone(engine);
+        engine.post({C::SynthParam, 1.0f / 3.0f, P::Osc1Wave});
+        engine.post({C::SynthParam, 0.4f, P::UnisonDetune});
+        engine.post({C::SetTempo, 133.0f});
+        engine.post({C::SetAutomationTarget, 0.0f, 0, ps::Automation::pack(ps::Automation::Synth, 2, 0, P::Unison)});
+        for (int i = 0; i < 16; ++i) engine.post({C::SetAutomationPoint, static_cast<float>(i * 5 % 7) / 6.0f, 0, i});
+        engine.post({C::SynthNoteOn, 0.9f, 45});
+        renderOut(engine, 960 * 10, block);
+        engine.post({C::SetTransport, 1.0f});
+        const auto out = renderOut(engine, 5760 * 12, block);
+        if (first.empty()) {
+            first = out;
+            continue;
+        }
+        double gap = 0.0, all = 0.0;
+        for (size_t i = 0; i < out.size(); ++i) gap += std::pow(out[i] - first[i], 2.0), all += std::pow(first[i], 2.0);
+        const double db = 10.0 * std::log10(std::max(1e-12, gap / all));
+        std::printf("  blocks of %d against 64: difference %.1f dB\n", block, db);
+        CHECK(db < -50.0);
+    }
+}
+
 }  // namespace p36
 
 #define PS_P36_TESTS \
@@ -530,4 +559,5 @@ void testBrakesTooCloseToEachOtherDoNotClick() {
     {"p36_song_comes_in_on_time_after_a_tempo_moved_in_the_count_in", p36::testSongComesInOnTimeAfterATempoMovedInTheCountIn}, \
     {"p36_brake_pressed_again_right_after_letting_go_does_not_click", p36::testBrakePressedAgainRightAfterLettingGoDoesNotClick}, \
     {"p36_brakes_too_close_to_each_other_do_not_click", p36::testBrakesTooCloseToEachOtherDoNotClick}, \
+    {"p36_unison_curve_is_the_same_whatever_the_block", p36::testUnisonCurveIsTheSameWhateverTheBlock}, \
 

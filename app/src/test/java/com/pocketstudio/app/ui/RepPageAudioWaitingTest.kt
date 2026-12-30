@@ -48,17 +48,20 @@ class RepPageAudioWaitingTest {
 
     private fun recordTop() = compose.onNodeWithTag("audio_record_0").fetchSemanticsNode().boundsInRoot.top
 
-    private fun playingOnTheAudioPage(font: Float) {
+    private fun playingOnTheAudioPage(font: Float, ui: Float = 1f) {
         RuntimeEnvironment.setFontScale(font)
-        h.start(simple = true)
+        h.start(simple = true, scale = ui)
         tap("tab_simple_Rythme")
         tap("top_record")
         tap("record_choice_mic")
         tap("record_place_go")
         h.vm.dismissNotice()
         compose.waitForIdle()
+        if (ui > 1f) compose.onNodeWithTag("audio_record_0").performScrollTo()
+        val still = recordTop()
         tap("top_play")
         assertTrue("the music plays", h.vm.transport.value.playing)
+        assertEquals("« Enregistrer » moved as the music started", still, recordTop())
     }
 
     /** What picking « B » does while « A » plays: it waits for the bar line (no engine here to stage it, so said as it says it). */
@@ -74,8 +77,8 @@ class RepPageAudioWaitingTest {
             .assertTextContains(tr("%s arrive à la prochaine mesure…", p.sceneTitle(1)))
     }
 
-    private fun recordStays(font: Float) {
-        playingOnTheAudioPage(font)
+    private fun recordStays(font: Float, ui: Float = 1f) {
+        playingOnTheAudioPage(font, ui)
         compose.onNodeWithTag("audio_record_0").assertIsDisplayed()
         val before = recordTop()
         pickTheOtherPart()
@@ -92,6 +95,10 @@ class RepPageAudioWaitingTest {
     @Test fun recordStaysAsAPartWaitsAt150() = recordStays(1.5f)
 
     @Test fun recordStaysAsAPartWaitsAt200() = recordStays(2f)
+
+    @Test fun recordStaysWithTheInterfaceAt130() = recordStays(1f, 1.3f)
+
+    @Test fun recordStaysWithBothAt130() = recordStays(1.3f, 1.3f)
 
     /** The page scrolled down to the last button: the note is read there too, and the page does not move. */
     @Test

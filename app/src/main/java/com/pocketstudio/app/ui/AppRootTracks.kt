@@ -85,7 +85,14 @@ internal fun PartHeaderLine(vm: RhythmViewModel, simple: Boolean, shown: Boolean
     val bigText = LocalDensity.current.fontScale > 1.3f
     val kept = if (still && !bigText) partPlayNotes() + listOfNotNull(nameSaid) else emptyList()
     val quiet = still && bigText && header.note in partPlayNotes()
-    val said = if (header.note == null || quiet) header.copy(note = nameSaid) else header
+    // The waiting part laid over the page is read in place of the note here, as when both shared this line; its place stays.
+    val readApart = waitingApart && kept.isNotEmpty() &&
+        waitingNote(project, transport.playing, transport.playing && sessionUi.songIndex >= 0, sessionUi.pending) != null
+    val said = when {
+        readApart -> header.copy(note = null)
+        header.note == null || quiet -> header.copy(note = nameSaid)
+        else -> header
+    }
     // Audit final (20 M16): the Mode simple's top bar has no part chip; the part is chosen here.
     // [chipSaysPart]: the top bar's part chip is there too, upright as well; the line only for its note.
     if (shown && ((!lying && !chipSaysPart) || header.note != null)) {

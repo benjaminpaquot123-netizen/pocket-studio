@@ -1,1 +1,17 @@
-{}
+{
+  "Tes changements valent pour un seul passage de %2$s.": "Le tue modifiche valgono per un solo passaggio di %2$s.",
+  "Tes changements valent pour les %1$d passages de %2$s.": "Le tue modifiche valgono per tutti i %1$d passaggi di %2$s.",
+  "l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "l'energia 4 richiede una variante tutta sua, e le %d parti sono occupate. Svuotane una per continuare.",
+  "l'énergie 2 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "l'energia 2 richiede una variante tutta sua, e le %d parti sono occupate. Svuotane una per continuare.",
+  "l'énergie 3 demande une batterie, en plus de la 808 seule.": "l'energia 3 richiede una batteria, oltre alla sola 808.",
+  "l'énergie 2 garde la basse, et cette partie n'a pas de basse.": "l'energia 2 tiene il basso, e questa parte non ha un basso.",
+  "l'énergie 2 coupe la batterie, et rien d'autre ne joue dans cette partie.": "l'energia 2 silenzia la batteria, e in questa parte non suona altro.",
+  "l'énergie 1 coupe la batterie et la basse, et rien d'autre ne joue dans cette partie.": "l'energia 1 silenzia la batteria e il basso, e in questa parte non suona altro.",
+  "1 bout n'a pas pu suivre : %2$s": "1 pezzo non ha potuto seguire: %2$s",
+  "%1$d bouts n'ont pas pu suivre : %2$s": "%1$d pezzi non hanno potuto seguire: %2$s",
+  "Rien n'a changé : %s": "Non è cambiato niente: %s",
+  "Il n'y a plus la place de copier ce bout : %2$d parties au plus dans le morceau. Retires-en pour continuer.": "Non c'è più posto per copiare questo pezzo: al massimo %2$d parti nel brano. Togline qualcuna per continuare.",
+  "Il n'y a plus la place de copier ces %1$d bouts : %2$d parties au plus dans le morceau. Retires-en pour continuer.": "Non c'è più posto per copiare questi %1$d pezzi: al massimo %2$d parti nel brano. Togline qualcuna per continuare.",
+  "Tu règles le bout %1$d sur %2$d : %3$s.": "Stai regolando il pezzo %1$d di %2$d: %3$s.",
+  "« Monter », « Descendre » et « Dupliquer » prennent toute la partie.": "“Sposta su”, “Sposta giù” e “Duplica” prendono tutta la parte."
+}

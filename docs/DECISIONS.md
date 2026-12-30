@@ -2374,3 +2374,4 @@
 - 2026-12-30 · Dette du juge du paquet 53 : payée par de vieux rouges rejoués et prouvés (REP-PREUVES-53), pas par un boost. Retour arrière : aucun besoin.
 - 2026-12-30 · Page Audio : au-dessus de 130 % de lettres, l'en-tête ne garde plus la place de ses phrases (REP-ETAGE-1C) ; un nom lisible en entier passe avant un bouton immobile. Retour arrière : revert de 1C.
 - 2026-12-30 · Fichiers ajoutés en cours de lot, oubliés par les fiches du chef : REP-FILTRE reçoit `SimuCma47EtatsTest.kt`, `SimuConsignesTest.kt` (l.633-635) et `RecetteReprise.kt` (l.18), le geste « · Drop » n'existant plus ; REP-PAGE-AUDIO reçoit `SimpleAudioHead` de `AppRootTabAudio.kt`, avec captures de l'en-tête du Remix à 100, 130 et 200 %. Retour arrière : revert du lot.
+- 2026-12-30 · lot « banc-bases » (rep) : 9 décision(s) dans `docs/decisions/rep-banc-bases.md`

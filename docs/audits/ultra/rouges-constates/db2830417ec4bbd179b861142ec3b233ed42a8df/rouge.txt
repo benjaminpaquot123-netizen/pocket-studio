@@ -1,3 +1,0 @@
-parent: fb1d7ea5d47fd697e73bdeb15a6e2bb41732795e
-test: RepV1WholeSongCellTest#aPassageStillPlaysOnceTheDrumsOfItsBrickAreEmptied
-rejoué : 2026-12-30, worktree jetable détaché à fb1d7ea5d, gradlew --rerun : « org.junit.ComparisonFailure: expected:<[prêt]> but was:<[vide]> » ; vert.xml : le même test sur db2830417

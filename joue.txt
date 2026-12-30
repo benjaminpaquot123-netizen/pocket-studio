@@ -1,0 +1,5 @@
+joue: bash scripts/bench/fusion-equipes.sh rep banc-bases restes-pistes restes-fil
+joue: bash scripts/bench/fusion-equipes.sh p 04 01 03 02 07 05 37 38 33
+joue: bash scripts/bench/fusion-equipes.sh t18 07 17 16 08 13
+joue: bash scripts/bench/fusion-equipes.sh c18t 57b
+duree: 1831 s

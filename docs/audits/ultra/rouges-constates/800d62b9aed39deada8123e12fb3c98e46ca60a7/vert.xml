@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.rhythm.C18t21MidiTrackTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-25T00:56:57.791Z" hostname="vm" time="2.797">
-  <properties/>
-  <testcase name="notesImportedOnTheSecondTrackLeaveTheFirstAlone" classname="com.pocketstudio.app.rhythm.C18t21MidiTrackTest" time="2.126"/>
-  <testcase name="controlNotesImportedOnTheFirstTrackLandThere" classname="com.pocketstudio.app.rhythm.C18t21MidiTrackTest" time="0.665"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

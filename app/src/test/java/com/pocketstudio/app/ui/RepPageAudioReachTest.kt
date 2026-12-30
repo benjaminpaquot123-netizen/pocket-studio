@@ -79,8 +79,8 @@ class RepPageAudioReachTest {
     }
 
     /** « Même avec ce message, j'atteins « Enregistrer », dans toutes les langues. » */
-    private fun recordIsReachedUnderTheMessage(lang: Lang) {
-        voicePage(1f, 2f, lang)
+    private fun recordIsReachedUnderTheMessage(lang: Lang, ui: Float = 1f, font: Float = 2f) {
+        voicePage(ui, font, lang)
         // The same words, marked: the touch says them again.
         h.vm._notice.value = h.vm.notice.value + " "
         compose.waitForIdle()
@@ -101,4 +101,17 @@ class RepPageAudioReachTest {
     @Test fun recordReachedUnderTheMessageInGerman() = recordIsReachedUnderTheMessage(Lang.DE)
 
     @Test fun recordReachedUnderTheMessageInDutch() = recordIsReachedUnderTheMessage(Lang.NL)
+
+    @Test fun recordReachedUnderTheMessageWithTheInterfaceAt130() = recordIsReachedUnderTheMessage(Lang.FR, 1.3f, 1f)
+
+    @Test fun recordReachedUnderTheMessageWithTheInterfaceAt130InGerman() = recordIsReachedUnderTheMessage(Lang.DE, 1.3f, 1f)
+
+    @Test fun recordReachedUnderTheMessageWithTheInterfaceAt130InDutch() = recordIsReachedUnderTheMessage(Lang.NL, 1.3f, 1f)
+
+    @Test fun recordReachedUnderTheMessageWithBothAt130() = recordIsReachedUnderTheMessage(Lang.FR, 1.3f, 1.3f)
+
+    @Test fun recordReachedUnderTheMessageWithTheInterfaceAt130AndTheTextAt150() =
+        recordIsReachedUnderTheMessage(Lang.FR, 1.3f, 1.5f)
+
+    @Test fun recordReachedUnderTheMessageWithTheInterfaceAt115() = recordIsReachedUnderTheMessage(Lang.FR, 1.15f, 1f)
 }

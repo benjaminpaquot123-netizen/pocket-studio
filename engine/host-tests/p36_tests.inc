@@ -89,8 +89,87 @@ void testHeldNoteKeepsItsPitchWhenTheRootMoves() {
     CHECK(std::abs(next - 440) <= 5);
 }
 
+/**
+ * How long a « throw » lasts, in frames. The grid off: it starts [press] frames after the first step, and play is
+ * given again [wait] frames later, at a new tempo when [bpm] > 0.
+ */
+int throwFrames(float swing, int press, int wait, float bpm = 0.0f, int countIn = 0, int stopFor = -1) {
+    ps::Engine engine(kRate);
+    engine.post({C::SetSwing, swing});
+    engine.post({C::SetPerformance, 0.0f, ps::PerformanceFx::Grid});
+    engine.post({C::SetTransport, 1.0f});
+    renderOut(engine, press, 32);
+    engine.post({C::SetMacro, 1.0f, 2, ps::Mixer::kThrowMacro});
+    int on = 0;
+    const auto run = [&](int until) {
+        while (on < until) {
+            renderOut(engine, 32, 32);
+            if (!engine.mixer().throwing(2, 0)) return;
+            on += 32;
+        }
+    };
+    renderOut(engine, 32, 32);
+    CHECK(engine.mixer().throwing(2, 0));
+    on = 32;
+    if (wait > 0) {
+        run(wait);
+        if (countIn > 0 || stopFor >= 0) engine.post({C::SetTransport, 0.0f});
+        if (stopFor > 0) {
+            renderOut(engine, stopFor, 32);
+            on += stopFor;
+        }
+        engine.post({C::SetTransport, 1.0f, countIn});
+        if (bpm > 0.0f) engine.post({C::SetTempo, bpm});
+        renderOut(engine, 64, 32);
+        on += 64;
+    }
+    run(kRate * 4);
+    return on;
+}
+
+/** S-n1-4. A throw restarted with swing lasts as long as the one left alone, whatever the step it was pressed on. */
+void testThrowGivenPlayAgainWithSwingLastsItsBeat() {
+    for (const int press : {1600, 6400, 9728, 13600, 22400}) {
+        const int alone = throwFrames(0.6f, press, 0);
+        for (const int wait : {1600, 4800, 8000, 12800}) {
+            const int again = throwFrames(0.6f, press, wait);
+            std::printf("  pressed at %d, play again after %d: %.3f beat, alone %.3f\n", press, wait, again / 24000.0, alone / 24000.0);
+            CHECK(std::abs(again - alone) <= 64);
+        }
+    }
+}
+
+/** S-n1-4. The tempo changed at the restart itself: what was played counts at the old tempo, the rest at the new one. */
+void testThrowRestartedAtANewTempoLastsItsBeat() {
+    const int alone = throwFrames(0.0f, 1600, 0);
+    for (const float bpm : {60.0f, 240.0f}) {
+        for (const int wait : {1600, 8000, 12800}) {
+            const int again = throwFrames(0.0f, 1600, wait, bpm);
+            // Its beat is counted from the step it was pressed on, as without a restart.
+            const double due = wait + (alone - wait) * 120.0 / bpm;
+            std::printf("  %.0f BPM after %d frames: %d frames, due %.0f\n", bpm, wait, again, due);
+            CHECK(std::fabs(again - due) <= 96.0);
+        }
+    }
+}
+
+/** S-n1-3. Stop then play with a count-in: the throw going on ends on time, not at the stop. Stopped for good, it ends. */
+void testThrowGoesOnOverStopAndACountIn() {
+    const int alone = throwFrames(0.0f, 1600, 0);
+    for (const int stopFor : {0, 320, 4800}) {
+        for (const int countIn : {0, 1, 2}) {
+            const int again = throwFrames(0.0f, 1600, 4800, 0.0f, countIn, stopFor);
+            std::printf("  stopped %d frames, %d bar(s) counted in: %d frames, alone %d\n", stopFor, countIn, again, alone);
+            CHECK(std::abs(again - alone) <= 96);
+        }
+    }
+}
+
 }  // namespace p36
 
 #define PS_P36_TESTS \
     {"p36_held_note_keeps_its_pitch_when_the_root_moves", p36::testHeldNoteKeepsItsPitchWhenTheRootMoves}, \
+    {"p36_throw_given_play_again_with_swing_lasts_its_beat", p36::testThrowGivenPlayAgainWithSwingLastsItsBeat}, \
+    {"p36_throw_restarted_at_a_new_tempo_lasts_its_beat", p36::testThrowRestartedAtANewTempoLastsItsBeat}, \
+    {"p36_throw_goes_on_over_stop_and_a_count_in", p36::testThrowGoesOnOverStopAndACountIn}, \
 

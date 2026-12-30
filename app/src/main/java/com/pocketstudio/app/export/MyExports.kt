@@ -239,8 +239,8 @@ fun MyExportsDialog(
                     list.isEmpty() -> Text(tr("Rien ici pour l'instant. Tout ce que tu partages s'ajoute ici : les sons dans Musique › BenStudio, les vidéos dans Films › BenStudio, les .zip dans Documents › BenStudio, sur cet appareil."), modifier = Modifier.testTag("my_exports_empty"))
                     else -> {
                         Text(MyExports.where(), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
-                        if (ear.failed) Text(tr("L'écoute n'a pas pu démarrer."), style = MaterialTheme.typography.bodyMedium, color = Neon.Amber,
-                            modifier = Modifier.testTag("my_exports_listen_failed"))
+                        ear.failed?.let { why -> Text(tr("L'écoute n'a pas pu démarrer.") + " " + why, style = MaterialTheme.typography.bodyMedium, color = Neon.Amber,
+                            modifier = Modifier.testTag("my_exports_listen_failed")) }
                         MyExportsList(list, listen = { ear.toggle(it.uri) }, playing = ear.playing) { ear.stop(); MyExports.share(context, it) }
                     }
                 }
@@ -255,8 +255,8 @@ private class FileEar(private val context: Context) {
     /** The file being heard. */
     var playing by mutableStateOf<Uri?>(null)
         private set
-    /** The last file asked for could not be played. */
-    var failed by mutableStateOf(false)
+    /** The last file asked for could not be played: why (V2-414); null when it plays. */
+    var failed by mutableStateOf<String?>(null)
         private set
     private var player: MediaPlayer? = null
     private val sound = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
@@ -281,7 +281,7 @@ private class FileEar(private val context: Context) {
     private fun play(uri: Uri) {
         // A call holds the sound: nothing plays over it.
         if (audio?.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
-            failed = true
+            failed = tr("Un appel ou une autre appli utilise le son : réessaie après.")
             return
         }
         val p = MediaPlayer()
@@ -292,14 +292,24 @@ private class FileEar(private val context: Context) {
             p.setAudioAttributes(sound)
             p.setOnPreparedListener { it.start() }
             p.setOnCompletionListener { stop() }
-            p.setOnErrorListener { _, _, _ -> stop(); failed = true; true }
+            p.setOnErrorListener { _, _, _ -> stop(); failed = whyUnread(uri); true }
             p.setDataSource(context, uri)
             p.prepareAsync()
-        }.onFailure { stop(); failed = true }
+        }.onFailure { stop(); failed = whyUnread(uri) }
+    }
+
+    /** V2-414: the player never says a file is gone (Android hides why it could not open it): asked of the file itself. */
+    private fun whyUnread(uri: Uri): String = try {
+        context.contentResolver.openAssetFileDescriptor(uri, "r")?.close()
+        tr("Son illisible.")
+    } catch (_: java.io.FileNotFoundException) {
+        tr("Ce fichier n'est plus sur le téléphone.")
+    } catch (_: Exception) {
+        tr("Son illisible.")
     }
 
     fun stop() {
-        failed = false
+        failed = null
         playing = null
         player?.release() ?: return
         player = null

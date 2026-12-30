@@ -1,9 +1,6 @@
 {
-  "La mesure %1$d était remplie : elle est remplacée par la mesure %2$d.": "Birama %1$d sudah terisi: diganti dengan birama %2$d.",
   "La note d'origine du son passe à %s, pour suivre tes notes.": "Nada dasar suara menjadi %s, mengikuti not-notmu.",
   "La prise commence dans %d…": "Rekaman mulai dalam %d…",
-  "Les mesures %1$d et %2$d sont déjà pareilles : rien n'a changé.": "Birama %1$d dan %2$d sudah sama: tidak ada yang berubah.",
-  "Mesure %1$d copiée dans la mesure %2$d.": "Birama %1$d disalin ke birama %2$d.",
   "Pas en rythme ? Décale la prise": "Tidak pas irama? Geser rekamannya",
   "Ta prise est sur le pad %d.": "Rekamanmu ada di pad %d."
 }

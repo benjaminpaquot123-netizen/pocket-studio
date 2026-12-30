@@ -53,7 +53,7 @@ internal fun ColumnScope.VoicePage(shell: Shell) {
     val recordTarget by rhythmVm.recordTarget.collectAsStateWithLifecycle()
     val takeSaving by rhythmVm.takeSaving.collectAsStateWithLifecycle()
     val takesAlone by rhythmVm.alone.collectAsStateWithLifecycle()
-WithPartHeader(rhythmVm, simple) { partModifier ->
+WithPartHeader(rhythmVm, simple, keepsNotePlace = true) { partModifier ->
     if (!simple) VoiceDotLine()
                                     AudioTracksScreen(
         AudioTracksUi(

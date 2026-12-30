@@ -1,1 +1,6 @@
-{}
+{
+  "La boucle est pleine (%s) : efface des notes pour en ajouter.": "循环已满（%s）：删除一些音符才能添加新的。",
+  "Mesure %1$d : copiée dans la mesure %2$d.": "第 %1$d 小节已复制到第 %2$d 小节。",
+  "Mesure %1$d : elle était remplie, elle est remplacée par la mesure %2$d.": "第 %1$d 小节原本有内容：已替换为第 %2$d 小节。",
+  "Mesures %1$d et %2$d : déjà pareilles, rien n'a changé.": "第 %1$d 和第 %2$d 小节已经相同：没有任何变化。"
+}

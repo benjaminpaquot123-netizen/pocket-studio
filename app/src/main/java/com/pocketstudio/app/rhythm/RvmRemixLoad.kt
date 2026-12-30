@@ -52,6 +52,8 @@ internal fun RhythmViewModel.stretchStems(source: NativeStems, id: String, ratio
         val p = project.value
         if (!isActive || p.remix.setId != id || p.remix.stretchFor(p.tempoBpm) != ratio || stems !== source) {
             copy?.close()
+            // C18-remix-54: nothing left to fit (the tempo came back): « Calage… » goes. Cancelled, the next one says its own.
+            if (isActive) _remixStretching.value = false
             return@launch
         }
         _remixStretching.value = false
@@ -112,7 +114,7 @@ internal fun RhythmViewModel.loadStems(id: String) {
                 stemsLoadEnded(loaded = false)
                 // C18-rythme-162: said once; every scene change reads it again, and says it no more.
                 if (absenceSaid.put(this@loadStems, id) != id || asked) _notice.value = tr("Les pistes de « %s » ne sont plus sur l'appareil (ou la mémoire manque). Sépare à nouveau le morceau.", wanted.name)
-            }
+            } else if (wanted.setId != null) pushRemix()  // C18-remix-143: another song was chosen meanwhile
             return@launch
         }
         if (wanted.setId != id) {

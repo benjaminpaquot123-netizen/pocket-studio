@@ -204,7 +204,8 @@ class OnboardingUiTest {
         compose.onNodeWithText("Quatre briques", substring = true, ignoreCase = true).assertExists()
         compose.onNodeWithText("Intro · la batterie pour démarrer").assertExists()
         compose.onNodeWithText("Break · une pause sans kick ni basse").assertExists()
-        compose.onNodeWithText("Intro → Groove → Montée → Drop → Break → Montée → Drop → Fin", substring = true).assertExists()
+        // P-04, V2-408 « Le plan de mon morceau est celui du résumé. »: the song plays its Intro again before its « Fin ».
+        compose.onNodeWithText("Intro → Groove → Montée → Drop → Break → Montée → Drop → Intro → Fin", substring = true).assertExists()
     }
 
     @Test

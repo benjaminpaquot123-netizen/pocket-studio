@@ -128,6 +128,7 @@ import com.pocketstudio.app.session.LivePadsCard
 import com.pocketstudio.app.session.LivePadsUi
 import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.DefaultNames
+import com.pocketstudio.model.songStepOf
 import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.LiveDivision
@@ -437,10 +438,18 @@ fun LiveScreen(
     val copyTarget = LiveCell.read(copyInto)
     // C18-live-37: Retour closes what is open first (registered after the page's own Retour, so it comes before it).
     if (androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current != null) {
-        androidx.activity.compose.BackHandler(enabled = menu != null || full != null || remixMenu != null || copyTarget != null) {
+        // Settings folded away, or behind another tab, are not on the screen: they cost no Retour.
+        val padOpen = pads?.editing != null && panelOpen && tab == LivePanelTab.Pads
+        // V2-049: a pad's settings and the pads' panel too (a tablet's pads always stand beside the grid).
+        val folds = panelOpen && tab == LivePanelTab.Pads && !(expanded && pads != null)
+        androidx.activity.compose.BackHandler(enabled = menu != null || full != null || remixMenu != null || copyTarget != null || padOpen || folds) {
             if (menu != null || full != null || remixMenu != null) {
                 menuCell = null; fullMenu = null; remixMenu = null
-            } else copyInto = null
+            } else if (copyTarget != null) copyInto = null
+            else {
+                if (padOpen) padsActions.edit(null)
+                if (folds) panelOpen = false
+            }
         }
     }
     val trackName: (String) -> String = { key -> columns.firstOrNull { it.key == key }?.name ?: if (key == SongPart.ACID) tr("Acid 303") else "" }
@@ -832,7 +841,7 @@ private fun LiveTopBar(
             } else play()
             Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { LiveTempo(p.tempoBpm, actions) }
             Counter(ui, padsOn)
-            RecordButton(ui.take, actions.record)
+            RecordButton(ui.take, recordPlays(ui, long = true), actions.record)
         }
     }
     Row(
@@ -905,7 +914,18 @@ private fun Modifier.overhang(by: androidx.compose.ui.unit.Dp) = layout { measur
  * recording (« ■ Arrêter »), writing.
  */
 @Composable
-internal fun RecordButton(take: TakeUi, record: () -> Unit) {
+internal fun RecordButton(take: TakeUi, record: () -> Unit) = RecordButton(take, null, record)
+
+/** V2-036: what ● starts with, music stopped (it plays the brick shown at once); null while the music plays. */
+private fun recordPlays(ui: LiveScreenUi, long: Boolean): String? {
+    if (ui.playing) return null
+    val brick = Scene.NAMES.getOrElse(ui.project.scene) { "?" }
+    return if (long) tr("● joue la brique %s et t'enregistre.", brick) else tr("● joue %s", brick)
+}
+
+/** [plays]: what it starts with, said to TalkBack while the take is not begun (V2-036). */
+@Composable
+private fun RecordButton(take: TakeUi, plays: String?, record: () -> Unit) {
     val blink = rememberBlink(take is TakeUi.Armed, low = 0.25f, periodMs = 400)
     val label = when (take) {
         is TakeUi.Armed -> tr("Prêt")
@@ -917,6 +937,7 @@ internal fun RecordButton(take: TakeUi, record: () -> Unit) {
     val description = when (take) {
         is TakeUi.Armed -> tr("Annuler la prise")
         is TakeUi.Recording -> tr("Finir la prise et écrire le morceau")
+        is TakeUi.Ready -> tr("Enregistrer la performance") + plays?.let { " · " + it.removePrefix("● ") }.orEmpty()
         else -> tr("Enregistrer la performance")
     }
     Column(
@@ -953,7 +974,7 @@ private fun takeNote(): String = tr("Enregistré sans le bouton M (muet). Break 
  * [steady] (the Live page, tools folded): from ● to « ■ Arrêter » the line keeps one height, so ● never moves the grid under
  * the finger (Lot F12, CMA-103); lying down it then shows the choice before ● too. When that height
  * would cost more than a tenth of the room left (and more than 72 dp) (small screen, big letters), the line keeps its own.
- * Annuler asks first: it wipes the song the take wrote and its « Pads live » track (Lot F12, LP-22).
+ * Annuler asks first: it wipes the song the take wrote and its pads (Lot F12, LP-22), and names only what goes (V2-083).
  */
 @Composable
 internal fun TakeBanner(
@@ -965,7 +986,7 @@ internal fun TakeBanner(
     var confirmUndo by remember { mutableStateOf(false) }
     val askUndo = { confirmUndo = true }
     if (confirmUndo && take is TakeUi.Done && ui.takeUndoable) {
-        UndoTakeDialog(undo = { confirmUndo = false; actions.undoTake() }, keep = { confirmUndo = false })
+        UndoTakeDialog(takeUndoWords(ui.project, take), undo = { confirmUndo = false; actions.undoTake() }, keep = { confirmUndo = false })
     } else if (confirmUndo) confirmUndo = false
     if (!steady) {
         if (take is TakeUi.Ready && (parts == 0 || !showReady)) return
@@ -999,12 +1020,22 @@ internal fun TakeBanner(
     }
 }
 
+/** V2-083: what really goes with the take: the song or only the parts it added, and its pads where it kept some. */
+internal fun takeUndoWords(p: Project, take: TakeUi.Done): String {
+    val song = if (take.firstPart > 0) tr("Les parties ajoutées par la prise seront effacées.") else tr("Le morceau écrit par la prise sera effacé.")
+    // The pads kept by this take, not by one before it: their sound starts where its first part does.
+    val pads = p.padLive.take?.let { kept -> p.audioTracks.firstOrNull { it.id == kept.track } }?.takeIf { t ->
+        t.clip?.let { it.song && it.name == DefaultNames.PADS_LIVE && it.start == p.songStepOf(take.firstPart) } == true
+    } ?: return song
+    return song + " " + tr("Ses pads, sur la piste audio « %s », aussi.", DefaultNames.shown(pads.name))
+}
+
 @Composable
-private fun UndoTakeDialog(undo: () -> Unit, keep: () -> Unit) {
+private fun UndoTakeDialog(words: String, undo: () -> Unit, keep: () -> Unit) {
     ScaledAlertDialog(
         onDismissRequest = keep,
         title = { Text(tr("Annuler la prise ?")) },
-        text = { Text(tr("Le morceau écrit par la prise et sa piste « Pads live » seront effacés.")) },
+        text = { Text(words) },
         confirmButton = { TextButton(onClick = undo, modifier = Modifier.testTag("live_take_undo_confirm")) { Text(tr("Effacer")) } },
         dismissButton = { TextButton(onClick = keep, modifier = Modifier.testTag("live_take_undo_keep")) { Text(tr("Garder")) } },
         modifier = Modifier.testTag("live_take_undo_dialog"),
@@ -1096,7 +1127,7 @@ private fun TakeRow(
                 }
             }
             TakeUi.Ready -> if (parts == 0) {
-                TakeText(tr("Touche ● pour enregistrer ta prise."), ghost, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = lines, rolling = inline)
+                TakeText(recordPlays(ui, long = true) ?: tr("Touche ● pour enregistrer ta prise."), ghost, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = lines, rolling = inline)
             } else TakeChoices(ui, actions, armed = false, openVersions, ghost, inline)
             // Ready or armed: where the take goes, while it can still change.
             else -> TakeChoices(ui, actions, armed = true, openVersions, ghost, inline)
@@ -1166,13 +1197,15 @@ private fun RowScope.TakeChoices(ui: LiveScreenUi, actions: LiveActions, armed: 
     // open panel leaves row F whole.
     if (!armed && !inline && ui.project.song.isNotEmpty() && LocalDensity.current.fontScale >= VERY_BIG_TEXT) {
         Column(Modifier.weight(1f)) {
-            TakeText(tr("La prise :"), ghost, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1)
+            TakeText(recordPlays(ui, long = false) ?: tr("La prise :"), ghost, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1)
             TakeChoicesFlow(ui, actions, armed, openVersions, ghost, Modifier)
         }
         return
     }
+    // V2-036: music stopped, the label says first what ● plays; on one line it says only that, the choices stay whole.
+    val label = listOfNotNull(recordPlays(ui, long = false), tr("La prise :")).let { if (inline) it.first() else it.joinToString("\n") }
     TakeText(
-        if (armed) tr("Prêt : l'enregistrement part au prochain lancement.") else tr("La prise :"), ghost,
+        if (armed) tr("Prêt : l'enregistrement part au prochain lancement.") else label, ghost,
         if (armed) Modifier.weight(1f, fill = false) else Modifier, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         maxLines = if (inline) 1 else 2, rolling = inline,
     )
@@ -1386,7 +1419,9 @@ private fun LiveGrid(
     // A touch that only stops a fling launches nothing (see launchOnPress).
     val scrolling = remember(h, v) { { h.isScrollInProgress || v.isScrollInProgress } }
     androidx.compose.runtime.CompositionLocalProvider(LocalGridScrolling provides scrolling) {
-        val header = if (compact) HEADER_COMPACT else HEADER_HEIGHT
+        // V2-037: lying down, the heads are a little taller: a long name reads there on two lines, at the size of the others.
+        val lying = androidx.compose.ui.platform.LocalConfiguration.current.let { it.screenWidthDp > it.screenHeightDp }
+        val header = if (!compact) HEADER_HEIGHT else if (lying) HEADER_LYING else HEADER_COMPACT
         val stopH = if (compact) 44.dp else 48.dp
         val top = 48.dp
         // Tour 9 L11 (N3): the row over the grid as tall as it really is (two lines at a big text size).
@@ -1401,6 +1436,15 @@ private fun LiveGrid(
         var firstLoopH by remember { mutableStateOf(48.dp) }
         val cellH = ((innerH - (if (topLine) topRow + gap else 0.dp) - (if (firstLoop) firstLoopH + gap else 0.dp) - header - stopH - gap * (shown + 2)) / shown).coerceAtLeast(if (dense) ROW_MIN_DENSE else if (firstLoop) ROW_MIN_BUBBLE else ROW_MIN_H)
         val look = CellLook(clock, cellW.value, cellH.value, gap.value)
+        // V2-012: the cell being recorded comes into view, and again when a panel, or the phone turned, changes the room.
+        val recording = marks.recording
+        LaunchedEffect(recording, cellW, cellH, v.viewportSize, v.maxValue, h.viewportSize, h.maxValue) {
+            if (recording == null) return@LaunchedEffect
+            with(density) {
+                v.showWhole(scenes.indexOf(recording.scene), cellH.toPx(), gap.toPx())
+                h.showWhole(columns.indexOfFirst { it.key == recording.key }, cellW.toPx(), gap.toPx())
+            }
+        }
         Column(Modifier.padding(horizontal = GRID_PAD_H, vertical = GRID_PAD_V).testTag("live_grid"), verticalArrangement = Arrangement.spacedBy(gap)) {
             // Tour 9 L11 (N3, Arabic at 200 %: « Lancer à » and « Cases » cut in a fixed 42 dp row): « Cases » goes under
             // « Lancer à » when both do not fit side by side, and the row is as tall as its words.
@@ -1465,7 +1509,7 @@ private fun LiveGrid(
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
-                StopButton(tr("■ Tout"), Modifier.size(sceneWidth, stopH), waiting = false, blink, "live_stop_all", { ledger.press("all", null) { actions.press(null, -1) } }, { ledger.retract("all", null) { actions.retract(null) } }, { ledger.release("all") }, stop = actions.stopAll)
+                StopButton(tr("■ Tout"), Modifier.size(sceneWidth, stopH), waiting = ui.playing && ui.grid?.stopsAll == true, blink, "live_stop_all", { ledger.press("all", null) { actions.press(null, -1) } }, { ledger.retract("all", null) { actions.retract(null) } }, { ledger.release("all") }, stop = actions.stopAll)
                 ScrolledRow(h, gap, gutter) {
                     columns.forEach { c ->
                         val slot = LiveSlots.of(c.key) ?: return@forEach
@@ -1479,6 +1523,13 @@ private fun LiveGrid(
             }
         }
     }
+}
+
+/** Scrolls so that the cell at [index] ([size] px, [gap] px apart) is in the middle, when it is not whole in view. */
+private suspend fun androidx.compose.foundation.ScrollState.showWhole(index: Int, size: Float, gap: Float) {
+    if (index < 0 || viewportSize <= 0) return
+    val start = index * (size + gap)
+    if (start < value || start + size > value + viewportSize) scrollTo((start - (viewportSize - size) / 2).toInt().coerceIn(0, maxValue))
 }
 
 /** V1-009: whether the first loop's word was closed (kept on the phone, so it never comes back). */
@@ -1917,6 +1968,10 @@ private fun RecMark(clock: GridClock) {
     }
 }
 
+/** V2-035: everything waits for its stop (« ■ Tout » keeps to the music): no track goes on, none starts. */
+private val LiveState.stopsAll: Boolean
+    get() = slots.any { it.pending == -1 } && slots.all { it.pending == -1 || (it.playing < 0 && it.pending == null) }
+
 @Composable
 private fun StopButton(label: String, modifier: Modifier, waiting: Boolean, blink: State<Float>, tag: String, press: () -> Boolean, retract: () -> Unit, release: () -> Unit, track: String = "", stop: () -> Unit) {
     Box(
@@ -1933,7 +1988,10 @@ private fun StopButton(label: String, modifier: Modifier, waiting: Boolean, blin
                 else -> null
             })
             // C18-live-44: with its track's name, as the cells (« Batterie · … »).
-            .semantics { if (label == "■") contentDescription = tr("Arrêter la piste") + " · " + track },
+            .semantics {
+                if (label == "■") contentDescription = tr("Arrêter la piste") + " · " + track
+                if (waiting) stateDescription = tr("en attente")
+            },
         contentAlignment = Alignment.Center,
     ) {
         // « ■ Tout » in a narrow scene column (six tracks on a phone): smaller, never cut.
@@ -2195,9 +2253,10 @@ private fun FoldButton(sideways: Boolean, fold: () -> Unit) {
     }
 }
 
-/** The grid's column headers: the track's colour, its name, then a 48 dp M (lying down: [HEADER_COMPACT]). */
+/** The grid's column headers: the track's colour, its name, then a 48 dp M (small room: [HEADER_COMPACT], lying down: [HEADER_LYING]). */
 private val HEADER_HEIGHT = 80.dp
 private val HEADER_COMPACT = 56.dp
+private val HEADER_LYING = 64.dp
 /** The › « autres pistes » and the strip kept for it. */
 private val MORE_W = 24.dp
 

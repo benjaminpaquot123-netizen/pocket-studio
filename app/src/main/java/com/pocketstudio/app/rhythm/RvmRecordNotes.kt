@@ -9,6 +9,7 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.sceneView
 import com.pocketstudio.model.switchScene
 import com.pocketstudio.model.track
@@ -19,7 +20,9 @@ import kotlinx.coroutines.flow.map
 
 /** « Ma mélodie »'s take written: every part where it has nothing plays it (with the take, one undo step). */
 internal fun RhythmViewModel.spreadMelody() {
-    val id = com.pocketstudio.model.SimpleMelody.trackOf(project.value) ?: return
+    val id = com.pocketstudio.model.SimpleMelody.trackOf(project.value)
+        // V2-056: the eight tracks taken, the take went on the user's own melody.
+        ?: track.takeIf { id -> project.value.instrumentTracks.any { it.id == id && isMelodyName(it.name) } } ?: return
     val scenes = takeNotes.filter { (k, v) -> k.second == id && v.isNotEmpty() }.keys.map { it.first }.distinct()
     if (scenes.isEmpty()) return
     scenes.forEach { scene -> session.editQuietly { com.pocketstudio.model.SimpleMelody.spread(it, id, scene) } }
@@ -89,7 +92,9 @@ internal fun RhythmViewModel.sayTooEarly() {
 
 internal fun RhythmViewModel.takeDropped(why: () -> String) {
     if (_noteTake.value == null || !_recording.value) return
-    if (takeDrops.size < 4) takeDrops += why()
+    val said = why()
+    // S06: a loop found full is always kept, four keys touched too early or not: it is what the user is told.
+    if (takeDrops.size < 4 || ("clip full" in said && takeDrops.none { "clip full" in it })) takeDrops += said
 }
 
 internal fun RhythmViewModel.recordNoteOffBody(pitch: Int) {

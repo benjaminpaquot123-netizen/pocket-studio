@@ -50,6 +50,14 @@ internal fun LiveState(shell: Shell) {
     val liveEditingState = rememberSaveable { mutableStateOf<Int?>(null) }
     var liveEditing by liveEditingState
     shell.liveEditingState = liveEditingState
+    // T18-13, V2-047: a pad's panel left open goes with its page: « Aller aux pads » came back later to a grid under it.
+    // Morceau and the Live hand theirs to each other (a piece placed from the song opens the panel of its pad).
+    val panelTabState = rememberSaveable(key = "live_editing_tab") { mutableStateOf(tab) }
+    LaunchedEffect(tab) {
+        val left = panelTabState.value
+        panelTabState.value = tab
+        if (left != tab && (left == AppTab.Live || (left == AppTab.Morceau && tab != AppTab.Live))) liveEditing = null
+    }
     // Leaving the Live page: the « Morceau écrit » line goes with it (its Annuler would come back
     // later, after other changes), and nothing set there stays on unseen (the Montée, what the
     // lock kept). During a take the page asks first (LiveScreen's own Back). A rotation keeps all.

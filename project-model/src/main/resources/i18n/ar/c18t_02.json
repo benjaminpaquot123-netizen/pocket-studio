@@ -1,1 +1,6 @@
-{}
+{
+  "La boucle est pleine (%s) : efface des notes pour en ajouter.": "الحلقة ممتلئة (%s): احذف نغمات لتضيف غيرها.",
+  "Mesure %1$d : copiée dans la mesure %2$d.": "نُسخت المازورة %1$d إلى المازورة %2$d.",
+  "Mesure %1$d : elle était remplie, elle est remplacée par la mesure %2$d.": "كانت المازورة %1$d ممتلئة: حلّت محلها المازورة %2$d.",
+  "Mesures %1$d et %2$d : déjà pareilles, rien n'a changé.": "المازورتان %1$d و%2$d متطابقتان بالفعل: لم يتغير شيء."
+}

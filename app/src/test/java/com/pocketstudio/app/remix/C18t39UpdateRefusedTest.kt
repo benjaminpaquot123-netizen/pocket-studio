@@ -1,10 +1,10 @@
 package com.pocketstudio.app.remix
 
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import com.pocketstudio.app.remix.WorkshopTestKit.BAR
 import com.pocketstudio.app.remix.WorkshopTestKit.FRAMES
 import com.pocketstudio.model.AutoCut
@@ -62,7 +62,8 @@ class C18t39UpdateRefusedTest {
         val ui = StemBoardUi("a", "Chanson A", FRAMES, 120.0, 0.0, peaks, peaksContext = EmptyCoroutineContext)
         compose.setContent { PocketStudioTheme { CutScreen(ui, board, onClose = {}, model = model) } }
         compose.runOnIdle { assertTrue(model.setSpanEdge(end = true, at = 5 * BAR)) }
-        compose.onNodeWithTag("cut_span_update").performScrollTo().performClick()
+        // V2-046 (replaces the scroll to the button): « Je change un bout déjà posé : « Mettre à jour aussi » est visible sans défiler. »
+        compose.onNodeWithTag("cut_span_update").assertIsDisplayed().performClick()
         compose.waitForIdle()
         assertTrue("another sound was being made: refused", host.real.livePuts.isEmpty())
         assertEquals(

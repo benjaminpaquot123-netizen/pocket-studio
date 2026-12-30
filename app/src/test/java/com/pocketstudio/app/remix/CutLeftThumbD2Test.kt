@@ -169,7 +169,9 @@ class CutLeftThumbD2Test : HumanTester("decoupe2") {
             node("cut_message_ok") != null)
         for (t in listOf("cut_message", "cut_to_pads", "cut_to_track", "cut_to_live"))
             assertTrue("$t cut after the message (${where(*all, "cut_message", "cut_to_live")})", drawnEntire(t))
-        repeat(5) { act("attends 1") }
+        // V1-120 (its acceptance sentence wins over « after about four seconds »: « Je pose la voix sur un pad puis je touche
+        // « Voir » : ce pad apparaît, choisi. »): with « Voir », the message stays as long as any other with a button, then leaves alone.
+        repeat((MESSAGE_WITH_ACTION_MS / 1000).toInt() + 1) { act("attends 1") }
         assertTrue("the message did not leave alone (${where(*all, "cut_message")})", node("cut_message") == null)
         for (t in listOf("cut_to_pads", "cut_to_track", "cut_to_live"))
             assertTrue("$t cut once the message left (${where(*all, "cut_to_live")})", drawnEntire(t))

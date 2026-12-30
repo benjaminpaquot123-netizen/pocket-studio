@@ -1350,7 +1350,9 @@ private fun LiveGrid(
     val n = columns.size.coerceAtLeast(1)
     val compact = dense || maxHeight < 440.dp
     // REV-130: a finger sliding away takes back only its own launch, never a later finger's.
-    val ledger = remember { PressLedger() }
+    val grid by rememberUpdatedState(ui.grid)
+    val retract by rememberUpdatedState(actions.retract)
+    val ledger = remember { PressLedger(waits = { key -> key == null || LiveSlots.of(key)?.let { grid?.slot(it)?.pending } != null }, undo = { retract(it) }) }
     // Lot 4d: on a phone upright, five tracks or more take narrower columns (and gaps) so that all of
     // them fit across; past [MIN_CELL_W] the columns scroll, with a › that says so.
     val crowded = maxWidth < 440.dp && n >= 5

@@ -6,6 +6,7 @@ import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Note
 import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.model.sceneTitle
 import com.pocketstudio.model.track
 import kotlinx.coroutines.launch
@@ -34,9 +35,27 @@ internal fun RhythmViewModel.pushNotesNow(clip: NoteClip, id: Int) {
 internal fun RhythmViewModel.replaceNoteClipBody(clip: NoteClip, key: String?) = editNotes(key) { clip.sanitized() }
 
 internal fun RhythmViewModel.addNoteBody(note: Note) {
+    if (refusedFull(listOf(note))) return
     editNotes { it.add(note) }
     if (NativeEngine.isAvailable && !_transport.value.playing) previewNote(note.pitch)
 }
+
+/**
+ * C18-rythme-39: [added] to a clip that has no room for all of it: nothing is written, and it is said (the notes
+ * there never make way without a word). During a take nothing is said: the take's report has it. A frozen track
+ * has its own words ([editNotes]).
+ */
+internal fun RhythmViewModel.refusedFull(added: List<Note>): Boolean {
+    val p = project.value
+    if (com.pocketstudio.model.Freeze.isFrozen(p, track) || p.track(track).notes.hasRoomFor(added)) return false
+    if (_recording.value) takeDropped { "clip full: ${added.size} notes not added" }
+    else _notice.value = fullLoopSaid()
+    return true
+}
+
+/** The loop holds no more notes: its limit, through the plural rule as every count. */
+internal fun fullLoopSaid(): String =
+    tr("La boucle est pleine (%s) : efface des notes pour en ajouter.", trCount(NoteClip.MAX_NOTES, "1 note", "%d notes"))
 
 internal fun RhythmViewModel.removeNoteBody(note: Note) = editNotes { it.remove(note) }
 

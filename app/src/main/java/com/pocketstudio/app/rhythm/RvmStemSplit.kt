@@ -31,8 +31,8 @@ internal fun RhythmViewModel.splitVoiceBody() {
     val free = RemixVoice.freePads(p)
     if (free.isEmpty()) {
         _sampleTask.value = SampleTask.Failed(
-            if (simpleMode()) tr("Tous les pads servent déjà : vide un pad dans Rythme, puis recommence.")
-            else tr("Tous les pads servent déjà : vide un pad dans Batterie, puis recommence."),
+            if (simpleMode()) tr("Pads 9 à 16 tous pris : dans Rythme, vide un de ces pads (son et coups, partout).")
+            else tr("Pads 9 à 16 tous pris : dans Batterie, vide un de ces pads (son et coups, partout)."),
         )
         return
     }

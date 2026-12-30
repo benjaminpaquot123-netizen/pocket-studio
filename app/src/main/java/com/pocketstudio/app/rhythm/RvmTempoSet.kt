@@ -21,6 +21,8 @@ internal fun RhythmViewModel.tempoLed(lead: com.pocketstudio.model.TempoLead, pr
 internal fun RhythmViewModel.undoTempoSetBody() {
     val set = _tempoSet.value ?: return
     _tempoSet.value = null
+    // Another tempo chosen since: that choice is the user's, not the sound's to take back (C18-rythme-314).
+    if (project.value.tempoBpm != set.bpm) return
     session.edit { com.pocketstudio.model.AutoTempo.undone(it, set.previous) }
     pushTempo()
 }
@@ -33,6 +35,7 @@ internal fun RhythmViewModel.dismissTempoSetBody() {
 internal fun RhythmViewModel.backToLeadTempoBody() {
     val lead = project.value.tempoLead ?: return
     if (lead.bpm == project.value.tempoBpm) return
+    _tempoSet.value = null
     // Its exact tempo (a song's 113.2), not the sheet's whole BPM: nothing stretched any more.
     session.edit { it.copy(tempoBpm = lead.bpm) }
     tempoSheetDepth = session.undoDepth
@@ -67,6 +70,7 @@ internal fun RhythmViewModel.setSheetTempoBody(bpm: Double) {
     if (!bpm.isFinite()) return
     val clean = Math.round(bpm).toDouble().coerceIn(Project.MIN_TEMPO, Project.MAX_TEMPO)
     if (clean == project.value.tempoBpm) return
+    _tempoSet.value = null
     if (tempoSheetDepth >= 0 && tempoSheetDepth == session.undoDepth && !session.canRedo.value) {
         session.editQuietly { it.copy(tempoBpm = clean) }
     } else {

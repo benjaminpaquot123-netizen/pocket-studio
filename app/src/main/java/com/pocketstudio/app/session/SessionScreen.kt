@@ -200,7 +200,7 @@ class SessionScreenUi(
  * for each song part where its clip is really heard (fractions of the part); null for the other
  * tracks (a lit block plays all along). [peaks]: an audio take's waveform (0..1) when loaded, over
  * its [takeSteps]; [takeStart] the song step a song take starts at (-1: it starts again with each
- * stretch it is heard).
+ * stretch it is heard). [noWave]: the parts (indexes) that play something else than [peaks]: no curve in their blocks.
  */
 class TimelineRow(
     val key: String,
@@ -210,6 +210,7 @@ class TimelineRow(
     val peaks: FloatArray? = null,
     val takeSteps: Int = 0,
     val takeStart: Int = -1,
+    val noWave: Set<Int> = emptySet(),
 )
 
 class SessionActions(

@@ -1,5 +1,8 @@
 package com.pocketstudio.app.rhythm
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.sceneSteps
@@ -13,7 +16,9 @@ import kotlinx.coroutines.launch
  */
 internal fun RhythmViewModel.toggleWholeSongBody() {
     if (_transport.value.playing) {
-        if (!_loopPart.value || project.value.song.isEmpty()) {
+        // During a take (notes or microphone) it stops, as « ▶ cette partie » does: both show ■ (C18-rythme-398).
+        val takeOn = _recording.value || _audioRecording.value != null
+        if (takeOn || !_loopPart.value || project.value.song.isEmpty()) {
             togglePlay()
             return
         }
@@ -26,14 +31,26 @@ internal fun RhythmViewModel.toggleWholeSongBody() {
     _playFrom.value = playFromChosen.takeIf { it in project.value.song.indices } ?: 0
     playFromByEditing = false
     togglePlay()
-    // T12-71: no song yet and « À la fin : arrêter » (the song's loop off): the part open plays once, then stops,
-    // as a song does at its end; never a loop without end.
+    waitAsWholeSong()
+    endPartAloneAfterOnePass()
+}
+
+/** V1-069: the part playing alone stops after one pass ([endAloneAfterOnePass]): the top bar must not say « en boucle ». */
+internal var partPlaysOnce by mutableStateOf(false)
+    private set
+
+/**
+ * T12-71: no song yet and « À la fin : arrêter » (the song's loop off): the part open plays once, then stops,
+ * as a song does at its end; never a loop without end.
+ */
+internal fun RhythmViewModel.endPartAloneAfterOnePass() {
     val p = project.value
     if (p.song.isEmpty() && !p.songLoops && _transport.value.playing && NativeEngine.isAvailable) endAloneAfterOnePass(p.sceneSteps(p.scene))
 }
 
 /** The one pass's end is dropped by any other engine swap (a part picked, a Live row, a stop): its count is no end. */
 internal fun RhythmViewModel.dropAloneEnd() {
+    partPlaysOnce = false
     aloneEndWatch?.cancel()
     aloneEndWatch = null
     // A song position still on its way ([alignSongPosition]) goes with what it was for.
@@ -45,14 +62,17 @@ internal fun RhythmViewModel.endAloneAfterOnePass(steps: Int) {
     aloneEndWatch?.cancel()
     val seen = NativeEngine.sceneSwaps()
     NativeEngine.armSongEnd(steps)
+    partPlaysOnce = true
     aloneEndWatch = viewModelScope.launch {
         while (_transport.value.playing) {
             if (NativeEngine.sceneSwaps() != seen) {
+                partPlaysOnce = false
                 songEnded()
                 return@launch
             }
             kotlinx.coroutines.delay(40)
         }
+        partPlaysOnce = false
     }
 }
 
@@ -64,7 +84,11 @@ internal fun RhythmViewModel.endAloneAfterOnePass(steps: Int) {
 internal fun RhythmViewModel.midiStartBody(fromTop: Boolean) {
     if (_transport.value.playing) {
         if (!fromTop) return
-        toggleTransport(songStep = aloneSongStep())
+        // C18-rythme-395: the music starts over, the take of notes goes on. A microphone take is one stretch of sound, that the
+        // engine ends with the music: kept now, or its end, seen a moment later, stopped the music started again.
+        if (_audioRecording.value?.waiting == false) stopAudioRecording()
+        if (_recording.value) endHeldNotes()
+        if (_transport.value.playing) toggleTransport(songStep = aloneSongStep(), keepTake = true)
     }
     if (fromTop) _playFrom.value = 0
     startPlaying(countInBars = 0)

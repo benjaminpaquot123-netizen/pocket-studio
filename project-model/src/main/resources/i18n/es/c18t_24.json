@@ -1,1 +1,4 @@
-{}
+{
+  "La chanson du remix n'est pas dans le .zip : il faudra la séparer à nouveau.": "La canción del remix no está en el .zip: habrá que separarla de nuevo.",
+  "« %s » quitte l'appareil. Dans tes projets, les pistes qui l'utilisent joueront leur son de synthé tant que tu ne l'as pas retéléchargé.": "“%s” se borra del dispositivo. En tus proyectos, las pistas que lo usan tocarán su sonido de sintetizador hasta que lo vuelvas a descargar."
+}

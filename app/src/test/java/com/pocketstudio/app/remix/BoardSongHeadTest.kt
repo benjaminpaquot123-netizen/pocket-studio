@@ -19,7 +19,10 @@ class BoardSongHeadTest {
 
     @Test
     fun theAppGivesTheBoardTheSongPosition() {
-        val root = File("src/main/java/com/pocketstudio/app/ui/AppRoot.kt").readText()
+        // The shell is AppRoot.kt and its zones, ui/AppRoot*.kt.
+        val shell = File("src/main/java/com/pocketstudio/app/ui").listFiles().orEmpty().filter { Regex("""AppRoot\w*\.kt""").matches(it.name) }
+        assertTrue("the shell's files: ${shell.size}", shell.size > 50)
+        val root = shell.joinToString("\n") { it.readText() }
         assertTrue("StemBoardUi without the song's position", "songFrame = rhythmVm.stemPosition" in root)
         val board = File("src/main/java/com/pocketstudio/app/remix/StemBoardScreen.kt").readText()
         // Every play head of the board (ruler and the four tracks) reads the song too.

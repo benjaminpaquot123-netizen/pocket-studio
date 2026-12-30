@@ -36,8 +36,11 @@ private fun RhythmViewModel.thawing(id: Int, emptied: Boolean, edit: (AudioTrack
     followPlaybackAfterHistory(heard, before)
 }
 
-/** A clip made of [pcm] on audio track [id] (one undo step), its loop the bars it lasts. A take playing there goes to « Prises » (C18-remix-157). */
-internal suspend fun RhythmViewModel.putClip(id: Int, pcm: Pcm, name: String, life: Long) {
+/**
+ * A clip made of [pcm] on audio track [id] (one undo step), its loop the bars it lasts; C18-rythme-44: in place of [keep],
+ * a clip of the whole song, it takes its place there, its volume and its fades. A take playing there goes to « Prises » (C18-remix-157).
+ */
+internal suspend fun RhythmViewModel.putClip(id: Int, pcm: Pcm, name: String, life: Long, keep: AudioClip? = null) {
     val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, name) }
     // C18-rythme-226: its track deleted meanwhile, or its number given to another: said, nothing lands.
     if (!stillThere(TrackLives.audio(id), life)) {
@@ -46,7 +49,9 @@ internal suspend fun RhythmViewModel.putClip(id: Int, pcm: Pcm, name: String, li
     }
     padSamples.register(prepared)
     val bars = AudioClip.barsFor(pcm.seconds, project.value.tempoBpm, project.value.beatsPerBar)
-    val clip = AudioClip(sample.file, sample.name, loopSteps = bars * project.value.stepsPerBar).copy(seconds = pcm.seconds)
+    val clip = AudioClip(sample.file, sample.name, loopSteps = bars * project.value.stepsPerBar).copy(seconds = pcm.seconds).let { c ->
+        if (keep?.song != true) c else c.copy(start = keep.start, song = true, gain = keep.gain, fadeIn = keep.fadeIn, fadeOut = keep.fadeOut, scene = keep.scene)
+    }
     fun sung(t: AudioTrack) = t.clip?.takeIf { (it.take > 0 || it.bpm > 0.0) && !it.fit && t.frozenFrom == null }
     val forgotten = if (project.value.audioTracks.any { it.id == id && sung(it) != null }) project.value.passageForgets(id) else null
     // Read before the frozen mark goes: a frozen sound is no take to keep.

@@ -4,6 +4,7 @@ import android.app.Application
 import com.pocketstudio.app.playback.PlaybackService
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.switchScene
 import kotlinx.coroutines.launch
 
 // Transport. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
@@ -11,8 +12,10 @@ import kotlinx.coroutines.launch
 /**
  * Starts or stops the transport, whatever it plays. Starting: [countInBars] (null: the count-in
  * switch), the first step being song step [songStep] ([NativeEngine.OUTSIDE_SONG]: a scene on its own).
+ * Stopping: [keepTake], the music starts over at once and the take goes on over it. [goesOn]: it starts again at once,
+ * nothing is over for the ear (« Suivre » put off for a new part stays off).
  */
-internal fun RhythmViewModel.toggleTransport(countInBars: Int? = null, songStep: Int = NativeEngine.OUTSIDE_SONG) {
+internal fun RhythmViewModel.toggleTransport(countInBars: Int? = null, songStep: Int = NativeEngine.OUTSIDE_SONG, keepTake: Boolean = false, goesOn: Boolean = keepTake) {
     dropAloneEnd(); val t = _transport.value
     val playing = !t.playing
     stopAllArmed = false
@@ -53,9 +56,14 @@ internal fun RhythmViewModel.toggleTransport(countInBars: Int? = null, songStep:
         endLiveGestures()
     }
     // A stop (■, a call taking the sound, the headphones out) ends the take, engine or not (Audit stage 2).
-    if (!playing && _recording.value) stopRecordingTake()
+    if (!playing && !keepTake && _recording.value) stopRecordingTake()
+    // So does a microphone take still in its count-in: left armed, the next ▶ recorded it (C18-rythme-397).
+    if (!playing && !keepTake && _audioRecording.value?.waiting == true) cancelAudioRecording()
     if (!playing) padsHeld = emptyMap()  // Stop means silence, for the pads too
-    if (!NativeEngine.isAvailable) return
+    if (!NativeEngine.isAvailable) {
+        if (!playing && !goesOn) followAgainAfterNewPart()
+        return
+    }
     if (playing) {
         drainLaunches(apply = false)  // what an earlier run left
         enginePlay(countInBars ?: if (t.countIn) 1 else 0, songStep)
@@ -63,14 +71,27 @@ internal fun RhythmViewModel.toggleTransport(countInBars: Int? = null, songStep:
         NativeEngine.stopTransport()
         NativeEngine.toggleClip(-1)  // live pads too: Stop means silence
         catchUpMissedSwap()
+        // A part picked or copied, still waiting for its bar line, is the one shown (C18-rythme-400); a song part queued is not.
+        val waiting = _sessionUi.value
+        waiting.pending?.takeIf { waiting.songIndex < 0 && waiting.queued < 0 && it != project.value.scene }?.let { picked ->
+            session.showQuietly { it.switchScene(picked) }
+        }
         _sessionUi.value = SessionUi()
         heardScene = null
         // Engine and screens agree again on the scene, whatever the swaps did.
         syncEngine()
+        if (!goesOn) followAgainAfterNewPart()
     }
     val app = getApplication<Application>()
     AppLog.add(if (playing) "Lecture (${project.value.tempoBpm.toInt()} BPM)" else "Stop")
     if (playing) PlaybackService.start(app) else PlaybackService.stopAfterTakes(app)
+}
+
+/** « Suivre », put off by a new part made while the song played, comes back however the music stops (C18-rythme-311), not when it only starts again at once. */
+private fun RhythmViewModel.followAgainAfterNewPart() {
+    if (!followOffForNewPart) return
+    followOffForNewPart = false
+    _followSong.value = true
 }
 
 /**

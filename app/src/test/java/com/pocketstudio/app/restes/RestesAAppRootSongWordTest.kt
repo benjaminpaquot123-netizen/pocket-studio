@@ -11,8 +11,11 @@ import java.io.File
 class RestesAAppRootSongWordTest {
     @Test
     fun appRootShowsNoProjetWord() {
-        val src = listOf(File("src/main/java/com/pocketstudio/app/ui/AppRoot.kt"), File("app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt"))
-            .first { it.exists() }.readText()
+        // AppRoot.kt and the files cut out of it (lot decoupe-approot).
+        val files = listOf(File("src/main/java/com/pocketstudio/app/ui"), File("app/src/main/java/com/pocketstudio/app/ui"))
+            .first { it.exists() }.listFiles { f -> f.name.startsWith("AppRoot") && f.extension == "kt" }!!.sortedBy { it.name }
+        assertTrue("AppRoot.kt and its files: ${files.size}", files.size > 50)
+        val src = files.joinToString("\n") { it.readText() }
         val shown = Regex("""\btr(?:Count)?\("((?:[^"\\]|\\.)*)"""").findAll(src).map { it.groupValues[1] }
             .filter { Regex("""\b[Pp]rojets?\b""").containsMatchIn(it.replace("Mes projets", "").replace("Nouveau projet", "")) }
             .toList()

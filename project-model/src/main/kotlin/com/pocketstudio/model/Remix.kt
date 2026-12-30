@@ -74,8 +74,8 @@ data class Remix(
     fun withCell(scene: Int, cell: RemixCell?): Remix =
         copy(cells = (cells.filter { it.scene != scene } + listOfNotNull(cell?.copy(scene = scene))).sortedBy { it.scene })
 
-    /** Frames of one bar of the song (4/4) at [rate]; 0 when the tempo is unknown. */
-    fun barFrames(rate: Int): Long = if (songBpm > 0) Math.round(4 * 60.0 / songBpm * rate) else 0L
+    /** Frames of one bar of the song ([beatsPerBar] beats) at [rate]; 0 when the tempo is unknown. */
+    fun barFrames(rate: Int, beatsPerBar: Int = 4): Long = if (songBpm > 0) Math.round(beatsPerBar * 60.0 / songBpm * rate) else 0L
 
     /**
      * How much longer the song lasts when it follows [projectBpm] (1 = played as is): songBpm / projectBpm,
@@ -143,7 +143,8 @@ private fun Project.remixStepsUntil(seconds: Double, end: (Remix) -> Double): In
     // Step 5b: as long as its last piece, when one was moved past the song's end (or the end cut away).
     val left = (end(r).coerceAtMost(Remix.MAX_SECONDS * 2) - r.startFrame(rate).toDouble() / rate) * r.heardStretchFor(tempoBpm)
     if (left <= 0) return 0
-    return kotlin.math.ceil(left * tempoBpm / 15.0 - 1e-6).toInt()  // a sixteenth = 15/bpm s
+    // C18-remix-186: the start is rounded to a frame: that crumb (a frame is under 1e-3 step) never makes one step more.
+    return kotlin.math.ceil(left * tempoBpm / 15.0 - 1e-3).toInt()  // a sixteenth = 15/bpm s
 }
 
 /**
@@ -225,11 +226,16 @@ fun Project.exportEndBars(remixSeconds: Double = remix.seconds): Int = maxOf(aud
 fun Project.hasMusicOfItsOwn(): Boolean = allScenes.any { !it.isEmpty } || audioTracks.any { it.clip != null }
 
 
+/** The passage [part] plays in place of the song (its brick's cell of the remix column), null when it plays the song. */
+internal fun Project.passageOf(part: SongPart): RemixCell? =
+    remixCellOf(part.sceneFor(SongPart.REMIX)).takeIf { it >= 0 }?.let { remix.cell(it) }
+
 /**
  * Step 5a: where the remix's song is heard in each part of the song, as fractions of the part (the
  * timeline's lines under the song's folder): from [Remix.atStep], as long as it lasts ([remixSteps]);
  * nothing in a part that leaves the remix out (the Live's « remix » column off). Empty lists when
- * the song or its length is not known.
+ * the song or its length is not known. A part whose brick has a passage plays it from end to end
+ * (C18-remix-202), wherever the song would be.
  */
 fun Project.remixSpans(seconds: Double = remix.seconds): List<List<ClosedFloatingPointRange<Float>>> {
     val length = remixSteps(seconds)
@@ -238,7 +244,9 @@ fun Project.remixSpans(seconds: Double = remix.seconds): List<List<ClosedFloatin
         val steps = partSteps(part)
         val partStart = at
         at += steps
-        if (steps <= 0 || length <= 0 || !part.plays(SongPart.REMIX)) return@map emptyList()
+        if (steps <= 0 || !part.plays(SongPart.REMIX)) return@map emptyList()
+        if (passageOf(part) != null) return@map listOf(0f..1f)
+        if (length <= 0) return@map emptyList()
         val from = (remix.atStep - partStart).coerceIn(0, steps)
         val to = (remix.atStep + length - partStart).coerceIn(0, steps)
         if (to > from) listOf(from.toFloat() / steps..to.toFloat() / steps) else emptyList()

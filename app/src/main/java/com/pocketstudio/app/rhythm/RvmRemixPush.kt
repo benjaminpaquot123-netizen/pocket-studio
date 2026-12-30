@@ -1,15 +1,18 @@
 package com.pocketstudio.app.rhythm
 
+import androidx.lifecycle.viewModelScope
 import com.pocketstudio.app.rhythm.RhythmViewModel.RemixCopy
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.Remix
 import com.pocketstudio.model.remixCellOf
+import com.pocketstudio.model.remixEntry
 import com.pocketstudio.model.remixFromStepAlone
-import com.pocketstudio.model.remixStemStart
 import com.pocketstudio.model.stemClipFrames
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 
 // Remix sent to the engine. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
@@ -45,9 +48,11 @@ internal fun RhythmViewModel.pushRemix(p: Project = project.value) {
     pushRemixStart(p)
     if (loaded != null && ratio != 1.0 && fitted == null) stretchStems(loaded, p.remix.setId!!, ratio)
     if (loaded != null && _stemOverview.value == null) readOverview(loaded)
-    if (ratio == 1.0 && (stretched != null || remixStretchJob?.isActive == true)) dropStretched()
+    if (p.remix.heardStretchFor(p.tempoBpm) == 1.0 && (stretched != null || remixStretchJob?.isActive == true)) dropStretched()
     pushStemMix(p)
     val wanted = p.remix.setId
+    // Taken out by « Annuler » too: a ▶ waiting for the song has nothing to wait for any more (C18-remix-180).
+    if (wanted == null && project.value.remix.setId == null && playWhenStemsReady) cancelPlayWhenStemsReady()
     if (loaded == null && stems != null) {
         // Another song (or none): the engine let go of the old one, free it now, not after the next load.
         dropStretched()
@@ -59,7 +64,37 @@ internal fun RhythmViewModel.pushRemix(p: Project = project.value) {
     if (loaded == null && wanted != null && stemsJob?.isActive != true) loadStems(wanted)
     liveRemix.push(p)
     // The passage of the brick heard (an export: the scene it renders; a song's parts stage theirs).
-    if (NativeEngine.isCapturing) NativeEngine.setRemixCell(p.remixCellOf(p.scene)) else liveRemixPushed()
+    if (NativeEngine.isCapturing) NativeEngine.setRemixCell(p.remixCellOf(p.scene)) else {
+        liveRemixPushed()
+        pushCellsOnceRead()
+    }
+}
+
+/** The wait of each open project whose Remix cells miss a sound still being read (main thread only). */
+private val cellsWaiting = java.util.WeakHashMap<RhythmViewModel, kotlinx.coroutines.Job>()
+
+/** The sounds of the project's Remix cells that are not in memory. */
+private fun RhythmViewModel.cellSoundsUnread(): Set<String> =
+    project.value.remix.cells.map { it.file }.filterTo(HashSet()) { padSamples.native(it) == null }
+
+/**
+ * C18-rythme-155: a cell whose sound comes back from the disk after the song was pushed (opening, « Annuler ») goes to the
+ * engine as soon as it is read; the cell showed its passage and played nothing. Each push waits anew from the sounds it
+ * missed: a lost file, never read, must not hide another one that comes back.
+ */
+private fun RhythmViewModel.pushCellsOnceRead() {
+    cellsWaiting.remove(this)?.cancel()
+    var unread = cellSoundsUnread()
+    if (unread.isEmpty()) return
+    cellsWaiting[this] = viewModelScope.launch {
+        while (unread.isNotEmpty()) {
+            padSamples.info.first { cellSoundsUnread() != unread }
+            unread = cellSoundsUnread()
+            if (!NativeEngine.isAvailable || NativeEngine.isCapturing) continue
+            liveRemix.push(project.value)
+            liveRemixPushed()
+        }
+    }
 }
 
 /** The four stems' faders, mutes, solos and pieces. */
@@ -88,7 +123,7 @@ internal fun RhythmViewModel.remixFrom(p: Project, songStep: Int, scene: Int): I
 internal fun RhythmViewModel.pushRemixStart(p: Project = project.value, ratio: Double = playRatio) {
     if (!NativeEngine.isAvailable) return
     val from = if (NativeEngine.isCapturing) remixFrom(p, captureSongStep, p.scene) else remixFromLive
-    NativeEngine.setStemStart(p.remixStemStart(OfflineExport.SAMPLE_RATE, ratio, from))
+    p.remixEntry(OfflineExport.SAMPLE_RATE, ratio, from).let { NativeEngine.setStemStart(it.start, it.entry) }
 }
 
 /** Starts the transport on song step [songStep], the remix's song placed for it first. */

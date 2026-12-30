@@ -1,1 +1,6 @@
-{}
+{
+  "La boucle est pleine (%s) : efface des notes pour en ajouter.": "The loop is full (%s): delete some notes to add new ones.",
+  "Mesure %1$d : copiée dans la mesure %2$d.": "Bar %1$d copied to bar %2$d.",
+  "Mesure %1$d : elle était remplie, elle est remplacée par la mesure %2$d.": "Bar %1$d was filled: it is replaced by bar %2$d.",
+  "Mesures %1$d et %2$d : déjà pareilles, rien n'a changé.": "Bars %1$d and %2$d are already the same: nothing changed."
+}

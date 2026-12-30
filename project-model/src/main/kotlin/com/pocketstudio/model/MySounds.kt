@@ -35,8 +35,21 @@ data class MySound(
     /** A9: the name of the song this piece was cut from, null for a sound that came from elsewhere. */
     val song: String? get() = origin.trim().takeIf { setId.isNotEmpty() && it.isNotEmpty() }
 
-    /** A9: the name without its song (« Voix · Boys » is « Voix » « de Boys »). */
-    val shortName: String get() = song?.let { name.removeSuffix(" · $it").trim().ifEmpty { name } } ?: name
+    /**
+     * A9: the name without its song (« Voix · Boys » is « Voix » « de Boys »). AIL-35: the second piece keeps its number
+     * (« Voix · Boys 2 » is « Voix 2 »), and a long song's name that was cut to fit goes as well.
+     */
+    val shortName: String get() {
+        val song = song ?: return name
+        if (name.endsWith(JOIN + song)) return name.removeSuffix(JOIN + song).trim().ifEmpty { name }
+        val number = NUMBER.find(name)?.value.orEmpty()
+        val kind = name.substringBefore(JOIN)
+        val whole = kind + JOIN + song
+        val named = listOf(name to "", name.removeSuffix(number) to number).firstOrNull { (base, _) ->
+            base == whole || (base.length >= MySounds.MAX_NAME - CUT && base.length > (kind + JOIN).length && whole.startsWith(base))
+        } ?: return name
+        return (kind.trim() + named.second).ifBlank { name }
+    }
 
     fun sanitized(): MySound = copy(
         name = name.trim().take(MySounds.MAX_NAME).ifEmpty { "Son" },
@@ -55,6 +68,12 @@ data class MySound(
 
     private companion object {
         val SAFE = Regex("[A-Za-z0-9_-][A-Za-z0-9._-]{0,79}")
+        /** What stands between a piece's name and its song's. */
+        const val JOIN = " · "
+        /** The number [MySounds.freeName] ends a name with. */
+        val NUMBER = Regex(""" \d+$""")
+        /** At most what [MySounds.freeName] takes off a full name to fit its number (and the space left at the cut). */
+        const val CUT = 5
     }
 }
 

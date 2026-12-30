@@ -160,10 +160,12 @@ class RepRvmExportTest {
         vm.shareSong(title = "Mon tube")
         assertEquals(depth, vm.session.undoDepth)
         untilItRenders()
-        stopTheShare(vm)
+        // T18-06: undone while the share goes on. Once cancelled, V2-041 decides: « Je tape un nom, je partage puis
+        // j'annule : le morceau garde son ancien nom. » (T1806PartageAnnuleTest#anEditUndoneAfterTheCancelKeepsTheOldName).
         vm.undo()
         assertEquals("Mon tube", vm.project.value.name)
         assertFalse(vm.project.value.tempoBpm == 91.0)
+        stopTheShare(vm)
     }
 
     @Test

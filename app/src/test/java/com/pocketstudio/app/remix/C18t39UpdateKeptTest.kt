@@ -1,11 +1,11 @@
 package com.pocketstudio.app.remix
 
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import com.pocketstudio.app.remix.WorkshopTestKit.BAR
 import com.pocketstudio.app.remix.WorkshopTestKit.FRAMES
 import com.pocketstudio.app.audio.Pcm
@@ -112,7 +112,8 @@ class C18t39UpdateKeptTest {
         }
 
         fun offered() = compose.onAllNodesWithTag("cut_span_update").fetchSemanticsNodes().size
-        fun update() { compose.onNodeWithTag("cut_span_update").performScrollTo().performClick(); compose.waitForIdle() }
+        // V2-046 (replaces the scroll to the button): « Je change un bout déjà posé : « Mettre à jour aussi » est visible sans défiler. »
+        fun update() { compose.onNodeWithTag("cut_span_update").assertIsDisplayed().performClick(); compose.waitForIdle() }
         fun onPad() = host.real.p.live.at(4)!!.file
     }
 

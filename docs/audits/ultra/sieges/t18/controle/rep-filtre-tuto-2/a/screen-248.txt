@@ -1,0 +1,44 @@
+Écran 248 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 328,42
+texte « Pro » @ 683,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 73,114
+icône « Drop mes. 33/128 » ▾ @ 235,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 1037,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » [coupé] @ 60,171
+image (courbe) @ 0,0
+texte « Batterie » [coupé] @ 147,156
+bouton (casque) [coupé, état « désactivé »] @ 147,187
+texte « Acid 303 » [coupé] @ 225,156
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 198,187
+bouton (casque) [coupé, état « désactivé »] @ 252,187
+texte « Basse » [coupé] @ 345,156
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 318,187
+bouton (casque) [coupé, état « désactivé »] @ 372,187
+texte « Accords » [coupé] @ 465,156
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 438,187
+bouton (casque) [coupé, état « désactivé »] @ 492,187
+texte « Mélodie » [coupé] @ 585,156
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 558,187
+bouton (casque) [coupé, état « désactivé »] @ 612,187
+texte « Sauvegardé dans Musique › BenStudio : Mon-morceau-club-20261230-180234.m4a » @ 925,171
+icône (liste) « Chapitres » @ 1056,246
+texte « Le tempo et la tonalité Chapitre 1/16 · Étape 2/4 · Pro » @ 513,246
+icône ⌄ @ 1143,246
+image (rond coché) @ 36,324
+texte « À toi : règle le tempo sur 132 BPM. « Y aller » ouvre la fiche Tempo. » @ 443,327
+texte « ▸ Pourquoi ? » @ 600,369
+icône ← « Précédent » @ 60,432
+bouton ▶ «  Écouter ton résultat » @ 283,432
+bouton ▶ «  Écouter l'exemple » @ 643,432
+bouton « Étape suivante  » → @ 937,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

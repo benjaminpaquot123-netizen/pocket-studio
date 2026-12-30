@@ -1,1 +1,26 @@
-{}
+{
+  "%s : bien plus fort que la partie calme.": "%s: molto più forte della parte calma.",
+  "%s : pas plus fort que la partie calme.": "%s: non più forte della parte calma.",
+  "%s : à peine plus fort que la partie calme.": "%s: appena più forte della parte calma.",
+  "Aucun repère pour le volume final : il peut être trop fort ou trop faible.": "Nessun riferimento per il volume finale: può essere troppo forte o troppo basso.",
+  "Baisser le volume final": "Abbassare il volume finale",
+  "Choisis l'un des trois et mets-le dans ton morceau. Un fill, c'est un petit roulement de batterie qui annonce la suite.": "Scegli uno dei tre e mettilo nel tuo brano. Un fill è una piccola rullata di batteria che annuncia il seguito.",
+  "Il est trop fort : ça craque sur certains lecteurs.": "È troppo forte: gracchia su alcuni lettori.",
+  "Le grave n'est pas enlevé sur : %s.": "I bassi non sono tolti su: %s.",
+  "Le morceau sature : il est trop fort et grésille.": "Il brano distorce: è troppo forte e gracchia.",
+  "Le volume final suit un repère.": "Il volume finale segue un riferimento.",
+  "Les pistes se rapprochent de leur place. Touche encore « %s » pour finir.": "Le tracce si avvicinano al loro posto. Tocca ancora “%s” per finire.",
+  "Lui rendre son volume": "Ridargli il suo volume",
+  "On n'entend presque plus « %s ».": "“%s” non si sente quasi più.",
+  "Sur un téléphone, la basse ne s'entend presque plus.": "Su un telefono il basso non si sente quasi più.",
+  "Sur un téléphone, la basse se devine encore.": "Su un telefono il basso si intuisce ancora.",
+  "Sur une seule enceinte (un téléphone, une enceinte Bluetooth), des sons s'effacent.": "Su un solo altoparlante (un telefono, una cassa Bluetooth) alcuni suoni svaniscono.",
+  "Sur une seule enceinte (un téléphone, une enceinte Bluetooth), rien ne disparaît.": "Su un solo altoparlante (un telefono, una cassa Bluetooth) non sparisce niente.",
+  "Tape quelques coups de plus à la fin d'une partie.": "Batti qualche colpo in più alla fine di una parte.",
+  "Tout ce qui agit sur le son : effets, envois, courbes qui bougent.": "Tutto ciò che agisce sul suono: effetti, mandate, curve che si muovono.",
+  "Tout est au milieu : rien n'est placé à gauche ni à droite.": "È tutto al centro: niente è a sinistra o a destra.",
+  "Toutes les pistes sont au même volume de départ : leurs volumes restent à régler.": "Tutte le tracce sono ancora allo stesso volume iniziale: i volumi sono da regolare.",
+  "Trop faible : %s.": "Troppo basso: %s.",
+  "Trop fort : %s.": "Troppo forte: %s.",
+  "Un petit peu suffit.": "Basta un pochino."
+}

@@ -233,6 +233,12 @@ private fun RhythmViewModel.emptySongError(): String =
 
 /** Renders with [settings] (the card's, or « Partager mon morceau »'s with [share]). */
 internal fun RhythmViewModel.startExport(settings: ExportUi, share: Boolean) {
+    startRender(settings, share)
+    // M-06-5: refused before it began (an empty song, a video going on…): nothing was shared under the name typed.
+    if (share && !exportJobLive) giveShareNameBack()
+}
+
+private fun RhythmViewModel.startRender(settings: ExportUi, share: Boolean) {
     if (!NativeEngine.isAvailable || stillEnding(share) || running != null || exportJobLive) return
     if (videoBusy) {
         _export.value = _export.value.copy(error = tr("Une vidéo est en cours : attends qu'elle finisse."), files = emptyList())
@@ -576,6 +582,8 @@ internal fun RhythmViewModel.startExport(settings: ExportUi, share: Boolean) {
                     else -> tr("Le fichier n'a pas pu être créé : %s", e.message ?: e.javaClass.simpleName)
                 })
             ending = _export.value.error
+            // M-06-7: the song has its name of before, the page the one typed, for the next try.
+            if (share) giveShareNameBack()
         } finally {
             // Whatever ended it (even an error that is not an Exception), the window never stays on a run that is over.
             if (_export.value.running) _export.value = _export.value.copy(running = false, stage = null, sharing = _export.value.sharing && _export.value.error != null)
@@ -584,7 +592,7 @@ internal fun RhythmViewModel.startExport(settings: ExportUi, share: Boolean) {
             exportHold?.end()
             padSamples.hold(emptyList(), p.tempoBpm)
             afterRender()
-            // Over, and not cancelled (that gave them back already): the name given stays, the one typed has served.
+            // Made: the name given stays, the one typed has served. Cancelled or failed gave them back already.
             shareKept.rename = null
             shareKept.typed = null
             exportCancelled = false

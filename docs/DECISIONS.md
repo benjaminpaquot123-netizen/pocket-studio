@@ -2361,3 +2361,4 @@
 - 2026-12-30 · lot « 02 » (t18) : 6 décision(s) dans `docs/decisions/t18-02.md`
 - 2026-12-30 · lot « 06 » (t18) : 19 décision(s) dans `docs/decisions/t18-06.md`
 - 2026-12-30 · lot « 10 » (t18) : 6 décision(s) dans `docs/decisions/t18-10.md`
+- 2026-12-30 · lot « restes-planche » (rep) : 6 décision(s) dans `docs/decisions/rep-restes-planche.md`

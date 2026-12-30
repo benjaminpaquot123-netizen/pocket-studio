@@ -14,6 +14,15 @@ import com.pocketstudio.model.track
  */
 internal fun RhythmViewModel.useMultiInstrumentBody(pack: String, name: String, fallback: String, id: Int) {
     if (!hasTrack(id) || refusedFrozen(id)) return
+    // V1-241: the instrument already in place is no new sound (nothing said, no undo step); only its file is asked for again.
+    project.value.track(id).let { t ->
+        if (t.engine == InstrumentTrack.ENGINE_MULTI && t.multi.pack == pack && t.multi.name == name) {
+            unreadMulti -= pack
+            fullMulti -= pack
+            loadMultiBanks()
+            return
+        }
+    }
     editTrack(id = id) {
         it.copy(
             name = followingName(it, name),
@@ -50,4 +59,12 @@ internal fun RhythmViewModel.use808Body(id: Int) {
     pushPlaits(id = id)
     releaseUnusedFonts()
     freeMulti()
+}
+
+/** A sound touched in the list ([pick]): the one in place changes nothing, so it announces no new sound (V1-241). */
+internal fun RhythmViewModel.sayOnlyAChange(pick: () -> Unit) {
+    val before = project.value
+    val said = done.value
+    pick()
+    if (project.value == before && done.value != said) dismissDone()
 }

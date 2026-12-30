@@ -1,1 +1,6 @@
-{}
+{
+  "La note d'origine du son passe à %s, pour suivre tes notes.": "声音的原始音高改为 %s，以配合你的音符。",
+  "La prise commence dans %d…": "录音将在 %d 秒后开始…",
+  "Pas en rythme ? Décale la prise": "不在节拍上？移动录音",
+  "Ta prise est sur le pad %d.": "你的录音在打击垫 %d 上。"
+}

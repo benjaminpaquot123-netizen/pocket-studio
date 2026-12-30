@@ -126,8 +126,11 @@ internal fun RhythmViewModel.removeAutomationBody(index: Int) {
     session.edit { p -> p.copy(automation = p.automation.filterIndexed { i, _ -> i != index }) }
     if (target != null && broughtBySweep(target)) {
         // One step with the curve: « Annuler » brings both back.
+        val filter = curveMemory.sweptFilters[target.ch to target.slot]
         setInsertType(target.ch, target.slot, EffectType.NONE)
         session.commitQuietEdits(was, depth)
+        // Brought back, it is still the sweep's.
+        if (filter != null) curveMemory.sweptFilters[target.ch to target.slot] = filter
     }
     pushAutomation()
     pushMixer(project.value)  // back to the static settings

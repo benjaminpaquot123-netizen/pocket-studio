@@ -60,8 +60,11 @@ object NewTracks {
      * Four bars of melody in [project]'s key (its scale, else [style]'s usual key), on the
      * assistant's chords for that feeling: the style's riff, or [FALLBACK_RIFF] when the style
      * arpeggiates, in the song's own bars ([inBarsOf]). Returns the notes and the key they are in.
+     *
+     * V1-192: never the line a track already plays, nor one of [written] (asked for before): the
+     * other styles' riffs come in turn, in the same key.
      */
-    fun melody(project: Project, style: StarterWizard.Style?): Pair<NoteClip, Harmony> {
+    fun melody(project: Project, style: StarterWizard.Style?, written: List<NoteClip> = emptyList()): Pair<NoteClip, Harmony> {
         val s = style ?: StarterWizard.style(FALLBACK_STYLE) ?: StarterWizard.STYLES.first()
         val mood = when (project.harmony.scale) {
             Scale.Major -> StarterWizard.Mood.Happy
@@ -71,8 +74,25 @@ object NewTracks {
         }
         val harmony = if (project.harmony.scale != Scale.Off) project.harmony else StarterWizard.harmonyOf(s, mood).copy(lock = false)
         val riffStyle = if (s.melody.leadPattern.isBlank()) s.copy(melody = s.melody.copy(leadPattern = FALLBACK_RIFF)) else s
-        return inBarsOf(StarterWizard.startingNotes(StarterWizard.Part.Lead, riffStyle, mood, harmony), project.stepsPerBar) to harmony
+        val lines = (sequenceOf(riffStyle) + otherRiffs(riffStyle)).map { inBarsOf(StarterWizard.startingNotes(StarterWizard.Part.Lead, it, mood, harmony), project.stepsPerBar) }
+        val played = project.instrumentTracks.map { lineOf(it.notes) }.toSet()
+        val asked = written.map(::lineOf).toSet()
+        val line = lines.firstOrNull { lineOf(it).let { l -> l !in played && l !in asked } }
+            ?: lines.firstOrNull { lineOf(it) !in played && lineOf(it) != written.lastOrNull()?.let(::lineOf) }
+            ?: lines.first()
+        return line to harmony
     }
+
+    /** What makes two melodies the same: when each note starts, and its pitch. */
+    private fun lineOf(clip: NoteClip): List<Pair<Int, Int>> = clip.notes.map { it.start to it.pitch }.sortedWith(compareBy({ it.first }, { it.second }))
+
+    /** [style] with the riff of each other style instead of its own; no slide ('/') where its sound does not glide. */
+    private fun otherRiffs(style: StarterWizard.Style): Sequence<StarterWizard.Style> =
+        StarterWizard.STYLES.asSequence().map { it.melody }
+            .filter { it.leadPattern.isNotBlank() && it.leadKind != StarterWizard.LeadKind.Arp && it.leadPattern != style.melody.leadPattern }
+            .filter { style.melody.leadGlide || '/' !in it.leadPattern + it.leadAnswer }
+            .distinctBy { it.leadPattern }
+            .map { m -> style.copy(melody = style.melody.copy(leadPattern = m.leadPattern, leadAnswer = m.leadAnswer, leadKind = m.leadKind, leadOnKey = m.leadOnKey)) }
 
     /** The assistant writes in 4/4: as many bars of [bar] steps, each one starting as its own (a shorter bar loses its end). */
     private fun inBarsOf(clip: NoteClip, bar: Int): NoteClip {
@@ -91,14 +111,14 @@ object NewTracks {
     /**
      * [project] with a new [kind] track (null when all eight exist): its name, its sound, an
      * arpeggiator for [TrackKind.Arp]; with [write], four bars of melody ([melody]) in the scene
-     * shown; the project's scale is never changed.
+     * shown, none of [written]; the project's scale is never changed.
      */
-    fun add(project: Project, kind: TrackKind, style: StarterWizard.Style?, write: Boolean = false): Project? {
+    fun add(project: Project, kind: TrackKind, style: StarterWizard.Style?, write: Boolean = false, written: List<NoteClip> = emptyList()): Project? {
         val sound = sound(kind, style)
         val added = project.addTrack(kind.trackName) ?: return null
         val track = added.tracks.first { t -> project.tracks.none { it.id == t.id } }
-        val written = if (write) melody(project, style) else null
-        var notes = written?.first ?: track.notes
+        val line = if (write) melody(project, style, written) else null
+        var notes = line?.first ?: track.notes
         if (kind == TrackKind.Arp) notes = notes.copy(performance = notes.performance.copy(arp = ArpMode.UpDown, arpRate = style?.melody?.arpRate ?: NoteClip.TICKS_PER_STEP))
         // The style's line slides where it says '/' (its bass, the riff a Melody track writes).
         val glides = (kind == TrackKind.Bass && style?.melody?.bassGlide == true) ||

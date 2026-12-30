@@ -50,7 +50,8 @@ class NavigationMapTest(private val name: String, private val path: List<String>
             Triple("Tempo", listOf("launch_continue", "top_tempo"), listOf("tempo_sheet")),
             // Audit ultra round 1 (n° 30): the ● asks what to record (keys, pads, the microphone).
             Triple("Enregistrer", listOf("launch_continue", "top_record", "record_choice_keys"), listOf("tab_simple_Clavier")),
-            Triple("Enregistrer au micro", listOf("launch_continue", "top_record", "record_choice_mic"), listOf("audio_tracks")),
+            // V1-079: « Je touche Micro : je choisis d'abord l'endroit du morceau, puis je lance l'enregistrement. »
+            Triple("Enregistrer au micro", listOf("launch_continue", "top_record", "record_choice_mic"), listOf("record_place_go")),
             // Audit ultra round 2 (n° 15): with the thumb's bar, the Mode simple's ↶ is there only.
             Triple("Annuler", listOf("launch_continue"), listOf("top_undo", "thumb_undo")),
             Triple("Live (cases, briques)", listOf("launch_continue", "thumb_more", "plus_live"), listOf("live_screen")),

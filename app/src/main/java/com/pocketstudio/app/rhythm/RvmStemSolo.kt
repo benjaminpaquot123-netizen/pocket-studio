@@ -12,4 +12,9 @@ internal fun RhythmViewModel.toggleStemMuteBody(stem: Int) {
     if (before <= 0) sayRemixPastEnd()
 }
 
-internal fun RhythmViewModel.toggleStemSoloBody(stem: Int) = editRemix(null) { it.withStem(stem) { s -> s.copy(solo = !s.solo, mute = s.mute && s.solo) } }
+internal fun RhythmViewModel.toggleStemSoloBody(stem: Int) {
+    val before = remixPastEnd()
+    editRemix(null) { it.withStem(stem) { s -> s.copy(solo = !s.solo, mute = s.mute && s.solo) } }
+    // C18-rythme-193: the headphones bring the song back too.
+    if (before <= 0) sayRemixPastEnd()
+}

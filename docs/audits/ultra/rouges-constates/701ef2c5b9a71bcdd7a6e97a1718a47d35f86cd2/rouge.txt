@@ -1,0 +1,3 @@
+parent: 003d5be13f66f12cf174a7c8d6d9f9561822651a
+test: WorkshopLostSaysTest#aBrokenListTakenBackFromItsBackupIsSaidSoWithItsPieces
+rejoué : 2026-12-30, worktree jetable détaché à 003d5be13f, gradle-file.sh : « Failed: assertExists. Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'workshop_tile_d542bc621860')  » ; vert.xml : le même test sur 701ef2c5b9

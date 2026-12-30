@@ -22,6 +22,7 @@ internal fun RhythmViewModel.keepLiveSettings(before: Project) {
 /** The undo or redo just made changed the song's cuts ([before]: the project before it): [cutsBack] moves on. */
 internal fun RhythmViewModel.followCutsBack(before: Project) {
     if (project.value.songCuts != before.songCuts) _cutsBack.value++
+    followTempoSet()
 }
 
 /** The last undo step is a take just written. */

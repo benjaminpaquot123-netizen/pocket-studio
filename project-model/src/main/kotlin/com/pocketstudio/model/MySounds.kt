@@ -52,12 +52,12 @@ data class MySound(
     }
 
     fun sanitized(): MySound = copy(
-        name = name.trim().take(MySounds.MAX_NAME).ifEmpty { "Son" },
+        name = name.trim().takeWhole(MySounds.MAX_NAME).ifEmpty { "Son" },
         kind = kind.takeIf { it in SoundPacks.KIND_LABELS } ?: MySounds.DEFAULT_KIND,
         seconds = seconds.takeIf { it.isFinite() }?.coerceIn(0.0, 3600.0) ?: 0.0,
         bpm = bpm.takeIf { it.isFinite() }?.coerceIn(0.0, Project.MAX_TEMPO) ?: 0.0,
         root = root.takeIf { it in 0..11 } ?: -1,
-        origin = origin.take(80),
+        origin = origin.takeWhole(80),
         setId = setId.takeIf { it.matches(SAFE) }.orEmpty(),
         start = if (start >= 0 && end > start) start else -1L,
         end = if (start >= 0 && end > start) end else -1L,
@@ -72,8 +72,8 @@ data class MySound(
         const val JOIN = " · "
         /** The number [MySounds.freeName] ends a name with. */
         val NUMBER = Regex(""" \d+$""")
-        /** At most what [MySounds.freeName] takes off a full name to fit its number (and the space left at the cut). */
-        const val CUT = 5
+        /** At most what [MySounds.freeName] takes off a full name to fit its number (and the space or the half of a sign left at the cut). */
+        const val CUT = 6
     }
 }
 
@@ -145,9 +145,9 @@ object MySounds {
 
     /** [base], or « [base] 2 », « [base] 3 »… the first one not in [names]. */
     fun freeName(base: String, names: Collection<String>): String {
-        val whole = base.trim().take(MAX_NAME).ifEmpty { "Son" }
+        val whole = base.trim().takeWhole(MAX_NAME).ifEmpty { "Son" }
         if (whole !in names) return whole
-        val b = whole.take(MAX_NAME - 4).trimEnd()
+        val b = whole.takeWhole(MAX_NAME - 4).trimEnd()
         var n = 2
         while ("$b $n" in names) n++
         return "$b $n"

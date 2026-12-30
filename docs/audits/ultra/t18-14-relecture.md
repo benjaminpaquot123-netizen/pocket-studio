@@ -1,5 +1,7 @@
 # Relecture T18-14
-relu : 276c1a8a10b1a104cddf15cd54345e4ee99bc3d7
+relu : 82d992d1c9131b485de6eb50dd4ec252212a6d94
+
+Avant le relais du paquet 54, le lot seul avait été relu sur 276c1a8a10b1a104cddf15cd54345e4ee99bc3d7.
 
 Méthode : lecture seule du code propre au lot (aa65d93999..HEAD, premier parent, sans les fusions), des tests T1814* et TutoSocleTest, du rapport, des décisions et des deux rapports de sièges ; comparaison par script des textes des 14 langues ; affirmations relues dans les écrans texte. **Aucun test lancé** : « tenue par ses tests » veut dire que le test, lu, prouve la phrase ; son résultat vert est celui que dit le rapport. Les images des sièges ne sont pas commitées : non vues.
 
@@ -31,5 +33,26 @@ Couché, exactes : doigt sur les cases (8 à 10) ; « Quitter le tuto » au bout
 Debout, exactes : pas de carte du kit (1, 2) ; « Encore 2 cases » (11, 13, 14, 24, 25), « Encore 1 case » (28) ; « Réussi » (30, 63, 90) ; Ré1 et Do1 au clavier (87, 92), Ré4, La3, Fa3 (98) ; passage en Simple vu en 102 ; « Lire la suite » et « Réduire » (108 à 114) ; « Reprendre le tuto » (125).
 Nombre d'écrans : 115 et 125, exact.
 Fausse : aucune trouvée. Incomplète : plus aucune ; le résumé des sièges l'était, il est complété (constat 2).
+
+## Fusion de relais du paquet 54, relue par un relecteur neuf
+
+### t18-14 : relecture de la fusion posée sur eq/t18-13 et eq/p-39
+Tête lue : `82d992d1c9131b485de6eb50dd4ec252212a6d94` (parents `13e87287d897c1cb1170cece868967dcc2ee4da0` et eq/p-39 `1202f2e2b10fb52b45ebfb3074849ee492353e31`) ; elle n'ajoute que docs/audits/ultra/p-39-relecture.md. Ancienne tête, lue en détail ci-dessous : `13e87287d897c1cb1170cece868967dcc2ee4da0` (parents `3b42e9a7c9` et `65c0079f14` = eq/p-39, qui porte déjà `994ba92724` (eq/t18-13, 16 lots))
+
+Lu et vu :
+- Un seul conflit, CutScreen.kt : identique à la version de `6a07889175` (diff vide), avec `if (!CutHand.undo()) takeBack()` dans AutoRow ; les apports du train y sont (SendBar, CappedText, `whereToSee` internal). C'est aussi le seul fichier de code changé des deux côtés.
+- Parents conformes. Textes : JSON lisibles, aucune clé en double dans un fichier, mêmes clés d'une langue à l'autre dans les fichiers changés, chaque fichier inscrit une fois dans I18n.kt.
+- Format de projet `FORMAT_VERSION = 1` des deux côtés ; aucun lien symbolique, aucun fichier audio, aucun marqueur de conflit ; recherche de secrets par motifs (jetons, clés privées, mots de passe) dans les lignes ajoutées : rien.
+- Déclarations retirées ou changées d'un côté et noms employés de l'autre (par script, puis relus) : aucun appel cassé vu ; les paramètres ajoutés ont une valeur par défaut.
+- Anciennes clés « La boucle est pleine (%d notes)… » (c18t_91.json) et trois phrases de copie de mesure (c18t_54.json) disparues : retirées par le train, plus employées dans le code fusionné.
+- Le lot remplace les ↶ ↷ locaux par `barHistory` / `CutHand` : aucun reste de `topUndo` / `topRedo` appelé par le train.
+- Dernière relecture du lot : `276c1a8a10` ; après elle, un seul commit, sa relecture, aucun code.
+
+Constats :
+- bloquant : aucun ; grave : aucun.
+- mineur : docs/audits/ultra/rep-restes-notes-rapport.md:6, une espace en fin de ligne, sans effet.
+- déjà avoué par la relecture du lot, pas dû à la fusion (non compté) : moyen, TutoController.kt:1175, « Posé : … » reste affiché au mix.
+
+Pas vérifié : aucune compilation, aucun test, aucun Gradle ; la recherche d'appels cassés est textuelle, seul le compilateur la prouve ; le rendu des écrans et les captures ; la fin de PianoRoll.kt, NoteEdits.kt, TutoPanel.kt, TutoController.kt, TopBar.kt et UnderTopBar.kt pas lus en entier ; les plafonds d'ArchitectureRulesTest et de GestureBudgetTest, changés par le lot, contre le code fusionné ; le balayage du tuto.
 
 Verdict : 0 bloquant, 0 grave

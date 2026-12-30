@@ -1,9 +1,0 @@
-{
-  "case à vider : %s": "空にするマス：%s",
-  "cases à vider : %s": "空にするマス：%s",
-  "%1$d piste sur %2$d": "%2$dトラック中%1$dトラック",
-  "%1$d pistes sur %2$d": "%2$dトラック中%1$dトラック",
-  "« %1$s » est en trop au début du morceau : touche son ⋮, puis « %2$s ».": "曲の最初の「%1$s」が余分です：その ⋮ をタップして、「%2$s」を選んでください。",
-  "À toi : règle-le maintenant.": "あなたの番：今すぐ設定してみよう。",
-  "« %s » en trop au début": "最初の「%s」が余分です"
-}

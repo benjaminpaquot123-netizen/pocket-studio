@@ -298,6 +298,31 @@ class T1814PaysageTest {
         wholeOverThePanel("volume_5", "« Y aller » again")
     }
 
+    /** Third seat a, screens 104 to 121: « Accords » lowered, « Y aller » ringed « Mélodie », its fader under the panel. */
+    private fun next(letters: Float) {
+        at("levels", TutoLevel.Pro, letters)
+        if (!has("tuto_do")) click("tuto_fold")
+        click("tuto_do")
+        repeat(60) { tick() }
+        lower(5)
+        repeat(30) { tick() }
+        if (!has("tuto_do")) click("tuto_fold")
+        click("tuto_do")
+        repeat(60) { tick() }
+        val ch = TutoHints.strip!!
+        assertTrue("the next volume is asked for: $ch", ch != 5)
+        wholeOverThePanel("volume_$ch", "letters $letters, the next volume after « Y aller »")
+    }
+
+    @Test fun theNextVolumeIsOverTheFoldedPanel() = next(1f)
+    @Test fun theNextVolumeIsOverTheFoldedPanelInLargeLetters() = next(1.3f)
+
+    @Config(qualifiers = "w800dp-h360dp-land-hdpi")
+    @Test fun theNextVolumeIsOverTheFoldedPanelOnACoarserScreen() = next(1f)
+
+    @Config(qualifiers = "w800dp-h320dp-land-hdpi")
+    @Test fun theNextVolumeIsOverTheFoldedPanelAndTheFeedbackStrip() = next(1f)
+
     /** Fresh review, 5: a pad's volume in the Mode simple's Mix (« baisse le Clap ») was not found. */
     @Test fun thePadsVolumeIsOverTheFoldedPanel() {
         at("levels", TutoLevel.Facile, 1f, "acid_techno")

@@ -48,7 +48,7 @@ note() { [ ! -f scripts/bench/alerte-repetition.py ] || python3 -I scripts/bench
 # memory, as git's own merge does for its base. A text they disagree on keeps its conflict marks there: it differs
 # from the branch, so it is still checked (a binary, or a file one of them deleted, is one version whole: the merge
 # itself stops on it). git failing to put them together: refused, never read against one of them alone (what the
-# others hold, undone since, would not be seen).
+# others hold, taken back since, would not be seen).
 common_base() { # <commit> <commit>
   local bases
   bases="$(git merge-base --all "$1" "$2")" || return 1

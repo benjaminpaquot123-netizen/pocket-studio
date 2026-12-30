@@ -58,11 +58,28 @@ class RepFiltreRowWordsTest {
     @Test fun theWordsAreThereWithTheMainButtonAlone() = wholeRow(few = true)
     @Test @Config(qualifiers = "w320dp-h640dp-xhdpi") fun theWordsAreThereWithTheMainButtonAloneOnTheNarrowest() = wholeRow(few = true)
 
+    /** Every main button beside the three: the key's way, « J'ai compris » or « C'est fait », the example. */
+    @Test @Config(qualifiers = "w320dp-h640dp-xhdpi") fun everyMainButtonKeepsItsWordsWhole() {
+        val all = TutoCourse.of("acid_techno")!!.chaptersFor(TutoLevel.Pro)
+        fun find(what: String, p: (com.pocketstudio.model.tuto.TutoStep) -> Boolean): Pair<Int, Int> {
+            all.forEachIndexed { c, ch -> ch.steps.forEachIndexed { i, x -> if (p(x)) return c to i } }
+            throw AssertionError("no step: $what")
+        }
+        at = listOf(
+            find("key") { it.spot == TutoController.KEY_SPOT },
+            find("mark") { it.spot.isEmpty() && it.manual },
+            find("listen") { it.spot.isEmpty() && !it.manual && it.listen.isNotEmpty() },
+        )
+        wholeRow(few = true)
+    }
+
+    private var at = listOf(8 to 0)
+
     private fun wholeRow(rowAt: Float = 48f, few: Boolean = false) {
         val short = rowAt < 48f
         val chapters = TutoCourse.of("acid_techno")!!.chaptersFor(TutoLevel.Pro)
-        val step = chapters[8].steps[0]
-        fun ui(done: Boolean) = TutoUi(TutoProgress("acid_techno", TutoLevel.Pro, done = if (done) setOf(step.id) else emptySet(), current = step.id), chapters, 8, 0)
+        var where0 by mutableStateOf(at.first())
+        fun ui(done: Boolean): TutoUi { val (c, i) = where0; val step = chapters[c].steps[i]; return TutoUi(TutoProgress("acid_techno", TutoLevel.Pro, done = if (done) setOf(step.id) else emptySet(), current = step.id), chapters, c, i) }
         var lang by mutableStateOf(Lang.FR)
         var scale by mutableStateOf(1f)
         var done by mutableStateOf(false)
@@ -70,7 +87,7 @@ class RepFiltreRowWordsTest {
         var tall = 0f
         compose.setContent {
             val d = LocalDensity.current
-            key(lang, scale, done) {
+            key(lang, scale, done, where0) {
                 CompositionLocalProvider(LocalDensity provides Density(d.density, scale)) {
                     PocketStudioTheme { Column(Modifier.padding(horizontal = 14.dp)) {
                         Column(Modifier.heightIn(max = most).onSizeChanged { tall = it.height / d.density }) {
@@ -82,17 +99,25 @@ class RepFiltreRowWordsTest {
         }
         val wrong = ArrayList<String>()
         var judged = 0
-        for (l in Lang.entries) for (s in listOf(1f, 1.3f, 1.5f, 2f)) for (f in listOf(false, true)) {
+        for (w in at) for (l in Lang.entries) for (s in listOf(1f, 1.3f, 1.5f, 2f)) for (f in listOf(false, true)) {
             if (short && s < 1.5f) continue
             I18n.lang = l
             lang = l
             scale = s
             done = f
+            where0 = w
             most = androidx.compose.ui.unit.Dp.Unspecified
             compose.waitForIdle()
             // The panel is lowered until its row has [rowAt] dp, as it has in the app at 640 dp.
             fun row() = compose.onAllNodes(hasTestTag("tuto_chapters"), useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()?.let { it.size.height / 2f } ?: 0f
             while (short && row() > rowAt) { most = (tall - 2f).dp; compose.waitForIdle() }
+            // The main button beside the three: its words whole too.
+            if (few) compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true).fetchSemanticsNodes().forEach { x ->
+                val r = ArrayList<TextLayoutResult>()
+                x.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(r)
+                r.forEach { if (splitsAWord(it, it.layoutInput.text.text)) wrong += "${l.code} ${(s * 100).toInt()} % ${if (f) "done" else "on"}: « ${it.layoutInput.text.text} » cut inside a word (${x.size})"
+                    if (it.multiParagraph.didExceedMaxLines || (0 until it.lineCount).any(it::isLineEllipsized)) wrong += "${l.code} ${(s * 100).toInt()} % ${if (f) "done" else "on"}: « ${it.layoutInput.text.text} » has lost words (${x.size})" }
+            }
             for (tag in listOf("tuto_prev", "tuto_chapters", "tuto_next")) {
                 val n = compose.onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()
                 val where = "${l.code} ${(s * 100).toInt()} % ${if (f) "done" else "on"} $tag"

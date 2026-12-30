@@ -619,7 +619,7 @@ private val ARROWS_BESIDE = setOf(Primary.DO, Primary.MARK, Primary.MINE, Primar
 private val ARROW_WORD_WIDTH = 52.dp
 
 /** The same in the steps' row with the head shed (S2-3): the longest words (« Hoofdstukken », « Sebelumnya ») whole. */
-private val ARROW_WORD_ROW = 64.dp
+private val ARROW_WORD_ROW = 60.dp
 
 /**
  * An arrow of the step with its word under it (« Précédent », « Suivant »), as the « Chapitres » button: the word is
@@ -641,7 +641,8 @@ private fun ArrowWithWord(icon: androidx.compose.ui.graphics.vector.ImageVector,
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
+        // S2-3: a row short of height takes it from the arrow, never from the word's foot.
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.weight(1f, fill = false).size(18.dp))
         // S2-3: the space between letters (in sp) grew with the phone's font and did not shrink with the word: « Chapitre » had
         // lost its « s ». None here.
         OneLineIfItFits(word, base.copy(letterSpacing = 0.sp, fontSize = base.fontSize * cap, lineHeight = base.lineHeight * cap, color = tint, textAlign = TextAlign.Center))
@@ -657,9 +658,12 @@ private fun ArrowBesideWord(icon: androidx.compose.ui.graphics.vector.ImageVecto
     val cap = minOf(1f, 1.3f / LocalDensity.current.fontScale)
     val base = MaterialTheme.typography.labelSmall
     val tint = if (enabled) color else color.copy(alpha = 0.38f)
+    // As tall as the text buttons it stands for: a shorter row let the panel think its words had room over the grid's cells,
+    // and cut them (T14, TUTO-4: Arabic at 200 % on a foldable).
+    val tall = maxOf(48.dp, with(LocalDensity.current) { MaterialTheme.typography.labelLarge.lineHeight.toDp() } + 16.dp)
     Row(
         modifier
-            .height(48.dp)
+            .height(tall)
             .clip(RoundedCornerShape(8.dp))
             .clickable(enabled = enabled, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
             .testTag(tag),
@@ -1193,7 +1197,13 @@ fun TutoPanel(
         val screenTop = bottomPx - with(density) { room.toPx() }
         if (rowBottom - twoRows >= screenTop) cellFree = (bottomPx - rowBottom - twoRows).toInt().coerceAtLeast(0)
     }
-    if (cellGuard && !readAll && cellShed == 3 && TutoHints.gridInSight && !rowBottom.isNaN() && rowBottom > TutoHints.panelTop + 1f) SideEffect { cellShed++ }
+    // Lot REP-FILTRE, S2-3: judged once the page is still, as the two below, and on the grid's two rows: judged while the page
+    // still rose to the cells, the panel lost its bar and its margins for good, for rows that were whole above it.
+    LaunchedEffect(cellGuard, readAll, TutoHints.gridInSight, rowBottom, TutoHints.panelTop, cellShed) {
+        if (!cellGuard || readAll || cellShed != 3 || !TutoHints.gridInSight || rowBottom.isNaN()) return@LaunchedEffect
+        kotlinx.coroutines.delay(SPARE_WAIT_MS)
+        if (rowBottom + twoRows > TutoHints.panelTop + 1f) cellShed++
+    }
     // C18T-56, V1-129: at 200 % the words keep their two lines and « Lire la suite », and the panel still lay over the
     // foot of the grid's second row: its margins and gaps go first, once the page is still, the first row whole above it.
     LaunchedEffect(cellGuard, TutoHints.gridInSight, rowBottom, TutoHints.panelTop, cellShed) {
@@ -1263,7 +1273,7 @@ fun TutoPanel(
                     } else fold()
                 }
                 // Squeezed, the step's buttons stay (« Je le fais » first): the user still acts from here.
-                if (squeezed) ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = true, copyOnScreen = copyOnScreen)
+                if (squeezed) ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = true, copyOnScreen = copyOnScreen, headGone = true)
                 return@Column
             }
             if (shedAt < 1 && cellShed < 2) Row(verticalAlignment = Alignment.CenterVertically) {
@@ -2046,7 +2056,11 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
     val chapterEnd = ui.chapterDoneNext() != null
     val lyingDown = androidx.compose.ui.platform.LocalConfiguration.current.let { it.screenHeightDp < WHY_PINNED_SCREEN && it.screenWidthDp > it.screenHeightDp }
     val listenBeside = lyingDown && primary == Primary.NEED && ui.need is TutoNeed.Course && step.listen.isNotEmpty() && LocalDensity.current.fontScale < TUTO_LINE_BIG_FONT
-    val primaryButton: @Composable () -> Unit = { when (primary) {
+    // Lot REP-FILTRE, S2-3: [snug]: in very large letters with the head shed, the row holds four: the arrows, « Chapitres »
+    // and the main button, which gives its icon and its wide sides to its words. On a row of its own it stays as it was.
+    val primaryButton: @Composable (Boolean) -> Unit = { snug ->
+        val room = if (snug) SNUG_PADDING else ButtonDefaults.ContentPadding
+        when (primary) {
         // Tour 9 F004/F005 (seats t9-12, t9-74, t9-39, t9-40): the step done has one way on, in « Suivant → »'s own place
         // (bottom, at the end): the finger aimed at « Suivant » when the example ended now finds « Étape suivante → »,
         // not « Écouter l'exemple » come up in its place; never two « suivant » at once.
@@ -2088,12 +2102,13 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
                 goThere(Modifier.fillMaxWidth())
             }
         }
-        Primary.DO -> Button(onClick = actions.doIt, enabled = ui.demo == null, colors = filled, modifier = big.testTag("tuto_do")) {
-            Icon(Icons.Filled.TouchApp, contentDescription = null, modifier = Modifier.size(20.dp))
+        Primary.DO -> Button(onClick = actions.doIt, enabled = ui.demo == null, colors = filled, contentPadding = room, modifier = big.testTag("tuto_do")) {
+            if (!snug) Icon(Icons.Filled.TouchApp, contentDescription = null, modifier = Modifier.size(20.dp))
             // Tour 9, T26 (Pro): the key step's way to its sheet said only « Je le fais », and nothing else led to the key;
             // the button says where it goes.
             // Series 4, N11: the step's words name « Y aller »; the button says it too, its way under it.
-            if (step.spot == TutoController.KEY_SPOT) {
+            if (snug) SnugLabel(tr("Y aller"), if (step.spot == TutoController.KEY_SPOT) tr("Tonalité du morceau") else null)
+            else if (step.spot == TutoController.KEY_SPOT) {
                 Spacer(Modifier.width(8.dp))
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(tr("Y aller"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
@@ -2102,16 +2117,19 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
                 }
             } else Text("  " + tr("Y aller"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
         }
-        Primary.MARK -> Button(onClick = actions.markDone, colors = filled, modifier = big.testTag("tuto_mark")) {
-            Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(20.dp))
-            Text("  " + if (step.spot.isEmpty()) tr("J'ai compris") else tr("C'est fait"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+        Primary.MARK -> Button(onClick = actions.markDone, colors = filled, contentPadding = room, modifier = big.testTag("tuto_mark")) {
+            if (!snug) Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(20.dp))
+            if (snug) SnugLabel(if (step.spot.isEmpty()) tr("J'ai compris") else tr("C'est fait"))
+            else Text("  " + if (step.spot.isEmpty()) tr("J'ai compris") else tr("C'est fait"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
         }
-        Primary.MINE -> Button(onClick = actions.playMine, colors = filled, modifier = big.testTag("tuto_play_mine")) {
-            Icon(if (minePlaying) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp))
-            Text("  " + if (minePlaying) tr("Arrêter") else tr("Écouter ton résultat"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+        Primary.MINE -> Button(onClick = actions.playMine, colors = filled, contentPadding = room, modifier = big.testTag("tuto_play_mine")) {
+            if (!snug) Icon(if (minePlaying) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp))
+            if (snug) SnugLabel(if (minePlaying) tr("Arrêter") else tr("Écouter ton résultat"))
+            else Text("  " + if (minePlaying) tr("Arrêter") else tr("Écouter ton résultat"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
         }
-        Primary.LISTEN -> Button(onClick = actions.listen, colors = filled, modifier = big.testTag("tuto_listen")) {
-            ListenContent(ui, busy)
+        Primary.LISTEN -> Button(onClick = actions.listen, colors = filled, contentPadding = room, modifier = big.testTag("tuto_listen")) {
+            // Being prepared, the wheel stays: nothing else says it.
+            if (snug && !ui.preparing) SnugLabel(if (busy) tr("Arrêter l'écoute") else tr("Écouter l'exemple")) else ListenContent(ui, busy)
         }
         Primary.NONE -> Unit
     } }
@@ -2170,13 +2188,15 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
         LocalDensity.current.fontScale >= TUTO_LINE_BIG_FONT
     if (arrowsBeside) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            ArrowWithWord(Icons.AutoMirrored.Filled.ArrowBack, tr("Précédent"), "tuto_prev", back && ui.demo == null, actions.previous)
-            Box(Modifier.weight(1f)) { primaryButton() }
-            ArrowWithWord(Icons.AutoMirrored.Filled.ArrowForward, tr("Suivant"), "tuto_next", ui.demo == null, actions.next)
+            ArrowWithWord(Icons.AutoMirrored.Filled.ArrowBack, tr("Précédent"), "tuto_prev", back && ui.demo == null, actions.previous, width = ARROW_WORD_ROW)
+            // Lot REP-FILTRE, S2-3: the head shed, the chapters are named here too, at the panel's shortest.
+            if (headGone) ArrowWithWord(Icons.AutoMirrored.Filled.List, tr("Chapitres"), "tuto_chapters", ui.demo == null, actions.chapters, Neon.TextPrimary, ARROW_WORD_ROW)
+            Box(Modifier.weight(1f)) { primaryButton(headGone) }
+            ArrowWithWord(Icons.AutoMirrored.Filled.ArrowForward, tr("Suivant"), "tuto_next", ui.demo == null, actions.next, width = ARROW_WORD_ROW)
         }
         return
     }
-    primaryButton()
+    primaryButton(false)
     // Testers (lot « tuto 4 »): a step done had one more row of buttons than when it began, in the same held
     // height: its words went under the green button. Done, its other buttons share « Précédent »'s row…
     // Audit ultra round 2, n° 23 (seat A a, 200 %): … when their words fit there whole; else (a big font, a long
@@ -2186,7 +2206,8 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
     // FIX-T144 (CI 1013): with the head shed, the way to the chapters stands in the steps' row; the other buttons
     // then keep a row of their own, not to crowd it.
     val beside = primary == Primary.NEXT && !headGone && besideFits(words, nextWords)
-    val tightRow = headGone && !chaptersFit(if (wayOnBig) nextWords else null)
+    // In very large letters always: a panel short of height cut the foot of the words in the ordinary buttons.
+    val tightRow = headGone && (LocalDensity.current.fontScale >= TUTO_LINE_BIG_FONT || !chaptersFit(if (wayOnBig) nextWords else null))
     // The step done's one way on, filled, at the row's end where « Suivant → » stands while the step is on.
     val nextBig: @Composable (Modifier) -> Unit = { m ->
         Button(
@@ -2404,6 +2425,24 @@ private fun panelCap(
 
 /** The secondary buttons' inner room: their words on one line on a phone, two at 130 %. */
 private val SECONDARY_PADDING = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 6.dp)
+
+/** The main button's inner room where four share the row ([SnugLabel]). */
+private val SNUG_PADDING = androidx.compose.foundation.layout.PaddingValues(horizontal = 6.dp, vertical = 2.dp)
+
+/** Lot REP-FILTRE, S2-3: the main button's words beside the two arrows and « Chapitres »: at 130 % at most, no word cut. */
+@Composable
+private fun SnugLabel(text: String, under: String? = null) {
+    val cap = minOf(1f, 1.3f / LocalDensity.current.fontScale)
+    @Composable fun line(words: String, base: androidx.compose.ui.text.TextStyle, tag: String?) = com.pocketstudio.ui.WholeWordsText(
+        words, if (tag != null) Modifier.testTag(tag) else Modifier,
+        style = base.copy(fontSize = base.fontSize * cap, lineHeight = base.lineHeight * cap, letterSpacing = 0.sp),
+        fontWeight = if (tag == null) FontWeight.Bold else null, textAlign = TextAlign.Center,
+    )
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        line(text, MaterialTheme.typography.titleSmall, null)
+        if (under != null) line(under, MaterialTheme.typography.labelMedium, "tuto_key_chip")
+    }
+}
 
 /** « ▶ Écouter l'exemple », a wheel while it is prepared, « ■ Arrêter l'écoute » while it plays. */
 @Composable

@@ -1,3 +1,0 @@
-parent: f4bc372c200ba51114ac8e4c3716b71a82cdd5b0
-test: C18t18ChordWalkTest#onItsNeighbourTheyAreOneNoteChosen
-rejoué : 2026-12-24, worktree jetable détaché à f4bc372c2, gradle-file.sh : « java.lang.AssertionError: expected:<[Note(start=0, length=48, pitch=73, velocity=0.8, played=null)]> but was:<[]> » ; vert.xml : le même test sur 99f4dd134

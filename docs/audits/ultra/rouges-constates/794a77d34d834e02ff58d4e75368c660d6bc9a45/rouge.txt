@@ -1,3 +1,0 @@
-parent: 472dd63b016884e4a9c7d9d2b012b90efcc7ed43
-test: C18t73CopyModelTest#aCopyOfTheBassEmptiedLeavesTheSubAlone
-rejoué : 2026-12-25, worktree jetable détaché à 472dd63b0, gradle-file.sh : « java.lang.AssertionError: the sub keeps its line expected:<[Note(start=0, length=48, pitch=29, velocity=1.0, played=null), Note(start=72, length=24, pitch=29, velocity=0.612, played=null), Note(start= » ; vert.xml : le même test sur 794a77d34

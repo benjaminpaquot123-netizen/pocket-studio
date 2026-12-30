@@ -1,6 +1,0 @@
-{
-  "La boucle est pleine (%s) : efface des notes pour en ajouter.": "루프가 가득 찼어요(%s). 노트를 지우면 새로 추가할 수 있어요.",
-  "Mesure %1$d : copiée dans la mesure %2$d.": "%1$d마디를 %2$d마디에 복사했어요.",
-  "Mesure %1$d : elle était remplie, elle est remplacée par la mesure %2$d.": "%1$d마디는 채워져 있었어요: %2$d마디로 바뀌었어요.",
-  "Mesures %1$d et %2$d : déjà pareilles, rien n'a changé.": "%1$d마디와 %2$d마디는 이미 같아요: 바뀐 것이 없어요."
-}

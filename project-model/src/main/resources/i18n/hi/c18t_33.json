@@ -1,9 +1,0 @@
-{
-  "Tu n'as pas de réseau : connecte-toi avant de télécharger.": "तुम्हारे पास नेटवर्क नहीं है: डाउनलोड से पहले कनेक्ट करो।",
-  "« %s » joue dans %s.": "“%s” %s में बजता है।",
-  "Pour pouvoir la supprimer, ouvre chaque morceau et touche « Retirer du morceau ».": "इसे मिटाने के लिए हर गाना खोलो और “गाने से हटाओ” छुओ।",
-  "Pour un morceau de la corbeille : restaure-le et retires-en la chanson, ou vide la corbeille.": "ट्रैश वाले गाने के लिए: उसे रीस्टोर करो और इसे उसमें से हटाओ, या ट्रैश खाली करो।",
-  "« %s » vient de servir dans un morceau : l'appli la garde au cas où tu reviens en arrière. Tu pourras la supprimer à partir de : %s.": "“%s” अभी एक गाने में इस्तेमाल हुआ था: ऐप इसे रखता है, शायद तुम वापस जाओ। तुम इसे इस समय से मिटा सकोगे: %s।",
-  "Tes morceaux ne se lisent pas en ce moment : « %s » est gardée, au cas où l'un d'eux la joue. Réessaie plus tard.": "तुम्हारे गाने अभी पढ़े नहीं जा रहे: “%s” रखा गया है, शायद कोई गाना इसे बजाता हो। बाद में फिर कोशिश करो।",
-  "Ses bouts de l'atelier partiront avec elle : %d.": "वर्कशॉप में इसके टुकड़े भी साथ चले जाएँगे: %d।"
-}

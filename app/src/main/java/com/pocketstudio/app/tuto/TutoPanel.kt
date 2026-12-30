@@ -618,18 +618,21 @@ private val ARROWS_BESIDE = setOf(Primary.DO, Primary.MARK, Primary.MINE, Primar
 /** Width of an arrow with its word beside the main button at a very big font ([ArrowWithWord]). */
 private val ARROW_WORD_WIDTH = 52.dp
 
+/** The same in the steps' row with the head shed (S2-3): the longest words (« Hoofdstukken », « Sebelumnya ») whole. */
+private val ARROW_WORD_ROW = 64.dp
+
 /**
  * An arrow of the step with its word under it (« Précédent », « Suivant »), as the « Chapitres » button: the word is
  * capped at 130 % and made smaller to hold the arrow's width, never « … » (lot L32, LOT-TUTO-ECRANS-4).
  */
 @Composable
-private fun ArrowWithWord(icon: androidx.compose.ui.graphics.vector.ImageVector, word: String, tag: String, enabled: Boolean, onClick: () -> Unit, color: androidx.compose.ui.graphics.Color = Neon.Amber) {
+private fun ArrowWithWord(icon: androidx.compose.ui.graphics.vector.ImageVector, word: String, tag: String, enabled: Boolean, onClick: () -> Unit, color: androidx.compose.ui.graphics.Color = Neon.Amber, width: androidx.compose.ui.unit.Dp = ARROW_WORD_WIDTH) {
     val cap = minOf(1f, 1.3f / LocalDensity.current.fontScale)
     val base = MaterialTheme.typography.labelSmall
     val tint = if (enabled) color else color.copy(alpha = 0.38f)
     Column(
         Modifier
-            .width(ARROW_WORD_WIDTH)
+            .width(width)
             .height(48.dp)
             .clip(RoundedCornerShape(8.dp))
             .clickable(enabled = enabled, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
@@ -639,7 +642,33 @@ private fun ArrowWithWord(icon: androidx.compose.ui.graphics.vector.ImageVector,
         verticalArrangement = Arrangement.Center,
     ) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
-        OneLineIfItFits(word, base.copy(fontSize = base.fontSize * cap, lineHeight = base.lineHeight * cap, color = tint, textAlign = TextAlign.Center))
+        // S2-3: the space between letters (in sp) grew with the phone's font and did not shrink with the word: « Chapitre » had
+        // lost its « s ». None here.
+        OneLineIfItFits(word, base.copy(letterSpacing = 0.sp, fontSize = base.fontSize * cap, lineHeight = base.lineHeight * cap, color = tint, textAlign = TextAlign.Center))
+    }
+}
+
+/**
+ * Lot REP-FILTRE, S2-3: an arrow of the step beside its word ([after]: past it), the three sharing the row's width: a panel
+ * short of height (640 dp at 200 %) left the word under its arrow no room, its foot was cut. The word as [ArrowWithWord]'s.
+ */
+@Composable
+private fun ArrowBesideWord(icon: androidx.compose.ui.graphics.vector.ImageVector, word: String, tag: String, enabled: Boolean, onClick: () -> Unit, modifier: Modifier, color: androidx.compose.ui.graphics.Color = Neon.Amber, after: Boolean = false) {
+    val cap = minOf(1f, 1.3f / LocalDensity.current.fontScale)
+    val base = MaterialTheme.typography.labelSmall
+    val tint = if (enabled) color else color.copy(alpha = 0.38f)
+    Row(
+        modifier
+            .height(48.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .clickable(enabled = enabled, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .testTag(tag),
+        horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (!after) Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
+        OneLineIfItFits(word, base.copy(letterSpacing = 0.sp, fontSize = base.fontSize * cap, lineHeight = base.lineHeight * cap, color = tint), Modifier.weight(1f, fill = false))
+        if (after) Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
     }
 }
 
@@ -2186,8 +2215,15 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
             return@Row
         }
         // Lot REP-FILTRE, S2-3 (200 %, 360 dp): the two ways in words left « Chapitres » 5 dp between them; the three then
-        // stand as arrows with their word under them.
-        if (tightRow) ArrowWithWord(Icons.AutoMirrored.Filled.ArrowBack, tr("Précédent"), "tuto_prev", back && still, actions.previous)
+        // share the row, each arrow beside its word, smaller; the step done, the arrows have their word under them.
+        if (tightRow && !wayOnBig) {
+            val third = Modifier.weight(1f)
+            ArrowBesideWord(Icons.AutoMirrored.Filled.ArrowBack, tr("Précédent"), "tuto_prev", back && still, actions.previous, third)
+            ArrowBesideWord(Icons.AutoMirrored.Filled.List, tr("Chapitres"), "tuto_chapters", still, actions.chapters, third, Neon.TextPrimary)
+            ArrowBesideWord(Icons.AutoMirrored.Filled.ArrowForward, tr("Suivant"), "tuto_next", still, actions.next, third, after = true)
+            return@Row
+        }
+        if (tightRow) ArrowWithWord(Icons.AutoMirrored.Filled.ArrowBack, tr("Précédent"), "tuto_prev", back && still, actions.previous, width = ARROW_WORD_ROW)
         else TextButton(onClick = actions.previous, enabled = back && still, modifier = Modifier.heightIn(min = 44.dp).testTag("tuto_prev")) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
             Text(" " + tr("Précédent"), maxLines = 1)
@@ -2197,14 +2233,13 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
         // FIX-T144 (CI 1013, fr pro): a step done with the head shed held only « Étape suivante → »: the chapters
         // stood nowhere. « Chapitres » stays between the steps, as while the step is on.
         if (wayOnBig) Row(Modifier.weight(1f).padding(start = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
-            if (headGone) ArrowWithWord(Icons.AutoMirrored.Filled.List, tr("Chapitres"), "tuto_chapters", still, actions.chapters, Neon.TextPrimary)
+            if (headGone) ArrowWithWord(Icons.AutoMirrored.Filled.List, tr("Chapitres"), "tuto_chapters", still, actions.chapters, Neon.TextPrimary, ARROW_WORD_ROW)
             nextBig(Modifier.weight(1f, fill = false))
         }
         else Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-            if (headGone) ArrowWithWord(Icons.AutoMirrored.Filled.List, tr("Chapitres"), "tuto_chapters", still, actions.chapters, Neon.TextPrimary)
+            if (headGone) ArrowWithWord(Icons.AutoMirrored.Filled.List, tr("Chapitres"), "tuto_chapters", still, actions.chapters, Neon.TextPrimary, ARROW_WORD_ROW)
         }
-        if (!wayOnBig && tightRow) ArrowWithWord(Icons.AutoMirrored.Filled.ArrowForward, tr("Suivant"), "tuto_next", still, actions.next)
-        else if (!wayOnBig) TextButton(onClick = actions.next, enabled = still, modifier = Modifier.heightIn(min = 44.dp).testTag("tuto_next")) {
+        if (!wayOnBig) TextButton(onClick = actions.next, enabled = still, modifier = Modifier.heightIn(min = 44.dp).testTag("tuto_next")) {
             Text(tr("Suivant") + " ", maxLines = 1)
             Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
         }
@@ -2310,7 +2345,7 @@ private fun besideFits(words: List<String>, nextWords: String): Boolean {
 
 /**
  * Lot REP-FILTRE, S2-3: whether « ← Précédent » and « Suivant → » in words (or the filled way on, [nextWords]) leave
- * « Chapitres » its whole width ([ARROW_WORD_WIDTH]) between them.
+ * « Chapitres » its whole width ([ARROW_WORD_ROW]) between them.
  */
 @Composable
 private fun chaptersFit(nextWords: String?): Boolean {
@@ -2326,7 +2361,7 @@ private fun chaptersFit(nextWords: String?): Boolean {
             // A text button: its words, its arrow (18 dp), its padding (12 dp each side); the filled one, its longest word.
             val sides = px(" $prev") + (nextWords?.let { w -> w.split(' ', '\u00A0').maxOf { px(it) } } ?: px("$next ")) + ((18.dp + 24.dp) * 2).toPx()
             // The panel's padding (14 dp each side); the gaps beside the filled way on (8 and 6 dp).
-            sides <= (width - 28.dp - ARROW_WORD_WIDTH - if (nextWords != null) 14.dp else 0.dp).toPx()
+            sides <= (width - 28.dp - ARROW_WORD_ROW - if (nextWords != null) 14.dp else 0.dp).toPx()
         }
     }
 }

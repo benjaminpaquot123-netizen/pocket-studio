@@ -240,6 +240,45 @@ class P09KitsTest {
         assertEquals("the hit put meanwhile", 1, vm.project.value.drums.lanes[0].hits.size)
     }
 
+    /** C18-rythme-313: « Je touche une case pendant « Montre-moi » : la démonstration ne s'entend plus. » */
+    @Test
+    fun aCellTouchedDuringTheDemonstrationSilencesIt() {
+        val vm = open(Project(tempoBpm = 120.0))
+        vm.tutoDemo(vm.project.value.copy(tempoBpm = 77.0))
+        assertEquals("control: the demonstration is heard", 77f, sink.live(CMD_SET_TEMPO).last().value, 0.01f)
+        vm.selectPad(0)
+        vm.toggleStep(1)
+        assertEquals("shown", 120.0, vm.project.value.tempoBpm, 0.0)
+        assertEquals("heard", 120f, sink.live(CMD_SET_TEMPO).last().value, 0.01f)
+    }
+
+    /** C18-rythme-441: « Je capture le morceau : la capture attend que l'instrument soit chargé. » */
+    @Test
+    fun theCaptureWaitsForTheInstrument() {
+        val vm = open(Project())
+        vm.holdMultiLoading("piano")
+        vm.resampleSong(1)
+        pass(1_500)
+        assertEquals("captured without its instrument", 0, sink.renders().size)
+        vm.holdMultiLoading(null)
+        waitUntil("never captured: ${vm.sampleTask.value}") { sink.renders().size == 1 }
+    }
+
+    /** « Annuler » while the capture waits: nothing is captured. */
+    @Test
+    fun aCaptureCancelledWhileItWaitsNeverComes() {
+        val vm = open(Project())
+        vm.holdMultiLoading("piano")
+        vm.resampleSong(1)
+        pass(500)
+        vm.cancelResample()
+        waitUntil("still at work: ${vm.sampleTask.value}") { vm.sampleTask.value !is SampleTask.Busy }
+        vm.holdMultiLoading(null)
+        pass(1_000)
+        assertEquals("captures", 0, sink.renders().size)
+        assertEquals("sounds put on the pad", null, vm.project.value.drums.lanes[0].sample)
+    }
+
     /** C18-rythme-375: « Je garde un son d'une piste audio : il se rejoue avec le volume et les fondus de la piste. » */
     @Test
     fun aKeptClipHasItsVolumeAndItsFades() {
@@ -254,6 +293,20 @@ class P09KitsTest {
         val at = { seconds: Double -> kept!!.data[(seconds * 48_000).toInt() * kept!!.channels] }
         // The file holds 0.5 everywhere.
         assertEquals("start, half the fade in, middle, half the fade out", listOf(0f, 0.125f, 0.25f, 0.125f), listOf(0.0, 0.2, 0.6, 0.9).map { s -> Math.round(at(s) * 1000) / 1000f })
+    }
+
+    /** S-72-1: « Un son nommé « Mr. Oizo » ou « v1.2 » garde son nom entier. » */
+    @Test
+    fun aReferenceKeepsItsWholeName() {
+        val vm = open(Project())
+        val names = listOf("Mr. Oizo", "v1.2", "v1.2.m4a", "Oizo.mp3").map { file ->
+            var read: Boolean? = null
+            CoroutineScope(Dispatchers.Main).launch { read = vm.loadGuideReference(soundFile(4.0, file, 48_000)) }
+            waitUntil("never read") { read != null }
+            assertTrue("control: « $file » reads", read!!)
+            vm.guideReference.value!!.name
+        }
+        assertEquals(listOf("Mr. Oizo", "v1.2", "v1.2", "Oizo"), names)
     }
 
     /** S-88-1: « Un fichier de presque deux minutes, pris en entier, n'est pas dit trop long. » */

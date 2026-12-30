@@ -6,6 +6,7 @@ import com.pocketstudio.model.Project
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -15,6 +16,9 @@ import org.junit.Test
  * « la courbe dessinée comme elle le dit valide l'étape ».
  */
 class RepFiltreModelTest {
+    /** The bars the song's graph shows at least (AutomationCard). */
+    private val GRAPH = 8
+
     private fun step(style: String, id: String) = TutoCourse.of(style)!!.chaptersFor(TutoLevel.Pro).flatMap { it.steps }.first { it.id == id }
 
     /** The song's bars of the part [label]: (first, how many). */
@@ -46,9 +50,13 @@ class RepFiltreModelTest {
             val made = pressed(p, s, t)
             val at = bars(made, s.part)
             assertEquals("$style $id: « ${s.part} » once in the song: $at", 1, at.size)
-            assertTrue("$style $id: a phrase at least", at.single().second >= 8)
-            val curve = drawn(made, at.single().first, at.single().second, wave = id == "filter")
-            assertTrue("$style $id: the curve drawn over it ticks", TutoChecks.done(s, curve, t, null))
+            // As « + Drop » adds it: counted in passes (« × 1 », its « + » reads « Une fois de plus »), not in bars.
+            assertEquals("$style $id: passes of its scene", listOf(1 to null), made.song.map { it.repeats to it.bars })
+            // The graph shows 8 bars at least: the curve drawn over all of it ticks, at once and once the part is longer.
+            val curve = drawn(made, 0, GRAPH, wave = id == "filter")
+            assertTrue("$style $id: the curve drawn over the graph ticks", TutoChecks.done(s, curve, t, null))
+            assertNull("$style $id: nothing left to say where to draw", TutoChecks.curveAway(s, curve, t))
+            assertTrue("$style $id: still ticked « × 4 »", TutoChecks.done(s, curve.copy(song = curve.song.map { it.copy(repeats = 4) }), t, null))
         }
     }
 
@@ -66,6 +74,20 @@ class RepFiltreModelTest {
             val (from, count) = bars(q, "Drop").single()
             assertTrue("$what: the curve ticks", TutoChecks.done(s, drawn(q, from, count, wave = true), t, null))
         }
+    }
+
+    /** Only the song's last part goes to the graph's end, and only in a song shorter than the graph. */
+    @Test
+    fun aLongerSongStillWantsTheCurveOverThePart() {
+        val t = TutoTarget.of("acid_techno")!!
+        val s = step("acid_techno", "filter")
+        val drop = TutoChecks.sceneLabelled(pressed(t.blank(), s, t), "Drop")
+        assertTrue("the Groove is another part", drop != 0)
+        val made = pressed(t.blank(), s, t).let { p -> p.copy(song = listOf(com.pocketstudio.model.SongPart(drop, 1), com.pocketstudio.model.SongPart(0, 1, bars = 8))) }
+        assertFalse("over the song, the Drop two bars long at its start", TutoChecks.done(s, drawn(made, 0, 10, wave = true), t, null))
+        assertEquals("the Drop's bars said", 1..2, TutoChecks.curveAway(s, drawn(made, 0, 10, wave = true), t))
+        val flat = pressed(t.blank(), s, t)
+        assertFalse("rising over the whole graph is no wave", TutoChecks.done(s, drawn(flat, 0, GRAPH, wave = false), t, null))
     }
 
     /** CMA-47: the Drop added again after the one the button put in: one long Drop, the curve over all of it ticks. */

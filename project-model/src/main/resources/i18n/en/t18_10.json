@@ -1,1 +1,4 @@
-{}
+{
+  "Touche des notes ou trace un cadre pour les choisir (cadre : tiens d'abord le doigt sur une case vide, puis glisse) ; glisse une note choisie pour tout déplacer. Couloir du bas : la force de chaque note.": "Tap notes or draw a box to select them (box: first hold your finger on an empty cell, then drag); drag a selected note to move them all. Bottom lane: each note's velocity.",
+  "Touche une case : ajoute une note. Touche une note : l'enlève ; si elle est choisie, il faut deux touches : « Aucune », puis la note. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "Tap a cell: adds a note. Tap a note: removes it; if it is selected, it takes two taps: “None”, then the note. Long press: its menu (velocity, copy, delete…). Drag: moves, the end: lengthens. Numbers on top: a whole bar. Bottom lane: drag to set the velocity."
+}

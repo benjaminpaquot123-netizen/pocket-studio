@@ -1,0 +1,3 @@
+parent: 9b863d3e632033698b0f60c7cb99c6cb39eee56d
+test: RepSyntheRollTest#aShortNoteOnALongDottedOneKeepsTheDots
+rejoué : 2026-12-30, worktree jetable détaché à 9b863d3e6, gradlew --rerun : « java.lang.AssertionError: no line says a note is left » ; vert.xml : le même test sur 37b4ede8e

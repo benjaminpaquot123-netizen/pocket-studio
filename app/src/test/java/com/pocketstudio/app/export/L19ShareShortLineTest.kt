@@ -9,17 +9,20 @@ import org.junit.Test
  * stops before crushing the hits), in the same words as the export's report; nothing when it is reached.
  */
 class L19ShareShortLineTest {
+    // Lot P-03, V2-198 replaces « the reason alone »: « Je lis « moins fort que la cible » : la raison et le geste à faire sont écrits à côté. »
+    private val whyAndWhatToDo get() = TargetReach.why() + " Pour t'en approcher : baisse un peu les graves."
+
     @Test
     fun aWholeSongTargetMissedAtTheCapSaysHowLoudAndWhy() {
         assertEquals(
-            TargetReach.words(-12.0, -9.0) + " " + TargetReach.why(),
+            TargetReach.words(-12.0, -9.0) + " " + whyAndWhatToDo,
             shareShortLine(lufs = -12.0, targetLufs = -9.0, lossDb = 6.0, wholeSong = true),
         )
     }
 
     @Test
     fun aDropTargetAtItsCapSaysWhy() {
-        assertEquals(TargetReach.why(), shareShortLine(lufs = -13.0, targetLufs = -8.5, lossDb = 3.0, wholeSong = false))
+        assertEquals(whyAndWhatToDo, shareShortLine(lufs = -13.0, targetLufs = -8.5, lossDb = 3.0, wholeSong = false))
     }
 
     @Test

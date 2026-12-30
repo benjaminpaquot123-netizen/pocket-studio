@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.synth.RepSyntheRollTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-30T07:48:30.547Z" hostname="vm" time="8.207">
+  <properties/>
+  <testcase name="sixteenBarsInTwoTouchesOnATablet" classname="com.pocketstudio.app.synth.RepSyntheRollTest" time="6.472"/>
+  <testcase name="theNoteLeftByAMoveIsStillChosen" classname="com.pocketstudio.app.synth.RepSyntheRollTest" time="0.427"/>
+  <testcase name="theNoteLeftByTheSelectionsToolIsStillChosen" classname="com.pocketstudio.app.synth.RepSyntheRollTest" time="0.254"/>
+  <testcase name="aShortNoteOnALongDottedOneKeepsTheDots" classname="com.pocketstudio.app.synth.RepSyntheRollTest" time="0.286"/>
+  <testcase name="sixteenBarsInTwoTouchesOnAPhone" classname="com.pocketstudio.app.synth.RepSyntheRollTest" time="0.362"/>
+  <testcase name="theDotsFollowTheStepsOwnRule" classname="com.pocketstudio.app.synth.RepSyntheRollTest" time="0.065"/>
+  <testcase name="theRollsNotesAreNamedInTheirKey" classname="com.pocketstudio.app.synth.RepSyntheRollTest" time="0.18"/>
+  <testcase name="theNoteLeftByPuttingInTimeIsStillChosen" classname="com.pocketstudio.app.synth.RepSyntheRollTest" time="0.084"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before RepSyntheRollTest.theNoteLeftByAMoveIsStillChosen
+BenchPristine: Compose's state pump revived before RepSyntheRollTest.theNoteLeftByTheSelectionsToolIsStillChosen
+BenchPristine: Compose's state pump revived before RepSyntheRollTest.aShortNoteOnALongDottedOneKeepsTheDots
+BenchPristine: Compose's state pump revived before RepSyntheRollTest.sixteenBarsInTwoTouchesOnAPhone
+BenchPristine: Compose's state pump revived before RepSyntheRollTest.theDotsFollowTheStepsOwnRule
+BenchPristine: Compose's state pump revived before RepSyntheRollTest.theRollsNotesAreNamedInTheirKey
+BenchPristine: Compose's state pump revived before RepSyntheRollTest.theNoteLeftByPuttingInTimeIsStillChosen
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

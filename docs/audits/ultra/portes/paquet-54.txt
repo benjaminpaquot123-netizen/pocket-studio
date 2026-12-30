@@ -65,3 +65,8 @@ filtre: rep restes-fil RepRestesFilStartTest
 filtre: rep restes-fil RepRestesFilTakeTest
 filtre: rep restes-fil L22PadLiveTempoTest
 filtre: rep restes-fil C18t20LiveRetourTest
+zone: t18 13 2832be74a97ba1e7cba0fd0b9c678acd6623f8a7
+filtre: t18 13 *T1813PadLivePathsTest
+filtre: t18 13 *T1813PadKeepsHitTest
+filtre: t18 13 *T1813LivePadsPathsTest
+filtre: t18 13 *T1813SpacePadTest

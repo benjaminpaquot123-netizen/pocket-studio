@@ -39,6 +39,8 @@ fi
 
 if part 1; then
   scripts/bench/pre-vol.sh --ci --rapide
+  # Lot « rep-banc-bases »: the portal and the pre-flight, really played: the review, the integration, the control seats.
+  python3 -I scripts/bench/test_portes_bases.py
 fi
 
 if part 2; then
@@ -58,8 +60,6 @@ if part 2; then
   python3 -I scripts/ci/test_sante_file.py
   # Réglage 3: the packet's entry by one command (refusals, pre-flight, CI, wait, one rerun, verdict, night), on a toy.
   python3 -I scripts/bench/test_entree_paquet.py
-  # Lot « rep-banc-bases »: the portal and the pre-flight, really played: the review, the integration, the control seats.
-  python3 -I scripts/bench/test_portes_bases.py
   # SELF-REL (tour 11): selftest.sh plays test_release_demandee.sh; test_pre_vol.sh keeps its place (pre-vol.sh).
   bash scripts/bench/test_selftest_couvre.sh
   # The cross-cutting guard's own test (lot « rep-banc-restes »): what it plays, and what the pre-flight asks of it.

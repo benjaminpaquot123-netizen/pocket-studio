@@ -117,17 +117,23 @@ set_right() { # <commit read> <branch> <replay> <review> <integration as merged 
 }
 # The register is a set of lines: is <branch's> what the reviewed copy and the integration's give together? All of the
 # integration's lines but those the reviewed lot had changed, all the lot's own, each as many times as written there, and
-# none beyond. Where both changed the same row (its first four cells), the integration's is enough.
+# none beyond. Where both changed the same row, the integration's is enough: one line of these first four cells the lot
+# had changed into one other, and the integration has changed that very line too.
 register_ok() { # <reviewed> <common base> <integration's> <branch's>
   awk -F '\t' '
     { n[side, $0]++; seen[$0] = $1 FS $2 FS $3 FS $4 }
     END {
-      for (l in seen) if (n["t", l] && !n["b", l]) moved[seen[l]] = 1
+      for (l in seen) {
+        k = seen[l]
+        if (n["t", l] && !n["b", l]) theirs[k]++
+        if (n["o", l] && !n["b", l]) own[k]++
+        if (n["b", l] && !n["o", l]) { left[k]++; if (!n["t", l]) both[k]++ }
+      }
       for (l in seen) {
         o = n["o", l] + 0; b = n["b", l] + 0; t = n["t", l] + 0; have = n["l", l] + 0
-        want = b && !o ? 0 : t
+        want = b && !o ? (t > b ? t - b : 0) : t
         if (o && !b && o > t) want = o
-        if (have != want && !(have == 0 && o && !b && !t && moved[seen[l]])) exit 1
+        if (have != want && !(have == 0 && o && !b && !t && theirs[seen[l]] && own[seen[l]] == 1 && left[seen[l]] == 1 && both[seen[l]] == 1)) exit 1
       }
     }' side=o "$1" side=b "$2" side=t "$3" side=l "$4"
 }

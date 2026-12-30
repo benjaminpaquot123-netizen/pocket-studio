@@ -296,7 +296,6 @@
   "Souffle montant : il monte avant chaque Drop et claque sur son premier temps. On ne l'entend qu'en jouant tout le morceau ; baisse le volume de sa piste s'il te gêne.": "上升音效：每个高潮前呼啸上升，在高潮的第一拍炸开。只有播放整首歌时才听得到；嫌吵就调低它的音轨音量。",
   "Souffle montant : il monte juste avant chaque Refrain et claque sur son premier temps. On ne l'entend qu'en jouant tout le morceau ; baisse le volume de sa piste s'il te gêne.": "上升音效：每次副歌前呼啸上升，在副歌的第一拍炸开。只有播放整首歌时才听得到；嫌吵就调低它的音轨音量。",
   "Tourne « Coupure » vers le haut pour la faire crier ; « Résonance » la fait siffler. Le reste se règle plus tard, sur sa piste.": "把“截止”往上转让它尖叫；“共振”让它啸叫。其余的以后在它的音轨上设置。",
-  "▶ joue tout le morceau, de l'Intro à la fin, sur tous les écrans. Pour écouter en boucle la partie affichée, touche « ⟳ Boucler », juste sous ▶.": "▶ 在每个界面都能播放整首歌，从前奏到结尾。想循环当前显示的段落，点 ▶ 正下方的“⟳ 循环”。",
   "Une des cases A, B, C… de Structure › Parties : une boucle de batterie, de basse et de notes. Chaque partie du morceau joue une brique (le refrain peut rejouer la brique du couplet) ; changer une brique change toutes les parties qui la jouent. Touche son carré : elle prend le relais à la fin de la mesure.": "结构 › 段落 里的 A、B、C…格子之一：一个由鼓、贝斯和音符组成的循环。歌曲的每个段落播放一块积木（副歌可以复用主歌的积木）；改一块积木，所有用它的段落都会变。点它的方块：它会在小节结束时接手播放。",
   "il y a 1 jour": "1 天前",
   "Joue dans 1 partie sur %d.": "在 %d 个段落中的 1 个里播放。",

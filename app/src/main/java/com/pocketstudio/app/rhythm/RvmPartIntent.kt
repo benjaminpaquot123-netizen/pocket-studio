@@ -10,6 +10,9 @@ import com.pocketstudio.model.sceneTitle
 
 // Intents of a part. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
+/** Why the intent just asked for was refused, for the part sheet (it hides the notice under it); null: not refused. Main thread. */
+internal var partIntentRefused: String? = null
+
 /**
  * The part sheet: [intent] on song part [index], one undo step. What plays follows as after
  * Annuler (the part on now and the next one sent again). Nothing changed (no room for a
@@ -23,7 +26,8 @@ internal fun RhythmViewModel.partIntentBody(index: Int, intent: com.pocketstudio
         return
     }
     if (_recording.value || _audioRecording.value != null || _takeSaving.value || performanceTaking) {
-        _notice.value = tr("Arrête d'abord l'enregistrement pour transformer une partie.")
+        partIntentRefused = tr("Arrête d'abord l'enregistrement pour transformer une partie.")
+        _notice.value = partIntentRefused
         return
     }
     if (intent is com.pocketstudio.app.session.PartIntent.Energy && p.partEnergy(index) == intent.level) return

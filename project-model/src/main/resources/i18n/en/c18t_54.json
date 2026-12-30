@@ -1,1 +1,6 @@
-{}
+{
+  "La note d'origine du son passe à %s, pour suivre tes notes.": "The sound's root note is now %s, to follow your notes.",
+  "La prise commence dans %d…": "The take starts in %d…",
+  "Pas en rythme ? Décale la prise": "Not in time? Shift the take",
+  "Ta prise est sur le pad %d.": "Your take is on pad %d."
+}

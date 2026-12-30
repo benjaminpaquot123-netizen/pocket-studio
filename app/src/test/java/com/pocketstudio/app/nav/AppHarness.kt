@@ -65,6 +65,9 @@ internal class AppHarness(val compose: AndroidComposeTestRule<ActivityScenarioRu
         SettingsStore.update(app) {
             it.copy(guideSeen = !firstLaunch, simpleMode = simple, uiScale = scale, language = lang, englishNotes = lang != com.pocketstudio.model.i18n.Lang.FR)
         }
+        // REP-ETAGE-1, point 3: FileProvider keeps, for the whole process, the folders of the first test that shared a file:
+        // « Partager » of any later one failed (« Le menu de partage n'a pas pu s'ouvrir »). Emptied, as a new process has it.
+        com.pocketstudio.app.human.BenchPristine.forgetShareFolders()
         org.robolectric.Shadows.shadowOf(app).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
         // Made here with this test's application (the default factory keeps the first test's one).
         val factory = object : ViewModelProvider.Factory {

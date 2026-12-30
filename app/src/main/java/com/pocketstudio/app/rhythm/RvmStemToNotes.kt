@@ -120,7 +120,7 @@ internal fun RhythmViewModel.stemToNotes(voice: Boolean, acid: Boolean, scene: I
                 // The first track deleted from « Mes pistes »: this one takes its place (as « Ajouter une piste »).
                 val reuse = q.firstTrackDeleted
                 val id = if (reuse) 0 else added
-                val name = com.pocketstudio.model.DefaultNames.stemPad(if (voice) VOICE_LABEL else "Basse", song)
+                val name = com.pocketstudio.model.DefaultNames.stemTrack(if (voice) VOICE_LABEL else "Basse", song)
                 session.edit {
                     userTrack(next, added).let { r ->
                         // n° 23: the voice sings with a soft, voice-like sound at first (not the melody's test-like lead).

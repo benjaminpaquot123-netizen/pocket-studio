@@ -13,3 +13,5 @@ Restes, si c'est petit : « Sauvegardé » agrandit la barre du haut en Mode com
 - `remix/CutScreen.kt`, `ui/AppRootTopBar.kt`, `ui/AppRootNotices.kt` (`ui/TopBar.kt` permis, non touché).
 - Tests neufs : `RepRestesEcransCutChipTest.kt`, `RepRestesEcransNoticeTest.kt`.
 - `scripts/bench/garde-classes.txt` : + ces deux classes.
+
+Base déplacée en cours de lot (2026-12-30, consigne du chef) : `eq/t18-14` ab2dff43c9f3461195b3ce03edb39ab523b3e68d (paquet 54) est fusionné par 2730c795d2a5a51d439adddcd73b10b02902bd66. Huit conflits : `mixer/QuickFx.kt`, `mixer/SimpleMix.kt`, `rhythm/RvmAutomation.kt`, `rhythm/RvmAutomationRecord.kt` et `ui/AppRootTopBar.kt` gardent la version de cette branche (plus récente, elle contient l'autre) ; `rhythm/RvmRecordNotes.kt`, `docs/PROGRESS.md` et `EN-COURS.md` prennent celle de `eq/t18-14`.

@@ -11,6 +11,7 @@
 namespace ps {
 
 namespace {
+void turnInsert(Mixer& mixer, int ch, int slot, int param, float v);  // with the curves, below
 constexpr double kTwoPi = 6.28318530717958647692;
 // songStart_ after a start on a scene of its own, outside the song: no step of the song is known there.
 constexpr int kNoSongStart = std::numeric_limits<int>::min() / 2;
@@ -604,7 +605,7 @@ void Engine::applyCommand(const Command& command) {
             }
             break;
         case CommandType::SetInsertParam:
-            mixer_.setInsertParam(command.a / Mixer::kInserts, command.a % Mixer::kInserts, command.b, command.value);
+            turnInsert(mixer_, command.a / Mixer::kInserts, command.a % Mixer::kInserts, command.b, command.value);
             break;
         case CommandType::SetMacro:
             mixer_.setMacro(command.a, command.b, command.value);
@@ -1614,6 +1615,14 @@ bool slides(const Automation::Lane& lane, const Mixer& mixer) {
            curveSlides(mixer.insert(ch, slot).type(), lane.target & 0xFF);
 }
 
+// An effect's setting given a new value at once (a finger, play, a scene coming in): it slides there while the
+// effect is heard, or it would click; otherwise it is set.
+void turnInsert(Mixer& mixer, int ch, int slot, int param, float v) {
+    const bool there = ch >= 0 && ch < Mixer::kChannels && slot >= 0 && slot < Mixer::kInserts && param >= 0;
+    const bool slide = there && mixer.slotHeard(ch, slot) && !mixer.swapping(ch, slot) && curveSlides(mixer.insert(ch, slot).type(), param);
+    mixer.setInsertParam(ch, slot, slide ? InsertSlot::kParams + param : param, v);
+}
+
 // Between two steps further apart than this, the curve is drawn as a jump and is heard as one.
 constexpr float kCurveJump = 0.2501f;
 // A jump is crossed just before its step, in this time: no click, and the step has its value.
@@ -1682,7 +1691,7 @@ void Engine::applyAutomation(int step, int offset, int local) {
             case Automation::InsertParam:
                 // Already on its way there (slideCurves), except where the curve starts or its scene comes in.
                 if (slides(lane, mixer_) && lastLocal_ >= 0 && (local != 0 || lane.mode == Automation::Song)) break;
-                mixer_.setInsertParam(ch, slot, param, v);
+                turnInsert(mixer_, ch, slot, param, v);
                 break;
             case Automation::BusParam:
                 if (slides(lane, mixer_) && lastLocal_ >= 0 && (local != 0 || lane.mode == Automation::Song)) break;

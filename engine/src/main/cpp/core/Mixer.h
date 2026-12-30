@@ -321,6 +321,10 @@ public:
     /** True once after a NaN was caught and silenced (for the reports). */
     bool takeBlewUp() { return blewUp_.exchange(false, std::memory_order_relaxed); }
 
+    // Whether the effect of a slot is in the sound now, and whether another one waits to take its place.
+    bool slotHeard(int ch, int slot) const;
+    bool swapping(int ch, int slot) const { return swaps_[static_cast<size_t>(ch)][static_cast<size_t>(slot)].type >= 0; }
+
 private:
     static constexpr int kChunk = 256;
     void afterInsertChange(int ch);
@@ -396,7 +400,6 @@ private:
     // kMaster): under kSilentLevel, a swap needs no fade.
     std::array<float, kChannels> stripLevel_{};
     static constexpr float kSilentLevel = 1e-4f;  // -80 dBFS
-    bool slotHeard(int ch, int slot) const;
     void requestType(int ch, int slot, int type);
     void swapNow(int ch, int slot, int type, bool fadeIn);
     void finishSwaps(int ch);  // the strip is not heard: every effect waiting goes in now

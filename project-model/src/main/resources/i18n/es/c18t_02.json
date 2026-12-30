@@ -1,6 +1,0 @@
-{
-  "La boucle est pleine (%s) : efface des notes pour en ajouter.": "El bucle está lleno (%s): borra notas para añadir otras.",
-  "Mesure %1$d : copiée dans la mesure %2$d.": "Compás %1$d copiado en el compás %2$d.",
-  "Mesure %1$d : elle était remplie, elle est remplacée par la mesure %2$d.": "El compás %1$d estaba lleno: lo reemplaza el compás %2$d.",
-  "Mesures %1$d et %2$d : déjà pareilles, rien n'a changé.": "Los compases %1$d y %2$d ya son iguales: no ha cambiado nada."
-}

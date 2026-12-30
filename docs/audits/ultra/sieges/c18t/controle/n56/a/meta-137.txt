@@ -1,2 +1,0 @@
-route=dialogue:track_add_sheet
-nouvelle=1

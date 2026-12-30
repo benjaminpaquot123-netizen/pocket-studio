@@ -1,0 +1,4 @@
+joue: bash scripts/bench/fusion-equipes.sh c18t 24 41 28b 88 91b 89 83 49 84 54 86
+joue: bash scripts/bench/fusion-equipes.sh t18 04 05 03 02 06 10
+joue: bash scripts/bench/fusion-equipes.sh rep restes-planche decoupe-approot etage-1 etage-1b
+duree: 2074 s

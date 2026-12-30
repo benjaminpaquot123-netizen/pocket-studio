@@ -1,2 +1,0 @@
-route=dialogue:wizard
-nouvelle=0

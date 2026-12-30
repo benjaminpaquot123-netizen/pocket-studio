@@ -1,0 +1,9 @@
+paquet: eq/paquet-53b
+morceau: traces
+tete: 143cf5fa6a64f8a8f9faede30d001c2212842678
+code: 61e3be1ebe37e3a2afdcc847ec4c454e7b388324
+verdict: vert
+fichier: joue.txt 7bab221c8cd151a46312ed1323b5c641d030536c5256b5a8ef95d96c5dc4a539
+fichier: journal.txt 77ef0d4a1654dca403bd1be11d401116696091447836a44836e44329746618a3
+date: 2026-12-30T05:02:03Z
+sceau: 092aea20137bcc8333f373fe63bb66a0c7ca37c19b5fb0f04677b4ab268a0694

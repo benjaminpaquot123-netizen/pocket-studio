@@ -284,6 +284,12 @@ private fun BubbleButton(symbol: String, label: String, description: String, tag
     }
 }
 
+/** V1-203 (lot P-06): the screen's name as the interface writes it ([Retours.screen] keeps the code's, for the reports). */
+private fun screenShown(name: String): String = name.split(" › ").joinToString(" › ") { part ->
+    com.pocketstudio.app.ui.AppTab.entries.firstOrNull { it.name == part }?.label
+        ?: com.pocketstudio.app.ui.ToolPage.entries.firstOrNull { it.name == part }?.label ?: part
+}
+
 /** ✎ Note: a few words (the keyboard's microphone dictates), saved with the screen, the tutorial's step and a screenshot.
  * [text] is its host's: closed without saving, the note is found again as it was. */
 @Composable
@@ -298,7 +304,7 @@ fun RetoursNoteSheet(text: String, edit: (String) -> Unit, save: (String) -> Uni
         ) {
             Column(Modifier.navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(tr("Écrire une note"), style = MaterialTheme.typography.titleMedium)
-                val where = listOf(Retours.screen, Retours.tuto).filter { it.isNotEmpty() }.joinToString(" · ")
+                val where = listOf(screenShown(Retours.screen), Retours.tuto).filter { it.isNotEmpty() }.joinToString(" · ")
                 if (where.isNotEmpty()) Text(where, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 2)
                 OutlinedTextField(
                     value = text, onValueChange = edit, label = { Text(tr("Ta note")) }, minLines = 3,

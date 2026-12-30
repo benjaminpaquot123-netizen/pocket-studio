@@ -1,0 +1,9 @@
+Écran 176 (588x1278)
+texte « C'est prêt » @ 121,477
+texte « Mon-morceau-20261230-091855.m4a, une copie est aussi dans Musique › BenStudio. » @ 294,555
+texte « −11,1 LUFS intégrés · crête −2,2 dBTP » @ 204,604
+texte « M4A, 48 kHz, 256 kb/s · 3 min 29 s » @ 196,637
+texte « Cible : Auto (style) · −10 LUFS » @ 172,670
+texte « Écart avec la cible : −1,1 LU. » @ 162,703
+texte « Voir mes fichiers » @ 347,789
+texte « OK » @ 508,789

@@ -1809,6 +1809,9 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
     std::fill(stemsR, stemsR + numFrames, 0.0f);
 
     stepOffset_ = -1;
+    if (sequencer_.running() && sequencer_.oddStepWaits()) {
+        for (auto& t : tracks_) t.notes.onOddStepWaiting(sequencer_.toGrid(), sequencer_.samplesPerStep());
+    }
     sequencer_.advance(numFrames, [this](int offset, int step) { onStep(offset, step); });
     playRolls(numFrames);
     if (sequencer_.running() && (lastLocal_ >= 0 || countInStep_ < 0)) {

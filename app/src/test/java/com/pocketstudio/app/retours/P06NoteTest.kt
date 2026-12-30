@@ -32,12 +32,34 @@ class P06NoteTest {
     fun end() {
         I18n.lang = Lang.FR
         Retours.screen("")
+        simple(false)
+    }
+
+    private fun simple(on: Boolean) = com.pocketstudio.app.settings.SettingsStore.update(androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()) { it.copy(simpleMode = on) }
+
+    /** V1-203 in the Mode simple: the tab's own word there (« Clavier », « Mix »), not the Mode pro's (« Synthé », « Mixeur »). */
+    @Test
+    fun inTheSimpleModeTheNoteSaysTheTabsWord() {
+        simple(true)
+        compose.setContent { PocketStudioTheme { key(lang) { RetoursNoteSheet("", {}, {}, {}) } } }
+        val wrong = ArrayList<String>()
+        for (l in Lang.entries) for (tab in com.pocketstudio.app.ui.SimpleTab.entries) {
+            I18n.lang = l
+            Retours.screen(tab.tab.name)
+            lang = if (l == Lang.FR) Lang.EN else Lang.FR
+            compose.waitForIdle()
+            lang = l
+            compose.waitForIdle()
+            if (compose.onAllNodesWithText(tab.label, useUnmergedTree = true).fetchSemanticsNodes().isEmpty()) wrong += "$l: « ${tab.label} » is not there for ${tab.name}"
+        }
+        assertTrue("${wrong.size}:\n${wrong.take(20).joinToString("\n")}", wrong.isEmpty())
     }
 
     private var lang by mutableStateOf(Lang.FR)
 
     @Test
     fun theNoteNamesItsScreenInTheLanguage() {
+        simple(false)
         compose.setContent { PocketStudioTheme { key(lang) { RetoursNoteSheet("", {}, {}, {}) } } }
         val wrong = ArrayList<String>()
         for (l in Lang.entries) for (tab in com.pocketstudio.app.ui.AppTab.entries) {

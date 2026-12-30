@@ -841,9 +841,10 @@ def stage4(s):
           "One detail of yours per part: a sound, a shout, a silence, a fill. The Guide suggests, you decide.",
           "Eén detail van jou per deel: een klank, een kreet, een stilte, een fill. De Gids stelt voor, jij beslist."),
         kind="review", simple=True, simple_title=T("Ta touche à toi", "Your own touch", "Jouw eigen toets"),
-        simple_why=T("Un détail qui ne vient que de toi.", "A detail that comes from you alone.", "Een detail dat alleen van jou komt."),
+        simple_why=known("Choisis l'un des trois et mets-le dans ton morceau. Un fill, c'est un petit roulement de batterie qui annonce la suite."),
         lexicon="fill",
-        proposals=[open_spot("fill", T("Un fill à moi", "A fill of mine", "Een eigen fill"), T("Un roulement que tu tapes toi-même.", "A roll you tap yourself.", "Een roffel die je zelf tikt."), "rhythm.pattern"),
+        proposals=[open_spot("fill", T("Un fill à moi", "A fill of mine", "Een eigen fill"), T("Un roulement que tu tapes toi-même.", "A roll you tap yourself.", "Een roffel die je zelf tikt."), "rhythm.pattern",
+                             simple_why=known("Tape quelques coups de plus à la fin d'une partie.")),
                    open_spot("voice", T("Ma voix ou un bruit à moi", "My voice or a sound of mine", "Mijn stem of een eigen geluid"), T("Enregistré, posé sur une mesure.", "Recorded, set on a bar.", "Opgenomen, op een maat gezet."), "record.voice"),
                    open_spot("favorite", T("Un son de mes favoris", "A sound from my favourites", "Een klank uit mijn favorieten"), T("Celui que tu as gardé d'un autre morceau.", "The one you kept from another song.", "Die je uit een ander nummer bewaarde."), "sounds.favorite")],
     ))
@@ -964,8 +965,8 @@ def stage6(s):
         simple=True, simple_title=T("Gauche, droite, centre", "Left, right, centre", "Links, rechts, midden"),
         simple_why=T("Chaque son à sa place : tout s'entend mieux.", "Every sound in its place: everything is heard better.", "Elke klank op zijn plek: alles is beter te horen."),
         done=["pans", "by_hand|changed:pans"], lexicon="pan",
-        proposals=[keep(T("Garder ces places", "Keep these places", "Deze plekken houden"), T("Si les pistes sont déjà placées, écoute-les au casque : c'est réglé.", "If the tracks are placed already, listen on headphones: it is set.", "Als de sporen al geplaatst zijn, luister met een koptelefoon: het is geregeld.")),
-                   prop("place", T("Placer pour moi", "Place them for me", "Plaats ze voor mij"), T("Le grave au centre, le reste un peu écarté.", "The low end in the centre, the rest spread a little.", "Het laag in het midden, de rest een beetje uit elkaar."), {"type": "pans"})],
+        proposals=[prop("place", T("Placer pour moi", "Place them for me", "Plaats ze voor mij"), T("Le grave au centre, le reste un peu écarté.", "The low end in the centre, the rest spread a little.", "Het laag in het midden, de rest een beetje uit elkaar."), {"type": "pans"}),
+                   keep(T("Garder ces places", "Keep these places", "Deze plekken houden"), T("Si les pistes sont déjà placées, écoute-les au casque : c'est réglé.", "If the tracks are placed already, listen on headphones: it is set.", "Als de sporen al geplaatst zijn, luister met een koptelefoon: het is geregeld."))],
     ), card(
         "mix.master", 6,
         T("Un master honnête", "An honest master", "Een eerlijke master"),
@@ -1203,8 +1204,10 @@ ALERTS = [
     card("alert.loudness.peak", 6,
          T("Le morceau sature", "The song clips", "Het nummer oversturt"),
          T("Des crêtes dépassent la limite : ça craque sur certains lecteurs.", "Some peaks go over the limit: it crackles on some players.", "Sommige pieken gaan over de grens: het kraakt op sommige spelers."),
+         simple_why=known("Il est trop fort : ça craque sur certains lecteurs."),
          lexicon="master",
-         proposals=[open_spot("master", T("Baisser le master", "Lower the master", "De master verlagen"), T("Un ou deux dB suffisent.", "One or two dB are enough.", "Een of twee dB volstaan."), "mixer.master"), refuse()]),
+         proposals=[open_spot("master", T("Baisser le master", "Lower the master", "De master verlagen"), T("Un ou deux dB suffisent.", "One or two dB are enough.", "Een of twee dB volstaan."), "mixer.master",
+                              simple_label=known("Baisser le volume final"), simple_why=known("Un petit peu suffit.")), refuse()]),
 ]
 
 

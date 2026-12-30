@@ -13,6 +13,7 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.asNewProject
 import com.pocketstudio.model.ProjectCatalog
 import com.pocketstudio.model.ProjectInfo
+import com.pocketstudio.model.takeWhole
 import com.pocketstudio.model.TrashedProject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
@@ -229,9 +230,10 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         // P-g12: the name typed in « Nom du morceau » first (never twice the same name in the list).
         val typed = NewProjectName.take()
         val named = when {
-            typed != null -> project.copy(name = catalog.freeName(typed))
+            typed != null -> project.copy(name = catalog.freeName(typed, ignoring = replacing))
             project.name.isBlank() || project.name == Project().name -> project.copy(name = catalog.nextName(ignoring = replacing))
-            else -> project
+            // C18-parcours-08: a second « Remix » is « Remix 2 », as a second example is.
+            else -> project.copy(name = catalog.freeName(project.name, ignoring = replacing))
         }
         val id = catalog.create(named.started(ownDrums = project.name == REMIX || project.guide.start.isNotEmpty()))
         ProjectModes.set(getApplication(), id, simple)
@@ -398,7 +400,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         // Dated like the audio exports (old ones cleaned): a share still reading an earlier export is never overwritten.
         val file = com.pocketstudio.app.export.WavExporter.newFile(app, com.pocketstudio.model.DefaultNames.shown(name).ifBlank { "morceau" })
             .let { File(it.parentFile, it.name.removeSuffix(".wav") + ".pocketstudio.zip") }
-        val missing = file.outputStream().use { catalog.exportZip(id, it) }
+        val missing = file.written { catalog.exportZip(id, it) }
         val songMissing = catalog.songMissing(id)
         AppLog.add("Projet exporté : ${file.length() / 1024} Ko, sons absents : $missing, chanson absente : $songMissing")
         // C18-fichiers-05, C18-parcours-05: also said by the sender, where the .zip was asked for.
@@ -412,6 +414,14 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         withContext(Dispatchers.Main) { then(SavedZip(file, kept, lacks)) }
     }
 
+    /** C18-fichiers-30: [write] into this file; begun and failed (a full phone), it gives its room back. */
+    private inline fun <T> File.written(write: (java.io.OutputStream) -> T): T = try {
+        outputStream().use(write)
+    } catch (e: Throwable) {
+        delete()
+        throw e
+    }
+
     /** A remix whose separated song is on no side of the .zip (C18-fichiers-05 when it leaves, 06 when it arrives). */
     private fun noSongInZip() = tr("La chanson du remix n'est pas dans le .zip : il faudra la séparer à nouveau.")
 
@@ -423,7 +433,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         val app = getApplication<Application>()
         val file = com.pocketstudio.app.export.WavExporter.newFile(app, "morceau-illisible")
             .let { File(it.parentFile, it.name.removeSuffix(".wav") + ".zip") }
-        file.outputStream().use { catalog.exportRawZip(info.id, it) }
+        file.written { catalog.exportRawZip(info.id, it) }
         AppLog.add("Projet illisible envoyé tel quel : ${file.length() / 1024} Ko")
         withContext(Dispatchers.Main) { then(file) }
     }
@@ -628,7 +638,7 @@ object NewProjectName {
 
     /** [keepMs]: how long the name waits for its song (a minute; the wizard's steps, [WIZARD_KEEP_MS]). */
     fun ask(name: String?, keepMs: Long = KEEP_MS) {
-        asked.set(name?.trim()?.take(ProjectCatalog.MAX_NAME)?.ifBlank { null }?.let { Asked(it, System.currentTimeMillis() + keepMs) })
+        asked.set(name?.trim()?.takeWhole(ProjectCatalog.MAX_NAME)?.ifBlank { null }?.let { Asked(it, System.currentTimeMillis() + keepMs) })
     }
 
     fun take(): String? = takeAt(System.currentTimeMillis())

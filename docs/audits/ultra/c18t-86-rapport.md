@@ -88,3 +88,7 @@ corrige: C18-rythme-297 | gravité: moyen
 corrige: C18-rythme-314 | gravité: moyen
 corrige: C18-rythme-321 | gravité: moyen
 corrige: C18-rythme-420 | gravité: moyen
+
+## Mesure du moteur (faite après coup, 2026-12-29, par la discussion du paquet 53)
+Le lot n'avait pas mesuré avant de changer `engine/`. La mesure est faite après coup, mais bien sur le moteur d'avant le lot (`a72f2c9eab`), avec les tests du commit rouge `303e3e0be8`, lancés par leur nom exact : six tests rouges, les cinq témoins `control…` verts.
+mesure avant: 377, niveau de 50 à 300 ms après la fin du morceau : piste vivante 0,1886, piste gelée 0,0000 ; 453 et 454, mesures 1 à 4 : 0,116 0,114 0,108 0,108 (attendu sous 0,001 à la 4e), témoins 0,000 ; 427, mesures 6 et 13 : boucle de 8 mesures 0,0965 puis 0,0000, boucle de 16 mesures 0,0965 puis 0,0954

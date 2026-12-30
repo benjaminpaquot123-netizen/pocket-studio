@@ -1,0 +1,4 @@
+# Porte large : fiche écrite par porte-paquet.sh --large, lue par entree-paquet.sh.
+paquet: eq/paquet-54
+depart: b9053eab6f54a0040fcef2dad243f93a664afcba
+zone: rep banc-bases 8f1cd458daa7b2b3e0cfabf3f84c08fdfb979d85

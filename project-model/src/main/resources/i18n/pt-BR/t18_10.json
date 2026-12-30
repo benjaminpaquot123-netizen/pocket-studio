@@ -1,1 +1,4 @@
-{}
+{
+  "Touche des notes ou trace un cadre pour les choisir (cadre : tiens d'abord le doigt sur une case vide, puis glisse) ; glisse une note choisie pour tout déplacer. Couloir du bas : la force de chaque note.": "Toque nas notas ou desenhe um retângulo para selecioná-las (retângulo: primeiro segure o dedo num quadrado vazio, depois arraste); arraste uma nota selecionada para mover todas. Faixa de baixo: a intensidade de cada nota.",
+  "Touche une case : ajoute une note. Touche une note : l'enlève ; si elle est choisie, il faut deux touches : « Aucune », puis la note. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "Toque num quadrado: adiciona uma nota. Toque numa nota: remove; se ela estiver selecionada, são dois toques: “Nenhuma”, depois a nota. Toque e segure: o menu dela (intensidade, copiar, apagar…). Arraste: move; a ponta: alonga. Números em cima: um compasso inteiro. Faixa de baixo: arraste para ajustar a intensidade."
+}

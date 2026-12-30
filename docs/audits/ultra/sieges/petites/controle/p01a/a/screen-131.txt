@@ -1,0 +1,47 @@
+Écran 131 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 116  Tempo » @ 83,114
+bouton « ? » @ 543,114
+bouton « Accords Piano électrique » @ 116,186
+bouton « Basse ronde » @ 282,186
+bouton « Mélodie Son court » ⋮ @ 433,186
+icône « Son » ♪ [coupé] @ 541,186
+icône → @ 570,186
+icône « Partie : A » ▾ @ 82,264
+bouton (micro) «   Au micro » [coupé] @ 165,326
+bouton (feuille et flèche) «   Un son » [coupé] @ 423,326
+bouton (feuille et flèche) «   Un fichier MIDI (.mid) » @ 294,406
+titre « GAMME ET ACCORDS » @ 196,526
+bouton « ? » @ 329,526
+bouton « Accords du morceau (toutes les parties) » @ 294,596
+texte « Fa♯ mineure » @ 249,680
+texte « Si majeure » @ 411,680
+texte « Sol♯ mineure » [coupé] @ 519,680
+texte « Deviner » @ 78,680
+bouton « Libre » @ 218,764
+bouton « Majeure » [sélectionné] @ 344,764
+bouton « Mineure » @ 482,764
+texte « Gamme » @ 78,764
+texte « Verrouiller la gamme » @ 143,834
+bouton « ? » @ 266,833
+texte « Le clavier, les pads d'accords et le MIDI ne jouent que les notes de la gamme : pas de fausse note. » @ 255,895
+bouton [allumé] @ 507,874
+texte « Reprendre le tuto » @ 147,990
+texte « Recommencer le tuto » @ 441,990
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 116 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

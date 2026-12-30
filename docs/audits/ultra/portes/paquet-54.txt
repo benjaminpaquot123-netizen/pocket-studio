@@ -56,3 +56,12 @@ zone: p 33 09d5947b3ba74af7dab3a508ec3284b07f0c77b3
 filtre: p 33 *P33*
 filtre: p 33 *TakeLoopTest
 filtre: p 33 *TakeVaultTest
+zone: rep restes-fil 447cf503fda42de8491f60f80b87b080ea266f57
+filtre: rep restes-fil RepRestesFilVersionsTest
+filtre: rep restes-fil RepRestesFilTempoTest
+filtre: rep restes-fil RepRestesFilLoopTest
+filtre: rep restes-fil RepRestesFilOnePassTest
+filtre: rep restes-fil RepRestesFilStartTest
+filtre: rep restes-fil RepRestesFilTakeTest
+filtre: rep restes-fil L22PadLiveTempoTest
+filtre: rep restes-fil C18t20LiveRetourTest

@@ -128,6 +128,66 @@ class SinceTheReview(Doors):
         for situation in (self.three_bases, self.older_clash):
             self.expect(situation, None, [])
 
+    def relay(self, after=None):
+        """The lot is built on two lots that contradict each other and settled it before its review. Each of the two then
+        gets one more commit, merged into the lot after the review without a clash; the integration takes them both."""
+        self.start()
+        for n in "ab":
+            self.git("checkout", "-q", "-b", f"eq/tour-9-{n}", "int")
+            self.write(CLASH, clash(f"4 du lot {n}"))
+            self.write(f"app/{n}.kt", f"{n}\n")
+            self.commit(f"lot {n}")
+        self.git("checkout", "-q", "-b", LOT, "eq/tour-9-a")
+        self.merge("eq/tour-9-b", "4 réglé par ce lot")
+        self.lot()
+        for n in "ab":
+            self.git("checkout", "-q", f"eq/tour-9-{n}")
+            self.write(f"app/{n}.kt", f"{n} réparé\n")
+            self.commit(f"lot {n} repaired")
+            self.git("checkout", "-q", LOT)
+            self.merge(f"eq/tour-9-{n}")
+        if after:
+            after()
+        self.git("checkout", "-q", "int")
+        self.merge("eq/tour-9-a")
+        self.merge("eq/tour-9-b", "4 réglé par l'intégration")
+
+    def test_a_relay_merged_after_the_review_is_not_said_changed(self):
+        self.expect(self.relay, None, [])
+
+    def test_a_changed_file_is_said_after_a_relay(self):
+        for rel, text in ((CLASH, clash("4 réglé par l'intégration")), (CLASH, clash("4 du lot a")), ("app/mien.kt", "retouché\n"),
+                          ("app/a.kt", "a\n"), ("app/b.kt", "b retouché\n"), ("app/neuf.kt", "neuf\n")):
+            def act():
+                self.write(rel, text)
+                self.commit(f"changes {rel}")
+            self.expect(self.relay, act, [rel])
+        for rel in (CLASH, "app/a.kt"):
+            self.expect(self.relay, self.drop(rel), [rel])
+
+    def renamed(self, after=None):
+        """The integration renames a file the lot had changed; git merges it cleanly after the review."""
+        self.start()
+        self.git("checkout", "-q", "-b", LOT)
+        self.write(CLASH, clash("4").replace("fin", "fin du lot"))
+        self.lot()
+        self.git("checkout", "-q", "int")
+        self.git("mv", CLASH, "deplace.txt")
+        self.commit("the integration renames it")
+        self.git("checkout", "-q", LOT)
+        self.merge("int")
+        if after:
+            after()
+        self.git("checkout", "-q", "int")
+
+    def test_a_file_renamed_by_the_merge_is_not_said_changed(self):
+        self.expect(self.renamed, None, [])
+
+        def act():
+            self.write("deplace.txt", clash("4"))
+            self.commit("the reviewed line undone")
+        self.expect(self.renamed, act, ["conflit.txt", "deplace.txt"])
+
     def drop(self, rel):
         def act():
             self.git("rm", "-q", rel)
@@ -226,6 +286,42 @@ class AlreadyIn(Doors):
         out = self.played("tour-9", "z", "y")
         self.assertNotIn(self.IN, out)
         self.assertIn("conflit de fusion sur 1 fichier(s) : app/mien.kt", out)
+
+    def two_that_collide(self, *names):
+        """(Each behind the integration, as z is.)"""
+        for n in names:
+            self.git("checkout", "-q", "-b", f"eq/tour-9-{n}", f"{LOT}~2")
+            self.write("app/col.kt", f"le texte de {n}\n")
+            self.commit(f"lot {n}")
+
+    COLLIDE = "conflit de fusion sur 1 fichier(s) : app/col.kt"
+
+    def test_a_zone_given_before_is_not_forgotten(self):
+        """The lot's workshop is behind the integration: the zones already tried stay under the next one."""
+        self.lots()
+        self.two_that_collide("a", "y")
+        self.git("checkout", "-q", LOT)
+        self.assertIn(self.COLLIDE, self.played("tour-9", "a", "z", "y"))
+
+    def test_what_a_batch_behind_the_integration_holds_is_not_forgotten(self):
+        self.lots()
+        self.two_that_collide("w", "y")
+        self.git("checkout", "-q", "-b", "eq/paquet-1", f"{LOT}~2")
+        self.merge("eq/tour-9-w")
+        self.merge(LOT)
+        self.assertIn(self.COLLIDE, self.played("tour-9", "z", "y"))
+
+    def test_a_workshop_that_clashes_with_the_integration_is_said(self):
+        self.lots()
+        self.two_that_collide("w")
+        self.git("checkout", "-q", "-b", "eq/paquet-1", f"{LOT}~2")
+        self.merge("eq/tour-9-w")
+        self.merge(LOT)
+        self.git("checkout", "-q", "int")
+        self.write("app/col.kt", "le texte de l'intégration\n")
+        self.commit("the integration writes it too")
+        self.git("checkout", "-q", "eq/paquet-1")
+        self.assertIn("RECALÉ  ce qui est ouvert ici ne se fusionne pas avec l'intégration", self.played())
 
     def test_a_branch_really_in_is_said_in(self):
         self.lots()

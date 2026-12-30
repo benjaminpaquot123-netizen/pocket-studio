@@ -38,15 +38,15 @@ class T1817BrowserTest {
 
     private var closed = 0
 
-    /** A chooser of the kick's sounds, itself closed by back when the folders do not take it. */
-    private fun chooser(start: String?, search: ((String) -> List<SoundOption>)? = null) {
+    /** A chooser of the kick's sounds ([library]: the library's own), itself closed by back when the folders do not take it. */
+    private fun chooser(start: String?, library: Boolean = false, search: ((String) -> List<SoundOption>)? = null) {
         val shelves = shelvesOf(libraryChoices("kick", emptyList(), null), emptyList(), null, party = true)
         compose.setContent {
             PocketStudioTheme {
                 BackHandler { closed++ }
                 Column(Modifier.verticalScroll(rememberScrollState())) {
                     ShelfBrowser(
-                        ShelfBrowserUi(shelves, "kick", favorites = listOf("party:air_horn"), tag = "b", start = start, search = search),
+                        ShelfBrowserUi(shelves, "kick", favorites = listOf("party:air_horn"), tag = "b", start = start, search = search, backToFolders = library),
                         ShelfBrowserActions(),
                     )
                 }
@@ -79,7 +79,7 @@ class T1817BrowserTest {
 
     @Test
     fun backFromAPackOpenedByItselfShowsTheFoldersAgain() {
-        chooser(start = builtIn)
+        chooser(start = builtIn, library = true)
         assertTrue("mise en place : le dossier est ouvert", there("b_back"))
         back()
         assertEquals("V1-104 : le choix du son reste ouvert", 0, closed)
@@ -91,7 +91,7 @@ class T1817BrowserTest {
     @Test
     fun backWithASearchFilledShowsTheFoldersAgain() {
         val options = libraryChoices("kick", emptyList(), null).flatMap { it.options }
-        chooser(start = null, search = { q -> options.filter { q in it.name.lowercase() } })
+        chooser(start = null, library = true, search = { q -> options.filter { q in it.name.lowercase() } })
         compose.onNodeWithTag("b_search").performTextInput("kick")
         assertTrue("mise en place : des résultats", there("b_result_0") && !there("b_folder_$builtIn"))
         back()

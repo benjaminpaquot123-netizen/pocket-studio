@@ -1,6 +1,8 @@
 # T18-09 : relecture
 
-relu : 4a1794f911
+relu : dd1ab948a84719edc5ddc0095066dd55d1bf2d73
+
+Avant le relais du paquet 54, le lot seul avait été relu sur 4a1794f911.
 
 Relu par des agents neufs qui n'ont pas écrit le code : `2140d313b7..eadad8cfe8`, `eadad8cfe8..7bece9f238`, `7bece9f238..4a1794f911`. Après `4a1794f911`, seuls la décision et le rapport ont changé.
 Lecture seule : aucun test, compilation ni capture lancé par la relecture.
@@ -26,5 +28,23 @@ Troisième passe (3 mineurs), laissés et écrits dans le rapport, « À savoir 
 - « Suivre » coupé à la main respecté ; pas de boucle dans une partie neuve (DIALOG-35).
 - Hauteurs des rangées : jamais sous le minimum, une ou deux pistes, paysage ; toucher et dessin de la grille non décalés.
 - Le zoom n'oscille pas entre ses deux places. Annuler en un pas.
+
+## Fusion de relais du paquet 54, relue par un relecteur neuf
+
+### t18-09 : relecture de la fusion posée sur eq/t18-13
+Tête lue : `dd1ab948a84719edc5ddc0095066dd55d1bf2d73` (parents `051ed524e8` et `994ba92724` (eq/t18-13, 16 lots))
+
+Lu et vu :
+- Fusion sans conflit ni retouche à la main (remerge-diff vide). Seul fichier de code changé des deux côtés : RhythmViewModel.kt ; les six lignes du lot (`openedToEdit`, `chordPartCalled`) y sont, le reste est la version du train.
+- Parents conformes. Textes : JSON lisibles, aucune clé en double dans un fichier, mêmes clés d'une langue à l'autre dans les fichiers changés, chaque fichier inscrit une fois dans I18n.kt.
+- Format de projet `FORMAT_VERSION = 1` des deux côtés ; aucun lien symbolique, aucun fichier audio, aucun marqueur de conflit ; recherche de secrets par motifs (jetons, clés privées, mots de passe) dans les lignes ajoutées : rien.
+- Déclarations retirées ou changées d'un côté et noms employés de l'autre (par script, puis relus) : aucun appel cassé vu ; les paramètres ajoutés ont une valeur par défaut.
+- Dernière relecture du lot : `4a1794f911` ; après elle, seulement le rapport, la relecture et les notes de décisions, aucun code.
+- Le lot change KNOWN_SKIPS de scripts/ci/shards.py : son self-test est à rejouer.
+
+Constats :
+- bloquant : aucun ; grave : aucun ; mineur : aucun.
+
+Pas vérifié : aucune compilation, aucun test, aucun Gradle ; la recherche d'appels cassés est textuelle, seul le compilateur la prouve ; le rendu des écrans et les captures ; `shards.py selftest` pas lancé.
 
 Verdict : 0 bloquant, 0 grave

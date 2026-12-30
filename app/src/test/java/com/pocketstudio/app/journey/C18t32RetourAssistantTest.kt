@@ -125,7 +125,8 @@ class C18t32RetourAssistantTest {
         // Used a moment first: an app gone within 3 s of its opening, twice, is taken for a song that crashes it (ProjectOpening).
         compose.mainClock.advanceTimeBy(4_000)
         scenario!!.onActivity { it.viewModelStore.clear(); it.recreate() }
-        await("rebuilt") { true }
+        // The song is read first (« Ouverture du projet… »), its screens come after: they are what is looked at.
+        await("opened again") { !shown("project_opening") && (shown("thumb_bar") || shown("wizard") || shown("launch") || shown("projects")) }
     }
 
     private fun launch() {

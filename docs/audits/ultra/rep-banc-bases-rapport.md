@@ -6,6 +6,8 @@ Fiche : `docs/lots/REP-BANC-BASES.md`. Branche : `eq/rep-banc-bases`. Rien n'est
 
 - **BASES-1**, tenté. Rouge puis vert 24c163145 (`SinceTheReview`, 4 tests, vraie porte et vrai pré-vol). Cause : les bases communes réunies en mémoire gardaient leurs marques de conflit. Rejeu réel sur `eq/rep-decoupe-approot` (six bases, HEAD b778fb081) : l'ancienne porte refuse « changed after the review », la nouvelle passe ses contrôles. L'autre moitié de la phrase est tenue par des tests : un fichier vraiment changé, remis ou perdu est toujours dit.
 - **BASES-1, trouvé en route**, tenté : le pré-vol taisait un fichier partagé remis à son texte relu après la fusion, alors que la porte le refusait. Il le dit maintenant.
+- **BASES-1, relecture 1 (grave)**, tenté. Rouge 5ae90af01, vert c9f77b0d7. Un lot bâti sur deux lots qui se contredisent, puis refusionnés sans conflit après la relecture, était encore dit « changé ». La porte et le pré-vol rejouent maintenant en mémoire, sur le commit relu, les fusions faites depuis : un fichier identique au rejeu n'a pas été écrit par l'équipe. Le rejeu ne sert que si chaque fusion se refait sans conflit et n'apporte que des commits déjà dans l'intégration ; au moindre doute, l'ancienne lecture seule décide. Il règle aussi le fichier renommé par l'intégration, et y dit un travail relu défait, qui passait avant.
+- **BASES-2, relecture 1 (grave)**, tenté, mêmes commits. Depuis un atelier en retard sur l'intégration, `pre-vol.sh tour a z y` oubliait `a` après `z` et taisait un conflit entre `a` et `y`. Tout ce qui a été essayé reste ; si ce qui est ouvert ne se fusionne pas avec l'intégration, c'est RECALÉ.
 - **BASES-2**, tenté. Rouge 1b41d17ae, vert 080412cbc (`AlreadyIn`, 9 tests). Cause : joué depuis l'atelier du lot, le pré-vol prenait la branche ouverte pour l'intégration ; elle se contenait elle-même, et tous les autres contrôles se comparaient à elle-même, donc passaient à vide. Même effet pour un lot donné après un lot bâti sur lui. Rejeu réel, `bentest neuf` depuis son atelier : 37 commits d'intégration manquants, fusion sans conflit.
 - **BASES-3**, lots p : tenté. Rouge 9fa6128fc, vert c8c6bf955 (`ControlSeat`, 6 tests). Cause : le siège était cherché dans `sieges/p/`, le banc l'écrit dans `sieges/petites/`. Rejeu réel : `p 01`, siège p01a accepté.
 - **BASES-3**, lots t18 : déjà fait, preuve `ControlSeat.test_the_seat_of_a_t18_or_a_tour_lot_is_found`, vert avant la correction.
@@ -17,9 +19,14 @@ Fiche : `docs/lots/REP-BANC-BASES.md`. Branche : `eq/rep-banc-bases`. Rien n'est
 - Un pré-vol joué depuis l'atelier d'un lot disait oui à vide. Il refuse maintenant pour de vrai, y compris « ancienne base » avant la relecture : c'est voulu.
 - Il lit l'intégration telle qu'elle est ici : sans `git fetch`, il compare à une intégration plus ancienne (jamais un faux « déjà dans »).
 
+- Limite de BASES-1 : après la relecture, une fusion de l'intégration réglée à la main, ou un lot précédent pas encore entré, sort du rejeu. L'ancienne lecture décide alors, et peut encore refuser à tort (jamais l'inverse connu).
+- Lot du tuto bâti sur un autre sans toucher lui-même au tuto : le siège du lot du dessous est accepté pour lui (tuto identique). C'était déjà le cas des lots t18, ça l'est maintenant des lots p.
+- Un lot déjà dans un paquet où son conflit a été réglé à la main est dit RECALÉ : il est comparé à l'intégration, où ce conflit existe toujours.
+- La date fixe des commits faits en mémoire n'a pas de test à elle : retirée, les tests restent verts (le rejeu suffit). Gardée pour l'ancienne lecture.
+
 ## Règle proposée (à écrire par le chef)
 
-- « Le pré-vol peut se jouer depuis l'atelier du lot ou celui de l'intégration ; avant, `git fetch origin` de l'intégration. »
+- « Le pré-vol se joue depuis l'atelier de l'intégration, ou depuis celui du lot pour ce seul lot (les autres y seraient comparés à ce lot, sans avertissement) ; avant, `git fetch origin` de l'intégration. »
 
 ## Tests et chemins
 

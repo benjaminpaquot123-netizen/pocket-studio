@@ -284,7 +284,7 @@ private fun PadPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState) 
     val mode = state.mixMode.takeIf { it in modes } ?: XyMode.DJ_FILTER
     when (mode) {
         XyMode.ACID -> AcidXy(ui, actions, PAD_HEIGHT)
-        XyMode.SPACE -> ReturnsXy(ui, actions)
+        XyMode.SPACE -> ReturnsXy(ui, actions, state)
         else -> DjFilterXy(ui, actions, state)
     }
 }
@@ -361,27 +361,60 @@ private fun DjFilterXy(ui: LiveScreenUi, actions: LiveActions, state: LiveFxStat
 /** The finger on the DJ filter: there or not ([down]), and whether the filter was seen off its rest since ([heard]). */
 private class FilterTouch(var down: Boolean = false, var heard: Boolean = false)
 
-/** Espace on the whole mix: the reverb return (left to right) × the echo return (bottom to top); two touches: as mixed. */
+/**
+ * Espace on the whole mix: the reverb return (left to right) × the echo return (bottom to top); two touches: as mixed. T18-13,
+ * V2-118: the finger gone, both are back where they were, unless the lock keeps them.
+ */
 @Composable
-private fun ReturnsXy(ui: LiveScreenUi, actions: LiveActions) {
+private fun ReturnsXy(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState) {
     val reverb = ui.returns.getOrElse(0) { 0.5f }
     val echo = ui.returns.getOrElse(1) { 0.5f }
+    val rest = Offset(AutoTarget.liveRest(AutoTarget.LIVE_REVERB_RETURN), AutoTarget.liveRest(AutoTarget.LIVE_ECHO_RETURN))
+    val place = Offset(reverb, echo)
+    val current by rememberUpdatedState(place)
+    val touch = remember { FilterTouch() }
+    SideEffect { if (touch.down && place != rest) touch.heard = true }
+    val before = remember { arrayOf(rest) }
+    val put = { at: Offset ->
+        actions.setReturn(0, at.x)
+        actions.setReturn(1, at.y)
+    }
+    val scope = tr("Tout le morceau")
+    ScopeLine(scope)
     LiveXyPad(
-        tag = "live_xy_space", description = tr("Pad Espace : réverbe %1\$s, écho %2\$s", percent((reverb * 200).roundToInt()), percent((echo * 200).roundToInt())),
+        tag = "live_xy_space", description = scope + ". " + tr("Pad Espace : réverbe %1\$s, écho %2\$s", percent((reverb * 200).roundToInt()), percent((echo * 200).roundToInt())),
         accent = Neon.Magenta, height = PAD_HEIGHT,
         top = tr("↑ Plus d'écho"), left = tr("← Moins de réverbe"), bottom = tr("↓ Moins d'écho"), right = tr("Plus de réverbe →"),
-        topEnd = tr("Deux touchers : comme au mix"),
-        at = { Offset(reverb, echo) }, spectrum = ui.spectrum,
-        hold = {},
-        move = { x, y ->
-            actions.setReturn(0, x)
-            actions.setReturn(1, y)
+        topEnd = if (state.locked) tr("Deux touchers : comme au mix") else tr("Lâche : tout revient"),
+        at = { place }, spectrum = ui.spectrum,
+        hold = { on ->
+            touch.down = on
+            if (on) {
+                touch.heard = false
+                before[0] = current
+            } else if (!state.locked && !(touch.heard && current == rest)) {
+                // Put back at rest under the finger (« Tout remettre »): nothing older comes back.
+                put(before[0])
+            }
         },
-        doubleTap = {
-            actions.setReturn(0, AutoTarget.liveRest(AutoTarget.LIVE_REVERB_RETURN))
-            actions.setReturn(1, AutoTarget.liveRest(AutoTarget.LIVE_ECHO_RETURN))
+        move = { x, y -> put(Offset(x, y)) },
+        doubleTap = { put(rest) },
+        rest = rest,
+        // The page left with the finger down: as before the touch, the lock on or not.
+        gone = {
+            touch.down = false
+            put(before[0])
         },
     )
+}
+
+/** T18-13, V2-117: what an « Espace » pad acts on, over it: the whole song or one track (the two pads look the same). */
+@Composable
+private fun ScopeLine(text: String, dot: Color? = null) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        if (dot != null) Box(Modifier.padding(end = 6.dp).size(8.dp).clip(CircleShape).background(dot))
+        Text(text, Modifier.testTag("live_xy_scope"), style = MaterialTheme.typography.labelLarge, color = Neon.TextPrimary, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+    }
 }
 
 // --- Tenus -------------------------------------------------------------------------------------
@@ -848,9 +881,11 @@ private fun TrackFx(ui: LiveScreenUi, c: LiveColumn, actions: LiveActions, state
         XyMode.SPACE -> {
             val reverb = channel.sends.getOrElse(0) { 0f }
             val echo = channel.sends.getOrElse(1) { 0f }
+            val scope = tr("Piste : %s", c.name)
+            ScopeLine(scope, dot = c.color)
             LiveXyPad(
                 tag = "live_xy_sends_${c.key}",
-                description = tr("Pad Espace : envoi réverbe %1\$s, envoi écho %2\$s", percent((reverb * 100).roundToInt()), percent((echo * 100).roundToInt())),
+                description = scope + ". " + tr("Pad Espace : envoi réverbe %1\$s, envoi écho %2\$s", percent((reverb * 100).roundToInt()), percent((echo * 100).roundToInt())),
                 accent = Neon.Magenta, height = PAD_HEIGHT,
                 top = tr("↑ Plus d'écho"), left = tr("← Sec"), bottom = tr("↓ Moins d'écho"), right = tr("Plus de réverbe →"),
                 topEnd = null,

@@ -1,0 +1,3 @@
+parent: d274daf9f994ef16d8768acd097d5475857fdb8a
+test: C18t92SongTabNameTest#wholeAt200
+rejoué : 2026-12-30, atelier au parent, gradle-file.sh : « The component with (… contains 'Mon morceau' …) && (hasAnyAncestorThat(TestTag = 'audio_target')) is not displayed! » (2 rouges sur 8) ; vert.xml : la même classe sur 4e6f16a56f

@@ -1,7 +1,12 @@
 package com.pocketstudio.app.rhythm
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.sceneSteps
 import kotlinx.coroutines.launch
 
@@ -32,6 +37,10 @@ internal fun RhythmViewModel.toggleWholeSongBody() {
     endPartAloneAfterOnePass()
 }
 
+/** V1-069: the part playing alone stops after one pass ([endAloneAfterOnePass]): the top bar must not say « en boucle ». */
+internal var partPlaysOnce by mutableStateOf(false)
+    private set
+
 /**
  * T12-71: no song yet and « À la fin : arrêter » (the song's loop off): the part open plays once, then stops,
  * as a song does at its end; never a loop without end.
@@ -43,8 +52,10 @@ internal fun RhythmViewModel.endPartAloneAfterOnePass() {
 
 /** The one pass's end is dropped by any other engine swap (a part picked, a Live row, a stop): its count is no end. */
 internal fun RhythmViewModel.dropAloneEnd() {
+    partPlaysOnce = false
     aloneEndWatch?.cancel()
     aloneEndWatch = null
+    passHeld.remove(this)?.cancel()
     // A song position still on its way ([alignSongPosition]) goes with what it was for.
     if (songMarked) { songMarked = false; NativeEngine.markSong(0, 0) }
 }
@@ -52,16 +63,66 @@ internal fun RhythmViewModel.dropAloneEnd() {
 /** Arms the end of the scene playing alone after [steps] steps: the engine stops on that bar line, the app follows. */
 internal fun RhythmViewModel.endAloneAfterOnePass(steps: Int) {
     aloneEndWatch?.cancel()
+    passHeld.remove(this)?.cancel()
+    var watched = project.value
     val seen = NativeEngine.sceneSwaps()
+    passArmed[this] = PassArmed(heardSteps(watched), seen)
     NativeEngine.armSongEnd(steps)
+    partPlaysOnce = true
     aloneEndWatch = viewModelScope.launch {
         while (_transport.value.playing) {
             if (NativeEngine.sceneSwaps() != seen) {
+                partPlaysOnce = false
                 songEnded()
                 return@launch
             }
+            // The part made longer or shorter, by its drums, its notes or « Annuler »: this watch leaves its place to a new one.
+            val now = project.value
+            if (now !== watched) {
+                watched = now
+                followSinglePass()
+            }
             kotlinx.coroutines.delay(40)
         }
+        partPlaysOnce = false
+    }
+}
+
+/** A single pass when its end was last armed: the length of its part, in [steps], and the engine's [swaps] then. */
+private class PassArmed(val steps: Int, val swaps: Int)
+
+/** The length of the part heard: « Annuler » may show another one for a moment. */
+private fun RhythmViewModel.heardSteps(p: Project): Int = p.sceneSteps(heardScene?.takeIf { it in p.allScenes.indices } ?: p.scene)
+
+/** The last one armed (main thread only). */
+private val passArmed = java.util.WeakHashMap<RhythmViewModel, PassArmed>()
+
+/** The single pass « Recommencer » turned into a loop, until the music stops (main thread only). */
+private val passHeld = java.util.WeakHashMap<RhythmViewModel, kotlinx.coroutines.Job>()
+
+/**
+ * C18-rythme-319: the single pass going on follows what is chosen meanwhile, « Annuler » included. « Recommencer »: the
+ * part goes on as a loop; « Arrêter » again: it stops at the end of the pass heard; its length changed: that end moves.
+ */
+internal fun RhythmViewModel.followSinglePass() {
+    val held = passHeld[this]?.isActive == true
+    if (!held && aloneEndWatch?.isActive != true) return
+    val p = project.value
+    if (p.song.isNotEmpty() || !_transport.value.playing || !NativeEngine.isAvailable) return
+    // The engine has just ended it, the watch is about to say so: nothing left to follow.
+    if (!held && NativeEngine.sceneSwaps() != passArmed[this]?.swaps) return
+    val steps = heardSteps(p)
+    if (p.songLoops) {
+        if (held) return
+        partPlaysOnce = false
+        aloneEndWatch?.cancel()
+        aloneEndWatch = null
+        NativeEngine.armSceneSwap(-1)
+        passHeld[this] = viewModelScope.launch { while (_transport.value.playing) kotlinx.coroutines.delay(40) }
+    } else if (if (held) !_recording.value && _audioRecording.value == null else steps != passArmed[this]?.steps) {
+        // During a take nothing is armed: it goes on past the end (C18-rythme-401).
+        val heard = NativeEngine.songStep().coerceAtLeast(0)
+        endAloneAfterOnePass((heard / steps + 1) * steps)
     }
 }
 

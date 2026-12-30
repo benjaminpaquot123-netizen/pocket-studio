@@ -158,7 +158,7 @@ object GuideAnalyzer {
         project: Project, simple: Boolean = false, now: Long = 0L, parcours: GuideParcours = GuideLibrary.forProject(project),
         courseStyle: String? = null,
     ): GuideReport {
-        val facts = GuideFacts.of(project, courseStyle)
+        val facts = GuideFacts.of(project, courseStyle, simple)
         val state = project.guide
         val alerts = facts.list.filter { it.severity == GuideSeverity.ALERT }.mapNotNull { f ->
             val base = GuideLibrary.alert(f.id) ?: return@mapNotNull null
@@ -170,6 +170,9 @@ object GuideAnalyzer {
             GuideCardStatus(c, true, st, false, alert = true)
         }
         val cards = parcours.cardsFor(simple).map { c -> statusOf(c, facts, state) }
+        // V2-386: once the volumes' step is said done, nothing under it (nor in a track's sheet) says « Pas à leur place ».
+        val balanced = parcours.card(BALANCE)?.let { statusOf(it, facts, state) }?.let { it.applicable && it.status.done } == true
+        val said = if (balanced) facts.list.filter { it.id !in BALANCE_FACTS } else facts.list
         val applicable = cards.filter { it.applicable }
         val next = alerts.firstOrNull { it.status != GuideStatus.LATER }
             ?: applicable.firstOrNull { !it.settled && it.status != GuideStatus.LATER }
@@ -181,7 +184,8 @@ object GuideAnalyzer {
         // DIALOG-25: the Mode simple's % counts the whole parcours, as the Mode pro does.
         val whole = if (!simple) null else parcours.cardsFor(false).map { c -> statusOf(c, facts, state) }.filter { it.applicable }
             .let { all -> percentOf(all.size, all.count { it.settled }) }
-        return GuideReport(parcours, facts.list, alerts, cards, next, done, applicable.size, header, summary, GuideSheets.of(project, facts, parcours, simple), simple, whole)
+        val sheets = GuideSheets.of(project, facts, parcours, simple).map { s -> if (balanced) s.copy(facts = s.facts.filter { it.id !in BALANCE_FACTS }) else s }
+        return GuideReport(parcours, said, alerts, cards, next, done, applicable.size, header, summary, sheets, simple, whole)
     }
 
     private fun statusOf(c: GuideCard, facts: GuideFacts, state: GuideState): GuideCardStatus {
@@ -190,11 +194,34 @@ object GuideAnalyzer {
         // Refused, or every option refused: nothing left to offer.
         val allRefused = c.proposals.isNotEmpty() && c.proposals.all { state.refused(c.id, it.id) }
         if (state.refused(c.id) || allRefused) return GuideCardStatus(c, applicable, GuideStatus.SKIPPED, false)
+        if (stored == GuideStatus.DONE && stillAway(c, facts, state)) return GuideCardStatus(c, applicable, GuideStatus.TODO, false)
         if (stored == GuideStatus.DONE || stored == GuideStatus.SKIPPED) return GuideCardStatus(c, applicable, stored, false)
         val ticked = applicable && c.done.isNotEmpty() && c.done.all { facts.holds(it, c.target) }
         return if (ticked) GuideCardStatus(c, applicable, GuideStatus.DONE_ELSEWHERE, true)
         else GuideCardStatus(c, applicable, if (stored == GuideStatus.DONE_ELSEWHERE) GuideStatus.TODO else stored, false)
     }
+
+    /**
+     * V2-386: « Placer chaque piste pour moi » moves a track by 6 dB at most: while the measures say one is still away
+     * and the same choice can bring it closer (a fader at its end cannot), the step is still to do. Kept by ear: done.
+     */
+    private fun stillAway(c: GuideCard, facts: GuideFacts, state: GuideState): Boolean =
+        c.id == BALANCE && state.cards[c.id]?.option == BALANCE_OPTION && facts.fresh != null && !facts.holds("balanced", c.target) &&
+            GuideMoves.balance(facts.project) != facts.project
+
+    /** [card] said done in [p] but shown still to do ([stillAway]). */
+    fun reopened(p: Project, card: GuideCard): Boolean =
+        card.id == BALANCE && p.guide.statusOf(card.id) == GuideStatus.DONE && stillAway(card, GuideFacts.of(p), p.guide)
+
+    /** [p] with [card] still to do when it is shown so ([reopened]): what a choice is made on, or it would be let go as already done. */
+    fun asShown(p: Project, card: GuideCard): Project =
+        if (reopened(p, card)) p.copy(guide = p.guide.copy(cards = p.guide.cards - card.id)) else p
+
+    private const val BALANCE = "mix.balance"
+    private const val BALANCE_OPTION = "balance"
+
+    /** What the volumes' step ([BALANCE]) puts right. */
+    private val BALANCE_FACTS = setOf("mix.levels", "mix.faders_flat")
 
     /** « m:ss » of [p]'s song (its scene when it has none). */
     fun duration(p: Project): String {
@@ -238,7 +265,11 @@ object GuideAnalyzer {
  * The facts of a project and the detectors the cards ask about ([holds]). Built once per
  * analysis; [list] in a fixed order (the alerts first).
  */
-class GuideFacts private constructor(val project: Project, val song: GuideSong, private val courseStyle: String? = null) {
+class GuideFacts private constructor(
+    val project: Project, val song: GuideSong, private val courseStyle: String? = null,
+    /** V2-387: the Mode simple reads the mix's facts in everyday words, without a number. */
+    private val simple: Boolean = false,
+) {
     val tracks: List<GuideTrack> get() = song.tracks
     private val byRole: Map<String, List<GuideTrack>> = song.tracks.groupBy { it.role }
     private val predicates = HashMap<String, Boolean>()
@@ -375,7 +406,8 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong, 
         val solos = song.tracks.filter { p.mixer.channels.getOrNull(it.channel)?.solo == true }
         if (solos.isNotEmpty()) fact("mix.solo", GuideSeverity.ALERT, tr("Un solo est resté allumé : %s. Les autres pistes ne s'entendent plus.", names(solos)), solos.map { it.key })
         fresh?.truePeakDb?.let { tp ->
-            if (tp > -0.1f) fact("loudness.peak", GuideSeverity.ALERT, tr("Le morceau sature : crête à %s dBTP.", LoudnessTargets.format(tp.toDouble())), values = listOf(tp))
+            if (tp > -0.1f) fact("loudness.peak", GuideSeverity.ALERT,
+                if (simple) tr("Le morceau sature : il est trop fort et grésille.") else tr("Le morceau sature : crête à %s dBTP.", LoudnessTargets.format(tp.toDouble())), values = listOf(tp))
         }
 
         // Tracks.
@@ -386,7 +418,8 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong, 
         val needCut = melodic.filter { it.role !in GuideRoles.LOW }
         val noCut = needCut.filter { !hasLowCut(it) }
         predicates["lowcut"] = noCut.isEmpty()
-        if (noCut.isNotEmpty()) fact("track.no_lowcut", GuideSeverity.WARN, tr("Sans coupe-bas : %s.", names(noCut)), noCut.map { it.key })
+        if (noCut.isNotEmpty()) fact("track.no_lowcut", GuideSeverity.WARN,
+            if (simple) tr("Le grave n'est pas enlevé sur : %s.", names(noCut)) else tr("Sans coupe-bas : %s.", names(noCut)), noCut.map { it.key })
         val dry = melodic.filter { it.role in setOf(GuideRoles.PAD, GuideRoles.LEAD, GuideRoles.COUNTER, GuideRoles.VOCAL, GuideRoles.ACID) && !hasSpace(it) }
         if (dry.isNotEmpty()) fact("track.no_sends", GuideSeverity.WARN, tr("Sans réverbe ni écho : %s.", names(dry)), dry.map { it.key })
         val placed = melodic.filter { it.role !in GuideRoles.LOW && it.role != GuideRoles.VOCAL && it.role != GuideRoles.RISER }
@@ -394,7 +427,8 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong, 
         predicates["pans"] = placed.isNotEmpty() && placed.count { abs(panOf(it)) > 0.01f } * 2 >= placed.size
         if (placed.isNotEmpty() && placed.all { abs(panOf(it)) <= 0.01f }) {
             // T17-129: the Mix shows more strips than the tracks counted here (melodic ones that play): they are named.
-            fact("mix.no_pans", GuideSeverity.WARN, tr("%d pistes, toutes au centre : rien n'est placé dans la stéréo.", placed.size) + " " + tr("Pistes à placer : %s.", names(placed)), placed.map { it.key }, listOf(placed.size.toFloat()))
+            fact("mix.no_pans", GuideSeverity.WARN,
+                (if (simple) tr("Tout est au milieu : rien n'est placé à gauche ni à droite.") else tr("%d pistes, toutes au centre : rien n'est placé dans la stéréo.", placed.size)) + " " + tr("Pistes à placer : %s.", names(placed)), placed.map { it.key }, listOf(placed.size.toFloat()))
         }
         val faders = (melodic + song.tracks.filter { it.key == GuideTrack.DRUMS }).mapNotNull { p.mixer.channels.getOrNull(it.channel)?.volume }
         // Audit final: a balance means at least half of the faders moved (one fader moved is not a balance).
@@ -403,7 +437,8 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong, 
         val strips = listOf(0, 1, LiveSlots.REMIX_CHANNEL) + p.audioTracks.map { AudioTrack.mixerChannel(it.id) } +
             p.instrumentTracks.filter { !(p.firstTrackDeleted && it.id == 0) }.map { InstrumentTrack.mixerChannel(it.id) }
         val allFlat = strips.all { ch -> p.mixer.channels.getOrNull(ch)?.let { abs(it.volume - 0.8f) <= 0.005f } != false }
-        if (faders.isNotEmpty() && faders.all { abs(it - 0.8f) <= 0.005f } && allFlat) fact("mix.faders_flat", GuideSeverity.WARN, tr("Tous les faders sont à 0 dB : la balance n'est pas encore faite."))
+        if (faders.isNotEmpty() && faders.all { abs(it - 0.8f) <= 0.005f } && allFlat) fact("mix.faders_flat", GuideSeverity.WARN,
+            if (simple) tr("Toutes les pistes sont au même volume de départ : leurs volumes restent à régler.") else tr("Tous les faders sont à 0 dB : la balance n'est pas encore faite."))
         val busy = song.tracks.filter { t -> moving(t.channel).size > 2 }
         if (busy.isNotEmpty()) fact("curves.too_many", GuideSeverity.WARN, tr("Plus de deux courbes sur : %s. Le mix bouge peut-être trop.", names(busy)), busy.map { it.key })
 
@@ -430,7 +465,8 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong, 
         predicates["master"] = p.mixer.target != LoudnessTarget.OFF && p.mixer.masterDb <= 0.5f && p.mixer.master.any { it.effect != EffectType.NONE }
         fact(
             "master.headroom", if (p.mixer.target == LoudnessTarget.OFF && p.mixer.masterDb > 0f) GuideSeverity.WARN else GuideSeverity.INFO,
-            if (lufs != null) tr("Master à %1\$s dB, cible %2\$s LUFS.", LoudnessTargets.format(p.mixer.masterDb.toDouble()), LoudnessTargets.formatTarget(lufs))
+            if (simple) (if (lufs != null) tr("Le volume final suit un repère.") else tr("Aucun repère pour le volume final : il peut être trop fort ou trop faible."))
+            else if (lufs != null) tr("Master à %1\$s dB, cible %2\$s LUFS.", LoudnessTargets.format(p.mixer.masterDb.toDouble()), LoudnessTargets.formatTarget(lufs))
             else tr("Master à %s dB, sans cible de volume.", LoudnessTargets.format(p.mixer.masterDb.toDouble())),
             listOf(GuideTrack.MASTER), listOfNotNull(p.mixer.masterDb, lufs),
         )
@@ -442,7 +478,12 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong, 
         if (peakLufs != null && breakLufs != null) {
             val d = peakLufs - breakLufs
             fact("loudness.contrast", if (d < CONTRAST_DB) GuideSeverity.WARN else GuideSeverity.INFO,
-                tr("%1\$s − Break : %2\$s dB (4 au moins).", peakWord, LoudnessTargets.format(d.toDouble())), values = listOf(d))
+                when {
+                    !simple -> tr("%1\$s − Break : %2\$s dB (4 au moins).", peakWord, LoudnessTargets.format(d.toDouble()))
+                    d < 0.5f -> tr("%s : pas plus fort que la partie calme.", peakWord.replaceFirstChar(Char::uppercase))
+                    d < CONTRAST_DB -> tr("%s : à peine plus fort que la partie calme.", peakWord.replaceFirstChar(Char::uppercase))
+                    else -> tr("%s : bien plus fort que la partie calme.", peakWord.replaceFirstChar(Char::uppercase))
+                }, values = listOf(d))
         }
 
         // G4: each track's place, the mono and the phone, from the app's measures.
@@ -460,14 +501,20 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong, 
         if (wrong.isNotEmpty()) {
             val ts = wrong.keys.mapNotNull(::trackOf)
             fact("mix.levels", GuideSeverity.WARN,
-                tr("Pas à leur place : %s.", ts.joinToString(", ") { t -> "${com.pocketstudio.model.DefaultNames.shown(t.name)} ${LoudnessTargets.format(wrong.getValue(t.key).toDouble())} dB" }),
+                if (simple) {
+                    val (loud, soft) = ts.partition { wrong.getValue(it.key) > 0f }
+                    listOfNotNull(if (loud.isEmpty()) null else tr("Trop fort : %s.", names(loud)), if (soft.isEmpty()) null else tr("Trop faible : %s.", names(soft))).joinToString(" ")
+                }
+                else tr("Pas à leur place : %s.", ts.joinToString(", ") { t -> "${com.pocketstudio.model.DefaultNames.shown(t.name)} ${LoudnessTargets.format(wrong.getValue(t.key).toDouble())} dB" }),
                 ts.map { it.key }, ts.map { wrong.getValue(it.key) })
         }
         val mono = m?.monoLossDb
         predicates["mono_ok"] = mono != null && mono <= GuideLevels.MONO_MAX_DB
         if (mono != null) {
             fact("mono.loss", if (mono > GuideLevels.MONO_MAX_DB) GuideSeverity.WARN else GuideSeverity.INFO,
-                if (mono > GuideLevels.MONO_MAX_DB) tr("En mono, le morceau perd %s dB : des sons s'effacent.", LoudnessTargets.format(mono.toDouble()))
+                if (simple) (if (mono > GuideLevels.MONO_MAX_DB) tr("Sur une seule enceinte (un téléphone, une enceinte Bluetooth), des sons s'effacent.")
+                else tr("Sur une seule enceinte (un téléphone, une enceinte Bluetooth), rien ne disparaît."))
+                else if (mono > GuideLevels.MONO_MAX_DB) tr("En mono, le morceau perd %s dB : des sons s'effacent.", LoudnessTargets.format(mono.toDouble()))
                 else tr("En mono, le morceau ne perd que %s dB : rien ne disparaît.", LoudnessTargets.format(mono.toDouble())),
                 values = listOf(mono))
         }
@@ -476,7 +523,8 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong, 
         predicates["phone_ok"] = phone != null && phone >= GuideLevels.PHONE_MIN_DB
         if (phone != null && lows.isNotEmpty()) {
             fact("phone.low", if (phone < GuideLevels.PHONE_MIN_DB) GuideSeverity.WARN else GuideSeverity.INFO,
-                if (phone < GuideLevels.PHONE_MIN_DB) tr("Sur un haut-parleur de téléphone, la basse disparaît (%s dB).", LoudnessTargets.format(phone.toDouble()))
+                if (simple) (if (phone < GuideLevels.PHONE_MIN_DB) tr("Sur un téléphone, la basse ne s'entend presque plus.") else tr("Sur un téléphone, la basse se devine encore."))
+                else if (phone < GuideLevels.PHONE_MIN_DB) tr("Sur un haut-parleur de téléphone, la basse disparaît (%s dB).", LoudnessTargets.format(phone.toDouble()))
                 else tr("Sur un haut-parleur de téléphone, la basse se devine encore (%s dB).", LoudnessTargets.format(phone.toDouble())),
                 lows.map { it.key }, listOf(phone))
         }
@@ -666,7 +714,7 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong, 
         )
         val ROLE_DETECTORS = setOf("has", "fx", "colour", "changed", "layered", "peaks", "start", "start_changed")
 
-        fun of(project: Project, courseStyle: String? = null): GuideFacts = GuideFacts(project, GuideSong(project), courseStyle).also { it.build() }
+        fun of(project: Project, courseStyle: String? = null, simple: Boolean = false): GuideFacts = GuideFacts(project, GuideSong(project), courseStyle, simple).also { it.build() }
 
         /** [i] cuts the lows: a high-pass filter, or the parametric EQ's low cut. */
         fun isLowCut(i: Insert): Boolean =

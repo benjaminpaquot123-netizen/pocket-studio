@@ -77,7 +77,7 @@ class C18t89KeptAcidTest {
 
     /** The very list of the 303's sounds the screen shows. */
     private fun browser(vm: RhythmViewModel): SoundBrowserUi {
-        val made = Class.forName("com.pocketstudio.app.ui.AppRootKt").declaredMethods.first { it.name == "acidSoundBrowser" }.apply { isAccessible = true }
+        val made = Class.forName("com.pocketstudio.app.ui.AppRootSoundsKt").declaredMethods.first { it.name == "acidSoundBrowser" }.apply { isAccessible = true }
         return made.invoke(null, vm, vm.project.value, vm.favorites.value as Favorites, {}) as SoundBrowserUi
     }
 

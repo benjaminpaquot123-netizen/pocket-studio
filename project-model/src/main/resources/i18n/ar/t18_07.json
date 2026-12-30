@@ -1,1 +1,10 @@
-{}
+{
+  "Le morceau écrit par la prise sera effacé.": "ستُحذف الأغنية التي كتبها التسجيل.",
+  "Les parties ajoutées par la prise seront effacées.": "ستُحذف الأجزاء التي أضافها التسجيل.",
+  "Ses pads, sur la piste audio « %s », aussi.": "وكذلك باداته على المسار الصوتي «%s».",
+  "Fait : case vidée (%1$s, brique %2$s).": "تم: أُفرغت الخانة (%1$s، الكتلة %2$s).",
+  "Cette case ne peut pas garder ce son : il est dans la colonne « %s ».": "لا يمكن لهذه الخانة حفظ هذا الصوت: إنه في عمود «%s».",
+  "La musique s'arrête : les boucles de tes pads aussi.": "توقفت الموسيقى: وحلقات باداتك أيضًا.",
+  "● joue la brique %s et t'enregistre.": "● يشغّل الكتلة %s ويسجّلك.",
+  "● joue %s": "● يشغّل %s"
+}

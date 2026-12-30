@@ -66,7 +66,11 @@ fun StyleFamilies(
 
 /** [StyleFamilies] whose card is told the family it stands in (V1-142: Lo-fi is under « Calme » and under « Autres »). */
 @Composable
-internal fun StyleFamiliesIn(tag: String, style: @Composable (StarterWizard.Style, String) -> Unit, open: Set<String>, calm: Boolean) {
+internal fun StyleFamiliesIn(
+    tag: String, style: @Composable (StarterWizard.Style, String) -> Unit, open: Set<String>, calm: Boolean,
+    /** V2-122: a family folded, its styles that no other open family still shows. */
+    folded: (List<StarterWizard.Style>) -> Unit = {},
+) {
     val families = (if (calm) listOf(StarterWizard.CALM_FAMILY) else emptyList()) + StarterWizard.FAMILIES
     // Saved as a list (a set is not saveable as is). Every family folded at first (APK 181 opened
     // « Calme » in the Mode simple): only [open], the family of a style already chosen.
@@ -78,6 +82,7 @@ internal fun StyleFamiliesIn(tag: String, style: @Composable (StarterWizard.Styl
             val isOpen = family in opened
             FamilyHeader(family, styles.size, isOpen, Modifier.testTag(if (family == StarterWizard.CALM_FAMILY) "${tag}_family_calm" else "${tag}_family_$family")) {
                 opened = if (isOpen) opened - family else families.filter { it in opened || it == family }
+                if (isOpen) folded(styles - opened.flatMap(::stylesIn).toSet())
             }
             AnimatedVisibility(isOpen, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { styles.forEach { style(it, family) } }

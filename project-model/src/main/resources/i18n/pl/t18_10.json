@@ -1,1 +1,4 @@
-{}
+{
+  "Touche des notes ou trace un cadre pour les choisir (cadre : tiens d'abord le doigt sur une case vide, puis glisse) ; glisse une note choisie pour tout déplacer. Couloir du bas : la force de chaque note.": "Dotknij nut albo narysuj ramkę, żeby je zaznaczyć (ramka: najpierw przytrzymaj palec na pustej komórce, potem przeciągnij); przeciągnij zaznaczoną nutę, żeby przesunąć wszystkie. Dolny pas: velocity każdej nuty.",
+  "Touche une case : ajoute une note. Touche une note : l'enlève ; si elle est choisie, il faut deux touches : « Aucune », puis la note. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "Dotknij komórki: dodaje nutę. Dotknij nuty: usuwa ją; jeśli jest zaznaczona, trzeba dwóch dotknięć: „Brak”, potem nuta. Przytrzymaj: jej menu (siła, kopiuj, usuń…). Przeciągnij: przesuwa, koniec: wydłuża. Liczby u góry: cały takt. Dolny pas: przeciągnij, żeby ustawić siłę."
+}

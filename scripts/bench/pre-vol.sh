@@ -61,6 +61,10 @@ integration_head() {
   [ -n "$there" ] && echo "$there"
 }
 
+# Where the bench writes the control seats of a round: the small lots (« eq/p-<n> ») have theirs in sieges/petites/.
+# The portal's own rule (fusion-equipes.sh).
+seats_of() { if [ "$1" = p ]; then echo petites; else echo "$1"; fi; }
+
 # The commit a team's branch is compared with: what it and the integration both hold already. One common ancestor: that
 # one. Several (PREVOL-257: a lot built on another lot, which entered since: PAQUET-41.md), « git merge-base » names
 # only one, and the other lot's files read as this lot's own: the ancestors are merged in memory, as git's own merge
@@ -451,14 +455,14 @@ for zone in "$@"; do
     fi
     # AUDIT-ULTRA §13.5, last point (from batch 7): a lot of the tutorial comes with its control seat
     # (rapport-zone.py --tuto). A lot outside the tutorial zone: not a word.
-    if why="$(python3 -I scripts/bench/rapport-zone.py --tuto "$branch" "$report" "base:$base" "tete:$head" "tour:$tour")"; then
+    if why="$(python3 -I scripts/bench/rapport-zone.py --tuto "$branch" "$report" "base:$base" "tete:$head" "tour:$(seats_of "$tour")")"; then
       [ -z "$why" ] || ok "tuto : le lot touche au tuto, siège(s) de contrôle acceptés (${why#tuto: })"
     elif [ "${PS_JUGE_BOOST:-}" = 1 ]; then
       ok "tuto : siège de contrôle reporté à la grande vérification de fin (PS_JUGE_BOOST, mode boost)"
     else
       while IFS= read -r line; do
         [ -z "$line" ] || rule_from 7 "lot du tuto sans son siège de contrôle : $line" \
-          "faire rejouer le tuto par un débutant neuf SUR CETTE BRANCHE, après le dernier commit qui change le tuto ; committer le dossier du siège (docs/audits/ultra/sieges/$tour/controle/<id>/, « code testé : <sha> » en tête de son rapport.md) et, dans $report, une ligne par siège : « controle: <id> | code testé: <sha> | bloqués: 0 | graves neufs: 0 » ; le tout AVANT la relecture"
+          "faire rejouer le tuto par un débutant neuf SUR CETTE BRANCHE, après le dernier commit qui change le tuto ; committer le dossier du siège (docs/audits/ultra/sieges/$(seats_of "$tour")/controle/<id>/ ou son sous-dossier <id>/<a-f>/, « code testé : <sha> » en tête de son rapport.md) et, dans $report, une ligne par siège : « controle: <id> | code testé: <sha> | bloqués: 0 | graves neufs: 0 » ; le tout AVANT la relecture"
       done <<< "$why"
     fi
   fi

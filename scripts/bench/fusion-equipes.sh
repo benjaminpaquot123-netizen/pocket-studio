@@ -242,9 +242,10 @@ for zone in "${zones[@]}"; do
   # « controle: <id> | code testé: <sha> | bloqués: 0 | graves neufs: 0 » in its zone report: <sha> a commit of the
   # branch not older than its last change of the tutorial, <id> a seat whose report is in the branch and names the
   # same commit (scripts/bench/rapport-zone.py, its « --tuto » mode). A lot outside the zone: nothing asked, nothing said.
-  tuto_out=""
+  # The bench writes the seats of the small lots (« eq/p-<n> ») in sieges/petites/ (the pre-flight's seats_of).
+  tuto_out=""; seats="$tour"; [ "$tour" != p ] || seats=petites
   # Boost mode (Benjamin, 2026-11-19): the tutorial's control seat is played at the final big check, not per lot.
-  if from_paquet 7 && ! tuto_out="$(python3 -I scripts/bench/rapport-zone.py --tuto "eq/$tour-$zone" "$report" "base:$base" "tete:$(git rev-parse HEAD)" "tour:$tour")"; then
+  if from_paquet 7 && ! tuto_out="$(python3 -I scripts/bench/rapport-zone.py --tuto "eq/$tour-$zone" "$report" "base:$base" "tete:$(git rev-parse HEAD)" "tour:$seats")"; then
     if [ "${PS_JUGE_BOOST:-}" = 1 ]; then echo "$zone: tutorial lot, control seat deferred to the final check (PS_JUGE_BOOST, boost mode)"
     else echo "$zone: tutorial lot without its control seat: $(printf '%s' "$tuto_out" | tr '\n' ';'): not merged." >&2; exit 10; fi
   fi

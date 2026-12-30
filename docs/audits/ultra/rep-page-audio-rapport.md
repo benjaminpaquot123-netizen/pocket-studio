@@ -68,9 +68,10 @@ en partie: REP-PAGE-AUDIO-2 | gravité: moyen
 - Rouges puis verts, avec leur preuve dans `docs/audits/ultra/rouges-constates/` : `10e2372b08` (3 rouges sur 5), `f67513a8ef` (6 rouges sur 7, et 1 sur 4 pour l'en-tête du Remix), `52fa2cbc95` (3 rouges sur 13), `da1fa0e713` (1 rouge sur 9).
 - Tests du lot : 13 + 9 + 4, tous verts.
 - Les cinq classes de la fiche, les anciens tests du Remix (RemixFindableTest, RemixBothWaysTest, SimpleModeAuditTest) et ceux des écrans touchés, captures et carte de navigation comprises : 129 classes, 5900 tests, 0 rouge, dont 4695 qui se sautent d'eux-mêmes (variantes de langue, d'appareil et sièges) ; 1205 joués. Joués sur `52fa2cbc95` ; `da1fa0e713` ne change ensuite que les lettres au-dessus de 130 % avec une interface sous 100 %. Aucun ancien test changé.
+- Rejoués sur le code final `da1fa0e713` : les tests du lot, les cinq classes de la fiche et les anciens tests du Remix, 0 rouge ; et les deux lignes suivantes.
 - `scripts/bench/garde-transverse.sh` : vert, 48 classes, 757 tests.
 - `scripts/bench/selftest.sh` : vert : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés (sauts connus).
-- Écrans entiers regardés à 100, 130, 150 et 200 % de lettres, interface 100 et 130 %, avec et sans message.
+- Écrans entiers regardés à 100, 130, 150 et 200 % de lettres, interface 85, 100 et 130 %, avec et sans message (Mode simple).
 
 ## Ce qui n'est pas vert
 

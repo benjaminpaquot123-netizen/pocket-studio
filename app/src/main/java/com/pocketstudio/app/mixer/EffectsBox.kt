@@ -1,5 +1,6 @@
 package com.pocketstudio.app.mixer
 
+import com.pocketstudio.model.movedMacros
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -71,9 +72,11 @@ import com.pocketstudio.ui.pillColors
 @Composable
 fun EffectsBox(ch: Int, channel: Channel, actions: MixerActions, compact: Boolean = false, more: (() -> Unit)? = null) {
     Column(Modifier.fillMaxWidth().testTag("effects_box_$ch"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        // P-02 (V2-313): a sheet that says it over what scrolls is not said twice.
+        if (!LocalRecordingSaid.current) RecordingLight(Modifier.testTag("fx_recording_$ch"))
         // DIALOG-08: the tutorial's send step stays in sight over its panel, and says when it is done.
         if (!compact) com.pocketstudio.app.tuto.TutoSendCard(ch)
-        InsertChain(ch, channel.inserts, actions, alsoSet = channel.alsoSet())
+        InsertChain(ch, channel.inserts, actions, alsoSet = channel.alsoSet(), moved = channel.movedMacros())
         AlsoSet(ch, channel, actions)
         QuickFxPanel(ch, channel, actions.quick, kind = actions.kindOf(ch), compact = compact)
         if (!compact) {
@@ -86,6 +89,17 @@ fun EffectsBox(ch: Int, channel: Channel, actions: MixerActions, compact: Boolea
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }
         }
+    }
+}
+
+/** True where the sheet around the effects already shows [RecordingLight] in its head. */
+internal val LocalRecordingSaid = androidx.compose.runtime.compositionLocalOf { false }
+
+/** P-02 (V2-313): the sheet covers the mixer's own recording light, and a knob turned there is written too. */
+@Composable
+internal fun RecordingLight(modifier: Modifier = Modifier) {
+    if (PlayedCurves.ui?.recording == true) {
+        Text(tr("● Enregistrement"), modifier, style = MaterialTheme.typography.labelLarge, color = Neon.RedText)
     }
 }
 
@@ -194,7 +208,7 @@ class SlotSwaps {
  * « + Ajouter un effet » opens every effect by family; the list stays open to add several in a row.
  */
 @Composable
-fun InsertChain(ch: Int, inserts: List<Insert>, actions: MixerActions, alsoSet: Boolean = false, swaps: SlotSwaps? = null) {
+fun InsertChain(ch: Int, inserts: List<Insert>, actions: MixerActions, alsoSet: Boolean = false, swaps: SlotSwaps? = null, moved: Int = 0) {
     // Chantier 8: « Voir le réglage » on an effect's knob opens that effect.
     val spot = LocalControlSpot.current?.takeIf { it.kind == com.pocketstudio.model.AutoTarget.INSERT_PARAM && it.ch == ch }?.slot ?: -1
     var open by rememberSaveable(ch) { mutableIntStateOf(spot) }
@@ -226,7 +240,8 @@ fun InsertChain(ch: Int, inserts: List<Insert>, actions: MixerActions, alsoSet: 
         }
     }
     Column(Modifier.fillMaxWidth().testTag("fx_chain_$ch"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(tr("Effets en place : %1\$d sur %2\$d", used.size, inserts.size), style = MaterialTheme.typography.labelLarge, color = Neon.Cyan)
+        // P-02 (V2-216, V2-248): an ambience's quick controls ([moved]) count here as on the strip's badge, in its words.
+        Text(if (moved > 0) tr("Effets · %d", used.size + moved) else tr("Effets en place : %1\$d sur %2\$d", used.size, inserts.size), style = MaterialTheme.typography.labelLarge, color = Neon.Cyan)
         if (busy) {
             Text(
                 tr("Le téléphone est à bout de souffle : trop d'effets lourds en même temps, le son peut craquer. Coupe ou retire quelques effets, ici ou sur d'autres sons."),
@@ -366,7 +381,8 @@ internal fun playsInShown(labels: List<String>): List<Int> = labels.indices.filt
 
 /**
  * [Insert.scenesToggled] over the offered scenes only: all of them picked is « Tout ». LOT-COMPO-SORTIE-5: the parts out
- * of the song ([OUT_OF_SONG], not offered) keep the effect, so a part played alone live sounds as it did.
+ * of the song ([OUT_OF_SONG], not offered) keep the effect, so a part played alone live sounds as it did. P-02 (V2-255):
+ * the last part put out leaves it nowhere, as the light says (it lit « Tout » again); the box then says so.
  */
 private fun Insert.scenesToggledAmong(scene: Int, shown: List<Int>, labels: List<String>): Set<Int>? {
     val now = scenes?.filter { it in shown }?.toSet()
@@ -375,7 +391,7 @@ private fun Insert.scenesToggledAmong(scene: Int, shown: List<Int>, labels: List
         scene in now -> now - scene
         else -> now + scene
     }
-    if (next.isEmpty() || shown.all { it in next }) return null
+    if (next.isNotEmpty() && shown.all { it in next }) return null
     return (next + labels.indices.filter { labels[it] == OUT_OF_SONG }).sorted().toSet()
 }
 

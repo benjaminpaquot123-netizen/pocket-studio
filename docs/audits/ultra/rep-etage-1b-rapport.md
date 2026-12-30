@@ -39,12 +39,12 @@ corrige: REP-ETAGE-1B-1 | gravité: moyen
 ## Self-test et garde transverse
 
 - `scripts/bench/garde-transverse.sh` : vert, 48 classes, 757 tests.
-@@SELF@@
+- `scripts/bench/selftest.sh` : vert, 401 verts, 0 rouge, 0 en quarantaine, 168 sautés.
 - Juge du chantier (`verifie-chantier.py`, sans résumé) : 1235 écarts sur la base, 1235 ici.
 
 ## Pré-vol
 
-@@PREVOL@@
+- `pre-vol.sh --avant-relecture rep etage-1b`, joué depuis une copie à la tête de la base : rapport accepté, fusion sans conflit, aucun fichier partagé avec un autre lot signalé. Son seul RECALÉ était ce rapport, pas encore commité.
 
 ## Hors de ma liste, à savoir
 

@@ -256,3 +256,5 @@ Rejeux sur le même code, atelier à part, une seule JVM :
 | chacun le sien (résumé accepté) | 1194 | 1214 | **+20** |
 
 - Un résumé refusé ajoute 20 lignes (19 gardes « pas vertes » et la ligne du refus) : c'est toute la différence entre 1234 attendu et 1214 lu. Les 21 écarts neufs du § 12 sont toujours là, `c3a7589ba7` est soldé, aucune fusion du paquet n'est sans trace. **Le paquet ajoute donc 20 écarts, comme prévu.**
+- `prevol-controles` : **VERT** (526 s) sur `c918cc9511`. Les 7 morceaux sont verts sur le même code (`61e3be1ebe37`), chacun joué une seule fois, tampons relus par la fonction de la porte. **Pré-vol vert.**
+- CI complète lancée sur `c918cc9511` : passage **1248** (`ci.yml`, à la main, puis `ci-attente.sh`, comme le dit la fiche ; pas `--large`, qui relancerait seul les jobs rouges).

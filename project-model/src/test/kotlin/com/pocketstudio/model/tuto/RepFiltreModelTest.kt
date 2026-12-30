@@ -72,7 +72,7 @@ class RepFiltreModelTest {
             val q = pressed(p, s, t)
             assertEquals("$what: the Drop is in the song", 1, bars(q, "Drop").size)
             val (from, count) = bars(q, "Drop").single()
-            assertTrue("$what: the curve ticks", TutoChecks.done(s, drawn(q, from, count, wave = true), t, null))
+            assertTrue("$what: the curve ticks", TutoChecks.done(s, drawn(q, from, if (q.song.size == 1) GRAPH else count, wave = true), t, null))
         }
     }
 

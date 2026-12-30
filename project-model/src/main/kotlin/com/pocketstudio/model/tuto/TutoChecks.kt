@@ -1726,7 +1726,7 @@ object TutoChecks {
      */
     internal fun curveDrawn(p: Project, role: String, label: String, shape: String): Boolean {
         val part = sceneLabelled(p, label)
-        val spans = (spansOf(p, label) + passesOf(p, label)).distinct()
+        val spans = (spansOf(p, label) + passesOf(p, label) + drawnSpans(p, label)).distinct()
         fun ok(points: List<Float?>): Boolean = shaped(points.filterNotNull(), shape)
         return p.automation.any { l ->
             cutoffOf(p, l.target, role) && when (l.mode) {
@@ -1795,13 +1795,25 @@ object TutoChecks {
     }
 
     /**
+     * [passesOf] as the song's graph shows them: it is [GRAPH_BARS] long at least, so the last part of a shorter song
+     * goes to its end (a part of two bars alone in the song: the curve drawn over the whole graph is the part's).
+     */
+    private fun drawnSpans(p: Project, label: String): List<Pair<Int, Int>> {
+        val end = runs(p).sumOf { it.bars }
+        return passesOf(p, label).map { (at, bars) -> if (at + bars == end && end < GRAPH_BARS) at to GRAPH_BARS - at else at to bars }
+    }
+
+    /** The bars the song's graph shows at least (AutomationCard). */
+    private const val GRAPH_BARS = 8
+
+    /**
      * Lot REP-FILTRE: the bars (1 is the song's first) of [step]'s part where its curve is to be drawn, while a curve over
      * the song on the right cutoff is elsewhere: it leaves the part's bars, or covers only a piece of them. Null when no
      * such curve is drawn, when it is where it should be (its shape is then what is wrong), or when the step is done.
      */
     fun curveAway(step: TutoStep, p: Project, target: TutoTarget): IntRange? {
         if (!drawsOnSong(step) || done(step, p, target)) return null
-        val passes = passesOf(p, TutoKind.of(step.check).workPart(step, p) ?: return null)
+        val passes = drawnSpans(p, TutoKind.of(step.check).workPart(step, p) ?: return null)
         val (at, bars) = passes.firstOrNull() ?: return null
         val points = p.automation.filter { it.mode == AutomationLane.SONG && cutoffOf(p, it.target, step.target.ifEmpty { "pad" }) }.flatMap { l ->
             val k = l.pointsPerBar(p.beatsPerBar).coerceAtLeast(1)
@@ -1827,13 +1839,13 @@ object TutoChecks {
     /** Whether the part [label] is made and plays nowhere in the song. */
     internal fun outOfSong(p: Project, label: String): Boolean = sceneLabelled(p, label) >= 0 && spansOf(p, label).isEmpty() && p.song.size < SongPart.MAX_PARTS
 
-    /** [p] with its part [label] in the song: where the course's order puts it ([placed]), else at its end (an empty song: alone in it). */
+    /** [p] with its part [label] in the song: where the course's order puts it ([placed]), else at its end. */
     internal fun inSong(p: Project, label: String, target: TutoTarget): Project {
         if (!outOfSong(p, label)) return p
         val scene = sceneLabelled(p, label)
         val q = placed(p, label, target).takeUnless { outOfSong(it, label) } ?: run {
-            val bars = courseOrder(label, target)?.first { labelIs(label, it.first) }?.second?.takeIf { it > 0 } ?: 8
-            p.copy(song = p.song + SongPart(scene, 1, bars = bars))
+            // As « + Drop » adds it: one pass, « Une fois de plus » makes it longer.
+            p.copy(song = p.song + SongPart(scene, 1))
         }
         // The curves already drawn over the song stay on their own parts: the new part takes none of them.
         var old = 0

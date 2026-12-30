@@ -17,6 +17,9 @@ import androidx.compose.ui.text.TextLayoutResult
 import com.pocketstudio.app.nav.AppHarness
 import com.pocketstudio.app.nav.appViewModelsOfThisTest
 import com.pocketstudio.app.nav.songWithTracks
+import com.pocketstudio.app.record.NoteTakeUi
+import com.pocketstudio.app.record.TakePhase
+import com.pocketstudio.app.record.TakeSource
 import com.pocketstudio.app.remix.SongInfo
 import com.pocketstudio.app.remix.StemSet
 import com.pocketstudio.app.remix.StemStore
@@ -143,6 +146,33 @@ class RepRestesEcransNoticeBarsTest {
     @Test fun theTemposUndoStaysTouchableAt130() { voicePage(1.3f); tempoIsSet(); tempoIsUndone() }
     @Test fun theTemposUndoStaysTouchableAt150() { voicePage(1.5f); tempoIsSet(); tempoIsUndone() }
     @Test fun theTemposUndoStaysTouchableAt200() { voicePage(2f); tempoIsSet(); tempoIsUndone() }
+
+    /** Notes taken on another page, whose choice (« Garder », « Refaire ») waits under the bar on the voice's page. */
+    @Test
+    fun theTakesChoiceStaysTouchableAt200() {
+        voicePage(2f)
+        h.vm._noteTake.value = NoteTakeUi(TakeSource.ACID, TakePhase.DONE, notes = 4)
+        compose.waitForIdle()
+        isFree("take_done")
+    }
+
+    /** The take still runs as the voice's page opens: « Arrêter » stays under the finger. */
+    @Test
+    fun theRunningTakesStopStaysTouchableAt200() {
+        voicePage(2f)
+        h.vm._noteTake.value = NoteTakeUi(TakeSource.ACID, TakePhase.RECORDING, notes = 4)
+        compose.waitForIdle()
+        isFree("record_running")
+        isFree("record_stop")
+    }
+
+    @Test
+    fun theEmptyTakeStaysReadAt200() {
+        voicePage(2f)
+        h.vm._takeEmpty.value = true
+        compose.waitForIdle()
+        isFree("take_empty")
+    }
 
     private fun tempoIsUndone() {
         isFree("tempo_banner")

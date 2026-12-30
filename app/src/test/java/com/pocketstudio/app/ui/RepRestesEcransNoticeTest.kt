@@ -98,6 +98,10 @@ class RepRestesEcransNoticeTest {
     @Test fun fullAt200InGerman() = recordIsReached(false, 2f, Lang.DE)
     @Test fun fullAt200InDutch() = recordIsReached(false, 2f, Lang.NL)
 
+    /** The phone's biggest letters, the interface's size untouched. */
+    @Test fun simpleAt200WithTheUsualInterface() = recordIsReached(true, 2f, Lang.FR, 1f)
+    @Test fun fullAt200WithTheUsualInterface() = recordIsReached(false, 2f, Lang.FR, 1f)
+
     /** At the usual size nothing changes: the card stays at the thumb, under the page, which gives it its room. */
     @Test fun atTheUsualSizeInSimpleTheCardStaysAtTheThumb() = cardStaysAtTheThumb(simple = true)
 

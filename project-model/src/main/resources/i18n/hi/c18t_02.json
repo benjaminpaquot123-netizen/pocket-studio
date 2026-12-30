@@ -1,6 +1,0 @@
-{
-  "La boucle est pleine (%s) : efface des notes pour en ajouter.": "लूप भर गया है (%s): नए नोट जोड़ने के लिए कुछ नोट मिटाओ।",
-  "Mesure %1$d : copiée dans la mesure %2$d.": "बार %1$d, बार %2$d में कॉपी हुआ।",
-  "Mesure %1$d : elle était remplie, elle est remplacée par la mesure %2$d.": "बार %1$d भरा था: उसकी जगह बार %2$d आ गया।",
-  "Mesures %1$d et %2$d : déjà pareilles, rien n'a changé.": "बार %1$d और %2$d पहले से एक जैसे हैं: कुछ नहीं बदला।"
-}

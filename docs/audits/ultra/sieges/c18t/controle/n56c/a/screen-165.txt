@@ -1,9 +1,0 @@
-Écran 165 (588x1278)
-texte « C'est prêt » @ 121,477
-texte « Mon-morceau-club-20261224-193402.m4a, une copie est aussi dans Musique › BenStudio. » @ 294,555
-texte « −9,9 LUFS intégrés · crête −2,0 dBTP » @ 204,604
-texte « M4A, 48 kHz, 256 kb/s · 2 min 57 s » @ 195,637
-texte « Cible : Club · −8 LUFS » @ 137,670
-texte « Écart avec la cible : −1,9 LU. » @ 165,703
-texte « Voir mes fichiers » @ 347,789
-texte « OK » @ 508,789

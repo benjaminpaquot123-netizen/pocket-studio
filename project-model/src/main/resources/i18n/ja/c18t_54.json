@@ -1,1 +1,6 @@
-{}
+{
+  "La note d'origine du son passe à %s, pour suivre tes notes.": "ノートに合わせて、音の元の音程が %s になりました。",
+  "La prise commence dans %d…": "録音開始まで %d…",
+  "Pas en rythme ? Décale la prise": "リズムがずれている？テイクをずらす",
+  "Ta prise est sur le pad %d.": "テイクはパッド %d にあります。"
+}

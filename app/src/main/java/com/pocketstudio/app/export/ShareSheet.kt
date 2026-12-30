@@ -11,6 +11,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.gestures.scrollable
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -76,6 +79,9 @@ import com.pocketstudio.app.mixer.StripInfo
 import com.pocketstudio.app.rhythm.ExportFormat
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.rhythm.SharedName
+import com.pocketstudio.app.rhythm.renameForSharing
+import com.pocketstudio.app.rhythm.shareNotStartedGivesBack
+import com.pocketstudio.app.rhythm.sharingNow
 import com.pocketstudio.app.rhythm.stripSounds
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.DefaultNames
@@ -367,10 +373,13 @@ data class ShareSheetUi(
  */
 internal fun shareShortLine(lufs: Double?, targetLufs: Double?, lossDb: Double?, wholeSong: Boolean): String? {
     if (targetLufs == null || lossDb == null) return null
-    if (wholeSong) return TargetReach.short(targetLufs, lufs, null, lossDb)?.let { TargetReach.words(it, targetLufs) + " " + TargetReach.why() }
+    if (wholeSong) return TargetReach.short(targetLufs, lufs, null, lossDb)?.let { TargetReach.words(it, targetLufs) + " " + whyAndWhatToDo() }
     // The Drop's target: at the Drop's cap (as [TargetReach.short] reads it, 0.5 LU from it), the Drop stays under.
-    return TargetReach.why().takeIf { lossDb >= TargetReach.CAP_DROP - 0.5 }
+    return whyAndWhatToDo().takeIf { lossDb >= TargetReach.CAP_DROP - 0.5 }
 }
+
+/** Lot P-03, V2-198: under the target, the reason and what to do; no file made yet, none to make again. */
+private fun whyAndWhatToDo(): String = TargetReach.why() + " " + tr("Pour t'en approcher : baisse un peu les graves.")
 
 /**
  * Lot 6, U2: what the file of [p] aims at (its one loudness target), in LUFS; null without a target. Lot CAPTURES-SUITE,
@@ -460,6 +469,7 @@ fun ShareSheetContent(
     Column(
         Modifier.fillMaxWidth().then(if (page) (if (room.hasBoundedHeight) Modifier.fillMaxHeight() else Modifier) else Modifier.navigationBarsPadding())
             .testTag("share_sheet")
+            .then(if (page) Modifier else Modifier.staysWhileScrollingBack(scroll))
             // V1-065, V1-091: a slide on the footer, or on the empty room under it, scrolls the page too.
             .scrollable(scroll, androidx.compose.foundation.gestures.Orientation.Vertical, reverseDirection = true),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -636,8 +646,11 @@ fun ShareSheetContent(
                     var details by rememberSaveable { mutableStateOf(false) }
                     // Tour 6, control seat Ac-3 (screen 45): beside a sentence on two lines, « détails ? » read in its middle
                     // (« comme la musique de détails ? club »): the sentence whole, then « détails » and its « ? » under it.
+                    // V2-199: a file not made yet has no volume of its own: the figure is the one aimed at, and says so.
+                    val figure = String.format(com.pocketstudio.model.i18n.I18n.lang.locale, "%.1f", lufs).replace('-', '−')
+                    val words = shareLevelWords(lufs, ui.exportLufs?.let { ui.target?.choice })
                     Text(
-                        shareSigned(tr("Volume : %s, %s", String.format(com.pocketstudio.model.i18n.I18n.lang.locale, "%.1f", lufs).replace('-', '−'), shareLevelWords(lufs, ui.exportLufs?.let { ui.target?.choice }))),
+                        shareSigned(if (ui.exportLufs != null) tr("Volume visé : %1\$s, %2\$s", figure, words) else tr("Volume : %s, %s", figure, words)),
                         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.fillMaxWidth().testTag("share_loudness"),
                     )
                     // T17-82: without a volume aimed at, the figure is what was heard since ▶, not the file's: it says so.
@@ -818,6 +831,33 @@ fun ShareSheetContent(
     }
     }
     }
+}
+
+/**
+ * Lot P-03, V1-170: a slide that began in a scrolled list only brings the list back to its top. What is left of it went to
+ * the bottom sheet, which slid away and closed. From the top of the list, a slide down still closes the sheet.
+ */
+@Composable
+private fun Modifier.staysWhileScrollingBack(scroll: androidx.compose.foundation.ScrollState): Modifier {
+    val keep = remember(scroll) {
+        object : androidx.compose.ui.input.nestedscroll.NestedScrollConnection {
+            var scrolledBack = false
+            override fun onPostScroll(
+                consumed: androidx.compose.ui.geometry.Offset, available: androidx.compose.ui.geometry.Offset,
+                source: androidx.compose.ui.input.nestedscroll.NestedScrollSource,
+            ) = if (scrolledBack && available.y > 0f) available.copy(x = 0f) else androidx.compose.ui.geometry.Offset.Zero
+            override suspend fun onPostFling(
+                consumed: androidx.compose.ui.unit.Velocity, available: androidx.compose.ui.unit.Velocity,
+            ) = if (scrolledBack && available.y > 0f) available.copy(x = 0f) else androidx.compose.ui.unit.Velocity.Zero
+        }
+    }
+    return pointerInput(keep) {
+        awaitEachGesture {
+            // Seen before the list and the sheet, and never consumed: each new finger down says where the list was.
+            awaitFirstDown(requireUnconsumed = false, pass = androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+            keep.scrolledBack = scroll.value > 0
+        }
+    }.nestedScroll(keep)
 }
 
 /**
@@ -1243,15 +1283,16 @@ fun ShareSheetRoute(
             renameProject = { renameChoice = it },
             setFormat = { picked = it; prefs.choose(it) },
             share = {
-                if (export.running || ExportRun.state.value != null) {
+                if (rhythmVm.sharingNow() || ExportRun.state.value != null) {
                     Toast.makeText(context, tr("Un partage est déjà en cours : attends qu'il finisse."), Toast.LENGTH_SHORT).show()
                 } else {
                     val clean = name.trim()
-                    if (renameOn && shareRenamesProject(project.name, clean)) rhythmVm.renameProject(clean)
+                    if (renameOn && shareRenamesProject(project.name, clean)) rhythmVm.renameForSharing(clean)
                     rhythmVm.shareKept.typed = typed
                     edited = null
                     if (!page) close()
                     rhythmVm.shareSong(format, title = clean)
+                    rhythmVm.shareNotStartedGivesBack()
                 }
             },
             listen = { if (project.song.isNotEmpty()) rhythmVm.toggleSong() else rhythmVm.togglePlay() },

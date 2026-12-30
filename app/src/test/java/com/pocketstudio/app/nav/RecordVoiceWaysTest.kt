@@ -51,6 +51,8 @@ class RecordVoiceWaysTest {
         assertTrue("the ● asks what to record on Rythme too", exists("record_choice"))
         // The pads are the first choice here, one touch more than before.
         tap("record_choice_mic")
+        // V1-079: « Je touche Micro : je choisis d'abord l'endroit du morceau, puis je lance l'enregistrement. »
+        tap("record_place_go")
         assertTrue(exists("audio_tracks"))
         assertEquals(1, h.vm.project.value.audioTracks.size)
     }

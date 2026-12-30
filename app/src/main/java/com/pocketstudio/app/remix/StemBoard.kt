@@ -22,8 +22,16 @@ data class StemSelection(
     val endFrame: Long,
     val fadeInMs: Int = DEFAULT_FADE_IN_MS,
     val fadeOutMs: Int = DEFAULT_FADE_OUT_MS,
+    /** C18-remix-35: the workshop piece meant (its id), "" when none is: a duplicated piece has the bounds of the first. */
+    val piece: String = "",
 ) {
     val frames: Long get() = (endFrame - startFrame).coerceAtLeast(0)
+
+    /** The same stretch sounds the same whichever piece it was taken from: [piece] only tells twins apart. */
+    override fun equals(other: Any?): Boolean = other is StemSelection && setId == other.setId && stem == other.stem &&
+        startFrame == other.startFrame && endFrame == other.endFrame && fadeInMs == other.fadeInMs && fadeOutMs == other.fadeOutMs
+
+    override fun hashCode(): Int = listOf(setId, stem, startFrame, endFrame, fadeInMs, fadeOutMs).hashCode()
 
     companion object {
         /** Short enough not to soften an attack, long enough not to click. */

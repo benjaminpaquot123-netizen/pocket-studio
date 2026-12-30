@@ -1,1 +1,17 @@
-{}
+{
+  "Ses crêtes sont déjà trop hautes pour monter jusqu'à la cible.": "Tepeleri hedefe kadar yükseltmek için zaten fazla yüksek.",
+  "Pour t'en approcher : baisse un peu les graves, puis refais le fichier.": "Yaklaşmak için: basları biraz kıs, sonra dosyayı yeniden oluştur.",
+  "Le M4A est un peu baissé pour ne pas grésiller : choisis WAV pour t'approcher de la cible.": "M4A cızırdamasın diye biraz kısılır: hedefe yaklaşmak için WAV seç.",
+  "Le mix est trop doux pour atteindre la cible : monte le volume général, puis refais le fichier.": "Miks hedefe ulaşmak için fazla kısık: genel sesi aç, sonra dosyayı yeniden oluştur.",
+  "Volume visé : %1$s, %2$s": "Hedef ses yüksekliği: %1$s, %2$s",
+  "Après la dernière mesure, le fichier laisse le son s'éteindre : 10 s de plus au maximum.": "Son ölçüden sonra dosya sesin sönmesine izin verir: en fazla 10 sn daha.",
+  "Le fondu baisse le son à la fin : la boucle ne s'enchaînera pas. Pour qu'elle tourne, choisis « Aucun ».": "Fade sonda sesi kısar: loop kesintisiz dönmez. Dönmesi için “Hiçbiri” seç.",
+  "Piste par piste, il n'y a pas de fondu de fin.": "Kanal kanal dosyalarda çıkış fade'i yoktur.",
+  "Le rapport mesure le morceau entier : il n'y en a pas piste par piste.": "Rapor parçanın tamamını ölçer: kanal kanal rapor yoktur.",
+  "Créer le fichier des mesures %1$d à %2$d": "%1$d ile %2$d arasındaki ölçülerin dosyasını oluştur",
+  "Créer le fichier de la mesure %d": "%d. ölçünün dosyasını oluştur",
+  "Créer le fichier de la partie %d": "%d. bölümün dosyasını oluştur",
+  "Un appel ou une autre appli utilise le son : réessaie après.": "Bir arama ya da başka bir uygulama sesi kullanıyor: sonra yeniden dene.",
+  "Ce fichier n'est plus sur le téléphone.": "Bu dosya artık telefonda değil.",
+  "Pour t'en approcher : baisse un peu les graves.": "Yaklaşmak için: basları biraz kıs."
+}

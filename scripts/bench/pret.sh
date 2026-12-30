@@ -7,7 +7,7 @@
 #
 # <base> is the integration commit the lot left from (its merge base with HEAD is used). In order:
 #   1. the level of the lot, from its diff: 1 texts only; 2 a .kt of src/main (or any other code); 3 a regex, the shell
-#      (AppRoot, MainActivity), the save, the engine or the tuto's mechanics;
+#      (AppRoot and its files, MainActivity), the save, the engine or the tuto's mechanics;
 #   2. the RED proved: the tests the lot adds or changes are played on the parent (the base, with only the lot's test
 #      files on top); they must fail (a test that compiles and passes there proves nothing);
 #   3. the lot's tests on HEAD: green;
@@ -66,7 +66,7 @@ level=1; why="textes seuls"
 while IFS= read -r f; do
   [ -n "$f" ] || continue
   is_test "$f" && continue
-  if grep -qE '^engine/|/(AppRoot|MainActivity)\.kt$|/tuto/[^/]*\.kt$|(Storage|Save|Autosave|Serializer|ProjectIo)[^/]*\.kt$' <<< "$f"; then
+  if grep -qE '^engine/|/(AppRoot[A-Za-z]*|MainActivity)\.kt$|/tuto/[^/]*\.kt$|(Storage|Save|Autosave|Serializer|ProjectIo)[^/]*\.kt$' <<< "$f"; then
     level=3; why="$f"; break
   fi
   if ! is_text "$f" && [ "$level" -lt 2 ]; then level=2; why="$f"; fi

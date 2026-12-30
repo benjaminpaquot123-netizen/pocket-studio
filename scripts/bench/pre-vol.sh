@@ -100,6 +100,40 @@ since_review() { # <commit read> <branch> <head>
   if [ -z "$new" ]; then git rev-parse "$1^{commit}"; else joined $new || git merge-base "$2" "$3"; fi
 }
 
+# (The portal's « replayed » and « set_right », same rules.)
+# The commit read, with the integration's commits the team merged in since replayed on it in memory: the branch as it would
+# be had the team written nothing after its review. Fails (then the reading file by file alone decides) when a merge
+# does not replay without a conflict, or brings what the integration does not hold.
+replayed() { # <commit read> <branch> <head>
+  local one at commit parents
+  one="$(git rev-parse "$1^{commit}")" || return 1
+  at="$one"
+  for commit in $(git rev-list --first-parent --reverse "$one..$2"); do
+    parents="$(git show -s --format=%P "$commit")"
+    [ "${parents%% *}" = "$at" ] || return 1
+    at="$commit"
+    [ "$parents" != "${parents#* }" ] || continue # the team's own commit: what it wrote is not replayed, so it shows
+    parents="${parents#* }"
+    [ "$parents" = "${parents#* }" ] && git merge-base --is-ancestor "$parents" "$3" || return 1
+    git merge-tree --write-tree "$one" "$parents" > /dev/null 2>&1 || return 1
+    one="$(joined "$one" "$parents")" || return 1
+  done
+  printf '%s\n' "$one"
+}
+# The files said changed by the reading file by file, set right by the replay: one the branch holds as the replay gives it
+# was not written by the team; one where a merge put the team's own change (a file the integration renamed) and that is not
+# as the merge gave it was.
+set_right() { # <commit read> <branch> <replay> <integration as merged since> <file said changed>…
+  local read="$1" branch="$2" replay="$3" since="$4" f
+  shift 4
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    if grep -qxF -- "$f" <<< "$(printf '%s\n' "$@")" \
+      || { git cat-file -e "$replay:$f" 2> /dev/null && ! git cat-file -e "$read:$f" 2> /dev/null \
+        && [ "$(git ls-tree "$replay" -- "$f")" != "$(git ls-tree "$since" -- "$f")" ]; }; then printf ' %s' "$f"; fi
+  done <<< "$(git -c core.quotePath=false diff --no-renames --name-only "$replay" "$branch")"
+}
+
 # The files to look at after a review: what differs between the commit read and the branch, and what the integration
 # brought since (from the commit read to <base>, the integration as the team merged it since) and that is not in the
 # branch as the integration has it: a file dropped or put back during that merge is not in the first list. One the team had
@@ -388,14 +422,16 @@ for zone in "$@"; do
     if [ -z "$read_sha" ] || ! git cat-file -e "$read_sha^{commit}" 2>/dev/null; then
       bad "la relecture ne nomme pas le commit qu'elle a lu (ligne « relu : <sha> »${read_sha:+ ; « $read_sha » est inconnu ici})" "ajouter « relu : <sha du commit relu> » dans $review"
     else
-      after=""
+      said=()
       with_head="$(common_base "$read_sha" "$head")" || with_head=""
       since="$(since_review "$read_sha" "$branch" "$head")" || since="$base"
       with_base="$(common_base "$read_sha" "$since")" || with_base=""
       while IFS= read -r f; do
-        [ -n "$f" ] && ! came_by_merge "$f" "$read_sha" "$since" "$branch" "$with_head" "$with_base" && after="$after $f"
+        [ -n "$f" ] && ! came_by_merge "$f" "$read_sha" "$since" "$branch" "$with_head" "$with_base" && said+=("$f")
       done < <(after_review "$read_sha" "$since" "$branch" | grep -vxF "$review" || true)
-      if [ -z "$after" ]; then
+      after=" ${said[*]-}"
+      if replay="$(replayed "$read_sha" "$branch" "$head")"; then after="$(set_right "$read_sha" "$branch" "$replay" "$since" "${said[@]}")"; fi
+      if [ -z "${after# }" ]; then
         ok "relecture commitée, « relu : $(git rev-parse --short "$read_sha") », rien n'a changé depuis"
       else
         bad "changé après la relecture ($(git rev-parse --short "$read_sha")) :$after" \
@@ -595,8 +631,21 @@ for zone in "$@"; do
     head="$(GIT_AUTHOR_NAME=pre-vol GIT_AUTHOR_EMAIL=pre-vol@localhost GIT_COMMITTER_NAME=pre-vol GIT_COMMITTER_EMAIL=pre-vol@localhost \
       git commit-tree "$tree" -p "$head" -p "$branch" -m "pre-vol: $zone (in memory)")"
   fi
-  # What was open already holds the integration and this zone: the next one is tried on it, as before.
-  if [ -n "$held" ] && git merge-base --is-ancestor "$real" "$held"; then head="$held"; fi
+  # The next one is tried on all of what was open, as before, brought up to the integration when it was behind it: a lot
+  # tried earlier, or held by the batch open here, is never forgotten.
+  if [ -n "$held" ]; then
+    head="$held"
+    if ! git merge-base --is-ancestor "$real" "$held"; then
+      rc=0
+      clash="$(dry_merge "$held" "$real")" || rc=$?
+      if [ "$rc" -eq 0 ]; then
+        head="$(joined "$held" "$real")" || head="$held"
+      else
+        bad "ce qui est ouvert ici ne se fusionne pas avec l'intégration ($integration, ${real:0:7}) : $(printf '%s\n' "$clash" | sed 1d | tr '\n' ' ')" \
+          "fusionner $integration ici et régler le conflit, puis relancer : la suite est comparée à ce qui est ouvert, sans l'intégration"
+      fi
+    fi
+  fi
 done
 # Repeated-failure alarm (Benjamin, 2026-11-02 and 2026-11-14): a chantier failing twice, or a defect coming back.
 while IFS= read -r line; do

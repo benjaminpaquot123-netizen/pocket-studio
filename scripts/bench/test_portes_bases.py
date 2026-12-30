@@ -165,6 +165,24 @@ class SinceTheReview(Doors):
         for rel in (CLASH, "app/a.kt"):
             self.expect(self.relay, self.drop(rel), [rel])
 
+        def inside_the_merge():
+            self.write("app/mien.kt", "glissé dans la fusion\n")
+            self.git("add", "app/mien.kt")
+            self.git("commit", "-q", "--amend", "--no-edit")
+        self.expect(self.relay, inside_the_merge, ["app/mien.kt"])
+
+    def test_a_merge_the_integration_does_not_hold_is_said(self):
+        def act():
+            self.git("checkout", "-q", "-b", "eq/tour-9-inconnu", "eq/tour-9-a")
+            self.write("app/a.kt", "a jamais entré\n")
+            self.commit("never entered")
+            self.git("checkout", "-q", LOT)
+            self.merge("eq/tour-9-inconnu")
+        self.relay(act)
+        for script, changed in self.said(os.environ["PATH"]):
+            with self.subTest(script=script):
+                self.assertIn("app/a.kt", changed)
+
     def renamed(self, after=None):
         """The integration renames a file the lot had changed; git merges it cleanly after the review."""
         self.start()
@@ -186,7 +204,7 @@ class SinceTheReview(Doors):
         def act():
             self.write("deplace.txt", clash("4"))
             self.commit("the reviewed line undone")
-        self.expect(self.renamed, act, ["conflit.txt", "deplace.txt"])
+        self.expect(self.renamed, act, ["deplace.txt"])
 
     def drop(self, rel):
         def act():

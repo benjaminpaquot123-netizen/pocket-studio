@@ -1820,7 +1820,8 @@ object TutoChecks {
             l.songValues.indices.filter { l.songValues[it] != null }.map { it / k }
         }
         if (points.isEmpty()) return null
-        val inPlace = passes.any { (from, n) -> points.all { it in from..from + n } && points.count { it < from + n } >= n * 3 / 4 }
+        // REP-TUTO-6: the bars, not the points (at « 1 point par temps » a fifth of the part passed for three quarters).
+        val inPlace = passes.any { (from, n) -> points.all { it in from..from + n } && points.filter { it < from + n }.distinct().size * 4 >= n * 3 }
         return if (inPlace) null else at + 1..at + bars
     }
 

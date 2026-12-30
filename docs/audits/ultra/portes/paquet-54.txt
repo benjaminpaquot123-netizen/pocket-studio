@@ -2,3 +2,5 @@
 paquet: eq/paquet-54
 depart: b9053eab6f54a0040fcef2dad243f93a664afcba
 zone: rep banc-bases 8f1cd458daa7b2b3e0cfabf3f84c08fdfb979d85
+correction: 289ff28a39812a5c16ce6880696d9468468c22c6 scripts/bench/test_release_demandee.sh seul, demandé par le chef, relu 0/0, voir rep-release-demandee-relecture.md
+correction: 922487e4e67cb46707080ca7e2cb9dcc1f3f2c11 deux classes à 200 % ajoutées à garde-classes.txt, demandées par la fiche du paquet (point 4)

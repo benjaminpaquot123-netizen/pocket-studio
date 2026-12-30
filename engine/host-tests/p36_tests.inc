@@ -198,6 +198,14 @@ void testTapeStopLetGoIsNeverLouder() {
     CHECK(worst < 1.02f);
 }
 
+/** What the engine does in every block before its steps (an engine from before has nothing to do there). */
+template <typename Notes, typename Clock>
+void beforeSteps(Notes& notes, Clock& clock) {
+    if constexpr (requires { notes.onOddStepWaiting(clock.toGrid(), clock.samplesPerStep()); }) {
+        if (clock.oddStepWaits()) notes.onOddStepWaiting(clock.toGrid(), clock.samplesPerStep());
+    }
+}
+
 /**
  * Two notes that touch on step [meets], swung, and the tempo moving at frame [at]: how far the first one's end is
  * from the second one's start, in frames (> 0: they overlap, < 0: a hole).
@@ -222,6 +230,7 @@ int64_t touchGap(int meets, int at, double from, double to, double swing) {
     sequencer.start(0);
     for (int frame = 0; frame < 6 * kRate && (heard.off < 0 || heard.on < 0); frame += kBlock) {
         if (frame == at) sequencer.setTempo(to);
+        beforeSteps(*notes, sequencer);
         sequencer.advance(kBlock, [&](int offset, int step) { notes->onStep(offset, step, sequencer.samplesPerStep(), sequencer.swing()); });
         heard.frame = frame;
         notes->advance(kBlock, heard);
@@ -249,6 +258,51 @@ void testTouchingNotesStayTogetherWhenASwungTempoMoves() {
                 static_cast<double>(-hole) / 48.0, bad, all);
             CHECK(bad == 0);
         }
+    }
+}
+
+/**
+ * S-19-3, in the whole engine: the tempo moves while a swung step waits. Its note starts late by the swing of the
+ * tempo of the moment, and the note that ends there ends with it.
+ */
+void testSwungStepThatWaitsMovesWithTheTempoAndTheNoteEndingOnIt() {
+    constexpr int kStep = ps::NoteTrack::kTicksPerStep, kBlock = 64;
+    // The first (or, for the end of a sound, the last) frame heard of one note, the tempo moving on the way.
+    const auto edge = [](int32_t note, bool end, const std::vector<std::pair<int, float>>& moves) {
+        ps::Engine engine(kRate);
+        softTone(engine);
+        engine.post({C::SetTempo, 120.0f});
+        engine.post({C::SetSwing, 0.3f});
+        engine.post({C::SetSynthSteps, 0.0f, 16});
+        engine.post({C::SetSynthNote, 0.9f, 0, note});
+        engine.post({C::SetSynthNoteCount, 0.0f, 1});
+        engine.post({C::SetTransport, 1.0f, 0});
+        int found = -1;
+        for (int frame = 0; frame < 32000; frame += kBlock) {
+            for (const auto& [at, bpm] : moves) if (at == frame) engine.post({C::SetTempo, bpm});
+            const auto out = renderOut(engine, kBlock, kBlock);
+            for (int i = 0; i < kBlock; ++i) {
+                if (std::fabs(out[static_cast<size_t>(i) * 2]) > 1e-3f && (end || found < 0)) found = frame + i;
+            }
+        }
+        return found;
+    };
+    // Step 3 is due at 18000 + 0.3 of a step: 6000 frames at 120 BPM, 12000 at 60, 3000 at 240.
+    const std::tuple<const char*, std::vector<std::pair<int, float>>, int> all[] = {
+        {"120", {}, 19800}, {"120 to 60", {{14400, 60.0f}}, 21600}, {"120 to 240", {{14400, 240.0f}}, 18900},
+        {"120 to 60 and back", {{14400, 60.0f}, {17024, 120.0f}}, 19800}};
+    const int32_t first = ps::NoteTrack::pack(0, 3 * kStep, 57), second = ps::NoteTrack::pack(3 * kStep, 2 * kStep, 57);
+    int startLate = 0, endLate = 0;  // what the output and the sound's own ramps add, the tempo still
+    for (const auto& [name, moves, due] : all) {
+        const int start = edge(second, false, moves), end = edge(first, true, moves);
+        if (moves.empty()) {
+            startLate = start - due;
+            endLate = end - due;
+        }
+        std::printf("  %s BPM: the second note starts %.1f ms off, the first one ends %.1f ms off\n", name, (start - due - startLate) / 48.0,
+            (end - due - endLate) / 48.0);
+        CHECK(std::abs(start - due - startLate) < 48);
+        CHECK(std::abs(end - due - endLate) < 120);  // a sound dies out over a period of its wave
     }
 }
 
@@ -470,6 +524,7 @@ void testBrakesTooCloseToEachOtherDoNotClick() {
     {"p36_throw_goes_on_over_stop_and_a_count_in", p36::testThrowGoesOnOverStopAndACountIn}, \
     {"p36_tape_stop_let_go_is_never_louder", p36::testTapeStopLetGoIsNeverLouder}, \
     {"p36_touching_notes_stay_together_when_a_swung_tempo_moves", p36::testTouchingNotesStayTogetherWhenASwungTempoMoves}, \
+    {"p36_swung_step_that_waits_moves_with_the_tempo_and_the_note_ending_on_it", p36::testSwungStepThatWaitsMovesWithTheTempoAndTheNoteEndingOnIt}, \
     {"p36_song_on_an_odd_step_swings_with_the_beat", p36::testSongOnAnOddStepSwingsWithTheBeat}, \
     {"p36_song_comes_in_on_time_with_its_copy_just_before", p36::testSongComesInOnTimeWithItsCopyJustBefore}, \
     {"p36_song_comes_in_on_time_after_a_tempo_moved_in_the_count_in", p36::testSongComesInOnTimeAfterATempoMovedInTheCountIn}, \

@@ -24,6 +24,7 @@ Fiche : `docs/lots/REP-BANC-BASES.md`. Branche : `eq/rep-banc-bases`. Rien n'est
 - Lot du tuto bâti sur un autre sans toucher lui-même au tuto : le siège du lot du dessous est accepté pour lui (tuto identique). C'était déjà le cas des lots t18, ça l'est maintenant des lots p.
 - Un lot déjà dans un paquet où son conflit a été réglé à la main est dit RECALÉ : il est comparé à l'intégration, où ce conflit existe toujours.
 - Trois gardes du rejeu n'ont pas de test à elles (premier parent, fusion à plus de deux parents, fusion en conflit) : retirées une à une, les tests restent verts. Elles ne font que renvoyer à l'ancienne lecture.
+- `test_portes_bases.py` (29 tests) joue ses cas à quatre côte à côte : 60 s au lieu de 190. Il est dans la partie 1 des contrôles rapides, la plus courte ; mesuré ici, les deux parties en même temps : 330 s et 287 s, sous les 8 minutes.
 - La date fixe des commits faits en mémoire n'a pas de test à elle : retirée, les tests restent verts (le rejeu suffit). Gardée pour l'ancienne lecture.
 
 ## Règle proposée (à écrire par le chef)

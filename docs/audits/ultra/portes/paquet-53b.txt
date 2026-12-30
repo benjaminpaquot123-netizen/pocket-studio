@@ -440,3 +440,10 @@ filtre: rep etage-1 *L22PadLiveTempoTest
 filtre: rep etage-1 *C18t54CopyBarTest
 filtre: rep etage-1 *C18t91bFullClipTest
 filtre: rep etage-1 *T1804FullLoopSaidTest
+zone: rep etage-1b 6296be8525705404560a4a92916f3206e035da7c
+filtre: rep etage-1b *T1802NewNameTest
+filtre: rep etage-1b *C18t32RetourAssistantTest
+filtre: rep etage-1b *RepEtage1bRetourOuvertureTest
+filtre: rep etage-1b *C18t49QuitteViteTest
+filtre: rep etage-1b *Tour10CoquilleLaunchTest
+filtre: rep etage-1b *C18t24ProjetsTest

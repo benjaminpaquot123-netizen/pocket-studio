@@ -837,6 +837,32 @@ void testStripEmptiedInUseLetsItsEffectGoAtOnce() {
     CHECK(soon > settled * 0.8f);
 }
 
+/** S-37-1. The tremolo's shape under a curve or a finger: it bends on its way, no tick at each step. */
+void testTremoloShapeDoesNotTick() {
+    for (const bool curve : {true, false}) {
+        const auto engine = heldThroughEffect(ps::InsertSlot::TremoloFx);
+        const int slot = 2 * ps::Mixer::kInserts;
+        const auto shape = [](int i) { return static_cast<float>(i < 8 ? i : 16 - i) / 8.0f; };
+        engine->post({C::SetInsertParam, 0.0f, slot, 2});
+        if (curve) {
+            engine->post({C::SetAutomationTarget, 0.0f, 0, ps::Automation::pack(ps::Automation::InsertParam, 2, 0, 2)});
+            for (int i = 0; i < 16; ++i) engine->post({C::SetAutomationPoint, shape(i), 0, i});
+        }
+        engine->post({C::SynthNoteOn, 0.9f, 45});
+        renderOut(*engine, 2 * kRate);
+        if (curve) engine->post({C::SetTransport, 1.0f});
+        std::vector<float> out;
+        for (int i = 0; i < 16; ++i) {
+            if (!curve) engine->post({C::SetInsertParam, shape(i), slot, 2});
+            const auto part = renderOut(*engine, 6016);
+            out.insert(out.end(), part.begin(), part.end());
+        }
+        const double db = hiss(out);
+        std::printf("  tremolo, shape %s: %.1f dB of ticks\n", curve ? "curve " : "finger", db);
+        CHECK(db < -70.0);
+    }
+}
+
 }  // namespace p36
 
 #define PS_P36_TESTS \
@@ -861,4 +887,5 @@ void testStripEmptiedInUseLetsItsEffectGoAtOnce() {
     {"p36_tail_of_a_removed_layer_dies_away_softly", p36::testTailOfARemovedLayerDiesAwaySoftly}, \
     {"p36_track_given_back_at_once_plays_no_rest_of_its_note", p36::testTrackGivenBackAtOncePlaysNoRestOfItsNote}, \
     {"p36_strip_emptied_in_use_lets_its_effect_go_at_once", p36::testStripEmptiedInUseLetsItsEffectGoAtOnce}, \
+    {"p36_tremolo_shape_does_not_tick", p36::testTremoloShapeDoesNotTick}, \
 

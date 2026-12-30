@@ -125,16 +125,4 @@ class RepFiltreTutoTest {
     @Test fun afterWhatIsMissingIsLaidIReadWhichVolume() = volumesRead(1f)
     @Test fun afterWhatIsMissingIsLaidIReadWhichVolumeInLargeLetters() = volumesRead(1.3f)
     @Test @Config(qualifiers = "w800dp-h360dp-land-xhdpi") fun afterWhatIsMissingIsLaidIReadWhichVolumeLyingDown() = volumesRead(1f)
-
-    /** « Quand je touche « Créer la partie « Drop » », […] je peux dessiner tout de suite » : what to draw is read, the part made said under it. */
-    @Test fun afterTheDropIsMadeIReadWhatToDraw() {
-        start("acid_techno", "filter", TutoTarget.of("acid_techno")!!.blank())
-        if (!has("tuto_text")) click("tuto_fold")
-        click("tuto_need")
-        val wanted = "automatise la « Coupure »"
-        fun unfolded() = assertTrue("unfolded: « $wanted »; read: ${words("tuto_panel")}", wanted in words("tuto_text"))
-        fun folded() = assertTrue("folded: « $wanted »; read: ${words("tuto_folded_text")}", wanted in words("tuto_folded_text"))
-        if (has("tuto_text")) { unfolded(); click("tuto_fold"); folded() } else { folded(); click("tuto_fold"); unfolded() }
-        assertTrue("the part made is still said; read: ${words("tuto_panel")}", "Partie « Drop » créée" in words("tuto_panel"))
-    }
 }

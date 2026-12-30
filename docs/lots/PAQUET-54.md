@@ -106,6 +106,11 @@ T18-14 garde un moyen déjà avoué, `TutoController.kt:1175`.
 - Décision du chef : pas de décrochage. L'équipe de T18-17 répare dans `eq/t18-17` (elle fusionne la tête du paquet, remontée d'office limitée à la
   bibliothèque, les deux tests verts), puis la zone rentre par la même porte.
 
+### T18-17 réparé, rentré par la porte (`ad453ed423`, fiche `a5197792a4`)
+- Tête `1016dcc7bf` (relecture 0/0). Le retour d'office aux familles ne vaut plus que dans la bibliothèque (`backToFolders`).
+- **V1-104 : partiel.** La bibliothèque est traitée ; le choix de son du pad du Live reste (`ui/AppRootPadLivePick.kt`, lot suivant, pas réparé ici).
+- Les tampons du tableau ci-dessus sont périmés : les sept morceaux se rejouent sur cette tête.
+
 ## 8. Ce qui n'est pas vert
 `filtres` rouge (§ 7) ; `rejeux-1`, `traces` et `prevol-controles` pas joués ; les 18 traces pas posées ; pas de CI ; captures périmées pas comptées.
 

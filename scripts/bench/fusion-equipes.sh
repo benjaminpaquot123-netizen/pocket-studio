@@ -69,17 +69,6 @@ joined() { # <commit> [<commit> …]
   done
   printf '%s\n' "$one"
 }
-# The integration as the team merged it SINCE its review (REP-BANC-BASES): the common bases the reviewed commit did not
-# hold yet, put together. Those it held already brought nothing since: how the team settled what they disagree on was
-# read, while put together again they show their conflict marks, i.e. a text nobody has (REP-DECOUPE-APPROOT: 70 files said
-# changed, none was). Nothing merged since: the reviewed commit itself, so every file that moved is the team's own doing.
-since_review() { # <commit read> <branch> <head>
-  local bases base new=""
-  bases="$(git merge-base --all "$2" "$3")" || return 1
-  for base in $bases; do git merge-base --is-ancestor "$base" "$1" || new="$new $base"; done
-  # shellcheck disable=SC2086 # one word per base
-  if [ -z "$new" ]; then git rev-parse "$1^{commit}"; else joined $new || git merge-base "$2" "$3"; fi
-}
 # The commit read, with the integration's commits the team merged in since replayed on it in memory: the branch as it would
 # be had the team written nothing after its review. Fails (then the reading file by file alone decides) when a merge
 # does not replay without a conflict, or brings what the integration does not hold.
@@ -103,14 +92,15 @@ replayed() { # <commit read> <branch> <head>
 # was not written by the team; one where a merge put the team's own change (a file the integration renamed) and that is not
 # as the merge gave it was.
 set_right() { # <commit read> <branch> <replay> <integration as merged since> <file said changed>…
-  local read="$1" branch="$2" replay="$3" since="$4" f
+  local read="$1" branch="$2" replay="$3" since="$4" f moved
   shift 4
+  moved="$(differ "$replay" "$branch")" || return 1
   while IFS= read -r f; do
     [ -n "$f" ] || continue
     if grep -qxF -- "$f" <<< "$(printf '%s\n' "$@")" \
       || { git cat-file -e "$replay:$f" 2> /dev/null && ! git cat-file -e "$read:$f" 2> /dev/null \
         && [ "$(git ls-tree "$replay" -- "$f")" != "$(git ls-tree "$since" -- "$f")" ]; }; then printf ' %s' "$f"; fi
-  done <<< "$(differ "$replay" "$branch")"
+  done <<< "$moved"
 }
 # The files that are not the same in two commits (sorted, as comm reads them; [<path>…]: among those only). A file
 # renamed is its old name and its new one: git shows the new one alone, and what was dropped or taken over goes unseen.
@@ -178,9 +168,8 @@ for zone in "${zones[@]}"; do
     || { echo "$zone: the review does not name the commit it read (« relu : <sha> »): not merged." >&2; exit 3; }
   # (A file changed after the review only because the team merged fx-int in, i.e. now equal to fx-int's, is not the team's.)
   said=()
-  # fx-int as the team last merged it since the review (the team may be behind today's fx-int), and what the reviewed
-  # commit held of it.
-  fx="$(since_review "$read_sha" "eq/$tour-$zone" HEAD)"
+  # fx-int as the team last merged it (the team may be behind today's fx-int), and what the reviewed commit held of it.
+  fx="$(common_base "eq/$tour-$zone" HEAD)"
   mb="$(common_base "$read_sha" "$fx")"
   to_read="$(differ "$read_sha" "eq/$tour-$zone")"
   # What fx-int brought since and that is not in the branch as fx-int has it: a file dropped or put back during or after
@@ -223,7 +212,12 @@ for zone in "${zones[@]}"; do
     said+=("$f")
   done <<< "$(grep -vxF "$review" <<< "$to_read" || true)"
   after="${said[*]-}"
-  if replay="$(replayed "$read_sha" "eq/$tour-$zone" HEAD)"; then after="$(set_right "$read_sha" "eq/$tour-$zone" "$replay" "$fx" "${said[@]}")"; fi
+  if replay="$(replayed "$read_sha" "eq/$tour-$zone" HEAD)"; then
+    # Ancestors that contradict each other show their conflict marks in $fx, a text nobody has (REP-DECOUPE-APPROOT: 70
+    # files said changed, none was): the replay tells. It only clears a file that is its very text, never one that differs.
+    # (git failing here: the reading file by file stands.)
+    ! right="$(set_right "$read_sha" "eq/$tour-$zone" "$replay" "$fx" "${said[@]}")" || after="$right"
+  fi
   [ -z "$after" ] || { echo "$zone: changed after the review ($read_sha): $after: not merged." >&2; exit 3; }
   # Audit « banc crédible » 2, P1: the verdict is the review's LAST line, no table row « bloquant »/« grave » is left
   # without « corrigé », and each replay the branch takes out of rejeux/ is named with its reason (relecture-verdict.py).

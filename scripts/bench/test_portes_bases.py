@@ -236,7 +236,7 @@ class SinceTheReview(Doors):
         self.write("app/a.json", '{\n  "a": "intégration"\n}\n')
         self.commit("turns it over")
         self.git("checkout", "-q", "int")
-        self.git("merge", "-q", "--no-ff", "-X", "ours", "-m", "takes the lot below in", OTHER)
+        self.git("merge", "-q", "--no-ff", "-X", "theirs", "-m", "takes the lot below in", OTHER)
         for script, changed in self.said(os.environ["PATH"]):
             with self.subTest(script=script):
                 self.assertEqual(changed, ["app/a.json"])

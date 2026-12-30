@@ -90,15 +90,6 @@ joined() { # <commit> [<commit> …]
   done
   printf '%s\n' "$one"
 }
-# The integration as the team merged it SINCE its review: the common bases the commit read did not hold yet. None: the
-# commit read itself, every file that moved is then the team's own doing. (The portal's « since_review », same rule.)
-since_review() { # <commit read> <branch> <head>
-  local bases base new=""
-  bases="$(git merge-base --all "$2" "$3")" || return 1
-  for base in $bases; do git merge-base --is-ancestor "$base" "$1" || new="$new $base"; done
-  # shellcheck disable=SC2086 # one word per base
-  if [ -z "$new" ]; then git rev-parse "$1^{commit}"; else joined $new || git merge-base "$2" "$3"; fi
-}
 
 # (The portal's « replayed » and « set_right », same rules.)
 # The commit read, with the integration's commits the team merged in since replayed on it in memory: the branch as it would
@@ -124,14 +115,15 @@ replayed() { # <commit read> <branch> <head>
 # was not written by the team; one where a merge put the team's own change (a file the integration renamed) and that is not
 # as the merge gave it was.
 set_right() { # <commit read> <branch> <replay> <integration as merged since> <file said changed>…
-  local read="$1" branch="$2" replay="$3" since="$4" f
+  local read="$1" branch="$2" replay="$3" since="$4" f moved
   shift 4
+  moved="$(git -c core.quotePath=false diff --no-renames --name-only "$replay" "$branch")" || return 1
   while IFS= read -r f; do
     [ -n "$f" ] || continue
     if grep -qxF -- "$f" <<< "$(printf '%s\n' "$@")" \
       || { git cat-file -e "$replay:$f" 2> /dev/null && ! git cat-file -e "$read:$f" 2> /dev/null \
         && [ "$(git ls-tree "$replay" -- "$f")" != "$(git ls-tree "$since" -- "$f")" ]; }; then printf ' %s' "$f"; fi
-  done <<< "$(git -c core.quotePath=false diff --no-renames --name-only "$replay" "$branch")"
+  done <<< "$moved"
 }
 
 # The files to look at after a review: what differs between the commit read and the branch, and what the integration
@@ -424,13 +416,15 @@ for zone in "$@"; do
     else
       said=()
       with_head="$(common_base "$read_sha" "$head")" || with_head=""
-      since="$(since_review "$read_sha" "$branch" "$head")" || since="$base"
-      with_base="$(common_base "$read_sha" "$since")" || with_base=""
+      with_base="$(common_base "$read_sha" "$base")" || with_base=""
       while IFS= read -r f; do
-        [ -n "$f" ] && ! came_by_merge "$f" "$read_sha" "$since" "$branch" "$with_head" "$with_base" && said+=("$f")
-      done < <(after_review "$read_sha" "$since" "$branch" | grep -vxF "$review" || true)
+        [ -n "$f" ] && ! came_by_merge "$f" "$read_sha" "$base" "$branch" "$with_head" "$with_base" && said+=("$f")
+      done < <(after_review "$read_sha" "$base" "$branch" | grep -vxF "$review" || true)
       after=" ${said[*]-}"
-      if replay="$(replayed "$read_sha" "$branch" "$head")"; then after="$(set_right "$read_sha" "$branch" "$replay" "$since" "${said[@]}")"; fi
+      if replay="$(replayed "$read_sha" "$branch" "$head")"; then
+        # (It only clears a file that is its very text; git failing here: the reading file by file stands.)
+        ! right="$(set_right "$read_sha" "$branch" "$replay" "$base" "${said[@]}")" || after="$right"
+      fi
       if [ -z "${after# }" ]; then
         ok "relecture commitée, « relu : $(git rev-parse --short "$read_sha") », rien n'a changé depuis"
       else

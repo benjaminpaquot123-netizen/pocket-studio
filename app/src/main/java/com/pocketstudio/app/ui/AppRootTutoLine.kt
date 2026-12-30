@@ -104,6 +104,7 @@ internal fun ColumnScope.TutoLine(shell: Shell) {
                 onPhone = kitMissing.isEmpty() && !tutoKitHeld,
             )
         } }
+        PlusFoldsTuto(shell, tutoTopEnd)
         com.pocketstudio.app.tuto.TutoPanel(
             tutoNow, tuto.canShow(),
             com.pocketstudio.app.tuto.TutoActions(
@@ -175,4 +176,24 @@ private fun AcidWhere(style: String?, project: com.pocketstudio.model.Project, s
         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp).testTag("tuto_acid_where"),
     )
+}
+
+/**
+ * REP-TUTO-6: in big letters on a small phone the unfolded panel left the « + » page a strip, with no tile in it. The app
+ * folds it as the page opens on its list ([com.pocketstudio.app.tuto.TutoController.foldForScreen]: not the user's own
+ * fold), once: unfolded there by hand, it stays unfolded.
+ */
+@Composable
+private fun PlusFoldsTuto(shell: Shell, topEnd: Float) {
+    val tab by shell.tabState
+    val page by shell.toolPageState
+    val listOpen = tab == AppTab.Outils && page == null
+    val least = with(LocalDensity.current) { (com.pocketstudio.app.tuto.TUTO_SCREEN_LEAST * fontScale.coerceIn(1f, 2f)).toPx() }
+    val end by androidx.compose.runtime.rememberUpdatedState(topEnd)
+    androidx.compose.runtime.LaunchedEffect(listOpen) {
+        if (!listOpen) return@LaunchedEffect
+        // The panel and the bars take their places first.
+        repeat(2) { androidx.compose.runtime.withFrameNanos { } }
+        if (shell.spots.coverTop - end < least) shell.tuto.foldForScreen()
+    }
 }

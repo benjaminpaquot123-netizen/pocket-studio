@@ -10,6 +10,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -573,11 +574,14 @@ internal fun PlusSpace(
                         }
                     }.first().measure(androidx.compose.ui.unit.Constraints(maxWidth = (c.maxWidth - 2 * pad).coerceAtLeast(0))).height else 0
                     val compact = perRow > 1 && fullHeight > (roomHeight - 24.dp).roundToPx()
+                    // REP-TUTO-6: on a very low page (the tutorial's card over it, big letters) the « ↓ n autres » strip took the
+                    // only room a tile had: none there, the row cut by the fold says more stands below.
+                    val low = roomHeight < PLUS_LOW_PAGE * fontScale.coerceAtLeast(1f)
                     val main = subcompose("tiles") {
-                        com.pocketstudio.ui.ScrollHintBox(hint, Modifier.fillMaxSize(), bottom = 4.dp) {
+                        PlusFrame(hint, chip = !low) {
                             Box(Modifier.fillMaxSize().testTag(if (perRow == 1) "plus_tiles_list" else if (compact) "plus_tiles_compact" else "plus_tiles_full").verticalScroll(hint.scroll).padding(12.dp)) {
                                 // The fold only counts when the rows do not all fit: the chip's strip is there then.
-                                FoldColumn(fold = roomHeight - 12.dp - PLUS_HINT_STRIP, below = roomHeight - 12.dp, minHeight = roomHeight - 24.dp, gap = 6.dp) {
+                                FoldColumn(fold = if (low) Dp.Infinity else roomHeight - 12.dp - PLUS_HINT_STRIP, below = roomHeight - 12.dp, minHeight = roomHeight - 24.dp, gap = 6.dp) {
                                     if (leave != null) PlusLeaveRow(leave) else Spacer(Modifier.height(0.dp))
                                     // Tour 5, lot « moyens »: with big text (Taille 130 %, the phone's font at 200 %) three tiles a
                                     // row cut their titles (« Bibliothèque de sons »): two a row, then the list, as the room allows.
@@ -652,6 +656,15 @@ private fun FoldColumn(fold: androidx.compose.ui.unit.Dp, below: androidx.compos
 
 /** The « ↓ n autres » chip's strip under the Plus page (its 48 dp, 4 above, 4 under). */
 private val PLUS_HINT_STRIP = 56.dp
+
+/** Under this height (at the font's own size) the Plus page has no room for the chip's strip (REP-TUTO-6). */
+private val PLUS_LOW_PAGE = 200.dp
+
+/** The Plus tiles' frame: with the « ↓ n autres » [chip] and its strip, or bare on a very low page. */
+@Composable
+private fun PlusFrame(hint: com.pocketstudio.ui.ScrollHintState, chip: Boolean, content: @Composable BoxScope.() -> Unit) {
+    if (chip) com.pocketstudio.ui.ScrollHintBox(hint, Modifier.fillMaxSize(), bottom = 4.dp, content = content) else Box(Modifier.fillMaxSize(), content = content)
+}
 
 private const val PLUS_TILES_PER_ROW = 3
 

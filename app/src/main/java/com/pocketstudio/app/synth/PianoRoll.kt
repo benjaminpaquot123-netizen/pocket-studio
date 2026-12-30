@@ -91,6 +91,7 @@ import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.pillColors
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collectLatest
 
 data class PianoRollActions(
@@ -296,6 +297,8 @@ private const val LOW = 24   // C1
 private const val HIGH = 108 // C8: the top of a piano, where the keyboard's highest octaves still write
 /** P-g5: a bass track's roll opens with La3 at the top, the Do2-Do3 octave in sight below. */
 private const val BASS_TOP = 57
+/** The rows a grid opens on (Ré3 to Mi4, or lower for a bass). */
+private const val USUAL_ROWS = 15
 /** A row (a semitone) on a phone, and on a tablet where fingers aim at a single row. */
 private val ROW = 20.dp
 private val TABLET_ROW = 28.dp
@@ -315,6 +318,24 @@ private const val MIN_STEP = 1.2f
 /** A row (a semitone) at its tallest and at its smallest (« Tout voir »: a whole bass and lead fit; still seen, still touched). */
 private const val MAX_ROW = 40f
 private const val MIN_ROW = 5f
+/** A note's length until one is chosen, in steps: 1/8. */
+private const val SHORT_LENGTH = 2
+
+/**
+ * Lot T18-10 (V2-143): the rows' height (dp) that shows every one of [pitches], a row free above and under them, in the
+ * part of the grid in sight ([from] to [to], dp from its top, the grid [tall] high); null when there is none: the rows
+ * would be too thin, or the grid cannot scroll them there.
+ */
+internal fun rowToFrame(pitches: List<Int>, from: Float, to: Float, tall: Float): Float? {
+    val top = pitches.maxOrNull() ?: 84
+    val bottom = pitches.minOrNull() ?: 63
+    val row = ((to - from) / (top - bottom + 3)).coerceAtMost(MAX_ROW)
+    if (row < MIN_ROW) return null
+    val high = maxOf(HIGH, top)
+    val rows = high - minOf(LOW, bottom) + 1
+    val scroll = ((high - top - 1) * row - from).coerceIn(0f, (rows * row - tall).coerceAtLeast(0f))
+    return row.takeIf { (high - top) * row - scroll >= from - 0.5f && (high - bottom + 1) * row - scroll <= to + 0.5f }
+}
 /** Tour 9, D06: fewer rows than this in sight above the tutorial's panel, the page brings the grid up. */
 private const val FEW_ROWS = 4
 /** Below this row height the keys are not named (their text would not fit): the C's lines stay. */
@@ -403,7 +424,12 @@ fun PianoRoll(
         androidx.compose.runtime.derivedStateOf { stepOf().let { if (it >= 0) (it % clip.steps) / barSteps else -1 } }
     }
     val barTicks = barSteps * NoteClip.TICKS_PER_STEP
-    var newSteps by rememberSaveable { mutableIntStateOf(2) }
+    // Lot T18-10 (V2-121: « Je passe à une autre piste et ma première note a la durée courte de départ. »): one length a
+    // track, short until chosen on it (half a bar chosen on one track was written on the next, and the touch after took the
+    // long note away); kept while another track or the keyboard is shown.
+    var lengths by rememberSaveable { mutableStateOf(mapOf<String, Int>()) }
+    val lengthOf = "$trackKey/$trackName"
+    val newSteps = lengths[lengthOf] ?: SHORT_LENGTH
     var chordMode by rememberSaveable { mutableStateOf(false) }
     // Lot SESSION-SYNTH, P-g5: a bass track writes single notes, low. Its roll begins with « Accords » off (it stayed on
     // from the chords' track shown before); once per track shown, so the user's own « Accords » on it stays.
@@ -521,11 +547,16 @@ fun PianoRoll(
         // Only news, nothing to do: it leaves the notes under it after the time to read it.
         if (words.news) { kotlinx.coroutines.delay(8_000); said = null }
     }
+    // The notes last chosen by a bar's number (V2-072: that bar is copied as a whole one).
+    var barNotes by remember(trackKey, trackName) { mutableStateOf(emptySet<Note>()) }
     val duplicate: (Set<Note>) -> Unit = { chosen ->
         // What is said is about the notes as they are laid down (a copy may shorten a note of its pitch, or be shortened).
-        val copied = NoteEdits.duplicate(clip, chosen).let { if (it.selection.isEmpty()) it else laidDown(clip, it) }
+        val wholeBar = chosen.isNotEmpty() && chosen == barNotes
+        val copied = NoteEdits.duplicate(clip, chosen, barTicks, wholeBar).let { if (it.selection.isEmpty()) it else laidDown(clip, it) }
         sayPlace(copied)
         if (copied.selection.isNotEmpty()) apply(copied, null)
+        // The copy of a whole bar is one too: « Dupliquer » again goes on to the bar after.
+        if (wholeBar && copied.selection.isNotEmpty()) barNotes = copied.selection
     }
     val chipColors = pillColors()
     val hScroll = rememberScrollState()
@@ -534,6 +565,10 @@ fun PianoRoll(
     // Tour 6 lot 1 (T4, N4): the rows really in sight, from the roll's top (pixels): what is not scrolled away by
     // the page and not under the tutorial's panel (a 360 dp phone at 130 % kept about 130 px of rows above it).
     val rollSight = remember { mutableStateOf<ClosedFloatingPointRange<Float>?>(null) }
+    // The line, the bar numbers and the grid together, for the page to bring them up.
+    val rollBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    var rollBoxTall by remember { mutableIntStateOf(0) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     // The place a zoom keeps where it is (a pinch: under the fingers; « − » and « + »: the middle), put back by the grid.
     val zoomAnchor = remember { mutableStateOf<FloatArray?>(null) }
     // A tablet: taller rows for the fingers, every note named, tools that wrap instead of being cut.
@@ -596,23 +631,51 @@ fun PianoRoll(
                 FilterChip(selected = selectMode, onClick = { selectMode = true }, label = { Text(tr("⬚ Sélectionner")) }, colors = chipColors,
                     modifier = Modifier.testTag("mode_select"))
                 // « Tout voir » (owner, lot « tuto 5 »): every bar, from the lowest note to the highest, in one touch.
-                val frameAll: () -> Unit = {
+                val density = LocalDensity.current
+                var openedFit by remember { mutableIntStateOf(-1) }
+                val frameAll: (Boolean) -> Unit = { bring ->
                     val pitches = (clip.notes + hints).map { it.pitch }
                     stepDp = (viewWidth / clip.steps).coerceAtMost(MAX_STEP)
                     val span = if (pitches.isEmpty()) 24 else pitches.max() - pitches.min() + 3
-                    rowDp = (gridHeight.value / span).coerceIn(MIN_ROW, MAX_ROW)
+                    // Lot T18-10 (V2-143: « Je touche « Tout voir » : toutes mes notes tiennent à l'écran. »): in the rows the page
+                    // shows now, not in the whole grid's height (its bottom under the page's edge). Too few of them, the page
+                    // brings the whole grid up instead, and the notes are framed again once it stands still. Never by itself when
+                    // « Notes » opens (the tools left the screen: Coquille3SeatTest): only when « Tout voir » is touched.
+                    val row = rollSight.value?.let { with(density) { rowToFrame(pitches, it.start.toDp().value, it.endInclusive.toDp().value, gridHeight.value)
+                        // A whole number of pixels, never rounded up: many rows would pass the edge.
+                        ?.let { dp -> maxOf(MIN_ROW, kotlin.math.floor(dp.dp.toPx() + 0.01f).toDp().value) } } }
+                    rowDp = row ?: (gridHeight.value / span).coerceIn(MIN_ROW, MAX_ROW)
+                    if (row == null && bring && !tutoOn) scope.launch { rollBring.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, rollBoxTall.toFloat())) }
                     zoomAnchor.value = null
                     fitAll++
                 }
                 // P1: « Notes » asked for every note played: framed when some are past the first bar (one bar is the default).
                 LaunchedEffect(frameAllAsked) {
                     if (!frameAllAsked) return@LaunchedEffect
-                    if (clip.notes.any { it.start + it.length > barTicks }) frameAll()
+                    if (clip.notes.any { it.start + it.length > barTicks }) { frameAll(false); openedFit = fitAll }
                     framed()
+                }
+                // Lot T18-10 (V2-131, V2-143): framed before the page came to rest (the notes just opened, the grid brought
+                // up): once more when it has, only if notes are left out and nothing was zoomed since.
+                LaunchedEffect(openedFit) {
+                    if (openedFit < 0) return@LaunchedEffect
+                    val put = rowDp
+                    val putStep = stepDp
+                    var seen: ClosedFloatingPointRange<Float>? = null
+                    for (look in 0 until 8) {
+                        seen = rollSight.value
+                        kotlinx.coroutines.delay(250)
+                        if (seen != null && seen == rollSight.value) break
+                    }
+                    val now = seen ?: return@LaunchedEffect
+                    if (rowDp != put || stepDp != putStep || fitAll != openedFit) return@LaunchedEffect
+                    val pitches = clipNow.notes.map { it.pitch }
+                    val needed = if (pitches.isEmpty()) 0f else (pitches.max() - pitches.min() + 2) * with(density) { put.dp.toPx() }
+                    if (needed > now.endInclusive - now.start + 1f) frameAll(false)
                 }
                 FilterChip(
                     selected = false,
-                    onClick = frameAll,
+                    onClick = { frameAll(true); openedFit = fitAll },
                     label = { Text(tr("Tout voir"), maxLines = 1, softWrap = false) }, colors = chipColors,
                     modifier = Modifier.testTag("roll_fit"),
                 )
@@ -655,7 +718,7 @@ fun PianoRoll(
             val noteLengths: @Composable () -> Unit = {
                 Text(tr("  Note"), style = MaterialTheme.typography.bodySmall)
                 NEW_LENGTHS.forEach { (steps, label) ->
-                    FilterChip(selected = newSteps == steps, onClick = { newSteps = steps }, label = { Text(label) }, colors = chipColors)
+                    FilterChip(selected = newSteps == steps, onClick = { lengths = lengths + (lengthOf to steps) }, label = { Text(label) }, colors = chipColors)
                 }
             }
             val grids: @Composable () -> Unit = {
@@ -779,8 +842,6 @@ fun PianoRoll(
             // touch on the line did nothing (it waits for rows in sight). Each step, and each touch on the line while
             // fewer than [FEW_ROWS] rows are in sight, the line, the bar numbers and the grid come up above the panel.
             val spotsHere = com.pocketstudio.app.learn.LocalSpots.current
-            val rollBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
-            var rollBoxTall by remember { mutableIntStateOf(0) }
             val lineAsks = com.pocketstudio.app.tuto.TutoHints.focus
             // Tour 11, G1: the panel opened again (or its room changed) is a new look: the rows come up above it too.
             val panelAt = com.pocketstudio.app.tuto.TutoHints.panelTop.let { if (it == Float.MAX_VALUE) -1 else (it / 16f).toInt() }
@@ -826,6 +887,7 @@ fun PianoRoll(
                     targetBar = bar
                     askedBar = bar
                     selection = NoteEdits.inBar(clip, bar, barTicks)
+                    barNotes = selection
                 }
                 Box {
                     Grid(
@@ -845,8 +907,8 @@ fun PianoRoll(
             }
             VelocityLane(clip, selection, hScroll, stepWidth, apply, keysWidth)
             Text(
-                if (selectMode) tr("Touche des notes ou trace un cadre pour les choisir ; glisse une note choisie pour tout déplacer. Couloir du bas : la force de chaque note.")
-                else tr("Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force."),
+                if (selectMode) tr("Touche des notes ou trace un cadre pour les choisir (cadre : tiens d'abord le doigt sur une case vide, puis glisse) ; glisse une note choisie pour tout déplacer. Couloir du bas : la force de chaque note.")
+                else tr("Touche une case : ajoute une note. Touche une note : l'enlève ; si elle est choisie, il faut deux touches : « Aucune », puis la note. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force."),
                 style = MaterialTheme.typography.bodySmall,
                 color = Neon.TextSecondary,
             )
@@ -1128,17 +1190,27 @@ private fun Grid(
     // F48 (SONS-53): a take played low or high opens on its own notes, not on Do4-Do5 with the melody out of sight.
     // A take with half its notes or more in the usual rows keeps them; a narrow one opens with its highest note near
     // the top, a wide one around its middle.
-    val takeTop = clip.notes.map { it.pitch }.sorted().takeIf { it.isNotEmpty() }?.let { p ->
-        val usual = if (bassTrack) BASS_TOP else 76
-        if (p.count { it in usual - 14..usual } * 2 >= p.size) null
-        else (if (p.last() - p.first() <= 12) p.last() + 2 else p[p.size / 2] + 7).coerceIn(low, high)
-    }
     // Audit ultra round 12, T12-31 (seat Ab: the roll's top note cut): a line kept in the usual rows whose highest
     // notes pass their top opens one row above its highest note, when the whole line fits the rows in sight.
-    val usualTop = clip.notes.takeIf { takeTop == null && it.isNotEmpty() }?.let { n ->
-        val top = n.maxOf { it.pitch } + 1
+    // Lot T18-10 (V2-131: « Je reviens sur « Grille des notes » : mes notes sont visibles sans défiler. »): with fewer rows
+    // in sight than the usual ones (« Tout voir » made them tall, or the page cuts the grid), only those count: notes on
+    // the usual rows further down were taken for in sight, and the grid opened empty.
+    val openTop: (Float) -> Int = { seenPx ->
         val usual = if (bassTrack) BASS_TOP else 76
-        top.takeIf { it > usual && it - n.minOf { m -> m.pitch } < (height / rowHeight).toInt() }?.coerceAtMost(high)
+        val fits = (seenPx / rowPx).toInt().coerceAtLeast(1)
+        val shown = minOf(fits, USUAL_ROWS)
+        val p = clip.notes.map { it.pitch }.sorted()
+        // Moved as little as needed for the whole line to be in sight, when it fits: no low note left under the edge.
+        val whole = { top: Int -> if (p.last() - p.first() < fits) top.coerceIn(p.last(), p.first() + fits - 1) else top }
+        when {
+            p.isEmpty() || (shown < USUAL_ROWS && p.first() > usual - shown && p.last() <= usual) -> usual
+            // Few rows: the whole line when it fits, else around its middle.
+            shown < USUAL_ROWS && p.last() - p.first() < shown -> p.last() + if (p.last() - p.first() + 1 < shown) 1 else 0
+            shown < USUAL_ROWS -> p[p.size / 2] + shown / 2
+            p.count { it in usual - USUAL_ROWS + 1..usual } * 2 < p.size -> if (p.last() - p.first() <= 12) p.last() + 2 else whole(p[p.size / 2] + 7)
+            p.last() + 1 > usual && p.last() + 1 - p.first() < fits -> p.last() + 1
+            else -> whole(usual)
+        }.coerceIn(low, high)
     }
     val step = com.pocketstudio.app.tuto.TutoHints.step
     var placedFor by rememberSaveable { mutableStateOf<String?>(null) }
@@ -1193,6 +1265,11 @@ private fun Grid(
                 vScroll.scrollTo(placeRows(((high - middle) * rowPx + rowPx / 2 - (rows.start + rows.endInclusive) / 2), rows))
             }
         }
+        // Lot T18-10 (V2-131): the same without dotted notes: placed by the grid's height, then by the rows the page shows.
+        if (placed && key == null && rows != null && early != null) {
+            placedEarly = null
+            if (vScroll.value == early) vScroll.scrollTo(((high - openTop(rows.endInclusive - rows.start)) * rowPx - rows.start).roundToInt().coerceAtLeast(0))
+        }
         if (!placed || (key != null && key != placedFor)) {
             // Tour 6 lot 1 (T4): the dotted notes' middle row in the middle of the rows really in sight (above the
             // tutorial's panel), once that is known; and (T11) a step that begins opens on the bar of its first one.
@@ -1207,7 +1284,11 @@ private fun Grid(
                     hScroll.scrollTo(((first.start / TICK) / barSteps * barPx).roundToInt().coerceAtLeast(0))
                 }
                 placedEarly = if (steady == null) vScroll.value else null
-            } else vScroll.scrollTo(((high - (hintTop ?: takeTop ?: usualTop ?: if (bassTrack) BASS_TOP else 76)) * rowPx).roundToInt())
+            } else {
+                val span = seen?.let { it.endInclusive - it.start } ?: with(density) { height.toPx() }
+                vScroll.scrollTo(((high - (hintTop ?: openTop(span))) * rowPx - (seen?.start ?: 0f)).roundToInt().coerceAtLeast(0))
+                placedEarly = if (steady == null && hintTop == null) vScroll.value else null
+            }
         }
         if (key != null) placedFor = key
         placed = true
@@ -1349,7 +1430,7 @@ private fun Grid(
         androidx.compose.runtime.withFrameNanos { }
         hScroll.scrollTo(0)
         val top = (clip.notes + hints).maxOfOrNull { it.pitch }
-        vScroll.scrollTo(if (top == null) ((high - 76) * rowPx).roundToInt() else ((high - top - 1).coerceAtLeast(0) * rowPx).roundToInt())
+        vScroll.scrollTo(if (top == null) ((high - 76) * rowPx).roundToInt() else ((high - top - 1) * rowPx - (sight?.value?.start ?: 0f)).roundToInt().coerceAtLeast(0))
     }
     LaunchedEffect(lit) { if (lit != null) { kotlinx.coroutines.delay(2600); lit = null } }
     // ANIM-8: the lit note's ring beats from a loop of its own, drawn on a layer of its own (below).

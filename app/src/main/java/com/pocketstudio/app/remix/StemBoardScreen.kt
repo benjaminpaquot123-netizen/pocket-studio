@@ -173,6 +173,8 @@ fun StemBoard(
     onSee: (() -> Unit)? = null,
     /** T12-51: « Voir » after « → Pad » (the Live, where the piece went); null: no button. */
     onLive: (() -> Unit)? = null,
+    /** V1-120: the kit's pads, after a sound put on one of them; null: no « Voir » there. */
+    onDrums: (() -> Unit)? = null,
 ) {
     val state = view
     androidx.activity.compose.BackHandler(onBack = onClose)
@@ -262,7 +264,7 @@ fun StemBoard(
             }
             val beside = maxWidth > maxHeight && maxWidth >= 600.dp
             val chosen = state.selection(ui.setId) != null
-            BoardAnswer(actions, work, answerRoom, onSee, onLive, Modifier.layout { m, c ->
+            BoardAnswer(actions, work, answerRoom, onSee, onLive, onDrums, Modifier.layout { m, c ->
                 val spot: AnswerPlace.Spot = if (beside) AnswerPlace.Spot(place.zone.top.toInt(), place.zone.bottom.toInt(), false) else place.spot(chosen, 8.dp.roundToPx(), 96.dp.roundToPx())
                 val wide = if (beside && place.zone.width > 0) place.zone.width.toInt() else c.maxWidth
                 val p = m.measure(androidx.compose.ui.unit.Constraints(minWidth = wide, maxWidth = wide, maxHeight = (spot.bottom - spot.top).coerceIn(0, c.maxHeight)))
@@ -871,18 +873,18 @@ private fun BoardActionsBar(
 /**
  * T12-51, T12-57: what is being prepared, then what was done (or why not), until « OK ». Over the page that scrolls,
  * never in it: it was the last line under a dozen actions, out of sight on every phone (V1-077: where, [AnswerPlace]). « Voir » goes where the
- * piece went: the song's timeline ([onSee]) or the Live ([onLive]). A text over [room] scrolls; its buttons never leave.
+ * piece went: the song's timeline ([onSee]) the Live ([onLive]) or the kit's pads ([onDrums]). A text over [room] scrolls; its buttons never leave.
  */
 @Composable
 private fun BoardAnswer(
-    actions: StemBoardActions, work: State<StemBoardState>, room: androidx.compose.ui.unit.Dp, onSee: (() -> Unit)?, onLive: (() -> Unit)?, modifier: Modifier,
+    actions: StemBoardActions, work: State<StemBoardState>, room: androidx.compose.ui.unit.Dp, onSee: (() -> Unit)?, onLive: (() -> Unit)?, onDrums: (() -> Unit)?,
+    modifier: Modifier,
 ) {
     val busy by remember(work) { derivedStateOf { work.value.busy } }
     val message by remember(work) { derivedStateOf { work.value.message } }
-    val placed by remember(work) { derivedStateOf { work.value.placed != null } }
-    val live by remember(work) { derivedStateOf { work.value.landed?.kind.let { it == Landing.Kind.PAD || it == Landing.Kind.LIVE } } }
+    // V1-120: the same « Voir » as the cut screen's.
+    val go by remember(work, actions, onSee, onLive, onDrums) { derivedStateOf { whereToSee(actions, work.value, onSee, onLive, onDrums) } }
     if (busy == null && message == null) return
-    val go = if (placed) onSee else onLive.takeIf { live }
     // A touch on it does nothing to what it covers.
     NeonCard(accent = Neon.Cyan, modifier = modifier.testTag("board_answer").pointerInput(Unit) { awaitEachGesture { awaitFirstDown().consume() } }) {
         busy?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("board_busy")) }
@@ -895,7 +897,8 @@ private fun BoardAnswer(
             val ok: @Composable () -> Unit = {
                 TextButton(onClick = actions::dismissMessage, modifier = Modifier.testTag("board_message_ok")) { Text(tr("OK")) }
             }
-            if (go == null) {
+            val see = go
+            if (see == null) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     text(Modifier.weight(1f))
                     ok()
@@ -905,7 +908,7 @@ private fun BoardAnswer(
                 // The weight measures the buttons first: at 200 % on a short board the text gives way, not « Voir » and « OK ».
                 text(Modifier.fillMaxWidth().weight(1f, fill = false))
                 Row(Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = { actions.dismissMessage(); go() }, modifier = Modifier.testTag("board_message_see")) { Text(tr("Voir")) }
+                    TextButton(onClick = { actions.dismissMessage(); see() }, modifier = Modifier.testTag("board_message_see")) { Text(tr("Voir")) }
                     ok()
                 }
             }

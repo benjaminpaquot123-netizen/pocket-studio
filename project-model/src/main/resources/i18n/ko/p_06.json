@@ -1,5 +1,6 @@
 {
   "Les notes autour desquelles tourne le morceau : une note « maison » et sa gamme, par exemple Do majeur. Écoute : la même mélodie dans une tonalité, puis dans une autre, plus haute.": "곡이 중심으로 삼는 음들: “집” 음과 그 스케일, 예를 들어 C 메이저. 들어 보세요: 같은 멜로디를 한 키로, 그다음 더 높은 다른 키로.",
   "Première tonalité": "첫 번째 키",
-  "Deuxième tonalité": "두 번째 키"
+  "Deuxième tonalité": "두 번째 키",
+  "Allume « %s » pour les voir et les changer.": "“%s”를 켜면 보고 바꿀 수 있어요."
 }

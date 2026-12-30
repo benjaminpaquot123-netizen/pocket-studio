@@ -124,6 +124,50 @@ T18-14 garde un moyen déjà avoué, `TutoController.kt:1175`.
 - **Juge mesuré sur `6c7a499274` : 1189, l'égal de l'intégration.**
 - Textes de l'intégration `ee4f6df942` fusionnés ensuite (`DECISIONS.md`, `EN-COURS.md`), aucun conflit, aucun code.
 
-## 8. Suite
-Le résultat de `prevol-controles`, la CI, les captures périmées et ce qui n'est pas vert sont écrits sur la branche `eq/paquet-54-notes` :
-`prevol-controles` et la CI ne valent que sur la tête exacte, celle-ci ne bouge donc plus.
+- `prevol-controles` : vert, 565 s, sur `a39fd48461`. **Sept morceaux verts sur sept.**
+
+## 8. CI 1250 : ROUGE (`a39fd48461`, run 52839168202, une seule CI lancée)
+
+Trois jobs rouges et leur récapitulatif (« Build, unit tests, screenshots »). Les trois causes se reproduisent sur ma machine : aucun caprice.
+Le relancement permis n'a **pas** été fait : les tests d'appli sont déjà rouges deux fois dans leur job, le banc est expliqué à la ligne près.
+
+| Rouge | Cause mesurée | À réparer par |
+|---|---|---|
+| `CountWordsTest#everyCountHasItsFormsInEveryLanguage` | 20 formes de pluriel absentes de `plurals.json` : pl `few`, `many` ; ar `two`, `few`, `many`, pour 4 phrases (ci-dessous) | T18-08 `f657932482` (3 phrases), P-01 `5daebdc52d` (1 phrase) |
+| `CountWordsTest#aCountedWordGoesThroughThePluralRule` | `session/PartSheet.kt:173` et `:175` : « … et les %d parties sont prises … » passe par `tr()` : `trCount`, ou une ligne motivée dans `never1` | T18-08 `f657932482`, `3c964b45fc` |
+| `guide.L31GuideMelodyInReachTest#frenchPhoneAt200` | FR, téléphone, 200 % : le bouton nommé par la carte du Guide n'est pas visible dans le panneau (cadre 0 × 0, bas du panneau à 805). Bissection : vert sur `b9053eab6f`, `898d0c87ea`, `2badf6520b` ; rouge dès `f4482de198` | P-04 `f4482de198` (le mécanisme n'est pas cherché) |
+| `test_portes_bases.py`, 11 tests de `SinceTheReview` (« Bench tests and pre-flight (part 1/2) ») | ligne 43 : `git merge` lancé sans identité ; une machine neuve n'en a pas, la fusion refuse et « conflit.txt » n'apparaît pas | REP-BANC-BASES `c22765b5c4` |
+
+Les 4 phrases : « Tes changements valent pour les %1$d passages de %2$s. » ; « %1$d bouts n'ont pas pu suivre : %2$s » ;
+« Il n'y a plus la place de copier ces %1$d bouts : %2$d parties au plus dans le morceau. Retires-en pour continuer. » (T18-08) ;
+« %d notes cachées : elles reviennent avec « + ». » (P-01).
+
+Remède essayé pour le banc, pas commité (35 tests sur 35 verts avec un HOME vide) :
+
+```diff
+diff --git a/scripts/bench/test_portes_bases.py b/scripts/bench/test_portes_bases.py
+index c0979bc3a1..ee3f10e0fd 100644
+--- a/scripts/bench/test_portes_bases.py
++++ b/scripts/bench/test_portes_bases.py
+@@ -40,7 +40,8 @@ class Doors(toys.Toy):
+         if line is None:
+             self.git("merge", "-q", "--no-ff", "-m", f"takes {other} in", other)
+             return
+-        r = subprocess.run(["git", "merge", "--no-commit", "--no-ff", other], cwd=self.repo, capture_output=True, text=True)
++        r = subprocess.run(["git", "merge", "--no-commit", "--no-ff", other], cwd=self.repo, capture_output=True, text=True,
++                           env=dict(os.environ, GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@localhost", GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@localhost"))
+         self.assertIn(CLASH, r.stdout, "the toy has its conflict")
+         self.write(CLASH, clash(line))
+         self.commit(f"takes {other} in, settled by hand")
+```
+
+- Capricieux : `ProjectsListWhileSavesCloseTest#aProjectWrittenAfterTheListOpenedIsListedWhileTheFirstProjectWaits`, rouge puis vert dans le même job.
+- Captures périmées : 921 (901 au paquet 53). Les 20 de plus n'ont pas été regardées.
+- Pourquoi le pré-vol ne les a pas vus : les deux classes n'étaient pas dans `garde-classes.txt` ; elles y sont maintenant. Pour le banc, la
+  machine du pré-vol a une identité git ; le self-test gagnerait à se jouer avec un HOME vide.
+- Les branches p-34, t18-09, t18-14, p-39, rep-filtre, rep-restes-ecrans et p-06 contiennent déjà T18-08, P-01 et REP-BANC-BASES : elles ont les mêmes rouges de pluriels et de banc.
+
+## 9. Ce qui n'est pas vert, et la reprise
+- CI rouge : le paquet n'entre pas. Juge 1189, égal à l'intégration (1188 lu par `ci-attente.sh`, qui compte autrement).
+- V1-104 partiel : le choix de son du pad du Live reste (`ui/AppRootPadLivePick.kt`, lot suivant).
+- Reprise : rentrer les réparations par la porte, remesurer le juge, rejouer les sept morceaux, puis une CI neuve.

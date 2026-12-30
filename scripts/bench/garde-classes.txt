@@ -35,3 +35,5 @@ com.pocketstudio.app.acid.Tour11SAcidHeaderTest
 *.C18t92SongTabNameTest
 *.RepEtage1cAudioBigTextTest
 *.Cma89RecordStaysPutTest
+*.CountWordsTest
+*.L31GuideMelodyInReachTest

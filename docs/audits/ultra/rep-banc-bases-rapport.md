@@ -1,0 +1,30 @@
+# REP-BANC-BASES : rapport
+
+Fiche : `docs/lots/REP-BANC-BASES.md`. Branche : `eq/rep-banc-bases`. Rien n'est « corrigé » : tout est « tenté ».
+
+## Défauts
+
+- **BASES-1**, tenté. Rouge puis vert 24c163145 (`SinceTheReview`, 4 tests, vraie porte et vrai pré-vol). Cause : les bases communes réunies en mémoire gardaient leurs marques de conflit. Rejeu réel sur `eq/rep-decoupe-approot` (six bases, HEAD b778fb081) : l'ancienne porte refuse « changed after the review », la nouvelle passe ses contrôles. L'autre moitié de la phrase est tenue par des tests : un fichier vraiment changé, remis ou perdu est toujours dit.
+- **BASES-1, trouvé en route**, tenté : le pré-vol taisait un fichier partagé remis à son texte relu après la fusion, alors que la porte le refusait. Il le dit maintenant.
+- **BASES-2**, tenté. Rouge 1b41d17ae, vert 080412cbc (`AlreadyIn`, 9 tests). Cause : joué depuis l'atelier du lot, le pré-vol prenait la branche ouverte pour l'intégration ; elle se contenait elle-même, et tous les autres contrôles se comparaient à elle-même, donc passaient à vide. Même effet pour un lot donné après un lot bâti sur lui. Rejeu réel, `bentest neuf` depuis son atelier : 37 commits d'intégration manquants, fusion sans conflit.
+- **BASES-3**, lots p : tenté. Rouge 9fa6128fc, vert c8c6bf955 (`ControlSeat`, 6 tests). Cause : le siège était cherché dans `sieges/p/`, le banc l'écrit dans `sieges/petites/`. Rejeu réel : `p 01`, siège p01a accepté.
+- **BASES-3**, lots t18 : déjà fait, preuve `ControlSeat.test_the_seat_of_a_t18_or_a_tour_lot_is_found`, vert avant la correction.
+
+## À savoir pour le chef
+
+- `eq/t18-10` reste refusé, à raison : son siège t1810c a joué 6dff00539c, avant la dernière retouche du tuto (e6ffffb6). Il faut le rejouer.
+- `eq/p-01` a d'autres refus réels au 30/12 : un fichier partagé avec `eq/p-02` (`i18n/ar/p_02.json`) et des fichiers hors de sa liste.
+- Un pré-vol joué depuis l'atelier d'un lot disait oui à vide. Il refuse maintenant pour de vrai, y compris « ancienne base » avant la relecture : c'est voulu.
+- Il lit l'intégration telle qu'elle est ici : sans `git fetch`, il compare à une intégration plus ancienne (jamais un faux « déjà dans »).
+
+## Règle proposée (à écrire par le chef)
+
+- « Le pré-vol peut se jouer depuis l'atelier du lot ou celui de l'intégration ; avant, `git fetch origin` de l'intégration. »
+
+## Tests et chemins
+
+tests: aucun : lot du banc seul (scripts et leurs tests Python et shell), aucun code de l'appli ni test Gradle changé
+
+fichiers: scripts/bench/fusion-equipes.sh, scripts/bench/pre-vol.sh, scripts/bench/test_portes_bases.py, scripts/bench/test_pre_vol.sh, scripts/ci/controles-rapides.sh
+
+chemin: Banc, contrôles d'un lot avant sa fusion | test: scripts/bench/test_portes_bases.py

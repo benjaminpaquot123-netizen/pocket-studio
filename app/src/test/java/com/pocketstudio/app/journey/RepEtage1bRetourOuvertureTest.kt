@@ -160,6 +160,21 @@ class RepEtage1bRetourOuvertureTest {
         assertFalse("Back closed the app once the song was read", leaving())
     }
 
+    /** « Créer et écouter », left while its song is read: the music that starts with the screens does not go on behind home. */
+    @Test
+    fun aSongThatPlaysByItselfIsQuietOnceHome() {
+        songStillRead()
+        com.pocketstudio.app.rhythm.PendingNotice.playOnOpen(com.pocketstudio.app.projects.CurrentProject.get(app))
+        back()
+        hold.countDown()
+        await("home") { shown("launch") }
+        await("the music stopped") { !vm().transport.value.playing }
+        compose.mainClock.advanceTimeBy(5_000)
+        await("still quiet") { true }
+        assertFalse("the song plays behind the home screen", vm().transport.value.playing)
+        assertFalse("the song would start later", com.pocketstudio.app.rhythm.PendingNotice.takePlay(com.pocketstudio.app.projects.CurrentProject.get(app)))
+    }
+
     /** Nobody gave Back: the song made shows, as before. */
     @Test
     fun withoutBackTheSongMadeShows() {

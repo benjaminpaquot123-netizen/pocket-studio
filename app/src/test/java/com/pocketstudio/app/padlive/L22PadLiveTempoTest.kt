@@ -54,6 +54,29 @@ class L22PadLiveTempoTest {
 
     @Test
     fun theFirstLoopOnAPadSaysItsTempoInPadLiveAndTheBarMovesIt() {
+        val vm = padLiveWithItsFirstLoop()
+        // The bar's tempo, under the finger during the Live: « + » makes it faster.
+        compose.onNodeWithTag("padlive_tempo_more").performClick()
+        compose.waitForIdle()
+        assertEquals(114.0, vm.project.value.tempoBpm, 0.0)
+        // Set by hand since: « le bandeau ne peut plus reprendre ce choix » (C18-rythme-314,
+        // docs/audits/ultra/c18t-86-rapport.md), « Annuler » closes the banner and keeps 114. It was 120 here before.
+        compose.onNodeWithTag("tempo_banner_undo").performClick()
+        compose.waitForIdle()
+        assertEquals(114.0, vm.project.value.tempoBpm, 0.0)
+        compose.onNodeWithTag("tempo_banner").assertDoesNotExist()
+    }
+
+    @Test
+    fun annulerRightAfterTheFirstLoopGivesTheTempoBefore() {
+        val vm = padLiveWithItsFirstLoop()
+        compose.onNodeWithTag("tempo_banner_undo").performClick()
+        compose.waitForIdle()
+        assertEquals(120.0, vm.project.value.tempoBpm, 0.0)
+        compose.onNodeWithTag("tempo_banner").assertDoesNotExist()
+    }
+
+    private fun padLiveWithItsFirstLoop(): RhythmViewModel {
         val vm = open(Project(name = "Vide"))
         compose.setContent {
             PocketStudioTheme {
@@ -71,15 +94,7 @@ class L22PadLiveTempoTest {
         compose.onNodeWithTag("tempo_banner").assertIsDisplayed()
         compose.onNodeWithText("Tempo calé sur Boys : 113").assertIsDisplayed()
         compose.onNodeWithTag("tempo_banner_undo").assertIsDisplayed()
-        // The bar's tempo, under the finger during the Live: « + » makes it faster.
-        compose.onNodeWithTag("padlive_tempo_more").performClick()
-        compose.waitForIdle()
-        assertEquals(114.0, vm.project.value.tempoBpm, 0.0)
-        // « Annuler »: the tempo before, the banner gone.
-        compose.onNodeWithTag("tempo_banner_undo").performClick()
-        compose.waitForIdle()
-        assertEquals(120.0, vm.project.value.tempoBpm, 0.0)
-        compose.onNodeWithTag("tempo_banner").assertDoesNotExist()
+        return vm
     }
 
     @After

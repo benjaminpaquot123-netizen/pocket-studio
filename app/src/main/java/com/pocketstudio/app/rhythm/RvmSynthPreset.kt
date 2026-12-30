@@ -8,6 +8,7 @@ import com.pocketstudio.model.SynthPatch
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.track
 import kotlinx.coroutines.launch
+import kotlin.random.Random
 
 // Synth preset. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
@@ -41,4 +42,9 @@ internal fun RhythmViewModel.applySynthPresetBody(patch: SynthPatch, key: String
     if (say && name != null) saidDone(tr("Nouveau son : %s", com.pocketstudio.model.DefaultNames.shown(name)))
 }
 
-internal fun RhythmViewModel.randomSynthBody() = applySynthPreset(SoundLibrary.randomSynth(), hear = true)
+/** V1-242: named after the library's sound it is drawn from, which is said at once. */
+internal fun RhythmViewModel.randomSynthBody() {
+    val seed = Random.nextInt()
+    // The library's sound is the first thing [SoundLibrary.randomSynth] draws.
+    applySynthPreset(SoundLibrary.randomSynth(Random(seed)), name = SoundLibrary.SYNTH.random(Random(seed)).name, hear = true)
+}

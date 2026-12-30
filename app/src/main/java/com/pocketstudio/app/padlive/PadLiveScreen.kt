@@ -310,6 +310,15 @@ fun PadLiveScreen(
         act()
     }
     var settingsOf by rememberSaveable { mutableStateOf<Int?>(null) }
+    // T18-13, V2-091: back from « Changer le son », the settings it was asked from are there again.
+    var backTo by rememberSaveable { mutableStateOf<Int?>(null) }
+    val choosing = LocalPadSoundChoice.current
+    LaunchedEffect(choosing) {
+        if (!choosing) {
+            backTo?.let { settingsOf = it }
+            backTo = null
+        }
+    }
     val clock = remember { PadClock() }
     val statesNow by rememberUpdatedState(ui.states)
     val clipsNow by rememberUpdatedState(ui.pads.all)
@@ -507,7 +516,7 @@ fun PadLiveScreen(
     settingsOf?.let { pad ->
         val clip = ui.pads.at(pad)
         if (clip == null) settingsOf = null
-        else PadSettingsSheet(pad, clip, actions, beatsPerBar = ui.beatsPerBar, close = {
+        else PadSettingsSheet(pad, clip, actions, beatsPerBar = ui.beatsPerBar, changing = { backTo = pad }, close = {
             settingsOf = null
             packUndo.closing(pad, ui.pads)
         })

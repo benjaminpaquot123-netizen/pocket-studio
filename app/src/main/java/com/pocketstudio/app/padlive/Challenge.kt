@@ -32,6 +32,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -54,11 +55,13 @@ import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.guide.GuideListenPlayer
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.app.rhythm.followClockTempoBody
 import com.pocketstudio.app.session.livePadColor
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.PadChallenge
 import com.pocketstudio.model.PadLive
 import com.pocketstudio.model.PadMode
+import com.pocketstudio.model.Project
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.TrackColors
@@ -214,6 +217,26 @@ class ChallengeController(private val vm: RhythmViewModel) {
         stopExample()
         taps.clear()
         _ui.value = ChallengeUi.Off
+        giveTempoBack()
+    }
+
+    /** T18-13, V2-093: the song's tempo before the challenge's − / + (null: they were not touched), and the one they left. */
+    private var tempoBefore: Double? = null
+    private var tempoSet = 0.0
+
+    /** The challenge's − / +: the tempo of the try, never a step of « Annuler »: the song has its own back ([giveTempoBack]). */
+    internal fun tempoBy(delta: Int) {
+        val now = vm.project.value.tempoBpm
+        if (tempoBefore == null || now != tempoSet) tempoBefore = now
+        vm.followClockTempoBody((Math.round(now).toDouble() + delta).coerceIn(Project.MIN_TEMPO, Project.MAX_TEMPO))
+        tempoSet = vm.project.value.tempoBpm
+    }
+
+    /** The challenge closed, or Pad Live left: the song has its tempo back, unless it was changed elsewhere since. */
+    internal fun giveTempoBack() {
+        val before = tempoBefore ?: return
+        tempoBefore = null
+        if (vm.project.value.tempoBpm == tempoSet) vm.followClockTempoBody(before)
     }
 
     val open: Boolean get() = _ui.value != ChallengeUi.Off
@@ -447,6 +470,9 @@ internal fun levelName(level: Int): String = when (level) {
     else -> tr("Le boss")
 }
 
+/** T18-13, V2-093: what the challenge's − / + change, given by the page ([ChallengeController.tempoBy]); null: the song's tempo. */
+internal val LocalChallengeTempo = staticCompositionLocalOf<((Int) -> Unit)?> { null }
+
 /**
  * The challenge's panel, in place of the scene effects while it is open: what to do now in one
  * line, the rhythm as dots (one per hit, its pad's colour; lit as the example plays, filled as the
@@ -577,10 +603,11 @@ internal fun ChallengePanel(
                 // Only before a try (the score's frame keeps its height: the pads under it keep theirs).
                 val waiting = ui is ChallengeUi.Ready
                 val bpm = if (waiting) screenBpm?.let(::challengeBpm) ?: c.bpm else c.bpm
-                if (nudgeTempo != null && waiting) {
+                val nudge = LocalChallengeTempo.current ?: nudgeTempo
+                if (nudge != null && waiting) {
                     // From the number shown (a project at 150 plays the challenge at 120: « − » gives 115, not 145).
                     val from = Math.round(screenBpm ?: bpm).toInt()
-                    val to: (Int) -> Unit = { step -> nudgeTempo((bpm.toInt() + step).coerceIn(PadChallenge.MIN_BPM.toInt(), PadChallenge.MAX_BPM.toInt()) - from) }
+                    val to: (Int) -> Unit = { step -> nudge((bpm.toInt() + step).coerceIn(PadChallenge.MIN_BPM.toInt(), PadChallenge.MAX_BPM.toInt()) - from) }
                     ChallengeTempoButton(Icons.Filled.Remove, tr("Moins vite"), "padlive_challenge_slower", bpm > PadChallenge.MIN_BPM) { to(-CHALLENGE_TEMPO_STEP) }
                     TempoLight(bpm, on = true)
                     ChallengeTempoButton(Icons.Filled.Add, tr("Plus vite"), "padlive_challenge_faster", bpm < PadChallenge.MAX_BPM) { to(CHALLENGE_TEMPO_STEP) }

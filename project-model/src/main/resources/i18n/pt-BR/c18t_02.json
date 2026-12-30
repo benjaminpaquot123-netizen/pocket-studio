@@ -1,1 +1,6 @@
-{}
+{
+  "La boucle est pleine (%s) : efface des notes pour en ajouter.": "O loop está cheio (%s): apague notas para adicionar outras.",
+  "Mesure %1$d : copiée dans la mesure %2$d.": "Compasso %1$d copiado para o compasso %2$d.",
+  "Mesure %1$d : elle était remplie, elle est remplacée par la mesure %2$d.": "O compasso %1$d estava preenchido: foi substituído pelo compasso %2$d.",
+  "Mesures %1$d et %2$d : déjà pareilles, rien n'a changé.": "Os compassos %1$d e %2$d já são iguais: nada mudou."
+}

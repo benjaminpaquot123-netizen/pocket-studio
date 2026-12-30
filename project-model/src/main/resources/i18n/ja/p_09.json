@@ -1,1 +1,4 @@
-{}
+{
+  "Coups effacés : %d": "消したヒット：%d",
+  "Plus de place au-dessus de la dernière couche : baisse-la pour en ajouter une autre.": "最後のレイヤーの上に空きがありません。下げると、もう1つ追加できます。"
+}

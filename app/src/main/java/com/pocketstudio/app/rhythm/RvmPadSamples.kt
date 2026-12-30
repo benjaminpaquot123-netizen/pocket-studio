@@ -60,6 +60,11 @@ internal fun RhythmViewModel.removeSampleBody() {
     pushPads()
 }
 
+/** C18-rythme-231: another pad is chosen, so the error of the one left goes; an audio track's stays until it is read. */
+internal fun RhythmViewModel.leavePadError() {
+    if (audioFailure?.second !== _sampleTask.value) dismissSampleErrorBody()
+}
+
 internal fun RhythmViewModel.dismissSampleErrorBody() {
     if (_sampleTask.value is SampleTask.Failed) _sampleTask.value = SampleTask.Idle
 }
@@ -73,6 +78,7 @@ internal fun RhythmViewModel.removeSampleOfBody(lane: Int) {
 
 internal fun RhythmViewModel.clearPadBody() {
     val lane = _transport.value.selectedPad
+    val gone = project.value.drums.lanes[lane].hits.size
     session.edit { p ->
         val lanes = p.drums.lanes.toMutableList()
         lanes[lane] = lanes[lane].copy(hits = emptyMap())
@@ -82,4 +88,6 @@ internal fun RhythmViewModel.clearPadBody() {
         p.copy(drums = p.drums.copy(lanes = lanes, metreBefore = metre))
     }
     pushLane(lane)
+    // V2-182: how many went, with « Annuler ».
+    if (gone > 0) saidDone(tr("Coups effacés : %d", gone))
 }

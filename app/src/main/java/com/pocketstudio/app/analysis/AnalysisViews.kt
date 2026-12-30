@@ -72,13 +72,32 @@ fun SpectrumView(bands: FloatArray?, modifier: Modifier = Modifier) {
         // Lot C18T-10, C18-remix-167: the bars go from left to right in every language, their legend too.
         // V2-200 (lot P-06): each word in the middle of its own bars (the lows to 250 Hz, the highs from 4 kHz).
         com.pocketstudio.ui.LeftToRight {
+            val parts = listOf(tr("Graves") to 0.33f, tr("Médiums") to 0.43f, tr("Aigus") to 0.24f)
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val style = legendStyle(parts, maxWidth)
             Row(Modifier.fillMaxWidth().testTag("spectrum_legend")) {
-                listOf(tr("Graves") to 0.33f, tr("Médiums") to 0.43f, tr("Aigus") to 0.24f).forEach { (word, part) ->
-                    Text(word, style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, textAlign = TextAlign.Center, maxLines = 1, softWrap = false,
+                parts.forEach { (word, part) ->
+                    Text(word, style = style, color = Neon.TextSecondary, textAlign = TextAlign.Center, maxLines = 1, softWrap = false,
                         modifier = Modifier.weight(part))
                 }
             }
+            }
         }
+    }
+}
+
+/** One size for the legend's words: the labels' own, smaller only where one of them would not read whole in its part of [width]. */
+@Composable
+private fun legendStyle(parts: List<Pair<String, Float>>, width: androidx.compose.ui.unit.Dp): androidx.compose.ui.text.TextStyle {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val label = MaterialTheme.typography.labelSmall
+    return androidx.compose.runtime.remember(parts, width, density, label, measurer) {
+        val room = with(density) { width.toPx() }
+        fun sized(k: Float) = label.copy(fontSize = label.fontSize * k, letterSpacing = label.letterSpacing * k)
+        var k = 1f
+        while (k > 0.4f && parts.any { (word, part) -> measurer.measure(word, sized(k), softWrap = false, maxLines = 1).size.width + 2f > room * part }) k -= 0.04f
+        sized(k)
     }
 }
 

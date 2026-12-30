@@ -1,6 +1,7 @@
 #include "AudioTracks.h"
 
 #include <cmath>
+#include <cstdlib>
 
 namespace ps {
 
@@ -18,6 +19,36 @@ void letGo(Voice& v, int declick) {
     } else if (v.fade == 0) {
         v.fade = declick;
     }
+}
+
+// The seconds a frozen track goes on after its song, as its last frames say them (Freeze.TAIL_MARK, far under what is
+// heard), 0 for any other sound. By their ratios: a frozen sound made louder or softer still says them.
+int markedSeconds(const Sample& s) {
+    constexpr int kMark[] = {3, 1, 4, 1, 5, 9, 2, 6}, kCount = 8;
+    if (s.frames() <= kCount) return 0;
+    const int64_t step = s.channels();
+    const float* d = s.data() + (s.frames() - 1 - kCount) * step;
+    const float unit = d[step];
+    if (unit == 0.0f) return 0;
+    for (int i = 0; i < kCount; ++i) {
+        if (!(std::fabs(d[i * step] / unit - static_cast<float>(kMark[i])) < 0.001f)) return 0;
+    }
+    const float seconds = d[kCount * step] / unit;
+    if (!(seconds > 0.5f && seconds < 8.5f)) return 0;
+    const int whole = static_cast<int>(seconds + 0.5f);
+    return std::fabs(seconds - static_cast<float>(whole)) < 0.001f ? whole : 0;
+}
+
+// Whether what is left of `s` past the song's end is a frozen track's tail (P-33, S-86-8). « Geler la piste » says at the
+// end of the sound how many seconds it left there (markedSeconds): half a second around that many, wherever the clip
+// starts (cut at its start, the rest of the cut is in `offset`); a song made shorter since is a bar away at least.
+// A sound frozen before that has no mark: one second, from the song's start. The song ends inside a block (256 frames at
+// most), all of it still to play here. A clip moved by `offset` frames has that much more left.
+bool frozenTail(const Sample& s, int64_t pos, int start, int offset, int declick) {
+    const int64_t second = int64_t{declick} * 200;  // the declick lasts 5 ms
+    const int64_t left = s.frames() - pos - offset;
+    if (const int seconds = markedSeconds(s)) return std::llabs(left - seconds * second) < second / 2;
+    return start == 0 && left >= second - 64 && left <= second + 256 + 64;
 }
 }  // namespace
 
@@ -163,35 +194,22 @@ void AudioTracks::songJump() {
     }
 }
 
-// Whether `s` is as good as silent at frame `at`: for about a millisecond, under -60 dB or, the room's
-// noise, 30 dB under an attack that the declick would soften; or for less, up to an attack that leaps
-// out of it or, however soft, that comes out of as long a silence before `at` (a slow wave crossing
-// zero is no silence). A start there makes no click that is heard.
+// Whether a start at frame `at` of `s` makes no click of its own: its first frame is next to nothing (under
+// -60 dB, or 30 dB under the sound of the declick to come: a wave that crosses zero does not leap), or
+// it is the take's own attack, out of a silence (about a millisecond, or since the last sound cut
+// there). The declick would only take that attack away (P-33, S-n1-1).
 // Bounded: the audio thread calls it.
 bool AudioTracks::quietFrom(const Sample& s, int64_t at) const {
-    const auto peak = [&](int frames) {
-        const int64_t end = std::min<int64_t>(s.frames(), at + std::max(1, frames));
+    const int ch = s.channels();
+    const float* d = s.data();
+    // The loudest value of the frames [from, to).
+    const auto peak = [&](int64_t from, int64_t to) {
         float p = 0.0f;
-        for (int64_t i = at * s.channels(); i < end * s.channels(); ++i) p = std::max(p, std::fabs(s.data()[i]));
+        for (int64_t i = std::max<int64_t>(0, from) * ch; i < std::min(to, s.frames()) * ch; ++i) p = std::max(p, std::fabs(d[i]));
         return p;
     };
-    const float loudest = peak(declick_);
-    const float quiet = std::max(0.001f, 0.03f * loudest);
-    const int ch = s.channels();
-    const int64_t end = std::min<int64_t>(s.frames(), at + std::max(1, declick_ / 5));
-    for (int64_t f = at; f < end; ++f) {
-        for (int c = 0; c < ch; ++c) {
-            const float x = s.data()[f * ch + c];
-            if (std::fabs(x) < quiet) continue;
-            if (f == at) return false;
-            if (std::fabs(x - s.data()[(f - 1) * ch + c]) > 0.05f * loudest) return true;
-            for (int64_t i = std::max<int64_t>(0, at - (end - at)) * ch; i < at * ch; ++i) {
-                if (std::fabs(s.data()[i]) >= quiet) return false;
-            }
-            return at > 0;
-        }
-    }
-    return true;
+    const float quiet = std::max(0.001f, 0.03f * peak(at, at + declick_));
+    return peak(at, at + 1) < quiet || peak(at - std::max(1, declick_ / 5), at) < quiet;
 }
 
 // The clip `pos` frames past its step (before the offset) starts sounding `offset` frames into the block.
@@ -200,9 +218,9 @@ void AudioTracks::startVoice(Track& t, int offset, int64_t pos, double zero) {
     fadeAway(t);
     const int64_t at = pos - t.offset;  // a later clip (offset > 0) is that much behind
     // Picked up in its middle (the song started from there, or the clip moved earlier: C18T-N1), it
-    // rises over the declick: its first sample is anywhere on the wave. From its own start, or from
-    // the silence before its first sound (a take moved to make up for the latency), it keeps its
-    // attack whole.
+    // rises over the declick: its first sample is anywhere on the wave. From its own start, or where
+    // nothing leaps (a take moved to make up for the latency), it keeps its attack whole.
+    if (at >= t.sample->frames()) return;  // moved earlier by more than its length: nothing left
     const int rise = at > 0 && !quietFrom(*t.sample, at) ? declick_ : 0;
     t.voice = at >= 0 ? Voice{t.sample, at, offset, 0, rise, zero} : Voice{t.sample, 0, offset - at, 0, 0, zero};
 }
@@ -240,9 +258,9 @@ void AudioTracks::onStep(int offset, const std::array<int, kTracks>& locals, int
 
 void AudioTracks::stop(bool songEnds) {
     for (auto& t : tracks_) {
-        // A song clip with only its tail left (a frozen track's last note) goes on to its end, as the live track does; a
-        // recording that runs on past the song is cut there.
-        const bool tail = songEnds && t.song && (t.on || t.ringing) && t.voice.sample && t.voice.sample->frames() - t.voice.pos <= declick_ * kTailDeclicks;
+        // A frozen track's last note goes on to its end, as the live track does; a recording that runs on past the song is
+        // cut there. One already ringing goes on (the app says « stop » in its turn).
+        const bool tail = songEnds && t.song && t.voice.sample && (t.ringing || (t.on && frozenTail(*t.voice.sample, t.voice.pos, t.start, t.offset, declick_)));
         // The passes already fading go on to their end: cut, the one that just started over clicked.
         t.ringing = tail;
         if (!tail) letGo(t.voice, declick_);
@@ -257,13 +275,26 @@ void AudioTracks::play(const Track& t, Voice& v, float& l, float& r) {
         return;
     }
     const int64_t frames = v.sample->frames();
-    if (v.pos >= frames) {
-        v = Voice{};
-        return;
+    // Past its end, the last value comes down over the declick: a take cut dead there clicked (P-33, N-n1-1).
+    // Except under the next pass of a loop, which takes over right there (a frame or so later when the
+    // tempo rounds the loop): held under it, that value would sound twice.
+    const int64_t past = v.pos - frames + 1;
+    if (past > 0) {
+        const int64_t faded = v.fade > 0 ? declick_ - v.fade : 0;
+        if (frames <= 0 || past >= declick_ || (&v != &t.voice && past - 1 - faded < declick_ / 5)) {
+            v = Voice{};
+            return;
+        }
     }
+    const int64_t pos = std::min(v.pos, frames - 1);
     float g = t.gain * t.level;
-    if (t.fadeIn > 0 && v.pos < t.fadeIn) g *= static_cast<float>(v.pos) / static_cast<float>(t.fadeIn);
-    if (t.fadeOut > 0 && frames - v.pos < t.fadeOut) g *= static_cast<float>(frames - v.pos) / static_cast<float>(t.fadeOut);
+    if (past > 0) g *= 1.0f - static_cast<float>(past) / static_cast<float>(declick_);
+    if (t.fadeIn > 0 && pos < t.fadeIn) g *= static_cast<float>(pos) / static_cast<float>(t.fadeIn);
+    if (t.fadeOut > 0 && frames - pos < t.fadeOut + int64_t{declick_} * 1400) {
+        // A frozen track fades to a second after its song, however long its tail: heard at the song's end (P-33, S-86-8).
+        const int64_t left = frames - pos - int64_t{std::max(0, markedSeconds(*v.sample) - 1)} * declick_ * 200;
+        if (left < t.fadeOut) g *= static_cast<float>(std::max<int64_t>(0, left)) / static_cast<float>(t.fadeOut);
+    }
     if (v.fade > 0) {
         g *= static_cast<float>(v.fade) / static_cast<float>(declick_);
         if (--v.fade == 0) {
@@ -274,11 +305,11 @@ void AudioTracks::play(const Track& t, Voice& v, float& l, float& r) {
     if (v.rise > 0) g *= 1.0f - static_cast<float>(v.rise--) / static_cast<float>(declick_);
     const float* d = v.sample->data();
     if (v.sample->channels() == 2) {
-        l += d[v.pos * 2] * g;
-        r += d[v.pos * 2 + 1] * g;
+        l += d[pos * 2] * g;
+        r += d[pos * 2 + 1] * g;
     } else {
-        l += d[v.pos] * g;
-        r += d[v.pos] * g;
+        l += d[pos] * g;
+        r += d[pos] * g;
     }
     ++v.pos;
 }

@@ -1,1 +1,4 @@
-{}
+{
+  "Touche des notes ou trace un cadre pour les choisir (cadre : tiens d'abord le doigt sur une case vide, puis glisse) ; glisse une note choisie pour tout déplacer. Couloir du bas : la force de chaque note.": "Sentuh not atau gambar kotak untuk memilihnya (kotak: tahan dulu jarimu di kotak kosong, lalu geser); geser not terpilih untuk memindahkan semuanya. Lajur bawah: velocity tiap not.",
+  "Touche une case : ajoute une note. Touche une note : l'enlève ; si elle est choisie, il faut deux touches : « Aucune », puis la note. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "Sentuh kotak: menambah not. Sentuh not: menghapusnya; jika terpilih, perlu dua sentuhan: “Tidak ada”, lalu notnya. Tekan lama: menunya (velocity, salin, hapus…). Geser: memindah, ujungnya: memanjangkan. Angka di atas: satu birama penuh. Lajur bawah: geser untuk mengatur velocity."
+}

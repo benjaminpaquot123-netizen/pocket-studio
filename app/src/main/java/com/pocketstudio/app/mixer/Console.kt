@@ -1,6 +1,7 @@
 package com.pocketstudio.app.mixer
 
 
+import com.pocketstudio.model.activeFx
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -268,10 +269,10 @@ private fun ConsoleStrip(info: StripInfo, c: Channel, meter: () -> Float, action
                 c.volume, { actions.setVolume(index, it) }, muted, tr("Volume de %s", name), "volume_$index", height = faderHeight,
                 modifier = if (first) Modifier.spot("console_fader", tr("Glisse : volume")) else Modifier,
             )
-            Text(faderDb(c.volume).replace(" dB", ""), style = MonoStyle.copy(fontSize = 12.sp), color = Neon.Cyan, maxLines = 1)
+            // P-02 (V2-165): the number with its unit, smaller in big text rather than cut.
+            com.pocketstudio.ui.FitText(faderDb(c.volume), style = MonoStyle.copy(fontSize = 12.sp), color = Neon.Cyan, min = 7.sp)
             // L02 (DIALOG-87): an ambience made of quick controls only (« Sous l'eau ») counts too, one per control moved.
-            val active = c.inserts.count { it.effect != com.pocketstudio.model.EffectType.NONE } +
-                com.pocketstudio.model.Macros.sanitized(c.macros).withIndex().count { (i, v) -> kotlin.math.abs(v - com.pocketstudio.model.Macros.DEFAULTS[i]) > 0.01f }
+            val active = c.activeFx()
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (active > 0) {
                     // S-g11 (seat Ac): the effects badge opens the strip's effects, as its name does. Seen at least
@@ -461,6 +462,8 @@ private fun StripSheet(
                 )
                 TextButton(onClick = close, modifier = Modifier.testTag("strip_sheet_close")) { Text(tr("Fermer")) }
             }
+            // P-02 (V2-313): over what scrolls, so it never leaves the screen.
+            RecordingLight(Modifier.padding(horizontal = 16.dp).padding(bottom = 6.dp).testTag("strip_sheet_recording"))
         },
     ) {
         Column(
@@ -513,7 +516,7 @@ private fun StripSheet(
                 }
             }
             Text(tr("Effets"), style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("effects_$index"))
-            androidx.compose.runtime.CompositionLocalProvider(LocalFxTrackName provides name) { EffectsBox(index, c, actions) }
+            androidx.compose.runtime.CompositionLocalProvider(LocalFxTrackName provides name, LocalRecordingSaid provides true) { EffectsBox(index, c, actions) }
         }
     }
 }
@@ -566,6 +569,8 @@ private fun PadSheet(channels: List<Channel>, actions: MixerActions, padNames: (
                 )
                 TextButton(onClick = close, modifier = Modifier.testTag("pad_sheet_close")) { Text(tr("Fermer")) }
             }
+            // P-02 (V2-313): over what scrolls, so it never leaves the screen.
+            RecordingLight(Modifier.padding(horizontal = 16.dp).padding(bottom = 6.dp).testTag("pad_sheet_recording"))
         },
     ) {
         Column(
@@ -595,7 +600,7 @@ private fun PadSheet(channels: List<Channel>, actions: MixerActions, padNames: (
             val ch = com.pocketstudio.model.Mixer.padChannel(lane)
             Text(tr("Effets · %s", tr("pad %1\$d (%2\$s)", lane + 1, besidePad(lane))), style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("pad_sheet_title"))
             androidx.compose.runtime.key(lane) {
-                androidx.compose.runtime.CompositionLocalProvider(LocalFxTrackName provides padNames(lane)) { EffectsBox(ch, channels.getOrElse(ch) { Channel() }, actions) }
+                androidx.compose.runtime.CompositionLocalProvider(LocalFxTrackName provides padNames(lane), LocalRecordingSaid provides true) { EffectsBox(ch, channels.getOrElse(ch) { Channel() }, actions) }
             }
         }
     }

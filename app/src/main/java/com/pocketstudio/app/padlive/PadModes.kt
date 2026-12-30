@@ -15,6 +15,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,6 +40,9 @@ import com.pocketstudio.ui.pillColors
 /** LP-34: a pad's name, short enough for its square. */
 internal const val PAD_NAME_MAX = 24
 
+/** T18-13, V2-091: the choice of a pad's sound is open over Pad Live: closed, the sheet it was opened from comes back. */
+internal val LocalPadSoundChoice = compositionLocalOf { false }
+
 /**
  * A pad's settings (its corner touched, or a long touch for TalkBack): how it plays (« Coup », «
  * Boucle », « Tenir »), its « un seul à la fois » group, a loop's length, its volume, another
@@ -46,7 +50,7 @@ internal const val PAD_NAME_MAX = 24
  */
 @OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-internal fun PadSettingsSheet(pad: Int, clip: LiveClip, actions: PadLiveActions, beatsPerBar: Int = 4, close: () -> Unit) {
+internal fun PadSettingsSheet(pad: Int, clip: LiveClip, actions: PadLiveActions, beatsPerBar: Int = 4, changing: () -> Unit = {}, close: () -> Unit) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val chips = pillColors()
     ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("padlive_settings")) {
@@ -107,7 +111,7 @@ internal fun PadSettingsSheet(pad: Int, clip: LiveClip, actions: PadLiveActions,
             ProSlider(clip.gain, { actions.setGain(pad, it) }, valueRange = 0f..2f, label = tr("Volume"), valueText = com.pocketstudio.model.i18n.percent(kotlin.math.round(clip.gain * 100).toInt()), modifier = Modifier.testTag("padlive_gain"))
             PadSoundSettings(pad, clip, actions)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { close(); actions.browse(pad) }, modifier = Modifier.weight(1f).testTag("padlive_change_sound")) {
+                OutlinedButton(onClick = { close(); changing(); actions.browse(pad) }, modifier = Modifier.weight(1f).testTag("padlive_change_sound")) {
                     Text(tr("Changer le son"))
                 }
                 OutlinedButton(onClick = { close(); actions.clear(pad) }, modifier = Modifier.weight(1f).testTag("padlive_clear")) {

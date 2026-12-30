@@ -13,8 +13,8 @@ data class MixTip(val id: String, val text: String, val fix: String, val ch: Int
 
 /**
  * The Mode simple's mix tips, the most urgent first (only the first one shows): the output
- * clipping, a solo left on, a track measured out of its place by the Guide (the bass against the
- * kick first), then, unmeasured, a bass pushed over the assistant's level or a fader pushed near the top.
+ * clipping, a solo left on, a track that plays lowered until it is nearly silent (V2-419; at zero,
+ * it is meant), a track measured out of its place by the Guide (the bass against the kick first), then, unmeasured, a bass pushed over the assistant's level or a fader pushed near the top.
  */
 object MixTips {
     /** A fader this high (dB) is « presque à fond » (the top is about +3.9 dB). */
@@ -22,6 +22,9 @@ object MixTips {
 
     /** The bass this much over the assistant's level (dB) gets in the kick's way. */
     const val BASS_OVER_DB = 2f
+
+    /** A track this low (dB) is hardly heard any more. */
+    const val LOW_DB = -30f
 
     /** What the « Ça sature » tip takes off the master (dB). */
     const val CLIP_STEP_DB = 3f
@@ -37,6 +40,13 @@ object MixTips {
         // The acid line is the bass of an acid song.
         val bassRoles = setOf(GuideRoles.BASS, GuideRoles.SUB, GuideRoles.BASS2, GuideRoles.ACID)
         val kickPlays = facts.playing(GuideRoles.KICK).any { audible(p, it) }
+        val heard = facts.tracks.filter { it.channel != Mixer.MASTER && it.channel in 0 until Mixer.CHANNELS && !it.key.startsWith("bus:") && audible(p, it) }
+            .distinctBy { it.channel }
+        // V2-419: lowered by far (put to zero or muted: on purpose, no tip), before the measures (a kick this low sets every
+        // other track out of place). The button gives its starting level back.
+        heard.firstOrNull { t -> lowered(p, facts, t) }?.let { t ->
+            tips += MixTip("low:${t.key}", tr("On n'entend presque plus « %s ».", p.shownName(t)), tr("Lui rendre son volume"), t.channel, -overStart(p, t.channel))
+        }
         // Measured by the Guide: the track furthest from its place, the bass first when it covers the kick.
         facts.fresh?.let { m ->
             val off = GuideLevels.offsets(facts, m).filter { (key, by) -> abs(by) > GuideLevels.TOLERANCE_DB && facts.trackOf(key)?.let { audible(p, it) } != false }
@@ -48,8 +58,6 @@ object MixTips {
                 }
         }
         // Not measured: what the faders say.
-        val heard = facts.tracks.filter { it.channel != Mixer.MASTER && it.channel in 0 until Mixer.CHANNELS && !it.key.startsWith("bus:") && audible(p, it) }
-            .distinctBy { it.channel }
         if (kickPlays) {
             heard.filter { it.role in bassRoles }.firstOrNull { t -> overStart(p, t.channel) >= BASS_OVER_DB }?.let { t ->
                 tips += tip(p, "bass:${t.key}", t, -BASS_OVER_DB, bass = true)
@@ -86,6 +94,11 @@ object MixTips {
     /** [t] is not muted, nor (a pad) the drums it goes through: a silent track covers nothing (C18-rythme-430). */
     private fun audible(p: Project, t: GuideTrack): Boolean =
         p.mixer.channels.getOrNull(t.channel)?.mute != true && !(t.key.startsWith("pad:") && p.mixer.channels.getOrNull(0)?.mute == true)
+
+    /** V2-419: [t] plays, its fader so low that it is hardly heard, far under its starting level. */
+    private fun lowered(p: Project, facts: GuideFacts, t: GuideTrack): Boolean =
+        t.channel in 0 until Mixer.CHANNELS && facts.song.plays(t.key) && p.mixer.channels[t.channel].volume.let { v -> v > 0f && db(v) <= LOW_DB } &&
+            overStart(p, t.channel) <= LOW_DB / 2
 
     private fun overStart(p: Project, ch: Int): Float = db(p.mixer.channels[ch].volume) - db(p.mixer.startVolume(ch))
 

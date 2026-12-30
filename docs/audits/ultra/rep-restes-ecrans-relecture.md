@@ -6,10 +6,10 @@ Relecture en lecture seule par un sous-agent neuf : code, tests, décisions, rap
 
 ## Rouges constatés
 
-- rouge constaté : d2950c551c99f32fed6fb286d67132493260ca1d : rejoué sur 2db836697099ebc115ce20b7b7224f4fd7c344c3 : 8 rouges sur 9, puis 9 verts
-- rouge constaté : bbcaba599bba50c7f0c955aa5b2bb58baa34aed4 : rejoué sur d2950c551c99f32fed6fb286d67132493260ca1d : 10 rouges sur 12, puis 12 verts
-- rouge constaté : 9d789d8e3e9725541319334b417404ff27bbd2c6 : rejoué sur 7b955fa4b406181262054dd652e91ad44e164ba1 : 8 rouges sur 11, puis 12 verts (un test ajouté avec le vert)
-- rouge constaté : 99ee52131e3012a2d25c636d1c717404a18862bd : rejoué sur 7b093e7c95095f69a5259fd9e96a245ee1cb12f1 : 3 rouges sur 15, puis 15 verts
+rouge constaté : d2950c551c99f32fed6fb286d67132493260ca1d : rejoué sur 2db836697099ebc115ce20b7b7224f4fd7c344c3 : 8 rouges sur 9, puis 9 verts
+rouge constaté : bbcaba599bba50c7f0c955aa5b2bb58baa34aed4 : rejoué sur d2950c551c99f32fed6fb286d67132493260ca1d : 10 rouges sur 12, puis 12 verts
+rouge constaté : 9d789d8e3e9725541319334b417404ff27bbd2c6 : rejoué sur 7b955fa4b406181262054dd652e91ad44e164ba1 : 8 rouges sur 11, puis 12 verts (un test ajouté avec le vert)
+rouge constaté : 99ee52131e3012a2d25c636d1c717404a18862bd : rejoué sur 7b093e7c95095f69a5259fd9e96a245ee1cb12f1 : 3 rouges sur 15, puis 15 verts
 
 ## Trouvé par cette relecture : 7 mineurs, écrits, pas réparés
 

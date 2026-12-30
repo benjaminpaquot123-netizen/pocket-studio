@@ -165,6 +165,39 @@ void testThrowGoesOnOverStopAndACountIn() {
     }
 }
 
+/** S-12-3. The tape stop let go with the shortest return: the sound never comes back louder than it was. */
+void testTapeStopLetGoIsNeverLouder() {
+    float worst = 0.0f;
+    for (const float back : {0.0f, 0.02f, 0.1f, 0.5f}) {
+        float here = 0.0f;
+        for (const int wait : {1, 240, 2400, 9600, 24000}) {
+            for (int k = 0; k < 24; ++k) {
+                ps::TapeStop fx;
+                fx.prepare(kRate);
+                fx.setParam(1, 1.0f);
+                fx.setParam(2, back);
+                const int at = 24000 + wait + k * 14;
+                std::vector<float> l(72000), r;
+                for (size_t i = 0; i < l.size(); ++i) l[i] = 0.5f * std::sin(6.2831853f * 220.0f * static_cast<float>(i) / kRate);
+                r = l;
+                const int cuts[] = {0, 24000, at, 72000};
+                for (int c = 0; c < 3; ++c) {
+                    if (c > 0) fx.setParam(0, c == 1 ? 1.0f : 0.0f);
+                    for (int pos = cuts[c]; pos < cuts[c + 1];) {
+                        const int n = std::min(64, cuts[c + 1] - pos);
+                        fx.process(l.data() + pos, r.data() + pos, n);
+                        pos += n;
+                    }
+                }
+                here = std::max(here, peakOf(l, static_cast<size_t>(at)) / 0.5f);
+            }
+        }
+        std::printf("  return %.2f: peak x%.3f\n", back, here);
+        worst = std::max(worst, here);
+    }
+    CHECK(worst < 1.02f);
+}
+
 }  // namespace p36
 
 #define PS_P36_TESTS \
@@ -172,4 +205,5 @@ void testThrowGoesOnOverStopAndACountIn() {
     {"p36_throw_given_play_again_with_swing_lasts_its_beat", p36::testThrowGivenPlayAgainWithSwingLastsItsBeat}, \
     {"p36_throw_restarted_at_a_new_tempo_lasts_its_beat", p36::testThrowRestartedAtANewTempoLastsItsBeat}, \
     {"p36_throw_goes_on_over_stop_and_a_count_in", p36::testThrowGoesOnOverStopAndACountIn}, \
+    {"p36_tape_stop_let_go_is_never_louder", p36::testTapeStopLetGoIsNeverLouder}, \
 

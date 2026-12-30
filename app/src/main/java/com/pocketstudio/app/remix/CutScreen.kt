@@ -793,7 +793,7 @@ private class SaidPlace {
         val before = more.left.toInt() - gap - left
         val after = right - more.right.toInt() - gap
         val wide = maxOf(before, after)
-        val foot = curve.top.toInt() - gap / 2
+        val foot = minOf(curve.top, view.bottom).toInt() - gap / 2
         if (wide >= leastWide) {
             val h = heightAt(wide)
             val x = if (before >= after) left else right - after

@@ -207,6 +207,7 @@ class RepRestesEcransNoticeBarsTest {
         compose.onNodeWithTag("play_strip", useUnmergedTree = true).assertIsDisplayed()
     }
 
+    @Test fun aWholeLineIsReadAt130() { voicePage(1.3f); aWholeLineIsRead() }
     @Test fun aWholeLineIsReadAt150() { voicePage(1.5f); aWholeLineIsRead() }
 
     private fun aWholeLineIsRead() {

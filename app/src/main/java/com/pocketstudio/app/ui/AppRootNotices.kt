@@ -112,7 +112,10 @@ private fun NoticeOnStrip(strip: IntRange, asks: ShellAsks, card: @Composable ()
     }
 }
 
-/** Where [NoticeOnStrip] lays the notice, or null: letters not that big, a [fix] offered with it, or no strip to lie on. */
+/**
+ * Where [NoticeOnStrip] lays the notice, or null: letters not that big, a [fix] offered with it, or no strip to lie on (the
+ * bar away: the cut, the Timeline).
+ */
 @Composable
 private fun noticeStrip(shell: Shell, fix: Boolean): IntRange? {
     val barEnd by shell.topBarEndState
@@ -120,13 +123,16 @@ private fun noticeStrip(shell: Shell, fix: Boolean): IntRange? {
     val rowHeight by shell.topRowHeightState
     val density = LocalDensity.current
     val letters = density.fontScale * com.pocketstudio.ui.LocalUiScale.current.coerceAtLeast(1f)
-    if (fix || letters <= VERY_BIG_LETTERS || rowHeight <= 0) return null
     val top = rowTop + rowHeight
+    if (fix || letters <= VERY_BIG_LETTERS || rowHeight <= 0 || barEnd < top) {
+        androidx.compose.runtime.SideEffect { shell.asks.stripFolded = false }
+        return null
+    }
     val folds = noticeFoldsStrip(shell, letters)
     androidx.compose.runtime.SideEffect { shell.asks.stripFolded = folds }
     if (folds) return top..top + with(density) { NOTICE_LINE_FOLDED.roundToPx() }
-    // Under the strip, the bar may say more (« Sauvegarde impossible… »): that stays seen.
-    val end = minOf(barEnd, top + with(density) { NOTICE_LINE_MOST.roundToPx() })
+    // The strip's own height, not the bar's: what the bar says under it (the tempo's « Annuler », a crash, a failed save) stays seen.
+    val end = top + with(density) { minOf(STRIP_HEIGHT * density.fontScale, NOTICE_LINE_MOST).roundToPx() }
     return (top..end).takeIf { end - top >= with(density) { NOTICE_LINE_LEAST.roundToPx() } }
 }
 
@@ -139,7 +145,10 @@ private fun noticeFoldsStrip(shell: Shell, letters: Float): Boolean {
     val tab by shell.tabState
     val crash by shell.pendingCrashState
     val saveError by shell.saveErrorState
-    return letters > BIGGEST_LETTERS && !shell.simple && !shell.landscape && tab == AppTab.Audio && crash == null && saveError == null
+    // « Tempo calé sur … · Annuler » is under the strip for a few seconds, and would fold with it.
+    val tempoSaid by shell.rhythmVm.tempoSet.collectAsStateWithLifecycle()
+    return letters > BIGGEST_LETTERS && !shell.simple && !shell.landscape && tab == AppTab.Audio && crash == null && saveError == null &&
+        tempoSaid == null
 }
 
 private const val BIGGEST_LETTERS = 2.2f

@@ -628,7 +628,7 @@ void Mixer::process(const float* const* channels, const float* const* rights, co
         }
         // A throw pressed with no step known (stopped, or just before ▶) lasts a beat of frames, with
         // the clock running or not (C18T-12). The chunk ends with it: the same whatever the blocks.
-        auto framedThrow = [](const Throw& t) { return t.on && t.endStep < 0; };
+        auto framedThrow = [](const Throw& t) { return (t.on || t.held) && t.endStep < 0; };
         if (anyThrow_) {
             for (const auto& strip : throws_) {
                 for (const auto& t : strip) {
@@ -667,7 +667,7 @@ void Mixer::process(const float* const* channels, const float* const* rights, co
                     if (!framedThrow(t)) continue;
                     t.framesLeft -= n;
                     if (t.framesLeft <= 0.0) {
-                        t.on = false;
+                        t.on = t.held = false;
                         updateTargets();
                         updateMasterSends();
                     }
@@ -1207,15 +1207,38 @@ void Mixer::setPerformance(int param, float v) {
     if (param == PerformanceFx::BuildUp) updateMasterSends();
 }
 
-void Mixer::setClockRunning(bool on) {
+void Mixer::setClockRunning(bool on, bool rolling) {
+    if (rolling != rolling_) {
+        rolling_ = rolling;
+        // P-36: a throw going on ends with the stop, but takes up what is left of its beat when ▶ comes
+        // (with a count-in or not) before that beat is over.
+        if (!rolling) throwsToFrames();
+        bool changed = false;
+        if (anyThrow_) {
+            for (auto& strip : throws_) {
+                for (auto& t : strip) {
+                    if (!(rolling ? t.held : t.on && t.carried)) continue;
+                    t.on = rolling;
+                    t.held = !rolling;
+                    changed = true;
+                }
+            }
+        }
+        if (changed) {
+            updateTargets();
+            updateMasterSends();
+        }
+    }
     if (on == clock_) return;
+    // P-36: ▶ given again with a count-in: no step comes for a while, the throw's beat goes on in frames.
+    if (!on) throwsToFrames();
     clock_ = on;
     perf_.setClock(on);
     if (on) lastStep_ = -1;  // C18T-12: the last play's step says nothing of this one's beats
     // ▶: the integrated loudness and the true peak count from here.
     if (on) chain_->meter().reset();
     if (on) return;
-    // Stopped: what waited for a line happens now; a throw counting steps ends.
+    // Stopped (or counting in): what waited for a line happens now.
     reverb_.setFreeze(freezeWant_);
     for (size_t ch = 0; ch < killWant_.size(); ++ch) {
         for (int b = 0; b < Isolator::kBands; ++b) (*isolators_)[ch].setKill(b, killWant_[ch][static_cast<size_t>(b)]);
@@ -1224,7 +1247,6 @@ void Mixer::setClockRunning(bool on) {
         for (int b = 0; b < kBuses; ++b) {
             auto& t = throws_[static_cast<size_t>(ch)][static_cast<size_t>(b)];
             if (t.pending) startThrow(ch, b);
-            else if (t.on && (t.endStep >= 0 || t.carried)) t.on = false;
         }
     }
     if (dropPending_) liveReset();
@@ -1250,7 +1272,7 @@ void Mixer::throwEdge(int ch, int bus, bool on) {
 void Mixer::startThrow(int ch, int bus) {
     auto& t = throws_[static_cast<size_t>(ch)][static_cast<size_t>(bus)];
     t.pending = false;
-    t.carried = false;
+    t.carried = t.held = false;
     t.on = true;
     // One beat: to the step a beat after this one (or a beat of frames with no transport).
     t.endStep = clock_ && lastStep_ >= 0 ? lastStep_ + 4 : -1;
@@ -1265,7 +1287,10 @@ void Mixer::throwsToFrames() {
     for (auto& strip : throws_) {
         for (auto& t : strip) {
             if (!t.on || t.endStep < 0) continue;
-            t.framesLeft = std::max(1.0, (t.endStep - lastStep_) * stepFrames_ - sinceStep_);
+            // P-36: the steps left, an odd one late by the swing; what the step in progress has already
+            // lasted counts at its own length (the tempo may move at the restart itself).
+            const double late = swing_ * ((t.endStep & 1) - (lastStep_ & 1));
+            t.framesLeft = std::max(1.0, (t.endStep - lastStep_ + late - sinceStep_ / lineFrames_) * stepFrames_);
             t.endStep = -1;
             t.carried = true;
         }
@@ -1286,6 +1311,7 @@ void Mixer::liveLine(int step, int stepsPerBar) {
     if (step <= lastStep_ && anyThrow_) throwsToFrames();
     lastStep_ = step;
     sinceStep_ = 0.0;
+    lineFrames_ = stepFrames_;
     const int grid = perf_.gridSteps();
     const bool onGrid = grid <= 0 || step % grid == 0;
     if (dropPending_ && stepsPerBar > 0 && step % stepsPerBar == 0) liveReset();
@@ -1312,11 +1338,11 @@ void Mixer::liveLine(int step, int stepsPerBar) {
                 t.pending = false;
                 t.on = true;
                 t.endStep = step + 4;
-                t.carried = false;
+                t.carried = t.held = false;
                 t.framesLeft = 4.0 * stepFrames_;
                 changed = true;
             }
-            any |= t.on || t.pending;
+            any |= t.on || t.pending || t.held;
         }
     }
     anyThrow_ = any;

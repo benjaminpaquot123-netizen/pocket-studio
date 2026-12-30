@@ -1943,7 +1943,7 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
     mixer_.setStepFrames(sequencer_.samplesPerStep());
     mixer_.setSwing(sequencer_.swing());
     // Steps arrive (the count-in's do not count): the live effects wait for the grid's lines.
-    mixer_.setClockRunning(sequencer_.running() && lastTransport_ >= 0);
+    mixer_.setClockRunning(sequencer_.running() && lastTransport_ >= 0, sequencer_.running());
     {
         float* lefts[AudioTracks::kTracks];
         float* rs[AudioTracks::kTracks];

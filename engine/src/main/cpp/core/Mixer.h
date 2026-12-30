@@ -229,6 +229,7 @@ public:
     const LongFxPool& longFxPool() const { return *pool_; }  // tests
     // The song's swing (0..0.75), for the choppers' sixteenths.
     void setSwing(double swing) {
+        swing_ = swing;
         for (auto& c : chops_) c.setSwing(swing);
         for (auto& strip : inserts_) {
             for (auto& slot : strip) slot.setSwing(swing);
@@ -258,7 +259,9 @@ public:
     // the send buses here (reverb freeze, whole-mix throws, « Drop » and « Tout remettre »).
     void setPerformance(int param, float v);
     // A transport runs (steps arrive with sidechainEvent): live switches wait for the grid's lines.
-    void setClockRunning(bool on);
+    // [rolling]: the transport itself runs, its count-in included (the clock is off during it).
+    void setClockRunning(bool on, bool rolling);
+    void setClockRunning(bool on) { setClockRunning(on, on); }
     // A setting a song curve moves on a step (the Live page's effects: PerformanceFx, the bus
     // returns, a strip's macros and chopper), `offset` frames into the next process() call: on
     // that frame, whatever the size of the blocks (a recorded performance plays back as it was).
@@ -484,7 +487,10 @@ private:
     void liveReset();
     void updateMasterSends();
     bool clock_ = false;
+    bool rolling_ = false;
     double stepFrames_ = 6000.0;
+    double swing_ = 0.0;
+    double lineFrames_ = 6000.0;  // the length of a step when lastStep_ began: what sinceStep_ is counted at
     int lastStep_ = -1;
     double sinceStep_ = 0.0;  // frames since lastStep_
     bool freezeWant_ = false, dropWant_ = false, resetWant_ = false, dropPending_ = false;
@@ -493,6 +499,7 @@ private:
         int endStep = -1;
         double framesLeft = 0.0;
         bool carried = false;  // counted in steps until ▶ was given again: still the transport's
+        bool held = false;     // cut by a stop, its beat not over: it goes on if ▶ comes before that (P-36)
     };
     // Per strip and bus (the master's index, kMaster, is the whole mix's).
     std::array<std::array<Throw, kBuses>, kChannels> throws_{};

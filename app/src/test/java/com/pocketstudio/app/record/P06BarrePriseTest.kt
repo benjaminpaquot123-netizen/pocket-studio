@@ -55,6 +55,8 @@ class P06BarrePriseTest {
     private var font by mutableStateOf(1f)
     private var compact by mutableStateOf(false)
     private var lang by mutableStateOf(Lang.FR)
+    private var page by mutableStateOf(0)
+    private var alive = false
     private var take by mutableStateOf<NoteTakeUi?>(null)
     private var counter by mutableStateOf<String?>(null)
     private val wrong = ArrayList<String>()
@@ -71,7 +73,8 @@ class P06BarrePriseTest {
             LocalLayoutDirection provides com.pocketstudio.ui.layoutDirectionOf(lang.rtl),
         ) {
             PocketStudioTheme {
-                key(width, font, compact, lang) {
+                // [alive]: the same bar all along, as the page keeps it when the phone's letters change.
+                key(if (alive) page else listOf(width, font, compact, lang)) {
                     Column(Modifier.width(width.dp).testTag("bar_box")) {
                         RecordBar(RecordBarUi(take, tr("Enregistrer ma mélodie"), counter = { counter }), RecordBarActions(), compact = compact)
                     }
@@ -136,8 +139,8 @@ class P06BarrePriseTest {
     @Test
     fun theBarKeepsItsHeightFromTheButtonToTheTake() {
         bar()
-        for (low in listOf(false, true)) for (w in listOf(253, 312, 336, 363, 387)) for (f in listOf(1f, 1.15f, 1.3f, 1.5f, 2f)) {
-            idle(w, f, low)
+        for (l in Lang.entries) for (low in listOf(false, true)) for (w in if (l == Lang.FR) listOf(253, 312, 336, 363, 387) else listOf(253, 336)) for (f in if (l == Lang.FR) listOf(1f, 1.15f, 1.3f, 1.5f, 2f) else listOf(1f, 1.3f, 2f)) {
+            idle(w, f, low, l)
             val before = high()
             counter = "Couplet · mes. 12/16"
             show(TakePhase.COUNT_IN)
@@ -146,7 +149,44 @@ class P06BarrePriseTest {
             val taking = high()
             show(TakePhase.RECORDING, notes = 12)
             val played = high()
-            if (listOf(counting, taking, played).any { abs(it - before) > 0.6f }) wrong += "$w dp × $f${if (low) ", low" else ""}: $before dp, then $counting, $taking and $played"
+            if (listOf(counting, taking, played).any { abs(it - before) > 0.6f }) wrong += "$l $w dp × $f${if (low) ", low" else ""}: $before dp, then $counting, $taking and $played"
+        }
+        verdict()
+    }
+
+    /** S-t17mix-1 again: a page opened during a take has the height its button will have, at every size and in every language. */
+    @Test
+    fun aPageOpenedDuringATakeHasTheButtonsHeight() {
+        alive = true
+        bar()
+        for (l in Lang.entries) for (low in listOf(false, true)) for (w in listOf(253, 336)) for (f in listOf(1f, 1.3f, 2f)) {
+            idle(w, f, low, l)
+            show(TakePhase.RECORDING, notes = 3)
+            page++
+            compose.waitForIdle()
+            compose.onNodeWithTag("record_running").fetchSemanticsNode()
+            val taking = high()
+            take = null
+            compose.waitForIdle()
+            if (abs(high() - taking) > 0.6f) wrong += "$l $w dp × $f${if (low) ", low" else ""}: $taking dp in the take, ${high()} after"
+        }
+        verdict()
+    }
+
+    /** S-t17mix-1 again: letters made bigger during the take, the bar takes the height the button has with them. */
+    @Test
+    fun biggerLettersDuringATakeGiveTheButtonsNewHeight() {
+        alive = true
+        bar()
+        for (w in listOf(253, 336)) for (from in listOf(1f, 1.3f, 2f)) for (to in listOf(1f, 1.3f, 2f)) {
+            idle(w, from)
+            show(TakePhase.RECORDING, notes = 3)
+            font = to
+            compose.waitForIdle()
+            val taking = high()
+            take = null
+            compose.waitForIdle()
+            if (abs(high() - taking) > 0.6f) wrong += "$w dp, × $from then × $to: $taking dp in the take, ${high()} after"
         }
         verdict()
     }
@@ -155,13 +195,13 @@ class P06BarrePriseTest {
     @Test
     fun theTakesTitleReadsInOnePiece() {
         bar()
-        for (c in listOf(null, "Couplet · mes. 12/16")) for (w in listOf(312, 336, 363, 387)) for (f in listOf(1f, 1.15f, 1.3f, 1.5f, 2f)) {
-            idle(w, f)
+        for (l in Lang.entries) for (c in listOf(null, "Couplet · mes. 12/16")) for (w in if (l == Lang.FR) listOf(312, 336, 363, 387) else listOf(312, 336)) for (f in if (l == Lang.FR) listOf(1f, 1.15f, 1.3f, 1.5f, 2f) else listOf(1f, 1.3f, 2f)) {
+            idle(w, f, l = l)
             counter = c
             show(TakePhase.RECORDING)
-            titleWhole("$w dp × $f, counter $c")
+            titleWhole("$l $w dp × $f, counter $c")
             show(TakePhase.RECORDING, notes = 12)
-            titleWhole("$w dp × $f, counter $c, 12 notes")
+            titleWhole("$l $w dp × $f, counter $c, 12 notes")
         }
         verdict()
     }
@@ -170,7 +210,7 @@ class P06BarrePriseTest {
     @Test
     fun theTakesTitleReadsWholeAt130And130() {
         bar()
-        for (l in Lang.entries.filter { it != Lang.JA && it != Lang.KO && it != Lang.ZH_CN }) for (c in listOf(null, "Couplet · mes. 12/16")) {
+        for (l in Lang.entries) for (c in listOf(null, "Couplet · mes. 12/16")) {
             idle(253, 1.3f, l = l)
             counter = c
             show(TakePhase.RECORDING, notes = 12)
@@ -183,15 +223,15 @@ class P06BarrePriseTest {
     @Test
     fun onAVeryNarrowScreenNoWordIsCut() {
         bar()
-        for (c in listOf(null, "Couplet · mes. 12/16")) {
-            idle(253, 1f)
+        for (l in Lang.entries) for (c in listOf(null, "Couplet · mes. 12/16")) {
+            idle(253, 1f, l = l)
             counter = c
             show(TakePhase.COUNT_IN)
-            whole("record_running", "count-in, counter $c")
+            whole("record_running", "$l count-in, counter $c")
             show(TakePhase.RECORDING)
-            titleWhole("take, counter $c")
+            titleWhole("$l take, counter $c")
             show(TakePhase.RECORDING, notes = 12)
-            titleWhole("12 notes, counter $c")
+            titleWhole("$l 12 notes, counter $c")
         }
         verdict()
     }

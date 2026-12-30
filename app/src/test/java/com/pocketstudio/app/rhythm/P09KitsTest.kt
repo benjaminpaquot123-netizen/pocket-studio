@@ -240,6 +240,22 @@ class P09KitsTest {
         assertEquals("the hit put meanwhile", 1, vm.project.value.drums.lanes[0].hits.size)
     }
 
+    /** C18-rythme-375: « Je garde un son d'une piste audio : il se rejoue avec le volume et les fondus de la piste. » */
+    @Test
+    fun aKeptClipHasItsVolumeAndItsFades() {
+        val vm = open(withClip(clip.copy(gain = 0.5f, fadeIn = 0.4f, fadeOut = 0.2f)), "a.wav")
+        val before = MySoundLibrary.sounds.value.map { it.id }.toSet()
+        assertTrue(vm.keepAudioClipInLibrary(vm.project.value.audioTracks[0].id))
+        waitUntil("never kept: ${vm.notice.value}") { MySoundLibrary.sounds.value.any { it.id !in before } }
+        val id = MySoundLibrary.sounds.value.first { it.id !in before }.id
+        var kept: Pcm? = null
+        CoroutineScope(Dispatchers.Main).launch { kept = MySoundLibrary.load(app, id) }
+        waitUntil("never read back") { kept != null }
+        val at = { seconds: Double -> kept!!.data[(seconds * 48_000).toInt() * kept!!.channels] }
+        // The file holds 0.5 everywhere.
+        assertEquals("start, half the fade in, middle, half the fade out", listOf(0f, 0.125f, 0.25f, 0.125f), listOf(0.0, 0.2, 0.6, 0.9).map { s -> Math.round(at(s) * 1000) / 1000f })
+    }
+
     /** S-88-1: « Un fichier de presque deux minutes, pris en entier, n'est pas dit trop long. » */
     @Test
     fun aFileOfAlmostTwoMinutesIsNotSaidTooLong() {

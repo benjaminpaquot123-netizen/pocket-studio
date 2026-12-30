@@ -2,12 +2,7 @@ package com.pocketstudio.bentest
 
 import android.app.Application
 import androidx.activity.ComponentActivity
-import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -55,26 +50,11 @@ class BoutonsV37Test {
         listOf("carnet.tsv", "passage.txt", "paquet.txt", "retest.txt", "derniere.tsv", Robot.VERTS_AVANT).forEach { File(Robot.dir(app), it).delete() }
     }
 
-    /** 1 and 4: two big buttons with their count; no button for green tests without a touch; Benjamin's own tools stay. */
+    /** Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. ») replaces « two big buttons with their count » (twoClearButtonsWithTheirCount): the home holds only the packs and the report. */
     @Test
-    fun twoClearButtonsWithTheirCount() {
-        var lance: Set<String>? = null
-        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(startRetest = { lance = it }), candidats, rates = 0) }
-        compose.onNodeWithTag("bentest_jamais").performScrollTo().assertIsDisplayed().assertTextContains("Jamais testés (2)")
-        compose.onNodeWithTag("bentest_controler").performScrollTo().assertIsDisplayed().assertTextContains("À recontrôler (3)")
-        // Folded: the tests that replay green steps are not on the first screen.
-        listOf("bentest_tout", "bentest_scenarios", "bentest_lancer", "bentest_retest", "bentest_moteur_seul", "bentest_moteur_seul_long", "bentest_guides", "bentest_rates")
-            .forEach { compose.onNodeWithTag(it).assertDoesNotExist() }
-        // What serves Benjamin stays: the report, the microphone, the ear, the Remix (to import the MP3s).
-        listOf("bentest_micro", "bentest_oreille", "bentest_remix", "bentest_generer_rapport").forEach { compose.onNodeWithTag(it).assertExists() }
-        compose.onNodeWithTag("bentest_jamais").performScrollTo().performClick()
-        assertEquals(setOf("style_neuf_a", "style_neuf_b"), lance)
-        compose.onNodeWithTag("bentest_controler").performScrollTo().performClick()
-        assertEquals(setOf(controle, "latence", "images"), lance)
-        // The folded tests come back with one touch on « Autres tests ».
-        compose.onNodeWithTag("bentest_autres").performScrollTo().performClick()
-        compose.onNodeWithTag("bentest_tout").assertExists()
-        compose.onNodeWithTag("bentest_retest").assertExists()
+    fun theTwoButtonsLeftTheHome() {
+        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions()) }
+        compose.seulementLesPaquets()
     }
 
     /** 2: « Jamais testés » holds only the steps never played on this phone: no control, no green, no red, no opening. */

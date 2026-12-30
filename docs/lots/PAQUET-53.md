@@ -241,3 +241,4 @@ Rejeux sur le même code, atelier à part, une seule JVM :
 - Fusion des textes de l'intégration (`08eead6c61`), essayée en mémoire : aucun conflit, 4 fichiers (`docs/DECISIONS.md`, `docs/REGLES-CHEF.md`, `docs/RETOURS.md`, `EN-COURS.md`), aucun code.
 - `filtres` : **vert** (1716 s, 554 classes, 3438 tests, 0 rouge, 935 sautés), joué une seule fois, dans un atelier neuf. `T1802NewNameTest`, `C18t32RetourAssistantTest` et `RepEtage1bRetourOuvertureTest` : 4 tests chacun, 0 sauté, 0 rouge, dans la grande suite.
 - `prevol-classes` : **vert** (1086 s, 28 classes, 732 tests). `prevol-garde` : **vert** (1001 s, 50 classes, 774 tests).
+- `prevol-modele` : **vert** (305 s, 521 classes, 2471 tests). `rejeux-1` : **vert** (2284 s, self-test compris). Les cinq pièces ont été jouées une seule fois chacune sur `e5f181fc9c`. `traces` lancé.

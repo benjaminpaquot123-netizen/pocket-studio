@@ -56,28 +56,46 @@ dry_merge() {
 # does for its base. A file they disagree on keeps its conflict marks there, so it still differs from the branch and
 # is still checked. A git that cannot merge in memory: the single ancestor, as before (stricter, never looser).
 common_base() { # <head> <branch>
-  local bases one next tree rc
+  local bases
   bases="$(git merge-base --all "$1" "$2")" || return 1
-  one="$(printf '%s\n' "$bases" | head -1)"
-  for next in $(printf '%s\n' "$bases" | sed 1d); do
+  # shellcheck disable=SC2086 # one word per base
+  joined $bases || git merge-base "$1" "$2"
+}
+# These commits merged in memory. (Dated as the newest of them, as the portal's: the same twice give the same text.)
+joined() { # <commit> [<commit> …]
+  local one="$1" next tree rc day
+  shift
+  for next in "$@"; do
     rc=0
     tree="$(dry_merge "$one" "$next")" || rc=$?
-    [ "$rc" -le 1 ] || { git merge-base "$1" "$2"; return; }
+    [ "$rc" -le 1 ] || return 1
+    day="@$(git show -s --format=%ct "$one" "$next" | sort -n | tail -1) +0000"
     one="$(GIT_AUTHOR_NAME=pre-vol GIT_AUTHOR_EMAIL=pre-vol@localhost GIT_COMMITTER_NAME=pre-vol GIT_COMMITTER_EMAIL=pre-vol@localhost \
-      git commit-tree "$(printf '%s\n' "$tree" | head -1)" -p "$one" -p "$next" -m "pre-vol: common base")" || return 1
+      GIT_AUTHOR_DATE="$day" GIT_COMMITTER_DATE="$day" git commit-tree "$(printf '%s\n' "$tree" | sed -n 1p)" -p "$one" -p "$next" -m "pre-vol: common base")" || return 1
   done
   printf '%s\n' "$one"
 }
+# The integration as the team merged it SINCE its review: the common bases the commit read did not hold yet. None: the
+# commit read itself, every file that moved is then the team's own doing. (The portal's « since_review », same rule.)
+since_review() { # <commit read> <branch> <head>
+  local bases base new=""
+  bases="$(git merge-base --all "$2" "$3")" || return 1
+  for base in $bases; do git merge-base --is-ancestor "$base" "$1" || new="$new $base"; done
+  # shellcheck disable=SC2086 # one word per base
+  if [ -z "$new" ]; then git rev-parse "$1^{commit}"; else joined $new || git merge-base "$2" "$3"; fi
+}
 
 # The files to look at after a review: what differs between the commit read and the branch, and what the integration
-# brought since (from the commit read to $base, the integration as the team last merged it) that the team had not
-# touched and that is not in the branch: a file dropped or put back during that merge is in neither side of the first list.
+# brought since (from the commit read to <base>, the integration as the team merged it since) and that is not in the
+# branch as the integration has it: a file dropped or put back during that merge is not in the first list. One the team had
+# changed too is there even when nothing is wrong: « came_by_merge » tells (the portal's list, file for file).
 after_review() { # <commit read> <base> <branch>
   local mb
   names() { git -c core.quotePath=false diff --no-renames --name-only "$@" | sort; }
-  names "$1" "$3"
-  mb="$(common_base "$1" "$2")" || return 0
-  comm -12 <(comm -23 <(names "$mb" "$2") <(names "$mb" "$1")) <(names "$2" "$3")
+  {
+    names "$1" "$3"
+    ! mb="$(common_base "$1" "$2")" || comm -12 <(names "$mb" "$2") <(names "$2" "$3")
+  } | sort -u
 }
 
 # Is this file, in the branch, what merging the integration into the reviewed commit gives? Then the team did not write
@@ -89,7 +107,7 @@ came_by_merge() ( # <file> <commit read> <base> <branch> <with head> <with base>
   # (mode and content; nothing when the file is not there)
   entry() { git ls-tree --full-tree "$1" -- "$2" | cut -f1; }
   read="$(entry "$2" "$1")"; now="$(entry "$4" "$1")"
-  # The integration's own version, today's or the one last merged, of a file the team had not changed when it was read:
+  # The integration's own version, today's or the one merged since, of a file the team had not changed when it was read:
   # brought by a merge. When the team had changed it, only a clean merge of both sides is (below): the integration's
   # text alone means that the reviewed change was undone since.
   for side in head base; do
@@ -342,10 +360,11 @@ for zone in "$@"; do
     else
       after=""
       with_head="$(common_base "$read_sha" "$head")" || with_head=""
-      with_base="$(common_base "$read_sha" "$base")" || with_base=""
+      since="$(since_review "$read_sha" "$branch" "$head")" || since="$base"
+      with_base="$(common_base "$read_sha" "$since")" || with_base=""
       while IFS= read -r f; do
-        [ -n "$f" ] && ! came_by_merge "$f" "$read_sha" "$base" "$branch" "$with_head" "$with_base" && after="$after $f"
-      done < <(after_review "$read_sha" "$base" "$branch" | grep -vxF "$review" || true)
+        [ -n "$f" ] && ! came_by_merge "$f" "$read_sha" "$since" "$branch" "$with_head" "$with_base" && after="$after $f"
+      done < <(after_review "$read_sha" "$since" "$branch" | grep -vxF "$review" || true)
       if [ -z "$after" ]; then
         ok "relecture commitée, « relu : $(git rev-parse --short "$read_sha") », rien n'a changé depuis"
       else

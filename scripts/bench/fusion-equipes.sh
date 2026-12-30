@@ -49,17 +49,36 @@ note() { [ ! -f scripts/bench/alerte-repetition.py ] || python3 -I scripts/bench
 # from the branch, so it is still checked (a binary, or a file one of them deleted, is one version whole: the merge
 # itself stops on it). A git that cannot do it in memory: the single ancestor (stricter, never looser).
 common_base() { # <commit> <commit>
-  local bases one next tree rc
+  local bases
   bases="$(git merge-base --all "$1" "$2")" || return 1
-  one="$(sed -n 1p <<< "$bases")"
-  for next in $(sed 1d <<< "$bases"); do
+  # shellcheck disable=SC2086 # one word per base
+  joined $bases || git merge-base "$1" "$2"
+}
+# These commits put together in memory. (Dated as the newest of them, never of this minute: the marks of a clash name
+# the commit made just before, so the same commits put together twice would not be the same text.)
+joined() { # <commit> [<commit> …]
+  local one="$1" next tree rc day
+  shift
+  for next in "$@"; do
     rc=0
     tree="$(git merge-tree --write-tree --name-only "$one" "$next" 2> /dev/null)" || rc=$?
-    [ "$rc" -le 1 ] && [ -n "$tree" ] || { git merge-base "$1" "$2"; return; }
+    [ "$rc" -le 1 ] && [ -n "$tree" ] || return 1
+    day="@$(git show -s --format=%ct "$one" "$next" | sort -n | sed -n '$p') +0000"
     one="$(GIT_AUTHOR_NAME=portail GIT_AUTHOR_EMAIL=portail@localhost GIT_COMMITTER_NAME=portail GIT_COMMITTER_EMAIL=portail@localhost \
-      git commit-tree "$(sed -n 1p <<< "$tree")" -p "$one" -p "$next" -m "portal: common base")" || return 1
+      GIT_AUTHOR_DATE="$day" GIT_COMMITTER_DATE="$day" git commit-tree "$(sed -n 1p <<< "$tree")" -p "$one" -p "$next" -m "portal: common base")" || return 1
   done
   printf '%s\n' "$one"
+}
+# The integration as the team merged it SINCE its review (REP-BANC-BASES): the common bases the reviewed commit did not
+# hold yet, put together. Those it held already brought nothing since: how the team settled what they disagree on was
+# read, while put together again they show their conflict marks, i.e. a text nobody has (REP-DECOUPE-APPROOT: 70 files said
+# changed, none was). Nothing merged since: the reviewed commit itself, so every file that moved is the team's own doing.
+since_review() { # <commit read> <branch> <head>
+  local bases base new=""
+  bases="$(git merge-base --all "$2" "$3")" || return 1
+  for base in $bases; do git merge-base --is-ancestor "$base" "$1" || new="$new $base"; done
+  # shellcheck disable=SC2086 # one word per base
+  if [ -z "$new" ]; then git rev-parse "$1^{commit}"; else joined $new || git merge-base "$2" "$3"; fi
 }
 # The files that are not the same in two commits (sorted, as comm reads them; [<path>…]: among those only). A file
 # renamed is its old name and its new one: git shows the new one alone, and what was dropped or taken over goes unseen.
@@ -127,8 +146,9 @@ for zone in "${zones[@]}"; do
     || { echo "$zone: the review does not name the commit it read (« relu : <sha> »): not merged." >&2; exit 3; }
   # (A file changed after the review only because the team merged fx-int in, i.e. now equal to fx-int's, is not the team's.)
   after=""
-  # fx-int as the team last merged it (the team may be behind today's fx-int), and what the reviewed commit held of it.
-  fx="$(common_base "eq/$tour-$zone" HEAD)"
+  # fx-int as the team last merged it since the review (the team may be behind today's fx-int), and what the reviewed
+  # commit held of it.
+  fx="$(since_review "$read_sha" "eq/$tour-$zone" HEAD)"
   mb="$(common_base "$read_sha" "$fx")"
   to_read="$(differ "$read_sha" "eq/$tour-$zone")"
   # What fx-int brought since and that is not in the branch as fx-int has it: a file dropped or put back during or after

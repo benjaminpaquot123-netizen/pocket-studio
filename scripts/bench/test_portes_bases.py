@@ -219,6 +219,81 @@ class SinceTheReview(Doors):
                 with self.subTest(name, script=script):
                     self.assertEqual(changed, [self.REGISTER])
 
+    HEAD = "tour\titem\tsiege\tecran\tetat\tcommit\ttest\tnote\tcible\tphrase_acceptation\tsiege_origine\tconstat\n"
+    ROWS = [HEAD, *(f"tour-9\tn{n}\tz\t{n}\tpas pris\tabc\tx\tx\tx\tx\tx\tx\n" for n in range(1, 9))]
+
+    def own(self, rel, first, mine, ours, merged, last, settled=False):
+        """The lot writes <mine> in this shared file and is read. The integration (<ours>, when <merged>) is merged in,
+        with a clash elsewhere settled by hand when <settled> (no replay then); the team leaves the file as <last>."""
+        self.start()
+        self.write(rel, first)
+        self.commit("the shared file")
+        self.git("checkout", "-q", "-b", LOT)
+        self.write(rel, mine)
+        if settled:
+            self.write(CLASH, clash("4 de ce lot"))
+        self.lot()
+        self.git("checkout", "-q", "int")
+        self.write(rel, ours)
+        if settled:
+            self.write(CLASH, clash("4 de l'intégration"))
+        self.commit("the integration")
+        self.git("checkout", "-q", LOT)
+        if merged:
+            self.merge("int", "4 réglé par ce lot" if settled else None)
+        if last is not None:
+            self.write(rel, last)
+            self.commit("the team's last word")
+        self.git("checkout", "-q", "int")
+
+    def test_the_lot_s_own_line_of_the_register_undone_is_said(self):
+        rows, theirs = self.ROWS, [r.replace("pas pris", "tenté") if n == 1 else r for n, r in enumerate(self.ROWS)]
+        mine = [*rows[:7], rows[7].replace("pas pris", "tenté"), rows[8]]
+        for merged, held in ((False, rows), (True, theirs)):
+            for name, last in (("as before", held), ("twice", [*held[:7], mine[7], *held[7:]])):
+                self.own(self.REGISTER, "".join(rows), "".join(mine), "".join(theirs), merged, "".join(last))
+                for script, changed in self.said(os.environ["PATH"]):
+                    with self.subTest(name, merged=merged, script=script):
+                        self.assertEqual(changed, [self.REGISTER])
+
+    def test_the_lot_s_own_line_is_looked_for_without_a_replay_too(self):
+        rows, theirs = self.ROWS, [r.replace("pas pris", "tenté") if n == 1 else r for n, r in enumerate(self.ROWS)]
+        more = rows[8].replace("n8", "neuf")
+        for last, files in ((None, [CLASH]), ("".join(theirs), sorted([CLASH, self.REGISTER]))):
+            self.own(self.REGISTER, "".join(rows), "".join(rows) + more, "".join(theirs), True, last, settled=True)
+            for script, changed in self.said(os.environ["PATH"]):
+                with self.subTest(script=script, undone=last is not None):
+                    self.assertEqual(sorted(changed), files)
+
+    def test_a_json_written_again_with_the_same_values_is_said(self):
+        self.own("app/a.json", '{\n  "a": "1"\n}\n', '{\n  "a": "1",\n  "b": "2"\n}\n', '{\n  "a": "1"\n}\n', False,
+                 '{\n  "b": "2",\n  "a": "1"\n}\n')
+        for script, changed in self.said(os.environ["PATH"]):
+            with self.subTest(script=script):
+                self.assertEqual(changed, ["app/a.json"])
+
+    def test_a_list_of_commits_git_does_not_give_clears_nothing(self):
+        real = shutil.which("git")
+        for given in ("", f'"{real}" "$@" | sed -n 1p; '):
+            self.expect_with(self.fake_git(f'case " $* " in *" rev-list --first-parent "*) {given}exit 128 ;; esac\n'))
+
+    def fake_git(self, lines):
+        folder = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, folder)
+        with open(os.path.join(folder, "git"), "w", encoding="utf-8") as f:
+            f.write(f'#!/usr/bin/env bash\n{lines}exec "{shutil.which("git")}" "$@"\n')
+        os.chmod(os.path.join(folder, "git"), 0o755)
+        return folder + os.pathsep + os.environ["PATH"]
+
+    def expect_with(self, path):
+        def act():
+            self.write("voisin.txt", "voisin\n")
+            self.commit("puts it back")
+        self.older_clash(act)
+        for script, changed in self.said(path):
+            with self.subTest(script=script):
+                self.assertIn("voisin.txt", changed)
+
     def test_a_clash_settled_after_the_review_then_turned_over_is_said(self):
         """A json both sides changed: the merge does not replay, the reading file by file still says it."""
         self.start()
@@ -545,6 +620,7 @@ def side_by_side(ways=4):
     each part under 8 minutes.) Red when one is red, or when the processes did not play every test."""
     names = [f"{type(test).__name__}.{test._testMethodName}"
              for case in unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__]) for test in case]
+    assert len(names) >= ways, names  # (a process given no name would play them all, side by side again)
     runs = [subprocess.Popen([sys.executable, "-I", os.path.abspath(__file__), *names[way::ways]], stderr=subprocess.PIPE,
                              text=True) for way in range(ways)]
     said = [run.communicate()[1] for run in runs]

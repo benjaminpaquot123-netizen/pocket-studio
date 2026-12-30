@@ -1011,25 +1011,6 @@ e7d97be842 « rouge: remix points of lot C18T-52 (frozen track, far bar, notes, 
 d95f90421d « rouge: the release request test runs behind the Gradle guard (test_rel » : rouge sans vert du même test après lui
 bc4c591e3c « rouge: V2-049 back closes a pad's settings before leaving the Live (T1 » : rouge sans vert du même test après lui
 023542df0a « rouge: the parts' letters measured by their drawn size (P-02) » : rouge sans vert du même test après lui
-ad453ed423 « Merge team 17 of t18 (audit ultra) » : fusion sans trace du portail
-2832be74a9 « Merge team 13 of t18 (audit ultra) » : fusion sans trace du portail
-447cf503fd « Merge team restes-fil of rep (audit ultra) » : fusion sans trace du portail
-09d5947b3b « Merge team 33 of p (audit ultra) » : fusion sans trace du portail
-859380e527 « Merge team 08 of t18 (audit ultra) » : fusion sans trace du portail
-2941da5c02 « Merge team 16 of t18 (audit ultra) » : fusion sans trace du portail
-8669e18690 « Merge team 17 of t18 (audit ultra) » : fusion sans trace du portail
-9cea7f1793 « Merge team 38 of p (audit ultra) » : fusion sans trace du portail
-55ebad5cf2 « Merge team 37 of p (audit ultra) » : fusion sans trace du portail
-a4b642263c « Merge team 57b of c18t (audit ultra) » : fusion sans trace du portail
-4d8ead8294 « Merge team 05 of p (audit ultra) » : fusion sans trace du portail
-f3aed10074 « Merge team 07 of p (audit ultra) » : fusion sans trace du portail
-0247edd5c5 « Merge team 02 of p (audit ultra) » : fusion sans trace du portail
-3267bb0464 « Merge team 03 of p (audit ultra) » : fusion sans trace du portail
-8b534cdc96 « Merge team restes-pistes of rep (audit ultra) » : fusion sans trace du portail
-d07c212fda « Merge team 07 of t18 (audit ultra) » : fusion sans trace du portail
-0aead7295b « Merge team 01 of p (audit ultra) » : fusion sans trace du portail
-5766aa7e18 « Merge team 04 of p (audit ultra) » : fusion sans trace du portail
-8f1cd458da « Merge team banc-bases of rep (audit ultra) » : fusion sans trace du portail
 5f27c2c54b « Merge team tests of rep (audit ultra) » : fusion sans trace du portail
 8681637250 « Merge team paquet 26 (REMIX-CODE, MODE-1215, MENU-TEST-1215) [skip ci] » : fusion sans trace du portail
 0a4d97fb2d « Merge team paquet 25 (BANC-FILE-LENTE-1215) [skip ci] » : fusion sans trace du portail
@@ -1206,4 +1187,4 @@ d656ce34a4 « Merge team paquet-t2 (tutorial T2, CI 46781144780 green) » : fusi
 9fee269afd « Merge team paquet-p2c (L4 shell, tour 10) » : fusion sans trace du portail
 e57e378037 « Merge team paquet-projets (project stability, tour 10) » : fusion sans trace du portail
 270 écarts écrits comme voulus dans scripts/bench/juge-ecarts-voulus.tsv (134 bouchés à la main, 136 gardés avec leur raison)
-chantier : 1207 écarts
+chantier : 1188 écarts

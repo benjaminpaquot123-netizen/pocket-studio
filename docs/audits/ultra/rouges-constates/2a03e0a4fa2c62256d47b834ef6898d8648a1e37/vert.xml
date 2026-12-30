@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.projects.RepT17ListeMainThreadTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-30T15:49:41.181Z" hostname="vm" time="5.194">
+  <properties/>
+  <testcase name="theListIsToldOnTheMainThreadWhoeverListens" classname="com.pocketstudio.app.projects.RepT17ListeMainThreadTest" time="4.612"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

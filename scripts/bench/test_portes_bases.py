@@ -276,6 +276,7 @@ class SinceTheReview(Doors):
                  ("the other of its two", [*rows, again], [*rows[:7], mine, rows[8], both], [*rows[:7], ours, rows[8], again],
                   [*rows[:7], ours, mine, rows[8]], True),
                  ("the very row", rows, [*rows[:7], mine, rows[8]], [*rows[:7], ours, rows[8]], [*rows[:7], ours, rows[8]], False),
+                 ("one of two the same", [*rows, rows[7]], rows, [*rows, rows[7], again], [*rows, again], False),
                  ("written twice", rows, [*rows[:7], mine, rows[8]], [*rows, rows[7]], [*rows[:7], mine, rows[8], rows[7]], False))
         for name, first, read, theirs, last, told in cases:
             self.own(self.REGISTER, *("".join(x) for x in (first, read, theirs)), True, "".join(last), settled=True)
@@ -294,6 +295,22 @@ class SinceTheReview(Doors):
         real = shutil.which("git")
         for given in ("", f'"{real}" "$@" | sed -n 1p; '):
             self.expect_with(self.fake_git(f'case " $* " in *" rev-list --first-parent "*) {given}exit 128 ;; esac\n'))
+
+    def test_ancestors_git_cannot_put_together_never_open_the_way(self):
+        """Read against one of the two ancestors only, what the other one held and the team undid would not be seen."""
+        for broken in ("commit-tree", "show -s --format=%ct", "merge-tree"):
+            path = self.fake_git(f'case " $* " in *" {broken} "*) exit 128 ;; esac\n')
+            for n in "ab":
+                def act():
+                    self.write(f"app/{n}.kt", f"{n}\n")
+                    self.commit("undoes a repair")
+                self.relay(act)
+                with self.subTest(broken=broken, undone=n):
+                    code, out = self.portal(PATH=path)
+                    self.assertNotEqual(code, 0, out)
+                    code, out = self.preflight(PATH=path)
+                    self.assertNotEqual(code, 0, out)
+                    self.assertNotIn("rien n'a changé depuis", out)
 
     def fake_git(self, lines):
         folder = tempfile.mkdtemp()

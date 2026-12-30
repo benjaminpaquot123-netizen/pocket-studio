@@ -1415,8 +1415,8 @@ fun TutoPanel(
                         // n° 37: in the Mode simple, each word of the trade of the step (kick, Drop, phrygienne…) said in plain words under it.
                         // Tour 9 T7: folded for room, they come back with the whole instruction (« Lire la suite »), unless the
                         // kit's card is pinned under it (they would shed the card: TutoBigFontTest, kit card at 200 %).
-                        if (alreadySaid == null && !warned && copyWords == null && momentWords(ui) == null && (!examplesFolded || (readAll && kit == null))) com.pocketstudio.app.library.PlainWordsLines(
-                            shownText(ui, step.id, kit != null || kitAway), modifier = Modifier.onSizeChanged { if (it.height > 0) examplesHeight = it.height })
+                        if (alreadySaid == null && !warned && copyWords == null && momentWords(ui) == null && (!examplesFolded || (readAll && kit == null))) PlainWordsOfStep(
+                            shownText(ui, step.id, kit != null || kitAway), Modifier.onSizeChanged { if (it.height > 0) examplesHeight = it.height }, lined)
                         // Closed, on a phone on its side: « ▸ Pourquoi ? » in the words (opened, it is pinned under them).
                         if (why != null && !whyPinned) Why(why, false) { whyOpen = true; held = 0 }
                         if (ui.failed) Text(tr("L'exemple ne s'entend pas : monte le volume du téléphone, puis touche encore « Écouter l'exemple »."), color = Neon.Amber,
@@ -1454,7 +1454,7 @@ fun TutoPanel(
             // T18-14, p01a-D13: the definitions folded, what is left may fit: the button stays, or nothing leads back to them.
             // Not where its row would cut the instruction over the cells ([fits], V1-129): there the instruction whole comes first.
             val folded = examplesFolded && !readAll && kit == null && ui.demo == null && !ui.bravo && alreadyWords(ui) == null && !warned && copyWords == null && momentWords(ui) == null
-            if ((scrolls || folded) && !fits && (!reading || shedAt >= 3 || wordsShed >= 2)) MoreWords(words.canScrollForward || folded, Modifier.layoutId(MORE_ROOM).onSizeChanged { moreHeight = it.height }) {
+            if ((scrolls || folded) && !fits && (!reading || shedAt >= 3 || wordsShed >= 2)) WordsButtons(Modifier.layoutId(MORE_ROOM).onSizeChanged { moreHeight = it.height }, less = if (readAll) { { readAll = false } } else null, shown = words.canScrollForward || folded) {
                 // The first touch unfolds the whole instruction; where the screen is too short for it, the next ones page on.
                 if (!readAll) readAll = true
                 else {
@@ -1465,7 +1465,7 @@ fun TutoPanel(
                 }
             }
             // Control « tuto2 »: unfolded by « Lire la suite », the panel covers the cells to touch: « Réduire » gives them back.
-            if (readAll) LessWords { readAll = false }
+            else if (readAll) LessWords(Modifier.fillMaxWidth()) { readAll = false }
             }
             // T14-TUTO-4 (sweep, techno ch. 3: foldable at 200 %, ja at 100 %): the head shed for the cells took « Chapitres »
             // with it, and nothing led to the chapters any more: it comes back between the arrows.
@@ -1634,6 +1634,30 @@ private fun shownText(ui: TutoUi, stepId: String, kitPending: Boolean): String {
     return if (stepId == READY_STEP) TutoKit.readyText(text, kitPending) else text
 }
 
+/** Under the step's words: « Lire la suite », and once they are unfolded « Réduire » ([less]) beside it. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun WordsButtons(modifier: Modifier, less: (() -> Unit)?, shown: Boolean, more: suspend () -> Unit) {
+    if (less == null) return MoreWords(shown, modifier.fillMaxWidth(), more)
+    // T18-14, p01a-D13 (seat upright, screens 135 to 141): a row each, the two took the words' room (two lines left, the
+    // definitions cut). Side by side; one over the other only where they are too wide (big font).
+    androidx.compose.foundation.layout.FlowRow(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        LessWords(Modifier, less)
+        MoreWords(shown, Modifier, more)
+    }
+}
+
+/** The Mode simple's definitions of the trade words in [french], under the step's words: [line] gives each line to the room's cut. */
+@Composable
+private fun PlainWordsOfStep(french: String, modifier: Modifier, line: @Composable (String, TextStyle, Color, Modifier, FontWeight?) -> Unit) {
+    if (!com.pocketstudio.app.settings.observedSettings().simpleMode) return
+    val said = com.pocketstudio.app.library.PlainWords.of(french)
+    if (said.isEmpty()) return
+    Column(modifier.testTag("wizard_plain_words"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        said.forEach { androidx.compose.runtime.key(it) { line("• $it", MaterialTheme.typography.bodySmall, Neon.TextSecondary, Modifier, null) } }
+    }
+}
+
 /**
  * Under the step's words when they scroll: « Lire la suite », a touch scrolls down ([shown]; at their end the same room
  * stays, empty, so that nothing moves).
@@ -1642,7 +1666,7 @@ private fun shownText(ui: TutoUi, stepId: String, kitPending: Boolean): String {
 private fun MoreWords(shown: Boolean, modifier: Modifier = Modifier, more: suspend () -> Unit) {
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     Row(
-        modifier.fillMaxWidth()
+        modifier
             .then(if (shown) Modifier.clickable(onClickLabel = tr("Lire la suite"), role = androidx.compose.ui.semantics.Role.Button) { scope.launch { more() } }.testTag("tuto_text_more")
             // Its room kept, empty and silent: nothing left for TalkBack to read (fresh review, moyen).
             else Modifier.alpha(0f).clearAndSetSemantics {})
@@ -1656,9 +1680,9 @@ private fun MoreWords(shown: Boolean, modifier: Modifier = Modifier, more: suspe
 
 /** Under the step's words unfolded over the cells to touch: « Réduire », a touch gives the words their low room back. */
 @Composable
-private fun LessWords(less: () -> Unit) {
+private fun LessWords(modifier: Modifier, less: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable(onClickLabel = tr("Réduire"), role = androidx.compose.ui.semantics.Role.Button, onClick = less)
+        modifier.clickable(onClickLabel = tr("Réduire"), role = androidx.compose.ui.semantics.Role.Button, onClick = less)
             .testTag("tuto_text_less").heightIn(min = 32.dp),
         horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically,
     ) {

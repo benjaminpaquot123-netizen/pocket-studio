@@ -2376,3 +2376,4 @@
 - 2026-12-30 · Fichiers ajoutés en cours de lot, oubliés par les fiches du chef : REP-FILTRE reçoit `SimuCma47EtatsTest.kt`, `SimuConsignesTest.kt` (l.633-635) et `RecetteReprise.kt` (l.18), le geste « · Drop » n'existant plus ; REP-PAGE-AUDIO reçoit `SimpleAudioHead` de `AppRootTabAudio.kt`, avec captures de l'en-tête du Remix à 100, 130 et 200 %. Retour arrière : revert du lot.
 - 2026-12-30 · lot « banc-bases » (rep) : 9 décision(s) dans `docs/decisions/rep-banc-bases.md`
 - 2026-12-30 · lot « restes-pistes » (rep) : 7 décision(s) dans `docs/decisions/rep-restes-pistes.md`
+- 2026-12-30 · lot « restes-fil » (rep) : 10 décision(s) dans `docs/decisions/rep-restes-fil.md`

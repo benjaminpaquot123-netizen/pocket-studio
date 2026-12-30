@@ -10,7 +10,7 @@ fichiers: app/src/benTest/java/com/pocketstudio/bentest/RecetteReprise.kt app/sr
 controle: rep-filtre-tuto-3/a | code testé: 19a7dab1c56f6c0151478d77bfe566657bec3399 | bloqués: 0 | graves neufs: 0
 controle: rep-filtre-tuto-3/b | code testé: 19a7dab1c56f6c0151478d77bfe566657bec3399 | bloqués: 0 | graves neufs: 0
 
-Le siège couché a relevé **deux graves**, jugés anciens sans rejeu sur la base : voir « Graves anciens ». Le siège debout, aucun.
+Le siège couché a relevé **deux graves**, présumés anciens, sans rejeu sur la base : voir « Graves anciens ». Le siège debout, aucun.
 
 Les deux sièges ont joué dans `sieges/t18/controle/` ; leur dossier a ensuite été déplacé tel quel dans `sieges/rep/controle/`, où le pré-vol le cherche.
 
@@ -30,7 +30,7 @@ corrige: RF-7 | gravité: moyen
 
 1. S2-1, « Quand je viens de choisir « Coupure », je vois « Morceau » en entier, sans chercher. » La rangée « Boucle / Par partie / Morceau » et le graphe passent en premier ; si tout ne tient pas, la rangée se colle au-dessus du graphe. Siège couché : corrigé (215).
 2. S2-2, « Quand je dessine ma courbe, elle suit mon doigt du début à la fin, le graphe ne bouge pas. » Le lieu était `MixerScreen.kt` seul : le texte de l'entrée « Automation » changeait de nombre de lignes au premier point. `Console.kt` n'a pas eu besoin de changer. Siège couché : corrigé (217, 225, 226) ; en 360×640 à 200 %, tests seuls.
-3. S2-3, « En très grande police, je lis « Chapitres » en entier à chaque étape. » Le mot est là à chaque étape, écrit en entier avec « Précédent » et « Suivant » ; à 100 %, cette rangée passe de 52 à 60 dp de haut. Sous une grille, le panneau ne se replie d'un cran de plus que la page immobile. Tests seuls (`RepFiltreRowWordsTest`, `SimuCma47EtatsTest`) : aucun siège ne joue en très grande police.
+3. S2-3, « En très grande police, je lis « Chapitres » en entier à chaque étape. » Le mot est là à chaque étape, écrit en entier avec « Précédent » et « Suivant » ; à 100 %, « Précédent » et « Suivant » passent de 52 à 60 dp de large, leur hauteur reste 48 dp. Sous une grille, le panneau ne se replie d'un cran de plus que la page immobile. Tests seuls (`RepFiltreRowWordsTest`, `SimuCma47EtatsTest`) : aucun siège ne joue en très grande police.
 4. RF-4, « Quand ma courbe n'est pas sur le Drop, le tuto me dit où la dessiner. » La consigne dit les mesures de la partie. À l'étape techno, dont la courbe se dessine dans la boucle, une courbe tracée en « Morceau » ou dans une autre partie ne disait rien (trouvé par le siège `rep-filtre-tuto-2/a`, écran 279) ; elle dit maintenant « Touche « Par partie », puis dessine la courbe dans « Drop ». » Siège couché, faute faite exprès : corrigé. Panneau replié, la phrase se lit tout de suite (217) ; déplié, seulement après « Lire la suite » (218, 219).
 5. RF-5, « Quand je touche « Créer la partie « Drop » », le Drop est dans le morceau, je peux dessiner tout de suite. » **Pas vu en siège** (bouton jamais proposé à l'étape de la courbe ; vu marcher seulement au chapitre « Construis tes parties », 166-167) : tenu par ses tests et par les parcours CMA-47.
 6. RF-6, « J'ouvre « Le geste du filtre » depuis « Chapitres » sur un morceau vide : l'appli me dit de ranger mes parties (ou les pose), et la courbe dessinée comme elle le dit valide l'étape. » L'appli pose la partie. **Pas joué en siège** (le chapitre de ce nom n'est pas dans leurs deux parcours) : tenu par ses tests et par les parcours CMA-47.
@@ -83,7 +83,7 @@ Tests du lot précisés après leur premier commit rouge : `RepFiltreTutoTest` (
 
 La règle du banc compte grave ce qui se contourne en plus de 3 gestes.
 
-Relevés par le siège couché (techno, Pro) sur le code final. **Ni l'un ni l'autre n'a été rejoué sur la base** ; ils sont jugés anciens parce que le lot ne touche aucun fichier de ces écrans, et que le panneau y est replié, sans la rangée de boutons agrandie par S2-3 :
+Relevés par le siège couché (techno, Pro) sur le code final. **Ni l'un ni l'autre n'a été rejoué sur la base** ; ils sont **présumés anciens** parce que les commits du lot ne touchent aucun fichier de ces écrans, et que le panneau y est replié, sans la rangée de boutons élargie par S2-3. Ce n'est pas une preuve : le lot change `TutoPanel.kt`, qui dessine ce panneau, et les fusions ont changé `SessionScreen.kt`.
 
 1. Structure : les boutons « + Intro »… passent sous le panneau, et la page repart après chaque partie ajoutée (177 à 193, 8 gestes).
 2. « Résonance » : rien ne dit qu'elle reste à régler après « Coupure », la consigne repliée est coupée avant (138 à 144, 5 gestes).
@@ -133,6 +133,10 @@ Aucune du lot : `:project-model:test` est vert en entier.
 ## Restes
 
 - Le grave ancien 3, puis les 1 et 2. Le rouge instable.
+- **Point 4 en partie** (moyen, trouvé par la relecture, lu et pas joué) : `curveAway` (`TutoChecks.kt:1823`) compte des points et les compare à des mesures. Avec « 1 point par temps », une courbe sur un cinquième du Drop passe pour « à sa place » ; si sa forme est mauvaise, le tuto ne dit plus où dessiner. Remède : compter les mesures distinctes, avec un test. Pas réparé : changer le tuto maintenant périme les deux sièges et les tests déjà joués.
+- Point 4, panneau déplié : la phrase « où dessiner » est sous « Lire la suite » (siège couché, 218 et 219) ; replié, elle se lit tout de suite (217).
+- La consigne CMA-47 de `RecetteReprise.kt`, l. 18, est bancale depuis le retrait permis : « trois fois le « + » de sa ligne », sans verbe. Texte proposé : « touche trois fois le « + » de la ligne du Drop, pour lire « × 4 » ». Hors de ce que le chef a permis, à lui de dire oui.
+- Mineurs lus par la relecture (constats 7 à 9) : toucher fragile resté dans `SimuConsignesTest.kt:635` ; graphe qui pourrait bouger en passant de 1 à 2 courbes ; « Mettre « Drop » dans le morceau » absent si une courbe vide existe déjà.
 - Panneau replié : « Partie « Drop » créée (copie du Groove). » cache la consigne jusqu'à « Lire ». Essayé puis retiré : la consigne repliée cite « Automatiser un réglage », et le parcours en petit écran à 200 % touchait cette phrase au lieu du bouton.
 - Le Drop entre à « × 1 » (2 mesures) : on n'entend que le début de la courbe tant que la partie n'est pas allongée. Accepté par le chef.
 - À 200 % : les boutons de la rangée ne font que 31 dp de haut en 360×640 (moyen, ancien) ; la rangée n'est pas jouée par les tests couché ni à 180 % ; « Réussi » collé à « Étape » ; panneau déplié qui couvre l'écran.

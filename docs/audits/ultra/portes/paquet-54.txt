@@ -37,3 +37,8 @@ filtre: p 37 *P37CourbesCelluleTest
 filtre: p 37 *P37MuetTest
 zone: p 38 9cea7f17939eecd832aa2f6fd123125d76299e43
 filtre: p 38 *P38*
+zone: t18 17 8669e186901790c4acd5d2a258fbc22b61f6ac32
+filtre: t18 17 *T1817BrowserTest
+filtre: t18 17 *T1817PacksTest
+filtre: t18 17 *T1817KitTest
+filtre: t18 17 *T1817NamesTest

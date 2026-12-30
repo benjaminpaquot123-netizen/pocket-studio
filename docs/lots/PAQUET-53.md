@@ -232,3 +232,10 @@ Rejeux sur le même code, atelier à part, une seule JVM :
 
 - Juge sur la vraie tête : 1254, soit **1234 attendus** après `traces`, contre 1214 à l'intégration. Aucun refus du juge rencontré : `traces` n'a pas pu être joué.
 - Il faut un lot de réparation sur ces deux tests, puis la porte large et tous les morceaux. Rejouer `filtres` jusqu'à un vert de chance ne serait pas une preuve.
+
+## 14. REP-ETAGE-1B entré : 21 lots, tête `e5f181fc9c` (2026-12-30)
+
+- Nouvelle discussion (la première est pleine), clone complet. `porte-paquet.sh --large eq/paquet-53b rep etage-1b`, lot `0602a7ba0c` : code 0, 11 s, fusion `6296be8525`, fiche `e5f181fc9c`, poussée. Aucun refus, aucune dispense.
+- Les verts de `fe86f946af` sont périmés : toutes les pièces se rejouent, dans l'ordre `filtres`, `prevol-classes`, `prevol-garde`, `prevol-modele`, `rejeux-1`, puis `traces`, les textes de l'intégration, `prevol-controles`.
+- Une pièce Gradle à la fois : `gradle-file.sh` arrête les autres Gradle de la machine, et le self-test de `rejeux-1` occupe exprès tous les processeurs et refuse un Gradle voisin. Les jouer ensemble donnerait de faux rouges.
+- Fusion des textes de l'intégration (`08eead6c61`), essayée en mémoire : aucun conflit, 4 fichiers (`docs/DECISIONS.md`, `docs/REGLES-CHEF.md`, `docs/RETOURS.md`, `EN-COURS.md`), aucun code.

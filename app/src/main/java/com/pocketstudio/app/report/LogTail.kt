@@ -121,10 +121,10 @@ object LogTail {
             RegexOption.MULTILINE,
         )
 
-    /** [named], for a name followed by « : <the cause> »: a name can hold « : » too. Up to a cause known, else up to the last « : ». */
+    /** [named], for a name followed by « : <the cause> »: a name can hold « : » too. Up to where only causes known are left on the line, else up to the last « : ». */
     private fun namedUntilCause(before: String) =
         Regex(
-            "(?<![\\p{L}\\p{N}])($before)(?:[^\\n]*?(?= : (?:$SYSTEM|$APP|$EXCEPTION|$FILE|content://|(?:son|instrument) absent : |zone illisible : ))|[^\\n]*(?= : ))",
+            "(?<![\\p{L}\\p{N}])($before)(?:[^\\n]*?(?= : (?:$FILE|content://|(?:son|instrument) absent : |zone illisible : )|(?= : )(?:$CAUSE++$LINE_END|$CAUSE*+$CLOSED[:,;(]\\s{0,2}+$FAILED(?:$LINE_END|: [^\\n]*)))|[^\\n]*(?= : ))",
             RegexOption.MULTILINE,
         )
 
@@ -150,7 +150,7 @@ object LogTail {
     /** The app's words for it: after a mark (« : », « ( », « , ») only, a name can hold them. */
     private const val APP = "(?:(?:FLAC cut|WAV too|audio too) (?:short|long)|not a (?:WAV|FLAC|zip archive)|unsupported WAV|no data chunk|no data|data not last|no moov|" +
         "bad (?:chunk|box) \\w{1,4}|picture too big|zip not moved|disk full|fichier (?:vide|illisible|absent|trop court|trop long|trop gros)|archive trop grosse|" +
-        "code -?\\d{1,6}(?: SQLITE_\\w{1,40})?|[Uu]nexpected end of (?:stream|file|ZLIB input stream)|error in opening zip file|Not in GZIP format|" +
+        "code -?\\d{1,6}(?: SQLITE_\\w{1,40}(?:\\[\\d{1,5}])?)?|unknown error|Could not open database|[Uu]nexpected (?:EOF|end of (?:stream|file|ZLIB input stream))|error in opening zip file|zip END header not found|Not in GZIP format|" +
         "(?:renommage|suppression|lecture|écriture|ouverture) impossible|illisible|échec|mémoire insuffisante)"
 
     private const val DURATION = "[\\d.,]{1,12} (?:s|ms|Hz|kHz|octets|ko|Ko|Mo)"
@@ -166,6 +166,12 @@ object LogTail {
     private const val EXCEPTION = "(?:(?:[a-z]\\w{0,40}\\.){1,8}[\\w$]{1,60}(?:Exception|Error)|" +
         "(?:IllegalState|IllegalArgument|IO|FileNotFound|EOF|Security|NullPointer|IndexOutOfBounds|Errno|Zip|Serialization|JsonDecoding|UnsupportedOperation)Exception|OutOfMemoryError)$WORD_END"
 
+    /** An exception, or a native library that does not load. */
+    private const val FAILED = "(?:$EXCEPTION|dlopen failed(?=[ »\"”')\\]]{0,4}+$|: (?:cannot locate symbol|library|invalid ELF|\")))"
+
+    /** The end of a line, after the marks that close it. */
+    private const val LINE_END = "[ »\"”')\\]]{0,4}+\\.?$"
+
     /** Causes Android alone writes, kept even in the middle of what goes. */
     private val sure = Regex("(?:$CLOSED[:,;(]?+\\s{0,2}+(?<![\\p{L}\\p{N}_.-])$SYSTEM$WORD_END)++")
 
@@ -175,7 +181,7 @@ object LogTail {
      */
     private val after = Regex(
         "$CAUSE++$CLOSED\\.?\\z|" +
-            "$CAUSE*+(?:$CLOSED[:,;(]\\s{0,2}+(?:$EXCEPTION|dlopen failed)(?:$CLOSED\\z|: [^\\n]*)|" +
+            "$CAUSE*+(?:$CLOSED[:,;(]\\s{0,2}+$FAILED(?:$CLOSED\\z|: [^\\n]*)|" +
             "[»\"”')\\]]{0,4}+\\s?(?:[,;] (?:copie |puis )?[«(\"]?\\s?(?=$FILE|content://)|par (?=<email>))[^\\n]*)",
     )
 

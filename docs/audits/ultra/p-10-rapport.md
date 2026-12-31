@@ -160,6 +160,8 @@ RECALÉ pour une seule raison : 42 fichiers absents de « fichiers: », tous ven
 - `project-model/src/test/kotlin/com/pocketstudio/model/RepRestesMixJsonTest.kt`
 - `scripts/bench/garde-classes.txt`
 
+Trois d'entre eux (`MixerScreen.kt`, `StarterWizard.kt`, `garde-classes.txt`) diffèrent de c943e4e567 parce que la fusion de l'intégration 62a333367d, au départ du lot, y a mêlé les deux côtés ; les autres en sont la copie exacte.
+
 Sans les branches `eq/rep-page-audio` et `eq/rep-restes-mix` dans le clone, le pré-vol refuse aussi `docs/decisions/rep-page-audio.md`, `docs/decisions/rep-restes-mix.md` et quatre rouges (10e2372b08, 52fa2cbc95, da1fa0e713, f67513a8ef) : les récupérer avant de le lancer.
 
 ## Pas vert

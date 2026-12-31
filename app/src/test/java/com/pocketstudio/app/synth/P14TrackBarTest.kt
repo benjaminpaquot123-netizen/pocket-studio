@@ -157,4 +157,19 @@ class P14TrackBarTest {
 
     private fun count(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().size
 
+    /** V2-365: « En Simple, le menu d'une piste me dit où trouver les couches. » */
+    @Test
+    fun theSimpleMenuSaysWhereTheLayersAre() {
+        menu(simple = true)
+        assertEquals("a line about the layers", 1, count("track_menu_layers"))
+        compose.onNodeWithText("Les couches d'une piste sont en Mode Pro, dans « Fiche de la piste ».").assertExists()
+    }
+
+    /** Control: with the sheet in the menu, no such line. */
+    @Test
+    fun theFullMenuHasTheSheetItself() {
+        menu(simple = false)
+        assertEquals(1, count("track_menu_sheet"))
+        assertEquals(0, count("track_menu_layers"))
+    }
 }

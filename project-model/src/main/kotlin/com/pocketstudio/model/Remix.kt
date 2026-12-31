@@ -85,10 +85,11 @@ data class Remix(
 
     /**
      * How much longer the song lasts when it follows [projectBpm] (1 = played as is): songBpm / projectBpm,
-     * or 1 when it does not follow, its tempo is unknown, or the two tempos already match.
+     * or 1 when it does not follow, its tempo is unknown, or the two tempos already match
+     * ([SAME_TEMPO]: nearly the same is not the same, the song would leave the beat over its length, S-28a-4).
      */
     fun stretchFor(projectBpm: Double): Double =
-        if (!followTempo || songBpm <= 0 || projectBpm <= 0 || kotlin.math.abs(songBpm - projectBpm) < 0.05) 1.0 else songBpm / projectBpm
+        if (!followTempo || songBpm <= 0 || projectBpm <= 0 || kotlin.math.abs(songBpm - projectBpm) < SAME_TEMPO) 1.0 else songBpm / projectBpm
 
     /**
      * [stretchFor] as it is heard: 1 too when the two tempos are too far apart for a copy to be made (over twice
@@ -103,6 +104,9 @@ data class Remix(
         copy(stems = stems.mapIndexed { k, s -> if (k == i) transform(s) else s })
 
     companion object {
+        /** Two tempos (BPM) closer than this are one: five minutes apart by under 5 ms. */
+        private const val SAME_TEMPO = 0.001
+
         const val STEMS = 4
         const val MAX_START_BAR = 999
         /** The latest song step the song may come in on: past any song (128 parts of 256 bars of 16 steps). */

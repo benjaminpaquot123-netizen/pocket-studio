@@ -160,6 +160,22 @@ class P49BoardTest {
 
     // --- S-42-8 ----------------------------------------------------------------------------------
 
+    @Test
+    fun aTrackMutedWhileTheBoardIsOpenSaysSo() {
+        val store = CutShelfStore(tmp.newFolder("shelf"))
+        val host = WorkshopTestKit.RouterHost(WorkshopTestKit.project(), store)
+        val set = host.p.remix.setId!!
+        val router = StemBoardRouter(CoroutineScope(Dispatchers.Unconfined), host, WorkshopTestKit.Edits(), WorkshopTestKit.Player())
+        show(640, router, setId = set)
+        val bass = 1
+        fun said() = compose.onAllNodesWithTag("board_cut_$bass", useUnmergedTree = true).fetchSemanticsNodes().size
+        assertEquals("nothing muted yet", 0, said())
+        mute(host, bass, true)
+        assertEquals("« coupée » is said", 1, said())
+        mute(host, bass, false)
+        assertEquals("and no longer once it sounds again", 0, said())
+    }
+
     private fun mute(host: WorkshopTestKit.RouterHost, stem: Int, on: Boolean) {
         val r = host.p.remix
         val stems = List(maxOf(r.stems.size, 4)) { r.stems.getOrNull(it) ?: com.pocketstudio.model.StemMix() }

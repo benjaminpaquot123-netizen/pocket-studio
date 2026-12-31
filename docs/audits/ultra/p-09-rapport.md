@@ -2,7 +2,7 @@
 
 Branche `eq/p-09`, base `b40b136b6ceac57f4958121385770a71a30a9156` (tête finie de P-06). Dernier code de l'appli : `a59ac966658e7353027c304f48247f4b6b4c8faa`.
 
-État : 16 points de la fiche : 13 tentés, 3 déjà faits, 0 non pris.
+État : 16 points de la fiche : 12 tentés, 1 partiel (C18-rythme-313), 3 déjà faits, 0 non pris.
 
 ## Phrases d'acceptation et état
 
@@ -13,7 +13,7 @@ Branche `eq/p-09`, base `b40b136b6ceac57f4958121385770a71a30a9156` (tête finie 
 | C18-rythme-67 | J'ajoute une couche au-dessus d'une couche à 127 : l'appli dit qu'il n'y a plus de place. | tenté |
 | C18-rythme-424 | J'importe un son long : le nombre de mesures annoncé est le vrai. | tenté |
 | C18-rythme-98 | Un seul ↶ enlève le son et la piste audio créée pour lui. | tenté |
-| C18-rythme-313 | Je touche une case pendant « Montre-moi » : la démonstration ne s'entend plus. | tenté |
+| C18-rythme-313 | Je touche une case pendant « Montre-moi » : la démonstration ne s'entend plus. | partiel : tenu en touchant une case, pas en glissant le doigt |
 | C18-rythme-441 | Je capture le morceau : la capture attend que l'instrument soit chargé. | tenté |
 | C18-rythme-375 | Je garde un son d'une piste audio : il se rejoue avec le volume et les fondus de la piste. | tenté |
 | S-72-1 | Un son nommé « Mr. Oizo » ou « v1.2 » garde son nom entier. | tenté |
@@ -54,6 +54,8 @@ a59ac96665 vert: a demonstration touched does not come back with its next pictur
 - S-85-2 : `C18t52FrozenTrackTest#aSoundFileOverTheFrozenSoundGivesTheNotesBack`.
 
 ## Points laissés, avec la ligne voulue
+- **C18-rythme-313, le reste (grave)** : pendant « Montre-moi », glisser le doigt sur les cases, « Remplir » sur les cases pointillées et « Vider · Mesure n » n'arrêtent pas la démonstration. Les coups posés sont perdus à sa fin, et « Annuler » ramène alors la démonstration dans le projet. Défaut d'avant le lot. Cause : `RvmDrumPattern.kt:94` (`paintStepBody`, par `editQuietly`, qui ne prévient pas la démonstration), fichier hors de ma liste. Ligne voulue, en première ligne du bloc `if (paintBefore == null) {` : `endTutoDemoShown()`.
+  Essayé sans rien commiter, sur `13e4e2d0bd` : un trait sur deux cases pendant une démonstration à 77 BPM (projet à 120), sa fin, puis « Annuler ». Sans la ligne : « expected:<120.0 [1, 2] 120.0> but was:<77.0 [] 77.0> » (tempo montré, coups gardés, tempo après Annuler). Avec la ligne : vert. Les autres gestes en modification discrète (`editQuietly`) pendant une démonstration ne sont pas contrôlés.
 - **À côté de C18-rythme-60** : une coupe trouvée par l'appli, puis enlevée par moi pendant une nouvelle recherche, revient. La phrase de la fiche (« posée ») est tenue. Cause : `RvmSlicer.kt:79`, fichier hors de ma liste. Lu dans le code, pas rejoué. Ligne voulue, pas essayée :
   `_slicer.value = now.copy(markers = Slicer.withPlaced(onsets.filter { it !in s.markers || it in now.markers }, now.placed, maxSlices), busy = false)`
 - **À côté de C18-rythme-375** : « Garder » est aussi offert sur une piste gelée. Le moteur y place le fondu de sortie d'après la fin de la chanson (`AudioTracks.cpp:293-297`) ; le son gardé l'a à la fin de son fichier, résonance comprise. Avec un fondu réglé sur une piste gelée, la fin du son gardé n'est donc pas celle entendue. Il manque à l'appli la longueur marquée du son : rien à écrire dans mes fichiers sans elle.
@@ -86,10 +88,16 @@ Deuxième relecture sur `9163811e0f` : 0 bloquant, 1 grave, 6 mineurs.
 - Grave (C18-rythme-313), `a59ac96665` : « Montre-moi » montre plusieurs images. La démonstration se taisait à la case touchée, puis revenait avec l'image suivante. Elle reste maintenant partie jusqu'à sa fin ; la démonstration suivante se voit et s'entend. Ses notes jouées une à une se taisent aussi (lu dans le code, sans test).
 - Les mineurs sont dits ci-dessous.
 
+## Trouvé par la troisième relecture
+Troisième relecture sur `13e4e2d0bd` : 0 bloquant, 1 grave, 2 mineurs. Le grave est le reste de C18-rythme-313, dans « Points laissés ». Les mineurs sont dits ci-dessous. Aucun code changé.
+
 ## À savoir
 - S-91-12 : « Boucle N mesures » et « Décaler la prise », réglés pendant que le fichier arrive, ne restent pas : ils décrivent l'ancien son. Tout le reste reste.
 - C18-rythme-441 : la capture attend l'instrument 15 s au plus (`awaitSoundsLoaded`). Au-delà, elle part sans lui.
 - C18-rythme-375 : les fondus sont écrits à la vitesse de la chanson. Un son qui suit le tempo, reposé à un autre tempo que le sien, a ses fondus étirés avec lui.
+- Un son demandé avant « Montre-moi » et qui arrive pendant arrête la démonstration pour de bon ; rien n'est perdu.
+- Une démonstration de la 303 touchée écrit quand même sa ligne à sa fin et coche l'étape (`TutoController.kt`, interdit au lot ; d'avant le lot) ; un « Annuler » l'enlève.
+- C18-rythme-98 : le test de ↶ ne couvre que la piste neuve.
 - Une capture demandée pendant « Montre-moi » prend la démonstration : défaut d'avant le lot, lu dans le code, non corrigé.
 - Quand on touche une case pendant « Montre-moi », le panneau du tuto dit encore la démonstration en cours jusqu'à sa fin (`TutoController.kt`, interdit au lot).
 - Changer de pad efface aussi l'erreur d'un kit ou d'un pack ; « Coups effacés » compte les coups cachés d'une boucle raccourcie ; un fichier de 120,000 s pile reste dit coupé (`docs/decisions/p-09.md`).
@@ -122,7 +130,6 @@ corrige: C18-rythme-231 | gravité: mineur
 corrige: C18-rythme-67 | gravité: mineur
 corrige: C18-rythme-424 | gravité: mineur
 corrige: C18-rythme-98 | gravité: mineur
-corrige: C18-rythme-313 | gravité: mineur
 corrige: C18-rythme-441 | gravité: mineur
 corrige: C18-rythme-375 | gravité: mineur
 corrige: S-72-1 | gravité: mineur
@@ -130,5 +137,6 @@ corrige: S-88-1 | gravité: mineur
 corrige: S-91-8 | gravité: mineur
 corrige: S-91-12 | gravité: mineur
 corrige: S-33-1 | gravité: mineur
+ne corrige pas: C18-rythme-313 : tenu en touchant une case, pas en glissant le doigt ; la ligne qui manque est dans RvmDrumPattern.kt, hors du lot
 
 « corrige: » est le mot que lit le portail : ces points sont tentés, un testeur neuf doit les constater.

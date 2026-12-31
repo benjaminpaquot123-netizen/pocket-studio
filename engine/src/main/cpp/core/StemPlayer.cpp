@@ -184,7 +184,17 @@ void StemPlayer::retire(StemBundle* b) {
     }
 }
 
-void StemPlayer::install(StemBundle* bundle, double steps, double stepFrames) {
+void StemPlayer::install(StemBundle* bundle, double steps, double stepFrames, const Sequencer* clock) {
+    // P-36: a song with a lead-in, at the step it comes in on: before it, the silence left; after it,
+    // the steps gone by since, at this tempo.
+    const auto fromEntry = [&](double entry) {
+        double at = (steps - entry) * stepFrames;
+        if (clock) {
+            const double left = clock->framesTo(entry);
+            at = left > 0.0 ? -left : -left / clock->lengthInForce() * stepFrames;
+        }
+        return entered(static_cast<int64_t>(std::llround(at)));
+    };
     // The same bundle again (every push of the app): it keeps playing, the extra reference goes.
     if (bundle && bundle == bundle_) {
         retire(bundle);
@@ -206,7 +216,7 @@ void StemPlayer::install(StemBundle* bundle, double steps, double stepFrames) {
             // the song started, at this tempo; a lead-in still going: the steps left of it.
             const double since = steps - startSteps_;
             if (playStart_ >= 0) pos = playStart_ + static_cast<int64_t>(std::llround(since * stepFrames));
-            else pos = entered(static_cast<int64_t>(std::llround((since - leadSteps_) * stepFrames)));
+            else pos = fromEntry(startSteps_ + leadSteps_);
         } else if (pos_ > 0) {
             pos = static_cast<int64_t>(std::llround(static_cast<double>(pos_) * ratio));
         }
@@ -235,7 +245,8 @@ void StemPlayer::install(StemBundle* bundle, double steps, double stepFrames) {
             playStart_ = startFrame_;
             playEntry_ = entryFrame_;
             leadSteps_ = startFrame_ < 0 ? static_cast<double>(-startFrame_) / stepFrames : 0.0;
-            pos = entered(startFrame_ + static_cast<int64_t>(std::llround((steps - startSteps_) * stepFrames)));
+            if (startFrame_ < 0) pos = fromEntry(entryStep(stepFrames));
+            else pos = startFrame_ + static_cast<int64_t>(std::llround((steps - startSteps_) * stepFrames));
             playing_ = true;
             unheard_ = true;
             fadeLeft_ = 0;
@@ -456,11 +467,20 @@ void StemPlayer::start(int offset, double steps, double stepFrames) {
     pendingStepFrames_ = stepFrames;
 }
 
-void StemPlayer::retime(double nextStep, double oldStep, double newStep) {
-    if (!playing_ || fadeLeft_ > 0 || pos_ >= 0 || playStart_ >= 0) return;
-    const double left = startSteps_ + leadSteps_ - nextStep;  // steps of silence after the next one
-    if (!std::isfinite(left) || left <= 0.0) return;
-    pos_ = std::min<int64_t>(-1, pos_ - static_cast<int64_t>(std::llround(left * (newStep - oldStep))));
+void StemPlayer::retime(double oldStep, double newStep) {
+    if (startFrame_ >= 0 || !(oldStep > 1.0) || !(newStep > 1.0)) return;
+    // Kept in the count-in or under a song already going: for the next start (the app tells it again).
+    startFrame_ = std::min<int64_t>(-1, std::llround(static_cast<double>(startFrame_) * newStep / oldStep));
+}
+
+void StemPlayer::follow(const Sequencer& clock, int numFrames) {
+    dueAt_ = std::numeric_limits<double>::quiet_NaN();
+    if (!clock.running()) return;
+    const double stepFrames = std::fabs(pendingStepFrames_);
+    if (pendingStart_ >= 0 && startFrame_ < 0 && stepFrames > 1.0) dueAt_ = numFrames + clock.framesTo(entryStep(stepFrames));
+    if (!playing_ || fadeLeft_ != 0 || pos_ >= 0 || playStart_ >= 0) return;
+    const double due = numFrames + clock.framesTo(startSteps_ + leadSteps_);
+    if (std::isfinite(due)) pos_ = entered(-static_cast<int64_t>(std::llround(due)));
 }
 
 void StemPlayer::stop() {
@@ -507,6 +527,7 @@ void StemPlayer::render(float* left, float* right, int numFrames) {
         playStart_ = startFrame_;
         playEntry_ = entryFrame_;
         pos_ = entered(startFrame_ + static_cast<int64_t>(std::llround(since * stepFrames)));
+        if (startFrame_ < 0 && std::isfinite(dueAt_)) pos_ = entered(static_cast<int64_t>(std::llround(at - dueAt_)));
         unheard_ = false;
         leadSteps_ = startFrame_ < 0 && stepFrames > 1.0 ? static_cast<double>(-startFrame_) / stepFrames : 0.0;
         playing_ = true;

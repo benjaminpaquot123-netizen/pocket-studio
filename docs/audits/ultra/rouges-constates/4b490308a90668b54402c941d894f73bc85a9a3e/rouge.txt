@@ -1,0 +1,3 @@
+parent: 7ae6046338bc6eeb78609b7c9d569fc704495768
+test: T11AppPartBeforeEndingTest#aNewPartGoesBeforeTheEnding
+rejoué : 2026-12-31, worktree jetable détaché à 7ae6046338bc6eeb78609b7c9d569fc704495768, gradle-file.sh, la classe entière : 2 tests, 2 rouge(s) : « org.junit.ComparisonFailure: the ending stays last: [, , , Fin, ] expected:<[Fin]> but was:<[]> » ; vert.xml : la même classe sur 4b490308a90668b54402c941d894f73bc85a9a3e

@@ -1,5 +1,7 @@
 # Relecture T18-14
-relu : 82d992d1c9131b485de6eb50dd4ec252212a6d94
+relu : dac443de8f56c629775895ae1e78972c43a6b3f1
+
+Avant la fusion avec le paquet 55, la fusion de relais du paquet 54 avait été relue sur 82d992d1c9131b485de6eb50dd4ec252212a6d94.
 
 Avant le relais du paquet 54, le lot seul avait été relu sur 276c1a8a10b1a104cddf15cd54345e4ee99bc3d7.
 
@@ -54,5 +56,34 @@ Constats :
 - déjà avoué par la relecture du lot, pas dû à la fusion (non compté) : moyen, TutoController.kt:1175, « Posé : … » reste affiché au mix.
 
 Pas vérifié : aucune compilation, aucun test, aucun Gradle ; la recherche d'appels cassés est textuelle, seul le compilateur la prouve ; le rendu des écrans et les captures ; la fin de PianoRoll.kt, NoteEdits.kt, TutoPanel.kt, TutoController.kt, TopBar.kt et UnderTopBar.kt pas lus en entier ; les plafonds d'ArchitectureRulesTest et de GestureBudgetTest, changés par le lot, contre le code fusionné ; le balayage du tuto.
+
+Verdict : 0 bloquant, 0 grave
+
+## Relecture neuve de la fusion avec le paquet 55 (2026-12-31)
+Commit lu : `dac443de8f56c629775895ae1e78972c43a6b3f1`, parents `ab2dff43c9` (le lot) et `039e2c1b41` (le paquet 55). Lecture seule : **aucun test, aucune compilation lancés**.
+
+### Contrôlé
+- Fusion : `git show --cc` sans morceau à conflit, `--remerge-diff` vide. Chaque fichier est mot pour mot celui d'un des deux parents ; aucun fichier de l'un ni de l'autre n'a disparu ; aucun marqueur de conflit.
+- `RhythmScreen.kt` : contre le paquet, il ne reste que les ajouts du lot (cases « à adoucir ») ; rien du paquet n'y manque.
+- Barre du haut, bande de lecture, barre du pouce (`TopBar.kt`, `UnderTopBar.kt`, `PlayStrip.kt`, `ThumbBar.kt`) : aucun écart entre le lot et la fusion.
+- « Montre-moi » : le paquet ignore les images suivantes quand un changement coupe la démonstration (`rhythm/RvmGuide.kt`, `demosLeft`), jusqu'à l'appel de fin. `tuto/TutoController.kt` fait cet appel à la fin, à l'arrêt et à l'interruption (l. 1014 à 1072), et le lot n'y touche pas.
+- Mix : le paquet écrit le niveau sur deux lignes et ajoute une note de courbe sous les volumes (`mixer/SimpleMix.kt`). Le lot vise le curseur par ses repères `mix_fader_`, `mix_pad_fader_` et `volume_`, tous encore là ; il ne lit pas le texte du niveau.
+- Écrans visés par le tuto : aucun repère de test perdu. Aucune étiquette retirée par le paquet n'est citée entre « » par un tuto.
+- Textes : JSON lisibles, aucune clé en double dans un fichier, `t18_14` inscrit dans `I18n.kt`. Les 3 500 textes relevés dans les tutos ont leur clé complète dans chaque langue. Les clés disparues ne servent plus dans le code.
+- Tests : aucun retiré ni sauté par la fusion. `CountWordsTest` et `scripts/bench/test_portes_bases.py` sont ceux du paquet. Dans `TutoSocleTest`, le lot inverse une attente (un seul coup décalé sur deux ne réussit plus) : c'est V2-103, voulu, et le cas des deux coups décalés est ajouté.
+- Aucun lien symbolique, audio, archive ni clé ajouté ; recherche de secrets par motifs : rien.
+
+### Pas contrôlé
+- La compilation : l'accord des appels entre les deux côtés est cherché par texte, seul le compilateur le prouve.
+- Le rendu : captures, hauteur du mix, clavier flottant et page « Ma voix » en très grandes lettres sous le panneau du tuto, balayage du tuto.
+- Les gros fichiers du paquet sans lien vu avec le tuto (`record/RecordBar.kt`, `padlive/`, `library/`, `midi/`) : pas lus en entier ; ils sont identiques à ceux du paquet.
+- La justesse des traductions, et les constats du lot ci-dessus, non rejoués.
+
+### Constats
+- Bloquant : aucun.
+- Grave : aucun.
+- Moyen : aucun dû à la fusion.
+- Mineur : espaces en fin de ligne venues du paquet, sans effet (`docs/audits/ultra/bentest-neuf-rapport.md:149`, `docs/audits/ultra/rep-release-demandee-rouge.txt:3-4`).
+- À rejouer, pas dû à la fusion (non compté) : `L31PlusTilesSeenTest#hindiSmallPhoneAt200WithTheTuto`, dit rouge hérité par `docs/audits/ultra/t18-14-rapport.md:196`. Ni ce test ni les quatre barres (`TopBar.kt` et voisins) n'ont changé depuis `3c3aa359b4`, où il était rouge : rien ne montre qu'il soit réparé.
 
 Verdict : 0 bloquant, 0 grave

@@ -1,0 +1,3 @@
+parent: 701a406969171481350f96e1864ff016584d9c6c
+test: ScreenScanTest#census[ScreenshotTest.liveFx]
+rejoué : 2026-12-31, worktree jetable détaché à 701a406969171481350f96e1864ff016584d9c6c, gradle-file.sh, la classe entière : 324 tests, 3 rouge(s) : « java.lang.AssertionError: ScreenshotTest.liveFx: more than accepted (CONTRAST 3 > 0); fix them, or accept them with a reason in src/test/resources/audit/recensement-acceptes.tsv: CONTRAST « ← Sombre » 2.60:1 (needs 4.5:1 » ; vert.xml : la même classe sur ffe807f1eb6db5a0502de7e39847b891969c8f4b

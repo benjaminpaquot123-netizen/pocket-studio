@@ -118,6 +118,34 @@ class P14TrackBarTest {
         assertTrue("the window never closed", nodes(field).isEmpty())
     }
 
+    /** V2-360: « Je tape un nom de piste puis fais retour : le nom est encore là quand je rouvre. » */
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.LEGACY)
+    fun aNameTypedThenRetourIsThereAgain() {
+        renaming()
+        type("Voix du pont")
+        back()
+        assertEquals("Retour renames nothing", "Refrain", name)
+        openRename()
+        assertEquals("Voix du pont", typed())
+    }
+
+    /** Control: « Annuler » and « OK » leave no draft, and a name not touched is the track's. */
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.LEGACY)
+    fun annulerAndOkLeaveNoDraft() {
+        renaming()
+        type("Voix du pont")
+        click(hasText("Annuler") and hasClickAction())
+        openRename()
+        assertEquals("Refrain", typed())
+        type("Couplet")
+        click(hasText("OK") and hasClickAction())
+        assertEquals("Couplet", name)
+        openRename()
+        assertEquals("Couplet", typed())
+    }
+
     private fun menu(simple: Boolean) {
         compose.setContent {
             PocketStudioTheme { TrackBar(TracksUi(listOf(InstrumentTrack(0, "Refrain")), 0, simple = simple, sheet = if (simple) null else ({}))) }

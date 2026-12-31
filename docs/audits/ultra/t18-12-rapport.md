@@ -22,7 +22,7 @@ Branche `eq/t18-12`, base `ba76ac41aa`, fusion de T18-09 `c30aa921f5` faite en p
 ## Points laissés
 1. **V2-112**, `acid/AcidScreen.kt` (`GRID_REST_MS`). Une pause de plus d'une demi-seconde entre deux touchers laisse encore la page venir aux boutons du pas, une fois par visite de la 303 ; sur la batterie, une seconde, une fois par outil. Jamais sous un doigt posé. Raison : `RepSyntheAcidTest`, à garder vert (T17-04), veut ces boutons à l'écran 800 ms après le toucher : ma version à une seconde le faisait rougir. Pour ne plus bouger du tout : retirer cette venue automatique et l'attente de ce test, au choix du chef.
 2. **V2-120**, mode Simple : ni le groupe ni la ligne, car la carte du son n'y montre pas ce réglage (choix noté dans `docs/decisions/t18-12.md`).
-3. **V2-017** : la note gardée ne change pas, mais rien ne dit pourquoi au moment du toucher ; seul « Verrou » allumé sur le pas le montre.
+3. **V2-017** : la note gardée ne change pas, mais rien ne dit pourquoi au moment du toucher ; seul « Verrou » allumé sur le pas le montre. Un appui long sur une note gardée change encore son accent.
 
 ## Rouge puis vert
 ```
@@ -77,7 +77,7 @@ afac23d859 vert: V2-023, only the same place twice puts a slider back, the densi
 - Textes : `t18_12.json`, 14 langues, traductions non relues par des locuteurs.
 - Gravité : le pré-vol n'accepte pas « gêne », les lignes « corrige: » disent « moyen », comme T18-09.
 - Aucun ancien test changé, aucune ligne ajoutée à `garde-classes.txt`.
-- Captures regardées en entier, non commitées : 303 et batterie, debout, couché et à 200 %, sur `2b83647f43`, avant les corrections des relectures, qui n'ajoutent rien à l'écran. Pas essayé sur un téléphone.
+- Captures regardées en entier, non commitées : 303 et batterie, debout, couché et à 200 %, sur `2b83647f43`, avant les corrections des relectures. Deux états venus après n'ont donc pas été regardés en capture : « Remplir · N mesures » pendant le tuto sur un autre pad, et la page couchée ouverte sur ses pads (vus par leurs tests seulement). Pas essayé sur un téléphone.
 
 ## Vérifications
 - Code testé : `2ce2062b03` (les commits suivants ne sont que des textes).
@@ -85,10 +85,11 @@ afac23d859 vert: V2-023, only the same place twice puts a slider back, the densi
 - `scripts/bench/garde-transverse.sh` entière : 48 classes, 757 tests, VERT.
 - `:project-model:test` entier : vert, joué avant les dernières corrections de l'écran ; rien n'a changé dans `project-model` depuis.
 - `scripts/bench/selftest.sh` : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés.
+- `scripts/bench/tuto-sweep.sh`, parce que `RhythmScreen.kt` sert aussi au tuto : 0 bloqué, 0 grave, 27 finitions, pas comparées à la base. C'est le robot : aucun débutant n'a rejoué le tuto sur cette branche, donc pas de ligne « controle: » (un correcteur ne joue pas de siège) ; le pré-vol le réclame.
 
 ## Tests
 tests: *T1812*
-fichiers: app/src/main/java/com/pocketstudio/app/acid/AcidScreen.kt, app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmAcid.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmAcidPages.kt, project-model/src/main/resources/i18n/ar/t18_12.json, project-model/src/main/resources/i18n/de/t18_12.json, project-model/src/main/resources/i18n/en/t18_12.json, project-model/src/main/resources/i18n/es/t18_12.json, project-model/src/main/resources/i18n/hi/t18_12.json, project-model/src/main/resources/i18n/id/t18_12.json, project-model/src/main/resources/i18n/it/t18_12.json, project-model/src/main/resources/i18n/ja/t18_12.json, project-model/src/main/resources/i18n/ko/t18_12.json, project-model/src/main/resources/i18n/nl/t18_12.json, project-model/src/main/resources/i18n/pl/t18_12.json, project-model/src/main/resources/i18n/pt-BR/t18_12.json, project-model/src/main/resources/i18n/tr/t18_12.json, project-model/src/main/resources/i18n/zh-CN/t18_12.json
+fichiers: app/src/main/java/com/pocketstudio/app/acid/AcidScreen.kt, app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmAcid.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmAcidPages.kt, project-model/src/main/resources/i18n/ar/t18_12.json, project-model/src/main/resources/i18n/de/t18_12.json, project-model/src/main/resources/i18n/en/t18_12.json, project-model/src/main/resources/i18n/es/t18_12.json, project-model/src/main/resources/i18n/hi/t18_12.json, project-model/src/main/resources/i18n/id/t18_12.json, project-model/src/main/resources/i18n/it/t18_12.json, project-model/src/main/resources/i18n/ja/t18_12.json, project-model/src/main/resources/i18n/ko/t18_12.json, project-model/src/main/resources/i18n/nl/t18_12.json, project-model/src/main/resources/i18n/pl/t18_12.json, project-model/src/main/resources/i18n/pt-BR/t18_12.json, project-model/src/main/resources/i18n/tr/t18_12.json, project-model/src/main/resources/i18n/zh-CN/t18_12.json, app/src/test/java/com/pocketstudio/app/acid/T1812AcidGridTest.kt, app/src/test/java/com/pocketstudio/app/acid/T1812AcidSlidersTest.kt, app/src/test/java/com/pocketstudio/app/acid/T1812AcidSmallScreenTest.kt, app/src/test/java/com/pocketstudio/app/nav/T1812DrumsLyingTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/T1812AcidVmTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/T1812AllPadsTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/T1812ChokeGroupTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/T1812DrumStepsTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/T1812FillTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/T1812StrayCellTest.kt
 chemin: 303, toucher un pas gardé | test: T1812AcidGridTest#aLockedCellTouchedKeepsItsNote
 chemin: 303, tenir un silence gardé | test: T1812AcidGridTest#aLockedSilenceHeldStaysSilent
 chemin: 303, plusieurs pas à la suite | test: T1812AcidGridTest#theGridHoldsStillBetweenTouches

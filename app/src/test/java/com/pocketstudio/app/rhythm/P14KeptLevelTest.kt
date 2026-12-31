@@ -81,6 +81,34 @@ class P14KeptLevelTest : P14Vm() {
         assertEquals(0.37f, vm.shown.synth.get(SynthPatch.LEVEL), 0.0001f)
     }
 
+    /** C18-rythme-392: a kept sound's own volume is not one I set: the next sound does not take it. */
+    @Test
+    fun theVolumeOfAKeptSoundGoesWithIt() {
+        val vm = open(Project())
+        val lead = SoundLibrary.SYNTH[3]
+        vm.applySynthPreset(lead.sound, name = lead.name)
+        vm.setSynthParam(SynthPatch.LEVEL, 0.21f)
+        vm.setSynthParam(SynthPatch.CUTOFF, 0.43f)
+        val mine = vm.shown.synth
+        vm.keepSynthSound(0, "Ma basse")
+        // Another project: the volume never touched there.
+        vm.session.edit { Project() }
+        vm.applySynthPreset(mine, name = "Ma basse")
+        assertEquals("the kept sound comes back as it was kept", mine, vm.shown.synth)
+        vm.applySynthPreset(lead.sound, name = lead.name)
+        assertEquals("the next one has its own volume", lead.sound, vm.shown.synth)
+        // A volume set before the kept sound is the one that comes back after it.
+        vm.setSynthParam(SynthPatch.LEVEL, 0.37f)
+        vm.applySynthPreset(mine, name = "Ma basse")
+        vm.applySynthPreset(lead.sound, name = lead.name)
+        assertEquals("the volume I set", 0.37f, vm.shown.synth.get(SynthPatch.LEVEL), 0.0001f)
+        // Set on the kept sound itself, it is mine again.
+        vm.applySynthPreset(mine, name = "Ma basse")
+        vm.setSynthParam(SynthPatch.LEVEL, 0.52f)
+        vm.applySynthPreset(lead.sound, name = lead.name)
+        assertEquals("the volume I set on it", 0.52f, vm.shown.synth.get(SynthPatch.LEVEL), 0.0001f)
+    }
+
     /** Control: a volume never touched, every sound comes with its own. */
     @Test
     fun aVolumeNeverSetIsTheSoundsOwn() {

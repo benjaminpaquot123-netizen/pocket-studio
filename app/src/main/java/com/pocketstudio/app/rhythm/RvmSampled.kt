@@ -102,6 +102,7 @@ internal fun RhythmViewModel.soundOnKeys(pcm: Pcm, name: String, kind: String?, 
                         file = sample.file, name = name, root = SampledPatch.fitRoot(root, notes),
                         glide = if (slide) SampledPatch.SLIDE else 0f,
                         release = if (slide || kind == "bass") 0.08f else 0.2f,
+                        gain = it.sampled.gain,  // C18-rythme-392: the volume set stays
                     ),
                 )
             }

@@ -21,7 +21,9 @@ import kotlin.random.Random
 internal fun RhythmViewModel.applySynthPresetBody(patch: SynthPatch, key: String?, name: String?, say: Boolean, hear: Boolean) {
     if (refusedFrozen(track)) return
     val other = currentTrack.engine != InstrumentTrack.ENGINE_SYNTH || currentTrack.instrument != null
-    editTrack(key) { it.copy(synth = patch, engine = InstrumentTrack.ENGINE_SYNTH, instrument = null, name = name?.let { n -> followingName(it, n) } ?: it.name) }
+    // C18-rythme-392: the volume set by the user stays; a sound of theirs comes back as they kept it.
+    val mine = _favorites.value.synth.any { it.sound == patch }
+    editTrack(key) { it.copy(synth = if (mine) patch else SoundLibrary.withSynthPreset(patch, it.synth), engine = InstrumentTrack.ENGINE_SYNTH, instrument = null, name = name?.let { n -> followingName(it, n) } ?: it.name) }
     soundChosenOn(track)
     pushSynth(currentTrack.synth)
     if (other) {

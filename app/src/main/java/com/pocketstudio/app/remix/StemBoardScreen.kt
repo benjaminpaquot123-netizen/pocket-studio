@@ -45,6 +45,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
@@ -205,6 +206,13 @@ fun StemBoard(
                         Column(Modifier.fillMaxWidth().weight(1f).boardPinch(state, fingers), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             BoardRuler(state, fingers, grid, work, Modifier.fillMaxWidth().height(28.dp))
                             Demucs.STEMS.forEachIndexed { i, stem ->
+                                // S-42-8: muted elsewhere (the mixer, ↶) while the board is open: looked at again.
+                                val muted by produceState(router(actions)?.stemCut(ui.setId, i) == true, actions, ui.setId) {
+                                    while (router(actions) != null) {
+                                        value = router(actions)?.stemCut(ui.setId, i) == true
+                                        kotlinx.coroutines.delay(200)
+                                    }
+                                }
                                 BoardTrack(
                                     stem = i,
                                     label = StemStore.label(stem),
@@ -214,7 +222,7 @@ fun StemBoard(
                                     levels = levels,
                                     grid = grid,
                                     work = work,
-                                    cut = router(actions)?.stemCut(ui.setId, i) == true,
+                                    cut = muted,
                                     modifier = Modifier.fillMaxWidth().weight(1f).heightIn(min = 48.dp),
                                 )
                             }

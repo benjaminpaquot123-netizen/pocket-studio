@@ -1,4 +1,8 @@
 {
   "1 note cachée : elle revient avec « + ».": "노트 1개가 숨겨졌어요. “+”를 누르면 돌아와요.",
-  "%d notes cachées : elles reviennent avec « + ».": "노트 %d개가 숨겨졌어요. “+”를 누르면 돌아와요."
+  "%d notes cachées : elles reviennent avec « + ».": "노트 %d개가 숨겨졌어요. “+”를 누르면 돌아와요.",
+  "%1$s n'est pas dans la gamme : ta note est posée sur %2$s. « Verrouiller la gamme » éteint, elle reste où tu touches.": "%1$s은(는) 스케일에 없어요: 노트가 %2$s에 놓였어요. ‘스케일 잠금’을 끄면 터치한 자리에 그대로 놓여요.",
+  "Il y avait déjà des notes ici : la copie s'y ajoute.": "여기에 이미 노트가 있었어요: 복사본이 더해졌어요.",
+  "Rien à poser ici : touche les notes en pointillé.": "여기에는 놓을 게 없어요: 점선 노트를 터치하세요.",
+  "Force de cette note": "이 노트의 벨로시티"
 }

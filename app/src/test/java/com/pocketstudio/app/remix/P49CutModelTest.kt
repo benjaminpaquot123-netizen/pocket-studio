@@ -83,6 +83,37 @@ class P49CutModelTest {
 
     // --- S-46-4 ---------------------------------------------------------------------------------
 
+    @Test
+    fun aBarOfThePieceMovedThenPutBackIsNoUndoStep() {
+        val m = model()
+        m.ensureSpan()
+        moveEnd(m, 6)
+        val span = m.span!!
+        val steps = m.undoCount
+        assertTrue(m.beginMove(span.end, 1_000))
+        m.moveTo(8 * bar)
+        m.moveTo(span.end)
+        m.endMove()
+        assertEquals("the piece is where it was", span, m.span)
+        assertEquals("↶ counts a step for nothing", steps, m.undoCount)
+    }
+
+    /** The same over a track whose passage only followed: it follows still, and the track's own piece is not set aside. */
+    @Test
+    fun aBarOfAPassageLookedAtMovedThenPutBackLeavesTheTrackAlone() {
+        val m = model()
+        m.ensureSpan()
+        moveEnd(m, 6)
+        m.switchStem(1)
+        val steps = m.undoCount
+        assertTrue(m.beginMove(6 * bar, 1_000))
+        m.moveTo(8 * bar)
+        m.moveTo(6 * bar)
+        m.endMove()
+        assertEquals("↶ counts a step for nothing", steps, m.undoCount)
+        assertEquals("a piece was put on the track looked at", emptyList<Pair<Long, Long>>(), bounds(1))
+    }
+
     // --- S-09-6 ---------------------------------------------------------------------------------
 
 }

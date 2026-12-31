@@ -168,6 +168,19 @@ class P14KeptLevelTest : P14Vm() {
         assertEquals(lead.sound, vm.shown.synth)
     }
 
+    /** C18-rythme-392: a library sound at the volume I set, then kept: the volume is still mine for the next sound. */
+    @Test
+    fun keepingASoundDoesNotLoseTheVolumeISet() {
+        val vm = open(Project())
+        val lead = SoundLibrary.SYNTH[3]
+        val pad = SoundLibrary.SYNTH[6]
+        vm.setSynthParam(SynthPatch.LEVEL, 0.37f)
+        vm.applySynthPreset(lead.sound, name = lead.name)
+        vm.keepSynthSound(0, "Gardé")
+        vm.applySynthPreset(pad.sound, name = pad.name)
+        assertEquals(0.37f, vm.shown.synth.get(SynthPatch.LEVEL), 0.0001f)
+    }
+
     /** Control: a volume never touched, every sound comes with its own. */
     @Test
     fun aVolumeNeverSetIsTheSoundsOwn() {

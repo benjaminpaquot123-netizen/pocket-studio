@@ -108,9 +108,10 @@ class PlayedTake(private val vm: RhythmViewModel) {
     /** The takes placed or thrown away on this page: one still being read from the phone is not shown again. */
     private val over = HashSet<String>()
 
-    /** T18-01: a take on its way to a pad or a brick: in none yet, no longer waiting. Kept until it is there. */
-    private class Placing(val take: KeptTake, val name: String)
-    private var placing: Placing? = null
+    /** T18-01: a take on its way to a pad ([pad]) or a brick: in none yet, no longer waiting. Kept until it is there. */
+    private class Placing(val take: KeptTake, val name: String, val pad: Int?)
+    /** S-t1801-2: more than one when the phone writes slower than the player places. */
+    private val placings = ArrayList<Placing>()
 
     /** S-t1801-1: where the takes of this project wait on the phone. */
     private val folder get() = File(vm.store.folder(vm.projectId), KeptTake.FOLDER)
@@ -128,7 +129,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
             }
             // Those in memory are taken here, where nothing can cut in: one the phone could not write is nowhere else.
             val found = KeptTake.again(vm.projectId) + written
-            val here = (others + listOfNotNull(take, placing?.take)).mapTo(HashSet(over)) { it.id }
+            val here = (others + listOfNotNull(take) + placings.map { it.take }).mapTo(HashSet(over)) { it.id }
             val names = namesUsed()
             for (k in found.filter { here.add(it.id) }) if (k.name != null && k.name in names) forget(k) else others += k
             nextWaiting()
@@ -427,7 +428,8 @@ class PlayedTake(private val vm: RhythmViewModel) {
         val bpm = vm.project.value.tempoBpm
         val recording = _ui.value is PlayedTakeUi.Recording || _ui.value == PlayedTakeUi.Ending
         // T18-01: the take waiting for its place, or cut on its way there, waits for this project to open again.
-        val left = listOfNotNull(take, placing?.takeIf { it.name !in namesUsed() }?.take) + others
+        val names = namesUsed()
+        val left = listOfNotNull(take) + placings.filter { it.name !in names }.map { it.take } + others
         left.forEach { KeptTake.keep(it); write(it) }
         KeptTake.closed(project, com.pocketstudio.model.DefaultNames.shown(vm.project.value.name), wordAtClose(h != 0L && recording, at.wholeBars() >= 1, left.isNotEmpty()))
         vm.keepPadsAtClose()
@@ -444,7 +446,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
             }
         }
         take = null
-        placing = null
+        placings.clear()
         others.clear()
     }
 
@@ -472,12 +474,17 @@ class PlayedTake(private val vm: RhythmViewModel) {
         val all = shown + (0 until LivePads.ALL)
         // T17-87: a page whose pack is still to come plays at the first touch: its pads are not « vides », they come last.
         val reserved = reservedPages(p)
-        return all.firstOrNull { p.live.at(it) == null && it / PadLive.PAGE_SIZE !in reserved } ?: all.firstOrNull { p.live.at(it) == null }
+        // S-t1801-2: a pad another take is on its way to is no longer free.
+        val free = all.filter { p.live.at(it) == null && !awaited(it) }
+        return free.firstOrNull { it / PadLive.PAGE_SIZE !in reserved } ?: free.firstOrNull()
     }
 
-    /** C18-live-85: a name no pad, brick, take or audio track has. */
+    /** A take is on its way to [pad]. */
+    private fun awaited(pad: Int) = placings.any { it.pad == pad }
+
+    /** C18-live-85: a name no pad, brick, take or audio track has, nor a take on its way there. */
     private fun takeName(): String {
-        val names = namesUsed()
+        val names = namesUsed() + placings.map { it.name }
         return (1..999).map { tr("Ma prise %d", it) }.first { it !in names }
     }
 
@@ -497,7 +504,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
      * comes back after that one.
      */
     private fun keeper(k: KeptTake, here: Boolean): (String) -> Unit = { why ->
-        placing = null
+        placings.removeAll { it.take === k }
         k.name = null
         k.cut = true
         k.why = why
@@ -507,12 +514,12 @@ class PlayedTake(private val vm: RhythmViewModel) {
         say(why, here)
     }
 
-    /** [k] goes to a pad or a brick under [name]: closed on the way, it waits again unless the project has that name. */
-    private fun leaves(k: KeptTake, name: String) {
+    /** [k] goes to pad [pad] (null: a brick) under [name]: closed on the way, it waits again unless the project has that name. */
+    private fun leaves(k: KeptTake, name: String, pad: Int? = null) {
         k.cut = true
         k.why = null
         k.name = name
-        placing = Placing(k, name)
+        placings += Placing(k, name, pad)
         take = null
         _ui.value = PlayedTakeUi.Ready
         write(k)
@@ -520,7 +527,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
 
     /** [k] is on its pad or in its brick. */
     private fun placed(k: KeptTake) {
-        placing = null
+        placings.removeAll { it.take === k }
         forget(k, saved = true)
         nextWaiting()
     }
@@ -533,7 +540,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
         val k = take ?: return false
         val pcm = k.pcm
         val target = pad ?: emptyPad()
-        if (target == null || vm.project.value.live.at(target) != null) {
+        if (target == null || awaited(target) || vm.project.value.live.at(target) != null) {
             _message.value = tr("Aucun pad vide : vide un pad, ou mets la prise dans une brique.")
             return false
         }
@@ -543,7 +550,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
         val beats = (bars * k.beats).coerceIn(1, LivePads.MAX_BEATS)
         val here = vm.padLive.shown
         val back = keeper(k, here)
-        leaves(k, name)
+        leaves(k, name, target)
         vm.viewModelScope.launch {
             // C18-live-75: a full phone cannot write it: said, and the take waits again.
             val (sample, prepared) = try {

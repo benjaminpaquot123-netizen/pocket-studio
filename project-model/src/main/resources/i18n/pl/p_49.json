@@ -1,5 +1,6 @@
 {
   "Ton Wi-Fi est compté : ces %s seront pris sur un forfait.": "Twoje Wi-Fi ma limit danych: te %s pójdą z pakietu danych.",
   "Ta connexion est illimitée.": "Twoje połączenie jest bez limitu.",
-  "Ce bout est trop court pour être coupé.": "Ten kawałek jest za krótki, żeby go ciąć."
+  "Ce bout est trop court pour être coupé.": "Ten kawałek jest za krótki, żeby go ciąć.",
+  "Enlever le bout %d": "Usuń kawałek %d"
 }

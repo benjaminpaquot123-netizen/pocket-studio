@@ -678,11 +678,11 @@ fun CutScreen(
                         } else if (cramped) {
                             // The first pieces right under the curve, then what acts on them.
                             CappedText(capped) { PieceList(model, actions, work, Modifier.onGloballyPositioned { said.tiles = said.at(it) }.heightIn(max = 240.dp), hint, squeezed) }
-                            CappedText(capped) { ToolRow(model, actions, heardLine) { note = it } }
+                            CappedText(capped) { ToolRow(model, actions, work, heardLine) { note = it } }
                             AutoRow(model, finding, onUndo = { if (!CutHand.undo()) takeBack() }, onAuto = { pick(it) })
                             StemChips(model, top = 0.dp) { note = null; actions.stop() }
                         } else {
-                            ToolRow(model, actions, heardLine) { note = it }
+                            ToolRow(model, actions, work, heardLine) { note = it }
                             PieceList(model, actions, work, if (tight) Modifier.heightIn(max = 240.dp) else Modifier.weight(1f), hint)
                         }
                         // Tour 6, seat B a #A2 (a left thumb): in « Un bout » that fits without scrolling, « Voz / Batería /
@@ -726,7 +726,7 @@ fun CutScreen(
                                 StemChips(model) { note = null; actions.stop() }
                                 AutoRow(model, finding, onUndo = { if (!CutHand.undo()) takeBack() }, onAuto = { pick(it) })
                                 if (model.single) { SpanRow(model, actions, work, heardLine, onSet = ::letGo); SpanUses(model, shelfNow, actions); SpanHint() } else {
-                                    ToolRow(model, actions, heardLine) { note = it }
+                                    ToolRow(model, actions, work, heardLine) { note = it }
                                     PieceList(model, actions, work, Modifier.heightIn(max = 240.dp))
                                 }
                             }
@@ -1215,9 +1215,15 @@ private fun stopText(mode: AutoCut, found: List<LongRange>, to: Long): String? =
         )
     }
 
-/** « Couper ici » (the main action, orange), « Début », « Fin », « Enlever », « Boucle »; [onSay]: why one did nothing. */
+/** [playing] is the piece [sel] and nothing more. */
+private fun heardAlone(playing: StemSelection, sel: StemSelection?): Boolean =
+    sel != null && playing.stem == sel.stem && playing.startFrame == sel.startFrame && playing.endFrame == sel.endFrame
+
+/** « Couper ici » (the main action, orange), « Début », « Fin », « Enlever », « Boucle »; [onSay]: why one did nothing.
+ * S-39-2: a piece heard alone is the one « Enlever » takes, and the button says so beforehand: « Enlever le bout 2 ». */
 @Composable
-private fun ToolRow(model: CutModel, actions: StemBoardActions, line: HeardLine, onSay: (String?) -> Unit) {
+private fun ToolRow(model: CutModel, actions: StemBoardActions, work: State<StemBoardState>, line: HeardLine, onSay: (String?) -> Unit) {
+    val heard by remember(model, work) { derivedStateOf { work.value.playing?.let { p -> model.pieces.indices.firstOrNull { heardAlone(p, model.selection(it)) } } } }
     fun say() = onSay(refusalText(model.refused))
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Tool(Icons.Filled.ContentCut, tr("Couper ici"), "cut_here", main = true, modifier = Modifier.weight(1.5f)) {
@@ -1226,7 +1232,13 @@ private fun ToolRow(model: CutModel, actions: StemBoardActions, line: HeardLine,
         }
         Tool(Icons.Filled.FirstPage, tr("Début"), "cut_start", modifier = Modifier.weight(1f)) { line.take(); model.setStart(); say() }
         Tool(Icons.Filled.LastPage, tr("Fin"), "cut_end", modifier = Modifier.weight(1f)) { line.take(); model.setEnd(); say() }
-        Tool(Icons.Filled.Delete, tr("Enlever"), "cut_remove", modifier = Modifier.weight(1f)) { line.take(); actions.stop(); model.remove(); say() }
+        val gone = heard
+        Tool(Icons.Filled.Delete, if (gone != null) tr("Enlever le bout %d", gone + 1) else tr("Enlever"), "cut_remove", modifier = Modifier.weight(1f), lines = if (gone != null) 2 else 1) {
+            line.take()
+            actions.stop()
+            model.remove(gone)
+            say()
+        }
         Tool(Icons.Filled.Loop, tr("Boucle"), "cut_loop", modifier = Modifier.weight(1f)) {
             line.take()
             val before = model.pieces.indices.map { model.selection(it) }
@@ -1469,7 +1481,7 @@ private fun PieceList(model: CutModel, actions: StemBoardActions, work: State<St
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEach { i ->
                         val sel = model.selection(i)
-                        val heard = work.value.playing?.let { p -> sel != null && p.stem == sel.stem && p.startFrame == sel.startFrame && p.endFrame == sel.endFrame } == true
+                        val heard = work.value.playing?.let { heardAlone(it, sel) } == true
                         PieceTile(i, "$stemName ${i + 1}", pieces[i].frames, pieces[i].loop, i in chosen, heard,
                             Modifier.weight(1f).then(if (hint != null) Modifier.onGloballyPositioned { hint.items[i] = it; hint.recount() } else Modifier),
                             onTick = { model.toggleChosen(i) },

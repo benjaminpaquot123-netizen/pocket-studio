@@ -1,5 +1,6 @@
 {
   "Ton Wi-Fi est compté : ces %s seront pris sur un forfait.": "Tu wifi es de uso medido: estos %s saldrán de un plan de datos.",
   "Ta connexion est illimitée.": "Tu conexión es ilimitada.",
-  "Ce bout est trop court pour être coupé.": "Este trozo es demasiado corto para cortarlo."
+  "Ce bout est trop court pour être coupé.": "Este trozo es demasiado corto para cortarlo.",
+  "Enlever le bout %d": "Quitar trozo %d"
 }

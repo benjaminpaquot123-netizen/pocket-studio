@@ -581,9 +581,14 @@ class CutModel(
     /**
      * « Enlever »: the pieces shown ticked go, all of them and no other (C18-remix-107, 64), however they were ticked and
      * even after their ends moved or an « Annuler »; none ticked: the one under the play head.
+     * [heard]: the piece being heard alone goes, no other, and the others stay ticked (S-39-2).
      */
-    fun remove(): Boolean {
+    fun remove(heard: Int? = null): Boolean {
         refused = null
+        if (heard != null && heard in pieces.indices) {
+            val kept = chosen.filter { it != heard }.map { if (it > heard) it - 1 else it }
+            return edit { s -> s.copy(pieces = Cuts.remove(s.pieces, listOf(heard)), chosen = kept) }
+        }
         val which = chosen.ifEmpty { listOfNotNull(current.takeIf { it >= 0 }) }
         if (which.isEmpty()) return refuse(CutRefusal.Gap)
         return edit { s -> s.copy(pieces = Cuts.remove(s.pieces, which), chosen = emptyList()) }

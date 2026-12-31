@@ -839,7 +839,9 @@ internal class KeptTake(
                     return@mapNotNull null
                 }
                 f.delete()
-                lines.getOrNull(1)?.takeIf { it.isNotBlank() && lines[0] !in sounds }
+                // Cut short (the phone full, or swept away in the middle of it): its words are lost, not what they were about.
+                val words = lines.getOrNull(1)?.takeIf { it.isNotBlank() } ?: tr("Les pads live de cette prise n'ont pas pu être écrits.")
+                words.takeIf { lines[0] !in sounds }
             }
         }
 

@@ -691,6 +691,8 @@ class StemBoardRouter(
         val onLivePads: Map<Int, Pair<StemSelection, String>>,
         /** V2-045: the bounds its place was known to play before it ([CutVisits.landedAt]). */
         val bounds: Map<String, CutVisits.PadBounds?>,
+        /** S-42-3: the workshop pieces it marked: found again by them, their bounds may move before « Annuler ». */
+        val pieces: List<String>,
     )
 
     /**
@@ -716,9 +718,12 @@ class StemBoardRouter(
             Landing.Kind.TRACK -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.TRACK, part = landing.part).inSong(openSong())
             Landing.Kind.LIVE -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.LIVE).inSong(openSong())
         }
-        val put = Put(sel, use, host.lastStep(), usesOf(sel), known, playsNow(sel, use))
+        val step = host.lastStep()
+        val before = usesOf(sel)
+        val bounds = playsNow(sel, use)
         host.cutShelf()?.land(sel)
         host.cutShelf()?.use(sel.setId, sel.stem, sel.startFrame, sel.endFrame, use)
+        val put = Put(sel, use, step, before, known, bounds, twinsOf(sel).map { it.id })
         arrived(sel)
         puts = together?.apply { add(put) }?.toList() ?: listOf(put)
         _state.update { it.copy(landed = landing) }
@@ -764,8 +769,15 @@ class StemBoardRouter(
             forget(put)
             taken++
         }
+        val left = puts.size - taken
         puts = emptyList()
-        _state.update { it.copy(message = if (taken == 1) tr("Annulé : le bout est retiré.") else tr("Annulé, bouts retirés : %d.", taken), landed = null, placed = null) }
+        val said = when {
+            // S-42-3: stopped on its way (another step came between): those still there are said too.
+            left > 0 -> tr("Annulé, bouts retirés : %d.", taken) + " " + tr("Bouts encore en place : %d.", left)
+            taken == 1 -> tr("Annulé : le bout est retiré.")
+            else -> tr("Annulé, bouts retirés : %d.", taken)
+        }
+        _state.update { it.copy(message = said, landed = null, placed = null) }
     }
 
     /** What the shelf says of [sel]'s piece, each pad with the sound it was given; of twins, only what they all say. */
@@ -783,8 +795,12 @@ class StemBoardRouter(
         onLivePads.putAll(put.onLivePads)
         CutVisits.given(this, put.bounds)
         val shelf = host.cutShelf() ?: return
-        if (put.use !in put.uses) shelf.unuse(sel.setId, sel.stem, sel.startFrame, sel.endFrame, put.use)
-        put.uses.forEach { shelf.use(sel.setId, sel.stem, sel.startFrame, sel.endFrame, it) }
+        // S-42-3: where its pieces are now: shortened or moved since, a piece kept the mark of a place it had left.
+        val places = shelf.pieces(sel.setId, sel.stem).filter { it.id in put.pieces }.map { it.start to it.end }.distinct()
+        for ((start, end) in places.ifEmpty { listOf(sel.startFrame to sel.endFrame) }) {
+            if (put.use !in put.uses) shelf.unuse(sel.setId, sel.stem, start, end, put.use)
+            put.uses.forEach { shelf.use(sel.setId, sel.stem, start, end, it) }
+        }
     }
 
     // --- Lot C: « Découper la chanson » ---------------------------------------------------------

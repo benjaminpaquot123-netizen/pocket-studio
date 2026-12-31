@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.retours.P06NoteTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-30T20:24:37.676Z" hostname="vm" time="6.964">
-  <properties/>
-  <testcase name="theNoteNamesItsScreenInTheLanguage" classname="com.pocketstudio.app.retours.P06NoteTest" time="6.958"/>
-  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P06NoteTest.theNoteNamesItsScreenInTheLanguage
-]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

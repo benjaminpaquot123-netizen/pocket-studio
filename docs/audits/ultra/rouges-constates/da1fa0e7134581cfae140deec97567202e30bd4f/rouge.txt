@@ -1,3 +1,0 @@
-parent: c56ea7629a7bcce3d30a64ca3f4c34b26e7cbf45
-test: RepPageAudioWaitingTest#recordStaysWithASmallInterfaceAndTheTextAt150
-rejoué : 2026-12-30, atelier au parent, gradle-file.sh : « « Enregistrer » moved as another part was picked expected:<504.0> but was:<552.0> » (1 rouge sur 9) ; vert.xml : la même classe sur da1fa0e713

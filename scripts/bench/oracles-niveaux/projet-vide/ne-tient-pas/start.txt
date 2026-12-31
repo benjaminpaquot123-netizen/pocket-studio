@@ -1,6 +1,0 @@
-lang=fr
-device=phone360
-font=100
-gestes.max=200
-mission=projet-vide
-niveau=4

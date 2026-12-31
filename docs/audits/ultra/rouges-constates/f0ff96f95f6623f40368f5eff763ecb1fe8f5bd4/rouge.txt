@@ -1,3 +1,0 @@
-parent: 965266f7b269121cb3ffa005b7d510898b9a61ad
-test: C18t87PadsTest#aPadEmptiedStaysEmptyWhenTheOldMetreComesBack
-rejoué : 2026-12-30, atelier jetable détaché à 965266f7b, gradle-file.sh --rerun : « java.lang.AssertionError: the pad emptied plays again (shortened: true) expected:<[]> but was:<[13]> » ; vert.xml : le même test sur f0ff96f95

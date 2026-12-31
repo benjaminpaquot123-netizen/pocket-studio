@@ -1,3 +1,0 @@
-parent: 4c618d9f21dcfb584fc81fa35e8eaf45a7443988
-test: I18nCatalogTest#everyTextPassedInAVariableComesFromACheckedSource
-rejoué : 2026-12-31, worktree jetable détaché à 4c618d9f21dcfb584fc81fa35e8eaf45a7443988, gradle-file.sh, la classe entière : 13 tests, 1 rouge(s) : « java.lang.AssertionError: tr() with a variable whose texts nobody checks (add the data to ModelTextsTest or AppTextsTest, then here): WorkshopScreen.kt: if (half) "Mes bouts" else "L'atelier" » ; vert.xml : la même classe sur c7445694bb08b4c0975e72d168fa6bffbc609db9

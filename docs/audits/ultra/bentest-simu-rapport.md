@@ -1,5 +1,8 @@
 # BENTEST-SIMU : rapport du vérificateur
 
+tests: *SimuPiloteTest *SimuBenjaminTest *SimuConsignesTest
+fichiers: app/src/test/java/com/pocketstudio/bentest/SimuBenjaminTest.kt, app/src/test/java/com/pocketstudio/bentest/SimuConsignesTest.kt
+
 ## Phase D : rejeu sur 35ee03cf86ca45ec4b627dbeea0211e55b81566a
 
 Joué sous Robolectric (vrai `AppRoot`, vrais touchers, faux robot dans les parcours). Ni téléphone, ni émulateur : ce n'est pas un essai de Benjamin.

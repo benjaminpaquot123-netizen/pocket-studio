@@ -1,7 +1,0 @@
-Écran 219 (1200x540)
-texte « Que veux-tu faire bouger ? » @ 400,108
-bouton « Réverbe et écho communs » [coupé] @ 338,172
-texte « 2. Ce qui bouge sur « Mélodie » : » @ 336,222
-texte « Mélodie » @ 235,273
-bouton « Filtre (balayage) Ajoute un filtre à cette piste et fais-le s'ouvrir ou se fermer : l'effet qu'on entend le plus. » [coupé] @ 600,322
-texte « Fermer » @ 974,419

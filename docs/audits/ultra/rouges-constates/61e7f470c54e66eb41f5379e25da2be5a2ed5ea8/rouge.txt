@@ -1,3 +1,0 @@
-parent: ee6ae49be59eb24a50b1762f40fd9665287f7d1a
-test: Cma89RecordStaysPutTest#recordStaysUnderTheFingerAsTheMusicStarts
-rejoué : 2026-12-29, worktree jetable détaché à ee6ae49be5, gradle-file.sh : « « Enregistrer » moved as the music started: [316.0, …] » ; vert.xml : le même test sur 61e7f470c5

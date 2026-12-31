@@ -1,9 +1,0 @@
-Écran 221 (1200x540)
-icône ✕ @ 1140,60
-texte « Tuto de A à Z » @ 564,60
-bouton « 11 Range tes parties » (rond coché) [coupé] @ 600,120
-bouton « 12 Les transitions : les passages entre les parties » (rond coché) @ 600,177
-bouton « 13 Les effets » (rond coché) @ 600,258
-bouton « 14 Le mix » (rond coché) @ 600,339
-bouton « 15 Le mastering » (rond coché) @ 600,420
-bouton « 16 Partage ton morceau En cours · il reste l'étape 2 1/2 » [coupé] @ 600,490

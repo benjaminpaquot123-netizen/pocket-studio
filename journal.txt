@@ -1,0 +1,80 @@
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.191s
+
+OK
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp24ponza7'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpxdk1hbch'>
+  _warnings.warn(warn_message, ResourceWarning)
+./usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp_8wb58uo'>
+  _warnings.warn(warn_message, ResourceWarning)
+./usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpniqsq17r'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp8lud6dna'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmprz117_tu'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpnl29oj8t'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpgsevlesb'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpk7omv36l'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpwgzikxm8'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpirnw9raj'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpaczesrp1'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpaon0bkuu'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpw4ptcrhz'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpsyi06opa'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpzfd2rq0a'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpm5spvnk0'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpq93osmxd'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpg0iy9tcf'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpx4l32mof'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpcbmpw2a3'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpxidnkqso'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmppepg_vvl'>
+  _warnings.warn(warn_message, ResourceWarning)
+../usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp5xi4tfwe'>
+  _warnings.warn(warn_message, ResourceWarning)
+./usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmptz3o0wkb'>
+  _warnings.warn(warn_message, ResourceWarning)
+..
+----------------------------------------------------------------------
+Ran 7 tests in 12.176s
+
+OK
+audio-thread-lint : 77 fichier(s) du cœur et 2 callback(s) audio sans verrou, log ni JNI : OK
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.824s
+
+OK
+..................................................F..
+======================================================================
+FAIL: test_the_chefs_daily_files_are_light (__main__.TheRealCheckout.test_the_chefs_daily_files_are_light)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/pocket-studio/scripts/ci/test_etendue.py", line 143, in test_the_chefs_daily_files_are_light
+    self.assertIsNone(self.light.why(doc), f"{doc} would now cost a full CI at every push")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '« docs » in app/src/test/java/com/pocketstudio/bentest/PaquetsTest.kt' is not None : docs/audits/ultra/EN-COURS.md would now cost a full CI at every push
+
+----------------------------------------------------------------------
+Ran 53 tests in 5.245s
+
+FAILED (failures=1)

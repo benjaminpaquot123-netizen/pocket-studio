@@ -1,2 +1,0 @@
-route=cut_screen
-nouvelle=0

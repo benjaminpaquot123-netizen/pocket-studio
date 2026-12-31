@@ -12,13 +12,12 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.withAudioTrack
 import com.pocketstudio.model.withPadsTrack
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 // Pads of a live take turned into a sound. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
@@ -165,29 +164,39 @@ private fun RhythmViewModel.writePadsAtClose(
         projectId, tr("Les pads live de cette prise n'ont pas pu être écrits."),
         tr("Les pads live de ta prise n'ont pas pu être écrits dans « %s ».", DefaultNames.shown(project.value.name)),
     )
+    // Two takes may end together: rendered side by side, each goes into the project after the one before it.
+    val before = padsAtClose
+    val done = CompletableDeferred<Unit>()
+    padsAtClose = done
     ClosingSaves.launch(PADS_CLOSE_MS) {
-        val made = try {
-            padsSound(spans, clips, start, end, songStart, bpm)
-        } catch (e: OutOfMemoryError) {
-            // A very long take: [words] stay, the app too.
-            AppLog.add("Live : pads trop lourds pour la mémoire à la fermeture")
-            return@launch
-        }
-        made?.prepared?.native?.close()
-        if (made == null) return@launch words.unsay()
-        // Two takes may end together: one at a time in the project.
-        padsAtClose.withLock {
+        try {
+            val made = try {
+                padsSound(spans, clips, start, end, songStart, bpm)
+            } catch (e: OutOfMemoryError) {
+                // A very long take: [words] stay, the app too.
+                AppLog.add("Live : pads trop lourds pour la mémoire à la fermeture")
+                return@launch
+            }
+            made?.prepared?.native?.close()
+            if (made == null) return@launch words.unsay()
+            before?.await()
             // No room for them, or a project was opened meanwhile (it said so, and may be this one: not written over).
             if (writing.added(project.value, made) == null || !words.written(made.clip.file)) return@launch
+            val was = project.value
             session.editEverywhere { writing.added(it, made) ?: it }
+            val gone = takeForgotten(was, project.value)
             if (!session.flush()) return@launch words.say()
+            // S-91-11: the old take these pads pushed out is said by its name, on the next project opened.
+            if (gone != null) words.say(gone)
+            AppLog.add("Live : pads gardés à la fermeture (${spans.size} passages)")
+        } finally {
+            done.complete(Unit)
         }
-        AppLog.add("Live : pads gardés à la fermeture (${spans.size} passages)")
     }
 }
 
-/** Held while the pads of a take go into a project closed. */
-private val padsAtClose = Mutex()
+/** The last take written as a project closed: the next one waits for it. Main thread. */
+private var padsAtClose: CompletableDeferred<Unit>? = null
 
 /** The pads of a long take are rendered away from the screen at most this long. */
 private const val PADS_CLOSE_MS = 60_000L

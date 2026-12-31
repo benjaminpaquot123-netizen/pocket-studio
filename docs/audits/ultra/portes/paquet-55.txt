@@ -107,3 +107,4 @@ filtre: rep demo CountWordsTest
 correction: 748f2c8256284c78fd74ccc865610b80beddfe08 cinq branches de versions livrées de BenStudio Test déclarées closes, sur décision du chef, relu dans paquet-55-preuves-relecture.md
 correction: ddb28e43b775bb665f12426c94efc28ce75aa5fd classes « à ajouter » des lots entrées dans garde-classes.txt, demandé par la fiche du paquet
 correction: 03b6bf18b9d603a71d16a5d52c575c42267fd313 chemin entier du document dans PaquetsTest.kt:67 (test_etendue rouge avant, vert après), accord du chef, relu dans paquet-55-correction-relecture.md
+correction: 8d5134414f91670ef9a4fc3594b674d408f72678 durées réelles de la CI 1252 (lot 6/9 coupé à 45 min), demandé par le chef, relu dans paquet-55-durees-relecture.md

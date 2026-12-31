@@ -1,5 +1,6 @@
 {
   "Piste « %s » ajoutée.": "ट्रैक “%s” जोड़ा गया।",
   "Bouts encore en place : %d.": "अभी अपनी जगह पर टुकड़े: %d।",
-  "Les couches d'une piste sont en Mode Pro, dans « Fiche de la piste ».": "ट्रैक की लेयर्स प्रो मोड में, “ट्रैक शीट” में हैं।"
+  "Les couches d'une piste sont en Mode Pro, dans « Fiche de la piste ».": "ट्रैक की लेयर्स प्रो मोड में, “ट्रैक शीट” में हैं।",
+  "%s · modifié": "%s · बदला हुआ"
 }

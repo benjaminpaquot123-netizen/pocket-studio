@@ -73,4 +73,25 @@ class P14KeptNameTest : P14Vm() {
         vm.session.edit { p -> p.withTrack(p.track(0).copy(synth = SynthPatch())) }
         assertNull(vm.keptSoundName(0))
     }
+
+    /** Control: a library sound as it is keeps its own name, though a kept sound is one setting away with effects of the same kinds. */
+    @Test
+    fun aLibrarySoundAsItIsNeverTakesTheNameOfAKeptOneNearIt() {
+        val vm = open(Project())
+        val strip = InstrumentTrack.mixerChannel(0)
+        val sound = SoundLibrary.SYNTH[3]
+        vm.applySynthPreset(sound.sound, name = sound.name)
+        fun delay(type: Int) = vm.session.edit { p ->
+            p.copy(mixer = p.mixer.copy(channels = p.mixer.channels.mapIndexed { i, c ->
+                if (i == strip) c.copy(inserts = c.inserts.mapIndexed { k, s -> if (k == 0) Insert(type = type) else s }) else c
+            }))
+        }
+        delay(1)
+        val cutoff = vm.project.value.track(0).synth.get(SynthPatch.CUTOFF)
+        vm.setSynthParam(SynthPatch.CUTOFF, if (cutoff > 0.5f) cutoff - 0.2f else cutoff + 0.2f)
+        vm.keepSynthSound(0, "Presque lui")
+        assertEquals("Presque lui", vm.keptSoundName(0))
+        vm.setSynthParam(SynthPatch.CUTOFF, cutoff)
+        assertNull(vm.keptSoundName(0))
+    }
 }

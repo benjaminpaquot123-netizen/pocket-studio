@@ -77,8 +77,17 @@ import kotlinx.coroutines.launch
 internal fun trackSoundName(t: com.pocketstudio.model.InstrumentTrack): String {
     val exact = com.pocketstudio.model.guide.GuideSheets.soundName(t)
     if (exact != t.soundLabel || t.instrument != null) return exact
-    fun moved(a: List<Float>, b: List<Float>) = a.zip(b).count { (x, y) -> kotlin.math.abs(x - y) > 1e-4f }
-    val near = when (t.engine) {
+    val near = nearLibrarySound(t)?.takeIf { it.second <= TURNED_KNOBS }?.first
+    return near?.let { tr(it) } ?: exact
+}
+
+/** How many settings differ between two sounds. */
+internal fun turnedKnobs(a: List<Float>, b: List<Float>): Int = a.zip(b).count { (x, y) -> kotlin.math.abs(x - y) > 1e-4f }
+
+/** The library sound nearest track [t]'s synth or Plaits sound, and how many settings are turned since (null: a fresh sound, another engine). */
+internal fun nearLibrarySound(t: InstrumentTrack): Pair<String, Int>? {
+    val moved = ::turnedKnobs
+    return when (t.engine) {
         com.pocketstudio.model.InstrumentTrack.ENGINE_SYNTH -> {
             fun com.pocketstudio.model.SynthPatch.knobs() = sanitized().with(com.pocketstudio.model.SynthPatch.GAIN, 0.5f).values
             val mine = t.synth.knobs()
@@ -94,12 +103,11 @@ internal fun trackSoundName(t: com.pocketstudio.model.InstrumentTrack): String {
             else com.pocketstudio.model.SoundLibrary.PLAITS.filter { it.sound.model == mine.model }.map { it.name to moved(mine.knobs(), it.sound.knobs()) }
         }
         else -> emptyList()
-    }.filter { it.second <= TURNED_KNOBS }.minByOrNull { it.second }?.first
-    return near?.let { tr(it) } ?: exact
+    }.minByOrNull { it.second }
 }
 
-/** How many of a library sound's settings may be turned while the track still shows its name ([trackSoundName]). */
-private const val TURNED_KNOBS = 3
+/** How many of a library sound's settings may be turned while the track still shows its name ([trackSoundName]); a kept sound's too (V2-345). */
+internal const val TURNED_KNOBS = 3
 
 
 /** The instrument tracks for the synth screen's track bar. */

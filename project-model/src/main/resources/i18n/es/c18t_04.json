@@ -1,1 +1,5 @@
-{}
+{
+  "Mettre « %s » dans le morceau": "Poner “%s” en la canción",
+  "Dessine la courbe entière sur « %1$s » : mesures %2$d à %3$d.": "Dibuja la curva entera sobre “%1$s”: compases %2$d a %3$d.",
+  "Touche « %1$s », puis dessine la courbe dans « %2$s ».": "Toca “%1$s” y luego dibuja la curva en “%2$s”."
+}

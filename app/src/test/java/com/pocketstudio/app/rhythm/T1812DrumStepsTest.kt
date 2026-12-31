@@ -202,6 +202,9 @@ class T1812DrumStepsTest {
         val both = drums(16, 5).let { it.copy(lanes = it.lanes.mapIndexed { l, d -> if (l == 1) DrumLane(mapOf(5 to Hit(1f))) else d }) }
         show(Project(drums = both))
         compose.onNodeWithTag("velocity_tool").performScrollTo().performClick()
+        // Touched on the first pad too: the cell's gesture has already run once there.
+        compose.onNodeWithTag("step_5").performScrollTo().performClick()
+        idle(400)
         pad = 1
         idle(400)
         compose.onNodeWithTag("step_5").performScrollTo().performClick()

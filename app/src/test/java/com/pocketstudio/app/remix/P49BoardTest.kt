@@ -236,4 +236,34 @@ class P49BoardTest {
 
     // --- S-planche-2 -----------------------------------------------------------------------------
 
+    /** The message is longer than its room: an arrow says so, a touch brings the end, then it goes. */
+    @Test
+    fun aMessageLongerThanItsRoomSaysItGoesOn() {
+        val actions = BoardTestKit.Actions()
+        show(BoardTestKit.PRO_GUIDE_HEIGHT_DP, actions, 360, 2f)
+        choose(4, 40)
+        compose.runOnIdle { actions.state.value = StemBoardState(message = "$long $long") }
+        compose.waitForIdle()
+        val more = hasTestTag("board_message_more")
+        assertEquals("an arrow in the message's card", 1, compose.onAllNodes(more and hasAnyAncestor(hasTestTag("board_answer")), useUnmergedTree = true).fetchSemanticsNodes().size)
+        repeat(12) {
+            if (compose.onAllNodes(more, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) {
+                compose.onNode(more, useUnmergedTree = true).performClick()
+                compose.waitForIdle()
+            }
+        }
+        assertEquals("the end read, no arrow any more", 0, compose.onAllNodes(more, useUnmergedTree = true).fetchSemanticsNodes().size)
+        val text = compose.onNodeWithTag("board_message", useUnmergedTree = true)
+        assertEquals("the last line is in sight", text.wholeBox().bottom, text.fetchSemanticsNode().boundsInRoot.bottom, 2f)
+    }
+
+    @Test
+    fun aShortMessageHasNoArrow() {
+        val actions = BoardTestKit.Actions()
+        show(640, actions)
+        choose(4, 40)
+        compose.runOnIdle { actions.state.value = StemBoardState(message = "Fait.") }
+        compose.waitForIdle()
+        assertEquals(0, compose.onAllNodesWithTag("board_message_more", useUnmergedTree = true).fetchSemanticsNodes().size)
+    }
 }

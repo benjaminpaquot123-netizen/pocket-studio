@@ -81,6 +81,11 @@ internal fun RhythmViewModel.detectSlices() {
     }
 }
 
-/** The cuts once a search has found the attacks [found]: [was] when it began, [now] as it ends, [max] at most. */
-internal fun cutsAfterSearch(found: List<Float>, was: SlicerUi, now: SlicerUi, max: Int): List<Float> =
-    Slicer.withPlaced(found, now.placed, max)
+/** The cuts once a search has found the attacks [found]: [was] when it began, [now] as it ends, [max] at most. A cut taken away meanwhile stays away. */
+internal fun cutsAfterSearch(found: List<Float>, was: SlicerUi, now: SlicerUi, max: Int): List<Float> {
+    val gone = was.markers.filter { it !in now.markers }
+    return Slicer.withPlaced(found.filter { f -> gone.none { kotlin.math.abs(it - f) < SAME_CUT } }, now.placed, max)
+}
+
+/** Two cuts nearer than this are the same one, as in [Slicer]. */
+private const val SAME_CUT = 0.002f

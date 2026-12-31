@@ -363,6 +363,10 @@ fun SynthScreen(
         val screenWide = maxWidth
         Column(Modifier.fillMaxSize()) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
+        // V2-334: a track just added opens at the top of its page, whichever page is shown.
+        val sidePage = rememberScrollState()
+        val page = rememberScrollState()
+        TopForAddedTrack(tracks, notesScroll, sidePage, page)
         if (notes != null && showNotes) {
             Column(
                 Modifier.fillMaxSize().verticalScroll(notesScroll).padding(if (landscape) 8.dp else 12.dp),
@@ -508,7 +512,7 @@ fun SynthScreen(
                     ChordPadsChip(chordPads) { chordPads = it }
                     OctaveControl(octave, actions)
                 }
-                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(if (tall) 10.dp else 8.dp)) {
+                Column(Modifier.weight(1f).verticalScroll(sidePage), verticalArrangement = Arrangement.spacedBy(if (tall) 10.dp else 8.dp)) {
                     // C18T-04 (V1-061): in the part that scrolls: above it, the key's choice squeezed the keys.
                     if (tall && !chordPads && keyLayout == KeyLayout.Scale) notes?.actions?.setHarmony?.let { KeyChooser(harmony, english, it) }
                     if (!simple) play?.let { PlayPanel(it, playActions, compact = true, modulates = modulates) }
@@ -547,7 +551,6 @@ fun SynthScreen(
             val bigLetters = simple && !tabletUpright && LocalDensity.current.fontScale * com.pocketstudio.ui.LocalUiScale.current.coerceAtLeast(1f) >= BIG_LETTERS
             var recordTall by remember { mutableStateOf(0) }
             var barTall by remember { mutableStateOf(0) }
-            val page = rememberScrollState()
             // SYNTH-6 (SONS-32): down in the sound's settings, Back takes the page up to the keys first (it left the
             // project at once); with the keys in sight, Back goes on as before.
             androidx.activity.compose.BackHandler(enabled = backOn && page.value > 0 && !keyboardInView && keyboardAbove) {
@@ -954,6 +957,18 @@ private fun PresetsCard(patch: SynthPatch, actions: SynthActions, browser: Sound
         if (browser != null) SoundBrowser(steadyFamily(browser))
         // Chips go to a second line rather than squeeze (« Pluck » cut in two on a narrow screen).
         else androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) { PresetChips(patch, actions) }
+    }
+}
+
+/** V2-334: the [pages] at their top when the track chosen is one that was just added; choosing or renaming a track leaves them where they are. */
+@Composable
+private fun TopForAddedTrack(tracks: TracksUi?, vararg pages: androidx.compose.foundation.ScrollState) {
+    val ids = tracks?.tracks.orEmpty().map { it.id }
+    val selected = tracks?.selected
+    var known by rememberSaveable { mutableStateOf(ids) }
+    LaunchedEffect(ids, selected) {
+        if (selected in ids && selected !in known) pages.forEach { it.scrollTo(0) }
+        known = ids
     }
 }
 

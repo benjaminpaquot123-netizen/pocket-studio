@@ -1,5 +1,68 @@
 # BENTEST-SIMU : rapport du vérificateur
 
+tests: *SimuPiloteTest *SimuBenjaminTest *SimuConsignesTest
+fichiers: app/src/test/java/com/pocketstudio/bentest/SimuBenjaminTest.kt, app/src/test/java/com/pocketstudio/bentest/SimuConsignesTest.kt
+chemin: BenStudio Test, accueil et liste des paquets | test: SimuBenjaminTest#p1_theHomeShowsOnlyThePacksAndTheReport
+chemin: BenStudio Test, « Passer » sur un petit écran à 200 % | test: SimuBenjaminTest#p6_isPasserSeenOnASmallScreenInBigText
+chemin: BenStudio Test, rapport des paquets verts | test: SimuBenjaminTest#p4_theReportTakesOnlyTheGreenPacks
+chemin: Consigne CMA-47, tuto déjà avancé, depuis l'accueil | test: SimuConsignesTest#cma47_fromHomeOnTheDropBars
+chemin: Consigne CMA-39, enregistrer avec le son choisi | test: SimuConsignesTest#cma39_recordWithTheSoundIChose
+chemin: Consigne CMA-11, boutons d'envoi entiers | test: SimuConsignesTest#cma11_wholeSendButtons
+chemin: Consigne CMA-75, un seul geste sans lever le doigt | test: SimuConsignesTest#cma75_oneGestureWithoutLifting
+
+## Phase D : rejeu sur 35ee03cf86ca45ec4b627dbeea0211e55b81566a
+
+Joué sous Robolectric (vrai `AppRoot`, vrais touchers, faux robot dans les parcours). Ni téléphone, ni émulateur : ce n'est pas un essai de Benjamin.
+
+**Verdict : rouge, un seul point, CMA-47 quand les chapitres 1 à 8 sont déjà faits.** Tout le reste demandé est vert.
+
+Dernier passage `Simu*` : 49 tests, 48 verts, 1 rouge (celui-ci).
+
+### Rouge
+- **CMA-47, morceau du tuto déjà avancé.** Le morceau a 128 mesures. Le graphe s'ouvre sur « mes. 1 à 64 » et ne nomme aucune partie ; ni la consigne ni le tuto ne disent où est le Drop (mesures 33 à 64, la moitié droite de ce qui est montré).
+  - Une courbe qui monte puis redescend sur tout le graphe montré est refusée, sans explication : le tuto répète sa consigne. Benjamin répondrait ❌ alors que l'étape marche.
+  - Mesures dessinées et réponse de l'appli : 33-64, 33-62, 29-64, 26-64, 36-60, 39-57, 45-54 validées ; 20-64, 2-32, 2-62 refusées. La tolérance est donc large dès qu'on sait où dessiner.
+  - L'onglet « Structure » a une règle des mesures avec les parties, mais il s'ouvre sur l'Intro (mesures 1 à 15 à l'écran) : il faut défiler, et la consigne n'y envoie pas dans ce cas.
+  - Test : `cma47_fromHomeAcrossTheGraph`, laissé rouge. Phrase d'acceptation proposée : « Quand je suis la consigne avec un tuto déjà avancé, je sais sur quelles mesures dessiner, sans chercher. »
+  - Captures (`app/build/simu-captures/`, non commitées) : `d-CMA-47-a-l-oeil-graphe`, `-courbe`, `-fin`, `d-CMA-47-structure`.
+
+### 1. Le diff des tests par BENTEST-NEUF
+Aucune vérification retirée ni contournée. Renforcés : « Passer » (0 coupé exigé, 200 % ajouté), CMA-75 (suivi pendant le glissement), CMA-39 (jusqu'à la prise gardée). Changements normaux, le texte ayant changé : fin de CMA-47, « Tes bouts » de CMA-11.
+Un affaiblissement, sans effet aujourd'hui : `p6_everyNamedButtonExistsInTheApp` cherche plus large. Ne passent que grâce à cela « Acid techno », « Le geste du filtre », « Créer la partie « Drop », « + … · Drop », « Supersaw », « Mélodies » et « ↓ … autres » ; tous sont touchés ou vus à l'écran dans `SimuConsignesTest`.
+Trois points étaient trop indulgents ; tests plus stricts ajoutés : boutons trouvés par étiquette technique (CMA-39), « visible » au lieu de « entier » (CMA-11), deux gestes au lieu d'un (CMA-75).
+
+### 2. Les consignes, mot pour mot
+| Consigne | Résultat |
+|---|---|
+| CMA-47, morceau vide | vert : « Drop » créé, mis dans le morceau, « × 4 », courbe, étape réussie |
+| CMA-47, chapitres 1 à 8 faits, depuis l'accueil | le chemin marche et reprend le même morceau ; **rouge** pour l'endroit où dessiner |
+| CMA-39 | vert : 3 notes, une seule piste « Ma mélodie », son Supersaw, avant comme après « Garder » |
+| CMA-11 | vert à 3 tailles : les deux menus, les trois boutons d'envoi et la pastille sont entiers |
+| CMA-75 | vert, d'un seul geste sans lever le doigt : premier pas à 1,5 mm, pas de 0,05, aucun saut, dans les deux sens |
+
+### 3. Réponses et parcours
+- ✅, ❌ et « Passer » : **0 coupé sur 126** à 360×640 et 392×852, à 100 % et 200 %. Téléphone couché (852×392, en plus) : 0 aussi.
+- Les parcours (paquets, vert, rapport des seuls verts, reprise après fermeture ou arrêt forcé, mise à jour) : tous verts.
+- Réserve, pas un rouge : la barre fixe laisse moins de place au texte, et rien ne signale qu'il continue dessous. Il faut défiler pour tout lire :
+
+| Écran | consigne pas entière | « Ouvrir BenStudio pour essayer » pas entier |
+|---|---|---|
+| 392×852, 100 % | 0 sur 126 | 3 |
+| 360×640, 100 % | 4 | 75 |
+| 392×852, 200 % | 110 | 126 |
+| 360×640, 200 % | 126 | 125 |
+| couché, 100 % | 126 | 126 |
+
+### 4. Autres consignes réécrites depuis la phase C
+Aucune autre : seules CMA-11, 39, 47 et 75 ont changé. Les consignes jouées en phase C (CMA-16, 37, 91, 99, LP-62) ont été rejouées : vertes.
+
+### Pas joué, pas vérifié
+- Le son lui-même : la réécoute de CMA-39 n'est vérifiée que par les notes et le nom du son ; l'horloge de lecture est simulée.
+- Le vrai robot, le vrai doigt, le vrai partage du rapport, l'installation sur un téléphone.
+- Les 689 tests annoncés par BENTEST-NEUF : non rejoués ici. Les autres consignes du catalogue : non suivies une à une.
+- Défaut de l'appli signalé par BENTEST-NEUF, toujours là : le tuto crée « Drop » sans le mettre dans le morceau ni le dire ; la consigne le contourne.
+- Relecture neuve : pas faite, la fiche la demande quand tout est vert.
+
 ## Phase C (2026-12-29) : ROUGE, trois consignes sur dix
 
 Code testé : `8fc4e5229c0dfb2f3eee073b4ddfbe72f8a322bd` (eq/bentest-neuf), fusionné sans changement dans eq/bentest-simu (d02cc7f4).

@@ -1,0 +1,3 @@
+parent: 0f7c935054a7005e989e92f69e455988b25c0341
+test: T1812FillTest#theFillSaysItFillsEveryBar
+rejoué : 2026-12-31, sur 0f7c935054 même, gradle-file.sh : « java.lang.AssertionError: « Remplir · 2 mesures » is not said expected:<1> but was:<0> » ; vert.xml : la classe au rejeu suivant (sur b191a81f37, qui contient ce vert)

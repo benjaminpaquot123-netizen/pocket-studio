@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.P09KitsTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-30T23:52:29.801Z" hostname="vm" time="10.368">
+  <properties/>
+  <testcase name="aFileOfAlmostFiveMinutesIsNotSaidTooLongOnATrack" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="5.522"/>
+  <testcase name="theCutsTouchedDuringTheSearchStayAsLeft" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.169"/>
+  <testcase name="aCaptureCancelledWhileItWaitsNeverComes" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.311"/>
+  <testcase name="anotherPadLeavesTheErrorBehind" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.122"/>
+  <testcase name="noRoomForALayerIsSaidOverThePadSheet" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.395"/>
+  <testcase name="theCaptureWaitsForTheInstrument" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.5"/>
+  <testcase name="oneUndoTakesTheSoundAndTheTrackMadeForIt" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.127"/>
+  <testcase name="aSoundLandingDuringTheDemonstrationLandsInTheProject" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.122"/>
+  <testcase name="clearingAPadSaysHowManyHitsWentWithUndo" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.111"/>
+  <testcase name="aSettingMadeWhileTheFileArrivesStays" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.147"/>
+  <testcase name="aLongFileInPlaceOfAClipPlayedOnceIsNotSaidTooLongForALoop" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.152"/>
+  <testcase name="aFileOfAlmostTwoMinutesIsNotSaidTooLong" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.171"/>
+  <testcase name="theTempoChangedWhileTheCaptureWaitsGivesItsLength" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.169"/>
+  <testcase name="aKeptClipHasItsVolumeAndItsFades" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.161"/>
+  <testcase name="aLayerAboveOneAt127IsSaidToHaveNoRoom" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.315"/>
+  <testcase name="theBarsSaidAreTheLongestLoops" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.139"/>
+  <testcase name="aCaptureIsToldWhatTheExportIs" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.437"/>
+  <testcase name="aFileInPlaceOfALoopKeepsItsSettings" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.167"/>
+  <testcase name="aReferenceKeepsItsWholeName" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.244"/>
+  <testcase name="aChangeWhileTheSoundArrivesKeepsItsOwnStep" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.11"/>
+  <testcase name="aCellTouchedDuringTheDemonstrationSilencesIt" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.093"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -205,7 +205,8 @@ fun AcidScreen(
                 // Bold: the first line of its card now, on the lightest of its shade (4.37:1; AA asks 3:1 of bold words this size).
                 Text(com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()), style = MonoStyle.copy(fontWeight = FontWeight.Bold), color = Neon.Cyan)
             }
-            ProSlider(value = acid.density, onValueChange = actions.setDensity, label = if (simple) tr("Nombre de notes") else tr("Densité"), valueText = com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()))
+            ProSlider(value = acid.density, onValueChange = actions.setDensity, label = if (simple) tr("Nombre de notes") else tr("Densité"), valueText = com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()),
+                modifier = Modifier.touchedTwice { actions.setDensity(AcidPattern().density) })
         }
         StepGrid(acid, playing, currentStep, selected, gridActions, english, setEnglish, simple, stepsPerBar = stepsPerBar,
             Modifier.bringIntoViewRequester(gridBring).then(if (toWrite) Modifier.spot("acid_generate", tr("Nouvelle ligne")) else Modifier))
@@ -518,7 +519,7 @@ private fun Modifier.touchedTwice(back: () -> Unit): Modifier = composed {
             val before = lastAt
             lastAt = null
             val second = before != null && down.uptimeMillis - lastUp <= viewConfiguration.doubleTapTimeoutMillis &&
-                (down.position - before).getDistance() <= 48.dp.toPx()
+                (down.position - before).getDistance() <= 24.dp.toPx()
             var still = true
             while (true) {
                 val event = awaitPointerEvent(PointerEventPass.Final)

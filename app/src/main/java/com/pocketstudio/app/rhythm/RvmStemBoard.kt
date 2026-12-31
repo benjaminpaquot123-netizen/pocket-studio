@@ -15,7 +15,7 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.RootNote
 import com.pocketstudio.model.SampledPatch
 import com.pocketstudio.model.addAudioTrack
-import com.pocketstudio.model.addTrack
+import com.pocketstudio.model.addTrackOrFirst
 import com.pocketstudio.model.firstTrackDeleted
 import com.pocketstudio.model.intoFirstTrack
 import com.pocketstudio.model.track
@@ -83,7 +83,7 @@ internal fun RhythmViewModel.makeStemBoardHost(): com.pocketstudio.app.remix.Ste
     }
 
     override suspend fun putOnNewInstrument(pcm: Pcm, name: String): Int? {
-        if (project.value.addTrack() == null) return null
+        if (project.value.addTrackOrFirst() == null) return null
         val root = withContext(Dispatchers.Default) {
             val ch = pcm.channels
             RootNote.detect(FloatArray(pcm.frames) { i -> (0 until ch).sumOf { c -> pcm.data[i * ch + c].toDouble() }.toFloat() / ch }, pcm.sampleRate)
@@ -93,10 +93,10 @@ internal fun RhythmViewModel.makeStemBoardHost(): com.pocketstudio.app.remix.Ste
         var id: Int? = null
         // One undo step: the track and its sound together.
         session.edit { p ->
-            val next = p.addTrack(name) ?: return@edit p
-            val added = next.tracks.first { t -> p.tracks.none { it.id == t.id } }
+            val next = p.addTrackOrFirst(name) ?: return@edit p
+            val added = next.tracks.firstOrNull { t -> p.tracks.none { it.id == t.id } } ?: next.track(0)
             // The first track deleted from « Mes pistes »: this one takes its place (as « Ajouter une piste »).
-            val reuse = p.firstTrackDeleted
+            val reuse = p.firstTrackDeleted && added.id != 0
             id = if (reuse) 0 else added.id
             userTrack(next, added.id).let { q ->
                 q.withTrack(q.track(added.id).copy(

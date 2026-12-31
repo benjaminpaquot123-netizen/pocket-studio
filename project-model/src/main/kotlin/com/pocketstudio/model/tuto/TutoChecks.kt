@@ -2213,7 +2213,7 @@ object TutoChecks {
         val part = target.partOf(role) ?: return null
         val kind = if (role == "sub" || role in TutoTarget.EXTRA_ROLES) target.kind(part) else target.trackKind(part)
         val added = NewTracks.add(p, kind, target.style) ?: return null
-        val new = added.tracks.first { n -> p.tracks.none { it.id == n.id } }
+        val new = added.tracks.firstOrNull { n -> p.tracks.none { it.id == n.id } } ?: added.track(0)
         val steps = if (role == "sub") trackFor(p, "bass")?.let { p.track(it).notes.steps } ?: 16 else (target.roleNotes(role) ?: target.notes(part)).steps
         // The 808 track: the style's 808 (its length, its dirt, its click, its slide), as the assistant's pad plays it.
         val voice = if (kind != TrackKind.Bass808) new.voice808 else {

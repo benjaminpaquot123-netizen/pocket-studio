@@ -63,7 +63,7 @@ internal fun RhythmViewModel.simpleMelodyTrackBody(): Int? {
         _notice.value = tr("Huit pistes d'instruments au maximum : supprime-en une pour en ajouter une autre.")
         return null
     }
-    val id = next.tracks.first { t -> p.tracks.none { it.id == t.id } }.id
+    val id = next.tracks.firstOrNull { t -> p.tracks.none { it.id == t.id } }?.id ?: 0  // 0: it took the deleted first one's place (C18-rythme-137)
     session.edit { next }
     pushTracks()
     pushMixer()

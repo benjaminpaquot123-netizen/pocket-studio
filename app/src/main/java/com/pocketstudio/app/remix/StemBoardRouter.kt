@@ -4,6 +4,7 @@ import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.guide.GuideListenPlayer
 import com.pocketstudio.model.addAudioTrack
 import com.pocketstudio.model.addTrack
+import com.pocketstudio.model.firstTrackDeleted
 import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.DrumPattern
@@ -339,7 +340,7 @@ class StemBoardRouter(
                 }
             }
             is StemDestination.Instrument -> {
-                if (p.addTrack() == null) {
+                if (p.addTrack() == null && !p.firstTrackDeleted) {
                     return say(tr("Huit pistes d'instruments au maximum : supprime-en une pour en ajouter une autre."))
                 }
                 val tracks = p.instrumentTracks.map { it.name }

@@ -70,7 +70,10 @@ internal fun RhythmViewModel.useSongBody(
         // Relecture tour 1, M2: « Découper ce que je veux » only keeps the song as a store of sounds,
         // a project in a loop stays a loop (no 90-bar part made for it).
         val placed = if (asSource) put.copy(remix = put.remix.copy(placed = true)) else put.withRemixPlaced()
-        if (choice?.bricks == true && place != com.pocketstudio.model.SongPlace.Passage) placed.withSongSections(sections) ?: placed else placed
+        if (choice?.bricks == true && place != com.pocketstudio.model.SongPlace.Passage) {
+            // The bricks place the song at the start themselves.
+            placed.copy(remix = placed.remix.copy(anchored = false)).withSongSections(sections) ?: placed
+        } else placed
     }
     if (lead != null && kotlin.math.abs(lead.bpm - before.tempoBpm) >= 0.05) _tempoSet.value = TempoSet(lead.name, lead.bpm, before.tempoBpm)
     // Lot 6, R4 (seats B a #38, G a #12): a song longer than the project is said when it is chosen, not only in

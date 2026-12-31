@@ -21,7 +21,8 @@ package com.pocketstudio.model
  * - a clip that starts up to two beats before a part and plays into it (a voice sung ahead of the
  *   « 1 ») follows that part;
  * - every take kept on a track moves as the one heard does, each from its own place;
- * - the remixed song ([Remix.atStep]) moves like a clip; placed at the very start, it stays there.
+ * - the remixed song ([Remix.atStep]) moves like a clip; placed at the very start, it stays there, but the
+ *   one whose earlier parts went is still on its part ([Remix.anchored]).
  * Nothing changes when the new song is empty.
  */
 fun Project.followArrangement(before: Project, origin: List<Int?>): Project {
@@ -62,9 +63,12 @@ fun Project.followArrangement(before: Project, origin: List<Int?>): Project {
         t.copy(clip = follow(t.clip, was.clip), previous = follow(t.previous, was.previous), older = t.older.mapIndexed { i, c -> follow(c, was.older.getOrNull(i)) ?: c })
     }
 
-    // --- The remixed song's place (0: the very start, whatever the parts) ----------------------------
-    val placed = remix.setId != null && remix.setId == before.remix.setId && remix.atStep == before.remix.atStep && remix.atStep > 0
-    val remixed = if (placed) remix.copy(atStep = moved(remix.atStep) { true }.coerceIn(0, Remix.MAX_AT_STEP)) else remix
+    // --- The remixed song's place (0: the very start, whatever the parts, unless its earlier parts went) ---
+    val placed = remix.setId != null && remix.setId == before.remix.setId && remix.atStep == before.remix.atStep && (remix.atStep > 0 || remix.anchored)
+    val remixed = if (placed) {
+        val at = moved(remix.atStep) { true }.coerceIn(0, Remix.MAX_AT_STEP)
+        remix.copy(atStep = at, anchored = at == 0)
+    } else remix
 
     // --- Song curves (a value per bar, or per beat) -------------------------------------------------
     val lanes = automation.map { lane ->

@@ -37,7 +37,7 @@ internal fun RhythmViewModel.setRemixStartAtBody(fraction: Float) {
  * the drop. Heard there from the next ▶. One undo step for a drag.
  */
 internal fun RhythmViewModel.setRemixAtBody(step: Int) {
-    editRemix("remix-at") { it.copy(atStep = step.coerceIn(0, Remix.MAX_AT_STEP)) }
+    editRemix("remix-at") { it.copy(atStep = step.coerceIn(0, Remix.MAX_AT_STEP), anchored = false) }
     dropPastEndNotice()
 }
 

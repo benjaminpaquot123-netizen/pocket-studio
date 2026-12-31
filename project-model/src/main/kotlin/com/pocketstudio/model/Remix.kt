@@ -50,6 +50,11 @@ data class Remix(
      * Left out of the file while empty.
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val cells: List<RemixCell> = emptyList(),
+    /**
+     * S-n3-1: [atStep] is 0 because the parts before the song went, not because it was placed at the start: a part put
+     * back before it moves it again ([followArrangement]). Left out of the file while false (older projects read the same).
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val anchored: Boolean = false,
 ) {
     fun sanitized(): Remix = copy(
         songBpm = songBpm.takeIf { it.isFinite() }?.coerceIn(0.0, Project.MAX_TEMPO) ?: 0.0,
@@ -65,6 +70,7 @@ data class Remix(
                 )
             },
         cells = cells.mapNotNull { it.sanitized() }.distinctBy { it.scene }.sortedBy { it.scene },
+        anchored = anchored && atStep <= 0,
     )
 
     /** Lot D2: the passage of brick [scene]'s remix cell, or null (the whole song plays there). */

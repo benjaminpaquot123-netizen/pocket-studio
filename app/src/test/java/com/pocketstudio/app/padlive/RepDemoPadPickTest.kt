@@ -10,7 +10,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.espresso.Espresso
 import com.pocketstudio.app.nav.AppHarness
 import com.pocketstudio.app.nav.Tour6Shell
-import com.pocketstudio.ui.Neon
+import com.pocketstudio.ui.Palettes
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -74,5 +74,18 @@ class RepDemoPadPickTest {
         Espresso.pressBackUnconditionally()
         shell.idle(300)
         assertTrue("one more closes it", !shell.has("padlive_pick"))
+    }
+
+    /** « Pour le pad … » se lit en sous-titre, en couleur, comme dans la bibliothèque. */
+    @Test
+    fun thePadAimedAtIsAColouredSubtitle() {
+        choose()
+        assertTrue("« Pour le pad … » is there", shell.has("padlive_pick_target"))
+        val node = compose.onNodeWithTag("padlive_pick_target", useUnmergedTree = true).fetchSemanticsNode()
+        val said = shell.textOf("padlive_pick_target")
+        assertTrue("it says « Pour … »: $said", said.startsWith("Pour "))
+        val layouts = mutableListOf<TextLayoutResult>()
+        node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(layouts)
+        assertEquals("in the library's colour", Palettes.Studio.accent.toArgb(), layouts.first().layoutInput.style.color.toArgb())
     }
 }

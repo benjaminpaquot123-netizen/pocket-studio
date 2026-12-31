@@ -112,4 +112,14 @@ class T1812FillTest {
         compose.onNodeWithTag("fill_1").performScrollTo()
         assertEquals(1, said("Remplir"))
     }
+
+    /** The tutorial on, a pad its step asks nothing of: a fill there writes every bar, and says so. */
+    @Test
+    fun onAnotherPadTheTutorialsFillSaysEveryBar() {
+        TutoHints.active = true
+        TutoHints.cells = 1 to setOf(0, 4, 8, 12)
+        show(Project(drums = drums(32)))
+        compose.onNodeWithTag("fill_1").performScrollTo()
+        assertEquals("« Remplir · 2 mesures » is not said", 1, said("Remplir · 2 mesures"))
+    }
 }

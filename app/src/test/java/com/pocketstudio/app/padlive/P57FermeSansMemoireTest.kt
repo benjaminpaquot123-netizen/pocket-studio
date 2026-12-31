@@ -16,7 +16,7 @@ class P57FermeSansMemoireTest : P57PadBench() {
     private val refused = "Les pads live de cette prise n'ont pas pu être écrits."
 
     /** Pads of [ends] takes still waiting to be written, the project closed; what is said on the next opening. */
-    private fun closedOn(vararg ends: Int, next: () -> Unit = {}): Pair<com.pocketstudio.app.rhythm.RhythmViewModel, String> {
+    private fun closedOn(vararg ends: Int, shut: () -> Unit = ::close, next: () -> Unit = {}): Pair<com.pocketstudio.app.rhythm.RhythmViewModel, String> {
         val vm = ready()
         vm.session.edit { it.copy(name = NAME) }
         // Another sound is being made: the pads wait, nothing of them is written before the project closes.
@@ -27,7 +27,7 @@ class P57FermeSansMemoireTest : P57PadBench() {
         }
         idle()
         assertEquals("control: waiting", ends.size, vm.padsWritings.count { it.job?.isActive == true })
-        close()
+        shut()
         next()
         val again = open()
         settle { again.sampleTask.value !is SampleTask.Busy }
@@ -67,6 +67,26 @@ class P57FermeSansMemoireTest : P57PadBench() {
             com.pocketstudio.app.projects.CurrentProject.set(app, other)
         }
         assertTrue("which song? « $said »", "pads live" in said && "« $NAME »" in said)
+    }
+
+    /** Swept away while the pads are written: the memory that would have said it is gone too. */
+    @Test
+    fun theAppKilledWhileThePadsAreWrittenSaysIt() {
+        val (again, said) = closedOn(300_000, shut = ::killedAtClose)
+        assertEquals("control: the pads are lost", 0, padTracks(again.project.value).size)
+        assertTrue("not a word: « $said »", refused in said)
+        close()
+        val later = open()
+        settle { later.sampleTask.value !is SampleTask.Busy }
+        assertTrue("said again: « ${later.notice.value} »", refused !in later.notice.value.orEmpty())
+    }
+
+    /** Control: written in time, then the app starts again: nothing to say. */
+    @Test
+    fun control_writtenThenTheAppStartedAgainNothingIsSaid() {
+        val (again, said) = closedOn(16) { KeptTake.lastWord("nobody", emptySet()) }
+        assertEquals("the pads are there", 1, padTracks(again.project.value).size)
+        assertTrue("yet: « $said »", refused !in said)
     }
 
     private companion object {

@@ -71,6 +71,21 @@ abstract class P57PadBench {
         settle { kotlinx.coroutines.runBlocking { ClosingSaves.awaitIdle(1) } }
     }
 
+    /** The app killed as the project closes: only what is on the disk right then is left, nothing of the memory. */
+    protected fun killedAtClose() {
+        store.clear()
+        opened = null
+        val folder = File(app.filesDir, "projects")
+        val then = File(app.cacheDir, "p57-then").apply { deleteRecursively() }
+        folder.copyRecursively(then, overwrite = true) { _, _ -> OnErrorAction.SKIP }
+        settle { kotlinx.coroutines.runBlocking { ClosingSaves.awaitIdle(1) } }
+        // What the memory had to say is said to nobody.
+        KeptTake.lastWord("nobody", emptySet())
+        folder.deleteRecursively()
+        then.copyRecursively(folder)
+        then.deleteRecursively()
+    }
+
     protected fun idle() = shadowOf(Looper.getMainLooper()).idle()
 
     protected fun settle(done: () -> Boolean) {

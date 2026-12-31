@@ -28,7 +28,8 @@ internal fun RhythmViewModel.useMultiInstrumentBody(pack: String, name: String, 
             name = followingName(it, name),
             engine = InstrumentTrack.ENGINE_MULTI, instrument = null,
             multi = com.pocketstudio.model.MultiPatch(pack, name),
-            synth = com.pocketstudio.model.MultiInstruments.fallbackSynth(fallback),
+            // C18-rythme-392: the volume set by the user stays, for the synth sound that comes back after it.
+            synth = com.pocketstudio.model.SoundLibrary.withSynthPreset(com.pocketstudio.model.MultiInstruments.fallbackSynth(fallback), it.synth),
         )
     }
     pushInstrument()

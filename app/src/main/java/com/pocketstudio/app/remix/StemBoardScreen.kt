@@ -639,7 +639,8 @@ private class BoardFingers {
 
 /**
  * Two fingers anywhere on the ruler and the curves, on the same one or not: pinch to zoom, move to scroll. Seen before
- * the curves see them; what the first finger had begun to choose goes back as it was (C18-remix-164).
+ * the curves see them; what the first finger had begun to choose goes back as it was (C18-remix-164). So it does when the
+ * phone takes the gesture away (a call, its own edge gesture: S-42-7), which comes as every finger up, already consumed.
  */
 private fun Modifier.boardPinch(state: StemBoardView, fingers: BoardFingers): Modifier =
     pointerInput(state, fingers) {
@@ -651,13 +652,17 @@ private fun Modifier.boardPinch(state: StemBoardView, fingers: BoardFingers): Mo
                 val stem = state.selStem
                 val from = state.selStart
                 val to = state.selEnd
+                fun back() {
+                    fingers.pinch = true
+                    if (stem >= 0) state.select(stem, from, to) else state.clearSelection()
+                }
                 while (true) {
                     val e = awaitPointerEvent(PointerEventPass.Initial)
-                    if (!fingers.pinch && e.changes.count { it.pressed } > 1) {
-                        fingers.pinch = true
-                        if (stem >= 0) state.select(stem, from, to) else state.clearSelection()
+                    if (!fingers.pinch && e.changes.count { it.pressed } > 1) back()
+                    if (e.changes.none { it.pressed }) {
+                        if (e.changes.any { it.isConsumed }) back()
+                        break
                     }
-                    if (e.changes.none { it.pressed }) break
                     if (fingers.pinch) transform(state, e)
                 }
             } finally {

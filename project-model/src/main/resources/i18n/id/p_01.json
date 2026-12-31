@@ -1,4 +1,8 @@
 {
   "1 note cachée : elle revient avec « + ».": "1 not tersembunyi: kembali dengan “+”.",
-  "%d notes cachées : elles reviennent avec « + ».": "%d not tersembunyi: kembali dengan “+”."
+  "%d notes cachées : elles reviennent avec « + ».": "%d not tersembunyi: kembali dengan “+”.",
+  "%1$s n'est pas dans la gamme : ta note est posée sur %2$s. « Verrouiller la gamme » éteint, elle reste où tu touches.": "%1$s tidak ada di tangga nada: notmu ditaruh di %2$s. Jika “Kunci tangga nada” mati, not tetap di tempat kamu sentuh.",
+  "Il y avait déjà des notes ici : la copie s'y ajoute.": "Di sini sudah ada not: salinannya ditambahkan.",
+  "Rien à poser ici : touche les notes en pointillé.": "Tidak ada yang ditaruh di sini: sentuh not bergaris putus.",
+  "Force de cette note": "Velocity not ini"
 }

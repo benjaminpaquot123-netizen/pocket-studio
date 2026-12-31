@@ -132,7 +132,8 @@ internal fun openCutModel(ui: StemBoardUi, actions: StemBoardActions): CutModel 
     val last = CutVisits.last(actions, ui.setId)
     var opened: CutModel? = null
     val save: (com.pocketstudio.model.SongCuts) -> Unit = { cuts ->
-        actions.saveCuts(cuts)
+        // V2-020: where the gesture stands among the project's own steps.
+        CutHand.saving(opened, cuts, actions::saveCuts)
         opened?.let { CutVisits.keepPast(actions, ui.setId, it.past()) }
     }
     return CutModel(ui.setId, ui.frames, ui.bpm, ui.firstBeat, actions.savedCuts(ui.setId, ui.frames), save, mode = last?.first ?: AutoCut.Selection, shelf = actions.cutShelf(), title = ui.name)
@@ -141,6 +142,153 @@ internal fun openCutModel(ui: StemBoardUi, actions: StemBoardActions): CutModel 
             last?.second?.let { m.stem = it }
             CutVisits.past(actions, ui.setId)?.let(m::recall)
         }
+}
+
+/**
+ * V2-020: where a step of the cut screen's ↶ stands among the project's: [top], the project's step on top once it was
+ * made (a weak hold: no old project kept; null: none), and whether it [made] that step itself. Taken back, [depth] is
+ * how many steps the project was left with: « Rétablir » finds its turn there.
+ */
+internal class CutMark(top: Any?, val made: Boolean) {
+    private val top = top?.let { java.lang.ref.WeakReference(it) }
+    var depth = 0
+    fun on(now: Any?): Boolean = if (top == null) now == null else now != null && top.get() === now
+}
+
+/**
+ * T18-11, V2-020: « Je touche « Annuler » après une coupe : cette coupe est défaite, et « Rétablir » la remet. » The cut
+ * screen and the project each have their ↶; the bars show one: whose turn it is, the last gesture made. A cut that made
+ * a step of the project goes back with it: nothing is left behind to come back later.
+ */
+internal object CutHand {
+    /** The cut screen shown. */
+    class Open(val model: CutModel, val undo: () -> Unit, val redo: () -> Unit)
+
+    /** The project's own steps. */
+    class Song(
+        /** The last one's identity (null: none), and how many there are. */
+        val top: () -> Any?,
+        val depth: () -> Int,
+        val canRedo: () -> Boolean,
+        /** No take being made: a step may go back. */
+        val free: () -> Boolean,
+        val undo: () -> Unit,
+        val redo: () -> Unit,
+        /** The project's cuts follow, without a step. */
+        val keep: (com.pocketstudio.model.SongCuts) -> Unit,
+        /** How many times the project's ↶ or ↷ changed its cuts. */
+        val cutsBack: () -> Int,
+    ) {
+        /** The [cutsBack] the screen has followed by itself: it need not open again on the project's cuts. */
+        var followed = -1
+    }
+
+    var open by androidx.compose.runtime.mutableStateOf<Open?>(null)
+    var song: Song? = null
+
+    /** The project's step on top as ↶ and ↷ (or a cut) left it: another one there is a new gesture on the song. */
+    private var settled = CutMark(null, false)
+    private var quiet = false
+
+    /** The screen keeps its [cuts] in the project (by [save], which may make a step). */
+    fun saving(model: CutModel?, cuts: com.pocketstudio.model.SongCuts, save: (com.pocketstudio.model.SongCuts) -> Unit) {
+        val song = song ?: return save(cuts)
+        val before = song.top()
+        val still = settled.on(before)
+        if (quiet) song.keep(cuts) else save(cuts)
+        val made = song.top() !== before
+        if (model?.unmarked == true) model.markLast(CutMark(song.top(), made))
+        if (still) settled = CutMark(song.top(), false)
+    }
+
+    private fun quietly(change: () -> Unit) {
+        quiet = true
+        try { change() } finally { quiet = false }
+    }
+
+    private fun settle(song: Song) { settled = CutMark(song.top(), false) }
+
+    /** ↶'s turn is the cut screen's: its last gesture is the last one made. */
+    fun undoIsCut(): Boolean {
+        val song = song ?: return false
+        return open?.model?.lastMark?.on(song.top()) == true
+    }
+
+    /** The cut screen's last gesture goes back, with the step of the project it made; false: not its turn. */
+    fun undo(): Boolean {
+        val song = song ?: return false
+        val here = open ?: return false
+        if (!settled.on(song.top())) here.model.forgetRedo()
+        val mark = here.model.lastMark?.takeIf { it.on(song.top()) } ?: return false
+        if (!song.free()) return true
+        if (mark.made) {
+            song.undo()
+            if (mark.on(song.top())) return true
+        }
+        quietly(here.undo)
+        mark.depth = song.depth()
+        song.followed = song.cutsBack()
+        settle(song)
+        return true
+    }
+
+    /** ↷'s turn is the cut screen's. */
+    fun redoIsCut(): Boolean {
+        val song = song ?: return false
+        val model = open?.model ?: return false
+        if (!model.canRedo || !settled.on(song.top())) return false
+        val mark = model.nextMark ?: return false
+        return mark.depth == song.depth() && (!mark.made || song.canRedo())
+    }
+
+    /** What the cut screen last took back is there again, with the step of the project it made; false: not its turn. */
+    fun redo(): Boolean {
+        val song = song ?: return false
+        val here = open ?: return false
+        val mark = here.model.nextMark
+        if (mark == null || !redoIsCut()) return false
+        if (!song.free()) return true
+        if (mark.made) {
+            val before = song.top()
+            song.redo()
+            if (song.top() === before) return true
+        }
+        quietly(here.redo)
+        here.model.markLast(CutMark(song.top(), mark.made))
+        song.followed = song.cutsBack()
+        settle(song)
+        return true
+    }
+
+    /** The song's own ↶ or ↷, whose turn it is: [step]. What the cut screen can give again waits for its turn. */
+    fun songStep(step: () -> Unit) {
+        step()
+        song?.let(::settle)
+    }
+}
+
+/** V2-020: the cut screen's gestures are told from the song's by [vm]'s own steps, while the Remix page is shown. */
+@Composable
+internal fun rememberCutHandSong(vm: com.pocketstudio.app.rhythm.RhythmViewModel): CutHand.Song {
+    val here = remember(vm) {
+        val session = vm.session
+        CutHand.Song(
+            top = { session.undoTop }, depth = { session.undoDepth }, canRedo = { session.canRedo.value },
+            free = { !vm.recording.value && vm.audioRecording.value == null && !vm.takeSaving.value && !vm.performanceTaking },
+            undo = vm::undo, redo = vm::redo,
+            // A song of the library cut apart is the workshop's only, as when it is saved.
+            keep = { cuts ->
+                val apart = vm.apartBoard.value?.setId == cuts.setId && cuts.setId != vm.project.value.remix.setId
+                if (!apart) session.editQuietly { it.copy(songCuts = cuts) }
+            },
+            cutsBack = { vm.cutsBack.value },
+        )
+    }
+    androidx.compose.runtime.DisposableEffect(here) {
+        CutHand.song = here
+        onDispose { if (CutHand.song === here) CutHand.song = null }
+    }
+    return here
 }
 
 /** The order of the stem chips: the voice first, as on the mockup. */
@@ -362,6 +510,19 @@ fun CutScreen(
         if (model.stem != shown) actions.stop()
     }
 
+    /** V2-020, « Rétablir » at the thumb: as [takeBack], the other way. */
+    fun giveAgain() {
+        note = null
+        val shown = model.stem
+        model.redo()
+        if (model.stem != shown) actions.stop()
+    }
+    androidx.compose.runtime.DisposableEffect(model, actions) {
+        val here = CutHand.Open(model, ::takeBack, ::giveAgain)
+        CutHand.open = here
+        onDispose { if (CutHand.open === here) CutHand.open = null }
+    }
+
     /** The « Coupes » menu: « Un bout », or the pieces of [mode] (made again, unless they are what « Un bout » left). */
     fun pick(mode: AutoCut) {
         if (mode == AutoCut.Selection) {
@@ -509,7 +670,7 @@ fun CutScreen(
                         // Tour 6, seat B a (A4): in « Phrases » the menus stay under the curve, out of the scroll (below).
                         // Tour 7, lot 2 D1 (pt-BR at 200 %): Início / Fim / Ouvir right under the curve, the menus after, so
                         // the curve and its three buttons are in view together.
-                        if (model.single && !bigText) AutoRow(model, finding, onUndo = ::takeBack, onAuto = { pick(it) })
+                        if (model.single && !bigText) AutoRow(model, finding, onUndo = { if (!CutHand.undo()) takeBack() }, onAuto = { pick(it) })
                         if (model.single) {
                             CappedText(capped) { SpanRow(model, actions, work, heardLine, even = capped, onSet = ::letGo) }
                             SpanUses(model, shelfNow, actions)
@@ -518,7 +679,7 @@ fun CutScreen(
                             // The first pieces right under the curve, then what acts on them.
                             CappedText(capped) { PieceList(model, actions, work, Modifier.onGloballyPositioned { said.tiles = said.at(it) }.heightIn(max = 240.dp), hint, squeezed) }
                             CappedText(capped) { ToolRow(model, actions, heardLine) { note = it } }
-                            AutoRow(model, finding, onUndo = ::takeBack, onAuto = { pick(it) })
+                            AutoRow(model, finding, onUndo = { if (!CutHand.undo()) takeBack() }, onAuto = { pick(it) })
                             StemChips(model, top = 0.dp) { note = null; actions.stop() }
                         } else {
                             ToolRow(model, actions, heardLine) { note = it }
@@ -527,7 +688,7 @@ fun CutScreen(
                         // Tour 6, seat B a #A2 (a left thumb): in « Un bout » that fits without scrolling, « Voz / Batería /
                         // Bajo / Resto » go to the bottom of the controls (under the tools), in the lower third a one-handed
                         // left thumb reaches — the big curve above keeps them off the top, out of reach.
-                        if (model.single && bigText) AutoRow(model, finding, onUndo = ::takeBack, onAuto = { pick(it) })
+                        if (model.single && bigText) AutoRow(model, finding, onUndo = { if (!CutHand.undo()) takeBack() }, onAuto = { pick(it) })
                         if (model.single && !bigText) StemChips(model, top = 0.dp) { note = null; actions.stop() }
                         if (foldOverview || squeezed) OverviewFold { CutOverview(model, view, levels, it) }
                         // The tightest room has no line for it over the curve: read with the song's name.
@@ -560,7 +721,7 @@ fun CutScreen(
                                 verticalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
                                 StemChips(model) { note = null; actions.stop() }
-                                AutoRow(model, finding, onUndo = ::takeBack, onAuto = { pick(it) })
+                                AutoRow(model, finding, onUndo = { if (!CutHand.undo()) takeBack() }, onAuto = { pick(it) })
                                 if (model.single) { SpanRow(model, actions, work, heardLine, onSet = ::letGo); SpanUses(model, shelfNow, actions); SpanHint() } else {
                                     ToolRow(model, actions, heardLine) { note = it }
                                     PieceList(model, actions, work, Modifier.heightIn(max = 240.dp))
@@ -587,7 +748,7 @@ fun CutScreen(
                     // Tour 7, lot 2 D2 (2c #20, es, left thumb): « Voz / Batería / Bajo / Resto » under the menus, in the lower
                     // part a one-handed left thumb reaches (on top of the curve they were out of it), as in « Un bout ».
                     Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp)) {
-                        AutoRow(model, finding, onUndo = ::takeBack, onAuto = { pick(it) })
+                        AutoRow(model, finding, onUndo = { if (!CutHand.undo()) takeBack() }, onAuto = { pick(it) })
                         if (!bigText) StemChips(model, top = 4.dp) { note = null; actions.stop() }
                     }
                     SendBar(model, actions, work)

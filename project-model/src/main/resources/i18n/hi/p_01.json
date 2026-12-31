@@ -1,4 +1,8 @@
 {
   "1 note cachée : elle revient avec « + ».": "1 नोट छिपा है: “+” से वापस आ जाएगा।",
-  "%d notes cachées : elles reviennent avec « + ».": "%d नोट्स छिपे हैं: “+” से वापस आ जाएँगे।"
+  "%d notes cachées : elles reviennent avec « + ».": "%d नोट्स छिपे हैं: “+” से वापस आ जाएँगे।",
+  "%1$s n'est pas dans la gamme : ta note est posée sur %2$s. « Verrouiller la gamme » éteint, elle reste où tu touches.": "%1$s स्केल में नहीं है: तुम्हारा नोट %2$s पर रखा गया। “स्केल लॉक करो” बंद हो, तो वह वहीं रहता है जहाँ तुम छूते हो।",
+  "Il y avait déjà des notes ici : la copie s'y ajoute.": "यहाँ पहले से नोट थे: कॉपी उनमें जुड़ गई।",
+  "Rien à poser ici : touche les notes en pointillé.": "यहाँ कुछ नहीं रखना: डॉटेड नोट्स छुओ।",
+  "Force de cette note": "इस नोट की वेलोसिटी"
 }

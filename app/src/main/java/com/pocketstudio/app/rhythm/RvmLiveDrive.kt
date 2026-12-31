@@ -47,6 +47,8 @@ internal fun RhythmViewModel.liveSoundKeyOfBody(p: Project): Int = java.util.Obj
     p.instrumentTracks.map { listOf(it.engine, it.synth, it.plaits, it.instrument, it.sampled, it.multi, it.voice808, it.layers) },
     p.mixer.channels.map { listOf(it.inserts, it.sends, it.macros) }, p.mixer.master, p.mixer.buses, p.mixer.masterDb, p.mixer.target,
     p.acid.sound,
+    // C18-rythme-396: another kit is another sound; S-81-4: so is the volume aimed at, one set by hand too.
+    p.kitVersion, p.padVoices, p.drums.lanes.map { it.sample }, p.mixer.pro?.targetLufs,
 )
 
 /**

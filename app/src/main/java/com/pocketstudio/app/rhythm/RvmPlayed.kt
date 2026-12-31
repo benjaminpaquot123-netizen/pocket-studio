@@ -44,12 +44,9 @@ internal fun RhythmViewModel.playedClock(): Double {
  */
 internal fun RhythmViewModel.playedClockChanged(playing: Boolean, at: Double) = played.newEpoch(playing, at)
 
-/** A take writes what is played by itself: the memory lets go, or « Garder » would write it twice. */
+/** A take writes what is played by itself: the memory does not (« Garder » would write it twice). S-prises-2: what was played before stays in it. */
 internal fun RhythmViewModel.takenElsewhere(): Boolean {
-    if (!_recording.value) return false
-    if (!played.isEmpty) played.clear()
-    nowToKeep(keys = false, pads = false)
-    return true
+    return _recording.value
 }
 
 /**
@@ -73,6 +70,9 @@ private fun RhythmViewModel.loopLine(slot: Int): Double {
 internal fun RhythmViewModel.playedNoteOn(id: Int, pitch: Int, velocity: Float) {
     // Struck again while the pedal held it: the one before ends here.
     pedalUp { it == liveKey(id, pitch) }
+    // Another chord's key for the same note of the take: that one ends here, by the time it was pressed.
+    if (heldNotes[pitch]?.track == id) writeNoteOff(pitch)
+    played.downAt[pitch and 127] = playedClock()  // how long it is held, for a take too
     if (takenElsewhere()) return
     played.noteOn(id, pitch, velocity, playedClock(), loopLine(LiveSlots.INST + id))
     nowToKeep(keys = true, pads = _canKeepPads.value)
@@ -127,6 +127,11 @@ internal fun RhythmViewModel.keepPlayedBody(source: com.pocketstudio.app.record.
         _notice.value = tr("Rien à garder : joue quelques notes d'abord.")
         return
     }
+    // S-35-2: refused on a frozen track, as every edit of its notes; still there to keep once it is thawed.
+    val on = capture.notes.map { it.track }.distinct().filter { id -> p.instrumentTracks.any { it.id == id } }
+    if (on.any { refusedFrozen(it, tr("Piste gelée : « Dégeler » pour modifier ses notes.")) }) return
+    // S-67-5: a loop without room for all of them keeps the last ones played, or none: said.
+    val short = on.map { it to p.track(it).notes }.filter { (id, clip) -> capture.notes.count { it.track == id } > clip.room }
     val scene = p.scene
     val added = HashMap<Pair<Int, Int>, List<Note>>()
     val replaced = HashMap<Pair<Int, Int>, List<Note>>()
@@ -137,6 +142,7 @@ internal fun RhythmViewModel.keepPlayedBody(source: com.pocketstudio.app.record.
         capture.notes.map { it.track }.distinct().forEach { id ->
             if (out.instrumentTracks.none { it.id == id }) return@forEach
             val t = out.track(id)
+            if (t.notes.room == 0) return@forEach
             val next = t.notes.withCaptured(capture, id, out.stepsPerBar) ?: return@forEach
             if (next.steps > t.notes.steps) grown[id] = barsOf(t.notes.steps, out.stepsPerBar) to barsOf(next.steps, out.stepsPerBar)
             // C18-remix-87: a longer loop shows notes it hid: they were there, they are not the take's. Those the
@@ -153,6 +159,8 @@ internal fun RhythmViewModel.keepPlayedBody(source: com.pocketstudio.app.record.
         }
         out
     }
+    if (short.isNotEmpty()) _notice.value = fullWords(short.any { (_, clip) -> clip.hidden.isNotEmpty() })
+    if (short.isNotEmpty() && hits.isEmpty() && added.values.all { it.isEmpty() }) return  // still there to keep once there is room
     played.clear(keys, pads)
     nowToKeep(keys = _canKeepKeys.value && !keys, pads = _canKeepPads.value && !pads)
     if (capture.hits.isNotEmpty() && hits.isEmpty() && added.values.all { it.isEmpty() }) {

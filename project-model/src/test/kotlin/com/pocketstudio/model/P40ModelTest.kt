@@ -77,4 +77,43 @@ class P40ModelTest {
         for (name in listOf("Longue 808", "808", "Sub bass", "Basse ronde")) assertTrue(name, saidBass(name))
         assertTrue(saidBass("Deep one", "trap"))
     }
+
+    // --- S-73-3: « Copier cette chaîne sur… » then « Ramener » ---
+
+    private val ch = InstrumentTrack.mixerChannel(1)
+
+    private fun echo(value: Float) = Insert(EffectType.ECHO.ordinal, EffectType.ECHO.defaults.map { value })
+    private fun Project.withFirst(strip: Int, insert: Insert) = copy(mixer = mixer.copy(channels = mixer.channels.mapIndexed { i, c -> if (i == strip) c.copy(inserts = List(Mixer.INSERTS) { s -> if (s == 0) insert else Insert() }) else c }))
+    private fun knob(cc: Int, param: Int = 1) = MidiMapping(cc, AutoTarget(AutoTarget.INSERT_PARAM, ch, 0, param))
+
+    /** Two tracks with an echo each, set differently. */
+    private fun echoes(knobs: List<MidiMapping> = emptyList()): Project {
+        val clip = NoteClip(notes = listOf(Note(0, 4, 72), Note(8, 4, 76)))
+        val two = Project(name = "K", style = "house", synthNotes = clip, song = listOf(SongPart(0, 4))).addTrack("Lead")!!
+        return GuideActions.withBaseline(two.copy(tracks = two.tracks.map { it.copy(notes = clip) }, midiMap = knobs).withFirst(InstrumentTrack.mixerChannel(0), echo(0.2f)).withFirst(ch, echo(0.7f)).sanitized())
+    }
+
+    private fun copied(p: Project) = GuideActions.tryCopyChain(p, GuideTrack.inst(0), GuideTrack.inst(1), 1L).project
+
+    @Test
+    fun aKnobLearnedOnACopiedEffectDoesNotMoveTheOneThatComesBack() {
+        val p = echoes()
+        val learned = copied(p).let { it.copy(midiMap = it.midiMap + knob(20)) }
+        val back = GuideActions.revert(learned, learned.guide.history.last().id, 2L)
+        assertEquals("control: back", p.mixer.channels[ch], back.mixer.channels[ch])
+        assertEquals(emptyList<MidiMapping>(), back.midiMap)
+    }
+
+    @Test
+    fun aKnobDoesNotMoveTheEffectCopiedOverItsOwn() = assertEquals(emptyList<MidiMapping>(), copied(echoes(listOf(knob(20)))).midiMap)
+
+    @Test
+    fun controlAKnobStaysOnAnEffectTheCopyDidNotChange() {
+        val same = echoes(listOf(knob(20))).withFirst(InstrumentTrack.mixerChannel(0), echo(0.7f)).let { p ->
+            p.copy(mixer = p.mixer.copy(channels = p.mixer.channels.mapIndexed { i, c -> if (i == InstrumentTrack.mixerChannel(0)) c.copy(sends = c.sends.map { 0.4f }) else c }))
+        }
+        val there = copied(same)
+        assertEquals(listOf(knob(20)), there.midiMap)
+        assertEquals(listOf(knob(20)), GuideActions.revert(there, there.guide.history.last().id, 2L).midiMap)
+    }
 }

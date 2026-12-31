@@ -11,6 +11,7 @@ import androidx.test.espresso.Espresso
 import com.pocketstudio.app.nav.AppHarness
 import com.pocketstudio.app.nav.Tour6Shell
 import com.pocketstudio.ui.Palettes
+import com.pocketstudio.model.StarterWizard
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -87,5 +88,22 @@ class RepDemoPadPickTest {
         val layouts = mutableListOf<TextLayoutResult>()
         node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(layouts)
         assertEquals("in the library's colour", Palettes.Studio.accent.toArgb(), layouts.first().layoutInput.style.color.toArgb())
+    }
+
+    /** « Favoris dans d'autres familles : … » y est dit aussi. */
+    @Test
+    fun favouritesOfOtherFamiliesAreTold() {
+        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
+        // The kit's own snare: never among the kicks.
+        val snare = com.pocketstudio.app.library.SoundRef.Kit(StarterWizard.Role.entries.first { it.packKind == "snare" }.builtIn.first())
+        val library = com.pocketstudio.app.library.SoundLibraryViewModel(app)
+        val key = com.pocketstudio.app.library.keyOf(snare)!!
+        if (key !in library.favorites.value) library.toggleFavorite(snare)
+        assertTrue("setup: a favourite kept", key in library.favorites.value)
+        choose("kick")
+        shell.tap("padlive_pick_back")
+        shell.idle(300)
+        assertTrue("the other families are told", shell.has("padlive_pick_favorites_elsewhere"))
+        assertTrue(shell.textOf("padlive_pick_favorites_elsewhere").startsWith("Favoris dans d'autres familles : "))
     }
 }

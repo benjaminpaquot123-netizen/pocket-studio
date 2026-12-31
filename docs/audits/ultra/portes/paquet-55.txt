@@ -5,3 +5,5 @@ zone: rep restes-notes f8aa963d9ccffb63d8da81f6d0d8fc3861671494
 filtre: rep restes-notes *RepRestesNotesRollTest*
 zone: p 34 505613bd65900690e59c0bffba5870e9e52e4aa7
 filtre: p 34 *P34*
+zone: p 06 914b42b0cb758eb64bdbd4f68aea4e4db29e5342
+filtre: p 06 *P06*

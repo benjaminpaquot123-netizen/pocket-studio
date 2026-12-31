@@ -63,6 +63,8 @@ class RepTuto6AudioTest {
     }
 
     private fun recordIsReached() {
+        // « Sauvegardé » comes a moment after the change and makes the top bar a line taller.
+        repeat(3) { compose.mainClock.advanceTimeBy(1_000); org.robolectric.shadows.ShadowLooper.idleMainLooper(1, java.util.concurrent.TimeUnit.SECONDS); compose.waitForIdle() }
         compose.onNodeWithTag("audio_record_0").performScrollTo()
         val n = compose.onNodeWithTag("audio_record_0").fetchSemanticsNode()
         val least = minOf(n.size.height.toFloat(), 48f * compose.density.density)

@@ -146,6 +146,7 @@ internal fun SonsHeader(
     val lying = androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
     val acidChip = tutoAcid() ?: (acidInSong || tab == AppTab.Acide)
     Box(Modifier.fillMaxWidth().background(lerp(Neon.Background, Color.Black, 0.06f)).padding(horizontal = 8.dp, vertical = if (lying) 2.dp else 4.dp)) {
+        BarLetters(cap = !simple && barsTakeThePage()) {
         TrackBar(
             tracks,
             modifier = Modifier.spot("sons_chips", tr("Tes pistes")),
@@ -170,6 +171,7 @@ internal fun SonsHeader(
                 }
             },
         )
+        }
     }
 }
 

@@ -65,6 +65,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.library.PiecesFolderUi
 import com.pocketstudio.model.CutShelf
+import com.pocketstudio.model.PieceSong
 import com.pocketstudio.model.ShelfPiece
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.tr
@@ -82,6 +83,7 @@ fun rememberPiecesFolder(actions: StemBoardActions, tag: String, put: (StemSelec
     val shelf by store.shelf.collectAsState()
     val songs = shelf.songs.filter { it.pieces.isNotEmpty() }.sortedByDescending { it.updatedAt }
     val count = songs.sumOf { it.pieces.size }
+    val openSong = actions.router()?.openSong()
     if (count <= 0) return null
     return PiecesFolderUi(count) {
         val work by actions.state.collectAsState()
@@ -98,7 +100,7 @@ fun rememberPiecesFolder(actions: StemBoardActions, tag: String, put: (StemSelec
                 shelf.pieces(song.setId).forEach { p ->
                     val sel = StemSelection(song.setId, p.stem, p.start, p.end, piece = p.id)
                     val heard = work.playing?.let { it.setId == sel.setId && it.stem == sel.stem && it.startFrame == sel.startFrame && it.endFrame == sel.endFrame } == true
-                    PieceRow(p, heard, tag, onHear = { if (heard) actions.stop() else actions.play(sel) }, onPut = { put(sel, p) })
+                    PieceRow(p, heard, tag, openSong, onHear = { if (heard) actions.stop() else actions.play(sel) }, onPut = { put(sel, p) })
                 }
             }
         }
@@ -107,7 +109,7 @@ fun rememberPiecesFolder(actions: StemBoardActions, tag: String, put: (StemSelec
 
 /** A piece of « Mes bouts »: its colour, name, length and track, where it serves; the row hears it, « Poser » puts it. */
 @Composable
-private fun PieceRow(p: ShelfPiece, heard: Boolean, tag: String, onHear: () -> Unit, onPut: () -> Unit) {
+private fun PieceRow(p: ShelfPiece, heard: Boolean, tag: String, openSong: PieceSong?, onHear: () -> Unit, onPut: () -> Unit) {
     val shape = RoundedCornerShape(12.dp)
     Row(
         Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(shape)
@@ -132,7 +134,7 @@ private fun PieceRow(p: ShelfPiece, heard: Boolean, tag: String, onHear: () -> U
                 )
                 if (p.uses.isNotEmpty()) {
                     Text(
-                        p.uses.reversed().map { it.label() }.joinToString(" · "), style = MaterialTheme.typography.bodySmall,
+                        p.usesSaid(openSong), style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.testTag("${tag}_piece_use_${p.id}"),
                     )
@@ -160,6 +162,7 @@ internal fun PieceSheet(
     setId: String,
     piece: ShelfPiece,
     heard: Boolean,
+    openSong: PieceSong?,
     onHear: () -> Unit,
     onRemoved: (ShelfPiece) -> Unit,
     onClose: () -> Unit,
@@ -246,7 +249,7 @@ internal fun PieceSheet(
                 }
             }
             if (piece.uses.isNotEmpty()) {
-                val where = piece.uses.reversed().map { it.label() }.joinToString(" · ")
+                val where = piece.usesSaid(openSong)
                 Text(
                     tr("Il sert ici : %s.", where) + " " + tr("Le supprimer de l'atelier n'y touche pas. Rien ne sera retiré de tes morceaux."),
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("piece_sheet_uses"),

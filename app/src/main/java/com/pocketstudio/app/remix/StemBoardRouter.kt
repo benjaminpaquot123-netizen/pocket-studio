@@ -145,6 +145,18 @@ class StemBoardRouter(
     private val edits: StemEdits,
     private val player: GuideListenPlayer,
 ) : StemBoardActions {
+    /** The open project's identity ("" when nothing gives it, as in the tests). */
+    internal var songId: String = ""
+
+    /** The open song, as a piece put in it keeps it (V2-124). */
+    fun openSong() = com.pocketstudio.model.PieceSong(songId, host.project().name)
+
+    /** V2-058: the drum pads the open song's beat plays, in any of its parts. */
+    internal fun playedPads(): Set<Int> = host.project().let { p ->
+        val beats = p.scenes.filterIndexed { i, _ -> i != p.scene }.map { it.drums } + p.drums
+        beats.flatMapTo(HashSet()) { d -> d.lanes.indices.filter { d.lanes[it].hits.isNotEmpty() } }
+    }
+
     private val _state = MutableStateFlow(StemBoardState())
     override val state: StateFlow<StemBoardState> = _state.asStateFlow()
 
@@ -576,7 +588,7 @@ class StemBoardRouter(
 
     /** What the shelf keeps of a piece just put on live pad [pad], the sound it holds with it. */
     private fun padUse(sel: StemSelection, pad: Int) =
-        com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.PAD, pad = pad).of(host.project().live.at(pad)?.file.orEmpty(), listOf(sel.startFrame, sel.endFrame))
+        com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.PAD, pad = pad).of(host.project().live.at(pad)?.file.orEmpty(), listOf(sel.startFrame, sel.endFrame)).inSong(openSong())
 
     /**
      * C18-remix-11: live pad [pad] of [p] still holds [sel]'s own sound: the very file it was given or, for a piece put
@@ -693,8 +705,8 @@ class StemBoardRouter(
         toSee = null
         val use = when (landing.kind) {
             Landing.Kind.PAD -> padUse(sel, landing.pad)
-            Landing.Kind.TRACK -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.TRACK, part = landing.part)
-            Landing.Kind.LIVE -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.LIVE)
+            Landing.Kind.TRACK -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.TRACK, part = landing.part).inSong(openSong())
+            Landing.Kind.LIVE -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.LIVE).inSong(openSong())
         }
         val put = Put(sel, use, host.lastStep(), usesOf(sel), known, playsNow(sel, use))
         host.cutShelf()?.land(sel)
@@ -753,7 +765,7 @@ class StemBoardRouter(
         val twins = twinsOf(sel)
         val piece = twins.firstOrNull() ?: return emptyList()
         return piece.uses.filter { use -> twins.all { use in it.uses } }
-            .map { if (it.kind == com.pocketstudio.model.PieceUse.PAD) it.of(piece.padFiles[it.pad].orEmpty(), piece.padCuts[it.pad]) else it }
+            .map { (if (it.kind == com.pocketstudio.model.PieceUse.PAD) it.of(piece.padFiles[it.pad].orEmpty(), piece.padCuts[it.pad]) else it).inSong(piece.songOf(it)) }
     }
 
     /** [put] was taken back: its piece and the live pads say again what they said before it (the last mark pushes the oldest out). */
@@ -903,7 +915,7 @@ class StemBoardRouter(
                     // C18-remix-14: each piece is marked as one sent alone, with the part its own place is in.
                     for (sel in pieces) {
                         val after = (sel.startFrame - pieces.first().startFrame) * ratio / StemSelection.SAMPLE_RATE
-                        val use = com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.TRACK, part = partAt(p, step + Math.round(after * p.tempoBpm / 15.0).toInt()))
+                        val use = com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.TRACK, part = partAt(p, step + Math.round(after * p.tempoBpm / 15.0).toInt())).inSong(openSong())
                         host.cutShelf()?.land(sel)
                         host.cutShelf()?.use(sel.setId, sel.stem, sel.startFrame, sel.endFrame, use)
                         playsNow(sel, use)

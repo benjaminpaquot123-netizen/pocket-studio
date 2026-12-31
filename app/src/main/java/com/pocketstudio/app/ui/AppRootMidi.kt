@@ -9,7 +9,11 @@ import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.pocketstudio.app.midi.KnobsViewModel
 import com.pocketstudio.app.midi.MidiCommand
+import com.pocketstudio.app.midi.MidiViewModel
+import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.model.midi.KnobSettings
 import com.pocketstudio.model.i18n.tr
 import kotlinx.coroutines.flow.distinctUntilChanged
 
@@ -50,9 +54,9 @@ internal fun MidiIn(shell: Shell) {
                 MidiCommand.Stop -> rhythmVm.stop()
                 is MidiCommand.Tempo -> rhythmVm.followClockTempo(c.bpm)
                 is MidiCommand.Note -> rhythmVm.midiNote(c.channel, c.pitch, c.velocity, c.on)
-                is MidiCommand.Control -> if (!rhythmVm.midiControl(c.channel, c.controller, c.value)) {
+                is MidiCommand.Control -> {
                     val m = midiVm.state.value
-                    knobsVm.control(c.controller, c.value, m.controller?.name ?: m.sources.firstOrNull { it.id == m.connected }?.name, c.channel)
+                    controllerMoved(rhythmVm, knobsVm, c, m.controller?.name ?: m.sources.firstOrNull { it.id == m.connected }?.name)
                 }
                 // The Live page's pads: launches, mutes, live pads (the drums are played on the MIDI thread).
                 // Step 4f: while a drum cell records, they play the drums into it; their strength reaches the live pads.
@@ -142,3 +146,24 @@ internal fun PadLearningEnds(shell: Shell) {
     // --- as it was in AppRoot()
     EndPadLearning(tab == AppTab.Outils && toolPage == ToolPage.Midi && !showPadLive && !showLive && !showProjects, midiVm)
 }
+
+/**
+ * A knob, a fader or a button of the controller [device] moved: learnt now, or used by the song's MIDI learn, else by the
+ * automatic knobs. C18-notes-20: the last « Apprendre » wins, so a control learnt here leaves the song's MIDI learn; the
+ * wheel and the pedal still play the notes, and do what they were learnt for too.
+ */
+internal fun controllerMoved(rhythmVm: RhythmViewModel, knobsVm: KnobsViewModel, c: MidiCommand.Control, device: String?) {
+    fun knobs() = knobsVm.control(c.controller, c.value, device, c.channel)
+    fun inSong() = rhythmVm.project.value.midiMap.any { it.controller == c.controller }
+    if (knobsVm.learningControl.value != null || knobsVm.hint.value?.learning != null) {
+        if (knobs() && inSong()) rhythmVm.removeMapping(c.controller)
+        return
+    }
+    val taken = rhythmVm.midiControl(c.channel, c.controller, c.value)
+    val playsNotes = c.controller == MidiViewModel.CC_MOD_WHEEL || c.controller == MidiViewModel.CC_SUSTAIN
+    if (!taken || playsNotes && !inSong() && knobsVm.settings.value.hasLearnt(device ?: KnobsViewModel.UNKNOWN, c.controller)) knobs()
+}
+
+/** Whether « Apprendre » gave control [cc] of [device] to a knob, a fader or a button. */
+private fun KnobSettings.hasLearnt(device: String, cc: Int): Boolean =
+    devices[device]?.containsValue(cc) == true || faders[device]?.containsValue(cc) == true || buttons[device]?.containsValue(cc) == true

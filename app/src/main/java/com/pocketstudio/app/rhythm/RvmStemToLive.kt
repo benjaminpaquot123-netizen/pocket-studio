@@ -5,8 +5,10 @@ import com.pocketstudio.app.audio.AudioDecoder
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.RhythmViewModel.Companion.STEM_LABELS
+import com.pocketstudio.app.rhythm.RhythmViewModel.RemixCut
 import com.pocketstudio.app.rhythm.RhythmViewModel.UserMessage
 import com.pocketstudio.engine.OfflineExport
+import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.LivePads
 import com.pocketstudio.model.i18n.tr
 import kotlinx.coroutines.Dispatchers
@@ -18,6 +20,7 @@ import kotlinx.coroutines.withContext
 /** [bars] bars of one stem onto the first empty live pad: switch the parts on and off in time. */
 internal fun RhythmViewModel.stemToLiveBody(stem: Int, bars: Int) {
     if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return
+    _remixCut.value = null  // the answer about the sound sent before
     val source = songStems() ?: return whenSongRead { stemToLiveBody(stem, bars) }
     val pad = project.value.live.clips.indexOfFirst { it == null }
     if (pad < 0) {
@@ -41,9 +44,13 @@ internal fun RhythmViewModel.stemToLiveBody(stem: Int, bars: Int) {
             // C18-remix-94: the way of the stem board, so the loop follows the project's tempo wherever it is sent from.
             stemBoardHost.putOnLivePad(
                 Pcm(audio, 2, OfflineExport.SAMPLE_RATE),
-                com.pocketstudio.model.DefaultNames.stemPad(STEM_LABELS.getOrElse(stem) { "Piste" }, r.name),  // French, shown translated
+                DefaultNames.stemPad(STEM_LABELS.getOrElse(stem) { "Piste" }, r.name),  // French, shown translated
                 pad, r.songBpm,
             )
+            // V2-051: said on the Remix page too, beside the button touched.
+            project.value.live.at(pad)?.let {
+                _remixCut.value = RemixCut(-1, tr("« %1\$s » est sur le pad live %2\$d.", DefaultNames.shownSample(it.name), pad + 1), live = pad)
+            }
             _sampleTask.value = SampleTask.Idle
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e

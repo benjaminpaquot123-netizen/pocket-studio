@@ -1925,7 +1925,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     val stemPadAsk: StateFlow<StemPadAsk?> = _stemPadAsk.asStateFlow()
 
     /** The last cut of the song put on a pad (its pad), and what the screen says of it. */
-    data class RemixCut(val lane: Int, val message: String)
+    data class RemixCut(val lane: Int, val message: String, /** V2-051: the live pad it is on, [lane] then -1. */ val live: Int = -1)
     internal val _remixCut = MutableStateFlow<RemixCut?>(null)
     val remixCut: StateFlow<RemixCut?> = _remixCut.asStateFlow()
     init { watchCutCard() }
@@ -1964,6 +1964,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             com.pocketstudio.app.guide.EnginePcmPlayer(viewModelScope),
         ).also {
             stemBoardMade = it
+            it.songId = projectId
             // A2: the workshop's shelf is read from its file once; read here, off the screen's thread, before the cut screen asks.
             viewModelScope.launch(Dispatchers.IO) { runCatching { com.pocketstudio.app.remix.CutShelfStore.of(getApplication()) } }
         }

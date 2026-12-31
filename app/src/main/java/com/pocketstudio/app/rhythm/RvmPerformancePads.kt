@@ -115,7 +115,8 @@ internal fun RhythmViewModel.writePads(
         if (made == null) return@audioJob
         padSamples.register(made.prepared)
         // In every step the take is in (↶ and ↷ alike) and in what a take under way goes back to; never a step of its own.
-        val room = writing.added(project.value, made) != null
+        val before = project.value
+        val room = writing.added(before, made) != null
         session.editEverywhere { writing.added(it, made) ?: it }
         performanceBefore = performanceBefore?.let { writing.added(it, made) ?: it }
         // C18-rythme-284: what the take lost, still on screen, is added to, never covered.
@@ -135,8 +136,18 @@ internal fun RhythmViewModel.writePads(
         val on = project.value.takeIf { writing.replacedIn(it.liveTake) == false }
             ?.audioTracks?.firstOrNull { it.clip?.file == made.clip.file }?.name
         val said = on?.takeIf { lost == null }?.let { tr("Les pads live de ta prise sont sur la piste audio « %s ».", it) }
-        if (said != null) _notice.value = said
+        // S-91-11: an old take pushed out by the ninth is said by its name, as everywhere else.
+        val gone = takeForgotten(before, project.value)
+        if (gone != null) lose(listOfNotNull(said, gone).joinToString(" ")) else if (said != null) _notice.value = said
     }
+
+/** What to say of an old take on [before]'s audio tracks that [now]'s hold no more (S-91-11); null: all are kept. */
+internal fun takeForgotten(before: Project, now: Project): String? {
+    fun takes(p: Project) = p.audioTracks.flatMap { listOfNotNull(it.clip) + it.otherTakes }
+    val held = takes(now).mapTo(HashSet()) { it.file }
+    return takes(before).lastOrNull { it.file !in held }
+        ?.let { tr("Huit prises gardées : la plus ancienne (« %s ») est oubliée.", DefaultNames.shownSample(it.name)) }
+}
 
 /** S-20-7: the project closes: the pads still being written (never those ↶ stopped, nor those that failed) are written all the same. */
 internal fun RhythmViewModel.keepPadsAtClose() {
@@ -174,12 +185,18 @@ private fun Project.padsHome(heard: Boolean): AudioTrack? = audioTracks.firstOrN
     t.frozenFrom == null && (t.clip == null || !heard) && takes.size in 1 until AudioTrack.MAX_TAKES && takes.all { it.song && it.name == DefaultNames.PADS_LIVE }
 }
 
-/** C18-rythme-79: an audio track with nothing on it, one without kept takes first. Null: every track holds a sound. */
+/** C18-rythme-79: an audio track with nothing on it, the fewest kept takes first. Null: every track holds a sound. */
 private fun Project.emptyAudioTrack(): AudioTrack? =
-    audioTracks.filter { it.clip == null && it.frozenFrom == null }.let { free -> free.firstOrNull { it.otherTakes.isEmpty() } ?: free.firstOrNull() }
+    audioTracks.filter { it.clip == null && it.frozenFrom == null }.minByOrNull { it.otherTakes.size }
 
-/** The pads on [track], already there: its other takes stay (the eighth goes). [heard]: playing; else waiting in « Prises ». */
+/** The pads on [track], already there: its other takes stay (the eighth goes). [heard]: playing, its strip made heard; else waiting in « Prises ». */
 private fun Project.withPadsOn(track: AudioTrack, clip: AudioClip, pads: PadTakeRecord, heard: Boolean, latest: Boolean): Project {
     val written = withAudioTrack(if (heard) track.copy(clip = clip) else track.copy(previous = clip, older = track.otherTakes))
-    return if (latest) written.copy(padLive = written.padLive.copy(take = pads.copy(track = track.id))) else written
+    val strip = AudioTrack.mixerChannel(track.id)
+    // S-91-11: a track left muted, or at zero, would keep the take silent.
+    val open = if (!heard) written else written.copy(mixer = written.mixer.copy(channels = written.mixer.channels.mapIndexed { i, c -> if (i == strip) c.audible() else c }))
+    return if (latest) open.copy(padLive = open.padLive.copy(take = pads.copy(track = track.id))) else open
 }
+
+/** This strip heard: not muted, never at zero (back to the usual level). */
+internal fun com.pocketstudio.model.Channel.audible(): com.pocketstudio.model.Channel = copy(mute = false, volume = if (volume > 0f) volume else 0.8f)

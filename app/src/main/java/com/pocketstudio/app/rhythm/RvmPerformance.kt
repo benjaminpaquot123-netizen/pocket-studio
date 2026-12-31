@@ -232,6 +232,8 @@ internal fun RhythmViewModel.finishPerformance(end: Int) {
         else tr("Plus de place pour d'autres réglages (16 au plus) : %d n'ont pas été écrits.", written.skipped)).takeIf { written.skipped > 0 },
         tr("Les effets joués après la mesure %d n'ont pas été écrits (les lancements, si).", effectsEndBar(project.value)).takeIf { written.late > 0 },
         padsLost,
+        // The pads of the version before, set aside, may push the oldest take of their track out.
+        takeForgotten(undoTo, project.value),
     )
     takeLossNotice = lost.takeIf { it.isNotEmpty() }?.joinToString(" ")
     takeLossNotice?.let { _notice.value = it }

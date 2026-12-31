@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.automirrored.filled.Undo
+import com.pocketstudio.app.rhythm.audible
 import com.pocketstudio.model.LivePads
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.ArrowDropDown
@@ -392,6 +393,12 @@ private fun Project.withoutPadsOnEmptyTracks(before: Project): Project = copy(
     audioTracks = audioTracks.map { t ->
         before.audioTracks.firstOrNull { it.id == t.id && t.isWithPadsOf(it) } ?: t
     },
+    // S-91-11: its strip was made heard with them.
+    mixer = mixer.copy(channels = mixer.channels.mapIndexed { i, c ->
+        val was = before.mixer.channels.getOrNull(i)
+        val pads = audioTracks.any { t -> com.pocketstudio.model.AudioTrack.mixerChannel(t.id) == i && before.audioTracks.any { it.id == t.id && t.isWithPadsOf(it) } }
+        if (was != null && pads && c == was.audible()) was else c
+    }),
 )
 
 /** This track is [was] with a take's pads added: playing on it, or waiting in « Prises » (S-20-8, over the pads of the take after); its eighth take gone, if any. */

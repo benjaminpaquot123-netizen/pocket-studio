@@ -114,8 +114,9 @@ chemin: Pad Live, choix d'un son, favoris d'ailleurs | test: RepDemoPadPickTest#
 chemin: Bibliothèque, « Sons » repliée, Retour | test: RepDemoRepliTest#oneBackLeavesWithASearchUnderTheFold
 chemin: Feuille d'une partie, mots comptés | test: CountWordsTest#aCountedWordGoesThroughThePluralRule
 chemin: Barre des pistes, appui long | test: RepDemoTrackBarTest#aLongPressOnAnotherTrackLeavesMineChosen
-corrige: C18-rythme-313 | gravité: bloquant
+corrige: C18-rythme-313 | gravité: bloquant | rejeu impossible : aucun rejeu du banc écrit dans ce lot, preuve par tests Compose rouges puis verts (RepDemo*, rouges-constates/)
 corrige: V1-104 | gravité: moyen
 corrige: V2-070 | gravité: moyen
 corrige: V2-142 | gravité: moyen
 ne corrige pas: V2-135 : partiel, « Changer le son » choisit encore la piste (AppRootTracks.kt, interdit)
+controle: tuto-sweep-demo | code testé: 1c112116f3744920a20b3bd046571f0e4685a475 | bloqués: 0 | graves neufs: 0

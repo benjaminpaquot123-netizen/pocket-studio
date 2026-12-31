@@ -74,4 +74,16 @@ class P40MelodyEightTracksTest {
         assertEquals(before, vm.project.value)
         assertTrue(vm.muted(id))
     }
+
+    /** Already heard and free of the chords: chosen again, the song and its « Annuler » stay as they are. */
+    @Test
+    fun controlChosenTwiceChangesNothingTheSecondTime() {
+        val (vm, id) = full()
+        vm.simpleMelodyTrack()
+        val once = vm.project.value
+        assertEquals(id, vm.simpleMelodyTrack())
+        assertEquals(once, vm.project.value)
+        vm.undo()
+        assertTrue(vm.muted(id))
+    }
 }

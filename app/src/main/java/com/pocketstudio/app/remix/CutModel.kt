@@ -881,6 +881,9 @@ class CutModel(
         if (moving == null && movingEdge == null) return null
         // A line brought back where it was: nothing to save, nothing for ↶ to take back (AIL-22).
         if (moved && movingFrom?.pieces == pieces) return null.also { cancelMove() }
+        // The same for a bar of « Un bout » (S-46-4).
+        val from = spanFrom.takeIf { movingEdge != null }
+        if (moved && from != null && from.start == span?.start && from.end == span?.end) return null.also { cancelMove() }
         val edge = movingEdge.takeIf { moved }
         moving = null
         movingEdge = null

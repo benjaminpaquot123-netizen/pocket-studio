@@ -177,13 +177,14 @@ internal fun RecordChoiceAsked(shell: Shell) {
     // --- as it was in AppRoot()
     if (recordChoice) {
         com.pocketstudio.app.record.RecordChoiceDialog(
-            keys = { trail.leave(here(), AppTab.Synthe); go(AppTab.Synthe); if (simple) rhythmVm.recordMelodyTake() else rhythmVm.recordTake(com.pocketstudio.app.record.TakeSource.KEYS) },
+            keys = { trail.leave(here(), AppTab.Synthe); go(AppTab.Synthe); com.pocketstudio.app.synth.KeysInView.ask(); if (simple) rhythmVm.recordMelodyTake() else rhythmVm.recordTake(com.pocketstudio.app.record.TakeSource.KEYS) },
             pads = { trail.leave(here(), AppTab.Rythme); go(AppTab.Rythme); com.pocketstudio.app.rhythm.PadsInView.ask(); rhythmVm.recordTake(com.pocketstudio.app.record.TakeSource.PADS) },
             mic = { openVoice(); startMicTake() },
             dismiss = { recordChoice = false },
             vm = rhythmVm,
             first = if (tab in RECORD_BAR_TABS) takeSourceOf(tab) else null,
             acid = if (tab == AppTab.Acide) ({ rhythmVm.recordTake(com.pocketstudio.app.record.TakeSource.ACID) }) else null,
+            import = { trail.leave(here(), AppTab.Synthe); go(AppTab.Synthe); com.pocketstudio.app.synth.NotesImportInView.ask() },
         )
     }
 }

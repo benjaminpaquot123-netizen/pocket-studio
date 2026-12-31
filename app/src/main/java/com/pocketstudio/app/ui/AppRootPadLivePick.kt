@@ -124,6 +124,8 @@ internal fun LivePadSoundPick(
                         pieces = pieces,
                         // Every family is listed: each sound wears its own, as in the library.
                         kindOf = { o -> com.pocketstudio.app.library.soundKind(o.ref, mySounds) },
+                        // V1-104: as in the library, back shows the folders again before it closes.
+                        backToFolders = true,
                     ),
                     com.pocketstudio.app.library.ShelfBrowserActions(
                         preview = { libraryVm.preview(it.ref) },

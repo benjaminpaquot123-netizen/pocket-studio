@@ -1,6 +1,8 @@
 # P-04 : relecture neuve
 
-relu : 7a244c31eb475e37df0a8fde6985f7d1dca141eb
+relu : af14ef288babe52c40b44445c685c45d69226216
+
+Avant le relais du paquet 54, le lot seul avait été relu sur 7a244c31eb475e37df0a8fde6985f7d1dca141eb.
 
 Relecture neuve du lot P-04, état 7a244c31eb475e37df0a8fde6985f7d1dca141eb, en deux passes. Première passe, sur f2881052bd : la fiche, le rapport, les décisions, les diffs du lot et de la fusion 23c0dd4a38, le code appelé autour (AppRoot, TopBar, ThumbBar, SoundLibraryViewModel), les tests neufs ou modifiés et les 14 fichiers p_04.json. Seconde passe : tout le diff f2881052bd..7a244c31eb (rouge 8b3ec3bfad, vert c67104009d, rapport 7a244c31eb). Lecture seule, sans Gradle : les résultats de tests cités par le rapport ne sont pas revérifiés ici. La seconde passe ne touche que la phrase de la visite et ses 14 traductions, la virgule du résumé, la place d'un commentaire, une assertion et le rapport ; rien d'autre n'a bougé. Traductions : 14 langues × 14 clés, seule la clé corrigée change dans chacune, « tablette » y est retirée partout, le sens est juste, et l'ancienne clé n'est plus dans le code ni dans les traductions. L'assertion ajoutée est bien rouge sur l'ancien texte (lu, non joué). Ni audio, ni nom de vendeur, ni secret vus. Le rapport dit vrai sur ce qui a été contrôlé ; il avoue que selftest.sh n'a pas été rejoué après les retouches, et il ne dit pas les réserves 2 et 5 ci-dessous.
 
@@ -39,5 +41,22 @@ Réparés depuis la première passe :
 - V2-327, tablette debout : « ou tablette » retiré de la phrase sur ↶ ↷ (A/settings/GuideDialog.kt:53) et des 14 traductions, avec une assertion (T/library/P04AssistantTest.kt:271).
 - Commentaire de `missingStylePacks` remis au-dessus de sa fonction (A/library/WizardScreen.kt:781-785).
 - Liste des pistes ajoutées jointe par `listComma()` (A/library/WizardScreen.kt:1086). Correction de ma première passe : j'avais cité le japonais, le chinois et l'arabe ; cette fonction ne change la virgule qu'en arabe (PM/i18n/Reading.kt:11), et c'est la règle de toute l'appli.
+
+## Fusion de relais du paquet 54, relue par un relecteur neuf
+
+### Relecture d'empilement p-04, tête af14ef288b (fusion ce179fa695 = fa5227e133 + eba444d2fb)
+Lu et vu :
+- `git show --remerge-diff ce179fa695` : 14 conflits, tous dans `i18n/<langue>/p_04.json` (ajouté des deux côtés, vide `{}` d'un côté). Le côté plein est gardé ; aucune clé perdue.
+- Aucun fichier de code du lot n'a été changé aussi par le dessous : pas de mélange de lignes dans un même fichier.
+- Fonctions et classes dont la déclaration change d'un côté, cherchées dans les lignes ajoutées de l'autre (script) : aucune appelée à l'ancienne.
+- `WizardScreen.kt:547` (« Pack de sons téléchargé » en mots), `:767` `builtInReason`, `:1033` `SummaryStep(…, installed)` et son seul appel `:336`, `:1097` `addedTracks`, `:1157` badge des parties sans compter « Fin » : cohérents.
+- `StarterWizard.kt:773` `addedTracks`, `:1987-2015` `roleKey`, `:2375` `sectionLabel` : « Fin » est une partie à part ; aucun test de l'arbre n'attend encore « Drop → Fin » ; `SongShapeTest.kt:347` attend « Drop, Intro, Fin ».
+- `GuideDialog.kt` (« Les commandes du morceau »), `StyleRecipes.kt:777` et `techno_hard.json:374` : même phrase du gabber des deux côtés.
+- i18n : 14 langues valides, aucun doublon dans un fichier, +14 clés / -7. Les 7 phrases retirées ne sont plus appelées nulle part.
+- Commit docs af14ef288b : 4 lignes du rapport, aucun code. Tout fichier d'app, de modèle et de scripts changé est nommé dans « fichiers: ».
+- Aucun lien symbolique ni fichier audio ajouté ; aucun secret vu par recherche.
+Constats :
+- mineur : le lot est posé sur eba444d2fb, pas sur la tête actuelle d'`origin/eq/paquet-54` (1ac0ca7295). Les 4 commits manquants ne touchent que `scripts/bench/test_release_demandee.sh` et 3 textes de `docs/` ; aucun fichier commun avec les quatre lots, et la fusion d'essai (`git merge-tree`) est sans conflit.
+Pas vérifié : aucun test joué par moi, aucune compilation, aucune capture regardée ; traductions lues en anglais seulement.
 
 Verdict : 0 bloquant, 0 grave

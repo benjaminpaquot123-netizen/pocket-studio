@@ -27,6 +27,10 @@ tests: T1816ReuseMotifTest, T1816ReuseMotifCasesTest, T1816RetirerTest, T1816Rep
 
 fichiers: app/src/main/java/com/pocketstudio/app/guide/TrackSheet.kt, app/src/main/java/com/pocketstudio/app/guide/GuidePanel.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootTrackSheet.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootGuide.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootGuideGo.kt
 
+Ajouté au paquet 54 : fichiers écrits par ce lot et oubliés de la ligne au-dessus (code inchangé).
+
+fichiers: app/src/test/java/com/pocketstudio/app/nav/T1816ClavierGammeTest.kt, app/src/test/java/com/pocketstudio/app/nav/T1816LaSuiteTest.kt, app/src/test/java/com/pocketstudio/app/nav/T1816LayersBackTest.kt, app/src/test/java/com/pocketstudio/app/nav/T1816ReprendreEtapeTest.kt, app/src/test/java/com/pocketstudio/app/nav/T1816RetirerTest.kt, app/src/test/java/com/pocketstudio/app/nav/T1816ReuseMotifCasesTest.kt, app/src/test/java/com/pocketstudio/app/nav/T1816ReuseMotifTest.kt
+
 chemin: Fiche de piste, « Réutiliser ce motif dans une autre partie » | test: T1816ReuseMotifTest#theMotifIsInThePartChosen
 chemin: Guide, « Voilà ce que j'ai mis », « Retirer » | test: T1816RetirerTest#retirerStaysInTheTracksEffects
 chemin: Couches d'une piste, sons d'une couche, retour | test: T1816LayersBackTest#backInTheSoundsShowsTheLayers

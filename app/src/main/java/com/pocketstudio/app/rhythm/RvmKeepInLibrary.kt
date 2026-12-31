@@ -3,6 +3,7 @@ package com.pocketstudio.app.rhythm
 import androidx.lifecycle.viewModelScope
 import com.pocketstudio.app.audio.AudioEdits
 import com.pocketstudio.app.audio.Pcm
+import com.pocketstudio.model.AudioClip
 import com.pocketstudio.model.i18n.tr
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -53,12 +54,26 @@ internal fun RhythmViewModel.keepPadInLibraryBody(lane: Int): Boolean {
 
 /**
  * Step 7e: « Garder dans ma bibliothèque » from audio track [trackId]'s clip (a take, a sound put
- * in a Live cell): its sound file as it plays, for every project; the project does not change.
+ * in a Live cell): its sound file as it plays (C18-rythme-375: its volume and its fades in it), for every project; the project does not change.
  */
 internal fun RhythmViewModel.keepAudioClipInLibraryBody(trackId: Int): Boolean {
     val clip = project.value.audioTracks.firstOrNull { it.id == trackId }?.clip ?: return false
-    keepFileInLibrary(clip.file, clip.name, null, clip.bpm)
+    keepFileInLibrary(clip.file, clip.name, null, clip.bpm) { it.asPlayed(clip) }
     return true
+}
+
+/** This sound with the volume and the fades of [clip], as the engine plays them (AudioTracks.cpp: straight lines). */
+private fun Pcm.asPlayed(clip: AudioClip): Pcm {
+    val gain = clip.gain.coerceIn(0f, AudioClip.MAX_GAIN)
+    val rise = clip.fadeIn * sampleRate
+    val fall = clip.fadeOut * sampleRate
+    val out = FloatArray(data.size) { i ->
+        val pos = i / channels
+        val up = if (pos < rise) pos / rise else 1f
+        val down = if (frames - pos < fall) (frames - pos) / fall else 1f
+        data[i] * gain * up * down
+    }
+    return Pcm(out, channels, sampleRate)
 }
 
 /** Step 7e: the same from live pad [pad] (Live › Pads): a loop keeps its tempo, a hit none. */
@@ -81,8 +96,8 @@ internal fun RhythmViewModel.sayKept(kept: com.pocketstudio.model.MySound) {
     }
 }
 
-/** Keeps sound file [file] of the project in « Ma bibliothèque » under [name], said when it is there (or why not). [reverse]: as a pad playing it backwards sounds (AIL-17). */
-internal fun RhythmViewModel.keepFileInLibrary(file: String, name: String, padKind: String?, bpm: Double, reverse: Boolean = false) {
+/** Keeps sound file [file] of the project in « Ma bibliothèque » under [name], said when it is there (or why not). [reverse]: as a pad playing it backwards sounds (AIL-17); [heard]: what else its place does to it. */
+internal fun RhythmViewModel.keepFileInLibrary(file: String, name: String, padKind: String?, bpm: Double, reverse: Boolean = false, heard: (Pcm) -> Pcm = { it }) {
     viewModelScope.launch {
         val pcm = readOrNull { padSamples.read(file) }
         if (pcm == null || pcm.frames == 0) {
@@ -90,9 +105,9 @@ internal fun RhythmViewModel.keepFileInLibrary(file: String, name: String, padKi
             return@launch
         }
         try {
-            val heard = if (reverse) withContext(Dispatchers.Default) { AudioEdits.reverse(pcm) } else pcm
+            val played = withContext(Dispatchers.Default) { heard(if (reverse) AudioEdits.reverse(pcm) else pcm) }
             val kept = com.pocketstudio.app.library.MySoundLibrary.keep(
-                getApplication(), heard, name, com.pocketstudio.model.MySounds.kindOfPad(padKind, pcm.seconds, name),
+                getApplication(), played, name, com.pocketstudio.model.MySounds.kindOfPad(padKind, pcm.seconds, name),
                 bpm = bpm, origin = project.value.name,
             )
             sayKept(kept)

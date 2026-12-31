@@ -1,6 +1,8 @@
 # Relecture neuve : lot P-05
 
-relu : 8eeeabaddc47f6039d839c6cc7efdd54699f6631
+relu : 075e26f0295a8af88e939f0ef6b752837553dc89
+
+Avant le relais du paquet 54, le lot seul avait été relu sur 8eeeabaddc47f6039d839c6cc7efdd54699f6631.
 
 ## Ce qui a été relu
 - Le code du lot (`git diff 416929e213 8eeeabaddc -- app project-model`, sans les ressources) : `DefaultNames.kt`, `ProjectCatalog.kt`, `MySounds.kt`, `ProjectsViewModel.kt`, `RvmStemToNotes.kt`, `I18n.kt`, les cinq classes de tests P05 et `ProjectCatalogTest`.
@@ -53,5 +55,29 @@ relu : 8eeeabaddc47f6039d839c6cc7efdd54699f6631
 - `P05TrackNameTest` et le test du nom sur l'accueil regardent le texte calculé, pas l'écran dessiné. Je n'ai pas suivi un par un tous les écrans qui montrent un nom de piste.
 - Un import lancé pile pendant la séparation de la même chanson : lu en partie, pas prouvé.
 - L'origine des zones annoncée dans le rapport (`ba13e4e6f9`) n'a pas été contrôlée.
+
+## Fusion de relais du paquet 54, relue par un relecteur neuf
+
+### p-05 : relecture de la fusion
+
+Lu : tête locale 075e26f029, fusion e6ec7953d8 (parents c399cbe4a2 et 96db8c8723), origine c399cbe4a2.
+
+#### Ce que j'ai lu et vu
+- Conflits : seulement des i18n de zone, bien résolus. Chaque fichier est identique à l'un des deux parents, aucun n'a disparu.
+- i18n : 14 langues, mêmes clés, aucun doublon.
+- Code principal du lot lu en entier : `ProjectsViewModel`, `RvmStemToNotes`, `DefaultNames`, `MySounds`, `ProjectCatalog`.
+- Import d'un .zip dont le nom existe déjà (« … 2 ») : passages d'import ouverts dans `GuideStateTest:64`, `SaveSafetyTest:188/215/223/305/324`, `C18t07CatalogueTest:33`, `C18tN10NomsTest:59`, `C18t76aSauvegardeTest:48`, `PadLayersTest:144`, `MySoundZipTest:90`, `C18t07CopiePendantPriseTest:165`, `RealProjectsTest:128`, `C18t24ProjetsTest:151`. Aucun n'attend l'ancien nom là où il est déjà pris.
+- `ProjectCatalog.kt:460-485` (`moveStems`) : ne remplace les pistes du téléphone que s'il en manque et que le .zip les a toutes. `SaveSafetyTest:222-224` (« déjà là » gardé) reste vrai.
+- `DefaultNames.kt:105` (`stemTrack`) : tient dans `InstrumentTrack.MAX_NAME`, deux signes gardés pour un numéro, comme `Tracks.kt:138-140`.
+- Commit 075e26f029 : ne change que le rapport ; les 6 tests de « fichiers: » (ligne 70) sont vrais.
+- Aucun lien symbolique, audio ni secret.
+
+#### Constats
+- mineur : `p-05-rapport.md:70` déclare `i18n/*/p_05.json` avec un joker, alors que ces fichiers sont vides et viennent du commit commun des zones.
+- mineur (avec p-03) : `RvmProjectName.kt:108`, `:119` et `:130` coupent encore par `take`, pas par `takeWhole` : le soin des emojis n'est pas étendu au renommage.
+
+#### Pas vérifié
+- Aucun test joué, rien compilé : lecture seule. Les signatures ont été suivies par `git grep`, pas par un compilateur.
+- `WeekInTheLifeTest:184` et `C18t24ModelTest:103/108` importent aussi : passages non ouverts.
 
 Verdict : 0 bloquant, 0 grave

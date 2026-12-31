@@ -1,33 +1,36 @@
 # Lot BENTEST-CMA47 : relecture neuve
 
-relu : bad62bd2c46489a75f697bb3901903af0da8195b
+relu : 3a5e2263b82b580007a6e32fbd03aca740baaa24
 
-Relecteur : un sous-agent qui n'a pas écrit le lot, en lecture seule, en trois passes (le lot à 09638a327d40ec1e317e7b59186f84193a78a958, la correction jusqu'à b8917da8, puis les lignes de rapport ajoutées jusqu'à bad62bd2). Il n'a lancé aucun test : les résultats de tests sont ceux de l'équipe, dans `bentest-cma47-rapport.md`.
+Relecteur : un sous-agent qui n'a pas écrit le lot. Il a lu le code et n'a lancé aucun test : les verts cités dans le rapport sont ceux de l'équipe.
 
-## Trouvé et réglé
+## Vérifié
 
-- (grave) **corrigé** (constat sur le test, pas sur le défaut de Benjamin, qui reste « tenté ») : le test du départ avancé (`cma47_fromHomeAcrossTheGraph`) ne vérifiait plus qu'il partait bien du morceau avancé : il aurait pu rester vert sur un morceau neuf. Il exige maintenant que le tuto reprenne dans le même morceau avant « Chapitres ».
-- (gêne) Le rapport n'avait pas ses parties « ce qui n'est pas vert » et « ce qui n'a pas été joué », ni l'état des fins de la fiche. Elles y sont.
-- (gêne) Le coût était sous-décrit : le robot aussi crée un morceau vide à chaque passage et remet le cours au chapitre 1. C'est écrit dans le rapport et les décisions.
-- (détail) « tout en bas » n'était pas exact (il y a encore « Quitter le tuto » dessous) : la consigne dit « sous la liste ».
+- Le diff depuis 7d06064b, commit par commit : aucun test retiré ni sauté ; « rouge » (cc6f6203) puis « vert » (09638a32) portent le même sujet.
+- `cma47_fromHomeAcrossTheGraph` est plus exigeant qu'avant : il fallait une courbe validée ou un texte qui situe le Drop ; il faut maintenant la validation.
+- La consigne : ses boutons existent dans l'appli ; « Recommencer le tuto (nouveau morceau vide) » est bien sous la liste des chapitres, sans confirmation dans le code, et ouvre un projet neuf avec le même style et le même niveau.
+- Le robot passe par les mêmes boutons, dans le même ordre, et laisse la courbe au doigt.
+- Le signe : cadre `ScrollHintBox` de l'appli, seulement quand des réponses fixes sont affichées ; sa pastille a sa propre bande, elle ne couvre pas ✅ ❌ « Passer ».
+- Rapport : les quatre classes de « tests: » existent ; les six tests de « chemin: » existent ; « fichiers: » donne exactement les cinq fichiers de code du lot ; les numéros de lignes cités sont justes.
+- La fusion 3a5e2263 n'apporte que le rapport de bentest-simu : les lignes « tests: » et « fichiers: », plus une ligne vide. Les classes et fichiers nommés existent.
+- Aucun nom de modèle, secret, chanson, pack ni vendeur vu dans le diff ; aucun lien symbolique suivi par git.
 
-## Laissé (détails, dits dans le rapport)
+## Défauts
 
-- `SimuBenjaminTest.suiteAnnoncee` prend la première zone défilante pour celle des mots.
-- Deux préfixes de captures (`c-CMA-47-…`, `e-CMA-47-…`) pour un même parcours.
+- Bloquant : aucun. Grave : aucun.
+- (gêne) Le rapport annonce « deux retouches » des tests rouges, toutes deux dans `SimuBenjaminTest`. Il en manque dans `SimuConsignesTest` : après « Recommencer », le rouge exigeait un morceau vide (`song.isEmpty()`), le vert exige un autre morceau au « Chapitre 1/12 ». Le vide n'est donc plus vérifié directement ; la suite du parcours (« Créer la partie », « × 4 », courbe validée sur tout le graphe) le couvre en partie. La recherche de fenêtre `devant()` réessaie aussi jusqu'à cinq fois, sans que le rapport le dise.
+- (détail) Le robot attend 3 s après « Recommencer », puis cherche `tuto_panel`, qui existait déjà avant : sur un téléphone lent, rien ne prouve qu'il est dans le nouveau morceau.
+- (détail) Les tests `p7_*` ne voient que les questions des paquets. La question posée par le robot pendant son travail reçoit aussi le signe, sans test `p7_*` pour elle.
+- (détail) `suiteAnnoncee` prend la première zone défilante de l'écran (déjà dit dans le rapport).
 
-## Vérifié sans défaut
+## Relecture précédente
 
-- Chaque bouton de la consigne existe, à ce libellé et dans cet ordre ; « Recommencer le tuto (nouveau morceau vide) » ne demande aucune confirmation ; « Le geste du filtre » est bien `tuto_chapter_8`.
-- Cours fini, cours quitté, autre cours en route : la consigne reste faisable (lu dans le code, pas joué).
-- Le robot suit le même ordre que la consigne ; tous ses repères existent.
-- Le signe « ↓ La suite » : bon usage du cadre de l'appli, les autres écrans ne changent pas, il ne couvre pas ✅ ❌.
-- Aucun test retiré, sauté ni affaibli ; rien hors des fichiers permis ; aucun secret, nom de modèle, de chanson, de pack ni de vendeur.
+- (grave) **corrigé** : le test du départ avancé ne vérifiait pas qu'il partait du morceau avancé. Constaté dans `SimuConsignesTest.consigne()` : avec `repris = true`, il compare le morceau avant et après « Acid techno ». C'est un défaut du test ; celui de Benjamin reste « tenté ».
+- Elle ne citait aucun bloquant.
 
 ## Pas pu vérifier
 
-- Les verts annoncés (aucun test lancé par le relecteur), le pré-vol, et tout ce qui demande un vrai téléphone (carte du kit de sons après « Recommencer », très grande police, « Mes projets »).
-
-Sur la tête relue : 0 bloquant, 0 grave, 0 gêne, 2 détails.
+- Les résultats de tests, la garde transverse, le self-test, le pré-vol et les captures.
+- Tout ce qui demande un vrai téléphone : le robot de CMA-47, la carte du kit de sons après « Recommencer », l'ancien morceau dans « Mes projets ».
 
 Verdict : 0 bloquant, 0 grave

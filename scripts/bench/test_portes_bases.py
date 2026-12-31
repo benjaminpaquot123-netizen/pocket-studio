@@ -40,8 +40,9 @@ class Doors(toys.Toy):
         if line is None:
             self.git("merge", "-q", "--no-ff", "-m", f"takes {other} in", other)
             return
-        r = subprocess.run(["git", "merge", "--no-commit", "--no-ff", other], cwd=self.repo, capture_output=True, text=True)
-        self.assertIn(CLASH, r.stdout, "the toy has its conflict")
+        r = subprocess.run(["git", "merge", "--no-commit", "--no-ff", other], cwd=self.repo, capture_output=True, text=True,
+                           env=dict(os.environ, GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@localhost", GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@localhost"))
+        self.assertIn(CLASH, r.stdout, "the toy has its conflict: " + r.stderr)
         self.write(CLASH, clash(line))
         self.commit(f"takes {other} in, settled by hand")
 

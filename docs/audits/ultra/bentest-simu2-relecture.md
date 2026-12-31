@@ -1,20 +1,44 @@
 # BENTEST-SIMU2 : relecture neuve
 
-relu : f8d22b0d1c38bfcd08ccc9e240f1656c1d61447d
+relu : 8e16d5e1889b2a96e0da721eb4a7e3614c247db4
 
-Faite par un sous-agent neuf, en lecture seule, contre les fichiers XML et les journaux bruts. Deux passes par le même relecteur.
+Faite par un relecteur neuf, sur le code et les textes seulement. Aucun test n'a été lancé.
 
-## Première passe, sur 9290e2cf42d667c003c6c55b910cd2b9ddfd99fa : 1 bloquant, 1 grave
+## Vérifié
 
-- **Bloquant** : le rapport disait « tuto avancé, police à 200 % » alors que `veryLargeText` et `veryLargeTextSmall` partent d'un morceau vide. Traité : le cas a été joué (`veryLargeTextFromChapterNine`, `…Small`), le tableau est juste.
-- **Grave** : la cause de S2-2 était incomplète (elle n'expliquait pas les 38 dp vers le bas en 360×640). Traité : la carte « Automatiser » a été mesurée, elle change de hauteur exactement autant que le graphe se déplace.
-- Détails traités : courbe trop haute en 360×640, « points » et non « % », pire cas de S2-1, aide au défilement des tests ajoutés, faux catalogue du kit, sens d'un « vert ».
+- Le lot n'ajoute que `SimuCma47EtatsTest.kt`, sa fiche, son rapport et sa relecture. Aucun code de l'appli, aucun test existant touché, aucun test sauté.
+- La fusion 5bc0e14ea2 n'apporte que 4 lignes, dans les rapports de BENTEST-SIMU et de BENTEST-CMA47.
+- Lignes « tests: » et « fichiers: » : justes (une classe, un fichier de code ; les textes du lot n'y sont pas).
+- La classe a bien 20 tests. Les 10 rouges nommés existent et se rangent comme dit : 3 pour S2-1, 5 pour S2-2, 2 pour S2-3. L'addition 693 + 16 + 4 = 713 est juste.
+- Les tests mesurent le sujet annoncé : « Morceau » entier à l'écran après « Coupure » ; le haut du graphe avant et pendant le trait, à 2 pixels près ; « Chapitres » entier et large d'au moins 48 dp ; la carte du kit qui ne couvre pas le bouton ; l'ancien morceau retrouvé intact.
+- Les lignes de code citées pour S2-1, S2-2 et S2-3 sont les bonnes.
+- Aucun nom de modèle, secret, chanson, pack ou vendeur ; aucun lien symbolique.
 
-## Seconde passe, sur le sha relu : 0 bloquant, 0 grave
+## Relecture précédente
 
-- Vérifié et juste : 713 tests différents, 10 rouges (3 pour S2-1, 5 pour S2-2, 2 pour S2-3), 0 sauté ; les XML de la famille (93 classes, 709 tests) ; les hauteurs, les courbes et les tailles en dp ; S2-3 monté à « moyen » ; aucun fichier hors liste, aucun test affaibli, sauté ni retiré.
-- Cinq détails de mots, repris dans le rapport après cette passe (le code des tests n'a pas changé) : place de « Chapitres » dans la consigne, renvoi à S2-3 dans le tableau, « depuis que leur test est au point », « tailles jouées », « Précédent » et « Suivant » coupés.
+- **Bloquant** : « tuto avancé, police à 200 % » annoncé alors que les tests partaient d'un morceau vide : **corrigé** (`veryLargeTextFromChapterNine` et `…Small` partent des chapitres 1 à 8 faits ; le tableau sépare les départs).
+- **Grave** : cause de S2-2 incomplète, sans les 38 dp vers le bas en 360×640 : **corrigé** (le test imprime la hauteur de la carte avant et après, le rapport donne 148 à 186 dp et dit ce qui est déduit du code).
+
+## Défauts du lot
+
+- Bloquant : aucun. Grave : aucun.
+- Mineur : les tests de S2-2 vérifient que le graphe ne bouge pas, ou que l'étape se valide. Les valeurs de la courbe sont imprimées, jamais comparées au doigt : une courbe fausse sur un graphe immobile resterait verte.
+- Mineur : les parcours à 200 % acceptent un « Chapitres » de 5 dp de large. Le rapport le dit, et les tests de S2-3 le rattrapent.
+
+Défauts de l'appli, décrits honnêtement et laissés rouges, non comptés ici : S2-1 (« Morceau » caché), S2-2 (le graphe bouge sous le doigt), S2-3 (« Chapitres » écrasé).
+
+## REP-FILTRE (`eq/rep-filtre`)
+
+Il a changé un seul endroit de `SimuCma47EtatsTest`, le parcours `jusquAuGraphe`, sans l'affaiblir : aucune des vérifications qui font les 10 rouges n'a bougé. Le toucher « · Drop » est retiré, car l'appli pose maintenant la partie ; « × 4 » est toujours exigé, et un seul « + » l'est en plus. Seule aide nouvelle : le test peut faire glisser la page pour trouver ce « + ». La consigne CMA-47 de BenStudio Test a changé de même.
+
+## Complément : les 6 lignes « chemin: »
+
+Depuis 5bc0e14ea2, seuls le rapport (6 lignes « chemin: ») et cette relecture ont changé. Les 6 tests nommés existent, avec `@Test`, et jouent bien l'écran annoncé. Les trois premiers sont rouges exprès : leur ligne dit l'écran joué et le résultat attendu, pas un résultat obtenu.
+
+## Pas vérifié
+
+- Les résultats des tests, les durées, les 93 classes, les dp et les pourcentages : ni fichier de résultats ni capture dans l'atelier.
+- Que REP-FILTRE répare vraiment S2-1, S2-2 et S2-3 : seul son changement de ce test a été relu.
 - Au chef de juger : les messages de commit portent un lien de session, dans un dépôt public.
-- Non vérifié : les captures des tests verts n'ont pas été relues une à une.
 
 Verdict : 0 bloquant, 0 grave

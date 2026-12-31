@@ -1,6 +1,8 @@
 # Relecture neuve : lot T18-07
 
-relu : d52b1f520aa5fbd257b4cdf005e2d3fb51b5b2a0
+relu : 737416a10bb28e868fdd57d77710e968ae394cb3
+
+Avant le relais du paquet 54, le lot seul avait été relu sur d52b1f520aa5fbd257b4cdf005e2d3fb51b5b2a0.
 
 Relu en trois passes par un agent neuf qui n'a pas écrit le code : `416929e213..1ec360fa85`, puis les réparations `1ec360fa85..ac98b21158`, puis les textes `ac98b21158..d52b1f520a`, et le code autour.
 Lecture seule : aucun test, compilation ni capture lancé. Les « vert » du rapport ne sont pas rejoués ici.
@@ -31,5 +33,21 @@ Déjà là avant le lot, non compté : quitter le Live avec des réglages de pad
 - Lot 89 : `restoreSongVersion` n'est appelé que par `restoreSongVersionOrSay`.
 - Textes : 8 phrases dans 14 langues, `%s` gardés, rien en dur. Aucun ancien test modifié.
 - Dépôt public : aucun secret, nom de pack ni nom de modèle dans les commits.
+
+## Fusion de relais du paquet 54, relue par un relecteur neuf
+
+### Relecture d'empilement t18-07, tête 737416a10b (fusion 02d6b3f3f1 = d035aae3b6 + 85df435fd8)
+Lu et vu :
+- `git show --remerge-diff 02d6b3f3f1` : vide, fusion automatique sans retouche à la main.
+- Aucun fichier de code du lot changé aussi par le dessous ; aucun fichier commun avec p-04 ni p-01 hors catalogues.
+- `LiveScreen.kt:917` `RecordButton(take, record)` garde sa signature : l'appel d'`AppRootPadLive.kt` reste juste ; la version à trois paramètres (`:928`) est privée et ne se confond pas.
+- `LiveScreen.kt:436-456` Retour (menu, copie, réglages du pad, panneau), `:920` `recordPlays`, `:1024` `takeUndoWords`, `:1424` et `:2259` hauteur couchée, `:1972` `stopsAll` : lus, cohérents.
+- `RvmLiveCells.kt:139` `sayWhereItLanded`, appelé en `:133`, `:245`, `:304` ; `clearCellBody` dit « Fait : case vidée » par `sayDone` (`RvmUndoDone.kt:14`), avec l'étape d'annulation lue avant l'édition.
+- `RvmStage.kt:249` `songEnded` : lit les boucles des pads avant l'arrêt et ne remplace pas un message que l'arrêt vient de poser. Appelé en `RvmStage.kt:214` et `RvmWholeSong.kt:70`.
+- Autres tests qui appellent `clearCell` : `C18t13LiveNoteTenueTest.kt`, `C18t22LiveGridTest.kt:56`, `RepV1WholeSongCellTest.kt:343`, `DeleteEverywhereTest.kt:176` (repérés, leurs attentes non relues).
+- i18n : +8 clés / -1 dans les 14 langues, JSON valides, aucun doublon ; la phrase retirée n'est plus appelée.
+- Commit docs 737416a10b : 4 lignes du rapport, aucun code ; la liste « fichiers: » est juste. Ni lien symbolique ni audio ajouté.
+Constats : aucun.
+Pas vérifié : aucun test joué par moi, aucune compilation ; écran couché et grande police non regardés.
 
 Verdict : 0 bloquant, 0 grave

@@ -1217,12 +1217,13 @@
    "title": "Qu'est-ce qui rend ce Drop à toi ?",
    "why": "Un détail à toi par partie : un son, un cri, un silence, un fill. Le Guide propose, c'est toi qui tranches.",
    "simpleTitle": "Ta touche à toi",
-   "simpleWhy": "Un détail qui ne vient que de toi.",
+   "simpleWhy": "Choisis l'un des trois et mets-le dans ton morceau. Un fill, c'est un petit roulement de batterie qui annonce la suite.",
    "proposals": [
     {
      "id": "fill",
      "label": "Un fill à moi",
      "why": "Un roulement que tu tapes toi-même.",
+     "simpleWhy": "Tape quelques coups de plus à la fin d'une partie.",
      "action": {
       "type": "open",
       "spot": "rhythm.pattern"
@@ -1491,19 +1492,19 @@
    ],
    "proposals": [
     {
-     "id": "keep",
-     "label": "Garder ces places",
-     "why": "Si les pistes sont déjà placées, écoute-les au casque : c'est réglé.",
-     "action": {
-      "type": "keep"
-     }
-    },
-    {
      "id": "place",
      "label": "Placer pour moi",
      "why": "Le grave au centre, le reste un peu écarté.",
      "action": {
       "type": "pans"
+     }
+    },
+    {
+     "id": "keep",
+     "label": "Garder ces places",
+     "why": "Si les pistes sont déjà placées, écoute-les au casque : c'est réglé.",
+     "action": {
+      "type": "keep"
      }
     }
    ],

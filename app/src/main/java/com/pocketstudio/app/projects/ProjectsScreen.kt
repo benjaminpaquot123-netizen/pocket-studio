@@ -406,8 +406,9 @@ private fun ProjectCard(p: ProjectInfo, open: Boolean, now: Long, actions: Proje
         Row(Modifier.padding(start = 14.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2,
-                        overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                    // T18-17, V1-018: the whole name, however long: its end (« 2 ») tells a copy from its original.
+                    Text(name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                        modifier = Modifier.weight(1f, fill = false))
                     // A plain badge: a section heading's accent bar drew a stray « ▌ » after the name (APK 181).
                     if (open) {
                         Text(tr("ouvert").upperShown(), style = MaterialTheme.typography.labelSmall, color = Neon.Acid, maxLines = 1,
@@ -536,7 +537,7 @@ private fun TrashedCard(t: TrashedProject, now: Long, actions: ProjectsActions, 
     ) {
         Row(Modifier.padding(start = 14.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(com.pocketstudio.model.DefaultNames.shown(t.name), style = MaterialTheme.typography.titleMedium, color = Neon.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(com.pocketstudio.model.DefaultNames.shown(t.name), style = MaterialTheme.typography.titleMedium, color = Neon.TextSecondary)
                 Text(tr("supprimé %s", whenText(t.deletedAt, now)), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
             }
             TextButton(onClick = { actions.restore(t) }, enabled = !busy, modifier = Modifier.testTag("restore_${t.entry}")) { Text(tr("Restaurer")) }

@@ -23,6 +23,66 @@ object Freeze {
     /** The frozen sound of a song of [seconds] is kept (and rendered) in mono. */
     fun mono(seconds: Double): Boolean = seconds > STEREO_SECONDS
 
+    /** The longest a frozen sound goes on after the song (a whole number of seconds: AudioTracks.cpp). */
+    const val MAX_TAIL_SECONDS = 8
+
+    /** Under this (-60 dB) the end of a last note is over. */
+    private const val SILENCE = 0.001f
+
+    /**
+     * The last frames of a frozen sound, then its seconds after the song, times [TAIL_UNIT] (-113 dB at most): the engine
+     * reads them (AudioTracks.cpp), by their ratios: « Normaliser » does not wipe them.
+     */
+    private val TAIL_MARK = intArrayOf(3, 1, 4, 1, 5, 9, 2, 6)
+    private const val TAIL_UNIT = 1f / 4194304f
+
+    /** Past this, the end is kept in full: a sound of minutes held twice would run a phone out of memory. */
+    private const val TRIMMED_SONG_SECONDS = 60
+
+    /**
+     * [data] (interleaved, [frames] of song at [rate] then [MAX_TAIL_SECONDS]) without the silence at its end: the last
+     * note's ring stays whole, up to the next whole second (one at least), and always ends in silence: one longer than
+     * that goes down over its last second. A long song keeps them all ([data] itself, changed in place), or the
+     * one second it was rendered with again ([endsWithinASecond]).
+     * A sound of another length is left as it is.
+     */
+    fun withoutSilence(data: FloatArray, frames: Long, channels: Int, rate: Int): FloatArray {
+        if (data.size.toLong() == (frames + rate) * channels) return data.also { mark(it, 1, channels) }
+        if (data.size.toLong() != (frames + MAX_TAIL_SECONDS.toLong() * rate) * channels) return data
+        val second = rate * channels
+        val long = isLong(frames, rate)
+        val seconds = if (long) MAX_TAIL_SECONDS else ringing(data, frames, channels, rate)
+        val out = if (long) data else data.copyOf((frames * channels + seconds.toLong() * second).toInt())
+        if (seconds == MAX_TAIL_SECONDS) {
+            val from = out.size - second
+            for (i in from until out.size) out[i] *= (out.size - 1 - i) / channels / rate.toFloat()
+        }
+        mark(out, seconds, channels)
+        return out
+    }
+
+    /** A long song (as [withoutSilence] takes it) with nothing to hear past its first second: rendered again with that one alone. */
+    fun endsWithinASecond(data: FloatArray, frames: Long, channels: Int, rate: Int): Boolean =
+        isLong(frames, rate) && data.size.toLong() == (frames + MAX_TAIL_SECONDS.toLong() * rate) * channels && ringing(data, frames, channels, rate) == 1
+
+    private fun isLong(frames: Long, rate: Int) = frames > TRIMMED_SONG_SECONDS.toLong() * rate
+
+    /** The whole seconds the last note rings after the song, 10 ms of silence at least after it. */
+    private fun ringing(data: FloatArray, frames: Long, channels: Int, rate: Int): Int {
+        val song = frames * channels
+        val second = rate * channels
+        var last = data.size - 1
+        while (last >= song && kotlin.math.abs(data[last]) < SILENCE) last--
+        return ((last - song + second + second / 100) / second).toInt().coerceIn(1, MAX_TAIL_SECONDS)
+    }
+
+    private fun mark(out: FloatArray, seconds: Int, channels: Int) {
+        for (c in 1..channels) {
+            out[out.size - c] = seconds * TAIL_UNIT
+            for (i in TAIL_MARK.indices) out[out.size - c - (TAIL_MARK.size - i) * channels] = TAIL_MARK[i] * TAIL_UNIT
+        }
+    }
+
     /** The audio track holding track [id]'s frozen sound, or null when it is not frozen. */
     fun audioOf(p: Project, id: Int): AudioTrack? =
         p.audioTracks.firstOrNull { it.frozenFrom == id && it.clip != null }?.takeIf { p.instrumentTracks.any { t -> t.id == id } }
@@ -115,7 +175,7 @@ object Freeze {
     /** « Dégeler »: the audio track of track [id]'s frozen sound goes; its notes play again, muted or alone as that sound was. */
     fun unfrozen(p: Project, id: Int): Project {
         val audio = audioOf(p, id) ?: return p
-        return p.withSwitchesMoved(AudioTrack.mixerChannel(audio.id), InstrumentTrack.mixerChannel(id)).removeAudioTrack(audio.id)
+        return p.withSwitchesBack(audio, id).removeAudioTrack(audio.id)
     }
 
     /**
@@ -128,10 +188,24 @@ object Freeze {
         val from = audio.frozenFrom ?: return p
         val strip = AudioTrack.mixerChannel(audioId)
         val was = p.mixer.channels.getOrNull(strip)
-        val moved = p.withSwitchesMoved(strip, InstrumentTrack.mixerChannel(from))
+        val moved = p.withSwitchesBack(audio, from)
         return moved.copy(mixer = moved.mixer.copy(channels = moved.mixer.channels.mapIndexed { i, c ->
             if (i != strip || was == null) c else if (emptied) c.copy(mute = false, solo = false) else c.copy(mute = was.mute, solo = was.solo)
         })).withAudioTrack(audio.copy(frozenFrom = null, frozenSignature = 0, frozenContext = null))
+    }
+
+    /**
+     * The switches of frozen sound [audio] back on instrument [id]. S-74-11: the versions before [AudioTrack.frozenContext]
+     * left the track's own « Couper » and « Seule » on it: they are still its own.
+     */
+    private fun Project.withSwitchesBack(audio: AudioTrack, id: Int): Project {
+        val ch = InstrumentTrack.mixerChannel(id)
+        val left = mixer.channels.getOrNull(ch)?.takeIf { audio.frozenContext == null }
+        val moved = withSwitchesMoved(AudioTrack.mixerChannel(audio.id), ch)
+        if (left == null || !(left.mute || left.solo)) return moved
+        return moved.copy(mixer = moved.mixer.copy(channels = moved.mixer.channels.mapIndexed { i, c ->
+            if (i == ch) c.copy(mute = c.mute || left.mute, solo = c.solo || left.solo) else c
+        }))
     }
 
     /** Strip [to] muted and heard alone as strip [from] is; « Seule » leaves [from]: one switch to turn off, never a second one hidden. */

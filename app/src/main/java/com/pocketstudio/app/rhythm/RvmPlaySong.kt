@@ -9,13 +9,28 @@ import kotlinx.coroutines.launch
 
 // Play a part or the song from a place. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
+/** Where ▶ and « ▶ le morceau » started before a part was asked next, in [song]. */
+private class StartBefore(val song: List<com.pocketstudio.model.SongPart>, val from: Int, val chosen: Int, val byEditing: Boolean)
+
+/** The start before the part waited for (main thread only). */
+private val startBefore = java.util.WeakHashMap<RhythmViewModel, StartBefore>()
+
+/** Its places mean nothing in a song changed since: bar 1 then. */
+private fun RhythmViewModel.startAgainFrom(before: StartBefore) {
+    val same = before.song == project.value.song
+    _playFrom.value = if (same) before.from else 0
+    playFromChosen = if (same) before.chosen else -1
+    playFromByEditing = same && before.byEditing
+}
+
 /**
  * A touch on song part [index] (Morceau, « Jouer depuis… »): stopped, the song plays from there;
  * playing the song, that part comes next (a touch on the part already chosen goes back to the
- * usual order); playing a scene, the song starts from that part at the next bar. « ⟳ Partie »
+ * usual order, and to the start there was before: C18-rythme-405); playing a scene, the song starts from that part at the next bar. « ⟳ Partie »
  * goes off, and ▶ starts from there next time.
  */
 internal fun RhythmViewModel.playSongPartBody(index: Int) {
+    val before = StartBefore(project.value.song, _playFrom.value, playFromChosen, playFromByEditing)
     val song = project.value.song
     if (index !in song.indices) return
     if (heldByVoiceTake()) return
@@ -30,7 +45,10 @@ internal fun RhythmViewModel.playSongPartBody(index: Int) {
     when {
         !_transport.value.playing -> playSongFrom(index)
         ui.songIndex >= 0 -> {
-            _sessionUi.value = ui.copy(queued = if (ui.queued == index && ui.removed == null) -1 else index)
+            val takenBack = ui.queued == index && ui.removed == null
+            // Several parts asked in turn: the start is the one before the first of them.
+            if (takenBack) startBefore.remove(this)?.let(::startAgainFrom) else if (ui.queued < 0 || this !in startBefore) startBefore[this] = before
+            _sessionUi.value = ui.copy(queued = if (takenBack) -1 else index)
             stageSongPart()
         }
         else -> {

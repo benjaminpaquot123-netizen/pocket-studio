@@ -156,15 +156,18 @@ internal fun ShareBilanDialog(lines: List<String>, dismiss: () -> Unit, seeFiles
 internal fun shareReportLines(export: ExportUi, simple: Boolean): List<String> = reportLines(export, simple).map(::shareSigned)
 
 private fun reportLines(export: ExportUi, simple: Boolean): List<String> {
-    if (!simple) return export.bilan?.lines().orEmpty()
+    // V1-146, V2-198: made without the limiter, under the target is wanted: no level against it, no gesture (as Mix's card).
+    val limited = !com.pocketstudio.app.mixer.madeWithoutLimiter(export)
+    if (!simple) return export.bilan?.let { b -> b.lines().filter { limited || it != b.whyLine() } }.orEmpty()
     // Audit ultra round 5 (F a #11, A a #43): the level once, against the target when there is one (as Mix's card),
     // never also « très fort » for a file at its loud target.
-    val target = export.bilan?.levelWords() ?: return export.summary?.plainLines().orEmpty()
+    val target = export.bilan?.takeIf { limited }?.levelWords() ?: return export.summary?.plainLines().orEmpty()
     val plain = export.summary?.levelLine()
     val said = export.summary?.plainLines().orEmpty().map { if (it == plain) target else it }.let { if (target in it) it else it + target }
     // Tour 6, control seat Ac-2 (E1): the file's own number under its level, as Pro's report gives it (plain, no LUFS).
+    // V2-198: then why it is under its target, and what to do.
     val number = export.bilan?.lufs?.let { tr("Volume · %s", com.pocketstudio.model.LoudnessTargets.format(it)) } ?: return said
-    return said.flatMap { if (it == target) listOf(it, number) else listOf(it) }
+    return said.flatMap { if (it == target) listOfNotNull(it, number, export.bilan?.adviceLine()) else listOf(it) }
 }
 
 /** « C'est prêt » once the song is made and its share menu open: its file, and its copy in Musique when there is one. */

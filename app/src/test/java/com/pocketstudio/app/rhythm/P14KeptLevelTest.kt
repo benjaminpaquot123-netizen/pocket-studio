@@ -1,0 +1,90 @@
+package com.pocketstudio.app.rhythm
+
+import androidx.lifecycle.viewModelScope
+import com.pocketstudio.app.audio.Pcm
+import com.pocketstudio.model.PadSample
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.SoundLibrary
+import com.pocketstudio.model.SynthPatch
+import com.pocketstudio.model.track
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+/** P-14: another sound on a track keeps what the user set, and a sound played across the keys. */
+@RunWith(RobolectricTestRunner::class)
+class P14KeptLevelTest : P14Vm() {
+    private val RhythmViewModel.shown get() = project.value.track(selectedTrack.value)
+
+    /** The pad's sound on the keys, a sound with no note of its own when [ramp]. */
+    private fun RhythmViewModel.onTheKeys(name: String) {
+        var sample: PadSample? = null
+        viewModelScope.launch {
+            val (s, prepared) = withContext(Dispatchers.IO) { padSamples.add(Pcm(FloatArray(1000) { it / 1000f }, 1, 48_000), name) }
+            padSamples.register(prepared)
+            sample = s
+        }
+        waitUntil("the pad's sound") { sample != null }
+        session.edit { p -> p.copy(drums = p.drums.withSample(0, sample!!)) }
+        assertTrue(padToKeyboard())
+        waitUntil("« $name » never came on the keys") { shown.sampled.name == name && trackSoundBusy.value?.startsWith(NOT_FOUND) == true }
+    }
+
+    /**
+     * C18-rythme-392: « « Au hasard » ou un autre son, au synthé comme au clavier échantillonné, change le son mais
+     * garde le volume que j'ai réglé. »
+     */
+    @Test
+    fun anotherSynthSoundKeepsTheVolumeISet() {
+        val vm = open(Project())
+        vm.setSynthParam(SynthPatch.LEVEL, 0.37f)
+        val before = vm.shown.synth
+        vm.randomSynth()
+        assertNotEquals(before, vm.shown.synth)
+        assertEquals("« Au hasard »", 0.37f, vm.shown.synth.get(SynthPatch.LEVEL), 0.0001f)
+        val other = SoundLibrary.SYNTH[3]
+        vm.applySynthPreset(other.sound, name = other.name)
+        assertEquals("another sound", 0.37f, vm.shown.synth.get(SynthPatch.LEVEL), 0.0001f)
+        assertEquals("it is still that sound", other.sound.with(SynthPatch.LEVEL, 0.37f), vm.shown.synth)
+        assertEquals("and it is shown as chosen", other.name, SoundLibrary.synthShown(vm.shown.synth, emptyList()))
+    }
+
+    /** Control: a volume never touched, every sound comes with its own. */
+    @Test
+    fun aVolumeNeverSetIsTheSoundsOwn() {
+        val vm = open(Project())
+        SoundLibrary.SYNTH.forEach {
+            vm.applySynthPreset(it.sound, name = it.name)
+            assertEquals(it.name, it.sound, vm.shown.synth)
+        }
+    }
+
+    @Test
+    fun anotherSampledSoundKeepsTheVolumeISet() {
+        val vm = open(Project())
+        vm.onTheKeys("Un")
+        vm.editSampled("gain") { it.copy(gain = 0.4f) }
+        vm.onTheKeys("Deux")
+        assertEquals(0.4f, vm.shown.sampled.gain, 0.0001f)
+    }
+
+    /** V2-249: « La piste porte le nom de mon son enregistré. » (a name the user chose stays). */
+    @Test
+    fun theTrackTakesTheNameOfMySound() {
+        val vm = open(Project())
+        vm.onTheKeys("Ma voix")
+        assertEquals("Ma voix", vm.shown.name)
+        vm.renameTrack(0, "Mon refrain")
+        vm.onTheKeys("Autre")
+        assertEquals("Mon refrain", vm.shown.name)
+    }
+
+    private companion object { const val NOT_FOUND = "Note d'origine introuvable" }
+}

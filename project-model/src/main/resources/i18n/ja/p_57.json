@@ -1,6 +1,6 @@
 {
   "La prise qui attendait est annulée : retouche ● REC pour la relancer.": "待機中のテイクを取り消しました：もう一度始めるには ● REC をタップしてください。",
-  "Prise trop courte : aucune partie ajoutée, mais les notes jouées sont gardées (↶ les enlève).": "テイクが短すぎます：パートは追加されませんでしたが、弾いたノートは残っています（↶ で消せます）。",
+  "Prise trop courte : aucune partie ajoutée, mais les notes jouées sont gardées (↶ les enlève).": "テイクが短すぎます：パートは追加されませんでしたが、弾いたノートは残っています（↶で消せます）。",
   "Les pads live de ta prise n'ont pas pu être écrits dans « %s ».": "あなたのテイクのライブパッドを「%s」に書き込めませんでした。",
   "Dans « %s » : %s": "「%s」で：%s"
 }

@@ -118,4 +118,26 @@ class P57ReecouterPerfTest {
         openShare()
         assertTrue(there("perf_share_none") && !there("perf_share_listen"))
     }
+
+    /** Kept « à la suite » of two parts: it is the perf that is heard, not what comes before it. */
+    @Test
+    fun itIsHeardFromWhereItStarts() {
+        val vm = messageGone()
+        openShare()
+        compose.onNodeWithTag("perf_share_listen").performClick()
+        until("the song plays") { vm.transport.value.playing }
+        assertEquals("the part heard", 2, vm.sessionUi.value.songIndex)
+    }
+
+    /** Control: the song changed since: it is heard from its start. */
+    @Test
+    fun control_theSongChangedItIsHeardFromItsStart() {
+        val vm = messageGone()
+        vm.session.edit { p -> p.copy(song = p.song + com.pocketstudio.model.SongPart(0)) }
+        compose.waitForIdle()
+        openShare()
+        compose.onNodeWithTag("perf_share_listen").performClick()
+        until("the song plays") { vm.transport.value.playing }
+        assertEquals("the part heard", 0, vm.sessionUi.value.songIndex)
+    }
 }

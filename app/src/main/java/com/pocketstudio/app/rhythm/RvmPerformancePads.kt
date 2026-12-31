@@ -1,5 +1,6 @@
 package com.pocketstudio.app.rhythm
 
+import androidx.lifecycle.viewModelScope
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.RhythmViewModel.PadsWriting
 import com.pocketstudio.model.AudioClip
@@ -12,8 +13,10 @@ import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.withAudioTrack
 import com.pocketstudio.model.withPadsTrack
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 // Pads of a live take turned into a sound. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
@@ -53,10 +56,24 @@ internal fun RhythmViewModel.bouncePerformancePads(spans: List<com.pocketstudio.
         return tr("Les pistes audio sont toutes prises : les pads live de cette prise n'ont pas été gardés.")
     }
     val bpm = p.tempoBpm
-    val writing = PadsWriting(p.liveTake) { w -> writePads(w, spans, clips, start, end, songStart, bpm) }
+    val writing = PadsWriting(p.liveTake) { w -> afterBusy { writePads(w, spans, clips, start, end, songStart, bpm) } }
     padsWritings += writing
     writing.job = writing.write(writing)
     return null
+}
+
+/** S-20-5: [write] once the work already shown as under way is over: it would say « done » in its place. */
+private fun RhythmViewModel.afterBusy(write: () -> Job?): Job? {
+    if (_sampleTask.value !is SampleTask.Busy) return write()
+    return viewModelScope.launch {
+        sampleTask.first { it !is SampleTask.Busy }
+        val job = write()
+        try {
+            job?.join()
+        } finally {
+            job?.cancel()
+        }
+    }
 }
 
 internal fun RhythmViewModel.writePads(

@@ -552,10 +552,13 @@ internal fun PlusSpace(
                 // tighter padding) so that every row stands whole above the Guide's bar.
                 // Tour 8, R (guide2): the height of the rows of full tiles is measured, not guessed (58 + 36 × fontScale dp
                 // a row, where a title on two or three lines takes more: full tiles pushed under the Guide's bar).
+                // T18-11, V2-013: « Pendant un tuto, j'ouvre « Plus » : je vois « Aide », ou un signe qu'il y a une suite. » A tuto's
+                // card leaves half the page: the « ↓ n autres » chip and the fade here too, as on a tablet and on Accueil.
+                val hint = com.pocketstudio.ui.rememberScrollHint(listScroll)
                 val tileRows: @Composable (Boolean, Boolean) -> Unit = { small, probe ->
                     entries.chunked(perRow).forEach { row ->
                         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            row.forEach { e -> PlusTile(e, Modifier.weight(1f).fillMaxHeight(), small, probe) { pick(e) } }
+                            row.forEach { e -> PlusTile(e, Modifier.weight(1f).fillMaxHeight().then(if (probe) Modifier else Modifier.scrollHintItem(hint)), small, probe) { pick(e) } }
                             repeat(perRow - row.size) { Spacer(Modifier.weight(1f)) }
                         }
                     }
@@ -571,20 +574,26 @@ internal fun PlusSpace(
                     }.first().measure(androidx.compose.ui.unit.Constraints(maxWidth = (c.maxWidth - 2 * pad).coerceAtLeast(0))).height else 0
                     val compact = perRow > 1 && fullHeight > (roomHeight - 24.dp).roundToPx()
                     val main = subcompose("tiles") {
-                        Box(Modifier.fillMaxSize().testTag(if (perRow == 1) "plus_tiles_list" else if (compact) "plus_tiles_compact" else "plus_tiles_full").verticalScroll(listScroll).padding(12.dp)) {
-                            FoldColumn(fold = roomHeight - 12.dp, minHeight = roomHeight - 24.dp, gap = 6.dp) {
-                                if (leave != null) PlusLeaveRow(leave) else Spacer(Modifier.height(0.dp))
-                                // Tour 5, lot « moyens »: with big text (Taille 130 %, the phone's font at 200 %) three tiles a
-                                // row cut their titles (« Bibliothèque de sons »): two a row, then the list, as the room allows.
-                                if (perRow > 1) tileRows(compact, false) else entries.forEach { e -> PlusRow(e, selected = false) { pick(e) } }
+                        com.pocketstudio.ui.ScrollHintBox(hint, Modifier.fillMaxSize(), bottom = 4.dp) {
+                            Box(Modifier.fillMaxSize().testTag(if (perRow == 1) "plus_tiles_list" else if (compact) "plus_tiles_compact" else "plus_tiles_full").verticalScroll(hint.scroll).padding(12.dp)) {
+                                // The fold only counts when the rows do not all fit: the chip's strip is there then.
+                                FoldColumn(fold = roomHeight - 12.dp - PLUS_HINT_STRIP, below = roomHeight - 12.dp, minHeight = roomHeight - 24.dp, gap = 6.dp) {
+                                    if (leave != null) PlusLeaveRow(leave) else Spacer(Modifier.height(0.dp))
+                                    // Tour 5, lot « moyens »: with big text (Taille 130 %, the phone's font at 200 %) three tiles a
+                                    // row cut their titles (« Bibliothèque de sons »): two a row, then the list, as the room allows.
+                                    if (perRow > 1) tileRows(compact, false)
+                                    else entries.forEach { e -> Box(Modifier.scrollHintItem(hint)) { PlusRow(e, selected = false) { pick(e) } } }
+                                }
                             }
                         }
                     }.first().measure(c)
                     layout(main.width, main.height) { main.place(0, 0) }
                 } else {
-                    Column(Modifier.fillMaxSize().verticalScroll(listScroll).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        if (leave != null) PlusLeaveRow(leave)
-                        entries.forEach { e -> PlusRow(e, selected = false) { pick(e) } }
+                    com.pocketstudio.ui.ScrollHintBox(hint, Modifier.fillMaxSize(), bottom = 4.dp) {
+                        Column(Modifier.fillMaxSize().verticalScroll(hint.scroll).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            if (leave != null) PlusLeaveRow(leave)
+                            entries.forEach { e -> Box(Modifier.scrollHintItem(hint)) { PlusRow(e, selected = false) { pick(e) } } }
+                        }
                     }
                 }
             }
@@ -609,10 +618,11 @@ internal fun PlusSpace(
 /**
  * Tour 7, D3: the Plus page's column. Its first child (the way back) on top; the rows under it at the page's foot when all
  * fit in [minHeight] (where a thumb reaches them), else stacked [gap] apart, a row that would cross [fold] (the Guide's
- * bar, under the page) pushed to start below it: no tile stands half hidden.
+ * bar, under the page) pushed to start at [below]: no tile stands half hidden. V2-013: the fold is now the « ↓ n autres »
+ * strip's top, [below] still the page's own foot.
  */
 @Composable
-private fun FoldColumn(fold: androidx.compose.ui.unit.Dp, minHeight: androidx.compose.ui.unit.Dp, gap: androidx.compose.ui.unit.Dp, content: @Composable () -> Unit) {
+private fun FoldColumn(fold: androidx.compose.ui.unit.Dp, below: androidx.compose.ui.unit.Dp, minHeight: androidx.compose.ui.unit.Dp, gap: androidx.compose.ui.unit.Dp, content: @Composable () -> Unit) {
     androidx.compose.ui.layout.Layout(content) { ms, c ->
         val ps = ms.map { it.measure(c.copy(minHeight = 0, maxHeight = androidx.compose.ui.unit.Constraints.Infinity)) }
         val gapPx = gap.roundToPx()
@@ -630,7 +640,7 @@ private fun FoldColumn(fold: androidx.compose.ui.unit.Dp, minHeight: androidx.co
         } else {
             var y = head
             for (i in 1 until ps.size) {
-                if (y < foldPx && y + ps[i].height > foldPx) y = foldPx + gapPx
+                if (y < below.roundToPx() && y + ps[i].height > foldPx) y = below.roundToPx() + gapPx
                 ys[i] = y
                 y += ps[i].height + gapPx
             }
@@ -639,6 +649,9 @@ private fun FoldColumn(fold: androidx.compose.ui.unit.Dp, minHeight: androidx.co
         layout(c.maxWidth, end) { ps.forEachIndexed { i, p -> p.place(0, ys[i]) } }
     }
 }
+
+/** The « ↓ n autres » chip's strip under the Plus page (its 48 dp, 4 above, 4 under). */
+private val PLUS_HINT_STRIP = 56.dp
 
 private const val PLUS_TILES_PER_ROW = 3
 

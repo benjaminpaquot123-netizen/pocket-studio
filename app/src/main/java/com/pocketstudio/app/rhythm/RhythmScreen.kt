@@ -74,6 +74,7 @@ import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.relocation.bringIntoViewRequester
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.automirrored.filled.Redo
 import androidx.compose.material.icons.automirrored.filled.Undo
@@ -113,6 +114,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -335,6 +337,16 @@ fun RhythmScreen(
     if (kitSheet) KitSheet(kit, kits, actions.chooseKit, close = { kitSheet = false }, chosenId = remember(project) { chosenKitId(project) })
     // The steps' card brought into view on demand (the next-step card's "Voir la grille").
     val gridRequester = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    // V2-024: « Enregistrer › Les pads »: the pads whole on the screen, whatever the page was left scrolled to.
+    val padsRequester = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    var padsSize by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
+    // With the room of the fade above them: the top row stood under it, whole but dimmed.
+    val padsFade = with(androidx.compose.ui.platform.LocalDensity.current) { PADS_FADE.toPx() }
+    LaunchedEffect(PadsInView.asked) {
+        if (!PadsInView.take()) return@LaunchedEffect
+        val size = androidx.compose.runtime.snapshotFlow { padsSize }.first { it.height > 0 }
+        padsRequester.bringIntoView(androidx.compose.ui.geometry.Rect(0f, -padsFade, size.width.toFloat(), size.height.toFloat()))
+    }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val showGrid: () -> Unit = { scope.launch { gridRequester.bringIntoView() } }
     // Lot F22 (SONS-19): a pad played holds the grid's page (it turned with the playhead under the finger).
@@ -384,7 +396,9 @@ fun RhythmScreen(
         fadeTop = true,
         first = {
             header(showGrid)
-            PadGrid(project, transport.selectedPad, live, playPad, onHold = hold, kitBar = kitBar, fitHeight = fitPad)
+            Box(Modifier.onSizeChanged { padsSize = it }.bringIntoViewRequester(padsRequester)) {
+                PadGrid(project, transport.selectedPad, live, playPad, onHold = hold, kitBar = kitBar, fitHeight = fitPad)
+            }
             record?.invoke()
             GrooveCard(project, transport, actions, simple)
         },
@@ -395,7 +409,9 @@ fun RhythmScreen(
         // The phone keeps its order: the steps right under lower pads, the first row of cells on screen.
         phone = {
             header(showGrid)
-            PadGrid(project, transport.selectedPad, live, playPad, compact = true, onHold = hold, kitBar = phoneKitBar, fitHeight = fitPad ?: uprightPad)
+            Box(Modifier.onSizeChanged { padsSize = it }.bringIntoViewRequester(padsRequester)) {
+                PadGrid(project, transport.selectedPad, live, playPad, compact = true, onHold = hold, kitBar = phoneKitBar, fitHeight = fitPad ?: uprightPad)
+            }
             if (!recordBesideKit) record?.invoke()
             steps(cellMax, false)
             PadSoundCard(project, transport.selectedPad, padSound, actions, simple, settings = { sheetOf(transport.selectedPad) })
@@ -403,6 +419,23 @@ fun RhythmScreen(
         },
     )
     }
+}
+
+/** The page's fade at its top once scrolled (fadingTopEdge's height): the pads shown on demand stand clear of it. */
+private val PADS_FADE = 28.dp
+
+/** V2-024: « Enregistrer › Les pads » asks the page to show its pads whole; done once, as the page comes (or at once, already there). */
+internal object PadsInView {
+    var asked by androidx.compose.runtime.mutableIntStateOf(0)
+        private set
+    private var done = 0
+
+    fun ask() {
+        asked++
+    }
+
+    /** Whether the pads are still to show, answered once. */
+    fun take(): Boolean = (asked != done).also { done = asked }
 }
 
 /**

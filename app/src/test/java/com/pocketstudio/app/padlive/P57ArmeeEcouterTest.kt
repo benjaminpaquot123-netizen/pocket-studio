@@ -121,4 +121,27 @@ class P57ArmeeEcouterTest {
         assertEquals(null, vm.padLive.played.message.value)
         vm.padLive.challenge.close()
     }
+
+    /** The other « Écouter »: the last perf, from « Partager ma perf ». */
+    @Test
+    fun aPerfHeardAgainSaysTheTakeArmedIsOff() {
+        val vm = withHits()
+        vm.session.edit { p -> p.copy(song = List(2) { com.pocketstudio.model.SongPart(0) }) }
+        vm.togglePlay()
+        vm.togglePerformance()
+        compose.waitForIdle()
+        assertTrue("control: armed: ${vm.take.value}", vm.take.value is com.pocketstudio.app.live.TakeUi.Armed)
+        if (!there("padlive_share")) compose.onNodeWithTag("padlive_more").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("padlive_share").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("perf_share_listen").performClick()
+        compose.waitForIdle()
+        val now = vm.take.value
+        val said = vm.padLive.played.message.value.orEmpty()
+        vm.stop()
+        compose.waitForIdle()
+        assertTrue("control: no longer armed: $now", now !is com.pocketstudio.app.live.TakeUi.Armed)
+        assertTrue("not a word of the take: « $said »", "● REC" in said && "annulée" in said)
+    }
 }

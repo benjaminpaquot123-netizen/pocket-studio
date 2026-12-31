@@ -40,8 +40,6 @@ class CountWordsTest {
         "Le morceau a déjà %d parties : retires-en une pour en ajouter une autre." to "the parts' limit (SongPart.MAX_PARTS)",
         "Les %d parties sont déjà prises : vide-en une pour recommencer." to "the scenes' limit (Scene.MAX)",
         "Les %d parties sont déjà prises : plus de place pour une copie." to "the scenes' limit (Scene.MAX)",
-        "l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer." to "the scenes' limit (Scene.MAX)",
-        "l'énergie 2 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer." to "the scenes' limit (Scene.MAX)",
         "Le morceau est plein (%d parties) : la fin de la prise n'a pas été écrite." to "the parts' limit",
         "%d effets au maximum sur ce son : retires-en un pour en ajouter un autre." to "the inserts' limit",
         "%d réglages bougent déjà : retires-en un dans Mix pour en automatiser un autre." to "the lanes' limit",

@@ -86,7 +86,7 @@ Anciens tests changés, avec la phrase qui les remplace :
 
 ## Pas vert
 
-- `C18tN11AcidTest#leBoutonEntoureEcritLaLigneDemandee` : rouge dans la longue série (« AssertionError at C18tN11AcidTest.kt:167 »), vert rejoué seul avec les P10 sur les fichiers commités. Cause non trouvée ; pas comparé à la base ; il n'est pas dans la liste des instables connus.
+- `C18tN11AcidTest#leBoutonEntoureEcritLaLigneDemandee` : **instable, ne vient pas du lot.** Rouge une fois dans la longue série (ligne 167, « the step is ticked »). Mesures, base 76ee92958 contre lot : même série de 120 classes (toutes celles de la 303 et de C18T-N1x, trois à la fois), deux passages de chaque côté, 0 rouge ; la classe seule avec douze boucles qui occupent les quatre cœurs, trois passages de chaque côté, 0 rouge. Cause : le test attend 500 ms de temps virtuel, alors que le tuto vérifie l'étape sur `Dispatchers.Default`, en temps réel (`TutoController.kt:272`). Prouvé en occupant ce fil 3 s juste avant le toucher (essai non commité) : la même assertion tombe, à l'identique sur la base et sur le lot. Remède, hors du lot : attendre l'étape cochée (`await`, déjà dans la classe) au lieu d'un temps fixe.
 - **Les rouges n'ont pas été rejoués sur le parent de chaque vert.** Ils ont été vus sur 76ee92958 avec ces mêmes tests (ceux des fichiers de pistes étaient alors dans une seule classe, `P10StemFilesTest`). `CutZoomGestureTest` changé n'a jamais été vu rouge. Rien n'est déposé dans `rouges-constates/`, et aucune ligne « rouge constaté » n'est écrite.
 - La série des anciens tests des fichiers touchés (environ 160 classes) a été arrêtée en route pour rendre la main : son seul résultat est ses deux rouges ; les classes passées ne sont pas connues.
 

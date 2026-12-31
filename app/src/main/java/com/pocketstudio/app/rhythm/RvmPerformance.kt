@@ -302,10 +302,25 @@ internal fun RhythmViewModel.tickPerformanceBody() {
                 }
             }
             val bar = songBarOf(p, elapsed)
-            _take.value = ui.copy(seconds = (elapsed * 15.0 / p.tempoBpm).toInt(), bar = bar, warning = takeWarning(p, bar))
+            _take.value = ui.copy(seconds = takeSeconds(t.id, elapsed, p.tempoBpm), bar = bar, warning = takeWarning(p, bar))
         }
         else -> Unit
     }
+}
+
+/** C18-live-130: the clock of take [take]: [seconds] up to its step [step], each stretch at the tempo it was played at. */
+private class TakeClock(val take: String, var step: Int = 0, var seconds: Double = 0.0)
+
+/** Main thread only: one take runs at a time. */
+private var takeClockNow: TakeClock? = null
+
+private fun takeSeconds(take: String, elapsed: Int, bpm: Double): Int {
+    val c = takeClockNow?.takeIf { it.take == take } ?: TakeClock(take).also { takeClockNow = it }
+    if (elapsed > c.step) {
+        c.seconds += (elapsed - c.step) * 15.0 / bpm
+        c.step = elapsed
+    }
+    return (c.seconds + 1e-6).toInt()
 }
 
 /**

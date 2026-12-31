@@ -49,7 +49,8 @@ class P40NamesTest {
         for (n in listOf("Nuit.json", "Nuit: Zoulou", "Nuit (code 3) Zoulou", "Nuit : code 12 Zoulou", "Nuit, unexpected end of stream Zoulou")) {
             for (cause in listOf(
                 ": unexpected end of stream", ": Unexpected end of ZLIB input stream", " : code -12", " (code 14)", " (code 14 SQLITE_CANTOPEN)",
-                ": dlopen failed: cannot locate symbol", ": dlopen failed: library \"libexemple.so\" not found", ": error in opening zip file", ": Not in GZIP format",
+                ": dlopen failed: cannot locate symbol", ": dlopen failed: library \"libexemple.so\" not found", ": error in opening zip file", ": zip END header not found", ": unexpected EOF",
+                ": unknown error (code 14 SQLITE_CANTOPEN[14]): Could not open database", ": Not in GZIP format",
             )) {
                 val line = "java.io.IOException: /sdcard/Music/$n$cause"
                 assertEquals("java.io.IOException: <chemin>$cause", LogTail.forPublicIssue(line))
@@ -64,6 +65,12 @@ class P40NamesTest {
         for (label in listOf("Son illisible", "Aperçu illisible", "Son de pack illisible", "Téléchargement de")) {
             assertEquals("$label … : bad chunk fmt", LogTail.forPublicIssue("$label Nuit : Zoulou.wav : bad chunk fmt"))
         }
+        // A name that holds what looks like a cause: only what ends the line is one.
+        val names = listOf("Nuit : code 12 Zoulou.wav", "Nuit : échec Zoulou.wav", "Nuit : Not in GZIP format Zoulou", "Nuit : ENOENT Zoulou", "Nuit : IOException Zoulou", "Nuit : dlopen failed Zoulou")
+        val sent = names.flatMap { n -> listOf(": bad chunk fmt", ": code -12", ": /sdcard/a.wav: open failed: ENOENT (No such file or directory)").map { LogTail.forPublicIssue("Son illisible $n $it") } }
+        assertEquals(emptyList<String>(), sent.filter { "Zoulou" in it })
+        assertTrue(sent.toString(), sent.all { it.endsWith(": bad chunk fmt") || it.endsWith(": code -12") || it.endsWith(": ENOENT (No such file or directory)") || it.endsWith("open failed: ENOENT (No such file or directory)") })
+        assertEquals("Lu <chemin>", LogTail.redact("Lu /sdcard/Nuit: dlopen failed: Zoulou.wav"))
         assertEquals("Son illisible … : ENOENT", LogTail.forPublicIssue("Son illisible Nuit : Zoulou.wav : ENOENT"))
         assertEquals("java.io.IOException: son absent : …", LogTail.forPublicIssue("java.io.IOException: son absent : Nuit Zoulou.wav"))
     }

@@ -8,7 +8,7 @@ fichiers: app/src/benTest/java/com/pocketstudio/bentest/RecetteReprise.kt app/sr
 controle: rep-tuto-7-2/a | code testé: 0a0ae6b56707b4141266d2cb89b91d6abb52aa0a | bloqués: 0 | graves neufs: 0
 controle: rep-tuto-7-2/b | code testé: 0a0ae6b56707b4141266d2cb89b91d6abb52aa0a | bloqués: 0 | graves neufs: 0
 
-« graves neufs: 0 » veut dire : aucun grave apporté par le lot. Le banc classe grave un défaut au-delà de 3 gestes (`fuse-reports.py:242`), et le siège a en a deux :
+« graves neufs: 0 » veut dire : aucun grave apporté par le lot. Le banc classe grave un défaut au-delà de 3 gestes (`fuse-reports.py:242`, `GABARIT-FICHES-V3.md:105`). Le siège a en a deux au-delà de 3 gestes, dont un seul que la fusion du banc garde grave (202) :
 
 - écran 202, baisser les Accords de 2 dB, 6 gestes, revu par le testeur : **grave pour le banc**. Le lot ne change ni la console ni ses curseurs (`git diff 9a8678bd63 HEAD` : dans `mixer/`, seulement `AutomationCard.kt`).
 - écran 230, « Y aller » n'amène pas au graphique, 7 gestes, « revu: non » : moyen au plus pour le banc (`gravity_of`). Le lot ne change pas `doIt` ; il n'a réparé que le bouton « Aller dans la partie », pas « Y aller ».
@@ -114,6 +114,8 @@ Joué sur 6bcf5a84b :
 ## Pré-vol
 
 Trois refus, dus aux seules bases pas encore entrées (la branche est comparée à l'intégration 63c012a) : décisions d'autres lots, fichiers hors de la liste « fichiers: », `engine/` sans « mesure avant: ». Depuis la fusion des deux bases (9a8678bd63), ce lot ne touche ni `engine/` ni `docs/decisions/`, et aucun fichier hors de sa liste (`git diff --name-only 9a8678bd63`).
+
+Après la relecture, le pré-vol refuse aussi huit preuves de rouge sans ligne « rouge constaté » : 10e2372b0, 52fa2cbc9, 99ee52131, 9d789d8e3, bbcaba599, d2950c551, da1fa0e71, f67513a8e. Les huit viennent des deux bases (toutes ancêtres de 9a8678bd63 ; le lot n'ajoute aucun fichier dans `rouges-constates/`). Le relecteur de ce lot ne les a pas rejouées, il ne peut donc pas les dire constatées : elles tombent quand les bases entrent.
 
 ## Clés orphelines
 

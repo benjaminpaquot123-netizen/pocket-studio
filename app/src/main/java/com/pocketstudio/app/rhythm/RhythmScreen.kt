@@ -861,6 +861,7 @@ private fun StepGrid(
     val tutoActive = com.pocketstudio.app.tuto.TutoHints.active
     LaunchedEffect(tutoActive) { if (tutoActive) follow = false }
     // 0 hits, 1 rolls, 2 pan, 3 pitch.
+    val folds = com.pocketstudio.ui.LocalFoldStore.current
     var tool by rememberSaveable { mutableIntStateOf(0) }
     var picked by rememberSaveable { mutableIntStateOf(-1) }
     // The bar shown when it was picked: its sliders leave with that bar (C18T-63).
@@ -1030,7 +1031,12 @@ private fun StepGrid(
                 )
             } },
             chip = {
-                FilterChip(selected = allPads, onClick = { allPads = !allPads; toTop = allPads && !tutoActive }, label = { Text(tr("Tous les pads"), maxLines = 1, softWrap = false) }, colors = chipColors,
+                FilterChip(selected = allPads, onClick = {
+                    allPads = !allPads
+                    toTop = allPads && !tutoActive
+                    // V2-018: the grid asked for shows, though the card was folded.
+                    folds.setFolded("Pas", false)
+                }, label = { Text(tr("Tous les pads"), maxLines = 1, softWrap = false) }, colors = chipColors,
                     modifier = Modifier.testTag("all_pads"))
             },
         )

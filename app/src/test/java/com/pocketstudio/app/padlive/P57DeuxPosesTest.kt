@@ -167,4 +167,18 @@ class P57DeuxPosesTest {
         assertNotNull("not offered", KeptPerf.follow(vm.projectId, vm.take.value, vm.project.value.song))
         KeptPerf.forget(vm.projectId)
     }
+
+    /** The pad filled while the take is written: what was put there stays, the take goes to another one. */
+    @Test
+    fun aPadFilledMeanwhileIsNotCovered() {
+        val vm = open(id)
+        record(vm)
+        val pad = vm.padLive.played.emptyPad()!!
+        whileThePhoneIsBusy(vm) {
+            assertTrue(vm.padLive.played.placeOnPad())
+            vm.session.edit { p -> p.copy(live = p.live.withAt(pad, com.pocketstudio.model.LiveClip("mine.wav", "À moi", 4))) }
+        }
+        waitFor("the take on a pad") { onAPad(vm) > 0 }
+        assertEquals("what I put there", "À moi", vm.project.value.live.at(pad)?.name)
+    }
 }

@@ -256,7 +256,7 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                             searchMore = { q -> PackOffers(q, ui, actions, arrived) { asked[it] = q } },
                             searchLate = asked.toMap(), morePacks = ui.packs.toDownload.isNotEmpty(),
                             searchAsked = searchAsked, searchKey = "library", searchTurn = searchTurn,
-                            favoritesElsewhere = elsewhere, backToFolders = true,
+                            favoritesElsewhere = elsewhere, folded = folds.isFolded(SOUNDS_FOLD), backToFolders = true,
                             kindOf = { o -> soundKind(o.ref, ui.mine) },
                             pieces = ui.pieces,
                         ),

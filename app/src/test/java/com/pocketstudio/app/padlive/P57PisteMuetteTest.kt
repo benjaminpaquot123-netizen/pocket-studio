@@ -91,4 +91,20 @@ class P57PisteMuetteTest : P57PadBench() {
         val kept = vm.project.value.audioTracks.last().otherTakes.any { it.name == "Prise 6" }
         assertTrue("gone without a word: $said", kept || said.any { "Prise 6" in it && "oubliée" in it })
     }
+
+    /** The same, the project closed before the pads were written: said on the next opening. */
+    @Test
+    fun anOldTakePushedOutAtCloseIsSaid() {
+        val vm = ready()
+        full(vm, others = 8)
+        begin(vm)
+        touch(vm, 17, 0)
+        end(vm)
+        close()
+        val again = open()
+        settle { again.project.value.liveTake.isNotEmpty() }
+        val kept = again.project.value.audioTracks.last().otherTakes.any { it.name == "Prise 7" }
+        val said = again.notice.value.orEmpty()
+        assertTrue("gone without a word: « $said »", kept || ("Prise 7" in said && "oubliée" in said))
+    }
 }

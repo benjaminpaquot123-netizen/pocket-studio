@@ -1,5 +1,6 @@
 package com.pocketstudio.app.rhythm
 
+import com.pocketstudio.model.AudioClip
 import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.AutomationLane
@@ -9,6 +10,7 @@ import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.audioPlays
 import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.partView
+import com.pocketstudio.model.sceneSteps
 import com.pocketstudio.model.songBars
 import com.pocketstudio.model.songCurvesAt
 import com.pocketstudio.model.takeWhole
@@ -66,7 +68,19 @@ internal fun stripSounds(p: Project, song: Boolean): List<Pair<Pair<String, Int>
     } + p.audioTracks.map { t ->
         named(t.name, "audio${t.id + 1}") to AudioTrack.mixerChannel(t.id) to
             // C18-rythme-210: heard there, as the engine plays it: a take belongs to its scene, or to the song.
-            (t.clip != null && if (inSong) p.song.any { p.audioPlays(t.id, it) } else p.audioPlays(t.id, null))
+            (t.clip?.let { heardAt(p, t.id, it, inSong) } == true)
+    }
+}
+
+/** Audio track [id]'s [clip] gives a sound: turned up, in a part that plays it, and begun before the end (S-72-3). */
+private fun heardAt(p: Project, id: Int, clip: AudioClip, inSong: Boolean): Boolean {
+    if (clip.gain <= 0f) return false
+    if (!inSong) return p.audioPlays(id, null) && clip.start < p.sceneSteps(p.scene)
+    if (clip.song) return p.song.any { p.audioPlays(id, it) } && clip.start < p.song.sumOf { p.partSteps(it) }
+    val key = SongPart.audio(id)
+    return p.song.any { part ->
+        val round = maxOf(p.sceneSteps(part.scene), p.sceneSteps(part.sceneFor(key)))
+        p.audioPlays(id, part) && clip.start < if (part.fromBars(key) > 0) round else minOf(round, p.partSteps(part))
     }
 }
 
@@ -76,9 +90,12 @@ private const val FIRST_TRACK_DEFAULT = "Synthé"
 /** The labels of the files that are no track's (the returns, the Live page's sounds, the remix's stems). */
 private val RESERVED_STEM_LABELS: Set<String> get() = setOf("morceau", "boucle", "reverbe", "echo", LIVE_FX_STEM_LABEL, REMIX_CELLS_LABEL) + REMIX_STEM_LABELS.values
 
+/** What parts two words of a file name: no letter, sign or digit, an emoji's invisible pieces (its keycap « 1️⃣ » too), a joiner that joins no letters. */
+private val WORD_BREAK = Regex("([^\\p{L}\\p{M}\\p{N}\\u200C\\u200D]|[\\uFE00-\\uFE0F\\u20E3]|(?<![\\p{L}\\p{M}&&[^\\uFE00-\\uFE0F\\u20E3]])[\\u200C\\u200D]|(?<=\\p{L})[\\u200C\\u200D](?!\\p{L}))+")
+
 /** A track's name as a file word: as shown, lower case, letters (accented too, with their signs: « हिंदी », but not an emoji's invisible one) and digits, joined by « - ». */
 internal fun trackFileWord(name: String): String =
-    com.pocketstudio.model.DefaultNames.shown(name).lowercase().replace(Regex("([^\\p{L}\\p{M}\\p{N}]|[\\uFE00-\\uFE0F])+"), "-").trim('-').takeWhole(24).trimEnd('-')
+    com.pocketstudio.model.DefaultNames.shown(name).lowercase().replace(WORD_BREAK, "-").trim('-').takeWhole(24).trimEnd('-')
 
 /**
  * Audit ultra round 3 (n° 12): a remix stem's render in [stemExports], as a channel of its own:
@@ -142,6 +159,8 @@ internal fun stemSkips(p: Project, song: Boolean, names: Map<Int, String>): List
     val made = files.toSet()
     // C18-rythme-228: a frozen track is in the files, under its audio track: neither empty nor missing.
     val frozen = if (song && p.song.isNotEmpty()) com.pocketstudio.model.Freeze.frozenIds(p).map { InstrumentTrack.mixerChannel(it) }.toSet() else emptySet()
+    // S-72-4: a frozen sound no part plays is turned off, never empty; in a loop its track itself is in the files.
+    val frozenOff = p.audioTracks.filter { it.frozenFrom != null && it.clip != null }.map { AudioTrack.mixerChannel(it.id) }.toSet()
     val strips = stripSounds(p, song).filter { it.first.second in names && it.first.second !in frozen }
     val skipped = strips.flatMap { (stem, sounds) ->
         val ch = stem.second
@@ -154,7 +173,8 @@ internal fun stemSkips(p: Project, song: Boolean, names: Map<Int, String>): List
             ch in made -> emptyList()
             // An empty remix strip (no song in the project) is no track of the user's.
             ch == com.pocketstudio.model.Remix.STRIP && !sounds -> emptyList()
-            muted && sounds -> listOf(com.pocketstudio.model.i18n.tr("%s (coupée)", name))
+            ch in frozenOff && !(song && p.song.isNotEmpty()) -> emptyList()
+            muted && sounds || ch in frozenOff -> listOf(com.pocketstudio.model.i18n.tr("%s (coupée)", name))
             else -> listOf(com.pocketstudio.model.i18n.tr("%s (vide)", name))
         }
     }

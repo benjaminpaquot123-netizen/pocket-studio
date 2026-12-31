@@ -35,6 +35,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.layout.onSizeChanged
@@ -99,6 +101,13 @@ internal fun pieceIndexAt(pieces: List<CutPiece>, frame: Long): Int {
     return -1
 }
 
+/**
+ * S-46-3: a finger that went up or down first is the page's (C18-remix-169), when there is a page to move: true once the
+ * page took this event of finger [id] (told in its last pass), false while nobody wants it.
+ */
+private suspend fun AwaitPointerEventScope.pageTook(id: PointerId): Boolean =
+    awaitPointerEvent(PointerEventPass.Final).changes.firstOrNull { it.id == id }?.isConsumed ?: true
+
 /** The whole stem, small, the part shown framed: a touch or a slide brings that part of the song into view. */
 @Composable
 internal fun CutOverview(model: CutModel, view: StemBoardView, levels: BoardPeaks, modifier: Modifier) {
@@ -120,18 +129,22 @@ internal fun CutOverview(model: CutModel, view: StemBoardView, levels: BoardPeak
                     }
                     // C18-remix-169: a finger going up or down moves the page, not the song: it is told from its first steps.
                     var sliding = false
+                    var upright = false
                     while (true) {
                         val e = awaitPointerEvent()
                         val c = e.changes.firstOrNull { it.id == down.id } ?: break
                         if (!c.pressed) {
-                            if (!sliding && !c.isConsumed) center(down.position.x)
+                            if (!sliding && !upright && !c.isConsumed) center(down.position.x)
                             break
                         }
                         if (c.isConsumed) break
                         if (!sliding) {
                             val went = c.position - down.position
                             if (went.getDistance() <= viewConfiguration.touchSlop) continue
-                            if (abs(went.y) > abs(went.x)) break
+                            // Upright: the page's; where no page moves, a slanted slide is the song's all the same.
+                            upright = upright || abs(went.y) > abs(went.x)
+                            if (upright && pageTook(down.id)) break
+                            if (upright && abs(went.x) <= viewConfiguration.touchSlop) continue
                             sliding = true
                         }
                         if (c.positionChanged()) center(c.position.x)
@@ -217,6 +230,7 @@ internal fun CutZoom(
                         val grabbing = model.beginMove(view.frameAt(down.position.x), grab)
                         if (grabbing) onTouched()
                         var moved = false
+                        var upright = false
                         var lastX = down.position.x
                         val edgeZone = EDGE_ZONE.toPx()
                         val edgeStep = EDGE_STEP.toPx()
@@ -248,16 +262,25 @@ internal fun CutZoom(
                                     return@awaitEachGesture
                                 }
                                 val c = e.changes.firstOrNull { it.id == down.id } ?: return@awaitEachGesture
-                                if (!c.pressed) break
+                                if (!c.pressed) {
+                                    // A stroke up or down nobody took is no touch either.
+                                    if (upright && !moved) {
+                                        model.cancelMove()
+                                        return@awaitEachGesture
+                                    }
+                                    break
+                                }
                                 if (!moved) {
                                     val went = c.position - down.position
                                     if (went.getDistance() > slop) {
                                         // C18-remix-169: a finger going up or down is the page's, on a line too.
-                                        if (abs(went.y) > abs(went.x)) {
+                                        upright = upright || abs(went.y) > abs(went.x)
+                                        if (upright && pageTook(down.id)) {
                                             model.cancelMove()
                                             return@awaitEachGesture
                                         }
-                                        moved = true
+                                        // S-46-3: where no page moves, a slanted stroke is taken as a flat one.
+                                        moved = !upright || abs(went.x) > slop
                                     }
                                 }
                                 if (moved) {
@@ -280,17 +303,11 @@ internal fun CutZoom(
                             onTouched()
                             val at = view.frameAt(down.position.x)
                             // A touch on a piece's number (the band on top of the curve) ticks it or unticks it and leaves
-                            // the play head (round 3, zone 1, n° 9). A touch on the curve's body places the play head and,
-                            // since tour 6 (control Ba-2, A7), also chooses the piece under it; « Enlever » takes it like
-                            // any other piece shown ticked (C18-remix-107, CutModel.remove). Near a line too, the number wins
+                            // the play head (round 3, zone 1, n° 9). A touch on the curve's body places the play head and
+                            // ticks nothing (V1-158, C18-remix-107). Near a line too, the number wins
                             // over the line it is beside (C18-remix-156); « Un bout » has no numbers.
                             val onNumber = (!grabbing || !model.single) && down.position.y < PIECE_NUMBER_ZONE.toPx()
-                            // Tour 6, control Ba-2 (A7, a left thumb that cannot reach the numbers on top): a touch on a
-                            // piece's body places the play head AND chooses that piece (never unticks it).
-                            if (!onNumber || !model.touchPiece(at)) {
-                                model.cursor = at
-                                if (!grabbing) model.choosePieceAt(at)
-                            }
+                            if (!onNumber || !model.touchPiece(at)) model.cursor = at
                         }
                     }
                 }

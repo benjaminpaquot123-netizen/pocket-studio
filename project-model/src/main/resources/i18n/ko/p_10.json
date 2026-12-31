@@ -1,1 +1,5 @@
-{}
+{
+  "Pad Live a 4 pages de 16 pads, A à D : touche une lettre pour changer de page. Le bouton au nom du style (▾) remplit la page affichée avec les sons d'un autre style. Juste après, « Annuler » apparaît sous les pads quelques secondes et remet la page comme avant. L'étoile « Défi » lance un défi.": "Pad Live에는 A부터 D까지 16패드짜리 페이지가 4개 있어요. 글자를 터치해 페이지를 바꾸세요. 스타일 이름이 적힌 버튼(▾)은 보이는 페이지를 다른 스타일의 소리로 채워요. 바로 뒤에 패드 아래에 “취소”가 몇 초 동안 나타나 페이지를 되돌려요. “도전” 별은 도전을 시작해요.",
+  "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "Live에서 REC는 연주한 모든 것(칸, 패드, 이펙트, 노트)을 녹음해요. 멈추면 테이크가 곡이 돼요: 새 버전으로, 또는 뒤에 추가해서. “취소”로 한 번에 되돌리고, 이전 곡은 “버전”에 남아요.",
+  "Le kit est sur ton téléphone. Ses sons remplaceront ceux de tes pads (« Annuler » les remet).": "킷이 휴대폰에 있어요. 킷의 사운드가 패드의 사운드를 대신해요 (“취소”로 되돌릴 수 있어요)."
+}

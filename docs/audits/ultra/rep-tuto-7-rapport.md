@@ -8,6 +8,13 @@ fichiers: app/src/benTest/java/com/pocketstudio/bentest/RecetteReprise.kt app/sr
 controle: rep-tuto-7-2/a | code testé: 0a0ae6b56707b4141266d2cb89b91d6abb52aa0a | bloqués: 0 | graves neufs: 0
 controle: rep-tuto-7-2/b | code testé: 0a0ae6b56707b4141266d2cb89b91d6abb52aa0a | bloqués: 0 | graves neufs: 0
 
+« graves neufs: 0 » veut dire : aucun grave apporté par le lot. Le banc classe grave un défaut au-delà de 3 gestes (`fuse-reports.py:242`), et le siège a en a deux :
+
+- écran 202, baisser les Accords de 2 dB, 6 gestes, revu par le testeur : **grave pour le banc**. Le lot ne change ni la console ni ses curseurs (`git diff 9a8678bd63 HEAD` : dans `mixer/`, seulement `AutomationCard.kt`).
+- écran 230, « Y aller » n'amène pas au graphique, 7 gestes, « revu: non » : moyen au plus pour le banc (`gravity_of`). Le lot ne change pas `doIt` ; il n'a réparé que le bouton « Aller dans la partie », pas « Y aller ».
+
+Les deux sont donc dits anciens par lecture du code ; **aucun n'a été rejoué sur la base**. Le tri revient au chef.
+
 Siège a : téléphone couché 1200×540, tuto Techno, 16 chapitres sur 16, « Bravo » (écran 251). Siège b : téléphone debout, tuto Boom bap, 14 chapitres sur 14, « Bravo » (écran 155). Un sous-agent neuf par siège, en français, à 100 %, mode Pro. Les deux premiers sièges (`rep-tuto-7/a` et `/b`, sur e5ced224b, 16 et 14 chapitres, « Bravo » aussi) ont été rejoués parce que le code a changé après eux (RT6-7b).
 
 Ce que les sièges ont vu de chaque point du lot :
@@ -24,7 +31,7 @@ Ce que les sièges ont vu de chaque point du lot :
 
 ## Défauts
 
-Tout est « tenté ».
+Tout est « tenté ». « corrige: » est le mot du format, pas un constat : le siège a dit RT6-4 et RT6-5 « encore là » (tableau ci-dessus), et RT6-6 n'est tenté que par les boutons de besoin.
 
 corrige: RT6-1 | gravité: moyen
 corrige: RT6-2 | gravité: moyen
@@ -132,3 +139,10 @@ Aucun texte neuf ni retiré par ce lot ; `:project-model:test` est vert en entie
   - b, 134 : après le Kick, la ligne repliée ne dit pas qu'il reste la Caisse : 2 gestes. b, 52 : rien ne dit quels coups de caisse restent à décaler. b, 22 : le panneau se déplie seul sur la grille : 1 geste.
   - b, 104 : « Bravo » affiché pour un exemple passé. b, 128 : la feuille descend à la réussite, le curseur est coupé. b, 147 : « Auto (style) » dans la consigne, « Auto (Boom bap) » sur le bouton. b, 72-81 : la consigne de la basse décrit plus que ce que l'étape demande.
 - Vu par les premiers sièges seulement : a, 92, la pompe annoncée « déjà posée » sur la Basse n'y est pas ; a, 88 et 124, la ligne repliée répète un bouton dépassé ou finit par « … » avant le but ; b, 80, replié, le tuto redemande « Copier » déjà fait ; b, 146, le curseur entouré de la Mélodie est hors de l'écran : 1 geste.
+- Vus par les sièges, oubliés dans une première version de ce rapport : premier a, geste 10, « Fa » (la tonique) coupé au bas, 2 gestes ; premier a, 72 à 99, hésitation sur la pompe, 5 gestes en tout ; nouveau b, « Garde-le léger » ne dit pas quel réglage, l'effet arrive avec un Mélange à 100 % et l'étape est réussie ainsi ; œil neuf q9, a 251, le bas de « cette partie » et « le morceau » rogné par le panneau, et b 155, la ligne LUFS coupée par le haut du panneau.
+- Trouvés par la relecture neuve, à la lecture, pas réparés (le code est figé) :
+  - Moyen, `ui/AppSpaces.kt:581` : sur une page « + » très basse, la pastille « ↓ n autres » disparaît, tuto ou pas ; à 200 %, le seuil est de 400 dp, donc tout téléphone couché. Si une rangée finit pile au bord, rien ne dit qu'il y a une suite (exigence V2-013). Effet du lot (RT6-1).
+  - Mineur, `ui/AppRootTutoLine.kt:187` : ouvrir « + » peut replier « Bravo », l'écran de fin ou une démo. Effet du lot.
+  - Mineur, `ui/AppRootTutoState.kt:203` : défiler ne repousse pas le délai de 0,7 s, la page peut bouger pendant qu'on défile. Effet du lot (RT6-7b).
+  - Mineur, `tuto/TutoPanel.kt:3311` : la note passe avant la consigne debout aussi, et aux étapes d'envoi et d'automation. Effet du lot (RT6-5).
+  - Mineur, `ui/AppRootTabAudio.kt:124` et `ui/AppSpaces.kt:149` : en très grandes lettres debout, les lettres des barres Audio et pistes sont plafonnées à 1,6 hors du tuto aussi. Effet du lot.

@@ -1,0 +1,199 @@
+package com.pocketstudio.app.remix
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.TouchInjectionScope
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import com.pocketstudio.app.remix.BoardTestKit.wholeBox
+import com.pocketstudio.ui.PocketStudioTheme
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** Lot P-49: « Tableau des pistes »: the page slides from the ruler, a gesture taken away changes nothing, a message hides no action. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w411dp-h640dp-xxhdpi")
+class P49BoardTest {
+    @get:Rule val compose = createComposeRule()
+    @get:Rule val tmp = TemporaryFolder()
+
+    private val beat = 24_000L
+    private val view = StemBoardView(BoardTestKit.FRAMES)
+
+    private fun show(height: Int, actions: StemBoardActions = BoardTestKit.Actions(), width: Int = 411, scale: Float = 1f, setId: String = "song", onDrums: (() -> Unit)? = null) {
+        compose.setContent {
+            val d = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(d.density, scale)) {
+                PocketStudioTheme {
+                    Box(Modifier.size(width.dp, height.dp).testTag("frame")) {
+                        StemBoard(BoardTestKit.ui(setId), actions, onClose = {}, view = view, onCut = {}, onDrums = onDrums)
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    private fun choose(from: Int, to: Int) {
+        compose.runOnIdle { view.select(3, from * beat, to * beat) }
+        compose.waitForIdle()
+    }
+
+    private fun chosen() = Triple(view.selStem, view.selStart / beat, view.selEnd / beat)
+
+    /** The node that scrolls the page holding [tag]. */
+    private fun page(tag: String): SemanticsNode {
+        var n: SemanticsNode? = compose.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode()
+        while (n != null) {
+            if (n.config.getOrElseNullable(SemanticsProperties.VerticalScrollAxisRange) { null } != null) return n
+            n = n.parent
+        }
+        error("nothing scrolls around $tag")
+    }
+
+    private fun touch(tag: String, block: TouchInjectionScope.() -> Unit) {
+        compose.onNodeWithTag(tag).performTouchInput(block)
+        compose.waitForIdle()
+    }
+
+    // --- S-42-6 ----------------------------------------------------------------------------------
+
+    // --- S-42-7 ----------------------------------------------------------------------------------
+
+    @Test
+    fun aStillFingerTakenAwayByThePhoneKeepsTheStretch() {
+        show(640)
+        choose(20, 70)
+        touch("board_track_1") { down(center); cancel() }
+        assertEquals("the stretch chosen (stem, first beat, end beat)", Triple(3, 20L, 70L), chosen())
+    }
+
+    @Test
+    fun aSlideTakenAwayByThePhoneKeepsTheStretch() {
+        show(640)
+        choose(20, 70)
+        touch("board_track_1") {
+            down(center)
+            repeat(4) { moveBy(Offset(30.dp.toPx(), 0f)) }
+            cancel()
+        }
+        assertEquals(Triple(3, 20L, 70L), chosen())
+    }
+
+    @Test
+    fun aHandleTakenAwayByThePhoneKeepsTheStretch() {
+        show(640)
+        choose(20, 70)
+        touch("board_track_3") {
+            down(Offset(view.x(70 * beat), centerY))
+            repeat(4) { moveBy(Offset(-20.dp.toPx(), 0f)) }
+            cancel()
+        }
+        assertEquals(Triple(3, 20L, 70L), chosen())
+    }
+
+    /** Nothing was chosen: nothing is after it either. */
+    @Test
+    fun aSlideTakenAwayWithNothingChosenChoosesNothing() {
+        show(640)
+        touch("board_track_1") {
+            down(center)
+            repeat(4) { moveBy(Offset(30.dp.toPx(), 0f)) }
+            cancel()
+        }
+        assertEquals(null, compose.runOnIdle { view.selection("song") })
+    }
+
+    @Test
+    fun controlAFingerLiftedStillWorks() {
+        show(640)
+        choose(20, 70)
+        touch("board_track_1") {
+            down(center)
+            repeat(4) { moveBy(Offset(30.dp.toPx(), 0f)) }
+            up()
+        }
+        assertEquals("the slide chose on its own track", 1, view.selStem)
+        touch("board_track_2") { down(center); up() }
+        assertEquals("a touch elsewhere lets go", null, compose.runOnIdle { view.selection("song") })
+    }
+
+    // --- S-42-8 ----------------------------------------------------------------------------------
+
+    private fun mute(host: WorkshopTestKit.RouterHost, stem: Int, on: Boolean) {
+        val r = host.p.remix
+        val stems = List(maxOf(r.stems.size, 4)) { r.stems.getOrNull(it) ?: com.pocketstudio.model.StemMix() }
+        host.p = host.p.copy(remix = r.copy(stems = stems.mapIndexed { i, s -> if (i == stem) s.copy(mute = on) else s }))
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+    }
+
+    // --- S-46-5 ----------------------------------------------------------------------------------
+
+    private val long = "« Voix 1 » est sur une nouvelle piste audio, à la mesure 5, au début de « Refrain »."
+
+    /** The page slid by hand from one end to the other: each action is whole, clear of the message, somewhere. */
+    private fun reachable(width: Int, height: Int, scale: Float) {
+        val actions = BoardTestKit.Actions()
+        show(height, actions, width, scale)
+        choose(4, 40)
+        compose.runOnIdle { actions.state.value = StemBoardState(message = long, placed = 2) }
+        compose.waitForIdle()
+        val tags = listOf(
+            "board_play", "board_fade_small", "board_fade_medium", "board_fade_none", "board_to_pad", "board_to_track", "board_to_live",
+            "board_to_pad_pick", "board_to_instrument", "board_chop", "board_cut",
+        ).filter { compose.onAllNodesWithTag(it, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        assertTrue("the card's actions are there: $tags", tags.size >= 9)
+        val left = tags.toMutableSet()
+        val range = page("board_to_pad").config[SemanticsProperties.VerticalScrollAxisRange]
+        val frame = compose.onNodeWithTag("frame").wholeBox()
+        val step = 16 * compose.density.density
+        compose.runOnIdle { page("board_to_pad").config[SemanticsActions.ScrollBy].action!!(0f, -100_000f) }
+        compose.waitForIdle()
+        var last = -1f
+        while (left.isNotEmpty()) {
+            val answer = compose.onNodeWithTag("board_answer").wholeBox()
+            val chip = compose.onAllNodesWithTag("scroll_hint", useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()?.boundsInRoot ?: Rect.Zero
+            left.removeAll { tag ->
+                val b = compose.onNodeWithTag(tag, useUnmergedTree = true).wholeBox()
+                b.top >= frame.top - 0.5f && b.bottom <= frame.bottom + 0.5f && !b.overlaps(answer) && !b.overlaps(chip)
+            }
+            if (range.value() == last) break
+            last = range.value()
+            compose.runOnIdle { page("board_to_pad").config[SemanticsActions.ScrollBy].action!!(0f, step) }
+            compose.waitForIdle()
+        }
+        assertEquals("under the message wherever the page is slid, until « OK »", emptySet<String>(), left)
+    }
+
+    // --- S-49-2 ----------------------------------------------------------------------------------
+
+    // --- S-planche-2 -----------------------------------------------------------------------------
+
+}

@@ -77,6 +77,7 @@ internal fun RhythmViewModel.removeTrackBody(id: Int) {
     if (track == id) selectTrack(project.value.listedBeside(id))
     forgetPlayedOn(id)
     session.edit { it.removeTrack(id) }
+    keptLevels -= id
     trackLives.removed(TrackLives.instrument(id))
     pushTracks()
     pushAudio()  // C18-rythme-367: its frozen sound goes too
@@ -97,6 +98,7 @@ internal fun RhythmViewModel.removeFirstTrackBody() {
     val name = project.value.track(0).name
     forgetPlayedOn(0)
     session.edit { it.removeFirstTrack() }
+    keptLevels -= 0
     trackLives.removed(TrackLives.instrument(0))
     // Another track to show the synth screen with, when there is one.
     project.value.tracks.firstOrNull()?.let { if (track == 0) selectTrack(it.id) }

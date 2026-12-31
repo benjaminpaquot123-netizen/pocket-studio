@@ -824,8 +824,6 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun keptAcidName(): String? = keptAcidNameBody()
 
-    /** C18-rythme-392: track id → the volume a kept sound came with there, and the one before it ([withOwnLevel]). */
-    internal val keptLevels = HashMap<Int, Pair<Float, Float>>()
     fun keepSynthSound(id: Int = track, name: String? = null) { keepSynthSoundBody(id, name) }
 
     fun keepPlaitsSound(id: Int = track, name: String? = null) { keepPlaitsSoundBody(id, name) }
@@ -853,6 +851,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         set.add(sound)
         while (set.size > TUNED_KEPT) set.remove(set.first())
     }
+    /** C18-rythme-392: track id → each volume a kept sound came with there, and the volume before it ([withOwnLevel]). */
+    internal val keptLevels = HashMap<Int, HashMap<Float, Float>>()
     fun dismissKeptAsk() { dismissKeptAskBody() }
 
     /** COQUILLE-6, DIALOG-90: a name typed for a kept sound that another one has: « Remplacer » offered, the name kept. */

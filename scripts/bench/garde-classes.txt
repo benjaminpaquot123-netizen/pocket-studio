@@ -42,3 +42,4 @@ com.pocketstudio.app.acid.Tour11SAcidHeaderTest
 *.RepTuto7AudioTest
 *.RepTuto7PanelTest
 *.RepTuto7CurveCardTest
+*.RepTuto7KnobTest

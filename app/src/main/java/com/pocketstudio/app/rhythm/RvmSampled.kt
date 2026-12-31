@@ -114,7 +114,7 @@ internal fun RhythmViewModel.soundOnKeys(pcm: Pcm, name: String, kind: String?, 
             releaseUnusedFonts()
             freeMulti()
             pruneSounds()
-            _trackSoundBusy.value = if (root == null) tr("Note d'origine introuvable : règle-la à l'oreille avec − et +.") else null
+            _trackSoundBusy.value = if (root == null) rootNotFound() else null
             if (NativeEngine.isAvailable && !_transport.value.playing) previewNote(root?.let { Math.round(it) }?.coerceIn(24, 96) ?: 60)
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
@@ -173,10 +173,19 @@ internal fun RhythmViewModel.importTrackSoundBody(uri: Uri) {
     }
 }
 
+private fun rootNotFound() = tr("Note d'origine introuvable : règle-la à l'oreille avec − et +.")
+
+/** C18-rythme-153: the note of origin is set, or another track is shown: what asked for it goes (no other message does). */
+internal fun RhythmViewModel.forgetRootNotFound() {
+    if (_trackSoundBusy.value == rootNotFound()) _trackSoundBusy.value = null
+}
+
 /** A change to the selected track's sampled sound (slider drags merge into one undo step per [key]). */
 internal fun RhythmViewModel.editSampledBody(key: String?, transform: (SampledPatch) -> SampledPatch) {
     if (refusedFrozen(track)) return
+    val root = currentTrack.sampled.root
     editTrack(key?.let { "sampled-$it-$track" }) { it.copy(sampled = transform(it.sampled)) }
+    if (currentTrack.sampled.root != root) forgetRootNotFound()
     pushSampled()
 }
 

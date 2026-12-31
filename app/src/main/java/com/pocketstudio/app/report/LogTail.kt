@@ -150,6 +150,7 @@ object LogTail {
     /** The app's words for it: after a mark (« : », « ( », « , ») only, a name can hold them. */
     private const val APP = "(?:(?:FLAC cut|WAV too|audio too) (?:short|long)|not a (?:WAV|FLAC|zip archive)|unsupported WAV|no data chunk|no data|data not last|no moov|" +
         "bad (?:chunk|box) \\w{1,4}|picture too big|zip not moved|disk full|fichier (?:vide|illisible|absent|trop court|trop long|trop gros)|archive trop grosse|" +
+        "code -?\\d{1,6}(?: SQLITE_\\w{1,40})?|[Uu]nexpected end of (?:stream|file|ZLIB input stream)|error in opening zip file|Not in GZIP format|" +
         "(?:renommage|suppression|lecture|écriture|ouverture) impossible|illisible|échec|mémoire insuffisante)"
 
     private const val DURATION = "[\\d.,]{1,12} (?:s|ms|Hz|kHz|octets|ko|Ko|Mo)"
@@ -174,7 +175,7 @@ object LogTail {
      */
     private val after = Regex(
         "$CAUSE++$CLOSED\\.?\\z|" +
-            "$CAUSE*+(?:$CLOSED[:,;(]\\s{0,2}+$EXCEPTION(?:$CLOSED\\z|: [^\\n]*)|" +
+            "$CAUSE*+(?:$CLOSED[:,;(]\\s{0,2}+(?:$EXCEPTION|dlopen failed)(?:$CLOSED\\z|: [^\\n]*)|" +
             "[»\"”')\\]]{0,4}+\\s?(?:[,;] (?:copie |puis )?[«(\"]?\\s?(?=$FILE|content://)|par (?=<email>))[^\\n]*)",
     )
 

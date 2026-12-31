@@ -53,4 +53,13 @@ class P40AcidUndoTest {
         vm.undo()
         assertFalse(vm.acidTunedUnkept())
     }
+
+    /** The two turns one after the other without lifting the finger are one: undone, nothing is left of them. */
+    @Test
+    fun controlOneDragUndoneIsNotMine() {
+        vm.setAcidSound(1, 0.21f)
+        vm.setAcidSound(1, 0.83f)
+        vm.undo()
+        assertFalse(vm.acidTunedUnkept())
+    }
 }

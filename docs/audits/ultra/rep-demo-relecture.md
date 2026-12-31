@@ -1,6 +1,6 @@
 # REP-DEMO : relecture neuve
 
-relu : 1f783140e7a0f582c00a5bf7128b8c1974261007
+relu : 8d268631b43bd0b799a5b3337bbf60af42af4726
 
 Quatre relectures par des sous-agents neufs qui n'ont rien écrit du lot, en lecture seule (aucun test lancé par eux) : la première sur `ec02eb9113`, la deuxième sur `f017dc977b`, la troisième sur le code de `a4846c31b3` (dernier code de l'appli), la quatrième sur le rapport, les preuves et les points 2 à 8, à la tête ci-dessus.
 
@@ -17,7 +17,7 @@ Quatre relectures par des sous-agents neufs qui n'ont rien écrit du lot, en lec
 - Non contrôlé par les relecteurs : les totaux des tests, la qualité des traductions, un vrai téléphone.
 
 ## Self-test
-Joué par le correcteur, sur la tête ci-dessus : **ROUGE**, 399 verts, 2 rouges, 168 sautés. Les deux rouges sont le même test, aux deux passes : `BenchAmeneesProfilesTest#theAmeneeIsReady[tuto:jersey_club:8 lang=zh-CN device=foldable font=200 mode=pro]`, « amenée tuto:jersey_club:8 : le tuto repris n'est jamais venu ».
+Joué par le correcteur, sur `1f783140e7` (depuis : des textes seulement) : **ROUGE**, 399 verts, 2 rouges, 168 sautés. Les deux rouges sont le même test, aux deux passes : `BenchAmeneesProfilesTest#theAmeneeIsReady[tuto:jersey_club:8 lang=zh-CN device=foldable font=200 mode=pro]`, « amenée tuto:jersey_club:8 : le tuto repris n'est jamais venu ».
 
 Rouge hérité, prouvé : la même classe rejouée sur la base fusionnée `69d0eca9f8`, dans un arbre à part, sans aucun code du lot, donne le même seul échec, avec le même message (68 tests, 1 échec, 34 sautés). Il est déjà noté dans `EN-COURS.md` pour REP-RESTES-ECRANS.
 

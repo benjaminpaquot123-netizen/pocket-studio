@@ -1220,7 +1220,8 @@ private fun heardAlone(playing: StemSelection, sel: StemSelection?): Boolean =
     sel != null && playing.stem == sel.stem && playing.startFrame == sel.startFrame && playing.endFrame == sel.endFrame
 
 /** « Couper ici » (the main action, orange), « Début », « Fin », « Enlever », « Boucle »; [onSay]: why one did nothing.
- * S-39-2: a piece heard alone is the one « Enlever » takes, and the button says so beforehand: « Enlever le bout 2 ». */
+ * S-39-2: a piece heard alone is the one « Enlever » takes, and the button says so beforehand:
+ * the bin with « Bout 2 » on one line (the page must not move when listening starts), « Enlever le bout 2 » when spoken. */
 @Composable
 private fun ToolRow(model: CutModel, actions: StemBoardActions, work: State<StemBoardState>, line: HeardLine, onSay: (String?) -> Unit) {
     val heard by remember(model, work) { derivedStateOf { work.value.playing?.let { p -> model.pieces.indices.firstOrNull { heardAlone(p, model.selection(it)) } } } }
@@ -1233,7 +1234,7 @@ private fun ToolRow(model: CutModel, actions: StemBoardActions, work: State<Stem
         Tool(Icons.Filled.FirstPage, tr("Début"), "cut_start", modifier = Modifier.weight(1f)) { line.take(); model.setStart(); say() }
         Tool(Icons.Filled.LastPage, tr("Fin"), "cut_end", modifier = Modifier.weight(1f)) { line.take(); model.setEnd(); say() }
         val gone = heard
-        Tool(Icons.Filled.Delete, if (gone != null) tr("Enlever le bout %d", gone + 1) else tr("Enlever"), "cut_remove", modifier = Modifier.weight(1f), lines = if (gone != null) 2 else 1) {
+        Tool(Icons.Filled.Delete, if (gone != null) tr("Bout %d", gone + 1) else tr("Enlever"), "cut_remove", modifier = Modifier.weight(1f), spoken = gone?.let { tr("Enlever le bout %d", it + 1) }) {
             line.take()
             actions.stop()
             model.remove(gone)
@@ -1432,11 +1433,12 @@ private val MagnetIcon: ImageVector by lazy {
 }
 
 @Composable
-private fun Tool(icon: ImageVector, label: String, tag: String, modifier: Modifier, main: Boolean = false, lines: Int = 1, onClick: () -> Unit) {
+private fun Tool(icon: ImageVector, label: String, tag: String, modifier: Modifier, main: Boolean = false, lines: Int = 1, spoken: String? = null, onClick: () -> Unit) {
     val shape = RoundedCornerShape(14.dp)
     Column(
         modifier.heightIn(min = 64.dp).clip(shape).background(if (main) Neon.Cyan else Neon.SurfaceHigh)
-            .clickable(role = Role.Button, onClick = onClick).padding(vertical = 8.dp).testTag(tag),
+            .clickable(role = Role.Button, onClick = onClick).padding(vertical = 8.dp).testTag(tag)
+            .semantics { if (spoken != null) contentDescription = spoken },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {

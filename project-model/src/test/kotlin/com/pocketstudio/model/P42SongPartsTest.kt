@@ -69,9 +69,10 @@ class P42SongPartsTest {
     @Test
     fun aTrackAlreadyCarriedOnIsCarriedOnByTheCut() {
         val melody = SongPart.inst(0)
-        for (from in 1..2) for (cut in 1..5) {
-            val p = song(bars = 1, melody = 3, part = SongPart(0, repeats = 6, from = mapOf(melody to from))).splitSongPart(0, cut).sanitized()
-            assertEquals("from bar $from, cut $cut bars on", listOf(from, from + cut), p.song.map { it.fromBars(melody) })
+        for (from in 1..5) for (at in 1..17) {
+            val p = song(bars = 1, melody = 3, part = SongPart(0, repeats = 6, from = mapOf(melody to from)))
+            val cut = p.splitBar(0, at)!!
+            assertEquals("from bar $from, cut at $cut", listOf(from, from + cut), p.splitSongPart(0, at).sanitized().song.map { it.fromBars(melody) })
         }
     }
 

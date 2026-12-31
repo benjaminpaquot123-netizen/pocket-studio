@@ -43,3 +43,12 @@ filtre: bentest neuf *SimuConsignesTest
 filtre: bentest neuf *SimuPiloteTest
 filtre: bentest neuf *ScenariosRemixTest
 filtre: bentest neuf *V17BenTestTest
+zone: bentest simu dbf7f9dc21dfb946a6db5bcc32ce485f33d812fc
+filtre: bentest simu *SimuPiloteTest
+filtre: bentest simu *SimuBenjaminTest
+filtre: bentest simu *SimuConsignesTest
+zone: bentest cma47 5b35baf1bf8039d8a15ff7998437e0c4ad907fb7
+filtre: bentest cma47 *SimuConsignesTest
+filtre: bentest cma47 *SimuBenjaminTest
+filtre: bentest cma47 *RecetteRepriseTest
+filtre: bentest cma47 *PaquetsTest

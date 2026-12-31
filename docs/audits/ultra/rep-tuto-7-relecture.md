@@ -1,12 +1,13 @@
 # Relecture REP-TUTO-7
-relu : 3aa65e57c9231d27485fa73f01c129d858bbeb0c
+relu : a9adac605954d6a5ccc1a5b27f294d6a34cfdbfd
 
 ## Méthode
 - Relecteur neuf, lecture seule. Rien n'a été compilé ni lancé : tout ce qui suit est **lu**, jamais joué par moi.
 - Lu : la différence 9a8678bd63..HEAD (code, tests), la fusion 9a8678bd63 avec ses deux bases, le rapport, la fiche, les rapports des quatre sièges, la règle de gravité du banc.
 - Entre 6bcf5a84b (code final annoncé) et HEAD, seuls des fichiers de `docs/` changent : vérifié.
 - Deuxième passage : `git diff 1369020ce HEAD` ne touche que `rep-tuto-7-rapport.md` (15 lignes ajoutées, 1 retirée). Chaque phrase ajoutée a été comparée au code, aux sièges et à `fuse-reports.py`. « Avoué depuis » = absent du rapport au premier passage, écrit maintenant.
-- Gravité : grave = l'utilisateur est bloqué, perd du travail, ou est trompé sérieusement. Le banc a une règle plus dure (plus de trois gestes = grave) : voir le constat 1.
+
+Pour la gravité, « grave » veut dire : l'utilisateur est bloqué, perd du travail, ou est trompé sérieusement. Le banc a une règle plus dure (plus de trois gestes = grave) : voir le constat 1.
 
 ## Constats
 1. **Moyen** : `tuto/TutoController.kt:905` (`doIt`) et `:978`. « Y aller » n'amène pas au graphique quand la courbe existe déjà ; seul le bouton de besoin le fait. L'utilisateur cherche seul : 7 gestes au siège a (2e série, 230). Avoué. Le mot du testeur vaut grave (plus de 3 gestes), mais `gravity_of` le ramène à moyen, car « revu: non » : mon premier passage disait à tort « grave selon la règle du banc ». `doIt` est identique mot pour mot à la base 9a8678bd63 : ancien à la lecture, pas rejoué.
@@ -33,9 +34,15 @@ relu : 3aa65e57c9231d27485fa73f01c129d858bbeb0c
 
 ### Le rapport face aux sièges
 Les erreurs et les oublis du premier passage sont corrigés. Contrôle des phrases ajoutées :
-- « graves neufs: 0 » : le sens est maintenant dit (aucun grave apporté par le lot), avec la réserve « aucun n'a été rejoué sur la base ». Juste.
+
+La mention « graves neufs: 0 » est maintenant expliquée (aucun grave apporté par le lot), avec la réserve « aucun n'a été rejoué sur la base » : juste.
+
 - 202 grave pour le banc, 230 moyen au plus par `gravity_of` : juste. Dans `mixer/`, seul `AutomationCard.kt` change depuis 9a8678bd63, et `doIt` ne change pas : vérifié.
-- **Reste inexact, mineur** : la phrase d'entrée dit que le siège a « en a deux » (graves), puis la suite dit que 230 est moyen au plus. Pour la fusion du banc, il y en a un seul. Par ailleurs, la consigne des testeurs (`GABARIT-FICHES-V3.md:105`) nomme grave tout constat à plus de trois gestes ; le rapport ne cite pas cette deuxième règle. Rien n'est caché : les gestes des deux constats sont écrits.
+
+La phrase d'entrée, inexacte au passage précédent, est corrigée : deux constats du siège a dépassent 3 gestes, dont un seul que la fusion du banc garde grave (202). La règle de `GABARIT-FICHES-V3.md:105` est citée. Juste.
+
+La section Pré-vol cite huit preuves de rouge sans ligne de constat. Les huit commits sont ancêtres de 9a8678bd63, mais tous par la seule base 8d251b2a97, aucun par d59f1528b7 : « viennent des deux bases » est inexact, sans conséquence. Le lot n'ajoute aucun fichier dans `rouges-constates/` : vérifié. Je n'en ai rejoué aucune, donc je n'en atteste aucune. Que ces refus tombent à l'entrée des bases se tient, mais je n'ai pas lancé le pré-vol.
+
 - `corrige:` : le rapport dit maintenant que RT6-4 et RT6-5 sont « encore là » pour le siège a, et que RT6-6 ne tient que par les boutons de besoin. Juste.
 - Les quatre oublis y sont, conformes aux sièges : « Fa » (geste 10, 2 gestes), la pompe (journal, 93 à 97 : 4 glissés et 1 touche, soit 5 gestes), « Garde-le léger », œil neuf q9 (a 251 et b 155).
 - Les cinq constats de relecture recopiés (`AppSpaces.kt:581`, `AppRootTutoLine.kt:187`, `AppRootTutoState.kt:203`, `TutoPanel.kt:3311`, barres plafonnées) : lignes justes, gravités inchangées, tous absents de la base 9a8678bd63, donc bien des effets du lot.

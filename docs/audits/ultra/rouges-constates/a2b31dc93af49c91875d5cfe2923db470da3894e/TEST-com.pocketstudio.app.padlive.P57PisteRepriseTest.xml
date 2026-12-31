@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.padlive.P57PisteRepriseTest" tests="3" skipped="0" failures="1" errors="0" timestamp="2026-12-31T20:03:39.874Z" hostname="vm" time="0.454">
+<testsuite name="com.pocketstudio.app.padlive.P57PisteRepriseTest" tests="3" skipped="0" failures="1" errors="0" timestamp="2026-12-31T21:56:28.446Z" hostname="vm" time="5.499">
   <properties/>
-  <testcase name="control_takesInARowKeepBoth" classname="com.pocketstudio.app.padlive.P57PisteRepriseTest" time="0.134"/>
-  <testcase name="threeVersionsWithPadsUseOneTrack" classname="com.pocketstudio.app.padlive.P57PisteRepriseTest" time="0.16">
+  <testcase name="control_takesInARowKeepBoth" classname="com.pocketstudio.app.padlive.P57PisteRepriseTest" time="4.569"/>
+  <testcase name="threeVersionsWithPadsUseOneTrack" classname="com.pocketstudio.app.padlive.P57PisteRepriseTest" time="0.27">
     <failure message="java.lang.IllegalArgumentException: List has more than one element." type="java.lang.IllegalArgumentException">java.lang.IllegalArgumentException: List has more than one element.
 	at kotlin.collections.CollectionsKt___CollectionsKt.single(_Collections.kt:621)
 	at com.pocketstudio.app.padlive.P57PisteRepriseTest.threeVersionsWithPadsUseOneTrack(P57PisteRepriseTest.kt:23)
@@ -33,7 +33,7 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </failure>
   </testcase>
-  <testcase name="undoneTheVersionBeforePlaysAgain" classname="com.pocketstudio.app.padlive.P57PisteRepriseTest" time="0.156"/>
+  <testcase name="undoneTheVersionBeforePlaysAgain" classname="com.pocketstudio.app.padlive.P57PisteRepriseTest" time="0.181"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.record.P57VersionFeuilleTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-12-31T20:34:58.584Z" hostname="vm" time="8.486">
+<testsuite name="com.pocketstudio.app.record.P57VersionFeuilleTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-12-31T22:27:33.176Z" hostname="vm" time="8.221">
   <properties/>
-  <testcase name="control_nothingForgottenNothingOffered" classname="com.pocketstudio.app.record.P57VersionFeuilleTest" time="7.081"/>
-  <testcase name="theSheetOpenedAgainAfterATakeStillBringsItBack" classname="com.pocketstudio.app.record.P57VersionFeuilleTest" time="0.813">
+  <testcase name="control_nothingForgottenNothingOffered" classname="com.pocketstudio.app.record.P57VersionFeuilleTest" time="6.819"/>
+  <testcase name="theSheetOpenedAgainAfterATakeStillBringsItBack" classname="com.pocketstudio.app.record.P57VersionFeuilleTest" time="0.862">
     <failure message="java.lang.AssertionError: no « Annuler » left in the sheet" type="java.lang.AssertionError">java.lang.AssertionError: no « Annuler » left in the sheet
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)

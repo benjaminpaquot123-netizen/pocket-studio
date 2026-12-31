@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.padlive.P57OccupeeTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-31T20:03:38.538Z" hostname="vm" time="0.108">
+<testsuite name="com.pocketstudio.app.padlive.P57OccupeeTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-31T21:54:43.079Z" hostname="vm" time="5.747">
   <properties/>
-  <testcase name="theAppStaysBusyUntilTheBrickIsThere" classname="com.pocketstudio.app.padlive.P57OccupeeTest" time="0.106">
+  <testcase name="theAppStaysBusyUntilTheBrickIsThere" classname="com.pocketstudio.app.padlive.P57OccupeeTest" time="5.163">
     <failure message="java.lang.AssertionError: the app says it is done before the brick is there" type="java.lang.AssertionError">java.lang.AssertionError: the app says it is done before the brick is there
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)

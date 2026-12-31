@@ -1,4 +1,4 @@
-com.pocketstudio.app.padlive.P57LongueurBoucleTest#control_changedBeforeTheTouch : VERT
-com.pocketstudio.app.padlive.P57LongueurBoucleTest#aLoopMadeLongerPlaysItsNewLengthFromThere : ROUGE
-    java.lang.AssertionError: expected:<[(32, 80, 4), (80, 144, 8)]> but was:<[(32, 144, 8)]>
-    at com.pocketstudio.app.padlive.P57LongueurBoucleTest.aLoopMadeLongerPlaysItsNewLengthFromThere(P57LongueurBoucleTest.kt:24)
+parent: 963e4920c8d019a01fd148df93a38863c0e99e63
+test: P57LongueurBoucleTest#aLoopMadeLongerPlaysItsNewLengthFromThere
+rejoué : 2026-12-31, copie de travail jetable détachée au parent, scripts/bench/gradle-file.sh
+vu : P57LongueurBoucleTest#aLoopMadeLongerPlaysItsNewLengthFromThere : « java.lang.AssertionError: expected:<[(32, 80, 4), (80, 144, 8)]> but was:<[(32, 144, 8)]> »

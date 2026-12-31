@@ -1,0 +1,4 @@
+parent: de1ba5d36e4fff670ebc0f340d503872835382ec
+test: P57DeuxPosesTest#aPadFilledMeanwhileIsNotCovered
+rejoué : 2026-12-31, copie de travail jetable détachée au parent, scripts/bench/gradle-file.sh
+vu : P57DeuxPosesTest#aPadFilledMeanwhileIsNotCovered : « org.junit.ComparisonFailure: what I put there expected:<[À moi]> but was:<[Ma prise 1]> »

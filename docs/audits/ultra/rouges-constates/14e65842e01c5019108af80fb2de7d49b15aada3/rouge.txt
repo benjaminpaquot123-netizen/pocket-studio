@@ -1,4 +1,4 @@
-com.pocketstudio.app.rhythm.P57TropCourteTest#notesWrittenAreNotSaidToBeNothing : ROUGE
-    java.lang.AssertionError: « Prise trop courte : rien n'a été écrit. », and my note is there
-    at com.pocketstudio.app.rhythm.P57TropCourteTest.notesWrittenAreNotSaidToBeNothing(P57TropCourteTest.kt:120)
-com.pocketstudio.app.rhythm.P57TropCourteTest#control_nothingWrittenIsSaidSo : VERT
+parent: 6c83b5e79f78097abdfc1ad981eb0427c6ea1ef0
+test: P57TropCourteTest#notesWrittenAreNotSaidToBeNothing
+rejoué : 2026-12-31, copie de travail jetable détachée au parent, scripts/bench/gradle-file.sh
+vu : P57TropCourteTest#notesWrittenAreNotSaidToBeNothing : « java.lang.AssertionError: « Prise trop courte : rien n'a été écrit. », and my note is there »

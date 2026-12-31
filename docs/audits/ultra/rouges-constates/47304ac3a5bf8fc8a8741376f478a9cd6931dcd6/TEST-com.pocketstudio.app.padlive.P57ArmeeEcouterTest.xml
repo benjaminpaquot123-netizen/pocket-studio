@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.padlive.P57ArmeeEcouterTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-12-31T20:19:42.831Z" hostname="vm" time="1.315">
+<testsuite name="com.pocketstudio.app.padlive.P57ArmeeEcouterTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-12-31T22:07:22.004Z" hostname="vm" time="9.236">
   <properties/>
-  <testcase name="control_nothingArmedNothingSaid" classname="com.pocketstudio.app.padlive.P57ArmeeEcouterTest" time="0.681"/>
-  <testcase name="theTakeArmedWithRecIsSaidToBeOff" classname="com.pocketstudio.app.padlive.P57ArmeeEcouterTest" time="0.63">
+  <testcase name="control_nothingArmedNothingSaid" classname="com.pocketstudio.app.padlive.P57ArmeeEcouterTest" time="7.915"/>
+  <testcase name="theTakeArmedWithRecIsSaidToBeOff" classname="com.pocketstudio.app.padlive.P57ArmeeEcouterTest" time="0.79">
     <failure message="java.lang.AssertionError: not a word of the take: «  »" type="java.lang.AssertionError">java.lang.AssertionError: not a word of the take: «  »
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)

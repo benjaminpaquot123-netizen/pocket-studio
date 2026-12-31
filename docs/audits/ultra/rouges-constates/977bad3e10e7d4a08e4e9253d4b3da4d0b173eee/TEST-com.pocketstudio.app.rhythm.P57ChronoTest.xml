@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.rhythm.P57ChronoTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-12-31T20:19:50.002Z" hostname="vm" time="0.424">
+<testsuite name="com.pocketstudio.app.rhythm.P57ChronoTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-12-31T22:22:52.362Z" hostname="vm" time="5.345">
   <properties/>
-  <testcase name="control_theClockGoesOnAtOneTempo" classname="com.pocketstudio.app.rhythm.P57ChronoTest" time="0.22"/>
-  <testcase name="aFasterTempoDoesNotTurnTheClockBack" classname="com.pocketstudio.app.rhythm.P57ChronoTest" time="0.201">
+  <testcase name="control_theClockGoesOnAtOneTempo" classname="com.pocketstudio.app.rhythm.P57ChronoTest" time="4.573"/>
+  <testcase name="aFasterTempoDoesNotTurnTheClockBack" classname="com.pocketstudio.app.rhythm.P57ChronoTest" time="0.242">
     <failure message="java.lang.AssertionError: the clock went back from 20 s to 10 s" type="java.lang.AssertionError">java.lang.AssertionError: the clock went back from 20 s to 10 s
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)

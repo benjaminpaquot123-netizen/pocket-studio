@@ -1,4 +1,4 @@
-com.pocketstudio.app.padlive.P57FermePendantPadsTest#control_closedOnceWritten : VERT
-com.pocketstudio.app.padlive.P57FermePendantPadsTest#theProjectClosedWhileThePadsAreWrittenKeepsThem : ROUGE
-    java.lang.AssertionError: the pads are on their track: []
-    at com.pocketstudio.app.padlive.P57FermePendantPadsTest.theProjectClosedWhileThePadsAreWrittenKeepsThem(P57FermePendantPadsTest.kt:23)
+parent: 145efb63389fdd2e1b5c9f4cc9bf028ac500c695
+test: P57FermePendantPadsTest#theProjectClosedWhileThePadsAreWrittenKeepsThem
+rejoué : 2026-12-31, copie de travail jetable détachée au parent, scripts/bench/gradle-file.sh
+vu : P57FermePendantPadsTest#theProjectClosedWhileThePadsAreWrittenKeepsThem : « java.lang.AssertionError: the pads are on their track: [] »

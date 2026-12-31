@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.padlive.P57NomsPistesTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-12-31T20:03:19.232Z" hostname="vm" time="6.261">
+<testsuite name="com.pocketstudio.app.padlive.P57NomsPistesTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-12-31T21:50:52.352Z" hostname="vm" time="6.326">
   <properties/>
-  <testcase name="twoSoundsOfOneNameAreNumbered" classname="com.pocketstudio.app.padlive.P57NomsPistesTest" time="5.47"/>
-  <testcase name="bothSoundsOfAPadSayTheirPad" classname="com.pocketstudio.app.padlive.P57NomsPistesTest" time="0.265">
-    <failure message="java.lang.AssertionError: [Mon-premier-rythme-a1-cloche-20261231-200325.wav, Mon-premier-rythme-d1-son-0-20261231-200325.wav]" type="java.lang.AssertionError">java.lang.AssertionError: [Mon-premier-rythme-a1-cloche-20261231-200325.wav, Mon-premier-rythme-d1-son-0-20261231-200325.wav]
+  <testcase name="twoSoundsOfOneNameAreNumbered" classname="com.pocketstudio.app.padlive.P57NomsPistesTest" time="5.525"/>
+  <testcase name="bothSoundsOfAPadSayTheirPad" classname="com.pocketstudio.app.padlive.P57NomsPistesTest" time="0.238">
+    <failure message="java.lang.AssertionError: [Mon-premier-rythme-a1-cloche-20261231-215058.wav, Mon-premier-rythme-d1-son-0-20261231-215058.wav]" type="java.lang.AssertionError">java.lang.AssertionError: [Mon-premier-rythme-a1-cloche-20261231-215058.wav, Mon-premier-rythme-d1-son-0-20261231-215058.wav]
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
 	at com.pocketstudio.app.padlive.P57NomsPistesTest.bothSoundsOfAPadSayTheirPad(P57NomsPistesTest.kt:34)

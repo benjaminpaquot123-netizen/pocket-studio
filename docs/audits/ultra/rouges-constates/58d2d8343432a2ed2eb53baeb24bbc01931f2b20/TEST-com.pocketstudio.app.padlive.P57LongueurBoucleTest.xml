@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.padlive.P57LongueurBoucleTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-12-31T20:03:38.315Z" hostname="vm" time="0.221">
+<testsuite name="com.pocketstudio.app.padlive.P57LongueurBoucleTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-12-31T21:52:49.580Z" hostname="vm" time="5.706">
   <properties/>
-  <testcase name="control_changedBeforeTheTouch" classname="com.pocketstudio.app.padlive.P57LongueurBoucleTest" time="0.102"/>
-  <testcase name="aLoopMadeLongerPlaysItsNewLengthFromThere" classname="com.pocketstudio.app.padlive.P57LongueurBoucleTest" time="0.116">
+  <testcase name="control_changedBeforeTheTouch" classname="com.pocketstudio.app.padlive.P57LongueurBoucleTest" time="4.911"/>
+  <testcase name="aLoopMadeLongerPlaysItsNewLengthFromThere" classname="com.pocketstudio.app.padlive.P57LongueurBoucleTest" time="0.152">
     <failure message="java.lang.AssertionError: expected:&lt;[(32, 80, 4), (80, 144, 8)]&gt; but was:&lt;[(32, 144, 8)]&gt;" type="java.lang.AssertionError">java.lang.AssertionError: expected:&lt;[(32, 80, 4), (80, 144, 8)]&gt; but was:&lt;[(32, 144, 8)]&gt;
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)

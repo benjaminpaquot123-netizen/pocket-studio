@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.padlive.P57FermePendantPadsTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-12-31T20:03:27.967Z" hostname="vm" time="10.344">
+<testsuite name="com.pocketstudio.app.padlive.P57FermePendantPadsTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-12-31T21:55:24.423Z" hostname="vm" time="15.214">
   <properties/>
-  <testcase name="control_closedOnceWritten" classname="com.pocketstudio.app.padlive.P57FermePendantPadsTest" time="0.233"/>
-  <testcase name="theProjectClosedWhileThePadsAreWrittenKeepsThem" classname="com.pocketstudio.app.padlive.P57FermePendantPadsTest" time="10.105">
+  <testcase name="control_closedOnceWritten" classname="com.pocketstudio.app.padlive.P57FermePendantPadsTest" time="4.531"/>
+  <testcase name="theProjectClosedWhileThePadsAreWrittenKeepsThem" classname="com.pocketstudio.app.padlive.P57FermePendantPadsTest" time="10.139">
     <failure message="java.lang.AssertionError: the pads are on their track: []" type="java.lang.AssertionError">java.lang.AssertionError: the pads are on their track: []
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)

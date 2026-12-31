@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.padlive.P57PadCoupeTest" tests="3" skipped="0" failures="2" errors="0" timestamp="2026-12-31T20:03:38.778Z" hostname="vm" time="0.382">
+<testsuite name="com.pocketstudio.app.padlive.P57PadCoupeTest" tests="3" skipped="0" failures="2" errors="0" timestamp="2026-12-31T21:51:43.921Z" hostname="vm" time="5.109">
   <properties/>
-  <testcase name="aPadReplacedIsCutShortInTheTake" classname="com.pocketstudio.app.padlive.P57PadCoupeTest" time="0.165">
+  <testcase name="aPadReplacedIsCutShortInTheTake" classname="com.pocketstudio.app.padlive.P57PadCoupeTest" time="4.289">
     <failure message="java.lang.AssertionError: the first one's « Fin » was not heard expected:&lt;0.0&gt; but was:&lt;2.0&gt;" type="java.lang.AssertionError">java.lang.AssertionError: the first one's « Fin » was not heard expected:&lt;0.0&gt; but was:&lt;2.0&gt;
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
@@ -34,8 +34,8 @@
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 </failure>
   </testcase>
-  <testcase name="control_aPadStoppedByTheFingerKeepsItsFin" classname="com.pocketstudio.app.padlive.P57PadCoupeTest" time="0.111"/>
-  <testcase name="aPadEmptiedIsCutShortInTheTake" classname="com.pocketstudio.app.padlive.P57PadCoupeTest" time="0.104">
+  <testcase name="control_aPadStoppedByTheFingerKeepsItsFin" classname="com.pocketstudio.app.padlive.P57PadCoupeTest" time="0.162"/>
+  <testcase name="aPadEmptiedIsCutShortInTheTake" classname="com.pocketstudio.app.padlive.P57PadCoupeTest" time="0.128">
     <failure message="java.lang.AssertionError: its « Fin » was not heard expected:&lt;0.0&gt; but was:&lt;2.0&gt;" type="java.lang.AssertionError">java.lang.AssertionError: its « Fin » was not heard expected:&lt;0.0&gt; but was:&lt;2.0&gt;
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.padlive.P57AnnulerDitTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-31T20:19:39.494Z" hostname="vm" time="3.334">
+<testsuite name="com.pocketstudio.app.padlive.P57AnnulerDitTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-31T22:03:30.059Z" hostname="vm" time="9.041">
   <properties/>
-  <testcase name="undoSaysWhatItTookBack" classname="com.pocketstudio.app.padlive.P57AnnulerDitTest" time="3.33">
+  <testcase name="undoSaysWhatItTookBack" classname="com.pocketstudio.app.padlive.P57AnnulerDitTest" time="8.485">
     <failure message="java.lang.AssertionError: not a word" type="java.lang.AssertionError">java.lang.AssertionError: not a word
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)

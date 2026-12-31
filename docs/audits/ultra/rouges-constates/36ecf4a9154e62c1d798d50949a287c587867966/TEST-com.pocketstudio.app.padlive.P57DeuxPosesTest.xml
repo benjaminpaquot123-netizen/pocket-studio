@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.padlive.P57DeuxPosesTest" tests="3" skipped="0" failures="1" errors="0" timestamp="2026-12-31T20:22:46.703Z" hostname="vm" time="7.745">
+<testsuite name="com.pocketstudio.app.padlive.P57DeuxPosesTest" tests="3" skipped="0" failures="1" errors="0" timestamp="2026-12-31T22:00:45.940Z" hostname="vm" time="7.333">
   <properties/>
-  <testcase name="twoTakesPlacedThenLeftAreBothKept" classname="com.pocketstudio.app.padlive.P57DeuxPosesTest" time="5.825"/>
-  <testcase name="aPerfEndedOnTheLivePageIsOffered" classname="com.pocketstudio.app.padlive.P57DeuxPosesTest" time="0.686"/>
-  <testcase name="twoTakesPlacedInARowTakeTwoPadsAndTwoNames" classname="com.pocketstudio.app.padlive.P57DeuxPosesTest" time="0.729">
+  <testcase name="twoTakesPlacedThenLeftAreBothKept" classname="com.pocketstudio.app.padlive.P57DeuxPosesTest" time="5.448"/>
+  <testcase name="aPerfEndedOnTheLivePageIsOffered" classname="com.pocketstudio.app.padlive.P57DeuxPosesTest" time="0.676"/>
+  <testcase name="twoTakesPlacedInARowTakeTwoPadsAndTwoNames" classname="com.pocketstudio.app.padlive.P57DeuxPosesTest" time="0.707">
     <failure message="java.lang.AssertionError: pads with a take expected:&lt;2&gt; but was:&lt;1&gt;" type="java.lang.AssertionError">java.lang.AssertionError: pads with a take expected:&lt;2&gt; but was:&lt;1&gt;
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)

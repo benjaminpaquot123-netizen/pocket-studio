@@ -1,5 +1,4 @@
-com.pocketstudio.app.padlive.P57DeuxPosesTest#twoTakesPlacedThenLeftAreBothKept : VERT
-com.pocketstudio.app.padlive.P57DeuxPosesTest#aPerfEndedOnTheLivePageIsOffered : VERT
-com.pocketstudio.app.padlive.P57DeuxPosesTest#twoTakesPlacedInARowTakeTwoPadsAndTwoNames : ROUGE
-    java.lang.AssertionError: pads with a take expected:<2> but was:<1>
-    at com.pocketstudio.app.padlive.P57DeuxPosesTest.twoTakesPlacedInARowTakeTwoPadsAndTwoNames(P57DeuxPosesTest.kt:153)
+parent: 840d8af5e164d937e7bcf2f793262cff8c9dd3ee
+test: P57DeuxPosesTest#twoTakesPlacedInARowTakeTwoPadsAndTwoNames
+rejoué : 2026-12-31, copie de travail jetable détachée au parent, scripts/bench/gradle-file.sh
+vu : P57DeuxPosesTest#twoTakesPlacedInARowTakeTwoPadsAndTwoNames : « java.lang.AssertionError: pads with a take expected:<2> but was:<1> »

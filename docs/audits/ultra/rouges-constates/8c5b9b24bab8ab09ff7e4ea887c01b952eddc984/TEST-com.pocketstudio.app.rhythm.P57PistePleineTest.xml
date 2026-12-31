@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.rhythm.P57PistePleineTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-12-31T20:19:50.429Z" hostname="vm" time="0.412">
+<testsuite name="com.pocketstudio.app.rhythm.P57PistePleineTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-12-31T22:24:31.817Z" hostname="vm" time="5.434">
   <properties/>
-  <testcase name="aFullLoopKeepsEveryNoteAndSaysIt" classname="com.pocketstudio.app.rhythm.P57PistePleineTest" time="0.211">
+  <testcase name="aFullLoopKeepsEveryNoteAndSaysIt" classname="com.pocketstudio.app.rhythm.P57PistePleineTest" time="4.527">
     <failure message="java.lang.AssertionError: notes taken away by the one played expected:&lt;[]&gt; but was:&lt;[Note(start=6120, length=12, pitch=64, velocity=0.85, played=null)]&gt;" type="java.lang.AssertionError">java.lang.AssertionError: notes taken away by the one played expected:&lt;[]&gt; but was:&lt;[Note(start=6120, length=12, pitch=64, velocity=0.85, played=null)]&gt;
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
@@ -36,7 +36,7 @@
 	Suppressed: org.robolectric.android.internal.AndroidTestEnvironment$UnExecutedRunnablesException: Main looper has queued unexecuted runnables. This might be the cause of the test failure. You might need a shadowOf(Looper.getMainLooper()).idle() call.
 </failure>
   </testcase>
-  <testcase name="control_aLoopWithRoomTakesTheNote" classname="com.pocketstudio.app.rhythm.P57PistePleineTest" time="0.197"/>
+  <testcase name="control_aLoopWithRoomTakesTheNote" classname="com.pocketstudio.app.rhythm.P57PistePleineTest" time="0.253"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

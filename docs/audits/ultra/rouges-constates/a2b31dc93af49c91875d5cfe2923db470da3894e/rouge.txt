@@ -1,5 +1,4 @@
-com.pocketstudio.app.padlive.P57PisteRepriseTest#control_takesInARowKeepBoth : VERT
-com.pocketstudio.app.padlive.P57PisteRepriseTest#threeVersionsWithPadsUseOneTrack : ROUGE
-    java.lang.IllegalArgumentException: List has more than one element.
-    at com.pocketstudio.app.padlive.P57PisteRepriseTest.threeVersionsWithPadsUseOneTrack(P57PisteRepriseTest.kt:23)
-com.pocketstudio.app.padlive.P57PisteRepriseTest#undoneTheVersionBeforePlaysAgain : VERT
+parent: 8618e2586081e48d579cec33a8c66005e627704c
+test: P57PisteRepriseTest#threeVersionsWithPadsUseOneTrack
+rejoué : 2026-12-31, copie de travail jetable détachée au parent, scripts/bench/gradle-file.sh
+vu : P57PisteRepriseTest#threeVersionsWithPadsUseOneTrack : « java.lang.IllegalArgumentException: List has more than one element. »

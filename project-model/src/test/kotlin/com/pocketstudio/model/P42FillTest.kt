@@ -98,4 +98,18 @@ class P42FillTest {
         assertEquals(bar.rolls(), eight.rolls())
         for (lane in 0 until DrumPattern.PAD_COUNT) assertEquals("pad $lane", bar.heard(lane), eight.heard(lane))
     }
+
+    /** A triplet that runs into the roll stops where the roll starts: its last hit is not heard on top of the roll's. */
+    @Test
+    fun aTripletBeforeTheRollIsNotHeardOnTopOfIt() {
+        for (pad in listOf(1, 2, 3)) {
+            val plain = beat(16, 0 to (0 to listOf(0, 4, 8, 12)), 1 to (0 to listOf(4)), 2 to (0 to listOf(4)), 3 to (0 to listOf(0, 2, 4)))
+            val drums = plain.copy(lanes = plain.lanes.mapIndexed { i, l -> if (i == pad) l.copy(hits = l.hits + (7 to Hit(repeats = 3, span = 2))) else l })
+            val after = song(drums).filled()
+            assertTrue("the song has rolls", after.rolls().isNotEmpty())
+            for (part in after.song) after.allScenes[part.sceneFor(SongPart.DRUMS)].drums.lanes.forEachIndexed { i, l ->
+                l.hits.forEach { (at, h) -> assertEquals("pad $i, hits under the triplet of step $at", emptyList<Int>(), (at + 1 until at + h.span).filter { it in l.hits }) }
+            }
+        }
+    }
 }

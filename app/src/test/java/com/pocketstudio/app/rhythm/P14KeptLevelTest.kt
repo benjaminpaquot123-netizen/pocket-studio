@@ -7,6 +7,7 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.SoundLibrary
 import com.pocketstudio.model.SynthPatch
 import com.pocketstudio.model.track
+import com.pocketstudio.model.withTrack
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -107,6 +108,64 @@ class P14KeptLevelTest : P14Vm() {
         vm.setSynthParam(SynthPatch.LEVEL, 0.52f)
         vm.applySynthPreset(lead.sound, name = lead.name)
         assertEquals("the volume I set on it", 0.52f, vm.shown.synth.get(SynthPatch.LEVEL), 0.0001f)
+    }
+
+    /** A sound of mine, kept at 0.21 on a track of its own: its volume was set there, nowhere else. */
+    private fun RhythmViewModel.keptAt(level: Float, name: String): SynthPatch {
+        val at = selectedTrack.value
+        addTrack()
+        applySynthPreset(SoundLibrary.SYNTH[3].sound)
+        setSynthParam(SynthPatch.LEVEL, level)
+        setSynthParam(SynthPatch.CUTOFF, 0.43f)
+        val sound = shown.synth
+        keepSynthSound(selectedTrack.value, name)
+        selectTrack(at)
+        return sound
+    }
+
+    /** C18-rythme-392: a song opened, or a track copied, with a kept sound on it already: its volume is still the sound's. */
+    @Test
+    fun theVolumeOfAKeptSoundAlreadyThereGoesWithIt() {
+        val vm = open(Project())
+        val mine = vm.keptAt(0.21f, "Ma basse")
+        val lead = SoundLibrary.SYNTH[3]
+        vm.session.edit { p -> p.withTrack(p.track(0).copy(synth = mine)) }
+        vm.applySynthPreset(lead.sound, name = lead.name)
+        assertEquals(lead.sound, vm.shown.synth)
+    }
+
+    /** C18-rythme-392: one kept sound after another, then « Annuler »: the volume I set before them still comes back. */
+    @Test
+    fun theVolumeISetComesBackAfterAnUndo() {
+        val vm = open(Project())
+        val bass = vm.keptAt(0.21f, "Ma basse")
+        val other = vm.keptAt(0.61f, "Mon lead")
+        val lead = SoundLibrary.SYNTH[3]
+        vm.setSynthParam(SynthPatch.LEVEL, 0.37f)
+        vm.applySynthPreset(bass, name = "Ma basse")
+        vm.applySynthPreset(other, name = "Mon lead")
+        vm.undo()
+        assertEquals("setup", bass, vm.shown.synth)
+        vm.applySynthPreset(lead.sound, name = lead.name)
+        assertEquals(0.37f, vm.shown.synth.get(SynthPatch.LEVEL), 0.0001f)
+    }
+
+    /** C18-rythme-392: a deleted track's volume does not come back on the next track that takes its number. */
+    @Test
+    fun theVolumeOfADeletedTrackStaysGone() {
+        val vm = open(Project())
+        val bass = vm.keptAt(0.21f, "Ma basse")
+        val lead = SoundLibrary.SYNTH[3]
+        vm.addTrack()
+        val id = vm.selectedTrack.value
+        vm.setSynthParam(SynthPatch.LEVEL, 0.37f)
+        vm.applySynthPreset(bass, name = "Ma basse")
+        vm.deleteTrack(id)
+        vm.addTrack()
+        assertEquals("setup: the same number", id, vm.selectedTrack.value)
+        vm.session.edit { p -> p.withTrack(p.track(id).copy(synth = bass)) }
+        vm.applySynthPreset(lead.sound, name = lead.name)
+        assertEquals(lead.sound, vm.shown.synth)
     }
 
     /** Control: a volume never touched, every sound comes with its own. */

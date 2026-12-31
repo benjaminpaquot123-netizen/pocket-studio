@@ -80,6 +80,22 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 
+/** S-50-3: where the last perf kept starts in its song, while that song stays as it was, once its message is closed. */
+internal object LastPerf {
+    private var project = ""
+    private var first = 0
+    private var song: List<com.pocketstudio.model.SongPart>? = null
+
+    fun note(project: String, first: Int, song: List<com.pocketstudio.model.SongPart>) {
+        this.project = project
+        this.first = first
+        this.song = song
+    }
+
+    /** Null: no perf known in [project], or its song is another one now. */
+    fun first(project: String, song: List<com.pocketstudio.model.SongPart>): Int? = first.takeIf { this.project == project && this.song == song }
+}
+
 /**
  * The export of a performance (lot B3): the pads a Live take kept, one file per pad. The take's
  * « Pads live » audio track holds them mixed; its [PadTakeRecord] (kept with the project, undone

@@ -113,17 +113,24 @@ fun PadLiveRoute(
     // Unconfined: leaving ends a take and lets its line go in one go (leaveLiveEndingTake), before any frame could see it.
     LaunchedEffect(vm) {
         launch(kotlinx.coroutines.Dispatchers.Unconfined) {
-            vm.take.collect { if (it is com.pocketstudio.app.live.TakeUi.Done) KeptPerf.note(vm.projectId, it, vm.project.value.song) }
+            vm.take.collect {
+                if (it is com.pocketstudio.app.live.TakeUi.Done) {
+                    KeptPerf.note(vm.projectId, it, vm.project.value.song)
+                    LastPerf.note(vm.projectId, it.firstPart, vm.project.value.song)
+                }
+            }
         }
     }
     val perf = KeptPerf.follow(vm.projectId, live.take, p.song)
+    // Kept from before the app was started again: its place too, for when its message is closed.
+    androidx.compose.runtime.SideEffect { if (perf != null) LastPerf.note(vm.projectId, perf.firstPart, p.song) }
     val perfAgain = perf != null && live.take !is com.pocketstudio.app.live.TakeUi.Done
     val listenPerf = {
         if (live.take is com.pocketstudio.app.live.TakeUi.Done) vm.listenPerformance()
         else vm.padLive.played.sayingArmedOff {
-            // S-50-3: its message closed, the perf is the song as it is now: heard from its start.
+            // S-50-3: its message closed, the perf is heard from where it was kept, or from the song's start once it changed.
             if (vm.transport.value.playing) vm.toggleTransport()
-            vm.playSongFrom((perf?.firstPart ?: 0).coerceIn(0, (p.song.size - 1).coerceAtLeast(0)))
+            vm.playSongFrom((perf?.firstPart ?: LastPerf.first(vm.projectId, p.song) ?: 0).coerceIn(0, (p.song.size - 1).coerceAtLeast(0)))
         }
     }
     val ui = PadLiveUi(

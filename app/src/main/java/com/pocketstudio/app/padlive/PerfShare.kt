@@ -156,16 +156,43 @@ class PerfShare(private val vm: RhythmViewModel) {
     private var watch: Job? = null
 
     /**
+     * [now] still holds the performance [record] of [p]: its pads, and no newer take over it. S-05-4: a song changed since (its
+     * parts, its bricks) still holds it.
+     */
+    private fun holds(now: Project, p: Project, record: PadTakeRecord?): Boolean =
+        PerfExport.takeOf(now) == record && now.liveTake == p.liveTake && (record != null || now.song == p.song)
+
+    /**
      * What the sheet says at the end, about the take [record] of [p]. C18-live-83: as soon as the
      * project holds another performance (or none), it goes: the new one's sheet starts from nothing.
      */
     private fun say(end: PerfStemsUi, p: Project, record: PadTakeRecord?) {
-        _stems.value = end
         watch?.cancel()
+        // N-05-1: another perf is open by now: its sheet hears nothing of this one.
+        if (!holds(vm.project.value, p, record)) {
+            if (_stems.value is PerfStemsUi.Running) _stems.value = PerfStemsUi.Idle
+            return
+        }
+        _stems.value = end
         watch = vm.viewModelScope.launch {
-            vm.project.first { PerfExport.takeOf(it) != record || it.song != p.song }
+            vm.project.first { !holds(it, p, record) }
             _stems.compareAndSet(end, PerfStemsUi.Idle)
         }
+    }
+
+    /** How far the writing under way is. */
+    private var progress = PerfStemsUi.Running(0, 0)
+    /** The perf being written, while it is. */
+    private var writes: (Project) -> Boolean = { false }
+
+    /** N-05-1: the writing under way, told only while its own perf is the project's (it goes on all the same). */
+    private fun tell(now: PerfStemsUi.Running) {
+        progress = now
+        follow(vm.project.value)
+    }
+
+    private fun follow(q: Project) {
+        if (writes(q)) _stems.value = progress else if (_stems.value is PerfStemsUi.Running) _stems.value = PerfStemsUi.Idle
     }
 
     /** C18-live-82: what went wrong, in plain words; the system's own go to the log only. */
@@ -190,13 +217,13 @@ class PerfShare(private val vm: RhythmViewModel) {
     fun shareStems(context: Context) {
         // A cancelled share still ending (its cleanup runs) counts too: a new one would see its notice closed.
         val other = when {
-            busy -> if (job?.isCancelled == true) tr("Un export est déjà en cours : attends qu'il finisse.") else return
+            busy -> if (job?.isCancelled == true || !writes(vm.project.value)) tr("Un partage est déjà en cours : attends qu'il finisse.") else return
             vm.videoBusy -> tr("Une vidéo est en cours : attends qu'elle finisse.")
-            vm.export.value.running || vm.exportBusy -> tr("Un export est déjà en cours : attends qu'il finisse.")
+            vm.export.value.running || vm.exportBusy -> tr("Un partage est déjà en cours : attends qu'il finisse.")
             else -> null
         }
         if (other != null) {
-            watch?.cancel()
+            if (!busy) watch?.cancel()  // a writing under way still follows its own perf
             _stems.value = PerfStemsUi.Failed(other)
             return
         }
@@ -209,7 +236,9 @@ class PerfShare(private val vm: RhythmViewModel) {
         val app = context.applicationContext
         val pads = record.pads
         watch?.cancel()
-        _stems.value = PerfStemsUi.Running(0, pads.size)
+        writes = { holds(it, p, record) }
+        tell(PerfStemsUi.Running(0, pads.size))
+        watch = vm.viewModelScope.launch { vm.project.collect { follow(it) } }
         ExportRun.begin(app, tr("Pistes de « %s »", DefaultNames.shown(p.name)), ::cancel)
         job = vm.viewModelScope.launch {
             val made = ArrayList<File>()
@@ -224,7 +253,7 @@ class PerfShare(private val vm: RhythmViewModel) {
                 val pan = track?.let { p.mixer.channels.getOrNull(AudioTrack.mixerChannel(it.id))?.pan } ?: 0f
                 val gain = (track?.clip?.gain ?: 1f) * (fader / 0.8f) * (fader / 0.8f)
                 for ((i, pad) in pads.withIndex()) {
-                    _stems.value = PerfStemsUi.Running(i, pads.size)
+                    tell(PerfStemsUi.Running(i, pads.size))
                     ExportRun.progress(i.toFloat() / pads.size, tr("Pad %1\$d sur %2\$d", i + 1, pads.size))
                     val clip = record.clips[pad]
                     val src = clip?.let { withContext(Dispatchers.IO) { runCatching { PadSound.shaped(vm.padSamples.read(it.file), it) }.getOrNull() } }
@@ -255,6 +284,7 @@ class PerfShare(private val vm: RhythmViewModel) {
                 shareForTest?.let { it(made.toList()) } ?: WavExporter.share(app, made, tr("Partager mes pistes"))
             } catch (e: CancellationException) {
                 made.forEach { it.delete() }
+                watch?.cancel()
                 if (_stems.value is PerfStemsUi.Running) _stems.value = PerfStemsUi.Idle
                 throw e
             } catch (e: Exception) {
@@ -276,13 +306,14 @@ class PerfShare(private val vm: RhythmViewModel) {
 
     /** Cancels: the job is kept until it has ended, so nothing new starts while it cleans up. */
     fun cancel() {
+        writes = { false }  // it no longer tells how far it is
         job?.cancel()
     }
 
     /** The sheet closed: what it said goes. */
     fun reset() {
-        if (job?.isCompleted == false) return
-        watch?.cancel()
+        if (busy && _stems.value is PerfStemsUi.Running) return
+        if (!busy) watch?.cancel()
         _stems.value = PerfStemsUi.Idle
     }
 }

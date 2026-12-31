@@ -113,6 +113,55 @@ Anciens tests changés, avec la phrase qui les remplace :
   - Regardés en entier : les 13, et les captures des tests P10 (carte acide en quatre langues à 320 dp et 200 %, glossaire, puce de mode, curseurs). Aucune capture commitée.
 - Balayage complet du tuto (`scripts/bench/tuto-sweep.sh`), sur 2604cc3eb697fc80eae267825176ffdfafb020a5 : **0 bloqué, 0 grave**, 31 finitions, les mêmes que celles du lot C18t ; détail dans `sieges/petites/controle/tuto-sweep/rapport.md`.
 
+## Pré-vol
+
+RECALÉ pour une seule raison : 42 fichiers absents de « fichiers: », tous venus de la base c943e4e56713bdbf69a083fbfeef4f74ef4463d9 (lots `rep-page-audio` et `rep-restes-mix`, pas encore dans l'intégration). Aucun n'a été changé par ce lot : chacun est identique, octet pour octet, à ce qu'il était au départ du lot (76ee92958cb1c6f826325857e40f105a3df76a7c). Un par un :
+
+- `app/src/main/java/com/pocketstudio/app/audiotracks/AudioTracksScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/live/LiveFx.kt`
+- `app/src/main/java/com/pocketstudio/app/mixer/MixerScreen.kt`
+- `app/src/main/java/com/pocketstudio/app/mixer/QuickFx.kt`
+- `app/src/main/java/com/pocketstudio/app/mixer/SimpleMix.kt`
+- `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`
+- `app/src/main/java/com/pocketstudio/app/rhythm/RvmAutomation.kt`
+- `app/src/main/java/com/pocketstudio/app/rhythm/RvmAutomationRecord.kt`
+- `app/src/main/java/com/pocketstudio/app/rhythm/RvmFilterSweep.kt`
+- `app/src/main/java/com/pocketstudio/app/rhythm/RvmInserts.kt`
+- `app/src/main/java/com/pocketstudio/app/ui/AppRootTabAudio.kt`
+- `app/src/main/java/com/pocketstudio/app/ui/AppRootTabVoice.kt`
+- `app/src/main/java/com/pocketstudio/app/ui/AppRootTracks.kt`
+- `app/src/main/java/com/pocketstudio/app/ui/AppSpaces.kt`
+- `app/src/test/java/com/pocketstudio/app/live/RepRestesMixKnobsTest.kt`
+- `app/src/test/java/com/pocketstudio/app/mixer/LevelWordsTest.kt`
+- `app/src/test/java/com/pocketstudio/app/mixer/RepRestesMixAmbienceTest.kt`
+- `app/src/test/java/com/pocketstudio/app/mixer/RepRestesMixVolumeTest.kt`
+- `app/src/test/java/com/pocketstudio/app/rhythm/RepRestesMixCurveElsewhereTest.kt`
+- `app/src/test/java/com/pocketstudio/app/rhythm/RepRestesMixSweepTest.kt`
+- `app/src/test/java/com/pocketstudio/app/ui/RepPageAudioReachTest.kt`
+- `app/src/test/java/com/pocketstudio/app/ui/RepPageAudioRemixHeadTest.kt`
+- `app/src/test/java/com/pocketstudio/app/ui/RepPageAudioWaitingTest.kt`
+- `project-model/src/main/kotlin/com/pocketstudio/model/Effects.kt`
+- `project-model/src/main/kotlin/com/pocketstudio/model/Project.kt`
+- `project-model/src/main/kotlin/com/pocketstudio/model/StarterWizard.kt`
+- `project-model/src/main/resources/i18n/ar/p_02.json`
+- `project-model/src/main/resources/i18n/de/p_02.json`
+- `project-model/src/main/resources/i18n/en/p_02.json`
+- `project-model/src/main/resources/i18n/es/p_02.json`
+- `project-model/src/main/resources/i18n/hi/p_02.json`
+- `project-model/src/main/resources/i18n/id/p_02.json`
+- `project-model/src/main/resources/i18n/it/p_02.json`
+- `project-model/src/main/resources/i18n/ja/p_02.json`
+- `project-model/src/main/resources/i18n/ko/p_02.json`
+- `project-model/src/main/resources/i18n/nl/p_02.json`
+- `project-model/src/main/resources/i18n/pl/p_02.json`
+- `project-model/src/main/resources/i18n/pt-BR/p_02.json`
+- `project-model/src/main/resources/i18n/tr/p_02.json`
+- `project-model/src/main/resources/i18n/zh-CN/p_02.json`
+- `project-model/src/test/kotlin/com/pocketstudio/model/RepRestesMixJsonTest.kt`
+- `scripts/bench/garde-classes.txt`
+
+Sans les branches `eq/rep-page-audio` et `eq/rep-restes-mix` dans le clone, le pré-vol refuse aussi `docs/decisions/rep-page-audio.md`, `docs/decisions/rep-restes-mix.md` et quatre rouges (10e2372b08, 52fa2cbc95, da1fa0e713, f67513a8ef) : les récupérer avant de le lancer.
+
 ## Pas vert
 
 - `C18tN11AcidTest#leBoutonEntoureEcritLaLigneDemandee` : **instable, ne vient pas du lot.** Rouge une fois dans la longue série (ligne 167, « the step is ticked »). Mesures, base 76ee92958 contre lot : même série de 120 classes (toutes celles de la 303 et de C18T-N1x, trois à la fois), deux passages de chaque côté, 0 rouge ; la classe seule avec douze boucles qui occupent les quatre cœurs, trois passages de chaque côté, 0 rouge. Cause : le test attend 500 ms de temps virtuel, alors que le tuto vérifie l'étape sur `Dispatchers.Default`, en temps réel (`TutoController.kt:272`). Prouvé en occupant ce fil 3 s juste avant le toucher (essai non commité) : la même assertion tombe, à l'identique sur la base et sur le lot. Remède, hors du lot : attendre l'étape cochée (`await`, déjà dans la classe) au lieu d'un temps fixe.

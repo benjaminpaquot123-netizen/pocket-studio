@@ -103,4 +103,38 @@ class T1812AcidGridTest {
         idle(200)
         assertEquals(note.copy(accent = true), acid.steps[3])
     }
+
+    @Test
+    fun theGridHoldsStillBetweenTouches() {
+        show()
+        compose.onNodeWithTag("acid_step_9").performScrollTo()
+        idle(400)
+        val before = top("acid_step_9")
+        listOf(8, 9, 10, 11, 12).forEach { step ->
+            compose.onNodeWithTag("acid_step_$step").performClick()
+            idle(240)
+            assertEquals("the grid moved after step $step", before, top("acid_step_9"), 0.5f)
+        }
+    }
+
+    /** The marks came into sight once the finger stopped: from then on, the page is the user's. */
+    @Test
+    fun onceTheMarksShowTheGridHoldsStillForGood() {
+        show()
+        compose.onNodeWithTag("acid_step_9").performScrollTo()
+        idle(400)
+        compose.onNodeWithTag("acid_step_9").performClick()
+        idle(1_200)
+        compose.onNodeWithTag("acid_step_9").performScrollTo()
+        // The user goes back up to the grid.
+        compose.onNodeWithTag("acid").performTouchInput { down(center); moveBy(androidx.compose.ui.geometry.Offset(0f, 300f)); up() }
+        idle(800)
+        val before = top("acid_step_9")
+        listOf(10, 11).forEach { step ->
+            compose.onNodeWithTag("acid_step_$step").performClick()
+            idle(1_200)
+            assertEquals("the grid moved after step $step", before, top("acid_step_9"), 0.5f)
+        }
+        assertTrue(selected == 11)
+    }
 }

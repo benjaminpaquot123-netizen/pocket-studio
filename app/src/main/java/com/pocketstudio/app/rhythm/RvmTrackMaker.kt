@@ -35,7 +35,6 @@ internal fun RhythmViewModel.addTrackOfBody(kind: com.pocketstudio.model.TrackKi
     pushAutomation()
     selectTrack(id)
     if (write) _notice.value = tr("Mélodie écrite : 8 mesures dans la tonalité du morceau, dans la partie %s. « Annuler » la retire.", project.value.sceneTitle(project.value.scene)).also { melodySaid = it to id }
-    else saidDone(tr("Piste « %s » ajoutée.", com.pocketstudio.model.DefaultNames.shown(project.value.track(id).name)))  // V2-334
     AppLog.add("Piste ajoutée : ${project.value.track(id).name}${if (write) " (mélodie écrite)" else ""}")
 }
 

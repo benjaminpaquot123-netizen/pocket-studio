@@ -161,7 +161,7 @@ private fun RhythmViewModel.writePadsAtClose(
     start: Int, end: Int, songStart: Int, bpm: Double,
 ) {
     val words = com.pocketstudio.app.padlive.KeptTake.closing(
-        projectId, tr("Les pads live de cette prise n'ont pas pu être écrits."),
+        projectId, store.folder(projectId), tr("Les pads live de cette prise n'ont pas pu être écrits."),
         tr("Les pads live de ta prise n'ont pas pu être écrits dans « %s ».", DefaultNames.shown(project.value.name)),
     )
     // Two takes may end together: rendered side by side, each goes into the project after the one before it.
@@ -187,7 +187,7 @@ private fun RhythmViewModel.writePadsAtClose(
             val gone = takeForgotten(was, project.value)
             if (!session.flush()) return@launch words.say()
             // S-91-11: the old take these pads pushed out is said by its name, on the next project opened.
-            if (gone != null) words.say(gone)
+            if (gone != null) words.say(gone) else words.kept()
             AppLog.add("Live : pads gardés à la fermeture (${spans.size} passages)")
         } finally {
             done.complete(Unit)

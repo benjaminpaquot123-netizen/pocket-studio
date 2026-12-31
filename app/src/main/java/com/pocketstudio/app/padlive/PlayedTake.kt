@@ -136,7 +136,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
         }
         // S-n10-7: what the project just closed ended with it.
         val sounds = vm.project.value.audioTracks.flatMapTo(HashSet()) { t -> (listOfNotNull(t.clip) + t.otherTakes).map { it.file } }
-        KeptTake.lastWord(vm.projectId, sounds)?.let { said -> vm._notice.value = listOfNotNull(vm._notice.value, said).joinToString("\n\n") }
+        KeptTake.lastWord(vm.projectId, sounds, vm.store.folder(vm.projectId))?.let { said -> vm._notice.value = listOfNotNull(vm._notice.value, said).joinToString("\n\n") }
     }
 
     /** [k] waits for its place, as its sheet shows it. */
@@ -708,6 +708,9 @@ internal class KeptTake(
     companion object {
         /** In the project's folder, beside its sounds. */
         const val FOLDER = "take"
+
+        /** The start of the marks of a closing, in the project's folder. */
+        private const val MARK = "pads-closing-"
         private const val ABOUT = ".take"
         private val files = Any()
 
@@ -769,36 +772,85 @@ internal class KeptTake(
 
         /**
          * S-20-7: the project closed still writes something: [here] is said when it is opened again, [elsewhere] on another
-         * one opened first, after what [closed] had to say, unless it is [Closing.written] (or taken back) before.
+         * one opened first, after what [closed] had to say, unless it is [Closing.written] (or taken back) before. A mark
+         * in the project's [folder] says it too: the app may be swept away before the end.
          */
         @Synchronized
-        fun closing(project: String, here: String, elsewhere: String): Closing = Closing(project, here, elsewhere).also { closings += it }
+        fun closing(project: String, folder: File, here: String, elsewhere: String): Closing =
+            Closing(project, File(folder, MARK + System.nanoTime() + ".txt"), here, elsewhere).also {
+                closings += it
+                it.mark()
+            }
 
         /** What [closing] has to say. */
-        class Closing internal constructor(internal val project: String, internal var here: String, internal var elsewhere: String) {
+        class Closing internal constructor(internal val project: String, internal val disk: File, internal var here: String, internal var elsewhere: String) {
             /** The sound it wrote: the project opened again must hold it (it may have been read just before). */
             internal var file: String? = null
 
+            /** On the disk, as in memory; a project thrown away meanwhile is never made again. */
+            internal fun mark() {
+                if (disk.parentFile?.isDirectory != true) return
+                try {
+                    disk.writeText(file.orEmpty() + "\n" + here)
+                } catch (e: java.io.IOException) {
+                    AppLog.add("Pad Live : marque de fermeture non écrite (${e.message ?: e.javaClass.simpleName})")
+                }
+            }
+
             /** Nothing to say after all. */
-            fun unsay(): Unit = synchronized(KeptTake) { closings -= this }
+            fun unsay(): Unit = synchronized(KeptTake) {
+                closings -= this
+                kept()
+            }
+
+            /** It is in the project, on the disk. */
+            fun kept() {
+                disk.delete()
+            }
 
             /** [sound] is about to be in the project; false: a project was opened meanwhile, that heard it was not. */
-            fun written(sound: String): Boolean = synchronized(KeptTake) { (this in closings).also { if (it) file = sound } }
+            fun written(sound: String): Boolean = synchronized(KeptTake) {
+                (this in closings).also {
+                    if (it) {
+                        file = sound
+                        mark()
+                    }
+                }
+            }
 
             /** It was not, after all, or [instead] is to be said. */
             fun say(instead: String? = null): Unit = synchronized(KeptTake) {
                 file = null
                 if (instead != null) { here = instead; elsewhere = instead }
                 if (this !in closings) closings += this
+                mark()
             }
         }
 
-        /** What the projects closed have to say on [project], once; [sounds]: those of its audio tracks. */
+        /** What the marks of [folder] say, left by an app swept away as the project closed; [sounds] tells those that ended well. */
+        private fun marked(folder: File?, sounds: Set<String>): List<String> {
+            val live = closings.mapTo(HashSet()) { it.disk.name }
+            return folder?.listFiles { f -> f.name.startsWith(MARK) && f.name !in live }.orEmpty().sortedBy { it.name }.mapNotNull { f ->
+                val lines = try {
+                    f.readText().split("\n", limit = 2)
+                } catch (e: java.io.IOException) {
+                    AppLog.add("Pad Live : marque de fermeture illisible (${e.message ?: e.javaClass.simpleName})")
+                    return@mapNotNull null
+                }
+                f.delete()
+                lines.getOrNull(1)?.takeIf { it.isNotBlank() && lines[0] !in sounds }
+            }
+        }
+
+        /** What the projects closed have to say on [project], once; [sounds]: those of its audio tracks; [folder]: its own. */
         @Synchronized
-        fun lastWord(project: String, sounds: Set<String>): String? {
+        fun lastWord(project: String, sounds: Set<String>, folder: File? = null): String? {
             val word = last?.takeIf { (from, _, word) -> from != project || !word.elsewhere }?.let { (_, name, word) -> word.words.format(name) }
             val lost = closings.filter { c -> c.file.let { it == null || (c.project == project && it !in sounds) } }
-                .map { if (it.project == project) it.here else it.elsewhere }
+                .map {
+                    it.disk.delete()
+                    if (it.project == project) it.here else it.elsewhere
+                } + marked(folder, sounds)
             last = null
             closings.clear()
             return (listOfNotNull(word) + lost.distinct()).takeIf { it.isNotEmpty() }?.joinToString(" ")

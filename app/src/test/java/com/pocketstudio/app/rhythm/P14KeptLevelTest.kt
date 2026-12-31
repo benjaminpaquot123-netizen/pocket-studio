@@ -56,6 +56,31 @@ class P14KeptLevelTest : P14Vm() {
         assertEquals("and it is shown as chosen", other.name, SoundLibrary.synthShown(vm.shown.synth, emptyList()))
     }
 
+    /** C18-rythme-392, by way of a pack's instrument: its fallback takes the synth's place, not the volume set. */
+    @Test
+    fun aPacksInstrumentKeepsTheVolumeISet() {
+        val vm = open(Project())
+        vm.setSynthParam(SynthPatch.LEVEL, 0.37f)
+        vm.useMultiInstrument("pack-p14", "Piano de test", "")
+        assertEquals(com.pocketstudio.model.InstrumentTrack.ENGINE_MULTI, vm.shown.engine)
+        assertEquals("under the instrument", 0.37f, vm.shown.synth.get(SynthPatch.LEVEL), 0.0001f)
+        val other = SoundLibrary.SYNTH[3]
+        vm.applySynthPreset(other.sound, name = other.name)
+        assertEquals("back on the synth", 0.37f, vm.shown.synth.get(SynthPatch.LEVEL), 0.0001f)
+    }
+
+    /** C18-rythme-392: a sound of the library kept as it is stays a sound of the library when chosen. */
+    @Test
+    fun aLibrarySoundAlsoKeptKeepsTheVolumeISet() {
+        val vm = open(Project())
+        val other = SoundLibrary.SYNTH[3]
+        vm.applySynthPreset(other.sound, name = other.name)
+        vm.keepSynthSound(0, "Gardé")
+        vm.setSynthParam(SynthPatch.LEVEL, 0.37f)
+        vm.applySynthPreset(other.sound, name = other.name)
+        assertEquals(0.37f, vm.shown.synth.get(SynthPatch.LEVEL), 0.0001f)
+    }
+
     /** Control: a volume never touched, every sound comes with its own. */
     @Test
     fun aVolumeNeverSetIsTheSoundsOwn() {

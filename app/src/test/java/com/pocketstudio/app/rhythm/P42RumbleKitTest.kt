@@ -68,7 +68,7 @@ class P42RumbleKitTest {
         for (l in Lang.entries - Lang.FR) {
             I18n.lang = l
             for (text in listOf(said(mapOf(7 to rumble)), said(mapOf(StudioDrums.LANE_808 to bass, 7 to rumble)))) {
-                assertTrue("${l.code}: $text", "House" in text && "8" in text && "reste sur" !in text && "Fait" !in text)
+                assertTrue("${l.code}: $text", "House" in text && "8" in text.replace("808", "") && "reste sur" !in text && "Fait" !in text)
             }
         }
     }

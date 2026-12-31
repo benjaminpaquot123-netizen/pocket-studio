@@ -112,4 +112,14 @@ class P42FillTest {
             }
         }
     }
+
+    /** Away from the roll, a spread hit plays as in the other bars (a project never keeps a hit under it: sanitized). */
+    @Test
+    fun control_aSpreadHitAwayFromTheRollKeepsItsLength() {
+        val spread = Hit(repeats = 3, span = 4)
+        val plain = beat(16, 0 to (0 to listOf(0, 4, 8, 12)), 1 to (0 to listOf(4)), 3 to (0 to listOf(0, 2, 4)))
+        val after = song(plain.copy(lanes = plain.lanes.mapIndexed { i, l -> if (i == 3) l.copy(hits = l.hits + (0 to spread)) else l })).filled()
+        assertTrue("the song has rolls", after.rolls().isNotEmpty())
+        for (part in after.song) assertEquals(spread, after.allScenes[part.sceneFor(SongPart.DRUMS)].drums.lanes[3].hits[0])
+    }
 }

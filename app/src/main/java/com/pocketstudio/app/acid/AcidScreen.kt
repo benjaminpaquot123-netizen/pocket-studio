@@ -340,7 +340,8 @@ private fun StepGrid(
                             onLongClickLabel = if (simple) tr("Plus fort") else tr("Accent"),
                             onLongClick = {
                                 actions.selectStep(i)
-                                actions.editStep(::accentSwitched)
+                                // V2-017: a silence kept (« Verrou ») does not start to play.
+                                if (acid.steps[i].gate || hint != null || i !in acid.locked) actions.editStep(::accentSwitched)
                             },
                         ) {
                             actions.selectStep(i)

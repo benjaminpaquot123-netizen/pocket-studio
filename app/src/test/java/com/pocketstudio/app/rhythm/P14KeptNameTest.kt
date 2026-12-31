@@ -93,5 +93,8 @@ class P14KeptNameTest : P14Vm() {
         assertEquals("Presque lui", vm.keptSoundName(0))
         vm.setSynthParam(SynthPatch.CUTOFF, cutoff)
         assertNull(vm.keptSoundName(0))
+        // Its volume is no part of what it is: still that library sound (C18-rythme-392).
+        vm.setSynthParam(SynthPatch.LEVEL, 0.37f)
+        assertNull("only its volume set", vm.keptSoundName(0))
     }
 }

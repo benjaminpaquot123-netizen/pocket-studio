@@ -674,7 +674,8 @@ private fun Modifier.boardPinch(state: StemBoardView, fingers: BoardFingers): Mo
 /**
  * The board's gestures. On a curve ([stem] >= 0): sliding chooses a stretch (or moves the handle
  * under the finger), a touch clears it, a long press then a slide scrolls; sliding up or down is
- * the page's, that scrolls (C18-remix-163). On the ruler ([stem] -1): sliding scrolls. Two fingers: [boardPinch].
+ * the page's, that scrolls (C18-remix-163), from the ruler too (S-42-6). On the ruler ([stem] -1): sliding sideways
+ * scrolls the song. Two fingers: [boardPinch].
  */
 private fun Modifier.boardGestures(state: StemBoardView, fingers: BoardFingers, stem: Int, snap: () -> BeatGrid?, onLongPress: () -> Unit): Modifier =
     pointerInput(state, fingers, stem) {
@@ -697,7 +698,7 @@ private fun Modifier.boardGestures(state: StemBoardView, fingers: BoardFingers, 
                         (c.position - down.position).getDistance() > slop -> {
                             val moved = c.position - down.position
                             // Left unconsumed, the page scrolls; sideways it is ours, the page never takes it.
-                            if (stem >= 0 && abs(moved.y) > abs(moved.x)) Gesture.Page else Gesture.Slide.also { c.consume() }
+                            if (abs(moved.y) > abs(moved.x)) Gesture.Page else Gesture.Slide.also { c.consume() }
                         }
                         else -> null
                     }

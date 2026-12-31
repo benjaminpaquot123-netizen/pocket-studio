@@ -1,3 +1,5 @@
+relu : e15cff8aee473a908aaaa60142a558bf99e0bc5f
+
 # Relecture neuve : REP-RESTES-FIL
 Relu : 6d4371b4fb627ce51eb23f3bdbfc73e52b38474d
 
@@ -29,5 +31,25 @@ J'ai lu les 9 commits de code, leurs appelants, l'historique d'annulation, la pa
 5. **Détail, déjà là avant le lot** : `RvmScenes.kt:51-52`. Sans morceau, pendant le passage unique, toucher une autre partie lâche la fin : la nouvelle partie boucle alors que « Arrêter » est choisi.
 
 Pas vert, selon le rapport du lot : `Cma89RecordStaysPutTest` (point 11 de la fiche, laissé, cause hors liste), `ArchitectureRulesTest#oneSoundBrowser` et `CountWordsTest` (hérités). Le pré-vol y est aussi noté RECALÉ, à cause des lots de base empilés.
+
+## Fusion de relais du paquet 54, relue par un relecteur neuf
+
+### rep-restes-fil : relecture de la fusion posée sur p-33
+
+Tête lue : `e15cff8aee` (parents `a51409a32b`, `1688420ac4`).
+
+Lu et vu :
+- Fusion sans conflit résolu à la main (remerge-diff vide). Chaque fichier de code changé des deux côtés est identique soit au lot, soit à la pile : aucun fichier mélangé. Apport net : 21 fichiers.
+- Après la relecture d'origine (`6d4371b4fb`), un seul commit de texte.
+- Code lu en entier : SongVersionsSheet, RvmDrumBars, RvmHistory, RvmListenChoice, RvmPlaySong, RvmRecordNotes, RvmTempoSet, RvmWholeSong, SimpleMelody, SongVersions.
+- Interaction avec `ProjectSession.kt` de la pile (verrou `changing` autour de chaque changement) : `sheetTempo` (`RvmTempoSet.kt:66-88`) garde le même ordre d'appels ; le verrou se reprend dans le même fil, pas de blocage vu.
+- Interaction avec `RvmStage.kt:249` (`songEnded` dit maintenant que les boucles des pads s'arrêtent) : la fin d'un seul passage (`RvmWholeSong.kt`, `endAloneAfterOnePass`) y passe ; il n'écrase pas un message neuf.
+- Ligne « fichiers: » du rapport : vraie. Les deux tests `padlive/C18t20LiveRetourTest.kt` et `L22PadLiveTempoTest.kt` y sont, mais la pile les contient déjà à l'identique.
+- JSON valides, les 2 textes ajoutés présents dans les 14 langues ; aucun lien symbolique, audio, secret ni titre de chanson.
+
+Constats :
+- mineur, doute non prouvé, déjà sur l'origine : `RvmListenChoice.kt:24`, `loopWas` n'est mis à jour que par `keepLoopChoice`. Si un autre projet s'ouvre dans le même ViewModel, la première comparaison pourrait partir de l'ancien projet. Effet au pire : un départ mal choisi une fois.
+
+Pas vérifié : aucun test joué par moi, aucune compilation ; où l'ouverture d'un projet fixe `_loopPart` hors de `RhythmViewModel.kt:1174`.
 
 Verdict : 0 bloquant, 0 grave

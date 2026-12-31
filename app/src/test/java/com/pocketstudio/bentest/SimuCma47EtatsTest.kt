@@ -263,12 +263,9 @@ class SimuCma47EtatsTest {
         touche("Structure")
         patiente(5)
         touche("Parties")
-        touche("· Drop")
-        repeat(3) {
-            val plus = compose.onAllNodes(SemanticsMatcher("plus") { "Une fois de plus" in mots(it) })
-            plus[plus.fetchSemanticsNodes().lastIndex].performTouchInput { click() }
-            poser()
-        }
+        val plus = compose.onAllNodes(SemanticsMatcher("plus") { "Une fois de plus" in mots(it) }).fetchSemanticsNodes()
+        assertEquals("une seule partie dans le morceau, donc un seul « + » ; vu : ${lu()}", 1, plus.size)
+        repeat(3) { touche("Une fois de plus") }
         assertTrue("« × 4 » sur la ligne du Drop ; vu : ${lu()}", voit("× 4"))
         photo("$nom-7-quatre")
         if (boutons("Y aller").isEmpty()) touche("Déplier")

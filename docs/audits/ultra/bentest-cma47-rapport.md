@@ -5,6 +5,7 @@ Branche `eq/bentest-cma47`, base 7d06064b64d6bddf672262f3fb15aa5024fafd8e. Rien 
 ## Tests du lot et chemins (pour le pré-vol)
 
 tests: *SimuConsignesTest *SimuBenjaminTest *RecetteRepriseTest *PaquetsTest
+fichiers: app/src/benTest/java/com/pocketstudio/bentest/BenTestActivity.kt, app/src/benTest/java/com/pocketstudio/bentest/RecetteReprise.kt, app/src/benTest/java/com/pocketstudio/bentest/RecetteRobot.kt, app/src/test/java/com/pocketstudio/bentest/SimuBenjaminTest.kt, app/src/test/java/com/pocketstudio/bentest/SimuConsignesTest.kt
 
 chemin: CMA-47, consigne suivie depuis un tuto déjà avancé | test: SimuConsignesTest#cma47_fromHomeAcrossTheGraph
 chemin: CMA-47, même consigne depuis un morceau vide | test: SimuConsignesTest#cma47_filterCurve

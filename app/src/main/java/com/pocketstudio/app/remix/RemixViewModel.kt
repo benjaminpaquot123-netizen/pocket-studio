@@ -9,6 +9,7 @@ import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.net.Uri
+import android.widget.Toast
 import android.provider.OpenableColumns
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
@@ -132,9 +133,12 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
     fun playAll(set: StemSet) {
         val p = _preview.value
         if (p != null && p.setId == set.id) {
-            if (!p.loading && NativeEngine.isAvailable && takeSound()) {
+            if (p.loading || !NativeEngine.isAvailable) return
+            if (takeSound()) {
                 NativeEngine.playPreview(true)
                 _preview.value = p.copy(playing = true)
+            } else {
+                sayRefused()
             }
             return
         }
@@ -155,9 +159,10 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun start(set: StemSet, on: List<Boolean>) {
-        stop()
+        // S-33-1: the phone's sound stays ours from one song to the next, or another app's music came back in between.
+        quiet()
         heard[set.id] = on
-        if (!NativeEngine.isAvailable) return
+        if (!NativeEngine.isAvailable) return giveSound()
         NativeEngine.playPreview(false)  // whatever else is being listened to
         _preview.value = StemPreview(set.id, on, loading = true)
         previewJob = viewModelScope.launch {
@@ -173,6 +178,7 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
                 if (loaded == null && isActive) {
                     AppLog.add("Remix : écoute impossible de « ${set.name} »")
                     _preview.value = null
+                    giveSound()
                 }
                 return@launch
             }
@@ -182,13 +188,23 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
             p.on.forEachIndexed { i, v -> NativeEngine.setPreviewParam(i, MUTE, if (v) 0f else 1f) }
             // Refused (a phone call): the song is there, silent, and ▶ asks again.
             val ours = takeSound()
-            if (ours) NativeEngine.playPreview(true)
+            if (ours) NativeEngine.playPreview(true) else sayRefused()
             _preview.value = p.copy(loading = false, playing = ours, frames = loaded.frames)
         }
     }
 
+    /** S-33-1: the phone keeps its sound: said, or « Écouter » looked dead. */
+    private fun sayRefused() {
+        Toast.makeText(getApplication(), tr("Un appel ou une autre appli utilise le son : réessaie après."), Toast.LENGTH_LONG).show()
+    }
+
     fun stop() {
         giveSound()
+        quiet()
+    }
+
+    /** The song listened to leaves the engine; the phone's sound stays asked for ([giveSound] gives it back). */
+    private fun quiet() {
         previewJob?.cancel()
         previewJob = null
         val old = previewStems

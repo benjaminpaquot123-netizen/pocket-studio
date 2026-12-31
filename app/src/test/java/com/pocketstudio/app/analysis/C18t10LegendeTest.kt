@@ -39,14 +39,16 @@ class C18t10LegendeTest {
         compose.waitForIdle()
     }
 
+    /**
+     * The legend's words, from the lows to the highs. V2-200 (lot P-06) replaced the one line « Graves · Médiums · Aigus » by a
+     * word per zone: « Je regarde le spectre : chaque mot est sous sa zone. »
+     */
+    private fun words(): List<SemanticsNode> = node("spectrum_legend").children.also { assertTrue("${it.size} words", it.size == 3) }
+
     /** The first word of the legend (the lows) is on the side of the first bars: the left, whatever the language. */
     private fun assertLowsOnTheLeft() {
-        val out = mutableListOf<TextLayoutResult>()
-        node("spectrum_legend").config[SemanticsActions.GetTextLayoutResult].action?.invoke(out)
-        val t = out.single()
-        val lows = t.getBoundingBox(0).left
-        val highs = t.getBoundingBox(t.layoutInput.text.length - 1).left
-        assertTrue("« ${t.layoutInput.text} » : lows at $lows px, highs at $highs px", lows < highs)
+        val at = words().map { it.boundsInRoot.center.x }
+        assertTrue("lows, mids, highs at $at px", at[0] < at[1] && at[1] < at[2])
     }
 
     private fun spectrum(lang: Lang, way: LayoutDirection) {
@@ -64,11 +66,12 @@ class C18t10LegendeTest {
     @Test
     fun inArabicTheLowsAreUnderTheLowestBars() {
         spectrum(Lang.AR, LayoutDirection.Rtl)
-        val legend = node("spectrum_legend")
-        val out = mutableListOf<TextLayoutResult>()
-        legend.config[SemanticsActions.GetTextLayoutResult].action?.invoke(out)
         val bars = node("spectrum").boundsInRoot
-        val lows = legend.boundsInRoot.left + out.single().getBoundingBox(0).right - bars.left
+        val word = words().first()
+        val out = mutableListOf<TextLayoutResult>()
+        word.config[SemanticsActions.GetTextLayoutResult].action?.invoke(out)
+        val r = out.single()
+        val lows = word.boundsInRoot.left + (0 until r.layoutInput.text.length).maxOf { r.getBoundingBox(it).right } - bars.left
         assertTrue("the lows end at $lows px of ${bars.width}", lows < bars.width / 3)
     }
 }

@@ -1,0 +1,14 @@
+Écran 195 (1200x540)
+icône (liste) « Chapitres » @ 1056,48
+texte « Range tes parties Chapitre 11/16 · Étape 2/2 · 1/2 · Pro » @ 513,48
+icône ⌄ @ 1143,48
+texte « À toi : donne les durées : Intro 16 mesures, Intro 2 16, Drop 32, Break 12, Montée 4, Drop 2 32 et Fin 16 (« Donner les durées conseillées » le fait d'un coup). » [coupé] @ 600,129
+icône « Lire la suite » ⌄ @ 600,180
+bouton ⊕ «   Donner les durées conseillées » @ 600,267
+bouton (œil) «  Montre-moi » @ 600,351
+icône ← «  Précédent » @ 107,432
+icône « Suivant  » → @ 1105,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

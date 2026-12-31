@@ -1,0 +1,35 @@
+Écran 141 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 289,42
+texte « Pro » @ 605,42
+bouton « A » ▾ @ 680,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » @ 60,180
+onglet (touches de piano) « Sons » [sélectionné] @ 60,240
+onglet (curseurs) « Mix » @ 60,300
+onglet « Live » (neuf points) [coupé] @ 60,345
+onglet « Batterie 16 pads » @ 199,183
+onglet « Voix Micro » @ 330,183
+onglet « Remix Séparer » @ 460,183
+bouton « Basse Plaits » @ 588,183
+bouton « Accords Pluck » @ 716,183
+bouton « Mélodie Lead filtré » ⋮ @ 881,183
+icône ♪ « Son » @ 1033,183
+bouton « Effets » [coupé] @ 1128,183
+icône → @ 1182,183
+dessin @ 660,261
+texte « Morph » @ 646,261
+texte « 70 » @ 1150,261
+curseur [état « 70 », à 70 %, poignée @ 859,324] @ 660,324
+icône « À toi : sur la piste Mélodie, touche « Régler le son de la piste ↓ » : ce bouton est tout en haut de la page des notes, juste sous « Clavier » et « Notes » (fais défiler la page vers le haut pour le voir). Puis monte la « Coupure » et la « Résonance » d'au moins 15 chacune : le riff siffle et mord. Lire » ⌃ @ 564,432
+icône ⌃ @ 1143,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

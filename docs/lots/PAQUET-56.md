@@ -30,8 +30,20 @@ T18-12 contient T18-09 ; P-49 contient T18-15 et P-68 ; P-14 contient les huit a
 PRÊT : P-40, P-36, P-42. Les 11 autres sont refusés ; un refus n'est dit « dû aux bases » que s'il disparaît une fois les bases entrées.
 
 ## Ordre
-Changé : P-40, P-36 et P-42 d'abord (PRÊTS sans relais). P-42 avant P-68 et P-41 : ces deux lots ont de toute façon besoin d'un relais, P-42 non.
+Changé par rapport à la proposition de la fiche :
+1. P-40, P-36 et P-42 d'abord : PRÊTS sans relais. P-42 avant P-68 et P-41, qui ont de toute façon besoin d'un relais.
+2. T18-09, T18-12, T18-18, puis T18-15 : T18-12 contient T18-09, et T18-15 partage des fichiers avec les trois autres.
+3. P-35, P-41, P-08, P-10, puis P-68 ; enfin P-49 (contient T18-15 et P-68) et P-14 (contient la pile).
+
+Une porte lit d'abord les branches distantes : celle de T18-09, seule, a été refusée une fois (`RhythmViewModel.kt` partagé avec l'ancienne tête de T18-15). Rien n'a été fusionné. Les relais testés sont poussés avant de la rejouer.
 
 ## Entrées
 | Rang | Lot | Entrée | Relais | Juge après |
 |---|---|---|---|---|
+| 1 | P-40 | `b1ed04314b` | aucun | mesuré avec les deux suivants |
+| 2 | P-36 | `b8eed0635b` | aucun | idem |
+| 3 | P-42 | `64d671229a` | aucun | 1186 : 3 « fusion sans trace » (soldées par le morceau `traces`) et 3 de P-42 |
+
+## Pour le chef
+- S-t1804-3 (dit « non pris » par P-08) et S-77-1 (dit « non pris » par P-41) sont déjà traités par P-34, entré au paquet 55 : ne pas les rouvrir.
+- Le commit 2329d196e4 de cette branche porte par erreur une ligne qui nomme un modèle. Ni amend ni force-push permis : il reste, dit ici.

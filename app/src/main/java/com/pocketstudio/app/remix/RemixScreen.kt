@@ -365,13 +365,16 @@ fun RemixScreen(
     androidx.compose.runtime.LaunchedEffect(Unit) {
         if (cutLeft) cutBack = null
         // C18-rythme-322: a song cut apart stayed open after « Accueil », and its board opened in place of the project's
-        // song. Closed as the page opens, once the cut has saved: never while a cut is open or asked for.
-        if (cutLeft || (!cutOpen && cutFor == null && cutAsked == null)) actions.cutClosed()
+        // song. Closed as the page opens, once the cut has saved: never while a cut is open or asked for (N-77-1: the same
+        // song asked for again after « Accueil » closed under its own cut, which then showed the project's song).
+        if (cutAsked == null && (cutLeft || (!cutOpen && cutFor == null))) actions.cutClosed()
     }
     // V1-053: before the pages below, which take the whole screen and never reached it: the cut asked for goes over them.
     androidx.compose.runtime.LaunchedEffect(cutAsked) {
         val asked = cutAsked ?: return@LaunchedEffect
-        ui.sets.firstOrNull { it.id == asked }?.let { set ->
+        val set = ui.sets.firstOrNull { it.id == asked }
+        // The song asked for is gone: what « Accueil » left open is closed, as above.
+        if (set == null) { if (cutLeft && !cutOpen) actions.cutClosed() } else {
             workshopOpen = null
             cutBack = null
             cutAgain = null

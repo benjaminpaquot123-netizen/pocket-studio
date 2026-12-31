@@ -1,9 +1,9 @@
 {
   "Prises (%d)": "Tomas (%d)",
-  "Refaire un passage": "Rehacer un pasaje",
-  "Refaire la mes. %d": "Rehacer el compás %d",
-  "Refaire mes. %1$d-%2$d": "Rehacer compases %1$d-%2$d",
-  "Recale d'abord la prise sur le tempo pour refaire un passage.": "Ajusta primero la toma al tempo para rehacer un pasaje.",
+  "Refaire un passage": "Regrabar un pasaje",
+  "Refaire la mes. %d": "Regrabar el compás %d",
+  "Refaire mes. %1$d-%2$d": "Regrabar compases %1$d-%2$d",
+  "Recale d'abord la prise sur le tempo pour refaire un passage.": "Ajusta primero la toma al tempo para regrabar un pasaje.",
   "La musique repart du début de la partie ; seul ce passage est remplacé, la prise entière reste dans les prises.": "La música vuelve a empezar desde el inicio de la parte; solo se sustituye ese pasaje, la toma entera se queda en las tomas.",
   "Enregistrer mes pads": "Grabar mis pads",
   "Enregistrer ma mélodie": "Grabar mi melodía",

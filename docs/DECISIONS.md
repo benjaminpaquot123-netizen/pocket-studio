@@ -2414,3 +2414,4 @@
 - 2026-12-31 · lot « restes-ecrans » (rep) : 6 décision(s) dans `docs/decisions/rep-restes-ecrans.md`
 - 2026-12-31 · lot « demo » (rep) : 5 décision(s) dans `docs/decisions/rep-demo.md`
 - 2026-12-31 · lot « 34 » (p) : 15 décision(s) dans `docs/decisions/p-34.md`
+- 2026-12-31 · lot « 06 » (p) : 11 décision(s) dans `docs/decisions/p-06.md`

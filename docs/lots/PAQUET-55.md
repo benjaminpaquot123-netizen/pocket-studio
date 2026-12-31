@@ -110,19 +110,33 @@ Le rouge : `prevol-controles` sur `b94927999c`, `test_etendue.py`, `test_the_che
 ## Pré-vol large
 Premier passage, code `ba5535c04d`, **périmé par la correction `03b6bf18b9`** ; les morceaux que l'entrée nomme sont rejoués sur le code corrigé (tampons sur `eq/porte/paquet-55/…`).
 
-| Morceau | Résultat |
-|---|---|
-| `filtres` | vert, 2497 s (275 s au paquet 54 : 18 lots ici) |
-| `prevol-modele` | vert, 395 s |
-| `prevol-classes` | vert, 1266 s |
-| `prevol-garde` | vert, 941 s |
-| `rejeux-1` | vert, 2579 s (premier passage coupé sans verdict par un redémarrage de la machine, rejoué en entier) |
-| `traces` | vert, 1939 s, tête `e66936934a` |
-| `prevol-controles` | en dernier, sur la tête finale : son tampon est sur `eq/porte/paquet-55/prevol-controles` |
+| Morceau | Premier passage (`ba5535c04d`) | Sur le code corrigé (tête `37d9e2d722`) |
+|---|---|---|
+| `filtres` | vert, 2497 s | vert, 2205 s |
+| `prevol-modele` | vert, 395 s | vert, 342 s |
+| `prevol-classes` | vert, 1266 s | vert, 1272 s |
+| `prevol-garde` | vert, 941 s | vert, 1009 s |
+| `rejeux-1` | vert, 2579 s (coupé une fois par un redémarrage de la machine, rejoué en entier) | vert, 2505 s |
+| `traces` | vert, 1939 s | vert, 9 s : les 17 traces déjà posées sont gardées, leur self-test est celui du premier passage |
+| `prevol-controles` | **rouge** (`test_etendue`, réparé ci-dessus) | vert, 702 s, sur `e3d48d0da4` |
 
-- **Juge mesuré sur `e66936934a` : 1180** (intégration : 1189). 0 lien symbolique.
+- Tests BenStudio Test (`com.pocketstudio.bentest`) sur le code corrigé, 88 classes, en deux passages : le premier, coupé par sa limite d'une heure, avait fini 74 classes sans aucun échec dans ses résultats bruts (pas de rapport final) ; les 14 autres, plus `SimuBenjaminTest`, rejouées jusqu'au bout : 15 classes, 156 tests, 0 rouge, 0 sauté. Avant la correction, le paquet entier `bentest` était vert en un seul passage.
+- Intégration fusionnée dans le paquet (`37d9e2d722`, tête `0ccc736676`) : l'entrée l'exigeait ; des papiers seulement, aucun conflit.
+- **Juge mesuré sur `e66936934a`, puis sur `37d9e2d722` : 1180** (intégration : 1189). 0 lien symbolique.
+
+## CI 1252 (`e3d48d0da4`) : sans verdict, lot 6/9 coupé
+- Notes écrites puis retirées de la branche (`c8c5928b11`, `e3d48d0da4`) : elles périmaient quatre morceaux du pré-vol. Leçon : les papiers avant le pré-vol, plus rien ensuite jusqu'au verdict.
+- 21 jobs verts. « Unit tests (shard 6/9) » annulé à sa limite de 45 min ; « Build, unit tests, screenshots » rouge pour ce seul lot (vérifié par le chef dans son journal) ; aucun test en échec, y compris dans les résultats bruts du lot 6. 778 captures périmées.
+- Cause : `com.pocketstudio.bentest.SimuCma47EtatsTest` (née en `811d6d7aad`, BENTEST-SIMU2) dure 1316 s et manquait à `scripts/ci/test-durations.tsv`, donc comptée 3 s. Elle était en cours, à son 3e cas sur 20, à la coupure. Lot 6 : 44 min de tests estimées, plus 7 de préparation. Pas de relance : la répartition est fixe, la coupure serait revenue (accord du chef).
+- Remède (accord du chef), `test-durations.tsv` seulement : 2380 classes prennent leur durée de la CI 1252 (8 lots verts) ; 139 classes neuves du lot 6 sont mesurées ici, sur 4 cœurs, dont `SimuCma47EtatsTest` 1316 s ; les classes déjà connues du lot 6 gardent leur ancienne médiane. Aucune estimation. 239 noms restent sans durée et comptent 3 s : des aides, des classes abstraites, et `ShuffledOrderTest`, sans résultat dans la CI.
+- Plan simulé, en minutes de tests, avec les durées connues : avant 26,7 / 24,9 / 23,8 / 20,3 / 23,1 / 44,2 / 23,4 / 25,2 / 24,0 ; après 25,9 dans chacun des 9 lots, plus 5 à 7 min de préparation. `shards.py policy` et `selftest` verts. Aucun test retiré, aucune limite allongée.
+- Pré-vol : les morceaux périmés sont rejoués sur la tête qui porte ces lignes ; leurs tampons sont sur `eq/porte/paquet-55/…`. La CI suivante joue cette même tête ; son numéro et son verdict sont dans le message au chef.
+- Juge 1180 ou 1179 : expliqué. `paquet-verifie.sh` ne remesure pas la tête, il recopie la dernière trace du portail (bentest-simu2, 1179, mesurée avec un résumé de self-test). Lancé seul, sans `--resume`, le juge compte un écart de plus, « résumé absent » ; c'est la seule différence entre les deux listes. Remesuré le 2026-12-31 sur `e3d48d0da4` : 1180, et 1189 sur l'intégration.
 
 ## Ce qui n'est pas vert
+- « Nightly real use » 47 (2026-12-24, `072d4edc35`) : job « Audit chaos on the emulator » rouge, étape « Audit steps on the emulator », `scripts/audit-emulator.sh` : « 1 crash/ANR line(s) », soit un ANR (appli figée) de `com.pocketstudio/.app.MainActivity` à 18:26:42, juste après les démarrages à froid (médiane 5425 ms). Pas réparé. Les passages 48 à 54 sont verts, mais sur un autre commit (`608b7f7a13`) ; le 55 (`70bc7bc69c`) tourne à l'heure de ces lignes.
+- Pour le lot banc : couper `SimuCma47EtatsTest` (22 min à elle seule) en plusieurs classes ; la cible de 30 min par job reste dépassée (environ 31 à 33 min prévues).
+- Pour le lot banc : rien ne signale une classe longue absente de `test-durations.tsv` avant la CI.
 - Écarts du juge laissés par les lots, impayables par un rejeu : P-34 `d3ea97e3dd` ; P-06 `e6286fa899` ; BENTEST `41c334bc08`, `1f0359a498`, `eaa9c259d8`, `40c8502a4f`, `811d6d7aad` ; REP-FILTRE `220b441e0f` ; REP-DEMO `ec98973734`, `f5be74df7b`. Compensés dans le total par de vieilles dettes payées, pas réglés.
 - Tuto : 14 `texte-coupe` (techno chapitre 3), 8 `deja-fait-faux`, 5 `nom-cite-absent` au balayage (finitions).
 - Les mineurs des relectures, listés plus haut, restent ouverts.

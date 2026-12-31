@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
@@ -116,17 +115,17 @@ private fun WordRow(word: SoundWord, playing: GlossaryPlay?, actions: GlossaryAc
     }
 }
 
-/** « Sans · Avec » under a word whose example has two takes: the one heard is lit. */
+/** « Sans ▸ Avec » under a word whose example has two takes, played in turn: the one heard is lit. Words, no button (V2-169). */
 @Composable
 private fun TakeChips(word: SoundWord, take: Int) {
     val labels = word.example().labels
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.testTag("glossary_takes")) {
         labels.forEachIndexed { i, label ->
             val on = i == take
+            if (i > 0) Text("▸", style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary)
             Text(
                 label, style = MaterialTheme.typography.labelMedium, fontWeight = if (on) FontWeight.Bold else FontWeight.Normal,
-                color = if (on) Neon.OnAccent else Neon.TextSecondary,
-                modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(if (on) Neon.Acid else Neon.SurfaceHigh).padding(horizontal = 10.dp, vertical = 4.dp),
+                color = if (on) Neon.Acid else Neon.TextSecondary, modifier = Modifier.padding(vertical = 4.dp),
             )
         }
     }
